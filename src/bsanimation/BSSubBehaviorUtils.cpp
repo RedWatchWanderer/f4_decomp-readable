@@ -35,7 +35,7 @@ struct Object;
 struct Object
 {
 	char pad00[0x400];
-	unsigned __int64 u400;
+	unsigned __int64 pString;
 	unsigned int u408;
 };
 
@@ -43,7 +43,7 @@ void BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(Object*, unsigned __
 
 Object* BSStaticStringT_1024_ctor(Object* apThis, unsigned __int64 apString)
 {
-	apThis->u400 = 0;
+	apThis->pString = 0;
 	apThis->u408 = 0;
 	BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(apThis, apString, 0);
 	return apThis;
@@ -57,7 +57,7 @@ struct Object;
 struct Object
 {
 	char pad00[0x400];
-	unsigned __int64 u400;
+	unsigned __int64 pString;
 	unsigned int u408;
 };
 
@@ -65,7 +65,7 @@ void BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(Object*, unsigned __
 
 Object* BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor(Object* apThis, unsigned __int64 apString)
 {
-	apThis->u400 = 0;
+	apThis->pString = 0;
 	apThis->u408 = 0;
 	BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(apThis, apString, 0);
 	return apThis;

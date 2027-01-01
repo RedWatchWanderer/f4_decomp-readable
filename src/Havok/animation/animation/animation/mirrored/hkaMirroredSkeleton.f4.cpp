@@ -78,8 +78,8 @@ class hkaSkeleton
 public:
     char m_remainder[120];                                // +0x00
     Partition* m_partitions;                    // +0x78
-    int m_numPartitions;                                  // +0x80
-    char m_tail[4];                                       // +0x84
+    int m_partitions_m_size;                                  // +0x80
+    char m_partitions_m_capacityAndFlags[4];                                       // +0x84
 };
 
 // The engine's container allocator; the fifth slot of its vtable frees a block.
@@ -108,7 +108,7 @@ public:
     };
 
     char* m_data;                                         // +0x00
-    int m_length;                                         // +0x08
+    int m_string_m_size;                                         // +0x08
     int m_capacityAndFlags;                               // +0x0c
     char m_storage[0x80];                                 // +0x10
 
@@ -118,7 +118,7 @@ public:
     ~hkStringBuf()
     {
         int capacity = m_capacityAndFlags;
-        m_length = 0;
+        m_string_m_size = 0;
         if (capacity >= 0)
         {
             hkContainerTempAllocator_s_alloc.m_vtable->m_deallocate(&hkContainerTempAllocator_s_alloc, m_data, (unsigned int)(capacity & 0x3fffffff));
@@ -146,7 +146,7 @@ void hkaMirroredSkeleton::computePartitionPairingFromNames(
     hkaSkeleton const* skeleton,
     short* partitionPairMap)
 {
-    int const numPartitions = skeleton->m_numPartitions;
+    int const numPartitions = skeleton->m_partitions_m_size;
     for (short i = 0; i < numPartitions; ++i)
     {
         short unique = i;

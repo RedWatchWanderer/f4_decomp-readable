@@ -88,15 +88,15 @@ public:
     uint64_t unk138;        // 138
     uint64_t unk140;        // 140
     uint32_t Threat_z;        // 148
-    float maxDistance;      // 14C
-    float minDistance;      // 150
-    float maxAngle;         // 154
-    uint32_t maxCandidates; // 158
+    float fMaxCoverDistance;      // 14C
+    float fActorCrouchHeight;      // 150
+    float fMaxHeightChange;         // 154
+    uint32_t iMaxResults; // 158
     uint32_t unk15C;        // 15C
     bool bSortDistanceFromTarget;            // 160
     bool bHideCover;            // 161
-    Point3 point164; // 164
-    Point3 point170; // 170
+    Point3 DistanceProjectionVector; // 164
+    Point3 ActorLocation; // 170
 };
 
 PathingRequestCover::PathingRequestCover()
@@ -105,19 +105,19 @@ PathingRequestCover::PathingRequestCover()
     flags.Set(1);
     goalRadius = 24.0f;
     searchRadius = 128.0f;
-    minDistance = 64.0f;
-    maxDistance = 1024.0f;
-    maxAngle = 180.0f;
-    maxCandidates = 50;
+    fActorCrouchHeight = 64.0f;
+    fMaxCoverDistance = 1024.0f;
+    fMaxHeightChange = 180.0f;
+    iMaxResults = 50;
     unk15C = 1;
     bSortDistanceFromTarget = false;
     bHideCover = false;
-    point164.x = NiPoint3_ZERO.x;
-    point164.y = NiPoint3_ZERO.y;
-    point164.z = NiPoint3_ZERO.z;
-    point170.x = NiPoint3_ZERO.x;
-    point170.y = NiPoint3_ZERO.y;
-    point170.z = NiPoint3_ZERO.z;
+    DistanceProjectionVector.x = NiPoint3_ZERO.x;
+    DistanceProjectionVector.y = NiPoint3_ZERO.y;
+    DistanceProjectionVector.z = NiPoint3_ZERO.z;
+    ActorLocation.x = NiPoint3_ZERO.x;
+    ActorLocation.y = NiPoint3_ZERO.y;
+    ActorLocation.z = NiPoint3_ZERO.z;
 }
 }   // namespace ns_PathingRequestCover_ctor
 
@@ -171,43 +171,43 @@ class PathingRequestCover : public PathingRequest
 public:
     void CopyTo(PathingRequestCover* a_other);
 
-    uint32_t value140;
-    uint32_t value144;
-    uint32_t value148;
-    uint32_t value14C;
-    uint32_t value150;
-    uint32_t value154;
-    uint32_t value158;
+    uint32_t Threat_x;
+    uint32_t Threat_y;
+    uint32_t Threat_z;
+    uint32_t fMaxCoverDistance;
+    uint32_t fActorCrouchHeight;
+    uint32_t fMaxHeightChange;
+    uint32_t iMaxResults;
     uint8_t pad15C;
-    uint8_t flag15D;
-    uint8_t flag15E;
-    uint8_t flag15F;
-    uint8_t flag160;
-    uint8_t flag161;
+    uint8_t bFindBothSides;
+    uint8_t bFindBehindTarget;
+    uint8_t bSortFarthestFirst;
+    uint8_t bSortDistanceFromTarget;
+    uint8_t bHideCover;
     uint8_t pad162[2];
-    uint32_t value164;
-    uint32_t value168;
-    uint32_t value16C;
+    uint32_t DistanceProjectionVector_x;
+    uint32_t DistanceProjectionVector_y;
+    uint32_t DistanceProjectionVector_z;
 };
 
 void PathingRequestCover::CopyTo(PathingRequestCover* apDest)
 {
     PathingRequest::BSPathingRequest_CopyTo(apDest);
-    apDest->value140 = value140;
-    apDest->value144 = value144;
-    apDest->value148 = value148;
-    apDest->value150 = value150;
-    apDest->value14C = value14C;
-    apDest->value154 = value154;
-    apDest->value158 = value158;
-    apDest->flag15D = flag15D;
-    apDest->flag15E = flag15E;
-    apDest->flag15F = flag15F;
-    apDest->flag160 = flag160;
-    apDest->flag161 = flag161;
-    apDest->value164 = value164;
-    apDest->value168 = value168;
-    apDest->value16C = value16C;
+    apDest->Threat_x = Threat_x;
+    apDest->Threat_y = Threat_y;
+    apDest->Threat_z = Threat_z;
+    apDest->fActorCrouchHeight = fActorCrouchHeight;
+    apDest->fMaxCoverDistance = fMaxCoverDistance;
+    apDest->fMaxHeightChange = fMaxHeightChange;
+    apDest->iMaxResults = iMaxResults;
+    apDest->bFindBothSides = bFindBothSides;
+    apDest->bFindBehindTarget = bFindBehindTarget;
+    apDest->bSortFarthestFirst = bSortFarthestFirst;
+    apDest->bSortDistanceFromTarget = bSortDistanceFromTarget;
+    apDest->bHideCover = bHideCover;
+    apDest->DistanceProjectionVector_x = DistanceProjectionVector_x;
+    apDest->DistanceProjectionVector_y = DistanceProjectionVector_y;
+    apDest->DistanceProjectionVector_z = DistanceProjectionVector_z;
 }
 }   // namespace ns_PathingRequestCover_CopyTo
 
@@ -486,25 +486,25 @@ void PathingCoverLocation_Write(PathingCoverLocation* apThis, BSPathingStreamWri
 struct FilterParams
 {
     uint8_t unk00[0x5c];
-    uint8_t value;
-    uint8_t atLeastMin;
-    uint8_t aboveMax;
-    uint8_t flag5f;
-    uint8_t flag60;
-    uint8_t flag61;
-    uint8_t flag62;
+    uint8_t cCoverHeight;
+    uint8_t bStandCover;
+    uint8_t bHigherThanCrouch;
+    uint8_t bLeftEdgeOpen;
+    uint8_t bRightEdgeOpen;
+    uint8_t cEdge;
+    uint8_t cState;
 };
 
 void PathingCoverLocation_SetCoverData(FilterParams* params, uint16_t aiCoverVal, uint16_t aiStandVal, uint16_t aiCrouchVal,
                    uint8_t abLeftOpen, uint8_t abRightOpen, uint8_t acEdge)
 {
-    params->value = (uint8_t)aiCoverVal;
-    params->flag62 = 0;
-    params->atLeastMin = aiCoverVal >= aiStandVal;
-    params->aboveMax = aiCoverVal > aiCrouchVal;
-    params->flag5f = abLeftOpen;
-    params->flag60 = abRightOpen;
-    params->flag61 = acEdge;
+    params->cCoverHeight = (uint8_t)aiCoverVal;
+    params->cState = 0;
+    params->bStandCover = aiCoverVal >= aiStandVal;
+    params->bHigherThanCrouch = aiCoverVal > aiCrouchVal;
+    params->bLeftEdgeOpen = abLeftOpen;
+    params->bRightEdgeOpen = abRightOpen;
+    params->cEdge = acEdge;
 }
 
 // @f4 0x140791440  shared/pathfinding/searches/PathingRequestCover.cpp:158
@@ -525,13 +525,13 @@ static float DistanceSquared(const Point3 &a, const Point3 &p) {
 
 struct Pair {
   char pad[0x38];
-  Point3 first;
-  Point3 second;
+  Point3 LeftVertex;
+  Point3 RightVertex;
   bool PathingCoverLocation_IsLeftSideClosest(const Point3 *arPoint) const;
 };
 
 bool Pair::PathingCoverLocation_IsLeftSideClosest(const Point3 *arPoint) const {
-  return DistanceSquared(first, *arPoint) < DistanceSquared(second, *arPoint);
+  return DistanceSquared(LeftVertex, *arPoint) < DistanceSquared(RightVertex, *arPoint);
 }
 
 // @f4 0x140791570  shared/pathfinding/searches/PathingRequestCover.cpp:198
@@ -540,7 +540,7 @@ extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(void* se
 struct Cls {
     uint8_t unk00[8];
     uint8_t unk08[0x59];
-    uint8_t unk61;
+    uint8_t cEdge;
 };
 
 extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
@@ -549,7 +549,7 @@ extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
     void* ptr = nullptr;
     uint16_t word = 0;
     if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(self->unk08, &ptr, &word)) {
-        uint8_t edi = self->unk61;
+        uint8_t edi = self->cEdge;
         uint32_t ebx = word;
         void** vtbl = *reinterpret_cast<void***>(ptr);
         int32_t eax = reinterpret_cast<uint32_t(*)(void*)>(vtbl[1])(ptr);
@@ -739,7 +739,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingReque
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -766,7 +766,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestCover(Factory
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestCover;

@@ -102,9 +102,9 @@ public:
   CHUNK_ID GetTESChunk();
   bool GetChunkData(void *apData, unsigned auiMaxSize);
   char fileState[0x2b0];
-  unsigned short formVersion;
+  unsigned short m_currentform_sFormVersion;
   char chunkHeader[6];
-  unsigned uiChunkSize;
+  unsigned m_actualChunkSize;
 };
 
 class ContainerItemExtra {
@@ -118,8 +118,8 @@ public:
 class TESBoundObject;
 class ContainerObject {
 public:
-  int count;
-  TESBoundObject* pObject;
+  int i_count;
+  TESBoundObject* pObj;
   ContainerItemExtra *pItemExtra;
 };
 
@@ -288,7 +288,7 @@ void TESFurniture::LoadFurnitureData(TESFile *apFile) {
         MarkersArray.SetSize(uimarker + 1);
       break;
     case CHUNK_KNAM:
-      if (apFile->formVersion >= 0x25) {
+      if (apFile->m_currentform_sFormVersion >= 0x25) {
         LoadActivatorData(apFile);
         break;
       }
@@ -316,10 +316,10 @@ void TESFurniture::LoadFurnitureData(TESFile *apFile) {
       break;
     }
     case CHUNK_SNAM: {
-      unsigned uicount = apFile->uiChunkSize / (apFile->formVersion >= 0x7d ? (unsigned)sizeof(NewMarkerData)
+      unsigned uicount = apFile->m_actualChunkSize / (apFile->m_currentform_sFormVersion >= 0x7d ? (unsigned)sizeof(NewMarkerData)
                                                                             : (unsigned)sizeof(OldMarkerData));
       MarkersArray.SetSize(uicount);
-      if (apFile->formVersion < 0x7d) {
+      if (apFile->m_currentform_sFormVersion < 0x7d) {
         BSScrapArray<OldMarkerData> oldData(uicount);
         apFile->GetChunkData(oldData.QBuffer(), uicount * sizeof(OldMarkerData));
         for (unsigned i = 0; i < uicount; ++i) {
@@ -342,7 +342,7 @@ void TESFurniture::LoadFurnitureData(TESFile *apFile) {
       break;
     }
     case CHUNK_WBDT:
-      if (apFile->formVersion < 0x4e) {
+      if (apFile->m_currentform_sFormVersion < 0x4e) {
         WorkbenchData uitempint = {0, 0};
         apFile->GetChunkData(&uitempint, 2);
         WBData.eBenchType = uitempint.eBenchType;
@@ -441,7 +441,7 @@ class PlayerCharacter : public Actor
     bool InitiateSitSleepPackage(TESObjectREFR *);
 
     unsigned char pad_0490[0xa30 - 0x490];
-    unsigned int uiJailSentence; // 0xa30
+    unsigned int iJailSentence; // 0xa30
     unsigned char pad_0a34[0xbc0 - 0xa34];
     float fSitHeadingDelta; // 0xbc0
     unsigned char pad_0bc4[0xdfc - 0xbc4];
@@ -458,9 +458,9 @@ class TESFurniture : public TESForm
     unsigned char pad_0020[0xd8 - 0x20];
     IKeywordFormBase keywordForm; // 0xd8
     unsigned char pad_00e0[0x178 - 0xe0];
-    WorkbenchData wbData; // 0x178
+    WorkbenchData WBData; // 0x178
     unsigned char pad_0179[3];
-    unsigned int uiFurnFlags; // 0x17c
+    unsigned int iFurnFlags; // 0x17c
 };
 
 
@@ -744,7 +744,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
 
                     if (!UIUtils::HasRequiredInventoryForCraftingMenu(apTarget) && TESObjectREFR_IsFurniture(apTarget))
                     {
-                        switch (GetFurnitureOf(apTarget)->wbData.cType)
+                        switch (GetFurnitureOf(apTarget)->WBData.cType)
                         {
                         case kWorkbenchPowerArmor:
                             SendHUDMessage::ShowHUDMessage(sModMenuNoPowerArmorToMod_uValue_str, nullptr, true, true);
@@ -775,9 +775,9 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
             bStartCamera = false;
             if (QInteractionState(pActor) == 0 && pActor == TESObjectREFR_pPlayerRefr)
             {
-                if ((uiFurnFlags & 0x80000000u) > 0)
+                if ((iFurnFlags & 0x80000000u) > 0)
                 {
-                    if (pPlayer_2->uiJailSentence > 0 && (pPlayer_2->ucPlayerFlags & 0x80u) == 0)
+                    if (pPlayer_2->iJailSentence > 0 && (pPlayer_2->ucPlayerFlags & 0x80u) == 0)
                     {
                         ServeJailTimeCallback *pCallback = new ServeJailTimeCallback;
                         BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage("", sServeSentenceQuestion_uValue_str,
@@ -1144,7 +1144,7 @@ public:
     NiPointer<TESObjectREFR> spTargetRef;   // +10 name is a guess
     BGSAction* pAction;                     // +18 name is a guess
     ACTIONPRIORITY ePriority;               // +20 name is a guess
-    Data data;                              // +24 name is a guess
+    Data ActionData;                              // +24 name is a guess
 };
 
 class TESIdleForm;
@@ -1388,15 +1388,15 @@ class BSAnimationGraphManager;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-  BSTSmartPointer() : pObject(0) {}
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    T *pOld = pObject;
+    T *pOld = pPtr;
     if (pOld && _InterlockedDecrement(&pOld->refCount) == 0)
       delete pOld;
   }
-  operator T *() const { return pObject; }
-  T *operator->() const { return pObject; }
-  T *pObject;
+  operator T *() const { return pPtr; }
+  T *operator->() const { return pPtr; }
+  T *pPtr;
 };
 
 class BSAnimationGraphManager {
@@ -1454,35 +1454,35 @@ class Actor : public TESObjectREFR {};
 
 template <class T> class NiPointer {
 public:
-  NiPointer() : pObject(0) {}
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (pObject)
-      pObject->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
   NiPointer &operator=(const NiPointer &arRhs) {
-    T *pOld = pObject;
-    if (pOld != arRhs.pObject) {
-      if (arRhs.pObject)
-        arRhs.pObject->IncRefCount();
-      pObject = arRhs.pObject;
+    T *pOld = m_pObject;
+    if (pOld != arRhs.m_pObject) {
+      if (arRhs.m_pObject)
+        arRhs.m_pObject->IncRefCount();
+      m_pObject = arRhs.m_pObject;
       if (pOld)
         pOld->DecRefCount();
     }
     return *this;
   }
   void Set(T *value) {
-    T *old = pObject;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         value->IncRefCount();
-      pObject = value;
+      m_pObject = value;
       if (old)
         old->DecRefCount();
     }
   }
-  operator T *() const { return pObject; }
-  T *operator->() const { return pObject; }
-  T *pObject;
+  operator T *() const { return m_pObject; }
+  T *operator->() const { return m_pObject; }
+  T *m_pObject;
 };
 
 struct HandleEntry {
@@ -1500,11 +1500,11 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(spSmartPointerOut.pObject->refCount) >> 11) != index)
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) != index)
         spSmartPointerOut.Set(0);
     } else
       spSmartPointerOut.Set(0);
-    return spSmartPointerOut.pObject != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -1589,15 +1589,15 @@ class BSAnimationGraphManager;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-  BSTSmartPointer() : pObject(0) {}
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    T *pOld = pObject;
+    T *pOld = pPtr;
     if (pOld && _InterlockedDecrement(&pOld->refCount) == 0)
       delete pOld;
   }
-  operator T *() const { return pObject; }
-  T *operator->() const { return pObject; }
-  T *pObject;
+  operator T *() const { return pPtr; }
+  T *operator->() const { return pPtr; }
+  T *pPtr;
 };
 
 class BSAnimationGraphManager {
@@ -1654,35 +1654,35 @@ class Actor : public TESObjectREFR {};
 
 template <class T> class NiPointer {
 public:
-  NiPointer() : pObject(0) {}
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (pObject)
-      pObject->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
   NiPointer &operator=(const NiPointer &arRhs) {
-    T *pOld = pObject;
-    if (pOld != arRhs.pObject) {
-      if (arRhs.pObject)
-        arRhs.pObject->IncRefCount();
-      pObject = arRhs.pObject;
+    T *pOld = m_pObject;
+    if (pOld != arRhs.m_pObject) {
+      if (arRhs.m_pObject)
+        arRhs.m_pObject->IncRefCount();
+      m_pObject = arRhs.m_pObject;
       if (pOld)
         pOld->DecRefCount();
     }
     return *this;
   }
   void Set(T *value) {
-    T *old = pObject;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         value->IncRefCount();
-      pObject = value;
+      m_pObject = value;
       if (old)
         old->DecRefCount();
     }
   }
-  operator T *() const { return pObject; }
-  T *operator->() const { return pObject; }
-  T *pObject;
+  operator T *() const { return m_pObject; }
+  T *operator->() const { return m_pObject; }
+  T *m_pObject;
 };
 
 struct HandleEntry {
@@ -1700,11 +1700,11 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(spSmartPointerOut.pObject->refCount) >> 11) != index)
+          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) != index)
         spSmartPointerOut.Set(0);
     } else
       spSmartPointerOut.Set(0);
-    return spSmartPointerOut.pObject != 0;
+    return spSmartPointerOut.m_pObject != 0;
   }
 };
 

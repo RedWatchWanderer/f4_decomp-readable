@@ -537,7 +537,7 @@ namespace VATSMenuPrivate
 	struct TargetHeading
 	{
 		unsigned int uiTargetIndex;
-		float fHeading;
+		float fHeadingOffset;
 	};
 
 	// src: PDB 1.10.155 (class VatsMenuObj in namespace VATSMenuPrivate: the members at their offsets, the called members and the size, 0x15e0)

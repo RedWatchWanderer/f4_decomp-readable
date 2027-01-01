@@ -446,7 +446,7 @@ template <class T> inline void BGSLoadGameBuffer::LoadData(T* value, unsigned in
 class BGSLoadGameSubBuffer {
 public:
     void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
-    char subBufferData[8];
+    char Buffer[8];
 };
 
 class TESForm {
@@ -506,8 +506,8 @@ struct ModelEntry {
     void* model;
 };
 struct ModelQueue {
-    unsigned lock;
-    ModelEntry *head, **tail;
+    unsigned Lock;
+    ModelEntry *pHead, **ppTail;
 };
 extern void BSResource_EntryQueue_Push_NiNode(void*, void*);
 struct ReleaseQueue {
@@ -527,11 +527,11 @@ struct ModelDatabase {
 extern ModelDatabase* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void*);
 
-struct ModelHandle {
-    ModelEntry* entry;
-    ModelHandle() : entry(0) {}
-    ~ModelHandle() {
-        ModelEntry* current = entry;
+struct BSResource_RHandleType {
+    ModelEntry* pEntry;
+    BSResource_RHandleType() : pEntry(0) {}
+    ~BSResource_RHandleType() {
+        ModelEntry* current = pEntry;
         if (current) {
             ModelDatabase* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
             if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
@@ -539,11 +539,11 @@ struct ModelHandle {
         }
     }
 };
-struct ModelArgs {
-    unsigned lod, priority;
+struct BSModelDB_DBTraits_ArgsType {
+    unsigned eLODFadeMult, uiLoadLevel;
     unsigned char useLOD : 1, forceLoad : 1, loadTextures : 1, loadCollision : 1,
         background : 1, postProcess : 1;
-    ModelArgs() : lod(0), priority(0) {
+    BSModelDB_DBTraits_ArgsType() : eLODFadeMult(0), uiLoadLevel(0) {
         useLOD = 1;
         forceLoad = 0;
         loadTextures = 1;
@@ -574,8 +574,8 @@ void ModelReferenceEffect::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer) {
     if (pController) {
         BGSArtObject* phitEffectArt = pController->GetHitEffectArt();
         if (phitEffectArt && phitEffectArt->model.GetModel()) {
-            ModelHandle handle;
-            ModelArgs args;
+            BSResource_RHandleType handle;
+            BSModelDB_DBTraits_ArgsType args;
             BSModelDB_Request(phitEffectArt->model.GetModel(), &handle, &args, 1);
         }
     }
@@ -649,7 +649,7 @@ public:
 
 class NiAVObject : public NiObjectNET {
 public:
-    NiNode* pParent;                        // +0x28
+    NiNode* m_pkParent;                        // +0x28
 };
 
 class NiNode : public NiAVObject {
@@ -659,7 +659,7 @@ public:
 class BSXFlags {
 public:
     unsigned char pad_0000[0x18];
-    int m_uiFlags;                          // +0x18
+    int m_iValue;                          // +0x18
 
     static BSXFlags* Find(NiObjectNET* pObject);
 };
@@ -688,7 +688,7 @@ public:
 
 struct LOADED_REF_DATA {
     unsigned char pad_0000[0x20];
-    uint16_t usFlags;                       // +0x20
+    uint16_t iFlags;                       // +0x20
 };
 
 class TESObjectREFR {
@@ -778,8 +778,8 @@ public:
 
 struct RefAttachTechniqueInput {
     void* pVftable;                         // +0x00 (0x68)
-    NiPointer<NiNode> spAttachRoot;         // +0x08 (0x70)
-    NiPointer<NiNode> spAttachedObject;     // +0x10 (0x78)
+    NiPointer<NiNode> spRoot;         // +0x08 (0x70)
+    NiPointer<NiNode> spAttaching;     // +0x10 (0x78)
     unsigned char pad_0018[0x10];           // +0x18 (0x80..0x90)
     TESRace* pRace;                         // +0x28 (0x90)
     bhkWorld* pHavokWorld;                  // +0x30 (0x98)
@@ -825,12 +825,12 @@ bool ModelReferenceEffect::AttachHitEffectArt() {
     if (pChild) {
         pChild->IncRefCount();
     }
-    NiNode* pOldChild = HitEffectArtData.spAttachedObject.m_pObject;
+    NiNode* pOldChild = HitEffectArtData.spAttaching.m_pObject;
     if (pOldChild != pChild) {
         if (pChild) {
             pChild->IncRefCount();
         }
-        HitEffectArtData.spAttachedObject.m_pObject = pChild;
+        HitEffectArtData.spAttaching.m_pObject = pChild;
         if (pOldChild) {
             pOldChild->DecRefCount();
         }
@@ -841,9 +841,9 @@ bool ModelReferenceEffect::AttachHitEffectArt() {
 
     NiNode* pTargetNode = prootObject->IsNode();
     if (!pTargetNode) {
-        pTargetNode = prootObject->pParent;
+        pTargetNode = prootObject->m_pkParent;
     }
-    HitEffectArtData.spAttachRoot = NiPointer<NiNode>(pTargetNode);
+    HitEffectArtData.spRoot = NiPointer<NiNode>(pTargetNode);
 
     HitEffectArtData.pHavokWorld = (actor.value && actor.value->pParentCell) ? actor.value->pParentCell->GetHavokWorld() : 0;
     if (actor.value) {
@@ -855,7 +855,7 @@ bool ModelReferenceEffect::AttachHitEffectArt() {
     ResultValue attached;
     attached.value = BGSAttachTechniques::AttachItem(HitEffectArtData);
     if (HitEffectArtData.pHavokWorld) {
-        bhkWorld::EnableCollision(HitEffectArtData.spAttachedObject, true, true, false);
+        bhkWorld::EnableCollision(HitEffectArtData.spAttaching, true, true, false);
     }
 
     if (!actor.value) {
@@ -865,9 +865,9 @@ bool ModelReferenceEffect::AttachHitEffectArt() {
         actor.value->CollectPickNodes();
         if (spArtObject3D) {
             BSXFlags* pFlags = BSXFlags::Find(spArtObject3D);
-            if (pFlags ? (pFlags->m_uiFlags & 0x800) : 0) {
+            if (pFlags ? (pFlags->m_iValue & 0x800) : 0) {
                 if (actor.value->pLoadedData) {
-                    actor.value->pLoadedData->usFlags |= 0x4000;
+                    actor.value->pLoadedData->iFlags |= 0x4000;
                 }
                 actor.value->AddLight();
             }
@@ -911,18 +911,18 @@ class Actor : public TESObjectREFR {};
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
 
     ~NiPointer()
     {
-        if (object)
-            object->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    T* get() const { return object; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* object;
+    T* m_pObject;
 };
 
 template <class T, class Manager>

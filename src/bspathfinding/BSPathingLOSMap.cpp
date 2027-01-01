@@ -54,18 +54,18 @@ public:
     BSPathingLOSMap(NiPoint3 aCenter, float afRadius);
 
     LOSMapHash map;
-    LOSArray navMeshes;
+    LOSArray NavMeshes;
     uint64_t unk50;
     uint32_t iTotalTrianglesUnseen;
     uint16_t unk5c;
-    NiPoint3 center;
-    float radius;
+    NiPoint3 Center;
+    float fRadius;
     uint32_t iRefCount;
 };
 
 // src: PC_PDB_2019 0x14251f740
 BSPathingLOSMap::BSPathingLOSMap(NiPoint3 aCenter, float afRadius)
-    : unk50(0), iTotalTrianglesUnseen(0), unk5c(0), center(aCenter), radius(afRadius), iRefCount(0)
+    : unk50(0), iTotalTrianglesUnseen(0), unk5c(0), Center(aCenter), fRadius(afRadius), iRefCount(0)
 {
 }
 }   // namespace ns_BSPathingLOSMap_ctor
@@ -128,7 +128,7 @@ class BSNavmesh {
 public:
   virtual ~BSNavmesh();
   virtual unsigned QNavmeshID() const = 0;
-  long refCount;
+  long uiRefCount;
   struct MeshDataArray : BSTArrayHeapAllocator, BSTArrayBase {};
   MeshDataArray Vertices;
   MeshDataArray Triangles;
@@ -157,21 +157,21 @@ public:
       }
     }
   };
-  void *allocator;
-  Page *first;
-  Page **tailLink;
+  void *pScrapHeap;
+  Page *pHead;
+  Page **ppTail;
   Page *last;
-  Page *freeBlocks;
-  T *endPos;
-  T *beginPos;
+  Page *pAvail;
+  T *pCurrAddPos;
+  T *pCurrHeadPos;
   Iterator end() const {
-    T *limit = endPos;
+    T *limit = pCurrAddPos;
     if (last && limit >= last->elements + N && last->next)
       limit = last->next->elements;
     return Iterator(limit, 0);
   }
   Iterator begin() const {
-    return beginPos == endPos ? end() : Iterator(first ? beginPos : 0, first);
+    return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 };
 typedef BSTObjectArena<MeshPtr, BSTObjectArenaScrapAlloc, 32> MeshArena;
@@ -198,7 +198,7 @@ struct MeshArray : BSTArrayHeapAllocator, BSTArrayBase {
       MeshPtr *slot = static_cast<MeshPtr *>(this->data) + index;
       if (slot) {
         slot->ptr = mesh;
-        _InterlockedIncrement(&mesh->refCount);
+        _InterlockedIncrement(&mesh->uiRefCount);
       }
     }
   }
@@ -225,7 +225,7 @@ bool BSPathingLOSMap::Setup(const MeshArena &aNavMeshes) {
   for (; cursor.entry != end.entry; cursor.advance()) {
     BSNavmesh *mesh = cursor.entry->ptr;
     if (mesh)
-      _InterlockedIncrement(&mesh->refCount);
+      _InterlockedIncrement(&mesh->uiRefCount);
     unsigned id = mesh->QNavmeshID(), hash;
     BSCRC32_GenerateCRC_2(hash, id, 0);
     MeshOffsets::Kernel::NoOpPreviousValueFunctor previousValueHandler;
@@ -236,7 +236,7 @@ bool BSPathingLOSMap::Setup(const MeshArena &aNavMeshes) {
       BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(&kernel);
     iTotalTriangleCount += mesh->Triangles.size;
     NavMeshes.Append(mesh);
-    if (_InterlockedDecrement(&mesh->refCount) == 0)
+    if (_InterlockedDecrement(&mesh->uiRefCount) == 0)
       delete mesh;
   }
   char *previous = pTriangleScores;
@@ -278,15 +278,15 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* m_pPtr;
+    T* pPtr;
 
     BSTSmartPointer& operator=(T* p) {
-        if (p != m_pPtr) {
-            T* old = m_pPtr;
+        if (p != pPtr) {
+            T* old = pPtr;
             if (p) {
                 p->IncRef();
             }
-            m_pPtr = p;
+            pPtr = p;
             if (old && old->DecRef() == 0) {
                 delete old;
             }
@@ -296,40 +296,40 @@ public:
 };
 
 struct BSTScatterTableEntry {
-    uint32_t key;
-    uint32_t value;
-    BSTScatterTableEntry* next;
+    uint32_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
 class OffsetTable {
 public:
     uint8_t unk00[0x0c];
-    uint32_t m_uiSize;
+    uint32_t NavMeshToOffsetMap_uiSize;
     uint8_t unk10[0x18 - 0x10];
-    BSTScatterTableEntry* m_pSentinel;
+    BSTScatterTableEntry* NavMeshToOffsetMap_pTerminator;
     uint8_t unk20[0x28 - 0x20];
-    BSTScatterTableEntry* m_pEntries;
+    BSTScatterTableEntry* NavMeshToOffsetMap_pTable;
     uint8_t unk30[0x38 - 0x30];
 
     bool GetAt(uint32_t key, uint32_t& outVal) const {
         uint32_t crc;
         BSCRC32::GenerateCRC(crc, key, 0);
         BSTScatterTableEntry* entry = nullptr;
-        if (m_pEntries) {
-            BSTScatterTableEntry* cur = &m_pEntries[crc & (m_uiSize - 1)];
-            if (cur && cur->next) {
+        if (NavMeshToOffsetMap_pTable) {
+            BSTScatterTableEntry* cur = &NavMeshToOffsetMap_pTable[crc & (NavMeshToOffsetMap_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key) {
+                    if (cur->Key == key) {
                         entry = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != m_pSentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != NavMeshToOffsetMap_pTerminator);
             }
         }
         bool found = (entry != nullptr);
         if (found) {
-            outVal = entry->value;
+            outVal = entry->Value;
         }
         return found;
     }
@@ -338,21 +338,21 @@ public:
 class BSPathingLOSMap {
 public:
     OffsetTable m_offsets;
-    BSNavmesh** m_pNavmeshes;
+    BSNavmesh** NavMeshes_pBuffer;
     uint64_t unk40;
-    uint32_t m_uiNumNavmeshes;
+    uint32_t NavMeshes_iSize;
 
     bool GetNavMeshAndTriangleForIndex(uint32_t uiIndex, BSTSmartPointer<BSNavmesh>& spNavmesh, uint16_t& rusTri) const;
 };
 
 bool BSPathingLOSMap::GetNavMeshAndTriangleForIndex(uint32_t aiIndex, BSTSmartPointer<BSNavmesh>& aRetNavMesh, uint16_t& aRetTriangle) const {
-    if (m_uiNumNavmeshes == 0) {
+    if (NavMeshes_iSize == 0) {
         return false;
     }
     uint32_t prevOffset = 0;
     uint32_t i = 0;
-    for (; i < m_uiNumNavmeshes; ++i) {
-        uint32_t navId = m_pNavmeshes[i]->GetNavmeshID();
+    for (; i < NavMeshes_iSize; ++i) {
+        uint32_t navId = NavMeshes_pBuffer[i]->GetNavmeshID();
         uint32_t startOffset = 0;
         if (!m_offsets.GetAt(navId, startOffset)) {
             return false;
@@ -363,7 +363,7 @@ bool BSPathingLOSMap::GetNavMeshAndTriangleForIndex(uint32_t aiIndex, BSTSmartPo
         prevOffset = startOffset;
     }
     aRetTriangle = static_cast<uint16_t>(aiIndex - prevOffset);
-    aRetNavMesh = m_pNavmeshes[i - 1];
+    aRetNavMesh = NavMeshes_pBuffer[i - 1];
     return true;
 }
 }   // namespace ns_BSPathingLOSMap_GetNavMeshAndTriangleForIndex
@@ -437,21 +437,21 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
-    T* operator->() const { return pointer; }
+    T* operator->() const { return pPtr; }
     BSTSmartPointer& operator=(const BSTSmartPointer& other) {
-        T* next = other.pointer;
-        T* previous = pointer;
+        T* next = other.pPtr;
+        T* previous = pPtr;
         if (next != previous) {
             if (next)
                 next->IncRef();
-            pointer = next;
+            pPtr = next;
             if (previous && previous->DecRef() == 0)
                 delete previous;
         }
         return *this;
     }
 private:
-    T* pointer;
+    T* pPtr;
 };
 
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -464,38 +464,38 @@ public:
     bool GetUnseenNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& navmesh, unsigned short& triangle) const;
 
 private:
-    BSTHashMap<unsigned, unsigned> offsets;
+    BSTHashMap<unsigned, unsigned> NavMeshToOffsetMap;
     bool GetNavMeshAndTriangle(unsigned index, BSTSmartPointer<BSNavmesh>& navmesh,
                               unsigned short& triangle) const {
-        if (!navmeshes.size)
+        if (!NavMeshes.size)
             return false;
         unsigned previousOffset = 0;
         unsigned meshIndex = 0;
-        for (; meshIndex < navmeshes.size; ++meshIndex) {
+        for (; meshIndex < NavMeshes.size; ++meshIndex) {
             unsigned offset;
-            if (!offsets.GetAt(navmeshes[meshIndex]->GetNavmeshID(), offset))
+            if (!NavMeshToOffsetMap.GetAt(NavMeshes[meshIndex]->GetNavmeshID(), offset))
                 return false;
             if (offset > index)
                 break;
             previousOffset = offset;
         }
         triangle = static_cast<unsigned short>(index - previousOffset);
-        navmesh = navmeshes[meshIndex - 1];
+        navmesh = NavMeshes[meshIndex - 1];
         return true;
     }
-    signed char* visibility;
-    BSTArray<BSTSmartPointer<BSNavmesh> > navmeshes;
-    unsigned visibilityCount;
+    signed char* pTriangleScores;
+    BSTArray<BSTSmartPointer<BSNavmesh> > NavMeshes;
+    unsigned iTotalTriangleCount;
 };
 
 // src: PC_PDB_2019 0x14251fc60
 bool BSPathingLOSMap::GetUnseenNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& aRetNavMesh,
                                                 unsigned short& aRetTriangle) const {
-    if (!navmeshes.size)
+    if (!NavMeshes.size)
         return false;
 
-    for (unsigned index = 0; index < visibilityCount; ++index) {
-        if (visibility[index] <= 0 && GetNavMeshAndTriangle(index, aRetNavMesh, aRetTriangle))
+    for (unsigned index = 0; index < iTotalTriangleCount; ++index) {
+        if (pTriangleScores[index] <= 0 && GetNavMeshAndTriangle(index, aRetNavMesh, aRetTriangle))
             return true;
     }
     return false;
@@ -504,11 +504,11 @@ bool BSPathingLOSMap::GetUnseenNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& aR
 
 // @f4 0x14251fde0  bspathfinding/BSPathingLOSMap.cpp:83
 namespace ns_BSPathingLOSMap_GetArrayForNavMesh {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_unsigned_int
 {
-    uint32_t key;                     // 0x00
-    uint32_t offset;                  // 0x04
-    HashEntry* next;        // 0x08: null when the slot is empty
+    uint32_t Key;                     // 0x00
+    uint32_t Value;                  // 0x04
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pNext;        // 0x08: null when the slot is empty
 };
 
 struct BSPathingLOSMap
@@ -516,9 +516,9 @@ struct BSPathingLOSMap
     char pad00[0xc];
     uint32_t NavMeshToOffsetMap_uiSize;                // 0x0c: power of two
     char pad10[8];
-    HashEntry* NavMeshToOffsetMap_pTerminator;    // 0x18
+    BSTScatterTableEntry_unsigned_int_unsigned_int* NavMeshToOffsetMap_pTerminator;    // 0x18
     char pad20[8];
-    HashEntry* NavMeshToOffsetMap_pTable;     // 0x28
+    BSTScatterTableEntry_unsigned_int_unsigned_int* NavMeshToOffsetMap_pTable;     // 0x28
     char* pTriangleScores;                       // 0x30
 
     char* BSPathingLOSMap_GetArrayForNavMesh(uint32_t key);
@@ -526,22 +526,22 @@ struct BSPathingLOSMap
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-inline HashEntry* Find(BSPathingLOSMap* table, HashEntry* entries, uint32_t hash, const uint32_t* key)
+inline BSTScatterTableEntry_unsigned_int_unsigned_int* Find(BSPathingLOSMap* table, BSTScatterTableEntry_unsigned_int_unsigned_int* entries, uint32_t hash, const uint32_t* key)
 {
-    HashEntry* result = 0;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* result = 0;
     if (entries)
     {
-        HashEntry* entry = &entries[hash & (table->NavMeshToOffsetMap_uiSize - 1)];
-        if (entry && entry->next)
+        BSTScatterTableEntry_unsigned_int_unsigned_int* entry = &entries[hash & (table->NavMeshToOffsetMap_uiSize - 1)];
+        if (entry && entry->pNext)
         {
             do
             {
-                if (entry->key == *key)
+                if (entry->Key == *key)
                 {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry && entry != table->NavMeshToOffsetMap_pTerminator);
         }
     }
@@ -553,11 +553,11 @@ char* BSPathingLOSMap::BSPathingLOSMap_GetArrayForNavMesh(uint32_t aNavMeshID)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, aNavMeshID, 0);
-    HashEntry* found = Find(this, NavMeshToOffsetMap_pTable, hash, &aNavMeshID);
+    BSTScatterTableEntry_unsigned_int_unsigned_int* found = Find(this, NavMeshToOffsetMap_pTable, hash, &aNavMeshID);
     uint32_t offset = 0;
     bool ok = found != 0;
     if (ok)
-        offset = found->offset;
+        offset = found->Value;
     return ok ? pTriangleScores + offset : 0;
 }
 }   // namespace ns_BSPathingLOSMap_GetArrayForNavMesh
@@ -615,14 +615,14 @@ public:
 };
 
 class BSPathingLOSMap {
-    BSTHashMap<unsigned, unsigned> offsets;
+    BSTHashMap<unsigned, unsigned> NavMeshToOffsetMap;
 public:
     bool GetOffsetForNavMesh(unsigned meshID, unsigned& offset);
 };
 
 // src: PC_PDB_2019 0x14251fe70
 bool BSPathingLOSMap::GetOffsetForNavMesh(unsigned aNavMeshID, unsigned& aRetOffset) {
-    return offsets.GetAt(aNavMeshID, aRetOffset);
+    return NavMeshToOffsetMap.GetAt(aNavMeshID, aRetOffset);
 }
 }   // namespace ns_BSPathingLOSMap_GetOffsetForNavMesh
 
@@ -641,28 +641,28 @@ void BSPathingLOSMap_ClearUnseenTriangles(BSPathingLOSMap* object)
 namespace ns_BSPathingLOSMap_IsNavMeshInMap {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct Entry { uint32_t key; Entry* next; };
+struct BSTScatterTableEntry_unsigned_int_unsigned_int { uint32_t Key; BSTScatterTableEntry_unsigned_int_unsigned_int* pNext; };
 
-struct Table {
+struct BSTDefaultScatterTable_unsigned_int_unsigned_int {
     uint8_t pad0[0x4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pTerminator;
     uint8_t pad18[0x8];
-    Entry* entries;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pTable;
 
-    __forceinline Entry* find(const uint32_t& key)
+    __forceinline BSTScatterTableEntry_unsigned_int_unsigned_int* find(const uint32_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_unsigned_int_unsigned_int* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_unsigned_int_unsigned_int* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -671,7 +671,7 @@ struct Table {
 
 struct Owner {
     uint8_t pad0[0x8];
-    Table table;
+    BSTDefaultScatterTable_unsigned_int_unsigned_int table;
 };
 
 // src: reasoned name (hash-table membership test)

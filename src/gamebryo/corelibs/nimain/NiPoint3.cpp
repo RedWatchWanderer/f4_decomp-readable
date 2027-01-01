@@ -229,20 +229,20 @@ struct SubObject
     virtual void unknown018();
     virtual void unknown020();
     virtual uint64_t DoRead(uint64_t value, uint64_t count);
-    uint64_t total;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct Object
 {
     uint8_t unknown000[0x398];
-    SubObject* unknown398;
+    SubObject* m_pkIstr;
 };
 
 void NiStreamLoadBinary_float_NiStream(Object* kStream, uint64_t value)
 {
-    SubObject* subObject = kStream->unknown398;
+    SubObject* subObject = kStream->m_pkIstr;
     uint64_t result = subObject->DoRead(value, 4);
-    subObject->total += result;
+    subObject->m_uiAbsoluteCurrentPos += result;
 }
 
 // @f4 0x141b8fd90  gamebryo/corelibs/nimain/NiStream.inl:48
@@ -260,17 +260,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x3a0];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkOstr;
 
     void NiStreamSaveBinary_float(void* buffer);
 };
 
 // Reads 4 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_float(void* value)
+void NiStream::NiStreamSaveBinary_float(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
 }
 }   // namespace ns_NiStreamSaveBinary_float_NiPoint3

@@ -265,8 +265,8 @@ extern BSContainer::ForEachResult Main_lambda_774c3124_operator_call(const HighA
 
 struct HighActorSortLambda {
     float* pfSqMaxDist;
-    Main* pThis;
-    HighActorSortLambda(float& afDist, Main* apThis) : pfSqMaxDist(&afDist), pThis(apThis) {}
+    Main* __this;
+    HighActorSortLambda(float& afDist, Main* apThis) : pfSqMaxDist(&afDist), __this(apThis) {}
     // Forced inline: wrapper forwards operator() to the same-TU lambda body at 0x140d41ab0 with no extra call.
     __forceinline BSContainer::ForEachResult operator()(ActorHandle& ahActor) const {
         return Main_lambda_774c3124_operator_call(this, ahActor);
@@ -374,7 +374,7 @@ BSContainer::ForEachResult Main_lambda_774c3124_operator_call(const HighActorSor
         fDistSq -= fHalf * fHalf;
         float fClamped = (fDistSq < 1.0f) ? 1.0f : fDistSq;
         if (fClamped < *self->pfSqMaxDist)
-            BSTArray_Add_BSTTuple_float_BSPointerHandle_Actor(&self->pThis->sortedVisibleHighActorsA, fClamped, ahActor);
+            BSTArray_Add_BSTTuple_float_BSPointerHandle_Actor(&self->__this->sortedVisibleHighActorsA, fClamped, ahActor);
     }
     return BSContainer::Continue;
 }
@@ -398,17 +398,17 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : pObject(0) {}
-    NiPointer(T* apObj, int) : pObject(apObj) {}
+    NiPointer() : m_pObject(0) {}
+    NiPointer(T* apObj, int) : m_pObject(apObj) {}
     ~NiPointer()
     {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
 
-    T* pObject;
+    T* m_pObject;
 };
 
 namespace BSContainer
@@ -443,7 +443,7 @@ class NiAVObject
 public:
     void* pVtable;
     unsigned char pad_008[0x100];
-    unsigned long long uiFlags;   // 0x108
+    unsigned long long m_uFlags;   // 0x108
 };
 
 // The animation graph holder's variable lookups, read through its vtable.  src: PC_PDB_2019 (IAnimationGraphManagerHolder)
@@ -492,8 +492,8 @@ struct AnyActorVisibleFunctor
     {
         ActorHandle handle = arHandle;
         NiPointer<Actor> spActor = GetActorFromHandle(handle);
-        rbVisible = spActor && static_cast<PlayerCharacter*>(spActor.pObject)->Get3D() &&
-                    !static_cast<bool>((reinterpret_cast<NiAVObject*>(static_cast<PlayerCharacter*>(spActor.pObject)->Get3D())->uiFlags >> 39) & 1);
+        rbVisible = spActor && static_cast<PlayerCharacter*>(spActor.m_pObject)->Get3D() &&
+                    !static_cast<bool>((reinterpret_cast<NiAVObject*>(static_cast<PlayerCharacter*>(spActor.m_pObject)->Get3D())->m_uFlags >> 39) & 1);
         return rbVisible ? BSContainer::FER_STOP : BSContainer::FER_CONTINUE;
     }
 
@@ -566,8 +566,8 @@ public:
     static void RenderOcclusionMap();
 
     unsigned char pad_000[0x80];
-    BSGeometry* pCurrentPrecip;   // 0x80
-    BSGeometry* pLastPrecip;      // 0x88
+    BSGeometry* spCurrentPrecip;   // 0x80
+    BSGeometry* spLastPrecip;      // 0x88
 };
 
 // src: PC_PDB_2019 (Sky)
@@ -804,7 +804,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
     bool bfirstPersonInWorld = false;
     pPlayer_2->GetGraphVariableBool(0x11, bfirstPersonInWorld);
 
-    bool bUpdateCameraFOV = !(reinterpret_cast<NiAVObject*>(pPlayer_2->Get3D(true))->uiFlags & 1) &&
+    bool bUpdateCameraFOV = !(reinterpret_cast<NiAVObject*>(pPlayer_2->Get3D(true))->m_uFlags & 1) &&
                             !UI::QInstance()->GetMenuOpen(InterfaceStrings::QMainMenu()) &&
                             !BSTSingletonSDMBase_pinstanceS_PlayerCamera->QCameraEquals(3);
 
@@ -829,7 +829,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
 
     bool anyActorsVisible;
     NiAVObject* pPlayer3D = reinterpret_cast<NiAVObject*>(pPlayer_2->Get3D(false));
-    if (pPlayer3D && !static_cast<bool>(pPlayer3D->uiFlags & 1) && !static_cast<bool>((pPlayer3D->uiFlags >> 39) & 1)) {
+    if (pPlayer3D && !static_cast<bool>(pPlayer3D->m_uFlags & 1) && !static_cast<bool>((pPlayer3D->m_uFlags >> 39) & 1)) {
         anyActorsVisible = true;
     } else {
         anyActorsVisible = false;
@@ -893,7 +893,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
     DrawWorld::SetLensFlareRenderFunc(BSImagespaceShaderLensFlare::RenderLensFlare);
     DrawWorld_SetOcclusionMapRenderFunc(Precipitation::RenderOcclusionMap);
     DrawWorld::SetRainOcclusion(Precipitation_bRainOcclusion && 0.0f < BSShaderManager_St[0xbf] &&
-                                (Main_pSky->pPrecip->pCurrentPrecip || Main_pSky->pPrecip->pLastPrecip));
+                                (Main_pSky->pPrecip->spCurrentPrecip || Main_pSky->pPrecip->spLastPrecip));
     DrawWorld::SetRainDirection(Precipitation_kRainDirection);
     float fRainDistance = Precipitation_fCurrentCubeSize * 0.5f;
     DrawWorld::SetRainDistance(fRainDistance);

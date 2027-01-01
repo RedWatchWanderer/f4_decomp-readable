@@ -21,18 +21,18 @@ void InitializeFieldsFromArgumentAt0And10And18And8(HeapBlock* fields, uint64_t v
 // @f4 0x141b1f610  bscore/HeapBlocks.cpp:43
 class Slot {
 public:
-    uint64_t tag;
-    uint64_t first;
-    uint64_t second;
-    uint64_t third;
+    uint64_t uiMemSize;
+    uint64_t pPrevious;
+    uint64_t FreeOrUsed;
+    uint64_t pNextFree;
 };
 
 void HeapBlock_InitAsFree(Slot* obj, uint64_t value)
 {
-    obj->tag = value | 0x4000000000000000ULL;
-    obj->second = 0;
-    obj->third = 0;
-    obj->first = 0;
+    obj->uiMemSize = value | 0x4000000000000000ULL;
+    obj->FreeOrUsed = 0;
+    obj->pNextFree = 0;
+    obj->pPrevious = 0;
 }
 
 // @f4 0x141b1f640  bscore/HeapBlocks.cpp:69
@@ -153,40 +153,40 @@ struct HeapBlock {
   HeapBlock *previous;
 };
 struct FreeListBlock : HeapBlock {
-  FreeListBlock *prev, *next;
+  FreeListBlock *FreeOrUsed, *pNextFree;
   void unlink() {
-    FreeListBlock *p = prev, *n = next;
+    FreeListBlock *p = FreeOrUsed, *n = pNextFree;
     if (p)
-      p->next = n;
+      p->pNextFree = n;
     if (n)
-      n->prev = p;
-    prev = 0;
-    next = 0;
+      n->FreeOrUsed = p;
+    FreeOrUsed = 0;
+    pNextFree = 0;
   }
 };
-struct FreeTreeNode : FreeListBlock {
-  unsigned __int64 parentAndColor;
-  FreeTreeNode *left, *right;
-  FreeTreeNode **rootSlot;
+struct HeapBlockFreeHead : FreeListBlock {
+  unsigned __int64 uiParentPtrAndBlackBit;
+  HeapBlockFreeHead *pLeftChild, *pRightChild;
+  HeapBlockFreeHead **ppRoot;
 
-  bool black() const { return (parentAndColor & 1) != 0; }
+  bool black() const { return (uiParentPtrAndBlackBit & 1) != 0; }
   void color(bool value) {
     if (value)
-      parentAndColor |= 1;
+      uiParentPtrAndBlackBit |= 1;
     else
-      parentAndColor &= ~1ull;
+      uiParentPtrAndBlackBit &= ~1ull;
   }
-  FreeTreeNode *parent() const {
-    return reinterpret_cast<FreeTreeNode *>(parentAndColor & ~1ull);
+  HeapBlockFreeHead *parent() const {
+    return reinterpret_cast<HeapBlockFreeHead *>(uiParentPtrAndBlackBit & ~1ull);
   }
-  void parent(FreeTreeNode *p) {
-    parentAndColor &= 1;
-    parentAndColor |= reinterpret_cast<unsigned __int64>(p);
+  void parent(HeapBlockFreeHead *p) {
+    uiParentPtrAndBlackBit &= 1;
+    uiParentPtrAndBlackBit |= reinterpret_cast<unsigned __int64>(p);
   }
 };
-extern void ReplaceTreeNode(FreeTreeNode **, FreeTreeNode *, FreeTreeNode *);
-extern bool RebalanceAfterRemove_LeftRight(FreeTreeNode **, FreeTreeNode *&, FreeTreeNode *&);
-extern bool RebalanceAfterRemove_RightLeft(FreeTreeNode **, FreeTreeNode *&, FreeTreeNode *&);
+extern void ReplaceTreeNode(HeapBlockFreeHead **, HeapBlockFreeHead *, HeapBlockFreeHead *);
+extern bool RebalanceAfterRemove_LeftRight(HeapBlockFreeHead **, HeapBlockFreeHead *&, HeapBlockFreeHead *&);
+extern bool RebalanceAfterRemove_RightLeft(HeapBlockFreeHead **, HeapBlockFreeHead *&, HeapBlockFreeHead *&);
 
 // src: MemoryHeap teardown removes a free block from its list or tree.
 void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
@@ -194,63 +194,63 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
     entry->unlink();
     return;
   }
-  FreeTreeNode *block = static_cast<FreeTreeNode *>(entry);
-  FreeTreeNode **rootSlot = block->rootSlot;
-  if (block->next) {
-    ReplaceTreeNode(rootSlot, block, static_cast<FreeTreeNode *>(block->next));
+  HeapBlockFreeHead *block = static_cast<HeapBlockFreeHead *>(entry);
+  HeapBlockFreeHead **rootSlot = block->ppRoot;
+  if (block->pNextFree) {
+    ReplaceTreeNode(rootSlot, block, static_cast<HeapBlockFreeHead *>(block->pNextFree));
     block->unlink();
     return;
   }
-  if (block->prev) {
-    ReplaceTreeNode(rootSlot, block, static_cast<FreeTreeNode *>(block->prev));
+  if (block->FreeOrUsed) {
+    ReplaceTreeNode(rootSlot, block, static_cast<HeapBlockFreeHead *>(block->FreeOrUsed));
     block->unlink();
     return;
   }
-  FreeTreeNode *replacement = block;
+  HeapBlockFreeHead *replacement = block;
   bool removedBlack = block->black();
-  FreeTreeNode *child, *parent;
-  FreeTreeNode *nextChild, *pparent;
-  FreeTreeNode *left = block->left, *right;
+  HeapBlockFreeHead *child, *parent;
+  HeapBlockFreeHead *nextChild, *pparent;
+  HeapBlockFreeHead *left = block->pLeftChild, *right;
   if (!left)
-    nextChild = child = block->right;
-  else if (!(right = block->right))
+    nextChild = child = block->pRightChild;
+  else if (!(right = block->pRightChild))
     nextChild = child = left;
   else {
     replacement = right;
-    while (replacement->left)
-      replacement = replacement->left;
-    nextChild = child = replacement->right;
+    while (replacement->pLeftChild)
+      replacement = replacement->pLeftChild;
+    nextChild = child = replacement->pRightChild;
   }
   if (replacement == block) {
     pparent = parent = block->parent();
     if (child)
       child->parent(parent);
     if (parent) {
-      if (block == parent->left)
-        parent->left = child;
+      if (block == parent->pLeftChild)
+        parent->pLeftChild = child;
       else
-        parent->right = child;
+        parent->pRightChild = child;
     } else
       *rootSlot = child;
   } else {
     left->parent(replacement);
-    replacement->left = left;
+    replacement->pLeftChild = left;
     if (right == replacement)
       pparent = parent = replacement;
     else {
       pparent = parent = replacement->parent();
       if (child)
         child->parent(parent);
-      parent->left = child;
-      replacement->right = right;
+      parent->pLeftChild = child;
+      replacement->pRightChild = right;
       right->parent(replacement);
     }
-    FreeTreeNode *oldParent = block->parent();
+    HeapBlockFreeHead *oldParent = block->parent();
     if (oldParent) {
-      if (block == oldParent->left)
-        oldParent->left = replacement;
+      if (block == oldParent->pLeftChild)
+        oldParent->pLeftChild = replacement;
       else
-        oldParent->right = replacement;
+        oldParent->pRightChild = replacement;
     } else
       *rootSlot = replacement;
     replacement->parent(oldParent);
@@ -264,7 +264,7 @@ void HeapBlockFreeHead_TreeRemove(FreeListBlock *entry) {
     // recoloring.
     bool done = false;
     while (!done && child != *rootSlot && (!child || child->black())) {
-      if (child == parent->left)
+      if (child == parent->pLeftChild)
         done = RebalanceAfterRemove_LeftRight(rootSlot, nextChild, pparent);
       else
         done = RebalanceAfterRemove_RightLeft(rootSlot, nextChild, pparent);
@@ -288,10 +288,10 @@ public:
     // Finds the smallest block whose key is at least `key`.  src: PC_PDB_2019 0x141b1f9f0
     static HeapBlockFreeHead* TreeSearch(HeapBlockFreeHead* node, uint64_t key);
 
-    uint64_t m_uField0;            // +0x00
+    uint64_t uiMemSize;            // +0x00
     uint8_t m_pad008[0x20];
-    HeapBlockFreeHead* m_pLeft;    // +0x28
-    HeapBlockFreeHead* m_pRight;   // +0x30
+    HeapBlockFreeHead* pLeftChild;    // +0x28
+    HeapBlockFreeHead* pRightChild;   // +0x30
 };
 
 // Best-fit lookup: the smallest key at or above `key`.
@@ -305,7 +305,7 @@ HeapBlockFreeHead* HeapBlockFreeHead::TreeSearch(HeapBlockFreeHead* node, uint64
         if (best == key)
             break;
 
-        uint64_t k = node->m_uField0 & 0x1fffffffffffffffULL;
+        uint64_t k = node->uiMemSize & 0x1fffffffffffffffULL;
 
         if (key <= k && k < best)
         {
@@ -314,9 +314,9 @@ HeapBlockFreeHead* HeapBlockFreeHead::TreeSearch(HeapBlockFreeHead* node, uint64
         }
 
         if (key < k)
-            node = node->m_pLeft;
+            node = node->pLeftChild;
         else if (key > k)
-            node = node->m_pRight;
+            node = node->pRightChild;
     }
 
     return found;
@@ -344,46 +344,46 @@ void HeapBlockFreeHead_GetSuccessor(void)
 namespace ns_ReplaceTreeNode {
 struct Tree_141b1fa70;
 
-struct Node_141b1fa70
+struct HeapBlockFreeHead
 {
-    uint64_t header;            // 0x00: top bit = linked flag
+    uint64_t uiMemSize;            // 0x00: top bit = linked flag
     char pad08[0x18];
-    uint64_t parentAndColor;    // 0x20
-    Node_141b1fa70* left;       // 0x28
-    Node_141b1fa70* right;      // 0x30
-    Tree_141b1fa70* tree;       // 0x38
+    uint64_t uiParentPtrAndBlackBit;    // 0x20
+    HeapBlockFreeHead* pLeftChild;       // 0x28
+    HeapBlockFreeHead* pRightChild;      // 0x30
+    Tree_141b1fa70* ppRoot;       // 0x38
 
-    bool IsRed() const { return (parentAndColor & 1) != 0; }
-    Node_141b1fa70* Parent() const { return (Node_141b1fa70*)(parentAndColor & ~(uint64_t)1); }
-    void SetColor(bool red) { parentAndColor = red ? (parentAndColor | 1) : (parentAndColor & ~(uint64_t)1); }
-    void SetParent(Node_141b1fa70* p) { parentAndColor = (parentAndColor & 1) | (uint64_t)p; }
+    bool IsRed() const { return (uiParentPtrAndBlackBit & 1) != 0; }
+    HeapBlockFreeHead* Parent() const { return (HeapBlockFreeHead*)(uiParentPtrAndBlackBit & ~(uint64_t)1); }
+    void SetColor(bool red) { uiParentPtrAndBlackBit = red ? (uiParentPtrAndBlackBit | 1) : (uiParentPtrAndBlackBit & ~(uint64_t)1); }
+    void SetParent(HeapBlockFreeHead* p) { uiParentPtrAndBlackBit = (uiParentPtrAndBlackBit & 1) | (uint64_t)p; }
 };
 
 struct Tree_141b1fa70
 {
-    Node_141b1fa70* root;
+    HeapBlockFreeHead* root;
 };
 
-void ReplaceTreeNode(Tree_141b1fa70* arpTreeRoot, Node_141b1fa70* apOldNode, Node_141b1fa70* apNewBlock)
+void ReplaceTreeNode(Tree_141b1fa70* arpTreeRoot, HeapBlockFreeHead* apOldNode, HeapBlockFreeHead* apNewBlock)
 {
-    apNewBlock->header |= 0x8000000000000000ULL;
+    apNewBlock->uiMemSize |= 0x8000000000000000ULL;
     apNewBlock->SetColor(apOldNode->IsRed());
-    Node_141b1fa70* parent = apOldNode->Parent();
+    HeapBlockFreeHead* parent = apOldNode->Parent();
     apNewBlock->SetParent(parent);
     if (!parent)
         arpTreeRoot->root = apNewBlock;
-    else if (parent->left == apOldNode)
-        parent->left = apNewBlock;
+    else if (parent->pLeftChild == apOldNode)
+        parent->pLeftChild = apNewBlock;
     else
-        parent->right = apNewBlock;
-    apNewBlock->left = apOldNode->left;
-    if (apNewBlock->left)
-        apNewBlock->left->SetParent(apNewBlock);
-    apNewBlock->right = apOldNode->right;
-    if (apNewBlock->right)
-        apNewBlock->right->SetParent(apNewBlock);
-    apNewBlock->tree = arpTreeRoot;
-    apOldNode->header &= 0x7fffffffffffffffULL;
+        parent->pRightChild = apNewBlock;
+    apNewBlock->pLeftChild = apOldNode->pLeftChild;
+    if (apNewBlock->pLeftChild)
+        apNewBlock->pLeftChild->SetParent(apNewBlock);
+    apNewBlock->pRightChild = apOldNode->pRightChild;
+    if (apNewBlock->pRightChild)
+        apNewBlock->pRightChild->SetParent(apNewBlock);
+    apNewBlock->ppRoot = arpTreeRoot;
+    apOldNode->uiMemSize &= 0x7fffffffffffffffULL;
 }
 }   // namespace ns_ReplaceTreeNode
 
@@ -429,46 +429,46 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt20(const uintptr_t* node) {
 // @f4 0x141b1fb90  bscore/HeapBlocks.cpp:440
 namespace ns_Iterate_RightLeft {
 // A node of a binary search tree. The parent link carries a flag in its lowest bit.
-struct TreeNode
+struct HeapBlockFreeHead
 {
-    uint64_t pChange;
-    uint64_t RefCount;
-    uint64_t pNative;
-    uint64_t pRenderer;
-    uintptr_t parentAndFlag;
-    TreeNode* left;
-    TreeNode* right;
+    uint64_t uiMemSize;
+    uint64_t pPrevious;
+    uint64_t FreeOrUsed;
+    uint64_t pNextFree;
+    uintptr_t uiParentPtrAndBlackBit;
+    HeapBlockFreeHead* pLeftChild;
+    HeapBlockFreeHead* pRightChild;
 
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndFlag & ~static_cast<uintptr_t>(1)); }
+    HeapBlockFreeHead* GetParent() const { return reinterpret_cast<HeapBlockFreeHead*>(uiParentPtrAndBlackBit & ~static_cast<uintptr_t>(1)); }
 };
 
 // Returns the node that comes just before this one in order: the rightmost node of the left subtree, or else the
 // nearest ancestor reached from its right side.
-TreeNode* Iterate_RightLeft(TreeNode* apNode)
+HeapBlockFreeHead* Iterate_RightLeft(HeapBlockFreeHead* apNode)
 {
-    TreeNode* result = 0;
+    HeapBlockFreeHead* result = 0;
     if (apNode)
     {
-        TreeNode* child = apNode->left;
+        HeapBlockFreeHead* child = apNode->pLeftChild;
         if (child)
         {
-            TreeNode* next = child->right;
+            HeapBlockFreeHead* next = child->pRightChild;
             if (next)
             {
                 do
                 {
                     child = next;
-                    next = next->right;
+                    next = next->pRightChild;
                 } while (next);
                 return child;
             }
             return child;
         }
 
-        TreeNode* parent = apNode->GetParent();
+        HeapBlockFreeHead* parent = apNode->GetParent();
         while (parent && result == 0)
         {
-            if (parent->right == apNode)
+            if (parent->pRightChild == apNode)
             {
                 result = parent;
             }
@@ -721,97 +721,97 @@ bool RebalanceAfterRemove_RightLeft_141b1fdf0(
 
 // @f4 0x141b1ffe0  bscore/HeapBlocks.cpp:318
 namespace ns_ResolveInsertUpwards_LeftRight {
-struct TaggedRBNode_141b1ffe0 {
-    uint64_t entryField0;
-    uint64_t entryField1;
-    uint64_t entryField2;
-    uint64_t entryField3;
-    uintptr_t parentAndColor;
-    TaggedRBNode_141b1ffe0* left;
-    TaggedRBNode_141b1ffe0* right;
+struct HeapBlockFreeHead {
+    uint64_t uiMemSize;
+    uint64_t pPrevious;
+    uint64_t FreeOrUsed;
+    uint64_t pNextFree;
+    uintptr_t uiParentPtrAndBlackBit;
+    HeapBlockFreeHead* pLeftChild;
+    HeapBlockFreeHead* pRightChild;
 
-    TaggedRBNode_141b1ffe0* GetParent() const {
-        return reinterpret_cast<TaggedRBNode_141b1ffe0*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    HeapBlockFreeHead* GetParent() const {
+        return reinterpret_cast<HeapBlockFreeHead*>(uiParentPtrAndBlackBit & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode_141b1ffe0* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(HeapBlockFreeHead* p) {
+        uiParentPtrAndBlackBit &= static_cast<uintptr_t>(1);
+        uiParentPtrAndBlackBit |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~uiParentPtrAndBlackBit & 1) != 0;
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = uiParentPtrAndBlackBit;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        uiParentPtrAndBlackBit = v;
     }
 };
 
-static inline void RotateInner(TaggedRBNode_141b1ffe0*& root, TaggedRBNode_141b1ffe0* node) {
-    TaggedRBNode_141b1ffe0* y = node->right;
-    TaggedRBNode_141b1ffe0* p = node->GetParent();
-    TaggedRBNode_141b1ffe0* yl = y->left;
-    y->left = node;
+static inline void RotateInner(HeapBlockFreeHead*& root, HeapBlockFreeHead* node) {
+    HeapBlockFreeHead* y = node->pRightChild;
+    HeapBlockFreeHead* p = node->GetParent();
+    HeapBlockFreeHead* yl = y->pLeftChild;
+    y->pLeftChild = node;
     node->SetParent(y);
-    node->right = yl;
+    node->pRightChild = yl;
     if (yl != 0) {
         yl->SetParent(node);
     }
     if (p == 0) {
         root = y;
-    } else if (p->left == node) {
-        p->left = y;
+    } else if (p->pLeftChild == node) {
+        p->pLeftChild = y;
     } else {
-        p->right = y;
+        p->pRightChild = y;
     }
     y->SetParent(p);
 }
 
-static inline void RotateOuter(TaggedRBNode_141b1ffe0*& root, TaggedRBNode_141b1ffe0* node) {
-    TaggedRBNode_141b1ffe0* y = node->left;
-    TaggedRBNode_141b1ffe0* p = node->GetParent();
-    TaggedRBNode_141b1ffe0* yr = y->right;
-    y->right = node;
+static inline void RotateOuter(HeapBlockFreeHead*& root, HeapBlockFreeHead* node) {
+    HeapBlockFreeHead* y = node->pLeftChild;
+    HeapBlockFreeHead* p = node->GetParent();
+    HeapBlockFreeHead* yr = y->pRightChild;
+    y->pRightChild = node;
     node->SetParent(y);
-    node->left = yr;
+    node->pLeftChild = yr;
     if (yr != 0) {
         yr->SetParent(node);
     }
     if (p == 0) {
         root = y;
-    } else if (p->right == node) {
-        p->right = y;
+    } else if (p->pRightChild == node) {
+        p->pRightChild = y;
     } else {
-        p->left = y;
+        p->pLeftChild = y;
     }
     y->SetParent(p);
 }
 
 // src: reasoned name (intrusive red-black tree insert fixup, left case)
-bool FixupTaggedRBInsertLeft_141b1ffe0(TaggedRBNode_141b1ffe0*& arpTreeRoot, TaggedRBNode_141b1ffe0*& apNode, TaggedRBNode_141b1ffe0*& apParent, TaggedRBNode_141b1ffe0* apGrandparent) {
-    TaggedRBNode_141b1ffe0* uncle = apGrandparent->right;
+bool FixupTaggedRBInsertLeft_141b1ffe0(HeapBlockFreeHead*& arpTreeRoot, HeapBlockFreeHead*& apNode, HeapBlockFreeHead*& apParent, HeapBlockFreeHead* apGrandparent) {
+    HeapBlockFreeHead* uncle = apGrandparent->pRightChild;
     if (uncle != 0 && uncle->IsRed()) {
-        apParent->parentAndColor |= 1;
-        uncle->parentAndColor |= 1;
+        apParent->uiParentPtrAndBlackBit |= 1;
+        uncle->uiParentPtrAndBlackBit |= 1;
         apParent = apGrandparent->GetParent();
         if (apParent == 0) {
             return true;
         }
         apNode = apGrandparent;
-        apGrandparent->parentAndColor &= ~static_cast<uintptr_t>(1);
-        return (apParent->parentAndColor & 1) ? true : false;
+        apGrandparent->uiParentPtrAndBlackBit &= ~static_cast<uintptr_t>(1);
+        return (apParent->uiParentPtrAndBlackBit & 1) ? true : false;
     } else {
-        if (apNode == apParent->right) {
+        if (apNode == apParent->pRightChild) {
             RotateInner(arpTreeRoot, apParent);
-            TaggedRBNode_141b1ffe0* tmp = apParent;
+            HeapBlockFreeHead* tmp = apParent;
             apParent = apNode;
             apNode = tmp;
         }
-        apParent->parentAndColor |= 1;
+        apParent->uiParentPtrAndBlackBit |= 1;
         apGrandparent->SetBlackMasked(false);
         RotateOuter(arpTreeRoot, apGrandparent);
         return true;
@@ -821,97 +821,97 @@ bool FixupTaggedRBInsertLeft_141b1ffe0(TaggedRBNode_141b1ffe0*& arpTreeRoot, Tag
 
 // @f4 0x141b20130  bscore/HeapBlocks.cpp:318
 namespace ns_ResolveInsertUpwards_RightLeft {
-struct TaggedRBNode {
-    uint64_t entryField0;
-    uint64_t entryField1;
-    uint64_t entryField2;
-    uint64_t entryField3;
-    uintptr_t parentAndColor;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
+struct HeapBlockFreeHead {
+    uint64_t uiMemSize;
+    uint64_t pPrevious;
+    uint64_t FreeOrUsed;
+    uint64_t pNextFree;
+    uintptr_t uiParentPtrAndBlackBit;
+    HeapBlockFreeHead* pLeftChild;
+    HeapBlockFreeHead* pRightChild;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    HeapBlockFreeHead* GetParent() const {
+        return reinterpret_cast<HeapBlockFreeHead*>(uiParentPtrAndBlackBit & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(HeapBlockFreeHead* p) {
+        uiParentPtrAndBlackBit &= static_cast<uintptr_t>(1);
+        uiParentPtrAndBlackBit |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~uiParentPtrAndBlackBit & 1) != 0;
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = uiParentPtrAndBlackBit;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        uiParentPtrAndBlackBit = v;
     }
 };
 
-static inline void RotateInner(TaggedRBNode*& root, TaggedRBNode* node) {
-    TaggedRBNode* y = node->left;
-    TaggedRBNode* p = node->GetParent();
-    TaggedRBNode* yl = y->right;
-    y->right = node;
+static inline void RotateInner(HeapBlockFreeHead*& root, HeapBlockFreeHead* node) {
+    HeapBlockFreeHead* y = node->pLeftChild;
+    HeapBlockFreeHead* p = node->GetParent();
+    HeapBlockFreeHead* yl = y->pRightChild;
+    y->pRightChild = node;
     node->SetParent(y);
-    node->left = yl;
+    node->pLeftChild = yl;
     if (yl != 0) {
         yl->SetParent(node);
     }
     if (p == 0) {
         root = y;
-    } else if (p->right == node) {
-        p->right = y;
+    } else if (p->pRightChild == node) {
+        p->pRightChild = y;
     } else {
-        p->left = y;
+        p->pLeftChild = y;
     }
     y->SetParent(p);
 }
 
-static inline void RotateOuter(TaggedRBNode*& root, TaggedRBNode* node) {
-    TaggedRBNode* y = node->right;
-    TaggedRBNode* p = node->GetParent();
-    TaggedRBNode* yr = y->left;
-    y->left = node;
+static inline void RotateOuter(HeapBlockFreeHead*& root, HeapBlockFreeHead* node) {
+    HeapBlockFreeHead* y = node->pRightChild;
+    HeapBlockFreeHead* p = node->GetParent();
+    HeapBlockFreeHead* yr = y->pLeftChild;
+    y->pLeftChild = node;
     node->SetParent(y);
-    node->right = yr;
+    node->pRightChild = yr;
     if (yr != 0) {
         yr->SetParent(node);
     }
     if (p == 0) {
         root = y;
-    } else if (p->left == node) {
-        p->left = y;
+    } else if (p->pLeftChild == node) {
+        p->pLeftChild = y;
     } else {
-        p->right = y;
+        p->pRightChild = y;
     }
     y->SetParent(p);
 }
 
 // src: reasoned name (intrusive red-black tree insert fixup, right case)
-bool FixupTaggedRBInsertRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& apNode, TaggedRBNode*& apParent, TaggedRBNode* apGrandparent) {
-    TaggedRBNode* uncle = apGrandparent->left;
+bool FixupTaggedRBInsertRight(HeapBlockFreeHead*& arpTreeRoot, HeapBlockFreeHead*& apNode, HeapBlockFreeHead*& apParent, HeapBlockFreeHead* apGrandparent) {
+    HeapBlockFreeHead* uncle = apGrandparent->pLeftChild;
     if (uncle != 0 && uncle->IsRed()) {
-        apParent->parentAndColor |= 1;
-        uncle->parentAndColor |= 1;
+        apParent->uiParentPtrAndBlackBit |= 1;
+        uncle->uiParentPtrAndBlackBit |= 1;
         apParent = apGrandparent->GetParent();
         if (apParent == 0) {
             return true;
         }
         apNode = apGrandparent;
-        apGrandparent->parentAndColor &= ~static_cast<uintptr_t>(1);
-        return (apParent->parentAndColor & 1) ? true : false;
+        apGrandparent->uiParentPtrAndBlackBit &= ~static_cast<uintptr_t>(1);
+        return (apParent->uiParentPtrAndBlackBit & 1) ? true : false;
     } else {
-        if (apNode == apParent->left) {
+        if (apNode == apParent->pLeftChild) {
             RotateInner(arpTreeRoot, apParent);
-            TaggedRBNode* tmp = apParent;
+            HeapBlockFreeHead* tmp = apParent;
             apParent = apNode;
             apNode = tmp;
         }
-        apParent->parentAndColor |= 1;
+        apParent->uiParentPtrAndBlackBit |= 1;
         apGrandparent->SetBlackMasked(false);
         RotateOuter(arpTreeRoot, apGrandparent);
         return true;

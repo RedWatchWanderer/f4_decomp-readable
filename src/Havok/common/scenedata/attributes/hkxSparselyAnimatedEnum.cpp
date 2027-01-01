@@ -28,7 +28,7 @@ private:
     unsigned __int64 m_stringAndFlag;
 };
 
-struct hkxEnumItem
+struct hkxEnum_Item
 {
     int m_value;          // 0x00
     int m_unknown04;      // 0x04
@@ -41,7 +41,7 @@ class hkArray
 public:
     T* m_data;    // 0x00
     int m_size;   // 0x08
-    int m_capacity; // 0x0c
+    int m_capacityAndFlags; // 0x0c
 };
 
 class hkxEnum : public hkReferencedObject
@@ -50,7 +50,7 @@ public:
     // src: PC_PDB_2019 0x141ab84f0
     hkResult getNameOfValue(int val, const char** name) const;
 private:
-    hkArray<hkxEnumItem, hkContainerHeapAllocator> m_items; // 0x10
+    hkArray<hkxEnum_Item, hkContainerHeapAllocator> m_items; // 0x10
 };
 
 hkResult hkxEnum::getNameOfValue(int val, const char** name) const

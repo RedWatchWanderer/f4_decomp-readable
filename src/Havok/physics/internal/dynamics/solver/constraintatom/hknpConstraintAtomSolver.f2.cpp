@@ -27,7 +27,7 @@ protected:
 public:
     const Block* m_currentBlock;
     const unsigned char* m_currentByteLocation;
-    int m_numElementsToRead;
+    int m_numElementsToReadInOtherBlocks;
     int m_numElementsToReadInThisBlock;
     const unsigned char* advanceAndAccessNext(int size) {
         if (--m_numElementsToReadInThisBlock > 0) {
@@ -42,16 +42,16 @@ class Writer {
 protected:
     void* allocateAndAccessNewBlock();
 public:
-    void* m_stream;
+    void* m_blockStream;
     Block* m_currentBlock;
     int m_currentByteLocation;
-    int m_numElementsInBlock;
+    int m_currentBlockNumElems;
     void* reserve(int size) {
         void* result;
         if (m_currentByteLocation + size <= 4064) result = m_currentBlock->m_data + m_currentByteLocation;
         else result = allocateAndAccessNewBlock();
         m_currentByteLocation += size;
-        ++m_numElementsInBlock;
+        ++m_currentBlockNumElems;
         return result;
     }
 };
@@ -126,17 +126,17 @@ struct ConstraintCommand {
     ConstraintId m_constraintId; unsigned int m_schemaIndex; unsigned long long m_reserved18;
 };
 struct ExportAccumulators {
-    const hknpSolverVelocity* m_velA; const hknpSolverVelocity* m_velB;
-    const hknpSolverSumVelocity* m_sumA; const hknpSolverSumVelocity* m_sumB;
+    const hknpSolverVelocity* solverVelA; const hknpSolverVelocity* solverVelB;
+    const hknpSolverSumVelocity* solverSumVelA; const hknpSolverSumVelocity* solverSumVelB;
     hkVector4f m_linearVelA, m_angularVelA, m_invInertiaAndMassA;
     hkVector4f m_linearA, m_angularA;
     hkVector4f m_linearVelB, m_angularVelB, m_invInertiaAndMassB;
     hkVector4f m_linearB, m_angularB;
-    bool m_initialized;
+    bool isLoaded;
 };
 static_assert(offsetof(ExportAccumulators,m_angularA)==0x60,"angular A");
 static_assert(offsetof(ExportAccumulators,m_angularB)==0xb0,"angular B");
-static_assert(offsetof(ExportAccumulators,m_initialized)==0xc0,"cache flag");
+static_assert(offsetof(ExportAccumulators,isLoaded)==0xc0,"cache flag");
 // ExportAccumulators::use reads solver info and the integration factor.
 void ExportAccumulators_use(ExportAccumulators*, const hknpSolverInfo*, const hkSimdFloat32*);
 
@@ -211,11 +211,11 @@ void hknpConstraintAtomSolver::exportImpl(const hknpSimulationThreadContext* tl,
         void* const constraintRuntime = header->m_runtime;
         const unsigned int idB = header->m_solverIdB;
         const hkUlong flipped = header->m_flipped;
-        accums.m_velA = solverVel[flipped] + idA;
-        accums.m_velB = solverVel[1 - flipped] + idB;
-        accums.m_sumA = solverSumVel[flipped] + idA;
-        accums.m_sumB = solverSumVel[1 - flipped] + idB;
-        accums.m_initialized = false;
+        accums.solverVelA = solverVel[flipped] + idA;
+        accums.solverVelB = solverVel[1 - flipped] + idB;
+        accums.solverSumVelA = solverSumVel[flipped] + idA;
+        accums.solverSumVelB = solverSumVel[1 - flipped] + idB;
+        accums.isLoaded = false;
         const unsigned char* schemas;
         unsigned char* runtime;
         switch (reinterpret_cast<hkUlong>(constraintRuntime))

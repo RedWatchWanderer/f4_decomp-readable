@@ -182,18 +182,18 @@ namespace BShkbHkxDB
         uint64_t unk030;  // 030
         uint64_t unk038;  // 038
         uint64_t unk040;  // 040
-        uint64_t unk048;  // 048
+        uint64_t StateMachineTemplateMap_pTerminator;  // 048
         uint64_t unk050;  // 050
-        uint64_t unk058;  // 058
-        uint64_t unk060;  // 060
+        uint64_t StateMachineTemplateMap_pTable;  // 058
+        uint64_t HandleA_pBuffer;  // 060
         uint64_t unk068;  // 068
         uint64_t unk070;  // 070
         uint64_t unk078;  // 078
         uint64_t unk080;  // 080
         uint64_t unk088;  // 088
-        uint64_t unk090;  // 090
+        uint64_t mNameToVariableID_pTerminator;  // 090
         uint64_t unk098;  // 098
-        uint64_t unk0A0;  // 0A0
+        uint64_t mNameToVariableID_pTable;  // 0A0
         BSTHashMap<BSFixedString, int> eventNameToID;  // A8  src: reasoned name
     };
 }
@@ -266,7 +266,7 @@ public:
     uint64_t unk340;  // 340
     uint64_t unk348;  // 348
     uint64_t fInterpolationTimeOffsetA;  // 350
-    uint64_t unk358;  // 358
+    uint64_t SwapDataLock;  // 358
     uint64_t ProjectName_pData;  // 360
     uint64_t ProjectHandle_pEntry;  // 368
     BShkbHkxDB::ProjectDBData* pProjectDBData;  // 370  src: reasoned name
@@ -382,7 +382,7 @@ struct NiControllerSequence;
 struct BGSGamebryoSequenceGenerator
 {
     uint8_t pad0[0x30];
-    NiControllerSequence* seq;
+    NiControllerSequence* m_userData;
     uint8_t pad38[0x50];
     char* m_pSequence;
     uint8_t pad90[0x25];
@@ -445,22 +445,22 @@ struct NiControllerManager
     uint8_t pad0[0x10];
     uint16_t m_uFlags;
     uint8_t pad12[0x4e];
-    NiController** m_controllers;
+    NiController** m_kActiveSequences_m_pBase;
     uint32_t pad68;
-    uint32_t m_controllerCount;
+    uint32_t m_kActiveSequences_m_uiUsed;
 };
 
 struct NiControllerSequence
 {
     uint8_t pad0[0x8];
-    long refCount;
+    long m_uiRefCount;
     uint8_t padc[0x34];
     int m_eCycleType;
     float m_fFrequency;
     float m_fBeginKeyTime;
     float m_fEndKeyTime;
     uint8_t pad50[0x1c];
-    uint32_t m_uState;
+    uint32_t m_fOffset;
 };
 
 void* BSFixedString_ctor_char(void*, const char*);
@@ -480,12 +480,12 @@ extern "C" uint8_t NiControllerSequence_Activate(NiControllerSequence*, uint8_t,
 
 struct Lambda
 {
-    BGSGamebryoSequenceGenerator* pGen;
-    BShkbAnimationGraph** ppGraph;
-    float* pDuration;
-    void* pThis;
-    void* pEvents;
-    uint8_t* pFound;
+    BGSGamebryoSequenceGenerator* arGamebryoSequenceGenerator;
+    BShkbAnimationGraph** panimGraph;
+    float* arfSequenceLength;
+    void* __this;
+    void* arEventA;
+    uint8_t* breturnVal;
 
     int BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call(NiAVObject* apObj) const;
 };
@@ -493,28 +493,28 @@ struct Lambda
 int Lambda::BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call(NiAVObject* apObj) const
 {
     NiControllerManager* mgr = NiControllerManager_GetNiControllerManager(apObj);
-    NiControllerSequence* seq = mgr ? NiControllerManager_GetSequenceByName(mgr, BSFixedString_ctor_char(&MyFixedString(), pGen->m_pSequence)) : 0;
+    NiControllerSequence* seq = mgr ? NiControllerManager_GetSequenceByName(mgr, BSFixedString_ctor_char(&MyFixedString(), arGamebryoSequenceGenerator->m_pSequence)) : 0;
     if (seq != 0)
     {
         uint16_t flags = mgr->m_uFlags;
         if (((uint8_t)(flags >> 3) & 1) != 0)
         {
             mgr->m_uFlags = flags & 0xfff7;
-            for (uint32_t i = 0; i < mgr->m_controllerCount; ++i)
+            for (uint32_t i = 0; i < mgr->m_kActiveSequences_m_uiUsed; ++i)
             {
-                mgr->m_controllers[i]->Deactivate(0.0f, 0);
+                mgr->m_kActiveSequences_m_pBase[i]->Deactivate(0.0f, 0);
             }
         }
-        _InterlockedIncrement(&seq->refCount);
+        _InterlockedIncrement(&seq->m_uiRefCount);
         NiControllerSequence_Activate(seq, 0, 1, 1.0f, 0.0f, 0, 0);
-        seq->m_uState = 0;
-        pGen->seq = seq;
-        pGen->m_bLooping = (seq->m_eCycleType == NiTimeController::LOOP);
-        (*ppGraph)->bControlsGamebryoAnimation = 1;
-        *pDuration = (seq->m_fEndKeyTime - seq->m_fBeginKeyTime) / seq->m_fFrequency;
-        BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence(pThis, *ppGraph, seq, pEvents);
-        *pFound = 1;
+        seq->m_fOffset = 0;
+        arGamebryoSequenceGenerator->m_userData = seq;
+        arGamebryoSequenceGenerator->m_bLooping = (seq->m_eCycleType == NiTimeController::LOOP);
+        (*panimGraph)->bControlsGamebryoAnimation = 1;
+        *arfSequenceLength = (seq->m_fEndKeyTime - seq->m_fBeginKeyTime) / seq->m_fFrequency;
+        BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence(__this, *panimGraph, seq, arEventA);
+        *breturnVal = 1;
     }
-    return *pFound != 0;
+    return *breturnVal != 0;
 }
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_bbf62e76_operator_call

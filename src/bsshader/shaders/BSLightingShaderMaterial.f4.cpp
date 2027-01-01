@@ -26,16 +26,16 @@ struct SpinWait {
   }
 };
 struct BSNonReentrantSpinLock {
-  long lLock;
+  long uiLock;
   void Lock() {
     SpinWait spin;
-    while (_InterlockedCompareExchange(&lLock, 1, 0) != 0)
+    while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
       spin.wait();
     _mm_mfence();
   }
   void Unlock() {
     _mm_mfence();
-    _InterlockedExchange(&lLock, 0);
+    _InterlockedExchange(&uiLock, 0);
   }
 };
 

@@ -53,7 +53,7 @@ namespace ns_HUDAmmoCountModel_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -65,11 +65,11 @@ bool HUDAmmoCountModel_lambda_4b841932_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -239,7 +239,7 @@ public:
 extern TESObjectREFR* pPlayer_2;
 
 struct EquippedAmmoCountLambda {
-    int& riKind;
+    int& data;
 
     BSContainer::ForEachResult operator()(const EquippedItem& arEquippedWeapon) const;
 };
@@ -250,8 +250,8 @@ BSContainer::ForEachResult EquippedAmmoCountLambda::operator()(const EquippedIte
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     TESObjectWEAP* pWeapon = arEquippedWeapon.pObject;
     if ((uint8_t)(pWeapon->weaponType - 10) <= 1) {
-        riKind = (pWeapon->rawWeaponType != 10) + 1;
-        pPlayer_2->ForEachEquippedItem(EquippedAmmoCountFunctor(arEquippedWeapon, riKind));
+        data = (pWeapon->rawWeaponType != 10) + 1;
+        pPlayer_2->ForEachEquippedItem(EquippedAmmoCountFunctor(arEquippedWeapon, data));
         eResult = BSContainer::kStop;
     }
     return eResult;
@@ -452,26 +452,26 @@ public:
     public:
         uint64_t m_ullVtable;
         uint64_t m_ullExtraData;
-        Stack* m_pNext;
-        uint64_t m_ullUnk18;
-        uint32_t m_uiCount;
+        Stack* spNextStack;
+        uint64_t spExtra;
+        uint32_t uiCount;
     };
 
-    TESBoundObject* m_pObject;
-    Stack* m_pStack;
+    TESBoundObject* pObject;
+    Stack* spStackData;
 
     bool IsEquipped(unsigned int auiStackID) const;
 
     template <class Functor>
     BSContainer::ForEachResult ForEachStack(Functor arFunctor) const {
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
-        const Stack* pStack = m_pStack;
+        const Stack* pStack = spStackData;
         do {
             if (!pStack) {
                 break;
             }
             eResult = arFunctor(*pStack);
-            pStack = pStack->m_pNext;
+            pStack = pStack->spNextStack;
         } while (eResult == BSContainer::kContinue);
         return eResult;
     }
@@ -498,10 +498,10 @@ struct lambda_a69386e269afbc3f7e6d92f89a32be26 {
 BSContainer::ForEachResult lambda_a69386e269afbc3f7e6d92f89a32be26::operator()(const BGSInventoryItem& arItem) const {
     if (arItem.IsEquipped(0)) {
         HUDAmmoCountData* pData = m_pData;
-        if (arItem.m_pObject == pData->m_pEquippedItem->m_pObject) {
+        if (arItem.pObject == pData->m_pEquippedItem->pObject) {
             AmmoTotal* pTotal = pData->m_pTotal;
             arItem.ForEachStack([pTotal](const BGSInventoryItem::Stack& arStack) -> BSContainer::ForEachResult {
-                pTotal->m_uiTotal += arStack.m_uiCount;
+                pTotal->m_uiTotal += arStack.uiCount;
                 return BSContainer::kContinue;
             });
         }
@@ -539,11 +539,11 @@ extern "C" void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(void* player, 
 class TESFileArray;
 struct TESForm {
     void* vftable;
-    TESFileArray* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 struct EquippedWeapon {
@@ -556,26 +556,26 @@ struct InnerFunctor {
 };
 
 struct MidFunctor {
-    InnerFunctor* inner;
+    InnerFunctor* arFunctor;
 };
 
 struct CallFunctor {
-    const EquippedWeapon* weapon;
+    const EquippedWeapon* arEquippedWeapon;
     HUDExplosiveAmmoCounterData* data;
 };
 
 struct EquippedItemVisitor {
-    unsigned char* formType;
-    MidFunctor* functor;
+    unsigned char* aeFormType;
+    MidFunctor* arFunctor;
 };
 
 // <lambda_2c0bdafe68678cb3d8bdd5788888d4ce>::operator()  // src: PC_PDB_2019 0x140a1a520
 int HUDAmmoCountModel_lambda_2c0bdafe_operator_call(EquippedItemVisitor* self, const EquippedWeapon* arEquippedItem)
 {
     TESForm* object = arEquippedItem->pObject;
-    if (object->formType == *self->formType)
+    if (object->cFormType == *self->aeFormType)
     {
-        InnerFunctor* inner = self->functor->inner;
+        InnerFunctor* inner = self->arFunctor->arFunctor;
         int result = 1;
         unsigned char ammoType = *(unsigned char*)((char*)arEquippedItem->pObject + 0x2cf);
         HUDExplosiveAmmoCounterData* data = inner->data;
@@ -585,7 +585,7 @@ int HUDAmmoCountModel_lambda_2c0bdafe_operator_call(EquippedItemVisitor* self, c
             bool isExplosive = (*(unsigned char*)((char*)object + 0x2cf) != 10);
             CallFunctor callFunctor;
             data->Type = isExplosive + 1;
-            callFunctor.weapon = arEquippedItem;
+            callFunctor.arEquippedWeapon = arEquippedItem;
             callFunctor.data = inner->data;
             TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46((void*)pPlayer_2, &callFunctor);
         }
@@ -622,24 +622,24 @@ public:
 };
 
 // src: reasoned name. An object with a ready flag at +0x10 under its spin lock at +0x14.
-struct LockedReadyOwner_14_10 {
+struct BSTValueEventSource_PlayerAmmoCountEvent {
     char unk000[0x10];
-    bool ready;  // 10
+    bool OptionalValue_hasValue;  // 10
     char unk011[0x3];
-    BSSpinLock lock;  // 14
+    BSSpinLock DataLock;  // 14
 };
 
-void BSTValueEventSource_PlayerAmmoCountEvent_ClearValue(LockedReadyOwner_14_10* owner) throw();  // does the work
+void BSTValueEventSource_PlayerAmmoCountEvent_ClearValue(BSTValueEventSource_PlayerAmmoCountEvent* owner) throw();  // does the work
 
 // src: reasoned name (one instance of a template). Unless checking is asked for and the ready flag (read under the
 // lock) is clear, does the work and returns true; otherwise returns false.
-bool ConditionalClearValue_BSTValueEventSource_PlayerAmmoCountEvent(LockedReadyOwner_14_10* arContainer, int32_t aeCondition)
+bool ConditionalClearValue_BSTValueEventSource_PlayerAmmoCountEvent(BSTValueEventSource_PlayerAmmoCountEvent* arContainer, int32_t aeCondition)
 {
     if (aeCondition) {
         bool ready;
         {
-            BSAutoSpinLock locker(&arContainer->lock);
-            ready = arContainer->ready;
+            BSAutoSpinLock locker(&arContainer->DataLock);
+            ready = arContainer->OptionalValue_hasValue;
         }
         if (!ready) {
             return false;
@@ -680,7 +680,7 @@ public:
     uint64_t SourceFiles_pArray;
     uint64_t f10;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct WeapPad64 {
@@ -724,8 +724,8 @@ struct HUDAmmoCountModel {
 
 struct HUDThrownAmmoCountFunctor {
     HUDThrownAmmoCountFunctor(const EquippedItem& rItem, int* apThrownType)
-        : pItem(&rItem), pThrownType(apThrownType) {}
-    const EquippedItem* pItem;
+        : arEquippedWeapon(&rItem), pThrownType(apThrownType) {}
+    const EquippedItem* arEquippedWeapon;
     int* pThrownType;
 };
 
@@ -735,7 +735,7 @@ void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(TESObjectREFR* apRef, con
 struct HUDFindThrownWeaponFunctor {
     BSContainer::ForEachResult operator()(const EquippedItem& arItem) const
     {
-        if (arItem.pObject->formType != rFormType)
+        if (arItem.pObject->cFormType != rFormType)
             return BSContainer::kContinue;
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         HUDAmmoCountModel* pModel = rpModel;
@@ -798,33 +798,33 @@ enum ForEachResult
 };
 
 // BGSInventoryItem::Stack, only the fields used here.
-class LocalStack
+class BGSInventoryItem_Stack
 {
 public:
     char m_pad00[0x10];
-    LocalStack* m_pNextStack;  // 0x10
-    void* m_pExtra;                 // 0x18
-    uint32_t m_uiCount;             // 0x20
+    BGSInventoryItem_Stack* spNextStack;  // 0x10
+    void* spExtra;                 // 0x18
+    uint32_t uiCount;             // 0x20
 };
 
-class LocalBGSInventoryItem
+class BGSInventoryItem
 {
 public:
-    void* m_pObject;                 // 0x00
-    LocalStack* m_pStackData;   // 0x08
+    void* pObject;                 // 0x00
+    BGSInventoryItem_Stack* spStackData;   // 0x08
 };
 
 
 // Captures of the lambda, all by reference.
 struct LocalCaptures
 {
-    void** m_ppAmmo;
-    HUDExplosiveAmmoCounterData* m_pCount;
+    void** arEquippedWeapon;
+    HUDExplosiveAmmoCounterData* data;
 };
 
 struct Lambda
 {
-    LocalCaptures* m_pCaptures;
+    LocalCaptures* arFunctor;
 };
 
 struct StackCounter
@@ -834,7 +834,7 @@ struct StackCounter
 
 struct ItemArray
 {
-    LocalBGSInventoryItem* m_pData;  // 0x00
+    BGSInventoryItem* m_pData;  // 0x00
     uint32_t m_uiCapacity;                // 0x08
     uint32_t m_uiPad0C;
     uint32_t m_uiSize;                    // 0x10
@@ -845,21 +845,21 @@ bool HasIndexedStackActivity(const void* apItem, unsigned int aiIndex);
 ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(const ItemArray* apArray, Lambda& functor)
 {
     ForEachResult eResult = kContinue;
-    LocalBGSInventoryItem* pIter = apArray->m_uiSize == 0 ? 0 : apArray->m_pData;
-    LocalBGSInventoryItem* pEnd = apArray->m_uiSize == 0 ? 0 : apArray->m_pData + apArray->m_uiSize;
+    BGSInventoryItem* pIter = apArray->m_uiSize == 0 ? 0 : apArray->m_pData;
+    BGSInventoryItem* pEnd = apArray->m_uiSize == 0 ? 0 : apArray->m_pData + apArray->m_uiSize;
     for (; pIter != pEnd; ++pIter)
     {
         eResult = kContinue;
         if (HasIndexedStackActivity(pIter, 0))
         {
-            LocalCaptures& rCap = *functor.m_pCaptures;
-            if (pIter->m_pObject == *rCap.m_ppAmmo)
+            LocalCaptures& rCap = *functor.arFunctor;
+            if (pIter->pObject == *rCap.arEquippedWeapon)
             {
-                StackCounter kCounter = { rCap.m_pCount };
+                StackCounter kCounter = { rCap.data };
                 bool bContinue = true;
-                for (LocalStack* pStack = pIter->m_pStackData; bContinue && pStack; pStack = pStack->m_pNextStack)
+                for (BGSInventoryItem_Stack* pStack = pIter->spStackData; bContinue && pStack; pStack = pStack->spNextStack)
                 {
-                    kCounter.m_pCount->Count += pStack->m_uiCount;
+                    kCounter.m_pCount->Count += pStack->uiCount;
                     bContinue = true;
                 }
             }
@@ -900,7 +900,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(Loc
 struct BGSInventoryList {
     char unk00[0x58];
     char container[0x20];  // 58
-    BSReadWriteLock lock;  // 78
+    BSReadWriteLock RWLock;  // 78
     void ForEach(LockedVisitor& visitor);
 };
 
@@ -908,7 +908,7 @@ struct BGSInventoryList {
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
-    BSAutoReadLock locker(&lock);
+    BSAutoReadLock locker(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a69386e2(reinterpret_cast<LockedContainer*>(container), arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_a69386e2
@@ -1081,23 +1081,23 @@ public:
 
 // src: reasoned name. BSTValueEventSource<Event> for an eight-byte event, seen as its fields: the held value, its
 // flag and the lock guarding them.
-struct ValueSourceFields8 {
+struct BSTValueEventSource_PlayerAmmoCountEvent {
     void* vtable;      // 00
-    uint64_t value;    // 08
-    bool present;      // 10
+    uint64_t OptionalValue_AlignedBuffer;    // 08
+    bool OptionalValue_hasValue;      // 10
     char pad11[3];     // 11
-    BSSpinLock lock;   // 14
+    BSSpinLock DataLock;   // 14
 };
 
-void BSTValueEventSource_PlayerAmmoCountEvent_BroadcastEvent(ValueSourceFields8* source) throw();  // sends the (now empty) value to the sinks
+void BSTValueEventSource_PlayerAmmoCountEvent_BroadcastEvent(BSTValueEventSource_PlayerAmmoCountEvent* source) throw();  // sends the (now empty) value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, forgets the held value and tells the sinks.
-void BSTValueEventSource_PlayerAmmoCountEvent_ClearValue(ValueSourceFields8* source)
+void BSTValueEventSource_PlayerAmmoCountEvent_ClearValue(BSTValueEventSource_PlayerAmmoCountEvent* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->present = false;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_PlayerAmmoCountEvent_BroadcastEvent(source);
 }
@@ -1189,59 +1189,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_HUDExplosiveAmmoCounterData;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDExplosiveAmmoCounterData* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_HUDExplosiveAmmoCounterData {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_HUDExplosiveAmmoCounterData_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDExplosiveAmmoCounterData_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDExplosiveAmmoCounterData::BSTEventSource_HUDExplosiveAmmoCounterData_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_HUDExplosiveAmmoCounterData_Notify
 
@@ -1331,59 +1331,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_PlayerAmmoCountEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerAmmoCountEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_PlayerAmmoCountEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_PlayerAmmoCountEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PlayerAmmoCountEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerAmmoCountEvent::BSTEventSource_PlayerAmmoCountEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_PlayerAmmoCountEvent_Notify
 
@@ -1414,18 +1414,18 @@ public:
 };
 
 // src: reasoned name. An object with a flag at +0x10 guarded by the lock at +0x14.
-struct LockedFlagF10L14 {
+struct BSTValueEventSource_PlayerAmmoCountEvent {
     char unk00[0x10];
-    bool flag;            // 10
+    bool OptionalValue_hasValue;            // 10
     char pad[0x3];
-    BSSpinLock lock;      // 14
+    BSSpinLock DataLock;      // 14
 };
 
 // src: reasoned name (one instance of a template). Reads the flag under the lock.
-bool BSTValueEventSource_PlayerAmmoCountEvent_QHasValue(LockedFlagF10L14* object)
+bool BSTValueEventSource_PlayerAmmoCountEvent_QHasValue(BSTValueEventSource_PlayerAmmoCountEvent* object)
 {
-    BSAutoSpinLock locker(&object->lock);
-    return object->flag;
+    BSAutoSpinLock locker(&object->DataLock);
+    return object->OptionalValue_hasValue;
 }
 }   // namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_QHasValue
 
@@ -1457,26 +1457,26 @@ public:
 
 // src: reasoned name. BSTValueEventSource<Event> for an eight-byte event, seen as its fields: the held value, its
 // flag and the lock guarding them.
-struct ValueSourceFields8 {
+struct BSTValueEventSource_PlayerAmmoCountEvent {
     void* vtable;      // 00
-    uint64_t value;    // 08
-    bool present;      // 10
+    uint64_t OptionalValue_AlignedBuffer;    // 08
+    bool OptionalValue_hasValue;      // 10
     char pad11[3];     // 11
-    BSSpinLock lock;   // 14
+    BSSpinLock DataLock;   // 14
 };
 
-void BSTValueEventSource_PlayerAmmoCountEvent_BroadcastEvent(ValueSourceFields8* source) throw();  // sends the new value to the sinks
+void BSTValueEventSource_PlayerAmmoCountEvent_BroadcastEvent(BSTValueEventSource_PlayerAmmoCountEvent* source) throw();  // sends the new value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, stores the value (marking it held) and sends it to the sinks.
-void BSTValueEventSource_PlayerAmmoCountEvent_SetValue(ValueSourceFields8* source, const uint64_t* arValue)
+void BSTValueEventSource_PlayerAmmoCountEvent_SetValue(BSTValueEventSource_PlayerAmmoCountEvent* source, const uint64_t* arValue)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->value = *arValue;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_AlignedBuffer = *arValue;
     } else {
-        source->value = *arValue;
-        source->present = true;
+        source->OptionalValue_AlignedBuffer = *arValue;
+        source->OptionalValue_hasValue = true;
     }
     BSTValueEventSource_PlayerAmmoCountEvent_BroadcastEvent(source);
 }

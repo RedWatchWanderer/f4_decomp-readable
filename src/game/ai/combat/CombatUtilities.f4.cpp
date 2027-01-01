@@ -104,7 +104,7 @@ namespace ns_CombatUtilities_CalculateProjectileSpeed {
 class TESForm {
 public:
   char formHeader[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 class TESObjectWEAP : public TESForm {
 public:
@@ -127,11 +127,11 @@ public:
 class BGSObjectInstance {
 public:
   TESForm *pObject;
-  TBO_InstanceData *pInstanceData;
+  TBO_InstanceData *spInstanceData;
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData) throw();
   BGSObjectInstance(const BGSObjectInstance &arOther) throw();
   ~BGSObjectInstance() throw() {
-    TBO_InstanceData *data = pInstanceData;
+    TBO_InstanceData *data = spInstanceData;
     if (data && !_InterlockedDecrement(&data->refs))
       delete data;
   }
@@ -161,8 +161,8 @@ public:
 class BGSProjectile {
 public:
   char projPad[0xc0];
-  unsigned int uiFlags;
-  char projPad2[4];
+  unsigned int Data_iFlags;
+  char Data_fGravity[4];
   float fSpeed;
 };
 class CombatFormulas {
@@ -178,16 +178,16 @@ public:
 // src: PC_PDB_2019 0x1410af8c0
 float CombatUtilities::CalculateProjectileSpeed(Actor *apActor, BGSProjectile *apProjectile, const BGSObjectInstance &arItem) {
   float fSpeed = apProjectile->fSpeed;
-  BGSObjectInstanceT<TESObjectWEAP> weapon(arItem.pObject && arItem.pObject->formType == 0x2b ? BGSObjectInstanceT<TESObjectWEAP>(arItem) : BGSObjectInstanceT<TESObjectWEAP>(0, 0));
+  BGSObjectInstanceT<TESObjectWEAP> weapon(arItem.pObject && arItem.pObject->cFormType == 0x2b ? BGSObjectInstanceT<TESObjectWEAP>(arItem) : BGSObjectInstanceT<TESObjectWEAP>(0, 0));
   if (weapon.pObject && static_cast<TESObjectWEAP *>(weapon.pObject)->eWeaponType == 7) {
     ActorValueInfo *pInfo = ActorValue::QInstance().pProjectileSpeedValue;
     float fmult = apActor->actorValueOwner.GetActorValue(*pInfo);
     if (!(fmult > 0.0f))
       fmult = 1.0f;
-    float fWeaponSpeed = weapon.pInstanceData ? weapon.pInstanceData->fSpeed : static_cast<TESObjectWEAP *>(weapon.pObject)->fSpeed;
+    float fWeaponSpeed = weapon.spInstanceData ? weapon.spInstanceData->fSpeed : static_cast<TESObjectWEAP *>(weapon.pObject)->fSpeed;
     fSpeed *= CombatFormulas::GetArrowWeaponSpeedMult(fWeaponSpeed * fmult);
   }
-  if ((apProjectile->uiFlags & 0x7f0000) == 0x40000 || (apProjectile->uiFlags & 0x7f0000) == 0x80000)
+  if ((apProjectile->Data_iFlags & 0x7f0000) == 0x40000 || (apProjectile->Data_iFlags & 0x7f0000) == 0x80000)
     fSpeed = FLT_MAX;
   return fSpeed;
 }
@@ -221,21 +221,21 @@ struct hknpRayCastQuery
 {
     hknpRayCastQuery()
     {
-        materialId = hknpMaterialId(hknpMaterialId::InvalidValue);
-        uiFilterInfo = 0;
-        uiUnknown10 = 0;
-        pUnknown00 = 0;
-        ucUnknown18 = 0;
-        uiUnknown50 = 0;
+        m_filterData_m_materialId = hknpMaterialId(hknpMaterialId::InvalidValue);
+        m_filterData_m_collisionFilterInfo = 0;
+        m_filterData_m_userData = 0;
+        m_filter = 0;
+        m_levelOfDetail = 0;
+        m_flags = 0;
     }
 
-    hknpCollisionFilter* pUnknown00;            // meaning unknown
-    hknpMaterialId materialId;       // name is a guess from the invalid value
-    hkUint32 uiFilterInfo;       // set from the CFilter argument
-    hkUint64 uiUnknown10;        // meaning unknown
-    hkUint8 ucUnknown18;         // meaning unknown
+    hknpCollisionFilter* m_filter;            // meaning unknown
+    hknpMaterialId m_filterData_m_materialId;       // name is a guess from the invalid value
+    hkUint32 m_filterData_m_collisionFilterInfo;       // set from the CFilter argument
+    hkUint64 m_filterData_m_userData;        // meaning unknown
+    hkUint8 m_levelOfDetail;         // meaning unknown
     hkcdRay m_ray;
-    hkUint32 uiUnknown50;        // meaning unknown
+    hkUint32 m_flags;        // meaning unknown
 };
 
 struct hknpCollisionQueryType
@@ -249,18 +249,18 @@ struct hknpCollisionResult
     {
         void reset()  // name is a guess
         {
-            bodyId = hknpBodyId(hknpBodyId::InvalidValue);
-            uiUnknown08 = 0xffffffff;
-            materialId = hknpMaterialId(hknpMaterialId::InvalidValue);
-            uiUnknown0C = 0;
-            uiUnknown10 = 0;
+            m_bodyId = hknpBodyId(hknpBodyId::InvalidValue);
+            m_shapeKey = 0xffffffff;
+            m_shapeMaterialId = hknpMaterialId(hknpMaterialId::InvalidValue);
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
         }
 
-        hknpBodyId bodyId;       // field name inferred
-        hknpMaterialId materialId;   // name is a guess
-        hkUint32 uiUnknown08;    // meaning unknown
-        hkUint32 uiUnknown0C;    // meaning unknown
-        hkUint64 uiUnknown10;    // meaning unknown
+        hknpBodyId m_bodyId;       // field name inferred
+        hknpMaterialId m_shapeMaterialId;   // name is a guess
+        hkUint32 m_shapeKey;    // meaning unknown
+        hkUint32 m_shapeCollisionFilterInfo;    // meaning unknown
+        hkUint64 m_shapeUserData;    // meaning unknown
     };
 
     hknpCollisionResult() { clear(); }
@@ -292,8 +292,8 @@ struct hknpRayCastQueryResult : public hknpCollisionResult
 class hknpCollisionQueryCollector : public hkBaseObject
 {
 public:
-    hkUint32 uiHints;  // name inferred
-    hkSimdReal earlyOutHitFraction;  // name inferred
+    hkUint32 m_hints;  // name inferred
+    hkSimdReal m_earlyOutThreshold;  // name inferred
 };
 
 class hknpClosestHitCollector : public hknpCollisionQueryCollector
@@ -308,8 +308,8 @@ class SpecificItemCollector : public hknpClosestHitCollector
 public:
     SpecificItemCollector(CFilter&);
 
-    CFilter filter;  // name inferred
-    hkUint32 uiUnknown94;  // meaning unknown
+    CFilter iFilter;  // name inferred
+    hkUint32 fMinHitFraction;  // meaning unknown
 };
 
 class bhkPickData
@@ -380,7 +380,7 @@ bool CombatUtilities::CalculateExactLOS(Actor* apAttacker, TESObjectREFR* apTarg
     pickData.pnpCollector = &collector;
     pickData.eCollectorType = bhkPickData::COLLECTOR_CLOSEST;
     icolFilter.uiFilter = (icolFilter.uiFilter & ~127u) | (aiCollisionLayer & 127);
-    pickData.npCastQuery.uiFilterInfo = icolFilter.uiFilter;
+    pickData.npCastQuery.m_filterData_m_collisionFilterInfo = icolFilter.uiFilter;
     pickData.SetStartEnd(arAttackerLOSLocation, arTargetLOSLocation);
     NiAVObject* pobjHit = tes_2->Pick(pickData);
     if (!pobjHit) {
@@ -527,7 +527,7 @@ public:
 
 struct BSFastNavmeshEdgeLocation
 {
-    BSNavmesh* pNavmesh;             // 0x00
+    BSNavmesh* pNavMesh;             // 0x00
     unsigned short usTriangle;  // 0x08
     char pad0a[0x0e];
     NiPoint3 Location;          // 0x18
@@ -559,7 +559,7 @@ bool CombatUtilities::CheckNavmeshLineOfSight(BSPathingLocation& arStartLocation
         BSFastNavmeshEdgeLocation intersection;
         CombatNavmeshUtilities::CheckNavmeshLineOfSightFilter filter;
         result = CombatNavmeshUtilities::CheckNavmeshLineOfSight(arStartLocation, arEndLocation, intersection, filter);
-        location = BSPathingLocation(intersection.Location, BSNavmesh_QNavmeshInfo(intersection.pNavmesh), intersection.usTriangle);
+        location = BSPathingLocation(intersection.Location, BSNavmesh_QNavmeshInfo(intersection.pNavMesh), intersection.usTriangle);
     }
     else
     {
@@ -595,13 +595,13 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
 public:
-  T *pointer;
+  T *pPtr;
   ~BSTSmartPointer() {
-    T *p = pointer;
+    T *p = pPtr;
     if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
-  operator T *() const { return pointer; }
+  operator T *() const { return pPtr; }
 };
 
 class TESObjectWEAP : public TESForm {
@@ -721,7 +721,7 @@ float CombatUtilities::CalculateItemDPS(Actor *apAttacker,
       apSecondaryItem =
           weapon.spInstanceData
               ? static_cast<TESObjectWEAP::InstanceData *>(
-                    weapon.spInstanceData.pointer)
+                    weapon.spInstanceData.pPtr)
                     ->pAmmo
               : pWeapon->weaponData.pAmmo;
     if (pWeapon->eType == WEAPON_STAFF) {
@@ -781,8 +781,8 @@ public:
 };
 class hknpBodyId {
 public:
-  unsigned m_serialAndIndex;
-  hknpBodyId() : m_serialAndIndex(0x7fffffffu) {}
+  unsigned m_value;
+  hknpBodyId() : m_value(0x7fffffffu) {}
 };
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant>
     hknpMaterialId;
@@ -1232,11 +1232,11 @@ struct Lambda { void* pCapture; };
 
 template <class F> struct MapVisitor
 {
-    BSContainer::ForEachResult* peResult;
-    F* pFunctor;
+    BSContainer::ForEachResult* eresult;
+    F* arFunctor;
 };
 
-class AvoidNodeMap
+class BSTDefaultScatterTable
 {
 public:
     unsigned int size() const { return uiSize - uiFree; }
@@ -1251,8 +1251,8 @@ class StaticAvoidNodeManager
 {
 public:
     char pad00[0x20];
-    AvoidNodeMap kAvoidNodes; // +0x20
-    BSSpinLock kLock;                   // +0x48
+    BSTDefaultScatterTable kAvoidNodes; // +0x20
+    BSSpinLock Lock;                   // +0x48
     template <class F> BSContainer::ForEachResult ForEachAvoidNode(F& aFunctor);
 };
 
@@ -1261,7 +1261,7 @@ template <class F> BSContainer::ForEachResult StaticAvoidNodeManager::ForEachAvo
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
     if (kAvoidNodes.size())
     {
-        BSAutoLock<BSSpinLock> kLocker(kLock);
+        BSAutoLock<BSSpinLock> kLocker(Lock);
         MapVisitor<F> kVisitor = { &eresult, &arFunctor };
         kAvoidNodes.BSTScatterTableBase_ForEachImpl_lambda_89419d57(kVisitor);
     }

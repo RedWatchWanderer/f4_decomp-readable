@@ -23,26 +23,26 @@ struct BGSBodyPart
 
 struct ResultList
 {
-    void* unk00;
-    void* unk08;
+    void* pScrapHeap;
+    void* pBuffer;
     uint8_t unk10[8];
-    uint32_t unk18;
+    uint32_t iSize;
 };
 
 void DoUpdate_BSScrapArray(ResultList* list, void* source, BGSBodyPart* item, float value);
 
 struct SlotVisitor
 {
-    Actor** subject;
-    bool* force;
-    ResultList* list;
-    void** source;
+    Actor** pactor;
+    bool* abForce;
+    ResultList* modData;
+    void** pactorRoot;
 };
 
 struct BGSBodyPartData
 {
     uint8_t unk00[0x58];
-    BGSBodyPart* slots[26];
+    BGSBodyPart* pPartArray[26];
 
     void BGSBodyPartData_ForEachPart_lambda_efe74f4e(SlotVisitor& visitor);
 };
@@ -51,15 +51,15 @@ void BGSBodyPartData::BGSBodyPartData_ForEachPart_lambda_efe74f4e(SlotVisitor& a
 {
     for (int i = 0; i < 26; ++i)
     {
-        BGSBodyPart* item = slots[i];
+        BGSBodyPart* item = pPartArray[i];
         if (item && item->Data_pActorValue)
         {
-            float value = (*arFunctor.subject)->values.GetActorValue(item->Data_pActorValue);
-            if (value < 100.0f || *arFunctor.force)
+            float value = (*arFunctor.pactor)->values.GetActorValue(item->Data_pActorValue);
+            if (value < 100.0f || *arFunctor.abForce)
             {
-                DoUpdate_BSScrapArray(arFunctor.list, *arFunctor.source, item, value);
-                if (arFunctor.list->unk08)
-                    arFunctor.list->unk18 = 0;
+                DoUpdate_BSScrapArray(arFunctor.modData, *arFunctor.pactorRoot, item, value);
+                if (arFunctor.modData->pBuffer)
+                    arFunctor.modData->iSize = 0;
             }
         }
     }

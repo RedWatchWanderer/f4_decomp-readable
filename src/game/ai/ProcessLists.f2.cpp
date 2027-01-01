@@ -40,7 +40,7 @@ __int64 BSPrecisionTimer_GetTimer();
 struct Actor;
 
 // NiPointer<Actor> holds a single strong reference.  // src: PDB 1.10.155
-struct NiPointerActor {
+struct NiPointer_Actor {
     Actor* m_pObject;
 };
 
@@ -61,24 +61,24 @@ struct Actor {
     char pad2[0x134 - 0x30];
     unsigned int actorStateFlags;
     char pad3[0x2d0 - 0x138];
-    unsigned int flags;
+    unsigned int m_uFlags;
     char pad4[0x300 - 0x2d4];
     AIProcess* pCurrentProcess;
 };
 
 
 // BSPointerHandle<Actor> array.  // src: PDB 1.10.155
-struct ActorHandleArray {
+struct BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 {
     ActorHandle* pBuffer;
-    unsigned int capacity;
+    unsigned int iAllocSize;
     unsigned int pad;
-    unsigned int size;
+    unsigned int iSize;
 };
 
 // ProcessLists fields touched by this function.  // src: PDB 1.10.155
 struct ProcessLists {
     char pad0[0x88];
-    ActorHandleArray MiddleLowActorHandleArray;
+    BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 MiddleLowActorHandleArray;
     char pad1[0x210 - 0xa0];
     unsigned int iCurrentMiddleLowActor;
 
@@ -87,8 +87,8 @@ struct ProcessLists {
 
 void ProcessLists::UpdateMiddleLowList(bool abCheckTime)  // src: PC_PDB_2019 0x140f04b50
 {
-    unsigned int iSize = MiddleLowActorHandleArray.size;
-    NiPointerActor spactor;
+    unsigned int iSize = MiddleLowActorHandleArray.iSize;
+    NiPointer_Actor spactor;
     spactor.m_pObject = nullptr;
 
     if (iCurrentMiddleLowActor >= iSize || LowListIndex_bSleeping)
@@ -101,7 +101,7 @@ void ProcessLists::UpdateMiddleLowList(bool abCheckTime)  // src: PC_PDB_2019 0x
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&MiddleLowActorHandleArray.pBuffer[iCurrentMiddleLowActor], &spactor);
             m_pObject = spactor.m_pObject;
             if (m_pObject != nullptr) {
-                unsigned int Flags = m_pObject->flags;
+                unsigned int Flags = m_pObject->m_uFlags;
                 if (((unsigned char)(Flags >> 9) & 1) == 0) {
                     unsigned int iFormFlags = m_pObject->iFormFlags;
                     if (((unsigned char)(iFormFlags >> 21) & 1) == 0 && ((unsigned char)(Flags >> 1) & 1) != 0 && m_pObject->pCurrentProcess != nullptr) {
@@ -127,7 +127,7 @@ void ProcessLists::UpdateMiddleLowList(bool abCheckTime)  // src: PC_PDB_2019 0x
             }
 
             ++iCurrentMiddleLowActor;
-            if (iCurrentMiddleLowActor >= MiddleLowActorHandleArray.size)
+            if (iCurrentMiddleLowActor >= MiddleLowActorHandleArray.iSize)
                 iCurrentMiddleLowActor = 0;
 
             bool timedOut;
@@ -140,7 +140,7 @@ void ProcessLists::UpdateMiddleLowList(bool abCheckTime)  // src: PC_PDB_2019 0x
             if (timedOut)
                 break;
             ++v5;
-        } while (v5 < MiddleLowActorHandleArray.size);
+        } while (v5 < MiddleLowActorHandleArray.iSize);
 
         if (m_pObject != nullptr) {
             BSHandleRefObject* ref = &m_pObject->handleRefObject;
@@ -172,18 +172,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -210,13 +210,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(entry.object);
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
   static bool GetSmartPointer(
       BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> const &handle,
@@ -227,12 +227,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
@@ -243,9 +243,9 @@ public:
   char referenceData[0x134 - 0x30];
   unsigned changeFlags;
   char pad2[0x2d0 - 0x138];
-  unsigned stateFlags;
+  unsigned m_uFlags;
   char stateData[0x300 - 0x2d4];
-  AIProcess *process;
+  AIProcess *pCurrentProcess;
   static bool flagged(unsigned value, unsigned bit) {
     return ((value >> bit) & 1) != 0;
   }
@@ -253,7 +253,7 @@ public:
 
 struct AIProcess {
   char pad[0x48];
-  float fLastUpdate;
+  float fHourLastProcessed;
 };
 
 struct ProcessLists;
@@ -295,13 +295,13 @@ void ProcessLists::UpdateMiddleHighList(bool abCheckTime) {
         static_cast<const ActorHandle *>(
             MiddleHighActorHandleArray.data)[iCurrentMiddleHighActor],
         spactor);
-    Actor *actor = spactor.ptr;
-    if (actor && !Actor::flagged(actor->stateFlags, 9) &&
+    Actor *actor = spactor.m_pObject;
+    if (actor && !Actor::flagged(actor->m_uFlags, 9) &&
         !Actor::flagged(actor->iFormFlags, 21) &&
-        Actor::flagged(actor->stateFlags, 1) && actor->process) {
+        Actor::flagged(actor->m_uFlags, 1) && actor->pCurrentProcess) {
       if (!Actor::flagged(actor->iFormFlags, 11) &&
           !Actor::flagged(actor->iFormFlags, 5) && Actor_GetCurrentProcessType(actor) == PROCESS_TYPE_MIDDLE_HIGH) {
-        float last = actor->process->fLastUpdate;
+        float last = actor->pCurrentProcess->fHourLastProcessed;
         if (last == -1.0f)
           Actor_InitLastTimeProcessed(actor);
         else {
@@ -309,7 +309,7 @@ void ProcessLists::UpdateMiddleHighList(bool abCheckTime) {
           if ((delta != 0.0f ||
                LowListIndex_Hour - last >= 0.05f / Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_Calendar) ||
                last > LowListIndex_Hour) &&
-              AIProcess_CheckCombatDelayTimer(actor->process))
+              AIProcess_CheckCombatDelayTimer(actor->pCurrentProcess))
             Actor_Process(actor, delta);
         }
       } else {
@@ -379,7 +379,7 @@ public:
     uint8_t pad0[0x40];
     int eMode;
     uint8_t pad44[0x90 - 0x44];
-    Actor* pTarget;
+    Actor* spVATSTarget;
     float GetUpdateMult(const TESObjectREFR* apRef) const;
 };
 
@@ -405,7 +405,7 @@ ActorAndProcess::ActorAndProcess(const BSPointerHandleSmartPointer<BSPointerHand
     {
         fDelta = appTimer_fDelta;
         VATS* pVATS = BSTSingletonSDMBase_pinstanceS_VATS;
-        if (pVATS->eMode == ::VATS::VATS_PLAYBACK && spActor.m_pObject == pVATS->pTarget)
+        if (pVATS->eMode == ::VATS::VATS_PLAYBACK && spActor.m_pObject == pVATS->spVATSTarget)
             fDelta *= pVATS->GetUpdateMult(spActor.m_pObject);
     }
 }
@@ -453,22 +453,22 @@ public:
     void Process(float afDelta);  // src: PC_PDB_2019
 
     char pad000[0x10];                  // 0x000 vtable, form id, ...
-    uint32_t formFlags;                 // 0x010  src: CommonLibF4
+    uint32_t iFormFlags;                 // 0x010  src: CommonLibF4
     char pad014[0x0C];                  // 0x014
     BSHandleRefObject handleRefObject;  // 0x020  src: F4SE
     char pad030[0xF8];                  // 0x030
     ActorState actorState;              // 0x128  src: CommonLibF4
     char pad138[0x198];                 // 0x138
-    uint32_t niFlags;                   // 0x2D0  src: CommonLibF4
+    uint32_t m_uFlags;                   // 0x2D0  src: CommonLibF4
     char pad2D4[0x2C];                  // 0x2D4
-    AIProcess* currentProcess;          // 0x300  src: CommonLibF4
+    AIProcess* pCurrentProcess;          // 0x300  src: CommonLibF4
 };
 
 
 // A handle to an actor, stored in the process lists.  src: PDB 1.10.155
 struct BSPointerHandle
 {
-    uint32_t m_handle;  // 0x00
+    uint32_t iBits;  // 0x00
 };
 
 //  src: CommonLibF4
@@ -581,15 +581,15 @@ void ProcessLists::DoUpdateLowList(bool abCheckTime)
             actor = spactor.get();
         }
         if (actor != nullptr) {
-            uint32_t niFlags = actor->niFlags;
+            uint32_t niFlags = actor->m_uFlags;
             uint8_t uiBit9 = static_cast<uint8_t>(niFlags >> 9);
             if ((uiBit9 & 1) == 0) {
-                uint32_t formFlags = actor->formFlags;
+                uint32_t formFlags = actor->iFormFlags;
                 uint8_t uiBit21 = static_cast<uint8_t>(formFlags >> 21);
                 if ((uiBit21 & 1) == 0) {
                     uint8_t uiBit1 = static_cast<uint8_t>(niFlags >> 1);
                     if ((uiBit1 & 1) != 0) {
-                        AIProcess* process = actor->currentProcess;
+                        AIProcess* process = actor->pCurrentProcess;
                         if (process != nullptr) {
                             if (((static_cast<uint8_t>(formFlags >> 11) & 1) != 0)
                                 || ((static_cast<uint8_t>(formFlags >> 5) & 1) != 0)
@@ -655,16 +655,16 @@ class PlayerCharacter : public Actor
 {
 };
 
-struct NearbyActor
+struct ActorRelativeToPlayer_Entry
 {
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
-    float fDistanceSq;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hHandle;
+    float fDistance;
 };
 
 extern PlayerCharacter* pPlayer_2;
 extern unsigned int ActorRelativeToPlayer_uiFront;
 extern unsigned int ActorRelativeToPlayer_uiCount[];
-extern NearbyActor ActorRelativeToPlayer_ActorsA[][64];
+extern ActorRelativeToPlayer_Entry ActorRelativeToPlayer_ActorsA[][64];
 
 namespace ActorRelativeToPlayer
 {
@@ -678,20 +678,20 @@ void ActorRelativeToPlayer::Add(Actor* apActor)
     if (apActor && apActor != pPlayer_2 && uiCount < 64)
     {
         float fdist = apActor->GetDistanceSqFromReference(pPlayer_2, false, false, true);
-        NearbyActor* psrc = ActorRelativeToPlayer_ActorsA[1 - ActorRelativeToPlayer_uiFront];
+        ActorRelativeToPlayer_Entry* psrc = ActorRelativeToPlayer_ActorsA[1 - ActorRelativeToPlayer_uiFront];
         unsigned int I = 0;
         for (; I < uiCount; ++I, ++psrc)
         {
-            if (fdist < psrc->fDistanceSq)
+            if (fdist < psrc->fDistance)
                 break;
         }
         if (I < uiCount)
         {
-            unsigned int uisize = (uiCount - I) * sizeof(NearbyActor);
+            unsigned int uisize = (uiCount - I) * sizeof(ActorRelativeToPlayer_Entry);
             memmove_s(psrc + 1, uisize, psrc, uisize);
         }
-        psrc->hActor = apActor->GetActorHandle();
-        psrc->fDistanceSq = fdist;
+        psrc->hHandle = apActor->GetActorHandle();
+        psrc->fDistance = fdist;
         ++ActorRelativeToPlayer_uiCount[1 - ActorRelativeToPlayer_uiFront];
     }
 }

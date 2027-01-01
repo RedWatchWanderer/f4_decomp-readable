@@ -73,68 +73,68 @@ class PipboyStatusData : public PipboyDataGroup,
 public:
     PipboyStatusData(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent);
     virtual ~PipboyStatusData();
-    PipboyObject* statusObject;
-    PipboyArray* colorArray;
+    PipboyObject* rStatusObject;
+    PipboyArray* pPipboyEffectColorArray;
 };
 
 PipboyStatusData::PipboyStatusData(PipboyDataGroupArg_PipboyDataGroup_ctor* arThrottleManager, PipboyObject* arStatusObject)
-    : PipboyDataGroup(arThrottleManager, arStatusObject), statusObject(arStatusObject)
+    : PipboyDataGroup(arThrottleManager, arStatusObject), rStatusObject(arStatusObject)
 {
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsDataUnavailableKeySC, new PipboyPrimitiveValue<bool>(object, true));
     }
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsPlayerDeadKeySC, new PipboyPrimitiveValue<bool>(object, false));
     }
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsPlayerInDialogueKeySC, new PipboyPrimitiveValue<bool>(object, false));
     }
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsMenuOpenKeySC, new PipboyPrimitiveValue<bool>(object, false));
     }
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsPipboyNotEquippedKeySC, new PipboyPrimitiveValue<bool>(object, true));
     }
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsLoadingKeySC, new PipboyPrimitiveValue<bool>(object, false));
     }
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsInAnimationKeySC, new PipboyPrimitiveValue<bool>(object, false));
     }
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsInVatsKeySC, new PipboyPrimitiveValue<bool>(object, false));
     }
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsInVatsPlaybackKeySC, new PipboyPrimitiveValue<bool>(object, false));
     }
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsInAutoVanityKeySC, new PipboyPrimitiveValue<bool>(object, false));
     }
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsPlayerMovementLockedSC, new PipboyPrimitiveValue<bool>(object, false));
     }
     {
-        PipboyObject* object = statusObject;
+        PipboyObject* object = rStatusObject;
         PipboyObject_AddMember(object, PipboyStatusData_IsPlayerPipboyLockedSC, new PipboyPrimitiveValue<bool>(object, false));
     }
-    PipboyObject* object = statusObject;
+    PipboyObject* object = rStatusObject;
     PipboyArray* color = new PipboyArray(object);
     PipboyObject_AddMember(object, PipboyStatusData_PipboyEffectColorKeySC, color);
-    colorArray = color;
-    PipboyArray_CreateElement_float(colorArray, fPipboyEffectColorR_uValue_str);
-    PipboyArray_CreateElement_float(colorArray, fPipboyEffectColorG_uValue_str);
-    PipboyArray_CreateElement_float(colorArray, fPipboyEffectColorB_uValue_str);
+    pPipboyEffectColorArray = color;
+    PipboyArray_CreateElement_float(pPipboyEffectColorArray, fPipboyEffectColorR_uValue_str);
+    PipboyArray_CreateElement_float(pPipboyEffectColorArray, fPipboyEffectColorG_uValue_str);
+    PipboyArray_CreateElement_float(pPipboyEffectColorArray, fPipboyEffectColorB_uValue_str);
 }
 
 // @f4 0x140c468c0  shared/tesforms/world/TESObjectREFR.h:1031
@@ -149,8 +149,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -187,8 +187,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_95757d19(manager, &pair);
         }
     }

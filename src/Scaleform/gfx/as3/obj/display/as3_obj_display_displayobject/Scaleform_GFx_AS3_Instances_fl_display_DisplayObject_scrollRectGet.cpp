@@ -68,8 +68,8 @@ public:
 };
 struct Traits { char state[128]; ASVM* pVM; };
 
-struct RectD { double x1,y1,x2,y2; };
-struct MovieDisplayObject { char state[128]; RectD* scrollRect; };
+struct RectD { double Rectangle_x1,Rectangle_y1,Rectangle_x2,Rectangle_y2; };
+struct MovieDisplayObject { char state[128]; RectD* pScrollRect; };
 namespace Instances {
 namespace fl_geom { class Rectangle : public Object {}; }
 namespace fl_display {
@@ -87,13 +87,13 @@ inline int pixels(double twips) {
 }
 // src: PC_PDB_2019 0x142262d00
 void DisplayObject::scrollRectGet(SPtr<fl_geom::Rectangle>& result) {
-    const RectD* r = pDispObj->scrollRect;
+    const RectD* r = pDispObj->pScrollRect;
     if (r) {
         Value argv[4];
-        argv[0].setNumber(pixels(r->x1));
-        argv[1].setNumber(pixels(r->y1));
-        argv[2].setNumber(pixels(r->x2-r->x1));
-        argv[3].setNumber(pixels(r->y2-r->y1));
+        argv[0].setNumber(pixels(r->Rectangle_x1));
+        argv[1].setNumber(pixels(r->Rectangle_y1));
+        argv[2].setNumber(pixels(r->Rectangle_x2-r->Rectangle_x1));
+        argv[3].setNumber(pixels(r->Rectangle_y2-r->Rectangle_y1));
         ASVM* vm = pTraits->pVM;
         Scaleform_GFx_AS3_ASVM_constructInstance(vm, &result, vm->rectangleClass, 4, argv);
     } else if (result.pObject) {

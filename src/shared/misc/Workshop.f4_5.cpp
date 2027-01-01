@@ -74,7 +74,7 @@ public:
 
 struct AdjacencyVisitor
 {
-    const AdjacencyFunction* pFunction;
+    const AdjacencyFunction* arVisitor;
 };
 
 // the scatter table of the adjacency map
@@ -88,9 +88,9 @@ struct AdjacencyMap
     uint64_t unk00;
     AdjacencyTable kTable;   // +0x08
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pTable;
 
     void ForEach(const AdjacencyFunction& arFunction)
     {
@@ -112,7 +112,7 @@ struct PoweredCollector
 
 struct PoweredVisitor
 {
-    const PoweredCollector* pCollector;
+    const PoweredCollector* rFunctor;
 };
 
 struct ScrapSetNode
@@ -131,7 +131,7 @@ public:
             pRoot->BSTBTreePolicy_IterateNode_lambda_e509066e(kVisitor);
     }
 
-    uint64_t unk00;
+    uint64_t Map_pScrapHeap;
     uint64_t unk08;
     ScrapSetNode* pRoot;   // +0x10
 };
@@ -373,7 +373,7 @@ struct PoweredCollector
 
 struct PoweredVisitor
 {
-    const PoweredCollector* pCollector;
+    const PoweredCollector* rFunctor;
 };
 
 struct ScrapSetNode
@@ -406,7 +406,7 @@ public:
         uint64_t unk78;
     };
 
-    BSTBTreePolicy() : uiUnk08(0), uiUnk0C(6), pRoot(0), uiUnk18(0) { pRoot = NewNode(); }
+    BSTBTreePolicy() : Map_uiActiveEntry(0), Map_uiAllocatedSize(6), pRoot(0), Map_pAvailNodes(0) { pRoot = NewNode(); }
     ~BSTBTreePolicy();
 
     Node* NewNode()
@@ -418,10 +418,10 @@ public:
     }
 
     A kAllocator;
-    uint32_t uiUnk08;
-    uint32_t uiUnk0C;
+    uint32_t Map_uiActiveEntry;
+    uint32_t Map_uiAllocatedSize;
     Node* pRoot;          // +0x10
-    uint64_t uiUnk18;
+    uint64_t Map_pAvailNodes;
 };
 
 template <class T>

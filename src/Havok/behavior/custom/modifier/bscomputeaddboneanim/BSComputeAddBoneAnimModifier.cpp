@@ -21,9 +21,9 @@ struct BSComputeAddBoneAnimModifier
     bool pad51[0x7u];
     int16_t m_boneIndex;
     uint8_t pad5a[0x6];
-    __m128 m60;
-    __m128 m70;
-    __m128 m80;
+    __m128 m_translationLSOut;
+    __m128 m_rotationLSOut;
+    __m128 m_scaleLSOut;
     void* m_pSkeletonMemory;
 };
 
@@ -37,9 +37,9 @@ void* BSComputeAddBoneAnimModifier_ctor(BSComputeAddBoneAnimModifier* __restrict
     apArg1->m_enable = 1;
     (&apArg1->m0)[0] = BSComputeAddBoneAnimModifier_vftable;
     apArg1->m_boneIndex = 0xffffu;
-    (&apArg1->m60)[0] = _mm_setzero_ps();
-    (&apArg1->m70)[0] = xmm_3f800000000000000000000000000000;
-    (&apArg1->m80)[0] = xmm_000000003f8000003f8000003f800000;
+    (&apArg1->m_translationLSOut)[0] = _mm_setzero_ps();
+    (&apArg1->m_rotationLSOut)[0] = xmm_3f800000000000000000000000000000;
+    (&apArg1->m_scaleLSOut)[0] = xmm_000000003f8000003f8000003f800000;
     apArg1->m_userData |= 1;
     apArg1->m_pSkeletonMemory = 0;
     return apArg1;
@@ -158,9 +158,9 @@ struct __declspec(align(8)) hkbBindable
     unsigned int m_memSizeAndRefCount;
     int m_pad0c;
     hkbVariableBindingSet* m_variableBindingSet;
-    void *m_cachedBindablesData;
-    int m_cachedBindablesSize;
-    int m_cachedBindablesCapacityAndFlags;
+    void *m_cachedBindables_m_data;
+    int m_cachedBindables_m_size;
+    int m_cachedBindables_m_capacityAndFlags;
     char m_areBindablesCached;
     char m_hasEnableChanged;
     char m_pad2a[6];

@@ -100,27 +100,27 @@ struct SaveStream
     virtual void Read();
     virtual size_t Write(const void* source, size_t size);
 
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 
     void WriteValue(const uint32_t& value)
     {
-        position += Write(&value, sizeof(value));
+        m_uiAbsoluteCurrentPos += Write(&value, sizeof(value));
     }
 };
 
 struct SaveWriter
 {
     unsigned char writerState[0x398];
-    SaveStream* stream;
+    SaveStream* m_pkIstr;
 };
 
 struct SaveRecord
 {
-    uint32_t recordType;
-    uint32_t recordHeader[4];
-    uint32_t firstValue;
-    uint32_t secondValue;
-    uint32_t thirdValue;
+    uint32_t m_fTime;
+    uint32_t m_quat[4];
+    uint32_t m_fTension;
+    uint32_t m_fContinuity;
+    uint32_t m_fBias;
 };
 
 void NiRotKey_LoadBinary(const SaveRecord* record, SaveWriter* writer);
@@ -128,9 +128,9 @@ void NiRotKey_LoadBinary(const SaveRecord* record, SaveWriter* writer);
 void NiTCBRotKey_LoadBinary(const SaveRecord* record, SaveWriter* stream)
 {
     NiRotKey_LoadBinary(record, stream);
-    stream->stream->WriteValue(record->firstValue);
-    stream->stream->WriteValue(record->secondValue);
-    stream->stream->WriteValue(record->thirdValue);
+    stream->m_pkIstr->WriteValue(record->m_fTension);
+    stream->m_pkIstr->WriteValue(record->m_fContinuity);
+    stream->m_pkIstr->WriteValue(record->m_fBias);
 }
 
 // @f4 0x141c542f0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:219
@@ -501,13 +501,13 @@ void NiQuaternion_ctor(float* object, float first, float second, float third, fl
 
 struct Object
 {
-    float unknown000;
+    float m_fTime;
     float unknown004;
 };
 
 Object* NiTCBRotKey_ctor(Object* object)
 {
-    object->unknown000 = -1.0f;
+    object->m_fTime = -1.0f;
     NiQuaternion_ctor(&object->unknown004, 0.0f, 0.0f, 0.0f, 0.0f);
     return object;
 }

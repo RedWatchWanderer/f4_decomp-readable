@@ -70,9 +70,9 @@ struct BSNavmesh {
 };
 
 struct BSFastNavmeshVertHandle {
-  BSNavmesh *pNavmesh;
+  BSNavmesh *pNavMesh;
   unsigned short usVertex;
-  const NiPoint3 &Location() const { return pNavmesh->Vertices_pBuffer[usVertex]; }
+  const NiPoint3 &Location() const { return pNavMesh->Vertices_pBuffer[usVertex]; }
 };
 
 struct BSFastNavmeshTriangleHandle {
@@ -89,7 +89,7 @@ struct BSFastNavmeshTriangleHandle {
 };
 struct BSFastNavmeshEdgeHandle {
   BSFastNavmeshTriangleHandle Triangle;
-  int iEdge;
+  int iEdgeIndex;
 };
 
 struct PathEdgeVert {
@@ -104,16 +104,16 @@ struct Sphere {
 };
 
 struct BSPathSmootherPOV {
-  BSPathSmootherPOV() : eType(-1), Bound(NiPoint3_ZERO, 0.0f), fCost(1.0f), pParent(0) {}
+  BSPathSmootherPOV() : eType(-1), SphereData(NiPoint3_ZERO, 0.0f), fCostFactor(1.0f), pAvoidNode(0) {}
   static void *operator new(size_t aSize) {
     return MemoryManager::GetSingleton()->GetThreadScrapHeap()->Allocate(aSize, 8);
   }
   int eType;
-  Sphere Bound;
+  Sphere SphereData;
   char pad14[4];
-  BSFastNavmeshEdgeHandle Edge;
-  float fCost;
-  BSPathSmootherPOV *pParent;
+  BSFastNavmeshEdgeHandle EdgeHandle;
+  float fCostFactor;
+  BSPathSmootherPOV *pAvoidNode;
 };
 
 struct BSPathingRequest {
@@ -146,15 +146,15 @@ void BSPathSmootherPOVSearch::AddPOVForVert(const BSScrapArray<PathEdgeVert> &ar
   const BSFastNavmeshVertHandle &rVert = arVerts[aiIndex].Vert;
   BSPathSmootherPOV *ppov = new BSPathSmootherPOV;
   ppov->eType = abMakeLeftPOV ? ::BSPathSmootherPOV::POV_TYPE_LEFT_VERTEX : ::BSPathSmootherPOV::POV_TYPE_RIGHT_VERTEX;
-  ppov->Edge = arVerts[aiIndex].Edge;
-  ppov->Bound.Center = rVert.Location();
-  ppov->Bound.fRadius = rRequest.fRadius;
+  ppov->EdgeHandle = arVerts[aiIndex].Edge;
+  ppov->SphereData.Center = rVert.Location();
+  ppov->SphereData.fRadius = rRequest.fRadius;
   if (abMakeLeftPOV)
     LeftPOVs.Add(ppov);
   else
     RightPOVs.Add(ppov);
   if (pTracker)
-    pTracker->AddPOV(ppov->Bound.Center);
+    pTracker->AddPOV(ppov->SphereData.Center);
 }
 }   // namespace ns_BSPathSmootherPOVSearch_AddPOVForVert
 
@@ -730,12 +730,12 @@ namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Add {
 struct BSPathSmootherPOVNode {
     BSPathSmootherPOVNode(const BSPathSmootherPOVNode& other)
     {
-        value0 = other.value0;
-        value1 = other.value1;
+        rPOV = other.rPOV;
+        eDir = other.eDir;
     }
 
-    uint64_t value0;
-    uint32_t value1;
+    uint64_t rPOV;
+    uint32_t eDir;
 };
 
 // BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>

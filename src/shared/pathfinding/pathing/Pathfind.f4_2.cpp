@@ -78,12 +78,12 @@ public:
   void DeleteThis() throw() { delete this; }
   BSNavmeshInfo *QNavmeshInfo() const throw() { return BSNavmesh_QNavmeshInfo(this); }
   volatile long refCount;
-  NiPoint3 *vertices;
+  NiPoint3 *Vertices_pBuffer;
   char pad[0x10];
   struct Triangle {
-    uint16_t vertex[3];
+    uint16_t Vertices[3];
     char rest[18];
-  } *triangles;
+  } *Triangles_pBuffer;
 };
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -115,11 +115,11 @@ struct BSFastNavmeshTriHandle {
       : navmesh(m), triangle(t) {}
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 center;
+  NiPoint3 Location;
   BSFastNavmeshTriLocation(BSNavmesh *p, unsigned short t, const NiPoint3 &pos)
-      : BSFastNavmeshTriHandle(p, t), center(pos) {}
+      : BSFastNavmeshTriHandle(p, t), Location(pos) {}
   BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation &o)
-      : BSFastNavmeshTriHandle(o), center(o.center) {}
+      : BSFastNavmeshTriHandle(o), Location(o.Location) {}
 };
 static_assert(sizeof(BSFastNavmeshTriLocation) == 32, "node stride");
 struct BSFastNavmeshEdgeHandle {
@@ -140,7 +140,7 @@ struct FindTriangleForLocationTraversableFilter
     : FindTriangleForLocationFilter {
   FindTriangleForLocationTraversableFilter(unsigned char traversal, float a,
                                            float b) throw();
-  unsigned char flags;
+  unsigned char ucTraversalFlags;
 };
 
 class BSPathingLocation {
@@ -261,10 +261,10 @@ bool Pathing::FindClosePointViaNavMesh(
       *apRetPt = aspRequest->Goal.Location;
   } else {
     BSFastNavmeshTriLocation endNode = nodes.back();
-    BSNavmesh::Triangle &tri = endNode.navmesh->triangles[endNode.triangle];
-    NiPoint3 verts[3] = {endNode.navmesh->vertices[tri.vertex[0]],
-                         endNode.navmesh->vertices[tri.vertex[1]],
-                         endNode.navmesh->vertices[tri.vertex[2]]};
+    BSNavmesh::Triangle &tri = endNode.navmesh->Triangles_pBuffer[endNode.triangle];
+    NiPoint3 verts[3] = {endNode.navmesh->Vertices_pBuffer[tri.Vertices[0]],
+                         endNode.navmesh->Vertices_pBuffer[tri.Vertices[1]],
+                         endNode.navmesh->Vertices_pBuffer[tri.Vertices[2]]};
     BSNavmeshMath_RandomPointOnTriangle(verts[0], verts[1], verts[2], *apRetPt);
   }
   return true;
@@ -303,25 +303,25 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
 template <class T>
 class NiPointer {
 public:
-    T* ptr;
-    NiPointer() throw() : ptr(0) {}
-    NiPointer(const NiPointer& o) throw() : ptr(o.ptr)
+    T* m_pObject;
+    NiPointer() throw() : m_pObject(0) {}
+    NiPointer(const NiPointer& o) throw() : m_pObject(o.m_pObject)
     {
-        if (ptr)
-            ptr->IncRefCount();
+        if (m_pObject)
+            m_pObject->IncRefCount();
     }
     ~NiPointer() throw()
     {
-        if (ptr)
-            ptr->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
     void Set(T* value) throw()
     {
-        T* old = ptr;
+        T* old = m_pObject;
         if (old != value) {
             if (value)
                 value->IncRefCount();
-            ptr = value;
+            m_pObject = value;
             if (old)
                 old->DecRefCount();
         }
@@ -349,11 +349,11 @@ public:
             HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
             spSmartPointerOut.Set(static_cast<T*>(entry.object));
             if (!(entry.state & 0x4000000) || ((entry.state ^ value) & 0x3e00000) != 0 ||
-                (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != index) {
+                (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) != index) {
                 spSmartPointerOut.Set(0);
             }
         }
-        return spSmartPointerOut.ptr != 0;
+        return spSmartPointerOut.m_pObject != 0;
     }
 };
 
@@ -387,7 +387,7 @@ public:
 };
 struct FindTriangleForLocationFilter {
     void* table;
-    float minDelta, maxDelta;
+    float fMaxDistAbove, fMaxDistBelow;
 };
 extern char FindTriangleForLocationFilterCheckDeltaZ_vftable[], FindTriangleForLocationFilter_vftable[];
 class BSPathingLocation {
@@ -416,17 +416,17 @@ class DoorTeleportData;
 extern DoorTeleportData* TESObjectREFR_GetTeleport(const TESObjectREFR*);
 extern const NiPoint3& DoorTeleportData_GetTeleportPosition(DoorTeleportData*);
 struct ParentSpaceNode {
-    bool bIsWorldSpace;
+    bool bWorldSpace;
     TESWorldSpace* pWorldSpace;
-    TESObjectCELL* pCell;
+    TESObjectCELL* pInteriorCell;
     ParentSpaceNode(bool worldSpace, TESObjectCELL* cell, TESWorldSpace* world)
-        : bIsWorldSpace(worldSpace), pWorldSpace(world), pCell(cell) {}
+        : bWorldSpace(worldSpace), pWorldSpace(world), pInteriorCell(cell) {}
 };
 struct TeleportLink {
-    TESObjectREFR* pPathNodeDoor;
-    NiPoint3 m_kDestinationPosition;
+    TESObjectREFR* pDoor;
+    NiPoint3 DoorTeleportLocation;
     TeleportLink(TESObjectREFR* door, const NiPoint3& position)
-        : pPathNodeDoor(door), m_kDestinationPosition(position) {}
+        : pDoor(door), DoorTeleportLocation(position) {}
 };
 extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[];
 template <class T> class PathArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -453,16 +453,16 @@ template <class T> struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase {
 extern void BSTArray_dtor_BSTSmartPointer_BSPathingDoor(ScrapArray<PathingDoor*>*);
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 struct BSScrapNavmeshInfoPath {
-    ScrapArray<const BSNavmeshInfo*> meshes;
-    ScrapArray<PathingDoor*> doors;
+    ScrapArray<const BSNavmeshInfo*> Infos;
+    ScrapArray<PathingDoor*> Doors;
     BSScrapNavmeshInfoPath();
     ~BSScrapNavmeshInfoPath() {
-        BSTArray_dtor_BSTSmartPointer_BSPathingDoor(&doors);
-        if (meshes.data) {
-            meshes.Deallocate();
-            meshes.size = 0;
+        BSTArray_dtor_BSTSmartPointer_BSPathingDoor(&Doors);
+        if (Infos.data) {
+            Infos.Deallocate();
+            Infos.size = 0;
         }
-        BSTArrayBase_dtor(&meshes);
+        BSTArrayBase_dtor(&Infos);
     }
 };
 class BSPathing {
@@ -508,15 +508,15 @@ bool Pathing::BuildLowPath(BSPathingLocation& aOrigin, BSPathingLocation& aDesti
         bpathFound = BuildNavmeshInfoPathUsingPrecomputedPaths(apActorLockData, aOrigin.Location, aOrigin.GetNavmesh(),
             aDestination.Location, aDestination.GetNavmesh(), infoPath, aeDoorLockDisp);
         if (bpathFound) {
-            PathingCell* cell = static_cast<PathingCell*>(infoPath.meshes[0]->spCell.ptr);
+            PathingCell* cell = static_cast<PathingCell*>(infoPath.Infos[0]->spCell.ptr);
             ParentSpaceNode space(cell->GetWorldSpace() != 0, cell->GetInteriorCell(), cell->GetWorldSpace());
             apRetPath->Spaces.append(space);
-            for (unsigned i = 0; i < infoPath.doors.size; ++i) {
-                if (infoPath.doors[i]) {
-                    DoorPointer spdoor(infoPath.doors[i]->QDoor());
-                    TeleportLink link(spdoor.ptr, DoorTeleportData_GetTeleportPosition(TESObjectREFR_GetTeleport(spdoor.ptr)));
+            for (unsigned i = 0; i < infoPath.Doors.size; ++i) {
+                if (infoPath.Doors[i]) {
+                    DoorPointer spdoor(infoPath.Doors[i]->QDoor());
+                    TeleportLink link(spdoor.m_pObject, DoorTeleportData_GetTeleportPosition(TESObjectREFR_GetTeleport(spdoor.m_pObject)));
                     apRetPath->Doors.append(link);
-                    PathingCell* cell = static_cast<PathingCell*>(infoPath.meshes[i + 1]->spCell.ptr);
+                    PathingCell* cell = static_cast<PathingCell*>(infoPath.Infos[i + 1]->spCell.ptr);
                     ParentSpaceNode nextSpace(cell->GetWorldSpace() != 0, cell->GetInteriorCell(), cell->GetWorldSpace());
                     apRetPath->Spaces.append(nextSpace);
                 }

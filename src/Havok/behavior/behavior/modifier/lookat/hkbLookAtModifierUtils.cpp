@@ -76,7 +76,7 @@ public:
   struct Tracks {
     int m_numBytes;
     int m_numTracks;
-    char m_masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   };
 

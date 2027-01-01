@@ -48,10 +48,10 @@ public:
     void ForEachAlias(IAliasFunctor* apFunctor);
 
     void* pVtable;
-    uint64_t uiUnk08;
-    uint32_t uiFormFlags;     // +0x10
-    uint32_t uiFormID;        // +0x14
-    uint16_t usUnk18;         // +0x18
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;     // +0x10
+    uint32_t iFormID;        // +0x14
+    uint16_t sInGameFormFlags;         // +0x18
     uint8_t cFormType;        // +0x1a
 };
 
@@ -71,10 +71,10 @@ public:
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
     void* pVtable;
-    uint64_t uiUnk08;
-    uint32_t uiFormFlags;     // +0x10
-    uint32_t uiFormID;        // +0x14
-    uint16_t usUnk18;         // +0x18
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;     // +0x10
+    uint32_t iFormID;        // +0x14
+    uint16_t sInGameFormFlags;         // +0x18
     uint8_t cFormType;        // +0x1a
 };
 
@@ -285,7 +285,7 @@ namespace GameScript
     public:
         template <class L>
         DispatchAndClean(BSScript::IObjectHandlePolicy& arPolicy, BSTHashMap<uint64_t, BSTSmartPointer<T>, BSTDefaultScatterTable>& arMap, const L& arFunctor)
-            : rPolicy(arPolicy), rMap(arMap), fFunctor(arFunctor)
+            : HandlePolicy(arPolicy), rMap(arMap), Functor(arFunctor)
         {
         }
 
@@ -293,9 +293,9 @@ namespace GameScript
 
         virtual BSContainer::ForEachResult operator()(const BGSRefAlias& arAlias);
 
-        BSScript::IObjectHandlePolicy& rPolicy;
+        BSScript::IObjectHandlePolicy& HandlePolicy;
         BSTHashMap<uint64_t, BSTSmartPointer<T>, BSTDefaultScatterTable>& rMap;
-        BSTThreadScrapFunction<void(const BSTSmartPointer<T>&)> fFunctor;
+        BSTThreadScrapFunction<void(const BSTSmartPointer<T>&)> Functor;
     };
 
     struct CombatEventHandlerSDM
@@ -329,11 +329,11 @@ struct MagicEffectApplyLambda
 {
     typedef MagicEffectApplyLambdaImpl Impl;
 
-    MagicEffectApplyLambda(GameScript::CombatEventHandler* apHandler, TESObjectREFR* apTarget, TESObjectREFR* apCaster, EffectSetting*& arpEffect) : pHandler(apHandler), pTarget(apTarget), pCaster(apCaster), rpEffect(arpEffect) {}
+    MagicEffectApplyLambda(GameScript::CombatEventHandler* apHandler, TESObjectREFR* apTarget, TESObjectREFR* apCaster, EffectSetting*& arpEffect) : __this(apHandler), rtarget(apTarget), rcaster(apCaster), rpEffect(arpEffect) {}
 
-    GameScript::CombatEventHandler* pHandler;
-    TESObjectREFR* pTarget;
-    TESObjectREFR* pCaster;
+    GameScript::CombatEventHandler* __this;
+    TESObjectREFR* rtarget;
+    TESObjectREFR* rcaster;
     EffectSetting*& rpEffect;
 };
 

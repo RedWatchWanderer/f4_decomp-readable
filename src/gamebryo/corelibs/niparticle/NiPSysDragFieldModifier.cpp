@@ -41,8 +41,8 @@ struct NiPSysDragFieldModifier
 {
 	void* vtbl;
 	char pad08[0x48];
-	bool useDirection;                // +0x50
-	NiPoint3 direction;   // +0x54
+	bool m_bUseDirection;                // +0x50
+	NiPoint3 m_kDirection;   // +0x54
 };
 
 NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiCloningProcess& kCloning)
@@ -55,16 +55,16 @@ NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiC
 	if (memory) {
 		NiPSysFieldModifier_ctor(memory);
 		clone = (NiPSysDragFieldModifier*)memory;
-		clone->useDirection = false;
+		clone->m_bUseDirection = false;
 		clone->vtbl = &NiPSysDragFieldModifier_vftable;
-		clone->direction.x = NiPoint3_ZERO.x;
-		clone->direction.y = NiPoint3_ZERO.y;
-		clone->direction.z = NiPoint3_ZERO.z;
+		clone->m_kDirection.x = NiPoint3_ZERO.x;
+		clone->m_kDirection.y = NiPoint3_ZERO.y;
+		clone->m_kDirection.z = NiPoint3_ZERO.z;
 	} else
 		clone = 0;
 	NiPSysFieldModifier_CopyMembers(self, clone, &kCloning);
-	clone->useDirection = self->useDirection;
-	clone->direction = self->direction;
+	clone->m_bUseDirection = self->m_bUseDirection;
+	clone->m_kDirection = self->m_kDirection;
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -89,11 +89,11 @@ struct NiPSysDragFieldModifier
 struct Arg1
 {
 	char pad00[0x50];
-	unsigned char u50;
+	unsigned char m_bUseDirection;
 	char pad51[0x3];
-	unsigned int u54;
-	unsigned int u58;
-	unsigned int u5c;
+	unsigned int m_kDirection_x;
+	unsigned int m_kDirection_y;
+	unsigned int m_kDirection_z;
 };
 
 void NiPSysFieldModifier_CopyMembers();
@@ -101,11 +101,11 @@ void NiPSysFieldModifier_CopyMembers();
 void NiPSysDragFieldModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysFieldModifier_CopyMembers();
-	pkDest->u50 = (unsigned char)u50;
-	pkDest->u54 = u54;
-	pkDest->u58 = u58;
+	pkDest->m_bUseDirection = (unsigned char)u50;
+	pkDest->m_kDirection_x = u54;
+	pkDest->m_kDirection_y = u58;
 	unsigned int u5c2 = u5c;
-	pkDest->u5c = u5c2;
+	pkDest->m_kDirection_z = u5c2;
 }
 }   // namespace ns_NiPSysDragFieldModifier_CopyMembers
 
@@ -122,21 +122,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -144,9 +144,9 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysDragFieldModifier
 {
 	char pad00[0x50];
-	bool useDirection;   // +0x50
+	bool m_bUseDirection;   // +0x50
 	char pad51[3];
-	NiPoint3 direction;  // +0x54
+	NiPoint3 m_kDirection;  // +0x54
 };
 
 void NiPSysFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream* stream);
@@ -156,8 +156,8 @@ void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream&
 	NiPSysFieldModifier_LoadBinary(self, &kStream);
 	char value;
 	StreamRead(&kStream, &value, 1);
-	self->useDirection = value != 0;
-	NiPoint3_LoadBinary(&self->direction, &kStream);
+	self->m_bUseDirection = value != 0;
+	NiPoint3_LoadBinary(&self->m_kDirection, &kStream);
 }
 }   // namespace ns_NiPSysDragFieldModifier_LoadBinary
 
@@ -231,15 +231,15 @@ struct SavedState
     unsigned int value;
 };
 
-struct Object
+struct NiPSysDragFieldModifier
 {
     const void* vtable;      // 0x00
     uint8_t unk08[0x48];
-    uint8_t unk50;
+    uint8_t m_bUseDirection;
     uint8_t unk51[3];
-    float unk54;
-    float unk58;
-    float unk5c;
+    float m_kDirection_x;
+    float m_kDirection_y;
+    float m_kDirection_z;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -252,24 +252,24 @@ extern __declspec(thread) unsigned int etMemContextS;
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
-void NiPSysFieldModifier_ctor(Object* object);
+void NiPSysFieldModifier_ctor(NiPSysDragFieldModifier* object);
 
-Object* NiPSysDragFieldModifier_CreateObject()
+NiPSysDragFieldModifier* NiPSysDragFieldModifier_CreateObject()
 {
     SavedState saved;
     saved.value = etMemContextS;
     etMemContextS = 0x3e;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Object* pkObject = (Object*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+    NiPSysDragFieldModifier* pkObject = (NiPSysDragFieldModifier*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
     if (pkObject)
     {
         NiPSysFieldModifier_ctor(pkObject);
-        pkObject->unk50 = 0;
+        pkObject->m_bUseDirection = 0;
         pkObject->vtable = &NiPSysDragFieldModifier_vftable;
-        pkObject->unk54 = NiPoint3_ZERO;
-        pkObject->unk58 = NiPoint3_ZERO_y;
-        pkObject->unk5c = NiPoint3_ZERO_z;
+        pkObject->m_kDirection_x = NiPoint3_ZERO;
+        pkObject->m_kDirection_y = NiPoint3_ZERO_y;
+        pkObject->m_kDirection_z = NiPoint3_ZERO_z;
     }
     etMemContextS = saved.value;
     return pkObject;
@@ -305,11 +305,11 @@ struct NiObject;
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
-struct CloneMap {
+struct NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -317,41 +317,41 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
     void* pad00;
-    CloneMap cloneMap;  // +0x08
+    NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr cloneMap;  // +0x08
 };
 
 struct NiPSysDragFieldModifier {
     char pad00[0x30];
-    NiObject* fieldObj; // +0x30
+    NiObject* m_pkFieldObj; // +0x30
 };
 
 void NiPSysDragFieldModifier_ProcessClone(NiPSysDragFieldModifier* self, NiCloningProcess& kCloning)
@@ -360,10 +360,10 @@ void NiPSysDragFieldModifier_ProcessClone(NiPSysDragFieldModifier* self, NiCloni
     NiObject* clone = 0;
     kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysDragFieldModifier* dest = (NiPSysDragFieldModifier*)clone;
-    if (self->fieldObj) {
+    if (self->m_pkFieldObj) {
         NiObject* fieldClone;
-        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
-        dest->fieldObj = cloned ? fieldClone : self->fieldObj;
+        bool cloned = kCloning.cloneMap.Lookup(self->m_pkFieldObj, fieldClone);
+        dest->m_pkFieldObj = cloned ? fieldClone : self->m_pkFieldObj;
     }
 }
 }   // namespace ns_NiPSysDragFieldModifier_ProcessClone
@@ -421,16 +421,16 @@ extern "C" const float NiPoint3_ZERO_y;
 extern "C" const float NiPoint3_ZERO_z;
 
 // A three-component vector.  src: reasoned name
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
 // Scales the vector.  src: reasoned name
-inline Vec3 operator*(const Vec3& value, float scale)
+inline NiPoint3 operator*(const NiPoint3& value, float scale)
 {
-    Vec3 result;
+    NiPoint3 result;
     result.x = value.x * scale;
     result.y = value.y * scale;
     result.z = value.z * scale;
@@ -439,59 +439,59 @@ inline Vec3 operator*(const Vec3& value, float scale)
 
 // One particle: its position at 0, and the time offset at 0x14.
 // src: reasoned name
-struct Particle {
-    Vec3 position;  // 0x00
+struct NiParticleInfo {
+    NiPoint3 m_kVelocity;  // 0x00
     float pad0c;    // 0x0c
     float pad10;    // 0x10
-    float offset;   // 0x14
+    float m_fLastUpdate;   // 0x14
     float pad18;    // 0x18
     float pad1c;    // 0x1c
 };
 
 // The particle array: a 16-bit count at 0x14 and the data pointer at 0x90.
 // src: reasoned name
-struct ParticleArray {
+struct NiPSysData {
     uint8_t pad00[0x14];
-    uint16_t count;        // 0x14
+    uint16_t m_usActive;        // 0x14
     uint8_t pad16[0x90 - 0x16];
-    Particle* particles;   // 0x90
+    NiParticleInfo* m_pkParticleInfo;   // 0x90
 };
 
 // The effect that scales the particle positions.  src: reasoned name
-struct Effect {
+struct NiPSysDragFieldModifier {
     uint8_t pad00[0x38];
-    float scale;   // 0x38
+    float m_fMagnitude;   // 0x38
 };
 
 // Fades the particle positions towards the array origin.
 // src: reasoned name
-void Effect_FadeParticles(Effect* self, float fTime, ParticleArray* pkData)
+void Effect_FadeParticles(NiPSysDragFieldModifier* self, float fTime, NiPSysData* pkData)
 {
     uint16_t i = 0;
-    if (i >= pkData->count)
+    if (i >= pkData->m_usActive)
         return;
 
     const float limit = 1.0f;
 
     do {
-        Particle* pkCurrentParticle = &pkData->particles[i];
+        NiParticleInfo* pkCurrentParticle = &pkData->m_pkParticleInfo[i];
 
-        float weight = fTime - pkCurrentParticle->offset;
+        float weight = fTime - pkCurrentParticle->m_fLastUpdate;
         if (!(weight >= 0.0f))
             weight = 0.0f;
-        weight = weight * self->scale;
+        weight = weight * self->m_fMagnitude;
 
         if (!(weight >= limit)) {
             float scale = limit - weight;
-            pkCurrentParticle->position = pkCurrentParticle->position * scale;
+            pkCurrentParticle->m_kVelocity = pkCurrentParticle->m_kVelocity * scale;
         } else {
-            pkCurrentParticle->position.x = NiPoint3_ZERO;
-            pkCurrentParticle->position.y = NiPoint3_ZERO_y;
-            pkCurrentParticle->position.z = NiPoint3_ZERO_z;
+            pkCurrentParticle->m_kVelocity.x = NiPoint3_ZERO;
+            pkCurrentParticle->m_kVelocity.y = NiPoint3_ZERO_y;
+            pkCurrentParticle->m_kVelocity.z = NiPoint3_ZERO_z;
         }
 
         ++i;
-    } while (i < pkData->count);
+    } while (i < pkData->m_usActive);
 }
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist
 

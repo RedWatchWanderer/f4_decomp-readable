@@ -45,13 +45,13 @@ bool HUDRolloverModel_lambda_f4087031_operator_call(HUDRolloverModel_lambda_f408
 struct HUDRolloverModel_lambda_b74c8fcc_operator_call_Lambda
 {
     bool operator()() { return HUDRolloverModel_lambda_b74c8fcc_operator_call(this); }
-    void* pCapture;
+    void* pickRefIsWater;
 };
 
 struct HUDRolloverModel_lambda_f4087031_operator_call_Lambda
 {
     bool operator()() { return HUDRolloverModel_lambda_f4087031_operator_call(this); }
-    void* pCapture;
+    void* telekinesisUsed;
 };
 
 struct ShowRolloverCalculation
@@ -74,26 +74,26 @@ BSFixedString&  BSTCachedCalculation_lambda_9c0f91c2_operator_call(BSTCachedCalc
 // The lambda's captures, in order.
 struct HUDRolloverModel_lambda_58e7e61a_operator_call_Lambda
 {
-    BSTCachedCalculation<HUDRolloverModel_lambda_b74c8fcc_operator_call_Lambda>*    pShowDrink;      // 0x00
-    BSTCachedCalculation<HUDRolloverModel_lambda_f4087031_operator_call_Lambda>*    pShowRefName;       // 0x08
-    BSTCachedCalculation_lambda_074410dc_operator_call_Calc*                            pRef;              // 0x10
-    BSTCachedCalculation<ShowRolloverCalculation>* pShowRollover;     // 0x18
-    BSTCachedCalculation_lambda_eb2c4bf4_operator_call_Calc*                            pRolloverName;     // 0x20
-    BSTCachedCalculation_lambda_cb0ee611_operator_call_Calc*                            pShowOtherName;       // 0x28
-    BSTCachedCalculation_lambda_9c0f91c2_operator_call_Calc*                            pOtherName;          // 0x30
+    BSTCachedCalculation<HUDRolloverModel_lambda_b74c8fcc_operator_call_Lambda>*    showDrinkText;      // 0x00
+    BSTCachedCalculation<HUDRolloverModel_lambda_f4087031_operator_call_Lambda>*    activateLabelOnly;       // 0x08
+    BSTCachedCalculation_lambda_074410dc_operator_call_Calc*                            spPickRef;              // 0x10
+    BSTCachedCalculation<ShowRolloverCalculation>* usePerkActivateText;     // 0x18
+    BSTCachedCalculation_lambda_eb2c4bf4_operator_call_Calc*                            perkActivateText;     // 0x20
+    BSTCachedCalculation_lambda_cb0ee611_operator_call_Calc*                            hasActivateText;       // 0x28
+    BSTCachedCalculation_lambda_9c0f91c2_operator_call_Calc*                            activateText;          // 0x30
 
     const char* HUDRolloverModel_lambda_58e7e61a_operator_call();
 };
 
 const char* HUDRolloverModel_lambda_58e7e61a_operator_call_Lambda::HUDRolloverModel_lambda_58e7e61a_operator_call()
 {
-    if ((*pShowDrink)())
+    if ((*showDrinkText)())
         return sHUDDrink.uValue.str;
-    if ((*pShowRefName)())
-        return BSTCachedCalculation_lambda_074410dc_operator_call(pRef)->GetDisplayFullName();
-    if ((*pShowRollover)())
-        return BSTCachedCalculation_lambda_eb2c4bf4_operator_call(pRolloverName).c_str();
-    if (BSTCachedCalculation_lambda_cb0ee611_operator_call(pShowOtherName))
-        return BSTCachedCalculation_lambda_9c0f91c2_operator_call(pOtherName).c_str();
+    if ((*activateLabelOnly)())
+        return BSTCachedCalculation_lambda_074410dc_operator_call(spPickRef)->GetDisplayFullName();
+    if ((*usePerkActivateText)())
+        return BSTCachedCalculation_lambda_eb2c4bf4_operator_call(perkActivateText).c_str();
+    if (BSTCachedCalculation_lambda_cb0ee611_operator_call(hasActivateText))
+        return BSTCachedCalculation_lambda_9c0f91c2_operator_call(activateText).c_str();
     return nullptr;
 }

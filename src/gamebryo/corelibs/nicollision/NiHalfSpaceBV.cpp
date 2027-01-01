@@ -59,7 +59,7 @@ struct BoundingVolume {
 struct NiHalfSpaceBV {
     BoundingVolume base;
     NiPlane m_kPlane;
-    Point3 center;
+    Point3 m_kCenter;
 
     void NiHalfSpaceBV_LoadBinary(Stream& stream);
 };
@@ -72,24 +72,24 @@ void NiHalfSpaceBV::NiHalfSpaceBV_LoadBinary(Stream& kStream)
 {
     NiBoundingVolume_LoadBinary(&base, kStream);
     NiPlane_LoadBinary(&m_kPlane, kStream);
-    return NiPoint3_LoadBinary(&center, kStream);
+    return NiPoint3_LoadBinary(&m_kCenter, kStream);
 }
 }   // namespace ns_NiHalfSpaceBV_LoadBinary
 
 // @f4 0x141bee580  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:905
 namespace ns_NiHalfSpaceBV_SaveBinary {
 // Reference: saved FNV NiHalfSpaceBV stream method; target base and two member bindings independently verified. Reference name is not assumed as target identity.
-struct Stream;struct Member16 {float x,y,z,w;void NiPlane_SaveBinary(Stream&);};struct Member12 {float x,y,z;void NiPoint3_SaveBinary(Stream&);};
-struct NiHalfSpaceBV {void* field0;Member16 first;Member12 second;void NiBoundingVolume_SaveBinary(Stream&);void NiHalfSpaceBV_SaveBinary(Stream&);};
-void NiHalfSpaceBV::NiHalfSpaceBV_SaveBinary(Stream& kStream){NiBoundingVolume_SaveBinary(kStream);first.NiPlane_SaveBinary(kStream);second.NiPoint3_SaveBinary(kStream);}
+struct Stream;struct Member16 {float x,y,z,m_fConstant;void NiPlane_SaveBinary(Stream&);};struct Member12 {float x,y,z;void NiPoint3_SaveBinary(Stream&);};
+struct NiHalfSpaceBV {void* field0;Member16 m_kPlane;Member12 m_kCenter;void NiBoundingVolume_SaveBinary(Stream&);void NiHalfSpaceBV_SaveBinary(Stream&);};
+void NiHalfSpaceBV::NiHalfSpaceBV_SaveBinary(Stream& kStream){NiBoundingVolume_SaveBinary(kStream);m_kPlane.NiPlane_SaveBinary(kStream);m_kCenter.NiPoint3_SaveBinary(kStream);}
 }   // namespace ns_NiHalfSpaceBV_SaveBinary
 
 // @f4 0x141bee660  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:60
 struct Point{float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){}Point& operator=(const Point& p){x=p.x;y=p.y;z=p.z;return *this;} float Dot(const Point& p)const{return x*p.x+y*p.y+z*p.z;}};
 struct NiMatrix3{float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23;Point operator*(const Point& p)const{return Point(p.x*m00+p.y*m10+p.z*m20,p.x*m01+p.y*m11+p.z*m21,p.x*m02+p.y*m12+p.z*m22);}};
-struct NiTransform{NiMatrix3 rotation;Point translation;float scale;};
-struct Plane{void* vtable;Point normal;float constant;void NiHalfSpaceBV_UpdateWorldData(const Plane&,const NiTransform&);};
-void Plane::NiHalfSpaceBV_UpdateWorldData(const Plane& kModelABV,const NiTransform& kWorld){Point n=kWorld.rotation*kModelABV.normal;float fConstant=kWorld.translation.Dot(n)+kWorld.scale*kModelABV.constant;normal=n;constant=fConstant;}
+struct NiTransform{NiMatrix3 m_Rotate;Point m_Translate;float m_fScale;};
+struct Plane{void* vtable;Point m_kPlane_m_kNormal;float m_kPlane_m_fConstant;void NiHalfSpaceBV_UpdateWorldData(const Plane&,const NiTransform&);};
+void Plane::NiHalfSpaceBV_UpdateWorldData(const Plane& kModelABV,const NiTransform& kWorld){Point n=kWorld.m_Rotate*kModelABV.m_kPlane_m_kNormal;float fConstant=kWorld.m_Translate.Dot(n)+kWorld.m_fScale*kModelABV.m_kPlane_m_fConstant;m_kPlane_m_kNormal=n;m_kPlane_m_fConstant=fConstant;}
 
 // @f4 0x141bee730  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:41
 namespace ns_NiHalfSpaceBV_Copy {
@@ -203,9 +203,9 @@ struct NiPoint3 {
 };
 
 struct NiPlane {
-    NiPoint3 normal;
-    float constant;
-    float Distance(const NiPoint3& p) const { return normal * p - constant; }
+    NiPoint3 m_kNormal;
+    float m_fConstant;
+    float Distance(const NiPoint3& p) const { return m_kNormal * p - m_fConstant; }
 };
 
 class NiHalfSpaceBV : public NiBoundingVolume {
@@ -234,7 +234,7 @@ bool NiHalfSpaceBV::HalfSpaceTriTestIntersect(float fTime, const NiBoundingVolum
     float fSignedDistance2 = pl.Distance(kVert2);
     if (fSignedDistance2 >= 0.0f)
         return true;
-    float fNdV = pl.normal * (kV1 - kV0);
+    float fNdV = pl.m_kNormal * (kV1 - kV0);
     if (!(fNdV > 0.0f))
         return false;
     float t = -(fNdV * fTime);
@@ -377,10 +377,10 @@ struct NiHalfSpaceBV
 struct Arg1
 {
 	char pad00[0x8];
-	NiPlane k8;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
+	NiPlane m_kPlane;
+	unsigned int m_kCenter_x;
+	unsigned int m_kCenter_y;
+	unsigned int m_kCenter_z;
 };
 
 extern void* NiHalfSpaceBV_vftable[];
@@ -391,10 +391,10 @@ NiHalfSpaceBV* NiHalfSpaceBV_ctor(NiHalfSpaceBV* apThis, Arg1* kABV)
 {
 	apThis->pVtable = NiHalfSpaceBV_vftable;
 	NiPlane_ctor(&apThis->m_kPlane);
-	NiHalfSpaceBV_SetPlane(apThis, &kABV->k8);
-	apThis->m_kCenter_x = kABV->u18;
-	apThis->m_kCenter_y = kABV->u1c;
-	apThis->m_kCenter_z = kABV->u20;
+	NiHalfSpaceBV_SetPlane(apThis, &kABV->m_kPlane);
+	apThis->m_kCenter_x = kABV->m_kCenter_x;
+	apThis->m_kCenter_y = kABV->m_kCenter_y;
+	apThis->m_kCenter_z = kABV->m_kCenter_z;
 	return apThis;
 }
 }   // namespace ns_NiHalfSpaceBV_ctor

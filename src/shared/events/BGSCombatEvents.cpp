@@ -609,32 +609,32 @@ inline void ReleaseAllocation(void* allocation)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, 0);
 }
 
-struct BufferEntry
+struct BGSStoryEventMember
 {
     uint64_t key;
-    void* allocation;
+    void* Name_pString;
     size_t length;
 
     void Clear()
     {
-        if (allocation)
+        if (Name_pString)
         {
-            ReleaseAllocation(allocation);
-            allocation = 0;
+            ReleaseAllocation(Name_pString);
+            Name_pString = 0;
         }
     }
 };
 
-struct BufferArray
+struct BSTArray_BGSStoryEventMember
 {
-    BufferEntry* entries;
+    BGSStoryEventMember* pBuffer;
 
     void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_DestructItems(uint32_t first, uint32_t count);
 };
 
-void BufferArray::BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_BGSStoryEventMember::BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    BufferEntry* entry = entries + aiStartIndex;
+    BGSStoryEventMember* entry = pBuffer + aiStartIndex;
     if (aiCount)
     {
         size_t remaining = aiCount;

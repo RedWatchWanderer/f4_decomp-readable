@@ -271,39 +271,39 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiPointLight@@); the fields this function streams
 struct NiPointLightStreamView {
     void* vtable;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -330,9 +330,9 @@ struct NiPointLightStreamView {
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject;
+    void* m_uFlags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
     void* unk128;
@@ -342,11 +342,11 @@ struct NiPointLightStreamView {
     void* unk148;
     void* unk150;
     void* unk158;
-    void* unk160;
+    void* m_pvRendererData;
     void* unk168;
-    uint32_t value170;  // 170
-    uint32_t value174;  // 174
-    uint32_t value178;  // 178
+    uint32_t m_fAtten0;  // 170
+    uint32_t m_fAtten1;  // 174
+    uint32_t m_fAtten2;  // 178
 };
 
 void NiLight_SaveBinary(NiPointLightStreamView* object, PairStream& stream);  // the base class's SaveBinary
@@ -356,9 +356,9 @@ void NiLight_SaveBinary(NiPointLightStreamView* object, PairStream& stream);  //
 void SaveBinary(NiPointLightStreamView* object, PairStream& stream)
 {
     NiLight_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->value170);
-    PairSaveBinary(stream, object->value174);
-    PairSaveBinary(stream, object->value178);
+    PairSaveBinary(stream, object->m_fAtten0);
+    PairSaveBinary(stream, object->m_fAtten1);
+    PairSaveBinary(stream, object->m_fAtten2);
 }
 
 // @f4 0x141ba86f0  gamebryo/corelibs/nimain/NiPointLight.cpp:54

@@ -56,7 +56,7 @@ struct Asset
 
 struct AssetRegistry
 {
-    void* registryState;
+    void* pRootLocation;
 };
 
 struct AssetManager
@@ -117,7 +117,7 @@ TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PackageDataUseWeapon(TESUs
 // @f4 0x1407240c0  shared/ai/PackageDataUseWeapon.cpp:76
 namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3 {
 struct TESUseWeaponPackageData;
-struct Arg1;
+struct PACK_USE_WEAPON_DATA_PKW3;
 
 struct TESUseWeaponPackageData
 {
@@ -139,41 +139,41 @@ struct TESUseWeaponPackageData
 	unsigned __int64 pWeapon;
 };
 
-struct Arg1
+struct PACK_USE_WEAPON_DATA_PKW3
 {
-	unsigned char u0;
-	unsigned char u1;
-	unsigned char u2;
-	unsigned char u3;
-	unsigned char u4;
-	unsigned char u5;
-	unsigned short u6;
-	unsigned short u8;
-	unsigned short ua;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
+	unsigned char bAlwaysHit;
+	unsigned char bDoNoDamage;
+	unsigned char bCrouch;
+	unsigned char bHoldFire;
+	unsigned char bVolleyFire;
+	unsigned char bRepeatFire;
+	unsigned short sBurstCount;
+	unsigned short sVolleyShotsMin;
+	unsigned short sVolleyShotsMax;
+	unsigned int fVolleyWaitMin;
+	unsigned int fVolleyWaitMax;
+	unsigned int iWeapon;
 };
 
 extern void* TESUseWeaponPackageData_vftable[];
 
-TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3(TESUseWeaponPackageData* apThis, Arg1* eDialData)
+TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3(TESUseWeaponPackageData* apThis, PACK_USE_WEAPON_DATA_PKW3* eDialData)
 {
 	apThis->pVtable = TESUseWeaponPackageData_vftable;
 	apThis->pAttackTarget = 0;
 	apThis->pTargetLocation = 0;
-	apThis->pWeapon = (unsigned __int64)eDialData->u14;
-	apThis->bAlwaysHit = (unsigned char)eDialData->u0;
-	apThis->bDoNoDamage = (unsigned char)eDialData->u1;
-	apThis->bCrouch = (unsigned char)eDialData->u2;
-	apThis->bHoldFire = (unsigned char)eDialData->u3;
-	apThis->bVolleyFire = (unsigned char)eDialData->u4;
-	apThis->bRepeatFire = (unsigned char)eDialData->u5;
-	apThis->sBurstCount = (unsigned short)eDialData->u6;
-	apThis->sVolleyShotsMin = (unsigned short)eDialData->u8;
-	apThis->sVolleyShotsMax = (unsigned short)eDialData->ua;
-	apThis->fVolleyWaitMin = eDialData->uc;
-	apThis->fVolleyWaitMax = eDialData->u10;
+	apThis->pWeapon = (unsigned __int64)eDialData->iWeapon;
+	apThis->bAlwaysHit = (unsigned char)eDialData->bAlwaysHit;
+	apThis->bDoNoDamage = (unsigned char)eDialData->bDoNoDamage;
+	apThis->bCrouch = (unsigned char)eDialData->bCrouch;
+	apThis->bHoldFire = (unsigned char)eDialData->bHoldFire;
+	apThis->bVolleyFire = (unsigned char)eDialData->bVolleyFire;
+	apThis->bRepeatFire = (unsigned char)eDialData->bRepeatFire;
+	apThis->sBurstCount = (unsigned short)eDialData->sBurstCount;
+	apThis->sVolleyShotsMin = (unsigned short)eDialData->sVolleyShotsMin;
+	apThis->sVolleyShotsMax = (unsigned short)eDialData->sVolleyShotsMax;
+	apThis->fVolleyWaitMin = eDialData->fVolleyWaitMin;
+	apThis->fVolleyWaitMax = eDialData->fVolleyWaitMax;
 	return apThis;
 }
 }   // namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3
@@ -301,17 +301,17 @@ extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, unsigned);
 class BGSSaveGameBuffer {
 public:
     virtual ~BGSSaveGameBuffer();
-    char* data;
-    unsigned capacity, position;
+    char* Buffer;
+    unsigned iBufferSize, iBufferPosition;
     void BGSSaveGameBuffer_SaveDataEndian(const void* source, unsigned bytes, unsigned elementSize, unsigned flags);
     template<class T> void SaveData(const T* source, unsigned bytes, unsigned flags = 0) {
         if (bytes == sizeof(T)) {
             T value = *source;
-            unsigned end = position + sizeof(T);
-            if (end > capacity)
+            unsigned end = iBufferPosition + sizeof(T);
+            if (end > iBufferSize)
                 BGSSaveGameBuffer_ExpandBuffer(this, end);
-            *reinterpret_cast<T*>(data + position) = value;
-            position = end;
+            *reinterpret_cast<T*>(Buffer + iBufferPosition) = value;
+            iBufferPosition = end;
         } else {
             BGSSaveGameBuffer_SaveDataEndian(source, bytes, sizeof(T), flags);
         }
@@ -326,12 +326,12 @@ extern void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer*, TESForm*, b
 
 struct TESUseWeaponPackageData {
     virtual ~TESUseWeaponPackageData();
-    PackageTarget* target;
-    PackageLocation* location;
+    PackageTarget* pAttackTarget;
+    PackageLocation* pTargetLocation;
     bool flags[6];
-    unsigned short burstCount, volleyMin, volleyMax;
-    float waitMin, waitMax;
-    TESForm* weapon;
+    unsigned short sBurstCount, sVolleyShotsMin, sVolleyShotsMax;
+    float fVolleyWaitMin, fVolleyWaitMax;
+    TESForm* pWeapon;
     void SaveGame(BGSSaveFormBuffer* output);
 };
 
@@ -343,20 +343,20 @@ void TESUseWeaponPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
     apSaveGameBuffer->SaveData(&flags[3], sizeof(flags[3]));
     apSaveGameBuffer->SaveData(&flags[4], sizeof(flags[4]));
     apSaveGameBuffer->SaveData(&flags[5], sizeof(flags[5]));
-    apSaveGameBuffer->SaveData(&burstCount, sizeof(burstCount));
-    apSaveGameBuffer->SaveData(&volleyMin, sizeof(volleyMin));
-    apSaveGameBuffer->SaveData(&volleyMax, sizeof(volleyMax));
-    apSaveGameBuffer->SaveData(&waitMin, sizeof(waitMin));
-    apSaveGameBuffer->SaveData(&waitMax, sizeof(waitMax));
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, weapon, false);
-    bool bhasTarget = target != 0;
+    apSaveGameBuffer->SaveData(&sBurstCount, sizeof(sBurstCount));
+    apSaveGameBuffer->SaveData(&sVolleyShotsMin, sizeof(sVolleyShotsMin));
+    apSaveGameBuffer->SaveData(&sVolleyShotsMax, sizeof(sVolleyShotsMax));
+    apSaveGameBuffer->SaveData(&fVolleyWaitMin, sizeof(fVolleyWaitMin));
+    apSaveGameBuffer->SaveData(&fVolleyWaitMax, sizeof(fVolleyWaitMax));
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, pWeapon, false);
+    bool bhasTarget = pAttackTarget != 0;
     apSaveGameBuffer->SaveData(&bhasTarget, sizeof(bhasTarget));
     if (bhasTarget)
-        PackageTarget_SaveGame(target, apSaveGameBuffer);
-    bool bhasLocation = location != 0;
+        PackageTarget_SaveGame(pAttackTarget, apSaveGameBuffer);
+    bool bhasLocation = pTargetLocation != 0;
     apSaveGameBuffer->SaveData(&bhasLocation, sizeof(bhasLocation));
     if (bhasLocation)
-        PackageLocation_SaveGame(location, apSaveGameBuffer);
+        PackageLocation_SaveGame(pTargetLocation, apSaveGameBuffer);
 }
 }   // namespace ns_TESUseWeaponPackageData_SaveGame
 
@@ -463,7 +463,7 @@ struct UseWeaponActorPackageData;
 struct UseWeaponActorPackageData
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int hAttackTarget;
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -472,7 +472,7 @@ extern void* UseWeaponActorPackageData_vftable[];
 UseWeaponActorPackageData* UseWeaponActorPackageData_ctor(UseWeaponActorPackageData* apThis)
 {
 	apThis->pVtable = UseWeaponActorPackageData_vftable;
-	apThis->u8 = BSUntypedPointerHandle_21_5_hNull;
+	apThis->hAttackTarget = BSUntypedPointerHandle_21_5_hNull;
 	return apThis;
 }
 }   // namespace ns_UseWeaponActorPackageData_ctor
@@ -626,7 +626,7 @@ namespace ns_PackageDataUseWeapon_lambda_8dac12c0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -638,11 +638,11 @@ bool PackageDataUseWeapon_lambda_8dac12c0_operator_call(void* context, Entry** a
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

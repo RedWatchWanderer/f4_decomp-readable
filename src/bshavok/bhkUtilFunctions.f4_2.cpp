@@ -95,7 +95,7 @@ public:
 
 class hknpScaledConvexShape : public hknpShape {
 public:
-    const hknpShape* m_childShape;
+    const hknpShape* m_coreShape;
     hkVector4f m_scale;
 };
 
@@ -141,7 +141,7 @@ public:
 
 struct hknpCompoundShapeCinfo {
     unsigned char m_prefix[0x10];
-    bool m_hasMutationSignals;
+    bool m_isMutable;
     unsigned char m_tail[0x1f];
 };
 
@@ -187,7 +187,7 @@ hknpShape* bhkUtilFunctions::ScaleShape(const hknpShape& arOldShape, const hkVec
         hkVector4f newScale;
         newScale.setMul(scaled.m_scale, aScale);
         void* mem = HeapAlloc(0x70);
-        newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, scaled.m_childShape->asConvexShape(), newScale, ::hknpShape::SCALE_SURFACE) : 0;
+        newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, scaled.m_coreShape->asConvexShape(), newScale, ::hknpShape::SCALE_SURFACE) : 0;
     } else if (arOldShape.m_flags & ::hknpShape::IS_CONVEX_SHAPE) {
         if (type == 2) {
             const hknpConvexShape& convex = static_cast<const hknpConvexShape&>(arOldShape);
@@ -236,7 +236,7 @@ hknpShape* bhkUtilFunctions::ScaleShape(const hknpShape& arOldShape, const hkVec
         }
         hknpCompoundShapeCinfo csCinfo;
         hknpCompoundShapeCinfo_ctor_hknpShapeInstance(&csCinfo, scaledInstanceA.begin(), scaledInstanceA.getSize(), 0);
-        csCinfo.m_hasMutationSignals = arOldShape.getMutationSignals() != 0;
+        csCinfo.m_isMutable = arOldShape.getMutationSignals() != 0;
         void* mem = HeapAlloc(0xd0);
         if (isDynamic) {
             newShape = mem ? hknpDynamicCompoundShape_ctor_hknpCompoundShapeCinfo(mem, csCinfo) : 0;
@@ -319,7 +319,7 @@ class hknpConvexShape : public hknpShape {
 class hknpScaledConvexShapeBase : public hknpShape {
   public:
     char m_padding[8];
-    const hknpConvexShape *m_childShape;
+    const hknpConvexShape *m_coreShape;
     hkVector4f m_scale;
 };
 
@@ -411,15 +411,15 @@ struct hknpShapeCollector {
     enum { IS_IDENTITY = 1, ROTATION_IDENTITY = 4, SCALE_IDENTITY = 8, TRIANGLES = 0x10 };
 
     hknpShapeCollector(hknpTriangleShape *prototype)
-        : m_triangleShapePrototype(prototype), m_numShapeTags(0) {}
+        : m_triangleShapePrototype(prototype), m_shapeTagPath_m_size(0) {}
 
     __forceinline void reset(const hkTransformf &transform, int numShapes) {
         m_shapeOut = 0;
         m_parentShape = 0;
-        m_shapeKeyPath.reset();
+        m_parentShapeKeyPath.reset();
         m_transformOut = transform;
         m_scaleOut = hkVector4f::getConstant<HK_QUADREAL_1>();
-        m_numShapeTags = 0;
+        m_shapeTagPath_m_size = 0;
         m_flags = SCALE_IDENTITY;
         if (transform.getRotation().isApproximatelyEqualSimd(
                 hkRotationf::getIdentity(), hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
@@ -466,9 +466,9 @@ struct hknpShapeCollector {
     hkUint16 m_shapeTagOut;
     hknpTriangleShape *m_triangleShapePrototype;
     const hknpShape *m_parentShape;
-    hknpShapeKeyPath m_shapeKeyPath;
+    hknpShapeKeyPath m_parentShapeKeyPath;
     char m_shapeTagPath[0x100];
-    int m_numShapeTags;
+    int m_shapeTagPath_m_size;
     hkVector4f m_vertices[40];
     hkUint16 m_shapeTags[10];
     hkUint16 m_trianglesFlags[10];
@@ -477,10 +477,10 @@ struct hknpShapeCollector {
 
 struct hknpShapeCollectorWithInplaceTriangle : hknpShapeCollector {
     hknpShapeCollectorWithInplaceTriangle()
-        : hknpShapeCollector(reinterpret_cast<hknpTriangleShape *>(&m_inplaceTriangle)),
-          m_inplaceTriangle(0.01f) {}
+        : hknpShapeCollector(reinterpret_cast<hknpTriangleShape *>(&m_inplaceTriangleShape)),
+          m_inplaceTriangleShape(0.01f) {}
     char m_leafData[0xc50 - 0x440];
-    hknpInplaceTriangleShape m_inplaceTriangle;
+    hknpInplaceTriangleShape m_inplaceTriangleShape;
 };
 
 template <class T> class hkLocalArray : public hkArray<T> {
@@ -501,8 +501,8 @@ template <class T> class hkLocalArray : public hkArray<T> {
 };
 
 struct MaterialData {
-    hkUint32 m_material;
-    hkUint32 m_filterInfo;
+    hkUint32 FilterInfo;
+    hkUint32 MaterialCRC;
 };
 
 struct CombinedData {
@@ -513,7 +513,7 @@ struct CombinedData {
     hkArray<MaterialData> m_materials;
     hkArray<hkVector4f> m_vertices;
     hkArray<Triangle> m_triangles;
-    hkArray<hknpShapeInstance> m_instances;
+    hkArray<hknpShapeInstance> ConvexShapesA;
     void AddShape(const hknpShape *apShape, const hkTransformf &arTransform, unsigned aRootFilterInfo, MaterialData material);
 };
 
@@ -593,7 +593,7 @@ void CombinedData::AddShape(const hknpShape *apShape, const hkTransformf &arTran
     case 2:
     case 3:
     case SCALED_CONVEX: {
-        hknpShapeInstance &instance = m_instances.expandOne();
+        hknpShapeInstance &instance = ConvexShapesA.expandOne();
         hkVector4f scale = hkVector4f::getConstant<HK_QUADREAL_1>();
         if (!arTransform.getRotation().isOrthonormal()) {
             hkTransformf rigid;
@@ -623,7 +623,7 @@ void CombinedData::AddShape(const hknpShape *apShape, const hkTransformf &arTran
             hkVector4f newScale;
             newScale.setMul(scaled->m_scale, scale);
             hknpShapeInstance_setScale(&instance, newScale, ::hknpShape::SCALE_VERTICES);
-            hknpShapeInstance_setShape(&instance, scaled->m_childShape);
+            hknpShapeInstance_setShape(&instance, scaled->m_coreShape);
         } else {
             hknpShapeInstance_setShape(&instance, apShape);
         }

@@ -63,18 +63,18 @@ extern const BGSKeyword* ActivationBlockedKeywordObject_pForm;
 // Stand-in for BSTCachedCalculation<lambda> holding BSTOptional<const BGSKeyword*>.
 class RolloverKeywordCalc
 {
-    unsigned char m_Buffer[sizeof(const BGSKeyword*)];
-    bool m_bInitialized;
+    unsigned char AlignedBuffer[sizeof(const BGSKeyword*)];
+    bool hasValue;
 
 public:
     const BGSKeyword*& operator()()
     {
-        if (!m_bInitialized)
+        if (!hasValue)
         {
-            new (m_Buffer) const BGSKeyword*(ActivationBlockedKeywordObject_pForm);
-            m_bInitialized = true;
+            new (AlignedBuffer) const BGSKeyword*(ActivationBlockedKeywordObject_pForm);
+            hasValue = true;
         }
-        return *reinterpret_cast<const BGSKeyword**>(m_Buffer);
+        return *reinterpret_cast<const BGSKeyword**>(AlignedBuffer);
     }
 };
 
@@ -83,8 +83,8 @@ RolloverTargetRef*& BSTCachedCalculation_lambda_074410dc_operator_call(RolloverT
 
 struct lambda_3e3c1b40f4889abd1319cced6052d502
 {
-    RolloverKeywordCalc* pKeywordCalc;
-    RolloverTargetRefCalc* pTargetRefCalc;
+    RolloverKeywordCalc* pkeyword;
+    RolloverTargetRefCalc* spPickRef;
 
     bool operator()() const;
 };
@@ -92,6 +92,6 @@ struct lambda_3e3c1b40f4889abd1319cced6052d502
 // src: PC_PDB_2019 0x140aba060
 bool lambda_3e3c1b40f4889abd1319cced6052d502::operator()() const
 {
-    return (*pKeywordCalc)() &&
-           BSTCachedCalculation_lambda_074410dc_operator_call(pTargetRefCalc)->HasKeyword((*pKeywordCalc)(), BSTCachedCalculation_lambda_074410dc_operator_call(pTargetRefCalc)->GetInstanceData());
+    return (*pkeyword)() &&
+           BSTCachedCalculation_lambda_074410dc_operator_call(spPickRef)->HasKeyword((*pkeyword)(), BSTCachedCalculation_lambda_074410dc_operator_call(spPickRef)->GetInstanceData());
 }

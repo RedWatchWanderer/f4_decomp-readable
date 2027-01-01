@@ -77,17 +77,17 @@ public:
     ActorPackage();
 
     BSReadWriteLock lock;
-    TESPackage* package;
-    ActorPackageData* target;
-    uint32_t state;
-    int32_t index;
-    float startTime;
-    uint32_t flags;
+    TESPackage* pPackage;
+    ActorPackageData* pData;
+    uint32_t hTarget;
+    int32_t iCurrentProcedureIndex;
+    float fPackageStartTime;
+    uint32_t iModifiedPackageFlag;
     uint32_t unknown28;
 };
 
 // src: modding community (Buffout 4 PDB)
-ActorPackage::ActorPackage() : package(0), target(0), state(0), index(-1), startTime(-1.0f), flags(0), unknown28(0)
+ActorPackage::ActorPackage() : pPackage(0), pData(0), hTarget(0), iCurrentProcedureIndex(-1), fPackageStartTime(-1.0f), iModifiedPackageFlag(0), unknown28(0)
 {
 }
 }   // namespace ns_ActorPackage_ctor
@@ -105,15 +105,15 @@ struct ActorPackageData {
 };
 
 struct Pair {
-    uint32_t a;
+    uint32_t iModifiedPackageFlag;
     uint32_t b;
-    Pair() : a(0), b(0) {}
+    Pair() : iModifiedPackageFlag(0), b(0) {}
 };
 
 struct ActorPackage {
-    BSSpinLock lock;
+    BSSpinLock PackageLock;
     uint64_t pPackage;
-    ActorPackageData* worker;
+    ActorPackageData* pData;
     uint32_t hTarget;
     int32_t iCurrentProcedureIndex;
     float fPackageStartTime;
@@ -123,8 +123,8 @@ struct ActorPackage {
 };
 
 struct Context {
-    void* arg;
-    ActorPackage* holder;
+    void* rActor;
+    ActorPackage* rActorPackage;
 };
 
 void ActorPackage_ClearPackage(ActorPackage* holder, void* item, Context* ctx);
@@ -136,27 +136,27 @@ static void Unlock(BSSpinLock* lock)
 
 void ActorPackage::ActorPackage_Clear(void* arActor)
 {
-    BSSpinLock_Lock(&lock, 0);
+    BSSpinLock_Lock(&PackageLock, 0);
     Context cleanUpContext;
-    cleanUpContext.arg = arActor;
-    cleanUpContext.holder = this;
-    void* item = worker ? worker->GetProcedureExecState() : 0;
+    cleanUpContext.rActor = arActor;
+    cleanUpContext.rActorPackage = this;
+    void* item = pData ? pData->GetProcedureExecState() : 0;
     ActorPackage_ClearPackage(this, item, &cleanUpContext);
-    if (worker)
-        worker->ClearProcedureExecState();
-    BSSpinLock_Lock(&lock, 0);
-    ActorPackageData* w = worker;
+    if (pData)
+        pData->ClearProcedureExecState();
+    BSSpinLock_Lock(&PackageLock, 0);
+    ActorPackageData* w = pData;
     if (w) {
-        worker = 0;
+        pData = 0;
         delete w;
     }
-    Unlock(&lock);
+    Unlock(&PackageLock);
     fPackageStartTime = -1.0f;
     iCurrentProcedureIndex = -1;
-    extra.a = 0;
+    extra.iModifiedPackageFlag = 0;
     extra.b = 0;
     hTarget = 0;
-    Unlock(&lock);
+    Unlock(&PackageLock);
 }
 }   // namespace ns_ActorPackage_Clear
 
@@ -237,31 +237,31 @@ struct VirtObj {
 };
 
 struct Obj {
-    BSSpinLock lock;
+    BSSpinLock PackageLock;
     uint8_t unk08[0x8];
-    VirtObj* ptr10;
+    VirtObj* pData;
 };
 
 void ActorPackage_ReplaceInstanceData(Obj* self, VirtObj* next) {
-    self->lock.Lock();
-    VirtObj* prev = self->ptr10;
+    self->PackageLock.Lock();
+    VirtObj* prev = self->pData;
     if (next != prev) {
-        self->ptr10 = next;
+        self->pData = next;
         delete prev;
     }
-    self->lock.Unlock();
+    self->PackageLock.Unlock();
 }
 
 // @f4 0x140e21bb0  game/ai/ActorPackage.cpp:142
 struct Self {
-    void* f000; void* f008;
-    void* value;
+    void* f000; void* pPackage;
+    void* pData;
 };
 
 // src: reasoned - field accessor at offset 0x10
 void ActorPackage_StealInstanceData(Self* self)
 {
-    self->value = nullptr;
+    self->pData = nullptr;
 }
 
 // @f4 0x140e21bc0  game/ai/ActorPackage.cpp:147
@@ -277,7 +277,7 @@ struct ActorPackageData {
 // An object with an optional part at +0x10.  src: reasoned name
 struct ActorPackage {
     char unknown000[0x10];
-    ActorPackageData* part;
+    ActorPackageData* pData;
 
     void* ActorPackage_GetProcedureExecState();
 };
@@ -285,7 +285,7 @@ struct ActorPackage {
 // The part's value, or null when there is no part.
 void* ActorPackage::ActorPackage_GetProcedureExecState()
 {
-    return part ? part->GetProcedureExecState() : 0;
+    return pData ? pData->GetProcedureExecState() : 0;
 }
 }   // namespace ns_ActorPackage_GetProcedureExecState
 
@@ -303,7 +303,7 @@ struct ActorPackageData {
 // An object with an optional part at +0x10.  src: reasoned name
 struct ActorPackage {
     char unknown000[0x10];
-    ActorPackageData* part;
+    ActorPackageData* pData;
 
     void ActorPackage_SetProcedureExecState(Arg* arg);
 };
@@ -311,8 +311,8 @@ struct ActorPackage {
 // Forwards the argument to the part, if there is one.
 void ActorPackage::ActorPackage_SetProcedureExecState(Arg* apProcedureExecState)
 {
-    if (part)
-        part->SetProcedureExecState(apProcedureExecState);
+    if (pData)
+        pData->SetProcedureExecState(apProcedureExecState);
 }
 }   // namespace ns_ActorPackage_SetProcedureExecState
 
@@ -347,7 +347,7 @@ void ActorPackage::ActorPackage_ClearProcedureExecState(Arg* arg)
 // @f4 0x140e21e90  game/ai/ActorPackage.cpp:283
 namespace ns_ActorPackage_LoadGame {
 struct BGSLoadFormBuffer {bool BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void*);};
-struct TESPackage;struct LoadContext{void* a;void* b;};
+struct TESPackage;struct LoadContext{void* pBuffer;void* pPackage;};
 void ActorPackageLoadFormBuffer_ctor_TESPackage(LoadContext*,BGSLoadFormBuffer*,TESPackage*);
 struct ActorPackageData{virtual ~ActorPackageData();virtual void GetPackageType();virtual void GetProcedureExecState();virtual void SetProcedureExecState();virtual void ClearProcedureExecState();virtual void SaveGame();virtual void Load(LoadContext*);};
 struct TESPackage{virtual void v0();virtual void GetFormComponentType();virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void InitComponent();virtual void v5();virtual void v6();virtual void InitializeData();virtual void ClearData();virtual void v9();virtual void LoadPartial();virtual void LoadEdit();virtual void CreateDuplicateForm();virtual void AddChange();virtual void RemoveChange();virtual void FindInFileFast();virtual void CheckSaveGame();virtual void SaveGame();virtual void Load(BGSLoadFormBuffer*);unsigned p8,pc,flags,id;unsigned short s18;unsigned char type;char fields1b[0xa9];long refs;void TESPackage_SetPackType(int);ActorPackageData* ActorPackageData_CreateActorPackageData();};
@@ -355,9 +355,9 @@ struct Manager{bool TESDataHandler_IsFormIDCreated(unsigned);};extern Manager* B
 struct Registry{void BGSSaveLoadGame_AddChangedFormID(unsigned,unsigned);};extern Registry* pSaveLoadGame;
 TESPackage* TESPackage_CreatePackage(int);TESPackage* TESForm_GetFormByNumericID(unsigned);ActorPackageData* ActorPackageData_CreateActorPackageDataFromType(int);
 void BSSpinLock_Lock(BSSpinLock*,unsigned);
-struct ActorPackage{BSSpinLock lock;TESPackage* form;ActorPackageData* payload;unsigned f18,f1c,f20,f24;unsigned short f28;unsigned char f2a,f2b;
+struct ActorPackage{BSSpinLock PackageLock;TESPackage* pPackage;ActorPackageData* pData;unsigned f18,iCurrentProcedureIndex,fPackageStartTime,iModifiedPackageFlag;unsigned short iModifiedInterruptFlag;unsigned char ucActorPackageFlags,ucPreferredSpeed;
 void ActorPackage_NullOut();void ActorPackage_SetPackageData(ActorPackageData*);void ActorPackage_LoadGame(BGSLoadFormBuffer*);
-void ClearPayload(){BSSpinLock_Lock(&lock,0);ActorPackageData* p=payload;if(p){payload=0;delete p;}lock.Unlock();}
+void ClearPayload(){BSSpinLock_Lock(&PackageLock,0);ActorPackageData* p=pData;if(p){pData=0;delete p;}PackageLock.Unlock();}
 };
 inline bool HasId(unsigned id){return id!=0;}
 void ActorPackage::ActorPackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){
@@ -365,15 +365,15 @@ void ActorPackage::ActorPackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){
  if(HasId(ipackageID)||error){bool unresolved=false;
  if(BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_IsFormIDCreated(ipackageID)){
  signed char kind=0;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
- if(kind!=-1){form=TESPackage_CreatePackage(kind);pSaveLoadGame->BGSSaveLoadGame_AddChangedFormID(ipackageID,form->id);form->Load(apLoadGameBuffer);_InterlockedIncrement(&form->refs);}
- else{unresolved=true;form=(TESPackage*)(size_t)ipackageID;}
- }else{TESPackage* p=TESForm_GetFormByNumericID(ipackageID);if(!p||p->type!=0x52)p=0;form=p;if(p)_InterlockedIncrement(&p->refs);}
+ if(kind!=-1){pPackage=TESPackage_CreatePackage(kind);pSaveLoadGame->BGSSaveLoadGame_AddChangedFormID(ipackageID,pPackage->id);pPackage->Load(apLoadGameBuffer);_InterlockedIncrement(&pPackage->refs);}
+ else{unresolved=true;pPackage=(TESPackage*)(size_t)ipackageID;}
+ }else{TESPackage* p=TESForm_GetFormByNumericID(ipackageID);if(!p||p->type!=0x52)p=0;pPackage=p;if(p)_InterlockedIncrement(&p->refs);}
  signed char kind=-1;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
- if(kind!=-1){{BSSpinLock_Lock(&lock,0);ActorPackageData* p=payload;if(p){payload=0;delete p;}lock.Unlock();}if(form){form->TESPackage_SetPackType(kind);ActorPackageData* p=form->ActorPackageData_CreateActorPackageData();ActorPackage_SetPackageData(p);if(p){LoadContext loadBuffer;ActorPackageLoadFormBuffer_ctor_TESPackage(&loadBuffer,apLoadGameBuffer,form);p->Load(&loadBuffer);}}
- else{ActorPackageData* p=ActorPackageData_CreateActorPackageDataFromType(kind);ActorPackage_SetPackageData(p);if(p){LoadContext loadBuffer;ActorPackageLoadFormBuffer_ctor_TESPackage(&loadBuffer,apLoadGameBuffer,form);p->Load(&loadBuffer);}ActorPackage_SetPackageData(0);}}
- else {BSSpinLock_Lock(&lock,0);ActorPackageData* p=payload;if(p){payload=0;delete p;}lock.Unlock();}
- apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f28,2,2);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2a,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2b,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&f18);
- if(unresolved)f2a|=1;if(error)ActorPackage_NullOut();
+ if(kind!=-1){{BSSpinLock_Lock(&PackageLock,0);ActorPackageData* p=pData;if(p){pData=0;delete p;}PackageLock.Unlock();}if(pPackage){pPackage->TESPackage_SetPackType(kind);ActorPackageData* p=pPackage->ActorPackageData_CreateActorPackageData();ActorPackage_SetPackageData(p);if(p){LoadContext loadBuffer;ActorPackageLoadFormBuffer_ctor_TESPackage(&loadBuffer,apLoadGameBuffer,pPackage);p->Load(&loadBuffer);}}
+ else{ActorPackageData* p=ActorPackageData_CreateActorPackageDataFromType(kind);ActorPackage_SetPackageData(p);if(p){LoadContext loadBuffer;ActorPackageLoadFormBuffer_ctor_TESPackage(&loadBuffer,apLoadGameBuffer,pPackage);p->Load(&loadBuffer);}ActorPackage_SetPackageData(0);}}
+ else {BSSpinLock_Lock(&PackageLock,0);ActorPackageData* p=pData;if(p){pData=0;delete p;}PackageLock.Unlock();}
+ apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&iCurrentProcedureIndex,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fPackageStartTime,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&iModifiedPackageFlag,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&iModifiedInterruptFlag,2,2);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&ucActorPackageFlags,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&ucPreferredSpeed,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&f18);
+ if(unresolved)ucActorPackageFlags|=1;if(error)ActorPackage_NullOut();
  }
 }
 }   // namespace ns_ActorPackage_LoadGame
@@ -541,9 +541,9 @@ public:
   virtual void CreateGroupData();
   virtual void GetFormEditorIDLength();
   virtual const char* GetFormEditorID();
-  char pad0[0x14 - 8]; uint32_t formID; char pad1[0x24 - 0x18]; char type;
-  uint32_t GetFormID() const { return formID; }
-  char GetPackType() const { return type; }
+  char pad0[0x14 - 8]; uint32_t iFormID; char pad1[0x24 - 0x18]; char PackData_cPackType;
+  uint32_t GetFormID() const { return iFormID; }
+  char GetPackType() const { return PackData_cPackType; }
 };
 extern const char* PackageTypeNames[];
 void SaveGameWarning_char(const char* fmt, ...);
@@ -559,7 +559,7 @@ void ActorPackage::ActorPackage_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuff
 {
   if (ucActorPackageFlags & 1) {
     ucActorPackageFlags &= 0xfe;
-  } else if (pPackage && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pPackage->formID)) {
+  } else if (pPackage && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pPackage->iFormID)) {
     pPackage->FinishLoadGame(apLoadGameBuffer);
   }
   if (pData && pPackage && pPackage->GetPackType() != pData->GetPackageType()) {
@@ -598,20 +598,20 @@ uint64_t ActorPackage_ResetFlagsFromBasePackage(ActorPackage* self)
 // @f4 0x140e223f0  game/ai/ActorPackage.cpp:204
 struct FlagSource
 {
-    uint32_t flags;
-    uint32_t mask;
-    uint16_t flags16;
-    uint16_t unk0a;
-    uint8_t value;
+    uint32_t iPackageFlagsOverrideToTrue;
+    uint32_t iPackageFlagsOverrideToFalse;
+    uint16_t iInterruptFlagsOverrideToTrue;
+    uint16_t iInterruptFlagsOverrideToFalse;
+    uint8_t ucPreferredSpeed;
 };
 
 struct FlagTarget
 {
     uint8_t unk00[0x24];
-    uint32_t flags;
-    uint16_t flags16;
-    uint8_t unk2a;
-    uint8_t value;
+    uint32_t iModifiedPackageFlag;
+    uint16_t iModifiedInterruptFlag;
+    uint8_t ucActorPackageFlags;
+    uint8_t ucPreferredSpeed;
 };
 
 void ActorPackage_ApplyFlagOverrides(FlagTarget* target, FlagSource* apOverrides)
@@ -619,13 +619,13 @@ void ActorPackage_ApplyFlagOverrides(FlagTarget* target, FlagSource* apOverrides
     if (apOverrides == 0)
         return;
 
-    target->flags &= ~apOverrides->mask;
-    target->flags16 &= (uint16_t)~apOverrides->unk0a;
-    target->flags |= apOverrides->flags;
-    target->flags16 |= apOverrides->flags16;
+    target->iModifiedPackageFlag &= ~apOverrides->iPackageFlagsOverrideToFalse;
+    target->iModifiedInterruptFlag &= (uint16_t)~apOverrides->iInterruptFlagsOverrideToFalse;
+    target->iModifiedPackageFlag |= apOverrides->iPackageFlagsOverrideToTrue;
+    target->iModifiedInterruptFlag |= apOverrides->iInterruptFlagsOverrideToTrue;
 
-    if (apOverrides->flags & 0x2000)
-        target->value = apOverrides->value;
+    if (apOverrides->iPackageFlagsOverrideToTrue & 0x2000)
+        target->ucPreferredSpeed = apOverrides->ucPreferredSpeed;
 }
 
 // @f4 0x140e22430  game/ai/ActorPackage.cpp:447
@@ -637,17 +637,17 @@ struct ActorPackage {
     void* pPackage;
 };
 
-struct ActorPackage_SetPackage_Ref {
+struct TESPackage {
     uint8_t unk00[0xC4];
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 extern "C" void ActorPackage_SetPackage(ActorPackage* self, IProcedureTreeExecState* apOldExecState, void* arContext, void* arNewPackage)
 {
-    ActorPackage_SetPackage_Ref* obj = static_cast<ActorPackage_SetPackage_Ref*>(arNewPackage);
+    TESPackage* obj = static_cast<TESPackage*>(arNewPackage);
     if (obj != self->pPackage) {
         ActorPackage_ClearPackage(self);
-        _InterlockedIncrement(&obj->refCount);
+        _InterlockedIncrement(&obj->uiRefCount);
         self->pPackage = obj;
     }
 }
@@ -671,13 +671,13 @@ struct IProcedureTreeExecState {
 struct TESPackage {
     virtual ~TESPackage();
     char pad[0xbc];
-    volatile long refCount;
+    volatile long uiRefCount;
     bool GetIsCreated();
-    long DecRefCount() { long count = AtomicDecrement(&refCount); return count; }
+    long DecRefCount() { long count = AtomicDecrement(&uiRefCount); return count; }
 };
 
 struct ActorPackage {
-    BSSpinLock lock;
+    BSSpinLock PackageLock;
     TESPackage* pPackage;
 
     void ActorPackage_ClearPackage(IProcedureTreeExecState* owner, void* arg);
@@ -687,7 +687,7 @@ void ActorPackage::ActorPackage_ClearPackage(IProcedureTreeExecState* apOldExecS
 {
     if (apOldExecState)
         apOldExecState->CleanUp(arOldContext);
-    lock.Lock();
+    PackageLock.Lock();
     if (pPackage) {
         if (pPlayer_2 && pPackage == pPlayer_2->pCurrentPackage)
             pPlayer_2->pCurrentPackage = 0;
@@ -699,7 +699,7 @@ void ActorPackage::ActorPackage_ClearPackage(IProcedureTreeExecState* apOldExecS
         }
     }
     pPackage = 0;
-    lock.Unlock();
+    PackageLock.Unlock();
 }
 }   // namespace ns_ActorPackage_ClearPackage
 
@@ -709,7 +709,7 @@ extern "C" void BSSpinLock_Lock(BSSpinLock* self, uint32_t flag);
 
 struct ActorPackage {
     uint32_t PackageLock_OwningThread;
-    volatile long refCount;
+    volatile long PackageLock_uiLockCount;
     uint8_t unk08[8];
     void* pData;
 };
@@ -725,14 +725,14 @@ extern "C" void ActorPackage_SetPackageData(ActorPackage* self, ActorPackageData
             delete reinterpret_cast<ActorPackageData*>(old);
         }
     }
-    long count = self->refCount;
+    long count = self->PackageLock_uiLockCount;
     long next = count - 1;
     if (next == 0) {
         self->PackageLock_OwningThread = static_cast<uint32_t>(next);
         _mm_mfence();
-        _InterlockedCompareExchange(&self->refCount, next, count);
+        _InterlockedCompareExchange(&self->PackageLock_uiLockCount, next, count);
     } else {
-        _InterlockedDecrement(&self->refCount);
+        _InterlockedDecrement(&self->PackageLock_uiLockCount);
     }
 }
 }   // namespace ns_ActorPackage_SetPackageData

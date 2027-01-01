@@ -106,7 +106,7 @@ extern const hkArray<hkQsTransformf>& hkaPose_getSyncedPoseLocalSpace(const hkaP
 class hkbCharacterSetup : public hkReferencedObject
 {
 public:
-    hkUint8 unknown010[0x10];
+    hkUint8 m_retargetingSkeletonMappers[0x10];
     hkaSkeleton* m_animationSkeleton;
     hkUint8 unknown028[0x18];
     class hkbCharacterData* m_data;

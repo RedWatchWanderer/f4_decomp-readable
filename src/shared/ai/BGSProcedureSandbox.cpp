@@ -123,10 +123,10 @@ bool BGSProcedureSandbox_lambda_3917b636_operator_call(lambda_3917b636* key, lay
 namespace ns_BGSProcedureSandbox_lambda_4b841932_operator_call {
 // A record whose top flag bits give its kind.
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 
@@ -139,10 +139,10 @@ bool BGSProcedureSandbox_lambda_4b841932_operator_call(void* unused, Record** aH
 {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -196,9 +196,9 @@ struct Memberc_Object
 struct SandBoxTarget
 {
 	char pad00[0x4];
-	Member4_Object k4;
-	Member8_Object k8;
-	Memberc_Object kc;
+	Member4_Object eProcedure;
+	Member8_Object iBaseScore;
+	Memberc_Object iFurnitureIndex;
 	Member10_Object k10;
     void LoadGame(unsigned __int64 auiArg1);
 };
@@ -208,10 +208,10 @@ void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsi
 
 void SandBoxTarget::LoadGame(unsigned __int64 apLoadGameBuffer)
 {
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k4, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k8, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &eProcedure, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iBaseScore, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k10, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &kc, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iFurnitureIndex, 4, 4);
 	BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, this);
 }
 }   // namespace ns_SandBoxTarget_LoadGame
@@ -247,21 +247,21 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t newCapacity)
 struct Buffer {
     uint64_t unk00;
     uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" void SandboxFurnitureInfo_SaveGame(uint32_t* value, Buffer* apSaveGameBuffer)
 {
-    uint32_t newSize = apSaveGameBuffer->size + 4;
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 4;
     uint32_t val = *value;
-    if (newSize > apSaveGameBuffer->capacity) {
+    if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    uint32_t size = apSaveGameBuffer->size;
+    uint32_t size = apSaveGameBuffer->iBufferPosition;
     uint8_t* data = apSaveGameBuffer->data;
     *reinterpret_cast<uint32_t*>(data + size) = val;
-    apSaveGameBuffer->size = newSize;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 
 // @f4 0x1406f3460  shared/ai/BGSProcedureSandbox.cpp:259
@@ -319,7 +319,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -370,7 +370,7 @@ void RegisterProcedureSandboxFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -475,7 +475,7 @@ public:
 
 // An intrusively counted block (count at +0x00).
 struct BSActorPathingMessageQueue {
-    volatile long refCount;  // 00
+    volatile long uiRefCount;  // 00
 };
 
 // One 0x50-byte sandbox entry: a counted object at +0x08.
@@ -530,7 +530,7 @@ inline void SandboxExecReset(BSActorPathingMessageQueue*& shared)
     BSActorPathingMessageQueue* block = shared;
     if (block) {
         shared = NULL;
-        if (_InterlockedDecrement(&block->refCount) == 0) {
+        if (_InterlockedDecrement(&block->uiRefCount) == 0) {
             BSActorPathingMessageQueue_scalar_deleting_dtor(block, 1);
         }
     }
@@ -588,7 +588,7 @@ struct Process;
 struct Actor
 {
     uint8_t            unk000[0x300];
-    Process* process; // 0x300
+    Process* pCurrentProcess; // 0x300
 };
 
 void     AIProcess_SetTarget(Process* process, Actor* actor, const int32_t& value);
@@ -601,16 +601,16 @@ struct Handler
     void BGSProcedureSandboxExecState_ProcessLow(Actor** const* actor); // handles states 1 to 3
 
     uint8_t  unk00[0xB8];
-    uint32_t value; // 0xB8
+    uint32_t hCurrentTargetObject; // 0xB8
 };
 
 // Passes the value to the actor's process, then handles the actor by its state.
 void Handler::BGSProcedureSandboxExecState_Process(Actor** const* actor)
 {
     Actor* ractor = **actor;
-    if (ractor->process)
+    if (ractor->pCurrentProcess)
     {
-        AIProcess_SetTarget(ractor->process, ractor, value);
+        AIProcess_SetTarget(ractor->pCurrentProcess, ractor, hCurrentTargetObject);
         switch (Actor_GetProcessLevel(ractor))
         {
         case PROCESS_TYPE_HIGH:
@@ -691,8 +691,8 @@ public:
 
 struct BGSProcedureCleanUpContext
 {
-    void* pActor;      // 00
-    void* pTarget;     // 08
+    void* rActor;      // 00
+    void* rActorPackage;     // 08
 };
 
 class IProcedureTreeExecState
@@ -795,7 +795,7 @@ class BGSPackageDataRef
 public:
     void* pVTable;                 // 00
     uint8_t unk08[0x10];
-    PackageTarget* pTarget;        // 18
+    PackageTarget* Pointer;        // 18
 };
 
 class BGSProcedureSandboxExecState
@@ -869,8 +869,8 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(BGSProcessContext& arCo
     if (pProcedureExecState)
     {
         BGSProcedureCleanUpContext cleanUpContext;
-        cleanUpContext.pActor = arContext.rParams.pActor;
-        cleanUpContext.pTarget = arContext.rParams.pTarget;
+        cleanUpContext.rActor = arContext.rParams.pActor;
+        cleanUpContext.rActorPackage = arContext.rParams.pTarget;
         pProcedureExecState->CleanUp(cleanUpContext);
         IProcedureTreeExecState* old = pProcedureExecState;
         if (old)
@@ -886,7 +886,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(BGSProcessContext& arCo
     hCurrentTargetObject = ahTarget;
     fLastTimeChanged = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
     fProcedureDuration = AiFormulas::ComputeRandomSandboxSubProcessDuration(fEnergy, eProcedure);
-    PackageTarget* ppackTarget = TargetWrapper.pTarget;
+    PackageTarget* ppackTarget = TargetWrapper.Pointer;
     ppackTarget->SetTargType(PTT_REF);
     ppackTarget->SetTargReference(hCurrentTargetObject);
 
@@ -1007,29 +1007,29 @@ protected:
     uint64_t unkb0;
     uint64_t unkb8;
     uint32_t hPrevTargetObject_iBits;
-    uint32_t uiStartDay;     // c4
-    float fStartHour;        // c8
-    float fDuration;         // cc
+    uint32_t iActivityStartDay;     // c4
+    float fActivityStartHour;        // c8
+    float fActivityDuration;         // cc
     uint64_t unkd0;
-    int32_t iActivity;       // d8
+    int32_t eActivity;       // d8
 };
 
 // src: PC_PDB_2019 0x1406f6500
 bool BGSProcedureSandboxExecState::IsActivityActive() const {
     uint32_t ithisDay = BSTSingletonSDMBase_pinstanceS_Calendar->GetMidnightsPassed();
     float fthisHour = BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour();
-    if (iActivity == -1)
+    if (eActivity == -1)
         return true;
-    float fStart = fStartHour;
-    uint32_t iactivityEndDay = uiStartDay;
-    float factivityEndHour = fStart + fDuration;
+    float fStart = fActivityStartHour;
+    uint32_t iactivityEndDay = iActivityStartDay;
+    float factivityEndHour = fStart + fActivityDuration;
     while (factivityEndHour >= 24.0f) {
         factivityEndHour += real_c1c00000;
         ++iactivityEndDay;
     }
-    if (ithisDay < uiStartDay || ithisDay > iactivityEndDay)
+    if (ithisDay < iActivityStartDay || ithisDay > iactivityEndDay)
         return false;
-    if (ithisDay == uiStartDay && !(fthisHour >= fStart))
+    if (ithisDay == iActivityStartDay && !(fthisHour >= fStart))
         return false;
     if (ithisDay == iactivityEndDay && fthisHour >= factivityEndHour)
         return false;
@@ -1051,11 +1051,11 @@ protected:
 
 private:
     char previousState[0xc4];
-    unsigned activityDay;
-    float activityStart;
-    float activityDuration;
+    unsigned iActivityStartDay;
+    float fActivityStartHour;
+    float fActivityDuration;
     char activityData[8];
-    int activity;
+    int eActivity;
 };
 
 // src: PC_PDB_2019 0x1406f65b0
@@ -1078,7 +1078,7 @@ void BGSProcedureSandboxExecState::SetUpNextActivity() {
     for (int candidate = 0; candidate < 4; ++candidate) {
         AiFormulas::ComputeRandomSandboxActivityStartAndDuration(candidate, fstart, fduration);
         const bool bwouldStartTomorrow = fthisHour >= fstart + fduration;
-        if (avoidRepeat && !bwouldStartTomorrow && candidate == activity)
+        if (avoidRepeat && !bwouldStartTomorrow && candidate == eActivity)
             continue;
 
         const float delay = (bwouldStartTomorrow ? fstart + 24.0f : fstart) - fthisHour;
@@ -1096,10 +1096,10 @@ void BGSProcedureSandboxExecState::SetUpNextActivity() {
     }
 
     if (found) {
-        activityStart = bestStart;
-        activityDuration = bestDuration;
-        activity = bestActivity;
-        activityDay = bestDay;
+        fActivityStartHour = bestStart;
+        fActivityDuration = bestDuration;
+        eActivity = bestActivity;
+        iActivityStartDay = bestDay;
     }
 }
 }   // namespace ns_BGSProcedureSandboxExecState_SetUpNextActivity
@@ -1131,7 +1131,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
 struct ObjectRefHandle
 {
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
@@ -1215,20 +1215,20 @@ class PathingRequest : public BSPathingRequest
 template <class T>
 struct BSTSmartPointer
 {
-    BSTSmartPointer(const BSTSmartPointer& other) : m_pointer(other.m_pointer)
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr)
     {
-        if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->m_refCount);
     }
 
     template <class U>
-    BSTSmartPointer(const BSTSmartPointer<U>& other) : m_pointer(other.m_pointer)
+    BSTSmartPointer(const BSTSmartPointer<U>& other) : pPtr(other.pPtr)
     {
-        if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->m_refCount);
     }
 
-    T* m_pointer;
+    T* pPtr;
 };
 
 // src: RTTI (BSPathingStreamWrite)
@@ -1321,7 +1321,7 @@ struct AITimeStamp
 {
     void SaveGame(BGSSaveGameBuffer* buffer) const;
 
-    float m_time;
+    float fTimeStamp;
 };
 
 // src: PC_PDB_2019 (SandBoxTarget)
@@ -1481,7 +1481,7 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer,
     apSaveGameBuffer->SaveVariableSizedValue(furnitureCount);
     for (uint32_t i = 0; i < furnitureCount; ++i)
         apSaveGameBuffer->Write((*furnitures)[i].uiFurniture);
-    BSPathingRequest* request = sprequest.m_pointer;
+    BSPathingRequest* request = sprequest.pPtr;
     if (request && _InterlockedDecrement(&request->m_refCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
@@ -1493,13 +1493,13 @@ namespace ns_BGSProcedureSandboxExecState_LoadGame {
 struct SaveReader;
 struct LoadContext;
 struct Entry { unsigned formId, first, second, third, fourth; };
-struct InternedName { const char* text; };
+struct BSFixedString { const char* pData; };
 struct Procedure;
 struct ProcedureFactory { virtual ~ProcedureFactory(); virtual Procedure* Create() = 0; };
 struct Bucket { const char* key; ProcedureFactory* factory; Bucket* next; };
 struct Registry;
 struct BGSProcedureSandboxExecState;
-struct PathReader { void** methods; SaveReader* reader; };
+struct PathReader { void** methods; SaveReader* apLoadGameBuffer; };
 
 extern void BGSLoadGameBuffer_LoadDataEndian(SaveReader*, void*, unsigned, unsigned);
 extern void AITimeStamp_LoadGame(void*, SaveReader*);
@@ -1507,9 +1507,9 @@ extern void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21
 extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(SaveReader*);
 extern void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_SetSize(void*, unsigned);
 extern void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_SetSize(void*, unsigned);
-extern void BSFixedString_ctor(InternedName*);
-extern void BSFixedString_dtor(InternedName*);
-extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(SaveReader*, InternedName*);
+extern void BSFixedString_ctor(BSFixedString*);
+extern void BSFixedString_dtor(BSFixedString*);
+extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(SaveReader*, BSFixedString*);
 extern Registry* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern Registry* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern void BSCRC32_GenerateCRC_uint64(unsigned*, const char*, unsigned);
@@ -1520,17 +1520,17 @@ template<class T> inline T& member(void* object, size_t offset)
     return *reinterpret_cast<T*>(static_cast<char*>(object) + offset);
 }
 template<unsigned BucketOffset>
-inline void FindEntry(Registry* registry, const InternedName& name, Bucket*& found)
+inline void FindEntry(Registry* registry, const BSFixedString& name, Bucket*& found)
 {
     unsigned hash;
-    BSCRC32_GenerateCRC_uint64(&hash, name.text, 0);
+    BSCRC32_GenerateCRC_uint64(&hash, name.pData, 0);
     Bucket* buckets = member<Bucket*>(registry, BucketOffset);
     Bucket* result = 0;
     if (buckets) {
         Bucket* entry = &buckets[hash & (member<unsigned>(registry, 0xc) - 1)];
         if (entry && entry->next) {
             do {
-                if (entry->key == name.text) {
+                if (entry->key == name.pData) {
                     result = entry;
                     break;
                 }
@@ -1590,7 +1590,7 @@ void BGSProcedureSandboxExecState_LoadGame(BGSProcedureSandboxExecState* state, 
     bool hasProcedure;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &hasProcedure, 1, 1);
     if (hasProcedure) {
-        InternedName string;
+        BSFixedString string;
         BSFixedString_ctor(&string);
         BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
         Procedure* procedure = 0;
@@ -1602,7 +1602,7 @@ void BGSProcedureSandboxExecState_LoadGame(BGSProcedureSandboxExecState* state, 
         BSFixedString_dtor(&string);
     }
     {
-    InternedName string;
+    BSFixedString string;
     BSFixedString_ctor(&string);
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
     Procedure* child = 0;
@@ -1657,13 +1657,13 @@ struct TESObjectREFR
     uint8_t pad00[0x50];
     BGSKeywordForm keywordForm;
     uint8_t pad58[0x88];
-    TESForm* pBaseObject;
+    TESForm* data_pObjectReference;
 };
 
 struct ListVisitor
 {
-    bool* pbResult;
-    TESObjectREFR* pRef;
+    bool* bresult;
+    TESObjectREFR* apRef;
 };
 
 extern "C" void BGSListForm_ForEachInList_lambda_b3b0934e(TESForm* apList, ListVisitor* apVisitor);
@@ -1674,7 +1674,7 @@ bool IsTargetRefAllowed(TESObjectREFR* apRef, TESForm* apAllowedTargetDefinition
     bool bresult = false;
     if (apAllowedTargetDefinition) {
         if (((bool (*)(TESForm*))apAllowedTargetDefinition->vtbl[0x170 / 8])(apAllowedTargetDefinition)) {
-            bresult = apRef->pBaseObject == apAllowedTargetDefinition;
+            bresult = apRef->data_pObjectReference == apAllowedTargetDefinition;
             return bresult;
         }
         uint8_t formType = apAllowedTargetDefinition->cFormType;
@@ -1683,8 +1683,8 @@ bool IsTargetRefAllowed(TESObjectREFR* apRef, TESForm* apAllowedTargetDefinition
         }
         if (abRecurseIntoLists && formType == 0x5E) {
             ListVisitor visitor;
-            visitor.pbResult = &bresult;
-            visitor.pRef = apRef;
+            visitor.bresult = &bresult;
+            visitor.apRef = apRef;
             BGSListForm_ForEachInList_lambda_b3b0934e(apAllowedTargetDefinition, &visitor);
         }
         return bresult;
@@ -1734,10 +1734,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -1745,45 +1745,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureSandboxParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -2122,31 +2122,31 @@ struct SandBoxTarget { layout::BSPointerHandle_TESObjectREFR hTarget; int eProce
 
 struct Entry
 {
-    uint32_t first;
-    uint32_t second;
+    uint32_t hTarget;
+    uint32_t eProcedure;
     uint8_t unknown008[0xc];
 };
 
-struct Object
+struct BSTArray_SandBoxTarget
 {
-    Entry* entries;
+    Entry* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-int Find_SandBoxTarget_BSTArrayHeapAllocator_SandBoxTarget(Object* arArray, const SandBoxTarget* arValue)
+int Find_SandBoxTarget_BSTArrayHeapAllocator_SandBoxTarget(BSTArray_SandBoxTarget* arArray, const SandBoxTarget* arValue)
 {
     int found = -1;
     uint32_t index = 0;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     if (count != 0)
     {
         do
         {
             if (found != -1)
                 break;
-            Entry* entries = arArray->entries;
-            if (entries[index].first == arValue->hTarget.iBits && entries[index].second == static_cast<uint32_t>(arValue->eProcedure))
+            Entry* entries = arArray->pBuffer;
+            if (entries[index].hTarget == arValue->hTarget.iBits && entries[index].eProcedure == static_cast<uint32_t>(arValue->eProcedure))
                 found = (int)index;
             ++index;
         } while (index < count);
@@ -2174,8 +2174,8 @@ struct BGSListForm
 
 struct Result
 {
-    uint8_t* found;
-    void* unknown008;
+    uint8_t* bresult;
+    void* apRef;
 };
 
 void BGSListForm_ForEachInList_lambda_b3b0934e(BGSListForm* array, Result* arFunc)
@@ -2184,9 +2184,9 @@ void BGSListForm_ForEachInList_lambda_b3b0934e(BGSListForm* array, Result* arFun
     Element** end = array->ArrayOfForms_iSize == 0 ? 0 : array->ArrayOfForms_pBuffer + array->ArrayOfForms_iSize;
     for (Element** entry = begin; entry != end; ++entry)
     {
-        if (IsTargetRefAllowed(arFunc->unknown008, *entry, 0))
+        if (IsTargetRefAllowed(arFunc->apRef, *entry, 0))
         {
-            *arFunc->found = 1;
+            *arFunc->bresult = 1;
             break;
         }
     }
@@ -2321,7 +2321,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2493,7 +2493,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
 
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 class TESIdleForm;
@@ -2522,7 +2522,7 @@ SandboxFurnitureInfo* SandboxFurnitureInfo::SandboxFurnitureInfo_ctor_BGSProcedu
     uiCurrentPathToEntryIndex = a_other.uiCurrentPathToEntryIndex;
     spPathToRequest = a_other.spPathToRequest;
     if (a_other.spPathToRequest) {
-        _InterlockedIncrement(&a_other.spPathToRequest->refCount);
+        _InterlockedIncrement(&a_other.spPathToRequest->uiRefCount);
     }
     CurrentPathToEntry_Position_x = a_other.CurrentPathToEntry_Position_x;
     CurrentPathToEntry_Position_y = a_other.CurrentPathToEntry_Position_y;
@@ -2628,23 +2628,23 @@ void IntArrayScrap::BSScrapArray_int_dtor()
 
 // @f4 0x1406fc450  bscore/BSTArray.inl:155
 namespace ns_BSTArray_int_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_int_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_int_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_int_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_int_BSScrapArrayAllocator_dtor()
+void BSTArray_int_BSScrapArrayAllocator::BSTArray_int_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -2704,22 +2704,22 @@ void SandBoxTargetArray::BSTArray_SandBoxTarget_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x1406fc500  bscore/BSTArray.inl:155
 namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_dtor {
-struct Object;
+struct BSTArray_SandboxFurnitureInfo;
 struct Object2;
 struct Object3;
 struct BSPathingRequest;
 
-struct Object
+struct BSTArray_SandboxFurnitureInfo
 {
-    Object2* m0; // +0x0
+    Object2* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object2
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* spPathToRequest; // +0x8
 };
 
 struct Object3
@@ -2735,19 +2735,19 @@ struct BSPathingRequest
 
 
 void BSTArrayBase_dtor(void*);
-void BSTArrayHeapAllocator_Deallocate(Object*);
-void BSTArrayHeapAllocator_dtor(Object*);
+void BSTArrayHeapAllocator_Deallocate(BSTArray_SandboxFurnitureInfo*);
+void BSTArrayHeapAllocator_dtor(BSTArray_SandboxFurnitureInfo*);
 
-void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_dtor(Object* apArg1)
+void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_dtor(BSTArray_SandboxFurnitureInfo* apArg1)
 {
-    Object3* value7 = (Object3*)apArg1->m0;
-    if (apArg1->m0 != 0)
+    Object3* value7 = (Object3*)apArg1->pBuffer;
+    if (apArg1->pBuffer != 0)
     {
-        Object3* value6 = (Object3*)apArg1->m0;
-        if (apArg1->m10 != 0)
+        Object3* value6 = (Object3*)apArg1->pBuffer;
+        if (apArg1->iSize != 0)
         {
-            void* value = &apArg1->m0->m8;
-            int value2 = apArg1->m10;
+            void* value = &apArg1->pBuffer->spPathToRequest;
+            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
             unsigned __int64 cur2 = (unsigned int)value2;
             do
@@ -2766,10 +2766,10 @@ void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_dtor(Object* apArg1)
             value6 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(apArg1);
-        apArg1->m10 = 0;
+        apArg1->iSize = 0;
         value7 = value6;
     }
-    BSTArrayBase_dtor(&apArg1->m10);
+    BSTArrayBase_dtor(&apArg1->iSize);
     BSTArrayHeapAllocator_dtor(apArg1);
 }
 }   // namespace ns_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_dtor
@@ -3088,30 +3088,30 @@ uint32_t IntArrayScrap::Add(int&& amValue)
 // @f4 0x1406fcae0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_Add {
 // BSTTuple<uint,float>
-struct BSTTupleUintFloat {
-    BSTTupleUintFloat(const BSTTupleUintFloat& other)
+struct BSTTuple_unsigned_int_float {
+    BSTTuple_unsigned_int_float(const BSTTuple_unsigned_int_float& other)
     {
-        value0 = other.value0;
-        value1 = other.value1;
+        First = other.First;
+        Second = other.Second;
     }
 
-    uint32_t value0;
-    uint32_t value1;
+    uint32_t First;
+    uint32_t Second;
 };
 
 // BSTArray<BSTTuple<uint,float>, BSTArrayHeapAllocator>
 struct BSTTupleUintFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTupleUintFloat& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const BSTTuple_unsigned_int_float& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUintFloatArray::Add(const BSTTupleUintFloat& aValue)
+uint32_t BSTTupleUintFloatArray::Add(const BSTTuple_unsigned_int_float& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintFloat));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_unsigned_int_float));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleUintFloat*>(data)[index]) BSTTupleUintFloat(aValue);
+        new (&static_cast<BSTTuple_unsigned_int_float*>(data)[index]) BSTTuple_unsigned_int_float(aValue);
     }
     return index;
 }
@@ -3123,18 +3123,18 @@ namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_Add {
 struct SandBoxTarget {
     SandBoxTarget(const SandBoxTarget& other)
     {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
-        value3 = other.value3;
-        value4 = other.value4;
+        hTarget = other.hTarget;
+        eProcedure = other.eProcedure;
+        iBaseScore = other.iBaseScore;
+        iFurnitureIndex = other.iFurnitureIndex;
+        iCachedScore = other.iCachedScore;
     }
 
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint32_t value3;
-    uint32_t value4;
+    uint32_t hTarget;
+    uint32_t eProcedure;
+    uint32_t iBaseScore;
+    uint32_t iFurnitureIndex;
+    uint32_t iCachedScore;
 };
 
 // BSTArray<SandBoxTarget, BSTArrayHeapAllocator>
@@ -3167,20 +3167,20 @@ struct Functor {
     void* m_allocator;
 };
 
-struct Array {
-    uint8_t* m_o00;
-    uint32_t m_o08;
+struct BSTArray_SandboxFurnitureInfo {
+    uint8_t* pBuffer;
+    uint32_t iAllocSize;
     uint32_t m_o0c;
     uint8_t m_o10[8];
 };
 
-uint32_t BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Add(Array* a_this, const void* amValue) {
+uint32_t BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Add(BSTArray_SandboxFurnitureInfo* a_this, const void* amValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_allocator = a_this;
-    uint32_t idx = BSTArrayBase_AddUninitialized(a_this->m_o10, &functor, a_this->m_o08, 0x50);
+    uint32_t idx = BSTArrayBase_AddUninitialized(a_this->m_o10, &functor, a_this->iAllocSize, 0x50);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
-    uint8_t* elem = a_this->m_o00 + (static_cast<uint64_t>(idx) * 0x50);
+    uint8_t* elem = a_this->pBuffer + (static_cast<uint64_t>(idx) * 0x50);
     if (elem) {
         SandboxFurnitureInfo_ctor_BGSProcedureSandbox_2(elem, amValue);
     }
@@ -3377,32 +3377,32 @@ void List_BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_Clear::BSTArray_Sa
 
 // @f4 0x1406fce60  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_SandBoxTarget_BSTArrayHeapAllocator_ConstructDefaultItems {
-struct Entry
+struct SandBoxTarget
 {
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint32_t value3;
-    uint32_t value4;
+    uint32_t hTarget;
+    uint32_t eProcedure;
+    uint32_t iBaseScore;
+    uint32_t iFurnitureIndex;
+    uint32_t iCachedScore;
 };
 
-struct EntryArray
+struct BSTArray_SandBoxTarget
 {
-    Entry* entries;
+    SandBoxTarget* pBuffer;
 };
 
-void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_ConstructDefaultItems(EntryArray* object, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_ConstructDefaultItems(BSTArray_SandBoxTarget* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* ploc = &object->entries[aiStartIndex];
+    SandBoxTarget* ploc = &object->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (ploc != nullptr)
         {
-            ploc->value0 = 0;
-            ploc->value1 = 0xffffffff;
-            ploc->value2 = 0;
-            ploc->value3 = 0xffffffff;
-            ploc->value4 = 0;
+            ploc->hTarget = 0;
+            ploc->eProcedure = 0xffffffff;
+            ploc->iBaseScore = 0;
+            ploc->iFurnitureIndex = 0xffffffff;
+            ploc->iCachedScore = 0;
         }
         ++ploc;
     }
@@ -3509,18 +3509,18 @@ struct Ptr
 struct Element
 {
     uint64_t pad00;
-    Ptr object;    // 0x08
+    Ptr spPathToRequest;    // 0x08
     char pad10[0x50 - 0x10];
 };
 
-struct Array
+struct BSTArray_SandboxFurnitureInfo
 {
-    Element* data;        // 0x00
+    Element* pBuffer;        // 0x00
 };
 
-void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_DestructItems(Array* array, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_DestructItems(BSTArray_SandboxFurnitureInfo* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* element = &array->data[aiStartIndex];
+    Element* element = &array->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
         element[i].~Element();
 }
@@ -3540,12 +3540,12 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureSandboxParamTypes(const voi
 namespace ns_SandboxFurnitureInfo_GetPathRequest {
 struct SandboxFurnitureInfo {
     uint64_t unk00;
-    uint8_t unk08;
+    void* spPathToRequest;
     void* GetPathRequest();
 };
 
 void* SandboxFurnitureInfo::GetPathRequest() {
-    return &unk08;
+    return &spPathToRequest;
 }
 }   // namespace ns_SandboxFurnitureInfo_GetPathRequest
 
@@ -3817,13 +3817,13 @@ void SandBoxTargetArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, ui
 
 struct Tuple
 {
-    unsigned int first;
-    float second;
+    unsigned int First;
+    float Second;
 };
 
 struct Heap
 {
-    Tuple* data;
+    Tuple* HeapArray_pBuffer;
 };
 
 unsigned int BSTBinaryHeap_MoveUp_BSTTuple(Heap* self, unsigned int aiIndex)
@@ -3832,18 +3832,18 @@ unsigned int BSTBinaryHeap_MoveUp_BSTTuple(Heap* self, unsigned int aiIndex)
         return 0;
 
     Tuple tempBuffer;
-    memcpy_s(&tempBuffer, sizeof(tempBuffer), &self->data[aiIndex], sizeof(tempBuffer));
+    memcpy_s(&tempBuffer, sizeof(tempBuffer), &self->HeapArray_pBuffer[aiIndex], sizeof(tempBuffer));
     unsigned int origIndex = aiIndex;
     while (aiIndex > 0)
     {
         unsigned int parent = (aiIndex - 1) >> 1;
-        if (tempBuffer.second >= self->data[parent].second)
+        if (tempBuffer.Second >= self->HeapArray_pBuffer[parent].Second)
             break;
-        memcpy_s(&self->data[aiIndex], sizeof(tempBuffer), &self->data[parent], sizeof(tempBuffer));
+        memcpy_s(&self->HeapArray_pBuffer[aiIndex], sizeof(tempBuffer), &self->HeapArray_pBuffer[parent], sizeof(tempBuffer));
         aiIndex = parent;
     }
     if (aiIndex != origIndex)
-        memcpy_s(&self->data[aiIndex], sizeof(tempBuffer), &tempBuffer, sizeof(tempBuffer));
+        memcpy_s(&self->HeapArray_pBuffer[aiIndex], sizeof(tempBuffer), &tempBuffer, sizeof(tempBuffer));
     return aiIndex;
 }
 
@@ -4158,13 +4158,13 @@ struct BGSProcessContext_QNodeFailed_Object
     bool BGSProcessContext_QNodeFailed() const;
 
     uint8_t unk00[0x10];
-    bool    first;  // 0x10
-    bool    second; // 0x11
+    bool    bNodeDone;  // 0x10
+    bool    bNodeSucceeded; // 0x11
 };
 
 bool BGSProcessContext_QNodeFailed_Object::BGSProcessContext_QNodeFailed() const
 {
-    if (first && !second)
+    if (bNodeDone && !bNodeSucceeded)
         return true;
     return false;
 }
@@ -4172,13 +4172,13 @@ bool BGSProcessContext_QNodeFailed_Object::BGSProcessContext_QNodeFailed() const
 // @f4 0x1406fd790  bscore/bstpriorityqueue.h:169
 // Stand-in for the object whose field at 0x10 is read.
 struct UnkObject {
-    uint64_t unk00;
+    uint64_t HeapArray_pBuffer;
     uint64_t unk08;
-    int32_t unk10;
+    int32_t HeapArray_iSize;
 };
 
 int32_t BSTPriorityQueue_QSize(UnkObject* self) {
-    return self->unk10;
+    return self->HeapArray_iSize;
 }
 
 // @f4 0x1406fd7a0  bscore/bstbinaryheap.inl:296

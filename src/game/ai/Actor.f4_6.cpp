@@ -217,10 +217,10 @@ public:
 };
 struct FindActorsToRespondToCrimeinHighListVisitor {
   FindActorsToRespondToCrimeinHighListVisitor(ActorHandleScrapArray &actors, Crime *crime)
-      : pArray(&actors), spCriminal(crime->hCriminal), spVictim(crime->hCrimetarget) {}
-  ActorHandleScrapArray *pArray;
+      : arActorArray(&actors), spCriminal(crime->hCriminal), spTarget(crime->hCrimetarget) {}
+  ActorHandleScrapArray *arActorArray;
   ActorSmartPointer spCriminal;
-  RefSmartPointer spVictim;
+  RefSmartPointer spTarget;
 };
 class BGSTrespassEvent {
 public:
@@ -475,7 +475,7 @@ class EquippedItem
 public:
     BGSObjectInstance item;
     const BGSEquipSlot* pEquipSlot;
-    uint32_t uiStackID;
+    uint32_t EquipIndex;
     NiPointer<EquippedItemData> spData;
 };
 
@@ -724,7 +724,7 @@ namespace DisarmedEvent
 struct Event
 {
     Actor* pAttacker;
-    Actor* pDisarmed;
+    Actor* pVictim;
 };
 }
 
@@ -1108,11 +1108,11 @@ struct IdleMovementData
 // src: PC_PDB_2019 (IdleResultMovementData)
 struct IdleResultMovementData
 {
-    IdleResultMovementData() : uiFlags(0) {}
+    IdleResultMovementData() : IdleFormID(0) {}
 
-    IdleMovementData kMovement;   // 0x00
-    BSFixedString strEvent;       // 0xd0
-    unsigned int uiFlags;         // 0xd8
+    IdleMovementData MovementData;   // 0x00
+    BSFixedString DynamicAnimationFilename;       // 0xd0
+    unsigned int IdleFormID;         // 0xd8
 };
 
 namespace InteractionUtils

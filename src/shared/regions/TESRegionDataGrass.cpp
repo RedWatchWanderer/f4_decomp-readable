@@ -35,7 +35,7 @@ public:
     TESRegionDataGrass() throw();
     virtual ~TESRegionDataGrass();
 
-    GrassList* grass;     // 0x10
+    GrassList* pObjects;     // 0x10
 };
 
 TESRegionDataGrass::TESRegionDataGrass() throw()
@@ -43,7 +43,7 @@ TESRegionDataGrass::TESRegionDataGrass() throw()
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
-    grass = memory ? TESRegionGrassObjectList_ctor(memory, true) : 0;
+    pObjects = memory ? TESRegionGrassObjectList_ctor(memory, true) : 0;
 }
 }   // namespace ns_TESRegionDataGrass_ctor
 
@@ -62,7 +62,7 @@ struct TESRegionDataGrass
 struct Arg1
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pObjects;
 };
 
 extern void* TESRegionDataGrass_vftable[];
@@ -73,7 +73,7 @@ TESRegionDataGrass* TESRegionDataGrass_ctor_2(TESRegionDataGrass* apThis, Arg1* 
 {
 	TESRegionData_ctor_2();
 	apThis->pVtable = TESRegionDataGrass_vftable;
-	unsigned __int64 copy = TESRegionGrassObjectList_Copy(aData->u10, 0);
+	unsigned __int64 copy = TESRegionGrassObjectList_Copy(aData->pObjects, 0);
 	apThis->pObjects = copy;
 	return apThis;
 }

@@ -17,8 +17,8 @@ namespace _detail {
 template <class T, unsigned N, unsigned M, bool B, class A>
 class FixedString {
     uint64_t unk00;
-    uint64_t unk08;
-    char text[256];
+    uint64_t m_length;
+    char m_buffer[256];
     void Append(const char* str);
     friend class ::bnet::ServerInfo;
 };
@@ -90,13 +90,13 @@ void ServerInfo::SetServer(int server, const char* name1, const char* name2,
         _wassert(L"static_cast< int >( server ) >= 0 && server < BNetServer::Count", L"src\\ServerInfo.cpp", 40);
 
     int64_t idx = server;
-    entries[idx].name.unk08 = 0;
-    entries[idx].name.text[0] = 0;
+    entries[idx].name.m_length = 0;
+    entries[idx].name.m_buffer[0] = 0;
     entries[idx].name.Append(name1);
 
     String& target = entries[idx].server;
-    target.unk08 = 0;
-    target.text[0] = 0;
+    target.m_length = 0;
+    target.m_buffer[0] = 0;
     target.Append(name2);
 
     entries[idx].code = code;
@@ -106,8 +106,8 @@ void ServerInfo::SetServer(int server, const char* name1, const char* name2,
         int special = bnet_impl_StringUtil_FindString_2(name1, "bnet.run") ||
             bnet_impl_StringUtil_FindString_2(name1, "api.bethesda.net");
         const char* resolved = bnet_EndpointRootPath((int)idx, (unsigned char)special);
-        target.unk08 = 0;
-        target.text[0] = 0;
+        target.m_length = 0;
+        target.m_buffer[0] = 0;
         target.Append(resolved);
     }
 }

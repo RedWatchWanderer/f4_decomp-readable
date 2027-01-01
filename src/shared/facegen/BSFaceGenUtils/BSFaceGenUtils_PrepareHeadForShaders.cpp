@@ -38,11 +38,11 @@ public:
 // The engine's per-frame update arguments
 class NiUpdateData {
 public:
-    NiUpdateData(float afTime = 0.0f, const NiCamera* apCamera = nullptr) : m_fTime(afTime), m_spCamera(apCamera), m_uiFlags(0), RenderObjects(0), FadeNodeDepth(0) {}
+    NiUpdateData(float afTime = 0.0f, const NiCamera* apCamera = nullptr) : fTime(afTime), pCamera(apCamera), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 
-    float m_fTime;
-    const NiCamera* m_spCamera;
-    unsigned int m_uiFlags;
+    float fTime;
+    const NiCamera* pCamera;
+    unsigned int Flags;
     unsigned int RenderObjects;
     unsigned int FadeNodeDepth;
 };

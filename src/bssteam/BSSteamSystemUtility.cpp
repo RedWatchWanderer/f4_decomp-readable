@@ -27,23 +27,23 @@ __declspec(dllimport) void SteamAPI_RegisterCallback(void* callback, int id);
 struct SteamCallback
 {
     const void* vftable;        // 0x00
-    uint8_t flags;              // 0x08
+    uint8_t m_nCallbackFlags;              // 0x08
     uint8_t pad09[3];           // 0x09
-    uint32_t callbackId;        // 0x0c
-    void* obj;                  // 0x10
-    void (*func)();             // 0x18
+    uint32_t m_iCallback;        // 0x0c
+    void* m_pObj;                  // 0x10
+    void (*m_Func)();             // 0x18
 };
 
 // Steam call-result object layout (PDB 1.10.155).
-struct SteamCallResult
+struct CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t
 {
     const void* vftable;        // 0x00
-    uint8_t flags;              // 0x08
+    uint8_t m_nCallbackFlags;              // 0x08
     uint8_t pad09[3];           // 0x09
-    uint32_t callbackId;        // 0x0c
-    __int64 apiCall;            // 0x10
-    void* obj;                  // 0x18
-    void (*func)();             // 0x20
+    uint32_t m_iCallback;        // 0x0c
+    __int64 m_hAPICall;            // 0x10
+    void* m_pObj;                  // 0x18
+    void (*m_Func)();             // 0x20
 };
 
 struct BSSteamSystemUtility
@@ -52,9 +52,9 @@ struct BSSteamSystemUtility
     uint8_t basePad[0xe8 - 8];  // 0x008
     SteamCallback overlay;      // 0x0e8
     SteamCallback dlc;          // 0x108
-    bool initialized;           // 0x128
+    bool bSteamInitialized;           // 0x128
     uint8_t pad129[7];          // 0x129
-    SteamCallResult auth;       // 0x130
+    CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t UserAuthenticatedCallback;       // 0x130
 
     // src: PC_PDB_2019 0x1414816b0
     BSSteamSystemUtility();
@@ -67,39 +67,39 @@ BSSteamSystemUtility::BSSteamSystemUtility()
     SteamCallback* overlay = &this->overlay;
     this->vftable = BSSteamSystemUtility_vftable;
     uint32_t zero = 0;
-    overlay->flags = 0;
+    overlay->m_nCallbackFlags = 0;
     overlay->vftable = CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_vftable;
-    overlay->callbackId = zero;
-    overlay->obj = this;
-    overlay->func = BSSteamSystemUtility_OnOverlayActivated;
+    overlay->m_iCallback = zero;
+    overlay->m_pObj = this;
+    overlay->m_Func = BSSteamSystemUtility_OnOverlayActivated;
     if (BSSteamSystemUtility_OnOverlayActivated != nullptr)
     {
-        overlay->obj = this;
-        overlay->func = BSSteamSystemUtility_OnOverlayActivated;
+        overlay->m_pObj = this;
+        overlay->m_Func = BSSteamSystemUtility_OnOverlayActivated;
         SteamAPI_RegisterCallback(overlay, 331);
     }
 
     SteamCallback* dlc = &this->dlc;
     dlc->vftable = CCallback_BSSteamSystemUtility_DlcInstalled_t_0_vftable;
-    dlc->flags = static_cast<uint8_t>(zero);
-    dlc->callbackId = zero;
-    dlc->obj = this;
-    dlc->func = BSSteamSystemUtility_OnDLCInstalled_address;
+    dlc->m_nCallbackFlags = static_cast<uint8_t>(zero);
+    dlc->m_iCallback = zero;
+    dlc->m_pObj = this;
+    dlc->m_Func = BSSteamSystemUtility_OnDLCInstalled_address;
     if (BSSteamSystemUtility_OnDLCInstalled_address != nullptr)
     {
-        dlc->obj = this;
-        dlc->func = BSSteamSystemUtility_OnDLCInstalled_address;
+        dlc->m_pObj = this;
+        dlc->m_Func = BSSteamSystemUtility_OnDLCInstalled_address;
         SteamAPI_RegisterCallback(dlc, 1005);
     }
 
-    bool* initField = &this->initialized;
+    bool* initField = &this->bSteamInitialized;
     *initField = false;
-    this->auth.flags = static_cast<uint8_t>(zero);
-    this->auth.vftable = CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_vftable;
-    this->auth.apiCall = zero;
-    this->auth.obj = nullptr;
-    this->auth.func = nullptr;
-    this->auth.callbackId = 154;
+    this->UserAuthenticatedCallback.m_nCallbackFlags = static_cast<uint8_t>(zero);
+    this->UserAuthenticatedCallback.vftable = CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_vftable;
+    this->UserAuthenticatedCallback.m_hAPICall = zero;
+    this->UserAuthenticatedCallback.m_pObj = nullptr;
+    this->UserAuthenticatedCallback.m_Func = nullptr;
+    this->UserAuthenticatedCallback.m_iCallback = 154;
     memset_2(reinterpret_cast<__int64>(UserAuthID), 0, 0x104);
 }
 }   // namespace ns_BSSteamSystemUtility_ctor
@@ -273,11 +273,11 @@ extern uint8_t UserAuthID;
 void BSSteamSystemUtility_OnUserAuthenticated();
 
 // Steam call-result record: registration state plus the owner and handler.
-struct SteamCallResult {
+struct CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t {
     uint8_t unk00[0x10];
-    uint64_t apiCall;
-    void* owner;
-    void* handler;
+    uint64_t m_hAPICall;
+    void* m_pObj;
+    void* m_Func;
 };
 
 // src: RTTI
@@ -286,31 +286,31 @@ public:
     void DoAuthenticateUser();
 
     uint8_t unk00[0xa8];
-    void (*notifyCallback)(int);
+    void (*pUserAuthNotificationCallback)(int);
     uint8_t unkB0[0x78];
-    bool steamInitialized;
+    bool bSteamInitialized;
     uint8_t unk129[7];
-    SteamCallResult authResult;
+    CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t authResult;
 };
 
 void BSSteamSystemUtility::DoAuthenticateUser()
 {
-    if (steamInitialized && SteamUser() && !UserAuthID) {
+    if (bSteamInitialized && SteamUser() && !UserAuthID) {
         uint32_t includedData = 0;
         void* user = SteamUser();
         typedef uint64_t (*RequestTicketFn)(void*, uint32_t*, int);
         uint64_t apiCall = (*(RequestTicketFn**)user)[20](user, &includedData, 4);
 
-        SteamCallResult* result = &authResult;
-        if (result->apiCall)
-            SteamAPI_UnregisterCallResult(result, result->apiCall);
-        result->apiCall = apiCall;
-        result->owner = this;
-        result->handler = BSSteamSystemUtility_OnUserAuthenticated;
+        CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t* result = &authResult;
+        if (result->m_hAPICall)
+            SteamAPI_UnregisterCallResult(result, result->m_hAPICall);
+        result->m_hAPICall = apiCall;
+        result->m_pObj = this;
+        result->m_Func = BSSteamSystemUtility_OnUserAuthenticated;
         if (apiCall)
             SteamAPI_RegisterCallResult(result, apiCall);
-    } else if (notifyCallback) {
-        notifyCallback(0);
+    } else if (pUserAuthNotificationCallback) {
+        pUserAuthNotificationCallback(0);
     }
 }
 }   // namespace ns_BSSteamSystemUtility_DoAuthenticateUser
@@ -520,23 +520,23 @@ extern "C" void* imp_SteamAPI_RegisterCallback;
 
 struct CCallback {
     void* vtable;
-    uint8_t unk08;
+    uint8_t m_nCallbackFlags;
     uint8_t unk_field_1[3];
-    uint32_t unk0c;
-    void* unk10;
-    void* unk18;
+    uint32_t m_iCallback;
+    void* m_pObj;
+    void* m_Func;
 };
 
 extern "C" CCallback* CCallback_BSSteamSystemUtility_DlcInstalled_t_0_ctor(CCallback* self, void* pObj, void* func)
 {
     self->vtable = &CCallback_BSSteamSystemUtility_DlcInstalled_t_0_vftable;
-    self->unk08 = 0;
-    self->unk0c = 0;
-    self->unk10 = pObj;
-    self->unk18 = func;
+    self->m_nCallbackFlags = 0;
+    self->m_iCallback = 0;
+    self->m_pObj = pObj;
+    self->m_Func = func;
     if (pObj != nullptr && func != nullptr) {
-        self->unk10 = pObj;
-        self->unk18 = func;
+        self->m_pObj = pObj;
+        self->m_Func = func;
         reinterpret_cast<void(__fastcall*)(void*, int)>(imp_SteamAPI_RegisterCallback)(self, 0x3ed);
     }
     return self;
@@ -650,14 +650,14 @@ void BSSystemUtility_DoDisplaySelectUserDialog(BSSteamSystemUtility*)
 // src: reasoned layout: a one-shot flag at +0xe4
 struct OnceView {
     char unk000[0xe4];
-    bool done;  // e4
+    bool UserEngaged;  // e4
 };
 
 // src: reasoned; marks the flag set and calls the callback with its previous value. Name unknown.
 void BSSystemUtility_DoDisplaySelectUserDialogAsync(OnceView* object, void (*apfnValidateCB)(bool wasDone))
 {
-    bool userAlreadyEngagedC = object->done;
-    object->done = true;
+    bool userAlreadyEngagedC = object->UserEngaged;
+    object->UserEngaged = true;
     apfnValidateCB(userAlreadyEngagedC);
 }
 
@@ -734,26 +734,26 @@ namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Register {
 extern "C" void* imp_SteamAPI_UnregisterCallback;
 extern "C" void* imp_SteamAPI_RegisterCallback;
 
-struct Cls {
+struct CCallback_BSSteamSystemUtility_DlcInstalled_t_0 {
     uint8_t unk00[8];
-    uint8_t flags08;
+    uint8_t m_nCallbackFlags;
     uint8_t unk09[7];
-    void* callback10;
-    void* userData18;
+    void* m_pObj;
+    void* m_Func;
 };
 
-extern "C" void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Register(Cls* self, void* pObj, void* func)
+extern "C" void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Register(CCallback_BSSteamSystemUtility_DlcInstalled_t_0* self, void* pObj, void* func)
 {
     if (pObj == nullptr) {
         return;
     }
     if (func != nullptr) {
-        if (self->flags08 & 1) {
-            reinterpret_cast<void(__cdecl*)(Cls*)>(imp_SteamAPI_UnregisterCallback)(self);
+        if (self->m_nCallbackFlags & 1) {
+            reinterpret_cast<void(__cdecl*)(CCallback_BSSteamSystemUtility_DlcInstalled_t_0*)>(imp_SteamAPI_UnregisterCallback)(self);
         }
-        self->callback10 = pObj;
-        self->userData18 = func;
-        reinterpret_cast<void(__cdecl*)(Cls*, int)>(imp_SteamAPI_RegisterCallback)(self, 0x3ed);
+        self->m_pObj = pObj;
+        self->m_Func = func;
+        reinterpret_cast<void(__cdecl*)(CCallback_BSSteamSystemUtility_DlcInstalled_t_0*, int)>(imp_SteamAPI_RegisterCallback)(self, 0x3ed);
     }
 }
 }   // namespace ns_CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Register
@@ -761,30 +761,30 @@ extern "C" void CCallback_BSSteamSystemUtility_DlcInstalled_t_0_Register(Cls* se
 // @f4 0x141481fb0  sdk/steamworks/public/steam/steam_api.h:293
 namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Register {
 // A Steam callback registration node.  src: reasoned name
-struct CallbackNode {
+struct CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0 {
     char pad00[0x08];
-    uint8_t flags;    // +0x08
+    uint8_t m_nCallbackFlags;    // +0x08
     char pad09[0x07];
-    void* field10;    // +0x10
-    void* field18;    // +0x18
+    void* m_pObj;    // +0x10
+    void* m_Func;    // +0x18
 };
 
 // Steamworks callback API.  src: import name
-extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallback(CallbackNode* node);
-extern "C" __declspec(dllimport) void SteamAPI_RegisterCallback(CallbackNode* node, int id);
+extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallback(CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0* node);
+extern "C" __declspec(dllimport) void SteamAPI_RegisterCallback(CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0* node, int id);
 
 // Registers the callback unless it is already registered.  src: reasoned name
-void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Register(CallbackNode* self, void* pObj, void* func)
+void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Register(CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0* self, void* pObj, void* func)
 {
     if (pObj == NULL)
         return;
 
     if (func != NULL) {
-        if ((self->flags & 1) != 0)
+        if ((self->m_nCallbackFlags & 1) != 0)
             SteamAPI_UnregisterCallback(self);
 
-        self->field10 = pObj;
-        self->field18 = func;
+        self->m_pObj = pObj;
+        self->m_Func = func;
 
         SteamAPI_RegisterCallback(self, 0x14b);
     }
@@ -793,28 +793,28 @@ void CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_Register(CallbackNo
 
 // @f4 0x141482010  sdk/steamworks/public/steam/steam_api.h:203
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Set {
-struct Object;
+struct CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t;
 
-struct Object
+struct CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* m_hAPICall; // +0x10
+    void* m_pObj; // +0x18
+    void* m_Func; // +0x20
 };
 
-extern "C" __declspec(dllimport) void __stdcall SteamAPI_RegisterCallResult(Object*, void*);
-extern "C" __declspec(dllimport) void __stdcall SteamAPI_UnregisterCallResult(Object*, void*, void*, void*);
+extern "C" __declspec(dllimport) void __stdcall SteamAPI_RegisterCallResult(CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t*, void*);
+extern "C" __declspec(dllimport) void __stdcall SteamAPI_UnregisterCallResult(CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t*, void*, void*, void*);
 
-void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Set(Object* apArg1, void* hAPICall, void* p, void* func)
+void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Set(CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t* apArg1, void* hAPICall, void* p, void* func)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->m_hAPICall != 0)
     {
-        SteamAPI_UnregisterCallResult(apArg1, apArg1->m10, p, func);
+        SteamAPI_UnregisterCallResult(apArg1, apArg1->m_hAPICall, p, func);
     }
-    apArg1->m10 = hAPICall;
-    apArg1->m18 = p;
-    apArg1->m20 = func;
+    apArg1->m_hAPICall = hAPICall;
+    apArg1->m_pObj = p;
+    apArg1->m_Func = func;
     if (hAPICall != 0)
     {
         SteamAPI_RegisterCallResult(apArg1, hAPICall);

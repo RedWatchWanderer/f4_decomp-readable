@@ -19,7 +19,7 @@
 namespace ns_hkMemoryMeshShape_ctor_hkFinishLoadedObjectFlag {
 struct hkStringPtr
 {
-	char data[0x8];
+	char m_stringAndFlag[0x8];
 };
 
 struct hkMemoryMeshShape
@@ -474,21 +474,21 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 LocalHashSlot* hkArrayBase_hkMemoryMeshShape_Section_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -498,7 +498,7 @@ LocalHashSlot* hkArrayBase_hkMemoryMeshShape_Section_reserve(LocalHashTable* tab
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -762,12 +762,12 @@ public:
     void* getMesh() const;
 
     unsigned char m_unk000[0x40];  // 0x00
-    void* m_mesh;                  // 0x40: mesh pointer tagged with a user flag in bit 0
+    void* m_name;                  // 0x40: mesh pointer tagged with a user flag in bit 0
 };
 
 void* hkMemoryMeshShape::getMesh() const
 {
-    return (void*)((uintptr_t)m_mesh & ~(uintptr_t)1);
+    return (void*)((uintptr_t)m_name & ~(uintptr_t)1);
 }
 }   // namespace ns_hkMemoryMeshShape_getName
 

@@ -12,13 +12,13 @@
 
 // @f4 0x1414517e0  game/script/bindings/BGSTESWorldspaceBindings.cpp:22
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 74 as "WorldSpace".  src: STRING "WorldSpace"
 void GameScript_BindTESWorldSpaceTypeToScript(Holder* holder)
 {
-    holder->sink->Report(74, "WorldSpace");
+    holder->pPtr->Report(74, "WorldSpace");
 }
 
 // @f4 0x141451800  bsmain/BSQueuedResourceCollection.h:216

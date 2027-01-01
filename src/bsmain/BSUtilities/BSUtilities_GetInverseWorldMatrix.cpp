@@ -66,13 +66,13 @@ inline void NiTransform::Invert(NiTransform &dest) const {
 
 namespace DirectX {
 struct XMMATRIX {
-  __m128 row[4];
+  __m128 r[4];
   XMMATRIX() {}
   XMMATRIX(__m128 x, __m128 y, __m128 z, __m128 w) {
-    row[0] = x;
-    row[1] = y;
-    row[2] = z;
-    row[3] = w;
+    r[0] = x;
+    r[1] = y;
+    r[2] = z;
+    r[3] = w;
   }
   static XMMATRIX translation(__m128 offset) {
     return XMMATRIX(DirectX_g_XMIdentityR0, DirectX_g_XMIdentityR1, DirectX_g_XMIdentityR2,
@@ -85,10 +85,10 @@ struct XMMATRIX {
 struct _D3DMATRIX {
   float cell[4][4];
   void store(const DirectX::XMMATRIX &source) {
-    _mm_storeu_ps(cell[0], source.row[0]);
-    _mm_storeu_ps(cell[1], source.row[1]);
-    _mm_storeu_ps(cell[2], source.row[2]);
-    _mm_storeu_ps(cell[3], source.row[3]);
+    _mm_storeu_ps(cell[0], source.r[0]);
+    _mm_storeu_ps(cell[1], source.r[1]);
+    _mm_storeu_ps(cell[2], source.r[2]);
+    _mm_storeu_ps(cell[3], source.r[3]);
   }
   void store(const NiTransform &source) {
     cell[0][0] = source.m_Rotate.m_pEntry[0].m_pt[0] * source.m_fScale;

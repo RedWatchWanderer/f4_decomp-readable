@@ -128,7 +128,7 @@ struct BSSystemMonitor {
     void SetVersionString();
 };
 struct Name {
-    void* data;
+    void* pData;
 };
 void* BSFixedString_ctor_char(Name* name);
 void BSFixedString_operator_assign_2(void* to, void* from);
@@ -176,19 +176,19 @@ namespace BSTLocklessQueue
 
         unsigned int Count()
         {
-            int iTail = uiTail & (N - 1);
-            int iHead = uiHead & (N - 1);
+            int iTail = uiQueueEnd & (N - 1);
+            int iHead = uiQueueStart & (N - 1);
             if (iTail >= iHead)
                 return iTail - iHead;
             return iTail - iHead + N;
         }
 
     private:
-        T* entries[N];
+        T* QueueA[N];
     public:
-        volatile unsigned int uiHead;
+        volatile unsigned int uiQueueStart;
         char padHead[0x100 - sizeof(unsigned int)];
-        volatile unsigned int uiTail;
+        volatile unsigned int uiQueueEnd;
         char padTail[0x4200 - 0x4100 - sizeof(unsigned int)];
     };
 }
@@ -203,8 +203,8 @@ private:
     HANDLE ClientMemOpMessageEvent;
     HANDLE MessageAvailEvent;
     char pad18[0x880E8];
-    BSTLocklessQueue::PtrMultiProdCons<BSSystemMonitorMessageMemOps::MemOp, 2048, 0> ptrQueue;
-    BSTLocklessQueue::PtrMultiProdCons<BSSystemMonitorMessageMemOps::MemOp, 2048, 0> popQueue;
+    BSTLocklessQueue::PtrMultiProdCons<BSSystemMonitorMessageMemOps::MemOp, 2048, 0> MemOpsQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<BSSystemMonitorMessageMemOps::MemOp, 2048, 0> MemOpsQueue_Free;
     bool bSendMemOpMessages;
 };
 
@@ -215,7 +215,7 @@ void BSSystemMonitor::SendClientMemOpMessage(BSSystemMonitorMessageMemOps::MemOp
     if (*pbsend)
     {
         BSSystemMonitorMessageMemOps::MemOp* pmemOp =
-            popQueue.Next();
+            MemOpsQueue_Free.Next();
         SendPtr pbsendVolatile = const_cast<bool*>(pbsend);
         while (pmemOp == nullptr)
         {
@@ -224,21 +224,21 @@ void BSSystemMonitor::SendClientMemOpMessage(BSSystemMonitorMessageMemOps::MemOp
             SetEvent(ClientMemOpMessageEvent);
             WaitForSingleObjectEx(MessageAvailEvent, 100, FALSE);
             pmemOp =
-                popQueue.Next();
+                MemOpsQueue_Free.Next();
         }
 
         if (pmemOp)
         {
             if (*pbsendVolatile)
             {
-                ptrQueue.Add(new (pmemOp) BSSystemMonitorMessageMemOps::MemOp(aeType, (unsigned __int64)apAddressC, auiSize, aeContext));
+                MemOpsQueue_Queued.Add(new (pmemOp) BSSystemMonitorMessageMemOps::MemOp(aeType, (unsigned __int64)apAddressC, auiSize, aeContext));
 
-                if (ptrQueue.Count() > 0x400)
+                if (MemOpsQueue_Queued.Count() > 0x400)
                     SetEvent(ClientMemOpMessageEvent);
             }
             else
             {
-                popQueue.Add(pmemOp);
+                MemOpsQueue_Free.Add(pmemOp);
                 SetEvent(MessageAvailEvent);
             }
         }
@@ -370,7 +370,7 @@ void BSSystemMonitor_CreateThreads(int64_t self)
 namespace ns_BSSystemMonitor_TerminateThreads {
 struct BSSystemMonitor {
     char pad00[8];
-    HANDLE event;          // 08
+    HANDLE ClientMemOpMessageEvent;          // 08
     char pad10[8];
     char first[0x80];      // 18
     char second[1];        // 98
@@ -381,7 +381,7 @@ void BSThread_Close(void* member);
 // Signals the worker's event, then runs BSThread_Close on its members at +0x98 and +0x18.
 void BSSystemMonitor::TerminateThreads()
 {
-    SetEvent(event);
+    SetEvent(ClientMemOpMessageEvent);
     BSThread_Close(second);
     BSThread_Close(first);
 }
@@ -426,12 +426,12 @@ __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 __declspec(dllimport) int __stdcall SetEvent(void *);
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 }
-struct MemoryOperation {
-  unsigned type;
+struct BSSystemMonitorMessageMemOps_MemOp {
+  unsigned StackTrace_uiNumFrames;
   char payload[0x204];
-  unsigned __int64 address, size;
-  unsigned flags, status;
-  MemoryOperation() : type(0), address(0), size(0), flags(0), status(2) {}
+  unsigned __int64 uiAddress, uiSize;
+  unsigned eType, eContext;
+  BSSystemMonitorMessageMemOps_MemOp() : StackTrace_uiNumFrames(0), uiAddress(0), uiSize(0), eType(0), eContext(2) {}
 };
 struct PacketHeader {
   unsigned version, size, kind, count;
@@ -443,19 +443,19 @@ struct PacketHeader {
   }
 };
 struct MemoryOperationPacket : PacketHeader {
-  MemoryOperation records[256];
+  BSSystemMonitorMessageMemOps_MemOp records[256];
   MemoryOperationPacket() : PacketHeader(sizeof(*this)) {}
 };
-struct ScratchBuffer {
-  void *data;
+struct MemoryManager_AutoScrapBuffer {
+  void *pPtr;
 };
-extern void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchBuffer *, size_t, size_t);
-extern void MemoryManager_AutoScrapBuffer_dtor(ScratchBuffer *);
+extern void MemoryManager_AutoScrapBuffer_ctor_uint64(MemoryManager_AutoScrapBuffer *, size_t, size_t);
+extern void MemoryManager_AutoScrapBuffer_dtor(MemoryManager_AutoScrapBuffer *);
 struct RecordQueue {
-  MemoryOperation *entries[2048];
+  BSSystemMonitorMessageMemOps_MemOp *QueueA[2048];
   char cursors[0x200];
-  MemoryOperation *BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps();
-  void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(MemoryOperation *);
+  BSSystemMonitorMessageMemOps_MemOp *BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps();
+  void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(BSSystemMonitorMessageMemOps_MemOp *);
 };
 struct BSSocketServer {
   virtual void Send(unsigned &written, const void *data, unsigned size);
@@ -505,20 +505,20 @@ struct BSSystemMonitor {
   char control[0x50];
   volatile bool running;
   char eventState[0x1f];
-  MemoryOperation pool[1024];
+  BSSystemMonitorMessageMemOps_MemOp pool[1024];
   RecordQueue pending, recycled;
   bool timedWait;
     void DoMemOpsThreadProc();
 };
 // src: BSSystemMonitor::MemOpsThread calls this routine on its monitor.
 void BSSystemMonitor::DoMemOpsThreadProc() {
-  ScratchBuffer msgBuffer;
+  MemoryManager_AutoScrapBuffer msgBuffer;
   MemoryManager_AutoScrapBuffer_ctor_uint64(&msgBuffer, sizeof(MemoryOperationPacket), 8);
-  MemoryOperationPacket *packet = new (msgBuffer.data) MemoryOperationPacket;
+  MemoryOperationPacket *packet = new (msgBuffer.pPtr) MemoryOperationPacket;
   while (running) {
     WaitForSingleObjectEx(available, timedWait ? 1000 : ~0ul,
                           false);
-    while (MemoryOperation *record = pending.BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps()) {
+    while (BSSystemMonitorMessageMemOps_MemOp *record = pending.BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps()) {
       packet->records[packet->count] = *record;
       ++packet->count;
       recycled.BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(record);
@@ -575,13 +575,13 @@ public:
     virtual int ThreadProc();
 
     char pad08[0x50 - 0x8];
-    void* data;
+    void* pMonitor;
 };
 
 int MemOpsThread::ThreadProc()
 {
     ScrapHeap_SetMaxMemory(0x100000);
-    BSSystemMonitor_DoMemOpsThreadProc(data);
+    BSSystemMonitor_DoMemOpsThreadProc(pMonitor);
     return 0;
 }
 }
@@ -774,8 +774,8 @@ struct EntryDBBase
 
 struct Query
 {
-    Entry  *m_pEntry;                   // +0x00
-    Entry **m_ppOut;                    // +0x08
+    Entry  *aFunctor;                   // +0x00
+    Entry **h;                    // +0x08
 };
 
 struct Lock
@@ -783,23 +783,23 @@ struct Lock
     char m_pad[0x80];
 };
 
-struct HolderB
+struct BSResource_EntryDBBase
 {
     char  m_pad00[0x80];
-    Lock  m_lock;                       // +0x80
+    Lock  ECache;                       // +0x80
 
     void Release(Entry *apEntry);
 };
 
-void HolderB::Release(Entry *aFunctor)
+void BSResource_EntryDBBase::Release(Entry *aFunctor)
 {
     Entry *h = 0;
 
     Query query;
-    query.m_pEntry = aFunctor;
-    query.m_ppOut  = &h;
+    query.aFunctor = aFunctor;
+    query.h  = &h;
 
-    BSResource_REntryCache_ForEach_lambda_363cf12c(&m_lock, &query);
+    BSResource_REntryCache_ForEach_lambda_363cf12c(&ECache, &query);
 
     if (h)
     {
@@ -1004,15 +1004,15 @@ struct StatefulObject {
     volatile long flags;
 };
 
-struct StatefulObjectArray {
+struct BSResource_REntryCache {
     uint64_t unknown00;
-    StatefulObject** data;
-    uint32_t size;
+    StatefulObject** ppTable;
+    uint32_t TableSize;
 };
 
 struct VisitContext {
-    void* target;
-    void* extra;
+    void* aFunctor;
+    void* h;
 };
 
 inline long AtomicCompareExchange(volatile long* dest, volatile long exchange, volatile long comparand)
@@ -1042,17 +1042,17 @@ uint32_t SendModelInfoFunctor_operator_call(void* target, StatefulObject* object
 extern StatefulObject BSResource_REntryCache_deadbeef_NiNode;
 
 // src: reasoned name (acquires a reference on each loaded element via its state/refcount word, then hands it to the visitor pair until one returns non-1)
-void VisitAcquiredStatefulObjects(StatefulObjectArray* objects, VisitContext* arFunctor)
+void VisitAcquiredStatefulObjects(BSResource_REntryCache* objects, VisitContext* arFunctor)
 {
     uint32_t result = 1;
-    for (uint32_t ui = 0; ui < objects->size; ++ui) {
+    for (uint32_t ui = 0; ui < objects->TableSize; ++ui) {
         if (result != 1)
             break;
-        StatefulObject* object = objects->data[ui];
+        StatefulObject* object = objects->ppTable[ui];
         if (object && object != &BSResource_REntryCache_deadbeef_NiNode && TryAcquire(object)) {
-            StatefulObject* current = objects->data[ui];
-            BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arFunctor->extra, current);
-            result = SendModelInfoFunctor_operator_call(arFunctor->target, current, arFunctor->extra);
+            StatefulObject* current = objects->ppTable[ui];
+            BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arFunctor->h, current);
+            result = SendModelInfoFunctor_operator_call(arFunctor->aFunctor, current, arFunctor->h);
         }
     }
 }
@@ -1262,18 +1262,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1429284B0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSSysMonFrameCaptured {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1429284B0();
+    BSTEventSource_BSSysMonFrameCaptured();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1429284B0::LockedLists1429284B0() : flag(false)
+BSTEventSource_BSSysMonFrameCaptured::BSTEventSource_BSSysMonFrameCaptured() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_ctor
@@ -1353,14 +1353,14 @@ template <> ObjQueueBase<PointerQueue, BSSystemMonitorMessageMemOps::MemOp, 1024
 // @f4 0x142928750  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
-    char data[0x4000];
-    uint32_t count4000;
+    char QueueA[0x4000];
+    uint32_t uiQueueStart;
     char unknown4004[0x7c];
-    uint32_t count4080;
+    uint32_t uiQueueFetched;
     char unknown4084[0x7c];
-    uint32_t count4100;
+    uint32_t uiQueueEnd;
     char unknown4104[0x7c];
-    uint32_t count4180;
+    uint32_t uiQueueAlloced;
 
     Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemMonitorMessageMemOps();
 };
@@ -1368,11 +1368,11 @@ struct Buffers {
 // Starts with a cleared buffer and every counter at zero.
 Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSSystemMonitorMessageMemOps()
 {
-    memset(data, 0, sizeof(data));
-    count4000 = 0;
-    count4100 = 0;
-    count4080 = 0;
-    count4180 = 0;
+    memset(QueueA, 0, sizeof(QueueA));
+    uiQueueStart = 0;
+    uiQueueEnd = 0;
+    uiQueueFetched = 0;
+    uiQueueAlloced = 0;
     return this;
 }
 
@@ -1417,24 +1417,24 @@ BSSystemMonitorMessageModelInfoSendPacket::BSSystemMonitorMessageModelInfoSendPa
 
 // @f4 0x142928910  bssystemmonitor/BSSystemMonitorMessage.h:1703
 struct Message {
-    uint32_t kind;     // 00
-    uint32_t flags;    // 04
-    uint32_t code;     // 08
+    uint32_t uiEndianFlag;     // 00
+    uint32_t uiMsgSize;    // 04
+    uint32_t eType;     // 08
     char pad0c[4];
-    void* sender;      // 10
-    size_t size;       // 18
-    char data[0x1000]; // 20
+    void* Offset;      // 10
+    size_t Size;       // 18
+    char DataA[0x1000]; // 20
 };
 
 // Builds a kind-1 message (flags 0x1020, code 0x2a) from the sender and up to 4 KB of data.
 Message* BSSystemMonitorMessageScreenshotData_ctor(Message* message, void* sender, const void* data, size_t size)
 {
-    message->sender = sender;
-    message->flags = 0x1020;
-    message->code = 0x2A;
-    message->kind = 1;
-    message->size = size;
-    memcpy_s(message->data, 0x1000, data, size);
+    message->Offset = sender;
+    message->uiMsgSize = 0x1020;
+    message->eType = 0x2A;
+    message->uiEndianFlag = 1;
+    message->Size = size;
+    memcpy_s(message->DataA, 0x1000, data, size);
     return message;
 }
 
@@ -1495,13 +1495,13 @@ public:
 
     BSSystemMonitorMessageTextureInfoSendPacket();
 
-    uint32_t count;                 // 0x0C
-    TextureInfo textures[64];       // 0x10
+    uint32_t NumInfo;                 // 0x0C
+    TextureInfo InfoA[64];       // 0x10
 };
 
 BSSystemMonitorMessageTextureInfoSendPacket::BSSystemMonitorMessageTextureInfoSendPacket() :
     LocalBSSystemMonitorMessage((uint32_t)sizeof(BSSystemMonitorMessageTextureInfoSendPacket), 0x23),
-    count(0)
+    NumInfo(0)
 {
 }
 }   // namespace ns_BSSystemMonitorMessageTextureInfoSendPacket_ctor
@@ -1593,7 +1593,7 @@ ConstructedObject* BSSystemMonitor_MemOpsThread_ctor(ConstructedObject* object)
 // @f4 0x142928b10  bssystemmonitor/BSSystemMonitorMessage.h:1580
 namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor {
 struct ModelInfo {
-    char data[0x100];  // 000
+    char Name[0x100];  // 000
     void* a;           // 100
     uint32_t ResourceId_uiDir;        // 108
     char pad10c[4];
@@ -1612,7 +1612,7 @@ ModelInfo* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor(ModelInfo* o
     object->TriangleCount = 0;
     object->e = 0;
     object->RefCount = 0;
-    memset(object->data, 0, sizeof(object->data));
+    memset(object->Name, 0, sizeof(object->Name));
     return object;
 }
 }   // namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor
@@ -1658,14 +1658,14 @@ struct ShaderGroup {
 
 struct ShaderState {
     __forceinline ShaderState() {
-        unk100 = 0;
+        Format = 0;
         memset(buffer, 0, sizeof(buffer));
     }
 
     ShaderState* BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_ctor();
 
     uint8_t buffer[0x100];
-    uint64_t unk100;
+    uint64_t Format;
     ShaderGroup group;
 };
 
@@ -1707,20 +1707,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSSysMonFrameCaptured {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSSysMonFrameCaptured_dtor(Object* object) {
+void BSTEventSource_BSSysMonFrameCaptured_dtor(BSTEventSource_BSSysMonFrameCaptured* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1730,7 +1730,7 @@ void BSTEventSource_BSSysMonFrameCaptured_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1740,7 +1740,7 @@ void BSTEventSource_BSSysMonFrameCaptured_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1756,29 +1756,29 @@ namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign
 // BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign: copies a fixed-size named record into another instance and returns the destination.
 // The 256-byte name buffer is copied with strcpy_s; the remaining scalar fields are copied by value.
 
-struct NamedRecord {
-    char name[0x100];
-    uint32_t idLow;
-    uint32_t idHigh;
-    int32_t tag;
-    uint64_t a;
-    uint64_t b;
-    int32_t c;
-    int32_t d;
-    int32_t e;
+struct BSSystemMonitorMessageModelInfoSendPacket_ModelInfo {
+    char Name[0x100];
+    uint32_t ResourceId_uiFile;
+    uint32_t ResourceId_uiExt;
+    int32_t ResourceId_uiDir;
+    uint64_t VertexCount;
+    uint64_t TriangleCount;
+    int32_t GeometryCount;
+    int32_t Scale;
+    int32_t RefCount;
 };
 
-NamedRecord* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign(NamedRecord* dst, const NamedRecord* arOther) {
-    strcpy_s(dst->name, sizeof(dst->name), arOther->name);
-    dst->tag = arOther->tag;
-    uint64_t id = ((uint64_t)arOther->idHigh << 32) | arOther->idLow;
-    dst->idLow = (uint32_t)id;
-    dst->idHigh = (uint32_t)(id >> 32);
-    dst->a = arOther->a;
-    dst->b = arOther->b;
-    dst->c = arOther->c;
-    dst->d = arOther->d;
-    dst->e = arOther->e;
+BSSystemMonitorMessageModelInfoSendPacket_ModelInfo* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign(BSSystemMonitorMessageModelInfoSendPacket_ModelInfo* dst, const BSSystemMonitorMessageModelInfoSendPacket_ModelInfo* arOther) {
+    strcpy_s(dst->Name, sizeof(dst->Name), arOther->Name);
+    dst->ResourceId_uiDir = arOther->ResourceId_uiDir;
+    uint64_t id = ((uint64_t)arOther->ResourceId_uiExt << 32) | arOther->ResourceId_uiFile;
+    dst->ResourceId_uiFile = (uint32_t)id;
+    dst->ResourceId_uiExt = (uint32_t)(id >> 32);
+    dst->VertexCount = arOther->VertexCount;
+    dst->TriangleCount = arOther->TriangleCount;
+    dst->GeometryCount = arOther->GeometryCount;
+    dst->Scale = arOther->Scale;
+    dst->RefCount = arOther->RefCount;
     return dst;
 }
 }   // namespace ns_BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_operator_assign
@@ -1801,7 +1801,7 @@ namespace BSResource
         // extension together as one 64-bit value.
         ID& operator=(const ID& aOther)
         {
-            dir = aOther.dir;
+            uiDir = aOther.uiDir;
             // Q14: the 64-bit round trip is written out because the game's code packs and unpacks the two
             // hashes like this; a plain member-wise copy compiles to two 32-bit moves instead.
             unsigned __int64 fileAndExt = (static_cast<unsigned __int64>(aOther.ext) << 32) | aOther.file;
@@ -1810,7 +1810,7 @@ namespace BSResource
             return *this;
         }
 
-        unsigned int dir;
+        unsigned int uiDir;
     };
 }
 
@@ -1862,7 +1862,7 @@ extern "C" void BSSystemMonitor_SendClientMessage(void* pMonitor, void* pPacket)
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_1e10ab1c(void* pNode, void* pFunctor);
 extern "C" void memset_2(void* pDest, int iValue, unsigned int uiSize);
 
-struct BSResourceID
+struct BSResource_ID
 {
     unsigned int uiFile;   // 0x00
     unsigned int uiExt;    // 0x04
@@ -1872,7 +1872,7 @@ struct BSResourceID
 struct NiTransform
 {
     float m_fRotate[9];      // 0x00
-    float m_fTranslate[3];   // 0x24
+    float m_Translate[3];   // 0x24
     float m_fScale;          // 0x30
 };
 
@@ -1889,22 +1889,22 @@ public:
     NiTransform m_kLocal;       // 0x3C
 };
 
-struct BSModelDBEntry
+struct BSResource_Entry
 {
     char m_pad00[0x20];         // 0x00
     NiNode* m_pObject;          // 0x20
 };
 
-struct BSModelDBHandle
+struct BSResource_RHandleType
 {
-    BSModelDBEntry* pEntry;     // 0x00
+    BSResource_Entry* pEntry;     // 0x00
 };
 
 // src: PDB 1.10.155
-struct BSSystemMonitorModelInfo
+struct BSSystemMonitorMessageModelInfoSendPacket_ModelInfo
 {
     char Name[0x100];                   // 0x000
-    BSResourceID ResourceId;            // 0x100
+    BSResource_ID ResourceId;            // 0x100
     unsigned __int64 VertexCount;       // 0x110
     unsigned __int64 TriangleCount;     // 0x118
     unsigned int GeometryCount;         // 0x120
@@ -1913,34 +1913,34 @@ struct BSSystemMonitorModelInfo
 };
 
 // src: PDB 1.10.155
-struct BSSystemMonitorModelInfoSendPacket
+struct BSSystemMonitorMessageModelInfoSendPacket
 {
     void* pUnk00;                               // 0x00
-    unsigned int unk08;                         // 0x08
+    unsigned int eType;                         // 0x08
     unsigned int NumInfo;                       // 0x0C
-    BSSystemMonitorModelInfo Info[64];          // 0x10
+    BSSystemMonitorMessageModelInfoSendPacket_ModelInfo InfoA[64];          // 0x10
 };
 
 struct ModelInfoFunctor
 {
-    BSSystemMonitorModelInfo* pInfo;    // 0x00
+    BSSystemMonitorMessageModelInfoSendPacket_ModelInfo* info;    // 0x00
 };
 
 struct SendModelInfoFunctor
 {
     void* Monitor;                                  // 0x00
-    BSSystemMonitorModelInfoSendPacket* PacketMessage;   // 0x08
+    BSSystemMonitorMessageModelInfoSendPacket* PacketMessage;   // 0x08
 
-    int operator()(const BSResourceID& arId, const BSModelDBHandle& aHandle);
+    int operator()(const BSResource_ID& arId, const BSResource_RHandleType& aHandle);
 };
 
-int SendModelInfoFunctor::operator()(const BSResourceID& arId, const BSModelDBHandle& aHandle)
+int SendModelInfoFunctor::operator()(const BSResource_ID& arId, const BSResource_RHandleType& aHandle)
 {
     NiNode* model = aHandle.pEntry->m_pObject;
     if ( model )
         _InterlockedIncrement(&model->m_uiRefCount);
 
-    BSSystemMonitorModelInfo info;
+    BSSystemMonitorMessageModelInfoSendPacket_ModelInfo info;
     info.ResourceId.uiFile = 0;
     info.ResourceId.uiExt = 0;
     info.ResourceId.uiDir = 0;
@@ -1962,11 +1962,11 @@ int SendModelInfoFunctor::operator()(const BSResourceID& arId, const BSModelDBHa
     info.RefCount = model->m_uiRefCount;
 
     ModelInfoFunctor acc;
-    acc.pInfo = &info;
+    acc.info = &info;
     BSVisit_TraverseScenegraphGeometries_lambda_1e10ab1c(model, &acc);
 
-    BSSystemMonitorModelInfoSendPacket* packet = this->PacketMessage;
-    BSSystemMonitorModelInfo* pInfo = &packet->Info[packet->NumInfo];
+    BSSystemMonitorMessageModelInfoSendPacket* packet = this->PacketMessage;
+    BSSystemMonitorMessageModelInfoSendPacket_ModelInfo* pInfo = &packet->InfoA[packet->NumInfo];
     strcpy_s(pInfo->Name, sizeof(pInfo->Name), info.Name);
     pInfo->ResourceId.uiDir = info.ResourceId.uiDir;
     unsigned __int64 recordId = (static_cast<unsigned __int64>(info.ResourceId.uiExt) << 32) | info.ResourceId.uiFile;
@@ -2061,9 +2061,9 @@ uint32_t BSTEventSinkBSSysMonFrameCapturedPtrArray::Add(BSTEventSinkBSSysMonFram
 
 // @f4 0x142929220  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps {
-struct LockFreeQueue {
-    void* items[0x800];
-    volatile long readHead;
+struct BSTLocklessQueue_PtrMultiProdCons {
+    void* QueueA[0x800];
+    volatile long uiQueueStart;
     uint32_t pad00;
     uint64_t gap1_00;
     uint64_t gap1_01;
@@ -2080,7 +2080,7 @@ struct LockFreeQueue {
     uint64_t gap1_12;
     uint64_t gap1_13;
     uint64_t gap1_14;
-    volatile long readTail;
+    volatile long uiQueueFetched;
     uint32_t pad01;
     uint64_t gap2_00;
     uint64_t gap2_01;
@@ -2097,7 +2097,7 @@ struct LockFreeQueue {
     uint64_t gap2_12;
     uint64_t gap2_13;
     uint64_t gap2_14;
-    volatile long writeTail;
+    volatile long uiQueueEnd;
     uint32_t pad02;
     uint64_t gap3_00;
     uint64_t gap3_01;
@@ -2114,34 +2114,34 @@ struct LockFreeQueue {
     uint64_t gap3_12;
     uint64_t gap3_13;
     uint64_t gap3_14;
-    volatile long writeHead;
+    volatile long uiQueueAlloced;
 
     void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(void* item);
 };
 
 // Pushes an item into a lock-free ring buffer and advances the write tail.
 // src: reasoned name
-void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(void* apElement) {
+void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(void* apElement) {
     long i;
-    for (i = writeHead; ; i = writeHead) {
-        if (((readTail ^ (i + 1)) & 0x7ff) == 0) {
+    for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
+        if (((uiQueueFetched ^ (i + 1)) & 0x7ff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
+        } else if (_InterlockedCompareExchange(&uiQueueAlloced, i + 1, i) == i) {
             break;
         }
     }
-    items[i & 0x7ff] = apElement;
-    long j = writeTail;
-    if (items[j & 0x7ff]) {
+    QueueA[i & 0x7ff] = apElement;
+    long j = uiQueueEnd;
+    if (QueueA[j & 0x7ff]) {
         do {
-            if (writeTail == writeHead) {
+            if (uiQueueEnd == uiQueueAlloced) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
+            if (_InterlockedCompareExchange(&uiQueueEnd, j + 1, j) != j) {
                 break;
             }
-            j = writeTail;
-        } while (items[j & 0x7ff]);
+            j = uiQueueEnd;
+        } while (QueueA[j & 0x7ff]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps
@@ -2177,22 +2177,22 @@ void AppendRecord(RecordList* self)
 // A record stored in the table below: a 256-character name, an 8-character extension and the
 // per-record data that follows them.
 struct TableEntry {
-    char name[0x100];
-    char extension[8];
-    uint32_t field108;
-    uint32_t field10c;
-    uint32_t field110;
+    char Name[0x100];
+    char Format[8];
+    uint32_t ResourceId_uiFile;
+    uint32_t ResourceId_uiExt;
+    uint32_t ResourceId_uiDir;
     uint32_t unk114;
-    uint64_t field118;
-    uint64_t field120;
-    uint32_t field128;
-    uint32_t field12c;
-    uint32_t field130;
-    uint32_t field134;
-    uint16_t field138;
+    uint64_t MemorySize;
+    uint64_t TotalSize;
+    uint32_t Height;
+    uint32_t Width;
+    uint32_t ArrayCount;
+    uint32_t MipCount;
+    uint16_t MinLOD;
     uint16_t unk13a;
     uint32_t unk13c;
-    uint64_t field140;
+    uint64_t RefCount;
 };
 
 // Copies one record over another.  Defined elsewhere.
@@ -2201,17 +2201,17 @@ void BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign(Tab
 // A table whose records live directly behind a small header.
 struct EntryTable {
     void* vtable;
-    uint32_t unk08;
-    uint32_t count;
+    uint32_t eType;
+    uint32_t NumInfo;
     TableEntry entries[1];
 };
 
 // Appends a copy of the given record to the table and returns nothing.
 void BSSystemMonitorMessageTextureInfoSendPacket_AddInfo(EntryTable* table, const TableEntry* entry)
 {
-    TableEntry* slot = &table->entries[table->count];
+    TableEntry* slot = &table->entries[table->NumInfo];
     BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_operator_assign(slot, entry);
-    table->count++;
+    table->NumInfo++;
 }
 
 // @f4 0x142929350  bssystemmonitor/BSSystemMonitorMessage.h:1360
@@ -2221,17 +2221,17 @@ struct __declspec(align(16)) Record {
     __m128 fields[0x220 / sizeof(__m128)];
 };
 
-struct RecordArray {
+struct BSSystemMonitorMessageMemOps {
     uint32_t reserved[3];
-    uint32_t size;
+    uint32_t uiNumMemOps;
     Record records[1];
 };
 
 // src: reasoned name - appends a record to the array and advances the count
-void AppendRecord(RecordArray* array, const Record& arMemOpC)
+void AppendRecord(BSSystemMonitorMessageMemOps* array, const Record& arMemOpC)
 {
-    array->records[array->size] = arMemOpC;
-    ++array->size;
+    array->records[array->uiNumMemOps] = arMemOpC;
+    ++array->uiNumMemOps;
 }
 }   // namespace ns_BSSystemMonitorMessageMemOps_AddMemOp
 
@@ -2295,16 +2295,16 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOp
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps: clears the object's 0x4000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Object {
+struct BSTLocklessQueue_PtrMultiProdCons {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps();
 
-    uint64_t       table[0x800];  // 0
+    uint64_t       QueueA[0x800];  // 0
     Bucket buckets[4];    // 4000
 };
 
-void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps()
+void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemMonitorMessageMemOps()
 {
-    memset(table, 0, sizeof(table));
+    memset(QueueA, 0, sizeof(QueueA));
     buckets[0].count = 0;
     buckets[2].count = 0;
     buckets[1].count = 0;
@@ -2332,7 +2332,7 @@ struct RingQueueCursor {
 
 struct PointerRingQueue {
     static const uint32_t capacity = 2048;
-    void* slots[capacity];
+    void* QueueA[capacity];
     RingQueueCursor readClaimed;
     RingQueueCursor readCompleted;
     RingQueueCursor writeCompleted;
@@ -2347,12 +2347,12 @@ void* PopPointerRingQueue(PointerRingQueue* queue)
         const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
         if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
             const uint32_t index = static_cast<uint32_t>(i) & slotMask;
-            void*& slot = queue->slots[index];
+            void*& slot = queue->QueueA[index];
             void* pelement = slot;
             slot = nullptr;
 
             long j = queue->readCompleted.sequence;
-            while (!queue->slots[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
+            while (!queue->QueueA[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
@@ -2456,59 +2456,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSSysMonFrameCaptured;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSSysMonFrameCaptured* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSSysMonFrameCaptured {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSSysMonFrameCaptured_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSSysMonFrameCaptured_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSSysMonFrameCaptured::BSTEventSource_BSSysMonFrameCaptured_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_Notify
 
@@ -2556,29 +2556,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BSSysMonFrameCaptured
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSSysMonFrameCaptured_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_BSSysMonFrameCaptured_RegisterSink(BSTEventSource_BSSysMonFrameCaptured* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_RegisterSink
 
@@ -2627,27 +2627,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSSysMonFrameCaptured
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_BSSysMonFrameCaptured(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSSysMonFrameCaptured_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BSSysMonFrameCaptured_UnregisterSink(BSTEventSource_BSSysMonFrameCaptured* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2666,10 +2666,10 @@ void BSTEventSource_BSSysMonFrameCaptured_UnregisterSink(EventSinkLists* source,
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSSysMonFrameCaptured(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSSysMonFrameCaptured_UnregisterSink
 

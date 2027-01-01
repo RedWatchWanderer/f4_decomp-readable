@@ -316,11 +316,11 @@ public:
 class BSSoundHandle
 {
 public:
-    BSSoundHandle() : uiSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
     void SetObjectToFollow(NiAVObject* apObject);
     bool Play();
 
-    unsigned int uiSoundID;
+    unsigned int iSoundID;
     bool bAssumeSuccess;
     unsigned char eState;
 };
@@ -359,7 +359,7 @@ unsigned int mem_Sound_Play(BSScript::IVirtualMachine* apVM, unsigned int auiSta
                 BSAudioManager_QInstance()->GetSoundHandle(hsoundHandle, *apSelf, fdistance, 0x10, 0);
                 hsoundHandle.SetObjectToFollow(p3D);
                 if (hsoundHandle.Play())
-                    return hsoundHandle.uiSoundID;
+                    return hsoundHandle.iSoundID;
             }
         }
         else
@@ -408,17 +408,17 @@ static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned i
 
 // A native function of one object parameter (BSScript::NativeFunction1, template arguments VBGSSoundDescriptorForm@@IPEAVTESObjectREFR@@);
 // returns raw type 3 (Int), the parameter is an object of form type 0x40.
-struct ScriptNativeFunction1 : ScriptNativeFunctionBase
+struct BSScript_NativeFunction1 : ScriptNativeFunctionBase
 {
-	void* m_callback;
+	void* pStub;
 
-	ScriptNativeFunction1* BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
+	BSScript_NativeFunction1* BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
+BSScript_NativeFunction1* BSScript_NativeFunction1::BSScript_NativeFunction1_ctor_BGSSoundDescriptorForm(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
-	m_callback = apStub;
+	pStub = apStub;
 	m_vtable = &BSScript_NativeFunction1_vftable_BGSSoundDescriptorForm_TESObjectREFR;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(3, false);
@@ -502,10 +502,10 @@ struct IVirtualMachine
 };
 
 // One parameter of a native function: its name and its type.
-struct ScriptParameter_A
+struct BSTTuple_BSFixedString_BSScript_TypeInfo
 {
-	void* m_name;
-	ScriptTypeInfo_A m_type;
+	void* First;
+	ScriptTypeInfo_A Second;
 };
 
 // The common part of a native script function.
@@ -517,7 +517,7 @@ struct ScriptNativeFunctionBase_A
 	void* m_objectName;
 	void* m_stateName;
 	ScriptTypeInfo_A m_returnType;
-	ScriptParameter_A* m_parameters;
+	BSTTuple_BSFixedString_BSScript_TypeInfo* m_parameters;
 	void* m_parameterCount;
 	bool m_isStatic;
 	void* m_docString;
@@ -539,21 +539,21 @@ static ScriptTypeInfo_A ObjectParameterType(IVirtualMachine* a_vm, unsigned int 
 }
 
 // A native function of one object parameter (BSScript::NativeFunction1).
-struct ScriptNativeFunction1_A : ScriptNativeFunctionBase_A
+struct BSScript_NativeFunction1 : ScriptNativeFunctionBase_A
 {
-	void* m_callback;
+	void* pStub;
 
-	ScriptNativeFunction1_A* BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, IVirtualMachine** a_vm);
+	BSScript_NativeFunction1* BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* a_name, const char* a_objectName, void* a_callback, IVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1_A* ScriptNativeFunction1_A::BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, IVirtualMachine** apVM)
+BSScript_NativeFunction1* BSScript_NativeFunction1::BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(const char* asName, const char* asObjName, void* apStub, IVirtualMachine** apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
-	m_callback = apStub;
+	pStub = apStub;
 	m_vtable = &BSScript_NativeFunction1_vftable_BGSSoundDescriptorForm_bool;
 	ScriptStateScope_A stateScope;
 	m_returnType = RawParameterType(5, false);
-	m_parameters[0].m_type = ObjectParameterType(*apVM, 0x40);
+	m_parameters[0].Second = ObjectParameterType(*apVM, 0x40);
 	stateScope.Restore();
 	return this;
 }
@@ -643,7 +643,7 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union ValueUnion {
         int32_t i;
         uint32_t u;
@@ -651,25 +651,25 @@ public:
         bool b;
         uint64_t raw;
         void* p;
-    } value;
+    } uiValue;
 
     Variable()
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
     }
 
-    explicit Variable(TypeInfo aType) : varType(aType)
+    explicit Variable(TypeInfo aType) : VarType(aType)
     {
-        value.raw = 0;
+        uiValue.raw = 0;
     }
 
     Variable(const Variable& arRhs)
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
         Assign(arRhs);
     }
 
@@ -680,27 +680,27 @@ public:
 
     Variable& operator=(Variable&& arRhs)
     {
-        TypeInfo rhsType = arRhs.varType;
-        arRhs.varType = varType;
-        varType = rhsType;
-        uint64_t oldVal = value.raw;
-        uint64_t rhsVal = arRhs.value.raw;
-        arRhs.value.raw = oldVal;
-        value.raw = rhsVal;
+        TypeInfo rhsType = arRhs.VarType;
+        arRhs.VarType = VarType;
+        VarType = rhsType;
+        uint64_t oldVal = uiValue.raw;
+        uint64_t rhsVal = arRhs.uiValue.raw;
+        arRhs.uiValue.raw = oldVal;
+        uiValue.raw = rhsVal;
         return *this;
     }
 
     void SetSInt(int32_t aiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = static_cast<uint32_t>(aiVal);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = static_cast<uint32_t>(aiVal);
         }
     }
 
     void SetUInt(uint32_t auiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = auiVal;
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = auiVal;
         }
     }
 
@@ -708,15 +708,15 @@ public:
     {
         union { float f; uint32_t u; } conv;
         conv.f = afVal;
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.raw = conv.u;
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.raw = conv.u;
         }
     }
 
     void SetBool(bool abVal)
     {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.raw = abVal ? 1ULL : 0ULL;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.raw = abVal ? 1ULL : 0ULL;
         }
     }
 
@@ -952,7 +952,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     typedef GameScript::RefrOrInventoryObj StorageType;
     static __forceinline bool Unpack(const Variable& arSelf, IVirtualMachine&, StorageType& arOut)
     {
-        if (arSelf.varType.GetRawType() == TypeInfo::kObject) {
+        if (arSelf.VarType.GetRawType() == TypeInfo::kObject) {
             Object* pObj = arSelf.AsObjectReference().get();
             if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();

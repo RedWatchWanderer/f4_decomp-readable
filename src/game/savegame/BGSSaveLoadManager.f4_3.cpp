@@ -52,7 +52,7 @@ public:
     BSFixedString();
     BSFixedString(const char* text);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 // A thread of the engine.  src: PC_PDB_2019 (class name)
 class BSThread {

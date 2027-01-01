@@ -40,7 +40,7 @@ class BSFadeNode
 {
 public:
     char pad_0000[0x11e];
-    uint8_t ucRTTIFadeType; // 0x11e
+    uint8_t ucCurrentMeshLODLevel; // 0x11e
     char pad_011f[0x21];
     BSShaderPropertyLightData kLightData; // 0x140
     char pad_0168[0x38];
@@ -53,7 +53,7 @@ class BSEffectShaderData
 {
 public:
     char pad_0000[0x20];
-    NiTexture* pPaletteTexture; // 0x20
+    NiTexture* spBlockOutTexture; // 0x20
 };
 
 // src: PC_PDB_2019 class BSShaderProperty field offsets and virtual slots used here, with nested RenderPassArray
@@ -116,9 +116,9 @@ public:
     char* pCommandBuffer;      // 0x00
     char pad_0008[0x40];        // 0x08..0x48
     uint32_t uiPassEnum;       // 0x48
-    uint8_t ucPassType;        // 0x4c
+    uint8_t eAccumulationHint;        // 0x4c
     char pad_004d[1];
-    uint8_t ucShadowLightIndex; // 0x4e
+    uint8_t ucLODMode; // 0x4e
 };
 
 // src: PC_PDB_2019 class NiAlphaProperty (m_uFlags at 0x28: bit 0 alpha blend, bit 9 alpha test)
@@ -196,7 +196,7 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses_Sha
     bool bFixedBound = apGeom->kFlagBits.bFixedBound;
     uint8_t ucShadowLight = 3;
     if (bFixedBound)
-        ucShadowLight = this->pFadeNode->ucRTTIFadeType;
+        ucShadowLight = this->pFadeNode->ucCurrentMeshLODLevel;
     BSShaderMaterial* pMaterial = this->pMaterial;
     BSFadeNode* pFadeNode = this->pFadeNode;
     NiAlphaProperty* pAlphaProp = apGeom->pAlphaProp;
@@ -234,7 +234,7 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses_Sha
     if (ppass)
     {
         uint32_t uiPassEnum = ppass->uiPassEnum;
-        ppass->ucShadowLightIndex = ucShadowLight;
+        ppass->ucLODMode = ucShadowLight;
         uiPassEnum &= 0xfffe1fff;
         if (auiRenderMode == 0xd)
         {
@@ -249,7 +249,7 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses_Sha
                 uiPassEnum |= 0x10000;
             if ((this->ulFlags & 0x400000000ULL) && BSShaderManager_St_spClipVolumeGeom_m_pObject)
                 uiPassEnum |= 0x100;
-            if (this->pEffectData && this->pEffectData->pPaletteTexture)
+            if (this->pEffectData && this->pEffectData->spBlockOutTexture)
             {
                 uiPassEnum |= 0x10000000;
                 if (ppass->pCommandBuffer)
@@ -261,7 +261,7 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses_Sha
             }
         }
         if (this->ulFlags & 0x10000000000000ULL)
-            ppass->ucPassType = 0x15;
+            ppass->eAccumulationHint = 0x15;
         ppass->uiPassEnum = uiPassEnum;
     }
     else
@@ -300,7 +300,7 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses_Sha
                 uiPassEnum |= 0x8000;
             else if (auiRenderMode == 0x11)
                 uiPassEnum |= 0x10000;
-            if (this->pEffectData && this->pEffectData->pPaletteTexture)
+            if (this->pEffectData && this->pEffectData->spBlockOutTexture)
                 uiPassEnum |= 0x10000000;
             BSRenderPass* pNewPass = kDepthMapRenderPassListA[uiLightIndex].Add(BSUtilityShader_pInstance, this, apGeom, uiPassEnum, 0, nullptr,
                 nullptr, nullptr, nullptr);
@@ -310,11 +310,11 @@ BSShaderProperty::RenderPassArray* BSLightingShaderProperty::GetRenderPasses_Sha
                 delete[] pNewPass->pCommandBuffer;
             }
             pNewPass->pCommandBuffer = (char*)BSUtilityShader_pInstance->CreateCommandBuffer(pNewPass);
-            pNewPass->ucShadowLightIndex = ucShadowLight;
+            pNewPass->ucLODMode = ucShadowLight;
             if (this->ulFlags & 0x2000000000000000ULL)
-                pNewPass->ucPassType = 0xb;
+                pNewPass->eAccumulationHint = 0xb;
             else if (this->ulFlags & 0x10000000000000ULL)
-                pNewPass->ucPassType = 0x15;
+                pNewPass->eAccumulationHint = 0x15;
         }
     }
     return &kDepthMapRenderPassListA[uiLightIndex];

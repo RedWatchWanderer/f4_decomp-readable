@@ -146,32 +146,32 @@ extern bool BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_N
                           Node *const &arValue);
 struct NodeIndex {
   struct Entry {
-    unsigned __int64 key;
-    Node *value;
+    unsigned __int64 First;
+    Node *Second;
   };
   struct Page {
-    Entry entries[84];
-    Page *children[85];
-    unsigned count;
+    Entry Entries[84];
+    Page *pNodes[85];
+    unsigned uiUsedEntries;
   };
   unsigned uiActiveEntry, uiAllocatedSize;
-  Page *root, *pAvailNodes;
+  Page *pRoot, *pAvailNodes;
   bool Find(unsigned __int64 k, Node *&out) const {
-    for (Page *page = root; page;) {
-      const unsigned count = page->count;
+    for (Page *page = pRoot; page;) {
+      const unsigned count = page->uiUsedEntries;
       unsigned low = 0, high = count;
       while (low < high) {
         unsigned mid = (low + high) / 2;
-        if (k <= page->entries[mid].key)
+        if (k <= page->Entries[mid].First)
           high = mid;
         else
           low = mid + 1;
       }
-      if (high < count && page->entries[high].key == k) {
-        out = page->entries[high].value;
+      if (high < count && page->Entries[high].First == k) {
+        out = page->Entries[high].Second;
         return true;
       }
-      page = page->children[high];
+      page = page->pNodes[high];
     }
     return false;
   }

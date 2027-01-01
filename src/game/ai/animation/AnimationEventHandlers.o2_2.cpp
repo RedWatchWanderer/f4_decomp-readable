@@ -10224,8 +10224,8 @@ struct EventSource;
 struct EventBinding
 {
     FixedString name;
-    EventSource* source;
-    EventContext* context;
+    EventSource* Value;
+    EventContext* pNext;
 };
 
 void BSFixedString_ctor_2(FixedString* destination, const FixedString& source);
@@ -10236,8 +10236,8 @@ void BSTScatterTableKernel_ConstructEntry_IHandlerFunctor_256(EventBinding* bind
     if (binding)
     {
         BSFixedString_ctor_2(&binding->name, name);
-        binding->source = source;
-        binding->context = context;
+        binding->Value = source;
+        binding->pNext = context;
     }
 }
 

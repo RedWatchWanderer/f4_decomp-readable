@@ -407,7 +407,7 @@ struct FindTriangleForLocationTraversableFilter : public FindTriangleForLocation
     FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMinZ, float afMaxZ);
 
     unsigned char ucTraversalFlags;   // 0x8
-    float fMinZ;   // 0xc
+    float fMaxDistBelow;   // 0xc
     float fMaxZ;   // 0x10
 };
 
@@ -593,13 +593,13 @@ extern unsigned char IMovementQueryPathFollowing_TypeString[];   // IMovementQue
 struct HighProcessData
 {
     unsigned char ucPad000[0x2c0];   // 0x0
-    AITimeStamp BumpLookTimer;   // 0x2c0
-    AITimeStamp BumpWaitTimer;   // 0x2c4
-    int eBumpState;   // 0x2c8
+    AITimeStamp fBumpTimer;   // 0x2c0
+    AITimeStamp fBumpReactionTimer;   // 0x2c4
+    int eBumped;   // 0x2c8
     unsigned char ucPad2cc[0x204];   // 0x2cc
-    BSTSmartPointer<PathingRequest> spPathingRequest;   // 0x4d0
+    BSTSmartPointer<PathingRequest> spRequest;   // 0x4d0
     unsigned char ucPad4d8[0x99];   // 0x4d8
-    bool bBumpedAgain;   // 0x571
+    bool bPickNewIdle;   // 0x571
 };
 
 // Partial race layout through the observed door-usage flag.
@@ -682,8 +682,8 @@ void AIProcess::ProcessBumpReaction_High(Actor* apActor)
 
     bool bStop = false;
     __declspec(align(16)) NiPoint3A kOffset;
-    if (sptarget && this->pHigh->spPathingRequest.get() != spcurrentrequest.get()
-        && (!this->pHigh->eBumpState || this->pHigh->bBumpedAgain))
+    if (sptarget && this->pHigh->spRequest.get() != spcurrentrequest.get()
+        && (!this->pHigh->eBumped || this->pHigh->bPickNewIdle))
     {
         float fMinMoveDist = fBumpReactionMinMoveDist.uValue.f;
         float fIdealMoveDist = fBumpReactionIdealMoveDist.uValue.f;
@@ -700,12 +700,12 @@ void AIProcess::ProcessBumpReaction_High(Actor* apActor)
         NiPoint3 kIdealDelta;
         if (idealLocation.ResolveToClosestNavmeshAndTriangle(filter) && ((kIdealDelta = idealLocation.Location - kActorPos), kIdealDelta.Dot(kIdealDelta)) > fMinMoveDist * fMinMoveDist)
         {
-            this->pHigh->spPathingRequest = new PathingRequest;
+            this->pHigh->spRequest = new PathingRequest;
         }
         else
         {
             BSTSmartPointer<PathingRequestFlee> spflee(new PathingRequestFlee);
-            this->pHigh->spPathingRequest = spflee;
+            this->pHigh->spRequest = spflee;
             spflee->GoalLocation.uiFlags |= 2;
             spflee->fFleeDistance = fIdealMoveDist;
         }
@@ -742,23 +742,23 @@ void AIProcess::ProcessBumpReaction_High(Actor* apActor)
             idealLocation = outLoc;
         }
 
-        this->pHigh->spPathingRequest->ucTraversalFlags = apActor->GetTraversalFlags();
-        this->pHigh->spPathingRequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor));
-        this->pHigh->spPathingRequest->eDoorUsage = 2 | (apActor->pRace->GetFlag(0x100000) ? 0 : 1);
-        this->pHigh->spPathingRequest->fHeight = apActor->GetHeight();
-        this->pHigh->spPathingRequest->fFloatHeight = apActor->GetFloatHeight();
+        this->pHigh->spRequest->ucTraversalFlags = apActor->GetTraversalFlags();
+        this->pHigh->spRequest->SetStartLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor));
+        this->pHigh->spRequest->eDoorUsage = 2 | (apActor->pRace->GetFlag(0x100000) ? 0 : 1);
+        this->pHigh->spRequest->fHeight = apActor->GetHeight();
+        this->pHigh->spRequest->fFloatHeight = apActor->GetFloatHeight();
         float fPathingRadius = apActor->GetPathingRadius();
-        this->pHigh->spPathingRequest->fRadius = fPathingRadius;
+        this->pHigh->spRequest->fRadius = fPathingRadius;
 
         BSTSmartPointer<BSPathingAvoidNodeArray> spavoidNodes(new BSPathingAvoidNodeArray);
         spavoidNodes->Add(BSPathingAvoidNode(sptarget->data.Location, fIdealMoveDist, fIdealMoveDist));
-        this->pHigh->spPathingRequest->spAvoidNodeArray.reset(spavoidNodes.get());
-        this->pHigh->spPathingRequest->SetGoalLocation(idealLocation);
+        this->pHigh->spRequest->spAvoidNodeArray.reset(spavoidNodes.get());
+        this->pHigh->spRequest->SetGoalLocation(idealLocation);
 
         BSTSmartPointer<IMovementParameters> spparameters;
         apActor->MakeMovementParametersWalk(spparameters);
-        this->pHigh->spPathingRequest->spDefaultParameters = spparameters;
-        apActor->SetPathfindingGoal(this->pHigh->spPathingRequest);
+        this->pHigh->spRequest->spDefaultParameters = spparameters;
+        apActor->SetPathfindingGoal(this->pHigh->spRequest);
 
         if (apActor->CanStrafe())
         {
@@ -767,20 +767,20 @@ void AIProcess::ProcessBumpReaction_High(Actor* apActor)
         }
         AITimeStamp kNever;
         kNever.fTimeStamp = -FLT_MAX;
-        this->pHigh->BumpLookTimer = kNever;
+        this->pHigh->fBumpTimer = kNever;
     }
     else
     {
         if (!Actor_IsPathing(apActor))
         {
-            if (this->pHigh->BumpWaitTimer.fTimeStamp == -FLT_MAX)
-                this->pHigh->BumpWaitTimer.fTimeStamp = AITimer_fTimer;
-            else if (AITimer_fTimer - this->pHigh->BumpWaitTimer.fTimeStamp >= fBumpReactionSmallWaitTimer.uValue.f)
+            if (this->pHigh->fBumpReactionTimer.fTimeStamp == -FLT_MAX)
+                this->pHigh->fBumpReactionTimer.fTimeStamp = AITimer_fTimer;
+            else if (AITimer_fTimer - this->pHigh->fBumpReactionTimer.fTimeStamp >= fBumpReactionSmallWaitTimer.uValue.f)
                 bStop = true;
         }
         else
         {
-            if (sptarget && this->pHigh->spPathingRequest.get() == spcurrentrequest.get())
+            if (sptarget && this->pHigh->spRequest.get() == spcurrentrequest.get())
             {
                 float fMaxMoveDist = fBumpReactionMaxMoveDist.uValue.f;
                 IMovementQueryPathFollowing* pPathFollowing = apActor->QMovementControllerNPC().pPtr
@@ -809,11 +809,11 @@ void AIProcess::ProcessBumpReaction_High(Actor* apActor)
             apActor->ClearLookAtTarget();
             AddToProcedureIndexRunning(apActor, 1);
             if (this->pHigh)
-                this->pHigh->eBumpState = -1;
+                this->pHigh->eBumped = -1;
             AITimeStamp kNever;
             kNever.fTimeStamp = -FLT_MAX;
-            this->pHigh->BumpWaitTimer = kNever;
-            this->pHigh->spPathingRequest.reset();
+            this->pHigh->fBumpReactionTimer = kNever;
+            this->pHigh->spRequest.reset();
             if (sptarget && !apActor->CanStrafe())
                 apActor->RequestRotate(sptarget->data.Location, fHeadingMarkerAngleTolerance.uValue.f * DEG_TO_RAD_AIProcess_High);
         }

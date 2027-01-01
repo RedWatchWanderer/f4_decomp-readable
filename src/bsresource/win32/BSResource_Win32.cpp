@@ -14,31 +14,31 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void
 // Per-thread cache of the executable's directory.
 extern __declspec(thread) char pexePath[0x104];
 
-struct PathPart
+struct BSStaticStringT_260
 {
     char buffer[0x108];
-    const char* data;
-    uint16_t length;
-    uint16_t unk112;
+    const char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
-    PathPart() : data(0), length(0), unk112(0) {}
+    BSStaticStringT_260() : pString(0), sLen(0), sMaxLen(0) {}
 
     uint32_t GetLength() const
     {
-        if (length == 0xffff)
-            return static_cast<uint32_t>(strlen(data));
-        return length;
+        if (sLen == 0xffff)
+            return static_cast<uint32_t>(strlen(pString));
+        return sLen;
     }
 };
 
-void FilePathUtilities_SplitPath(const char* path, PathPart& directory, PathPart& fileName);
+void FilePathUtilities_SplitPath(const char* path, BSStaticStringT_260& directory, BSStaticStringT_260& fileName);
 
 void BSResource_GetModulePath(char* apPath, uint32_t auiSize)
 {
     if (pexePath[0] == 0)
     {
-        PathPart dir;
-        PathPart filename;
+        BSStaticStringT_260 dir;
+        BSStaticStringT_260 filename;
         GetModuleFileNameA(0, pexePath, 0x104);
         FilePathUtilities_SplitPath(pexePath, dir, filename);
         pexePath[static_cast<size_t>(dir.GetLength()) + 1] = 0;
@@ -141,11 +141,11 @@ extern "C" void* BSResource_CacheDrive_ctor(void*, uint32_t, bool, bool);
 struct LooseFileLocation
 {
     const void* vtable;
-    uint8_t flag08;
+    uint8_t bMounted;
     uint8_t pad09[7];
-    BSFixedString path;
-    uint32_t flags;
-    uint8_t flag1c;
+    BSFixedString Prefix;
+    uint32_t uiMinimumAsyncPacketSize;
+    uint8_t bAsyncSupported;
     uint8_t pad1d[3];
 };
 
@@ -163,9 +163,9 @@ class DefaultLocationData
 public:
     const void* vtable;
     uint8_t pad08[8];
-    LooseFileLocation* modulePath;
-    LooseFileLocation* currentDir;
-    CacheDrive* cacheDrive;
+    LooseFileLocation* pExeLocation;
+    LooseFileLocation* pWorkingDirLocation;
+    CacheDrive* pCacheDriveLocation;
 
     DefaultLocationData();
 };
@@ -189,9 +189,9 @@ BSResource::A0x88e34fa2::DefaultLocationData::DefaultLocationData()
         BSTSingletonSDMBase_pinstanceS_DefaultLocationData = 0;
     }
 
-    modulePath = 0;
-    currentDir = 0;
-    cacheDrive = 0;
+    pExeLocation = 0;
+    pWorkingDirLocation = 0;
+    pCacheDriveLocation = 0;
     vtable = BSResource_DefaultLocationData_vftable;
 
     BSResource_GetModulePath(ptempPathA, 0x104);
@@ -205,18 +205,18 @@ BSResource::A0x88e34fa2::DefaultLocationData::DefaultLocationData()
     LooseFileLocation* moduleResult;
     if (module)
     {
-        module->flag08 = zero;
+        module->bMounted = zero;
         module->vtable = looseVtable;
-        BSFixedString_ctor_char(&module->path, ptempPathA);
-        module->flags = 0x200;
-        module->flag1c = 1;
+        BSFixedString_ctor_char(&module->Prefix, ptempPathA);
+        module->uiMinimumAsyncPacketSize = 0x200;
+        module->bAsyncSupported = 1;
         moduleResult = module;
     }
     else
     {
         moduleResult = 0;
     }
-    modulePath = moduleResult;
+    pExeLocation = moduleResult;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -231,7 +231,7 @@ BSResource::A0x88e34fa2::DefaultLocationData::DefaultLocationData()
     {
         cacheResult = 0;
     }
-    cacheDrive = cacheResult;
+    pCacheDriveLocation = cacheResult;
 
     GetCurrentDirectoryA(0x103, ptempPathA);
     BSAddTrailingSlash(ptempPathA, 0x104);
@@ -242,16 +242,16 @@ BSResource::A0x88e34fa2::DefaultLocationData::DefaultLocationData()
     LooseFileLocation* current = (LooseFileLocation*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
     if (current)
     {
-        current->flag08 = zero;
+        current->bMounted = zero;
         current->vtable = looseVtable;
-        BSFixedString_ctor_char(&current->path, ptempPathA);
-        current->flags = 0x200;
-        current->flag1c = 1;
-        currentDir = current;
+        BSFixedString_ctor_char(&current->Prefix, ptempPathA);
+        current->uiMinimumAsyncPacketSize = 0x200;
+        current->bAsyncSupported = 1;
+        pWorkingDirLocation = current;
     }
     else
     {
-        currentDir = 0;
+        pWorkingDirLocation = 0;
     }
 }
 }   // namespace ns_BSResource_DefaultLocationData_ctor
@@ -289,25 +289,25 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
 struct DefaultLocationData {
     void* vtable;
     uint64_t unk08;
-    void* ptr10;
-    void* ptr18;
-    void* ptr20;
+    void* pExeLocation;
+    void* pWorkingDirLocation;
+    void* pCacheDriveLocation;
 };
 
 extern "C" void BSResource_DefaultLocationData_dtor(DefaultLocationData* self)
 {
     self->vtable = &BSResource_DefaultLocationData_vftable;
-    if (self->ptr10 != nullptr) {
-        void** vt = *reinterpret_cast<void***>(self->ptr10);
-        reinterpret_cast<void(*)(void*, int)>(vt[0])(self->ptr10, 1);
+    if (self->pExeLocation != nullptr) {
+        void** vt = *reinterpret_cast<void***>(self->pExeLocation);
+        reinterpret_cast<void(*)(void*, int)>(vt[0])(self->pExeLocation, 1);
     }
-    if (self->ptr18 != nullptr) {
-        void** vt = *reinterpret_cast<void***>(self->ptr18);
-        reinterpret_cast<void(*)(void*, int)>(vt[0])(self->ptr18, 1);
+    if (self->pWorkingDirLocation != nullptr) {
+        void** vt = *reinterpret_cast<void***>(self->pWorkingDirLocation);
+        reinterpret_cast<void(*)(void*, int)>(vt[0])(self->pWorkingDirLocation, 1);
     }
-    if (self->ptr20 != nullptr) {
-        void** vt = *reinterpret_cast<void***>(self->ptr20);
-        reinterpret_cast<void(*)(void*, int)>(vt[0])(self->ptr20, 1);
+    if (self->pCacheDriveLocation != nullptr) {
+        void** vt = *reinterpret_cast<void***>(self->pCacheDriveLocation);
+        reinterpret_cast<void(*)(void*, int)>(vt[0])(self->pCacheDriveLocation, 1);
     }
     BSTSingletonSDMBase_pinstanceS_DefaultLocationData = nullptr;
 }
@@ -321,8 +321,8 @@ struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(v
 extern const unsigned char BSResource_DefaultLocationData_vftable[];
 namespace BSResource {
 // src: RTTI DefaultLocationData in anonymous namespace under BSResource. Explicit ABI view avoids assigning a new anonymous-namespace hash.
-struct DefaultLocationData {const void* vtable;void* field8;Child* first;Child* second;Child* third;DefaultLocationData* BSResource_DefaultLocationData_scalar_deleting_dtor(unsigned);};
-DefaultLocationData* DefaultLocationData::BSResource_DefaultLocationData_scalar_deleting_dtor(unsigned flags){vtable=BSResource_DefaultLocationData_vftable;delete first;delete second;delete third;BSTSingletonSDMBase_pinstanceS_DefaultLocationData=0;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+struct DefaultLocationData {const void* vtable;void* field8;Child* pExeLocation;Child* pWorkingDirLocation;Child* pCacheDriveLocation;DefaultLocationData* BSResource_DefaultLocationData_scalar_deleting_dtor(unsigned);};
+DefaultLocationData* DefaultLocationData::BSResource_DefaultLocationData_scalar_deleting_dtor(unsigned flags){vtable=BSResource_DefaultLocationData_vftable;delete pExeLocation;delete pWorkingDirLocation;delete pCacheDriveLocation;BSTSingletonSDMBase_pinstanceS_DefaultLocationData=0;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
 }
 }   // namespace ns_BSResource_DefaultLocationData_scalar_deleting_dtor
 

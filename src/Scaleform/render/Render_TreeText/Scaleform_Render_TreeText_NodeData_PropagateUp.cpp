@@ -199,7 +199,7 @@ namespace Scaleform
 
             const RectF& GetBounds() const { return Bounds; }
 
-            unsigned char unknownField010[0x40];
+            unsigned char Param[0x40];
             RectF Bounds;                           // +0x50
             unsigned char unknownField060[0x60];
         };

@@ -49,7 +49,7 @@ struct hclSimClothData {
   };
   char particleAndConstraintData[200];
   const hclConstraintSet **m_antiPinchConstraintSets;
-  int m_numAntiPinchSets;
+  int m_antiPinchConstraintSets_m_size;
 };
 struct hclCollidable {
   char shapeAndTransforms[128];
@@ -110,7 +110,7 @@ void hclSimulateOperator::_collideAndSolveTaskCpu(
     solveEnabledCachedContactsCPU(simClothInstance, timestep);
     hkMonitorStream::getInstance().timer("Et");
     iterateCollidables(simClothInstance, false, true, false, timestep);
-    for (int i = 0; i < simClothInstance->m_simClothData->m_numAntiPinchSets;
+    for (int i = 0; i < simClothInstance->m_simClothData->m_antiPinchConstraintSets_m_size;
          ++i)
       simClothInstance->m_simClothData->m_antiPinchConstraintSets[i]->solve(
           simClothInstance, clothInstance, i, 1.0f, false);
@@ -3174,7 +3174,7 @@ namespace ns_hclPinchedContactHandlerCPU_pinchedContactLogic {
 class hkBool
 {
 public:
-    bool m_value;
+    bool m_bool;
 };
 
 class hclContactPointSet
@@ -3183,9 +3183,9 @@ public:
     class ContactPoint
     {
     public:
-        hkVector4f m_position;
-        hkVector4f m_normal;
-        hkVector4f m_velocity;
+        hkVector4f m_contactPoint;
+        hkVector4f m_contactNormal;
+        hkVector4f m_contactVelocity;
     };
 };
 
@@ -3207,21 +3207,21 @@ void hclPinchedContactHandlerCPU::pinchedContactLogic(unsigned short particleInd
     unsigned short index = static_cast<unsigned short>(particleIndex - m_minPinchedParticleIndex);
     hkBool* enabled = &m_contactEnabledInOut[index];
     char* priority = &m_contactPinchPriorityInOut[index];
-    m_particlePinchedInOut[index].m_value = (*priority >= 0);
+    m_particlePinchedInOut[index].m_bool = (*priority >= 0);
     if (currentCollidablePriority > *priority)
     {
         *priority = currentCollidablePriority;
         __m128 sum = _mm_add_ps(signedDistance.m_real, pinchDetectionRadius.m_real);
         __m128 mask = _mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(sum), 31));
         hclContactPointSet::ContactPoint* out = &m_contactPointsOut[index];
-        out->m_position.m_quad = _mm_or_ps(_mm_and_ps(contactPoint.m_quad, mask), _mm_andnot_ps(mask, out->m_position.m_quad));
-        out->m_normal.m_quad = _mm_or_ps(_mm_and_ps(contactNormal.m_quad, mask), _mm_andnot_ps(mask, out->m_normal.m_quad));
-        out->m_velocity.m_quad = _mm_or_ps(_mm_and_ps(contactVelocity.m_quad, mask), _mm_andnot_ps(mask, out->m_velocity.m_quad));
-        enabled->m_value = (_mm_movemask_ps(mask) != 0);
+        out->m_contactPoint.m_quad = _mm_or_ps(_mm_and_ps(contactPoint.m_quad, mask), _mm_andnot_ps(mask, out->m_contactPoint.m_quad));
+        out->m_contactNormal.m_quad = _mm_or_ps(_mm_and_ps(contactNormal.m_quad, mask), _mm_andnot_ps(mask, out->m_contactNormal.m_quad));
+        out->m_contactVelocity.m_quad = _mm_or_ps(_mm_and_ps(contactVelocity.m_quad, mask), _mm_andnot_ps(mask, out->m_contactVelocity.m_quad));
+        enabled->m_bool = (_mm_movemask_ps(mask) != 0);
     }
     else if (currentCollidablePriority == *priority)
     {
-        enabled->m_value = false;
+        enabled->m_bool = false;
     }
 }
 }   // namespace ns_hclPinchedContactHandlerCPU_pinchedContactLogic

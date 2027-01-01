@@ -145,16 +145,16 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 class TESCameraState {
 public:
   char pad00[0x20];
-  unsigned id;
+  unsigned uiID;
 };
 class PlayerCamera {
 public:
   char pad00[0x28];
   // Only the pointee of spCurrentState is read. No reference is acquired.
-  TESCameraState *pCurrentState;
+  TESCameraState *spCurrentState;
   char pad30[0x64 - 0x30];
   ActorHandle hCameraTarget;
-  bool UsesShoulderOffset() const { return pCurrentState ? pCurrentState->id >= 8 : false; }
+  bool UsesShoulderOffset() const { return spCurrentState ? spCurrentState->uiID >= 8 : false; }
   bool QCameraEquals(unsigned auiState) const;
   bool GetCameraPosition(NiPoint3 &arPosition, bool abAddPlayerPos);
   void Get1stPersonCameraPosition(NiPoint3 &arPosition);
@@ -269,10 +269,10 @@ struct FindTriangleForLocationFilter {
   virtual ~FindTriangleForLocationFilter() {}
 };
 struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter {
-  float fMaxDeltaZ;
-  float fMaxDeltaXY;
+  float fMaxDistAbove;
+  float fMaxDistBelow;
   FindTriangleForLocationFilterCheckDeltaZ(float afMaxDeltaZ, float afMaxDeltaXY)
-      : fMaxDeltaZ(afMaxDeltaZ), fMaxDeltaXY(afMaxDeltaXY) {}
+      : fMaxDistAbove(afMaxDeltaZ), fMaxDistBelow(afMaxDeltaXY) {}
 };
 
 class Pathing {
@@ -309,42 +309,42 @@ class BGSPrimitive;
 class INSTANCE_FILTER;
 struct NEW_REFR_DATA {
   virtual void HandlePre3D(TESObjectREFR *) {}
-  NiPoint3 location, direction;
-  TESBoundObject *object;
-  TESObjectCELL *interior;
-  TESWorldSpace *world;
-  TESObjectREFR *reference;
-  BGSPrimitive* addPrimitive;
-  void *additionalData;
+  NiPoint3 kLocation, kDirection;
+  TESBoundObject *pObject;
+  TESObjectCELL *pInterior;
+  TESWorldSpace *pWorld;
+  TESObjectREFR *pReference;
+  BGSPrimitive* pAddPrimitive;
+  void *pAdditionalData;
   struct ExtraOwner : BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> {
     ~ExtraOwner() {
       if (pPtr)
         pPtr->release();
     }
-  } extra;
-  INSTANCE_FILTER* instanceFilter;
-  BGSObjectInstanceExtra* modExtra;
-  unsigned short maxLevel;
-  bool forcePersist, clearStillLoadingFlag, initializeScripts, initiallyDisabled;
+  } spExtra;
+  INSTANCE_FILTER* pInstanceFilter;
+  BGSObjectInstanceExtra* pModExtra;
+  unsigned short uiMaxLevel;
+  bool bForcePersist, bClearStillLoadingFlag, bInitializeScripts, bInitiallyDisabled;
 
   NEW_REFR_DATA(TESBoundObject *apObject, const NiPoint3 &arLocation, const NiPoint3 &arDirection,
                 TESObjectCELL *apInterior, TESWorldSpace *apWorld) {
-    location = arLocation;
-    direction = arDirection;
-    object = apObject;
-    interior = apInterior;
-    world = apWorld;
-    reference = 0;
-    addPrimitive = 0;
-    additionalData = 0;
-    extra.pPtr = 0;
-    instanceFilter = 0;
-    modExtra = 0;
-    maxLevel = 0;
-    forcePersist = false;
-    clearStillLoadingFlag = true;
-    initializeScripts = true;
-    initiallyDisabled = false;
+    kLocation = arLocation;
+    kDirection = arDirection;
+    pObject = apObject;
+    pInterior = apInterior;
+    pWorld = apWorld;
+    pReference = 0;
+    pAddPrimitive = 0;
+    pAdditionalData = 0;
+    spExtra.pPtr = 0;
+    pInstanceFilter = 0;
+    pModExtra = 0;
+    uiMaxLevel = 0;
+    bForcePersist = false;
+    bClearStillLoadingFlag = true;
+    bInitializeScripts = true;
+    bInitiallyDisabled = false;
   }
 };
 class TESDataHandler {

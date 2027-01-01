@@ -11,33 +11,33 @@
 struct NiPSysGrowFadeModifier
 {
 	char pad00[0x30];
-	float growTime;           // +0x30
-	uint16_t growGeneration;  // +0x34
+	float m_fGrowTime;           // +0x30
+	uint16_t m_usGrowGeneration;  // +0x34
 	char pad36[2];
-	float fadeTime;           // +0x38
-	uint16_t fadeGeneration;  // +0x3C
+	float m_fFadeTime;           // +0x38
+	uint16_t m_usFadeGeneration;  // +0x3C
 	char pad3E[2];
-	float baseScale;          // +0x40
+	float m_fBaseScale;          // +0x40
 };
 
 bool NiPSysModifier_IsEqual(NiPSysGrowFadeModifier* self, NiPSysGrowFadeModifier* other);
 
 bool NiPSysGrowFadeModifier_IsEqual(NiPSysGrowFadeModifier* self, NiPSysGrowFadeModifier* pkObject)
 {
-	return NiPSysModifier_IsEqual(self, pkObject) && self->growTime == pkObject->growTime && self->growGeneration == pkObject->growGeneration && self->fadeTime == pkObject->fadeTime && self->baseScale == pkObject->baseScale && self->fadeGeneration == pkObject->fadeGeneration;
+	return NiPSysModifier_IsEqual(self, pkObject) && self->m_fGrowTime == pkObject->m_fGrowTime && self->m_usGrowGeneration == pkObject->m_usGrowGeneration && self->m_fFadeTime == pkObject->m_fFadeTime && self->m_fBaseScale == pkObject->m_fBaseScale && self->m_usFadeGeneration == pkObject->m_usFadeGeneration;
 }
 
 // @f4 0x141c73d90  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:49
 // Reference: FNV nipsysgrowfademodifier.cpp; target data layout and result adapted.
 extern const float NiPSysModifier_ms_fEpsilon;
-struct NiParticleInfo {float field0,field4,field8,age,lifeSpan,m_numElementsToReadInThisBlock;unsigned short generation,field1a;unsigned int field1c;};
+struct NiParticleInfo {float m_kVelocity_x,m_kVelocity_y,m_kVelocity_z,m_fAge,m_fLifeSpan,m_fLastUpdate;unsigned short m_usGeneration,m_usCode;unsigned int field1c;};
 struct NiPSysData {
 unsigned int field0;
 unsigned int field4;
 unsigned int m_uiRefCount;
 unsigned int fieldc;
 unsigned int field10;
-unsigned short activeCount,field16;
+unsigned short m_usActive,field16;
 unsigned int field18;
 unsigned int field1c;
 unsigned int m_kBound_m_kCenter_x;
@@ -88,7 +88,7 @@ bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, NiPSysData* pkData)
 
     float scaleRange = 1.0f - m_fInitialScale;
 
-    for (unsigned short i = 0; i < pkData->activeCount; ++i)
+    for (unsigned short i = 0; i < pkData->m_usActive; ++i)
 
     {
 
@@ -96,19 +96,19 @@ bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, NiPSysData* pkData)
 
         float fade = 1.0f;
 
-        if (particle.generation == m_usGrowGenerationLimit && particle.age < m_fGrowthTime && m_fGrowthTime != 0.0f)
+        if (particle.m_usGeneration == m_usGrowGenerationLimit && particle.m_fAge < m_fGrowthTime && m_fGrowthTime != 0.0f)
 
         {
 
-            fade = particle.age / m_fGrowthTime;
+            fade = particle.m_fAge / m_fGrowthTime;
 
         }
 
         float grow = 1.0f;
 
-        float remaining = particle.lifeSpan - particle.age;
+        float remaining = particle.m_fLifeSpan - particle.m_fAge;
 
-        if (particle.generation == m_usFadeGenerationLimit && remaining < m_fFadeDuration && m_fFadeDuration != 0.0f)
+        if (particle.m_usGeneration == m_usFadeGenerationLimit && remaining < m_fFadeDuration && m_fFadeDuration != 0.0f)
 
         {
 

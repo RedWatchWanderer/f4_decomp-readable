@@ -28,16 +28,16 @@
 namespace ns_hknpRagdollKeyFrameHierarchyUtility_initialize_hknpWorld {
 struct hknpBodyId
 {
-    uint32_t value;
+    uint32_t m_value;
 };
 
 class hknpBody;
 struct hknpWorld
 {
     char pad00[0x20];
-    hknpBody* bodyManager;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     char pad28[0xb8];
-    hknpMotion* bodyData;
+    hknpMotion* m_motionManager_m_motions_m_data;
 };
 
 struct hknpRagdollKeyFrameHierarchyUtility
@@ -64,7 +64,7 @@ void hknpRagdollKeyFrameHierarchyUtility::initialize(const hknpWorld* npWorld, h
     workElem.m_prevLinearVelocity = linearVelocity;
     hknpWorld_getBodyAngularVelocity(npWorld, bodyId, workElem.m_prevAngularVelocity);
 
-    int64_t index = (int64_t)(int32_t)bodyId.value;
+    int64_t index = (int64_t)(int32_t)bodyId.m_value;
     int64_t byteOffset = index * 144;
     int32_t rotationIndex = *(int32_t*)((uint8_t*)*(void* *)&((fields::hknpWorld *)npWorld)->m_bodyManager_m_bodies_m_data + byteOffset + 0x68);
     __m128 rotation = *( __m128*)((uint8_t*)*(void* *)&((fields::hknpWorld *)npWorld)->m_motionManager_m_motions_m_data + (int64_t)rotationIndex * 128);
@@ -654,7 +654,7 @@ struct hknpBody
 struct hkaSkeleton
 {
     uint8_t unknown000[0x30];
-    int m_boneCount;
+    int m_bones_m_size;
 };
 
 struct hknpRagdoll
@@ -664,17 +664,17 @@ struct hknpRagdoll
     const hknpBodyId* m_bodyIds;
     uint8_t unknown028[0x18];
     const hkaSkeleton* m_skeleton;
-    const int* m_boneToBody;
+    const int* m_boneToBodyMap_m_data;
 };
 
 namespace hknpRagdollKeyFrameHierarchyUtility
 {
     struct WorkElem
     {
-        hkVector4f m_previousPosition;
-        hkQuaternionf m_previousRotation;
-        hkVector4f m_previousLinearVelocity;
-        hkVector4f m_previousAngularVelocity;
+        hkVector4f m_prevPosition;
+        hkQuaternionf m_prevRotation;
+        hkVector4f m_prevLinearVelocity;
+        hkVector4f m_prevAngularVelocity;
     };
 
     struct PoseData
@@ -720,7 +720,7 @@ namespace hknpRagdollKeyFrameHierarchyUtility
         struct MatrixCache
         {
             hkQsTransformf m_desiredPose;
-            hkQsTransformf m_optimalPose;
+            hkQsTransformf m_zeroHierarchyGainPose;
         };
 
         // calcComPoseUsingHierarchy (src: PC_PDB_2019 0x141a75e70)
@@ -731,7 +731,7 @@ namespace hknpRagdollKeyFrameHierarchyUtility
     void applyKeyFrame(const PoseData& pose, const RagdollControl& ragdollControl, const ControlData* controlPalette, Output* output)
     {
         hknpWorld* world = ragdollControl.m_ragdoll->m_world;
-        const int numBodies = ragdollControl.m_ragdoll->m_skeleton->m_boneCount;
+        const int numBodies = ragdollControl.m_ragdoll->m_skeleton->m_bones_m_size;
         MatrixCache* matrixCache = hkAllocateStack<MatrixCache>(numBodies);
         calcComPoseUsingHierarchy(pose.m_desiredPoseLocalSpace, ragdollControl, controlPalette, pose.m_worldFromRoot, matrixCache);
 
@@ -744,10 +744,10 @@ namespace hknpRagdollKeyFrameHierarchyUtility
             hkVector4f localAngularVelocity;
             hkSimdFloat32 invDeltaTime = hkSimdFloat32::fromFloat(ragdollControl.m_deltaTime).reciprocal();
 
-            for (int i = 0; i < ragdollControl.m_ragdoll->m_skeleton->m_boneCount; ++i)
+            for (int i = 0; i < ragdollControl.m_ragdoll->m_skeleton->m_bones_m_size; ++i)
             {
                 int dataIndex = ragdollControl.m_boneIndexToDataIndexMap ? ragdollControl.m_boneIndexToDataIndexMap[i] : 0;
-                int boneBodyIndex = ragdollControl.m_ragdoll->m_boneToBody[i];
+                int boneBodyIndex = ragdollControl.m_ragdoll->m_boneToBodyMap_m_data[i];
                 hknpBodyId bodyId = boneBodyIndex != -1 ? ragdollControl.m_ragdoll->m_bodyIds[boneBodyIndex] : hknpBodyId(0x7fffffff);
                 int bodyIndex = (int)bodyId.m_value;
 
@@ -786,16 +786,16 @@ namespace hknpRagdollKeyFrameHierarchyUtility
                 const hkVector4f desiredPosition = desiredPose.getTranslation();
 
                 hkVector4f desiredLinearVelocity;
-                desiredLinearVelocity.setSub(desiredPosition, work.m_previousPosition);
+                desiredLinearVelocity.setSub(desiredPosition, work.m_prevPosition);
                 desiredLinearVelocity.mul(invDeltaTime);
                 hkVector4f accelerationDelta;
                 hkVector4f positionDeltaVelocity;
                 positionDeltaVelocity.setSub(desiredPosition, motion.m_centerOfMassAndMassFactor);
                 positionDeltaVelocity.mul(invDeltaTime);
 
-                accelerationDelta.setSub(desiredLinearVelocity, work.m_previousLinearVelocity);
-                work.m_previousLinearVelocity = desiredLinearVelocity;
-                work.m_previousPosition = desiredPosition;
+                accelerationDelta.setSub(desiredLinearVelocity, work.m_prevLinearVelocity);
+                work.m_prevLinearVelocity = desiredLinearVelocity;
+                work.m_prevPosition = desiredPosition;
 
                 currentLinearVelocity.setMul(world->getBodyLinearVelocity(bodyId), velocityDampingFactor);
                 accelerationDelta.m_quad = _mm_mul_ps(
@@ -825,13 +825,13 @@ namespace hknpRagdollKeyFrameHierarchyUtility
                         _mm_unpacklo_ps(rotation.getColumn<0>().getW().m_real, rotation.getColumn<1>().getW().m_real),
                         _mm_unpacklo_ps(z.m_real, z.m_real));
                     // Q14: Compute the snap limits before applying the center-of-mass translation.
-                    optimalCenterOfMassPosition.setRotatedDir(cache.m_optimalPose.getRotation(), comLocal);
+                    optimalCenterOfMassPosition.setRotatedDir(cache.m_zeroHierarchyGainPose.getRotation(), comLocal);
                     hkSimdFloat32 snapLimitVelocity;
                     snapLimitVelocity = hkSimdFloat32::fromFloat(control->m_snapMaxLinearDistance) * invDeltaTime * snapGain;
                     hkSimdFloat32 snapMaxLinearVelocity = hkSimdFloat32::fromFloat(control->m_snapMaxLinearVelocity);
                     hkSimdFloat32 snapMaxLinearVelocitySq;
                     snapMaxLinearVelocitySq = snapMaxLinearVelocity * snapMaxLinearVelocity;
-                    optimalCenterOfMassPosition.add(cache.m_optimalPose.getTranslation());
+                    optimalCenterOfMassPosition.add(cache.m_zeroHierarchyGainPose.getTranslation());
                     hkVector4f snapDeltaVelocity;
                     snapDeltaVelocity.m_quad = _mm_sub_ps(
                         optimalCenterOfMassPosition.m_quad,
@@ -870,13 +870,13 @@ namespace hknpRagdollKeyFrameHierarchyUtility
                 hkVector4f angleToDesired;
                 bodyRotation.estimateAngleTo(desiredPose.getRotation(), angleToDesired);
                 hkVector4f desiredAngularVelocity;
-                work.m_previousRotation.estimateAngleTo(desiredPose.getRotation(), desiredAngularVelocity);
-                work.m_previousRotation = desiredPose.getRotation();
+                work.m_prevRotation.estimateAngleTo(desiredPose.getRotation(), desiredAngularVelocity);
+                work.m_prevRotation = desiredPose.getRotation();
                 desiredAngularVelocity.mul(invDeltaTime);
 
                 hkVector4f angularAccelerationDelta;
-                angularAccelerationDelta.setSub(desiredAngularVelocity, work.m_previousAngularVelocity);
-                work.m_previousAngularVelocity = desiredAngularVelocity;
+                angularAccelerationDelta.setSub(desiredAngularVelocity, work.m_prevAngularVelocity);
+                work.m_prevAngularVelocity = desiredAngularVelocity;
 
                 // Q14: Keep the damping and acceleration terms separate and align both error reads.
                 world->getBodyAngularVelocity(bodyId, localAngularVelocity);
@@ -915,7 +915,7 @@ namespace hknpRagdollKeyFrameHierarchyUtility
                     // Q14: Square the speed limit after computing the angular correction.
                     hkVector4f snapAngle;
                     hkSimdFloat32 snapMaxAngularVelocity = hkSimdFloat32::fromFloat(control->m_snapMaxAngularVelocity);
-                    bodyRotation.estimateAngleTo(cache.m_optimalPose.getRotation(), snapAngle);
+                    bodyRotation.estimateAngleTo(cache.m_zeroHierarchyGainPose.getRotation(), snapAngle);
                     hkSimdFloat32 snapLimitAngularVelocity;
                     snapLimitAngularVelocity = hkSimdFloat32::fromFloat(control->m_snapMaxAngularDistance) * invDeltaTime * snapGain;
                     hkVector4f snapDeltaAngularVelocity;
@@ -1089,7 +1089,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
 
 struct hkLifoAllocator {
     uint64_t unk00[2];
-    int32_t m_maxAllocSize;
+    int32_t m_slabSize;
     uint32_t pad14;
     uint8_t* m_cur;
     uint8_t* m_end;
@@ -1106,7 +1106,7 @@ MatrixCache* hkAllocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache(int
     int bytes = ((n * (int)sizeof(MatrixCache)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+    if (bytes <= r->m_stack.m_slabSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
         return (MatrixCache*)cur;
     }
@@ -1123,12 +1123,12 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 struct LifoAllocator
 {
     void* vtable;
-    uint64_t unk08;
-    int slabSize;
+    uint64_t m_impl;
+    int m_slabSize;
     uint32_t unk14;
-    char* cur;
-    char* end;
-    char* firstNonLifoEnd;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 };
 
 void hkLifoAllocator_slowBlockFree(LifoAllocator* allocator, void* p, int numBytes);
@@ -1138,10 +1138,10 @@ void hkDeallocateStack_hknpRagdollKeyFrameHierarchyUtility_MatrixCache(void* ptr
     int numBytes = (n * 96 + 127) & ~127;
     LifoAllocator* allocator = static_cast<LifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int alignedSize = (numBytes + 15) & ~15;
-    if (numBytes <= allocator->slabSize && static_cast<char*>(ptr) + alignedSize == allocator->cur &&
-        allocator->firstNonLifoEnd != ptr)
+    if (numBytes <= allocator->m_slabSize && static_cast<char*>(ptr) + alignedSize == allocator->m_cur &&
+        allocator->m_firstNonLifoEnd != ptr)
     {
-        allocator->cur = static_cast<char*>(ptr);
+        allocator->m_cur = static_cast<char*>(ptr);
     }
     else
     {
@@ -1190,28 +1190,28 @@ namespace ns_hkLocalBuffer_hknpRagdollKeyFrameHierarchyUtility_MatrixCache_dtor 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
 // The thread's scrap heap: a stack of blocks; the newest block can be handed back by moving the top down.
-struct ScrapHeapa764d0
+struct hkLifoAllocator
 {
 	void*  unk00;    // 00
-	void*  unk08;    // 08
-	int    m_limit;  // 10: largest block served from the stack
+	void*  m_impl;    // 08
+	int    m_slabSize;  // 10: largest block served from the stack
 	int    unk14;    // 14
-	char*  m_top;    // 18: end of the newest block
-	void*  unk20;    // 20
-	void*  m_floor;  // 28
+	char*  m_cur;    // 18: end of the newest block
+	void*  m_end;    // 20
+	void*  m_firstNonLifoEnd;  // 28
 };
 
 // The TLS slot that holds the thread's scrap heap.
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // The scrap heap's general free (block and its 16-byte aligned size).
-void hkLifoAllocator_slowBlockFree(ScrapHeapa764d0* a_heap, void* a_block, int a_size);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* a_heap, void* a_block, int a_size);
 
 // A block of 96-byte elements taken from the scrap heap: data at +0, element count at +8.
 struct ScrapBlocka764d0
 {
 	void*  m_data;   // 00
-	int    m_count;  // 08
+	int    m_size;  // 08
 
 	void hkLocalBuffer_hknpRagdollKeyFrameHierarchyUtility_MatrixCache_dtor();
 };
@@ -1221,11 +1221,11 @@ struct ScrapBlocka764d0
 void ScrapBlocka764d0::hkLocalBuffer_hknpRagdollKeyFrameHierarchyUtility_MatrixCache_dtor()
 {
 	void* block = m_data;
-	int size = (m_count * 96 + 0x7f) & ~0x7f;
-	ScrapHeapa764d0* heap = static_cast<ScrapHeapa764d0*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+	int size = (m_size * 96 + 0x7f) & ~0x7f;
+	hkLifoAllocator* heap = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 	int aligned = (size + 0xf) & ~0xf;
-	if (size <= heap->m_limit && static_cast<char*>(block) + aligned == heap->m_top && heap->m_floor != block) {
-		heap->m_top = static_cast<char*>(block);
+	if (size <= heap->m_slabSize && static_cast<char*>(block) + aligned == heap->m_cur && heap->m_firstNonLifoEnd != block) {
+		heap->m_cur = static_cast<char*>(block);
 		return;
 	}
 	hkLifoAllocator_slowBlockFree(heap, block, aligned);

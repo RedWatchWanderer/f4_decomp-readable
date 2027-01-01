@@ -95,18 +95,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141B1B080 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTGlobalEvent_KillSDMEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141B1B080();
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141B1B080::LockedLists141B1B080() : flag(false)
+BSTEventSource_BSTGlobalEvent_KillSDMEvent::BSTEventSource_BSTGlobalEvent_KillSDMEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_ctor
@@ -200,18 +200,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141B1B1F0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTGlobalEvent_KillSDMEventSource {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141B1B1F0();
+    BSTGlobalEvent_KillSDMEventSource();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141B1B1F0::LockedLists141B1B1F0() : flag(false)
+BSTGlobalEvent_KillSDMEventSource::BSTGlobalEvent_KillSDMEventSource() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTGlobalEvent_KillSDMEventSource_ctor
@@ -248,20 +248,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTGlobalEvent_KillSDMEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(Object* object) {
+void BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(BSTEventSource_BSTGlobalEvent_KillSDMEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -271,7 +271,7 @@ void BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -281,7 +281,7 @@ void BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -313,15 +313,15 @@ struct BSTGlobalEvent
 
     void**  vtable; // 0x00
     void*   unk08;
-    uint8_t sinks[8]; // 0x10
+    uint8_t EventSourceSDMKiller_mLock[8]; // 0x10
 };
 
 void BSTGlobalEvent::BSTGlobalEvent_dtor()
 {
     vtable = BSTGlobalEvent_vftable;
     Flag flag = Flag();
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify(sinks, &flag);
-    BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(sinks);
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify(EventSourceSDMKiller_mLock, &flag);
+    BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(EventSourceSDMKiller_mLock);
     BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer = NULL;
 }
 }   // namespace ns_BSTGlobalEvent_dtor
@@ -552,58 +552,58 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTGlobalEvent_KillSDMEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTGlobalEvent_KillSDMEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTGlobalEvent_KillSDMEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTGlobalEvent_KillSDMEvent::BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify

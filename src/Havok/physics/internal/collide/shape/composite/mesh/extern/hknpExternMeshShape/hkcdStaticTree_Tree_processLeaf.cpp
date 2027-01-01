@@ -129,14 +129,14 @@ struct ExternMeshShapeData {
 namespace hknpExternMeshShapeInternals {
     template <typename OutputArray>
     struct AabbOverlaps {
-        const hknpShape* m_shape;
-        const ExternMeshShapeData* m_shapeData;
-        const FilterHolder* m_filterHolder;
-        const QueryInputHolder* m_queryInput;
-        const hknpShapeQueryInfo* m_queryInfo;
+        const hknpShape* m_targetShape;
+        const ExternMeshShapeData* m_queryContext;
+        const FilterHolder* m_query;
+        const QueryInputHolder* m_queryShapeInfo;
+        const hknpShapeQueryInfo* m_targetShapeInfo;
         const hknpShapeTagCodec* m_shapeTagCodec;
-        const hknpQueryFilterData* m_filterData;
-        OutputArray* m_hits;
+        const hknpQueryFilterData* m_targetShapeFilterData;
+        OutputArray* m_collector;
     };
 }
 
@@ -162,45 +162,45 @@ void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::processLeaf<QueryTyp
 {
     auto query = q.m_query;
     unsigned int primitiveKey = ((unsigned int)leaf.m_node->m_keyHi << 16) | leaf.m_node->m_keyLo;
-    int parentBits = query->m_queryInfo->m_parentShapeKeyNumBits;
-    int rawSum = query->m_shape->m_numShapeKeyBits + parentBits;
+    int parentBits = query->m_targetShapeInfo->m_parentShapeKeyNumBits;
+    int rawSum = query->m_targetShape->m_numShapeKeyBits + parentBits;
     struct Bits { unsigned int lo : 8; }; Bits b; b.lo = rawSum;
     unsigned short shift = 32 - b.lo;
-    unsigned int shapeKey = (((primitiveKey + 1) << shift) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[parentBits] & (query->m_queryInfo->m_parentShapeKey | (rawSum & 0)));
+    unsigned int shapeKey = (((primitiveKey + 1) << shift) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[parentBits] & (query->m_targetShapeInfo->m_parentShapeKey | (rawSum & 0)));
 
-    if (query->m_shapeData->m_shapeTagCodecInfo != 0) {
-        hknpQueryFilterData filterData = *query->m_filterData;
-        unsigned short shapeTag = query->m_shape->m_geometry->getTriangleShapeTag(primitiveKey);
-        query->m_shapeTagCodec->decode(shapeTag, 5, query->m_queryInfo->m_body, query->m_queryInfo->m_rootShape, query->m_shape, shapeKey, nullptr, &filterData);
+    if (query->m_queryContext->m_shapeTagCodecInfo != 0) {
+        hknpQueryFilterData filterData = *query->m_targetShapeFilterData;
+        unsigned short shapeTag = query->m_targetShape->m_geometry->getTriangleShapeTag(primitiveKey);
+        query->m_shapeTagCodec->decode(shapeTag, 5, query->m_targetShapeInfo->m_body, query->m_targetShapeInfo->m_rootShape, query->m_targetShape, shapeKey, nullptr, &filterData);
 
-        if (query->m_filterHolder->m_collisionFilter != 0) {
+        if (query->m_query->m_collisionFilter != 0) {
             hknpCollisionFilter::FilterInput queryInput;
-            queryInput.m_filterData.m_materialId = query->m_filterHolder->m_filterData.m_materialId;
-            queryInput.m_filterData.m_collisionFilterInfo = query->m_filterHolder->m_filterData.m_collisionFilterInfo;
-            queryInput.m_filterData.m_userData = query->m_filterHolder->m_filterData.m_userData;
-            queryInput.m_body = query->m_queryInput->m_body;
-            queryInput.m_rootShape = query->m_queryInput->m_rootShape;
-            queryInput.m_shape = query->m_queryInput->m_shape;
-            queryInput.m_shapeKey = query->m_queryInput->m_shapeKey;
+            queryInput.m_filterData.m_materialId = query->m_query->m_filterData.m_materialId;
+            queryInput.m_filterData.m_collisionFilterInfo = query->m_query->m_filterData.m_collisionFilterInfo;
+            queryInput.m_filterData.m_userData = query->m_query->m_filterData.m_userData;
+            queryInput.m_body = query->m_queryShapeInfo->m_body;
+            queryInput.m_rootShape = query->m_queryShapeInfo->m_rootShape;
+            queryInput.m_shape = query->m_queryShapeInfo->m_shape;
+            queryInput.m_shapeKey = query->m_queryShapeInfo->m_shapeKey;
             queryInput.m_parentShape = nullptr;
 
             hknpCollisionFilter::FilterInput targetInput;
             targetInput.m_filterData.m_materialId = filterData.m_materialId;
             targetInput.m_filterData.m_collisionFilterInfo = filterData.m_collisionFilterInfo;
             targetInput.m_filterData.m_userData = filterData.m_userData;
-            targetInput.m_body = query->m_queryInfo->m_body;
-            targetInput.m_rootShape = query->m_queryInfo->m_rootShape;
-            targetInput.m_shape = query->m_shape;
+            targetInput.m_body = query->m_targetShapeInfo->m_body;
+            targetInput.m_rootShape = query->m_targetShapeInfo->m_rootShape;
+            targetInput.m_shape = query->m_targetShape;
             targetInput.m_shapeKey = shapeKey;
             targetInput.m_parentShape = nullptr;
 
-            if (!query->m_filterHolder->m_collisionFilter->isCollisionEnabled(5, true, queryInput, targetInput)) {
+            if (!query->m_query->m_collisionFilter->isCollisionEnabled(5, true, queryInput, targetInput)) {
                 return;
             }
         }
-        query->m_hits->pushBack(shapeKey);
+        query->m_collector->pushBack(shapeKey);
     } else {
-        query->m_hits->pushBack(shapeKey);
+        query->m_collector->pushBack(shapeKey);
     }
 }
 

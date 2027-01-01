@@ -27,7 +27,7 @@ struct Object3;
 struct TextField
 {
     uint8_t pad0[0x60];
-    Object2* m60; // +0x60
+    Object2* pDispObj; // +0x60
 };
 
 struct Object2
@@ -47,12 +47,12 @@ void* Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet(TextField* apA
 {
     if (apArg3 != 0)
     {
-        void* value = apArg1->m60;
-        apArg1->m60->me0->m148 &= -0x21;
+        void* value = apArg1->pDispObj;
+        apArg1->pDispObj->me0->m148 &= -0x21;
         return value;
     }
-    void* value3 = apArg1->m60;
-    apArg1->m60->me0->m148 |= 0x20;
+    void* value3 = apArg1->pDispObj;
+    apArg1->pDispObj->me0->m148 |= 0x20;
     return value3;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet
@@ -161,8 +161,8 @@ struct GCObject
     }
     void Scaleform_GFx_ASStringNode_ReleaseNode() throw();
 
-    void* vtable;              // 00
-    Owner* owner;     // 08
+    void* pData;              // 00
+    Owner* pManager;     // 08
     char unk10[0x18 - 0x10];
     int32_t RefCount;          // 18
 };
@@ -191,16 +191,16 @@ struct Holder
     void GetObject(ObjectRef& result);
 
     char unk00[0xe0];
-    uint32_t valueFlags;            // e0: kind in the low 5 bits
+    uint32_t mFont_Flags;            // e0: kind in the low 5 bits
     char unke4[0xf0 - 0xe4];
     GCObject* valueObject; // f0
 };
 
 void Holder::GetObject(ObjectRef& result)
 {
-    uint32_t kind = valueFlags & 0x1f;
+    uint32_t kind = mFont_Flags & 0x1f;
     if ((kind - 12 <= 3 || kind == 10) && !valueObject)
-        result = &result.pObject->owner->fallback;
+        result = &result.pObject->pManager->fallback;
     else
         result = valueObject;
 }
@@ -219,7 +219,7 @@ struct RenderFont
     virtual const char* GetName() = 0;
 };
 
-struct FontTraits
+struct Scaleform_GFx_AS3_Traits
 {
     char pad0[0x80];
     void* pVM;
@@ -240,7 +240,7 @@ struct StringManagerRefObj
 struct Font
 {
     char pad0[0x28];
-    FontTraits* pTraits;
+    Scaleform_GFx_AS3_Traits* pTraits;
     char pad1[0x10];
     RenderFont* pFont;
     ASString fontName;
@@ -348,7 +348,7 @@ public:
     void Assign(const Value& other);
     void Assign(const ASString& text);
 
-    uint64_t unk00, unk08, unk10, unk18;
+    uint64_t unk00, Bonus, unk10, unk18;
 };
 
 namespace Instances {
@@ -359,17 +359,17 @@ class TextFormat
 public:
     void fontSet(const Value& result, const ASString& value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8;
-    Value font;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    uint64_t unk40, mAlign_Bonus, unk50, unk58, unk60, mBlockIndent_Bonus, unk70, unk78;
+    uint64_t unk80, mBullet_Bonus, unk90, unk98, unkA0, mBold_Bonus, unkB0, unkB8;
+    uint64_t unkC0, mColor_Bonus, unkD0, unkD8;
+    Value mFont;
 };
 
 // src: STRING "font" (property setter of the ActionScript class flash.text.TextFormat)
 void TextFormat::fontSet(const Value&, const ASString& value)
 {
-    font.Assign(value);
+    mFont.Assign(value);
 }
 
 }
@@ -461,7 +461,7 @@ struct TextField
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph(int* result, long index);
 
     char pad0[0x60];
-    Inner* inner;     // 0x60
+    Inner* pDispObj;     // 0x60
 };
 
 int64_t Scaleform_Render_Text_DocView_GetFirstCharInParagraph(void* lookup, int index);
@@ -469,7 +469,7 @@ int64_t Scaleform_Render_Text_DocView_GetFirstCharInParagraph(void* lookup, int 
 void TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph(int* result, long charIndex)
 {
     if (charIndex < 0) { *result = -1; return; }
-    void* lookup = inner->lookup;
+    void* lookup = pDispObj->lookup;
     int64_t found = Scaleform_Render_Text_DocView_GetFirstCharInParagraph(lookup, charIndex);
     *result = (found != -1) ? (int)found : -1;
 }
@@ -650,7 +650,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelectedText {
 struct Counted
 {
     char pad00[0x18];
-    int32_t refCount;               // 0x18
+    int32_t RefCount;               // 0x18
 };
 
 struct MemoryHeap
@@ -686,13 +686,13 @@ struct StringManager
 struct VM
 {
     char pad00[0x10];
-    StringManager* pool;           // 0x10
+    StringManager* StringManagerRef;           // 0x10
 };
 
 struct Traits
 {
     char pad00[0x80];
-    VM* inner;        // 0x80
+    VM* pVM;        // 0x80
 };
 
 struct TextSnapshot
@@ -716,15 +716,15 @@ void TextSnapshot::getSelectedText(Counted** result, bool includeLineEndings)
 {
     uint64_t selectedText;
     Scaleform_GFx_StaticTextSnapshotData_GetSelectedText(source, &selectedText, includeLineEndings);
-    void* strings = pTraits->inner->pool->pStringManager;
+    void* strings = pTraits->pVM->StringManagerRef->pStringManager;
     Buffer* buf = (Buffer*)(selectedText & ~3ull);
     Counted* created = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(strings, buf->data, buf->length & 0x7fffffffffffffffull);
-    created->refCount += 2;
+    created->RefCount += 2;
     Counted* old = *result;
-    if (--old->refCount == 0)
+    if (--old->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(old);
     *result = created;
-    if (--created->refCount == 0)
+    if (--created->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(created);
     buf = (Buffer*)(selectedText & ~3ull);
     if (_InterlockedDecrement(&buf->refCount) == 0)
@@ -764,12 +764,12 @@ struct StringManager {
 
 struct VM {
     uint8_t unk00[0x10];
-    StringManager* unk10;
+    StringManager* StringManagerRef;
 };
 
 struct Traits {
     uint8_t unk00[0x80];
-    VM* unk80;
+    VM* pVM;
 };
 
 struct TextSnapshot {
@@ -796,7 +796,7 @@ struct LocalState {
 
 struct RefObject {
     uint8_t unk00[0x18];
-    long refCount;
+    long RefCount;
 };
 
 void Scaleform_GFx_StaticTextSnapshotData_GetSubString(void* arg, LocalState* state, int64_t index, int64_t maxIndex, uint8_t flag);
@@ -812,17 +812,17 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(TextSnapshot* cont
     Scaleform_GFx_StaticTextSnapshotData_GetSubString(&context->unk40, &state, (int64_t)beginIndex, (int64_t)adjusted, includeLineEndings);
 
     HandleData* base = (HandleData*)(state.handle & ~3ull);
-    void* target = context->pTraits->unk80->unk10->pStringManager;
+    void* target = context->pTraits->pVM->StringManagerRef->pStringManager;
     RefObject* result = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(target, &base->unk0c, base->value & 0x7FFFFFFFFFFFFFFFULL);
 
-    result->refCount += 2;
+    result->RefCount += 2;
 
     RefObject* previous = *slot;
-    if (--previous->refCount == 0)
+    if (--previous->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObj*)previous);
 
     *slot = result;
-    if (--result->refCount == 0)
+    if (--result->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObj*)result);
 
     HandleData* finalHandle = (HandleData*)(state.handle & ~3ull);
@@ -916,7 +916,7 @@ public:
 namespace GFx {
 struct ASStringNode {
     const char* pData;   // 00
-    uint64_t unk08;
+    uint64_t pManager;
     uint64_t unk10;
     uint64_t unk18;
     uint32_t Size;       // 20
@@ -936,9 +936,9 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
     Ptr<Render::Font> pFont;   // 40
 };
 }}}
@@ -1070,15 +1070,15 @@ class TextField
 public:
     void htmlTextSet(const Value& result, const ASString& value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58;
-    GFx::TextField* pField;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    uint64_t VMRef, pImpl_pObject, unk50, pLoaderInfo;
+    GFx::TextField* pDispObj;
 };
 
 // src: STRING "htmlText" (property setter of the ActionScript class flash.text.TextField)
 void TextField::htmlTextSet(const Value&, const ASString& value)
 {
-    GFx::TextField* const field = pField;
+    GFx::TextField* const field = pDispObj;
     field->flags |= GFx::TextField::Flag_Html;
     field->SetTextValue(value.ToCStr(), true, true);
 }
@@ -1099,7 +1099,7 @@ struct TextFormat;
 struct TextFormat
 {
     uint8_t pad0[0x120];
-    unsigned char m120;
+    unsigned char mIndent[0x20];
     void indentGet(void* apArg2);
 };
 
@@ -1107,7 +1107,7 @@ void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, void*);
 
 void TextFormat::indentGet(void* result)
 {
-    Scaleform_GFx_AS3_Value_Assign_AS3_All(result, &m120);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(result, mIndent);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentGet
 
@@ -1359,7 +1359,7 @@ struct Arg1;
 struct TextField
 {
 	char pad00[0x60];
-	Type1_60* p60;
+	Type1_60* pDispObj;
     void lengthGet(Arg1* apArg1);
 };
 
@@ -1384,8 +1384,8 @@ unsigned int Scaleform_Render_Text_StyledText_GetLength(unsigned __int64);
 
 void TextField::lengthGet(Arg1* result)
 {
-	Type1_60* p602 = p60;
-	unsigned int u102 = Scaleform_Render_Text_StyledText_GetLength(p60->pe0->u10);
+	Type1_60* p602 = pDispObj;
+	unsigned int u102 = Scaleform_Render_Text_StyledText_GetLength(pDispObj->pe0->u10);
 	unsigned __int64 v1 = u102;
 	result->u0 = (unsigned int)v1;
 }
@@ -1456,7 +1456,7 @@ struct Object4;
 struct TextField
 {
     uint8_t pad0[0x60];
-    Object3* m60; // +0x60
+    Object3* pDispObj; // +0x60
     void maxCharsGet(Object2* apArg2);
 };
 
@@ -1480,7 +1480,7 @@ struct Object4
 
 void TextField::maxCharsGet(Object2* result)
 {
-    Object3* value = m60;
+    Object3* value = pDispObj;
     result->m0 = 0;
     if (value->me0->mc8 != 0)
     {
@@ -1500,7 +1500,7 @@ struct Object3;
 struct TextField
 {
     uint8_t pad0[0x60];
-    Object2* m60; // +0x60
+    Object2* pDispObj; // +0x60
     void maxCharsSet(void* apArg2, long apArg3);
 };
 
@@ -1521,7 +1521,7 @@ void TextField::maxCharsSet(void* result, long value)
 {
     if (value >= 0)
     {
-        m60->me0->mc8 = value;
+        pDispObj->me0->mc8 = value;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsSet
@@ -1553,16 +1553,16 @@ struct TargetObject {
     uint64_t unk_field_2;
     uint64_t unk_field_3;
     uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    void* unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    void* pUserDataHolder;
+    uint64_t VMRef;
+    uint64_t pImpl_pObject;
     uint64_t unk_field_a;
-    uint64_t unk_field_b;
-    uint64_t unk_field_c;
-    uint64_t unk_field_d;
-    uint64_t unk_field_e;
+    uint64_t pLoaderInfo;
+    uint64_t pDispObj;
+    uint64_t pReleaseProxy;
+    uint64_t pContextMenu;
     void* unk_field_f;
 };
 
@@ -1579,13 +1579,13 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_maxScrollVGet(TargetObject* s
 // @f4 0x1423b6a90  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:566
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledGet {
 struct Data { unsigned char unknown[0xfc]; unsigned flags; };
-    struct TextField { unsigned char unknown[0x60]; Data* data;
+    struct TextField { unsigned char unknown[0x60]; Data* pDispObj;
     void mouseWheelEnabledGet(unsigned char* result) const;
 };
 
 void TextField::mouseWheelEnabledGet(unsigned char* result) const
 {
-    *result = (data->flags & 0x80u) != 0;
+    *result = (pDispObj->flags & 0x80u) != 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledGet
 
@@ -1599,7 +1599,7 @@ struct Object2;
 struct TextField
 {
     uint8_t pad0[0x60];
-    Object2* m60; // +0x60
+    Object2* pDispObj; // +0x60
     void* mouseWheelEnabledSet(void* apArg2, bool apArg3);
 };
 
@@ -1614,12 +1614,12 @@ void*TextField::mouseWheelEnabledSet(void* result, bool apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = m60;
-        m60->mfc |= 0x80;
+        void* value = pDispObj;
+        pDispObj->mfc |= 0x80;
         return value;
     }
-    void* value2 = m60;
-    m60->mfc &= -0x81;
+    void* value2 = pDispObj;
+    pDispObj->mfc &= -0x81;
     return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet
@@ -1634,23 +1634,23 @@ class TextDocumentView
 {
 public:
     enum { Flag_Multiline = 0x04 };
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, pDocument, pFontManager, pDocumentListener, pHighlight, pImageSubstitutor, BeginSelection;
+    uint64_t EndSelection, unk48, mLineBuffer_Lines_Data_Data, mLineBuffer_Lines_Data_Size, mLineBuffer_Lines_Data_Policy, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
+    uint64_t unkC0, unkC8, unkD0, pEditorKit, unkE0, unkE8, unkF0, unkF8;
+    uint64_t unk100, unk108, unk110, Filter_ShadowParams_Colors, unk120, unk128, pLog, unk138;
     uint64_t unk140;
-    uint8_t flags;
+    uint8_t Flags;
 };
 
 // The text field on the stage that belongs to the ActionScript object.
 class TextField
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8;
+    uint64_t unk00, unk08, pWeakProxy, unk18, pASRoot, unk28, unk30, unk38;
+    uint64_t unk40, pRenNode, pGeomData, pPerspectiveData, pIndXFormData, unk68, pNameHandle, unk78;
+    uint64_t pScrollRect, unk88, pPlayNext, pPlayPrev, unkA0, pPlayPrevOpt, pDefImpl, unkB8;
+    uint64_t unkC0, pDisplayCallback, DisplayCallbackUserPtr, pDef;
     TextDocumentView* pDocument;
 };
 
@@ -1664,15 +1664,15 @@ class TextField
 public:
     void multilineGet(bool& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58;
-    GFx::TextField* pTextField;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    uint64_t VMRef, pImpl_pObject, unk50, pLoaderInfo;
+    GFx::TextField* pDispObj;
 };
 
 // src: STRING "multiline" (property getter of the ActionScript class flash.text.TextField)
 void TextField::multilineGet(bool& result)
 {
-    result = (pTextField->pDocument->flags & TextDocumentView::Flag_Multiline) != 0;
+    result = (pDispObj->pDocument->Flags & TextDocumentView::Flag_Multiline) != 0;
 }
 
 }
@@ -1772,7 +1772,7 @@ struct ASString {
 
 struct StringBuffer {
     const char* pData;
-    size_t size;
+    size_t Size;
     uint64_t BufferSize;
     uint64_t GrowSize;
     uint64_t field20;
@@ -1791,9 +1791,9 @@ struct Value {
         explicit ValueUnion(uint32_t v) : u32(v) {}
     };
 
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t pad04;
-    uint64_t field08;
+    uint64_t Bonus;
     ValueUnion value;
 
     void Release();
@@ -1811,7 +1811,7 @@ void Scaleform_GFx_AS3_Value_SetBool(Value* dst, bool v);
 void Scaleform_GFx_AS3_Value_SetNumber(Value* dst, double v);
 
 inline void Value::Release() {
-    uint32_t f = flags;
+    uint32_t f = Flags;
     if (static_cast<int32_t>(f & 0x1f) > 9) {
         if (static_cast<uint8_t>(f >> 9) & 1) {
             Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
@@ -1823,7 +1823,7 @@ inline void Value::Release() {
 
 inline void Value::SetUInt32(uint32_t v) {
     Release();
-    flags = (flags & ~0x1fu) | 3u;
+    Flags = (Flags & ~0x1fu) | 3u;
     ValueUnion vu(v);
     value = vu;
 }
@@ -1831,23 +1831,23 @@ inline void Value::SetUInt32(uint32_t v) {
 struct TextFormat {
     Value field00;
     Value field20;
-    Value textAlign;      // +0x40
-    Value field60;
-    Value field80;
-    Value bold;           // +0xa0
-    Value color;          // +0xc0
-    Value fontFamily;     // +0xe0
-    Value italic;         // +0x100
-    Value textIndent;     // +0x120
-    Value kerning;        // +0x140
-    Value leading;        // +0x160
-    Value marginLeft;     // +0x180
-    Value marginRight;    // +0x1a0
-    Value letterSpacing;  // +0x1c0
-    Value fontSize;       // +0x1e0
+    Value mAlign;      // +0x40
+    Value mBlockIndent;
+    Value mBullet;
+    Value mBold;           // +0xa0
+    Value mColor;          // +0xc0
+    Value mFont;     // +0xe0
+    Value mItalic;         // +0x100
+    Value mIndent;     // +0x120
+    Value mKerning;        // +0x140
+    Value mLeading;        // +0x160
+    Value mLeftMargin;     // +0x180
+    Value mRightMargin;    // +0x1a0
+    Value mLetterSpacing;  // +0x1c0
+    Value mSize;       // +0x1e0
     Value field200;
     uint64_t field220;
-    Value underline;      // +0x228
+    Value mUnderline;      // +0x228
 
     void Scaleform_GFx_AS3_CSSTextFormatLoader_processSub(const ASString* propName, const Value* val);
 };
@@ -1863,60 +1863,60 @@ void TextFormat::Scaleform_GFx_AS3_CSSTextFormatLoader_processSub(const ASString
     Scaleform_GFx_AS3_Value_Convert2String_StringBuffer(val, &ok, &buff);
 
     const char* str = buff.pData ? buff.pData : "";
-    size_t len = buff.size;
+    size_t len = buff.Size;
     char* temp = 0;
     const char* name = propName->pNode->pData;
 
     if (strcmp(name, "color") == 0) {
         uint32_t rgb = static_cast<uint32_t>(strtol_2(str + 1, &temp, 16));
-        color.SetUInt32(rgb);
+        mColor.SetUInt32(rgb);
     } else if (strcmp(name, "display") == 0) {
     } else if (strcmp(name, "fontFamily") == 0) {
-        Scaleform_GFx_AS3_Value_Assign_AS3_All(&fontFamily, val);
+        Scaleform_GFx_AS3_Value_Assign_AS3_All(&mFont, val);
     } else if (strcmp(name, "fontSize") == 0) {
         float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
-        Scaleform_GFx_AS3_Value_SetNumber(&fontSize, v);
+        Scaleform_GFx_AS3_Value_SetNumber(&mSize, v);
     } else if (strcmp(name, "fontStyle") == 0) {
         if (strncmp_2("normal", str, MinSize(len, 4)) == 0) {
-            Scaleform_GFx_AS3_Value_SetBool(&italic, false);
+            Scaleform_GFx_AS3_Value_SetBool(&mItalic, false);
         } else if (strncmp_2("italic", str, MinSize(len, 9)) == 0) {
-            Scaleform_GFx_AS3_Value_SetBool(&italic, true);
+            Scaleform_GFx_AS3_Value_SetBool(&mItalic, true);
         }
     } else if (strcmp(name, "fontWeight") == 0) {
         if (strncmp_2("normal", str, MinSize(len, 6)) == 0) {
-            Scaleform_GFx_AS3_Value_SetBool(&bold, false);
+            Scaleform_GFx_AS3_Value_SetBool(&mBold, false);
         } else if (strncmp_2("bold", str, MinSize(len, 4)) == 0) {
-            Scaleform_GFx_AS3_Value_SetBool(&bold, true);
+            Scaleform_GFx_AS3_Value_SetBool(&mBold, true);
         }
     } else if (strcmp(name, "kerning") == 0) {
         if (strncmp_2("false", str, MinSize(len, 5)) == 0) {
-            Scaleform_GFx_AS3_Value_SetBool(&kerning, false);
+            Scaleform_GFx_AS3_Value_SetBool(&mKerning, false);
         } else if (strncmp_2("true", str, MinSize(len, 4)) == 0) {
-            Scaleform_GFx_AS3_Value_SetBool(&kerning, true);
+            Scaleform_GFx_AS3_Value_SetBool(&mKerning, true);
         }
     } else if (strcmp(name, "leading") == 0) {
         float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
-        Scaleform_GFx_AS3_Value_SetNumber(&leading, v);
+        Scaleform_GFx_AS3_Value_SetNumber(&mLeading, v);
     } else if (strcmp(name, "letterSpacing") == 0) {
         float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
-        Scaleform_GFx_AS3_Value_SetNumber(&letterSpacing, v);
+        Scaleform_GFx_AS3_Value_SetNumber(&mLetterSpacing, v);
     } else if (strcmp(name, "marginLeft") == 0) {
         float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
-        Scaleform_GFx_AS3_Value_SetNumber(&marginLeft, v);
+        Scaleform_GFx_AS3_Value_SetNumber(&mLeftMargin, v);
     } else if (strcmp(name, "marginRight") == 0) {
         float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
-        Scaleform_GFx_AS3_Value_SetNumber(&marginRight, v);
+        Scaleform_GFx_AS3_Value_SetNumber(&mRightMargin, v);
     } else if (strcmp(name, "textAlign") == 0) {
-        Scaleform_GFx_AS3_Value_Assign_AS3_All(&textAlign, val);
+        Scaleform_GFx_AS3_Value_Assign_AS3_All(&mAlign, val);
     } else if (strcmp(name, "textDecoration") == 0) {
         if (strncmp_2("none", str, MinSize(len, 4)) == 0) {
-            Scaleform_GFx_AS3_Value_SetBool(&underline, false);
+            Scaleform_GFx_AS3_Value_SetBool(&mUnderline, false);
         } else if (strncmp_2("underline", str, MinSize(len, 9)) == 0) {
-            Scaleform_GFx_AS3_Value_SetBool(&underline, true);
+            Scaleform_GFx_AS3_Value_SetBool(&mUnderline, true);
         }
     } else if (strcmp(name, "textIndent") == 0) {
         float v = static_cast<float>(Scaleform_SFstrtod(str, &temp));
-        Scaleform_GFx_AS3_Value_SetNumber(&textIndent, v);
+        Scaleform_GFx_AS3_Value_SetNumber(&mIndent, v);
     }
 
     Scaleform_StringBuffer_dtor(&buff);
@@ -1968,18 +1968,18 @@ class TextField
 public:
     void restrictSet(const Value& result, const ASString& value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58;
-    GFx::TextField* pField;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    uint64_t VMRef, pImpl_pObject, unk50, pLoaderInfo;
+    GFx::TextField* pDispObj;
 };
 
 // src: STRING "restrict" (property setter of the ActionScript class flash.text.TextField)
 void TextField::restrictSet(const Value&, const ASString& value)
 {
     if (value.IsEmpty())
-        pField->ClearRestrict();
+        pDispObj->ClearRestrict();
     else
-        pField->SetRestrict(value);
+        pDispObj->SetRestrict(value);
 }
 
 }
@@ -2004,7 +2004,7 @@ public:
     void Assign(const Value& other);
     void Assign(const ASString& text);
 
-    uint64_t unk00, unk08, unk10, unk18;
+    uint64_t unk00, Bonus, unk10, unk18;
 };
 
 namespace Instances {
@@ -2015,20 +2015,20 @@ class TextFormat
 public:
     void rightMarginGet(Value& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198;
-    Value rightMargin;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    uint64_t unk40, mAlign_Bonus, unk50, unk58, unk60, mBlockIndent_Bonus, unk70, unk78;
+    uint64_t unk80, mBullet_Bonus, unk90, unk98, unkA0, mBold_Bonus, unkB0, unkB8;
+    uint64_t unkC0, mColor_Bonus, unkD0, unkD8, unkE0, mFont_Bonus, unkF0, unkF8;
+    uint64_t unk100, mItalic_Bonus, unk110, unk118, unk120, mIndent_Bonus, unk130, unk138;
+    uint64_t unk140, mKerning_Bonus, unk150, unk158, unk160, mLeading_Bonus, unk170, unk178;
+    uint64_t unk180, mLeftMargin_Bonus, unk190, unk198;
+    Value mRightMargin;
 };
 
 // src: STRING "rightMargin" (property getter of the ActionScript class flash.text.TextFormat)
 void TextFormat::rightMarginGet(Value& result)
 {
-    result.Assign(rightMargin);
+    result.Assign(mRightMargin);
 }
 
 }
@@ -2120,16 +2120,16 @@ struct TargetObject {
     uint64_t unk_field_2;
     uint64_t unk_field_3;
     uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    void* unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    void* pUserDataHolder;
+    uint64_t VMRef;
+    uint64_t pImpl_pObject;
     uint64_t unk_field_a;
-    uint64_t unk_field_b;
-    uint64_t unk_field_c;
-    uint64_t unk_field_d;
-    uint64_t unk_field_e;
+    uint64_t pLoaderInfo;
+    uint64_t pDispObj;
+    uint64_t pReleaseProxy;
+    uint64_t pContextMenu;
     void* unk_field_f;
 };
 
@@ -2166,7 +2166,7 @@ struct Arg1;
 struct TextField
 {
 	char pad00[0x60];
-	unsigned __int64 u60;
+	unsigned __int64 pDispObj;
     void selectableGet(Arg1* apArg1);
 };
 
@@ -2179,7 +2179,7 @@ unsigned char Scaleform_GFx_TextField_IsSelectable(unsigned __int64);
 
 void TextField::selectableGet(Arg1* result)
 {
-	unsigned char u602 = Scaleform_GFx_TextField_IsSelectable(u60);
+	unsigned char u602 = Scaleform_GFx_TextField_IsSelectable(pDispObj);
 	unsigned __int64 v0 = u602;
 	result->u0 = (unsigned char)v0;
 }
@@ -2209,15 +2209,15 @@ class TextField
 public:
     void selectableSet(const Value& result, bool value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58;
-    GFx::TextField* pTextField;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    uint64_t VMRef, pImpl_pObject, unk50, pLoaderInfo;
+    GFx::TextField* pDispObj;
 };
 
 // src: STRING "selectable" (property setter of the ActionScript class flash.text.TextField)
 void TextField::selectableSet(const Value&, bool value)
 {
-    pTextField->SetSelectable(value);
+    pDispObj->SetSelectable(value);
 }
 
 }
@@ -2239,14 +2239,14 @@ struct TextField {
     uint64_t unk_field_3;
     uint64_t unk_field_4;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    uint64_t VMRef;
+    uint64_t pImpl_pObject;
     uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    void* member;
+    uint64_t pLoaderInfo;
+    void* pDispObj;
     void selectionBeginIndexGet(void* out_ptr);
 };
 
@@ -2269,14 +2269,14 @@ struct TextField {
     uint64_t unk_field_3;
     uint64_t unk_field_4;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    uint64_t VMRef;
+    uint64_t pImpl_pObject;
     uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    void* member;
+    uint64_t pLoaderInfo;
+    void* pDispObj;
     void selectionEndIndexGet(void* out_ptr);
 };
 
@@ -2314,11 +2314,11 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelected(const Snapshot
 // @f4 0x1423b7d40  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1163
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection {
 namespace Scaleform { namespace GFx { class TextField { public: void SetSelection(int64_t, int64_t); }; }}
-struct Record { unsigned char unknown[0x60]; Scaleform::GFx::TextField* field; };
+struct Scaleform_GFx_AS3_Instances_fl_text_TextField { unsigned char unknown[0x60]; Scaleform::GFx::TextField* pDispObj; };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection(Record* self, void*, long beginIndex, long endIndex)
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection(Scaleform_GFx_AS3_Instances_fl_text_TextField* self, void*, long beginIndex, long endIndex)
 {
-    self->field->SetSelection(beginIndex, endIndex);
+    self->pDispObj->SetSelection(beginIndex, endIndex);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection
 
@@ -2359,20 +2359,20 @@ struct String
 // Interned script string node.
 struct ASStringNode
 {
-    const char* text;
-    void* manager;
+    const char* pData;
+    void* pManager;
     void* nextAlloc;
-    uint32_t refCount;
-    uint32_t hashFlags;
-    uint32_t size;
+    uint32_t RefCount;
+    uint32_t HashFlags;
+    uint32_t Size;
 };
 
 struct ASString
 {
-    ASStringNode* node;
+    ASStringNode* pNode;
 
-    const char* ToCStr() const { return node->text; }
-    uint32_t GetSize() const { return node->size; }
+    const char* ToCStr() const { return pNode->pData; }
+    uint32_t GetSize() const { return pNode->Size; }
 };
 
 struct ScriptObject;
@@ -2380,12 +2380,12 @@ struct ScriptObject;
 // Script value: kind in the low five bits of the flags word.
 struct Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    uint64_t unk08;
+    uint64_t Bonus;
     ScriptObject* object;
 
-    uint32_t GetKind() const { return flags & 0x1f; }
+    uint32_t GetKind() const { return Flags & 0x1f; }
     bool IsObject() const { return GetKind() >= 12 && GetKind() <= 15; }
     bool IsNull() const { return (IsObject() || GetKind() == 10) && object == 0; }
 };
@@ -2608,7 +2608,7 @@ struct LookupInterface
 struct LookupMap
 {
     char pad0[0x6D];
-    unsigned char m_ucInterfaceIndex;  // +0x6D
+    unsigned char AvmObjOffset;  // +0x6D
 };
 
 // The owner of the map.
@@ -2616,7 +2616,7 @@ struct LookupMap
 struct LookupOwner
 {
     char pad0[0x60];
-    LookupMap* m_pField60;  // +0x60
+    LookupMap* pDispObj;  // +0x60
 };
 
 // The object the interface resolves to (base sub-object at +0x38).
@@ -2639,7 +2639,7 @@ struct LookupRecord
 // src: reasoned name
 struct LookupResult
 {
-    void* m_pField0;  // +0x00
+    void* pObject;  // +0x00
 };
 
 // Resolves the record from the object.  src: reasoned name
@@ -2652,10 +2652,10 @@ extern "C" void Scaleform_GFx_AS3_SPtr_operator_assign_StyleSheet(LookupResult* 
 // src: reasoned name
 LookupResult* Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All(LookupOwner* self, LookupResult* out)
 {
-    out->m_pField0 = NULL;
+    out->pObject = NULL;
 
-    LookupMap* map = self->m_pField60;
-    LookupInterface* iface = (LookupInterface*)((char*)map + (size_t)map->m_ucInterfaceIndex * 4);
+    LookupMap* map = self->pDispObj;
+    LookupInterface* iface = (LookupInterface*)((char*)map + (size_t)map->AvmObjOffset * 4);
     void* entry = iface->GetEntry();
 
     LookupTarget* target = NULL;
@@ -2871,7 +2871,7 @@ public:
     void CollectUrlZones();
     void UpdateUrlStyles();
     Render::Text::DocView* GetDocument() const { return pDocument; }
-    void SetStyleSheetChanged() { TextFlags |= StyleSheetChanged; }
+    void SetStyleSheetChanged() { Flags |= StyleSheetChanged; }
 
     AvmDisplayObjBase* GetAvmObj()
     {
@@ -2886,7 +2886,7 @@ private:
     unsigned char textState[0x72];
     Render::Text::DocView* pDocument;
     unsigned char documentState[0x14];
-    unsigned TextFlags;
+    unsigned Flags;
 };
 
 namespace AS3 {
@@ -2952,7 +2952,7 @@ struct CSSHolder : GFx::TextField::CSSHolderBase {
 
 class TextField {
     unsigned char objectState[0x60];
-    GFx::TextField* pTextField;
+    GFx::TextField* pDispObj;
 
 public:
     void styleSheetSet(const Value&, StyleSheet* styleSheet);
@@ -2961,7 +2961,7 @@ public:
 // src: PC_PDB_2019 0x1423b83b0
 void TextField::styleSheetSet(const Value&, StyleSheet* value)
 {
-    GFx::TextField* field = pTextField;
+    GFx::TextField* field = pDispObj;
     AvmTextField* avm = static_cast<AvmTextField*>(field->GetAvmObj()->ToAvmInteractiveObjBase());
     if (value) {
         if (!field->GetCSSData()) {
@@ -3009,17 +3009,17 @@ extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* objec
 
 // A refcounted object: the count and flag bits share the word at +0x20.
 // src: reasoned name
-struct TaggedObject
+struct Scaleform_GFx_AS3_RefCountBaseGC_328
 {
     uint8_t unknown000[0x20];   // 0x000
-    uint32_t countAndFlags;     // 0x020
+    uint32_t RefCount;     // 0x020
 };
 
 // The object that owns a tagged reference slot at +0x200.  src: reasoned name
 struct TextFormat
 {
     uint8_t unknown000[0x200];  // 0x000
-    void* slot;                 // 0x200
+    void* mTabStops;                 // 0x200
     void tabStopsGet(layout::AS3_SPtr_Array* other);
 };
 
@@ -3027,11 +3027,11 @@ struct TextFormat
 // new object and releasing the slot's old value.  src: reasoned name
 void TextFormat::tabStopsGet(layout::AS3_SPtr_Array* result)
 {
-    if (&slot != reinterpret_cast<void**>(result)) {
-        void* current = slot;
+    if (&mTabStops != reinterpret_cast<void**>(result)) {
+        void* current = mTabStops;
         if (current != NULL) {
-            TaggedObject* object = (TaggedObject*)current;
-            object->countAndFlags = (object->countAndFlags + 1) & 0x8fbfffff;
+            Scaleform_GFx_AS3_RefCountBaseGC_328* object = (Scaleform_GFx_AS3_RefCountBaseGC_328*)current;
+            object->RefCount = (object->RefCount + 1) & 0x8fbfffff;
         }
 
         void* value = result->pObject;
@@ -3039,15 +3039,15 @@ void TextFormat::tabStopsGet(layout::AS3_SPtr_Array* result)
             if (((uintptr_t)value & 1) != 0) {
                 result->pObject = reinterpret_cast<Array*>((void*)((uintptr_t)value - 1));
             } else {
-                TaggedObject* object = (TaggedObject*)value;
-                if ((object->countAndFlags & 0x3fffff) != 0) {
-                    object->countAndFlags = object->countAndFlags - 1;
+                Scaleform_GFx_AS3_RefCountBaseGC_328* object = (Scaleform_GFx_AS3_RefCountBaseGC_328*)value;
+                if ((object->RefCount & 0x3fffff) != 0) {
+                    object->RefCount = object->RefCount - 1;
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
                 }
             }
         }
 
-        result->pObject = reinterpret_cast<Array*>(slot);
+        result->pObject = reinterpret_cast<Array*>(mTabStops);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr
@@ -3080,21 +3080,21 @@ class TextFormat
 public:
     void tabStopsSet(const Value& result, fl::Array* value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1A0, unk1A8, unk1B0, unk1B8;
-    uint64_t unk1C0, unk1C8, unk1D0, unk1D8, unk1E0, unk1E8, unk1F0, unk1F8;
-    SPtr<fl::Array> tabStops;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    uint64_t unk40, mAlign_Bonus, unk50, unk58, unk60, mBlockIndent_Bonus, unk70, unk78;
+    uint64_t unk80, mBullet_Bonus, unk90, unk98, unkA0, mBold_Bonus, unkB0, unkB8;
+    uint64_t unkC0, mColor_Bonus, unkD0, unkD8, unkE0, mFont_Bonus, unkF0, unkF8;
+    uint64_t unk100, mItalic_Bonus, unk110, unk118, unk120, mIndent_Bonus, unk130, unk138;
+    uint64_t unk140, mKerning_Bonus, unk150, unk158, unk160, mLeading_Bonus, unk170, unk178;
+    uint64_t unk180, mLeftMargin_Bonus, unk190, unk198, unk1A0, mRightMargin_Bonus, unk1B0, unk1B8;
+    uint64_t unk1C0, mLetterSpacing_Bonus, unk1D0, unk1D8, unk1E0, mSize_Bonus, unk1F0, unk1F8;
+    SPtr<fl::Array> mTabStops;
 };
 
 // src: STRING "tabStops" (property setter of the ActionScript class flash.text.TextFormat)
 void TextFormat::tabStopsSet(const Value&, fl::Array* value)
 {
-    tabStops.SetPtr(value);
+    mTabStops.SetPtr(value);
 }
 
 }
@@ -3233,7 +3233,7 @@ public:
     void Assign(const Value& other);
     void Assign(const ASString& text);
 
-    uint64_t unk00, unk08, unk10, unk18;
+    uint64_t unk00, Bonus, unk10, unk18;
 };
 
 namespace Instances {
@@ -3244,22 +3244,22 @@ class TextFormat
 public:
     void targetSet(const Value& result, const ASString& value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1A0, unk1A8, unk1B0, unk1B8;
-    uint64_t unk1C0, unk1C8, unk1D0, unk1D8, unk1E0, unk1E8, unk1F0, unk1F8;
-    uint64_t unk200;
-    Value target;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    uint64_t unk40, mAlign_Bonus, unk50, unk58, unk60, mBlockIndent_Bonus, unk70, unk78;
+    uint64_t unk80, mBullet_Bonus, unk90, unk98, unkA0, mBold_Bonus, unkB0, unkB8;
+    uint64_t unkC0, mColor_Bonus, unkD0, unkD8, unkE0, mFont_Bonus, unkF0, unkF8;
+    uint64_t unk100, mItalic_Bonus, unk110, unk118, unk120, mIndent_Bonus, unk130, unk138;
+    uint64_t unk140, mKerning_Bonus, unk150, unk158, unk160, mLeading_Bonus, unk170, unk178;
+    uint64_t unk180, mLeftMargin_Bonus, unk190, unk198, unk1A0, mRightMargin_Bonus, unk1B0, unk1B8;
+    uint64_t unk1C0, mLetterSpacing_Bonus, unk1D0, unk1D8, unk1E0, mSize_Bonus, unk1F0, unk1F8;
+    uint64_t mTabStops;
+    Value mTarget;
 };
 
 // src: STRING "target" (property setter of the ActionScript class flash.text.TextFormat)
 void TextFormat::targetSet(const Value&, const ASString& value)
 {
-    target.Assign(value);
+    mTarget.Assign(value);
 }
 
 }
@@ -3281,14 +3281,14 @@ struct TextField {
     uint64_t unk_field_3;
     uint64_t unk_field_4;
     uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    uint64_t VMRef;
+    uint64_t pImpl_pObject;
     uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    void* member;
+    uint64_t pLoaderInfo;
+    void* pDispObj;
     void textColorGet(void* out_ptr);
 };
 
@@ -3314,11 +3314,11 @@ public:
 };
 }}
 #endif
-struct Binding { unsigned char unknown[0x60]; Scaleform::GFx::TextField* field; };
+struct Scaleform_GFx_AS3_Instances_fl_text_TextField { unsigned char unknown[0x60]; Scaleform::GFx::TextField* pDispObj; };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorSet(Binding* self, void*, unsigned long value)
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorSet(Scaleform_GFx_AS3_Instances_fl_text_TextField* self, void*, unsigned long value)
 {
-    self->field->SetTextColor(value);
+    self->pDispObj->SetTextColor(value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_textColorSet
 #pragma pop_macro("F4_TEXT_FIELD_DECL")
@@ -3335,7 +3335,7 @@ struct Block
 struct RefObject
 {
     uint8_t unk00[0x18];
-    long refCount;
+    long RefCount;
 };
 
 struct LocalRef
@@ -3373,15 +3373,15 @@ struct StringManager
 struct VM
 {
     uint8_t unk00[0x10];
-    StringManager* subC;
+    StringManager* StringManagerRef;
     uint8_t ArenaIsEmpty[0x18];
-    MemoryHeap* provider;
+    MemoryHeap* MHeap;
 };
 
 struct Traits
 {
     uint8_t unk00[0x80];
-    VM* subB;
+    VM* pVM;
 };
 
 struct StaticText
@@ -3425,10 +3425,10 @@ void StaticText::textGet(RefObject** out)
     Traits* subA = pTraits;
     void* data60 = pDispObj;
     StaticText* savedSelf = this;
-    VM* subB = subA->subB;
+    VM* subB = subA->pVM;
     RefObject** outSlot = out;
 
-    MemoryHeap* provider = subB->provider;
+    MemoryHeap* provider = subB->MHeap;
     void* found = provider->find(0x28, 0);
 
     StaticTextSnapshotData* record;
@@ -3440,8 +3440,8 @@ void StaticText::textGet(RefObject** out)
     Scaleform_GFx_StaticTextSnapshotData_Add(record, data60);
     void* context = Scaleform_GFx_StaticTextSnapshotData_GetCharCount(record);
 
-    VM* subB2 = savedSelf->pTraits->subB;
-    StringManager* subC = subB2->subC;
+    VM* subB2 = savedSelf->pTraits->pVM;
+    StringManager* subC = subB2->StringManagerRef;
     LocalRef local;
     LocalRef* result = Scaleform_GFx_StaticTextSnapshotData_GetSubString(record, &local, 0, context, true);
 
@@ -3449,15 +3449,15 @@ void StaticText::textGet(RefObject** out)
     Block* block = (Block*)(result->tag & ~3ull);
     RefObject* fresh = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(factory, &block->unk0c, block->handle & 0x7fffffffffffffffULL);
 
-    fresh->refCount += 2;
+    fresh->RefCount += 2;
     RefObject* previous = *outSlot;
-    if (--previous->refCount != 0)
+    if (--previous->RefCount != 0)
     {
     }
     else
         Scaleform_GFx_ASStringNode_ReleaseNode(previous);
     *outSlot = fresh;
-    if (--fresh->refCount != 0)
+    if (--fresh->RefCount != 0)
     {
     }
     else
@@ -3491,13 +3491,13 @@ struct TextField { char pad00[0x60]; layout::Ptr_DisplayObject pDispObj; };   //
 // AS3 text field string node: data at 0x00, manager 0x08,
 // lower|next at 0x10, refcount at 0x18 // src: PDB 1.10.155
 struct ASStringNode {
-    const char     *data;
-    void           *manager;
+    const char     *pData;
+    void           *pManager;
     union {
         ASStringNode *lower;
         ASStringNode *next;
     };
-    unsigned int   refCount;
+    unsigned int   RefCount;
 };
 
 // Scaleform::GFx::ASString holds the wrapped node at pNode // src: PDB 1.10.155
@@ -3516,14 +3516,14 @@ void __fastcall Scaleform_GFx_AS3_Instances_fl_text_TextField_textGet(TextField*
     ASString *textOut =
         Scaleform_GFx_TextField_GetText(pTextField->pDispObj.pObject, &textLocal, false);
     ASStringNode *pNode = textOut->pNode;
-    ++pNode->refCount;
+    ++pNode->RefCount;
     ASStringNode *oldNode = result->pNode;
-    if (--oldNode->refCount == 0) {
+    if (--oldNode->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(oldNode);
     }
     result->pNode = pNode;
     ASStringNode *tempNode = textLocal.pNode;
-    if (--tempNode->refCount == 0) {
+    if (--tempNode->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(tempNode);
     }
 }
@@ -3541,14 +3541,14 @@ struct TextField {
     uint64_t unk_0x10;
     uint64_t unk_0x18;
     uint64_t unk_0x20;
-    uint64_t unk_0x28;
-    uint64_t unk_0x30;
-    uint64_t unk_0x38;
-    uint64_t unk_0x40;
-    uint64_t unk_0x48;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    uint64_t VMRef;
+    uint64_t pImpl_pObject;
     uint64_t unk_0x50;
-    uint64_t unk_0x58;
-    void* member_0x60;
+    uint64_t pLoaderInfo;
+    void* pDispObj;
     void textHeightGet(double* out_ptr);
 };
 
@@ -3731,14 +3731,14 @@ struct TextField {
     uint64_t unk_0x10;
     uint64_t unk_0x18;
     uint64_t unk_0x20;
-    uint64_t unk_0x28;
-    uint64_t unk_0x30;
-    uint64_t unk_0x38;
-    uint64_t unk_0x40;
-    uint64_t unk_0x48;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
+    uint64_t VMRef;
+    uint64_t pImpl_pObject;
     uint64_t unk_0x50;
-    uint64_t unk_0x58;
-    void* member_0x60;
+    uint64_t pLoaderInfo;
+    void* pDispObj;
     void textWidthGet(double* out_ptr);
 };
 
@@ -3879,7 +3879,7 @@ class Value {
 public:
     unsigned int Flags;
     unsigned int pad04;
-    void* VWeak;
+    void* Bonus;
     Object* VObj;
     void* VObj2;
 };
@@ -3933,7 +3933,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_typeGet {
 struct Obj
 {
     char pad00[0x18];
-    int refCount;
+    int RefCount;
 };
 
 struct StringManager
@@ -3963,22 +3963,22 @@ struct TextField
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_typeGet(Obj** out);
 
     char pad00[0x28];
-    Traits* mid;             // 0x28
+    Traits* pTraits;             // 0x28
     char pad30[0x30];
-    void* source;                   // 0x60
+    void* pDispObj;                   // 0x60
 };
 
 void TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_typeGet(Obj** out)
 {
-    StringManager* pool = mid->pVM->StringManagerRef;
-    const char* name = Scaleform_GFx_TextField_IsReadOnly(source) ? "dynamic" : "input";
+    StringManager* pool = pTraits->pVM->StringManagerRef;
+    const char* name = Scaleform_GFx_TextField_IsReadOnly(pDispObj) ? "dynamic" : "input";
     Obj* result = Scaleform_GFx_ASStringManager_CreateConstStringNode(pool->pStringManager, name, strlen(name), 0);
-    result->refCount += 2;
+    result->RefCount += 2;
     Obj* old = *out;
-    if (--old->refCount == 0)
+    if (--old->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(old);
     *out = result;
-    if (--result->refCount == 0)
+    if (--result->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_typeGet
@@ -3991,23 +3991,23 @@ struct Flags
     uint16_t flags;                 // 0xa0
 };
 
-struct Part
+struct Scaleform_Render_Text_DocView
 {
     char pad00[0xd8];
-    Flags* flagsOwner;    // 0xd8
+    Flags* pEditorKit;    // 0xd8
     char pad0e0[0x14b - 0xe0];
-    uint8_t stateFlags;             // 0x14b
+    uint8_t RTFlags;             // 0x14b
 };
 
 struct Target
 {
     char pad00[0xe0];
-    Part* part;           // 0xe0
+    Scaleform_Render_Text_DocView* part;           // 0xe0
 };
 
-struct Temp
+struct Scaleform_Ptr_Scaleform_GFx_Text_EditorKit
 {
-    void* object;                   // 0x00
+    void* pObject;                   // 0x00
 };
 
 struct Message
@@ -4016,7 +4016,7 @@ struct Message
 };
 
 bool Scaleform_GFx_TextField_HasStyleSheet(Target* target) throw();
-Flags** Scaleform_GFx_TextField_CreateEditorKit(Target* target, Temp* temp) throw();
+Flags** Scaleform_GFx_TextField_CreateEditorKit(Target* target, Scaleform_Ptr_Scaleform_GFx_Text_EditorKit* temp) throw();
 void Scaleform_RefCountImpl_Release(void* object) throw();
 
 struct TextField
@@ -4024,16 +4024,16 @@ struct TextField
     void Scaleform_GFx_AS3_Instances_fl_text_TextField_typeSet(void* unused, Message** message);
 
     char pad00[0x60];
-    Target* target;       // 0x60
+    Target* pDispObj;       // 0x60
 };
 
 void TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_typeSet(void* result, Message** value)
 {
     const char* name = (*value)->name;
-    Target* t = target;
+    Target* t = pDispObj;
     if (strcmp(name, "dynamic") == 0)
     {
-        Flags* f = t->part->flagsOwner;
+        Flags* f = t->part->pEditorKit;
         if (f)
             f->flags |= 1;
     }
@@ -4041,14 +4041,14 @@ void TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_typeSet(void* resu
     {
         if (!Scaleform_GFx_TextField_HasStyleSheet(t))
         {
-            Temp temp;
+            Scaleform_Ptr_Scaleform_GFx_Text_EditorKit temp;
             Flags* f = *Scaleform_GFx_TextField_CreateEditorKit(t, &temp);
-            if (temp.object)
-                Scaleform_RefCountImpl_Release(temp.object);
+            if (temp.pObject)
+                Scaleform_RefCountImpl_Release(temp.pObject);
             f->flags &= 0xfffe;
         }
     }
-    t->part->stateFlags |= 1;
+    t->part->RTFlags |= 1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_typeSet
 
@@ -4157,75 +4157,75 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pTraits;
+    uint64_t DynAttrs;
+    uint64_t pUserDataHolder;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t mAlign_Bonus;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t mBlockIndent_Bonus;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t mBullet_Bonus;
     uint64_t unk90;
     uint64_t unk98;
     uint64_t unka0;
-    uint64_t unka8;
+    uint64_t mBold_Bonus;
     uint64_t unkb0;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
+    uint64_t mColor_Bonus;
     uint64_t unkd0;
     uint64_t unkd8;
     uint64_t unke0;
-    uint64_t unke8;
+    uint64_t mFont_Bonus;
     uint64_t unkf0;
     uint64_t unkf8;
     uint64_t unk100;
-    uint64_t unk108;
+    uint64_t mItalic_Bonus;
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
-    uint64_t unk128;
+    uint64_t mIndent_Bonus;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t mKerning_Bonus;
     uint64_t unk150;
     uint64_t unk158;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t mLeading_Bonus;
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t mLeftMargin_Bonus;
     uint64_t unk190;
     uint64_t unk198;
     uint64_t unk1a0;
-    uint64_t unk1a8;
+    uint64_t mRightMargin_Bonus;
     uint64_t unk1b0;
     uint64_t unk1b8;
     uint64_t unk1c0;
-    uint64_t unk1c8;
+    uint64_t mLetterSpacing_Bonus;
     uint64_t unk1d0;
     uint64_t unk1d8;
     uint64_t unk1e0;
-    uint64_t unk1e8;
+    uint64_t mSize_Bonus;
     uint64_t unk1f0;
     uint64_t unk1f8;
-    uint64_t unk200;
+    uint64_t mTabStops;
     uint64_t unk208;
-    uint64_t unk210;
+    uint64_t mTarget_Bonus;
     uint64_t unk218;
     uint64_t unk220;
     uint64_t unk228;
-    uint64_t unk230;
+    uint64_t mUnderline_Bonus;
     uint64_t unk238;
     uint64_t unk240;
-    Value url;   // 248
+    Value mUrl;   // 248
 };
 }}
 }}}
@@ -4235,10 +4235,10 @@ using namespace Scaleform::GFx::AS3;
 
 // src: PC_PDB_2019 0x1423b8b80
 void Instances::fl_text::TextFormat::urlGet(ASString& result) {
-    if (url.IsNullObject())
+    if (mUrl.IsNullObject())
         result.AssignNode(result.GetManager()->GetNullStringNode());
     else
-        result.AssignNode(url.pNode);
+        result.AssignNode(mUrl.pNode);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_urlGet
 
@@ -4257,7 +4257,7 @@ public:
     void Assign(const Value& other);
     void Assign(const ASString& text);
 
-    uint64_t unk00, unk08, unk10, unk18;
+    uint64_t unk00, Bonus, unk10, unk18;
 };
 
 namespace Instances {
@@ -4268,23 +4268,23 @@ class TextFormat
 public:
     void urlSet(const Value& result, const ASString& value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1A0, unk1A8, unk1B0, unk1B8;
-    uint64_t unk1C0, unk1C8, unk1D0, unk1D8, unk1E0, unk1E8, unk1F0, unk1F8;
-    uint64_t unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    uint64_t unk40, mAlign_Bonus, unk50, unk58, unk60, mBlockIndent_Bonus, unk70, unk78;
+    uint64_t unk80, mBullet_Bonus, unk90, unk98, unkA0, mBold_Bonus, unkB0, unkB8;
+    uint64_t unkC0, mColor_Bonus, unkD0, unkD8, unkE0, mFont_Bonus, unkF0, unkF8;
+    uint64_t unk100, mItalic_Bonus, unk110, unk118, unk120, mIndent_Bonus, unk130, unk138;
+    uint64_t unk140, mKerning_Bonus, unk150, unk158, unk160, mLeading_Bonus, unk170, unk178;
+    uint64_t unk180, mLeftMargin_Bonus, unk190, unk198, unk1A0, mRightMargin_Bonus, unk1B0, unk1B8;
+    uint64_t unk1C0, mLetterSpacing_Bonus, unk1D0, unk1D8, unk1E0, mSize_Bonus, unk1F0, unk1F8;
+    uint64_t mTabStops, unk208, mTarget_Bonus, unk218, unk220, unk228, mUnderline_Bonus, unk238;
     uint64_t unk240;
-    Value url;
+    Value mUrl;
 };
 
 // src: STRING "url" (property setter of the ActionScript class flash.text.TextFormat)
 void TextFormat::urlSet(const Value&, const ASString& value)
 {
-    url.Assign(value);
+    mUrl.Assign(value);
 }
 
 }
@@ -4297,13 +4297,13 @@ void TextFormat::urlSet(const Value&, const ASString& value)
 // @f4 0x1423b8bf0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:841
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_useRichTextClipboardGet {
 struct Data { unsigned char unknown[0xfc]; unsigned flags; };
-    struct TextField { unsigned char unknown[0x60]; Data* data;
+    struct TextField { unsigned char unknown[0x60]; Data* pDispObj;
     void useRichTextClipboardGet(unsigned char* result) const;
 };
 
 void TextField::useRichTextClipboardGet(unsigned char* result) const
 {
-    *result = (data->flags & 0x100u) != 0;
+    *result = (pDispObj->flags & 0x100u) != 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_useRichTextClipboardGet
 
@@ -4335,8 +4335,8 @@ public:
 class TextDocView
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, pDocument, pFontManager, pDocumentListener, pHighlight, pImageSubstitutor, BeginSelection;
+    uint64_t EndSelection, unk48, mLineBuffer_Lines_Data_Data, mLineBuffer_Lines_Data_Size, mLineBuffer_Lines_Data_Policy, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
     uint64_t unkC0, unkC8, unkD0;
     EditorKit* pEditorKit;
@@ -4347,25 +4347,25 @@ class TextField
 public:
     enum { Flag_RichClipboard = 0x100 };
 
-    bool UsesRichClipboard() const { return (flags >> 8) & 1; }
+    bool UsesRichClipboard() const { return (Flags >> 8) & 1; }
     void SetUseRichClipboard(bool enabled)
     {
         if (enabled)
-            flags |= Flag_RichClipboard;
+            Flags |= Flag_RichClipboard;
         else
-            flags &= ~Flag_RichClipboard;
+            Flags &= ~Flag_RichClipboard;
         if (pDocument->pEditorKit)
             pDocument->pEditorKit->SetRichClipboard(UsesRichClipboard());
     }
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8;
+    uint64_t unk00, unk08, pWeakProxy, unk18, pASRoot, unk28, unk30, unk38;
+    uint64_t unk40, pRenNode, pGeomData, pPerspectiveData, pIndXFormData, unk68, pNameHandle, unk78;
+    uint64_t pScrollRect, unk88, pPlayNext, pPlayPrev, unkA0, pPlayPrevOpt, pDefImpl, unkB8;
+    uint64_t unkC0, pDisplayCallback, DisplayCallbackUserPtr, pDef;
     TextDocView* pDocument;
-    uint64_t unkE8, unkF0;
-    uint32_t unkF8;
-    uint32_t flags;
+    uint64_t pBinding, pFilters;
+    uint32_t Alignment;
+    uint32_t Flags;
 };
 
 namespace AS3 {
@@ -4380,15 +4380,15 @@ class TextField
 public:
     void useRichTextClipboardSet(const Value& result, bool value);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58;
-    GFx::TextField* pField;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    uint64_t VMRef, pImpl_pObject, unk50, pLoaderInfo;
+    GFx::TextField* pDispObj;
 };
 
 // src: STRING "useRichTextClipboard" (property setter of the ActionScript class flash.text.TextField)
 void TextField::useRichTextClipboardSet(const Value&, bool value)
 {
-    pField->SetUseRichClipboard(value);
+    pDispObj->SetUseRichClipboard(value);
 }
 
 }
@@ -4408,23 +4408,23 @@ class TextDocumentView
 {
 public:
     enum { Flag_WordWrap = 0x08 };
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, pDocument, pFontManager, pDocumentListener, pHighlight, pImageSubstitutor, BeginSelection;
+    uint64_t EndSelection, unk48, mLineBuffer_Lines_Data_Data, mLineBuffer_Lines_Data_Size, mLineBuffer_Lines_Data_Policy, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
+    uint64_t unkC0, unkC8, unkD0, pEditorKit, unkE0, unkE8, unkF0, unkF8;
+    uint64_t unk100, unk108, unk110, Filter_ShadowParams_Colors, unk120, unk128, pLog, unk138;
     uint64_t unk140;
-    uint8_t flags;
+    uint8_t Flags;
 };
 
 // The text field on the stage that belongs to the ActionScript object.
 class TextField
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    uint64_t unkC0, unkC8, unkD0, unkD8;
+    uint64_t unk00, unk08, pWeakProxy, unk18, pASRoot, unk28, unk30, unk38;
+    uint64_t unk40, pRenNode, pGeomData, pPerspectiveData, pIndXFormData, unk68, pNameHandle, unk78;
+    uint64_t pScrollRect, unk88, pPlayNext, pPlayPrev, unkA0, pPlayPrevOpt, pDefImpl, unkB8;
+    uint64_t unkC0, pDisplayCallback, DisplayCallbackUserPtr, pDef;
     TextDocumentView* pDocument;
 };
 
@@ -4438,15 +4438,15 @@ class TextField
 public:
     void wordWrapGet(bool& result);
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58;
-    GFx::TextField* pTextField;
+    uint64_t unk00, unk08, unk10, unk18, unk20, pTraits, DynAttrs, pUserDataHolder;
+    uint64_t VMRef, pImpl_pObject, unk50, pLoaderInfo;
+    GFx::TextField* pDispObj;
 };
 
 // src: STRING "wordWrap" (property getter of the ActionScript class flash.text.TextField)
 void TextField::wordWrapGet(bool& result)
 {
-    result = (pTextField->pDocument->flags & TextDocumentView::Flag_WordWrap) != 0;
+    result = (pDispObj->pDocument->Flags & TextDocumentView::Flag_WordWrap) != 0;
 }
 
 }

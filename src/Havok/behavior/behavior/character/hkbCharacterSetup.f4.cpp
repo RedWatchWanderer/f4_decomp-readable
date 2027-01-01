@@ -21,7 +21,7 @@ public:
     hkCriticalSection(int spinCount) throw();
     static void* operator new(size_t nbytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)nbytes); }
     static void operator delete(void*) {}
-    char data[0x28];
+    char m_section[0x28];
 };
 
 
@@ -193,7 +193,7 @@ public:
 class hkbMirroredSkeletonInfo : public hkReferencedObject
 {
 public:
-    hkQuaternionf m_axisOfMirror;                                    // 0x10
+    hkQuaternionf m_mirrorAxis;                                    // 0x10
     hkArray<short, hkContainerHeapAllocator> m_bonePairMap;          // 0x20
     hkArray<short, hkContainerHeapAllocator> m_partitionPairMap;     // 0x30
 };
@@ -242,7 +242,7 @@ hkaMirroredSkeleton const* hkbCharacterSetup::getMirroredSkeleton() const
                 q->setPartitionPairMap(info->m_partitionPairMap.begin(), info->m_partitionPairMap.getSize());
                 m_mirroredSkeleton->setBonePairMap(info->m_bonePairMap.begin(), info->m_bonePairMap.getSize());
 
-                const hkQuaternionf axis = info->m_axisOfMirror;
+                const hkQuaternionf axis = info->m_mirrorAxis;
                 m_mirroredSkeleton->setAllBoneInvariantsFromReferencePose(axis, 0.1f);
             }
         }

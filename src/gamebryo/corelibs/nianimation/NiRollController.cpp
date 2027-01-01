@@ -271,10 +271,10 @@ inline DirectX::XMMATRIX NiMatrixRotationZ(float Angle)
 
 class NiAVObject : public NiObjectNET {
 public:
-    const NiMatrix3& GetRotate() const { return m_kRotate; }
+    const NiMatrix3& GetRotate() const { return m_kLocal_m_Rotate; }
 
     NiNode* m_pkParent;
-    NiMatrix3 m_kRotate;
+    NiMatrix3 m_kLocal_m_Rotate;
 };
 
 
@@ -319,21 +319,21 @@ void NiRollController::Update(NiUpdateData& UpdateData)
 
     NiAVObject* pkTarget = (NiAVObject*)m_pkTarget;
     DirectX::XMMATRIX kRoll = NiMatrixRotationZ(fRoll);
-    DirectX::XMVECTOR kRow0 = NiXform(kRoll.r[0], pkTarget->m_kRotate);
-    DirectX::XMVECTOR kRow1 = NiXform(kRoll.r[1], pkTarget->m_kRotate);
-    DirectX::XMVECTOR kRow2 = NiXform(kRoll.r[2], pkTarget->m_kRotate);
-    pkTarget->m_kRotate.m_pEntry[0][0] = DirectX::XMVectorGetX(kRow0);
-    pkTarget->m_kRotate.m_pEntry[0][1] = DirectX::XMVectorGetY(kRow0);
-    pkTarget->m_kRotate.m_pEntry[0][2] = DirectX::XMVectorGetZ(kRow0);
-    pkTarget->m_kRotate.m_pEntry[0][3] = DirectX::XMVectorGetW(kRow0);
-    pkTarget->m_kRotate.m_pEntry[1][0] = DirectX::XMVectorGetX(kRow1);
-    _mm_store_ss(&pkTarget->m_kRotate.m_pEntry[1][1], _mm_shuffle_ps(kRow1, kRow1, _MM_SHUFFLE(1, 1, 1, 1)));
-    _mm_store_ss(&pkTarget->m_kRotate.m_pEntry[1][2], _mm_shuffle_ps(kRow1, kRow1, _MM_SHUFFLE(2, 2, 2, 2)));
-    _mm_store_ss(&pkTarget->m_kRotate.m_pEntry[1][3], _mm_shuffle_ps(kRow1, kRow1, _MM_SHUFFLE(3, 3, 3, 3)));
-    pkTarget->m_kRotate.m_pEntry[2][0] = DirectX::XMVectorGetX(kRow2);
-    pkTarget->m_kRotate.m_pEntry[2][1] = DirectX::XMVectorGetY(kRow2);
-    pkTarget->m_kRotate.m_pEntry[2][2] = DirectX::XMVectorGetZ(kRow2);
-    pkTarget->m_kRotate.m_pEntry[2][3] = DirectX::XMVectorGetW(kRow2);
+    DirectX::XMVECTOR kRow0 = NiXform(kRoll.r[0], pkTarget->m_kLocal_m_Rotate);
+    DirectX::XMVECTOR kRow1 = NiXform(kRoll.r[1], pkTarget->m_kLocal_m_Rotate);
+    DirectX::XMVECTOR kRow2 = NiXform(kRoll.r[2], pkTarget->m_kLocal_m_Rotate);
+    pkTarget->m_kLocal_m_Rotate.m_pEntry[0][0] = DirectX::XMVectorGetX(kRow0);
+    pkTarget->m_kLocal_m_Rotate.m_pEntry[0][1] = DirectX::XMVectorGetY(kRow0);
+    pkTarget->m_kLocal_m_Rotate.m_pEntry[0][2] = DirectX::XMVectorGetZ(kRow0);
+    pkTarget->m_kLocal_m_Rotate.m_pEntry[0][3] = DirectX::XMVectorGetW(kRow0);
+    pkTarget->m_kLocal_m_Rotate.m_pEntry[1][0] = DirectX::XMVectorGetX(kRow1);
+    _mm_store_ss(&pkTarget->m_kLocal_m_Rotate.m_pEntry[1][1], _mm_shuffle_ps(kRow1, kRow1, _MM_SHUFFLE(1, 1, 1, 1)));
+    _mm_store_ss(&pkTarget->m_kLocal_m_Rotate.m_pEntry[1][2], _mm_shuffle_ps(kRow1, kRow1, _MM_SHUFFLE(2, 2, 2, 2)));
+    _mm_store_ss(&pkTarget->m_kLocal_m_Rotate.m_pEntry[1][3], _mm_shuffle_ps(kRow1, kRow1, _MM_SHUFFLE(3, 3, 3, 3)));
+    pkTarget->m_kLocal_m_Rotate.m_pEntry[2][0] = DirectX::XMVectorGetX(kRow2);
+    pkTarget->m_kLocal_m_Rotate.m_pEntry[2][1] = DirectX::XMVectorGetY(kRow2);
+    pkTarget->m_kLocal_m_Rotate.m_pEntry[2][2] = DirectX::XMVectorGetZ(kRow2);
+    pkTarget->m_kLocal_m_Rotate.m_pEntry[2][3] = DirectX::XMVectorGetW(kRow2);
 }
 }   // namespace ns_NiRollController_Update
 
@@ -369,18 +369,18 @@ namespace ns_NiRollController_ctor {
 struct NiFloatData
 {
     void* vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
-struct NiFloatDataPointer
+struct NiPointer_NiFloatData
 {
-    NiFloatData* object;
+    NiFloatData* m_pObject;
 
     void Init(NiFloatData* data)
     {
-        object = data;
-        if (object)
-            _InterlockedIncrement((long*)&object->refCount);
+        m_pObject = data;
+        if (m_pObject)
+            _InterlockedIncrement((long*)&m_pObject->m_uiRefCount);
     }
 };
 
@@ -389,7 +389,7 @@ struct NiRollController
     const void* vtable;
     char timeControllerData[0x40];
     float lastValue;
-    NiFloatDataPointer floatData;
+    NiPointer_NiFloatData floatData;
 };
 
 extern const void* const NiFloatController_vftable; // NiFloatController vtable
@@ -504,7 +504,7 @@ struct Child
 struct Object
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    Child* m_pkTarget;
 };
 
 struct Node
@@ -517,7 +517,7 @@ extern Node NiAVObject_ms_RTTI;
 
 bool NiRollController_TargetIsRequiredType(Object* object)
 {
-    Child* child = object->unknown038;
+    Child* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->GetRTTI();

@@ -45,7 +45,7 @@ public:
 };
 class __declspec(align(16)) NiMatrix3 {
 public:
-  NiPoint4 entry[3];
+  NiPoint4 m_pEntry[3];
 };
 class NiTransform {
 public:
@@ -131,7 +131,7 @@ public:
   virtual void PostAttachUpdate();
   virtual void OnVisible();
   virtual void AttachChild(NiAVObject *apChild, bool abFirstAvail);
-  long refCount;
+  long m_uiRefCount;
   unsigned char objectState[0x30 - 0xc];
   NiTransform m_kLocal;
   static void *operator new(size_t size) {

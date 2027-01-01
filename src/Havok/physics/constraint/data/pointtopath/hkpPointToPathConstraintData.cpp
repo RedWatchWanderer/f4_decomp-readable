@@ -252,28 +252,28 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* m_path; // +0x40
     uint8_t pad48[0x4];
-    unsigned char m4c; // +0x4c
+    unsigned char m_angularConstrainedDOF; // +0x4c
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
 Object2* hkpPointToPathConstraintData_isValid(Object* apArg1, Object2* apArg2)
 {
-    if (apArg1->m40 != 0)
+    if (apArg1->m_path != 0)
     {
-        if (apArg1->m4c != 0)
+        if (apArg1->m_angularConstrainedDOF != 0)
         {
-            apArg2->m0 = 1;
+            apArg2->m_bool = 1;
             return apArg2;
         }
     }
-    apArg2->m0 = 0;
+    apArg2->m_bool = 0;
     return apArg2;
 }
 

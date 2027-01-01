@@ -30,11 +30,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 // The unit's base traits and class types, as its other functions name them.
@@ -61,27 +61,27 @@ struct ClassTraits
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Flags;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pVM;
+    uint64_t pConstructor;
+    uint64_t pParent;
+    uint64_t pVTable_pObject;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t InitScope_Data_Data;
+    uint64_t InitScope_Data_Size;
+    uint64_t InitScope_Data_Policy;
+    uint64_t InitScope_Data_pHeap;
+    uint64_t ITraits;
 
     ClassTraits(VM* machine)
     {
@@ -101,31 +101,31 @@ struct InstanceTraits
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Flags;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pVM;
+    uint64_t pConstructor;
+    uint64_t pParent;
+    uint64_t pVTable_pObject;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t InitScope_Data_Data;
+    uint64_t InitScope_Data_Size;
+    uint64_t InitScope_Data_Policy;
+    uint64_t InitScope_Data_pHeap;
+    uint64_t Ns;
+    uint64_t CI;
+    uint64_t ImplementsInterfaces_Data_Data;
+    uint64_t ImplementsInterfaces_Data_Size;
+    uint64_t ImplementsInterfaces_Data_Policy;
 };
 
 // The class object: the base class, built by its out-of-line constructor.
@@ -159,7 +159,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
@@ -239,10 +239,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -385,7 +385,7 @@ struct BuiltinStrings
 struct StringManager
 {
     char pad[0x208];
-    BuiltinStrings* builtins;
+    BuiltinStrings* pStringManager;
 };
 
 struct ThunkInfo
@@ -428,7 +428,7 @@ using namespace Scaleform::GFx::AS3;
 
 struct UnboxArgV0_ASString
 {
-    UnboxArgV0_ASString(VM& v, Value& res) throw() : vm(&v), result(&res), r(&vm->StringManagerRef->builtins->node) {}
+    UnboxArgV0_ASString(VM& v, Value& res) throw() : vm(&v), result(&res), r(&vm->StringManagerRef->pStringManager->node) {}
     VM* vm;
     Value* result;
     ASString r;
@@ -522,10 +522,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -827,11 +827,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 struct LocalClassTraits;
@@ -902,7 +902,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLVariables_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) LocalClassTraits(vm));
 
@@ -990,10 +990,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -1137,7 +1137,7 @@ public:
         kWeakRef = 0x200
     };
 
-    Value() : Flags(0), pBonus(0) {}
+    Value() : Flags(0), Bonus(0) {}
     ~Value()
     {
         if (IsRefCounted())
@@ -1168,7 +1168,7 @@ private:
 public:
     uint32_t Flags;
     uint32_t pad04;
-    void* pBonus;
+    void* Bonus;
     Object* pObj;
     void* pV2;
 };
@@ -1556,7 +1556,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct Value;
-struct LocalVM;
+struct Scaleform_GFx_AS3_VM;
 struct ASString;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, CheckResult* cr, int32_t& out);
 extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(const Value* val);
@@ -1569,10 +1569,10 @@ extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* val);
 
 struct ASStringManager;
 struct ASStringNode {
-    uint64_t unk00;
+    uint64_t pData;
     ASStringManager* pManager;
     uint64_t unk10;
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct ASStringManager {
@@ -1586,27 +1586,27 @@ struct ASString {
     ASStringNode* pNode;
 
     __forceinline ASString(ASStringNode* n) : pNode(n) {
-        if (++pNode->refCount == 0) {
+        if (++pNode->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(pNode);
         }
     }
     __forceinline ASString(ASStringNode* n, int) : pNode(n) {
-        ++pNode->refCount;
+        ++pNode->RefCount;
     }
     __forceinline ASString(const ASString& o) : pNode(o.pNode) {
-        ++pNode->refCount;
+        ++pNode->RefCount;
     }
     __forceinline ~ASString() {
         ASStringNode* n = pNode;
-        if (--n->refCount == 0) {
+        if (--n->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(n);
         }
     }
     __forceinline void SetNull() {
         ASStringNode* nn = &pNode->pManager->nullNode;
-        ++nn->refCount;
+        ++nn->RefCount;
         ASStringNode* old = pNode;
-        if (--old->refCount == 0) {
+        if (--old->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(old);
         }
         pNode = nn;
@@ -1628,14 +1628,14 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     VU value;
-    __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
+    __forceinline bool IsWeakRef() const { return (Flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
-        : flags(o.flags), bonus(o.bonus), value(o.value) {
-        if ((int)(o.flags & 0x1Fu) > 9) {
+        : Flags(o.Flags), Bonus(o.Bonus), value(o.value) {
+        if ((int)(o.Flags & 0x1Fu) > 9) {
             if (o.IsWeakRef()) {
                 Scaleform_GFx_AS3_Value_AddRefWeakRef(&o);
             } else {
@@ -1644,7 +1644,7 @@ struct Value {
         }
     }
     __forceinline ~Value() {
-        if ((int)(flags & 0x1Fu) > 9) {
+        if ((int)(Flags & 0x1Fu) > 9) {
             if (IsWeakRef()) {
                 Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
             } else {
@@ -1654,15 +1654,15 @@ struct Value {
     }
 };
 
-struct StringMgrHolder {
+struct Scaleform_GFx_AS3_StringManager {
     uint8_t unk00[0x208];
-    ASStringManager* stringMgr;
+    ASStringManager* pStringManager;
 };
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0x10];
-    StringMgrHolder* strHolder;
+    Scaleform_GFx_AS3_StringManager* StringManagerRef;
     uint8_t unk18[0x90];
-    bool handleException;
+    bool HandleException;
 };
 struct DefArgs1 {
     ASString d1;
@@ -1694,17 +1694,17 @@ typedef void (URLLoader::*MethodPtr)(Value&, const ASString&, const Value&, bool
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc5_Method_fl_net;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
-    __forceinline UnboxBase(LocalVM& v, Value& res) : vm(&v), result(&res) {}
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res) : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     ASString a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
         : UnboxBase(v, res), a1(defs.d1) {
         if (argc > 0) {
-            uint32_t kind = argv[0].flags & 0x1Fu;
+            uint32_t kind = argv[0].Flags & 0x1Fu;
             if ((((kind - 0xCu) <= 3u) || kind == 0xAu) && argv[0].value.vptr.p1 == 0) {
                 a1.SetNull();
             } else {
@@ -1717,16 +1717,16 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     const Value* a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
         : UnboxArgV1(v, res, argc, argv, defs), a2(argc > 1 ? &argv[1] : &defs.d2) {
     }
 };
 struct UnboxArgV3 : UnboxArgV2 {
     bool a3;
 
-    __forceinline UnboxArgV3(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV3(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
         : UnboxArgV2(v, res, argc, argv, defs), a3(defs.d3) {
-        if (!v.handleException && argc > 2) {
+        if (!v.HandleException && argc > 2) {
             a3 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv[2]);
         }
     }
@@ -1734,9 +1734,9 @@ struct UnboxArgV3 : UnboxArgV2 {
 struct UnboxArgV4 : UnboxArgV3 {
     int32_t a4;
 
-    __forceinline UnboxArgV4(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV4(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
         : UnboxArgV3(v, res, argc, argv, defs), a4(defs.d4) {
-        if (!v.handleException && argc > 3) {
+        if (!v.HandleException && argc > 3) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Int32(&argv[3], &cr, a4);
         }
     }
@@ -1744,9 +1744,9 @@ struct UnboxArgV4 : UnboxArgV3 {
 struct UnboxArgV5 : UnboxArgV4 {
     bool a5;
 
-    __forceinline UnboxArgV5(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV5(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
         : UnboxArgV4(v, res, argc, argv, defs), a5(defs.d5) {
-        if (!v.handleException && argc > 4) {
+        if (!v.HandleException && argc > 4) {
             a5 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv[4]);
         }
     }
@@ -1754,16 +1754,16 @@ struct UnboxArgV5 : UnboxArgV4 {
 
 
 struct ThunkInfo {
-    static void Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1421bb1e0
-void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc5_Func_fl_net(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     URLLoader* obj = (URLLoader*)_this.value.vptr.p1;
-    StringMgrHolder& sm = *vm.strHolder;
-    DefArgs def_ags(ASString(&sm.stringMgr->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
+    Scaleform_GFx_AS3_StringManager& sm = *vm.StringManagerRef;
+    DefArgs def_ags(ASString(&sm.pStringManager->emptyNode, 0), Value(Scaleform_GFx_AS3_Value_GetUndefined()), false, 0, false);
     UnboxArgV5 args(vm, result, argc, argv, def_ags);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc5_Method_fl_net)(*args.result, args.a1, *args.a2, args.a3, args.a4, args.a5);
     }
 }
@@ -1845,10 +1845,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -1969,12 +1969,12 @@ void ThunkFunc1<Instances::fl_net::URLRequest, 19, const Value, const ASString&>
 // @f4 0x1421bb630  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_20 {
 // The script machine; only its pending-exception flag is used here.
-struct Machine
+struct Scaleform_GFx_AS3_VM
 {
-    bool IsException() const { return handleException; }
+    bool IsException() const { return HandleException; }
 
     uint8_t unk00[0xa8];
-    bool handleException;
+    bool HandleException;
 };
 
 // A tagged script value: the low five flag bits hold the kind.
@@ -1994,18 +1994,18 @@ struct Value
         void* second;
     };
 
-    void* GetObject() const { return payload.asObject; }
+    void* GetObject() const { return value.asObject; }
 
     // Replaces a value that holds no counted reference with a boolean.
     void SetBoolUnsafe(bool flag)
     {
-        flags = (flags & ~(unsigned int)kKindMask) | kBoolean;
-        payload = Payload(flag);
+        Flags = (Flags & ~(unsigned int)kKindMask) | kBoolean;
+        value = Payload(flag);
     }
 
-    unsigned int flags;
-    void* bonus;
-    Payload payload;
+    unsigned int Flags;
+    void* Bonus;
+    Payload value;
 };
 
 
@@ -2028,7 +2028,7 @@ struct URLRequest : ObjectBase, ObjectInterface
 // unless the call raised a script exception.
 struct BoolResult
 {
-    BoolResult(Machine& machine, Value& result)
+    BoolResult(Scaleform_GFx_AS3_VM& machine, Value& result)
         : machine(machine), result(result), value(false)
     {
     }
@@ -2039,7 +2039,7 @@ struct BoolResult
             result.SetBoolUnsafe(value);
     }
 
-    Machine& machine;
+    Scaleform_GFx_AS3_VM& machine;
     Value& result;
     bool value;
 };
@@ -2048,7 +2048,7 @@ struct BoolResult
 extern void (URLRequest::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_20)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_20(const ThunkInfo&, Machine& vm, const Value& obj,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_20(const ThunkInfo&, Scaleform_GFx_AS3_VM& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
     URLRequest* target = (URLRequest*)obj.GetObject();
@@ -2083,7 +2083,7 @@ public:
         kWeakRef = 0x200
     };
 
-    Value() : Flags(0), pBonus(0) {}
+    Value() : Flags(0), Bonus(0) {}
     ~Value()
     {
         if (IsRefCounted())
@@ -2114,7 +2114,7 @@ private:
 public:
     uint32_t Flags;
     uint32_t pad04;
-    void* pBonus;
+    void* Bonus;
     Object* pObj;
     void* pV2;
 };
@@ -2740,10 +2740,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -3243,10 +3243,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -3390,11 +3390,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 // The unit's base traits and class types, as its other functions name them.
@@ -3518,7 +3518,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_XMLSocket_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
@@ -3782,10 +3782,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -3906,12 +3906,12 @@ void ThunkFunc1<Instances::fl_net::Socket, 41, const Value, const ASString&>::Fu
 // @f4 0x1421bc580  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_Socket_2 {
 // The script machine; only its pending-exception flag is used here.
-struct Machine
+struct Scaleform_GFx_AS3_VM
 {
-    bool IsException() const { return handleException; }
+    bool IsException() const { return HandleException; }
 
     uint8_t unk00[0xa8];
-    bool handleException;
+    bool HandleException;
 };
 
 // A tagged script value: the low five flag bits hold the kind.
@@ -3931,18 +3931,18 @@ struct Value
         void* second;
     };
 
-    void* GetObject() const { return payload.asObject; }
+    void* GetObject() const { return value.asObject; }
 
     // Replaces a value that holds no counted reference with a boolean.
     void SetBoolUnsafe(bool flag)
     {
-        flags = (flags & ~(unsigned int)kKindMask) | kBoolean;
-        payload = Payload(flag);
+        Flags = (Flags & ~(unsigned int)kKindMask) | kBoolean;
+        value = Payload(flag);
     }
 
-    unsigned int flags;
-    void* bonus;
-    Payload payload;
+    unsigned int Flags;
+    void* Bonus;
+    Payload value;
 };
 
 
@@ -3965,7 +3965,7 @@ struct Socket : ObjectBase, ObjectInterface
 // unless the call raised a script exception.
 struct BoolResult
 {
-    BoolResult(Machine& machine, Value& result)
+    BoolResult(Scaleform_GFx_AS3_VM& machine, Value& result)
         : machine(machine), result(result), value(false)
     {
     }
@@ -3976,7 +3976,7 @@ struct BoolResult
             result.SetBoolUnsafe(value);
     }
 
-    Machine& machine;
+    Scaleform_GFx_AS3_VM& machine;
     Value& result;
     bool value;
 };
@@ -3985,7 +3985,7 @@ struct BoolResult
 extern void (Socket::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_2)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_2(const ThunkInfo&, Machine& vm, const Value& obj,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_2(const ThunkInfo&, Scaleform_GFx_AS3_VM& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
     Socket* target = (Socket*)obj.GetObject();
@@ -4371,10 +4371,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -4809,12 +4809,12 @@ namespace Scaleform
             ASStringNode* CreateConstStringNode(const char* pstr, unsigned __int64 length, unsigned long stringFlags);
         void* unk00;
         void* unk08;
-        void* unk10;
-        void* unk18;
-        void* unk20;
-        void* unk28;
-        void* unk30;
-        void* unk38;
+        void* StringSet;
+        void* pHeap;
+        void* pFreeStringNodes;
+        void* pStringNodePages;
+        void* pFreeTextBuffers;
+        void* pTextBufferPages;
             ASStringNode EmptyStringNode;
             ASStringNode NullStringNode;
         };
@@ -4941,24 +4941,24 @@ namespace Scaleform
                 void* unk08;
                 StringManager& StringManagerRef;
 
-                void* unk18;
-                void* unk20;
+                void* GC;
+                void* UI;
                 void* unk28;
-                void* unk30;
-                void* unk38;
-                void* unk40;
-                void* unk48;
-                void* unk50;
-                void* unk58;
+                void* MHeap;
+                void* XMLSupport_;
+                void* OpStack_pCurrent;
+                void* OpStack_pStack;
+                void* OpStack_pCurrentPage;
+                void* OpStack_pReserved;
                 void* unk60;
-                void* unk68;
+                void* RegisterFile_pRF;
                 void* unk70;
-                void* unk78;
-                void* unk80;
-                void* unk88;
-                void* unk90;
-                void* unk98;
-                void* unkA0;
+                void* RegisterFile_pCurrentPage;
+                void* RegisterFile_pReserved;
+                void* ScopeStack_Data_Data;
+                void* ScopeStack_Data_Size;
+                void* ScopeStack_Data_Policy;
+                void* ScopeStack_Data_pHeap;
                 bool HandleException;
             };
 
@@ -5173,11 +5173,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 struct ClassTraitsCopy;
@@ -5247,7 +5247,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_Socket_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
@@ -5262,12 +5262,12 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_Socket_MakeClassTraits(VM* vm
 // @f4 0x1421bce30  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_NetConnection {
 // The script machine; only its pending-exception flag is used here.
-struct Machine
+struct Scaleform_GFx_AS3_VM
 {
-    bool IsException() const { return handleException; }
+    bool IsException() const { return HandleException; }
 
     uint8_t unk00[0xa8];
-    bool handleException;
+    bool HandleException;
 };
 
 // A tagged script value: the low five flag bits hold the kind.
@@ -5287,18 +5287,18 @@ struct Value
         void* second;
     };
 
-    void* GetObject() const { return payload.asObject; }
+    void* GetObject() const { return value.asObject; }
 
     // Replaces a value that holds no counted reference with a boolean.
     void SetBoolUnsafe(bool flag)
     {
-        flags = (flags & ~(unsigned int)kKindMask) | kBoolean;
-        payload = Payload(flag);
+        Flags = (Flags & ~(unsigned int)kKindMask) | kBoolean;
+        value = Payload(flag);
     }
 
-    unsigned int flags;
-    void* bonus;
-    Payload payload;
+    unsigned int Flags;
+    void* Bonus;
+    Payload value;
 };
 
 
@@ -5321,7 +5321,7 @@ struct NetConnection : ObjectBase, ObjectInterface
 // unless the call raised a script exception.
 struct BoolResult
 {
-    BoolResult(Machine& machine, Value& result)
+    BoolResult(Scaleform_GFx_AS3_VM& machine, Value& result)
         : machine(machine), result(result), value(false)
     {
     }
@@ -5332,7 +5332,7 @@ struct BoolResult
             result.SetBoolUnsafe(value);
     }
 
-    Machine& machine;
+    Scaleform_GFx_AS3_VM& machine;
     Value& result;
     bool value;
 };
@@ -5341,7 +5341,7 @@ struct BoolResult
 extern void (NetConnection::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_NetConnection)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_2(const ThunkInfo&, Machine& vm, const Value& obj,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_2(const ThunkInfo&, Scaleform_GFx_AS3_VM& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
     NetConnection* target = (NetConnection*)obj.GetObject();
@@ -5569,7 +5569,7 @@ struct BuiltinStrings
 struct StringManager
 {
     char pad[0x208];
-    BuiltinStrings* builtins;
+    BuiltinStrings* pStringManager;
 };
 
 struct ThunkInfo
@@ -5612,7 +5612,7 @@ using namespace Scaleform::GFx::AS3;
 
 struct UnboxArgV0_ASString
 {
-    UnboxArgV0_ASString(VM& v, Value& res) throw() : vm(&v), result(&res), r(&vm->StringManagerRef->builtins->node) {}
+    UnboxArgV0_ASString(VM& v, Value& res) throw() : vm(&v), result(&res), r(&vm->StringManagerRef->pStringManager->node) {}
     VM* vm;
     Value* result;
     ASString r;
@@ -5656,11 +5656,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 // The unit's base traits and class types, as its other functions name them.
@@ -5784,7 +5784,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_FileReference_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
@@ -6012,10 +6012,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -6141,7 +6141,7 @@ namespace GFx {
 struct ASStringManager;
 
 struct ASStringNode {
-    uint64_t qData0;
+    uint64_t pData;
     ASStringManager* pManager;
     uint64_t qData2;
     uint32_t RefCount;
@@ -6182,8 +6182,8 @@ public:
 
 struct ASStringManager {
     uint64_t qFields[8];
-    ASStringNode EmptyNode;
-    ASStringNode NullNode;
+    ASStringNode EmptyStringNode;
+    ASStringNode NullStringNode;
 };
 
 namespace AS3 {
@@ -6192,7 +6192,7 @@ struct ThunkInfo { uint64_t qUnused; };
 
 class CheckResult {
 public:
-    bool bResult;
+    bool Result;
 };
 
 class Value;
@@ -6254,16 +6254,16 @@ class VM {
 public:
     uint64_t qHeader[2];
     struct StringMgrHolder {
-        uint64_t qFields[65];
+        uint64_t Builtins[65];
         ASStringManager* pStringManager;
-    }* pHolder;
+    }* StringManagerRef;
     uint64_t qState[18];
-    uint8_t bException;
+    uint8_t HandleException;
 
     ASStringManager& GetStringManager() const {
-        return *pHolder->pStringManager;
+        return *StringManagerRef->pStringManager;
     }
-    bool IsException() const { return bException != 0; }
+    bool IsException() const { return HandleException != 0; }
 };
 
 namespace Instances {
@@ -6303,7 +6303,7 @@ struct UnboxArgV1 : public UnboxResult<R> {
         : UnboxResult<R>(v, r), a1(def1) {
         if (argc > 0) {
             if (argv[0].IsNull()) {
-                a1.AssignNode(&a1.pNode->pManager->NullNode);
+                a1.AssignNode(&a1.pNode->pManager->NullStringNode);
             } else {
                 argv[0].Convert2String(a1);
             }
@@ -6328,8 +6328,8 @@ struct ThunkFunc2 {
 template <class T, int N, class R, class A1, class A2>
 void ThunkFunc2<T, N, R, A1, A2>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned int argc, const Value* argv) {
     T* pThis = static_cast<T*>(obj.value.VObj);
-    VM::StringMgrHolder* holder = vm.pHolder;
-    DefArgs2 def_ags(ASString(&holder->pStringManager->EmptyNode), Value(Value::GetNull()));
+    VM::StringMgrHolder* holder = vm.StringManagerRef;
+    DefArgs2 def_ags(ASString(&holder->pStringManager->EmptyStringNode), Value(Value::GetNull()));
     UnboxArgV2<R, A1, A2> args(vm, result, argc, argv, def_ags);
     if (!vm.IsException()) {
         (pThis->*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_SharedObject_14)(args.result, args.a1, args.a2);
@@ -6559,10 +6559,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -6830,10 +6830,10 @@ extern CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value*
 
 struct ASStringManager;
 struct ASStringNode {
-    uint64_t unk00;
+    uint64_t pData;
     ASStringManager* pManager;
     uint64_t unk10;
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct ASStringManager {
@@ -6847,24 +6847,24 @@ struct ASString {
     ASStringNode* pNode;
 
     __forceinline ASString(ASStringNode* n) : pNode(n) {
-        if (++pNode->refCount == 0) {
+        if (++pNode->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(pNode);
         }
     }
     __forceinline ASString(const ASString& o) : pNode(o.pNode) {
-        ++pNode->refCount;
+        ++pNode->RefCount;
     }
     __forceinline ~ASString() {
         ASStringNode* n = pNode;
-        if (--n->refCount == 0) {
+        if (--n->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(n);
         }
     }
     __forceinline void SetNull() {
         ASStringNode* nn = &pNode->pManager->nullNode;
-        ++nn->refCount;
+        ++nn->RefCount;
         ASStringNode* old = pNode;
-        if (--old->refCount == 0) {
+        if (--old->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(old);
         }
         pNode = nn;
@@ -6886,22 +6886,22 @@ struct LocalVU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     LocalVU value;
 
 };
 
-struct StringMgrHolder {
+struct Scaleform_GFx_AS3_StringManager {
     uint8_t unk00[0x208];
-    ASStringManager* stringMgr;
+    ASStringManager* pStringManager;
 };
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0x10];
-    struct StringMgrHolder* strHolder;
+    struct Scaleform_GFx_AS3_StringManager* StringManagerRef;
     uint8_t unk18[0x90];
-    bool handleException;
+    bool HandleException;
 };
 
 struct BaseA { uint64_t a; };
@@ -6912,19 +6912,19 @@ typedef void (Socket::*MethodPtr)(Value&, const ASString&, uint32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_Socket;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
 
-    __forceinline UnboxBase(LocalVM& v, Value& res)
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res)
         : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     ASString a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
-            uint32_t kind = argv[0].flags & 0x1Fu;
+            uint32_t kind = argv[0].Flags & 0x1Fu;
             if ((((kind - 0xCu) <= 3u) || kind == 0xAu) && argv[0].value.vptr.p1 == 0) {
                 a1.SetNull();
             } else {
@@ -6937,9 +6937,9 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     uint32_t a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1, uint32_t d2)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1, uint32_t d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
-        if (!v.handleException && argc > 1) {
+        if (!v.HandleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Int32(&argv[1], &cr, a2);
         }
     }
@@ -6947,15 +6947,15 @@ struct UnboxArgV2 : UnboxArgV1 {
 
 
 struct ThunkInfo {
-    static void Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_long(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1421bdb90
-void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_long(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_long(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Socket* obj = (Socket*)_this.value.vptr.p1;
-    ASString def1(&vm.strHolder->stringMgr->emptyNode);
+    ASString def1(&vm.StringManagerRef->pStringManager->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, def1, 0u);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_net_Socket)(*args.result, args.a1, args.a2);
     }
 }
@@ -6964,12 +6964,12 @@ void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_long(const ThunkInfo& t
 // @f4 0x1421bdce0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_10 {
 // The script machine; only its pending-exception flag is used here.
-struct Machine
+struct Scaleform_GFx_AS3_VM
 {
-    bool IsException() const { return handleException; }
+    bool IsException() const { return HandleException; }
 
     uint8_t unk00[0xa8];
-    bool handleException;
+    bool HandleException;
 };
 
 // A tagged script value: the low five flag bits hold the kind.
@@ -6989,18 +6989,18 @@ struct Value
         void* second;
     };
 
-    void* GetObject() const { return payload.asObject; }
+    void* GetObject() const { return value.asObject; }
 
     // Replaces a value that holds no counted reference with a boolean.
     void SetBoolUnsafe(bool flag)
     {
-        flags = (flags & ~(unsigned int)kKindMask) | kBoolean;
-        payload = Payload(flag);
+        Flags = (Flags & ~(unsigned int)kKindMask) | kBoolean;
+        value = Payload(flag);
     }
 
-    unsigned int flags;
-    void* bonus;
-    Payload payload;
+    unsigned int Flags;
+    void* Bonus;
+    Payload value;
 };
 
 
@@ -7023,7 +7023,7 @@ struct NetConnection : ObjectBase, ObjectInterface
 // unless the call raised a script exception.
 struct BoolResult
 {
-    BoolResult(Machine& machine, Value& result)
+    BoolResult(Scaleform_GFx_AS3_VM& machine, Value& result)
         : machine(machine), result(result), value(false)
     {
     }
@@ -7034,7 +7034,7 @@ struct BoolResult
             result.SetBoolUnsafe(value);
     }
 
-    Machine& machine;
+    Scaleform_GFx_AS3_VM& machine;
     Value& result;
     bool value;
 };
@@ -7043,7 +7043,7 @@ struct BoolResult
 extern void (NetConnection::* const Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_10)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_10(const ThunkInfo&, Machine& vm, const Value& obj,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_10(const ThunkInfo&, Scaleform_GFx_AS3_VM& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
     NetConnection* target = (NetConnection*)obj.GetObject();
@@ -7055,12 +7055,12 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_10(const ThunkInfo&, Machin
 // @f4 0x1421bdd50  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest_0 {
 // The script machine; only its pending-exception flag is used here.
-struct Machine
+struct Scaleform_GFx_AS3_VM
 {
-    bool IsException() const { return handleException; }
+    bool IsException() const { return HandleException; }
 
     uint8_t unk00[0xa8];
-    bool handleException;
+    bool HandleException;
 };
 
 // A tagged script value: the low five flag bits hold the kind.
@@ -7080,18 +7080,18 @@ struct Value
         void* second;
     };
 
-    void* GetObject() const { return payload.asObject; }
+    void* GetObject() const { return value.asObject; }
 
     // Replaces a value that holds no counted reference with a boolean.
     void SetBoolUnsafe(bool flag)
     {
-        flags = (flags & ~(unsigned int)kKindMask) | kBoolean;
-        payload = Payload(flag);
+        Flags = (Flags & ~(unsigned int)kKindMask) | kBoolean;
+        value = Payload(flag);
     }
 
-    unsigned int flags;
-    void* bonus;
-    Payload payload;
+    unsigned int Flags;
+    void* Bonus;
+    Payload value;
 };
 
 
@@ -7114,7 +7114,7 @@ struct URLRequest : ObjectBase, ObjectInterface
 // unless the call raised a script exception.
 struct BoolResult
 {
-    BoolResult(Machine& machine, Value& result)
+    BoolResult(Scaleform_GFx_AS3_VM& machine, Value& result)
         : machine(machine), result(result), value(false)
     {
     }
@@ -7125,7 +7125,7 @@ struct BoolResult
             result.SetBoolUnsafe(value);
     }
 
-    Machine& machine;
+    Scaleform_GFx_AS3_VM& machine;
     Value& result;
     bool value;
 };
@@ -7134,7 +7134,7 @@ struct BoolResult
 extern void (URLRequest::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_0)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest(const ThunkInfo&, Machine& vm, const Value& obj,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest(const ThunkInfo&, Scaleform_GFx_AS3_VM& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
     URLRequest* target = (URLRequest*)obj.GetObject();
@@ -7146,12 +7146,12 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest(const ThunkInfo&, Machi
 // @f4 0x1421bdde0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_16 {
 // The script machine; only its pending-exception flag is used here.
-struct Machine
+struct Scaleform_GFx_AS3_VM
 {
-    bool IsException() const { return handleException; }
+    bool IsException() const { return HandleException; }
 
     uint8_t unk00[0xa8];
-    bool handleException;
+    bool HandleException;
 };
 
 // A tagged script value: the low five flag bits hold the kind.
@@ -7171,18 +7171,18 @@ struct Value
         void* second;
     };
 
-    void* GetObject() const { return payload.asObject; }
+    void* GetObject() const { return value.asObject; }
 
     // Replaces a value that holds no counted reference with a boolean.
     void SetBoolUnsafe(bool flag)
     {
-        flags = (flags & ~(unsigned int)kKindMask) | kBoolean;
-        payload = Payload(flag);
+        Flags = (Flags & ~(unsigned int)kKindMask) | kBoolean;
+        value = Payload(flag);
     }
 
-    unsigned int flags;
-    void* bonus;
-    Payload payload;
+    unsigned int Flags;
+    void* Bonus;
+    Payload value;
 };
 
 
@@ -7205,7 +7205,7 @@ struct Socket : ObjectBase, ObjectInterface
 // unless the call raised a script exception.
 struct BoolResult
 {
-    BoolResult(Machine& machine, Value& result)
+    BoolResult(Scaleform_GFx_AS3_VM& machine, Value& result)
         : machine(machine), result(result), value(false)
     {
     }
@@ -7216,7 +7216,7 @@ struct BoolResult
             result.SetBoolUnsafe(value);
     }
 
-    Machine& machine;
+    Scaleform_GFx_AS3_VM& machine;
     Value& result;
     bool value;
 };
@@ -7225,7 +7225,7 @@ struct BoolResult
 extern void (Socket::* const Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_16)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_16(const ThunkInfo&, Machine& vm, const Value& obj,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_16(const ThunkInfo&, Scaleform_GFx_AS3_VM& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
     Socket* target = (Socket*)obj.GetObject();
@@ -7279,15 +7279,15 @@ public:
 };
 struct ThunkInfo;
 struct StringManager {
-  char builtins[0x208];
-  ASStringManager *manager;
+  char Builtins[0x208];
+  ASStringManager *pStringManager;
 };
 class VM {
 public:
   char operations[16];
-  StringManager *strings;
+  StringManager *StringManagerRef;
   char runtime[0x90];
-  bool exception;
+  bool HandleException;
 };
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(void *);
 class Value {
@@ -7360,7 +7360,7 @@ struct Args {
         argv[0].Convert2String(name);
     }
     mustConnect = d.mustConnect;
-    if (!vm.exception && argc > 1)
+    if (!vm.HandleException && argc > 1)
       mustConnect = argv[1].Convert2Boolean();
     command = argc > 2 ? argv + 2 : &d.command;
   }
@@ -7380,11 +7380,11 @@ void ThunkFunc3<NetConnection, 11, const Value, const ASString &, bool,
                                      const Value &obj, Value &result,
                                      unsigned argc, const Value *argv) {
   NetConnection *self = static_cast<NetConnection *>(obj.V1);
-  StringManager &strings = *vm.strings;
-  DefaultArgs def_ags(ASString(strings.manager->empty), false,
+  StringManager &strings = *vm.StringManagerRef;
+  DefaultArgs def_ags(ASString(strings.pStringManager->empty), false,
                       Value(Value::GetNull()));
   Args args(vm, result, def_ags, argc, argv);
-  if (!vm.exception)
+  if (!vm.HandleException)
     (self->*Scaleform_GFx_AS3_ThunkFunc3_Method_NetConnection)(args.result, args.name, args.mustConnect,
                            *args.command);
 }
@@ -7396,12 +7396,12 @@ void ThunkFunc3<NetConnection, 11, const Value, const ASString &, bool,
 // @f4 0x1421be140  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_URLRequest_2 {
 // The script machine; only its pending-exception flag is used here.
-struct Machine
+struct Scaleform_GFx_AS3_VM
 {
-    bool IsException() const { return handleException; }
+    bool IsException() const { return HandleException; }
 
     uint8_t unk00[0xa8];
-    bool handleException;
+    bool HandleException;
 };
 
 // A tagged script value: the low five flag bits hold the kind.
@@ -7421,18 +7421,18 @@ struct Value
         void* second;
     };
 
-    void* GetObject() const { return payload.asObject; }
+    void* GetObject() const { return value.asObject; }
 
     // Replaces a value that holds no counted reference with a boolean.
     void SetBoolUnsafe(bool flag)
     {
-        flags = (flags & ~(unsigned int)kKindMask) | kBoolean;
-        payload = Payload(flag);
+        Flags = (Flags & ~(unsigned int)kKindMask) | kBoolean;
+        value = Payload(flag);
     }
 
-    unsigned int flags;
-    void* bonus;
-    Payload payload;
+    unsigned int Flags;
+    void* Bonus;
+    Payload value;
 };
 
 
@@ -7455,7 +7455,7 @@ struct URLRequest : ObjectBase, ObjectInterface
 // unless the call raised a script exception.
 struct BoolResult
 {
-    BoolResult(Machine& machine, Value& result)
+    BoolResult(Scaleform_GFx_AS3_VM& machine, Value& result)
         : machine(machine), result(result), value(false)
     {
     }
@@ -7466,7 +7466,7 @@ struct BoolResult
             result.SetBoolUnsafe(value);
     }
 
-    Machine& machine;
+    Scaleform_GFx_AS3_VM& machine;
     Value& result;
     bool value;
 };
@@ -7475,7 +7475,7 @@ struct BoolResult
 extern void (URLRequest::* const Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_URLRequest_2)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_2(const ThunkInfo&, Machine& vm, const Value& obj,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_2(const ThunkInfo&, Scaleform_GFx_AS3_VM& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
     URLRequest* target = (URLRequest*)obj.GetObject();
@@ -7510,11 +7510,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 // The unit's base traits and class types, as its other functions name them.
@@ -7638,7 +7638,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_FileReferenceList_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
@@ -7678,11 +7678,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 struct ClassTraits;
@@ -7752,7 +7752,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestHeader_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
@@ -8057,12 +8057,12 @@ namespace Scaleform
             ASStringNode* CreateConstStringNode(const char* pstr, unsigned __int64 length, unsigned long stringFlags);
         void* unk00;
         void* unk08;
-        void* unk10;
-        void* unk18;
-        void* unk20;
-        void* unk28;
-        void* unk30;
-        void* unk38;
+        void* StringSet;
+        void* pHeap;
+        void* pFreeStringNodes;
+        void* pStringNodePages;
+        void* pFreeTextBuffers;
+        void* pTextBufferPages;
             ASStringNode EmptyStringNode;
             ASStringNode NullStringNode;
         };
@@ -8170,24 +8170,24 @@ namespace Scaleform
                 void* unk08;
                 StringManager& StringManagerRef;
 
-                void* unk18;
-                void* unk20;
+                void* GC;
+                void* UI;
                 void* unk28;
-                void* unk30;
-                void* unk38;
-                void* unk40;
-                void* unk48;
-                void* unk50;
-                void* unk58;
+                void* MHeap;
+                void* XMLSupport_;
+                void* OpStack_pCurrent;
+                void* OpStack_pStack;
+                void* OpStack_pCurrentPage;
+                void* OpStack_pReserved;
                 void* unk60;
-                void* unk68;
+                void* RegisterFile_pRF;
                 void* unk70;
-                void* unk78;
-                void* unk80;
-                void* unk88;
-                void* unk90;
-                void* unk98;
-                void* unkA0;
+                void* RegisterFile_pCurrentPage;
+                void* RegisterFile_pReserved;
+                void* ScopeStack_Data_Data;
+                void* ScopeStack_Data_Size;
+                void* ScopeStack_Data_Policy;
+                void* ScopeStack_Data_pHeap;
                 bool HandleException;
             };
 
@@ -8466,10 +8466,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -9037,11 +9037,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 // The unit's base traits and class types, as its other functions name them.
@@ -9107,31 +9107,31 @@ struct InstanceTraits
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t FirstOwnSlotNum;
+    uint64_t Parent;
+    uint64_t VArray_Data_Data;
+    uint64_t VArray_Data_Size;
+    uint64_t VArray_Data_Policy;
+    uint64_t Set;
+    uint64_t FirstOwnSlotInd;
+    uint64_t FixedValueSlotNumber;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t Flags;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pVM;
+    uint64_t pConstructor;
+    uint64_t pParent;
+    uint64_t pVTable_pObject;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t InitScope_Data_Data;
+    uint64_t InitScope_Data_Size;
+    uint64_t InitScope_Data_Policy;
+    uint64_t InitScope_Data_pHeap;
+    uint64_t Ns;
+    uint64_t CI;
+    uint64_t ImplementsInterfaces_Data_Data;
+    uint64_t ImplementsInterfaces_Data_Size;
+    uint64_t ImplementsInterfaces_Data_Policy;
 };
 
 // The class object: the base class, built by its out-of-line constructor.
@@ -9165,7 +9165,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyOutput_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
@@ -9335,10 +9335,10 @@ extern void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* val, const ASSt
 
 struct ASStringManager;
 struct ASStringNode {
-    uint64_t unk00;
+    uint64_t pData;
     ASStringManager* pManager;
     uint64_t unk10;
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct ASStringManager {
@@ -9352,27 +9352,27 @@ struct ASString {
     ASStringNode* pNode;
 
     __forceinline ASString(ASStringNode* n) : pNode(n) {
-        if (++pNode->refCount == 0) {
+        if (++pNode->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(pNode);
         }
     }
     __forceinline ASString(ASStringNode* n, int) : pNode(n) {
-        ++pNode->refCount;
+        ++pNode->RefCount;
     }
     __forceinline ASString(const ASString& o) : pNode(o.pNode) {
-        ++pNode->refCount;
+        ++pNode->RefCount;
     }
     __forceinline ~ASString() {
         ASStringNode* n = pNode;
-        if (--n->refCount == 0) {
+        if (--n->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(n);
         }
     }
     __forceinline void SetNull() {
         ASStringNode* nn = &pNode->pManager->nullNode;
-        ++nn->refCount;
+        ++nn->RefCount;
         ASStringNode* old = pNode;
-        if (--old->refCount == 0) {
+        if (--old->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(old);
         }
         pNode = nn;
@@ -9387,22 +9387,22 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     VU value;
 };
 
-struct StringMgrHolder {
+struct Scaleform_GFx_AS3_StringManager {
     uint8_t unk00[0x208];
-    ASStringManager* stringMgr;
+    ASStringManager* pStringManager;
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0x10];
-    StringMgrHolder* strHolder;
+    Scaleform_GFx_AS3_StringManager* StringManagerRef;
     uint8_t unk18[0x90];
-    bool handleException;
+    bool HandleException;
 };
 
 struct BaseA { uint64_t a; };
@@ -9413,14 +9413,14 @@ typedef void (Socket::*MethodPtr)(ASString&, uint32_t, const ASString&);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Socket_22;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
     ASString r;
 
-    __forceinline UnboxBase(LocalVM& v, Value& res)
-        : vm(&v), result(&res), r(&vm->strHolder->stringMgr->emptyNode, 0) {}
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res)
+        : vm(&v), result(&res), r(&vm->StringManagerRef->pStringManager->emptyNode, 0) {}
     __forceinline ~UnboxBase() {
-        if (!vm->handleException) {
+        if (!vm->HandleException) {
             Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(result, r);
         }
     }
@@ -9429,7 +9429,7 @@ struct UnboxBase {
 struct UnboxArgV1 : UnboxBase {
     uint32_t a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, uint32_t d1)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, uint32_t d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             CheckResult cr;
@@ -9441,10 +9441,10 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     ASString a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, uint32_t d1, const ASString& d2)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, uint32_t d1, const ASString& d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
-        if (!v.handleException && argc > 1) {
-            uint32_t kind = argv[1].flags & 0x1Fu;
+        if (!v.HandleException && argc > 1) {
+            uint32_t kind = argv[1].Flags & 0x1Fu;
             if ((((kind - 0xCu) <= 3u) || kind == 0xAu) && argv[1].value.p1 == 0) {
                 a2.SetNull();
             } else {
@@ -9456,15 +9456,15 @@ struct UnboxArgV2 : UnboxArgV1 {
 };
 
 struct ThunkInfo {
-    static void Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_22(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_22(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1421beea0
-void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_22(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_22(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Socket* obj = (Socket*)_this.value.p1;
-    ASString def2(&vm.strHolder->stringMgr->emptyNode);
+    ASString def2(&vm.StringManagerRef->pStringManager->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, 0u, def2);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Socket_22)(args.r, args.a1, args.a2);
     }
 }
@@ -9685,10 +9685,10 @@ class VM
 {
 public:
     bool IsException() const { return HandleException; }
-    StringManager& GetStringManager() const { return *pStringManager; }
+    StringManager& GetStringManager() const { return *StringManagerRef; }
 
     uint8_t unk00[0x10];
-    StringManager* pStringManager;
+    StringManager* StringManagerRef;
     uint8_t unk18[0xa8 - 0x18];
     bool HandleException;
 };
@@ -9835,11 +9835,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 struct ClassTraitsCopy;
@@ -9909,7 +9909,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoader_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
@@ -9947,11 +9947,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 // The unit's base traits and class types, as its other functions name them.
@@ -10075,7 +10075,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyWriter_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
@@ -10091,12 +10091,12 @@ TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_IDynamicPropertyWriter_MakeCl
 // @f4 0x1421bf520  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_10 {
 // The script machine; only its pending-exception flag is used here.
-struct Machine
+struct Scaleform_GFx_AS3_VM
 {
-    bool IsException() const { return handleException; }
+    bool IsException() const { return HandleException; }
 
     uint8_t unk00[0xa8];
-    bool handleException;
+    bool HandleException;
 };
 
 // A tagged script value: the low five flag bits hold the kind.
@@ -10116,18 +10116,18 @@ struct Value
         void* second;
     };
 
-    void* GetObject() const { return payload.asObject; }
+    void* GetObject() const { return value.asObject; }
 
     // Replaces a value that holds no counted reference with a boolean.
     void SetBoolUnsafe(bool flag)
     {
-        flags = (flags & ~(unsigned int)kKindMask) | kBoolean;
-        payload = Payload(flag);
+        Flags = (Flags & ~(unsigned int)kKindMask) | kBoolean;
+        value = Payload(flag);
     }
 
-    unsigned int flags;
-    void* bonus;
-    Payload payload;
+    unsigned int Flags;
+    void* Bonus;
+    Payload value;
 };
 
 
@@ -10150,7 +10150,7 @@ struct URLRequest : ObjectBase, ObjectInterface
 // unless the call raised a script exception.
 struct BoolResult
 {
-    BoolResult(Machine& machine, Value& result)
+    BoolResult(Scaleform_GFx_AS3_VM& machine, Value& result)
         : machine(machine), result(result), value(false)
     {
     }
@@ -10161,7 +10161,7 @@ struct BoolResult
             result.SetBoolUnsafe(value);
     }
 
-    Machine& machine;
+    Scaleform_GFx_AS3_VM& machine;
     Value& result;
     bool value;
 };
@@ -10170,7 +10170,7 @@ struct BoolResult
 extern void (URLRequest::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_10)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_10(const ThunkInfo&, Machine& vm, const Value& obj,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_10(const ThunkInfo&, Scaleform_GFx_AS3_VM& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
     URLRequest* target = (URLRequest*)obj.GetObject();
@@ -10206,11 +10206,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 struct ClassTraits;
@@ -10280,7 +10280,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequest_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraits(vm));
 
@@ -10408,12 +10408,12 @@ void ThunkFunc0<Instances::fl_net::Socket, 26, unsigned long>::Func(const ThunkI
 // @f4 0x1421bf820  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_12 {
 // The script machine; only its pending-exception flag is used here.
-struct Machine
+struct Scaleform_GFx_AS3_VM
 {
-    bool IsException() const { return handleException; }
+    bool IsException() const { return HandleException; }
 
     uint8_t unk00[0xa8];
-    bool handleException;
+    bool HandleException;
 };
 
 // A tagged script value: the low five flag bits hold the kind.
@@ -10433,18 +10433,18 @@ struct Value
         void* second;
     };
 
-    void* GetObject() const { return payload.asObject; }
+    void* GetObject() const { return value.asObject; }
 
     // Replaces a value that holds no counted reference with a boolean.
     void SetBoolUnsafe(bool flag)
     {
-        flags = (flags & ~(unsigned int)kKindMask) | kBoolean;
-        payload = Payload(flag);
+        Flags = (Flags & ~(unsigned int)kKindMask) | kBoolean;
+        value = Payload(flag);
     }
 
-    unsigned int flags;
-    void* bonus;
-    Payload payload;
+    unsigned int Flags;
+    void* Bonus;
+    Payload value;
 };
 
 
@@ -10467,7 +10467,7 @@ struct URLRequest : ObjectBase, ObjectInterface
 // unless the call raised a script exception.
 struct BoolResult
 {
-    BoolResult(Machine& machine, Value& result)
+    BoolResult(Scaleform_GFx_AS3_VM& machine, Value& result)
         : machine(machine), result(result), value(false)
     {
     }
@@ -10478,7 +10478,7 @@ struct BoolResult
             result.SetBoolUnsafe(value);
     }
 
-    Machine& machine;
+    Scaleform_GFx_AS3_VM& machine;
     Value& result;
     bool value;
 };
@@ -10487,7 +10487,7 @@ struct BoolResult
 extern void (URLRequest::* const Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_12)(bool&);
 
 // Calls the bound boolean getter on the script object and returns its result as a script value.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_12(const ThunkInfo&, Machine& vm, const Value& obj,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_12(const ThunkInfo&, Scaleform_GFx_AS3_VM& vm, const Value& obj,
                    Value& result, unsigned int, const Value*)
 {
     URLRequest* target = (URLRequest*)obj.GetObject();
@@ -10522,11 +10522,11 @@ struct VM
 {
     void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t unk28;
-    MemoryHeap* heap;
+    MemoryHeap* MHeap;
 };
 
 // The unit's base traits and class types, as its other functions name them.
@@ -10650,7 +10650,7 @@ struct TraitsPointer
 // Builds the class traits, attaches its instance traits and creates the class object.
 TraitsPointer Scaleform_GFx_AS3_ClassTraits_fl_net_LocalConnection_MakeClassTraits(VM* vm)
 {
-    MemoryHeap* heap = vm->heap;
+    MemoryHeap* heap = vm->MHeap;
 
     TraitsPointer classTraits(new (heap) ClassTraitsCopy(vm));
 
@@ -10703,7 +10703,7 @@ struct BuiltinStrings
 struct StringManager
 {
     char pad[0x208];
-    BuiltinStrings* builtins;
+    BuiltinStrings* pStringManager;
 };
 
 struct ThunkInfo
@@ -10746,7 +10746,7 @@ using namespace Scaleform::GFx::AS3;
 
 struct UnboxArgV0_ASString
 {
-    UnboxArgV0_ASString(VM& v, Value& res) throw() : vm(&v), result(&res), r(&vm->StringManagerRef->builtins->node) {}
+    UnboxArgV0_ASString(VM& v, Value& res) throw() : vm(&v), result(&res), r(&vm->StringManagerRef->pStringManager->node) {}
     VM* vm;
     Value* result;
     ASString r;
@@ -10946,10 +10946,10 @@ struct TypeInfo;
 class VM
 {
 public:
-    bool IsException() const { return exceptionRaised; }
+    bool IsException() const { return HandleException; }
 
     unsigned char unk000[0xa8];
-    bool exceptionRaised;
+    bool HandleException;
 };
 
 class Value
@@ -11043,10 +11043,10 @@ struct TypeInfo;
 class VM
 {
 public:
-    bool IsException() const { return exceptionRaised; }
+    bool IsException() const { return HandleException; }
 
     unsigned char unk000[0xa8];
-    bool exceptionRaised;
+    bool HandleException;
 };
 
 class Value
@@ -11256,7 +11256,7 @@ namespace GFx {
 struct ASStringManager;
 
 struct ASStringNode {
-    uint64_t qData0;
+    uint64_t pData;
     ASStringManager* pManager;
     uint64_t qData2;
     uint32_t RefCount;
@@ -11297,8 +11297,8 @@ public:
 
 struct ASStringManager {
     uint64_t qFields[8];
-    ASStringNode EmptyNode;
-    ASStringNode NullNode;
+    ASStringNode EmptyStringNode;
+    ASStringNode NullStringNode;
 };
 
 namespace AS3 {
@@ -11307,7 +11307,7 @@ struct TypeInfo { uint64_t qUnused; };
 
 class CheckResult {
 public:
-    bool bResult;
+    bool Result;
 };
 
 class Value;
@@ -11380,19 +11380,19 @@ class VM {
 public:
     uint64_t qHeader[2];
     struct StringMgrHolder {
-        uint64_t qFields[65];
+        uint64_t Builtins[65];
         ASStringManager* pStringManager;
-    }* pHolder;
+    }* StringManagerRef;
     uint64_t qState[18];
-    uint8_t bException;
+    uint8_t HandleException;
     uint8_t bPad[7];
     uint64_t qMid[37];
-    ObjectTraits* pObjectTraits;
+    ObjectTraits* TraitsObject;
 
     ASStringManager& GetStringManager() const {
-        return *pHolder->pStringManager;
+        return *StringManagerRef->pStringManager;
     }
-    bool IsException() const { return bException != 0; }
+    bool IsException() const { return HandleException != 0; }
 };
 
 namespace Impl {
@@ -11462,7 +11462,7 @@ UnboxArgV1<R, A1>::UnboxArgV1(VM& v, Value& r, unsigned int argc, const Value* a
     : UnboxResult<R>(v, r), a1(def.a1) {
     if (argc > 0) {
         if (argv[0].IsNull()) {
-            a1.AssignNode(&a1.pNode->pManager->NullNode);
+            a1.AssignNode(&a1.pNode->pManager->NullStringNode);
         } else {
             argv[0].Convert2String(a1);
         }
@@ -11491,7 +11491,7 @@ namespace Scaleform
             void ReleaseNode();
 
             unsigned char m_reserved[0x18];
-            int m_refCount;
+            int RefCount;
         };
 
         class ASString
@@ -11500,7 +11500,7 @@ namespace Scaleform
             ~ASString()
             {
                 ASStringNode* pNode = m_pNode;
-                if (--pNode->m_refCount == 0)
+                if (--pNode->RefCount == 0)
                     pNode->ReleaseNode();
             }
 
@@ -12395,7 +12395,7 @@ namespace fl_net {
 class __declspec(novtable) FileReference : public fl_events::EventDispatcher {
 public:
     void* Scaleform_GFx_AS3_ClassTraits_fl_net_FileReference_scalar_deleting_dtor(unsigned int flags);   // FileReference::`scalar deleting destructor'
-    SPtr<Class> spClass;   // c8
+    SPtr<Class> ITraits;   // c8
 };
 }
 }
@@ -12495,7 +12495,7 @@ namespace ClassTraits { namespace fl_net {
 class __declspec(novtable) URLStream : public Traits {
 public:
     void* Scaleform_GFx_AS3_ClassTraits_fl_net_URLStream_scalar_deleting_dtor(unsigned int flags);   // scalar deleting destructor (unnamed)
-    SPtr<InstanceTraits::fl_net::URLStream> pInstanceTraits;   // c8
+    SPtr<InstanceTraits::fl_net::URLStream> ITraits;   // c8
 };
 }}
 }}}
@@ -13948,8 +13948,8 @@ namespace Scaleform {
 namespace GFx {
 
 struct ASStringNode {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pData;
+    uint64_t pManager;
     uint64_t unk10;
     uint32_t RefCount;
 };
@@ -14945,11 +14945,11 @@ template <class T, int SID, class Policy>
 class ArrayPOD
 {
 public:
-    const T* GetDataPtr() const { return pData; }
+    const T* GetDataPtr() const { return Data_Data; }
     size_t GetSize() const { return Size; }
 
 private:
-    T* pData;       // 0x00
+    T* Data_Data;       // 0x00
     size_t Size;    // 0x08
     Policy PolicyData;
 };
@@ -15000,16 +15000,16 @@ public:
     void* unk10;
     void* unk18;
     void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
+    void* FirstOwnSlotNum;
+    void* Parent;
+    void* VArray_Data_Data;
+    void* VArray_Data_Size;
+    void* VArray_Data_Policy;
+    void* Set;
+    void* FirstOwnSlotInd;
+    void* FixedValueSlotNumber;
     void* unk68;
-    void* unk70;
+    void* Flags;
     void* unk78;
     ASVM* pVM;          // 0x80
 };
@@ -15030,14 +15030,14 @@ class ASVM
     unsigned char m_state[0x1a0];
 
 public:
-    VMAppDomain* pAppDomain;    // 0x1a0
+    VMAppDomain* CurrentDomain;    // 0x1a0
 };
 
 class Value
 {
 public:
     unsigned Flags;     // 0x00
-    uint64_t Data0;     // 0x08
+    uint64_t Bonus;     // 0x08
     uint64_t Data1;     // 0x10
     uint64_t Data2;     // 0x18
 };
@@ -15116,7 +15116,7 @@ void URLLoader::SetBinaryData(const Scaleform::ArrayPOD<unsigned char, 2, Scalef
 {
     ASVM* vm = pTraits->pVM;
 
-    SPtr<Class> pClass = Scaleform_GFx_AS3_VM_GetClass(vm, StringDataPtr("flash.utils.ByteArray", 21), *vm->pAppDomain);
+    SPtr<Class> pClass = Scaleform_GFx_AS3_VM_GetClass(vm, StringDataPtr("flash.utils.ByteArray", 21), *vm->CurrentDomain);
 
     SPtr<Object> arrObj;
     if (Scaleform_GFx_AS3_ASVM_constructInstance(vm, arrObj, pClass, 0, 0))
@@ -15542,7 +15542,7 @@ namespace Scaleform
 					HandleException = true;
 					ExceptionObj.Assign(e);
 				}
-				VMAppDomain& GetFrameAppDomain() const { return *FrameAppDomain; }
+				VMAppDomain& GetFrameAppDomain() const { return *CurrentDomain; }
 
 			private:
 				bool Construct(const char* gname, VMAppDomain& appDomain, Value& result, unsigned argc = 0, const Value* argv = 0, bool extCall = false);
@@ -15551,7 +15551,7 @@ namespace Scaleform
 				bool HandleException;
 				Value ExceptionObj;
 				char padD0[0x1a0 - 0xd0];
-				VMAppDomain* FrameAppDomain;
+				VMAppDomain* CurrentDomain;
 			};
 
 			class Traits
@@ -17853,7 +17853,7 @@ struct BuiltinStrings
 struct StringManager
 {
     char pad[0x208];
-    BuiltinStrings* builtins;
+    BuiltinStrings* pStringManager;
 };
 
 class VM
@@ -17885,7 +17885,7 @@ public:
 // src: PC_PDB_2019 0x1421ca910
 ASString URLRequest::methodGet()
 {
-    ASString result(&pTraits->pVM->StringManagerRef->builtins->node);
+    ASString result(&pTraits->pVM->StringManagerRef->pStringManager->node);
     result = Method;
     return result;
 }

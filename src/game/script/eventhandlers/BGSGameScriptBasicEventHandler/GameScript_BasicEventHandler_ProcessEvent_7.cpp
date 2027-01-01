@@ -57,10 +57,10 @@ template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* p = pObject;
+        T* p = pPtr;
         if (p)
         {
             if (_InterlockedDecrement(&p->iRefCount) == 0)
@@ -70,7 +70,7 @@ public:
         }
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 template <class T>

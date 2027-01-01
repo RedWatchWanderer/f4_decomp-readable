@@ -53,7 +53,7 @@ public:
     NiAVObject* Get3D() const { return pVtable->Get3D(this); }
 
     TESObjectREFRVtable* pVtable;
-    uint64_t q08;
+    uint64_t SourceFiles;
     uint64_t q10;
     uint64_t q18;
     uint64_t q20;
@@ -62,11 +62,11 @@ public:
     uint64_t q38;
     Block64 b40;
     Block64 b80;
-    float fAngleX;
-    float fAngleY;
-    float fAngleZ;
+    float data_Angle_x;
+    float data_Angle_y;
+    float data_Angle_z;
     uint32_t uiPadCC;
-    NiPoint3A kLocation;
+    NiPoint3A data_Location;
 };
 
 class PlayerCharacter : public TESObjectREFR
@@ -105,7 +105,7 @@ void PlayerCharacter::PlayImpactBasedHitShader(TESObjectREFR* apRef)
 {
     if (apRef && apRef->Get3D())
     {
-        float famount = GamePlayFormulas::CalcImpactShaderAmount((apRef->kLocation - kLocation).Length());
+        float famount = GamePlayFormulas::CalcImpactShaderAmount((apRef->data_Location - data_Location).Length());
         if (famount > 0.0f && BSTSingletonSDMBase_pinstanceS_VATS->iCameraMode == 0)
         {
             NiAVObject* pTarget = apRef->Get3D();

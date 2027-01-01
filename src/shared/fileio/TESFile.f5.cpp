@@ -25,7 +25,7 @@ public:
   enum AccessMode { Read };
   enum OpenMode { OpenExisting };
   struct Info {
-    unsigned __int64 accessTime, modifyTime, createTime, fileSize;
+    unsigned __int64 AccessTime, ModifyTime, CreateTime, uiFileSize;
   };
   unsigned uiFlags;
   void *hFile;
@@ -36,11 +36,11 @@ public:
 };
 namespace BSResource {
 struct Info {
-  unsigned __int64 modifyTime, createTime, fileSize;
+  unsigned __int64 ModifyTime, CreateTime, uiFileSize;
   Info() {
-    fileSize = 0;
-    modifyTime = 0;
-    createTime = 0;
+    uiFileSize = 0;
+    ModifyTime = 0;
+    CreateTime = 0;
   }
 };
 class Location {
@@ -137,9 +137,9 @@ bool TESFile::OpenTES(char const *apPath, char const *apFilename,
       BSResource::Info info;
       int error = BSResource_GetInfoAndLocation(szFilename.c_str(), &info, &ploc, 0);
       if (!error) {
-        m_FileInfo.fileSize = info.fileSize;
-        m_FileInfo.modifyTime = info.modifyTime;
-        m_FileInfo.createTime = info.createTime;
+        m_FileInfo.uiFileSize = info.uiFileSize;
+        m_FileInfo.ModifyTime = info.ModifyTime;
+        m_FileInfo.CreateTime = info.CreateTime;
         if (ploc) {
           FilePathUtilities_Join(ploc->DoGetName(), szFilename.c_str(), &szFilename);
           FilePathUtilities_NormPath(szFilename.c_str(), &szFilename, false);

@@ -570,11 +570,11 @@ public:
 
     struct ExtractedMotionParams
     {
-        int m_value00;   // field names not known
-        int m_value04;
-        int m_value08;
-        int m_value0C;
-        int m_value10;
+        int m_mode;   // field names not known
+        int m_extractedMotionBoneA;
+        int m_extractedMotionBoneB;
+        int m_extractedMotionFactorA;
+        int m_extractedMotionFactorB;
     };
 
     typedef int(__cdecl* CompareNamesFunction)(const char* str1, const char* str2);

@@ -31,26 +31,26 @@ namespace ns_CombatPathingSearchPolicyFlank_Setup {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 template <class T> class NiPointer {
 public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
+    T *m_pObject;
+    NiPointer() : m_pObject(0) {}
 
     ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
     void reset() {
-        if (ptr) {
+        if (m_pObject) {
             NiPointer previous;
-            previous.ptr = ptr;
-            ptr = 0;
+            previous.m_pObject = m_pObject;
+            m_pObject = 0;
         }
     }
     NiPointer &operator=(T *p) {
-        if (ptr != p) {
-            T *old = ptr;
+        if (m_pObject != p) {
+            T *old = m_pObject;
             if (p)
                 p->IncRefCount();
-            ptr = p;
+            m_pObject = p;
             if (old)
                 old->DecRefCount();
         }
@@ -71,13 +71,13 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
         HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         out = static_cast<Actor *>(entry.object);
         if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-            (out.ptr->m_uiRefCount >> 11) != index) {
+            (out.m_pObject->m_uiRefCount >> 11) != index) {
             handle.iBits = 0;
             out = 0;
         }
     } else
         out.reset();
-    return out.ptr != 0;
+    return out.m_pObject != 0;
 }
 
 extern const float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
@@ -89,11 +89,11 @@ struct CombatPathBuilder {
 };
 struct CombatPathingRequest {
     char configuration[0x3b];
-    unsigned char locationType;
+    unsigned char Start_Location_uiClientData;
     float height;
     float Tangent;
     char motion[0x58 - 0x44];
-    NiPoint3 GoalLocation;
+    NiPoint3 Goal_Location_Location;
     char requestState[0x140 - 0x64];
     ActorHandle hActor;
     unsigned Flags;
@@ -136,15 +136,15 @@ struct ActorMethods {
     void *inheritedMethods[199];
     float (*GetHeading)(Actor *);
 };
-class CombatActorPtr {
+class CombatHandlePtr_Actor {
 public:
-    NiPointer<Actor> spHeld;
-    Actor *pActor;
-    explicit CombatActorPtr(ActorHandle handle) {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, spHeld);
-        pActor = spHeld.ptr;
+    NiPointer<Actor> spObject;
+    Actor *pObject;
+    explicit CombatHandlePtr_Actor(ActorHandle handle) {
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, spObject);
+        pObject = spObject.m_pObject;
     }
-    Actor *Get() const { return pActor; }
+    Actor *Get() const { return pObject; }
 };
 extern float GetAngleDelta(float, float);
 extern float DEG_360_CombatBehaviorFlankingMovement, DEG_180_CombatBehaviorFlankingMovement, TWOPI_CombatBehaviorFlankingMovement, fCombatFlankingDirectionStartAngleMax_uValue_str, fCombatFlankingDirectionStartAngleMin_uValue_str, fCombatFlankingDirectionStartAngleCost_uValue_str,
@@ -165,9 +165,9 @@ void CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearch *apSearch) {
     CombatPathingSearchPolicyStandard::Setup(apSearch);
     BSFastNavmeshTriLocation startNode;
     BSPathingLocation_GetFastNavMeshTriLocation(&pSearch->pBuilder->StartLocation, startNode);
-    if ((pSearch->spRequest->locationType & 3) != 1) {
-        spSearchData->Setup(pSearch->pBuilder->StartLocation.Location, pSearch->spRequest->GoalLocation);
-        CombatActorPtr spactor(pSearch->spRequest->hActor);
+    if ((pSearch->spRequest->Start_Location_uiClientData & 3) != 1) {
+        spSearchData->Setup(pSearch->pBuilder->StartLocation.Location, pSearch->spRequest->Goal_Location_Location);
+        CombatHandlePtr_Actor spactor(pSearch->spRequest->hActor);
         Actor *actor = spactor.Get();
         float fdirectionCostArray[2] = {0, 0};
         float direction = 0;
@@ -215,7 +215,7 @@ void CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearch *apSearch) {
     } else {
         unsigned side = spSearchData->uiDirection & 1;
         if (!pSearch->spRequest->Updating()) {
-            spSearchData->Setup(pSearch->pBuilder->StartLocation.Location, pSearch->spRequest->GoalLocation);
+            spSearchData->Setup(pSearch->pBuilder->StartLocation.Location, pSearch->spRequest->Goal_Location_Location);
             float halfTurn = DEG_90_CombatBehaviorFlankingMovement;
             side =
                 halfTurn > fabsf(GetAngleDelta(halfTurn + spSearchData->fStartAngle, pSearch->spRequest->Tangent));
@@ -225,7 +225,7 @@ void CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearch *apSearch) {
             pSearch->AddStartNode(startNode, 0.0f);
         }
         if (pSearch->spRequest->Updating()) {
-            NiPoint3 vec = pSearch->pBuilder->StartLocation.Location - pSearch->spRequest->GoalLocation;
+            NiPoint3 vec = pSearch->pBuilder->StartLocation.Location - pSearch->spRequest->Goal_Location_Location;
             float angle;
             if (vec.x == 0 && vec.y == 0)
                 angle = 0;
@@ -492,10 +492,10 @@ struct CombatFlankingSearchData : NiRefObject {
 
 typedef BSTTuple<unsigned char, bool> NodeMapValue;
 
-struct NodeMapEntry {
+struct BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool {
     unsigned Key;
     NodeMapValue Value;
-    NodeMapEntry* pNext;
+    BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* pNext;
 };
 
 // Q14: Pass a default callback with an empty constructor to Insert.
@@ -507,11 +507,11 @@ struct FlankingNodeMap {
     unsigned uiSize;
     unsigned uiFree;
     unsigned uiLastFree;
-    NodeMapEntry* pTerminator;
+    BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* pTerminator;
     struct HeapAllocator {} allocator;
-    NodeMapEntry* pTable;
+    BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* pTable;
 
-    const NodeMapEntry* Find(unsigned key) const;
+    const BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* Find(unsigned key) const;
     void Insert(const unsigned& key, unsigned hash, const NodeMapValue& value,
                 const NoOpPreviousValueFunctor& previous = NoOpPreviousValueFunctor());
 };
@@ -568,7 +568,7 @@ extern float DEG_1_CombatBehaviorFlankingMovement;
 extern float DEG_360_CombatBehaviorFlankingMovement;
 extern const DirectX::XMVECTORI32 DirectX_g_XMInfinity;
 
-bool BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_NoOpPreviousValueFunctor(FlankingNodeMap*, NodeMapEntry*, unsigned, const unsigned&, const NodeMapValue&, const void*);
+bool BSTScatterTableKernel_SetAt_BSTTuple_uchar_bool_NoOpPreviousValueFunctor(FlankingNodeMap*, BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool*, unsigned, const unsigned&, const NodeMapValue&, const void*);
 void BSTScatterTableBase_Rehash_BSTTuple_uchar(FlankingNodeMap*);
 extern "C" float cosf(float);
 extern "C" float sinf(float);
@@ -652,11 +652,11 @@ struct GridHash {
     explicit GridHash(unsigned key) { BSCRC32::GenerateCRC(result, key, 0); }
 };
 
-inline const NodeMapEntry* FlankingNodeMap::Find(unsigned key) const
+inline const BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* FlankingNodeMap::Find(unsigned key) const
 {
     const unsigned crc = GridHash(key).result;
     if (pTable) {
-        const NodeMapEntry* entry = &pTable[crc & (uiSize - 1)];
+        const BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* entry = &pTable[crc & (uiSize - 1)];
         if (entry && entry->pNext) {
             do {
                 if (entry->Key == key)

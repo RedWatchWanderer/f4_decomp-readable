@@ -91,15 +91,15 @@ struct HAL {
 // Owner object: the two interesting members sit at 0x58 and 0x60.
 struct BSScaleformRenderer {
     char pad[0x58];
-    void* helperArg;
-    HAL* sub;
+    void* spRenderer;
+    HAL* spRenderConfig;
     void EndFrame();
 };
 
 // Runs the two helpers in sequence, then dispatches the sub-object's vtable slot.
 void BSScaleformRenderer::EndFrame() {
-    Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(Scaleform_Render_Renderer2D_GetContextNotify(helperArg));
-    sub->EndFrame();
+    Scaleform_Render_ContextImpl_RenderNotify_EndFrameContextNotify(Scaleform_Render_Renderer2D_GetContextNotify(spRenderer));
+    spRenderConfig->EndFrame();
 }
 }   // namespace ns_BSScaleformRenderer_EndFrame
 
@@ -183,7 +183,7 @@ class HAL;
 struct BSScaleformRenderer
 {
 	char pad00[0x60];
-	HAL* p60;
+	HAL* spRenderConfig;
     void EndScene();
 };
 
@@ -211,7 +211,7 @@ void BSGraphics_Renderer_ResetState(void*);
 void BSScaleformRenderer::EndScene()
 {
 	BSGraphics_CheckCurrentThread();
-	p60->EndScene();
+	spRenderConfig->EndScene();
 	BSGraphics_Renderer_ResetState(BSGraphics_gRenderer);
 }
 }   // namespace ns_BSScaleformRenderer_EndScene
@@ -437,20 +437,20 @@ struct RenderTargetData;
 
 struct RenderBuffer {
     unsigned char bufferState[0x20];
-    D3D1x::RenderTargetData* data;
+    D3D1x::RenderTargetData* pRenderTargetData;
 };
 
 namespace D3D1x {
 struct RenderTargetData {
     const void* const* vtable;
-    RenderBuffer* buffer;
-    DepthStencilBuffer* depthStencil;
-    void* auxiliaryData;
+    RenderBuffer* pBuffer;
+    DepthStencilBuffer* pDepthStencilBuffer;
+    void* CacheID;
     ID3D11View* renderTargetView;
     ID3D11View* depthStencilView;
 
     explicit RenderTargetData(RenderBuffer* owner)
-        : buffer(owner), depthStencil(0), auxiliaryData(0)
+        : pBuffer(owner), pDepthStencilBuffer(0), CacheID(0)
     {
         vtable = Scaleform_Render_D3D1x_RenderTargetData_vftable;
         renderTargetView = 0;
@@ -462,17 +462,17 @@ struct RenderTargetData {
 
     static void ClearViews(RenderBuffer* buffer)
     {
-        RenderTargetData* data = buffer->data;
+        RenderTargetData* data = buffer->pRenderTargetData;
         if (!data) {
-            buffer->data = new RenderTargetData(buffer);
+            buffer->pRenderTargetData = new RenderTargetData(buffer);
         } else {
             if (data->renderTargetView)
                 data->renderTargetView->Release();
             if (data->depthStencilView)
                 data->depthStencilView->Release();
-            if (data->depthStencil)
-                data->depthStencil->Release();
-            data->depthStencil = 0;
+            if (data->pDepthStencilBuffer)
+                data->pDepthStencilBuffer->Release();
+            data->pDepthStencilBuffer = 0;
             data->depthStencilView = 0;
             data->renderTargetView = 0;
         }
@@ -484,8 +484,8 @@ struct RenderTargetData {
 
 class BSScaleformRenderer {
     unsigned char rendererState[0x70];
-    Scaleform::Render::RenderBuffer* renderTargets[100];
-    bool targetsInitialized;
+    Scaleform::Render::RenderBuffer* pRenderTargets[100];
+    bool bInitialized;
 
 public:
     void ClearRenderTargets();
@@ -494,11 +494,11 @@ public:
 // src: reasoned; releases the views before removing each cached target.
 void BSScaleformRenderer::ClearRenderTargets()
 {
-    if (targetsInitialized) {
-        for (size_t i = 0; i < sizeof(renderTargets) / sizeof(renderTargets[0]); ++i) {
-            if (renderTargets[i])
-                Scaleform::Render::D3D1x::RenderTargetData::ClearViews(renderTargets[i]);
-            renderTargets[i] = 0;
+    if (bInitialized) {
+        for (size_t i = 0; i < sizeof(pRenderTargets) / sizeof(pRenderTargets[0]); ++i) {
+            if (pRenderTargets[i])
+                Scaleform::Render::D3D1x::RenderTargetData::ClearViews(pRenderTargets[i]);
+            pRenderTargets[i] = 0;
         }
     }
 }
@@ -751,18 +751,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists14204DE80 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_SFRendererInitializedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists14204DE80();
+    BSTEventSource_SFRendererInitializedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists14204DE80::LockedLists14204DE80() : flag(false)
+BSTEventSource_SFRendererInitializedEvent::BSTEventSource_SFRendererInitializedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_SFRendererInitializedEvent_ctor
@@ -791,18 +791,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_RenderBufferManager {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_RenderBufferManager_ctor(Object* other);
+    Scaleform_Ptr_Scaleform_Render_RenderBufferManager* Scaleform_Ptr_Scaleform_Render_RenderBufferManager_ctor(Object* other);
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_RenderBufferManager_ctor(Object* pobj)
+Scaleform_Ptr_Scaleform_Render_RenderBufferManager* Scaleform_Ptr_Scaleform_Render_RenderBufferManager::Scaleform_Ptr_Scaleform_Render_RenderBufferManager_ctor(Object* pobj)
 {
     if (pobj)
         Scaleform_RefCountImpl_AddRef(pobj);
-    object = pobj;
+    pObject = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_RenderBufferManager_ctor
@@ -813,18 +813,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_TextureManager {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_TextureManager_ctor(Object* other);
+    Scaleform_Ptr_Scaleform_Render_TextureManager* Scaleform_Ptr_Scaleform_Render_TextureManager_ctor(Object* other);
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_ctor(Object* pobj)
+Scaleform_Ptr_Scaleform_Render_TextureManager* Scaleform_Ptr_Scaleform_Render_TextureManager::Scaleform_Ptr_Scaleform_Render_TextureManager_ctor(Object* pobj)
 {
     if (pobj)
         Scaleform_RefCountImpl_AddRef(pobj);
-    object = pobj;
+    pObject = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_ctor
@@ -952,12 +952,12 @@ private:
         LevelCountBlock() : value(0x10000) {}
     } levelCount;
 
-    void* imageData;
+    void* Data_pPlanes;
 
     struct TailBlock {
         void* value;
         TailBlock() : value(nullptr) {}
-    } imageTail;
+    } Data_pPalette;
 
     struct NodeBlock {
         void* entries[4];
@@ -968,7 +968,7 @@ private:
             entries[2] = nullptr;
             entries[3] = nullptr;
         }
-    } nodes;
+    } Data_Plane0;
 
     struct PlaneBlock {
         void* entries[16];
@@ -991,12 +991,12 @@ private:
             entries[14] = nullptr;
             entries[15] = nullptr;
         }
-    } planes;
+    } Planes;
 };
 
 MappedTextureBase::MappedTextureBase()
     : pTexture(nullptr), mipStart(nullptr), dataHeader(nullptr),
-      imageData(nodes.entries)
+      Data_pPlanes(Data_Plane0.entries)
 {
 }
 
@@ -1124,10 +1124,10 @@ public:
     {
         if (p)
             p->AddRef();
-        object = p;
+        pObject = p;
     }
 
-    T* object;
+    T* pObject;
 };
 
 class RenderBuffer
@@ -1186,20 +1186,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_SFRendererInitializedEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_SFRendererInitializedEvent_dtor(Object* object) {
+void BSTEventSource_SFRendererInitializedEvent_dtor(BSTEventSource_SFRendererInitializedEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1209,7 +1209,7 @@ void BSTEventSource_SFRendererInitializedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1219,7 +1219,7 @@ void BSTEventSource_SFRendererInitializedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1328,7 +1328,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 // A block with its reference count first.
 struct Palette
 {
-    volatile long refCount; // 0x00
+    volatile long RefCount; // 0x00
 };
 
 void Scaleform_Render_ImageData_freePlanes(void* member); // member destructor
@@ -1337,7 +1337,7 @@ void Scaleform_Render_ImageData_freePlanes(void* member); // member destructor
 struct ImageData
 {
     uint8_t      unk00[0x18];
-    Palette*   shared; // 0x18
+    Palette*   pPalette; // 0x18
 };
 
 // src: RTTI (Scaleform::Render::MappedTextureBase)
@@ -1355,8 +1355,8 @@ void MappedTexture::Scaleform_Render_D3D1x_MappedTexture_dtor()
     vtable = Scaleform_Render_MappedTextureBase_vftable;
     ImageData* m = &mapping;
     Scaleform_Render_ImageData_freePlanes(m);
-    Palette* s = m->shared;
-    if (s && _InterlockedDecrement(&s->refCount) == 0)
+    Palette* s = m->pPalette;
+    if (s && _InterlockedDecrement(&s->RefCount) == 0)
     {
         Scaleform_Memory_pGlobalHeap->Free(s);
     }
@@ -1389,7 +1389,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 // A block with its reference count first.
 struct Palette
 {
-    volatile long refCount; // 0x00
+    volatile long RefCount; // 0x00
 };
 
 void Scaleform_Render_ImageData_freePlanes(void* member); // member destructor
@@ -1398,7 +1398,7 @@ void Scaleform_Render_ImageData_freePlanes(void* member); // member destructor
 struct ImageData
 {
     uint8_t      unk00[0x18];
-    Palette*   shared; // 0x18
+    Palette*   pPalette; // 0x18
 };
 
 // src: RTTI (Scaleform::Render::MappedTextureBase)
@@ -1416,8 +1416,8 @@ void MappedTextureBase::Scaleform_Render_MappedTextureBase_dtor()
     vtable = Scaleform_Render_MappedTextureBase_vftable;
     ImageData* m = &mapping;
     Scaleform_Render_ImageData_freePlanes(m);
-    Palette* s = m->shared;
-    if (s && _InterlockedDecrement(&s->refCount) == 0)
+    Palette* s = m->pPalette;
+    if (s && _InterlockedDecrement(&s->RefCount) == 0)
     {
         Scaleform_Memory_pGlobalHeap->Free(s);
     }
@@ -1512,19 +1512,19 @@ struct RenderBuffer
     virtual void Release();
 };
 
-struct ObjectSlot
+struct Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer
 {
-    RenderBuffer* object;
+    RenderBuffer* pObject;
 };
 
-ObjectSlot* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BSScaleformRenderer_Win32(ObjectSlot* slot, RenderBuffer* psrc)
+Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer* Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BSScaleformRenderer_Win32(Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer* slot, RenderBuffer* psrc)
 {
     if (psrc)
         psrc->AddRef();
-    RenderBuffer* previous = slot->object;
+    RenderBuffer* previous = slot->pObject;
     if (previous)
         previous->Release();
-    slot->object = psrc;
+    slot->pObject = psrc;
     return slot;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_BSScaleformRenderer_Win32
@@ -1535,18 +1535,18 @@ struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_HAL {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32(Object* other);
+    Scaleform_Ptr_Scaleform_Render_HAL* Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32(Object* src)
+Scaleform_Ptr_Scaleform_Render_HAL* Scaleform_Ptr_Scaleform_Render_HAL::Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32(Object* src)
 {
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32
@@ -1557,20 +1557,20 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 void Scaleform_RefCountImpl_Release(Object* object);
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_HAL {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32_2(Object* other);
+    Scaleform_Ptr_Scaleform_Render_HAL* Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32_2(Object* other);
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32_2(Object* psrc)
+Scaleform_Ptr_Scaleform_Render_HAL* Scaleform_Ptr_Scaleform_Render_HAL::Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32_2(Object* psrc)
 {
     if (psrc)
         Scaleform_RefCountImpl_AddRef(psrc);
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = psrc;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_operator_assign_BSScaleformRenderer_Win32_2
@@ -1581,18 +1581,18 @@ struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_Renderer2D {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32(Object* other);
+    Scaleform_Ptr_Scaleform_Render_Renderer2D* Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32(Object* src)
+Scaleform_Ptr_Scaleform_Render_Renderer2D* Scaleform_Ptr_Scaleform_Render_Renderer2D::Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32(Object* src)
 {
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32
@@ -1603,20 +1603,20 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 void Scaleform_RefCountImpl_Release(Object* object);
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_Renderer2D {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32_2(Object* other);
+    Scaleform_Ptr_Scaleform_Render_Renderer2D* Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32_2(Object* other);
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32_2(Object* psrc)
+Scaleform_Ptr_Scaleform_Render_Renderer2D* Scaleform_Ptr_Scaleform_Render_Renderer2D::Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32_2(Object* psrc)
 {
     if (psrc)
         Scaleform_RefCountImpl_AddRef(psrc);
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = psrc;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Renderer2D_operator_assign_BSScaleformRenderer_Win32_2
@@ -1627,18 +1627,18 @@ struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_TextureManager {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32(Object* other);
+    Scaleform_Ptr_Scaleform_Render_TextureManager* Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32(Object* src)
+Scaleform_Ptr_Scaleform_Render_TextureManager* Scaleform_Ptr_Scaleform_Render_TextureManager::Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32(Object* src)
 {
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32
@@ -1649,20 +1649,20 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 void Scaleform_RefCountImpl_Release(Object* object);
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_TextureManager {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32_2(Object* other);
+    Scaleform_Ptr_Scaleform_Render_TextureManager* Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32_2(Object* other);
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32_2(Object* psrc)
+Scaleform_Ptr_Scaleform_Render_TextureManager* Scaleform_Ptr_Scaleform_Render_TextureManager::Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32_2(Object* psrc)
 {
     if (psrc)
         Scaleform_RefCountImpl_AddRef(psrc);
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = psrc;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_operator_assign_BSScaleformRenderer_Win32_2
@@ -2101,29 +2101,29 @@ int Scaleform_Render_TextureManager_GetDrawableImageFormat()
 
 // @f4 0x14204eda0  Scaleform/src/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_GetPtr {
-struct Obj
+struct Scaleform_Ptr_Scaleform_Render_HAL
 {
-    void* f;
+    void* pObject;
     void* Scaleform_Ptr_Scaleform_Render_HAL_GetPtr();
 };
 
-void* Obj::Scaleform_Ptr_Scaleform_Render_HAL_GetPtr()
+void* Scaleform_Ptr_Scaleform_Render_HAL::Scaleform_Ptr_Scaleform_Render_HAL_GetPtr()
 {
-    return f;
+    return pObject;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_HAL_GetPtr
 
 // @f4 0x14204edb0  Scaleform/src/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_GetPtr {
-struct Obj
+struct Scaleform_Ptr_Scaleform_Render_TextureManager
 {
-    void* f;
+    void* pObject;
     void* Scaleform_Ptr_Scaleform_Render_TextureManager_GetPtr();
 };
 
-void* Obj::Scaleform_Ptr_Scaleform_Render_TextureManager_GetPtr()
+void* Scaleform_Ptr_Scaleform_Render_TextureManager::Scaleform_Ptr_Scaleform_Render_TextureManager_GetPtr()
 {
-    return f;
+    return pObject;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextureManager_GetPtr
 
@@ -2176,7 +2176,7 @@ public:
     char unk1D;
     char unk1E;
     char unk1F;
-    void * unk20;
+    void * pRenderTargetData;
 
     void * Scaleform_Render_RenderBuffer_GetRenderTargetData();
 };
@@ -2184,7 +2184,7 @@ public:
 // Scaleform_Render_RenderBuffer_GetRenderTargetData: returns the pointer stored at offset 0x20 of the object.
 void * Object20::Scaleform_Render_RenderBuffer_GetRenderTargetData()
 {
-    return this->unk20;
+    return this->pRenderTargetData;
 }
 
 // @f4 0x14204ede0  Scaleform/src/render/Render_Image.h:1136
@@ -2340,59 +2340,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_SFRendererInitializedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_SFRendererInitializedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_SFRendererInitializedEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_SFRendererInitializedEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_SFRendererInitializedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_SFRendererInitializedEvent::BSTEventSource_SFRendererInitializedEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_SFRendererInitializedEvent_Notify
 

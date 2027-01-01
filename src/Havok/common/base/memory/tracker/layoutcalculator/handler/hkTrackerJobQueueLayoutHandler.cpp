@@ -129,36 +129,36 @@ struct Object2;
 
 struct Object
 {
-    int m0; // +0x0
+    int m_type; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    int m18; // +0x18
+    void* m_name_m_start; // +0x8
+    void* m_name_m_end; // +0x10
+    int m_dimension; // +0x18
     uint8_t pad1c[0x4];
-    void* m20; // +0x20
-    void* m28; // +0x28
+    void* m_contains; // +0x20
+    void* m_next; // +0x28
 };
 
 struct Object2
 {
-    int m0; // +0x0
+    int m_type; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    int m18; // +0x18
+    void* m_name_m_start; // +0x8
+    void* m_name_m_end; // +0x10
+    int m_dimension; // +0x18
     uint8_t pad1c[0x4];
-    void* m20; // +0x20
-    void* m28; // +0x28
+    void* m_contains; // +0x20
+    void* m_next; // +0x28
 };
 
 
 Object2* hkTrackerTypeTreeNode_operator_assign(Object2* apArg1, Object* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m18 = apArg2->m18;
-    apArg1->m20 = apArg2->m20;
-    apArg1->m28 = apArg2->m28;
+    apArg1->m_type = apArg2->m_type;
+    apArg1->m_name_m_start = apArg2->m_name_m_start;
+    apArg1->m_name_m_end = apArg2->m_name_m_end;
+    apArg1->m_dimension = apArg2->m_dimension;
+    apArg1->m_contains = apArg2->m_contains;
+    apArg1->m_next = apArg2->m_next;
     return apArg1;
 }

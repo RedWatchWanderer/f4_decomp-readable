@@ -19,10 +19,10 @@ struct Allocator
 };
 struct Lambda
 {
-	void* f0;
-	void* f8;
-	void* f10;
-	void* f18;
+	void* pcastedEventSource;
+	void* prootType;
+	void* aArgsA;
+	void* arVM;
 };
 struct FuncImpl
 {

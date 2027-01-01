@@ -88,13 +88,13 @@ hkUint32 hkTaskScheduler::getNextTask()
 
 // @f4 0x1418e5950  Havok/common/base/thread/task/hkTaskScheduler.cpp:108
 struct EntryTable {
-    void** entries;
+    void** m_taskInfos_m_data;
 };
 
 void hkTaskScheduler_activateTask(EntryTable* table, uint16_t index, void* value)
 {
     uint64_t scaled = (uint64_t)index * 3;
-    table->entries[scaled] = value;
+    table->m_taskInfos_m_data[scaled] = value;
 }
 
 // @f4 0x1418e5ae0  Havok/common/base/thread/task/hkTaskScheduler.cpp:286
@@ -131,7 +131,7 @@ public:
         int m_firstChildIndex;
         hkUint16 m_numUnfinishedParents;
         hkUint16 m_numChildren;
-        hkUint8 m_multiplicity;
+        hkUint8 m_reaminingMultiplicity;
     };
 
     struct TaskDepth
@@ -210,7 +210,7 @@ public:
         int m_firstChildIndex;
         hkUint16 m_numUnfinishedParents;
         hkUint16 m_numChildren;
-        hkUint8 m_multiplicity;
+        hkUint8 m_reaminingMultiplicity;
     };
 
     struct TaskDepth
@@ -291,7 +291,7 @@ public:
         int m_firstChildIndex;
         hkUint16 m_numUnfinishedParents;
         hkUint16 m_numChildren;
-        hkUint8 m_multiplicity;
+        hkUint8 m_reaminingMultiplicity;
     };
 
     struct TaskDepth
@@ -749,23 +749,23 @@ namespace ns_hkArrayBase_reserve_ushort {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_reserve_ushort(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_reserve_ushort(hkArrayBase* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -775,7 +775,7 @@ LocalHashSlot* hkArrayBase_reserve_ushort(LocalHashTable* table, LocalHashSlot* 
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -786,23 +786,23 @@ namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkTaskScheduler_TaskDepth
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkTaskScheduler_TaskDepth_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkTaskScheduler_TaskDepth_reserve(hkArrayBase_hkTaskScheduler_TaskDepth* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -812,7 +812,7 @@ LocalHashSlot* hkArrayBase_hkTaskScheduler_TaskDepth_reserve(LocalHashTable* tab
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -823,23 +823,23 @@ namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkTaskScheduler_TaskInfo
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
-LocalHashSlot* hkArrayBase_hkTaskScheduler_TaskInfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkTaskScheduler_TaskInfo_reserve(hkArrayBase_hkTaskScheduler_TaskInfo* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -849,7 +849,7 @@ LocalHashSlot* hkArrayBase_hkTaskScheduler_TaskInfo_reserve(LocalHashTable* tabl
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -977,21 +977,21 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418e6ff0  Havok/common/base/thread/task/hkTaskScheduler.h:111
 namespace ns_hkTaskScheduler_TaskDepth_lessBreadthFirst {
-struct TaskDepth { unsigned char unknown[4]; int key; };
+struct TaskDepth { unsigned char unknown[4]; int m_depth; };
 
 bool hkTaskScheduler_TaskDepth_lessBreadthFirst(const TaskDepth* a, const TaskDepth* b)
 {
-    return a->key < b->key;
+    return a->m_depth < b->m_depth;
 }
 }   // namespace ns_hkTaskScheduler_TaskDepth_lessBreadthFirst
 
 // @f4 0x1418e7000  Havok/common/base/thread/task/hkTaskScheduler.h:109
 namespace ns_hkTaskScheduler_TaskDepth_lessDepthFirst {
-struct TaskDepth { unsigned char unknown[4]; int key; };
+struct TaskDepth { unsigned char unknown[4]; int m_depth; };
 
 bool hkTaskScheduler_TaskDepth_lessDepthFirst(const TaskDepth* a, const TaskDepth* b)
 {
-    return b->key < a->key;
+    return b->m_depth < a->m_depth;
 }
 }   // namespace ns_hkTaskScheduler_TaskDepth_lessDepthFirst
 
@@ -1185,9 +1185,9 @@ void hkArray_swap_ushort(hkArray* self,hkArray* a)
 // @f4 0x1418e7240  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap {
 struct TaskInfo;
-struct hkArray_TaskInfo { TaskInfo* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct hkArray_hkTaskScheduler_TaskInfo { TaskInfo* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
 
-void hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(hkArray_TaskInfo* self,hkArray_TaskInfo* a)
+void hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(hkArray_hkTaskScheduler_TaskInfo* self,hkArray_hkTaskScheduler_TaskInfo* a)
 {
   uint32_t value1;
   TaskInfo* value2;
@@ -1209,13 +1209,13 @@ void hkArray_hkTaskScheduler_TaskInfo_hkContainerHeapAllocator_swap(hkArray_Task
 // src: PC_PDB_2019 0x1418e7270  hkTask* hkRefPtr<hkTask>::val() const
 struct hkRefPtr_hkTask_val
 {
-    void* ptr;                // 0x00
+    void* m_pntr;                // 0x00
     void* getPtr() const;
 };
 
 void* hkRefPtr_hkTask_val::getPtr() const
 {
-    return ptr;
+    return m_pntr;
 }
 
 // @f4 0x1418e7280  Havok/common/base/container/localarray/hklocalarray.h:48
@@ -1224,19 +1224,19 @@ struct Object2;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_data; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_localMemory; // +0x10
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
 Object2* hkLocalArray_hkTaskScheduler_TaskDepth_wasReallocated(Object* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = (apArg1->m10 != apArg1->m0);
+    apArg2->m_bool = (apArg1->m_localMemory != apArg1->m_data);
     return apArg2;
 }

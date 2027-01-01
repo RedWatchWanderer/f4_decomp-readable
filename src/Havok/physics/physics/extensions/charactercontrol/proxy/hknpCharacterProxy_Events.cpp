@@ -36,24 +36,24 @@ public:
     virtual void contactAddedCallback(); virtual void contactRemovedCallback(); virtual void characterInteractionCallback(); virtual void objectInteractionCallback();
     virtual void shapeChangedCallback(hknpCharacterProxy* proxy);
 };
-struct hkArrayL {
-    hknpCharacterProxyListener** data;
-    int size;
-    int capAndFlags;
+struct hkArray_hknpCharacterProxyListener_ptr {
+    hknpCharacterProxyListener** m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 class hknpCharacterProxy {
 public:
     char pad[0x100];
-    hkArrayL m_listeners;
+    hkArray_hknpCharacterProxyListener_ptr m_listeners;
 public:
     void addListener(hknpCharacterProxyListener* listener);
 };
 void hknpCharacterProxy::addListener(hknpCharacterProxyListener* listener)
 {
-    hkArrayL* a = &m_listeners;
-    if (a->size == (a->capAndFlags & 0x3fffffff))
+    hkArray_hknpCharacterProxyListener_ptr* a = &m_listeners;
+    if (a->m_size == (a->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, a, 8);
-    a->data[a->size++] = listener;
+    a->m_data[a->m_size++] = listener;
     listener->addReference();
     listener->shapeChangedCallback(this);
 }
@@ -364,8 +364,8 @@ struct hknpCharacterProxyListener;
 struct hknpCharacterProxyInternals
 {
     uint8_t unknown000[0x100];
-    hknpCharacterProxyListener** entries;
-    int triggerCount;
+    hknpCharacterProxyListener** m_listeners_m_data;
+    int m_listeners_m_size;
     void fireTriggerVolumeInteraction(hknpBodyId bodyId, uint32_t index, hknpTriggerEvent::Status status) const;
 };
 
@@ -387,12 +387,12 @@ struct hknpCharacterProxyListener
 
 void hknpCharacterProxyInternals::fireTriggerVolumeInteraction(hknpBodyId triggerBodyId, uint32_t triggerShapeKey, hknpTriggerEvent::Status status) const
 {
-    int count = triggerCount;
+    int count = m_listeners_m_size;
     if (count != 0)
     {
         for (int i = count - 1; i >= 0; --i)
         {
-            entries[i]->triggerVolumeInteractionCallback(this, triggerBodyId, triggerShapeKey, status);
+            m_listeners_m_data[i]->triggerVolumeInteractionCallback(this, triggerBodyId, triggerShapeKey, status);
         }
     }
 }

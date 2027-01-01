@@ -20,9 +20,9 @@ class BGSConstructibleObject
 {
 public:
     unsigned char unknown00[0x60];
-    TESForm* pCreatedObject;
+    TESForm* pCreatedItem;
     unsigned char unknown68[10];
-    unsigned short priority;
+    unsigned short Data_WorkshopPriority;
 };
 
 
@@ -81,9 +81,9 @@ public:
     {
         if (node->pRecipe)
         {
-            const char* name = TESFullName::GetFullName(node->pRecipe->pCreatedObject);
+            const char* name = TESFullName::GetFullName(node->pRecipe->pCreatedItem);
             if (name && *name)
-                strcpy_s(buffer, TESFullName::GetFullName(node->pRecipe->pCreatedObject));
+                strcpy_s(buffer, TESFullName::GetFullName(node->pRecipe->pCreatedItem));
         }
         else if (node->pForm)
             strcpy_s(buffer, TESFullName::GetFullName(node->pForm));
@@ -95,14 +95,14 @@ public:
     {
         BGSConstructibleObject* a = left->pSourceFormListRecipe;
         BGSConstructibleObject* b = right->pSourceFormListRecipe;
-        BGSListForm* first = a ? static_cast<BGSListForm*>(a->pCreatedObject) : nullptr;
-        BGSListForm* second = b ? static_cast<BGSListForm*>(b->pCreatedObject) : nullptr;
+        BGSListForm* first = a ? static_cast<BGSListForm*>(a->pCreatedItem) : nullptr;
+        BGSListForm* second = b ? static_cast<BGSListForm*>(b->pCreatedItem) : nullptr;
         if (first != second)
         {
             if (first && second)
             {
-                if (a->priority != b->priority)
-                    return a->priority < b->priority ? -1 : 1;
+                if (a->Data_WorkshopPriority != b->Data_WorkshopPriority)
+                    return a->Data_WorkshopPriority < b->Data_WorkshopPriority ? -1 : 1;
                 const char* x = TESFullName::GetFullName(first);
                 const char* y = TESFullName::GetFullName(second);
                 if (!x || !*x) return -1;
@@ -110,8 +110,8 @@ public:
                 int order = strcmp(x, y);
                 if (order) return order;
             }
-            else if (left->pRecipe->priority != right->pRecipe->priority)
-                return left->pRecipe->priority < right->pRecipe->priority ? -1 : 1;
+            else if (left->pRecipe->Data_WorkshopPriority != right->pRecipe->Data_WorkshopPriority)
+                return left->pRecipe->Data_WorkshopPriority < right->pRecipe->Data_WorkshopPriority ? -1 : 1;
         }
         else if (first)
         {
@@ -119,8 +119,8 @@ public:
             int j = second->GetItemIndex(right->pForm);
             if (i != j) return i < j ? -1 : 1;
         }
-        if (left->pRecipe && right->pRecipe && left->pRecipe->priority != right->pRecipe->priority)
-            return left->pRecipe->priority < right->pRecipe->priority ? -1 : 1;
+        if (left->pRecipe && right->pRecipe && left->pRecipe->Data_WorkshopPriority != right->pRecipe->Data_WorkshopPriority)
+            return left->pRecipe->Data_WorkshopPriority < right->pRecipe->Data_WorkshopPriority ? -1 : 1;
         char leftName[1024] = {};
         CopyName(leftName, left);
         char rightName[1024] = {};

@@ -29,7 +29,7 @@
 // @f4 0x140fc3220  game/ai/combat/MissileProjectile.cpp:85
 namespace ns_MissileProjectile_ctor_ProjectileLaunchData {
 struct ObjectRefHandle {
-  unsigned int value;
+  unsigned int iBits;
 };
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent {
@@ -65,8 +65,8 @@ class BGSProjectile {
   char formState[0xc0];
 
 public:
-  unsigned int flags;
-  bool GetFlag(unsigned int bit) const { return (flags >> bit) & 1; }
+  unsigned int Data_iFlags;
+  bool GetFlag(unsigned int bit) const { return (Data_iFlags >> bit) & 1; }
 };
 class Actor : public TESObjectREFR {
   char actorState[0x270];
@@ -80,7 +80,7 @@ public:
   BGSProjectile *pProjectileBase;
   TESObjectREFR *pShooter;
   char sourceState[48];
-  TESObjectREFR *pDesiredTarget;
+  TESObjectREFR *pHomingTarget;
 };
 struct TargetingSystem {
   char targetingState[0xc68];
@@ -113,7 +113,7 @@ MissileProjectile::MissileProjectile(const ProjectileLaunchData &arLaunchData)
       arLaunchData.pProjectileBase && arLaunchData.pProjectileBase->GetFlag(6)
           ? IR_BOUNCE
           : IR_NONE;
-  if (!arLaunchData.pDesiredTarget && arLaunchData.pShooter &&
+  if (!arLaunchData.pHomingTarget && arLaunchData.pShooter &&
       Projectile_GetProjectileBase(this)->GetFlag(13)) {
     Actor *actor = arLaunchData.pShooter->cFormType == ACHR_ID
                        ? static_cast<Actor *>(arLaunchData.pShooter)
@@ -327,19 +327,19 @@ class bhkNPCollisionObject;
 class CFilter
 {
 public:
-    CFilter() : m_uiFilter(0) {}
+    CFilter() : uiFilter(0) {}
 
     void SetLayer(uint32_t auiLayer)
     {
-        m_uiFilter = (m_uiFilter & 0xffffff80u) | (auiLayer & 0x7fu);
+        uiFilter = (uiFilter & 0xffffff80u) | (auiLayer & 0x7fu);
     }
 
     void SetSystemGroup(uint32_t auiGroup)
     {
-        m_uiFilter = (m_uiFilter & 0x0000ffffu) | (auiGroup << 16);
+        uiFilter = (uiFilter & 0x0000ffffu) | (auiGroup << 16);
     }
 
-    uint32_t m_uiFilter;
+    uint32_t uiFilter;
 };
 
 class TESObjectCELL

@@ -107,9 +107,9 @@ void GenerateCRC(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialVal
 }
 
 struct ObjectLogKernelEntry {
-  unsigned __int64 key;
-  BSLog *log;
-  ObjectLogKernelEntry *next;
+  unsigned __int64 Key;
+  BSLog *Value;
+  ObjectLogKernelEntry *pNext;
 };
 struct ObjectLogKernelNoOp {};
 struct ObjectLogKernel;
@@ -134,19 +134,19 @@ struct ObjectLogKernel {
     Entry *found = 0;
     if (entries) {
       Entry *e = entries + (hash & (capacity - 1));
-      if (e && e->next) {
+      if (e && e->pNext) {
         do {
-          if (e->key == key) {
+          if (e->Key == key) {
             found = e;
             break;
           }
-          e = e->next;
+          e = e->pNext;
         } while (e && e != sentinel);
       }
     }
     bool exists = found != 0;
     if (exists)
-      value = found->log;
+      value = found->Value;
     return exists;
   }
   __forceinline void Insert(const unsigned __int64& key, BSLog *const &value, unsigned hash) {

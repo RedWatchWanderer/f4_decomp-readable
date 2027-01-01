@@ -159,8 +159,8 @@ namespace ns_BSMeshCombinerComputeShader_PrepareMeshCombinerMacros {
 // A preprocessor define handed to the shader compiler (the layout of D3D_SHADER_MACRO): name and value.
 struct ShaderMacro
 {
-	const char* m_name;        // 00
-	const char* m_definition;  // 08
+	const char* Name;        // 00
+	const char* Definition;  // 08
 };
 
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
@@ -177,40 +177,40 @@ extern const char* Macros_BSMeshCombinerComputeShader[5];
 void BSMeshCombinerComputeShader_PrepareMeshCombinerMacros(unsigned int aTechnique, ShaderMacro* apMacros)
 {
 	unsigned int count = 1;
-	apMacros[0].m_name = "GROUP_DIM_X";
+	apMacros[0].Name = "GROUP_DIM_X";
 	FormatTextBuffer(BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS, 10, "%u", 1 << BSMeshCombinerComputeShader_Threads2ExponentS);
-	apMacros[0].m_definition = BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS;
+	apMacros[0].Definition = BSMeshCombinerComputeShader_ThreadsPerGroupDefinitionS;
 	if (aTechnique & 1)
 	{
-		apMacros[1].m_name = Macros_BSMeshCombinerComputeShader[0];
-		apMacros[1].m_definition = "";
+		apMacros[1].Name = Macros_BSMeshCombinerComputeShader[0];
+		apMacros[1].Definition = "";
 		count = 2;
 	}
 	if (aTechnique & 2)
 	{
-		apMacros[count].m_name = Macros_BSMeshCombinerComputeShader[1];
-		apMacros[count].m_definition = "";
+		apMacros[count].Name = Macros_BSMeshCombinerComputeShader[1];
+		apMacros[count].Definition = "";
 		++count;
 	}
 	if (aTechnique & 4)
 	{
-		apMacros[count].m_name = Macros_BSMeshCombinerComputeShader[2];
-		apMacros[count].m_definition = "";
+		apMacros[count].Name = Macros_BSMeshCombinerComputeShader[2];
+		apMacros[count].Definition = "";
 		++count;
 	}
 	if (aTechnique & 8)
 	{
-		apMacros[count].m_name = Macros_BSMeshCombinerComputeShader[3];
-		apMacros[count].m_definition = "";
+		apMacros[count].Name = Macros_BSMeshCombinerComputeShader[3];
+		apMacros[count].Definition = "";
 		++count;
 	}
 	if (aTechnique & 0x10)
 	{
-		apMacros[count].m_name = Macros_BSMeshCombinerComputeShader[4];
-		apMacros[count].m_definition = "";
+		apMacros[count].Name = Macros_BSMeshCombinerComputeShader[4];
+		apMacros[count].Definition = "";
 		++count;
 	}
-	apMacros[count].m_name = 0;
+	apMacros[count].Name = 0;
 }
 }   // namespace ns_BSMeshCombinerComputeShader_PrepareMeshCombinerMacros
 

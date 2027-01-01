@@ -928,13 +928,13 @@ public:
     int16_t m_sFollowAxis;                           // +0x4C
     float m_fMaxCurvature;                           // +0x50
     NiPathController::BankDir m_eBankDir;            // +0x54
-    float m_kPositionX;                              // +0x58
-    float m_kPositionY;                              // +0x5C
-    float m_kPositionZ;                              // +0x60
-    float m_kRotationW;                              // +0x64
-    float m_kRotationX;                              // +0x68
-    float m_kRotationY;                              // +0x6C
-    float m_kRotationZ;                              // +0x70
+    float m_kRotation_m_fW;                              // +0x58
+    float m_kRotation_m_fX;                              // +0x5C
+    float m_kRotation_m_fY;                              // +0x60
+    float m_kRotation_m_fZ;                              // +0x64
+    float m_kPosition_x;                              // +0x68
+    float m_kPosition_y;                              // +0x6C
+    float m_kPosition_z;                              // +0x70
     float m_fLastPct;                                // +0x74
 };
 

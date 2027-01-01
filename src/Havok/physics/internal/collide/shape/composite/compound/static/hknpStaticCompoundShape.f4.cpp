@@ -1493,7 +1493,7 @@ public:
     virtual void calcSize();
     virtual void calcAabb(const hkTransformf& transform, hkAabb& aabbOut) const;
 
-    hkUint32 m_memSizeAndFlags;
+    hkUint32 m_memSizeAndRefCount;
     hkUint32 m_referenceCount;
     hkUint16 m_flags;
     hkUint8 m_numShapeKeyBits;
@@ -1767,38 +1767,38 @@ struct Element {
 };
 
 struct hkAabb {
-    __m128 lower;
-    __m128 upper;
+    __m128 m_min;
+    __m128 m_max;
 };
 
-struct Query {
-    void* argument;
-    hkAabb first;
-    hkAabb second;
+struct hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper {
+    void* m_query;
+    hkAabb m_aabb;
+    hkAabb m_nearMissAabb;
 };
 
 struct Owner;
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -1807,8 +1807,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -1817,7 +1817,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * 48 + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -1825,7 +1825,7 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * 48 + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
@@ -1858,17 +1858,17 @@ struct LocalArray {
     }
 };
 
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(Owner* owner, LocalArray* array, Query* query);
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(Owner* owner, LocalArray* array, hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper* query);
 
 void hkcdTreeQueries_aabbOverlapsNearMiss_hknpStaticCompoundShapeTree(Owner* tree, const hkAabb* aabb, void* query, hkAabb* nearMissAabb)
 {
-    Query masterQuery = { query, *aabb, *nearMissAabb };
+    hkcdTreeQueries_AabbOverlapsNearMissAabbWrapper masterQuery = { query, *aabb, *nearMissAabb };
     {
         LocalArray array(64);
         hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(tree, &array, &masterQuery);
     }
-    nearMissAabb->lower = masterQuery.second.lower;
-    nearMissAabb->upper = masterQuery.second.upper;
+    nearMissAabb->m_min = masterQuery.m_nearMissAabb.m_min;
+    nearMissAabb->m_max = masterQuery.m_nearMissAabb.m_max;
 }
 
 }   // namespace ns_hkcdTreeQueries_aabbOverlapsNearMiss_hknpStaticCompoundShape
@@ -2968,12 +2968,12 @@ struct hknpShapeQueryInfo {
     hknpShapeKeyPath m_shapeKeyPath;
     const hkTransformf* m_shapeToWorld;
     const hknpShapeKeyMask* m_shapeKeyMask;
-    hkUint32 m_parentShapeSize;
-    hkUint32 m_f34;
-    hkUint32 m_f38;
+    hkUint32 m_shapeConvexRadius;
+    hkUint32 m_shapeIsScaled;
+    hkUint32 m_shapeScaleMode;
     hkUint32 m_pad3c;
-    hkVector4f m_v40;
-    hkVector4f m_v50;
+    hkVector4f m_shapeScale;
+    hkVector4f m_shapeScaleOffset;
 
     __forceinline hknpShapeQueryInfo()
         : m_shapeKeyPath()
@@ -2986,11 +2986,11 @@ struct hknpShapeQueryInfo {
         m_shapeKeyPath = o.m_shapeKeyPath;
         m_shapeToWorld = o.m_shapeToWorld;
         m_shapeKeyMask = nullptr;
-        m_f34 = o.m_f34;
-        m_f38 = o.m_f38;
-        m_v40 = o.m_v40;
-        m_v50 = o.m_v50;
-        m_parentShapeSize = o.m_parentShapeSize;
+        m_shapeIsScaled = o.m_shapeIsScaled;
+        m_shapeScaleMode = o.m_shapeScaleMode;
+        m_shapeScale = o.m_shapeScale;
+        m_shapeScaleOffset = o.m_shapeScaleOffset;
+        m_shapeConvexRadius = o.m_shapeConvexRadius;
         return *this;
     }
 };
@@ -3514,17 +3514,17 @@ struct hknpCompoundShapeInternals {
     template <int Flag, typename Collector>
     struct AabbOverlaps {
         typedef Collector CollectorType;
-        void* m_shape;        // +0x00
-        void* m_p4_28;        // +0x08
-        void* m_p6;           // +0x10
+        void* m_targetShape;        // +0x00
+        void* m_mask;        // +0x08
+        void* m_collector;           // +0x10
         void* m_pad18;        // +0x18
-        hkAabb m_aabb;        // +0x20
-        void* m_a;            // +0x40
-        void* m_b;            // +0x48
-        void* m_c;            // +0x50
-        void* m_p5;           // +0x58
-        void* m_p4;           // +0x60
-        void* m_a_8;          // +0x68
+        hkAabb m_data_m_transformedAabb;        // +0x20
+        void* m_data_m_queryContext;            // +0x40
+        void* m_data_m_query;            // +0x48
+        void* m_data_m_queryShapeInfo;            // +0x50
+        void* m_data_m_targetShapeFilterData;           // +0x58
+        void* m_data_m_targetShapeInfo;           // +0x60
+        void* m_data_m_shapeTagCodec;          // +0x68
     };
 };
 
@@ -3585,23 +3585,23 @@ void hknpCompoundShapeInternals_queryAabbImpl_1_hkArray(
     hkAabb* nearMissAabb)
 {
     QueryType cmpQuery;
-    cmpQuery.m_shape = targetShape;
-    cmpQuery.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
-    cmpQuery.m_aabb = query->m_aabb;
-    cmpQuery.m_a = queryContext;
-    cmpQuery.m_b = (void*)query;
-    cmpQuery.m_c = queryShapeInfo;
-    cmpQuery.m_p5 = targetShapeFilterData;
-    cmpQuery.m_p4 = targetShapeInfo;
-    cmpQuery.m_a_8 = queryContext->m_shapeTagCodec;
-    cmpQuery.m_p6 = collector;
+    cmpQuery.m_targetShape = targetShape;
+    cmpQuery.m_mask = targetShapeInfo->m_shapeKeyMask;
+    cmpQuery.m_data_m_transformedAabb = query->m_aabb;
+    cmpQuery.m_data_m_queryContext = queryContext;
+    cmpQuery.m_data_m_query = (void*)query;
+    cmpQuery.m_data_m_queryShapeInfo = queryShapeInfo;
+    cmpQuery.m_data_m_targetShapeFilterData = targetShapeFilterData;
+    cmpQuery.m_data_m_targetShapeInfo = targetShapeInfo;
+    cmpQuery.m_data_m_shapeTagCodec = queryContext->m_shapeTagCodec;
+    cmpQuery.m_collector = collector;
 
     if (nearMissAabb) {
-        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_aabb, cmpQuery, *nearMissAabb);
+        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_data_m_transformedAabb, cmpQuery, *nearMissAabb);
     } else {
         const hknpStaticCompoundShapeTree& tree = targetShape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
-        wrapper.m_aabb = cmpQuery.m_aabb;
+        wrapper.m_aabb = cmpQuery.m_data_m_transformedAabb;
         wrapper.m_query = &cmpQuery;
         hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot> stack;
         QueriesType::unary(tree, stack, wrapper);
@@ -3663,17 +3663,17 @@ struct hknpCompoundShapeInternals {
     template <int Flag, typename Collector>
     struct AabbOverlaps {
         typedef Collector CollectorType;
-        void* m_shape;        // +0x00
-        void* m_p4_28;        // +0x08
-        void* m_p6;           // +0x10
+        void* m_targetShape;        // +0x00
+        void* m_mask;        // +0x08
+        void* m_collector;           // +0x10
         void* m_pad18;        // +0x18
-        hkAabb m_aabb;        // +0x20
-        void* m_a;            // +0x40
-        void* m_b;            // +0x48
-        void* m_c;            // +0x50
-        void* m_p5;           // +0x58
-        void* m_p4;           // +0x60
-        void* m_a_8;          // +0x68
+        hkAabb m_data_m_transformedAabb;        // +0x20
+        void* m_data_m_queryContext;            // +0x40
+        void* m_data_m_query;            // +0x48
+        void* m_data_m_queryShapeInfo;            // +0x50
+        void* m_data_m_targetShapeFilterData;           // +0x58
+        void* m_data_m_targetShapeInfo;           // +0x60
+        void* m_data_m_shapeTagCodec;          // +0x68
     };
 };
 
@@ -3734,23 +3734,23 @@ void hknpCompoundShapeInternals_queryAabbImpl_1_hknpCollisionQueryCollector(
     hkAabb* nearMissAabb)
 {
     QueryType cmpQuery;
-    cmpQuery.m_shape = targetShape;
-    cmpQuery.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
-    cmpQuery.m_aabb = query->m_aabb;
-    cmpQuery.m_a = queryContext;
-    cmpQuery.m_b = (void*)query;
-    cmpQuery.m_c = queryShapeInfo;
-    cmpQuery.m_p5 = targetShapeFilterData;
-    cmpQuery.m_p4 = targetShapeInfo;
-    cmpQuery.m_a_8 = queryContext->m_shapeTagCodec;
-    cmpQuery.m_p6 = collector;
+    cmpQuery.m_targetShape = targetShape;
+    cmpQuery.m_mask = targetShapeInfo->m_shapeKeyMask;
+    cmpQuery.m_data_m_transformedAabb = query->m_aabb;
+    cmpQuery.m_data_m_queryContext = queryContext;
+    cmpQuery.m_data_m_query = (void*)query;
+    cmpQuery.m_data_m_queryShapeInfo = queryShapeInfo;
+    cmpQuery.m_data_m_targetShapeFilterData = targetShapeFilterData;
+    cmpQuery.m_data_m_targetShapeInfo = targetShapeInfo;
+    cmpQuery.m_data_m_shapeTagCodec = queryContext->m_shapeTagCodec;
+    cmpQuery.m_collector = collector;
 
     if (nearMissAabb) {
-        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_aabb, cmpQuery, *nearMissAabb);
+        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_data_m_transformedAabb, cmpQuery, *nearMissAabb);
     } else {
         const hknpStaticCompoundShapeTree& tree = targetShape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
-        wrapper.m_aabb = cmpQuery.m_aabb;
+        wrapper.m_aabb = cmpQuery.m_data_m_transformedAabb;
         wrapper.m_query = &cmpQuery;
         hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot> stack;
         QueriesType::unary(tree, stack, wrapper);
@@ -3812,17 +3812,17 @@ struct hknpCompoundShapeInternals {
     template <int Flag, typename Collector>
     struct AabbOverlaps {
         typedef Collector CollectorType;
-        void* m_shape;        // +0x00
-        void* m_p4_28;        // +0x08
-        void* m_p6;           // +0x10
+        void* m_targetShape;        // +0x00
+        void* m_mask;        // +0x08
+        void* m_collector;           // +0x10
         void* m_pad18;        // +0x18
-        hkAabb m_aabb;        // +0x20
-        void* m_a;            // +0x40
-        void* m_b;            // +0x48
-        void* m_c;            // +0x50
-        void* m_p5;           // +0x58
-        void* m_p4;           // +0x60
-        void* m_a_8;          // +0x68
+        hkAabb m_data_m_transformedAabb;        // +0x20
+        void* m_data_m_queryContext;            // +0x40
+        void* m_data_m_query;            // +0x48
+        void* m_data_m_queryShapeInfo;            // +0x50
+        void* m_data_m_targetShapeFilterData;           // +0x58
+        void* m_data_m_targetShapeInfo;           // +0x60
+        void* m_data_m_shapeTagCodec;          // +0x68
     };
 };
 
@@ -3883,23 +3883,23 @@ void hknpCompoundShapeInternals_queryAabbImpl_0_hkArray(
     hkAabb* nearMissAabb)
 {
     QueryType cmpQuery;
-    cmpQuery.m_shape = targetShape;
-    cmpQuery.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
-    cmpQuery.m_aabb = query->m_aabb;
-    cmpQuery.m_a = queryContext;
-    cmpQuery.m_b = (void*)query;
-    cmpQuery.m_c = queryShapeInfo;
-    cmpQuery.m_p5 = targetShapeFilterData;
-    cmpQuery.m_p4 = targetShapeInfo;
-    cmpQuery.m_a_8 = queryContext->m_shapeTagCodec;
-    cmpQuery.m_p6 = collector;
+    cmpQuery.m_targetShape = targetShape;
+    cmpQuery.m_mask = targetShapeInfo->m_shapeKeyMask;
+    cmpQuery.m_data_m_transformedAabb = query->m_aabb;
+    cmpQuery.m_data_m_queryContext = queryContext;
+    cmpQuery.m_data_m_query = (void*)query;
+    cmpQuery.m_data_m_queryShapeInfo = queryShapeInfo;
+    cmpQuery.m_data_m_targetShapeFilterData = targetShapeFilterData;
+    cmpQuery.m_data_m_targetShapeInfo = targetShapeInfo;
+    cmpQuery.m_data_m_shapeTagCodec = queryContext->m_shapeTagCodec;
+    cmpQuery.m_collector = collector;
 
     if (nearMissAabb) {
-        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_aabb, cmpQuery, *nearMissAabb);
+        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_data_m_transformedAabb, cmpQuery, *nearMissAabb);
     } else {
         const hknpStaticCompoundShapeTree& tree = targetShape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
-        wrapper.m_aabb = cmpQuery.m_aabb;
+        wrapper.m_aabb = cmpQuery.m_data_m_transformedAabb;
         wrapper.m_query = &cmpQuery;
         hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot> stack;
         QueriesType::unary(tree, stack, wrapper);
@@ -3961,17 +3961,17 @@ struct hknpCompoundShapeInternals {
     template <int Flag, typename Collector>
     struct AabbOverlaps {
         typedef Collector CollectorType;
-        void* m_shape;        // +0x00
-        void* m_p4_28;        // +0x08
-        void* m_p6;           // +0x10
+        void* m_targetShape;        // +0x00
+        void* m_mask;        // +0x08
+        void* m_collector;           // +0x10
         void* m_pad18;        // +0x18
-        hkAabb m_aabb;        // +0x20
-        void* m_a;            // +0x40
-        void* m_b;            // +0x48
-        void* m_c;            // +0x50
-        void* m_p5;           // +0x58
-        void* m_p4;           // +0x60
-        void* m_a_8;          // +0x68
+        hkAabb m_data_m_transformedAabb;        // +0x20
+        void* m_data_m_queryContext;            // +0x40
+        void* m_data_m_query;            // +0x48
+        void* m_data_m_queryShapeInfo;            // +0x50
+        void* m_data_m_targetShapeFilterData;           // +0x58
+        void* m_data_m_targetShapeInfo;           // +0x60
+        void* m_data_m_shapeTagCodec;          // +0x68
     };
 };
 
@@ -4032,23 +4032,23 @@ void hknpCompoundShapeInternals_queryAabbImpl_0_hknpCollisionQueryCollector(
     hkAabb* nearMissAabb)
 {
     QueryType cmpQuery;
-    cmpQuery.m_shape = targetShape;
-    cmpQuery.m_p4_28 = targetShapeInfo->m_shapeKeyMask;
-    cmpQuery.m_aabb = query->m_aabb;
-    cmpQuery.m_a = queryContext;
-    cmpQuery.m_b = (void*)query;
-    cmpQuery.m_c = queryShapeInfo;
-    cmpQuery.m_p5 = targetShapeFilterData;
-    cmpQuery.m_p4 = targetShapeInfo;
-    cmpQuery.m_a_8 = queryContext->m_shapeTagCodec;
-    cmpQuery.m_p6 = collector;
+    cmpQuery.m_targetShape = targetShape;
+    cmpQuery.m_mask = targetShapeInfo->m_shapeKeyMask;
+    cmpQuery.m_data_m_transformedAabb = query->m_aabb;
+    cmpQuery.m_data_m_queryContext = queryContext;
+    cmpQuery.m_data_m_query = (void*)query;
+    cmpQuery.m_data_m_queryShapeInfo = queryShapeInfo;
+    cmpQuery.m_data_m_targetShapeFilterData = targetShapeFilterData;
+    cmpQuery.m_data_m_targetShapeInfo = targetShapeInfo;
+    cmpQuery.m_data_m_shapeTagCodec = queryContext->m_shapeTagCodec;
+    cmpQuery.m_collector = collector;
 
     if (nearMissAabb) {
-        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_aabb, cmpQuery, *nearMissAabb);
+        QueriesType::aabbOverlapsNearMiss(targetShape->m_boundingVolumeData->m_tree, cmpQuery.m_data_m_transformedAabb, cmpQuery, *nearMissAabb);
     } else {
         const hknpStaticCompoundShapeTree& tree = targetShape->m_boundingVolumeData->m_tree;
         QueriesType::AabbOverlapsNoEarlyExitWrapper<QueryType> wrapper;
-        wrapper.m_aabb = cmpQuery.m_aabb;
+        wrapper.m_aabb = cmpQuery.m_data_m_transformedAabb;
         wrapper.m_query = &cmpQuery;
         hkcdTreeQueriesStacks::Dynamic<64, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::Slot> stack;
         QueriesType::unary(tree, stack, wrapper);
@@ -4078,26 +4078,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -4106,8 +4106,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -4116,7 +4116,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -4124,45 +4124,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_AabbCastWrapperExternal_ShapeCast_1(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_AabbCastWrapperExternal_ShapeCast_1(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_AabbCastWrapperExternal_ShapeCast(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_AabbCastWrapperExternal_ShapeCast_1(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_AabbCastWrapperExternal_ShapeCast_1
@@ -4189,26 +4189,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -4217,8 +4217,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -4227,7 +4227,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -4235,45 +4235,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_DynamicStorage6_AabbCastWrapperExternal_ShapeCast(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_DynamicStorage6_AabbCastWrapperExternal_ShapeCast(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_AabbCastWrapperExternal_ShapeCast(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_DynamicStorage6_AabbCastWrapperExternal_ShapeCast(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_AabbCastWrapperExternal_ShapeCast
@@ -4300,26 +4300,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -4328,8 +4328,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -4338,7 +4338,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -4346,45 +4346,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShape(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape
@@ -4411,26 +4411,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -4439,8 +4439,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -4449,7 +4449,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -4457,45 +4457,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_1_hknpCollisionQueryCollector(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_1_hknpCollisionQueryCollector(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShape_2(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_1_hknpCollisionQueryCollector(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_2
@@ -4522,26 +4522,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -4550,8 +4550,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -4560,7 +4560,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -4568,45 +4568,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_2(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_2(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShape_3(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_2(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_3
@@ -4633,26 +4633,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -4661,8 +4661,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -4671,7 +4671,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -4679,45 +4679,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_hknpCollisionQueryCollector(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_hknpCollisionQueryCollector(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShape_4(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNearMissAabbWrapper_hknpCollisionQueryCollector(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_4
@@ -4744,26 +4744,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -4772,8 +4772,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -4782,7 +4782,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -4790,45 +4790,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_3(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_3(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShape_5(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_3(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_5
@@ -4855,26 +4855,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -4883,8 +4883,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -4893,7 +4893,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -4901,45 +4901,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_1_hknpCollisionQueryCollector(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_1_hknpCollisionQueryCollector(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShape_6(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_1_hknpCollisionQueryCollector(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_6
@@ -4966,26 +4966,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -4994,8 +4994,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -5004,7 +5004,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -5012,45 +5012,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_4(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_4(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShape_7(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_hkcdStaticTree_Tree_hknpStaticCompoundShape_4(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_7
@@ -5077,26 +5077,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -5105,8 +5105,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -5115,7 +5115,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -5123,45 +5123,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_hknpCollisionQueryCollector(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_hknpCollisionQueryCollector(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShape_8(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_DynamicStorage6_AabbOverlapsNoEarlyExitWrapper_hknpCollisionQueryCollector(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShape_8
@@ -5188,26 +5188,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -5216,8 +5216,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -5226,7 +5226,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -5234,45 +5234,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery_1(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery_1(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_ClosestFromAabbWrapper(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery_1(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_ClosestFromAabbWrapper
@@ -5299,26 +5299,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -5327,8 +5327,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -5337,7 +5337,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -5345,45 +5345,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_ClosestFromAabbWrapper_ClosestPointsToConvexQuery(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_DynamicStorage6_ClosestFromAabbWrapper_ClosestPointsToConvexQuery(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_ClosestFromAabbWrapper_ClosestPointsToConvexQuery
@@ -6345,26 +6345,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -6373,8 +6373,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -6383,7 +6383,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -6391,45 +6391,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast_1(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast_1(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_RayCastWrapperExternal_RayCast_1(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast_1(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_RayCastWrapperExternal_RayCast_1
@@ -6456,26 +6456,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -6484,8 +6484,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -6494,7 +6494,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -6502,45 +6502,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_RayCastWrapperExternal_RayCast(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_DynamicStorage6_RayCastWrapperExternal_RayCast(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_RayCastWrapperExternal_RayCast
@@ -6567,26 +6567,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -6595,8 +6595,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -6605,7 +6605,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -6613,45 +6613,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast_1(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast_1(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_VisibilityWrapper_RayCast_1(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast_1(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_VisibilityWrapper_RayCast_1
@@ -6678,26 +6678,26 @@ struct Element {
     uint64_t field_28;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -6706,8 +6706,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -6716,7 +6716,7 @@ struct StackAllocator {
 
 __forceinline Element* hkAllocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -6724,45 +6724,45 @@ __forceinline Element* hkAllocateStack(int count)
 __forceinline void hkDeallocateStack(Element* block, int count)
 {
     int bytes = (count * static_cast<int>(sizeof(Element)) + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkcdTreeQueriesStacks_Dynamic {
+    Element* m_stack_m_data;
+    int m_stack_m_size;
+    int m_stack_m_capacityAndFlags;
+    Element* m_stack_m_localMemory;
+    int m_stack_m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkcdTreeQueriesStacks_Dynamic(int capacity)
+        : m_stack_m_data(0), m_stack_m_size(0), m_stack_m_capacityAndFlags(0x80000000), m_stack_m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? hkAllocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_stack_m_data = capacity != 0 ? hkAllocateStack(capacity) : 0;
+        m_stack_m_capacityAndFlags = capacity | 0x80000000;
+        m_stack_m_localMemory = m_stack_m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkcdTreeQueriesStacks_Dynamic()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_stack_m_localMemory == m_stack_m_data) {
+            m_stack_m_size = 0;
         }
-        hkDeallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
+        hkDeallocateStack(m_stack_m_localMemory, m_stack_m_initialCapacity);
+        m_stack_m_size = 0;
+        if (m_stack_m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_stack_m_data, (m_stack_m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(Element)));
         }
     }
 };
 
-void hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast(void* object, LocalArray* array, void* argument);
+void hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast(void* object, hkcdTreeQueriesStacks_Dynamic* array, void* argument);
 
 // Fills a stack-backed scratch array of 64 elements through a helper, then releases it.
 void hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_VisibilityWrapper_RayCast(void* tree, void* query)
 {
-    LocalArray stack(64);
+    hkcdTreeQueriesStacks_Dynamic stack(64);
     hkcdTreeQueries_unary_DynamicStorage6_VisibilityWrapper_RayCast(tree, &stack, query);
 }
 }   // namespace ns_hkcdTreeQueries_unary_hknpStaticCompoundShapeTree_VisibilityWrapper_RayCast
@@ -6831,7 +6831,7 @@ struct hknpShapeInstance {
   hkUint8 m_padding[30];
   bool isFree() const { return m_padding[4] != 0; }
 };
-struct InstanceArray {
+struct hkFreeListArray {
   struct Element {
     hknpShapeInstance m_pod;
   };
@@ -6844,7 +6844,7 @@ struct InstanceArray {
 };
 class hknpCompoundShape : public hknpCompositeShape {
 public:
-  InstanceArray m_instances;
+  hkFreeListArray m_instances;
   const hknpShapeInstance &getInstance(hknpShapeInstanceId id) const {
     return m_instances[id];
   }
@@ -6960,15 +6960,15 @@ public:
 class hknpCompoundShapeInternalsKeyMask : public hkReferencedObject {
 public:
     __forceinline ~hknpCompoundShapeInternalsKeyMask() {
-        for (int32_t i = 0; i < instanceMasks.size; ++i) {
-            if (instanceMasks.data[i]) {
-                delete instanceMasks.data[i];
+        for (int32_t i = 0; i < m_instanceMasks.size; ++i) {
+            if (m_instanceMasks.data[i]) {
+                delete m_instanceMasks.data[i];
             }
         }
     }
 
-    hkArray<hknpShapeKeyMask*> instanceMasks;
-    hkArray<uint32_t> filter;
+    hkArray<hknpShapeKeyMask*> m_instanceMasks;
+    hkArray<uint32_t> m_filter;
 };
 
 // Destroys the key mask (non-deleting).
@@ -7039,7 +7039,7 @@ class __declspec(novtable) hknpStaticCompoundShapeData : public hkReferencedObje
 public:
     virtual ~hknpStaticCompoundShapeData() {}
     void* hknpStaticCompoundShapeData_scalar_deleting_dtor(unsigned flags);   // scalar deleting destructor
-    hkArray<hknpStaticCompoundShapeDataInstanceEntry> m_triangleIndices;   // 10
+    hkArray<hknpStaticCompoundShapeDataInstanceEntry> m_aabbTree_m_nodes;   // 10
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;

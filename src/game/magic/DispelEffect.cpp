@@ -240,7 +240,7 @@ namespace ns_DispelEffect_lambda_6d63c86e_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -252,11 +252,11 @@ bool DispelEffect_lambda_6d63c86e_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -372,10 +372,10 @@ namespace ns_MagicTarget_ForEachActiveEffect_DispelAppropriateEffectsVisitor {
 struct UpdateArgs;
 
 // Node whose processing depth is tracked in a byte at 0x18.
-struct ProcessedNode
+struct ActiveEffectList
 {
-    uint8_t headerData[0x18];
-    uint8_t depth;  // 0x18
+    uint8_t DataA[0x18];
+    uint8_t ucIterating;  // 0x18
 };
 
 // Object exposing its node through slot 7.
@@ -389,22 +389,22 @@ public:
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ProcessedNode* GetNode();
+    virtual ActiveEffectList* GetNode();
 public:
     void ForEachActiveEffect(UpdateArgs* args);
 };
 
-void BSTArray_ForEach_DispelAppropriateEffectsVisitor(ProcessedNode* node, UpdateArgs* args);
+void BSTArray_ForEach_DispelAppropriateEffectsVisitor(ActiveEffectList* node, UpdateArgs* args);
 
 // Updates the owner's node, marking it as in progress for the duration.
 void MagicTarget::ForEachActiveEffect(UpdateArgs* arFunc)
 {
-    ProcessedNode* plist = GetNode();
+    ActiveEffectList* plist = GetNode();
     if (plist)
     {
-        ++plist->depth;
+        ++plist->ucIterating;
         BSTArray_ForEach_DispelAppropriateEffectsVisitor(plist, arFunc);
-        --plist->depth;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_DispelAppropriateEffectsVisitor
@@ -444,8 +444,8 @@ struct MagicItem {
 struct ActiveEffect {
 };
 
-struct Holder {
-    ActiveEffect* obj;
+struct BSTSmartPointer_ActiveEffect {
+    ActiveEffect* pPtr;
 };
 
 extern float fMagicDispelMagnitudeMult_uValue_str;
@@ -455,26 +455,26 @@ float ActiveEffect_GetMagnitude(ActiveEffect* obj);
 void ActiveEffect_Dispel(ActiveEffect* obj, int flag);
 
 struct Ctx {
-    ActiveEffect* obj;
-    void* target;
+    ActiveEffect* spDispeller;
+    void* pCost;
 
-    int DispelAppropriateEffectsVisitor_operator_call(Holder* holder);
+    int DispelAppropriateEffectsVisitor_operator_call(BSTSmartPointer_ActiveEffect* holder);
 };
 
-int Ctx::DispelAppropriateEffectsVisitor_operator_call(Holder* arspEffect)
+int Ctx::DispelAppropriateEffectsVisitor_operator_call(BSTSmartPointer_ActiveEffect* arspEffect)
 {
-    ActiveEffect* obj = arspEffect->obj;
-    if (obj && obj != this->obj)
+    ActiveEffect* obj = arspEffect->pPtr;
+    if (obj && obj != this->spDispeller)
     {
         MagicItem* sub = *(MagicItem**)(obj + 0x48);
         if (sub->GetSpellType() == 0 || sub->GetSpellType() == 0xd)
         {
-            ActiveEffect* selfObj = this->obj;
+            ActiveEffect* selfObj = this->spDispeller;
             float scale = fMagicDispelMagnitudeMult_uValue_str;
-            float dist = MagicItem_GetCost(sub, this->target);
+            float dist = MagicItem_GetCost(sub, this->pCost);
             if (dist > ActiveEffect_GetMagnitude(selfObj) * scale)
                 return BSContainer::Continue;
-            ActiveEffect_Dispel(arspEffect->obj, 0);
+            ActiveEffect_Dispel(arspEffect->pPtr, 0);
         }
     }
     return BSContainer::Continue;

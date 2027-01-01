@@ -703,8 +703,8 @@ struct hkRotationd {
 };
 
 struct __declspec(align(32)) hkQuaterniond {
-    __m128d m_xy;
-    __m128d m_zw;
+    __m128d m_vec_m_quad_xy;
+    __m128d m_vec_m_quad_zw;
 
     void LocalSet(const hkRotationd& r);
 };
@@ -745,8 +745,8 @@ void hkQuaterniond::LocalSet(const hkRotationd& r)
         q[k] = (r(k, i) + r(i, k)) * t;
     }
 
-    m_xy = _mm_load_pd(&q[0]);
-    m_zw = _mm_load_pd(&q[2]);
+    m_vec_m_quad_xy = _mm_load_pd(&q[0]);
+    m_vec_m_quad_zw = _mm_load_pd(&q[2]);
 }
 }   // namespace ns_hkQuaterniond_set
 

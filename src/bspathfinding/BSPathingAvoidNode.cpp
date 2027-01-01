@@ -21,7 +21,7 @@ struct ValueSink
 struct ValueSource
 {
     float m_afValues[8];  // 0x00
-    int32_t m_uField20;   // 0x20
+    int32_t eType;   // 0x20
 };
 
 // src: reasoned name — sends the eight values and the trailing count.
@@ -35,7 +35,7 @@ void BSPathingAvoidNode_Write(ValueSource* self, ValueSink* arStream)
     arStream->m_vfunc08(self->m_afValues[5]);
     arStream->m_vfunc08(self->m_afValues[6]);
     arStream->m_vfunc08(self->m_afValues[7]);
-    arStream->m_vfunc20(self->m_uField20);
+    arStream->m_vfunc20(self->eType);
 }
 
 // @f4 0x1425196a0  bspathfinding/BSPathingAvoidNode.cpp:146
@@ -137,8 +137,8 @@ struct NiPoint3
 class BSPathingAvoidNode
 {
 public:
-    NiPoint3 kPointA;
-    NiPoint3 kPointB;
+    NiPoint3 Point1;
+    NiPoint3 Point2;
     float fRadius;
     float fCost;
     uint32_t eType;

@@ -155,9 +155,9 @@ inline void* GameHeapAllocate(size_t size)
 struct SortInventoryCommand
 {
     void* vtable;
-    uint32_t menuMode;   // 0x08
+    uint32_t uiId;   // 0x08
     uint8_t pad0c[0x1c];
-    uint32_t sortType;   // 0x28
+    uint32_t CurrentFilterIndex;   // 0x28
 
     InventoryCommand* DoExecute();
 };
@@ -168,9 +168,9 @@ InventoryCommand* PipboyCommandResult_ctor(void* memory, uint32_t menuMode, bool
 // Applies the sort, then creates the follow-up refresh command.
 InventoryCommand* SortInventoryCommand::DoExecute()
 {
-    PipboyInventoryMenu_SortItems(sortType);
+    PipboyInventoryMenu_SortItems(CurrentFilterIndex);
     void* memory = GameHeapAllocate(0x10);
-    return memory ? PipboyCommandResult_ctor(memory, menuMode, true, 0) : 0;
+    return memory ? PipboyCommandResult_ctor(memory, uiId, true, 0) : 0;
 }
 
 // @f4 0x1409faeb0  bsmain/BSQueuedResourceCollection.h:216

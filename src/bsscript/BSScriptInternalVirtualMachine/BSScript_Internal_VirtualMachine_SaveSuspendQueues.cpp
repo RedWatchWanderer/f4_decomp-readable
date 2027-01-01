@@ -20,7 +20,7 @@ public:
     struct StreamBuffer
     {
         char pad00[0x10];
-        char* pPos;   // 10
+        char* pHead;   // 10
     };
 
     virtual ~BSStorage();
@@ -40,8 +40,8 @@ public:
             if (eResult == BSStorageDefs::NONE)
             {
                 StreamBuffer* pBuffer = upStreamBuffer;
-                *reinterpret_cast<T*>(pBuffer->pPos) = aValue;
-                pBuffer->pPos += sizeof(T);
+                *reinterpret_cast<T*>(pBuffer->pHead) = aValue;
+                pBuffer->pHead += sizeof(T);
             }
         }
         else
@@ -88,7 +88,7 @@ namespace BSScript
             bool WriteStack(BSStorage& akStorage, const IVMSaveLoadInterface& arSaveLoad) const;
 
             void* pStack;           // 00
-            void* spFuncCallQuery;  // 08
+            void* pFuncCallQuery;  // 08
         };
 
         // lock-free queue cursors (BSTCommonLLMessageQueue)
@@ -121,18 +121,18 @@ namespace BSScript
         struct WriteSuspendedStackFunctor
         {
             WriteSuspendedStackFunctor(BSStorage& akStorage, const IVMSaveLoadInterface* apSaveLoad)
-                : pStorage(&akStorage), pSaveLoad(apSaveLoad), bSuccess(true)
+                : rkStorage(&akStorage), kSaveLoadInterface(apSaveLoad), bSuccess(true)
             {
             }
 
             bool operator()(const SuspendedStack& arStack)
             {
-                bSuccess = bSuccess && arStack.WriteStack(*pStorage, *pSaveLoad);
+                bSuccess = bSuccess && arStack.WriteStack(*rkStorage, *kSaveLoadInterface);
                 return bSuccess;
             }
 
-            BSStorage* pStorage;                    // 00
-            const IVMSaveLoadInterface* pSaveLoad;  // 08
+            BSStorage* rkStorage;                    // 00
+            const IVMSaveLoadInterface* kSaveLoadInterface;  // 08
             bool bSuccess;                          // 10
         };
 

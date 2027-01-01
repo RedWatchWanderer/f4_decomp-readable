@@ -280,8 +280,8 @@ namespace Scaleform
                     bool IsLate() const { return ((Kind >> 2) & 1) != 0; }
                     bool IsRunTime() const { return (Kind & 3) == 1 && !IsLate(); }
 
-                    int NamespaceIndex;
-                    int NamespaceSetIndex;
+                    int Ind;
+                    int NextIndex;
                     int NameIndex;
                     unsigned Kind;
                 };

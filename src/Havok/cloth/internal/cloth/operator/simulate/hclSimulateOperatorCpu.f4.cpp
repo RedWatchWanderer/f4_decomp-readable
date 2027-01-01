@@ -51,7 +51,7 @@ struct hclCollisionTriangles
     };
     char m_base[0x10];
     Triangle* m_triangles;
-    int m_numTriangles;
+    int m_triangles_m_size;
     hkAabb m_aabb;
 };
 
@@ -64,7 +64,7 @@ struct hclCollisionConvexes
     };
     char m_base[0x10];
     Convex* m_convexes;
-    int m_numConvexes;
+    int m_convexes_m_size;
     hkAabb m_aabb;
 };
 
@@ -83,7 +83,7 @@ struct hclCollidable
 struct hclSimClothData
 {
     char m_base[0x148];
-    int m_numParticles;
+    int m_numLandscapeCollidableParticles;
 };
 
 class hclSimClothInstance
@@ -129,12 +129,12 @@ void hclSimulateOperator::_computeContactPlanesCpu(hclSimClothInstance* simCloth
     simClothInstance->m_landscapePlanes->m_shape->m_planes = contactPlanes;
 
     {
-        const int numParticles = simClothInstance->m_simClothData->m_numParticles + 4;
+        const int numParticles = simClothInstance->m_simClothData->m_numLandscapeCollidableParticles + 4;
         hkLocalBuffer<hkAabb16> particleAabbs(numParticles);
         int numActiveParticles;
 
-        const bool hasTriangles = triangles && !triangles->m_aabb.isEmpty() && triangles->m_numTriangles != 0;
-        const bool hasConvexes = convexes && !convexes->m_aabb.isEmpty() && convexes->m_numConvexes != 0;
+        const bool hasTriangles = triangles && !triangles->m_aabb.isEmpty() && triangles->m_triangles_m_size != 0;
+        const bool hasConvexes = convexes && !convexes->m_aabb.isEmpty() && convexes->m_convexes_m_size != 0;
 
         hkAabb aabb;
         aabb.setEmpty();
@@ -150,7 +150,7 @@ void hclSimulateOperator::_computeContactPlanesCpu(hclSimClothInstance* simCloth
             if (hasTriangles)
             {
                 hkMonitorTimer("TtcollideTriangles");
-                int remaining = triangles->m_numTriangles;
+                int remaining = triangles->m_triangles_m_size;
                 const hclCollisionTriangles::Triangle* triangle = triangles->m_triangles;
                 while (remaining > 0)
                 {
@@ -165,7 +165,7 @@ void hclSimulateOperator::_computeContactPlanesCpu(hclSimClothInstance* simCloth
             {
                 hkMonitorTimer("TtcollideConvexes");
                 const hclCollisionConvexes::Convex* convex = convexes->m_convexes;
-                const hclCollisionConvexes::Convex* end = convex + convexes->m_numConvexes;
+                const hclCollisionConvexes::Convex* end = convex + convexes->m_convexes_m_size;
                 for (; convex != end; ++convex)
                 {
                     if (simClothInstance->m_landscapeCollisionParticlesAabb.overlaps(convex->m_aabb))

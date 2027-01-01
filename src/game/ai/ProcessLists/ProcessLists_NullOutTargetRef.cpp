@@ -197,10 +197,10 @@ extern ExtraFollower *ExtraDataList_GetFollowerExtra(ExtraDataList *self);
 class TESPackage {
   public:
     char packageHeader[0x24];
-    unsigned char ucPackType;
+    unsigned char PackData_cPackType;
     char packageSettings[0x38 - 0x25];
-    PackageLocation *pLocation;
-    PackageTarget *pTarget;
+    PackageLocation *pPackLoc;
+    PackageTarget *pPackTarg;
 };
 
 class DialoguePackage : public TESPackage {};
@@ -225,8 +225,8 @@ extern void AIProcess_ClearMovementStopped(AIProcess *self);
 extern void AIProcess_ClearObjectFromAcquireList_TESObjectREFR(AIProcess *self, TESObjectREFR *apRef);
 
 inline void ClearPackageLocation(TESPackage *apPackage, TESObjectREFR *apRef) {
-    if (apPackage && apPackage->pLocation && PackageLocation_GetLocReference(apPackage->pLocation) == apRef)
-        PackageLocation_SetLocReference(apPackage->pLocation, 0);
+    if (apPackage && apPackage->pPackLoc && PackageLocation_GetLocReference(apPackage->pPackLoc) == apRef)
+        PackageLocation_SetLocReference(apPackage->pPackLoc, 0);
 }
 
 inline void EndTargetedPackage(Actor *apActor, AIProcess *apProcess) {
@@ -282,7 +282,7 @@ void ProcessLists::NullOutTargetRef(TESObjectREFR *apRef, bool abDeleted) {
                                 RefTarget sppactarget(pdata->hTarget);
                                 if (sppactarget == apRef)
                                     Actor_EndInterruptPackage(spactor, false);
-                            } else if (pRunOnce->ucPackType == 0x1c) {
+                            } else if (pRunOnce->PackData_cPackType == 0x1c) {
                                 ActorHandle hDialogue;
                                 ActorTarget sptargetactor(
                                     *DialoguePackage_GetTargetOfConversation(static_cast<DialoguePackage *>(pRunOnce), &hDialogue));
@@ -303,8 +303,8 @@ void ProcessLists::NullOutTargetRef(TESObjectREFR *apRef, bool abDeleted) {
                     ObjectRefHandle hCurrent;
                     RefTarget sptarget(*Actor_GetCurrentPackageTarget(spactor, &hCurrent));
                     bool bTargeted =
-                        sptarget == apRef || (pRunOnce && pRunOnce->pTarget &&
-                                              RefTarget(pRunOnce->pTarget->GetTargReference()) == apRef);
+                        sptarget == apRef || (pRunOnce && pRunOnce->pPackTarg &&
+                                              RefTarget(pRunOnce->pPackTarg->GetTargReference()) == apRef);
                     if (bTargeted)
                         EndTargetedPackage(spactor, pProcess);
                     if (pFollowers && uiFollower < pFollowers->size) {
@@ -346,8 +346,8 @@ void ProcessLists::NullOutTargetRef(TESObjectREFR *apRef, bool abDeleted) {
                     TESPackage *pRunOnce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pProcess);
                     ObjectRefHandle hCurrent;
                     bool bTargeted = RefTarget(*Actor_GetCurrentPackageTarget(pActor, &hCurrent)) == apRef ||
-                                     (pRunOnce && pRunOnce->pTarget &&
-                                      RefTarget(pRunOnce->pTarget->GetTargReference()) == apRef);
+                                     (pRunOnce && pRunOnce->pPackTarg &&
+                                      RefTarget(pRunOnce->pPackTarg->GetTargReference()) == apRef);
                     if (bTargeted)
                         EndTargetedPackage(pActor, pProcess);
                     if (!pFollowers || uiFollower >= pFollowers->size)

@@ -112,13 +112,13 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* pBase, const BSTArrayBase::IAlloc
 class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), data(0), uiAllocSize(0) {}
 
     void Deallocate();
 
     ScrapHeap* pScrapHeap;
     void* data;
-    uint32_t capacity;
+    uint32_t uiAllocSize;
 };
 
 template <class T>
@@ -207,7 +207,7 @@ public:
     virtual NiNode* IsNode();  // 20
 
     char pad10[0xa0 - 0x10];
-    NiPoint3 m_kWorldTranslate;  // A0
+    NiPoint3 m_kWorld_m_Translate;  // A0
     char padac[0xb0 - 0xac];
     NiBound m_kWorldBound;       // B0
     char padc0[0x108 - 0xc0];
@@ -436,7 +436,7 @@ void BSCubeMapCamera::ClickCubeMap(etFaceEnableFlags aeFaceEnableFlags, bool abS
         } else {
             spAccumulator->uiRenderMode = 0;
         }
-        spAccumulator->kEyePosition = m_kWorldTranslate;
+        spAccumulator->kEyePosition = m_kWorld_m_Translate;
 
         if (bBatched)
             CullingJob::BeginBatch();

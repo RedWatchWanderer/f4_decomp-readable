@@ -168,7 +168,7 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x8];
-    unsigned char m8;
+    void* strValue;
 };
 
 extern "C" void BSFixedString_operator_assign(void*, void*);
@@ -198,7 +198,7 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
     }
     return false;
     L_37: ;
-    BSFixedString_operator_assign(val, (uint8_t*)&value2->m8 + (((unsigned __int64)(unsigned int)cur) << 4));
+    BSFixedString_operator_assign(val, (uint8_t*)&value2->strValue + (((unsigned __int64)(unsigned int)cur) << 4));
     return true;
 }
 }   // namespace ns_HolotapeDataManager_QueryHolotapeData
@@ -216,8 +216,8 @@ public:
 
 struct HolotapeSaveData
 {
-    BSFixedString name;
-    BSFixedString value;
+    BSFixedString strKey;
+    BSFixedString strValue;
 };
 
 class BGSSaveGameBuffer
@@ -252,7 +252,7 @@ class HolotapeDataManager
 {
 public:
     uint8_t pad00[16];
-    HolotapeSaveData* pHolotapesData;
+    HolotapeSaveData* HolotapesDataA_pBuffer;
     uint32_t HolotapesDataA_iAllocSize;
     uint32_t uiPad1c;
     uint32_t HolotapesDataA_iSize;
@@ -266,8 +266,8 @@ void HolotapeDataManager::HolotapeDataManager_SaveGame(BGSSaveGameBuffer* apSave
     apSaveGameBuffer->SaveData(&uiNum, 4, 1, 0);
     for (uint32_t i = 0; i < uiNum; ++i)
     {
-        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(pHolotapesData[i].name.BSFixedString_QString(), 0);
-        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(pHolotapesData[i].value.BSFixedString_QString(), 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(HolotapesDataA_pBuffer[i].strKey.BSFixedString_QString(), 0);
+        apSaveGameBuffer->BGSSaveGameBuffer_SaveString(HolotapesDataA_pBuffer[i].strValue.BSFixedString_QString(), 0);
     }
 }
 }   // namespace ns_HolotapeDataManager_SaveGame
@@ -316,14 +316,14 @@ void PairArray::Clear()
 struct HolotapeDataManager
 {
     char pad00[0x10];
-    PairArray array;      // 0x10
+    PairArray HolotapesDataA;      // 0x10
 
     void HolotapeDataManager_Revert();
 };
 
 void HolotapeDataManager::HolotapeDataManager_Revert()
 {
-    array.Clear();
+    HolotapesDataA.Clear();
 }
 }   // namespace ns_HolotapeDataManager_Revert
 
@@ -615,7 +615,7 @@ public:
     virtual void AppendShaderFXInfos();
     virtual void Close() throw();
     char pad0[0x18];
-    Scaleform::GFx::Value uiMovie;
+    Scaleform::GFx::Value MenuObj;
     char pad1[0x101 - 0x40];
     bool bIsMinigame;
 };
@@ -636,11 +636,11 @@ bool HolotapeMenu::OnButtonEventRelease(const BSFixedString& arEventName) throw(
     }
     if (arEventName.pData == UserEvents_QCancel_CancelStr.pData) {
         if (bIsMinigame) {
-            uiMovie.Invoke("ConfirmQuit", 0, 0, 0);
+            MenuObj.Invoke("ConfirmQuit", 0, 0, 0);
         } else {
             Scaleform::GFx::Value result;
-            if (uiMovie.IsDisplayObject()) {
-                uiMovie.Invoke("HandleCancelPress", &result, 0, 0);
+            if (MenuObj.IsDisplayObject()) {
+                MenuObj.Invoke("HandleCancelPress", &result, 0, 0);
             }
             if (!((result.Type & Scaleform::GFx::Value::VT_TypeMask) == Scaleform::GFx::Value::VT_Boolean && result.GetBool())) {
                 Close();
@@ -796,8 +796,8 @@ public:
     virtual ~TESForm();
     TESFile* GetFile(int index);
     uint64_t SourceFiles_pArray;
-    uint32_t flags;
-    uint32_t formID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 };
 
 struct Value {
@@ -806,7 +806,7 @@ struct Value {
     union {
         uint32_t number;
         void* data;
-    } value;
+    } mValue;
 };
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objects, Value* value, void* data);
@@ -823,13 +823,13 @@ void HolotapeMenu_GetTextReplaceFormID(HolotapeMenu* a, void* apStringKey, Value
             mask = 0xfff;
         else
             mask = 0xffffff;
-        uint32_t valueID = pvalueForm->formID & mask;
+        uint32_t valueID = pvalueForm->iFormID & mask;
         if ((bool)((apReturnVal->Type >> 6) & 1)) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apReturnVal->pObjectInterface, apReturnVal, apReturnVal->value.data);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apReturnVal->pObjectInterface, apReturnVal, apReturnVal->mValue.data);
             apReturnVal->pObjectInterface = 0;
         }
         apReturnVal->Type = 4;
-        apReturnVal->value.number = valueID;
+        apReturnVal->mValue.number = valueID;
     }
 }
 }   // namespace ns_HolotapeMenu_GetTextReplaceFormID
@@ -1292,7 +1292,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_lambda_ea6bc415(void* argument);
 };
@@ -1302,7 +1302,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415(voi
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415 on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_ea6bc415(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_ea6bc415
@@ -1454,8 +1454,8 @@ extern PlayerCharacter* pPlayer_2;
 
 class ContainerObject {
 public:
-    unsigned int uiCount;
-    TESBoundObject* pObject;
+    unsigned int i_count;
+    TESBoundObject* pObj;
 };
 
 class TESContainer : public BaseFormComponent {
@@ -1491,9 +1491,9 @@ struct lambda_34c92a667274eb1602739241884cb969 {
     BSContainer::ForEachResult operator()(const ContainerObject* entry) const {
         BSContainer::ForEachResult result = BSContainer::kContinue;
         if (entry) {
-            unsigned int count = entry->uiCount;
+            unsigned int count = entry->i_count;
             BGSInventoryItem& current = item;
-            current.pObject = entry->pObject;
+            current.pObject = entry->pObj;
             if (current.spStackData)
                 current.spStackData->uiCount = count < 1 ? 1 : count;
             result = visitor(item);
@@ -1618,7 +1618,7 @@ struct BSFixedString {
 
 struct HolotapeSaveData {
     uint64_t strKey;  // 00
-    BSFixedString part;  // 08
+    BSFixedString strValue;  // 08
 
     void BSFixedString_ctor();
     HolotapeSaveData* HolotapeSaveData_ctor_HolotapeMenu_2();
@@ -1627,7 +1627,7 @@ struct HolotapeSaveData {
 HolotapeSaveData* HolotapeSaveData::HolotapeSaveData_ctor_HolotapeMenu_2()
 {
     BSFixedString_ctor();
-    part.BSFixedString_ctor();
+    strValue.BSFixedString_ctor();
     return this;
 }
 }   // namespace ns_HolotapeSaveData_ctor_HolotapeMenu_2
@@ -2128,8 +2128,8 @@ struct Unknown_Functor {
 
 // A pair of strings.
 struct Unknown_Item {
-    BSFixedString unk00;
-    BSFixedString unk08;
+    BSFixedString strKey;
+    BSFixedString strValue;
 };
 
 static const uint32_t kUnknown_ItemSize = 16;

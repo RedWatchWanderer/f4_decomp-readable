@@ -570,7 +570,7 @@ public:
     void queryAabb(const hknpAabbQuery& query, hknpCollisionQueryCollector* collector) const;
 
     uint8_t unknown000[0x150];
-    hknpModifierManager* m_filterHolder;  // 150
+    hknpModifierManager* m_modifierManager;  // 150
     uint8_t unknown158[0x538];
     hknpThreadSafetyCheck m_threadSafetyCheck;  // 690
 
@@ -578,7 +578,7 @@ public:
     const void* getCollisionFilter()
     {
         ReadAccess kAccess(m_threadSafetyCheck);
-        return m_filterHolder->m_collisionFilter;
+        return m_modifierManager->m_collisionFilter;
     }
 };
 
@@ -847,7 +847,7 @@ public:
     BGSProjectile* pProjectileBase;                     // 0x18
     TESObjectREFR* pShooter;                            // 0x20
     char cData28[0x38 - 0x28];
-    BSTSmartPointer<BSIntrusiveRefCounted> spData;      // 0x38
+    BSTSmartPointer<BSIntrusiveRefCounted> FromWeapon_spInstanceData;      // 0x38
     char cData40[0x70 - 0x40];
     int eCastingSource;                                 // 0x70
     char cData74[0xa0 - 0x74];
@@ -968,16 +968,16 @@ public:
     virtual void DeleteThis();
 
     void IncRef() {
-        _InterlockedIncrement(&m_refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void DecRef() {
-        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0) {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
             DeleteThis();
         }
     }
 
-    volatile long m_refCount;
+    volatile long m_uiRefCount;
 };
 
 
@@ -998,26 +998,26 @@ public:
 template <class T>
 class BSPointerHandleSmartPointer {
 public:
-    BSPointerHandleSmartPointer() : m_ptr(0) {}
-    BSPointerHandleSmartPointer(const BSPointerHandleSmartPointer& rhs) : m_ptr(rhs.m_ptr) {
-        if (m_ptr) {
-            m_ptr->m_refObj.IncRef();
+    BSPointerHandleSmartPointer() : m_pObject(0) {}
+    BSPointerHandleSmartPointer(const BSPointerHandleSmartPointer& rhs) : m_pObject(rhs.m_pObject) {
+        if (m_pObject) {
+            m_pObject->m_refObj.IncRef();
         }
     }
     ~BSPointerHandleSmartPointer() {
-        if (m_ptr) {
-            m_ptr->m_refObj.DecRef();
+        if (m_pObject) {
+            m_pObject->m_refObj.DecRef();
         }
     }
 
     BSPointerHandleSmartPointer& operator=(const BSPointerHandleSmartPointer& rhs) {
-        Projectile* old = m_ptr;
-        Projectile* next = rhs.m_ptr;
+        Projectile* old = m_pObject;
+        Projectile* next = rhs.m_pObject;
         if (old != next) {
             if (next) {
                 next->m_refObj.IncRef();
             }
-            m_ptr = next;
+            m_pObject = next;
             if (old) {
                 old->m_refObj.DecRef();
             }
@@ -1025,7 +1025,7 @@ public:
         return *this;
     }
 
-    Projectile* m_ptr;
+    Projectile* m_pObject;
 };
 
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager> > ProjHandlePtr;
@@ -1034,22 +1034,22 @@ template <class T>
 struct SimpleArray {
     __forceinline uint32_t FindMatch(const ProjectileLaunchData& data, const Projectile::FindMatchingProjectileFunctor& functor) const {
         uint32_t idx = 0xFFFFFFFFu;
-        uint32_t count = m_size;
+        uint32_t count = iSize;
         for (uint32_t i = 0; i < count; ++i) {
             if (idx != 0xFFFFFFFFu) {
                 break;
             }
-            if (functor(m_data[i], data)) {
+            if (functor(pBuffer[i], data)) {
                 idx = i;
             }
         }
         return idx;
     }
 
-    T* m_data;
-    uint32_t m_capacity;
+    T* pBuffer;
+    uint32_t iAllocSize;
     uint32_t m_pad0C;
-    uint32_t m_size;
+    uint32_t iSize;
     uint32_t m_pad14;
 };
 
@@ -1058,22 +1058,22 @@ public:
     ProjHandlePtr FindMatching(const ProjectileLaunchData& data, const Projectile::FindMatchingProjectileFunctor& functor);
 
     uint8_t m_unk00[0x08];
-    SimpleArray<ProjHandlePtr> m_arr08;
-    SimpleArray<ProjHandlePtr> m_arr20;
+    SimpleArray<ProjHandlePtr> UnlimitedA;
+    SimpleArray<ProjHandlePtr> LimitedA;
     uint8_t m_unk38[0x50 - 0x38];
-    BSSpinLock m_lock;
+    BSSpinLock ProjectileLock;
 };
 
 ProjHandlePtr Manager::FindMatching(const ProjectileLaunchData& arData, const Projectile::FindMatchingProjectileFunctor& arFunctor) {
-    BSAutoLock<BSSpinLock> guard(m_lock);
+    BSAutoLock<BSSpinLock> guard(ProjectileLock);
     ProjHandlePtr result;
-    uint32_t idx = m_arr08.FindMatch(arData, arFunctor);
-    if (idx < m_arr08.m_size) {
-        result = m_arr08.m_data[idx];
+    uint32_t idx = UnlimitedA.FindMatch(arData, arFunctor);
+    if (idx < UnlimitedA.iSize) {
+        result = UnlimitedA.pBuffer[idx];
     } else {
-        idx = m_arr20.FindMatch(arData, arFunctor);
-        if (idx < m_arr20.m_size) {
-            result = m_arr20.m_data[idx];
+        idx = LimitedA.FindMatch(arData, arFunctor);
+        if (idx < LimitedA.iSize) {
+            result = LimitedA.pBuffer[idx];
         }
     }
     return result;

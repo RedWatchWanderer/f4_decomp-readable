@@ -116,10 +116,10 @@ public:
 
 template <int N> class BSStaticStringT {
 public:
-    char buffer[N];
+    char pMemberString[N];
     char* pData;
-    unsigned short usLength, usCapacity;
-    BSStaticStringT() : pData(0), usLength(0), usCapacity(0) {}
+    unsigned short sLen, sMaxLen;
+    BSStaticStringT() : pData(0), sLen(0), sMaxLen(0) {}
     ~BSStaticStringT() { pData = 0; }
 };
 

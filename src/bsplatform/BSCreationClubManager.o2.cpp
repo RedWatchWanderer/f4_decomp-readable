@@ -502,8 +502,8 @@ void Lambdafe01bf3eFuncImpl::_Delete_this(bool _Deallocate)
 // @f4 0x1425d7ab0  VC/functional:239
 struct Captures {
     void* vtable;
-    int* result;
-    void* target;
+    int* _Callee__Object_eresult;
+    void* _Callee__Object_arCreationOut;
 };
 
 void BSPlatform_BSCreation_operator_assign(void* target, void* value);
@@ -512,9 +512,9 @@ void BSPlatform_BSCreation_operator_assign(void* target, void* value);
 void std_Func_impl_Do_call_lambda_0334f482(Captures* captures, const int* code, void* unused, void* value)
 {
     int result = *code;
-    *captures->result = result;
+    *captures->_Callee__Object_eresult = result;
     if (result == 0) {
-        BSPlatform_BSCreation_operator_assign(captures->target, value);
+        BSPlatform_BSCreation_operator_assign(captures->_Callee__Object_arCreationOut, value);
     }
 }
 
@@ -562,8 +562,8 @@ namespace ns_std_Func_impl_Do_call_lambda_19d063ef {
 struct Object
 {
     uint8_t unknown000[8];
-    uint32_t* valuePointer;
-    void* unknown010;
+    uint32_t* _Callee__Object_eresult;
+    void* _Callee__Object_arCreationsOut;
 };
 
 void BSTArray_CopyTo_BSCreation(void* context, void* data);
@@ -571,9 +571,9 @@ void BSTArray_CopyTo_BSCreation(void* context, void* data);
 void std_Func_impl_Do_call_lambda_19d063ef(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
     uint32_t current = _V0;
-    *object->valuePointer = current;
+    *object->_Callee__Object_eresult = current;
     if (current == 0)
-        BSTArray_CopyTo_BSCreation(_V2, object->unknown010);
+        BSTArray_CopyTo_BSCreation(_V2, object->_Callee__Object_arCreationsOut);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_19d063ef
 
@@ -582,8 +582,8 @@ namespace ns_std_Func_impl_Do_call_lambda_4af6dde3 {
 struct Object
 {
     uint8_t unknown000[8];
-    uint32_t* valuePointer;
-    void* unknown010;
+    uint32_t* _Callee__Object_eresult;
+    void* _Callee__Object_arCreationsOut;
 };
 
 void BSTArray_CopyTo_BSCreation(void* context, void* data);
@@ -591,9 +591,9 @@ void BSTArray_CopyTo_BSCreation(void* context, void* data);
 void std_Func_impl_Do_call_lambda_4af6dde3(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
     uint32_t current = _V0;
-    *object->valuePointer = current;
+    *object->_Callee__Object_eresult = current;
     if (current == 0)
-        BSTArray_CopyTo_BSCreation(_V2, object->unknown010);
+        BSTArray_CopyTo_BSCreation(_V2, object->_Callee__Object_arCreationsOut);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_4af6dde3
 
@@ -602,8 +602,8 @@ namespace ns_std_Func_impl_Do_call_lambda_5168267b {
 struct Object
 {
     uint8_t unknown000[8];
-    uint32_t* valuePointer;
-    void* unknown010;
+    uint32_t* _Callee__Object_eresult;
+    void* _Callee__Object_arCreationsOut;
 };
 
 void BSTArray_CopyTo_BSCreation(void* context, void* data);
@@ -611,9 +611,9 @@ void BSTArray_CopyTo_BSCreation(void* context, void* data);
 void std_Func_impl_Do_call_lambda_5168267b(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
     uint32_t current = _V0;
-    *object->valuePointer = current;
+    *object->_Callee__Object_eresult = current;
     if (current == 0)
-        BSTArray_CopyTo_BSCreation(_V2, object->unknown010);
+        BSTArray_CopyTo_BSCreation(_V2, object->_Callee__Object_arCreationsOut);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_5168267b
 
@@ -627,17 +627,17 @@ struct std_Func_impl_Do_call_lambda_5e1d7808_Object
     void std_Func_impl_Do_call_lambda_5e1d7808(const int32_t* result, void* unused, void* const* value);
 
     uint64_t              unk00;
-    int32_t*              out;    // 0x08
-    std_Func_impl_Do_call_lambda_5e1d7808_Target* target; // 0x10
+    int32_t*              _Callee__Object_eresult;    // 0x08
+    std_Func_impl_Do_call_lambda_5e1d7808_Target* _Callee__Object_arContentIdOut; // 0x10
 };
 
 void std_Func_impl_Do_call_lambda_5e1d7808_Object::std_Func_impl_Do_call_lambda_5e1d7808(const int32_t* result, void* unused, void* const* value)
 {
     void* v = *value;
     int32_t r = *result;
-    *out = r;
+    *_Callee__Object_eresult = r;
     if (r == 0)
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(target, v, NULL);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(_Callee__Object_arContentIdOut, v, NULL);
 }
 
 // @f4 0x1425d7b90  VC/functional:239
@@ -662,8 +662,8 @@ namespace ns_std_Func_impl_Do_call_lambda_72b2a867 {
 struct Object
 {
     uint8_t unknown000[8];
-    uint32_t* valuePointer;
-    void* unknown010;
+    uint32_t* _Callee__Object_eresult;
+    void* _Callee__Object_arCreationsOut;
 };
 
 void BSTArray_CopyTo_BSCreation(void* context, void* data);
@@ -671,9 +671,9 @@ void BSTArray_CopyTo_BSCreation(void* context, void* data);
 void std_Func_impl_Do_call_lambda_72b2a867(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
     uint32_t current = _V0;
-    *object->valuePointer = current;
+    *object->_Callee__Object_eresult = current;
     if (current == 0)
-        BSTArray_CopyTo_BSCreation(_V2, object->unknown010);
+        BSTArray_CopyTo_BSCreation(_V2, object->_Callee__Object_arCreationsOut);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_72b2a867
 
@@ -755,8 +755,8 @@ void Object::std_Func_impl_Do_call_lambda_a9ebd384(const uint32_t& _V0) const
 // @f4 0x1425d7c10  VC/functional:239
 struct Context {
     void* unk00;
-    int32_t* result;
-    void* target;
+    int32_t* _Callee__Object_eresult;
+    void* _Callee__Object_arCategoriesOut;
 };
 
 void BSTArray_CopyTo_BSStringT(void* owner, void* target);
@@ -765,9 +765,9 @@ void BSTArray_CopyTo_BSStringT(void* owner, void* target);
 void std_Func_impl_Do_call_lambda_ac270bf7(Context* context, const int32_t* result, void* unused, void* owner)
 {
     int32_t value = *result;
-    *context->result = value;
+    *context->_Callee__Object_eresult = value;
     if (value == 0)
-        BSTArray_CopyTo_BSStringT(owner, context->target);
+        BSTArray_CopyTo_BSStringT(owner, context->_Callee__Object_arCategoriesOut);
 }
 
 // @f4 0x1425d7c30  VC/functional:239
@@ -775,8 +775,8 @@ namespace ns_std_Func_impl_Do_call_lambda_d0a2a575 {
 struct Object
 {
     uint8_t unknown000[8];
-    uint32_t* valuePointer;
-    void* unknown010;
+    uint32_t* _Callee__Object_eresult;
+    void* _Callee__Object_arCreationsOut;
 };
 
 void BSTArray_CopyTo_BSCreation(void* context, void* data);
@@ -784,9 +784,9 @@ void BSTArray_CopyTo_BSCreation(void* context, void* data);
 void std_Func_impl_Do_call_lambda_d0a2a575(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
     uint32_t current = _V0;
-    *object->valuePointer = current;
+    *object->_Callee__Object_eresult = current;
     if (current == 0)
-        BSTArray_CopyTo_BSCreation(_V2, object->unknown010);
+        BSTArray_CopyTo_BSCreation(_V2, object->_Callee__Object_arCreationsOut);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_d0a2a575
 
@@ -798,13 +798,13 @@ struct ResultLambda
 {
 	void operator()(int32_t a_result, uint64_t, int32_t a_value) const
 	{
-		*resultOut = a_result;
+		*_Object_eresult = a_result;
 		if (a_result == 0)
-			*valueOut = a_value;
+			*_Object_arBalanceOut = a_value;
 	}
 
-	int32_t* resultOut;  // 00
-	int32_t* valueOut;   // 08
+	int32_t* _Object_eresult;  // 00
+	int32_t* _Object_arBalanceOut;   // 08
 };
 
 struct ResultCallback
@@ -813,12 +813,12 @@ struct ResultCallback
 
 	void std_Func_impl_Do_call_lambda_e3889e3f(const int32_t& a_result, const uint64_t& a_unused, const int32_t& a_value);
 
-	ResultLambda callable;  // 08
+	ResultLambda _Callee;  // 08
 };
 
 void ResultCallback::std_Func_impl_Do_call_lambda_e3889e3f(const int32_t& a_result, const uint64_t& a_unused, const int32_t& a_value)
 {
-	callable(a_result, a_unused, a_value);
+	_Callee(a_result, a_unused, a_value);
 }
 
 // @f4 0x1425d7c70  VC/functional:239
@@ -834,8 +834,8 @@ namespace ns_std_Func_impl_Do_call_lambda_fe01bf3e {
 struct Object
 {
     uint8_t unknown000[8];
-    uint32_t* valuePointer;
-    void* unknown010;
+    uint32_t* _Callee__Object_eresult;
+    void* _Callee__Object_arEntitlementIdListOut;
 };
 
 void BSTArray_CopyTo_uint(void* context, void* data);
@@ -843,9 +843,9 @@ void BSTArray_CopyTo_uint(void* context, void* data);
 void std_Func_impl_Do_call_lambda_fe01bf3e(Object* object, const uint32_t& _V0, uint32_t _V1, void* _V2)
 {
     uint32_t current = _V0;
-    *object->valuePointer = current;
+    *object->_Callee__Object_eresult = current;
     if (current == 0)
-        BSTArray_CopyTo_uint(_V2, object->unknown010);
+        BSTArray_CopyTo_uint(_V2, object->_Callee__Object_arEntitlementIdListOut);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_fe01bf3e
 
@@ -857,12 +857,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* reference;
+    void* _Impl;
 };
 
 bool NiRefObject::std_Func_class_Empty_uint()
 {
-    return reference == 0;
+    return _Impl == 0;
 }
 }   // namespace ns_std_Func_class_Empty_uint
 
@@ -874,12 +874,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* reference;
+    void* _Impl;
 };
 
 bool NiRefObject::std_Func_class_Empty_BSTArray_BSCreation()
 {
-    return reference == 0;
+    return _Impl == 0;
 }
 }   // namespace ns_std_Func_class_Empty_BSTArray_BSCreation
 
@@ -891,12 +891,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* reference;
+    void* _Impl;
 };
 
 bool NiRefObject::std_Func_class_Empty_BSPlatform_BSCreation()
 {
-    return reference == 0;
+    return _Impl == 0;
 }
 }   // namespace ns_std_Func_class_Empty_BSPlatform_BSCreation
 
@@ -908,12 +908,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* reference;
+    void* _Impl;
 };
 
 bool NiRefObject::std_Func_class_Empty_int()
 {
-    return reference == 0;
+    return _Impl == 0;
 }
 }   // namespace ns_std_Func_class_Empty_int
 
@@ -1442,8 +1442,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationOut;
 
 	FuncImpl* std_Func_impl_Move_lambda_0334f482(FuncImpl* dest);
 };
@@ -1461,8 +1461,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0334f482(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_0334f482;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationOut = this->_Callee__Object_arCreationOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0334f482
@@ -1623,18 +1623,18 @@ struct ImplBase {
 };
 
 struct FuncImpl : ImplBase {
-    FuncImpl(Callable&& value, const Allocator& al = Allocator()) : callee(value), alloc(al) {}
+    FuncImpl(Callable&& value, const Allocator& al = Allocator()) : callee(value), _Myal(al) {}
 
     virtual ~FuncImpl();
 
     Callable callee;
-    Allocator alloc;
+    Allocator _Myal;
 };
 
 void* std_Func_impl_Move_lambda_0fb5607c(FuncImpl* self, void* _Where)
 {
     if (_Where == 0)
-        _Where = self->alloc.allocate(1);
+        _Where = self->_Myal.allocate(1);
     ::new (_Where) FuncImpl(static_cast<Callable&&>(self->callee));
     return _Where;
 }
@@ -1656,8 +1656,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationsOut;
 
 	FuncImpl* std_Func_impl_Move_lambda_19d063ef(FuncImpl* dest);
 };
@@ -1675,8 +1675,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_19d063ef(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_19d063ef;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationsOut = this->_Callee__Object_arCreationsOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_19d063ef
@@ -1697,8 +1697,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationsOut;
 
 	FuncImpl* std_Func_impl_Move_lambda_4af6dde3(FuncImpl* dest);
 };
@@ -1716,8 +1716,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_4af6dde3(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_4af6dde3;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationsOut = this->_Callee__Object_arCreationsOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_4af6dde3
@@ -1738,8 +1738,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationsOut;
 
 	FuncImpl* std_Func_impl_Move_lambda_5168267b(FuncImpl* dest);
 };
@@ -1757,8 +1757,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_5168267b(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_5168267b;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationsOut = this->_Callee__Object_arCreationsOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_5168267b
@@ -1779,8 +1779,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arContentIdOut;
 
 	FuncImpl* std_Func_impl_Move_lambda_5e1d7808(FuncImpl* dest);
 };
@@ -1798,8 +1798,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_5e1d7808(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_5e1d7808;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arContentIdOut = this->_Callee__Object_arContentIdOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_5e1d7808
@@ -1850,8 +1850,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationsOut;
 
 	FuncImpl* std_Func_impl_Move_lambda_72b2a867(FuncImpl* dest);
 };
@@ -1869,8 +1869,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_72b2a867(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_72b2a867;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationsOut = this->_Callee__Object_arCreationsOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_72b2a867
@@ -2047,8 +2047,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCategoriesOut;
 
 	FuncImpl* std_Func_impl_Move_lambda_ac270bf7(FuncImpl* dest);
 };
@@ -2066,8 +2066,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_ac270bf7(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_ac270bf7;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCategoriesOut = this->_Callee__Object_arCategoriesOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_ac270bf7
@@ -2088,8 +2088,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationsOut;
 
 	FuncImpl* std_Func_impl_Move_lambda_d0a2a575(FuncImpl* dest);
 };
@@ -2107,8 +2107,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_d0a2a575(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_d0a2a575;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationsOut = this->_Callee__Object_arCreationsOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_d0a2a575
@@ -2129,8 +2129,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arBalanceOut;
 
 	FuncImpl* std_Func_impl_Move_lambda_e3889e3f(FuncImpl* dest);
 };
@@ -2148,8 +2148,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_e3889e3f(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_e3889e3f;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arBalanceOut = this->_Callee__Object_arBalanceOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_e3889e3f
@@ -2170,8 +2170,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arEntitlementIdListOut;
 
 	FuncImpl* std_Func_impl_Move_lambda_fe01bf3e(FuncImpl* dest);
 };
@@ -2189,8 +2189,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_fe01bf3e(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_fe01bf3e;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arEntitlementIdListOut = this->_Callee__Object_arEntitlementIdListOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_fe01bf3e
@@ -2207,33 +2207,33 @@ public:
     virtual void Destroy(bool freeMemory);                      // slot 4 (0x20)
 };
 
-struct Function
+struct std__Func_class
 {
-    char buffer[0x18];
-    Impl* impl;       // 0x18
+    char _Space[0x18];
+    Impl* _Impl;       // 0x18
 
-    void std_Func_class_Resetm_uint(Function* other);
+    void std_Func_class_Resetm_uint(std__Func_class* other);
 };
 
-void Function::std_Func_class_Resetm_uint(Function* _Right)
+void std__Func_class::std_Func_class_Resetm_uint(std__Func_class* _Right)
 {
-    if (!_Right->impl)
+    if (!_Right->_Impl)
     {
-        impl = 0;
+        _Impl = 0;
     }
-    else if (_Right->impl == (Impl*)_Right)
+    else if (_Right->_Impl == (Impl*)_Right)
     {
-        impl = _Right->impl->Copy(this);
-        if (_Right->impl)
+        _Impl = _Right->_Impl->Copy(this);
+        if (_Right->_Impl)
         {
-            _Right->impl->Destroy(_Right->impl != (Impl*)_Right);
-            _Right->impl = 0;
+            _Right->_Impl->Destroy(_Right->_Impl != (Impl*)_Right);
+            _Right->_Impl = 0;
         }
     }
     else
     {
-        impl = _Right->impl;
-        _Right->impl = 0;
+        _Impl = _Right->_Impl;
+        _Right->_Impl = 0;
     }
 }
 }   // namespace ns_std_Func_class_Resetm_uint
@@ -2633,8 +2633,8 @@ struct Item {
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t _Callee__Object_aCallback__Impl;  // 20
+    uint64_t _Callee__Object_auiOriginalRequestId;  // 28
     uint64_t unk30;  // 30
 };
 
@@ -3546,35 +3546,35 @@ void bnet_UniquePtr_reset_VCCS_Catalog_Item_BSCreationClubManager(CallbackSlot* 
 // @f4 0x1425d9e10  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 struct CleanupObject
 {
-    void* pointer;
-    void (*release)(void*);
+    void* m_ptr;
+    void (*m_deleter)(void*);
 };
 
 void bnet_UniquePtr_reset_VCCS_Wallet_PurchaseResult_BSCreationClubManager(CleanupObject* object)
 {
-    void (*release)(void*) = object->release;
+    void (*release)(void*) = object->m_deleter;
     if (release != NULL)
-        release(object->pointer);
-    object->pointer = NULL;
+        release(object->m_ptr);
+    object->m_ptr = NULL;
 }
 
 // @f4 0x1425d9e50  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_reset_UgcContent_BSCreationClubManager {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
-struct OwnerSlot58A {
-    void* next;                      // 0x00
-    void (*release)(void*);          // 0x08
+struct bnet_UniquePtr {
+    void* m_ptr;                      // 0x00
+    void (*m_deleter)(void*);          // 0x08
 };
 
 // Destroys the block: hand the tracked entry to the release routine when one
 // is installed, then clear the slot either way.
-void bnet_UniquePtr_reset_UgcContent_BSCreationClubManager(OwnerSlot58A* self)
+void bnet_UniquePtr_reset_UgcContent_BSCreationClubManager(bnet_UniquePtr* self)
 {
-    if (self->release != NULL) {
-        self->release(self->next);
-        self->next = NULL;
+    if (self->m_deleter != NULL) {
+        self->m_deleter(self->m_ptr);
+        self->m_ptr = NULL;
     } else {
-        self->next = NULL;
+        self->m_ptr = NULL;
     }
 }
 }   // namespace ns_bnet_UniquePtr_reset_UgcContent_BSCreationClubManager
@@ -3582,20 +3582,20 @@ void bnet_UniquePtr_reset_UgcContent_BSCreationClubManager(OwnerSlot58A* self)
 // @f4 0x1425d9e90  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_reset_UgcCreationResult_BSCreationClubManager {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
-struct OwnerSlot58A {
-    void* next;                      // 0x00
-    void (*release)(void*);          // 0x08
+struct bnet_UniquePtr {
+    void* m_ptr;                      // 0x00
+    void (*m_deleter)(void*);          // 0x08
 };
 
 // Destroys the block: hand the tracked entry to the release routine when one
 // is installed, then clear the slot either way.
-void bnet_UniquePtr_reset_UgcCreationResult_BSCreationClubManager(OwnerSlot58A* self)
+void bnet_UniquePtr_reset_UgcCreationResult_BSCreationClubManager(bnet_UniquePtr* self)
 {
-    if (self->release != NULL) {
-        self->release(self->next);
-        self->next = NULL;
+    if (self->m_deleter != NULL) {
+        self->m_deleter(self->m_ptr);
+        self->m_ptr = NULL;
     } else {
-        self->next = NULL;
+        self->m_ptr = NULL;
     }
 }
 }   // namespace ns_bnet_UniquePtr_reset_UgcCreationResult_BSCreationClubManager
@@ -3603,20 +3603,20 @@ void bnet_UniquePtr_reset_UgcCreationResult_BSCreationClubManager(OwnerSlot58A* 
 // @f4 0x1425d9ed0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_reset_UgcListCategoriesResult_BSCreationClubManager {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
-struct OwnerSlot58A {
-    void* next;                      // 0x00
-    void (*release)(void*);          // 0x08
+struct bnet_UniquePtr {
+    void* m_ptr;                      // 0x00
+    void (*m_deleter)(void*);          // 0x08
 };
 
 // Destroys the block: hand the tracked entry to the release routine when one
 // is installed, then clear the slot either way.
-void bnet_UniquePtr_reset_UgcListCategoriesResult_BSCreationClubManager(OwnerSlot58A* self)
+void bnet_UniquePtr_reset_UgcListCategoriesResult_BSCreationClubManager(bnet_UniquePtr* self)
 {
-    if (self->release != NULL) {
-        self->release(self->next);
-        self->next = NULL;
+    if (self->m_deleter != NULL) {
+        self->m_deleter(self->m_ptr);
+        self->m_ptr = NULL;
     } else {
-        self->next = NULL;
+        self->m_ptr = NULL;
     }
 }
 }   // namespace ns_bnet_UniquePtr_reset_UgcListCategoriesResult_BSCreationClubManager
@@ -3624,20 +3624,20 @@ void bnet_UniquePtr_reset_UgcListCategoriesResult_BSCreationClubManager(OwnerSlo
 // @f4 0x1425d9f10  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_reset_UgcPagedContentListResult_BSCreationClubManager {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
-struct OwnerSlot58A {
-    void* next;                      // 0x00
-    void (*release)(void*);          // 0x08
+struct bnet_UniquePtr {
+    void* m_ptr;                      // 0x00
+    void (*m_deleter)(void*);          // 0x08
 };
 
 // Destroys the block: hand the tracked entry to the release routine when one
 // is installed, then clear the slot either way.
-void bnet_UniquePtr_reset_UgcPagedContentListResult_BSCreationClubManager(OwnerSlot58A* self)
+void bnet_UniquePtr_reset_UgcPagedContentListResult_BSCreationClubManager(bnet_UniquePtr* self)
 {
-    if (self->release != NULL) {
-        self->release(self->next);
-        self->next = NULL;
+    if (self->m_deleter != NULL) {
+        self->m_deleter(self->m_ptr);
+        self->m_ptr = NULL;
     } else {
-        self->next = NULL;
+        self->m_ptr = NULL;
     }
 }
 }   // namespace ns_bnet_UniquePtr_reset_UgcPagedContentListResult_BSCreationClubManager
@@ -3645,20 +3645,20 @@ void bnet_UniquePtr_reset_UgcPagedContentListResult_BSCreationClubManager(OwnerS
 // @f4 0x1425d9f50  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_Balance_reset {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
-struct OwnerSlot58A {
-    void* next;                      // 0x00
-    void (*release)(void*);          // 0x08
+struct bnet_UniquePtr_bnet_VCCS_Wallet_Balance {
+    void* m_ptr;                      // 0x00
+    void (*m_deleter)(void*);          // 0x08
 };
 
 // Destroys the block: hand the tracked entry to the release routine when one
 // is installed, then clear the slot either way.
-void bnet_UniquePtr_bnet_VCCS_Wallet_Balance_reset(OwnerSlot58A* self)
+void bnet_UniquePtr_bnet_VCCS_Wallet_Balance_reset(bnet_UniquePtr_bnet_VCCS_Wallet_Balance* self)
 {
-    if (self->release != NULL) {
-        self->release(self->next);
-        self->next = NULL;
+    if (self->m_deleter != NULL) {
+        self->m_deleter(self->m_ptr);
+        self->m_ptr = NULL;
     } else {
-        self->next = NULL;
+        self->m_ptr = NULL;
     }
 }
 }   // namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_Balance_reset
@@ -3666,20 +3666,20 @@ void bnet_UniquePtr_bnet_VCCS_Wallet_Balance_reset(OwnerSlot58A* self)
 // @f4 0x1425d9f90  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_bnet_VCCS_Catalog_Item_reset {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
-struct OwnerSlot58A {
-    void* next;                      // 0x00
-    void (*release)(void*);          // 0x08
+struct bnet_UniquePtr_bnet_VCCS_Catalog_Item {
+    void* m_ptr;                      // 0x00
+    void (*m_deleter)(void*);          // 0x08
 };
 
 // Destroys the block: hand the tracked entry to the release routine when one
 // is installed, then clear the slot either way.
-void bnet_UniquePtr_bnet_VCCS_Catalog_Item_reset(OwnerSlot58A* self)
+void bnet_UniquePtr_bnet_VCCS_Catalog_Item_reset(bnet_UniquePtr_bnet_VCCS_Catalog_Item* self)
 {
-    if (self->release != NULL) {
-        self->release(self->next);
-        self->next = NULL;
+    if (self->m_deleter != NULL) {
+        self->m_deleter(self->m_ptr);
+        self->m_ptr = NULL;
     } else {
-        self->next = NULL;
+        self->m_ptr = NULL;
     }
 }
 }   // namespace ns_bnet_UniquePtr_bnet_VCCS_Catalog_Item_reset
@@ -3687,20 +3687,20 @@ void bnet_UniquePtr_bnet_VCCS_Catalog_Item_reset(OwnerSlot58A* self)
 // @f4 0x1425d9fd0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196
 namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_reset {
 // Private stand-in (Q5 debt): a one-slot owner block cleared on destruction.
-struct OwnerSlot58A {
-    void* next;                      // 0x00
-    void (*release)(void*);          // 0x08
+struct bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult {
+    void* m_ptr;                      // 0x00
+    void (*m_deleter)(void*);          // 0x08
 };
 
 // Destroys the block: hand the tracked entry to the release routine when one
 // is installed, then clear the slot either way.
-void bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_reset(OwnerSlot58A* self)
+void bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_reset(bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult* self)
 {
-    if (self->release != NULL) {
-        self->release(self->next);
-        self->next = NULL;
+    if (self->m_deleter != NULL) {
+        self->m_deleter(self->m_ptr);
+        self->m_ptr = NULL;
     } else {
-        self->next = NULL;
+        self->m_ptr = NULL;
     }
 }
 }   // namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_reset

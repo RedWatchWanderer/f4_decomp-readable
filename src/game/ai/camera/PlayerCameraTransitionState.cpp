@@ -25,28 +25,28 @@ public:
 template <class T, class Policy>
 class BSTSmartPointer {
 public:
-    T* ptr; // +0
+    T* pPtr; // +0
 
-    BSTSmartPointer() throw() : ptr(0) {}
-    BSTSmartPointer(const BSTSmartPointer& o) throw() : ptr(o.ptr)
+    BSTSmartPointer() throw() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& o) throw() : pPtr(o.pPtr)
     {
-        if (o.ptr) _InterlockedIncrement(&(o.ptr)->refCount);
+        if (o.pPtr) _InterlockedIncrement(&(o.pPtr)->refCount);
     }
     BSTSmartPointer& operator=(const BSTSmartPointer& o) throw()
     {
-        T* p = o.ptr;
-        T* old = ptr;
+        T* p = o.pPtr;
+        T* old = pPtr;
         if (p != old)
         {
             if (p) _InterlockedIncrement(&(p)->refCount);
-            ptr = p;
+            pPtr = p;
             if (old && _InterlockedDecrement(&(old)->refCount) == 0)
                 ((void (**)(void*, int))*(void***)old)[0](old, 1);
         }
         return *this;
     }
     ~BSTSmartPointer() throw() {}
-    operator bool() const throw() { return ptr != 0; }
+    operator bool() const throw() { return pPtr != 0; }
 };
 
 class PlayerCameraTransitionState {

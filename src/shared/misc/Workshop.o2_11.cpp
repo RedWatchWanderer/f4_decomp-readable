@@ -19,8 +19,8 @@ struct ReferenceBoundsMethods {
     NiPoint3* (*getBoundMax)(const TESObjectREFR*, NiPoint3*);
 };
 struct BodyBoundsVisitor {
-    hkAabb& body;
-    hkAabb& bounds;
+    hkAabb& transformBodyAABB;
+    hkAabb& aabb;
 };
 extern float TESObjectREFR_GetModelBoundSize(const TESObjectREFR*);
 extern unsigned BSVisit_TraverseScenegraphNPCollision_lambda_a927b49a(NiAVObject*, const BodyBoundsVisitor&);

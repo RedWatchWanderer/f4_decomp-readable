@@ -366,10 +366,10 @@ void SendFlashMeterMessage(const ActorValueInfo &arActorValue);
 class BGSActionData {
 public:
     virtual ~BGSActionData();
-    TESObjectREFR *pSource;
+    TESObjectREFR *spRef;
     char pad10[0x24 - 0x10];
     BGSEquipIndex EquipIndex;
-    BSFixedString strAttack;
+    BSFixedString AnimEvent;
     char pad30[0x38 - 0x30];
     int iResult;
 };
@@ -379,14 +379,14 @@ namespace ActorStateManager {
 bool TestInterpretedAction(BGSActionData &arData)
 {
     bool bResult = true;
-    TESObjectREFR *pSource = arData.pSource;
+    TESObjectREFR *pSource = arData.spRef;
     if (pSource) {
         Actor *pActor = pSource->cFormType == ACHR_ID ? static_cast<Actor *>(pSource) : 0;
         if (pActor) {
             AIProcess *pProcess = pActor->currentProcess;
             if (!pProcess || pProcess->b18c || pProcess->b18b) {
                 NiPointer<BGSAttackData> spattackData;
-                pActor->GetAttackDataMap()->FindAttackData(arData.strAttack, spattackData);
+                pActor->GetAttackDataMap()->FindAttackData(arData.AnimEvent, spattackData);
                 if (spattackData) {
                     const ActorValueInfo &rinfo = pActor->GetActionCostActorValue();
                     if (spattackData->GetFlag(2) && pActor->IsPowerAttackCoolingDown()) {

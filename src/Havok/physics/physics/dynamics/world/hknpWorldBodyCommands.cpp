@@ -178,7 +178,7 @@ struct hknpBodyIdBaseDiscriminant;
 
 
 struct hknpBodyManager {
-    uint64_t m_world; uint64_t unk08;
+    uint64_t m_world; uint64_t m_motionManager;
     hknpBody* m_bodies;
     const hknpBody& getBody(hknpBodyId id) const { return m_bodies[(int)id.value()]; }
 };
@@ -217,32 +217,32 @@ public:
     void* vtbl00;
     uint64_t unk08;
     hknpBodyManager m_bodyManager;
-    uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60;
-    uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98; uint64_t unka0;
-    uint64_t m_bodyManager_m_scheduledBodyChangeIndices_m_data; uint64_t unkb0; uint64_t unkb8; uint64_t unkc0; uint64_t unkc8; uint64_t unkd0; uint64_t unkd8; uint64_t unke0;
-    uint64_t unke8; uint64_t unkf0; uint64_t unkf8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120;
-    uint64_t m_constraintManager_m_constraintBuffer; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t unk158; uint64_t unk160;
-    uint64_t m_simulation; uint64_t unk170; uint64_t unk178;
+    uint64_t unk28; uint64_t unk30; uint64_t m_bodyManager_m_previousAabbs_m_data; uint64_t unk40; uint64_t m_bodyManager_m_bodyNames_m_data; uint64_t unk50; uint64_t m_bodyManager_m_propertyMap_m_elem; uint64_t unk60;
+    uint64_t unk68; uint64_t unk70; uint64_t m_bodyManager_m_activeBodyIds_m_data; uint64_t unk80; uint64_t m_bodyManager_m_bodyIdToCellIndexMap_m_data; uint64_t unk90; uint64_t m_bodyManager_m_scheduledBodyChanges_m_data; uint64_t unka0;
+    uint64_t m_bodyManager_m_scheduledBodyChangeIndices_m_data; uint64_t unkb0; uint64_t m_bodyManager_m_bodiesToAddAsActive_m_data; uint64_t unkc0; uint64_t m_bodyManager_m_bodiesToAddAsInactive_m_data; uint64_t unkd0; uint64_t m_motionManager_m_bodyManager; uint64_t m_motionManager_m_motions_m_data;
+    uint64_t unke8; uint64_t unkf0; uint64_t unkf8; uint64_t unk100; uint64_t m_motionManager_m_activeMotionGrid_m_data; uint64_t unk110; uint64_t unk118; uint64_t m_constraintManager_m_world;
+    uint64_t m_constraintManager_m_constraintBuffer; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t m_modifierManager; uint64_t m_persistentStreamAllocator; uint64_t m_stepLocalStreamAllocator;
+    uint64_t m_simulation; uint64_t m_spaceSplitter; uint64_t m_broadPhase;
     hkIntSpaceUtil m_intSpaceUtil;
-    uint64_t unk1e0; uint64_t unk1e8; uint64_t unk1f0; uint64_t unk1f8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218;
-    uint64_t m_lastFrameContactData_m_blockStreamPpu; uint64_t unk228; uint64_t unk230; uint64_t unk238; uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258;
+    uint64_t unk1e0; uint64_t unk1e8; uint64_t m_collisionCacheManager; uint64_t m_collisionDispatcher; uint64_t m_collisionQueryDispatcher; uint64_t unk208; uint64_t m_lastFrameContactData_m_allocator; uint64_t unk218;
+    uint64_t m_lastFrameContactData_m_blockStreamPpu; uint64_t unk228; uint64_t m_lastFrameContactData_m_blocks_m_data; uint64_t unk238; uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258;
     uint64_t unk260; uint64_t unk268; uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298;
     uint64_t unk2a0; uint64_t unk2a8; uint64_t unk2b0; uint64_t unk2b8; uint64_t unk2c0; uint64_t unk2c8; uint64_t unk2d0; uint64_t unk2d8;
-    uint64_t unk2e0; uint64_t unk2e8; uint64_t unk2f0; uint64_t unk2f8; uint64_t unk300; uint64_t unk308; uint64_t unk310; uint64_t unk318;
+    uint64_t unk2e0; uint64_t unk2e8; uint64_t unk2f0; uint64_t unk2f8; uint64_t unk300; uint64_t unk308; uint64_t unk310; uint64_t m_contactSolver;
     uint64_t m_constraintAtomSolver; uint64_t unk328; uint64_t unk330; uint64_t unk338; uint64_t unk340; uint64_t unk348; uint64_t unk350; uint64_t unk358;
     uint64_t unk360; uint64_t unk368; uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388; uint64_t unk390; uint64_t unk398;
     uint64_t unk3a0; uint64_t unk3a8; uint64_t unk3b0; uint64_t unk3b8; uint64_t unk3c0; uint64_t unk3c8; uint64_t unk3d0; uint64_t unk3d8;
     uint64_t unk3e0; uint64_t unk3e8; uint64_t unk3f0; uint64_t unk3f8; uint64_t unk400; uint64_t unk408; uint64_t unk410; uint64_t unk418;
     uint64_t unk420; uint64_t unk428; uint64_t unk430; uint64_t unk438; uint64_t unk440; uint64_t unk448; uint64_t unk450; uint64_t unk458;
-    uint64_t unk460; uint64_t unk468; uint64_t unk470; uint64_t unk478; uint64_t unk480; uint64_t unk488; uint64_t unk490; uint64_t unk498;
-    uint64_t m_deactivationManager; uint64_t unk4a8; uint64_t unk4b0; uint64_t unk4b8; uint64_t unk4c0; uint64_t unk4c8; uint64_t unk4d0; uint64_t unk4d8;
-    uint64_t m_signals_m_bodyRemoved_m_slots_m_ptrAndInt; uint64_t unk4e8; uint64_t unk4f0; uint64_t unk4f8; uint64_t unk500; uint64_t unk508; uint64_t unk510; uint64_t unk518;
-    uint64_t m_signals_m_bodyAttached_m_slots_m_ptrAndInt; uint64_t unk528; uint64_t unk530; uint64_t unk538; uint64_t unk540; uint64_t unk548; uint64_t unk550; uint64_t unk558;
-    uint64_t m_signals_m_constraintEnabled_m_slots_m_ptrAndInt; uint64_t unk568; uint64_t unk570; uint64_t unk578; uint64_t unk580; uint64_t unk588; uint64_t unk590; uint64_t unk598;
-    uint64_t m_traceDispatcher_m_pntr; uint64_t unk5a8; uint64_t unk5b0; uint64_t unk5b8; uint64_t unk5c0; uint64_t unk5c8; uint64_t unk5d0; uint64_t unk5d8;
-    uint64_t m_dirtyMaterials_m_storage_m_words_m_data; uint64_t unk5e8; uint64_t unk5f0; uint64_t unk5f8; uint64_t unk600; uint64_t unk608; uint64_t unk610; uint64_t unk618;
-    uint64_t m_shapeManager_m_freeMutableShapeInfos_m_data; uint64_t unk628; uint64_t unk630; uint64_t unk638; uint64_t unk640; uint64_t unk648; uint64_t unk650; uint64_t unk658;
-    uint64_t m_postCollideTask; uint64_t unk668; uint64_t unk670; uint64_t unk678; uint64_t unk680; uint64_t unk688;
+    uint64_t unk460; uint64_t unk468; uint64_t unk470; uint64_t m_solverVelocities_m_data; uint64_t unk480; uint64_t m_solverSumVelocities_m_data; uint64_t unk490; uint64_t unk498;
+    uint64_t m_deactivationManager; uint64_t unk4a8; uint64_t m_signals_m_worldDestroyed; uint64_t m_signals_m_worldShifted; uint64_t m_signals_m_bodyBufferFull; uint64_t m_signals_m_bodyBufferChanged; uint64_t m_signals_m_bodyCreated; uint64_t m_signals_m_bodyAdded;
+    uint64_t m_signals_m_bodyRemoved_m_slots_m_ptrAndInt; uint64_t m_signals_m_bodyDestroyed; uint64_t m_signals_m_motionBufferFull; uint64_t m_signals_m_motionBufferChanged; uint64_t m_signals_m_motionCreated; uint64_t m_signals_m_motionDestroyed; uint64_t m_signals_m_staticBodyMoved; uint64_t m_signals_m_bodySwitchStaticDynamic;
+    uint64_t m_signals_m_bodyAttached_m_slots_m_ptrAndInt; uint64_t m_signals_m_bodyDetached; uint64_t m_signals_m_bodyShapeChanged; uint64_t m_signals_m_bodyChanged; uint64_t m_signals_m_constraintBufferFull; uint64_t m_signals_m_constraintBufferChanged; uint64_t m_signals_m_constraintCreated; uint64_t m_signals_m_constraintDestroyed;
+    uint64_t m_signals_m_constraintEnabled_m_slots_m_ptrAndInt; uint64_t m_signals_m_constraintDisabled; uint64_t m_signals_m_immediateConstraintAdded; uint64_t m_signals_m_preCollide; uint64_t m_signals_m_postCollide; uint64_t m_signals_m_preSolve; uint64_t m_signals_m_postSolve; uint64_t m_commandDispatcher;
+    uint64_t m_traceDispatcher_m_pntr; uint64_t m_userData; uint64_t unk5b0; uint64_t unk5b8; uint64_t m_defaultModifierSet; uint64_t m_materialLibrary; uint64_t m_motionPropertiesLibrary; uint64_t m_qualityLibrary;
+    uint64_t m_dirtyMaterials_m_storage_m_words_m_data; uint64_t unk5e8; uint64_t unk5f0; uint64_t m_dirtyQualities_m_storage_m_words_m_data; uint64_t unk600; uint64_t unk608; uint64_t m_shapeManager_m_mutableShapeInfos_m_data; uint64_t unk618;
+    uint64_t m_shapeManager_m_freeMutableShapeInfos_m_data; uint64_t unk628; uint64_t unk630; uint64_t m_shapeTagCodec; uint64_t m_nullShapeTagCodec; uint64_t m_eventDispatcher; uint64_t m_internalPhysicsCommandDispatcher; uint64_t unk658;
+    uint64_t m_postCollideTask; uint64_t m_postSolveTask; uint64_t unk670; uint64_t m_simulationContext; uint64_t m_actionManager; uint64_t unk688;
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
     void getBodyAabb(hknpBodyId bodyId, hkAabb& aabbOut) const;
 };
@@ -1186,7 +1186,7 @@ void hknpWorld::setBodyAngularVelocity(hknpBodyId bodyId, hkVector4f const & ang
 namespace ns_hknpWorld_setBodyVelocityAt {
 struct hknpBodyId
 {
-    int value;
+    int m_value;
 };
 
 
@@ -1195,16 +1195,16 @@ struct hknpBody
     uint8_t pad0[0x40];
     int flags;
     uint8_t pad44[0x24];
-    int motionId;
+    int m_motionId;
 };
 
 
 struct hknpWorld
 {
     unsigned char pad0[0x20];
-    hknpBody* bodies;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     unsigned char pad28[0xb8];
-    hknpMotion* motions;
+    hknpMotion* m_motionManager_m_motions_m_data;
     unsigned char pade8[0x450];
     unsigned char signal;
     unsigned char pad539[0x157];
@@ -1228,8 +1228,8 @@ void hknpWorld::setBodyVelocityAt(hknpBodyId bodyId, const void* velocity, const
     hknpThreadSafetyCheck_acquireReadAccess(check);
     hknpThreadSafetyCheck_releaseReadAccess(check);
     hknpThreadSafetyCheck_acquireReadAccess(check);
-    __int64 index = bodyId.value;
-    hknpBody* body = (hknpBody*)((__int64)bodies + ((index + index * 8) << 4));
+    __int64 index = bodyId.m_value;
+    hknpBody* body = (hknpBody*)((__int64)m_bodyManager_m_bodies_m_data + ((index + index * 8) << 4));
     hknpThreadSafetyCheck_releaseReadAccess(check);
     int flags = (&body->flags)[0];
     if ((flags & 2) != 0)
@@ -1239,9 +1239,9 @@ void hknpWorld::setBodyVelocityAt(hknpBodyId bodyId, const void* velocity, const
         {
             hknpWorld_activateBody(this, bodyId);
         }
-        __int64 motionIndex = body->motionId;
+        __int64 motionIndex = body->m_motionId;
         hknpThreadSafetyCheck_acquireWriteAccess(check);
-        hknpMotion* motion = (hknpMotion*)((__int64)motions + (motionIndex << 7));
+        hknpMotion* motion = (hknpMotion*)((__int64)m_motionManager_m_motions_m_data + (motionIndex << 7));
         hknpThreadSafetyCheck_releaseWriteAccess(check);
         hknpMotion_setPointVelocity(motion, velocity, position);
         hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(this, bodyId, *motion);
@@ -1260,7 +1260,7 @@ struct Object3;
 
 struct hknpBodyId
 {
-    int value;
+    int m_value;
 };
 
 struct hknpWorld
@@ -1272,7 +1272,7 @@ struct hknpWorld
     uint8_t pade8[0x450];
     uint8_t m538;
     uint8_t pad539[0x157];
-    unsigned char m690;
+    unsigned char m_threadSafetyCheck[0x38];
     void applyBodyLinearImpulse(hknpBodyId bodyId, const void* apArg3, Tag);
 };
 
@@ -1287,9 +1287,9 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x20];
-    double m20;
+    double m_inverseInertia;
     uint8_t pad28[0x18];
-    __m128 m40;
+    __m128 m_linearVelocity;
 };
 
 void* hknpThreadSafetyCheck_acquireReadAccess(void*);
@@ -1302,12 +1302,12 @@ void* hknpWorld_activateBody(hknpWorld*, hknpBodyId);
 
 void hknpWorld::applyBodyLinearImpulse(hknpBodyId bodyId, const void* linearImpulse, Tag)
 {
-    unsigned char* check = &m690;
+    unsigned char* check = m_threadSafetyCheck;
     hknpThreadSafetyCheck_acquireWriteAccess(check);
     hknpThreadSafetyCheck_acquireReadAccess(check);
     hknpThreadSafetyCheck_releaseReadAccess(check);
     hknpThreadSafetyCheck_acquireReadAccess(check);
-    Object2* value5 = (Object2*)((uint8_t*)m_bodyManager_m_bodies_m_data + (int64_t)bodyId.value * 144);
+    Object2* value5 = (Object2*)((uint8_t*)m_bodyManager_m_bodies_m_data + (int64_t)bodyId.m_value * 144);
     hknpThreadSafetyCheck_releaseReadAccess(check);
     if (((&value5->m40)[0] & 2) != 0)
     {
@@ -1321,14 +1321,14 @@ void hknpWorld::applyBodyLinearImpulse(hknpBodyId bodyId, const void* linearImpu
         auto t3 = (uint8_t*)m_motionManager_m_motions_m_data;
         Object3* value10 = (Object3*)(t3 + (value8 << 7));
         hknpThreadSafetyCheck_releaseWriteAccess(check);
-        __m128i xmm0 = _mm_castpd_si128(_mm_load_sd(&value10->m20));
+        __m128i xmm0 = _mm_castpd_si128(_mm_load_sd(&value10->m_inverseInertia));
         __m128i xmm1 = _mm_setzero_si128();
         xmm1 = _mm_unpacklo_epi16(xmm1, xmm0);
         __m128 result = _mm_castsi128_ps(xmm1);
         result = _mm_shuffle_ps(result, result, 0xff);
         result = _mm_mul_ps(result, *(__m128*)linearImpulse);
-        result = _mm_add_ps(result, value10->m40);
-        value10->m40 = result;
+        result = _mm_add_ps(result, value10->m_linearVelocity);
+        value10->m_linearVelocity = result;
         hknpWorld_updateBodyAabbOfAcceleratedMotion_hknpWorld_hknpBodyId(this, bodyId, *value10);
         hkSignal2_hknpWorld_hknpBodyId_fire(&m538, this, bodyId);
     }
@@ -3413,22 +3413,22 @@ void hknpWorld::forceBodyPairCollisions(hknpBodyIdPair* srcPairs, int numSrcPair
 // @f4 0x1414b7050  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:27
 namespace ns_hknpWorld_updateBodyAabbOfAcceleratedMotion {
 struct hknpBodyId {
-    uint32_t value;
+    uint32_t m_value;
 };
 
 
 struct hknpBody {
     uint8_t pad00[0x64];
-    int32_t nextBodyId;
+    int32_t m_nextAttachedBodyId;
     uint8_t pad68[0x0a];
-    uint8_t qualityIndex;
+    uint8_t m_qualityId;
     uint8_t pad73[0x1d];
 };
 
 class hknpBodyQualityLibrary;
 struct hknpWorld {
     uint8_t pad00[0x20];
-    hknpBody* bodies;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     uint8_t pad28[0x158];
     uint8_t field180;
     uint8_t pad181[0x5f];
@@ -3436,7 +3436,7 @@ struct hknpWorld {
     uint8_t pad1e1[0x14f];
     uint8_t field330;
     uint8_t pad331[0x2a7];
-    hknpBodyQualityLibrary* qualityTable;
+    hknpBodyQualityLibrary* m_qualityLibrary;
     uint8_t pad5e0[0xb0];
     uint8_t field690;
     uint8_t pad691[0x14f];
@@ -3449,17 +3449,17 @@ void hknpMotionUtil_calcSweptBodyAabb(hknpBody* body, hknpMotion const* motion, 
 // src: PC_PDB_2019 0x1414b7050
 void hknpWorld_updateBodyAabbOfAcceleratedMotion(hknpWorld* world, hknpBodyId bodyId, hknpMotion const& motion)
 {
-    hknpThreadSafetyCheck_acquireReadAccess(&world->field690, (int32_t)bodyId.value, (void*)&motion);
-    void* qualityTable = world->qualityTable;
+    hknpThreadSafetyCheck_acquireReadAccess(&world->field690, (int32_t)bodyId.m_value, (void*)&motion);
+    void* qualityTable = world->m_qualityLibrary;
     hknpThreadSafetyCheck_releaseReadAccess(&world->field690);
 
-    int32_t current = (int32_t)bodyId.value;
+    int32_t current = (int32_t)bodyId.m_value;
     do {
-        hknpBody* body = &world->bodies[current];
-        hknpMotionUtil_calcSweptBodyAabb(body, &motion, (uint8_t*)qualityTable + ((uint64_t)body->qualityIndex + 2) * 16,
+        hknpBody* body = &world->m_bodyManager_m_bodies_m_data[current];
+        hknpMotionUtil_calcSweptBodyAabb(body, &motion, (uint8_t*)qualityTable + ((uint64_t)body->m_qualityId + 2) * 16,
                       &world->field1e0, &world->field330, &world->field180);
-        current = body->nextBodyId;
-    } while (current != (int32_t)bodyId.value);
+        current = body->m_nextAttachedBodyId;
+    } while (current != (int32_t)bodyId.m_value);
 }
 }   // namespace ns_hknpWorld_updateBodyAabbOfAcceleratedMotion
 
@@ -3692,23 +3692,23 @@ struct ScheduledBodyChange
     uint32_t m_pendingAddIndex;
 };
 
-struct Object
+struct hkArrayBase_hknpBodyManager_ScheduledBodyChange
 {
-    ScheduledBodyChange* data;
-    int32_t size;
-    uint32_t flags;
+    ScheduledBodyChange* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(void* lockBase, Object* array, uint32_t allocatorTag);
+void hkArrayUtil_reserveMore(void* lockBase, hkArrayBase_hknpBodyManager_ScheduledBodyChange* array, uint32_t allocatorTag);
 
-ScheduledBodyChange* hkArrayBase_hknpBodyManager_ScheduledBodyChange_expandOne(Object* array, void* alloc)
+ScheduledBodyChange* hkArrayBase_hknpBodyManager_ScheduledBodyChange_expandOne(hkArrayBase_hknpBodyManager_ScheduledBodyChange* array, void* alloc)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 0xc);
 
-    int64_t index = array->size;
-    ScheduledBodyChange* element = array->data + index;
-    ++array->size;
+    int64_t index = array->m_size;
+    ScheduledBodyChange* element = array->m_data + index;
+    ++array->m_size;
     return element;
 }
 }   // namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_expandOne
@@ -3905,17 +3905,17 @@ struct hkVector4f
 struct hknpMotion
 {
     uint8_t unknown000[0x10];
-    hkVector4f angular;
+    hkVector4f m_orientation;
     uint8_t unknown020[0x30];
-    hkVector4f angular2;
+    hkVector4f m_angularVelocity;
 };
 
 extern "C" const __m128 g_vectorfConstants_18_m128_f32_0;
 
 void hknpMotion_getAngularVelocity_hknpWorldBodyCommands(const hknpMotion* object, hkVector4f& angVelocityOut)
 {
-    __m128 angular = object->angular.value;
-    __m128 inertia = object->angular2.value;
+    __m128 angular = object->m_orientation.value;
+    __m128 inertia = object->m_angularVelocity.value;
 
     __m128 inertiaCross = inertia;
     __m128 angularCross = angular;
@@ -4158,23 +4158,23 @@ namespace ns_hkArrayBase_hknpBodyIdPair_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hknpBodyIdPair
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hknpBodyIdPair_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hknpBodyIdPair_reserve(hkArrayBase_hknpBodyIdPair* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -4184,7 +4184,7 @@ LocalHashSlot* hkArrayBase_hknpBodyIdPair_reserve(LocalHashTable* table, LocalHa
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -4201,13 +4201,13 @@ struct hkVector4f {
 
 // src: Havok 2014.1.0 SDK
 struct hkRotationf {
-    hkVector4f column0;
+    hkVector4f m_col0;
     hkVector4f m_col1;
     hkVector4f m_col2;
 
     float operator()(int row, int col) const
     {
-        return (&column0.x)[col * 4 + row];
+        return (&m_col0.x)[col * 4 + row];
     }
 };
 
@@ -4427,7 +4427,7 @@ struct hknpWorld;
 struct hknpWorld
 {
     uint8_t pad0[0x690];
-    unsigned char m690; // +0x690
+    unsigned char m_threadSafetyCheck[0x38]; // +0x690
     int areConsistencyChecksEnabled();
 };
 
@@ -4436,8 +4436,8 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
 int hknpWorld::areConsistencyChecksEnabled()
 {
-    hknpThreadSafetyCheck_acquireReadAccess(&m690);
-    hknpThreadSafetyCheck_releaseReadAccess(&m690);
+    hknpThreadSafetyCheck_acquireReadAccess(m_threadSafetyCheck);
+    hknpThreadSafetyCheck_releaseReadAccess(m_threadSafetyCheck);
     return 0;
 }
 }   // namespace ns_hknpWorld_areConsistencyChecksEnabled
@@ -4488,7 +4488,7 @@ struct ScheduledBodyChange
     float v[3];
 };
 
-struct Array
+struct hkArray_hknpBodyManager_ScheduledBodyChange
 {
     ScheduledBodyChange* m_data;
     int m_size;
@@ -4499,7 +4499,7 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(uint8_t& alloc, void* array, int sizeElem);
 
-ScheduledBodyChange* hkArray_expandOne_hknpBodyManager(Array* array)
+ScheduledBodyChange* hkArray_expandOne_hknpBodyManager(hkArray_hknpBodyManager_ScheduledBodyChange* array)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(ScheduledBodyChange));
@@ -4509,7 +4509,7 @@ ScheduledBodyChange* hkArray_expandOne_hknpBodyManager(Array* array)
 
 // @f4 0x1414b8940  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hknpBodyId_fire_hknpWorldBodyCommands_2 {
-struct Arg2 { uint32_t v; };
+struct Arg2 { uint32_t m_value; };
 
 struct SignalSlot {
     union {
@@ -4522,19 +4522,19 @@ struct SignalSlot {
     virtual void Call(void* arg0, Arg2 arg1) = 0;
 };
 
-struct Signal {
-    uintptr_t slots;
+struct hkSignal2_hknpWorld_ptr_hknpBodyId {
+    uintptr_t m_slots;
 
     void Fire(void* arg0, Arg2 arg1);
 };
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1414b8940
-void Signal::Fire(void* p0, Arg2 p1) {
-    slots &= ~2ull;
-    slots |= 1ull;
-    uintptr_t* prev = &slots;
-    SignalSlot* cur = reinterpret_cast<SignalSlot*>(slots & ~3ull);
+void hkSignal2_hknpWorld_ptr_hknpBodyId::Fire(void* p0, Arg2 p1) {
+    m_slots &= ~2ull;
+    m_slots |= 1ull;
+    uintptr_t* prev = &m_slots;
+    SignalSlot* cur = reinterpret_cast<SignalSlot*>(m_slots & ~3ull);
     while (cur) {
         SignalSlot* next = reinterpret_cast<SignalSlot*>(cur->next & ~3ull);
         if (cur->flags & 3) {
@@ -4551,13 +4551,13 @@ void Signal::Fire(void* p0, Arg2 p1) {
         }
         cur = next;
     }
-    slots &= ~3ull;
+    m_slots &= ~3ull;
 }
 }   // namespace ns_hkSignal2_hknpWorld_hknpBodyId_fire_hknpWorldBodyCommands_2
 
 // @f4 0x1414b8a20  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal3_hknpWorld_hknpBodyId_hkRefPtr_hknpShape_fire_hknpWorldBodyCommands_2 {
-struct Arg2 { uint32_t v; };
+struct Arg2 { uint32_t m_value; };
 
 struct SignalSlot {
     union {
@@ -4570,19 +4570,19 @@ struct SignalSlot {
     virtual void Call(void* arg0, Arg2 arg1, void* arg2) = 0;
 };
 
-struct Signal {
-    uintptr_t slots;
+struct hkSignal3_hknpWorld_ptr_hknpBodyId_hkRefPtr_hknpShape__ptr {
+    uintptr_t m_slots;
 
     void Fire(void* arg0, Arg2 arg1, void* arg2);
 };
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1414b8a20
-void Signal::Fire(void* p0, Arg2 p1, void* p2) {
-    slots &= ~2ull;
-    slots |= 1ull;
-    uintptr_t* prev = &slots;
-    SignalSlot* cur = reinterpret_cast<SignalSlot*>(slots & ~3ull);
+void hkSignal3_hknpWorld_ptr_hknpBodyId_hkRefPtr_hknpShape__ptr::Fire(void* p0, Arg2 p1, void* p2) {
+    m_slots &= ~2ull;
+    m_slots |= 1ull;
+    uintptr_t* prev = &m_slots;
+    SignalSlot* cur = reinterpret_cast<SignalSlot*>(m_slots & ~3ull);
     while (cur) {
         SignalSlot* next = reinterpret_cast<SignalSlot*>(cur->next & ~3ull);
         if (cur->flags & 3) {
@@ -4599,13 +4599,13 @@ void Signal::Fire(void* p0, Arg2 p1, void* p2) {
         }
         cur = next;
     }
-    slots &= ~3ull;
+    m_slots &= ~3ull;
 }
 }   // namespace ns_hkSignal3_hknpWorld_hknpBodyId_hkRefPtr_hknpShape_fire_hknpWorldBodyCommands_2
 
 // @f4 0x1414b8b00  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal3_hknpWorld_hknpBodyId_bool_fire_hknpWorldBodyCommands_2 {
-struct Arg2 { uint32_t v; };
+struct Arg2 { uint32_t m_value; };
 
 struct SignalSlot {
     union {
@@ -4618,19 +4618,19 @@ struct SignalSlot {
     virtual void Call(void* arg0, Arg2 arg1, bool arg2) = 0;
 };
 
-struct Signal {
-    uintptr_t slots;
+struct hkSignal3_hknpWorld_ptr_hknpBodyId_bool {
+    uintptr_t m_slots;
 
     void Fire(void* arg0, Arg2 arg1, bool arg2);
 };
 
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x1414b8b00
-void Signal::Fire(void* p0, Arg2 p1, bool p2) {
-    slots &= ~2ull;
-    slots |= 1ull;
-    uintptr_t* prev = &slots;
-    SignalSlot* cur = reinterpret_cast<SignalSlot*>(slots & ~3ull);
+void hkSignal3_hknpWorld_ptr_hknpBodyId_bool::Fire(void* p0, Arg2 p1, bool p2) {
+    m_slots &= ~2ull;
+    m_slots |= 1ull;
+    uintptr_t* prev = &m_slots;
+    SignalSlot* cur = reinterpret_cast<SignalSlot*>(m_slots & ~3ull);
     while (cur) {
         SignalSlot* next = reinterpret_cast<SignalSlot*>(cur->next & ~3ull);
         if (cur->flags & 3) {
@@ -4647,7 +4647,7 @@ void Signal::Fire(void* p0, Arg2 p1, bool p2) {
         }
         cur = next;
     }
-    slots &= ~3ull;
+    m_slots &= ~3ull;
 }
 }   // namespace ns_hkSignal3_hknpWorld_hknpBodyId_bool_fire_hknpWorldBodyCommands_2
 
@@ -4710,14 +4710,14 @@ hknpBodyQualityLibrary const* hknpWorld::getBodyQualityLibrary() const
 
 // @f4 0x1414b8d90  Havok/physics/physics/collide/shape/hknpShape.inl:112
 namespace ns_hknpShape_getMassProperties_hkDiagonalizedMassProperties {
-struct Object;
+struct hknpShape;
 struct Object2;
-struct Object3;
+struct hkResult;
 
-struct Object
+struct hknpShape
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_properties; // +0x20
 };
 
 struct Object2
@@ -4726,41 +4726,41 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct hkResult
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 Object2* hkRefCountedProperties_accessProperty(void*, int, void*);
 void hkCompressedMassProperties_unpack_hkDiagonalizedMassProperties(void*, void*);
 
-void* hknpShape_getMassProperties_hkDiagonalizedMassProperties(Object* apArg1, Object3* apArg2, void* massPropertiesOut)
+void* hknpShape_getMassProperties_hkDiagonalizedMassProperties(hknpShape* apArg1, hkResult* apArg2, void* massPropertiesOut)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->m_properties != 0)
     {
-        Object2* result = hkRefCountedProperties_accessProperty(apArg1->m20, 0xf100, massPropertiesOut);
+        Object2* result = hkRefCountedProperties_accessProperty(apArg1->m_properties, 0xf100, massPropertiesOut);
         if (result != 0)
         {
             hkCompressedMassProperties_unpack_hkDiagonalizedMassProperties(&result->m10, massPropertiesOut);
-            apArg2->m0 = 0;
+            apArg2->m_enum = 0;
             return apArg2;
         }
     }
-    apArg2->m0 = 1;
+    apArg2->m_enum = 1;
     return apArg2;
 }
 }   // namespace ns_hknpShape_getMassProperties_hkDiagonalizedMassProperties
 
 // @f4 0x1414b8df0  Havok/physics/physics/collide/shape/hknpShape.inl:123
 namespace ns_hknpShape_getMassProperties_hkMassProperties {
-struct Object;
+struct hknpShape;
 struct Object2;
-struct Object3;
+struct hkResult;
 
-struct Object
+struct hknpShape
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_properties; // +0x20
 };
 
 struct Object2
@@ -4769,27 +4769,27 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct hkResult
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 Object2* hkRefCountedProperties_accessProperty(void*, int, void*);
 void hkCompressedMassProperties_unpack_hkMassProperties(void*, void*);
 
-void* hknpShape_getMassProperties_hkMassProperties(Object* apArg1, Object3* apArg2, void* massPropertiesOut)
+void* hknpShape_getMassProperties_hkMassProperties(hknpShape* apArg1, hkResult* apArg2, void* massPropertiesOut)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->m_properties != 0)
     {
-        Object2* result = hkRefCountedProperties_accessProperty(apArg1->m20, 0xf100, massPropertiesOut);
+        Object2* result = hkRefCountedProperties_accessProperty(apArg1->m_properties, 0xf100, massPropertiesOut);
         if (result != 0)
         {
             hkCompressedMassProperties_unpack_hkMassProperties(&result->m10, massPropertiesOut);
-            apArg2->m0 = 0;
+            apArg2->m_enum = 0;
             return apArg2;
         }
     }
-    apArg2->m0 = 1;
+    apArg2->m_enum = 1;
     return apArg2;
 }
 }   // namespace ns_hknpShape_getMassProperties_hkMassProperties
@@ -5322,25 +5322,25 @@ namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArray_hknpBodyIdPair
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArray_hknpBodyIdPair_hkContainerHeapAllocator_reserve(LocalHashTable* table, LocalHashSlot* slot, int size)
+hkResult* hkArray_hknpBodyIdPair_hkContainerHeapAllocator_reserve(hkArray_hknpBodyIdPair* table, hkResult* slot, int size)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < size)
     {
         const int doubled = count * 2;
@@ -5350,7 +5350,7 @@ LocalHashSlot* hkArray_hknpBodyIdPair_hkContainerHeapAllocator_reserve(LocalHash
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -5715,9 +5715,9 @@ struct hknpBodyId
     uint32_t value;
 };
 
-struct hkFlags_ScheduledBodyFlagsEnum
+struct hkFlags_hknpBodyManager_ScheduledBodyFlagsEnum_unsigned_short
 {
-    uint16_t value;
+    uint16_t m_storage;
 };
 
 struct ScheduledBodyChange
@@ -5742,11 +5742,11 @@ struct hknpBodyManager
     uint8_t pad98[8];
     hknpBodyId* m_bodyIdToCellIndexMap;
 
-    void setScheduledBodyFlags(hknpBodyId bodyId, hkFlags_ScheduledBodyFlagsEnum flags);
+    void setScheduledBodyFlags(hknpBodyId bodyId, hkFlags_hknpBodyManager_ScheduledBodyFlagsEnum_unsigned_short flags);
 };
 
 // src: PC_PDB_2019 0x1414b98c0
-void hknpBodyManager::setScheduledBodyFlags(hknpBodyId bodyId, hkFlags_ScheduledBodyFlagsEnum flags)
+void hknpBodyManager::setScheduledBodyFlags(hknpBodyId bodyId, hkFlags_hknpBodyManager_ScheduledBodyFlagsEnum_unsigned_short flags)
 {
     hknpBodyId* map = *(hknpBodyId**)((uint8_t*)this + 0x98);
     int64_t bodyIndex = (int64_t)(int32_t)bodyId.value;
@@ -5757,7 +5757,7 @@ void hknpBodyManager::setScheduledBodyFlags(hknpBodyId bodyId, hkFlags_Scheduled
     {
         int64_t scaled = (int64_t)changeIndex + (int64_t)changeIndex * 2;
         ScheduledBodyChange* changes = *(ScheduledBodyChange**)((uint8_t*)this + 0x88);
-        ((ScheduledBodyChange*)((uint8_t*)changes + scaled * 4))->m_scheduledBodyFlags |= flags.value;
+        ((ScheduledBodyChange*)((uint8_t*)changes + scaled * 4))->m_scheduledBodyFlags |= flags.m_storage;
         return;
     }
 
@@ -5775,7 +5775,7 @@ void hknpBodyManager::setScheduledBodyFlags(hknpBodyId bodyId, hkFlags_Scheduled
     *(int32_t*)((uint8_t*)changes + 8) = (int32_t)(count64 + 1);
     hknpBodyManager_ScheduledBodyChange_clear(change);
     change->m_bodyId = bodyId.value;
-    change->m_scheduledBodyFlags |= flags.value;
+    change->m_scheduledBodyFlags |= flags.m_storage;
 }
 }   // namespace ns_hknpBodyManager_setScheduledBodyFlags
 

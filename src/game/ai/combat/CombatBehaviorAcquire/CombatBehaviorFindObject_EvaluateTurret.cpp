@@ -267,7 +267,7 @@ namespace InteractionUtils
     {
         NiPoint3 Position;
         unsigned char unknown00c[0x4];
-        const void* unknown010;
+        const void* pIdle;
         unsigned char unknown018[0x8];
         float fRotation;
         unsigned char unknown024[0xc];

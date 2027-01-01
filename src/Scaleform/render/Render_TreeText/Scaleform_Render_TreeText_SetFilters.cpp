@@ -177,9 +177,9 @@ namespace Scaleform
             public:
                 void* unk00;
                 void* unk08;
-                void* unk10;
-                void* unk18;
-                void* unk20;
+                void* pEntryPage;
+                void* pOlderSnapshotPage;
+                void* pNewerSnapshotPage;
                 EntryData* pData[1];
             };
 
@@ -213,10 +213,10 @@ namespace Scaleform
                 void* unk00;
                 void* unk08;
                 void* unk10;
-                void* unk18;
+                void* pSnapshot;
                 SnapshotPage* pSnapshotPage;
-                void* unk28;
-                void* unk30;
+                void* pDisplaySnapshotPage;
+                void* pTempPage;
                 Entry Entries[1];
             };
         };

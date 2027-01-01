@@ -42,7 +42,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -214,7 +214,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -437,10 +437,10 @@ class hkbGeneratorOutput
 public:
     struct Tracks;
     Tracks* m_tracks;
-    hkBool m_ownsTracks;
+    hkBool m_deleteTracks;
     __forceinline ~hkbGeneratorOutput()
     {
-        if (m_ownsTracks)
+        if (m_deleteTracks)
         {
             Tracks* tracks = m_tracks;
             hkMemoryRouter::easyFree(hkMemoryRouter::getInstance().heap(), tracks);
@@ -797,9 +797,9 @@ class __declspec(align(4)) hkbEvent {
 public:
 	int m_id;
 	int m_padding;
-	__int64 m_data;
+	__int64 m_payload;
 	void* m_sender;
-	hkbEvent(const hkbEvent& other) : m_id(other.m_id), m_data(other.m_data), m_sender(other.m_sender) {}
+	hkbEvent(const hkbEvent& other) : m_id(other.m_id), m_payload(other.m_payload), m_sender(other.m_sender) {}
 };
 
 class hkbCharacter;
@@ -831,7 +831,7 @@ public:
 class hkbBehaviorGraph : public hkbNode {
 public:
 	char m_padding[0x1aa - 8];
-	bool m_active;
+	bool m_isActive;
 };
 
 class hkbProjectData {
@@ -852,7 +852,7 @@ public:
 };
 
 void hkbCharacter::handleEvent(hkbEvent e) {
-	if (!m_behaviorGraph || !m_behaviorGraph->m_active)
+	if (!m_behaviorGraph || !m_behaviorGraph->m_isActive)
 		return;
 
 	hkbProjectData* project = m_projectData;

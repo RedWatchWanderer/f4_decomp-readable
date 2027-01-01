@@ -23,8 +23,8 @@ enum QUEUED_SUB_BUFFER_TYPE {};
 
 class BGSChangeFlags {
 public:
-  unsigned uiFlags;
-  bool GetFlag(unsigned bit) const { return (uiFlags >> bit) & 1; }
+  unsigned iFlags;
+  bool GetFlag(unsigned bit) const { return (iFlags >> bit) & 1; }
 };
 
 class NiPoint3 {
@@ -48,22 +48,22 @@ struct FormTypeInfo {
 };
 extern FormTypeInfo formEnumString[];
 
-struct CELL_INITIAL_DATA {
-  unsigned uiWorldID;
-  int iX;
-  int iY;
-  unsigned uiDetachTime;
+struct CellInitialData {
+  unsigned iWorldSpaceID;
+  int iCellX;
+  int iCellY;
+  unsigned iDetachTime;
 };
 
-struct REFR_INITIAL_DATA {
-  unsigned uiLocationID;
-  unsigned uiBaseObjectID;
-  unsigned uiOriginalLocationID;
-  int iOriginalX;
-  int iOriginalY;
+struct ReferenceInitialData {
+  unsigned iLocationID;
+  unsigned iBoundID;
+  unsigned iOriginalLocationID;
+  int iOriginalCellX;
+  int iOriginalCellY;
   NiPoint3 Location;
   NiPoint3 Angle;
-  unsigned char cFlags;
+  unsigned char cCreatedReferenceFlags;
 };
 
 class TESFileArray;
@@ -143,13 +143,13 @@ public:
   virtual void FormMethod71();
   virtual void FormMethod72();
   virtual void FormMethod73();
-  TESFileArray* pSourceFiles;
-  unsigned uiFormFlags;
-  unsigned uiFormID;
-  unsigned short usInGameFormFlags;
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags;
+  unsigned iFormID;
+  unsigned short sInGameFormFlags;
   unsigned char cFormType;
-  bool GetFormFlag(unsigned bit) const { return (uiFormFlags >> bit) & 1; }
-  unsigned GetFormID() const { return uiFormID; }
+  bool GetFormFlag(unsigned bit) const { return (iFormFlags >> bit) & 1; }
+  unsigned GetFormID() const { return iFormID; }
   static TESForm *GetFormByNumericID(unsigned aiSearchID);
   void SetInGameFormFlags(unsigned short ausFlags, bool abBool);
 };
@@ -203,10 +203,10 @@ public:
 };
 template <class T> class BSTSmartPointer {
 public:
-  T *pPointer;
+  T *pPtr;
   ~BSTSmartPointer() {
-    if (pPointer)
-      pPointer->DecRef();
+    if (pPtr)
+      pPtr->DecRef();
   }
 };
 
@@ -333,8 +333,8 @@ public:
   char referenceData[0xb8 - 0x20];
   TESObjectCELL *pParentCell;
   char more[0x100 - 0xc0];
-  ExtraDataList *pExtraList;
-  ExtraDataList *GetExtraList() const { return pExtraList; }
+  ExtraDataList *spExtraList;
+  ExtraDataList *GetExtraList() const { return spExtraList; }
   bool GetRefPersists() const;
   void SetLocationOnReference(const NiPoint3 &arPoint);
   void SetAngleOnReference(const NiPoint3 &arPoint);
@@ -355,8 +355,8 @@ inline Actor *AsActor(TESForm *apForm) {
 
 struct NEW_REFR_DATA {
   virtual void HandlePre3D(TESObjectREFR *) {}
-  NiPoint3 Location;
-  NiPoint3 Direction;
+  NiPoint3 kLocation;
+  NiPoint3 kDirection;
   TESBoundObject *pObject;
   TESObjectCELL *pInterior;
   TESWorldSpace *pWorld;
@@ -366,7 +366,7 @@ struct NEW_REFR_DATA {
   BSTSmartPointer<ExtraDataList> spExtra;
   INSTANCE_FILTER* pInstanceFilter;
   BGSObjectInstanceExtra* pModExtra;
-  unsigned short usMaxLevel;
+  unsigned short uiMaxLevel;
   bool bForcePersist;
   bool bClearStillLoadingFlag;
   bool bInitializeScripts;
@@ -399,8 +399,8 @@ extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 class BGSSaveLoadGame {
 public:
   char data[0x360];
-  unsigned uiGlobalFlags;
-  bool GetGlobalFlag(unsigned bit) const { return (uiGlobalFlags >> bit) & 1; }
+  unsigned iGlobalFlags;
+  bool GetGlobalFlag(unsigned bit) const { return (iGlobalFlags >> bit) & 1; }
   void DeleteForm(TESForm *apForm);
   void QueueSubBuffer(QUEUED_SUB_BUFFER_TYPE aeType,
                       BGSLoadFormBuffer *apLoadFormBuffer,
@@ -418,7 +418,7 @@ public:
   char data[0x38];
   TESForm *pForm;
   char more[0x48 - 0x40];
-  unsigned short usLoadFlags;
+  unsigned short usFlags;
 };
 
 extern bool GetLocationCellOrWorld(TESForm *apLocation, TESObjectCELL *&arpCell,
@@ -448,19 +448,19 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
                                         TESForm *apForm,
                                         BGSChangeFlags aiChangeFlags) {
   INITIAL_DATA_TYPE etype = GetInitialDataType(
-      apForm->uiFormID, (ENUM_FORM_ID)apForm->cFormType, aiChangeFlags);
+      apForm->iFormID, (ENUM_FORM_ID)apForm->cFormType, aiChangeFlags);
   if (BGSSaveLoadInitialData_iInitialDataTypeData[etype].bCell) {
-    CELL_INITIAL_DATA cellData;
+    CellInitialData cellData;
     if (etype != INITIAL_DATA_NONE) {
       char buffer[128];
       apLoadGameBuffer->LoadDataEndian(buffer, BGSSaveLoadInitialData_iInitialDataTypeData[etype].cSize, 1);
       LoadInitialDataStruct(buffer, etype, &cellData);
     }
-    static_cast<TESObjectCELL *>(apForm)->SetDetachTime(cellData.uiDetachTime,
+    static_cast<TESObjectCELL *>(apForm)->SetDetachTime(cellData.iDetachTime,
                                                         true);
   } else if (BGSSaveLoadInitialData_iInitialDataTypeData[etype].bReference) {
     TESObjectREFR *pRef = static_cast<TESObjectREFR *>(apForm);
-    REFR_INITIAL_DATA refData;
+    ReferenceInitialData refData;
     if (etype != INITIAL_DATA_NONE) {
       char buffer[128];
       apLoadGameBuffer->LoadDataEndian(buffer, BGSSaveLoadInitialData_iInitialDataTypeData[etype].cSize, 1);
@@ -468,7 +468,7 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
     }
     TESWorldSpace *pworld = 0;
     TESObjectCELL *pcell = 0;
-    GetLocationCellOrWorld(TESForm::GetFormByNumericID(refData.uiLocationID),
+    GetLocationCellOrWorld(TESForm::GetFormByNumericID(refData.iLocationID),
                            pcell, pworld);
     if (pworld) {
       int iX = (int)Floor(refData.Location.x) >> 12; int iY = (int)Floor(refData.Location.y) >> 12; pcell = pworld->GetCell((short)iX, (short)iY);
@@ -497,11 +497,11 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
           TESWorldSpace *poriginalWorldSpace = 0;
           if (!pRef->GetSaveParentCell()) {
             bool bFound = GetLocationCellOrWorld(
-                TESForm::GetFormByNumericID(refData.uiOriginalLocationID),
+                TESForm::GetFormByNumericID(refData.iOriginalLocationID),
                 poriginalCell, poriginalWorldSpace);
             if (poriginalWorldSpace)
               poriginalCell = poriginalWorldSpace->GetCell(
-                  (short)refData.iOriginalX, (short)refData.iOriginalY);
+                  (short)refData.iOriginalCellX, (short)refData.iOriginalCellY);
             if (bFound && poriginalWorldSpace)
               poriginalWorldSpace->AddPersistentRef(pRef);
           }
@@ -529,10 +529,10 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
             SaveGameWarning("Trying to load non-persistent reference '%s' (%08X) into unloaded cell in worldspace '%s' (%08X)", pRef->GetFormEditorID(),
                             pRef->GetFormID(), pworld->GetFormEditorID(),
                             pworld->GetFormID());
-            apLoadGameBuffer->usLoadFlags |= 0x10;
+            apLoadGameBuffer->usFlags |= 0x10;
           }
         } else {
-          SaveGameWarning("Could not find world or cell %08X for reference '%s' (%08X)", refData.uiLocationID,
+          SaveGameWarning("Could not find world or cell %08X for reference '%s' (%08X)", refData.iLocationID,
                           pRef->GetFormEditorID(), pRef->GetFormID());
         }
       } else if (blocationInvalid) {
@@ -553,14 +553,14 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
         BGSSaveLoadGame_CancelInitPackageLocations(pSaveLoadGame, pActor);
         if (etype == INITIAL_DATA_MOVED_REFERENCE && !pActor->HasEditorLocation())
           pActor->SetEditorLocationForm(
-              TESForm::GetFormByNumericID(refData.uiOriginalLocationID));
+              TESForm::GetFormByNumericID(refData.iOriginalLocationID));
       }
       break;
     }
     case INITIAL_DATA_CREATED_REFERENCE: {
       TESBoundObject *pObject = dynamic_cast<TESBoundObject *>(
-          TESForm::GetFormByNumericID(refData.uiBaseObjectID));
-      if (refData.cFlags & 4) {
+          TESForm::GetFormByNumericID(refData.iBoundID));
+      if (refData.cCreatedReferenceFlags & 4) {
         pRef->SetLocationOnReference(refData.Location);
         pRef->SetAngleOnReference(refData.Angle);
         if (pcell)
@@ -569,18 +569,18 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
           pRef->GetExtraList()->SetPersistentCell(pworld->GetPersistentCell());
       } else {
         NEW_REFR_DATA newRefData;
-        newRefData.Location = refData.Location;
-        newRefData.Direction = refData.Angle;
+        newRefData.kLocation = refData.Location;
+        newRefData.kDirection = refData.Angle;
         newRefData.pObject = pObject;
         newRefData.pInterior = pcell;
         newRefData.pWorld = pworld;
         newRefData.pReference = pRef;
         newRefData.pAddPrimitive = 0;
         newRefData.pAdditionalData = 0;
-        newRefData.spExtra.pPointer = 0;
+        newRefData.spExtra.pPtr = 0;
         newRefData.pInstanceFilter = 0;
         newRefData.pModExtra = 0;
-        newRefData.usMaxLevel = 0;
+        newRefData.uiMaxLevel = 0;
         newRefData.bForcePersist = false;
         newRefData.bClearStillLoadingFlag = true;
         newRefData.bInitializeScripts = true;
@@ -595,11 +595,11 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
         }
       }
       if (!pcell && !pworld) {
-        SaveGameWarning("Created reference %08X with bound object %08X of type %s is loading into a non-existent cell/worldspace and will be deleted", apForm->uiFormID,
-                        refData.uiBaseObjectID,
+        SaveGameWarning("Created reference %08X with bound object %08X of type %s is loading into a non-existent cell/worldspace and will be deleted", apForm->iFormID,
+                        refData.iBoundID,
                         pObject ? formEnumString[pObject->cFormType].pName
                                 : "UNKNOWN");
-        apForm->uiFormFlags &= ~0x200000;
+        apForm->iFormFlags &= ~0x200000;
         pSaveLoadGame->DeleteForm(apForm);
         apLoadGameBuffer->pForm = 0;
         return (INITIAL_DATA_TYPE)INITIAL_DATA_CREATED_REFERENCE;

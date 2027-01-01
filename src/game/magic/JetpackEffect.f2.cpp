@@ -32,7 +32,7 @@ class InputEvent
 public:
     virtual ~InputEvent();
     int eDevice;                         // 0x04
-    int deviceID;                        // 0x08
+    int _DeviceID;                        // 0x08
     int eEventType;                      // 0x0C
     InputEvent* pNext;                   // 0x18
     unsigned int uiTimeCode;             // 0x20
@@ -42,7 +42,7 @@ public:
 class IDEvent : public InputEvent
 {
 public:
-    void* userEvent;                     // 0x28
+    void* strUserEvent;                     // 0x28
     int iIDCode;                         // 0x30
     bool bDisabled;                      // 0x34
 };

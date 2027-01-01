@@ -23,11 +23,11 @@ public:
 class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  BSScrapArrayAllocator() throw() : pScrapHeap(0), data(0), capacity(0) {}
+  BSScrapArrayAllocator() throw() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
   void Deallocate() throw();
   ScrapHeap* pScrapHeap;
-  void *data;
-  unsigned int capacity;
+  void *pBuffer;
+  unsigned int uiAllocSize;
 };
 
 extern void BSTArrayBase_ctor(BSTArrayBase *self) throw();
@@ -42,12 +42,12 @@ public:
     BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(T));
   }
   void DestructItems(unsigned aiStartIndex, unsigned aiCount) throw() {
-    T *item = static_cast<T *>(data) + aiStartIndex;
+    T *item = static_cast<T *>(pBuffer) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++item)
       item->~T();
   }
   ~BSScrapArray() throw() {
-    if (data) {
+    if (pBuffer) {
       DestructItems(0, size);
       Deallocate();
       size = 0;
@@ -573,9 +573,9 @@ class BSScrapArrayAllocator
 public:
     void Deallocate();
 
-    ScrapHeap* pHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
@@ -589,16 +589,16 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 public:
     BSScrapArray()
     {
-        pHeap = 0;
+        pScrapHeap = 0;
         pBuffer = 0;
-        uiBufferSize = 0;
+        uiAllocSize = 0;
         BSTArrayBase_ctor(this);
     }
     BSScrapArray(uint32_t auiCount)
     {
-        pHeap = 0;
+        pScrapHeap = 0;
         pBuffer = 0;
-        uiBufferSize = 0;
+        uiAllocSize = 0;
         BSTArrayBase_ctor(this);
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
         BSTArrayBase_InitialReserve(this, functor, auiCount, sizeof(T));
@@ -619,7 +619,7 @@ public:
     void push_back(const T& arItem)
     {
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-        uint32_t uiIndex = AddUninitialized(functor, uiBufferSize, sizeof(T));
+        uint32_t uiIndex = AddUninitialized(functor, uiAllocSize, sizeof(T));
         if (uiIndex != (uint32_t)-1)
         {
             T* pItem = &((T*)pBuffer)[uiIndex];
@@ -629,10 +629,10 @@ public:
 
     void reserve(uint32_t auiCount)
     {
-        if (auiCount > uiBufferSize)
+        if (auiCount > uiAllocSize)
         {
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-            BSTArrayBase_SetAllocSize(this, functor, uiBufferSize, auiCount, sizeof(T));
+            BSTArrayBase_SetAllocSize(this, functor, uiAllocSize, auiCount, sizeof(T));
         }
     }
 };
@@ -641,7 +641,7 @@ class BSFixedString
 {
 public:
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 
@@ -685,12 +685,12 @@ namespace InteractionUtils
 struct InteractionCombatDataCollectFunctor : public IAnimationEventDataForEachFunctor
 {
     InteractionCombatDataCollectFunctor(void* const& apData, BSScrapArray<InteractionUtils::InteractionCombatData>& arCombatData)
-        : pData(apData), pCombatData(&arCombatData), bFound(false) {}
+        : Identifier(apData), rCombatData(&arCombatData), bSuccess(false) {}
     virtual void Visit();
 
-    void* pData;
-    BSScrapArray<InteractionUtils::InteractionCombatData>* pCombatData;
-    bool bFound;
+    void* Identifier;
+    BSScrapArray<InteractionUtils::InteractionCombatData>* rCombatData;
+    bool bSuccess;
 };
 
 // src: PC_PDB_2019 0x140199fd0
@@ -708,7 +708,7 @@ bool InteractionUtils::CollectCombatData(const TESRace& arRace, SEX aeSex, const
             IdleRootData& rData = rootDataA[i];
             InteractionCombatDataCollectFunctor collectFunctor(rData.pData, arCombatData);
             AnimationEventLookupSingleton::ForEachImportantEventData(rData.strProject, collectFunctor);
-            bResult = collectFunctor.bFound || bResult;
+            bResult = collectFunctor.bSuccess || bResult;
         }
     }
     return bResult;

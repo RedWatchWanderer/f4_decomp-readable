@@ -41,10 +41,10 @@ extern uint64_t MemoryManager_Instance_cbuffer;
 
 struct BSCoreServicesManager
 {
-    uint64_t unk00;
-    uint32_t count;
+    uint64_t pParent;
+    uint32_t iMotdProductId;
     uint32_t unk0c;
-    void* payload;
+    void* sCachedMotdMessage_pString;
 };
 
 void MemoryManager_UpdateInitState(uint64_t*, int*);
@@ -52,15 +52,15 @@ void MemoryManager_Deallocate(uint64_t*,TriggerEnterEventSink*,int);
 
 void BSPlatform_BSCoreServicesManager_dtor(BSCoreServicesManager* object)
 {
-    uint32_t* countSlot = &object->count;
+    uint32_t* countSlot = &object->iMotdProductId;
     *countSlot = 0;
-    void* payload = object->payload;
+    void* payload = object->sCachedMotdMessage_pString;
     if (payload != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)payload, false);
-        object->payload = 0;
+        object->sCachedMotdMessage_pString = 0;
     }
 }
 }   // namespace ns_BSPlatform_BSCoreServicesManager_dtor
@@ -68,13 +68,13 @@ void BSPlatform_BSCoreServicesManager_dtor(BSCoreServicesManager* object)
 // @f4 0x1425da110  bsplatform/BSCoreServicesManager.cpp:74
 // The caller's object as this setter sees it.
 struct ValueHolder {
-    void *unk000;     // +0x00
-    uint32_t unk008;  // +0x08
+    void *pParent;     // +0x00
+    uint32_t iMotdProductId;  // +0x08
 };
 
 void BSPlatform_BSCoreServicesManager_Initialize(ValueHolder *self, uint32_t aiMotdProductId)
 {
-    self->unk008 = aiMotdProductId;
+    self->iMotdProductId = aiMotdProductId;
 }
 
 // @f4 0x1425da120  bsplatform/BSCoreServicesManager.cpp:82
@@ -239,8 +239,8 @@ extern BSPlatform::AsyncOp bnet_CMS_ListMessages(int32_t env, int32_t mode, cons
 namespace BSPlatform {
 
 struct BSCoreServicesManager {
-    Platform* pPlatform;
-    int32_t iEnv;
+    Platform* pParent;
+    int32_t iMotdProductId;
     uint64_t GetMOTDAsync(Fn_t aCallback);
 };
 
@@ -248,12 +248,12 @@ struct BSCoreServicesManager {
 // src: PC_PDB_2019 0x1425da280
 uint64_t BSCoreServicesManager::GetMOTDAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized) {
-        AsyncOp asyncProxy = bnet_CMS_ListMessages(iEnv, 1, CallbackBind_t(this, (void(*)())BSPlatform_BSCoreServicesManager_OnGetMOTD));
+    if (pParent && pParent->bInitialized) {
+        AsyncOp asyncProxy = bnet_CMS_ListMessages(iMotdProductId, 1, CallbackBind_t(this, (void(*)())BSPlatform_BSCoreServicesManager_OnGetMOTD));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::CMS::ListMessages");
         }
     }
@@ -277,9 +277,9 @@ struct ReportRecord {
 
 // The source of a report: the record to inspect and an optional name.  src: reasoned name.
 struct ReportSource {
-    ReportRecord* record;   // +0x00
+    ReportRecord* pParent;   // +0x00
     uint64_t reserved;      // +0x08
-    const char* name;       // +0x10
+    const char* sCachedMotdMessage_pString;       // +0x10
 };
 
 // Reports the source name through the logger, or a dot when no name is given.  src: reasoned name.
@@ -288,12 +288,12 @@ extern "C" int32_t BSPlatform_BSCoreServicesManager_GetMOTDCached(ReportSource* 
     const char* label = "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(arMessageOut, label, 0);
 
-    ReportRecord* record = source->record;
+    ReportRecord* record = source->pParent;
     if (record == nullptr || record->enabled == 0)
         return BSPlatform::BNET_NOT_INITIALIZED;
 
-    if (source->name != nullptr)
-        label = source->name;
+    if (source->sCachedMotdMessage_pString != nullptr)
+        label = source->sCachedMotdMessage_pString;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(arMessageOut, label, 0);
     return BSPlatform::BNET_SUCCESS;
 }
@@ -428,8 +428,8 @@ extern BSPlatform::AsyncOp bnet_Status_GetExtServerStatus(int32_t env, const BSP
 namespace BSPlatform {
 
 struct BSCoreServicesManager {
-    Platform* pPlatform;
-    int32_t iEnv;
+    Platform* pParent;
+    int32_t iMotdProductId;
     uint64_t GetExternalServerStatusAsync(Fn_t aCallback);
 };
 
@@ -437,12 +437,12 @@ struct BSCoreServicesManager {
 // src: PC_PDB_2019 0x1425da620
 uint64_t BSCoreServicesManager::GetExternalServerStatusAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
-    if (pPlatform && pPlatform->bInitialized) {
-        AsyncOp asyncProxy = bnet_Status_GetExtServerStatus(iEnv, CallbackBind_t(this, (void(*)())BSPlatform_BSCoreServicesManager_OnGetExternalServerStatus));
+    if (pParent && pParent->bInitialized) {
+        AsyncOp asyncProxy = bnet_Status_GetExtServerStatus(iMotdProductId, CallbackBind_t(this, (void(*)())BSPlatform_BSCoreServicesManager_OnGetExternalServerStatus));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
-            BSPlatform_BSBethesdaPlatform_AddRequest(pPlatform, uiReqId, pReq);
+            BSPlatform_BSBethesdaPlatform_AddRequest(pParent, uiReqId, pReq);
             BSPlatform_BSBNetLogger_SubmitRequestForLogging(uiReqId, "bnet::Status::GetExtServerStatus");
         }
     }
@@ -497,9 +497,9 @@ public:
     class StatusEntry {
     public:
         enum Value { kUnknown = 2 };
-        FixedString<56> service;
-        Value status;
-        FixedString<64> description;
+        FixedString<56> m_name;
+        Value m_value;
+        FixedString<64> m_valueRepresentation;
         StatusEntry(const StatusEntry&);
     };
     StatusEntry* first;
@@ -516,8 +516,8 @@ namespace BSPlatform {
 enum BNetResult { kSuccess = 0 };
 struct BSExternalServerStatusInfo {
     enum Status { kUnknown = 2 };
-    Status creationClub;
-    Status mods;
+    Status eCreationClubStatus;
+    Status eModsStatus;
 };
 BNetResult GetBNetResult(bnet::BNetError);
 BSExternalServerStatusInfo::Status GetBNetExtServerStatus(bnet::Status::ExtServerStatusResult::StatusEntry::Value);
@@ -565,10 +565,10 @@ void BSCoreServicesManager::OnGetExternalServerStatus(uint64_t aOperationId, bne
                 const Entry* end = it + count;
                 for (; it != end; ++it) {
                     Entry status(*it);
-                    if (!_stricmp(creationClubService, status.service.c_str()))
-                        statusInfo.creationClub = GetBNetExtServerStatus(status.status);
-                    else if (!_stricmp(modsService, status.service.c_str()))
-                        statusInfo.mods = GetBNetExtServerStatus(status.status);
+                    if (!_stricmp(creationClubService, status.m_name.c_str()))
+                        statusInfo.eCreationClubStatus = GetBNetExtServerStatus(status.m_value);
+                    else if (!_stricmp(modsService, status.m_name.c_str()))
+                        statusInfo.eModsStatus = GetBNetExtServerStatus(status.m_value);
                 }
             }
             if (pRequest->callback)
@@ -717,12 +717,12 @@ struct BoundCallback {
 };
 
 struct UniquePtr {
-	void *ptr;
-	void *deleter;
+	void *m_ptr;
+	void *m_deleter;
 	~UniquePtr()
 	{
-		if (ptr)
-			FreeDefaultAlignedAllocation(ptr);
+		if (m_ptr)
+			FreeDefaultAlignedAllocation(m_ptr);
 	}
 };
 
@@ -808,12 +808,12 @@ struct BoundCallback {
 };
 
 struct UniquePtr {
-	void *ptr;
-	void *deleter;
+	void *m_ptr;
+	void *m_deleter;
 	~UniquePtr()
 	{
-		if (ptr)
-			FreeDefaultAlignedAllocation(ptr);
+		if (m_ptr)
+			FreeDefaultAlignedAllocation(m_ptr);
 	}
 };
 
@@ -865,23 +865,23 @@ namespace ns_bnet_Callback_DefaultData_Status {
 // A Bethesda.net callback object's reset of its owning pointer (custom deleter): move the pointer and its
 // deleter into a local, release the pointer through the deleter, and let the local's destructor run the
 // deleter once more on the now-null pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
+struct bnet_UniquePtr_bnet_Status_ExtServerStatusResult {
+	void *m_ptr;
+	void (*m_deleter)(void *);
 
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
+	bnet_UniquePtr_bnet_Status_ExtServerStatusResult() : m_ptr(0), m_deleter(0) {}
+	~bnet_UniquePtr_bnet_Status_ExtServerStatusResult()
 	{
-		if (deleter) {
-			deleter(ptr);
+		if (m_deleter) {
+			m_deleter(m_ptr);
 		}
 	}
 	void reset()
 	{
-		if (deleter) {
-			deleter(ptr);
+		if (m_deleter) {
+			m_deleter(m_ptr);
 		}
-		ptr = 0;
+		m_ptr = 0;
 	}
 };
 
@@ -893,16 +893,16 @@ inline T Take(T &slot)
 	return taken;
 }
 
-struct CallbackStub {
+struct bnet_Callback {
 	char pad[0x18];
-	DeleterPtrStub owned;
+	bnet_UniquePtr_bnet_Status_ExtServerStatusResult m_data;
 };
 
-void bnet_Callback_DefaultData_Status(CallbackStub *self)
+void bnet_Callback_DefaultData_Status(bnet_Callback *self)
 {
-	DeleterPtrStub local;
-	local.deleter = Take(self->owned.deleter);
-	local.ptr = Take(self->owned.ptr);
+	bnet_UniquePtr_bnet_Status_ExtServerStatusResult local;
+	local.m_deleter = Take(self->m_data.m_deleter);
+	local.m_ptr = Take(self->m_data.m_ptr);
 	local.reset();
 }
 }   // namespace ns_bnet_Callback_DefaultData_Status
@@ -1818,9 +1818,9 @@ struct FuncImpl {
 	void *field10;
 };
 
-struct FuncClass {
+struct std__Func_class {
 	char pad[0x18];
-	FuncImpl *impl;
+	FuncImpl *_Impl;
 };
 
 struct LambdaVal {
@@ -1828,7 +1828,7 @@ struct LambdaVal {
 	void *arStatusInfoOut;
 };
 
-void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(FuncClass *func, LambdaVal *_Val, void *_Ax) // src: PDB 1.10.155
+void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(std__Func_class *func, LambdaVal *_Val, void *_Ax) // src: PDB 1.10.155
 {
 	FuncImpl *impl;
 
@@ -1845,7 +1845,7 @@ void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(FuncClass *func, Lamb
 	impl->vtable = std_Func_impl_vftable_lambda_d63480f7;
 	impl->field08 = _Val->eresult;
 	impl->field10 = _Val->arStatusInfoOut;
-	func->impl = impl;
+	func->_Impl = impl;
 }
 }   // namespace ns_std_Func_class_Reset_alloc_BSExternalServerStatusInfo
 
@@ -1952,19 +1952,19 @@ struct Http {
 	}
 };
 
-struct CallbackStub : CallbackBase {
-	void *field_08;
+struct bnet_Callback : CallbackBase {
+	void *m_operationId;
 	unsigned char m_dataSet;
 	char pad_11[7];
-	OwnedPtr owned;
-	void *field_28;
+	OwnedPtr m_data;
+	void *m_error;
 	Http http;
 
-	CallbackStub(const CallbackStub &other);
+	bnet_Callback(const bnet_Callback &other);
 };
 
-CallbackStub::CallbackStub(const CallbackStub &other)
-	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
+bnet_Callback::bnet_Callback(const bnet_Callback &other)
+	: m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(0)
 {
 	const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
 	if (!result_bnet_assert_internal__COUNTER__) {
@@ -2018,19 +2018,19 @@ struct Http {
 	}
 };
 
-struct CallbackStub : CallbackBase {
-	void *field_08;
+struct bnet_Callback : CallbackBase {
+	void *m_operationId;
 	unsigned char m_dataSet;
 	char pad_11[7];
-	OwnedPtr owned;
-	void *field_28;
+	OwnedPtr m_data;
+	void *m_error;
 	Http http;
 
-	CallbackStub(const CallbackStub &other);
+	bnet_Callback(const bnet_Callback &other);
 };
 
-CallbackStub::CallbackStub(const CallbackStub &other)
-	: field_08(other.field_08), m_dataSet(other.m_dataSet), field_28(0)
+bnet_Callback::bnet_Callback(const bnet_Callback &other)
+	: m_operationId(other.m_operationId), m_dataSet(other.m_dataSet), m_error(0)
 {
 	const bool result_bnet_assert_internal__COUNTER__ = !m_dataSet;
 	if (!result_bnet_assert_internal__COUNTER__) {

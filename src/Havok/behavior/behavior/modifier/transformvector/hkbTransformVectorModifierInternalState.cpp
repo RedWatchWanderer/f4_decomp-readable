@@ -32,7 +32,7 @@ hkbTransformVectorModifierInternalState* hkbTransformVectorModifier_createIntern
 struct Source
 {
     uint8_t unk00[0x90];
-    __m128 value;
+    __m128 m_vectorOut;
 };
 
 struct Dest
@@ -43,19 +43,19 @@ struct Dest
 
 void hkbTransformVectorModifier_getInternalState(Source* src, Dest* dst)
 {
-    dst->value = src->value;
+    dst->value = src->m_vectorOut;
 }
 
 // @f4 0x141fd4500  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.cpp:28
 struct Target
 {
     uint8_t unk00[0x90];
-    __m128 value;
+    __m128 m_vectorOut;
 };
 
 void hkbTransformVectorModifier_setInternalState(Target* target, const uint8_t* source)
 {
-    target->value = *reinterpret_cast<const __m128*>(source + 0x10);
+    target->m_vectorOut = *reinterpret_cast<const __m128*>(source + 0x10);
 }
 
 // @f4 0x141fd4510  Havok/behavior/behavior/modifier/transformvector/hkbTransformVectorModifierInternalState.h:26
@@ -64,14 +64,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbTransformVectorModifierInternalState_vftable[];
 
 Object* hkbTransformVectorModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbTransformVectorModifierInternalState_vftable;
     return apArg1;
 }

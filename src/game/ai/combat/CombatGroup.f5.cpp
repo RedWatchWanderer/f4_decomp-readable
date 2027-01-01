@@ -61,14 +61,14 @@ class AITimer
 {
 public:
     float fStartTime;   // name inferred
-    float fDuration;    // name inferred
+    float fTargetTime;    // name inferred
 
-    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fDuration; }
+    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 
     void Start(float afDuration)
     {
         fStartTime = AITimer_fTimer;
-        fDuration = afDuration;
+        fTargetTime = afDuration;
     }
 };
 
@@ -147,20 +147,20 @@ void CombatGroup::Update()
         UpdateTargets();
         UpdateMembers();
         UpdateClusters();
-        UpdateTimer.fDuration = fCombatGroupUpdateTime.uValue.f + AITimer_fTimer - UpdateTimer.fStartTime;
+        UpdateTimer.fTargetTime = fCombatGroupUpdateTime.uValue.f + AITimer_fTimer - UpdateTimer.fStartTime;
     }
 
     UpdateStealthPoints();
     UpdateSearch();
 
-    if (CombatStrengthTimer.fDuration <= -FLT_MAX)
+    if (CombatStrengthTimer.fTargetTime <= -FLT_MAX)
     {
         UpdateCombatStrength();
     }
 
     if (cCombatMusicState == -1)
     {
-        if (CombatMusicUpdateTimer.fDuration <= -FLT_MAX)
+        if (CombatMusicUpdateTimer.fTargetTime <= -FLT_MAX)
         {
             // Written as <= 0: == 0 compiles to a different branch than the game's.
             if (uiSearchCount <= 0)
@@ -253,11 +253,11 @@ public:
 
 class BSPathingAvoidNode {
 public:
-    NiPoint3 Position;
-    NiPoint3 Direction;
+    NiPoint3 Point1;
+    NiPoint3 Point2;
     float fRadius;
     float fCost;
-    unsigned int uiFlags;
+    unsigned int eType;
 };
 
 namespace Private {
@@ -278,12 +278,12 @@ public:
 
 class BSPathingAvoidNodeArray : public Private::BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator> {
 public:
-    BSPathingAvoidNodeArray() : uiRefCount(0) {}
+    BSPathingAvoidNodeArray() : m_uiRefCount(0) {}
 
     static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
-    unsigned int uiRefCount;
+    unsigned int m_uiRefCount;
 };
 
 class CombatTarget {
@@ -297,12 +297,12 @@ class CombatHandlePtr {
 public:
     CombatHandlePtr(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > ahHandle)
     {
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spPtr);
-        pPtr = spPtr;
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spObject);
+        pObject = spObject;
     }
-    operator T*() const { return pPtr; }
-    NiPointer<T> spPtr;
-    T* pPtr;
+    operator T*() const { return pObject; }
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 class CombatGroup {
@@ -344,10 +344,10 @@ BSPathingAvoidNodeArray* CombatGroup::CreateMovementAvoidNodeArray(Actor* apActo
             if (!pArray)
                 pArray = new BSPathingAvoidNodeArray;
             BSPathingAvoidNode node;
-            node.Position = static_cast<Actor*>(sptarget)->data.Location;
+            node.Point1 = static_cast<Actor*>(sptarget)->data.Location;
             node.fRadius = fMovementTargetAvoidRadius.uValue.f;
             node.fCost = fMovementTargetAvoidCost.uValue.f;
-            node.uiFlags = 0;
+            node.eType = 0;
             pArray->Add(node);
         }
     }
@@ -407,18 +407,18 @@ public:
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
 
     ~NiPointer()
     {
-        if (object)
-            object->DecRefHandle();
+        if (m_pObject)
+            m_pObject->DecRefHandle();
     }
 
-    T* get() const { return object; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* object;
+    T* m_pObject;
 };
 
 template <class T, class Manager>
@@ -432,15 +432,15 @@ class CombatHandlePtr {
 public:
     explicit CombatHandlePtr(BSPointerHandle<T> handle)
     {
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handle, smartPointer);
-        object = smartPointer.get();
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handle, spObject);
+        pObject = spObject.get();
     }
 
-    T* get() const { return object; }
+    T* get() const { return pObject; }
 
 private:
-    NiPointer<T> smartPointer;
-    T* object;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -909,17 +909,17 @@ class BSPointerHandle : private Handle {};
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
     ~NiPointer()
     {
-        if (object)
-            object->DecRefHandle();
+        if (m_pObject)
+            m_pObject->DecRefHandle();
     }
 
-    T* get() const { return object; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* object;
+    T* m_pObject;
 };
 
 template <class T, class Manager>
@@ -930,7 +930,7 @@ public:
 
 template <class T>
 struct SpTarget16 {
-    NiPointer<T> sp;
+    NiPointer<T> spObject;
     T* unused;
 };
 
@@ -940,15 +940,15 @@ public:
     explicit CombatHandlePtr(const BSPointerHandle<T>& handle)
     {
         BSPointerHandle<T> handleCopy = handle;
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handleCopy, smartPointer);
-        object = smartPointer.get();
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handleCopy, spObject);
+        pObject = spObject.get();
     }
 
-    T* get() const { return object; }
+    T* get() const { return pObject; }
 
 private:
-    NiPointer<T> smartPointer;
-    T* object;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 class CombatTarget {
@@ -1012,12 +1012,12 @@ __forceinline bool IsValidTimeStamp(const AITimeStamp& ts, float inv)
 struct AITimer {
     void Start(float interval)
     {
-        startTime = AITimer_fTimer;
-        duration = interval;
+        fStartTime = AITimer_fTimer;
+        fTargetTime = interval;
     }
 
-    float startTime;
-    float duration;
+    float fStartTime;
+    float fTargetTime;
 };
 
 template <class T>
@@ -1093,7 +1093,7 @@ void CombatGroup::StartSearch()
     ComputeSearchArea();
     BuildSearchTeleportDoorArray();
     uiSearchCount = 1;
-    SearchUpdateTimer.duration = -1.0f;
+    SearchUpdateTimer.fTargetTime = -1.0f;
     SearchAreaUpdateTimer.Start(fCombatSearchAreaUpdateTime.uValue.f);
     fSearchStartedTimeStamp = MakeTimeStamp(AITimer_fTimer);
 
@@ -1110,8 +1110,8 @@ void CombatGroup::StartSearch()
     if (lastLostTarget && IsValidTimeStamp(lastLostTarget->lastDetectedTime, invalidTime)) {
         SpTarget16<Actor> sptarget;
         BSPointerHandle<Actor> handle = lastLostTarget->hTarget;
-        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, sptarget.sp);
-        if (Actor* target = sptarget.sp.get()) {
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, sptarget.spObject);
+        if (Actor* target = sptarget.spObject.get()) {
             Actor* member = FindClosestMemberToLocation(target->GetWorldLocation(), nullptr, 1000000.0f);
             if (member)
                 BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(member, target, 5, 0x47, true, -1.0f);
@@ -1285,7 +1285,7 @@ public:
     uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
-    uint64_t unk368;
+    uint64_t AVStorage_AVLock;
     uint64_t pExclusiveBranch;
     uint64_t unk378;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCurrentCombatTarget;
@@ -1470,13 +1470,13 @@ public:
 
     float GetScore() const
     {
-        return GetBaseScore() - (AITimer_fTimer - fScore);
+        return GetBaseScore() - (AITimer_fTimer - fTimeStamp);
     }
 
-    BGSWorldLocation location;
+    BGSWorldLocation WorldLoc;
     uint32_t hActor_iBits;
     TYPE eType;
-    float fScore;
+    float fTimeStamp;
     uint32_t fRadius;
     uint32_t Flags_Flags;
     uint32_t unk2C;
@@ -1616,9 +1616,9 @@ void CombatGroup::ComputeSearchArea()
 
         for (unsigned int uiIndex = 0; uiIndex < SearchLocations.size;  ++uiIndex) {
             const CombatSearchLocation& searchLocation = SearchLocations[uiIndex];
-            if (searchLocation.fScore <= -FLT_MAX)
+            if (searchLocation.fTimeStamp <= -FLT_MAX)
                 continue;
-            if (searchLocation.fScore >= fMaxTimeStamp)
+            if (searchLocation.fTimeStamp >= fMaxTimeStamp)
                 continue;
 
             const int iPriority = searchLocation.CalculatePriority();
@@ -1630,7 +1630,7 @@ void CombatGroup::ComputeSearchArea()
             } else {
                 fWeight = 0.0f;
             }
-            searchLocationArray.Add(fWeight, searchLocation.location);
+            searchLocationArray.Add(fWeight, searchLocation.WorldLoc);
         }
 
         if (SearchCenter.pSpace)
@@ -2050,9 +2050,9 @@ public:
     NiPoint3 LastVisibleLocation;
     NiPoint3 LastDetectedLocation;
     NiPoint3 DetectedEventLocation;
-    AITimeStamp LastLOSTimeStamp;
-    AITimeStamp LastDetectedTimeStamp;
-    AITimeStamp LastUpdatedTimeStamp;
+    AITimeStamp fLast360LOSTimeStamp;
+    AITimeStamp fLastDetectedTimeStamp;
+    AITimeStamp fDetectionRunTimeStamp;
     DetectionLevels DetectionLevel;
     uint32_t uiFlags;
 };
@@ -2095,8 +2095,8 @@ public:
     AITimer SearchAreaUpdateTimer;
     AITimeStamp fSearchStartedTimeStamp;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hSearchingMember;
-    NiPoint3 SearchCenterPoint;
-    TESForm* pSearchCenterSpace;
+    NiPoint3 SearchCenter_Point;
+    TESForm* SearchCenter_pSpace;
     float fSearchRadius;
     BSTArray<CombatSearchLocation, BSTArrayHeapAllocator> SearchLocations;
     BSTArray<CombatSearchDoor, BSTArrayHeapAllocator> SearchTeleportDoors;

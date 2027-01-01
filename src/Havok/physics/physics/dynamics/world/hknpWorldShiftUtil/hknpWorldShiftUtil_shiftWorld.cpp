@@ -15,7 +15,7 @@ public:
 
     void addTimerCommand(const char* name)
     {
-        if (m_end < m_timerLimit) {
+        if (m_end < m_capacityMinus16) {
             TimerCommand* cmd = reinterpret_cast<TimerCommand*>(m_end);
             cmd->m_command = name;
             cmd->m_time0 = static_cast<hkUint32>(__rdtsc());
@@ -34,7 +34,7 @@ private:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_timerLimit;
+    char* m_capacityMinus16;
 };
 
 class hkIntSpaceUtil
@@ -42,10 +42,10 @@ class hkIntSpaceUtil
 public:
     void set(const hkAabb& aabb);
 
-    hkVector4f m_offsetLow;
-    hkVector4f m_offsetHigh;
-    hkVector4f m_scale;
-    hkVector4f m_inverseScale;
+    hkVector4f m_bitOffsetLow;
+    hkVector4f m_bitOffsetHigh;
+    hkVector4f m_bitScale;
+    hkVector4f m_bitScaleInv;
     hkAabb m_aabb;
 };
 
@@ -70,7 +70,7 @@ class hknpMotion
 public:
     hkVector4f m_centerOfMassAndMassFactor;
     hkUint8 pad_0010[0x2f];
-    hkUint8 m_isValid;
+    hkUint8 m_spaceSplitterWeight;
     hkUint8 pad_0040[0x40];
 };
 
@@ -92,7 +92,7 @@ public:
             if (getMotionId() <= m_manager->m_peakMotionIndex) {
                 int nextIndex;
                 do {
-                    if (m_manager->m_motions[m_motionIndex].m_isValid)
+                    if (m_manager->m_motions[m_motionIndex].m_spaceSplitterWeight)
                         return;
                     nextIndex = m_motionIndex + 1;
                     m_motionIndex = nextIndex;
@@ -209,21 +209,21 @@ public:
         {
             hkUint32 candidate = m_index + 1;
             m_index = candidate;
-            if (candidate < m_end) {
+            if (candidate < m_numConstraints) {
                 hkUint32 nextIndex;
                 do {
                     if (m_constraints[m_index].m_bodyIdA.m_value != INT_MAX)
                         return;
                     nextIndex = m_index + 1;
                     m_index = nextIndex;
-                } while (nextIndex < m_end);
+                } while (nextIndex < m_numConstraints);
             }
             m_index = INT_MAX;
         }
 
     private:
         hknpConstraint* m_constraints;
-        hkUint32 m_end;
+        hkUint32 m_numConstraints;
         hkUint32 m_index;
     };
 
@@ -243,7 +243,7 @@ public:
     void fire(A a, B b);
 
 private:
-    void* m_head;
+    void* m_slots;
 };
 
 class hknpWorld;

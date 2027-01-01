@@ -384,13 +384,13 @@ struct IVirtualMachine {
     virtual bool IsCompletelyFrozen();
 };
 
-struct Obj_1371c50 {
+struct GameVM {
     uint8_t unk00[0xb0];
-    IVirtualMachine* vobj;
+    IVirtualMachine* pImpl;
     uint8_t unkB8[0x130 - 0xb8];
     uint8_t sub130[0x5f8 - 0x130];
-    BSSpinLock lock;
-    uint8_t flag600;
+    BSSpinLock kFreezeLock;
+    uint8_t bFrozen;
 };
 
 extern float BSPrecisionTimer_fFrequencyMS;
@@ -404,19 +404,19 @@ extern "C" void __fastcall BSScript_ErrorLogger_PostCachedError_BSScriptErrorLog
 extern "C" void __fastcall BSFixedString_dtor(uint64_t* bsStr);
 extern "C" void __fastcall BSScript_ICachedErrorMessage_dtor(StrRef_1371c50* s);
 
-void __fastcall LocalTarget(Obj_1371c50* self) {
+void __fastcall LocalTarget(GameVM* self) {
     {
-        LockGuard guard(&self->lock);
-        self->flag600 = 1;
+        LockGuard guard(&self->kFreezeLock);
+        self->bFrozen = 1;
     }
     int64_t t0 = BSPrecisionTimer_GetTimer();
     int64_t timeout = static_cast<int64_t>(30000.0f * BSPrecisionTimer_fFrequencyMS);
     uint8_t logged = 0;
-    while (!self->vobj->IsCompletelyFrozen()) {
+    while (!self->pImpl->IsCompletelyFrozen()) {
         if (logged) {
             break;
         }
-        self->vobj->Update(fVMUpdateBudgetMS_uValue_str);
+        self->pImpl->Update(fVMUpdateBudgetMS_uValue_str);
         if (BSPrecisionTimer_GetTimer() - t0 > timeout) {
             StrRef_1371c50 s;
             BSScript_ICachedErrorMessage_ctor(&s);
@@ -483,13 +483,13 @@ private:
 struct GameVM
 {
     uint8_t unknown000[0x5f8];
-    BSSpinLock lock;
+    BSSpinLock kFreezeLock;
     bool bFrozen;
 };
 
 bool GameVM_IsVMFrozen(GameVM* object)
 {
-    AutoLock guard(object->lock);
+    AutoLock guard(object->kFreezeLock);
     return object->bFrozen;
 }
 }   // namespace ns_GameVM_IsVMFrozen
@@ -562,7 +562,7 @@ struct LockGuard {
 
 struct GameVM {
     uint8_t unk00[0x604];
-    BSSpinLock lock;
+    BSSpinLock kVMTimeLock;
     uint8_t unk60c[8];
     int32_t uiCurrentGameTime;
     void UpdateGameTime();
@@ -574,7 +574,7 @@ float Calendar_GetDaysPassedExact(void* p);
 }
 
 void GameVM::UpdateGameTime() {
-    LockGuard guard(&lock);
+    LockGuard guard(&kVMTimeLock);
     float f = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * 1000.0f;
     uiCurrentGameTime = static_cast<int32_t>(static_cast<int64_t>(f));
 }
@@ -585,11 +585,11 @@ namespace ns_GameVM_UpdateTasklets {
 extern float fVMExtraTaskletBudgetMS_uValue_str;
 struct IVirtualMachine { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void UpdateTasklets(float); };
 struct GameVM {
-    char pad[0xb0]; IVirtualMachine* fader;
+    char pad[0xb0]; IVirtualMachine* pImpl;
     void GameVM_UpdateTasklets(float duration);
 };
 void GameVM::GameVM_UpdateTasklets(float afTimeOverrideMS) {
-    if (fader) fader->UpdateTasklets(afTimeOverrideMS > 0.0f ? afTimeOverrideMS : fVMExtraTaskletBudgetMS_uValue_str);
+    if (pImpl) pImpl->UpdateTasklets(afTimeOverrideMS > 0.0f ? afTimeOverrideMS : fVMExtraTaskletBudgetMS_uValue_str);
 }
 }   // namespace ns_GameVM_UpdateTasklets
 
@@ -612,10 +612,10 @@ struct SpinGuard {
 
 struct GameVM {
     char pad0[0x5F8];
-    BSSpinLock lockB;
+    BSSpinLock kFreezeLock;
     uint8_t bFrozen;
     char pad1[0x8720 - 0x601];
-    BSSpinLock lockA;
+    BSSpinLock kRenderSafeQueueLock;
     void* pRenderSafeQueueToReadFrom;
     void* pRenderSafeQueueToWriteTo;
     void DispatchRenderSafeCalls(float f);
@@ -630,14 +630,14 @@ static inline void Swap(void*& x, void*& y)
 
 void GameVM::DispatchRenderSafeCalls(float afDispatchBudgetMS)
 {
-    BSSpinLock* a = &lockA;
+    BSSpinLock* a = &kRenderSafeQueueLock;
     {
         SpinGuard g(a);
         Swap(pRenderSafeQueueToWriteTo, pRenderSafeQueueToReadFrom);
     }
     uint8_t flag;
     {
-        SpinGuard g(&lockB);
+        SpinGuard g(&kFreezeLock);
         flag = bFrozen;
     }
     if (!flag) {
@@ -667,10 +667,10 @@ struct SpinGuard {
 
 struct GameVM {
     char pad0[0x5F8];
-    BSSpinLock lockB;
+    BSSpinLock kFreezeLock;
     uint8_t bFrozen;
     char pad1[0x8738 - 0x601];
-    BSSpinLock lockA;
+    BSSpinLock kPostRenderQueueLock;
     void* pPostRenderQueueToReadFrom;
     void* pPostRenderQueueToWriteTo;
     void DispatchPostRenderCalls(float f);
@@ -685,14 +685,14 @@ static inline void Swap(void*& x, void*& y)
 
 void GameVM::DispatchPostRenderCalls(float afDispatchBudgetMS)
 {
-    BSSpinLock* a = &lockA;
+    BSSpinLock* a = &kPostRenderQueueLock;
     {
         SpinGuard g(a);
         Swap(pPostRenderQueueToWriteTo, pPostRenderQueueToReadFrom);
     }
     uint8_t flag;
     {
-        SpinGuard g(&lockB);
+        SpinGuard g(&kFreezeLock);
         flag = bFrozen;
     }
     if (!flag) {
@@ -863,45 +863,45 @@ struct Guard {
 
 struct GameVM {
     uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028;
-    uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058;
-    uint64_t pSinksA_pBuffer; uint64_t unk068; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088;
-    uint64_t pPendingUnregistersA_pBuffer; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0; uint64_t unk0B8;
+    uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t mLock;
+    uint64_t pSinksA_pBuffer; uint64_t unk068; uint64_t unk070; uint64_t pPendingRegistersA_pBuffer; uint64_t unk080; uint64_t unk088;
+    uint64_t pPendingUnregistersA_pBuffer; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t pImpl; uint64_t pSaveLoadInterface;
     uint64_t pDebugInterface; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t unk0E0; uint64_t unk0E8;
-    uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118;
-    uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148;
-    uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178;
-    uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8;
-    uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8;
-    uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208;
-    uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t unk238;
-    uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268;
-    uint64_t kHandlePolicy_ChangedFormIDs_pTerminator; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298;
-    uint64_t kObjectBindPolicy_kAttachedScriptsLock; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8;
-    uint64_t kObjectBindPolicy_kAttachedScripts_pTable; uint64_t unk2D8; uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8;
-    uint64_t kObjectBindPolicy_kQueuedObjects_pTerminator; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328;
-    uint64_t unk330; uint64_t unk338; uint64_t unk340; uint64_t unk348; uint64_t unk350; uint64_t unk358;
-    uint64_t pScriptStore; uint64_t unk368; uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388;
-    uint64_t kFragmentSystem_kQuestFragments_pTable; uint64_t unk398; uint64_t unk3A0; uint64_t unk3A8; uint64_t unk3B0; uint64_t unk3B8;
-    uint64_t unk3C0; uint64_t unk3C8; uint64_t unk3D0; uint64_t unk3D8; uint64_t unk3E0; uint64_t unk3E8;
-    uint64_t kFragmentSystem_kSceneFragments_pTerminator; uint64_t unk3F8; uint64_t unk400; uint64_t unk408; uint64_t unk410; uint64_t unk418;
-    uint64_t unk420; uint64_t unk428; uint64_t unk430; uint64_t unk438; uint64_t unk440; uint64_t unk448;
-    uint64_t unk450; uint64_t unk458; uint64_t unk460; uint64_t unk468; uint64_t unk470; uint64_t unk478;
-    uint64_t unk480; uint64_t unk488; uint64_t unk490; uint64_t unk498; uint64_t unk4A0; uint64_t unk4A8;
-    uint64_t kFragmentSystem_kTerminalFragmentSpinLock; uint64_t unk4B8; uint64_t unk4C0; uint64_t unk4C8; uint64_t unk4D0; uint64_t unk4D8;
-    uint64_t kFragmentSystem_kBoundScripts_pTable; uint64_t unk4E8; uint64_t unk4F0; uint64_t unk4F8; uint64_t unk500; uint64_t unk508;
-    uint64_t unk510; uint64_t unk518; uint64_t unk520; uint64_t unk528; uint64_t unk530; uint64_t unk538;
-    uint64_t unk540; uint64_t unk548; uint64_t unk550; uint64_t unk558; uint64_t unk560; uint64_t unk568;
-    uint64_t unk570; uint64_t unk578; uint64_t unk580; uint64_t unk588; uint64_t unk590; uint64_t unk598;
-    uint64_t unk5A0; uint64_t unk5A8; uint64_t unk5B0; uint64_t unk5B8; uint64_t unk5C0; uint64_t unk5C8;
-    uint64_t kProfiler_ktimer_uiFirstTime; uint64_t unk5D8; uint64_t unk5E0; uint64_t unk5E8; uint64_t unk5F0;
-    BSSpinLock lock;
+    uint64_t unk0F0; uint64_t unk0F8; uint64_t kScriptLoader_rErrorHandler; uint64_t kScriptLoader_pScriptStore; uint64_t kScriptLoader_StringTable_spScrapPages; uint64_t kScriptLoader_StringTable_spEntries;
+    uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t kLogger_mLock; uint64_t kLogger_pSinksA_pBuffer; uint64_t unk148;
+    uint64_t unk150; uint64_t kLogger_pPendingRegistersA_pBuffer; uint64_t unk160; uint64_t unk168; uint64_t kLogger_pPendingUnregistersA_pBuffer; uint64_t unk178;
+    uint64_t unk180; uint64_t unk188; uint64_t kLogger_sLogName; uint64_t kLogger_DataLock; uint64_t unk1A0; uint64_t unk1A8;
+    uint64_t unk1B0; uint64_t kLogger_ThreadErrors_pTerminator; uint64_t unk1C0; uint64_t kLogger_ThreadErrors_pTable; uint64_t kLogger_sLogFolder; uint64_t kLogger_pLog;
+    uint64_t unk1E0; uint64_t kHandlePolicy_kPersistLock; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t kHandlePolicy_kPersistRefCount_pTerminator;
+    uint64_t unk210; uint64_t kHandlePolicy_kPersistRefCount_pTable; uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t kHandlePolicy_kQueuedPromotes_pTerminator;
+    uint64_t unk240; uint64_t kHandlePolicy_kQueuedPromotes_pTable; uint64_t kHandlePolicy_RemapLock; uint64_t unk258; uint64_t unk260; uint64_t unk268;
+    uint64_t kHandlePolicy_ChangedFormIDs_pTerminator; uint64_t unk278; uint64_t kHandlePolicy_ChangedFormIDs_pTable; uint64_t unk288; uint64_t kObjectBindPolicy_pVM; uint64_t kObjectBindPolicy_pBindInterface;
+    uint64_t kObjectBindPolicy_kAttachedScriptsLock; uint64_t unk2A8; uint64_t unk2B0; uint64_t unk2B8; uint64_t kObjectBindPolicy_kAttachedScripts_pTerminator; uint64_t unk2C8;
+    uint64_t kObjectBindPolicy_kAttachedScripts_pTable; uint64_t kObjectBindPolicy_kQueueLock; uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8;
+    uint64_t kObjectBindPolicy_kQueuedObjects_pTerminator; uint64_t unk308; uint64_t kObjectBindPolicy_kQueuedObjects_pTable; uint64_t kObjectBindPolicy_kQueuedAliases_pBuffer; uint64_t unk320; uint64_t unk328;
+    uint64_t unk330; uint64_t unk338; uint64_t unk340; uint64_t kObjectBindPolicy_kInitiallyLoadedObjects_pTerminator; uint64_t unk350; uint64_t kObjectBindPolicy_kInitiallyLoadedObjects_pTable;
+    uint64_t pScriptStore; uint64_t unk368; uint64_t unk370; uint64_t unk378; uint64_t kFragmentSystem_kQuestFragments_pTerminator; uint64_t unk388;
+    uint64_t kFragmentSystem_kQuestFragments_pTable; uint64_t kFragmentSystem_kQuestFragmentSpinLock; uint64_t unk3A0; uint64_t unk3A8; uint64_t unk3B0; uint64_t kFragmentSystem_kTopicInfoFragments_pTerminator;
+    uint64_t unk3C0; uint64_t kFragmentSystem_kTopicInfoFragments_pTable; uint64_t kFragmentSystem_kTopicInfoFragmentSpinLock; uint64_t unk3D8; uint64_t unk3E0; uint64_t unk3E8;
+    uint64_t kFragmentSystem_kSceneFragments_pTerminator; uint64_t unk3F8; uint64_t kFragmentSystem_kSceneFragments_pTable; uint64_t kFragmentSystem_kSceneFragmentSpinLock; uint64_t unk410; uint64_t unk418;
+    uint64_t unk420; uint64_t kFragmentSystem_kPackageFragments_pTerminator; uint64_t unk430; uint64_t kFragmentSystem_kPackageFragments_pTable; uint64_t kFragmentSystem_kPackageFragmentSpinLock; uint64_t unk448;
+    uint64_t unk450; uint64_t unk458; uint64_t kFragmentSystem_kPerkFragments_pTerminator; uint64_t unk468; uint64_t kFragmentSystem_kPerkFragments_pTable; uint64_t kFragmentSystem_kPerkFragmentSpinLock;
+    uint64_t unk480; uint64_t unk488; uint64_t unk490; uint64_t kFragmentSystem_kTerminalFragments_pTerminator; uint64_t unk4A0; uint64_t kFragmentSystem_kTerminalFragments_pTable;
+    uint64_t kFragmentSystem_kTerminalFragmentSpinLock; uint64_t unk4B8; uint64_t unk4C0; uint64_t unk4C8; uint64_t kFragmentSystem_kBoundScripts_pTerminator; uint64_t unk4D8;
+    uint64_t kFragmentSystem_kBoundScripts_pTable; uint64_t kFragmentSystem_kBindInfoSpinLock; uint64_t unk4F0; uint64_t kProfiler_kDataLock; uint64_t kProfiler_pGlobalProfilingLog; uint64_t unk508;
+    uint64_t unk510; uint64_t unk518; uint64_t kProfiler_kWatchedStacks_pTerminator; uint64_t unk528; uint64_t kProfiler_kWatchedStacks_pTable; uint64_t unk538;
+    uint64_t unk540; uint64_t unk548; uint64_t kProfiler_kWatchedScripts_pTerminator; uint64_t unk558; uint64_t kProfiler_kWatchedScripts_pTable; uint64_t unk568;
+    uint64_t unk570; uint64_t unk578; uint64_t kProfiler_kWatchedObjects_pTerminator; uint64_t unk588; uint64_t kProfiler_kWatchedObjects_pTable; uint64_t kProfiler_WatchedStackRoots_pBuffer;
+    uint64_t unk5A0; uint64_t unk5A8; uint64_t kProfiler_ktimer_iHighPrecisionInitTime; uint64_t unk5B8; uint64_t unk5C0; uint64_t kProfiler_ktimer_uiLastTime;
+    uint64_t kProfiler_ktimer_uiFirstTime; uint64_t kProfiler_ktimer_uiDisabledLastTime; uint64_t kProfiler_ktimer_uiDisabledFirstTime; uint64_t unk5E8; uint64_t kSavePatcher;
+    BSSpinLock kFreezeLock;
     bool bFrozen;
     void Freeze(bool value);
 };
 
 void GameVM::Freeze(bool abFreeze)
 {
-    Guard g(&lock);
+    Guard g(&kFreezeLock);
     bFrozen = abFreeze;
 }
 }   // namespace ns_GameVM_Freeze
@@ -1054,14 +1054,14 @@ private:
 struct GameVM
 {
     uint8_t unknown000[0x5f8];
-    BSSpinLock lock;
+    BSSpinLock kFreezeLock;
     bool bFrozen;
     bool IsFrozen();
 };
 
 bool GameVM::IsFrozen()
 {
-    AutoLock guard(lock);
+    AutoLock guard(kFreezeLock);
     return bFrozen;
 }
 }   // namespace ns_GameVM_IsFrozen
@@ -1084,14 +1084,14 @@ struct GameVM
     uint8_t unk000[0xb0];
     IVirtualMachine* pImpl;
     uint8_t unk0b8[0x5f8 - 0xb8];
-    BSSpinLock lock;
+    BSSpinLock kFreezeLock;
     uint8_t bFrozen;
     bool IsCompletelyFrozen();
 };
 
 bool GameVM::IsCompletelyFrozen()
 {
-    BSSpinLock* lock = &this->lock;
+    BSSpinLock* lock = &this->kFreezeLock;
     bool bretVal = false;
 
     lock->Lock(0);
@@ -1247,10 +1247,10 @@ uint32_t GameVM_ProcessEvent_TESFormDeleteEvent(uint64_t self, uint64_t arEvt)
 
 // @f4 0x141373700  game/script/BGSGameVM.cpp:1501
 namespace ns_GameVM_ProcessEvent_TESFormIDRemapEvent {
-struct Pair
+struct TESFormIDRemapEvent
 {
-    uint32_t first;  // 0x00
-    uint32_t second; // 0x04
+    uint32_t uiOldID;  // 0x00
+    uint32_t uiNewID; // 0x04
 };
 
 // The primary base: the first 0x30 bytes.
@@ -1264,7 +1264,7 @@ struct Primary
 // The secondary base whose interface the handler implements.
 struct Handler
 {
-    virtual uint32_t Handle(const Pair& pair);
+    virtual uint32_t Handle(const TESFormIDRemapEvent& pair);
 };
 
 struct Target
@@ -1274,7 +1274,7 @@ struct Target
 
 struct Owner : Primary, Handler
 {
-    virtual uint32_t Handle(const Pair& pair);
+    virtual uint32_t Handle(const TESFormIDRemapEvent& pair);
     void GameVM_HandleIDRemap(uint32_t first, uint32_t second);
 
     uint8_t          unk038[0x1A8];
@@ -1284,14 +1284,14 @@ struct Owner : Primary, Handler
 };
 
 // Passes the pair on, to the target when redirected and to the owner otherwise.
-uint32_t Owner::Handle(const Pair& arEvt)
+uint32_t Owner::Handle(const TESFormIDRemapEvent& arEvt)
 {
     if (!redirect)
     {
-        GameVM_HandleIDRemap(arEvt.first, arEvt.second);
+        GameVM_HandleIDRemap(arEvt.uiOldID, arEvt.uiNewID);
         return Continue;
     }
-    target.GameScript_HandlePolicy_HandleSaveLoadRemap(arEvt.first, arEvt.second);
+    target.GameScript_HandlePolicy_HandleSaveLoadRemap(arEvt.uiOldID, arEvt.uiNewID);
     return Continue;
 }
 }   // namespace ns_GameVM_ProcessEvent_TESFormIDRemapEvent
@@ -1477,7 +1477,7 @@ struct GameVM
     uint8_t unkC0[0x120];
     uint8_t unk1e0[0xa8];
     uint8_t unk288[0x370];
-    BSSpinLock lock;
+    BSSpinLock kFreezeLock;
     uint8_t bFrozen;
     uint8_t unk601[0x18];
     uint8_t bSaveLoad;
@@ -1504,7 +1504,7 @@ void GameVM::EndSaveLoad()
     GameScript_ObjectBindPolicy_EndSaveLoad(&unk288);
     GameScript_HandlePolicy_UpdatePersistence(&unk1e0);
 
-    BSSpinLock* lock = &this->lock;
+    BSSpinLock* lock = &this->kFreezeLock;
     lock->Lock(0);
     bFrozen = 0;
     if (lock)
@@ -1534,7 +1534,7 @@ extern "C" void BSFixedString_operator_assign(void** self, const void* other);
 
 // An interned string: one pointer to a reference-counted block.  src: BSFixedString
 struct BSFixedString {
-    void* data;  // +0x00
+    void* pData;  // +0x00
 
     BSFixedString(const char* text)
     {
@@ -1679,9 +1679,9 @@ struct ErrorLogger
 struct GameVM
 {
     uint8_t unk00[0xb0];
-    IVirtualMachine* tickObject;
+    IVirtualMachine* pImpl;
     uint8_t unkB8[8];
-    IVMDebugInterface* dumpObject;
+    IVMDebugInterface* pDebugInterface;
     uint8_t unkC8[0x68];
     ErrorLogger logger;
     uint8_t unk140[0xa0];
@@ -1727,7 +1727,7 @@ void GameVM::DumpPersistenceInformationToLog(uint64_t aObject)
 {
     if (aObject == stateObject.EmptyHandle())
         return;
-    if (!dumpObject)
+    if (!pDebugInterface)
         return;
 
     ErrorOrCapture errorOrCapture;
@@ -1743,7 +1743,7 @@ void GameVM::DumpPersistenceInformationToLog(uint64_t aObject)
             if (timedOut)
                 break;
             GameVM_Update(this, 0.0f);
-            tickObject->UpdateTasklets(0.0f);
+            pImpl->UpdateTasklets(0.0f);
             if (BSPrecisionTimer_GetTimer() - startTime > timeout)
             {
                 BSFixedString str;
@@ -1774,10 +1774,10 @@ void GameVM::DumpPersistenceInformationToLog(uint64_t aObject)
         BSScript_ICachedErrorMessage_dtor(&mos.first.message);
     }
 
-    dumpObject->DumpPersistenceInformationToLog("\t", aObject);
+    pDebugInterface->DumpPersistenceInformationToLog("\t", aObject);
     void* animMgr = BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
     GameScript_AnimCallbackMgr_DumpEventInformationToLog(animMgr, "\t", aObject, BSFixedString_QEmptyString(), logger);
-    void* tick = tickObject;
+    void* tick = pImpl;
     void* mgr1 = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
     GameScript_CombatEventHandler_DumpEventInformationToLog(mgr1, "\t", aObject, BSFixedString_QEmptyString(), tick);
     GameScript_CustomEventHandler_DumpPersistenceInformationToLog(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, "\t", aObject, logger);
@@ -1832,19 +1832,19 @@ extern __declspec(thread) int etMemContextS;
 
 // The part of a request that owns something and is released with it.
 struct RequestDetails {
-    RequestDetails() throw() : count(0), limit(0), extra(0), source(&BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy), tail(0) {}
+    RequestDetails() throw() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy), pTable(0) {}
     ~RequestDetails() throw() { BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(this); }
 
-    uint32_t GetCount() const throw() { return count; }
-    uint32_t GetLimit() const throw() { return limit; }
+    uint32_t GetCount() const throw() { return uiSize; }
+    uint32_t GetLimit() const throw() { return uiFree; }
 
     uint32_t unk00;
-    uint32_t count;
-    uint32_t limit;
-    uint32_t extra;
-    const void* source;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     uint64_t unk18;
-    uint64_t tail;
+    uint64_t pTable;
 };
 
 static bool Same(const uint32_t& a, const uint32_t& b) throw() { return a == b; }
@@ -1875,7 +1875,7 @@ void GameVM::GameVM_ReloadAllFoundScripts() throw()
     ModeScope scope(0x12);
     Request kscriptList;
     ScriptFoundCallback_SwapScriptSet(BSTSingletonImplicit_ScriptFoundCallback_QInstance(), &kscriptList);
-    if (kscriptList.details.count - kscriptList.details.limit != 0) {
+    if (kscriptList.details.uiSize - kscriptList.details.uiFree != 0) {
         GameVM_ReloadScripts(this, &kscriptList, 0, 0, 0);
     }
 }
@@ -1897,13 +1897,13 @@ struct LockGuard {
 
 struct GameVM {
     uint8_t unk00[0x604];
-    BSSpinLock lock;
+    BSSpinLock kVMTimeLock;
     uint32_t uiCurrentTime;
     uint32_t GetCurrentVMTime();
 };
 
 uint32_t GameVM::GetCurrentVMTime() {
-    LockGuard guard(&lock);
+    LockGuard guard(&kVMTimeLock);
     return uiCurrentTime;
 }
 }   // namespace ns_GameVM_GetCurrentVMTime
@@ -1924,14 +1924,14 @@ struct LockGuard {
 
 struct GameVM {
     uint8_t unk00[0x604];
-    BSSpinLock lock;
+    BSSpinLock kVMTimeLock;
     uint32_t uiCurrentTime;
     uint32_t uiCurrentMenuModeTime;
     uint32_t GetCurrentVMMenuModeTime();
 };
 
 uint32_t GameVM::GetCurrentVMMenuModeTime() {
-    LockGuard guard(&lock);
+    LockGuard guard(&kVMTimeLock);
     return uiCurrentMenuModeTime;
 }
 }   // namespace ns_GameVM_GetCurrentVMMenuModeTime
@@ -1981,7 +1981,7 @@ uint32_t GameVM::GetCurrentVMGameTime()
 // @f4 0x141374fb0  game/script/BGSGameVM.cpp:2222
 namespace ns_GameVM_SendEventToObjectAndRelated {
 struct GameVM;
-struct Arg5;
+struct BSTSmartPointer_BSScript_IStackCallbackFunctor;
 class IStackCallbackFunctor;
 class IVirtualMachine;
 
@@ -1989,12 +1989,12 @@ struct GameVM
 {
 	char pad00[0xb0];
 	IVirtualMachine* pImpl;
-    unsigned __int64 SendEventToObjectAndRelated(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, Arg5* apArg5);
+    unsigned __int64 SendEventToObjectAndRelated(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, BSTSmartPointer_BSScript_IStackCallbackFunctor* apArg5);
 };
 
-struct Arg5
+struct BSTSmartPointer_BSScript_IStackCallbackFunctor
 {
-	IStackCallbackFunctor* p0;
+	IStackCallbackFunctor* pPtr;
 };
 
 class IStackCallbackFunctor
@@ -2055,21 +2055,21 @@ public:
 	virtual void V40();
 	virtual void V41();
 	virtual void V42();
-	virtual void SendEvent(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, Arg5*);
+	virtual void SendEvent(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, BSTSmartPointer_BSScript_IStackCallbackFunctor*);
 };
 
-unsigned __int64 GameVM_SendEventToRelated(GameVM*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, Arg5*);
+unsigned __int64 GameVM_SendEventToRelated(GameVM*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, BSTSmartPointer_BSScript_IStackCallbackFunctor*);
 
-unsigned __int64 GameVM::SendEventToObjectAndRelated(unsigned __int64 ahObject, unsigned __int64 asEventName, unsigned __int64 aArgs, unsigned __int64 aFilter, Arg5* apCallback)
+unsigned __int64 GameVM::SendEventToObjectAndRelated(unsigned __int64 ahObject, unsigned __int64 asEventName, unsigned __int64 aArgs, unsigned __int64 aFilter, BSTSmartPointer_BSScript_IStackCallbackFunctor* apCallback)
 {
-	IStackCallbackFunctor* v0 = apCallback->p0;
+	IStackCallbackFunctor* v0 = apCallback->pPtr;
 	if (v0)
 	{
 	v0->StartMultiDispatch();
 	}
 	pImpl->SendEvent(ahObject, asEventName, aArgs, aFilter, apCallback);
 	unsigned __int64 sendEventToRelated = GameVM_SendEventToRelated(this, ahObject, asEventName, aArgs, aFilter, apCallback);
-	IStackCallbackFunctor* v1 = apCallback->p0;
+	IStackCallbackFunctor* v1 = apCallback->pPtr;
 	unsigned __int64 v2;
 	v2 = sendEventToRelated;
 	if (v1)
@@ -2177,15 +2177,15 @@ public:
 };
 class EffectEventRelayFunctor {
 public:
-  EventName name;
-  const EventArgs &args;
-  BSScript::IVirtualMachine *vm;
+  EventName sEventName;
+  const EventArgs &ArgsGenerator;
+  BSScript::IVirtualMachine *rVM;
   const EventFilter &filter;
-  CallbackPtr callback;
+  CallbackPtr pCallback;
   EffectEventRelayFunctor(const BSFixedString &n, const EventArgs &a,
                           BSScript::IVirtualMachine *v, const EventFilter &f,
                           const CallbackPtr &c)
-      : name(n), args(a), vm(v), filter(f), callback(c) {}
+      : sEventName(n), ArgsGenerator(a), rVM(v), filter(f), pCallback(c) {}
 };
 } // namespace
 struct ActiveEffectList {
@@ -2399,7 +2399,7 @@ namespace BSScript
     public:
         Variable() : uiValue(0) {}
 
-        TypeInfo kType;     // +0x00
+        TypeInfo VarType;     // +0x00
         uint64_t uiValue;   // +0x08
     };
 
@@ -2722,7 +2722,7 @@ namespace BSScript
     public:
         Variable() : uiValue(0) {}
 
-        TypeInfo kType;     // +0x00
+        TypeInfo VarType;     // +0x00
         uint64_t uiValue;   // +0x08
     };
 
@@ -3078,7 +3078,7 @@ namespace BSScript
     public:
         Variable() : uiValue(0) {}
 
-        TypeInfo kType;     // +0x00
+        TypeInfo VarType;     // +0x00
         uint64_t uiValue;   // +0x08
     };
 
@@ -3859,31 +3859,31 @@ public:
 };
 } // namespace BSScript
 extern void BSFixedString_dtor(BSFixedString *);
-struct UserLogMap {
+struct BSTHashMap {
   struct Entry {
     BSFixedString key;
-    BSScript::ErrorLogger *logger;
-    Entry *next;
+    BSScript::ErrorLogger *Value;
+    Entry *pNext;
   };
   char policy[12];
-  unsigned capacity, freeCount, freeOffset;
+  unsigned uiSize, uiFree, uiLastFree;
   char allocator[16];
-  Entry *entries;
+  Entry *pTable;
   __forceinline void Clear() {
-    Entry *entry = entries;
+    Entry *entry = pTable;
     if (entry) {
-      for (unsigned remaining = capacity; remaining; ++entry) {
+      for (unsigned remaining = uiSize; remaining; ++entry) {
         --remaining;
-        if (entry->next) {
-          delete entry->logger;
-          entry->next = 0;
+        if (entry->pNext) {
+          delete entry->Value;
+          entry->pNext = 0;
           BSFixedString_dtor(&entry->key);
         }
       }
     } else
-      capacity = 0;
-    freeCount = capacity;
-    freeOffset = capacity;
+      uiSize = 0;
+    uiFree = uiSize;
+    uiLastFree = uiSize;
   }
 };
 class GameVM {
@@ -3901,7 +3901,7 @@ class GameVM {
   BSSpinLock kPostRenderQueueLock;
   FunctorQueue *pPostRenderQueueToReadFrom, *pPostRenderQueueToWriteTo;
   BSSpinLock kUserLogLock;
-  UserLogMap kUserLogs;
+  BSTHashMap kUserLogs;
   void DropAllRunningData() throw();
 };
 extern GameScript::CombatEventHandler *BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
@@ -3979,10 +3979,10 @@ struct LockGuard {
 
 struct GameVM {
     uint8_t unk00[0x8720];
-    BSSpinLock lock1;
+    BSSpinLock kRenderSafeQueueLock;
     void* pRenderSafeQueueToReadFrom;
     void* pRenderSafeQueueToWriteTo;
-    BSSpinLock lock2;
+    BSSpinLock kPostRenderQueueLock;
     void* pPostRenderQueueToReadFrom;
     void* pPostRenderQueueToWriteTo;
 };
@@ -3992,11 +3992,11 @@ extern "C" uint8_t __fastcall GameVM_SaveDelayFunctorQueue(GameVM* self, void* a
 uint8_t __fastcall LocalTarget(GameVM* self, void* arkStorage) {
     bool ok1;
     {
-        LockGuard guard1(&self->lock1);
+        LockGuard guard1(&self->kRenderSafeQueueLock);
         ok1 = GameVM_SaveDelayFunctorQueue(self, arkStorage, self->pRenderSafeQueueToReadFrom) && GameVM_SaveDelayFunctorQueue(self, arkStorage, self->pRenderSafeQueueToWriteTo);
     }
     {
-        LockGuard guard2(&self->lock2);
+        LockGuard guard2(&self->kPostRenderQueueLock);
         return ok1 && GameVM_SaveDelayFunctorQueue(self, arkStorage, self->pPostRenderQueueToReadFrom) && GameVM_SaveDelayFunctorQueue(self, arkStorage, self->pPostRenderQueueToWriteTo);
     }
 }
@@ -4392,7 +4392,7 @@ public:
 protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(uint64_t count);
 public:
-    uint32_t refCount;
+    uint32_t uiRefCount;
     BSStorageDefs::StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
     template <class T> int Write(T code) {
@@ -4490,8 +4490,8 @@ struct BaseCallbackAdapter
 {
     void* dispatch;
     void* context;
-    BSSpinLock lock;
-    uint32_t count;
+    BSSpinLock DataLock;
+    uint32_t WaitingCalls;
 
     void BaseCallbackAdapter_IncrementWaiting();
 };
@@ -4499,8 +4499,8 @@ struct BaseCallbackAdapter
 void BaseCallbackAdapter::BaseCallbackAdapter_IncrementWaiting()
 {
     ScopedLock guard;
-    guard.Acquire(&lock);
-    ++count;
+    guard.Acquire(&DataLock);
+    ++WaitingCalls;
     guard.Release();
 }
 }   // namespace ns_BaseCallbackAdapter_IncrementWaiting
@@ -4552,9 +4552,9 @@ public:
     void ReleasePendingResult();
 
     void* unk08;
-    BSSpinLock lock;
-    uint32_t pending;
-    PapyrusVariable result;
+    BSSpinLock DataLock;
+    uint32_t WaitingCalls;
+    PapyrusVariable ValueToReturn;
 };
 
 // src: reasoned name (under the lock, counts one pending result down; when none remain, notifies with a copy of the stored value)
@@ -4563,12 +4563,12 @@ void BaseCallbackAdapter::ReleasePendingResult()
     PapyrusVariable retVal;
     uint32_t remainingCalls;
     {
-        BSAutoLock guard(&lock);
-        if (pending)
-            --pending;
-        remainingCalls = pending;
+        BSAutoLock guard(&DataLock);
+        if (WaitingCalls)
+            --WaitingCalls;
+        remainingCalls = WaitingCalls;
         if (!remainingCalls)
-            BSScript_Variable_Assign(&retVal, &result);
+            BSScript_Variable_Assign(&retVal, &ValueToReturn);
     }
     if (!remainingCalls)
         OnAllResultsReady(&retVal);
@@ -4669,9 +4669,9 @@ public:
     // Writes one value, through the buffer when buffering is on.
     template <class T>
     int WriteValue(T value) {
-        if (UseStreamBuffer && buffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             if (BSStorage_PrepareStreamBuffer(sizeof(T)) != BSStorageDefs::NONE) return 1;
-            StreamBuffer* target = buffer;
+            StreamBuffer* target = upStreamBuffer;
             *reinterpret_cast<T*>(target->cursor) = value;
             target->cursor += sizeof(T);
             return 0;
@@ -4680,7 +4680,7 @@ public:
     }
 
     uint64_t unk08;
-    StreamBuffer* buffer;
+    StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
 };
 
@@ -4691,13 +4691,13 @@ public:
     bool SaveImpl(BSStorage& storage);
 
     uint8_t unk08[0x30];
-    uint32_t unk38;
-    uint8_t unk3C;
+    uint32_t StackID;
+    uint8_t ReturnAValue;
 };
 
 // Saves the callback's id and its flag.
 bool LatentCallback::SaveImpl(BSStorage& arStorage) {
-    if (arStorage.WriteValue(unk38) != 0 || arStorage.WriteValue(unk3C != 0) != 0) return false;
+    if (arStorage.WriteValue(StackID) != 0 || arStorage.WriteValue(ReturnAValue != 0) != 0) return false;
     return true;
 }
 }   // namespace ns_LatentCallback_SaveImpl
@@ -5006,16 +5006,16 @@ struct BGSGameVM_lambda_d9281a0a_operator_call_Inner {
 };
 
 struct BGSGameVM_lambda_d9281a0a_operator_call_Outer {
-    BGSGameVM_lambda_d9281a0a_operator_call_Inner* inner;
+    BGSGameVM_lambda_d9281a0a_operator_call_Inner* __this;
 };
 
 extern "C" int BGSGameVM_lambda_d9281a0a_operator_call(BGSGameVM_lambda_d9281a0a_operator_call_Outer* self, void* apRef)
 {
     if (apRef != nullptr) {
-        BGSGameVM_lambda_d9281a0a_operator_call_Inner* inner = self->inner;
+        BGSGameVM_lambda_d9281a0a_operator_call_Inner* inner = self->__this;
         void* vtable = inner->vtable;
         void* result = (*reinterpret_cast<void*(**)(void*, int, void*)>(reinterpret_cast<uint8_t*>(vtable) + 0x38))(reinterpret_cast<uint8_t*>(inner) + 0x1e0, 0x40, apRef);
-        GameScript_ObjectBindPolicy_InitScripts(reinterpret_cast<uint8_t*>(self->inner) + 0x288, result);
+        GameScript_ObjectBindPolicy_InitScripts(reinterpret_cast<uint8_t*>(self->__this) + 0x288, result);
     }
     return BSContainer::Continue;
 }
@@ -5212,28 +5212,28 @@ struct Owner
 };
 
 // Text buffer the formatting helper writes into; its result pointer follows the text.
-struct FormatBuffer
+struct BSStaticStringT_1024
 {
-    char text[0x400];
-    const char* result;
+    char pMemberString[0x400];
+    const char* pString;
     uint32_t length;
-    FormatBuffer() : result(0), length(0) {}
+    BSStaticStringT_1024() : pString(0), length(0) {}
 };
 
 
 void* BSFixedString_QString(void* object);
 
 void BSFixedString_operator_shl(BSFixedString* target, const char* text);
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* buffer, const char* format, void* second, void* first);
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* buffer, const char* format, void* second, void* first);
 
 // Generic: format a name from two looked-up objects, falling back to a fixed text when the result is empty.
 void BGSGameVM_lambda_4483c9eb_operator_call(Owner* owner, BSFixedString* arError, void* unusedContext)
 {
-    FormatBuffer buffer;
+    BSStaticStringT_1024 buffer;
     void* first = BSFixedString_QString(owner->second);
     void* second = BSFixedString_QString(owner->first);
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Failed to call global function %s.%s - script or function name likely invalid", second, first);
-    const char* text = buffer.result ? buffer.result : "";
+    const char* text = buffer.pString ? buffer.pString : "";
     BSFixedString_operator_shl(arError, text);
 }
 }   // namespace ns_BGSGameVM_lambda_4483c9eb_operator_call
@@ -5242,9 +5242,9 @@ void BGSGameVM_lambda_4483c9eb_operator_call(Owner* owner, BSFixedString* arErro
 namespace ns_BGSGameVM_lambda_70e12aa8_operator_call {
 
 // Text builder: a character buffer followed by the resulting string pointer and its length.
-struct TextBuilder {
-    char buffer[0x400];
-    const char* value;
+struct BSStaticStringT_1024 {
+    char pMemberString[0x400];
+    const char* pString;
     uint32_t length;
 };
 
@@ -5252,30 +5252,30 @@ struct NodeInner {
     void* field_00;
 };
 
-struct NodeMiddle {
-    NodeInner* inner;
+struct BSTSmartPointer_BSScript_Object {
+    NodeInner* pPtr;
 };
 
 struct NodeOuter {
-    NodeMiddle* middle;
-    void* node;
+    BSTSmartPointer_BSScript_Object* aspObject;
+    void* aFuncName;
 };
 
 void BSFixedString_operator_shl(BSFixedString* name, const char* text);
 void BSScript_Object_CastToString(NodeInner* inner, char* buffer, uint32_t size, uint32_t mode);
 void* BSFixedString_QString(void* node);
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(TextBuilder* builder, const char* format, void* value, char* text);
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* builder, const char* format, void* value, char* text);
 
 
 void BGSGameVM_lambda_70e12aa8_operator_call(NodeOuter* self, BSFixedString* arError) {
     char objectName[0x400];
-    BSScript_Object_CastToString(self->middle->inner, objectName, 0x400, 0);
-    TextBuilder buffer;
-    buffer.value = 0;
+    BSScript_Object_CastToString(self->aspObject->pPtr, objectName, 0x400, 0);
+    BSStaticStringT_1024 buffer;
+    buffer.pString = 0;
     buffer.length = 0;
-    void* node = BSFixedString_QString(self->node);
+    void* node = BSFixedString_QString(self->aFuncName);
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Failed to call member function %s on %s - function name likely invalid, or object incorrect type", node, objectName);
-    const char* value = buffer.value;
+    const char* value = buffer.pString;
     BSFixedString_operator_shl(arError, value != 0 ? value : "");
 }
 }   // namespace ns_BGSGameVM_lambda_70e12aa8_operator_call
@@ -5284,9 +5284,9 @@ void BGSGameVM_lambda_70e12aa8_operator_call(NodeOuter* self, BSFixedString* arE
 namespace ns_BGSGameVM_lambda_ad1e7e20_operator_call {
 
 // Text builder: a character buffer followed by the resulting string pointer and its length.
-struct TextBuilder {
-    char buffer[0x400];
-    const char* value;
+struct BSStaticStringT_1024 {
+    char pMemberString[0x400];
+    const char* pString;
     uint32_t length;
 };
 
@@ -5294,30 +5294,30 @@ struct NodeInner {
     void* field_00;
 };
 
-struct NodeMiddle {
-    NodeInner* inner;
+struct BSTSmartPointer_BSScript_Object {
+    NodeInner* pPtr;
 };
 
 struct NodeOuter {
-    NodeMiddle* middle;
-    void* node;
+    BSTSmartPointer_BSScript_Object* aspObject;
+    void* aPropName;
 };
 
 void BSFixedString_operator_shl(BSFixedString* name, const char* text);
 void BSScript_Object_CastToString(NodeInner* inner, char* buffer, uint32_t size, uint32_t mode);
 void* BSFixedString_QString(void* node);
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(TextBuilder* builder, const char* format, void* value, char* text);
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* builder, const char* format, void* value, char* text);
 
 
 void BGSGameVM_lambda_ad1e7e20_operator_call(NodeOuter* self, BSFixedString* arError) {
     char objectName[0x400];
-    BSScript_Object_CastToString(self->middle->inner, objectName, 0x400, 0);
-    TextBuilder buffer;
-    buffer.value = 0;
+    BSScript_Object_CastToString(self->aspObject->pPtr, objectName, 0x400, 0);
+    BSStaticStringT_1024 buffer;
+    buffer.pString = 0;
     buffer.length = 0;
-    void* node = BSFixedString_QString(self->node);
+    void* node = BSFixedString_QString(self->aPropName);
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Failed to set property %s on %s - the name may be invalid or the property may be read only or const", node, objectName);
-    const char* value = buffer.value;
+    const char* value = buffer.pString;
     BSFixedString_operator_shl(arError, value != 0 ? value : "");
 }
 }   // namespace ns_BGSGameVM_lambda_ad1e7e20_operator_call
@@ -5326,9 +5326,9 @@ void BGSGameVM_lambda_ad1e7e20_operator_call(NodeOuter* self, BSFixedString* arE
 namespace ns_BGSGameVM_lambda_4b1b5559_operator_call {
 
 // Text builder: a character buffer followed by the resulting string pointer and its length.
-struct TextBuilder {
-    char buffer[0x400];
-    const char* value;
+struct BSStaticStringT_1024 {
+    char pMemberString[0x400];
+    const char* pString;
     uint32_t length;
 };
 
@@ -5336,30 +5336,30 @@ struct NodeInner {
     void* field_00;
 };
 
-struct NodeMiddle {
-    NodeInner* inner;
+struct BSTSmartPointer_BSScript_Object {
+    NodeInner* pPtr;
 };
 
 struct NodeOuter {
-    NodeMiddle* middle;
-    void* node;
+    BSTSmartPointer_BSScript_Object* aspObject;
+    void* aPropName;
 };
 
 void BSFixedString_operator_shl(BSFixedString* name, const char* text);
 void BSScript_Object_CastToString(NodeInner* inner, char* buffer, uint32_t size, uint32_t mode);
 void* BSFixedString_QString(void* node);
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(TextBuilder* builder, const char* format, void* value, char* text);
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* builder, const char* format, void* value, char* text);
 
 
 void BGSGameVM_lambda_4b1b5559_operator_call(NodeOuter* self, BSFixedString* arError) {
     char objectName[0x400];
-    BSScript_Object_CastToString(self->middle->inner, objectName, 0x400, 0);
-    TextBuilder buffer;
-    buffer.value = 0;
+    BSScript_Object_CastToString(self->aspObject->pPtr, objectName, 0x400, 0);
+    BSStaticStringT_1024 buffer;
+    buffer.pString = 0;
     buffer.length = 0;
-    void* node = BSFixedString_QString(self->node);
+    void* node = BSFixedString_QString(self->aPropName);
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Failed to get property %s on %s - the name may be invalid or the property may be write only", node, objectName);
-    const char* value = buffer.value;
+    const char* value = buffer.pString;
     BSFixedString_operator_shl(arError, value != 0 ? value : "");
 }
 }   // namespace ns_BGSGameVM_lambda_4b1b5559_operator_call
@@ -5384,7 +5384,7 @@ class BSStringT;
 template <class T, int N, class Policy>
 class BSStringT {
 public:
-    char m_buffer[N];
+    char pMemberString[N];
     T* pString;
     unsigned short sLen;
     unsigned short sMaxLen;
@@ -5398,33 +5398,33 @@ typedef BSStringT<char, 1024, FixedLengthMemoryManagementPol> Buffer;
 struct Quest {
     void** vtable;
     char pad08[0x0c];
-    unsigned int formID;
+    unsigned int iFormID;
     const char* GetFormEditorID() const {
         return ((const char* (*)(const Quest*))vtable[0x3a])(this);
     }
 };
 
 struct Lambda {
-    Quest* quest;
-    unsigned short stage;
-    const std::function<void(BSFixedString&)>& getSourceName;
+    Quest* apQuest;
+    unsigned short aStageToSet;
+    const std::function<void(BSFixedString&)>& aQuestSetterName;
 };
 
 
 void BGSGameVM_lambda_f4e053b2_operator_call(const Lambda* self, BSFixedString& arError) throw()
 {
     BSFixedString sourceName;
-    if (self->getSourceName) {
-        self->getSourceName(sourceName);
+    if (self->aQuestSetterName) {
+        self->aQuestSetterName(sourceName);
     } else {
         sourceName = "<unknown>";
     }
 
     Buffer buffer;
     const char* sourceNameText = sourceName.QString();
-    Quest* quest = self->quest;
-    unsigned int formID = quest->formID;
-    unsigned short stage = self->stage;
+    Quest* quest = self->apQuest;
+    unsigned int formID = quest->iFormID;
+    unsigned short stage = self->aStageToSet;
     const char* questName = quest->GetFormEditorID();
     buffer.SPrintF("%s (%08X): Quest stage %u set by %s",
                    questName, formID, stage, sourceNameText);
@@ -5444,7 +5444,7 @@ public:
 
 struct VersionErrorFunctor
 {
-    const uint16_t* pVersion;
+    const uint16_t* usloadedVersion;
 
     void operator()(BSFixedString& arsError) const;
 };
@@ -5453,7 +5453,7 @@ struct VersionErrorFunctor
 void VersionErrorFunctor::operator()(BSFixedString& arsError) const
 {
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> kMessage;
-    kMessage.SPrintF("GameVM save file version number is too new. Expected %u or lower, found %u", 0x11, *pVersion);
+    kMessage.SPrintF("GameVM save file version number is too new. Expected %u or lower, found %u", 0x11, *usloadedVersion);
     arsError = kMessage.c_str();
 }
 }   // namespace ns_BGSGameVM_lambda_06310060_operator_call
@@ -5522,21 +5522,21 @@ struct ObjectTypeInfo
 {
     virtual ~ObjectTypeInfo();
 
-    long refCount;                   // 0x08
-    BSFixedString name;              // 0x10
+    long uiRefCount;                   // 0x08
+    BSFixedString sName;              // 0x10
 };
 
 // Holds a reference to a script class description.
-struct ObjectTypeInfoPointer
+struct BSTSmartPointer_BSScript_ObjectTypeInfo
 {
     void Release()
     {
-        ObjectTypeInfo* typeInfo = pointer;
-        if (typeInfo && _InterlockedDecrement(&typeInfo->refCount) == 0)
+        ObjectTypeInfo* typeInfo = pPtr;
+        if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
             delete typeInfo;
     }
 
-    ObjectTypeInfo* pointer;
+    ObjectTypeInfo* pPtr;
 };
 
 // A script variable's type: a raw type code, or a class pointer tagged in bit 0
@@ -5562,7 +5562,7 @@ struct TypeInfo
     };
 };
 
-TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const BSTSmartPointer_BSScript_ObjectTypeInfo* typeInfo, bool isArray);
 TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
 // Returns the class a type names, or null.
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(const TypeInfo* type);
@@ -5583,11 +5583,11 @@ void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
 void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
-struct ObjectPointer
+struct BSTSmartPointer_BSScript_Object
 {
     void Release()
     {
-        Object* object = pointer;
+        Object* object = pPtr;
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
@@ -5597,7 +5597,7 @@ struct ObjectPointer
         }
     }
 
-    Object* pointer;
+    Object* pPtr;
 };
 
 // A script value: its type and its data.
@@ -5605,18 +5605,18 @@ struct Variable
 {
     void Clear()
     {
-        type.Reset();
-        value = 0;
+        VarType.Reset();
+        uiValue = 0;
     }
 
-    TypeInfo type;                   // 0x00
-    uint64_t value;                  // 0x08
+    TypeInfo VarType;                   // 0x00
+    uint64_t uiValue;                  // 0x08
 };
 
 // Releases what a variable holds.
 void BSScript_Variable_Cleanup(Variable* variable);
 // Stores an object in the variable.
-void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const ObjectPointer* object);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const BSTSmartPointer_BSScript_Object* object);
 
 // Maps game objects to script handles.
 struct IObjectHandlePolicy
@@ -5643,7 +5643,7 @@ struct IVirtualMachine
     virtual void Unk30();
     virtual void Unk38();
     virtual void Unk40();
-    virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
+    virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer_BSScript_ObjectTypeInfo& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
     virtual void Unk60();
@@ -5657,7 +5657,7 @@ struct IVirtualMachine
     virtual void UnkA0();
     virtual void UnkA8();
     virtual void UnkB0();
-    virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
+    virtual bool CreateObject(const BSFixedString& className, BSTSmartPointer_BSScript_Object& object);
     virtual void UnkC0();
     virtual void UnkC8();
     virtual void UnkD0();
@@ -5665,7 +5665,7 @@ struct IVirtualMachine
     virtual void UnkE0();
     virtual void UnkE8();
     virtual void UnkF0();
-    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
+    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, BSTSmartPointer_BSScript_Object& object, bool exactMatch);
     virtual void Unk100();
     virtual void Unk108();
     virtual void Unk110();
@@ -5689,7 +5689,7 @@ struct IVirtualMachine
 };
 
 // Attaches a newly created script object to the game object.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(ObjectPointer* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(BSTSmartPointer_BSScript_Object* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
 
 // Builds the script variable for a game object of form type 0x40: finds the
 // script object bound to it, or creates and binds one, and returns it.
@@ -5701,8 +5701,8 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameVM(const void
     {
         TypeInfo type;
         {
-            ObjectTypeInfoPointer typeInfo;
-            typeInfo.pointer = NULL;
+            BSTSmartPointer_BSScript_ObjectTypeInfo typeInfo;
+            typeInfo.pPtr = NULL;
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
@@ -5719,26 +5719,26 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameVM(const void
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer pnewObj;
-        pnewObj.pointer = NULL;
+        BSTSmartPointer_BSScript_Object pnewObj;
+        pnewObj.pPtr = NULL;
         uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
-        const char* className = BSFixedString_QString(&typeInfo->name);
+        const char* className = BSFixedString_QString(&typeInfo->sName);
         if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
-            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
+            && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (pnewObj.pointer)
+        if (pnewObj.pPtr)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
             Variable previous;
-            TypeInfo oldType = result.type;
-            result.type = *newType;
-            previous.type = oldType;
-            previous.value = result.value;
-            result.value = 0;
+            TypeInfo oldType = result.VarType;
+            result.VarType = *newType;
+            previous.VarType = oldType;
+            previous.uiValue = result.uiValue;
+            result.uiValue = 0;
             BSScript_Variable_Cleanup(&previous);
             BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
@@ -5824,7 +5824,7 @@ struct ObjectTypeInfo
     virtual void* destroy(uint32_t flags);
     uint32_t uiRefCount;
     uint32_t field_0c;
-    uint8_t field_10;
+    void* sName;
 };
 
 struct Object
@@ -5833,9 +5833,9 @@ struct Object
     ObjectTypeInfo* pType;
 };
 
-struct Wrapper
+struct BSTSmartPointer_BSScript_Object
 {
-    Object* node;
+    Object* pPtr;
 };
 
 struct IObjectHandlePolicy
@@ -5912,15 +5912,15 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(Wrapper* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->pType) {
-        shared = wrapper->node->pType;
+    if (wrapper->pPtr->pType) {
+        shared = wrapper->pPtr->pType;
         _InterlockedIncrement(&shared->uiRefCount);
     }
-    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+    if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
@@ -5960,27 +5960,27 @@ struct ThreadScrapSTLAllocator {
 };
 
 // GameScript SingleSimpleArgument<...>: the fields its copy takes.  src: RTTI (type), reasoned (fields)
-struct SingleSimpleArgumentCallable {
-    uint32_t field00;
+struct GameScript_SingleSimpleArgument_unsigned_int {
+    uint32_t TheValue;
     uint8_t unknown04[0x4];
-    uint64_t field08;
-    SingleSimpleArgumentCallable(const SingleSimpleArgumentCallable& other)
-        : field00(other.field00), field08(other.field08) {}
+    uint64_t rVM;
+    GameScript_SingleSimpleArgument_unsigned_int(const GameScript_SingleSimpleArgument_unsigned_int& other)
+        : TheValue(other.TheValue), rVM(other.rVM) {}
 };
 
 // The stored function object for this callable.
 struct SingleSimpleArgumentFunctionImpl {
     const void* vtable;
-    SingleSimpleArgumentCallable callable;
+    GameScript_SingleSimpleArgument_unsigned_int callable;
     ThreadScrapAllocatorCopy allocator;
-    explicit SingleSimpleArgumentFunctionImpl(const SingleSimpleArgumentCallable& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
+    explicit SingleSimpleArgumentFunctionImpl(const GameScript_SingleSimpleArgument_unsigned_int& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const SingleSimpleArgumentCallable& aFunc)
+ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const GameScript_SingleSimpleArgument_unsigned_int& aFunc)
 {
     ThreadScrapSTLAllocator allocator;
-    SingleSimpleArgumentCallable callable(aFunc);
+    GameScript_SingleSimpleArgument_unsigned_int callable(aFunc);
     void* block = allocator.allocate(sizeof(SingleSimpleArgumentFunctionImpl));
     function->impl = block ? new (block) SingleSimpleArgumentFunctionImpl(callable) : 0;
     return function;
@@ -6163,15 +6163,15 @@ class BSFixedString {
 public:
     BSFixedString(const char* string);
     ~BSFixedString();
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ScatterTableEntry
+struct BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr
 {
-    BSFixedString key;
-    uint64_t value;
-    ScatterTableEntry* next;
+    BSFixedString Key;
+    uint64_t Value;
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* pNext;
 };
 
 struct ScatterTable
@@ -6180,36 +6180,36 @@ struct ScatterTable
     uint32_t capacity;
     uint32_t free;
     uint32_t good;
-    ScatterTableEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* sentinel;
 };
 
 // src: reasoned name (BSTScatterTable remove keyed by BSFixedString: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey)
+bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* apTable, uint32_t auiHashValue, const BSFixedString* arKey)
 {
     bool bresult = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Key == *arKey) {
                     bresult = true;
-                    ScatterTableEntry* next = entry->next;
+                    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* next = entry->pNext;
                     if (next == table->sentinel) {
                         if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                        entry->key.~BSFixedString();
+                            previous->pNext = table->sentinel;
+                        entry->pNext = 0;
+                        entry->Key.~BSFixedString();
                     } else {
-                        entry->next = 0;
-                        entry->key.~BSFixedString();
+                        entry->pNext = 0;
+                        entry->Key.~BSFixedString();
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
                     ++table->free;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!bresult && entry != table->sentinel);
         }
@@ -6244,27 +6244,27 @@ struct ThreadScrapSTLAllocator {
 };
 
 // GameScript SingleSimpleArgument<...>: the fields its copy takes.  src: RTTI (type), reasoned (fields)
-struct SingleSimpleArgumentCallable {
-    uint32_t field00;
+struct GameScript_SingleSimpleArgument_unsigned_int {
+    uint32_t TheValue;
     uint8_t unknown04[0x4];
-    uint64_t field08;
-    SingleSimpleArgumentCallable(const SingleSimpleArgumentCallable& other)
-        : field00(other.field00), field08(other.field08) {}
+    uint64_t rVM;
+    GameScript_SingleSimpleArgument_unsigned_int(const GameScript_SingleSimpleArgument_unsigned_int& other)
+        : TheValue(other.TheValue), rVM(other.rVM) {}
 };
 
 // The stored function object for this callable.
 struct SingleSimpleArgumentFunctionImpl {
     const void* vtable;
-    SingleSimpleArgumentCallable callable;
+    GameScript_SingleSimpleArgument_unsigned_int callable;
     ThreadScrapAllocatorCopy allocator;
-    explicit SingleSimpleArgumentFunctionImpl(const SingleSimpleArgumentCallable& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
+    explicit SingleSimpleArgumentFunctionImpl(const GameScript_SingleSimpleArgument_unsigned_int& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const SingleSimpleArgumentCallable& arFunctor)
+ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const GameScript_SingleSimpleArgument_unsigned_int& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    SingleSimpleArgumentCallable callable(arFunctor);
+    GameScript_SingleSimpleArgument_unsigned_int callable(arFunctor);
     void* block = allocator.allocate(sizeof(SingleSimpleArgumentFunctionImpl));
     function->impl = block ? new (block) SingleSimpleArgumentFunctionImpl(callable) : 0;
     return function;
@@ -6291,17 +6291,17 @@ int32_t Find_GameScript_StatsEvent_ArrayEqualFunctor(BSTPointerArray* arArray, v
 
 // @f4 0x141379df0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_GameScript_StatsEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_GameScript_StatsEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_GameScript_StatsEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_GameScript_StatsEvent(BSTArray_BSTEventSink_GameScript_StatsEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -6350,16 +6350,16 @@ struct EffectEventRelayFunctor {
     char p20[8];
 };
 
-struct List {
-    Item** data;
+struct BSTArray {
+    Item** pBuffer;
     uint64_t pad08;
-    uint32_t size;
+    uint32_t iSize;
 
-    Item** begin() { return size == 0 ? 0 : data; }
-    Item** end() { return size == 0 ? 0 : data + size; }
+    Item** begin() { return iSize == 0 ? 0 : pBuffer; }
+    Item** end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
-int BSTArray_ForEach_EffectEventRelayFunctor(List* list, EffectEventRelayFunctor* functor)
+int BSTArray_ForEach_EffectEventRelayFunctor(BSTArray* list, EffectEventRelayFunctor* functor)
 {
     Item** it = list->begin();
     Item** last = list->end();
@@ -6399,10 +6399,10 @@ void TESObjectREFR::ProcessUnk18()
 
 // @f4 0x141379f60  bssystem/BSTMessageQueue.h:467
 namespace ns_BSTCommonLLMessageQueue_ForEach_BSTSmartPointer {
-struct Node
+struct BSTFreeListElem
 {
     void* data;                 // 0x00
-    Node* next;       // 0x08
+    BSTFreeListElem* pNext;       // 0x08
 };
 
 struct SaveDelayedFunctorsFunctor
@@ -6413,40 +6413,40 @@ struct SaveDelayedFunctorsFunctor
 
 bool GameScript_DelayFunctor_Save(void* data, void* arg) throw();
 
-struct Registry
+struct BSTCommonLLMessageQueue
 {
     char pad00[8];
-    volatile long lock;         // 0x08
+    volatile long uiLock;         // 0x08
     char pad0c[0x0c];
-    Node* head;       // 0x18
+    BSTFreeListElem* pHead;       // 0x18
 
     void BSTCommonLLMessageQueue_ForEach_BSTSmartPointer(SaveDelayedFunctorsFunctor* q);
 };
 
-void Registry::BSTCommonLLMessageQueue_ForEach_BSTSmartPointer(SaveDelayedFunctorsFunctor* akFunctor)
+void BSTCommonLLMessageQueue::BSTCommonLLMessageQueue_ForEach_BSTSmartPointer(SaveDelayedFunctorsFunctor* akFunctor)
 {
     bool acquired;
     do {
-        acquired = _InterlockedCompareExchange(&lock, 1, 0) == 0;
+        acquired = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;
     } while (!acquired);
     _mm_mfence();
-    for (Node* pelem = head; pelem; pelem = pelem->next)
+    for (BSTFreeListElem* pelem = pHead; pelem; pelem = pelem->pNext)
     {
         akFunctor->bSuccess = akFunctor->bSuccess && GameScript_DelayFunctor_Save(pelem->data, akFunctor->rkStorage);
         if (!akFunctor->bSuccess)
             break;
     }
     _mm_mfence();
-    _InterlockedCompareExchange(&lock, 0, 1);
+    _InterlockedCompareExchange(&uiLock, 0, 1);
 }
 }   // namespace ns_BSTCommonLLMessageQueue_ForEach_BSTSmartPointer
 
 // @f4 0x14137a010  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_EffectEventRelayFunctor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -6459,19 +6459,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_EffectEventRelayFunctor(Node* node, Arg* arg);
+void BSTArray_ForEach_EffectEventRelayFunctor(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_EffectEventRelayFunctor(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_EffectEventRelayFunctor
@@ -6535,18 +6535,18 @@ struct Iterator {
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
+    uint32_t uiSize;
     uint8_t pad[0x18];
-    Entry* entries;
+    Entry* pTable;
 
     Iterator begin()
     {
         Iterator it = { 0, 0 };
-        if (entries) {
-            it.current = entries;
-            it.limit = entries + count;
+        if (pTable) {
+            it.current = pTable;
+            it.limit = pTable + uiSize;
             it.Skip();
         }
         return it;
@@ -6554,8 +6554,8 @@ struct Table {
 
     Entry* end()
     {
-        if (entries)
-            return entries + count;
+        if (pTable)
+            return pTable + uiSize;
         return 0;
     }
 };
@@ -6563,7 +6563,7 @@ struct Table {
 extern int SaveUserLogFunctor_operator_call(void* visitor, Entry* entry, void* value);
 
 // Calls a visitor on each used entry of a hash table until it returns something other than 1.
-void BSTScatterTableBase_ForEachImpl_SaveUserLogFunctor(Table* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_SaveUserLogFunctor(BSTScatterTableBase* table, void* aFunctor)
 {
     Iterator it = table->begin();
     Entry* end = table->end();
@@ -6893,7 +6893,7 @@ struct ObjectPool;
 struct RefSlot;
 struct EntryObject;
 // src: RTTI
-struct Entry;
+struct BSTScatterTableEntry;
 
 void BSScript_BoundScript_ClearProperties(void*);
 void MemoryManager_Deallocate(ObjectPool*,void*,uint32_t);
@@ -6910,14 +6910,14 @@ struct EntryTable {
     uint32_t unk0c;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
-    Entry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 // src: RTTI
-struct Entry {
+struct BSTScatterTableEntry {
     void* unk00;
-    EntryObject* object;
-    int64_t unk10;
+    EntryObject* Value;
+    int64_t pNext;
 };
 
 struct EntryObject {
@@ -6930,19 +6930,19 @@ struct EntryObject {
     void* unk30;
 };
 
-int BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_BoundScript(EntryTable* self, void (*aFunctor)(Entry*, void*), bool abFreeMemory)
+int BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_BoundScript(EntryTable* self, void (*aFunctor)(BSTScatterTableEntry*, void*), bool abFreeMemory)
 {
-    Entry* pentry = self->entries;
+    BSTScatterTableEntry* pentry = self->entries;
     if (pentry != nullptr)
     {
         uint32_t remaining = self->count;
         while (remaining--)
         {
-            if (pentry->unk10 != 0)
+            if (pentry->pNext != 0)
             {
-                aFunctor(pentry, &pentry->object);
-                EntryObject* object = pentry->object;
-                pentry->unk10 = 0;
+                aFunctor(pentry, &pentry->Value);
+                EntryObject* object = pentry->Value;
+                pentry->pNext = 0;
                 if (object != nullptr)
                 {
                     if (_InterlockedDecrement(&object->refCount) == 0)
@@ -6961,7 +6961,7 @@ int BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_BoundScript(EntryTabl
         }
         if (abFreeMemory)
         {
-            Entry* released = self->entries;
+            BSTScatterTableEntry* released = self->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState((ObjectPool*)&MemoryManager_Instance_cbuffer, (int32_t*)&MemoryManager_Instance_uiinitFence);
@@ -6989,51 +6989,51 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct SharedHolder
+struct GameScript_FragmentSystem_PackageFragments
 {
-    long refCount;
+    long uiRefCount;
 };
 
-void GameScript_FragmentSystem_PackageFragments_dtor(SharedHolder* holder);
+void GameScript_FragmentSystem_PackageFragments_dtor(GameScript_FragmentSystem_PackageFragments* holder);
 
-struct Entry
+struct BSTScatterTableEntry
 {
     uint64_t field_00;
-    SharedHolder* holder;
-    void* payload;
+    GameScript_FragmentSystem_PackageFragments* Value;
+    void* pNext;
 };
 
-typedef void (*EntryCallback)(Entry* entry, SharedHolder** holderSlot);
+typedef void (*EntryCallback)(BSTScatterTableEntry* entry, GameScript_FragmentSystem_PackageFragments** holderSlot);
 
-struct EntryList
+struct BSTScatterTableBase
 {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    uint64_t field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
     uint64_t field_18;
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
 // Runs a callback over each live entry, drops its shared reference, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_PackageFragments(EntryList* list, EntryCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_PackageFragments(BSTScatterTableBase* list, EntryCallback aFunctor, bool abFreeMemory)
 {
-    Entry* pentry = list->entries;
+    BSTScatterTableEntry* pentry = list->pTable;
     if (pentry != 0)
     {
-        uint32_t uisize = list->count;
+        uint32_t uisize = list->uiSize;
         if (uisize != 0)
         {
             do
             {
                 --uisize;
-                if (pentry->payload != 0)
+                if (pentry->pNext != 0)
                 {
-                    aFunctor(pentry, &pentry->holder);
-                    SharedHolder* holder = pentry->holder;
-                    pentry->payload = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->refCount) == 0)
+                    aFunctor(pentry, &pentry->Value);
+                    GameScript_FragmentSystem_PackageFragments* holder = pentry->Value;
+                    pentry->pNext = 0;
+                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                     {
                         GameScript_FragmentSystem_PackageFragments_dtor(holder);
                         if (MemoryManager_Instance_uiinitFence != 2)
@@ -7048,22 +7048,22 @@ void BSTScatterTableBase_KillTable_PackageFragments(EntryList* list, EntryCallba
         }
         if (abFreeMemory)
         {
-            Entry* storage = list->entries;
+            BSTScatterTableEntry* storage = list->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, 0);
-            list->count = 0;
-            list->entries = 0;
+            list->uiSize = 0;
+            list->pTable = 0;
         }
     }
     else
     {
-        list->count = 0;
+        list->uiSize = 0;
     }
-    list->field_08 = list->count;
-    list->field_0c = list->count;
+    list->uiFree = list->uiSize;
+    list->uiLastFree = list->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_PackageFragments
 
@@ -7076,20 +7076,20 @@ void BSTScatterTableBase_KillTable_Fragment(void* object, void* table, bool flag
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
-struct SharedBlock {
-    long refCount;
+struct GameScript_FragmentSystem_PerkFragments {
+    long uiRefCount;
     long field_04;
     void* field_08;
     char payload;
 };
 
-struct Entry {
+struct BSTScatterTableEntry {
     void* field_00;
-    SharedBlock* shared;
-    void* active;
+    GameScript_FragmentSystem_PerkFragments* Value;
+    void* pNext;
 };
 
-typedef void (*EntryCallback)(Entry* entry, SharedBlock** shared);
+typedef void (*EntryCallback)(BSTScatterTableEntry* entry, GameScript_FragmentSystem_PerkFragments** shared);
 
 struct EntryTable {
     uint32_t field_00;
@@ -7098,7 +7098,7 @@ struct EntryTable {
     uint32_t field_0c;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
-    Entry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 static inline void HeapFree(void* memory) {
@@ -7109,18 +7109,18 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_PerkFragments(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* pentry = table->entries;
+    BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (pentry->active) {
-                    aFunctor(pentry, &pentry->shared);
-                    SharedBlock* shared = pentry->shared;
-                    pentry->active = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, &pentry->Value);
+                    GameScript_FragmentSystem_PerkFragments* shared = pentry->Value;
+                    pentry->pNext = 0;
                     if (shared) {
-                        if (_InterlockedDecrement(&shared->refCount) == 0) {
+                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
                             BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
                             HeapFree(shared);
                         }
@@ -7158,13 +7158,13 @@ struct QuestFragments {
     char payload;
 };
 
-struct Entry {
+struct BSTScatterTableEntry {
     void* field_00;
-    QuestFragments* shared;
-    void* active;
+    QuestFragments* Value;
+    void* pNext;
 };
 
-typedef void (*EntryCallback)(Entry* entry, QuestFragments** shared);
+typedef void (*EntryCallback)(BSTScatterTableEntry* entry, QuestFragments** shared);
 
 struct EntryTable {
     uint32_t field_00;
@@ -7173,7 +7173,7 @@ struct EntryTable {
     uint32_t field_0c;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
-    Entry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 static inline void HeapFree(void* memory) {
@@ -7184,16 +7184,16 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_QuestFragments(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* pentry = table->entries;
+    BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (pentry->active) {
-                    aFunctor(pentry, &pentry->shared);
-                    QuestFragments* shared = pentry->shared;
-                    pentry->active = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, &pentry->Value);
+                    QuestFragments* shared = pentry->Value;
+                    pentry->pNext = 0;
                     if (shared) {
                         if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
                             BSTScatterTableBase_KillTable_QuestStageFragments(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_QuestStageFragments, true);
@@ -7225,51 +7225,51 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
-struct SharedHolder
+struct GameScript_FragmentSystem_SceneFragments
 {
-    long refCount;
+    long uiRefCount;
 };
 
-void GameScript_FragmentSystem_SceneFragments_dtor(SharedHolder* holder);
+void GameScript_FragmentSystem_SceneFragments_dtor(GameScript_FragmentSystem_SceneFragments* holder);
 
-struct Entry
+struct BSTScatterTableEntry
 {
     uint64_t field_00;
-    SharedHolder* holder;
-    void* payload;
+    GameScript_FragmentSystem_SceneFragments* Value;
+    void* pNext;
 };
 
-typedef void (*EntryCallback)(Entry* entry, SharedHolder** holderSlot);
+typedef void (*EntryCallback)(BSTScatterTableEntry* entry, GameScript_FragmentSystem_SceneFragments** holderSlot);
 
-struct EntryList
+struct BSTScatterTableBase
 {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    uint64_t field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
     uint64_t field_18;
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
 // Runs a callback over each live entry, drops its shared reference, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_SceneFragments(EntryList* list, EntryCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_SceneFragments(BSTScatterTableBase* list, EntryCallback aFunctor, bool abFreeMemory)
 {
-    Entry* pentry = list->entries;
+    BSTScatterTableEntry* pentry = list->pTable;
     if (pentry != 0)
     {
-        uint32_t uisize = list->count;
+        uint32_t uisize = list->uiSize;
         if (uisize != 0)
         {
             do
             {
                 --uisize;
-                if (pentry->payload != 0)
+                if (pentry->pNext != 0)
                 {
-                    aFunctor(pentry, &pentry->holder);
-                    SharedHolder* holder = pentry->holder;
-                    pentry->payload = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->refCount) == 0)
+                    aFunctor(pentry, &pentry->Value);
+                    GameScript_FragmentSystem_SceneFragments* holder = pentry->Value;
+                    pentry->pNext = 0;
+                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                     {
                         GameScript_FragmentSystem_SceneFragments_dtor(holder);
                         if (MemoryManager_Instance_uiinitFence != 2)
@@ -7284,22 +7284,22 @@ void BSTScatterTableBase_KillTable_SceneFragments(EntryList* list, EntryCallback
         }
         if (abFreeMemory)
         {
-            Entry* storage = list->entries;
+            BSTScatterTableEntry* storage = list->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, 0);
-            list->count = 0;
-            list->entries = 0;
+            list->uiSize = 0;
+            list->pTable = 0;
         }
     }
     else
     {
-        list->count = 0;
+        list->uiSize = 0;
     }
-    list->field_08 = list->count;
-    list->field_0c = list->count;
+    list->uiFree = list->uiSize;
+    list->uiLastFree = list->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_SceneFragments
 
@@ -7312,20 +7312,20 @@ void BSTScatterTableBase_KillTable_Fragment(void* object, void* table, bool flag
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
-struct SharedBlock {
-    long refCount;
+struct GameScript_FragmentSystem_TerminalFragments {
+    long uiRefCount;
     long field_04;
     void* field_08;
     char payload;
 };
 
-struct Entry {
+struct BSTScatterTableEntry {
     void* field_00;
-    SharedBlock* shared;
-    void* active;
+    GameScript_FragmentSystem_TerminalFragments* Value;
+    void* pNext;
 };
 
-typedef void (*EntryCallback)(Entry* entry, SharedBlock** shared);
+typedef void (*EntryCallback)(BSTScatterTableEntry* entry, GameScript_FragmentSystem_TerminalFragments** shared);
 
 struct EntryTable {
     uint32_t field_00;
@@ -7334,7 +7334,7 @@ struct EntryTable {
     uint32_t field_0c;
     void* EntryPages_Root_pVoidPrev;
     void* EntryPages_Root_pVoidNext;
-    Entry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 static inline void HeapFree(void* memory) {
@@ -7345,18 +7345,18 @@ static inline void HeapFree(void* memory) {
 
 // Runs a callback over every live entry, releases its shared block, and optionally frees the storage.
 void BSTScatterTableBase_KillTable_TerminalFragments(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
-    Entry* pentry = table->entries;
+    BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (pentry->active) {
-                    aFunctor(pentry, &pentry->shared);
-                    SharedBlock* shared = pentry->shared;
-                    pentry->active = 0;
+                if (pentry->pNext) {
+                    aFunctor(pentry, &pentry->Value);
+                    GameScript_FragmentSystem_TerminalFragments* shared = pentry->Value;
+                    pentry->pNext = 0;
                     if (shared) {
-                        if (_InterlockedDecrement(&shared->refCount) == 0) {
+                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
                             BSTScatterTableBase_KillTable_Fragment(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Fragment, true);
                             HeapFree(shared);
                         }
@@ -7386,14 +7386,14 @@ struct Slot {
     void* field_10;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* field_18;
-    Slot* data;
+    Slot* pTable;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -7403,11 +7403,11 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSScript_ErrorLogger(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSScript_ErrorLogger(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->data;
+    Slot* slot = container->pTable;
     if (slot) {
-        uint32_t uisize = container->count;
+        uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
@@ -7420,18 +7420,18 @@ void BSTScatterTableBase_KillTable_BSScript_ErrorLogger(Container* container, vo
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            void* memory = container->data;
+            void* memory = container->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->count = 0;
-            container->data = 0;
+            container->uiSize = 0;
+            container->pTable = 0;
         }
     } else {
-        container->count = 0;
+        container->uiSize = 0;
     }
-    container->field_08 = container->count;
-    container->field_0c = container->count;
+    container->uiFree = container->uiSize;
+    container->uiLastFree = container->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSScript_ErrorLogger
 
@@ -7481,7 +7481,7 @@ struct Unknown_Member
 {
     ~Unknown_Member() { BSScript_MergedBoundScript_dtor(this); }
 
-    uint64_t unk00;
+    uint64_t pkChildScript;
 };
 
 // The part of a table value that only exists for type 1.
@@ -7491,49 +7491,49 @@ struct Unknown_ValueData
     Unknown_Member member;
 };
 
-struct Unknown_Value
+struct BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject
 {
-    uint32_t type;
+    uint32_t uiSize;
     uint32_t unk04;
     Unknown_ValueData data;
     uint64_t unk20;
 };
 
-struct Unknown_Entry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    Unknown_Value value;
-    Unknown_Entry* next;
+    uint64_t Key;
+    BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject Value;
+    BSTScatterTableEntry* pNext;
 };
 
-class Unknown_Table
+class BSTScatterTableBase
 {
 public:
-    typedef void (*EntryCallback)(Unknown_Entry* entry, Unknown_Value* value);
+    typedef void (*EntryCallback)(BSTScatterTableEntry* entry, BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject* value);
 
     void Clear(EntryCallback callback, bool freeEntries);
 
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint64_t unk10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
     uint64_t unk18;
-    Unknown_Entry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
-void Unknown_Table::Clear(EntryCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase::Clear(EntryCallback aFunctor, bool abFreeMemory)
 {
-    if (entries) {
-        Unknown_Entry* entry = entries;
-        uint32_t uisize = capacity;
+    if (pTable) {
+        BSTScatterTableEntry* entry = pTable;
+        uint32_t uisize = uiSize;
         while (uisize) {
             --uisize;
-            if (entry->next) {
-                Unknown_Value* value = &entry->value;
+            if (entry->pNext) {
+                BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject* value = &entry->Value;
                 aFunctor(entry, value);
-                entry->next = 0;
-                if (value->type == 1) {
+                entry->pNext = 0;
+                if (value->uiSize == 1) {
                     value->data.member.~Unknown_Member();
                     value->data.ref.~Unknown_Ref();
                 }
@@ -7541,15 +7541,15 @@ void Unknown_Table::Clear(EntryCallback aFunctor, bool abFreeMemory)
             ++entry;
         }
         if (abFreeMemory) {
-            FreeToEngineHeap(entries);
-            capacity = 0;
-            entries = 0;
+            FreeToEngineHeap(pTable);
+            uiSize = 0;
+            pTable = 0;
         }
     } else {
-        capacity = 0;
+        uiSize = 0;
     }
-    free = capacity;
-    lastFree = capacity;
+    uiFree = uiSize;
+    uiLastFree = uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ObjectBindPolicy_QueuedObject
 
@@ -7571,62 +7571,62 @@ __forceinline void BSFree(void* p) {
 }
 
 struct BoundScript {
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t unk04;
-    uint64_t str;
+    uint64_t sType;
 };
 
-struct SmallSharedArr {
-    uint32_t size;
+struct BSTSmallSharedArray {
+    uint32_t uiSize;
     uint32_t unk04;
     BoundScript* ptr;
 
-    __forceinline ~SmallSharedArr() {
-        if (size == 1) {
+    __forceinline ~BSTSmallSharedArray() {
+        if (uiSize == 1) {
             BoundScript* p = ptr;
-            if (p && _InterlockedDecrement(&p->refCount) == 0) {
+            if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
                 BSScript_BoundScript_ClearProperties(p);
-                BSFixedString_dtor(&p->str);
+                BSFixedString_dtor(&p->sType);
                 BSFree(p);
             }
         }
     }
 };
 
-struct ScatterEntry {
-    uint64_t key;
-    SmallSharedArr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    BSTSmallSharedArray Value;
+    BSTScatterTableEntry* pNext;
 
-    __forceinline ~ScatterEntry() {
-        next = 0;
+    __forceinline ~BSTScatterTableEntry() {
+        pNext = 0;
     }
 };
 
-typedef void (*Callback)(const uint64_t&, const SmallSharedArr&);
+typedef void (*Callback)(const uint64_t&, const BSTSmallSharedArray&);
 
 struct ScatterTableBase {
     uint32_t flagsOrReserved;
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
     uint64_t unk18;
-    ScatterEntry* entries;
+    BSTScatterTableEntry* entries;
 
     void KillTable(Callback fn, bool freeMem);
 };
 
 // src: PC_PDB_2019 0x14137aec0
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
-    ScatterEntry* pentry = entries;
+    BSTScatterTableEntry* pentry = entries;
     if (pentry) {
         uint32_t uisize = capacity;
         while (uisize) {
             --uisize;
-            if (pentry->next) {
-                aFunctor(pentry->key, pentry->value);
-                pentry->~ScatterEntry();
+            if (pentry->pNext) {
+                aFunctor(pentry->Key, pentry->Value);
+                pentry->~BSTScatterTableEntry();
             }
             ++pentry;
         }
@@ -7657,60 +7657,60 @@ public:
     virtual ~ErrorLogger();
 };
 
-struct Entry
+struct BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr
 {
-    BSFixedString_dtor_ name;   // 0x00
-    ErrorLogger* object;            // 0x08
-    void* handle;                       // 0x10
+    BSFixedString_dtor_ Key;   // 0x00
+    ErrorLogger* Value;            // 0x08
+    void* pNext;                       // 0x10
 };
 
-struct Table
+struct BSTScatterTableBase
 {
     char pad00[4];
-    uint32_t count;             // 0x04
-    uint32_t size;              // 0x08
-    uint32_t size2;             // 0x0c
+    uint32_t uiSize;             // 0x04
+    uint32_t uiFree;              // 0x08
+    uint32_t uiLastFree;             // 0x0c
     char pad10[0x10];
-    Entry* entries;   // 0x20
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* pTable;   // 0x20
 
     void BSTScatterTableBase_KillTable_UserLogDeleteFunctor(void* unused, bool freeMemory);
 };
 
-void Table::BSTScatterTableBase_KillTable_UserLogDeleteFunctor(void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase::BSTScatterTableBase_KillTable_UserLogDeleteFunctor(void* aFunctor, bool abFreeMemory)
 {
-    Entry* entry = entries;
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* entry = pTable;
     if (entry)
     {
-        uint32_t uisize = count;
+        uint32_t uisize = uiSize;
         if (uisize)
         {
             do
             {
                 --uisize;
-                if (entry->handle)
+                if (entry->pNext)
                 {
-                    if (entry->object)
-                        delete entry->object;
-                    entry->handle = 0;
-                    entry->name.~BSFixedString_dtor_();
+                    if (entry->Value)
+                        delete entry->Value;
+                    entry->pNext = 0;
+                    entry->Key.~BSFixedString_dtor_();
                 }
                 ++entry;
             } while (uisize != 0);
         }
         if (abFreeMemory)
         {
-            void* memory = entries;
+            void* memory = pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-            count = 0;
-            entries = 0;
+            uiSize = 0;
+            pTable = 0;
         }
     }
     else
-        count = 0;
-    size = count;
-    size2 = count;
+        uiSize = 0;
+    uiFree = uiSize;
+    uiLastFree = uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_UserLogDeleteFunctor
 
@@ -8451,19 +8451,19 @@ class BSFixedString
 public:
 	BSFixedString(const BSFixedString& a_other) throw();
 
-	const char* m_data;
+	const char* pData;
 };
 
 // One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
 // null marks a free slot).
-struct ScatterEntry
+struct BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr
 {
-	BSFixedString m_key;           // 00
-	void* m_value;                 // 08
-	ScatterEntry* m_next;     // 10
+	BSFixedString Key;           // 00
+	void* Value;                 // 08
+	BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* pNext;     // 10
 
-	ScatterEntry(const BSFixedString& a_key, void* const& a_value, ScatterEntry* a_next) :
-		m_key(a_key), m_value(a_value), m_next(a_next)
+	BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* a_next) :
+		Key(a_key), Value(a_value), pNext(a_next)
 	{
 	}
 };
@@ -8472,7 +8472,7 @@ struct ScatterEntry
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_ErrorLogger(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_ErrorLogger(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* a_entry, BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -8480,56 +8480,56 @@ struct ScatterTable
 	uint32_t m_size;               // 04
 	uint32_t m_free;               // 08
 	uint32_t m_lastFree;           // 0C
-	ScatterEntry* m_eolPtr;   // 10
+	BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger(ScatterEntry* a_entries);
+	BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
-	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
+	BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* Find(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* a_start, const BSFixedString& a_key) const
 	{
-		ScatterEntry* iter = a_start;
+		BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* iter = a_start;
 		do {
-			if (iter->m_key.m_data == a_key.m_data) {
+			if (iter->Key.pData == a_key.pData) {
 				return iter;
 			}
-			iter = iter->m_next;
+			iter = iter->pNext;
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->m_next) {
-			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
+		BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
+		if (!entry->pNext) {
+			new (entry) BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, aKey);
+			BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = aValue;
+				found->Value = aValue;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger(a_entries);
+				BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
-					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
+					BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_ErrorLogger(freeEntry, entry->m_next, aKey, aValue);
-						entry->m_next = freeEntry;
+						BSTScatterTableKernel_ConstructEntry_ErrorLogger(freeEntry, entry->pNext, aKey, aValue);
+						entry->pNext = freeEntry;
 					} else {
-						ScatterEntry* prev = home;
-						while (prev->m_next != entry) {
-							prev = prev->m_next;
+						BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* prev = home;
+						while (prev->pNext != entry) {
+							prev = prev->pNext;
 						}
-						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-						prev->m_next = freeEntry;
+						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr), entry, sizeof(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr));
+						prev->pNext = freeEntry;
 						BSTScatterTableKernel_ConstructEntry_ErrorLogger(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
@@ -8698,7 +8698,7 @@ struct StatsSinkArray {
 
 // The lock fields are aliased so the pair can be read back whole after the two
 // count stores, as the real BSSpinLock's volatile count requires.  src: PDB 1.10.155
-struct StatsEventSource {
+struct BSTEventSource_GameScript_StatsEvent {
     union {
         BSSpinLock mLock;                    // 0x00
         struct {
@@ -8717,7 +8717,7 @@ BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* a);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a);
 
 // BSTEventSource<GameScript::StatsEvent>::BSTEventSource<GameScript::StatsEvent>.  src: PDB 1.10.155
-StatsEventSource* BSTEventSource_GameScript_StatsEvent_ctor(StatsEventSource* self)
+BSTEventSource_GameScript_StatsEvent* BSTEventSource_GameScript_StatsEvent_ctor(BSTEventSource_GameScript_StatsEvent* self)
 {
     StatsSinkArray* pSinks = &self->pSinksA;
     self->mLock.owningThread = 0;
@@ -8783,18 +8783,18 @@ extern "C" {
 void BSFixedString_ctor_2(void* dst, const void* src);
 }
 
-struct PairItem {
+struct BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr {
     const char* name;
-    uint64_t val;
-    uint64_t unk10;
+    uint64_t Value;
+    uint64_t pNext;
 
-    PairItem* BSTScatterTableEntry_ctor_ErrorLogger(uint64_t a, const void* s, const uint64_t& v);
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* BSTScatterTableEntry_ctor_ErrorLogger(uint64_t a, const void* s, const uint64_t& v);
 };
 
-PairItem* PairItem::BSTScatterTableEntry_ctor_ErrorLogger(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
+BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr::BSTScatterTableEntry_ctor_ErrorLogger(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
     BSFixedString_ctor_2(&name, aKey);
-    val = aValue;
-    unk10 = apNext;
+    Value = aValue;
+    pNext = apNext;
     return this;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_ErrorLogger
@@ -8818,35 +8818,35 @@ template <class T, int N> class BSTStaticFreeList
 public:
     struct Entry
     {
-        Entry() throw() : next(0) {}
-        char storage[sizeof(T)];
-        Entry* next;
+        Entry() throw() : pNext(0) {}
+        char RawElem[sizeof(T)];
+        Entry* pNext;
     };
 
     BSTStaticFreeList() throw();
     virtual ~BSTStaticFreeList() throw() {}
 
-    volatile long lock;
-    Entry* head;
-    Entry entries[N];
+    volatile long uiLock;
+    Entry* pFree;
+    Entry Elems[N];
 };
 
-template <class T, int N> BSTStaticFreeList<T, N>::BSTStaticFreeList() throw() : lock(0), head(0)
+template <class T, int N> BSTStaticFreeList<T, N>::BSTStaticFreeList() throw() : uiLock(0), pFree(0)
 {
-    head = &entries[0];
-    while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+    pFree = &Elems[0];
+    while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
     {
     }
     _mm_mfence();
-    Entry* it = &entries[0];
+    Entry* it = &Elems[0];
     for (int i = 0; i < N - 1; ++i)
     {
-        it->next = it + 1;
+        it->pNext = it + 1;
         ++it;
     }
-    it->next = 0;
+    it->pNext = 0;
     _mm_mfence();
-    _InterlockedCompareExchange(&lock, 0, 1);
+    _InterlockedCompareExchange(&uiLock, 0, 1);
 }
 
 template class BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>, 512>;
@@ -8895,16 +8895,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_ctor
@@ -8918,16 +8918,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_ctor
@@ -8941,16 +8941,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_ctor
@@ -8964,16 +8964,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_ctor
@@ -8987,16 +8987,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_ctor
@@ -9010,16 +9010,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_ctor
@@ -9033,16 +9033,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_ctor
@@ -9056,16 +9056,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_ctor
@@ -9079,16 +9079,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_ctor
@@ -9126,12 +9126,12 @@ extern const unsigned char EventCallbackAdapter_vftable[];
 // Intrusively reference-counted callback held by the adapter.  src: PDB 1.10.155
 struct IEventCallback {
     const void* vftable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 // Smart pointer that keeps the callback alive.  src: PDB 1.10.155
-struct CallbackSmartPointer {
-    IEventCallback* ptr;
+struct BSTSmartPointer_REFREventCallbacks_IEventCallback {
+    IEventCallback* pPtr;
 };
 
 // Base of the callback adapters: a ref count, a spin lock, and the return value.  src: PDB 1.10.155
@@ -9156,11 +9156,11 @@ struct BaseCallbackAdapter {
 
 // Adapter that forwards an event callback to the script stack.  src: PDB 1.10.155
 struct EventCallbackAdapter : BaseCallbackAdapter {
-    CallbackSmartPointer callback;       // 0x30
+    BSTSmartPointer_REFREventCallbacks_IEventCallback spCallback;       // 0x30
 };
 
 // src: PDB 1.10.155 (EventCallbackAdapter constructor)
-EventCallbackAdapter* EventCallbackAdapter_ctor(EventCallbackAdapter* adapter, const CallbackSmartPointer* aspCallback)
+EventCallbackAdapter* EventCallbackAdapter_ctor(EventCallbackAdapter* adapter, const BSTSmartPointer_REFREventCallbacks_IEventCallback* aspCallback)
 {
     adapter->uiRefCount = 0;
     adapter->vftable = BaseCallbackAdapter_vftable;
@@ -9172,9 +9172,9 @@ EventCallbackAdapter* EventCallbackAdapter_ctor(EventCallbackAdapter* adapter, c
     adapter->varType.rawType = 0;
     adapter->returnValue = 0;
     adapter->vftable = EventCallbackAdapter_vftable;
-    adapter->callback.ptr = aspCallback->ptr;
-    if (aspCallback->ptr != nullptr)
-        _InterlockedIncrement(&aspCallback->ptr->refCount);
+    adapter->spCallback.pPtr = aspCallback->pPtr;
+    if (aspCallback->pPtr != nullptr)
+        _InterlockedIncrement(&aspCallback->pPtr->uiRefCount);
     return adapter;
 }
 }   // namespace ns_EventCallbackAdapter_ctor_BSTSmartPointer
@@ -9284,12 +9284,12 @@ extern const void* EventRelayFunctor_vftable[];
 struct IStackCallbackFunctor
 {
     const void* const* vtable;
-    long refCount;
+    long uiRefCount;
 };
 
-struct TargetPointer
+struct BSTSmartPointer_BSScript_IStackCallbackFunctor
 {
-    IStackCallbackFunctor* object;
+    IStackCallbackFunctor* pPtr;
 };
 
 // Alias functor that relays a named event; holds the event name, four context values and a
@@ -9297,29 +9297,29 @@ struct TargetPointer
 struct EventRelayFunctor
 {
     const void* const* vtable;
-    BSFixedString eventName;
+    BSFixedString sEventName;
     const void* ArgsGenerator;
     const void* pSender;
     const void* rVM;
     const void* EventFilter;
-    TargetPointer target;
+    BSTSmartPointer_BSScript_IStackCallbackFunctor pCallback;
 
     EventRelayFunctor* EventRelayFunctor_ctor(const BSFixedString& name, const void* a, const TESObjectREFR* b, const void* c,
-                                     const void* d, const TargetPointer& relayTarget);
+                                     const void* d, const BSTSmartPointer_BSScript_IStackCallbackFunctor& relayTarget);
 };
 
 EventRelayFunctor* EventRelayFunctor::EventRelayFunctor_ctor(const BSFixedString& asEventName, const void* aArgs, const TESObjectREFR* apSender,
-                                                    const void* arVM, const void* aFilter, const TargetPointer& apCallback)
+                                                    const void* arVM, const void* aFilter, const BSTSmartPointer_BSScript_IStackCallbackFunctor& apCallback)
 {
     vtable = EventRelayFunctor_vftable;
-    BSFixedString_ctor_2(&eventName, asEventName);
+    BSFixedString_ctor_2(&sEventName, asEventName);
     ArgsGenerator = aArgs;
     pSender = apSender;
     rVM = arVM;
     EventFilter = aFilter;
-    target.object = apCallback.object;
-    if (apCallback.object)
-        _InterlockedIncrement(&apCallback.object->refCount);
+    pCallback.pPtr = apCallback.pPtr;
+    if (apCallback.pPtr)
+        _InterlockedIncrement(&apCallback.pPtr->uiRefCount);
     return this;
 }
 }   // namespace ns_EventRelayFunctor_ctor
@@ -9351,37 +9351,37 @@ struct LockInit { union { struct { volatile uint32_t owningThread; volatile uint
 
 namespace GameScript {
 struct FragmentSystem {
-    FragMap m0;
-    LockInit l0;
-    FragMap m1;
-    LockInit l1;
-    FragMap m2;
-    LockInit l2;
-    FragMap m3;
-    LockInit l3;
-    FragMap m4;
-    LockInit l4;
-    FragMap m5;
-    LockInit l5;
-    FragMap m6;
-    LockInit l6;
+    FragMap kQuestFragments;
+    LockInit kQuestFragmentSpinLock;
+    FragMap kTopicInfoFragments;
+    LockInit kTopicInfoFragmentSpinLock;
+    FragMap kSceneFragments;
+    LockInit kSceneFragmentSpinLock;
+    FragMap kPackageFragments;
+    LockInit kPackageFragmentSpinLock;
+    FragMap kPerkFragments;
+    LockInit kPerkFragmentSpinLock;
+    FragMap kTerminalFragments;
+    LockInit kTerminalFragmentSpinLock;
+    FragMap kBoundScripts;
+    LockInit kBindInfoSpinLock;
 };
 }
 GameScript::FragmentSystem* GameScript_FragmentSystem_ctor(GameScript::FragmentSystem* self) {
-    self->m0.Init(&BSTScatterTableKernel_deadbeef_QuestFragments);
-    self->l0.Init();
-    self->m1.Init(&BSTScatterTableKernel_deadbeef_BeginEndFragments);
-    self->l1.Init();
-    self->m2.Init(&BSTScatterTableKernel_deadbeef_SceneFragments);
-    self->l2.Init();
-    self->m3.Init(&BSTScatterTableKernel_deadbeef_PackageFragments);
-    self->l3.Init();
-    self->m4.Init(&BSTScatterTableKernel_deadbeef_PerkFragments);
-    self->l4.Init();
-    self->m5.Init(&BSTScatterTableKernel_deadbeef_TerminalFragments);
-    self->l5.Init();
-    self->m6.Init(&BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount);
-    self->l6.Init();
+    self->kQuestFragments.Init(&BSTScatterTableKernel_deadbeef_QuestFragments);
+    self->kQuestFragmentSpinLock.Init();
+    self->kTopicInfoFragments.Init(&BSTScatterTableKernel_deadbeef_BeginEndFragments);
+    self->kTopicInfoFragmentSpinLock.Init();
+    self->kSceneFragments.Init(&BSTScatterTableKernel_deadbeef_SceneFragments);
+    self->kSceneFragmentSpinLock.Init();
+    self->kPackageFragments.Init(&BSTScatterTableKernel_deadbeef_PackageFragments);
+    self->kPackageFragmentSpinLock.Init();
+    self->kPerkFragments.Init(&BSTScatterTableKernel_deadbeef_PerkFragments);
+    self->kPerkFragmentSpinLock.Init();
+    self->kTerminalFragments.Init(&BSTScatterTableKernel_deadbeef_TerminalFragments);
+    self->kTerminalFragmentSpinLock.Init();
+    self->kBoundScripts.Init(&BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTSmartPointerIntrusiveRefCount);
+    self->kBindInfoSpinLock.Init();
     return self;
 }
 }   // namespace ns_GameScript_FragmentSystem_ctor
@@ -9562,16 +9562,16 @@ IStore* BSScript_IStore_ctor(IStore* apThis)
 // @f4 0x14137da70  bscore/BSTObjectArena.h:526
 namespace ns_BSTObjectArena_Iterator_ctor_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_32_Page {
 // Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
-    void* first;
-    void* second;
+struct BSTObjectArena_Iterator {
+    void* pCurrPos;
+    void* pCurrPage;
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* BSTObjectArena_Iterator_ctor_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_32_Page(PairB220* self, void* apCurrPos, void* apCurrPage)
+BSTObjectArena_Iterator* BSTObjectArena_Iterator_ctor_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_32_Page(BSTObjectArena_Iterator* self, void* apCurrPos, void* apCurrPage)
 {
-    self->first = apCurrPos;
-    self->second = apCurrPage;
+    self->pCurrPos = apCurrPos;
+    self->pCurrPage = apCurrPage;
     return self;
 }
 }   // namespace ns_BSTObjectArena_Iterator_ctor_BSTSmartPointer_BSScript_Object_BSTSmartPointerIntrusiveRefCount_32_Page
@@ -9591,13 +9591,13 @@ extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_BGSGameVM(TargetStruct* se
 // @f4 0x14137daa0  game/script/BGSGameVM.cpp:376
 namespace ns_LatentCallback_ctor_BSTSmartPointer_BSScript {
 struct LatentCallback;
-struct Object2;
+struct BSTSmartPointer_BSScript_IVirtualMachine;
 struct IVirtualMachine;
 
 struct LatentCallback
 {
     void* volatile m0; // +0x0
-    volatile uint32_t m8; // +0x8
+    volatile uint32_t uiRefCount; // +0x8
     uint8_t padc[0x4]; // +0xc
     union {
         volatile uint64_t wide10; // +0x10
@@ -9606,48 +9606,48 @@ struct LatentCallback
             uint32_t m14; // +0x14
         } pair;
     };
-    uint32_t m18; // +0x18
+    uint32_t WaitingCalls; // +0x18
     uint8_t pad1c[4]; // +0x1c
-    void* __restrict m20; // +0x20
-    void* m28; // +0x28
-    void* m30; // +0x30
-    uint32_t m38; // +0x38
-    uint8_t m3c; // +0x3c
+    void* __restrict ValueToReturn_VarType; // +0x20
+    void* ValueToReturn_uiValue; // +0x28
+    void* spVM; // +0x30
+    uint32_t StackID; // +0x38
+    uint8_t ReturnAValue; // +0x3c
 };
 
-struct Object2
+struct BSTSmartPointer_BSScript_IVirtualMachine
 {
-    IVirtualMachine* __restrict m0; // +0x0
+    IVirtualMachine* __restrict pPtr; // +0x0
 };
 
 struct IVirtualMachine
 {
     uint8_t pad0[0x8];
-    uint32_t m8; // +0x8
+    uint32_t uiRefCount; // +0x8
 };
 
 extern unsigned char BaseCallbackAdapter_vftable[];
 extern unsigned char LatentCallback_vftable[];
 
-LatentCallback* LatentCallback_ctor(LatentCallback* apArg1, Object2* aspVM, uint32_t aStackID)
+LatentCallback* LatentCallback_ctor(LatentCallback* apArg1, BSTSmartPointer_BSScript_IVirtualMachine* aspVM, uint32_t aStackID)
 {
-    apArg1->m8 = 0;
+    apArg1->uiRefCount = 0;
     apArg1->m0 = BaseCallbackAdapter_vftable;
     apArg1->pair.m10 = 0;
     (&apArg1->pair.m14)[0] = 0;
     apArg1->wide10;
-    (&apArg1->m18)[0] = 0;
-    (&apArg1->m20)[0] = 0;
-    (*(uint32_t*)&apArg1->m20) = 0;
-    apArg1->m28 = 0;
+    (&apArg1->WaitingCalls)[0] = 0;
+    (&apArg1->ValueToReturn_VarType)[0] = 0;
+    (*(uint32_t*)&apArg1->ValueToReturn_VarType) = 0;
+    apArg1->ValueToReturn_uiValue = 0;
     apArg1->m0 = LatentCallback_vftable;
-    apArg1->m30 = aspVM->m0;
-    if ((&aspVM->m0)[0] != 0)
+    apArg1->spVM = aspVM->pPtr;
+    if ((&aspVM->pPtr)[0] != 0)
     {
-        _InterlockedIncrement((long*)&aspVM->m0->m8);
+        _InterlockedIncrement((long*)&aspVM->pPtr->uiRefCount);
     }
-    apArg1->m38 = aStackID;
-    apArg1->m3c = 1;
+    apArg1->StackID = aStackID;
+    apArg1->ReturnAValue = 1;
     return apArg1;
 }
 }   // namespace ns_LatentCallback_ctor_BSTSmartPointer_BSScript
@@ -9928,16 +9928,16 @@ extern "C" void* GameScript_Logger_vftable;
 struct Logger {
     void* vtable;
     uint8_t unk08[0x98];
-    void* unkA0;
-    uint64_t unkA8;
+    void* sLogFolder;
+    uint64_t pLog;
 };
 
 extern "C" Logger* GameScript_Logger_ctor(Logger* self, const char* asLogName, const char* asLogFolder)
 {
     BSScript_ErrorLogger_ctor(self);
     self->vtable = &GameScript_Logger_vftable;
-    BSFixedString_ctor_char(&self->unkA0, asLogFolder);
-    self->unkA8 = 0;
+    BSFixedString_ctor_char(&self->sLogFolder, asLogFolder);
+    self->pLog = 0;
     return self;
 }
 }   // namespace ns_GameScript_Logger_ctor
@@ -9964,21 +9964,21 @@ struct UnlockedSpinLock : BSSpinLock {
 // The storage of a scatter table (BSTHashMap / BSTSet), constructed empty.
 struct ScatterTable {
     ScatterTable(void* sentinel) {
-        capacity = 0;
-        free = 0;
-        good = 0;
-        eol = sentinel;
-        entries = 0;
+        uiSize = 0;
+        uiFree = 0;
+        uiLastFree = 0;
+        pTerminator = sentinel;
+        pTable = 0;
     }
 
     uint64_t pad00;
     uint32_t pad08;
-    uint32_t capacity;   // +0x0c
-    uint32_t free;       // +0x10
-    uint32_t good;       // +0x14
-    void* eol;           // +0x18
+    uint32_t uiSize;   // +0x0c
+    uint32_t uiFree;       // +0x10
+    uint32_t uiLastFree;       // +0x14
+    void* pTerminator;           // +0x18
     uint64_t pad20;
-    void* entries;       // +0x28
+    void* pTable;       // +0x28
 };
 
 // BSTArray<uint64_t, BSTArrayHeapAllocator>.
@@ -10055,15 +10055,15 @@ struct SpinLockInit : public BSSpinLock {
 
 struct Scatter30 {
     uint32_t pad00[3];
-    uint32_t a0;
-    uint32_t a1;
-    uint32_t b;
-    void* sent;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     uint64_t pad20;
-    uint64_t c;
+    uint64_t pTable;
 
     explicit Scatter30(void* s)
-        : a0(0), a1(0), b(0), sent(s), c(0)
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(s), pTable(0)
     {
     }
 };
@@ -10083,22 +10083,22 @@ namespace GameScript {
         Profiler();
         virtual void Dummy();
 
-        SpinLockInit lock08;
-        uint64_t unk10;
-        Scatter30 t1;
-        Scatter30 t2;
-        Scatter30 t3;
-        ArrWrap arrA8;
+        SpinLockInit kDataLock;
+        uint64_t pGlobalProfilingLog;
+        Scatter30 kWatchedStacks;
+        Scatter30 kWatchedScripts;
+        Scatter30 kWatchedObjects;
+        ArrWrap WatchedStackRoots;
         BSTimer timerC0;
     };
 
     Profiler::Profiler()
-        : lock08()
-        , unk10(0)
-        , t1(&BSTScatterTableKernel_deadbeef_uint_BSLog)
-        , t2(&BSTScatterTableKernel_deadbeef_BSFixedString_BSLog)
-        , t3(&BSTScatterTableKernel_deadbeef_uint64_BSLog)
-        , arrA8()
+        : kDataLock()
+        , pGlobalProfilingLog(0)
+        , kWatchedStacks(&BSTScatterTableKernel_deadbeef_uint_BSLog)
+        , kWatchedScripts(&BSTScatterTableKernel_deadbeef_BSFixedString_BSLog)
+        , kWatchedObjects(&BSTScatterTableKernel_deadbeef_uint64_BSLog)
+        , WatchedStackRoots()
         , timerC0()
     {
     }
@@ -10116,7 +10116,7 @@ struct BSFixedString {
     BSFixedString() throw() { BSFixedString_ctor(this); }
     ~BSFixedString() throw() { BSFixedString_dtor(this); }
 
-    void* data;
+    void* pData;
 };
 
 // The base of the script stores: a counted object with its own state.
@@ -10154,14 +10154,14 @@ public:
     Store() throw();
     virtual ~Store() throw();
 
-    OwnedPointer unk28;
-    BSFixedString unk30;
-    bool unk38;
-    bool unk39;
+    OwnedPointer spStream;
+    BSFixedString sResourceName;
+    bool bOpen;
+    bool bGood;
 };
 
 // Starts out with nothing open.
-Store::Store() throw() : unk38(false), unk39(true)
+Store::Store() throw() : bOpen(false), bGood(true)
 {
 }
 
@@ -10229,8 +10229,8 @@ void HeapMemStorage::BSMemStorageAllocated_BSMemStorageHeapAllocator_dtor()
 namespace ns_BSScrapArray_BSScript_Internal_ReadableStringTable_StringEntry_dtor {
 struct Entry
 {
-    uint64_t key;                           // 0x00
-    BSFixedString_dtor_ name;       // 0x08
+    uint64_t pOriginalData;                           // 0x00
+    BSFixedString_dtor_ ConvertedString;       // 0x08
 };
 
 // Allocator with its own header word; its destructor is BSScrapArrayAllocator_Deallocate.
@@ -10265,7 +10265,7 @@ EntryArray::~EntryArray() throw()
             Entry* p = data;
             for (uint64_t i = n; i != 0; --i)
             {
-                p->name.~BSFixedString_dtor_();
+                p->ConvertedString.~BSFixedString_dtor_();
                 ++p;
             }
         }
@@ -10309,33 +10309,33 @@ extern "C" void __fastcall BSTArrayBase_dtor(void* base);
 
 extern "C" void __fastcall BSFixedString_dtor(void* p);
 
-struct Elem {
+struct BSScript_Internal_ReadableStringTable_StringEntry {
     uint8_t pad0[0x8];
-    void* name;
+    void* ConvertedString;
 };
 
-struct Arr {
+struct BSTArray {
     uint64_t pad0;
-    Elem* data;
-    uint32_t cap;
+    BSScript_Internal_ReadableStringTable_StringEntry* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad14;
-    uint32_t size;
+    uint32_t iSize;
 
     // src: reasoned name
     void Clear();
 };
 
-void Arr::Clear() {
-    Elem* p = data;
+void BSTArray::Clear() {
+    BSScript_Internal_ReadableStringTable_StringEntry* p = pBuffer;
     if (p) {
-        uint32_t n = size;
+        uint32_t n = iSize;
         for (uint32_t i = 0; i < n; ++i) {
-            BSFixedString_dtor(&p[i].name);
+            BSFixedString_dtor(&p[i].ConvertedString);
         }
         BSScrapArrayAllocator_Deallocate(this);
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
 }
 }   // namespace ns_BSTArray_dtor_ReadableStringTable
 
@@ -10371,26 +10371,26 @@ namespace ns_BSTCommonLLMessageQueue_dtor {
 extern "C" void* BSTCommonLLMessageQueue_vftable;
 extern "C" void* BSTMessageQueue_vftable_BSTSmartPointer;
 
-struct Cls {
+struct BSTCommonLLMessageQueue {
     void* vtable;
-    volatile long lock;
+    volatile long uiLock;
 };
 
 
-extern "C" void BSTCommonLLMessageQueue_dtor(Cls* self)
+extern "C" void BSTCommonLLMessageQueue_dtor(BSTCommonLLMessageQueue* self)
 {
     self->vtable = &BSTCommonLLMessageQueue_vftable;
     void* item = nullptr;
     long one = 1;
     for (;;) {
         long expected = 0;
-        bool acquired = (_InterlockedCompareExchange(&self->lock, one, expected) == 0);
+        bool acquired = (_InterlockedCompareExchange(&self->uiLock, one, expected) == 0);
         if (acquired) {
             _mm_mfence();
             void** vtbl = *reinterpret_cast<void***>(self);
             bool r = reinterpret_cast<bool(*)(void*, void**)>(vtbl[6])(self, &item);
             _mm_mfence();
-            long prev = _InterlockedCompareExchange(&self->lock, 0, one);
+            long prev = _InterlockedCompareExchange(&self->uiLock, 0, one);
             if (r) {
                 continue;
             }
@@ -10416,20 +10416,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_GameScript_StatsEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_GameScript_StatsEvent_dtor(Object* object) {
+void BSTEventSource_GameScript_StatsEvent_dtor(BSTEventSource_GameScript_StatsEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -10439,7 +10439,7 @@ void BSTEventSource_GameScript_StatsEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -10449,7 +10449,7 @@ void BSTEventSource_GameScript_StatsEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -10479,81 +10479,81 @@ struct QueueItem
     char bytes[0x1010];
 };
 
-struct QueueBlock
+struct BSTObjectArena_Page
 {
-    QueueItem   items[1];
-    QueueBlock* next;
+    QueueItem   cBuffer[1];
+    BSTObjectArena_Page* pNext;
 };
 
-struct BlockQueue
+struct BSTObjectArena
 {
-    void*        unk00;
-    QueueBlock*  head;      // 08
-    QueueBlock** tailLink;  // 10
-    QueueBlock*  tail;      // 18
-    QueueBlock*  freeList;  // 20
-    QueueItem*   writePos;  // 28
-    QueueItem*   readPos;   // 30
-    uint32_t     count;     // 38
+    void*        pScrapHeap;
+    BSTObjectArena_Page*  pHead;      // 08
+    BSTObjectArena_Page** ppTail;  // 10
+    BSTObjectArena_Page*  pCurr;      // 18
+    BSTObjectArena_Page*  pAvail;  // 20
+    QueueItem*   pCurrAddPos;  // 28
+    QueueItem*   pCurrHeadPos;   // 30
+    uint32_t     Size;     // 38
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(BlockQueue* queue, QueueBlock* block);
-void BSTObjectArenaScrapAllocBase_dtor(BlockQueue* queue);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* block);
+void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* queue);
 
-void BSTObjectArena_dtor_ReadableStringTable(BlockQueue* queue)
+void BSTObjectArena_dtor_ReadableStringTable(BSTObjectArena* queue)
 {
-    while (queue->count != 0)
+    while (queue->Size != 0)
     {
-        QueueBlock* block = queue->head;
-        queue->readPos++;
-        if (queue->readPos >= &block->items[1])
+        BSTObjectArena_Page* block = queue->pHead;
+        queue->pCurrHeadPos++;
+        if (queue->pCurrHeadPos >= &block->cBuffer[1])
         {
-            QueueBlock* next = block->next;
-            if (block == queue->tail)
+            BSTObjectArena_Page* next = block->pNext;
+            if (block == queue->pCurr)
             {
-                queue->writePos = 0;
-                queue->readPos = 0;
-                queue->tailLink = &queue->head;
-                queue->tail = 0;
+                queue->pCurrAddPos = 0;
+                queue->pCurrHeadPos = 0;
+                queue->ppTail = &queue->pHead;
+                queue->pCurr = 0;
             }
             else
             {
-                queue->readPos = (QueueItem*)next;
+                queue->pCurrHeadPos = (QueueItem*)next;
             }
             BSTObjectArenaScrapAlloc_Deallocate(queue, block);
-            queue->head = next;
+            queue->pHead = next;
         }
-        queue->count--;
+        queue->Size--;
     }
 
-    while (queue->head != 0)
+    while (queue->pHead != 0)
     {
-        QueueBlock* next = queue->head->next;
-        if (queue->head == queue->tail)
+        BSTObjectArena_Page* next = queue->pHead->pNext;
+        if (queue->pHead == queue->pCurr)
         {
-            queue->writePos = 0;
-            queue->readPos = 0;
-            queue->tailLink = &queue->head;
-            queue->tail = 0;
+            queue->pCurrAddPos = 0;
+            queue->pCurrHeadPos = 0;
+            queue->ppTail = &queue->pHead;
+            queue->pCurr = 0;
         }
         else
         {
-            queue->readPos = (QueueItem*)next;
+            queue->pCurrHeadPos = (QueueItem*)next;
         }
-        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->head);
-        queue->head = next;
+        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->pHead);
+        queue->pHead = next;
     }
 
-    queue->tail = 0;
-    queue->writePos = 0;
-    queue->readPos = 0;
-    queue->tailLink = &queue->head;
+    queue->pCurr = 0;
+    queue->pCurrAddPos = 0;
+    queue->pCurrHeadPos = 0;
+    queue->ppTail = &queue->pHead;
 
-    while (queue->freeList != 0)
+    while (queue->pAvail != 0)
     {
-        QueueBlock* next = queue->freeList->next;
-        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->freeList);
-        queue->freeList = next;
+        BSTObjectArena_Page* next = queue->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->pAvail);
+        queue->pAvail = next;
     }
 
     BSTObjectArenaScrapAllocBase_dtor(queue);
@@ -10569,14 +10569,14 @@ struct TableEntry
     TableEntry* next;
 };
 
-struct EntryTable
+struct BSTScatterTableBase
 {
     uint32_t unknown000;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unknown010[0x10];
-    TableEntry* entries;
+    TableEntry* pTable;
 };
 
 struct MemoryPool;
@@ -10597,12 +10597,12 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_BSScript_ErrorLogger(EntryTable* table)
+void BSTScatterTableBase_dtor_BSScript_ErrorLogger(BSTScatterTableBase* table)
 {
-    TableEntry* entry = table->entries;
+    TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->capacity;
+        uint32_t remaining = table->uiSize;
         while (remaining-- > 0)
         {
             if (entry->next != NULL)
@@ -10614,17 +10614,17 @@ void BSTScatterTableBase_dtor_BSScript_ErrorLogger(EntryTable* table)
             ++entry;
         }
 
-        FreeMemory(table->entries);
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->entries = NULL;
-        table->lastFree = 0;
+        FreeMemory(table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = NULL;
+        table->uiLastFree = 0;
     }
     else
     {
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->lastFree = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSScript_ErrorLogger
@@ -10687,7 +10687,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_dtor();
 };
@@ -10698,7 +10698,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_dtor
@@ -10708,7 +10708,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_dtor();
 };
@@ -10719,7 +10719,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_dtor
@@ -10729,7 +10729,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_dtor();
 };
@@ -10740,7 +10740,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4483c9eb_dtor
@@ -10750,7 +10750,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_dtor();
 };
@@ -10761,7 +10761,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_452e3826_dtor
@@ -10771,7 +10771,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_dtor();
 };
@@ -10782,7 +10782,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4b1b5559_dtor
@@ -10792,7 +10792,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_dtor();
 };
@@ -10803,7 +10803,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_dtor
@@ -10813,7 +10813,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_dtor();
 };
@@ -10824,7 +10824,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_dtor
@@ -10834,7 +10834,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_dtor();
 };
@@ -10845,7 +10845,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_dtor
@@ -10855,7 +10855,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_dtor();
 };
@@ -10866,7 +10866,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_dtor
@@ -11025,7 +11025,7 @@ struct BSFixedString
 {
 	void BSFixedString_dtor() throw();
 
-	const char* data;  // 00
+	const char* pData;  // 00
 };
 
 namespace TESObjectREFRDef
@@ -11042,7 +11042,7 @@ class EventRelayFunctor : public TESObjectREFRDef::IAliasFunctor
 public:
 	void EventRelayFunctor_dtor();
 
-	BSFixedString name;   // 08
+	BSFixedString sEventName;   // 08
 	uint64_t ArgsGenerator;       // 10
 	uint64_t pSender;       // 18
 	uint64_t rVM;       // 20
@@ -11055,7 +11055,7 @@ void EventRelayFunctor::EventRelayFunctor_dtor()
 	IStackCallbackFunctor* held = pCallback;
 	if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
 		held->DeleteThis(1);
-	name.BSFixedString_dtor();
+	sEventName.BSFixedString_dtor();
 	this->TESObjectREFRDef::IAliasFunctor::~IAliasFunctor();
 }
 }   // namespace ns_EventRelayFunctor_dtor
@@ -11165,12 +11165,12 @@ void BSTScatterTableKernel_NoOpFunctor_ObjectBindPolicy(void* entry);
 // Scatter table member whose entries are released through a callback.
 struct ScatterTable {
     uint32_t unk00;
-    uint32_t capacity;  // 04
-    uint32_t freeCount; // 08
-    uint32_t freeIndex; // 0C
-    void* sentinel;     // 10
+    uint32_t uiSize;  // 04
+    uint32_t uiFree; // 08
+    uint32_t uiLastFree; // 0C
+    void* pTerminator;     // 10
     void* unk18;        // 18
-    void* entries;      // 20
+    void* pTable;      // 20
 
     void BSTScatterTableBase_KillTable_ObjectBindPolicy_QueuedObject(void (*release)(void*), bool freeEntries);
 };
@@ -11178,12 +11178,12 @@ struct ScatterTable {
 // Second scatter table member, destroyed out of line.
 struct HandleTable {
     uint32_t unk00;
-    uint32_t capacity;  // 04
-    uint32_t freeCount; // 08
-    uint32_t freeIndex; // 0C
-    void* sentinel;     // 10
+    uint32_t uiSize;  // 04
+    uint32_t uiFree; // 08
+    uint32_t uiLastFree; // 0C
+    void* pTerminator;     // 10
     void* unk18;        // 18
-    void* entries;      // 20
+    void* pTable;      // 20
 
     void BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy();
 };
@@ -11222,7 +11222,7 @@ namespace GameScript {
 class ObjectBindPolicy : public BSScript::ObjectBindPolicy {
 public:
     ScatterTable unk68; // 68
-    PlainArray unk90;   // 90
+    PlainArray kQueuedAliases;   // 90
     void* unkA8;        // A8
     HandleTable unkB0;  // B0
 
@@ -11233,7 +11233,7 @@ public:
 void GameScript::ObjectBindPolicy::GameScript_ObjectBindPolicy_dtor()
 {
     unkB0.BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy();
-    unk90.Destroy();
+    kQueuedAliases.Destroy();
     unk68.BSTScatterTableBase_KillTable_ObjectBindPolicy_QueuedObject(BSTScatterTableKernel_NoOpFunctor_ObjectBindPolicy, true);
     BSScript_ObjectBindPolicy_dtor(this);
 }
@@ -11291,29 +11291,29 @@ namespace ns_BSTSmartPointer_operator_assign_BGSGameVM {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct DelayFunctor {
     virtual ~DelayFunctor();
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
-struct SmartPointer {
-    DelayFunctor* object;
+struct BSTSmartPointer_GameScript_DelayFunctor {
+    DelayFunctor* pPtr;
 
-    SmartPointer* BSTSmartPointer_operator_assign_BGSGameVM(const SmartPointer& other);
+    BSTSmartPointer_GameScript_DelayFunctor* BSTSmartPointer_operator_assign_BGSGameVM(const BSTSmartPointer_GameScript_DelayFunctor& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BGSGameVM(const SmartPointer& aRhs)
+BSTSmartPointer_GameScript_DelayFunctor* BSTSmartPointer_GameScript_DelayFunctor::BSTSmartPointer_operator_assign_BGSGameVM(const BSTSmartPointer_GameScript_DelayFunctor& aRhs)
 {
-    DelayFunctor* newObject = aRhs.object;
-    DelayFunctor* oldObject = object;
+    DelayFunctor* newObject = aRhs.pPtr;
+    DelayFunctor* oldObject = pPtr;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
-        object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        pPtr = newObject;
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             delete oldObject;
         }
@@ -11427,41 +11427,41 @@ void std_default_delete_operator_call_StringTableScrapPage(void* unused, void* _
 // @f4 0x14137f570  game/script/BGSGameVM.cpp:259
 namespace ns_BaseCallbackAdapter_operator_call {
 // Stand-ins (Q5 flagged until include/ has the classes).
-struct RefSub {
-    long f00;           // +0x00
-    long f04;           // +0x04
+struct BSSpinLock {
+    long OwningThread;           // +0x00
+    long uiLockCount;           // +0x04
 };
 
 class Adapter {
 public:
     void* unk00;        // +0x00
     void* unk08;        // +0x08
-    RefSub s10; // +0x10
+    BSSpinLock DataLock; // +0x10
     void* unk18;        // +0x18
-    void* f20;          // +0x20
+    void* ValueToReturn_VarType;          // +0x20
 
     void BaseCallbackAdapter_operator_call(void* a2);
 };
 
-extern void BSSpinLock_Lock(RefSub*, int);
+extern void BSSpinLock_Lock(BSSpinLock*, int);
 extern void BSScript_Variable_Assign(void*, void*);
 extern void BaseCallbackAdapter_DecrementWaitingAndCall(Adapter*);
 extern void BSScript_Variable_Cleanup(void*);
 
 void Adapter::BaseCallbackAdapter_operator_call(void* aRetVal)
 {
-    RefSub* s = &s10;
+    BSSpinLock* s = &DataLock;
     BSSpinLock_Lock(s, 0);
-    BSScript_Variable_Assign(&f20, aRetVal);
+    BSScript_Variable_Assign(&ValueToReturn_VarType, aRetVal);
     if (s) {
-        long v = s->f04;
+        long v = s->uiLockCount;
         long n = v - 1;
         if (n == 0) {
-            s->f00 = n;
+            s->OwningThread = n;
             _mm_mfence();
-            _InterlockedCompareExchange(&s->f04, n, v);
+            _InterlockedCompareExchange(&s->uiLockCount, n, v);
         } else {
-            _InterlockedDecrement(&s->f04);
+            _InterlockedDecrement(&s->uiLockCount);
         }
     }
     BaseCallbackAdapter_DecrementWaitingAndCall(this);
@@ -11506,25 +11506,25 @@ struct ScriptVm {
 };
 
 struct EventDispatchState {
-    void* pendingCall;
+    void* pPtr;
 };
 
 struct ScriptVisitor {
-    const void* dispatch;
-    const ScriptEvent* event;
-    ScriptVm* vm;
-    EventArguments* arguments;
-    EventDispatchState state;
+    const void* sEventName;
+    const ScriptEvent* ArgsGenerator;
+    ScriptVm* rVM;
+    EventArguments* EventFilter;
+    EventDispatchState pCallback;
 
     uint32_t EffectEventRelayFunctor_operator_call(NativeObject* const& object);
 };
 
 uint32_t ScriptVisitor::EffectEventRelayFunctor_operator_call(NativeObject* const& arspEffect) {
     if (arspEffect && arspEffect->bindingCount) {
-        ObjectHandlePolicy* policy = vm->dispatch->GetHandlePolicy(vm);
+        ObjectHandlePolicy* policy = rVM->dispatch->GetHandlePolicy(rVM);
         const uint64_t hobjHandle = policy->dispatch->GetHandle(policy, 0xa3, arspEffect);
-        ScriptVm* runtime = vm;
-        runtime->dispatch->DispatchEvent(runtime, hobjHandle, this, event, arguments, &state);
+        ScriptVm* runtime = rVM;
+        runtime->dispatch->DispatchEvent(runtime, hobjHandle, this, ArgsGenerator, EventFilter, &pCallback);
     }
     return BSContainer::Continue;
 }
@@ -11534,7 +11534,7 @@ uint32_t ScriptVisitor::EffectEventRelayFunctor_operator_call(NativeObject* cons
 namespace ns_EventRelayFunctor_operator_call {
 
 struct CallbackPointer {
-    void* object;
+    void* pPtr;
 };
 
 // Type record returned by a script object; its first word identifies the type.
@@ -11591,11 +11591,11 @@ struct ArgsImpl {
 };
 
 // Callable that fills a script argument array, with its small-object storage.
-struct ScriptArgsFunction {
+struct BSTThreadScrapFunction_bool_BSScrapArray_BSScript_Variable {
     const void* const* vtable;
     const void* capture;
     uint64_t unk10;
-    FunctionImpl* impl;
+    FunctionImpl* Functor__Impl;
 };
 
 struct IVirtualMachine {
@@ -11642,7 +11642,7 @@ struct IVirtualMachine {
     virtual void AddEventRelay();
     virtual void RemoveEventRelay();
     virtual void RemoveAllEventRelays();
-    virtual void SendEvent(uint64_t handle, const FixedString& objectName, const ScriptArgsFunction& arguments, const void* functionName, const CallbackPointer& callback);
+    virtual void SendEvent(uint64_t handle, const FixedString& objectName, const BSTThreadScrapFunction_bool_BSScrapArray_BSScript_Variable& arguments, const void* functionName, const CallbackPointer& callback);
     virtual void DispatchStaticCall();
     virtual void Unk2D();
     virtual void Unk2E();
@@ -11655,12 +11655,12 @@ struct IVirtualMachine {
 
 struct ScriptEventSender {
     void* unk00;
-    FixedString objectName;
-    const ScriptArgsFunction* arguments;
-    uint64_t unk18;
-    IVirtualMachine* vm;
-    const void* functionName;
-    CallbackPointer callback;
+    FixedString sEventName;
+    const BSTThreadScrapFunction_bool_BSScrapArray_BSScript_Variable* ArgsGenerator;
+    uint64_t pSender;
+    IVirtualMachine* rVM;
+    const void* EventFilter;
+    CallbackPointer pCallback;
 
     uint32_t EventRelayFunctor_operator_call(BGSBaseAlias* object);
 };
@@ -11669,20 +11669,20 @@ struct ScriptEventSender {
 uint32_t ScriptEventSender::EventRelayFunctor_operator_call(BGSBaseAlias* arRefAlias) {
     BGSBaseAlias* typed = 0;
     if (arRefAlias && arRefAlias->QType()->id == BGSRefAlias_CollType) typed = arRefAlias;
-    IObjectHandlePolicy* policy = vm->GetObjectHandlePolicy();
+    IObjectHandlePolicy* policy = rVM->GetObjectHandlePolicy();
     uint64_t hobjHandle = policy->EmptyHandle();
     if (typed) {
         hobjHandle = policy->GetHandle(0xA5, arRefAlias);
         if (hobjHandle != policy->EmptyHandle()) {
-            ScriptArgsFunction builder;
+            BSTThreadScrapFunction_bool_BSScrapArray_BSScript_Variable builder;
             ::new (&builder) ArgsImpl(this);
-            builder.impl = reinterpret_cast<FunctionImpl*>(&builder);
-            vm->SendEvent(hobjHandle, objectName, builder, functionName, callback);
-            if (builder.impl) builder.impl->_Delete_this(builder.impl != reinterpret_cast<FunctionImpl*>(&builder));
+            builder.Functor__Impl = reinterpret_cast<FunctionImpl*>(&builder);
+            rVM->SendEvent(hobjHandle, sEventName, builder, EventFilter, pCallback);
+            if (builder.Functor__Impl) builder.Functor__Impl->_Delete_this(builder.Functor__Impl != reinterpret_cast<FunctionImpl*>(&builder));
         }
     } else {
         hobjHandle = policy->GetHandle(0xA1, arRefAlias);
-        if (hobjHandle != policy->EmptyHandle()) vm->SendEvent(hobjHandle, objectName, *arguments, functionName, callback);
+        if (hobjHandle != policy->EmptyHandle()) rVM->SendEvent(hobjHandle, sEventName, *ArgsGenerator, EventFilter, pCallback);
     }
     return BSContainer::Continue;
 }
@@ -11744,7 +11744,7 @@ namespace BSContainer
 struct LocalSaveDelayedFunctorsFunctor
 {
     bool bSuccess;
-    BSStorage* pStorage;
+    BSStorage* rkStorage;
 
     BSContainer::ForEachResult SaveDelayedFunctorsFunctor_operator_call(const BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>& arkFunctor);
 };
@@ -11752,7 +11752,7 @@ struct LocalSaveDelayedFunctorsFunctor
 // src: PC_PDB_2019 0x14137f7c0 (`anonymous namespace'::SaveDelayedFunctorsFunctor::operator())
 BSContainer::ForEachResult LocalSaveDelayedFunctorsFunctor::SaveDelayedFunctorsFunctor_operator_call(const BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>& arkFunctor)
 {
-    bSuccess = bSuccess && arkFunctor->Save(*pStorage);
+    bSuccess = bSuccess && arkFunctor->Save(*rkStorage);
     return bSuccess ? BSContainer::FER_CONTINUE : BSContainer::FER_STOP;
 }
 }   // namespace ns_SaveDelayedFunctorsFunctor_operator_call
@@ -11779,20 +11779,20 @@ namespace BSStorageDefs
     // The buffer a streaming storage writes into: its start, its size and the write position (names assumed).
     struct StreamBuffer
     {
-        char* pBuffer;                 // 0x00
-        unsigned __int64 uiSize;       // 0x08
-        char* pPos;                    // 0x10
+        char* Capacity;                 // 0x00
+        unsigned __int64 Buffer;       // 0x08
+        char* pHead;                    // 0x10
 
         // Writes a string: its length, then its characters.
         __forceinline void WriteString(const char* apString)
         {
             const unsigned int uiLength = apString ? static_cast<unsigned int>(strlen(apString)) : 0;
-            *reinterpret_cast<unsigned int*>(pPos) = uiLength;
-            pPos += sizeof(unsigned int);
+            *reinterpret_cast<unsigned int*>(pHead) = uiLength;
+            pHead += sizeof(unsigned int);
             if (uiLength)
             {
-                memcpy_s(pPos, pBuffer + uiSize - pPos, apString, uiLength);
-                pPos += uiLength;
+                memcpy_s(pHead, Capacity + Buffer - pHead, apString, uiLength);
+                pHead += uiLength;
             }
         }
     };
@@ -11938,28 +11938,28 @@ template class BSMemStorageAllocated<BSMemStorageHeapAllocator>;
 
 // @f4 0x14137fb40
 namespace ns_BSScrapArray_scalar_deleting_dtor {
-struct BSFixedString { void* data; ~BSFixedString(); };
-struct Entry { void* key; BSFixedString name; };
+struct BSFixedString { void* pData; ~BSFixedString(); };
+struct Entry { void* pOriginalData; BSFixedString ConvertedString; };
 void BSScrapArrayAllocator_Deallocate(void*);
 void BSTArrayBase_dtor(void*);
 void ScrapHeap_Deallocate(void*, void*);
-struct EntryArray {
-    void* vt; Entry* data; char pad[8]; unsigned int size;
-    EntryArray* BSScrapArray_scalar_deleting_dtor(unsigned int flags);
+struct BSScrapArray_BSScript_Internal_ReadableStringTable_StringEntry {
+    void* pScrapHeap; Entry* pBuffer; char pad[8]; unsigned int iSize;
+    BSScrapArray_BSScript_Internal_ReadableStringTable_StringEntry* BSScrapArray_scalar_deleting_dtor(unsigned int flags);
 };
-EntryArray* EntryArray::BSScrapArray_scalar_deleting_dtor(unsigned int flags) {
-    Entry* e = data;
+BSScrapArray_BSScript_Internal_ReadableStringTable_StringEntry* BSScrapArray_BSScript_Internal_ReadableStringTable_StringEntry::BSScrapArray_scalar_deleting_dtor(unsigned int flags) {
+    Entry* e = pBuffer;
     if (e) {
-        unsigned int n = size;
+        unsigned int n = iSize;
         if (n) {
             unsigned __int64 count = n;
-            BSFixedString* s = &e->name;
+            BSFixedString* s = &e->ConvertedString;
             do { s->~BSFixedString(); s = (BSFixedString*)((char*)s + sizeof(Entry)); } while (--count);
         }
         BSScrapArrayAllocator_Deallocate(this);
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     if (flags & 1) {
         void** block = (void**)this - 1;
         ScrapHeap_Deallocate(*block, block);
@@ -12457,18 +12457,18 @@ struct BSTSmallSharedArray_BoundScriptPointer
     } kData;
 };
 
-struct BoundScriptEntry
+struct BSTScatterTableEntry
 {
-    ~BoundScriptEntry() { pNext = 0; }
+    ~BSTScatterTableEntry() { pNext = 0; }
 
-    unsigned __int64 kKey;
-    BSTSmallSharedArray_BoundScriptPointer kValue;
-    BoundScriptEntry* pNext;
+    unsigned __int64 Key;
+    BSTSmallSharedArray_BoundScriptPointer Value;
+    BSTScatterTableEntry* pNext;
 };
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSTSmallSharedArray_BoundScript(BoundScriptEntry* pEntry, unsigned int uiFlags)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSTSmallSharedArray_BoundScript(BSTScatterTableEntry* pEntry, unsigned int uiFlags)
 {
-    pEntry->~BoundScriptEntry();
+    pEntry->~BSTScatterTableEntry();
     if (uiFlags & 1)
         MemoryManager::GetSingleton().Deallocate(pEntry, false);
     return pEntry;
@@ -12562,8 +12562,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_06310060 {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     CachedErrorMessageImpl_06310060* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -12574,7 +12574,7 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl_06310060* error); 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 CachedErrorMessageImpl_06310060* CachedErrorMessageImpl_06310060::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -12597,8 +12597,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_381c7b3e {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     CachedErrorMessageImpl_381c7b3e* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -12609,7 +12609,7 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl_381c7b3e* error); 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 CachedErrorMessageImpl_381c7b3e* CachedErrorMessageImpl_381c7b3e::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -12638,7 +12638,7 @@ struct BSFixedString
 struct ObjectWithState
 {
     void* dispatchTable;
-    void* owner;
+    void* Functor;
     BSFixedString state;
 
     void BSScript_ICachedErrorMessage_dtor();
@@ -12669,8 +12669,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_452e3826 {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     CachedErrorMessageImpl_452e3826* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -12681,7 +12681,7 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl_452e3826* error); 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 CachedErrorMessageImpl_452e3826* CachedErrorMessageImpl_452e3826::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -12704,8 +12704,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_4b1b5559 {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     CachedErrorMessageImpl_4b1b5559* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -12716,7 +12716,7 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl_4b1b5559* error); 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 CachedErrorMessageImpl_4b1b5559* CachedErrorMessageImpl_4b1b5559::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -12739,8 +12739,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_70e12aa8 {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     CachedErrorMessageImpl_70e12aa8* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -12751,7 +12751,7 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl_70e12aa8* error); 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 CachedErrorMessageImpl_70e12aa8* CachedErrorMessageImpl_70e12aa8::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -12774,8 +12774,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -12786,7 +12786,7 @@ void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // E
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -12809,8 +12809,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_c44894a3 {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     CachedErrorMessageImpl_c44894a3* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -12821,7 +12821,7 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl_c44894a3* error); 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 CachedErrorMessageImpl_c44894a3* CachedErrorMessageImpl_c44894a3::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -12844,8 +12844,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_f4e053b2 {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     CachedErrorMessageImpl_f4e053b2* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -12856,7 +12856,7 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl_f4e053b2* error); 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 CachedErrorMessageImpl_f4e053b2* CachedErrorMessageImpl_f4e053b2::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -12981,7 +12981,7 @@ void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 
 struct Variable
 {
-	char data[0x8];
+	char VarType[0x8];
 };
 
 struct BaseCallbackAdapter
@@ -13641,10 +13641,10 @@ void* BSMemStorageHeapAllocator_Allocate(size_t auiBufferSize)
 namespace ns_BSTObjectArena_Begin_Object {
 struct PageOwner;
 
-struct RecordPage
+struct BSTObjectArena_Page
 {
-    unsigned char data[0x100];
-    unsigned char* next;
+    unsigned char cBuffer[0x100];
+    unsigned char* pNext;
 };
 
 struct RecordIterator
@@ -13653,22 +13653,22 @@ struct RecordIterator
     PageOwner* owner;
 };
 
-struct RecordRange
+struct BSTObjectArena
 {
-    void* dispatch;
-    PageOwner* owner;
-    RecordPage* firstPage;
-    RecordPage* currentPage;
-    unsigned char* first;
-    unsigned char* position;
-    unsigned char* boundary;
+    void* pScrapHeap;
+    PageOwner* pHead;
+    BSTObjectArena_Page* ppTail;
+    BSTObjectArena_Page* pCurr;
+    unsigned char* pAvail;
+    unsigned char* pCurrAddPos;
+    unsigned char* pCurrHeadPos;
 
     RecordIterator EndOfPage(unsigned char* position) const
     {
-        if (currentPage && position >= reinterpret_cast<const unsigned char*>(&currentPage->next))
+        if (pCurr && position >= reinterpret_cast<const unsigned char*>(&pCurr->pNext))
         {
-            if (currentPage->next)
-                position = currentPage->next;
+            if (pCurr->pNext)
+                position = pCurr->pNext;
         }
         RecordIterator result = {position, 0};
         return result;
@@ -13676,7 +13676,7 @@ struct RecordRange
 
     RecordIterator CurrentEnd(unsigned char* boundary) const
     {
-        PageOwner* pageOwner = owner;
+        PageOwner* pageOwner = pHead;
         RecordIterator result = {pageOwner ? boundary : 0, pageOwner};
         return result;
     }
@@ -13684,10 +13684,10 @@ struct RecordRange
     RecordIterator BSTObjectArena_Begin_BSScript() const;
 };
 
-RecordIterator RecordRange::BSTObjectArena_Begin_BSScript() const
+RecordIterator BSTObjectArena::BSTObjectArena_Begin_BSScript() const
 {
-    unsigned char* end = boundary;
-    unsigned char* current = position;
+    unsigned char* end = pCurrHeadPos;
+    unsigned char* current = pCurrAddPos;
     return end == current ? EndOfPage(current) : CurrentEnd(end);
 }
 }   // namespace ns_BSTObjectArena_Begin_Object
@@ -13741,14 +13741,14 @@ public:
 
     void* vtable;           // 0x00
     char pad08[0x10 - 0x8];
-    BSSpinLock lock;        // 0x10
+    BSSpinLock DataLock;        // 0x10
     uint32_t WaitingCalls;         // 0x18
 };
 
 // Virtual slot 1: increments the count under the lock.
 void BaseCallbackAdapter::BaseCallbackAdapter_CallQueued()
 {
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&DataLock);
     ++WaitingCalls;
 }
 }   // namespace ns_BaseCallbackAdapter_CallQueued
@@ -13789,22 +13789,22 @@ struct BSFixedString
     ~BSFixedString();
 };
 
-struct Object
+struct BSTArray
 {
-    uint8_t pData[0x8];
-    BSFixedString* entries;
+    uint8_t pScrapHeap[0x8];
+    BSFixedString* pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-void BSScrapArrayAllocator_Deallocate(Object* object);
+void BSScrapArrayAllocator_Deallocate(BSTArray* object);
 
-void BSTArray_Clear_ReadableStringTable(Object* object, bool abFreeMemory)
+void BSTArray_Clear_ReadableStringTable(BSTArray* object, bool abFreeMemory)
 {
-    BSFixedString* entries = object->entries;
+    BSFixedString* entries = object->pBuffer;
     if (entries != NULL)
     {
-        uint32_t count = object->count;
+        uint32_t count = object->iSize;
         if (count != 0)
         {
             BSFixedString* current = entries + 1;
@@ -13817,7 +13817,7 @@ void BSTArray_Clear_ReadableStringTable(Object* object, bool abFreeMemory)
         }
         if (abFreeMemory)
             BSScrapArrayAllocator_Deallocate(object);
-        object->count = 0;
+        object->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_ReadableStringTable
@@ -13856,16 +13856,16 @@ public:
 };
 
 // One block of queued references, linked to the next block.
-struct Unknown_Block
+struct BSTObjectArena_Page
 {
-    Unknown_Ref items[32];
-    Unknown_Block* next;
+    Unknown_Ref cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-class Unknown_Queue;
-void BSTObjectArenaScrapAlloc_Deallocate(Unknown_Queue* queue, Unknown_Block* block);
+class BSTObjectArena;
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* block);
 
-class Unknown_Queue
+class BSTObjectArena
 {
 public:
     void BSTObjectArena_Clear_Object(bool freeBlocks);
@@ -13873,56 +13873,56 @@ public:
 private:
     void PopBlock(bool freeBlocks)
     {
-        Unknown_Block* next = head->next;
-        if (head == tail) {
-            writePos = 0;
-            readPos = 0;
-            tailLink = &head;
-            tail = 0;
+        BSTObjectArena_Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            readPos = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freeBlocks) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, head);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
         } else {
-            head->next = freeList;
-            freeList = head;
+            pHead->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
-    uint64_t unk00;
-    Unknown_Block* head;
-    Unknown_Block** tailLink;
-    Unknown_Block* tail;
-    Unknown_Block* freeList;
-    Unknown_Ref* writePos;
-    Unknown_Ref* readPos;
-    uint32_t count;
+    uint64_t pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    Unknown_Ref* pCurrAddPos;
+    Unknown_Ref* pCurrHeadPos;
+    uint32_t Size;
 };
 
-void Unknown_Queue::BSTObjectArena_Clear_Object(bool abFreeMemory)
+void BSTObjectArena::BSTObjectArena_Clear_Object(bool abFreeMemory)
 {
-    while (count != 0) {
-        readPos->~Unknown_Ref();
-        ++readPos;
-        if (readPos >= head->items + 32) {
+    while (Size != 0) {
+        pCurrHeadPos->~Unknown_Ref();
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= pHead->cBuffer + 32) {
             PopBlock(abFreeMemory);
         }
-        --count;
+        --Size;
     }
-    while (head) {
+    while (pHead) {
         PopBlock(abFreeMemory);
     }
-    tail = 0;
-    writePos = 0;
-    readPos = 0;
-    tailLink = &head;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList) {
-            Unknown_Block* next = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = next;
+        while (pAvail) {
+            BSTObjectArena_Page* next = pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+            pAvail = next;
         }
     }
 }
@@ -13940,76 +13940,76 @@ public:
     };
 
     struct Page {
-        Elem items[1];
-        Page* next;
+        Elem cBuffer[1];
+        Page* pNext;
     };
 
-    void* vftable;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Elem* cur;
-    Elem* end;
-    uint32_t count;
+    void* pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Elem* pCurrAddPos;
+    Elem* pCurrHeadPos;
+    uint32_t Size;
 
     void Clear(bool freePages);
 };
 
 void BSTObjectArena::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        ++end;
-        Page* h = head;
-        if (end >= h->items + 1) {
-            Page* nextPage = h->next;
-            if (h == tail) {
-                cur = nullptr;
-                end = nullptr;
-                tailNext = &head;
-                tail = nullptr;
+    while (Size != 0) {
+        ++pCurrHeadPos;
+        Page* h = pHead;
+        if (pCurrHeadPos >= h->cBuffer + 1) {
+            Page* nextPage = h->pNext;
+            if (h == pCurr) {
+                pCurrAddPos = nullptr;
+                pCurrHeadPos = nullptr;
+                ppTail = &pHead;
+                pCurr = nullptr;
             } else {
-                end = nextPage->items;
+                pCurrHeadPos = nextPage->cBuffer;
             }
             if (abFreeMemory) {
                 BSTObjectArenaScrapAlloc_Deallocate(this, h);
             } else {
-                h->next = freeList;
-                freeList = head;
+                h->pNext = pAvail;
+                pAvail = pHead;
             }
-            head = nextPage;
+            pHead = nextPage;
         }
-        --count;
+        --Size;
     }
 
-    while (head != nullptr) {
-        Page* nextPage = head->next;
-        if (head == tail) {
-            cur = nullptr;
-            end = nullptr;
-            tailNext = &head;
-            tail = nullptr;
+    while (pHead != nullptr) {
+        Page* nextPage = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = nullptr;
+            pCurrHeadPos = nullptr;
+            ppTail = &pHead;
+            pCurr = nullptr;
         } else {
-            end = nextPage->items;
+            pCurrHeadPos = nextPage->cBuffer;
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, head);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
         } else {
-            head->next = freeList;
-            freeList = head;
+            pHead->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = nextPage;
+        pHead = nextPage;
     }
 
-    tail = nullptr;
-    cur = nullptr;
-    end = nullptr;
-    tailNext = &head;
+    pCurr = nullptr;
+    pCurrAddPos = nullptr;
+    pCurrHeadPos = nullptr;
+    ppTail = &pHead;
 
     if (abFreeMemory) {
-        while (freeList != nullptr) {
-            Page* nextFree = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = nextFree;
+        while (pAvail != nullptr) {
+            Page* nextFree = pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+            pAvail = nextFree;
         }
     }
 }
@@ -14055,7 +14055,7 @@ void BSTObjectArena_ClearFront_Object(char* self, uint8_t abFreeMemory)
 // @f4 0x141381480  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_ReadableStringTable {
 struct Page;
-struct BSTObjectArena_StringTableScrapPage   // the members used here
+struct BSTObjectArena   // the members used here
 {
     char pad00[0x8];
     Page* pHead;   // 0x08
@@ -14071,7 +14071,7 @@ struct BSTObjectArena_StringTableScrapPage   // the members used here
 
 void BSTObjectArenaScrapAlloc_Deallocate(uint8_t*, uint8_t*);
 
-void BSTObjectArena_ClearFront_ReadableStringTable(BSTObjectArena_StringTableScrapPage* self, bool abFreeMemory)
+void BSTObjectArena_ClearFront_ReadableStringTable(BSTObjectArena* self, bool abFreeMemory)
 {
     Page* t0;
     uint64_t t1;
@@ -14125,39 +14125,39 @@ struct DelayFunctor
 };
 
 // Pooled node holding one reference.
-struct PoolNode
+struct BSTFreeListElem
 {
     DelayFunctor* object;  // 0x00
-    PoolNode* next;      // 0x08
+    BSTFreeListElem* pNext;      // 0x08
 };
 
 // Free list of nodes guarded by a simple lock word.
-struct NodePool
+struct BSTFreeList
 {
     void* owner;         // 0x00
-    long lock;           // 0x08
+    long uiLock;           // 0x08
     uint32_t pad0c;
-    PoolNode* freeList;  // 0x10
+    BSTFreeListElem* pFree;  // 0x10
 
-    void BSTFreeList_Deallocate(PoolNode*& node);
+    void BSTFreeList_Deallocate(BSTFreeListElem*& node);
 };
 
 // Drops the node's reference and returns the node to the free list, clearing the caller's pointer.
-void NodePool::BSTFreeList_Deallocate(PoolNode*& apElem)
+void BSTFreeList::BSTFreeList_Deallocate(BSTFreeListElem*& apElem)
 {
     DelayFunctor* object = apElem->object;
     if (object && _InterlockedDecrement(&object->refCount) == 0)
         delete object;
 
-    while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+    while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
     {
     }
     _mm_mfence();
-    apElem->next = freeList;
-    freeList = apElem;
+    apElem->pNext = pFree;
+    pFree = apElem;
     apElem = 0;
     _mm_mfence();
-    _InterlockedCompareExchange(&lock, 0, 1);
+    _InterlockedCompareExchange(&uiLock, 0, 1);
 }
 }   // namespace ns_BSTFreeList_Deallocate
 
@@ -14222,20 +14222,20 @@ void BSMemStorageHeapAllocator_Destroy(void* apBuffer)
 namespace ns_BSTArray_DestructItems_ReadableStringTable {
 struct Element
 {
-    void* first;                            // 0x00
-    BSFixedString_dtor_ name;       // 0x08
+    void* pOriginalData;                            // 0x00
+    BSFixedString_dtor_ ConvertedString;       // 0x08
 };
 
-struct Container
+struct BSTArray
 {
     void* pad;                              // 0x00
-    Element* elements;            // 0x08
+    Element* pBuffer;            // 0x08
     void BSTArray_DestructItems_ReadableStringTable(uint32_t start, uint32_t count);
 };
 
-void Container::BSTArray_DestructItems_ReadableStringTable(uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray::BSTArray_DestructItems_ReadableStringTable(uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element* item = elements + aiStartIndex;
+    Element* item = pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
         item[i].~Element();
 }
@@ -14291,8 +14291,8 @@ typedef BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCou
 // src: PC_PDB_2019 (class names)
 template <class T>
 struct BSTFreeListElem {
-    T elem;
-    BSTFreeListElem* next;
+    T RawElem;
+    BSTFreeListElem* pNext;
 };
 
 // A free list guarded by a non-reentrant spin lock.  src: PC_PDB_2019 (class name)
@@ -14301,18 +14301,18 @@ class BSTFreeList {
 public:
     void Release(BSTFreeListElem<T>* element)
     {
-        while (_InterlockedCompareExchange(&lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
         }
         _mm_mfence();
-        element->next = free;
-        free = element;
+        element->pNext = pFree;
+        pFree = element;
         _mm_mfence();
-        _InterlockedCompareExchange(&lock, 0, 1);
+        _InterlockedCompareExchange(&uiLock, 0, 1);
     }
 
     void* vtable;
-    long lock;
-    BSTFreeListElem<T>* free;
+    long uiLock;
+    BSTFreeListElem<T>* pFree;
 };
 
 // src: PC_PDB_2019
@@ -14347,10 +14347,10 @@ bool BSTCommonLLMessageQueue<DelayFunctorPtr>::DoTryPop(DelayFunctorPtr& aMessag
 {
     BSTFreeListElem<DelayFunctorPtr>* pElem = pHead;
     if (pElem) {
-        aMessage = pElem->elem;
-        pHead = pElem->next;
+        aMessage = pElem->RawElem;
+        pHead = pElem->pNext;
         BSTFreeList<DelayFunctorPtr>* freeList = pFreeList;
-        pElem->elem.~DelayFunctorPtr();
+        pElem->RawElem.~DelayFunctorPtr();
         freeList->Release(pElem);
         return true;
     }
@@ -14382,18 +14382,18 @@ public:
 }
 
 // An owning reference: the payload of a queued message.  src: PDB 1.10.155
-struct DelayMessage {
+struct BSTSmartPointer_GameScript_DelayFunctor {
     GameScript::DelayFunctor* pPtr;    // 00
 };
 
 // One linked slot of the message queue's free list.  src: PDB 1.10.155
 struct FreeListElem {
-    DelayMessage value;    // 00
+    BSTSmartPointer_GameScript_DelayFunctor RawElem;    // 00
     FreeListElem* pNext;   // 08
 };
 
 // A FIFO of messages stored in slots from a free list.  src: RTTI
-class MessageQueue {
+class BSTCommonLLMessageQueue {
 public:
     void* reserved[2];       // 00
     void* pFreeList;         // 10
@@ -14402,12 +14402,12 @@ public:
 };
 
 // BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor> >::DoTryPush.  src: PDB 1.10.155
-bool BSTCommonLLMessageQueue_DoTryPush(MessageQueue* self, const DelayMessage* aMessage)
+bool BSTCommonLLMessageQueue_DoTryPush(BSTCommonLLMessageQueue* self, const BSTSmartPointer_GameScript_DelayFunctor* aMessage)
 {
     FreeListElem* pElem = nullptr;
     if (self->pFreeList != nullptr)
     {
-        DelayMessage adopted;
+        BSTSmartPointer_GameScript_DelayFunctor adopted;
         adopted.pPtr = aMessage->pPtr;
         if (adopted.pPtr)
             _InterlockedIncrement(&adopted.pPtr->uiRefCount);
@@ -14447,21 +14447,21 @@ void* BSTFreeListElem_Elem(void* value)
 
 // @f4 0x141381ad0  bscore/BSTObjectArena.h:535
 namespace ns_BSTObjectArena_End_Object {
-struct PagedBuffer
+struct BSTObjectArena
 {
     uint8_t unknown000[0x18];
-    Page* page;
+    Page* pCurr;
     uint8_t unknown020[0x8];
-    unsigned char* start;
+    unsigned char* pCurrAddPos;
 
     Position BSTObjectArena_End_BSScript() const;
 };
 
-Position PagedBuffer::BSTObjectArena_End_BSScript() const
+Position BSTObjectArena::BSTObjectArena_End_BSScript() const
 {
-    unsigned char* pcurrPos = start;
-    if (page && pcurrPos >= page->data + 0x100 && page->next)
-        pcurrPos = page->next->data;
+    unsigned char* pcurrPos = pCurrAddPos;
+    if (pCurr && pcurrPos >= pCurr->data + 0x100 && pCurr->next)
+        pcurrPos = pCurr->next->data;
     return Position(pcurrPos, 0);
 }
 }   // namespace ns_BSTObjectArena_End_Object
@@ -14526,19 +14526,19 @@ void BSTHashMapBase_GetAt_ErrorLogger(Object* apArg1)
 
 // @f4 0x141381b60  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameVM_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -14547,7 +14547,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -14556,10 +14556,10 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
 
 // @f4 0x141381bc0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSScript_ErrorLogger {
-struct ScatterEntry {
-    const void* key;
-    void* value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr {
+    const void* Key;
+    void* Value;
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* pNext;
 };
 
 struct ScatterTable {
@@ -14567,9 +14567,9 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t freeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* sentinel;
     void* allocator;
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* entries;
 
     bool Get(const BSFixedString* key, void** value);
 };
@@ -14581,22 +14581,22 @@ bool ScatterTable::Get(const BSFixedString* aKey, void** aValue)
 {
     unsigned int hash;
     BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
-    ScatterEntry* result = 0;
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* result = 0;
     if (entries) {
-        ScatterEntry* entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* entry = &entries[hash & (capacity - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == reinterpret_cast<void*>(aKey->pData)) {
+                if (entry->Key == reinterpret_cast<void*>(aKey->pData)) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry && entry != sentinel);
         }
     }
     bool found = result != 0;
     if (found) {
-        *aValue = result->value;
+        *aValue = result->Value;
     }
     return found;
 }
@@ -14651,13 +14651,13 @@ struct WordHolder {
 };
 
 struct Source {
-    WordHolder* holder;
+    WordHolder* usloadedVersion;
 };
 
 struct Object {
     uint64_t unk00;
-    Source* source;
-    BSFixedString name;
+    Source* Functor;
+    BSFixedString sCachedValue;
 };
 
 struct FormatState {
@@ -14684,16 +14684,16 @@ int BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_GetErrorMsg(Object*
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
-    if (object->name.pData == BSFixedString_QEmptyString_empty.pData) {
+    if (object->sCachedValue.pData == BSFixedString_QEmptyString_empty.pData) {
         FormatState state;
         state.formatted = 0;
         state.unk404 = 0;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&state, "GameVM save file version number is too new. Expected %u or lower, found %u", 0x11, object->source->holder->value);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&state, "GameVM save file version number is too new. Expected %u or lower, found %u", 0x11, object->Functor->usloadedVersion->value);
         const char* text = state.formatted;
-        BSFixedString_operator_shl(&object->name, text ? text : "");
+        BSFixedString_operator_shl(&object->sCachedValue, text ? text : "");
     }
 
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    return BSFixedString_operator_assign(arMessage, &object->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_06310060_GetErrorMsg
 
@@ -14808,8 +14808,8 @@ struct ErrorSource;
 struct CachedErrorMessage
 {
     const void* dispatch;
-    ErrorSource* source;
-    BSFixedString message;
+    ErrorSource* Functor;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_GetErrorMsg(BSFixedString& output);
 };
@@ -14836,9 +14836,9 @@ inline const BSFixedString& EmptyString()
 
 void CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_GetErrorMsg(BSFixedString& arMessage)
 {
-    if (message.pData == EmptyString().pData)
-        BGSGameVM_lambda_70e12aa8_operator_call(source, &message);
-    BSFixedString_operator_assign(&arMessage, &message);
+    if (sCachedValue.pData == EmptyString().pData)
+        BGSGameVM_lambda_70e12aa8_operator_call(Functor, &sCachedValue);
+    BSFixedString_operator_assign(&arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_70e12aa8_GetErrorMsg
 
@@ -14872,13 +14872,13 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ad1e7e20_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_GetErrorMsg {
 // Engine string handle, stored as one pointer-sized field.
 struct BSFixedString {
-    const char* handle;
+    const char* pData;
 };
 
 struct CachedErrorMessageStandIn {
     void* field_00;
-    void*** field_08;
-    BSFixedString name;
+    void*** Functor;
+    BSFixedString sCachedValue;
 };
 
 struct FormattedMessageBuffer {
@@ -14907,17 +14907,17 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_GetErrorMsg(Cache
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, text);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (self->name.handle == BSFixedString_QEmptyString_empty.handle) {
+    if (self->sCachedValue.pData == BSFixedString_QEmptyString_empty.pData) {
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Count of %s stacks is over our warning threshold, dumping stacks:", **self->field_08);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Count of %s stacks is over our warning threshold, dumping stacks:", **self->Functor);
         if (buffer.formatted != 0) {
             text = buffer.formatted;
         }
-        BSFixedString_operator_shl(&self->name, text);
+        BSFixedString_operator_shl(&self->sCachedValue, text);
     }
-    return BSFixedString_operator_assign(arMessage, &self->name);
+    return BSFixedString_operator_assign(arMessage, &self->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_GetErrorMsg
 
@@ -14925,8 +14925,8 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c44894a3_GetErrorMsg(Cache
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_GetErrorMsg {
 struct CachedErrorMessage {
     void* vtable;
-    void* context;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 };
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -14946,10 +14946,10 @@ void CachedErrorMessageImpl_GetErrorMessage(CachedErrorMessage* self, void** arM
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
-    if (self->message == BSFixedString_QEmptyString_empty) {
-        BGSGameVM_lambda_f4e053b2_operator_call(self->context, &self->message);
+    if (self->sCachedValue == BSFixedString_QEmptyString_empty) {
+        BGSGameVM_lambda_f4e053b2_operator_call(self->Functor, &self->sCachedValue);
     }
-    BSFixedString_operator_assign(arMessage, &self->message);
+    BSFixedString_operator_assign(arMessage, &self->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f4e053b2_GetErrorMsg
 
@@ -14962,36 +14962,36 @@ int GameScript_ObjectBindPolicy_GetExtraInfoSize()
 // @f4 0x1413821d0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_ErrorLogger {
 // BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger*>: one slot of the hash table.
-struct BSFixedStringBSScript_ErrorLoggerEntry {
-    void* key;
-    void* value;
-    BSFixedStringBSScript_ErrorLoggerEntry* next;
+struct BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* pNext;
 };
 
 // BSTScatterTableKernel for keys BSFixedString and values BSScript::ErrorLogger*: the counts of a hash table.
-struct BSFixedStringBSScript_ErrorLoggerEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSScript_ErrorLoggerEntry* GetNewEntry(BSFixedStringBSScript_ErrorLoggerEntry* entries);
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* GetNewEntry(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSScript_ErrorLoggerEntry* BSFixedStringBSScript_ErrorLoggerEntryKernel::GetNewEntry(BSFixedStringBSScript_ErrorLoggerEntry* apTable)
+BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* apTable)
 {
-    BSFixedStringBSScript_ErrorLoggerEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -15002,7 +15002,7 @@ namespace ns_GameScript_HandlePolicy_GetPersistCount {
 struct BSSpinLock
 {
     uint32_t OwningThread;
-    volatile long depth;
+    volatile long uiLockCount;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
@@ -15021,17 +15021,17 @@ struct SpinLockScope
     {
         if (lock)
         {
-            const long depth = lock->depth;
+            const long depth = lock->uiLockCount;
             const long remaining = depth - 1;
             if (remaining == 0)
             {
                 lock->OwningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange(&lock->depth, remaining, depth);
+                _InterlockedCompareExchange(&lock->uiLockCount, remaining, depth);
             }
             else
             {
-                _InterlockedDecrement(&lock->depth);
+                _InterlockedDecrement(&lock->uiLockCount);
             }
         }
     }
@@ -15147,7 +15147,7 @@ void SimpleAllocMemoryPagePolicy::IgnoreUpperMemoryLimit(bool abIgnoreLimit)
 namespace ns_BSTFreeList_Init {
 // Free-list node: an eight-byte payload followed by the link to the next node.
 struct BSTFreeListElem {
-    unsigned char m_payload[8];
+    unsigned char RawElem[8];
     BSTFreeListElem* pNext;
 };
 
@@ -16339,75 +16339,75 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_GameScript_StatsEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_GameScript_StatsEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_GameScript_StatsEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_GameScript_StatsEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_GameScript_StatsEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_GameScript_StatsEvent::BSTEventSource_GameScript_StatsEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_GameScript_StatsEvent_Notify
 
 // @f4 0x141383040  bssystem/BSTMessageQueue.h:119
 namespace ns_BSTCommonMessageQueue_Pop {
-struct LockedCaller;
-typedef bool (*LocalFn)(LockedCaller* self, void* arg);
-struct LockedCaller { LocalFn* vtable; volatile long lock; bool CallLocked(void* arg); };
-bool LockedCaller::CallLocked(void* aMessage) { for (;;) { bool got = _InterlockedCompareExchange(&lock, 1, 0) == 0; if (got) break; } _mm_mfence(); bool bResult = vtable[6](this, aMessage); _mm_mfence(); _InterlockedCompareExchange(&lock, 0, 1); return bResult; }
+struct BSTCommonMessageQueue;
+typedef bool (*LocalFn)(BSTCommonMessageQueue* self, void* arg);
+struct BSTCommonMessageQueue { LocalFn* vtable; volatile long uiLock; bool CallLocked(void* arg); };
+bool BSTCommonMessageQueue::CallLocked(void* aMessage) { for (;;) { bool got = _InterlockedCompareExchange(&uiLock, 1, 0) == 0; if (got) break; } _mm_mfence(); bool bResult = vtable[6](this, aMessage); _mm_mfence(); _InterlockedCompareExchange(&uiLock, 0, 1); return bResult; }
 }   // namespace ns_BSTCommonMessageQueue_Pop
 
 // @f4 0x141383090  bssystem/BSTMessageQueue.h:97
 namespace ns_BSTCommonMessageQueue_Push {
 // BSTCommonMessageQueue<T>::Push(const T&): locks, forwards to the virtual
 // PushInternal (slot 5) and unlocks.
-class Queue
+class BSTCommonMessageQueue
 {
 public:
 	virtual void v00();
@@ -16418,19 +16418,19 @@ public:
 	virtual bool PushInternal(const void* item);
 	bool BSTCommonMessageQueue_Push(const void* item);
 
-	long lock;		// 0x08
+	long uiLock;		// 0x08
 };
 
-bool Queue::BSTCommonMessageQueue_Push(const void* aMessage)
+bool BSTCommonMessageQueue::BSTCommonMessageQueue_Push(const void* aMessage)
 {
 	bool acquired;
 	do {
-		acquired = _InterlockedCompareExchange(&lock, 1, 0) == 0;
+		acquired = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;
 	} while (!acquired);
 	_mm_mfence();
 	bool bResult = PushInternal(aMessage);
 	_mm_mfence();
-	_InterlockedCompareExchange(&lock, 0, 1);
+	_InterlockedCompareExchange(&uiLock, 0, 1);
 	return bResult;
 }
 }   // namespace ns_BSTCommonMessageQueue_Push
@@ -16546,22 +16546,22 @@ template class BSTSingletonImplicit<ScriptFoundCallback>;
 // @f4 0x1413836c0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSScript_ErrorLogger {
 
-struct ScatterEntry
+struct BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -16571,43 +16571,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* entries, uint32_t hash, BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSScript_ErrorLogger(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSScript_ErrorLogger(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* entries = static_cast<BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSFixedString_BSScript_ErrorLogger_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}

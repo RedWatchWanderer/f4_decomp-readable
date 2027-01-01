@@ -27,15 +27,15 @@ public:
     ~BSGFxObject()
     {
         if (IsManaged()) {
-            objectInterface->ObjectRelease(this, data);
+            pObjectInterface->ObjectRelease(this, mValue);
         }
     }
 
     bool IsManaged() const { return (Type >> 6) & 1; }
 
-    ObjectInterface* objectInterface;
+    ObjectInterface* pObjectInterface;
     uint32_t Type;
-    void* data;
+    void* mValue;
 };
 
 // Finds the named child of a display object; the result is written to (and returned from) child.
@@ -72,7 +72,7 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     uint64_t pParentDisplayObject;
-    uint64_t unk48;
+    uint64_t InitialState;
 };
 
 // src: RTTI (BSGFxShaderFXTarget); its constructor from a value is BSGFxShaderFXTarget_ctor_Scaleform_Value.
@@ -88,7 +88,7 @@ public:
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    PointerArray<BSGFxShaderFXTarget*> shaderTargets;
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;
     uint64_t unkA8;
 };
 
@@ -156,28 +156,28 @@ public:
     HUDEnemyHealthMeter(const BSGFxObject& value, void* arg2);
     virtual ~HUDEnemyHealthMeter();
 
-    BSTValueEventSink_HUDEnemyHealthDisplayEvent displayEventSink;
-    BSGFxShaderFXTarget legendaryIcon;
-    BSGFxShaderFXTarget skullIcon;
-    float legendaryIconWidth;
-    float skullIconWidth;
+    BSTValueEventSink_HUDEnemyHealthDisplayEvent CurrentEnemyHealthData;
+    BSGFxShaderFXTarget LegendaryIcon_mc;
+    BSGFxShaderFXTarget SkullIcon_mc;
+    float LegendaryWidth;
+    float SkullWidth;
 };
 
 // src: RTTI (vtable ??_7HUDEnemyHealthMeter@@6BBSGFxDisplayObject@@@)
 HUDEnemyHealthMeter::HUDEnemyHealthMeter(const BSGFxObject& arFlashObject, void* apMemberName)
     : HUDMeter_ctor_(arFlashObject, apMemberName, nsHUDModes_QEnemyHealthMeterModesA()),
-      legendaryIcon(*GetChildElement(&this->value, BSGFxObject(), "LegendaryIcon_mc")),
-      skullIcon(*GetChildElement(&this->value, BSGFxObject(), "SkullIcon_mc"))
+      LegendaryIcon_mc(*GetChildElement(&this->value, BSGFxObject(), "LegendaryIcon_mc")),
+      SkullIcon_mc(*GetChildElement(&this->value, BSGFxObject(), "SkullIcon_mc"))
 {
-    legendaryIconWidth = BSGFxObject_GetMemberFloat(&legendaryIcon.value, "width");
-    skullIconWidth = BSGFxObject_GetMemberFloat(&skullIcon.value, "width");
+    LegendaryWidth = BSGFxObject_GetMemberFloat(&LegendaryIcon_mc.value, "width");
+    SkullWidth = BSGFxObject_GetMemberFloat(&SkullIcon_mc.value, "width");
     HUDComponentBase_DisableWidgetDisplay();
     BSGFxObject_SetMemberString(&displayText.value, "autoSize", "center");
     unk328 = 2;
     HUDMeterBase_SetLabel(" ", 0);
     HUDMeterBase_SetBackgroundPercent(0.0f);
-    shaderTargets.push_back(&legendaryIcon);
-    shaderTargets.push_back(&skullIcon);
+    ShaderFXObjectsA.push_back(&LegendaryIcon_mc);
+    ShaderFXObjectsA.push_back(&SkullIcon_mc);
 }
 }   // namespace ns_HUDEnemyHealthMeter_ctor
 
@@ -225,16 +225,16 @@ struct HUDEnemyHealthDisplayEvent {
 
 template <class T>
 struct BSTOptional {
-    uint64_t storage[(sizeof(T) + 7) / 8];
+    uint64_t AlignedBuffer[(sizeof(T) + 7) / 8];
     bool hasValue;
 
-    T& Value() { return *reinterpret_cast<T*>(storage); }
-    const T& Value() const { return *reinterpret_cast<const T*>(storage); }
+    T& Value() { return *reinterpret_cast<T*>(AlignedBuffer); }
+    const T& Value() const { return *reinterpret_cast<const T*>(AlignedBuffer); }
 
     BSTOptional(const BSTOptional& other) : hasValue(false)
     {
         if (other.hasValue) {
-            new (storage) T(other.Value());
+            new (AlignedBuffer) T(other.Value());
             hasValue = true;
         }
     }
@@ -248,16 +248,16 @@ struct BSTOptional {
 
 template <class T>
 struct BSTValueEventData {
-    BSTOptional<T> optionalValue;   // 00
-    bool valueChanged;              // 20
+    BSTOptional<T> OptionalValue;   // 00
+    bool EventReceived;              // 20
 };
 
 template <class T>
 class BSTValueEventSink {
 public:
     void* vtable;                    // 00
-    BSTValueEventData<T> eventData;  // 08
-    BSSpinLock dataLock;             // 30
+    BSTValueEventData<T> EventDataStruct;  // 08
+    BSSpinLock DataLock;             // 30
 };
 
 struct BSAutoLock {
@@ -316,18 +316,18 @@ public:
 static inline BSTValueEventData<HUDEnemyHealthDisplayEvent> TakeEventData(
     BSTValueEventSink<HUDEnemyHealthDisplayEvent>& sink)
 {
-    BSAutoLock locker(&sink.dataLock);
-    BSTValueEventData<HUDEnemyHealthDisplayEvent> eventDataCopy(sink.eventData);
-    sink.eventData.valueChanged = false;
+    BSAutoLock locker(&sink.DataLock);
+    BSTValueEventData<HUDEnemyHealthDisplayEvent> eventDataCopy(sink.EventDataStruct);
+    sink.EventDataStruct.EventReceived = false;
     return eventDataCopy;
 }
 
 void HUDEnemyHealthMeter::UpdateDisplayObject()
 {
     BSTValueEventData<HUDEnemyHealthDisplayEvent> eventDataCopy(TakeEventData(CurrentEnemyHealthData));
-    if (eventDataCopy.valueChanged) {
-        if (eventDataCopy.optionalValue.hasValue) {
-            const HUDEnemyHealthDisplayEvent& data = eventDataCopy.optionalValue.Value();
+    if (eventDataCopy.EventReceived) {
+        if (eventDataCopy.OptionalValue.hasValue) {
+            const HUDEnemyHealthDisplayEvent& data = eventDataCopy.OptionalValue.Value();
             HUDComponentBase_EnableWidgetDisplay(this);
             SetLabel(data.sName.QString(), true);
             SetMeterPercent(data.fCurrentHealthPercent);
@@ -382,14 +382,14 @@ struct HUDEnemyHealthDisplayData  // src: PDB 1.10.155
     bool ShowSkullIcon;
 };
 
-struct __declspec(align(8)) BSTOptionalHUDEnemyHealthDisplayData  // src: PDB 1.10.155
+struct __declspec(align(8)) BSTOptional_HUDEnemyHealthDisplayData  // src: PDB 1.10.155
 {
     HUDEnemyHealthDisplayData Value;
     bool hasValue;
 };
 
-BSTOptionalHUDEnemyHealthDisplayData* BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter(BSTOptionalHUDEnemyHealthDisplayData* self,
-                                                    const BSTOptionalHUDEnemyHealthDisplayData* arRHS)
+BSTOptional_HUDEnemyHealthDisplayData* BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter(BSTOptional_HUDEnemyHealthDisplayData* self,
+                                                    const BSTOptional_HUDEnemyHealthDisplayData* arRHS)
 {
     self->hasValue = false;
     if (arRHS->hasValue)
@@ -545,8 +545,8 @@ public:
     struct BSTEventValueData {
         BSTEventValueData(BSTEventValueData& other);
 
-        BSTOptional<typename BSTValueEventValue<Event>::Type> optionalValue;
-        bool eventReceived;
+        BSTOptional<typename BSTValueEventValue<Event>::Type> OptionalValue;
+        bool EventReceived;
     };
 
     virtual ~BSTValueEventSink();
@@ -559,7 +559,7 @@ public:
 // Copies the value (when there is one) and the received flag.  src: modding community (Buffout 4 PDB)
 template <>
 BSTValueEventSink<HUDEnemyHealthDisplayEvent>::BSTEventValueData::BSTEventValueData(BSTEventValueData& other)
-    : optionalValue(other.optionalValue), eventReceived(other.eventReceived)
+    : OptionalValue(other.OptionalValue), EventReceived(other.EventReceived)
 {
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_HUDEnemyHealthDisplayEvent

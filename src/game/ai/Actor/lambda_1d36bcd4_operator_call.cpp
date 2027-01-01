@@ -31,13 +31,13 @@ public:
 class TBO_InstanceData;
 class BGSObjectInstance {
 public:
-    TESBoundObject* object;
-    TBO_InstanceData* instanceData;
+    TESBoundObject* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 struct EquippedItem {
-    BGSObjectInstance item;
-    BGSEquipSlot* equipSlot;
-    BGSEquipIndex equipIndex;
+    BGSObjectInstance Item;
+    BGSEquipSlot* pEquipSlot;
+    BGSEquipIndex EquipIndex;
 };
 typedef BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount> BipedPtr;
 typedef BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > ObjectHandle;
@@ -72,41 +72,41 @@ extern void TESObjectREFR_SetDroppedItemData(TESObjectREFR*, TESObjectREFR*) thr
 extern void AIProcess_ClearEquippedItem(AIProcess*, Actor*, TESBoundObject*, const BGSEquipSlot*) throw();
 extern void TESObjectREFR_DropAddOn3DReplacement(TESObjectREFR*, NiAVObject*) throw();
 struct lambda_1d36bcd47426e10ec8ea27afcb2c2c39 {
-    Actor* actor;
-    NiPointer<NiAVObject>& replacement;
-    const bool& setOwnership;
+    Actor* __this;
+    NiPointer<NiAVObject>& sp3d;
+    const bool& bdying;
     int operator()(const EquippedItem& arEquippedItem) const;
 };
 
 // src: PC_PDB_2019 0x140dc7c10
 int lambda_1d36bcd47426e10ec8ea27afcb2c2c39::operator()(const EquippedItem& arEquippedItem) const {
-    if (TESObjectREFR_CanUnequipObject(actor, arEquippedItem.item, arEquippedItem.equipSlot)) {
-        BGSEquipIndex index = arEquippedItem.equipIndex;
-        NiNode* pnode = actor->pCurrentProcess->GetWeaponBone(*actor, ActorMethods::Get(actor).GetBiped(actor, false), index);
-        const NiPoint3& position = pnode ? pnode->worldTranslate : actor->data.Location;
+    if (TESObjectREFR_CanUnequipObject(__this, arEquippedItem.Item, arEquippedItem.pEquipSlot)) {
+        BGSEquipIndex index = arEquippedItem.EquipIndex;
+        NiNode* pnode = __this->pCurrentProcess->GetWeaponBone(*__this, ActorMethods::Get(__this).GetBiped(__this, false), index);
+        const NiPoint3& position = pnode ? pnode->worldTranslate : __this->data.Location;
         NiPoint3 point;
         point.x = position.x; point.y = position.y; point.z = position.z;
         NiPoint3 rotate;
         if (pnode) {
             pnode->worldRotate.ToEulerAnglesXYZ(rotate.x, rotate.y, rotate.z);
-            replacement.assign(pnode->GetChild(0));
+            sp3d.assign(pnode->GetChild(0));
         } else {
             rotate.x = NiPoint3_ZERO.x;
             rotate.y = NiPoint3_ZERO.y;
             rotate.z = NiPoint3_ZERO.z;
-            replacement.assign(0);
+            sp3d.assign(0);
         }
-        if (setOwnership)
-            TESObjectREFR_SetItemOwnership(actor, arEquippedItem.item.object, 0, pPlayer_2->data.pObjectReference);
+        if (bdying)
+            TESObjectREFR_SetItemOwnership(__this, arEquippedItem.Item.pObject, 0, pPlayer_2->data.pObjectReference);
         ObjectHandle handle;
-        const ObjectHandle* droppedHandle = ActorMethods::Get(actor).DropItem(actor, &handle, arEquippedItem.item, 0, 1, &point, &rotate);
+        const ObjectHandle* droppedHandle = ActorMethods::Get(__this).DropItem(__this, &handle, arEquippedItem.Item, 0, 1, &point, &rotate);
         NiPointer<TESObjectREFR> spdropref = {0};
         BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer(*droppedHandle, spdropref);
         TESObjectREFR* dropped = spdropref.pObject;
-        TESObjectREFR_SetDroppedItemData(actor, dropped);
-        AIProcess_ClearEquippedItem(actor->pCurrentProcess, actor, arEquippedItem.item.object, arEquippedItem.equipSlot);
+        TESObjectREFR_SetDroppedItemData(__this, dropped);
+        AIProcess_ClearEquippedItem(__this->pCurrentProcess, __this, arEquippedItem.Item.pObject, arEquippedItem.pEquipSlot);
         if (dropped) {
-            TESObjectREFR_DropAddOn3DReplacement(dropped, replacement.pObject);
+            TESObjectREFR_DropAddOn3DReplacement(dropped, sp3d.pObject);
             dropped->BSHandleRefObject::DecRefCount();
         }
     }

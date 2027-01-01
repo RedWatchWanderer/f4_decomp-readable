@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 class BSFixedString {
-    const char *text;
+    const char *pData;
 
   public:
     BSFixedString(const BSFixedString &);
@@ -58,11 +58,11 @@ class ButtonEvent {
   public:
     ButtonMethods *methods;
     char eventData[0x1c];
-    mutable unsigned handled;
-    BSFixedString rawEvent;
-    unsigned id;
-    bool remapped;
-    float value, heldDownSecs;
+    mutable unsigned eHandled;
+    BSFixedString strUserEvent;
+    unsigned iIDCode;
+    bool bDisabled;
+    float fValue, fHeldDownSecs;
 };
 class IMenu;
 struct MenuMethods {
@@ -85,8 +85,8 @@ class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 // src: PC_PDB_2019 0x14210f730
 void IMenu::HandleEvent(const ButtonEvent *apEvent) {
     BSFixedString strEvent(apEvent->methods->getUserEvent(apEvent));
-    if (apEvent->remapped && methods()->useRawEvent(this, apEvent))
-        strEvent = apEvent->rawEvent;
+    if (apEvent->bDisabled && methods()->useRawEvent(this, apEvent))
+        strEvent = apEvent->strUserEvent;
     if (static_cast<unsigned char>(MenuObj.kind()) != 0 &&
         Scaleform_GFx_Value_ObjectInterface_HasMember(MenuObj.pObjectInterface, MenuObj.mValue.object, "ProcessUserEvent",
                       MenuObj.isDisplayObject())) {
@@ -96,7 +96,7 @@ void IMenu::HandleEvent(const ButtonEvent *apEvent) {
         params[0].release();
         params[0].Type = 6;
         params[0].mValue.string = eventName;
-        unsigned pressed = (apEvent->value != 0.0f && apEvent->heldDownSecs == 0.0f) ? 1 : 0;
+        unsigned pressed = (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs == 0.0f) ? 1 : 0;
         params[1].release();
         params[1].Type = 2;
         params[1].mValue.byte = static_cast<unsigned char>(pressed);
@@ -106,9 +106,9 @@ void IMenu::HandleEvent(const ButtonEvent *apEvent) {
                           "ProcessUserEvent", params, 2, MenuObj.isDisplayObject());
         }
         if (returnVal.kind() == 2 && returnVal.mValue.boolean)
-            apEvent->handled = 2;
+            apEvent->eHandled = 2;
     }
-    if (apEvent->handled != 2 && apEvent->value == 0.0f && apEvent->heldDownSecs >= 0.0f &&
+    if (apEvent->eHandled != 2 && apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f &&
         methods()->onRelease(this, strEvent))
-        apEvent->handled = 2;
+        apEvent->eHandled = 2;
 }

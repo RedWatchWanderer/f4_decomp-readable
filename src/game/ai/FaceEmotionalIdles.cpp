@@ -18,13 +18,13 @@ struct Object
 {
     Object* FaceEmotionalIdles_InstanceData_ctor();
 
-    uint32_t value; // 0x00
+    uint32_t uiInstanceHandle; // 0x00
 };
 
 // Constructor: sets the field at 0x0 to 0xffffffff.
 Object* Object::FaceEmotionalIdles_InstanceData_ctor()
 {
-    value = 0xffffffff;
+    uiInstanceHandle = 0xffffffff;
     return this;
 }
 
@@ -42,14 +42,14 @@ void FaceEmotionalIdles_InstanceData_dtor(layout::FaceEmotionalIdles_InstanceDat
 namespace ns_FaceEmotionalIdles_InstanceData_ctor_2 {
 // src: reasoned name. The fields this function touches.
 struct InstanceData {
-    uint32_t value;  // 0
+    uint32_t uiInstanceHandle;  // 0
 };
 
 // src: reasoned name. Takes the other's value and leaves -1 behind (a move constructor, written out).
 InstanceData* FaceEmotionalIdles_InstanceData_ctor_2(InstanceData* record, InstanceData* arData)
 {
-    record->value = arData->value;
-    arData->value = 0xFFFFFFFF;
+    record->uiInstanceHandle = arData->uiInstanceHandle;
+    arData->uiInstanceHandle = 0xFFFFFFFF;
     return record;
 }
 }   // namespace ns_FaceEmotionalIdles_InstanceData_ctor_2
@@ -59,17 +59,17 @@ namespace ns_FaceEmotionalIdles_InstanceData_operator_assign {
 void ReleaseInternalHandle_uint(uint32_t handle);  // releases a handle
 
 // src: reasoned name. A held handle (-1 when none).
-struct HeldHandle {
-    uint32_t handle;
+struct FaceEmotionalIdles_InstanceData {
+    uint32_t uiInstanceHandle;
 };
 
 // src: reasoned name (a move assignment, written out). Releases the current handle, takes the other's and leaves
 // -1 behind; returns this one.
-HeldHandle* FaceEmotionalIdles_InstanceData_operator_assign(HeldHandle* held, HeldHandle* arData)
+FaceEmotionalIdles_InstanceData* FaceEmotionalIdles_InstanceData_operator_assign(FaceEmotionalIdles_InstanceData* held, FaceEmotionalIdles_InstanceData* arData)
 {
-    ReleaseInternalHandle_uint(held->handle);
-    held->handle = arData->handle;
-    arData->handle = 0xFFFFFFFF;
+    ReleaseInternalHandle_uint(held->uiInstanceHandle);
+    held->uiInstanceHandle = arData->uiInstanceHandle;
+    arData->uiInstanceHandle = 0xFFFFFFFF;
     return held;
 }
 }   // namespace ns_FaceEmotionalIdles_InstanceData_operator_assign
@@ -90,7 +90,7 @@ int32_t FaceEmotionalIdles_RequestInstanceHandle(layout::FaceEmotionalIdles_Inst
 // @f4 0x1409c10e0  game/ai/FaceEmotionalIdles.cpp:682
 namespace ns_FaceEmotionalIdles_TransitionToState {
 struct GraphState {
-  unsigned active;
+  unsigned uiCurrentState;
   unsigned stateData[8];
 };
 struct Transition {
@@ -99,8 +99,8 @@ struct Transition {
   unsigned flags;
   unsigned arguments[1];
 };
-struct Scratch {
-  void *data;
+struct MemoryManager_AutoScrapBuffer {
+  void *pPtr;
 };
 extern GraphState pInternalDataA[];
 struct GraphTransitions {
@@ -113,8 +113,8 @@ struct GraphTransitions {
 extern GraphTransitions state_2;
 typedef void (*TransitionFn)(unsigned, const void *, GraphState *);
 extern TransitionFn pEnterStatesA[8];
-extern void MemoryManager_AutoScrapBuffer_ctor_uint64(Scratch *, size_t, size_t);
-extern void MemoryManager_AutoScrapBuffer_dtor(Scratch *);
+extern void MemoryManager_AutoScrapBuffer_ctor_uint64(MemoryManager_AutoScrapBuffer *, size_t, size_t);
+extern void MemoryManager_AutoScrapBuffer_dtor(MemoryManager_AutoScrapBuffer *);
 int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const unsigned &stateIndex,
                   float afTransitionTime) {
   GraphTransitions &table = state_2;
@@ -126,7 +126,7 @@ int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const uns
       if (table.names[i] == arState.pData) {
         unsigned target = i;
         i = table.count;
-        unsigned active = realdata.active;
+        unsigned active = realdata.uiCurrentState;
         if (active != target) {
           char *begin;
           if (active == ~0u)
@@ -134,7 +134,7 @@ int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const uns
           else
             begin = table.records + table.offsets[active] * table.stride;
           char *end;
-          if (realdata.active == ~0u)
+          if (realdata.uiCurrentState == ~0u)
             end = table.records + table.offsets[0] * table.stride;
           else
             end = table.records + table.offsets[active + 1] * table.stride;
@@ -149,11 +149,11 @@ int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const uns
             }
           }
           if (result) {
-            Scratch scratch;
+            MemoryManager_AutoScrapBuffer scratch;
             MemoryManager_AutoScrapBuffer_ctor_uint64(&scratch, table.stride, 8);
-            *static_cast<float *>(scratch.data) =
+            *static_cast<float *>(scratch.pPtr) =
                 afTransitionTime > 0.0f ? 1.0f / afTransitionTime : 60.0f;
-            pEnterStatesA[0](target, scratch.data, &realdata);
+            pEnterStatesA[0](target, scratch.pPtr, &realdata);
             result = 0;
             MemoryManager_AutoScrapBuffer_dtor(&scratch);
           }
@@ -204,7 +204,7 @@ namespace MemoryManager
     class AutoScrapBuffer
     {
     public:
-        void* data; // src: reasoned from the buffer passed to the transition
+        void* pPtr; // src: reasoned from the buffer passed to the transition
     };
 }
 
@@ -288,9 +288,9 @@ namespace FaceEmotionalIdles
                             {
                                 MemoryManager::AutoScrapBuffer buffer;
                                 MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, state_2.actionSize, 8);
-                                *static_cast<float*>(buffer.data) =
+                                *static_cast<float*>(buffer.pPtr) =
                                     afTransitionTime > 0.0f ? 1.0f / afTransitionTime : immediateRate;
-                                pEnterStatesA_3(actionID, buffer.data, instance);
+                                pEnterStatesA_3(actionID, buffer.pPtr, instance);
                                 result = kTransitionStarted;
                                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                             }
@@ -316,9 +316,9 @@ namespace FaceEmotionalIdles
 
     struct Instance
     {
-        unsigned int uiHandle;
-        unsigned int uiState;
-        unsigned int uiData[7];
+        unsigned int uiCurrentState;
+        unsigned int uiCurrentTactic;
+        unsigned int pTransitionData[7];
     };
 
     typedef int (*StateUpdateFunc)(float* apCurrentValues, Instance& arInstance, float afDeltaTimeInSeconds);
@@ -337,7 +337,7 @@ void FaceEmotionalIdles::UpdateInstance(float* apCurrentValues, InstanceData con
     if (uiinstanceIndex != 0xFFFFFFFFu)
     {
         Instance& realdata = pInternalDataA[uiinstanceIndex];
-        unsigned int uiState = realdata.uiState;
+        unsigned int uiState = realdata.uiCurrentTactic;
         if (uiState < 8)
         {
             if (pExecuteStatesA[uiState](apCurrentValues, realdata, afDeltaTimeInSeconds) == 1)
@@ -438,7 +438,7 @@ namespace ns_PickNewTransition {
 // src: PC_PDB_2019 0x1409c1720
 struct InternalInstanceData
 {
-    uint32_t state;
+    uint32_t uiCurrentState;
 };
 
 extern uint32_t state_2;
@@ -458,9 +458,9 @@ template <class T> static T Read(uint8_t*& cursor)
 // src: PC_PDB_2019 0x1409c1720
 void PickNewTransition(InternalInstanceData& arData)
 {
-    uint8_t* pstopAt = state_pTransitionData + state_pTransitionOffsetsPerStateA[arData.state + 1] * state_2;
+    uint8_t* pstopAt = state_pTransitionData + state_pTransitionOffsetsPerStateA[arData.uiCurrentState + 1] * state_2;
     float choice = BSRandom::Float0To1();
-    for (uint8_t* pcurr = state_pTransitionData + state_pTransitionOffsetsPerStateA[arData.state] * state_2;
+    for (uint8_t* pcurr = state_pTransitionData + state_pTransitionOffsetsPerStateA[arData.uiCurrentState] * state_2;
          pcurr < pstopAt; pcurr += state_2)
     {
         uint8_t* cursor = pcurr;
@@ -996,8 +996,8 @@ struct SplineData {
 };
 
 struct InternalInstanceData {
-    int iNumValues;
-    int eState;
+    int uiCurrentState;
+    int uiCurrentTactic;
     SplineData Spline;
 };
 
@@ -1011,7 +1011,7 @@ static StateTransitionResult CatmullRomSplineEnd(
 {
     StateTransitionResult eResult = STATE_TRANSITION_CONTINUE;
     if (arData.Spline.fDuration - (afUpdateTime + arData.Spline.fCurrentTime) >= 0.0f) {
-        CatmullRomInterpolate(arData.Spline, arData.iNumValues, afUpdateTime, apCurrentValues);
+        CatmullRomInterpolate(arData.Spline, arData.uiCurrentState, afUpdateTime, apCurrentValues);
     } else {
         eResult = STATE_TRANSITION_COMPLETE;
     }
@@ -1027,10 +1027,10 @@ StateTransitionResult CatmullRomSplineStartOrContinue(
     StateTransitionResult eResult = STATE_TRANSITION_CONTINUE;
     float ftimeLeft = arData.Spline.fDuration - (afUpdateTime + arData.Spline.fCurrentTime);
     if (ftimeLeft >= 0.0f) {
-        CatmullRomInterpolate(arData.Spline, arData.iNumValues, afUpdateTime, apCurrentValues);
+        CatmullRomInterpolate(arData.Spline, arData.uiCurrentState, afUpdateTime, apCurrentValues);
     } else {
         PickNewTransition_InternalInstanceData(arData);
-        switch (arData.eState) {
+        switch (arData.uiCurrentTactic) {
         case 6:
             eResult = CatmullRomSplineStartOrContinue(apCurrentValues, arData, -ftimeLeft);
             break;

@@ -38,11 +38,11 @@ struct Image;
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
 };
 
 void DirectX_ScratchImage_Release(ScratchImage* images);                             // ScratchImage::Release
@@ -444,14 +444,14 @@ enum DXGI_FORMAT {
 };
 
 struct DDS_PIXELFORMAT {
-    uint32_t size;
-    uint32_t flags;
-    uint32_t fourCC;
-    uint32_t RGBBitCount;
-    uint32_t RBitMask;
-    uint32_t GBitMask;
-    uint32_t BBitMask;
-    uint32_t ABitMask;
+    uint32_t dwSize;
+    uint32_t dwFlags;
+    uint32_t dwFourCC;
+    uint32_t dwRGBBitCount;
+    uint32_t dwRBitMask;
+    uint32_t dwGBitMask;
+    uint32_t dwBBitMask;
+    uint32_t dwABitMask;
 };
 
 struct DDS_HEADER {
@@ -560,28 +560,28 @@ long _EncodeDDSHeader(const TexMetadata& metadata, unsigned long flags, void* pD
             case DXGI_FORMAT_B8G8R8X8_UNORM:        memcpy_s(&ddpf, sizeof(ddpf), &DirectX_DDSPF_X8R8G8B8, sizeof(DDS_PIXELFORMAT)); break;
 
             case DXGI_FORMAT_R32G32B32A32_FLOAT:
-                ddpf.size = sizeof(ddpf); ddpf.flags = 0x4; ddpf.fourCC = 116;
+                ddpf.dwSize = sizeof(ddpf); ddpf.dwFlags = 0x4; ddpf.dwFourCC = 116;
                 break;
             case DXGI_FORMAT_R16G16B16A16_FLOAT:
-                ddpf.size = sizeof(ddpf); ddpf.flags = 0x4; ddpf.fourCC = 113;
+                ddpf.dwSize = sizeof(ddpf); ddpf.dwFlags = 0x4; ddpf.dwFourCC = 113;
                 break;
             case DXGI_FORMAT_R16G16B16A16_UNORM:
-                ddpf.size = sizeof(ddpf); ddpf.flags = 0x4; ddpf.fourCC = 36;
+                ddpf.dwSize = sizeof(ddpf); ddpf.dwFlags = 0x4; ddpf.dwFourCC = 36;
                 break;
             case DXGI_FORMAT_R16G16B16A16_SNORM:
-                ddpf.size = sizeof(ddpf); ddpf.flags = 0x4; ddpf.fourCC = 110;
+                ddpf.dwSize = sizeof(ddpf); ddpf.dwFlags = 0x4; ddpf.dwFourCC = 110;
                 break;
             case DXGI_FORMAT_R32G32_FLOAT:
-                ddpf.size = sizeof(ddpf); ddpf.flags = 0x4; ddpf.fourCC = 115;
+                ddpf.dwSize = sizeof(ddpf); ddpf.dwFlags = 0x4; ddpf.dwFourCC = 115;
                 break;
             case DXGI_FORMAT_R16G16_FLOAT:
-                ddpf.size = sizeof(ddpf); ddpf.flags = 0x4; ddpf.fourCC = 112;
+                ddpf.dwSize = sizeof(ddpf); ddpf.dwFlags = 0x4; ddpf.dwFourCC = 112;
                 break;
             case DXGI_FORMAT_R32_FLOAT:
-                ddpf.size = sizeof(ddpf); ddpf.flags = 0x4; ddpf.fourCC = 114;
+                ddpf.dwSize = sizeof(ddpf); ddpf.dwFlags = 0x4; ddpf.dwFourCC = 114;
                 break;
             case DXGI_FORMAT_R16_FLOAT:
-                ddpf.size = sizeof(ddpf); ddpf.flags = 0x4; ddpf.fourCC = 111;
+                ddpf.dwSize = sizeof(ddpf); ddpf.dwFlags = 0x4; ddpf.dwFourCC = 111;
                 break;
             default:
                 break;
@@ -589,7 +589,7 @@ long _EncodeDDSHeader(const TexMetadata& metadata, unsigned long flags, void* pD
     }
 
     required = sizeof(uint32_t) + sizeof(DDS_HEADER);
-    if (ddpf.size == 0) {
+    if (ddpf.dwSize == 0) {
         required += sizeof(DDS_HEADER_DXT10);
     }
 
@@ -672,7 +672,7 @@ long _EncodeDDSHeader(const TexMetadata& metadata, unsigned long flags, void* pD
         header->pitchOrLinearSize = static_cast<uint32_t>(rowPitch);
     }
 
-    if (ddpf.size == 0) {
+    if (ddpf.dwSize == 0) {
         memcpy_s(&header->ddspf, sizeof(header->ddspf), &DirectX_DDSPF_DX10, sizeof(DDS_PIXELFORMAT));
 
         DDS_HEADER_DXT10* ext = reinterpret_cast<DDS_HEADER_DXT10*>(
@@ -1574,12 +1574,12 @@ namespace
 class ImageArray
 {
 public:
-    explicit ImageArray(Image* p) : _p(p) {}
-    ~ImageArray() { MemoryManager::Instance().Deallocate(_p, false); }
-    Image* get() const { return _p; }
-    Image& operator[](size_t i) const { return _p[i]; }
+    explicit ImageArray(Image* p) : _Myptr(p) {}
+    ~ImageArray() { MemoryManager::Instance().Deallocate(_Myptr, false); }
+    Image* get() const { return _Myptr; }
+    Image& operator[](size_t i) const { return _Myptr[i]; }
 private:
-    Image* _p;
+    Image* _Myptr;
 };
 
 inline bool IsCompressed(DXGI_FORMAT fmt)
@@ -1816,21 +1816,21 @@ long _CopyImage(const void* pPixels, size_t size, const TexMetadata& metadata, u
 
 // @f4 0x141d3ad20  bsgraphics/win32/directxtex/DirectXTexDDS.cpp:1103
 struct ResourceEntry {
-    uint64_t field_00;
-    uint64_t count;
+    uint64_t width;
+    uint64_t height;
     uint64_t field_10;
-    uint64_t elementSize;
-    uint64_t field_20;
-    uint8_t* data;
+    uint64_t rowPitch;
+    uint64_t slicePitch;
+    uint8_t* pixels;
 };
 
 struct ResourceSet {
-    uint64_t entryCount;
+    uint64_t _nimages;
     uint8_t field_08[0x34];
-    int32_t sharedParam;
+    int32_t _metadata_format;
     uint8_t field_40[8];
-    ResourceEntry* entries;
-    void* field_50;
+    ResourceEntry* _image;
+    void* _memory;
 };
 
 extern int32_t DirectX_CopyScanline(uint8_t* data, uint64_t size, uint8_t* data2, uint64_t size2, int32_t param, int32_t flags);
@@ -1838,10 +1838,10 @@ extern int32_t DirectX_SwizzleScanline(uint8_t* data, uint64_t size, uint8_t* da
 
 int32_t DirectX_CopyImageInPlace(uint32_t convFlags, ResourceSet* image)
 {
-    if (image->field_50 == 0) {
+    if (image->_memory == 0) {
         return 0x80004005;
     }
-    ResourceEntry* images = image->entries;
+    ResourceEntry* images = image->_image;
     if (images == 0) {
         return 0x80004005;
     }
@@ -1849,17 +1849,17 @@ int32_t DirectX_CopyImageInPlace(uint32_t convFlags, ResourceSet* image)
     if (convFlags & 4) {
         flags |= 2;
     }
-    for (uint64_t i = 0; i < image->entryCount; ++i, ++images) {
-        uint8_t* pPixels = images->data;
+    for (uint64_t i = 0; i < image->_nimages; ++i, ++images) {
+        uint8_t* pPixels = images->pixels;
         if (pPixels == 0) {
             return 0x80004003;
         }
-        uint64_t rowPitch = images->elementSize;
-        for (uint64_t h = 0; h < images->count; ++h) {
+        uint64_t rowPitch = images->rowPitch;
+        for (uint64_t h = 0; h < images->height; ++h) {
             if (convFlags & 4) {
-                DirectX_SwizzleScanline(pPixels, rowPitch, pPixels, rowPitch, image->sharedParam, flags);
+                DirectX_SwizzleScanline(pPixels, rowPitch, pPixels, rowPitch, image->_metadata_format, flags);
             } else {
-                DirectX_CopyScanline(pPixels, rowPitch, pPixels, rowPitch, image->sharedParam, flags);
+                DirectX_CopyScanline(pPixels, rowPitch, pPixels, rowPitch, image->_metadata_format, flags);
             }
             pPixels += rowPitch;
         }
@@ -1920,63 +1920,63 @@ struct Element {
 };
 
 struct Array {
-    Element* elements;  // 00
+    Element* _Myptr;  // 00
 };
 
 // src: reasoned; address of element i. Name unknown.
 Element* std_unique_ptr_operator_index(const Array* array, unsigned long long i)
 {
-    return &array->elements[i];
+    return &array->_Myptr[i];
 }
 
 // @f4 0x141d3af80  VC/Memory:1572
 namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_uchar {
 // An object whose first member is a pointer that is null until it is set up.
-struct PointerStatus
+struct std_unique_ptr_unsigned_char_0
 {
-	void* m_pointer;  // 00
+	void* _Myptr;  // 00
 
 	int std_unique_ptr_operator_int_std_Bool_struct_ptr64_uchar() const;
 };
 
 // Returns 0 when the pointer is set, -1 when it is null.
-int PointerStatus::std_unique_ptr_operator_int_std_Bool_struct_ptr64_uchar() const
+int std_unique_ptr_unsigned_char_0::std_unique_ptr_operator_int_std_Bool_struct_ptr64_uchar() const
 {
-	return m_pointer ? 0 : -1;
+	return _Myptr ? 0 : -1;
 }
 }   // namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_uchar
 
 // @f4 0x141d3af90  VC/Memory:1572
 namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_uint {
 // An object whose first member is a pointer that is null until it is set up.
-struct PointerStatus
+struct std_unique_ptr_unsigned_int_0
 {
-	void* m_pointer;  // 00
+	void* _Myptr;  // 00
 
 	int std_unique_ptr_operator_int_std_Bool_struct_ptr64_uint() const;
 };
 
 // Returns 0 when the pointer is set, -1 when it is null.
-int PointerStatus::std_unique_ptr_operator_int_std_Bool_struct_ptr64_uint() const
+int std_unique_ptr_unsigned_int_0::std_unique_ptr_operator_int_std_Bool_struct_ptr64_uint() const
 {
-	return m_pointer ? 0 : -1;
+	return _Myptr ? 0 : -1;
 }
 }   // namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_uint
 
 // @f4 0x141d3afa0  VC/Memory:1420
 namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_handle_closer {
 // An object whose first member is a pointer that is null until it is set up.
-struct PointerStatus
+struct std_unique_ptr_void_handle_closer
 {
-	void* m_pointer;  // 00
+	void* _Myptr;  // 00
 
 	int std_unique_ptr_operator_int_std_Bool_struct_ptr64_handle_closer() const;
 };
 
 // Returns 0 when the pointer is set, -1 when it is null.
-int PointerStatus::std_unique_ptr_operator_int_std_Bool_struct_ptr64_handle_closer() const
+int std_unique_ptr_void_handle_closer::std_unique_ptr_operator_int_std_Bool_struct_ptr64_handle_closer() const
 {
-	return m_pointer ? 0 : -1;
+	return _Myptr ? 0 : -1;
 }
 }   // namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_handle_closer
 
@@ -2059,22 +2059,22 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct Buffer
+struct std_unique_ptr_unsigned_int_0
 {
     void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset(void* newData);
 
-    void* data;
+    void* _Myptr;
 };
 
-void Buffer::std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset(void* _Ptr)
+void std_unique_ptr_unsigned_int_0::std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset(void* _Ptr)
 {
-    void* old = data;
+    void* old = _Myptr;
     if (_Ptr != old)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
-        data = _Ptr;
+        _Myptr = _Ptr;
     }
 }
 }   // namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset

@@ -693,7 +693,7 @@ public:
  }
 };
 struct BSTSmartPointerIntrusiveRefCount {};
-template<class T,class P> class BSTSmartPointer { public: T* pObject; T& operator*() const { return *pObject; } T* operator->() const { return pObject; } };
+template<class T,class P> class BSTSmartPointer { public: T* pPtr; T& operator*() const { return *pPtr; } T* operator->() const { return pPtr; } };
 extern NiPoint3 NiPoint3_ZERO;
 template<class T,class Alloc,unsigned int N> class BSTObjectArena : public Alloc {
 public: struct Page; Page* pHead; Page** ppTail; Page* pCurr; Page* pAvail; char* pCurrAddPos;char* pCurrHeadPos;unsigned int Size;
@@ -771,7 +771,7 @@ static_assert(sizeof(CombatNavmeshSearch)==464,"search layout");
 template<>
 CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::CombatNavmeshSearchT(CombatPathBuilder* builder,const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& request):CombatNavmeshSearch(builder,request)
 {
- if(!spRequest.pObject->QuerySearchFlag(this)) eState=static_cast<STATE>(2);
+ if(!spRequest.pPtr->QuerySearchFlag(this)) eState=static_cast<STATE>(2);
  CombatPathingGoalPolicyFindTargetLocation::Setup(this);
  CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::Setup(this);
 }
@@ -824,15 +824,15 @@ BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs t
 void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
 
 // Owning reference to a request; the last one destroys and frees it.
-struct RequestRef {
-    RequestRef(BSPathingSolution* target) : request(target)
+struct BSTSmartPointer_BSPathingSolution {
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* target) : pPtr(target)
     {
-        if (request)
-            _InterlockedIncrement(reinterpret_cast<long*>(&request->uiRefCount));
+        if (pPtr)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
-    ~RequestRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        BSPathingSolution* held = request;
+        BSPathingSolution* held = pPtr;
         if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -841,12 +841,12 @@ struct RequestRef {
         }
     }
 
-    BSPathingSolution* request;
+    BSPathingSolution* pPtr;
 };
 
 // The object whose first field the request is made for.
-struct Source {
-    BSPathingRequest* target;       // 0x00
+struct CombatPathRequest {
+    BSPathingRequest* spRequest;       // 0x00
 };
 
 struct Queue;
@@ -854,20 +854,20 @@ struct Queue;
 extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const RequestRef& request);
+bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const BSTSmartPointer_BSPathingSolution& request);
 bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef& target,
-                   const RequestRef& request);
+                   const BSTSmartPointer_BSPathingSolution& request);
 
 // Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
 // both accept it.
-bool CombatPathRequest_Build_CombatPathingGoalPolicyFindTargetLocation(Source* source, void* apPath)
+bool CombatPathRequest_Build_CombatPathingGoalPolicyFindTargetLocation(CombatPathRequest* source, void* apPath)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyFindTargetLocation
 
@@ -900,11 +900,11 @@ inline void BSPathingSolution::Destroy()
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
 }
 
-struct SharedPointer {
-    BSPathingSolution* object;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
     void Release() {
-        if (object) {
-            object->Release();
+        if (pPtr) {
+            pPtr->Release();
         }
     }
 };
@@ -942,9 +942,9 @@ struct Owner {
 };
 
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
-bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
+bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, BSTSmartPointer_BSPathingSolution& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindTargetLocation(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindTargetLocation(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
     bool result;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation()) {
@@ -1142,9 +1142,9 @@ class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
-        : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
+        : pSearch(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    CombatNavmeshSearch* pState;
+    CombatNavmeshSearch* pSearch;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -1239,17 +1239,17 @@ struct Source
 extern void PathingStreamLoadGame_ctor(Source* source);
 extern void PathingStreamLoadGame_dtor(Source* source);
 
-struct SourceScope
+struct PathingStreamLoadGame
 {
     Source source;
-    SourceScope() { PathingStreamLoadGame_ctor(&source); }
-    ~SourceScope() { PathingStreamLoadGame_dtor(&source); }
+    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
+    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
 };
 
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindTargetLocation(RefPtr* destination)
 {
-    SourceScope stream;
+    PathingStreamLoadGame stream;
     RefPtr fetched;
     stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;
@@ -1270,9 +1270,9 @@ class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *self) throw();
 class BSPathingSolution {
 public:
-  long refCount;
+  long uiRefCount;
   void DecRef() {
-    if (_InterlockedDecrement(&refCount) == 0) {
+    if (_InterlockedDecrement(&uiRefCount) == 0) {
       BSPathingSolution_dtor(this);
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
@@ -1338,7 +1338,7 @@ class PathingStreamLoadGame : public BSPathingStreamRead {
 public:
   PathingStreamLoadGame(BGSLoadGameBuffer *apBuffer) throw();
   virtual ~PathingStreamLoadGame() throw();
-  BGSLoadGameBuffer *pBuffer;
+  BGSLoadGameBuffer *apLoadGameBuffer;
 };
 
 class CombatPath;
@@ -1462,11 +1462,11 @@ public:
 };
 
 class BSPathingSolution {
-  long refCount;
+  long uiRefCount;
 
 public:
   void DecRef() throw() {
-    if (_InterlockedDecrement(&refCount) == 0) {
+    if (_InterlockedDecrement(&uiRefCount) == 0) {
       BSPathingSolution_dtor(this);
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
@@ -1519,7 +1519,7 @@ class PathingStreamLoadGame : public BSPathingStreamRead {
 public:
   PathingStreamLoadGame(BGSLoadGameBuffer *apBuffer) throw();
   virtual ~PathingStreamLoadGame() throw();
-  BGSLoadGameBuffer *pBuffer;
+  BGSLoadGameBuffer *apLoadGameBuffer;
 };
 
 class CombatPath : public CombatObject {
@@ -1633,9 +1633,9 @@ class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *self) throw();
 class BSPathingSolution {
 public:
-  long refCount;
+  long uiRefCount;
   void DecRef() {
-    if (_InterlockedDecrement(&refCount) == 0) {
+    if (_InterlockedDecrement(&uiRefCount) == 0) {
       BSPathingSolution_dtor(this);
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
@@ -1701,7 +1701,7 @@ class PathingStreamLoadGame : public BSPathingStreamRead {
 public:
   PathingStreamLoadGame(BGSLoadGameBuffer *apBuffer) throw();
   virtual ~PathingStreamLoadGame() throw();
-  BGSLoadGameBuffer *pBuffer;
+  BGSLoadGameBuffer *apLoadGameBuffer;
 };
 
 class CombatPath;
@@ -1817,11 +1817,11 @@ public:
 };
 
 class BSPathingSolution {
-  long refCount;
+  long uiRefCount;
 
 public:
   void DecRef() throw() {
-    if (_InterlockedDecrement(&refCount) == 0) {
+    if (_InterlockedDecrement(&uiRefCount) == 0) {
       BSPathingSolution_dtor(this);
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
@@ -1874,7 +1874,7 @@ class PathingStreamLoadGame : public BSPathingStreamRead {
 public:
   PathingStreamLoadGame(BGSLoadGameBuffer *apBuffer) throw();
   virtual ~PathingStreamLoadGame() throw();
-  BGSLoadGameBuffer *pBuffer;
+  BGSLoadGameBuffer *apLoadGameBuffer;
 };
 
 class CombatPath : public CombatObject {

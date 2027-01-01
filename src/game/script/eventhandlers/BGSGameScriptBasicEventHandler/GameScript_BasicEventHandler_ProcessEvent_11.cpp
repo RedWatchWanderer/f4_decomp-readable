@@ -234,8 +234,8 @@ public:
 struct Form
 {
 	char pad00[0x1a];
-	unsigned char ucFormType;
-	unsigned int GetFormType() const { return ucFormType; }
+	unsigned char cFormType;
+	unsigned int GetFormType() const { return cFormType; }
 };
 
 extern BSFixedString sOnDestructionStageChangedEventC;
@@ -250,7 +250,7 @@ struct MemoryContextScope
 
 struct LocalEvent
 {
-	Form* pForm;
+	Form* hObject;
 };
 
 struct HandlerBase
@@ -278,7 +278,7 @@ struct BasicEventHandler : HandlerBase, EventSink
 int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESDestructionStageChangedEvent(const LocalEvent* arEvt, void*)
 {
 	MemoryContextScope kContext(0x12);
-	unsigned __int64 uiHandle = pPolicy->GetHandleForObject(arEvt->pForm->GetFormType(), arEvt->pForm);
+	unsigned __int64 uiHandle = pPolicy->GetHandleForObject(arEvt->hObject->GetFormType(), arEvt->hObject);
 	BSTThreadScrapFunction<bool (const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
 	ArgsClosure kArgs = { arEvt, this };
 	BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());

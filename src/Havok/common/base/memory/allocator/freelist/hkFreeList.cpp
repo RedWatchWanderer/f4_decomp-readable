@@ -60,18 +60,18 @@ struct hkFreeList;
 
 struct hkFreeList
 {
-    void* m0; // +0x0
+    void* m_free; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    void* m28; // +0x28
+    void* m_lastIncrementalBlock; // +0x10
+    void* m_activeBlocks; // +0x18
+    void* m_freeBlocks; // +0x20
+    void* m_blockSize; // +0x28
     uint8_t pad30[0x10];
-    void* m40; // +0x40
-    void* m48; // +0x48
+    void* m_top; // +0x40
+    void* m_blockEnd; // +0x48
     uint8_t pad50[0x10];
-    void* m60; // +0x60
-    void* m68; // +0x68
+    void* m_totalNumElements; // +0x60
+    void* m_numFreeElements; // +0x68
     void freeAllMemory();
 };
 
@@ -79,18 +79,18 @@ void hkFreeList_freeBlocks(hkFreeList*, void*);
 
 void hkFreeList::freeAllMemory()
 {
-    hkFreeList_freeBlocks(this, m18);
-    void* value = m20;
-    m18 = 0;
+    hkFreeList_freeBlocks(this, m_activeBlocks);
+    void* value = m_freeBlocks;
+    m_activeBlocks = 0;
     hkFreeList_freeBlocks(this, value);
-    m20 = 0;
-    m0 = 0;
-    m28 = 0;
-    m68 = 0;
-    m60 = 0;
-    m40 = 0;
-    m48 = 0;
-    m10 = 0;
+    m_freeBlocks = 0;
+    m_free = 0;
+    m_blockSize = 0;
+    m_numFreeElements = 0;
+    m_totalNumElements = 0;
+    m_top = 0;
+    m_blockEnd = 0;
+    m_lastIncrementalBlock = 0;
 }
 }   // namespace ns_hkFreeList_freeAllMemory
 
@@ -123,47 +123,47 @@ void hkFreeList_freeAll(uint64_t *self)
 
 // @f4 0x1419e8e80  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:959
 struct Source {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_free;
+    uint64_t m_elementSize;
+    uint64_t m_lastIncrementalBlock;
+    uint64_t m_activeBlocks;
+    uint64_t m_freeBlocks;
+    uint64_t m_blockSize;
+    uint64_t m_align;
+    uint64_t m_numBlockElements;
+    uint64_t m_top;
+    uint64_t m_blockEnd;
+    uint64_t m_elementAllocator;
+    uint64_t m_blockAllocator;
+    uint64_t m_totalNumElements;
+    uint64_t m_numFreeElements;
 };
 
 struct Result {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_allocated;
+    uint64_t m_inUse;
+    uint64_t m_peakInUse;
+    uint64_t m_available;
+    uint64_t m_totalAvailable;
+    uint64_t m_largestBlock;
 };
 
 uint64_t hkFreeList_calculateBlockAllocatedSize(Source* source, uint64_t value);
 
 void hkFreeList_getMemoryStatistics(Source* source, Result* result)
 {
-    result->unk00 = hkFreeList_calculateBlockAllocatedSize(source, source->unk20) + hkFreeList_calculateBlockAllocatedSize(source, source->unk18);
-    uint64_t offset = source->unk68;
-    uint64_t scale = source->unk08;
-    uint64_t span = source->unk60;
+    result->m_allocated = hkFreeList_calculateBlockAllocatedSize(source, source->m_freeBlocks) + hkFreeList_calculateBlockAllocatedSize(source, source->m_activeBlocks);
+    uint64_t offset = source->m_numFreeElements;
+    uint64_t scale = source->m_elementSize;
+    uint64_t span = source->m_totalNumElements;
     uint64_t product = scale * offset;
-    result->unk18 = product;
+    result->m_available = product;
     uint64_t remaining = span - offset;
-    uint64_t scaledRemaining = remaining * source->unk08;
-    result->unk08 = scaledRemaining;
-    uint64_t finalScale = source->unk08;
-    result->unk20 = product;
-    result->unk28 = finalScale;
+    uint64_t scaledRemaining = remaining * source->m_elementSize;
+    result->m_inUse = scaledRemaining;
+    uint64_t finalScale = source->m_elementSize;
+    result->m_totalAvailable = product;
+    result->m_largestBlock = finalScale;
 }
 
 // @f4 0x1419e8f00  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:533
@@ -282,15 +282,15 @@ int hkFreeList::findGarbage()
 
 // @f4 0x1419e9010  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:395
 struct Item {
-    Item* next;
+    Item* m_next;
 };
 
 struct Queue {
-    uint64_t unk00;
-    uint64_t unk08;
-    Item** headSlot;
-    Item* tail;
-    Item* freeList;
+    uint64_t m_free;
+    uint64_t m_elementSize;
+    Item** m_lastIncrementalBlock;
+    Item* m_activeBlocks;
+    Item* m_freeBlocks;
 };
 
 int hkFreeList_calcBlockFree(Queue* queue, Item* item);
@@ -303,42 +303,42 @@ bool* hkFreeList_incrementalFindGarbage(Queue* queue, bool* empty, int maxCount,
             break;
 
         Item* item;
-        if (queue->headSlot != 0) {
-            item = *queue->headSlot;
+        if (queue->m_lastIncrementalBlock != 0) {
+            item = *queue->m_lastIncrementalBlock;
             if (item == 0) {
                 *countOut = count;
                 *empty = true;
-                queue->headSlot = 0;
+                queue->m_lastIncrementalBlock = 0;
                 return empty;
             }
             if (hkFreeList_calcBlockFree(queue, item)) {
-                *queue->headSlot = item->next;
-                item->next = queue->freeList;
-                queue->freeList = item;
+                *queue->m_lastIncrementalBlock = item->m_next;
+                item->m_next = queue->m_freeBlocks;
+                queue->m_freeBlocks = item;
             } else {
-                queue->headSlot = &item->next;
+                queue->m_lastIncrementalBlock = &item->m_next;
             }
         } else {
-            item = queue->tail;
+            item = queue->m_activeBlocks;
             if (item == 0) {
                 *countOut = count;
                 *empty = true;
-                queue->headSlot = 0;
+                queue->m_lastIncrementalBlock = 0;
                 return empty;
             }
             if (hkFreeList_calcBlockFree(queue, item)) {
-                queue->tail = item->next;
-                item->next = queue->freeList;
-                queue->freeList = item;
+                queue->m_activeBlocks = item->m_next;
+                item->m_next = queue->m_freeBlocks;
+                queue->m_freeBlocks = item;
             } else {
-                queue->headSlot = &item->next;
+                queue->m_lastIncrementalBlock = &item->m_next;
             }
         }
         ++count;
     } while (true);
 
     *countOut = count;
-    *empty = queue->headSlot == 0;
+    *empty = queue->m_lastIncrementalBlock == 0;
     return empty;
 }
 
@@ -349,7 +349,7 @@ struct hkFreeList;
 struct hkFreeList
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_freeBlocks; // +0x20
     void freeAllFreeBlocks();
 };
 
@@ -357,8 +357,8 @@ void hkFreeList_freeBlocks(hkFreeList*, void*);
 
 void hkFreeList::freeAllFreeBlocks()
 {
-    hkFreeList_freeBlocks(this, m20);
-    m20 = 0;
+    hkFreeList_freeBlocks(this, m_freeBlocks);
+    m_freeBlocks = 0;
 }
 }   // namespace ns_hkFreeList_freeAllFreeBlocks
 
@@ -496,8 +496,8 @@ public:
     struct Block
     {
         Block* m_next;                          // 00
-        void* m_base;                           // 08
-        hkUint8* m_start;                       // 10
+        void* m_elementsAlloc;                           // 08
+        hkUint8* m_elements;                       // 10
         unsigned __int64 m_numElements;         // 18
     };
 
@@ -545,7 +545,7 @@ void hkFreeList::walkMemory(hkMemoryWalkCallback callback, int pool, void* param
     Element* freeElement = m_free;
     for (Block* block = m_activeBlocks; block; block = block->m_next)
     {
-        hkUint8* cur = block->m_start;
+        hkUint8* cur = block->m_elements;
         hkUint8* end = cur + m_elementSize * block->m_numElements;
         for (; cur < end; cur += m_elementSize)
         {
@@ -832,7 +832,7 @@ public:
     struct Block
     {
         Block* m_next;
-        void* m_memory;
+        void* m_elementsAlloc;
         void* m_pad10;
         unsigned __int64 m_numElements;
     };
@@ -858,7 +858,7 @@ int hkFreeList::_freeBlocks(Block* cur)
         Block* next = cur->m_next;
         if (m_blockAllocator)
         {
-            m_elementAllocator->bufFree(cur->m_memory, m_blockSize);
+            m_elementAllocator->bufFree(cur->m_elementsAlloc, m_blockSize);
             m_blockAllocator->blockFree(cur, sizeof(Block));
         }
         else
@@ -880,9 +880,9 @@ public:
 	struct Block
 	{
 		Block* m_next;       // 00
-		char* m_start;       // 08
-		uint64_t m_lastIncrementalBlock;      // 10
-		uint64_t m_activeBlocks;      // 18
+		char* m_elementsAlloc;       // 08
+		uint64_t m_elements;      // 10
+		uint64_t m_numElements;      // 18
 	};
 
 	size_t _calculateBlockAllocatedSize(Block* cur) const;
@@ -901,7 +901,7 @@ size_t hkFreeList::_calculateBlockAllocatedSize(Block* cur) const
 	if (m_blockAllocator) {
 		for (; cur; cur = cur->m_next) {
 			total += m_blockAllocator->getAllocatedSize(cur, sizeof(Block));
-			total += m_elementAllocator->getAllocatedSize(cur->m_start, m_blockSize);
+			total += m_elementAllocator->getAllocatedSize(cur->m_elementsAlloc, m_blockSize);
 		}
 	} else {
 		for (; cur; cur = cur->m_next)
@@ -918,20 +918,20 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 
 struct hkFreeList
 {
-    uint64_t unk00;
+    uint64_t m_free;
     uint64_t alignment;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* tlsValue;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_lastIncrementalBlock;
+    uint64_t m_activeBlocks;
+    uint64_t m_freeBlocks;
+    uint64_t m_blockSize;
+    uint64_t m_align;
+    uint64_t m_numBlockElements;
+    uint64_t m_top;
+    uint64_t m_blockEnd;
+    void* m_elementAllocator;
+    uint64_t m_blockAllocator;
+    uint64_t m_totalNumElements;
+    uint64_t m_numFreeElements;
 };
 
 void hkFreeList_init(hkFreeList* allocator, uint64_t elementSize, uint64_t end, uint64_t blockSize, hkMemoryAllocator* elementAllocator, uint64_t blockAllocator)
@@ -942,18 +942,18 @@ void hkFreeList_init(hkFreeList* allocator, uint64_t elementSize, uint64_t end, 
         tls = *(void**)((uint8_t*)tls + 0x58);
     }
 
-    allocator->tlsValue = tls;
-    allocator->unk00 = 0;
-    allocator->unk18 = 0;
-    allocator->unk20 = 0;
-    allocator->unk58 = blockAllocator;
-    allocator->unk28 = blockSize;
-    allocator->unk30 = end;
-    allocator->unk40 = 0;
-    allocator->unk48 = 0;
-    allocator->unk68 = 0;
-    allocator->unk60 = 0;
-    allocator->unk10 = 0;
+    allocator->m_elementAllocator = tls;
+    allocator->m_free = 0;
+    allocator->m_activeBlocks = 0;
+    allocator->m_freeBlocks = 0;
+    allocator->m_blockAllocator = blockAllocator;
+    allocator->m_blockSize = blockSize;
+    allocator->m_align = end;
+    allocator->m_top = 0;
+    allocator->m_blockEnd = 0;
+    allocator->m_numFreeElements = 0;
+    allocator->m_totalNumElements = 0;
+    allocator->m_lastIncrementalBlock = 0;
 
     uint64_t align = end;
     if (elementSize < end) {
@@ -963,21 +963,21 @@ void hkFreeList_init(hkFreeList* allocator, uint64_t elementSize, uint64_t end, 
     }
 
     allocator->alignment = align;
-    allocator->unk38 = blockSize / align;
+    allocator->m_numBlockElements = blockSize / align;
 }
 }   // namespace ns_hkFreeList_init_2
 
 // @f4 0x1419e9920  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:625
 struct RangeNode {
-    RangeNode* next;
+    RangeNode* m_next;
     uint8_t pad[8];
-    uint8_t* begin;
-    uint64_t count;
+    uint8_t* m_elements;
+    uint64_t m_numElements;
 };
 
 struct RangeList {
     uint8_t pad[8];
-    uint64_t stride;
+    uint64_t m_elementSize;
 };
 
 void hkFreeList_walkMemoryBlockList(RangeList* list, RangeNode* node, void (*callback)(uint8_t*, uint64_t, int, int, void*), int arg4, void* arg5)
@@ -985,18 +985,18 @@ void hkFreeList_walkMemoryBlockList(RangeList* list, RangeNode* node, void (*cal
     if (!node)
         return;
 
-    uint64_t stride = list->stride;
+    uint64_t stride = list->m_elementSize;
     do
     {
-        uint8_t* begin = node->begin;
-        uint8_t* end = begin + node->count * stride;
+        uint8_t* begin = node->m_elements;
+        uint8_t* end = begin + node->m_numElements * stride;
         while (begin < end)
         {
             callback(begin, stride, 0, arg4, arg5);
-            stride = list->stride;
+            stride = list->m_elementSize;
             begin += stride;
         }
-        node = node->next;
+        node = node->m_next;
     } while (node);
 }
 
@@ -1015,7 +1015,7 @@ public:
     {
         Block* m_next;              // 0x00
         void* m_pad08;              // 0x08
-        unsigned char* m_start;     // 0x10
+        unsigned char* m_elements;     // 0x10
         unsigned __int64 m_numElements; // 0x18
     };
 
@@ -1061,7 +1061,7 @@ hkBool hkFreeList::_checkFreeBlocks()
         Block* block = m_activeBlocks;
         while (block)
         {
-            unsigned __int64 start = (unsigned __int64)block->m_start;
+            unsigned __int64 start = (unsigned __int64)block->m_elements;
             if (addr >= start && addr < start + block->m_numElements * m_elementSize)
                 break;
             block = block->m_next;
@@ -1069,7 +1069,7 @@ hkBool hkFreeList::_checkFreeBlocks()
         if (!block)
             return false;
 
-        unsigned __int64 offset = addr - (unsigned __int64)block->m_start;
+        unsigned __int64 offset = addr - (unsigned __int64)block->m_elements;
         if (offset % m_elementSize != 0)
             return false;
 
@@ -1081,36 +1081,36 @@ hkBool hkFreeList::_checkFreeBlocks()
 // @f4 0x1419e9c50  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:375
 struct FreeList
 {
-    void* head;
-    uint64_t stride;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t cursor;
-    uint64_t limit;
+    void* m_free;
+    uint64_t m_elementSize;
+    uint64_t m_lastIncrementalBlock;
+    uint64_t m_activeBlocks;
+    uint64_t m_freeBlocks;
+    uint64_t m_blockSize;
+    uint64_t m_align;
+    uint64_t m_numBlockElements;
+    uint64_t m_top;
+    uint64_t m_blockEnd;
 };
 
 void hkFreeList_moveTopToFree(FreeList* list)
 {
-    uint64_t cursor = list->cursor;
-    void* head = list->head;
+    uint64_t cursor = list->m_top;
+    void* head = list->m_free;
 
-    if (cursor < list->limit)
+    if (cursor < list->m_blockEnd)
     {
         do
         {
             *(void**)cursor = head;
             head = (void*)cursor;
-            cursor += list->stride;
-        } while (cursor < list->limit);
+            cursor += list->m_elementSize;
+        } while (cursor < list->m_blockEnd);
     }
 
-    list->head = head;
-    list->limit = 0;
-    list->cursor = 0;
+    list->m_free = head;
+    list->m_blockEnd = 0;
+    list->m_top = 0;
 }
 
 // @f4 0x1419e9c90  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:16
@@ -1354,11 +1354,11 @@ namespace hkMemorySnapshot {
     };
 }
 
-struct hkEnumStorage {
+struct hkEnum_hkMemorySnapshot_StatusBits_signed_char {
     char m_storage;
 };
 
-hkEnumStorage* hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor(hkEnumStorage* self, hkMemorySnapshot::StatusBits e) {
+hkEnum_hkMemorySnapshot_StatusBits_signed_char* hkEnum_hkMemorySnapshot_StatusBits_signed_char_ctor(hkEnum_hkMemorySnapshot_StatusBits_signed_char* self, hkMemorySnapshot::StatusBits e) {
     self->m_storage = static_cast<char>(e);
     return self;
 }
@@ -1439,22 +1439,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
+	char* m_cur;
 	char m_pad2[8];
-	void* m_pBlockStart;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -1469,12 +1469,12 @@ template <typename T>
 class hkLocalBuffer
 {
 public:
-	T* m_pData;
-	int m_iSize;
+	T* m_data;
+	int m_size;
 
 	~hkLocalBuffer()
 	{
-		hkLifoAllocator::free(m_pData, m_iSize * (int)sizeof(T));
+		hkLifoAllocator::free(m_data, m_size * (int)sizeof(T));
 	}
 };
 

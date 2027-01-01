@@ -68,9 +68,9 @@ struct hkArray {
     }
 };
 
-struct M9C {
-    uint8_t v;
-    M9C() : v(0) {}
+struct hkBool {
+    uint8_t m_bool;
+    hkBool() : m_bool(0) {}
 };
 
 struct MDC {
@@ -78,31 +78,31 @@ struct MDC {
     MDC() : v(0) {}
 };
 
-struct hkbBlenderGenerator_ctor : hkbGenerator {
+struct hkbBlenderGenerator : hkbGenerator {
     void* m88;
-    int32_t m90;
-    float m94;
-    int16_t m98;
-    uint16_t m9a;
-    M9C m9c;
-    hkArray ma0;
-    hkArray mb0;
-    hkArray mc0;
+    int32_t m_minCyclicBlendParameter;
+    float m_maxCyclicBlendParameter;
+    int16_t m_indexOfSyncMasterChild;
+    uint16_t m_flags;
+    hkBool m_subtractLastChild;
+    hkArray m_children;
+    hkArray m_childrenInternalStates;
+    hkArray m_sortedChildren;
     void* md0;
     int32_t md8;
     MDC mdc;
 
-    hkbBlenderGenerator_ctor();
+    hkbBlenderGenerator();
 };
 
-hkbBlenderGenerator_ctor::hkbBlenderGenerator_ctor()
+hkbBlenderGenerator::hkbBlenderGenerator()
     : hkbGenerator(3)
     , m88((vftable = &hkbBlenderGenerator_vftable, (void*)0))
-    , m90(0)
-    , m94(1.0f)
-    , m98(-1)
-    , m9a(0)
-    , m9c()
+    , m_minCyclicBlendParameter(0)
+    , m_maxCyclicBlendParameter(1.0f)
+    , m_indexOfSyncMasterChild(-1)
+    , m_flags(0)
+    , m_subtractLastChild()
     , md0(0)
     , md8(0)
     , mdc()
@@ -732,11 +732,11 @@ struct Node;
 struct Binding;
 
 // src: Havok hkFinishLoadedObjectFlag note
-struct FinishFlag {
-    int32_t finishing;
+struct hkFinishLoadedObjectFlag {
+    int32_t m_finishing;
 };
 
-void hkbNode_ctor_hkFinishLoadedObjectFlag(Node* node, FinishFlag flag) throw();
+void hkbNode_ctor_hkFinishLoadedObjectFlag(Node* node, hkFinishLoadedObjectFlag flag) throw();
 void hkbGeneratorPartitionInfo_ctor(Binding* binding) throw();
 
 // src: RTTI hkbGenerator
@@ -756,14 +756,14 @@ struct HkArray {
 struct Node {
     void** vtable;
     char unknown008[0x3b];
-    uint8_t type;
+    uint8_t m_type;
     char unknown044[0xc];
-    Node(FinishFlag flag) { hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag); }
+    Node(hkFinishLoadedObjectFlag flag) { hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag); }
 };
 
 // src: RTTI hkbGenerator
 struct GeneratorHead : Node {
-    GeneratorHead(FinishFlag flag) : Node(flag) { vtable = hkbGenerator_vftable; }
+    GeneratorHead(hkFinishLoadedObjectFlag flag) : Node(flag) { vtable = hkbGenerator_vftable; }
 };
 
 // src: reasoned name
@@ -775,27 +775,27 @@ struct Binding {
 // src: RTTI hkbGenerator
 struct Generator : GeneratorHead {
     Binding binding;
-    Generator(FinishFlag flag) : GeneratorHead(flag) {}
+    Generator(hkFinishLoadedObjectFlag flag) : GeneratorHead(flag) {}
 };
 
 // src: RTTI hkbBlenderGenerator
 struct BlenderHead : Generator {
-    BlenderHead(FinishFlag flag) : Generator(flag) { vtable = hkbBlenderGenerator_vftable; }
+    BlenderHead(hkFinishLoadedObjectFlag flag) : Generator(flag) { vtable = hkbBlenderGenerator_vftable; }
 };
 
 // src: RTTI hkbBlenderGenerator
 struct BlenderGenerator : BlenderHead {
-    HkArray children;
-    HkArray weights;
+    HkArray m_childrenInternalStates;
+    HkArray m_sortedChildren;
 
-    BlenderGenerator(FinishFlag flag);
+    BlenderGenerator(hkFinishLoadedObjectFlag flag);
 };
 
-BlenderGenerator::BlenderGenerator(FinishFlag flag)
+BlenderGenerator::BlenderGenerator(hkFinishLoadedObjectFlag flag)
     : BlenderHead(flag)
 {
-    if (flag.finishing)
-        type = 3;
+    if (flag.m_finishing)
+        m_type = 3;
 }
 }   // namespace ns_hkbBlenderGenerator_ctor_hkFinishLoadedObjectFlag
 
@@ -1769,23 +1769,23 @@ namespace ns_hkArrayBase_hkbBlenderGeneratorChild_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbBlenderGeneratorChild_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbBlenderGeneratorChild_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbBlenderGeneratorChild_reserve(hkArrayBase_hkbBlenderGeneratorChild_ptr* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1795,7 +1795,7 @@ LocalHashSlot* hkArrayBase_hkbBlenderGeneratorChild_reserve(LocalHashTable* tabl
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1806,23 +1806,23 @@ namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbBlenderGenerator_ChildInternalState
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserve(hkArrayBase_hkbBlenderGenerator_ChildInternalState* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1832,7 +1832,7 @@ LocalHashSlot* hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserve(LocalH
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1841,15 +1841,15 @@ LocalHashSlot* hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserve(LocalH
 // @f4 0x1418ce7f0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkbBlenderGeneratorChild_reserveExactly {
 // src: placeholder name hkArrayBase_hkbBlenderGeneratorChild_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-struct hkResult { int res; hkResult(int r) : res(r) {} };
+struct hkResult { int m_enum; hkResult(int r) : m_enum(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkArrayStub {
-    void *data; int size; int capacityAndFlags;
+struct hkArrayBase_hkbBlenderGeneratorChild_ptr {
+    void *m_data; int m_size; int m_capacityAndFlags;
     hkResult hkArrayBase_hkbBlenderGeneratorChild_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkbBlenderGeneratorChild_reserveExactly(hkMemoryAllocator &alloc, int n)
+hkResult hkArrayBase_hkbBlenderGeneratorChild_ptr::hkArrayBase_hkbBlenderGeneratorChild_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < n)
+    if ((m_capacityAndFlags & 0x3fffffff) < n)
         return hkArrayUtil::_reserve(alloc, this, n, 8);
     return hkResult(0);
 }
@@ -1858,15 +1858,15 @@ hkResult hkArrayStub::hkArrayBase_hkbBlenderGeneratorChild_reserveExactly(hkMemo
 // @f4 0x1418ce840  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserveExactly {
 // src: placeholder name hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-struct hkResult { int res; hkResult(int r) : res(r) {} };
+struct hkResult { int m_enum; hkResult(int r) : m_enum(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkArrayStub {
-    void *data; int size; int capacityAndFlags;
+struct hkArrayBase_hkbBlenderGenerator_ChildInternalState {
+    void *m_data; int m_size; int m_capacityAndFlags;
     hkResult hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserveExactly(hkMemoryAllocator &alloc, int n)
+hkResult hkArrayBase_hkbBlenderGenerator_ChildInternalState::hkArrayBase_hkbBlenderGenerator_ChildInternalState_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < n)
+    if ((m_capacityAndFlags & 0x3fffffff) < n)
         return hkArrayUtil::_reserve(alloc, this, n, 2);
     return hkResult(0);
 }

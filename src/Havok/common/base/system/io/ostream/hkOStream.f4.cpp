@@ -26,13 +26,13 @@ class hkMemoryTrackStreamWriter : public hkStreamWriter
 {
 public:
     enum Mode { TRACK_BORROWED = 1 };
-    hkMemoryTrackStreamWriter(hkMemoryTrack* track, int mode) throw() : m_track(track), m_mode(mode) {}
+    hkMemoryTrackStreamWriter(hkMemoryTrack* track, int mode) throw() : m_track(track), m_ownerShip(mode) {}
     virtual ~hkMemoryTrackStreamWriter();
 
     void* operator new(size_t, void* p) throw() { return p; }
 
     hkMemoryTrack* m_track;     // 0x10
-    int m_mode;                 // 0x18
+    int m_ownerShip;                 // 0x18
 };
 
 template <class T>

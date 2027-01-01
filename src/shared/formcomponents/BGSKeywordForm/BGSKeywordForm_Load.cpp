@@ -28,11 +28,11 @@ class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned int formFlags;
-  unsigned int formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
+  TESFileArray* SourceFiles;
+  unsigned int iFormFlags;
+  unsigned int iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
   static void AddCompileIndex(unsigned int &aiID, TESFile *apFile) throw();
   static TESForm *GetFormByNumericID(unsigned int aiSearchID) throw();
 };
@@ -76,7 +76,7 @@ void BGSKeywordForm::Load(TESFile *apFile) {
       unsigned int v = kwdA[i];
       TESForm::AddCompileIndex(v, apFile);
       TESForm *pform = TESForm::GetFormByNumericID(v);
-      if (pform && pform->formType == 4)
+      if (pform && pform->cFormType == 4)
         pKeywordsA[uiValid++] = reinterpret_cast<BGSKeyword *>(pform);
     }
     if (uiNumKeywords > 32)

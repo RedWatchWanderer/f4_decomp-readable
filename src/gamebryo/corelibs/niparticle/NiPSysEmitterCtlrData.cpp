@@ -13,7 +13,7 @@ namespace ns_NiPSysEmitterCtlrData_LoadBinary {
 class NiStream {
 public:
     char header[0x200];
-    unsigned fileVersion;
+    unsigned m_uiNifFileVersion;
     char streamState[0x194];
     NiBinaryStream* m_pkIstr;
     template<class T> void Read(T& value) { m_pkIstr->Read(&value, sizeof(T)); }
@@ -61,7 +61,7 @@ void NiPSysEmitterCtlrData::LoadBinary(NiStream& kStream)
     kStream.Read(uiNumEmitterActiveKeys);
     if (uiNumEmitterActiveKeys > 0) {
         KeyType eEmitterActiveKeyType = NiAnimationKey::Step;
-        if (kStream.fileVersion >= 0x0a010068)
+        if (kStream.m_uiNifFileVersion >= 0x0a010068)
             kStream.Read(eEmitterActiveKeyType);
         unsigned char size = NiAnimationKey_ms_keysizes_30[eEmitterActiveKeyType];
         auto pfnCreateFunc = NiAnimationKey_ms_loaders_30[eEmitterActiveKeyType];
@@ -183,17 +183,17 @@ extern KeyEqualFunction NiAnimationKey_ms_equals[];
 struct NiPSysEmitterCtlrData
 {
 	char pad00[0x10];
-	uint32_t numBirthRateKeys;      // +0x10
+	uint32_t m_uiNumBirthRateKeys;      // +0x10
 	char pad14[4];
-	char* birthRateKeys;            // +0x18
-	int32_t birthRateKeyType;       // +0x20
-	uint8_t birthRateKeySize;       // +0x24
+	char* m_pkBirthRateKeys;            // +0x18
+	int32_t m_eBirthRateKeyType;       // +0x20
+	uint8_t m_ucBirthRateSize;       // +0x24
 	char pad25[3];
-	uint32_t numVisibilityKeys;     // +0x28
+	uint32_t m_uiNumEmitterActiveKeys;     // +0x28
 	char pad2C[4];
-	char* visibilityKeys;           // +0x30
+	char* m_pkEmitterActiveKeys;           // +0x30
 	char pad38[4];
-	uint8_t visibilityKeySize;      // +0x3C
+	uint8_t m_ucEmitterActiveSize;      // +0x3C
 };
 
 bool NiObject_IsEqual(NiPSysEmitterCtlrData* self, NiPSysEmitterCtlrData* other);
@@ -202,23 +202,23 @@ bool NiPSysEmitterCtlrData_IsEqual(NiPSysEmitterCtlrData* self, NiPSysEmitterCtl
 {
 	if (!NiObject_IsEqual(self, pkObject))
 		return false;
-	if (pkObject->numBirthRateKeys != self->numBirthRateKeys)
+	if (pkObject->m_uiNumBirthRateKeys != self->m_uiNumBirthRateKeys)
 		return false;
-	if (pkObject->birthRateKeyType != self->birthRateKeyType)
+	if (pkObject->m_eBirthRateKeyType != self->m_eBirthRateKeyType)
 		return false;
-	if (pkObject->numVisibilityKeys != self->numVisibilityKeys)
+	if (pkObject->m_uiNumEmitterActiveKeys != self->m_uiNumEmitterActiveKeys)
 		return false;
-	if (pkObject->birthRateKeySize != self->birthRateKeySize)
+	if (pkObject->m_ucBirthRateSize != self->m_ucBirthRateSize)
 		return false;
-	KeyEqualFunction pfnEqualFunc = NiAnimationKey_ms_equals[self->birthRateKeyType];
-	for (unsigned int i = 0; i < self->numBirthRateKeys; ++i) {
-		unsigned int offset = self->birthRateKeySize * i;
-		if (!pfnEqualFunc((NiAnimationKey*)(pkObject->birthRateKeys + offset), (NiAnimationKey*)(self->birthRateKeys + offset)))
+	KeyEqualFunction pfnEqualFunc = NiAnimationKey_ms_equals[self->m_eBirthRateKeyType];
+	for (unsigned int i = 0; i < self->m_uiNumBirthRateKeys; ++i) {
+		unsigned int offset = self->m_ucBirthRateSize * i;
+		if (!pfnEqualFunc((NiAnimationKey*)(pkObject->m_pkBirthRateKeys + offset), (NiAnimationKey*)(self->m_pkBirthRateKeys + offset)))
 			return false;
 	}
-	for (unsigned int i = 0; i < self->numVisibilityKeys; ++i) {
-		unsigned int offset = self->visibilityKeySize * i;
-		if (!pfnEqualFunc((NiAnimationKey*)(pkObject->visibilityKeys + offset), (NiAnimationKey*)(self->visibilityKeys + offset)))
+	for (unsigned int i = 0; i < self->m_uiNumEmitterActiveKeys; ++i) {
+		unsigned int offset = self->m_ucEmitterActiveSize * i;
+		if (!pfnEqualFunc((NiAnimationKey*)(pkObject->m_pkEmitterActiveKeys + offset), (NiAnimationKey*)(self->m_pkEmitterActiveKeys + offset)))
 			return false;
 	}
 	return true;
@@ -260,17 +260,17 @@ struct NiPSysEmitterCtlrData
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int m_uiNumBirthRateKeys;
 	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
+	unsigned __int64 m_pkBirthRateKeys;
+	unsigned int m_eBirthRateKeyType;
+	unsigned char m_ucBirthRateSize;
 	char pad25[0x3];
-	unsigned int u28;
+	unsigned int m_uiNumEmitterActiveKeys;
 	char pad2c[0x4];
-	unsigned __int64 u30;
-	unsigned int u38;
-	unsigned char u3c;
+	unsigned __int64 m_pkEmitterActiveKeys;
+	unsigned int m_eEmitterActiveKeyType;
+	unsigned char m_ucEmitterActiveSize;
 };
 extern void* NiPSysEmitterCtlrData_vftable[];
 void NiObject_ctor(NiPSysEmitterCtlrData* apThis);
@@ -279,14 +279,14 @@ NiPSysEmitterCtlrData* NiPSysEmitterCtlrData_ctor(NiPSysEmitterCtlrData* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiPSysEmitterCtlrData_vftable;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u24 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 0;
-	apThis->u3c = 0;
+	apThis->m_uiNumBirthRateKeys = 0;
+	apThis->m_pkBirthRateKeys = 0;
+	apThis->m_eBirthRateKeyType = 0;
+	apThis->m_ucBirthRateSize = 0;
+	apThis->m_uiNumEmitterActiveKeys = 0;
+	apThis->m_pkEmitterActiveKeys = 0;
+	apThis->m_eEmitterActiveKeyType = 0;
+	apThis->m_ucEmitterActiveSize = 0;
 	return apThis;
 }
 }   // namespace ns_NiPSysEmitterCtlrData_ctor
@@ -303,7 +303,7 @@ void CreateNS_NiPSysEmitterCtlrData_Create(void)
 
 // @f4 0x141c700b0
 namespace ns_NiPSysEmitterCtlrData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* NiPSysEmitterCtlrData_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes[];struct NiPSysEmitterCtlrData{void* vtable;void* field08;void* field10;void* first;int firstType;unsigned field24;void* field28;void* second;int secondType;unsigned field3c;NiPSysEmitterCtlrData* NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned);};NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned flags){vtable=NiPSysEmitterCtlrData_vftable;if(first)NiAnimationKey_ms_deletes[firstType](first);if(second)(NiAnimationKey_ms_deletes+30)[secondType](second);vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* NiPSysEmitterCtlrData_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes[];struct NiPSysEmitterCtlrData{void* vtable;void* field08;void* field10;void* m_pkBirthRateKeys;int m_eBirthRateKeyType;unsigned field24;void* field28;void* m_pkEmitterActiveKeys;int m_eEmitterActiveKeyType;unsigned field3c;NiPSysEmitterCtlrData* NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned);};NiPSysEmitterCtlrData* NiPSysEmitterCtlrData::NiPSysEmitterCtlrData_scalar_deleting_dtor(unsigned flags){vtable=NiPSysEmitterCtlrData_vftable;if(m_pkBirthRateKeys)NiAnimationKey_ms_deletes[m_eBirthRateKeyType](m_pkBirthRateKeys);if(m_pkEmitterActiveKeys)(NiAnimationKey_ms_deletes+30)[m_eEmitterActiveKeyType](m_pkEmitterActiveKeys);vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_NiPSysEmitterCtlrData_scalar_deleting_dtor
 
 // @f4 0x141c70160  gamebryo/corelibs/niparticle/NiPSysEmitterCtlrData.h:37

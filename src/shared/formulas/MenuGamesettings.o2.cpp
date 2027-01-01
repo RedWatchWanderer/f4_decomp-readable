@@ -18,16 +18,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int MenuGamesettings_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -51,8 +51,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t MenuGamesettings_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -60,7 +60,7 @@ struct Callback {
 uint32_t Callback::MenuGamesettings_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -102,7 +102,7 @@ extern "C" void* RepairKitObject_pForm;
 struct TESForm
 {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 struct CompareStruct
@@ -116,7 +116,7 @@ extern "C" bool MenuGameSettings_IsRepairKit(TESForm* arForm, void* unused)
     CompareStruct* comp = (CompareStruct*)RepairKitObject_pForm;
     if (comp != nullptr)
     {
-        if (comp->unk14 == arForm->unk14)
+        if (comp->unk14 == arForm->iFormID)
         {
             return true;
         }

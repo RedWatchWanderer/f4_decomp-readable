@@ -299,7 +299,7 @@ void hclSphereShape::_getClosestPoint(
 namespace ns_hclSphereShape_createTransformedShape {
 union SphereParameters
 {
-    __m128 vector;
+    __m128 m_pos;
     struct
     {
         float x;
@@ -311,16 +311,16 @@ union SphereParameters
 
 struct hkTransformf
 {
-    __m128 xAxis;
-    __m128 yAxis;
-    __m128 zAxis;
-    __m128 translation;
+    __m128 m_rotation_m_col0;
+    __m128 m_rotation_m_col1;
+    __m128 m_rotation_m_col2;
+    __m128 m_translation;
 };
 
 struct SphereShape
 {
     uint8_t shapeState[0x20];
-    SphereParameters sphere;
+    SphereParameters m_sphere;
 
     SphereShape* hclSphereShape_createTransformedShape(const hkTransformf& transform, SphereShape* storage) const;
 };
@@ -329,17 +329,17 @@ SphereShape* hclSphereShape_ctor_hkSphere(SphereShape* storage, const SpherePara
 
 SphereShape* SphereShape::hclSphereShape_createTransformedShape(const hkTransformf& transform, SphereShape* buffer) const
 {
-    const __m128 center = sphere.vector;
+    const __m128 center = m_sphere.m_pos;
     const __m128 y = _mm_shuffle_ps(center, center, _MM_SHUFFLE(1, 1, 1, 1));
     const __m128 x = _mm_shuffle_ps(center, center, _MM_SHUFFLE(0, 0, 0, 0));
     const __m128 z = _mm_shuffle_ps(center, center, _MM_SHUFFLE(2, 2, 2, 2));
 
-    const __m128 scaledY = _mm_mul_ps(y, transform.yAxis);
-    const __m128 scaledX = _mm_mul_ps(x, transform.xAxis);
-    const __m128 scaledZ = _mm_mul_ps(z, transform.zAxis);
+    const __m128 scaledY = _mm_mul_ps(y, transform.m_rotation_m_col1);
+    const __m128 scaledX = _mm_mul_ps(x, transform.m_rotation_m_col0);
+    const __m128 scaledZ = _mm_mul_ps(z, transform.m_rotation_m_col2);
     SphereParameters result;
-    result.vector = _mm_add_ps(_mm_add_ps(_mm_add_ps(scaledY, scaledX), scaledZ), transform.translation);
-    result.components.radius = sphere.components.radius;
+    result.m_pos = _mm_add_ps(_mm_add_ps(_mm_add_ps(scaledY, scaledX), scaledZ), transform.m_translation);
+    result.components.radius = m_sphere.components.radius;
     return buffer ? hclSphereShape_ctor_hkSphere(buffer, result) : 0;
 }
 }   // namespace ns_hclSphereShape_createTransformedShape

@@ -202,21 +202,21 @@ template <int Mode, int Cache> struct QuadTreeWalker {
                                               hkAabb *__restrict nmp);
   QuadTreeWalkerStackElement m_stack[48];
   int m_stackSize;
-  const hknpHeightFieldShape *m_shape;
+  const hknpHeightFieldShape *m_hfShape;
   struct QuadInfo {
     hkVector4f m_heights;
     hkUint16 m_shapeTag;
     hkBool32 m_flip;
   } m_quad;
   struct QuadCollector {
-    const hknpHeightFieldShape *shape;
+    const hknpHeightFieldShape *m_obj;
     QuadInfo quad;
     inline const QuadInfo &get(int x, int z) {
-      shape->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag,
+      m_obj->getQuadInfoAt(x, z, &quad.m_heights, &quad.m_shapeTag,
                            &quad.m_flip);
       return quad;
     }
-  } m_collector;
+  } m_eval;
 };
 
 // src: PC_PDB_2019 0x1414fb8e0
@@ -227,9 +227,9 @@ QuadTreeWalker<0, 0>::getNextLeafAabb(const hkAabb &queryAabb,
   while (m_stackSize) {
     const QuadTreeWalkerStackElement &node = (m_stack + m_stackSize)[-1];
     if (!node.m_level) {
-      if (node.m_x < m_shape->m_intSizeX && node.m_z < m_shape->m_intSizeZ) {
+      if (node.m_x < m_hfShape->m_intSizeX && node.m_z < m_hfShape->m_intSizeZ) {
         const QuadTreeWalkerStackElement &leaf = (m_stack + m_stackSize)[-1];
-        const QuadInfo &quad = m_collector.get(leaf.m_x, leaf.m_z);
+        const QuadInfo &quad = m_eval.get(leaf.m_x, leaf.m_z);
         const hkUint16 shapeTag = quad.m_shapeTag;
         --m_stackSize;
         m_quad.m_heights = quad.m_heights;
@@ -243,8 +243,8 @@ QuadTreeWalker<0, 0>::getNextLeafAabb(const hkAabb &queryAabb,
       minY.setBroadcast<1>(m_stack[m_stackSize - 1].m_aabb.m_min);
       maxY.setBroadcast<1>(m_stack[m_stackSize - 1].m_aabb.m_max);
       if (m_stack[static_cast<ptrdiff_t>(m_stackSize) - 1].m_level - 1 >=
-          m_shape->m_minMaxTreeCoarseness)
-        m_shape->getMinMax(
+          m_hfShape->m_minMaxTreeCoarseness)
+        m_hfShape->getMinMax(
             m_stack[static_cast<ptrdiff_t>(m_stackSize) - 1].m_level - 1,
             node.m_x, node.m_z, &minY, &maxY);
       const QuadTreeWalkerStackElement &parent = (m_stack + m_stackSize)[-1];

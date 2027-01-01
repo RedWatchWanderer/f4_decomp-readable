@@ -106,7 +106,7 @@ protected:
   void Free();
 
 public:
-  char *pBuffer;
+  char *BufferA;
   unsigned int uiSize;
 };
 class ScrapStreamer : public ScrapAllocator {
@@ -114,10 +114,10 @@ public:
   ScrapStreamer(unsigned int auiSize) {
     uiSize = auiSize;
     Allocate();
-    pCursor = pBuffer;
+    pLoc = BufferA;
   }
   ~ScrapStreamer() { Free(); }
-  mutable const char *pCursor;
+  mutable const char *pLoc;
   unsigned short usVersion;
 };
 }
@@ -292,9 +292,9 @@ public:
     float fThreshold;
   };
   struct WeatherSound {
-    WeatherSound() : pSound(0), uiType(0) {}
-    BGSSoundDescriptorForm *pSound;
-    unsigned int uiType;
+    WeatherSound() : pSoundForm(0), eType(0) {}
+    BGSSoundDescriptorForm *pSoundForm;
+    unsigned int eType;
   };
   struct WeatherSoundList : BSSimpleList<WeatherSound *> {
     WeatherSoundList(WeatherSound *apItem) {
@@ -549,7 +549,7 @@ bool TESWeather::Load(TESFile *apFile) {
       if (apFile->m_currentform.sFormVersion >= 0x82) {
         BSStreamer::ScrapStreamer streamer(apFile->m_actualChunkSize);
         streamer.usVersion = apFile->m_currentform.sFormVersion;
-        if (apFile->GetChunkData(streamer.pBuffer, apFile->m_actualChunkSize)) {
+        if (apFile->GetChunkData(streamer.BufferA, apFile->m_actualChunkSize)) {
           for (unsigned int i = 0; i < 2; ++i)
             WeatherSpellData[i].LoadFrom(streamer);
         }
@@ -632,7 +632,7 @@ struct ScrapBuffer
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
+    void* BufferA;      // 00
     uint32_t size;   // 08
 };
 
@@ -644,7 +644,7 @@ struct VersionedBuffer
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
@@ -654,9 +654,9 @@ void TESWeather_SpellData_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 bool TESFile_GetChunkDataStructStream_TESWeather_SpellData(SaveSource* a_source, void* a_target)
 {
     VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.size);
     if (bres) {
         TESWeather_SpellData_LoadFrom(a_target, &buffer);
     }
@@ -673,32 +673,32 @@ protected:
     void Free();
 
 public:
-    void* pBuffer;      // 0x00
+    void* BufferA;      // 0x00
     uint32_t uiSize;    // 0x08
 };
 }
 
 // Scrap buffer holding one chunk, read back byte by byte.
-class ChunkStream : public BSStreamer::ScrapAllocator {
+class BSStreamer_ScrapStreamer : public BSStreamer::ScrapAllocator {
 public:
-    ChunkStream(uint32_t auiSize, const uint16_t& arVersion)
+    BSStreamer_ScrapStreamer(uint32_t auiSize, const uint16_t& arVersion)
     {
         uiSize = auiSize;
         Allocate();
-        pCursor = static_cast<const char*>(pBuffer);
+        pLoc = static_cast<const char*>(BufferA);
         usVersion = arVersion;
     }
-    ~ChunkStream() { Free(); }
+    ~BSStreamer_ScrapStreamer() { Free(); }
 
     template <class T>
     void Read(T& arValue)
     {
         char* dest = reinterpret_cast<char*>(&arValue);
         for (uint32_t i = 0; i < sizeof(T); ++i)
-            dest[i] = *pCursor++;
+            dest[i] = *pLoc++;
     }
 
-    const char* pCursor;    // 0x10
+    const char* pLoc;    // 0x10
     uint16_t usVersion;     // 0x18
 };
 
@@ -718,10 +718,10 @@ struct FORM {
     uint32_t form;          // 0x00
     uint32_t length;        // 0x04
     uint32_t flags;         // 0x08
-    uint32_t formID;        // 0x0c
-    uint32_t versionControl;// 0x10
-    uint16_t formVersion;   // 0x14
-    uint16_t vcVersion;     // 0x16
+    uint32_t iFormID;        // 0x0c
+    uint32_t iVersionControl;// 0x10
+    uint16_t sFormVersion;   // 0x14
+    uint16_t sVCVersion;     // 0x16
 };
 
 class TESFile {
@@ -741,8 +741,8 @@ public:
 template <>
 bool TESFile::GetChunkDataStructStream<TESWeather::WeatherSound>(TESWeather::WeatherSound& aStruct)
 {
-    ChunkStream buffer(m_actualChunkSize, m_currentform.formVersion);
-    bool result = GetChunkData(buffer.pBuffer, buffer.uiSize);
+    BSStreamer_ScrapStreamer buffer(m_actualChunkSize, m_currentform.sFormVersion);
+    bool result = GetChunkData(buffer.BufferA, buffer.uiSize);
     if (result) {
         uint32_t formID = 0;
         buffer.Read(formID);

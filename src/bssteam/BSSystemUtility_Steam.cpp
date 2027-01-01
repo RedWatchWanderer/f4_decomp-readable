@@ -35,7 +35,7 @@ template <class T, class U>
 struct CCallResult
 {
     uint8_t  m_auGap08[8];
-    uint64_t m_uHandle10;  // 0x10
+    uint64_t m_hAPICall;  // 0x10
 
     ~CCallResult();
 
@@ -45,11 +45,11 @@ struct CCallResult
 template <class T, class U>
 CCallResult<T, U>::~CCallResult()
 {
-    uint64_t handle = m_uHandle10;
+    uint64_t handle = m_hAPICall;
     if (handle)
     {
         SteamAPI_UnregisterCallResult(this, handle);
-        m_uHandle10 = 0;
+        m_hAPICall = 0;
     }
 }
 
@@ -147,19 +147,19 @@ BSSteamSystemUtility::~BSSteamSystemUtility() throw()
 namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Cancel {
 extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallResult(void* callback, uint64_t call);
 
-struct CallResultHolder
+struct CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t
 {
     uint8_t unknown000[0x10];
-    uint64_t unknown010;
+    uint64_t m_hAPICall;
 };
 
-void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Cancel(CallResultHolder* object)
+void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Cancel(CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t* object)
 {
-    uint64_t callResult = object->unknown010;
+    uint64_t callResult = object->m_hAPICall;
     if (callResult)
     {
         SteamAPI_UnregisterCallResult(object, callResult);
-        object->unknown010 = 0;
+        object->m_hAPICall = 0;
     }
 }
 }   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Cancel
@@ -192,9 +192,9 @@ typedef void (BSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailur
 
 struct CCallResultView {
     void* vtable;                           // 00
-    unsigned char callbackFlags;            // 08
-    int callback;                           // 0c
-    unsigned long long apiCall;             // 10
+    unsigned char m_nCallbackFlags;            // 08
+    int m_iCallback;                           // 0c
+    unsigned long long m_hAPICall;             // 10
     BSSteamSystemUtility* object; // 18
     CallResultFunc func;          // 20
 };
@@ -202,7 +202,7 @@ struct CCallResultView {
 // src: RTTI (slot 1 of CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>; Steamworks CCallResult::Run(void*))
 void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam(CCallResultView* call, void* pvParam)
 {
-    call->apiCall = 0;
+    call->m_hAPICall = 0;
     (call->object->*call->func)(pvParam, false);
 }
 }   // namespace ns_CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_BSSystemUtility_Steam
@@ -214,9 +214,9 @@ typedef void (BSSteamSystemUtility::*CallResultFunc)(void* result, bool ioFailur
 
 struct CCallResultView {
     void* vtable;                           // 00
-    unsigned char callbackFlags;            // 08
-    int callback;                           // 0c
-    unsigned long long apiCall;             // 10
+    unsigned char m_nCallbackFlags;            // 08
+    int m_iCallback;                           // 0c
+    unsigned long long m_hAPICall;             // 10
     BSSteamSystemUtility* object; // 18
     CallResultFunc func;          // 20
 };
@@ -224,8 +224,8 @@ struct CCallResultView {
 // src: RTTI (slot 0 of CCallResult<BSSteamSystemUtility, EncryptedAppTicketResponse_t>; Steamworks CCallResult::Run(void*, bool, SteamAPICall_t))
 void CCallResult_BSSteamSystemUtility_EncryptedAppTicketResponse_t_Run_bool(CCallResultView* call, void* pvParam, bool bIOFailure, unsigned long long hSteamAPICall)
 {
-    if (hSteamAPICall == call->apiCall) {
-        call->apiCall = 0;
+    if (hSteamAPICall == call->m_hAPICall) {
+        call->m_hAPICall = 0;
         (call->object->*call->func)(pvParam, bIOFailure);
     }
 }

@@ -241,7 +241,7 @@ public:
 template <class T, class Alloc, unsigned N> class BSTObjectArena : public Alloc {
 public:
   struct Page {
-    char Buffer[sizeof(T) * N];
+    char cBuffer[sizeof(T) * N];
     Page *pNext;
   };
   class iterator {
@@ -254,7 +254,7 @@ public:
       if (pPos >= reinterpret_cast<char *>(&pPage->pNext)) {
         pPage = pPage->pNext;
         if (pPage)
-          pPos = pPage->Buffer;
+          pPos = pPage->cBuffer;
       }
       return *this;
     }

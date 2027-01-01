@@ -16,9 +16,9 @@ class BSScrapArrayAllocator
 public:
     void Deallocate();
 
-    ScrapHeap* pHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
@@ -30,9 +30,9 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 public:
     BSScrapArray()
     {
-        pHeap = 0;
+        pScrapHeap = 0;
         pBuffer = 0;
-        uiBufferSize = 0;
+        uiAllocSize = 0;
         BSTArrayBase_ctor(this);
     }
     ~BSScrapArray()
@@ -80,7 +80,7 @@ public:
     bool GetSegmentEmpty(uint32_t auiSegment, uint32_t auiSubSegment) const;
     void UpdateDrawData();
 
-    uint32_t GetNumSegments() const { return bSingleSegment ? 1 : uiNumSegments; }
+    uint32_t GetNumSegments() const { return bIgnoreSegments ? 1 : uiNumSegments; }
 
     uint64_t unk00[5];
     uint32_t uiNumDraws;
@@ -88,7 +88,7 @@ public:
     uint64_t unk30;
     uint32_t uiSegToZeroMap;
     uint8_t bSegmentsChanged;
-    bool bSingleSegment;      // 3d
+    bool bIgnoreSegments;      // 3d
 };
 
 class BSGeometry;

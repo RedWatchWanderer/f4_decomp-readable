@@ -45,10 +45,10 @@ namespace ns_BSFaceGenUtils_CopyOutHeadParts_ctor {
 
 // A dynamic array with the scrap allocator: data at 0, capacity at 0x10 and
 // the shared size bookkeeping at 0x18.
-struct ScrapArray {
-    void* data;         // 0x00
-    uint64_t data08;    // 0x08
-    uint32_t capacity;  // 0x10
+struct BSScrapArray_BGSHeadPart_ptr {
+    void* pScrapHeap;         // 0x00
+    uint64_t pBuffer;    // 0x08
+    uint32_t uiAllocSize;  // 0x10
     uint32_t data14;    // 0x14
     BSTArrayBase base;  // 0x18
 };
@@ -61,14 +61,14 @@ struct CopyOutHeadParts {
 void BSTArrayBase_SetAllocSize(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor* functor,
                    uint32_t capacity, uint32_t needed, uint32_t itemSize);
 
-CopyOutHeadParts* BSFaceGenUtils_CopyOutHeadParts_ctor(CopyOutHeadParts* self, ScrapArray* arInto, uint32_t auiNeededSpace)
+CopyOutHeadParts* BSFaceGenUtils_CopyOutHeadParts_ctor(CopyOutHeadParts* self, BSScrapArray_BGSHeadPart_ptr* arInto, uint32_t auiNeededSpace)
 {
     self->rIntoArray = arInto;
 
     uint32_t needed = arInto->base.size + auiNeededSpace;
-    if (needed > arInto->capacity) {
+    if (needed > arInto->uiAllocSize) {
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)arInto);
-        BSTArrayBase_SetAllocSize(&arInto->base, &functor, arInto->capacity, needed, 8);
+        BSTArrayBase_SetAllocSize(&arInto->base, &functor, arInto->uiAllocSize, needed, 8);
     }
     return self;
 }
@@ -104,7 +104,7 @@ struct PointerScrapArray : BSScrapArrayAllocator {
 
 // Something that collects pointers into a scrap array it does not own.
 struct PointerCollector {
-    PointerScrapArray* m_array;
+    PointerScrapArray* rIntoArray;
 
     uint32_t BSFaceGenUtils_CopyOutHeadParts_operator_call(void* a_item);
 };
@@ -113,7 +113,7 @@ struct PointerCollector {
 // the caller goes on to the next item.
 uint32_t PointerCollector::BSFaceGenUtils_CopyOutHeadParts_operator_call(void* apThing)
 {
-    m_array->Push(apThing);
+    rIntoArray->Push(apThing);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSFaceGenUtils_CopyOutHeadParts_operator_call

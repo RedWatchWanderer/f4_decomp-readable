@@ -104,7 +104,7 @@ struct IMovementControllerRegisterInterface
 struct MovementAgentActorAvoider
 {
     uint8_t unknown000[0x38];   // 0x00
-    IMovementControllerRegisterInterface* target;    // 0x38
+    IMovementControllerRegisterInterface* pRegisterInterface;    // 0x38
 
     void Reset();
 };
@@ -112,9 +112,9 @@ struct MovementAgentActorAvoider
 // src: RTTI (MovementAgentActorAvoider, virtual function slot 10)
 void MovementAgentActorAvoider::Reset()
 {
-    if (this->target != NULL) {
-        this->target->UnregisterInterface(IMovementQueryActorAvoidance_TypeString);
-        this->target = NULL;
+    if (this->pRegisterInterface != NULL) {
+        this->pRegisterInterface->UnregisterInterface(IMovementQueryActorAvoidance_TypeString);
+        this->pRegisterInterface = NULL;
     }
 }
 }   // namespace ns_MovementAgentActorAvoider_UnregisterWithController
@@ -165,8 +165,8 @@ public:
     uint64_t AvoidActorsA_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint32_t actorHandle;
+    uint64_t Priority;
+    uint32_t eState;
 
     void Init(const IMovementParameters& source);
 };
@@ -176,7 +176,7 @@ void MovementAgentActorAvoider::Init(const IMovementParameters& arInitStream)
 {
     uint32_t handle;
     arInitStream.DoRead(handle);
-    actorHandle = handle;
+    eState = handle;
 }
 }   // namespace ns_MovementAgentActorAvoider_Init
 
@@ -322,7 +322,7 @@ void MovementAgentActorAvoider_UpdateLargeDelta(MovementAgentActorAvoider*)
 struct RenderResource
 {
     virtual ~RenderResource();
-    long references;
+    long uiRefCount;
 };
 
 struct ResourcePtr
@@ -335,9 +335,9 @@ struct ResourcePtr
         if (replacement != previous)
         {
             if (replacement)
-                _InterlockedIncrement(&replacement->references);
+                _InterlockedIncrement(&replacement->uiRefCount);
             resource = replacement;
-            if (previous && !_InterlockedDecrement(&previous->references))
+            if (previous && !_InterlockedDecrement(&previous->uiRefCount))
                 delete previous;
         }
     }
@@ -363,7 +363,7 @@ namespace ns_MovementAgentActorAvoider_PathManagerUpdate {
 class MovementActorAvoidanceParameters {
 public:
   char pad0[0x18];
-  unsigned Flags;
+  unsigned uiFlags;
 };
 
 extern MovementActorAvoidanceParameters &BSPathingRequest_QActorAvoidanceParameters(BSPathingRequest *self) throw();
@@ -484,7 +484,7 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
                                                   MovementPathManagerAgentReturnData &arReturnData) {
   arReturnData.eResult = MovementPathManagerAgentReturnData::CONTINUE_PATHING;
   if (bUseActorAvoidanceSC_uValue_str && eState == STATE_NONE) {
-    if (spRequest && (BSPathingRequest_QActorAvoidanceParameters(spRequest).Flags & 3) == 1)
+    if (spRequest && (BSPathingRequest_QActorAvoidanceParameters(spRequest).uiFlags & 3) == 1)
       return;
     UpdateAvoidActors(arUpdateData.fTimeDelta);
     IMovementQueryPathFollowing *ppathFollowing =
@@ -568,9 +568,9 @@ void MovementAgentActorAvoider_ClearPath(MovementAgentActorAvoider* self)
 
 // @f4 0x142544680  bspathfinding/MovementAgentActorAvoider.cpp:698
 namespace ns_MovementAgentActorAvoider_AreActorsToAvoidCloseBy {
-struct Point {
+struct NiPoint3 {
   float x, y, z;
-  float DistanceSquared(const Point &p) const {
+  float DistanceSquared(const NiPoint3 &p) const {
     float dx = x - p.x, dy = y - p.y, dz = z - p.z;
     return dx * dx + dy * dy + dz * dz;
   }
@@ -578,7 +578,7 @@ struct Point {
 struct IMovementState;
 struct MotionQueries {
   void (*baseMethods[3])();
-  void (*getPosition)(IMovementState *, Point &);
+  void (*getPosition)(IMovementState *, NiPoint3 &);
   void (*movementMethods[7])();
   float (*getRadius)(IMovementState *);
 };
@@ -586,7 +586,7 @@ struct IMovementState {
   MotionQueries *queries;
 };
 struct AvoidanceObstacle {
-  Point position;
+  NiPoint3 position;
   float motion[9];
   float radius;
   float parameters[3];
@@ -616,7 +616,7 @@ bool MovementAgentActorAvoider_AreActorsToAvoidCloseBy(AvoidanceQuery *query, fl
         reinterpret_cast<MovementAgentActorAvoider *>(
             reinterpret_cast<char *>(query) -
             offsetof(MovementAgentActorAvoider, query));
-    Point location;
+    NiPoint3 location;
     avoider->actor->queries->getPosition(avoider->actor, location);
     float radius = avoider->actor->queries->getRadius(avoider->actor);
 
@@ -732,7 +732,7 @@ struct MovementAgentActorAvoider
 {
     uint8_t collectionState[0x40];
     uint64_t spRequest;
-    RecordArray records;
+    RecordArray AvoidActorsA;
     MovementAvoidancePriority Priority;
     uint32_t eState;
 
@@ -744,9 +744,9 @@ void MovementAgentActorAvoider::MovementAgentActorAvoider_LoadGame(BSPathingStre
     arStream.dispatch[BSPathingStreamRead::ReadIdentifier](&arStream, &spRequest);
     uint32_t count;
     arStream.dispatch[BSPathingStreamRead::ReadCount](&arStream, &count);
-    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(&records, count);
+    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(&AvoidActorsA, count);
     for (uint32_t index = 0; index < count; ++index)
-        AvoidActorInfo_Read(&records.entries[index], &arStream);
+        AvoidActorInfo_Read(&AvoidActorsA.entries[index], &arStream);
     MovementAvoidancePriority_Read(&Priority, &arStream);
     arStream.dispatch[BSPathingStreamRead::ReadCount](&arStream, &count);
     eState = count;
@@ -755,24 +755,24 @@ void MovementAgentActorAvoider::MovementAgentActorAvoider_LoadGame(BSPathingStre
 
 // @f4 0x1425453b0  bspathfinding/MovementAgentActorAvoider.cpp:474
 namespace ns_FindAvoidInfoByNumericID {
-struct Record
+struct AvoidActorInfo
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
-    unsigned int unk18;
-    unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
+    unsigned int CurrentLocation_x;
+    unsigned int CurrentLocation_y;
+    unsigned int CurrentLocation_z;
+    unsigned int AvoidNodeLocation_x;
+    unsigned int AvoidNodeLocation_y;
+    unsigned int AvoidNodeLocation_z;
+    unsigned int MovementDirection_x;
+    unsigned int MovementDirection_y;
+    unsigned int MovementDirection_z;
+    unsigned int Priority_iPriority;
+    unsigned int Priority_iTieBreaker;
+    unsigned int iActorID;
 };
-bool FindAvoidInfoByNumericID(const Record* arInfo, unsigned int auiActorID)
+bool FindAvoidInfoByNumericID(const AvoidActorInfo* arInfo, unsigned int auiActorID)
 {
-    return arInfo->unk2c == auiActorID;
+    return arInfo->iActorID == auiActorID;
 }
 }   // namespace ns_FindAvoidInfoByNumericID
 
@@ -790,26 +790,26 @@ struct ObstacleKey {
 };
 
 struct MovementRecord {
-    MovementPoint position;
-    MovementPoint avoidanceDirection;
-    MovementPoint direction;
-    ObstacleKey obstacle;
-    unsigned actorHandle;
-    float parameter;
-    float elapsed;
-    float threshold;
-    unsigned char flags;
+    MovementPoint CurrentLocation;
+    MovementPoint AvoidNodeLocation;
+    MovementPoint MovementDirection;
+    ObstacleKey Priority;
+    unsigned iActorID;
+    float fActorRadius;
+    float fTimeSinceLastCheck;
+    float fMovementSpeed;
+    unsigned char bTriggerRepath;
 };
 
-struct MovementRecordStorage {
-    void *allocator;
-    MovementRecord *data;
+struct BSTArray_AvoidActorInfo_BSScrapArrayAllocator {
+    void *pScrapHeap;
+    MovementRecord *pBuffer;
 };
 
 // src: reasoned from the movement avoidance update and array insertion
-void ConstructAllocatedMovementAvoidanceRecords(MovementRecordStorage *storage, unsigned aiStartIndex, unsigned aiCount,
+void ConstructAllocatedMovementAvoidanceRecords(BSTArray_AvoidActorInfo_BSScrapArrayAllocator *storage, unsigned aiStartIndex, unsigned aiCount,
                                        const MovementRecord &aP0) {
-    MovementRecord *ploc = storage->data + aiStartIndex;
+    MovementRecord *ploc = storage->pBuffer + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++ploc)
         new (ploc) MovementRecord(aP0);
 }
@@ -829,15 +829,15 @@ struct ObstacleKey {
 };
 
 struct MovementRecord {
-    MovementPoint position;
-    MovementPoint avoidanceDirection;
-    MovementPoint direction;
-    ObstacleKey obstacle;
-    unsigned actorHandle;
-    float parameter;
-    float elapsed;
-    float threshold;
-    unsigned char flags;
+    MovementPoint CurrentLocation;
+    MovementPoint AvoidNodeLocation;
+    MovementPoint MovementDirection;
+    ObstacleKey Priority;
+    unsigned iActorID;
+    float fActorRadius;
+    float fTimeSinceLastCheck;
+    float fMovementSpeed;
+    unsigned char bTriggerRepath;
 };
 
 // src: reasoned from the movement avoidance update and array insertion
@@ -953,12 +953,12 @@ struct Elem
     char data[0x40];
 };
 
-struct Array
+struct BSTArray_AvoidActorInfo
 {
-    Elem* data;       // 0x00
-    uint32_t capacity;          // 0x08
+    Elem* pBuffer;       // 0x00
+    uint32_t iAllocSize;          // 0x08
     uint32_t pad0c;
-    uint32_t size;              // 0x10
+    uint32_t iSize;              // 0x10
 };
 
 class BSPathingStreamWrite
@@ -970,17 +970,17 @@ public:
     virtual void v3();
     virtual void Reserve(uint32_t count);
 public:
-    bool Write(Array* array);
+    bool Write(BSTArray_AvoidActorInfo* array);
 };
 
 void AvoidActorInfo_Write(Elem* element, BSPathingStreamWrite* stream);
 
-bool BSPathingStreamWrite::Write(Array* arVal)
+bool BSPathingStreamWrite::Write(BSTArray_AvoidActorInfo* arVal)
 {
-    uint32_t count = arVal->size;
+    uint32_t count = arVal->iSize;
     Reserve(count);
     for (uint32_t i = 0; i < count; ++i)
-        AvoidActorInfo_Write(&arVal->data[i], this);
+        AvoidActorInfo_Write(&arVal->pBuffer[i], this);
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator
@@ -1199,23 +1199,23 @@ RecordArray* BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ctor(RecordArray* sel
 
 // @f4 0x142546120
 namespace ns_BSScrapArray_AvoidActorInfo_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_AvoidActorInfo {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_AvoidActorInfo_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_AvoidActorInfo* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_AvoidActorInfo_dtor()
+void BSScrapArray_AvoidActorInfo::BSScrapArray_AvoidActorInfo_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1225,23 +1225,23 @@ void AllocatorArray::BSScrapArray_AvoidActorInfo_dtor()
 
 // @f4 0x142546150  bscore/BSTArray.inl:155
 namespace ns_BSTArray_AvoidActorInfo_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_AvoidActorInfo_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_AvoidActorInfo_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_AvoidActorInfo_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_dtor()
+void BSTArray_AvoidActorInfo_BSScrapArrayAllocator::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1517,8 +1517,8 @@ uint32_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvo
 // Stand-in (Q5 flagged until include/ has the class): owner with a BSTArrayBase subobject at +0x10.
 class Coll {
 public:
-    void* unk00;        // +0x00
-    uint32_t f08;       // +0x08
+    void* pBuffer;        // +0x00
+    uint32_t iAllocSize;       // +0x08
     uint32_t unk0c;     // +0x0c
     BSTArrayBase f10;   // +0x10
 
@@ -1530,7 +1530,7 @@ extern void BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ConstructDefaultItems(
 uint32_t Coll::BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider_2()
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)this);
-    uint32_t r = f10.AddUninitialized(functor, f08, 0x40);
+    uint32_t r = f10.AddUninitialized(functor, iAllocSize, 0x40);
     if (r != 0xFFFFFFFFu) {
         BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_ConstructDefaultItems(this, r, 1);
     }
@@ -1542,33 +1542,33 @@ extern "C" void* BSTObjectArena_Reserve_ObstacleMovingSphere(void* self);
 
 struct Cls {
     uint8_t unk00[0x38];
-    uint32_t unk38;
+    uint32_t Size;
 };
 
 struct Data {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    uint32_t SphereData_Center_x;
+    uint32_t SphereData_Center_y;
+    uint32_t SphereData_Center_z;
+    uint32_t SphereData_fRadius;
+    uint32_t SphereData_Velocity_x;
+    uint32_t SphereData_Velocity_y;
+    uint32_t SphereData_Velocity_z;
 };
 
 extern "C" uint32_t BSTObjectArena_Add_ObstacleMovingSphere(Cls* self, Data* arElem)
 {
     uint32_t* dst = static_cast<uint32_t*>(BSTObjectArena_Reserve_ObstacleMovingSphere(self));
     if (dst != nullptr) {
-        dst[0] = arElem->unk00;
-        dst[1] = arElem->unk04;
-        dst[2] = arElem->unk08;
-        dst[3] = arElem->unk0c;
-        dst[4] = arElem->unk10;
+        dst[0] = arElem->SphereData_Center_x;
+        dst[1] = arElem->SphereData_Center_y;
+        dst[2] = arElem->SphereData_Center_z;
+        dst[3] = arElem->SphereData_fRadius;
+        dst[4] = arElem->SphereData_Velocity_x;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        dst[5] = arElem->unk14;
-        dst[6] = arElem->unk18;
+        dst[5] = arElem->SphereData_Velocity_y;
+        dst[6] = arElem->SphereData_Velocity_z;
     }
-    return self->unk38 - 1;
+    return self->Size - 1;
 }
 
 // @f4 0x1425466e0  bscore/BSTArray.inl:731
@@ -1669,32 +1669,32 @@ extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
 struct AvoidActorInfo
 {
-    NiPoint3 kPos;
-    NiPoint3 kVelocity;
+    NiPoint3 CurrentLocation;
+    NiPoint3 AvoidNodeLocation;
     char pad18[0xc];
-    unsigned int uiHandle;   // +0x24
+    unsigned int Priority_iPriority;   // +0x24
     void* pActor;            // +0x28
-    unsigned int uiFlags;    // +0x30
-    float fDistance;         // +0x34
-    unsigned int uiPad38;    // +0x38
-    bool bAvoid;             // +0x3c
-    AvoidActorInfo() : kPos(NiPoint3_ZERO), kVelocity(NiPoint3_ZERO), uiHandle(0xFFFFFFFF), pActor(0), uiFlags(0), fDistance(3.402823466e+38f), uiPad38(0), bAvoid(false) {}
+    unsigned int fActorRadius;    // +0x30
+    float fTimeSinceLastCheck;         // +0x34
+    unsigned int fMovementSpeed;    // +0x38
+    bool bTriggerRepath;             // +0x3c
+    AvoidActorInfo() : CurrentLocation(NiPoint3_ZERO), AvoidNodeLocation(NiPoint3_ZERO), Priority_iPriority(0xFFFFFFFF), pActor(0), fActorRadius(0), fTimeSinceLastCheck(3.402823466e+38f), fMovementSpeed(0), bTriggerRepath(false) {}
 };
 
-struct AvoidActorArray
+struct BSTArray_AvoidActorInfo_BSScrapArrayAllocator
 {
-    void* pHeap;
-    AvoidActorInfo* pData;
-    unsigned int uiCapacity;
+    void* pScrapHeap;
+    AvoidActorInfo* pBuffer;
+    unsigned int uiAllocSize;
     unsigned int pad14;
-    unsigned int uiSize;
+    unsigned int iSize;
 
     void BSTArray_AvoidActorInfo_BSScrapArrayAllocator_ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount);
 };
 
-void AvoidActorArray::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_AvoidActorInfo_BSScrapArrayAllocator::BSTArray_AvoidActorInfo_BSScrapArrayAllocator_ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
 {
-    AvoidActorInfo* ploc = pData + aiStartIndex;
+    AvoidActorInfo* ploc = pBuffer + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i, ++ploc)
         new (ploc) AvoidActorInfo();
 }
@@ -1963,24 +1963,24 @@ struct Block
 struct Pool
 {
     unsigned char pad_0[0x10];
-    Block** tail;
-    Block* current;
-    Block* recycled;
-    unsigned char* cursor;
-    Block* first;
-    unsigned int allocCount;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    unsigned char* pCurrAddPos;
+    Block* pCurrHeadPos;
+    unsigned int Size;
 };
 
 // src: reasoned name
 void* PoolAlloc(Pool* pool)
 {
-    Block* block = pool->current;
-    if (block == 0 || pool->cursor == block->data + 0x380)
+    Block* block = pool->pCurr;
+    if (block == 0 || pool->pCurrAddPos == block->data + 0x380)
     {
-        Block* fresh = pool->recycled;
+        Block* fresh = pool->pAvail;
         if (fresh != 0)
         {
-            pool->recycled = fresh->next;
+            pool->pAvail = fresh->next;
         }
         else
         {
@@ -1990,20 +1990,20 @@ void* PoolAlloc(Pool* pool)
         {
             Block** link = &fresh->next;
             *link = 0;
-            Block** oldTail = pool->tail;
+            Block** oldTail = pool->ppTail;
             *oldTail = fresh;
-            pool->tail = link;
+            pool->ppTail = link;
         }
-        pool->current = fresh;
-        pool->cursor = fresh->data;
-        if (pool->first == 0)
+        pool->pCurr = fresh;
+        pool->pCurrAddPos = fresh->data;
+        if (pool->pCurrHeadPos == 0)
         {
-            pool->first = fresh;
+            pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->cursor;
-    ++pool->allocCount;
-    pool->cursor = result + 0x1c;
+    unsigned char* result = pool->pCurrAddPos;
+    ++pool->Size;
+    pool->pCurrAddPos = result + 0x1c;
     return result;
 }
 
@@ -2263,18 +2263,18 @@ struct SavedRecord
 
 struct SavedRecordArray
 {
-	SavedRecord* data;  // 00
-	uint32_t capacity;  // 08
+	SavedRecord* pBuffer;  // 00
+	uint32_t iAllocSize;  // 08
 	uint32_t unk0C;     // 0C
-	uint32_t size;      // 10
+	uint32_t iSize;      // 10
 };
 
 bool BSPathingStream_Trait_Write_AvoidActorInfo(SaveStream* a_stream, SavedRecordArray* a_records)
 {
-	uint32_t isize = a_records->size;
+	uint32_t isize = a_records->iSize;
 	a_stream->DoWrite(isize);
 	for (uint32_t i = 0; i < isize; ++i)
-		a_records->data[i].AvoidActorInfo_Write(a_stream);
+		a_records->pBuffer[i].AvoidActorInfo_Write(a_stream);
 	return true;
 }
 

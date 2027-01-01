@@ -17,9 +17,9 @@ namespace hkString
 
 struct hkSingletonInitNode
 {
-    char const * name;
+    char const * m_name;
     unsigned char unknown008[0x8];
-    hkSingletonInitNode* next;
+    hkSingletonInitNode* m_next;
 
     hkSingletonInitNode* findByName(char const * targetName);
 };
@@ -29,10 +29,10 @@ hkSingletonInitNode* hkSingletonInitNode::findByName(char const * targetName)
     hkSingletonInitNode* node = this;
     do
     {
-        char const * name = node->name;
+        char const * name = node->m_name;
         if (name != NULL && hkString::strCmp(targetName, name) == 0)
             return node;
-        node = node->next;
+        node = node->m_next;
     } while (node != NULL);
     return NULL;
 }

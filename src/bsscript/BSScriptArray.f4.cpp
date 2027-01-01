@@ -19,7 +19,7 @@ public:
         AutoScrapBuffer(size_t aSize, size_t aAlignment);
         ~AutoScrapBuffer();
 
-        void* pBuffer;
+        void* pPtr;
     };
 };
 
@@ -70,7 +70,7 @@ void BSScript::Array::CastToString(char* asBuffer, unsigned int auiBufferSize, b
         char* pOut = asBuffer + 1;
 
         MemoryManager::AutoScrapBuffer elementBufferMemory(auiBufferSize, 8);
-        char* pElementBuffer = static_cast<char*>(elementBufferMemory.pBuffer);
+        char* pElementBuffer = static_cast<char*>(elementBufferMemory.pPtr);
 
         bool bTruncated = false;
         for (uint32_t i = 0; i < ElementsA.QSize() && !bTruncated; ++i) {
@@ -210,7 +210,7 @@ class IVirtualMachine;
 
 class Variable {
 public:
-    Variable() { kValue.p = 0; }
+    Variable() { uiValue.p = 0; }
     ~Variable() { Cleanup(); }
 
     Variable& operator=(const Variable& arOther) {
@@ -218,7 +218,7 @@ public:
         return *this;
     }
 
-    const TypeInfo& GetType() const { return kType; }
+    const TypeInfo& GetType() const { return VarType; }
     const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& AsObjectReference() const;
     void FromObject(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& arObject);
     bool ReadVariable(const BSStorage& arStorage, const IVMSaveLoadInterface& aSaveLoadInterface, IVirtualMachine& arVM, bool& arbDataValid);
@@ -227,14 +227,14 @@ private:
     void Assign(const Variable& arOther);
     void Cleanup();
 
-    TypeInfo kType;   // 00
+    TypeInfo VarType;   // 00
     union {
         int i;
         unsigned int u;
         float f;
         bool b;
         void* p;
-    } kValue;         // 08
+    } uiValue;         // 08
 };
 
 class IVirtualMachine {
@@ -509,28 +509,28 @@ struct FunctorImpl {
     void* callback;
 };
 
-struct ThreadScrapFunction {
+struct BSTThreadScrapFunction_void_BSFixedString {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* impl;
+    void* Functor__Impl;
 };
 
 struct Variable {
-    uint64_t unk00;
-    uint64_t unk08;
-    void BSScript_Variable_DumpToLogIfObjIs(void* logger, void* condFunc, ThreadScrapFunction& reportFunc);
+    uint64_t VarType;
+    uint64_t uiValue;
+    void BSScript_Variable_DumpToLogIfObjIs(void* logger, void* condFunc, BSTThreadScrapFunction_void_BSFixedString& reportFunc);
 };
 
 struct TypeInfo {
-    uint64_t unk00;
+    uint64_t uData;
     uint32_t BSScript_TypeInfo_GetRawType() const;
 };
 
 struct Array {
     uint64_t unk00;
     TypeInfo ElementType;
-    BSSpinLock lock;
+    BSSpinLock ElementsLock;
     Variable* ElementsA_pBuffer;
     uint64_t unk20;
     uint32_t ElementsA_iSize;
@@ -549,7 +549,7 @@ void Array::DumpToLogIfObjIs(void* arLogger, void* aPredicate, void* aNameGenera
     FunctorImpl lambda;
     lambda.index = &curVar;
     lambda.callback = aNameGenerator;
-    BSAutoLock<BSSpinLock> autoLock(lock);
+    BSAutoLock<BSSpinLock> autoLock(ElementsLock);
     for (; curVar < ElementsA_iSize; ++curVar)
     {
         lambda.vtable = (void**)&std_Func_impl_vftable_lambda_2f5407eb;
@@ -561,10 +561,10 @@ void Array::DumpToLogIfObjIs(void* arLogger, void* aPredicate, void* aNameGenera
             *impl = lambda;
         else
             impl = 0;
-        ThreadScrapFunction func;
-        func.impl = impl;
+        BSTThreadScrapFunction_void_BSFixedString func;
+        func.Functor__Impl = impl;
         ElementsA_pBuffer[curVar].BSScript_Variable_DumpToLogIfObjIs(arLogger, aPredicate, func);
-        FunctorImpl* held = (FunctorImpl*)func.impl;
+        FunctorImpl* held = (FunctorImpl*)func.Functor__Impl;
         if (held)
             ((void (__cdecl *)(void*, bool))held->vtable[4])(held, held != (void*)&func);
     }

@@ -12,7 +12,7 @@ using namespace DirectX;
 class NiMatrix3
 {
 public:
-    NiPoint3A entry[3]; // three aligned matrix rows
+    NiPoint3A m_pEntry[3]; // three aligned matrix rows
 };
 
 class NiTransform
@@ -37,9 +37,9 @@ public:
     {
         XMVECTOR vTranslateScale = _mm_load_ps(&arTransform.m_Translate.x);
         XMVECTOR vScale = XMVectorSplatW(vTranslateScale);
-        return XMMATRIX(XMVectorMultiply(_mm_load_ps(&arTransform.m_Rotate.entry[0].x), vScale),
-                        XMVectorMultiply(_mm_load_ps(&arTransform.m_Rotate.entry[1].x), vScale),
-                        XMVectorMultiply(_mm_load_ps(&arTransform.m_Rotate.entry[2].x), vScale),
+        return XMMATRIX(XMVectorMultiply(_mm_load_ps(&arTransform.m_Rotate.m_pEntry[0].x), vScale),
+                        XMVectorMultiply(_mm_load_ps(&arTransform.m_Rotate.m_pEntry[1].x), vScale),
+                        XMVectorMultiply(_mm_load_ps(&arTransform.m_Rotate.m_pEntry[2].x), vScale),
                         XMVectorOrInt(XMVectorAndInt(vTranslateScale, DirectX_g_XMMask3), DirectX_g_XMIdentityR3));
     }
 };

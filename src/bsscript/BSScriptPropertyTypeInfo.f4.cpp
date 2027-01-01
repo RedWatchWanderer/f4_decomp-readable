@@ -325,7 +325,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable();
 
         Variable& operator=(const Variable& arOther)
@@ -336,18 +336,18 @@ namespace BSScript
 
         const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& AsObjectReference() const;
 
-        TypeInfo::RawType GetRawType() const { return kType.GetRawType(); }
+        TypeInfo::RawType GetRawType() const { return VarType.GetRawType(); }
         bool IsNoneObject() const
         {
-            TypeInfo::RawType eRawType = kType.GetRawType();
-            return eRawType == TypeInfo::kNone || ((kType.IsArray() || eRawType == TypeInfo::kObject || eRawType == TypeInfo::kVar || eRawType == TypeInfo::kStruct) && !kValue.p);
+            TypeInfo::RawType eRawType = VarType.GetRawType();
+            return eRawType == TypeInfo::kNone || ((VarType.IsArray() || eRawType == TypeInfo::kObject || eRawType == TypeInfo::kVar || eRawType == TypeInfo::kStruct) && !uiValue.p);
         }
 
     private:
         void Assign(const Variable& arOther);
 
     public:
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -355,7 +355,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 
     template <class T>
@@ -375,7 +375,7 @@ namespace BSScript
     class StackFrame
     {
     public:
-        Stack* pParent;      // 00
+        Stack* rkParent;      // 00
         uint8_t pad08[0x28 - 0x08];
         Variable kSelf;      // 28
     };
@@ -603,7 +603,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable();
 
         Variable& operator=(const Variable& arOther)
@@ -614,18 +614,18 @@ namespace BSScript
 
         const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& AsObjectReference() const;
 
-        TypeInfo::RawType GetRawType() const { return kType.GetRawType(); }
+        TypeInfo::RawType GetRawType() const { return VarType.GetRawType(); }
         bool IsNoneObject() const
         {
-            TypeInfo::RawType eRawType = kType.GetRawType();
-            return eRawType == TypeInfo::kNone || ((kType.IsArray() || eRawType == TypeInfo::kObject || eRawType == TypeInfo::kVar || eRawType == TypeInfo::kStruct) && !kValue.p);
+            TypeInfo::RawType eRawType = VarType.GetRawType();
+            return eRawType == TypeInfo::kNone || ((VarType.IsArray() || eRawType == TypeInfo::kObject || eRawType == TypeInfo::kVar || eRawType == TypeInfo::kStruct) && !uiValue.p);
         }
 
     private:
         void Assign(const Variable& arOther);
 
     public:
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -633,7 +633,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 
     template <class T>
@@ -653,7 +653,7 @@ namespace BSScript
     class StackFrame
     {
     public:
-        Stack* pParent;      // 00
+        Stack* rkParent;      // 00
         uint8_t pad08[0x28 - 0x08];
         Variable kSelf;      // 28
     };
@@ -723,7 +723,7 @@ BSScript::IFunction::CallResult BSScript::Internal::AutoPropSetFunction::Call(co
     if (TypeTraits<BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> >::TypeMatches(pframe->kSelf, arkVM) && !pframe->kSelf.IsNoneObject())
     {
         const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& spobject = pframe->kSelf.AsObjectReference();
-        const Variable& rvalue = pframe->pParent->GetStackFrameVariable(pframe, 0, 0);
+        const Variable& rvalue = pframe->rkParent->GetStackFrameVariable(pframe, 0, 0);
         spobject->GetVariable(uiVarIndex) = rvalue;
         bsuccess = true;
     }

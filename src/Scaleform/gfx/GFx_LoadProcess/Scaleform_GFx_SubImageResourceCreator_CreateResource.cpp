@@ -126,7 +126,7 @@ public:
 class ResourceHandle
 {
 public:
-    unsigned int Type;
+    unsigned int HType;
     unsigned char reserved[4];
     Resource* pResource;
     Resource* GetResource(const ResourceBinding* pBinding) const;
@@ -156,7 +156,7 @@ bool SubImageResourceCreator::CreateResource(void* hdata, ResourceBindData* pbin
     if (!pImage)
     {
         ResourceHandle rh;
-        rh.Type = 0;
+        rh.HType = 0;
         rh.pResource = 0;
         ResourceId id(data->SourceId);
         ResourceBindingStage1* stage1 = static_cast<ResourceBindingStage1*>(pbindData->pBinding->pStage1);
@@ -166,7 +166,7 @@ bool SubImageResourceCreator::CreateResource(void* hdata, ResourceBindData* pbin
         Resource* pResource = rh.GetResource(pbindData->pBinding);
         if (pResource && (pResource->GetResourceTypeCode() & 0xff00) == 0x100)
             pImage = static_cast<ImageResource*>(pResource);
-        if (rh.Type == 0 && rh.pResource)
+        if (rh.HType == 0 && rh.pResource)
             rh.pResource->Release();
     }
 

@@ -49,7 +49,7 @@ namespace ns_CompanionListener_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -61,11 +61,11 @@ bool CompanionListener_lambda_4b841932_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -156,11 +156,11 @@ namespace ns_CompanionListener_EndCompanionCommandState {
 struct BSHandleRefObject {
 	virtual void Destroy();
 	virtual void DeleteThis();
-	volatile long refCount;
-	void IncRef() { _InterlockedIncrement(&refCount); }
+	volatile long m_uiRefCount;
+	void IncRef() { _InterlockedIncrement(&m_uiRefCount); }
 	void DecRef()
 	{
-		if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+		if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
 			DeleteThis();
 	}
 };
@@ -338,7 +338,7 @@ namespace ns_CompanionListener_lambda_300d56f4_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -350,11 +350,11 @@ bool CompanionListener_lambda_300d56f4_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -410,7 +410,7 @@ namespace ns_CompanionListener_lambda_8b5f5f1d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -422,11 +422,11 @@ bool CompanionListener_lambda_8b5f5f1d_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -756,18 +756,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A00730 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_CompanionMenuEnabled {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A00730();
+    BSTEventSource_CompanionMenuEnabled();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A00730::LockedLists140A00730() : flag(false)
+BSTEventSource_CompanionMenuEnabled::BSTEventSource_CompanionMenuEnabled() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_CompanionMenuEnabled_ctor
@@ -830,9 +830,9 @@ struct ManagedArray
 struct ArrayBundle
 {
     void* owner;
-    ManagedArray primary;
-    ManagedArray secondary;
-    ManagedArray deferred;
+    ManagedArray pSinksA;
+    ManagedArray pPendingRegistersA;
+    ManagedArray pPendingUnregistersA;
 
     __forceinline ~ArrayBundle() throw() {}
     void BSTEventSource_CompanionMenuEnabled_dtor();
@@ -957,21 +957,21 @@ namespace ns_BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent {
 struct BSSpinLock
 {
     uint32_t OwningThread;
-    volatile long depth;
+    volatile long uiLockCount;
 
     void Release()
     {
-        const long previousDepth = depth;
+        const long previousDepth = uiLockCount;
         const long remaining = previousDepth - 1;
         if (remaining == 0)
         {
             OwningThread = remaining;
             _mm_mfence();
-            _InterlockedCompareExchange(&depth, remaining, previousDepth);
+            _InterlockedCompareExchange(&uiLockCount, remaining, previousDepth);
         }
         else
         {
-            _InterlockedDecrement(&depth);
+            _InterlockedDecrement(&uiLockCount);
         }
     }
 };
@@ -995,13 +995,13 @@ struct LockScope
     }
 };
 
-struct StateChange
+struct CompanionMenuEnabled
 {
-    uint8_t state;
-    bool hasState;
+    uint8_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 
-    StateChange() : hasState(false) {}
-    explicit StateChange(uint8_t state) : state(state), hasState(true) {}
+    CompanionMenuEnabled() : OptionalValue_hasValue(false) {}
+    explicit CompanionMenuEnabled(uint8_t state) : OptionalValue_AlignedBuffer(state), OptionalValue_hasValue(true) {}
 };
 
 struct EventSource;
@@ -1025,7 +1025,7 @@ extern GlobalEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Co
 extern EventRegistry* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 GlobalEventSource* BSTGlobalEvent_EventSource_CompanionMenuEnabled_ctor(GlobalEventSource* source, void* sinks);
-void BSTEventSource_CompanionMenuEnabled_Notify(EventSource* source, const StateChange& change);
+void BSTEventSource_CompanionMenuEnabled_Notify(EventSource* source, const CompanionMenuEnabled& change);
 
 inline GlobalEventSource* GetEventSource()
 {
@@ -1034,28 +1034,28 @@ inline GlobalEventSource* GetEventSource()
     return BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
 }
 
-struct StatePublisher
+struct BSTValueEventSource_CompanionMenuEnabled
 {
     void* dispatch;
-    uint8_t state;
-    bool hasState;
-    BSSpinLock lock;
+    uint8_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
+    BSSpinLock DataLock;
 
     void BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent();
 };
 
-void StatePublisher::BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent()
+void BSTValueEventSource_CompanionMenuEnabled::BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent()
 {
     LockScope guard;
-    guard.Enter(&lock);
-    if (hasState)
+    guard.Enter(&DataLock);
+    if (OptionalValue_hasValue)
     {
-        StateChange change(state);
+        CompanionMenuEnabled change(OptionalValue_AlignedBuffer);
         BSTEventSource_CompanionMenuEnabled_Notify(GetEventSource()->Source(), change);
     }
     else
     {
-        StateChange change;
+        CompanionMenuEnabled change;
         BSTEventSource_CompanionMenuEnabled_Notify(GetEventSource()->Source(), change);
     }
     guard.Leave();
@@ -1235,59 +1235,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_CompanionMenuEnabled;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CompanionMenuEnabled* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_CompanionMenuEnabled {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_CompanionMenuEnabled_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_CompanionMenuEnabled_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CompanionMenuEnabled::BSTEventSource_CompanionMenuEnabled_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_CompanionMenuEnabled_Notify
 
@@ -1379,29 +1379,29 @@ struct LockScope
     }
 };
 
-struct CachedByte
+struct BSTValueEventSource_CompanionMenuEnabled
 {
     const void* dispatch;
-    uint8_t value;
-    bool initialized;
-    BSSpinLock lock;
+    uint8_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
+    BSSpinLock DataLock;
 
     bool BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent(const uint8_t& incoming);
 };
 
-void BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent(CachedByte* value);
+void BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent(BSTValueEventSource_CompanionMenuEnabled* value);
 
-bool CachedByte::BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent(const uint8_t& arValue)
+bool BSTValueEventSource_CompanionMenuEnabled::BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent(const uint8_t& arValue)
 {
     LockScope scope;
-    scope.Enter(&lock);
-    const uint32_t unchanged = initialized && value == arValue ? 1u : 0u;
+    scope.Enter(&DataLock);
+    const uint32_t unchanged = OptionalValue_hasValue && OptionalValue_AlignedBuffer == arValue ? 1u : 0u;
     const bool changed = !static_cast<uint8_t>(unchanged);
     if (changed)
     {
-        value = arValue;
-        if (!initialized)
-            initialized = true;
+        OptionalValue_AlignedBuffer = arValue;
+        if (!OptionalValue_hasValue)
+            OptionalValue_hasValue = true;
         BSTValueEventSource_CompanionMenuEnabled_BroadcastEvent(this);
     }
     scope.Leave();

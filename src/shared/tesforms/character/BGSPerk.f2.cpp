@@ -32,7 +32,7 @@ struct ConditionCheckParams {
 struct TESConditionItem {
 	TESConditionItem* pNext;  // +0x00
 	uint8_t _pad0[0x10];
-	unsigned short usFunctionCode;  // +0x18
+	unsigned short Data_FunctionData_iFunction;  // +0x18
 	uint8_t _pad1[0x6];
 	void* pComparisonValue;  // +0x20
 };
@@ -43,16 +43,16 @@ public:
 
 private:
 	uint8_t _pad0[0x60];
-	TESConditionItem* pPerkConditions;  // +0x60 (TESCondition head)
+	TESConditionItem* PerkConditions;  // +0x60 (TESCondition head)
 };
 
 bool BGSPerk::IsPerkAttainable(TESObjectREFR* apActionRef) const
 {
-	TESConditionItem* pcurrCondition = pPerkConditions;
+	TESConditionItem* pcurrCondition = PerkConditions;
 	bool bresult = true;
 
 	while (pcurrCondition) {
-		if (pcurrCondition->usFunctionCode == 0x46) {
+		if (pcurrCondition->Data_FunctionData_iFunction == 0x46) {
 			float freturnVal = 0.0f;
 			ConditionCheckParams kdata(apActionRef);
 			Script::GetIsSexConditionFunction(

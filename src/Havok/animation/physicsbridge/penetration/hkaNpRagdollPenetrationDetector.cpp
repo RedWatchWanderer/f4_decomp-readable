@@ -41,22 +41,22 @@ void hkaNpRagdollPenetrationDetector_BonePenetration_dtor()
 struct IntArrayOwner
 {
     char unk00[0x28];
-    int* items;
-    int count;
-    uint32_t unk34;
-    uint8_t flag;
+    int* m_boneStates_m_data;
+    int m_boneStates_m_size;
+    uint32_t m_boneStates_m_capacityAndFlags;
+    uint8_t m_ragdollIsOut;
 };
 
 void hkaNpRagdollPenetrationDetector_resetBoneStates(IntArrayOwner* owner)
 {
     int index = 0;
-    if (owner->count > 0) {
+    if (owner->m_boneStates_m_size > 0) {
         do {
-            owner->items[index] = 1;
+            owner->m_boneStates_m_data[index] = 1;
             ++index;
-        } while (index < owner->count);
+        } while (index < owner->m_boneStates_m_size);
     }
-    owner->flag = 0;
+    owner->m_ragdollIsOut = 0;
 }
 
 // @f4 0x141e1a240  Havok/common/base/container/array/hkArrayUtil.inl:33
@@ -116,20 +116,20 @@ void* hkAddByteOffsetConst_hkaNpRagdollPenetrationDetector_BonePenetrationStatus
 
 // @f4 0x141e1a2c0  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_ctor_hkaNpRagdollPenetrationDetector {
-struct TargetStruct
+struct hkArray_hkaNpRagdollPenetrationDetector_BonePenetrationStatus
 {
     uint32_t unk00;
     uint32_t unk04;
-    int32_t unk08;
-    uint32_t unk0c;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-extern "C" TargetStruct* hkArray_ctor_hkaNpRagdollPenetrationDetector(TargetStruct* self)
+extern "C" hkArray_hkaNpRagdollPenetrationDetector_BonePenetrationStatus* hkArray_ctor_hkaNpRagdollPenetrationDetector(hkArray_hkaNpRagdollPenetrationDetector_BonePenetrationStatus* self)
 {
     self->unk00 = 0;
     self->unk04 = 0;
-    self->unk08 = 0;
-    self->unk0c = static_cast<int32_t>(0x80000000);
+    self->m_size = 0;
+    self->m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 
     return self;
 }
@@ -137,20 +137,20 @@ extern "C" TargetStruct* hkArray_ctor_hkaNpRagdollPenetrationDetector(TargetStru
 
 // @f4 0x141e1a2e0  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetrationStatus_ctor {
-struct TargetStruct
+struct hkArrayBase
 {
     uint32_t unk00;
     uint32_t unk04;
-    int32_t unk08;
-    uint32_t unk0c;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-extern "C" TargetStruct* hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetrationStatus_ctor(TargetStruct* self)
+extern "C" hkArrayBase* hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetrationStatus_ctor(hkArrayBase* self)
 {
     self->unk00 = 0;
     self->unk04 = 0;
-    self->unk08 = 0;
-    self->unk0c = static_cast<int32_t>(0x80000000);
+    self->m_size = 0;
+    self->m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 
     return self;
 }
@@ -345,18 +345,18 @@ struct Object
 struct EntryArray
 {
     Object* data;
-    int32_t size;
-    uint32_t capacityBits;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
 void hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_pushBack(EntryArray* array, void* lock, const Object* entry)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, array, 0x30);
 
-    Object* slot = array->data + array->size;
+    Object* slot = array->data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
@@ -364,24 +364,24 @@ void hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_pushBack(EntryA
         slot->unk20 = entry->unk20;
     }
 
-    array->size++;
+    array->m_size++;
 }
 
 // @f4 0x141e1a5a0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkaNpRagdollPenetrationDetector {
-struct HashTable
+struct hkArrayBase
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_reserve_hkaNpRagdollPenetrationDetector(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_reserve_hkaNpRagdollPenetrationDetector(hkArrayBase* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;

@@ -381,7 +381,7 @@ struct RoomNode
 {
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long references;
+    volatile long m_uiRefCount;
 };
 
 struct OcclusionPlane
@@ -409,17 +409,17 @@ struct OcclusionPlane
 
 struct RoomReference
 {
-    RoomNode* node;
+    RoomNode* m_pObject;
 
-    RoomReference() : node(0) {}
+    RoomReference() : m_pObject(0) {}
 
     void Reset()
     {
-        RoomNode* previous = node;
+        RoomNode* previous = m_pObject;
         if (previous)
         {
-            node = 0;
-            if (!_InterlockedDecrement(&previous->references))
+            m_pObject = 0;
+            if (!_InterlockedDecrement(&previous->m_uiRefCount))
             {
                 previous->DeleteThis();
             }
@@ -431,7 +431,7 @@ struct Portal : OcclusionPlane
 {
     void* connectedCell;
     void* portalGraph;
-    RoomReference connectedRoom;
+    RoomReference spSharedGeometry;
 
     Portal* BSPortal_ctor();
 };
@@ -443,10 +443,10 @@ Portal* Portal::BSPortal_ctor()
 {
     BSOcclusionPlane_ctor(this);
     dispatch = &BSPortal_vftable;
-    connectedRoom.RoomReference::RoomReference();
+    spSharedGeometry.RoomReference::RoomReference();
     portalGraph = 0;
     connectedCell = 0;
-    connectedRoom.Reset();
+    spSharedGeometry.Reset();
     return this;
 }
 
@@ -490,37 +490,37 @@ const NiRTTI* BSPortalSharedNode::GetRTTI() const
 // @f4 0x141ccb520  bsmain/BSMultiBound.h:58
 struct Obj {
     char m_pad_0x0[0x18];
-    char* m_value;
+    char* spShape;
 };
 
-int BSMultiBound_QCullResult(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x10) : BSMultiBoundShape::BS_CULL_UNTESTED; }
+int BSMultiBound_QCullResult(Obj* self) { return self->spShape ? *(int*)(self->spShape + 0x10) : BSMultiBoundShape::BS_CULL_UNTESTED; }
 
 // @f4 0x141ccb530  bsmain/BSMultiBoundNode.h:77
 struct InnerData
 {
     uint8_t unk00[0x10];
-    int32_t value;
+    int32_t kCullResult;
 };
 
 struct MiddleData
 {
     uint8_t unk00[0x18];
-    InnerData* inner;
+    InnerData* spShape;
 };
 
 struct TargetStruct
 {
     uint8_t unk00[0x140];
-    MiddleData* middle;
+    MiddleData* spMultiBound;
 };
 
 extern "C" int32_t BSMultiBoundNode_QCullResult(TargetStruct* self)
 {
-    if (self->middle != nullptr)
+    if (self->spMultiBound != nullptr)
     {
-        if (self->middle->inner != nullptr)
+        if (self->spMultiBound->spShape != nullptr)
         {
-            return self->middle->inner->value;
+            return self->spMultiBound->spShape->kCullResult;
         }
     }
 

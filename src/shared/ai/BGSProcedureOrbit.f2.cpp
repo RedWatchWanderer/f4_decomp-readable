@@ -20,14 +20,14 @@ public:
   virtual ~BSPathingRequest();
   long refCount;
 };
-struct Handle {
-  unsigned value;
-  Handle(const Handle &h) : value(h.value) {}
+struct BSPointerHandle_TESObjectREFR {
+  unsigned iBits;
+  BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR &h) : iBits(h.iBits) {}
 };
 class PathingRequestFlyOrbit : public BSPathingRequest {
 public:
   char requestData[0x140 - 0x10];
-  Handle actor;
+  BSPointerHandle_TESObjectREFR actor;
   char orbitData[0x24];
   enum DIRECTION { Either, Positive, Negative };
   PathingRequestFlyOrbit(float, DIRECTION) throw();
@@ -104,8 +104,8 @@ public:
   char referenceData[0x130 - 8];
   unsigned state;
   char actorData[0x300 - 0x134];
-  AIProcess* process;
-  Handle TESObjectREFR_GetHandle() throw();
+  AIProcess* pCurrentProcess;
+  BSPointerHandle_TESObjectREFR TESObjectREFR_GetHandle() throw();
   bool DoesFly() const throw();
   void StartFlight(int) throw();
   bool CanFly() const throw();
@@ -130,12 +130,12 @@ struct OrbitState {
 class BGSProcessContext {
 public:
   struct Data {
-    Actor *actor;
-    void *package;
-    BGSPackageDataList *parameters;
-  } *data;
-  OrbitState *state;
-  BGSPackageDataList &Data() const { return *data->parameters; }
+    Actor *rProcessingActor;
+    void *pQuest;
+    BGSPackageDataList *PackageData;
+  } *rParams;
+  OrbitState *rExecState;
+  BGSPackageDataList &Data() const { return *rParams->PackageData; }
   void SetNodeSucceeded() throw();
   void SetNodeFailed() throw();
 };
@@ -176,9 +176,9 @@ float Float(float, float) throw();
 // src: PC_PDB_2019 0x1406ea6d0
 void BGSProcedureOrbit::ProcessHigh(BGSProcessContext &arContext) const
     throw() {
-  Actor *actor = arContext.data->actor;
-  OrbitState *state = arContext.state;
-  if (!actor->process)
+  Actor *actor = arContext.rParams->rProcessingActor;
+  OrbitState *state = arContext.rExecState;
+  if (!actor->pCurrentProcess)
     return;
   InitExecState(arContext);
   if (!actor->DoesFly())

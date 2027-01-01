@@ -22,8 +22,8 @@
 
 // @f4 0x140d56250  game/misc/ScenegraphUtils.cpp:109
 namespace ns_ScenegraphUtils_IsRigidBodyActive {
-class hknpBody { public: char unk00[0x40]; unsigned int uiFlags; };
-struct hknpBodyId { unsigned int value; };
+class hknpBody { public: char unk00[0x40]; unsigned int m_flags; };
+struct hknpBodyId { unsigned int m_value; };
 class bhkNPCollisionObject
 {
 public:
@@ -36,7 +36,7 @@ class BSXFlags
 public:
     static BSXFlags* Find(NiObjectNET* apObject);
     char unk00[0x18];
-    unsigned int uiFlags;
+    unsigned int m_iValue;
 };
 class NiNode
 {
@@ -61,7 +61,7 @@ BSFadeNode::AppFrustrumResult IsRigidBodyActive(BSFadeNode* apScene)
     if (!pcol)
     {
         BSXFlags* pFlags = BSXFlags::Find((NiObjectNET*)apScene);
-        if (pFlags && (pFlags->uiFlags & 2))
+        if (pFlags && (pFlags->m_iValue & 2))
         {
             NiAVObject* pchild;
             if (apScene->usChildCount <= 0)
@@ -71,10 +71,10 @@ BSFadeNode::AppFrustrumResult IsRigidBodyActive(BSFadeNode* apScene)
             pcol = FindbhkNiCollisionObject(pchild);
         }
     }
-    if (pcol && pcol->GetBodyId().value != 0x7fffffff)
+    if (pcol && pcol->GetBodyId().m_value != 0x7fffffff)
     {
         const hknpBody* pbody = pcol->GetBody();
-        if (pbody && (pbody->uiFlags & 8))
+        if (pbody && (pbody->m_flags & 8))
             eResult = BSFadeNode::kActive;
     }
     return eResult;
@@ -154,8 +154,8 @@ public:
     virtual void x57();
     virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);
     unsigned char pad[0x128 - 8];
-    NiAVObject** m_data;
-    unsigned short m_usMax;
+    NiAVObject** m_kChildren_m_pBase;
+    unsigned short m_kChildren_m_usMaxSize;
     unsigned short m_usSize;
 };
 
@@ -175,14 +175,14 @@ bool ReparentChildrenByName(NiAVObject* apSceneRoot, const BSFixedString& arFrom
     if (pfromNode && ptoNode) {
         if (auiChildIndex == (unsigned int)-1) {
             for (unsigned int ui = 0; ui < pfromNode->m_usSize; ++ui) {
-                NiAVObject* pChild = pfromNode->m_data[ui];
+                NiAVObject* pChild = pfromNode->m_kChildren_m_pBase[ui];
                 if (pChild) {
                     ptoNode->AttachChild(pChild, true);
                     bret = true;
                 }
             }
         } else if (auiChildIndex < pfromNode->m_usSize) {
-            NiAVObject* pChild = pfromNode->m_data[auiChildIndex];
+            NiAVObject* pChild = pfromNode->m_kChildren_m_pBase[auiChildIndex];
             if (pChild) {
                 ptoNode->AttachChild(pChild, true);
                 bret = true;
@@ -314,8 +314,8 @@ struct Matrix {
 
 struct Node {
     char pad[0x28];
-    Node* parent;   // 0x28
-    Matrix local;   // 0x30
+    Node* m_pkParent;   // 0x28
+    Matrix m_kLocal;   // 0x30
 };
 
 Matrix* NiTransform_operator_mul_BGSInteractionUtils(Matrix* self, Matrix* result, const Matrix* other);
@@ -326,8 +326,8 @@ bool ScenegraphUtils_AccumulateTransformToChildRec(Node* apParentObject, Node* a
         if (!apChildObject)
             break;
         Matrix temp;
-        *arTransf = *NiTransform_operator_mul_BGSInteractionUtils(arTransf, &temp, &apChildObject->local);
-        apChildObject = apChildObject->parent;
+        *arTransf = *NiTransform_operator_mul_BGSInteractionUtils(arTransf, &temp, &apChildObject->m_kLocal);
+        apChildObject = apChildObject->m_pkParent;
     }
     return apChildObject != 0;
 }
@@ -359,7 +359,7 @@ class NiObjectNET : public NiObject
 public:
     const char* m_kName;
     NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_pExtraData;
+    NiExtraDataContainer* pExtra;
 };
 
 

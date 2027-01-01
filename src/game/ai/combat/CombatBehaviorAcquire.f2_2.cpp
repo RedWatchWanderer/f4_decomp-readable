@@ -163,7 +163,7 @@ typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
 struct BGSInventoryItem {
   TESBoundObject *pObject;
-  void *pStackData;
+  void *spStackData;
 };
 struct BGSInventoryItemIterator {
   BGSInventoryItemIterator(BGSInventoryItem *apItem) : pItem(apItem) {}
@@ -324,7 +324,7 @@ public:
   TESBoundObject *pBaseObject;
   char loadedData[0xf8 - 0xe8];
   BGSInventoryList *pInventoryList;
-  ExtraDataList *pExtraList;
+  ExtraDataList *spExtraList;
   char tail[8];
   void RemoveItem(RemoveItemData &arData) throw() { RemoveItemImpl(arData); }
 };
@@ -351,18 +351,18 @@ struct ActorSource {
         hActor(apActor ? *reinterpret_cast<const ActorHandle *>(&BSUntypedPointerHandle_21_5_hNull)
                        : ahActor) {}
 };
-struct ActorRef {
-  NiPointer<Actor> spHeld;
-  Actor *pActor;
-  ActorRef(const ActorSource &arSource) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &arSource) throw() {
     if (arSource.hActor.iBits) {
-      ActorManager::GetSmartPointer(arSource.hActor, spHeld);
-      pActor = spHeld;
+      ActorManager::GetSmartPointer(arSource.hActor, spObject);
+      pObject = spObject;
     } else
-      pActor = arSource.pDirect;
+      pObject = arSource.pDirect;
   }
-  operator Actor *() const { return pActor; }
-  Actor *operator->() const { return pActor; }
+  operator Actor *() const { return pObject; }
+  Actor *operator->() const { return pObject; }
 };
 
 class CombatController {
@@ -450,8 +450,8 @@ public:
       pParameters->fGoalHeadingTolerance = afTolerance;
   }
 };
-struct CombatPathFlag {
-  CombatPathFlag(__int64 aiFlags) : iFlags(aiFlags) {}
+struct CombatFlagsT_int64 {
+  CombatFlagsT_int64(__int64 aiFlags) : iFlags(aiFlags) {}
   __int64 iFlags;
 };
 struct CombatFlags {
@@ -486,17 +486,17 @@ public:
                              PRIORITY aePriority,
                              CombatFlagsT<int> aFlags) throw();
 };
-struct CombatAimControllerPointer {
-  CombatAimController *ptr;
+struct NiPointer_CombatAimController {
+  CombatAimController *m_pObject;
 };
-extern void NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement(CombatAimControllerPointer *self,
+extern void NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement(NiPointer_CombatAimController *self,
                           CombatAimController *apObject) throw();
-struct CombatPathPointer {
-  CombatPath *ptr;
+struct NiPointer_CombatPath {
+  CombatPath *m_pObject;
   void Reset() throw() {
-    if (ptr) {
-      CombatPath *old = ptr;
-      ptr = 0;
+    if (m_pObject) {
+      CombatPath *old = m_pObject;
+      m_pObject = 0;
       if (old && !_InterlockedDecrement(&old->references))
         old->Delete();
     }
@@ -530,30 +530,30 @@ struct StackIndexArray : BSTSmallArrayHeapAllocatorCore, BSTArrayBase {
 struct RemoveItemData {
   RemoveItemData(TESBoundObject *apObject, unsigned auiCount,
                  TESObjectREFR *apOtherContainer) throw()
-      : pObject(apObject), uiCount(auiCount), eReason(0),
+      : pObject(apObject), iNumber(auiCount), eReason(0),
         pOtherContainer(apOtherContainer), pDropLoc(0), pRotate(0) {}
-  StackIndexArray stackData;
+  StackIndexArray StackDataA;
   TESBoundObject *pObject;
-  unsigned uiCount;
+  unsigned iNumber;
   unsigned eReason;
   TESObjectREFR *pOtherContainer;
   const NiPoint3 *pDropLoc;
   const NiPoint3 *pRotate;
 };
-struct ExtraDataListPointer {
-  ExtraDataListPointer() : ptr(0) {}
-  ExtraDataListPointer(const ExtraDataListPointer &aRhs);
-  ~ExtraDataListPointer();
-  const ExtraDataList *ptr;
+struct BSTSmartPointer_ExtraDataList {
+  BSTSmartPointer_ExtraDataList() : pPtr(0) {}
+  BSTSmartPointer_ExtraDataList(const BSTSmartPointer_ExtraDataList &aRhs);
+  ~BSTSmartPointer_ExtraDataList();
+  const ExtraDataList *pPtr;
 };
 extern void PowerArmor_HandleItemTransfer(TESObjectREFR &arArmorFurniture,
                           TESBoundObject &arItem, bool abFromContainer,
-                          ExtraDataListPointer aspItemExtra) throw();
+                          BSTSmartPointer_ExtraDataList aspItemExtra) throw();
 
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData() throw();
-  long references;
+  long uiRefCount;
   char data[0x68 - 0x10];
   TESBoundObject *pAmmo;
 };
@@ -574,7 +574,7 @@ public:
                     TBO_InstanceData *apInstanceData) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *pInstanceData = spInstanceData;
-    if (pInstanceData && !_InterlockedDecrement(&pInstanceData->references))
+    if (pInstanceData && !_InterlockedDecrement(&pInstanceData->uiRefCount))
       delete pInstanceData;
   }
   TESForm *pObject;
@@ -582,8 +582,8 @@ public:
 };
 
 struct ContainerVisitor {
-  BGSInventoryItem *pScratchItem;
-  void *pFunctor;
+  BGSInventoryItem *ritem;
+  void *arFunctor;
 };
 extern void TESContainer_ForEachContainerObject_lambda_3305ca87(TESContainer *self,
                           ContainerVisitor &arVisitor) throw();
@@ -603,8 +603,8 @@ static __forceinline void ForEachInventoryItem(Actor *apActor,
     TESContainer *pContainer = TESObjectREFR_HasContainer(apActor);
     if (pContainer) {
       ContainerVisitor visitor;
-      visitor.pScratchItem = &BGSInventoryItem_GetScratchItem();
-      visitor.pFunctor = &arFunctor;
+      visitor.ritem = &BGSInventoryItem_GetScratchItem();
+      visitor.arFunctor = &arFunctor;
       TESContainer_ForEachContainerObject_lambda_3305ca87(pContainer, visitor);
     }
   }
@@ -620,15 +620,15 @@ struct FindBatteryFunctor {
   TESBoundObject *&rpBattery;
 };
 struct CombatAcquireObject {
-  ObjectRefHandle hObject;
+  ObjectRefHandle hRef;
   char data[0x18];
-  NiPoint3 Position;
-  float fHeading;
+  NiPoint3 Location;
+  float fAngle;
 };
 class CombatBehaviorAcquireFurniture {
 public:
-  CombatPathPointer spPath;
-  CombatAimControllerPointer spAimController;
+  NiPointer_CombatPath spPath;
+  NiPointer_CombatAimController spAimController;
   CombatAcquireObject Furniture;
   void Update();
 };
@@ -639,34 +639,34 @@ static inline CombatController *GetCombatController() {
 
 // src: PC_PDB_2019 0x1410cff60
 void CombatBehaviorAcquireFurniture::Update() {
-  if (spPath.ptr) {
-    spPath.ptr->Update();
-    if (spPath.ptr->eState == 6) {
+  if (spPath.m_pObject) {
+    spPath.m_pObject->Update();
+    if (spPath.m_pObject->eState == 6) {
       CombatBehaviorThread *pThread = CombatBehaviorController_pCurrentThread;
       CombatBehaviorThread_SetFailed(pThread, true);
       CombatBehaviorThread_Ascend(pThread);
-    } else if (!spPath.ptr->Running()) {
-      if (!spAimController.ptr) {
+    } else if (!spPath.m_pObject->Running()) {
+      if (!spAimController.m_pObject) {
         NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement(&spAimController, new CombatDisableAimController(
                                             GetCombatController(),
                                             CombatAimController::CRITICAL,
                                             CommandFlag(0x80000000)));
         CombatController *pController = GetCombatController();
-        ActorRef spattacker(ActorSource(pController->spCachedAttacker,
+        CombatHandlePtr_Actor spattacker(ActorSource(pController->spCachedAttacker,
                                         ActorHandle(pController->hAttacker)));
-        NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities_CreatePath_NiPoint3(spattacker, Furniture.Position,
-                                             -1.0f, CombatPathFlag(5)));
-        spPath.ptr->SetGoalHeading(Furniture.fHeading);
-        spPath.ptr->Start();
+        NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities_CreatePath_NiPoint3(spattacker, Furniture.Location,
+                                             -1.0f, CombatFlagsT_int64(5)));
+        spPath.m_pObject->SetGoalHeading(Furniture.fAngle);
+        spPath.m_pObject->Start();
       } else {
         spPath.Reset();
         CombatController *pController = GetCombatController();
-        ActorRef spattacker(ActorSource(pController->spCachedAttacker,
+        CombatHandlePtr_Actor spattacker(ActorSource(pController->spCachedAttacker,
                                         ActorHandle(pController->hAttacker)));
-        RefSmartPointer spfurniture(Furniture.hObject);
+        RefSmartPointer spfurniture(Furniture.hRef);
         if (spfurniture && Actor_EnterFurniture(spattacker)) {
-          spattacker->SetPositionNoThrow(Furniture.Position, true);
-          Actor_SetHeading_float(spattacker, Furniture.fHeading);
+          spattacker->SetPositionNoThrow(Furniture.Location, true);
+          Actor_SetHeading_float(spattacker, Furniture.fAngle);
           if (spfurniture->keywordForm.HasKeywordNoThrow(PowerArmor_GetFurnitureKeyword(), 0) &&
               !PowerArmor_ReferenceHasBattery(*spfurniture)) {
             TESBoundObject *pbattery = 0;
@@ -676,7 +676,7 @@ void CombatBehaviorAcquireFurniture::Update() {
               RemoveItemData removeItemData(pbattery, 1, spfurniture);
               spattacker->RemoveItem(removeItemData);
               PowerArmor_HandleItemTransfer(*spfurniture, *pbattery, false,
-                            ExtraDataListPointer());
+                            BSTSmartPointer_ExtraDataList());
             }
           } else {
             TESForm *pForm =
@@ -703,7 +703,7 @@ void CombatBehaviorAcquireFurniture::Update() {
     }
   } else {
     CombatController *pController = GetCombatController();
-    ActorRef spattacker(ActorSource(pController->spCachedAttacker,
+    CombatHandlePtr_Actor spattacker(ActorSource(pController->spCachedAttacker,
                                     ActorHandle(pController->hAttacker)));
     if (!Actor_IsMovementAnimationDriven(spattacker))
       CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);

@@ -68,10 +68,10 @@ struct LocalHkMemoryResourceContainer
 {
     void* vtable;
     long long m_field0;
-    long long m_field1;
-    long long m_field2;
-    long long m_field3;
-    long long m_field4;
+    long long m_geometry;
+    long long m_danglingGeometry;
+    long long m_solid;
+    long long m_geomSources_m_data;
     long long m_field5;
 };
 

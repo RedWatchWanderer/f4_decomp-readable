@@ -27,8 +27,8 @@ class BSUntypedPointerHandle {};
 template <class T, class H>
 class BSPointerHandle {
 public:
-    BSPointerHandle(const BSPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
-    unsigned int uiHandle;
+    BSPointerHandle(const BSPointerHandle& arOther) : iBits(arOther.iBits) {}
+    unsigned int iBits;
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -158,7 +158,7 @@ class InventoryUserUIInterface : public InvInterfaceStateChangeEventSource {
 public:
     unsigned char eventSourceState[0x58];
     ObjectRefHandle hInventoryRef;
-    BSTArray<InventoryUserUIInterfaceEntry> stackedEntries;
+    BSTArray<InventoryUserUIInterfaceEntry> StackedEntriesA;
 };
 
 struct ProcessedStack {
@@ -168,19 +168,19 @@ struct ProcessedStack {
 
 // Closure of the lambda run by BGSInventoryItem::ForEachStack.
 struct lambda_1fa819fcc9eb9abcac755f1c13283ec0 {
-    BSTArray<ProcessedStack, BSScrapArrayAllocator>* pprocessedStacksA;
-    unsigned short* puistackID;
-    void* pvalidationFunctor;
-    const BGSInventoryItem* pitem;
+    BSTArray<ProcessedStack, BSScrapArrayAllocator>* processedStacksA;
+    unsigned short* uistackID;
+    void* arValidationFunc;
+    const BGSInventoryItem* arItem;
 };
 
 void BGSInventoryItem_ForEachStack_lambda_1fa819fc(const BGSInventoryItem* apItem, const lambda_1fa819fcc9eb9abcac755f1c13283ec0& arFunctor);
 
 // Closure of this lambda.
 struct lambda_6e1e06659427c058fd2796349d0fbc26 {
-    void* pvalidationFunctor;
-    InventoryUserUIInterface* pinterface;
-    const InventoryUserUIUtils::ItemSorter* psorter;
+    void* arValidationFunc;
+    InventoryUserUIInterface* __this;
+    const InventoryUserUIUtils::ItemSorter* arSortingFunc;
 };
 
 template <class T, class Compare>
@@ -217,19 +217,19 @@ int HUDQuickContainerDataModel_lambda_6e1e0665_operator_call(const lambda_6e1e06
     unsigned short uistackID = 0;
     {
         lambda_1fa819fcc9eb9abcac755f1c13283ec0 functor = {
-            &processedStacksA, &uistackID, apThis->pvalidationFunctor, &arItem
+            &processedStacksA, &uistackID, apThis->arValidationFunc, &arItem
         };
         BGSInventoryItem_ForEachStack_lambda_1fa819fc(&arItem, functor);
     }
 
     for (ProcessedStack* pstack = processedStacksA.begin(), *pend = processedStacksA.end(); pstack != pend; ++pstack) {
-        InventoryUserUIInterfaceEntry newEntry(apThis->pinterface->hInventoryRef, arItem.pObject, pstack->usStackIDs[0]);
+        InventoryUserUIInterfaceEntry newEntry(apThis->__this->hInventoryRef, arItem.pObject, pstack->usStackIDs[0]);
         for (unsigned int i = 1; i < pstack->usStackIDs.size; ++i)
             newEntry.AddStackID(pstack->usStackIDs[i]);
 
         InvInterfaceStateChangeEvent newAddEvent(
-            0, SortedInsert(apThis->pinterface->stackedEntries, newEntry, *apThis->psorter));
-        apThis->pinterface->BSTEventSource_InvInterfaceStateChangeEvent_Notify(newAddEvent);
+            0, SortedInsert(apThis->__this->StackedEntriesA, newEntry, *apThis->arSortingFunc));
+        apThis->__this->BSTEventSource_InvInterfaceStateChangeEvent_Notify(newAddEvent);
     }
     return BSContainer::Continue;
 }

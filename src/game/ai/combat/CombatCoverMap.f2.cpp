@@ -24,13 +24,13 @@
 struct TargetStruct
 {
     uint8_t unk00[8];
-    float min;
-    float max;
+    float fStart;
+    float fEnd;
 };
 
 extern "C" bool CombatCoverSegment_CheckOffset(TargetStruct* self, float afOffset)
 {
-    if (afOffset >= self->min && afOffset <= self->max)
+    if (afOffset >= self->fStart && afOffset <= self->fEnd)
     {
         return true;
     }
@@ -43,7 +43,7 @@ extern "C" bool CombatCoverSegment_CheckOffset(TargetStruct* self, float afOffse
 class Range
 {
 public:
-    char cPad[8];
+    char pCoverLocation[8];
     float fMin;              // 0x8
     float fMax;              // 0xC
 
@@ -137,16 +137,16 @@ class CombatCoverSearchData
 {
 public:
     unsigned int hActor;
-    unsigned int uiFlags;
+    unsigned int Flags;
     unsigned char pad08[0x10];
-    float fNavmeshRadius;
+    float fActorRadius;
     unsigned char pad1C[0x20];
     NiPoint3 ThreatLocation;
     unsigned char pad48[0x78 - 0x48];
 
     __forceinline bool TestSearchFlag(unsigned int auiBit) const
     {
-        return (bool)((uiFlags >> auiBit) & 1);
+        return (bool)((Flags >> auiBit) & 1);
     }
     bool CheckUseEdges(const CombatCoverData& arData) const;
     bool CheckUseEdgeMiddle(const CombatCoverData& arData) const;
@@ -230,7 +230,7 @@ bool CombatCoverReservation::FindCoverReservations(const CombatCoverEdge& arCove
     if (arCoverEdgeSegment.TestFlag(2))
         fWidth = arCoverEdgeSegment.fOffsetArray[1] - arCoverEdgeSegment.fOffsetArray[0];
     else
-        fWidth = rSearchData.fNavmeshRadius * 2.0f;
+        fWidth = rSearchData.fActorRadius * 2.0f;
     float fReservationWidth = CombatCoverUtilities::CalculateReservationWidth(fWidth);
 
     if (rSearchData.CheckUseEdges(arCoverEdgeSegment))

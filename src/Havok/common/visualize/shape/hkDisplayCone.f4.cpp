@@ -6,7 +6,7 @@
 class hkDisplayCone {
 public:
     char pad_00[0x70];
-    hkVector4f m_position;
+    hkVector4f m_startPos;
     char pad_80[0x10];
     int m_numSegments;
 
@@ -24,7 +24,7 @@ void hkDisplayCone::getWireframeGeometry(hkArrayBase<hkVector4f>& lines, hkMemor
 
     lines._setSize(a, m_numSegments * 4);
     for (int i = 0; i < m_numSegments; ++i) {
-        lines[i * 4 + 0] = m_position;
+        lines[i * 4 + 0] = m_startPos;
         lines[i * 4 + 1] = conePoints[i];
         lines[i * 4 + 2] = conePoints[i];
         lines[i * 4 + 3] = conePoints[(i + 1) % m_numSegments];

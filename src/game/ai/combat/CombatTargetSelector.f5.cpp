@@ -388,20 +388,20 @@ class CombatActor
 {
 public:
     BSPointerHandle<Actor> hActor;      // 00
-    float fThreatValue;                 // 04  src: reasoned name
-    uint32_t uiUnk08;                   // 08
-    uint32_t uiFlags;                   // 0c  src: reasoned name
+    float fWeightedDPS;                 // 04  src: reasoned name
+    uint32_t fCombatStrength;                   // 08
+    uint32_t Flags;                   // 0c  src: reasoned name
 
     // src: reasoned names (flag bits 17 and 20)
-    bool IsFlagSet17() const { return static_cast<bool>((uiFlags >> 17) & 1); }
-    bool IsFlagSet20() const { return static_cast<bool>((uiFlags >> 20) & 1); }
+    bool IsFlagSet17() const { return static_cast<bool>((Flags >> 17) & 1); }
+    bool IsFlagSet20() const { return static_cast<bool>((Flags >> 20) & 1); }
 };
 
 // src: PC_PDB_2019 (CombatTarget: CombatActor at 0, 0xd0 bytes)
 class CombatTarget : public CombatActor
 {
 public:
-    short sDetectionLevel;                  // 10 DetectionLevels
+    short DetectionLevel_sVisualLevel;                  // 10 DetectionLevels
     char pad12[2];
     float fStealthPoints;                   // 14
     BGSWorldLocation LastKnownLocation;     // 18
@@ -614,10 +614,10 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
 
     if (CombatTargetSelector::IsValidTarget(apAttacker, pTarget)) {
         int iDetectionLevel;
-        if (apCombatTarget->sDetectionLevel > 0 && (apCombatTarget->fStealthPoints > 0.0f || apCombatTarget->IsFlagSet17())) {
+        if (apCombatTarget->DetectionLevel_sVisualLevel > 0 && (apCombatTarget->fStealthPoints > 0.0f || apCombatTarget->IsFlagSet17())) {
             iDetectionLevel = 0;
         } else {
-            iDetectionLevel = apCombatTarget->sDetectionLevel;
+            iDetectionLevel = apCombatTarget->DetectionLevel_sVisualLevel;
         }
 
         bool bcurrentTarget = (apCombatTarget->hActor == pCombatController->hTarget);
@@ -708,7 +708,7 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
             float fThreatRatio = 0.0f;
             float fDistanceMult = CombatAIFormulas::Interpolate(fThreatDistance, fCombatTargetSelectorThreatDistanceMin.uValue.f, fCombatTargetSelectorThreatDistanceMax.uValue.f,
                 fCombatTargetSelectorThreatDistanceMultMin.uValue.f, fCombatTargetSelectorThreatDistanceMultMax.uValue.f);
-            fThreatRatio = MinFloat(apCombatTarget->fThreatValue / fThreatBase, fCombatTargetSelectorThreatPercent5.uValue.f);
+            fThreatRatio = MinFloat(apCombatTarget->fWeightedDPS / fThreatBase, fCombatTargetSelectorThreatPercent5.uValue.f);
             float fthreatPercentModified = fDistanceMult * fThreatRatio;
             if (fthreatPercentModified < fCombatTargetSelectorThreatPercent3.uValue.f) {
                 fScore += CombatAIFormulas::Interpolate(fthreatPercentModified, fCombatTargetSelectorThreatPercent1.uValue.f, fCombatTargetSelectorThreatPercent2.uValue.f, fCombatTargetSelectorThreatPercent3.uValue.f,
@@ -913,23 +913,23 @@ public:
     {
         if (arProxy.hHandle.uiHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
     explicit CombatHandlePtr(BSPointerHandle<T> ahHandle)
     {
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spPointer);
-        pPointer = spPointer;
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spObject);
+        pObject = spObject;
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 // Only the members this function needs.
@@ -939,50 +939,50 @@ public:
     uint64_t uiUnknown00;  // CombatEventSource base, not used here
     uint64_t uiUnknown08;  // not used here
     uint64_t uiUnknown10;  // not used here
-    uint64_t uiUnknown18;  // not used here
+    uint64_t Map_pTerminator;  // not used here
     uint64_t uiUnknown20;  // not used here
-    uint64_t uiUnknown28;  // not used here
-    uint64_t uiUnknown30;  // not used here
+    uint64_t Map_pTable;  // not used here
+    uint64_t Lock;  // not used here
     uint64_t uiUnknown38;  // not used here
-    uint64_t uiUnknown40;  // pCombatGroup, not used here
-    uint64_t uiUnknown48;  // pCombatState, not used here
-    uint64_t uiUnknown50;  // pCombatInventory, not used here
-    uint64_t uiUnknown58;  // pCombatBlackboard, not used here
-    uint64_t uiUnknown60;  // pBehaviorController, not used here
+    uint64_t pCombatGroup;  // pCombatGroup, not used here
+    uint64_t pCombatState;  // pCombatState, not used here
+    uint64_t pCombatInventory;  // pCombatInventory, not used here
+    uint64_t pCombatBlackboard;  // pCombatBlackboard, not used here
+    uint64_t pBehaviorController;  // pBehaviorController, not used here
     BSPointerHandle<Actor> hAttacker;  // +0x68
     BSPointerHandle<Actor> hTarget;    // +0x6C
     uint64_t uiUnknown70;  // not used here
     uint64_t uiUnknown78;  // not used here
-    uint64_t uiUnknown80;  // not used here
-    uint64_t uiUnknown88;  // not used here
+    uint64_t pCurrentCombatStyle;  // not used here
+    uint64_t UpdateTimer;  // not used here
     uint64_t uiUnknown90;  // not used here
-    uint64_t uiUnknown98;  // not used here
+    uint64_t AimControllerArray_pBuffer;  // not used here
     uint64_t uiUnknownA0;  // not used here
     uint64_t uiUnknownA8;  // not used here
-    uint64_t uiUnknownB0;  // not used here
-    uint64_t uiUnknownB8;  // not used here
-    uint64_t uiUnknownC0;  // not used here
+    uint64_t pActiveAimController;  // not used here
+    uint64_t pCurrentAimController;  // not used here
+    uint64_t ViewControllerArray_pBuffer;  // not used here
     uint64_t uiUnknownC8;  // not used here
     uint64_t uiUnknownD0;  // not used here
-    uint64_t uiUnknownD8;  // not used here
-    uint64_t uiUnknownE0;  // not used here
+    uint64_t pActiveViewController;  // not used here
+    uint64_t CombatAreaArray_pBuffer;  // not used here
     uint64_t uiUnknownE8;  // not used here
     uint64_t uiUnknownF0;  // not used here
-    uint64_t uiUnknownF8;  // not used here
-    uint64_t uiUnknown100;  // not used here
+    uint64_t pActiveCombatArea;  // not used here
+    uint64_t TargetSelectorArray_pBuffer;  // not used here
     uint64_t uiUnknown108;  // not used here
     uint64_t uiUnknown110;  // not used here
-    uint64_t uiUnknown118;  // not used here
-    uint64_t uiUnknown120;  // not used here
-    uint64_t uiUnknown128;  // not used here
+    uint64_t spDefaultTargetSelector;  // not used here
+    uint64_t pActiveTargetSelector;  // not used here
+    uint64_t CombatObjectArray_pBuffer;  // not used here
     uint64_t uiUnknown130;  // not used here
     uint64_t uiUnknown138;  // not used here
     uint64_t uiUnknown140;  // not used here
     uint64_t uiUnknown148;  // not used here
     uint64_t uiUnknown150;  // not used here
-    uint64_t uiUnknown158;  // not used here
+    uint64_t BehaviorTreeMap_pTerminator;  // not used here
     uint64_t uiUnknown160;  // not used here
-    uint64_t uiUnknown168;  // not used here
+    uint64_t BehaviorTreeMap_pTable;  // not used here
     unsigned int uiCacheCount;           // +0x170
     NiPointer<Actor> spCachedAttacker;   // +0x178
     NiPointer<Actor> spCachedTarget;     // +0x180
@@ -995,14 +995,14 @@ class AITimer
 {
 public:
     float fStartTime;  // name inferred
-    float fDuration;   // name inferred
+    float fTargetTime;   // name inferred
 
-    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fDuration; }
+    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 
     void Start(float afDuration)
     {
         fStartTime = AITimer_fTimer;
-        fDuration = afDuration;
+        fTargetTime = afDuration;
     }
 };
 
@@ -1019,8 +1019,8 @@ public:
 
     CombatController* pCombatController;  // +0x10
     BSPointerHandle<Actor> hTarget;       // +0x18 the selected target (name is a guess)
-    unsigned int uiUnknown1C;             // +0x1C meaning unknown
-    unsigned int uiUnknown20;             // meaning unknown
+    unsigned int ePriority;             // +0x1C meaning unknown
+    unsigned int Flags;             // meaning unknown
 };
 
 class CombatTargetSelectorRandom : public CombatTargetSelector
@@ -1045,7 +1045,7 @@ BSPointerHandle<Actor> CombatTargetSelectorRandom::SelectTarget()
         CombatHandlePtr<Actor> spattacker(
             CombatHandlePtrProxy<Actor>(pCombatController->spCachedAttacker, pCombatController->hAttacker));
         CombatHandlePtr<Actor> sptarget(hTarget);
-        if (!IsValidTarget(spattacker.pPointer, sptarget.pPointer) || BSRandom::Float0To1() < Chance)
+        if (!IsValidTarget(spattacker.pObject, sptarget.pObject) || BSRandom::Float0To1() < Chance)
             hTarget = PickRandomTarget();
         UpdateTimer.Start(Interval);
     }

@@ -60,10 +60,10 @@ namespace ns_BGSSceneActionDialogue_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -73,10 +73,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSSceneActionDialogue_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -105,7 +105,7 @@ public:
     bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);              // reads the current chunk
 
     uint8_t pad000[0x2b8];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 
@@ -138,14 +138,14 @@ public:
     void BGSSceneActionDialogue_SetMaxDialogueFOV(float value);                              // CRIS first value
     void BGSSceneActionDialogue_SetFOVChangeRate(float value);                              // CRIS second value
 
-    TESForm* m_topic;                   // 20 DATA
-    float m_maxDistance;                // 28 DMAX
-    float m_minDistance;                // 2c DMIN
-    HeadTrackingIDArray m_headTrackIDs; // 30 HTID
+    TESForm* pTopic;                   // 20 DATA
+    float fMaxLoopTime;                // 28 DMAX
+    float fMinLoopTime;                // 2c DMIN
+    HeadTrackingIDArray iHeadTrackTargetA; // 30 HTID
     uint64_t unk48;                     // 48
-    TESForm* m_pnam;                    // 50 PNAM
-    TESForm* m_venc;                    // 58 VENC
-    TESForm* m_onam;                    // 60 ONAM
+    TESForm* pAnimFaceArchType;                    // 50 PNAM
+    TESForm* pSubtypeKeyword;                    // 58 VENC
+    TESForm* pOutputModel;                    // 60 ONAM
 };
 
 // src: RTTI (vtable slot 1 of BGSSceneActionDialogue)
@@ -162,19 +162,19 @@ bool BGSSceneActionDialogue::Load(TESFile* apFile)
         case CHUNK_DATA: {
             uint32_t formID = 0;
             result = apFile->TESFile_GetChunkData_uint(&formID, 4);
-            m_topic = (TESForm*)(uintptr_t)formID;
+            pTopic = (TESForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_HTID: {
-            const uint32_t count = apFile->m_chunkSize >> 2;
+            const uint32_t count = apFile->m_actualChunkSize >> 2;
             if (count) {
                 ScrapBuffer buffer;
                 buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(count * sizeof(uint32_t), 8);
                 uint32_t* ids = (uint32_t*)buffer.m_data;
                 apFile->TESFile_GetChunkData_uint(ids, count * sizeof(uint32_t));
-                m_headTrackIDs.BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(count);
+                iHeadTrackTargetA.BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(count);
                 for (uint32_t i = 0; i < count; ++i)
-                    m_headTrackIDs.data_()[i] = ids[i];
+                    iHeadTrackTargetA.data_()[i] = ids[i];
                 buffer.MemoryManager_AutoScrapBuffer_dtor();
             }
             break;
@@ -182,26 +182,26 @@ bool BGSSceneActionDialogue::Load(TESFile* apFile)
         case CHUNK_VENC: {
             uint32_t formID = 0;
             apFile->TESFile_GetChunkData_uint(&formID, 4);
-            m_venc = (TESForm*)(uintptr_t)(formID == 2 ? 0 : formID);
+            pSubtypeKeyword = (TESForm*)(uintptr_t)(formID == 2 ? 0 : formID);
             break;
         }
         case CHUNK_ONAM: {
             uint32_t formID = 0;
             if (apFile->TESFile_GetChunkData_uint(&formID, 4))
-                m_onam = (TESForm*)(uintptr_t)formID;
+                pOutputModel = (TESForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_PNAM: {
             uint32_t formID = 0;
             apFile->TESFile_GetChunkData_uint(&formID, 4);
-            m_pnam = (TESForm*)(uintptr_t)formID;
+            pAnimFaceArchType = (TESForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_DMIN:
-            apFile->TESFile_GetChunkData_uint(&m_minDistance, 4);
+            apFile->TESFile_GetChunkData_uint(&fMinLoopTime, 4);
             break;
         case CHUNK_DMAX:
-            apFile->TESFile_GetChunkData_uint(&m_maxDistance, 4);
+            apFile->TESFile_GetChunkData_uint(&fMaxLoopTime, 4);
             break;
         case CHUNK_CRIS: {
             float fov[2] = { 0.0f, 0.0f };
@@ -376,34 +376,34 @@ public:
     float GetFOVChangeRate() const;
     void SetFOVChangeRate(float value);
 
-    TESTopic* dialogueTarget;                                             // 0x20
-    uint32_t startFrame;                                              // 0x28
-    uint32_t endFrame;                                                // 0x2c
+    TESTopic* pTopic;                                             // 0x20
+    uint32_t fMaxLoopTime;                                              // 0x28
+    uint32_t fMinLoopTime;                                                // 0x2c
     BSTArray<unsigned int, BSTArrayHeapAllocator> headTracks;         // 0x30
-    uint32_t dialogueFlags;                                           // 0x48
+    uint32_t fCurrentLoopTimer;                                           // 0x48
     uint32_t trackFlags;                                              // 0x4c
-    BGSKeyword* cameraHandle;                                               // 0x50
-    BGSKeyword* cameraRef;                                                  // 0x58
-    BGSSoundOutput* targetRef;                                                  // 0x60
+    BGSKeyword* pAnimFaceArchType;                                               // 0x50
+    BGSKeyword* pSubtypeKeyword;                                                  // 0x58
+    BGSSoundOutput* pOutputModel;                                                  // 0x60
 };
 
 void BGSSceneActionDialogue::BGSSceneActionDialogue_Copy(BGSSceneActionDialogue* apCopy)
 {
     BGSSceneAction::Copy(apCopy);
-    this->dialogueTarget = apCopy->dialogueTarget;
+    this->pTopic = apCopy->pTopic;
     BSTArray<unsigned int, BSTArrayHeapAllocator>* tracks = &this->headTracks;
     if (tracks->data != 0) {
         tracks->Deallocate();
         tracks->size = 0;
     }
     apCopy->CopyHeadTrackArray(*tracks);
-    this->startFrame = apCopy->startFrame;
-    this->endFrame = apCopy->endFrame;
-    this->cameraHandle = apCopy->cameraHandle;
+    this->fMaxLoopTime = apCopy->fMaxLoopTime;
+    this->fMinLoopTime = apCopy->fMinLoopTime;
+    this->pAnimFaceArchType = apCopy->pAnimFaceArchType;
     this->SetMaxDialogueFOV(apCopy->GetMaxDialogueFOV());
     this->SetFOVChangeRate(apCopy->GetFOVChangeRate());
-    this->cameraRef = apCopy->cameraRef;
-    this->targetRef = apCopy->targetRef;
+    this->pSubtypeKeyword = apCopy->pSubtypeKeyword;
+    this->pOutputModel = apCopy->pOutputModel;
 }
 }   // namespace ns_BGSSceneActionDialogue_Copy
 
@@ -495,12 +495,12 @@ struct BGSSceneActionDialogue
     void BGSSceneActionDialogue_OnDelete();
 
     uint8_t             unk00[0x30];
-    BGSSceneActionDialogue_OnDelete_Array array; // 0x30
+    BGSSceneActionDialogue_OnDelete_Array iHeadTrackTargetA; // 0x30
 };
 
 void BGSSceneActionDialogue::BGSSceneActionDialogue_OnDelete()
 {
-    array.Free();
+    iHeadTrackTargetA.Free();
 }
 }   // namespace ns_BGSSceneActionDialogue_OnDelete
 
@@ -645,18 +645,18 @@ inline void FreeBlock(void* block)
 }
 
 // A counted handle to the shared block.
-struct SharedRef
+struct BSTSmartPointer_BSInputEnableLayer
 {
     void Reset()
     {
-        if (SharedBlock* block = ptr) {
-            ptr = 0;
+        if (SharedBlock* block = pPtr) {
+            pPtr = 0;
             if (BSInputEnableLayer_DecRef(block) == 0)
                 FreeBlock(block);
         }
     }
 
-    SharedBlock* ptr;
+    SharedBlock* pPtr;
 };
 
 // src: RTTI (BGSSceneAction)
@@ -691,15 +691,15 @@ public:
     virtual void Reset(void* apLoadGameBuffer);
 
     char unk18[0x48 - 0x18];
-    uint32_t state;                  // 48
+    uint32_t fCurrentLoopTimer;                  // 48
     char unk4c[0x68 - 0x4c];
-    SharedRef shared;       // 68
+    BSTSmartPointer_BSInputEnableLayer pInputLayer;       // 68
 };
 
 void BGSSceneActionDialogue::Reset(void* apLoadGameBuffer)
 {
-    state = 0;
-    shared.Reset();
+    fCurrentLoopTimer = 0;
+    pInputLayer.Reset();
     flags &= ~0x4000u;
     Revert(apLoadGameBuffer);
 }
@@ -781,7 +781,7 @@ class BSFixedString {
 public:
     BSFixedString& operator=(const char* string);
 
-    const char* data;
+    const char* pData;
 };
 
 int32_t FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
@@ -849,7 +849,7 @@ public:
     virtual const char* GetFormEditorID();
 
     uint8_t unk08[0xc];
-    uint32_t formID;
+    uint32_t iFormID;
 };
 
 struct TopicInfo {
@@ -860,15 +860,15 @@ struct TopicInfo {
 struct DialogueAction {
     void BGSSceneActionDialogue_lambda_2633b694_operator_call(BSFixedString* text);
 
-    TESForm** speaker;
-    TopicInfo* info;
+    TESForm** apParentScene;
+    TopicInfo* __this;
 };
 
 // Builds the debug text for a dialogue action.
 void DialogueAction::BGSSceneActionDialogue_lambda_2633b694_operator_call(BSFixedString* arsStringOut) {
-    uint32_t index = info->flags & 0x3fffffff;
-    TESForm* form = *speaker;
-    uint32_t formID = form->formID;
+    uint32_t index = __this->flags & 0x3fffffff;
+    TESForm* form = *apParentScene;
+    uint32_t formID = form->iFormID;
     char sbuffer[0x100];
     FormatTextBuffer(sbuffer, sizeof(sbuffer), "%s (%08X) dialogue action %u", form->GetFormEditorID(), formID, index);
     *arsStringOut = sbuffer;
@@ -909,10 +909,10 @@ namespace ns_BGSSceneActionDialogue_lambda_4a20d651_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -922,10 +922,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSSceneActionDialogue_lambda_4a20d651_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1324,36 +1324,36 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSSceneActionDialogue(void*, void*
 // @f4 0x14059b0e0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSceneActionDialogue {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t key;          // 00
-    uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+struct BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA {
+    uint64_t Key;          // 00
+    uint64_t Value;        // 08
+    BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
 };
 
 // Header of the table (only the members these functions touch).
-struct ScatterTable24 {
+struct BSTScatterTableKernel {
     uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+    uint32_t uiSize;         // 04  power of two
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
+    BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* pTerminator;  // 10  end-of-chain marker
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSSceneActionDialogue(ScatterTable24* table, ScatterEntry24* apTable)
+BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* BSTScatterTableKernel_GetNewEntry_BGSSceneActionDialogue(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* apTable)
 {
-    ScatterEntry24* presult = NULL;
-    const uint32_t freeCount = table->freeCount;
+    BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* presult = NULL;
+    const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t mask = table->uiSize - 1;
         do {
-            table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* pentry = &apTable[table->freeIndex];
-            if (!pentry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry_BGSSceneActionDialogue_ptr_FOVDATA* pentry = &apTable[table->uiLastFree];
+            if (!pentry->pNext) {
                 presult = pentry;
             }
         } while (!presult);
-        table->freeCount = freeCount - 1;
+        table->uiFree = freeCount - 1;
     }
     return presult;
 }
@@ -1414,11 +1414,11 @@ struct Record_14059b1b0
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned int iFlags;
 };
 unsigned char BGSSceneActionDialogue_QFaceTargetComplete(const Record_14059b1b0* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 22);
+    unsigned char bits = static_cast<unsigned char>(record->iFlags >> 22);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }
 
@@ -1479,13 +1479,13 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    float unk28;
+    uint64_t pTopic;
+    float fMaxLoopTime;
 };
 
 float BGSSceneActionDialogue_QMaxLoopTime(LevelHolder* object)
 {
-    return object->unk28;
+    return object->fMaxLoopTime;
 }
 
 // @f4 0x14059b200  shared/tesforms/character/BGSSceneActionDialogue.h:111
@@ -1625,7 +1625,7 @@ struct BSTScatterTable {
     struct Entry {
         Key key;
         Value value;
-        Entry* next;
+        Entry* pNext;
     };
 
     uint32_t tableFlags;
@@ -1671,7 +1671,7 @@ void BSTScatterTable<uint64_t, uint64_t, ActorInventoryMapTag>::Grow() {
     if (newEntries) {
         Entry* cur = newEntries;
         for (uint32_t count = newCapacity; count != 0; --count) {
-            cur->next = nullptr;
+            cur->pNext = nullptr;
             ++cur;
         }
     }
@@ -1681,7 +1681,7 @@ void BSTScatterTable<uint64_t, uint64_t, ActorInventoryMapTag>::Grow() {
         uint32_t uioldsize = oldCapacity;
         while (uioldsize != 0) {
             --uioldsize;
-            if (pentry->next != nullptr) {
+            if (pentry->pNext != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
                 BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
@@ -1733,26 +1733,26 @@ bool BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA_BSTScatterTableH
 
 // @f4 0x14059b4e0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSceneActionDialogue_FOVDATA_BSTScatterTableHeapAllocator {
-struct HashMap_14059b4e0
+struct BSTScatterTableBase
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pTerminator;
     uint64_t unk18;
-    void* entries;  // 20
+    void* pTable;  // 20
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA_NoOpPreviousValueFunctor(HashMap_14059b4e0* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSSceneActionDialogue(HashMap_14059b4e0* map);
+bool BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA_NoOpPreviousValueFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BGSSceneActionDialogue(BSTScatterTableBase* map);
 
-void BSTScatterTableBase_SetAtImpl_BGSSceneActionDialogue_FOVDATA_BSTScatterTableHeapAllocator(HashMap_14059b4e0* map, void** aKey, void** aValue)
+void BSTScatterTableBase_SetAtImpl_BGSSceneActionDialogue_FOVDATA_BSTScatterTableHeapAllocator(BSTScatterTableBase* map, void** aKey, void** aValue)
 {
     bool result;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
+    while (!BSTScatterTableKernel_SetAt_BGSSceneActionDialogue_FOVDATA_NoOpPreviousValueFunctor(map, map->pTable, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BGSSceneActionDialogue(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSSceneActionDialogue_FOVDATA_BSTScatterTableHeapAllocator

@@ -36,10 +36,10 @@ public:
 class BSMultiTargetTreadTransfController : public NiInterpController {
 public:
     struct LinkAVObj : public NiMemObject {
-        unsigned short usInterpIndex;
+        unsigned short usBlendIdx;
         NiAVObject* pTarget;
-        NiQuatTransform* pTransforms;
-        LinkAVObj() : usInterpIndex(0), pTarget(0), pTransforms(0) {}
+        NiQuatTransform* pLink;
+        LinkAVObj() : usBlendIdx(0), pTarget(0), pLink(0) {}
     };
 
     BSBlendTreadTransfInterpolator* BlendInterpsA;

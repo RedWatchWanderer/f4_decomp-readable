@@ -158,8 +158,8 @@ int hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_spuElfsSupported() cons
 namespace ns_hclAntiPinchConstraintSet_getBufferUsage {
 // hclAntiPinchConstraintSet_getBufferUsage: hclAntiPinchConstraintSet, virtual function slot 7.
 struct PerParticle {
-    uint16_t a;
-    uint16_t index;
+    uint16_t m_particleIndex;
+    uint16_t m_referenceVertex;
 };
 
 void hclBufferUsageTracker_flagVertexRead(void* target, int value, int index, int zero);
@@ -176,16 +176,16 @@ public:
     virtual void hclAntiPinchConstraintSet_getBufferUsage(void* target);
 
     char pad8[0x18];
-    PerParticle* entries;
-    int count;
+    PerParticle* m_perParticleData_m_data;
+    int m_perParticleData_m_size;
     char pad2c[0x10];
-    int value;
+    int m_referenceMeshBufferIdx;
 };
 
 void hclAntiPinchConstraintSet::hclAntiPinchConstraintSet_getBufferUsage(void* tracker)
 {
-    for (int i = 0; i < count; ++i) {
-        hclBufferUsageTracker_flagVertexRead(tracker, value, entries[i].index, 0);
+    for (int i = 0; i < m_perParticleData_m_size; ++i) {
+        hclBufferUsageTracker_flagVertexRead(tracker, m_referenceMeshBufferIdx, m_perParticleData_m_data[i].m_referenceVertex, 0);
     }
 }
 }   // namespace ns_hclAntiPinchConstraintSet_getBufferUsage
@@ -1078,13 +1078,13 @@ void hclAntiPinchConstraintSet::applyConstraintSetGeneric<hclSimdVectorAccessor>
 namespace ns_hkArray_dtor_hclAntiPinchConstraintInstanceData {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclAntiPinchConstraintInstanceData(hkArray48* self) {
+void hkArray_dtor_hclAntiPinchConstraintInstanceData(hkArray* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -1100,8 +1100,8 @@ namespace ns_hclAntiPinchConstraintInstanceData_dtor {
 // Reference: FNV hkxsparselyanimatedenumclass.cpp array destruction. Target contains three arrays; final base type from target vtable binding.
 struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,int);};extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 template<class T>struct Array {T* data;int count,capacity;void Clear(hkMemoryAllocator& allocator){count=0;if((capacity&0x80000000)==0)allocator.bufFree(data,(capacity&0x3fffffff)*sizeof(T));data=0;capacity=0x80000000;}};
-struct hclAntiPinchConstraintInstanceData:hkBaseObject {unsigned __int64 field8;Array<int> first,second;Array<char> third;void hclAntiPinchConstraintInstanceData_dtor();};
-void hclAntiPinchConstraintInstanceData::hclAntiPinchConstraintInstanceData_dtor(){third.Clear(hkContainerHeapAllocator_s_alloc);second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);hkBaseObject::~hkBaseObject();}
+struct hclAntiPinchConstraintInstanceData:hkBaseObject {unsigned __int64 field8;Array<int> m_maxDistance,m_particleTimes;Array<char> m_particleStates;void hclAntiPinchConstraintInstanceData_dtor();};
+void hclAntiPinchConstraintInstanceData::hclAntiPinchConstraintInstanceData_dtor(){m_particleStates.Clear(hkContainerHeapAllocator_s_alloc);m_particleTimes.Clear(hkContainerHeapAllocator_s_alloc);m_maxDistance.Clear(hkContainerHeapAllocator_s_alloc);hkBaseObject::~hkBaseObject();}
 }   // namespace ns_hclAntiPinchConstraintInstanceData_dtor
 
 // @f4 0x141f79440  Havok/cloth/cloth/constraint/antipinch/hclAntiPinchConstraintSet.h:28
@@ -1189,26 +1189,26 @@ struct MemoryInterface {
  virtual void bufFree(void*, int);
 };
 struct Buffer {
- void* storage; int used; int capacityFlags;
+ void* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_clearAndDeallocate_hkEnum(MemoryInterface& memory) throw();
 };
 void Buffer::hkArrayBase_clearAndDeallocate_hkEnum(MemoryInterface& memory) throw() {
- used=0;
- if((capacityFlags&0x80000000)==0) memory.bufFree(storage,(capacityFlags&0x3fffffff)*1);
- storage=0; capacityFlags=0x80000000;
+ m_size=0;
+ if((m_capacityAndFlags&0x80000000)==0) memory.bufFree(m_data,(m_capacityAndFlags&0x3fffffff)*1);
+ m_data=0; m_capacityAndFlags=0x80000000;
 }
 
 // @f4 0x141f79600  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkEnum {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
-struct hkArray16 {
+struct hkArrayBase {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_reserve_hkEnum(hkArray16* self, int32_t* res, void* alloc, int n) {
+int32_t* hkArrayBase_reserve_hkEnum(hkArrayBase* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
@@ -1223,11 +1223,11 @@ int32_t* hkArrayBase_reserve_hkEnum(hkArray16* self, int32_t* res, void* alloc, 
 // @f4 0x141f79650  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_setSize_hkEnum {
 // Growable byte array: data pointer, element count, capacity with flag bits in the top two bits.
-struct ByteArray
+struct hkArrayBase
 {
-    uint8_t* data;
-    int size;
-    int capacityAndFlags;
+    uint8_t* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 
     void hkArrayBase_setSize_hkEnum(void* allocator, int n, const uint8_t& fill);
 };
@@ -1237,22 +1237,22 @@ void hkArrayUtil_reserve(int* result, void* allocator, void* array, int capacity
 
 // src: reasoned name unknown; kept as the placeholder.
 // Resizes the array to n elements, filling every newly added element with the given byte.
-void ByteArray::hkArrayBase_setSize_hkEnum(void* alloc, int n, const uint8_t& fill)
+void hkArrayBase::hkArrayBase_setSize_hkEnum(void* alloc, int n, const uint8_t& fill)
 {
-    int capacity = capacityAndFlags & 0x3fffffff;
+    int capacity = m_capacityAndFlags & 0x3fffffff;
     if (capacity < n)
     {
         int doubled = capacity * 2;
         int result;
         hkArrayUtil_reserve(&result, alloc, this, n < doubled ? doubled : n, 1);
     }
-    int count = n - size;
-    uint8_t* p = data + size;
+    int count = n - m_size;
+    uint8_t* p = m_data + m_size;
     for (int i = 0; i < count; ++i)
     {
         new (p + i) uint8_t(fill);
     }
-    size = n;
+    m_size = n;
 }
 }   // namespace ns_hkArrayBase_setSize_hkEnum
 
@@ -1260,13 +1260,13 @@ void ByteArray::hkArrayBase_setSize_hkEnum(void* alloc, int n, const uint8_t& fi
 namespace ns_hkArray_clearAndDeallocate_hclAntiPinchConstraintInstanceData {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hkEnum(hkArray48* self) {
+void hkArray_clearAndDeallocate_hkEnum(hkArray* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -1279,20 +1279,20 @@ void hkArray_clearAndDeallocate_hkEnum(hkArray48* self) {
 
 // @f4 0x141f797b0  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_setSize_hkEnum {
-struct hkEnum_State { unsigned char m_storage; };   // the members used here
+struct hkEnum_hclAntiPinchConstraintInstanceData_State_unsigned_char { unsigned char m_storage; };   // the members used here
 
 struct GrowResult {
-    uint32_t status;
+    uint32_t m_enum;
 };
 
 extern const uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserve(GrowResult* result, const void* allocator, void* array, int32_t capacity, int32_t elementSize);
 
 // A Havok-style byte array.  src: modding community (hkArray)
-struct ByteArray {
-    uint8_t* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray {
+    uint8_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 inline void ConstructFill(uint8_t* bytes, int32_t count, const uint8_t& fill) {
@@ -1302,15 +1302,15 @@ inline void ConstructFill(uint8_t* bytes, int32_t count, const uint8_t& fill) {
 }
 
 // Resizes the array to size, filling new bytes with *fill (growing the buffer, at least doubling, when needed).
-void hkArray_setSize_hkEnum(ByteArray* array, int32_t size, const hkEnum_State* fill) {
-    int32_t capacity = array->capacityAndFlags & 0x3fffffff;
+void hkArray_setSize_hkEnum(hkArray* array, int32_t size, const hkEnum_hclAntiPinchConstraintInstanceData_State_unsigned_char* fill) {
+    int32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
     if (capacity < size) {
         int32_t doubled = capacity * 2;
         GrowResult result;
         hkArrayUtil_reserve(&result, hkContainerHeapAllocator_s_alloc, array, size < doubled ? doubled : size, 1);
     }
-    ConstructFill(array->data + array->size, size - array->size, fill->m_storage);
-    array->size = size;
+    ConstructFill(array->m_data + array->m_size, size - array->m_size, fill->m_storage);
+    array->m_size = size;
 }
 }   // namespace ns_hkArray_setSize_hkEnum
 
@@ -1329,7 +1329,7 @@ struct hclAntiPinchConstraintSet
     uint8_t  m_pad08[0x18];
     uint64_t m_perParticleData_m_data;   // +0x20
     uint32_t m_perParticleData_m_size;   // +0x28
-    volatile uint32_t m_uField2c;   // +0x2c
+    volatile uint32_t m_perParticleData_m_capacityAndFlags;   // +0x2c
 };
 
 // Initialises the constraint set and its defaults.  src: RTTI
@@ -1337,7 +1337,7 @@ hclAntiPinchConstraintSet* hclAntiPinchConstraintSet_ctor(hclAntiPinchConstraint
 {
     hclConstraintSet_ctor_hclConstraintSetType(self, HCL_CONSTRAINTSET_ANTI_PINCH);
     self->m_pVTable = hclAntiPinchConstraintSet_vftable;
-    self->m_uField2c = 0x80000000;
+    self->m_perParticleData_m_capacityAndFlags = 0x80000000;
     self->m_perParticleData_m_data = 0;
     self->m_perParticleData_m_size = 0;
     return self;

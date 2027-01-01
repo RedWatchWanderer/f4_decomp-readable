@@ -40,9 +40,9 @@ extern FillFunc NiAnimationKey_ms_fillderived_12[];
 void NiObject_LoadBinary(void* self, NiStream* stream);
 
 struct NiRotData {
-    uint64_t unk00, unk08, unk10, unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+    uint64_t unk00, unk08, unk10, m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // Takes over the data block.
@@ -63,10 +63,10 @@ void NiRotData_LoadBinary(NiRotData* self, NiStream& stream)
     ReadBytes(&stream, &count, 4);
     if (count > 0) {
         ReadBytes(&stream, &eRotType, 4);
-        self->unk24 = NiAnimationKey_ms_keysizes_12[eRotType];
+        self->m_ucKeySize = NiAnimationKey_ms_keysizes_12[eRotType];
         MakeFunc pfnCreateFunc = NiAnimationKey_ms_loaders_12[eRotType];
         void* pkRotKeys = pfnCreateFunc(&stream, count);
-        NiAnimationKey_ms_fillderived_12[eRotType](pkRotKeys, count, self->unk24);
+        NiAnimationKey_ms_fillderived_12[eRotType](pkRotKeys, count, self->m_ucKeySize);
         NiRotData_ReplaceAnim(self, pkRotKeys, count, eRotType);
     }
 }
@@ -102,29 +102,29 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: modding community (Gamebryo NiAnimationKey: keys of one type saved through a per-type function)
@@ -137,10 +137,10 @@ extern NiRotDataKeySave NiAnimationKey_ms_saves_12[];  // the save function for 
 struct NiRotDataSaveView {
     void* vtable;
     void* unk08;
-    uint32_t numKeys;         // 10
+    uint32_t m_uiNumKeys;         // 10
     uint32_t unk14;
-    NiRotDataSaveKey* keys;     // 18
-    int keyType;              // 20
+    NiRotDataSaveKey* m_pkKeys;     // 18
+    int m_eType;              // 20
 };
 
 void NiObject_SaveBinary(NiRotDataSaveView* data, PairStream& stream);  // NiObject::SaveBinary
@@ -150,10 +150,10 @@ void NiObject_SaveBinary(NiRotDataSaveView* data, PairStream& stream);  // NiObj
 void SaveBinary(NiRotDataSaveView* data, PairStream& stream)
 {
     NiObject_SaveBinary(data, stream);
-    PairSaveBinary(stream, data->numKeys);
-    if (data->numKeys > 0) {
-        PairSaveBinary(stream, data->keyType);
-        NiAnimationKey_ms_saves_12[data->keyType](stream, data->keys, data->numKeys);
+    PairSaveBinary(stream, data->m_uiNumKeys);
+    if (data->m_uiNumKeys > 0) {
+        PairSaveBinary(stream, data->m_eType);
+        NiAnimationKey_ms_saves_12[data->m_eType](stream, data->m_pkKeys, data->m_uiNumKeys);
     }
 }
 
@@ -168,11 +168,11 @@ extern NiRotDataKeyEqual NiAnimationKey_ms_equals_12[];  // NiRotKey's equality 
 struct NiRotDataView {
     void* vtable;
     void* unk08;
-    uint32_t numKeys;    // 10
+    uint32_t m_uiNumKeys;    // 10
     uint32_t unk14;
-    char* keys;          // 18 numKeys keys of keySize bytes
-    int keyType;         // 20
-    uint8_t keySize;     // 24
+    char* m_pkKeys;          // 18 numKeys keys of keySize bytes
+    int m_eType;         // 20
+    uint8_t m_ucKeySize;     // 24
 };
 
 bool NiObject_IsEqual(NiRotDataView* data, NiRotDataView* other);  // NiObject::IsEqual
@@ -190,12 +190,12 @@ bool IsEqual(NiRotDataView* data, NiRotDataView* other)
     if (!NiObject_IsEqual(data, other)) {
         return false;
     }
-    if (data->numKeys != other->numKeys || data->keyType != other->keyType || data->keySize != other->keySize) {
+    if (data->m_uiNumKeys != other->m_uiNumKeys || data->m_eType != other->m_eType || data->m_ucKeySize != other->m_ucKeySize) {
         return false;
     }
-    NiRotDataKeyEqual pfnEqualFunc = NiAnimationKey_ms_equals_12[data->keyType];
-    for (unsigned int ui = 0; ui < data->numKeys; ++ui) {
-        if (!pfnEqualFunc(*GetKeyAt(data->keys, ui, data->keySize), *GetKeyAt(other->keys, ui, data->keySize))) {
+    NiRotDataKeyEqual pfnEqualFunc = NiAnimationKey_ms_equals_12[data->m_eType];
+    for (unsigned int ui = 0; ui < data->m_uiNumKeys; ++ui) {
+        if (!pfnEqualFunc(*GetKeyAt(data->m_pkKeys, ui, data->m_ucKeySize), *GetKeyAt(other->m_pkKeys, ui, data->m_ucKeySize))) {
             return false;
         }
     }
@@ -208,11 +208,11 @@ struct NiRotData
 {
 	void** pVtable;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int m_uiNumKeys;
 	char pad14[0x4];
-	unsigned __int64 u18;
-	unsigned int u20;
-	unsigned char u24;
+	unsigned __int64 m_pkKeys;
+	unsigned int m_eType;
+	unsigned char m_ucKeySize;
 };
 extern void* NiRotData_vftable[];
 void NiObject_ctor(NiRotData* apThis);
@@ -221,10 +221,10 @@ NiRotData* NiRotData_ctor(NiRotData* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiRotData_vftable;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u24 = 0;
+	apThis->m_uiNumKeys = 0;
+	apThis->m_pkKeys = 0;
+	apThis->m_eType = 0;
+	apThis->m_ucKeySize = 0;
 	return apThis;
 }
 }   // namespace ns_NiRotData_ctor
@@ -251,14 +251,14 @@ public:
     virtual ~NiRotData() throw();
 
     uint64_t pad10;
-    NiRotKey* data;         // 0x18
-    int type;           // 0x20
+    NiRotKey* m_pkKeys;         // 0x18
+    int m_eType;           // 0x20
 };
 
 NiRotData::~NiRotData() throw()
 {
-    if (data)
-        NiAnimationKey_ms_deletes_12[type](data);
+    if (m_pkKeys)
+        NiAnimationKey_ms_deletes_12[m_eType](m_pkKeys);
 }
 }   // namespace ns_NiRotData_dtor
 
@@ -272,10 +272,10 @@ typedef void (*Handler)(void*);
 struct TypedValue {
     void* vtable;       // 0x00
     uint64_t reserved;  // 0x08
-    int count;          // 0x10
-    void* data;         // 0x18
-    int type;           // 0x20
-    uint8_t flag;       // 0x24
+    int m_uiNumKeys;          // 0x10
+    void* m_pkKeys;         // 0x18
+    int m_eType;           // 0x20
+    uint8_t m_ucKeySize;       // 0x24
 
     void assign(void* a_data, int a_count, int a_type);
 };
@@ -283,18 +283,18 @@ struct TypedValue {
 // src: reasoned name (fields 0x10/0x18/0x20/0x24 and a type-indexed handler table)
 void TypedValue::assign(void* a_data, int a_count, int a_type) {
     unsigned char* base = __ImageBase;
-    if (data)
-        ((Handler*)(void*)&base[0x5c0b3c0])[type](data);
+    if (m_pkKeys)
+        ((Handler*)(void*)&base[0x5c0b3c0])[m_eType](m_pkKeys);
     if (a_data && a_count) {
-        flag = base[0x5c0b7ec + a_type];
-        count = a_count;
-        data = a_data;
-        type = a_type;
+        m_ucKeySize = base[0x5c0b7ec + a_type];
+        m_uiNumKeys = a_count;
+        m_pkKeys = a_data;
+        m_eType = a_type;
     } else {
-        count = 0;
-        data = 0;
-        type = 0;
-        flag = 0;
+        m_uiNumKeys = 0;
+        m_pkKeys = 0;
+        m_eType = 0;
+        m_ucKeySize = 0;
     }
 }
 
@@ -316,17 +316,17 @@ public:
     void GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime);
 
 private:
-    uint32_t keyCount;
-    NiRotKey* keys;
-    KeyType keyType;
+    uint32_t m_uiNumKeys;
+    NiRotKey* m_pkKeys;
+    KeyType m_eType;
 };
 
 // src: reasoned name, forwards the rotation keys and time interval to the key adjustment routine.
 void NiRotData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
-    if (keyCount > 0) {
-        NiAnimationKey* pkKeys = keys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent::POSKEY, keyType, pkKeys, keyCount, fStartTime, fEndTime);
-        keys = reinterpret_cast<NiRotKey*>(pkKeys);
+    if (m_uiNumKeys > 0) {
+        NiAnimationKey* pkKeys = m_pkKeys;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent::POSKEY, m_eType, pkKeys, m_uiNumKeys, fStartTime, fEndTime);
+        m_pkKeys = reinterpret_cast<NiRotKey*>(pkKeys);
     }
 }
 
@@ -334,7 +334,7 @@ void NiRotData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
 namespace ns_NiRotData_GetSequenceData {
 struct NiRefObject;
 struct NiRotData;
-struct Object3;
+struct NiPointer_NiRotData;
 struct Object4;
 struct Object5;
 
@@ -353,12 +353,12 @@ struct NiRotData
     uint8_t pad14[0x4];
     NiRotKey* m_pkKeys;
     int m_eType;
-    void GetSequenceData(float apArg2, float apArg3, Object3* apArg4);
+    void GetSequenceData(float apArg2, float apArg3, NiPointer_NiRotData* apArg4);
 };
 
-struct Object3
+struct NiPointer_NiRotData
 {
-    Object5* m0;
+    Object5* m_pObject;
 };
 
 struct Object4
@@ -379,7 +379,7 @@ extern "C" void NiObject_CreateDeepCopy(NiRotData*, NiRefObject**, float, void*)
 extern "C" void NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 extern "C" void NiRotData_ReplaceAnim(NiRefObject*, void*, int, int);
 
-void NiRotData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg4)
+void NiRotData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiRotData* apArg4)
 {
     NiRefObject* spDeepCopy;
     int uiNewNumKeys;
@@ -401,16 +401,16 @@ void NiRotData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg
         NiAnimationKey_CopySequence(NiAnimationKey::ROTKEY, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiRotData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
-    if (apArg4->m0 != (void*)value8)
+    if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m0;
+        Object5* value10 = apArg4->m_pObject;
         if (value8 != 0)
         {
-            void* value9 = apArg4->m0;
+            void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
             value10 = (Object5*)value9;
         }
-        (&apArg4->m0)[0] = (Object5*)value8;
+        (&apArg4->m_pObject)[0] = (Object5*)value8;
         if (value10 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);

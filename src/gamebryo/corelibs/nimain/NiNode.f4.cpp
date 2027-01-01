@@ -269,19 +269,19 @@ class NiCollisionObject;
 class NiNode : public NiAVObject {
 public:
     virtual void AttachChild(NiAVObject* pkChild, bool bFirstAvail);
-    unsigned __int64 objectName;
-    NiTimeController* extraData;
-    unsigned __int64 controllers;
-    NiNode* parent;
-    float localTransform[16];
-    float worldTransform[16];
-    float worldBound[4];
-    float previousTransform[16];
-    NiCollisionObject* collisionObject;
-    unsigned __int64 flags;
-    unsigned __int64 userData;
-    float fadeAmount;
-    unsigned char multiplyType, fadingLevel, currentLOD, previousLOD;
+    unsigned __int64 m_kName;
+    NiTimeController* m_spControllers;
+    unsigned __int64 pExtra;
+    NiNode* m_pkParent;
+    float m_kLocal[16];
+    float m_kWorld[16];
+    float m_kWorldBound[4];
+    float m_kPreviousWorld[16];
+    NiCollisionObject* m_spCollisionObject;
+    unsigned __int64 m_uFlags;
+    unsigned __int64 uiUserData;
+    float fFadeAmount;
+    unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
     NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > > m_kChildren;
 };
 

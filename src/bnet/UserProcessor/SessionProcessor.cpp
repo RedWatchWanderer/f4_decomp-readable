@@ -121,7 +121,7 @@ public:
 class BNetErrorResult
 {
 public:
-    uint64_t m_errorCode;
+    uint64_t m_error;
     _impl::_detail::FixedString<char, 256, 0, 0, _impl::StdAllocator<char> > m_message;
 };
 

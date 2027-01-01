@@ -78,13 +78,13 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 extern float Actor_GetAimHeading(Actor const *self);
 class CombatActorPtr {
 public:
-    NiPointer<Actor> spHeld;
-    Actor *pActor;
+    NiPointer<Actor> spObject;
+    Actor *pObject;
     explicit CombatActorPtr(ActorHandle handle) {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, spHeld);
-        pActor = spHeld.ptr;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, spObject);
+        pObject = spObject.ptr;
     }
-    Actor *Get() const { return pActor; }
+    Actor *Get() const { return pObject; }
 };
 class CombatCoverLocation : public NiRefObject {
 public:
@@ -115,7 +115,7 @@ public:
     virtual ~CombatPathingRequest();
     long refCount;
     char pathSettings[0x8c];
-    BSPathingAvoidNodeArray *avoidNodes;
+    BSPathingAvoidNodeArray *Restrictions_spAvoidNodeArray;
     char parameters[0x80];
     char OptionalStartArray[0x18];
     char motionCorrection[8];
@@ -215,7 +215,7 @@ public:
     CombatRange(float a, float b) : fMinRange(a), fMaxRange(b) {}
 };
 struct CombatCoveredPathParameters {
-    float fromStart, fromGoal, heading;
+    float fAdvanceDistance, fStopDistance, fActorHeading;
     // The request copies the key as the fourth floating-point component, preserving all bits.
     union {
         unsigned coverKey;
@@ -223,7 +223,7 @@ struct CombatCoveredPathParameters {
     };
     CombatCoveredPathParameters() {}
     CombatCoveredPathParameters(float start, float goal, float angle, unsigned key)
-        : fromStart(start), fromGoal(goal), heading(angle), coverKey(key) {}
+        : fAdvanceDistance(start), fStopDistance(goal), fActorHeading(angle), coverKey(key) {}
 };
 class CombatPathRequestCovered {
 public:
@@ -239,9 +239,9 @@ public:
         spPath = path.pPtr;
         if (spPath)
             _InterlockedIncrement(&spPath->refCount);
-        Parameters.fromStart = parameters.fromStart;
-        Parameters.fromGoal = parameters.fromGoal;
-        Parameters.heading = parameters.heading;
+        Parameters.fAdvanceDistance = parameters.fAdvanceDistance;
+        Parameters.fStopDistance = parameters.fStopDistance;
+        Parameters.fActorHeading = parameters.fActorHeading;
         Parameters.keyValue = parameters.keyValue;
     }
     ~CombatPathRequestCovered();
@@ -327,15 +327,15 @@ bool CombatCoveredPath::CreateCoveredPath(const SolutionPtr &arspPath) {
             CombatPathingRequest_AddAlternatePathStarts(spCoveredPath->GetRequest(), request.ptr->OptionalStartArray);
             CombatPathingSearchArea *area = request.ptr->spSearchArea ? request.ptr->spSearchArea->Clone() : 0;
             spCoveredPath->GetRequest()->SetSearchArea(area);
-            BSPathingAvoidNodeArray *nodes = request.ptr->avoidNodes ? request.ptr->avoidNodes->Clone() : 0;
+            BSPathingAvoidNodeArray *nodes = request.ptr->Restrictions_spAvoidNodeArray ? request.ptr->Restrictions_spAvoidNodeArray->Clone() : 0;
             if (nodes)
                 _InterlockedIncrement(&nodes->refCount);
             CombatPathingRequest *path = spCoveredPath->GetRequest();
-            BSPathingAvoidNodeArray *old = path->avoidNodes;
+            BSPathingAvoidNodeArray *old = path->Restrictions_spAvoidNodeArray;
             if (old != nodes) {
                 if (nodes)
                     _InterlockedIncrement(&nodes->refCount);
-                path->avoidNodes = nodes;
+                path->Restrictions_spAvoidNodeArray = nodes;
                 if (old)
                     BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(old);
             }

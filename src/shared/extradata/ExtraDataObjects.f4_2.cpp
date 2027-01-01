@@ -69,14 +69,14 @@ public:
     ~ExtraDismemberedLimbs();
 
     uint32_t limbs;
-    bool processed;
-    BSTArray data;
-    TESForm* weapon;
+    bool bEaten;
+    BSTArray DismemberedLimbs;
+    TESForm* pDeathObject;
     int64_t formID;
 };
 
 // src: modding community (Buffout 4 PDB)
-ExtraDismemberedLimbs::ExtraDismemberedLimbs() : BSExtraData(0x5c), limbs(0), processed(false), weapon(0), formID(-1)
+ExtraDismemberedLimbs::ExtraDismemberedLimbs() : BSExtraData(0x5c), limbs(0), bEaten(false), pDeathObject(0), formID(-1)
 {
 }
 }   // namespace ns_ExtraDismemberedLimbs_ctor
@@ -200,7 +200,7 @@ extern BSFixedString &BSFixedString_operator_assign(BSFixedString *self,
 
 class BSFixedString {
 public:
-  const char *pString;
+  const char *pData;
   BSFixedString() { BSFixedString_ctor(this); }
   BSFixedString &operator=(const BSFixedString &aRhs) {
     return BSFixedString_operator_assign(this, aRhs);
@@ -260,7 +260,7 @@ public:
     BipedAnim **(*GetBiped)(TESObjectREFR *);
   } *methods;
   char formState[0x12];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 class Actor : public TESObjectREFR {
 public:
@@ -309,7 +309,7 @@ void ExtraDismemberedLimbs::Dismember(TESObjectREFR *apRef,
       plimb->bHidden = true;
     } else if (apRef) {
       Actor *pactor =
-          apRef->formType == 0x41 ? static_cast<Actor *>(apRef) : 0;
+          apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
       if (pactor && apRef != reinterpret_cast<TESObjectREFR *>(pPlayer_2)) {
         BipedAnim_BuildObjectArray(*pactor->GetBiped(), plimb->Objects);
         if (index) {
@@ -816,7 +816,7 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const BSFixedString& other);
 
-    const char* data;
+    const char* pData;
 };
 
 
@@ -830,9 +830,9 @@ struct TextPairFunctor {
     BSTArrayHeapAllocator* allocator;
 };
 
-struct TextPair {
-    BSFixedString first;
-    TESForm* second;
+struct BSTTuple_BSFixedString_TESForm_ptr {
+    BSFixedString First;
+    TESForm* Second;
 };
 
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
@@ -868,22 +868,22 @@ void ExtraTextDisplayData::SetTextPair(const BSFixedString& arString, TESForm* a
     if (!array) {
         pTextPairA = new TextPairArray;
     } else {
-        TextPair* end = 0;
-        TextPair* begin = 0;
+        BSTTuple_BSFixedString_TESForm_ptr* end = 0;
+        BSTTuple_BSFixedString_TESForm_ptr* begin = 0;
         if (array->base.size) {
-            begin = static_cast<TextPair*>(array->allocator.data);
+            begin = static_cast<BSTTuple_BSFixedString_TESForm_ptr*>(array->allocator.data);
             end = begin + array->base.size;
         }
-        for (TextPair* it = begin; it != end; ++it) {
-            if (it->first.data == arString.data) {
-                it->second = apForm;
+        for (BSTTuple_BSFixedString_TESForm_ptr* it = begin; it != end; ++it) {
+            if (it->First.pData == arString.pData) {
+                it->Second = apForm;
                 return;
             }
         }
     }
-    TextPair pair;
-    pair.first = arString;
-    pair.second = apForm;
+    BSTTuple_BSFixedString_TESForm_ptr pair;
+    pair.First = arString;
+    pair.Second = apForm;
     array = pTextPairA;
     uint32_t capacity = array->allocator.capacity;
     BSTArrayBase* base = &array->base;
@@ -893,10 +893,10 @@ void ExtraTextDisplayData::SetTextPair(const BSFixedString& arString, TESForm* a
     uint32_t index = base->AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), capacity, 16);
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xffffffff) {
-        TextPair* slot = &static_cast<TextPair*>(array->allocator.data)[index];
+        BSTTuple_BSFixedString_TESForm_ptr* slot = &static_cast<BSTTuple_BSFixedString_TESForm_ptr*>(array->allocator.data)[index];
         if (slot) {
-            new (&slot->first) BSFixedString(pair.first);
-            slot->second = pair.second;
+            new (&slot->First) BSFixedString(pair.First);
+            slot->Second = pair.Second;
         }
     }
 }
@@ -912,8 +912,8 @@ struct Arr : A1, B1 {};
 
 struct BSExtraData { virtual ~BSExtraData(); BSExtraData* next; unsigned short flags; unsigned char type;
   BSExtraData(unsigned char t) : next(0), flags(0), type(t) {} };
-struct ExtraCellGrassData : BSExtraData { Arr arr; void* extra; ExtraCellGrassData(); virtual ~ExtraCellGrassData(); };
-ExtraCellGrassData::ExtraCellGrassData() : BSExtraData(0xa7), extra(0) {}
+struct ExtraCellGrassData : BSExtraData { Arr GrassHandleA; void* spAddGrassTask; ExtraCellGrassData(); virtual ~ExtraCellGrassData(); };
+ExtraCellGrassData::ExtraCellGrassData() : BSExtraData(0xa7), spAddGrassTask(0) {}
 }   // namespace ns_ExtraCellGrassData_ctor
 
 // @f4 0x1400c58a0  shared/extradata/ExtraDataObjects.cpp:5807
@@ -1539,16 +1539,16 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
 
     ~BSTSmartPointer()
     {
-        if (pObject) {
-            RefManager::Release(pObject);
+        if (pPtr) {
+            RefManager::Release(pPtr);
         }
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 
@@ -1588,12 +1588,12 @@ struct BSTObjectArenaHeapAlloc;
 template <class T, class Allocator, uint32_t PAGE_COUNT>
 class BSTObjectArena {
 public:
-    uint64_t unk00;
-    uint64_t spAnimationGraphManager_pPtr;
-    uint64_t spLoadingTask_m_pObject;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
+    uint64_t pCurrHeadPos;
     uint64_t unk30;
 };
 
@@ -1655,7 +1655,7 @@ class ExtraAnimGraphPreload : public BSExtraData, public SimpleAnimationGraphMan
 public:
     void ReloadWeaponGraph(Actor& arActor);
 
-    BSTArray<BSTSmallArray<SubgraphHandle, 2>, BSTArrayHeapAllocator> subgraphHandles;  // 30
+    BSTArray<BSTSmallArray<SubgraphHandle, 2>, BSTArrayHeapAllocator> SubGraphHandleA;  // 30
     uint64_t DefaultIdleManagerRootsA_pHead;
     uint64_t DefaultIdleManagerRootsA_ppTail;
     uint64_t DefaultIdleManagerRootsA_pCurr;
@@ -1663,7 +1663,7 @@ public:
     uint64_t DefaultIdleManagerRootsA_pCurrAddPos;
     uint64_t DefaultIdleManagerRootsA_pCurrHeadPos;
     uint64_t unk78;
-    IdleManagerRootArena idleManagerRoots;  // 80
+    IdleManagerRootArena WeaponIdleManagerRootsA;  // 80
     uint64_t FurnitureIdleManagerRootsA_pHead;
     uint64_t FurnitureIdleManagerRootsA_ppTail;
     uint64_t FurnitureIdleManagerRootsA_pCurr;
@@ -1675,30 +1675,30 @@ public:
     uint64_t unkF8;
     uint64_t unk100;
     uint64_t unk108;
-    BSTSmallArray<SubgraphIdentifier, 2> subgraphIDs;  // 110
+    BSTSmallArray<SubgraphIdentifier, 2> WeaponSubGraphID;  // 110
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    TESRace* race;  // 158
+    TESRace* pRace;  // 158
     uint32_t hActor_iBits;
-    bool weaponGraphLoaded;  // 164
+    bool bTaskCompleted;  // 164
 };
 
 // src: PC_PDB_2019 0x1400c8a50
 void ExtraAnimGraphPreload::ReloadWeaponGraph(Actor& arActor)
 {
-    if (weaponGraphLoaded) {
+    if (bTaskCompleted) {
         BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spanimGraphMgr;
         if (GetAnimationGraphManagerImpl(spanimGraphMgr)) {
-            AnimationSystemUtils::ReleaseSubGraph(spanimGraphMgr, subgraphHandles[2]);
+            AnimationSystemUtils::ReleaseSubGraph(spanimGraphMgr, SubGraphHandleA[2]);
             BSScrapArray<const IKeywordFormBase*> keywordBaseA(2);
             MiddleHighUtil::AddActorWeaponsToTargetKeywords(arActor, keywordBaseA);
             IO_TASK_PRIORITY priority = IO_TASK_PRIORITY_3;
             BGSAnimationSubGraphDataSingleton::Role role = BGSAnimationSubGraphDataSingleton::ROLE_1;
-            BGSAnimationSystemUtils::RequestAnimationSubGraph(arActor, *race, *spanimGraphMgr.pObject, role, keywordBaseA, priority,
-                                                              subgraphHandles[2], subgraphIDs, &idleManagerRoots);
+            BGSAnimationSystemUtils::RequestAnimationSubGraph(arActor, *pRace, *spanimGraphMgr.pPtr, role, keywordBaseA, priority,
+                                                              SubGraphHandleA[2], WeaponSubGraphID, &WeaponIdleManagerRootsA);
         }
     }
 }
@@ -1711,7 +1711,7 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 class BGSMaterialType {
@@ -1779,34 +1779,34 @@ static __forceinline const BGSMaterialType* GetWalkStart(const BGSMaterialType* 
     return apMaterialType;
 }
 
-struct Entry {
-    const BGSMaterialType* key;
-    BSTSmallArrayParticles* value;
-    Entry* next;
+struct BSTScatterTableEntry {
+    const BGSMaterialType* Key;
+    BSTSmallArrayParticles* Value;
+    BSTScatterTableEntry* pNext;
 };
 struct Kernel;
-extern bool BSTScatterTableKernel_SetAt_ExtraDataObjects(Kernel* self, Entry* apTable, unsigned auiHashValue, const BGSMaterialType* const& aKey, BSTSmallArrayParticles* const& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler);
+extern bool BSTScatterTableKernel_SetAt_ExtraDataObjects(Kernel* self, BSTScatterTableEntry* apTable, unsigned auiHashValue, const BGSMaterialType* const& aKey, BSTSmallArrayParticles* const& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler);
 extern void BSTScatterTableBase_Rehash_BSMagicShaderParticles(Kernel* self);
 
 struct Kernel {
     unsigned flags, capacity, freeCount, lastFree;
-    Entry* sentinel;
+    BSTScatterTableEntry* sentinel;
     void* allocator;
-    Entry* entries;
-    __forceinline Entry* Find(const BGSMaterialType* key)
+    BSTScatterTableEntry* entries;
+    __forceinline BSTScatterTableEntry* Find(const BGSMaterialType* key)
     {
         unsigned hash;
         BSCRC32_GenerateCRC_uint64(hash, (unsigned __int64)key, 0);
-        Entry* match = 0;
+        BSTScatterTableEntry* match = 0;
         if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+            BSTScatterTableEntry* e = &entries[hash & (capacity - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) {
+                    if (e->Key == key) {
                         match = e;
                         break;
                     }
-                    e = e->next;
+                    e = e->pNext;
                 } while (e && e != sentinel);
             }
         }
@@ -1814,10 +1814,10 @@ struct Kernel {
     }
     __forceinline bool Lookup(const BGSMaterialType* key, BSTSmallArrayParticles*& out)
     {
-        Entry* e = Find(key);
+        BSTScatterTableEntry* e = Find(key);
         bool hit = e != 0;
         if (hit)
-            out = e->value;
+            out = e->Value;
         return hit;
     }
     __forceinline void SetAt(const BGSMaterialType* hashKey, const BGSMaterialType* const& key, BSTSmallArrayParticles* const& value)
@@ -1939,8 +1939,8 @@ struct BSExtraData
 {
     void* vftable;
     BSExtraData* pNext;
-    uint16_t flags;
-    uint8_t type;
+    uint16_t usFlags;
+    uint8_t cEtype;
 
     ~BSExtraData()
     {
@@ -2039,7 +2039,7 @@ public:
 
     BSExtraData* pNext;
     unsigned short usFlags;
-    unsigned char cType;
+    unsigned char cEtype;
 };
 
 class ExtraLinkedRefChildren : public BSExtraData

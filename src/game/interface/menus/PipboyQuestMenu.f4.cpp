@@ -136,41 +136,41 @@ struct BoolValue {
     bool value;
 };
 
-struct ValueEntry {
-    void* key;
-    void* value;
-    ValueEntry* next;
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext;
 };
 
-struct ValueMap {
+struct PipboyObject {
     uint8_t pad00[0x24];
-    uint32_t capacity;
+    uint32_t MemberMap_uiSize;
     uint8_t pad28[8];
-    ValueEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTerminator;
     uint8_t pad38[8];
-    ValueEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTable;
 
     template <class T>
     bool Lookup(const BSFixedString& key, T*& value) const {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
-        ValueEntry* result = 0;
-        if (entries) {
-            ValueEntry* e = &entries[(size_t)hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        if (MemberMap_pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &MemberMap_pTable[(size_t)hash & (MemberMap_uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key.data) {
+                    if (e->Key == key.data) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != MemberMap_pTerminator);
             }
         }
-        ValueEntry* e = result;
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = result;
         bool ok = e != 0;
         if (ok) {
-            value = (T*)e->value;
+            value = (T*)e->Value;
         }
         return ok;
     }
@@ -196,13 +196,13 @@ struct MovieHolder {
 };
 
 struct EntryBuilder {
-    MovieHolder* holder;
-    GFxValue* list;
+    MovieHolder* pmovie;
+    GFxValue* sfQuestArray;
 };
 // src: STRING "swfFile"
-uint32_t PipboyQuestMenu_lambda_28924bb7_operator_call(EntryBuilder* self, ValueMap* arQuest) {
+uint32_t PipboyQuestMenu_lambda_28924bb7_operator_call(EntryBuilder* self, PipboyObject* arQuest) {
     GFxValue sfQuest;
-    self->holder->CreateObject(&sfQuest);
+    self->pmovie->CreateObject(&sfQuest);
 
     {
         LocalStringValue* v = arQuest->Get<LocalStringValue>(PipboyQuestData_TextKeySC);
@@ -243,7 +243,7 @@ uint32_t PipboyQuestMenu_lambda_28924bb7_operator_call(EntryBuilder* self, Value
         }
     }
 
-    self->list->PushBack(sfQuest);
+    self->sfQuestArray->PushBack(sfQuest);
     return BSContainer::Continue;
 }
 }   // namespace ns_PipboyQuestMenu_lambda_28924bb7_operator_call
@@ -509,10 +509,10 @@ struct ScopedValue : Value {
   }
 };
 struct ObjectiveClosure {
-  BSString *prefix;
-  Movie **movie;
-  const unsigned *questType;
-  Value *objectives;
+  BSString *ORedObjectiveText;
+  Movie **pmovie;
+  const unsigned *equestType;
+  Value *arObjectiveArray;
 
   unsigned operator()(PipboyObject &arObjective) const;
 };
@@ -522,14 +522,14 @@ struct ObjectiveClosure {
 unsigned ObjectiveClosure::operator()(PipboyObject &arObjective) const {
   BSString objectiveText(BSFixedStringCS(std::move(arObjective.Get<Primitive<BSFixedStringCS>>(PipboyQuestData_TextKeySC)->GetValue())).QString());
   if (arObjective.Get<Primitive<bool>>(PipboyQuestData_ObjectiveOrKeySC)->value) {
-    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(prefix, " %s %s%s", sOr_uValue_str, text(objectiveText),
-                  text(*prefix));
+    BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(ORedObjectiveText, " %s %s%s", sOr_uValue_str, text(objectiveText),
+                  text(*ORedObjectiveText));
   } else {
     ScopedValue sfObjective;
-    Scaleform_GFx_Movie_CreateObject(*movie, &sfObjective, 0, 0, 0);
-    if (prefix->sLen) {
-      BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&objectiveText, text(*prefix));
-      clearText(*prefix);
+    Scaleform_GFx_Movie_CreateObject(*pmovie, &sfObjective, 0, 0, 0);
+    if (ORedObjectiveText->sLen) {
+      BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&objectiveText, text(*ORedObjectiveText));
+      clearText(*ORedObjectiveText);
     }
     sfObjective.set("enabled", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(&arObjective, PipboyQuestData_EnableKeySC)->value);
     sfObjective.set("completed", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(&arObjective, PipboyQuestData_CompleteKeySC)->value);
@@ -538,7 +538,7 @@ unsigned ObjectiveClosure::operator()(PipboyObject &arObjective) const {
     if (failed)
       BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&objectiveText, "%s: %s", sHUDFailed_UpperCase_uValue_str, text(objectiveText));
     sfObjective.set("text", text(objectiveText));
-    if (*questType == 6) {
+    if (*equestType == 6) {
       sfObjective.set("active", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(&arObjective, PipboyQuestData_ActiveKeySC)->value);
       sfObjective.set("formID", PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(&arObjective, PipboyQuestData_FormIDKeySC)->value);
       sfObjective.set("instance", PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(&arObjective, PipboyQuestData_InstanceKeySC)->value);
@@ -546,7 +546,7 @@ unsigned ObjectiveClosure::operator()(PipboyObject &arObjective) const {
     Primitive<int> *target = PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(&arObjective, PipboyQuestData_TargetIDKeySC);
     if (target)
       sfObjective.set("questTargetID", target->value);
-    Value *array = objectives;
+    Value *array = arObjectiveArray;
     Scaleform_GFx_Value_ObjectInterface_PushBack(array->pObjectInterface, array->mValue.pData, sfObjective);
   }
 

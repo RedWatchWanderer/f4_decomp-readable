@@ -130,10 +130,10 @@ public:
     struct Vertex;
     // Mesh items are 16-byte aligned: a pool item is 96 bytes for a triangle and 48 for a vertex.
     struct __declspec(align(16)) Triangle {
-        Triangle *next,*prev;
-        Vertex* vertices[3];
+        Triangle *m_next,*m_prev;
+        Vertex* m_vertices[3];
         struct Link { hkUlong m_index:2; hkUlong m_triangle:62; };
-        Link adjacent[3];
+        Link m_links[3];
         hkUint16 extra;
         // Low three bits store the constrained edges. Preserve root, marker and region.
         hkUint16 m_flags;
@@ -148,14 +148,14 @@ public:
     struct Edge {
         Triangle* triangle;
         int index;
-        Vertex* start() const { return triangle->vertices[index]; }
-        Vertex* end() const { return triangle->vertices[(hkLong(9) >> (2*index)) & 3]; }
+        Vertex* start() const { return triangle->m_vertices[index]; }
+        Vertex* end() const { return triangle->m_vertices[(hkLong(9) >> (2*index)) & 3]; }
         // Marks the edge constrained on the triangle of the pair whose start vertex sorts first.
         void constrain() const {
             Triangle* master;
             int i=index;
             if (start()->compare(*end()) > 0) {
-                const typename Triangle::Link link=triangle->adjacent[index];
+                const typename Triangle::Link link=triangle->m_links[index];
                 if (link.m_triangle) {
                     i = int(link.m_index);
                     master = reinterpret_cast<Triangle*>(hkUlong(link.m_triangle) << 2);
@@ -214,7 +214,7 @@ public:
 
 template<class A,class VBase,class TBase,class Data,class Policy,int Bound,int Bits,int Precision,int Mode>
 struct __declspec(align(16)) hkgpTriangulatorType<A,VBase,TBase,Data,Policy,Bound,Bits,Precision,Mode>::Vertex : public VBase {
-        Vertex *next,*prev;
+        Vertex *m_next,*m_prev;
         int m_x, m_y;
         hkUint64 m_constraint:1, m_marker:1, m_data:62;
         int compare(const Vertex& other) const {
@@ -295,7 +295,7 @@ void hkbParametricMotionTriangulator::triangulate(const hkVector4f* points,int n
         hkPointerMap<Triangulator::Vertex*,int> indices;
         indices.reserve(triangulator.m_mesh.m_vertices.m_numUsed);
         Triangulator::Vertex* v=triangulator.m_mesh.m_vertices.m_used;
-        for (int i=0; i<triangulator.m_mesh.m_vertices.m_numUsed; ++i,v=v->next) {
+        for (int i=0; i<triangulator.m_mesh.m_vertices.m_numUsed; ++i,v=v->m_next) {
             hkVector4f position, world;
             hkIntVector xy;
             xy.load<2>(reinterpret_cast<const hkUint32*>(&v->m_x));
@@ -309,10 +309,10 @@ void hkbParametricMotionTriangulator::triangulate(const hkVector4f* points,int n
             indices.insert(v,geometryOut.m_vertices.getSize()-1);
         }
         Triangulator::Triangle* t=triangulator.m_mesh.m_triangles.m_used;
-        for (int i=0; i<triangulator.m_mesh.m_triangles.m_numUsed; ++i,t=t->next) {
-            int a=indices.getWithDefault(t->vertices[0],-1);
-            int b=indices.getWithDefault(t->vertices[1],-1);
-            int c=indices.getWithDefault(t->vertices[2],-1);
+        for (int i=0; i<triangulator.m_mesh.m_triangles.m_numUsed; ++i,t=t->m_next) {
+            int a=indices.getWithDefault(t->m_vertices[0],-1);
+            int b=indices.getWithDefault(t->m_vertices[1],-1);
+            int c=indices.getWithDefault(t->m_vertices[2],-1);
             if (a!=-1 && b!=-1 && c!=-1) {
                 hkGeometry::Triangle& face=geometryOut.m_triangles.expandOne();
                 face.m_a=a;

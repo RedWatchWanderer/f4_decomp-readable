@@ -164,8 +164,8 @@ class BSFixedString {
 public:
     // src: PC_PDB_2019 (bound name)
     BSFixedString& operator=(const BSFixedString& other);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
@@ -451,7 +451,7 @@ struct CursorMenu {
     char pad08[8];
     const void* const* secondVftable;  // 10
     char pad18[0xc8];
-    BSGFxShaderFXTarget* cursor;      // E0
+    BSGFxShaderFXTarget* pCursor_mc;      // E0
 
     CursorMenu* CursorMenu_scalar_deleting_dtor(uint32_t flags);
 };
@@ -467,9 +467,9 @@ CursorMenu* CursorMenu::CursorMenu_scalar_deleting_dtor(uint32_t flags)
     {
         MenuCursor_UnregisterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     }
-    if (cursor != NULL)
+    if (pCursor_mc != NULL)
     {
-        delete cursor;
+        delete pCursor_mc;
     }
     GameMenuBase_dtor(this);
     if (flags & 1)

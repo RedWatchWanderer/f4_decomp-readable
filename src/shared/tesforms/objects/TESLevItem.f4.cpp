@@ -119,11 +119,11 @@ class __declspec(novtable) TESLeveledList {
 public:
     TESLeveledList() { TESLeveledList_ctor(this); }
     virtual bool GetMultCalc();
-    TESGlobal* chanceGlobal;
-    void* keywordChances;
-    LEVELED_OBJECT* leveledLists;
-    void* scriptAddedLists;
-    signed char scriptListCount, baseListCount, chanceNone, llFlags, maxUseAllCount;
+    TESGlobal* pChanceGlobal;
+    void* pKeywordChanceA;
+    LEVELED_OBJECT* pLeveledListA;
+    void* pScriptAddedListA;
+    signed char ucScriptListCount, ucBaseListCount, cChanceNone, cLLFlags, cMaxUseAllCount;
 };
 
 class TESLevItem : public TESBoundObject, public TESLeveledList {

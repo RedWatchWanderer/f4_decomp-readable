@@ -17,7 +17,7 @@ public:
     BSFixedString();
     ~BSFixedString();
 
-    const char* m_pData;
+    const char* pData;
 };
 
 namespace bnet

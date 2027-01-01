@@ -114,11 +114,11 @@ class hknpBSCharacterRigidBody : public hknpCharacterRigidBody
 {
 public:
     hknpBSWorld* getWorld() const { return m_world; }
-    bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* GetDeferredCommands() const { return m_deferredCommands; }
+    bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* GetDeferredCommands() const { return pDeferredCommands; }
 
 private:
     hkUint8 m_characterState[0xb0 - sizeof(hknpCharacterRigidBody)];
-    bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* m_deferredCommands;
+    bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* pDeferredCommands;
 };
 
 class bhkCharacterRigidBody
@@ -128,13 +128,13 @@ public:
 
 private:
     hkUint8 objectState[0x10];
-    hkRefPtr<hknpBSCharacterRigidBody> spCharacter;
+    hkRefPtr<hknpBSCharacterRigidBody> spCharRigidObject;
 };
 
 // src: PC_PDB_2019 0x141e1e9b0
 void bhkCharacterRigidBody::SetLinearVelocity(const hkVector4f& arVel, float afTimeStep)
 {
-    hknpBSCharacterRigidBody* pp = spCharacter;
+    hknpBSCharacterRigidBody* pp = spCharRigidObject;
     if (pp) {
         const bhkWorldLock lock(pp->getWorld());
         bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds* deferred = pp->GetDeferredCommands();

@@ -25,8 +25,8 @@ class BGSLoadFormBuffer
 {
 public:
     unsigned char beforeFlags[0x40];
-    unsigned int existingChangeFlags;
-    unsigned int revertingChangeFlags;
+    unsigned int iChangeFlags;
+    unsigned int iOldChangeFlags;
     unsigned char loadFlags;
     unsigned char trailingBuffer[7];
 };
@@ -870,7 +870,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* loadBuffer)
 {
     PlayerCharacter& player = *this;
     Actor_Revert(reinterpret_cast<Actor*>(&player), loadBuffer);
-    if (static_cast<bool>((loadBuffer->revertingChangeFlags >> 4) & 1))
+    if (static_cast<bool>((loadBuffer->iOldChangeFlags >> 4) & 1))
         TESObjectREFR_SetScale(reinterpret_cast<TESObjectREFR*>(&player), 1.0f);
     BSTSingletonSDMBase_pinstanceS_ViewCaster->ResetViewCaster();
     ResetPlayerCommand(player);

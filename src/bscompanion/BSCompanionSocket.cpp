@@ -22,8 +22,8 @@ extern "C" void BSTEventSource_OnCompanionDisconnected_Event_dtor(void* pBase);
 struct BSCompanionSocket {
     void* m_pVTable;               // +0x00
     uint8_t m_pad08[0x08];         // +0x08
-    uint8_t m_kBase10[0x58];       // +0x10
-    volatile bool m_bFlag68;       // +0x68
+    uint8_t onDisconnectedEventSource[0x58];       // +0x10
+    volatile bool bisConnected;       // +0x68
 };
 
 // Destroys the companion socket.  src: RTTI (BSCompanionSocket)
@@ -35,10 +35,10 @@ void BSCompanionSocket_dtor(BSCompanionSocket* self)
 {
     self->m_pVTable = BSCompanionSocket_vftable;
 
-    if (self->m_bFlag68)
+    if (self->bisConnected)
         BSSocket_Disconnect(self);
 
-    BSTEventSource_OnCompanionDisconnected_Event_dtor(&self->m_kBase10);
+    BSTEventSource_OnCompanionDisconnected_Event_dtor(&self->onDisconnectedEventSource);
 }
 }   // namespace ns_BSCompanionSocket_dtor
 
@@ -152,10 +152,10 @@ BSSocketError BSCompanionSocket::Send(const unsigned char* apBufferC, unsigned l
 // @f4 0x141b0d110  bscompanion/BSCompanionSocket.cpp:78
 namespace ns_BSCompanionSocket_Receive {
 // src: modding community (BSResource::ErrorCode-style result: a 32-bit code, returned through the caller's buffer)
-struct CompanionSocketResult {
-    uint32_t code;
+struct BSSocketError {
+    uint32_t PlatformCode;
 
-    CompanionSocketResult(const CompanionSocketResult& other) : code(other.code) {}
+    BSSocketError(const BSSocketError& other) : PlatformCode(other.PlatformCode) {}
 };
 
 extern uint32_t BSSocketError_NONE;  // the codes that mean the companion lost its connection
@@ -173,24 +173,24 @@ void BSTEventSource_OnCompanionDisconnected_Event_Notify(void* connection, const
 // src: RTTI (.?AVBSCompanionSocket@@); fields from this function
 class BSCompanionSocket {
 public:
-    CompanionSocketResult BSCompanionSocket_Receive(void* buffer, void* size, uint64_t* transferred);
-    CompanionSocketResult BSSocket_Receive(void* buffer, void* size, uint64_t* transferred);  // the base socket's slot 1
+    BSSocketError BSCompanionSocket_Receive(void* buffer, void* size, uint64_t* transferred);
+    BSSocketError BSSocket_Receive(void* buffer, void* size, uint64_t* transferred);  // the base socket's slot 1
 
     void* vtable;
     void* Socket;
-    uint8_t connection[0x58];  // 10
+    uint8_t onDisconnectedEventSource[0x58];  // 10
     bool bisConnected;            // 68
 };
 
 // src: RTTI (slot 1 of BSCompanionSocket's vtable); the function's name is not known. Runs the base socket's
 // transfer and, when nothing moved and the result is one of the disconnect codes, marks the companion disconnected.
-CompanionSocketResult BSCompanionSocket::BSCompanionSocket_Receive(void* apBuffer, void* auiBufferSize, uint64_t* aruiBytesReceived)
+BSSocketError BSCompanionSocket::BSCompanionSocket_Receive(void* apBuffer, void* auiBufferSize, uint64_t* aruiBytesReceived)
 {
-    CompanionSocketResult result = BSSocket_Receive(apBuffer, auiBufferSize, aruiBytesReceived);
-    if (*aruiBytesReceived == 0 && (BSSocketError_NONE == result.code || BSSocketError_NOTCONN == result.code || BSSocketError_CONNRESET == result.code)) {
+    BSSocketError result = BSSocket_Receive(apBuffer, auiBufferSize, aruiBytesReceived);
+    if (*aruiBytesReceived == 0 && (BSSocketError_NONE == result.PlatformCode || BSSocketError_NOTCONN == result.PlatformCode || BSSocketError_CONNRESET == result.PlatformCode)) {
         bisConnected = false;
         CompanionConnectionEvent event = CompanionConnectionEvent();
-        BSTEventSource_OnCompanionDisconnected_Event_Notify(connection, event);
+        BSTEventSource_OnCompanionDisconnected_Event_Notify(onDisconnectedEventSource, event);
     }
     return result;
 }
@@ -209,13 +209,13 @@ struct OnCompanionDisconnected
 struct BSTEventSourceOnCompanionDisconnected
 {
     void* listener0;
-    void* listener8;
+    void* pSinksA_pBuffer;
     void* listener10;
     void* listener18;
-    void* listener20;
+    void* pPendingRegistersA_pBuffer;
     void* listener28;
     void* listener30;
-    void* listener38;
+    void* pPendingUnregistersA_pBuffer;
     void* listener40;
     void* listener48;
     void* listener50;
@@ -283,7 +283,7 @@ int32_t Find_OnCompanionDisconnected_Event_ArrayEqualFunctor(BSTPointerArray* ar
 
 // @f4 0x141b0d260  bscore/bstarrayalg.h:220
 struct PointerArray {
-    void** elements;
+    void** pBuffer;
     uint32_t capacity;
     uint32_t field_c;
     uint32_t size;
@@ -292,7 +292,7 @@ int32_t Find_BSTEventSink_OnCompanionDisconnected_Event(PointerArray* array, voi
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+        if (array->pBuffer[i] == item) {
             index = i;
         }
     }
@@ -397,18 +397,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141B0D3B0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_OnCompanionDisconnected_Event {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141B0D3B0();
+    BSTEventSource_OnCompanionDisconnected_Event();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141B0D3B0::LockedLists141B0D3B0() : flag(false)
+BSTEventSource_OnCompanionDisconnected_Event::BSTEventSource_OnCompanionDisconnected_Event() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_OnCompanionDisconnected_Event_ctor
@@ -445,20 +445,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_OnCompanionDisconnected_Event {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_OnCompanionDisconnected_Event_dtor(Object* object) {
+void BSTEventSource_OnCompanionDisconnected_Event_dtor(BSTEventSource_OnCompanionDisconnected_Event* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -468,7 +468,7 @@ void BSTEventSource_OnCompanionDisconnected_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -478,7 +478,7 @@ void BSTEventSource_OnCompanionDisconnected_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -499,7 +499,7 @@ struct BSCompanionSocket
     uint8_t pad8[0x8];
     uint32_t onDisconnectedEventSource_mLock_OwningThread;
     uint8_t pad14[0x54];
-    volatile unsigned char m68;
+    volatile unsigned char bisConnected;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -513,7 +513,7 @@ void BSSocket_Disconnect(void*);
 void* BSCompanionSocket_scalar_deleting_dtor(BSCompanionSocket* apArg1, uint32_t apArg2)
 {
     apArg1->m0 = BSCompanionSocket_vftable;
-    if (apArg1->m68 != 0)
+    if (apArg1->bisConnected != 0)
     {
         BSSocket_Disconnect(apArg1);
     }
@@ -706,59 +706,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_OnCompanionDisconnected_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_OnCompanionDisconnected_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_OnCompanionDisconnected_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_OnCompanionDisconnected_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_OnCompanionDisconnected_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_OnCompanionDisconnected_Event::BSTEventSource_OnCompanionDisconnected_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_OnCompanionDisconnected_Event_Notify
 
@@ -821,11 +821,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(BSTEventSink* sink);
@@ -836,24 +836,24 @@ void BSTEventSource::BSTEventSource_OnCompanionDisconnected_Event_RegisterSink(B
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_OnCompanionDisconnected_Event_RegisterSink
 
@@ -900,27 +900,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_OnCompanionDisconnected_Event
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_OnCompanionDisconnected(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(BSTEventSource_OnCompanionDisconnected_Event* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -939,9 +939,9 @@ void BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink(EventSinkLists*
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_OnCompanionDisconnected(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_OnCompanionDisconnected_Event_UnregisterSink

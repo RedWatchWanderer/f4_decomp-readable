@@ -253,13 +253,13 @@ struct hkbProjectStringData;
 struct LuaOptions
 {
     uint8_t pad0[0x8];
-    unsigned __int64 m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    void* m28; // +0x28
+    unsigned __int64 m_rootPath; // +0x8
+    void* m_context; // +0x10
+    void* m_output; // +0x18
+    void* m_event; // +0x20
+    void* m_queryInterface; // +0x28
     __int64 m30; // +0x30
-    int m38; // +0x38
+    int m_internalData; // +0x38
 };
 
 struct hkbCharacter
@@ -285,14 +285,14 @@ void* hkbCharacter_getSpatialQueryInterface(hkbCharacter*, hkbCharacter*, void*,
 LuaOptions* hkbLuaBase_LuaOptions_ctor_hkbCharacter(LuaOptions* apArg1, hkbCharacter* character, void* context)
 {
     apArg1->m30 = -1082130432;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m38 = 0;
+    apArg1->m_output = 0;
+    apArg1->m_event = 0;
+    apArg1->m_internalData = 0;
     void* value = character->m_projectData_m_pntr->m_stringData;
-    apArg1->m8 = ((unsigned __int64)character->m_projectData_m_pntr->m_stringData->m_scriptsPath_m_stringAndFlag) & 0xfffffffffffffffe;
+    apArg1->m_rootPath = ((unsigned __int64)character->m_projectData_m_pntr->m_stringData->m_scriptsPath_m_stringAndFlag) & 0xfffffffffffffffe;
     void* result = hkbCharacter_getSpatialQueryInterface(character, character, context, value);
-    apArg1->m28 = result;
-    apArg1->m10 = context;
+    apArg1->m_queryInterface = result;
+    apArg1->m_context = context;
     return apArg1;
 }
 }   // namespace ns_hkbLuaBase_LuaOptions_ctor_hkbCharacter
@@ -323,9 +323,9 @@ int64_t hkbLuaBase_LuaOptions_ctor(int64_t self,int64_t *context)
 namespace ns_hkbLuaBase_LuaOptions_isValid {
 struct LuaOptions
 {
-    void* unk00;
-    void* unk08;
-    void* node;
+    void* m_script;
+    void* m_rootPath;
+    void* m_context;
     bool isValid();
 };
 
@@ -338,9 +338,9 @@ void* hkbCharacter_getLuaState(void* value);
 
 bool LuaOptions::isValid()
 {
-    if (unk00 != 0)
+    if (m_script != 0)
     {
-        ChainNode* node = (ChainNode*)this->node;
+        ChainNode* node = (ChainNode*)this->m_context;
         if (node != 0)
         {
             void* value = node->value;
@@ -362,7 +362,7 @@ struct LuaOptions;
 struct LuaOptions
 {
     uint8_t pad0[0x10];
-    hkbContext* m10; // +0x10
+    hkbContext* m_context; // +0x10
     void getLuaState();
 };
 
@@ -372,7 +372,7 @@ void hkbCharacter_getLuaState(void*);
 
 void LuaOptions::getLuaState()
 {
-    hkbCharacter_getLuaState(m10->m_character);
+    hkbCharacter_getLuaState(m_context->m_character);
 }
 }   // namespace ns_hkbLuaBase_LuaOptions_getLuaState
 
@@ -423,7 +423,7 @@ struct ChainHead;
 struct LuaOptions
 {
     uint8_t unk00[0x34];
-    int32_t unk34;
+    int32_t m_refId;
 };
 bool hkbLuaBase_LuaOptions_isValid(ChainHead*);
 void* hkbLuaBase_LuaOptions_getLuaState(LuaOptions* object);
@@ -431,10 +431,10 @@ void hkbInternal_luaL_unref(void* target, int32_t value, int32_t id);
 
 int32_t hkbLuaBase_unloadScript(LuaOptions* options)
 {
-    if (options != 0 && options->unk34 != -1 && hkbLuaBase_LuaOptions_isValid(reinterpret_cast<ChainHead*>(options)))
+    if (options != 0 && options->m_refId != -1 && hkbLuaBase_LuaOptions_isValid(reinterpret_cast<ChainHead*>(options)))
     {
         void* target = hkbLuaBase_LuaOptions_getLuaState(options);
-        hkbInternal_luaL_unref(target, -10000, options->unk34);
+        hkbInternal_luaL_unref(target, -10000, options->m_refId);
     }
     return -1;
 }
@@ -917,8 +917,8 @@ public:
     int m_memSizeAndRefCount;     // 08 hkReferencedObject
     const char* m_name;           // 10 hkStringPtr
     short* m_parentIndices;       // 18 hkArray<hkInt16>
-    int m_parentIndicesSize;      // 20
-    int m_parentIndicesCapacity;  // 24
+    int m_parentIndices_m_size;      // 20
+    int m_parentIndices_m_capacityAndFlags;  // 24
 };
 
 // src: PC_PDB_2019 (hkbLuaBase)
@@ -1649,7 +1649,7 @@ public:
     hkbCharacter* m_character;     // 00
     hkbBehaviorGraph* m_rootBehavior;          // 08
     hkbBehaviorGraph* m_behavior;              // 10
-    void* m_projectData;           // 18
+    void* m_nodeToIndexMap;           // 18
     hkbEventQueue* m_eventQueue;   // 20
 };
 
@@ -1718,8 +1718,8 @@ public:
 
     int m_memSizeAndRefCount;      // 08 hkReferencedObject
     hkStringPtr* m_eventNames;     // 10 hkArray<hkStringPtr>
-    int m_eventNamesSize;          // 18
-    int m_eventNamesCapacity;      // 1c
+    int m_eventNames_m_size;          // 18
+    int m_eventNames_m_capacityAndFlags;      // 1c
 };
 
 // src: Havok (hkbBehaviorGraphData)
@@ -1769,7 +1769,7 @@ int hkbLuaBase::hklua_hkbGetHandleEventName(hkbInternal::lua_State* L)
     hkbBehaviorGraphData* data = behavior->m_data;
     hklua_error(L, data != 0, "No event names available for this behavior");
     hkbBehaviorGraphStringData* stringData = data->m_stringData;
-    hklua_error(L, eventId >= 0 && eventId < stringData->m_eventNamesSize, "Event %d does not exist for this behavior", eventId);
+    hklua_error(L, eventId >= 0 && eventId < stringData->m_eventNames_m_size, "Event %d does not exist for this behavior", eventId);
 
     hkbInternal::lua_pushstring(L, stringData->m_eventNames[eventId].cString());
     return 1;
@@ -2159,14 +2159,14 @@ struct hkStringBuf { hkInplaceArray_char m_string; };   // the members used here
 
 struct LuaBufferWriter
 {
-    void* array;
+    void* m_bytecode;
 };
 
 struct Ostream
 {
     void* a;
     void* b;
-    void* c;
+    void* m_writer;
     void* d;
 };
 
@@ -2499,8 +2499,8 @@ void hkbLuaBase_accessCharacter_LuaOptions(uint64_t L)
 // @f4 0x1419fb270  Havok/behavior/behavior/generator/script/lua/hkbLuaBase.cpp:1133
 namespace ns_hkbLuaBase_accessSkeleton_hkbCharacter {
 namespace hkbInternal { struct lua_State { }; }
-struct Rig { unsigned char pad[0x20]; void* skeleton; };
-struct HkbCharacter { unsigned char pad[0x78]; Rig* rig; };
+struct hkbCharacterSetup { unsigned char pad[0x20]; void* m_animationSkeleton; };
+struct hkbCharacter { unsigned char pad[0x78]; hkbCharacterSetup* m_setup; };
 class hkaSkeleton { };
 
 extern "C" void hkbLuaBase_hklua_error(hkbInternal::lua_State* L, int available,
@@ -2509,14 +2509,14 @@ extern "C" void hkbLuaBase_hklua_error(hkbInternal::lua_State* L, int available,
 class hkbLuaBase {
 public:
     static const hkaSkeleton* accessSkeleton(hkbInternal::lua_State* L,
-                                              const HkbCharacter* character);
+                                              const hkbCharacter* character);
 };
 
 // src: PC_PDB_2019 0x1419fb270
 const hkaSkeleton* hkbLuaBase::accessSkeleton(hkbInternal::lua_State* L,
-                                               const HkbCharacter* character)
+                                               const hkbCharacter* character)
 {
-    void* skeleton = character->rig->skeleton;
+    void* skeleton = character->m_setup->m_animationSkeleton;
     struct B { bool b; } x; if (skeleton) x.b = true; else x.b = false;
 
     hkbLuaBase_hklua_error(L, x.b, "The Character skeleton is not available from this callback.");
@@ -2548,14 +2548,14 @@ struct LuaOptions;
 struct LuaOptions
 {
     uint8_t pad0[0x28];
-    void* m28;
+    void* m_queryInterface;
 };
 
 void hkbLuaBase_hklua_error(void*, bool, const char*, ...);
 
 void* hkbLuaBase_accessQueryInterface(void* L, LuaOptions* options)
 {
-    void* value = options->m28;
+    void* value = options->m_queryInterface;
     hkbLuaBase_hklua_error(L, value != 0, "The Spatial Query Interface is not available from this callback.");
     return value;
 }
@@ -2639,28 +2639,28 @@ private:
 };
 
 struct TrackHeader {
-    short capacity;
-    short numData;
-    short dataOffset;
-    short elementSize;
-    float onFraction;
-    char flags;
-    char type;
+    short m_capacity;
+    short m_numData;
+    short m_dataOffset;
+    short m_elementSizeBytes;
+    float m_onFraction;
+    char m_flags;
+    char m_type;
     char pad[2];
 
-    int getNumData() const { return numData; }
+    int getNumData() const { return m_numData; }
 };
 
 struct Tracks {
-    int numBytes;
-    int numTracks;
+    int m_masterHeader_m_numBytes;
+    int m_masterHeader_m_numTracks;
     int unused[2];
-    TrackHeader headers[1];
+    TrackHeader m_trackHeaders[1];
 };
 
 class GeneratorOutput {
 public:
-    Tracks* tracks;
+    Tracks* m_tracks;
 };
 
 struct PoseView {
@@ -2672,18 +2672,18 @@ struct PoseView {
 
 inline PoseView getPose(Tracks* tracks)
 {
-    TrackHeader* header = &tracks->headers[2];
+    TrackHeader* header = &tracks->m_trackHeaders[2];
     return PoseView(header, header->getNumData());
 }
 
 // src: PC_PDB_2019 0x1419fb380
 hkQsTransformf* lua_State::getLocalPose(hkbInternal::lua_State*, GeneratorOutput* output)
 {
-    Tracks* tracks = output->tracks;
-    if (tracks->numTracks > 2 && !(tracks->headers[2].flags & 0x10)) {
+    Tracks* tracks = output->m_tracks;
+    if (tracks->m_masterHeader_m_numTracks > 2 && !(tracks->m_trackHeaders[2].m_flags & 0x10)) {
         PoseView pose = getPose(tracks);
         if (pose.size > 0) {
-            return reinterpret_cast<hkQsTransformf*>(reinterpret_cast<char*>(tracks) + pose.header->dataOffset);
+            return reinterpret_cast<hkQsTransformf*>(reinterpret_cast<char*>(tracks) + pose.header->m_dataOffset);
         }
     }
     return 0;
@@ -2732,7 +2732,7 @@ public:
   hkArray<hkVector4f> m_quadVariableValues;
 };
 struct hkbVariableInfo {
-  short role, flags;
+  short m_role_m_role, m_role_m_flags;
   signed char m_type;
 };
 class hkbBehaviorGraphData : public hkReferencedObject {
@@ -2877,7 +2877,7 @@ public:
   hkArray<hkVector4f> m_quadVariableValues;
 };
 struct hkbVariableInfo {
-  short role, flags;
+  short m_role_m_role, m_role_m_flags;
   signed char m_type;
 };
 struct hkbVariableBounds {
@@ -5137,7 +5137,7 @@ struct hkMemoryAllocator
 
 struct hkVector4f
 {
-    __m128 m0; // +0x0
+    __m128 m_quad; // +0x0
 };
 
 struct Object4
@@ -5164,7 +5164,7 @@ void* hkbLuaBase_hkVector4_push(void* L, const hkVector4f& vv)
     Object4* result3 = result2->m58->blockAlloc(0x10);
     if (result3 != 0)
     {
-        result3->m0 = vv.m0;
+        result3->m0 = vv.m_quad;
     }
     result->m0 = result3;
     hkbInternal_luaL_getmetatable(L, "Havok.hkVector4");
@@ -6306,7 +6306,7 @@ struct hkMemoryAllocator
 
 struct hkQuaternionf
 {
-    __m128 m0; // +0x0
+    __m128 m_vec; // +0x0
 };
 
 struct Object4
@@ -6333,7 +6333,7 @@ void* hkbLuaBase_hkQuaternion_push(void* L, const hkQuaternionf& vv)
     Object4* result3 = result2->m58->blockAlloc(0x10);
     if (result3 != 0)
     {
-        result3->m0 = vv.m0;
+        result3->m0 = vv.m_vec;
     }
     result->m0 = result3;
     hkbInternal_luaL_getmetatable(L, "Havok.hkQuaternion");
@@ -7889,7 +7889,7 @@ public:
 struct hkbVariableValueSet
 {
     char pad00[0x10];
-    int* m_indexMapping;                // 0x10
+    int* m_wordVariableValues_m_data;                // 0x10
     char pad18[8];
     hkVector4f* m_quadVariableValues;   // 0x20
 };
@@ -7918,7 +7918,7 @@ template <>
 void hkbBehaviorGraph::setVariableValueQuad<hkQuaternionf>(int externalVariableIndex, const hkQuaternionf& value)
 {
     int internalIndex = m_variableIdMap->getInternal(externalVariableIndex);
-    int index = m_variableValueSet->m_indexMapping[internalIndex];
+    int index = m_variableValueSet->m_wordVariableValues_m_data[internalIndex];
     m_variableValueSet->m_quadVariableValues[index].m_quad = value.m_vec.m_quad;
 }
 }   // namespace ns_hkbBehaviorGraph_setVariableValueQuad_hkQuaternionf
@@ -8077,12 +8077,12 @@ void hkbBehaviorGraph::setVariableValueWord<short>(int externalVariableIndex, sh
 namespace ns_hkbBehaviorGraph_setVariableValueWord_int {
 struct hkbBehaviorGraphData {
 	char pad[0x50];
-	hkbVariableBounds* m_bounds;
-	int m_boundsSize;
+	hkbVariableBounds* m_variableBounds_m_data;
+	int m_variableBounds_m_size;
 };
 struct hkbVariableValueSet {
 	char pad[0x10];
-	int* m_words;
+	int* m_wordVariableValues_m_data;
 };
 struct hkbBehaviorGraph {
 	char pad0[0xc8];
@@ -8099,12 +8099,12 @@ template <>
 void hkbBehaviorGraph::setVariableValueWord<int>(int externalVariableIndex, int value, bool clamp)
 {
 	int internalVariableIndex = m_variableIdMap->getInternal(externalVariableIndex);
-	if (clamp && m_data->m_boundsSize != 0) {
-		const hkbVariableBounds& bounds = m_data->m_bounds[internalVariableIndex];
+	if (clamp && m_data->m_variableBounds_m_size != 0) {
+		const hkbVariableBounds& bounds = m_data->m_variableBounds_m_data[internalVariableIndex];
 		value = hkMath::clamp(value, bounds.m_min, bounds.m_max);
 	}
 	if (internalVariableIndex != -1) {
-		m_variableValueSet->m_words[internalVariableIndex] = value;
+		m_variableValueSet->m_wordVariableValues_m_data[internalVariableIndex] = value;
 	}
 }
 }   // namespace ns_hkbBehaviorGraph_setVariableValueWord_int
@@ -8118,13 +8118,13 @@ struct hkbVariableValue {
 struct hkbVariableBounds { hkbVariableValue m_min; hkbVariableValue m_max; };
 struct hkbBehaviorGraphData {
 	char pad[0x50];
-	hkbVariableBounds* m_bounds;
-	int m_boundsSize;
+	hkbVariableBounds* m_variableBounds_m_data;
+	int m_variableBounds_m_size;
 };
 struct hkbVariableValueSet {
 	char pad[0x10];
-	int* m_words;
-	template <typename T> void setWord(int i, T v) { union { T t; int w; } u; u.t = v; m_words[i] = u.w; }
+	int* m_wordVariableValues_m_data;
+	template <typename T> void setWord(int i, T v) { union { T t; int w; } u; u.t = v; m_wordVariableValues_m_data[i] = u.w; }
 };
 struct hkbBehaviorGraph {
 	char pad0[0xc8];
@@ -8141,8 +8141,8 @@ template <>
 void hkbBehaviorGraph::setVariableValueWord<float>(int externalVariableIndex, float value, bool clamp)
 {
 	int internalVariableIndex = m_variableIdMap->getInternal(externalVariableIndex);
-	if (clamp && m_data->m_boundsSize != 0) {
-		const hkbVariableBounds& bounds = m_data->m_bounds[internalVariableIndex];
+	if (clamp && m_data->m_variableBounds_m_size != 0) {
+		const hkbVariableBounds& bounds = m_data->m_variableBounds_m_data[internalVariableIndex];
 		value = hkMath::clamp(value, bounds.m_min.get<float>(), bounds.m_max.get<float>());
 	}
 	if (internalVariableIndex != -1) {
@@ -8161,7 +8161,7 @@ public:
 
 
 
-struct hkVariableBoundsArray
+struct hkArray_hkbVariableBounds
 {
     hkbVariableBounds* m_data;
     int m_size;
@@ -8172,7 +8172,7 @@ class hkbBehaviorGraphData
 {
 public:
     char pad00[0x50];
-    hkVariableBoundsArray m_variableBounds;
+    hkArray_hkbVariableBounds m_variableBounds;
 };
 
 struct hkWordVariableValues

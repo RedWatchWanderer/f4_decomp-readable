@@ -230,7 +230,7 @@ public:
 class NiAVObject : public NiObjectNET
 {
 public:
-    NiTransform kLocal;   // 0x30
+    NiTransform m_kLocal;   // 0x30
     NiTransform kWorld;   // 0x70
 };
 
@@ -283,9 +283,9 @@ public:
 // src: PC_PDB_2019 (bhkCollisionQueryResultHandle: the query id, invalid when all bits are set)
 struct bhkCollisionQueryResultHandle
 {
-    bool IsValid() const { return uiID != 0xffffffffffffffffULL; }
+    bool IsValid() const { return ullData != 0xffffffffffffffffULL; }
 
-    uint64_t uiID;
+    uint64_t ullData;
 };
 
 // src: PC_PDB_2019 (BGSMaterialType: the material id)
@@ -533,7 +533,7 @@ public:
     uint64_t unknown120;
     uint64_t unknown128;
     unsigned int Data_fVerticalOffsetMult;
-    unsigned int iFlags;   // 0x134
+    unsigned int Data_uiFlags;   // 0x134
 };
 
 // src: PC_PDB_2019 (MagicItem: the casting type and the delivery)
@@ -936,7 +936,7 @@ class BGSBodyPart
 {
 public:
     uint64_t NodeName_pData;
-    BSFixedString sPartNode;   // 0x8
+    BSFixedString TargetName;   // 0x8
 };
 
 namespace BGSBodyPartDefs
@@ -986,14 +986,14 @@ public:
 class BSSoundHandle
 {
 public:
-    BSSoundHandle() : uiSoundID(0xffffffff), bAssumeSuccess(false), cState(0) {}
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
 
     bool SetPosition(const NiPoint3& arPosition);
     bool Play();
 
-    unsigned int uiSoundID;   // 0x0
+    unsigned int iSoundID;   // 0x0
     bool bAssumeSuccess;      // 0x4
-    unsigned char cState;     // 0x5
+    unsigned char eState;     // 0x5
 };
 
 class BSAudioManager
@@ -1097,8 +1097,8 @@ extern const float fRicochetMaxChanceMult_uValue_str;
 // src: PC_PDB_2019 (BSTArray<EnchantmentItem*>::ForEach and the closure of its visit)
 struct EnchantmentVisitor
 {
-    NiPointer<TESObjectREFR>* pspshooter;
-    Actor** ppcollideeActor;
+    NiPointer<TESObjectREFR>* spshooter;
+    Actor** pcollideeActor;
 };
 
 void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3(BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>* apArray, EnchantmentVisitor& arFunctor);
@@ -1124,7 +1124,7 @@ public:
         unsigned int iCollisionShapeKey;                   // 0x50
         unsigned int unknown054;
         bool bProcessed;                                   // 0x58
-        bool bContinuousUpdate;                            // 0x59
+        bool bSpellCast;                            // 0x59
     };
 
     class ImpactIterator
@@ -1317,7 +1317,7 @@ bool Projectile::ProcessImpacts()
                                 }
                                 if (ptargetPart)
                                 {
-                                    spTargetLimbObj = BSUtilities::GetObjectByName(sp3D, ptargetPart->sPartNode, true, true);
+                                    spTargetLimbObj = BSUtilities::GetObjectByName(sp3D, ptargetPart->TargetName, true, true);
                                     if (spTargetLimbObj)
                                     {
                                         newLocation = spTargetLimbObj->kWorld.m_Translate;
@@ -1447,7 +1447,7 @@ bool Projectile::ProcessImpacts()
                                     }
                                 }
                             }
-                            if (!impact.bContinuousUpdate)
+                            if (!impact.bSpellCast)
                             {
                                 MagicCaster* pcaster = DetermineMagicCaster();
                                 if (pcaster)
@@ -1467,11 +1467,11 @@ bool Projectile::ProcessImpacts()
                         }
                     }
                     if ((!spcollidee || !(spcollidee->iFormFlags & 0x20)) &&
-                        (!pExplosion || (static_cast<unsigned char>(pExplosion->iFlags >> 7) & 1) ||
+                        (!pExplosion || (static_cast<unsigned char>(pExplosion->Data_uiFlags >> 7) & 1) ||
                          (static_cast<unsigned char>(static_cast<BGSProjectile*>(data.pObjectReference)->iFlags >> 2) & 1)) &&
                         !b3DChanged && !(static_cast<unsigned char>(uiFlags >> 23) & 1))
                     {
-                        if (!impact.bContinuousUpdate)
+                        if (!impact.bSpellCast)
                         {
                             SpawnCollisionEffects(spcollidee, impact.kLocation, impact.kNormal,
                                                   impact.pMaterialType ? impact.pMaterialType->uiMaterialID : 0,

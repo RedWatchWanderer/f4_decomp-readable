@@ -148,11 +148,11 @@ public:
 
 extern SettingT<INISettingCollection> fMinimalUsePathingCostSC;
 
-class PathingDoorPointer
+class BSTSmartPointer_PathingDoor
 {
 public:
-    PathingDoorPointer(PathingDoor* apDoor) : pPtr(apDoor) { if (apDoor) _InterlockedIncrement(&apDoor->uiRefCount); }
-    ~PathingDoorPointer()
+    BSTSmartPointer_PathingDoor(PathingDoor* apDoor) : pPtr(apDoor) { if (apDoor) _InterlockedIncrement(&apDoor->uiRefCount); }
+    ~BSTSmartPointer_PathingDoor()
     {
         if (_InterlockedDecrement(&pPtr->uiRefCount) == 0)
             delete pPtr;
@@ -168,7 +168,7 @@ bool PathingLockData::CanTraverse(const BSTSmartPointer<BSPathingDoor>& aspDoor,
     bool bresult = false;
     if (aspDoor.pPtr)
     {
-        PathingDoorPointer sppathingDoor(static_cast<PathingDoor*>(aspDoor.pPtr));
+        BSTSmartPointer_PathingDoor sppathingDoor(static_cast<PathingDoor*>(aspDoor.pPtr));
         NiPointer<TESObjectREFR> spdoor = GetRefSmartPointer(sppathingDoor->QDoor());
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);

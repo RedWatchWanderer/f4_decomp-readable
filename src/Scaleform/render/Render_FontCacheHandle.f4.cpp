@@ -44,21 +44,21 @@ class FontCacheHandle;
 struct Font {
     unsigned char fontState[0x28];
     void* volatile handleManager;
-    FontCacheHandle* handle;
+    FontCacheHandle* hRef_pFontHandle;
 };
 
 class FontCacheHandle : public ListLink {
 public:
-    FontCacheHandleManager* manager;
-    Font* font;
+    FontCacheHandleManager* pManager;
+    Font* pFont;
 
     void DetachFont()
     {
-        font->handle = 0;
-        void* manager = InterlockedExchangePointer(&font->handleManager, 0);
+        pFont->hRef_pFontHandle = 0;
+        void* manager = InterlockedExchangePointer(&pFont->handleManager, 0);
         if (manager)
             Scaleform_RefCountImpl_Release(static_cast<RefCountImpl*>(manager));
-        font = 0;
+        pFont = 0;
     }
 };
 
@@ -83,11 +83,11 @@ public:
 
 class FontCacheHandleManager {
     unsigned char refCountState[0x10];
-    Lock lock;
+    Lock FontLock;
     ListLink fonts;
     ListLink killList;
-    MemoryHeap* heap;
-    GlyphCache* glyphCache;
+    MemoryHeap* pRenderHeap;
+    GlyphCache* pCache;
 
     enum FontListType { RegisteredFonts, KilledFonts };
     void destroyFontList_NTS(FontListType type);
@@ -107,8 +107,8 @@ inline void FontCacheHandleManager::destroyFontList_NTS(FontListType type)
             ListLink* next = handle->next;
             if (type == RegisteredFonts) {
                 handle->DetachFont();
-            } else if (glyphCache) {
-                glyphCache->CleanUpFont(handle);
+            } else if (pCache) {
+                pCache->CleanUpFont(handle);
                 cleaned = true;
             }
             Scaleform_Memory_pGlobalHeap->Free(handle);
@@ -116,14 +116,14 @@ inline void FontCacheHandleManager::destroyFontList_NTS(FontListType type)
         } while (link != &list);
         list.Clear();
         if (cleaned)
-            glyphCache->MergeCacheSlots();
+            pCache->MergeCacheSlots();
     }
 }
 
 // src: reasoned; drains the kill list, then disconnects and frees registered handles under the lock.
 void FontCacheHandleManager::DestroyAllFonts()
 {
-    Lock::Locker guard(&lock);
+    Lock::Locker guard(&FontLock);
     destroyFontList_NTS(KilledFonts);
     destroyFontList_NTS(RegisteredFonts);
 }

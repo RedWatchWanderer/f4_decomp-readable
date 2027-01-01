@@ -12,8 +12,8 @@ struct XAPO_PROCESS_BUFFER_PARAMETERS {
 
 struct BSOverdrive_XAPO {
   void *effectState[6];
-  unsigned channels;
-  float inputGain, outputGain, lower, upper, curvature, linearGain;
+  unsigned uiChannelCount;
+  float fInputGain, fOutputGain, fLowThreshold, fHighThreshold, fInverseThresholdDelta, fThresholdRatio;
   void Process(unsigned inputs, const XAPO_PROCESS_BUFFER_PARAMETERS *input, unsigned outputs,
                XAPO_PROCESS_BUFFER_PARAMETERS *output, int enabled);
 };
@@ -25,21 +25,21 @@ void BSOverdrive_XAPO::Process(unsigned auiInputParamCount, const XAPO_PROCESS_B
   if (!abIsEnabled || !auiInputParamCount || !apInputParams || apInputParams->BufferFlags != XAPO_BUFFER_VALID)
     return;
   float *sample = apInputParams->pBuffer;
-  unsigned count = apInputParams->ValidFrameCount * channels;
+  unsigned count = apInputParams->ValidFrameCount * uiChannelCount;
   for (unsigned i = 0; i < count; ++i, ++sample) {
     float &current = *sample;
-    float x = *sample; x *= inputGain;
+    float x = *sample; x *= fInputGain;
     float magnitude = fabsf(x);
     float y;
-    if (magnitude < lower) {
-      y = x * linearGain;
-    } else if (magnitude > upper) {
+    if (magnitude < fLowThreshold) {
+      y = x * fThresholdRatio;
+    } else if (magnitude > fHighThreshold) {
       y = x < 0.0f ? -1.0f : 1.0f;
     } else {
-      magnitude -= lower;
-      float curve = (magnitude * curvature - 2.0f) * magnitude - upper;
+      magnitude -= fLowThreshold;
+      float curve = (magnitude * fInverseThresholdDelta - 2.0f) * magnitude - fHighThreshold;
       y = x < 0.0f ? curve : -curve;
     }
-    current = y * outputGain;
+    current = y * fOutputGain;
   }
 }

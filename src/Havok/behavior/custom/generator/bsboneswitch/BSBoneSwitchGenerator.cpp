@@ -26,10 +26,10 @@ protected:
 class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode_ctor_hkbNodeType_ {
 protected:
-    explicit hkbGenerator(int nodeType) throw() : hkbNode_ctor_hkbNodeType_(nodeType), output(0) {}
+    explicit hkbGenerator(int nodeType) throw() : hkbNode_ctor_hkbNodeType_(nodeType), m_syncInfo(0) {}
 private:
-    hkbGeneratorPartitionInfo generatorState;
-    hkbGeneratorSyncInfo* output;
+    hkbGeneratorPartitionInfo m_partitionInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     unsigned char generatorPadding[0x10];
 };
 
@@ -45,12 +45,12 @@ class BSBoneSwitchGenerator : public hkbGenerator {
 public:
     BSBoneSwitchGenerator();
 private:
-    hkbGenerator* defaultGenerator;
-    BoneArray children;
+    hkbGenerator* m_pDefaultGenerator;
+    BoneArray m_ChildrenA;
 };
 
 BSBoneSwitchGenerator::BSBoneSwitchGenerator()
-    : hkbGenerator(0x11), defaultGenerator(0)
+    : hkbGenerator(0x11), m_pDefaultGenerator(0)
 {
     flags |= 1;
 }
@@ -148,8 +148,8 @@ public:
     void* unk80;
     void* unk88;
     hkbGenerator* m_pDefaultGenerator;
-    BSBoneSwitchGeneratorBoneData** children;  // 98 (array storage)
-    int32_t childCount;         // A0
+    BSBoneSwitchGeneratorBoneData** m_ChildrenA_m_data;  // 98 (array storage)
+    int32_t m_ChildrenA_m_size;         // A0
 };
 
 // src: RTTI (slot 4 of BSBoneSwitchGenerator's vtable) and a reasoned name. Visits the generator, then passes the
@@ -157,9 +157,9 @@ public:
 void Accept(BSBoneSwitchGenerator* generator, hkbBindableCollector& arCollector)
 {
     arCollector.collectBindable(generator);
-    int64_t count = generator->childCount;
+    int64_t count = generator->m_ChildrenA_m_size;
     for (int64_t i = 0; i < count; ++i) {
-        generator->children[i]->collectBindables(arCollector);
+        generator->m_ChildrenA_m_data[i]->collectBindables(arCollector);
     }
 }
 }   // namespace ns_BSBoneSwitchGenerator_collectBindables
@@ -196,7 +196,7 @@ public:
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_character;
 };
 
 void hkStringPtr_ctor(void*);
@@ -206,7 +206,7 @@ void BSBoneSwitchGenerator_activate(Object* apThis, Arg1* apArg1)
 {
 	Local8 kLocal8;
 	hkStringPtr_ctor(&kLocal8);
-	apThis->isValid(apArg1->u0, &kLocal8);
+	apThis->isValid(apArg1->m_character, &kLocal8);
 	hkStringPtr_dtor(&kLocal8);
 }
 
@@ -359,19 +359,19 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern void* hkbBehaviorGraph_getNodeClone(void* graph, void* generator);
 extern void* hkbGeneratorSyncInfo_ctor(void* info);
 extern void hkString_memCpy(void* destination, const void* source, size_t size);
-struct GeneratorSyncContext { void* character; void* rootBehavior; };
+struct hkbContext { void* m_character; void* m_rootBehavior; };
 // src: reasoned name; copies a selected generator's sync state and clears its mirrored flag.
-void UpdateBoneSwitchGeneratorSync(void* generator, const GeneratorSyncContext* arContext)
+void UpdateBoneSwitchGeneratorSync(void* generator, const hkbContext* arContext)
 {
-    void* root = arContext->rootBehavior;
+    void* root = arContext->m_rootBehavior;
     void* graph;
     if (root)
         graph = root;
     else
-        graph = *reinterpret_cast<void**>(static_cast<char*>(arContext->character) + 0x80);
+        graph = *reinterpret_cast<void**>(static_cast<char*>(arContext->m_character) + 0x80);
     if (graph) {
         if (!root)
-            root = *reinterpret_cast<void**>(static_cast<char*>(arContext->character) + 0x80);
+            root = *reinterpret_cast<void**>(static_cast<char*>(arContext->m_character) + 0x80);
         char* state = static_cast<char*>(generator);
         void* clone = hkbBehaviorGraph_getNodeClone(root, *reinterpret_cast<void**>(state + 0x90));
         const void* source = *reinterpret_cast<void**>(static_cast<char*>(clone) + 0x78);
@@ -406,24 +406,24 @@ struct hkMemoryAllocator {
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Havok array of 8-byte elements on the container heap.
-struct PointerArray {
+struct hkArray_BSBoneSwitchGeneratorBoneData_ptr {
     void hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_dtor();
 
-    void** data;
-    int size;
-    int capacityAndFlags;
+    void** m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 // Empties the array and frees its buffer unless the buffer is not owned.
-void PointerArray::hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_dtor()
+void hkArray_BSBoneSwitchGeneratorBoneData_ptr::hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_dtor()
 {
-    size = 0;
-    if (capacityAndFlags >= 0) {
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(void*)));
+        allocator->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(void*)));
     }
-    data = 0;
-    capacityAndFlags = static_cast<int>(0x80000000);
+    m_data = 0;
+    m_capacityAndFlags = static_cast<int>(0x80000000);
 }
 }   // namespace ns_hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_dtor
 
@@ -573,21 +573,21 @@ struct hkMemoryAllocator
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array
+struct hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr
 {
-    Element* data;
-    int count;
-    int capacity;
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(hkMemoryAllocator& alloc)
+void hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr::hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate
 
@@ -600,47 +600,47 @@ template<class T> inline void ConstructWithCopy(T* destination, int count, const
 }
 struct Allocator;
 extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct Array {
- Element* data; int count; int capacity;
+struct hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr {
+ Element* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack(Allocator& alloc, const Element& t) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(data+count,1,t);
- ++count;
+void hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr::hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack(Allocator& alloc, const Element& t) {
+ if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(m_data+m_size,1,t);
+ ++m_size;
 }
 }   // namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack
 
 // @f4 0x141f5f2a0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly {
 struct ArrayAllocator;
-struct ArrayStorage;
-struct ReserveResult
+struct hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr;
+struct hkResult
 {
-    int32_t status;
+    int32_t m_enum;
 };
 
-void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator, ArrayStorage* array,
+void hkArrayUtil_reserve(hkResult* result, ArrayAllocator* allocator, hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr* array,
                    int32_t requestedCapacity, uint32_t elementSize);
 
-struct ArrayStorage
+struct hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr
 {
-    void* elements;
-    int32_t size;
-    int32_t capacityAndFlags;
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
-    ReserveResult* hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(ReserveResult* result, ArrayAllocator* allocator, int32_t requestedCapacity);
+    hkResult* hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(hkResult* result, ArrayAllocator* allocator, int32_t requestedCapacity);
 };
 
-ReserveResult* ArrayStorage::hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(ReserveResult* result, ArrayAllocator* alloc, int32_t n)
+hkResult* hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr::hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(hkResult* result, ArrayAllocator* alloc, int32_t n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < n)
+    if ((m_capacityAndFlags & 0x3fffffff) < n)
     {
         hkArrayUtil_reserve(result, alloc, this, n, sizeof(void*));
     }
     else
     {
-        result->status = 0;
+        result->m_enum = 0;
     }
     return result;
 }
@@ -651,7 +651,7 @@ namespace ns_hkArrayBase_bool_setSize_BSBoneSwitchGenerator {
 
 
 // Havok array of bytes (hkArray<hkUint8>).
-struct hkByteArray
+struct hkArrayBase_bool
 {
     enum
     {
@@ -670,7 +670,7 @@ struct hkByteArray
 void hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator& allocator, void* array, int requestedCapacity, int sizeOfT);
 
 // Resizes the array, growing the buffer to at least double its capacity when it is too small.
-void hkByteArray::hkArrayBase_bool_setSize(hkMemoryAllocator& alloc, int size)
+void hkArrayBase_bool::hkArrayBase_bool_setSize(hkMemoryAllocator& alloc, int size)
 {
     if (getCapacity() < size)
     {
@@ -685,23 +685,23 @@ void hkByteArray::hkArrayBase_bool_setSize(hkMemoryAllocator& alloc, int size)
 
 // @f4 0x141f5f360  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BSBoneSwitchGeneratorBoneData {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_BSBoneSwitchGeneratorBoneData_ptr {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_BSBoneSwitchGeneratorBoneData(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_clearAndDeallocate_BSBoneSwitchGeneratorBoneData(hkArray_BSBoneSwitchGeneratorBoneData_ptr* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_BSBoneSwitchGeneratorBoneData
 
@@ -819,7 +819,7 @@ hkResult hkArray<BSBoneSwitchGeneratorBoneData*, hkContainerHeapAllocator>::rese
 // @f4 0x141f5f480  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_bool_hkContainerHeapAllocator_setSize_BSBoneSwitchGenerator {
 // src: PDB 1.10.155
-struct hkArrayBase_bool {
+struct hkArray_bool {
     void* m_data;
     uint32_t m_size;
     uint32_t m_capacityAndFlags;
@@ -832,7 +832,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserve(hkResult* result, void* allocator, void** ppData, uint32_t capacity, uint32_t itemSize);
 
 // hkArray<bool,hkContainerHeapAllocator>::setSize  // src: PDB 1.10.155
-void hkArray_bool_hkContainerHeapAllocator_setSize(hkArrayBase_bool* thisPtr, int size)
+void hkArray_bool_hkContainerHeapAllocator_setSize(hkArray_bool* thisPtr, int size)
 {
     int capacity = thisPtr->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < size) {

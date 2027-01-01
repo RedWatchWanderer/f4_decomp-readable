@@ -42,9 +42,9 @@ public:
 class BSAnimationGraphManager {
 public:
   virtual ~BSAnimationGraphManager() throw();
-  long refCount;
+  long uiRefCount;
   void Release() throw() {
-    if (!_InterlockedDecrement(&refCount))
+    if (!_InterlockedDecrement(&uiRefCount))
       delete this;
   }
 };

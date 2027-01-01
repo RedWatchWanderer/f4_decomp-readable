@@ -82,9 +82,9 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 
 struct Object2 {
-    void* data;
-    uint32_t field;
-    int32_t count;
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 struct hkaInterleavedUncompressedAnimation {
@@ -101,15 +101,15 @@ struct hkaInterleavedUncompressedAnimation {
 
 static inline void releaseBuffer(hkMemoryAllocator* allocator, Object2* buffer, uint32_t elementSize)
 {
-    int32_t count = buffer->count;
-    buffer->field = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * elementSize;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 
 void hkaAnimation_dtor(hkaInterleavedUncompressedAnimation* object);

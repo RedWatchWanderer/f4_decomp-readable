@@ -39,13 +39,13 @@ class TESObjectCELL : public TESForm
 {
 public:
     // src: reasoned name (bit 0 of the cell flags marks an interior cell)
-    bool IsInterior() const { return (cellFlags & 1) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
 
     void* fullNameComponent;    // 20  TESFullName (its virtual table pointer)
-    void* fullName;             // 28  TESFullName (its string)
-    uint64_t unk30;             // 30
-    uint64_t unk38;             // 38
-    uint16_t cellFlags;         // 40
+    void* strFullName;             // 28  TESFullName (its string)
+    uint64_t GrassCreateLock;             // 30
+    uint64_t GrassTaskLock;             // 38
+    uint16_t sCellFlags;         // 40
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
@@ -64,7 +64,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -278,7 +278,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -291,7 +291,7 @@ public:
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a block of 0x30 bytes: a 16-byte rotation, a 16-byte
     // position, the base object and 8 more bytes)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     NiPoint3 angle;                         // c0
     float unkcc;                            // cc
     NiPoint3 location;                      // d0
@@ -464,17 +464,17 @@ public:
     // Q14: GetMonth answers with the calendar's month type, not with the member's own type. Answering with a
     // char, the month is widened for the comparison with the calendar's month after the calendar is asked
     // instead of before.
-    CALENDAR_MONTH GetMonth() const { return (CALENDAR_MONTH)cMonth; }
-    char GetDayOfWeek() const { return cDayOfWeek; }
+    CALENDAR_MONTH GetMonth() const { return (CALENDAR_MONTH)PSData_eMonth; }
+    char GetDayOfWeek() const { return PSData_eDayOfWeek; }
     char GetDate() const { return cDate; }
     char GetHour() const { return cHour; }
     int GetDuration() const { return iDuration; }
 
-    char cMonth;                // 00
-    char cDayOfWeek;            // 01
+    char PSData_eMonth;                // 00
+    char PSData_eDayOfWeek;            // 01
     char cDate;                 // 02
     char cHour;                 // 03
-    char cMinute;               // 04
+    char PSData_cMin;               // 04
     int iDuration;              // 08  in minutes
 };
 
@@ -503,8 +503,8 @@ struct PACKAGE_DATA
     uint32_t iPackFlags;                // 00
     char cPackType;                     // 04
     char cInterruptOverrideType;        // 05
-    char cPreferredSpeed;               // 06
-    uint16_t iInterruptFlags;           // 08
+    char ucMaxSpeed;               // 06
+    uint16_t iFOBehaviorFlags;           // 08
     uint16_t iPackageSpecificFlags;     // 0a
 };
 

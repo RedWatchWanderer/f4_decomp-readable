@@ -29,16 +29,16 @@ hkbMoveCharacterModifierInternalState* hkbMoveCharacterModifier_createInternalSt
 }   // namespace ns_hkbMoveCharacterModifier_createInternalState
 
 // @f4 0x141fd34c0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifierInternalState.cpp:21
-struct Source { unsigned __int64 prefix[14]; unsigned int value; };
+struct Source { unsigned __int64 prefix[14]; unsigned int m_timeSinceLastModify; };
 struct Destination { unsigned __int64 prefix[2]; unsigned int value; };
-void hkbMoveCharacterModifier_getInternalState(const Source* source, Destination* destination) { destination->value = source->value; }
+void hkbMoveCharacterModifier_getInternalState(const Source* source, Destination* destination) { destination->value = source->m_timeSinceLastModify; }
 
 // @f4 0x141fd34d0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifierInternalState.cpp:28
 class hkbMoveCharacterModifierInternalState : public hkReferencedObject { public: unsigned int movementState; };
-class hkbMoveCharacterModifier { public: unsigned __int64 prefix[13]; unsigned int movementState; virtual void setInternalState(const hkReferencedObject& internalStateIn); };
+class hkbMoveCharacterModifier { public: unsigned __int64 prefix[13]; unsigned int m_timeSinceLastModify; virtual void setInternalState(const hkReferencedObject& internalStateIn); };
 // src: PC_PDB_2019 0x141fd34d0
 void hkbMoveCharacterModifier::setInternalState(const hkReferencedObject& internalStateIn) {
- movementState = static_cast<const hkbMoveCharacterModifierInternalState&>(internalStateIn).movementState;
+ m_timeSinceLastModify = static_cast<const hkbMoveCharacterModifierInternalState&>(internalStateIn).movementState;
 }
 
 // @f4 0x141fd34e0  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifierInternalState.h:26
@@ -47,14 +47,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbMoveCharacterModifierInternalState_vftable[];
 
 Object* hkbMoveCharacterModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbMoveCharacterModifierInternalState_vftable;
     return apArg1;
 }

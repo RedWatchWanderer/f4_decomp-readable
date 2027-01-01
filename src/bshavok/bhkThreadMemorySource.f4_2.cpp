@@ -37,10 +37,10 @@ class HeapBlock
 {
 public:
     // src: reasoned names for heap block metadata
-    uint64_t sizeAndFlags;
-    HeapBlock* previous;
-    HeapBlock* next;
-    size_t previousSize;
+    uint64_t uiMemSize;
+    HeapBlock* pPrevious;
+    HeapBlock* FreeOrUsed;
+    size_t pNextFree;
 };
 
 
@@ -94,11 +94,11 @@ private:
     struct Row
     {
         // src: reasoned names for size class metadata
-        BlockPage* firstPage;
-        BlockPage* lastPage;
+        BlockPage* pPageList;
+        BlockPage* pCurrAlloc;
         void* freeBlocks;
-        int blockSize;
-        int freeCount;
+        int iTotalBytes;
+        int iElemSize;
     };
 
     HeapBlock* RequestHeapBlock(int size);
@@ -191,8 +191,8 @@ void bhkThreadMemorySource::blockAllocBatch(void** apPtrsOut, int aiNumPtrs, int
                             if (!block)
                                 break;
 
-                            block->sizeAndFlags &= ~freeBlockFlag;
-                            const int allocatedSize = static_cast<int>(block->sizeAndFlags);
+                            block->uiMemSize &= ~freeBlockFlag;
+                            const int allocatedSize = static_cast<int>(block->uiMemSize);
                             iTotalAllocated += allocatedSize;
                             ioutscratch = allocatedSize;
                             void* memory = block + 1;

@@ -61,7 +61,7 @@ struct NiMultiTargetTransformController {
     uint64_t unk30;
     uint64_t m_pkTarget;
     uint64_t m_spNext;
-    NiBlendTransformInterpolator* items;
+    NiBlendTransformInterpolator* m_pkBlendInterps;
     uint64_t m_ppkTargets;
     uint16_t m_usNumInterps;
 };
@@ -75,7 +75,7 @@ void NiMultiTargetTransformController::NiMultiTargetTransformController_CopyMemb
     NiInterpController_CopyMembers(this, pkDest, kCloning);
     NiMultiTargetTransformController_AllocateStorage(pkDest, m_usNumInterps);
     for (uint16_t us = 0; us < m_usNumInterps; ++us) {
-        items[us].NiBlendTransformInterpolator_CreateCloneInPlace(&pkDest->items[us], kCloning);
+        m_pkBlendInterps[us].NiBlendTransformInterpolator_CreateCloneInPlace(&pkDest->m_pkBlendInterps[us], kCloning);
     }
 }
 }   // namespace ns_NiMultiTargetTransformController_CopyMembers
@@ -101,7 +101,7 @@ public:
     NiAVObject* NiStream_ResolveLinkID();   // reads one object link
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;   // 398
+    NiBinaryStream* m_pkIstr;   // 398
 };
 
 // src: CommonLibF4 NiFlags.h
@@ -139,19 +139,19 @@ public:
     void LoadBinary(NiStream& stream);   // src: CommonLibF4 NiObject.h (NiObject slot 1B; vtable from the f4decomp symbol map)
     void NiMultiTargetTransformController_AllocateStorage(uint16_t count);   // makes room for the extra targets
 
-    NiAVObject** extraTargets;     // 50, src: nif.xml (NifTools) Extra Targets
-    uint16_t numExtraTargets;      // 58, src: nif.xml (NifTools) Num Extra Targets
+    NiAVObject** m_ppkTargets;     // 50, src: nif.xml (NifTools) Extra Targets
+    uint16_t m_usNumInterps;      // 58, src: nif.xml (NifTools) Num Extra Targets
 };
 
 void NiMultiTargetTransformController::LoadBinary(NiStream& kStream)
 {
     NiInterpController_LoadBinary(kStream);
-    kStream.istr->Read(&numExtraTargets, 2);
-    NiMultiTargetTransformController_AllocateStorage(numExtraTargets);
-    for (uint16_t us = 0; us < numExtraTargets; ++us)
+    kStream.m_pkIstr->Read(&m_usNumInterps, 2);
+    NiMultiTargetTransformController_AllocateStorage(m_usNumInterps);
+    for (uint16_t us = 0; us < m_usNumInterps; ++us)
     {
         NiAVObject* pav = kStream.NiStream_ResolveLinkID();
-        extraTargets[us] = pav;
+        m_ppkTargets[us] = pav;
         if (pav)
             pav->flags.flags |= 0x80;
     }
@@ -216,7 +216,7 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -231,14 +231,14 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     NiBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 
@@ -259,14 +259,14 @@ public:
     virtual void SaveLinkID(NiObject* object);  // slot 11
 
     uint8_t unk008[0x3a0 - 8];
-    NiBinaryStream* output;  // 3A0
+    NiBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: RTTI (.?AVNiMultiTargetTransformController@@); fields from this function, names from the modding community
 struct NiMultiTargetTransformController {
     uint8_t unk00[0x50];
     NiObject** m_ppkTargets;     // 50
-    uint16_t targetCount;   // 58
+    uint16_t m_usNumInterps;   // 58
 };
 
 void NiInterpController_SaveBinary(NiMultiTargetTransformController* controller, NiStream& stream);  // NiInterpController::SaveBinary
@@ -276,9 +276,9 @@ void NiInterpController_SaveBinary(NiMultiTargetTransformController* controller,
 void SaveBinary(NiMultiTargetTransformController* controller, NiStream& kStream)
 {
     NiInterpController_SaveBinary(controller, kStream);
-    NiBinaryStream* output = kStream.output;
-    output->bytesDone += output->DoWrite(&controller->targetCount, sizeof(controller->targetCount));
-    for (unsigned short us = 0; us < controller->targetCount; ++us) {
+    NiBinaryStream* output = kStream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&controller->m_usNumInterps, sizeof(controller->m_usNumInterps));
+    for (unsigned short us = 0; us < controller->m_usNumInterps; ++us) {
         kStream.SaveLinkID(controller->m_ppkTargets[us]);
     }
 }
@@ -325,7 +325,7 @@ public:
 
 // src: RTTI (.?AVNiMultiTargetTransformController@@) seen through the members this function compares; a separate
 // stand-in name because another function of this file declares the class for its update loop.
-struct MultiTargetControllerView {
+struct NiMultiTargetTransformController {
     void* vtable;
     void* unk08;
     void* unk10;
@@ -333,30 +333,30 @@ struct MultiTargetControllerView {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    NiAVObject** targets;   // 50
-    uint16_t targetCount;    // 58
+    void* m_pkTarget;
+    void* m_spNext;
+    void* m_pkBlendInterps;
+    NiAVObject** m_ppkTargets;   // 50
+    uint16_t m_usNumInterps;    // 58
 };
 
-bool NiInterpController_IsEqual(MultiTargetControllerView* controller, MultiTargetControllerView* other);  // the base IsEqual
+bool NiInterpController_IsEqual(NiMultiTargetTransformController* controller, NiMultiTargetTransformController* other);  // the base IsEqual
 
 // src: modding community (NiObject::IsEqual, slot 31, overridden by NiMultiTargetTransformController) and RTTI. Equal
 // when the base is equal, the target counts match and each target pair is equal or both are missing.
-bool IsEqual(MultiTargetControllerView* controller, MultiTargetControllerView* pkObject)
+bool IsEqual(NiMultiTargetTransformController* controller, NiMultiTargetTransformController* pkObject)
 {
     if (!NiInterpController_IsEqual(controller, pkObject)) {
         return false;
     }
-    if (pkObject->targetCount != controller->targetCount) {
+    if (pkObject->m_usNumInterps != controller->m_usNumInterps) {
         return false;
     }
-    for (uint16_t i = 0; i < controller->targetCount; ++i) {
-        if ((controller->targets[i] && !pkObject->targets[i]) || (!controller->targets[i] && pkObject->targets[i])) {
+    for (uint16_t i = 0; i < controller->m_usNumInterps; ++i) {
+        if ((controller->m_ppkTargets[i] && !pkObject->m_ppkTargets[i]) || (!controller->m_ppkTargets[i] && pkObject->m_ppkTargets[i])) {
             return false;
         }
-        if (controller->targets[i] && !pkObject->targets[i]->IsEqual(controller->targets[i])) {
+        if (controller->m_ppkTargets[i] && !pkObject->m_ppkTargets[i]->IsEqual(controller->m_ppkTargets[i])) {
             return false;
         }
     }
@@ -378,14 +378,14 @@ void NiFree_NiMemoryDefines(void*);
 struct NiMultiTargetTransformController {
     void* vtable;
     uint8_t pad8[0x40];
-    NiBlendTransformInterpolator* targets;
-    void* extra;
+    NiBlendTransformInterpolator* m_pkBlendInterps;
+    void* m_ppkTargets;
 };
 
 void NiMultiTargetTransformController_dtor(NiMultiTargetTransformController* self)
 {
     ((void**)self)[0] = NiMultiTargetTransformController_vftable;
-    NiBlendTransformInterpolator* t = self->targets;
+    NiBlendTransformInterpolator* t = self->m_pkBlendInterps;
     if (t)
     {
         int* hdr = (int*)((uint8_t*)t - 8);
@@ -402,7 +402,7 @@ void NiMultiTargetTransformController_dtor(NiMultiTargetTransformController* sel
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, hdr, 0);
         }
     }
-    NiFree_NiMemoryDefines(self->extra);
+    NiFree_NiMemoryDefines(self->m_ppkTargets);
     NiTimeController_dtor(self);
 }
 }   // namespace ns_NiMultiTargetTransformController_dtor
@@ -456,14 +456,14 @@ class BSFixedString
 public:
     const char* BSFixedString_QString() const;   // the string's text
 
-    void* data;
+    void* pData;
 };
 
 // src: RTTI (NiAVObject; base NiObjectNET); the name field after CommonLibF4 NiObjectNET.h
 class NiAVObject : public NiObject
 {
 public:
-    BSFixedString name;   // 010
+    BSFixedString m_kName;   // 010
 };
 
 // src: RTTI (NiMultiTargetTransformController); the targets as the NIF format names them (src: nif.xml (NifTools),
@@ -474,12 +474,12 @@ public:
     const char* NiMultiTargetTransformController_GetInterpolatorID(uint16_t index);
 
     unsigned char unknown010[0x40];
-    NiAVObject** extraTargets;   // 050
+    NiAVObject** m_ppkTargets;   // 050
 };
 
 const char* NiMultiTargetTransformController::NiMultiTargetTransformController_GetInterpolatorID(uint16_t usIndex)
 {
-    return extraTargets[usIndex]->name.BSFixedString_QString();
+    return m_ppkTargets[usIndex]->m_kName.BSFixedString_QString();
 }
 }   // namespace ns_NiMultiTargetTransformController_GetInterpolatorID
 
@@ -490,7 +490,7 @@ struct StringEntry;
 struct NiAVObject {
     void* dispatch;
     uint32_t m_uiRefCount;
-    FixedString name;
+    FixedString m_kName;
 };
 
 extern const uint16_t NiInterpController_INVALID_INDEX;
@@ -498,8 +498,8 @@ const char* BSFixedString_QString(const FixedString* name);
 
 struct NiMultiTargetTransformController {
     unsigned char controllerState[0x50];
-    NiAVObject** targets;
-    uint16_t targetCount;
+    NiAVObject** m_ppkTargets;
+    uint16_t m_usNumInterps;
 
     uint16_t NiMultiTargetTransformController_GetInterpolatorIndex(const char* name) const;
 };
@@ -509,10 +509,10 @@ uint16_t NiMultiTargetTransformController::NiMultiTargetTransformController_GetI
     if (!pcID)
         return NiInterpController_INVALID_INDEX;
 
-    for (uint16_t us = 0; us < targetCount; ++us)
+    for (uint16_t us = 0; us < m_usNumInterps; ++us)
     {
-        const NiAVObject* target = targets[us];
-        if (target && strcmp(BSFixedString_QString(&target->name), pcID) == 0)
+        const NiAVObject* target = m_ppkTargets[us];
+        if (target && strcmp(BSFixedString_QString(&target->m_kName), pcID) == 0)
             return us;
     }
     return NiInterpController_INVALID_INDEX;
@@ -531,9 +531,9 @@ namespace ns_NiMultiTargetTransformController_GetInterpolatorIndexFx {
 class BSFixedString
 {
 public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const char* data;
+    const char* pData;
 };
 
 extern uint16_t NiInterpController_INVALID_INDEX;   // the invalid interpolator index
@@ -543,7 +543,7 @@ extern uint16_t NiInterpController_INVALID_INDEX;   // the invalid interpolator 
 class NiAVObject : public NiObject
 {
 public:
-    BSFixedString name;   // 010
+    BSFixedString m_kName;   // 010
 };
 
 // src: RTTI (NiMultiTargetTransformController); the targets as the NIF format names them (src: nif.xml (NifTools),
@@ -554,16 +554,16 @@ public:
     uint16_t NiMultiTargetTransformController_GetInterpolatorIndexFx(const BSFixedString& id) const;
 
     unsigned char unknown010[0x40];
-    NiAVObject** extraTargets;   // 050
-    uint16_t numExtraTargets;    // 058
+    NiAVObject** m_ppkTargets;   // 050
+    uint16_t m_usNumInterps;    // 058
 };
 
 uint16_t NiMultiTargetTransformController::NiMultiTargetTransformController_GetInterpolatorIndexFx(const BSFixedString& arName) const
 {
-    for (uint16_t us = 0; us < numExtraTargets; ++us)
+    for (uint16_t us = 0; us < m_usNumInterps; ++us)
     {
-        NiAVObject* target = extraTargets[us];
-        if (target && target->name == arName)
+        NiAVObject* target = m_ppkTargets[us];
+        if (target && target->m_kName == arName)
             return us;
     }
     return NiInterpController_INVALID_INDEX;
@@ -579,12 +579,12 @@ struct TargetEntry_141c1c8f0
 struct Controller_141c1c8f0
 {
     uint8_t pad[0x48];
-    TargetEntry_141c1c8f0* entries; // 0x48
+    TargetEntry_141c1c8f0* m_pkBlendInterps; // 0x48
 };
 
 TargetEntry_141c1c8f0* NiMultiTargetTransformController_GetInterpolator(Controller_141c1c8f0* self, uint16_t usIndex)
 {
-    return &self->entries[usIndex];
+    return &self->m_pkBlendInterps[usIndex];
 }
 
 // @f4 0x141c1c910  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:121
@@ -682,13 +682,13 @@ public:
     NiBlendTransformInterpolator* NiMultiTargetTransformController_CreateBlendInterpolator(uint16_t index, bool, bool, float, uint8_t) const;
 
     unsigned char unknown010[0x38];
-    NiBlendTransformInterpolator* blendInterpolators;   // 048
+    NiBlendTransformInterpolator* m_pkBlendInterps;   // 048
 };
 
 NiBlendTransformInterpolator* NiMultiTargetTransformController::NiMultiTargetTransformController_CreateBlendInterpolator(uint16_t usIndex, bool, bool, float,
                                                                                uint8_t) const
 {
-    return &blendInterpolators[usIndex];
+    return &m_pkBlendInterps[usIndex];
 }
 }   // namespace ns_NiMultiTargetTransformController_CreateBlendInterpolator
 
@@ -776,16 +776,16 @@ public:
     void* unk30;
     NiObjectNET* m_pkTarget;
     NiTimeController* m_spNext_m_pObject;
-    NiBlendTransformInterpolator* interpolators;  // 48
+    NiBlendTransformInterpolator* m_pkBlendInterps;  // 48
     void* m_ppkTargets;
-    uint16_t interpolatorCount;  // 58
+    uint16_t m_usNumInterps;  // 58
 };
 
 // src: RTTI (slot 61 of NiMultiTargetTransformController's vtable) and a reasoned name. Passes the update on to every interpolator it holds.
 void UpdateInterpolators(NiMultiTargetTransformController* controller, float fStartTime, float fEndTime)
 {
-    for (uint16_t us = 0; us < controller->interpolatorCount; ++us) {
-        controller->interpolators[us].GuaranteeTimeRange(fStartTime, fEndTime);
+    for (uint16_t us = 0; us < controller->m_usNumInterps; ++us) {
+        controller->m_pkBlendInterps[us].GuaranteeTimeRange(fStartTime, fEndTime);
     }
 }
 }   // namespace ns_NiMultiTargetTransformController_GuaranteeTimeRange
@@ -994,8 +994,8 @@ public:
     void NiMultiTargetTransformController_AllocateStorage(uint16_t newSize);
 
     char pad00[0x48];
-    Element_141c1cee0* elements;    // 0x48
-    void** data;                    // 0x50
+    Element_141c1cee0* m_pkBlendInterps;    // 0x48
+    void** m_ppkTargets;                    // 0x50
     uint16_t capacity;              // 0x58
 };
 
@@ -1004,19 +1004,19 @@ void Array_141c1cee0::NiMultiTargetTransformController_ReAllocateStorage(uint16_
     uint16_t oldSize = capacity;
     if (oldSize < newSize)
     {
-        void** oldData = data;
-        if (elements)
+        void** oldData = m_ppkTargets;
+        if (m_pkBlendInterps)
         {
-            uint32_t count = ((uint32_t*)elements)[-2];
+            uint32_t count = ((uint32_t*)m_pkBlendInterps)[-2];
             if (count)
-                elements->Destroy(3);
+                m_pkBlendInterps->Destroy(3);
             else
-                operator_delete_array((char*)elements - 8);
+                operator_delete_array((char*)m_pkBlendInterps - 8);
         }
-        elements = 0;
-        data = 0;
+        m_pkBlendInterps = 0;
+        m_ppkTargets = 0;
         NiMultiTargetTransformController_AllocateStorage(newSize);
-        memcpy(data, oldData, (size_t)oldSize << 3);
+        memcpy(m_ppkTargets, oldData, (size_t)oldSize << 3);
         NiFree(oldData);
     }
 }

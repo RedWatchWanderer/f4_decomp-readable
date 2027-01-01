@@ -145,8 +145,8 @@ struct WaterColor {
 extern void BSShaderMaterial_CopyMembers(BSShaderMaterial*, const BSShaderMaterial*);
 struct BSWaterShaderMaterial : BSShaderMaterial {
     TexturePointer textures[4];
-    WaterColor shallow, deep, reflection, alternateShallow, refraction, specular;
-    WaterColor surface, waveParameters[4], textureParameters[3], depthParameters, extraParameters;
+    WaterColor kShallowColor, kDeepColor, kReflectionColor, kUnderwaterFogColor, kLightSiltColor, kDarkSiltColor;
+    WaterColor kVarAmounts, waveParameters[4], textureParameters[3], kNormalsAmplitude, kReflectPlane;
     float parameters[2];
     unsigned char options[3];
 
@@ -157,13 +157,13 @@ struct BSWaterShaderMaterial : BSShaderMaterial {
 void BSWaterShaderMaterial::CopyMembers(const BSShaderMaterial* apSource) {
     BSShaderMaterial_CopyMembers(this, apSource);
     const BSWaterShaderMaterial* water = static_cast<const BSWaterShaderMaterial*>(apSource);
-    shallow = water->shallow;
-    deep = water->deep;
-    reflection = water->reflection;
-    alternateShallow = water->alternateShallow;
-    refraction = water->refraction;
-    specular = water->specular;
-    surface = water->surface;
+    kShallowColor = water->kShallowColor;
+    kDeepColor = water->kDeepColor;
+    kReflectionColor = water->kReflectionColor;
+    kUnderwaterFogColor = water->kUnderwaterFogColor;
+    kLightSiltColor = water->kLightSiltColor;
+    kDarkSiltColor = water->kDarkSiltColor;
+    kVarAmounts = water->kVarAmounts;
     waveParameters[0] = water->waveParameters[0];
     waveParameters[1] = water->waveParameters[1];
     waveParameters[2] = water->waveParameters[2];
@@ -171,8 +171,8 @@ void BSWaterShaderMaterial::CopyMembers(const BSShaderMaterial* apSource) {
     textureParameters[0] = water->textureParameters[0];
     textureParameters[1] = water->textureParameters[1];
     textureParameters[2] = water->textureParameters[2];
-    depthParameters = water->depthParameters;
-    extraParameters = water->extraParameters;
+    kNormalsAmplitude = water->kNormalsAmplitude;
+    kReflectPlane = water->kReflectPlane;
     parameters[0] = water->parameters[0];
     parameters[1] = water->parameters[1];
     options[0] = water->options[0];

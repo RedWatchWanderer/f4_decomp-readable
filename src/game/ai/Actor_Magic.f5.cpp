@@ -32,9 +32,9 @@ class ExtraDataList {
 public:
     void* vtable;
     BaseExtraList kList;
-    uint64_t uiUnknown10;
-    uint64_t uiUnknown18;
-    BSReadWriteLock kLock;
+    uint64_t ExtraData_ppTail;
+    uint64_t ExtraData_pFlags;
+    BSReadWriteLock ExtraRWLock;
 };
 
 // The refraction strength kept in the extra data.
@@ -334,7 +334,7 @@ void Actor::UpdateAlpha()
     bool bRefractive;
     {
         ExtraDataList* pList = QExtraList();
-        BSAutoReadLock lock(&pList->kLock);
+        BSAutoReadLock lock(&pList->ExtraRWLock);
         bRefractive = pList->kList.HasExtra(EXTRA_REFRACTION_PROPERTY);
     }
     if (bRefractive) {

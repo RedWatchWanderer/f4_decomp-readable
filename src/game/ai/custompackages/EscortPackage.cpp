@@ -40,7 +40,7 @@ namespace ns_EscortPackage_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -52,11 +52,11 @@ bool EscortPackage_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -64,14 +64,14 @@ bool EscortPackage_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 
 // @f4 0x140f53380  game/ai/custompackages/EscortPackage.cpp:30
 namespace ns_EscortActorPackageData_ctor {
-struct ObjectRefHandle
+struct BSPointerHandle_Actor
 {
-    uint32_t handle;
-    ObjectRefHandle() : handle(0) {}
-    ObjectRefHandle& operator=(const ObjectRefHandle& other) { handle = other.handle; return *this; }
+    uint32_t iBits;
+    BSPointerHandle_Actor() : iBits(0) {}
+    BSPointerHandle_Actor& operator=(const BSPointerHandle_Actor& other) { iBits = other.iBits; return *this; }
 };
 
-extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
+extern BSPointerHandle_Actor BSUntypedPointerHandle_21_5_hNull;
 
 
 struct ZeroDword
@@ -93,16 +93,16 @@ public:
     EscortActorPackageData();
     virtual ~EscortActorPackageData();
 
-    ObjectRefHandle target;
+    BSPointerHandle_Actor hActor;
     uint64_t pPackage;
     uint64_t pPackageData;
-    ZeroDword unk20;
-    ZeroQword unk28;
+    ZeroDword EscortedActors_m_item;
+    ZeroQword EscortedActors_m_pkNext;
 };
 
 EscortActorPackageData::EscortActorPackageData()
 {
-    target = BSUntypedPointerHandle_21_5_hNull;
+    hActor = BSUntypedPointerHandle_21_5_hNull;
     pPackage = 0;
     pPackageData = 0;
 }
@@ -112,29 +112,29 @@ EscortActorPackageData::EscortActorPackageData()
 namespace ns_EscortActorPackageData_dtor {
 struct MemoryManager;
 struct ActorPackageData;
-struct EscortActorLink;
+struct BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor(EscortActorLink* link) throw();
+void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor(BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* link) throw();
 void ActorPackageData_dtor(ActorPackageData* data) throw();
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned) throw();
 
-struct EscortActorLink
+struct BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5
 {
-    uint32_t actorHandle;
-    EscortActorLink* next;
+    uint32_t m_item;
+    BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* m_pkNext;
 
-    ~EscortActorLink() throw() { BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor(this); }
+    ~BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5() throw() { BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor(this); }
 };
 
-inline void ReleaseActorLink(EscortActorLink* link) throw()
+inline void ReleaseActorLink(BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* link) throw()
 {
     if (link)
     {
-        link->~EscortActorLink();
+        link->~BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5();
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, link, false);
@@ -143,24 +143,24 @@ inline void ReleaseActorLink(EscortActorLink* link) throw()
 
 struct EscortActorList
 {
-    EscortActorLink head;
+    BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 head;
 
     __forceinline ~EscortActorList() throw()
     {
-        EscortActorLink* const empty = 0;
-        if (head.next != empty)
+        BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* const empty = 0;
+        if (head.m_pkNext != empty)
         {
-            EscortActorLink* next;
+            BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* next;
             do
             {
-                next = head.next->next;
-                head.next->next = empty;
-                ReleaseActorLink(head.next);
-                head.next = next;
+                next = head.m_pkNext->m_pkNext;
+                head.m_pkNext->m_pkNext = empty;
+                ReleaseActorLink(head.m_pkNext);
+                head.m_pkNext = next;
             }
             while (next != empty);
         }
-        head.actorHandle = 0;
+        head.m_item = 0;
     }
 };
 
@@ -175,7 +175,7 @@ struct __declspec(novtable) ActorPackageData
 
 struct EscortActorPackageData : ActorPackageData
 {
-    EscortActorList actors;
+    EscortActorList EscortedActors;
 
     __forceinline ~EscortActorPackageData() throw() {}
     void EscortActorPackageData_dtor();
@@ -192,17 +192,17 @@ namespace ns_EscortActorPackageData_Init {
 struct SourceForm;
 void* TESPackage_GetEscortPackageData(SourceForm* source);
 
-struct LinkId {
-    __forceinline LinkId(const uint32_t& value) : value(value) {}
+struct BSPointerHandle_Actor {
+    __forceinline BSPointerHandle_Actor(const uint32_t& value) : iBits(value) {}
 
-    uint32_t value;
+    uint32_t iBits;
 };
 
 struct LinkData {
-    __forceinline LinkData(const uint32_t& id, SourceForm* source) : id(id), source(source) {}
+    __forceinline LinkData(const uint32_t& id, SourceForm* source) : hActor(id), pPackage(source) {}
 
-    LinkId id;
-    SourceForm* source;
+    BSPointerHandle_Actor hActor;
+    SourceForm* pPackage;
 };
 
 class TESEscortPackageData;
@@ -319,14 +319,14 @@ struct Object;
 struct Object
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pPackage;
 };
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(unsigned __int64, unsigned __int64, unsigned int);
 
 void EscortActorPackageData_SaveGame(Object* apThis, unsigned __int64 apSaveGameBuffer)
 {
-	BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, apThis->u10, 0);
+	BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, apThis->pPackage, 0);
 }
 
 // @f4 0x140f535a0  game/ai/custompackages/EscortPackage.cpp:146
@@ -336,8 +336,8 @@ class EscortPackageBuffer;
 
 
 // src: modding community (ObjectRefHandle: a 32-bit handle; a reference with no handle count gets the null handle)
-struct EscortRefHandle {
-    uint32_t value;
+struct BSPointerHandle_Actor {
+    uint32_t iBits;
 };
 
 // src: reasoned layout from this function: the load context, the buffer first; the buffer's +0x28 holds the reference
@@ -349,7 +349,7 @@ void BGSLoadGameBuffer_LoadFormID(EscortPackageBuffer* buffer, uint32_t* formID)
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                    // TESForm::GetFormByID (modding-community name)
 void* TESPackage_GetEscortPackageData(TESPackage* package);                                                // the package's value kept at +0x18
 Actor* BGSLoadFormData_GetActor(void* value);                                             // the reference the buffer holds
-void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(EscortRefHandle* handle, Actor* reference);                 // makes a handle for the reference
+void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(BSPointerHandle_Actor* handle, Actor* reference);                 // makes a handle for the reference
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;                                                           // the null reference handle
 
 // src: RTTI (.?AVEscortActorPackageData@@); fields from this function
@@ -377,9 +377,9 @@ void EscortActorPackageData_LoadGame(EscortActorPackageData* data, ActorPackageL
     if (reference && !(reference->m_uiRefCount & 0x3FF)) {
         data->hActor = BSUntypedPointerHandle_21_5_hNull;
     } else {
-        EscortRefHandle handle;
+        BSPointerHandle_Actor handle;
         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&handle, reference);
-        data->hActor = handle.value;
+        data->hActor = handle.iBits;
     }
 }
 }   // namespace ns_EscortActorPackageData_LoadGame

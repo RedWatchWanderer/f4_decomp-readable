@@ -350,17 +350,17 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
 Object* hkArray_ObjectConverter_ReplacedGeometry_hkContainerHeapAllocator_ctor(Object* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArray_ObjectConverter_ReplacedGeometry_hkContainerHeapAllocator_ctor
@@ -395,17 +395,17 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
 Object* hkArrayBase_ObjectConverter_ReplacedGeometry_ctor(Object* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArrayBase_ObjectConverter_ReplacedGeometry_ctor
@@ -441,14 +441,14 @@ struct AddObjectListener;
 struct AddObjectListener
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkPackfileWriter_AddObjectListener_vftable[];
 
 AddObjectListener* hkPackfileWriter_AddObjectListener_ctor(AddObjectListener* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkPackfileWriter_AddObjectListener_vftable;
     return apArg1;
 }
@@ -462,7 +462,7 @@ struct ObjectConverter;
 struct ObjectConverter
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     void* m_replacedGeometries_m_data; // +0x10
     int m_replacedGeometries_m_size; // +0x18
@@ -470,14 +470,14 @@ struct ObjectConverter
     void* m_objects_m_data; // +0x20
     int m_objects_m_size; // +0x28
     unsigned int m_objects_m_capacityAndFlags; // +0x2c
-    void* m30; // +0x30
+    void* m_vTableClassRegistry; // +0x30
 };
 
 extern unsigned char ObjectConverter_vftable[];
 
 ObjectConverter* ObjectConverter_ctor(ObjectConverter* apArg1, void* vTableClassRegistry)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = ObjectConverter_vftable;
     (&apArg1->m_replacedGeometries_m_capacityAndFlags)[0] = 0x80000000;
     (&apArg1->m_replacedGeometries_m_data)[0] = 0;
@@ -485,7 +485,7 @@ ObjectConverter* ObjectConverter_ctor(ObjectConverter* apArg1, void* vTableClass
     apArg1->m_objects_m_data = 0;
     apArg1->m_objects_m_size = 0;
     (&apArg1->m_objects_m_capacityAndFlags)[0] = 0x80000000;
-    apArg1->m30 = vTableClassRegistry;
+    apArg1->m_vTableClassRegistry = vTableClassRegistry;
     return apArg1;
 }
 }   // namespace ns_ObjectConverter_ctor
@@ -498,15 +498,15 @@ struct ReplacedGeometry;
 
 struct ReplacedGeometry
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_original; // +0x0
+    void* m_replacement; // +0x8
 };
 
 
 ReplacedGeometry* ObjectConverter_ReplacedGeometry_ctor(ReplacedGeometry* apArg1, void* original, void* replacement)
 {
-    apArg1->m0 = original;
-    apArg1->m8 = replacement;
+    apArg1->m_original = original;
+    apArg1->m_replacement = replacement;
     return apArg1;
 }
 }   // namespace ns_ObjectConverter_ReplacedGeometry_ctor
@@ -537,12 +537,12 @@ struct ObjectConverter
 {
     void* vfptr;
     uint8_t pad8[0x8];
-    hkReferencedObject** m10;
-    int m18;
-    int m1c;
-    void* m20;
-    int m28;
-    int m2c;
+    hkReferencedObject** m_replacedGeometries_m_data;
+    int m_replacedGeometries_m_size;
+    int m_replacedGeometries_m_capacityAndFlags;
+    void* m_objects_m_data;
+    int m_objects_m_size;
+    int m_objects_m_capacityAndFlags;
 };
 
 void ObjectConverter_dtor(ObjectConverter* apArg1)
@@ -552,42 +552,42 @@ void ObjectConverter_dtor(ObjectConverter* apArg1)
     hkReferencedObject* ref;
 
     apArg1->vfptr = ObjectConverter_vftable;
-    hkReferencedObject_removeReferences(apArg1->m20, apArg1->m28, 8);
+    hkReferencedObject_removeReferences(apArg1->m_objects_m_data, apArg1->m_objects_m_size, 8);
 
     count = 0;
-    if (apArg1->m18 > count)
+    if (apArg1->m_replacedGeometries_m_size > count)
     {
         int index = 0;
         while (true)
         {
-            ref = *(hkReferencedObject**)((uint8_t*)apArg1->m10 + (uint64_t)index * 0x10 + 8);
+            ref = *(hkReferencedObject**)((uint8_t*)apArg1->m_replacedGeometries_m_data + (uint64_t)index * 0x10 + 8);
             ref->removeReference();
             index = index + 1;
             count = count + 1;
-            if (count >= apArg1->m18)
+            if (count >= apArg1->m_replacedGeometries_m_size)
                 break;
         }
     }
 
-    int count2 = apArg1->m2c;
-    (&apArg1->m28)[0] = 0;
+    int count2 = apArg1->m_objects_m_capacityAndFlags;
+    (&apArg1->m_objects_m_size)[0] = 0;
     if (count2 >= 0)
     {
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(apArg1->m20, (count2 & 0x3fffffff) * 8);
+        allocator->bufFree(apArg1->m_objects_m_data, (count2 & 0x3fffffff) * 8);
     }
-    (&apArg1->m20)[0] = 0;
-    (&apArg1->m2c)[0] = 0x80000000;
+    (&apArg1->m_objects_m_data)[0] = 0;
+    (&apArg1->m_objects_m_capacityAndFlags)[0] = 0x80000000;
 
-    count2 = apArg1->m1c;
-    (&apArg1->m18)[0] = 0;
+    count2 = apArg1->m_replacedGeometries_m_capacityAndFlags;
+    (&apArg1->m_replacedGeometries_m_size)[0] = 0;
     if (count2 >= 0)
     {
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(apArg1->m10, (count2 & 0x3fffffff) * 16);
+        allocator->bufFree(apArg1->m_replacedGeometries_m_data, (count2 & 0x3fffffff) * 16);
     }
-    (&apArg1->m10)[0] = 0;
-    (&apArg1->m1c)[0] = 0x80000000;
+    (&apArg1->m_replacedGeometries_m_data)[0] = 0;
+    (&apArg1->m_replacedGeometries_m_capacityAndFlags)[0] = 0x80000000;
 
     apArg1->vfptr = hkBaseObject_vftable;
 }
@@ -659,7 +659,7 @@ namespace ns_hkPackfileWriter_AddObjectListener_operator_delete {
 // src: PDB 1.10.155 hkMemoryRouter
 struct hkMemoryRouter
 {
-    unsigned char stack[0x50];
+    unsigned char m_stack[0x50];
     hkMemoryAllocator* m_temp;
     hkMemoryAllocator* m_heap;
 };
@@ -832,7 +832,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141dd8ec0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_ObjectConverter_ReplacedGeometry_clearAndDeallocate {
-struct ReplacedGeometry { void* agent; void* collidable; };
+struct ReplacedGeometry { void* m_original; void* m_replacement; };
 
 struct hkMemoryAllocator
 {
@@ -844,19 +844,19 @@ struct hkMemoryAllocator
 };
 struct Array
 {
-    ReplacedGeometry* data;
-    int count;
-    int capacity;
+    ReplacedGeometry* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_ObjectConverter_ReplacedGeometry_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
 void Array::hkArrayBase_ObjectConverter_ReplacedGeometry_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(ReplacedGeometry));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(ReplacedGeometry));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_ObjectConverter_ReplacedGeometry_clearAndDeallocate
 
@@ -914,20 +914,20 @@ struct hknpBody {
 
 inline void* operator new(size_t, void* p) throw() { return p; }
 
-struct hkArray {
-    hknpBody* data;
-    int size;
-    int capacityAndFlags;
+struct hkArrayBase_hknpBody {
+    hknpBody* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 
     void hkArrayBase_hknpBody_pushBack(void* allocator, const hknpBody* value);
 };
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, int elemSize);
 
-void hkArray::hkArrayBase_hknpBody_pushBack(void* alloc, const hknpBody* t) {
-    if (size == (capacityAndFlags & 0x3fffffff))
+void hkArrayBase_hknpBody::hkArrayBase_hknpBody_pushBack(void* alloc, const hknpBody* t) {
+    if (m_size == (m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, this, 0x90);
-    char* dst = (char*)data + (int64_t)size * sizeof(hknpBody);
+    char* dst = (char*)m_data + (int64_t)m_size * sizeof(hknpBody);
     const __m128* src = t->q;
     int n = 9;
     do {
@@ -935,7 +935,7 @@ void hkArray::hkArrayBase_hknpBody_pushBack(void* alloc, const hknpBody* t) {
         ++src;
         --n;
     } while (n > 0);
-    ++size;
+    ++m_size;
 }
 }   // namespace ns_hkArrayBase_hknpBody_pushBack
 
@@ -1087,9 +1087,9 @@ struct ReplacedGeometry {
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
 struct HavokArray {
-    ReplacedGeometry* data;  // 00
-    int32_t size;         // 08
-    int32_t capacity;     // 0C
+    ReplacedGeometry* m_data;  // 00
+    int32_t m_size;         // 08
+    int32_t m_capacityAndFlags;     // 0C
 
     void hkArray_clearAndDeallocate_ObjectConverter();
 };
@@ -1097,13 +1097,13 @@ struct HavokArray {
 // hkArray::clearAndDeallocate.
 void HavokArray::hkArray_clearAndDeallocate_ObjectConverter()
 {
-    size = 0;
-    if (capacity >= 0)
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(ReplacedGeometry)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(ReplacedGeometry)));
     }
-    data = NULL;
-    capacity = static_cast<int32_t>(0x80000000);
+    m_data = NULL;
+    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ObjectConverter
 
@@ -1125,19 +1125,19 @@ public:
     void push_back(const Entry* entry);
 
 private:
-    Entry* entries;     // +0x00
-    int size;           // +0x08
-    uint32_t capacity;  // +0x0c
+    Entry* m_data;     // +0x00
+    int m_size;           // +0x08
+    uint32_t m_capacityAndFlags;  // +0x0c
 };
 
 void EntryArray::push_back(const Entry* e) {
-    if (size == (capacity & 0x3fffffffu)) {
+    if (m_size == (m_capacityAndFlags & 0x3fffffffu)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, sizeof(Entry));
     }
-    Entry* dst = entries + size;
+    Entry* dst = m_data + m_size;
     dst->first = e->first;
     dst->second = e->second;
-    ++size;
+    ++m_size;
 }
 }   // namespace ns_hkArray_pushBack_ObjectConverter
 
@@ -1184,8 +1184,8 @@ void hkArray<hknpBody, hkContainerHeapAllocator>::pushBack(const hknpBody& e)
 namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray32 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve(hkArray32* self, int32_t* res, int size) {
+struct hkArray_hknpConstraintCinfo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve(hkArray_hknpConstraintCinfo* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < size) {
         int cap2 = cap + cap;
@@ -1199,11 +1199,11 @@ int32_t* hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve(hkArray32*
 
 // @f4 0x141dd9480  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_setSize {
-struct IntegerArray
+struct hkArray_hknpMotionId
 {
-    int32_t* values;
-    int32_t size;
-    int32_t capacityAndFlags;
+    int32_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void hkArray_hknpMotionId_hkContainerHeapAllocator_setSize(int32_t newSize);
 };
@@ -1213,22 +1213,22 @@ extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 
 struct ReserveResult
 {
-    int32_t status;
+    int32_t m_enum;
 };
 
-void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator, IntegerArray* array,
+void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator, hkArray_hknpMotionId* array,
                    int32_t capacity, int32_t elementSize);
 
-void IntegerArray::hkArray_hknpMotionId_hkContainerHeapAllocator_setSize(int32_t newSize)
+void hkArray_hknpMotionId::hkArray_hknpMotionId_hkContainerHeapAllocator_setSize(int32_t newSize)
 {
-    const int32_t capacity = capacityAndFlags & 0x3fffffff;
+    const int32_t capacity = m_capacityAndFlags & 0x3fffffff;
     if (capacity < newSize)
     {
         ReserveResult result;
         const int32_t doubled = capacity * 2;
         const int32_t newCapacity = newSize < doubled ? doubled : newSize;
-        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(*values));
+        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(*m_data));
     }
-    size = newSize;
+    m_size = newSize;
 }
 }   // namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_setSize

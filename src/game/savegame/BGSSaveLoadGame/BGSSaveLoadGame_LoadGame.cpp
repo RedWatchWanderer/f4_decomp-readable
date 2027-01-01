@@ -98,7 +98,7 @@ public:
 
 	void* pBuffer;
 	ScrapHeap* pScrapHeap;
-	unsigned int uiAllocSize;
+	unsigned int Buffer_uiSize;
 	unsigned int unk1c;
 	unsigned int iBufferSize;
 	unsigned int iBufferPosition;
@@ -129,7 +129,7 @@ namespace BSCRC32 {
 }
 
 struct FormChangeEntry {
-	unsigned int uiKey;
+	unsigned int Key;
 	BGSFormChanges Value;
 	FormChangeEntry* pNext;
 };
@@ -150,7 +150,7 @@ public:
 	FormChangeEntry* pTerminator;
 	uint64_t unk20;
 	FormChangeEntry* pTable;
-	uint64_t unk30;
+	uint64_t RWLock;
 };
 
 class BGSSaveLoadHistory {
@@ -204,10 +204,10 @@ public:
 	void Clear();
 	bool RemoveMovedReference(unsigned int auiFormID);
 
-	HashMapStandIn MovedReferences;
-	HashMapStandIn CreatedReferences;
-	HashMapStandIn unk60;
-	uint64_t unk90;
+	HashMapStandIn MovedReferencesMap;
+	HashMapStandIn InteriorReferencesMap;
+	HashMapStandIn WorldspaceReferencesMap;
+	uint64_t Lock;
 };
 
 class BGSConstructFormsInAllFilesMap {
@@ -294,16 +294,16 @@ public:
 
 // The save file's location table.
 struct SaveGameFormInfo {
-	unsigned int uiFormIDArrayOffset;
-	unsigned int uiUnknownTableOffset;
-	unsigned int uiGlobalDataTable1Offset;
-	unsigned int uiGlobalDataTable2Offset;
-	unsigned int uiChangeFormsOffset;
-	unsigned int uiGlobalDataTable3Offset;
-	unsigned int uiGlobalDataTable1Count;
-	unsigned int uiGlobalDataTable2Count;
-	unsigned int uiGlobalDataTable3Count;
-	unsigned int uiChangeFormCount;
+	unsigned int uiFormIDMapOffset;
+	unsigned int uiHistoryOffset;
+	unsigned int uiInitialGlobalDataOffset;
+	unsigned int uiStandardGlobalDataOffset;
+	unsigned int uiFormDataOffset;
+	unsigned int uiFinalGlobalDataOffset;
+	unsigned int uiInitialGlobalFormCount;
+	unsigned int uiStandardGlobalFormCount;
+	unsigned int uiFinalGlobalFormCount;
+	unsigned int uiFormCount;
 	unsigned int uiSecondaryDataSize;
 	unsigned int uiUnused00;
 	unsigned int uiUnused01;
@@ -482,7 +482,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 		memset(&formInfo, 0, sizeof(formInfo));
 		apFile->Read(&formInfo, sizeof(formInfo));
 		unsigned int uiFilePosition = apFile->GetFilePosition();
-		BGSSaveLoadFile_SeekSet(apFile, formInfo.uiFormIDArrayOffset);
+		BGSSaveLoadFile_SeekSet(apFile, formInfo.uiFormIDMapOffset);
 
 		BGSSaveLoadFormIDMap oldFormIDMap;
 		oldFormIDMap.Swap(FormIDMap);
@@ -505,18 +505,18 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 
 		BGSSaveLoadGlobalData::RevertGlobalData(false);
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->bDontRemoveIDs = true;
-		BGSSaveLoadGlobalData::LoadGlobalData(apFile, formInfo.uiGlobalDataTable1Count);
-		BGSSaveLoadFile_SeekSet(apFile, formInfo.uiChangeFormsOffset);
+		BGSSaveLoadGlobalData::LoadGlobalData(apFile, formInfo.uiInitialGlobalFormCount);
+		BGSSaveLoadFile_SeekSet(apFile, formInfo.uiFormDataOffset);
 
 		BGSSaveLoadChangesMap* pnewChangesMap = pChangesMap;
 		pChangesMap = pOldChangesMap;
 		pOldChangesMap = 0;
 
-		ArrayReserveExact(FormDataArray, formInfo.uiChangeFormCount);
+		ArrayReserveExact(FormDataArray, formInfo.uiFormCount);
 		iGlobalFlags |= 1;
 
 		BGSLoadFormBuffer lfb;
-		for (unsigned int i = 0; i < formInfo.uiChangeFormCount; ++i)
+		for (unsigned int i = 0; i < formInfo.uiFormCount; ++i)
 		{
 			BGSLoadFormData* pformData = static_cast<BGSLoadFormData*>(MemoryManager::Instance().Allocate(sizeof(BGSLoadFormData), 0, false));
 			pformData = pformData ? new (pformData) BGSLoadFormData : 0;
@@ -589,8 +589,8 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 		oldFormIDMap.ClearMaps(true);
 		BSShaderManager_St->ProcessQueuedRemovals();
 		TaskQueueInterface_pInstance->ForceFlushQueues();
-		BGSSaveLoadFile_SeekSet(apFile, formInfo.uiGlobalDataTable2Offset);
-		BGSSaveLoadGlobalData::LoadGlobalData(apFile, formInfo.uiGlobalDataTable2Count);
+		BGSSaveLoadFile_SeekSet(apFile, formInfo.uiStandardGlobalDataOffset);
+		BGSSaveLoadGlobalData::LoadGlobalData(apFile, formInfo.uiStandardGlobalFormCount);
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->bDontRemoveIDs = false;
 		PerformQueuedInitPackageLocations();
 
@@ -656,7 +656,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 							FormChangeEntry* pprevious = 0;
 							do
 							{
-								if (pentry->uiKey == uiFormID)
+								if (pentry->Key == uiFormID)
 								{
 									FormChangeEntry* pnext = pentry->pNext;
 									FormChangeEntry* pend = pchanges->pTerminator;
@@ -698,7 +698,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 		lfb.pScrapHeap->Deallocate(lfb.pBuffer);
 		lfb.pBuffer = 0;
 		lfb.pScrapHeap = 0;
-		lfb.uiAllocSize = 0;
+		lfb.Buffer_uiSize = 0;
 		lfb.iBufferSize = 0;
 		lfb.iBufferPosition = 0;
 		BGSSaveLoadFile_SeekCurrent(apFile, formInfo.uiSecondaryDataSize);
@@ -707,7 +707,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 		InitForms(true);
 		BGSSaveLoadGlobalData::FinishLoadGlobalDataRange(0, 0xc);
 		BGSSaveLoadGlobalData::FinishLoadGlobalDataRange(0x64, 0x76);
-		BGSSaveLoadGlobalData::LoadGlobalData(apFile, formInfo.uiGlobalDataTable3Count);
+		BGSSaveLoadGlobalData::LoadGlobalData(apFile, formInfo.uiFinalGlobalFormCount);
 		BGSSaveLoadGlobalData::FinishLoadGlobalDataRange(0x3e8, 0x3f0);
 
 		cCurrentMinorVersion = 0xff;

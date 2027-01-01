@@ -21,13 +21,13 @@ public:
     NiPointer() {}
     ~NiPointer()
     {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
 
-    T* pObject;
+    T* m_pObject;
 };
 
 
@@ -43,7 +43,7 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleM
 
 static __forceinline bool ResolveHandle(const ObjectRefHandle& arHandle, NiPointer<TESObjectREFR>& arOut)
 {
-    arOut.pObject = 0;
+    arOut.m_pObject = 0;
     return RefHandleManager::GetSmartPointer(arHandle, arOut);
 }
 
@@ -178,9 +178,9 @@ public:
     unsigned char pad_048[0xa4];
     float fFleeTimer;          // 0xec
     unsigned char pad_0f0[4];
-    ObjectRefHandle hFleeDest; // 0xf4
+    ObjectRefHandle hRefFleeTo; // 0xf4
     unsigned char pad_0f8[2];
-    bool bFleeFailed;          // 0xfa
+    bool bFleeSucceeded;          // 0xfa
 };
 
 class IMovementParameters : public BSIntrusiveRefCounted
@@ -245,7 +245,7 @@ inline void* PathingRequestFlee::operator new(size_t auiSize)
 struct MiddleHighProcessData
 {
     unsigned char pad_000[0x3d0];
-    MagicItem* pCurrentSpell; // 0x3d0
+    MagicItem* pCurrentPackageSpell; // 0x3d0
 };
 
 struct TESObjectCELL_Fields
@@ -282,8 +282,8 @@ public:
     void AddToProcedureIndexRunning(Actor* apActor, int aiAmount);
     bool SetupPathFinding(Actor* apActor, const NiPoint3& arLoc, TESObjectCELL* apCell, TESWorldSpace* apWorld);
 
-    MagicItem* GetCurrentSpell() const { return pMiddleHigh ? pMiddleHigh->pCurrentSpell : 0; }
-    void SetCurrentSpell(MagicItem* apSpell) { if (pMiddleHigh) pMiddleHigh->pCurrentSpell = apSpell; }
+    MagicItem* GetCurrentSpell() const { return pMiddleHigh ? pMiddleHigh->pCurrentPackageSpell : 0; }
+    void SetCurrentSpell(MagicItem* apSpell) { if (pMiddleHigh) pMiddleHigh->pCurrentPackageSpell = apSpell; }
 
 private:
     void ProcessFlee_MiddleHigh(Actor* apActor);
@@ -368,7 +368,7 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
     ResolveHandle(pPack->GetClosestAvoidedRef(hActor), spactor);
 
     if (!spactor) {
-        pPack->bFleeFailed = true;
+        pPack->bFleeSucceeded = true;
         pPack->fFleeTimer += appTimer_fDelta;
         if (fFleeTimer >= fFleeIsSafeTimer_uValue_str)
             AddToProcedureIndexRunning(apActor, 1);
@@ -386,7 +386,7 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
             float fFleeDist = (reinterpret_cast<TESObjectCELL_Fields*>(pCell)->sCellFlags & 1) ? fFleeDistanceInterior_uValue_str : fFleeDistanceExterior_uValue_str;
             if (!(fDistSq >= fFleeDist * fFleeDist) && Actor_IsPathingComplete(apActor)) {
                 NiPointer<TESObjectREFR> spfleeDest;
-                ObjectRefHandle hDest = pPack->hFleeDest;
+                ObjectRefHandle hDest = pPack->hRefFleeTo;
                 ResolveHandle(hDest, spfleeDest);
                 if (fEssentialDownTimer > 0.0f)
                     fEssentialDownTimer -= appTimer_fDelta;
@@ -434,12 +434,12 @@ void AIProcess::ProcessFlee_MiddleHigh(Actor* apActor)
                     if (!SetupPathFinding(apActor, pDest->data.Location, pDestCell, TESObjectREFR_GetWorldSpace(pDest)))
                         return;
                 }
-                pPack->bFleeFailed = false;
+                pPack->bFleeSucceeded = false;
                 pPack->fFleeTimer *= 0.0f;
             }
 
             if (Actor_IsPathingComplete(apActor)) {
-                pPack->bFleeFailed = true;
+                pPack->bFleeSucceeded = true;
                 pPack->fFleeTimer += appTimer_fDelta;
                 if (fFleeTimer >= fFleeIsSafeTimer_uValue_str)
                     AddToProcedureIndexRunning(apActor, 1);

@@ -27,9 +27,9 @@ public:
     void* pUnk00;
     void* pUnk08;
     void* pUnk10;
-    void* pUnk18;
+    void* TranslationMap_pTerminator;
     void* pUnk20;
-    void* pUnk28;
+    void* TranslationMap_pTable;
 };
 
 namespace Scaleform {

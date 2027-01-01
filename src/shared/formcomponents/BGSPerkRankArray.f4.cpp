@@ -71,12 +71,12 @@ void BSTArrayBase_dtor(BSTArrayBase* apArray);
 // The scrap heap block of a BSScrapArray.
 class BSScrapArrayAllocator {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(nullptr), data(nullptr), capacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(nullptr), pBuffer(nullptr), uiAllocSize(0) {}
     void Deallocate();
 
     ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
@@ -91,7 +91,7 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
     BSScrapArray() { BSTArrayBase_ctor(&static_cast<BSTArrayBase&>(*this)); }
     ~BSScrapArray() {
-        if (data) {
+        if (pBuffer) {
             BSScrapArrayAllocator::Deallocate();
             size = 0;
         }
@@ -104,10 +104,10 @@ public:
         ScrapArrayFunctor kFunctor;
         kFunctor.pVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         kFunctor.pAllocator = this;
-        uint32_t uiIndex = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(kFunctor), capacity, sizeof(T));
+        uint32_t uiIndex = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(kFunctor), uiAllocSize, sizeof(T));
         kFunctor.pVtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (uiIndex != (uint32_t)-1) {
-            new (&static_cast<T*>(data)[uiIndex]) T(arItem);
+            new (&static_cast<T*>(pBuffer)[uiIndex]) T(arItem);
         }
     }
 
@@ -115,7 +115,7 @@ public:
         uint32_t uiIndex = (uint32_t)-1;
         uint32_t i = 0;
         if (size) {
-            const T* pItem = static_cast<const T*>(data);
+            const T* pItem = static_cast<const T*>(pBuffer);
             for (; i < size && uiIndex == (uint32_t)-1; ++i, ++pItem) {
                 if (*pItem == arItem) {
                     uiIndex = i;
@@ -182,7 +182,7 @@ void BGSPerkRankArray::InitComponent(TESForm* apOwner) {
 struct ScrapBuffer
 {
     ScrapBuffer(uint32_t a_size) :
-        size(a_size)
+        uiSize(a_size)
     {
         BSStreamer_ScrapAllocator_Allocate();
     }
@@ -191,8 +191,8 @@ struct ScrapBuffer
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
-    uint32_t size;   // 08
+    void* BufferA;      // 00
+    uint32_t uiSize;   // 08
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
@@ -203,7 +203,7 @@ struct VersionedBuffer
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
@@ -213,9 +213,9 @@ void PerkRankData_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 bool TESFile_GetChunkDataStructStream_PerkRankData(SaveSource* a_source, void* aStruct)
 {
     VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
         PerkRankData_LoadFrom(aStruct, &buffer);
     }

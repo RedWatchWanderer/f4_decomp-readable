@@ -223,7 +223,7 @@ class PathingRequest
 {
 public:
     virtual ~PathingRequest();
-    long refCount;
+    long uiRefCount;
     BSPathingLocation unknown010;
     unsigned char unknown040[0x9c];
     unsigned char ActorAttributes_ucTraversalFlags;
@@ -234,7 +234,7 @@ class PathingRequestClosePoint : public PathingRequest
 {
 public:
     PathingRequestClosePoint();
-    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> unknown140;
+    BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spValidGoalFunc;
     BSPathingLocation unknown148;
     float fMinDistance;
     float unknown17c;
@@ -249,8 +249,8 @@ template<class TRequestType> class BSPathfindingTemporary;
 template<> class BSPathfindingTemporary<PathingRequestClosePoint> : public PathingRequestClosePoint
 {
 public:
-    BSPathfindingTemporary() { _InterlockedIncrement(&refCount); }
-    ~BSPathfindingTemporary() { _InterlockedDecrement(&refCount); }
+    BSPathfindingTemporary() { _InterlockedIncrement(&uiRefCount); }
+    ~BSPathfindingTemporary() { _InterlockedDecrement(&uiRefCount); }
 };
 
 template<> class BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>
@@ -259,12 +259,12 @@ public:
     BSTSmartPointer() : pPtr(0) {}
     BSTSmartPointer(PathingRequestClosePoint* pRequest) : pPtr(pRequest)
     {
-        if (pPtr) _InterlockedIncrement(&pPtr->refCount);
+        if (pPtr) _InterlockedIncrement(&pPtr->uiRefCount);
     }
     ~BSTSmartPointer()
     {
         PathingRequestClosePoint* pRequest = pPtr;
-        if (pRequest && _InterlockedDecrement(&pRequest->refCount) == 0)
+        if (pRequest && _InterlockedDecrement(&pRequest->uiRefCount) == 0)
             delete pRequest;
     }
     PathingRequestClosePoint* operator->() const { return pPtr; }
@@ -275,9 +275,9 @@ class TESRace
 {
 public:
     unsigned char unknown000[0x1a0];
-    unsigned int uiFlags;
+    unsigned int Data_iFlags;
     // Q14: race flag bit 9 (its name is not known)
-    unsigned char GetFlag9() const { return (unsigned char)(uiFlags >> 9) & 1; }
+    unsigned char GetFlag9() const { return (unsigned char)(Data_iFlags >> 9) & 1; }
 };
 
 enum PACK_LOC_TYPE { PACK_LOC_TYPE_3 = 3 };
@@ -428,14 +428,14 @@ public:
     struct RefCountedSubobject
     {
         void** pVtable;
-        long refCount;
+        long m_uiRefCount;
         void DecRefCount()
         {
-            if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+            if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
                 reinterpret_cast<void (*)(RefCountedSubobject*)>(pVtable[1])(this);
         }
     };
-    void IncRefCount() { _InterlockedIncrement(&refObject.refCount); }
+    void IncRefCount() { _InterlockedIncrement(&refObject.m_uiRefCount); }
     void DecRefCount() { refObject.DecRefCount(); }
     unsigned char unknown008[0x18];
     RefCountedSubobject refObject;
@@ -531,8 +531,8 @@ class BSPathingAvoidNodeArray
 public:
     BSPathingAvoidNodeArrayAllocator allocator;
     BSPathingAvoidNodeArrayBase base;
-    unsigned int unknown018;
-    BSPathingAvoidNodeArray() : unknown018(0) {}
+    unsigned int m_uiRefCount;
+    BSPathingAvoidNodeArray() : m_uiRefCount(0) {}
     ~BSPathingAvoidNodeArray()
     {
         if (allocator.data)
@@ -628,9 +628,9 @@ class BGSVisitProceduresInitActorLocation : public IVisitProcedures
 public:
     BGSVisitProceduresInitActorLocation()
     {
-        unknown008 = 0;
+        pInitialLocation = 0;
         unknown010 = 0;
-        unknown018 = 0;
+        hInitialRef = 0;
         bRandomizeLocationInInterior = false;
         bRandomizeLocationAtPerimeter = false;
         bPreferredTrisOnly = false;
@@ -639,9 +639,9 @@ public:
         bLocationFound = false;
     }
     virtual ~BGSVisitProceduresInitActorLocation();
-    IAIWorldLocation* unknown008;
+    IAIWorldLocation* pInitialLocation;
     IAITarget* unknown010;
-    unsigned int unknown018;
+    unsigned int hInitialRef;
     bool bRandomizeLocationInInterior;
     bool bRandomizeLocationAtPerimeter;
     bool bPreferredTrisOnly;
@@ -994,9 +994,9 @@ public:
     virtual void unknownVirtual248();
     virtual bool IsActorAtLocation(Actor* pActor, int iValue, float fValue, bool bValue);
     unsigned char unknown008[0x1c];
-    char cType;
+    char PackData_cPackType;
     unsigned char unknown025[0x13];
-    PackageLocation* pLocation;
+    PackageLocation* pPackLoc;
     unsigned char unknown040[0x40];
     TESObjectREFR* GetLocationReference(Actor* pActor);
     unsigned int GetLocationRadius(Actor* pActor);
@@ -1011,7 +1011,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
 {
     bool bResult = false;
     if (DoGetSitSleepState() == 0
-        && (CanMove() ? (((unsigned char)(pRace->uiFlags >> 8) & 1) != 0 || ((unsigned char)(pRace->uiFlags >> 6) & 1) == 0 || ((unsigned char)(pRace->uiFlags >> 7) & 1) != 0 || abForceMove) : abForceMove)
+        && (CanMove() ? (((unsigned char)(pRace->Data_iFlags >> 8) & 1) != 0 || ((unsigned char)(pRace->Data_iFlags >> 6) & 1) == 0 || ((unsigned char)(pRace->Data_iFlags >> 7) & 1) != 0 || abForceMove) : abForceMove)
         && (nFlyState == 0 || nFlyState == 5) && !DoesFloat() && !(pRace ? pRace->GetFlag9() : (unsigned char)0))
     {
         {
@@ -1020,14 +1020,14 @@ bool Actor::MoveToSafePoint(bool abForceMove)
         if (pCurrentProcess)
         {
             pPackage = pCurrentProcess->CurrentPackage.pPackage;
-            if (pPackage && pPackage->pLocation && pPackage->IsActorAtLocation(this, 0, -1.0f, false))
+            if (pPackage && pPackage->pPackLoc && pPackage->IsActorAtLocation(this, 0, -1.0f, false))
             {
-                if (pPackage->cType == 6 && pPackage->GetLocationReference(this))
+                if (pPackage->PackData_cPackType == 6 && pPackage->GetLocationReference(this))
                 {
                     if (pPackage->GetLocationReference(this)->data.pObjectReference->IsHeadingMarker())
                         bBlocked = true;
                 }
-                if (!bBlocked && pPackage->pLocation->GetLocType() == PACK_LOC_TYPE_3 && pPackage->GetLocationRadius(this) == 0)
+                if (!bBlocked && pPackage->pPackLoc->GetLocType() == PACK_LOC_TYPE_3 && pPackage->GetLocationRadius(this) == 0)
                     bBlocked = true;
             }
         }
@@ -1085,7 +1085,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
         {
             {
                 bool bVisitFlag;
-                int iPackageType = pPackage->cType;
+                int iPackageType = pPackage->PackData_cPackType;
                 ActorPackage* pRunningPackage = AIProcess_GetActorPackageThatIsRunning(pCurrentProcess);
                 if (pRunningPackage && iPackageType == 0x12)
                 {
@@ -1093,7 +1093,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                     AIProcess_VisitProcedureTree(pCurrentProcess, *this, *pRunningPackage, initActorLocationVisitor, appTimer_fDelta, true, false, true);
                     if (!initActorLocationVisitor.bAllowMovingToSafePos)
                         goto CleanupVisitor;
-                    IAIWorldLocation* plocation = initActorLocationVisitor.unknown008;
+                    IAIWorldLocation* plocation = initActorLocationVisitor.pInitialLocation;
                     if (initActorLocationVisitor.bRandomizeLocationInInterior)
                     {
                         if (plocation)
@@ -1135,7 +1135,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                             float fMaxDistance = NiMin(fVisitDistance * 0.5f, SAFE_POINT_SEARCH_RADIUS);
                             if (bResolved)
                             {
-                                bool bRaceFlag6 = ((pRace->uiFlags >> 6) & 1) != 0;  // held across the close point calls (3789 bytes with it, 3773 without)
+                                bool bRaceFlag6 = ((pRace->Data_iFlags >> 6) & 1) != 0;  // held across the close point calls (3789 bytes with it, 3773 without)
                                 {
                                     BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest;
                                     closePointRequest.ActorAttributes_ucTraversalFlags = GetTraversalFlags();
@@ -1145,7 +1145,7 @@ bool Actor::MoveToSafePoint(bool abForceMove)
                                     closePointRequest.unknown17c = fVisitDistance;
                                     closePointRequest.unknown180 = bVisitFlag;
                                     closePointRequest.NonPreferredTrisOnly = bVisitFlag ? false : closePointRequest.NonPreferredTrisOnly;
-                                    if (((unsigned char)(pRace->uiFlags >> 8) & 1) == 0 && bRaceFlag6)
+                                    if (((unsigned char)(pRace->Data_iFlags >> 8) & 1) == 0 && bRaceFlag6)
                                         closePointRequest.ActorAttributes_ucTraversalFlags |= 2;
                                     else
                                         closePointRequest.ActorAttributes_ucTraversalFlags &= 0xfd;

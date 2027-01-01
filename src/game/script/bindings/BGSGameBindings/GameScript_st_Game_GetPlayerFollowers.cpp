@@ -24,11 +24,11 @@ struct Follower {
   unsigned flags;
 };
 struct FollowerArray : BSTArrayHeapAllocator {
-  unsigned size;
+  unsigned iSize;
 };
 struct ExtraFollower {
   char baseAndState[24];
-  FollowerArray followers;
+  FollowerArray ActorFollowerArray;
   struct IteratorBase {
     ~IteratorBase() {}
   };
@@ -42,16 +42,16 @@ struct ExtraFollower {
   };
   Follower *beginPtr() const {
     Follower *first = 0;
-    if (followers.size)
-      first = static_cast<Follower *>(followers.data);
+    if (ActorFollowerArray.iSize)
+      first = static_cast<Follower *>(ActorFollowerArray.data);
     return first;
   }
   Follower *endPtr() const {
     Follower *p;
-    if (!followers.size)
+    if (!ActorFollowerArray.iSize)
       p = 0;
     else
-      p = static_cast<Follower *>(followers.data) + followers.size;
+      p = static_cast<Follower *>(ActorFollowerArray.data) + ActorFollowerArray.iSize;
     return p;
   }
 };

@@ -47,8 +47,8 @@ void hkBaseObject::hknpNullShapeTagCodec_decode() {}
 }   // namespace ns_hknpNullShapeTagCodec_decode
 
 // @f4 0x14176a700  Havok/common/base/types/hkBaseTypes.h:753
-struct Obj { unsigned char f; Obj(int e); };
-Obj::Obj(int e) { f = (unsigned char)e; }
+struct Obj { unsigned char m_storage; Obj(int e); };
+Obj::Obj(int e) { m_storage = (unsigned char)e; }
 
 // @f4 0x14176a710  Havok/physics/physics/collide/shape/tagcodec/hknpShapeTagCodec.h:44
 namespace ns_hknpShapeTagCodec_ctor {

@@ -49,7 +49,7 @@ public:
 class hkbCharacterSetup : public hkReferencedObject
 {
 public:
-    char m_preAnimationSkeleton[0x10];         // 0x10: retargeting skeleton mappers
+    char m_retargetingSkeletonMappers[0x10];         // 0x10: retargeting skeleton mappers
     hkRefPtr<const hkaSkeleton> m_animationSkeleton;   // 0x20
 };
 

@@ -76,8 +76,8 @@ struct hkpConstraintQueryIn : hkpConstraintQueryStepInfo {
 };
 
 struct hkp1dAngularLimitInfo {
-  hkVector4f axis;
-  float minAngle, maxAngle, angle, tau;
+  hkVector4f m_constrainedDofW;
+  float m_min, m_max, m_computedAngle, m_tau;
 };
 struct hkpConeLimitConstraintAtom {
   unsigned short m_type;
@@ -119,14 +119,14 @@ static __forceinline hkResult buildJacobianFromConeLimitAtom(
   hkSimdFloat32 flipAxis;
   flipAxis.setFlipSign(hkSimdFloat32::getConstant<HK_QUADREAL_MINUS1>(),
                        angleMode);
-  ali.tau = in.m_tau * atom.m_angularLimitsTauFactor;
+  ali.m_tau = in.m_tau * atom.m_angularLimitsTauFactor;
   hkSimdFloat32 inv = lenSqrd.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_IGNORE>();
   hkVector4f unit;
   unit.setMul(axis, inv);
-  ali.axis.setMul(unit, flipAxis);
-  angle.store<1>(&ali.angle);
-  ali.minAngle = atom.m_minAngle;
-  ali.maxAngle = atom.m_maxAngle;
+  ali.m_constrainedDofW.setMul(unit, flipAxis);
+  angle.store<1>(&ali.m_computedAngle);
+  ali.m_min = atom.m_minAngle;
+  ali.m_max = atom.m_maxAngle;
   return HK_SUCCESS;
 }
 
@@ -144,7 +144,7 @@ hkResult buildJacobianFromStabilizedConeLimitAtom(
     float &offset = *hkAddByteOffset(solverData,
                                      atom.m_memOffsetToAngleOffset);
     float coneAngleOffset = offset;
-    const float measuredAngle = ali.angle;
+    const float measuredAngle = ali.m_computedAngle;
     float angle = measuredAngle - coneAngleOffset;
     const float solverAngle = runtime->internalSolverData;
     const float estimatedAngle = -solverAngle;
@@ -162,7 +162,7 @@ hkResult buildJacobianFromStabilizedConeLimitAtom(
     const float epsilon = 1.1920928955078125e-7f;
     const float adjusted = coneAngleOffset;
     offset = _mm_cvtss_f32(_mm_max_ss(_mm_load_ss(&adjusted), _mm_load_ss(&epsilon)));
-    ali.angle = angle;
+    ali.m_computedAngle = angle;
   }
   return result;
 }

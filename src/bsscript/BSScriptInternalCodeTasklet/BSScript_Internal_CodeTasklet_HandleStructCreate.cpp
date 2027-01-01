@@ -31,10 +31,10 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 template <class T, class R>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : m_ptr(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* ptr = m_ptr;
+        T* ptr = pPtr;
         if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0) {
             ptr->~T();
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -43,7 +43,7 @@ public:
         }
     }
 
-    T* m_ptr;
+    T* pPtr;
 };
 
 namespace BSScript {
@@ -61,7 +61,7 @@ public:
 class StructTypeInfo {
 public:
     unsigned char pad00[0x10];
-    BSFixedString kName;
+    BSFixedString sName;
 };
 
 class TypeInfo {
@@ -207,20 +207,20 @@ public:
 
     Argument() : kType(kTypeEmpty)
     {
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     ~Argument()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     static unsigned char ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -286,7 +286,7 @@ public:
 class CodeTasklet : public IFuncCallQuery {
 public:
     unsigned char pad10[8];
-    VirtualMachine* pkVM;
+    VirtualMachine* rkVM;
     ErrorLogger* pkErrorLogger;
     unsigned char pad28[0x15];
     unsigned char ubLocalVarBitCount;
@@ -331,7 +331,7 @@ void BSScript::Internal::CodeTasklet::HandleStructCreate(BSBitReader& arArgStrea
             StructTypeInfo* pkStructTypeInfo = bot.structType.GetStructTypeInfo();
             if (pkStructTypeInfo) {
                 ::BSTSmartPointer<Struct> pnewStruct;
-                if (pkVM->CreateStruct(pkStructTypeInfo->kName, pnewStruct) && pnewStruct.m_ptr != 0) {
+                if (rkVM->CreateStruct(pkStructTypeInfo->sName, pnewStruct) && pnewStruct.pPtr != 0) {
                     bSet = true;
                     newStructVar.AssignTypeAndClear(bot.structType, *reinterpret_cast<Variable*>(&bot.kTemp));
                     newStructVar.FromStruct(pnewStruct);

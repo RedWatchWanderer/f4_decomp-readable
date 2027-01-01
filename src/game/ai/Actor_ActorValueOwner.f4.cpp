@@ -242,23 +242,23 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct SmallArr_dfb4f0 {
+struct BSTSmallArray {
     uint32_t capacity;
     uint32_t unk04;
     union {
         void** ptr;
         void* inlineBuf[1];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     void** Data() { return (capacity & 0x80000000) ? inlineBuf : ptr; }
 };
 
-struct Obj {
+struct BSAnimationGraphManager {
     uint8_t unk00[0x40];
-    SmallArr_dfb4f0 arr40;
+    BSTSmallArray spGraphA;
     uint8_t unk54[0x70];
-    BSSpinLock lock_c8;
+    BSSpinLock slUpdateLock;
 
     void TargetFunc(float** valPtr);
 };
@@ -267,11 +267,11 @@ extern "C" void* FixedStrings_strReloadSpeedMult;
 
 extern "C" bool BShkbAnimationGraph_SetVariableImpl_float(void* graph, void* name, float val);
 
-void Obj::TargetFunc(float** arFunctor) {
+void BSAnimationGraphManager::TargetFunc(float** arFunctor) {
     MemTagGuard tag(0x73);
-    LockGuard guard(&lock_c8);
-    for (uint32_t i = 0; i < arr40.size; ++i) {
-        void* graph = arr40.Data()[i];
+    LockGuard guard(&slUpdateLock);
+    for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
+        void* graph = spGraphA.Data()[i];
         if (graph) {
             BShkbAnimationGraph_SetVariableImpl_float(graph, &FixedStrings_strReloadSpeedMult, **arFunctor);
         }

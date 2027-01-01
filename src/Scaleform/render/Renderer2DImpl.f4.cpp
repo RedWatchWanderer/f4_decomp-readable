@@ -709,7 +709,7 @@ class Context;
 class Entry {
 public:
   char state[24];
-  TreeCacheNode *cache;
+  TreeCacheNode *pRenderer;
   char treeState[24];
 };
 class EntryChange {
@@ -721,15 +721,15 @@ public:
 template <class T, int N> class PagedItemBuffer {
 public:
   struct Page {
-    Page *next;
-    unsigned count;
-    T items[N];
+    Page *pNext;
+    unsigned Count;
+    T Items[N];
   };
-  Page *first;
+  Page *pPages;
 };
 struct NodeData {
   char state[10];
-  unsigned short flags;
+  unsigned short Flags;
 };
 struct SnapshotPage {
   char header[40];
@@ -748,9 +748,9 @@ struct TreeCacheNode {
     void (*change)(TreeCacheNode *, unsigned);
   } *methods;
   char linkState[0x10];
-  Root *root;
+  Root *pRoot;
   ContextImpl::Entry *pNode;
-  void *owner;
+  void *pRenderer2D;
   TreeCacheNode *pParent;
   char bounds[0x10];
   unsigned short Depth, Flags;
@@ -775,8 +775,8 @@ struct RootVirtual {
   } *methods;
 };
 struct Root : RootVirtual, RootLinks {
-  Root *parent;
-  ContextImpl::Entry *entry;
+  Root *pRoot;
+  ContextImpl::Entry *pNode;
 };
 inline bool RootLinks::IsNull(Root *node) const {
   return node == static_cast<const Root *>(this);
@@ -819,22 +819,22 @@ protected:
 void Renderer2DImpl::EntryChanges(
     ContextImpl::Context &context,
     PagedItemBuffer<ContextImpl::EntryChange, 63> &cb, bool forceUpdateImages) {
-  for (PagedItemBuffer<ContextImpl::EntryChange, 63>::Page *page = cb.first;
-       page; page = page->next) {
-    for (unsigned i = 0; i < page->count; ++i) {
-      ContextImpl::EntryChange &change = page->items[i];
+  for (PagedItemBuffer<ContextImpl::EntryChange, 63>::Page *page = cb.pPages;
+       page; page = page->pNext) {
+    for (unsigned i = 0; i < page->Count; ++i) {
+      ContextImpl::EntryChange &change = page->Items[i];
       if (!change.pNode)
         continue;
-      TreeCacheNode *node = change.pNode->cache;
+      TreeCacheNode *node = change.pNode->pRenderer;
       if (!node)
         continue;
       if (change.Bits & 0x3730)
         node->methods->change(node, change.Bits);
-      Root *root = node->root;
+      Root *root = node->pRoot;
       if (change.Bits & 0x7e208c) {
         unsigned flags = 0;
         if (change.Bits & 4) {
-          node->Flags ^= (node->GetDisplayData()->flags ^ node->Flags) & 1;
+          node->Flags ^= (node->GetDisplayData()->Flags ^ node->Flags) & 1;
           flags |= 0x1000000;
         }
         if (change.Bits & 0x40000)
@@ -867,7 +867,7 @@ void Renderer2DImpl::EntryChanges(
   }
   for (Root *root = RenderRoots.next; !RenderRoots.IsNull(root);
        root = root->next) {
-    if (forceUpdateImages && Scaleform_Render_ContextImpl_Entry_GetContext(root->entry) == &context)
+    if (forceUpdateImages && Scaleform_Render_ContextImpl_Entry_GetContext(root->pNode) == &context)
       root->methods->force(root);
     Scaleform_Render_TreeCacheRoot_ChainUpdatesByDepth(root);
     Scaleform_Render_TreeCacheRoot_UpdateTreeData(root);

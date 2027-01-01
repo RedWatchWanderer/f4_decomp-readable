@@ -159,20 +159,20 @@ class BSFixedString
 public:
 	~BSFixedString();
 
-	const char* m_data;
+	const char* pData;
 };
 
 // BSFixedString's default constructor (the empty string), not bound by name in the symbol map.
 void* BSFixedString_ctor(BSFixedString* a_string);
 
 // The event sent below: a name and two flags after a pointer.
-struct Event
+struct HUDPerkVaultBoyData
 {
-	BSFixedString name;  // 00
-	void* unk08;         // 08
-	bool flag10;         // 10
-	bool flag11;         // 11
-	bool flag12;         // 12
+	BSFixedString SwfName;  // 00
+	void* pSoundForm;         // 08
+	bool VATSCritAppliedAnim;         // 10
+	bool VATSCritFilledAnim;         // 11
+	bool DialogueSpeechChallengeAnim;         // 12
 };
 
 // The event source the event goes to, created on first use.
@@ -194,17 +194,17 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData;
 extern SourceOwner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 EventSource* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(void* a_storage, void* a_owner);
-void BSTEventSource_HUDPerkVaultBoyData_Notify(void* a_sinks, Event* a_event);
+void BSTEventSource_HUDPerkVaultBoyData_Notify(void* a_sinks, HUDPerkVaultBoyData* a_event);
 
 // Sends an event with an empty name and the first flag set to the event source (created on first use).
 void SendHUDMessage_ShowVATSCritAppliedAnimation()
 {
-	Event perkVBData;
-	BSFixedString_ctor(&perkVBData.name);
-	perkVBData.unk08 = 0;
-	perkVBData.flag11 = false;
-	perkVBData.flag12 = false;
-	perkVBData.flag10 = true;
+	HUDPerkVaultBoyData perkVBData;
+	BSFixedString_ctor(&perkVBData.SwfName);
+	perkVBData.pSoundForm = 0;
+	perkVBData.VATSCritFilledAnim = false;
+	perkVBData.DialogueSpeechChallengeAnim = false;
+	perkVBData.VATSCritAppliedAnim = true;
 	EventSource* source = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 	if (!source) {
 		source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
@@ -222,20 +222,20 @@ class BSFixedString
 public:
 	~BSFixedString();
 
-	const char* m_data;
+	const char* pData;
 };
 
 // BSFixedString's default constructor (the empty string), not bound by name in the symbol map.
 void* BSFixedString_ctor(BSFixedString* a_string);
 
 // The event sent below: a name and two flags after a pointer.
-struct Event
+struct HUDPerkVaultBoyData
 {
-	BSFixedString name;  // 00
-	void* unk08;         // 08
-	bool flag10;         // 10
-	bool flag11;         // 11
-	bool flag12;         // 12
+	BSFixedString SwfName;  // 00
+	void* pSoundForm;         // 08
+	bool VATSCritAppliedAnim;         // 10
+	bool VATSCritFilledAnim;         // 11
+	bool DialogueSpeechChallengeAnim;         // 12
 };
 
 // The event source the event goes to, created on first use.
@@ -257,17 +257,17 @@ extern EventSource* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData;
 extern SourceOwner* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 EventSource* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(void* a_storage, void* a_owner);
-void BSTEventSource_HUDPerkVaultBoyData_Notify(void* a_sinks, Event* a_event);
+void BSTEventSource_HUDPerkVaultBoyData_Notify(void* a_sinks, HUDPerkVaultBoyData* a_event);
 
 // Sends an event with an empty name and the second flag set to the event source (created on first use).
 void SendHUDMessage_ShowVATSCritBarFilledAnimation()
 {
-	Event perkVBData;
-	BSFixedString_ctor(&perkVBData.name);
-	perkVBData.unk08 = 0;
-	perkVBData.flag10 = false;
-	perkVBData.flag11 = true;
-	perkVBData.flag12 = false;
+	HUDPerkVaultBoyData perkVBData;
+	BSFixedString_ctor(&perkVBData.SwfName);
+	perkVBData.pSoundForm = 0;
+	perkVBData.VATSCritAppliedAnim = false;
+	perkVBData.VATSCritFilledAnim = true;
+	perkVBData.DialogueSpeechChallengeAnim = false;
 	EventSource* source = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 	if (!source) {
 		source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDPerkVaultBoyData, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
@@ -310,7 +310,7 @@ class BSFixedString {
 public:
     BSFixedString();
     BSFixedString& operator=(const BSFixedString& rhs);
-    const char* data;
+    const char* pData;
 };
 
 namespace InterfaceStrings {
@@ -328,7 +328,7 @@ public:
 
     uint64_t Menu_pData;
     uint64_t f10;
-    BSFixedString Type;        // +0x18
+    BSFixedString MessageType;        // +0x18
     uint64_t f20[3];           // +0x20..+0x37
     uint32_t hPickRefFar_iBits;              // +0x38
     bool bFlag;                // +0x3c
@@ -360,7 +360,7 @@ void GenerateHUDMessage(
         void* pMem = MemoryManager::GetSingleton()->Allocate(sizeof(HUDData), 0, false);
         HUDData* pRaw = pMem ? new (pMem) HUDData() : 0;
         std::unique_ptr<HUDData> phudData(pRaw);
-        pRaw->Type = arType;
+        pRaw->MessageType = arType;
         pRaw->bFlag = abFlag;
         pRaw->uiValue = auiValue;
         pRaw->uiValue2 = auiValue2;
@@ -394,8 +394,8 @@ struct SmallArray {
 
 struct Container {
     char field_000[8];
-    SmallArray array;
-    BSSpinLock lock;
+    SmallArray MessagesA;
+    BSSpinLock UIMessagesLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
@@ -415,11 +415,11 @@ struct SpinLockGuard {
 // Hands an object to a helper, then appends it to the container's array under the lock.
 void UIMessageQueue_AddMessage_HUDData(Container* self, void* source, int count, Object** objectSlot)
 {
-    SpinLockGuard guard(&self->lock);
+    SpinLockGuard guard(&self->UIMessagesLock);
     UIMessage_SetMenuAndType(*objectSlot, source, count);
     Object* object = *objectSlot;
     *objectSlot = 0;
-    SmallArray* array = &self->array;
+    SmallArray* array = &self->MessagesA;
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<512> > functor(&array->allocator);
     uint32_t index = array->base.AddUninitialized(functor, array->allocator.capacity & 0x7fffffff, 8);
     Object** data = (array->allocator.capacity & 0x80000000) ? reinterpret_cast<Object**>(&array->allocator.localData) : static_cast<Object**>(array->allocator.heapData);

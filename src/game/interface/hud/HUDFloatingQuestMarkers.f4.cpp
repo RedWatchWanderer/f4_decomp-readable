@@ -778,10 +778,10 @@ class BSFixedStringCS {
 public:
     BSFixedStringCS& operator=(const BSFixedStringCS&);
     const char* QString() const;
-    bool operator!=(const BSFixedStringCS& other) const { return entry != other.entry; }
+    bool operator!=(const BSFixedStringCS& other) const { return pData != other.pData; }
 
 private:
-    const void* entry;
+    const void* pData;
 };
 
 struct NiPoint3 {
@@ -801,18 +801,18 @@ public:
     const BSFixedStringCS& GetMajorFrame() const;
     float CalculateFloatingQuestMarkerAlpha() const;
 
-    uint32_t referenceHandle;
-    NiPoint3 worldPosition;
-    NiPoint2 screenPosition;
-    float bearing;
-    float distanceSquared;
-    float distance;
-    uint32_t iconType;
-    uint32_t relativeHeight;
-    uint32_t discoveryState;
-    uint32_t mapMarkerType;
-    bool isActive;
-    bool useAlternateColor;
+    uint32_t hMarkerTarget;
+    NiPoint3 tMarkerLocation;
+    NiPoint2 MovieCoords;
+    float fHeading;
+    float fDistanceToPlayerSqr;
+    float fMarkerDisplayDistance;
+    uint32_t eMarkerIconType;
+    uint32_t eRelativeMarkerHeight;
+    uint32_t eMapMarkerSubCategories;
+    uint32_t eMapMarkerType;
+    bool bShowFloatingQuestMarker;
+    bool bHostile;
 };
 
 
@@ -826,7 +826,7 @@ public:
     void SetAlpha(float alpha);
 
 private:
-    BSGFxDisplayObject* displayObject;
+    BSGFxDisplayObject* RefDisplayObject;
     unsigned char displayInfoStorage[0x1d0 - sizeof(BSGFxDisplayObject*)];
 };
 
@@ -837,9 +837,9 @@ public:
         void SetCompassMarkerData(const HUDMarkerData&);
 
     private:
-        HUDMarkerData markerData;
-        BSFixedStringCS majorFrame;
-        bool useAlternateColor;
+        HUDMarkerData CompassMarkerData;
+        BSFixedStringCS MajorFrameLabel;
+        bool bShowHUDWarningColor;
     };
 };
 
@@ -856,18 +856,18 @@ bool AssignIfChanged(T& current, const T& value)
 // src: PC_PDB_2019 0x140a373c0
 void HUDFloatingQuestMarkers::QuestMarker::SetCompassMarkerData(const HUDMarkerData& arMarkerData)
 {
-    const BSFixedStringCS& frame = (markerData = arMarkerData).GetMajorFrame();
-    const bool bupdateMajorFrame = AssignIfChanged(majorFrame, frame);
-    if (AssignIfChanged(useAlternateColor, markerData.useAlternateColor) || bupdateMajorFrame) {
+    const BSFixedStringCS& frame = (CompassMarkerData = arMarkerData).GetMajorFrame();
+    const bool bupdateMajorFrame = AssignIfChanged(MajorFrameLabel, frame);
+    if (AssignIfChanged(bShowHUDWarningColor, CompassMarkerData.bHostile) || bupdateMajorFrame) {
         if (bupdateMajorFrame) {
-            GotoAndStop(majorFrame.QString());
+            GotoAndStop(MajorFrameLabel.QString());
         }
-        SetToHUDColor(useAlternateColor);
+        SetToHUDColor(bShowHUDWarningColor);
     }
-    const float alpha = markerData.CalculateFloatingQuestMarkerAlpha();
+    const float alpha = CompassMarkerData.CalculateFloatingQuestMarkerAlpha();
     BSGFxDisplayObjectScopedUpdate displayInfo(*this);
-    displayInfo.SetX(markerData.screenPosition.x);
-    displayInfo.SetY(markerData.screenPosition.y);
+    displayInfo.SetX(CompassMarkerData.MovieCoords.x);
+    displayInfo.SetY(CompassMarkerData.MovieCoords.y);
     displayInfo.SetAlpha(alpha);
 }
 }   // namespace ns_HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerData

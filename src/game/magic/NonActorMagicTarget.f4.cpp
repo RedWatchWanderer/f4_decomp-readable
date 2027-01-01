@@ -46,15 +46,15 @@ public:
     NonActorMagicTarget();
 
     ~NonActorMagicTarget();
-    TESObjectREFR* ref;
+    TESObjectREFR* pTargetObject;
     ActiveEffectList effectList;
-    bool processing;
+    bool lActiveEffectList_ucIterating;
 };
 
 // src: modding community (Buffout 4 PDB)
-NonActorMagicTarget::NonActorMagicTarget() : BSExtraData(0x32), processing(false)
+NonActorMagicTarget::NonActorMagicTarget() : BSExtraData(0x32), lActiveEffectList_ucIterating(false)
 {
-    ref = 0;
+    pTargetObject = 0;
 }
 }   // namespace ns_NonActorMagicTarget_ctor
 
@@ -101,14 +101,14 @@ public:
     NonActorMagicTarget(TESObjectREFR* ref);
 
     ~NonActorMagicTarget();
-    TESObjectREFR* ref;
+    TESObjectREFR* pTargetObject;
     ActiveEffectList effectList;
-    bool processing;
+    bool lActiveEffectList_ucIterating;
 };
 
 // src: modding community (Buffout 4 PDB)
-NonActorMagicTarget::NonActorMagicTarget(TESObjectREFR* apTargetObject) : BSExtraData(0x32), processing(false)
+NonActorMagicTarget::NonActorMagicTarget(TESObjectREFR* apTargetObject) : BSExtraData(0x32), lActiveEffectList_ucIterating(false)
 {
-    this->ref = apTargetObject;
+    this->pTargetObject = apTargetObject;
 }
 }   // namespace ns_NonActorMagicTarget_ctor_TESObjectREFR

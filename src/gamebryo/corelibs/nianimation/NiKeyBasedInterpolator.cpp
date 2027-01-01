@@ -87,16 +87,16 @@ namespace ns_NiKeyBasedInterpolator_GetAllocatedSize {
 // Returns the number of bytes the keys of one channel of a key-based interpolator occupy.
 
 // Key data returned for channels of key type 4: three sub-arrays, each a count and a per-item size.
-struct UnkKeyData {
+struct NiEulerRotKey {
     uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t counts[3];
+    uint32_t m_quat_m_fX;
+    uint32_t m_quat_m_fY;
+    uint32_t m_quat_m_fZ;
+    uint32_t m_uiNumKeys[3];
     uint32_t unk20;
     uint32_t unk24;
     uint32_t unk28;
-    uint8_t sizes[3];
+    uint8_t m_ucSizes[3];
 };
 
 // src: PC_PDB_2019 (class name)
@@ -166,7 +166,7 @@ public:
     virtual uint32_t GetKeyCount(uint16_t channel) const;
     virtual uint32_t GetKeyType(uint16_t channel) const;
     virtual uint32_t GetKeyContent(uint16_t channel) const;
-    virtual UnkKeyData* GetKeyArray(uint16_t channel) const;
+    virtual NiEulerRotKey* GetKeyArray(uint16_t channel) const;
     virtual uint8_t GetKeyStride(uint16_t channel) const;
 
     uint32_t GetAllocatedSize(uint16_t channel) const;
@@ -176,12 +176,12 @@ public:
 uint32_t NiKeyBasedInterpolator::GetAllocatedSize(uint16_t usChannel) const
 {
     if (GetKeyType(usChannel) == 4) {
-        UnkKeyData* pkEulerKey = GetKeyArray(usChannel);
+        NiEulerRotKey* pkEulerKey = GetKeyArray(usChannel);
         uint32_t uiSize = 0;
         if (pkEulerKey) {
             uiSize = 0x58;
             for (uint8_t i = 0; i < 3; ++i) {
-                uiSize += pkEulerKey->sizes[i] * pkEulerKey->counts[i];
+                uiSize += pkEulerKey->m_ucSizes[i] * pkEulerKey->m_uiNumKeys[i];
             }
         }
         return uiSize;

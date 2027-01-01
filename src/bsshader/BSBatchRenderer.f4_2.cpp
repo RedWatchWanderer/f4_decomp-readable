@@ -60,11 +60,11 @@ struct PassMap {
 };
 class BSBatchRenderer;
 struct GeometryGroup {
-    BSBatchRenderer *renderer;
-    BSRenderPass *head, *tail;
-    float depth;
-    unsigned count;
-    unsigned char flags, group;
+    BSBatchRenderer *pBatchRenderer;
+    BSRenderPass *PassList_pHead, *PassList_pTail;
+    float fDepth;
+    unsigned uiCount;
+    unsigned char ucFlags, ucGroup;
     ~GeometryGroup() throw();
     static void operator delete(void *p) { FreeRenderMemory(p); }
     static void operator delete[](void *p) { FreeRenderMemory(p); }
@@ -73,23 +73,23 @@ struct PassRange { unsigned first, last; };
 class BSBatchRenderer {
 public:
     virtual ~BSBatchRenderer() throw();
-    PassArray<PassGroup> passes[13];
-    PassMap indices[13];
-    PassRange ranges[13];
-    unsigned currentFirstPass, currentLastPass;
-    bool autoClear;
-    GeometryGroup *groups[23], *alphaGroup;
-    unsigned alphaCount;
-    GeometryGroup *alphaGroups;
-    PassArray<CommandBufferEntry> pending;
-    PassMap pendingIndex;
-    CommandBufferEntry *current, *head, **tail;
-    unsigned frame;
+    PassArray<PassGroup> RenderPassA[13];
+    PassMap RenderPassMap[13];
+    PassRange kActivePassIndexListA[13];
+    unsigned uiCurrentFirstPass, uiCurrentLastPass;
+    bool bAutoClearPasses;
+    GeometryGroup *pGeometryGroupsA[23], *pAlphaGroup;
+    unsigned uiGroupingAlphasGroupCount;
+    GeometryGroup *pGroupingAlphasGroup;
+    PassArray<CommandBufferEntry> CommandBufferPassesA;
+    PassMap CommandBufferPasses;
+    CommandBufferEntry *pBufferPassesCurr, *pBufferPassesHead, **ppBufferPassesTail;
+    unsigned BufferPassesCurrAllocFrame;
 };
 inline GeometryGroup::~GeometryGroup() throw() {
-    if (renderer) {
-        delete renderer;
-        renderer = 0;
+    if (pBatchRenderer) {
+        delete pBatchRenderer;
+        pBatchRenderer = 0;
     }
 }
 // src: RTTI and the geometry group and pass-array layout.
@@ -98,31 +98,31 @@ BSBatchRenderer::~BSBatchRenderer() throw() {
     {
         RenderHeapScope clearHeap;
         for (unsigned index = 0; index < 13; ++index) {
-            for (PassGroup &entry : passes[index])
+            for (PassGroup &entry : RenderPassA[index])
                 entry.passHead = 0;
-            ranges[index].last = 0xffff;
-            ranges[index].first = 0xffff;
+            kActivePassIndexListA[index].last = 0xffff;
+            kActivePassIndexListA[index].first = 0xffff;
         }
     }
     for (unsigned i = 0; i < 23; ++i)
-        delete groups[i];
-    delete alphaGroup;
+        delete pGeometryGroupsA[i];
+    delete pAlphaGroup;
 #ifdef __clang__
     // The game's MSVC 2012 new[] stores a 32-bit count in an 8-byte
     // cookie. Clang's delete[] also reads the uninitialized high word.
-    if (alphaGroups) {
+    if (pGroupingAlphasGroup) {
         static_assert(sizeof(GeometryGroup) == 0x28, "geometry group stride");
-        char* cookie = reinterpret_cast<char*>(alphaGroups) - 8;
+        char* cookie = reinterpret_cast<char*>(pGroupingAlphasGroup) - 8;
         unsigned count;
         __builtin_memcpy(&count, cookie, sizeof(count));
         while (count)
-            alphaGroups[--count].~GeometryGroup();
+            pGroupingAlphasGroup[--count].~GeometryGroup();
         GeometryGroup::operator delete[](cookie);
     }
 #else
-    delete[] alphaGroups;
+    delete[] pGroupingAlphasGroup;
 #endif
-    for (CommandBufferEntry &entry : pending) {
+    for (CommandBufferEntry &entry : CommandBufferPassesA) {
         if (entry.data)
             FreeRenderMemory(entry.data);
     }

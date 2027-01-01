@@ -86,7 +86,7 @@ namespace ns_FleePackage_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -98,11 +98,11 @@ bool FleePackage_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -118,11 +118,11 @@ public:
 
     void DecRefHandle()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 
-    long refCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
 class TESObjectCELL;
@@ -134,7 +134,7 @@ public:
     uint8_t formData[0x18];             // 08
     BSHandleRefObject handleRefObject;  // 20
     uint8_t unk30[0x88];                // 30
-    TESObjectCELL* parentCell;          // B8
+    TESObjectCELL* pParentCell;          // B8
     uint8_t unkC0[0x10];                // C0
     NiPoint3 position;                  // D0
 };
@@ -173,11 +173,11 @@ bool FleePackage::FleePackage_FindTeleportDoor(TESObjectREFR* apActor, TESObject
         return false;
     pcombatActor_FleePackage = apThreat;
     if (TESObjectREFR_GetRefPersists(apActor))
-        BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(apActor->parentCell, apActor->position, 4000.0f, &apActor->position, 4000.0f,
+        BSTSingletonSDMBase_pinstanceS_TESDataHandler->TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(apActor->pParentCell, apActor->position, 4000.0f, &apActor->position, 4000.0f,
                                      FleePackage_EvaluateReferenceforTeleportDoor, apActor);
     uint32_t handle;
     TESObjectREFR* best = spstaticTeleportDoor_FleePackage;
-    if (best && (best->handleRefObject.refCount & 0x3FF) == 0)
+    if (best && (best->handleRefObject.m_uiRefCount & 0x3FF) == 0)
         handle = BSUntypedPointerHandle_21_5_hNull;
     else
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&handle, best);
@@ -279,16 +279,16 @@ private:
 
 class TESPackage {
 public:
-    uint64_t unk00, SourceFiles_pArray, unk10, unk18, unk20, unk28, unk30;
+    uint64_t unk00, SourceFiles_pArray, unk10, unk18, unk20, unk28, pPackData;
     PackageLocation* pPackLoc;
     PackageTarget* pPackTarg;
-    uint64_t unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0;
+    uint64_t pIdleCollection, unk50, unk58, packConditions, pCombatStyle, pOwnerQuest, OnBegin_pIdle, unk80, unk88, OnEnd_pIdle, unk98, unkA0, OnChange_pIdle, unkB0, unkB8, unkC0;
 };
 
 class FleePackage : public TESPackage {
 public:
     BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> AvoidRefsA;
-    float pFleePointX, pFleePointY, pFleePointZ, fFleeTimer;
+    float pFleePoint_x, pFleePoint_y, pFleePoint_z, fFleeTimer;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTeleportDoor;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRefFleeTo;
 
@@ -336,7 +336,7 @@ class TESObjectREFR
 {
 public:
     uint8_t header[0x28];
-    uint32_t uiRefCountAndFlags;
+    uint32_t m_uiRefCount;
     uint8_t body[0xd0 - 0x2c];
     struct NiPoint3
     {
@@ -401,7 +401,7 @@ void FleePackage::FindGuardFriend(Actor* apActor)
                                             reinterpret_cast<__int64>(apActor));
     TESObjectREFR* found = pstaticActor;
     BSPointerHandle<TESObjectREFR> handle;
-    if (found && !(found->uiRefCountAndFlags & 0x3ff))
+    if (found && !(found->m_uiRefCount & 0x3ff))
     {
         handle.uiHandle = BSUntypedPointerHandle_21_5_hNull;
     }
@@ -419,7 +419,7 @@ void FleePackage::FindGuardFriend(Actor* apActor)
 namespace ns_FleePackage_SetRefFleeTo {
 // A 32-bit object handle.  src: reasoned name
 struct Handle {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 
@@ -472,28 +472,28 @@ class TESObjectREFR {
 public:
     RefMethods *vtable;
     char pad08[0x10 - 8];
-    unsigned int formFlags;
+    unsigned int iFormFlags;
     char pad14[0x1a - 0x14];
-    unsigned char formType;
+    unsigned char cFormType;
     char pad1b[0xb8 - 0x1b];
-    TESObjectCELL *parentCell;
+    TESObjectCELL *pParentCell;
     char padc0[0xd0 - 0xc0];
     float location[3];
 
     bool IsDead(bool abNotEssential) { return vtable->IsDead(this, abNotEssential); }
     bool IsInCombat() { return vtable->IsInCombat(this); }
-    bool IsDeleted() const { return (formFlags >> 5) & 1; }
-    bool IsDisabled() const { return (formFlags >> 11) & 1; }
-    bool IsIgnored() const { return (formFlags >> 14) & 1; }
+    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
+    bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
+    bool IsIgnored() const { return (iFormFlags >> 14) & 1; }
 };
 
 class Actor : public TESObjectREFR {
 public:
     char pade0[0x2d0 - 0xe0];
-    unsigned int niFlags;
+    unsigned int m_uFlags;
     char pad2d4[0x328 - 0x2d4];
     CombatController *pCombatController;
-    bool IsFlag30Set() const { return (niFlags >> 30) & 1; }
+    bool IsFlag30Set() const { return (m_uFlags >> 30) & 1; }
 };
 
 extern Actor *TESObjectREFR_pPlayerRefr;
@@ -513,7 +513,7 @@ bool FleePackage::EvaluateReferenceforGuardorFriend(TESObjectREFR *apRef, __int6
     if (!pFleeingActor)
         return false;
 
-    Actor *ptarget = apRef->formType == 0x41 ? (Actor *)apRef : 0;
+    Actor *ptarget = apRef->cFormType == 0x41 ? (Actor *)apRef : 0;
     bool bfighting = false;
     if (!ptarget)
         return false;
@@ -530,9 +530,9 @@ bool FleePackage::EvaluateReferenceforGuardorFriend(TESObjectREFR *apRef, __int6
 
     float ftargetheight = ptarget->location[2];
     if (Actor_DoesSwim(pFleeingActor) && Actor_IsAllowedToSwim(pFleeingActor)) {
-        if (Actor_SwimsOnly(pFleeingActor) && ptarget->parentCell && !(TESObjectREFR_GetRelevantWaterHeight(ptarget) >= ftargetheight))
+        if (Actor_SwimsOnly(pFleeingActor) && ptarget->pParentCell && !(TESObjectREFR_GetRelevantWaterHeight(ptarget) >= ftargetheight))
             return false;
-    } else if (ptarget->parentCell && TESObjectREFR_GetRelevantWaterHeight(ptarget) > ftargetheight)
+    } else if (ptarget->pParentCell && TESObjectREFR_GetRelevantWaterHeight(ptarget) > ftargetheight)
         return false;
     pstaticActor = ptarget;
     return true;
@@ -567,7 +567,7 @@ namespace ns_FleePackage_SaveGame {
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
 struct ObjectRefHandle
 {
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
@@ -716,8 +716,8 @@ void FleePackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 namespace ns_FleePackage_LoadGame {
 // src: checked FO4 Buffer field serialization reference; target offsets, array resize and element loop independently recovered.
 struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(unsigned*);unsigned BGSLoadGameBuffer_LoadVariableSizedValue();};struct Point{float x,y,z;};struct Array{unsigned* data;unsigned count,capacity;void BSTArray_SetSize_BGSProcedureStayAway(unsigned);};
-struct FleePackage{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* unk68;void* unk70;void* unk78;void* unk80;void* unk88;void* unk90;void* unk98;void* unka0;void* unka8;void* unkb0;void* unkb8;void* unkc0;Array array;void* unkD8;Point fieldE0;unsigned fieldEC,fieldF0,fieldF4;unsigned char fieldF8,fieldF9,fieldFA,fieldFB,fieldFC;void TESPackage_LoadGame(BGSLoadFormBuffer*);void FleePackage_LoadGame(BGSLoadFormBuffer*);};
-void FleePackage::FleePackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){TESPackage_LoadGame(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF8,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldF9,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldE0,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldEC,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFA,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFB,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fieldFC,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF0);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF4);unsigned saveGameArrayCount=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();array.BSTArray_SetSize_BGSProcedureStayAway(saveGameArrayCount);for(unsigned i=0;i<saveGameArrayCount;++i)apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&array.data[i]);}
+struct FleePackage{void* unk00;void* SourceFiles;void* unk10;void* unk18;void* unk20;void* unk28;void* pPackData;void* pPackLoc;void* pPackTarg;void* pIdleCollection;void* unk50;void* unk58;void* packConditions;void* pCombatStyle;void* pOwnerQuest;void* OnBegin_pIdle;void* unk80;void* unk88;void* OnEnd_pIdle;void* unk98;void* unka0;void* OnChange_pIdle;void* unkb0;void* unkb8;void* unkc0;Array array;void* unkD8;Point pFleePoint;unsigned fFleeTimer,fieldF0,fieldF4;unsigned char bEvaluatePoint,bCombatMode,bFleeSucceeded,bknowstarget,busehorse;void TESPackage_LoadGame(BGSLoadFormBuffer*);void FleePackage_LoadGame(BGSLoadFormBuffer*);};
+void FleePackage::FleePackage_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer){TESPackage_LoadGame(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bEvaluatePoint,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bCombatMode,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&pFleePoint,12,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fFleeTimer,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bFleeSucceeded,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bknowstarget,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&busehorse,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF0);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&fieldF4);unsigned saveGameArrayCount=apLoadGameBuffer->BGSLoadGameBuffer_LoadVariableSizedValue();array.BSTArray_SetSize_BGSProcedureStayAway(saveGameArrayCount);for(unsigned i=0;i<saveGameArrayCount;++i)apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&array.data[i]);}
 }   // namespace ns_FleePackage_LoadGame
 
 // @f4 0x140f55980  game/ai/AIProcess.h:1380
@@ -955,19 +955,19 @@ struct TESObjectREFR {
     virtual void SetParentCell();
     virtual bool IsDead(bool notEssential);
 
-    uint64_t SourceFiles_pArray;
-    uint32_t flags;
-    uint32_t formID;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1B;
     BSHandleRefObject handleRef;
 
-    bool IsDeleted() const { return (flags >> 5) & 1; }
+    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
 };
 
-struct RefPointer {
-    TESObjectREFR* object;
+struct BSPointerHandleSmartPointer {
+    TESObjectREFR* m_pObject;
 };
 
 struct Timestamp {
@@ -985,30 +985,30 @@ struct ActorOwner {
 struct Tracker;
 
 extern float AITimer_fTimer;
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t& handle, RefPointer& reference);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t& handle, BSPointerHandleSmartPointer& reference);
 DetectionState* Actor_RequestDetectionState(Tracker* tracker, TESObjectREFR* actor, uint32_t kind);
 
 struct StaleActorCheck {
-    ActorOwner* owner;
-    Tracker* tracker;
-    const float* maxAge;
+    ActorOwner* __this;
+    Tracker* arActor;
+    const float* fforgetTime;
 
     int FleePackage_lambda_741ba3c7_operator_call(const uint32_t& handle, bool& stale);
 };
 
 int StaleActorCheck::FleePackage_lambda_741ba3c7_operator_call(const uint32_t& href, bool& stale)
 {
-    RefPointer spref = {0};
+    BSPointerHandleSmartPointer spref = {0};
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(href, spref);
-    TESObjectREFR* ref = spref.object;
+    TESObjectREFR* ref = spref.m_pObject;
     stale = !ref || ref->IsDead(false) || ref->IsDeleted();
-    if (!stale && owner->IsEnabled()) {
-        TESObjectREFR* actor = ref->formType == 0x41 ? ref : 0;
+    if (!stale && __this->IsEnabled()) {
+        TESObjectREFR* actor = ref->cFormType == 0x41 ? ref : 0;
         if (actor) {
-            DetectionState* pstate = Actor_RequestDetectionState(tracker, actor, DETECTION_PRIORITY_NORMAL);
+            DetectionState* pstate = Actor_RequestDetectionState(arActor, actor, DETECTION_PRIORITY_NORMAL);
             if (pstate) {
                 Timestamp lastSeen = pstate->GetLastSeen();
-                stale = AITimer_fTimer - lastSeen.seconds > *maxAge;
+                stale = AITimer_fTimer - lastSeen.seconds > *fforgetTime;
             }
         } else {
             stale = true;

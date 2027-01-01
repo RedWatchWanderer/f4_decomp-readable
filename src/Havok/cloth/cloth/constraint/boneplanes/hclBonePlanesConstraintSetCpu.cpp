@@ -15,21 +15,21 @@ extern const unsigned long long hclBonePlanesConstraintSet_vftable;  // vtable a
 struct hclBonePlanesConstraintSet {
     void* vtable;
     char  pad[0x18];
-    void* m_bonePlanes_data;
-    int   m_bonePlanes_size;
-    int   m_bonePlanes_capacityAndFlags;
+    void* m_bonePlanes_m_data;
+    int   m_bonePlanes_m_size;
+    int   m_bonePlanes_m_capacityAndFlags;
 };
 
 void* hclBonePlanesConstraintSet_ctor(hclBonePlanesConstraintSet* self)
 {
     hclBonePlanesConstraintSet* obj = self;
-    int* tail = &obj->m_bonePlanes_capacityAndFlags;
+    int* tail = &obj->m_bonePlanes_m_capacityAndFlags;
     hclConstraintSet_ctor_hclConstraintSetType(obj, HCL_CONSTRAINTSET_BONE_PLANES);
     obj->vtable = (void*)&hclBonePlanesConstraintSet_vftable;
     uint64_t zero = 0;
     *tail = 0x80000000;
-    obj->m_bonePlanes_data = (void*)zero;
-    obj->m_bonePlanes_size = (int)zero;
+    obj->m_bonePlanes_m_data = (void*)zero;
+    obj->m_bonePlanes_m_size = (int)zero;
     return obj;
 }
 }   // namespace ns_hclBonePlanesConstraintSet_ctor_hclBonePlanesConstraintSetCpu
@@ -94,12 +94,12 @@ class hclBonePlanesConstraintSet : public hclConstraintSet_dtor_
 public:
     virtual ~hclBonePlanesConstraintSet() throw();
 
-    hkArray<Plane> planes;    // 0x20
+    hkArray<Plane> m_bonePlanes;    // 0x20
 };
 
 hclBonePlanesConstraintSet::~hclBonePlanesConstraintSet() throw()
 {
-    planes.clearAndDeallocate();
+    m_bonePlanes.clearAndDeallocate();
 }
 }   // namespace ns_hclBonePlanesConstraintSet_dtor
 
@@ -148,17 +148,17 @@ struct Entry32_f7e9f0 {
 
 struct Obj {
     char pad[0x20];
-    hkArray<Entry32_f7e9f0> m_entries;
-    unsigned int m_setIdx;
+    hkArray<Entry32_f7e9f0> m_bonePlanes;
+    unsigned int m_transformSetIndex;
 
     void hclBonePlanesConstraintSet_getTransformSetUsage(hclTransformSetUsageTracker* tracker);
 };
 
 void Obj::hclBonePlanesConstraintSet_getTransformSetUsage(hclTransformSetUsageTracker* tracker) {
-    const int n = m_entries.getSize();
-    const Entry32_f7e9f0* entry = m_entries.begin();
+    const int n = m_bonePlanes.getSize();
+    const Entry32_f7e9f0* entry = m_bonePlanes.begin();
     for (int i = 0; i < n; ++i, ++entry) {
-        tracker->flagTransformRead(m_setIdx, entry->m_idx, hclTransformSetUsage::COMPONENT_ROTATION);
+        tracker->flagTransformRead(m_transformSetIndex, entry->m_idx, hclTransformSetUsage::COMPONENT_ROTATION);
     }
 }
 
@@ -184,10 +184,10 @@ extern __m128 g_vectorfConstants_2_m128_f32_0;
 extern const __m128 hkVector4fComparison_maskToComparison_32_hclBonePlanesConstraintSetCpu;
 
 struct hkMatrix4f {
-    __m128 column0;  // +0x00
-    __m128 column1;  // +0x10
-    __m128 column2;  // +0x20
-    __m128 column3;  // +0x30
+    __m128 m_col0;  // +0x00
+    __m128 m_col1;  // +0x10
+    __m128 m_col2;  // +0x20
+    __m128 m_col3;  // +0x30
 };
 
 struct hclTransformSet {
@@ -218,7 +218,7 @@ struct hclSimClothInstance {
 };
 
 struct BonePlane {
-    __m128 plane;              // +0x00: normal in xyz, offset in w
+    __m128 m_planeEquationBone;              // +0x00: normal in xyz, offset in w
     uint16_t m_particleIndex;    // +0x10
     uint16_t m_transformIndex;   // +0x12
     float m_stiffness;           // +0x14
@@ -227,16 +227,16 @@ struct BonePlane {
 
 inline __m128 RotateDirection(const hkMatrix4f& transform, const __m128& direction)
 {
-    return _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(direction, direction, 0x00), transform.column0),
-                                 _mm_mul_ps(_mm_shuffle_ps(direction, direction, 0x55), transform.column1)),
-                      _mm_mul_ps(_mm_shuffle_ps(direction, direction, 0xaa), transform.column2));
+    return _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(direction, direction, 0x00), transform.m_col0),
+                                 _mm_mul_ps(_mm_shuffle_ps(direction, direction, 0x55), transform.m_col1)),
+                      _mm_mul_ps(_mm_shuffle_ps(direction, direction, 0xaa), transform.m_col2));
 }
 
 inline __m128 TransformPosition(const hkMatrix4f& transform, const __m128& point)
 {
-    return _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(point, point, 0x00), transform.column0), transform.column3),
-                                 _mm_mul_ps(_mm_shuffle_ps(point, point, 0x55), transform.column1)),
-                      _mm_mul_ps(_mm_shuffle_ps(point, point, 0xaa), transform.column2));
+    return _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(point, point, 0x00), transform.m_col0), transform.m_col3),
+                                 _mm_mul_ps(_mm_shuffle_ps(point, point, 0x55), transform.m_col1)),
+                      _mm_mul_ps(_mm_shuffle_ps(point, point, 0xaa), transform.m_col2));
 }
 
 inline __m128 Dot3(const __m128& a, const __m128& b)
@@ -280,9 +280,9 @@ void hclBonePlanesConstraintSet::hclBonePlanesConstraintSet_applyBonePlanes_hclC
     for (int32_t i = 0; i < count; ++i, ++constraint) {
         const __m128 zero = g_vectorfConstants_2_m128_f32_0;
         __m128& position = positions[constraint->m_particleIndex];
-        const __m128 normal = RotateDirection(transformSet->m_transforms_m_data[constraint->m_transformIndex], constraint->plane);
+        const __m128 normal = RotateDirection(transformSet->m_transforms_m_data[constraint->m_transformIndex], constraint->m_planeEquationBone);
         const __m128 origin = TransformPosition(transformSet->m_transforms_m_data[constraint->m_transformIndex], zero);
-        const __m128 distance = _mm_add_ps(Dot3(_mm_sub_ps(position, origin), normal), BroadcastW(constraint->plane));
+        const __m128 distance = _mm_add_ps(Dot3(_mm_sub_ps(position, origin), normal), BroadcastW(constraint->m_planeEquationBone));
         const __m128 scale = _mm_set1_ps(constraintStiffness * constraint->m_stiffness);
         const __m128 inside = _mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(distance), 31));
         position = Select(inside, _mm_add_ps(_mm_mul_ps(_mm_mul_ps(scale, _mm_sub_ps(_mm_setzero_ps(), distance)), normal), position), position);

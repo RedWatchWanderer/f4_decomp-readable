@@ -141,9 +141,9 @@ ForEachResult ForEach(Container& arContainer, Functor& arFunctor) {
 namespace BSStorageDefs {
 enum ErrorCode { kSuccess = 0 };
 struct StreamBuffer {
-    char* pBuffer;
-    unsigned __int64 uiSize;
-    char* pCurrent;
+    char* Capacity;
+    unsigned __int64 Buffer;
+    char* pHead;
 };
 }
 
@@ -160,12 +160,12 @@ public:
     template <class T>
     BSStorageDefs::ErrorCode SaveData(T aData) {
         BSStorageDefs::ErrorCode eResult;
-        if (UseStreamBuffer && pStreamBuffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             eResult = PrepareStreamBuffer(sizeof(T));
             if (eResult == BSStorageDefs::kSuccess) {
-                BSStorageDefs::StreamBuffer* pBuffer = pStreamBuffer;
-                *reinterpret_cast<T*>(pBuffer->pCurrent) = aData;
-                pBuffer->pCurrent += sizeof(T);
+                BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
+                *reinterpret_cast<T*>(pBuffer->pHead) = aData;
+                pBuffer->pHead += sizeof(T);
             }
         } else {
             eResult = Write(sizeof(T), reinterpret_cast<const char*>(&aData));
@@ -174,7 +174,7 @@ public:
     }
 
     volatile unsigned int uiRefCount;
-    BSStorageDefs::StreamBuffer* pStreamBuffer;
+    BSStorageDefs::StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
 protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64 auiSize);
@@ -386,7 +386,7 @@ class Unknown_Extra;
 // The stream the table loaders read the registration keys from.
 struct Unknown_KeyReader
 {
-    Unknown_Storage* storage;
+    Unknown_Storage* aStorage;
 };
 
 // A hash table of registrations.
@@ -394,12 +394,12 @@ struct Unknown_Table
 {
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint64_t unk18;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
     uint64_t unk20;
-    void* entries;
+    void* pTable;
 };
 
 bool GameScript_LoadMap_EventRegistrationObjectList(Unknown_Table* table, Unknown_KeyReader* reader, Unknown_HandleSource* handles,
@@ -440,11 +440,11 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     uint64_t pVM;
-    BSSpinLock firstLock;
+    BSSpinLock MenuOpenCloseLock;
     Unknown_Table firstTable;
-    BSSpinLock listLock;
+    BSSpinLock LooksMenuEventLock;
     Unknown_RefArray list;
-    BSSpinLock secondLock;
+    BSSpinLock TutorialEventLock;
     Unknown_Table secondTable;
 };
 
@@ -455,17 +455,17 @@ bool MenuEventHandler::GameScript_MenuEventHandler_LoadGame(Unknown_HandleSource
     Unknown_KeyReader reader = { storage };
     bool retVal;
     {
-        Unknown_Locker lock(&firstLock);
+        Unknown_Locker lock(&MenuOpenCloseLock);
         retVal = GameScript_LoadMap_EventRegistrationObjectList(&firstTable, &reader, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
     }
-    Unknown_Locker lock(&listLock);
+    Unknown_Locker lock(&LooksMenuEventLock);
     BSTArray_Clear_BSScript_Object(&list, true);
     if (aLoadedVersion >= 6) {
         retVal = retVal && GameScript_LoadGameHelper_LoadListeners(aSaveLoadInterface, storage, &list, arDataValid);
     }
     if (aLoadedVersion >= 8) {
         if (aLoadedVersion >= 10) {
-            Unknown_Locker secondTableLock(&secondLock);
+            Unknown_Locker secondTableLock(&TutorialEventLock);
             retVal = GameScript_LoadMap_EventRegistrationObjectList(&secondTable, &reader, aSaveLoadInterface, aHandleReaderWriter, storage, arDataValid);
         } else {
             Unknown_RefArray throwAway;
@@ -489,7 +489,7 @@ struct MemoryContextScope {
 class BSFixedString;
 namespace BSScript { class Object; }
 struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
+template <class T, class RefManager> class BSTSmartPointer { public: T* pPtr; };
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 
 struct Table {
@@ -502,7 +502,7 @@ public:
     void UnregisterForMenuOpenCloseEvent(const ObjectPtr& apObject, const BSFixedString& arMenuName);
 
     uint8_t unk00[0x28];
-    BSSpinLock menuLock;   // +0x28
+    BSSpinLock MenuOpenCloseLock;   // +0x28
     Table menuOpenCloseRegs;   // +0x30
 };
 }
@@ -511,9 +511,9 @@ public:
 // When the object is set: removes its registration for that name, under the lock, with the memory context set to 0x12.
 void GameScript::MenuEventHandler::UnregisterForMenuOpenCloseEvent(const ObjectPtr& apObject, const BSFixedString& arMenuName)
 {
-    if (apObject.ptr) {
+    if (apObject.pPtr) {
         MemoryContextScope context(0x12);
-        BSAutoLock<BSSpinLock> guard(menuLock);
+        BSAutoLock<BSSpinLock> guard(MenuOpenCloseLock);
         void* object = const_cast<ObjectPtr*>(&apObject);
         menuOpenCloseRegs.GameScript_GetFromMapCallAndClear_lambda_d1eaaa89(arMenuName, object);
     }
@@ -629,7 +629,7 @@ struct MemoryContextScope {
 class BSFixedString;
 namespace BSScript { class Object; }
 struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
+template <class T, class RefManager> class BSTSmartPointer { public: T* pPtr; };
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> ObjectPtr;
 
 struct Table {
@@ -642,7 +642,7 @@ public:
     void UnregisterForTutorialEvent(const ObjectPtr& apObject, const BSFixedString& arEventName);
 
     uint8_t unk00[0x80];
-    BSSpinLock tutorialLock;   // +0x80
+    BSSpinLock TutorialEventLock;   // +0x80
     Table tutorialRegs;   // +0x88
 };
 }
@@ -651,9 +651,9 @@ public:
 // When the object is set: removes its registration for that name, under the lock, with the memory context set to 0x12.
 void GameScript::MenuEventHandler::UnregisterForTutorialEvent(const ObjectPtr& apObject, const BSFixedString& arEventName)
 {
-    if (apObject.ptr) {
+    if (apObject.pPtr) {
         MemoryContextScope context(0x12);
-        BSAutoLock<BSSpinLock> guard(tutorialLock);
+        BSAutoLock<BSSpinLock> guard(TutorialEventLock);
         void* object = const_cast<ObjectPtr*>(&apObject);
         tutorialRegs.GameScript_GetFromMapCallAndClear_lambda_12aeae8b(arEventName, object);
     }
@@ -698,12 +698,12 @@ class IVirtualMachine;
 struct Unknown_RegistrationMap {
     void* unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t good;
-    void* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* unk20;
-    void* entries;
+    void* pTable;
 };
 
 // A BSTArray of script object pointers on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
@@ -716,9 +716,9 @@ class MenuEventHandler;
 
 // What the lambda handed to GetFromMapCallAndClear captures: the handler, the menu's name and whether it opens.
 struct Unknown_Captures {
-    MenuEventHandler* pHandler;
-    const BSFixedString* pMenuName;
-    const bool* pOpening;
+    MenuEventHandler* __this;
+    const BSFixedString* rmenuName;
+    const bool* bisOpening;
 };
 
 // GameScript::GetFromMapCallAndClear<BSFixedString, Internal::EventRegistrationObjectList, lambda>.
@@ -855,8 +855,8 @@ struct Unknown_Visitor
 {
     int BGSGameScriptMenuEventHandler_lambda_fa07bce2_operator_call(Unknown_Ref object);
 
-    MenuEventHandler* owner;
-    Unknown_Arg* argument;
+    MenuEventHandler* __this;
+    Unknown_Arg* arEvent;
 };
 
 // Applies the visitor to each object from first to the end of the array until it asks to stop.
@@ -1173,9 +1173,9 @@ class Unknown_Value;
 
 // The state the callback reads.
 struct Visitor {
-    Unknown_Vm* vm;
-    Unknown_Arg* argument;
-    Unknown_Value** value;
+    Unknown_Vm* aVM;
+    Unknown_Arg* arEventName;
+    Unknown_Value** apAssocMessage;
 };
 
 // Returns 1 to keep walking.
@@ -1185,19 +1185,19 @@ class EventRegistrationObjectList {
 public:
     Iterator begin()
     {
-        return Iterator(entries, capacity);
+        return Iterator(RegistrationSet_pTable, RegistrationSet_uiSize);
     }
-    Entry* end() { return entries ? entries + capacity : 0; }
+    Entry* end() { return RegistrationSet_pTable ? RegistrationSet_pTable + RegistrationSet_uiSize : 0; }
 
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint64_t unk20;
+    uint32_t RegistrationSet_uiSize;
+    uint32_t RegistrationSet_uiFree;
+    uint32_t RegistrationSet_uiLastFree;
+    uint64_t RegistrationSet_pTerminator;
     uint64_t unk28;
-    Entry* entries;
+    Entry* RegistrationSet_pTable;
 public:
     void HandleEvent(Unknown_Vm* vm, Unknown_Arg* argument, Unknown_Value* value);
 };
@@ -1212,9 +1212,9 @@ void EventRegistrationObjectList::HandleEvent(Unknown_Vm* aVM, Unknown_Arg* arEv
     for (; it.current != last && result == 1; ++it) {
         result = BGSGameScriptMenuEventHandler_lambda_74e9058b_operator_call(&visitor, it.current);
     }
-    Entry* entry = entries;
+    Entry* entry = RegistrationSet_pTable;
     if (entry) {
-        uint32_t i = capacity;
+        uint32_t i = RegistrationSet_uiSize;
         while (i) {
             --i;
             if (entry->next) {
@@ -1232,10 +1232,10 @@ void EventRegistrationObjectList::HandleEvent(Unknown_Vm* aVM, Unknown_Arg* arEv
             ++entry;
         }
     } else {
-        capacity = 0;
+        RegistrationSet_uiSize = 0;
     }
-    free = capacity;
-    lastFree = capacity;
+    RegistrationSet_uiFree = RegistrationSet_uiSize;
+    RegistrationSet_uiLastFree = RegistrationSet_uiSize;
 }
 }   // namespace ns_GameScript_Internal_EventRegistrationObjectList_HandleEvent_BGSMessage
 
@@ -1254,17 +1254,17 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Holds a reference to an Unknown_Object.
-class Unknown_Ref {
+class BSTSmartPointer_BSScript_Object {
 public:
-    Unknown_Ref(const Unknown_Ref& other) : object(other.object)
+    BSTSmartPointer_BSScript_Object(const BSTSmartPointer_BSScript_Object& other) : pPtr(other.pPtr)
     {
-        if (object) {
-            BSScript_Object_IncRef(object);
+        if (pPtr) {
+            BSScript_Object_IncRef(pPtr);
         }
     }
-    ~Unknown_Ref()
+    ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = object;
+        Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1274,7 +1274,7 @@ public:
         }
     }
 
-    Unknown_Object* object;
+    Unknown_Object* pPtr;
 };
 
 // The memory buffer behind a storage stream.
@@ -1301,12 +1301,12 @@ public:
     template <class T>
     int WriteValue(const T& value)
     {
-        if (UseStreamBuffer && buffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             int result = BSStorage_PrepareStreamBuffer(sizeof(T));
             if (result) {
                 return result;
             }
-            StreamBuffer* target = buffer;
+            StreamBuffer* target = upStreamBuffer;
             *reinterpret_cast<T*>(target->pHead) = value;
             target->pHead += sizeof(T);
             return 0;
@@ -1315,7 +1315,7 @@ public:
     }
 
     uint64_t unk08;
-    StreamBuffer* buffer;
+    StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
 };
 
@@ -1337,17 +1337,17 @@ public:
 // The visitor: saves one object's handle and records whether the write succeeded.
 struct Unknown_Visitor
 {
-    int BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(Unknown_Ref object);
+    int BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(BSTSmartPointer_BSScript_Object object);
 
-    bool* success;
-    BSStorage* storage;
-    IVMSaveLoadInterface* handles;
+    bool* bretVal;
+    BSStorage* arStorage;
+    IVMSaveLoadInterface* aSaveLoadInterface;
 };
 
-int Unknown_Visitor::BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(Unknown_Ref apObj)
+int Unknown_Visitor::BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call(BSTSmartPointer_BSScript_Object apObj)
 {
-    *success = *success && storage->WriteValue(handles->GetSaveHandleForObject(apObj.object)) == 0;
-    return *success ? 1 : 0;
+    *bretVal = *bretVal && arStorage->WriteValue(aSaveLoadInterface->GetSaveHandleForObject(apObj.pPtr)) == 0;
+    return *bretVal ? 1 : 0;
 }
 }   // namespace ns_BGSGameScriptMenuEventHandler_lambda_dab78333_operator_call
 
@@ -2405,17 +2405,17 @@ struct RegistrationSet {
     bool IsEmpty() const { return setCapacity - setFree == 0; }
 };
 
-struct RegList {
-    uint32_t refCount;
+struct GameScript_Internal_EventRegistrationObjectList {
+    uint32_t uiRefCount;
     uint32_t pad04;
     uint64_t pad08;
     RegistrationSet objects;
 };
 
-struct MapEntry {
-    uint64_t key;
-    RegList* value;
-    MapEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    GameScript_Internal_EventRegistrationObjectList* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct RegMap {
@@ -2423,9 +2423,9 @@ struct RegMap {
     uint32_t capacity;
     uint32_t pad08;
     uint32_t pad0c;
-    MapEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
     uint64_t pad18;
-    MapEntry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 
@@ -2436,7 +2436,7 @@ struct Owner {
 
 
 struct Lambda {
-    const uint64_t* pKey;
+    const uint64_t* apObject;
 };
 
 namespace BSCRC32 {
@@ -2448,21 +2448,21 @@ void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* set, void (
 void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy();
 
 struct ListRef {
-    RegList* ptr;
+    GameScript_Internal_EventRegistrationObjectList* ptr;
     ListRef() : ptr(0) {}
-    static void Release(RegList* ptr) {
-        if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->refCount)) == 0) {
+    static void Release(GameScript_Internal_EventRegistrationObjectList* ptr) {
+        if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->uiRefCount)) == 0) {
             BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&ptr->objects, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
             MemoryManager::Instance().Deallocate(ptr, false);
         }
     }
     ~ListRef() { Release(ptr); }
-    void Assign(RegList* value) {
+    void Assign(GameScript_Internal_EventRegistrationObjectList* value) {
         if (ptr != value) {
             Release(ptr);
             ptr = value;
             if (value)
-                _InterlockedIncrement(reinterpret_cast<long*>(&value->refCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&value->uiRefCount));
         }
     }
 };
@@ -2470,22 +2470,22 @@ struct ListRef {
 static inline bool GetFromMap(RegMap* map, const uint64_t* arKey, ListRef& out, uint32_t& hash)
 {
     BSCRC32::GenerateCRC(hash, *arKey, 0);
-    MapEntry* found = 0;
+    BSTScatterTableEntry* found = 0;
     if (map->entries) {
-        MapEntry* e = &map->entries[hash & (map->capacity - 1)];
-        if (e && e->next) {
+        BSTScatterTableEntry* e = &map->entries[hash & (map->capacity - 1)];
+        if (e && e->pNext) {
             do {
-                if (e->key == *arKey) {
+                if (e->Key == *arKey) {
                     found = e;
                     break;
                 }
-                e = e->next;
+                e = e->pNext;
             } while (e && e != map->sentinel);
         }
     }
     bool result = (found != 0);
     if (result) {
-        out.Assign(found->value);
+        out.Assign(found->Value);
     }
     return result;
 }
@@ -2507,7 +2507,7 @@ void GameScript_GetFromMapCallAndClear_lambda_12aeae8b(Owner* arMap, const uint6
     if (GetFromMap(map, arKeyToFind, list, h[0])) {
         bool empty = (list.ptr == 0);
         if (!empty) {
-            RemoveObject(list.ptr->objects, *aFunctor->pKey, h[1]);
+            RemoveObject(list.ptr->objects, *aFunctor->apObject, h[1]);
             empty = list.ptr->objects.IsEmpty();
         }
         if (empty) {
@@ -2535,17 +2535,17 @@ struct RegistrationSet {
     bool IsEmpty() const { return setCapacity - setFree == 0; }
 };
 
-struct RegList {
-    uint32_t refCount;
+struct GameScript_Internal_EventRegistrationObjectList {
+    uint32_t uiRefCount;
     uint32_t pad04;
     uint64_t pad08;
     RegistrationSet objects;
 };
 
-struct MapEntry {
-    uint64_t key;
-    RegList* value;
-    MapEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    GameScript_Internal_EventRegistrationObjectList* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct RegMap {
@@ -2553,9 +2553,9 @@ struct RegMap {
     uint32_t capacity;
     uint32_t pad08;
     uint32_t pad0c;
-    MapEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
     uint64_t pad18;
-    MapEntry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 
@@ -2566,7 +2566,7 @@ struct Owner {
 
 
 struct Lambda {
-    const uint64_t* pKey;
+    const uint64_t* apObject;
 };
 
 namespace BSCRC32 {
@@ -2578,21 +2578,21 @@ void BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(void* set, void (
 void BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy();
 
 struct ListRef {
-    RegList* ptr;
+    GameScript_Internal_EventRegistrationObjectList* ptr;
     ListRef() : ptr(0) {}
-    static void Release(RegList* ptr) {
-        if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->refCount)) == 0) {
+    static void Release(GameScript_Internal_EventRegistrationObjectList* ptr) {
+        if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->uiRefCount)) == 0) {
             BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&ptr->objects, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
             MemoryManager::Instance().Deallocate(ptr, false);
         }
     }
     ~ListRef() { Release(ptr); }
-    void Assign(RegList* value) {
+    void Assign(GameScript_Internal_EventRegistrationObjectList* value) {
         if (ptr != value) {
             Release(ptr);
             ptr = value;
             if (value)
-                _InterlockedIncrement(reinterpret_cast<long*>(&value->refCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&value->uiRefCount));
         }
     }
 };
@@ -2600,22 +2600,22 @@ struct ListRef {
 static inline bool GetFromMap(RegMap* map, const uint64_t* arKey, ListRef& out, uint32_t& hash)
 {
     BSCRC32::GenerateCRC(hash, *arKey, 0);
-    MapEntry* found = 0;
+    BSTScatterTableEntry* found = 0;
     if (map->entries) {
-        MapEntry* e = &map->entries[hash & (map->capacity - 1)];
-        if (e && e->next) {
+        BSTScatterTableEntry* e = &map->entries[hash & (map->capacity - 1)];
+        if (e && e->pNext) {
             do {
-                if (e->key == *arKey) {
+                if (e->Key == *arKey) {
                     found = e;
                     break;
                 }
-                e = e->next;
+                e = e->pNext;
             } while (e && e != map->sentinel);
         }
     }
     bool result = (found != 0);
     if (result) {
-        out.Assign(found->value);
+        out.Assign(found->Value);
     }
     return result;
 }
@@ -2637,7 +2637,7 @@ void GameScript_GetFromMapCallAndClear_lambda_d1eaaa89(Owner* arMap, const uint6
     if (GetFromMap(map, arKeyToFind, list, h[0])) {
         bool empty = (list.ptr == 0);
         if (!empty) {
-            RemoveObject(list.ptr->objects, *aFunctor->pKey, h[1]);
+            RemoveObject(list.ptr->objects, *aFunctor->apObject, h[1]);
             empty = list.ptr->objects.IsEmpty();
         }
         if (empty) {
@@ -2998,11 +2998,11 @@ public:
         const BSStorage& arStorage, bool& arDataValid)
     {
         MemoryContextScope context(0x12);
-        return GameScript_LoadSet_lambda_fe3797e5(kObjects, LoadObjectFunctor(arStorage, arSaveLoadInterface), arStorage, arDataValid);
+        return GameScript_LoadSet_lambda_fe3797e5(RegistrationSet, LoadObjectFunctor(arStorage, arSaveLoadInterface), arStorage, arDataValid);
     }
 
     uint32_t uiRefCount;
-    ObjectSet kObjects;
+    ObjectSet RegistrationSet;
 };
 }
 }
@@ -3049,7 +3049,7 @@ bool GameScript_LoadMap_EventRegistrationObjectList(ListMap& aMapToLoad, const L
             GameScript::Internal::EventRegistrationObjectList* pnewValue = new GameScript::Internal::EventRegistrationObjectList;
             ListPtr spnewValue(pnewValue);
             bResult = pnewValue->Load(aSaveLoadInterface, aHandleReaderWriter, aStorage, entryValid);
-            if (bResult && entryValid && !pnewValue->kObjects.QEmpty())
+            if (bResult && entryValid && !pnewValue->RegistrationSet.QEmpty())
                 aMapToLoad.SetAt(key, spnewValue);
         }
         arDataValid = arDataValid && entryValid;

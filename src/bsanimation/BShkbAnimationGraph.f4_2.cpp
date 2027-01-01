@@ -14,11 +14,11 @@
 // @f4 0x14161c1b0  bsanimation/BShkbAnimationGraph.cpp:1866
 namespace ns_BShkbAnimationGraph_PushSpeedContour {
 class hkbStateMachine;
-struct ContourID;
-extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(ContourID *) throw();
-struct ContourID {
-  unsigned __int64 value;
-  ContourID() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
+struct SubgraphIdentifier;
+extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier *) throw();
+struct SubgraphIdentifier {
+  unsigned __int64 ulIdentifier;
+  SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
 };
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_ctor_2(BSFixedString *, const BSFixedString &) throw();
@@ -67,12 +67,12 @@ public:
 class BShkbAnimationGraph {
 public:
   struct PushedSpeedContourInfo {
-    ContourID stateMachine;
-    ContourName name;
+    SubgraphIdentifier Identifier;
+    ContourName BehaviorPrependedStateMachineName;
     bool active;
     bool operator!=(const PushedSpeedContourInfo &rhs) const {
-      return stateMachine.value != rhs.stateMachine.value ||
-             name.pData != rhs.name.pData;
+      return Identifier.ulIdentifier != rhs.Identifier.ulIdentifier ||
+             BehaviorPrependedStateMachineName.pData != rhs.BehaviorPrependedStateMachineName.pData;
     }
     PushedSpeedContourInfo() : active(true) {}
   };
@@ -107,8 +107,8 @@ void BShkbAnimationGraph::PushSpeedContour(
       SpeedContourQueueA.Add(contourInfo);
     else
       SpeedContourQueueA.Insert(SpeedContourQueueA.begin(), contourInfo);
-    if (!currentContour.stateMachine.value ||
-        !BSFixedString_QLength(&currentContour.name) ||
+    if (!currentContour.Identifier.ulIdentifier ||
+        !BSFixedString_QLength(&currentContour.BehaviorPrependedStateMachineName) ||
         currentContour != SpeedContourQueueA.data()[0]) {
       if (!bIsInLoad) {
         BSMovementDataChangedEvent event;
@@ -126,7 +126,7 @@ namespace ns_BSTScatterTableBase_KillTable_SavedLookAtModifierData {
 class BSFixedString {
 public:
     ~BSFixedString();
-    void* pString;
+    void* pData;
 };
 
 
@@ -135,9 +135,9 @@ class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    ScrapHeap* pHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiCapacity;
+    uint32_t uiAllocSize;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
@@ -159,51 +159,51 @@ public:
 // Saved look-at modifier state: two arrays of saved values.
 struct SavedLookAtModifierData {
     uint8_t unk00[0x10];
-    ScrapArray<uint32_t> First;
-    ScrapArray<uint32_t> Second;
+    ScrapArray<uint32_t> bonesA;
+    ScrapArray<uint32_t> eyeBonesA;
 };
 
 // One slot: key, value and the chain link (null when the slot is empty).
-struct Entry {
-    BSFixedString key;
-    SavedLookAtModifierData value;
-    Entry* pNext;
+struct BSTScatterTableEntry {
+    BSFixedString Key;
+    SavedLookAtModifierData Value;
+    BSTScatterTableEntry* pNext;
 };
 
 typedef void Visitor(const BSFixedString&, const SavedLookAtModifierData&);
 
 // A scatter table of saved look-at data on the scrap heap.
-struct Table {
+struct BSTScatterTableBase {
     uint32_t unk00;
     uint32_t uiSize;
     uint32_t uiFree;
     uint32_t uiLastFree;
-    void* pSentinel;
-    ScrapHeap* pHeap;
-    Entry* pEntries;
+    void* pTerminator;
+    ScrapHeap* pThreadScrapHeap;
+    BSTScatterTableEntry* pTable;
 
     void BSTScatterTableBase_KillTable_SavedLookAtModifierData(Visitor& arFunctor, bool abFreeMemory);
 };
 
 // Calls the functor on every entry and destroys it; optionally frees the entry block. The table ends up empty.
-void Table::BSTScatterTableBase_KillTable_SavedLookAtModifierData(Visitor& aFunctor, bool abFreeMemory)
+void BSTScatterTableBase::BSTScatterTableBase_KillTable_SavedLookAtModifierData(Visitor& aFunctor, bool abFreeMemory)
 {
-    Entry* pEntry = pEntries;
+    BSTScatterTableEntry* pEntry = pTable;
     if (pEntry) {
         uint32_t uisize = uiSize;
         while (uisize) {
             --uisize;
             if (pEntry->pNext) {
-                aFunctor(pEntry->key, pEntry->value);
+                aFunctor(pEntry->Key, pEntry->Value);
                 pEntry->pNext = 0;
-                pEntry->~Entry();
+                pEntry->~BSTScatterTableEntry();
             }
             ++pEntry;
         }
         if (abFreeMemory) {
-            pHeap->Deallocate(pEntries);
+            pThreadScrapHeap->Deallocate(pTable);
             uiSize = 0;
-            pEntries = 0;
+            pTable = 0;
         }
     } else {
         uiSize = 0;
@@ -228,8 +228,8 @@ public:
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
-    void* pData;
-    uint32_t uiCap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     void Deallocate();
 };
 
@@ -243,7 +243,7 @@ template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBaseWithDtor {
 public:
     __forceinline ~BSScrapArray() {
-        if (pData) {
+        if (pBuffer) {
             Deallocate();
             size = 0;
         }

@@ -54,8 +54,8 @@ public:
 // the lambda: a name and a value
 struct WriteStackLambda
 {
-    BSFixedString kName;
-    uint64_t uiValue;
+    BSFixedString arg1;
+    uint64_t arg2;
 };
 
 // vftable of the _Func_impl holding the lambda

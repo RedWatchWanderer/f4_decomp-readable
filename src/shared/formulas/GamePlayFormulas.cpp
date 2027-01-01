@@ -45,11 +45,11 @@ class Actor : public TESObjectREFR {};
 
 template <class T> class NiPointer {
 public:
-    NiPointer() : ptr(0) {}
-    T* get() const { return ptr; }
+    NiPointer() : m_pObject(0) {}
+    T* get() const { return m_pObject; }
 
 private:
-    T* ptr;
+    T* m_pObject;
 };
 
 template <class T> class RetainedRef {

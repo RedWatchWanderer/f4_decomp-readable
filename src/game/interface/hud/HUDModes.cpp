@@ -37,16 +37,16 @@ extern "C" uint32_t S3_HUDModes;
 extern "C" char AllMode;
 extern "C" char atexit_HUDMode_QAll_AllMode;
 
-struct Cls {
-    void* data;
-    uint32_t unk08;
+struct BSTArray_HUDModeType {
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern "C" void* GetTopMode(Cls* arModesA)
+extern "C" void* GetTopMode(BSTArray_HUDModeType* arModesA)
 {
-    uint32_t count = arModesA->size;
+    uint32_t count = arModesA->iSize;
     if (count == 0) {
         uint32_t flags = S3_HUDModes;
         if ((flags & 1) == 0) {
@@ -56,7 +56,7 @@ extern "C" void* GetTopMode(Cls* arModesA)
         }
         return &AllMode;
     }
-    void** data = static_cast<void**>(arModesA->data);
+    void** data = static_cast<void**>(arModesA->pBuffer);
     return &data[count - 1];
 }
 }   // namespace ns_GetTopMode
@@ -70,21 +70,21 @@ extern "C" void* BSTArrayHeapAllocator_ctor(void* allocator);
 extern "C" void* BSTArrayBase_ctor(void* base);
 
 // The object built here: a heap-backed array header, then a count and a flag.  src: reasoned name
-struct ArrayHolder {
+struct HUDModes {
     BSTArrayHeapAllocator heap;  // 0x00
     BSTArrayBase base;           // 0x10
     char pad14[4];               // 0x14
-    uint32_t field18;            // 0x18
-    uint8_t field1c;             // 0x1c
+    uint32_t ePowerArmorHUDVisibilityRule;            // 0x18
+    uint8_t bCanBeVisible;             // 0x1c
 };
 
 // Initializes the array header and clears the holder's count and flag.  src: reasoned name
-void* InitArrayHolder(ArrayHolder* self)
+void* InitArrayHolder(HUDModes* self)
 {
     BSTArrayHeapAllocator_ctor(&self->heap);
     BSTArrayBase_ctor(&self->base);
-    self->field18 = 0;
-    self->field1c = 0;
+    self->ePowerArmorHUDVisibilityRule = 0;
+    self->bCanBeVisible = 0;
     return self;
 }
 }   // namespace ns_HUDModes_ctor
@@ -1977,7 +1977,7 @@ struct BSFixedString
 	void BSFixedString_ctor_char(const char* a_text);             // construct from text
 	void BSFixedString_ctor_2(const BSFixedString& a_other);   // assign
 
-	void* data;  // 00
+	void* pData;  // 00
 };
 
 int atexit_atonexit(void (*a_func)());
@@ -4827,7 +4827,7 @@ void atexit_pAmmoTextModesA()
 // @f4 0x142bc9b10
 namespace ns_atexit_pCompassModesA {
 struct FixedStringHandle {
-    uint64_t unk00;
+    uint64_t pData;
 };
 
 void BSFixedString_dtor(FixedStringHandle* str);

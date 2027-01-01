@@ -431,17 +431,17 @@ struct BSAutoWriteLock {
 struct CombatThreat {
     virtual void pad0();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
     uint32_t pad0c;
-    uint32_t val10;
+    uint32_t iThreatID;
 };
 
-struct ThreatPtr {
-    CombatThreat* ptr;
-    ThreatPtr() : ptr(0) {}
-    ~ThreatPtr() {
-        CombatThreat* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+struct NiPointer_CombatThreat {
+    CombatThreat* m_pObject;
+    NiPointer_CombatThreat() : m_pObject(0) {}
+    ~NiPointer_CombatThreat() {
+        CombatThreat* p = m_pObject;
+        if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0) {
             p->DeleteThis();
         }
     }
@@ -450,16 +450,16 @@ struct ThreatPtr {
 struct TESForm {
     uint64_t m00[2];
     uint32_t iFormFlags;
-    uint32_t formID14;
+    uint32_t iFormID;
 };
 
 struct ThreatMap {
     uint8_t m00[0x20];
     void* table;
-    bool Remove(uint32_t formID, ThreatPtr& spthreat) {
+    bool Remove(uint32_t formID, NiPointer_CombatThreat& spthreat) {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, formID, 0);
-        ThreatPtr* pOut = &spthreat;
+        NiPointer_CombatThreat* pOut = &spthreat;
         return BSTScatterTableKernel_ConditionalRemoveAt_CombatThreat(this, table, hash, &formID, &pOut);
     }
 };
@@ -473,9 +473,9 @@ struct CombatThreatMap {
 // src: PC_PDB_2019 0x1410a7d50
 void LocalFn(CombatThreatMap* self, TESForm* apForm) {
     BSAutoWriteLock guard(&self->Lock);
-    ThreatPtr spthreat;
-    if (self->map10.Remove(apForm->formID14, spthreat)) {
-        spthreat.ptr->val10 = 0;
+    NiPointer_CombatThreat spthreat;
+    if (self->map10.Remove(apForm->iFormID, spthreat)) {
+        spthreat.m_pObject->iThreatID = 0;
     }
 }
 }   // namespace ns_CombatThreatMap_RemoveThreat

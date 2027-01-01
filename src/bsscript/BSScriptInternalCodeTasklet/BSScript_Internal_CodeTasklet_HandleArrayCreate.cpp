@@ -31,10 +31,10 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 template <class T, class R>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : m_ptr(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* ptr = m_ptr;
+        T* ptr = pPtr;
         if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0) {
             ptr->~T();
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -43,7 +43,7 @@ public:
         }
     }
 
-    T* m_ptr;
+    T* pPtr;
 };
 
 namespace BSScript {
@@ -195,20 +195,20 @@ public:
     void Init()
     {
         kType = None;
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     void Destroy()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     static unsigned char ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -309,7 +309,7 @@ public:
 class CodeTasklet : public IFuncCallQuery {
 public:
     unsigned char pad10[8];
-    VirtualMachine* pkVM;
+    VirtualMachine* rkVM;
     ErrorLogger* pkErrorLogger;
     unsigned char pad28[0x15];
     unsigned char ubLocalVarBitCount;
@@ -387,7 +387,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayCreate(BSBitReader& arArgStream
             uint32_t uiRaw = arrayType.rawType32;
             if ((uiRaw - 0xb) <= 6 || (uiRaw >= 0x12 && (uiRaw & 1))) {
                 ::BSTSmartPointer<Array> pnewArray;
-                if (pkVM->CreateArray(arrayType, uiArraySize, pnewArray) && pnewArray.m_ptr != 0) {
+                if (rkVM->CreateArray(arrayType, uiArraySize, pnewArray) && pnewArray.pPtr != 0) {
                     bSet = true;
                     top.newArrayVar.AssignTypeAndClear(arrayType, bot.kTemp);
                     top.newArrayVar.FromArray(pnewArray);

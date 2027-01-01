@@ -149,10 +149,10 @@ class BSPathingAvoidNode
 public:
     enum AVOID_NODE_TYPE { AVOID_NODE_COMBAT_FOLLOW = 3 };
 
-    BSPathingAvoidNode(const NiPoint3& arLocation, float afRadius, float afCost, AVOID_NODE_TYPE aeType) : Location(arLocation), fRadius(afRadius), fCost(afCost), eType(aeType) {}
+    BSPathingAvoidNode(const NiPoint3& arLocation, float afRadius, float afCost, AVOID_NODE_TYPE aeType) : Point1(arLocation), fRadius(afRadius), fCost(afCost), eType(aeType) {}
 
-    NiPoint3 Location;          // 0x00
-    NiPoint3 Extents;           // 0x0c
+    NiPoint3 Point1;          // 0x00
+    NiPoint3 Point2;           // 0x0c
     float fRadius;              // 0x18
     float fCost;                // 0x1c
     AVOID_NODE_TYPE eType;      // 0x20
@@ -214,15 +214,15 @@ class CombatNavmeshSearch
 public:
     enum STATE { STATE_NONE = 0, STATE_FAILED = 2 };
 
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
-    uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
+    uint64_t unk000, unk008, NodeHeap_Arena_pHead, NodeHeap_Arena_ppTail, NodeHeap_Arena_pCurr, NodeHeap_Arena_pAvail, NodeHeap_Arena_pCurrAddPos, NodeHeap_Arena_pCurrHeadPos;
+    uint64_t unk040, unk048, unk050, AStarNodeMap_pRoot, AStarNodeMap_pAvailNodes, unk068, unk070, unk078;
     uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
     uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
+    uint64_t unk100, unk108, pBestNodeSoFar, pLastSearchedNode, pStartAStarNode, SearchTimer_iStartTime, SearchTimer_iTargetTime, unk138;
     uint64_t unk140, unk148, unk150, unk158, unk160;
     CombatPathBuilder* pBuilder;                                                         // 0x168
     BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;   // 0x170
-    uint64_t unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0;
+    uint64_t NodeArray_pBuffer, unk180, unk188, LinkArray_pBuffer, unk198, unk1a0, WaypointArray_pBuffer, unk1b0, unk1b8, pAlternateGoalNode;
     STATE eState;                                                                        // 0x1c8
 };
 
@@ -246,8 +246,8 @@ public:
 class CombatPathingSolution
 {
 public:
-    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spSolution;   // 0x00
-    float fUnk08;
+    BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;   // 0x00
+    float fPosition;
 };
 
 template <class T0, class T1, class T2>
@@ -455,7 +455,7 @@ void CombatPathingGoalPolicyFollow::Setup(CombatNavmeshSearch* apSearch)
 
         pSearch->pBuilder->spRequest->bUnkAD = true;
 
-        if (TargetPath.spSolution && TargetPath.spSolution->uiNodeCount >= 2)
+        if (TargetPath.spPath && TargetPath.spPath->uiNodeCount >= 2)
         {
             BSPathingLocation currentLocation(pSearch->spRequest->StartLocation);
             NiPoint3 closestPathLocation;

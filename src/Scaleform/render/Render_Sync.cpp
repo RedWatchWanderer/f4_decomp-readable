@@ -69,21 +69,21 @@ void* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync(layout::Ptr_Fence* s
 struct Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Object
 {
     uint64_t unk00;
-    uint16_t refCount; // 0x08
+    uint16_t RefCount; // 0x08
 };
 
 // Reasoned: a counted pointer (16-bit count); the copy constructor.
 struct Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr
 {
     Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2(const Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr& other);
-    Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Object* object;
+    Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Object* pObject;
 };
 
 Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr* Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr::Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2(const Scaleform_Ptr_Scaleform_Render_Fence_ctor_Render_Sync_2_Ptr& other)
 {
-    if (other.object)
-        ++other.object->refCount;
-    object = other.object;
+    if (other.pObject)
+        ++other.pObject->RefCount;
+    pObject = other.pObject;
     return this;
 }
 
@@ -92,16 +92,16 @@ namespace ns_Scaleform_Render_Fence_ctor {
 struct Fence
 {
 	unsigned __int64 u0;
-	unsigned short u8;
-	unsigned char ua;
+	unsigned short RefCount;
+	unsigned char HasData;
 };
 
 
 Fence* Scaleform_Render_Fence_ctor(Fence* apThis)
 {
 	apThis->u0 = 0;
-	apThis->ua = 0;
-	apThis->u8 = 1;
+	apThis->HasData = 0;
+	apThis->RefCount = 1;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_Fence_ctor
@@ -124,18 +124,18 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And38(uint8_t* fields) {
 namespace ns_Scaleform_Render_FenceImpl_ctor_RenderSync {
 struct FenceImpl
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t RSContext;
+    uint64_t Parent;
+    uint64_t APIHandle;
+    uint64_t FenceID;
 };
 
 extern "C" FenceImpl* Scaleform_Render_FenceImpl_ctor_RenderSync(FenceImpl* self, void* ctx, void* parent, uint64_t apiHandle, void* id)
 {
-    self->unk00 = reinterpret_cast<uint64_t>(ctx);
-    self->unk08 = reinterpret_cast<uint64_t>(parent);
-    self->unk10 = apiHandle;
-    self->unk18 = reinterpret_cast<uint64_t>(id);
+    self->RSContext = reinterpret_cast<uint64_t>(ctx);
+    self->Parent = reinterpret_cast<uint64_t>(parent);
+    self->APIHandle = apiHandle;
+    self->FenceID = reinterpret_cast<uint64_t>(id);
 
     return self;
 }
@@ -145,18 +145,18 @@ extern "C" FenceImpl* Scaleform_Render_FenceImpl_ctor_RenderSync(FenceImpl* self
 namespace ns_Scaleform_Render_FenceImpl_ctor_Render_Sync {
 struct FenceImpl
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t RSContext;
+    uint64_t Parent;
+    uint64_t APIHandle;
+    uint64_t FenceID;
 };
 
 extern "C" FenceImpl* Scaleform_Render_FenceImpl_ctor_Render_Sync(FenceImpl* self)
 {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->RSContext = 0;
+    self->Parent = 0;
+    self->APIHandle = 0;
+    self->FenceID = 0;
 
     return self;
 }
@@ -324,10 +324,10 @@ struct FenceArray
 struct FenceFrame
 {
     uint8_t unk00[0x10];
-    Node* context;
+    Node* RSContext;
     uint8_t unk18[0x8];
     FenceArray fences;
-    Fence* frameEndFence;
+    Fence* FrameEndFence;
 };
 
 struct Object
@@ -376,13 +376,13 @@ void Scaleform_Render_FenceFrame_dtor(FenceFrame* frame)
         if (item.array->data[item.index]->flag != 0)
         {
             item.array->data[item.index]->flag = 0;
-            frame->context->unk00->unk40(frame->context,
+            frame->RSContext->unk00->unk40(frame->RSContext,
                 item.array->data[item.index]->unk00->unk10);
             Node* released = item.array->data[item.index]->unk00;
-            Node* ctx2 = frame->context;
+            Node* ctx2 = frame->RSContext;
             released->unk00 = ctx2->unk60;
             ctx2->unk60 = released;
-            item.array->data[item.index]->unk00 = frame->context;
+            item.array->data[item.index]->unk00 = frame->RSContext;
         }
         if (item.index >= item.array->count)
             continue;
@@ -391,7 +391,7 @@ void Scaleform_Render_FenceFrame_dtor(FenceFrame* frame)
 
     Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(fences, fences, 0);
 
-    Fence* endFence = frame->frameEndFence;
+    Fence* endFence = frame->FrameEndFence;
     if (endFence != 0)
     {
         if (--endFence->refCount == 0)
@@ -415,7 +415,7 @@ void Scaleform_Render_FenceFrame_dtor(FenceFrame* frame)
             }
         }
     }
-    frame->frameEndFence = 0;
+    frame->FrameEndFence = 0;
 
     Scaleform_ConstructorMov_DestructArray_Fence(fences->data, fences->count);
     MemoryHeap* recycler = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
@@ -443,27 +443,27 @@ struct MemoryHeap {
 
 struct NodeA {
     uint8_t unk00[0x7f0];
-    NodeA* next;
+    NodeA* pNext;
 };
 
 struct NodeB {
     uint8_t unk00[0xfe0];
-    NodeB* next;
+    NodeB* pNext;
 };
 
 struct NodeC {
     uint8_t unk00[0x1fc0];
-    NodeC* next;
+    NodeC* pNext;
 };
 
 struct RenderSync {
     const void* vtable;               // 0x00
     uint8_t unk08[0x18];
-    NodeC* listC;           // 0x20
+    NodeC* FenceFrameAlloc_FirstPage;           // 0x20
     uint8_t unk28[0x20];
-    NodeB* listB;           // 0x48
+    NodeB* FenceImplAlloc_FirstPage;           // 0x48
     uint8_t unk50[0x20];
-    NodeA* listA;           // 0x70
+    NodeA* FenceAlloc_FirstPage;           // 0x70
 };
 
 extern const void* Scaleform_Render_RenderSync_vftable;
@@ -475,21 +475,21 @@ void Scaleform_Render_RenderSync_dtor(RenderSync* object)
 {
     object->vtable = &Scaleform_Render_RenderSync_vftable;
     Scaleform_Render_RenderSync_ReleaseOutstandingFrames(object);
-    NodeA* nodeA = object->listA;
+    NodeA* nodeA = object->FenceAlloc_FirstPage;
     while (nodeA != 0) {
-        NodeA* next = nodeA->next;
+        NodeA* next = nodeA->pNext;
         Scaleform_Memory_pGlobalHeap->Free(nodeA);
         nodeA = next;
     }
-    NodeB* nodeB = object->listB;
+    NodeB* nodeB = object->FenceImplAlloc_FirstPage;
     while (nodeB != 0) {
-        NodeB* next = nodeB->next;
+        NodeB* next = nodeB->pNext;
         Scaleform_Memory_pGlobalHeap->Free(nodeB);
         nodeB = next;
     }
-    NodeC* nodeC = object->listC;
+    NodeC* nodeC = object->FenceFrameAlloc_FirstPage;
     while (nodeC != 0) {
-        NodeC* next = nodeC->next;
+        NodeC* next = nodeC->pNext;
         Scaleform_Memory_pGlobalHeap->Free(nodeC);
         nodeC = next;
     }
@@ -504,12 +504,12 @@ struct Scaleform_Render_FenceImpl_operator_gt_Entry
     bool Scaleform_Render_FenceImpl_operator_gt(const Scaleform_Render_FenceImpl_operator_gt_Entry* other) const;
 
     uint8_t  unk00[0x18];
-    uint64_t key; // 0x18
+    uint64_t FenceID; // 0x18
 };
 
 bool Scaleform_Render_FenceImpl_operator_gt_Entry::Scaleform_Render_FenceImpl_operator_gt(const Scaleform_Render_FenceImpl_operator_gt_Entry* other) const
 {
-    return key > other->key;
+    return FenceID > other->FenceID;
 }
 
 // @f4 0x142326a30
@@ -517,14 +517,14 @@ namespace ns_Scaleform_Ptr_Scaleform_Render_Fence_scalar_deleting_dtor {
 extern "C" void Scaleform_Render_Fence_Release(void* ptr);
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct Cls {
-    void* unk00;
+struct Scaleform_Ptr_Scaleform_Render_Fence {
+    void* pObject;
 };
 
-extern "C" Cls* Scaleform_Ptr_Scaleform_Render_Fence_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" Scaleform_Ptr_Scaleform_Render_Fence* Scaleform_Ptr_Scaleform_Render_Fence_scalar_deleting_dtor(Scaleform_Ptr_Scaleform_Render_Fence* self, uint32_t flags)
 {
-    if (self->unk00 != nullptr) {
-        Scaleform_Render_Fence_Release(self->unk00);
+    if (self->pObject != nullptr) {
+        Scaleform_Render_Fence_Release(self->pObject);
     }
     if ((flags & 1) != 0) {
         operator_delete_BGSAIWorldLocation(self);
@@ -672,13 +672,13 @@ namespace Render
         List<FenceFrame> m_FenceList;                                                // +0x10
         void* m_pUnk18;                                                              // +0x18
         ListAllocBase<FenceFrame, 127, AllocatorLH<FenceFrame, 2> > m_FenceAllocator; // +0x20
-        uint32_t m_FenceCount;                                                       // +0xa0
-        bool m_bInFrame;                                                             // +0xa4
+        uint32_t OutstandingFrames;                                                       // +0xa0
+        bool WithinFrame;                                                             // +0xa4
     };
 
     void RenderSync::BeginFrame()
     {
-        m_bInFrame = true;
+        WithinFrame = true;
 
         FenceFrame* pFrame = m_FenceAllocator.allocate();
         if (pFrame)
@@ -697,10 +697,10 @@ namespace Render
 
         m_FenceList.Insert(pFrame);
 
-        ++m_FenceCount;
+        ++OutstandingFrames;
 
         if (!warned_Render_Sync)
-            warned_Render_Sync = m_FenceCount >= 100;
+            warned_Render_Sync = OutstandingFrames >= 100;
     }
 }
 }
@@ -1029,16 +1029,16 @@ struct Scaleform_Render_FenceImpl_IsPending_Owner
 {
     bool Scaleform_Render_FenceImpl_IsPending(void* value);
 
-    Scaleform_Render_FenceImpl_IsPending_Target* target; // 0x00
-    void*                 active; // 0x08
-    void*                 extra;  // 0x10
+    Scaleform_Render_FenceImpl_IsPending_Target* RSContext; // 0x00
+    void*                 Parent; // 0x08
+    void*                 APIHandle;  // 0x10
 };
 
 bool Scaleform_Render_FenceImpl_IsPending_Owner::Scaleform_Render_FenceImpl_IsPending(void* value)
 {
-    if (!active)
+    if (!Parent)
         return false;
-    return target->Handle(value, extra, active);
+    return RSContext->Handle(value, APIHandle, Parent);
 }
 
 // @f4 0x142327110  Scaleform/kernel/sf_array.h:66
@@ -1052,15 +1052,15 @@ bool Scaleform_ArrayConstPolicy_128_64_1_NeverShrinking()
 namespace ns_Scaleform_ArrayBase_PushBack_Fence {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(void* self, void* a, uint64_t count);
 
-struct Cls {
-    void** data;
-    uint64_t size;
+struct Scaleform_ArrayBase {
+    void** Data_Data;
+    uint64_t Data_Size;
 };
 
-extern "C" void Scaleform_ArrayBase_PushBack_Fence(Cls* self, layout::Ptr_Fence* val)
+extern "C" void Scaleform_ArrayBase_PushBack_Fence(Scaleform_ArrayBase* self, layout::Ptr_Fence* val)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(self, self, self->size + 1);
-    void** slot = self->data + (self->size - 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(self, self, self->Data_Size + 1);
+    void** slot = self->Data_Data + (self->Data_Size - 1);
     if (slot != nullptr) {
         layout::Render_Fence* p = val->pObject;
         if (p != nullptr) {
@@ -1075,15 +1075,15 @@ extern "C" void Scaleform_ArrayBase_PushBack_Fence(Cls* self, layout::Ptr_Fence*
 namespace ns_Scaleform_ArrayData_PushBack_Fence {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(void* self, void* a, uint64_t count);
 
-struct Cls {
-    void** data;
-    uint64_t size;
+struct Scaleform_ArrayData {
+    void** Data;
+    uint64_t Size;
 };
 
-extern "C" void Scaleform_ArrayData_PushBack_Fence(Cls* self, layout::Ptr_Fence* val)
+extern "C" void Scaleform_ArrayData_PushBack_Fence(Scaleform_ArrayData* self, layout::Ptr_Fence* val)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(self, self, self->size + 1);
-    void** slot = self->data + (self->size - 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(self, self, self->Size + 1);
+    void** slot = self->Data + (self->Size - 1);
     if (slot != nullptr) {
         layout::Render_Fence* p = val->pObject;
         if (p != nullptr) {
@@ -1123,7 +1123,7 @@ public:
     RenderSync* RSContext;
     void* Parent;
     unsigned __int64 APIHandle;
-    unsigned __int64 Id;
+    unsigned __int64 FenceID;
 };
 
 template<class T>
@@ -1145,7 +1145,7 @@ class RenderSync
 {
 public:
     char pad1[0x40];
-    void (*ReleaseFence)(FenceImpl* data, unsigned __int64 apiHandle); // 0x40
+    void (*FenceFrameAlloc_pHeapOrPtr)(FenceImpl* data, unsigned __int64 apiHandle); // 0x40
     ListAlloc<FenceImpl> FenceImplAlloc; // 0x48 (pFree at 0x60)
     ListAlloc<Fence>     FenceAlloc;     // 0x70 (pFree at 0x88)
 };
@@ -1158,7 +1158,7 @@ void Fence::Release()
         {
             FenceImpl* data = Data;
             RenderSync* rs = data->RSContext;
-            rs->ReleaseFence(data, data->APIHandle);
+            rs->FenceFrameAlloc_pHeapOrPtr(data, data->APIHandle);
 
             rs->FenceImplAlloc.Free(Data);
             rs->FenceAlloc.Free(this);
@@ -1339,21 +1339,21 @@ void ArrayDataBase<Scaleform::Ptr<Scaleform::Render::Fence>, AllocatorLH<Scalefo
 
 // @f4 0x1423273d0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_Fence {
-struct Object
+struct Scaleform_ArrayData
 {
-    void** elements;
-    uint64_t count;
+    void** Data;
+    uint64_t Size;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(Object* object, Object* other, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(Scaleform_ArrayData* object, Scaleform_ArrayData* other, uint64_t count);
 
-void Scaleform_ArrayData_Resize_Fence(Object* object, uint64_t newSize)
+void Scaleform_ArrayData_Resize_Fence(Scaleform_ArrayData* object, uint64_t newSize)
 {
-    uint64_t oldCount = object->count;
+    uint64_t oldCount = object->Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(object, object, newSize);
     if (newSize > oldCount)
     {
-        void** element = object->elements + oldCount;
+        void** element = object->Data + oldCount;
         uint64_t remaining = newSize - oldCount;
         for (; remaining != 0; --remaining)
         {
@@ -1419,15 +1419,15 @@ struct Scaleform_Render_FenceImpl_WaitFence_Owner
 {
     void Scaleform_Render_FenceImpl_WaitFence(void* value);
 
-    Scaleform_Render_FenceImpl_WaitFence_Target* target; // 0x00
-    void*                 active; // 0x08
-    void*                 extra;  // 0x10
+    Scaleform_Render_FenceImpl_WaitFence_Target* RSContext; // 0x00
+    void*                 Parent; // 0x08
+    void*                 APIHandle;  // 0x10
 };
 
 void Scaleform_Render_FenceImpl_WaitFence_Owner::Scaleform_Render_FenceImpl_WaitFence(void* value)
 {
-    if (active)
-        target->Handle(value, extra, active);
+    if (Parent)
+        RSContext->Handle(value, APIHandle, Parent);
 }
 
 // @f4 0x142327500  Scaleform/kernel/sf_listalloc.h:156
@@ -1477,67 +1477,67 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // A chunked, free-list backed pool of 16-byte slots.  src: reasoned name from the
 // chunk size (0x7f8), the 127-slot fast path and the per-slot recycling list.
-struct SlotPool
+struct Scaleform_ListAllocBase
 {
-    PoolChunk* firstChunk;
-    PoolChunk* currentChunk;
-    uint32_t used;
-    PoolFreeSlot* freeList;
-    void* allocationTag;
+    PoolChunk* FirstPage;
+    PoolChunk* LastPage;
+    uint32_t NumElementsInPage;
+    PoolFreeSlot* FirstEmptySlot;
+    void* pHeapOrPtr;
 };
 
 // Hands out one 16-byte slot: recycle a freed one, bump the current chunk, or grow the chunk chain.
 // src: reasoned name from the 0x7f8 chunk size, 127-slot fast path and per-slot free list.
-void* AcquireSlot(SlotPool* self)
+void* AcquireSlot(Scaleform_ListAllocBase* self)
 {
-    PoolFreeSlot* recycled = self->freeList;
+    PoolFreeSlot* recycled = self->FirstEmptySlot;
     if (recycled)
     {
-        self->freeList = recycled->next;
+        self->FirstEmptySlot = recycled->next;
         return recycled;
     }
 
-    uint32_t used = self->used;
+    uint32_t used = self->NumElementsInPage;
     if (used < 127)
-        return &self->currentChunk->slots[self->used++];
+        return &self->LastPage->slots[self->NumElementsInPage++];
 
     uint32_t flags = 2;
-    PoolChunk* chunk = static_cast<PoolChunk*>(Scaleform_Memory_pGlobalHeap->allocate(self->allocationTag, 0x7f8, &flags));
+    PoolChunk* chunk = static_cast<PoolChunk*>(Scaleform_Memory_pGlobalHeap->allocate(self->pHeapOrPtr, 0x7f8, &flags));
     chunk->nextChunk = 0;
 
-    PoolChunk* previous = self->currentChunk;
+    PoolChunk* previous = self->LastPage;
     if (previous)
         previous->nextChunk = chunk;
     else
-        self->firstChunk = chunk;
+        self->FirstPage = chunk;
 
-    self->currentChunk = chunk;
-    self->used = 1;
+    self->LastPage = chunk;
+    self->NumElementsInPage = 1;
     return chunk;
 }
 }   // namespace ns_Scaleform_ListAllocBase_allocate_Fence
 
 // @f4 0x1423275a0  Scaleform/kernel/sf_listalloc.h:156
 namespace ns_Scaleform_ListAllocBase_allocate_FenceFrame {
-struct Object;
-struct Object2;
+struct Scaleform_ListAllocBase;
+struct Scaleform_ListAllocBase_NodeType;
 struct MemoryHeap;
 struct Object4;
-struct Object5;
+struct Scaleform_ListAllocBase_PageType;
 
-struct Object
+struct Scaleform_ListAllocBase
 {
-    void* m0; // +0x0
-    Object5* m8; // +0x8
-    unsigned int m10; // +0x10
+    void* FirstPage; // +0x0
+    Scaleform_ListAllocBase_PageType* LastPage; // +0x8
+    unsigned int NumElementsInPage; // +0x10
     uint8_t pad14[0x4];
-    Object2* m18; // +0x18
-    void* m20; // +0x20
+    Scaleform_ListAllocBase_NodeType* FirstEmptySlot; // +0x18
+    void* pHeapOrPtr; // +0x20
 };
 
-struct Object2
+struct Scaleform_ListAllocBase_NodeType
 {
-    void* m0; // +0x0
+    void* pNext; // +0x0
 };
 
 struct MemoryHeap
@@ -1565,43 +1565,43 @@ struct Object4
     void* m1fc0; // +0x1fc0
 };
 
-struct Object5
+struct Scaleform_ListAllocBase_PageType
 {
     uint8_t pad0[0x1fc0];
-    void* m1fc0; // +0x1fc0
+    void* pNext; // +0x1fc0
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void* Scaleform_ListAllocBase_allocate_FenceFrame(Object* apArg1)
+void* Scaleform_ListAllocBase_allocate_FenceFrame(Scaleform_ListAllocBase* apArg1)
 {
     int tmp;
-    if (apArg1->m18 != 0)
+    if (apArg1->FirstEmptySlot != 0)
     {
-        void* value = apArg1->m18;
-        apArg1->m18 = (Object2*)apArg1->m18->m0;
+        void* value = apArg1->FirstEmptySlot;
+        apArg1->FirstEmptySlot = (Scaleform_ListAllocBase_NodeType*)apArg1->FirstEmptySlot->pNext;
         return value;
     }
-    if (apArg1->m10 < 0x7f)
+    if (apArg1->NumElementsInPage < 0x7f)
     {
-        void* value2 = (uint8_t*)apArg1->m8 + (((unsigned __int64)(unsigned int)apArg1->m10) << 6);
-        apArg1->m10 = apArg1->m10 + 1;
+        void* value2 = (uint8_t*)apArg1->LastPage + (((unsigned __int64)(unsigned int)apArg1->NumElementsInPage) << 6);
+        apArg1->NumElementsInPage = apArg1->NumElementsInPage + 1;
         return value2;
     }
-    void* value4 = apArg1->m20;
+    void* value4 = apArg1->pHeapOrPtr;
     tmp = 2;
     Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->vf14(value4, 0x1fc8, &tmp));
     result->m1fc0 = 0;
-    if (apArg1->m8 != 0)
+    if (apArg1->LastPage != 0)
     {
-        apArg1->m8->m1fc0 = result;
-        apArg1->m8 = (Object5*)result;
-        (&apArg1->m10)[0] = 1;
+        apArg1->LastPage->pNext = result;
+        apArg1->LastPage = (Scaleform_ListAllocBase_PageType*)result;
+        (&apArg1->NumElementsInPage)[0] = 1;
         return result;
     }
-    apArg1->m0 = result;
-    apArg1->m8 = (Object5*)result;
-    apArg1->m10 = 1;
+    apArg1->FirstPage = result;
+    apArg1->LastPage = (Scaleform_ListAllocBase_PageType*)result;
+    apArg1->NumElementsInPage = 1;
     return result;
 }
 }   // namespace ns_Scaleform_ListAllocBase_allocate_FenceFrame

@@ -101,26 +101,26 @@ struct Cls {
     uint8_t unk00[0x20];
     uint8_t unk20[0x50];
     uint8_t unk70[0x18];
-    uint16_t unk88;
-    uint16_t unk8a;
-    uint16_t unk8c;
-    uint16_t unk8e;
-    uint16_t unk90;
-    uint16_t unk92;
+    uint16_t ParaFmt_BlockIndent;
+    uint16_t ParaFmt_Indent;
+    uint16_t ParaFmt_Leading;
+    uint16_t ParaFmt_LeftMargin;
+    uint16_t ParaFmt_RightMargin;
+    uint16_t ParaFmt_PresentMask;
 };
 
-struct Src {
+struct Scaleform_Render_Text_SGMLStackElemDesc_wchar_t {
     uint8_t unk00[0x80];
-    void* unk80;
-    uint16_t unk88;
-    uint16_t unk8a;
-    uint16_t unk8c;
-    uint16_t unk8e;
-    uint16_t unk90;
-    uint16_t unk92;
+    void* ParaFmt_pTabStops;
+    uint16_t ParaFmt_BlockIndent;
+    uint16_t ParaFmt_Indent;
+    uint16_t ParaFmt_Leading;
+    uint16_t ParaFmt_LeftMargin;
+    uint16_t ParaFmt_RightMargin;
+    uint16_t ParaFmt_PresentMask;
 };
 
-extern "C" Cls* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser(Cls* self, Src* src)
+extern "C" Cls* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser(Cls* self, Scaleform_Render_Text_SGMLStackElemDesc_wchar_t* src)
 {
     *reinterpret_cast<uint64_t*>(self->unk00) = *reinterpret_cast<uint64_t*>(src->unk00);
     *reinterpret_cast<uint64_t*>(self->unk00 + 8) = *reinterpret_cast<uint64_t*>(src->unk00 + 8);
@@ -131,53 +131,53 @@ extern "C" Cls* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLPa
     *reinterpret_cast<uint32_t*>(p + 8) = 1;
     *reinterpret_cast<uint64_t*>(p) = 0;
     *reinterpret_cast<uint64_t*>(p + 0x10) = 0;
-    *reinterpret_cast<uint16_t*>(p + 0x18) = src->unk88;
-    *reinterpret_cast<uint16_t*>(p + 0x1a) = src->unk8a;
-    *reinterpret_cast<uint16_t*>(p + 0x1c) = src->unk8c;
-    *reinterpret_cast<uint16_t*>(p + 0x1e) = src->unk8e;
-    *reinterpret_cast<uint16_t*>(p + 0x20) = src->unk90;
-    *reinterpret_cast<uint16_t*>(p + 0x22) = src->unk92;
-    Scaleform_Render_Text_ParagraphFormat_CopyTabStops(self->unk70, src->unk80);
+    *reinterpret_cast<uint16_t*>(p + 0x18) = src->ParaFmt_BlockIndent;
+    *reinterpret_cast<uint16_t*>(p + 0x1a) = src->ParaFmt_Indent;
+    *reinterpret_cast<uint16_t*>(p + 0x1c) = src->ParaFmt_Leading;
+    *reinterpret_cast<uint16_t*>(p + 0x1e) = src->ParaFmt_LeftMargin;
+    *reinterpret_cast<uint16_t*>(p + 0x20) = src->ParaFmt_RightMargin;
+    *reinterpret_cast<uint16_t*>(p + 0x22) = src->ParaFmt_PresentMask;
+    Scaleform_Render_Text_ParagraphFormat_CopyTabStops(self->unk70, src->ParaFmt_pTabStops);
     return self;
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser
 
 // @f4 0x1423e2f30  Scaleform/render/text/Text_HTMLParser.cpp:131
 namespace ns_Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_MemoryHeap {
-struct Object;
+struct Scaleform_Render_Text_SGMLStackElemDesc_wchar_t;
 
 struct Member20_Object
 {
 	char data[0x50];
 };
 
-struct Object
+struct Scaleform_Render_Text_SGMLStackElemDesc_wchar_t
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	Member20_Object k20;
-	unsigned __int64 u70;
-	unsigned int u78;
+	unsigned __int64 pElemName;
+	unsigned __int64 ElemNameSize;
+	unsigned __int64 pElemDesc;
+	unsigned __int64 StartPos;
+	Member20_Object TextFmt;
+	unsigned __int64 ParaFmt_pAllocator;
+	unsigned int ParaFmt_RefCount;
 	char pad7c[0x4];
-	unsigned __int64 u80;
+	unsigned __int64 ParaFmt_pTabStops;
 	unsigned __int64 u88;
 	unsigned int u90;
 };
 
 void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(void*);
 
-Object* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_MemoryHeap(Object* apThis, void*, unsigned __int64 pname, unsigned __int64 sz, unsigned __int64 pelemDesc, unsigned __int64 startPos)
+Scaleform_Render_Text_SGMLStackElemDesc_wchar_t* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_MemoryHeap(Scaleform_Render_Text_SGMLStackElemDesc_wchar_t* apThis, void*, unsigned __int64 pname, unsigned __int64 sz, unsigned __int64 pelemDesc, unsigned __int64 startPos)
 {
-	apThis->u0 = pname;
-	apThis->u10 = pelemDesc;
-	apThis->u8 = sz;
-	apThis->u18 = startPos;
-	Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(&apThis->k20);
-	apThis->u78 = 1;
-	apThis->u70 = 0;
-	apThis->u80 = 0;
+	apThis->pElemName = pname;
+	apThis->pElemDesc = pelemDesc;
+	apThis->ElemNameSize = sz;
+	apThis->StartPos = startPos;
+	Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(&apThis->TextFmt);
+	apThis->ParaFmt_RefCount = 1;
+	apThis->ParaFmt_pAllocator = 0;
+	apThis->ParaFmt_pTabStops = 0;
 	apThis->u88 = 0;
 	apThis->u90 = 0;
 	return apThis;
@@ -213,31 +213,31 @@ struct TextFormat
     void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(void* value);
 };
 
-struct Obj
+struct Scaleform_Render_Text_SGMLStackElemDesc_wchar_t
 {
-    void* f00;
-    void* f08;
-    void* f10;
+    void* pElemName;
+    void* ElemNameSize;
+    void* pElemDesc;
     uint64_t pad18;
     TextFormat inner;
     char pad21[0x70 - 0x21];
-    void* f70;
-    uint32_t f78;
+    void* ParaFmt_pAllocator;
+    uint32_t ParaFmt_RefCount;
     uint32_t pad7c;
-    void* f80;
+    void* ParaFmt_pTabStops;
     void* f88;
     uint32_t f90;
 };
 
-Obj* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser_2(Obj* self)
+Scaleform_Render_Text_SGMLStackElemDesc_wchar_t* Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser_2(Scaleform_Render_Text_SGMLStackElemDesc_wchar_t* self)
 {
-    self->f00 = 0;
-    self->f08 = 0;
-    self->f10 = 0;
+    self->pElemName = 0;
+    self->ElemNameSize = 0;
+    self->pElemDesc = 0;
     self->inner.Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Scaleform_Memory_pGlobalHeap->GetAllocHeap(self));
-    self->f70 = 0;
-    self->f78 = 1;
-    self->f80 = 0;
+    self->ParaFmt_pAllocator = 0;
+    self->ParaFmt_RefCount = 1;
+    self->ParaFmt_pTabStops = 0;
     self->f88 = 0;
     self->f90 = 0;
     return self;
@@ -278,7 +278,7 @@ struct ZeroBlock
 struct HTMLImageTagDesc
 {
     void* vtable;
-    int tagType;
+    int RefCount;
     ZeroBlock zeros;
     void* unused28;
     float rectX;
@@ -288,11 +288,11 @@ struct HTMLImageTagDesc
     float rect2X;
     float rect2Y;
     CountField count4c;
-    Scaleform::StringLH name;
-    Scaleform::StringLH className;
+    Scaleform::StringLH Url;
+    Scaleform::StringLH Id;
     void* data60;
-    int index;
-    bool enabled;
+    int ParaId;
+    bool Alignment;
 
     HTMLImageTagDesc();
 };
@@ -308,7 +308,7 @@ ZeroBlock::ZeroBlock() : data0(0), data1(0), data2(0) {}
 // Change vs base: count4c listed first in the mem-initializer list.
 HTMLImageTagDesc::HTMLImageTagDesc()
     : count4c(this, &Scaleform_Render_Text_HTMLImageTagDesc_vftable),
-      tagType(1),
+      RefCount(1),
       zeros(),
       rectX(1.0f),
       rectY(0.0f),
@@ -318,8 +318,8 @@ HTMLImageTagDesc::HTMLImageTagDesc()
       rect2Y(0.0f)
 {
     data60 = 0;
-    index = -1;
-    enabled = false;
+    ParaId = -1;
+    Alignment = false;
 }
 }   // namespace ns_Scaleform_Render_Text_HTMLImageTagDesc_ctor
 
@@ -340,13 +340,13 @@ template <class T>
 struct Ptr {
     Ptr(const Ptr& other)
     {
-        if (other.object) {
-            other.object->AddRef();
+        if (other.pObject) {
+            other.pObject->AddRef();
         }
-        object = other.object;
+        pObject = other.pObject;
     }
 
-    T* object;
+    T* pObject;
 };
 
 // A list of elements; Scaleform_StringDH_CopyConstructHelper builds it from a number of another list's elements.
@@ -360,31 +360,31 @@ struct ElementList {
 };
 
 // A shared object with two lists, five numbers and a flag.
-struct ListsAndNumbers {
-    ListsAndNumbers(const ListsAndNumbers& other);
+struct Scaleform_Render_Text_StyledText_HTMLImageTagInfo {
+    Scaleform_Render_Text_StyledText_HTMLImageTagInfo(const Scaleform_Render_Text_StyledText_HTMLImageTagInfo& other);
 
-    Ptr<RefCounted> shared;
-    ElementList first;
-    ElementList second;
-    uint32_t unk28;
-    uint32_t unk2C;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    bool unk3C;
+    Ptr<RefCounted> pTextImageDesc;
+    ElementList Url;
+    ElementList Id;
+    uint32_t Width;
+    uint32_t Height;
+    uint32_t VSpace;
+    uint32_t HSpace;
+    uint32_t ParaId;
+    bool Alignment;
 };
 
 // Copies every member: a reference on the shared object, the two lists, the numbers and the flag.
-ListsAndNumbers::ListsAndNumbers(const ListsAndNumbers& other)
-    : shared(other.shared),
-      first(other.first),
-      second(other.second),
-      unk28(other.unk28),
-      unk2C(other.unk2C),
-      unk30(other.unk30),
-      unk34(other.unk34),
-      unk38(other.unk38),
-      unk3C(other.unk3C)
+Scaleform_Render_Text_StyledText_HTMLImageTagInfo::Scaleform_Render_Text_StyledText_HTMLImageTagInfo(const Scaleform_Render_Text_StyledText_HTMLImageTagInfo& other)
+    : pTextImageDesc(other.pTextImageDesc),
+      Url(other.Url),
+      Id(other.Id),
+      Width(other.Width),
+      Height(other.Height),
+      VSpace(other.VSpace),
+      HSpace(other.HSpace),
+      ParaId(other.ParaId),
+      Alignment(other.Alignment)
 {
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_HTMLImageTagInfo_ctor_Text_HTMLParser
@@ -447,17 +447,17 @@ struct ParagraphFormat
     uint8_t unk00[0x28];
 };
 
-struct StackElemDesc
+struct Scaleform_Render_Text_SGMLStackElemDesc_wchar_t
 {
     uint8_t unk00[0x20];
-    TextFormat textFormat;
-    ParagraphFormat paragraphFormat;
+    TextFormat TextFmt;
+    ParagraphFormat ParaFmt;
 };
 
-struct Object
+struct Scaleform_ArrayDataBase
 {
-    StackElemDesc* data;
-    uint64_t count;
+    Scaleform_Render_Text_SGMLStackElemDesc_wchar_t* Data;
+    uint64_t Size;
 };
 
 struct MemoryHeap
@@ -474,7 +474,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void Free(StackElemDesc* data);
+    virtual void Free(Scaleform_Render_Text_SGMLStackElemDesc_wchar_t* data);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -482,23 +482,23 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* paragraph);
 void Scaleform_Render_Text_TextFormat_dtor(TextFormat* text);
 
-void Scaleform_ArrayDataBase_dtor_SGMLStackElemDesc(Object* array)
+void Scaleform_ArrayDataBase_dtor_SGMLStackElemDesc(Scaleform_ArrayDataBase* array)
 {
-    uint64_t count = array->count;
-    StackElemDesc* element = (&array->data)[0] + count - 1;
+    uint64_t count = array->Size;
+    Scaleform_Render_Text_SGMLStackElemDesc_wchar_t* element = (&array->Data)[0] + count - 1;
 
     if (count != 0)
     {
         do
         {
-            Scaleform_Render_Text_ParagraphFormat_dtor(&element->paragraphFormat);
-            Scaleform_Render_Text_TextFormat_dtor(&element->textFormat);
+            Scaleform_Render_Text_ParagraphFormat_dtor(&element->ParaFmt);
+            Scaleform_Render_Text_TextFormat_dtor(&element->TextFmt);
             --element;
             --count;
         } while (count != 0);
     }
 
-    Scaleform_Memory_pGlobalHeap->Free(array->data);
+    Scaleform_Memory_pGlobalHeap->Free(array->Data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_SGMLStackElemDesc
 
@@ -514,7 +514,7 @@ struct ParagraphFormat {
 };
 
 // An object with members at +0x20 and +0x70.  src: reasoned name
-struct Owner {
+struct Scaleform_Render_Text_SGMLStackElemDesc_wchar_t {
     char unknown000[0x20];
     TextFormat first;
     char unknown021[0x4f];
@@ -527,7 +527,7 @@ void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* second);
 void Scaleform_Render_Text_TextFormat_dtor(TextFormat* first);
 
 // Tears the members down, last first.
-void Owner::Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_dtor()
+void Scaleform_Render_Text_SGMLStackElemDesc_wchar_t::Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_dtor()
 {
     Scaleform_Render_Text_ParagraphFormat_dtor(&second);
     Scaleform_Render_Text_TextFormat_dtor(&first);
@@ -577,10 +577,10 @@ struct RefCountVImpl {
 
 struct HTMLImageTagDesc {
     char pad00[0x10];
-    RefCountVImpl* object;  // 10
+    RefCountVImpl* pImage;  // 10
     char pad18[0x38];
-    uintptr_t name;               // 50
-    uintptr_t path;               // 58
+    uintptr_t Url;               // 50
+    uintptr_t Id;               // 58
 
     void Scaleform_Render_Text_HTMLImageTagDesc_dtor();
 };
@@ -590,11 +590,11 @@ void Scaleform_RefCountNTSImplCore_dtor(HTMLImageTagDesc* object);
 // Destructor: release both strings and the held object, then destroy the base.
 void HTMLImageTagDesc::Scaleform_Render_Text_HTMLImageTagDesc_dtor()
 {
-    ReleaseString(path);
-    ReleaseString(name);
-    if (object != NULL)
+    ReleaseString(Id);
+    ReleaseString(Url);
+    if (pImage != NULL)
     {
-        object->Release();
+        pImage->Release();
     }
     Scaleform_RefCountNTSImplCore_dtor(this);
 }
@@ -604,27 +604,27 @@ void HTMLImageTagDesc::Scaleform_Render_Text_HTMLImageTagDesc_dtor()
 namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_operator_inc {
 extern "C" void Scaleform_Render_Text_SGMLCharIter_wchar_t_DecodeEscapedChar(void* self);
 
-struct Cls {
-    uint8_t* unk00;
-    uint8_t* unk08;
-    uint8_t* unk10;
-    uint32_t unk18;
-    uint8_t unk1c;
+struct Scaleform_Render_Text_SGMLCharIter_wchar_t {
+    uint8_t* pCurChar;
+    uint8_t* pNextChar;
+    uint8_t* pEnd;
+    uint32_t CurChar;
+    uint8_t DoContentParsing;
 };
 
-extern "C" void Scaleform_Render_Text_SGMLCharIter_wchar_t_operator_inc(Cls* self)
+extern "C" void Scaleform_Render_Text_SGMLCharIter_wchar_t_operator_inc(Scaleform_Render_Text_SGMLCharIter_wchar_t* self)
 {
-    uint8_t* rdx = self->unk08;
-    self->unk00 = rdx;
-    if (self->unk1c != 0) {
+    uint8_t* rdx = self->pNextChar;
+    self->pCurChar = rdx;
+    if (self->DoContentParsing != 0) {
         if (*reinterpret_cast<uint16_t*>(rdx) == 0x26) {
             Scaleform_Render_Text_SGMLCharIter_wchar_t_DecodeEscapedChar(self);
             return;
         }
     }
-    if (rdx < self->unk10) {
-        self->unk18 = *reinterpret_cast<uint16_t*>(rdx);
-        self->unk08 = rdx + 2;
+    if (rdx < self->pEnd) {
+        self->CurChar = *reinterpret_cast<uint16_t*>(rdx);
+        self->pNextChar = rdx + 2;
     }
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLCharIter_wchar_t_operator_inc
@@ -635,16 +635,16 @@ struct Counter
 {
     Counter* Scaleform_ArrayBase_Iterator_operator_dec();
 
-    void*   owner; // 0x00
-    int64_t count; // 0x08
+    void*   pArray; // 0x00
+    int64_t CurIndex; // 0x08
 };
 
 // Decrements the count when the counter has an owner and the count is not negative.
 Counter* Counter::Scaleform_ArrayBase_Iterator_operator_dec()
 {
-    if (owner && count >= 0)
+    if (pArray && CurIndex >= 0)
     {
-        --count;
+        --CurIndex;
     }
     return this;
 }
@@ -882,32 +882,32 @@ struct MemoryHeap
     virtual void* Realloc(void* oldPointer, uint64_t size);
 };
 
-struct Buffer
+struct Scaleform_Render_Text_SGMLParser_wchar_t
 {
-    MemoryHeap* heap;
+    MemoryHeap* pHeap;
     uint8_t unknown008[0x28];
-    uint16_t* data;
-    uint64_t capacity;
-    uint64_t count;
+    uint16_t* pBuffer;
+    uint64_t BufSize;
+    uint64_t BufPos;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf(Buffer* buffer, uint32_t uniChar)
+void Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf(Scaleform_Render_Text_SGMLParser_wchar_t* buffer, uint32_t uniChar)
 {
-    uint64_t capacity = buffer->capacity;
-    if (buffer->count + 6 > capacity)
+    uint64_t capacity = buffer->BufSize;
+    if (buffer->BufPos + 6 > capacity)
     {
-        uint16_t* data = buffer->data;
+        uint16_t* data = buffer->pBuffer;
         uint64_t newCapacity = capacity + 6;
-        buffer->capacity = newCapacity;
+        buffer->BufSize = newCapacity;
         if (!data)
-            buffer->data = static_cast<uint16_t*>(buffer->heap->unknown050(newCapacity * 2, 0));
+            buffer->pBuffer = static_cast<uint16_t*>(buffer->pHeap->unknown050(newCapacity * 2, 0));
         else
-            buffer->data = static_cast<uint16_t*>(Scaleform_Memory_pGlobalHeap->Realloc(data, newCapacity * 2));
+            buffer->pBuffer = static_cast<uint16_t*>(Scaleform_Memory_pGlobalHeap->Realloc(data, newCapacity * 2));
     }
-    buffer->data[buffer->count] = uniChar;
-    buffer->count++;
+    buffer->pBuffer[buffer->BufPos] = uniChar;
+    buffer->BufPos++;
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_AppendCharToBuf
 
@@ -998,25 +998,25 @@ namespace ns_Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Compare {
 // bytes, so only the wide string bounds the comparison.
 
 // A run of 16-bit characters with its length kept next to it.
-struct WideText
+struct Scaleform_Render_Text_SGMLElementDesc_Comparable_wchar_t
 {
-    uint16_t* text;                   // 0x00  the characters
-    uint64_t length;                  // 0x08  how many characters to compare
+    uint16_t* Str;                   // 0x00  the characters
+    uint64_t Size;                  // 0x08  how many characters to compare
 };
 
 // A run of 8-bit characters.  Only its first field is read here.
 struct SGMLElementDesc
 {
-    char* text;                       // 0x00  the characters
+    char* ElemName;                       // 0x00  the characters
 };
 
 // Compares `length` characters of `wide` against the bytes of `narrow`, and answers how `wide`
 // stands relative to `narrow`.
 int Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(const uint16_t* wide, const char* narrow, uint64_t length);
 
-int Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Compare(const SGMLElementDesc* p1, const WideText* p2)
+int Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Compare(const SGMLElementDesc* p1, const Scaleform_Render_Text_SGMLElementDesc_Comparable_wchar_t* p2)
 {
-    return -Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(p2->text, p1->text, p2->length);
+    return -Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(p2->Str, p1->ElemName, p2->Size);
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Compare
 
@@ -1211,7 +1211,7 @@ struct ParagraphFormat {
 };
 
 // An object with members at +0x20 and +0x70.  src: reasoned name
-struct Owner {
+struct Scaleform_Render_Text_SGMLStackElemDesc_wchar_t {
     char unknown000[0x20];
     TextFormat first;
     char unknown021[0x4f];
@@ -1224,7 +1224,7 @@ void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* second);
 void Scaleform_Render_Text_TextFormat_dtor(TextFormat* first);
 
 // Tears the members down, last first.
-void Owner::Scaleform_ConstructorMov_Destruct_SGMLStackElemDesc()
+void Scaleform_Render_Text_SGMLStackElemDesc_wchar_t::Scaleform_ConstructorMov_Destruct_SGMLStackElemDesc()
 {
     Scaleform_Render_Text_ParagraphFormat_dtor(&second);
     Scaleform_Render_Text_TextFormat_dtor(&first);
@@ -1318,7 +1318,7 @@ class SGMLCharIter
 {
 public:
     bool IsFinished() const { return pCurChar >= pEnd; }
-    bool IsEscapedChar() const { return HandleEscapes && *pCurChar == '&'; }
+    bool IsEscapedChar() const { return DoContentParsing && *pCurChar == '&'; }
     const Char* GetCurCharPtr() const { return pCurChar; }
     UPInt GetCurCharLen() const { return unsigned(pNextChar - pCurChar); }
     UInt32 GetChar() const { return CurChar; }
@@ -1326,7 +1326,7 @@ public:
     void operator++()
     {
         pCurChar = pNextChar;
-        if (HandleEscapes && *pCurChar == '&')
+        if (DoContentParsing && *pCurChar == '&')
             DecodeEscapedChar();
         else if (pCurChar < pEnd)
         {
@@ -1343,7 +1343,7 @@ public:
     const Char* pNextChar;
     const Char* pEnd;
     UInt32 CurChar;
-    bool HandleEscapes;
+    bool DoContentParsing;
 };
 
 template <class Char>
@@ -1391,8 +1391,8 @@ protected:
 
 public:
     MemoryHeap* pHeap;
-    ParserState State;
-    SGMLCharIter<Char> SGMLStrIter;
+    ParserState CurState;
+    SGMLCharIter<Char> Iter;
     Char* pBuffer;
     UPInt BufSize;
     UPInt BufPos;
@@ -1401,78 +1401,78 @@ public:
 template <class Char>
 int SGMLParser<Char>::GetNext()
 {
-    if (State == SGMLPS_ERROR)
+    if (CurState == SGMLPS_ERROR)
         return SGMLPS_ERROR;
 
-    if (!(State & SGMLPS_FINISHED))
+    if (!(CurState & SGMLPS_FINISHED))
     {
-        switch (State)
+        switch (CurState)
         {
         case SGMLPS_START_ELEMENT:
             SkipName();
         case SGMLPS_ATTRIBUTE:
         case SGMLPS_VALUE:
-            while (State == SGMLPS_ATTRIBUTE || State == SGMLPS_VALUE)
+            while (CurState == SGMLPS_ATTRIBUTE || CurState == SGMLPS_VALUE)
                 SkipAttribute();
         case SGMLPS_END_OF_ELEMENT:
-            if (SGMLStrIter.GetChar() == '>')
+            if (Iter.GetChar() == '>')
             {
-                ++SGMLStrIter;
-                State = (ParserState)(SGMLPS_START_ELEMENT | SGMLPS_FINISHED);
+                ++Iter;
+                CurState = (ParserState)(SGMLPS_START_ELEMENT | SGMLPS_FINISHED);
             }
             break;
         case SGMLPS_CONTENT:
-            while (!SGMLStrIter.IsFinished() && SGMLStrIter.GetChar() != '<')
-                ++SGMLStrIter;
-            State = (ParserState)(SGMLPS_CONTENT | SGMLPS_FINISHED);
+            while (!Iter.IsFinished() && Iter.GetChar() != '<')
+                ++Iter;
+            CurState = (ParserState)(SGMLPS_CONTENT | SGMLPS_FINISHED);
             break;
         case SGMLPS_END_ELEMENT:
-            while (!SGMLStrIter.IsFinished() && SGMLStrIter.GetChar() != '>')
-                ++SGMLStrIter;
-            if (SGMLStrIter.GetChar() == '>')
+            while (!Iter.IsFinished() && Iter.GetChar() != '>')
+                ++Iter;
+            if (Iter.GetChar() == '>')
             {
-                ++SGMLStrIter;
-                State = (ParserState)(SGMLPS_END_ELEMENT | SGMLPS_FINISHED);
+                ++Iter;
+                CurState = (ParserState)(SGMLPS_END_ELEMENT | SGMLPS_FINISHED);
             }
             else
-                State = SGMLPS_ERROR;
+                CurState = SGMLPS_ERROR;
             break;
         default:
             break;
         }
     }
-    if (State == SGMLPS_ERROR)
+    if (CurState == SGMLPS_ERROR)
         return SGMLPS_ERROR;
 
     int newState = SGMLPS_NONE;
-    while (!SGMLStrIter.IsFinished())
+    while (!Iter.IsFinished())
     {
         if (newState != SGMLPS_NONE)
             break;
-        switch (SGMLStrIter.GetChar())
+        switch (Iter.GetChar())
         {
         case 0:
             newState = SGMLPS_ERROR;
             break;
         case '<':
-            ++SGMLStrIter;
-            if (SGMLStrIter.GetChar() == '!')
+            ++Iter;
+            if (Iter.GetChar() == '!')
                 SkipComment();
-            else if (SGMLStrIter.GetChar() == '/')
+            else if (Iter.GetChar() == '/')
             {
-                ++SGMLStrIter;
+                ++Iter;
                 newState = SGMLPS_END_ELEMENT;
             }
             else
                 newState = SGMLPS_START_ELEMENT;
             break;
         case '/':
-            if (State == SGMLPS_END_OF_ELEMENT || State == SGMLPS_EMPTY_ELEMENT_FINISHED)
+            if (CurState == SGMLPS_END_OF_ELEMENT || CurState == SGMLPS_EMPTY_ELEMENT_FINISHED)
             {
-                ++SGMLStrIter;
-                if (SGMLStrIter.GetChar() == '>')
+                ++Iter;
+                if (Iter.GetChar() == '>')
                 {
-                    ++SGMLStrIter;
+                    ++Iter;
                     newState = SGMLPS_EMPTY_ELEMENT | SGMLPS_FINISHED;
                 }
                 else
@@ -1487,10 +1487,10 @@ int SGMLParser<Char>::GetNext()
         }
     }
     if (newState == SGMLPS_NONE)
-        State = SGMLPS_FINISHED;
+        CurState = SGMLPS_FINISHED;
     else
-        State = (ParserState)newState;
-    return State;
+        CurState = (ParserState)newState;
+    return CurState;
 }
 
 // src: PC_PDB_2019 0x1423e3bb0
@@ -1563,7 +1563,7 @@ class SGMLCharIter
 {
 public:
     bool IsFinished() const { return pCurChar >= pEnd; }
-    bool IsEscapedChar() const { return HandleEscapes && *pCurChar == '&'; }
+    bool IsEscapedChar() const { return DoContentParsing && *pCurChar == '&'; }
     const Char* GetCurCharPtr() const { return pCurChar; }
     UPInt GetCurCharLen() const { return unsigned(pNextChar - pCurChar); }
     UInt32 GetChar() const { return CurChar; }
@@ -1571,7 +1571,7 @@ public:
     void operator++()
     {
         pCurChar = pNextChar;
-        if (HandleEscapes && *pCurChar == '&')
+        if (DoContentParsing && *pCurChar == '&')
             DecodeEscapedChar();
         else if (pCurChar < pEnd)
         {
@@ -1588,7 +1588,7 @@ public:
     const Char* pNextChar;
     const Char* pEnd;
     UInt32 CurChar;
-    bool HandleEscapes;
+    bool DoContentParsing;
 };
 
 template <class Char>
@@ -1633,8 +1633,8 @@ protected:
 
 public:
     MemoryHeap* pHeap;
-    ParserState State;
-    SGMLCharIter<Char> SGMLStrIter;
+    ParserState CurState;
+    SGMLCharIter<Char> Iter;
     Char* pBuffer;
     UPInt BufSize;
     UPInt BufPos;
@@ -1643,37 +1643,37 @@ public:
 template <class Char>
 void SGMLParser<Char>::SkipSpaces()
 {
-    while (!SGMLStrIter.IsFinished() && SFiswspace((wchar_t)SGMLStrIter.GetChar()))
-        ++SGMLStrIter;
+    while (!Iter.IsFinished() && SFiswspace((wchar_t)Iter.GetChar()))
+        ++Iter;
 }
 
 template <class Char>
 bool SGMLParser<Char>::GetNextAttribute(const Char** ppattrName, UPInt* pattrNameSz)
 {
-    if (State == SGMLPS_ERROR)
+    if (CurState == SGMLPS_ERROR)
         return false;
-    if (State == SGMLPS_VALUE)
+    if (CurState == SGMLPS_VALUE)
         SkipAttribute();
     bool rv = false;
-    while (State == SGMLPS_ATTRIBUTE && !SGMLStrIter.IsFinished())
+    while (CurState == SGMLPS_ATTRIBUTE && !Iter.IsFinished())
     {
         ParseName(ppattrName, pattrNameSz);
         SkipSpaces();
-        if (!SGMLStrIter.IsFinished())
+        if (!Iter.IsFinished())
         {
-            if (SGMLStrIter.GetChar() == '=')
+            if (Iter.GetChar() == '=')
             {
-                ++SGMLStrIter;
+                ++Iter;
                 SkipSpaces();
-                State = SGMLPS_VALUE;
+                CurState = SGMLPS_VALUE;
                 rv = true;
             }
             else
                 SkipAttribute();
         }
     }
-    if (SGMLStrIter.IsFinished())
-        State = SGMLPS_ERROR;
+    if (Iter.IsFinished())
+        CurState = SGMLPS_ERROR;
     return rv;
 }
 
@@ -1747,13 +1747,13 @@ class SGMLCharIter
 {
 public:
     bool IsFinished() const { return pCurChar >= pEnd; }
-    bool IsEscapedChar() const { return HandleEscapes && *pCurChar == '&'; }
+    bool IsEscapedChar() const { return DoContentParsing && *pCurChar == '&'; }
     const Char* GetCurCharPtr() const { return pCurChar; }
     UPInt GetCurCharLen() const { return unsigned(pNextChar - pCurChar); }
     void SetHandleEscapes(bool handle)
     {
-        bool prev = HandleEscapes;
-        HandleEscapes = handle;
+        bool prev = DoContentParsing;
+        DoContentParsing = handle;
         if (handle && !prev && *pCurChar == '&')
             DecodeEscapedChar();
     }
@@ -1762,7 +1762,7 @@ public:
     void operator++()
     {
         pCurChar = pNextChar;
-        if (HandleEscapes && *pCurChar == '&')
+        if (DoContentParsing && *pCurChar == '&')
             DecodeEscapedChar();
         else if (pCurChar < pEnd)
         {
@@ -1779,7 +1779,7 @@ public:
     const Char* pNextChar;
     const Char* pEnd;
     UInt32 CurChar;
-    bool HandleEscapes;
+    bool DoContentParsing;
 };
 
 template <class Char>
@@ -1821,8 +1821,8 @@ protected:
 
 public:
     MemoryHeap* pHeap;
-    ParserState State;
-    SGMLCharIter<Char> SGMLStrIter;
+    ParserState CurState;
+    SGMLCharIter<Char> Iter;
     Char* pBuffer;
     UPInt BufSize;
     UPInt BufPos;
@@ -1832,21 +1832,21 @@ template <class Char>
 bool SGMLParser<Char>::GetNextAttributeValue(const Char** ppattrValue, UPInt* pattrValueSz)
 {
     bool rv = false;
-    if (State == SGMLPS_VALUE)
+    if (CurState == SGMLPS_VALUE)
     {
-        UInt32 quote = SGMLStrIter.GetChar();
+        UInt32 quote = Iter.GetChar();
         if (quote != '"' && quote != '\'')
-            State = SGMLPS_ERROR;
+            CurState = SGMLPS_ERROR;
         else
         {
-            ++SGMLStrIter;
-            *ppattrValue = SGMLStrIter.GetCurCharPtr();
+            ++Iter;
+            *ppattrValue = Iter.GetCurCharPtr();
             *pattrValueSz = 0;
             bool bufferUsed = false;
-            SGMLStrIter.SetHandleEscapes(true);
-            while (!SGMLStrIter.IsFinished() && SGMLStrIter.GetChar() != quote)
+            Iter.SetHandleEscapes(true);
+            while (!Iter.IsFinished() && Iter.GetChar() != quote)
             {
-                if (SGMLStrIter.IsEscapedChar())
+                if (Iter.IsEscapedChar())
                 {
                     if (!bufferUsed)
                     {
@@ -1854,36 +1854,36 @@ bool SGMLParser<Char>::GetNextAttributeValue(const Char** ppattrValue, UPInt* pa
                         AppendToBuf(*ppattrValue, *pattrValueSz);
                         bufferUsed = true;
                     }
-                    AppendCharToBuf((Char)SGMLStrIter.GetChar());
+                    AppendCharToBuf((Char)Iter.GetChar());
                 }
                 else if (bufferUsed)
-                    AppendToBuf(SGMLStrIter.GetCurCharPtr(), SGMLStrIter.GetCurCharLen());
+                    AppendToBuf(Iter.GetCurCharPtr(), Iter.GetCurCharLen());
                 else
-                    *pattrValueSz += SGMLStrIter.GetCurCharLen();
-                ++SGMLStrIter;
+                    *pattrValueSz += Iter.GetCurCharLen();
+                ++Iter;
             }
-            SGMLStrIter.SetHandleEscapes(false);
+            Iter.SetHandleEscapes(false);
             if (bufferUsed)
             {
                 *ppattrValue = pBuffer;
                 *pattrValueSz = BufPos;
             }
-            if (SGMLStrIter.IsFinished())
-                State = SGMLPS_ERROR;
+            if (Iter.IsFinished())
+                CurState = SGMLPS_ERROR;
             else
             {
                 rv = true;
-                ++SGMLStrIter;
+                ++Iter;
                 SkipSpaces();
-                if (SGMLStrIter.GetChar() == '>' || SGMLStrIter.GetChar() == '/')
-                    State = SGMLPS_END_OF_ELEMENT;
+                if (Iter.GetChar() == '>' || Iter.GetChar() == '/')
+                    CurState = SGMLPS_END_OF_ELEMENT;
                 else
-                    State = SGMLPS_ATTRIBUTE;
+                    CurState = SGMLPS_ATTRIBUTE;
             }
         }
     }
-    if (SGMLStrIter.IsFinished())
-        State = SGMLPS_ERROR;
+    if (Iter.IsFinished())
+        CurState = SGMLPS_ERROR;
     return rv;
 }
 
@@ -1945,22 +1945,22 @@ bool Scaleform_Render_Text_SGMLCharIter_wchar_t_IsXDigit(int ch)
 namespace ns_Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less {
 int32_t Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(void* a, void* b, void* c);
 
-struct Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less_Key
+struct Scaleform_Render_Text_SGMLElementDesc_Comparable_wchar_t
 {
-    void* name;  // 0x00
-    void* extra; // 0x08
+    void* Str;  // 0x00
+    void* Size; // 0x08
 };
 
 // Reasoned: ordering predicate on keys.
 struct SGMLElementDesc
 {
-    int32_t Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less(const Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less_Key* key) const;
-    void* name; // 0x00
+    int32_t Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less(const Scaleform_Render_Text_SGMLElementDesc_Comparable_wchar_t* key) const;
+    void* ElemName; // 0x00
 };
 
-int32_t SGMLElementDesc::Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less(const Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less_Key* p2) const
+int32_t SGMLElementDesc::Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less(const Scaleform_Render_Text_SGMLElementDesc_Comparable_wchar_t* p2) const
 {
-    return -Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(p2->name, name, p2->extra) < 0;
+    return -Scaleform_Render_Text_SGMLCharIter_wchar_t_StrCompare(p2->Str, ElemName, p2->Size) < 0;
 }
 }   // namespace ns_Scaleform_Render_Text_SGMLElementDesc_Comparator_wchar_t_Less
 
@@ -2027,13 +2027,13 @@ class SGMLCharIter
 {
 public:
     bool IsFinished() const { return pCurChar >= pEnd; }
-    bool IsEscapedChar() const { return HandleEscapes && *pCurChar == '&'; }
+    bool IsEscapedChar() const { return DoContentParsing && *pCurChar == '&'; }
     const Char* GetCurCharPtr() const { return pCurChar; }
     UPInt GetCurCharLen() const { return unsigned(pNextChar - pCurChar); }
     void SetHandleEscapes(bool handle)
     {
-        bool prev = HandleEscapes;
-        HandleEscapes = handle;
+        bool prev = DoContentParsing;
+        DoContentParsing = handle;
         if (handle && !prev && *pCurChar == '&')
             DecodeEscapedChar();
     }
@@ -2042,7 +2042,7 @@ public:
     void operator++()
     {
         pCurChar = pNextChar;
-        if (HandleEscapes && *pCurChar == '&')
+        if (DoContentParsing && *pCurChar == '&')
             DecodeEscapedChar();
         else if (pCurChar < pEnd)
         {
@@ -2059,7 +2059,7 @@ public:
     const Char* pNextChar;
     const Char* pEnd;
     UInt32 CurChar;
-    bool HandleEscapes;
+    bool DoContentParsing;
 };
 
 template <class Char>
@@ -2103,8 +2103,8 @@ protected:
 
 public:
     MemoryHeap* pHeap;
-    ParserState State;
-    SGMLCharIter<Char> SGMLStrIter;
+    ParserState CurState;
+    SGMLCharIter<Char> Iter;
     Char* pBuffer;
     UPInt BufSize;
     UPInt BufPos;
@@ -2114,15 +2114,15 @@ public:
 template <class Char>
 bool SGMLParser<Char>::ParseContent(const Char** ppContent, UPInt* pcontentSize)
 {
-    if (State == SGMLPS_CONTENT)
+    if (CurState == SGMLPS_CONTENT)
     {
-        *ppContent = SGMLStrIter.GetCurCharPtr();
+        *ppContent = Iter.GetCurCharPtr();
         *pcontentSize = 0;
         bool bufferUsed = false;
-        SGMLStrIter.SetHandleEscapes(true);
-        while (!SGMLStrIter.IsFinished() && (SGMLStrIter.GetChar() != '<' || SGMLStrIter.IsEscapedChar()))
+        Iter.SetHandleEscapes(true);
+        while (!Iter.IsFinished() && (Iter.GetChar() != '<' || Iter.IsEscapedChar()))
         {
-            if (SFiswspace((wchar_t)SGMLStrIter.GetChar()) && CondenseWhite)
+            if (SFiswspace((wchar_t)Iter.GetChar()) && CondenseWhite)
             {
                 if (!bufferUsed)
                 {
@@ -2135,7 +2135,7 @@ bool SGMLParser<Char>::ParseContent(const Char** ppContent, UPInt* pcontentSize)
             }
             else
             {
-                if (SGMLStrIter.IsEscapedChar())
+                if (Iter.IsEscapedChar())
                 {
                     if (!bufferUsed)
                     {
@@ -2143,13 +2143,13 @@ bool SGMLParser<Char>::ParseContent(const Char** ppContent, UPInt* pcontentSize)
                         AppendToBuf(*ppContent, *pcontentSize);
                         bufferUsed = true;
                     }
-                    AppendCharToBuf((Char)SGMLStrIter.GetChar());
+                    AppendCharToBuf((Char)Iter.GetChar());
                 }
                 else if (bufferUsed)
-                    AppendToBuf(SGMLStrIter.GetCurCharPtr(), SGMLStrIter.GetCurCharLen());
+                    AppendToBuf(Iter.GetCurCharPtr(), Iter.GetCurCharLen());
                 else
-                    *pcontentSize += SGMLStrIter.GetCurCharLen();
-                ++SGMLStrIter;
+                    *pcontentSize += Iter.GetCurCharLen();
+                ++Iter;
             }
         }
         if (bufferUsed)
@@ -2157,13 +2157,13 @@ bool SGMLParser<Char>::ParseContent(const Char** ppContent, UPInt* pcontentSize)
             *ppContent = pBuffer;
             *pcontentSize = BufPos;
         }
-        if (SGMLStrIter.IsFinished() || (SGMLStrIter.GetChar() == '<' && !SGMLStrIter.IsEscapedChar()))
-            State = (ParserState)(State | SGMLPS_FINISHED);
+        if (Iter.IsFinished() || (Iter.GetChar() == '<' && !Iter.IsEscapedChar()))
+            CurState = (ParserState)(CurState | SGMLPS_FINISHED);
         else
-            State = SGMLPS_ERROR;
-        SGMLStrIter.SetHandleEscapes(false);
+            CurState = SGMLPS_ERROR;
+        Iter.SetHandleEscapes(false);
     }
-    return State != SGMLPS_ERROR;
+    return CurState != SGMLPS_ERROR;
 }
 
 // src: PC_PDB_2019 0x1423e44a0
@@ -2175,15 +2175,15 @@ template bool SGMLParser<wchar_t>::ParseContent(const wchar_t** content, UPInt* 
 
 // @f4 0x1423e4770  Scaleform/render/text/text_sgmlparser.h:717
 namespace ns_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement {
-struct Cursor_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement {
-    uint8_t* start;
-    uint16_t* pos;
-    uint16_t* end;
-    uint32_t value;
-    uint8_t escapes;
+struct Scaleform_Render_Text_SGMLCharIter_wchar_t {
+    uint8_t* pCurChar;
+    uint16_t* pNextChar;
+    uint16_t* pEnd;
+    uint32_t CurChar;
+    uint8_t DoContentParsing;
 };
 
-void Scaleform_Render_Text_SGMLCharIter_wchar_t_DecodeEscapedChar(Cursor_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement* c);
+void Scaleform_Render_Text_SGMLCharIter_wchar_t_DecodeEscapedChar(Scaleform_Render_Text_SGMLCharIter_wchar_t* c);
 
 struct Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement;
 void Scaleform_Render_Text_SGMLParser_wchar_t_ParseName(Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement* r);
@@ -2192,7 +2192,7 @@ struct Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement {
     void* unk00;
     uint32_t state;
     uint32_t unk0c;
-    Cursor_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement cursor;
+    Scaleform_Render_Text_SGMLCharIter_wchar_t cursor;
 
     bool Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement();
 };
@@ -2201,18 +2201,18 @@ bool Reader_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement::Scaleform_
 {
     if (state == 4) {
         Scaleform_Render_Text_SGMLParser_wchar_t_ParseName(this);
-        if (cursor.value == 0x3e) {
-            Cursor_Scaleform_Render_Text_SGMLParser_wchar_t_ParseEndElement* c = &cursor;
+        if (cursor.CurChar == 0x3e) {
+            Scaleform_Render_Text_SGMLCharIter_wchar_t* c = &cursor;
             state = 0x8004;
-            bool esc = c->escapes != 0;
-            c->start = (uint8_t*)c->pos;
-            if (esc && *c->pos == 0x26) {
+            bool esc = c->DoContentParsing != 0;
+            c->pCurChar = (uint8_t*)c->pNextChar;
+            if (esc && *c->pNextChar == 0x26) {
                 Scaleform_Render_Text_SGMLCharIter_wchar_t_DecodeEscapedChar(c);
                 return true;
             }
-            if (c->pos < c->end) {
-                c->value = *c->pos;
-                c->pos = c->pos + 1;
+            if (c->pNextChar < c->pEnd) {
+                c->CurChar = *c->pNextChar;
+                c->pNextChar = c->pNextChar + 1;
             }
             return true;
         }
@@ -2437,7 +2437,7 @@ class SGMLCharIter
 {
 public:
     bool IsFinished() const { return pCurChar >= pEnd; }
-    bool IsEscapedChar() const { return HandleEscapes && *pCurChar == '&'; }
+    bool IsEscapedChar() const { return DoContentParsing && *pCurChar == '&'; }
     const Char* GetCurCharPtr() const { return pCurChar; }
     UPInt GetCurCharLen() const { return unsigned(pNextChar - pCurChar); }
     UInt32 GetChar() const { return CurChar; }
@@ -2445,7 +2445,7 @@ public:
     void operator++()
     {
         pCurChar = pNextChar;
-        if (HandleEscapes && *pCurChar == '&')
+        if (DoContentParsing && *pCurChar == '&')
             DecodeEscapedChar();
         else if (pCurChar < pEnd)
         {
@@ -2462,7 +2462,7 @@ public:
     const Char* pNextChar;
     const Char* pEnd;
     UInt32 CurChar;
-    bool HandleEscapes;
+    bool DoContentParsing;
 };
 
 template <class Char>
@@ -2502,8 +2502,8 @@ protected:
 
 public:
     MemoryHeap* pHeap;
-    ParserState State;
-    SGMLCharIter<Char> SGMLStrIter;
+    ParserState CurState;
+    SGMLCharIter<Char> Iter;
     Char* pBuffer;
     UPInt BufSize;
     UPInt BufPos;
@@ -2512,15 +2512,15 @@ public:
 template <class Char>
 void SGMLParser<Char>::ParseName(const Char** ppname, UPInt* plen)
 {
-    *ppname = SGMLStrIter.GetCurCharPtr();
+    *ppname = Iter.GetCurCharPtr();
     *plen = 0;
     bool bufferUsed = false;
-    while (!SGMLStrIter.IsFinished())
+    while (!Iter.IsFinished())
     {
-        UInt32 ch = SGMLStrIter.GetChar();
+        UInt32 ch = Iter.GetChar();
         if (ch == '<' || ch == '=' || ch == '>' || ch == '/' || SFiswspace((wchar_t)ch))
             break;
-        if (SGMLStrIter.IsEscapedChar())
+        if (Iter.IsEscapedChar())
         {
             if (!bufferUsed)
             {
@@ -2528,13 +2528,13 @@ void SGMLParser<Char>::ParseName(const Char** ppname, UPInt* plen)
                 AppendToBuf(*ppname, *plen);
                 bufferUsed = true;
             }
-            AppendCharToBuf((Char)SGMLStrIter.GetChar());
+            AppendCharToBuf((Char)Iter.GetChar());
         }
         else if (bufferUsed)
-            AppendToBuf(SGMLStrIter.GetCurCharPtr(), SGMLStrIter.GetCurCharLen());
+            AppendToBuf(Iter.GetCurCharPtr(), Iter.GetCurCharLen());
         else
-            *plen += SGMLStrIter.GetCurCharLen();
-        ++SGMLStrIter;
+            *plen += Iter.GetCurCharLen();
+        ++Iter;
     }
     if (bufferUsed)
     {
@@ -2559,23 +2559,23 @@ namespace Text {
 template <class Char>
 class SGMLCharIter {
 public:
-    const Char* pCur; // +0x00
-    const Char* pNext; // +0x08
+    const Char* pCurChar; // +0x00
+    const Char* pNextChar; // +0x08
     const Char* pEnd; // +0x10
     unsigned int CurChar; // +0x18
-    bool DoDecode; // +0x1C
+    bool DoContentParsing; // +0x1C
 
 private:
     unsigned long DecodeEscapedChar();
 
 public:
     void NextChar() {
-        pCur = pNext;
-        if (DoDecode && *pCur == '&') {
+        pCurChar = pNextChar;
+        if (DoContentParsing && *pCurChar == '&') {
             DecodeEscapedChar();
-        } else if (pCur < pEnd) {
-            CurChar = *pCur;
-            pNext = pCur + 1;
+        } else if (pCurChar < pEnd) {
+            CurChar = *pCurChar;
+            pNextChar = pCurChar + 1;
         }
     }
 };
@@ -2584,7 +2584,7 @@ template <class Char>
 class SGMLParser {
 public:
     char pad00[8];
-    int State; // +0x08
+    int CurState; // +0x08
     int pad0C;
     SGMLCharIter<Char> Iter; // +0x10
 
@@ -2598,15 +2598,15 @@ public:
 
 template <>
 bool SGMLParser<wchar_t>::ParseStartTag(const wchar_t** ppelemName, unsigned __int64* pelemLen) {
-    if (State == 2) {
+    if (CurState == 2) {
         ParseName(ppelemName, pelemLen);
         if (Iter.CurChar == '>') {
-            State = 0x8002;
+            CurState = 0x8002;
             Iter.NextChar();
         } else if (Iter.CurChar == '/') {
-            State = 6;
+            CurState = 6;
         } else {
-            State = 7;
+            CurState = 7;
             SkipSpaces();
             return true;
         }
@@ -2625,21 +2625,21 @@ namespace ns_Scaleform_ArrayBase_PopBack_Text {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(void* self, void* a, uint64_t b);
 extern "C" void Scaleform_ConstructorMov_ConstructArray_Text(void* self, uint64_t count);
 
-struct Cls {
-    uint8_t* data;
-    uint64_t size;
+struct Scaleform_ArrayBase {
+    uint8_t* Data_Data;
+    uint64_t Data_Size;
     uint8_t unk10[8];
-    void* unk18;
+    void* Data_pHeap;
 };
 
-extern "C" void Scaleform_ArrayBase_PopBack_Text(Cls* self, uint64_t index)
+extern "C" void Scaleform_ArrayBase_PopBack_Text(Scaleform_ArrayBase* self, uint64_t index)
 {
-    uint64_t oldSize = self->size;
+    uint64_t oldSize = self->Data_Size;
     uint64_t diff = oldSize - index;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(self, self->unk18, diff);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(self, self->Data_pHeap, diff);
     if (diff > oldSize) {
         uint64_t count = diff - oldSize;
-        uint8_t* p = self->data + oldSize * 0x98;
+        uint8_t* p = self->Data_Data + oldSize * 0x98;
         Scaleform_ConstructorMov_ConstructArray_Text(p, count);
     }
 }
@@ -2650,20 +2650,20 @@ namespace ns_Scaleform_ArrayBase_PushBack_SGMLStackElemDesc {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(void* self, void* a, uint64_t b);
 extern "C" void Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser(void* self, void* a);
 
-struct Cls {
-    void* data;
-    uint64_t count;
-    uint64_t unk10;
-    uint64_t unk18;
+struct Scaleform_ArrayBase {
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
+    uint64_t Data_pHeap;
 };
 
-extern "C" void Scaleform_ArrayBase_PushBack_SGMLStackElemDesc(Cls* self, void* val)
+extern "C" void Scaleform_ArrayBase_PushBack_SGMLStackElemDesc(Scaleform_ArrayBase* self, void* val)
 {
-    uint64_t r8 = self->count + 1;
-    void* rdx = reinterpret_cast<void*>(self->unk18);
+    uint64_t r8 = self->Data_Size + 1;
+    void* rdx = reinterpret_cast<void*>(self->Data_pHeap);
     Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(self, rdx, r8);
-    uint64_t n = self->count;
-    uint8_t* p = static_cast<uint8_t*>(self->data) - 0x98 + n * 0x98;
+    uint64_t n = self->Data_Size;
+    uint8_t* p = static_cast<uint8_t*>(self->Data_Data) - 0x98 + n * 0x98;
     if (p != nullptr) {
         Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser(p, val);
     }
@@ -2675,18 +2675,18 @@ namespace ns_Scaleform_ArrayBase_PushBack_HTMLImageTagInfo {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(void* self, uint64_t param, uint64_t count);
 extern "C" void Scaleform_Render_Text_StyledText_HTMLImageTagInfo_ctor(void* self, void* param);
 
-struct Scaleform_ArrayBase_PushBack_HTMLImageTagInfo_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+struct Scaleform_ArrayBase {
+    uint64_t Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
+    uint64_t Data_pHeap;
 };
 
-extern "C" void Scaleform_ArrayBase_PushBack_HTMLImageTagInfo(Scaleform_ArrayBase_PushBack_HTMLImageTagInfo_Struct* self, void* val)
+extern "C" void Scaleform_ArrayBase_PushBack_HTMLImageTagInfo(Scaleform_ArrayBase* self, void* val)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(self, self->unk18, self->unk08 + 1);
-    uint64_t count = self->unk08;
-    uint8_t* ptr = reinterpret_cast<uint8_t*>(self->unk00) - 0x40 + (count << 6);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(self, self->Data_pHeap, self->Data_Size + 1);
+    uint64_t count = self->Data_Size;
+    uint8_t* ptr = reinterpret_cast<uint8_t*>(self->Data_Data) - 0x40 + (count << 6);
     if (ptr != nullptr) {
         Scaleform_Render_Text_StyledText_HTMLImageTagInfo_ctor(ptr, val);
     }
@@ -2698,20 +2698,20 @@ namespace ns_Scaleform_ArrayDataDH_PushBack_SGMLStackElemDesc {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(void* self, void* a, uint64_t b);
 extern "C" void Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser(void* self, void* a);
 
-struct Cls {
-    void* data;
-    uint64_t count;
-    uint64_t unk10;
-    uint64_t unk18;
+struct Scaleform_ArrayDataDH {
+    void* Data;
+    uint64_t Size;
+    uint64_t Policy;
+    uint64_t pHeap;
 };
 
-extern "C" void Scaleform_ArrayDataDH_PushBack_SGMLStackElemDesc(Cls* self, void* val)
+extern "C" void Scaleform_ArrayDataDH_PushBack_SGMLStackElemDesc(Scaleform_ArrayDataDH* self, void* val)
 {
-    uint64_t r8 = self->count + 1;
-    void* rdx = reinterpret_cast<void*>(self->unk18);
+    uint64_t r8 = self->Size + 1;
+    void* rdx = reinterpret_cast<void*>(self->pHeap);
     Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(self, rdx, r8);
-    uint64_t n = self->count;
-    uint8_t* p = static_cast<uint8_t*>(self->data) - 0x98 + n * 0x98;
+    uint64_t n = self->Size;
+    uint8_t* p = static_cast<uint8_t*>(self->Data) - 0x98 + n * 0x98;
     if (p != nullptr) {
         Scaleform_Render_Text_SGMLStackElemDesc_wchar_t_ctor_Text_HTMLParser(p, val);
     }
@@ -2723,18 +2723,18 @@ namespace ns_Scaleform_ArrayDataDH_PushBack_StyledText {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(void* self, uint64_t param, uint64_t count);
 extern "C" void Scaleform_Render_Text_StyledText_HTMLImageTagInfo_ctor(void* self, void* param);
 
-struct Scaleform_ArrayBase_PushBack_HTMLImageTagInfo_Struct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+struct Scaleform_ArrayDataDH {
+    uint64_t Data;
+    uint64_t Size;
+    uint64_t Policy;
+    uint64_t pHeap;
 };
 
-extern "C" void Scaleform_ArrayDataDH_PushBack_StyledText(Scaleform_ArrayBase_PushBack_HTMLImageTagInfo_Struct* self, void* val)
+extern "C" void Scaleform_ArrayDataDH_PushBack_StyledText(Scaleform_ArrayDataDH* self, void* val)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(self, self->unk18, self->unk08 + 1);
-    uint64_t count = self->unk08;
-    uint8_t* ptr = reinterpret_cast<uint8_t*>(self->unk00) - 0x40 + (count << 6);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_HTMLImageTagInfo(self, self->pHeap, self->Size + 1);
+    uint64_t count = self->Size;
+    uint8_t* ptr = reinterpret_cast<uint8_t*>(self->Data) - 0x40 + (count << 6);
     if (ptr != nullptr) {
         Scaleform_Render_Text_StyledText_HTMLImageTagInfo_ctor(ptr, val);
     }
@@ -2996,21 +2996,21 @@ namespace ns_Scaleform_ArrayDataDH_Resize_Text {
 extern "C" void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(void* self, void* a, void* b);
 extern "C" void Scaleform_ConstructorMov_ConstructArray_Text(void* self, uint64_t count);
 
-struct Cls {
-    void* data;
-    uint64_t count;
-    uint64_t unk10;
-    void* unk18;
+struct Scaleform_ArrayDataDH {
+    void* Data;
+    uint64_t Size;
+    uint64_t Policy;
+    void* pHeap;
 };
 
-extern "C" void Scaleform_ArrayDataDH_Resize_Text(Cls* self, uint64_t newSize)
+extern "C" void Scaleform_ArrayDataDH_Resize_Text(Scaleform_ArrayDataDH* self, uint64_t newSize)
 {
-    uint64_t oldCount = self->count;
-    void* p = self->unk18;
+    uint64_t oldCount = self->Size;
+    void* p = self->pHeap;
     Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(self, p, reinterpret_cast<void*>(newSize));
     if (newSize > oldCount) {
         uint64_t diff = newSize - oldCount;
-        uint8_t* base = static_cast<uint8_t*>(self->data) + oldCount * 0x98;
+        uint8_t* base = static_cast<uint8_t*>(self->Data) + oldCount * 0x98;
         Scaleform_ConstructorMov_ConstructArray_Text(base, diff);
     }
 }
@@ -3039,7 +3039,7 @@ struct SGMLStackElemDesc
     ParagraphFormat ParaFmt;
 };
 
-struct ScaleformArrayDataBase
+struct Scaleform_ArrayDataBase
 {
     SGMLStackElemDesc* Data;
     unsigned __int64 Size;
@@ -3048,17 +3048,17 @@ struct ScaleformArrayDataBase
 
 void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* paragraphFormat);
 void Scaleform_Render_Text_TextFormat_dtor(TextFormat* textFormat);
-void Scaleform_ArrayDataBase_Reserve_SGMLStackElemDesc(ScaleformArrayDataBase* array, void* pheapAddr, unsigned __int64 newSize);
+void Scaleform_ArrayDataBase_Reserve_SGMLStackElemDesc(Scaleform_ArrayDataBase* array, void* pheapAddr, unsigned __int64 newSize);
 
 // src: PDB 1.10.155
 // Scaleform::ArrayDataBase<Scaleform::Render::Text::SGMLStackElemDesc<wchar_t>,
 //   Scaleform::AllocatorDH<Scaleform::Render::Text::SGMLStackElemDesc<wchar_t>,2>,
 //   Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct
-void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(ScaleformArrayDataBase* array, void* pheapAddr, unsigned __int64 newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_SGMLStackElemDesc(Scaleform_ArrayDataBase* array, void* pheapAddr, unsigned __int64 newSize)
 {
     unsigned __int64 size = array->Size;
     unsigned __int64 oldSize = newSize;
-    ScaleformArrayDataBase* self = array;
+    Scaleform_ArrayDataBase* self = array;
     if (newSize < size)
     {
         unsigned __int64 remaining = size - oldSize;
@@ -3139,20 +3139,20 @@ int Scaleform_SFiswalnum(wchar_t ch)
 
 // @f4 0x1423e5350  Scaleform/render/text/text_sgmlparser.h:373
 struct UnkObject {
-    uint64_t unk00;
+    uint64_t pHeap;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Iter_pCurChar;
+    uint64_t Iter_pNextChar;
+    uint64_t Iter_pEnd;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint8_t unk48;
+    uint64_t pBuffer;
+    uint64_t BufSize;
+    uint64_t BufPos;
+    uint8_t CondenseWhite;
 };
 
 void Scaleform_Render_Text_SGMLParser_wchar_t_SetCondenseWhite(UnkObject* self) {
-    self->unk48 = 1;
+    self->CondenseWhite = 1;
 }
 
 // @f4 0x1423e5360  Scaleform/render/text/text_sgmlparser.h:827
@@ -3194,7 +3194,7 @@ public:
     void operator++()
     {
         pCurChar = pNextChar;
-        if (HandleEscapes && *pCurChar == '&')
+        if (DoContentParsing && *pCurChar == '&')
             DecodeEscapedChar();
         else if (pCurChar < pEnd)
         {
@@ -3211,7 +3211,7 @@ public:
     const Char* pNextChar;
     const Char* pEnd;
     UInt32 CurChar;
-    bool HandleEscapes;
+    bool DoContentParsing;
 };
 
 template <class Char>
@@ -3232,58 +3232,58 @@ protected:
     void SkipAttribute();
 
 public:
-    void* vtable;
-    ParserState State;
-    SGMLCharIter<Char> SGMLStrIter;
+    void* pHeap;
+    ParserState CurState;
+    SGMLCharIter<Char> Iter;
 };
 
 template <class Char>
 void SGMLParser<Char>::SkipAttribute()
 {
-    if (State == SGMLPS_ATTRIBUTE)
+    if (CurState == SGMLPS_ATTRIBUTE)
     {
         SkipSpaces();
-        while (!SGMLStrIter.IsFinished() && SFiswalnum((wchar_t)SGMLStrIter.GetChar()) && SGMLStrIter.GetChar() != '=')
-            ++SGMLStrIter;
-        if (SGMLStrIter.IsFinished())
+        while (!Iter.IsFinished() && SFiswalnum((wchar_t)Iter.GetChar()) && Iter.GetChar() != '=')
+            ++Iter;
+        if (Iter.IsFinished())
         {
-            State = SGMLPS_ERROR;
+            CurState = SGMLPS_ERROR;
             return;
         }
-        if (SGMLStrIter.GetChar() == '=')
+        if (Iter.GetChar() == '=')
         {
-            ++SGMLStrIter;
+            ++Iter;
             SkipSpaces();
-            State = SGMLPS_VALUE;
+            CurState = SGMLPS_VALUE;
         }
-        else if (SGMLStrIter.GetChar() == '/' || SGMLStrIter.GetChar() == '>')
-            State = SGMLPS_END_OF_ELEMENT;
+        else if (Iter.GetChar() == '/' || Iter.GetChar() == '>')
+            CurState = SGMLPS_END_OF_ELEMENT;
         else
-            State = SGMLPS_ERROR;
+            CurState = SGMLPS_ERROR;
     }
-    if (State == SGMLPS_VALUE)
+    if (CurState == SGMLPS_VALUE)
     {
-        UInt32 quote = SGMLStrIter.GetChar();
+        UInt32 quote = Iter.GetChar();
         if (quote != '\"' && quote != '\'')
         {
-            State = SGMLPS_ERROR;
+            CurState = SGMLPS_ERROR;
             return;
         }
         do
         {
-            ++SGMLStrIter;
-        } while (!SGMLStrIter.IsFinished() && SGMLStrIter.GetChar() != quote);
-        if (SGMLStrIter.IsFinished())
+            ++Iter;
+        } while (!Iter.IsFinished() && Iter.GetChar() != quote);
+        if (Iter.IsFinished())
         {
-            State = SGMLPS_ERROR;
+            CurState = SGMLPS_ERROR;
             return;
         }
-        ++SGMLStrIter;
+        ++Iter;
         SkipSpaces();
-        if (SGMLStrIter.GetChar() == '>' || SGMLStrIter.GetChar() == '/')
-            State = SGMLPS_END_OF_ELEMENT;
+        if (Iter.GetChar() == '>' || Iter.GetChar() == '/')
+            CurState = SGMLPS_END_OF_ELEMENT;
         else
-            State = SGMLPS_ATTRIBUTE;
+            CurState = SGMLPS_ATTRIBUTE;
     }
 }
 
@@ -3305,25 +3305,25 @@ template <class C>
 class SGMLCharIter
 {
 public:
-    const C* pCur;          // 0x00
-    const C* pNext;         // 0x08
+    const C* pCurChar;          // 0x00
+    const C* pNextChar;         // 0x08
     const C* pEnd;          // 0x10
     uint32_t CurChar;       // 0x18
-    bool Decode;            // 0x1c
+    bool DoContentParsing;            // 0x1c
 
 private:
     unsigned long DecodeEscapedChar();
 public:
-    bool IsFinished() const { return pCur >= pEnd; }
+    bool IsFinished() const { return pCurChar >= pEnd; }
     void GetNext()
     {
-        pCur = pNext;
-        if (Decode && *pCur == '&')
+        pCurChar = pNextChar;
+        if (DoContentParsing && *pCurChar == '&')
             DecodeEscapedChar();
-        else if (pCur < pEnd)
+        else if (pCurChar < pEnd)
         {
-            CurChar = *pCur;
-            pNext = pCur + 1;
+            CurChar = *pCurChar;
+            pNextChar = pCurChar + 1;
         }
     }
 };
@@ -3413,7 +3413,7 @@ public:
     void operator++()
     {
         pCurChar = pNextChar;
-        if (HandleEscapes && *pCurChar == '&')
+        if (DoContentParsing && *pCurChar == '&')
             DecodeEscapedChar();
         else if (pCurChar < pEnd)
         {
@@ -3430,7 +3430,7 @@ public:
     const Char* pNextChar;
     const Char* pEnd;
     UInt32 CurChar;
-    bool HandleEscapes;
+    bool DoContentParsing;
 };
 
 template <class Char>
@@ -3453,22 +3453,22 @@ protected:
     void SkipName();
 
 public:
-    void* vtable;
-    ParserState State;
-    SGMLCharIter<Char> SGMLStrIter;
+    void* pHeap;
+    ParserState CurState;
+    SGMLCharIter<Char> Iter;
 };
 
 template <class Char>
 void SGMLParser<Char>::SkipName()
 {
-    if (State == SGMLPS_START_ELEMENT)
+    if (CurState == SGMLPS_START_ELEMENT)
     {
-        while (!SGMLStrIter.IsFinished())
+        while (!Iter.IsFinished())
         {
-            UInt32 ch = SGMLStrIter.GetChar();
+            UInt32 ch = Iter.GetChar();
             if (ch == '<' || ch == '=' || ch == '>' || ch == '/' || SFiswspace((wchar_t)ch))
                 break;
-            ++SGMLStrIter;
+            ++Iter;
         }
     }
 }
@@ -3525,7 +3525,7 @@ public:
     void operator++()
     {
         pCurChar = pNextChar;
-        if (HandleEscapes && *pCurChar == '&')
+        if (DoContentParsing && *pCurChar == '&')
             DecodeEscapedChar();
         else if (pCurChar < pEnd)
         {
@@ -3542,7 +3542,7 @@ public:
     const Char* pNextChar;
     const Char* pEnd;
     UInt32 CurChar;
-    bool HandleEscapes;
+    bool DoContentParsing;
 };
 
 template <class Char>
@@ -3565,16 +3565,16 @@ protected:
     void SkipName();
 
 public:
-    void* vtable;
-    ParserState State;
-    SGMLCharIter<Char> SGMLStrIter;
+    void* pHeap;
+    ParserState CurState;
+    SGMLCharIter<Char> Iter;
 };
 
 template <class Char>
 void SGMLParser<Char>::SkipSpaces()
 {
-    while (!SGMLStrIter.IsFinished() && SFiswspace((wchar_t)SGMLStrIter.GetChar()))
-        ++SGMLStrIter;
+    while (!Iter.IsFinished() && SFiswspace((wchar_t)Iter.GetChar()))
+        ++Iter;
 }
 
 // src: PC_PDB_2019 0x1423e5780

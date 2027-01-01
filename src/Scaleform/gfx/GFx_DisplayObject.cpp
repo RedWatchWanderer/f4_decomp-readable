@@ -214,44 +214,44 @@ void Scaleform_Render_TreeNode_SetVisible(void* target, bool notify);
 struct DisplayObjectBase
 {
     const void* vtable;
-    uint32_t type;
+    uint32_t RefCount;
     uint32_t unk0c;
-    void* link;
+    void* pWeakProxy;
     const void* handler;
-    void* owner;
-    uint32_t priority;
-    uint32_t index;
-    uint32_t state;
+    void* pASRoot;
+    uint32_t Id;
+    uint32_t Depth;
+    uint32_t CreateFrame;
     uint32_t unk34;
     void* context;
     uint64_t unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
+    void* pRenNode;
+    void* pGeomData;
+    void* pPerspectiveData;
+    void* pIndXFormData;
     uint32_t flags;
     uint16_t unk6c;
 };
 
 DisplayObjectBase* Scaleform_GFx_DisplayObjectBase_ctor(DisplayObjectBase* object, void* pasRoot, void* parent, const layout::ResourceId* id)
 {
-    object->type = 1;
-    object->link = 0;
-    object->owner = pasRoot;
+    object->RefCount = 1;
+    object->pWeakProxy = 0;
+    object->pASRoot = pasRoot;
     object->vtable = &Scaleform_GFx_DisplayObjectBase_vftable_RefCountBaseWeakSupport;
     object->handler = &Scaleform_GFx_DisplayObjectBase_vftable_LogBase;
-    object->priority = static_cast<uint32_t>(id->Id);
-    (&object->index)[0] = 0xffffffffu;
-    object->state = 0;
+    object->Id = static_cast<uint32_t>(id->Id);
+    (&object->Depth)[0] = 0xffffffffu;
+    object->CreateFrame = 0;
     object->context = parent;
-    object->unk48 = 0;
-    object->unk50 = 0;
-    object->unk58 = 0;
-    object->unk60 = 0;
+    object->pRenNode = 0;
+    object->pGeomData = 0;
+    object->pPerspectiveData = 0;
+    object->pIndXFormData = 0;
     (&object->flags)[0] = 0x40000000u;
     object->unk6c = 0;
-    if (object->link)
-        Scaleform_Render_TreeNode_SetVisible(object->link, true);
+    if (object->pWeakProxy)
+        Scaleform_Render_TreeNode_SetVisible(object->pWeakProxy, true);
     return object;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_ctor
@@ -288,10 +288,10 @@ IndirectTransformDataType* Scaleform_GFx_DisplayObjectBase_IndirectTransformData
 namespace ns_Scaleform_GFx_DisplayObjectBase_PerspectiveDataType_ctor {
 struct PerspectiveDataType
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    float unk10;
-    float unk14;
+    uint64_t FieldOfView;
+    uint64_t FocalLength;
+    float ProjectionCenter_x;
+    float ProjectionCenter_y;
     uint64_t unk18;
     float f20;
     uint32_t pad24;
@@ -310,16 +310,16 @@ double Scaleform_GFx_NumberUtil_NaN();
 
 PerspectiveDataType* Scaleform_GFx_DisplayObjectBase_PerspectiveDataType_ctor(PerspectiveDataType* transform)
 {
-    transform->unk00 = 0;
-    transform->unk08 = 0;
+    transform->FieldOfView = 0;
+    transform->FocalLength = 0;
     memset(&transform->f20, 0, 0x30);
     transform->f20 = 1.0f;
     transform->f34 = 1.0f;
     transform->f48 = 1.0f;
     float x = (float)Scaleform_GFx_NumberUtil_NaN();
-    transform->unk10 = x;
+    transform->ProjectionCenter_x = x;
     float y = (float)Scaleform_GFx_NumberUtil_NaN();
-    transform->unk14 = y;
+    transform->ProjectionCenter_y = y;
     return transform;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_PerspectiveDataType_ctor
@@ -354,35 +354,35 @@ TransformState* Scaleform_GFx_DisplayObject_ScrollRectInfo_ctor(TransformState* 
 namespace ns_Scaleform_GFx_CharacterHandle_dtor {
 struct ASStringNode
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pData;
+    uint64_t pManager;
     uint64_t unk10;
-    int32_t refCount;
+    int32_t RefCount;
 };
 
 struct CharacterHandle
 {
     uint64_t unk00;
-    uint64_t unk08;
-    ASStringNode* first;
-    ASStringNode* second;
-    ASStringNode* third;
+    uint64_t pCharacter;
+    ASStringNode* Name;
+    ASStringNode* NamePath;
+    ASStringNode* OriginalName;
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
 void Scaleform_GFx_CharacterHandle_dtor(CharacterHandle* holder)
 {
-    ASStringNode* first = holder->third;
-    if (--first->refCount == 0)
+    ASStringNode* first = holder->OriginalName;
+    if (--first->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(first);
 
-    ASStringNode* second = holder->second;
-    if (--second->refCount == 0)
+    ASStringNode* second = holder->NamePath;
+    if (--second->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(second);
 
-    ASStringNode* third = holder->first;
-    if (--third->refCount == 0)
+    ASStringNode* third = holder->Name;
+    if (--third->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(third);
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_dtor
@@ -499,7 +499,7 @@ namespace Scaleform { namespace GFx {
     {
     public:
         unsigned char    m_reserved[0x20];
-        RefCountNTSImpl* pScrollRect;   // +0x20
+        RefCountNTSImpl* Mask;   // +0x20
     };
 
     // A counted reference to a Scaleform object.
@@ -663,8 +663,8 @@ namespace Scaleform { namespace GFx {
 
         if (ScrollRectInfo* pscroll = pScrollRect)
         {
-            if (pscroll->pScrollRect)
-                pscroll->pScrollRect->Release();
+            if (pscroll->Mask)
+                pscroll->Mask->Release();
             MemFree(pscroll);
         }
 
@@ -725,12 +725,12 @@ struct DisplayObjectBase {
     uint8_t unk08[0x10];
     void* unk18;
     uint8_t unk20[0x28];
-    TreeNode* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
+    TreeNode* pRenNode;
+    void* pGeomData;
+    void* pPerspectiveData;
+    void* pIndXFormData;
     uint8_t unk68[5];
-    uint8_t selector;
+    uint8_t AvmObjOffset;
 };
 
 extern uint8_t Scaleform_GFx_DisplayObjectBase_vftable_RefCountBaseWeakSupport;
@@ -742,27 +742,27 @@ void Scaleform_RefCountWeakSupportImpl_dtor(DisplayObjectBase* obj);
 
 void Scaleform_GFx_DisplayObjectBase_dtor(DisplayObjectBase* obj)
 {
-    void* first = obj->unk50;
+    void* first = obj->pGeomData;
     obj->unk00 = &Scaleform_GFx_DisplayObjectBase_vftable_RefCountBaseWeakSupport;
     obj->unk18 = &Scaleform_GFx_DisplayObjectBase_vftable_LogBase;
 
     if (first)
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
 
-    if (obj->unk58)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->unk58);
+    if (obj->pPerspectiveData)
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->pPerspectiveData);
 
-    if (obj->unk60)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->unk60);
+    if (obj->pIndXFormData)
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->pIndXFormData);
 
-    uint8_t index = obj->selector;
+    uint8_t index = obj->AvmObjOffset;
     if (index)
     {
         uint32_t* slot = reinterpret_cast<uint32_t*>(obj) + index;
         reinterpret_cast<AvmDisplayObjBase*>(slot)->unk00(0);
     }
 
-    TreeNode* ref = obj->unk48;
+    TreeNode* ref = obj->pRenNode;
     if (ref)
     {
         if (--ref->refCount == 0)
@@ -1072,7 +1072,7 @@ struct MemoryHeap;
 struct ScrollRectInfo
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* Mask; // +0x20
 };
 
 struct MemoryHeap
@@ -1097,9 +1097,9 @@ void Scaleform_RefCountNTSImpl_Release(void*, int);
 
 void* Scaleform_GFx_DisplayObject_ScrollRectInfo_scalar_deleting_dtor(ScrollRectInfo* apArg1, int apArg2)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->Mask != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(apArg1->m20, apArg2);
+        Scaleform_RefCountNTSImpl_Release(apArg1->Mask, apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -1144,7 +1144,7 @@ namespace ns_Scaleform_GFx_DisplayObjectBase_BindAvmObj {
 struct DisplayObjectBase
 {
     uint8_t unk00[0x6d];
-    uint8_t count;
+    uint8_t AvmObjOffset;
     void BindAvmObj(uint8_t* end);
 };
 
@@ -1152,7 +1152,7 @@ void DisplayObjectBase::BindAvmObj(uint8_t* p)
 {
     uint8_t* start = (uint8_t*)this;
     uint64_t diff = (uint64_t)(p - start) + 3;
-    count = (uint8_t)(diff >> 2);
+    AvmObjOffset = (uint8_t)(diff >> 2);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_BindAvmObj
 
@@ -1167,15 +1167,15 @@ struct HeapObj {
 };
 
 struct ASStringNode {
-    const char* data;
-    void* mgr;
+    const char* pData;
+    void* pManager;
     uint64_t pad10;
-    int32_t refCount;
+    int32_t RefCount;
 };
 
 struct ASString {
-    ASStringNode* node;
-    void* GetMgr() const { return node->mgr; }
+    ASStringNode* pNode;
+    void* GetMgr() const { return pNode->pManager; }
 };
 
 struct SFStringData {
@@ -1191,14 +1191,14 @@ struct SFString {
 
 struct ASMovieRootBase {
     uint8_t pad0[0x20];
-    uint8_t flag20;
+    uint8_t AVMVersion;
 };
 
 struct DisplayObject {
     uint8_t pad0[0x20];
-    ASMovieRootBase* info20;
+    ASMovieRootBase* pASRoot;
     uint8_t pad28[0x45];
-    uint8_t off6D;
+    uint8_t AvmObjOffset;
 };
 
 struct VObj {
@@ -1211,8 +1211,8 @@ struct VObj {
 
 struct CharacterHandle {
     uint8_t pad0[0x10];
-    ASStringNode* str10;
-    ASStringNode* str18;
+    ASStringNode* Name;
+    ASStringNode* NamePath;
 };
 
 extern "C" {
@@ -1224,34 +1224,34 @@ ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void*
 }
 
 extern "C" void Scaleform_GFx_CharacterHandle_ChangeName(CharacterHandle* self, ASString* name, DisplayObject* pparent) {
-    ASStringNode* newNode = name->node;
-    ++newNode->refCount;
-    ASStringNode* oldNode = self->str10;
-    if (--oldNode->refCount == 0) {
+    ASStringNode* newNode = name->pNode;
+    ++newNode->RefCount;
+    ASStringNode* oldNode = self->Name;
+    if (--oldNode->RefCount == 0) {
         Scaleform_GFx_ASStringNode_ReleaseNode(oldNode);
     }
-    self->str10 = newNode;
+    self->Name = newNode;
 
-    if (pparent && pparent->info20->flag20 == 1) {
+    if (pparent && pparent->pASRoot->AVMVersion == 1) {
         SFString tmp;
         Scaleform_String_ctor_SF_String_2(&tmp);
-        uint8_t off = pparent->off6D;
+        uint8_t off = pparent->AvmObjOffset;
         if (off != 0) {
             VObj* v = (VObj*)((uint32_t*)pparent + off);
             v->GetPath(&tmp);
         }
         Scaleform_String_AppendString_char(&tmp, ".", -1);
-        Scaleform_String_AppendString_char(&tmp, self->str10->data, -1);
+        Scaleform_String_AppendString_char(&tmp, self->Name->pData, -1);
 
         SFStringData* d = tmp.GetData();
         ASStringNode* created = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(name->GetMgr(), d->data, d->size & 0x7fffffffffffffffull);
-        created->refCount += 2;
-        ASStringNode* old18 = self->str18;
-        if (--old18->refCount == 0) {
+        created->RefCount += 2;
+        ASStringNode* old18 = self->NamePath;
+        if (--old18->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(old18);
         }
-        self->str18 = created;
-        if (--created->refCount == 0) {
+        self->NamePath = created;
+        if (--created->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(created);
         }
 
@@ -1475,8 +1475,8 @@ public:
 
     GeomDataType& GetGeomData(GeomDataType& data) const;
     void* weakSupportVTable;
-    int refCount;
-    void* weakProxy;
+    int RefCount;
+    void* pWeakProxy;
     void* logVTable;
     ASMovieRootBase* pASRoot;
     unsigned Id;
@@ -1515,7 +1515,7 @@ class ASMovieRootBase
 {
 public:
     void* m_vtable;          // +0x00
-    unsigned long m_refCount; // +0x08
+    unsigned long RefCount; // +0x08
     MovieImpl* pMovieImpl;   // +0x10
 };
 
@@ -1596,7 +1596,7 @@ struct CharacterHandle;
 struct MovieImpl
 {
     uint8_t pad0[0x18];
-    ASMovieRootBase* m18; // +0x18
+    ASMovieRootBase* pASMovieRoot; // +0x18
 };
 
 struct ASMovieRootBase
@@ -1622,7 +1622,7 @@ struct CharacterHandle
 
 void CharacterHandle::ForceResolveCharacter(MovieImpl* proot)
 {
-    proot->m18->vf8(&m18, this);
+    proot->pASMovieRoot->vf8(&m18, this);
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_ForceResolveCharacter
 
@@ -1650,13 +1650,13 @@ namespace Scaleform
 
         private:
             uint8_t m_reserved[0x20];
-            AvmObj* pAvmObj;
+            AvmObj* pASRoot;
         };
 
         // src: PC_PDB_2019 0x1421e56c0
         int DisplayObject::GetAVMVersion() const
         {
-            return pAvmObj->AVMVersion;
+            return pASRoot->AVMVersion;
         }
     }
 }
@@ -2049,7 +2049,7 @@ struct HeapPageLookup {
 
 struct DisplayObjectBase {
     uint8_t unk00[0x48];
-    void* block;
+    void* pRenNode;
     void* GetCxform();
 };
 
@@ -2057,7 +2057,7 @@ extern uint8_t Scaleform_Render_Cxform_Identity;
 
 void* DisplayObjectBase::GetCxform()
 {
-    void* block = this->block;
+    void* block = this->pRenNode;
     if (block != 0)
     {
         uintptr_t address = (uintptr_t)block;
@@ -2113,7 +2113,7 @@ public:
     uint8_t unknown000[0x58];
     struct PerspectiveDataType
     {
-        double fov;
+        double FieldOfView;
     };
     PerspectiveDataType* pPerspectiveData;
 };
@@ -2124,7 +2124,7 @@ double Scaleform_GFx_DisplayObjectBase_GetFOV(const Scaleform::GFx::DisplayObjec
 {
     Scaleform::GFx::DisplayObjectBase::PerspectiveDataType* perspectiveData = object->pPerspectiveData;
     if (perspectiveData != nullptr)
-        return perspectiveData->fov;
+        return perspectiveData->FieldOfView;
     return 0.0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetFOV
@@ -2175,7 +2175,7 @@ public:
     struct PerspectiveDataType
     {
         uint8_t unknown000[8];
-        double unknown008;
+        double FocalLength;
     };
     PerspectiveDataType* pPerspectiveData;
     uint8_t unknown060[0x10];
@@ -2189,7 +2189,7 @@ double Scaleform_GFx_DisplayObjectBase_GetFocalLength(const Scaleform::GFx::Disp
 {
     Scaleform::GFx::DisplayObjectBase::PerspectiveDataType* data = object->pPerspectiveData;
     if (data != NULL)
-        return data->unknown008;
+        return data->FocalLength;
     return 0.0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetFocalLength
@@ -2537,7 +2537,7 @@ public:
 extern Render::Matrix3x4<float> Scaleform_Render_Matrix3x4_float_Identity; // identity
 
 namespace GFx {
-struct OverrideData_0x { char pad[0x30]; Render::Matrix3x4<float> Matrix; };
+struct OverrideData_0x { char pad[0x30]; Render::Matrix3x4<float> OrigTransformMatrix; };
 
 class DisplayObject
 {
@@ -2546,22 +2546,22 @@ public:
     char pad[0x40];
     Render::TreeNode* pRenNode;          // 0x48
     char pad50[0x10];
-    const Render::Matrix3x4<float>* pMatrix;    // 0x60
+    const Render::Matrix3x4<float>* pIndXFormData;    // 0x60
     char pad68[0x18];
-    const OverrideData_0x* pOverride;    // 0x80
+    const OverrideData_0x* pScrollRect;    // 0x80
 };
 
 const Render::Matrix3x4<float>& DisplayObject::GetMatrix3D() const
 {
-    if (!pOverride)
+    if (!pScrollRect)
     {
-        if (pMatrix)
-            return *pMatrix;
+        if (pIndXFormData)
+            return *pIndXFormData;
         if (pRenNode)
             return *(const Render::Matrix3x4<float>*)(pRenNode->GetReadOnlyData() + 0x10);
         return Scaleform_Render_Matrix3x4_float_Identity;
     }
-    return pOverride->Matrix;
+    return pScrollRect->OrigTransformMatrix;
 }
 }
 }
@@ -2825,20 +2825,20 @@ struct ASMovieRootBase;
 struct DisplayObjectBase
 {
     uint8_t pad0[0x20];
-    ASMovieRootBase* m20; // +0x20
+    ASMovieRootBase* pASRoot; // +0x20
     void* GetMovieImpl();
 };
 
 struct ASMovieRootBase
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* pMovieImpl; // +0x10
 };
 
 
 void* DisplayObjectBase::GetMovieImpl()
 {
-    return m20->m10;
+    return pASRoot->pMovieImpl;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetMovieImpl
 
@@ -2856,7 +2856,7 @@ namespace GFx {
 class DisplayObject;
 
 class ASString {
-    const char* Data;
+    const char* pNode;
 };
 
 class CharacterHandle : public NewOverrideBase<322> {
@@ -3711,7 +3711,7 @@ struct ASRootImpl
 struct ASRoot
 {
     char pad00[0x10];
-    ASRootImpl* pImpl;          // 0x10
+    ASRootImpl* pMovieImpl;          // 0x10
 };
 
 class CharacterHandle
@@ -3750,7 +3750,7 @@ ASString DisplayObject::GetOriginalName() const
     h = pNameHandle ? pNameHandle : CreateCharacterHandle();
     if (h)
         return h->Name;
-    return ASString(&pRoot->pImpl->pMovie->GetStringManager()->EmptyStringNode);
+    return ASString(&pRoot->pMovieImpl->pMovie->GetStringManager()->EmptyStringNode);
 }
 
 }}
@@ -3857,14 +3857,14 @@ struct MovieImpl;
 struct DisplayObjectBase
 {
     uint8_t pad0[0x20];
-    ASMovieRootBase* m20; // +0x20
+    ASMovieRootBase* pASRoot; // +0x20
     void* GetRenderContext();
 };
 
 struct ASMovieRootBase
 {
     uint8_t pad0[0x10];
-    MovieImpl* m10; // +0x10
+    MovieImpl* pMovieImpl; // +0x10
 };
 
 struct MovieImpl
@@ -3876,7 +3876,7 @@ struct MovieImpl
 
 void* DisplayObjectBase::GetRenderContext()
 {
-    return &m20->m10->m2fe0;
+    return &pASRoot->pMovieImpl->m2fe0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetRenderContext
 
@@ -5942,13 +5942,13 @@ Render::PointF DisplayObjectBase::GlobalToLocal(const Render::PointF &ptIn) cons
 namespace ns_Scaleform_GFx_DisplayObjectBase_InvalidateHitResult {
 struct DisplayObjectBase {
     uint8_t unk00[0x6a];
-    uint16_t flags;
+    uint16_t Flags;
     void InvalidateHitResult();
 };
 
 void DisplayObjectBase::InvalidateHitResult()
 {
-    flags &= 0xfff3;
+    Flags &= 0xfff3;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_InvalidateHitResult
 
@@ -5984,13 +5984,13 @@ public:
 class Entry {
     EntryChange* pChange;
     size_t RefCount;
-    uintptr_t NativeAndFlags;
-    TreeCacheNode* pRenderData;
+    uintptr_t pNative;
+    TreeCacheNode* pRenderer;
     Entry* pParent;
     struct PropagateNode {
         PropagateNode* pPrev;
         PropagateNode* pNext;
-    } Propagate;
+    } PNode;
 protected:
     const EntryData* GetReadOnlyData() const;
 };
@@ -6001,18 +6001,18 @@ struct SnapshotPage {
     SnapshotPage* pPrev;
     SnapshotPage* pNext;
     EntryPage* pEntryPage;
-    SnapshotPage* pOlder;
-    SnapshotPage* pNewer;
-    EntryData* Data[EntriesPerPage];
+    SnapshotPage* pOlderSnapshotPage;
+    SnapshotPage* pNewerSnapshotPage;
+    EntryData* pData[EntriesPerPage];
 };
 struct EntryPage {
     EntryPage* pPrev;
     EntryPage* pNext;
     unsigned UseCount;
     Context* pContext;
-    SnapshotPage* pActivePage;
-    SnapshotPage* pDisplayPage;
-    SnapshotPage* pCapturedPage;
+    SnapshotPage* pSnapshotPage;
+    SnapshotPage* pDisplaySnapshotPage;
+    SnapshotPage* pTempPage;
     Entry Entries[EntriesPerPage];
 };
 
@@ -6021,7 +6021,7 @@ inline const EntryData* Entry::GetReadOnlyData() const
     const EntryPage* page = reinterpret_cast<const EntryPage*>(
         reinterpret_cast<uintptr_t>(this) & ~uintptr_t(EntryPageAlignment - 1));
     unsigned index = static_cast<unsigned>(this - page->Entries);
-    return page->pActivePage->Data[index];
+    return page->pSnapshotPage->pData[index];
 }
 }
 
@@ -6084,20 +6084,20 @@ struct ASMovieRootBase;
 struct DisplayObject
 {
     uint8_t pad0[0x20];
-    ASMovieRootBase* m20; // +0x20
+    ASMovieRootBase* pASRoot; // +0x20
     bool IsAVM1();
 };
 
 struct ASMovieRootBase
 {
     uint8_t pad0[0x20];
-    unsigned char m20; // +0x20
+    unsigned char AVMVersion; // +0x20
 };
 
 
 bool DisplayObject::IsAVM1()
 {
-    return (m20->m20 == 1);
+    return (pASRoot->AVMVersion == 1);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObject_IsAVM1
 
@@ -6183,8 +6183,8 @@ public:
     char pad2[0x10];
     DisplayObjectBase* pParent;
     char pad3[0x6a - 0x40];
-    unsigned short Flags2;
-    bool IsTopLevel() const { return ((Flags2 >> 7) & 1) != 0; }
+    unsigned short Flags;
+    bool IsTopLevel() const { return ((Flags >> 7) & 1) != 0; }
 
     MovieImpl* GetMovieImpl() const
     {
@@ -6307,22 +6307,22 @@ bool DisplayObjectBase::IsVerboseActionErrors() const
 
 // @f4 0x1421e7970  Scaleform/gfx/GFx_DisplayObject.h:448
 namespace ns_Scaleform_GFx_DisplayObjectBase_LocalToGlobal {
-struct Vec2 {
+struct Scaleform_Render_Point_float {
     float x;
     float y;
 };
 
-struct Vec3 {
+struct Scaleform_Render_Point3_float {
     float x;
     float y;
     float z;
 };
 
-void Scaleform_GFx_DisplayObjectBase_Local3DToGlobal(void* self, void* out, Vec3* vec);
+void Scaleform_GFx_DisplayObjectBase_Local3DToGlobal(void* self, void* out, Scaleform_Render_Point3_float* vec);
 
-void* Scaleform_GFx_DisplayObjectBase_LocalToGlobal(void* self, void* out, const Vec2* ptIn)
+void* Scaleform_GFx_DisplayObjectBase_LocalToGlobal(void* self, void* out, const Scaleform_Render_Point_float* ptIn)
 {
-    Vec3 vec;
+    Scaleform_Render_Point3_float vec;
     vec.x = ptIn->x;
     vec.y = ptIn->y;
     vec.z = 0.0f;
@@ -6359,16 +6359,16 @@ private:
     // The object's state block is not described by the shared headers; the slot
     // number below selects where the event is handled.
     unsigned char m_state[0x65];
-    unsigned char m_dispatchSlot;
+    unsigned char AvmObjOffset;
 };
 }
 }
 
 bool Scaleform::GFx::DisplayObject::OnEvent(const EventId& id)
 {
-    if (m_dispatchSlot)
+    if (AvmObjOffset)
     {
-        DisplayObject* target = (DisplayObject*)((char*)this + (size_t)m_dispatchSlot * 4);
+        DisplayObject* target = (DisplayObject*)((char*)this + (size_t)AvmObjOffset * 4);
         return target->OnEvent(id);
     }
     return false;
@@ -6407,19 +6407,19 @@ public:
 
 private:
     unsigned char m_state[0x62];
-    unsigned short m_flags;
+    unsigned short Flags;
     unsigned char m_gap;
-    unsigned char m_dispatchSlot;
+    unsigned char AvmObjOffset;
 };
 }
 }
 
 void Scaleform::GFx::DisplayObject::OnEventLoad()
 {
-    m_flags = (unsigned short)(m_flags | 0x2000);
-    if (m_dispatchSlot)
+    Flags = (unsigned short)(Flags | 0x2000);
+    if (AvmObjOffset)
     {
-        DisplayObject* target = (DisplayObject*)((char*)this + 4 * (size_t)m_dispatchSlot);
+        DisplayObject* target = (DisplayObject*)((char*)this + 4 * (size_t)AvmObjOffset);
         target->OnEventLoad();
     }
 }
@@ -6429,12 +6429,12 @@ void Scaleform::GFx::DisplayObject::OnEventLoad()
 struct FlagsObject
 {
     uint8_t unk00[0x6a];
-    uint16_t flags;
+    uint16_t Flags;
 };
 
 void Scaleform_GFx_DisplayObjectBase_OnEventLoad(FlagsObject* object)
 {
-    object->flags |= 0x2000;
+    object->Flags |= 0x2000;
 }
 
 // @f4 0x1421e7a60  Scaleform/gfx/GFx_DisplayObject.cpp:1651
@@ -6591,8 +6591,8 @@ class DisplayObjectBase {
     virtual bool OnEvent(const EventId&);
     virtual void OnEventLoad();
     virtual bool OnUnloading();
-    int refCount;
-    void* weakProxy;
+    int RefCount;
+    void* pWeakProxy;
     void* logVTable;
     ASMovieRootBase* pASRoot;
     unsigned Id;
@@ -6674,11 +6674,11 @@ struct ChildList {
 // src: reasoned name
 struct Group {
     char unknown000[0x6a];
-    uint16_t flags;
+    uint16_t Flags;
     char unknown06c[0xd8 - 0x6c];
     ChildList children;
 
-    bool IsGroup() const { return (flags >> 9) & 1; }
+    bool IsGroup() const { return (Flags >> 9) & 1; }
     Group* AsGroup() { return IsGroup() ? this : 0; }
 };
 
@@ -6687,23 +6687,23 @@ struct Child {
     char unknown000[0x38];
     Group* parent;
     char unknown040[0x28];
-    uint16_t pending;
+    uint16_t ClipDepth;
 };
 
 // Flushes a child's pending change into its parent group.  src: reasoned name
 void Scaleform_GFx_DisplayObject_ResetClipDepth(Child* child)
 {
-    if (!child->pending)
+    if (!child->ClipDepth)
         return;
     Group* group = child->parent ? child->parent->AsGroup() : 0;
     if (group) {
         Item* item = Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(&group->children, child);
         Scaleform_GFx_DisplayList_RemoveFromRenderTree(&group->children, group, item);
-        child->pending = 0;
+        child->ClipDepth = 0;
         Scaleform_GFx_DisplayList_InsertIntoRenderTree(&group->children, group, item);
         return;
     }
-    child->pending = 0;
+    child->ClipDepth = 0;
 }
 
 // @f4 0x1421e7de0  Scaleform/gfx/GFx_DisplayObject.cpp:2131
@@ -6711,10 +6711,10 @@ namespace ns_Scaleform_GFx_CharacterHandle_ResetName {
 
 struct ASStringNode
 {
-    void* unk00;
-    void* unk08;
+    void* pData;
+    void* pManager;
     void* unk10;
-    int32_t refCount;
+    int32_t RefCount;
 };
 
 struct ASStringManager
@@ -6733,9 +6733,9 @@ struct ASStringManager
 struct CharacterHandle
 {
     void* unk00;
-    void* unk08;
-    ASStringNode* first;
-    ASStringNode* second;
+    void* pCharacter;
+    ASStringNode* Name;
+    ASStringNode* NamePath;
     void ResetName(ASStringManager* source);
 };
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
@@ -6743,19 +6743,19 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 void CharacterHandle::ResetName(ASStringManager* psm)
 {
     ASStringNode* object = &psm->EmptyStringNode;
-    object->refCount += 2;
-    ASStringNode* oldFirst = first;
-    if (--oldFirst->refCount == 0)
+    object->RefCount += 2;
+    ASStringNode* oldFirst = Name;
+    if (--oldFirst->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)oldFirst);
-    first = object;
-    if (--object->refCount == 0)
+    Name = object;
+    if (--object->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)object);
-    object = first;
-    ++object->refCount;
-    ASStringNode* oldSecond = second;
-    if (--oldSecond->refCount == 0)
+    object = Name;
+    ++object->RefCount;
+    ASStringNode* oldSecond = NamePath;
+    if (--oldSecond->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)oldSecond);
-    second = object;
+    NamePath = object;
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_ResetName
 
@@ -6784,13 +6784,13 @@ struct Resolver
 struct MovieImpl
 {
     uint8_t unknown000[0x18];
-    Resolver* resolver;
+    Resolver* pASMovieRoot;
 };
 
 struct CharacterHandle
 {
     uint8_t unknown000[8];
-    DisplayObject* character;
+    DisplayObject* pCharacter;
     uint8_t unknown010[8];
     uint8_t unknown018[8];
 };
@@ -6802,9 +6802,9 @@ Scaleform::GFx::DisplayObject* Scaleform_GFx_CharacterHandle_ResolveCharacter(
     Scaleform::GFx::CharacterHandle const* handle,
     Scaleform::GFx::MovieImpl* proot)
 {
-    if (handle->character != nullptr)
-        return handle->character;
-    return proot->resolver->FindTarget(&handle->unknown018);
+    if (handle->pCharacter != nullptr)
+        return handle->pCharacter;
+    return proot->pASMovieRoot->FindTarget(&handle->unknown018);
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_ResolveCharacter
 
@@ -7231,7 +7231,7 @@ namespace ContextImpl {
 class EntryData {
 public:
     virtual ~EntryData();
-    unsigned short type, flags;
+    unsigned short Type, Flags;
 };
 class Entry {
 protected:
@@ -7292,8 +7292,8 @@ public:
         void (DisplayObjectBase::*SetAcceptAnimMoves)(bool);
     };
     const Methods* methods;
-    int refCount;
-    void* weakProxy;
+    int RefCount;
+    void* pWeakProxy;
     void* logVTable;
     void* pASRoot;
     unsigned Id;
@@ -7531,7 +7531,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct PerspectiveDataType
 {
-    double FovDeg;
+    double FieldOfView;
     char rest[0x48];
 };
 
@@ -7575,9 +7575,9 @@ void DisplayObjectBase::SetFOV(double fovdeg)
         void* memory = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, sizeof(PerspectiveDataType), &info);
         pPerspectiveData = memory ? Scaleform_GFx_DisplayObjectBase_PerspectiveDataType_ctor(static_cast<PerspectiveDataType*>(memory)) : 0;
     }
-    if (pPerspectiveData->FovDeg != fovdeg)
+    if (pPerspectiveData->FieldOfView != fovdeg)
     {
-        pPerspectiveData->FovDeg = fovdeg;
+        pPerspectiveData->FieldOfView = fovdeg;
         UpdateViewAndPerspective();
     }
 }
@@ -8095,8 +8095,8 @@ struct DisplayObject
 
     uint8_t unk08_pad[0x70];
     void*   unk78_field;
-    uint8_t unk80_pad[0x8];
-    uint16_t flags;
+    uint8_t pScrollRect[0x8];
+    uint16_t Flags;
     void SetMaskOwner(void* value);
 };
 
@@ -8116,16 +8116,16 @@ void DisplayObject::SetMaskOwner(void* pmaskOwner)
     unk78_field = pmaskOwner;
 
     if (pmaskOwner != 0)
-        flags |= 4;
+        Flags |= 4;
     else
-        flags &= 0xFFFB;
+        Flags &= 0xFFFB;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObject_SetMaskOwner
 
 // @f4 0x1421e9470  Scaleform/gfx/GFx_DisplayObject.cpp:209
 namespace ns_Scaleform_GFx_DisplayObjectBase_SetMatrix3D {
-struct Matrix3x4_float { float M[3][4]; };   // the members used here
-struct IndirectTransformDataType { Matrix3x4_float OrigTransformMatrix; bool IsOrig3D; };   // the members used here
+struct Scaleform_Render_Matrix3x4_float { float M[3][4]; };   // the members used here
+struct IndirectTransformDataType { Scaleform_Render_Matrix3x4_float OrigTransformMatrix; bool IsOrig3D; };   // the members used here
 struct DisplayObjectBase { char pad00[0x60]; IndirectTransformDataType* pIndXFormData; };   // the members used here
 
 extern void Scaleform_Render_ContextImpl_Entry_getWritableData(uint64_t, uint64_t);
@@ -8825,11 +8825,11 @@ public:
     };
 
     uint8_t movieState[0x58];
-    LevelInfo* LevelMovies;
+    LevelInfo* MovieLevels_Data_Data;
     uint8_t levelState[0x28];
     Render::TreeNode* pRenderRoot;
-    uint8_t renderState[8];
-    Render::TreeNode* pTopmostRoot;
+    uint8_t hDisplayRoot[8];
+    Render::TreeNode* pTopMostRoot;
 };
 
 class ASMovieRootBase {
@@ -8843,7 +8843,7 @@ public:
     virtual void SetProjectionMatrix3D(const Render::Matrix4x4<float>& matrix);
 
     Render::TreeNode* GetRenderNode() const;
-    bool Is3D() const { return pRenderNode && pRenderNode->Is3D(); }
+    bool Is3D() const { return pRenNode && pRenNode->Is3D(); }
     MovieImpl* GetMovieImpl() const { return pASRoot->pMovieImpl; }
 
 private:
@@ -8854,8 +8854,8 @@ private:
     uint8_t rootState[0x10];
     DisplayObjContainer* pParent;
     uint8_t parentState[8];
-    Render::TreeNode* pRenderNode;
-    uint8_t renderState[8];
+    Render::TreeNode* pRenNode;
+    uint8_t pGeomData[8];
     PerspectiveDataType* pPerspectiveData;
 };
 
@@ -8864,13 +8864,13 @@ class DisplayObjContainer : public DisplayObjectBase {};
 // src: PC_PDB_2019 0x1421e9b80
 void DisplayObjectBase::SetProjectionMatrix3D(const Render::Matrix4x4<float>& m)
 {
-    const bool hasProjection = pRenderNode && pRenderNode->HasProjectionMatrix3D();
+    const bool hasProjection = pRenNode && pRenNode->HasProjectionMatrix3D();
     if (!pParent || !pParent->Is3D() || pParent->pPerspectiveData || hasProjection) {
         GetRenderNode()->SetProjectionMatrix3D(m);
         MovieImpl* movie = GetMovieImpl();
-        if (movie && movie->LevelMovies[0].pSprite == this) {
+        if (movie && movie->MovieLevels_Data_Data[0].pSprite == this) {
             movie->pRenderRoot->SetProjectionMatrix3D(m);
-            movie->pTopmostRoot->SetProjectionMatrix3D(m);
+            movie->pTopMostRoot->SetProjectionMatrix3D(m);
         }
     }
 }
@@ -9024,17 +9024,17 @@ public:
 class ASMovieRootBase {
 public:
     void* vtable;
-    int refCount;
+    int RefCount;
     MovieImpl* movieImpl;
-    void* asSupport;
-    unsigned char avmVersion;
+    void* pASSupport;
+    unsigned char AVMVersion;
 };
 class DisplayObjectBase {
 public:
     struct GeomDataType {
         int X, Y;
         double XScale, YScale, Rotation;
-        float originalMatrix[2][4];
+        float OrigMatrix[2][4];
         double Z, ZScale, XRotation, YRotation;
     };
     struct Methods {
@@ -9044,8 +9044,8 @@ public:
         void (DisplayObjectBase::*SetAcceptAnimMoves)(bool);
     };
     struct Dispatch { const Methods* methods; };
-    int refCount;
-    void* weakProxy;
+    int RefCount;
+    void* pWeakProxy;
     void* logVTable;
     ASMovieRootBase* pASRoot;
     unsigned Id;
@@ -9083,7 +9083,7 @@ void DisplayObjectBase::SetXRotation(double rotation)
     else
         (this->*dispatch->methods->SetAcceptAnimMoves)(false);
 
-    if (pASRoot->avmVersion == 1) {
+    if (pASRoot->AVMVersion == 1) {
         double angle = fmod(rotation, 360.0);
         if (angle > 180.0)
             angle -= 360.0;
@@ -9117,17 +9117,17 @@ public:
 class ASMovieRootBase {
 public:
     void* vtable;
-    int refCount;
+    int RefCount;
     MovieImpl* movieImpl;
-    void* asSupport;
-    unsigned char avmVersion;
+    void* pASSupport;
+    unsigned char AVMVersion;
 };
 class DisplayObjectBase {
 public:
     struct GeomDataType {
         int X, Y;
         double XScale, YScale, Rotation;
-        float originalMatrix[2][4];
+        float OrigMatrix[2][4];
         double Z, ZScale, XRotation, YRotation;
     };
     struct Methods {
@@ -9137,8 +9137,8 @@ public:
         void (DisplayObjectBase::*SetAcceptAnimMoves)(bool);
     };
     struct Dispatch { const Methods* methods; };
-    int refCount;
-    void* weakProxy;
+    int RefCount;
+    void* pWeakProxy;
     void* logVTable;
     ASMovieRootBase* pASRoot;
     unsigned Id;
@@ -9176,7 +9176,7 @@ void DisplayObjectBase::SetYRotation(double rotation)
     else
         (this->*dispatch->methods->SetAcceptAnimMoves)(false);
 
-    if (pASRoot->avmVersion == 1) {
+    if (pASRoot->AVMVersion == 1) {
         double angle = fmod(rotation, 360.0);
         if (angle > 180.0)
             angle -= 360.0;

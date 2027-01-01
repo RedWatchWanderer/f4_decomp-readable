@@ -122,7 +122,7 @@ public:
     hkArray<hkVector4f> m_currentVelocitiesWS;
     hkArray<hkVector4f> m_currentPositions;
     int m_timeStep;
-    bool m_isActive;
+    bool m_initNextModify;
 };
 
 class hkbJigglerModifier {
@@ -133,7 +133,7 @@ public:
     hkArray<hkVector4f> m_currentVelocitiesWS;
     hkArray<hkVector4f> m_currentPositions;
     int m_timeStep;
-    bool m_isActive;
+    bool m_initNextModify;
 };
 
 void hkbJigglerModifier::getInternalState(hkReferencedObject& internalStateOut) const {
@@ -141,7 +141,7 @@ void hkbJigglerModifier::getInternalState(hkReferencedObject& internalStateOut) 
     dst.m_currentVelocitiesWS.copyFrom(m_currentVelocitiesWS);
     dst.m_currentPositions.copyFrom(m_currentPositions);
     dst.m_timeStep = m_timeStep;
-    dst.m_isActive = m_isActive;
+    dst.m_initNextModify = m_initNextModify;
 }
 }   // namespace ns_hkbJigglerModifier_getInternalState
 
@@ -199,16 +199,16 @@ public:
     virtual void setInternalState(const hkReferencedObject& state);
 
     unsigned char m_f08[0x68];
-    hkArray<hkVector4f> m_f70;
-    hkArray<hkVector4f> m_f80;
+    hkArray<hkVector4f> m_currentVelocitiesWS;
+    hkArray<hkVector4f> m_currentPositions;
     int m_timeStep;
     unsigned char m_initNextModify_m_bool;
 };
 
 void hkbJigglerModifier::setInternalState(const hkReferencedObject& internalStateIn) {
     const hkbJigglerModifierInternalState& s = (const hkbJigglerModifierInternalState&)internalStateIn;
-    m_f70.copy(s.m_f10);
-    m_f80.copy(s.m_f20);
+    m_currentVelocitiesWS.copy(s.m_f10);
+    m_currentPositions.copy(s.m_f20);
     m_timeStep = s.m_timeStep;
     m_initNextModify_m_bool = s.m_initNextModify_m_bool;
 }

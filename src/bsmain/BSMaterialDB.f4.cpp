@@ -22,13 +22,13 @@ namespace BSResource {
 class Stream {
 public:
     virtual ~Stream();
-    unsigned totalSize;
+    unsigned uiTotalSize;
 };
 }
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer {
 public:
-    T* ptr;
+    T* pPtr;
 };
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> StreamPtr;
 class BSIOStreamTraits {
@@ -50,17 +50,17 @@ protected:
     void Allocate();
     void Free();
 public:
-    char* pBuffer;
+    char* BufferA;
     unsigned uiSize;
 };
 class ScrapStreamer : public ScrapAllocator {
 public:
-    char* pCursor;
+    char* pLoc;
     unsigned short usVersion;
     explicit ScrapStreamer(unsigned size) {
         uiSize = size;
         Allocate();
-        pCursor = pBuffer;
+        pLoc = BufferA;
         usVersion = 0;
     }
     ~ScrapStreamer() { Free(); }
@@ -80,19 +80,19 @@ public:
 };
 namespace BSMaterialDB {
 struct DBTraits {
-    struct ArgsType { bool effectMaterial; };
+    struct ArgsType { bool IsEffectMaterial; };
     static void Create(StreamPtr&, const char*, const ArgsType&, BSShaderData*&);
 };
 }
 // src: PC_PDB_2019 0x141c9c950
 void BSMaterialDB::DBTraits::Create(StreamPtr& arspStream, const char*, const ArgsType& arArgs, BSShaderData*& arpResult) {
     MemoryContextScope context(15);
-    if (!arspStream.ptr->totalSize)
+    if (!arspStream.pPtr->uiTotalSize)
         return;
     BSIStream instream(arspStream, true);
-    if (!instream.traits.bValid || !instream.traits.spStream.ptr)
+    if (!instream.traits.bValid || !instream.traits.spStream.pPtr)
         return;
-    const unsigned size = instream.traits.spStream.ptr->totalSize;
+    const unsigned size = instream.traits.spStream.pPtr->uiTotalSize;
     if (!size)
         return;
     char firstCharacter = 0;
@@ -108,13 +108,13 @@ void BSMaterialDB::DBTraits::Create(StreamPtr& arspStream, const char*, const Ar
             if (text[i] == '\\' && text[i + 1] != '\\')
                 text[i] = '/';
         }
-        arpResult->LoadFromJSONStream(text, arArgs.effectMaterial ? BSShaderManager::Effect : BSShaderManager::Lighting);
+        arpResult->LoadFromJSONStream(text, arArgs.IsEffectMaterial ? BSShaderManager::Effect : BSShaderManager::Lighting);
     } else {
         BSStreamer::ScrapStreamer streamer(size);
-        char* data = streamer.pBuffer;
+        char* data = streamer.BufferA;
         data[0] = firstCharacter;
         instream.traits.Read(data + 1, size - 1);
-        arpResult->LoadBinary(streamer, arArgs.effectMaterial ? BSShaderManager::Effect : BSShaderManager::Lighting);
+        arpResult->LoadBinary(streamer, arArgs.IsEffectMaterial ? BSShaderManager::Effect : BSShaderManager::Lighting);
     }
 }
 }   // namespace ns_BSMaterialDB_DBTraits_Create
@@ -264,7 +264,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     uint32_t Add(T&& arVal);
 };
 
@@ -287,8 +287,8 @@ public:
     uint8_t unk00[0x78];
     uint32_t uiBusyCount;
     uint8_t unk7C[0x0c];
-    BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<48> > aEntries;
-    int32_t iFirstBusy;
+    BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<48> > HandlesA;
+    int32_t BusyList;
 
     void Add(BSResource::TargetHandle&& amHandle, bool abBusy, BSFixedString&& amName);
 };
@@ -301,11 +301,11 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>:
     if (!amHandle.pEntry) {
         return;
     }
-    uint32_t uiIdx = aEntries.Add(HandleEntry(static_cast<BSResource::TargetHandle&&>(amHandle), static_cast<BSFixedString&&>(amName)));
+    uint32_t uiIdx = HandlesA.Add(HandleEntry(static_cast<BSResource::TargetHandle&&>(amHandle), static_cast<BSFixedString&&>(amName)));
     if (abBusy) {
         ++uiBusyCount;
-        static_cast<HandleEntry*>(aEntries.GetData())[uiIdx].iNextBusy = iFirstBusy;
-        iFirstBusy = static_cast<int32_t>(uiIdx);
+        static_cast<HandleEntry*>(HandlesA.GetData())[uiIdx].iNextBusy = BusyList;
+        BusyList = static_cast<int32_t>(uiIdx);
     }
 }
 }   // namespace ns_BSQueuedResourceCollection_Add_BSMaterialDB_BSShaderData
@@ -398,7 +398,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     void Clear(bool abDeallocate);
 };
 typedef BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::HandleEntry TargetHE;
@@ -407,7 +407,7 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 
 template <>
 void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemory) {
     if (GetData()) {
-        uint32_t uiCount = uiSize;
+        uint32_t uiCount = iSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
@@ -415,7 +415,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemor
         if (abFreeMemory) {
             Deallocate();
         }
-        uiSize = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_BSMaterialDB_48
@@ -435,8 +435,8 @@ namespace BSResource {
 }
 struct ReleaseQueue {
     unsigned __int64 lock;
-    BSResource::EntryBase* head;
-    BSResource::EntryBase** tail;
+    BSResource::EntryBase* pHead;
+    BSResource::EntryBase** ppTail;
 };
 void BSResource_EntryQueue_Push_BSShaderData(ReleaseQueue* queue, BSResource::EntryBase* entry);
 struct ReleaseState {
@@ -529,10 +529,10 @@ class EntryDB {};
 template <class DBTraitsT, class EntryDBT>
 struct EntryDBTraits {
     struct CArgs {
-        bool unk00;
+        bool UserArgs;
         uint8_t unk01[7];
-        BSFixedString name;
-        __forceinline CArgs() : unk00(false) {}
+        BSFixedString NameText;
+        __forceinline CArgs() : UserArgs(false) {}
     };
 };
 
@@ -567,11 +567,11 @@ public:
 
 template <class EntryT, unsigned int N>
 struct EntryBucketQueue {
-    EntryQueue<EntryT> buckets[N];
+    EntryQueue<EntryT> Buckets[N];
     volatile uint32_t uiStep;
     __forceinline void Push(EntryT* pEntry) {
         uint32_t s = uiStep + (N - 1U);
-        buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
+        Buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
     }
 };
 
@@ -610,17 +610,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -662,8 +662,8 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint8_t bFlag;
-    BSFixedString str;
+    uint8_t UserArgs;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -685,12 +685,12 @@ struct Streamer {
     uint8_t pad00[0x20000];
     StreamRequest aRequests[1];
     uint8_t padMid[0xc03c0];
-    CArgs aArgs[8192];
-    LightLock kLock;
+    CArgs CArgsA[8192];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopBestRequest(CArgs* apArgs);
 };
@@ -704,13 +704,13 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -720,24 +720,24 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_BSShaderData(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -771,10 +771,10 @@ template <class Traits> class EntryDB;
 
 template <class Traits, class Database> struct EntryDBTraits {
     struct CArgs {
-        CArgs() : args() {}
+        CArgs() : UserArgs() {}
 
-        bool args;
-        BSFixedString name;
+        bool UserArgs;
+        BSFixedString NameText;
     };
 };
 
@@ -846,17 +846,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -898,8 +898,8 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint8_t bFlag;
-    BSFixedString str;
+    uint8_t UserArgs;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -921,12 +921,12 @@ struct Streamer {
     uint8_t pad00[0x20000];
     StreamRequest aRequests[1];
     uint8_t padMid[0xc03c0];
-    CArgs aArgs[8192];
-    LightLock kLock;
+    CArgs CArgsA[8192];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs);
 };
@@ -940,13 +940,13 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     BSResource_Streamer_ConsumeToSchedule_BSShaderData(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSShaderData(this, &pdead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
+            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -956,24 +956,24 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_BSShaderData(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }

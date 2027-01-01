@@ -58,11 +58,11 @@ struct INSTANCE_FILTER {
   BSScrapArray<KeywordChance> keywordChances;
 };
 struct CALCED_OBJECT {
-  TESBoundObject *object;
-  const char *overrideName;
-  int count;
-  ContainerItemExtra itemExtra;
-  INSTANCE_FILTER instanceFilter;
+  TESBoundObject *pObject;
+  const char *pOverrideName;
+  int iCount;
+  ContainerItemExtra ItemExtra;
+  INSTANCE_FILTER InstanceFilter;
 };
 class TESLevItem : public TESBoundObject {
 public:
@@ -71,24 +71,24 @@ public:
 };
 
 struct ContainerObject {
-  int count;
-  TESBoundObject *object;
+  int i_count;
+  TESBoundObject *pObj;
 };
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 class BGSObjectInstance {
 public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() {
-    TBO_InstanceData *data = instanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    TBO_InstanceData *data = spInstanceData;
+    if (data && !_InterlockedDecrement(&data->uiRefCount))
       delete data;
   }
-  TESForm *object;
-  TBO_InstanceData *instanceData;
+  TESForm *pObject;
+  TBO_InstanceData *spInstanceData;
 };
 class ActorEquipManager;
 extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -117,10 +117,10 @@ extern void TESObjectREFR_AddInventoryItem(TESObjectREFR *, TESBoundObject *,
                           const InventoryExtra &, unsigned, TESObjectREFR *,
                           const INSTANCE_FILTER *, const TESForm *) throw();
 struct EquipCalculatedItem {
-  Actor *actor;
-  int *batteryCount;
-  void *equipment;
-  InventoryExtra *batteryExtra;
+  Actor *arWearer;
+  int *uibatteryCount;
+  void *apArmorFurniture;
+  InventoryExtra *spnewArmorExtra;
 };
 extern int PowerArmor_lambda_0c015b9e_operator_call(EquipCalculatedItem *, CALCED_OBJECT &) throw();
 struct lambda_ccdf11394f32ab79a8fea2f7eef785f5 : EquipCalculatedItem {
@@ -129,27 +129,27 @@ struct lambda_ccdf11394f32ab79a8fea2f7eef785f5 : EquipCalculatedItem {
 // src: PC_PDB_2019 0x1409d5820
 int lambda_ccdf11394f32ab79a8fea2f7eef785f5::operator()(
     ContainerObject *apContObj) const {
-  if (apContObj && apContObj->object) {
-    if (apContObj->object->cFormType == 0x38) {
-      unsigned short level = TESObjectREFR_GetCalcLevel_bool(actor, false);
-      TESLevItem *leveled = static_cast<TESLevItem *>(apContObj->object);
+  if (apContObj && apContObj->pObj) {
+    if (apContObj->pObj->cFormType == 0x38) {
+      unsigned short level = TESObjectREFR_GetCalcLevel_bool(arWearer, false);
+      TESLevItem *leveled = static_cast<TESLevItem *>(apContObj->pObj);
       BSScrapArray<CALCED_OBJECT> calcobjA(16);
       TESLeveledList_CalculateCurrentFormList(&leveled->leveledList, level, 1, &calcobjA, 0, true, 0, 0);
-      TESObjectREFR_AddCalcedObjectsToInventory(actor, &calcobjA, true, 0);
+      TESObjectREFR_AddCalcedObjectsToInventory(arWearer, &calcobjA, true, 0);
       EquipCalculatedItem equip = *this;
       for (CALCED_OBJECT *it = calcobjA.begin(), *end = calcobjA.end();
            it != end; ++it)
         if (PowerArmor_lambda_0c015b9e_operator_call(&equip, *it) != 1)
           break;
-    } else if (apContObj->object->cFormType == 0x1d) {
+    } else if (apContObj->pObj->cFormType == 0x1d) {
       InventoryExtra extra = {0};
-      TESObjectREFR_AddInventoryItem(actor, apContObj->object, extra, 1, 0, 0, 0);
-      BGSObjectInstance instance(apContObj->object, 0);
-      ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, instance, 0, 1, 0, false, false,
+      TESObjectREFR_AddInventoryItem(arWearer, apContObj->pObj, extra, 1, 0, 0, 0);
+      BGSObjectInstance instance(apContObj->pObj, 0);
+      ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, arWearer, instance, 0, 1, 0, false, false,
                     false, false, false);
-    } else if (PowerArmor_IsPowerArmorBattery(apContObj->object) && !*batteryCount) {
-      HandleBatteryAddedToEnteringActor(*apContObj->object, batteryExtra);
-      ++*batteryCount;
+    } else if (PowerArmor_IsPowerArmorBattery(apContObj->pObj) && !*uibatteryCount) {
+      HandleBatteryAddedToEnteringActor(*apContObj->pObj, spnewArmorExtra);
+      ++*uibatteryCount;
     }
   }
   return 1;

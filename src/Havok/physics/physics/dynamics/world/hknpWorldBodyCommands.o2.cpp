@@ -44,7 +44,7 @@ static __forceinline void addQuaternionAxisTerm(hkVector4f &result,
 }
 class hknpMotion {
 public:
-  hkVector4f m_centerOfMass;
+  hkVector4f m_centerOfMassAndMassFactor;
   hkQuaternionf m_orientation;
   char massProperties[32];
   hkVector4f m_linearVelocity, m_angularVelocity;

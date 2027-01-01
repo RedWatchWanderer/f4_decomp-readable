@@ -408,7 +408,7 @@ struct hkReferencedObjectLock
     uint8_t pad1c[0x4];
     unsigned short m_multiThreadCheck_m_markCount; // +0x20
     uint8_t pad22[0x6];
-    unsigned char m28; // +0x28
+    unsigned char m_criticalSection[0x28]; // +0x28
 };
 
 extern unsigned char hkReferencedObjectLock_vftable[];
@@ -421,7 +421,7 @@ hkReferencedObjectLock* hkReferencedObjectLock_ctor(hkReferencedObjectLock* apAr
     (&apArg1->m0)[0] = hkReferencedObjectLock_vftable;
     (&apArg1->m_multiThreadCheck_m_threadId)[0] = 0xfffffff1;
     (&apArg1->m_multiThreadCheck_m_markCount)[0] = 0x8000;
-    hkCriticalSection_ctor(&apArg1->m28, 0xfa0);
+    hkCriticalSection_ctor(apArg1->m_criticalSection, 0xfa0);
     apArg1->m_lockMode = hkReferencedObject::LOCK_MODE_AUTO;
     hkMultiThreadCheck_enableChecks(&apArg1->m_multiThreadCheck_m_threadId);
     (&apArg1->m_lockCount)[0] = 0;
@@ -513,12 +513,12 @@ struct hkReferencedObjectLock
     char pad08[0x2];
     uint16_t size0a;
     char pad0c[0x1c];
-    CRITICAL_SECTION cs28;
+    CRITICAL_SECTION m_criticalSection;
 };
 
 hkReferencedObjectLock* hkReferencedObjectLock_scalar_deleting_dtor(hkReferencedObjectLock* self, int flags)
 {
-    DeleteCriticalSection(&self->cs28);
+    DeleteCriticalSection(&self->m_criticalSection);
     self->vtable = &hkBaseObject_vftable;
 
     if (flags & 1)
@@ -547,7 +547,7 @@ struct hkReferencedObjectLock {
     uint8_t unk00[0x14];
     uint32_t m_lockCount;
     uint8_t unk18[0x10];
-    uint8_t criticalSection[0x28];
+    uint8_t m_criticalSection[0x28];
 };
 
 struct TlsBlock {
@@ -562,7 +562,7 @@ extern "C" void hkReferencedObjectLock_lock(hkReferencedObjectLock* self)
         ++self->m_lockCount;
         return;
     }
-    EnterCriticalSection(self->criticalSection);
+    EnterCriticalSection(self->m_criticalSection);
     self->m_lockCount = 1;
     tls->marker = 0x23df4554U;
 }
@@ -574,7 +574,7 @@ extern "C" void* hkSingleton_hkReferencedObjectLock_s_instance;
 
 struct hkReferencedObjectLock {
     void* vtable;
-    volatile long refCount;
+    volatile long m_memSizeAndRefCount;
     uint16_t unk0c;
     uint16_t unk0e;
     uint16_t unk10;
@@ -587,10 +587,10 @@ extern "C" void hkSingleton_hkReferencedObjectLock_replaceInstance(hkReferencedO
         long old;
         long val;
         do {
-            old = p->refCount;
+            old = p->m_memSizeAndRefCount;
             val = (old - 1) ^ old;
             val = (val & 0xFFFF) ^ old;
-        } while (_InterlockedCompareExchange(&p->refCount, val, old) != old);
+        } while (_InterlockedCompareExchange(&p->m_memSizeAndRefCount, val, old) != old);
         if ((val & 0xFFFF) == 0) {
             void** vt = static_cast<void**>(p->vtable);
             typedef void (*Fn)(hkReferencedObjectLock*);
@@ -619,7 +619,7 @@ struct hkReferencedObjectLock {
     char unk00[0x14];
     int m_lockCount;            // 14
     char unk18[0x10];
-    char section[0x28];   // 28
+    char m_criticalSection[0x28];   // 28
     void unlock();
 };
 
@@ -630,7 +630,7 @@ void hkReferencedObjectLock::unlock()
     --m_lockCount;
     if (m_lockCount <= 0) {
         context->owned = 0;
-        LeaveCriticalSection(section);
+        LeaveCriticalSection(m_criticalSection);
     }
 }
 }   // namespace ns_hkReferencedObjectLock_unlock

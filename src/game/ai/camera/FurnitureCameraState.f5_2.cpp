@@ -175,21 +175,21 @@ class NiNode;
 
 class NiUpdateData {
 public:
-    NiUpdateData(float afTime = 0.0f, uint64_t auiFlags = 0) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0) {}
+    NiUpdateData(float afTime = 0.0f, uint64_t auiFlags = 0) : fTime(afTime), pCamera(0), uiFlags(auiFlags), FadeNodeDepth(0) {}
 
     float fTime;                 // 0x0
     NiCamera* pCamera;           // 0x8
     uint64_t uiFlags;            // 0x10
-    uint32_t uiRenderObjects;    // 0x18
+    uint32_t FadeNodeDepth;    // 0x18
 };
 
 class NiAVObject : public NiRefObject {
 public:
     void Update(NiUpdateData& arData);
 
-    uint64_t uiUnk10;        // 0x10
-    uint64_t uiUnk18;        // 0x18
-    uint64_t uiUnk20;        // 0x20
+    uint64_t m_kName;        // 0x10
+    uint64_t m_spControllers;        // 0x18
+    uint64_t pExtra;        // 0x20
     NiNode* m_pkParent;      // 0x28
     NiTransform m_kLocal;    // 0x30
     NiTransform m_kWorld;    // 0x70
@@ -273,12 +273,12 @@ public:
     virtual ~TESCamera();
     bool GetCameraRoot(NiPointer<NiNode>& arRoot);
 
-    float fRotationX;           // 0x8
-    float fRotationY;           // 0xc
+    float RotationInput_x;           // 0x8
+    float RotationInput_y;           // 0xc
     NiPoint3 kTranslation;      // 0x10
-    float fZoom;                // 0x1c
-    NiNode* pCameraRoot;        // 0x20
-    TESCameraState* pCurrentState;   // 0x28
+    float fZoomInput;                // 0x1c
+    NiNode* spCameraRoot;        // 0x20
+    TESCameraState* spCurrentState;   // 0x28
     bool bEnabled;              // 0x30
 };
 
@@ -291,10 +291,10 @@ public:
 
     uint64_t uiUnk38[38];          // 0x38
     float fWorldFOV;               // 0x168
-    float fFirstPersonFOV;         // 0x16c
-    float fUnk170;                 // 0x170
-    float fUnk174;                 // 0x174
-    float fUnk178;                 // 0x178
+    float f1stPersonFOV;         // 0x16c
+    float fFOVAdjustCurrent;                 // 0x170
+    float fFOVAdjustTarget;                 // 0x174
+    float fFOVAdjustPerSec;                 // 0x178
     float fFOVAnimatorAdjust;      // 0x17c
     float fCollisionDistPercent;   // 0x180
 };

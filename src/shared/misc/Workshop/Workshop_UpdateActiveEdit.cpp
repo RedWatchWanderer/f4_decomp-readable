@@ -1937,12 +1937,12 @@ struct WorkshopItemMovedEvent {
 };
 
 struct PowerLinkVisitor {
-    uint32_t *attach1;
-    uint32_t *linkTypeField1;
-    uint32_t *attach2;
-    uint32_t *linkTypeField2;
+    uint32_t *arhSplineAttachPoint0;
+    uint32_t *arLinkType0;
+    uint32_t *arhSplineAttachPoint1;
+    uint32_t *arLinkType1;
     PowerLinkVisitor(uint32_t &a1, uint32_t &lt1, uint32_t &a2, uint32_t &lt2)
-        : attach1(&a1), linkTypeField1(&lt1), attach2(&a2), linkTypeField2(&lt2) {}
+        : arhSplineAttachPoint0(&a1), arLinkType0(&lt1), arhSplineAttachPoint1(&a2), arLinkType1(&lt2) {}
 };
 
 enum VS_COLOR {

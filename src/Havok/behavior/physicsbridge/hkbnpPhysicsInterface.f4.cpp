@@ -1437,7 +1437,7 @@ void hkbnpPhysicsInterface::disableRigidBodyCollisionImpl(
 namespace ns_hkbnpPhysicsInterface_getRigidBodyPropertyImpl {
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
 struct hknpBody {
-  char transform[64];
+  char m_transform[64];
   unsigned m_flags;
   char bodyState[36];
   hknpMotionId m_motionId;

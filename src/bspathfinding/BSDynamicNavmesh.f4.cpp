@@ -402,7 +402,7 @@ public:
     void* unk00;
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
-    uint32_t formID;
+    uint32_t iFormID;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -466,7 +466,7 @@ public:
     void RemoveNavmeshesForObject(const TESObjectREFR* const apRef);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t PrecutTogglesA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t NewNavmeshesToPrecutA_pBuffer;
@@ -492,7 +492,7 @@ void DynamicNavmesh::RemoveNavmeshesForObject(const TESObjectREFR* const apRef)
 {
     MemoryContextScope kContext(0x4a);
     {
-        uint32_t uiFormID = apRef->formID;
+        uint32_t uiFormID = apRef->iFormID;
         BSAutoLock<BSSpinLock> kLock(kUpdateOperationsLock);
         for (int i = 0; i < (int)OperationsA.size; ++i) {
             if (OperationsA[i].uiFormID == uiFormID) {
@@ -809,7 +809,7 @@ public:
     void* unk048;
     void* unk050;
     void* unk058;
-    hknpWorld* pWorld;
+    hknpWorld* spWorldNP;
 };
 
 class TESObjectCELL {
@@ -831,31 +831,31 @@ public:
     public:
         void Finish();
         void ClearTask();
-        bool HasTask() const { return pTask != 0; }
-        bool IsFinished() const { return WaitForSingleObject(hFinishedEvent, 0) == 0; }
+        bool HasTask() const { return spBuildTask != 0; }
+        bool IsFinished() const { return WaitForSingleObject(WorkComplete, 0) == 0; }
 
         void* unk000;
-        void* PrecutTogglesA_pBuffer;
+        void* CriticalSection_CriticalSection_DebugInfo;
         void* unk010;
-        void* unk018;
-        void* NewNavmeshesToPrecutA_pBuffer;
-        void* unk028;
-        void* unk030;
-        void* unk038;
+        void* CriticalSection_CriticalSection_OwningThread;
+        void* CriticalSection_CriticalSection_LockSemaphore;
+        void* CriticalSection_CriticalSection_SpinCount;
+        void* m_ThreadHandle;
+        void* m_ParentHandle;
         void* unk040;
         void* unk048;
-        void* ActivePrecutIDsA_pTerminator;
+        void* CurrentNavmeshReplacementsA_pBuffer;
         void* unk058;
         void* ActivePrecutIDsA_pTable;
-        void* OperationsA_pBuffer;
+        void* InjectedNavmeshesA_pBuffer;
         void* unk070;
         void* unk078;
-        void* unk080;
+        void* PreviousInjectedNavmeshesA_pBuffer;
         void* unk088;
         void* unk090;
-        void* unk098;
-        void* hFinishedEvent;
-        void* pTask;
+        void* HasWork;
+        void* WorkComplete;
+        void* spBuildTask;
     };
 
     void Update();
@@ -865,19 +865,19 @@ private:
 
 public:
     void* unk000;
-    void* unk008;
+    void* PrecutTogglesA_pBuffer;
     void* unk010;
     void* unk018;
-    void* unk020;
+    void* NewNavmeshesToPrecutA_pBuffer;
     void* unk028;
     void* unk030;
     void* unk038;
     void* unk040;
     void* unk048;
-    void* unk050;
+    void* ActivePrecutIDsA_pTerminator;
     void* unk058;
-    void* unk060;
-    void* unk068;
+    void* ActivePrecutIDsA_pTable;
+    void* OperationsA_pBuffer;
     void* unk070;
     void* unk078;
     void* unk080;
@@ -922,8 +922,8 @@ void DynamicNavmesh::Update()
             TES* pTES = tes_2;
             if (pTES) {
                 TESObjectCELL* pstartingCell = pTES->GetCurrentCell();
-                if (pstartingCell && pstartingCell->GetHavokWorld() && pstartingCell->GetHavokWorld()->pWorld) {
-                    hknpWorld* pWorld = pstartingCell->GetHavokWorld()->pWorld;
+                if (pstartingCell && pstartingCell->GetHavokWorld() && pstartingCell->GetHavokWorld()->spWorldNP) {
+                    hknpWorld* pWorld = pstartingCell->GetHavokWorld()->spWorldNP;
                     int32_t iValue;
                     {
                         hknpReadScope lock(pWorld->m_threadSafetyCheck);
@@ -965,40 +965,40 @@ extern void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(void *);
 namespace BSNavmeshMath {
 class __declspec(align(16)) OrientedBoundingBox {
 public:
-  float rotation[3][4];
-  NiPoint3 translation;
-  float scale;
+  float Transform_m_Rotate[3][4];
+  NiPoint3 Transform_m_Translate;
+  float Transform_m_fScale;
   NiPoint3 MinLocalPos, MaxLocalPos;
-  OrientedBoundingBox() : scale(1.0f) {}
+  OrientedBoundingBox() : Transform_m_fScale(1.0f) {}
   OrientedBoundingBox &operator=(const OrientedBoundingBox &);
 };
 } // namespace BSNavmeshMath
-struct PrecutEntry {
-  unsigned key;
-  PrecutEntry *next;
+struct BSTScatterTableEntry {
+  unsigned Item;
+  BSTScatterTableEntry *pNext;
 };
 struct PrecutTable {
   unsigned traits, capacity, freeCount, lastFree;
-  PrecutEntry *sentinel;
+  BSTScatterTableEntry *sentinel;
   void *allocator;
-  PrecutEntry *entries;
+  BSTScatterTableEntry *entries;
   static unsigned Hash(unsigned key) {
     unsigned hash;
     BSCRC32::GenerateCRC(hash, key, 0);
     return hash;
   }
-  __forceinline PrecutEntry *Find(unsigned key) const {
+  __forceinline BSTScatterTableEntry *Find(unsigned key) const {
     unsigned hash = Hash(key);
-    PrecutEntry *found = 0;
+    BSTScatterTableEntry *found = 0;
     if (entries) {
-      PrecutEntry *entry = &entries[hash & (capacity - 1)];
-      if (entry && entry->next) {
+      BSTScatterTableEntry *entry = &entries[hash & (capacity - 1)];
+      if (entry && entry->pNext) {
         do {
-          if (entry->key == key) {
+          if (entry->Item == key) {
             found = entry;
             break;
           }
-          entry = entry->next;
+          entry = entry->pNext;
         } while (entry && entry != sentinel);
       }
     }
@@ -1014,27 +1014,27 @@ struct PrecutTable {
     unsigned hash = Hash(key);
     if (!entries)
       return;
-    PrecutEntry *entry = &entries[hash & (capacity - 1)];
-    if (!entry->next)
+    BSTScatterTableEntry *entry = &entries[hash & (capacity - 1)];
+    if (!entry->pNext)
       return;
-    PrecutEntry *previous = 0;
+    BSTScatterTableEntry *previous = 0;
     do {
-      if (entry->key == key) {
-        PrecutEntry *next = entry->next;
+      if (entry->Item == key) {
+        BSTScatterTableEntry *next = entry->pNext;
         if (next == sentinel) {
           if (previous)
-            previous->next = sentinel;
-          entry->next = 0;
+            previous->pNext = sentinel;
+          entry->pNext = 0;
         } else {
-          entry->next = 0;
+          entry->pNext = 0;
           memcpy_s(entry, sizeof(*entry), next, sizeof(*next));
-          next->next = 0;
+          next->pNext = 0;
         }
         ++freeCount;
         return;
       }
       previous = entry;
-      entry = entry->next;
+      entry = entry->pNext;
     } while (entry != sentinel);
   }
 };
@@ -1296,7 +1296,7 @@ class DynamicNavmesh : public BSTSingletonSDM<DynamicNavmesh, BSTSingletonSDMOpS
 public:
     class BuildTask {
     public:
-        BuildTask() throw() : refCount(0) {} // Q14: The task constructor only initializes its arrays.
+        BuildTask() throw() : uiRefCount(0) {} // Q14: The task constructor only initializes its arrays.
         static void* operator new(size_t size) throw()
         {
             return MemoryManager::Instance().Allocate(size, 0, false);
@@ -1308,10 +1308,10 @@ public:
         }
         ~BuildTask();
 
-        void IncRef() { _InterlockedIncrement(&refCount); }
-        long DecRef() { return _InterlockedDecrement(&refCount); }
+        void IncRef() { _InterlockedIncrement(&uiRefCount); }
+        long DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
-        long refCount; // src: reasoned name, intrusive task reference count
+        long uiRefCount; // src: reasoned name, intrusive task reference count
         BSTArray<OperationRecord> BuildOperationsA; // src: PDB 1.10.155
         BSTArray<PrecutActivationRecord> BuildPrecutTogglesA; // src: PDB 1.10.155
         BSTArray<unsigned int> BuildNewNavmeshesToPrecutA; // src: PDB 1.10.155
@@ -1320,29 +1320,29 @@ public:
 private:
     class BuildThread {
         uintptr_t unk00;
-        uintptr_t unk08;
+        uintptr_t CriticalSection_CriticalSection_DebugInfo;
         uintptr_t unk10;
-        uintptr_t unk18;
-        uintptr_t unk20;
-        uintptr_t unk28;
-        uintptr_t unk30;
-        uintptr_t unk38;
+        uintptr_t CriticalSection_CriticalSection_OwningThread;
+        uintptr_t CriticalSection_CriticalSection_LockSemaphore;
+        uintptr_t CriticalSection_CriticalSection_SpinCount;
+        uintptr_t m_ThreadHandle;
+        uintptr_t m_ParentHandle;
         uintptr_t unk40;
         uintptr_t unk48;
-        uintptr_t unk50;
+        uintptr_t CurrentNavmeshReplacementsA_pBuffer;
         uintptr_t unk58;
         uintptr_t unk60;
-        uintptr_t unk68;
+        uintptr_t InjectedNavmeshesA_pBuffer;
         uintptr_t unk70;
         uintptr_t unk78;
-        uintptr_t unk80;
+        uintptr_t PreviousInjectedNavmeshesA_pBuffer;
         uintptr_t unk88;
         uintptr_t unk90;
         struct WorkEvent {
             HANDLE hEvent;
         };
         WorkEvent HasWork; // src: PDB 1.10.155
-        uintptr_t unkA0;
+        uintptr_t WorkComplete;
         BSTSmartPointer<BuildTask> spBuildTask; // src: PDB 1.10.155
 
         void ResetAllNavmeshReplacements();
@@ -1636,7 +1636,7 @@ namespace DynamicNavmesh {
     public:
         struct NavmeshReplacementRecord {
             NavMeshInfo* pInfo;
-            NavMesh* pNewNavmesh;
+            NavMesh* spNewNavmesh;
             uint8_t pad10[0x20];
         };
 
@@ -1710,8 +1710,8 @@ void DynamicNavmesh::BuildThread::Finish() {
             if (rIt.pInfo->pNavmesh)
                 spOld = static_cast<NavMesh*>(rIt.pInfo->pNavmesh);
             if (spOld) {
-                SwapNavmesh(spOld, rIt.pNewNavmesh);
-                rIt.pInfo->SetNavMesh(rIt.pNewNavmesh);
+                SwapNavmesh(spOld, rIt.spNewNavmesh);
+                rIt.pInfo->SetNavMesh(rIt.spNewNavmesh);
                 TESForm_SetDisabled(spOld, true);
             }
         }
@@ -1885,17 +1885,17 @@ public:
 
 template <class T> class NavmeshPointer {
 public:
-    NavmeshPointer() : ptr(0) {}
+    NavmeshPointer() : pPtr(0) {}
     ~NavmeshPointer() {
-        T* p = ptr;
+        T* p = pPtr;
         if (p) {
             long remaining = _InterlockedDecrement(&p->uiRefCount);
             if (!remaining)
                 delete p;
         }
     }
-    T* get() const { return ptr; }
-    T* ptr;
+    T* get() const { return pPtr; }
+    T* pPtr;
 };
 
 
@@ -1926,13 +1926,13 @@ public:
 extern void BSTObjectArenaScrapAllocBase_ctor(void* self);
 extern void BSTObjectArena_dtor_NavMesh(void* self);
 struct ScrapArenaAllocator {
-    void* heap;
+    void* pScrapHeap;
     ScrapArenaAllocator() { BSTObjectArenaScrapAllocBase_ctor(this); }
 };
 template <class T> struct BSTObjectArena : ScrapArenaAllocator {
     struct Page {
-        T entries[32];
-        Page* next;
+        T cBuffer[32];
+        Page* pNext;
     };
     struct Iterator {
         T* entry;
@@ -1941,10 +1941,10 @@ template <class T> struct BSTObjectArena : ScrapArenaAllocator {
         T& operator*() const { return *entry; }
         bool operator!=(const Iterator& other) const { return entry != other.entry; }
         Iterator& operator++() {
-            if (++entry >= block->entries + 32) {
-                block = block->next;
+            if (++entry >= block->cBuffer + 32) {
+                block = block->pNext;
                 if (block)
-                    entry = block->entries;
+                    entry = block->cBuffer;
             }
             return *this;
         }
@@ -1961,8 +1961,8 @@ template <class T> struct BSTObjectArena : ScrapArenaAllocator {
     ~BSTObjectArena() { BSTObjectArena_dtor_NavMesh(this); }
     __forceinline Iterator end() const {
         T* limit = pCurrAddPos;
-        if (pCurr && limit >= pCurr->entries + 32 && pCurr->next)
-            limit = pCurr->next->entries;
+        if (pCurr && limit >= pCurr->cBuffer + 32 && pCurr->pNext)
+            limit = pCurr->pNext->cBuffer;
         return Iterator(limit, 0);
     }
     __forceinline Iterator begin() const {
@@ -1990,7 +1990,7 @@ struct PrecutActivationRecord {
 };
 class BuildTask {
 public:
-    long refCount;
+    long uiRefCount;
     NavArray<OperationRecord> BuildOperationsA;
     NavArray<PrecutActivationRecord> BuildPrecutTogglesA;
     NavArray<unsigned int> BuildNewNavmeshesToPrecutA;
@@ -2423,8 +2423,8 @@ public:
     NavmeshArrayOps<NiPointer<BSNavmeshObstacleData>> spObstaclesA;
   };
   struct InjectedNavmeshRecord {
-    unsigned uiID;
-    BSTSmartPointer<BSPathingCell> spCell;
+    unsigned uiNavmeshID;
+    BSTSmartPointer<BSPathingCell> spParentCell;
     NavMeshInfo *pInfo;
     BSTSmartPointer<NavMesh> spNavmesh;
   };
@@ -2550,11 +2550,11 @@ void BuildThread::InjectNewNavmeshes() {
           spnewNavmesh->CreateGrid();
           InjectedNavmeshRecord inr;
           inr.spNavmesh = spnewNavmesh;
-          inr.uiID = spnewNavmesh->QNavmeshID();
+          inr.uiNavmeshID = spnewNavmesh->QNavmeshID();
           inr.pInfo = 0;
           Pathing *ppathing = BSTSingletonSDMBase_pinstanceS_Pathing;
           ppathing->GetPathingCell(spnewNavmesh->GetSaveParentCell(),
-                                   inr.spCell);
+                                   inr.spParentCell);
           InjectedNavmeshesA.Add(inr);
         }
       }
@@ -3327,14 +3327,14 @@ public:
 struct BSFastNavmeshEdgeHandle
 {
     BSFastNavmeshEdgeHandle(BSNavmesh* apNavmesh, unsigned short ausTriangle, int aiEdge)
-        : pNavmesh(apNavmesh), usTriangle(ausTriangle), iEdge(aiEdge)
+        : pNavMesh(apNavmesh), usTriangle(ausTriangle), iEdgeIndex(aiEdge)
     {
     }
 
-    BSNavmesh* pNavmesh;          // 0x00
+    BSNavmesh* pNavMesh;          // 0x00
     unsigned short usTriangle;    // 0x08
     char cPad0A[6];
-    int iEdge;                    // 0x10
+    int iEdgeIndex;                    // 0x10
     char cPad14[4];
 };
 
@@ -3352,7 +3352,7 @@ namespace DynamicNavmesh
     void BuildThread::BreakEdgeAndUpdateOpenEdgeList(BSNavmesh* apNavmesh, int aOpenEdgeArrayIndex, unsigned short aVertIndex, BSScrapArray<BSFastNavmeshEdgeHandle>& arOpenEdgesA)
     {
         const BSFastNavmeshEdgeHandle& rEdge = arOpenEdgesA[aOpenEdgeArrayIndex];
-        apNavmesh->BreakTriangleOnEdge(rEdge.usTriangle, rEdge.iEdge, aVertIndex);
+        apNavmesh->BreakTriangleOnEdge(rEdge.usTriangle, rEdge.iEdgeIndex, aVertIndex);
         const int iCount = apNavmesh->GetTriangleCount();
         for (unsigned short usTriangle = static_cast<unsigned short>(iCount - 2); usTriangle < iCount; ++usTriangle)
         {

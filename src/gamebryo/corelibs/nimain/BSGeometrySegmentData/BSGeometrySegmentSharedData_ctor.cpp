@@ -16,7 +16,7 @@ class BSFixedString;
 extern void BSFixedString_ctor(BSFixedString *self) throw();
 extern void BSFixedString_ctor_2(BSFixedString *self, const BSFixedString &aRhs) throw();
 class BSFixedString {
-  const char *pString;
+  const char *pData;
 
 public:
   BSFixedString() { BSFixedString_ctor(this); }
@@ -52,7 +52,7 @@ class BSGeometrySegmentSharedData : public BSIntrusiveRefCounted {
 public:
   struct PerSegmentSharedData {
     unsigned char header[8];
-    float afCutOffsets[8];
+    float fValidCutOffsets[8];
   };
 
   BSGeometrySegmentSharedData(unsigned auiNumSegments, unsigned auiTotalNumSegments);
@@ -73,6 +73,6 @@ BSGeometrySegmentSharedData::BSGeometrySegmentSharedData(unsigned auiNumSegments
   pPerSegmentSharedData = new PerSegmentSharedData[auiTotalNumSegments];
   for (unsigned i = 0; i < uiTotalNumSegments; ++i) {
     for (unsigned j = 0; j < 8; ++j)
-      pPerSegmentSharedData[i].afCutOffsets[j] = FLT_MAX;
+      pPerSegmentSharedData[i].fValidCutOffsets[j] = FLT_MAX;
   }
 }

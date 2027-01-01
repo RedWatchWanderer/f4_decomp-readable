@@ -14,7 +14,7 @@ namespace ns_NiSearchPath_ctor {
 struct NiSearchPath
 {
 	void** pVtable;
-	volatile unsigned int u8;
+	volatile unsigned int m_uiNextPath;
 	volatile unsigned char uc;
 	char pad0d[0x103];
 	volatile unsigned char u110;
@@ -23,7 +23,7 @@ extern void* NiSearchPath_vftable[];
 
 NiSearchPath* NiSearchPath_ctor(NiSearchPath* apThis)
 {
-	apThis->u8 = 0;
+	apThis->m_uiNextPath = 0;
 	apThis->pVtable = NiSearchPath_vftable;
 	apThis->uc = 0;
 	apThis->u110 = 0;
@@ -68,7 +68,7 @@ void NiPath_Standardize(void*);
 
 struct NiSearchPath {
     uint8_t pad0[0x110];
-    char path[0x104];
+    char m_acReferencePath[0x104];
     void SetReferencePath(const char* name);
 };
 
@@ -80,12 +80,12 @@ void NiSearchPath::SetReferencePath(const char* pcReferencePath)
         NiFilename_ctor(kSearchPath);
         imp_strcpy_s((char*)kSearchPath + 0x203, 0x100, "");
         imp_strcpy_s((char*)kSearchPath + 0x103, 0x100, "");
-        NiFilename_GetFullPath(kSearchPath, path, 0x104);
-        NiPath_Standardize(path);
+        NiFilename_GetFullPath(kSearchPath, m_acReferencePath, 0x104);
+        NiPath_Standardize(m_acReferencePath);
     }
     else
     {
-        path[0] = 0;
+        m_acReferencePath[0] = 0;
     }
 }
 }   // namespace ns_NiSearchPath_SetReferencePath

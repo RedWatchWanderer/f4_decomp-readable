@@ -108,9 +108,9 @@ public:
     template <class T> bool GetChunkDataStructStream(T& data);
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -239,9 +239,9 @@ bool BGSReferenceGroup::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -281,14 +281,14 @@ struct BGSReferenceGroup {
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0C;
-    uint32_t flags;
+    uint32_t iFormFlags;
 
     int TESForm_SetInitialized(bool arg);
     int InitItemImpl();
 };
 
 int BGSReferenceGroup::InitItemImpl() {
-    uint32_t v = flags >> 3;
+    uint32_t v = iFormFlags >> 3;
     if (v & 1)
         return (int)v;
     return TESForm_SetInitialized(true);
@@ -339,10 +339,10 @@ namespace ns_BGSReferenceGroup_lambda_5e5eb0bb_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -352,10 +352,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSReferenceGroup_lambda_5e5eb0bb_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -578,7 +578,7 @@ struct BGSReferenceGroup
 	uint32_t iFormFlags;
 	uint32_t iFormID;
 	uint16_t sInGameFormFlags;
-	uint8_t formType;
+	uint8_t cFormType;
 	uint8_t unk1B;
 	uint32_t unk1C;
 };
@@ -593,7 +593,7 @@ BGSReferenceGroup* ConcreteFormFactory_BGSReferenceGroup_140_Create()
 	if (form)
 	{
 		TESForm_ctor(form);
-		form->formType = 0x8C;
+		form->cFormType = 0x8C;
 		form->vtable = &BGSReferenceGroup_vftable;
 		return form;
 	}
@@ -615,13 +615,13 @@ ENUM_FORM_ID GetBGSReferenceGroupFactoryFormID(const IFormFactory*)
 
 // @f4 0x14038e7a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSReferenceGroup_140 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSReferenceGroup_140_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSReferenceGroup_140_GetFormName(ConcreteFormFactory_BGSReferenceGroup_140* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_GetFormName
 
@@ -637,13 +637,13 @@ OBJECT_CATEGORY_TYPE GetBGSReferenceGroupFactoryObjectCategory(const IFormFactor
 
 // @f4 0x14038e7c0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectName(ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectName
 

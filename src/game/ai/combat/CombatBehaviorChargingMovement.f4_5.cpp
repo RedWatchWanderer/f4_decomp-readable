@@ -98,14 +98,14 @@ struct ActorSource {
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
 struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -221,20 +221,20 @@ void CombatBehaviorSprintAway::Enter() {
   ActorRef spattacker(ActorSource(controller->spCachedAttacker, controller->hAttacker));
   controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
   ActorRef sptarget(ActorSource(controller->spCachedTarget, controller->hTarget));
-  if (spattacker.actor && sptarget.actor) {
+  if (spattacker.pObject && sptarget.pObject) {
     NiPoint3A attackerHeading;
     attackerHeading.z = NiPoint3_ZERO_z;
-    float angle = spattacker.actor->GetHeading();
+    float angle = spattacker.pObject->GetHeading();
     attackerHeading.x = sinf(angle);
     attackerHeading.y = cosf(angle);
-    const NiPoint3 &origin = spattacker.actor->Location;
+    const NiPoint3 &origin = spattacker.pObject->Location;
     NiPoint3A offset = attackerHeading * fCombatChargingSprintAwayDistance_uValue_str;
     NiPoint3A destination(origin.x + offset.x, origin.y + offset.y, origin.z + offset.z);
-    NiPoint3A destinationPlusRadius = destination + attackerHeading * spattacker.actor->GetRadius();
-    if (CombatUtilities_CheckStraightPathNavmesh(spattacker.actor, spattacker.actor->Location, destinationPlusRadius, 0.0f)) {
+    NiPoint3A destinationPlusRadius = destination + attackerHeading * spattacker.pObject->GetRadius();
+    if (CombatUtilities_CheckStraightPathNavmesh(spattacker.pObject, spattacker.pObject->Location, destinationPlusRadius, 0.0f)) {
       float tolerance = fCombatChargingSprintGoalRadiusMult_uValue_str;
-      spPath.Set(CombatPathUtilities::CreatePath(spattacker.actor, destination,
-                                                tolerance * spattacker.actor->GetRadius(), 7));
+      spPath.Set(CombatPathUtilities::CreatePath(spattacker.pObject, destination,
+                                                tolerance * spattacker.pObject->GetRadius(), 7));
       CombatPath *path = spPath.ptr;
       float speed = CombatPath_GetNormalizedSpeed(5);
       CombatPathParameters *parameters = path->GetParameters();
@@ -243,7 +243,7 @@ void CombatBehaviorSprintAway::Enter() {
       currentPath->Begin();
       spAimController.Set(new CombatDisableAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController, CombatAimController::CRITICAL, CommandFlag(0)));
       CombatBehaviorContextChargingMovement *ctx = CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovement(this);
-      ctx->hMoveTarget = GetHandle(sptarget.actor);
+      ctx->hMoveTarget = GetHandle(sptarget.pObject);
       return;
     }
   }

@@ -36,12 +36,12 @@ class MovementMessageFreezeDirection : public MovementMessage
 public:
     MovementMessageFreezeDirection(uint32_t direction, float duration);
 
-    uint32_t direction;   // 10
-    float duration;       // 14
+    uint32_t eFreeze;   // 10
+    float fDirection;       // 14
 };
 
 MovementMessageFreezeDirection::MovementMessageFreezeDirection(uint32_t direction, float duration)
-    : direction(direction), duration(duration)
+    : eFreeze(direction), fDirection(duration)
 {
 }
 }   // namespace ns_MovementMessageFreezeDirection_ctor
@@ -98,12 +98,12 @@ struct Target
 struct MovementMessageFreezeDirection_Write_
 {
     char pad[0x10];
-    int value;
-    float speed;
+    int eFreeze;
+    float fDirection;
     void MovementMessageFreezeDirection_Write(Target* arStream)
     {
-        arStream->SetValue(value);
-        arStream->SetSpeed(speed);
+        arStream->SetValue(eFreeze);
+        arStream->SetSpeed(fDirection);
     }
 };
 
@@ -266,7 +266,7 @@ extern const uint8_t AutoRegisterPathing_vftable_MovementMessageFreezeDirection;
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -293,7 +293,7 @@ Factory* AutoRegisterPathing_ctor_MovementMessageFreezeDirection(Factory* factor
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_MovementMessage_MovementMessageActorCollision(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_MovementMessage(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_MovementMessageFreezeDirection;

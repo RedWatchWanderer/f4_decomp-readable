@@ -73,7 +73,7 @@ struct PipboyObject
 struct ObjectWithValue28
 {
     uint8_t        pad00[0x18];
-    PipboyObject** items;        // 18
+    PipboyObject** Elements_pBuffer;        // 18
 };
 
 const char* BSFixedStringCS_QString(const FixedText* text);
@@ -113,13 +113,13 @@ uint32_t ReadValue28(const ObjectWithValue28* object);
 struct ObjectInterface
 {
     void* vtable;
-    void* movie;                 // 08
+    void* pMovieRoot;                 // 08
 };
 
 struct Value
 {
     ObjectInterface* pObjectInterface;
-    uint32_t type;
+    uint32_t Type;
     union {
         bool        bValue;
         int32_t     iValue;
@@ -127,44 +127,44 @@ struct Value
         double      nValue;
         const char* pString;
         void*       pData;
-    } value;
+    } mValue;
     uint64_t DataAux;            // 18
 
-    Value() : pObjectInterface(0), type(0) {}
-    Value(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    Value(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    Value() : pObjectInterface(0), Type(0) {}
+    Value(int32_t v) : pObjectInterface(0), Type(3) { mValue.iValue = v; }
+    Value(const char* s) : pObjectInterface(0), Type(6) { mValue.pString = s; }
 
     ~Value()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
             pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    bool IsManagedValue() const { return (type & 0x40) != 0; }
-    bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
-    bool IsArray() const { return (type & 0x8f) == 9; }
+    bool IsManagedValue() const { return (Type & 0x40) != 0; }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0x0a; }
+    bool IsArray() const { return (Type & 0x8f) == 9; }
 
     bool SetMember(const char* name, const Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.pData, name, &val, IsDisplayObject());
     }
 
     bool GetMember(const char* name, Value* val) const
     {
-        return Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, value.pData, name, val, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, mValue.pData, name, val, IsDisplayObject());
     }
 
     bool PushBack(const Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
+        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, mValue.pData, &val);
     }
 
     bool ClearElements()
     {
-        return Scaleform_GFx_Value_ObjectInterface_RemoveElements(pObjectInterface, value.pData, 0, -1);
+        return Scaleform_GFx_Value_ObjectInterface_RemoveElements(pObjectInterface, mValue.pData, 0, -1);
     }
 };
 
@@ -185,7 +185,7 @@ extern StatsData* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 struct PipboyLogMenu
 {
     void*     unk00;
-    Value* root;              // 08
+    Value* rDataObj;              // 08
 
     void PipboyLogMenu_UpdateData();
 };
@@ -193,10 +193,10 @@ struct PipboyLogMenu
 void PipboyLogMenu::PipboyLogMenu_UpdateData()
 {
     Value sfStatTypeArray;
-    root->GetMember("GeneralStatsList", &sfStatTypeArray);
+    rDataObj->GetMember("GeneralStatsList", &sfStatTypeArray);
     if (sfStatTypeArray.IsArray()) {
         sfStatTypeArray.ClearElements();
-        void* movie = sfStatTypeArray.pObjectInterface->movie;
+        void* movie = sfStatTypeArray.pObjectInterface->pMovieRoot;
         if (movie)
             Scaleform_RefCountImpl_AddRef(movie);
         ObjectWithValue28* categories = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->categories;
@@ -205,12 +205,12 @@ void PipboyLogMenu::PipboyLogMenu_UpdateData()
             Scaleform_GFx_Movie_CreateObject(movie, &sfStatTypeObj, 0, 0, 0);
             Value sfStatArray;
             Scaleform_GFx_Movie_CreateArray(movie, &sfStatArray);
-            PipboyObject* category = categories->items[i];
+            PipboyObject* category = categories->Elements_pBuffer[i];
             ObjectWithValue28* statList = (ObjectWithValue28*)category->Find(PipboyLogData_StatArrayKeySC);
             sfStatTypeObj.SetMember("text", TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(category, PipboyLogData_StatTypeNameKeySC)->GetValue()).c_str());
             sfStatTypeObj.SetMember("statArray", sfStatArray);
             for (uint32_t j = 0; j < ReadValue28(statList); ++j) {
-                PipboyObject* stat = statList->items[j];
+                PipboyObject* stat = statList->Elements_pBuffer[j];
                 uint32_t value = FindMember<uint32_t>(stat, PipboyLogData_StatValueKeySC)->value;
                 bool show = FindMember<bool>(stat, PipboyLogData_StatShowIfZeroKeySC)->value;
                 if (show || value) {

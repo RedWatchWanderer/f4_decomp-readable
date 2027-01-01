@@ -170,9 +170,9 @@ struct HUDRollover {
     char unk000[0xf8];
     char display[8];   // 0F8
     char unk100[0x2e0];
-    char first[8];     // 3E0
+    char ActivateButton_pObjectInterface[8];     // 3E0
     char unk3E8[0x90];
-    char second[8];    // 478
+    char SecondaryButton_pObjectInterface[8];    // 478
     void HideRollover();
 };
 
@@ -188,8 +188,8 @@ void HUDRollover::HideRollover()
         BSGFxDisplayObjectScopedUpdate_SetVisible(&view, false);
         BSGFxDisplayObjectScopedUpdate_dtor(&view);
     }
-    ButtonHintData_SetButtonVisible(first, false);
-    ButtonHintData_SetButtonVisible(second, false);
+    ButtonHintData_SetButtonVisible(ActivateButton_pObjectInterface, false);
+    ButtonHintData_SetButtonVisible(SecondaryButton_pObjectInterface, false);
     HUDComponentBase_DisableWidgetDisplay(this);
 }
 }   // namespace ns_HUDRollover_HideRollover
@@ -341,7 +341,7 @@ void BSGFxDisplayObjectScopedUpdate_SetVisible(DisplayObjectView* view, bool vis
 struct HUDRollover {
     char unk000[0xf8];
     char display[8];  // 0F8
-    char text[8];     // 100
+    char RolloverName_tf_pObjectInterface[8];     // 100
     void ShowRolloverNoun(const void* source);
 };
 
@@ -353,7 +353,7 @@ void HUDRollover::ShowRolloverNoun(const void* apText)
     DisplayObjectView displayUpdater;
     BSGFxDisplayObjectScopedUpdate_ctor(&displayUpdater, display);
     BSGFxDisplayObjectScopedUpdate_SetVisible(&displayUpdater, true);
-    UIUtils_SetText(text, apText, 0, true);
+    UIUtils_SetText(RolloverName_tf_pObjectInterface, apText, 0, true);
     BSGFxDisplayObjectScopedUpdate_dtor(&displayUpdater);
 }
 }   // namespace ns_HUDRollover_ShowRolloverNoun
@@ -560,17 +560,17 @@ int32_t Find_BSTValueRequestEvent_HUDRolloverStateEvent_ArrayEqualFunctor(BSTPoi
 
 // @f4 0x140ab23d0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDRolloverStateEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -598,17 +598,17 @@ int32_t Find_BSTValueRequestEvent_MultiActivateUseRolloverEvent_ArrayEqualFuncto
 
 // @f4 0x140ab2470  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_MultiActivateUseRolloverEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_MultiActivateUseRolloverEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -636,17 +636,17 @@ int32_t Find_HUDRolloverStateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, v
 
 // @f4 0x140ab2510  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDRolloverStateEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HUDRolloverStateEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HUDRolloverStateEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HUDRolloverStateEvent(BSTArray_BSTEventSink_HUDRolloverStateEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -674,17 +674,17 @@ int32_t Find_MultiActivateUseRolloverEvent_ArrayEqualFunctor(BSTPointerArray* ar
 
 // @f4 0x140ab25b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_MultiActivateUseRolloverEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_MultiActivateUseRolloverEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_MultiActivateUseRolloverEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_MultiActivateUseRolloverEvent(BSTArray_BSTEventSink_MultiActivateUseRolloverEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -888,16 +888,16 @@ bool IsInArray(BSTEventSinkBSTValueRequestEventMultiActivateUseRolloverEventPtrA
 
 // @f4 0x140ab28a0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_BSTValueRequestEvent_MultiActivateUseRolloverEvent {
-struct PointerArray
+struct BSTArray
 {
-    void** entries;
+    void** pBuffer;
     size_t capacity;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-bool IsInArray_MultiActivateUseRolloverEvent(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_MultiActivateUseRolloverEvent(const BSTArray* arArray, void* const& arValue)
 {
-    const uint32_t count = arArray->count;
+    const uint32_t count = arArray->iSize;
     int32_t match = -1;
     uint32_t index = 0;
     if (count)
@@ -906,7 +906,7 @@ bool IsInArray_MultiActivateUseRolloverEvent(const PointerArray* arArray, void* 
         {
             if (match != -1)
                 break;
-            if (arArray->entries[index] == arValue)
+            if (arArray->pBuffer[index] == arValue)
                 match = index;
             ++index;
         } while (index < count);
@@ -1154,18 +1154,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AB2CE0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AB2CE0();
+    BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AB2CE0::LockedLists140AB2CE0() : flag(false)
+BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent::BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_ctor
@@ -1197,18 +1197,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AB2D50 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AB2D50();
+    BSTEventSource();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AB2D50::LockedLists140AB2D50() : flag(false)
+BSTEventSource::BSTEventSource() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_ctor
@@ -1240,18 +1240,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AB2DC0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HUDRolloverStateEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AB2DC0();
+    BSTEventSource_HUDRolloverStateEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AB2DC0::LockedLists140AB2DC0() : flag(false)
+BSTEventSource_HUDRolloverStateEvent::BSTEventSource_HUDRolloverStateEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDRolloverStateEvent_ctor
@@ -1283,18 +1283,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AB2E30 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_MultiActivateUseRolloverEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AB2E30();
+    BSTEventSource_MultiActivateUseRolloverEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AB2E30::LockedLists140AB2E30() : flag(false)
+BSTEventSource_MultiActivateUseRolloverEvent::BSTEventSource_MultiActivateUseRolloverEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_MultiActivateUseRolloverEvent_ctor
@@ -1339,12 +1339,12 @@ public: // members
     BSTValueEventSink_HUDRolloverStateEvent();
 
     SinkVtableSlot vtable;
-    uint8_t value[40];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[40];
     SinkFlag hasValue;
     uint8_t pad31[7];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad39[7];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -1395,12 +1395,12 @@ public: // members
     BSTValueEventSink_MultiActivateUseRolloverEvent();
 
     SinkVtableSlot vtable;
-    uint8_t value[4];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[4];
     SinkFlag hasValue;
     uint8_t pad0d[3];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad11[3];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -1589,20 +1589,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_dtor(BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1612,7 +1612,7 @@ void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_dtor(Object* obje
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1622,7 +1622,7 @@ void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_dtor(Object* obje
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1640,20 +1640,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_dtor(BSTEventSource* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1663,7 +1663,7 @@ void BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_dtor(Obje
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1673,7 +1673,7 @@ void BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_dtor(Obje
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1691,20 +1691,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_HUDRolloverStateEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_HUDRolloverStateEvent_dtor(Object* object) {
+void BSTEventSource_HUDRolloverStateEvent_dtor(BSTEventSource_HUDRolloverStateEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1714,7 +1714,7 @@ void BSTEventSource_HUDRolloverStateEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1724,7 +1724,7 @@ void BSTEventSource_HUDRolloverStateEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1742,20 +1742,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_MultiActivateUseRolloverEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_MultiActivateUseRolloverEvent_dtor(Object* object) {
+void BSTEventSource_MultiActivateUseRolloverEvent_dtor(BSTEventSource_MultiActivateUseRolloverEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1765,7 +1765,7 @@ void BSTEventSource_MultiActivateUseRolloverEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1775,7 +1775,7 @@ void BSTEventSource_MultiActivateUseRolloverEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1817,7 +1817,7 @@ namespace ns_BSTValueEventSink_MultiActivateUseRolloverEvent_dtor {
 // BSTValueEventSink<MultiActivateUseRolloverEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_MultiActivateUseRolloverEvent {
     const void* const* vtable;
-    uint32_t value;
+    uint32_t EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -2166,32 +2166,32 @@ namespace ns_ShowRolloverParameters_operator_assign {
 void BSFixedString_operator_assign(void* string, const void* other);  // the string's assignment
 
 // src: reasoned name. A record of three BSFixedStrings, five flag bytes and a word.
-struct ThreeStringRecord {
-    void* first;     // 00 (a BSFixedString)
-    void* second;    // 08 (a BSFixedString)
-    void* third;     // 10 (a BSFixedString)
-    uint8_t flag18;  // 18
-    uint8_t flag19;  // 19
-    uint8_t flag1a;  // 1a
-    uint8_t flag1b;  // 1b
-    uint8_t flag1c;  // 1c
+struct ShowRolloverParameters {
+    void* RolloverNoun;     // 00 (a BSFixedString)
+    void* ActivateButtonText;    // 08 (a BSFixedString)
+    void* ActivateButtonTextSecondary;     // 10 (a BSFixedString)
+    uint8_t ActivateButtonEnabled;  // 18
+    uint8_t SecondaryButtonEnabled;  // 19
+    uint8_t Holotape;  // 1a
+    uint8_t Legendary;  // 1b
+    uint8_t TaggedForSearch;  // 1c
     char pad1d[3];   // 1d
-    uint32_t word20; // 20
+    uint32_t InputContextOverride; // 20
 };
 
 // src: reasoned name (the record's copy assignment, written out). Assigns the three strings and copies the rest member by
 // member; returns this.
-ThreeStringRecord* ShowRolloverParameters_operator_assign(ThreeStringRecord* record, const ThreeStringRecord* other)
+ShowRolloverParameters* ShowRolloverParameters_operator_assign(ShowRolloverParameters* record, const ShowRolloverParameters* other)
 {
-    BSFixedString_operator_assign(&record->first, &other->first);
-    BSFixedString_operator_assign(&record->second, &other->second);
-    BSFixedString_operator_assign(&record->third, &other->third);
-    record->flag18 = other->flag18;
-    record->flag19 = other->flag19;
-    record->flag1a = other->flag1a;
-    record->flag1b = other->flag1b;
-    record->flag1c = other->flag1c;
-    record->word20 = other->word20;
+    BSFixedString_operator_assign(&record->RolloverNoun, &other->RolloverNoun);
+    BSFixedString_operator_assign(&record->ActivateButtonText, &other->ActivateButtonText);
+    BSFixedString_operator_assign(&record->ActivateButtonTextSecondary, &other->ActivateButtonTextSecondary);
+    record->ActivateButtonEnabled = other->ActivateButtonEnabled;
+    record->SecondaryButtonEnabled = other->SecondaryButtonEnabled;
+    record->Holotape = other->Holotape;
+    record->Legendary = other->Legendary;
+    record->TaggedForSearch = other->TaggedForSearch;
+    record->InputContextOverride = other->InputContextOverride;
     return record;
 }
 }   // namespace ns_ShowRolloverParameters_operator_assign
@@ -2508,7 +2508,7 @@ struct ShowRolloverParameters
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    unsigned char m10; // +0x10
+    void* ActivateButtonTextSecondary; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2519,7 +2519,7 @@ void* BSFixedString_dtor(void*);
 
 void* ShowRolloverParameters_scalar_deleting_dtor(ShowRolloverParameters* apArg1, int apArg2)
 {
-    BSFixedString_dtor(&apArg1->m10);
+    BSFixedString_dtor(&apArg1->ActivateButtonTextSecondary);
     BSFixedString_dtor(&apArg1->m8);
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -3211,59 +3211,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent::BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDRolloverStateEvent_Notify
 
@@ -3353,59 +3353,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource::BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_MultiActivateUseRolloverEvent_Notify
 
@@ -3449,7 +3449,7 @@ public:
 
 struct BSTOptional_ShowRolloverParameters
 {
-    ShowRolloverParameters& Value() { return *(ShowRolloverParameters*)buffer; }
+    ShowRolloverParameters& Value() { return *(ShowRolloverParameters*)AlignedBuffer; }
 
     void Assign(const BSTOptional_ShowRolloverParameters& other)
     {
@@ -3458,10 +3458,10 @@ struct BSTOptional_ShowRolloverParameters
         if (other.hasValue)
         {
             if (hasValue)
-                Value() = *(const ShowRolloverParameters*)other.buffer;
+                Value() = *(const ShowRolloverParameters*)other.AlignedBuffer;
             else
             {
-                new (buffer) ShowRolloverParameters(*(const ShowRolloverParameters*)other.buffer);
+                new (AlignedBuffer) ShowRolloverParameters(*(const ShowRolloverParameters*)other.AlignedBuffer);
                 hasValue = true;
             }
         }
@@ -3472,7 +3472,7 @@ struct BSTOptional_ShowRolloverParameters
         }
     }
 
-    char buffer[0x28];
+    char AlignedBuffer[0x28];
     bool hasValue;              // 0x28
     char pad29[7];
 };
@@ -3483,8 +3483,8 @@ public:
     virtual void Unk00();
     void OnEventReceived(const BSTOptional_ShowRolloverParameters& arRHS);
 
-    BSTOptional_ShowRolloverParameters value;   // 0x08
-    bool changed;                               // 0x38
+    BSTOptional_ShowRolloverParameters EventDataStruct_OptionalValue;   // 0x08
+    bool EventDataStruct_EventReceived;                               // 0x38
     char pad39[7];
     BSSpinLock DataLock;                        // 0x40
 };
@@ -3493,8 +3493,8 @@ public:
 void BSTValueEventSink_HUDRolloverStateEvent::OnEventReceived(const BSTOptional_ShowRolloverParameters& arRHS)
 {
     BSAutoLock lock(&DataLock);
-    value.Assign(arRHS);
-    changed = true;
+    EventDataStruct_OptionalValue.Assign(arRHS);
+    EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_HUDRolloverStateEvent_OnEventReceived
 
@@ -3529,10 +3529,10 @@ public:
 template <class Event>
 struct ValueEventSinkFields {
     void* vtable;                      // 00
-    OptionalEventValue<Event> value;   // 08
-    bool changed;                      // 0A
+    OptionalEventValue<Event> EventDataStruct_OptionalValue;   // 08
+    bool EventDataStruct_EventReceived;                      // 0A
     char pad0B;                        // 0B
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 // src: RTTI (MultiActivateUseRolloverEvent): the event; its value is four bytes.
@@ -3545,9 +3545,9 @@ public:
 // sent and marks it changed, under the sink's lock.
 void BSTValueEventSink_MultiActivateUseRolloverEvent_OnEventReceived(ValueEventSinkFields<MultiActivateUseRolloverEvent>* sink, const OptionalEventValue<MultiActivateUseRolloverEvent>* arRHS)
 {
-    BSAutoSpinLock locker(&sink->lock);
-    sink->value = *arRHS;
-    sink->changed = true;
+    BSAutoSpinLock locker(&sink->DataLock);
+    sink->EventDataStruct_OptionalValue = *arRHS;
+    sink->EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_MultiActivateUseRolloverEvent_OnEventReceived
 
@@ -3813,38 +3813,38 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_HUDRolloverStateEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_HUDRolloverStateEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_HUDRolloverStateEvent_RegisterSink(BSTEventSource_HUDRolloverStateEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	uint32_t count = lists->lock.lockCount;
+		lists->pPendingUnregistersA.RemoveAt(index);
+	uint32_t count = lists->mLock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->mLock.owningThread = 0;
 		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, count);
+		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
 	}
 	else
 	{
-		_InterlockedDecrement((long*)&lists->lock.lockCount);
+		_InterlockedDecrement((long*)&lists->mLock.lockCount);
 	}
 }
 }   // namespace ns_BSTEventSource_HUDRolloverStateEvent_RegisterSink
@@ -3893,38 +3893,38 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_MultiActivateUseRolloverEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_MultiActivateUseRolloverEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_MultiActivateUseRolloverEvent_RegisterSink(BSTEventSource_MultiActivateUseRolloverEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	uint32_t count = lists->lock.lockCount;
+		lists->pPendingUnregistersA.RemoveAt(index);
+	uint32_t count = lists->mLock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->mLock.owningThread = 0;
 		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, count);
+		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
 	}
 	else
 	{
-		_InterlockedDecrement((long*)&lists->lock.lockCount);
+		_InterlockedDecrement((long*)&lists->mLock.lockCount);
 	}
 }
 }   // namespace ns_BSTEventSource_MultiActivateUseRolloverEvent_RegisterSink
@@ -4045,27 +4045,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_HUDRolloverStateEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_BSTEventSink_HUDRolloverStateEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_HUDRolloverStateEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_HUDRolloverStateEvent_UnregisterSink(BSTEventSource_HUDRolloverStateEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -4084,19 +4084,19 @@ void BSTEventSource_HUDRolloverStateEvent_UnregisterSink(EventSinkLists* source,
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSTEventSink_HUDRolloverStateEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingRegistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_HUDRolloverStateEvent_UnregisterSink
@@ -4173,11 +4173,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -4188,25 +4188,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_MultiActivateUseRolloverEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_MultiActivateUseRolloverEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_MultiActivateUseRolloverEvent_UnregisterSink
 

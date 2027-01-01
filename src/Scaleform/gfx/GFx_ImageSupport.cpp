@@ -10,17 +10,17 @@
 
 // @f4 0x142301c10  Scaleform/render/imagefiles/Render_ImageFileUtil.h:210
 namespace ns_Scaleform_Render_ImageScanlineBuffer_4096_ctor {
-struct Object;
+struct Scaleform_Render_ImageScanlineBuffer_4096;
 
-struct Object
+struct Scaleform_Render_ImageScanlineBuffer_4096
 {
 	char pad00[0x40];
 	Member40_Object k40;
 };
 
-void Scaleform_Render_ImageScanlineBufferImpl_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
+void Scaleform_Render_ImageScanlineBufferImpl_ctor(Scaleform_Render_ImageScanlineBuffer_4096*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-Object* Scaleform_Render_ImageScanlineBuffer_4096_ctor(Object* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
+Scaleform_Render_ImageScanlineBuffer_4096* Scaleform_Render_ImageScanlineBuffer_4096_ctor(Scaleform_Render_ImageScanlineBuffer_4096* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
 {
 	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, readFormat, width, convertSourceFormat, &apThis->k40, 0x1000);
 	return apThis;
@@ -29,17 +29,17 @@ Object* Scaleform_Render_ImageScanlineBuffer_4096_ctor(Object* apThis, unsigned 
 
 // @f4 0x142301c40  Scaleform/render/imagefiles/Render_ImageFileUtil.h:210
 namespace ns_Scaleform_Render_ImageScanlineBuffer_768_ctor {
-struct Object;
+struct Scaleform_Render_ImageScanlineBuffer_768;
 
-struct Object
+struct Scaleform_Render_ImageScanlineBuffer_768
 {
 	char pad00[0x40];
 	Member40_Object k40;
 };
 
-void Scaleform_Render_ImageScanlineBufferImpl_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
+void Scaleform_Render_ImageScanlineBufferImpl_ctor(Scaleform_Render_ImageScanlineBuffer_768*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-Object* Scaleform_Render_ImageScanlineBuffer_768_ctor(Object* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
+Scaleform_Render_ImageScanlineBuffer_768* Scaleform_Render_ImageScanlineBuffer_768_ctor(Scaleform_Render_ImageScanlineBuffer_768* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
 {
 	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, readFormat, width, convertSourceFormat, &apThis->k40, 0x300);
 	return apThis;
@@ -48,17 +48,17 @@ Object* Scaleform_Render_ImageScanlineBuffer_768_ctor(Object* apThis, unsigned _
 
 // @f4 0x142301c70  Scaleform/render/imagefiles/Render_ImageFileUtil.h:210
 namespace ns_Scaleform_Render_ImageScanlineBuffer_1024_ctor {
-struct Object;
+struct Scaleform_Render_ImageScanlineBuffer_1024;
 
-struct Object
+struct Scaleform_Render_ImageScanlineBuffer_1024
 {
 	char pad00[0x40];
 	Member40_Object k40;
 };
 
-void Scaleform_Render_ImageScanlineBufferImpl_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
+void Scaleform_Render_ImageScanlineBufferImpl_ctor(Scaleform_Render_ImageScanlineBuffer_1024*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-Object* Scaleform_Render_ImageScanlineBuffer_1024_ctor(Object* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
+Scaleform_Render_ImageScanlineBuffer_1024* Scaleform_Render_ImageScanlineBuffer_1024_ctor(Scaleform_Render_ImageScanlineBuffer_1024* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
 {
 	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, readFormat, width, convertSourceFormat, &apThis->k40, 0x400);
 	return apThis;
@@ -67,17 +67,17 @@ Object* Scaleform_Render_ImageScanlineBuffer_1024_ctor(Object* apThis, unsigned 
 
 // @f4 0x142301ca0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:210
 namespace ns_Scaleform_Render_ImageScanlineBuffer_2048_ctor {
-struct Object;
+struct Scaleform_Render_ImageScanlineBuffer_2048;
 
-struct Object
+struct Scaleform_Render_ImageScanlineBuffer_2048
 {
 	char pad00[0x40];
 	Member40_Object k40;
 };
 
-void Scaleform_Render_ImageScanlineBufferImpl_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
+void Scaleform_Render_ImageScanlineBufferImpl_ctor(Scaleform_Render_ImageScanlineBuffer_2048*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned __int64);
 
-Object* Scaleform_Render_ImageScanlineBuffer_2048_ctor(Object* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
+Scaleform_Render_ImageScanlineBuffer_2048* Scaleform_Render_ImageScanlineBuffer_2048_ctor(Scaleform_Render_ImageScanlineBuffer_2048* apThis, unsigned __int64 readFormat, unsigned __int64 width, unsigned __int64 convertSourceFormat)
 {
 	Scaleform_Render_ImageScanlineBufferImpl_ctor(apThis, readFormat, width, convertSourceFormat, &apThis->k40, 0x800);
 	return apThis;
@@ -104,8 +104,8 @@ struct ImageHeap;
 
 struct ImageSize
 {
-    uint32_t width;
-    uint32_t height;
+    uint32_t Width;
+    uint32_t Height;
 };
 
 struct MemoryBufferImage
@@ -160,7 +160,7 @@ MemoryBufferZlibImage* Scaleform_GFx_MemoryBufferZlibImage_ctor(MemoryBufferZlib
 namespace ns_Scaleform_GFx_Params_ctor {
 struct Params;
 struct Object2;
-struct Object3;
+struct Scaleform_Render_ImageScanlineBuffer_2048;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -174,9 +174,9 @@ struct Params
     uint8_t pad841[0x43f];
     unsigned char mc80; // +0xc80
     uint8_t padc81[0xf];
-    void* mc90; // +0xc90
+    void* ScanlineWithAlpha0_pReadScanline; // +0xc90
     uint8_t padc98[0x8];
-    void* mca0; // +0xca0
+    void* ScanlineWithAlpha0_ReadScanlineSize; // +0xca0
     uint8_t padca8[0x818];
     unsigned char m14c0; // +0x14c0
     uint8_t pad14c1[0x83f];
@@ -187,10 +187,10 @@ struct Params
     void* m2550; // +0x2550
     unsigned char m2558; // +0x2558
     uint8_t pad2559[0x103f];
-    void* m3598; // +0x3598
-    void* m35a0; // +0x35a0
-    int m35a8; // +0x35a8
-    unsigned char m35ac; // +0x35ac
+    void* ZlibFile; // +0x3598
+    void* Jin; // +0x35a0
+    int Width; // +0x35a8
+    unsigned char Success; // +0x35ac
 };
 
 struct Object2
@@ -199,22 +199,22 @@ struct Object2
     unsigned char m40; // +0x40
 };
 
-struct Object3
+struct Scaleform_Render_ImageScanlineBuffer_2048
 {
     uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+    unsigned char TempBuffer[0x800]; // +0x40
 };
 
 struct Object4
 {
     uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+    unsigned char TempBuffer[0x800]; // +0x40
 };
 
 struct Object5
 {
     uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+    unsigned char TempBuffer[0x800]; // +0x40
 };
 
 struct Object6
@@ -231,22 +231,22 @@ Params* Scaleform_GFx_Params_ctor(Params* apArg1, void* jin, unsigned int width,
     Scaleform_Render_ImageScanlineBufferImpl_ctor(apArg1, Scaleform::Render::Image_R8G8B8, width, Scaleform::Render::Image_R8G8B8, &apArg1->m40, 0x800);
     Object2* sub = (Object2*)&apArg1->m840;
     Scaleform_Render_ImageScanlineBufferImpl_ctor(sub, Scaleform::Render::Image_A8, width, Scaleform::Render::Image_A8, &sub->m40, 0x400);
-    Object3* sub2 = (Object3*)&apArg1->mc80;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub2, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, &sub2->m40, 0x800);
+    Scaleform_Render_ImageScanlineBuffer_2048* sub2 = (Scaleform_Render_ImageScanlineBuffer_2048*)&apArg1->mc80;
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub2, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, sub2->TempBuffer, 0x800);
     Object4* sub3 = (Object4*)&apArg1->m14c0;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub3, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, &sub3->m40, 0x800);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub3, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, sub3->TempBuffer, 0x800);
     Object5* sub4 = (Object5*)&apArg1->m1d00;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub4, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, &sub4->m40, 0x800);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub4, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, sub4->TempBuffer, 0x800);
     Object6* sub5 = (Object6*)&apArg1->m2558;
     Scaleform_Render_ImageScanlineBufferImpl_ctor(sub5, Scaleform::Render::Image_R8G8B8A8, width, format, &sub5->m40, 0x1000);
-    apArg1->m3598 = 0;
-    apArg1->m35a0 = jin;
-    apArg1->m35a8 = width;
-    apArg1->m35ac = 1;
+    apArg1->ZlibFile = 0;
+    apArg1->Jin = jin;
+    apArg1->Width = width;
+    apArg1->Success = 1;
     apArg1->m2540 = sub2;
     apArg1->m2548 = sub3;
     (&apArg1->m2550)[0] = sub4;
-    memset_2(apArg1->mc90, 0, apArg1->mca0);
+    memset_2(apArg1->ScanlineWithAlpha0_pReadScanline, 0, apArg1->ScanlineWithAlpha0_ReadScanlineSize);
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_Params_ctor
@@ -254,32 +254,32 @@ Params* Scaleform_GFx_Params_ctor(Params* apArg1, void* jin, unsigned int width,
 // @f4 0x142301f60  Scaleform/gfx/GFx_ImageSupport.cpp:564
 namespace ns_Scaleform_GFx_ZlibImageSource_ctor {
 struct ZlibImageSource;
-struct Arg3;
+struct Scaleform_Render_Size_unsigned_long;
 
 struct ZlibImageSource
 {
 	char* p0;
 	char pad08[0xc];
-	unsigned int u14;
-	unsigned int u18;
+	unsigned int Size_Width;
+	unsigned int Size_Height;
 	char pad1c[0x1c];
-	unsigned __int64 u38;
-	unsigned short u40;
+	unsigned __int64 Zlib;
+	unsigned short ColorTableSize;
 	char pad42[0x2];
-	unsigned int u44;
+	unsigned int BitmapFormatId;
 };
 
-struct Arg3
+struct Scaleform_Render_Size_unsigned_long
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int Width;
+	unsigned int Height;
 };
 
 extern char Scaleform_GFx_ZlibImageSource_vftable[];
 void Scaleform_Render_FileImageSource_ctor(ZlibImageSource*, unsigned __int64, unsigned int, unsigned __int64);
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
-ZlibImageSource* Scaleform_GFx_ZlibImageSource_ctor(ZlibImageSource* apThis, unsigned __int64 zlib, unsigned __int64 file, Arg3* size, unsigned int bmpFormatId, unsigned int format, unsigned short colorTableSize, unsigned __int64 uncompressedLen)
+ZlibImageSource* Scaleform_GFx_ZlibImageSource_ctor(ZlibImageSource* apThis, unsigned __int64 zlib, unsigned __int64 file, Scaleform_Render_Size_unsigned_long* size, unsigned int bmpFormatId, unsigned int format, unsigned short colorTableSize, unsigned __int64 uncompressedLen)
 {
 	Scaleform_Render_FileImageSource_ctor(apThis, file, (unsigned int)format, uncompressedLen);
 	apThis->p0 = Scaleform_GFx_ZlibImageSource_vftable;
@@ -287,12 +287,12 @@ ZlibImageSource* Scaleform_GFx_ZlibImageSource_ctor(ZlibImageSource* apThis, uns
 	{
 	Scaleform_RefCountImpl_AddRef(zlib);
 	}
-	apThis->u38 = zlib;
-	apThis->u40 = (unsigned short)((unsigned short)colorTableSize);
-	apThis->u44 = (unsigned int)bmpFormatId;
-	unsigned int v0 = size->u4;
-	apThis->u14 = size->u0;
-	apThis->u18 = v0;
+	apThis->Zlib = zlib;
+	apThis->ColorTableSize = (unsigned short)((unsigned short)colorTableSize);
+	apThis->BitmapFormatId = (unsigned int)bmpFormatId;
+	unsigned int v0 = size->Height;
+	apThis->Size_Width = size->Width;
+	apThis->Size_Height = v0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_ZlibImageSource_ctor
@@ -452,17 +452,17 @@ struct ZlibImageSource
 	uint64_t           unk08;   // 08
 	uint64_t           unk10;   // 10
 	uint64_t           unk18;   // 18
-	uint64_t           unk20;   // 20
-	uint64_t           unk28;   // 28
-	uint64_t           unk30;   // 30
-	ReleasedObject*    held;    // 38
+	uint64_t           pFile;   // 20
+	uint64_t           FilePos;   // 28
+	uint64_t           FileLen;   // 30
+	ReleasedObject*    Zlib;    // 38
 };
 
 void ZlibImageSource::Scaleform_GFx_ZlibImageSource_dtor()
 {
 	vtable = Scaleform_GFx_ZlibImageSource_vftable;
-	if (held)
-		Scaleform_RefCountImpl_Release(held);
+	if (Zlib)
+		Scaleform_RefCountImpl_Release(Zlib);
 	Scaleform_Render_FileImageSource_dtor();
 }
 }   // namespace ns_Scaleform_GFx_ZlibImageSource_dtor
@@ -561,7 +561,7 @@ struct ZlibImageSource
 {
 	char* p0;
 	char pad08[0x30];
-	unsigned __int64 u38;
+	unsigned __int64 Zlib;
 };
 
 class MemoryHeap
@@ -591,7 +591,7 @@ void Scaleform_Render_FileImageSource_dtor(ZlibImageSource*);
 ZlibImageSource* Scaleform_GFx_ZlibImageSource_scalar_deleting_dtor(ZlibImageSource* apThis, unsigned int auiArg1)
 {
 	apThis->p0 = Scaleform_GFx_ZlibImageSource_vftable;
-	unsigned __int64 u382 = apThis->u38;
+	unsigned __int64 u382 = apThis->Zlib;
 	if (u382)
 	{
 	Scaleform_RefCountImpl_Release(u382);
@@ -795,12 +795,12 @@ namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer {
 struct ImageScanlineBufferImpl {
     void* f00;
     void* f08;
-    void* value10;
+    void* pReadScanline;
     void* GetReadBuffer();
 };
 
 void* ImageScanlineBufferImpl::GetReadBuffer() {
-    return value10;
+    return pReadScanline;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadBuffer
 
@@ -811,14 +811,14 @@ namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadSize {
 struct ImageScanlineBufferImpl {
     void* f00;
     void* f08;
-    void* f10;
-    void* f18;
-    void* value20;
+    void* pReadScanline;
+    void* pConvertScanline;
+    void* ReadScanlineSize;
     void* GetReadSize();
 };
 
 void* ImageScanlineBufferImpl::GetReadSize() {
-    return value20;
+    return ReadScanlineSize;
 }
 }   // namespace ns_Scaleform_Render_ImageScanlineBufferImpl_GetReadSize
 
@@ -826,12 +826,12 @@ void* ImageScanlineBufferImpl::GetReadSize() {
 // Scaleform_ArrayBase_GetSize_uchar_AllocatorLH: returns the pointer field at offset 0x8.
 // src: reasoned name from the field access shape.
 struct Unk {
-    void* f00;
-    void* value08;
+    void* Data_Data;
+    void* Data_Size;
 };
 
 void* Scaleform_ArrayBase_GetSize_uchar_AllocatorLH(Unk* self) {
-    return self->value08;
+    return self->Data_Size;
 }
 
 // @f4 0x142302770  Scaleform/render/imagefiles/Render_ImageFileUtil.h:46
@@ -844,38 +844,38 @@ struct Value
 struct Source
 {
     char prefix[20];
-    Value value;
+    Value Size;
 };
 
 Value* Scaleform_Render_FileImageSource_GetSize(const Source* source, Value* destination)
 {
-    destination->element1 = source->value.element1;
-    destination->element2 = source->value.element2;
+    destination->element1 = source->Size.element1;
+    destination->element2 = source->Size.element2;
     return destination;
 }
 
 // @f4 0x142302780  Scaleform/render/imagefiles/Render_ImageFileUtil.h:83
 namespace ns_Scaleform_Render_MemoryBufferImage_GetSize {
-struct Object;
-struct Arg1;
+struct Scaleform_Render_MemoryBufferImage;
+struct Scaleform_Render_Size_unsigned_long;
 
-struct Object
+struct Scaleform_Render_MemoryBufferImage
 {
 	char pad00[0x2c];
-	unsigned int u2c;
-	unsigned int u30;
+	unsigned int Size_Width;
+	unsigned int Size_Height;
 };
 
-struct Arg1
+struct Scaleform_Render_Size_unsigned_long
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int Width;
+	unsigned int Height;
 };
 
-Arg1* Scaleform_Render_MemoryBufferImage_GetSize(Object* apThis, Arg1* apArg1)
+Scaleform_Render_Size_unsigned_long* Scaleform_Render_MemoryBufferImage_GetSize(Scaleform_Render_MemoryBufferImage* apThis, Scaleform_Render_Size_unsigned_long* apArg1)
 {
-	apArg1->u0 = apThis->u2c;
-	apArg1->u4 = apThis->u30;
+	apArg1->Width = apThis->Size_Width;
+	apArg1->Height = apThis->Size_Height;
 	return apArg1;
 }
 }   // namespace ns_Scaleform_Render_MemoryBufferImage_GetSize

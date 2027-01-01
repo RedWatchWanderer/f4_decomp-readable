@@ -51,11 +51,11 @@ class TESCameraState {
 public:
     virtual ~TESCameraState();
     uint64_t unk08;
-    uint32_t m_uiRefCount;
+    uint32_t uiRefCount;
     uint32_t pad14;
 
-    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int DecRef() { return static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount))); }
+    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    unsigned int DecRef() { return static_cast<unsigned int>(_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount))); }
 };
 
 inline BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(TESCameraState* p) : pPtr(p) {

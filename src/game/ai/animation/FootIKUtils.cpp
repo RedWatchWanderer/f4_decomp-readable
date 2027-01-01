@@ -45,7 +45,7 @@ namespace ns_FootIKUtils_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -57,11 +57,11 @@ bool FootIKUtils_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -76,12 +76,12 @@ struct FootIKUtils_SetPositionUsingCastResults_Point {
 
 struct FootIKUtils_SetPositionUsingCastResults_Reference {
     char unknown0[0x300];
-    uint32_t flags;
+    uint32_t iFlags;
 };
 
 struct FootIKUtils_SetPositionUsingCastResults_Object {
     char unknown0[0xd8];
-    float height;
+    float data_Location_z;
 
     void FootIKUtils_SetPositionUsingCastResults(const FootIKUtils_SetPositionUsingCastResults_Point* position);
 };
@@ -100,12 +100,12 @@ void FootIKUtils_SetPositionUsingCastResults_Object::FootIKUtils_SetPositionUsin
     point.y = position->y;
     point.z = position->z;
     FootIKUtils_SetPositionUsingCastResults_Reference* pcon = Actor_GetCharController(this);
-    bool opted = pcon ? ((pcon->flags >> 0x11) & 1) != 0 : false;
+    bool opted = pcon ? ((pcon->iFlags >> 0x11) & 1) != 0 : false;
     if (!opted) {
         bool found = false;
         BGSFootIkRaycastInterfaceDB_GetCastResults(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB, this, &found);
         if (found) {
-            point.z = height;
+            point.z = data_Location_z;
         }
     }
     TESObjectREFR_SetLocationOnReference(this, &point);
@@ -252,23 +252,23 @@ struct EntrySmallArray {
     void** GetData() { return (capacity & 0x80000000) ? localData : heapData; }
 };
 
-struct EntryQueue {
+struct BSAnimationGraphManager {
     char pad00[0x40];
-    EntrySmallArray entries;
+    EntrySmallArray spGraphA;
     char pad58[0xc8 - 0x58];
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
     char padD0[0x8];
-    uint32_t currentIndex;
+    uint32_t uiActiveGraph;
 };
 
 // src: reasoned name (passes the current queue entry to the target when it is of the expected type)
-void ProcessCurrentEntry(EntryQueue* queue, void** arFunctorC)
+void ProcessCurrentEntry(BSAnimationGraphManager* queue, void** arFunctorC)
 {
     ScopedThreadContext context(0x73);
-    BSAutoLock guard(&queue->lock);
-    uint32_t index = queue->currentIndex;
-    if (index < queue->entries.count.size) {
-        void** slot = &queue->entries.GetData()[index];
+    BSAutoLock guard(&queue->slUpdateLock);
+    uint32_t index = queue->uiActiveGraph;
+    if (index < queue->spGraphA.count.size) {
+        void** slot = &queue->spGraphA.GetData()[index];
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
             FootIKUtils_FootIKUtilFunctor_operator_call(*arFunctorC, *slot);
     }
@@ -277,29 +277,29 @@ void ProcessCurrentEntry(EntryQueue* queue, void** arFunctorC)
 
 // @f4 0x140fa1b20  shared/animation/animationsystemutils_visitor.h:38
 namespace ns_AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FootIKUtils {
-struct UnkTyped
+struct BSFixedString
 {
-    void* type;  // 00
+    void* pData;  // 00
 };
 
-struct UnkOwner
+struct AnimationSystemUtils_VisithkbGraphFunctor
 {
-    void* handler;  // 00
+    void* rFunctor;  // 00
 };
 
 extern void* BShkbAnimationGraph_GraphTypeName;
 
-UnkTyped* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
-int FootIKUtils_FootIKUtilFunctor_operator_call(void* handler, void* object, UnkTyped* typed);
-int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FootIKUtils(UnkOwner* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
+BSFixedString* BShkbAnimationGraph_GetGraphTypeImpl(void* object);
+int FootIKUtils_FootIKUtilFunctor_operator_call(void* handler, void* object, BSFixedString* typed);
+int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_FootIKUtils(AnimationSystemUtils_VisithkbGraphFunctor* owner, layout::BSTSmartPointer_BShkbAnimationGraph* aspGraph)
 {
     int result = 1;
     if (aspGraph->pPtr)
     {
-        UnkTyped* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
-        if (typed->type == BShkbAnimationGraph_GraphTypeName)
+        BSFixedString* typed = BShkbAnimationGraph_GetGraphTypeImpl(aspGraph->pPtr);
+        if (typed->pData == BShkbAnimationGraph_GraphTypeName)
         {
-            result = FootIKUtils_FootIKUtilFunctor_operator_call(owner->handler, aspGraph->pPtr, typed);
+            result = FootIKUtils_FootIKUtilFunctor_operator_call(owner->rFunctor, aspGraph->pPtr, typed);
         }
     }
     return result;

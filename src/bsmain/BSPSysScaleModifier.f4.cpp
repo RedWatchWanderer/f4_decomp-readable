@@ -31,7 +31,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long refCount;     // 0x08
+    volatile long m_uiRefCount;     // 0x08
 };
 
 class NiObject : public NiRefObject
@@ -76,10 +76,10 @@ public:
 
     struct CurvePtr
     {
-        CurvePtr() throw() : p(0) {}
-        NiRefObject* p;
+        CurvePtr() throw() : m_pObject(0) {}
+        NiRefObject* m_pObject;
     };
-    CurvePtr curve;             // 0x30
+    CurvePtr spTableCurve;             // 0x30
 };
 
 // src: PC_PDB_2019 0x141cfe190
@@ -88,14 +88,14 @@ NiObject* BSPSysScaleModifier::CreateClone(NiCloningProcess& kCloning)
     ScopedMemoryContext context(0x3b);
     BSPSysScaleModifier* pkObject = new BSPSysScaleModifier;
     CopyMembers(pkObject, kCloning);
-    NiRefObject* old = pkObject->curve.p;
-    NiRefObject* incoming = curve.p;
+    NiRefObject* old = pkObject->spTableCurve.m_pObject;
+    NiRefObject* incoming = spTableCurve.m_pObject;
     if (old != incoming)
     {
         if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
-        pkObject->curve.p = incoming;
-        if (old && AtomicDecrement(&old->refCount) == 0)
+            _InterlockedIncrement(&incoming->m_uiRefCount);
+        pkObject->spTableCurve.m_pObject = incoming;
+        if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
     return pkObject;

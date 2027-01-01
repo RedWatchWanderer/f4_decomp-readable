@@ -75,14 +75,14 @@ struct ActorSource {
   }
 };
 struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held.ptr;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -146,7 +146,7 @@ struct CombatBehaviorThread {
   };
   CombatBehaviorStack Stack;
   struct FrameArray : BSTSmallArrayHeapAllocator<0x100> {
-    unsigned uiSize;
+    unsigned iSize;
     const StackFrame &operator[](unsigned i) const {
       return static_cast<const StackFrame *>(GetBuffer())[i];
     }
@@ -335,9 +335,9 @@ void CombatBehaviorFindCover::Enter() {
   ActorRef sptarget(ActorSource(c->spCachedTarget, ActorHandle(c->hTarget)));
 
   const NiPoint3 &target = CurrentController()->GetState()->GetTargetLocation();
-  float distance = sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.actor, target));
+  float distance = sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.pObject, target));
   CombatRange coverRange, maximumCoverRange;
-  CombatAIFormulas::CalcCoverRanges(spattacker.actor, target, coverRange);
+  CombatAIFormulas::CalcCoverRanges(spattacker.pObject, target, coverRange);
   float maxRange = CurrentController()->pCombatInventory->fMaxRange;
   if (maxRange >= distance)
     maxRange = distance;
@@ -370,11 +370,11 @@ void CombatBehaviorFindCover::Enter() {
         CombatCoverSearchResult(spCoverSearch.ptr);
     CombatPathingGoalPolicyFindCover coverGoal(spCoverSearch.ptr);
     float radius =
-        fSearchRadius > 0 ? fSearchRadius : CombatAIFormulas::CalcCoverSearchDistance(spattacker.actor);
-    spPath = CombatPathUtilities::CreateGenericPath(spattacker.actor, coverGoal, 5);
+        fSearchRadius > 0 ? fSearchRadius : CombatAIFormulas::CalcCoverSearchDistance(spattacker.pObject);
+    spPath = CombatPathUtilities::CreateGenericPath(spattacker.pObject, coverGoal, 5);
     CombatPath_SetSearchRadius(spPath.ptr, radius);
     CombatPath_SetSearchDistance(spPath.ptr, fCombatCoverSearchDistanceMult_uValue_str * radius);
-    HalfSpace searchArea(NiPoint3(target), target - spattacker.actor->data.Location);
+    HalfSpace searchArea(NiPoint3(target), target - spattacker.pObject->data.Location);
     GenericShape shape(searchArea);
     spPath.ptr->GetPathingRequest()->AddSearchArea(shape, 0, false);
     QueuePath();

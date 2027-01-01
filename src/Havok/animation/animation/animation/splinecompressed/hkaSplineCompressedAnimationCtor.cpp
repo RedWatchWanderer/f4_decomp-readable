@@ -17,10 +17,10 @@ struct TrackCompressionParams;
 
 struct TrackCompressionParams
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
+    int m_rotationTolerance; // +0x0
+    int m_translationTolerance; // +0x4
+    int m_scaleTolerance; // +0x8
+    int m_floatingTolerance; // +0xc
     int m10; // +0x10
     int m14; // +0x14
     int m18; // +0x18
@@ -29,10 +29,10 @@ struct TrackCompressionParams
 
 TrackCompressionParams* hkaSplineCompressedAnimation_TrackCompressionParams_ctor(TrackCompressionParams* apArg1)
 {
-    apArg1->mc = 0x3a83126f;
-    apArg1->m8 = 0x3a83126f;
-    apArg1->m4 = 0x3a83126f;
-    apArg1->m0 = 0x3a83126f;
+    apArg1->m_floatingTolerance = 0x3a83126f;
+    apArg1->m_scaleTolerance = 0x3a83126f;
+    apArg1->m_translationTolerance = 0x3a83126f;
+    apArg1->m_rotationTolerance = 0x3a83126f;
     apArg1->m14 = 0x30003;
     apArg1->m10 = 0x30003;
     apArg1->m18 = 0x1010101;
@@ -128,22 +128,22 @@ struct hkaAnimation {
 };
 
 struct hkaSplineCompressedAnimation : hkaAnimation {
-    hkArray m_58;
-    hkArray m_68;
-    hkArray m_78;
-    hkArray m_88;
-    hkArray m_98;
+    hkArray m_blockOffsets;
+    hkArray m_floatBlockOffsets;
+    hkArray m_transformOffsets;
+    hkArray m_floatOffsets;
+    hkArray m_data;
 
     hkaSplineCompressedAnimation(const void* anim);
 };
 
 hkaSplineCompressedAnimation::hkaSplineCompressedAnimation(const void* raw)
     : hkaAnimation(raw)
-    , m_58((vftable = &hkaSplineCompressedAnimation_vftable, 0))
-    , m_68()
-    , m_78()
-    , m_88()
-    , m_98()
+    , m_blockOffsets((vftable = &hkaSplineCompressedAnimation_vftable, 0))
+    , m_floatBlockOffsets()
+    , m_transformOffsets()
+    , m_floatOffsets()
+    , m_data()
 {
     TrackCompressionParams tcp;
     AnimationCompressionParams acp;
@@ -156,14 +156,14 @@ namespace ns_hkaSplineCompressedAnimation_ctor_TrackCompressionParams {
 extern "C" unsigned char hkaSplineCompressedAnimation_vftable[];
 
 struct hkArray {
-    void* data;
-    int32_t size;
-    uint32_t capacityAndFlags;
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 
     void init() {
-        data = 0;
-        size = 0;
-        capacityAndFlags = 0x80000000;
+        m_data = 0;
+        m_size = 0;
+        m_capacityAndFlags = 0x80000000;
     }
 };
 
@@ -187,11 +187,11 @@ struct hkaSplineCompressedAnimation : public hkaAnimation {
     struct TrackCompressionParams;
     struct AnimationCompressionParams;
 
-    hkArray a1;
-    hkArray a2;
-    hkArray a3;
-    hkArray a4;
-    hkArray a5;
+    hkArray m_blockOffsets;
+    hkArray m_floatBlockOffsets;
+    hkArray m_transformOffsets;
+    hkArray m_floatOffsets;
+    hkArray m_data;
 
     hkaSplineCompressedAnimation* ctor(const hkaInterleavedUncompressedAnimation& a, const TrackCompressionParams& b, const AnimationCompressionParams& c);
 };
@@ -205,11 +205,11 @@ hkaSplineCompressedAnimation* hkaSplineCompressedAnimation::ctor(const hkaInterl
 {
     hkaAnimation_ctor(this, raw);
     vptr = hkaSplineCompressedAnimation_vftable;
-    a1.init();
-    a2.init();
-    a3.init();
-    a4.init();
-    a5.init();
+    m_blockOffsets.init();
+    m_floatBlockOffsets.init();
+    m_transformOffsets.init();
+    m_floatOffsets.init();
+    m_data.init();
     hkaSplineCompressedAnimation_initialize(this, raw, trackParams, animationParams);
     return this;
 }
@@ -217,14 +217,14 @@ hkaSplineCompressedAnimation* hkaSplineCompressedAnimation::ctor(const hkaInterl
 
 // @f4 0x141ec7e40  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimationCtor.cpp:717
 namespace ns_hkaSplineCompressedAnimation_write8 {
-struct Object;
+struct hkArray_unsigned_char;
 struct Object2;
 
-struct Object
+struct hkArray_unsigned_char
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct Object2
@@ -233,35 +233,35 @@ struct Object2
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void* hkArrayUtil_reserveMore(void*, Object*, int);
+void* hkArrayUtil_reserveMore(void*, hkArray_unsigned_char*, int);
 
-Object2* hkaSplineCompressedAnimation_write8(unsigned char i, Object* data)
+Object2* hkaSplineCompressedAnimation_write8(unsigned char i, hkArray_unsigned_char* data)
 {
-    if (data->m8 == (data->mc & 0x3fffffff))
+    if (data->m_size == (data->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, data, 1);
     }
-    Object2* sub = (Object2*)((uint8_t*)data->m0 + (__int64)data->m8);
+    Object2* sub = (Object2*)((uint8_t*)data->m_data + (__int64)data->m_size);
     sub->m0 = i;
-    ++data->m8;
+    ++data->m_size;
     return sub;
 }
 }   // namespace ns_hkaSplineCompressedAnimation_write8
 
 // @f4 0x141ec7e90  Havok/animation/animation/animation/splinecompressed/hkaSplineCompressedAnimationCtor.cpp:725
 namespace ns_hkaSplineCompressedAnimation_write16 {
-struct Object {
-    uint16_t* data;
-    uint32_t size;
+struct hkArray_unsigned_char {
+    uint16_t* m_data;
+    uint32_t m_size;
 };
 
 void hkaSplineCompressedAnimation_writeZeros(int count);
 
-void hkaSplineCompressedAnimation_write16(uint16_t i, Object* buffer)
+void hkaSplineCompressedAnimation_write16(uint16_t i, hkArray_unsigned_char* buffer)
 {
     hkaSplineCompressedAnimation_writeZeros(2);
-    int index = buffer->size - 2;
-    *(uint16_t*)((char*)buffer->data + index) = i;
+    int index = buffer->m_size - 2;
+    *(uint16_t*)((char*)buffer->m_data + index) = i;
 }
 }   // namespace ns_hkaSplineCompressedAnimation_write16
 
@@ -1177,7 +1177,7 @@ public:
 
 // A block of 32-bit items with its item count and its capacity, whose top bit
 // says the block is not the array's to free.
-struct ItemArray {
+struct hkArray_float {
     enum { kNotOwned = 0x80000000 };
 
     // Requests room for count items; count comes back as the room really given.
@@ -1189,24 +1189,24 @@ struct ItemArray {
         return block;
     }
 
-    uint32_t* data;
-    int size;
-    int capacityAndFlags;
+    uint32_t* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 // Builds an array of count items in a block from the heap and returns it.
-ItemArray* hkArray_float_hkContainerHeapAllocator_ctor(ItemArray* array, int n)
+hkArray_float* hkArray_float_hkContainerHeapAllocator_ctor(hkArray_float* array, int n)
 {
-    array->data = 0;
-    array->size = 0;
-    array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
+    array->m_data = 0;
+    array->m_size = 0;
+    array->m_capacityAndFlags = static_cast<int>(hkArray_float::kNotOwned);
     int size = n;
     uint32_t* block = n != 0
-        ? ItemArray::Allocate(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), n)
+        ? hkArray_float::Allocate(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), n)
         : 0;
-    array->size = size;
-    array->data = block;
-    array->capacityAndFlags = n != 0 ? n : static_cast<int>(ItemArray::kNotOwned);
+    array->m_size = size;
+    array->m_data = block;
+    array->m_capacityAndFlags = n != 0 ? n : static_cast<int>(hkArray_float::kNotOwned);
     return array;
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_ctor_hkaSplineCompressedAnimationCtor
@@ -1400,25 +1400,25 @@ struct TrackCompressionParams
     uint32_t unk18;
 };
 
-struct EntryArray
+struct hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams
 {
-    TrackCompressionParams* data;
-    int32_t size;
-    uint32_t capacityBits;
+    TrackCompressionParams* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(void* lock, EntryArray* array, int itemSize);
+void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams* array, int itemSize);
 
-void hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams_pushBack(EntryArray* array, void* alloc, const TrackCompressionParams* t)
+void hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams_pushBack(hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams* array, void* alloc, const TrackCompressionParams* t)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 0x1c);
 
-    TrackCompressionParams* slot = &array->data[array->size];
+    TrackCompressionParams* slot = &array->m_data[array->m_size];
     if (slot != 0)
         *slot = *t;
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkaSplineCompressedAnimation_TrackCompressionParams_pushBack
 
@@ -1486,25 +1486,25 @@ struct TrackCompressionParams
     uint32_t unk18;
 };
 
-struct LocalEntryArray
+struct hkArray_hkaSplineCompressedAnimation_TrackCompressionParams
 {
-    TrackCompressionParams* data;
-    int32_t size;
-    uint32_t capacityBits;
+    TrackCompressionParams* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern LocalObject hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,EntryArray*,int);
 
-void hkArray_pushBack_hkaSplineCompressedAnimation(LocalEntryArray* array, const TrackCompressionParams* e)
+void hkArray_pushBack_hkaSplineCompressedAnimation(hkArray_hkaSplineCompressedAnimation_TrackCompressionParams* array, const TrackCompressionParams* e)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray*)array, 0x1c);
 
-    TrackCompressionParams* slot = array->data + array->size;
+    TrackCompressionParams* slot = array->m_data + array->m_size;
     if (slot != 0)
         *slot = *e;
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArray_pushBack_hkaSplineCompressedAnimation

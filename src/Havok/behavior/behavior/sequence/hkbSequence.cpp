@@ -40,40 +40,40 @@ public:
     uint8_t pad51[0x7];
 };
 
-struct hkArray_hkbEventSequencedData_hkContainerHeapAll_65c5
+struct hkArray_hkbEventSequencedData_ptr
 {
-    hkArray_hkbEventSequencedData_hkContainerHeapAll_65c5() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkbEventSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkbRealVariableSequencedData_hkContainer_5e13
+struct hkArray_hkbRealVariableSequencedData_ptr
 {
-    hkArray_hkbRealVariableSequencedData_hkContainer_5e13() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkbRealVariableSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkbBoolVariableSequencedData_hkContainer_3b82
+struct hkArray_hkbBoolVariableSequencedData_ptr
 {
-    hkArray_hkbBoolVariableSequencedData_hkContainer_3b82() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkbBoolVariableSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkbIntVariableSequencedData_hkContainerH_a72
+struct hkArray_hkbIntVariableSequencedData_ptr
 {
-    hkArray_hkbIntVariableSequencedData_hkContainerH_a72() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkbIntVariableSequencedData_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkRefPtr_hkbSequenceStringData
@@ -97,40 +97,40 @@ struct hkRefPtr_hkbSymbolIdMap_B0
     uint64_t unk00;   // 00
 };
 
-struct hkArray_int_hkContainerHeapAllocator
+struct hkArray_int
 {
-    hkArray_int_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_int() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkArray_int_hkContainerHeapAllocator_C8
 {
-    hkArray_int_hkContainerHeapAllocator_C8() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_int_hkContainerHeapAllocator_C8() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkArray_int_hkContainerHeapAllocator_D8
 {
-    hkArray_int_hkContainerHeapAllocator_D8() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_int_hkContainerHeapAllocator_D8() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkArray_int_hkContainerHeapAllocator_E8
 {
-    hkArray_int_hkContainerHeapAllocator_E8() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_int_hkContainerHeapAllocator_E8() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkBool
@@ -146,16 +146,16 @@ class hkbSequence : public hkbModifier
 public:
     hkbSequence();
 
-    hkArray_hkbEventSequencedData_hkContainerHeapAll_65c5 m_eventSequencedData;   // 58 hkArray<hkbEventSequencedData *,hkContainerHeapAllocator>
-    hkArray_hkbRealVariableSequencedData_hkContainer_5e13 m_realVariableSequencedData;   // 68 hkArray<hkbRealVariableSequencedData *,hkContainerHeapAllocator>
-    hkArray_hkbBoolVariableSequencedData_hkContainer_3b82 m_boolVariableSequencedData;   // 78 hkArray<hkbBoolVariableSequencedData *,hkContainerHeapAllocator>
-    hkArray_hkbIntVariableSequencedData_hkContainerH_a72 m_intVariableSequencedData;   // 88 hkArray<hkbIntVariableSequencedData *,hkContainerHeapAllocator>
+    hkArray_hkbEventSequencedData_ptr m_eventSequencedData;   // 58 hkArray<hkbEventSequencedData *,hkContainerHeapAllocator>
+    hkArray_hkbRealVariableSequencedData_ptr m_realVariableSequencedData;   // 68 hkArray<hkbRealVariableSequencedData *,hkContainerHeapAllocator>
+    hkArray_hkbBoolVariableSequencedData_ptr m_boolVariableSequencedData;   // 78 hkArray<hkbBoolVariableSequencedData *,hkContainerHeapAllocator>
+    hkArray_hkbIntVariableSequencedData_ptr m_intVariableSequencedData;   // 88 hkArray<hkbIntVariableSequencedData *,hkContainerHeapAllocator>
     int m_enableEventId;   // 98
     int m_disableEventId;   // 9C
     hkRefPtr_hkbSequenceStringData m_stringData;   // A0 hkRefPtr<hkbSequenceStringData>
     hkRefPtr_hkbSymbolIdMap m_variableIdMap;   // A8 hkRefPtr<hkbSymbolIdMap>
     hkRefPtr_hkbSymbolIdMap_B0 m_eventIdMap;   // B0 hkRefPtr<hkbSymbolIdMap>
-    hkArray_int_hkContainerHeapAllocator m_nextSampleEvents;   // B8 hkArray<int,hkContainerHeapAllocator>
+    hkArray_int m_nextSampleEvents;   // B8 hkArray<int,hkContainerHeapAllocator>
     hkArray_int_hkContainerHeapAllocator_C8 m_nextSampleReals;   // C8 hkArray<int,hkContainerHeapAllocator>
     hkArray_int_hkContainerHeapAllocator_D8 m_nextSampleBools;   // D8 hkArray<int,hkContainerHeapAllocator>
     hkArray_int_hkContainerHeapAllocator_E8 m_nextSampleInts;   // E8 hkArray<int,hkContainerHeapAllocator>
@@ -388,10 +388,10 @@ struct hkArray
 template <typename T>
 struct hkRefPtr
 {
-    T* m_pointer;
+    T* m_pntr;
 
     hkRefPtr(hkFinishLoadedObjectFlag flag)
-        : m_pointer(nullptr)
+        : m_pntr(nullptr)
     {
     }
 };
@@ -453,7 +453,7 @@ struct hkbModifier
 struct Object2
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
 };
 
 extern unsigned char hkbModifier_vftable[];
@@ -463,7 +463,7 @@ void* hkbModifier_ctor_hkbSequence(hkbModifier* apArg1, Object2* mod)
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m_enable = mod->m50;
+    apArg1->m_enable = mod->m_enable;
     return apArg1;
 }
 }   // namespace ns_hkbModifier_ctor_hkbSequence
@@ -1262,14 +1262,14 @@ class hkbGeneratorOutput;
 class hkbModifier {
 public:
     uint8_t m_pad08[0x28];
-    uint64_t m_flags;
+    uint64_t m_userData;
 
     virtual void modify(hkbContext const& context, hkbGeneratorOutput& inOut);
 };
 
 // src: PC_PDB_2019 0x1419cedb0
 void hkbModifier::modify(hkbContext const&, hkbGeneratorOutput&) {
-    m_flags |= 2;
+    m_userData |= 2;
 }
 }   // namespace ns_hkbModifier_modify
 

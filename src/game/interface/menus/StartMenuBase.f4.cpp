@@ -881,7 +881,7 @@ protected:
     bool GetHasSavedGames() const;
 
     uint8_t pad08[0x38];
-    Scaleform::GFx::Movie* uiMovie;   // +40
+    Scaleform::GFx::Movie* pUIMovie;   // +40
     uint8_t pad48[0xa8];
     std::unique_ptr<BSGFxShaderFXTarget> pMainPanelBackground;   // +F0
     std::unique_ptr<BSGFxShaderFXTarget> pLoadPanelBackground;   // +F8
@@ -1004,7 +1004,7 @@ void StartMenuBase::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         break;
     case 7:
         if (params.ArgCount == 1 && params.pArgs[0].IsArray()) {
-            BSTSingletonSDMBase_pinstanceS_UISaveLoadManager->FillCharacterList(*uiMovie, params.pArgs[0]);
+            BSTSingletonSDMBase_pinstanceS_UISaveLoadManager->FillCharacterList(*pUIMovie, params.pArgs[0]);
         }
         break;
     case 34:
@@ -1094,14 +1094,14 @@ public:
 		VT_DisplayObject = 10
 	};
 
-	Value(double anNumber) : pInterface(0), Type(VT_Number), NValue(anNumber) {}
+	Value(double anNumber) : pObjectInterface(0), Type(VT_Number), NValue(anNumber) {}
 
 	~Value()
 	{
 		if ((unsigned char)(Type >> 6) & 1)
 		{
-			pInterface->ObjectRelease(this, pData);
-			pInterface = 0;
+			pObjectInterface->ObjectRelease(this, pData);
+			pObjectInterface = 0;
 		}
 		Type = Scaleform::GFx::Value::VT_Undefined;
 	}
@@ -1109,11 +1109,11 @@ public:
 	bool Invoke(const char* pMethodName, Value* pArgs, unsigned __int64 nArgs,
 		Value* pRetVal = 0)
 	{
-		return pInterface->Invoke(pData, pRetVal, pMethodName, pArgs, nArgs,
+		return pObjectInterface->Invoke(pData, pRetVal, pMethodName, pArgs, nArgs,
 			(Type & 0x8F) == (unsigned)VT_DisplayObject);
 	}
 
-	ObjectInterface* pInterface;   // +0x00
+	ObjectInterface* pObjectInterface;   // +0x00
 	unsigned int Type;             // +0x08
 	unsigned int unk00C;           // +0x0c
 	union
@@ -1122,7 +1122,7 @@ public:
 		void* pData;
 		const char* pString;
 	};
-	void* pExtra;                  // +0x18
+	void* DataAux;                  // +0x18
 };
 
 } // namespace GFx
@@ -1146,7 +1146,7 @@ class StartMenuBase
 public:
 	char pad000[0x20];
 
-	Scaleform::GFx::Value menuObj;   // +0x20
+	Scaleform::GFx::Value MenuObj;   // +0x20
 
 protected:
 	void OnRightStickInput(float afXDelta, float afYDelta);
@@ -1158,7 +1158,7 @@ void StartMenuBase::OnRightStickInput(float afXDelta, float afYDelta)
 	AllocTagScope tag(0x42);
 
 	Scaleform::GFx::Value params[2] = { afXDelta, afYDelta };
-	menuObj.Invoke("OnRightStickInput", params, 2);
+	MenuObj.Invoke("OnRightStickInput", params, 2);
 }
 }   // namespace ns_StartMenuBase_OnRightStickInput
 

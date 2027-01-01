@@ -21,24 +21,24 @@ struct Conv { Conv() {} Conv(const Conv&) {} };
 template <int N> struct Gap { char c[N]; Gap() {} Gap(const Gap&) {} };
 struct Lambda
 {
-	int f0;
+	int _Object_Arg1Converter;
 	Gap<12> kGap0;
-	void* f10;
-	void* f18;
-	int f20;
+	void* _Object_TheEvent;
+	void* _Object_rVM;
+	int _Object_uiArgCount;
 };
 struct FuncImpl
 {
 	void** vptr;
-	Lambda kCallable;
-	Allocator kAlloc;
-	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_UIntStoryEventArgConverter_EmptyStoryEventArgConverter), kCallable(a) {}
+	Lambda _Callee;
+	Allocator _Myal;
+	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_UIntStoryEventArgConverter_EmptyStoryEventArgConverter), _Callee(a) {}
 };
 
 void* std_Func_impl_Move_UIntStoryEventArgConverter_EmptyStoryEventArgConverter(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
 		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }

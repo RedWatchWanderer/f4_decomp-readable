@@ -62,18 +62,18 @@ template <class State>
 struct BSTValueEventSource
 {
     virtual ~BSTValueEventSource();
-    State state;
-    uint32_t ownerThread;
-    uint32_t lockCount;
+    State OptionalValue;
+    uint32_t DataLock_OwningThread;
+    uint32_t DataLock_uiLockCount;
 
     typedef const volatile uint64_t LockSnapshot;
     typedef volatile uint32_t LockWord;
 
-    BSTValueEventSource() : state()
+    BSTValueEventSource() : OptionalValue()
     {
-        static_cast<LockWord&>(ownerThread) = 0;
-        static_cast<LockWord&>(lockCount) = 0;
-        *reinterpret_cast<LockSnapshot*>(&ownerThread);
+        static_cast<LockWord&>(DataLock_OwningThread) = 0;
+        static_cast<LockWord&>(DataLock_uiLockCount) = 0;
+        *reinterpret_cast<LockSnapshot*>(&DataLock_OwningThread);
     }
 };
 
@@ -82,7 +82,7 @@ typedef BSTValueEventSource<ShowingPerkVaultBoyState> ShowingPerkVaultBoyEvent;
 struct PerkDisplayEventList
 {
     void* entries;
-    size_t capacity;
+    size_t pSinksA_pBuffer;
 };
 
 struct PerkDisplayEventSource
@@ -105,10 +105,10 @@ struct PerkDisplayAnimation
     void* eventTarget;
     void* eventSource;
     void* requestSource;
-    bool hasDisplayEvent;
+    bool EventDataStruct_OptionalValue_hasValue;
     void* displayState;
-    uint32_t ownerThread;
-    uint32_t lockCount;
+    uint32_t DataLock_OwningThread;
+    uint32_t DataLock_uiLockCount;
 };
 
 struct ShaderEffectState
@@ -147,19 +147,19 @@ struct HUDComponentState
 struct HUDPerkVaultBoy
 {
     const void* const* dispatch;
-    void* menuName;
+    void* pObjectInterface;
     MovieView* movie;
-    void* menuParent;
-    void* menuRoot;
+    void* mValue;
+    void* DataAux;
     MovieCallbackList callbacks;
-    BSGFxDisplayObject* callbackOwner;
+    BSGFxDisplayObject* pParentDisplayObject;
     void* callbackContext;
     const void* const* eventSinkDispatch;
     ShaderEffectState shaderEffect;
     HUDComponentState component;
-    ShowingPerkVaultBoyEvent showingEvent;
-    PerkDisplayAnimation animation;
-    bool animationPlaying;
+    ShowingPerkVaultBoyEvent HUDShowingVaultBoy;
+    PerkDisplayAnimation CurrentPerkVB;
+    bool QueueUnloadSwfAfterFadeOut;
 
     void onLastFrame();
 };
@@ -172,7 +172,7 @@ struct AnimationCallback
 
 struct InternedName
 {
-    const char* text;
+    const char* pData;
 };
 
 extern UIEventRegistry* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -204,13 +204,13 @@ HUDPerkVaultBoy* HUDPerkVaultBoy_ctor(HUDPerkVaultBoy* menu, MenuContext* arFlas
     HUDComponentBase_ctor(menu, arFlashObject, apMemberName, nsHUDModes_QPerkVaultBoyModesA());
     menu->dispatch = HUDPerkVaultBoy_vftable_BSGFxDisplayObject;
     menu->eventSinkDispatch = HUDPerkVaultBoy_vftable_BSTEventSink;
-    ShowingPerkVaultBoyEvent* showingEvent = &menu->showingEvent;
+    ShowingPerkVaultBoyEvent* showingEvent = &menu->HUDShowingVaultBoy;
     showingEvent->BSTValueEventSource<ShowingPerkVaultBoyState>::BSTValueEventSource();
     BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(&GetPerkDisplayEventSource()->listeners, showingEvent);
     BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(showingEvent);
-    BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_ctor(&menu->animation);
+    BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_ctor(&menu->CurrentPerkVB);
     AnimationCallback callback = { &HUDPerkVaultBoy::onLastFrame, 0 };
-    menu->animationPlaying = false;
+    menu->QueueUnloadSwfAfterFadeOut = false;
     InternedName name;
     UsesBSGFXFunctionHandler_AddFunction_HUDPerkVaultBoy(&menu->callbacks, menu, callback, BSFixedStringCS_ctor_char(&name, "onLastFrame"));
     BSFixedStringCS_dtor(&name);
@@ -353,17 +353,17 @@ int32_t Find_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunct
 
 // @f4 0x140a76f30  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -391,17 +391,17 @@ int32_t Find_BSTValueRequestEvent_ShowingPerkVaultBoyState_ArrayEqualFunctor(BST
 
 // @f4 0x140a76fd0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingPerkVaultBoyState(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -429,17 +429,17 @@ int32_t Find_HUDPerkVaultBoySwfDisplayEvent_ArrayEqualFunctor(BSTPointerArray* a
 
 // @f4 0x140a77070  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(BSTArray_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -467,17 +467,17 @@ int32_t Find_ShowingPerkVaultBoyState_ArrayEqualFunctor(BSTPointerArray* arArray
 
 // @f4 0x140a77110  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ShowingPerkVaultBoyState {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_ShowingPerkVaultBoyState__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_ShowingPerkVaultBoyState(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_ShowingPerkVaultBoyState(BSTArray_BSTEventSink_ShowingPerkVaultBoyState__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -759,23 +759,23 @@ bool IsInArray(BSTEventSinkHUDPerkVaultBoySwfDisplayEventPtrArray& arArray, BSTE
 // @f4 0x140a77520  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent {
 // Private type for IsInArray_HUDPerkVaultBoySwfDisplayEvent (shared headers do not define it yet — Q5 debt).
-struct PointerArray {
-    void** items;              // 0x000
+struct BSTArray_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent__ptr {
+    void** pBuffer;              // 0x000
     char pad0008[8];
-    unsigned int count;        // 0x010
+    unsigned int iSize;        // 0x010
 };
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_HUDPerkVaultBoySwfDisplayEvent(PointerArray* arArray, void* const* arValue)
+bool IsInArray_HUDPerkVaultBoySwfDisplayEvent(BSTArray_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent__ptr* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < arArray->count; ++i) {
+    for (unsigned int i = 0; i < arArray->iSize; ++i) {
         if (found != -1) {
             break;
         }
-        if (arArray->items[i] == *arValue) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = i;
         }
     }
@@ -978,18 +978,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A778A0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A778A0();
+    BSTEventSource();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A778A0::LockedLists140A778A0() : flag(false)
+BSTEventSource::BSTEventSource() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_ctor
@@ -1021,18 +1021,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A77910 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A77910();
+    BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A77910::LockedLists140A77910() : flag(false)
+BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState::BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_ctor
@@ -1064,18 +1064,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A77980 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HUDPerkVaultBoySwfDisplayEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A77980();
+    BSTEventSource_HUDPerkVaultBoySwfDisplayEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A77980::LockedLists140A77980() : flag(false)
+BSTEventSource_HUDPerkVaultBoySwfDisplayEvent::BSTEventSource_HUDPerkVaultBoySwfDisplayEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_ctor
@@ -1107,18 +1107,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A779F0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_ShowingPerkVaultBoyState {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A779F0();
+    BSTEventSource_ShowingPerkVaultBoyState();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A779F0::LockedLists140A779F0() : flag(false)
+BSTEventSource_ShowingPerkVaultBoyState::BSTEventSource_ShowingPerkVaultBoyState() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ShowingPerkVaultBoyState_ctor
@@ -1150,27 +1150,27 @@ BSTFunction_HUDPerkVaultBoy_ctor(uint64_t *self,int64_t arParentObject,uint64_t 
 namespace ns_BSTOptional_HUDPerkVaultBoyData_ctor {
 extern "C" void BSFixedString_ctor_2(void* self);
 
-struct Cls {
+struct BSTOptional_HUDPerkVaultBoyData {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
     uint8_t unk11;
     uint8_t unk12;
     uint8_t unk13[5];
-    uint8_t flag18;
+    uint8_t hasValue;
 };
 
-extern "C" Cls* BSTOptional_HUDPerkVaultBoyData_ctor(Cls* self, Cls* arRHS)
+extern "C" BSTOptional_HUDPerkVaultBoyData* BSTOptional_HUDPerkVaultBoyData_ctor(BSTOptional_HUDPerkVaultBoyData* self, BSTOptional_HUDPerkVaultBoyData* arRHS)
 {
-    self->flag18 = 0;
-    if (arRHS->flag18 != 0) {
+    self->hasValue = 0;
+    if (arRHS->hasValue != 0) {
         BSFixedString_ctor_2(self);
         self->unk08 = arRHS->unk08;
         self->unk10 = arRHS->unk10;
         self->unk11 = arRHS->unk11;
         self->unk12 = arRHS->unk12;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        self->flag18 = 1;
+        self->hasValue = 1;
     }
     return self;
 }
@@ -1193,12 +1193,12 @@ public: // members
     BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent();
 
     SinkVtableSlot vtable;
-    uint8_t value[24];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[24];
     SinkFlag hasValue;
     uint8_t pad21[7];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad29[7];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -1362,7 +1362,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource
 {
     void *unk00;
     ArrayStub first;
@@ -1384,7 +1384,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_dtor()
+void BSTEventSource::BSTEventSource_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -1399,20 +1399,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_dtor(BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1422,7 +1422,7 @@ void BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_dtor(Object* o
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1432,7 +1432,7 @@ void BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState_dtor(Object* o
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1450,20 +1450,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_HUDPerkVaultBoySwfDisplayEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_dtor(Object* object) {
+void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_dtor(BSTEventSource_HUDPerkVaultBoySwfDisplayEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1473,7 +1473,7 @@ void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1483,7 +1483,7 @@ void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1501,20 +1501,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_ShowingPerkVaultBoyState {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_ShowingPerkVaultBoyState_dtor(Object* object) {
+void BSTEventSource_ShowingPerkVaultBoyState_dtor(BSTEventSource_ShowingPerkVaultBoyState* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1524,7 +1524,7 @@ void BSTEventSource_ShowingPerkVaultBoyState_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1534,7 +1534,7 @@ void BSTEventSource_ShowingPerkVaultBoyState_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1583,7 +1583,7 @@ public:
     ~BSTValueEventSink();
     uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source);
 
-    Event value;    // 08
+    Event EventDataStruct_OptionalValue_AlignedBuffer;    // 08
     bool hasValue;  // 09
 };
 
@@ -1616,7 +1616,7 @@ struct KeptValueRelease_HUDPerkVaultBoySwfDisplayEvent {
 template <>
 inline BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::~BSTValueEventSink()
 {
-    KeptValueRelease_HUDPerkVaultBoySwfDisplayEvent release = { &value, &hasValue };
+    KeptValueRelease_HUDPerkVaultBoySwfDisplayEvent release = { &EventDataStruct_OptionalValue_AlignedBuffer, &hasValue };
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent) {
         BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_HUDPerkVaultBoySwfDisplayEvent->eventSource, this);
     }
@@ -1672,9 +1672,9 @@ public:
     ~BSTValueEventSource();
     uint32_t ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event>>* source);
 
-    OptionalSourceValue<Event> value;  // 08
+    OptionalSourceValue<Event> OptionalValue;  // 08
     char pad0A[2];                     // 0A
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<ShowingPerkVaultBoyState>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;  // where requests come from
@@ -1690,8 +1690,8 @@ __forceinline BSTValueEventSource<ShowingPerkVaultBoyState>::~BSTValueEventSourc
         BSTEventSource_UnregisterSink_ShowingPerkVaultBoyState(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState->eventSource, this);
     }
     {
-        BSAutoSpinLock locker(&lock);
-        value.Reset();
+        BSAutoSpinLock locker(&DataLock);
+        OptionalValue.Reset();
         BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(this);
     }
 }
@@ -1832,25 +1832,25 @@ AssignedOptional18* BSTOptional_HUDPerkVaultBoyData_operator_assign(AssignedOpti
 // @f4 0x140a788c0
 namespace ns_HUDPerkVaultBoyData_operator_assign {
 // src: reasoned name. A string followed by plain fields.
-struct NamedRecord8_3B {
-    void* name;      // 00  string
-    void* value;     // 08
-    uint8_t flag0;   // 10
-    uint8_t flag1;   // 11
-    uint8_t flag2;   // 12
+struct HUDPerkVaultBoyData {
+    void* SwfName;      // 00  string
+    void* pSoundForm;     // 08
+    uint8_t VATSCritAppliedAnim;   // 10
+    uint8_t VATSCritFilledAnim;   // 11
+    uint8_t DialogueSpeechChallengeAnim;   // 12
 };
 
 void BSFixedString_operator_assign(void* string, const void* other);  // copies the string
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies the string with
 // 0x141b41ed0 and the plain fields one by one; returns the copy.
-NamedRecord8_3B* HUDPerkVaultBoyData_operator_assign(NamedRecord8_3B* record, const NamedRecord8_3B* other)
+HUDPerkVaultBoyData* HUDPerkVaultBoyData_operator_assign(HUDPerkVaultBoyData* record, const HUDPerkVaultBoyData* other)
 {
-    BSFixedString_operator_assign(&record->name, &other->name);
-    record->value = other->value;
-    record->flag0 = other->flag0;
-    record->flag1 = other->flag1;
-    record->flag2 = other->flag2;
+    BSFixedString_operator_assign(&record->SwfName, &other->SwfName);
+    record->pSoundForm = other->pSoundForm;
+    record->VATSCritAppliedAnim = other->VATSCritAppliedAnim;
+    record->VATSCritFilledAnim = other->VATSCritFilledAnim;
+    record->DialogueSpeechChallengeAnim = other->DialogueSpeechChallengeAnim;
     return record;
 }
 }   // namespace ns_HUDPerkVaultBoyData_operator_assign
@@ -2297,8 +2297,8 @@ uint32_t BSTEventSinkShowingPerkVaultBoyStatePtrArray::AddUninitialized()
 
 // @f4 0x140a790f0  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent {
-struct Request {
-    uint8_t value;
+struct ShowingPerkVaultBoyState {
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
 };
 
@@ -2311,12 +2311,12 @@ struct Manager {
     Registry registry;
 };
 
-struct LockedObject {
+struct BSTValueEventSource_ShowingPerkVaultBoyState {
     char field_00[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_0a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState;
@@ -2325,7 +2325,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(void* table, char* name);
-void BSTEventSource_ShowingPerkVaultBoyState_Notify(Registry* registry, Request* request);
+void BSTEventSource_ShowingPerkVaultBoyState_Notify(Registry* registry, ShowingPerkVaultBoyState* request);
 
 inline void Release(BSSpinLock* lock)
 {
@@ -2342,19 +2342,19 @@ inline void Release(BSSpinLock* lock)
 }
 
 // Sends a request carrying the object's value, if it has one, to the shared manager while holding the lock.
-void BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(LockedObject* object)
+void BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(BSTValueEventSource_ShowingPerkVaultBoyState* object)
 {
-    BSSpinLock* lock = &object->lock;
+    BSSpinLock* lock = &object->DataLock;
     BSSpinLock_Lock(lock, 0);
     if (object->hasValue) {
-        Request request;
-        request.value = object->value;
+        ShowingPerkVaultBoyState request;
+        request.OptionalValue_AlignedBuffer = object->OptionalValue_AlignedBuffer;
         request.hasValue = 1;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState)
             BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingPerkVaultBoyState, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_ShowingPerkVaultBoyState_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState->registry, &request);
     } else {
-        Request request;
+        ShowingPerkVaultBoyState request;
         request.hasValue = 0;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState)
             BSTSingletonSDMBase_pinstanceS_EventSource_ShowingPerkVaultBoyState = BSTGlobalEvent_EventSource_ShowingPerkVaultBoyState_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingPerkVaultBoyState, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -2516,23 +2516,23 @@ public:
 
 // src: reasoned name. A BSTValueEventSource<Event> seen as its fields: a 0x1-byte held value, its flag at
 // +0x9 and the lock at +0xc.
-struct ValueSourceFieldsF9LC {
+struct BSTValueEventSource_ShowingPerkVaultBoyState {
     void* vtable;            // 00
-    char value[0x1];        // 08
-    bool present;            // 9
+    char OptionalValue_AlignedBuffer[0x1];        // 08
+    bool OptionalValue_hasValue;            // 9
     char pada[0x2];     // a
-    BSSpinLock lock;         // c
+    BSSpinLock DataLock;         // c
 };
 
-void BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(ValueSourceFieldsF9LC* source) throw();  // sends the (now empty) value to the sinks
+void BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(BSTValueEventSource_ShowingPerkVaultBoyState* source) throw();  // sends the (now empty) value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, forgets the held value and tells the sinks.
-void BSTValueEventSource_ShowingPerkVaultBoyState_ClearValue(ValueSourceFieldsF9LC* source)
+void BSTValueEventSource_ShowingPerkVaultBoyState_ClearValue(BSTValueEventSource_ShowingPerkVaultBoyState* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->present = false;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(source);
 }
@@ -2541,20 +2541,20 @@ void BSTValueEventSource_ShowingPerkVaultBoyState_ClearValue(ValueSourceFieldsF9
 // @f4 0x140a79580  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_HUDPerkVaultBoyData_DestructValue {
 // An object with a byte flag at +0x18.  src: reasoned name
-struct Object {
+struct BSTOptional_HUDPerkVaultBoyData {
     char unknown000[0x18];
-    uint8_t flag;
+    uint8_t hasValue;
 
     void BSTOptional_HUDPerkVaultBoyData_DestructValue();
 };
 
-void BSFixedString_dtor(Object* object);
+void BSFixedString_dtor(BSTOptional_HUDPerkVaultBoyData* object);
 
 // Runs the shared step, then sets the flag to 0.
-void Object::BSTOptional_HUDPerkVaultBoyData_DestructValue()
+void BSTOptional_HUDPerkVaultBoyData::BSTOptional_HUDPerkVaultBoyData_DestructValue()
 {
     BSFixedString_dtor(this);
-    flag = 0;
+    hasValue = 0;
 }
 }   // namespace ns_BSTOptional_HUDPerkVaultBoyData_DestructValue
 
@@ -2916,59 +2916,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent(const UnknownEvent* arEvent)
+void BSTEventSource::BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_Notify_HUDPerkVaultBoySwfDisplayEvent
 
@@ -3058,59 +3058,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ShowingPerkVaultBoyState;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingPerkVaultBoyState* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ShowingPerkVaultBoyState {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ShowingPerkVaultBoyState_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ShowingPerkVaultBoyState_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingPerkVaultBoyState::BSTEventSource_ShowingPerkVaultBoyState_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ShowingPerkVaultBoyState_Notify
 
@@ -3148,12 +3148,12 @@ struct OptionalStringValue18 {
 };
 
 // src: reasoned name. A value-event sink holding such a value, seen as its fields.
-struct StringValueSinkFields {
+struct BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent {
     void* vtable;                 // 00
-    OptionalStringValue18 value;  // 08
-    bool changed;                 // 28
+    OptionalStringValue18 EventDataStruct_OptionalValue;  // 08
+    bool EventDataStruct_EventReceived;                 // 28
     char pad29[7];                // 29
-    BSSpinLock lock;              // 30
+    BSSpinLock DataLock;              // 30
 };
 
 void BSTOptional_HUDPerkVaultBoyData_SetValue(OptionalStringValue18* value, const OptionalStringValue18* other) throw();  // assigns a held value
@@ -3162,10 +3162,10 @@ void BSFixedString_dtor(void* string) throw();  // BSFixedString's destructor (r
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template; which event is not recorded where it
 // can be read). Under the lock, takes the value sent (or forgets the held one when the event has none) and marks
 // it changed.
-void BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived(StringValueSinkFields* sink, const OptionalStringValue18* arRHS)
+void BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived(BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent* sink, const OptionalStringValue18* arRHS)
 {
-    BSAutoSpinLock locker(&sink->lock);
-    OptionalStringValue18* held = &sink->value;
+    BSAutoSpinLock locker(&sink->DataLock);
+    OptionalStringValue18* held = &sink->EventDataStruct_OptionalValue;
     if (arRHS != held) {
         if (arRHS->present) {
             BSTOptional_HUDPerkVaultBoyData_SetValue(held, arRHS);
@@ -3174,7 +3174,7 @@ void BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived(StringValu
             held->present = false;
         }
     }
-    sink->changed = true;
+    sink->EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent_OnEventReceived
 
@@ -3530,22 +3530,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(EventSinkLists* source, void* pSink)
+void BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(BSTEventSource_BSTValueRequestEvent_ShowingPerkVaultBoyState* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -3575,19 +3575,19 @@ void BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(EventSinkLists* source
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_RegisterSink_ShowingPerkVaultBoyState
@@ -3620,22 +3620,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_HUDPerkVaultBoySwfDisplayEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_RegisterSink(BSTEventSource_HUDPerkVaultBoySwfDisplayEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -3665,19 +3665,19 @@ void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_RegisterSink(EventSinkLists* 
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_RegisterSink
@@ -3764,16 +3764,16 @@ inline void ConstructCopy(HUDPerkVaultBoyData* self, const HUDPerkVaultBoyData* 
 }
 
 // src: reasoned name. An optional value with its flag at +0x18.
-struct Optional_SetValue_s0_88_110_111_112 {
+struct BSTOptional_HUDPerkVaultBoyData {
     HUDPerkVaultBoyData value;  // 00
-    bool present;  // 18
+    bool hasValue;  // 18
 };
 
 // src: reasoned name (one instance of an optional template, written out). Assigns the value member by member when
 // one is held; otherwise constructs it member by member and marks it held.
-void BSTOptional_HUDPerkVaultBoyData_SetValue(Optional_SetValue_s0_88_110_111_112* optional, const HUDPerkVaultBoyData* arValue)
+void BSTOptional_HUDPerkVaultBoyData_SetValue(BSTOptional_HUDPerkVaultBoyData* optional, const HUDPerkVaultBoyData* arValue)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         BSFixedString_operator_assign(&optional->value.SwfName, &arValue->SwfName);
         optional->value.pSoundForm = arValue->pSoundForm;
         optional->value.VATSCritAppliedAnim = arValue->VATSCritAppliedAnim;
@@ -3781,7 +3781,7 @@ void BSTOptional_HUDPerkVaultBoyData_SetValue(Optional_SetValue_s0_88_110_111_11
         optional->value.DialogueSpeechChallengeAnim = arValue->DialogueSpeechChallengeAnim;
     } else {
         ConstructCopy(&optional->value, arValue);
-        optional->present = true;
+        optional->hasValue = true;
     }
 }
 }   // namespace ns_BSTOptional_HUDPerkVaultBoyData_SetValue
@@ -3814,26 +3814,26 @@ public:
 
 // src: reasoned name. BSTValueEventSource<Event> for a one-byte event, seen as its fields: the held value, its
 // flag and the lock guarding them.
-struct ValueSourceFields1 {
+struct BSTValueEventSource_ShowingPerkVaultBoyState {
     void* vtable;      // 00
-    uint8_t value;     // 08
-    bool present;      // 09
+    uint8_t OptionalValue_AlignedBuffer;     // 08
+    bool OptionalValue_hasValue;      // 09
     char pad0A[2];     // 0A
-    BSSpinLock lock;   // 0C
+    BSSpinLock DataLock;   // 0C
 };
 
-void BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(ValueSourceFields1* source) throw();  // sends the new value to the sinks
+void BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(BSTValueEventSource_ShowingPerkVaultBoyState* source) throw();  // sends the new value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, stores the value (marking it held) and sends it to the sinks.
-void BSTValueEventSource_ShowingPerkVaultBoyState_SetValue(ValueSourceFields1* source, const uint8_t* arValue)
+void BSTValueEventSource_ShowingPerkVaultBoyState_SetValue(BSTValueEventSource_ShowingPerkVaultBoyState* source, const uint8_t* arValue)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->value = *arValue;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_AlignedBuffer = *arValue;
     } else {
-        source->value = *arValue;
-        source->present = true;
+        source->OptionalValue_AlignedBuffer = *arValue;
+        source->OptionalValue_hasValue = true;
     }
     BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(source);
 }
@@ -3911,11 +3911,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -3925,25 +3925,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_ShowingPerkVaultBoyState(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_ShowingPerkVaultBoyState(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_ShowingPerkVaultBoyState
 
@@ -4019,11 +4019,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -4033,25 +4033,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_HUDPerkVaultBoySwfDisplayEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_UnregisterSink
 

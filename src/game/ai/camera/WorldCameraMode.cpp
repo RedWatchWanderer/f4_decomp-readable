@@ -53,7 +53,7 @@ namespace ns_WorldCameraMode_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -65,11 +65,11 @@ bool WorldCameraMode_lambda_4b841932_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -158,21 +158,21 @@ struct Holder
 struct DialogState
 {
     uint8_t unk00[0x139];
-    uint8_t unk139;
+    uint8_t bEnableAccumulation;
 };
 
 struct Effect
 {
     uint8_t unk00[0x10];
-    uint16_t flags10;
+    uint16_t usFlags;
 };
 
 struct PlayerState
 {
     uint8_t unk00[0xa0];
-    Object* currentActor;
+    Object* pCustomWorldSpace;
     uint64_t unkA8;
-    uint8_t unkB0;
+    uint8_t bUnderWater;
 };
 
 Object* TES_GetWorldSpace(TES* controller);
@@ -218,17 +218,17 @@ void WorldCameraMode::DoImmediateTransition()
     }
 
     BGSTerrainManager_bLockedUpdates = 1;
-    Main_GetCameraPortalGraphEntry(appMain)->unk139 = 0;
+    Main_GetCameraPortalGraphEntry(appMain)->bEnableAccumulation = 0;
 
     PlayerState* player = (PlayerState*)BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
-    WorldCameraMode_bPreviousUnderwater = player->unkB0;
+    WorldCameraMode_bPreviousUnderwater = player->bUnderWater;
     Effect* pwaterReflections = TESWaterSystem_FindWaterReflectionCubeMap(player, 0);
     if (pwaterReflections)
-        pwaterReflections->flags10 |= 0x1000;
+        pwaterReflections->usFlags |= 0x1000;
 
     BSShaderAccumulator_bSimpleWaterMode = 1;
-    ((PlayerState*)BSTSingletonSDMBase_pinstanceS_TESWaterSystem)->currentActor = actor;
-    ((PlayerState*)BSTSingletonSDMBase_pinstanceS_TESWaterSystem)->unkB0 = 0;
+    ((PlayerState*)BSTSingletonSDMBase_pinstanceS_TESWaterSystem)->pCustomWorldSpace = actor;
+    ((PlayerState*)BSTSingletonSDMBase_pinstanceS_TESWaterSystem)->bUnderWater = 0;
     WorldCameraMode_Update();
 
     if (WorldCameraMode_bSwitchLODImmediately)
@@ -271,9 +271,9 @@ namespace ns_WorldCameraMode_DoCameraMoveTransition {
 struct LocalType;
 struct Type;
 struct Result4;
-struct Result6;
+struct TESWaterReflections;
 struct Type4_98;
-struct Type5_80;
+struct Sun;
 class NiAVObject;
 class Type7_18;
 
@@ -295,25 +295,25 @@ struct Result4
 	unsigned __int64 u738;
 };
 
-struct Result6
+struct TESWaterReflections
 {
 	char pad00[0x10];
-	unsigned short u10;
+	unsigned short usFlags;
 };
 
 struct Type4_98
 {
 	char pad00[0x28];
-	unsigned __int64 u28;
+	unsigned __int64 pExtLightingOverride;
 	char pad30[0x50];
-	Type5_80* p80;
+	Sun* pSun;
 };
 
-struct Type5_80
+struct Sun
 {
 	char pad00[0x10];
-	NiAVObject* p10;
-	Type7_18* p18;
+	NiAVObject* spSunBaseNode;
+	Type7_18* spSunGlareNode;
 };
 
 class NiAVObject
@@ -437,7 +437,7 @@ void Sky_PerformWeatherStateOp(Type4_98*, unsigned int);
 void Sky_SetMode(Type4_98*, unsigned int);
 Result4* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 void Sky_ForceWeather(Type4_98*, unsigned __int64, unsigned char);
-Result6* TESWaterSystem_FindWaterReflectionCubeMap(unsigned __int64, unsigned int);
+TESWaterReflections* TESWaterSystem_FindWaterReflectionCubeMap(unsigned __int64, unsigned int);
 void Sky_Update(Type4_98*, float);
 void ImageSpaceManager_SetOverrideBaseData(unsigned __int64, void*);
 void ImageSpaceManager_ResetToBaseData(unsigned __int64);
@@ -467,20 +467,20 @@ void WorldCameraMode_DoCameraMoveTransition()
 	{
 	Sky_ForceWeather(psky, u7382, 1);
 	}
-	Result6* pwaterReflections = TESWaterSystem_FindWaterReflectionCubeMap(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, 0);
+	TESWaterReflections* pwaterReflections = TESWaterSystem_FindWaterReflectionCubeMap(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, 0);
 	if (pwaterReflections)
 	{
-	pwaterReflections->u10 = pwaterReflections->u10 | 0x1000;
+	pwaterReflections->usFlags = pwaterReflections->usFlags | 0x1000;
 	}
-	WorldCameraMode_pPreviousLightingTemplate = psky->u28;
-	psky->u28 = 0;
+	WorldCameraMode_pPreviousLightingTemplate = psky->pExtLightingOverride;
+	psky->pExtLightingOverride = 0;
 	Sky_Update(psky, 0.0f);
 	ImageSpaceManager_SetOverrideBaseData(ImageSpaceManager_pInstance, TESWeather_kImageSpaceBaseData);
 	ImageSpaceManager_ResetToBaseData(ImageSpaceManager_pInstance);
 	ImageSpaceManager_FinishApplyModifiers(ImageSpaceManager_pInstance);
 	ImageSpaceManager_SetLUTData(ImageSpaceManager_pInstance, TESWeather_kImageSpaceLUTData);
-	psky->p80->p10->SetAppCulled(1);
-	psky->p80->p18->SetAppCulled(1);
+	psky->pSun->spSunBaseNode->SetAppCulled(1);
+	psky->pSun->spSunGlareNode->SetAppCulled(1);
 	}
 	AppResourceCaching_Resume();
 }
@@ -751,7 +751,7 @@ class BGSTerrainManager
 {
 public:
     char cData00[0x3d];
-    bool bHasMapData;   // 0x3d
+    bool bHasLOD;   // 0x3d
 };
 
 // src: PC_PDB_2019 (TESWorldSpace)
@@ -802,7 +802,7 @@ TESWorldSpace* WorldCameraMode::DetermineMapWorld()
         pworld = pworld->GetParentWorldSimple();
     if (!pworld)
         pworld = TESForm_GetFormByEditorID_char(sWorldDefaultWorldSpace_G_uValue_str);
-    if (pworld && !pworld->GetTerrainManager(false)->bHasMapData)
+    if (pworld && !pworld->GetTerrainManager(false)->bHasLOD)
         pworld = TESForm_GetFormByEditorID_char(sWorldDefaultWorldSpace_G_uValue_str);
     return pworld;
 }
@@ -818,13 +818,13 @@ class BGSTerrainManager
 public:
     struct CullState
     {
-        bool bCullA;
-        bool bCullB;
-        bool bCullC;
-        bool bCullD;
-        bool bCullE;
+        bool bCullRoot;
+        bool bCullLand;
+        bool bCullTrees;
+        bool bCullObjects;
+        bool bCullInstanced;
 
-        CullState() { bCullD = false; bCullE = false; bCullA = false; bCullB = false; bCullC = false; }
+        CullState() { bCullObjects = false; bCullInstanced = false; bCullRoot = false; bCullLand = false; bCullTrees = false; }
     };
 
     void SetMapMode(bool abMapMode);
@@ -853,9 +853,9 @@ class NiNode
 {
 public:
     uint8_t unk000[0x128];
-    NiAVObject** ppChildren;
-    uint16_t usCapacity;
-    uint16_t usSize;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 class TESObjectCELL
@@ -878,7 +878,7 @@ public:
     GridCell* Get(uint32_t auiX, uint32_t auiY) const;
 
     uint8_t unk00[0x10];
-    uint32_t uiLength;
+    uint32_t iDimension;
 };
 
 class TES
@@ -887,7 +887,7 @@ public:
     TESObjectCELL* GetSkyCell() const;
 
     uint8_t unk00[0x18];
-    GridCellArray* pGridCells;
+    GridCellArray* pGridCellA;
     uint8_t unk20[0x38];
     TESObjectCELL* pInteriorCell;
 };
@@ -920,7 +920,7 @@ struct CullCellNodeFunctor
 
 struct MoveMapRefFunctor
 {
-    void* pData;
+    void* pDest;
 };
 
 extern PlayerCharacter* pPlayer_2;
@@ -947,9 +947,9 @@ inline void CullCellNodes(TESObjectCELL* apCell)
     {
         uint32_t uiIndex = *pindex;
         NiNode* pnode = apCell->Get3D();
-        if (pnode && uiIndex < pnode->usSize)
+        if (pnode && uiIndex < pnode->m_kChildren_m_usSize)
         {
-            NiAVObject* pchild = pnode->ppChildren[uiIndex];
+            NiAVObject* pchild = pnode->m_kChildren_m_pBase[uiIndex];
             if (pchild)
                 pchild->SetAppCulled(true);
         }
@@ -982,7 +982,7 @@ void WorldCameraMode::SwitchWorldToLOD()
         BGSTerrainManager* pmanager = pworld->GetTerrainManager(false);
         pmanager->SetMapMode(true);
         BGSTerrainManager::CullState kstate;
-        kstate.bCullC = true;
+        kstate.bCullTrees = true;
         pmanager->SetCullState(kstate);
     }
 
@@ -1000,10 +1000,10 @@ void WorldCameraMode::SwitchWorldToLOD()
     }
     else
     {
-        GridCellArray* pgrid = ptes->pGridCells;
-        for (uint32_t x = 0; x < pgrid->uiLength; ++x)
+        GridCellArray* pgrid = ptes->pGridCellA;
+        for (uint32_t x = 0; x < pgrid->iDimension; ++x)
         {
-            for (uint32_t y = 0; y < pgrid->uiLength; ++y)
+            for (uint32_t y = 0; y < pgrid->iDimension; ++y)
             {
                 TESObjectCELL* pcell = pgrid->Get(x, y)->pCell;
                 if (pcell && pcell->cCellState == ::TESObjectCELL::CS_ATTACHED)
@@ -1021,7 +1021,7 @@ void WorldCameraMode::SwitchWorldToLOD()
     if (pskyCell)
     {
         MoveMapRefFunctor kmoveFunc;
-        kmoveFunc.pData = BGSTerrainManager_spLODLandRoot;
+        kmoveFunc.pDest = BGSTerrainManager_spLODLandRoot;
         TESObjectCELL_ForEachReference_MoveMapRefFunctor(pskyCell, &kmoveFunc);
     }
 
@@ -1438,10 +1438,10 @@ extern "C" int CullCellNodeFunctor_operator_call(CullCellNodeFunctor* self, void
 
 // @f4 0x140841e10  game/ai/camera/WorldCameraMode.cpp:89
 namespace ns_MoveMapRefFunctor_operator_call {
-struct TESBoundObject { uint8_t pad[0x10]; uint32_t flags; bool IsSet() const { return (flags >> 28) & 1; } };
-struct Inner;
-struct NiNode { virtual void p0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20(); virtual void a21(); virtual void a22(); virtual void a23(); virtual void a24(); virtual void a25(); virtual void a26(); virtual void a27(); virtual void a28(); virtual void a29(); virtual void a30(); virtual void a31(); virtual void a32(); virtual void a33(); virtual void a34(); virtual void a35(); virtual void a36(); virtual void a37(); virtual void a38(); virtual void a39(); virtual void a40(); virtual void a41(); virtual void a42(); virtual void a43(); virtual void a44(); virtual void a45(); virtual void a46(); virtual void a47(); virtual void a48(); virtual void a49(); virtual void a50(); virtual void a51(); virtual void a52(); virtual void a53(); virtual void a54(); virtual void a55(); virtual void a56(); virtual void a57(); virtual void a58(); virtual void a59(); virtual void a60(); virtual void DetachChild(Inner* obj); };
-struct Inner { uint8_t pad[0x28]; NiNode* link; };
+struct TESBoundObject { uint8_t pad[0x10]; uint32_t iFormFlags; bool IsSet() const { return (iFormFlags >> 28) & 1; } };
+struct NiAVObject;
+struct NiNode { virtual void p0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20(); virtual void a21(); virtual void a22(); virtual void a23(); virtual void a24(); virtual void a25(); virtual void a26(); virtual void a27(); virtual void a28(); virtual void a29(); virtual void a30(); virtual void a31(); virtual void a32(); virtual void a33(); virtual void a34(); virtual void a35(); virtual void a36(); virtual void a37(); virtual void a38(); virtual void a39(); virtual void a40(); virtual void a41(); virtual void a42(); virtual void a43(); virtual void a44(); virtual void a45(); virtual void a46(); virtual void a47(); virtual void a48(); virtual void a49(); virtual void a50(); virtual void a51(); virtual void a52(); virtual void a53(); virtual void a54(); virtual void a55(); virtual void a56(); virtual void a57(); virtual void a58(); virtual void a59(); virtual void a60(); virtual void DetachChild(NiAVObject* obj); };
+struct NiAVObject { uint8_t pad[0x28]; NiNode* m_pkParent; };
 struct TESObjectREFR {
     virtual void q0();
     virtual void q1();
@@ -1583,20 +1583,20 @@ struct TESObjectREFR {
     virtual void q137();
     virtual void q138();
     virtual void q139();
-    virtual Inner* Get3D();
+    virtual NiAVObject* Get3D();
     uint8_t pad[0xe0 - 8];
     TESBoundObject* data_pObjectReference;
 };
-struct Owner { virtual void p0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void b29(); virtual void b30(); virtual void b31(); virtual void b32(); virtual void b33(); virtual void b34(); virtual void b35(); virtual void b36(); virtual void b37(); virtual void b38(); virtual void b39(); virtual void b40(); virtual void b41(); virtual void b42(); virtual void b43(); virtual void b44(); virtual void b45(); virtual void b46(); virtual void b47(); virtual void b48(); virtual void b49(); virtual void b50(); virtual void b51(); virtual void b52(); virtual void b53(); virtual void b54(); virtual void b55(); virtual void b56(); virtual void b57(); virtual void AttachChild(Inner* obj, bool flag); };
-struct Mgr { Owner* owner; };
+struct Owner { virtual void p0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void b29(); virtual void b30(); virtual void b31(); virtual void b32(); virtual void b33(); virtual void b34(); virtual void b35(); virtual void b36(); virtual void b37(); virtual void b38(); virtual void b39(); virtual void b40(); virtual void b41(); virtual void b42(); virtual void b43(); virtual void b44(); virtual void b45(); virtual void b46(); virtual void b47(); virtual void b48(); virtual void b49(); virtual void b50(); virtual void b51(); virtual void b52(); virtual void b53(); virtual void b54(); virtual void b55(); virtual void b56(); virtual void b57(); virtual void AttachChild(NiAVObject* obj, bool flag); };
+struct Mgr { Owner* pDest; };
 
 int MoveMapRefFunctor_operator_call(Mgr* self, TESObjectREFR* apRef)
 {
     if (apRef && apRef->data_pObjectReference->IsSet())
     {
-        Inner* p3d = apRef->Get3D();
-        p3d->link->DetachChild(p3d);
-        self->owner->AttachChild(p3d, true);
+        NiAVObject* p3d = apRef->Get3D();
+        p3d->m_pkParent->DetachChild(p3d);
+        self->pDest->AttachChild(p3d, true);
     }
     return BSContainer::Continue;
 }

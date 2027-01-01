@@ -275,13 +275,13 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 void BSResource_Streamer_RescheduleEntry_NiTexture(__int64, __int64, int);
 
 // Handle whose first member is the database entry pointer.  // src: PDB 1.10.155
-struct ResHandle
+struct BSResource_RHandleType
 {
 	const void* pEntry;
 };
 
 // Reschedules a texture-streaming entry for the loaded handle.  // src: PDB 1.10.155
-bool UISaveLoadStaticData_lambda_b8284df8_operator_call(const ResHandle* aHandle, layout::BSResource_RHandleType_Entry_NiTexture* aEntries)
+bool UISaveLoadStaticData_lambda_b8284df8_operator_call(const BSResource_RHandleType* aHandle, layout::BSResource_RHandleType_Entry_NiTexture* aEntries)
 {
 	void* entry = aEntries->pEntry;
 	if (entry != nullptr)
@@ -358,7 +358,7 @@ namespace ns_UISaveLoadStaticData_lambda_a2aa8df5_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -370,11 +370,11 @@ bool UISaveLoadStaticData_lambda_a2aa8df5_operator_call(void* context, Entry** a
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

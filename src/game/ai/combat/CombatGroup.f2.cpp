@@ -40,7 +40,7 @@ struct Entry { char pad[8]; float value; };
 struct CombatSearchLocation
 {
     char pad[0x1c];
-    int index;
+    int eType;
     float fTimeStamp;
 
     float CombatSearchLocation_GetModifiedScore(void* other);
@@ -58,7 +58,7 @@ float CombatSearchLocation::CombatSearchLocation_GetModifiedScore(void* arMember
     float a = fTimeStamp;
     float base;
     if (a > -FLT_MAX && a < FLT_MAX)
-        base = pCombatSearchLocationScoreArray[index]->value - (AITimer_fTimer - a);
+        base = pCombatSearchLocationScoreArray[eType]->value - (AITimer_fTimer - a);
     else
         base = -1.0f;
     float d = BGSWorldLocation_GetDistanceSquared(arMemberWorldLoc, this);
@@ -358,7 +358,7 @@ private:
     unsigned int uiGroupNum;
     char TargetArray[24];
     char MemberArrayData[16];
-    unsigned int uiMemberCount;
+    unsigned int MemberArray_iSize;
     char pad_0034[0x64];
     unsigned int uiSearchCount;
     char pad_009c[0x84];
@@ -385,7 +385,7 @@ DETECTION_PRIORITY CombatGroup::UpdateDetection(Actor* apMember, Actor* apTarget
                 if (DetectionLevels_Merge(&pTarget->DetectionLevel, apDetectionState->DetectionLevel)) {
                     pTarget->SetDetectingMember(hmember, apDetectionState->GetLOS(), apDetectionState->Get360LOS());
                 } else if (hmember.iBits == pTarget->hDetectingMember.iBits || !IsHandleValid(pTarget->hDetectingMember)) {
-                    if (uiMemberCount > 1) {
+                    if (MemberArray_iSize > 1) {
                         CalculateDetectionLevel(pTarget);
                     } else {
                         pTarget->DetectionLevel = apDetectionState->DetectionLevel;
@@ -548,24 +548,24 @@ DETECTION_PRIORITY CombatGroup::UpdateDetection(Actor* apMember, Actor* apTarget
 // @f4 0x141028210  game/ai/combat/CombatGroup.cpp:2011
 namespace ns_CombatGroup_GetTargetDetectionLevel {
 struct Local10;
-struct Result1;
+struct CombatTarget;
 
 struct Local10
 {
 	char pad00[0x8];
 };
 
-struct Result1
+struct CombatTarget
 {
 	char pad00[0xc];
-	unsigned int uc;
-	unsigned short u10;
+	unsigned int Flags;
+	unsigned short DetectionLevel_sVisualLevel;
 	char pad12[0x2];
-	float f14;
+	float fStealthPoints;
 };
 
 unsigned __int64 Actor_GetActorHandle(unsigned __int64, void*);
-Result1* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(unsigned __int64, unsigned __int64);
+CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(unsigned __int64, unsigned __int64);
 
 unsigned int CombatGroup_GetTargetDetectionLevel(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
@@ -573,18 +573,18 @@ unsigned int CombatGroup_GetTargetDetectionLevel(unsigned __int64 auiArg0, unsig
 	if (auiArg1)
 	{
 	unsigned __int64 actorHandle = Actor_GetActorHandle(auiArg1, &kLocal10);
-	Result1* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(auiArg0, actorHandle);
+	CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(auiArg0, actorHandle);
 	if (pcombatTarget)
 	{
-	if ((short)((unsigned short)pcombatTarget->u10) > 0)
+	if ((short)((unsigned short)pcombatTarget->DetectionLevel_sVisualLevel) > 0)
 	{
-	unsigned int v0 = pcombatTarget->uc >> 0x11;
-	if (0.0f < pcombatTarget->f14 || ((unsigned char)(v0) & 1))
+	unsigned int v0 = pcombatTarget->Flags >> 0x11;
+	if (0.0f < pcombatTarget->fStealthPoints || ((unsigned char)(v0) & 1))
 	{
 	return 0;
 	}
 	}
-	return (short)((unsigned short)pcombatTarget->u10);
+	return (short)((unsigned short)pcombatTarget->DetectionLevel_sVisualLevel);
 	}
 	}
 	return 0xfffffc18;
@@ -620,31 +620,31 @@ class CombatTarget
 public:
     bool IsLost() const
     {
-        return (static_cast<uint8_t>(flags >> 17) & 1) != 0;
+        return (static_cast<uint8_t>(Flags >> 17) & 1) != 0;
     }
 
     int GetDetectionLevel() const
     {
-        if (detectionLevel > 0 && (fStealthPoints > 0.0f || IsLost()))
+        if (DetectionLevel_sVisualLevel > 0 && (fStealthPoints > 0.0f || IsLost()))
         {
             return 0;
         }
-        return detectionLevel;
+        return DetectionLevel_sVisualLevel;
     }
 
     uint32_t hActor_iBits;
     uint32_t fWeightedDPS;
     uint32_t fCombatStrength;
-    uint32_t flags;             // 0x0c
-    int16_t detectionLevel;     // 0x10
+    uint32_t Flags;             // 0x0c
+    int16_t DetectionLevel_sVisualLevel;     // 0x10
     uint16_t pad12;
     float fStealthPoints;                // 0x14
-    uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30;
-    uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50;
-    uint64_t LastSeenLocation_pSpace; uint64_t unk60; uint64_t unk68; uint64_t unk70;
-    uint64_t unk78; uint64_t unk80; uint64_t unk88; uint64_t unk90;
-    uint64_t unk98; uint64_t unkA0; uint32_t unkA8;
-    AITimeStamp lastDetectedTimeStamp; // 0xac
+    uint64_t unk18; uint64_t unk20; uint64_t LastKnownLocation_pSpace; uint64_t unk30;
+    uint64_t unk38; uint64_t LastDetectedLocation_pSpace; uint64_t unk48; uint64_t unk50;
+    uint64_t LastSeenLocation_pSpace; uint64_t unk60; uint64_t unk68; uint64_t LastVisibleLocation_pSpace;
+    uint64_t unk78; uint64_t unk80; uint64_t LastAttackLocation_pSpace; uint64_t unk90;
+    uint64_t unk98; uint64_t LastDetectedEventLocation_pSpace; uint32_t fLastSeenTimeStamp;
+    AITimeStamp fLastDetectedTimeStamp; // 0xac
 };
 
 class CombatGroup
@@ -663,12 +663,12 @@ bool CombatGroup::GetTargetDetectionData(Actor* apTarget, int& ariDetectionLevel
     if (pcombatTarget)
     {
         ariDetectionLevel = pcombatTarget->GetDetectionLevel();
-        arfLastDetectedTimeStamp = pcombatTarget->lastDetectedTimeStamp;
-        arbKnown = (pcombatTarget->flags & 0x10000) != 0;
-        arbLost = (pcombatTarget->flags & 0x20000) != 0;
-        arbSuspected = (pcombatTarget->flags & 0x100000) != 0;
-        arbInvestigated = (pcombatTarget->flags & 0x400000) != 0;
-        arbConfirmed = (pcombatTarget->flags & 0x200000) != 0;
+        arfLastDetectedTimeStamp = pcombatTarget->fLastDetectedTimeStamp;
+        arbKnown = (pcombatTarget->Flags & 0x10000) != 0;
+        arbLost = (pcombatTarget->Flags & 0x20000) != 0;
+        arbSuspected = (pcombatTarget->Flags & 0x100000) != 0;
+        arbInvestigated = (pcombatTarget->Flags & 0x400000) != 0;
+        arbConfirmed = (pcombatTarget->Flags & 0x200000) != 0;
     }
     else
     {
@@ -688,10 +688,10 @@ bool CombatGroup::GetTargetDetectionData(Actor* apTarget, int& ariDetectionLevel
 namespace ns_CombatGroup_GetTargetIdentified {
 extern const float real_ff7fffff;
 
-struct Entry
+struct CombatTarget
 {
     char pad00[0xAC];
-    float value;   // 0xac
+    float fLastDetectedTimeStamp;   // 0xac
 };
 
 struct Source;
@@ -700,7 +700,7 @@ void* Actor_GetActorHandle(Source* source, uint32_t* out);
 class CombatGroup
 {
 public:
-    Entry* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(void* key);
+    CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(void* key);
     bool CombatGroup_GetTargetIdentified(Source* source);
 };
 
@@ -709,8 +709,8 @@ bool CombatGroup::CombatGroup_GetTargetIdentified(Source* source)
     if (source)
     {
         uint32_t tmp;
-        Entry* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(Actor_GetActorHandle(source, &tmp));
-        if (pcombatTarget && real_ff7fffff != pcombatTarget->value)
+        CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(Actor_GetActorHandle(source, &tmp));
+        if (pcombatTarget && real_ff7fffff != pcombatTarget->fLastDetectedTimeStamp)
             return true;
     }
     return false;
@@ -755,7 +755,7 @@ class CombatTarget;
 class CombatGroup;
 
 struct BSPointerHandle {
-    uint32_t m_uiHandle;
+    uint32_t iBits;
 };
 
 // BSReadWriteLock::LockForRead, UnlockRead, Actor::GetActorHandle, CombatGroup::GetCombatTargetForActor
@@ -791,9 +791,9 @@ private:
 class CombatTarget {
 public:
     uint8_t ucUnknown00[0xAC];
-    float fUnknownAC;
-    uint32_t uiUnknownB0;
-    float fUnknownB4;
+    float fLastDetectedTimeStamp;
+    uint32_t fLastKnownTimeStamp;
+    float fLastAttackTimeStamp;
 };
 
 class CombatGroup {
@@ -810,7 +810,7 @@ bool CombatGroup::CombatGroup_GetTargetObserved(LocalActor* apTarget) const {
     if (apTarget) {
         BSPointerHandle hTarget;
         const CombatTarget* pTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(apTarget, &hTarget));
-        if (pTarget && (-FLT_MAX != pTarget->fUnknownAC || -FLT_MAX != pTarget->fUnknownB4)) {
+        if (pTarget && (-FLT_MAX != pTarget->fLastDetectedTimeStamp || -FLT_MAX != pTarget->fLastAttackTimeStamp)) {
             return true;
         }
     }
@@ -827,7 +827,7 @@ struct RefHandle
 {
     RefHandle() {}
 
-    uint32_t value;
+    uint32_t iBits;
 };
 
 struct TESObjectREFR
@@ -835,16 +835,16 @@ struct TESObjectREFR
     RefHandle Actor_GetActorHandle();
 };
 
-struct KnownPosition
+struct CombatTarget
 {
     unsigned char pad00[0x48];
     float x;
     float y;
     float z;
     uint32_t pad54;
-    void* cell;
+    void* LastSeenLocation_pSpace;
     unsigned char pad60[0x48];
-    float timestamp;
+    float fLastSeenTimeStamp;
 };
 
 struct BGSWorldLocation
@@ -861,18 +861,18 @@ extern float AITimer_fTimer;
 struct CombatGroup
 {
     bool CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref, BGSWorldLocation& a_out, float a_maxAge);
-    KnownPosition* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(const RefHandle& a_handle);
+    CombatTarget* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(const RefHandle& a_handle);
 };
 
 bool CombatGroup::CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* apTarget, BGSWorldLocation& arLastSeenLocation, float afMaxTime)
 {
-    KnownPosition* pcombatTarget;
+    CombatTarget* pcombatTarget;
     if (apTarget && (pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(apTarget->Actor_GetActorHandle())) != 0 &&
-        AITimer_fTimer - pcombatTarget->timestamp < afMaxTime) {
+        AITimer_fTimer - pcombatTarget->fLastSeenTimeStamp < afMaxTime) {
         arLastSeenLocation.Point_x = pcombatTarget->x;
         arLastSeenLocation.Point_y = pcombatTarget->y;
         arLastSeenLocation.Point_z = pcombatTarget->z;
-        arLastSeenLocation.pSpace = pcombatTarget->cell;
+        arLastSeenLocation.pSpace = pcombatTarget->LastSeenLocation_pSpace;
     } else {
         pcombatTarget = 0;
     }
@@ -897,9 +897,9 @@ class BSPointerHandle
 {
 public:
 	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle.Handle) {}
+	BSPointerHandle(const BSPointerHandle& arHandle) : iBits(arHandle.iBits) {}
 
-	HANDLE Handle;
+	HANDLE iBits;
 };
 
 class Actor
@@ -967,8 +967,8 @@ struct DetectionLevels {
     short sSoundLevel;
 };
 struct CombatFlagsT {
-    int value;
-    bool IsSet(int bit) const { return ((unsigned)value >> bit) & 1; }
+    int Flags;
+    bool IsSet(int bit) const { return ((unsigned)Flags >> bit) & 1; }
 };
 struct CombatActor {
     unsigned hActor;
@@ -1129,7 +1129,7 @@ template <class T>
 class NiPointer {
 public:
     T* m_pObject;
-    T* m_pSecond;
+    T* pObject;
     NiPointer() : m_pObject(0) {}
     ~NiPointer() throw() {}
     operator T*() const throw() { return m_pObject; }
@@ -1144,7 +1144,7 @@ public:
 
 struct BSHandleRefObject {
     void** m_vtable;
-    volatile long m_refCount;
+    volatile long m_uiRefCount;
 };
 
 class TESObjectREFR {
@@ -1183,7 +1183,7 @@ extern Actor* pPlayer_2;
 static inline void ReleaseActor(Actor* apActor) throw()
 {
     BSHandleRefObject* pRef = &apActor->m_refObject;
-    long iRemaining = _InterlockedExchangeAdd(&pRef->m_refCount, -1) - 1;
+    long iRemaining = _InterlockedExchangeAdd(&pRef->m_uiRefCount, -1) - 1;
     if ((iRemaining & 0x3ff) == 0)
         ((void (*)(BSHandleRefObject*))pRef->m_vtable[1])(pRef);
 }
@@ -1204,7 +1204,7 @@ Actor* CombatGroup::FindClosestMemberToLocation(BGSWorldLocation const& arWorldL
         {
             NiPointer<Actor> spmember;
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hMember, spmember);
-            spmember.m_pSecond = spmember.m_pObject;
+            spmember.pObject = spmember.m_pObject;
             Actor* pMember = spmember.m_pObject;
             if (pMember) {
             if (pMember != apIgnoreMember && pMember != pPlayer_2 && pMember->IsInActiveCombat()) {
@@ -1332,34 +1332,34 @@ struct CombatGroup
     bool UpdateSearchArea();
 };
 
-struct StackObj20
+struct BGSWorldLocation
 {
-    float m0;
-    float m4;
-    float m8;
+    float Point_x;
+    float Point_y;
+    float Point_z;
     uint8_t padc[0x4];
-    void* m10;
+    void* pSpace;
 };
 
 
 void CombatGroup_UpdateSearchLocations(CombatGroup*);
 void CombatGroup_ComputeSearchArea(CombatGroup*);
-float BGSWorldLocation_GetDistanceSquared(StackObj20*, CombatGroup*, float);
+float BGSWorldLocation_GetDistanceSquared(BGSWorldLocation*, CombatGroup*, float);
 void CombatGroup_BuildSearchTeleportDoorArray(CombatGroup*);
 
 bool CombatGroup::UpdateSearchArea()
 {
-    StackObj20 oldCenter;
+    BGSWorldLocation oldCenter;
     CombatGroup_UpdateSearchLocations(this);
     float value2 = SearchCenter_Point_x;
     void* value3 = SearchCenter_pSpace;
     float value4 = SearchCenter_Point_z;
-    oldCenter.m10 = value3;
+    oldCenter.pSpace = value3;
     float foldRadius = fSearchRadius;
-    oldCenter.m0 = value2;
+    oldCenter.Point_x = value2;
     float value6 = SearchCenter_Point_y;
-    oldCenter.m4 = value6;
-    oldCenter.m8 = value4;
+    oldCenter.Point_y = value6;
+    oldCenter.Point_z = value4;
     CombatGroup_ComputeSearchArea(this);
     if (foldRadius > fSearchRadius + 128.0f ||
         foldRadius < fSearchRadius - 128.0f ||
@@ -1425,8 +1425,8 @@ public:
 class TESRace {
 public:
   char components[0x1a0];
-  unsigned flags;
-  bool TestFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+  unsigned Data_iFlags;
+  bool TestFlag(unsigned bit) const { return ((Data_iFlags >> bit) & 1) != 0; }
 };
 class Actor : public TESObjectREFR {
 public:
@@ -1723,8 +1723,8 @@ static inline bool IsWithinShareRange(const Actor* apMember, const Actor* asptar
 
 template <class T> struct CombatHandlePtr
 {
-    NiPointer<T> sp;
-    T* pPtr;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 // The null actor handle.
@@ -1749,9 +1749,9 @@ void CombatGroup::CalculateDetectionLevel(CombatTarget* apCombatTarget) const
     apCombatTarget->Flags.ClearFlag(0xc0000);
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget = apCombatTarget->hActor;
     CombatHandlePtr<Actor> spt;
-    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hTarget, spt.sp);
-    spt.pPtr = spt.sp.Get();
-    NiPointer<Actor>& sptarget = spt.sp;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hTarget, spt.spObject);
+    spt.pObject = spt.spObject.Get();
+    NiPointer<Actor>& sptarget = spt.spObject;
     if (sptarget)
     {
         for (unsigned int i = 0; i < MemberArray.size; ++i)
@@ -1759,9 +1759,9 @@ void CombatGroup::CalculateDetectionLevel(CombatTarget* apCombatTarget) const
             const CombatMember& rMember = this->MemberArray[i];
             BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hMember = rMember.hActor;
             CombatHandlePtr<Actor> spmember;
-            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hMember, spmember.sp);
-            spmember.pPtr = spmember.sp.Get();
-            Actor* const pMember = spmember.pPtr;
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hMember, spmember.spObject);
+            spmember.pObject = spmember.spObject.Get();
+            Actor* const pMember = spmember.pObject;
             if (pMember)
             {
                 if (Actor_GetProcessLevel(pMember) == PROCESS_TYPE_HIGH)
@@ -1845,13 +1845,13 @@ struct CombatTarget : CombatActor {
 };
 
 // src: PDB 1.10.155
-struct NiPointerActor {
+struct NiPointer_Actor {
     Actor* m_pObject;                   // 0x00
 };
 
 // src: PDB 1.10.155
 struct CombatHandlePtr {
-    NiPointerActor spObject;            // 0x00
+    NiPointer_Actor spObject;            // 0x00
     Actor* pObject;                     // 0x08
 };
 
@@ -1875,7 +1875,7 @@ struct CombatDialogueManager;
 extern Actor* pPlayer_2;
 extern CombatDialogueManager* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
 
-void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* apHandle, NiPointerActor* apOut);
+void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* apHandle, NiPointer_Actor* apOut);
 BGSWorldLocation* TESObjectREFR_GetWorldLocation(Actor* apRef, BGSWorldLocation* apLocation);
 void CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(CombatDialogueManager* apManager, Actor* apSpeaker, Actor* apTarget, int aiPriority,
                    int aiDialogueTopic, bool abUnknown, float afDuration);
@@ -1933,9 +1933,9 @@ class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
   void release() {
-    long remaining = _InterlockedDecrement(&references);
+    long remaining = _InterlockedDecrement(&m_uiRefCount);
     if ((remaining & 0x3ff) == 0)
       DeleteThis();
   }
@@ -1951,12 +1951,12 @@ struct SingleActor {
   Actor *ptr;
 };
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ActorHandle &, Actor *&) throw();
-struct CombatActorPtr {
-  Actor *actor;
-  explicit CombatActorPtr(Actor *value) : actor(value) {}
-  ~CombatActorPtr() {
-    if (actor)
-      actor->handleRef.release();
+struct CombatHandlePtr_Actor {
+  Actor *spObject;
+  explicit CombatHandlePtr_Actor(Actor *value) : spObject(value) {}
+  ~CombatHandlePtr_Actor() {
+    if (spObject)
+      spObject->handleRef.release();
   }
 };
 struct ResolvedActor {
@@ -1980,16 +1980,16 @@ public:
   DetectionLevels(short level = -1000)
       : sVisualLevel(level), sSoundLevel(level) {}
 };
-struct CombatFlags {
-  unsigned bits;
-  bool has(unsigned bit) const { return (bits >> bit) & 1; }
-  void clear(unsigned f) { bits &= ~f; }
-  void set(unsigned f) { bits |= f; }
+struct CombatFlagsT_int {
+  unsigned Flags;
+  bool has(unsigned bit) const { return (Flags >> bit) & 1; }
+  void clear(unsigned f) { Flags &= ~f; }
+  void set(unsigned f) { Flags |= f; }
 };
 struct CombatActor {
   ActorHandle hActor;
   float fWeightedDPS, fCombatStrength;
-  CombatFlags Flags;
+  CombatFlagsT_int Flags;
   void setFlag(unsigned flag, bool on) {
     if (on)
       Flags.set(flag);
@@ -2015,10 +2015,10 @@ template <class T> struct CombatArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 extern float AITimer_fTimer;
 struct AITimer {
-  float start, duration;
-  float Elapsed() const { return AITimer_fTimer - start; }
-  bool IsExpired() const { return Elapsed() >= duration; }
-  bool IsSet() const { return duration > -FLT_MAX; }
+  float fStartTime, fTargetTime;
+  float Elapsed() const { return AITimer_fTimer - fStartTime; }
+  bool IsExpired() const { return Elapsed() >= fTargetTime; }
+  bool IsSet() const { return fTargetTime > -FLT_MAX; }
 };
 class CombatGroup {
   unsigned uiGroupID, uiGroupNum;
@@ -2086,8 +2086,8 @@ void CombatGroup::UpdateStealthPoints() {
     } else if (pcombatTarget->Flags.has(17) &&
                pcombatTarget->fStealthPoints <
                    fCombatStealthPointMax.uValue.f) {
-      CombatActorPtr sptarget(ResolvedActor(pcombatTarget->hActor).actor);
-      Actor *targetActor = sptarget.actor;
+      CombatHandlePtr_Actor sptarget(ResolvedActor(pcombatTarget->hActor).actor);
+      Actor *targetActor = sptarget.spObject;
       Actor *pclosestMember = targetActor
                           ? FindClosestMemberToLocation(
                                 targetActor->GetWorldLocation(), 0, 1000000.0f)
@@ -2137,8 +2137,8 @@ void CombatGroup::UpdateStealthPoints() {
       target.fStealthPoints = Min(current + rate * elapsed, maximum);
     }
   }
-  StealthPointUpdateTimer.start = AITimer_fTimer;
-  StealthPointUpdateTimer.duration = 0.1f;
+  StealthPointUpdateTimer.fStartTime = AITimer_fTimer;
+  StealthPointUpdateTimer.fTargetTime = 0.1f;
 }
 }   // namespace ns_CombatGroup_UpdateStealthPoints
 

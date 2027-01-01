@@ -158,7 +158,7 @@ class NiObjectNET : public NiObject
 public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
-    NiExtraData** m_ppkExtraData;
+    NiExtraData** pExtra;
 };
 
 // src: PC_PDB_2019, NiAVObject layout
@@ -184,7 +184,7 @@ class NiNode : public NiAVObject
 {
 public:
     NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
-    unsigned int uiDirtyState;
+    unsigned int DirtyState;
     float fMeshLODFadeAmount;
 };
 
@@ -213,10 +213,10 @@ class BSFlattenedBoneRef
 {
 public:
     BSFlattenedBoneRef() {}
-    explicit BSFlattenedBoneRef(int boneIndex) : index(boneIndex) {}
+    explicit BSFlattenedBoneRef(int boneIndex) : iBone(boneIndex) {}
 
-    NiPointer<NiAVObject> object;
-    int index;
+    NiPointer<NiAVObject> spBaseObj;
+    int iBone;
 };
 
 // src: PC_PDB_2019, BSSkin member signature and BoundTransform type
@@ -229,8 +229,8 @@ namespace BSSkin
     public:
         bool GetFlattenedBoneReference(unsigned int index, BSFlattenedBoneRef& bone) const throw(); // Q14: No unwind state for the output reference.
 
-        BSTArray<NiAVObject*, BSTArrayHeapAllocator> bones;
-        BSTArray<BoundTransform, BSTArrayHeapAllocator> transforms;
+        BSTArray<NiAVObject*, BSTArrayHeapAllocator> BoneA;
+        BSTArray<BoundTransform, BSTArrayHeapAllocator> BoneTransA;
     };
 }
 
@@ -239,15 +239,15 @@ class BSShaderProperty : public NiProperty
 public:
     float fAlpha;
     int iLastRenderPassState;
-    uint64_t shaderFlags;
+    uint64_t ulFlags;
 };
 class BSGeometry : public NiAVObject
 {
 public:
-    NiBound modelBound;
+    NiBound kModelBound;
     NiPointer<NiProperty> alphaProperty;
     NiPointer<BSShaderProperty> shaderProperty;
-    NiPointer<BSSkin::Instance> skinInstance;
+    NiPointer<BSSkin::Instance> spSkinInstance;
 };
 
 extern const NiRTTI BSLightingShaderProperty_ms_RTTI;
@@ -275,11 +275,11 @@ public:
     struct BonePair
     {
         BSFlattenedBoneRef parent;
-        BSFlattenedBoneRef bone;
+        BSFlattenedBoneRef child;
     };
     struct EmissionSource
     {
-        NiPointer<BSGeometry> geometry;
+        NiPointer<BSGeometry> geom;
         BSTArray<BonePair, BSTArrayHeapAllocator> bones;
     };
 
@@ -305,25 +305,25 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* apObject, unsig
         BSShaderProperty* shader = pgeometry->shaderProperty.get();
         if (!shader || (shader->GetRTTI() != &BSLightingShaderProperty_ms_RTTI &&
                         (shader->GetRTTI() != &BSEffectShaderProperty_ms_RTTI ||
-                         (shader->shaderFlags & 0x4000000ull) <= 0)))
+                         (shader->ulFlags & 0x4000000ull) <= 0)))
             return;
 
         unsigned int sourceIndex = Objects.Add();
         EmissionSource& source = Objects[sourceIndex];
-        BSGeometry* previous = source.geometry.get();
+        BSGeometry* previous = source.geom.get();
         if (previous != pgeometry)
         {
             pgeometry->IncRefCount();
-            source.geometry.ReplaceRetained(pgeometry);
+            source.geom.ReplaceRetained(pgeometry);
             if (previous)
                 previous->DecRefCount();
         }
 
-        BSSkin::Instance* pskin = pgeometry->skinInstance.get();
+        BSSkin::Instance* pskin = pgeometry->spSkinInstance.get();
         if (!pskin)
             return;
 
-        unsigned int uiboneCount = pskin->transforms.GetSize();
+        unsigned int uiboneCount = pskin->BoneTransA.GetSize();
         if (!uiboneCount)
             return;
 
@@ -334,29 +334,29 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiAVObject* apObject, unsig
             BSFlattenedBoneRef parent;
             if (pskin->GetFlattenedBoneReference(uibone, bone))
             {
-                if (!bone.object.get())
+                if (!bone.spBaseObj.get())
                     continue;
 
                 bool hasParent;
-                if (bone.index >= 0)
+                if (bone.iBone >= 0)
                 {
-                    NiAVObject* boneObject = bone.object.get();
-                    parent.index = static_cast<BSFlattenedBoneTree*>(boneObject)
-                                       ->bones[bone.index].parentIndex;
+                    NiAVObject* boneObject = bone.spBaseObj.get();
+                    parent.iBone = static_cast<BSFlattenedBoneTree*>(boneObject)
+                                       ->bones[bone.iBone].parentIndex;
                     boneObject->IncRefCount();
-                    parent.object.ReplaceRetained(boneObject);
+                    parent.spBaseObj.ReplaceRetained(boneObject);
                     hasParent = true;
                 }
                 else
                 {
-                    NiNode* parentNode = bone.object.get()->m_pkParent;
-                    parent.index = -1;
+                    NiNode* parentNode = bone.spBaseObj.get()->m_pkParent;
+                    parent.iBone = -1;
                     if (parentNode)
                     {
                         parentNode->IncRefCount();
-                        parent.object.ReplaceRetained(parentNode);
+                        parent.spBaseObj.ReplaceRetained(parentNode);
                     }
-                    hasParent = parent.object.get() != nullptr;
+                    hasParent = parent.spBaseObj.get() != nullptr;
                 }
 
                 if (hasParent)
@@ -508,22 +508,22 @@ inline long AtomicDecrement(volatile long* v)
     return _InterlockedDecrement(v);
 }
 
-class Source;
+class NiAVObject;
 
 class Node
 {
 public:
     virtual void Slot00();
     virtual void DeleteThis() throw();
-    volatile long refCount;         // 0x08
+    volatile long m_uiRefCount;         // 0x08
     char pad0c[4];
     char payload[0x118];            // 0x10
-    Source** children;    // 0x128
+    NiAVObject** m_kChildren_m_pBase;    // 0x128
     char pad130[2];
-    uint16_t childCount;            // 0x132
+    uint16_t m_kChildren_m_usSize;            // 0x132
 };
 
-class Source
+class NiAVObject
 {
 public:
     virtual void Slot00();
@@ -533,15 +533,15 @@ public:
     virtual Node* IsNode();      // 0x20
 
     char pad08[0xf8];
-    void* field100;                         // 0x100
+    void* m_spCollisionObject;                         // 0x100
 };
 
-struct NodeHandle
+struct NiPointer_NiNode
 {
-    Node* node;
+    Node* m_pObject;
 };
 
-void NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_AddFirstEmpty(void* list, NodeHandle* handle) throw();
+void NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_AddFirstEmpty(void* list, NiPointer_NiNode* handle) throw();
 
 class BSParticleShaderCollisionEmitter
 {
@@ -550,13 +550,13 @@ public:
     virtual void DeleteThis();
     virtual void GetBoundsObject();
     virtual void Generate();
-    virtual void BSParticleShaderCollisionEmitter_CollectObjects(Source* source, uint16_t minDepth, uint16_t depth, bool (*filter)(void*));
+    virtual void BSParticleShaderCollisionEmitter_CollectObjects(NiAVObject* source, uint16_t minDepth, uint16_t depth, bool (*filter)(void*));
 
     char pad08[0xed8];
     char list[8];       // 0xee0
 };
 
-void BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter_CollectObjects(Source* source, uint16_t ausDepthLimit, uint16_t ausCurrentDepth, bool (*apFilterFn)(void*))
+void BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter_CollectObjects(NiAVObject* source, uint16_t ausDepthLimit, uint16_t ausCurrentDepth, bool (*apFilterFn)(void*))
 {
     if (!source)
         return;
@@ -565,19 +565,19 @@ void BSParticleShaderCollisionEmitter::BSParticleShaderCollisionEmitter_CollectO
     Node* node = source->IsNode();
     if (!node)
         return;
-    if (source->field100)
+    if (source->m_spCollisionObject)
     {
-        NodeHandle held;
-        held.node = node;
-        _InterlockedIncrement(&node->refCount);
+        NiPointer_NiNode held;
+        held.m_pObject = node;
+        _InterlockedIncrement(&node->m_uiRefCount);
         NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_AddFirstEmpty(list, &held);
-        if (AtomicDecrement(&node->refCount) == 0)
+        if (AtomicDecrement(&node->m_uiRefCount) == 0)
             node->DeleteThis();
     }
     if (apFilterFn && apFilterFn(node->payload))
         return;
-    for (uint32_t i = 0; i < node->childCount; ++i)
-        BSParticleShaderCollisionEmitter_CollectObjects(node->children[i], ausDepthLimit, ausCurrentDepth + 1, apFilterFn);
+    for (uint32_t i = 0; i < node->m_kChildren_m_usSize; ++i)
+        BSParticleShaderCollisionEmitter_CollectObjects(node->m_kChildren_m_pBase[i], ausDepthLimit, ausCurrentDepth + 1, apFilterFn);
 }
 }   // namespace ns_BSParticleShaderCollisionEmitter_CollectObjects
 
@@ -893,12 +893,12 @@ class EmissionSource {
 public:
     EmissionSource();
 
-    void* geometry;
-    BSTArray triangles;
+    void* geom;
+    BSTArray bones;
 };
 
 // src: modding community (Buffout 4 PDB)
-EmissionSource::EmissionSource() : geometry(0)
+EmissionSource::EmissionSource() : geom(0)
 {
 }
 }
@@ -908,20 +908,20 @@ EmissionSource::EmissionSource() : geometry(0)
 namespace ns_BSTArray_dtor_BSParticleShaderGeometryEmitter {
 struct Resource;
 struct ResourceEntry {
-    uint64_t key;
+    uint64_t parent_BaseRef_spBaseObj;
     void* context;
-    Resource* resource;
+    Resource* child_BaseRef_spBaseObj;
     void* auxiliary;
 };
 
 struct ResourceStorage {
-    ResourceEntry* entries;
-    uint32_t capacity;
+    ResourceEntry* pBuffer;
+    uint32_t iAllocSize;
 };
 
-struct ResourceArray {
+struct BSTArray_BSParticleShaderGeometryEmitter_BonePair {
     ResourceStorage storage;
-    uint32_t count;
+    uint32_t iSize;
 };
 
 void BSParticleShaderGeometryEmitter_BonePair_dtor(ResourceEntry*);
@@ -929,11 +929,11 @@ void BSTArrayHeapAllocator_Deallocate(ResourceStorage*);
 void BSTArrayBase_dtor(uint32_t*);
 void BSTArrayHeapAllocator_dtor(ResourceStorage*);
 
-void BSTArray_dtor_BSParticleShaderGeometryEmitter(ResourceArray* array)
+void BSTArray_dtor_BSParticleShaderGeometryEmitter(BSTArray_BSParticleShaderGeometryEmitter_BonePair* array)
 {
-    ResourceEntry* entry = array->storage.entries;
+    ResourceEntry* entry = array->storage.pBuffer;
     if (entry) {
-        const uint32_t count = array->count;
+        const uint32_t count = array->iSize;
         if (count) {
             size_t remaining = count;
             do {
@@ -942,9 +942,9 @@ void BSTArray_dtor_BSParticleShaderGeometryEmitter(ResourceArray* array)
             } while (--remaining);
         }
         BSTArrayHeapAllocator_Deallocate(&array->storage);
-        array->count = 0;
+        array->iSize = 0;
     }
-    BSTArrayBase_dtor(&array->count);
+    BSTArrayBase_dtor(&array->iSize);
     return BSTArrayHeapAllocator_dtor(&array->storage);
 }
 }   // namespace ns_BSTArray_dtor_BSParticleShaderGeometryEmitter
@@ -958,19 +958,19 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 
 // A holder whose reference-counted pointer sits at +0.
 struct BSFlattenedBoneSmartRef
 {
-	NiPointer<NiRefObject> m_object;  // 00
+	NiPointer<NiRefObject> BaseRef_spBaseObj;  // 00
 
 	void BSFlattenedBoneSmartRef_dtor();
 };
@@ -979,16 +979,16 @@ struct BSFlattenedBoneSmartRef
 // drops the reference, clears the pointer and runs the pointer's destructor).
 void BSFlattenedBoneSmartRef::BSFlattenedBoneSmartRef_dtor()
 {
-	NiRefObject* object = m_object.m_object;
+	NiRefObject* object = BaseRef_spBaseObj.m_pObject;
 	if (object) {
 		object->DecRefCount();
-		object = m_object.m_object;
+		object = BaseRef_spBaseObj.m_pObject;
 		if (object) {
-			m_object.m_object = 0;
+			BaseRef_spBaseObj.m_pObject = 0;
 			object->DecRefCount();
 		}
 	}
-	object = m_object.m_object;
+	object = BaseRef_spBaseObj.m_pObject;
 	if (object) {
 		object->DecRefCount();
 	}
@@ -1004,21 +1004,21 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 
 // An owner of two reference-counted pointers, at +0 and +0x10.
 struct BonePair
 {
-	NiPointer<NiRefObject> m_first;  // 00
+	NiPointer<NiRefObject> parent_BaseRef_spBaseObj;  // 00
 	void* m_unk08;  // 08
-	NiPointer<NiRefObject> m_second;  // 10
+	NiPointer<NiRefObject> child_BaseRef_spBaseObj;  // 10
 
 	void BSParticleShaderGeometryEmitter_BonePair_dtor();
 };
@@ -1027,29 +1027,29 @@ struct BonePair
 // held, then released once more (the same steps as BSFlattenedBoneSmartRef_dtor on each).
 void BonePair::BSParticleShaderGeometryEmitter_BonePair_dtor()
 {
-	NiRefObject* object = m_second.m_object;
+	NiRefObject* object = child_BaseRef_spBaseObj.m_pObject;
 	if (object) {
 		object->DecRefCount();
-		object = m_second.m_object;
+		object = child_BaseRef_spBaseObj.m_pObject;
 		if (object) {
-			m_second.m_object = 0;
+			child_BaseRef_spBaseObj.m_pObject = 0;
 			object->DecRefCount();
 		}
 	}
-	object = m_second.m_object;
+	object = child_BaseRef_spBaseObj.m_pObject;
 	if (object) {
 		object->DecRefCount();
 	}
-	object = m_first.m_object;
+	object = parent_BaseRef_spBaseObj.m_pObject;
 	if (object) {
 		object->DecRefCount();
-		object = m_first.m_object;
+		object = parent_BaseRef_spBaseObj.m_pObject;
 		if (object) {
-			m_first.m_object = 0;
+			parent_BaseRef_spBaseObj.m_pObject = 0;
 			object->DecRefCount();
 		}
 	}
-	object = m_first.m_object;
+	object = parent_BaseRef_spBaseObj.m_pObject;
 	if (object) {
 		object->DecRefCount();
 	}
@@ -1157,11 +1157,11 @@ public:
     unsigned int AddFirstEmpty(const T& element);
     T RemoveAt(unsigned int index);
 
-    T* base;               // +08
-    uint16_t maxSize;      // +10
-    uint16_t size;         // +12 (one past the last used slot)
-    uint16_t emptyCount;   // +14 (used slots)
-    uint16_t growBy;       // +16
+    T* m_pBase;               // +08
+    uint16_t m_usMaxSize;      // +10
+    uint16_t m_usSize;         // +12 (one past the last used slot)
+    uint16_t m_usESize;   // +14 (used slots)
+    uint16_t m_usGrowBy;       // +16
 };
 
 // Puts the element in the first empty slot, or at the end (growing the block); returns its index.
@@ -1172,16 +1172,16 @@ unsigned int NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode> > >::
     if (element == NiPointer<NiNode>(0)) {
         return 0xffffffff;
     }
-    for (uint16_t i = 0; i < size; i++) {
-        if (base[i] == NiPointer<NiNode>(0)) {
-            base[i] = element;
-            emptyCount++;
+    for (uint16_t i = 0; i < m_usSize; i++) {
+        if (m_pBase[i] == NiPointer<NiNode>(0)) {
+            m_pBase[i] = element;
+            m_usESize++;
             return i;
         }
     }
-    unsigned int index = size;
-    if (index >= maxSize) {
-        SetSize(index + growBy);
+    unsigned int index = m_usSize;
+    if (index >= m_usMaxSize) {
+        SetSize(index + m_usGrowBy);
     }
     SetAt(index, element);
     return index;
@@ -1229,21 +1229,21 @@ namespace ns_BSTArray_Clear_BSParticleShaderGeometryEmitter {
 extern "C" void BSParticleShaderGeometryEmitter_BonePair_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
 struct Elem {
-    uint64_t v0;
+    uint64_t parent_BaseRef_spBaseObj;
     uint64_t v1;
-    uint64_t v2;
+    uint64_t child_BaseRef_spBaseObj;
     uint64_t v3;
 };
-struct Arr {
-    Elem* data;
-    uint32_t cap;
+struct BSTArray_BSParticleShaderGeometryEmitter_BonePair {
+    Elem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk14;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BSTArray_Clear_BSParticleShaderGeometryEmitter(Arr* arr, bool abFreeMemory) {
-    Elem* p = arr->data;
+void BSTArray_Clear_BSParticleShaderGeometryEmitter(BSTArray_BSParticleShaderGeometryEmitter_BonePair* arr, bool abFreeMemory) {
+    Elem* p = arr->pBuffer;
     if (p) {
-        uint32_t n = arr->size;
+        uint32_t n = arr->iSize;
         if (n) {
             uint64_t cnt = n;
             do {
@@ -1255,7 +1255,7 @@ void BSTArray_Clear_BSParticleShaderGeometryEmitter(Arr* arr, bool abFreeMemory)
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
-        arr->size = 0;
+        arr->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_BSParticleShaderGeometryEmitter
@@ -1345,14 +1345,14 @@ void NiTNewInterface_NiPointer_NiNode_Deallocate(NiRefObject** items)
 namespace ns_BSTArray_DestructItems_BSParticleShaderGeometryEmitter {
 void BSParticleShaderGeometryEmitter_BonePair_dtor(void* entry);
 
-struct EntryArrayOwner
+struct BSTArray_BSParticleShaderGeometryEmitter_BonePair
 {
-    uint8_t* entries;
+    uint8_t* pBuffer;
 };
 
-void BSTArray_DestructItems_BSParticleShaderGeometryEmitter(EntryArrayOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_DestructItems_BSParticleShaderGeometryEmitter(BSTArray_BSParticleShaderGeometryEmitter_BonePair* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    uint8_t* entry = owner->entries + ((uint64_t)aiStartIndex << 5);
+    uint8_t* entry = owner->pBuffer + ((uint64_t)aiStartIndex << 5);
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSParticleShaderGeometryEmitter_BonePair_dtor(entry);
@@ -1497,7 +1497,7 @@ struct PartRecord
 struct PartOwner
 {
     uint8_t headerData[0x70];
-    NiMatrix3 world;          // 0x70
+    NiMatrix3 m_kWorld;          // 0x70
     uint8_t padb0[0x98];
     PartRecord* parts;        // 0x148
 };
@@ -1523,7 +1523,7 @@ const NiMatrix3* BSFlattenedBoneSmartRef::GetWorldRotate() const
             PartRecord* part = &owner->parts[BaseRef_iBone];
             return part->attached ? &part->attached->world : &part->local;
         }
-        return &owner->world;
+        return &owner->m_kWorld;
     }
     return &NiMatrix3_IDENTITY;
 }
@@ -1534,24 +1534,24 @@ const NiMatrix3* BSFlattenedBoneSmartRef::GetWorldRotate() const
 struct Rec {
     uint64_t unk00;   // 0x00
     uint64_t unk08;   // 0x08
-    uint64_t unk10;   // 0x10
-    uint64_t unk18;   // 0x18
-    uint64_t unk20;   // 0x20
+    uint64_t m_kName;   // 0x10
+    uint64_t m_spControllers;   // 0x18
+    uint64_t pExtra;   // 0x20
     uint64_t unk28;   // 0x28
-    uint64_t unk30;   // 0x30
-    uint64_t unk38;   // 0x38
-    uint64_t unk40;   // 0x40
-    uint64_t unk48;   // 0x48
-    uint64_t unk50;   // 0x50
-    uint64_t unk58;   // 0x58
+    uint64_t ulFlags;   // 0x30
+    uint64_t kRenderPassList;   // 0x38
+    uint64_t kDebugRenderPassList;   // 0x40
+    uint64_t pFadeNode;   // 0x48
+    uint64_t pEffectData;   // 0x50
+    uint64_t pMaterial;   // 0x58
     uint64_t unk60;   // 0x60
     uint64_t unk68;   // 0x68
-    uint8_t unk70;    // 0x70
+    uint8_t bWorldspace;    // 0x70
 };
 
 uint8_t BSParticleShaderProperty_GetWorldSpace(Rec* self)
 {
-    return self->unk70;
+    return self->bWorldspace;
 }
 
 // @f4 0x14284c1e0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.h:206
@@ -1602,7 +1602,7 @@ NiPoint3 const& BSFlattenedBoneSmartRef::GetWorldTranslate() const
 // @f4 0x14284c230  gamebryo/corelibs/nimain/BSFlattenedBoneTree.h:214
 struct Counted {
     char pad00[8];
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // Adds a reference to the object the holder points to, if any.
@@ -1610,7 +1610,7 @@ void BSFlattenedBoneSmartRef_IncRef(Counted** holder)
 {
     Counted* pobj = *holder;
     if (pobj) {
-        _InterlockedIncrement(&pobj->refCount);
+        _InterlockedIncrement(&pobj->m_uiRefCount);
     }
 }
 
@@ -1677,7 +1677,7 @@ extern "C" {
 	int atexit_atonexit(void (*)());
 }
 
-class NiTArrayNiNode
+class NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode
 {
 public:
 	void* vtable;
@@ -1691,7 +1691,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x14284c410
-void NiTArrayNiNode::SetAt(unsigned int uiIndex, const NiPointer<NiNode>& element)
+void NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode::SetAt(unsigned int uiIndex, const NiPointer<NiNode>& element)
 {
 	if (!(NiTArray_local_static_guard_NiNode & 1)) {
 		NiTArray_local_static_guard_NiNode |= 1;
@@ -1716,8 +1716,8 @@ void NiTArrayNiNode::SetAt(unsigned int uiIndex, const NiPointer<NiNode>& elemen
 struct StringArray
 {
     virtual ~StringArray();
-    char** data;
-    unsigned short capacity, size, occupied, growth;
+    char** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
     void NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetSize(unsigned int capacity);
     void NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt(unsigned int index, char* const& element);
     unsigned int NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAtGrow(unsigned int uiIndex, char* const& element);
@@ -1726,8 +1726,8 @@ struct StringArray
 // src: New Vegas growable array reference.
 unsigned int StringArray::NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAtGrow(unsigned int uiIndex, char* const& element)
 {
-    if (uiIndex >= capacity)
-        NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetSize(uiIndex + growth);
+    if (uiIndex >= m_usMaxSize)
+        NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetSize(uiIndex + m_usGrowBy);
     NiTArray_NiPointer_NiNode_NiTNewInterface_NiPointer_NiNode_SetAt(uiIndex, element);
     return uiIndex;
 }

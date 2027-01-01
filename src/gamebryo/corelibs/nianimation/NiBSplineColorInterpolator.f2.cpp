@@ -18,8 +18,8 @@ public:
     void* unk18;
     NiBSplineData* m_spData_m_pObject;
     NiBSplineBasisData* m_spBasisData_m_pObject;
-    NiColorA color;          // 30
-    uint32_t colorHandle;    // 40
+    NiColorA m_kColorAValue;          // 30
+    uint32_t m_kColorACPHandle;    // 40
 };
 
 bool NiBSplineInterpolator_IsEqual(NiBSplineColorInterpolator* interpolator, NiBSplineColorInterpolator* other);  // NiBSplineInterpolator::IsEqual
@@ -31,11 +31,11 @@ bool IsEqual(NiBSplineColorInterpolator* interpolator, NiBSplineColorInterpolato
     if (!NiBSplineInterpolator_IsEqual(interpolator, pkObject)) {
         return false;
     }
-    if (interpolator->color.r != pkObject->color.r || interpolator->color.g != pkObject->color.g ||
-        interpolator->color.b != pkObject->color.b || interpolator->color.a != pkObject->color.a) {
+    if (interpolator->m_kColorAValue.r != pkObject->m_kColorAValue.r || interpolator->m_kColorAValue.g != pkObject->m_kColorAValue.g ||
+        interpolator->m_kColorAValue.b != pkObject->m_kColorAValue.b || interpolator->m_kColorAValue.a != pkObject->m_kColorAValue.a) {
         return false;
     }
-    if (pkObject->colorHandle != interpolator->colorHandle) {
+    if (pkObject->m_kColorACPHandle != interpolator->m_kColorACPHandle) {
         return false;
     }
     return true;
@@ -49,31 +49,31 @@ struct Spline {
 struct Interpolator {
     virtual void slot0();
     void* field08;
-    float lastTime;
+    float m_fLastTime;
     int field14;
-    float startTime,endTime;
-    Spline* spline;
-    void* controlData;
-    Color cached;
-    unsigned int startIndex;
+    float m_fStartTime,m_fEndTime;
+    Spline* m_spData;
+    void* m_spBasisData;
+    Color m_kColorAValue;
+    unsigned int m_kColorACPHandle;
 
 
     bool NiBSplineColorInterpolator_Update_NiColorA(float time,void* object,Color* output);
 };
 bool Interpolator::NiBSplineColorInterpolator_Update_NiColorA(float fTime,void*,Color* kValue)
 {
-    if(lastTime==fTime){*kValue=cached;return true;}
-    if(startIndex!=0xffff) {
+    if(m_fLastTime==fTime){*kValue=m_kColorAValue;return true;}
+    if(m_kColorACPHandle!=0xffff) {
         Color afValues;
         Color sampled;
-        spline->NiBSplineData_GetValueDegree3((fTime-startTime)/(endTime-startTime),&afValues,4,controlData,startIndex);
+        m_spData->NiBSplineData_GetValueDegree3((fTime-m_fStartTime)/(m_fEndTime-m_fStartTime),&afValues,4,m_spBasisData,m_kColorACPHandle);
         sampled.r=afValues.r;
         sampled.g=afValues.g;
         sampled.b=afValues.b;
         sampled.a=afValues.a;
-        cached=sampled;
+        m_kColorAValue=sampled;
     }
-    *kValue=cached;
-    lastTime=fTime;
+    *kValue=m_kColorAValue;
+    m_fLastTime=fTime;
     return true;
 }

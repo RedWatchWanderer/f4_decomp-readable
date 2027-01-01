@@ -14,7 +14,7 @@ namespace GFx {
 template <class Container>
 class PathDataDecoder {
 public:
-    const Container* pData;
+    const Container* Data;
 
     struct EdgeReader {
         const Container* pData;
@@ -62,7 +62,7 @@ typedef Scaleform::GFx::PathDataDecoder<Scaleform::ArrayPagedLH_POD<unsigned cha
 void Scaleform::GFx::GlyphPathIterator<Scaleform::ArrayPagedLH_POD<unsigned char,12,256,261> >::StartGlyph(unsigned int pos)
 {
     ReadBounds(pos);
-    DecoderType::EdgeReader reader(Data.pData);
+    DecoderType::EdgeReader reader(Data.Data);
     Pos += reader.ReadUInt15(Pos, &NumContours);
     readPathHeader();
 }

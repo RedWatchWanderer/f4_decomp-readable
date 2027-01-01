@@ -49,14 +49,14 @@ namespace ns_BGSBipedObjectForm_ctor {
 struct BGSBipedObjectForm
 {
 	void** pVtable;
-	volatile unsigned int u8;
+	volatile unsigned int bipedModelData;
 };
 extern void* BGSBipedObjectForm_vftable[];
 
 BGSBipedObjectForm* BGSBipedObjectForm_ctor(BGSBipedObjectForm* apThis)
 {
 	apThis->pVtable = BGSBipedObjectForm_vftable;
-	apThis->u8 = 0;
+	apThis->bipedModelData = 0;
 	return apThis;
 }
 }   // namespace ns_BGSBipedObjectForm_ctor
@@ -129,7 +129,7 @@ void BGSBipedObjectForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
 struct MaskHolder
 {
 	void* unk00;          // 00
-	unsigned int m_mask;  // 08
+	unsigned int bipedModelData;  // 08
 
 	bool BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder& apOtherBiped) const;
 };
@@ -137,14 +137,14 @@ struct MaskHolder
 // True when the two masks share a bit.
 bool MaskHolder::BGSBipedObjectForm_FillsMatchingBipedSlots(const MaskHolder& apOtherBiped) const
 {
-	return (m_mask & apOtherBiped.m_mask) != 0;
+	return (bipedModelData & apOtherBiped.bipedModelData) != 0;
 }
 
 // @f4 0x140138aa0  shared/formcomponents/BGSBipedObjectForm.cpp:131
 // A 32-bit set at +0x08.  src: reasoned name
 struct BitSet {
     char unknown000[8];
-    uint32_t bits;
+    uint32_t bipedModelData;
 
     bool BGSBipedObjectForm_FillsBipedSlot(int aeBipedSlot) const;
 };
@@ -153,7 +153,7 @@ bool BitSet::BGSBipedObjectForm_FillsBipedSlot(int aeBipedSlot) const
 {
     if (aeBipedSlot >= 32)
         return false;
-    return (bits & (1 << aeBipedSlot)) ? true : false;
+    return (bipedModelData & (1 << aeBipedSlot)) ? true : false;
 }
 
 // @f4 0x140138ac0  shared/formcomponents/BGSBipedObjectForm.cpp:143

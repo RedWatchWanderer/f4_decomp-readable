@@ -18,7 +18,7 @@ struct hkArrayFloat
 {
 	float* m_data;
 	int m_size;
-	int m_capacity;
+	int m_capacityAndFlags;
 };
 
 struct hknpVehicleTransmission
@@ -50,7 +50,7 @@ public:
 	struct WheelInfo
 	{
 		char m_reserved0[0xa4];
-		float m_angularVelocity;
+		float m_noSlipIdealSpinVelocity;
 		char m_reserved1[0xc0 - 0xa8];
 	};
 
@@ -58,9 +58,9 @@ public:
 	hknpWorld* m_world;
 	hknpVehicleData* m_data;
 	char m_reserved1[128 - 48];
-	WheelInfo* m_wheelsInfoData;
-	int m_wheelsInfoSize;
-	int m_wheelsInfoCapacity;
+	WheelInfo* m_wheelsInfo_m_data;
+	int m_wheelsInfo_m_size;
+	int m_wheelsInfo_m_capacityAndFlags;
 	char m_reserved2[288 - 144];
 };
 
@@ -95,7 +95,7 @@ float hknpVehicleDefaultTransmission::calcTransmissionRPM(hknpVehicleInstance co
 	float rpm = 0.0f;
 	for (int i = 0; i < numWheels; ++i)
 	{
-		rpm += vehicle->m_wheelsInfoData[i].m_angularVelocity * sec_min * rev_rad * m_wheelsTorqueRatio.m_data[i];
+		rpm += vehicle->m_wheelsInfo_m_data[i].m_noSlipIdealSpinVelocity * sec_min * rev_rad * m_wheelsTorqueRatio.m_data[i];
 	}
 
 	float gearRatio = calcGearRatio(vehicle, transmissionOut);

@@ -121,37 +121,37 @@ public:
 class ChunkQueue : private BSTObjectArenaScrapAllocBase {
 public:
     struct Page {
-        int entries[32];
-        Page *next;
+        int cBuffer[32];
+        Page *pNext;
     };
-    Page *head;
-    Page **next;
-    Page *tail;
-    Page *freePages;
-    int *endPos;
-    int *beginPos;
+    Page *pHead;
+    Page **ppTail;
+    Page *pCurr;
+    Page *pAvail;
+    int *pCurrAddPos;
+    int *pCurrHeadPos;
     unsigned size;
-    ChunkQueue() : head(0), next(&head), tail(0), freePages(0), endPos(0), beginPos(0), size(0) {}
+    ChunkQueue() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), size(0) {}
     ~ChunkQueue();
     struct Iterator {
         int *value;
         Page *page;
         Iterator(int *apValue, Page *apPage) : value(apValue), page(apPage) {}
         void advance() {
-            if (++value >= page->entries + 32) {
-                page = page->next;
+            if (++value >= page->cBuffer + 32) {
+                page = page->pNext;
                 if (page)
-                    value = page->entries;
+                    value = page->cBuffer;
             }
         }
     };
     Iterator end() const {
-        int *current = endPos;
-        if (tail && current >= tail->entries + 32 && tail->next)
-            current = tail->next->entries;
+        int *current = pCurrAddPos;
+        if (pCurr && current >= pCurr->cBuffer + 32 && pCurr->pNext)
+            current = pCurr->pNext->cBuffer;
         return Iterator(current, 0);
     }
-    Iterator begin() const { return beginPos == endPos ? end() : Iterator(head ? beginPos : 0, head); }
+    Iterator begin() const { return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead); }
     __forceinline bool Contains(int aeLimb) const {
         Iterator it = begin();
         Iterator last = end();

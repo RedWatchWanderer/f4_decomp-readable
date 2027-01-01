@@ -22,7 +22,7 @@ namespace ns_DynamicNavmesh_UpdateNavmeshZBoundsForXYRange {
 template <class T> inline T NiMin(T a, T b) { return a < b ? a : b; }
 template <class T> inline T NiMax(T a, T b) { return a > b ? a : b; }
 
-struct NavMeshVertex
+struct BSNavmeshVertex
 {
     NiPoint3 Location;
 };
@@ -30,13 +30,13 @@ struct NavMeshVertex
 class NavMesh
 {
 public:
-    NavMeshVertex* VerticesBegin() { return uiNumVertices == 0 ? 0 : pVertices; }
-    NavMeshVertex* VerticesEnd() { return uiNumVertices == 0 ? 0 : pVertices + uiNumVertices; }
+    BSNavmeshVertex* VerticesBegin() { return Vertices_iSize == 0 ? 0 : Vertices_pBuffer; }
+    BSNavmeshVertex* VerticesEnd() { return Vertices_iSize == 0 ? 0 : Vertices_pBuffer + Vertices_iSize; }
 
     char pad00[0x38];
-    NavMeshVertex* pVertices;           // 0x38 (BSTArray<NavMeshVertex> data)
+    BSNavmeshVertex* Vertices_pBuffer;           // 0x38 (BSTArray<NavMeshVertex> data)
     char pad40[0x48 - 0x40];
-    uint32_t uiNumVertices;             // 0x48 (BSTArray<NavMeshVertex> size)
+    uint32_t Vertices_iSize;             // 0x48 (BSTArray<NavMeshVertex> size)
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -64,8 +64,8 @@ bool DynamicNavmesh::UpdateNavmeshZBoundsForXYRange(const BSTSmartPointer<NavMes
     NavMesh* pNavmesh = arspNavmesh.pPtr;
     arINOUTMinBounds.z = 3.402823466e+38f;
     arINOUTMaxBounds.z = -3.402823466e+38f;
-    NavMeshVertex* pIter = pNavmesh->VerticesBegin();
-    NavMeshVertex* pEnd = pNavmesh->VerticesEnd();
+    BSNavmeshVertex* pIter = pNavmesh->VerticesBegin();
+    BSNavmeshVertex* pEnd = pNavmesh->VerticesEnd();
     for (; pIter != pEnd; ++pIter)
     {
         if (!(pIter->Location.x >= arINOUTMinBounds.x) || pIter->Location.x > arINOUTMaxBounds.x
@@ -100,7 +100,7 @@ struct NavmeshEntry {
 // Reasoned layout: the dynamic navmesh owner with its entry array at +0xA8.
 struct OperationRecord {
     uint8_t pad00[0xa8];
-    BSTArray<NavmeshEntry*, BSTArrayHeapAllocator> Entries;  // A8
+    BSTArray<NavmeshEntry*, BSTArrayHeapAllocator> spUndercutObstaclesA;  // A8
 };
 
 // Reasoned layout: the closure (captures the owner).
@@ -113,7 +113,7 @@ struct NavmeshInjection {
 float NavmeshInjection::GetMinHeight() const
 {
     float fMin = FLT_MAX;
-    BSTArray<NavmeshEntry*, BSTArrayHeapAllocator>& rEntries = pParentRecord->Entries;
+    BSTArray<NavmeshEntry*, BSTArrayHeapAllocator>& rEntries = pParentRecord->spUndercutObstaclesA;
     auto current = rEntries.begin();
     const auto last = rEntries.end();
     for (; current != last; ++current) {
@@ -149,8 +149,8 @@ struct BSNavmeshTriangle {
 class BSNavmesh {
 public:
     char meshHeader[0x10];
-    BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> vertices;
-    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> triangles;
+    BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
+    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
 };
 
 struct BSFastNavmeshTriHandle {
@@ -159,14 +159,14 @@ struct BSFastNavmeshTriHandle {
 };
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int edge;
+    int iEdgeIndex;
     void GetVertices(const BSNavmesh* mesh, NiPoint3& first, NiPoint3& second) const {
         const BSNavmeshTriangle& tri =
-            static_cast<const BSNavmeshTriangle*>(mesh->triangles.QBuffer())[triangle];
-        unsigned i = static_cast<unsigned>(edge), j = (edge + 1) % 3;
+            static_cast<const BSNavmeshTriangle*>(mesh->Triangles.QBuffer())[triangle];
+        unsigned i = static_cast<unsigned>(iEdgeIndex), j = (iEdgeIndex + 1) % 3;
         unsigned a = tri.vertices[i], b = tri.vertices[j];
         const BSNavmeshVertex* verts =
-            static_cast<const BSNavmeshVertex*>(mesh->vertices.QBuffer());
+            static_cast<const BSNavmeshVertex*>(mesh->Vertices.QBuffer());
         first = verts[a].location;
         second = verts[b].location;
     }
@@ -293,12 +293,12 @@ struct ValidPortalLink
     struct Edge
     {
         BSFastNavmeshVertHandle Tri;
-        unsigned int uiEdge;
+        unsigned int iEdgeIndex;
     };
 
     Edge EdgeA;
     Edge EdgeB;
-    float fScore;
+    float Score;
 
     float CalculateScore();
 };
@@ -308,18 +308,18 @@ float ValidPortalLink::CalculateScore()
 {
     BSNavmesh* pMeshA = EdgeA.Tri.pNavMesh;
     BSNavmesh* pMeshB = EdgeB.Tri.pNavMesh;
-    fScore = -FLT_MAX;
+    Score = -FLT_MAX;
     if (pMeshA && pMeshB)
     {
         const BSNavmeshTriangle* pTriA = &pMeshA->Triangles.pBlock[EdgeA.Tri.usTriangle];
         const BSNavmeshTriangle* pTriB = &pMeshB->Triangles.pBlock[EdgeB.Tri.usTriangle];
         if (pTriA && pTriB)
         {
-            unsigned int uiNextEdgeA = (int)(EdgeA.uiEdge + 1) % 3;
-            const NiPoint3* pA0 = &pMeshA->Vertices.pBlock[pTriA->Vertices[EdgeA.uiEdge]];
+            unsigned int uiNextEdgeA = (int)(EdgeA.iEdgeIndex + 1) % 3;
+            const NiPoint3* pA0 = &pMeshA->Vertices.pBlock[pTriA->Vertices[EdgeA.iEdgeIndex]];
             const NiPoint3* pA1 = &pMeshA->Vertices.pBlock[pTriA->Vertices[uiNextEdgeA]];
-            unsigned int uiNextEdgeB = (int)(EdgeB.uiEdge + 1) % 3;
-            const NiPoint3* pB0 = &pMeshB->Vertices.pBlock[pTriB->Vertices[EdgeB.uiEdge]];
+            unsigned int uiNextEdgeB = (int)(EdgeB.iEdgeIndex + 1) % 3;
+            const NiPoint3* pB0 = &pMeshB->Vertices.pBlock[pTriB->Vertices[EdgeB.iEdgeIndex]];
             const NiPoint3* pB1 = &pMeshB->Vertices.pBlock[pTriB->Vertices[uiNextEdgeB]];
             if (pA0 && pA1 && pB0 && pB1)
             {
@@ -351,7 +351,7 @@ float ValidPortalLink::CalculateScore()
 
                 if (fLengthDelta > 256.0f || fDistance > 64.0f)
                 {
-                    fScore = -FLT_MAX;
+                    Score = -FLT_MAX;
                 }
                 else
                 {
@@ -359,12 +359,12 @@ float ValidPortalLink::CalculateScore()
                     if (fLengthScore < 0.0f)
                         fLengthScore = 0.0f;
                     float fDistanceScore = 64.0f - fDistance;
-                    fScore = fAlignment * 512.0f + fLengthScore + (fDistanceScore < 0.0f ? 0.0f : fDistanceScore);
+                    Score = fAlignment * 512.0f + fLengthScore + (fDistanceScore < 0.0f ? 0.0f : fDistanceScore);
                 }
             }
         }
     }
-    return fScore;
+    return Score;
 }
 }   // namespace ns_DynamicNavmesh_BuildThread_ConnectExternalPortals_ValidPortalLink_CalculateScore
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

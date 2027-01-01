@@ -175,7 +175,7 @@ TESWaterForm::TESWaterForm()
 struct ScrapBuffer
 {
     ScrapBuffer(uint32_t a_size) :
-        size(a_size)
+        uiSize(a_size)
     {
         BSStreamer_ScrapAllocator_Allocate();
     }
@@ -184,8 +184,8 @@ struct ScrapBuffer
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
-    uint32_t size;   // 08
+    void* BufferA;      // 00
+    uint32_t uiSize;   // 08
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
@@ -196,7 +196,7 @@ struct VersionedBuffer
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
@@ -206,9 +206,9 @@ void WaterShaderData_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 bool TESFile_GetChunkDataStructStream_WaterShaderData(SaveSource* a_source, void* a_target)
 {
     VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
         WaterShaderData_LoadFrom(a_target, &buffer);
     }

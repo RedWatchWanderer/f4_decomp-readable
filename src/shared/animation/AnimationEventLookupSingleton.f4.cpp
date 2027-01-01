@@ -299,7 +299,7 @@ struct ImportantEventData
 {
 	BSFixedString EventName;                                                // 00
 	BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8> > PayloadA;      // 08
-	bool bEnabled;                                                          // 20
+	bool bMotionDriven;                                                          // 20
 };
 
 template <>
@@ -349,7 +349,7 @@ bool ReadInformationForBehaviorHelper(BSResourceNiBinaryStream& arFileToReadFrom
 		ImportantEventData& rEvent = arDataRead.ImportantEventA[uiIndex];
 
 		arFileToReadFrom.GetLine(indata, 512, '\n');
-		rEvent.bEnabled = atoi(indata) > 0;
+		rEvent.bMotionDriven = atoi(indata) > 0;
 
 		arFileToReadFrom.GetLine(indata, 512, '\n');
 		int iPayloadCount = indata[0] == 0 ? 0 : atoi(indata);
@@ -505,7 +505,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other);
 
-    const char* data;
+    const char* pData;
 };
 
 // The allocator of a BSTSmallArray with 8 bytes of local storage: the top bit of the capacity says the items sit in
@@ -529,31 +529,31 @@ struct Unknown_Functor {
 };
 
 // A BSTSmallArray<BSFixedString, 1>.
-struct Unknown_Array {
+struct BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8 {
     BSFixedString* Data()
     {
         BSFixedString* items;
-        if (allocator.capacity & 0x80000000) {
-            items = reinterpret_cast<BSFixedString*>(&allocator.local);
+        if (ExtendedBuffer.capacity & 0x80000000) {
+            items = reinterpret_cast<BSFixedString*>(&ExtendedBuffer.local);
         } else {
-            items = static_cast<BSFixedString*>(allocator.data);
+            items = static_cast<BSFixedString*>(ExtendedBuffer.data);
         }
         return items;
     }
 
     uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add(const BSFixedString& string);
 
-    Unknown_Allocator allocator;
+    Unknown_Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
 // Appends a copy of string; returns its index, or -1 when there is no room.
-uint32_t Unknown_Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add(const BSFixedString& aValue)
+uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add(const BSFixedString& aValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
-    functor.allocator = &allocator;
-    uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, sizeof(BSFixedString));
+    functor.allocator = &ExtendedBuffer;
+    uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), ExtendedBuffer.capacity & 0x7fffffff, sizeof(BSFixedString));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != 0xffffffff) {
         new (&Data()[iindex]) BSFixedString(aValue);

@@ -7,9 +7,9 @@ struct StateMachineInfo {
 inline void* operator new(size_t, void* p) throw() { return p; }
 
 struct LocalHkArray {
-    StateMachineInfo* data;
-    int size;
-    int capacityAndFlags;
+    StateMachineInfo* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 
     void hkArrayBase_hkbBehaviorGraph_StateMachineInfo_pushBack(void* allocator, const StateMachineInfo* value);
 };
@@ -17,8 +17,8 @@ struct LocalHkArray {
 void hkArrayUtil_reserveMore(void* allocator, void* array, int elemSize);
 
 void LocalHkArray::hkArrayBase_hkbBehaviorGraph_StateMachineInfo_pushBack(void* alloc, const StateMachineInfo* t) {
-    if (size == (capacityAndFlags & 0x3fffffff))
+    if (m_size == (m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, this, 0x30);
-    new (&data[size]) StateMachineInfo(*t);
-    ++size;
+    new (&m_data[m_size]) StateMachineInfo(*t);
+    ++m_size;
 }

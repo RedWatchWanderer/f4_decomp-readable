@@ -13,15 +13,15 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    int m18; // +0x18
+    int m_type; // +0x18
     uint8_t pad1c[0x4];
-    void* m20; // +0x20
-    int m28; // +0x28
-    unsigned int m2c; // +0x2c
+    void* m_blendEntries_m_data; // +0x20
+    int m_blendEntries_m_size; // +0x28
+    unsigned int m_blendEntries_m_capacityAndFlags; // +0x2c
 };
 
 extern unsigned char hclOperator_vftable[];
@@ -31,14 +31,14 @@ void hkStringPtr_operator_assign_char(void*, const char*);
 
 void* hclBlendSomeVerticesOperator_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclOperator_vftable;
     hkStringPtr_ctor_char(&apArg1->m10, 0);
-    (&apArg1->m18)[0] = 0xa;
+    (&apArg1->m_type)[0] = 0xa;
     apArg1->m0 = hclBlendSomeVerticesOperator_vftable;
-    apArg1->m2c = 0x80000000;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
+    apArg1->m_blendEntries_m_capacityAndFlags = 0x80000000;
+    apArg1->m_blendEntries_m_data = 0;
+    apArg1->m_blendEntries_m_size = 0;
     hkStringPtr_operator_assign_char(&apArg1->m10, "Blend Some Vertices");
     return apArg1;
 }
@@ -65,14 +65,14 @@ struct Owner
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
     uint64_t unk18;
-    uint16_t* values;
-    int count;
-    uint32_t unk2c;
-    uint32_t field30;
-    uint32_t field34;
-    uint32_t field38;
+    uint16_t* m_blendEntries_m_data;
+    int m_blendEntries_m_size;
+    uint32_t m_blendEntries_m_capacityAndFlags;
+    uint32_t m_bufferIdx_A;
+    uint32_t m_bufferIdx_B;
+    uint32_t m_bufferIdx_C;
 };
 
 void hclBufferUsageTracker_flagVertexRead(void* context, uint32_t a, uint32_t b, uint8_t flag);
@@ -80,12 +80,12 @@ void hclBufferUsageTracker_flagVertexWritten(Context*,int,uint32_t,int);
 
 void hclBlendSomeVerticesOperator_getBufferUsage(Owner* owner, void* context)
 {
-    for (int index = 0; index < owner->count; ++index)
+    for (int index = 0; index < owner->m_blendEntries_m_size; ++index)
     {
-        uint16_t value = *(uint16_t*)((uintptr_t)(index * 8) + (uintptr_t)owner->values);
-        hclBufferUsageTracker_flagVertexRead(context, owner->field30, value, 0);
-        hclBufferUsageTracker_flagVertexRead(context, owner->field34, value, 0);
-        hclBufferUsageTracker_flagVertexWritten((Context*)context, owner->field38, value, 0);
+        uint16_t value = *(uint16_t*)((uintptr_t)(index * 8) + (uintptr_t)owner->m_blendEntries_m_data);
+        hclBufferUsageTracker_flagVertexRead(context, owner->m_bufferIdx_A, value, 0);
+        hclBufferUsageTracker_flagVertexRead(context, owner->m_bufferIdx_B, value, 0);
+        hclBufferUsageTracker_flagVertexWritten((Context*)context, owner->m_bufferIdx_C, value, 0);
     }
 }
 

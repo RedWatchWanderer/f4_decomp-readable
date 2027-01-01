@@ -11,19 +11,19 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    unsigned short m10; // +0x10
-    unsigned short m12; // +0x12
+    void* pFirstPage; // +0x0
+    void* pLastPage; // +0x8
+    unsigned short FreeBytes; // +0x10
+    unsigned short DefaultPageSize; // +0x12
 };
 
 
 Object* Scaleform_GFx_PathAllocator_ctor(Object* apArg1, unsigned short apArg2)
 {
-    apArg1->m12 = apArg2;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
+    apArg1->DefaultPageSize = apArg2;
+    apArg1->pFirstPage = 0;
+    apArg1->pLastPage = 0;
+    apArg1->FreeBytes = 0;
     return apArg1;
 }
 
@@ -33,9 +33,9 @@ class MemoryHeap;
 
 struct PathAllocator
 {
-    void* head;
-    void* unk08;
-    uint16_t unk10;
+    void* pFirstPage;
+    void* pLastPage;
+    uint16_t FreeBytes;
 };
 
 class MemoryHeap
@@ -60,7 +60,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_PathAllocator_dtor(PathAllocator* list)
 {
-    void* item = list->head;
+    void* item = list->pFirstPage;
     if (item != 0)
     {
         do
@@ -70,9 +70,9 @@ void Scaleform_GFx_PathAllocator_dtor(PathAllocator* list)
             item = next;
         } while (item != 0);
     }
-    list->head = 0;
-    list->unk08 = 0;
-    list->unk10 = 0;
+    list->pFirstPage = 0;
+    list->pLastPage = 0;
+    list->FreeBytes = 0;
 }
 }   // namespace ns_Scaleform_GFx_PathAllocator_dtor
 
@@ -113,7 +113,7 @@ public:
     struct Page
     {
         Page* pNext;
-        unsigned long UsedBytes;
+        unsigned long PageSize;
         unsigned char Data[1];
     };
 
@@ -152,12 +152,12 @@ unsigned char* PathAllocator::AllocMemoryBlock(unsigned long sizeForCurrentPage,
             return 0;
 
         pPage->pNext = 0;
-        pPage->UsedBytes = pageSize;
+        pPage->PageSize = pageSize;
 
         if (pLastPage)
         {
             pLastPage->pNext = pPage;
-            pLastPage->UsedBytes -= FreeBytes;
+            pLastPage->PageSize -= FreeBytes;
         }
 
         pLastPage = pPage;
@@ -167,7 +167,7 @@ unsigned char* PathAllocator::AllocMemoryBlock(unsigned long sizeForCurrentPage,
         freeBytes = pageSize;
     }
 
-    unsigned char* pResult = pLastPage->Data + ((unsigned __int64)pLastPage->UsedBytes - freeBytes);
+    unsigned char* pResult = pLastPage->Data + ((unsigned __int64)pLastPage->PageSize - freeBytes);
     FreeBytes = (unsigned short)(freeBytes - usedBytes);
 
     return pResult;

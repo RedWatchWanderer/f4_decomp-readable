@@ -6,10 +6,10 @@
 // @f4 0x1401e2570  shared/misc/OldScreenEffectControl.cpp:49
 struct OldScreenEffectControl {
     NiPoint2 UVOffset;
-    float impulseOutput, scale, phase, phaseRate, waveAmplitude, waveFrequency;
-    float shortMin, shortMax, longMin, longMax, extraFrequency, extraBias;
-    float intervalMin, intervalMax, reserved, impulse, decay, waveTime;
-    float interval, toggleTime, delay, amplitude, duration, delayRate, elapsed;
+    float fBurstAmount, fBrightness, fVScanState, fVScanRate, fPulseIntensity, fPulseRate;
+    float fFlickerMinDelay, fFlickerMaxDelay, fFlickerMinDuration, fFlickerMaxDuration, fFlickerFrequency, fFlickerBrightness;
+    float fVScanDelayMin, fVScanDelayMax, reserved, fBurstState, fBurstFadeRate, fShudderState;
+    float fVScanDelay, fFlickerDelay, fVHoldState, fShudderScale, fShudderLength, fVHoldRate, fTime;
     bool bFlickering;
     void Update();
 };
@@ -20,52 +20,52 @@ extern float BSNoise1D_Noise(float angle);
 
 void OldScreenEffectControl::Update() {
     const float fseconds = appTimer_fRealTimeDelta;
-    elapsed += fseconds;
-    if (impulse > 0.0f)
-        impulse -= fseconds * decay;
-    if (impulse < 0.0f)
-        impulse = 0.0f;
-    if (interval <= 0.0f) {
-        interval = BSRandom_Float(intervalMin, intervalMax);
-        phase = -0.5f;
+    fTime += fseconds;
+    if (fBurstState > 0.0f)
+        fBurstState -= fseconds * fBurstFadeRate;
+    if (fBurstState < 0.0f)
+        fBurstState = 0.0f;
+    if (fVScanDelay <= 0.0f) {
+        fVScanDelay = BSRandom_Float(fVScanDelayMin, fVScanDelayMax);
+        fVScanState = -0.5f;
     }
-    if (phase >= -0.5f) {
-        phase += fseconds * phaseRate;
-        if (phase > 1.5f)
-            phase = -1.0f;
+    if (fVScanState >= -0.5f) {
+        fVScanState += fseconds * fVScanRate;
+        if (fVScanState > 1.5f)
+            fVScanState = -1.0f;
     } else {
-        interval -= fseconds;
+        fVScanDelay -= fseconds;
     }
-    toggleTime -= fseconds;
-    if (toggleTime <= 0.0f) {
+    fFlickerDelay -= fseconds;
+    if (fFlickerDelay <= 0.0f) {
         bFlickering = !bFlickering;
-        toggleTime = bFlickering ? BSRandom_Float(longMin, longMax)
-                                              : BSRandom_Float(shortMin, shortMax);
+        fFlickerDelay = bFlickering ? BSRandom_Float(fFlickerMinDuration, fFlickerMaxDuration)
+                                              : BSRandom_Float(fFlickerMinDelay, fFlickerMaxDelay);
         if (!bFlickering && BSRandom_Float0To1() < 0.15f) {
-            impulse = 0.25f;
-            decay = 2.0f;
+            fBurstState = 0.25f;
+            fBurstFadeRate = 2.0f;
         }
     }
-    if (waveTime >= 0.0f)
-        waveTime += fseconds * 64.0f;
-    if (waveTime >= duration)
-        waveTime = -1.0f;
-    if (delay > 0.0f) {
-        delay -= fseconds * delayRate;
-        if (delay <= 0.0f) {
-            waveTime = 0.0f;
-            amplitude = 0.2f;
-            duration = 16.0f;
-            delay = 0.0f;
+    if (fShudderState >= 0.0f)
+        fShudderState += fseconds * 64.0f;
+    if (fShudderState >= fShudderLength)
+        fShudderState = -1.0f;
+    if (fVHoldState > 0.0f) {
+        fVHoldState -= fseconds * fVHoldRate;
+        if (fVHoldState <= 0.0f) {
+            fShudderState = 0.0f;
+            fShudderScale = 0.2f;
+            fShudderLength = 16.0f;
+            fVHoldState = 0.0f;
         }
     }
-    impulseOutput = impulse * 4.0f;
-    float y = fmodf(delay, 1.0f);
-    if (waveTime >= 0.0f)
-        y -= sinf(waveTime) * (duration - waveTime) / duration * amplitude;
+    fBurstAmount = fBurstState * 4.0f;
+    float y = fmodf(fVHoldState, 1.0f);
+    if (fShudderState >= 0.0f)
+        y -= sinf(fShudderState) * (fShudderLength - fShudderState) / fShudderLength * fShudderScale;
     NiPoint2 offset = {0.0f, y};
     UVOffset = offset;
-    scale = 1.0f + BSNoise1D_Noise(waveFrequency * elapsed) * waveAmplitude;
+    fBrightness = 1.0f + BSNoise1D_Noise(fPulseRate * fTime) * fPulseIntensity;
     if (bFlickering)
-        scale += BSNoise1D_Noise(extraFrequency * elapsed) + extraBias;
+        fBrightness += BSNoise1D_Noise(fFlickerFrequency * fTime) + fFlickerBrightness;
 }

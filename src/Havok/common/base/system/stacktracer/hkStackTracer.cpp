@@ -14,41 +14,41 @@
 namespace ns_hkStackTracer_CallTree_ctor {
 struct CallTree
 {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t flags;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
+    uint64_t m_nodes_m_data;
+    uint32_t m_nodes_m_size;
+    uint32_t m_nodes_m_capacityAndFlags;
+    uint64_t m_allocator;
+    uint32_t m_rootNode;
+    uint32_t m_firstFreeNode;
 };
 
-struct Source
+struct hkStackTracer_CallTree
 {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
+    uint64_t m_nodes_m_data;
+    uint32_t m_nodes_m_size;
+    uint32_t m_nodes_m_capacityAndFlags;
+    uint64_t m_allocator;
+    uint32_t m_rootNode;
+    uint32_t m_firstFreeNode;
 };
 
 void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(CallTree* output, uint64_t value, uint32_t zero, uint64_t first, uint32_t count);
 
-CallTree* hkStackTracer_CallTree_ctor(CallTree* output, Source* rhs)
+CallTree* hkStackTracer_CallTree_ctor(CallTree* output, hkStackTracer_CallTree* rhs)
 {
-    output->flags = 0x80000000;
+    output->m_nodes_m_capacityAndFlags = 0x80000000;
     memset(output, 0, 8);
-    output->unk08 = 0;
+    output->m_nodes_m_size = 0;
 
-    uint64_t value = rhs->unk10;
-    output->unk10 = value;
+    uint64_t value = rhs->m_allocator;
+    output->m_allocator = value;
 
-    uint32_t count = rhs->unk08;
-    uint64_t first = rhs->unk00;
+    uint32_t count = rhs->m_nodes_m_size;
+    uint64_t first = rhs->m_nodes_m_data;
     hkArrayBase_hkStackTracer_CallTree_Node_insertAt(output, value, 0, first, count);
 
-    output->unk18 = rhs->unk18;
-    output->unk1c = rhs->unk1c;
+    output->m_rootNode = rhs->m_rootNode;
+    output->m_firstFreeNode = rhs->m_firstFreeNode;
     return output;
 }
 }   // namespace ns_hkStackTracer_CallTree_ctor
@@ -71,8 +71,8 @@ class CallTree
 
  private:
     Node* m_nodes;
-    int m_count;
-    int m_capacity;
+    int m_nodes_m_size;
+    int m_nodes_m_capacityAndFlags;
     hkMemoryAllocator* m_allocator;
     int m_rootNode;
     int m_firstFreeNode;
@@ -85,17 +85,17 @@ extern "C" void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(hkStackTracer::
 void hkStackTracer::CallTree::operator=(CallTree const& rhs)
 {
     hkMemoryAllocator* allocator = m_allocator;
-    int capacity = m_capacity;
-    m_count = 0;
+    int capacity = m_nodes_m_capacityAndFlags;
+    m_nodes_m_size = 0;
     if (capacity >= 0) {
         Node* nodes = m_nodes;
         int size = (capacity & 0x3fffffff) * 24;
         ((::hkMemoryAllocator *)allocator)->bufFree(nodes, size);
     }
     m_nodes = 0;
-    m_capacity = (int)0x80000000;
+    m_nodes_m_capacityAndFlags = (int)0x80000000;
     m_allocator = rhs.m_allocator;
-    int count = rhs.m_count;
+    int count = rhs.m_nodes_m_size;
     Node* rhsNodes = rhs.m_nodes;
     hkArrayBase_hkStackTracer_CallTree_Node_insertAt(this, *m_allocator, 0, rhsNodes, count);
     m_rootNode = rhs.m_rootNode;
@@ -116,29 +116,29 @@ void hkStackTracer_CallTree_dtor(void)
 namespace ns_hkStackTracer_CallTree_quit {
 
 struct CallTree {
-    void* data;
-    uint32_t field08;
-    int32_t count;
-    hkMemoryAllocator* allocator;
+    void* m_nodes_m_data;
+    uint32_t m_nodes_m_size;
+    int32_t m_nodes_m_capacityAndFlags;
+    hkMemoryAllocator* m_allocator;
     uint64_t field18;
     void quit();
 };
 
 void CallTree::quit()
 {
-    hkMemoryAllocator* allocator = this->allocator;
+    hkMemoryAllocator* allocator = this->m_allocator;
     if (allocator != 0)
     {
-        int32_t count = this->count;
-        field08 = 0;
+        int32_t count = this->m_nodes_m_capacityAndFlags;
+        m_nodes_m_size = 0;
         if (count >= 0)
         {
             uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 24;
-            allocator->bufFree(data, bytes);
+            allocator->bufFree(m_nodes_m_data, bytes);
         }
-        data = 0;
-        this->count = static_cast<int32_t>(0x80000000u);
-        this->allocator = 0;
+        m_nodes_m_data = 0;
+        this->m_nodes_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
+        this->m_allocator = 0;
         field18 = 0xffffffffffffffffull;
     }
 }
@@ -329,7 +329,7 @@ public:
     {
         unsigned __int64 m_value;
         int m_parent;
-        int m_children;
+        int m_firstChild;
         int m_pad[2];
     };
     hkArrayBase<Node> m_nodes;
@@ -398,24 +398,24 @@ void hkStackTracer::CallTree::dumpTrace(int id, hkOstream& stream) const
 
 // @f4 0x1418e4980  Havok/common/base/system/stacktracer/hkStackTracer.cpp:259
 namespace ns_hkStackTracer_CallTree_isEmpty {
-struct Object;
-struct Object2;
+struct hkStackTracer_CallTree;
+struct hkBool;
 
-struct Object
+struct hkStackTracer_CallTree
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int m_rootNode; // +0x18
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkStackTracer_CallTree_isEmpty(Object* apArg1, Object2* apArg2)
+hkBool* hkStackTracer_CallTree_isEmpty(hkStackTracer_CallTree* apArg1, hkBool* apArg2)
 {
-    apArg2->m0 = (apArg1->m18 == -1);
+    apArg2->m_bool = (apArg1->m_rootNode == -1);
     return apArg2;
 }
 }   // namespace ns_hkStackTracer_CallTree_isEmpty
@@ -504,7 +504,7 @@ public:
         hkArray<Node> m_nodes;
         hkMemoryAllocator* m_allocator;
         int m_rootNode;
-        int m_firstFreeIndex;
+        int m_firstFreeNode;
     };
 };
 
@@ -528,8 +528,8 @@ void hkStackTracer::CallTree::removeNodeIfUnused(int id)
         {
             m_rootNode = -1;
         }
-        node.m_next = m_firstFreeIndex;
-        m_firstFreeIndex = id;
+        node.m_next = m_firstFreeNode;
+        m_firstFreeNode = id;
     }
 }
 }   // namespace ns_hkStackTracer_CallTree_removeNodeIfUnused
@@ -709,30 +709,30 @@ int hkStackTracer_getStackTrace(hkStackTracer* apArg1, void* trace, int maxtrace
 
 // @f4 0x1418e4dc0  Havok/common/base/system/stacktracer/impl/hkstacktracerwin32.cxx:253
 namespace ns_hkStackTracer_refreshSymbols {
-struct Manager
+struct hkStackTracerImpl
 {
-    uint64_t unk00;
+    uint64_t m_lock_DebugInfo;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_lock_OwningThread;
+    uint64_t m_lock_LockSemaphore;
+    uint64_t m_lock_SpinCount;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    void (*callback)(void* handle);
+    uint64_t hDbgHelpDll;
+    uint64_t hKernel32Dll;
+    uint64_t pSymInitialize;
+    void (*pSymRefreshModuleList)(void* handle);
 };
 
-extern Manager* s_impl;
+extern hkStackTracerImpl* s_impl;
 
-void hkStackTracerImpl_ensureInitialized(Manager* manager);
+void hkStackTracerImpl_ensureInitialized(hkStackTracerImpl* manager);
 
 void hkStackTracer_refreshSymbols()
 {
     hkStackTracerImpl_ensureInitialized(s_impl);
-    Manager* manager = s_impl;
-    if (manager->callback != 0)
-        manager->callback(GetCurrentProcess());
+    hkStackTracerImpl* manager = s_impl;
+    if (manager->pSymRefreshModuleList != 0)
+        manager->pSymRefreshModuleList(GetCurrentProcess());
 }
 }   // namespace ns_hkStackTracer_refreshSymbols
 
@@ -1060,15 +1060,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkStackTracer_CallTree_Node_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;

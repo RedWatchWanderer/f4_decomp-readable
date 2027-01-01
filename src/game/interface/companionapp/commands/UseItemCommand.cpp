@@ -139,19 +139,19 @@ void* UseItemCommand_DoValidate(UseItemCommand* request)
 namespace ns_UseItemCommand_DoExecute {
 struct BSFixedString
 {
-    const char* data;
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    const char* pData;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 };
 
 class TESFileArray;
 struct TESForm
 {
     const void* const* vtable;
-    TESFileArray* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 // Pooled heap used for small game objects.
@@ -221,7 +221,7 @@ Message* UseItemCommand::UseItemCommand_DoExecute()
     {
         bool handled = false;
         TESForm* form = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->BGSInventoryInterface_GetObjectA(&uiItemHandleId);
-        if (form && form->formType == 0x32)
+        if (form && form->cFormType == 0x32)
         {
             const BSFixedString& empty = BSFixedString_QEmptyString();
             if (BGSNote_GetNoteProgram(form) == empty && !BGSNote_GetNoteTerminal(form))

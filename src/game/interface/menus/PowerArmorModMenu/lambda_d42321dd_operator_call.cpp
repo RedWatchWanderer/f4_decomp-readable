@@ -26,8 +26,8 @@ const char* TESFullName_GetFullName_TESForm(const TESForm* apForm);
 // src: PC_PDB_2019 (BSTScatterTableEntry<TESBoundObject*, unsigned int>)
 struct IngredientCountEntry
 {
-    TESBoundObject* pKey;
-    uint32_t uiValue;
+    TESBoundObject* Key;
+    uint32_t Value;
     IngredientCountEntry* pNext;
 };
 
@@ -54,7 +54,7 @@ struct IngredientCountMap
             {
                 do
                 {
-                    if (pEntry->pKey == arKey)
+                    if (pEntry->Key == arKey)
                         return true;
                     pEntry = pEntry->pNext;
                 } while (pEntry && pEntry != pSentinel);
@@ -102,26 +102,26 @@ struct InventoryStack
 {
     void* unk00;
     void* unk08;
-    InventoryStack* pNextStack;
-    void* unk18;
-    uint32_t iCount;
+    InventoryStack* spNextStack;
+    void* spExtra;
+    uint32_t uiCount;
 };
 
 // src: PC_PDB_2019 (BGSInventoryItem)
 struct InventoryItem
 {
     TESForm* pObject;
-    InventoryStack* pStackData;
+    InventoryStack* spStackData;
 
     uint32_t GetCount() const
     {
         uint32_t uiCount = 0;
-        InventoryStack* pStack = pStackData;
+        InventoryStack* pStack = spStackData;
         bool bDone = false;
         while (!bDone && pStack)
         {
-            uiCount += pStack->iCount;
-            pStack = pStack->pNextStack;
+            uiCount += pStack->uiCount;
+            pStack = pStack->spNextStack;
         }
         return uiCount;
     }
@@ -142,13 +142,13 @@ public:
     void* unk40;
     void* unk48;
     void* unk50;
-    InventoryItem* pItems;
-    uint32_t uiCapacity;
+    InventoryItem* DataA_pBuffer;
+    uint32_t DataA_iAllocSize;
     uint32_t uiPad64;
-    uint32_t uiSize;
+    uint32_t DataA_iSize;
     uint32_t uiPad6C;
     void* unk70;
-    BSReadWriteLock kRWLock;
+    BSReadWriteLock RWLock;
 };
 
 // Range-for support of the item list.  src: PC_PDB_2019 (BSTArray iterator)
@@ -166,8 +166,8 @@ struct InventoryItemIterator
     InventoryItem* pItem;
 };
 
-inline InventoryItemIterator begin(BGSInventoryList& arList) { return InventoryItemIterator(arList.uiSize == 0 ? 0 : arList.pItems); }
-inline InventoryItemIterator end(BGSInventoryList& arList) { return InventoryItemIterator(arList.uiSize == 0 ? 0 : arList.pItems + arList.uiSize); }
+inline InventoryItemIterator begin(BGSInventoryList& arList) { return InventoryItemIterator(arList.DataA_iSize == 0 ? 0 : arList.DataA_pBuffer); }
+inline InventoryItemIterator end(BGSInventoryList& arList) { return InventoryItemIterator(arList.DataA_iSize == 0 ? 0 : arList.DataA_pBuffer + arList.DataA_iSize); }
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* apLock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* apLock);
@@ -206,8 +206,8 @@ struct CountIngredientFunctor
 
 struct ContainerCountFunctor
 {
-    InventoryItem& rScratchItem;
-    CountIngredientFunctor& rCount;
+    InventoryItem& ritem;
+    CountIngredientFunctor& arFunctor;
 };
 
 void TESContainer_ForEachContainerObject_lambda_73d632c2(TESContainer* apContainer, const ContainerCountFunctor& arFunctor);
@@ -216,14 +216,14 @@ void TESContainer_ForEachContainerObject_lambda_73d632c2(TESContainer* apContain
 struct PowerArmorModMenuView
 {
     void* unk00[0x1c];
-    TESObjectREFR* pWorkbenchRef;
+    TESObjectREFR* spSharedContainerRef;
 };
 
 // The lambda that records how many of one ingredient are available.
 struct RecordIngredientFunctor
 {
-    IngredientCountOwner*& rpOwner;
-    PowerArmorModMenuView* pMenu;
+    IngredientCountOwner*& pinitData;
+    PowerArmorModMenuView* __this;
 
     BSContainer::ForEachResult operator()(TESForm* apForm, void*) const;
 };
@@ -235,16 +235,16 @@ BSContainer::ForEachResult RecordIngredientFunctor::operator()(TESForm* apForm, 
         return BSContainer::FER_CONTINUE;
 
     TESBoundObject* pingredient = reinterpret_cast<TESBoundObject*>(apForm);
-    if (rpOwner->kCounts.Contains(pingredient))
+    if (pinitData->kCounts.Contains(pingredient))
         return BSContainer::FER_CONTINUE;
 
     uint32_t totalAvailable = 0;
     CountIngredientFunctor kCount = { pingredient, totalAvailable };
-    TESObjectREFR* pRef = pMenu->pWorkbenchRef;
+    TESObjectREFR* pRef = __this->spSharedContainerRef;
     BGSInventoryList* pList = pRef->pInventoryList;
     if (pList)
     {
-        BSAutoReadLock kLock(&pList->kRWLock);
+        BSAutoReadLock kLock(&pList->RWLock);
         for (InventoryItem& rItem : *pList)
         {
             InventoryItem* pItem = &rItem;
@@ -275,6 +275,6 @@ BSContainer::ForEachResult RecordIngredientFunctor::operator()(TESForm* apForm, 
         }
     }
 
-    rpOwner->kCounts.Insert(pingredient, totalAvailable);
+    pinitData->kCounts.Insert(pingredient, totalAvailable);
     return BSContainer::FER_CONTINUE;
 }

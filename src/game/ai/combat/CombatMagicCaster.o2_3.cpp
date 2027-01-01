@@ -4204,12 +4204,12 @@ struct TBO_InstanceData
     long   uiRefCount;
 };
 
-struct ManagedObject
+struct CombatInventoryItemMagicT
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    TBO_InstanceData* ref;
+    uint64_t Item_pObject;
+    TBO_InstanceData* Item_spInstanceData;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4217,11 +4217,11 @@ extern uint64_t MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(uint64_t*, int*);
 void MemoryManager_Deallocate(uint64_t*, OwnedObject*, int);
-void CombatObjectBase_dtor(ManagedObject*);
+void CombatObjectBase_dtor(CombatInventoryItemMagicT*);
 
-ManagedObject* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript(ManagedObject* object, uint32_t flags)
+CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript(CombatInventoryItemMagicT* object, uint32_t flags)
 {
-    TBO_InstanceData* ref = object->ref;
+    TBO_InstanceData* ref = object->Item_spInstanceData;
     if (ref != nullptr)
     {
         if (_InterlockedDecrement(&ref->uiRefCount) == 0)
@@ -4314,13 +4314,13 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemM
 struct TBO_InstanceData
 {
     virtual ~TBO_InstanceData();
-    volatile long referenceCount;
+    volatile long uiRefCount;
 };
 
-struct Object : TBO_InstanceData
+struct CombatInventoryItemMagicT : TBO_InstanceData
 {
-    uint64_t objectState;
-    TBO_InstanceData* retainedObject;
+    uint64_t Item_pObject;
+    TBO_InstanceData* Item_spInstanceData;
 };
 
 struct MemoryManager;
@@ -4331,10 +4331,10 @@ void CombatObjectBase_dtor(TBO_InstanceData* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-Object* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(Object* object, uint32_t flags)
+CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT* object, uint32_t flags)
 {
-    TBO_InstanceData* retained = object->retainedObject;
-    if (retained && !_InterlockedDecrement(&retained->referenceCount))
+    TBO_InstanceData* retained = object->Item_spInstanceData;
+    if (retained && !_InterlockedDecrement(&retained->uiRefCount))
         delete retained;
 
     CombatObjectBase_dtor(object);
@@ -4497,8 +4497,8 @@ class CombatMagicCasterCloak;
 template <class Item, class Caster> struct CombatInventoryItemMagicT {
   void *vtable;
   uint64_t unk08;
-  uint64_t unk10;
-  TBO_InstanceData *caster;
+  uint64_t Item_pObject;
+  TBO_InstanceData *Item_spInstanceData;
 };
 
 typedef CombatInventoryItemMagicT<CombatInventoryItemPotion,
@@ -4514,7 +4514,7 @@ void MemoryManager_Deallocate(char *manager, void *memory, unsigned int flags);
 
 // src: RTTI class and reasoned name for scalar deleting destruction.
 void *DestroyCombatInventoryItemMagicT(TargetItem *item, unsigned int flags) {
-  TBO_InstanceData *caster = item->caster;
+  TBO_InstanceData *caster = item->Item_spInstanceData;
   if (caster) {
     if (_InterlockedDecrement(&caster->uiRefCount) == 0) {
       delete caster;
@@ -4679,20 +4679,20 @@ void MemoryManager_UpdateInitState(__int64, __int64);         // MemoryManager::
 struct TBO_InstanceData  // src: PDB 1.10.155
 {
     virtual ~TBO_InstanceData();  // vtable slot 0: dtr_TBO_InstanceData
-    long refCount;                // BSIntrusiveRefCounted, offset 0x08 // src: PDB 1.10.155
+    long uiRefCount;                // BSIntrusiveRefCounted, offset 0x08 // src: PDB 1.10.155
 };
 
-struct CombatInventoryItemFields  // src: PDB 1.10.155
+struct CombatInventoryItemMagicT  // src: PDB 1.10.155
 {
     unsigned char beforeItem[0x18];
-    TBO_InstanceData* itemInstance;  // Item.spInstanceData.pPtr, offset 0x18 // src: PDB 1.10.155
+    TBO_InstanceData* Item_spInstanceData;  // Item.spInstanceData.pPtr, offset 0x18 // src: PDB 1.10.155
 };
 
 // CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterParalyze>::`scalar deleting destructor' // src: PDB 1.10.155
-CombatInventoryItemFields* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze(CombatInventoryItemFields* self, int flags)
+CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze(CombatInventoryItemMagicT* self, int flags)
 {
-    TBO_InstanceData* instance = self->itemInstance;
-    if (instance != nullptr && _InterlockedDecrement(&instance->refCount) == 0)
+    TBO_InstanceData* instance = self->Item_spInstanceData;
+    if (instance != nullptr && _InterlockedDecrement(&instance->uiRefCount) == 0)
         delete instance;
 
     CombatObjectBase_dtor((__int64)self);
@@ -4973,16 +4973,16 @@ public:
 };
 
 // Holder: base pointer at +0x18.
-struct Cls {
+struct CombatInventoryItemMagicT {
     char pad1[0x18];        // Q4 debt
-    TBO_InstanceData* f18;           // +0x18
+    TBO_InstanceData* Item_spInstanceData;           // +0x18
 
-    Cls* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor(int flags);
+    CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor(int flags);
 };
 
-Cls* Cls::CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor(int flags)
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor(int flags)
 {
-    TBO_InstanceData* b = f18;
+    TBO_InstanceData* b = Item_spInstanceData;
     if (b && _InterlockedDecrement(&b->uiRefCount) == 0) {
         delete b;
     }
@@ -5047,7 +5047,7 @@ struct NiRefObject
 struct ReferenceOwner
 {
     NiRefObject base;
-    void* resourceContext;
+    void* Item_pObject;
     NiRefObject* resource;
 };
 
@@ -5088,22 +5088,22 @@ struct TBO_InstanceData
 
 // Stands in for CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak> (src: RTTI); slot 0 is
 // its deleting destructor.
-struct CombatInventoryItemScrollCloak
+struct CombatInventoryItemMagicT
 {
-    virtual ~CombatInventoryItemScrollCloak();
-    CombatInventoryItemScrollCloak* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak(uint32_t flags);
+    virtual ~CombatInventoryItemMagicT();
+    CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak(uint32_t flags);
 
     uint64_t unk08;
-    uint64_t unk10;
-    TBO_InstanceData* caster;
+    uint64_t Item_pObject;
+    TBO_InstanceData* Item_spInstanceData;
 };
 
-void CombatObjectBase_dtor(CombatInventoryItemScrollCloak* item);
+void CombatObjectBase_dtor(CombatInventoryItemMagicT* item);
 
 // Releases the caster, runs the base destructor and frees the object when bit 0 of flags is set.
-CombatInventoryItemScrollCloak* CombatInventoryItemScrollCloak::CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak(uint32_t flags)
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak(uint32_t flags)
 {
-    TBO_InstanceData* shared = caster;
+    TBO_InstanceData* shared = Item_spInstanceData;
     if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0)
         delete shared;
     CombatObjectBase_dtor(this);
@@ -5218,7 +5218,7 @@ struct ResourceReference
 struct ResourceOwnerBase
 {
     const void* dispatch;
-    uint32_t references;
+    uint32_t m_uiRefCount;
     void* resourceContext;
 
     ~ResourceOwnerBase() throw() { CombatObjectBase_dtor(this); }
@@ -5226,7 +5226,7 @@ struct ResourceOwnerBase
 
 struct ResourceOwner : ResourceOwnerBase
 {
-    ResourceReference resource;
+    ResourceReference Item_spInstanceData;
 
     __forceinline ~ResourceOwner() throw() {}
     ResourceOwner* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight(uint32_t flags);
@@ -5533,7 +5533,7 @@ public:
 
     void* vtable;            // 0x00
     uint64_t data[2];        // 0x08
-    TBO_InstanceData* caster;   // 0x18
+    TBO_InstanceData* Item_spInstanceData;   // 0x18
 };
 
 void CombatObjectBase_dtor(CombatInventoryItemScroll* item);
@@ -5541,7 +5541,7 @@ void CombatObjectBase_dtor(CombatInventoryItemScroll* item);
 // Deleting destructor: drops the caster reference, runs the base destructor and frees the object when asked to.
 CombatInventoryItemScroll* CombatInventoryItemScroll::CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(uint32_t flags)
 {
-    TBO_InstanceData* oldCaster = caster;
+    TBO_InstanceData* oldCaster = Item_spInstanceData;
     if (oldCaster && _InterlockedDecrement(&oldCaster->uiRefCount) == 0)
         delete oldCaster;
     CombatObjectBase_dtor(this);
@@ -5937,20 +5937,20 @@ void MemoryManager_UpdateInitState(__int64, __int64);         // MemoryManager::
 struct TBO_InstanceData  // src: PDB 1.10.155
 {
     virtual ~TBO_InstanceData();  // vtable slot 0: dtr_TBO_InstanceData
-    long refCount;                // BSIntrusiveRefCounted, offset 0x08 // src: PDB 1.10.155
+    long uiRefCount;                // BSIntrusiveRefCounted, offset 0x08 // src: PDB 1.10.155
 };
 
-struct CombatInventoryItemFields  // src: PDB 1.10.155
+struct CombatInventoryItemMagicT  // src: PDB 1.10.155
 {
     unsigned char beforeItem[0x18];
-    TBO_InstanceData* itemInstance;  // Item.spInstanceData.pPtr, offset 0x18 // src: PDB 1.10.155
+    TBO_InstanceData* Item_spInstanceData;  // Item.spInstanceData.pPtr, offset 0x18 // src: PDB 1.10.155
 };
 
 // CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterRestore>::`scalar deleting destructor' // src: PDB 1.10.155
-CombatInventoryItemFields* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore(CombatInventoryItemFields* self, int flags)
+CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore(CombatInventoryItemMagicT* self, int flags)
 {
-    TBO_InstanceData* instance = self->itemInstance;
-    if (instance != nullptr && _InterlockedDecrement(&instance->refCount) == 0)
+    TBO_InstanceData* instance = self->Item_spInstanceData;
+    if (instance != nullptr && _InterlockedDecrement(&instance->uiRefCount) == 0)
         delete instance;
 
     CombatObjectBase_dtor((__int64)self);
@@ -6087,7 +6087,7 @@ struct CombatInventoryItemMagicStaff
 {
     void* vtable;
     void* unk08;
-    void* unk10;
+    void* Item_pObject;
     CombatMagicCasterTargetEffect* effect;
 
     void CombatObjectBase_dtor();
@@ -6267,12 +6267,12 @@ public:
     // src: modding community (NiRefObject::DecRefCount, inlined)
     void DecRefCount()
     {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
             DeleteThis();
         }
     }
 
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: RTTI (.?AVCombatMagicCaster@@, a CombatFormObject); its destructor releases the reference at +0x10, then runs the base
@@ -6281,14 +6281,14 @@ class CombatMagicCaster {
 public:
     virtual ~CombatMagicCaster()
     {
-        if (member10) {
-            member10->DecRefCount();
+        if (spMagicItem) {
+            spMagicItem->DecRefCount();
         }
         CombatObjectBase_dtor(reinterpret_cast<CombatFormObject*>(this));
     }
 
     void* unk08;
-    CombatInventoryItemMagic* member10;  // 10
+    CombatInventoryItemMagic* spMagicItem;  // 10
 };
 
 // src: RTTI (slot 0 of CombatMagicCaster's vtable: its scalar deleting destructor, written out). Runs the destructor chain (the
@@ -6388,7 +6388,7 @@ class CombatInventoryItemMagic {
 public:
     virtual void slot00();
     virtual void DeleteThis();
-    volatile long refCount; // +8
+    volatile long m_uiRefCount; // +8
 };
 
 // src: RTTI (CombatMagicCaster vftable written by this function).
@@ -6396,14 +6396,14 @@ struct CombatMagicCaster {
     CombatMagicCaster() {}
     virtual void slot00();
     char pad08[8];
-    CombatInventoryItemMagic* effect; // +0x10
+    CombatInventoryItemMagic* spMagicItem; // +0x10
 };
 
 void* CombatMagicCasterBoundItem_scalar_deleting_dtor(CombatMagicCaster* self, int flags) {
     self->CombatMagicCaster::CombatMagicCaster();
 
-    CombatInventoryItemMagic* effect = self->effect;
-    if (effect && _InterlockedDecrement(&effect->refCount) == 0)
+    CombatInventoryItemMagic* effect = self->spMagicItem;
+    if (effect && _InterlockedDecrement(&effect->m_uiRefCount) == 0)
         effect->DeleteThis();
 
     CombatObjectBase_dtor(self);
@@ -7087,7 +7087,7 @@ struct CombatMagicCaster
 {
     const void* dispatch;
     uint64_t casterState;
-    CombatInventoryItemMagic* cast;
+    CombatInventoryItemMagic* spMagicItem;
 
     CombatMagicCaster* CombatMagicCasterStagger_scalar_deleting_dtor(uint32_t deletionFlags);
 };
@@ -7095,7 +7095,7 @@ struct CombatMagicCaster
 CombatMagicCaster* CombatMagicCaster::CombatMagicCasterStagger_scalar_deleting_dtor(uint32_t deletionFlags)
 {
     dispatch = CombatMagicCaster_vftable;
-    CombatInventoryItemMagic* state = cast;
+    CombatInventoryItemMagic* state = spMagicItem;
     if (state && !_InterlockedDecrement(&state->m_uiRefCount))
         state->DeleteThis();
 
@@ -7378,12 +7378,12 @@ struct Entry;
 struct Table
 {
     uint32_t pad00;
-    uint32_t capacity;              // 0x04
-    uint32_t free;                  // 0x08
+    uint32_t uiSize;              // 0x04
+    uint32_t uiFree;                  // 0x08
     uint32_t pad0c;
-    Entry* sentinel;      // 0x10
+    Entry* pTerminator;      // 0x10
     uint64_t pad18;
-    Entry* entries;       // 0x20
+    Entry* pTable;       // 0x20
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* crc, uint64_t value, uint32_t seed) throw();
@@ -7413,7 +7413,7 @@ void CombatMagicEffectDataManager::AddEffectData(uint64_t auiKey, CombatMagicEff
     Table* table = &EffectDataMap;
     uint32_t hash = HashKey(auiKey);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(table, table->entries, hash, &auiKey, &apEffectData, &functor))
+    while (!BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_NoOpPreviousValueFunctor(table, table->pTable, hash, &auiKey, &apEffectData, &functor))
         BSTScatterTableBase_Rehash_CombatMagicEffectData(table);
 }
 }   // namespace ns_CombatMagicEffectDataManager_AddEffectData
@@ -7972,10 +7972,10 @@ namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotio
 // CombatBlackboard_GetValue_AITimer finds for it (under the key in MagicStaggerRestrictionTimerKey) has run its length by the time in AITimer_fTimer. The
 // check, the actor, its timer holder and the timer are private stand-ins in own words.
 
-struct TimerSpan
+struct AITimer
 {
-    float start;
-    float length;
+    float fStartTime;
+    float fTargetTime;
 };
 
 struct TimerKey;
@@ -7991,7 +7991,7 @@ struct CombatController
 };
 
 bool CombatController_IsFleeing(CombatController* actor);
-const TimerSpan* CombatBlackboard_GetValue_AITimer(TimerHolder* holder, TimerSpan* scratch, const TimerKey* key);
+const AITimer* CombatBlackboard_GetValue_AITimer(TimerHolder* holder, AITimer* scratch, const TimerKey* key);
 
 struct ActorCheck
 {
@@ -8003,9 +8003,9 @@ bool ActorCheck::CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemP
 {
     if (CombatInventoryItemMagic_CheckShouldEquip(apCombatController) && !CombatController_IsFleeing(apCombatController))
     {
-        TimerSpan scratch;
-        const TimerSpan* timer = CombatBlackboard_GetValue_AITimer(apCombatController->pCombatBlackboard, &scratch, &MagicStaggerRestrictionTimerKey);
-        if (AITimer_fTimer - timer->start >= timer->length)
+        AITimer scratch;
+        const AITimer* timer = CombatBlackboard_GetValue_AITimer(apCombatController->pCombatBlackboard, &scratch, &MagicStaggerRestrictionTimerKey);
+        if (AITimer_fTimer - timer->fStartTime >= timer->fTargetTime)
             return true;
     }
     return false;
@@ -8307,10 +8307,10 @@ bool CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScrip
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterStagger {
 struct TimerMap;
 
-struct UpdateTimer
+struct AITimer
 {
-    float lastUpdate;
-    float interval;
+    float fStartTime;
+    float fTargetTime;
 };
 
 struct CombatController
@@ -8324,13 +8324,13 @@ extern float AITimer_fTimer;
 
 bool CombatInventoryItemMagic_CheckShouldEquip(Condition* condition, CombatController* context);
 bool CombatController_IsFleeing(CombatController* context);
-UpdateTimer* CombatBlackboard_GetValue_AITimer(TimerMap* timers, UpdateTimer* result, const FixedString* key);
+AITimer* CombatBlackboard_GetValue_AITimer(TimerMap* timers, AITimer* result, const FixedString* key);
 
 inline bool TimerElapsed(TimerMap* timers)
 {
-    UpdateTimer result;
-    const UpdateTimer* timer = CombatBlackboard_GetValue_AITimer(timers, &result, &MagicStaggerRestrictionTimerKey);
-    return AITimer_fTimer - timer->lastUpdate >= timer->interval;
+    AITimer result;
+    const AITimer* timer = CombatBlackboard_GetValue_AITimer(timers, &result, &MagicStaggerRestrictionTimerKey);
+    return AITimer_fTimer - timer->fStartTime >= timer->fTargetTime;
 }
 
 bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterStagger(Condition* condition, CombatController* apCombatController)
@@ -8625,10 +8625,10 @@ namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff
 // CombatBlackboard_GetValue_AITimer finds for it (under the key in MagicStaggerRestrictionTimerKey) has run its length by the time in AITimer_fTimer. The
 // check, the actor, its timer holder and the timer are private stand-ins in own words.
 
-struct TimerSpan
+struct AITimer
 {
-    float start;
-    float length;
+    float fStartTime;
+    float fTargetTime;
 };
 
 struct TimerKey;
@@ -8644,7 +8644,7 @@ struct CombatController
 };
 
 bool CombatController_IsFleeing(CombatController* actor);
-const TimerSpan* CombatBlackboard_GetValue_AITimer(TimerHolder* holder, TimerSpan* scratch, const TimerKey* key);
+const AITimer* CombatBlackboard_GetValue_AITimer(TimerHolder* holder, AITimer* scratch, const TimerKey* key);
 
 struct ActorCheck
 {
@@ -8656,9 +8656,9 @@ bool ActorCheck::CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemS
 {
     if (CombatInventoryItemMagic_CheckShouldEquip(apCombatController) && !CombatController_IsFleeing(apCombatController))
     {
-        TimerSpan scratch;
-        const TimerSpan* timer = CombatBlackboard_GetValue_AITimer(apCombatController->pCombatBlackboard, &scratch, &MagicStaggerRestrictionTimerKey);
-        if (AITimer_fTimer - timer->start >= timer->length)
+        AITimer scratch;
+        const AITimer* timer = CombatBlackboard_GetValue_AITimer(apCombatController->pCombatBlackboard, &scratch, &MagicStaggerRestrictionTimerKey);
+        if (AITimer_fTimer - timer->fStartTime >= timer->fTargetTime)
             return true;
     }
     return false;
@@ -8838,11 +8838,11 @@ class CombatMagicCasterChameleon;
 class CombatInventoryItemMagic {
 public:
     __forceinline CombatInventoryItemMagic(const CombatInventoryItemMagic* src) throw() {
-        f38 = src->f38;
-        f40 = src->f40;
-        f44 = src->f44;
-        f48 = src->f48;
-        f4c = src->f4c;
+        pEffect = src->pEffect;
+        fDuration = src->fDuration;
+        fMagnitude = src->fMagnitude;
+        fCost = src->fCost;
+        Range = src->Range;
     }
     virtual void Placeholder();
 
@@ -8852,11 +8852,11 @@ public:
     void* unk20;
     BGSEquipSlot* Slot_pEquipSlot;
     void* unk30;
-    uint64_t f38;
-    uint32_t f40;
-    uint32_t f44;
-    uint32_t f48;
-    CombatRange f4c;
+    uint64_t pEffect;
+    uint32_t fDuration;
+    uint32_t fMagnitude;
+    uint32_t fCost;
+    CombatRange Range;
 };
 
 // The concrete template specialization of this item (Q5 flagged until include/ has it); src: RTTI.
@@ -9014,7 +9014,7 @@ public:
     uint32_t fMagnitude;
     uint32_t fCost;
     uint32_t f4cLo;
-    uint32_t f4cHi;
+    uint32_t Range_fMaxRange;
 };
 
 template <class Item, class Caster>
@@ -9131,10 +9131,10 @@ class CombatInventoryItemMagic {
 public:
     virtual void itemVirtual();
     void* itemField08;
-    TESForm* itemField10;
-    TBO_InstanceData* itemField18;
+    TESForm* Item_pObject;
+    TBO_InstanceData* Item_spInstanceData;
     void* itemField20;
-    BGSEquipSlot* itemField28;
+    BGSEquipSlot* Slot_pEquipSlot;
     void* itemField30;
 };
 
@@ -10429,34 +10429,34 @@ void CombatInventoryItem_ctor(void* dst, const void* src);
 }
 
 
-struct CombatMagicItem {
+struct CombatInventoryItemMagicT {
     void* vtable;               // +0x00
     uint64_t unk08;             // +0x08
-    uint64_t unk10;             // +0x10
-    uint64_t unk18;             // +0x18
+    uint64_t Item_pObject;             // +0x10
+    uint64_t Item_spInstanceData;             // +0x18
     uint64_t unk20;             // +0x20
-    uint64_t unk28;             // +0x28
+    uint64_t Slot_pEquipSlot;             // +0x28
     uint64_t unk30;             // +0x30
-    void*    field38;           // +0x38
-    uint32_t field40;           // +0x40
-    uint32_t field44;           // +0x44
-    uint32_t field48;           // +0x48
-    CombatRange field4c;       // +0x4c
+    void*    pEffect;           // +0x38
+    uint32_t fDuration;           // +0x40
+    uint32_t fMagnitude;           // +0x44
+    uint32_t fCost;           // +0x48
+    CombatRange Range;       // +0x4c
 };
 
-void* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(CombatMagicItem* item)
+void* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT* item)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CombatMagicItem* copy = (CombatMagicItem*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatMagicItem), 0, false);
+    CombatInventoryItemMagicT* copy = (CombatInventoryItemMagicT*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatInventoryItemMagicT), 0, false);
     if (copy) {
         CombatInventoryItem_ctor(copy, item);
         copy->vtable = &CombatInventoryItemMagic_vftable;
-        copy->field38 = item->field38;
-        copy->field40 = item->field40;
-        copy->field44 = item->field44;
-        copy->field48 = item->field48;
-        copy->field4c = item->field4c;
+        copy->pEffect = item->pEffect;
+        copy->fDuration = item->fDuration;
+        copy->fMagnitude = item->fMagnitude;
+        copy->fCost = item->fCost;
+        copy->Range = item->Range;
         copy->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
         return copy;
     }
@@ -10517,13 +10517,13 @@ struct CombatInventoryItem {
 };
 
 
-struct ArmorStaffItem {
+struct CombatInventoryItemMagicT {
     CombatInventoryItem base;
     MagicItem* effect;
-    uint32_t category;
-    uint32_t castingState;
-    uint32_t effectState;
-    CombatRange use;
+    uint32_t fDuration;
+    uint32_t fMagnitude;
+    uint32_t fCost;
+    CombatRange Range;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -10535,21 +10535,21 @@ void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 CombatInventoryItem* CombatInventoryItem_ctor(CombatInventoryItem*, const CombatInventoryItem*);
 
-ArmorStaffItem* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterArmor(const ArmorStaffItem* source)
+CombatInventoryItemMagicT* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterArmor(const CombatInventoryItemMagicT* source)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    ArmorStaffItem* item = static_cast<ArmorStaffItem*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ArmorStaffItem), 0, false));
+    CombatInventoryItemMagicT* item = static_cast<CombatInventoryItemMagicT*>(
+        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatInventoryItemMagicT), 0, false));
     if (item) {
         CombatInventoryItem_ctor(&item->base, &source->base);
         item->base.dispatch = CombatInventoryItemMagic_vftable;
         item->effect = source->effect;
-        item->category = source->category;
-        item->castingState = source->castingState;
-        item->effectState = source->effectState;
-        item->use = source->use;
+        item->fDuration = source->fDuration;
+        item->fMagnitude = source->fMagnitude;
+        item->fCost = source->fCost;
+        item->Range = source->Range;
         item->base.dispatch = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
         return item;
     }
@@ -10731,17 +10731,17 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterLight {
 // A combat inventory magic item specialized to a staff and a light caster; only the
 // fields the copy constructor touches.  src: RTTI (class key, virtual slot 10)
-struct CombatInventoryItemMagicT_StaffLight
+struct CombatInventoryItemMagicT
 {
     void* vtable;                     // 0x00
     unsigned char subobject08[0x30];  // 0x08
-    void* field38;                    // 0x38
-    uint32_t field40;                 // 0x40
-    uint32_t field44;                 // 0x44
-    uint32_t field48;                 // 0x48
-    uint32_t tail[2];                 // 0x4c
+    void* pEffect;                    // 0x38
+    uint32_t fDuration;                 // 0x40
+    uint32_t fMagnitude;                 // 0x44
+    uint32_t fCost;                 // 0x48
+    uint32_t Range[2];                 // 0x4c
 
-    CombatInventoryItemMagicT_StaffLight* Clone() const;
+    CombatInventoryItemMagicT* Clone() const;
 };
 
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
@@ -10763,19 +10763,19 @@ inline void* AllocBlock(uint32_t size)
 
 // Copy-constructs a new item in a heap block and returns it.
 // src: RTTI (class key, virtual slot 10)
-CombatInventoryItemMagicT_StaffLight* CombatInventoryItemMagicT_StaffLight::Clone() const
+CombatInventoryItemMagicT* CombatInventoryItemMagicT::Clone() const
 {
-    CombatInventoryItemMagicT_StaffLight* copy =
-        (CombatInventoryItemMagicT_StaffLight*)AllocBlock(sizeof(*this));
+    CombatInventoryItemMagicT* copy =
+        (CombatInventoryItemMagicT*)AllocBlock(sizeof(*this));
     if (copy)
     {
         CombatInventoryItem_ctor(copy, this);
         copy->vtable = CombatInventoryItemMagic_vftable;
-        copy->field38 = this->field38;
-        copy->field40 = this->field40;
-        copy->field44 = this->field44;
-        copy->field48 = this->field48;
-        memcpy(copy->tail, this->tail, sizeof(copy->tail));
+        copy->pEffect = this->pEffect;
+        copy->fDuration = this->fDuration;
+        copy->fMagnitude = this->fMagnitude;
+        copy->fCost = this->fCost;
+        memcpy(copy->Range, this->Range, sizeof(copy->Range));
         copy->vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
         return copy;
     }
@@ -10870,7 +10870,7 @@ struct CombatInventoryItemMagic {
     uint32_t fDuration;
     uint32_t fMagnitude;
     uint32_t fCost;
-    CombatRange field4C;
+    CombatRange Range;
 };
 
 // Returns a copy of this object in a freshly allocated block of the same size.
@@ -10887,7 +10887,7 @@ CombatInventoryItemMagic* CombatInventoryItemMagicT_Clone_CombatInventoryItemSta
         copy->fDuration = self->fDuration;
         copy->fMagnitude = self->fMagnitude;
         copy->fCost = self->fCost;
-        copy->field4C = self->field4C;
+        copy->Range = self->Range;
         copy->vtable = CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterReanimate;
         return copy;
     }
@@ -14723,7 +14723,7 @@ void* MemoryManager_Allocate(void* allocator, unsigned int size, unsigned int fl
 // The owning inventory item. Its first slot pair is a reference count; the
 // virtual at slot 22 yields the caster's magic effect source.
 struct MagicItemOwner {
-    long refCount;             // 0x08
+    long m_uiRefCount;             // 0x08
     int unk0c;                 // 0x0c
     virtual void* slot0() = 0;
     virtual void* slot1() = 0;
@@ -14753,10 +14753,10 @@ struct MagicItemOwner {
 // CombatMagicCasterTargetEffect instance layout.
 struct TargetCaster {
     void* vftable;             // 0x00
-    long refCount;             // 0x08
+    long m_uiRefCount;             // 0x08
     int unk0c;                 // 0x0c
     MagicItemOwner* volatile owner;  // 0x10
-    void* effect;              // 0x18
+    void* pMagic;              // 0x18
 };
 
 TargetCaster* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(MagicItemOwner* owner) {
@@ -14766,13 +14766,13 @@ TargetCaster* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Co
     TargetCaster* caster = (TargetCaster*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20u, 0u, 0u);
     if (caster) {
         caster->vftable = &NiRefObject_vftable;
-        caster->refCount = 0;
+        caster->m_uiRefCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         caster->vftable = &CombatMagicCaster_vftable;
         caster->owner = owner;
         if (owner)
-            _InterlockedIncrement(&owner->refCount);
-        caster->effect = caster->owner->GetMagicEffect();
+            _InterlockedIncrement(&owner->m_uiRefCount);
+        caster->pMagic = caster->owner->GetMagicEffect();
         caster->vftable = &CombatMagicCasterTargetEffect_vftable;
         return caster;
     }

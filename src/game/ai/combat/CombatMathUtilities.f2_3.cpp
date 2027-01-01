@@ -48,8 +48,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Capsule : public ShapeT<Capsule> {
 public:
@@ -59,10 +59,10 @@ public:
 
 // src: PC_PDB_2019 0x1408cb860
 NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
   NiPoint3 kDir = arDirection;
   Unitize(kDir);
-  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Direction.x + arCapsule.Segment.Start.x, arCapsule.Segment.Direction.y + arCapsule.Segment.Start.y, arCapsule.Segment.Direction.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
+  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Vector.x + arCapsule.Segment.Start.x, arCapsule.Segment.Vector.y + arCapsule.Segment.Start.y, arCapsule.Segment.Vector.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
 }
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Capsule
@@ -187,8 +187,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Point : public ShapeT<Point> {
 public:
@@ -215,8 +215,8 @@ NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection)
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
   Unitize(kDir);
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
-  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Direction.x + arCapsule.Segment.Start.x, arCapsule.Segment.Direction.y + arCapsule.Segment.Start.y, arCapsule.Segment.Direction.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
+  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Vector.x + arCapsule.Segment.Start.x, arCapsule.Segment.Vector.y + arCapsule.Segment.Start.y, arCapsule.Segment.Vector.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
 }
 
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
@@ -379,8 +379,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Cone : public ShapeT<Cone> {
 public:
@@ -577,7 +577,7 @@ public:
 class Plane {
 public:
   NiPoint3 Normal;
-  float fConstant;
+  float fPosition;
 };
 class HalfSpace : public ShapeT<HalfSpace> {
 public:
@@ -789,7 +789,7 @@ public:
 };
 class Point : public ShapeT<Point> {
 public:
-  NiPoint3 Position;
+  NiPoint3 m_Point;
 };
 template <class T> class SweptShape : public ShapeT<SweptShape<T> > {
 public:
@@ -809,7 +809,7 @@ inline NiPoint3 CalculateSupport(const AABB &a, const NiPoint3 &d) {
   return NiPoint3(d.x > 0.0f ? a.Max.x : a.Min.x, d.y > 0.0f ? a.Max.y : a.Min.y,
                   d.z > 0.0f ? a.Max.z : a.Min.z);
 }
-inline NiPoint3 CalculateSupport(const Point &arPoint, const NiPoint3 &) { return arPoint.Position; }
+inline NiPoint3 CalculateSupport(const Point &arPoint, const NiPoint3 &) { return arPoint.m_Point; }
 template <class T>
 __forceinline NiPoint3 CalculateSupport(const SweptShape<T> &arShape, const NiPoint3 &arDirection) {
   const NiPoint3 &rDirection = arDirection;
@@ -1543,8 +1543,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Capsule : public ShapeT<Capsule> {
 public:
@@ -1569,10 +1569,10 @@ NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection)
 // Q14: the game inlines CalculateSupport(Capsule) in the GJK loop only (its first call stays a call); a
 // __forceinline twin of the same body stands for that one inlined site.
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
   Unitize(kDir);
-  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Direction : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
+  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Vector : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
 }
 
 // src: PC_PDB_2019 0x1409382c0
@@ -2539,8 +2539,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Point : public ShapeT<Point> {
 public:
@@ -2567,8 +2567,8 @@ NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection)
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
   Unitize(kDir);
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
-  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Direction.x + arCapsule.Segment.Start.x, arCapsule.Segment.Direction.y + arCapsule.Segment.Start.y, arCapsule.Segment.Direction.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
+  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Vector.x + arCapsule.Segment.Start.x, arCapsule.Segment.Vector.y + arCapsule.Segment.Start.y, arCapsule.Segment.Vector.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
 }
 
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
@@ -2730,8 +2730,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Cone : public ShapeT<Cone> {
 public:
@@ -2925,12 +2925,12 @@ public:
 };
 class Point : public ShapeT<Point> {
 public:
-  NiPoint3 Position;
+  NiPoint3 m_Point;
 };
 template <class T> class SweptShape : public ShapeT<SweptShape<T> > {
 public:
-  T Shape;
-  NiPoint3 Sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 // src: PC_PDB_2019 0x1408cc960
@@ -2940,12 +2940,12 @@ inline NiPoint3 CalculateSupport(const AABB &a, const NiPoint3 &d) {
   return NiPoint3(d.x > 0.0f ? a.Max.x : a.Min.x, d.y > 0.0f ? a.Max.y : a.Min.y,
                   d.z > 0.0f ? a.Max.z : a.Min.z);
 }
-inline NiPoint3 CalculateSupport(const Point &arPoint, const NiPoint3 &) { return arPoint.Position; }
+inline NiPoint3 CalculateSupport(const Point &arPoint, const NiPoint3 &) { return arPoint.m_Point; }
 template <class T>
 inline NiPoint3 CalculateSupport(const SweptShape<T> &arShape, const NiPoint3 &arDirection) {
-  NiPoint3 r = CalculateSupport(arShape.Shape, arDirection);
-  if (Dot(arShape.Sweep, arDirection) > 0.0f)
-    r += arShape.Sweep;
+  NiPoint3 r = CalculateSupport(arShape.mShape, arDirection);
+  if (Dot(arShape.Translation, arDirection) > 0.0f)
+    r += arShape.Translation;
   return r;
 }
 
@@ -2959,11 +2959,11 @@ inline NiPoint3 CalculateSupport(const First &a, const Second &b, const NiPoint3
 // direction is negated, y after) and multiplies copies of the direction by them; the sweep components are named
 // float locals read y, x, z and the point is reached through a reference alias (Q14 alias), which gives that schedule.
 __forceinline NiPoint3 CalculateSupportLoop(const SweptShape<Point> &arShape, const NiPoint3 &arDirection) {
-  const Point &rShape = arShape.Shape;
+  const Point &rShape = arShape.mShape;
   NiPoint3 r = CalculateSupport(rShape, arDirection);
-  const float fTy = arShape.Sweep.y;
-  const float fTx = arShape.Sweep.x;
-  const float fTz = arShape.Sweep.z;
+  const float fTy = arShape.Translation.y;
+  const float fTx = arShape.Translation.x;
+  const float fTz = arShape.Translation.z;
   if (arDirection.x * fTx + arDirection.y * fTy + arDirection.z * fTz > 0.0f)
     { r.x += fTx; r.y += fTy; r.z += fTz; }
   return r;
@@ -3310,17 +3310,17 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Point : public ShapeT<Point> {
 public:
-  NiPoint3 Position;
+  NiPoint3 m_Point;
 };
 template <class T> class SweptShape : public ShapeT<SweptShape<T> > {
 public:
-  T Shape;
-  NiPoint3 Sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 
 class Capsule : public ShapeT<Capsule> {
@@ -3332,9 +3332,9 @@ inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y +=
 // Q14: the point's position is read member by member through arShape (not through a CalculateSupport(Point)
 // helper), as in the matched <SweptShape<Point>,HalfSpace> sibling; it keeps arShape1 in rdi and result in sil.
 inline NiPoint3 CalculateSupport(const SweptShape<Point> &arShape, const NiPoint3 &arDirection) {
-  NiPoint3 r(arShape.Shape.Position.x, arShape.Shape.Position.y, arShape.Shape.Position.z);
-  if (Dot(arShape.Sweep, arDirection) > 0.0f)
-    r += arShape.Sweep;
+  NiPoint3 r(arShape.mShape.m_Point.x, arShape.mShape.m_Point.y, arShape.mShape.m_Point.z);
+  if (Dot(arShape.Translation, arDirection) > 0.0f)
+    r += arShape.Translation;
   return r;
 }
 template <class First, class Second>
@@ -3347,8 +3347,8 @@ __declspec(noalias) bool UpdateClosestPoint(BSTSmallArray<NiPoint3, 4> &arSimple
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
   Unitize(kDir);
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
-  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Direction : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
+  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Vector : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
 }
 
 template <class First>
@@ -3504,8 +3504,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Cone : public ShapeT<Cone> {
 public:
@@ -3530,7 +3530,7 @@ inline const NiPoint3 &Row(const NiMatrix3 &m, int i) { return *reinterpret_cast
 // @f4-second-body 0x1408cb980
 // src: PC_PDB_2019 0x1408cb980
 NiPoint3 CalculateSupport(const Cone &arCone, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCone.Segment.Direction;
+  const NiPoint3 &kAxis = arCone.Segment.Vector;
   NiPoint3 kDir;
   kDir.y = arDirection.y;
   kDir.x = arDirection.x;
@@ -3538,7 +3538,7 @@ NiPoint3 CalculateSupport(const Cone &arCone, const NiPoint3 &arDirection) {
   NiPoint3 kNormal = Cross(Cross(kAxis, kDir), kAxis);
   Unitize(kNormal);
   NiPoint3 kPoint1 = arCone.Segment.Start + kNormal * arCone.fRadius1;
-  NiPoint3 kPoint2 = (arCone.Segment.Start + arCone.Segment.Direction) + kNormal * arCone.fRadius2;
+  NiPoint3 kPoint2 = (arCone.Segment.Start + arCone.Segment.Vector) + kNormal * arCone.fRadius2;
   const NiPoint3 &kResult = Dot(arDirection, kPoint2 - kPoint1) < 0.0f ? kPoint1 : kPoint2;
   return kResult;
 }
@@ -3690,7 +3690,7 @@ public:
 class HalfSpace : public ShapeT<HalfSpace> {
 public:
   NiPoint3 Normal;
-  float Distance;
+  float m_Plane_fPosition;
 };
 class Point : public ShapeT<Point> {
 public:
@@ -4223,8 +4223,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class AABB : public ShapeT<AABB> {
 public:
@@ -4245,10 +4245,10 @@ NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection)
 // Q14: the game inlines CalculateSupport(Capsule) in the GJK loop only (its first call stays a call); a
 // __forceinline twin of the same body stands for that one inlined site.
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
   Unitize(kDir);
-  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Direction : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
+  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Vector : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
 }
 
 inline NiPoint3 CalculateSupport(const AABB &a, const NiPoint3 &d) {
@@ -4387,8 +4387,8 @@ public:
 };
 class Cone : public ShapeT<Cone> {
 public:
-  NiPoint3 Normal;
-  float Distance;
+  NiPoint3 Segment_Start;
+  float Segment_Vector_x;
 };
 class AABB : public ShapeT<AABB> {
 public:
@@ -4546,7 +4546,7 @@ public:
 class HalfSpace : public ShapeT<HalfSpace> {
 public:
   NiPoint3 Normal;
-  float Distance;
+  float m_Plane_fPosition;
 };
 class AABB : public ShapeT<AABB> {
 public:
@@ -4910,8 +4910,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class __declspec(align(16)) NiMatrix3 {
 public:
@@ -4953,19 +4953,19 @@ __declspec(noalias) bool UpdateClosestPoint(BSTSmallArray<NiPoint3, 4> &arSimple
 // @f4-second-body 0x1408cb860
 // src: PC_PDB_2019 0x1408cb860
 NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
   NiPoint3 kDir = arDirection;
   UnitizeYX(kDir);
-  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Direction.x + arCapsule.Segment.Start.x, arCapsule.Segment.Direction.y + arCapsule.Segment.Start.y, arCapsule.Segment.Direction.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
+  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Vector.x + arCapsule.Segment.Start.x, arCapsule.Segment.Vector.y + arCapsule.Segment.Start.y, arCapsule.Segment.Vector.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
 }
 
 // Q14: the game inlines CalculateSupport(Capsule) in the GJK loop only (its first call stays a call); a
 // __forceinline twin of the same body stands for that one inlined site.
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
   Unitize(kDir);
-  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Direction : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
+  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Vector : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
 }
 
 template <class First>
@@ -5139,8 +5139,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Point : public ShapeT<Point> {
 public:
@@ -5167,8 +5167,8 @@ NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection)
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
   Unitize(kDir);
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
-  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Direction : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
+  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Vector : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
 }
 
 inline NiPoint3 &operator+=(NiPoint3 &a, const NiPoint3 &b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
@@ -5352,8 +5352,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class AABB : public ShapeT<AABB> {
 public:
@@ -5375,9 +5375,9 @@ NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection)
 // __forceinline twin of the same body stands for that one inlined site.
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
   Unitize(kDir);
-  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Direction : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
+  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Vector : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
 }
 
 inline NiPoint3 CalculateSupport(const AABB &a, const NiPoint3 &d) {
@@ -5539,8 +5539,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Cone : public ShapeT<Cone> {
 public:
@@ -5557,7 +5557,7 @@ public:
 // @f4-second-body 0x1408cb980
 // src: PC_PDB_2019 0x1408cb980
 NiPoint3 CalculateSupport(const Cone &arCone, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCone.Segment.Direction;
+  const NiPoint3 &kAxis = arCone.Segment.Vector;
   NiPoint3 kDir;
   kDir.y = arDirection.y;
   kDir.x = arDirection.x;
@@ -5565,7 +5565,7 @@ NiPoint3 CalculateSupport(const Cone &arCone, const NiPoint3 &arDirection) {
   NiPoint3 kNormal = Cross(Cross(kAxis, kDir), kAxis);
   Unitize(kNormal);
   NiPoint3 kPoint1 = arCone.Segment.Start + kNormal * arCone.fRadius1;
-  NiPoint3 kPoint2 = (arCone.Segment.Start + arCone.Segment.Direction) + kNormal * arCone.fRadius2;
+  NiPoint3 kPoint2 = (arCone.Segment.Start + arCone.Segment.Vector) + kNormal * arCone.fRadius2;
   const NiPoint3 &kResult = Dot(arDirection, kPoint2 - kPoint1) < 0.0f ? kPoint1 : kPoint2;
   return kResult;
 }
@@ -5745,8 +5745,8 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Cone : public ShapeT<Cone> {
 public:
@@ -5763,7 +5763,7 @@ public:
 // @f4-second-body 0x1408cb980
 // src: PC_PDB_2019 0x1408cb980
 NiPoint3 CalculateSupport(const Cone &arCone, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCone.Segment.Direction;
+  const NiPoint3 &kAxis = arCone.Segment.Vector;
   NiPoint3 kDir;
   kDir.y = arDirection.y;
   kDir.x = arDirection.x;
@@ -5771,7 +5771,7 @@ NiPoint3 CalculateSupport(const Cone &arCone, const NiPoint3 &arDirection) {
   NiPoint3 kNormal = Cross(Cross(kAxis, kDir), kAxis);
   Unitize(kNormal);
   NiPoint3 kPoint1 = arCone.Segment.Start + kNormal * arCone.fRadius1;
-  NiPoint3 kPoint2 = (arCone.Segment.Start + arCone.Segment.Direction) + kNormal * arCone.fRadius2;
+  NiPoint3 kPoint2 = (arCone.Segment.Start + arCone.Segment.Vector) + kNormal * arCone.fRadius2;
   const NiPoint3 &kResult = Dot(arDirection, kPoint2 - kPoint1) < 0.0f ? kPoint1 : kPoint2;
   return kResult;
 }
@@ -5781,19 +5781,19 @@ __declspec(noalias) bool UpdateClosestPoint(BSTSmallArray<NiPoint3, 4> &arSimple
 // @f4-second-body 0x1408cb860
 // src: PC_PDB_2019 0x1408cb860
 NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
   NiPoint3 kDir = arDirection;
   UnitizeYX(kDir);
-  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Direction.x + arCapsule.Segment.Start.x, arCapsule.Segment.Direction.y + arCapsule.Segment.Start.y, arCapsule.Segment.Direction.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
+  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Vector.x + arCapsule.Segment.Start.x, arCapsule.Segment.Vector.y + arCapsule.Segment.Start.y, arCapsule.Segment.Vector.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
 }
 
 // Q14: the game inlines CalculateSupport(Capsule) in the GJK loop only (its first call stays a call); a
 // __forceinline twin of the same body stands for that one inlined site.
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
   Unitize(kDir);
-  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Direction : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
+  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Vector : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
 }
 
 template <class First>
@@ -5933,7 +5933,7 @@ public:
 class HalfSpace : public ShapeT<HalfSpace> {
 public:
   NiPoint3 Normal;
-  float Distance;
+  float m_Plane_fPosition;
 };
 class AABB : public ShapeT<AABB> {
 public:
@@ -6122,13 +6122,13 @@ public:
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class HalfSpace : public ShapeT<HalfSpace> {
 public:
   NiPoint3 Normal;
-  float Distance;
+  float m_Plane_fPosition;
 };
 
 class Capsule : public ShapeT<Capsule> {
@@ -6143,19 +6143,19 @@ __declspec(noalias) bool UpdateClosestPoint(BSTSmallArray<NiPoint3, 4> &arSimple
 // @f4-second-body 0x1408cb860
 // src: PC_PDB_2019 0x1408cb860
 NiPoint3 CalculateSupport(const Capsule &arCapsule, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
   NiPoint3 kDir = arDirection;
   UnitizeYX(kDir);
-  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Direction.x + arCapsule.Segment.Start.x, arCapsule.Segment.Direction.y + arCapsule.Segment.Start.y, arCapsule.Segment.Direction.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
+  return (Dot(kDir, kAxis) > 0.0f ? NiPoint3(arCapsule.Segment.Vector.x + arCapsule.Segment.Start.x, arCapsule.Segment.Vector.y + arCapsule.Segment.Start.y, arCapsule.Segment.Vector.z + arCapsule.Segment.Start.z) : CopyPoint(arCapsule.Segment.Start)) + kDir * arCapsule.fRadius;
 }
 
 // Q14: the game inlines CalculateSupport(Capsule) in the GJK loop only (its first call stays a call); a
 // __forceinline twin of the same body stands for that one inlined site.
 __forceinline NiPoint3 CalculateSupportInlined(const Capsule &arCapsule, const NiPoint3 &arDirection) {
-  const NiPoint3 &kAxis = arCapsule.Segment.Direction;
+  const NiPoint3 &kAxis = arCapsule.Segment.Vector;
   NiPoint3 kDir(arDirection.x, arDirection.y, arDirection.z);
   Unitize(kDir);
-  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Direction : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
+  return (Dot(kDir, kAxis) > 0.0f ? arCapsule.Segment.Start + arCapsule.Segment.Vector : NiPoint3(arCapsule.Segment.Start.x, arCapsule.Segment.Start.y, arCapsule.Segment.Start.z)) + kDir * arCapsule.fRadius;
 }
 
 template <class First>
@@ -6300,7 +6300,7 @@ public:
 };
 class Point : public ShapeT<Point> {
 public:
-  NiPoint3 Position;
+  NiPoint3 m_Point;
 };
 template <class T> class SweptShape : public ShapeT<SweptShape<T> > {
 public:
@@ -6316,7 +6316,7 @@ __declspec(noalias) NiPoint3 CalculateSupport(const HalfSpace &arShape, const Ni
 // src: PC_PDB_2019 0x1408cc960
 __declspec(noalias) bool UpdateClosestPoint(BSTSmallArray<NiPoint3, 4> &arSimplex, NiPoint3 &arPoint);
 
-inline NiPoint3 CalculateSupport(const Point &arPoint, const NiPoint3 &) { return arPoint.Position; }
+inline NiPoint3 CalculateSupport(const Point &arPoint, const NiPoint3 &) { return arPoint.m_Point; }
 template <class T>
 inline NiPoint3 CalculateSupport(const SweptShape<T> &arShape, const NiPoint3 &arDirection) {
   NiPoint3 r = CalculateSupport(arShape.Shape, arDirection);
@@ -6476,12 +6476,12 @@ public:
 };
 class Point : public ShapeT<Point> {
 public:
-  NiPoint3 Position;
+  NiPoint3 m_Point;
 };
 template <class T> class SweptShape : public ShapeT<SweptShape<T> > {
 public:
-  T Shape;
-  NiPoint3 Sweep;
+  T mShape;
+  NiPoint3 Translation;
 };
 extern const float real_bf800000;
 inline float Sign(float v) { return v > 0.0f ? 1.0f : (v < 0.0f ? real_bf800000 : 0.0f); }
@@ -6496,12 +6496,12 @@ inline NiPoint3 CalculateSupport(const AABB &a, const NiPoint3 &d) {
   return NiPoint3(d.x > 0.0f ? a.Max.x : a.Min.x, d.y > 0.0f ? a.Max.y : a.Min.y,
                   d.z > 0.0f ? a.Max.z : a.Min.z);
 }
-inline NiPoint3 CalculateSupport(const Point &arPoint, const NiPoint3 &) { return arPoint.Position; }
+inline NiPoint3 CalculateSupport(const Point &arPoint, const NiPoint3 &) { return arPoint.m_Point; }
 template <class T>
 inline NiPoint3 CalculateSupport(const SweptShape<T> &arShape, const NiPoint3 &arDirection) {
-  NiPoint3 r = CalculateSupport(arShape.Shape, arDirection);
-  if (Dot(arShape.Sweep, arDirection) > 0.0f)
-    r += arShape.Sweep;
+  NiPoint3 r = CalculateSupport(arShape.mShape, arDirection);
+  if (Dot(arShape.Translation, arDirection) > 0.0f)
+    r += arShape.Translation;
   return r;
 }
 

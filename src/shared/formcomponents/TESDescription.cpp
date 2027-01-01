@@ -23,16 +23,16 @@ class TESDescription {
 public:
   TESDescription();
   virtual ~TESDescription();
-  uint32_t fileOffset;
-  uint32_t chunkOffset;
-  BGSLocalizedStringDL descriptionText;
+  uint32_t uiFileOffset;
+  uint32_t uiChunkOffset;
+  BGSLocalizedStringDL DescriptionText;
 };
 
 // src: RTTI and modding community TESDescription layout.
 TESDescription::TESDescription() {
-  BGSLocalizedStringDL_ctor(&descriptionText);
-  fileOffset = 0;
-  chunkOffset = 0;
+  BGSLocalizedStringDL_ctor(&DescriptionText);
+  uiFileOffset = 0;
+  uiChunkOffset = 0;
 }
 
 // @f4 0x14014fa40  shared/formcomponents/TESDescription.cpp:79
@@ -224,22 +224,22 @@ inline MemoryManager &GetMemoryManager() {
 class BSString {
 public:
   char *pString;
-  unsigned short usLen;
-  unsigned short usMaxLen;
+  unsigned short sLen;
+  unsigned short sMaxLen;
   bool BSStringT_char_1_DynamicMemoryManagementPol_Set(const char *apString, uint64_t auiMaxLen);
   BSString &BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(const char *apString);
   uint64_t BSStringT_char_1_DynamicMemoryManagementPol_QLength() const;
   const char *c_str() const { return pString ? pString : ""; }
   unsigned length() const {
-    if (usLen == 0xFFFF)
+    if (sLen == 0xFFFF)
       return (unsigned)strlen(pString);
-    return usLen;
+    return sLen;
   }
   void SetAt(uint64_t i, char c) {
     if (pString && i < length()) {
       pString[i] = c;
       if (!c)
-        usLen = (unsigned short)(i <= 0xFFFF ? i : 0xFFFF);
+        sLen = (unsigned short)(i <= 0xFFFF ? i : 0xFFFF);
     }
   }
 };

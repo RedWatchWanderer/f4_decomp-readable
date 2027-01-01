@@ -232,14 +232,14 @@ struct Container
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
+    uint64_t m_properties;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_coreShape;
     uint64_t unk38;
-    Interface* interface;
+    Interface* m_mask;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_maskWrapper_m_maskedShape;
     uint8_t data[1];
 };
 
@@ -247,7 +247,7 @@ void hkSignal1_unsigned_char_fire(void* data, uint8_t value);
 
 uint8_t hknpMaskedShape_commitChanges(Container* container)
 {
-    Interface* interface = container->interface;
+    Interface* interface = container->m_mask;
     uint8_t result = interface->commitChanges();
     hkSignal1_unsigned_char_fire(&container->data, 2);
     return result;
@@ -503,9 +503,9 @@ struct hknpShapeQueryInfo {
 };
 
 struct hknpCollisionQuery {
-    uint64_t m_word0;
+    uint64_t m_filter;
     uint64_t m_word1;
-    uint64_t m_word2;
+    uint64_t m_filterData_m_userData;
     uint8_t m_levelOfDetail;
     uint8_t m_flagsAndPad[7];
 };
@@ -669,9 +669,9 @@ struct hknpShapeQueryInfo {
 };
 
 struct hknpCollisionQuery {
-    uint64_t m_word0;
+    uint64_t m_filter;
     uint64_t m_word1;
-    uint64_t m_word2;
+    uint64_t m_filterData_m_userData;
     uint8_t m_levelOfDetail;
     uint8_t m_flagsAndPad[7];
 };

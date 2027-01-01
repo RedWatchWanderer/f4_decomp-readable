@@ -21,12 +21,12 @@ struct Conv { Conv() {} Conv(const Conv&) {} };
 template <int N> struct Gap { char c[N]; Gap() {} Gap(const Gap&) {} };
 struct Lambda
 {
-	int f0;
-	int f4;
+	int Arg1Converter;
+	int Arg2Converter;
 	Gap<8> kGap0;
-	void* f10;
-	void* f18;
-	int f20;
+	void* TheEvent;
+	void* rVM;
+	int uiArgCount;
 };
 struct FuncImpl
 {

@@ -19,15 +19,15 @@ struct Type { const char* name; Type* parent; };
 extern Type NiAVObject_ms_RTTI, NiRollController_ms_RTTI, NiLookAtController_ms_RTTI, NiPathController_ms_RTTI;
 struct Object;
 struct Root { virtual void v0(); virtual void v1(); virtual Type* GetRTTI(); virtual void v3(); virtual Object* IsNode(); };
-struct Controller:Root { void* fields[7]; Controller* next; void NiOldAnimationConverter_ConvertRollController(); void NiOldAnimationConverter_ConvertLookAtController(); void NiOldAnimationConverter_ConvertPathController(); };
-struct Object:Root { void* p8; void* p10; Controller* controller; void* fields[33]; Object** children; unsigned short capacity,end,count,grow; };
+struct Controller:Root { void* fields[7]; Controller* m_spNext; void NiOldAnimationConverter_ConvertRollController(); void NiOldAnimationConverter_ConvertLookAtController(); void NiOldAnimationConverter_ConvertPathController(); };
+struct Object:Root { void* p8; void* m_kName; Controller* m_spControllers; void* fields[33]; Object** children; unsigned short capacity,end,count,grow; };
 inline bool IsKind(Root* object,Type* wanted) { Type* type=object->GetRTTI(); while(type) { if(type==wanted)return true; type=type->parent; } return false; }
 struct NiStream { void NiOldAnimationConverter_RecurseScene(Object* pkObject); };
 void NiStream::NiOldAnimationConverter_RecurseScene(Object* pkObject) {
  if(pkObject && IsKind(pkObject,&NiAVObject_ms_RTTI)) {
-  Controller* pkController=pkObject->controller;
+  Controller* pkController=pkObject->m_spControllers;
   while(pkController) {
-   Controller* pkNextController=pkController->next;
+   Controller* pkNextController=pkController->m_spNext;
    if(IsKind(pkController,&NiRollController_ms_RTTI))pkController->NiOldAnimationConverter_ConvertRollController();
    else if(IsKind(pkController,&NiLookAtController_ms_RTTI))pkController->NiOldAnimationConverter_ConvertLookAtController();
    else if(IsKind(pkController,&NiPathController_ms_RTTI))pkController->NiOldAnimationConverter_ConvertPathController();
@@ -55,22 +55,22 @@ class Ctl424
 
     void SetField(unsigned short uVal, unsigned short uMask, unsigned short uPos)
     {
-        m_uiObjectFlags = (m_uiObjectFlags & ~uMask) | (uVal << uPos);
+        m_uFlags = (m_uFlags & ~uMask) | (uVal << uPos);
     }
     unsigned short GetField(unsigned short uMask, unsigned short uPos) const
     {
-        return (m_uiObjectFlags & uMask) >> uPos;
+        return (m_uFlags & uMask) >> uPos;
     }
     void SetBit(bool bVal, unsigned short uMask)
     {
         if (bVal)
-            m_uiObjectFlags |= uMask;
+            m_uFlags |= uMask;
         else
-            m_uiObjectFlags &= ~uMask;
+            m_uFlags &= ~uMask;
     }
     bool GetBit(unsigned short uMask) const
     {
-        return (m_uiObjectFlags & uMask) != 0;
+        return (m_uFlags & uMask) != 0;
     }
 
     AnimType GetAnimType() const
@@ -108,7 +108,7 @@ class Ctl424
     }
 
     void* field00;void* field08;
-    unsigned short m_uiObjectFlags;
+    unsigned short m_uFlags;
     unsigned short field12;
     float m_fFrequency;
     float m_fPhase;
@@ -133,14 +133,14 @@ void __cdecl NiOldAnimationConverter_SynchronizeTimeControllers(Ctl424* pkSrc, C
 struct RefObject
 {
     void* m_vtable;
-    long m_refCount;
+    long m_uiRefCount;
 };
 
 RefObject** NiPointer_NiTransformController_ctor(RefObject** slot, RefObject* apObject)
 {
     *slot = apObject;
     if (apObject)
-        _InterlockedIncrement(&apObject->m_refCount);
+        _InterlockedIncrement(&apObject->m_uiRefCount);
     return slot;
 }
 
@@ -149,13 +149,13 @@ struct RefCounted
 {
 	virtual void* Dtor(unsigned int auiFlags);
 	virtual void DeleteThis();
-	long iRefCount;
+	long m_uiRefCount;
 };
 
 void NiPointer_NiTransformController_dtor(RefCounted** apObject)
 {
 	RefCounted* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
 		pObject->DeleteThis();
 }
 
@@ -166,26 +166,26 @@ void NiPointer_NiTransformController_dtor(RefCounted** apObject)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConverter(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -211,7 +211,7 @@ struct NiFloatInterpolator
 struct Object2
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
     int m10; // +0x10
     uint8_t pad14[0x4];
@@ -268,7 +268,7 @@ void NiFloatInterpolator::SetKeys(NiFloatKey* pkKeys, unsigned int apArg3, int e
                 if (value5 != 0)
                 {
                     void* value6 = m_spFloatData;
-                    _InterlockedIncrement((long*)&value5->m8);
+                    _InterlockedIncrement((long*)&value5->m_uiRefCount);
                     value7 = (NiFloatData*)value6;
                 }
                 m_spFloatData = (NiFloatData*)value5;
@@ -310,7 +310,7 @@ struct NiPoint3Interpolator
 struct Object2
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
     int m10; // +0x10
     uint8_t pad14[0x4];
@@ -367,7 +367,7 @@ void NiPoint3Interpolator::SetKeys(NiPosKey* pkKeys, unsigned int apArg3, int eT
                 if (value5 != 0)
                 {
                     void* value6 = m_spPoint3Data;
-                    _InterlockedIncrement((long*)&value5->m8);
+                    _InterlockedIncrement((long*)&value5->m_uiRefCount);
                     value7 = (NiPosData*)value6;
                 }
                 m_spPoint3Data = (NiPosData*)value5;
@@ -402,12 +402,12 @@ extern "C" char atexit_BSFixedString_QEmptyString_empty;
 
 struct Cls_141c31170 {
     uint8_t unk00[0x20];
-    void* ptr20;
+    void* m_pkLookAt;
 };
 
 extern "C" void NiLookAtInterpolator_SetLookAt(Cls_141c31170* self, void* arg)
 {
-    self->ptr20 = arg;
+    self->m_pkLookAt = arg;
     uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = flags | 1;

@@ -28,13 +28,13 @@ class MinBoundingSphereFinder {
         ~SimplexBoundingSphere();
     };
 
-    hkVector4f *vertices;
-    int numVertices;
-    int depth;
+    hkVector4f *verts;
+    int numVerts;
+    int current;
     SimplexBoundingSphere work[5];
 
     __forceinline MinBoundingSphereFinder(hkVector4f *points, int count)
-        : vertices(points), numVertices(count), depth(0) {}
+        : verts(points), numVerts(count), current(0) {}
     hkSphere Find();
 };
 }

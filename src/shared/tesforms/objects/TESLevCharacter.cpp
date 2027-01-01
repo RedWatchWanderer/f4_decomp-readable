@@ -107,16 +107,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TESLevCharacter_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -140,8 +140,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t TESLevCharacter_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -149,7 +149,7 @@ struct Callback {
 uint32_t Callback::TESLevCharacter_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -221,15 +221,15 @@ struct TESFile
 {
     int32_t m_lastError;
     TESFile* pThreadSafeParent;
-    unsigned char threadFileMap[0x30];
+    unsigned char ThreadSafeFileMap[0x30];
     void* spPageCache;
     BSFile* m_pLockedFile;
     BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;
-    char filename[260];
-    char directory[260];
+    char m_Filename[260];
+    char m_Path[260];
     char* m_pBuffer;
     uint32_t m_uiBufferAllocSize;
     uint32_t m_firstCellOffset;
@@ -247,9 +247,9 @@ struct TESFile
     uint32_t m_actualChunkSize;
 };
 
-struct ScratchChunk
+struct MemoryManager_AutoScrapBuffer
 {
-    void* data;
+    void* pPtr;
 };
 
 struct ModelComponent
@@ -275,24 +275,24 @@ struct ObjectForm
 
 
 struct EntryData { unsigned short level, reserved; unsigned form; unsigned short count; unsigned char chance,flags; };
-struct ListEntry { void* form; void* ownership; };
-struct ListData {
-    void* entries; uint64_t global; void* conditionState; char conditions[0x13]; unsigned char flags,maxCount;
+struct LEVELED_OBJECT { void* pForm; void* pItemExtra; };
+struct TESLeveledList {
+    void* entries; uint64_t pChanceGlobal; void* pKeywordChanceA; char conditions[0x13]; unsigned char cLLFlags,cMaxUseAllCount;
 };
 struct LeveledItem : ObjectForm {
-    char boundState[0x48]; ListData list;
+    char boundState[0x48]; TESLeveledList list;
 };
 struct TESLevCharacter : LeveledItem, ModelComponent {
     bool TESLevCharacter_Load(TESFile*);
 };
-extern ListEntry* plastload_TESLevCharacter;
+extern LEVELED_OBJECT* plastload_TESLevCharacter;
 extern __declspec(thread) int32_t etMemContextS;
 unsigned char TESFile_GetTESForm(TESFile*);
-void TESLeveledList_AllocateNewLeveledListArray(ListData*,unsigned char);
-void TESLeveledList_SetChanceNone(ListData*,unsigned char);
-void TESLeveledList_SetSpecialGlobal(ListData*,unsigned);
+void TESLeveledList_AllocateNewLeveledListArray(TESLeveledList*,unsigned char);
+void TESLeveledList_SetChanceNone(TESLeveledList*,unsigned char);
+void TESLeveledList_SetSpecialGlobal(TESLeveledList*,unsigned);
 void BGSTypedFormValuePair_Load(void*,TESFile*);
-ListEntry* TESLeveledList_AddLeveledObject(ListData*,unsigned short,unsigned short,unsigned char,uint64_t,void*);
+LEVELED_OBJECT* TESLeveledList_AddLeveledObject(TESLeveledList*,unsigned short,unsigned short,unsigned char,uint64_t,void*);
 void MemoryManager_UpdateInitState(void*,int*);
 void* MemoryManager_Allocate(void*,size_t,unsigned,bool);
 extern char MemoryManager_Instance_cbuffer;
@@ -306,8 +306,8 @@ bool TESFile_NextChunk(TESFile*);
 bool TESFile_GetChunkData_uint(TESFile*, void*, uint32_t);
 void TESForm_LoadVMData(TESLevCharacter*, TESFile*);
 void TESModel_LoadModelChunk(ModelComponent*, TESFile*);
-void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*, uint64_t, uint64_t);
-void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(MemoryManager_AutoScrapBuffer*, uint64_t, uint64_t);
+void MemoryManager_AutoScrapBuffer_dtor(MemoryManager_AutoScrapBuffer*);
 void BGSMod_Template_Items_Load(void*, TESFile*);
 void TESForm_LoadSoundTagComponent(TESLevCharacter*, TESFile*);
 enum SubrecordType {
@@ -377,9 +377,9 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* apFile) {
         case kEDID: {
             AllocationContext context;
             context.Enter(98);
-            ScratchChunk buffer;
+            MemoryManager_AutoScrapBuffer buffer;
             MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
-            char* name = static_cast<char*>(buffer.data);
+            char* name = static_cast<char*>(buffer.pPtr);
             TESFile_GetChunkData_uint(apFile, name, apFile->m_actualChunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
@@ -407,11 +407,11 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* apFile) {
             reinterpret_cast<ReadComponent>(ObjectForm::dispatch[45])(this, apFile);
             break;
 
-        case kLLKC: BGSTypedFormValuePair_Load(&list.conditionState,apFile); break;
+        case kLLKC: BGSTypedFormValuePair_Load(&list.pKeywordChanceA,apFile); break;
         case kLVLD: { unsigned char chance=0; TESFile_GetChunkData_uint(apFile,&chance,1); TESLeveledList_SetChanceNone(&list,chance); break; }
-        case kLVLF: TESFile_GetChunkData_uint(apFile,&list.flags,1); break;
-        case kLVLM: TESFile_GetChunkData_uint(apFile,&list.maxCount,1); break;
-        case kLVLG: { unsigned id=0; TESFile_GetChunkData_uint(apFile,&id,4); list.global=id; break; }
+        case kLVLF: TESFile_GetChunkData_uint(apFile,&list.cLLFlags,1); break;
+        case kLVLM: TESFile_GetChunkData_uint(apFile,&list.cMaxUseAllCount,1); break;
+        case kLVLG: { unsigned id=0; TESFile_GetChunkData_uint(apFile,&id,4); list.pChanceGlobal=id; break; }
         case kLVSG: { unsigned id=0; TESFile_GetChunkData_uint(apFile,&id,4); TESLeveledList_SetSpecialGlobal(&list,id); break; }
         case kLLCT: case kLVLO: case kCOED: case CIDA_ID: case kLLOF:
             switch(TESFile_GetTESChunk(apFile)) {
@@ -431,7 +431,7 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* apFile) {
                     void* memory=MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,24,0,false);
                     void* ownership=memory ? ContainerItemExtra_ctor(memory) : 0;
                     ContainerItemExtra_Load(ownership,apFile);
-                    plastload_TESLevCharacter->ownership=ownership;
+                    plastload_TESLevCharacter->pItemExtra=ownership;
                     allocation.Leave();
                 }
                 break;
@@ -450,7 +450,7 @@ struct RefCountedObject
     virtual void unk00();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 void TESLevCharacter_Clone3D(void* unusedRdx, void* unusedRcx, RefCountedObject** arsp3d)
@@ -459,7 +459,7 @@ void TESLevCharacter_Clone3D(void* unusedRdx, void* unusedRcx, RefCountedObject*
     if (object != 0)
     {
         *arsp3d = 0;
-        if (_InterlockedDecrement(&object->refCount) == 0)
+        if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
             object->DeleteThis();
     }
 }
@@ -852,13 +852,13 @@ ENUM_FORM_ID GetTESLevCharacterFactoryFormID(const IFormFactory*)
 
 // @f4 0x14031c5f0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESLevCharacter_46_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESLevCharacter_46 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESLevCharacter_46_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESLevCharacter_46_GetFormName(ConcreteFormFactory_TESLevCharacter_46* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESLevCharacter_46_GetFormName
 
@@ -871,13 +871,13 @@ int ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectCategory()
 
 // @f4 0x14031c610  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESLevCharacter_46_14_0 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectName(ConcreteObjectFormFactory_TESLevCharacter_46_14_0* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectName
 

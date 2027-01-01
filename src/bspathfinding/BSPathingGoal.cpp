@@ -64,30 +64,30 @@ struct LightSource
 
 struct LightDesc
 {
-    uint32_t type;                // 00
-    Vector3u position;   // 04
-    uint32_t radius;              // 10
-    float intensity0;             // 14
-    float intensity1;             // 18
+    uint32_t eType;                // 00
+    Vector3u Point;   // 04
+    uint32_t fAngle;              // 10
+    float fAngleToleranceCCW;             // 14
+    float fAngleToleranceCW;             // 18
 };
 
 void FillLightDesc(const LightSource& light, LightDesc& arOutFaceTarget)
 {
     switch (light.flags & 0xc) {
     case 0:
-        arOutFaceTarget.type = 0;
+        arOutFaceTarget.eType = 0;
         break;
     case 4:
-        arOutFaceTarget.type = 1;
-        arOutFaceTarget.radius = light.position.x;
+        arOutFaceTarget.eType = 1;
+        arOutFaceTarget.fAngle = light.position.x;
         break;
     case 8:
     case 0xc:
-        arOutFaceTarget.type = ((light.flags & 0xc) != 8) + 2;
-        arOutFaceTarget.position = light.position;
+        arOutFaceTarget.eType = ((light.flags & 0xc) != 8) + 2;
+        arOutFaceTarget.Point = light.position;
         break;
     }
-    arOutFaceTarget.intensity0 = arOutFaceTarget.intensity1 = light.intensity;
+    arOutFaceTarget.fAngleToleranceCCW = arOutFaceTarget.fAngleToleranceCW = light.intensity;
 }
 
 // @f4 0x142503970  bspathfinding/BSPathingGoal.cpp:23
@@ -159,7 +159,7 @@ struct BSPathingGoal {
     float TargetPoint_y;
     float TargetPoint_z;
     float fTargetAngleTolerance;
-    char sub[0x30];
+    char Location[0x30];
     float fZDelta;
     float fGoalRadius;
     float fNormalizedSpeedAtGoal;
@@ -169,7 +169,7 @@ struct BSPathingGoal {
 void BSPathingLocation_Read(void* sub);
 
 void BSPathingGoal::Read(BSPathingStreamRead& arStream) {
-    BSPathingLocation_Read(sub);
+    BSPathingLocation_Read(Location);
     arStream.DoRead(&fGoalRadius);
     arStream.DoRead(&fZDelta);
     arStream.DoRead(&TargetPoint_x);

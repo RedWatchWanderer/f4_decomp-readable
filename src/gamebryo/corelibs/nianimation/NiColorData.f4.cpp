@@ -97,13 +97,13 @@ public:
     virtual ~NiColorData();
 
     uint32_t m_uiNumKeys;
-    NiColorKey* m_pKeys;
+    NiColorKey* m_pkKeys;
     int32_t m_eType;
 };
 
 // src: RTTI (NiColorData vtable, then NiRefObject's)
 NiColorData::~NiColorData()
 {
-    if (m_pKeys)
-        NiAnimationKey_ms_deletes_18[m_eType](m_pKeys);
+    if (m_pkKeys)
+        NiAnimationKey_ms_deletes_18[m_eType](m_pkKeys);
 }

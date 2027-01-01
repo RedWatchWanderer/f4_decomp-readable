@@ -3,7 +3,7 @@
 #include "ActorState.h"
 
 class BSFixedString {
-    void* m_data;
+    void* pData;
 public:
     BSFixedString(char const* aText) throw();
     BSFixedString& operator=(BSFixedString const& arOther) throw();
@@ -53,9 +53,9 @@ struct WorkbenchMenuBase {
     char m_pad0[0x110];
     Inventory3DManager m_3DManager;
     char m_pad1[0xbf];
-    BSFixedString m_str;
+    BSFixedString _3DModelManager_str3DRendererName;
     char m_pad2[0x120];
-    TESObjectREFR* m_ref;
+    TESObjectREFR* spWorkbenchRef;
 public:
     void ShutdownMenu();
 };
@@ -71,7 +71,7 @@ void WorkbenchMenuBase::ShutdownMenu() // src: PC_PDB_2019 0x140bea810
     {
         InitHelper init;
         if (!(init.flags & 1)) { init.run(); }
-        m_str = BSFixedString_QEmptyString_empty;
+        _3DModelManager_str3DRendererName = BSFixedString_QEmptyString_empty;
         Interface3D_Renderer_Disable(p3DRenderer);
         Interface3D_Renderer_Release(p3DRenderer);
     }
@@ -79,13 +79,13 @@ void WorkbenchMenuBase::ShutdownMenu() // src: PC_PDB_2019 0x140bea810
     if (BSSoundHandle_IsValid(&hCraftingSoundLoop))
         BSSoundHandle_Stop(&hCraftingSoundLoop);
 
-    if (m_ref)
+    if (spWorkbenchRef)
     {
         char* pHolder = (char*)pPlayer_2 + 0x128;
         int state = ((ActorState *)pHolder)->DoGetSitSleepState();
         if (state == 3)
         {
-            void* pRef = m_ref;
+            void* pRef = spWorkbenchRef;
             TESFurniture_Activate(*(void**)((char*)pRef + 0xe0), pRef, pPlayer_2, 0, 0);
         }
     }

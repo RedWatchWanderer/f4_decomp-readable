@@ -162,7 +162,7 @@ class NiMatrix3
 public:
     void NiMatrix3_SaveBinary(NiStream& stream);   // writes the matrix
 
-    float entry[3][4];
+    float m_pEntry[3][4];
 };
 
 // src: RTTI (BSMultiBoundAABB)
@@ -180,13 +180,13 @@ class BSMultiBoundOBB : public BSMultiBoundAABB
 public:
     void BSMultiBoundOBB_SaveBinary(NiStream& stream);
 
-    NiMatrix3 rotation;
+    NiMatrix3 Axis;
 };
 
 void BSMultiBoundOBB::BSMultiBoundOBB_SaveBinary(NiStream& arStream)
 {
     BSMultiBoundAABB::BSMultiBoundAABB_SaveBinary(arStream);
-    rotation.NiMatrix3_SaveBinary(arStream);
+    Axis.NiMatrix3_SaveBinary(arStream);
 }
 }   // namespace ns_BSMultiBoundOBB_SaveBinary
 
@@ -205,7 +205,7 @@ class NiMatrix3
 public:
     bool NiMatrix3_operator_eq(const NiMatrix3& other) const;   // whether the two matrices are equal
 
-    float entry[3][4];
+    float m_pEntry[3][4];
 };
 
 // src: RTTI (NiObject)
@@ -296,28 +296,28 @@ unsigned int BSMultiBoundOBB_QType(const BSMultiBoundOBB*)
 
 // @f4 0x141cacc90  bsmain/BSMultiBoundOBB.cpp:180
 namespace ns_BSMultiBoundOBB_GetVertices {
-struct BoxCorner {
+struct NiPoint3 {
   float x, y, z;
-  BoxCorner &operator*=(float factor) {
+  NiPoint3 &operator*=(float factor) {
     x *= factor;
     y *= factor;
     z *= factor;
     return *this;
   }
-  BoxCorner(const BoxCorner &p) : x(p.x), y(p.y), z(p.z) {}
-  void operator+=(const BoxCorner &p) {
+  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
+  void operator+=(const NiPoint3 &p) {
     x += p.x;
     y += p.y;
     z += p.z;
   }
-  void operator-=(const BoxCorner &p) {
+  void operator-=(const NiPoint3 &p) {
     x -= p.x;
     y -= p.y;
     z -= p.z;
   }
-  BoxCorner(float xValue, float yValue, float zValue)
+  NiPoint3(float xValue, float yValue, float zValue)
       : x(xValue), y(yValue), z(zValue) {}
-  BoxCorner &operator=(const BoxCorner &p) {
+  NiPoint3 &operator=(const NiPoint3 &p) {
     x = p.x;
     y = p.y;
     z = p.z;
@@ -325,7 +325,7 @@ struct BoxCorner {
   }
 };
 struct BoxVector {
-  BoxCorner value;
+  NiPoint3 value;
   float w;
 };
 struct BSMultiBoundOBB {
@@ -337,23 +337,23 @@ struct BSMultiBoundOBB {
 
 // src: reasoned from the eight corners and RTTI-identified BSMultiBoundOBB
 // callers
-void GetOrientedBoxCorners(const BSMultiBoundOBB &box, BoxCorner *apPoints) {
-  BoxCorner kX =
-      BoxCorner(box.axes[0].value.x, box.axes[0].value.y, box.axes[0].value.z);
+void GetOrientedBoxCorners(const BSMultiBoundOBB &box, NiPoint3 *apPoints) {
+  NiPoint3 kX =
+      NiPoint3(box.axes[0].value.x, box.axes[0].value.y, box.axes[0].value.z);
   kX *= box.halfExtents.value.x;
-  BoxCorner kY =
-      BoxCorner(box.axes[1].value.x, box.axes[1].value.y, box.axes[1].value.z);
+  NiPoint3 kY =
+      NiPoint3(box.axes[1].value.x, box.axes[1].value.y, box.axes[1].value.z);
   kY *= box.halfExtents.value.y;
-  BoxCorner kZ =
-      BoxCorner(box.axes[2].value.x, box.axes[2].value.y, box.axes[2].value.z);
+  NiPoint3 kZ =
+      NiPoint3(box.axes[2].value.x, box.axes[2].value.y, box.axes[2].value.z);
   kZ *= box.halfExtents.value.z;
-  BoxCorner kCpX = box.center.value;
+  NiPoint3 kCpX = box.center.value;
   kCpX += kX;
-  BoxCorner kCmX = box.center.value;
+  NiPoint3 kCmX = box.center.value;
   kCmX -= kX;
-  BoxCorner kYpZ = kZ;
+  NiPoint3 kYpZ = kZ;
   kYpZ += kY;
-  BoxCorner kYmZ = kY;
+  NiPoint3 kYmZ = kY;
   kYmZ -= kZ;
   apPoints[0] = kCpX;
   apPoints[0] += kYpZ;
@@ -382,7 +382,7 @@ public:
     enum Side { OnPlane, Positive, Negative };
 
     Side WhichSide(const NiPoint3& point) const {
-        const float distance = normal.Dot(point) - constant;
+        const float distance = m_kNormal.Dot(point) - m_fConstant;
         if (!(distance >= 0.0f))
             return Negative;
         if (distance > 0.0f)
@@ -391,14 +391,14 @@ public:
     }
 
 private:
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 };
 
 class NiFrustumPlanes {
 public:
-    NiPlane planes[6];
-    unsigned int activePlanes;
+    NiPlane m_akCullingPlanes[6];
+    unsigned int m_uiActivePlanes;
 };
 
 struct BoxCorner {
@@ -437,10 +437,10 @@ bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& aPlanes) const {
     const int64_t start = jstart;
     const int64_t step = jstride;
     for (int plane = 0; plane < 6 && visible; ++plane, iplaneActiveFlag <<= 1) {
-        if (aPlanes.activePlanes & iplaneActiveFlag) {
+        if (aPlanes.m_uiActivePlanes & iplaneActiveFlag) {
             bool allOutside = true;
             for (int64_t corner = start; corner < 8 && allOutside; corner += step)
-                allOutside = aPlanes.planes[plane].WhichSide(kboxpoints[corner].point) == NiPlane::Negative;
+                allOutside = aPlanes.m_akCullingPlanes[plane].WhichSide(kboxpoints[corner].point) == NiPlane::Negative;
             visible = !allOutside;
         }
     }

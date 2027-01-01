@@ -106,7 +106,7 @@ BSResource::ErrorCode Demand(const char* pszPath, NiPointer<NiNode>& spModel, co
 // Visitor handed to the scene-graph walk; the walk calls it for each object.
 struct HavokLayerVisitor
 {
-    bool* pbFound; // 0x00
+    bool* bretVal; // 0x00
 };
 
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(NiNode* pRoot, HavokLayerVisitor& rVisitor);
@@ -140,7 +140,7 @@ void BGSDebris::TestHavokLayer()
         if (spModel.m_pObject)
         {
             HavokLayerVisitor kVisitor;
-            kVisitor.pbFound = &bHasHavokLayer;
+            kVisitor.bretVal = &bHasHavokLayer;
             BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(spModel.m_pObject, kVisitor);
         }
     }
@@ -242,7 +242,7 @@ public:
     static void operator delete(void* memory);
 
     uint8_t SourceFiles_pArray[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b[5];
 };
 
@@ -250,7 +250,7 @@ public:
 class BGSDebris : public TESForm, public BGSPreloadable {
 public:
     __forceinline BGSDebris() {
-        formType = 0x5b;
+        cFormType = 0x5b;
     }
     virtual ~BGSDebris();
 

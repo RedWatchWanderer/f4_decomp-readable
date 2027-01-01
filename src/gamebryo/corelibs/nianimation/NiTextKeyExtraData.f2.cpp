@@ -16,8 +16,8 @@ public:
     bool IsEqual(NiTextKeyExtraData* other);
 
     uint8_t            unk00[0x18];
-    uint32_t           keyCount; // 0x18
-    NiTextKey* keys;     // 0x20
+    uint32_t           m_uiNumKeys; // 0x18
+    NiTextKey* m_pKeys;     // 0x20
 };
 
 // IsEqual: the same number of keys, with the same times and texts.
@@ -31,13 +31,13 @@ bool NiTextKeyExtraData::IsEqual(NiTextKeyExtraData* pObject)
     {
         return false;
     }
-    if (keyCount != pObject->keyCount)
+    if (m_uiNumKeys != pObject->m_uiNumKeys)
     {
         return false;
     }
-    for (uint32_t uiI = 0; uiI < keyCount; ++uiI)
+    for (uint32_t uiI = 0; uiI < m_uiNumKeys; ++uiI)
     {
-        if (keys[uiI].m_fTime != pObject->keys[uiI].m_fTime || keys[uiI].m_kText != pObject->keys[uiI].m_kText)
+        if (m_pKeys[uiI].m_fTime != pObject->m_pKeys[uiI].m_fTime || m_pKeys[uiI].m_kText != pObject->m_pKeys[uiI].m_kText)
         {
             return false;
         }

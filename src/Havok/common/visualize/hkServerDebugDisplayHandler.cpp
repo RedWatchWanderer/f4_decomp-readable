@@ -323,8 +323,8 @@ finish:
 // @f4 0x141a92740  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:240
 namespace ns_hkServerDebugDisplayHandler_setGeometryTransparency {
 struct Object;
-struct Object2;
-struct Object3;
+struct hkBool;
+struct hkResult;
 
 struct Object
 {
@@ -333,14 +333,14 @@ struct Object
     void* m20; // +0x20
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
-struct Object3
+struct hkResult
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 struct StackObj40
@@ -353,10 +353,10 @@ void* hkOArchive_write32(void*, int);
 void* hkOArchive_write32u(void*, int);
 void* hkOArchive_write64u(void*, void*);
 void* hkOArchive_writeFloat32(void*, float);
-Object2* hkOArchive_isOk(void*, void*);
+hkBool* hkOArchive_isOk(void*, void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
 
-void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, Object3* apArg2, float alpha, void* id, int tag)
+void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, hkResult* apArg2, float alpha, void* id, int tag)
 {
     StackObj40 tmp;
     void* result;
@@ -365,7 +365,7 @@ void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, Object
     void* result4;
     void* result5;
     void* result6;
-    Object2* result7;
+    hkBool* result7;
     void* result8;
     result = EnterCriticalSection(((Object*)((uint8_t*)apArg1 - 0x18))->m20);
     if ((((Object*)((uint8_t*)apArg1 - 0x18))->m0) != 0)
@@ -379,8 +379,8 @@ void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, Object
     unsigned char value8;
     if ((((Object*)((uint8_t*)apArg1 - 0x18))->m0) != 0)
     {
-        result7 = (Object2*)(hkOArchive_isOk(((Object*)((uint8_t*)apArg1 - 0x18))->m0, &tmp));
-        if (result7->m0 == 0)
+        result7 = (hkBool*)(hkOArchive_isOk(((Object*)((uint8_t*)apArg1 - 0x18))->m0, &tmp));
+        if (result7->m_bool == 0)
         {
             goto L_8a;
         }
@@ -392,7 +392,7 @@ void* hkServerDebugDisplayHandler_setGeometryTransparency(Object* apArg1, Object
         value8 = 0;
     }
     result8 = LeaveCriticalSection(((Object*)((uint8_t*)apArg1 - 0x18))->m20);
-    apArg2->m0 = (value8 == 0);
+    apArg2->m_enum = (value8 == 0);
     return apArg2;
 }
 }   // namespace ns_hkServerDebugDisplayHandler_setGeometryTransparency
@@ -964,7 +964,7 @@ struct hkServerDebugDisplayHandler;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct hkBool;
 struct Object6;
 
 class hkDisplaySerializeIStream;
@@ -991,9 +991,9 @@ struct Object4
     __m128 m0; // +0x0
 };
 
-struct Object5
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 struct Object6
@@ -1021,7 +1021,7 @@ void hkOArchive_write8u(void*, unsigned char);
 extern "C" void hkOArchive_write32(void*, int);
 void hkOArchive_write32u(void*, int);
 void hkOArchive_write64u(void*, __int64);
-Object5* hkOArchive_isOk(void*, void*);
+hkBool* hkOArchive_isOk(void*, void*);
 void hkDisplaySerializeOStream_writeQuadVector4(void*, void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
@@ -1068,7 +1068,7 @@ void* hkServerDebugDisplayHandler::displayTriangle(Object6* a, Object2* b, Objec
     }
     {
       unsigned char value8;
-      if ((((hkServerDebugDisplayHandler*)((uint8_t*)this - 0x18))->m0) != 0 && ((hkOArchive_isOk(((hkServerDebugDisplayHandler*)((uint8_t*)this - 0x18))->m0, &tmp2))->m0) != 0)
+      if ((((hkServerDebugDisplayHandler*)((uint8_t*)this - 0x18))->m0) != 0 && ((hkOArchive_isOk(((hkServerDebugDisplayHandler*)((uint8_t*)this - 0x18))->m0, &tmp2))->m_bool) != 0)
       {
           value8 = 1;
       }
@@ -1157,9 +1157,9 @@ struct hkResult
     hkResult(int value) : m_result(value) {}
 };
 
-struct Object3
+struct hkBool
 {
-    uint8_t m0;
+    uint8_t m_bool;
 };
 
 struct StackObj40
@@ -1174,7 +1174,7 @@ int hkOArchive_writeRaw(void* archive, const char* text, int length);
 void hkOArchive_write32(void* archive, uint32_t value);
 void hkOArchive_write64u(void* archive, int64_t value);
 void hkOArchive_writeFloat32(void* archive, float value);
-Object3* hkOArchive_isOk(void* archive, void* result);
+hkBool* hkOArchive_isOk(void* archive, void* result);
 
 class hkServerDebugDisplayHandler
 {
@@ -1210,8 +1210,8 @@ hkResult hkServerDebugDisplayHandler::display3dText(const char* text, const hkVe
     bool ok;
     if (((Object*)(this - 0x18))->m0 != 0)
     {
-        Object3* status = hkOArchive_isOk(((Object*)(this - 0x18))->m0, &tmp);
-        if (status->m0 == 0)
+        hkBool* status = hkOArchive_isOk(((Object*)(this - 0x18))->m0, &tmp);
+        if (status->m_bool == 0)
             goto L_e5;
         ok = true;
     }
@@ -1659,7 +1659,7 @@ hkResult hkServerDebugDisplayHandler::addGeometryLazily(const hkReferencedObject
 // @f4 0x141a93b90  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:979
 namespace ns_hkServerDebugDisplayHandler_doesSupportHashes {
 struct Object;
-struct Object2;
+struct hkBool;
 
 struct Object
 {
@@ -1667,15 +1667,15 @@ struct Object
     unsigned char m50; // +0x50
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkServerDebugDisplayHandler_doesSupportHashes(Object* apArg1, Object2* apArg2)
+hkBool* hkServerDebugDisplayHandler_doesSupportHashes(Object* apArg1, hkBool* apArg2)
 {
-    apArg2->m0 = apArg1->m50;
+    apArg2->m_bool = apArg1->m50;
     return apArg2;
 }
 }   // namespace ns_hkServerDebugDisplayHandler_doesSupportHashes
@@ -1853,7 +1853,7 @@ extern "C" unsigned __int64 getGeometryByteSize(hkArrayBase<hkDisplayGeometry*> 
 class hkServerDebugDisplayHandler {
 public:
     char m_padding0[0x28];                       // +0x00..+0x27
-    hkDisplaySerializeOStream* m_outstream;      // +0x28
+    hkDisplaySerializeOStream* m_outStream;      // +0x28
     char m_padding1[0x18];                       // +0x30..+0x47
     hkCriticalSection* m_outstreamLock;   // +0x48
 
@@ -1878,26 +1878,26 @@ hkResult hkServerDebugDisplayHandler::addGeometryPart(hkArrayBase<hkDisplayGeome
 {
     EnterCriticalSection(m_outstreamLock);
 
-    if (m_outstream)
+    if (m_outStream)
     {
         if (final.m_bool)
         {
-            hkOArchive_write32(m_outstream, static_cast<unsigned int>(getGeometryByteSize(geometries) + 0x29));
-            hkOArchive_write8u(m_outstream, 0x1a);
+            hkOArchive_write32(m_outStream, static_cast<unsigned int>(getGeometryByteSize(geometries) + 0x29));
+            hkOArchive_write8u(m_outStream, 0x1a);
             sendGeometryData(geometries);
-            m_outstream->writeTransform(transform);
-            hkOArchive_write64u(m_outstream, id);
-            hkOArchive_write32(m_outstream, static_cast<unsigned int>(tag));
+            m_outStream->writeTransform(transform);
+            hkOArchive_write64u(m_outStream, id);
+            hkOArchive_write32(m_outStream, static_cast<unsigned int>(tag));
         }
         else
         {
-            hkOArchive_write32(m_outstream, static_cast<unsigned int>(getGeometryByteSize(geometries) + 1));
-            hkOArchive_write8u(m_outstream, 0x19);
+            hkOArchive_write32(m_outStream, static_cast<unsigned int>(getGeometryByteSize(geometries) + 1));
+            hkOArchive_write8u(m_outStream, 0x19);
             sendGeometryData(geometries);
         }
     }
 
-    bool ok = (m_outstream != 0) && (m_outstream->isOk().m_bool != 0);
+    bool ok = (m_outStream != 0) && (m_outStream->isOk().m_bool != 0);
 
     LeaveCriticalSection(m_outstreamLock);
 
@@ -2050,19 +2050,19 @@ finish:
 // @f4 0x141a94830  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:846
 struct LookupTable {
     uint8_t unk00[0x50];
-    uint8_t* entries;
-    int32_t count;
+    uint8_t* m_geometriesAwaitingRequests_m_data;
+    int32_t m_geometriesAwaitingRequests_m_size;
 };
 
 int32_t hkServerDebugDisplayHandler_findIndexForGeometryAwaitingRequest(LookupTable* table, void** key)
 {
-    int64_t count = table->count;
+    int64_t count = table->m_geometriesAwaitingRequests_m_size;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0)
     {
         void* target = *key;
-        uint8_t* entry = table->entries;
+        uint8_t* entry = table->m_geometriesAwaitingRequests_m_data;
         do {
             if (target == *(void**)entry)
                 return index;
@@ -2076,18 +2076,18 @@ int32_t hkServerDebugDisplayHandler_findIndexForGeometryAwaitingRequest(LookupTa
 
 // @f4 0x141a94870  Havok/common/visualize/hkServerDebugDisplayHandler.cpp:57
 namespace ns_getGeometryByteSize {
-struct EntryList {
-    void** entries;
-    int count;
+struct hkArrayBase_hkDisplayGeometry_ptr {
+    void** m_data;
+    int m_size;
 };
 
 int hkDisplaySerializeOStream_computeBytesRequired_hkDisplayGeometry(void* entry);
 
-int getGeometryByteSize(EntryList* geometries)
+int getGeometryByteSize(hkArrayBase_hkDisplayGeometry_ptr* geometries)
 {
     int total = 4;
-    for (int i = 0; i < geometries->count; ++i) {
-        void** entries = geometries->entries;
+    for (int i = 0; i < geometries->m_size; ++i) {
+        void** entries = geometries->m_data;
         void* entry = entries[i];
         total += hkDisplaySerializeOStream_computeBytesRequired_hkDisplayGeometry(entry);
     }
@@ -2404,14 +2404,14 @@ namespace ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_getSize
 // src: PC_PDB_2019 0x141a94d30  int hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_getSize
 
@@ -2487,13 +2487,13 @@ Object* hkServerDebugDisplayHandler_setGeometryVisibility(void* apArg1, Object* 
 namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_setValue {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct Dummy
+struct hkPointerMap_unsigned___int64_int
 {
-    uint64_t* entries;
+    uint64_t* m_map_m_elem;
 };
 
-void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_setValue(Dummy* object, int i, int val)
+void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_setValue(hkPointerMap_unsigned___int64_int* object, int i, int val)
 {
-    object->entries[i * 2 + 1] = val;
+    object->m_map_m_elem[i * 2 + 1] = val;
 }
 }   // namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_setValue

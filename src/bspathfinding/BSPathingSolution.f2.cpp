@@ -220,20 +220,20 @@ struct PathNodes : BSTArrayHeapAllocator, BSTArrayBase {
 
 struct BSPathingSolution {
     unsigned char pathState[0x90];
-    PathNodes nodes;
+    PathNodes CurrentPathingNodes;
     float ComputeDistanceToNode(unsigned endIndex) const;
 };
 
 extern float BSPathingSolution_ComputeDetailedPathLength(const BSPathingSolution* path);
 
 float BSPathingSolution::ComputeDistanceToNode(unsigned aiNode) const {
-    if (!nodes.size)
+    if (!CurrentPathingNodes.size)
         return 0.0f;
-    if (aiNode >= nodes.size - 1)
+    if (aiNode >= CurrentPathingNodes.size - 1)
         return BSPathingSolution_ComputeDetailedPathLength(this);
     float length = 0.0f;
     for (unsigned i = 0; i < aiNode; ++i) {
-        length += nodes[i].position.distanceTo(nodes[i + 1].position);
+        length += CurrentPathingNodes[i].position.distanceTo(CurrentPathingNodes[i + 1].position);
     }
     return length;
 }
@@ -397,14 +397,14 @@ struct BSPathingSolution {
         void* heap;
         char local[0x70];
     };                      // 0x10
-    uint32_t size;          // 0x80
+    uint32_t VirtualPathingNodes_iSize;          // 0x80
 };
 
 void BSPathingSolution::BSPathingSolution_GetPrevAndNextNodeIndex(float afParameter, uint32_t* airRetPrevIndex, uint32_t* airRetNextIndex)
 {
-    if (afParameter == (float)(size - 1)) {
-        *airRetPrevIndex = size - 2;
-        *airRetNextIndex = size - 1;
+    if (afParameter == (float)(VirtualPathingNodes_iSize - 1)) {
+        *airRetPrevIndex = VirtualPathingNodes_iSize - 2;
+        *airRetNextIndex = VirtualPathingNodes_iSize - 1;
         return;
     }
     *airRetPrevIndex = (int)afParameter;
@@ -439,7 +439,7 @@ public:
 class BSPathingSpline
 {
 public:
-    BSPathingSpline() : kStart(NiPoint3_ZERO), kStartTangent(NiPoint3_ZERO), kEnd(NiPoint3_ZERO), kEndTangent(NiPoint3_ZERO), kCoefficient(NiPoint3_ZERO), fLength(FLT_MAX)
+    BSPathingSpline() : kStart(NiPoint3_ZERO), kStartTangent(NiPoint3_ZERO), kEnd(NiPoint3_ZERO), kEndTangent(NiPoint3_ZERO), SplineDelta(NiPoint3_ZERO), fOneOverDeltaSqrXYLength(FLT_MAX)
     {
     }
     void SetKeys(const NiPoint3& arStart, const NiPoint3& arStartTangent, const NiPoint3& arEnd, const NiPoint3& arEndTangent, bool abNormalize);
@@ -450,8 +450,8 @@ public:
     NiPoint3 kStartTangent;   // 0x0c
     NiPoint3 kEnd;            // 0x18
     NiPoint3 kEndTangent;     // 0x24
-    NiPoint3 kCoefficient;    // 0x30
-    float fLength;            // 0x3c
+    NiPoint3 SplineDelta;    // 0x30
+    float fOneOverDeltaSqrXYLength;            // 0x3c
 };
 
 class BSPathingNodeArray : public BSTArrayHeapAllocator, public BSTArrayBase
@@ -521,19 +521,19 @@ void BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentParamete
 
 // @f4 0x14249eed0  bspathfinding/BSPathingSolution.cpp:1511
 namespace ns_BSPathingSolution_FindPointOnVirtualPath {
-struct PathSurface;
+struct BSTSmartPointer_BSPathingCell;
 struct SurfaceMethods {
-  void (*destroy)(PathSurface *, unsigned);
+  void (*destroy)(BSTSmartPointer_BSPathingCell *, unsigned);
   void *queries[10];
-  bool (*connected)(PathSurface *, PathSurface *const &);
+  bool (*connected)(BSTSmartPointer_BSPathingCell *, BSTSmartPointer_BSPathingCell *const &);
 };
-struct PathSurface {
-  SurfaceMethods *methods;
+struct BSTSmartPointer_BSPathingCell {
+  SurfaceMethods *pPtr;
   long refs;
   void retain() { _InterlockedIncrement(&refs); }
   void release() {
     if (!_InterlockedDecrement(&refs))
-      methods->destroy(this, 1);
+      pPtr->destroy(this, 1);
   }
 };
 struct NiPoint3 {
@@ -558,7 +558,7 @@ struct BSPathingLocation {
 };
 struct PathNode : BSPathingLocation {
   void *link;
-  PathSurface *const &BSPathingLocation_GetCell() const;
+  BSTSmartPointer_BSPathingCell *const &BSPathingLocation_GetCell() const;
   bool BSVirtualPathingNode_IsVirtualTeleportDoorNode() const;
 };
 extern BSPathingLocation *BSPathingLocation_ctor_NiPoint3(BSPathingLocation *, const NiPoint3 &,
@@ -603,14 +603,14 @@ bool BSPathingSolution::BSPathingSolution_FindPointOnVirtualPath(float afCurrent
     } else if (second <= 0)
       break;
     PathNode &start = at(first), &end = at(second);
-    PathSurface *left = start.BSPathingLocation_GetCell();
+    BSTSmartPointer_BSPathingCell *left = start.BSPathingLocation_GetCell();
     if (left)
       left->retain();
-    PathSurface *const &surface = end.BSPathingLocation_GetCell();
-    PathSurface *spnextCell = surface;
+    BSTSmartPointer_BSPathingCell *const &surface = end.BSPathingLocation_GetCell();
+    BSTSmartPointer_BSPathingCell *spnextCell = surface;
     if (surface)
       surface->retain();
-    if (left && spnextCell && left->methods->connected(left, spnextCell)) {
+    if (left && spnextCell && left->pPtr->connected(left, spnextCell)) {
       const NiPoint3 &origin = start.Location;
       const NiPoint3 &finish = end.Location;
       NiPoint3 delta = finish - origin;
@@ -789,10 +789,10 @@ class BSPathingSpline {
 public:
     class SqrLengthFromPointFunctor {
     public:
-        explicit SqrLengthFromPointFunctor(const NiPoint3& point) : point(&point) {}
+        explicit SqrLengthFromPointFunctor(const NiPoint3& point) : rPoint(&point) {}
 
     private:
-        const NiPoint3* point;
+        const NiPoint3* rPoint;
     };
 };
 
@@ -908,16 +908,16 @@ extern const NiPoint3 NiPoint3_ZERO;
 extern const float real_41200000;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
-struct HermiteSegment;
-void BSPathingSpline_SetKeys_NiPoint3(HermiteSegment &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &,
+struct BSPathingSpline;
+void BSPathingSpline_SetKeys_NiPoint3(BSPathingSpline &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &,
                    const NiPoint3 &, bool);
-struct HermiteSegment
+struct BSPathingSpline
 {
-    NiPoint3 cubic, quadratic, linear, origin, displacement;
-    float inversePlanarLengthSquared;
-    HermiteSegment()
+    NiPoint3 cubic, quadratic, linear, origin, SplineDelta;
+    float fOneOverDeltaSqrXYLength;
+    BSPathingSpline()
         : cubic(NiPoint3_ZERO), quadratic(NiPoint3_ZERO), linear(NiPoint3_ZERO), origin(NiPoint3_ZERO),
-          displacement(NiPoint3_ZERO), inversePlanarLengthSquared(FLT_MAX)
+          SplineDelta(NiPoint3_ZERO), fOneOverDeltaSqrXYLength(FLT_MAX)
     {
     }
 };
@@ -939,7 +939,7 @@ struct BSPathingSolution
 };
 
 typedef bool (*CurveTest)(void*, const NiPoint3&, const NiPoint3&, NiPoint3&, float&, float&);
-void BSPathingSpline_FindClosestPointOnSpline(const HermiteSegment*, CurveTest, void*, float, unsigned, float&, NiPoint3&, float&);
+void BSPathingSpline_FindClosestPointOnSpline(const BSPathingSpline*, CurveTest, void*, float, unsigned, float&, NiPoint3&, float&);
 
 void BSPathingSolution_FindClosestPointOnPathImpl(const BSPathingSolution* path, CurveTest arFunctor, NiPoint3& arPoint, float start,
                    float& arfReturnParameter, NiPoint3& arReturnPoint)
@@ -954,7 +954,7 @@ void BSPathingSolution_FindClosestPointOnPathImpl(const BSPathingSolution* path,
         float bestDistance = FLT_MAX;
         bool searching = true;
         for (; key + 1 < inodeCount && searching; ++key) {
-            HermiteSegment spline;
+            BSPathingSpline spline;
             const CurveKnot& a = path->CurrentPathingNodes_pBuffer[key];
             const CurveKnot& b = path->CurrentPathingNodes_pBuffer[key + 1];
             BSPathingSpline_SetKeys_NiPoint3(spline, a.position, a.tangent, b.position, b.tangent, false);
@@ -990,13 +990,13 @@ void BSPathingSolution_FindClosestPointOnPathImpl(const BSPathingSolution* path,
 namespace ns_BSPathingSpline_FindClosestPointOnSpline {
 struct BSPathingSpline {
     NiPoint3 cubic, quadratic, linear, origin;
-    NiPoint3 plane;
-    float inverseNormal;
+    NiPoint3 SplineDelta;
+    float fOneOverDeltaSqrXYLength;
 
     void evaluate(float t, NiPoint3 &point) const {
         point = ((cubic * t + quadratic) * t + linear) * t;
-        if (inverseNormal != FLT_MAX)
-            point.z = (point.x * plane.x + point.y * plane.y) * plane.z * inverseNormal;
+        if (fOneOverDeltaSqrXYLength != FLT_MAX)
+            point.z = (point.x * SplineDelta.x + point.y * SplineDelta.y) * SplineDelta.z * fOneOverDeltaSqrXYLength;
         point.x += origin.x;
         point.y += origin.y;
         point.z += origin.z;

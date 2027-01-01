@@ -6176,10 +6176,10 @@ public:
     virtual void Release(void *);
   };
   DataInterface *pInterface;
-  void *Data;
+  void *hData;
   ~ResourceData() {
     if (pInterface)
-      pInterface->Release(Data);
+      pInterface->Release(hData);
   }
 };
 struct SubImageResourceBase {
@@ -7704,10 +7704,10 @@ class MovieDataDef {
 public:
     struct FrameLabelInfo {
         StringDH Name;
-        unsigned int Frame;
+        unsigned int Number;
 
         FrameLabelInfo(const String& name, MemoryHeap* pheap, unsigned int frame)
-            : Name(name, pheap), Frame(frame) {}
+            : Name(name, pheap), Number(frame) {}
     };
 
     char pad00[8];

@@ -70,7 +70,7 @@ public:
     void FromEulerAnglesXYZ(float x, float y, float z);
 
 private:
-    DirectX::XMVECTOR columns[3];
+    DirectX::XMVECTOR m_pEntry[3];
 };
 
 // src: PC_PDB_2019 0x141b90da0
@@ -122,9 +122,9 @@ void NiMatrix3::FromEulerAnglesXYZ(float x, float y, float fZAngle)
     // DirectX uses row vectors; the three result rows become this matrix's columns.
     const XMMATRIX rotationYZ = DirectX::XMMatrixMultiply(rotationZ, rotationY);
     const XMMATRIX rotationXYZ = DirectX::XMMatrixMultiply(rotationYZ, rotationX);
-    columns[0] = rotationXYZ.r[0];
-    columns[1] = rotationXYZ.r[1];
-    columns[2] = rotationXYZ.r[2];
+    m_pEntry[0] = rotationXYZ.r[0];
+    m_pEntry[1] = rotationXYZ.r[1];
+    m_pEntry[2] = rotationXYZ.r[2];
 }
 }   // namespace ns_NiMatrix3_FromEulerAnglesXYZ
 
@@ -136,7 +136,7 @@ public:
     void FromEulerAnglesYXZ(float y, float x, float z);
 
 private:
-    DirectX::XMVECTOR columns[3];
+    DirectX::XMVECTOR m_pEntry[3];
 };
 
 // src: PC_PDB_2019 0x141b91340
@@ -188,9 +188,9 @@ void NiMatrix3::FromEulerAnglesYXZ(float y, float x, float fZAngle)
     // DirectX uses row vectors; the three result rows become this matrix's columns.
     const XMMATRIX rotationZX = DirectX::XMMatrixMultiply(rotationZ, rotationX);
     const XMMATRIX rotationYXZ = DirectX::XMMatrixMultiply(rotationZX, rotationY);
-    columns[0] = rotationYXZ.r[0];
-    columns[1] = rotationYXZ.r[1];
-    columns[2] = rotationYXZ.r[2];
+    m_pEntry[0] = rotationYXZ.r[0];
+    m_pEntry[1] = rotationYXZ.r[1];
+    m_pEntry[2] = rotationYXZ.r[2];
 }
 }   // namespace ns_NiMatrix3_FromEulerAnglesYXZ
 
@@ -450,8 +450,8 @@ static __m128 permute(PackedFloat4 v)
     return _mm_shuffle_ps(v, v, order);
 }
 
-struct PackedBasis {
-    __m128 axis[3];
+struct NiMatrix3 {
+    __m128 m_pEntry[3];
 };
 
 extern __declspec(align(16)) const float DirectX_Internal_PermuteHelper_228_0_1_0_1_Permute_selectMask[4];
@@ -476,21 +476,21 @@ static inline __m128 packBasisXYZ(__m128 x, __m128 y, __m128 z, __m128 xyz, __m1
 }
 
 // Project each axis of the right basis onto the three axes of the left basis.
-PackedBasis* NiMatrix3_TransposeTimes(const PackedBasis* left, PackedBasis* result, const PackedBasis* mat)
+NiMatrix3* NiMatrix3_TransposeTimes(const NiMatrix3* left, NiMatrix3* result, const NiMatrix3* mat)
 {
-    __m128 leftX = left->axis[0];
-    __m128 leftY = left->axis[1];
-    __m128 leftZ = left->axis[2];
-    __m128 rightX = mat->axis[0];
-    __m128 rightY = mat->axis[1];
-    __m128 rightZ = mat->axis[2];
+    __m128 leftX = left->m_pEntry[0];
+    __m128 leftY = left->m_pEntry[1];
+    __m128 leftZ = left->m_pEntry[2];
+    __m128 rightX = mat->m_pEntry[0];
+    __m128 rightY = mat->m_pEntry[1];
+    __m128 rightZ = mat->m_pEntry[2];
 
     __m128 vWOFF;
     vWOFF.m128_u64[0] = ~0ull;
     vWOFF.m128_u32[2] = ~0u;
     vWOFF.m128_u32[3] = 0;
 
-    PackedBasis product;
+    NiMatrix3 product;
     PackedFloat4 xX = permute<0>(dotBasisXYZ(rightX, leftX));
     PackedFloat4 xY = permute<0>(dotBasisXYZ(rightX, leftY));
     PackedFloat4 xZ = dotBasisXYZ(rightX, leftZ);
@@ -504,9 +504,9 @@ PackedBasis* NiMatrix3_TransposeTimes(const PackedBasis* left, PackedBasis* resu
     PackedFloat4 zZ = dotBasisXYZ(rightZ, leftZ);
 
     __m128 alternating = _mm_load_ps(DirectX_Internal_PermuteHelper_228_0_1_0_1_Permute_selectMask);
-    product.axis[0] = packBasisXYZ(xX, xY, xZ, vWOFF, alternating);
-    product.axis[1] = packBasisXYZ(yX, yY, yZ, vWOFF, alternating);
-    product.axis[2] = packBasisXYZ(zX, zY, zZ, vWOFF, alternating);
+    product.m_pEntry[0] = packBasisXYZ(xX, xY, xZ, vWOFF, alternating);
+    product.m_pEntry[1] = packBasisXYZ(yX, yY, yZ, vWOFF, alternating);
+    product.m_pEntry[2] = packBasisXYZ(zX, zY, zZ, vWOFF, alternating);
     *result = product;
     return result;
 }
@@ -515,21 +515,21 @@ PackedBasis* NiMatrix3_TransposeTimes(const PackedBasis* left, PackedBasis* resu
 // @f4 0x141b92030  gamebryo/corelibs/nimain/NiMatrix3.cpp:345
 namespace ns_NiMatrix3_TransformVertices {
 struct NiMatrix3 {
-  __m128 rows[3];
+  __m128 m_pEntry[3];
 };
 
 void NiMatrix3_TransformVertices(const NiMatrix3 &rot, const NiPoint3 &trn,
                    unsigned uiVertexCount, const NiPoint3 *pInVertex, NiPoint3 *pOutVertex) {
   for (unsigned i = 0; i < uiVertexCount; ++i) {
-    pOutVertex[i].x = trn.x + rot.rows[0].m128_f32[0] * pInVertex[i].x +
-                  rot.rows[1].m128_f32[0] * pInVertex[i].y +
-                  rot.rows[2].m128_f32[0] * pInVertex[i].z;
-    pOutVertex[i].y = trn.y + rot.rows[0].m128_f32[1] * pInVertex[i].x +
-                  rot.rows[1].m128_f32[1] * pInVertex[i].y +
-                  rot.rows[2].m128_f32[1] * pInVertex[i].z;
-    pOutVertex[i].z = trn.z + rot.rows[0].m128_f32[2] * pInVertex[i].x +
-                  rot.rows[1].m128_f32[2] * pInVertex[i].y +
-                  rot.rows[2].m128_f32[2] * pInVertex[i].z;
+    pOutVertex[i].x = trn.x + rot.m_pEntry[0].m128_f32[0] * pInVertex[i].x +
+                  rot.m_pEntry[1].m128_f32[0] * pInVertex[i].y +
+                  rot.m_pEntry[2].m128_f32[0] * pInVertex[i].z;
+    pOutVertex[i].y = trn.y + rot.m_pEntry[0].m128_f32[1] * pInVertex[i].x +
+                  rot.m_pEntry[1].m128_f32[1] * pInVertex[i].y +
+                  rot.m_pEntry[2].m128_f32[1] * pInVertex[i].z;
+    pOutVertex[i].z = trn.z + rot.m_pEntry[0].m128_f32[2] * pInVertex[i].x +
+                  rot.m_pEntry[1].m128_f32[2] * pInVertex[i].y +
+                  rot.m_pEntry[2].m128_f32[2] * pInVertex[i].z;
   }
 }
 }   // namespace ns_NiMatrix3_TransformVertices
@@ -554,9 +554,9 @@ inline void XMStoreFloat3_(float* p, __m128 V)
     _mm_store_ss(&p[2], T2);
 }
 
-struct XMMATRIX_ { __m128 r[4]; };
+struct DirectX_XMMATRIX { __m128 r[4]; };
 
-inline __m128 XMVector3TransformNormal_(__m128 V, const XMMATRIX_& M)
+inline __m128 XMVector3TransformNormal_(__m128 V, const DirectX_XMMATRIX& M)
 {
     __m128 vResult = _mm_shuffle_ps(V, V, _MM_SHUFFLE(0, 0, 0, 0));
     vResult = _mm_mul_ps(vResult, M.r[0]);
@@ -583,7 +583,7 @@ public:
 // src: PC_PDB_2019 0x141b923e0
 void NiMatrix3::TransformNormals(const NiMatrix3& rot, unsigned int uiNormalCount, const NiPoint3* pInNormal, NiPoint3* pOutNormal)
 {
-    XMMATRIX_ vrot;
+    DirectX_XMMATRIX vrot;
     vrot.r[0] = rot.m_pEntry[0].m_kVector;
     vrot.r[1] = rot.m_pEntry[1].m_kVector;
     vrot.r[2] = rot.m_pEntry[2].m_kVector;
@@ -617,7 +617,7 @@ public:
     static void TransformNormals(const NiMatrix3&, unsigned int, const NiPoint3A*, NiPoint3A*);
 
 private:
-    __m128 rows[3];
+    __m128 m_pEntry[3];
 };
 
 #endif
@@ -627,9 +627,9 @@ void NiMatrix3::TransformNormals(const NiMatrix3& rot, unsigned int uiNormalCoun
                                  const NiPoint3A* pInNormal, NiPoint3A* pOutNormal)
 {
     DirectX::XMMATRIX vrot;
-    vrot.r[0] = rot.rows[0];
-    vrot.r[1] = rot.rows[1];
-    vrot.r[2] = rot.rows[2];
+    vrot.r[0] = rot.m_pEntry[0];
+    vrot.r[1] = rot.m_pEntry[1];
+    vrot.r[2] = rot.m_pEntry[2];
     for (unsigned int i = 0; i < uiNormalCount; ++i)
     {
         const __m128 vinnorm = pInNormal->vector;
@@ -662,9 +662,9 @@ inline void XMStoreFloat3_(float* p, __m128 V)
     _mm_store_ss(&p[2], T2);
 }
 
-struct XMMATRIX_ { __m128 r[4]; };
+struct DirectX_XMMATRIX { __m128 r[4]; };
 
-inline __m128 XMVector3TransformNormal_(__m128 V, const XMMATRIX_& M)
+inline __m128 XMVector3TransformNormal_(__m128 V, const DirectX_XMMATRIX& M)
 {
     __m128 vResult = _mm_shuffle_ps(V, V, _MM_SHUFFLE(0, 0, 0, 0));
     vResult = _mm_mul_ps(vResult, M.r[0]);
@@ -691,7 +691,7 @@ public:
 // src: PC_PDB_2019 0x141b924c0
 void NiMatrix3::TransformVerticesAndNormals(const NiMatrix3& rot, const NiPoint3& trn, unsigned int uiCount, const NiPoint3* pInVertex, NiPoint3* pOutVertex, const NiPoint3* pInNormal, NiPoint3* pOutNormal)
 {
-    XMMATRIX_ vrot;
+    DirectX_XMMATRIX vrot;
     vrot.r[0] = rot.m_pEntry[0].m_kVector;
     vrot.r[1] = rot.m_pEntry[1].m_kVector;
     vrot.r[2] = rot.m_pEntry[2].m_kVector;
@@ -842,10 +842,10 @@ public:
 
     void ReadFloat(float& value)
     {
-        absoluteCurrentPos += DoRead(&value, sizeof(value));
+        m_uiAbsoluteCurrentPos += DoRead(&value, sizeof(value));
     }
 
-    size_t absoluteCurrentPos;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream
@@ -894,7 +894,7 @@ void NiMatrix3::LoadBinary(NiStream& stream)
 // @f4 0x141b92bf0  gamebryo/corelibs/nimain/NiMatrix3.cpp:1145
 struct Cls {
     uint8_t unk00[0x3a0];
-    void* unk3a0;
+    void* m_pkOstr;
 };
 
 extern "C" void NiMatrix3_SaveBinary(float* data, Cls* self)
@@ -902,7 +902,7 @@ extern "C" void NiMatrix3_SaveBinary(float* data, Cls* self)
     for (int i = 0; i < 3; ++i) {
         float* row = data + i;
         for (int j = 0; j < 3; ++j) {
-            void* obj = self->unk3a0;
+            void* obj = self->m_pkOstr;
             float value = *row;
             void** vtbl = *reinterpret_cast<void***>(obj);
             uint64_t r = reinterpret_cast<uint64_t(*)(void*, float*, int)>(vtbl[6])(obj, &value, 4);
@@ -944,16 +944,16 @@ float NiMatrix3::Determinant()
 extern "C" void NiPoint3_IsOk(float* out);
 
 struct NiMatrix3_lambda_a1d1594f_operator_call_Struct {
-    float* unk00;
-    float* unk08;
-    float* unk10;
+    float* rfXAngle;
+    float* rfYAngle;
+    float* rfZAngle;
 };
 
 extern "C" void NiMatrix3_lambda_a1d1594f_operator_call(NiMatrix3_lambda_a1d1594f_operator_call_Struct* self)
 {
-    float z = *self->unk10;
-    float y = *self->unk08;
-    float x = *self->unk00;
+    float z = *self->rfZAngle;
+    float y = *self->rfYAngle;
+    float x = *self->rfXAngle;
     float pnt[3];
     pnt[0] = x;
     pnt[1] = y;

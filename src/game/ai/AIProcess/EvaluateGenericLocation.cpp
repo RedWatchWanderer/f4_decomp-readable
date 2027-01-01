@@ -28,7 +28,7 @@ class TESBoundObject : public TESForm {};
 class BGSInventoryItem {
 public:
   TESBoundObject *pObject;
-  void *pStackDataHead;
+  void *spStackData;
 };
 struct InventoryItems : BSTArrayHeapAllocator, BSTArrayBase {
   struct Iterator {
@@ -73,23 +73,23 @@ unsigned BSTArray<TESObjectREFR *, BSScrapArrayAllocator>::Add(TESObjectREFR *co
   return index;
 }
 struct LocationFilter {
-  Actor *actor;
-  unsigned objectType;
-  BSTArray<TESObjectREFR *, BSScrapArrayAllocator> results;
-  TESBoundObject *object;
+  Actor *pActor;
+  unsigned ePackageObjectType;
+  BSTArray<TESObjectREFR *, BSScrapArrayAllocator> resultsA;
+  TESBoundObject *pObjectForLocation;
 };
 struct InventoryFilter {
-  LocationFilter *filter;
-  bool found;
+  LocationFilter *rResults;
+  bool bShouldAdd;
   bool visit(BGSInventoryItem &item) {
-    if (!BGSInventoryItem_IsEquipped_uint(&item, 0) && filter->objectType)
-      TESPackage_FormMatchesPackageObjectType(item.pObject, filter->objectType);
-    return found;
+    if (!BGSInventoryItem_IsEquipped_uint(&item, 0) && rResults->ePackageObjectType)
+      TESPackage_FormMatchesPackageObjectType(item.pObject, rResults->ePackageObjectType);
+    return bShouldAdd;
   }
 };
 struct ContainerVisitor {
-  BGSInventoryItem &item;
-  InventoryFilter &visitor;
+  BGSInventoryItem &ritem;
+  InventoryFilter &arFunctor;
 };
 extern void TESContainer_ForEachContainerObject_lambda_207bcdb4(TESContainer *, const ContainerVisitor &);
 extern Actor *TESObjectREFR_pPlayerRefr;
@@ -99,7 +99,7 @@ bool EvaluateGenericLocation(TESObjectREFR *apRef, int64_t aiFilterData) throw()
 
   if (aiFilterData) {
     LocationFilter *filter = reinterpret_cast<LocationFilter *>(aiFilterData);
-    Actor *pActor = filter->actor;
+    Actor *pActor = filter->pActor;
     if (!apRef || refFlag(apRef, 5) || refFlag(apRef, 14) || refFlag(apRef, 11))
       return false;
     if (ReferenceQueries::of(pActor).IsChild(pActor) && !Actor_CanChildUseObject(pActor, apRef))
@@ -108,19 +108,19 @@ bool EvaluateGenericLocation(TESObjectREFR *apRef, int64_t aiFilterData) throw()
       return true;
     TESBoundObject *base = apRef->data.pObjectReference;
     unsigned type = base->cFormType;
-    if (filter->objectType && TESPackage_FormMatchesPackageObjectType(base, filter->objectType)) {
+    if (filter->ePackageObjectType && TESPackage_FormMatchesPackageObjectType(base, filter->ePackageObjectType)) {
       if (!ReferenceQueries::of(apRef).IsDead(apRef, false)) {
         TESObjectREFR_SetTargeted(apRef, true);
-        filter->results.Add(apRef);
+        filter->resultsA.Add(apRef);
       }
-    } else if (filter->object && filter->object == apRef->data.pObjectReference) {
+    } else if (filter->pObjectForLocation && filter->pObjectForLocation == apRef->data.pObjectReference) {
       if (!ReferenceQueries::of(apRef).IsDead(apRef, false)) {
         TESObjectREFR_SetTargeted(apRef, true);
-        filter->results.Add(apRef);
+        filter->resultsA.Add(apRef);
       }
-    } else if (!filter->objectType && !filter->object) {
+    } else if (!filter->ePackageObjectType && !filter->pObjectForLocation) {
       TESObjectREFR_SetTargeted(apRef, true);
-      filter->results.Add(apRef);
+      filter->resultsA.Add(apRef);
     }
     Actor *refActor = apRef->cFormType == 65 ? static_cast<Actor *>(apRef) : 0;
     if ((refActor && apRef != TESObjectREFR_pPlayerRefr) || type == 31) {
@@ -134,9 +134,9 @@ bool EvaluateGenericLocation(TESObjectREFR *apRef, int64_t aiFilterData) throw()
         ContainerVisitor visitor = {BGSInventoryItem_GetScratchItem(), evaluateInv};
         TESContainer_ForEachContainerObject_lambda_207bcdb4(container, visitor);
       }
-      if (evaluateInv.found) {
+      if (evaluateInv.bShouldAdd) {
         TESObjectREFR_SetTargeted(apRef, true);
-        filter->results.Add(apRef);
+        filter->resultsA.Add(apRef);
       }
     }
     return false;

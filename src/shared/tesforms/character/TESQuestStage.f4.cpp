@@ -36,7 +36,7 @@ namespace BGSLocalizedStrings {
 class BGSLocalizedStringDL {
 public:
     BGSLocalizedStrings::ScrapStringBuffer GetText(TESFile& file) const;
-    unsigned int id;
+    unsigned int uiID;
 };
 
 
@@ -48,25 +48,25 @@ public:
     // Q14: Keep the requested size and the available space separate in this inline reset.
     __forceinline void Clear()
     {
-        Char* old = data;
+        Char* old = pString;
         size_t requested = 1; // Space for the terminator.
         size_t needed = requested;
-        if (needed > capacity) {
-            data = static_cast<Char*>(
+        if (needed > sMaxLen) {
+            pString = static_cast<Char*>(
                 MemoryManager::Instance().Allocate(needed * sizeof(Char), 0, false));
-            size_t allocated = data ? needed : 0;
-            capacity = static_cast<unsigned short>(allocated <= 0xffff ? allocated : 0xffff);
-            needed = capacity < requested ? capacity : requested;
+            size_t allocated = pString ? needed : 0;
+            sMaxLen = static_cast<unsigned short>(allocated <= 0xffff ? allocated : 0xffff);
+            needed = sMaxLen < requested ? sMaxLen : requested;
         }
-        if (data) {
+        if (pString) {
             if (needed) {
-                data[0] = 0;
-                length = 0;
+                pString[0] = 0;
+                sLen = 0;
             } else {
-                data = 0;
-                length = capacity = 0;
+                pString = 0;
+                sLen = sMaxLen = 0;
             }
-            if (old != data && old)
+            if (old != pString && old)
                 MemoryManager::Instance().Deallocate(old, false);
         }
     }
@@ -74,26 +74,26 @@ public:
     const Char* GetData() const
     {
         static const Char empty[] = { 0 };
-        return data ? data : empty;
+        return pString ? pString : empty;
     }
 
     operator const Char*() const { return GetData(); }
 
-    Char* data;
-    unsigned short length;
-    unsigned short capacity;
+    Char* pString;
+    unsigned short sLen;
+    unsigned short sMaxLen;
 };
 
 struct QUEST_STAGE_DATA {
-    unsigned short index;
-    unsigned char flags;
-    QUEST_STAGE_DATA() : index(0), flags(0) {}
+    unsigned short usIndex;
+    unsigned char ucFlags;
+    QUEST_STAGE_DATA() : usIndex(0), ucFlags(0) {}
 };
 
 class TESQuestStage {
 public:
     unsigned char pad_0000[0x18];
-    QUEST_STAGE_DATA data;
+    QUEST_STAGE_DATA m_Data;
 };
 
 class TESQuestStageItem {
@@ -149,7 +149,7 @@ const char* TESQuestStageItem::GetLogEntry(const TESQuest* apOwnerQuest) const
                     case 0x58444e49: { // INDX
                         QUEST_STAGE_DATA stagedata;
                         reader->GetChunkData(&stagedata, sizeof(stagedata));
-                        if (stagedata.index == pOwningStage->data.index)
+                        if (stagedata.usIndex == pOwningStage->m_Data.usIndex)
                             inStage = true;
                         else if (inStage)
                             done = true;

@@ -125,8 +125,8 @@ class TESIcon : public TESTexture {};
 class TESEnchantableForm : public BaseFormComponent {
 public:
     EnchantmentItem* pFormEnchanting;
-    uint16_t usAmountofEnchantment;
-    uint16_t usCastingType;
+    uint16_t eCastingType;
+    uint16_t iAmountofEnchantment;
 };
 
 class BGSDestructibleObjectForm : public BaseFormComponent {
@@ -166,7 +166,7 @@ public:
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
 public:
-    BGSKeyword** pKeywords;
+    BGSKeyword** pKeywordsA;
     uint32_t uiNumKeywords;
 };
 

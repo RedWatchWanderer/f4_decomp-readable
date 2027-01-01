@@ -69,14 +69,14 @@ struct MaskResponder14b5 {
 
 struct FlagHolder14b5 {
     unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TESProduceForm_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
+        MaskResponder14b5* responder = self->__this;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
@@ -99,15 +99,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int TESProduceForm_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* apSetting)
 {
     if (apSetting)
-        *state->result &= state->checker->Check(apSetting);
+        *state->bres &= state->__this->Check(apSetting);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESProduceForm_lambda_8070c6ed_operator_call
@@ -178,19 +178,19 @@ public:
 
     void InitializeDataComponent();
 
-    BGSSoundDescriptorForm* harvestSound;
-    TESBoundObject* produceItem;
-    int8_t produceChance[4];
+    BGSSoundDescriptorForm* pHarvestSound;
+    TESBoundObject* pProduceItem;
+    int8_t iProduceChance[4];
 };
 
 void TESProduceForm::InitializeDataComponent()
 {
-    produceItem = 0;
-    harvestSound = 0;
-    produceChance[0] = 0;
-    produceChance[1] = 0;
-    produceChance[2] = 0;
-    produceChance[3] = 0;
+    pProduceItem = 0;
+    pHarvestSound = 0;
+    iProduceChance[0] = 0;
+    iProduceChance[1] = 0;
+    iProduceChance[2] = 0;
+    iProduceChance[3] = 0;
 }
 }   // namespace ns_TESProduceForm_InitializeDataComponent
 
@@ -253,28 +253,28 @@ class TESProduceForm
 {
 public:
     char pad00[8];
-    FormRef harvest;      // 0x08
-    FormRef bound;        // 0x10
+    FormRef pHarvestSound;      // 0x08
+    FormRef pProduceItem;        // 0x10
 
     void InitComponent(TESForm* owner);
 };
 
 void TESProduceForm::InitComponent(TESForm* apOwner)
 {
-    uint32_t first = harvest.id;
+    uint32_t first = pHarvestSound.id;
     if (first) {
         uint32_t uiid = first;
         if (apOwner) {
             TESForm::AddCompileIndex(uiid, apOwner->GetFile(-1));
-            harvest.form = BGSAudio_GetSoundDescriptor_uint(uiid);
+            pHarvestSound.form = BGSAudio_GetSoundDescriptor_uint(uiid);
         }
     }
-    uint32_t second = bound.id;
+    uint32_t second = pProduceItem.id;
     if (second) {
         uint32_t uiid = second;
         if (apOwner) {
             TESForm::AddCompileIndex(uiid, apOwner->GetFile(-1));
-            bound.form = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(uiid));
+            pProduceItem.form = dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(uiid));
         }
     }
 }
@@ -302,8 +302,8 @@ public:
     float fTime;
     NiCamera* pCamera;
     void *pCallback;
-    unsigned int uiFlags;
-    NiUpdateData() : fTime(0.0f), pCamera(0), pCallback(0), uiFlags(0) {}
+    unsigned int FadeNodeDepth;
+    NiUpdateData() : fTime(0.0f), pCamera(0), pCallback(0), FadeNodeDepth(0) {}
 };
 
 class NiAVObject : public NiObject {
@@ -335,11 +335,11 @@ public:
 enum ENUM_FORM_ID { kFORM_FLOR = 0x28, kFORM_TREE = 0x29 };
 class TESForm {
 public:
-    ENUM_FORM_ID GetFormType() const { return (ENUM_FORM_ID)formType; }
+    ENUM_FORM_ID GetFormType() const { return (ENUM_FORM_ID)cFormType; }
     char pad00[0x10];
-    unsigned int formFlags;
+    unsigned int iFormFlags;
     char pad14[0x1a - 0x14];
-    unsigned char formType;
+    unsigned char cFormType;
     char pad1b[0x20 - 0x1b];
 };
 
@@ -351,7 +351,7 @@ public:
 
 namespace {
 struct FloraAlphaTestSetter {
-    bool bAlphaTest;
+    bool bEmpty;
 };
 struct VisitorA {
     bool bFlag;
@@ -393,7 +393,7 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR &arRef, NiAVObject *apRef3D, 
     }
     if (pSwitch) {
         if (pSwitch->usESize == 2) {
-            unsigned int uiIndex = (arRef.formFlags >> 13) & 1;
+            unsigned int uiIndex = (arRef.iFormFlags >> 13) & 1;
             if (aDeferUpdate3D) {
                 TaskQueueInterface_pInstance->QueueSetSwitchnodeIndex(&arRef, uiIndex);
             } else {
@@ -416,7 +416,7 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR &arRef, NiAVObject *apRef3D, 
             }
         }
     } else {
-        alphaset.bAlphaTest = (arRef.formFlags >> 13) & 1;
+        alphaset.bEmpty = (arRef.iFormFlags >> 13) & 1;
         BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(pNode, alphaset);
     }
 }
@@ -433,11 +433,11 @@ void TESProduceForm_UpdateProduce3D(TESObjectREFR* ref, void* data, bool flag);
 void* TESObjectREFR_GetOriginalObjectReference(TESObjectREFR* ref);
 
 struct ResetEvent {
-    __forceinline ResetEvent(void* cell, TESObjectREFR* ref) : cell(cell), ref(ref), extra(0) {}
+    __forceinline ResetEvent(void* cell, TESObjectREFR* ref) : pItemHarvested(cell), pReferenceHarvested(ref), pHarvestedBy(0) {}
 
-    void* cell;
-    TESObjectREFR* ref;
-    void* extra;
+    void* pItemHarvested;
+    TESObjectREFR* pReferenceHarvested;
+    void* pHarvestedBy;
 };
 
 struct EventSource;
@@ -641,30 +641,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESHarvestEvent_ItemHarvested {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState evtSource_TESProduceForm;
+extern BSTEventSource_TESHarvestEvent_ItemHarvested evtSource_TESProduceForm;
 extern uint32_t S20_TESProduceForm;
 extern void atexit_TESHarvestEvent_anonymous_namespace_QEventSource_evtSource();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* TESHarvestEvent_QEventSource()
+BSTEventSource_TESHarvestEvent_ItemHarvested* TESHarvestEvent_QEventSource()
 {
     const uint32_t initialized = 1;
     if ((S20_TESProduceForm & initialized) == 0) {
@@ -1215,12 +1215,12 @@ class NiTObjectArray
 public:
     virtual ~NiTObjectArray();
 
-    NiAVObject* GetAt(uint32_t a_index) const { return data[a_index]; }
-    uint16_t GetSize() const { return size; }
+    NiAVObject* GetAt(uint32_t a_index) const { return m_pBase[a_index]; }
+    uint16_t GetSize() const { return m_usSize; }
 
-    NiAVObject** data;
-    uint16_t capacity;
-    uint16_t size;
+    NiAVObject** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
 };
 
 class NiNode : public NiAVObject
@@ -1261,7 +1261,7 @@ public:
     uint64_t m_uFlags_Flags;
     uint64_t uiUserData;
     uint64_t unk118;
-    NiTObjectArray children;
+    NiTObjectArray m_kChildren;
 };
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(NiAVObject* apAVObject, void* visitor)
@@ -1273,12 +1273,12 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(NiAVObject* apAVObject, 
         }
         NiNode* node = apAVObject->IsNode();
         if (node) {
-            uint32_t icount = node->children.GetSize();
+            uint32_t icount = node->m_kChildren.GetSize();
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1) {
                     break;
                 }
-                result = BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(node->children.GetAt(i), visitor);
+                result = BSVisit_TraverseScenegraphAVObjects_lambda_1649b116(node->m_kChildren.GetAt(i), visitor);
             }
         }
     }
@@ -1547,26 +1547,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESHarvestEvent_ItemHarvested {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_TESHarvestEvent_ItemHarvested_ctor(EventSourceState* source)
+BSTEventSource_TESHarvestEvent_ItemHarvested* BSTEventSource_TESHarvestEvent_ItemHarvested_ctor(BSTEventSource_TESHarvestEvent_ItemHarvested* source)
 {
     source->Initialize();
     return source;
@@ -1607,26 +1607,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_PickRefStateChangedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_PickRefStateChangedEvent_ctor(EventSourceState* source)
+BSTEventSource_PickRefStateChangedEvent* BSTEventSource_PickRefStateChangedEvent_ctor(BSTEventSource_PickRefStateChangedEvent* source)
 {
     source->Initialize();
     return source;
@@ -1720,22 +1720,22 @@ struct TESHarvestEvent_ItemHarvestedSinkPtrArray : BSTArrayHeapAllocator, BSTArr
 
 
 // BSTEventSource<TESHarvestEvent::ItemHarvested>
-struct TESHarvestEvent_ItemHarvestedSource {
-    BSSpinLock lock;
-    TESHarvestEvent_ItemHarvestedSinkPtrArray sinks;
-    TESHarvestEvent_ItemHarvestedSinkPtrArray pendingRegisters;
-    TESHarvestEvent_ItemHarvestedSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_TESHarvestEvent_ItemHarvested {
+    BSSpinLock mLock;
+    TESHarvestEvent_ItemHarvestedSinkPtrArray pSinksA;
+    TESHarvestEvent_ItemHarvestedSinkPtrArray pPendingRegistersA;
+    TESHarvestEvent_ItemHarvestedSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_TESHarvestEvent_ItemHarvested_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void TESHarvestEvent_ItemHarvestedSource::BSTEventSource_TESHarvestEvent_ItemHarvested_dtor()
+void BSTEventSource_TESHarvestEvent_ItemHarvested::BSTEventSource_TESHarvestEvent_ItemHarvested_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_dtor
 
@@ -1775,22 +1775,22 @@ struct PickRefStateChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBas
 
 
 // BSTEventSource<PickRefStateChangedEvent>
-struct PickRefStateChangedEventSource {
-    BSSpinLock lock;
-    PickRefStateChangedEventSinkPtrArray sinks;
-    PickRefStateChangedEventSinkPtrArray pendingRegisters;
-    PickRefStateChangedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_PickRefStateChangedEvent {
+    BSSpinLock mLock;
+    PickRefStateChangedEventSinkPtrArray pSinksA;
+    PickRefStateChangedEventSinkPtrArray pPendingRegistersA;
+    PickRefStateChangedEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_PickRefStateChangedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void PickRefStateChangedEventSource::BSTEventSource_PickRefStateChangedEvent_dtor()
+void BSTEventSource_PickRefStateChangedEvent::BSTEventSource_PickRefStateChangedEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_PickRefStateChangedEvent_dtor
 
@@ -2026,12 +2026,12 @@ void BSTArray_DestructItems_PickRefStateChangedEvent()
 
 // @f4 0x140163e70  bscore/BSTOptional.h:368
 struct UnkObject {
-    uint8_t unk00;
-    uint8_t unk01;
+    uint8_t AlignedBuffer;
+    uint8_t hasValue;
 };
 
 void BSTOptional_bool_DestructValue(UnkObject* self) {
-    self->unk01 = 0;
+    self->hasValue = 0;
 }
 
 // @f4 0x140163f60  bscore/bstsingleton.h:197
@@ -2204,59 +2204,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_TESHarvestEvent_ItemHarvested;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_TESHarvestEvent_ItemHarvested* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_TESHarvestEvent_ItemHarvested {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_TESHarvestEvent_ItemHarvested::BSTEventSource_TESHarvestEvent_ItemHarvested_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_Notify
 
@@ -2346,59 +2346,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_PickRefStateChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PickRefStateChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_PickRefStateChangedEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_PickRefStateChangedEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PickRefStateChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PickRefStateChangedEvent::BSTEventSource_PickRefStateChangedEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_PickRefStateChangedEvent_Notify
 
@@ -2480,22 +2480,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_TESHarvestEvent_ItemHarvested
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(BSTEventSource_TESHarvestEvent_ItemHarvested* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -2525,10 +2525,10 @@ void BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink(EventSinkLists* s
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_RegisterSink
 
@@ -2576,20 +2576,20 @@ extern "C" void NiAVObject_SetScenegraphChange(void* self);
 
 struct NiAVObject {
     uint8_t unk00[0x132];
-    uint16_t scenegraphChange;
+    uint16_t m_kChildren_m_usSize;
     uint8_t unk134[0x10];
-    int32_t lastScenegraphChange;
+    int32_t m_iIndex;
 };
 
 extern "C" void NiSwitchNode_SetIndex(NiAVObject* self, int32_t aIndex)
 {
     if (aIndex >= -1) {
-        uint16_t scenegraphChange = self->scenegraphChange;
+        uint16_t scenegraphChange = self->m_kChildren_m_usSize;
         if (aIndex < (int32_t)scenegraphChange) {
-            if (self->lastScenegraphChange != aIndex) {
+            if (self->m_iIndex != aIndex) {
                 NiAVObject_SetScenegraphChange(self);
             }
-            self->lastScenegraphChange = aIndex;
+            self->m_iIndex = aIndex;
         }
     }
 }
@@ -2664,11 +2664,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink; exact owner unverified  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -2678,25 +2678,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_TESHarvestEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_TESHarvestEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_UnregisterSink
 

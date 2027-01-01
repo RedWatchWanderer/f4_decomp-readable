@@ -243,13 +243,13 @@ public:
 
     struct Settings
     {
-        uint32_t dimension;     // 0x00
+        uint32_t iGridSize;     // 0x00
         uint32_t values[8];     // 0x04
     };
 
     Settings settings;          // 0x00
     uint32_t pad24;
-    CellList* cells;  // 0x28
+    CellList* GridData;  // 0x28
 };
 
 // Copies this grid, settings and every cell list, into target.
@@ -257,9 +257,9 @@ void BSNavmeshGrid::BSNavmeshGrid_CopyTo(BSNavmeshGrid* apGrid) const
 {
     apGrid->BSNavmeshGrid_Clear();
     apGrid->settings = settings;
-    uint32_t count = apGrid->settings.dimension * apGrid->settings.dimension;
-    apGrid->cells = new CellList[count];
+    uint32_t count = apGrid->settings.iGridSize * apGrid->settings.iGridSize;
+    apGrid->GridData = new CellList[count];
     for (uint32_t i = 0; i < count; ++i)
-        cells[i].BSTArray_CopyTo_ushort(&apGrid->cells[i]);
+        GridData[i].BSTArray_CopyTo_ushort(&apGrid->GridData[i]);
 }
 }   // namespace ns_BSNavmeshGrid_CopyTo

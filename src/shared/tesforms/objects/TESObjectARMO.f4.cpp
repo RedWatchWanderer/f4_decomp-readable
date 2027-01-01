@@ -59,9 +59,9 @@ public:
 class TESFile {
 public:
   char fileState[0x2b0];
-  unsigned short formVersion;
+  unsigned short m_currentform_sFormVersion;
   char chunkHeader[6];
-  unsigned uiChunkSize;
+  unsigned m_actualChunkSize;
 };
 extern int TESFile_GetTESForm(TESFile *self);
 extern void TESForm_LoadForm(TESForm *self, class TESFile *apFile);
@@ -173,13 +173,13 @@ class TESBoundObject : public TESForm {
 class TESRaceForm {
 public:
   void *methods;
-  TESRace *pRace;
+  TESRace *pFormRace;
 };
 class TESEnchantableForm {
 public:
   void *methods;
   EnchantmentItem *pFormEnchanting;
-  unsigned short castingType, usEnchantmentAmount;
+  unsigned short eCastingType, iAmountofEnchantment;
 };
 class TESModel {
 public:
@@ -220,8 +220,8 @@ public:
 class BGSBlockBashData {
 public:
   void *methods;
-  BGSImpactDataSet *pImpactDataSet;
-  BGSMaterialType *pMaterialType;
+  BGSImpactDataSet *pBlockBashImpactDataSet;
+  BGSMaterialType *pAltBlockMaterialType;
 };
 class BGSAttachParentArray {
 public:
@@ -283,9 +283,9 @@ bool TESObjectARMO::Load(TESFile *apFile) {
     switch (chunk) {
     case 'DIDE': {
       MemoryContext editorContext(0x62);
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
-      TESFile_GetChunkData_uint(apFile, buffer, apFile->uiChunkSize);
+      TESFile_GetChunkData_uint(apFile, buffer, apFile->m_actualChunkSize);
       SetFormEditorID(buffer);
       break;
     }
@@ -311,49 +311,49 @@ bool TESObjectARMO::Load(TESFile *apFile) {
       TESFullName_LoadFullNameChunk(&fullName, apFile);
       break;
     case '2OCI': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       TESFile_GetChunkData_char(apFile, buffer);
       TESTexture_SetTextureName(&bipedModel.inventoryIcon[1], buffer);
       break;
     }
     case 'NOCI': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       TESFile_GetChunkData_char(apFile, buffer);
       TESTexture_SetTextureName(&bipedModel.inventoryIcon[0], buffer);
       break;
     }
     case '2CIM': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       TESFile_GetChunkData_char(apFile, buffer);
       BGSMessageIcon_SetMessageIconTextureName(&bipedModel.messageIcon[1], buffer);
       break;
     }
     case 'OCIM': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       TESFile_GetChunkData_char(apFile, buffer);
       BGSMessageIcon_SetMessageIconTextureName(&bipedModel.messageIcon[0], buffer);
       break;
     }
     case '2DOM': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       TESFile_GetChunkData_char(apFile, buffer);
       bipedModel.worldModel[0].SetModel(buffer);
       break;
     }
     case '4DOM': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       TESFile_GetChunkData_char(apFile, buffer);
       bipedModel.worldModel[1].SetModel(buffer);
       break;
     }
     case 'TCMB': {
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
       TESFile_GetChunkData_char(apFile, buffer);
       bipedModel.ConstraintTemplate.SetModel(buffer);
@@ -403,7 +403,7 @@ bool TESObjectARMO::Load(TESFile *apFile) {
     case 'MANR': {
       unsigned id = 0;
       TESFile_GetChunkData_uint(apFile, &id, 4);
-      raceForm.pRace = reinterpret_cast<TESRace *>(static_cast<size_t>(id));
+      raceForm.pFormRace = reinterpret_cast<TESRace *>(static_cast<size_t>(id));
       break;
     }
     case 'MANT': {
@@ -422,14 +422,14 @@ bool TESObjectARMO::Load(TESFile *apFile) {
     case 'SDIB': {
       unsigned id = 0;
       TESFile_GetChunkData_uint(apFile, &id, 4);
-      blockBashData.pImpactDataSet =
+      blockBashData.pBlockBashImpactDataSet =
           reinterpret_cast<BGSImpactDataSet *>(static_cast<size_t>(id));
       break;
     }
     case 'TMAB': {
       unsigned id = 0;
       TESFile_GetChunkData_uint(apFile, &id, 4);
-      blockBashData.pMaterialType =
+      blockBashData.pAltBlockMaterialType =
           reinterpret_cast<BGSMaterialType *>(static_cast<size_t>(id));
       break;
     }
@@ -486,7 +486,7 @@ bool TESObjectARMO::Load(TESFile *apFile) {
     }
     case 'MANF':
       TESObjectARMO_InstanceData_Load(&data, apFile);
-      if (apFile->formVersion < 68)
+      if (apFile->m_currentform_sFormVersion < 68)
         data.usRating = static_cast<unsigned short>(data.usRating * 0.01f);
       break;
     case 'PYTE': {
@@ -503,7 +503,7 @@ bool TESObjectARMO::Load(TESFile *apFile) {
     case 'TMAE': {
       unsigned short stempval = 0;
       TESFile_GetChunkData_uint(apFile, &stempval, 2);
-      enchantable.usEnchantmentAmount = stempval;
+      enchantable.iAmountofEnchantment = stempval;
       break;
     }
     case 'XDNI':

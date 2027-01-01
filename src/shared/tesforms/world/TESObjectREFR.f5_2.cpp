@@ -100,7 +100,7 @@ struct NiAVObject;
 
 struct hknpBodyId
 {
-    unsigned value;
+    unsigned m_value;
 };
 class bhkNPCollisionObject : public EngineAllocated
 {
@@ -117,8 +117,8 @@ class bhkNPCollisionObject : public EngineAllocated
         void (*CreateInstance)(bhkNPCollisionObject*, bhkWorld*);
         void (*SetWorld)(bhkNPCollisionObject*, bhkWorld*);
     }* methods;
-    long refCount;
-    NiAVObject* sceneObject;
+    long m_uiRefCount;
+    NiAVObject* m_pkSceneObject;
     char collisionState[0x30 - 0x18];
 };
 
@@ -138,7 +138,7 @@ struct hknpBSWorld : hknpWorld
 struct bhkWorld
 {
     char state[0x60];
-    hknpBSWorld* world;
+    hknpBSWorld* spWorldNP;
 };
 struct BSXFlags : NiExtraData
 {
@@ -155,10 +155,10 @@ struct NiAVObject : NiObjectNET
 };
 struct NiUpdateData
 {
-    float time;
-    NiCamera* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+    float fTime;
+    NiCamera* pCamera;
+    unsigned Flags, RenderObjects, FadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
 class hknpConvexShape : public hknpShape
@@ -219,7 +219,7 @@ struct WorldLock
     {
         if (!bhkAutoWorldMark_UseEmptyMarks)
         {
-            world = owner->world;
+            world = owner->spWorldNP;
             if (world)
                 hknpBSWorld_markForWrite(world);
         }
@@ -302,10 +302,10 @@ void InitHavokForAcousticSpace(TESObjectREFR* self)
         object->methods->SetSceneObject(object, GetMethods(self)->Get3D(self));
         object->methods->SetWorld(object, world);
     }
-    if (object->GetBodyId().value != 0x7fffffff)
+    if (object->GetBodyId().m_value != 0x7fffffff)
     {
         WorldLock lock(world);
-        hknpBSWorld* physicsWorld = world->world;
+        hknpBSWorld* physicsWorld = world->spWorldNP;
         hknpEventSignal& event = hknpWorld_getEventSignal_hknpBodyId(physicsWorld, hknpEventType::TRIGGER, object->GetBodyId());
         hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(&event, BGSAcousticSpaceListener::ContactEvent, "AcousticSpace");
     }

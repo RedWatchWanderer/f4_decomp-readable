@@ -19,11 +19,11 @@ struct hkbComputeRotationFromAxisAngleModifier
 {
     void* m0;
     uint8_t pad8[0x48];
-    unsigned char m50;
+    unsigned char m_enable;
     uint8_t pad51[0xf];
-    __m128 m60;
-    __m128 m70;
-    int m80;
+    __m128 m_rotationOut;
+    __m128 m_axis;
+    int m_angleDegrees;
 };
 
 extern __m128 xmm_0000000000000000000000003f800000;
@@ -34,12 +34,12 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 void* hkbComputeRotationFromAxisAngleModifier_ctor(hkbComputeRotationFromAxisAngleModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_COMPUTE_ROTATION_FROM_AXIS_ANGLE_MODIFIER);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     __m128 axis = xmm_0000000000000000000000003f800000;
     apArg1->m0 = hkbComputeRotationFromAxisAngleModifier_vftable;
-    apArg1->m60 = g_vectorfConstants_32_m128_f32_0;
-    (&apArg1->m70)[0] = axis;
-    (&apArg1->m80)[0] = 0;
+    apArg1->m_rotationOut = g_vectorfConstants_32_m128_f32_0;
+    (&apArg1->m_axis)[0] = axis;
+    (&apArg1->m_angleDegrees)[0] = 0;
     return apArg1;
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor
@@ -57,22 +57,22 @@ struct hkbComputeRotationFromAxisAngleModifier
 {
     void* vtable;
     uint8_t unk08[0x50 - 0x08];
-    uint8_t unk50;
+    uint8_t m_enable;
     uint8_t unk51[0x60 - 0x51];
-    __m128 unk60;
-    __m128 unk70;
-    uint32_t unk80;
+    __m128 m_rotationOut;
+    __m128 m_axis;
+    uint32_t m_angleDegrees;
 };
 
 hkbComputeRotationFromAxisAngleModifier* hkbComputeRotationFromAxisAngleModifier_ctor_2(hkbComputeRotationFromAxisAngleModifier* self, const hkbComputeRotationFromAxisAngleModifier& mod)
 {
     hkbNode_ctor(self, &mod);
     self->vtable = &hkbModifier_vftable;
-    self->unk50 = mod.unk50;
+    self->m_enable = mod.m_enable;
     self->vtable = &hkbComputeRotationFromAxisAngleModifier_vftable;
-    self->unk60 = mod.unk60;
-    self->unk70 = mod.unk70;
-    self->unk80 = mod.unk80;
+    self->m_rotationOut = mod.m_rotationOut;
+    self->m_axis = mod.m_axis;
+    self->m_angleDegrees = mod.m_angleDegrees;
     return self;
 }
 }   // namespace ns_hkbComputeRotationFromAxisAngleModifier_ctor_2

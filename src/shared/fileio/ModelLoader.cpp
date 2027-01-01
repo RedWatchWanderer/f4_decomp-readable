@@ -176,15 +176,15 @@ union QueueKey {
 class QueuedModel {
 public:
     virtual void GenerateKey();
-    QueueKey key;
+    QueueKey iKey;
 };
 
 // src: PC_PDB_2019 0x1400e0e20
 void QueuedModel::GenerateKey() {
     const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
+    const unsigned char priority = iKey.parts.priority;
     const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(2) << 48) +
+    iKey.value = static_cast<unsigned short>(sequence) + ((uint64_t(2) << 48) +
         ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
 }
 }   // namespace ns_QueuedModel_GenerateKey
@@ -272,7 +272,7 @@ void QueuedModel_DoRequestHandles(QueuedModel* apArg1)
 // @f4 0x1400e0f40  shared/fileio/ModelLoader.cpp:342
 namespace ns_QueuedReference_ctor {
 struct QueuedReference;
-struct Object2;
+struct BSPointerHandle_TESObjectREFR;
 
 class NiAVObject;
 class AttachDistant3DTask;
@@ -296,7 +296,7 @@ struct QueuedReference
     unsigned short m324; // +0x324
 };
 
-struct Object2
+struct BSPointerHandle_TESObjectREFR
 {
     int m0; // +0x0
 };
@@ -304,7 +304,7 @@ struct Object2
 extern unsigned char QueuedReference_vftable_QueuedFile[];
 extern uint8_t QueuedReference_vftable_BSResource[];
 void QueuedModel_ctor(void*, uint32_t) throw();
-void* QueuedReference_ctor(QueuedReference* apArg1, Object2* ahRef, int32_t aePriority)
+void* QueuedReference_ctor(QueuedReference* apArg1, BSPointerHandle_TESObjectREFR* ahRef, int32_t aePriority)
 {
     QueuedModel_ctor(apArg1, aePriority);
     apArg1->m0 = QueuedReference_vftable_QueuedFile;
@@ -510,7 +510,7 @@ struct Node
     virtual void Slot0();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct NiRefObject
@@ -536,25 +536,25 @@ struct Reference
     }
 };
 
-struct Handle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t value;
+    uint32_t iBits;
 
-    Handle(const Handle& other) : value((&other.value)[0]) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits((&other.iBits)[0]) {}
 };
 
-struct ReferencePointer
+struct BSPointerHandleSmartPointer
 {
-    Reference* pObject;
+    Reference* m_pObject;
 
-    ReferencePointer() : pObject(0) {}
+    BSPointerHandleSmartPointer() : m_pObject(0) {}
 };
 
-struct NodePointer
+struct NiPointer_NiNode
 {
-    Node* pObject;
+    Node* m_pObject;
 
-    NodePointer() : pObject(0) {}
+    NiPointer_NiNode() : m_pObject(0) {}
 };
 
 struct QueuedReference
@@ -588,31 +588,31 @@ struct QueuedReference
     virtual void UseDistant3D();
 };
 
-__declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t*, ReferencePointer&);
+__declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t*, BSPointerHandleSmartPointer&);
 void TESModel_GetDistantModelName_TESForm(char*, TESForm*);
-bool BSModelDB_FindModel(const char*, NodePointer&);
+bool BSModelDB_FindModel(const char*, NiPointer_NiNode&);
 NiObject* NiObject_Clone(Node*);
 void BSFadeNode_SetLODMultType(FadeNode*, int);
 
 void QueuedReference::UseDistant3D()
 {
-    const Handle& hRef = *reinterpret_cast<const Handle*>(
+    const BSPointerHandle_TESObjectREFR& hRef = *reinterpret_cast<const BSPointerHandle_TESObjectREFR*>(
         reinterpret_cast<const uint8_t*>(this) + 0x308);
-    Handle handle(hRef);
-    ReferencePointer spref;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle.value, spref);
+    BSPointerHandle_TESObjectREFR handle(hRef);
+    BSPointerHandleSmartPointer spref;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle.iBits, spref);
 
-    Reference* ref = spref.pObject;
+    Reference* ref = spref.m_pObject;
     if ((&ref)[0] != 0)
     {
-        NodePointer spnode;
+        NiPointer_NiNode spnode;
         {
           char pdistantFile[260];
           TESModel_GetDistantModelName_TESForm(pdistantFile, ref->GetBaseObject());
 
-          if (BSModelDB_FindModel(pdistantFile, spnode) && (&spnode.pObject)[0] != 0)
+          if (BSModelDB_FindModel(pdistantFile, spnode) && (&spnode.m_pObject)[0] != 0)
           {
-              NiObject* clone = NiObject_Clone((&spnode.pObject)[0]);
+              NiObject* clone = NiObject_Clone((&spnode.m_pObject)[0]);
               if (static_cast<uint8_t>(clone->GetFlags() >> 14) & 1)
               {
                   FadeNode* pfn = clone->IsFadeNode();
@@ -623,13 +623,13 @@ void QueuedReference::UseDistant3D()
           }
         }
 
-        Node* node = (&spnode.pObject)[0];
+        Node* node = (&spnode.m_pObject)[0];
         if (node != 0)
         {
-            long count = _InterlockedDecrement(&node->refCount);
+            long count = _InterlockedDecrement(&node->m_uiRefCount);
             if (!count)
                 node->DeleteThis();
-            ref = spref.pObject;
+            ref = spref.m_pObject;
         }
 
         NiRefObject* object = ref->GetHandleObject();
@@ -1275,13 +1275,13 @@ public:
 
 struct QueuedAnimationObject {
     char reserved[0xD8];
-    TESModel* resource;
+    TESModel* pModel;
 };
 
 int BSsprintf_char_uint64(char* buffer, size_t capacity, const char* format, ...);
 
 bool QueuedAnimationObject_GetDescription(const QueuedAnimationObject* animation, char* apDescription, unsigned int auiBufferSize) {
-    const char* name = animation->resource->GetModel();
+    const char* name = animation->pModel->GetModel();
     BSsprintf_char_uint64(apDescription, auiBufferSize, "Queued animation object '%s'", name);
     return true;
 }
@@ -1291,10 +1291,10 @@ bool QueuedAnimationObject_GetDescription(const QueuedAnimationObject* animation
 namespace ns_QueuedAnimationObject_QueueModels {
 extern __declspec(thread) uint32_t ModelLoader_uiTextureLoadLevel;
 
-struct Query
+struct BGSModelMaterialSwap
 {
     char pad[0x30];
-    void* handler;
+    void* pSwapForm;
 };
 
 struct TESModel
@@ -1302,13 +1302,13 @@ struct TESModel
     virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
     virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void GetModel();
     virtual void SetModel();
-    virtual Query* GetAsModelMaterialSwap();    // 0x48
+    virtual BGSModelMaterialSwap* GetAsModelMaterialSwap();    // 0x48
 };
 
-struct Params
+struct BSModelDB_DBTraits_ArgsType
 {
-    uint32_t zeroLo;
-    uint32_t zeroHi;
+    uint32_t eLODFadeMult;
+    uint32_t uiLoadLevel;
     uint8_t f0 : 1;
     uint8_t f1 : 1;
     uint8_t f2 : 1;
@@ -1324,30 +1324,30 @@ struct QueuedAnimationObject
     char padc4[0xc];
     uint32_t uiBaseModelIndex;
     char padd4[4];
-    TESModel* source;
+    TESModel* pModel;
 
     void QueuedAnimationObject_QueueModels();
 };
 
 void TESModel_QueueChildData(TESModel* source, QueuedAnimationObject* self, uint32_t tls);
-void TESModelDB_TESQueuedHandles_AddRequest(QueuedAnimationObject* self, TESModel* source, Params* params);
+void TESModelDB_TESQueuedHandles_AddRequest(QueuedAnimationObject* self, TESModel* source, BSModelDB_DBTraits_ArgsType* params);
 
 void QueuedAnimationObject::QueuedAnimationObject_QueueModels()
 {
-    TESModel_QueueChildData(source, this, ModelLoader_uiTextureLoadLevel);
-    Params args;
-    args.zeroLo = args.zeroHi = 0;
+    TESModel_QueueChildData(pModel, this, ModelLoader_uiTextureLoadLevel);
+    BSModelDB_DBTraits_ArgsType args;
+    args.eLODFadeMult = args.uiLoadLevel = 0;
     args.f0 = 1;
     args.f1 = 0;
     args.f2 = 1;
     args.f3 = 1;
     args.f4 = 0;
     args.f5 = 1;
-    Query* pswap = source->GetAsModelMaterialSwap();
-    if (pswap && pswap->handler)
+    BGSModelMaterialSwap* pswap = pModel->GetAsModelMaterialSwap();
+    if (pswap && pswap->pSwapForm)
         args.f5 = 0;
     uint32_t saved = HandlesA_iSize;
-    TESModelDB_TESQueuedHandles_AddRequest(this, source, &args);
+    TESModelDB_TESQueuedHandles_AddRequest(this, pModel, &args);
     if (saved < HandlesA_iSize)
         uiBaseModelIndex = saved;
 }
@@ -1413,17 +1413,17 @@ public:
     virtual void BSTArray_IMovementHandlerAgent_BSTArrayHeapAllocator_ctor();
 
     unsigned char m_pad08[0xF8];      // +0x0008
-    IOManager::ProcessQueue m_kQueue; // +0x0100
-    void* m_hEvent;                   // +0x1380
-    unsigned int m_uiState;           // +0x1388
+    IOManager::ProcessQueue ProcessTaskQueue; // +0x0100
+    void* PauseEvent;                   // +0x1380
+    unsigned int iRunningCount;           // +0x1388
 };
 
 BackgroundProcessThread::BackgroundProcessThread()
     : BSTaskThread()
-    , m_kQueue()
+    , ProcessTaskQueue()
 {
-    m_hEvent = CreateEventA(0, 0, 1, 0);
-    m_uiState = 0;
+    PauseEvent = CreateEventA(0, 0, 1, 0);
+    iRunningCount = 0;
 
     etMemContextS = etMemContextS;
 }
@@ -1720,15 +1720,15 @@ void ProcessFirstItem(void* self, TESObjectREFR* source)
 // @f4 0x1400e4680  shared/fileio/ModelLoader.cpp:2077
 struct Record
 {
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68, field70, field78, field80, field88, field90, field98, fielda0, fielda8, fieldb0, fieldb8, fieldc0, fieldc8, fieldd0, fieldd8, fielde0, fielde8, fieldf0, fieldf8, field100;
-    unsigned short field108;
-    unsigned char state;
+    unsigned __int64 field00, SourceFiles, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, mLock, pSinksA_pBuffer, field70, field78, pPendingRegistersA_pBuffer, field88, field90, pPendingUnregistersA_pBuffer, fielda0, fielda8, fieldb0, pParentCell, fieldc0, fieldc8, fieldd0, fieldd8, data_pObjectReference, fielde8, pLoadedData, pInventoryList, spExtraList;
+    unsigned short usRefScale;
+    unsigned char eModelState;
 };
 
 // src: reasoned - tests whether the record's state byte equals one.
 bool IsStateByteOne(const void*, const Record* record)
 {
-    return record->state == 1;
+    return record->eModelState == 1;
 }
 
 // @f4 0x1400e46a0  shared/fileio/ModelLoader.cpp:2173
@@ -1752,8 +1752,8 @@ public:
 
 struct PriorityUpdater
 {
-    PriorityUpdater(TESObjectCELL* apCell) : apCriticalCell(apCell) {}
-    TESObjectCELL* apCriticalCell;   // 0x00
+    PriorityUpdater(TESObjectCELL* apCell) : pCritical(apCell) {}
+    TESObjectCELL* pCritical;   // 0x00
 };
 
 
@@ -1839,7 +1839,7 @@ struct IOTask;
 struct ModelLoader
 {
     uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
+    unsigned char AttachDistant3DTaskQueue[0x1280]; // +0x80
     bool UpdateAttachDistant3DQueue();
 };
 
@@ -1866,7 +1866,7 @@ bool ModelLoader::UpdateAttachDistant3DQueue()
     void** taskSlot = &dummy + 1;
 #endif
     *taskSlot = 0;
-    IOManager_ProcessQueue_Pop(&m80, taskSlot);
+    IOManager_ProcessQueue_Pop(AttachDistant3DTaskQueue, taskSlot);
     if (*taskSlot != 0)
     {
         void* value2 = *taskSlot;
@@ -1874,7 +1874,7 @@ bool ModelLoader::UpdateAttachDistant3DQueue()
         do
         {
             cur->PostProcess();
-            IOManager_ProcessQueue_Pop(&m80, taskSlot);
+            IOManager_ProcessQueue_Pop(AttachDistant3DTaskQueue, taskSlot);
             cur = (IOTask*)*taskSlot;
         } while (cur != 0);
     }
@@ -1912,7 +1912,7 @@ struct BSReadWriteLock
     void BSReadWriteLock_UnlockRead();  // unlock
 
     uint32_t      uiWriterThread;  // 00
-    volatile long lockCount;     // 04
+    volatile long uiLock;     // 04
 };
 
 // Holds a SpinLock for the lifetime of the scope.
@@ -1933,9 +1933,9 @@ struct SpinLockGuard
 struct TaskCounters
 {
     uint8_t  unk0000[0x135c];
-    volatile uint32_t unk135c;  // 135C: tasks in post processing
+    volatile uint32_t ProcessTaskQueue_uiCount;  // 135C: tasks in post processing
     uint8_t  unk1360[0x28];
-    volatile uint32_t unk1388;  // 1388
+    volatile uint32_t iRunningCount;  // 1388
     uint8_t  unk138c[0xa4];
     volatile uint32_t unk1430;  // 1430: tasks queued
 };
@@ -1984,9 +1984,9 @@ void ModelLoader::ModelLoader_DisplayDebugLoadingText()
     }
 
     TaskCounters* counters = pBackgroundProcessThread;
-    uint32_t ibackgroundProcessingCount = counters->unk1388 + counters->unk135c;
+    uint32_t ibackgroundProcessingCount = counters->iRunningCount + counters->ProcessTaskQueue_uiCount;
     uint32_t iqueuedCount = pIOManager_2->unk1430;
-    uint32_t ipostProcessingCount = pIOManager_2->unk135c;
+    uint32_t ipostProcessingCount = pIOManager_2->ProcessTaskQueue_uiCount;
     if (iqueuedCount == 0 && ibackgroundProcessingCount == 0 && iqueuedReferenceCount == 0 && ipostProcessingCount == 0) {
         if (bjustDisplayedDebugText) {
             bjustDisplayedDebugText = false;
@@ -2079,7 +2079,7 @@ void ModelLoader::Shutdown()
 // @f4 0x1400e4d60  shared/fileio/ModelLoader.cpp:2574
 namespace ns_ModelLoader_RemoveReferenceFromMap {
 struct ModelLoader;
-struct Object2;
+struct BSPointerHandle_TESObjectREFR;
 
 struct ModelLoader
 {
@@ -2088,13 +2088,13 @@ struct ModelLoader
     uint8_t pad11[0x1f];
     void* QueuedReferences_pTable; // +0x30
     uint8_t pad38[0x30];
-    unsigned char m68; // +0x68
-    void RemoveReferenceFromMap(Object2* ahRef);
+    unsigned char LockReferences[0x8]; // +0x68
+    void RemoveReferenceFromMap(BSPointerHandle_TESObjectREFR* ahRef);
 };
 
-struct Object2
+struct BSPointerHandle_TESObjectREFR
 {
-    int m0; // +0x0
+    int iBits; // +0x0
 };
 
 extern __declspec(thread) unsigned char ModelLoader_bRemoveReferencesFromMap;
@@ -2103,18 +2103,18 @@ void BSCRC32_GenerateCRC_2(void*, int, int);
 void BSReadWriteLock_LockForWrite(void*);
 void BSReadWriteLock_UnlockWrite(void*);
 
-void ModelLoader::RemoveReferenceFromMap(Object2* ahRef)
+void ModelLoader::RemoveReferenceFromMap(BSPointerHandle_TESObjectREFR* ahRef)
 {
     int tmp;
     char tmp2;
     if (ModelLoader_bRemoveReferencesFromMap != 0)
     {
-        BSReadWriteLock_LockForWrite(&m68);
-        BSCRC32_GenerateCRC_2(&tmp, ahRef->m0, 0);
+        BSReadWriteLock_LockForWrite(LockReferences);
+        BSCRC32_GenerateCRC_2(&tmp, ahRef->iBits, 0);
         BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader_2(&m10, QueuedReferences_pTable, tmp, ahRef, &tmp2);
-        if (&m68 != 0)
+        if (LockReferences != 0)
         {
-            BSReadWriteLock_UnlockWrite(&m68);
+            BSReadWriteLock_UnlockWrite(LockReferences);
         }
     }
 }
@@ -2135,39 +2135,39 @@ struct BSAutoReadLock {
 
 // The two queue counters this check reads; the queue type is not identified.
 struct WorkQueueCounters {
-    int32_t GetQueuedTotal() const { return queuedCount + pendingCount; }
+    int32_t GetQueuedTotal() const { return iRunningCount + ProcessTaskQueue_uiCount; }
 
     char unknown[0x135c];
-    volatile int32_t pendingCount;    // 135c
+    volatile int32_t ProcessTaskQueue_uiCount;    // 135c
     char unknown2[0x1388 - 0x1360];
-    volatile int32_t queuedCount;     // 1388
+    volatile int32_t iRunningCount;     // 1388
     char unknown3[0x1430 - 0x138c];
     volatile int32_t activeCount;      // 1430
 };
 
 extern WorkQueueCounters* pIOManager_2;
 
-struct WorkOwner {
+struct ModelLoader {
     bool HasPendingWork();
 
     char unknown[0x14];
-    uint32_t added;                    // 14
-    uint32_t finished;                 // 18
+    uint32_t QueuedReferences_uiSize;                    // 14
+    uint32_t QueuedReferences_uiFree;                 // 18
     char unknown2[0x68 - 0x1c];
-    BSReadWriteLock lock;              // 68
+    BSReadWriteLock LockReferences;              // 68
     char unknown3[0x1300 - 0x70];
-    WorkQueueCounters* queue;          // 1300
+    WorkQueueCounters* pBackgroundProcessThread;          // 1300
 };
 
 // src: reasoned name. True while the owner, its queue or the global queue still has work outstanding.
-bool WorkOwner::HasPendingWork()
+bool ModelLoader::HasPendingWork()
 {
     uint32_t outstanding;
     {
-        BSAutoReadLock guard(&lock);
-        outstanding = added - finished;
+        BSAutoReadLock guard(&LockReferences);
+        outstanding = QueuedReferences_uiSize - QueuedReferences_uiFree;
     }
-    if (outstanding != 0 || queue->GetQueuedTotal() != 0 || pIOManager_2->activeCount != 0 || pIOManager_2->pendingCount != 0)
+    if (outstanding != 0 || pBackgroundProcessThread->GetQueuedTotal() != 0 || pIOManager_2->activeCount != 0 || pIOManager_2->ProcessTaskQueue_uiCount != 0)
         return true;
     return false;
 }
@@ -2205,7 +2205,7 @@ struct ModelLoader
     uint32_t QueuedReferences_uiFree;
     uint32_t QueuedReferences_uiLastFree;
     unsigned char tableState[0x48];
-    ReadWriteLock lock;
+    ReadWriteLock LockReferences;
 
     uint32_t ModelLoader_GetQueuedReferenceCount();
 };
@@ -2213,7 +2213,7 @@ struct ModelLoader
 uint32_t ModelLoader::ModelLoader_GetQueuedReferenceCount()
 {
     ReadLockScope scope;
-    scope.Enter(&lock);
+    scope.Enter(&LockReferences);
     uint32_t usedCount = QueuedReferences_uiSize - QueuedReferences_uiFree;
     scope.Leave();
     return usedCount;
@@ -2227,8 +2227,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock
@@ -2456,11 +2456,11 @@ struct BSHandleRefObject
 
     void DecRefCount()
     {
-        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             DeleteThis();
     }
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 template <int IndexBits, int AgeBits>
@@ -2485,11 +2485,11 @@ public:
 
     BSPointerHandle<TESObjectREFR> GetHandle();
 
-    uint64_t sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     BSHandleRefObject handleRef;
     uint64_t unk30;
     uint64_t unk38;
@@ -2497,7 +2497,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -2540,28 +2540,28 @@ extern __declspec(thread) int32_t ModelLoader_uiTextureLoadLevel;
 
 struct SmartPtr
 {
-    SmartPtr() : object(0) {}
+    SmartPtr() : m_pObject(0) {}
 
     void Release()
     {
-        if (object)
-            object->handleRef.DecRefCount();
+        if (m_pObject)
+            m_pObject->handleRef.DecRefCount();
     }
 
     void Assign(TESObjectREFR* newObject)
     {
-        TESObjectREFR* old = object;
+        TESObjectREFR* old = m_pObject;
         if (old != newObject)
         {
             if (newObject)
-                _InterlockedIncrement(&newObject->handleRef.refCount);
-            object = newObject;
+                _InterlockedIncrement(&newObject->handleRef.m_uiRefCount);
+            m_pObject = newObject;
             if (old)
                 old->handleRef.DecRefCount();
         }
     }
 
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
 inline bool ResolveHandle(const unsigned int* handlePointer, SmartPtr& out)
@@ -2580,7 +2580,7 @@ inline bool ResolveHandle(const unsigned int* handlePointer, SmartPtr& out)
         : 0;
     out.Assign(object);
     if ((entry.flags & 0x3e00000) == age && (entry.flags & 0x4000000) != 0)
-        return out.object != 0;
+        return out.m_pObject != 0;
     out.Assign(0);
     return false;
 }
@@ -2614,24 +2614,24 @@ struct QueuedActor
     void DoRequestHandles();
 
     uint8_t queuedReferenceState[0x300];
-    unsigned int referenceHandle;
+    unsigned int hRef;
 };
 
 void QueuedActor::DoRequestHandles()
 {
     SmartPtr spref;
-    unsigned int handle = referenceHandle;
+    unsigned int handle = hRef;
     ResolveHandle(&handle, spref);
-    if (spref.object)
+    if (spref.m_pObject)
     {
         bool bDeleteActor = false;
-        Actor* actor = spref.object->formType == 0x41 ? static_cast<Actor*>(spref.object) : 0;
+        Actor* actor = spref.m_pObject->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
         if (actor)
         {
             actor->ChangeProcessLevel(bDeleteActor, false, false);
             if (bDeleteActor)
             {
-                DeferredDeleter::Add(spref.object->GetHandle());
+                DeferredDeleter::Add(spref.m_pObject->GetHandle());
             }
             else
             {
@@ -2639,7 +2639,7 @@ void QueuedActor::DoRequestHandles()
                 if (actor == TESObjectREFR_pPlayerRefr)
                     ModelLoader_uiTextureLoadLevel = 0;
                 else if (!actor->CheckHighDetail())
-                    ModelLoader_uiTextureLoadLevel = GetDesiredDegradeLevel(spref.object->position, 0.0f);
+                    ModelLoader_uiTextureLoadLevel = GetDesiredDegradeLevel(spref.m_pObject->position, 0.0f);
                 RequestReferenceHandles();
                 ModelLoader_uiTextureLoadLevel = savedDegradeLevel;
             }
@@ -2737,9 +2737,9 @@ struct TlsState {
 class NiAVObject;
 struct QueuedCharacter {
     uint8_t m_pad000[0x40];
-    uint32_t m_uField40;    // +0x40
+    uint32_t eContext;    // +0x40
     uint8_t m_pad044[0x2cc];
-    NiAVObject* m_pField310;      // +0x310
+    NiAVObject* spCloned3D;      // +0x310
 };
 
 // Runs the update under the character's thread-local state.  src: reasoned name
@@ -2747,9 +2747,9 @@ void QueuedCharacter_FinishAttach(QueuedCharacter* self)
 {
     TlsState state;
     state.m_uSaved = etMemContextS;
-    etMemContextS = self->m_uField40;
+    etMemContextS = self->eContext;
 
-    if (!self->m_pField310)
+    if (!self->spCloned3D)
         QueuedCharacter_AttachHeadParts(self);
 
     etMemContextS = state.m_uSaved;
@@ -2764,15 +2764,15 @@ class NiAVObject;
 class TESObjectREFR;
 extern BSFixedString FixedStrings_strRaceHeadSkinned;
 
-struct SmartPtr {
-    SmartPtr() : ptr(nullptr) {}
-    TESObjectREFR* ptr;
+struct BSPointerHandleSmartPointer {
+    BSPointerHandleSmartPointer() : m_pObject(nullptr) {}
+    TESObjectREFR* m_pObject;
 };
-bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
+bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& out);
 
-struct RefCounted {
+struct BSHandleRefObject {
     void** vtable;
-    uint32_t count;
+    uint32_t m_uiRefCount;
 };
 
 struct REFRVTable {
@@ -2787,9 +2787,9 @@ public:
 
     void** vtable;
     unsigned char pad1[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
     unsigned char pad2[5];
-    RefCounted refCounted;
+    BSHandleRefObject refCounted;
 };
 
 class NiAVObject {
@@ -2820,7 +2820,7 @@ public:
     void AttachHeadParts();
 
     unsigned char pad1[0x308];
-    uint32_t handle;
+    uint32_t hRef;
     unsigned char pad2[0x1c];
     BSFaceGenPendingHeadData* spQueuedHead;
 };
@@ -2828,11 +2828,11 @@ public:
 // src: PC_PDB_2019 0x1400e6130
 void QueuedCharacter::AttachHeadParts()
 {
-    uint32_t handleValue = handle;
-    SmartPtr spref;
+    uint32_t handleValue = hRef;
+    BSPointerHandleSmartPointer spref;
     ResolveHandle(&handleValue, spref);
 
-    TESObjectREFR* refr = spref.ptr;
+    TESObjectREFR* refr = spref.m_pObject;
     if (!refr)
         return;
 
@@ -2851,18 +2851,18 @@ void QueuedCharacter::AttachHeadParts()
         }
     }
 
-    TESObjectREFR* npc = (refr->formType == 0x41) ? refr : nullptr;
+    TESObjectREFR* npc = (refr->cFormType == 0x41) ? refr : nullptr;
     if (npc && !npc->GetEditorDead()) {
         REFRVTable* vt = *reinterpret_cast<REFRVTable**>(npc);
         NiAVObject* propNode = vt->get3d(npc, 0);
         BSShaderProperty::SetFlagRecurse(propNode, BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
     }
 
-    RefCounted* ref = &refr->refCounted;
-    long previous = _InterlockedExchangeAdd(&ref->count, -1);
+    BSHandleRefObject* ref = &refr->refCounted;
+    long previous = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1);
     if (((previous - 1) & 0x3ff) == 0) {
         void** vt = *reinterpret_cast<void***>(ref);
-        reinterpret_cast<void (*)(RefCounted*)>(vt[1])(ref);
+        reinterpret_cast<void (*)(BSHandleRefObject*)>(vt[1])(ref);
     }
 }
 }   // namespace ns_QueuedCharacter_AttachHeadParts
@@ -3139,13 +3139,13 @@ extern "C" void QueuedCharacter_BackgroundClone(void* self);
 struct QueuedPlayer
 {
     char pad000[0x40];
-    unsigned int m_u40;
+    unsigned int eContext;
 };
 
 void QueuedPlayer_BackgroundClone(QueuedPlayer* self)
 {
     unsigned int old = etMemContextS;
-    etMemContextS = self->m_u40;
+    etMemContextS = self->eContext;
     QueuedCharacter_BackgroundClone(self);
     etMemContextS = old;
 }
@@ -3291,7 +3291,7 @@ class TESForm
 public:
     virtual ~TESForm();
     char pad08[0x1a - 8];
-    uint8_t formType;               // 0x1a
+    uint8_t cFormType;               // 0x1a
 };
 
 class BGSModelMaterialSwap : public TESModel
@@ -3325,7 +3325,7 @@ class TESObjectREFR : public TESForm
 public:
     TESForm* GetOwner() const;
     char pad20[0xe0 - 0x20];
-    TESBoundObject* pBaseObject;    // 0xe0
+    TESBoundObject* data_pObjectReference;    // 0xe0
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
@@ -3478,9 +3478,9 @@ TESModel* GetModelForBoundObject(TESBoundObject* apBoundObject, TESObjectREFR* a
     TESModel* pmodel = 0;
     if (apBoundObject)
     {
-        if (aUse1stPersonModelIfAvailable && apBoundObject->formType == 0x2b)
+        if (aUse1stPersonModelIfAvailable && apBoundObject->cFormType == 0x2b)
             pmodel = apBoundObject->firstPersonModel;
-        else if (apQueuedForRef && apQueuedForRef->pBaseObject == apBoundObject)
+        else if (apQueuedForRef && apQueuedForRef->data_pObjectReference == apBoundObject)
             pmodel = apQueuedForRef->GetTESModel();
         if (!pmodel)
         {
@@ -3494,7 +3494,7 @@ TESModel* GetModelForBoundObject(TESBoundObject* apBoundObject, TESObjectREFR* a
                     if (apQueuedForRef)
                     {
                         TESForm* powner = apQueuedForRef->GetOwner();
-                        if (powner && powner->formType == 0x2d)
+                        if (powner && powner->cFormType == 0x2d)
                             sex = ((TESNPC*)powner)->GetSex();
                     }
                     pmodel = pbipedModel->GetWorldTESModel(sex);
@@ -3796,32 +3796,32 @@ namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader {
 struct QueuedReference {
     virtual ~QueuedReference();
     uint8_t unk08[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
-struct NiPtr {
-    QueuedReference* ptr;
+struct NiPointer_QueuedReference {
+    QueuedReference* m_pObject;
 
-    __forceinline ~NiPtr() {
-        QueuedReference* p = ptr;
+    __forceinline ~NiPointer_QueuedReference() {
+        QueuedReference* p = m_pObject;
         if (p) {
-            long c = _InterlockedDecrement(&p->refCount);
+            long c = _InterlockedDecrement(&p->iRefCount);
             if (c == 0) {
                 delete p;
             }
         }
     }
 
-    __forceinline NiPtr& operator=(const NiPtr& o) {
-        QueuedReference* old = ptr;
-        QueuedReference* np = o.ptr;
+    __forceinline NiPointer_QueuedReference& operator=(const NiPointer_QueuedReference& o) {
+        QueuedReference* old = m_pObject;
+        QueuedReference* np = o.m_pObject;
         if (old != np) {
             if (np) {
-                _InterlockedIncrement(&np->refCount);
+                _InterlockedIncrement(&np->iRefCount);
             }
-            ptr = np;
+            m_pObject = np;
             if (old) {
-                long c = _InterlockedDecrement(&old->refCount);
+                long c = _InterlockedDecrement(&old->iRefCount);
                 if (c == 0) {
                     delete old;
                 }
@@ -3831,18 +3831,18 @@ struct NiPtr {
     }
 };
 
-struct ScatterEntry {
-    uint32_t key;
-    NiPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    NiPointer_QueuedReference Value;
+    BSTScatterTableEntry* pNext;
 
-    __forceinline ~ScatterEntry() {
-        next = 0;
+    __forceinline ~BSTScatterTableEntry() {
+        pNext = 0;
     }
 };
 
-struct ExtractFunctor {
-    NiPtr* outValue;
+struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
+    NiPointer_QueuedReference* pValueStore;
 };
 
 struct ScatterTable {
@@ -3850,37 +3850,37 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const layout::BSPointerHandle_TESObjectREFR* key, ExtractFunctor* pred);
+    bool ConditionalRemoveAt(BSTScatterTableEntry* entries, uint32_t hash, const layout::BSPointerHandle_TESObjectREFR* key, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* pred);
 };
 
 // src: PC_PDB_2019 0x1400e7200
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* arKey, ExtractFunctor* arFunctor) {
+bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* arKey, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* arFunctor) {
     bool removed = false;
     if (apTable) {
-        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->next) {
-            ScatterEntry* prev = 0;
+        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
+        if (cur->pNext) {
+            BSTScatterTableEntry* prev = 0;
             do {
-                if (cur->key == arKey->iBits) {
-                    *arFunctor->outValue = cur->value;
-                    ScatterEntry* next = cur->next;
+                if (cur->Key == arKey->iBits) {
+                    *arFunctor->pValueStore = cur->Value;
+                    BSTScatterTableEntry* next = cur->pNext;
                     removed = true;
                     if (next == sentinel) {
                         if (prev) {
-                            prev->next = sentinel;
+                            prev->pNext = sentinel;
                         }
-                        cur->~ScatterEntry();
+                        cur->~BSTScatterTableEntry();
                     } else {
-                        cur->~ScatterEntry();
-                        memcpy_s(cur, sizeof(ScatterEntry), next, sizeof(ScatterEntry));
-                        next->next = 0;
+                        cur->~BSTScatterTableEntry();
+                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
+                        next->pNext = 0;
                     }
                     ++freeCount;
                 } else {
                     prev = cur;
-                    cur = cur->next;
+                    cur = cur->pNext;
                 }
             } while (!removed && cur != sentinel);
         }
@@ -3912,13 +3912,13 @@ struct NiPtr {
 
 };
 
-struct ScatterEntry {
-    uint32_t key;
-    NiPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    NiPtr Value;
+    BSTScatterTableEntry* pNext;
 
-    __forceinline ~ScatterEntry() {
-        next = 0;
+    __forceinline ~BSTScatterTableEntry() {
+        pNext = 0;
     }
 };
 
@@ -3927,36 +3927,36 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const layout::BSPointerHandle_TESObjectREFR* key, AlwaysMatch* pred);
+    bool ConditionalRemoveAt(BSTScatterTableEntry* entries, uint32_t hash, const layout::BSPointerHandle_TESObjectREFR* key, AlwaysMatch* pred);
 };
 
 // src: PC_PDB_2019 0x1400e7360
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* arKey, AlwaysMatch* arFunctor) {
+bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->next) {
-            ScatterEntry* prev = 0;
+        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
+        if (cur->pNext) {
+            BSTScatterTableEntry* prev = 0;
             do {
-                if (cur->key == arKey->iBits) {
-                    ScatterEntry* next = cur->next;
+                if (cur->Key == arKey->iBits) {
+                    BSTScatterTableEntry* next = cur->pNext;
                     removed = true;
                     if (next == sentinel) {
                         if (prev) {
-                            prev->next = sentinel;
+                            prev->pNext = sentinel;
                         }
-                        cur->~ScatterEntry();
+                        cur->~BSTScatterTableEntry();
                     } else {
-                        cur->~ScatterEntry();
-                        memcpy_s(cur, sizeof(ScatterEntry), next, sizeof(ScatterEntry));
-                        next->next = 0;
+                        cur->~BSTScatterTableEntry();
+                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
+                        next->pNext = 0;
                     }
                     ++freeCount;
                 } else {
                     prev = cur;
-                    cur = cur->next;
+                    cur = cur->pNext;
                 }
             } while (!removed && cur != sentinel);
         }
@@ -3977,45 +3977,45 @@ struct QueuedReference
 };
 
 // One entry of the chained bucket array: key, referenced object, chain link.
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;               // +0x00
+    uint32_t Key;               // +0x00
     uint32_t reserved04;        // +0x04
-    QueuedReference* value;           // +0x08
-    HashEntry* next;            // +0x10
+    QueuedReference* Value;           // +0x08
+    BSTScatterTableEntry* pNext;            // +0x10
 };
 
 // The owner of the bucket array.
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t reserved00;        // +0x00
-    uint32_t bucketCount;       // +0x04
+    uint32_t uiSize;       // +0x04
     uint32_t reserved08;        // +0x08
     uint32_t reserved0C;        // +0x0C
-    HashEntry* lastEntry;       // +0x10
+    BSTScatterTableEntry* pTerminator;       // +0x10
 };
 
-bool BSTScatterTableKernel_GetAt_ModelLoader(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey, QueuedReference** aValue)
+bool BSTScatterTableKernel_GetAt_ModelLoader(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const layout::BSPointerHandle_TESObjectREFR* aKey, QueuedReference** aValue)
 {
-    HashEntry* found = 0;
+    BSTScatterTableEntry* found = 0;
     if (apTable)
     {
-        uint64_t index = (uint64_t)(table->bucketCount - 1) & auiHashValue;
-        HashEntry* entry = &apTable[index];
+        uint64_t index = (uint64_t)(table->uiSize - 1) & auiHashValue;
+        BSTScatterTableEntry* entry = &apTable[index];
         if (entry)
         {
-            if (entry->next)
+            if (entry->pNext)
             {
                 uint32_t id = aKey->iBits;
                 do
                 {
-                    if (entry->key == id)
+                    if (entry->Key == id)
                     {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != table->lastEntry);
+                    entry = entry->pNext;
+                } while (entry && entry != table->pTerminator);
             }
         }
     }
@@ -4023,7 +4023,7 @@ bool BSTScatterTableKernel_GetAt_ModelLoader(HashTable* table, HashEntry* apTabl
     bool result = found != 0;
     if (result)
     {
-        QueuedReference* value = found->value;
+        QueuedReference* value = found->Value;
         QueuedReference* old = *aValue;
         if (old != value)
         {
@@ -4040,36 +4040,36 @@ bool BSTScatterTableKernel_GetAt_ModelLoader(HashTable* table, HashEntry* apTabl
 
 // @f4 0x1400e7680  bscore/bstintrusiverbtree.h:45
 namespace ns_BSTIntrusiveRBTree_Iterate_ModelDB {
-struct TreeNode
+struct BSResource_StreamerTraits_StreamRequest
 {
-    uint64_t key;
-    uint64_t payload;
-    TreeNode* right;
-    TreeNode* left;
-    uint64_t subtreeState;
-    uintptr_t parentAndColor;
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    uint64_t ppRoot;
+    uintptr_t ParentAndBlack;
 
-    TreeNode* Parent() const
+    BSResource_StreamerTraits_StreamRequest* Parent() const
     {
-        return reinterpret_cast<TreeNode*>(parentAndColor & ~uintptr_t(1));
+        return reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(ParentAndBlack & ~uintptr_t(1));
     }
 };
 
-TreeNode* BSTIntrusiveRBTree_Iterate_ModelDB(TreeNode* apNode)
+BSResource_StreamerTraits_StreamRequest* BSTIntrusiveRBTree_Iterate_ModelDB(BSResource_StreamerTraits_StreamRequest* apNode)
 {
-    TreeNode* predecessor = 0;
+    BSResource_StreamerTraits_StreamRequest* predecessor = 0;
     if (apNode)
     {
-        TreeNode* child = apNode->left;
+        BSResource_StreamerTraits_StreamRequest* child = apNode->pRight;
         if (child)
         {
-            TreeNode* right = child->right;
+            BSResource_StreamerTraits_StreamRequest* right = child->pLeft;
             if (right)
             {
                 do
                 {
                     apNode = right;
-                    right = right->right;
+                    right = right->pLeft;
                 }
                 while (right);
                 return apNode;
@@ -4077,10 +4077,10 @@ TreeNode* BSTIntrusiveRBTree_Iterate_ModelDB(TreeNode* apNode)
             return child;
         }
 
-        TreeNode* parent = apNode->Parent();
+        BSResource_StreamerTraits_StreamRequest* parent = apNode->Parent();
         while (parent && !predecessor)
         {
-            if (parent->right == apNode)
+            if (parent->pLeft == apNode)
                 predecessor = parent;
             else
             {
@@ -4178,10 +4178,10 @@ public:
 	long iRefCount;
 };
 
-struct Slot_BSTScatterTableBase_KillTable_QueuedReference {
-	uint32_t key;
-	QueuedReference* value;
-	void* next;
+struct BSTScatterTableEntry {
+	uint32_t Key;
+	QueuedReference* Value;
+	void* pNext;
 };
 
 struct Key_BSTScatterTableBase_KillTable_QueuedReference {
@@ -4190,31 +4190,31 @@ struct Key_BSTScatterTableBase_KillTable_QueuedReference {
 
 typedef void (*Visit_BSTScatterTableBase_KillTable_QueuedReference)(Key_BSTScatterTableBase_KillTable_QueuedReference* key, QueuedReference** value);
 
-struct Table_BSTScatterTableBase_KillTable_QueuedReference {
+struct BSTScatterTableBase {
 	uint32_t unk00;
-	uint32_t count;
-	uint32_t growSize;
-	uint32_t threshold;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
 	uint8_t unk10[0x10];
-	Slot_BSTScatterTableBase_KillTable_QueuedReference* slots;
+	BSTScatterTableEntry* pTable;
 
 	void BSTScatterTableBase_KillTable_QueuedReference(Visit_BSTScatterTableBase_KillTable_QueuedReference visit, bool release);
 };
 
-void Table_BSTScatterTableBase_KillTable_QueuedReference::BSTScatterTableBase_KillTable_QueuedReference(Visit_BSTScatterTableBase_KillTable_QueuedReference aFunctor, bool abFreeMemory)
+void BSTScatterTableBase::BSTScatterTableBase_KillTable_QueuedReference(Visit_BSTScatterTableBase_KillTable_QueuedReference aFunctor, bool abFreeMemory)
 {
-	Slot_BSTScatterTableBase_KillTable_QueuedReference* slot = slots;
+	BSTScatterTableEntry* slot = pTable;
 	if (slot) {
-		uint32_t uisize = count;
+		uint32_t uisize = uiSize;
 		if (uisize) {
 			do {
 				--uisize;
-				if (slot->next) {
+				if (slot->pNext) {
 					Key_BSTScatterTableBase_KillTable_QueuedReference key;
-					key.key = slot->key;
-					aFunctor(&key, &slot->value);
-					slot->next = 0;
-					QueuedReference* value = slot->value;
+					key.key = slot->Key;
+					aFunctor(&key, &slot->Value);
+					slot->pNext = 0;
+					QueuedReference* value = slot->Value;
 					if (value) {
 						if (_InterlockedDecrement(&value->iRefCount) == 0)
 							value->Destroy(1);
@@ -4224,47 +4224,47 @@ void Table_BSTScatterTableBase_KillTable_QueuedReference::BSTScatterTableBase_Ki
 			} while (uisize);
 		}
 		if (abFreeMemory) {
-			Slot_BSTScatterTableBase_KillTable_QueuedReference* memory = slots;
+			BSTScatterTableEntry* memory = pTable;
 			if (MemoryManager_Instance_uiinitFence != 2)
 				MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 			MemoryManager_Instance_cbuffer.Deallocate(memory, false);
-			count = 0;
-			slots = 0;
+			uiSize = 0;
+			pTable = 0;
 		}
 	} else {
-		count = 0;
+		uiSize = 0;
 	}
-	growSize = count;
-	threshold = count;
+	uiFree = uiSize;
+	uiLastFree = uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_QueuedReference
 
 // @f4 0x1400e78b0  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_73303f84 {
 // An entry waiting to be released.  src: PDB 1.10.155
-struct ReleaseEntry {
+struct BSResource_Entry {
     char payload[0x18];
-    ReleaseEntry* pNext;
+    BSResource_Entry* pNext;
 };
 
 // One bucket: a non-reentrant spin lock and a singly linked queue.  src: PDB 1.10.155
 struct EntryQueue {
-    volatile long lock;
+    volatile long Lock;
     unsigned int reserved;
-    ReleaseEntry* pHead;
-    ReleaseEntry** ppTail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
 // 512 buckets followed by the rotating step counter.  src: PDB 1.10.155
 struct EntryBucketQueue {
-    EntryQueue buckets[512];
+    EntryQueue Buckets[512];
     volatile long uiStep;
 };
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
     // src: PDB 1.10.155 EntryDBBase<...>::ReleaseEntry
-    void __fastcall BSResource_EntryDBBase_ReleaseEntry_BSModelDB(void* database, ReleaseEntry* entry, unsigned int step);
+    void __fastcall BSResource_EntryDBBase_ReleaseEntry_BSModelDB(void* database, BSResource_Entry* entry, unsigned int step);
 }
 
 // Drains one bucket of the release queue, releasing every entry it finds.  src: PDB 1.10.155
@@ -4279,15 +4279,15 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_73303f84(E
             break;
     }
 
-    EntryQueue* bucket = &queue->buckets[step];
-    ReleaseEntry* entry = nullptr;
-    ReleaseEntry** head = &bucket->pHead;
+    EntryQueue* bucket = &queue->Buckets[step];
+    BSResource_Entry* entry = nullptr;
+    BSResource_Entry** head = &bucket->pHead;
 
     unsigned int spin;
     for (;;)
     {
         spin = 0;
-        while (_InterlockedCompareExchange(&bucket->lock, 1L, 0L) != 0L)
+        while (_InterlockedCompareExchange(&bucket->Lock, 1L, 0L) != 0L)
         {
             if (spin < 10000)
             {
@@ -4301,7 +4301,7 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_73303f84(E
         }
         _mm_mfence();
 
-        ReleaseEntry* current = *head;
+        BSResource_Entry* current = *head;
         unsigned char tookEntry = (unsigned char)(uintptr_t)current;
         if (current != nullptr)
         {
@@ -4313,7 +4313,7 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_73303f84(E
                 bucket->ppTail = head;
         }
         _mm_mfence();
-        _InterlockedExchange(&bucket->lock, 0L);
+        _InterlockedExchange(&bucket->Lock, 0L);
 
         if (tookEntry == 0)
             break;
@@ -5158,173 +5158,173 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BSResource_StreamerTraits_RHandleTy
 
 // @f4 0x1400e8ae0  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader {
-struct TaggedTreeNode {
-    uintptr_t unknown00;
-    uintptr_t unknown08;
-    TaggedTreeNode* left;
-    TaggedTreeNode* right;
-    uintptr_t unknown20;
-    uintptr_t parentAndColor;
+struct BSResource_StreamerTraits_StreamRequest {
+    uintptr_t KeyHigh;
+    uintptr_t KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    uintptr_t ppRoot;
+    uintptr_t ParentAndBlack;
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
-void RotateTaggedTreeLeft(TaggedTreeNode*& arpTreeRoot, TaggedTreeNode* apNode)
+void RotateTaggedTreeLeft(BSResource_StreamerTraits_StreamRequest*& arpTreeRoot, BSResource_StreamerTraits_StreamRequest* apNode)
 {
     const uintptr_t colorMask = 1;
-    TaggedTreeNode* pivot = apNode->right;
-    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(apNode->parentAndColor & ~colorMask);
-    TaggedTreeNode* middle = pivot->left;
+    BSResource_StreamerTraits_StreamRequest* pivot = apNode->pRight;
+    BSResource_StreamerTraits_StreamRequest* parent = reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(apNode->ParentAndBlack & ~colorMask);
+    BSResource_StreamerTraits_StreamRequest* middle = pivot->pLeft;
 
-    pivot->left = apNode;
-    apNode->parentAndColor &= colorMask;
-    apNode->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
-    apNode->right = middle;
+    pivot->pLeft = apNode;
+    apNode->ParentAndBlack &= colorMask;
+    apNode->ParentAndBlack |= reinterpret_cast<uintptr_t>(pivot);
+    apNode->pRight = middle;
     if (middle) {
-        middle->parentAndColor &= colorMask;
-        middle->parentAndColor |= reinterpret_cast<uintptr_t>(apNode);
+        middle->ParentAndBlack &= colorMask;
+        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     if (!parent) {
         arpTreeRoot = pivot;
-    } else if (parent->left == apNode) {
-        parent->left = pivot;
+    } else if (parent->pLeft == apNode) {
+        parent->pLeft = pivot;
     } else {
-        parent->right = pivot;
+        parent->pRight = pivot;
     }
 
-    pivot->parentAndColor &= colorMask;
-    pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
+    pivot->ParentAndBlack &= colorMask;
+    pivot->ParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader
 
 // @f4 0x1400e8b50  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_2 {
-struct TaggedTreeNode {
-    uintptr_t unknown00;
-    uintptr_t unknown08;
-    TaggedTreeNode* left;
-    TaggedTreeNode* right;
-    uintptr_t unknown20;
-    uintptr_t parentAndColor;
+struct BSResource_StreamerTraits_StreamRequest {
+    uintptr_t KeyHigh;
+    uintptr_t KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    uintptr_t ppRoot;
+    uintptr_t ParentAndBlack;
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
-void RotateTaggedTreeLeft(TaggedTreeNode*& arpTreeRoot, TaggedTreeNode* apNode)
+void RotateTaggedTreeLeft(BSResource_StreamerTraits_StreamRequest*& arpTreeRoot, BSResource_StreamerTraits_StreamRequest* apNode)
 {
     const uintptr_t colorMask = 1;
-    TaggedTreeNode* pivot = apNode->right;
-    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(apNode->parentAndColor & ~colorMask);
-    TaggedTreeNode* middle = pivot->left;
+    BSResource_StreamerTraits_StreamRequest* pivot = apNode->pRight;
+    BSResource_StreamerTraits_StreamRequest* parent = reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(apNode->ParentAndBlack & ~colorMask);
+    BSResource_StreamerTraits_StreamRequest* middle = pivot->pLeft;
 
-    pivot->left = apNode;
-    apNode->parentAndColor &= colorMask;
-    apNode->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
-    apNode->right = middle;
+    pivot->pLeft = apNode;
+    apNode->ParentAndBlack &= colorMask;
+    apNode->ParentAndBlack |= reinterpret_cast<uintptr_t>(pivot);
+    apNode->pRight = middle;
     if (middle) {
-        middle->parentAndColor &= colorMask;
-        middle->parentAndColor |= reinterpret_cast<uintptr_t>(apNode);
+        middle->ParentAndBlack &= colorMask;
+        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     if (!parent) {
         arpTreeRoot = pivot;
-    } else if (parent->left == apNode) {
-        parent->left = pivot;
+    } else if (parent->pLeft == apNode) {
+        parent->pLeft = pivot;
     } else {
-        parent->right = pivot;
+        parent->pRight = pivot;
     }
 
-    pivot->parentAndColor &= colorMask;
-    pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
+    pivot->ParentAndBlack &= colorMask;
+    pivot->ParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_2
 
 // @f4 0x1400e8bc0  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_3 {
-struct TaggedTreeNode {
-    uintptr_t unknown00;
-    uintptr_t unknown08;
-    TaggedTreeNode* left;
-    TaggedTreeNode* right;
-    uintptr_t unknown20;
-    uintptr_t parentAndColor;
+struct BSResource_StreamerTraits_StreamRequest {
+    uintptr_t KeyHigh;
+    uintptr_t KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    uintptr_t ppRoot;
+    uintptr_t ParentAndBlack;
 };
 
 // src: reasoned name from rotating the right child up while preserving the parent color bit.
-void RotateTaggedTreeLeft(TaggedTreeNode*& arpTreeRoot, TaggedTreeNode* apNode)
+void RotateTaggedTreeLeft(BSResource_StreamerTraits_StreamRequest*& arpTreeRoot, BSResource_StreamerTraits_StreamRequest* apNode)
 {
     const uintptr_t colorMask = 1;
-    TaggedTreeNode* pivot = apNode->right;
-    TaggedTreeNode* parent = reinterpret_cast<TaggedTreeNode*>(apNode->parentAndColor & ~colorMask);
-    TaggedTreeNode* middle = pivot->left;
+    BSResource_StreamerTraits_StreamRequest* pivot = apNode->pRight;
+    BSResource_StreamerTraits_StreamRequest* parent = reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(apNode->ParentAndBlack & ~colorMask);
+    BSResource_StreamerTraits_StreamRequest* middle = pivot->pLeft;
 
-    pivot->left = apNode;
-    apNode->parentAndColor &= colorMask;
-    apNode->parentAndColor |= reinterpret_cast<uintptr_t>(pivot);
-    apNode->right = middle;
+    pivot->pLeft = apNode;
+    apNode->ParentAndBlack &= colorMask;
+    apNode->ParentAndBlack |= reinterpret_cast<uintptr_t>(pivot);
+    apNode->pRight = middle;
     if (middle) {
-        middle->parentAndColor &= colorMask;
-        middle->parentAndColor |= reinterpret_cast<uintptr_t>(apNode);
+        middle->ParentAndBlack &= colorMask;
+        middle->ParentAndBlack |= reinterpret_cast<uintptr_t>(apNode);
     }
 
     if (!parent) {
         arpTreeRoot = pivot;
-    } else if (parent->left == apNode) {
-        parent->left = pivot;
+    } else if (parent->pLeft == apNode) {
+        parent->pLeft = pivot;
     } else {
-        parent->right = pivot;
+        parent->pRight = pivot;
     }
 
-    pivot->parentAndColor &= colorMask;
-    pivot->parentAndColor |= reinterpret_cast<uintptr_t>(parent);
+    pivot->ParentAndBlack &= colorMask;
+    pivot->ParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_3
 
 // @f4 0x1400e8c30  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_4 {
-struct TreeNode
+struct BSResource_StreamerTraits_StreamRequest
 {
-    void* key;
-    void* value;
-    TreeNode* left;
-    TreeNode* right;
-    size_t subtreeSize;
-    uintptr_t parentAndColor;
+    void* KeyHigh;
+    void* KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    size_t ppRoot;
+    uintptr_t ParentAndBlack;
 
-    TreeNode* Parent() const
+    BSResource_StreamerTraits_StreamRequest* Parent() const
     {
-        return reinterpret_cast<TreeNode*>(parentAndColor & ~uintptr_t(1));
+        return reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(ParentAndBlack & ~uintptr_t(1));
     }
 
-    void SetParent(TreeNode* parent)
+    void SetParent(BSResource_StreamerTraits_StreamRequest* parent)
     {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uintptr_t>(parent);
+        ParentAndBlack &= 1;
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
     }
 };
 
 struct Tree
 {
-    TreeNode* root;
-    void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_4(TreeNode* node);
+    BSResource_StreamerTraits_StreamRequest* root;
+    void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_4(BSResource_StreamerTraits_StreamRequest* node);
 };
 
-void Tree::BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_4(TreeNode* apNode)
+void Tree::BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_4(BSResource_StreamerTraits_StreamRequest* apNode)
 {
-    TreeNode* pivot = apNode->left;
-    TreeNode* parent = apNode->Parent();
-    TreeNode* moved = pivot->right;
-    pivot->right = apNode;
+    BSResource_StreamerTraits_StreamRequest* pivot = apNode->pLeft;
+    BSResource_StreamerTraits_StreamRequest* parent = apNode->Parent();
+    BSResource_StreamerTraits_StreamRequest* moved = pivot->pRight;
+    pivot->pRight = apNode;
     apNode->SetParent(pivot);
-    apNode->left = moved;
+    apNode->pLeft = moved;
     if (moved)
         moved->SetParent(apNode);
 
     if (!parent)
         root = pivot;
-    else if (parent->right == apNode)
-        parent->right = pivot;
+    else if (parent->pRight == apNode)
+        parent->pRight = pivot;
     else
-        parent->left = pivot;
+        parent->pLeft = pivot;
 
     pivot->SetParent(parent);
 }
@@ -5332,50 +5332,50 @@ void Tree::BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_Model
 
 // @f4 0x1400e8ca0  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_5 {
-struct TreeNode
+struct BSResource_StreamerTraits_StreamRequest
 {
-    void* key;
-    void* value;
-    TreeNode* left;
-    TreeNode* right;
-    size_t subtreeSize;
-    uintptr_t parentAndColor;
+    void* KeyHigh;
+    void* KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    size_t ppRoot;
+    uintptr_t ParentAndBlack;
 
-    TreeNode* Parent() const
+    BSResource_StreamerTraits_StreamRequest* Parent() const
     {
-        return reinterpret_cast<TreeNode*>(parentAndColor & ~uintptr_t(1));
+        return reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(ParentAndBlack & ~uintptr_t(1));
     }
 
-    void SetParent(TreeNode* parent)
+    void SetParent(BSResource_StreamerTraits_StreamRequest* parent)
     {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uintptr_t>(parent);
+        ParentAndBlack &= 1;
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
     }
 };
 
 struct Tree
 {
-    TreeNode* root;
-    void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_5(TreeNode* node);
+    BSResource_StreamerTraits_StreamRequest* root;
+    void BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_5(BSResource_StreamerTraits_StreamRequest* node);
 };
 
-void Tree::BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_5(TreeNode* apNode)
+void Tree::BSTIntrusiveRBTree_Rotate_BSResource_StreamerTraits_RHandleType_ModelLoader_5(BSResource_StreamerTraits_StreamRequest* apNode)
 {
-    TreeNode* pivot = apNode->left;
-    TreeNode* parent = apNode->Parent();
-    TreeNode* moved = pivot->right;
-    pivot->right = apNode;
+    BSResource_StreamerTraits_StreamRequest* pivot = apNode->pLeft;
+    BSResource_StreamerTraits_StreamRequest* parent = apNode->Parent();
+    BSResource_StreamerTraits_StreamRequest* moved = pivot->pRight;
+    pivot->pRight = apNode;
     apNode->SetParent(pivot);
-    apNode->left = moved;
+    apNode->pLeft = moved;
     if (moved)
         moved->SetParent(apNode);
 
     if (!parent)
         root = pivot;
-    else if (parent->right == apNode)
-        parent->right = pivot;
+    else if (parent->pRight == apNode)
+        parent->pRight = pivot;
     else
-        parent->left = pivot;
+        parent->pLeft = pivot;
 
     pivot->SetParent(parent);
 }
@@ -5430,47 +5430,47 @@ namespace ns_BSTScatterTableKernel_SetAt_ModelLoader {
 struct QueuedReference {
     virtual ~QueuedReference();
     uint8_t unk08[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
-struct NiPtr {
-    QueuedReference* ptr;
+struct NiPointer_QueuedReference {
+    QueuedReference* m_pObject;
 
-    __forceinline NiPtr& operator=(const NiPtr& other) {
-        QueuedReference* old = ptr;
-        QueuedReference* p = other.ptr;
+    __forceinline NiPointer_QueuedReference& operator=(const NiPointer_QueuedReference& other) {
+        QueuedReference* old = m_pObject;
+        QueuedReference* p = other.m_pObject;
         if (old != p) {
             if (p) {
-                _InterlockedIncrement(&p->refCount);
+                _InterlockedIncrement(&p->iRefCount);
             }
-            ptr = p;
-            if (old && (_InterlockedExchangeAdd(&old->refCount, -1) - 1) == 0) {
+            m_pObject = p;
+            if (old && (_InterlockedExchangeAdd(&old->iRefCount, -1) - 1) == 0) {
                 delete old;
             }
         }
         return *this;
     }
 
-    NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        QueuedReference* p = other.ptr;
+    NiPointer_QueuedReference(const NiPointer_QueuedReference& other) : m_pObject(other.m_pObject) {
+        QueuedReference* p = other.m_pObject;
         if (p) {
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(&p->iRefCount);
         }
-        ptr = p;
+        m_pObject = p;
     }
 };
 
-struct ScatterEntry {
-    uint32_t key;
-    NiPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    NiPointer_QueuedReference Value;
+    BSTScatterTableEntry* pNext;
 
-    ScatterEntry(const uint32_t& newKey, const NiPtr& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    BSTScatterTableEntry(const uint32_t& newKey, const NiPointer_QueuedReference& newValue, BSTScatterTableEntry* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_QueuedReference(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_QueuedReference(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -5478,46 +5478,46 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const NiPtr* value);
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const NiPointer_QueuedReference* value);
 };
 
 // src: PC_PDB_2019 0x1400e8d80
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const NiPtr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const NiPointer_QueuedReference* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_QueuedReference(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_QueuedReference(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -5534,22 +5534,22 @@ struct Key {
     uint32_t value;
 };
 
-struct Object {
+struct BSTScatterTableBase {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_ModelLoader(Object* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_QueuedReference(Object* object);
+bool BSTScatterTableKernel_SetAt_ModelLoader(BSTScatterTableBase* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_QueuedReference(BSTScatterTableBase* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_ModelLoader(Object* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_ModelLoader(BSTScatterTableBase* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
     BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_ModelLoader(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_ModelLoader(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_QueuedReference(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_ModelLoader
@@ -6570,30 +6570,30 @@ namespace ns_BSEventFlag_ctor {
 class WindowsEvent {
 public:
     WindowsEvent(bool manualReset, bool initialState, const char* name);
-    HANDLE handle;
+    HANDLE hEvent;
 };
 WindowsEvent::WindowsEvent(bool abManual, bool abInitialState, const char* apName)
-    : handle(CreateEventA(0, abManual, abInitialState, apName))
+    : hEvent(CreateEventA(0, abManual, abInitialState, apName))
 {}
 }   // namespace ns_BSEventFlag_ctor
 
 // @f4 0x1400e9b10  bsresource/BSResourceEntryDB.h:432
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB_ModelLoader {
 
-struct Object
+struct BSResource_EntryDBTraits_CArgs
 {
 	unsigned __int64 u0;
-	unsigned char u8;
+	unsigned char UserArgs_AllowDegrade;
 	char pad09[0x7];
-	BSFixedString k10;
+	BSFixedString NameText;
 };
 void BSFixedString_ctor(void* apThis);
 
-Object* BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB_ModelLoader(Object* apThis)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB_ModelLoader(BSResource_EntryDBTraits_CArgs* apThis)
 {
 	apThis->u0 = 0;
-	apThis->u8 = 1;
-	BSFixedString_ctor(&apThis->k10);
+	apThis->UserArgs_AllowDegrade = 1;
+	BSFixedString_ctor(&apThis->NameText);
 	return apThis;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSTextureDB_ModelLoader
@@ -6615,31 +6615,31 @@ void* InitializeObjectAndEmbeddedLock(void* object)
 namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_ModelLoader {
 extern "C" void BSFixedString_ctor(void* string);
 
-struct Self
+struct BSResource_EntryDBTraits_CArgs
 {
-    uint8_t m_kString0[8]; // 0x00
+    uint8_t UserArgs_WrinkleMapPath[8]; // 0x00
     uint8_t m_b08;         // 0x08
     uint8_t m_b09;         // 0x09
     uint8_t m_b0a;         // 0x0a
     uint8_t m_b0b;         // 0x0b
-    uint8_t m_b0c;         // 0x0c
-    uint8_t m_b0d;         // 0x0d
-    uint8_t m_b0e;         // 0x0e
+    uint8_t UserArgs_bHair;         // 0x0c
+    uint8_t UserArgs_bOverrideBaseVertexCount;         // 0x0d
+    uint8_t UserArgs_bHasWrinkleData;         // 0x0e
     uint8_t m_auGap0f[1];
-    uint8_t m_kString10[8];
+    uint8_t NameText[8];
 };
 
-Self* BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_ModelLoader(Self* self)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_ModelLoader(BSResource_EntryDBTraits_CArgs* self)
 {
     BSFixedString_ctor(self);
     self->m_b08 = 0;
     self->m_b09 = 0;
     self->m_b0a = 0;
     self->m_b0b = 0;
-    self->m_b0c = 0;
-    self->m_b0d = 0;
-    self->m_b0e = 0;
-    BSFixedString_ctor(self->m_kString10);
+    self->UserArgs_bHair = 0;
+    self->UserArgs_bOverrideBaseVertexCount = 0;
+    self->UserArgs_bHasWrinkleData = 0;
+    BSFixedString_ctor(self->NameText);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSFaceGenDB_ModelLoader
@@ -6674,16 +6674,16 @@ QueuedHandlesWithCallback* BSTextureDB_QueuedHandlesWithCallback_ctor(QueuedHand
 namespace ns_QueuedHead_ctor {
 class QueuedFile;
 // A 32-bit object handle, copied when passed by value.
-struct QueuedHead_Handle
+struct BSPointerHandle_TESObjectREFR
 {
-    QueuedHead_Handle(const QueuedHead_Handle& other) : value(other.value) {}
-    uint32_t value;
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
+    uint32_t iBits;
 };
 
 class QueuedHead;
 
 // The QueuedReference-style base constructor (out of line).
-void BSFaceGenPendingHeadData_ctor(QueuedHead* head, int unused, QueuedHead_Handle handle, bool a, bool b, bool c, uint32_t d, void* e);
+void BSFaceGenPendingHeadData_ctor(QueuedHead* head, int unused, BSPointerHandle_TESObjectREFR handle, bool a, bool b, bool c, uint32_t d, void* e);
 
 // The intermediate base, holding the fields this class clears.
 class QueuedHeadBase
@@ -6704,11 +6704,11 @@ public:
     QueuedHead() { unk88 = 0; unk89 = 0; }
     virtual ~QueuedHead() {}
 
-    QueuedHead* QueuedHead_ctor(const QueuedHead_Handle& handle, bool a, bool b, bool c, uint32_t d, QueuedFile* e);
+    QueuedHead* QueuedHead_ctor(const BSPointerHandle_TESObjectREFR& handle, bool a, bool b, bool c, uint32_t d, QueuedFile* e);
 };
 
 // Constructor: the base, then this class's vtable and the cleared word.
-QueuedHead* QueuedHead::QueuedHead_ctor(const QueuedHead_Handle& ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint, uint32_t aePriority, QueuedFile* apParent)
+QueuedHead* QueuedHead::QueuedHead_ctor(const BSPointerHandle_TESObjectREFR& ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint, uint32_t aePriority, QueuedFile* apParent)
 {
     BSFaceGenPendingHeadData_ctor(this, 0, ahActor, abChargen, abPrepareForShaders, abUpdateBodyTint, aePriority, apParent);
     this->QueuedHead::QueuedHead();
@@ -6794,16 +6794,16 @@ public:
 
 void QueuedFile_QueueMe(IOTask* object);
 
-class ResourceRef {
+class BSTSmartPointer {
 public:
-    ~ResourceRef() throw()
+    ~BSTSmartPointer() throw()
     {
-        IOTask* p = object;
+        IOTask* p = pPtr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             delete p;
         }
     }
-    IOTask* object;
+    IOTask* pPtr;
 };
 
 template <class T>
@@ -6811,14 +6811,14 @@ class BSAutoQueuedResourceCollection {
 public:
     virtual ~BSAutoQueuedResourceCollection() throw()
     {
-        if (resource.object) {
-            QueuedFile_QueueMe(resource.object);
+        if (spCollection.pPtr) {
+            QueuedFile_QueueMe(spCollection.pPtr);
         }
     }
 
     void BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_dtor() { this->BSAutoQueuedResourceCollection::~BSAutoQueuedResourceCollection(); }
 
-    ResourceRef resource;     // 0x08
+    BSTSmartPointer spCollection;     // 0x08
 };
 
 template class BSAutoQueuedResourceCollection<BShkbHkxDB::QueuedHandles>;
@@ -6833,29 +6833,29 @@ namespace BSTextureDB { struct IOTask; }
 struct IOTask {
     virtual ~IOTask() {}
     int unk08, unk0C, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C;
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
-struct Owner {
+struct BSAutoQueuedResourceCollection {
     void* vptr;
-    IOTask* res;
+    IOTask* spCollection;
 };
 
 extern "C" void QueuedFile_QueueMe(IOTask*);
 
 // src: RTTI — vftable of BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandlesWithCallback>
-void BSAutoQueuedResourceCollection_dtor_BSTextureDB(Owner* self)
+void BSAutoQueuedResourceCollection_dtor_BSTextureDB(BSAutoQueuedResourceCollection* self)
 {
     self->vptr = &BSAutoQueuedResourceCollection_vftable_BSTextureDB;
 
-    IOTask* r = self->res;
+    IOTask* r = self->spCollection;
     if (r)
         QueuedFile_QueueMe(r);
 
-    r = self->res;
+    r = self->spCollection;
     if (r)
     {
-        if (_InterlockedDecrement(&r->refCount) == 0)
+        if (_InterlockedDecrement(&r->iRefCount) == 0)
             delete r;
     }
 }
@@ -6875,12 +6875,12 @@ struct QueuedReference
     long iRefCount;
 };
 
-struct MapEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
+    uint32_t Key;
     uint32_t unk04;
-    QueuedReference* value;
-    uint64_t unk10;
+    QueuedReference* Value;
+    uint64_t pNext;
 };
 
 struct HashMap
@@ -6892,7 +6892,7 @@ struct HashMap
     uint32_t unk10;
     uint32_t unk14;
     void* allocator;
-    MapEntry* buckets;
+    BSTScatterTableEntry* buckets;
 };
 
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -6904,17 +6904,17 @@ void MemoryManager_Deallocate(void* global, void* block, bool mode);
 
 void BSTScatterTableBase_dtor_QueuedReference(HashMap* map)
 {
-    MapEntry* entry = map->buckets;
+    BSTScatterTableEntry* entry = map->buckets;
     if (entry != 0) {
         uint32_t remaining = map->count;
         if (remaining != 0) {
             do {
                 --remaining;
-                if (entry->unk10 != 0) {
-                    uint32_t key = entry->key;
-                    BSTScatterTableKernel_NoOpFunctor_QueuedReference(&key, &entry->value);
-                    QueuedReference* value = entry->value;
-                    entry->unk10 = 0;
+                if (entry->pNext != 0) {
+                    uint32_t key = entry->Key;
+                    BSTScatterTableKernel_NoOpFunctor_QueuedReference(&key, &entry->Value);
+                    QueuedReference* value = entry->Value;
+                    entry->pNext = 0;
                     if (value != 0 && _InterlockedDecrement(&value->iRefCount) == 0)
                         value->unk00(1);
                 }
@@ -7005,8 +7005,8 @@ struct StorageType {
 struct Object {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t pStream;  // 10
+    uint64_t pNext;  // 18
     StorageType part;  // 20
 
     void BSResource_EntryBase_dtor();
@@ -7037,13 +7037,13 @@ struct RefCountRoot
 };
 
 // Object holding the block pointer at +0x20.
-struct BlockHolder20
+struct BSResource_Entry
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    RefCountedBlock* block20;
+    uint64_t pStream;
+    uint64_t pNext;
+    RefCountedBlock* Data;
 };
 
 void BSFaceGenDB_FG_CoordData_dtor(RefCountedBlock* object);
@@ -7052,10 +7052,10 @@ void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 void BSResource_EntryBase_dtor(void* object);
 
 // Drops the held block, then runs the second half of the release.
-void BSResource_Entry_dtor_CoordData(BlockHolder20* holder)
+void BSResource_Entry_dtor_CoordData(BSResource_Entry* holder)
 {
     {
-        RefCountedBlock* object = holder->block20;
+        RefCountedBlock* object = holder->Data;
         if (object != nullptr && _InterlockedDecrement(&((RefCountRoot*)object)->value) == 0)
         {
             BSFaceGenDB_FG_CoordData_dtor(object);
@@ -7089,13 +7089,13 @@ struct RefCountRoot
 };
 
 // Object holding the block pointer at +0x20.
-struct BlockHolder20
+struct BSResource_Entry
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    RefCountedBlock* block20;
+    uint64_t pStream;
+    uint64_t pNext;
+    RefCountedBlock* Data;
 };
 
 void BSFaceGenDB_TRI_TriData_dtor(RefCountedBlock* object);
@@ -7104,10 +7104,10 @@ void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 void BSResource_EntryBase_dtor(void* object);
 
 // Drops the held block, then runs the second half of the release.
-void BSResource_Entry_dtor_TRI(BlockHolder20* holder)
+void BSResource_Entry_dtor_TRI(BSResource_Entry* holder)
 {
     {
-        RefCountedBlock* object = holder->block20;
+        RefCountedBlock* object = holder->Data;
         if (object != nullptr && _InterlockedDecrement(&((RefCountRoot*)object)->value) == 0)
         {
             BSFaceGenDB_TRI_TriData_dtor(object);
@@ -7153,8 +7153,8 @@ struct CountedObject;
 struct ReleaseQueue
 {
     void* unk00;
-    void* unk08;
-    void* unk10;
+    void* pHead;
+    void* ppTail;
 };
 
 struct ReleaseQueues
@@ -7173,17 +7173,17 @@ extern ReleaseManager* BSTSingletonSDMBase_pinstanceS_ModelDB;
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(CountedObject* object);
 void BSResource_EntryQueue_Push_ModelDB(ReleaseQueue* queue, CountedObject* object);
 
-struct DeferredPointer
+struct BSResource_RHandleType
 {
-    CountedObject* object;
+    CountedObject* pEntry;
 
     void BSResource_RHandleType_dtor_ModelDB();
 };
 
 // Releases the pointer; the object goes onto the previous frame's release queue when its count drops.
-void DeferredPointer::BSResource_RHandleType_dtor_ModelDB()
+void BSResource_RHandleType::BSResource_RHandleType_dtor_ModelDB()
 {
-    CountedObject* current = object;
+    CountedObject* current = pEntry;
     if (current)
     {
         ReleaseManager* manager = BSTSingletonSDMBase_pinstanceS_ModelDB;
@@ -7233,7 +7233,7 @@ struct LocalEntryDB
 extern LocalEntryDB* BSTSingletonSDMBase_pinstanceS_TRI;
 
 // BSResource::RHandleType
-struct RHandle
+struct BSResource_RHandleType
 {
     LocalEntryBase* pEntry;
 
@@ -7241,7 +7241,7 @@ struct RHandle
     void BSResource_RHandleType_dtor_BSTSmartPointer();
 };
 
-void RHandle::BSResource_RHandleType_dtor_BSTSmartPointer()
+void BSResource_RHandleType::BSResource_RHandleType_dtor_BSTSmartPointer()
 {
     LocalEntryBase* pOld = pEntry;
     if (pOld)
@@ -7284,14 +7284,14 @@ struct QueueManager {
 
 extern QueueManager* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-struct ObjectHolder {
-    QueuedObject* object;
+struct BSResource_RHandleType {
+    QueuedObject* pEntry;
 
     void BSResource_RHandleType_dtor_NiPointer();
 };
 
-void ObjectHolder::BSResource_RHandleType_dtor_NiPointer() {
-    QueuedObject* current = object;
+void BSResource_RHandleType::BSResource_RHandleType_dtor_NiPointer() {
+    QueuedObject* current = pEntry;
     if (current) {
         QueueManager* manager = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (current->BSResource_EntryDBBaseUtil_ReleaseEntryAction()) {
@@ -7411,8 +7411,8 @@ struct NiRefObject;
 struct CancelRefData
 {
     uint8_t pad0[0x8];
-    TESObjectREFR* m8; // +0x8
-    QueuedReference* m10; // +0x10
+    TESObjectREFR* spRef; // +0x8
+    QueuedReference* spTask; // +0x10
 };
 
 struct QueuedReference
@@ -7437,19 +7437,19 @@ struct NiRefObject
 
 void CancelRefData_dtor(CancelRefData* apThis)
 {
-    if (apThis->m10 != 0)
+    if (apThis->spTask != 0)
     {
-        QueuedReference* value = apThis->m10;
-        long count0 = _InterlockedDecrement((long*)&apThis->m10->iRefCount);
+        QueuedReference* value = apThis->spTask;
+        long count0 = _InterlockedDecrement((long*)&apThis->spTask->iRefCount);
         if (count0 == 0)
         {
             value->vf0(-1 + 2);
         }
     }
     int value4 = -1;
-    if (apThis->m8 != 0)
+    if (apThis->spRef != 0)
     {
-        NiRefObject* sub = (NiRefObject*)&apThis->m8->m20;
+        NiRefObject* sub = (NiRefObject*)&apThis->spRef->m20;
         long result = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result) & 0x3ff) == 0)
         {
@@ -7545,11 +7545,11 @@ extern EntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 char BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase* apEntry) throw();
 
-struct RHandle
+struct BSResource_RHandleType
 {
     EntryBase* pEntry;
 
-    ~RHandle() throw()
+    ~BSResource_RHandleType() throw()
     {
         EntryBase* pOld = pEntry;
         if (pOld)
@@ -7586,14 +7586,14 @@ struct QueuedPlayer : QueuedReference
 {
     uint8_t pad008[0x2f0];
     QueuedReference* spQueuedObject;
-    RHandle hFirstPersonSkeletonModel;
+    BSResource_RHandleType hFirstPersonSkeletonModel;
 
     void QueuedPlayer_dtor() throw();
 };
 
 void QueuedPlayer::QueuedPlayer_dtor() throw()
 {
-    hFirstPersonSkeletonModel.~RHandle();
+    hFirstPersonSkeletonModel.~BSResource_RHandleType();
 
     QueuedReference* pObject = spQueuedObject;
     if (pObject)
@@ -7703,12 +7703,12 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 // A reference-counted object with its count at +0x30 that deletes itself through its first virtual (the deleting
@@ -7720,7 +7720,7 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&iRefCount);
 		if (count == 0) {
 			DeletingDestructor(1);
 		}
@@ -7732,34 +7732,34 @@ public:
 	void*         pRight;       // 18
 	void*         ppRoot;       // 20
 	void*         uiParentAndBlack;       // 28
-	volatile long m_refCount;  // 30
+	volatile long iRefCount;  // 30
 };
 
 // A dword, a pointer to such an object and a word; BSTScatterTableEntry_operator_assign_QueuedReference copies another one into it (the copy assignment).
-struct PointerRecordeaee0
+struct BSTScatterTableEntry
 {
-	unsigned int                  m_key;     // 00
-	NiPointer<IOTask> m_object;  // 08
-	void*                         m_value;   // 10
+	unsigned int                  Key;     // 00
+	NiPointer<IOTask> Value;  // 08
+	void*                         pNext;   // 10
 
-	PointerRecordeaee0& BSTScatterTableEntry_operator_assign_QueuedReference(const PointerRecordeaee0& a_other);
+	BSTScatterTableEntry& BSTScatterTableEntry_operator_assign_QueuedReference(const BSTScatterTableEntry& a_other);
 };
 
-PointerRecordeaee0& PointerRecordeaee0::BSTScatterTableEntry_operator_assign_QueuedReference(const PointerRecordeaee0& aRhs)
+BSTScatterTableEntry& BSTScatterTableEntry::BSTScatterTableEntry_operator_assign_QueuedReference(const BSTScatterTableEntry& aRhs)
 {
-	m_key = aRhs.m_key;
-	IOTask* old = m_object.m_object;
-	IOTask* object = aRhs.m_object.m_object;
+	Key = aRhs.Key;
+	IOTask* old = Value.m_pObject;
+	IOTask* object = aRhs.Value.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(&object->iRefCount);
 		}
-		m_object.m_object = object;
+		Value.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
 	}
-	m_value = aRhs.m_value;
+	pNext = aRhs.pNext;
 	return *this;
 }
 }   // namespace ns_BSTScatterTableEntry_operator_assign_QueuedReference
@@ -7773,19 +7773,19 @@ struct IOTask
     long iRefCount;
 };
 
-struct RefPointerSlot
+struct BSTSmartPointer
 {
-    IOTask* pointer;
+    IOTask* pPtr;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_BSTextureDB_QueuedHandles(RefPointerSlot* self, IOTask* apRhs)
+BSTSmartPointer* BSTSmartPointer_operator_assign_BSTextureDB_QueuedHandles(BSTSmartPointer* self, IOTask* apRhs)
 {
-    IOTask* previous = self->pointer;
+    IOTask* previous = self->pPtr;
     if (apRhs != previous)
     {
         if (apRhs != NULL)
             _InterlockedIncrement(&apRhs->iRefCount);
-        self->pointer = apRhs;
+        self->pPtr = apRhs;
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->iRefCount) == 0)
@@ -7805,19 +7805,19 @@ struct IOTask
     long iRefCount;
 };
 
-struct RefPointerSlot
+struct BSTSmartPointer
 {
-    IOTask* pointer;
+    IOTask* pPtr;
 };
 
-RefPointerSlot* BSTSmartPointer_operator_assign_QueuedHandlesWithCallback(RefPointerSlot* self, IOTask* apRhs)
+BSTSmartPointer* BSTSmartPointer_operator_assign_QueuedHandlesWithCallback(BSTSmartPointer* self, IOTask* apRhs)
 {
-    IOTask* previous = self->pointer;
+    IOTask* previous = self->pPtr;
     if (apRhs != previous)
     {
         if (apRhs != NULL)
             _InterlockedIncrement(&apRhs->iRefCount);
-        self->pointer = apRhs;
+        self->pPtr = apRhs;
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->iRefCount) == 0)
@@ -7935,34 +7935,34 @@ IOTask** NiPointer_QueuedReference_operator_assign_ModelLoader_2(IOTask** apThis
 // @f4 0x1400eb0f0  shared/facegen/BSFaceGenDB.h:67
 namespace ns_BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign {
 struct Arg1;
-struct Object;
+struct BSFaceGenDB_TRI_DBTraits_ArgsType;
 
 struct Arg1
 {
 	char pad00[0x8];
-	unsigned int u8;
-	unsigned char uc;
-	unsigned char ud;
-	unsigned char ue;
+	unsigned int uiBaseVertexCount;
+	unsigned char bHair;
+	unsigned char bOverrideBaseVertexCount;
+	unsigned char bHasWrinkleData;
 };
 
-struct Object
+struct BSFaceGenDB_TRI_DBTraits_ArgsType
 {
 	char pad00[0x8];
-	unsigned int u8;
-	unsigned char uc;
-	unsigned char ud;
-	unsigned char ue;
+	unsigned int uiBaseVertexCount;
+	unsigned char bHair;
+	unsigned char bOverrideBaseVertexCount;
+	unsigned char bHasWrinkleData;
 };
 
 void BSFixedString_operator_assign();
 
-Object* BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign(Object* apThis, Arg1* aRhs)
+BSFaceGenDB_TRI_DBTraits_ArgsType* BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign(BSFaceGenDB_TRI_DBTraits_ArgsType* apThis, Arg1* aRhs)
 {
-	apThis->uc = (unsigned char)aRhs->uc;
-	apThis->u8 = aRhs->u8;
-	apThis->ud = (unsigned char)aRhs->ud;
-	apThis->ue = (unsigned char)aRhs->ue;
+	apThis->bHair = (unsigned char)aRhs->bHair;
+	apThis->uiBaseVertexCount = aRhs->uiBaseVertexCount;
+	apThis->bOverrideBaseVertexCount = (unsigned char)aRhs->bOverrideBaseVertexCount;
+	apThis->bHasWrinkleData = (unsigned char)aRhs->bHasWrinkleData;
 	BSFixedString_operator_assign();
 	return apThis;
 }
@@ -7971,48 +7971,48 @@ Object* BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign(Object* apThis, Arg1* 
 // @f4 0x1400eb130  bsresource/BSResourceEntryDB.h:444
 namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSTextureDB {
 struct Arg1;
-struct Object;
+struct BSResource_EntryDBTraits_CArgs;
 
 struct Member10_Arg1
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct Arg1
 {
-	unsigned int u0;
-	unsigned char u4;
-	unsigned char u5;
-	unsigned char u6;
-	unsigned char u7;
-	unsigned char u8;
+	unsigned int UserArgs_uiLoadLevel;
+	unsigned char UserArgs_bIsCubeMap;
+	unsigned char UserArgs_bReplicateCubeMap;
+	unsigned char UserArgs_bIsDDX;
+	unsigned char UserArgs_bIsSRGB;
+	unsigned char UserArgs_AllowDegrade;
 	char pad09[0x7];
-	Member10_Arg1 k10;
+	Member10_Arg1 NameText;
 };
 
-struct Object
+struct BSResource_EntryDBTraits_CArgs
 {
-	unsigned int u0;
-	unsigned char u4;
-	unsigned char u5;
-	unsigned char u6;
-	unsigned char u7;
-	unsigned char u8;
+	unsigned int UserArgs_uiLoadLevel;
+	unsigned char UserArgs_bIsCubeMap;
+	unsigned char UserArgs_bReplicateCubeMap;
+	unsigned char UserArgs_bIsDDX;
+	unsigned char UserArgs_bIsSRGB;
+	unsigned char UserArgs_AllowDegrade;
 	char pad09[0x7];
-	Member10_Object k10;
+	Member10_Object NameText;
 };
 
 void BSFixedString_operator_assign(void*, void*);
 
-Object* BSResource_EntryDBTraits_CArgs_operator_assign_BSTextureDB(Object* apThis, Arg1* arRhs)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_operator_assign_BSTextureDB(BSResource_EntryDBTraits_CArgs* apThis, Arg1* arRhs)
 {
-	apThis->u0 = arRhs->u0;
-	apThis->u4 = (unsigned char)arRhs->u4;
-	apThis->u5 = (unsigned char)arRhs->u5;
-	apThis->u6 = (unsigned char)arRhs->u6;
-	apThis->u7 = (unsigned char)arRhs->u7;
-	apThis->u8 = (unsigned char)arRhs->u8;
-	BSFixedString_operator_assign(&apThis->k10, &arRhs->k10);
+	apThis->UserArgs_uiLoadLevel = arRhs->UserArgs_uiLoadLevel;
+	apThis->UserArgs_bIsCubeMap = (unsigned char)arRhs->UserArgs_bIsCubeMap;
+	apThis->UserArgs_bReplicateCubeMap = (unsigned char)arRhs->UserArgs_bReplicateCubeMap;
+	apThis->UserArgs_bIsDDX = (unsigned char)arRhs->UserArgs_bIsDDX;
+	apThis->UserArgs_bIsSRGB = (unsigned char)arRhs->UserArgs_bIsSRGB;
+	apThis->UserArgs_AllowDegrade = (unsigned char)arRhs->UserArgs_AllowDegrade;
+	BSFixedString_operator_assign(&apThis->NameText, &arRhs->NameText);
 	return apThis;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BSTextureDB
@@ -8020,32 +8020,32 @@ Object* BSResource_EntryDBTraits_CArgs_operator_assign_BSTextureDB(Object* apThi
 // @f4 0x1400eb180  bsresource/BSResourceEntryDB.h:444
 namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_ModelDB {
 struct Arg1;
-struct Object;
+struct BSResource_EntryDBTraits_CArgs;
 
 struct Member18_Arg1
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct Arg1
 {
 	char pad00[0x18];
-	Member18_Arg1 k18;
+	Member18_Arg1 NameText;
 };
 
-struct Object
+struct BSResource_EntryDBTraits_CArgs
 {
 	char pad00[0x18];
-	Member18_Object k18;
+	Member18_Object NameText;
 };
 
 void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign();
 void BSFixedString_operator_assign(void*, void*);
 
-Object* BSResource_EntryDBTraits_CArgs_operator_assign_ModelDB(Object* apThis, Arg1* arRhs)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_operator_assign_ModelDB(BSResource_EntryDBTraits_CArgs* apThis, Arg1* arRhs)
 {
 	BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign();
-	BSFixedString_operator_assign(&apThis->k18, &arRhs->k18);
+	BSFixedString_operator_assign(&apThis->NameText, &arRhs->NameText);
 	return apThis;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_ModelDB
@@ -8107,7 +8107,7 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&iRefCount);
 		if (count == 0) {
 			DeletingDestructor(1);
 		}
@@ -8119,7 +8119,7 @@ public:
 	void*         pRight;       // 18
 	void*         ppRoot;       // 20
 	void*         uiParentAndBlack;       // 28
-	volatile long m_refCount;  // 30
+	volatile long iRefCount;  // 30
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -8153,7 +8153,7 @@ NiPointer<IOTask>& LazyObjectOwnereb450::BSAutoQueuedResourceCollection_BSTextur
 		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
-				_InterlockedIncrement(&object->m_refCount);
+				_InterlockedIncrement(&object->iRefCount);
 			}
 			m_object.m_object = object;
 			if (old) {
@@ -8190,7 +8190,7 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&iRefCount);
 		if (count == 0) {
 			DeletingDestructor(1);
 		}
@@ -8202,7 +8202,7 @@ public:
 	void*         pRight;       // 18
 	void*         ppRoot;       // 20
 	void*         uiParentAndBlack;       // 28
-	volatile long m_refCount;  // 30
+	volatile long iRefCount;  // 30
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -8236,7 +8236,7 @@ NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_BShkbHkx
 		IOTask* old = m_object.m_object;
 		if (object != old) {
 			if (object) {
-				_InterlockedIncrement(&object->m_refCount);
+				_InterlockedIncrement(&object->iRefCount);
 			}
 			m_object.m_object = object;
 			if (old) {
@@ -8250,23 +8250,23 @@ NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_BShkbHkx
 
 // @f4 0x1400eb5b0  bsmain/BSQueuedResourceCollection.h:291
 namespace ns_BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB {
-struct Object;
+struct BSAutoQueuedResourceCollection;
 struct Object2;
 struct IOTask;
 
-struct Object
+struct BSAutoQueuedResourceCollection
 {
     uint8_t pad0[0x8];
-    IOTask* m8; // +0x8
-    void* m10; // +0x10
-    int m18; // +0x18
+    IOTask* spCollection; // +0x8
+    void* pParent; // +0x10
+    int ePriority; // +0x18
 };
 
 struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
     uint8_t pad34[0x2c];
     void* m60; // +0x60
     uint8_t pad68[0x68];
@@ -8290,9 +8290,9 @@ Object2* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTextureDB_QueuedHandles_ctor(Object2*, int, void*);
 
-void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(Object* apArg1)
+void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(BSAutoQueuedResourceCollection* apArg1)
 {
-    if (apArg1->m8 == 0)
+    if (apArg1->spCollection == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -8302,7 +8302,7 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(Object* apArg1)
         Object2* value5;
         if (result2 != 0)
         {
-            BSTextureDB_QueuedHandles_ctor(result2, apArg1->m18, apArg1->m10);
+            BSTextureDB_QueuedHandles_ctor(result2, apArg1->ePriority, apArg1->pParent);
             result2->md0 = 0;
             result2->m0 = BSTextureDB_QueuedHandlesWithCallback_vftable_QueuedFile;
             result2->md8 = 0;
@@ -8313,16 +8313,16 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(Object* apArg1)
         {
             value5 = 0;
         }
-        if ((void*)value5 != apArg1->m8)
+        if ((void*)value5 != apArg1->spCollection)
         {
-            IOTask* value7 = apArg1->m8;
+            IOTask* value7 = apArg1->spCollection;
             if (value5 != 0)
             {
-                void* value6 = apArg1->m8;
-                _InterlockedIncrement((long*)&value5->m30);
+                void* value6 = apArg1->spCollection;
+                _InterlockedIncrement((long*)&value5->iRefCount);
                 value7 = (IOTask*)value6;
             }
-            apArg1->m8 = (IOTask*)value5;
+            apArg1->spCollection = (IOTask*)value5;
             if (value7 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)&value7->iRefCount);
@@ -8333,7 +8333,7 @@ void* BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB(Object* apArg1)
             }
         }
     }
-    return &apArg1->m8;
+    return &apArg1->spCollection;
 }
 }   // namespace ns_BSAutoQueuedResourceCollection_operator_arrow_BSTextureDB
 
@@ -8360,41 +8360,41 @@ class SharedPointer
 public:
     SharedPointer& operator=(T* other)
     {
-        T* old = object;
+        T* old = pPtr;
         if (other != old)
         {
             if (other)
                 _InterlockedIncrement(&other->iRefCount);
-            object = other;
+            pPtr = other;
             if (old && _InterlockedDecrement(&old->iRefCount) == 0)
                 delete old;
         }
         return *this;
     }
 
-    T* object;
+    T* pPtr;
 };
 
-struct LazyObject
+struct BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles
 {
     void* unk00;
-    SharedPointer<IOTask> object;
-    void* owner;
-    uint32_t kind;
+    SharedPointer<IOTask> spCollection;
+    void* pParent;
+    uint32_t ePriority;
 
     IOTask* BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_mul();
 };
 
-IOTask* LazyObject::BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_mul()
+IOTask* BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles::BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_mul()
 {
-    if (!object.object)
+    if (!spCollection.pPtr)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Instance_cbuffer.Allocate(0xe0, 0, false);
-        object = memory ? static_cast<IOTask*>(memory)->BShkbHkxDB_QueuedHandles_ctor(kind, owner) : 0;
+        spCollection = memory ? static_cast<IOTask*>(memory)->BShkbHkxDB_QueuedHandles_ctor(ePriority, pParent) : 0;
     }
-    return object.object;
+    return spCollection.pPtr;
 }
 }   // namespace ns_BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_operator_mul
 
@@ -8404,22 +8404,22 @@ struct HandleVtable {
     void (*Release)(void* object, uint32_t flags);
 };
 
-struct HandleObject {
+struct BSTextureDB_QueuedHandlesWithCallback {
     HandleVtable* vtbl;
     uint8_t unk08[0x28];
-    long refCount;
+    long iRefCount;
     uint8_t unk34[0x2c];
     void* unk60;
     uint8_t unk68[0x68];
-    void* unkD0;
-    void* unkD8;
+    void* pArg;
+    void* pCallback;
 };
 
-struct Holder {
+struct BSAutoQueuedResourceCollection {
     uint64_t unk00;
-    HandleObject* handle;
-    void* unk10;
-    uint32_t unk18;
+    BSTextureDB_QueuedHandlesWithCallback* spCollection;
+    void* pParent;
+    uint32_t ePriority;
 };
 
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -8428,22 +8428,22 @@ extern char BSTextureDB_QueuedHandlesWithCallback_vftable_QueuedFile[];
 extern char BSTextureDB_QueuedHandlesWithCallback_vftable_BSResource[];
 
 void MemoryManager_UpdateInitState(void* lock, int* state);
-void BSTextureDB_QueuedHandles_ctor(HandleObject* object, uint32_t flags, void* source);
+void BSTextureDB_QueuedHandles_ctor(BSTextureDB_QueuedHandlesWithCallback* object, uint32_t flags, void* source);
 
-HandleObject* BSAutoQueuedResourceCollection_operator_mul(Holder* holder)
+BSTextureDB_QueuedHandlesWithCallback* BSAutoQueuedResourceCollection_operator_mul(BSAutoQueuedResourceCollection* holder)
 {
-    if (holder->handle == 0)
+    if (holder->spCollection == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-        HandleObject* created = (HandleObject*)(*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Allocate(0xe0, 0, false);
+        BSTextureDB_QueuedHandlesWithCallback* created = (BSTextureDB_QueuedHandlesWithCallback*)(*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Allocate(0xe0, 0, false);
         if (created != 0)
         {
-            BSTextureDB_QueuedHandles_ctor(created, holder->unk18, holder->unk10);
-            created->unkD0 = 0;
+            BSTextureDB_QueuedHandles_ctor(created, holder->ePriority, holder->pParent);
+            created->pArg = 0;
             created->vtbl = (HandleVtable*)BSTextureDB_QueuedHandlesWithCallback_vftable_QueuedFile;
-            created->unkD8 = 0;
+            created->pCallback = 0;
             created->unk60 = BSTextureDB_QueuedHandlesWithCallback_vftable_BSResource;
         }
         else
@@ -8451,22 +8451,22 @@ HandleObject* BSAutoQueuedResourceCollection_operator_mul(Holder* holder)
             created = 0;
         }
 
-        HandleObject* previous = holder->handle;
+        BSTextureDB_QueuedHandlesWithCallback* previous = holder->spCollection;
         if (created != previous)
         {
             if (created != 0)
-                _InterlockedIncrement(&created->refCount);
-            holder->handle = created;
+                _InterlockedIncrement(&created->iRefCount);
+            holder->spCollection = created;
             if (previous != 0)
             {
-                long count0 = _InterlockedDecrement(&previous->refCount);
+                long count0 = _InterlockedDecrement(&previous->iRefCount);
                 if (count0 == 0)
                     previous->vtbl->Release(previous, 1);
             }
         }
     }
 
-    return holder->handle;
+    return holder->spCollection;
 }
 }   // namespace ns_BSAutoQueuedResourceCollection_operator_mul_BSTextureDB
 
@@ -8611,17 +8611,17 @@ void Scaleform_SysAllocStatic_default_ctor_closure(unsigned __int64 auiArg0)
 
 // @f4 0x1400ebe90
 namespace ns_Scaleform_System_default_ctor_closure {
-struct StackObj20
+struct Scaleform_MemoryHeap_HeapDesc
 {
-    int m0; // +0x0
+    int Flags; // +0x0
     uint8_t pad4[0x4];
-    __int64 m8; // +0x8
-    __int64 m10; // +0x10
-    __int64 m18; // +0x18
-    __int64 m20; // +0x20
-    void* m28; // +0x28
-    __int64 m30; // +0x30
-    void* m38; // +0x38
+    __int64 MinAlign; // +0x8
+    __int64 Granularity; // +0x10
+    __int64 Reserve; // +0x18
+    __int64 Threshold; // +0x20
+    void* Limit; // +0x28
+    __int64 HeapId; // +0x30
+    void* Arena; // +0x38
 };
 
 extern int Scaleform_SysAllocBase_SingletonSupport_local_static_guard;
@@ -8633,7 +8633,7 @@ void Scaleform_System_Init_MemoryHeap(void*, void*);
 
 void Scaleform_System_default_ctor_closure()
 {
-    StackObj20 tmp;
+    Scaleform_MemoryHeap_HeapDesc tmp;
     if ((Scaleform_SysAllocBase_SingletonSupport_local_static_guard & 1) == 0)
     {
         Scaleform_SysAllocBase_SingletonSupport_local_static_guard = Scaleform_SysAllocBase_SingletonSupport_local_static_guard | 1;
@@ -8641,14 +8641,14 @@ void Scaleform_System_default_ctor_closure()
     Scaleform_SysAllocBase_SingletonSupport_Container = Scaleform_SysAllocMalloc_vftable;
     Container_Initialized = 1;
     Container_Data_1 = &Scaleform_SysAllocBase_SingletonSupport_Container;
-    tmp.m8 = 0x10;
-    tmp.m10 = 0x4000;
-    tmp.m0 = 0;
-    tmp.m28 = 0;
-    tmp.m38 = 0;
-    tmp.m18 = 0x4000;
-    tmp.m20 = 0x40000;
-    tmp.m30 = 1;
+    tmp.MinAlign = 0x10;
+    tmp.Granularity = 0x4000;
+    tmp.Flags = 0;
+    tmp.Limit = 0;
+    tmp.Arena = 0;
+    tmp.Reserve = 0x4000;
+    tmp.Threshold = 0x40000;
+    tmp.HeapId = 1;
     Scaleform_System_Init_MemoryHeap(&tmp, &Scaleform_SysAllocBase_SingletonSupport_Container);
 }
 }   // namespace ns_Scaleform_System_default_ctor_closure
@@ -8666,7 +8666,7 @@ namespace Scaleform
     private:
         volatile long RefCount;
         struct HandlerArray;
-        HandlerArray* Handlers;
+        HandlerArray* pHandlers;
     };
 
     // src: PC_PDB_2019
@@ -8722,13 +8722,13 @@ extern "C" void QueuedFile_QueueMe(void* handles);
 struct IOTask {
     virtual ~IOTask();
     uint8_t pad08[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 // Queued resource collection (QueuedHandles of BSTextureDB): vtable at 0, handle block at 8.
-struct QueuedCollection {
+struct BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles {
     void* vtbl;
-    IOTask* handles;
+    IOTask* spCollection;
 
     void* DeletingDtor(uint32_t flags);
 };
@@ -8743,14 +8743,14 @@ static inline void* GetMemMgr() {
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
 // src: reasoned name
-void* QueuedCollection::DeletingDtor(uint32_t flags)
+void* BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
-    if (handles) {
-        QueuedFile_QueueMe(handles);
+    if (spCollection) {
+        QueuedFile_QueueMe(spCollection);
     }
-    IOTask* block = handles;
-    if (block && _InterlockedDecrement(&block->refCount) == 0) {
+    IOTask* block = spCollection;
+    if (block && _InterlockedDecrement(&block->iRefCount) == 0) {
         delete block;
     }
     if (flags & 1) {
@@ -8773,13 +8773,13 @@ extern "C" void QueuedFile_QueueMe(void* handles);
 struct IOTask {
     virtual ~IOTask();
     uint8_t pad08[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 // Queued resource collection (QueuedHandles of BShkbHkxDB): vtable at 0, handle block at 8.
-struct QueuedCollection {
+struct BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles {
     void* vtbl;
-    IOTask* handles;
+    IOTask* spCollection;
 
     void* DeletingDtor(uint32_t flags);
 };
@@ -8794,14 +8794,14 @@ static inline void* GetMemMgr() {
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
 // src: reasoned name
-void* QueuedCollection::DeletingDtor(uint32_t flags)
+void* BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_vftable;
-    if (handles) {
-        QueuedFile_QueueMe(handles);
+    if (spCollection) {
+        QueuedFile_QueueMe(spCollection);
     }
-    IOTask* block = handles;
-    if (block && _InterlockedDecrement(&block->refCount) == 0) {
+    IOTask* block = spCollection;
+    if (block && _InterlockedDecrement(&block->iRefCount) == 0) {
         delete block;
     }
     if (flags & 1) {
@@ -8824,13 +8824,13 @@ extern "C" void QueuedFile_QueueMe(void* handles);
 struct IOTask {
     virtual ~IOTask();
     uint8_t pad08[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
 // Queued resource collection (QueuedHandlesWithCallback of BSTextureDB): vtable at 0, handle block at 8.
-struct QueuedCollection {
+struct BSAutoQueuedResourceCollection {
     void* vtbl;
-    IOTask* handles;
+    IOTask* spCollection;
 
     void* DeletingDtor(uint32_t flags);
 };
@@ -8845,14 +8845,14 @@ static inline void* GetMemMgr() {
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
 // src: reasoned name
-void* QueuedCollection::DeletingDtor(uint32_t flags)
+void* BSAutoQueuedResourceCollection::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_vftable_BSTextureDB;
-    if (handles) {
-        QueuedFile_QueueMe(handles);
+    if (spCollection) {
+        QueuedFile_QueueMe(spCollection);
     }
-    IOTask* block = handles;
-    if (block && _InterlockedDecrement(&block->refCount) == 0) {
+    IOTask* block = spCollection;
+    if (block && _InterlockedDecrement(&block->iRefCount) == 0) {
         delete block;
     }
     if (flags & 1) {
@@ -8864,14 +8864,14 @@ void* QueuedCollection::DeletingDtor(uint32_t flags)
 
 // @f4 0x1400ec160
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_QueuedReference {
-struct Object;
+struct BSTScatterTableEntry;
 struct QueuedReference;
 
-struct Object
+struct BSTScatterTableEntry
 {
     uint8_t pad0[0x8];
-    QueuedReference* m8; // +0x8
-    void* m10; // +0x10
+    QueuedReference* Value; // +0x8
+    void* pNext; // +0x10
 };
 
 struct QueuedReference
@@ -8887,13 +8887,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_QueuedReference(Object* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_QueuedReference(BSTScatterTableEntry* apArg1, int apArg2)
 {
-    apArg1->m10 = 0;
-    if (apArg1->m8 != 0)
+    apArg1->pNext = 0;
+    if (apArg1->Value != 0)
     {
-        QueuedReference* value = apArg1->m8;
-        if (_InterlockedDecrement((long*)&apArg1->m8->iRefCount) == 0)
+        QueuedReference* value = apArg1->Value;
+        if (_InterlockedDecrement((long*)&apArg1->Value->iRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -8942,15 +8942,15 @@ struct StorageType
 	char data[0x8];
 };
 
-struct Object
+struct BSResource_Entry
 {
 	char pad00[0x20];
 	StorageType k20;
 };
 void BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(void* apThis);
-void BSResource_EntryBase_dtor(Object* apThis);
+void BSResource_EntryBase_dtor(BSResource_Entry* apThis);
 
-Object* BSResource_Entry_scalar_deleting_dtor_ModelDB(Object* apThis, unsigned int auiFlags)
+BSResource_Entry* BSResource_Entry_scalar_deleting_dtor_ModelDB(BSResource_Entry* apThis, unsigned int auiFlags)
 {
 	BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(&apThis->k20);
 	BSResource_EntryBase_dtor(apThis);
@@ -8966,13 +8966,13 @@ Object* BSResource_Entry_scalar_deleting_dtor_ModelDB(Object* apThis, unsigned i
 
 // @f4 0x1400ec2b0
 namespace ns_BSResource_Entry_scalar_deleting_dtor_CoordData {
-struct Object;
+struct BSResource_Entry;
 struct CoordData;
 
-struct Object
+struct BSResource_Entry
 {
     uint8_t pad0[0x20];
-    CoordData* m20; // +0x20
+    CoordData* Data; // +0x20
 };
 
 struct CoordData
@@ -8986,15 +8986,15 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSFaceGenDB_FG_CoordData_dtor(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSResource_EntryBase_dtor(Object*);
+void* BSResource_EntryBase_dtor(BSResource_Entry*);
 
-Object* BSResource_Entry_scalar_deleting_dtor_CoordData(Object* apArg1, int apArg2)
+BSResource_Entry* BSResource_Entry_scalar_deleting_dtor_CoordData(BSResource_Entry* apArg1, int apArg2)
 {
-    void* value5 = apArg1->m20;
-    if (apArg1->m20 != 0)
+    void* value5 = apArg1->Data;
+    if (apArg1->Data != 0)
     {
-        void* value = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->uiRefCount) == 0)
+        void* value = apArg1->Data;
+        if (_InterlockedDecrement((long*)&apArg1->Data->uiRefCount) == 0)
         {
             BSFaceGenDB_FG_CoordData_dtor(value, apArg2);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -9020,13 +9020,13 @@ Object* BSResource_Entry_scalar_deleting_dtor_CoordData(Object* apArg1, int apAr
 
 // @f4 0x1400ec360
 namespace ns_BSResource_Entry_scalar_deleting_dtor_TRI {
-struct Object;
+struct BSResource_Entry;
 struct TriData;
 
-struct Object
+struct BSResource_Entry
 {
     uint8_t pad0[0x20];
-    TriData* m20; // +0x20
+    TriData* Data; // +0x20
 };
 
 struct TriData
@@ -9040,15 +9040,15 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSFaceGenDB_TRI_TriData_dtor(void*, int);
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSResource_EntryBase_dtor(Object*);
+void* BSResource_EntryBase_dtor(BSResource_Entry*);
 
-Object* BSResource_Entry_scalar_deleting_dtor_TRI(Object* apArg1, int apArg2)
+BSResource_Entry* BSResource_Entry_scalar_deleting_dtor_TRI(BSResource_Entry* apArg1, int apArg2)
 {
-    void* value5 = apArg1->m20;
-    if (apArg1->m20 != 0)
+    void* value5 = apArg1->Data;
+    if (apArg1->Data != 0)
     {
-        void* value = apArg1->m20;
-        if (_InterlockedDecrement((long*)&apArg1->m20->uiRefCount) == 0)
+        void* value = apArg1->Data;
+        if (_InterlockedDecrement((long*)&apArg1->Data->uiRefCount) == 0)
         {
             BSFaceGenDB_TRI_TriData_dtor(value, apArg2);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -9088,20 +9088,20 @@ public:
     virtual void DeleteThis();
 };
 
-struct OwnerObject
+struct BSResource_Entry
 {
     void* vtable;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    NiNode* held;
+    void* pStream;
+    void* pNext;
+    NiNode* Data;
 };
 
-void BSResource_EntryBase_dtor(OwnerObject* object);
+void BSResource_EntryBase_dtor(BSResource_Entry* object);
 
-OwnerObject* BSResource_Entry_scalar_deleting_dtor_NiNode(OwnerObject* object, unsigned int flags)
+BSResource_Entry* BSResource_Entry_scalar_deleting_dtor_NiNode(BSResource_Entry* object, unsigned int flags)
 {
-    NiNode* held = object->held;
+    NiNode* held = object->Data;
     if (held)
     {
         if (_InterlockedDecrement((long*)&held->m_uiRefCount) == 0)
@@ -9262,25 +9262,25 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSTextureDB(void* apAr
 
 // @f4 0x1400ec610
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_ModelDB {
-struct Object
+struct BSResource_EntryDBTraits_CArgs
 {
     void* vtable;
     uint8_t unk08[0x10];
-    void* member;
+    void* NameText;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BSFixedString_dtor(void** member);
-void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(Object* object);
+void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(BSResource_EntryDBTraits_CArgs* object);
 void MemoryManager_UpdateInitState(void*,int*);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Scalar deleting destructor: tears the object down and frees it when bit 0 of the flags is set.
-Object* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_ModelDB(Object* object, unsigned int deleteFlags)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_ModelDB(BSResource_EntryDBTraits_CArgs* object, unsigned int deleteFlags)
 {
-    BSFixedString_dtor(&object->member);
+    BSFixedString_dtor(&object->NameText);
     BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(object);
     if (deleteFlags & 1)
     {
@@ -9304,20 +9304,20 @@ void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 void BSFixedString_dtor(FixedString* string);
 
 // Stand-in for BSScript::Internal::CachedErrorMessageImpl<lambda>.
-struct CachedErrorMessage {
-    void* vftable;                 // 00
+struct BSResource_EntryDBTraits_CArgs {
+    void* UserArgs_WrinkleMapPath;                 // 00
     char pad08[8];
-    FixedString message;  // 10
+    FixedString NameText;  // 10
 
-    CachedErrorMessage* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_TRI(uint32_t flags);
+    BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_TRI(uint32_t flags);
 };
 // ICachedErrorMessage destructor.
-void BSFixedString_dtor(CachedErrorMessage* message);
+void BSFixedString_dtor(BSResource_EntryDBTraits_CArgs* message);
 
 // src: RTTI - BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual function slot 0: scalar deleting destructor.
-CachedErrorMessage* CachedErrorMessage::BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_TRI(uint32_t flags)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs::BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_TRI(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&NameText);
     BSFixedString_dtor(this);
     if (flags & 1)
     {
@@ -9341,7 +9341,7 @@ struct NiRefObject;
 struct CancelRefData
 {
     uint8_t pad0[0x8];
-    TESObjectREFR* m8; // +0x8
+    TESObjectREFR* spRef; // +0x8
     QueuedReference* spTask; // +0x10
 };
 
@@ -9383,9 +9383,9 @@ void* CancelRefData_scalar_deleting_dtor(CancelRefData* apArg1, int apArg2)
         }
     }
     int value4 = -1;
-    if (apArg1->m8 != 0)
+    if (apArg1->spRef != 0)
     {
-        NiRefObject* sub = (NiRefObject*)&apArg1->m8->m20;
+        NiRefObject* sub = (NiRefObject*)&apArg1->spRef->m20;
         long result = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result) & 0x3ff) == 0)
         {
@@ -9430,8 +9430,8 @@ void* BSFaceGenDB_FG_CoordData_scalar_deleting_dtor(void* object, unsigned int f
 namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextureDB_2 {
 struct Bucket {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHead;
+    uint64_t ppTail;
 };
 
 struct Registry {
@@ -9450,18 +9450,18 @@ extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apBucket, void* apObj
 extern "C" void MemoryManager_UpdateInitState(uint64_t* apBuffer, int* apFence);
 extern "C" void MemoryManager_Deallocate(uint64_t* apBuffer, void* apObject, bool abFlag);
 
-struct NativeClosure {
-    void* data;
-    uint64_t name;
+struct BSQueuedResourceCollection_HandleEntry {
+    void* Handle;
+    uint64_t Name;
 
     void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextureDB_2(uint32_t flags);
 };
 
-void* NativeClosure::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextureDB_2(uint32_t flags)
+void* BSQueuedResourceCollection_HandleEntry::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextureDB_2(uint32_t flags)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(this) + 8);
 
-    void* object = data;
+    void* object = Handle;
     if (object != 0) {
         Registry* registry = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(object)) {
@@ -9943,13 +9943,13 @@ struct Entry;
 // texture database entry creation arguments
 struct CArgs
 {
-    uint32_t uiFlags;
-    bool bA;
-    bool bB;
-    bool bC;
-    bool bD;
-    bool bE;
-    BSFixedString kName;
+    uint32_t UserArgs_uiLoadLevel;
+    bool UserArgs_bIsCubeMap;
+    bool UserArgs_bReplicateCubeMap;
+    bool UserArgs_bIsDDX;
+    bool UserArgs_bIsSRGB;
+    bool UserArgs_AllowDegrade;
+    BSFixedString NameText;
 };
 
 struct Request
@@ -9961,10 +9961,10 @@ struct Request
 // resource streamer with 1024 request slots
 struct Streamer
 {
-    uint8_t pHeader[0x4000];
-    Request kRequests[1024];
+    uint8_t pTableA[0x4000];
+    Request Queue_ObjectA[1024];
     uint8_t pQueue[0x8400];
-    CArgs kArgs[1024];
+    CArgs CArgsA[1024];
 
     // AcquireEntry
     Entry* BSResource_Streamer_AcquireEntry_NiPointer(Request* apReq, CArgs& arArgs);
@@ -9973,8 +9973,8 @@ struct Streamer
 Entry* Streamer::BSResource_Streamer_AcquireEntry_NiPointer(Request* apReq, CArgs& arArgs)
 {
     Entry* pEntry = apReq->pEntry;
-    uint32_t uiIndex = (uint32_t)(apReq - kRequests);
-    arArgs = kArgs[uiIndex];
+    uint32_t uiIndex = (uint32_t)(apReq - Queue_ObjectA);
+    arArgs = CArgsA[uiIndex];
     apReq->pEntry = 0;
     return pEntry;
 }
@@ -9984,19 +9984,19 @@ Entry* Streamer::BSResource_Streamer_AcquireEntry_NiPointer(Request* apReq, CArg
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Add {
 struct TESObjectREFR {
     uint8_t unk00[0x28];
-    long refCount28;
+    long m_uiRefCount;
 };
 
 struct QueuedReference {
     uint8_t unk00[0x30];
-    long refCount30;
+    long iRefCount;
 };
 
 struct CancelRefData {
-    uint32_t value;
+    uint32_t hRef;
     uint32_t pad04;
-    TESObjectREFR* first;
-    QueuedReference* second;
+    TESObjectREFR* spRef;
+    QueuedReference* spTask;
 };
 
 struct Dest {
@@ -10008,7 +10008,7 @@ struct Dest {
 
 struct Container {
     uint8_t unk00[0x38];
-    uint32_t count;
+    uint32_t Size;
 };
 
 Dest* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve(Container* container);
@@ -10017,19 +10017,19 @@ uint32_t BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Add(Container
 {
     Dest* dest = BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve(container);
     if (dest) {
-        dest->value = amValue->value;
-        dest->first = amValue->first;
-        TESObjectREFR* first = amValue->first;
+        dest->value = amValue->hRef;
+        dest->first = amValue->spRef;
+        TESObjectREFR* first = amValue->spRef;
         if (first)
-            _InterlockedIncrement(&first->refCount28);
+            _InterlockedIncrement(&first->m_uiRefCount);
         dest->first = first;
-        dest->second = amValue->second;
-        QueuedReference* second = amValue->second;
+        dest->second = amValue->spTask;
+        QueuedReference* second = amValue->spTask;
         if (second)
-            _InterlockedIncrement(&second->refCount30);
+            _InterlockedIncrement(&second->iRefCount);
         dest->second = second;
     }
-    return container->count - 1;
+    return container->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Add
 
@@ -10039,7 +10039,7 @@ struct StreamRequest;
 
 // BSTLocklessQueue::PtrMultiProdCons<StreamRequest, 8192, 0> (PC_PDB_2019): a ring of 8192 pointers with
 // cache-line separated cursors.
-class StreamRequestQueue {
+class BSTLocklessQueue_PtrMultiProdCons {
 public:
     enum {
         kSize = 8192,
@@ -10060,7 +10060,7 @@ public:
     uint8_t pad10184[0x80 - 4];
 };
 
-void StreamRequestQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(StreamRequest* apElement)
+void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(StreamRequest* apElement)
 {
     // Reserve a slot; wait while the ring is full.
     unsigned int i = uiQueueAlloced;
@@ -10216,7 +10216,7 @@ class PtrMultiProdCons {
 public:
     enum { kMask = N - 1 };
     void Add(T* apElement);
-    T* pData[N];                   // 0000
+    T* QueueA[N];                   // 0000
     uint64_t unk4000;
     uint64_t unk4008;
     uint64_t unk4010;
@@ -10233,7 +10233,7 @@ public:
     uint64_t unk4068;
     uint64_t unk4070;
     uint64_t unk4078;
-    volatile long uiReadIndex;     // 4080
+    volatile long uiQueueFetched;     // 4080
     uint32_t unk4084;
     uint64_t unk4088;
     uint64_t unk4090;
@@ -10250,7 +10250,7 @@ public:
     uint64_t unk40e8;
     uint64_t unk40f0;
     uint64_t unk40f8;
-    volatile long uiCommitIndex;   // 4100
+    volatile long uiQueueEnd;   // 4100
     uint32_t unk4104;
     uint64_t unk4108;
     uint64_t unk4110;
@@ -10267,7 +10267,7 @@ public:
     uint64_t unk4168;
     uint64_t unk4170;
     uint64_t unk4178;
-    volatile long uiWriteIndex;    // 4180
+    volatile long uiQueueAlloced;    // 4180
     uint32_t unk4184;
     uint64_t unk4188;
     uint64_t unk4190;
@@ -10290,26 +10290,26 @@ public:
 // src: PC_PDB_2019 0x1400ed230
 template <>
 void BSTLocklessQueue::PtrMultiProdCons<TexRequest, 2048, 0>::Add(TexRequest* apElement) {
-    unsigned long i = uiWriteIndex;
+    unsigned long i = uiQueueAlloced;
     for (;;) {
         unsigned long uiNext = i + 1;
-        if (((uiReadIndex ^ uiNext) & kMask) == 0) {
+        if (((uiQueueFetched ^ uiNext) & kMask) == 0) {
             imp_Sleep(0);
-            i = uiWriteIndex;
+            i = uiQueueAlloced;
             continue;
         }
-        if (static_cast<unsigned long>(_InterlockedCompareExchange(&uiWriteIndex, uiNext, i)) == i)
+        if (static_cast<unsigned long>(_InterlockedCompareExchange(&uiQueueAlloced, uiNext, i)) == i)
             break;
-        i = uiWriteIndex;
+        i = uiQueueAlloced;
     }
-    pData[i & kMask] = apElement;
-    unsigned long j = uiCommitIndex;
-    while (pData[j & kMask]) {
-        if (uiCommitIndex == uiWriteIndex)
+    QueueA[i & kMask] = apElement;
+    unsigned long j = uiQueueEnd;
+    while (QueueA[j & kMask]) {
+        if (uiQueueEnd == uiQueueAlloced)
             break;
-        if (static_cast<unsigned long>(_InterlockedCompareExchange(&uiCommitIndex, j + 1, j)) != j)
+        if (static_cast<unsigned long>(_InterlockedCompareExchange(&uiQueueEnd, j + 1, j)) != j)
             break;
-        j = uiCommitIndex;
+        j = uiQueueEnd;
     }
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_NiTexture
@@ -10329,7 +10329,7 @@ struct ModelLoader
 struct BackgroundProcessThread
 {
     uint8_t pad0[0x100];
-    unsigned char m100; // +0x100
+    unsigned char ProcessTaskQueue[0x1280]; // +0x100
 };
 
 void BSTaskThread_SignalTask(void*);
@@ -10338,7 +10338,7 @@ void IOManager_ProcessQueue_Push(void*);
 void ModelLoader::AddBackgroundProcessTask()
 {
     void* value = pBackgroundProcessThread;
-    IOManager_ProcessQueue_Push(&pBackgroundProcessThread->m100);
+    IOManager_ProcessQueue_Push(pBackgroundProcessThread->ProcessTaskQueue);
     BSTaskThread_SignalTask(value);
 }
 }   // namespace ns_ModelLoader_AddBackgroundProcessTask
@@ -10485,8 +10485,8 @@ void* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedRefere
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Begin {
 struct Page
 {
-    unsigned char data[0xc00];
-    Page* next;
+    unsigned char cBuffer[0xc00];
+    Page* pNext;
 };
 
 class PagedBuffer
@@ -10494,26 +10494,26 @@ class PagedBuffer
 public:
     unsigned char* StartPosition() const
     {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0xc00 && page->next)
-            where = page->next->data;
+        unsigned char* where = pCurrAddPos;
+        if (pCurr && where >= pCurr->cBuffer + 0xc00 && pCurr->pNext)
+            where = pCurr->pNext->cBuffer;
         return where;
     }
 
     Position* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Begin(Position* result) const;
 
     uint8_t unknown000[0x8];
-    void* owner;
+    void* pHead;
     uint8_t unknown010[0x8];
-    Page* page;
+    Page* pCurr;
     uint8_t unknown020[0x8];
-    unsigned char* start;
-    unsigned char* current;
+    unsigned char* pCurrAddPos;
+    unsigned char* pCurrHeadPos;
 };
 
 Position* PagedBuffer::BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Begin(Position* result) const
 {
-    *result = current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
+    *result = pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
     return result;
 }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Begin
@@ -10522,35 +10522,35 @@ Position* PagedBuffer::BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin {
 struct Page
 {
-    unsigned char data[0x30];
-    Page* next;
+    unsigned char cBuffer[0x30];
+    Page* pNext;
 };
 
-class PagedBuffer
+class BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6
 {
 public:
     unsigned char* StartPosition() const
     {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x30 && page->next)
-            where = page->next->data;
+        unsigned char* where = pCurrAddPos;
+        if (pCurr && where >= pCurr->cBuffer + 0x30 && pCurr->pNext)
+            where = pCurr->pNext->cBuffer;
         return where;
     }
 
     Position* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin(Position* result) const;
 
     uint8_t unknown000[0x8];
-    void* owner;
+    void* pHead;
     uint8_t unknown010[0x8];
-    Page* page;
+    Page* pCurr;
     uint8_t unknown020[0x8];
-    unsigned char* start;
-    unsigned char* current;
+    unsigned char* pCurrAddPos;
+    unsigned char* pCurrHeadPos;
 };
 
-Position* PagedBuffer::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin(Position* result) const
+Position* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin(Position* result) const
 {
-    *result = current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
+    *result = pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
     return result;
 }
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin
@@ -10617,15 +10617,15 @@ void BSResource_EntryDBBase_CallFactoryCreate_TRI(void* self, void* arspCurr, vo
 
 // @f4 0x1400ed700  bscore/BSPrecisionTimer.h:44
 namespace ns_BSPrecisionTimer_Check {
-struct TimeBudget {
-    int64_t startedAt;
-    int64_t duration;
+struct BSPrecisionTimer {
+    int64_t iStartTime;
+    int64_t iTargetTime;
 };
 extern int64_t BSPrecisionTimer_GetTimer();
 // src: reasoned — tests the signed elapsed time against a stored duration.
-bool HasExceededTimeBudget(const TimeBudget* budget)
+bool HasExceededTimeBudget(const BSPrecisionTimer* budget)
 {
-    return BSPrecisionTimer_GetTimer() - budget->startedAt > budget->duration;
+    return BSPrecisionTimer_GetTimer() - budget->iStartTime > budget->iTargetTime;
 }
 }   // namespace ns_BSPrecisionTimer_Check
 
@@ -10685,36 +10685,36 @@ struct Item {
 };
 
 struct Page {
-    Item items[128];
-    Page* next;
+    Item cBuffer[128];
+    Page* pNext;
 };
 
 struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = 0;
-            curItem = 0;
-            tailNext = &head;
-            tail = 0;
+        if (cur == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePages) {
             BSTObjectArenaScrapAlloc_Deallocate(this, cur);
         } else {
-            cur->next = freeList;
-            freeList = head;
+            cur->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
     void Clear(bool freePages);
@@ -10723,27 +10723,27 @@ struct ChunkQueue {
 // Releases queued reference-counted entries and optionally frees active and free-list pages.
 // src: PC_PDB_2019 0x1400ed810
 void ChunkQueue::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        curItem->~Item();
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[128]) {
-            PopFrontPage(cur, cur->next, abFreeMemory);
+    while (Size != 0) {
+        pCurrHeadPos->~Item();
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[128]) {
+            PopFrontPage(cur, cur->pNext, abFreeMemory);
         }
-        --count;
+        --Size;
     }
-    while (head != 0) {
-        PopFrontPage(head, head->next, abFreeMemory);
+    while (pHead != 0) {
+        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
     }
-    tail = 0;
-    headPtr = 0;
-    curItem = 0;
-    tailNext = &head;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList != 0) {
-            Page* next = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = next;
+        while (pAvail != 0) {
+            Page* next = pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+            pAvail = next;
         }
     }
 }
@@ -10752,76 +10752,76 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 // @f4 0x1400ed9a0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear {
 
-struct Block
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page
 {
-    BSFixedString_dtor_* Items() { return (BSFixedString_dtor_*)items; }
+    BSFixedString_dtor_* Items() { return (BSFixedString_dtor_*)cBuffer; }
 
-    uint64_t items[6];              // 0x00
-    Block* next;          // 0x30
+    uint64_t cBuffer[6];              // 0x00
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pNext;          // 0x30
 };
 
-struct StringQueue
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6
 {
-    void* unk00;                                // 0x00
-    Block* head;                      // 0x08
-    Block** tailLink;                 // 0x10
-    Block* tail;                      // 0x18
-    Block* freeList;                  // 0x20
-    BSFixedString_dtor_* writePtr;      // 0x28
-    BSFixedString_dtor_* readPtr;       // 0x30
-    uint32_t count;                             // 0x38
+    void* pScrapHeap;                                // 0x00
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pHead;                      // 0x08
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page** ppTail;                 // 0x10
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pCurr;                      // 0x18
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pAvail;                  // 0x20
+    BSFixedString_dtor_* pCurrAddPos;      // 0x28
+    BSFixedString_dtor_* pCurrHeadPos;       // 0x30
+    uint32_t Size;                             // 0x38
 
-    void BSTObjectArenaScrapAlloc_Deallocate(Block* block);
+    void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* block);
 
     void PopBlock(bool freeBlock)
     {
-        Block* next = head->next;
-        if (head == tail)
+        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* next = pHead->pNext;
+        if (pHead == pCurr)
         {
-            writePtr = 0;
-            readPtr = 0;
-            tailLink = &head;
-            tail = 0;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         }
         else
-            readPtr = next->Items();
+            pCurrHeadPos = next->Items();
         if (freeBlock)
-            BSTObjectArenaScrapAlloc_Deallocate(head);
+            BSTObjectArenaScrapAlloc_Deallocate(pHead);
         else
         {
-            head->next = freeList;
-            freeList = head;
+            pHead->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
     void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear(bool freeBlocks);
 };
 
-void StringQueue::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear(bool abFreeMemory)
+void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear(bool abFreeMemory)
 {
-    while (count)
+    while (Size)
     {
-        readPtr->~BSFixedString_dtor_();
-        Block* block = head;
-        ++readPtr;
-        if (readPtr >= (BSFixedString_dtor_*)&block->next)
+        pCurrHeadPos->~BSFixedString_dtor_();
+        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* block = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= (BSFixedString_dtor_*)&block->pNext)
             PopBlock(abFreeMemory);
-        --count;
+        --Size;
     }
-    while (head)
+    while (pHead)
         PopBlock(abFreeMemory);
-    tail = 0;
-    writePtr = 0;
-    readPtr = 0;
-    tailLink = &head;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
     if (abFreeMemory)
     {
-        while (freeList)
+        while (pAvail)
         {
-            Block* next = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(freeList);
-            freeList = next;
+            BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* next = pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(pAvail);
+            pAvail = next;
         }
     }
 }
@@ -10839,10 +10839,10 @@ struct Object6;
 struct Object
 {
     uint8_t pad0[0x8];
-    Object6* m8; // +0x8
+    Object6* pHead; // +0x8
     uint8_t pad10[0x20];
-    Object2* m30; // +0x30
-    int m38; // +0x38
+    Object2* pCurrHeadPos; // +0x30
+    int Size; // +0x38
 };
 
 struct Object2
@@ -10883,12 +10883,12 @@ void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_RemoveHeadPage(Ob
 
 void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront(Object* abFreeMemory, unsigned char apArg1)
 {
-    Object2* value4 = abFreeMemory->m30;
-    if (abFreeMemory->m30->m10 != 0)
+    Object2* value4 = abFreeMemory->pCurrHeadPos;
+    if (abFreeMemory->pCurrHeadPos->m10 != 0)
     {
-        void* value = abFreeMemory->m30;
-        IOTask* value2 = abFreeMemory->m30->m10;
-        long count0 = _InterlockedDecrement((long*)&abFreeMemory->m30->m10->m30);
+        void* value = abFreeMemory->pCurrHeadPos;
+        IOTask* value2 = abFreeMemory->pCurrHeadPos->m10;
+        long count0 = _InterlockedDecrement((long*)&abFreeMemory->pCurrHeadPos->m10->m30);
         if (count0 == 0)
         {
             value2->vf0(-1 + 2);
@@ -10906,13 +10906,13 @@ void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront(Object
         }
         value8 = result2;
     }
-    Object6* value9 = abFreeMemory->m8;
-    (*(__int64*)&abFreeMemory->m30) += 0x18;
-    if (abFreeMemory->m30 >= (void*)&value9->mc00)
+    Object6* value9 = abFreeMemory->pHead;
+    (*(__int64*)&abFreeMemory->pCurrHeadPos) += 0x18;
+    if (abFreeMemory->pCurrHeadPos >= (void*)&value9->mc00)
     {
         BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_RemoveHeadPage(abFreeMemory, apArg1);
     }
-    --abFreeMemory->m38;
+    --abFreeMemory->Size;
 }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront
 
@@ -10923,24 +10923,24 @@ extern "C" void BSFixedString_dtor(void* item);
 extern "C" void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadPage(void* self, bool flag);
 
 // A fixed-size window of eight-byte entries with a move-on helper.
-struct Owner {
-    uint64_t unk00;   // 0x00
-    uint8_t* data;    // 0x08
-    uint64_t unk10;   // 0x10
-    uint64_t unk18;   // 0x18
-    uint64_t unk20;   // 0x20
-    uint64_t unk28;   // 0x28
-    uint8_t* cursor;  // 0x30
-    uint32_t count;   // 0x38
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6 {
+    uint64_t pScrapHeap;   // 0x00
+    uint8_t* pHead;    // 0x08
+    uint64_t ppTail;   // 0x10
+    uint64_t pCurr;   // 0x18
+    uint64_t pAvail;   // 0x20
+    uint64_t pCurrAddPos;   // 0x28
+    uint8_t* pCurrHeadPos;  // 0x30
+    uint32_t Size;   // 0x38
 };
 
-void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ClearFront(Owner* self, bool abFreeMemory)
+void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ClearFront(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6* self, bool abFreeMemory)
 {
-    BSFixedString_dtor(self->cursor);
-    self->cursor += 8;
-    if (self->cursor >= self->data + 0x30)
+    BSFixedString_dtor(self->pCurrHeadPos);
+    self->pCurrHeadPos += 8;
+    if (self->pCurrHeadPos >= self->pHead + 0x30)
         BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadPage(self, abFreeMemory);
-    --self->count;
+    --self->Size;
 }
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ClearFront
 
@@ -11005,21 +11005,21 @@ struct StorageType
     unsigned char pad00[0x8];
 };
 
-struct PooledEntry
+struct BSResource_Entry
 {
     unsigned char pad00[0x20];
     StorageType data;
 };
 
 void BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(StorageType* a_data);
-void BSResource_EntryBase_dtor(PooledEntry* a_entry);
+void BSResource_EntryBase_dtor(BSResource_Entry* a_entry);
 
 struct PooledEntryDeleter
 {
-    void BSResource_REntryCache_Destroy_ModelDB(PooledEntry* a_entry);
+    void BSResource_REntryCache_Destroy_ModelDB(BSResource_Entry* a_entry);
 };
 
-void PooledEntryDeleter::BSResource_REntryCache_Destroy_ModelDB(PooledEntry* apEntry)
+void PooledEntryDeleter::BSResource_REntryCache_Destroy_ModelDB(BSResource_Entry* apEntry)
 {
     if (apEntry) {
         BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(&apEntry->data);
@@ -11034,13 +11034,13 @@ void PooledEntryDeleter::BSResource_REntryCache_Destroy_ModelDB(PooledEntry* apE
 
 // @f4 0x1400ee290  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_NiNode {
-struct Arg1;
+struct BSResource_Entry;
 class NiRefObject;
 
-struct Arg1
+struct BSResource_Entry
 {
 	char pad00[0x20];
-	NiRefObject* p20;
+	NiRefObject* Data;
 };
 
 class NiRefObject
@@ -11049,22 +11049,22 @@ class NiRefObject
 public:
 	virtual void V0();
 	virtual void DeleteThis();
-	volatile long u8;
+	volatile long m_uiRefCount;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-void BSResource_EntryBase_dtor(Arg1*);
+void BSResource_EntryBase_dtor(BSResource_Entry*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSResource_REntryCache_Destroy_NiNode(void*, Arg1* apEntry)
+void BSResource_REntryCache_Destroy_NiNode(void*, BSResource_Entry* apEntry)
 {
 	if (apEntry)
 	{
-	NiRefObject* p202 = apEntry->p20;
+	NiRefObject* p202 = apEntry->Data;
 	if (p202)
 	{
-	if (!_InterlockedDecrement(&p202->u8))
+	if (!_InterlockedDecrement(&p202->m_uiRefCount))
 	{
 	p202->DeleteThis();
 	}
@@ -11130,25 +11130,25 @@ struct UnkSlotArray
     }
 };
 
-struct UnkSlotList
+struct BSQueuedResourceCollection
 {
     unsigned long long unk00;
-    unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned long long unk18;
-    unsigned long long unk20;
-    unsigned long long unk28;
+    unsigned long long iKey;
+    unsigned long long pLeft;
+    unsigned long long pRight;
+    unsigned long long ppRoot;
+    unsigned long long uiParentAndBlack;
     unsigned long long unk30;
     unsigned long long unk38;
     unsigned long long unk40;
-    unsigned long long unk48;
-    unsigned long long unk50;
+    unsigned long long spParent;
+    unsigned long long pChildren;
     unsigned long long unk58;
     unsigned long long unk60;
     unsigned long long unk68;
-    unsigned long long unk70;
-    int count;                // 0x78
-    unsigned int unk7C;
+    unsigned long long pNext;
+    int uiBusyCount;                // 0x78
+    unsigned int ePreviousPriority;
     unsigned long long unk80;
     UnkSlotArray slots;       // 0x88
     unsigned long long unk98;
@@ -11157,14 +11157,14 @@ struct UnkSlotList
     unsigned long long unkB0;
     unsigned long long unkB8;
     unsigned long long unkC0;
-    unsigned int head;        // 0xC8
+    unsigned int BusyList;        // 0xC8
 };
 
 // Unlinks every slot whose target is missing or not in state 1 or 2; returns the remaining count.
-int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_2(UnkSlotList* list)
+int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_2(BSQueuedResourceCollection* list)
 {
-    unsigned int* link = &list->head;
-    for (unsigned int index = list->head; index != 0xFFFFFFFF; index = *link)
+    unsigned int* link = &list->BusyList;
+    for (unsigned int index = list->BusyList; index != 0xFFFFFFFF; index = *link)
     {
         UnkTarget* target = list->slots.Slots()[index].target;
         if (target)
@@ -11177,9 +11177,9 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_2(UnkSlotList* l
             }
         }
         *link = list->slots.Slots()[index].next;
-        --list->count;
+        --list->uiBusyCount;
     }
-    return list->count;
+    return list->uiBusyCount;
 }
 }   // namespace ns_BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_2
 
@@ -11290,18 +11290,18 @@ uint64_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_End(uint64_t ar
 
 // @f4 0x1400ee590  bscore/BSTScatterTable.h:1354
 namespace ns_BSTScatterTableBase_EndImpl_ModelLoader {
-struct E24 { uint64_t a, b, c; };
+struct E24 { uint64_t a, Value, pNext; };
 struct EntryRange24 { E24* first; E24* last; };
-struct EntryTable24 { uint32_t pad; uint32_t index; uint64_t pad2[3]; E24* data; EntryRange24 GetRangeAtIndex() const; };
-EntryRange24 EntryTable24::GetRangeAtIndex() const { EntryRange24 r; if (data) { E24* p = data + index; r.first = p; r.last = p; } else { r.first = 0; r.last = 0; } return r; }
+struct BSTScatterTableBase { uint32_t pad; uint32_t uiSize; uint64_t pad2[3]; E24* pTable; EntryRange24 GetRangeAtIndex() const; };
+EntryRange24 BSTScatterTableBase::GetRangeAtIndex() const { EntryRange24 r; if (pTable) { E24* p = pTable + uiSize; r.first = p; r.last = p; } else { r.first = 0; r.last = 0; } return r; }
 }   // namespace ns_BSTScatterTableBase_EndImpl_ModelLoader
 
 // @f4 0x1400ee5c0  bscore/BSTScatterTable.h:1340
 namespace ns_BSTScatterTableBase_EndImpl_ModelLoader_2 {
-struct E24 { uint64_t a, b, c; };
+struct E24 { uint64_t a, Value, pNext; };
 struct EntryRange24 { E24* first; E24* last; };
-struct EntryTable24 { uint32_t pad; uint32_t index; uint64_t pad2[3]; E24* data; EntryRange24 GetRangeAtIndex() const; };
-EntryRange24 EntryTable24::GetRangeAtIndex() const { EntryRange24 r; if (data) { E24* p = data + index; r.first = p; r.last = p; } else { r.first = 0; r.last = 0; } return r; }
+struct BSTScatterTableBase { uint32_t pad; uint32_t uiSize; uint64_t pad2[3]; E24* pTable; EntryRange24 GetRangeAtIndex() const; };
+EntryRange24 BSTScatterTableBase::GetRangeAtIndex() const { EntryRange24 r; if (pTable) { E24* p = pTable + uiSize; r.first = p; r.last = p; } else { r.first = 0; r.last = 0; } return r; }
 }   // namespace ns_BSTScatterTableBase_EndImpl_ModelLoader_2
 
 // @f4 0x1400ee5f0  bsresource/bsresourcestreamer.h:185
@@ -11372,10 +11372,10 @@ namespace ns_BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Force
 // Handle whose state lives in the top three bits of its word at +0x0c.
 struct HandleStateWord
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t state0c;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    uint32_t Ctrl;
 };
 
 void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* arena, HandleStateWord* object);
@@ -11386,12 +11386,12 @@ uint32_t BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Force(uin
     HandleStateWord* pentry = *arHandle;
     uint32_t eresult = BSResource::EC_NONE;
 
-    uint32_t state = pentry->state0c & 0x70000000;
+    uint32_t state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(arena + 0x100, pentry);
 
-        state = pentry->state0c & 0x70000000;
+        state = pentry->Ctrl & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
             eresult = BSResource::EC_NOT_EXIST;
     }
@@ -11405,10 +11405,10 @@ namespace ns_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_Force {
 // Handle whose state lives in the top three bits of its word at +0x0c.
 struct HandleStateWord
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t state0c;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    uint32_t Ctrl;
 };
 
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* arena, HandleStateWord* object);
@@ -11419,12 +11419,12 @@ uint32_t BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_Force(uint8_t* arena, Handl
     HandleStateWord* pentry = *arHandle;
     uint32_t eresult = BSResource::EC_NONE;
 
-    uint32_t state = pentry->state0c & 0x70000000;
+    uint32_t state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(arena + 0x100, pentry);
 
-        state = pentry->state0c & 0x70000000;
+        state = pentry->Ctrl & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
             eresult = BSResource::EC_NOT_EXIST;
     }
@@ -11519,7 +11519,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x100];
-    unsigned char m100; // +0x100
+    unsigned char EStreamer[0x11500]; // +0x100
 };
 
 struct StackObj20
@@ -11555,7 +11555,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(Object* apEntry, void* ap
 #else
     BSFixedString_ctor(tmp2);
 #endif
-    if ((BSResource_Streamer_PopMatchingEntry_BSTSmartPointer(&apEntry->m100, apArg1, &cargs)) != 0)
+    if ((BSResource_Streamer_PopMatchingEntry_BSTSmartPointer(apEntry->EStreamer, apArg1, &cargs)) != 0)
     {
         BSResource_EntryDBBase_LoadEntryFromQueue_BSFaceGenDB(apEntry, apArg1, &cargs, 0);
     }
@@ -11603,16 +11603,16 @@ template<class Database, unsigned Capacity>
 class BSQueuedResourceCollection {
 public:
     virtual void GenerateKey();
-    QueueKey key;
+    QueueKey iKey;
 };
 
 // src: PC_PDB_2019 0x1400eea50
 template<>
 void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::GenerateKey() {
     const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
+    const unsigned char priority = iKey.parts.priority;
     const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(1) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
+    iKey.value = static_cast<unsigned short>(sequence) + ((uint64_t(1) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
 }
 }   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSTextureDB_2
 
@@ -11640,40 +11640,40 @@ class QueuedReference {
 public:
     virtual ~QueuedReference();
     uint64_t queueData[5];
-    volatile long referenceCount;
+    volatile long iRefCount;
 };
 
-struct QueueEntry {
-    uint32_t handle;
-    QueuedReference* value;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    QueuedReference* Value;
 };
 
-struct QueueIterator {
-    const QueueEntry* current;
+struct BSTScatterTableBase_ConstIterator {
+    const BSTScatterTableEntry* pCurr;
 };
 
 struct QueueMap {
-    void BSTHashMapBase_GetAt_TESObjectREFR_QueuedReference_BSTScatterTableHeapAllocator(const QueueIterator& position, uint32_t& handle, QueuedReference*& value);
+    void BSTHashMapBase_GetAt_TESObjectREFR_QueuedReference_BSTScatterTableHeapAllocator(const BSTScatterTableBase_ConstIterator& position, uint32_t& handle, QueuedReference*& value);
 };
 
-void QueueMap::BSTHashMapBase_GetAt_TESObjectREFR_QueuedReference_BSTScatterTableHeapAllocator(const QueueIterator& aWhere, uint32_t& aKey, QueuedReference*& aValue)
+void QueueMap::BSTHashMapBase_GetAt_TESObjectREFR_QueuedReference_BSTScatterTableHeapAllocator(const BSTScatterTableBase_ConstIterator& aWhere, uint32_t& aKey, QueuedReference*& aValue)
 {
-    if (!aWhere.current) {
+    if (!aWhere.pCurr) {
         return;
     }
 
-    aKey = aWhere.current->handle;
+    aKey = aWhere.pCurr->Key;
     QueuedReference* previous = aValue;
-    QueuedReference* incoming = aWhere.current->value;
+    QueuedReference* incoming = aWhere.pCurr->Value;
     if (previous == incoming) {
         return;
     }
 
     if (incoming) {
-        _InterlockedIncrement(&incoming->referenceCount);
+        _InterlockedIncrement(&incoming->iRefCount);
     }
     aValue = incoming;
-    if (previous && _InterlockedDecrement(&previous->referenceCount) == 0) {
+    if (previous && _InterlockedDecrement(&previous->iRefCount) == 0) {
         delete previous;
     }
 }
@@ -11710,40 +11710,40 @@ bool BSTHashMapBase_GetAt_BSPointerHandle_TESObjectREFR_QueuedReference(TableOwn
 // @f4 0x1400eeb60  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_ModelLoader_2 {
 // One entry of the hash map: key, value, chain link.
-struct Entry {
-    uint32_t key;            // 00
-    void* value;             // 08
-    Entry* next;    // 10 (null when the slot is empty)
+struct BSTScatterTableEntry {
+    uint32_t Key;            // 00
+    void* Value;             // 08
+    BSTScatterTableEntry* pNext;    // 10 (null when the slot is empty)
 };
 
 // A BSTScatterTable keyed by uint32_t.
-struct ScatterTable {
+struct BSTScatterTableKernel {
     char pad00[4];
-    uint32_t capacity;          // 04
+    uint32_t uiSize;          // 04
     char pad08[8];
-    Entry* sentinel;   // 10 (end of chain)
+    BSTScatterTableEntry* pTerminator;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_ModelLoader_2(Entry* entries, uint32_t hash, const uint32_t& key);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_ModelLoader_2(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_ModelLoader_2(Entry* apTable, uint32_t aHashValue, const uint32_t& aKey)
+BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_ModelLoader_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    Entry* result = NULL;
+    BSTScatterTableEntry* result = NULL;
     if (apTable != NULL)
     {
-        Entry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry != NULL && entry->next != NULL)
+        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry != NULL && entry->pNext != NULL)
         {
             do
             {
-                if (entry->key == aKey)
+                if (entry->Key == aKey)
                 {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry != NULL && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry != NULL && entry != pTerminator);
         }
     }
     return result;
@@ -11752,64 +11752,64 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_ModelLoader_2(Entry* apTable, u
 
 // @f4 0x1400eec00  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_QueuedReference {
-struct Source;
-struct Owner;
+struct BSPointerHandle_TESObjectREFR;
+struct BSTScatterTableBase;
 
 void BSCRC32_GenerateCRC_2(uint32_t& result, uint32_t value, uint32_t seed);
-bool BSTScatterTableKernel_GetAt_ModelLoader(Owner* owner, void* field, uint32_t hash, Source* source, void* extra);
+bool BSTScatterTableKernel_GetAt_ModelLoader(BSTScatterTableBase* owner, void* field, uint32_t hash, BSPointerHandle_TESObjectREFR* source, void* extra);
 
-struct Source
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t unknown000;
+    uint32_t iBits;
 };
 
-struct Owner
+struct BSTScatterTableBase
 {
     uint8_t unknown000[0x20];
-    void* unknown020;
+    void* pTable;
 };
 
-bool BSTScatterTableBase_GetAtImpl_QueuedReference(Owner* owner, Source* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_QueuedReference(BSTScatterTableBase* owner, BSPointerHandle_TESObjectREFR* aKey, void* aValue)
 {
     uint32_t hash;
-    BSCRC32_GenerateCRC_2(hash, aKey->unknown000, 0);
-    return BSTScatterTableKernel_GetAt_ModelLoader(owner, owner->unknown020, hash, aKey, aValue);
+    BSCRC32_GenerateCRC_2(hash, aKey->iBits, 0);
+    return BSTScatterTableKernel_GetAt_ModelLoader(owner, owner->pTable, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_QueuedReference
 
 // @f4 0x1400eed40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_QueuedReference {
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, NiPointer<QueuedReference>>: one slot of the hash table.
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry {
-    uint32_t key;
-    void* value;
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>> and values NiPointer<QueuedReference>: the counts of a hash table.
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry* BSTScatterTableKernel_GetNewEntry_QueuedReference(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry* entries);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_QueuedReference(BSTScatterTableEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntryKernel::BSTScatterTableKernel_GetNewEntry_QueuedReference(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_QueuedReference(BSTScatterTableEntry* apTable)
 {
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215NiPointerQueuedReferenceEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -11855,29 +11855,29 @@ int BSTScatterTableDefaultHashPolicy_Hash_BSPointerHandle_TESObjectREFR(void* ap
 namespace ns_Scaleform_GFx_System_Init_ModelLoader {
 void Scaleform_GFx_System_Init_MemoryHeap(void* settings, void* object);
 
-struct Settings {
-    uint32_t unknown000;
+struct Scaleform_MemoryHeap_HeapDesc {
+    uint32_t Flags;
     uint8_t unknown004[0x04];
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint64_t unknown018;
-    uint64_t unknown020;
-    uint64_t unknown028;
-    uint64_t unknown030;
-    uint64_t unknown038;
+    uint64_t MinAlign;
+    uint64_t Granularity;
+    uint64_t Reserve;
+    uint64_t Threshold;
+    uint64_t Limit;
+    uint64_t HeapId;
+    uint64_t Arena;
 };
 
 void Scaleform_GFx_System_Init_ModelLoader(void* psysAlloc)
 {
-    Settings settings;
-    settings.unknown000 = 0;
-    settings.unknown008 = 0x10;
-    settings.unknown010 = 0x4000;
-    settings.unknown018 = 0x4000;
-    settings.unknown020 = 0x40000;
-    settings.unknown028 = 0;
-    settings.unknown030 = 1;
-    settings.unknown038 = 0;
+    Scaleform_MemoryHeap_HeapDesc settings;
+    settings.Flags = 0;
+    settings.MinAlign = 0x10;
+    settings.Granularity = 0x4000;
+    settings.Reserve = 0x4000;
+    settings.Threshold = 0x40000;
+    settings.Limit = 0;
+    settings.HeapId = 1;
+    settings.Arena = 0;
     Scaleform_GFx_System_Init_MemoryHeap(&settings, psysAlloc);
 }
 }   // namespace ns_Scaleform_GFx_System_Init_ModelLoader
@@ -11886,29 +11886,29 @@ void Scaleform_GFx_System_Init_ModelLoader(void* psysAlloc)
 namespace ns_Scaleform_System_Init_ModelLoader {
 void Scaleform_System_Init_MemoryHeap(void* settings, void* object);
 
-struct Settings {
-    uint32_t unknown000;
+struct Scaleform_MemoryHeap_HeapDesc {
+    uint32_t Flags;
     uint8_t unknown004[0x04];
-    uint64_t unknown008;
-    uint64_t unknown010;
-    uint64_t unknown018;
-    uint64_t unknown020;
-    uint64_t unknown028;
-    uint64_t unknown030;
-    uint64_t unknown038;
+    uint64_t MinAlign;
+    uint64_t Granularity;
+    uint64_t Reserve;
+    uint64_t Threshold;
+    uint64_t Limit;
+    uint64_t HeapId;
+    uint64_t Arena;
 };
 
 void Scaleform_System_Init_ModelLoader(void* psysAlloc)
 {
-    Settings settings;
-    settings.unknown000 = 0;
-    settings.unknown008 = 0x10;
-    settings.unknown010 = 0x4000;
-    settings.unknown018 = 0x4000;
-    settings.unknown020 = 0x40000;
-    settings.unknown028 = 0;
-    settings.unknown030 = 1;
-    settings.unknown038 = 0;
+    Scaleform_MemoryHeap_HeapDesc settings;
+    settings.Flags = 0;
+    settings.MinAlign = 0x10;
+    settings.Granularity = 0x4000;
+    settings.Reserve = 0x4000;
+    settings.Threshold = 0x40000;
+    settings.Limit = 0;
+    settings.HeapId = 1;
+    settings.Arena = 0;
     Scaleform_System_Init_MemoryHeap(&settings, psysAlloc);
 }
 }   // namespace ns_Scaleform_System_Init_ModelLoader
@@ -12389,40 +12389,40 @@ extern "C" bool NiObject_IsExactKindOf_ModelLoader_2(const NiRTTI* pkRTTI, void*
 // detach the entry, then advance the reclaim index while released slots are empty.
 // src: reasoned name
 struct RingQueue {
-    void* slots[8192];
-    volatile long head;
+    void* QueueA[8192];
+    volatile long uiQueueStart;
     char pad1[124];
-    volatile long reclaim;
+    volatile long uiQueueFetched;
     char pad2[124];
-    volatile long tail;
+    volatile long uiQueueEnd;
 };
 
 void* RingQueuePop(RingQueue* q)
 {
-    long i = q->head;
-    long tail = q->tail;
+    long i = q->uiQueueStart;
+    long tail = q->uiQueueEnd;
     for (;;) {
         if (i == tail)
             return nullptr;
-        if (_InterlockedCompareExchange(&q->head, i + 1, i) == i)
+        if (_InterlockedCompareExchange(&q->uiQueueStart, i + 1, i) == i)
             break;
-        i = q->head;
-        tail = q->tail;
+        i = q->uiQueueStart;
+        tail = q->uiQueueEnd;
     }
 
-    void** slot = q->slots + ((unsigned long)i & 0x1fff);
+    void** slot = q->QueueA + ((unsigned long)i & 0x1fff);
     void* pelement = *slot;
     *slot = nullptr;
 
-    long j = q->reclaim;
+    long j = q->uiQueueFetched;
     for (;;) {
-        if (q->slots[q->reclaim & 0x1fff] != nullptr)
+        if (q->QueueA[q->uiQueueFetched & 0x1fff] != nullptr)
             break;
-        if (q->reclaim == q->head)
+        if (q->uiQueueFetched == q->uiQueueStart)
             break;
-        if (_InterlockedCompareExchange(&q->reclaim, j + 1, j) != j)
+        if (_InterlockedCompareExchange(&q->uiQueueFetched, j + 1, j) != j)
             break;
-        j = q->reclaim;
+        j = q->uiQueueFetched;
     }
     return pelement;
 }
@@ -12436,12 +12436,12 @@ struct QueueCursor
     __declspec(align(128)) volatile long index;
 };
 
-struct EntryQueue
+struct BSTLocklessQueue_PtrMultiProdCons
 {
     static const uint32_t capacity = 1024;
     static const uint32_t slotMask = capacity - 1;
 
-    QueueEntry* slots[capacity];
+    QueueEntry* QueueA[capacity];
     QueueCursor read;
     QueueCursor retired;
     QueueCursor published;
@@ -12449,7 +12449,7 @@ struct EntryQueue
     QueueEntry* BSTLocklessQueue_PtrMultiProdCons_Next_TRI();
 };
 
-QueueEntry* EntryQueue::BSTLocklessQueue_PtrMultiProdCons_Next_TRI()
+QueueEntry* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Next_TRI()
 {
     long i = read.index;
     for (;;)
@@ -12463,9 +12463,9 @@ QueueEntry* EntryQueue::BSTLocklessQueue_PtrMultiProdCons_Next_TRI()
     }
 
     QueueEntry* pelement = 0;
-    std::swap(pelement, slots[i & slotMask]);
+    std::swap(pelement, QueueA[i & slotMask]);
     long j = retired.index;
-    while (!slots[retired.index & slotMask] && retired.index != read.index &&
+    while (!QueueA[retired.index & slotMask] && retired.index != read.index &&
            _InterlockedCompareExchange(&retired.index,
                static_cast<long>(static_cast<uint32_t>(j) + 1), j) == j)
     {
@@ -12482,7 +12482,7 @@ struct RingQueueCursor {
 
 struct PointerRingQueue {
     static const uint32_t capacity = 2048;
-    void* slots[capacity];
+    void* QueueA[capacity];
     RingQueueCursor readClaimed;
     RingQueueCursor readCompleted;
     RingQueueCursor writeCompleted;
@@ -12497,12 +12497,12 @@ void* PopPointerRingQueue(PointerRingQueue* queue)
         const long next = static_cast<long>(static_cast<uint32_t>(i) + 1);
         if (_InterlockedCompareExchange(&queue->readClaimed.sequence, next, i) == i) {
             const uint32_t index = static_cast<uint32_t>(i) & slotMask;
-            void*& slot = queue->slots[index];
+            void*& slot = queue->QueueA[index];
             void* pelement = slot;
             slot = nullptr;
 
             long j = queue->readCompleted.sequence;
-            while (!queue->slots[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
+            while (!queue->QueueA[static_cast<uint32_t>(queue->readCompleted.sequence) & slotMask]) {
                 if (queue->readCompleted.sequence == queue->readClaimed.sequence) {
                     break;
                 }
@@ -12542,12 +12542,12 @@ struct OffsetObjectB
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
+    void* pNext;
 };
 
 void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEnd(OffsetObjectB* apPage)
 {
-    return &apPage->unk30;
+    return &apPage->pNext;
 }
 
 // @f4 0x1400eff30  bscore/BSTObjectArena.h:68
@@ -12558,7 +12558,7 @@ Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT(Obj* apP
 
 // @f4 0x1400eff40  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEndT {
-struct OffsetObject
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page
 {
     void* unk00;
     void* unk08;
@@ -12566,12 +12566,12 @@ struct OffsetObject
     void* unk18;
     void* unk20;
     void* unk28;
-    void* unk30;
+    void* pNext;
 };
 
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEndT(OffsetObject* apPage)
+void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEndT(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* apPage)
 {
-    return &apPage->unk30;
+    return &apPage->pNext;
 }
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEndT
 
@@ -12579,23 +12579,23 @@ void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEndT(OffsetObj
 namespace ns_BSResource_EntryQueue_Pop_NiNode {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t pad[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
-struct LockedQueue {
-    long lock;
+struct BSResource_EntryQueue {
+    long Lock;
     uint32_t pad_04;
-    QueueNode* head;
-    QueueNode** tail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
 // Pops the head of a lock-protected queue into *out; returns whether one was taken.
-bool BSResource_EntryQueue_Pop_NiNode(LockedQueue* queue, QueueNode** arpEntry)
+bool BSResource_EntryQueue_Pop_NiNode(BSResource_EntryQueue* queue, BSResource_Entry** arpEntry)
 {
     unsigned int spins = 0;
-    while (_InterlockedCompareExchange(&queue->lock, 1, 0) != 0) {
+    while (_InterlockedCompareExchange(&queue->Lock, 1, 0) != 0) {
         if (spins < 10000) {
             ++spins;
             Sleep(0);
@@ -12605,19 +12605,19 @@ bool BSResource_EntryQueue_Pop_NiNode(LockedQueue* queue, QueueNode** arpEntry)
     }
     _mm_mfence();
     bool popped;
-    QueueNode* pentry = queue->head;
+    BSResource_Entry* pentry = queue->pHead;
     if (pentry) {
         *arpEntry = pentry;
-        queue->head = pentry->next;
-        pentry->next = 0;
+        queue->pHead = pentry->pNext;
+        pentry->pNext = 0;
         popped = true;
-        if (queue->head == 0)
-            queue->tail = &queue->head;
+        if (queue->pHead == 0)
+            queue->ppTail = &queue->pHead;
     } else {
         popped = false;
     }
     _mm_mfence();
-    _InterlockedExchange(&queue->lock, 0);
+    _InterlockedExchange(&queue->Lock, 0);
     return popped;
 }
 }   // namespace ns_BSResource_EntryQueue_Pop_NiNode
@@ -12632,15 +12632,15 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint8_t pad08[0x10];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x10];
-    StreamRequest** ppSlot;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -12695,11 +12695,11 @@ namespace BSResource {
 
 struct Streamer {
     uint8_t pad00[0x90400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopMatchingEntry(const Entry* apEntry, CArgs& arArgs);
 };
@@ -12711,21 +12711,21 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
     StreamRequest* pdead = 0;
     BSResource_Streamer_ConsumeToSchedule_ModelDB(this, &pdead);
     {
-        AutoLightLock guard(kLock);
+        AutoLightLock guard(SchedProtect);
         StreamRequest* pReq = BSResource_Streamer_TableFind_BGSCombinedCellGeometryDB(this, apEntry);
         if (pReq) {
             pResult = BSResource_Streamer_AcquireEntry_ModelDB(this, pReq, &arArgsResult);
-            if (pReq == pBestNode) {
-                pBestNode = BSTIntrusiveRBTree_Iterate_ModelDB(pReq);
+            if (pReq == pLowest) {
+                pLowest = BSTIntrusiveRBTree_Iterate_ModelDB(pReq);
             }
             BSTIntrusiveRBTree_Remove_ModelDB(pReq);
-            StreamRequest** ppSlot = pReq->ppSlot;
-            *ppSlot = pSentinel;
+            StreamRequest** ppSlot = pReq->ppTableSlot;
+            *ppSlot = pTombstone;
             StreamRequest* pOld = pdead;
-            pReq->ppSlot = 0;
-            --uiActiveCount;
+            pReq->ppTableSlot = 0;
+            --TableActive;
             pdead = pReq;
-            pReq->pNextDead = pOld;
+            pReq->pRight = pOld;
         }
     }
     BSResource_Streamer_ReleaseRequestList_ModelDB(this, pdead);
@@ -12745,15 +12745,15 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint8_t pad08[0x10];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x10];
-    StreamRequest** ppSlot;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -12790,7 +12790,7 @@ struct AutoLightLock {
 };
 
 struct CArgs {
-    uint64_t data[2];
+    uint64_t UserArgs[2];
 };
 
 } // namespace BSResource
@@ -12808,11 +12808,11 @@ namespace BSResource {
 
 struct Streamer {
     uint8_t pad00[0x11400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopMatchingEntry(const Entry* apEntry, CArgs& arArgs);
 };
@@ -12824,21 +12824,21 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
     StreamRequest* pdead = 0;
     BSResource_Streamer_ConsumeToSchedule_TRI(this, &pdead);
     {
-        AutoLightLock guard(kLock);
+        AutoLightLock guard(SchedProtect);
         StreamRequest* pReq = BSResource_Streamer_TableFind_TRI(this, apEntry);
         if (pReq) {
             pResult = BSResource_Streamer_AcquireEntry_TRI(this, pReq, &arArgsResult);
-            if (pReq == pBestNode) {
-                pBestNode = BSTIntrusiveRBTree_Iterate_TRI(pReq);
+            if (pReq == pLowest) {
+                pLowest = BSTIntrusiveRBTree_Iterate_TRI(pReq);
             }
             BSTIntrusiveRBTree_Remove_TRI(pReq);
-            StreamRequest** ppSlot = pReq->ppSlot;
-            *ppSlot = pSentinel;
+            StreamRequest** ppSlot = pReq->ppTableSlot;
+            *ppSlot = pTombstone;
             StreamRequest* pOld = pdead;
-            pReq->ppSlot = 0;
-            --uiActiveCount;
+            pReq->ppTableSlot = 0;
+            --TableActive;
             pdead = pReq;
-            pReq->pNextDead = pOld;
+            pReq->pRight = pOld;
         }
     }
     BSResource_Streamer_ReleaseRequestList_TRI(this, pdead);
@@ -12858,15 +12858,15 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint8_t pad08[0x10];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x10];
-    StreamRequest** ppSlot;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -12921,11 +12921,11 @@ namespace BSResource {
 
 struct Streamer {
     uint8_t pad00[0x22400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopMatchingEntry(const Entry* apEntry, CArgs& arArgs);
 };
@@ -12937,21 +12937,21 @@ Entry* Streamer::PopMatchingEntry(const Entry* apEntry, CArgs& arArgsResult) {
     StreamRequest* pdead = 0;
     BSResource_Streamer_ConsumeToSchedule_NiTexture(this, &pdead);
     {
-        AutoLightLock guard(kLock);
+        AutoLightLock guard(SchedProtect);
         StreamRequest* pReq = BSResource_Streamer_TableFind_NiTexture(this, apEntry);
         if (pReq) {
             pResult = BSResource_Streamer_AcquireEntry_NiPointer(this, pReq, &arArgsResult);
-            if (pReq == pBestNode) {
-                pBestNode = BSTIntrusiveRBTree_Iterate_NiTexture(pReq);
+            if (pReq == pLowest) {
+                pLowest = BSTIntrusiveRBTree_Iterate_NiTexture(pReq);
             }
             BSTIntrusiveRBTree_Remove_NiTexture(pReq);
-            StreamRequest** ppSlot = pReq->ppSlot;
-            *ppSlot = pSentinel;
+            StreamRequest** ppSlot = pReq->ppTableSlot;
+            *ppSlot = pTombstone;
             StreamRequest* pOld = pdead;
-            pReq->ppSlot = 0;
-            --uiActiveCount;
+            pReq->ppTableSlot = 0;
+            --TableActive;
             pdead = pReq;
-            pReq->pNextDead = pOld;
+            pReq->pRight = pOld;
         }
     }
     BSResource_Streamer_ReleaseRequestList_NiTexture(this, pdead);
@@ -13023,21 +13023,21 @@ namespace ns_BSResource_EntryQueue_Push_Data {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
 
 // A node in the guarded link list; the slot that links the next node sits at +0x18.
-struct LinkNode {
+struct BSResource_Entry {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    LinkNode* next;         // +0x18
+    uint64_t pStream;
+    BSResource_Entry* pNext;         // +0x18
 };
 
 // The guarded list this function appends to (stand-in until include/ has it: Q5).
-struct LinkQueue {
+struct BSResource_EntryQueue {
     BSSpinLock lock;        // +0x00 owningThread is the acquire/release word
-    LinkNode* head;         // +0x08
-    LinkNode** tail;        // +0x10 slot the next node is linked into
+    BSResource_Entry* pHead;         // +0x08
+    BSResource_Entry** ppTail;        // +0x10 slot the next node is linked into
 };
 
-void BSResource_EntryQueue_Push_Data(LinkQueue* queue, LinkNode* apEntry)
+void BSResource_EntryQueue_Push_Data(BSResource_EntryQueue* queue, BSResource_Entry* apEntry)
 {
     if (!apEntry) return;
 
@@ -13052,8 +13052,8 @@ void BSResource_EntryQueue_Push_Data(LinkQueue* queue, LinkNode* apEntry)
     }
 
     _mm_mfence();
-    *queue->tail = apEntry;
-    queue->tail = &apEntry->next;
+    *queue->ppTail = apEntry;
+    queue->ppTail = &apEntry->pNext;
     _mm_mfence();
 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
@@ -13064,17 +13064,17 @@ void BSResource_EntryQueue_Push_Data(LinkQueue* queue, LinkNode* apEntry)
 namespace ns_BSResource_EntryQueue_Push_ModelDB {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueItem
+struct BSResource_Entry
 {
     void* payload[3];
-    QueueItem* next;
+    BSResource_Entry* pNext;
 };
 
-struct WorkQueue
+struct BSResource_EntryQueue
 {
     volatile long lockWord;
-    QueueItem* head;
-    QueueItem** tailLink;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 
     void Lock()
     {
@@ -13101,13 +13101,13 @@ struct WorkQueue
     }
 };
 
-void BSResource_EntryQueue_Push_ModelDB(WorkQueue* queue, QueueItem* apEntry)
+void BSResource_EntryQueue_Push_ModelDB(BSResource_EntryQueue* queue, BSResource_Entry* apEntry)
 {
     if (apEntry)
     {
         queue->Lock();
-        *queue->tailLink = apEntry;
-        queue->tailLink = &apEntry->next;
+        *queue->ppTail = apEntry;
+        queue->ppTail = &apEntry->pNext;
         queue->Unlock();
     }
 }
@@ -13118,21 +13118,21 @@ namespace ns_BSResource_EntryQueue_Push_CoordData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
 
 // A node in the guarded link list; the slot that links the next node sits at +0x18.
-struct LinkNode {
+struct BSResource_Entry {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    LinkNode* next;         // +0x18
+    uint64_t pStream;
+    BSResource_Entry* pNext;         // +0x18
 };
 
 // The guarded list this function appends to (stand-in until include/ has it: Q5).
-struct LinkQueue {
+struct BSResource_EntryQueue {
     BSSpinLock lock;        // +0x00 owningThread is the acquire/release word
-    LinkNode* head;         // +0x08
-    LinkNode** tail;        // +0x10 slot the next node is linked into
+    BSResource_Entry* pHead;         // +0x08
+    BSResource_Entry** ppTail;        // +0x10 slot the next node is linked into
 };
 
-void BSResource_EntryQueue_Push_CoordData(LinkQueue* queue, LinkNode* apEntry)
+void BSResource_EntryQueue_Push_CoordData(BSResource_EntryQueue* queue, BSResource_Entry* apEntry)
 {
     if (!apEntry) return;
 
@@ -13147,8 +13147,8 @@ void BSResource_EntryQueue_Push_CoordData(LinkQueue* queue, LinkNode* apEntry)
     }
 
     _mm_mfence();
-    *queue->tail = apEntry;
-    queue->tail = &apEntry->next;
+    *queue->ppTail = apEntry;
+    queue->ppTail = &apEntry->pNext;
     _mm_mfence();
 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
@@ -13160,21 +13160,21 @@ namespace ns_BSResource_EntryQueue_Push_TRI {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
 
 // A node in the guarded link list; the slot that links the next node sits at +0x18.
-struct LinkNode {
+struct BSResource_Entry {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    LinkNode* next;         // +0x18
+    uint64_t pStream;
+    BSResource_Entry* pNext;         // +0x18
 };
 
 // The guarded list this function appends to (stand-in until include/ has it: Q5).
-struct LinkQueue {
+struct BSResource_EntryQueue {
     BSSpinLock lock;        // +0x00 owningThread is the acquire/release word
-    LinkNode* head;         // +0x08
-    LinkNode** tail;        // +0x10 slot the next node is linked into
+    BSResource_Entry* pHead;         // +0x08
+    BSResource_Entry** ppTail;        // +0x10 slot the next node is linked into
 };
 
-void BSResource_EntryQueue_Push_TRI(LinkQueue* queue, LinkNode* apEntry)
+void BSResource_EntryQueue_Push_TRI(BSResource_EntryQueue* queue, BSResource_Entry* apEntry)
 {
     if (!apEntry) return;
 
@@ -13189,8 +13189,8 @@ void BSResource_EntryQueue_Push_TRI(LinkQueue* queue, LinkNode* apEntry)
     }
 
     _mm_mfence();
-    *queue->tail = apEntry;
-    queue->tail = &apEntry->next;
+    *queue->ppTail = apEntry;
+    queue->ppTail = &apEntry->pNext;
     _mm_mfence();
 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
@@ -13202,21 +13202,21 @@ namespace ns_BSResource_EntryQueue_Push_NiTexture {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long millis);
 
 // A node in the guarded link list; the slot that links the next node sits at +0x18.
-struct LinkNode {
+struct BSResource_Entry {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    LinkNode* next;         // +0x18
+    uint64_t pStream;
+    BSResource_Entry* pNext;         // +0x18
 };
 
 // The guarded list this function appends to (stand-in until include/ has it: Q5).
-struct LinkQueue {
+struct BSResource_EntryQueue {
     BSSpinLock lock;        // +0x00 owningThread is the acquire/release word
-    LinkNode* head;         // +0x08
-    LinkNode** tail;        // +0x10 slot the next node is linked into
+    BSResource_Entry* pHead;         // +0x08
+    BSResource_Entry** ppTail;        // +0x10 slot the next node is linked into
 };
 
-void BSResource_EntryQueue_Push_NiTexture(LinkQueue* queue, LinkNode* apEntry)
+void BSResource_EntryQueue_Push_NiTexture(BSResource_EntryQueue* queue, BSResource_Entry* apEntry)
 {
     if (!apEntry) return;
 
@@ -13231,8 +13231,8 @@ void BSResource_EntryQueue_Push_NiTexture(LinkQueue* queue, LinkNode* apEntry)
     }
 
     _mm_mfence();
-    *queue->tail = apEntry;
-    queue->tail = &apEntry->next;
+    *queue->ppTail = apEntry;
+    queue->ppTail = &apEntry->pNext;
     _mm_mfence();
 
     _InterlockedExchange((long*)&queue->lock.owningThread, 0);
@@ -13420,21 +13420,21 @@ void BSTScatterTableBase_Rehash_QueuedReference(unsigned char* table)
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenDB_FG_CoordData_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorage {
-    volatile long referenceCount;
+struct BSFaceGenDB_FG_CoordData {
+    volatile long uiRefCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer_address;
 extern uint32_t MemoryManager_Instance_uiinitFence_address;
 
-void BSFaceGenDB_FG_CoordData_dtor(ReferencedResourceStorage* resource);
+void BSFaceGenDB_FG_CoordData_dtor(BSFaceGenDB_FG_CoordData* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorage* apPtr)
+void ReleaseReferencedResourceStorage(BSFaceGenDB_FG_CoordData* apPtr)
 {
-    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+    if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSFaceGenDB_FG_CoordData_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence_address != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
@@ -13448,21 +13448,21 @@ void ReleaseReferencedResourceStorage(ReferencedResourceStorage* apPtr)
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSFaceGenDB_TRI_TriData_Release {
 class MemoryManager;
 
-struct ReferencedResourceStorage {
-    volatile long referenceCount;
+struct BSFaceGenDB_TRI_TriData {
+    volatile long uiRefCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer_address;
 extern uint32_t MemoryManager_Instance_uiinitFence_address;
 
-void BSFaceGenDB_TRI_TriData_dtor(ReferencedResourceStorage* resource);
+void BSFaceGenDB_TRI_TriData_dtor(BSFaceGenDB_TRI_TriData* resource);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
-void ReleaseReferencedResourceStorage(ReferencedResourceStorage* apPtr)
+void ReleaseReferencedResourceStorage(BSFaceGenDB_TRI_TriData* apPtr)
 {
-    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+    if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSFaceGenDB_TRI_TriData_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence_address != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
@@ -13590,7 +13590,7 @@ struct QueueSlot {
     }
 };
 
-struct BucketQueue {
+struct BSResource_EntryBucketQueue {
     QueueSlot Buckets[4];
     volatile uint32_t uiStep;
 
@@ -13602,7 +13602,7 @@ struct BucketQueue {
 
 struct EntryDBBase {
     uint64_t aHeader[73920];
-    BucketQueue ReleaseQueue;
+    BSResource_EntryBucketQueue ReleaseQueue;
 
     void Release(EntryNode* apEntry);
 };
@@ -13630,7 +13630,7 @@ struct QueueSlot {
     }
 };
 
-struct BucketQueue {
+struct BSResource_EntryBucketQueue {
     QueueSlot Buckets[32];
     volatile uint32_t uiStep;
 
@@ -13642,7 +13642,7 @@ struct BucketQueue {
 
 struct EntryDBBase {
     uint64_t aHeader[8896];
-    BucketQueue ReleaseQueue;
+    BSResource_EntryBucketQueue ReleaseQueue;
 
     void Release(EntryNode* apEntry);
 };
@@ -13801,16 +13801,16 @@ void __fastcall BSResource_EntryQueue_Push_Data(void* queue, void* entry);
 namespace BSResource {
 
 struct VolInt {
-    volatile long v;
-    explicit VolInt(long x) : v(x) {}
+    volatile long Value;
+    explicit VolInt(long x) : Value(x) {}
 };
 
 struct Entry {
-    uint32_t uiHash;
+    uint32_t NameID_uiFile;
     uint32_t pad04[2];
-    VolInt uiState;
+    VolInt Ctrl;
     uint8_t pad10[0x10];
-    uint8_t kData[8];
+    uint8_t Data[8];
 };
 
 struct Queue {
@@ -13819,14 +13819,14 @@ struct Queue {
 
 struct EntryDBBase {
     uint8_t pad00[0x80];
-    VolInt kLock;
+    VolInt ECache_Ctrl;
     uint32_t pad84;
     Entry** ppTable;
-    uint32_t uiCapacity;
-    uint32_t uiTombstones;
-    uint32_t uiCount;
+    uint32_t ECache_TableSize;
+    uint32_t ECache_TombstoneCount;
+    uint32_t ECache_Active;
     uint8_t pad9c[0x7e4];
-    Queue aQueues[0x80];
+    Queue ReleaseQueue_Buckets[0x80];
 
     void ReleaseEntry(Entry* apEntry, uint32_t auiSlot);
 };
@@ -13837,16 +13837,16 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
-    if (_InterlockedCompareExchange(&kLock.v, desired.v, expected.v) == 0) {
+    if (_InterlockedCompareExchange(&ECache_Ctrl.Value, desired.Value, expected.Value) == 0) {
         _mm_mfence();
         res = 2;
-        if (BGSCombinedCellGeometryDB_DBTraits_IsReleasable(apEntry, apEntry->kData)) {
+        if (BGSCombinedCellGeometryDB_DBTraits_IsReleasable(apEntry, apEntry->Data)) {
             VolInt des2((long)0x70000000);
             VolInt exp2((long)0x40000000);
-            if (_InterlockedCompareExchange(&apEntry->uiState.v, des2.v, exp2.v) == 0x40000000) {
-                uint32_t cap = uiCapacity;
+            if (_InterlockedCompareExchange(&apEntry->Ctrl.Value, des2.Value, exp2.Value) == 0x40000000) {
+                uint32_t cap = ECache_TableSize;
                 uint32_t mask = cap - 1;
-                uint32_t idx = apEntry->uiHash & mask;
+                uint32_t idx = apEntry->NameID_uiFile & mask;
                 Entry** table = ppTable;
                 res = 3;
                 uint32_t rem = cap;
@@ -13854,8 +13854,8 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
                     Entry* cur = table[idx];
                     if (cur == apEntry) {
                         table[idx] = reinterpret_cast<Entry*>(&BSResource_REntryCache_deadbeef_Data);
-                        ++uiTombstones;
-                        --uiCount;
+                        ++ECache_TombstoneCount;
+                        --ECache_Active;
                         res = 0;
                         break;
                     }
@@ -13869,11 +13869,11 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         }
         _mm_mfence();
         VolInt zero(0);
-        _InterlockedExchange(&kLock.v, zero.v);
+        _InterlockedExchange(&ECache_Ctrl.Value, zero.Value);
     }
 
     if (res == 0 || res == 3) {
-        BGSCombinedCellGeometryDB_DBTraits_Destroy(apEntry->kData);
+        BGSCombinedCellGeometryDB_DBTraits_Destroy(apEntry->Data);
         if (apEntry) {
             BSResource_EntryBase_dtor(apEntry);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -13882,7 +13882,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
         }
     } else {
-        BSResource_EntryQueue_Push_Data(&aQueues[(auiStep - 1) & 0x7f], apEntry);
+        BSResource_EntryQueue_Push_Data(&ReleaseQueue_Buckets[(auiStep - 1) & 0x7f], apEntry);
     }
 }
 
@@ -13911,16 +13911,16 @@ struct NiRefObject
 {
     virtual void vf0(int);
     virtual void DeleteThis();
-    int refCount;
+    int m_uiRefCount;
 };
 
-struct REntry
+struct BSResource_Entry
 {
-    uint32_t hash;
+    uint32_t NameID_uiFile;
     uint8_t pad04[8];
-    volatile long state;
+    volatile long Ctrl;
     uint8_t pad10[0x10];
-    NiRefObject* node;
+    NiRefObject* Data;
 };
 
 struct EntryDBBase
@@ -13928,12 +13928,12 @@ struct EntryDBBase
     uint8_t pad00[0x80];
     volatile long lock;
     uint8_t pad84[4];
-    REntry** table;
-    uint32_t size;
-    uint32_t usedCount;
-    uint32_t freeCount;
+    BSResource_Entry** ECache_ppTable;
+    uint32_t ECache_TableSize;
+    uint32_t ECache_TombstoneCount;
+    uint32_t ECache_Active;
     uint8_t pad9c[0x88600 - 0x9c];
-    Queue queues[512];
+    Queue ReleaseQueue_Buckets[512];
 };
 
 struct VLong
@@ -13941,7 +13941,7 @@ struct VLong
     volatile long v;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_BSModelDB(EntryDBBase* apDB, REntry* apEntry, uint32_t auiStep)
+void BSResource_EntryDBBase_ReleaseEntry_BSModelDB(EntryDBBase* apDB, BSResource_Entry* apEntry, uint32_t auiStep)
 {
     VLong exchange;
     exchange.v = (long)0x80000000;
@@ -13958,22 +13958,22 @@ void BSResource_EntryDBBase_ReleaseEntry_BSModelDB(EntryDBBase* apDB, REntry* ap
         {
             exchange.v = 0x70000000;
             comparand.v = 0x40000000;
-            if (_InterlockedCompareExchange(&apEntry->state, exchange.v, comparand.v) == 0x40000000)
+            if (_InterlockedCompareExchange(&apEntry->Ctrl, exchange.v, comparand.v) == 0x40000000)
             {
-                uint32_t size = apDB->size;
-                uint32_t idx = apEntry->hash & (size - 1);
+                uint32_t size = apDB->ECache_TableSize;
+                uint32_t idx = apEntry->NameID_uiFile & (size - 1);
                 uint32_t mask = size - 1;
-                REntry** table = apDB->table;
+                BSResource_Entry** table = apDB->ECache_ppTable;
                 result = 3;
-                int remaining = (int)((uint32_t)(apDB->size));
+                int remaining = (int)((uint32_t)(apDB->ECache_TableSize));
                 do
                 {
-                    REntry* p = table[idx];
+                    BSResource_Entry* p = table[idx];
                     if (p == apEntry)
                     {
-                        table[idx] = (REntry*)BSResource_REntryCache_deadbeef_NiNode;
-                        ++apDB->usedCount;
-                        --apDB->freeCount;
+                        table[idx] = (BSResource_Entry*)BSResource_REntryCache_deadbeef_NiNode;
+                        ++apDB->ECache_TombstoneCount;
+                        --apDB->ECache_Active;
                         result = 0;
                         break;
                     }
@@ -13993,10 +13993,10 @@ void BSResource_EntryDBBase_ReleaseEntry_BSModelDB(EntryDBBase* apDB, REntry* ap
             BSModelDB_DBTraits_Destroy((uint8_t*)apEntry + 0x20);
             if (apEntry)
             {
-                NiRefObject* node = apEntry->node;
+                NiRefObject* node = apEntry->Data;
                 if (node)
                 {
-                    long newRef = _InterlockedDecrement((long*)&node->refCount);
+                    long newRef = _InterlockedDecrement((long*)&node->m_uiRefCount);
                     if (newRef == 0)
                         node->DeleteThis();
                 }
@@ -14010,7 +14010,7 @@ void BSResource_EntryDBBase_ReleaseEntry_BSModelDB(EntryDBBase* apDB, REntry* ap
     }
 
     const uint32_t& queueIndex = (auiStep - 1) & 0x1ff;
-    BSResource_EntryQueue_Push_NiNode(&apDB->queues[queueIndex], apEntry);
+    BSResource_EntryQueue_Push_NiNode(&apDB->ReleaseQueue_Buckets[queueIndex], apEntry);
 }
 }   // namespace ns_BSResource_EntryDBBase_ReleaseEntry_BSModelDB
 
@@ -14027,16 +14027,16 @@ void __fastcall BSResource_EntryQueue_Push_CoordData(void* queue, void* entry);
 namespace BSResource {
 
 struct VolInt {
-    volatile long v;
-    explicit VolInt(long x) : v(x) {}
+    volatile long Value;
+    explicit VolInt(long x) : Value(x) {}
 };
 
 struct Entry {
-    uint32_t uiHash;
+    uint32_t NameID_uiFile;
     uint32_t pad04[2];
-    VolInt uiState;
+    VolInt Ctrl;
     uint8_t pad10[0x10];
-    uint8_t kData[8];
+    uint8_t Data[8];
 };
 
 struct Queue {
@@ -14045,14 +14045,14 @@ struct Queue {
 
 struct EntryDBBase {
     uint8_t pad00[0x80];
-    VolInt kLock;
+    VolInt ECache_Ctrl;
     uint32_t pad84;
     Entry** ppTable;
-    uint32_t uiCapacity;
-    uint32_t uiTombstones;
-    uint32_t uiCount;
+    uint32_t ECache_TableSize;
+    uint32_t ECache_TombstoneCount;
+    uint32_t ECache_Active;
     uint8_t pad9c[0x10564];
-    Queue aQueues[0x20];
+    Queue ReleaseQueue_Buckets[0x20];
 
     void ReleaseEntry(Entry* apEntry, uint32_t auiSlot);
 };
@@ -14063,16 +14063,16 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
-    if (_InterlockedCompareExchange(&kLock.v, desired.v, expected.v) == 0) {
+    if (_InterlockedCompareExchange(&ECache_Ctrl.Value, desired.Value, expected.Value) == 0) {
         _mm_mfence();
         res = 2;
-        if (BSFaceGenDB_FG_DBTraits_IsReleasable(apEntry, apEntry->kData)) {
+        if (BSFaceGenDB_FG_DBTraits_IsReleasable(apEntry, apEntry->Data)) {
             VolInt des2((long)0x70000000);
             VolInt exp2((long)0x40000000);
-            if (_InterlockedCompareExchange(&apEntry->uiState.v, des2.v, exp2.v) == 0x40000000) {
-                uint32_t cap = uiCapacity;
+            if (_InterlockedCompareExchange(&apEntry->Ctrl.Value, des2.Value, exp2.Value) == 0x40000000) {
+                uint32_t cap = ECache_TableSize;
                 uint32_t mask = cap - 1;
-                uint32_t idx = apEntry->uiHash & mask;
+                uint32_t idx = apEntry->NameID_uiFile & mask;
                 Entry** table = ppTable;
                 res = 3;
                 uint32_t rem = cap;
@@ -14080,8 +14080,8 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
                     Entry* cur = table[idx];
                     if (cur == apEntry) {
                         table[idx] = reinterpret_cast<Entry*>(&BSResource_REntryCache_deadbeef_CoordData);
-                        ++uiTombstones;
-                        --uiCount;
+                        ++ECache_TombstoneCount;
+                        --ECache_Active;
                         res = 0;
                         break;
                     }
@@ -14095,16 +14095,16 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         }
         _mm_mfence();
         VolInt zero(0);
-        _InterlockedExchange(&kLock.v, zero.v);
+        _InterlockedExchange(&ECache_Ctrl.Value, zero.Value);
     }
 
     if (res == 0 || res == 3) {
-        BSFaceGenDB_FG_DBTraits_Destroy(apEntry->kData);
+        BSFaceGenDB_FG_DBTraits_Destroy(apEntry->Data);
         if (apEntry) {
             BSResource_Entry_scalar_deleting_dtor_CoordData(apEntry, 1);
         }
     } else {
-        BSResource_EntryQueue_Push_CoordData(&aQueues[(auiStep - 1) & 0x1f], apEntry);
+        BSResource_EntryQueue_Push_CoordData(&ReleaseQueue_Buckets[(auiStep - 1) & 0x1f], apEntry);
     }
 }
 
@@ -14129,16 +14129,16 @@ void __fastcall BSResource_EntryQueue_Push_ModelDB(void* queue, void* entry);
 namespace BSResource {
 
 struct VolInt {
-    volatile long v;
-    explicit VolInt(long x) : v(x) {}
+    volatile long Value;
+    explicit VolInt(long x) : Value(x) {}
 };
 
 struct Entry {
-    uint32_t uiHash;
+    uint32_t NameID_uiFile;
     uint32_t pad04[2];
-    VolInt uiState;
+    VolInt Ctrl;
     uint8_t pad10[0x10];
-    uint8_t kData[8];
+    uint8_t Data_spNode[8];
 };
 
 struct Queue {
@@ -14147,14 +14147,14 @@ struct Queue {
 
 struct EntryDBBase {
     uint8_t pad00[0x80];
-    VolInt kLock;
+    VolInt ECache_Ctrl;
     uint32_t pad84;
     Entry** ppTable;
-    uint32_t uiCapacity;
-    uint32_t uiTombstones;
-    uint32_t uiCount;
+    uint32_t ECache_TableSize;
+    uint32_t ECache_TombstoneCount;
+    uint32_t ECache_Active;
     uint8_t pad9c[0x90564];
-    Queue aQueues[0x4];
+    Queue ReleaseQueue_Buckets[0x4];
 
     void ReleaseEntry(Entry* apEntry, uint32_t auiSlot);
 };
@@ -14165,16 +14165,16 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
-    if (_InterlockedCompareExchange(&kLock.v, desired.v, expected.v) == 0) {
+    if (_InterlockedCompareExchange(&ECache_Ctrl.Value, desired.Value, expected.Value) == 0) {
         _mm_mfence();
         res = 2;
-        if (BGSCombinedCellGeometryDB_ModelDB_DBTraits_IsReleasable(apEntry, apEntry->kData)) {
+        if (BGSCombinedCellGeometryDB_ModelDB_DBTraits_IsReleasable(apEntry, apEntry->Data_spNode)) {
             VolInt des2((long)0x70000000);
             VolInt exp2((long)0x40000000);
-            if (_InterlockedCompareExchange(&apEntry->uiState.v, des2.v, exp2.v) == 0x40000000) {
-                uint32_t cap = uiCapacity;
+            if (_InterlockedCompareExchange(&apEntry->Ctrl.Value, des2.Value, exp2.Value) == 0x40000000) {
+                uint32_t cap = ECache_TableSize;
                 uint32_t mask = cap - 1;
-                uint32_t idx = apEntry->uiHash & mask;
+                uint32_t idx = apEntry->NameID_uiFile & mask;
                 Entry** table = ppTable;
                 res = 3;
                 uint32_t rem = cap;
@@ -14182,8 +14182,8 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
                     Entry* cur = table[idx];
                     if (cur == apEntry) {
                         table[idx] = reinterpret_cast<Entry*>(&BSResource_REntryCache_deadbeef_ModelDB);
-                        ++uiTombstones;
-                        --uiCount;
+                        ++ECache_TombstoneCount;
+                        --ECache_Active;
                         res = 0;
                         break;
                     }
@@ -14197,13 +14197,13 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         }
         _mm_mfence();
         VolInt zero(0);
-        _InterlockedExchange(&kLock.v, zero.v);
+        _InterlockedExchange(&ECache_Ctrl.Value, zero.Value);
     }
 
     if (res == 0 || res == 3) {
-        BGSCombinedCellGeometryDB_ModelDB_DBTraits_Destroy(apEntry->kData);
+        BGSCombinedCellGeometryDB_ModelDB_DBTraits_Destroy(apEntry->Data_spNode);
         if (apEntry) {
-            BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(apEntry->kData);
+            BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor(apEntry->Data_spNode);
             BSResource_EntryBase_dtor(apEntry);
             if (MemoryManager_Instance_uiinitFence_address != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
@@ -14211,7 +14211,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer_address, apEntry, false);
         }
     } else {
-        BSResource_EntryQueue_Push_ModelDB(&aQueues[(auiStep - 1) & 3], apEntry);
+        BSResource_EntryQueue_Push_ModelDB(&ReleaseQueue_Buckets[(auiStep - 1) & 3], apEntry);
     }
 }
 
@@ -14231,16 +14231,16 @@ void __fastcall BSResource_EntryQueue_Push_TRI(void* queue, void* entry);
 namespace BSResource {
 
 struct VolInt {
-    volatile long v;
-    explicit VolInt(long x) : v(x) {}
+    volatile long Value;
+    explicit VolInt(long x) : Value(x) {}
 };
 
 struct Entry {
-    uint32_t uiHash;
+    uint32_t NameID_uiFile;
     uint32_t pad04[2];
-    VolInt uiState;
+    VolInt Ctrl;
     uint8_t pad10[0x10];
-    uint8_t kData[8];
+    uint8_t Data[8];
 };
 
 struct Queue {
@@ -14249,14 +14249,14 @@ struct Queue {
 
 struct EntryDBBase {
     uint8_t pad00[0x80];
-    VolInt kLock;
+    VolInt ECache_Ctrl;
     uint32_t pad84;
     Entry** ppTable;
-    uint32_t uiCapacity;
-    uint32_t uiTombstones;
-    uint32_t uiCount;
+    uint32_t ECache_TableSize;
+    uint32_t ECache_TombstoneCount;
+    uint32_t ECache_Active;
     uint8_t pad9c[0x11564];
-    Queue aQueues[0x20];
+    Queue ReleaseQueue_Buckets[0x20];
 
     void ReleaseEntry(Entry* apEntry, uint32_t auiSlot);
 };
@@ -14267,16 +14267,16 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
-    if (_InterlockedCompareExchange(&kLock.v, desired.v, expected.v) == 0) {
+    if (_InterlockedCompareExchange(&ECache_Ctrl.Value, desired.Value, expected.Value) == 0) {
         _mm_mfence();
         res = 2;
-        if (BSFaceGenDB_TRI_DBTraits_IsReleasable(apEntry, apEntry->kData)) {
+        if (BSFaceGenDB_TRI_DBTraits_IsReleasable(apEntry, apEntry->Data)) {
             VolInt des2((long)0x70000000);
             VolInt exp2((long)0x40000000);
-            if (_InterlockedCompareExchange(&apEntry->uiState.v, des2.v, exp2.v) == 0x40000000) {
-                uint32_t cap = uiCapacity;
+            if (_InterlockedCompareExchange(&apEntry->Ctrl.Value, des2.Value, exp2.Value) == 0x40000000) {
+                uint32_t cap = ECache_TableSize;
                 uint32_t mask = cap - 1;
-                uint32_t idx = apEntry->uiHash & mask;
+                uint32_t idx = apEntry->NameID_uiFile & mask;
                 Entry** table = ppTable;
                 res = 3;
                 uint32_t rem = cap;
@@ -14284,8 +14284,8 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
                     Entry* cur = table[idx];
                     if (cur == apEntry) {
                         table[idx] = reinterpret_cast<Entry*>(&BSResource_REntryCache_deadbeef_TRI);
-                        ++uiTombstones;
-                        --uiCount;
+                        ++ECache_TombstoneCount;
+                        --ECache_Active;
                         res = 0;
                         break;
                     }
@@ -14299,16 +14299,16 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         }
         _mm_mfence();
         VolInt zero(0);
-        _InterlockedExchange(&kLock.v, zero.v);
+        _InterlockedExchange(&ECache_Ctrl.Value, zero.Value);
     }
 
     if (res == 0 || res == 3) {
-        BSFaceGenDB_TRI_DBTraits_Destroy(apEntry->kData);
+        BSFaceGenDB_TRI_DBTraits_Destroy(apEntry->Data);
         if (apEntry) {
             BSResource_Entry_scalar_deleting_dtor_TRI(apEntry, 1);
         }
     } else {
-        BSResource_EntryQueue_Push_TRI(&aQueues[(auiStep - 1) & 0x1f], apEntry);
+        BSResource_EntryQueue_Push_TRI(&ReleaseQueue_Buckets[(auiStep - 1) & 0x1f], apEntry);
     }
 }
 
@@ -14402,12 +14402,12 @@ struct LocalCArgs
 };
 
 // BSResource::StreamerTraits::StreamRequest
-struct LocalStreamRequest
+struct BSResource_StreamerTraits_StreamRequest
 {
-    uint64_t uiKeyHigh;
-    uint64_t uiKeyLow;
-    uint64_t uiPad10;
-    LocalStreamRequest* pNext;
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    uint64_t pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight; // here a list link: next
     uint8_t pad20[0x18];
     LocalEntryBase* pEntry;
 };
@@ -14415,24 +14415,24 @@ struct LocalStreamRequest
 // BSTLocklessQueue::PtrMultiProdCons
 struct LocalPtrMultiProdCons
 {
-    LocalStreamRequest* cells[0x2000];
+    BSResource_StreamerTraits_StreamRequest* cells[0x2000];
     uint8_t areas[0x200];
 
     // Add
-    void BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(LocalStreamRequest* apObject) throw();
+    void BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(BSResource_StreamerTraits_StreamRequest* apObject) throw();
 };
 
 // resource streamer with 4096 request slots
 struct Streamer
 {
-    LocalStreamRequest* pTable[0x2000];
-    LocalStreamRequest objects[0x1000];
+    BSResource_StreamerTraits_StreamRequest* pTable[0x2000];
+    BSResource_StreamerTraits_StreamRequest objects[0x1000];
     LocalPtrMultiProdCons freeList;
     LocalPtrMultiProdCons queue;
     LocalCArgs cargs[0x1000];
 
     // ReleaseRequest
-    void ReleaseRequest(LocalStreamRequest* apReq)
+    void ReleaseRequest(BSResource_StreamerTraits_StreamRequest* apReq)
     {
         RHandle kHandle(apReq->pEntry);
         apReq->pEntry = 0;
@@ -14443,15 +14443,15 @@ struct Streamer
     }
 
     // ReleaseRequestList
-    void BSResource_Streamer_ReleaseRequestList_ModelDB(LocalStreamRequest*& apHead);
+    void BSResource_Streamer_ReleaseRequestList_ModelDB(BSResource_StreamerTraits_StreamRequest*& apHead);
 };
 
-void Streamer::BSResource_Streamer_ReleaseRequestList_ModelDB(LocalStreamRequest*& apHead)
+void Streamer::BSResource_Streamer_ReleaseRequestList_ModelDB(BSResource_StreamerTraits_StreamRequest*& apHead)
 {
-    LocalStreamRequest* pReq = apHead;
+    BSResource_StreamerTraits_StreamRequest* pReq = apHead;
     while (pReq)
     {
-        LocalStreamRequest* pNext = pReq->pNext;
+        BSResource_StreamerTraits_StreamRequest* pNext = pReq->pRight;
         ReleaseRequest(pReq);
         pReq = pNext;
     }
@@ -14536,12 +14536,12 @@ struct LocalCArgs
 };
 
 // BSResource::StreamerTraits::StreamRequest
-struct LocalStreamRequest
+struct BSResource_StreamerTraits_StreamRequest
 {
-    uint64_t uiKeyHigh;
-    uint64_t uiKeyLow;
-    uint64_t uiPad10;
-    LocalStreamRequest* pNext;
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    uint64_t pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight; // here a list link: next
     uint8_t pad20[0x18];
     LocalEntryBase* pEntry;
 };
@@ -14549,24 +14549,24 @@ struct LocalStreamRequest
 // BSTLocklessQueue::PtrMultiProdCons
 struct LocalPtrMultiProdCons
 {
-    LocalStreamRequest* cells[0x400];
+    BSResource_StreamerTraits_StreamRequest* cells[0x400];
     uint8_t areas[0x200];
 
     // Add
-    void BSTLocklessQueue_PtrMultiProdCons_Add_TRI(LocalStreamRequest* apObject) throw();
+    void BSTLocklessQueue_PtrMultiProdCons_Add_TRI(BSResource_StreamerTraits_StreamRequest* apObject) throw();
 };
 
 // resource streamer with 512 request slots
 struct Streamer
 {
-    LocalStreamRequest* pTable[0x400];
-    LocalStreamRequest objects[0x200];
+    BSResource_StreamerTraits_StreamRequest* pTable[0x400];
+    BSResource_StreamerTraits_StreamRequest objects[0x200];
     LocalPtrMultiProdCons freeList;
     LocalPtrMultiProdCons queue;
     LocalCArgs cargs[0x200];
 
     // ReleaseRequest
-    void ReleaseRequest(LocalStreamRequest* apReq)
+    void ReleaseRequest(BSResource_StreamerTraits_StreamRequest* apReq)
     {
         RHandle kHandle(apReq->pEntry);
         apReq->pEntry = 0;
@@ -14577,15 +14577,15 @@ struct Streamer
     }
 
     // ReleaseRequestList
-    void BSResource_Streamer_ReleaseRequestList_TRI(LocalStreamRequest*& apHead);
+    void BSResource_Streamer_ReleaseRequestList_TRI(BSResource_StreamerTraits_StreamRequest*& apHead);
 };
 
-void Streamer::BSResource_Streamer_ReleaseRequestList_TRI(LocalStreamRequest*& apHead)
+void Streamer::BSResource_Streamer_ReleaseRequestList_TRI(BSResource_StreamerTraits_StreamRequest*& apHead)
 {
-    LocalStreamRequest* pReq = apHead;
+    BSResource_StreamerTraits_StreamRequest* pReq = apHead;
     while (pReq)
     {
-        LocalStreamRequest* pNext = pReq->pNext;
+        BSResource_StreamerTraits_StreamRequest* pNext = pReq->pRight;
         ReleaseRequest(pReq);
         pReq = pNext;
     }
@@ -14628,74 +14628,74 @@ bool BSTHashMapBase_Remove_QueuedReference(Holder* holder, uint32_t* aKey)
 
 // @f4 0x1400f2300  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_ModelDB {
-struct TaggedRBNode {
-    uint64_t entryField0;
-    uint64_t entryField1;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    TaggedRBNode** rootPtr;
-    uintptr_t parentAndColor;
+struct BSResource_StreamerTraits_StreamRequest {
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    BSResource_StreamerTraits_StreamRequest** ppRoot;
+    uintptr_t ParentAndBlack;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    BSResource_StreamerTraits_StreamRequest* GetParent() const {
+        return reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(ParentAndBlack & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(BSResource_StreamerTraits_StreamRequest* p) {
+        ParentAndBlack &= static_cast<uintptr_t>(1);
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsBlack() const {
-        return (parentAndColor & 1) != 0;
+        return (ParentAndBlack & 1) != 0;
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~ParentAndBlack & 1) != 0;
     }
     void SetBlack(bool b) {
         if (b) {
-            parentAndColor |= 1;
+            ParentAndBlack |= 1;
         } else {
-            parentAndColor &= ~static_cast<uintptr_t>(1);
+            ParentAndBlack &= ~static_cast<uintptr_t>(1);
         }
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = ParentAndBlack;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        ParentAndBlack = v;
     }
 };
 
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_4(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader(BSResource_StreamerTraits_StreamRequest** rootPtr, BSResource_StreamerTraits_StreamRequest*& x, BSResource_StreamerTraits_StreamRequest*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_4(BSResource_StreamerTraits_StreamRequest** rootPtr, BSResource_StreamerTraits_StreamRequest*& x, BSResource_StreamerTraits_StreamRequest*& xParent);
 
 // src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
-void UnlinkTaggedRBNode(TaggedRBNode* node) {
+void UnlinkTaggedRBNode(BSResource_StreamerTraits_StreamRequest* node) {
     bool isBlack = node->IsBlack();
-    TaggedRBNode** rootPtr = node->rootPtr;
-    TaggedRBNode* x;
-    TaggedRBNode* pparent;
-    TaggedRBNode* y = node;
-    TaggedRBNode* cx;
-    TaggedRBNode* cp;
+    BSResource_StreamerTraits_StreamRequest** rootPtr = node->ppRoot;
+    BSResource_StreamerTraits_StreamRequest* x;
+    BSResource_StreamerTraits_StreamRequest* pparent;
+    BSResource_StreamerTraits_StreamRequest* y = node;
+    BSResource_StreamerTraits_StreamRequest* cx;
+    BSResource_StreamerTraits_StreamRequest* cp;
 
-    TaggedRBNode* left = node->left;
-    TaggedRBNode* right = 0;
+    BSResource_StreamerTraits_StreamRequest* left = node->pLeft;
+    BSResource_StreamerTraits_StreamRequest* right = 0;
     if (left == 0) {
-        cx = node->right;
+        cx = node->pRight;
         x = cx;
     } else {
-        right = node->right;
+        right = node->pRight;
         if (right == 0) {
             cx = left;
             x = cx;
         } else {
             y = right;
-            while (y->left != 0) {
-                y = y->left;
+            while (y->pLeft != 0) {
+                y = y->pLeft;
             }
-            cx = y->right;
+            cx = y->pRight;
             x = cx;
         }
     }
@@ -14707,17 +14707,17 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             cx->SetParent(cp);
         }
         if (cp != 0) {
-            if (node == cp->left) {
-                cp->left = cx;
+            if (node == cp->pLeft) {
+                cp->pLeft = cx;
             } else {
-                cp->right = cx;
+                cp->pRight = cx;
             }
         } else {
             *rootPtr = cx;
         }
     } else {
         left->SetParent(y);
-        y->left = left;
+        y->pLeft = left;
         if (right == y) {
             cp = y;
             pparent = cp;
@@ -14727,16 +14727,16 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             if (cx != 0) {
                 cx->SetParent(cp);
             }
-            cp->left = cx;
-            y->right = right;
+            cp->pLeft = cx;
+            y->pRight = right;
             right->SetParent(y);
         }
-        TaggedRBNode* nodeParent = node->GetParent();
+        BSResource_StreamerTraits_StreamRequest* nodeParent = node->GetParent();
         if (nodeParent != 0) {
-            if (node == nodeParent->left) {
-                nodeParent->left = y;
+            if (node == nodeParent->pLeft) {
+                nodeParent->pLeft = y;
             } else {
-                nodeParent->right = y;
+                nodeParent->pRight = y;
             }
         } else {
             *rootPtr = y;
@@ -14750,7 +14750,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     if (isBlack) {
         bool done = false;
         while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
-            if (cx == cp->left) {
+            if (cx == cp->pLeft) {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader(rootPtr, x, pparent);
             } else {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_4(rootPtr, x, pparent);
@@ -14771,74 +14771,74 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
 
 // @f4 0x1400f24a0  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_TRI {
-struct TaggedRBNode {
-    uint64_t entryField0;
-    uint64_t entryField1;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    TaggedRBNode** rootPtr;
-    uintptr_t parentAndColor;
+struct BSResource_StreamerTraits_StreamRequest {
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    BSResource_StreamerTraits_StreamRequest** ppRoot;
+    uintptr_t ParentAndBlack;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    BSResource_StreamerTraits_StreamRequest* GetParent() const {
+        return reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(ParentAndBlack & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(BSResource_StreamerTraits_StreamRequest* p) {
+        ParentAndBlack &= static_cast<uintptr_t>(1);
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsBlack() const {
-        return (parentAndColor & 1) != 0;
+        return (ParentAndBlack & 1) != 0;
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~ParentAndBlack & 1) != 0;
     }
     void SetBlack(bool b) {
         if (b) {
-            parentAndColor |= 1;
+            ParentAndBlack |= 1;
         } else {
-            parentAndColor &= ~static_cast<uintptr_t>(1);
+            ParentAndBlack &= ~static_cast<uintptr_t>(1);
         }
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = ParentAndBlack;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        ParentAndBlack = v;
     }
 };
 
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_2(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_5(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_2(BSResource_StreamerTraits_StreamRequest** rootPtr, BSResource_StreamerTraits_StreamRequest*& x, BSResource_StreamerTraits_StreamRequest*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_5(BSResource_StreamerTraits_StreamRequest** rootPtr, BSResource_StreamerTraits_StreamRequest*& x, BSResource_StreamerTraits_StreamRequest*& xParent);
 
 // src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
-void UnlinkTaggedRBNode(TaggedRBNode* node) {
+void UnlinkTaggedRBNode(BSResource_StreamerTraits_StreamRequest* node) {
     bool isBlack = node->IsBlack();
-    TaggedRBNode** rootPtr = node->rootPtr;
-    TaggedRBNode* x;
-    TaggedRBNode* pparent;
-    TaggedRBNode* y = node;
-    TaggedRBNode* cx;
-    TaggedRBNode* cp;
+    BSResource_StreamerTraits_StreamRequest** rootPtr = node->ppRoot;
+    BSResource_StreamerTraits_StreamRequest* x;
+    BSResource_StreamerTraits_StreamRequest* pparent;
+    BSResource_StreamerTraits_StreamRequest* y = node;
+    BSResource_StreamerTraits_StreamRequest* cx;
+    BSResource_StreamerTraits_StreamRequest* cp;
 
-    TaggedRBNode* left = node->left;
-    TaggedRBNode* right = 0;
+    BSResource_StreamerTraits_StreamRequest* left = node->pLeft;
+    BSResource_StreamerTraits_StreamRequest* right = 0;
     if (left == 0) {
-        cx = node->right;
+        cx = node->pRight;
         x = cx;
     } else {
-        right = node->right;
+        right = node->pRight;
         if (right == 0) {
             cx = left;
             x = cx;
         } else {
             y = right;
-            while (y->left != 0) {
-                y = y->left;
+            while (y->pLeft != 0) {
+                y = y->pLeft;
             }
-            cx = y->right;
+            cx = y->pRight;
             x = cx;
         }
     }
@@ -14850,17 +14850,17 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             cx->SetParent(cp);
         }
         if (cp != 0) {
-            if (node == cp->left) {
-                cp->left = cx;
+            if (node == cp->pLeft) {
+                cp->pLeft = cx;
             } else {
-                cp->right = cx;
+                cp->pRight = cx;
             }
         } else {
             *rootPtr = cx;
         }
     } else {
         left->SetParent(y);
-        y->left = left;
+        y->pLeft = left;
         if (right == y) {
             cp = y;
             pparent = cp;
@@ -14870,16 +14870,16 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             if (cx != 0) {
                 cx->SetParent(cp);
             }
-            cp->left = cx;
-            y->right = right;
+            cp->pLeft = cx;
+            y->pRight = right;
             right->SetParent(y);
         }
-        TaggedRBNode* nodeParent = node->GetParent();
+        BSResource_StreamerTraits_StreamRequest* nodeParent = node->GetParent();
         if (nodeParent != 0) {
-            if (node == nodeParent->left) {
-                nodeParent->left = y;
+            if (node == nodeParent->pLeft) {
+                nodeParent->pLeft = y;
             } else {
-                nodeParent->right = y;
+                nodeParent->pRight = y;
             }
         } else {
             *rootPtr = y;
@@ -14893,7 +14893,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     if (isBlack) {
         bool done = false;
         while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
-            if (cx == cp->left) {
+            if (cx == cp->pLeft) {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_2(rootPtr, x, pparent);
             } else {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_5(rootPtr, x, pparent);
@@ -14914,74 +14914,74 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
 
 // @f4 0x1400f2640  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_NiTexture {
-struct TaggedRBNode {
-    uint64_t entryField0;
-    uint64_t entryField1;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    TaggedRBNode** rootPtr;
-    uintptr_t parentAndColor;
+struct BSResource_StreamerTraits_StreamRequest {
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    BSResource_StreamerTraits_StreamRequest** ppRoot;
+    uintptr_t ParentAndBlack;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    BSResource_StreamerTraits_StreamRequest* GetParent() const {
+        return reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(ParentAndBlack & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(BSResource_StreamerTraits_StreamRequest* p) {
+        ParentAndBlack &= static_cast<uintptr_t>(1);
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsBlack() const {
-        return (parentAndColor & 1) != 0;
+        return (ParentAndBlack & 1) != 0;
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~ParentAndBlack & 1) != 0;
     }
     void SetBlack(bool b) {
         if (b) {
-            parentAndColor |= 1;
+            ParentAndBlack |= 1;
         } else {
-            parentAndColor &= ~static_cast<uintptr_t>(1);
+            ParentAndBlack &= ~static_cast<uintptr_t>(1);
         }
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = ParentAndBlack;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        ParentAndBlack = v;
     }
 };
 
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_3(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_6(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_3(BSResource_StreamerTraits_StreamRequest** rootPtr, BSResource_StreamerTraits_StreamRequest*& x, BSResource_StreamerTraits_StreamRequest*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_6(BSResource_StreamerTraits_StreamRequest** rootPtr, BSResource_StreamerTraits_StreamRequest*& x, BSResource_StreamerTraits_StreamRequest*& xParent);
 
 // src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
-void UnlinkTaggedRBNode(TaggedRBNode* node) {
+void UnlinkTaggedRBNode(BSResource_StreamerTraits_StreamRequest* node) {
     bool isBlack = node->IsBlack();
-    TaggedRBNode** rootPtr = node->rootPtr;
-    TaggedRBNode* x;
-    TaggedRBNode* pparent;
-    TaggedRBNode* y = node;
-    TaggedRBNode* cx;
-    TaggedRBNode* cp;
+    BSResource_StreamerTraits_StreamRequest** rootPtr = node->ppRoot;
+    BSResource_StreamerTraits_StreamRequest* x;
+    BSResource_StreamerTraits_StreamRequest* pparent;
+    BSResource_StreamerTraits_StreamRequest* y = node;
+    BSResource_StreamerTraits_StreamRequest* cx;
+    BSResource_StreamerTraits_StreamRequest* cp;
 
-    TaggedRBNode* left = node->left;
-    TaggedRBNode* right = 0;
+    BSResource_StreamerTraits_StreamRequest* left = node->pLeft;
+    BSResource_StreamerTraits_StreamRequest* right = 0;
     if (left == 0) {
-        cx = node->right;
+        cx = node->pRight;
         x = cx;
     } else {
-        right = node->right;
+        right = node->pRight;
         if (right == 0) {
             cx = left;
             x = cx;
         } else {
             y = right;
-            while (y->left != 0) {
-                y = y->left;
+            while (y->pLeft != 0) {
+                y = y->pLeft;
             }
-            cx = y->right;
+            cx = y->pRight;
             x = cx;
         }
     }
@@ -14993,17 +14993,17 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             cx->SetParent(cp);
         }
         if (cp != 0) {
-            if (node == cp->left) {
-                cp->left = cx;
+            if (node == cp->pLeft) {
+                cp->pLeft = cx;
             } else {
-                cp->right = cx;
+                cp->pRight = cx;
             }
         } else {
             *rootPtr = cx;
         }
     } else {
         left->SetParent(y);
-        y->left = left;
+        y->pLeft = left;
         if (right == y) {
             cp = y;
             pparent = cp;
@@ -15013,16 +15013,16 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             if (cx != 0) {
                 cx->SetParent(cp);
             }
-            cp->left = cx;
-            y->right = right;
+            cp->pLeft = cx;
+            y->pRight = right;
             right->SetParent(y);
         }
-        TaggedRBNode* nodeParent = node->GetParent();
+        BSResource_StreamerTraits_StreamRequest* nodeParent = node->GetParent();
         if (nodeParent != 0) {
-            if (node == nodeParent->left) {
-                nodeParent->left = y;
+            if (node == nodeParent->pLeft) {
+                nodeParent->pLeft = y;
             } else {
-                nodeParent->right = y;
+                nodeParent->pRight = y;
             }
         } else {
             *rootPtr = y;
@@ -15036,7 +15036,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     if (isBlack) {
         bool done = false;
         while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
-            if (cx == cp->left) {
+            if (cx == cp->pLeft) {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_3(rootPtr, x, pparent);
             } else {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_BSResource_StreamerTraits_RHandleType_ModelLoader_6(rootPtr, x, pparent);
@@ -15117,17 +15117,17 @@ namespace ns_BSTScatterTableKernel_RemoveAt_QueuedReference {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
+struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
+    void* pValueStore;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_QueuedReference(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
-    Value functor;
-    functor.data = aValue;
+    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
+    functor.pValueStore = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_QueuedReference
@@ -15139,58 +15139,58 @@ extern "C" {
     void BSTScatterTableEntry_operator_assign_QueuedReference(void* dst, const void* src);
 }
 
-struct ValObj {
+struct QueuedReference {
     void (**vtbl)(...);
     uint8_t pad08[0x28];
-    volatile long uiRefCount;
+    volatile long iRefCount;
     void Destroy(uint32_t flag) {
-        reinterpret_cast<void (*)(ValObj*, uint32_t)>(vtbl[0])(this, flag);
+        reinterpret_cast<void (*)(QueuedReference*, uint32_t)>(vtbl[0])(this, flag);
     }
 };
-struct Entry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint32_t pad04;
-    ValObj* val;
-    Entry* next;
+    QueuedReference* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
     uint32_t pad0c;
-    Entry* sentinel;
+    BSTScatterTableEntry* pTerminator;
     uint64_t pad18;
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     Iter RemoveAtImpl(Iter pos);
 };
 
 // Erases an occupied entry from the scatter table and returns the next valid iterator.
 // src: PC_PDB_2019 0x1400f28b0
-Iter Table::RemoveAtImpl(Iter aWhere)
+Iter BSTScatterTableBase::RemoveAtImpl(Iter aWhere)
 {
-    Entry* cur = aWhere.cur;
+    BSTScatterTableEntry* cur = aWhere.cur;
     if (cur) {
-        Entry* next = cur->next;
+        BSTScatterTableEntry* next = cur->pNext;
         if (next) {
-            Entry* toFree;
-            if (next == sentinel) {
+            BSTScatterTableEntry* toFree;
+            if (next == pTerminator) {
                 uint32_t h;
-                BSCRC32_GenerateCRC_2(&h, cur->key, 0);
-                Entry* pprev = &entries[h & (capacity - 1)];
+                BSCRC32_GenerateCRC_2(&h, cur->Key, 0);
+                BSTScatterTableEntry* pprev = &pTable[h & (uiSize - 1)];
                 if (pprev != cur) {
-                    if (pprev->next != cur) {
+                    if (pprev->pNext != cur) {
                         do {
-                            pprev = pprev->next;
-                        } while (pprev->next != cur);
+                            pprev = pprev->pNext;
+                        } while (pprev->pNext != cur);
                     }
-                    pprev->next = sentinel;
+                    pprev->pNext = pTerminator;
                 }
                 toFree = cur;
                 ++cur;
@@ -15201,17 +15201,17 @@ Iter Table::RemoveAtImpl(Iter aWhere)
                 }
                 toFree = next;
             }
-            ValObj* v = toFree->val;
-            toFree->next = 0;
-            if (v && _InterlockedDecrement(&v->uiRefCount) == 0) {
+            QueuedReference* v = toFree->Value;
+            toFree->pNext = 0;
+            if (v && _InterlockedDecrement(&v->iRefCount) == 0) {
                 v->Destroy(1);
             }
-            ++freeCount;
+            ++uiFree;
         }
         bool go = true;
-        Entry* end = aWhere.end;
+        BSTScatterTableEntry* end = aWhere.end;
         while (go) {
-            if (cur >= end || cur->next) {
+            if (cur >= end || cur->pNext) {
                 go = false;
             } else {
                 ++cur;
@@ -15227,9 +15227,9 @@ Iter Table::RemoveAtImpl(Iter aWhere)
 
 // @f4 0x1400f29b0  bscore/BSTScatterTable.h:1150
 namespace ns_BSTScatterTableBase_RemoveAtImpl_ModelLoader_2 {
-struct BSTScatterTableBase_RemoveAtImpl_ModelLoader_2_Table {
+struct BSTScatterTableBase {
     uint8_t base[0x20];
-    void* entries;
+    void* pTable;
 };
 
 struct BSTScatterTableBase_RemoveAtImpl_ModelLoader_2_Hash {
@@ -15237,15 +15237,15 @@ struct BSTScatterTableBase_RemoveAtImpl_ModelLoader_2_Hash {
 };
 
 void BSCRC32_GenerateCRC_2(BSTScatterTableBase_RemoveAtImpl_ModelLoader_2_Hash* result, uint32_t key, int seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(BSTScatterTableBase_RemoveAtImpl_ModelLoader_2_Table* table, void* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
+void* BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(BSTScatterTableBase* table, void* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
 
 // Hashes the key and inserts the key and value pair into the table's entry storage.
-void* BSTScatterTableBase_RemoveAtImpl_ModelLoader_2(BSTScatterTableBase_RemoveAtImpl_ModelLoader_2_Table* table, const uint32_t* aKey, uint64_t value)
+void* BSTScatterTableBase_RemoveAtImpl_ModelLoader_2(BSTScatterTableBase* table, const uint32_t* aKey, uint64_t value)
 {
     BSTScatterTableBase_RemoveAtImpl_ModelLoader_2_Hash hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     uint64_t pending = value;
-    return BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(table, table->entries, hash.value, aKey, &pending);
+    return BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader(table, table->pTable, hash.value, aKey, &pending);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_ModelLoader_2
 
@@ -15257,13 +15257,13 @@ struct Block {
 };
 
 struct BlockQueue {
-    uint64_t unk00;
-    Block* head;
-    Block** tailPtr;
-    Block* tail;
-    Block* freeList;
-    uint64_t unk28;
-    Block* cur;
+    uint64_t pScrapHeap;
+    Block* pHead;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    uint64_t pCurrAddPos;
+    Block* pCurrHeadPos;
 
     void BSTObjectArenaScrapAlloc_Deallocate(Block* blk);
     void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_RemoveHeadPage(bool freeBlock);
@@ -15271,24 +15271,24 @@ struct BlockQueue {
 
 // src: reasoned name (pop head block from queue and free or recycle)
 void BlockQueue::BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_RemoveHeadPage(bool abFreeMemory) {
-    Block* blk = head;
+    Block* blk = pHead;
     Block* next = blk->next;
-    if (blk == tail) {
-        tailPtr = &head;
-        unk28 = 0;
-        cur = 0;
-        tail = 0;
+    if (blk == pCurr) {
+        ppTail = &pHead;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        pCurr = 0;
     } else {
-        cur = next;
+        pCurrHeadPos = next;
     }
     if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(blk);
-        head = next;
+        pHead = next;
         return;
     }
-    blk->next = freeList;
-    freeList = head;
-    head = next;
+    blk->next = pAvail;
+    pAvail = pHead;
+    pHead = next;
 }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_RemoveHeadPage
 
@@ -15297,40 +15297,40 @@ namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadP
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
 
 struct Page {
-    uint8_t items[0x30];
-    Page* next;
+    uint8_t cBuffer[0x30];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    uint8_t* headPtr;
-    uint8_t* curItem;
-    uint32_t count;
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6 {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    uint8_t* pCurrAddPos;
+    uint8_t* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* queue, bool abFreeMemory) {
-    Page* cur = queue->head;
-    Page* next = cur->next;
-    if (cur == queue->tail) {
-        queue->tailNext = &queue->head;
-        queue->headPtr = 0;
-        queue->curItem = 0;
-        queue->tail = 0;
+void PopFrontPage(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6* queue, bool abFreeMemory) {
+    Page* cur = queue->pHead;
+    Page* next = cur->pNext;
+    if (cur == queue->pCurr) {
+        queue->ppTail = &queue->pHead;
+        queue->pCurrAddPos = 0;
+        queue->pCurrHeadPos = 0;
+        queue->pCurr = 0;
     } else {
-        queue->curItem = next->items;
+        queue->pCurrHeadPos = next->cBuffer;
     }
     if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(queue, cur);
     } else {
-        cur->next = queue->freeList;
-        queue->freeList = queue->head;
+        cur->pNext = queue->pAvail;
+        queue->pAvail = queue->pHead;
     }
-    queue->head = next;
+    queue->pHead = next;
 }
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadPage
 
@@ -15371,21 +15371,21 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    volatile uint32_t uiState;
+    volatile uint32_t Ctrl;
 };
 
 inline bool IsPending(const Entry* e) {
     if (!e) {
         return false;
     }
-    uint32_t s = e->uiState & 0x70000000;
+    uint32_t s = e->Ctrl & 0x70000000;
     return s != 0x30000000 && s != 0x40000000 && s != 0x50000000;
 }
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint8_t pad08[0x10];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x18];
     Entry* pEntry;
 };
@@ -15439,9 +15439,9 @@ namespace BSResource {
 struct Streamer {
     uint8_t pad0[0x50000];
     uint8_t kQueue[0x40400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pCurrent;
+    StreamRequest* pLowest;
 
     void RescheduleEntry(Entry* apEntry, uint32_t auiPriority);
 };
@@ -15452,22 +15452,22 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
     if (!apEntry) {
         return;
     }
-    uint32_t state = apEntry->uiState & 0x70000000;
+    uint32_t state = apEntry->Ctrl & 0x70000000;
     if (state == 0x30000000 || state == 0x40000000 || state == 0x50000000) {
         return;
     }
 
     StreamRequest* pdead = 0;
     {
-        AutoLightLock guard(kLock);
+        AutoLightLock guard(SchedProtect);
         StreamRequest* pReq = BSResource_Streamer_TableFind_BGSCombinedCellGeometryDB(this, apEntry);
         if (pReq) {
-            if (static_cast<uint32_t>(pReq->uiKey >> 32) > aNew) {
-                if (pReq == pCurrent) {
-                    pCurrent = BSTIntrusiveRBTree_Iterate_ModelDB(pReq);
+            if (static_cast<uint32_t>(pReq->KeyHigh >> 32) > aNew) {
+                if (pReq == pLowest) {
+                    pLowest = BSTIntrusiveRBTree_Iterate_ModelDB(pReq);
                 }
                 BSTIntrusiveRBTree_Remove_ModelDB(pReq);
-                pReq->uiKey = (static_cast<uint64_t>(aNew) << 32) | static_cast<uint32_t>(pReq->uiKey);
+                pReq->KeyHigh = (static_cast<uint64_t>(aNew) << 32) | static_cast<uint32_t>(pReq->KeyHigh);
                 BSResource_Streamer_ScheduleRequest_ModelDB(this, pReq);
             }
         } else {
@@ -15475,7 +15475,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
                 _mm_mfence();
                 if (IsPending(pQReq->pEntry)) {
                     if (pQReq->pEntry == apEntry) {
-                        pQReq->uiKey = (pQReq->uiKey & 0xFFFFFFFFULL) | (static_cast<uint64_t>(aNew) << 32);
+                        pQReq->KeyHigh = (pQReq->KeyHigh & 0xFFFFFFFFULL) | (static_cast<uint64_t>(aNew) << 32);
                     }
                     BSResource_Streamer_ScheduleRequest_ModelDB(this, pQReq);
                     BSResource_Streamer_TableInsert_BGSCombinedCellGeometryDB(this, pQReq);
@@ -15483,7 +15483,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
                 }
                 StreamRequest* pOld = pdead;
                 pdead = pQReq;
-                pQReq->pNextDead = pOld;
+                pQReq->pRight = pOld;
             }
         }
     }
@@ -15503,21 +15503,21 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    volatile uint32_t uiState;
+    volatile uint32_t Ctrl;
 };
 
 inline bool IsPending(const Entry* e) {
     if (!e) {
         return false;
     }
-    uint32_t s = e->uiState & 0x70000000;
+    uint32_t s = e->Ctrl & 0x70000000;
     return s != 0x30000000 && s != 0x40000000 && s != 0x50000000;
 }
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint8_t pad08[0x10];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x18];
     Entry* pEntry;
 };
@@ -15571,9 +15571,9 @@ namespace BSResource {
 struct Streamer {
     uint8_t pad0[0xa000];
     uint8_t kQueue[0x7400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pCurrent;
+    StreamRequest* pLowest;
 
     void RescheduleEntry(Entry* apEntry, uint32_t auiPriority);
 };
@@ -15584,22 +15584,22 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
     if (!apEntry) {
         return;
     }
-    uint32_t state = apEntry->uiState & 0x70000000;
+    uint32_t state = apEntry->Ctrl & 0x70000000;
     if (state == 0x30000000 || state == 0x40000000 || state == 0x50000000) {
         return;
     }
 
     StreamRequest* pdead = 0;
     {
-        AutoLightLock guard(kLock);
+        AutoLightLock guard(SchedProtect);
         StreamRequest* pReq = BSResource_Streamer_TableFind_TRI(this, apEntry);
         if (pReq) {
-            if (static_cast<uint32_t>(pReq->uiKey >> 32) > aNew) {
-                if (pReq == pCurrent) {
-                    pCurrent = BSTIntrusiveRBTree_Iterate_TRI(pReq);
+            if (static_cast<uint32_t>(pReq->KeyHigh >> 32) > aNew) {
+                if (pReq == pLowest) {
+                    pLowest = BSTIntrusiveRBTree_Iterate_TRI(pReq);
                 }
                 BSTIntrusiveRBTree_Remove_TRI(pReq);
-                pReq->uiKey = (static_cast<uint64_t>(aNew) << 32) | static_cast<uint32_t>(pReq->uiKey);
+                pReq->KeyHigh = (static_cast<uint64_t>(aNew) << 32) | static_cast<uint32_t>(pReq->KeyHigh);
                 BSResource_Streamer_ScheduleRequest_TRI(this, pReq);
             }
         } else {
@@ -15607,7 +15607,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
                 _mm_mfence();
                 if (IsPending(pQReq->pEntry)) {
                     if (pQReq->pEntry == apEntry) {
-                        pQReq->uiKey = (pQReq->uiKey & 0xFFFFFFFFULL) | (static_cast<uint64_t>(aNew) << 32);
+                        pQReq->KeyHigh = (pQReq->KeyHigh & 0xFFFFFFFFULL) | (static_cast<uint64_t>(aNew) << 32);
                     }
                     BSResource_Streamer_ScheduleRequest_TRI(this, pQReq);
                     BSResource_Streamer_TableInsert_BSTSmartPointer(this, pQReq);
@@ -15615,7 +15615,7 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
                 }
                 StreamRequest* pOld = pdead;
                 pdead = pQReq;
-                pQReq->pNextDead = pOld;
+                pQReq->pRight = pOld;
             }
         }
     }
@@ -15629,42 +15629,42 @@ void Streamer::RescheduleEntry(Entry* apEntry, uint32_t aNew) {
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve {
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
 struct Block {
-    char data[0xc00];
-    Block* next;
+    char cBuffer[0xc00];
+    Block* pNext;
 };
 struct Queue {
-    uint64_t u0;
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
-    uint32_t count;
+    uint64_t pScrapHeap;
+    Block* pHead;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    uint32_t Size;
 };
 void* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve(Queue* q) {
-    Block* t = q->tail;
-    if (!t || q->cur == (char*)t + 0xc00) {
-        Block* blk = q->freeList;
+    Block* t = q->pCurr;
+    if (!t || q->pCurrAddPos == (char*)t + 0xc00) {
+        Block* blk = q->pAvail;
         if (blk) {
-            q->freeList = blk->next;
+            q->pAvail = blk->pNext;
         } else {
             blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0xc08);
         }
         if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
+            blk->pNext = 0;
+            *q->ppTail = blk;
+            q->ppTail = &blk->pNext;
         }
-        q->tail = blk;
-        q->cur = (char*)blk;
-        if (!q->first) {
-            q->first = (char*)blk;
+        q->pCurr = blk;
+        q->pCurrAddPos = (char*)blk;
+        if (!q->pCurrHeadPos) {
+            q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->cur;
-    q->count++;
-    q->cur += 0x18;
+    void* slot = q->pCurrAddPos;
+    q->Size++;
+    q->pCurrAddPos += 0x18;
     return slot;
 }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve
@@ -15673,43 +15673,43 @@ void* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve(Queue* q
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve {
 void* BSTObjectArenaScrapAlloc_Allocate(void* heap, size_t size);
 
-struct Pool {
-    void* heap;
-    uint64_t unk08;
-    uint8_t** tail;
-    uint8_t* curBlock;
-    uint8_t* freeList;
-    uint8_t* cursor;
-    uint8_t* first;
-    int32_t count;
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6 {
+    void* pScrapHeap;
+    uint64_t pHead;
+    uint8_t** ppTail;
+    uint8_t* pCurr;
+    uint8_t* pAvail;
+    uint8_t* pCurrAddPos;
+    uint8_t* pCurrHeadPos;
+    int32_t Size;
 
     uint8_t* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve();
 };
 
-uint8_t* Pool::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve()
+uint8_t* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve()
 {
-    if (!curBlock || cursor == curBlock + 0x30) {
-        uint8_t* block = freeList;
+    if (!pCurr || pCurrAddPos == pCurr + 0x30) {
+        uint8_t* block = pAvail;
         if (block) {
-            freeList = *(uint8_t**)(block + 0x30);
+            pAvail = *(uint8_t**)(block + 0x30);
         } else {
             block = (uint8_t*)BSTObjectArenaScrapAlloc_Allocate(this, 0x38);
         }
         if (block) {
             uint8_t** link = (uint8_t**)(block + 0x30);
             *link = 0;
-            *tail = block;
-            tail = link;
+            *ppTail = block;
+            ppTail = link;
         }
-        curBlock = block;
-        cursor = block;
-        if (!first) {
-            first = block;
+        pCurr = block;
+        pCurrAddPos = block;
+        if (!pCurrHeadPos) {
+            pCurrHeadPos = block;
         }
     }
-    uint8_t* result = cursor;
-    ++count;
-    cursor = result + 8;
+    uint8_t* result = pCurrAddPos;
+    ++Size;
+    pCurrAddPos = result + 8;
     return result;
 }
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve
@@ -15760,7 +15760,7 @@ struct Streamer
 {
     uint8_t pad00000[0x90488];
     StreamRequest* pRoot;
-    StreamRequest* pFirst;
+    StreamRequest* pLowest;
 
     static const StreamRequestKey& GetKey(StreamRequest* apReq)
     {
@@ -15776,8 +15776,8 @@ struct Streamer
 void Streamer::BSResource_Streamer_ScheduleRequest_ModelDB(StreamRequest* apReq)
 {
     StreamRequest* pcurr;
-    if (GetKey(apReq) < GetKey(pFirst))
-        pFirst = apReq;
+    if (GetKey(apReq) < GetKey(pLowest))
+        pLowest = apReq;
     BSTIntrusiveRBTree_Insert_ModelDB(pRoot, apReq, pcurr);
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_ModelDB
@@ -15799,7 +15799,7 @@ struct Streamer
 {
     uint8_t pad00000[0x11488];
     StreamRequest* pRoot;
-    StreamRequest* pFirst;
+    StreamRequest* pLowest;
 
     static const StreamRequestKey& GetKey(StreamRequest* apReq)
     {
@@ -15815,8 +15815,8 @@ struct Streamer
 void Streamer::BSResource_Streamer_ScheduleRequest_TRI(StreamRequest* apReq)
 {
     StreamRequest* pcurr;
-    if (GetKey(apReq) < GetKey(pFirst))
-        pFirst = apReq;
+    if (GetKey(apReq) < GetKey(pLowest))
+        pLowest = apReq;
     BSTIntrusiveRBTree_Insert_TRI(pRoot, apReq, pcurr);
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_TRI
@@ -15838,7 +15838,7 @@ struct Streamer
 {
     uint8_t pad00000[0x22488];
     StreamRequest* pRoot;
-    StreamRequest* pFirst;
+    StreamRequest* pLowest;
 
     static const StreamRequestKey& GetKey(StreamRequest* apReq)
     {
@@ -15854,8 +15854,8 @@ struct Streamer
 void Streamer::BSResource_Streamer_ScheduleRequest_NiTexture(StreamRequest* apReq)
 {
     StreamRequest* pcurr;
-    if (GetKey(apReq) < GetKey(pFirst))
-        pFirst = apReq;
+    if (GetKey(apReq) < GetKey(pLowest))
+        pLowest = apReq;
     BSTIntrusiveRBTree_Insert_NiTexture(pRoot, apReq, pcurr);
 }
 }   // namespace ns_BSResource_Streamer_ScheduleRequest_NiTexture
@@ -15863,34 +15863,34 @@ void Streamer::BSResource_Streamer_ScheduleRequest_NiTexture(StreamRequest* apRe
 // @f4 0x1400f32f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_ModelLoader_2 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_QueuedReference(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_QueuedReference(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_ModelLoader_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_ModelLoader_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_QueuedReference(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -15902,7 +15902,7 @@ bool BSTScatterTableKernel_SetAt_ModelLoader_2(ScatterTable* table, ScatterEntry
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -15952,11 +15952,11 @@ struct PooledEntry
 	uint64_t key;    // 38
 };
 
-struct PooledEntryTable
+struct BSResource_Streamer
 {
 	PooledEntry* BSResource_Streamer_TableFind_BGSCombinedCellGeometryDB(uint64_t a_key);
 
-	PooledEntry* slots[0x2000];       // 00000
+	PooledEntry* pTableA[0x2000];       // 00000
 	PooledEntry pool[0x2000];         // 10000
 	uint64_t unk90000;  // 90000
 	uint64_t unk90008;  // 90008
@@ -16094,31 +16094,31 @@ struct PooledEntryTable
 	uint64_t unk90428;  // 90428
 	uint64_t unk90430;  // 90430
 	uint64_t unk90438;  // 90438
-	uint64_t unk90440;  // 90440
-	uint64_t unk90448;  // 90448
-	uint64_t unk90450;  // 90450
-	uint64_t unk90458;  // 90458
-	uint64_t unk90460;  // 90460
-	uint64_t unk90468;  // 90468
-	uint64_t unk90470;  // 90470
-	uint64_t unk90478;  // 90478
+	uint64_t RescheduleSearchRequest_KeyHigh;  // 90440
+	uint64_t RescheduleSearchRequest_KeyLow;  // 90448
+	uint64_t RescheduleSearchRequest_pLeft;  // 90450
+	uint64_t RescheduleSearchRequest_pRight;  // 90458
+	uint64_t RescheduleSearchRequest_ppRoot;  // 90460
+	uint64_t RescheduleSearchRequest_ParentAndBlack;  // 90468
+	uint64_t RescheduleSearchRequest_ppTableSlot;  // 90470
+	uint64_t RescheduleSearchRequest_pEntry;  // 90478
 	uint64_t unk90480;  // 90480
-	uint64_t unk90488;  // 90488
-	uint64_t unk90490;  // 90490
-	PooledEntry* removed;             // 90498 (marks a freed slot)
-	uint32_t count;                   // 904A0
+	uint64_t pRoot;  // 90488
+	uint64_t pLowest;  // 90490
+	PooledEntry* pTombstone;             // 90498 (marks a freed slot)
+	uint32_t TableActive;                   // 904A0
 };
 
-PooledEntry* PooledEntryTable::BSResource_Streamer_TableFind_BGSCombinedCellGeometryDB(uint64_t apEntry)
+PooledEntry* BSResource_Streamer::BSResource_Streamer_TableFind_BGSCombinedCellGeometryDB(uint64_t apEntry)
 {
-	uint32_t active = count;
+	uint32_t active = TableActive;
 	uint32_t index = (uint32_t)(apEntry >> 4) & 0x1FFF;
 	PooledEntry* preq = 0;
 	for (uint32_t tries = 0x2000; active != 0 && tries != 0; --tries) {
-		PooledEntry* entry = slots[index];
+		PooledEntry* entry = pTableA[index];
 		if (!entry) {
 			active = 0;
-		} else if (entry != removed) {
+		} else if (entry != pTombstone) {
 			if (entry->key == apEntry) {
 				preq = entry;
 				active = 0;
@@ -16134,27 +16134,27 @@ PooledEntry* PooledEntryTable::BSResource_Streamer_TableFind_BGSCombinedCellGeom
 
 // @f4 0x1400f39e0  bsresource/bsresourcestreamer.h:222
 namespace ns_BSResource_Streamer_TableFind_TRI {
-struct AllocationRecord
+struct BSResource_StreamerTraits_StreamRequest
 {
-    size_t size;
+    size_t KeyHigh;
     size_t alignment;
-    void* heap;
-    void* owner;
-    void* caller;
-    AllocationRecord* previous;
-    AllocationRecord* next;
-    const void* address;
+    void* pLeft;
+    void* pRight;
+    void* ppRoot;
+    BSResource_StreamerTraits_StreamRequest* ParentAndBlack;
+    BSResource_StreamerTraits_StreamRequest* ppTableSlot;
+    const void* pEntry;
 };
 
 struct AllocationTableState
 {
-    AllocationRecord* deletedBucket;
+    BSResource_StreamerTraits_StreamRequest* deletedBucket;
     uint32_t count;
 };
 
-struct AllocationTable
+struct BSResource_Streamer
 {
-    AllocationRecord* buckets[1024];
+    BSResource_StreamerTraits_StreamRequest* pTableA[1024];
 
     const AllocationTableState& GetState() const
     {
@@ -16164,24 +16164,24 @@ struct AllocationTable
     }
 };
 
-AllocationRecord* BSResource_Streamer_TableFind_TRI(const AllocationTable* table, const void* apEntry)
+BSResource_StreamerTraits_StreamRequest* BSResource_Streamer_TableFind_TRI(const BSResource_Streamer* table, const void* apEntry)
 {
     uint32_t active = table->GetState().count;
     uint32_t bucket = (reinterpret_cast<uintptr_t>(apEntry) >> 4) & 1023;
-    AllocationRecord* preq = 0;
+    BSResource_StreamerTraits_StreamRequest* preq = 0;
     uint32_t count = 1024;
     while (active)
     {
         if (!count)
             break;
-        AllocationRecord* record = table->buckets[bucket];
+        BSResource_StreamerTraits_StreamRequest* record = table->pTableA[bucket];
         if (!record)
         {
             active = 0;
         }
         else if (record != table->GetState().deletedBucket)
         {
-            if (record->address == apEntry)
+            if (record->pEntry == apEntry)
             {
                 preq = record;
                 active = 0;
@@ -16211,19 +16211,19 @@ struct HashEntry {
     uint64_t key;
 };
 
-struct HashTable2048 {
-    HashEntry* buckets[0x800];
+struct BSResource_Streamer {
+    HashEntry* pTableA[0x800];
 
     HashEntry* BSResource_Streamer_TableFind_NiTexture(uint64_t key);
 };
 
-HashEntry* HashTable2048::BSResource_Streamer_TableFind_NiTexture(uint64_t apEntry) {
+HashEntry* BSResource_Streamer::BSResource_Streamer_TableFind_NiTexture(uint64_t apEntry) {
     const uint8_t* raw = reinterpret_cast<const uint8_t*>(this);
     uint32_t active = *reinterpret_cast<const uint32_t*>(raw + 0x224A0);
     uint32_t idx = static_cast<uint32_t>((apEntry >> 4) & 0x7FF);
     HashEntry* preq = 0;
     for (uint32_t count = 0x800; active != 0 && count != 0; --count) {
-        HashEntry* entry = buckets[idx];
+        HashEntry* entry = pTableA[idx];
         if (!entry) {
             active = 0;
         } else if (entry != *reinterpret_cast<HashEntry* const*>(raw + 0x22498)) {
@@ -16242,26 +16242,26 @@ HashEntry* HashTable2048::BSResource_Streamer_TableFind_NiTexture(uint64_t apEnt
 
 // @f4 0x1400f3ae0  bsresource/bsresourcestreamer.h:191
 namespace ns_BSResource_Streamer_TableInsert_BGSCombinedCellGeometryDB {
-struct Entry {
+struct BSResource_StreamerTraits_StreamRequest {
     char pad00[0x30];
-    Entry** slot;  // 30 (where the table holds it)
-    uint64_t key;           // 38
+    BSResource_StreamerTraits_StreamRequest** ppTableSlot;  // 30 (where the table holds it)
+    uint64_t pEntry;           // 38
 };
 
 // An open-addressing table of 0x2000 entries (probe: index * 5 + 1).
-struct EntryTable {
-    Entry* slots[0x2000];   // 00000
+struct BSResource_Streamer {
+    BSResource_StreamerTraits_StreamRequest* pTableA[0x2000];   // 00000
     char pad10000[0x80498];
-    Entry* removed;        // 90498 (tombstone)
-    uint32_t count;                 // 904A0
+    BSResource_StreamerTraits_StreamRequest* pTombstone;        // 90498 (tombstone)
+    uint32_t TableActive;                 // 904A0
 
-    void BSResource_Streamer_TableInsert_BGSCombinedCellGeometryDB(Entry* entry);
+    void BSResource_Streamer_TableInsert_BGSCombinedCellGeometryDB(BSResource_StreamerTraits_StreamRequest* entry);
 };
 
 // Insert `entry` into the first free (empty or removed) slot along its probe sequence.
-void EntryTable::BSResource_Streamer_TableInsert_BGSCombinedCellGeometryDB(Entry* apReq)
+void BSResource_Streamer::BSResource_Streamer_TableInsert_BGSCombinedCellGeometryDB(BSResource_StreamerTraits_StreamRequest* apReq)
 {
-    uint32_t index = static_cast<uint32_t>((apReq->key >> 4) & 0x1fff);
+    uint32_t index = static_cast<uint32_t>((apReq->pEntry >> 4) & 0x1fff);
     uint32_t found = 0x2000;
     uint32_t tries = 0x2000;
     do
@@ -16270,43 +16270,43 @@ void EntryTable::BSResource_Streamer_TableInsert_BGSCombinedCellGeometryDB(Entry
         {
             break;
         }
-        Entry* current = slots[index];
-        if (current == NULL || current == removed)
+        BSResource_StreamerTraits_StreamRequest* current = pTableA[index];
+        if (current == NULL || current == pTombstone)
         {
             found = index;
         }
         index = (index * 5 + 1) & 0x1fff;
         --tries;
     } while (found == 0x2000);
-    Entry** slot = &slots[found];
-    apReq->slot = slot;
+    BSResource_StreamerTraits_StreamRequest** slot = &pTableA[found];
+    apReq->ppTableSlot = slot;
     *slot = apReq;
-    ++count;
+    ++TableActive;
 }
 }   // namespace ns_BSResource_Streamer_TableInsert_BGSCombinedCellGeometryDB
 
 // @f4 0x1400f3b50  bsresource/bsresourcestreamer.h:191
 namespace ns_BSResource_Streamer_TableInsert_BSTSmartPointer {
-struct Entry {
+struct BSResource_StreamerTraits_StreamRequest {
     char pad00[0x30];
-    Entry** slot;  // 30 (where the table holds it)
-    uint64_t key;           // 38
+    BSResource_StreamerTraits_StreamRequest** ppTableSlot;  // 30 (where the table holds it)
+    uint64_t pEntry;           // 38
 };
 
 // An open-addressing table of 0x400 entries (probe: index * 5 + 1).
-struct EntryTable {
-    Entry* slots[0x400];   // 00000
+struct BSResource_Streamer {
+    BSResource_StreamerTraits_StreamRequest* pTableA[0x400];   // 00000
     char pad02000[0xf498];
-    Entry* removed;        // 11498 (tombstone)
-    uint32_t count;                 // 114A0
+    BSResource_StreamerTraits_StreamRequest* pTombstone;        // 11498 (tombstone)
+    uint32_t TableActive;                 // 114A0
 
-    void BSResource_Streamer_TableInsert_BSTSmartPointer(Entry* entry);
+    void BSResource_Streamer_TableInsert_BSTSmartPointer(BSResource_StreamerTraits_StreamRequest* entry);
 };
 
 // Insert `entry` into the first free (empty or removed) slot along its probe sequence.
-void EntryTable::BSResource_Streamer_TableInsert_BSTSmartPointer(Entry* apReq)
+void BSResource_Streamer::BSResource_Streamer_TableInsert_BSTSmartPointer(BSResource_StreamerTraits_StreamRequest* apReq)
 {
-    uint32_t index = static_cast<uint32_t>((apReq->key >> 4) & 0x3ff);
+    uint32_t index = static_cast<uint32_t>((apReq->pEntry >> 4) & 0x3ff);
     uint32_t found = 0x400;
     uint32_t tries = 0x400;
     do
@@ -16315,43 +16315,43 @@ void EntryTable::BSResource_Streamer_TableInsert_BSTSmartPointer(Entry* apReq)
         {
             break;
         }
-        Entry* current = slots[index];
-        if (current == NULL || current == removed)
+        BSResource_StreamerTraits_StreamRequest* current = pTableA[index];
+        if (current == NULL || current == pTombstone)
         {
             found = index;
         }
         index = (index * 5 + 1) & 0x3ff;
         --tries;
     } while (found == 0x400);
-    Entry** slot = &slots[found];
-    apReq->slot = slot;
+    BSResource_StreamerTraits_StreamRequest** slot = &pTableA[found];
+    apReq->ppTableSlot = slot;
     *slot = apReq;
-    ++count;
+    ++TableActive;
 }
 }   // namespace ns_BSResource_Streamer_TableInsert_BSTSmartPointer
 
 // @f4 0x1400f3bc0  bsresource/bsresourcestreamer.h:191
 namespace ns_BSResource_Streamer_TableInsert_NiTexture {
-struct Entry {
+struct BSResource_StreamerTraits_StreamRequest {
     char pad00[0x30];
-    Entry** slot;  // 30 (where the table holds it)
-    uint64_t key;           // 38
+    BSResource_StreamerTraits_StreamRequest** ppTableSlot;  // 30 (where the table holds it)
+    uint64_t pEntry;           // 38
 };
 
 // An open-addressing table of 0x800 entries (probe: index * 5 + 1).
-struct EntryTable {
-    Entry* slots[0x800];   // 00000
+struct BSResource_Streamer {
+    BSResource_StreamerTraits_StreamRequest* pTableA[0x800];   // 00000
     char pad04000[0x1e498];
-    Entry* removed;        // 22498 (tombstone)
-    uint32_t count;                 // 224A0
+    BSResource_StreamerTraits_StreamRequest* pTombstone;        // 22498 (tombstone)
+    uint32_t TableActive;                 // 224A0
 
-    void BSResource_Streamer_TableInsert_NiTexture(Entry* entry);
+    void BSResource_Streamer_TableInsert_NiTexture(BSResource_StreamerTraits_StreamRequest* entry);
 };
 
 // Insert `entry` into the first free (empty or removed) slot along its probe sequence.
-void EntryTable::BSResource_Streamer_TableInsert_NiTexture(Entry* apReq)
+void BSResource_Streamer::BSResource_Streamer_TableInsert_NiTexture(BSResource_StreamerTraits_StreamRequest* apReq)
 {
-    uint32_t index = static_cast<uint32_t>((apReq->key >> 4) & 0x7ff);
+    uint32_t index = static_cast<uint32_t>((apReq->pEntry >> 4) & 0x7ff);
     uint32_t found = 0x800;
     uint32_t tries = 0x800;
     do
@@ -16360,18 +16360,18 @@ void EntryTable::BSResource_Streamer_TableInsert_NiTexture(Entry* apReq)
         {
             break;
         }
-        Entry* current = slots[index];
-        if (current == NULL || current == removed)
+        BSResource_StreamerTraits_StreamRequest* current = pTableA[index];
+        if (current == NULL || current == pTombstone)
         {
             found = index;
         }
         index = (index * 5 + 1) & 0x7ff;
         --tries;
     } while (found == 0x800);
-    Entry** slot = &slots[found];
-    apReq->slot = slot;
+    BSResource_StreamerTraits_StreamRequest** slot = &pTableA[found];
+    apReq->ppTableSlot = slot;
     *slot = apReq;
-    ++count;
+    ++TableActive;
 }
 }   // namespace ns_BSResource_Streamer_TableInsert_NiTexture
 
@@ -16438,32 +16438,32 @@ extern "C" void BSResource_Streamer_TableRemove_BSTSmartPointer(void* param_rcx,
 // @f4 0x1400f3c70  bsresource/bsresourcestreamer.h:211
 namespace ns_BSResource_Streamer_TableRemove_NiTexture {
 // The engine-wide store: the pending value and the number of queued entries.
-struct PendingStoreSmall
+struct BSResource_Streamer
 {
     uint8_t unk0000[0x22498];
-    void* pending;    // 22498
-    uint32_t queued;  // 224A0
+    void* pTombstone;    // 22498
+    uint32_t TableActive;  // 224A0
 };
 
 // Queue entry whose slot at 0x30 receives the store's pending value.
-struct QueuedSlotEntry
+struct BSResource_StreamerTraits_StreamRequest
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void** slot;   // 30
+    uint64_t KeyHigh;
+    uint64_t KeyLow;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t ParentAndBlack;
+    void** ppTableSlot;   // 30
 };
 
 // Hands the store's pending value to the entry's slot, clears the slot and drops
 // the store's queued count.
-void BSResource_Streamer_TableRemove_NiTexture(PendingStoreSmall* store, QueuedSlotEntry* apReq)
+void BSResource_Streamer_TableRemove_NiTexture(BSResource_Streamer* store, BSResource_StreamerTraits_StreamRequest* apReq)
 {
-    *apReq->slot = store->pending;
-    apReq->slot = 0;
-    --store->queued;
+    *apReq->ppTableSlot = store->pTombstone;
+    apReq->ppTableSlot = 0;
+    --store->TableActive;
 }
 }   // namespace ns_BSResource_Streamer_TableRemove_NiTexture
 
@@ -16521,10 +16521,10 @@ extern "C" void BSResource_Streamer_UnscheduleRequest_BSFaceGenDB(Streamer* self
 namespace ns_BSResource_Streamer_UnscheduleRequest_ModelLoader {
 // The owner of the cached tree node: only the cache slot this wrapper touches.
 // src: reasoned name
-struct TreeOwner
+struct BSResource_Streamer
 {
     uint8_t m_auGap00[0x22490];  // 0x00
-    void* m_pCachedNode;         // 0x22490
+    void* pLowest;         // 0x22490
 };
 
 extern "C" void* BSTIntrusiveRBTree_Iterate_NiTexture(void* node);
@@ -16532,10 +16532,10 @@ extern "C" void BSTIntrusiveRBTree_Remove_NiTexture(void* node);
 
 // Refreshes the cached node when it is the one being re-inserted, then inserts
 // the node into its tree.  src: reasoned name
-void BSResource_Streamer_UnscheduleRequest_ModelLoader(TreeOwner* self, void* apReq)
+void BSResource_Streamer_UnscheduleRequest_ModelLoader(BSResource_Streamer* self, void* apReq)
 {
-    if (apReq == self->m_pCachedNode)
-        self->m_pCachedNode = BSTIntrusiveRBTree_Iterate_NiTexture(apReq);
+    if (apReq == self->pLowest)
+        self->pLowest = BSTIntrusiveRBTree_Iterate_NiTexture(apReq);
 
     BSTIntrusiveRBTree_Remove_NiTexture(apReq);
 }
@@ -16658,31 +16658,31 @@ struct FunctionTable
     void (*callback)(void* holder, uint64_t arg);
 };
 
-struct CallbackTarget
+struct Scaleform_SysAllocBase_SingletonSupport_SysAllocContainer
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t flag;
+    uint8_t Initialized;
 };
 
-struct CallbackHolder
+struct Scaleform_SysAllocBase_SingletonSupport
 {
     FunctionTable* table;
-    CallbackTarget* target;
+    Scaleform_SysAllocBase_SingletonSupport_SysAllocContainer* pContainer;
 };
 
 bool Scaleform_SysAlloc_shutdownHeapEngine();
 
-bool Scaleform_SysAllocBase_SingletonSupport_shutdownHeapEngine(CallbackHolder* holder)
+bool Scaleform_SysAllocBase_SingletonSupport_shutdownHeapEngine(Scaleform_SysAllocBase_SingletonSupport* holder)
 {
     bool hasNoLeaks = Scaleform_SysAlloc_shutdownHeapEngine();
-    CallbackTarget* target = holder->target;
+    Scaleform_SysAllocBase_SingletonSupport_SysAllocContainer* target = holder->pContainer;
     if (target != nullptr)
     {
-        target->flag = 0;
+        target->Initialized = 0;
         FunctionTable* table = holder->table;
         table->callback(holder, 0);
-        holder->target = nullptr;
+        holder->pContainer = nullptr;
     }
     return hasNoLeaks;
 }

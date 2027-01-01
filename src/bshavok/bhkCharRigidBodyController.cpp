@@ -146,7 +146,7 @@ extern uint32_t bhkCharacterRigidBody_uiCountS;
 struct bhkCharacterRigidBody
 {
     const void* const* vtable;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     uint32_t unk0C;
     hkReferencedObject* spCharRigidObject_m_pntr;
 };
@@ -187,7 +187,7 @@ struct bhkCharRigidBodyController : CharacterControllerBase, ListenerBase
 
     void Init(const bhkCharRigidBodyControllerCinfo& cinfo);
 
-    bhkCharacterRigidBody rigidBody;
+    bhkCharacterRigidBody CharRigidBody;
     uint64_t unk478;
     bhkCharacterPointCollector collector;
 };
@@ -197,9 +197,9 @@ bhkCharRigidBodyController::bhkCharRigidBodyController(const bhkCharRigidBodyCon
 {
     CharacterControllerBase::vtable = bhkCharRigidBodyController_vftable_bhkCharacterController;
     ListenerBase::vtable = bhkCharRigidBodyController_vftable_hknpCharacterRigidBodyListener;
-    NiObject_ctor(&rigidBody);
-    rigidBody.vtable = bhkCharacterRigidBody_vftable;
-    rigidBody.spCharRigidObject_m_pntr = 0;
+    NiObject_ctor(&CharRigidBody);
+    CharRigidBody.vtable = bhkCharacterRigidBody_vftable;
+    CharRigidBody.spCharRigidObject_m_pntr = 0;
     ++bhkCharacterRigidBody_uiCountS;
     collector.bhkCharacterPointCollector_ctor(0x7fffffff, 0, 0);
     Init(arInfo);
@@ -435,23 +435,23 @@ void bhkCharRigidBodyController::BeforeWholePhysicsUpdate()
 // @f4 0x141dca050  bshavok/bhkCharRigidBodyController.cpp:731
 namespace ns_bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve {
 struct Object;
-struct Object2;
+struct hkMonitorStream_TimerCommand;
 struct bhkCharRigidBodyController;
-struct Object4;
+struct bhkWorld;
 struct hkMemoryAllocator;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8;
+    hkMonitorStream_TimerCommand* m8;
     uint8_t pad10[0x8];
     void* m18;
 };
 
-struct Object2
+struct hkMonitorStream_TimerCommand
 {
-    const char* m0;
-    int m8;
+    const char* m_commandAndMonitor;
+    int m_time0;
     uint8_t padc[0x4];
     unsigned char m10;
 };
@@ -523,16 +523,16 @@ struct bhkCharRigidBodyController
     virtual void FinishMoveImpl();
     virtual void CheckSupportImpl();
     virtual void SetWorldImpl();
-    virtual Object4* GetWorldImpl();
+    virtual bhkWorld* GetWorldImpl();
     uint8_t pad8[0x468];
     hkReferencedObject* CharRigidBody_spCharRigidObject;
     void BetweenPhysicsCollideAndSolve(void* apArg2, void* apArg3);
 };
 
-struct Object4
+struct bhkWorld
 {
     uint8_t pad0[0x60];
-    void* m60;
+    void* spWorldNP;
 };
 
 struct hkMemoryAllocator
@@ -544,11 +544,11 @@ struct hkMemoryAllocator
     virtual void* bufFree(void*, unsigned int);
 };
 
-struct StackObj30
+struct hkArray_hknpCharacterRigidBody_ContactPointInfo
 {
-    void* m0;
-    int m8;
-    unsigned int mc;
+    void* m_data;
+    int m_size;
+    unsigned int m_capacityAndFlags;
 };
 
 extern int hkMonitorStream_m_instance;
@@ -559,43 +559,43 @@ void* hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(void*, void*, void*
 
 void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* arCollideOut, void* apDeferredReleaseColObjs)
 {
-    StackObj30 newContactPointsA;
+    hkArray_hknpCharacterRigidBody_ContactPointInfo newContactPointsA;
     Object* result = (Object*)imp_TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
     {
-        Object2* h = result->m8;
-        result->m8->m0 = "TtbhkCharRigidBodyController-BetweenPhysicsCollideAndSolve";
-        h->m8 = (int)__rdtsc();
-        result->m8 = (Object2*)&h->m10;
+        hkMonitorStream_TimerCommand* h = result->m8;
+        result->m8->m_commandAndMonitor = "TtbhkCharRigidBodyController-BetweenPhysicsCollideAndSolve";
+        h->m_time0 = (int)__rdtsc();
+        result->m8 = (hkMonitorStream_TimerCommand*)&h->m10;
     }
-    Object4* pbhkWorld = GetWorldImpl();
+    bhkWorld* pbhkWorld = GetWorldImpl();
     if (pbhkWorld != 0)
     {
-        void* value9 = pbhkWorld->m60;
-        if (pbhkWorld->m60 != 0)
+        void* value9 = pbhkWorld->spWorldNP;
+        if (pbhkWorld->spWorldNP != 0)
         {
-            void* pnpWorld = pbhkWorld->m60;
+            void* pnpWorld = pbhkWorld->spWorldNP;
             void* value5 = CharRigidBody_spCharRigidObject;
-            newContactPointsA.m0 = 0;
-            newContactPointsA.m8 = 0;
-            newContactPointsA.mc = 0x80000000;
+            newContactPointsA.m_data = 0;
+            newContactPointsA.m_size = 0;
+            newContactPointsA.m_capacityAndFlags = 0x80000000;
             bhkCharRigidBodyController_PostCollide(this, value5, arCollideOut, &newContactPointsA, apDeferredReleaseColObjs);
             hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(value5, pnpWorld, arCollideOut, &newContactPointsA);
-            newContactPointsA.m8 = 0;
-            if ((int)newContactPointsA.mc >= 0)
+            newContactPointsA.m_size = 0;
+            if ((int)newContactPointsA.m_capacityAndFlags >= 0)
             {
                 hkMemoryAllocator* obj = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-                obj->bufFree(newContactPointsA.m0, (newContactPointsA.mc & 0x3fffffff) * 0x40);
+                obj->bufFree(newContactPointsA.m_data, (newContactPointsA.m_capacityAndFlags & 0x3fffffff) * 0x40);
             }
             value9 = pnpWorld;
         }
     }
     if (result->m8 < result->m18)
     {
-        Object2* value10 = result->m8;
-        result->m8->m0 = "Et";
-        value10->m8 = (int)__rdtsc();
-        result->m8 = (Object2*)&value10->m10;
+        hkMonitorStream_TimerCommand* value10 = result->m8;
+        result->m8->m_commandAndMonitor = "Et";
+        value10->m_time0 = (int)__rdtsc();
+        result->m8 = (hkMonitorStream_TimerCommand*)&value10->m10;
     }
 }
 }   // namespace ns_bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve
@@ -606,14 +606,14 @@ class Allocator;
 
 struct ContactPointInfo
 {
-    __m128 unk00;
-    __m128 unk10;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint8_t unk30;
-    uint8_t unk31;
+    __m128 m_contactPoint_m_position;
+    __m128 m_contactPoint_m_separatingNormal;
+    uint32_t m_otherBodyId;
+    uint32_t m_stickyFactor;
+    uint32_t m_characterShapeKey;
+    uint32_t m_otherBodyShapeKey;
+    uint8_t m_contactType;
+    uint8_t m_debugWasOtherBodyRemoved;
 };
 
 struct Object2
@@ -632,9 +632,9 @@ struct Container
 struct ObjectData
 {
     uint8_t DeleteThis[0x2f8];
-    uint32_t flags;
+    uint32_t iFlags;
     uint8_t unk304[0x16c];
-    Container* container;
+    Container* CharRigidBody_spCharRigidObject;
 };
 
 class bhkCharRigidBodyController
@@ -718,31 +718,31 @@ void hkArrayUtil_reserveMore(void*,void*,int);
 
 void bhkCharRigidBodyController::AddDynamicBodyContact(ContactPointInfo* arContact)
 {
-    uint8_t flagBit = (uint8_t)(data.flags >> 17);
+    uint8_t flagBit = (uint8_t)(data.iFlags >> 17);
     if (flagBit & 1)
         return;
-    if (!data.container)
+    if (!data.CharRigidBody_spCharRigidObject)
         return;
     if (!GetWorldImpl())
         return;
     void* context = GetWorldImpl();
     if (!bhkWorld_IsCharacterRegisteredForNextUpdate(context, this))
         return;
-    if (arContact->unk20 == 0x7fffffff)
+    if (arContact->m_otherBodyId == 0x7fffffff)
         return;
-    Object2* array = &data.container->array;
+    Object2* array = &data.CharRigidBody_spCharRigidObject->array;
     if (array->count == (array->capacity & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x40);
     ContactPointInfo* dest = array->items + array->count;
     if (dest) {
-        dest->unk00 = arContact->unk00;
-        dest->unk10 = arContact->unk10;
-        dest->unk20 = arContact->unk20;
-        dest->unk24 = arContact->unk24;
-        dest->unk28 = arContact->unk28;
-        dest->unk2c = arContact->unk2c;
-        dest->unk30 = arContact->unk30;
-        dest->unk31 = arContact->unk31;
+        dest->m_contactPoint_m_position = arContact->m_contactPoint_m_position;
+        dest->m_contactPoint_m_separatingNormal = arContact->m_contactPoint_m_separatingNormal;
+        dest->m_otherBodyId = arContact->m_otherBodyId;
+        dest->m_stickyFactor = arContact->m_stickyFactor;
+        dest->m_characterShapeKey = arContact->m_characterShapeKey;
+        dest->m_otherBodyShapeKey = arContact->m_otherBodyShapeKey;
+        dest->m_contactType = arContact->m_contactType;
+        dest->m_debugWasOtherBodyRemoved = arContact->m_debugWasOtherBodyRemoved;
     }
     ++array->count;
 }
@@ -874,7 +874,7 @@ class bhkCharacterRigidBody
 {
 public:
 	char m_prefix[0x10];
-	hknpBSCharacterRigidBody* pRigidBody;   // 0x10
+	hknpBSCharacterRigidBody* spCharRigidObject;   // 0x10
 };
 
 class bhkCharRigidBodyController : public bhkNPCollisionObject
@@ -913,11 +913,11 @@ void bhkCharRigidBodyController::CreateInstance(bhkWorld& arWorld)
 		pWorld = 0;
 	}
 
-	hknpBSCharacterRigidBody* pBody = CharRigidBody.pRigidBody;
+	hknpBSCharacterRigidBody* pBody = CharRigidBody.spCharRigidObject;
 	pBody->setWorld(bhkNPCollisionObject_AccessWorld(this));
 	int mark;
 	GetMark(&mark);
-	CharRigidBody.pRigidBody->m_mark = mark;
+	CharRigidBody.spCharRigidObject->m_mark = mark;
 	if (pWorld != 0)
 	{
 		if (mode == 0)
@@ -947,7 +947,7 @@ void hknpBSWorld_unmarkForRead(hknpBSWorld* apWorld);
 struct bhkWorld
 {
     uint8_t aucHeader[0x60];
-    hknpBSWorld* pWorld;
+    hknpBSWorld* spWorldNP;
 };
 
 class hknpBSCharacterRigidBody
@@ -1039,7 +1039,7 @@ public:
     virtual void AddToWorld(bhkWorld& arWorld);
 
     uint8_t aucData[0x468];
-    hknpBSCharacterRigidBody* pCharacterRigidBody;
+    hknpBSCharacterRigidBody* CharRigidBody_spCharRigidObject;
 };
 
 hknpBSWorld* bhkNPCollisionObject_AccessWorld(bhkCharRigidBodyController* apController);
@@ -1062,7 +1062,7 @@ struct WorldReadLock
         iMode = kRead;
         if (!bhkAutoWorldMark_UseEmptyMarks)
         {
-            pWorld = apWorld ? apWorld->pWorld : 0;
+            pWorld = apWorld ? apWorld->spWorldNP : 0;
             if (pWorld)
                 hknpBSWorld_markForWrite(pWorld);
         }
@@ -1090,12 +1090,12 @@ void bhkCharRigidBodyController::AddToWorld(bhkWorld& arWorld)
     bhkNPCollisionObject::AddToWorld(&arWorld);
     WorldReadLock lock;
     lock.Enter(&arWorld);
-    hknpBSCharacterRigidBody* characterBody = pCharacterRigidBody;
+    hknpBSCharacterRigidBody* characterBody = CharRigidBody_spCharRigidObject;
     characterBody->setWorld(bhkNPCollisionObject_AccessWorld(this));
     uint32_t filterInfo;
     GetCollisionFilterInfo(filterInfo);
-    pCharacterRigidBody->uiCollisionFilterInfo = filterInfo;
-    pCharacterRigidBody->addWorldSubscriptions();
+    CharRigidBody_spCharRigidObject->uiCollisionFilterInfo = filterInfo;
+    CharRigidBody_spCharRigidObject->addWorldSubscriptions();
     lock.Leave();
 }
 }   // namespace ns_bhkCharRigidBodyController_AddToWorld
@@ -1145,7 +1145,7 @@ public:
     void RemoveFromWorld();
 
     uint8_t baseFields[0x470 - 8];
-    hknpBSCharacterRigidBody* characterRigidBody;
+    hknpBSCharacterRigidBody* CharRigidBody_spCharRigidObject;
 };
 
 // src: PC_PDB_2019 0x141dca720
@@ -1168,7 +1168,7 @@ void bhkCharRigidBodyController::RemoveFromWorld()
     }
 
     bhkNPCollisionObject_RemoveFromWorld(this);
-    hknpBSCharacterRigidBody_removeWorldSubscriptions(characterRigidBody);
+    hknpBSCharacterRigidBody_removeWorldSubscriptions(CharRigidBody_spCharRigidObject);
 
     if (lockedWorld) {
         if (lockMode == 0)
@@ -1198,14 +1198,14 @@ public:
 struct bhkCharacterRigidBodyCinfo
 {
     unsigned char pad0[0x10];
-    unsigned int m_ui10;
-    hknpShape* m_pShape;
+    unsigned int m_collisionFilterInfo;
+    hknpShape* m_shape;
     unsigned char pad1[0x30 - 0x20];
-    hkVector4f m_v30;
+    hkVector4f m_position;
     unsigned char pad1b[0x58 - 0x40];
     float m_staticFriction;
     unsigned char pad2[0x70 - 0x5c];
-    hkVector4f m_v70;
+    hkVector4f m_up;
     float m_maxSlope;
     unsigned char pad3[0x8c - 0x84];
     float m_supportDistance;
@@ -1225,7 +1225,7 @@ class bhkCharacterRigidBody
 public:
     void* m_p0;
     void* m_p8;
-    hknpBSCharacterRigidBody* m_spCharRigidObject;
+    hknpBSCharacterRigidBody* spCharRigidObject;
     void Init(bhkCharacterRigidBodyCinfo const& info);
 };
 
@@ -1324,7 +1324,7 @@ public:
 class bhkCharRigidBodyController : public bhkCharacterController, public hknpCharacterRigidBodyListener
 {
 public:
-    bhkCharacterRigidBody body;
+    bhkCharacterRigidBody CharRigidBody;
 private:
     void Init(bhkCharRigidBodyControllerCinfo& arInfo);
 };
@@ -1336,27 +1336,27 @@ extern "C" hknpBSWorld* bhkNPCollisionObject_AccessWorld(void* obj);
 void bhkCharRigidBodyController::Init(bhkCharRigidBodyControllerCinfo& arInfo)
 {
     static_assert(offsetof(bhkCharRigidBodyController, m_v1d0) == 0x1d0, "controller vector");
-    static_assert(offsetof(bhkCharRigidBodyController, body) == 0x460, "rigid body");
+    static_assert(offsetof(bhkCharRigidBodyController, CharRigidBody) == 0x460, "rigid body");
     bhkCharacterRigidBodyCinfo& rinfo = arInfo.RBInfo;
-    rinfo.m_v70 = m_v1d0;
+    rinfo.m_up = m_v1d0;
     rinfo.m_staticFriction = 4.0f;
     bhkCharacterController::Init(arInfo);
     hknpShape* pShape = GetShape();
-    rinfo.m_ui10 = arInfo.m_ui10;
-    rinfo.m_pShape = pShape;
+    rinfo.m_collisionFilterInfo = arInfo.m_ui10;
+    rinfo.m_shape = pShape;
     rinfo.m_supportDistance = 0.05f;
     rinfo.m_hardSupportDistance = 1.0e-6f;
     rinfo.m_maxSlope = 3.14159265358979323846f / 3.0f;
-    body.Init(rinfo);
+    CharRigidBody.Init(rinfo);
 
     if (arInfo.m_p18)
     {
-        hknpBSCharacterRigidBody* rb = body.m_spCharRigidObject;
+        hknpBSCharacterRigidBody* rb = CharRigidBody.spCharRigidObject;
         hknpBSWorld* world = bhkNPCollisionObject_AccessWorld(this);
         rb->setWorld(world);
         hknpBodyId id;
         GetBodyId(id);
-        body.m_spCharRigidObject->m_bodyId = id.m_id;
+        CharRigidBody.spCharRigidObject->m_bodyId = id.m_id;
     }
 
     float fScale = 0.0f;
@@ -1364,7 +1364,7 @@ void bhkCharRigidBodyController::Init(bhkCharRigidBodyControllerCinfo& arInfo)
     if (bhkWorld_fStepTimeS > 0.0f)
         fScale = 1.0f / bhkWorld_fStepTimeS;
     StepInfo_m_invDeltaTime_m_storage = fScale;
-    SetPosition(arInfo.RBInfo.m_v30, true, true);
+    SetPosition(arInfo.RBInfo.m_position, true, true);
     SetBSReference(0x3e9, this);
 }
 }   // namespace ns_bhkCharRigidBodyController_Init
@@ -1589,12 +1589,12 @@ struct Object3
     void* m598;
 };
 
-struct StackObj20
+struct hknpSetBodyShapeCommand
 {
-    uint16_t m0;
+    uint16_t m_sizePaddedTo16;
     uint16_t m2Parts[2];
-    uint32_t m8;
-    void* m10;
+    uint32_t m_bodyId;
+    void* m_shape;
 };
 
 void* hkPrimaryCommandDispatcher_exec(void*, void*);
@@ -1602,7 +1602,7 @@ void* hkPrimaryCommandDispatcher_exec(void*, void*);
 bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1, void* apShape)
 {
     int tmp;
-    StackObj20 cmd;
+    hknpSetBodyShapeCommand cmd;
     apArg1->GetBodyIdImpl(&tmp);
     if (tmp != 0x7fffffff)
     {
@@ -1611,10 +1611,10 @@ bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1,
         {
             apArg1->GetBodyIdImpl(&tmp);
             Object3* value4 = apArg1->CharRigidBody_spCharRigidObject;
-            cmd.m0 = 0x20;
+            cmd.m_sizePaddedTo16 = 0x20;
             *(uint32_t*)cmd.m2Parts = 0x140100;
-            cmd.m10 = apShape;
-            cmd.m8 = tmp;
+            cmd.m_shape = apShape;
+            cmd.m_bodyId = tmp;
             Object3* value5 = value4;
             if (value4 != 0)
             {
@@ -1718,7 +1718,7 @@ public:
 struct bhkCharacterRigidBody
 {
     char pad00[0x10];
-    hknpCharacterRigidBody* pRigidBody;     // 0x10
+    hknpCharacterRigidBody* spCharRigidObject;     // 0x10
     char pad18[0x20 - 0x18];
 };
 
@@ -1730,7 +1730,7 @@ public:
     virtual void reset();
 
     char pad08[0x3f0 - 0x8];
-    int iWorldValue;                        // 0x3f0
+    int CharBodyId;                        // 0x3f0
     char pad3f4[0x400 - 0x3f4];
     bhkWorld* pWorld;                       // 0x400
     char pad408[0x420 - 0x408];
@@ -1753,23 +1753,23 @@ void bhkCharRigidBodyController::SetWorldImpl(bhkWorld* apNewWorld)
         return;
     if (pcurWorld)
     {
-        if (CharRigidBody.pRigidBody)
-            CharRigidBody.pRigidBody->setListener(0);
+        if (CharRigidBody.spCharRigidObject)
+            CharRigidBody.spCharRigidObject->setListener(0);
         RemoveFromWorld();
     }
     if (apNewWorld)
     {
         AddToWorld(apNewWorld);
         hknpCharacterRigidBodyListener* pListener = this;
-        if (CharRigidBody.pRigidBody)
-            CharRigidBody.pRigidBody->setListener(pListener);
+        if (CharRigidBody.spCharRigidObject)
+            CharRigidBody.spCharRigidObject->setListener(pListener);
     }
     int value;
     GetSlot65(&value);
-    PointCollector.iWorldValue = value;
+    PointCollector.CharBodyId = value;
     PointCollector.pWorld = apNewWorld;
     PointCollector.reset();
-    CharRigidBody.pRigidBody->m_unused70 = 0;
+    CharRigidBody.spCharRigidObject->m_unused70 = 0;
 }
 }   // namespace ns_bhkCharRigidBodyController_SetWorldImpl
 
@@ -1988,7 +1988,7 @@ public:
   virtual struct hknpBodyId GetBodyIdImpl() const;
   virtual struct hknpBody const *GetBodyImpl() const;
   char collisionState[0x20 - sizeof(NiRefObject)];
-  bhkPhysicsSystem *pPhysicsSystem;
+  bhkPhysicsSystem *spSystem;
   char eventState[0x150 - 0x28];
   hkStepInfo StepInfo;
   char velocities[0x1a0 - 0x160];
@@ -2027,7 +2027,7 @@ void bhkCharRigidBodyController::SetPositionImpl(const hkVector4f &arPos,
           GetBody()->m_transform.getRotation(), newCenterOfMassPosition);
       newCenterOfMassPosition.add(hkp);
       hknpMotionId id = GetBody()->m_motionId;
-      const hknpMotion &motion = pPhysicsSystem->getWorld()->getMotion(id);
+      const hknpMotion &motion = spSystem->getWorld()->getMotion(id);
       newLinVel.setSub(newCenterOfMassPosition,
                        motion.m_centerOfMassAndMassFactor);
       newLinVel.mul(hkSimdFloat32(1.0f / fstepTime));
@@ -2729,7 +2729,7 @@ struct bhkCharRigidBodyController
     virtual void GetCurrentCollisionsImpl(void* array) = 0;
 };
 
-struct CollectedObject
+struct hknpBody
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -2739,27 +2739,27 @@ struct CollectedObject
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint32_t unk40;
-    uint32_t layer;
+    uint32_t m_flags;
+    uint32_t m_collisionFilterInfo;
 };
 
-struct ScrapAllocator
+struct BSScrapArray_hknpBody_ptr
 {
-    void* BufferA;
-    CollectedObject** data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    hknpBody** pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct LocalArray
 {
-    ScrapAllocator allocator;
+    BSScrapArray_hknpBody_ptr allocator;
     BSTArrayBase base;
 };
 
 struct Functor
 {
     void* vtable;
-    ScrapAllocator* allocator;
+    BSScrapArray_hknpBody_ptr* allocator;
 };
 
 extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -2767,7 +2767,7 @@ extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 void BSTArrayBase_ctor(BSTArrayBase* array);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* array, const BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
 void BSTArrayBase_dtor(BSTArrayBase* array);
-void BSScrapArrayAllocator_Deallocate(ScrapAllocator* allocator);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_hknpBody_ptr* allocator);
 bool bhkCharacterController_CheckLayerPenetration(uint32_t layer);
 
 // src: PC_PDB_2019 0x141dcba60
@@ -2775,9 +2775,9 @@ bool bhkCharRigidBodyController_CheckPenetrationImpl(bhkCharRigidBodyController*
 {
     bool found = false;
     LocalArray colA;
-    colA.allocator.BufferA = 0;
-    colA.allocator.data = 0;
-    colA.allocator.capacity = 0;
+    colA.allocator.pScrapHeap = 0;
+    colA.allocator.pBuffer = 0;
+    colA.allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&colA.base);
     Functor functor;
     functor.vtable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -2788,10 +2788,10 @@ bool bhkCharRigidBodyController_CheckPenetrationImpl(bhkCharRigidBodyController*
     {
         if (found)
             break;
-        CollectedObject* object = colA.allocator.data[index];
-        found = bhkCharacterController_CheckLayerPenetration(object->layer & 0x7f);
+        hknpBody* object = colA.allocator.pBuffer[index];
+        found = bhkCharacterController_CheckLayerPenetration(object->m_collisionFilterInfo & 0x7f);
     }
-    if (colA.allocator.data)
+    if (colA.allocator.pBuffer)
     {
         BSScrapArrayAllocator_Deallocate(&colA.allocator);
         colA.base.size = 0;
@@ -2838,21 +2838,21 @@ public:
     void RegisterSink(BSTEventSink<Event>* pSink);
     void UnregisterSink(BSTEventSink<Event>* pSink);
 
-    BSSpinLock kLock;
+    BSSpinLock mLock;
     BSTArrayHeapAllocator SinksAllocator;
     BSTArrayBase Sinks;
     char pendingData[0x50 - 0x20];
 };
 
 struct hknpBody {
-    char transform[0x40];
+    char m_transform[0x40];
     unsigned int m_flags;
 };
 
 class bhkWorld {
 public:
     char data[0x60];
-    hknpWorld* pWorld;
+    hknpWorld* spWorldNP;
 };
 
 class bhkCharacterController {
@@ -2948,14 +2948,14 @@ void bhkCharRigidBodyController::SendEventOnNonSupportContactsImpl(BSTEventSink<
         if (abReceiveEvent) {
             NonSupportContactEventSource.RegisterSink(&arSink);
             if ((~(pbody->m_flags >> 7)) & 1) {
-                hknpWorld* pHavokWorld = pbhkWorld->pWorld;
+                hknpWorld* pHavokWorld = pbhkWorld->spWorldNP;
                 pHavokWorld->getEventSignal(hknpEventType::CONTACT_IMPULSE, BodyId()).subscribe(this, &bhkCharRigidBodyController::OnContactImpulseEvent, "NonSupportContact");
                 pHavokWorld->enableBodyFlags(BodyId(), 0x80, hknpWorld::REBUILD_COLLISION_CACHES);
             }
         } else {
             NonSupportContactEventSource.UnregisterSink(&arSink);
             if (NonSupportContactEventSource.Sinks.size == 0 && (pbody->m_flags & 0x80)) {
-                hknpWorld* pHavokWorld = pbhkWorld->pWorld;
+                hknpWorld* pHavokWorld = pbhkWorld->spWorldNP;
                 pHavokWorld->getEventSignal(hknpEventType::CONTACT_IMPULSE, BodyId()).unsubscribe(this, &bhkCharRigidBodyController::OnContactImpulseEvent);
                 pHavokWorld->disableBodyFlags(BodyId(), 0x80, hknpWorld::REBUILD_COLLISION_CACHES);
             }
@@ -3069,13 +3069,13 @@ public:
     virtual void HasPhysicsStepSubscriptionsImpl();
     virtual bool AddPhysicsStepSubscriptionsImpl();
     char pad[0x470 - 8];
-    hknpBSCharacterRigidBody* inner;
+    hknpBSCharacterRigidBody* CharRigidBody_spCharRigidObject;
 };
 
 bool bhkCharRigidBodyController::AddPhysicsStepSubscriptionsImpl()
 {
-    if (!inner->flag) {
-        hknpBSCharacterRigidBody_addWorldSubscriptions(inner);
+    if (!CharRigidBody_spCharRigidObject->flag) {
+        hknpBSCharacterRigidBody_addWorldSubscriptions(CharRigidBody_spCharRigidObject);
         return true;
     }
     return false;
@@ -3258,16 +3258,16 @@ public:
     void CheckStickyCollisions();
 
     uint8_t controllerData[0x42c];
-    uint32_t uiStickyCollisionCount;
-    uint32_t uiStickyGroup;
-    bool bStickyFlag;
-    bool bStickyEnabled;
+    uint32_t iNumCollisions;
+    uint32_t uiStickyCollisionGroup;
+    bool bAllSurfacesStopped;
+    bool bStickyCollisions;
 };
 
 // src: PC_PDB_2019 0x141dcc0a0
 void bhkCharRigidBodyController::CheckStickyCollisions()
 {
-    uiStickyCollisionCount = 0;
+    iNumCollisions = 0;
     CollisionArray colA(20);
     GetCollisions(colA);
     uint32_t count = colA.GetSize();
@@ -3279,13 +3279,13 @@ void bhkCharRigidBodyController::CheckStickyCollisions()
         CollisionFilterInfo info = point->filterInfo;
         if (info.layer == 30)
         {
-            uint32_t group = uiStickyGroup;
+            uint32_t group = uiStickyCollisionGroup;
             if (group == 0 || info.group == group)
-                ++uiStickyCollisionCount;
+                ++iNumCollisions;
         }
     }
 
-    if (bStickyEnabled && uiStickyCollisionCount > 0)
+    if (bStickyCollisions && iNumCollisions > 0)
     {
         hkVector4f impulse;
         float scale = fBS2HkScaleSC_bhkCharRigidBodyController;
@@ -3316,20 +3316,20 @@ int32_t Find_hknpBody(const void* self, const uint64_t* val, uint32_t startIdx) 
 
 // @f4 0x141dccd80  bscore/bstarrayalg.h:220
 struct PointerArray {
-    void* vtbl;
-    const void** items;
+    void* pScrapHeap;
+    const void** pBuffer;
     signed char pad10[8];
-    uint32_t size;
+    uint32_t iSize;
 };
 
 int Find_hknpBody_BSScrapArrayAllocator_hknpBody(PointerArray* array, LookupKey* key)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->size; ++index)
+    for (unsigned int index = 0; index < array->iSize; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->items + index;
+        const void** slot = array->pBuffer + index;
         if (*slot == key->object)
             found = index;
     }
@@ -3374,29 +3374,29 @@ void* hkAllocateStack_hknpCharacterRigidBody_ContactPointInfo(int n)
 namespace ns_hkDeallocateStack_hknpCharacterRigidBody_ContactPointInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct ThreadScrapBlock
+struct hkLifoAllocator
 {
     uint64_t unk00;
-    uint64_t unk08;
-    int32_t maxSize;
+    uint64_t m_impl;
+    int32_t m_slabSize;
     uint32_t unk14;
-    char* top;
-    uint64_t unk20;
-    char* base;
+    char* m_cur;
+    uint64_t m_end;
+    char* m_firstNonLifoEnd;
 };
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-void hkLifoAllocator_slowBlockFree(ThreadScrapBlock* block, void* mem, int size);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* block, void* mem, int size);
 
 void hkDeallocateStack_hknpCharacterRigidBody_ContactPointInfo(void* ptr, int n)
 {
     int size = (n * 64 + 127) & ~127;
-    ThreadScrapBlock* block = (ThreadScrapBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkLifoAllocator* block = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 15) & ~15;
-    if (size <= block->maxSize && (char*)ptr + aligned == block->top && block->base != ptr)
+    if (size <= block->m_slabSize && (char*)ptr + aligned == block->m_cur && block->m_firstNonLifoEnd != ptr)
     {
-        block->top = (char*)ptr;
+        block->m_cur = (char*)ptr;
         return;
     }
     hkLifoAllocator_slowBlockFree(block, ptr, aligned);
@@ -3532,9 +3532,9 @@ void* hkSignal2_unsubscribe_bhkCharRigidBodyController(void* a, void* b, void* o
 namespace ns_BSScrapArray_NiPointer_bhkCharProxyController_ctor_uint {
 class BSScrapArrayAllocator {
 public:
-    const ScrapHeap* vtable;
-    void* owner;
-    uint32_t scratch;
+    const ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct BSScrapArray {
@@ -3549,9 +3549,9 @@ void BSTArrayBase_InitialReserve(void* arrayBase, BSTArrayBase::IAllocatorFuncto
 
 void* BSScrapArray_NiPointer_bhkCharProxyController_ctor_uint(BSScrapArray* array, uint32_t auiReserveSize)
 {
-    array->allocator.vtable = 0;
-    array->allocator.owner = 0;
-    array->allocator.scratch = 0;
+    array->allocator.pScrapHeap = 0;
+    array->allocator.pBuffer = 0;
+    array->allocator.uiAllocSize = 0;
 
     BSTArrayBase_ctor(&array->size);
 
@@ -3736,14 +3736,14 @@ struct ContactPointInfo
 
 struct ScratchSlab;
 
-struct ThreadScratchAllocator
+struct hkLifoAllocator
 {
     void** dispatch;
-    ScratchSlab* activeSlab;
-    int32_t smallAllocationLimit;
-    char* cursor;
-    char* slabLimit;
-    char* slabStart;
+    ScratchSlab* m_impl;
+    int32_t m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 };
 
 struct hkMemoryAllocator
@@ -3758,43 +3758,43 @@ struct hkMemoryAllocator
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-void hkLifoAllocator_slowBlockFree(ThreadScratchAllocator* allocator, char* memory, int32_t bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, char* memory, int32_t bytes);
 
-struct SolverBuffer
+struct hkLocalArray_hknpCharacterRigidBody_ContactPointInfo
 {
-    ContactPointInfo* blocks;
-    int32_t count;
-    int32_t capacityAndFlags;
-    ContactPointInfo* scratchBlocks;
-    int32_t scratchCount;
+    ContactPointInfo* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+    ContactPointInfo* m_localMemory;
+    int32_t m_initialCapacity;
 
     void hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor();
 };
 
-void SolverBuffer::hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor()
+void hkLocalArray_hknpCharacterRigidBody_ContactPointInfo::hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor()
 {
-    ContactPointInfo* scratch = scratchBlocks;
-    if (scratch == blocks)
-        count = 0;
+    ContactPointInfo* scratch = m_localMemory;
+    if (scratch == m_data)
+        m_size = 0;
 
-    const int32_t bytes = (scratchCount * static_cast<int32_t>(sizeof(ContactPointInfo)) + 127) & ~127;
-    ThreadScratchAllocator* allocator = static_cast<ThreadScratchAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    const int32_t bytes = (m_initialCapacity * static_cast<int32_t>(sizeof(ContactPointInfo)) + 127) & ~127;
+    hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     const int32_t alignedBytes = (bytes + 15) & ~15;
     char* memory = reinterpret_cast<char*>(scratch);
-    if (bytes <= allocator->smallAllocationLimit && memory + alignedBytes == allocator->cursor && allocator->slabStart != memory)
-        allocator->cursor = memory;
+    if (bytes <= allocator->m_slabSize && memory + alignedBytes == allocator->m_cur && allocator->m_firstNonLifoEnd != memory)
+        allocator->m_cur = memory;
     else
         hkLifoAllocator_slowBlockFree(allocator, memory, alignedBytes);
 
-    const int32_t capacity = capacityAndFlags;
-    count = 0;
+    const int32_t capacity = m_capacityAndFlags;
+    m_size = 0;
     if (capacity >= 0)
     {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(blocks, (capacity & 0x3fffffff) * sizeof(ContactPointInfo));
+        heap->bufFree(m_data, (capacity & 0x3fffffff) * sizeof(ContactPointInfo));
     }
-    blocks = 0;
-    capacityAndFlags = INT32_MIN;
+    m_data = 0;
+    m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_dtor
 
@@ -4164,8 +4164,8 @@ namespace ns_bhkCharacterRigidBody_GetSimulatedBody {
 
 struct hknpBodyId
 {
-	int m_serialAndIndex;   // 00
-	int value() const { return m_serialAndIndex; }
+	int m_value;   // 00
+	int value() const { return m_value; }
 };
 
 
@@ -4245,7 +4245,7 @@ struct Object5;
 struct bhkCharacterRigidBody
 {
     uint8_t pad0[0x10];
-    Object2* __restrict m10; // +0x10
+    Object2* __restrict spCharRigidObject; // +0x10
     void* GethkLinearVelocity() const;
 };
 
@@ -4285,12 +4285,12 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
 void*bhkCharacterRigidBody::GethkLinearVelocity() const
 {
-    if ((&m10)[0])
+    if ((&spCharRigidObject)[0])
     {
-        Object2* value = (&m10)[0];
-        Object3* value3 = (&m10->m20)[0];
-        auto t3 = (&m10->m10)[0];
-        hknpThreadSafetyCheck_acquireReadAccess(&m10->m20->m690);
+        Object2* value = (&spCharRigidObject)[0];
+        Object3* value3 = (&spCharRigidObject->m20)[0];
+        auto t3 = (&spCharRigidObject->m10)[0];
+        hknpThreadSafetyCheck_acquireReadAccess(&spCharRigidObject->m20->m690);
         Object4* value4 = (Object4*)((uint8_t*)value3->m20 + (((__int64)(t3)) * 144));
         hknpThreadSafetyCheck_releaseReadAccess(&value3->m690);
         Object5* value7;
@@ -4426,14 +4426,14 @@ struct Item {
 };
 
 struct Array {
-    Item* data;
-    int size;
+    Item* m_data;
+    int m_size;
 };
 
 // Returns the end of the array of 0x40-byte items (the address just past its last item).
 Item* hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_end(const Array* array)
 {
-    return array->data + array->size;
+    return array->m_data + array->m_size;
 }
 
 // @f4 0x141dcd9c0  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBodyListener.h:31
@@ -4460,8 +4460,8 @@ namespace ns_hknpCharacterRigidBody_getSimulatedBody {
 
 struct hknpBodyId
 {
-    int m_serialAndIndex;
-    int value() const { return m_serialAndIndex; }
+    int m_value;
+    int value() const { return m_value; }
 };
 
 class hknpBodyManager
@@ -4573,16 +4573,16 @@ void hknpCharacterRigidBodyListener_onPostSolve() {
 // @f4 0x141dcdaa0  bshavok/bhkCharacterRigidBody.h:61
 namespace ns_hknpBSCharacterRigidBody_setBodyId {
 // src: PC_PDB_2019 0x141dcdaa0  void hknpBSCharacterRigidBody::setBodyId(hknpBodyId aBodyId)
-struct hknpBSCharacterRigidBody_setBodyId
+struct hknpBSCharacterRigidBody
 {
     uint8_t pad0[0x10];   // 0x00
-    int value;                // 0x10
+    int m_bodyId;                // 0x10
     void set(int v);
 };
 
-void hknpBSCharacterRigidBody_setBodyId::set(int aBodyId)
+void hknpBSCharacterRigidBody::set(int aBodyId)
 {
-    value = aBodyId;
+    m_bodyId = aBodyId;
 }
 }   // namespace ns_hknpBSCharacterRigidBody_setBodyId
 
@@ -4861,7 +4861,7 @@ class hkContactPoint
 public:
     void setNormalOnly(const hkVector4f& normal);
     uint8_t unknown000[0x10];
-    __m128 normal;
+    __m128 m_separatingNormal;
 };
 
 void hkContactPoint::setNormalOnly(const hkVector4f& normal)
@@ -4874,25 +4874,25 @@ void hkContactPoint::setNormalOnly(const hkVector4f& normal)
 
 // @f4 0x141dcdae0  Havok/common/base/container/localarray/hklocalarray.h:48
 namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_wasReallocated {
-struct Object;
-struct Object2;
+struct hkLocalArray_hknpCharacterRigidBody_ContactPointInfo;
+struct hkBool;
 
-struct Object
+struct hkLocalArray_hknpCharacterRigidBody_ContactPointInfo
 {
-    void* m0; // +0x0
+    void* m_data; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* m_localMemory; // +0x10
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_wasReallocated(Object* apArg1, Object2* apArg2)
+hkBool* hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_wasReallocated(hkLocalArray_hknpCharacterRigidBody_ContactPointInfo* apArg1, hkBool* apArg2)
 {
-    apArg2->m0 = (apArg1->m10 != apArg1->m0);
+    apArg2->m_bool = (apArg1->m_localMemory != apArg1->m_data);
     return apArg2;
 }
 }   // namespace ns_hkLocalArray_hknpCharacterRigidBody_ContactPointInfo_wasReallocated

@@ -29,18 +29,18 @@ class IPromptMenuRequest : public PromptRequestReferenceCount
 public:
     IPromptMenuRequest();
     virtual ~IPromptMenuRequest();
-    void* title;
-    void* message;
-    float timeout;
-    bool active;
+    void* strPromptInput;
+    void* strPromptMessage;
+    float MessageDurationSecs;
+    bool bUseHeldInput;
 };
 // src: RTTI IPromptMenuRequest identifies the initialized request interface.
 IPromptMenuRequest::IPromptMenuRequest()
 {
-    BSFixedString_ctor(&title);
-    BSFixedStringCS_ctor(&message);
-    timeout = fPrompt_DurationSecs_uValue_str;
-    active = false;
+    BSFixedString_ctor(&strPromptInput);
+    BSFixedStringCS_ctor(&strPromptMessage);
+    MessageDurationSecs = fPrompt_DurationSecs_uValue_str;
+    bUseHeldInput = false;
 }
 
 // @f4 0x140ba8af0  game/interface/menus/PromptMenu.cpp:34
@@ -262,21 +262,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -289,12 +289,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_36(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_36(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_36
 
@@ -361,7 +361,7 @@ void PromptMenuData_dtor(char* self)
 // @f4 0x140ba9b40  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    RefObject* pPtr;
 
     RefPtr* BSTSmartPointer_operator_assign_IPromptMenuRequest(RefObject* other);
 };
@@ -369,11 +369,11 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_IPromptMenuRequest(RefObject* other)
 {
-    RefObject* old = object;
+    RefObject* old = pPtr;
     if (other != old) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        pPtr = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }
@@ -390,7 +390,7 @@ struct IPromptMenuRequest
     uint8_t pad8[0x8];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    unsigned char m18; // +0x18
+    void* strPromptMessage; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -404,7 +404,7 @@ void* BSFixedStringCS_dtor(void*, int);
 void* IPromptMenuRequest_scalar_deleting_dtor(IPromptMenuRequest* apArg1, int apArg2)
 {
     apArg1->m0 = IPromptMenuRequest_vftable;
-    BSFixedStringCS_dtor(&apArg1->m18, apArg2);
+    BSFixedStringCS_dtor(&apArg1->strPromptMessage, apArg2);
     BSFixedString_dtor(&apArg1->m10);
     if ((apArg2 & 1) != 0)
     {
@@ -496,7 +496,7 @@ extern "C" void BSFixedStringCS_ctor_2(void* dst, const void* src);
 extern "C" void BSFixedString_ctor_2(void* dst, const void* src);
 
 struct StrA {
-    uint64_t val;
+    uint64_t pData;
     void CopyFrom(const StrA& o) { BSFixedStringCS_ctor_2(this, &o); }
 };
 struct StrB {
@@ -507,37 +507,37 @@ struct StrB {
 struct EvData {
     StrA a;
     StrB b;
-    bool bValid;
+    bool OptionalValue_hasValue;
     uint8_t f11;
     uint16_t f12;
     uint32_t f14;
-    uint8_t bFlag;
+    uint8_t EventReceived;
     uint8_t f19;
     uint16_t f1a;
     uint32_t f1c;
 
-    EvData() : bValid(false) {}
-    EvData(const EvData& o) : bValid(false) {
-        if (o.bValid) {
+    EvData() : OptionalValue_hasValue(false) {}
+    EvData(const EvData& o) : OptionalValue_hasValue(false) {
+        if (o.OptionalValue_hasValue) {
             a.CopyFrom(o.a);
             b.CopyFrom(o.b);
-            bValid = true;
+            OptionalValue_hasValue = true;
         }
-        bFlag = o.bFlag;
+        EventReceived = o.EventReceived;
     }
 };
 
 struct Sink {
     uint64_t vft;
-    EvData data;
-    mutable BSSpinLock lock;
+    EvData EventDataStruct;
+    mutable BSSpinLock DataLock;
 
     EvData CopyEventData() const;
 };
 
 EvData Sink::CopyEventData() const {
-    BSAutoLock<BSSpinLock> guard(lock);
-    return data;
+    BSAutoLock<BSSpinLock> guard(DataLock);
+    return EventDataStruct;
 }
 
 // @f4 0x140ba9e50  bscore/BSTValueEvent.h:256
@@ -568,19 +568,19 @@ public:
 // src: reasoned name. An object with a latch byte at +0x20 under its spin lock at +0x28.
 struct LockedLatch_28_20 {
     char unk000[0x20];
-    bool latch;  // 20
+    bool EventDataStruct_EventReceived;  // 20
     char unk021[0x7];
-    BSSpinLock lock;  // 28
+    BSSpinLock DataLock;  // 28
 };
 
 // src: reasoned name (one instance of a template). Under the lock, reads the latch and clears it when the mode is 1;
 // returns what it was.
 bool BSTValueEventSink_SaveLoadMessageStringEvent_GetEventReceived(LockedLatch_28_20* owner, int32_t mode)
 {
-    BSAutoSpinLock locker(&owner->lock);
-    bool latched = owner->latch;
+    BSAutoSpinLock locker(&owner->DataLock);
+    bool latched = owner->EventDataStruct_EventReceived;
     if (mode == 1) {
-        owner->latch = false;
+        owner->EventDataStruct_EventReceived = false;
     }
     return latched;
 }

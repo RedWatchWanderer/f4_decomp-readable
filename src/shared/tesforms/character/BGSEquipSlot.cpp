@@ -98,7 +98,7 @@ struct BGSEquipSlot {
     uint32_t iFormFlags;
     uint32_t iFormID;
     void* unk18;
-    EquipSlotArray parentSlots;
+    EquipSlotArray ParentSlotA;
 
     void BGSEquipSlot_dtor();
 };
@@ -108,7 +108,7 @@ struct BGSEquipSlot {
 void BGSEquipSlot::BGSEquipSlot_dtor()
 {
     vtable = BGSEquipSlot_vftable;
-    EquipSlotArray& slots = parentSlots;
+    EquipSlotArray& slots = ParentSlotA;
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x62;
     slots.Clear();
@@ -132,12 +132,12 @@ struct EquipSlotFunctorB { uint8_t dummy; };
 
 extern int BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(BGSEquipSlot* apSlot, const EquipSlotFunctorB* apFunctorB, const EquipSlotFunctorA* apFunctorA);
 
-struct EquipSlotArray
+struct BSTArray_BGSEquipSlot_ptr
 {
-    BGSEquipSlot** data;
-    uint32_t capacity;
+    BGSEquipSlot** pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t size;
+    uint32_t iSize;
 
     struct const_iterator
     {
@@ -150,12 +150,12 @@ struct EquipSlotArray
 
     const_iterator begin() const
     {
-        return const_iterator(size == 0 ? 0 : data);
+        return const_iterator(iSize == 0 ? 0 : pBuffer);
     }
 
     const_iterator end() const
     {
-        return const_iterator(size == 0 ? 0 : data + size);
+        return const_iterator(iSize == 0 ? 0 : pBuffer + iSize);
     }
 };
 
@@ -164,16 +164,16 @@ class BGSEquipSlot
 {
 public:
     uint8_t pad00[0x20];
-    EquipSlotArray ParentSlotA;
+    BSTArray_BGSEquipSlot_ptr ParentSlotA;
     unsigned int uiFlags;
     ActorValueInfo* pConditionActorValue;
 
     int ForEachBaseSlot(const EquipSlotFunctorB& arFunctorB, const EquipSlotFunctorA& arFunctorA)
     {
-        if (ParentSlotA.size != 0)
+        if (ParentSlotA.iSize != 0)
         {
             int result = 1;
-            for (EquipSlotArray::const_iterator pit = ParentSlotA.begin(), pend = ParentSlotA.end(); pit != pend; ++pit)
+            for (BSTArray_BGSEquipSlot_ptr::const_iterator pit = ParentSlotA.begin(), pend = ParentSlotA.end(); pit != pend; ++pit)
             {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(*pit, &arFunctorB, &arFunctorA);
                 if (result != 1)
@@ -190,15 +190,15 @@ public:
 struct TESDataHandler
 {
     uint8_t pad00[0xc08];
-    EquipSlotArray equipSlots;
+    BSTArray_BGSEquipSlot_ptr equipSlots;
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 void BGSEquipSlot::InitEquipSlots()
 {
-    const EquipSlotArray& slots = BSTSingletonSDMBase_pinstanceS_TESDataHandler->equipSlots;
-    for (EquipSlotArray::const_iterator it = slots.begin(), endIt = slots.end(); it != endIt; ++it)
+    const BSTArray_BGSEquipSlot_ptr& slots = BSTSingletonSDMBase_pinstanceS_TESDataHandler->equipSlots;
+    for (BSTArray_BGSEquipSlot_ptr::const_iterator it = slots.begin(), endIt = slots.end(); it != endIt; ++it)
     {
         BGSEquipSlot* pSlot = *it;
         if (!pSlot)
@@ -233,14 +233,14 @@ public:
     void InitializeData();   // InitializeData (src: CommonLibF4 TESForms.h, TESForm slot 07)
 
     unsigned char unknown020[0x18];          // parentSlots
-    uint32_t flags;                          // 038
-    ActorValueInfo* conditionActorValue;     // 040
+    uint32_t uiFlags;                          // 038
+    ActorValueInfo* pConditionActorValue;     // 040
 };
 
 void BGSEquipSlot::InitializeData()
 {
-    flags = 0;
-    conditionActorValue = 0;
+    uiFlags = 0;
+    pConditionActorValue = 0;
 }
 }   // namespace ns_BGSEquipSlot_InitializeData
 
@@ -276,19 +276,19 @@ public:
     bool UsesSlot(const BGSEquipSlot* apSlot, bool abCheckFlags) const
     {
         bool bUses = false;
-        if (apSlot && !(abCheckFlags && (iFlags & FLAG_USE_ALL_PARENTS)))
+        if (apSlot && !(abCheckFlags && (uiFlags & FLAG_USE_ALL_PARENTS)))
         {
             if (this == apSlot)
                 return true;
-            for (unsigned int i = 0; !bUses && i < kParentSlots.GetSize(); ++i)
-                bUses = kParentSlots[i]->UsesSlot(apSlot, abCheckFlags);
+            for (unsigned int i = 0; !bUses && i < ParentSlotA.GetSize(); ++i)
+                bUses = ParentSlotA[i]->UsesSlot(apSlot, abCheckFlags);
         }
         return bUses;
     }
 
     char cData00[0x20];
-    SlotArray<BGSEquipSlot*> kParentSlots;   // 0x20
-    unsigned int iFlags;                     // 0x38
+    SlotArray<BGSEquipSlot*> ParentSlotA;   // 0x20
+    unsigned int uiFlags;                     // 0x38
 };
 
 // Whether the two slots overlap: one uses the other, or one of this slot's parents conflicts with it.
@@ -302,11 +302,11 @@ bool BGSEquipSlot::CheckForSlotConflict(const BGSEquipSlot* apCheckSlot) const
             bConflict = true;
         else
         {
-            const unsigned int uiCount = kParentSlots.GetSize();
+            const unsigned int uiCount = ParentSlotA.GetSize();
             for (unsigned int i = 0; !bConflict && i < uiCount; ++i)
             {
                 const unsigned __int64 uiSlot = i;   // Q14: the index goes through a 64-bit copy, which gives the game's register choice
-                bConflict = kParentSlots.GetData()[uiSlot]->CheckForSlotConflict(apCheckSlot);
+                bConflict = ParentSlotA.GetData()[uiSlot]->CheckForSlotConflict(apCheckSlot);
             }
         }
     }
@@ -326,9 +326,9 @@ public:
 
 class BGSEquipSlot : public TESForm {
     enum { kParentsOptional = 1 << 1 };
-    BSTArray<BGSEquipSlot*> parentSlots;
-    uint32_t flags;
-    bool ParentsOptional() const { return (flags & kParentsOptional) != 0; }
+    BSTArray<BGSEquipSlot*> ParentSlotA;
+    uint32_t uiFlags;
+    bool ParentsOptional() const { return (uiFlags & kParentsOptional) != 0; }
 public:
     bool UsesSlot(const BGSEquipSlot* slot, bool skipOptional) const;
 };
@@ -341,9 +341,9 @@ bool BGSEquipSlot::UsesSlot(const BGSEquipSlot* apCheckSlot, bool abIgnoreOption
         if (this == apCheckSlot) {
             found = true;
         } else {
-            const uint32_t count = parentSlots.size;
+            const uint32_t count = ParentSlotA.size;
             for (uint32_t i = 0; !found && i < count; ++i)
-                found = parentSlots[i]->UsesSlot(apCheckSlot, abIgnoreOptional);
+                found = ParentSlotA[i]->UsesSlot(apCheckSlot, abIgnoreOptional);
         }
     }
     return found;
@@ -568,8 +568,8 @@ struct SlotFlag
 // captures of the visitor: the result slot and the remaining index
 struct BaseSlotFunctor
 {
-    BGSEquipSlot** ppequipSlot;
-    unsigned int* puicurrentSlotIndex;
+    BGSEquipSlot** pequipSlot;
+    unsigned int* uicurrentSlotIndex;
 };
 
 // recursive visit of one parent slot
@@ -580,7 +580,7 @@ class BGSEquipSlot
 {
 public:
     char pad00[0x20];
-    EquipSlotArray parentSlots;
+    EquipSlotArray ParentSlotA;
     unsigned int uiFlags;
     ActorValueInfo* pConditionActorValue;
 
@@ -588,10 +588,10 @@ public:
 
     int ForEachBaseSlot(SlotFlag& arFlag, BaseSlotFunctor& arFunctor)
     {
-        if (!parentSlots.empty())
+        if (!ParentSlotA.empty())
         {
-            BGSEquipSlot** it = parentSlots.begin();
-            BGSEquipSlot** itEnd = parentSlots.end();
+            BGSEquipSlot** it = ParentSlotA.begin();
+            BGSEquipSlot** itEnd = ParentSlotA.end();
             for (; it != itEnd; ++it)
             {
                 if (BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(*it, arFlag, arFunctor) != BSContainer::Continue)
@@ -601,7 +601,7 @@ public:
             }
             return 1;
         }
-        *arFunctor.ppequipSlot = (*arFunctor.puicurrentSlotIndex == 0) ? this : 0;
+        *arFunctor.pequipSlot = (*arFunctor.uicurrentSlotIndex == 0) ? this : 0;
         return 1;
     }
 };
@@ -611,8 +611,8 @@ BGSEquipSlot* BGSEquipSlot::BGSEquipSlot_GetBaseSlot(unsigned int auiSlotIndex)
     BGSEquipSlot* pequipSlot = 0;
     unsigned int uicurrentSlotIndex = auiSlotIndex;
     BaseSlotFunctor functor;
-    functor.ppequipSlot = &pequipSlot;
-    functor.puicurrentSlotIndex = &uicurrentSlotIndex;
+    functor.pequipSlot = &pequipSlot;
+    functor.uicurrentSlotIndex = &uicurrentSlotIndex;
     SlotFlag flag = SlotFlag();
     ForEachBaseSlot(flag, functor);
     return pequipSlot;
@@ -625,7 +625,7 @@ struct BGSEquipSlot;
 
 struct LeafCounter
 {
-    uint32_t* count;  // 00
+    uint32_t* uicount;  // 00
 };
 
 struct NodeArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -655,7 +655,7 @@ inline int VisitLeaves(BGSEquipSlot* node, const LeafFilter& filter, LeafCounter
 {
     int result = 1;
     if (node->ParentSlotA.size == 0 || (node->uiFlags & 1))
-        ++*counter.count;
+        ++*counter.uicount;
     else
     {
         for (BGSEquipSlot* child : node->ParentSlotA)
@@ -688,15 +688,15 @@ enum ForEachResult
 
 class BGSEquipSlot;
 
-struct EquipSlotArray
+struct BSTArray_BGSEquipSlot_ptr
 {
-    BGSEquipSlot** pData;
+    BGSEquipSlot** pBuffer;
     uint8_t pad8[0x8];
-    unsigned int uiSize;
+    unsigned int iSize;
 
-    bool empty() const { return uiSize == 0; }
-    BGSEquipSlot** begin() const { return empty() ? 0 : pData; }
-    BGSEquipSlot** end() const { return empty() ? 0 : pData + uiSize; }
+    bool empty() const { return iSize == 0; }
+    BGSEquipSlot** begin() const { return empty() ? 0 : pBuffer; }
+    BGSEquipSlot** end() const { return empty() ? 0 : pBuffer + iSize; }
 };
 
 struct SlotFlag
@@ -706,8 +706,8 @@ struct SlotFlag
 
 struct BaseSlotIndexFunctor
 {
-    unsigned int* puiIndex;
-    const BGSEquipSlot** ppEquipSlot;
+    unsigned int* uiindex;
+    const BGSEquipSlot** apEquipSlot;
 };
 
 extern "C" ForEachResult BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(const BGSEquipSlot* apSlot, SlotFlag& arFlag, BaseSlotIndexFunctor& arFunctor);
@@ -716,14 +716,14 @@ class BGSEquipSlot
 {
 public:
     uint8_t pad00[0x20];
-    EquipSlotArray ParentSlotA;
+    BSTArray_BGSEquipSlot_ptr ParentSlotA;
     unsigned int uiFlags;
 
     unsigned int BGSEquipSlot_GetSlotIndex(const BGSEquipSlot* apEquipSlot) const;
 
     ForEachResult ForEachBaseSlot(SlotFlag& arFlag, BaseSlotIndexFunctor& arFunctor) const
     {
-        if (ParentSlotA.uiSize != 0 && (uiFlags & 1) == 0)
+        if (ParentSlotA.iSize != 0 && (uiFlags & 1) == 0)
         {
             ForEachResult eResult = kContinue;
             BGSEquipSlot** it = ParentSlotA.begin();
@@ -738,8 +738,8 @@ public:
             }
             return eResult;
         }
-        arFunctor.puiIndex[0] = arFunctor.puiIndex[0] + 1;
-        return this == *arFunctor.ppEquipSlot ? kStop : kContinue;
+        arFunctor.uiindex[0] = arFunctor.uiindex[0] + 1;
+        return this == *arFunctor.apEquipSlot ? kStop : kContinue;
     }
 };
 
@@ -747,8 +747,8 @@ unsigned int BGSEquipSlot::BGSEquipSlot_GetSlotIndex(const BGSEquipSlot* apEquip
 {
     unsigned int uiindex = 0;
     BaseSlotIndexFunctor kFunctor;
-    kFunctor.puiIndex = &uiindex;
-    kFunctor.ppEquipSlot = &apEquipSlot;
+    kFunctor.uiindex = &uiindex;
+    kFunctor.apEquipSlot = &apEquipSlot;
     SlotFlag kFlag = SlotFlag();
     if (ForEachBaseSlot(kFlag, kFunctor) == kStop)
     {
@@ -764,7 +764,7 @@ namespace BSContainer {enum ForEachResult {Stop,Continue};}
 class BGSEquipSlot;
 struct SlotTraversalCheck {};
 struct SlotIndexVisitor {
- const BGSEquipSlot*& result;unsigned int& remaining;
+ const BGSEquipSlot*& pequipSlot;unsigned int& uicurrentSlotIndex;
 };
 BSContainer::ForEachResult BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475(const BGSEquipSlot*,const SlotTraversalCheck&,const SlotIndexVisitor&);
 template<class T>class BSTArray {
@@ -785,7 +785,7 @@ public:
    for(BGSEquipSlot** it=ParentSlotA.begin(),**last=ParentSlotA.end();it!=last;++it) {
     if(BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475(*it,check,visitor)!=BSContainer::Continue)break;
    }
-  } else visitor.result=visitor.remaining--==0?this:0;
+  } else visitor.pequipSlot=visitor.uicurrentSlotIndex--==0?this:0;
  }
 
 };
@@ -844,7 +844,7 @@ public:
     uint64_t SourceFiles_pArray;
     uint64_t field10;
     uint64_t field18;
-    SlotArray ParentSlots;
+    SlotArray ParentSlotA;
     uint32_t uiFlags;
 
     bool GetFlag4() const { return (bool)((uiFlags >> 2) & 1); }
@@ -859,7 +859,7 @@ public:
     BSContainer::ForEachResult ForEachParent(F& f) const
     {
         BSContainer::ForEachResult result = BSContainer::kContinue;
-        for (BGSEquipSlot** it = ParentSlots.begin(), **e = ParentSlots.end(); it != e; ++it)
+        for (BGSEquipSlot** it = ParentSlotA.begin(), **e = ParentSlotA.end(); it != e; ++it)
         {
             result = f(*it);
             if (result != BSContainer::kContinue)
@@ -888,7 +888,7 @@ BSContainer::ForEachResult Lambda::BGSEquipSlot_lambda_5ff2689f_operator_call(BG
     ParentSlotFunctor parentFunc = {};
     BaseSlotFunctor baseFunc = {};
     BSContainer::ForEachResult result;
-    if (apForm->ParentSlots.uiSize)
+    if (apForm->ParentSlotA.uiSize)
     {
         Inner f = { &baseFunc, &parentFunc };
         result = apForm->ForEachParent(f);
@@ -1117,13 +1117,13 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_12567d3f_lambda_abbd6c58(BGSEquipSl
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6 {
 struct BGSEquipSlot;
 
-struct NodeArray {
-    BGSEquipSlot** data;
+struct BSTArray_BGSEquipSlot_ptr {
+    BGSEquipSlot** pBuffer;
     uint64_t capacity;
-    uint32_t size;
+    uint32_t iSize;
 
-    BGSEquipSlot** begin() { return size == 0 ? 0 : data; }
-    BGSEquipSlot** end() { BGSEquipSlot** p = 0; if (size) p = data + size; return p; }
+    BGSEquipSlot** begin() { return iSize == 0 ? 0 : pBuffer; }
+    BGSEquipSlot** end() { BGSEquipSlot** p = 0; if (iSize) p = pBuffer + iSize; return p; }
 };
 
 struct BGSEquipSlot {
@@ -1131,7 +1131,7 @@ struct BGSEquipSlot {
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    NodeArray ParentSlotA;
+    BSTArray_BGSEquipSlot_ptr ParentSlotA;
     uint32_t uiFlags;
     uint32_t pad;
 
@@ -1140,7 +1140,7 @@ struct BGSEquipSlot {
 
 int BGSEquipSlot::BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(void* arCheckSlotFunctor, int** arFunctor)
 {
-    if (ParentSlotA.size != 0) {
+    if (ParentSlotA.iSize != 0) {
         int result = 1;
         BGSEquipSlot** it = ParentSlotA.begin();
         BGSEquipSlot** last = ParentSlotA.end();
@@ -1205,8 +1205,8 @@ struct BGSEquipSlot
 
 struct Selection
 {
-    BGSEquipSlot** selected;
-    uint32_t* remaining;
+    BGSEquipSlot** pequipSlot;
+    uint32_t* uicurrentSlotIndex;
 };
 
 struct TraversalFilter;
@@ -1230,10 +1230,10 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(BGSEquipSl
     }
     else
     {
-        if ((*arFunctor->remaining)-- != 0)
+        if ((*arFunctor->uicurrentSlotIndex)-- != 0)
             node = 0;
-        *arFunctor->selected = node;
-        result = *arFunctor->selected == 0 ? 1 : 0;
+        *arFunctor->pequipSlot = node;
+        result = *arFunctor->pequipSlot == 0 ? 1 : 0;
     }
     return result;
 }
@@ -1244,11 +1244,11 @@ namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_916b2bc9 {
 struct BGSEquipSlot;
 enum VisitResult { Stop, Continue };
 struct CountSlot {
-    unsigned int& count;
-    const BGSEquipSlot* const& target;
+    unsigned int& uiindex;
+    const BGSEquipSlot* const& apEquipSlot;
     VisitResult operator()(const BGSEquipSlot* slot) const {
-        ++count;
-        return slot == target ? Stop : Continue;
+        ++uiindex;
+        return slot == apEquipSlot ? Stop : Continue;
     }
 };
 struct AlwaysVisit { bool operator()(const BGSEquipSlot*) const { return true; } };
@@ -1301,12 +1301,12 @@ enum ForEachResult : int
 
 struct BGSEquipSlot;
 
-struct SlotArray
+struct BSTArray_BGSEquipSlot_ptr
 {
-    BGSEquipSlot** pData;
-    uint32_t uiCapacity;
+    BGSEquipSlot** pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
-    uint32_t uiSize;
+    uint32_t iSize;
     uint32_t unk14;
 };
 
@@ -1318,7 +1318,7 @@ struct BGSEquipSlot
     TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
-    SlotArray ParentSlotA;
+    BSTArray_BGSEquipSlot_ptr ParentSlotA;
     uint32_t uiFlags;
     ActorValueInfo* pConditionActorValue;
     ForEachResult ForEachBaseSlot(void const* apFunctor) const;
@@ -1334,17 +1334,17 @@ ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe(BGSEq
 ForEachResult BGSEquipSlot::ForEachBaseSlot(void const* arFunctor) const
 {
     Functor kFunctor = {};
-    if (ParentSlotA.uiSize != 0)
+    if (ParentSlotA.iSize != 0)
     {
-        const SlotArray* pArray = &ParentSlotA;
+        const BSTArray_BGSEquipSlot_ptr* pArray = &ParentSlotA;
         ForEachResult eResult = kContinue;
         BGSEquipSlot* const* pBegin = 0;
-        if (pArray->uiSize)
-            pBegin = pArray->pData;
+        if (pArray->iSize)
+            pBegin = pArray->pBuffer;
         BGSEquipSlot* const* pIter = pBegin;
         BGSEquipSlot* const* pLast = 0;
-        if (pArray->uiSize)
-            pLast = pArray->pData + pArray->uiSize;
+        if (pArray->iSize)
+            pLast = pArray->pBuffer + pArray->iSize;
         BGSEquipSlot* const* pEnd = pLast;
         for (; pIter != pEnd; ++pIter)
         {
@@ -1371,12 +1371,12 @@ enum ForEachResult
 
 struct BGSEquipSlot;
 
-struct SlotArray
+struct BSTArray_BGSEquipSlot_ptr
 {
-    BGSEquipSlot** pData;
-    uint32_t uiCapacity;
+    BGSEquipSlot** pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
-    uint32_t uiSize;
+    uint32_t iSize;
     uint32_t unk14;
 };
 
@@ -1384,7 +1384,7 @@ class ActorValueInfo;
 struct BGSEquipSlot
 {
     uint8_t pad00[0x20];
-    SlotArray ParentSlotA;
+    BSTArray_BGSEquipSlot_ptr ParentSlotA;
     uint32_t uiFlags;
     ActorValueInfo* pConditionActorValue;
     ForEachResult ForEachBaseSlot(const lambda_ca0843d6* apFunctor) const;
@@ -1400,17 +1400,17 @@ ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_66cf6537_lambda_ca0843d6(BGSEq
 ForEachResult BGSEquipSlot::ForEachBaseSlot(const lambda_ca0843d6* arFunctor) const
 {
     Functor kFunctor = {};
-    if (ParentSlotA.uiSize != 0)
+    if (ParentSlotA.iSize != 0)
     {
-        const SlotArray* pArray = &ParentSlotA;
+        const BSTArray_BGSEquipSlot_ptr* pArray = &ParentSlotA;
         ForEachResult eResult = kContinue;
         BGSEquipSlot* const* pBegin = 0;
-        if (pArray->uiSize)
-            pBegin = pArray->pData;
+        if (pArray->iSize)
+            pBegin = pArray->pBuffer;
         BGSEquipSlot* const* pIter = pBegin;
         BGSEquipSlot* const* pLast = 0;
-        if (pArray->uiSize)
-            pLast = pArray->pData + pArray->uiSize;
+        if (pArray->iSize)
+            pLast = pArray->pBuffer + pArray->iSize;
         BGSEquipSlot* const* pEnd = pLast;
         for (; pIter != pEnd; ++pIter)
         {
@@ -1449,13 +1449,13 @@ struct CheckSlotFunctor
 
 struct CountBaseSlotFunctor
 {
-    uint32_t& uiCount;
-    const BGSEquipSlot* const& pTargetSlot;
+    uint32_t& uiindex;
+    const BGSEquipSlot* const& apEquipSlot;
 
     BSContainer::ForEachResult operator()(const BGSEquipSlot* apSlot) const
     {
-        ++uiCount;
-        return (apSlot != pTargetSlot) ? BSContainer::kContinue : BSContainer::kStop;
+        ++uiindex;
+        return (apSlot != apEquipSlot) ? BSContainer::kContinue : BSContainer::kStop;
     }
 };
 
@@ -1522,22 +1522,22 @@ BSContainer::ForEachResult BGSEquipSlot::ForEachBaseSlot(const CheckSlotFunctor&
 namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_f27a9df2_lambda_c9b743fe {
 struct BGSEquipSlot;
 
-struct NodeArray
+struct BSTArray_BGSEquipSlot_ptr
 {
-    BGSEquipSlot** data;          // 0x00
-    uint32_t capacity;              // 0x08
+    BGSEquipSlot** pBuffer;          // 0x00
+    uint32_t iAllocSize;              // 0x08
     uint32_t pad0C;
-    uint32_t size;                  // 0x10
+    uint32_t iSize;                  // 0x10
 
-    bool empty() const { return size == 0; }
-    BGSEquipSlot** begin() { return size == 0 ? 0 : data; }
-    BGSEquipSlot** end() { return size == 0 ? 0 : data + size; }
+    bool empty() const { return iSize == 0; }
+    BGSEquipSlot** begin() { return iSize == 0 ? 0 : pBuffer; }
+    BGSEquipSlot** end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
 struct BGSEquipSlot
 {
     char pad00[0x20];
-    NodeArray ParentSlotA;   // 0x20
+    BSTArray_BGSEquipSlot_ptr ParentSlotA;   // 0x20
     uint32_t uiFlags;                 // 0x38
 
     bool IsFlag4() const { return (uiFlags >> 2) & 1; }
@@ -1646,7 +1646,7 @@ struct BGSEquipSlot
 
 struct CountLeaves
 {
-    uint32_t* count;
+    uint32_t* uicount;
 };
 
 enum VisitResult
@@ -1674,7 +1674,7 @@ VisitResult BGSEquipSlot_ForEachSlot_lambda_53fb3933(BGSEquipSlot* element, Coun
         }
         return result;
     }
-    ++*arFunctor.count;
+    ++*arFunctor.uicount;
     return kContinue;
 }
 }   // namespace ns_BGSEquipSlot_ForEachSlot_lambda_53fb3933
@@ -1683,14 +1683,14 @@ VisitResult BGSEquipSlot_ForEachSlot_lambda_53fb3933(BGSEquipSlot* element, Coun
 namespace ns_BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933 {
 struct BGSEquipSlot;
 
-struct NodeArray {
-    BGSEquipSlot** data;
-    uint32_t capacity;
+struct BSTArray_BGSEquipSlot_ptr {
+    BGSEquipSlot** pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 
-    BGSEquipSlot** begin() { return size == 0 ? 0 : data; }
-    BGSEquipSlot** end() { BGSEquipSlot** p = 0; if (size) p = data + size; return p; }
+    BGSEquipSlot** begin() { return iSize == 0 ? 0 : pBuffer; }
+    BGSEquipSlot** end() { BGSEquipSlot** p = 0; if (iSize) p = pBuffer + iSize; return p; }
 };
 
 struct BGSEquipSlot {
@@ -1698,7 +1698,7 @@ struct BGSEquipSlot {
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    NodeArray children;
+    BSTArray_BGSEquipSlot_ptr ParentSlotA;
     uint8_t flags;
 
     int BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(void* context, int** counter);
@@ -1706,13 +1706,13 @@ struct BGSEquipSlot {
 
 int BGSEquipSlot::BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(void* arCheckSlotFunctor, int** arFunctor)
 {
-    if (children.size == 0 || (flags & 1)) {
+    if (ParentSlotA.iSize == 0 || (flags & 1)) {
         ++**arFunctor;
         return BSContainer::Continue;
     }
     int result = 1;
-    BGSEquipSlot** it = children.begin();
-    BGSEquipSlot** last = children.end();
+    BGSEquipSlot** it = ParentSlotA.begin();
+    BGSEquipSlot** last = ParentSlotA.end();
     while (it != last) {
         result = (*it)->BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(arCheckSlotFunctor, arFunctor);
         if (result != 1)
@@ -1747,8 +1747,8 @@ struct BGSEquipSlot {
 
 // State carried down the walk: the output node and remaining count.
 struct WalkState {
-    BGSEquipSlot** ppFirst;       // +0x00
-    uint32_t* pCount;     // +0x08
+    BGSEquipSlot** pequipSlot;       // +0x00
+    uint32_t* uicurrentSlotIndex;     // +0x08
 };
 
 // Walks the node and, depth first, every child under it.
@@ -1764,11 +1764,11 @@ uint32_t BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475(BGSEquipSlot* 
         return result;
     }
 
-    if ((*arFunctor->pCount)-- != 0)
+    if ((*arFunctor->uicurrentSlotIndex)-- != 0)
         node = 0;
 
-    *arFunctor->ppFirst = node;
-    return *arFunctor->ppFirst == 0;
+    *arFunctor->pequipSlot = node;
+    return *arFunctor->pequipSlot == 0;
 }
 }   // namespace ns_BGSEquipSlot_ForEachSlot_lambda_ad2d04db_lambda_d85b8475
 
@@ -1795,8 +1795,8 @@ struct BGSEquipSlot {
 // State carried down the walk: nodes visited so far, and the node the walk
 // started from.
 struct WalkState {
-    uint32_t* pCount;     // +0x00
-    BGSEquipSlot** ppFirst;       // +0x08
+    uint32_t* uiindex;     // +0x00
+    BGSEquipSlot** apEquipSlot;       // +0x08
 };
 
 // Walks the node and, depth first, every child under it.  Returns 1 when the
@@ -1812,8 +1812,8 @@ uint32_t BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641(BGSEquipSlot* 
         }
         return result;
     }
-    ++*arFunctor->pCount;
-    return node != *arFunctor->ppFirst;
+    ++*arFunctor->uiindex;
+    return node != *arFunctor->apEquipSlot;
 }
 }   // namespace ns_BGSEquipSlot_ForEachSlot_lambda_c73ec290_lambda_de18f641
 
@@ -1860,9 +1860,9 @@ Obj* BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x140565b00  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSEquipSlot_124_ctor {
 // The form factory built here.  src: RTTI (ConcreteFormFactory<BGSEquipSlot,0x3fc>)
-struct FormFactory {
+struct ConcreteFormFactory_BGSEquipSlot_124 {
     void* vtable;   // +0x00
-    void* form;     // +0x08
+    void* pName;     // +0x08
 };
 
 // ConcreteFormFactory<BGSEquipSlot,0x3fc> vtable.  src: RTTI
@@ -1871,9 +1871,9 @@ extern "C" void* ConcreteFormFactory_BGSEquipSlot_124_vftable[];
 void IFormFactory_RegisterFormFactory(char kind, void* self);
 
 // Builds the equip-slot form factory.  src: reasoned name
-FormFactory* ConcreteFormFactory_BGSEquipSlot_124_ctor(FormFactory* self, void* apName)
+ConcreteFormFactory_BGSEquipSlot_124* ConcreteFormFactory_BGSEquipSlot_124_ctor(ConcreteFormFactory_BGSEquipSlot_124* self, void* apName)
 {
-    self->form = apName;
+    self->pName = apName;
     self->vtable = ConcreteFormFactory_BGSEquipSlot_124_vftable;
     IFormFactory_RegisterFormFactory(0x7c, self);
     return self;
@@ -2031,13 +2031,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSEquipSlot, kEQUP>*)
 
 // @f4 0x140565e60  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSEquipSlot_124_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSEquipSlot_124 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSEquipSlot_124_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSEquipSlot_124_GetFormName(ConcreteFormFactory_BGSEquipSlot_124* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSEquipSlot_124_GetFormName
 
@@ -2064,13 +2064,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSEquipSlotObjectFactory*)
 
 // @f4 0x140565e80  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSEquipSlot_124_81_5 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectName(ConcreteObjectFormFactory_BGSEquipSlot_124_81_5* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_GetObjectName
 

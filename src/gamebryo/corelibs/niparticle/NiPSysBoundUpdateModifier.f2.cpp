@@ -372,7 +372,7 @@ bool NiPSysBoundUpdateModifier::Update(float fTime, NiPSysData *pkData, NiPoint3
 namespace ns_NiPSysBoundUpdateModifier_UpdateMeshBounds {
 extern const NiPoint3 NiPoint3_ZERO;
 struct NiBound {
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   union {
     float radius;
     int radiusBits;
@@ -380,61 +380,61 @@ struct NiBound {
 
   void Merge(const NiBound &other);
 };
-struct ParticleMesh {
+struct NiAVObject {
   char sceneData[0xb0];
-  NiBound worldBound;
+  NiBound m_kWorldBound;
 };
-struct NiNode : ParticleMesh {
+struct NiNode : NiAVObject {
   char nodeData[0x128 - 0xc0];
-  ParticleMesh **m_kChildren_m_pBase;
+  NiAVObject **m_kChildren_m_pBase;
 };
 struct NiMeshPSysData {
   char objectFields[0x12];
-  unsigned short capacity, active;
+  unsigned short m_usVertices, m_usActive;
   char particleFields[0x48 - 0x16];
-  float *radii, *m_pfSizes;
+  float *m_pfRadii, *m_pfSizes;
   char meshFields[0xb0 - 0x58];
   NiNode *m_spParticleMeshes;
 };
 struct NiPSysBoundUpdateModifier {
   char modifierData[0x30];
-  short updateSkip;
-  unsigned short updateIndex;
-  NiBound *bounds;
+  short m_sUpdateSkip;
+  unsigned short m_usUpdateCount;
+  NiBound *m_pkSkipBounds;
   void SetUpdateSkip(short);
   void UpdateMeshBounds(float, const NiMeshPSysData &data);
 };
 void NiPSysBoundUpdateModifier::UpdateMeshBounds(float,
                                               const NiMeshPSysData &pkMeshData) {
-  unsigned short active = pkMeshData.active;
+  unsigned short active = pkMeshData.m_usActive;
   NiNode *pkContainer = pkMeshData.m_spParticleMeshes;
-  if (updateSkip == -1)
-    SetUpdateSkip(static_cast<short>(pkMeshData.capacity / 20 + 1));
+  if (m_sUpdateSkip == -1)
+    SetUpdateSkip(static_cast<short>(pkMeshData.m_usVertices / 20 + 1));
   int requested = active / 20 + 1;
-  int capped = updateSkip < requested ? updateSkip : requested;
+  int capped = m_sUpdateSkip < requested ? m_sUpdateSkip : requested;
   int stride = capped > 1 ? capped : 1;
-  NiBound kTotal = pkContainer->m_kChildren_m_pBase[0]->worldBound;
-  for (unsigned short index = updateIndex; index < active;
+  NiBound kTotal = pkContainer->m_kChildren_m_pBase[0]->m_kWorldBound;
+  for (unsigned short index = m_usUpdateCount; index < active;
        index += static_cast<unsigned short>(stride)) {
-    kTotal.Merge(pkContainer->m_kChildren_m_pBase[index]->worldBound);
+    kTotal.Merge(pkContainer->m_kChildren_m_pBase[index]->m_kWorldBound);
   }
-  bounds[updateIndex].center = kTotal.center;
-  bounds[updateIndex].radius = kTotal.radius;
-  for (int index = stride; index < updateSkip; ++index) {
-    bounds[index].center = NiPoint3_ZERO;
-    bounds[index].radius = 0;
+  m_pkSkipBounds[m_usUpdateCount].m_kCenter = kTotal.m_kCenter;
+  m_pkSkipBounds[m_usUpdateCount].radius = kTotal.radius;
+  for (int index = stride; index < m_sUpdateSkip; ++index) {
+    m_pkSkipBounds[index].m_kCenter = NiPoint3_ZERO;
+    m_pkSkipBounds[index].radius = 0;
   }
   for (int index = 1; index < stride; ++index) {
-    if (bounds[index].radius != 0.0f)
-      kTotal.Merge(bounds[index]);
+    if (m_pkSkipBounds[index].radius != 0.0f)
+      kTotal.Merge(m_pkSkipBounds[index]);
   }
   float radius = kTotal.radius;
   if (radius == 0.0f)
-    radius = pkMeshData.radii[0] * pkMeshData.m_pfSizes[0];
-  pkContainer->worldBound.center = kTotal.center;
-  pkContainer->worldBound.radius = radius;
-  if (++updateIndex >= stride)
-    updateIndex = 0;
+    radius = pkMeshData.m_pfRadii[0] * pkMeshData.m_pfSizes[0];
+  pkContainer->m_kWorldBound.m_kCenter = kTotal.m_kCenter;
+  pkContainer->m_kWorldBound.radius = radius;
+  if (++m_usUpdateCount >= stride)
+    m_usUpdateCount = 0;
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_UpdateMeshBounds
 

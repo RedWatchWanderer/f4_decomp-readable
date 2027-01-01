@@ -26,11 +26,11 @@ struct MemoryContext {
 class TESFile {
 public:
     char fileState[0x2b0];
-    unsigned short formVersion;
+    unsigned short m_currentform_sFormVersion;
     char chunkHeader[6];
-    unsigned uiChunkSize;  // 0x2b8
-    unsigned uiChunkHeaderOffset;
-    unsigned uiCurrentFileOffset;  // 0x2c0
+    unsigned m_actualChunkSize;  // 0x2b8
+    unsigned m_filesize;
+    unsigned m_fileoffset;  // 0x2c0
 };
 class TESNPC : public TESForm {
 };
@@ -66,18 +66,18 @@ extern bool TESFile_NextChunk(TESFile* self);                               // T
 
 struct UniqueNPCData {
     TESNPC* pNPC;
-    unsigned uiRefID;
+    unsigned iRefID;
     BGSLocation* pEditorLoc;
 };
 struct SpecialRefData {
-    BGSLocationRefType* pRefType;
-    unsigned uiRefID;
-    unsigned uiParentSpaceID;
+    BGSLocationRefType* pType;
+    unsigned RefData_iRefID;
+    unsigned RefData_iParentSpaceID;
     unsigned uiCellKey;
 };
 struct UnloadedRefData {
-    unsigned uiRefID;
-    unsigned uiParentSpaceID;
+    unsigned iRefID;
+    unsigned iParentSpaceID;
     unsigned uiCellKey;
 };
 template <class T> inline void RemoveIndex(BSTArray<T, BSTArrayHeapAllocator>& entries, unsigned i)
@@ -108,9 +108,9 @@ extern void AllocateSufficient_UnloadedRefData_BSTArrayHeapAllocator(BSTArray<Un
 struct EnableParentEntry { unsigned refID, parentID; unsigned char flags; };
 struct EnableParentData {
     EnableParentData() {}
-    EnableParentData(const EnableParentData& rhs) : hParent(rhs.hParent), cFlags(rhs.cFlags) {}
+    EnableParentData(const EnableParentData& rhs) : hParent(rhs.hParent), bInverse(rhs.bInverse) {}
     ObjectRefHandle hParent;
-    unsigned char cFlags;
+    unsigned char bInverse;
 };
 // The scatter table stores its entries pointer at +0x20.
 template <class V> struct BSTHashMapUInt {
@@ -139,12 +139,12 @@ extern bool BSTScatterTableKernel_SetAt_bool_NoOpPreviousValueFunctor(BSTHashMap
                           const bool& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler);
 extern void BSTScatterTableBase_Rehash_uint_bool(BSTHashMapUInt<bool>* self);
 struct ParentEntry {
-    unsigned key;
-    EnableParentData value;
-    ParentEntry* next;
+    unsigned Key;
+    EnableParentData Value;
+    ParentEntry* pNext;
 
     ParentEntry(ParentEntry* apNext, const unsigned& aKey, const EnableParentData& aValue)
-        : key(aKey), value(aValue), next(apNext) {}
+        : Key(aKey), Value(aValue), pNext(apNext) {}
 };
 extern ParentEntry* BSTScatterTableKernel_GetNewEntry_EnableParentData(BSTHashMapUInt<EnableParentData>* self, ParentEntry* apTable);
 
@@ -157,35 +157,35 @@ bool BSTScatterTableKernel_SetAt_BGSLocation_EnableParentData_NoOpPreviousValueF
     bool inserted = false;
     if (apTable) {
         ParentEntry* target = &apTable[auiHashValue & size_t(self->uiSize - 1)];
-        if (!target->next) {
+        if (!target->pNext) {
             new (target) ParentEntry(static_cast<ParentEntry*>(self->pSentinel), aKey, aValue);
             --self->uiFreeCount;
             inserted = true;
         } else {
             ParentEntry* iter = target;
             do {
-                if (iter->key == aKey) {
-                    iter->value.hParent = aValue.hParent;
-                    iter->value.cFlags = aValue.cFlags;
+                if (iter->Key == aKey) {
+                    iter->Value.hParent = aValue.hParent;
+                    iter->Value.bInverse = aValue.bInverse;
                     inserted = true;
                     break;
                 }
-                iter = iter->next;
+                iter = iter->pNext;
             } while (iter != self->pSentinel);
             if (!inserted) {
                 ParentEntry* fresh = BSTScatterTableKernel_GetNewEntry_EnableParentData(self, apTable);
                 if (fresh) {
                     unsigned hash;
-                    BSCRC32_GenerateCRC_2(hash, target->key, 0);
+                    BSCRC32_GenerateCRC_2(hash, target->Key, 0);
                     ParentEntry* home = &apTable[hash & size_t(self->uiSize - 1)];
                     if (target == home) {
-                        new (fresh) ParentEntry(target->next, aKey, aValue);
-                        target->next = fresh;
+                        new (fresh) ParentEntry(target->pNext, aKey, aValue);
+                        target->pNext = fresh;
                     } else {
-                        while (home->next != target)
-                            home = home->next;
+                        while (home->pNext != target)
+                            home = home->pNext;
                         memcpy_s(fresh, sizeof(*fresh), target, sizeof(*target));
-                        home->next = fresh;
+                        home->pNext = fresh;
                         new (target) ParentEntry(static_cast<ParentEntry*>(self->pSentinel), aKey, aValue);
                     }
                     inserted = true;
@@ -217,7 +217,7 @@ struct BSTSetUInt {
 // BSTScatterTableBase<unsigned, unsigned, BSTSetKeyValuePolicy>::SetAtImpl
 extern bool BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTSetUInt* self, const unsigned int& aKey, const unsigned int& aValue);
 struct OverrideData {
-    BSTArray<UnloadedRefData, BSTArrayHeapAllocator> AddedData;
+    BSTArray<UnloadedRefData, BSTArrayHeapAllocator> AddedDataA;
     char removed[0x8];
     BSTSetUInt RemovedData;
 };
@@ -267,14 +267,14 @@ bool BGSLocation::Load(TESFile* apFile)
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
     if (apFile == TESForm_GetOwnerMaster(this))
-        uiFileOffset = apFile->uiCurrentFileOffset;
+        uiFileOffset = apFile->m_fileoffset;
     while (int chunk = TESFile_GetTESChunk(apFile)) {
         switch (chunk) {
         case 'DIDE': {
             MemoryContext editorContext(0x62);
-            MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+            MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
             char* buf = static_cast<char*>(scrap.pPtr);
-            TESFile_GetChunkData_uint(apFile, buf, apFile->uiChunkSize);
+            TESFile_GetChunkData_uint(apFile, buf, apFile->m_actualChunkSize);
             SetFormEditorID(buf);
             break;
         }
@@ -336,7 +336,7 @@ bool BGSLocation::Load(TESFile* apFile)
         case 'NUCA':
         case 'NUCL': {
             auto& entries = UniqueNPCsA;
-            unsigned uiCount = apFile->uiChunkSize / 12;
+            unsigned uiCount = apFile->m_actualChunkSize / 12;
             UniqueNPCData* data = static_cast<UniqueNPCData*>(
                 ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), uiCount * sizeof(UniqueNPCData), 8));
             TESFile_GetChunkDataStructArrayStream_UniqueNPCData(apFile, data, uiCount);
@@ -349,7 +349,7 @@ bool BGSLocation::Load(TESFile* apFile)
                     data[i].pNPC = dynamic_cast<TESNPC*>(TESForm_GetFormByNumericID(uitempint));
                 }
                 if (data[i].pNPC) {
-                    TESForm_AddCompileIndex(data[i].uiRefID, apFile);
+                    TESForm_AddCompileIndex(data[i].iRefID, apFile);
                     BSTArray_UniqueNPCData_BSTArrayHeapAllocator_Add(&entries, data[i]);
                 }
             }
@@ -357,7 +357,7 @@ bool BGSLocation::Load(TESFile* apFile)
             break;
         }
         case 'NUCR': {
-            unsigned uiBytes = apFile->uiChunkSize;
+            unsigned uiBytes = apFile->m_actualChunkSize;
             unsigned uiCount = uiBytes >> 2;
             MemoryManager::AutoScrapBuffer scrap(uiBytes, 8);
             unsigned* buf = static_cast<unsigned*>(scrap.pPtr);
@@ -385,21 +385,21 @@ bool BGSLocation::Load(TESFile* apFile)
         case 'RSCA':
         case 'RSCL': {
             auto& entries = SpecialRefsA;
-            unsigned uiCount = apFile->uiChunkSize >> 4;
+            unsigned uiCount = apFile->m_actualChunkSize >> 4;
             SpecialRefData* data = static_cast<SpecialRefData*>(
                 ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), uiCount * sizeof(SpecialRefData), 8));
             TESFile_GetChunkDataStructArrayStream_SpecialRefData(apFile, data, uiCount);
             AllocateSufficient(entries, uiCount);
             for (unsigned i = 0; i < uiCount; ++i) {
                 uitempint = 0;
-                uitempint = *reinterpret_cast<unsigned*>(&data[i].pRefType);
+                uitempint = *reinterpret_cast<unsigned*>(&data[i].pType);
                 if (uitempint) {
                     TESForm_AddCompileIndex(uitempint, TESForm_GetFile(this, -1));
-                    data[i].pRefType = dynamic_cast<BGSLocationRefType*>(TESForm_GetFormByNumericID(uitempint));
+                    data[i].pType = dynamic_cast<BGSLocationRefType*>(TESForm_GetFormByNumericID(uitempint));
                 }
-                if (data[i].pRefType) {
-                    TESForm_AddCompileIndex(data[i].uiParentSpaceID, apFile);
-                    TESForm_AddCompileIndex(data[i].uiRefID, apFile);
+                if (data[i].pType) {
+                    TESForm_AddCompileIndex(data[i].RefData_iParentSpaceID, apFile);
+                    TESForm_AddCompileIndex(data[i].RefData_iRefID, apFile);
                     BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(&entries, data[i]);
                 }
             }
@@ -407,7 +407,7 @@ bool BGSLocation::Load(TESFile* apFile)
             break;
         }
         case 'RSCR': {
-            unsigned uiBytes = apFile->uiChunkSize;
+            unsigned uiBytes = apFile->m_actualChunkSize;
             unsigned uiCount = uiBytes >> 2;
             MemoryManager::AutoScrapBuffer scrap(uiBytes, 8);
             unsigned* buf = static_cast<unsigned*>(scrap.pPtr);
@@ -415,7 +415,7 @@ bool BGSLocation::Load(TESFile* apFile)
             for (unsigned i = 0; i < uiCount; ++i) {
                 TESForm_AddCompileIndex(buf[i], apFile);
                 for (unsigned j = 0; j < SpecialRefsA.size; ++j) {
-                    if (static_cast<SpecialRefData*>(SpecialRefsA.data)[j].uiRefID == buf[i]) {
+                    if (static_cast<SpecialRefData*>(SpecialRefsA.data)[j].RefData_iRefID == buf[i]) {
                         RemoveIndex(SpecialRefsA, j);
                         break;
                     }
@@ -425,7 +425,7 @@ bool BGSLocation::Load(TESFile* apFile)
         }
         case 'CECA':
         case 'CECL': {
-            unsigned uiCount = apFile->uiChunkSize >> 2;
+            unsigned uiCount = apFile->m_actualChunkSize >> 2;
             if (uiCount > 1) {
                 unsigned* buffer =
                     static_cast<unsigned*>(ScrapHeap_Allocate(MemoryManager_Instance().GetThreadScrapHeap(), uiCount * sizeof(unsigned), 8));
@@ -441,9 +441,9 @@ bool BGSLocation::Load(TESFile* apFile)
             break;
         }
         case 'CECR': {
-            unsigned uiCount = apFile->uiChunkSize >> 2;
+            unsigned uiCount = apFile->m_actualChunkSize >> 2;
             if (uiCount > 1) {
-                MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+                MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
                 unsigned* buffer = static_cast<unsigned*>(scrap.pPtr);
                 TESFile_GetChunkData_uint(apFile, buffer, uiCount * 4);
                 TESForm_AddCompileIndex(buffer[0], apFile);
@@ -457,7 +457,7 @@ bool BGSLocation::Load(TESFile* apFile)
         }
         case 'DICA':
         case 'DICL': {
-            unsigned uiCount = apFile->uiChunkSize >> 2;
+            unsigned uiCount = apFile->m_actualChunkSize >> 2;
             unsigned* buffer =
                 static_cast<unsigned*>(ScrapHeap_Allocate(MemoryManager_Instance().GetThreadScrapHeap(), uiCount * sizeof(unsigned), 8));
             TESFile_GetChunkData_uint(apFile, buffer, uiCount * 4);
@@ -474,7 +474,7 @@ bool BGSLocation::Load(TESFile* apFile)
         }
         case 'PECA':
         case 'PECL': {
-            unsigned uiCount = static_cast<unsigned>(apFile->uiChunkSize / 12ui64);
+            unsigned uiCount = static_cast<unsigned>(apFile->m_actualChunkSize / 12ui64);
             EnableParentEntry* buffer = static_cast<EnableParentEntry*>(
                 ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), uiCount * 12ui64, 8));
             TESFile_GetChunkData_uint(apFile, buffer, uiCount * 12);
@@ -489,7 +489,7 @@ bool BGSLocation::Load(TESFile* apFile)
                         EnableParentData data;
                         ObjectRefHandle handle;
                         data.hParent = *TESObjectREFR_GetHandle(pParent->IsReference(), &handle);
-                        data.cFlags = current->flags;
+                        data.bInverse = current->flags;
                         BGSLocation_EnableParentMap_at_8.Insert(current->refID, data);
                     }
                 }
@@ -503,7 +503,7 @@ bool BGSLocation::Load(TESFile* apFile)
                 pOverrideData = pMem ? OverrideData_ctor(pMem) : 0;
             }
             OverrideData* pData = pOverrideData;
-            unsigned uiCount = apFile->uiChunkSize >> 2;
+            unsigned uiCount = apFile->m_actualChunkSize >> 2;
             if (uiCount) {
                 MemoryManager::AutoScrapBuffer scrap(uiCount * sizeof(unsigned), 8);
                 unsigned* buf = static_cast<unsigned*>(scrap.pPtr);
@@ -521,16 +521,16 @@ bool BGSLocation::Load(TESFile* apFile)
                 pOverrideData = pMem ? OverrideData_ctor(pMem) : 0;
             }
             OverrideData* pData = pOverrideData;
-            unsigned uiCount = static_cast<unsigned>(apFile->uiChunkSize / sizeof(UnloadedRefData));
+            unsigned uiCount = static_cast<unsigned>(apFile->m_actualChunkSize / sizeof(UnloadedRefData));
             if (uiCount) {
                 MemoryManager::AutoScrapBuffer scrap(uiCount * sizeof(UnloadedRefData), 8);
                 UnloadedRefData* buf = static_cast<UnloadedRefData*>(scrap.pPtr);
                 TESFile_GetChunkData_uint(apFile, buf, uiCount * sizeof(UnloadedRefData));
-                AllocateSufficient_UnloadedRefData_BSTArrayHeapAllocator(pData->AddedData, uiCount);
+                AllocateSufficient_UnloadedRefData_BSTArrayHeapAllocator(pData->AddedDataA, uiCount);
                 for (unsigned i = 0; i < uiCount; ++i) {
-                    TESForm_AddCompileIndex(buf[i].uiRefID, apFile);
-                    TESForm_AddCompileIndex(buf[i].uiParentSpaceID, apFile);
-                    BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add(&pData->AddedData, buf[i]);
+                    TESForm_AddCompileIndex(buf[i].iRefID, apFile);
+                    TESForm_AddCompileIndex(buf[i].iParentSpaceID, apFile);
+                    BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add(&pData->AddedDataA, buf[i]);
                 }
             }
             break;

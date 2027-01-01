@@ -71,12 +71,12 @@ public:
     float fDistance;            // +0x20
     unsigned short usUserData;  // +0x24
     unsigned char ucGoalIndex;  // +0x26
-    unsigned char ucFlags;      // +0x27
+    unsigned char Flags;      // +0x27
 
     CombatNavmeshSearchNode() {}
     CombatNavmeshSearchNode(const BSFastNavmeshTriLocation& arLocation, bool abPreferred)
     {
-        ucFlags = abPreferred ? FLAG_PREFERRED : 0;
+        Flags = abPreferred ? FLAG_PREFERRED : 0;
         pNavmesh = arLocation.pNavmesh;
         iTriangle = arLocation.iTriangle;
         Location = arLocation.Location;
@@ -249,12 +249,12 @@ public:
     float fDistance;            // +0x20
     unsigned short usUserData;  // +0x24
     unsigned char ucGoalIndex;  // +0x26
-    unsigned char ucFlags;      // +0x27
+    unsigned char Flags;      // +0x27
 
     CombatNavmeshSearchNode() {}
     CombatNavmeshSearchNode(const BSFastNavmeshTriLocation& arLocation, bool abPreferred)
     {
-        ucFlags = abPreferred ? FLAG_PREFERRED : 0;
+        Flags = abPreferred ? FLAG_PREFERRED : 0;
         pNavmesh = arLocation.pNavmesh;
         iTriangle = arLocation.iTriangle;
         Location = arLocation.Location;

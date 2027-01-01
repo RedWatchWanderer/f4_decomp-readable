@@ -59,50 +59,50 @@ bool TrackSelectedFormCategories(void*, FormTrackingRecord* const& aHandle)
 
 // @f4 0x140c59000  game/magic/CureEffect.cpp:40
 namespace ns_CureEffect_ctor_MagicSystem {
-struct Object;
+struct CureEffect;
 
-struct Object
+struct CureEffect
 {
 	void** pVtable;
 	char pad08[0x90];
-	unsigned int u98;
-	unsigned int u9c;
+	unsigned int eSpellType;
+	unsigned int eArchetypeID;
 };
 
 extern void* CureEffect_vftable[];
 void ActiveEffect_ctor();
 
-Object* CureEffect_ctor_MagicSystem(Object* apThis, void*, void*, void*, unsigned int aeSpellType)
+CureEffect* CureEffect_ctor_MagicSystem(CureEffect* apThis, void*, void*, void*, unsigned int aeSpellType)
 {
 	ActiveEffect_ctor();
 	apThis->pVtable = CureEffect_vftable;
-	apThis->u9c = 0xffffffff;
-	apThis->u98 = (unsigned int)aeSpellType;
+	apThis->eArchetypeID = 0xffffffff;
+	apThis->eSpellType = (unsigned int)aeSpellType;
 	return apThis;
 }
 }   // namespace ns_CureEffect_ctor_MagicSystem
 
 // @f4 0x140c59040  game/magic/CureEffect.cpp:51
 namespace ns_CureEffect_ctor_EffectArchetypes {
-struct Object;
+struct CureEffect;
 
-struct Object
+struct CureEffect
 {
 	void** pVtable;
 	char pad08[0x90];
-	unsigned int u98;
-	unsigned int u9c;
+	unsigned int eSpellType;
+	unsigned int eArchetypeID;
 };
 
 extern void* CureEffect_vftable[];
 void ActiveEffect_ctor();
 
-Object* CureEffect_ctor_EffectArchetypes(Object* apThis, void*, void*, void*, unsigned int aeArchetype)
+CureEffect* CureEffect_ctor_EffectArchetypes(CureEffect* apThis, void*, void*, void*, unsigned int aeArchetype)
 {
 	ActiveEffect_ctor();
 	apThis->pVtable = CureEffect_vftable;
-	apThis->u98 = 0;
-	apThis->u9c = (unsigned int)aeArchetype;
+	apThis->eSpellType = 0;
+	apThis->eArchetypeID = (unsigned int)aeArchetype;
 	return apThis;
 }
 }   // namespace ns_CureEffect_ctor_EffectArchetypes

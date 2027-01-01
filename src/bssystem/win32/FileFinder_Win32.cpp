@@ -52,25 +52,25 @@ struct _FILETIME
     uint32_t dwHighDateTime;
 };
 
-struct FindData
+struct _WIN32_FIND_DATAA
 {
-    uint32_t attributes;            // 0x00
-    _FILETIME creation;    // 0x04
-    _FILETIME access;      // 0x0C
-    _FILETIME write;       // 0x14
+    uint32_t dwFileAttributes;            // 0x00
+    _FILETIME ftCreationTime;    // 0x04
+    _FILETIME ftLastAccessTime;      // 0x0C
+    _FILETIME ftLastWriteTime;       // 0x14
     char rest[0x140 - 0x1C];
 };
 
-extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* fileName, FindData* findData);
+extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* fileName, _WIN32_FIND_DATAA* findData);
 extern "C" __declspec(dllimport) int __stdcall FindClose(void* find);
 
 bool FileFinder_PlatformGetFileTime(const char* apFileName, _FILETIME* arFileTime)
 {
-    FindData findData;
+    _WIN32_FIND_DATAA findData;
     void* hfile = FindFirstFileA(apFileName, &findData);
     if (hfile != (void*)-1)
     {
-        *arFileTime = findData.write;
+        *arFileTime = findData.ftLastWriteTime;
         FindClose(hfile);
         return true;
     }

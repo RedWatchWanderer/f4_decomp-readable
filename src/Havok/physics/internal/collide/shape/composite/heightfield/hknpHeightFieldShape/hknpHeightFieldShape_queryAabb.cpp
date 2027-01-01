@@ -75,7 +75,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    hkUint64 m_unk20;
+    hkUint64 m_properties;
     hkUint64 m_unk28;
     hkUint64 m_unk30;
     hkUint64 m_unk38;
@@ -96,8 +96,8 @@ public:
         return (z << (m_numBitsX + 1)) + (x << 1) + triangleIndex;
     }
 
-    hkVector4 m_aabbMin;
-    hkVector4 m_aabbMax;
+    hkVector4 m_aabb_m_min;
+    hkVector4 m_aabb_m_max;
     hkVector4 m_floatToIntScale;
     hkVector4 m_intToFloatScale;
     int m_intSizeX;
@@ -220,7 +220,7 @@ namespace hknpHeightFieldShapeUtils
         int m_level;
         int m_x;
         int m_z;
-        hkReal m_minDistSq;
+        hkReal m_minSquaredDist;
     };
 
     template <int N>
@@ -303,13 +303,13 @@ namespace
     {
         __forceinline void getQuadInfoAt(int x, int z)
         {
-            m_shape->getQuadInfoAt(x, z, &m_quadHeights, &m_quadShapeTag, &m_quadTriangleFlip);
+            m_obj->getQuadInfoAt(x, z, &m_heights, &m_shapeTag, &m_triangleFlip);
         }
 
-        const hknpHeightFieldShape* m_shape;
-        hkVector4 m_quadHeights;
-        hknpShapeTag m_quadShapeTag;
-        hkBool32 m_quadTriangleFlip;
+        const hknpHeightFieldShape* m_obj;
+        hkVector4 m_heights;
+        hknpShapeTag m_shapeTag;
+        hkBool32 m_triangleFlip;
     };
 
     template <int A, int B>
@@ -324,20 +324,20 @@ namespace
 
         __forceinline void calcNextMinMax(int level, int x, int z, hkVector4& minY, hkVector4& maxY)
         {
-            if (level >= m_shape->m_minMaxTreeCoarseness)
+            if (level >= m_hfShape->m_minMaxTreeCoarseness)
             {
-                m_shape->getCoarseMinMax(level, x, z, &minY, &maxY);
+                m_hfShape->getCoarseMinMax(level, x, z, &minY, &maxY);
             }
         }
 
         // Q14: stand-in walker step (evaluate the leaf on top and pop it)
         __forceinline Element* evalTop()
         {
-            QuadEvaluator& ev = m_evaluator;
+            QuadEvaluator& ev = m_eval;
             ev.getQuadInfoAt(top().m_x, top().m_z);
-            m_quadHeights = ev.m_quadHeights;
-            m_quadShapeTag = ev.m_quadShapeTag;
-            m_quadTriangleFlip = ev.m_quadTriangleFlip;
+            m_cornerLeafHeights = ev.m_heights;
+            m_shapeTag = ev.m_shapeTag;
+            m_triangleFlip = ev.m_triangleFlip;
             m_stackSize--;
             return &m_stack[m_stackSize];
         }
@@ -350,7 +350,7 @@ namespace
                 if (!m_stackSize) return 0;
                 if (!top().m_level)
                 {
-                    if (top().m_x < m_shape->m_intSizeX && top().m_z < m_shape->m_intSizeZ)
+                    if (top().m_x < m_hfShape->m_intSizeX && top().m_z < m_hfShape->m_intSizeZ)
                     {
                         return evalTop();
                     }
@@ -373,11 +373,11 @@ namespace
 
         Element m_stack[48];
         int m_stackSize;
-        const hknpHeightFieldShape* m_shape;
-        hkVector4 m_quadHeights;
-        hknpShapeTag m_quadShapeTag;
-        hkBool32 m_quadTriangleFlip;
-        QuadEvaluator m_evaluator;
+        const hknpHeightFieldShape* m_hfShape;
+        hkVector4 m_cornerLeafHeights;
+        hknpShapeTag m_shapeTag;
+        hkBool32 m_triangleFlip;
+        QuadEvaluator m_eval;
     };
 }
 
@@ -408,9 +408,9 @@ void hknpHeightFieldShape_queryAabb<hkArray<unsigned int, hkContainerHeapAllocat
             const hknpShapeTagCodec* shapeTagCodec = queryContext.m_shapeTagCodec;
             hknpQueryFilterData targetChildShapeFilterData0 = targetShapeFilterData;
             hknpQueryFilterData targetChildShapeFilterData1 = targetShapeFilterData;
-            shapeTagCodec->decode(quadTreeWalker.m_quadShapeTag, 5, targetShapeInfo.m_body, targetShapeInfo.m_rootShape,
+            shapeTagCodec->decode(quadTreeWalker.m_shapeTag, 5, targetShapeInfo.m_body, targetShapeInfo.m_rootShape,
                 targetShape, targetShapeKey0, nullptr, &targetChildShapeFilterData0);
-            shapeTagCodec->decode(quadTreeWalker.m_quadShapeTag, 5, targetShapeInfo.m_body, targetShapeInfo.m_rootShape,
+            shapeTagCodec->decode(quadTreeWalker.m_shapeTag, 5, targetShapeInfo.m_body, targetShapeInfo.m_rootShape,
                 targetShape, targetShapeKey1, nullptr, &targetChildShapeFilterData1);
 
             if (query.m_filter)

@@ -173,7 +173,7 @@ inline MemoryManager& MemoryManager::GetSingleton()
 // A block whose first word is its size.
 struct BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block
 {
-    uint32_t size;
+    uint32_t uiPageSize;
 };
 
 // Reasoned: a pool that tracks the bytes it has handed out (lock at 0x1c, total at 0x24).
@@ -182,7 +182,7 @@ struct SimpleAllocMemoryPagePolicy
     void BSScript_SimpleAllocMemoryPagePolicy_DisposePage(BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block** block);
 
     uint8_t    unk00[0x1c];
-    BSSpinLock lock;      // 0x1c
+    BSSpinLock kDataLock;      // 0x1c
     uint32_t   uiCurrentMemorySize; // 0x24
 };
 
@@ -192,10 +192,10 @@ void SimpleAllocMemoryPagePolicy::BSScript_SimpleAllocMemoryPagePolicy_DisposePa
     MemoryContextScope context(0x12);
     if (*apOldPage)
     {
-        Locker locker(&lock);
-        uiCurrentMemorySize -= (*apOldPage)->size;
+        Locker locker(&kDataLock);
+        uiCurrentMemorySize -= (*apOldPage)->uiPageSize;
         if (*apOldPage)
-            (*apOldPage)->size = 0;
+            (*apOldPage)->uiPageSize = 0;
         BSScript_SimpleAllocMemoryPagePolicy_DisposePage_Block* freed = *apOldPage;
         if (freed)
         {

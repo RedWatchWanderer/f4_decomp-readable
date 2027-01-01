@@ -80,7 +80,7 @@ public:
     void* keywordFormBase;                  // 50
     void* actorValueOwner;                  // 58
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -91,9 +91,9 @@ public:
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
-    TESObjectCELL* parentCell;                       // b8
-    float angle[4];                         // c0
-    float location[4];                      // d0
+    TESObjectCELL* pParentCell;                       // b8
+    float data_Angle[4];                         // c0
+    float data_Location[4];                      // d0
     TESForm* pObjectReference;              // e0
     uint64_t unke8;                         // e8
     LOADED_REF_DATA* pLoadedData;                      // f0

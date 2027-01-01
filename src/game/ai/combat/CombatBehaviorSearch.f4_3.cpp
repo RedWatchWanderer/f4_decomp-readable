@@ -112,15 +112,15 @@ struct ActorSource {
     ActorHandle handle;
     ActorSource(Actor *ptr, ActorHandle h) : direct(ptr) { handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits; }
 };
-struct ActorRef {
-    NiPointer<Actor> held;
-    Actor *actor;
-    explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+    NiPointer<Actor> spObject;
+    Actor *pObject;
+    explicit CombatHandlePtr_Actor(const ActorSource &source) {
         if (source.handle.iBits) {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-            actor = held.ptr;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+            pObject = spObject.ptr;
         } else {
-            actor = source.direct;
+            pObject = source.direct;
         }
     }
 };
@@ -236,9 +236,9 @@ public:
 class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFindCover {
 public:
-    CombatNavmeshSearch* pReserved;
+    CombatNavmeshSearch* pSearch;
     NiPointer<CombatCoverSearch> spCoverSearch;
-    CombatPathingGoalPolicyFindCover(CombatCoverSearch *s) : pReserved(0), spCoverSearch(s) {}
+    CombatPathingGoalPolicyFindCover(CombatCoverSearch *s) : pSearch(0), spCoverSearch(s) {}
 };
 extern CombatPath *CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindCover(Actor *, const CombatPathingGoalPolicyFindCover &, CombatFlagsT<__int64>);
 extern void CombatPath_SetSearchRadius(CombatPath *, float);
@@ -269,15 +269,15 @@ public:
 // src: PC_PDB_2019 0x1411994d0
 void CombatBehaviorSearchTakeCover::Enter() {
     CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-    ActorRef spattacker(ActorSource(controller->spCachedAttacker, ActorHandle(controller->hAttacker)));
-    Actor *attacker = spattacker.actor;
+    CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker, ActorHandle(controller->hAttacker)));
+    Actor *attacker = spattacker.pObject;
     CombatSearchLocation searchLocation;
     if (Actor_CanUseCover(attacker) &&
         CombatGroup_FindSearchLocation(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetGroup(), attacker, 3, searchLocation,
                       AITimer_fTimer - fCombatSearchTakeCoverReactionTime_uValue_str, FLT_MAX) &&
         searchLocation.eType == ::CombatSearchLocation::ATTACK_LOCATION) {
         CombatController *targetController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-        ActorRef sptarget(ActorSource(targetController->spCachedTarget, ActorHandle(targetController->hTarget)));
+        CombatHandlePtr_Actor sptarget(ActorSource(targetController->spCachedTarget, ActorHandle(targetController->hTarget)));
         spCoverSearch = new (AllocateObject<CombatCoverSearch>()) CombatCoverSearch(
             CombatCoverSearchData(CombatBehaviorController_pCurrentThread->pController->pCombatController, 6, CombatRange_INFINITE_RANGE, CombatRange_INFINITE_RANGE));
         CombatCoverSearch *cs = spCoverSearch.ptr;

@@ -152,11 +152,11 @@ public:
 
 class MagicTarget {
 public:
-    MagicTarget() : pPostUpdateDispelList(0), bFlags(0) {}
+    MagicTarget() : pPostUpdateDispelList(0), ucFlags(0) {}
     virtual ~MagicTarget();
 
     void* pPostUpdateDispelList;
-    uint8_t bFlags;
+    uint8_t ucFlags;
 };
 
 class ActorState {
@@ -494,7 +494,7 @@ class BaseExtraList
 public:
     BSExtraData* pHead;
     BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
+    unsigned char* pFlags;
 };
 
 class ExtraDataList : public BSIntrusiveRefCounted
@@ -973,8 +973,8 @@ public:
 // The container lambda: visits the base container's objects through the scratch item.
 struct ContainerObjectVisitor
 {
-    BGSInventoryItem& rScratchItem;
-    EquipActorOutfitItemsFunctor& rFunctor;
+    BGSInventoryItem& ritem;
+    EquipActorOutfitItemsFunctor& arFunctor;
 };
 
 void TESContainer_ForEachContainerObject_lambda_f674fdb0(TESContainer* apContainer, const ContainerObjectVisitor& arFunctor);   // TESContainer::ForEachContainerObject<lambda>
@@ -1095,22 +1095,22 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : pObject(0) {}
-    NiPointer(const NiPointer& arOther) : pObject(arOther.pObject)
+    NiPointer() : m_pObject(0) {}
+    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
     {
-        if (pObject) {
-            _InterlockedIncrement(&pObject->uiRefCount);
+        if (m_pObject) {
+            _InterlockedIncrement(&m_pObject->uiRefCount);
         }
     }
     ~NiPointer()
     {
-        if (pObject) {
-            pObject->DecRefCount();
+        if (m_pObject) {
+            m_pObject->DecRefCount();
         }
     }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-    T* pObject;
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+    T* m_pObject;
 };
 
 class ExtraDataList
@@ -1299,12 +1299,12 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     struct RemoveItemData {
         RemoveItemData(TESBoundObject* apObject, int aiCount, ITEM_REMOVE_REASON aeReason, TESObjectREFR* apOtherContainer)
-            : pObject(apObject), iCount(aiCount), eReason(aeReason), pOtherContainer(apOtherContainer), pDropLoc(0), pRotate(0)
+            : pObject(apObject), iNumber(aiCount), eReason(aeReason), pOtherContainer(apOtherContainer), pDropLoc(0), pRotate(0)
         {
         }
-        BSTSmallArray<uint32_t, 4> StackIndices;
+        BSTSmallArray<uint32_t, 4> StackDataA;
         TESBoundObject* pObject;
-        int iCount;
+        int iNumber;
         ITEM_REMOVE_REASON eReason;
         TESObjectREFR* pOtherContainer;
         const void* pDropLoc;
@@ -1324,8 +1324,8 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    T* operator->() const { return pObject; }
-    T* pObject;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 class BGSInventoryItem
@@ -1334,7 +1334,7 @@ public:
     struct Stack {
         void* vtable;
         uint32_t uiRefCount;
-        Stack* pNextStack;
+        Stack* spNextStack;
         ExtraDataList* pExtra;
     };
     TESBoundObject* pObject;
@@ -1385,7 +1385,7 @@ BSContainer::ForEachResult PutItemInReferenceFunctor::operator()(const BGSInvent
         while (iNumber > 0) {
             uint32_t uiBefore = rSourceRef.GetInventoryObjectCount(pObj);
             TESObjectREFR::RemoveItemData data(pObj, iNumber, ITEM_REMOVE_REASON_STORE_CONTAINER, pTargetRef);
-            data.StackIndices.PushBack(0);
+            data.StackDataA.PushBack(0);
             rSourceRef.RemoveItem(data);
             iNumber += rSourceRef.GetInventoryObjectCount(pObj) - uiBefore;
         }

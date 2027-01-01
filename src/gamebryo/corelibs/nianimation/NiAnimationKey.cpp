@@ -106,8 +106,8 @@ struct NiQuaternion
 
 class NiEulerRotKey
 {
-    float m_fPad;
-    NiQuaternion m_kRot;
+    float m_fTime;
+    NiQuaternion m_quat;
     unsigned int m_uiNumKeys[3];
     unsigned int m_eType[3];
     unsigned char m_ucSizes[3];
@@ -118,7 +118,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c2c670
-NiEulerRotKey::NiEulerRotKey() : m_fPad(-1.0f), m_kRot(0.0f, 0.0f, 0.0f, 0.0f)
+NiEulerRotKey::NiEulerRotKey() : m_fTime(-1.0f), m_quat(0.0f, 0.0f, 0.0f, 0.0f)
 {
     m_uiNumKeys[0] = 0;
     m_uiNumKeys[1] = 0;

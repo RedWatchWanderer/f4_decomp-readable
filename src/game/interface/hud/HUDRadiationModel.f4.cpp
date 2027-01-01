@@ -948,19 +948,19 @@ public:
 };
 
 struct PlayerRadiationDamageData {
-    ActiveEffect* effect;
+    ActiveEffect* spEffect;
 
     bool IsIngestionEffect() const {
         bool isIngestion = false;
-        if (effect) {
-            const EffectSetting* setting = effect->QEffectSetting();
+        if (spEffect) {
+            const EffectSetting* setting = spEffect->QEffectSetting();
             isIngestion = setting->UsesResistanceVariable(
                 BSTSingletonImplicit<ActorValue>::QInstance().ingestionResistance);
         }
         return isIngestion;
     }
 
-    bool operator==(const PlayerRadiationDamageData& other) const { return effect == other.effect; }
+    bool operator==(const PlayerRadiationDamageData& other) const { return spEffect == other.spEffect; }
 };
 
 template <unsigned InlineBytes>
@@ -1019,30 +1019,30 @@ class HUDRadiationModel {
     void AddActiveEffect(const PlayerRadiationDamageData&);
 
     void* modelStorage[0xf8 / sizeof(void*)];
-    BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> > activeEffects;
-    BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> > ingestionEffects;
+    BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> > EnvironmentalDamageA;
+    BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128> > IngestionDamageA;
     CountdownTimer otherTimers[2];
-    CountdownTimer ingestionTimer;
-    uint32_t soundState;
+    CountdownTimer IngestionRadiationTimer;
+    uint32_t RadsSoundHndl_iSoundID;
     uint32_t displayState;
-    uint32_t pendingState;
-    BSSpinLock effectsLock;
+    uint32_t CurrSoundTier;
+    BSSpinLock RadiationDamageArrayLock;
 };
 
 // src: PC_PDB_2019 0x140aaa960
 void HUDRadiationModel::AddActiveEffect(const PlayerRadiationDamageData& arDamageData)
 {
-    BSAutoLock<BSSpinLock> lock(effectsLock);
+    BSAutoLock<BSSpinLock> lock(RadiationDamageArrayLock);
     if (arDamageData.IsIngestionEffect()) {
         if (!bAccumulateInstantDamage.uValue.b) {
-            ingestionEffects.Clear(true);
+            IngestionDamageA.Clear(true);
         }
-        ingestionEffects.Add(arDamageData);
-        ingestionTimer.Start(uInstantRadiationDisplayDurationMS.uValue.u);
+        IngestionDamageA.Add(arDamageData);
+        IngestionRadiationTimer.Start(uInstantRadiationDisplayDurationMS.uValue.u);
         return;
     }
-    if (FindEffect(activeEffects, arDamageData) == uint32_t(-1)) {
-        activeEffects.Add(arDamageData);
+    if (FindEffect(EnvironmentalDamageA, arDamageData) == uint32_t(-1)) {
+        EnvironmentalDamageA.Add(arDamageData);
     }
 }
 }   // namespace ns_HUDRadiationModel_AddActiveEffect
@@ -1129,7 +1129,7 @@ struct PlayerRadiationDamageData
 {
     float GetDamageAmount() const;
 
-    ActiveEffect* pEffect;
+    ActiveEffect* spEffect;
 };
 
 template <int SIZE>
@@ -1258,7 +1258,7 @@ struct SumEnvironmentalDamage
     bool operator()(const PlayerRadiationDamageData& arData) const throw()
     {
         float fDamage = arData.GetDamageAmount();
-        if (((unsigned char)~(arData.pEffect->uiFlags >> 15) & 1) && fDamage > 0.0f)
+        if (((unsigned char)~(arData.spEffect->uiFlags >> 15) & 1) && fDamage > 0.0f)
         {
             rTotal += fDamage;
             return false;
@@ -1852,7 +1852,7 @@ struct PlayerRadiationDamageData
 {
     float GetDamageAmount() const;
 
-    ActiveEffect* pEffect;
+    ActiveEffect* spEffect;
 };
 
 // The lambda HUDRadiationModel.cpp hands to ConditionalRemove (the map names its type
@@ -1862,7 +1862,7 @@ struct lambda_dccd904088c8ebc7c1a4bf7f55f5db88
     BSContainer::ForEachResult operator()(PlayerRadiationDamageData& arData, bool& arbShouldDelete) const
     {
         const float fDamage = arData.GetDamageAmount();
-        if (arData.pEffect->IsActive() && fDamage > 0.0f)
+        if (arData.spEffect->IsActive() && fDamage > 0.0f)
             rfTotalDamage += fDamage;
         else
             arbShouldDelete = true;
@@ -1986,18 +1986,18 @@ private:
     BSSpinLock* lock;
 };
 
-struct Event
+struct CurrentRadiationSourceCount
 {
-    Event() : active(false) {}
-    Event(uint32_t value, bool active) : value(value), active(active) {}
+    CurrentRadiationSourceCount() : OptionalValue_hasValue(false) {}
+    CurrentRadiationSourceCount(uint32_t value, bool active) : OptionalValue_AlignedBuffer(value), OptionalValue_hasValue(active) {}
 
-    uint32_t value;
-    bool active;
+    uint32_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
 struct EventDispatcher
 {
-    void BSTEventSource_CurrentRadiationSourceCount_Notify(const Event* event);   // sends the event
+    void BSTEventSource_CurrentRadiationSourceCount_Notify(const CurrentRadiationSourceCount* event);   // sends the event
 };
 
 struct EventSource
@@ -2026,27 +2026,27 @@ static inline EventSource* GetEventSource()
     return BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
 }
 
-struct Notifier
+struct BSTValueEventSource_CurrentRadiationSourceCount
 {
     void BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent();
 
     uint8_t unknown000[0x8];
-    uint32_t value;
-    bool enabled;
-    BSSpinLock lock;
+    uint32_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
+    BSSpinLock DataLock;
 };
 
-void Notifier::BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent()
+void BSTValueEventSource_CurrentRadiationSourceCount::BSTValueEventSource_CurrentRadiationSourceCount_BroadcastEvent()
 {
-    AutoLock guard(lock);
-    if (enabled)
+    AutoLock guard(DataLock);
+    if (OptionalValue_hasValue)
     {
-        Event event(value, true);
+        CurrentRadiationSourceCount event(OptionalValue_AlignedBuffer, true);
         GetEventSource()->dispatcher.BSTEventSource_CurrentRadiationSourceCount_Notify(&event);
     }
     else
     {
-        Event event;
+        CurrentRadiationSourceCount event;
         GetEventSource()->dispatcher.BSTEventSource_CurrentRadiationSourceCount_Notify(&event);
     }
 }
@@ -2140,21 +2140,21 @@ struct BSAutoLock {
 // A value that may be absent.  src: modding community (Buffout 4 PDB)
 template <class T>
 struct BSTOptional {
-    bool operator==(const T& other) const { return HasValue() && value == other; }
+    bool operator==(const T& other) const { return HasValue() && AlignedBuffer == other; }
     bool HasValue() const { return hasValue; }
 
     BSTOptional& operator=(const T& other)
     {
         if (HasValue()) {
-            value = other;
+            AlignedBuffer = other;
         } else {
-            new (&value) T(other);
+            new (&AlignedBuffer) T(other);
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -2179,7 +2179,7 @@ struct BSTValueEvent {
     BSTValueEvent() { optionalValue.hasValue = false; }
     explicit BSTValueEvent(const ValueType& value)
     {
-        optionalValue.value = value;
+        optionalValue.AlignedBuffer = value;
         optionalValue.hasValue = true;
     }
 
@@ -2204,7 +2204,7 @@ public:
 // Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
+    BSTEventSink<BSTValueEvent<Event> >* rValueEventSink;
 };
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
@@ -2215,18 +2215,18 @@ public:
 
     BSEventNotifyControl ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event> >* source);
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
 BSEventNotifyControl BSTValueEventSource<CurrentRadiationSourceCount>::ProcessEvent(const BSTValueRequestEvent<CurrentRadiationSourceCount>& arEvent, BSTEventSource<BSTValueRequestEvent<CurrentRadiationSourceCount> >* source)
 {
-    BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<CurrentRadiationSourceCount> >* requester = arEvent.requester;
-    if (optionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<CurrentRadiationSourceCount>(optionalValue.value), 0);
+    BSAutoLock locker(DataLock);
+    BSTEventSink<BSTValueEvent<CurrentRadiationSourceCount> >* requester = arEvent.rValueEventSink;
+    if (OptionalValue.HasValue()) {
+        requester->ProcessEvent(BSTValueEvent<CurrentRadiationSourceCount>(OptionalValue.AlignedBuffer), 0);
     } else {
         requester->ProcessEvent(BSTValueEvent<CurrentRadiationSourceCount>(), 0);
     }
@@ -2255,21 +2255,21 @@ struct BSAutoLock {
 // A value that may be absent.  src: modding community (Buffout 4 PDB)
 template <class T>
 struct BSTOptional {
-    bool operator==(const T& other) const { return HasValue() && value == other; }
+    bool operator==(const T& other) const { return HasValue() && AlignedBuffer == other; }
     bool HasValue() const { return hasValue; }
 
     BSTOptional& operator=(const T& other)
     {
         if (HasValue()) {
-            value = other;
+            AlignedBuffer = other;
         } else {
-            new (&value) T(other);
+            new (&AlignedBuffer) T(other);
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -2294,18 +2294,18 @@ public:
     // BSTValueEventSource<CurrentRadiationSourceCount>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Stores the value and sends it when it differs from the one held; true when it did.  src: modding community (Buffout 4 PDB)
 template <>
 bool BSTValueEventSource<CurrentRadiationSourceCount>::SetValueIfDifferent(const ValueType& arValue)
 {
-    BSAutoLock locker(dataLock);
-    bool changed = !(optionalValue == arValue);
+    BSAutoLock locker(DataLock);
+    bool changed = !(OptionalValue == arValue);
     if (changed) {
-        optionalValue = arValue;
+        OptionalValue = arValue;
         BroadcastEvent();
     }
     return changed;

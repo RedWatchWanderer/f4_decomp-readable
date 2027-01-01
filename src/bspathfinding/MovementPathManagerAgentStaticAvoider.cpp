@@ -113,7 +113,7 @@ struct IMovementControllerRegisterInterface {
 };
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    int refCount;
+    int uiRefCount;
 };
 struct BSTSmallArrayHeapAllocatorCore {
     void Deallocate() throw();
@@ -155,7 +155,7 @@ MovementPathManagerAgentStaticAvoider::~MovementPathManagerAgentStaticAvoider() 
         pRegisterInterface = 0;
     }
     BSPathingRequest* request = spRequest;
-    if (request && _InterlockedDecrement((long*)&request->refCount) == 0)
+    if (request && _InterlockedDecrement((long*)&request->uiRefCount) == 0)
         delete request;
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_dtor
@@ -318,18 +318,18 @@ template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
   BSTSmartPointer &operator=(const BSTSmartPointer &aRhs) {
-    T *pNew = aRhs.pObject;
-    T *pOld = pObject;
+    T *pNew = aRhs.pPtr;
+    T *pOld = pPtr;
     if (pNew != pOld) {
       if (pNew)
         RefCount::Acquire(pNew);
-      pObject = pNew;
+      pPtr = pNew;
       if (pOld)
         RefCount::Release(pOld);
     }
     return *this;
   }
-  T *pObject;
+  T *pPtr;
 };
 
 class IMovementParameters {
@@ -344,7 +344,7 @@ public:
   virtual ~BSPathingRequest();
   long uiRefCount;
   char requestData[0x100 - 0xc];
-  IMovementParameters *pMovementParameters;
+  IMovementParameters *spDefaultParameters;
 };
 
 namespace Movement {
@@ -352,9 +352,9 @@ struct MaxSpeeds {
   MaxSpeeds() {
     for (int i = 0; i < 7; ++i)
       for (int j = 0; j < 4; ++j)
-        speeds[i][j] = 0.0f;
+        Speeds[i][j] = 0.0f;
   }
-  float speeds[7][4];
+  float Speeds[7][4];
 };
 }
 namespace MovementUtils {
@@ -393,7 +393,7 @@ class MovementAgent {
 public:
   virtual ~MovementAgent();
   long uiRefCount;
-  IMovementInterface *pMovementController;
+  IMovementInterface *pMovementState;
 };
 class IMovementPathManagerAgent {
 public:
@@ -432,18 +432,18 @@ void MovementPathManagerAgentStaticAvoider::SetNewPath(
     const BSTSmartPointer<BSPathingRequest> &aspRequest,
     const BSTSmartPointer<BSPathingSolution> &) {
   spRequest = aspRequest;
-  float fScale = pMovementController->DoGetPathingRadius();
+  float fScale = pMovementState->DoGetPathingRadius();
   float fMinDistance = fTotalDisplacementThresholdRadiusMultC_uValue_str * fScale;
   IMovementParameters *pparams =
-      spRequest.pObject ? spRequest.pObject->pMovementParameters : 0;
+      spRequest.pPtr ? spRequest.pPtr->spDefaultParameters : 0;
   Movement::MaxSpeeds maxSpeeds;
-  pMovementController->DoGetCurrentMaxSpeeds(maxSpeeds);
+  pMovementState->DoGetCurrentMaxSpeeds(maxSpeeds);
   if (pparams) {
     float ftargetSpeed = MovementUtils::DenormalizeSpeed(pparams->GetDefaultSpeed(), maxSpeeds, false);
     float facceleration = MovementUtils::DenormalizeAcceleration(pparams->GetAcceleration(), maxSpeeds);
     float fdeceleration = MovementUtils::DenormalizeAcceleration(pparams->GetDeceleration(), maxSpeeds);
     if (facceleration > 0.0f && fdeceleration > 0.0f) {
-      MovementUtils::EstimateTransitionDistance(pMovementController->DoGetMovementSpeed(), ftargetSpeed,
+      MovementUtils::EstimateTransitionDistance(pMovementState->DoGetMovementSpeed(), ftargetSpeed,
                                                 facceleration, fdeceleration,
                                                 fErrorDistanceThreshold, fErrorTimeThreshold);
       if (fMinDistance > fErrorDistanceThreshold)
@@ -914,17 +914,17 @@ struct SmallArrayAllocator_14252f020 {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray_14252f020 {
+struct BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36 {
     void BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_dtor();
 
-    SmallArrayAllocator_14252f020 allocator;  // 00
+    SmallArrayAllocator_14252f020 ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 30
 };
 
-void SmallArray_14252f020::BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_dtor()
+void BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36::BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -955,17 +955,17 @@ struct SmallArrayAllocator_14252f070 {
 
 void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 
-struct SmallArray_14252f070 {
+struct BSTSmallArray_BSPathingAvoidNode_1 {
     void BSTSmallArray_BSPathingAvoidNode_1_dtor();
 
-    SmallArrayAllocator_14252f070 allocator;  // 00
+    SmallArrayAllocator_14252f070 ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 30
 };
 
-void SmallArray_14252f070::BSTSmallArray_BSPathingAvoidNode_1_dtor()
+void BSTSmallArray_BSPathingAvoidNode_1::BSTSmallArray_BSPathingAvoidNode_1_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -1222,15 +1222,15 @@ struct SmallArrayAllocator_14252f460 {
 struct SmallArray_14252f460 {
     void BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear(bool a_freeMemory);
 
-    SmallArrayAllocator_14252f460 allocator;  // 00
+    SmallArrayAllocator_14252f460 ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 30
 };
 
 void SmallArray_14252f460::BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_Clear(bool a_freeMemory)
 {
-    if (allocator.Data()) {
+    if (ExtendedBuffer.Data()) {
         if (a_freeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
     }
@@ -1289,18 +1289,18 @@ void BSTArray_BSPathingAvoidNode_BSTSmallArrayHeapAllocator_36_DestructItems()
 
 // @f4 0x14252f530  bspathfinding/MovementError.h:66
 struct Getter14252f530 {
-    void* f00;
+    void* Frames_pBuffer;
     void* f08;
     void* f10;
     void* f18;
     void* f20;
     void* f28;
     int f30;
-    unsigned char value34;
+    unsigned char Buffering;
 };
 
 unsigned char MovementErrorTracker_QBuffering(Getter14252f530* self) {
-    return self->value34;
+    return self->Buffering;
 }
 
 // @f4 0x14252f540  bspathfinding/MovementError.h:212

@@ -118,7 +118,7 @@ public:
     ActorHandle GetActorHandle() throw();
 
     char pad[0x328];
-    CombatController* combat;        // 0x328
+    CombatController* pCombatController;        // 0x328
 };
 
 extern CombatBlackboardKey<CombatSuppressiveFireBehavior*> CombatSuppressiveFireBehaviorKey;
@@ -132,7 +132,7 @@ public:
     CombatSuppressiveFireBehavior(Actor* apSuppressor, Actor* apRequester, const NiPoint3& arThreatLocation, TYPE aeType, CombatFlagsT<int> aFlags);
     virtual ~CombatSuppressiveFireBehavior();
 
-    float tx, ty, tz;           // 0x10
+    float ThreatLocation_x, ThreatLocation_y, ThreatLocation_z;           // 0x10
     ActorHandle hSuppressor;    // 0x1c
     ActorHandle hRequester;     // 0x20
     AITimer WaitTimer;          // 0x24
@@ -142,9 +142,9 @@ public:
 
 // src: PC_PDB_2019 0x1409b4e20
 CombatSuppressiveFireBehavior::CombatSuppressiveFireBehavior(Actor* apSuppressor, Actor* apRequester, const NiPoint3& arThreatLocation, TYPE aeType, CombatFlagsT<int> aFlags)
-    : tx(arThreatLocation.x), ty(arThreatLocation.y), tz(arThreatLocation.z), hSuppressor(apSuppressor->GetActorHandle()), hRequester(apRequester->GetActorHandle()), eType(aeType), Flags(aFlags)
+    : ThreatLocation_x(arThreatLocation.x), ThreatLocation_y(arThreatLocation.y), ThreatLocation_z(arThreatLocation.z), hSuppressor(apSuppressor->GetActorHandle()), hRequester(apRequester->GetActorHandle()), eType(aeType), Flags(aFlags)
 {
-    CombatController* combat = apSuppressor->combat;
+    CombatController* combat = apSuppressor->pCombatController;
     if (combat)
         combat->pCombatBlackboard->Set<CombatSuppressiveFireBehavior*>(CombatSuppressiveFireBehaviorKey, this);
     if (apSuppressor == apRequester)
@@ -185,15 +185,15 @@ struct Actor {
     char pad00[0x20];
     NiRefObject handleRef;
     char pad01[0x328 - 0x20 - sizeof(NiRefObject)];
-    CombatController* controller;
+    CombatController* pCombatController;
 };
 
-struct LocalNiPointer {
+struct NiPointer_Actor {
     Actor* m_pObject;
 };
-struct Pair {
-    LocalNiPointer sp;
-    void* extra;
+struct CombatHandlePtr_Actor {
+    NiPointer_Actor spObject;
+    void* pObject;
 };
 
 struct CombatSuppressiveFireBehavior {
@@ -205,19 +205,19 @@ struct CombatSuppressiveFireBehavior {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern char CombatSuppressiveFireBehaviorKey[];
 
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, LocalNiPointer& out) throw();
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, NiPointer_Actor& out) throw();
 void CombatBlackboard_Remove_CombatSuppressiveFireBehavior(Blackboard* bb, const void* key) throw();
 
 void CombatSuppressiveFireBehavior::ClearSuppressor() {
     if (hSuppressor) {
-        Pair spsuppressor;
+        CombatHandlePtr_Actor spsuppressor;
         uint32_t h = hSuppressor;
-        spsuppressor.sp.m_pObject = 0;
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(h, spsuppressor.sp);
-        Actor* actor = spsuppressor.sp.m_pObject;
+        spsuppressor.spObject.m_pObject = 0;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(h, spsuppressor.spObject);
+        Actor* actor = spsuppressor.spObject.m_pObject;
         if (actor) {
-            if (actor->controller) {
-                CombatBlackboard_Remove_CombatSuppressiveFireBehavior(actor->controller->pCombatBlackboard, CombatSuppressiveFireBehaviorKey);
+            if (actor->pCombatController) {
+                CombatBlackboard_Remove_CombatSuppressiveFireBehavior(actor->pCombatController->pCombatBlackboard, CombatSuppressiveFireBehaviorKey);
             }
         }
         hSuppressor = BSUntypedPointerHandle_21_5_hNull;

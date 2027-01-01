@@ -46,7 +46,7 @@ public:
 	hkUint8 m_pad00[0x38];
 	hkArray<ParticleData> m_particleDatas;
 	hkUint8 m_pad48[0xf8 - 0x48];
-	hkArray<unsigned int> m_landscapeCollisionParticleIndices;
+	hkArray<unsigned int> m_staticCollisionMasks;
 };
 
 class hclSimClothInstance : public hkReferencedObject
@@ -87,7 +87,7 @@ void hclLandscapeUtil::computeContactPlanesBegin(const hclSimClothInstance* __re
 
 	const hkSimdFloat32 tolerance = hkSimdFloat32::fromFloat(simClothInstance->getSimulationInfo().m_collisionTolerance);
 	const hclSimClothData* simClothData = simClothInstance->m_simClothData;
-	const unsigned int* indices = simClothData->m_landscapeCollisionParticleIndices.begin();
+	const unsigned int* indices = simClothData->m_staticCollisionMasks.begin();
 	const hclSimClothData::ParticleData* particleDatas = simClothData->m_particleDatas.begin();
 	hkAabb16* aabbs = particleAabbs.m_data;
 	const hkSimdFloat32 collisionTolerance = hkSimdFloat32::convert(tolerance.m_real);
@@ -147,7 +147,7 @@ public:
     std::aligned_storage<0x38, 8>::type m_particleDataPrefix;
     hkArray<ParticleData> m_particleDatas;
     std::aligned_storage<0xb0, 8>::type m_particleDataSuffix;
-    hkArray<unsigned int> m_landscapeCollisionParticleIndices;
+    hkArray<unsigned int> m_staticCollisionMasks;
     std::aligned_storage<0x18, 8>::type m_simulationInfoPrefix;
     OverridableSimulationInfo m_simulationInfo;
 };
@@ -279,7 +279,7 @@ struct Convex
     hclShape* m_convex; // 0x00
 };
 
-struct ParticleAabbs
+struct hkLocalBuffer_hkAabb16
 {
     void* m_data; // 0x00
 };
@@ -301,7 +301,7 @@ extern "C"
     void collideParticlesAndConvex_hclPlaneShape(void* data, void* prev, int num, void* aabbs, const Convex* convex, const SimdFloat* radius, const SimdFloat* tolerance, void* planes);
 }
 
-void hclLandscapeUtil_computeContactPlanesAddConvex(const hclSimClothInstance* simClothInstance, const Convex* convex, const ParticleAabbs* particleAabbs, int numActiveParticles, hkVector4f* contactPlanes)
+void hclLandscapeUtil_computeContactPlanesAddConvex(const hclSimClothInstance* simClothInstance, const Convex* convex, const hkLocalBuffer_hkAabb16* particleAabbs, int numActiveParticles, hkVector4f* contactPlanes)
 {
     if (convex == nullptr)
         return;
@@ -1372,7 +1372,7 @@ inline void hkLifoAllocator::blockFree(void* p, int numBytesIn)
 }
 
 // Local array of 16-bit values whose buffer came from the thread's stack allocator.
-struct LocalUInt16Array
+struct hkLocalBuffer_unsigned_short
 {
     uint16_t* m_data;
     int m_size;  // 0x08
@@ -1381,7 +1381,7 @@ struct LocalUInt16Array
 };
 
 // Returns the buffer (rounded up to 128 bytes) to the thread's stack allocator.
-void LocalUInt16Array::hkLocalBuffer_unsigned_short_dtor()
+void hkLocalBuffer_unsigned_short::hkLocalBuffer_unsigned_short_dtor()
 {
     int numBytes = (m_size * (int)sizeof(uint16_t) + 127) & ~127;
     uint16_t* data = m_data;
@@ -1600,8 +1600,8 @@ struct hkVector4f
 struct _TriangleCache
 {
     __m128 edges[3];        // 0x00: b-a, c-a, c-b (normalized at the end)
-    __m128 normal;          // 0x30
-    __m128 lengths;         // 0x40: |b-a|, |c-a|, |c-b|, |normal|
+    __m128 m_normal;          // 0x30
+    __m128 m_lengths;         // 0x40: |b-a|, |c-a|, |c-b|, |normal|
     __m128 perpendiculars[3];   // 0x50
 };
 
@@ -1640,11 +1640,11 @@ void setupCacheInternal(const hkVector4f* tri, _TriangleCache& cache)
     cache.edges[1] = e1;
     cache.edges[2] = e2;
     const __m128 normal = Cross(e0, e2);
-    cache.normal = normal;
+    cache.m_normal = normal;
 
     const __m128 lengthsSquared = Dot3x4(e0, e1, e2, normal);
     const __m128 inverse = InvSqrt(lengthsSquared);
-    cache.lengths = _mm_mul_ps(inverse, lengthsSquared);
+    cache.m_lengths = _mm_mul_ps(inverse, lengthsSquared);
 
     const __m128 n0 = _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, _MM_SHUFFLE(0, 0, 0, 0)), e0);
     const __m128 n1 = _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, _MM_SHUFFLE(1, 1, 1, 1)), e1);
@@ -1653,7 +1653,7 @@ void setupCacheInternal(const hkVector4f* tri, _TriangleCache& cache)
     cache.edges[0] = n0;
     cache.edges[1] = n1;
     cache.edges[2] = n2;
-    cache.normal = nn;
+    cache.m_normal = nn;
 
     cache.perpendiculars[0] = Cross(n0, nn);
     cache.perpendiculars[1] = Cross(nn, n1);

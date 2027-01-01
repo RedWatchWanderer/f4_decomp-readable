@@ -47,7 +47,7 @@ class NiPoint3
 
 
 void NiPoint3_UnitizeVectors(NiPoint3*,unsigned int,unsigned int);
-struct NiTriStripsData {void* vtable;int refCount,field0c;unsigned short m_usVertices,field12;
+struct NiTriStripsData {void* vtable;int m_uiRefCount,field0c;unsigned short m_usVertices,m_usID;
 unsigned int field14;
 unsigned int field18;
 unsigned int field1c;
@@ -55,7 +55,7 @@ unsigned int m_kBound_m_kCenter_x;
 unsigned int m_kBound_m_kCenter_y;
 unsigned int m_kBound_m_kCenter_z;
 unsigned int m_kBound_m_fRadius;
-NiPoint3 *m_pkVertex,*NormalA;
+NiPoint3 *VertexA,*NormalA;
 unsigned int field40;
 unsigned int field44;
 unsigned int field48;
@@ -81,7 +81,7 @@ void NiTriStripsData::NiTriStripsData_CalculateNormals()
     NiGeometryData_CreateNormals(true);
 
     unsigned short* pStripLists = m_pusStripLists;
-    NiPoint3* pvertex=m_pkVertex;NiPoint3* pnormal=NormalA;
+    NiPoint3* pvertex=VertexA;NiPoint3* pnormal=NormalA;
 
     for (unsigned short ii = 0; ii < m_usStrips; ii++)
 

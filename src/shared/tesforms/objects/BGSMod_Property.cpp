@@ -16,13 +16,13 @@ struct Mod
     float base;
     uint32_t pad04;
     uint32_t flags;
-    int16_t step;
+    int16_t sStep;
     float StepValue(float a, float b, uint8_t index) const;
 };
 
 float Mod::StepValue(float afValue, float afBaseValue, uint8_t acRank) const
 {
-    float value = (float)step * 0.01f * (float)(acRank ? acRank - 1 : 0) + base;
+    float value = (float)sStep * 0.01f * (float)(acRank ? acRank - 1 : 0) + base;
     switch ((uint8_t)(flags >> 11) & 3)
     {
     case 0:
@@ -184,9 +184,9 @@ class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
+    const TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 };
 
 namespace BSStreamer
@@ -274,7 +274,7 @@ void BGSMod::Property::Mod::Save(BSStreamer::ScrapStreamer& arStream) const
     TESForm* pform = nullptr;
     if (property.eType == kForm) {
         pform = Data.form;
-        Data.words.low = pform ? pform->formID : 0;
+        Data.words.low = pform ? pform->iFormID : 0;
     }
 
     const float step = static_cast<float>(sStep) * 0.01f;
@@ -294,10 +294,10 @@ void BGSMod::Property::Mod::Save(BSStreamer::ScrapStreamer& arStream) const
 // @f4 0x1402fc160  shared/tesforms/objects/BGSMod_Property.cpp:268
 // A buffer a saved game is read from.  src: reasoned
 struct LoadBuffer {
-    uint64_t unknown00;
+    uint64_t BufferA;
     uint64_t unknown08;
-    const uint8_t* cursor;
-    uint16_t version;
+    const uint8_t* pLoc;
+    uint16_t usVersion;
 
     // Reads a value one byte at a time.  src: reasoned
     template <class T>
@@ -305,7 +305,7 @@ struct LoadBuffer {
     {
         uint8_t* bytes = (uint8_t*)&value;
         for (size_t i = 0; i < sizeof(T); ++i)
-            bytes[i] = *cursor++;
+            bytes[i] = *pLoc++;
     }
 };
 
@@ -316,7 +316,7 @@ struct SavedState {
     uint32_t low : 11;
     uint32_t middle : 2;
     uint32_t high : 3;
-    int16_t percent;
+    int16_t sStep;
 };
 
 void BGSMod_Property_Mod_Load(SavedState* state, LoadBuffer* buffer)
@@ -332,14 +332,14 @@ void BGSMod_Property_Mod_Load(SavedState* state, LoadBuffer* buffer)
     buffer->Read(low);
     buffer->Read(first);
     buffer->Read(second);
-    if (buffer->version >= 0x58)
+    if (buffer->usVersion >= 0x58)
         buffer->Read(fraction);
     state->low = low;
     state->middle = middle;
     state->high = high;
     state->first = first;
     state->second = second;
-    state->percent = (int16_t)(fraction * 100.0f);
+    state->sStep = (int16_t)(fraction * 100.0f);
 }
 
 // @f4 0x1402fc330  shared/tesforms/objects/BGSMod_Property.cpp:291

@@ -86,18 +86,18 @@ static inline int GetFormType(const TESForm *form) {
 class TESSpellList : public BaseFormComponent {
 public:
   struct SpellData {
-    SpellSlot<SpellItem> *spells;
-    SpellSlot<TESLevSpell> *levSpells;
-    SpellSlot<TESShout> *shouts;
-    unsigned numSpells;
-    unsigned numLevSpells;
-    unsigned numShouts;
+    SpellSlot<SpellItem> *pSpellsA;
+    SpellSlot<TESLevSpell> *pLevSpellsA;
+    SpellSlot<TESShout> *pShoutsA;
+    unsigned uiNumSpells;
+    unsigned uiNumLevSpells;
+    unsigned uiNumShouts;
 
-    unsigned GetSpellCount() const { return numSpells; }
+    unsigned GetSpellCount() const { return uiNumSpells; }
 
-    SpellSlot<TESLevSpell> &GetLeveledSpell(unsigned i) { return levSpells[i]; }
-    SpellSlot<TESShout> &GetShout(unsigned i) { return shouts[i]; }
-    SpellSlot<SpellItem> &GetSpell(unsigned index) { return spells[index]; }
+    SpellSlot<TESLevSpell> &GetLeveledSpell(unsigned i) { return pLevSpellsA[i]; }
+    SpellSlot<TESShout> &GetShout(unsigned i) { return pShoutsA[i]; }
+    SpellSlot<SpellItem> &GetSpell(unsigned index) { return pSpellsA[index]; }
   };
   SpellData *pSpellData;
   SpellData *GetSpellData() const { return pSpellData; }
@@ -158,21 +158,21 @@ void TESSpellList::InitComponent(TESForm *apOwner) {
       newSpells = SpellSlot<SpellItem>::Allocate(spellsA.Count());
       spellsA.CopyTo(newSpells);
     }
-    delete[] GetSpellData()->spells;
-    GetSpellData()->spells = newSpells;
-    GetSpellData()->numSpells = spellsA.Count();
+    delete[] GetSpellData()->pSpellsA;
+    GetSpellData()->pSpellsA = newSpells;
+    GetSpellData()->uiNumSpells = spellsA.Count();
   }
   if (numLev) {
-    GetSpellData()->levSpells = SpellSlot<TESLevSpell>::Allocate(numLev);
+    GetSpellData()->pLevSpellsA = SpellSlot<TESLevSpell>::Allocate(numLev);
     for (unsigned i = 0; i < numLev; ++i)
       GetSpellData()->GetLeveledSpell(i) = leveledSpellsA[i];
-    GetSpellData()->numLevSpells = numLev;
+    GetSpellData()->uiNumLevSpells = numLev;
   }
   if (numShouts) {
-    GetSpellData()->shouts = SpellSlot<TESShout>::Allocate(numShouts);
+    GetSpellData()->pShoutsA = SpellSlot<TESShout>::Allocate(numShouts);
     for (unsigned i = 0; i < numShouts; ++i)
       GetSpellData()->GetShout(i) = shoutsA[i];
-    GetSpellData()->numShouts = numShouts;
+    GetSpellData()->uiNumShouts = numShouts;
   }
 }
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

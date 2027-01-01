@@ -61,13 +61,13 @@ hclObjectSpaceMeshMeshDeformPOperator::hclObjectSpaceMeshMeshDeformPOperator()
 namespace ns_hkArray_hclObjectSpaceDeformer_LocalBlockP_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclObjectSpaceDeformer_LocalBlockP {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hclObjectSpaceDeformer_LocalBlockP_hkContainerHeapAllocator_dtor(hkArray48* self) {
+void hkArray_hclObjectSpaceDeformer_LocalBlockP_hkContainerHeapAllocator_dtor(hkArray_hclObjectSpaceDeformer_LocalBlockP* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -82,13 +82,13 @@ void hkArray_hclObjectSpaceDeformer_LocalBlockP_hkContainerHeapAllocator_dtor(hk
 namespace ns_hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedP {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedP {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedP(hkArray48* self) {
+void hkArray_dtor_hclObjectSpaceDeformer_LocalBlockUnpackedP(hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedP* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -213,13 +213,13 @@ hclObjectSpaceMeshMeshDeformPOperator* hclObjectSpaceMeshMeshDeformPOperator::hc
 
 // @f4 0x141dfe770  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclObjectSpaceDeformer_LocalBlockP_clearAndDeallocate {
-struct hkArray48 {
+struct hkArrayBase_hclObjectSpaceDeformer_LocalBlockP {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hclObjectSpaceDeformer_LocalBlockP_clearAndDeallocate(hkArray48* self, hkMemoryAllocator* alloc) {
+void hkArrayBase_hclObjectSpaceDeformer_LocalBlockP_clearAndDeallocate(hkArrayBase_hclObjectSpaceDeformer_LocalBlockP* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 128);
@@ -231,13 +231,13 @@ void hkArrayBase_hclObjectSpaceDeformer_LocalBlockP_clearAndDeallocate(hkArray48
 
 // @f4 0x141dfe7d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_LocalBlockUnpackedP {
-struct hkArray48 {
+struct hkArrayBase_hclObjectSpaceDeformer_LocalBlockUnpackedP {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_clearAndDeallocate_LocalBlockUnpackedP(hkArray48* self, hkMemoryAllocator* alloc) {
+void hkArrayBase_clearAndDeallocate_LocalBlockUnpackedP(hkArrayBase_hclObjectSpaceDeformer_LocalBlockUnpackedP* self, hkMemoryAllocator* alloc) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 256);
@@ -251,13 +251,13 @@ void hkArrayBase_clearAndDeallocate_LocalBlockUnpackedP(hkArray48* self, hkMemor
 namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockP {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclObjectSpaceDeformer_LocalBlockP {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockP(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockP(hkArray_hclObjectSpaceDeformer_LocalBlockP* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -287,24 +287,24 @@ inline void ReleaseBlock(void* memory, uint32_t bytes)
     allocator->bufFree(memory, bytes);
 }
 
-struct HavokArray
+struct hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedP
 {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedP(HavokArray* array)
+void hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedP(hkArray_hclObjectSpaceDeformer_LocalBlockUnpackedP* array)
 {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         const uint32_t capacity = capacityAndFlags & 0x3fffffffu;
-        ReleaseBlock(array->data, capacity * 256);
+        ReleaseBlock(array->m_data, capacity * 256);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockUnpackedP
 

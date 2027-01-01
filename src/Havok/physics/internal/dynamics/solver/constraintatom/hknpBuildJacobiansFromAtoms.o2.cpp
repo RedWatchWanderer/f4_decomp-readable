@@ -23,7 +23,7 @@ struct hkpVelocityAccumulator {
   hkVector4f m_scratch0, m_scratch1, m_scratch2, m_scratch3;
 };
 
-struct hknpVelocityAccumulator : hkpVelocityAccumulator {
+struct hkpVelocityAccumulator2 : hkpVelocityAccumulator {
   hkQuaternionf m_coreQworld;
 };
 
@@ -124,10 +124,10 @@ void buildSchemaFromBallSocketAtomNewPhysics(
       reinterpret_cast<hknpStableBallSocketSchema *>(out.m_jacobianSchemas.val());
   schema->setArms(vLocalArmA, vLocalArmB);
 
-  const hknpVelocityAccumulator *velA =
-      static_cast<const hknpVelocityAccumulator *>(in.m_bodyA.val());
-  const hknpVelocityAccumulator *velB =
-      static_cast<const hknpVelocityAccumulator *>(in.m_bodyB.val());
+  const hkpVelocityAccumulator2 *velA =
+      static_cast<const hkpVelocityAccumulator2 *>(in.m_bodyA.val());
+  const hkpVelocityAccumulator2 *velB =
+      static_cast<const hkpVelocityAccumulator2 *>(in.m_bodyB.val());
   schema->m_comAinWorld = velA->m_scratch3;
   schema->m_comAinWorld(3) = in.m_virtMassFactor;
   schema->m_comBinWorld = velB->m_scratch3;
@@ -209,8 +209,8 @@ struct hkpConstraintQueryIn : hkpConstraintQueryStepInfo {
 };
 
 struct hkp1dAngularLimitInfo {
-  hkVector4f axis;
-  float minAngle, maxAngle, angle, tau;
+  hkVector4f m_constrainedDofW;
+  float m_min, m_max, m_computedAngle, m_tau;
 };
 static __forceinline void hkInternalConstraintUtils_inlineCalcRelativeAngle(
     const hkVector4f &twistA, const hkVector4f &twistB, const hkVector4f &refA,
@@ -246,15 +246,15 @@ hkResult bulidJacobianFromTwistLimitAtom(
     const hkRotationf &baseA, const hkRotationf &baseB, hkp1dAngularLimitInfo &ali,
     hkpConstraintQueryOut *out) {
 
-  ali.axis = baseA.getColumn(atom.m_twistAxis);
-  ali.minAngle = atom.m_minAngle;
-  ali.maxAngle = atom.m_maxAngle;
+  ali.m_constrainedDofW = baseA.getColumn(atom.m_twistAxis);
+  ali.m_min = atom.m_minAngle;
+  ali.m_max = atom.m_maxAngle;
   float tauMax;
   hkInternalConstraintUtils_inlineCalcRelativeAngle(
       baseA.getColumn(atom.m_twistAxis), baseB.getColumn(atom.m_twistAxis),
       baseA.getColumn(atom.m_refAxis), baseB.getColumn(atom.m_refAxis),
-      ali.axis, ali.angle, tauMax);
-  ali.tau = in.m_tau * atom.m_angularLimitsTauFactor * tauMax * tauMax;
+      ali.m_constrainedDofW, ali.m_computedAngle, tauMax);
+  ali.m_tau = in.m_tau * atom.m_angularLimitsTauFactor * tauMax * tauMax;
   return HK_SUCCESS;
 }
 } // namespace NpJacobianBuilder
@@ -305,8 +305,8 @@ struct hkpConstraintQueryIn : hkpConstraintQueryStepInfo {
 };
 
 struct hkp1dAngularLimitInfo {
-  hkVector4f axis;
-  float minAngle, maxAngle, angle, tau;
+  hkVector4f m_constrainedDofW;
+  float m_min, m_max, m_computedAngle, m_tau;
 };
 struct hkpConeLimitConstraintAtom {
   unsigned short m_type;
@@ -343,14 +343,14 @@ hkResult buildJacobianFromConeLimitAtom(const hkpConeLimitConstraintAtom &atom,
   hkSimdFloat32 flipAxis;
   flipAxis.setFlipSign(hkSimdFloat32::getConstant<HK_QUADREAL_MINUS1>(),
                        angleMode);
-  ali.tau = in.m_tau * atom.m_angularLimitsTauFactor;
+  ali.m_tau = in.m_tau * atom.m_angularLimitsTauFactor;
   hkSimdFloat32 inv = lenSqrd.sqrtInverse<HK_ACC_23_BIT, HK_SQRT_IGNORE>();
   hkVector4f unit;
   unit.setMul(axis, inv);
-  ali.axis.setMul(unit, flipAxis);
-  angle.store<1>(&ali.angle);
-  ali.minAngle = atom.m_minAngle;
-  ali.maxAngle = atom.m_maxAngle;
+  ali.m_constrainedDofW.setMul(unit, flipAxis);
+  angle.store<1>(&ali.m_computedAngle);
+  ali.m_min = atom.m_minAngle;
+  ali.m_max = atom.m_maxAngle;
   return HK_SUCCESS;
 }
 } // namespace NpJacobianBuilder

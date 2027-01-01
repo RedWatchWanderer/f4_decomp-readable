@@ -38,14 +38,14 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 // The pointers of a string's storage.
 struct TextStorage
 {
-    char* first;
-    char* last;
-    char* limit;
-    TextStorage() : first(0), last(0), limit(0) {}
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
+    TextStorage() : _Myfirst(0), _Mylast(0), _Myend(0) {}
     ~TextStorage()
     {
-        if (first)
-            bnet_impl_detail_ToValue_ctor_helper(first);
+        if (_Myfirst)
+            bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
     }
 };
 
@@ -53,10 +53,10 @@ struct TextStorage
 class bnet_impl_FixedString_1024_1_1_bnet_impl_StdAllocator_char_dtor
 {
 public:
-    bnet_impl_FixedString_1024_1_1_bnet_impl_StdAllocator_char_dtor(const char* text) : length(0)
+    bnet_impl_FixedString_1024_1_1_bnet_impl_StdAllocator_char_dtor(const char* text) : m_length(0)
     {
-        local[0] = 0;
-        storage.last = storage.first;
+        m_buffer[0] = 0;
+        m_dynamicBuffer._Mylast = m_dynamicBuffer._Myfirst;
         bnet_impl_detail_FixedString_Append_char_1024(text);
     }
     ~bnet_impl_FixedString_1024_1_1_bnet_impl_StdAllocator_char_dtor();
@@ -64,9 +64,9 @@ public:
     // Appends text.
     void bnet_impl_detail_FixedString_Append_char_1024(const char* text);
 
-    TextStorage storage;
-    uint64_t length;
-    char local[1024];
+    TextStorage m_dynamicBuffer;
+    uint64_t m_length;
+    char m_buffer[1024];
 };
 typedef bnet_impl_FixedString_1024_1_1_bnet_impl_StdAllocator_char_dtor FixedString1024;
 

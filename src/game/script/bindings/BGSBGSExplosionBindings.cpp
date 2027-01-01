@@ -20,12 +20,12 @@ public:
 };
 
 struct ExplosionRegistrar {
-    EventRegistry* registry;
+    EventRegistry* pPtr;
 };
 
 // Registers the "Explosion" entry (id 0x5A) with the registry.
 void GameScript_BindBGSExplosionTypeToScript(ExplosionRegistrar* registrar) {
-    registrar->registry->RegisterObjectType(0x5A, "Explosion");
+    registrar->pPtr->RegisterObjectType(0x5A, "Explosion");
 }
 
 // @f4 0x142ad6a10  bsscript/bsscriptconstants.h:46

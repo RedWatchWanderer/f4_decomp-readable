@@ -16,8 +16,8 @@ extern "C" void* flexAlloc(int aSize);
 // The owner.  src: reasoned name
 struct PinnedArrayAllocator
 {
-    void* m_p0;  // 0x00
-    int m_i8;    // 0x08
+    void* pBuffer;  // 0x00
+    int uiAllocSize;    // 0x08
     bool Allocate(unsigned int auiMinNewSize, unsigned int auiElemSize);
 };
 
@@ -25,10 +25,10 @@ struct PinnedArrayAllocator
 // src: reasoned name
 bool PinnedArrayAllocator::Allocate(unsigned int auiMinNewSize, unsigned int auiElemSize)
 {
-    m_p0 = flexAlloc(auiMinNewSize * auiElemSize);
-    if (m_p0 != NULL)
+    pBuffer = flexAlloc(auiMinNewSize * auiElemSize);
+    if (pBuffer != NULL)
     {
-        m_i8 = auiMinNewSize;
+        uiAllocSize = auiMinNewSize;
         return true;
     }
     return false;

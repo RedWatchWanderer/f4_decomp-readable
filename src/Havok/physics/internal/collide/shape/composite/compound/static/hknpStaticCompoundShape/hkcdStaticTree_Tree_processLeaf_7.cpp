@@ -97,12 +97,12 @@ struct hknpShapeQueryInfo {
     hknpShapeKeyPath m_shapeKeyPath;
     const hkTransformf* m_shapeToWorld;
     const hknpShapeKeyMask* m_shapeKeyMask;
-    hkUint32 m_parentShapeSize;
-    hkUint32 m_f34;
-    hkUint32 m_f38;
+    hkUint32 m_shapeConvexRadius;
+    hkUint32 m_shapeIsScaled;
+    hkUint32 m_shapeScaleMode;
     hkUint32 m_pad3c;
-    hkVector4f m_v40;
-    hkVector4f m_v50;
+    hkVector4f m_shapeScale;
+    hkVector4f m_shapeScaleOffset;
 
     __forceinline hknpShapeQueryInfo()
         : m_shapeKeyPath()
@@ -115,11 +115,11 @@ struct hknpShapeQueryInfo {
         m_shapeKeyPath = o.m_shapeKeyPath;
         m_shapeToWorld = o.m_shapeToWorld;
         m_shapeKeyMask = nullptr;
-        m_f34 = o.m_f34;
-        m_f38 = o.m_f38;
-        m_v40 = o.m_v40;
-        m_v50 = o.m_v50;
-        m_parentShapeSize = o.m_parentShapeSize;
+        m_shapeIsScaled = o.m_shapeIsScaled;
+        m_shapeScaleMode = o.m_shapeScaleMode;
+        m_shapeScale = o.m_shapeScale;
+        m_shapeScaleOffset = o.m_shapeScaleOffset;
+        m_shapeConvexRadius = o.m_shapeConvexRadius;
         return *this;
     }
 };

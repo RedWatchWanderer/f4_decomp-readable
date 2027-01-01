@@ -151,32 +151,32 @@ public:
 // members this constructor touches are modelled under other names (same layout: one pointer).
 template <class T> class BSTSmartPointerView {
 public:
-    BSTSmartPointerView() : pObject(0) {}
-    T* operator->() const { return pObject; }
-    T* pObject;
+    BSTSmartPointerView() : pPtr(0) {}
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 template <class T> class NiPointerView {
 public:
-    NiPointerView() : pObject(0) {}
+    NiPointerView() : m_pObject(0) {}
     NiPointerView& operator=(T* apObject)
     {
-        if (pObject != apObject) {
-            T* pOld = pObject;
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            pObject = apObject;
+            m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
         }
         return *this;
     }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
-    T* pObject;
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+    T* m_pObject;
 };
 // BSResource::RHandleType<...> in the PDB (one entry pointer)
-struct TextureHandle {
-    TextureHandle() : pEntry(0) {}
+struct BSResource_RHandleType {
+    BSResource_RHandleType() : pEntry(0) {}
     void* pEntry;
 };
 extern const unsigned int BSTScatterTableKernel_deadbeef_BGSHeadPart;   // the scatter table's end-of-list sentinel
@@ -218,32 +218,32 @@ class BSKeyboardDevice {
 public:
     KeyboardVirtuals* pVirtuals;
 };
-class MotionBlurEffect;
+class ImageSpaceEffect;
 struct MotionBlurVirtuals {
     void* slots00[8];
-    bool (*IsActive)(MotionBlurEffect*);               // +0x40
+    bool (*IsActive)(ImageSpaceEffect*);               // +0x40
 };
-class MotionBlurEffect {
+class ImageSpaceEffect {
 public:
     MotionBlurVirtuals* pVirtuals;
-    bool bEnabled;   // 0x8
+    bool bIsActive;   // 0x8
 };
 struct ImageSpaceEffects {
     char pad[0x50];
-    MotionBlurEffect* pMotionBlur;
+    ImageSpaceEffect* pMotionBlur;
 };
 struct ImageSpaceManagerData {
     char pad[0x18];
     ImageSpaceEffects* pEffects;
 };
-struct HeadPartIDs {
+struct TESRace {
     char pad[0x1b0];
-    unsigned int uiSecond;   // 0x1b0
-    unsigned int uiFirst;    // 0x1b4
+    unsigned int Data_eHeadObject;   // 0x1b0
+    unsigned int Data_eHairObject;    // 0x1b4
 };
 struct TESNPCView {
     char pad[0x1b8];
-    HeadPartIDs* pIDs;   // 0x1b8
+    TESRace* pFormRace;   // 0x1b8
 };
 struct MenuCursorView {
     char pad[0x4c];
@@ -371,7 +371,7 @@ public:
     BSTSmartPointerView<BSInputEnableLayer> spInputLayer;        // 0xe8
     LooksInputRepeatHandler InputRepeatHandler;                  // 0xf0
     std::unique_ptr<BSGFxShaderFXTarget> pBracketExtents;        // 0x138
-    TextureHandle hFacePickMask[2];                              // 0x140
+    BSResource_RHandleType hFacePickMask[2];                              // 0x140
     unsigned int uiCurrentRegionID;                              // 0x150
     unsigned int uiLastRegionID;                                 // 0x154
     QueuedPresetIntensityChangeData QueuedPresetIntensityChange[2];   // 0x158
@@ -491,9 +491,9 @@ LooksMenu::LooksMenu(const UIMessage&)
             TESObjectREFR_SetLocationOnReference(spMirrorTarget, Main_spWorldRoot->pNode->kWorldTranslate);
         }
     }
-    const HeadPartIDs* pIDs = Actor_GetNPC(LooksMenuUtils_pChargenUtils[0]->GetActor())->pIDs;
-    const unsigned int uiFirst = pIDs->uiFirst;
-    const unsigned int uiSecond = pIDs->uiSecond;
+    const TESRace* pIDs = Actor_GetNPC(LooksMenuUtils_pChargenUtils[0]->GetActor())->pFormRace;
+    const unsigned int uiFirst = pIDs->Data_eHairObject;
+    const unsigned int uiSecond = pIDs->Data_eHeadObject;
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), 0x10, true);
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), 0x11, true);
     Virtuals(LooksMenuUtils_pChargenUtils[0]->GetActor())->Slot74(LooksMenuUtils_pChargenUtils[0]->GetActor(), 0x12, true);
@@ -508,10 +508,10 @@ LooksMenu::LooksMenu(const UIMessage&)
     menuObj.SetMember("isFemale", Scaleform::GFx::Value(static_cast<unsigned int>(TESActorBase_GetSex(Actor_GetNPC(LooksMenuUtils_pChargenUtils[0]->GetActor())) == SEX_FEMALE)));
     menuObj.SetMember("editMode", Scaleform::GFx::Value(LooksMenuUtils_EditMode));
 
-    MotionBlurEffect* peffect = ImageSpaceManager_pInstance->pEffects->pMotionBlur;
+    ImageSpaceEffect* peffect = ImageSpaceManager_pInstance->pEffects->pMotionBlur;
     MotionBlurActive = peffect && peffect->pVirtuals->IsActive(peffect);
     if (MotionBlurActive)
-        peffect->bEnabled = false;
+        peffect->bIsActive = false;
     TextureManagerDoDetachedDegrades = false;
 }
 }   // namespace ns_LooksMenu_ctor
@@ -576,9 +576,9 @@ struct ChargenCharacterUpdateEvent;
 template <int N, int M> class BSUntypedPointerHandle {};
 template <class T, class H> class BSPointerHandle {
 public:
-    unsigned uiHandle;
-    BSPointerHandle() : uiHandle(0) {}
-    BSPointerHandle(const BSPointerHandle &arOther) : uiHandle(arOther.uiHandle) {}
+    unsigned iBits;
+    BSPointerHandle() : iBits(0) {}
+    BSPointerHandle(const BSPointerHandle &arOther) : iBits(arOther.iBits) {}
 };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -727,7 +727,7 @@ extern void hknpBSWorld_unmarkForWrite(const hknpBSWorld *self);
 class bhkWorld {
 public:
     char worldData[0x60];
-    hknpBSWorld *pWorld;
+    hknpBSWorld *spWorldNP;
 };
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 struct bhkWorldLock {
@@ -736,7 +736,7 @@ struct bhkWorldLock {
     Mode eMode;
     bhkWorldLock(bhkWorld *apWorld) : eMode(Write) {
         if (!bhkAutoWorldMark_UseEmptyMarks) {
-            pWorld = apWorld ? apWorld->pWorld : 0;
+            pWorld = apWorld ? apWorld->spWorldNP : 0;
             if (pWorld)
                 hknpBSWorld_markForWrite(pWorld);
         } else {
@@ -779,16 +779,16 @@ public:
 };
 template <class T> class BSTSmartPointer {
 public:
-    T *pObject;
+    T *pPtr;
     ~BSTSmartPointer() {
-        T *pold = pObject;
+        T *pold = pPtr;
         if (pold && pold->DecRef() == 0)
             delete pold;
     }
     void Reset() {
-        T *pold = pObject;
+        T *pold = pPtr;
         if (pold) {
-            pObject = 0;
+            pPtr = 0;
             if (pold->DecRef() == 0)
                 delete pold;
         }
@@ -806,22 +806,22 @@ struct BSSafeSleep {
             Sleep(1);
     }
 };
-struct BSSimpleSpinLock {
-    volatile long iLock;
+struct BSNonReentrantSpinLock {
+    volatile long uiLock;
     void Lock() {
         BSSafeSleep sleeper;
-        while (_InterlockedCompareExchange(&iLock, 1, 0))
+        while (_InterlockedCompareExchange(&uiLock, 1, 0))
             sleeper.Wait();
         _mm_mfence();
     }
     void Unlock() {
         _mm_mfence();
-        _InterlockedExchange(&iLock, 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 };
 struct BSSimpleAutoLock {
-    BSSimpleSpinLock *pLock;
-    BSSimpleAutoLock(BSSimpleSpinLock &arLock) : pLock(&arLock) { pLock->Lock(); }
+    BSNonReentrantSpinLock *pLock;
+    BSSimpleAutoLock(BSNonReentrantSpinLock &arLock) : pLock(&arLock) { pLock->Lock(); }
     ~BSSimpleAutoLock() {
         if (pLock)
             pLock->Unlock();
@@ -833,7 +833,7 @@ struct EntryBase {
     EntryBase *pNext;
 };
 struct EntryBucketQueue {
-    BSSimpleSpinLock Lock;
+    BSNonReentrantSpinLock Lock;
     EntryBase *pHead;
     EntryBase **ppTail;
     void Push(EntryBase *apEntry) {
@@ -844,7 +844,7 @@ struct EntryBucketQueue {
 };
 struct TextureEntryDB;
 struct ReleaseFunctor {
-    TextureEntryDB *pDB;
+    TextureEntryDB *__this;
 };
 struct EntryQueue {
     EntryBucketQueue Buckets[64];
@@ -858,7 +858,7 @@ struct TextureEntryDB {
     EntryQueue ReleaseQueue;
     void FlushReleaseQueue() {
         ReleaseFunctor functor;
-        functor.pDB = this;
+        functor.__this = this;
         for (unsigned i = 0; i < 64; ++i)
             BSResource_EntryBucketQueue_Process_lambda_f0b46634(&ReleaseQueue, &functor);
     }
@@ -1304,25 +1304,25 @@ public:
 
 namespace BSResource {
 struct TextureEntry {
-    char entryKey[0xc];
-    volatile unsigned uiCtrl;
+    char NameID[0xc];
+    volatile unsigned Ctrl;
     char entryData[0x10];
-    NiTexture *pTexture;
+    NiTexture *Data;
     bool IsLoaded() const {
-        unsigned stage = uiCtrl & 0x70000000;
+        unsigned stage = Ctrl & 0x70000000;
         return stage == 0x30000000 || stage == 0x40000000;
     }
 };
 } // namespace BSResource
-struct TextureHandle {
+struct BSResource_RHandleType {
     BSResource::TextureEntry *pEntry;
     operator bool() const { return pEntry != 0; }
-    unsigned QCtrl() const { return pEntry ? pEntry->uiCtrl : 0; }
+    unsigned QCtrl() const { return pEntry ? pEntry->Ctrl : 0; }
     bool IsLoaded() const { return pEntry && pEntry->IsLoaded(); }
-    NiTexture *QTexture() const { return pEntry->pTexture; }
+    NiTexture *QTexture() const { return pEntry->Data; }
 };
-extern int BSTextureDB_WaitFor(const TextureHandle &arHandle, bool abFlush);                       // BSTextureDB::WaitFor
-extern TextureHandle &BSResource_RHandleType_operator_assign_TESDataHandler(TextureHandle *self, BSResource::TextureEntry *apRhs); // RHandleType::operator=
+extern int BSTextureDB_WaitFor(const BSResource_RHandleType &arHandle, bool abFlush);                       // BSTextureDB::WaitFor
+extern BSResource_RHandleType &BSResource_RHandleType_operator_assign_TESDataHandler(BSResource_RHandleType *self, BSResource::TextureEntry *apRhs); // RHandleType::operator=
 
 namespace Scaleform {
 namespace GFx {
@@ -1435,19 +1435,19 @@ void RemoveHairHighlight(TESObjectREFR *apRefObject);
 void HighlightHair(TESObjectREFR *apRefObject);
 } // namespace BSFaceGenUtils
 
-struct HeadPartChangeEntry {
+struct BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int {
     BGSHeadPart::HeadPartType Key;
     unsigned Value;
-    HeadPartChangeEntry *pNext;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *pNext;
 };
 extern void BSTScatterTableKernel_NoOpFunctor_HeadPartType(const BGSHeadPart::HeadPartType &, const unsigned &); // BSTScatterTableKernel::NoOpFunctor
 class HeadPartChangeMap {
 public:
     struct iterator {
-        HeadPartChangeEntry *pEntry;
-        HeadPartChangeEntry *pEnd;
-        explicit iterator(HeadPartChangeEntry *apEnd) : pEntry(apEnd), pEnd(apEnd) {}
-        iterator(HeadPartChangeEntry *apEntries, unsigned auiCapacity) : pEntry(0), pEnd(0) {
+        BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *pEntry;
+        BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *pEnd;
+        explicit iterator(BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *apEnd) : pEntry(apEnd), pEnd(apEnd) {}
+        iterator(BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *apEntries, unsigned auiCapacity) : pEntry(0), pEnd(0) {
             if (apEntries) {
                 pEntry = apEntries;
                 pEnd = apEntries + auiCapacity;
@@ -1463,19 +1463,19 @@ public:
             return *this;
         }
         bool operator!=(const iterator &arRhs) const { return pEntry != arRhs.pEntry; }
-        HeadPartChangeEntry *operator->() const { return pEntry; }
+        BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *operator->() const { return pEntry; }
     };
     unsigned __int64 pad00;
     unsigned pad08;
     unsigned uiCapacity;
     unsigned uiFree;
     unsigned uiGood;
-    const HeadPartChangeEntry *pSentinel;
+    const BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *pSentinel;
     unsigned __int64 allocPad;
-    HeadPartChangeEntry *pEntries;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *pEntries;
     void clear() {
         if (pEntries) {
-            HeadPartChangeEntry *pentry = pEntries;
+            BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *pentry = pEntries;
             unsigned uicount = uiCapacity;
             while (uicount) {
                 --uicount;
@@ -1531,7 +1531,7 @@ class LooksInputRepeatHandler {
 public:
     virtual ~LooksInputRepeatHandler();
     char repeatData[0x3b];
-    bool bRepeating; // our name: the PDB facts carry no layout for this class
+    bool SculptMode; // our name: the PDB facts carry no layout for this class
     char repeatPad[4];
 };
 
@@ -1558,17 +1558,17 @@ class BSGFxShaderFXTarget;
 class LooksMenu : public GameMenuBase, public BSTEventSink<ChargenCharacterUpdateEvent> {
 public:
     struct QueuedPresetIntensityChangeData {
-        unsigned uiRegionID;
+        unsigned uiRegion;
         float fIntensity;
     };
     struct QueuedSaveData {
-        BGSChargenUtils::UndoType eType;
-        unsigned uiTargetRegion;
+        BGSChargenUtils::UndoType Type;
+        unsigned Region;
     };
     BSInputEnableLayer* spInputLayer;
     LooksInputRepeatHandler InputRepeatHandler;
     BSGFxShaderFXTarget* pBracketExtents;
-    TextureHandle hFacePickMask[2];
+    BSResource_RHandleType hFacePickMask[2];
     unsigned uiCurrentRegionID;
     unsigned uiLastRegionID;
     QueuedPresetIntensityChangeData QueuedPresetIntensityChange[2];
@@ -1703,10 +1703,10 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
     const bool bloading = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pActor->pCurrentProcess->QFaceGenLoadPending();
     if (!bloading) {
         bool bchanged = false;
-        if (QueuedPresetIntensityChange[0].uiRegionID != 0xffffffff &&
+        if (QueuedPresetIntensityChange[0].uiRegion != 0xffffffff &&
             !LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetActor()->GetCurrentProcess()->QFaceGenLoadPending()) {
-            ChangePresetIntensity(QueuedPresetIntensityChange[0].uiRegionID, QueuedPresetIntensityChange[0].fIntensity);
-            QueuedPresetIntensityChange[0].uiRegionID = 0xffffffff;
+            ChangePresetIntensity(QueuedPresetIntensityChange[0].uiRegion, QueuedPresetIntensityChange[0].fIntensity);
+            QueuedPresetIntensityChange[0].uiRegion = 0xffffffff;
             QueuedPresetIntensityChange[0].fIntensity = 0.0f;
             bchanged = true;
         }
@@ -1751,11 +1751,11 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
                 }
             }
         }
-        if (QueuedSave.eType != BGSChargenUtils::kUndoType_None && !bchanged) {
+        if (QueuedSave.Type != BGSChargenUtils::kUndoType_None && !bchanged) {
             if (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter])
-                LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->CreateSavePoint(QueuedSave.eType, QueuedSave.uiTargetRegion);
-            QueuedSave.eType = BGSChargenUtils::kUndoType_None;
-            QueuedSave.uiTargetRegion = 0;
+                LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->CreateSavePoint(QueuedSave.Type, QueuedSave.Region);
+            QueuedSave.Type = BGSChargenUtils::kUndoType_None;
+            QueuedSave.Region = 0;
             QueuedPresetIntensityChange[0] = QueuedPresetIntensityChange[1];
             BSTHashMapBase_CopyTo_BGSHeadPart(&QueuedHeadPartChange[1], QueuedHeadPartChange[0]);
             QueuedEyeColorChange[0] = QueuedEyeColorChange[1];
@@ -1772,7 +1772,7 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
     MenuObj.SetMember("enableControls", !bdontInterrupt);
 
     if (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]) {
-        if (InputRepeatHandler.bRepeating || auiTime - LastFaceUpdateTime > uMaxLooksMenuFaceUpdateRate_uValue_str) {
+        if (InputRepeatHandler.SculptMode || auiTime - LastFaceUpdateTime > uMaxLooksMenuFaceUpdateRate_uValue_str) {
             LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->DoUpdate();
             LastFaceUpdateTime = auiTime;
         }
@@ -2243,7 +2243,7 @@ public:
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
     Scaleform::GFx::Value MenuObj;
-    Scaleform::GFx::Movie* pUIMoviePlaceholder;
+    Scaleform::GFx::Movie* pUIMovie;
     uint8_t unk48[0x28];
 };
 
@@ -2655,12 +2655,12 @@ TESIdleForm* AnimationSystemUtils_GetSurgeryMenuBodyCamEndIdle();
 class AddListEntryFunctor {
 public:
     __forceinline AddListEntryFunctor(LooksMenu* apMenu, Scaleform::GFx::Value& arNewItemObj, Scaleform::GFx::Value& arTempVal, Scaleform::GFx::Value& arList)
-        : pMenu(apMenu), rNewItemObj(arNewItemObj), rTempVal(arTempVal), rList(arList) {}
+        : __this(apMenu), rNewItemObj(arNewItemObj), rTempVal(arTempVal), rfeatureList(arList) {}
 
-    LooksMenu* pMenu;
+    LooksMenu* __this;
     Scaleform::GFx::Value& rNewItemObj;
     Scaleform::GFx::Value& rTempVal;
-    Scaleform::GFx::Value& rList;
+    Scaleform::GFx::Value& rfeatureList;
 };
 
 __declspec(noalias) void LooksMenu_lambda_67582782_operator_call(const AddListEntryFunctor* apSelf, const char* apText, bool aApplied);
@@ -3432,7 +3432,7 @@ enum Axis {
 };
 
 struct Group {
-    BSFixedString name;
+    BSFixedString Name;
 };
 }
 
@@ -3565,7 +3565,7 @@ void LooksMenu::InitializeBoneRegions()
                         intensity = -1.0f;
                     newObj.SetMember("presetIntensity", Value(intensity));
                     newObj.SetMember("presetsSupportIntensity", Value(chargen->GetFacialRegionSupportsIntensity(regionID)));
-                    newObj.SetMember("associatedPresetGroup", Value(pgroup->name.QString()));
+                    newObj.SetMember("associatedPresetGroup", Value(pgroup->Name.QString()));
                 } else {
                     const unsigned uicustomizationGroupIndex = chargen->GetFacePartCustomizationGroupIndexFromBoneRegion(regionID);
                     if (uicustomizationGroupIndex != static_cast<unsigned>(-1)) {

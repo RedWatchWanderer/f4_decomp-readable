@@ -595,16 +595,16 @@ struct Element {
     char bytes[0x4];
 };
 
-struct Buffer {
-    Element* m_p;  // 00
+struct hkLocalBuffer_unsigned_int {
+    Element* m_data;  // 00
     int m_size;       // 08
 };
 
 // src: PC_PDB_2019 0x141799750 (hkLocalBuffer<unsigned int>::~hkLocalBuffer<unsigned int>)
 // Frees the buffer's stack (LIFO) allocation: pops it when it is the top block, otherwise the slow path.
-void hkLocalBuffer_unsigned_int_dtor(Buffer* buffer)
+void hkLocalBuffer_unsigned_int_dtor(hkLocalBuffer_unsigned_int* buffer)
 {
-    void* p = buffer->m_p;
+    void* p = buffer->m_data;
     int numBytes = (buffer->m_size * (int)sizeof(Element) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(p, numBytes);
 }
@@ -648,14 +648,14 @@ template <class T>
 class hkLocalBuffer {
 public:
     ~hkLocalBuffer();
-    T* m_p;
+    T* m_data;
     int m_size;
 };
 
 // src: PC_PDB_2019 0x1417997c0
 template <>
 hkLocalBuffer<KeyCenter2>::~hkLocalBuffer() {
-    hkDeallocateStack(m_p, m_size);
+    hkDeallocateStack(m_data, m_size);
 }
 }   // namespace ns_hkLocalBuffer_KeyCenter2_dtor
 
@@ -674,22 +674,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
+	char* m_cur;
 	char m_pad2[8];
-	void* m_pBlockStart;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -704,12 +704,12 @@ template <typename T>
 class hkLocalBuffer
 {
 public:
-	T* m_pData;
-	int m_iSize;
+	T* m_data;
+	int m_size;
 
 	~hkLocalBuffer()
 	{
-		hkLifoAllocator::hkDeallocateStack(m_pData, m_iSize * (int)sizeof(T));
+		hkLifoAllocator::hkDeallocateStack(m_data, m_size * (int)sizeof(T));
 	}
 };
 
@@ -795,19 +795,19 @@ struct hkLifoAllocator {
 };
 
 struct hknpBodyId {
-    char bytes[0x4];
+    char m_value[0x4];
 };
 
-struct Buffer {
-    hknpBodyId* m_p;  // 00
+struct hkLocalBuffer_hknpBodyId {
+    hknpBodyId* m_data;  // 00
     int m_size;       // 08
 };
 
 // src: PC_PDB_2019 0x141799910 (hkLocalBuffer<hknpBodyId>::~hkLocalBuffer<hknpBodyId>)
 // Frees the buffer's stack (LIFO) allocation: pops it when it is the top block, otherwise the slow path.
-void hkLocalBuffer_hknpBodyId_dtor(Buffer* buffer)
+void hkLocalBuffer_hknpBodyId_dtor(hkLocalBuffer_hknpBodyId* buffer)
 {
-    void* p = buffer->m_p;
+    void* p = buffer->m_data;
     int numBytes = (buffer->m_size * (int)sizeof(hknpBodyId) + 127) & ~127;
     ((hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->fastBlockFree(p, numBytes);
 }
@@ -941,17 +941,17 @@ struct hkReferencedObject {
 class PointQueryVisitor {
 public:
     uint8_t pad00[0x200];
-    hkReferencedObject* m_shapeA;
-    hkReferencedObject* m_shapeB;
-    uint32_t m_skipRelease;
+    hkReferencedObject* m_queryContext_m_queryTriangle;
+    hkReferencedObject* m_queryContext_m_targetTriangle;
+    uint32_t m_queryContext_m_externallyAllocatedTriangles;
 
     void PointQueryVisitor_dtor();
 };
 
 void PointQueryVisitor::PointQueryVisitor_dtor() {
-    if (m_skipRelease == 0) {
-        m_shapeA->removeReference();
-        m_shapeB->removeReference();
+    if (m_queryContext_m_externallyAllocatedTriangles == 0) {
+        m_queryContext_m_queryTriangle->removeReference();
+        m_queryContext_m_targetTriangle->removeReference();
     }
 }
 }   // namespace ns_PointQueryVisitor_dtor
@@ -992,17 +992,17 @@ public:
     ~RayCastVisitor();
 
     uint8_t pad00[0x140];
-    hkReferencedObject* first;
-    hkReferencedObject* second;
-    int32_t flag;
+    hkReferencedObject* m_queryContext_m_queryTriangle;
+    hkReferencedObject* m_queryContext_m_targetTriangle;
+    int32_t m_queryContext_m_externallyAllocatedTriangles;
 };
 
 // src: PC_PDB_2019 0x141799b40
 RayCastVisitor::~RayCastVisitor()
 {
-    if (flag == 0) {
-        first->removeReference();
-        second->removeReference();
+    if (m_queryContext_m_externallyAllocatedTriangles == 0) {
+        m_queryContext_m_queryTriangle->removeReference();
+        m_queryContext_m_targetTriangle->removeReference();
     }
 }
 }   // namespace ns_RayCastVisitor_dtor

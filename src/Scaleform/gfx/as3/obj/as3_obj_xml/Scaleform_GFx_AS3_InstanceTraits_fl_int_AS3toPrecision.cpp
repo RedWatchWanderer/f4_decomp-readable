@@ -57,7 +57,7 @@ struct DoubleFormatter {
     uint32_t pad34;
     double Value;
     uint64_t Len;
-    char buf[0x15c];
+    char Buff[0x15c];
 
     __forceinline DoubleFormatter(double v);
     __forceinline ~DoubleFormatter();

@@ -42,14 +42,14 @@ public:
     virtual void HasIDCode();
     virtual const BSFixedString* QUserEvent() const;
 
-    unsigned int device;            // 0x08
+    unsigned int eDevice;            // 0x08
     unsigned int _DeviceID;             // 0x0C
     void* unk10;                    // 0x10
     InputEvent* pNext;                    // 0x18
     unsigned int uiTimeCode;             // 0x20
     unsigned int eHandled;             // 0x24
     void* strUserEvent_pData;                    // 0x28
-    unsigned int id;                // 0x30
+    unsigned int iIDCode;                // 0x30
     unsigned int unk34;             // 0x34
     float fValue;                   // 0x38
     float fHeldDownSecs;            // 0x3C
@@ -156,7 +156,7 @@ extern float fLoadingModel_TriggerZoomSpeed_uValue_str;
 // src: PC_PDB_2019 0x141297770
 void LoadingMenu::HandleEvent(const ButtonEvent* apEvent)
 {
-    if (apEvent->device == 2)
+    if (apEvent->eDevice == 2)
     {
         // Q14: initialisation of the local static XButtonStr, written out.
         unsigned int flags = UserEvents_QXButton_local_static_guard;
@@ -210,7 +210,7 @@ void LoadingMenu::HandleEvent(const ButtonEvent* apEvent)
 
     if (LoadingMenu_bTestingLoadingMenu_S && apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f)
     {
-        if ((apEvent->device == 0 && apEvent->id == 9) || (apEvent->device == 2 && apEvent->id == 0x2000))
+        if ((apEvent->eDevice == 0 && apEvent->iIDCode == 9) || (apEvent->eDevice == 2 && apEvent->iIDCode == 0x2000))
             LoadingMenu_bTestingLoadingMenu_S = false;
     }
     const_cast<ButtonEvent*>(apEvent)->eHandled = InputEvent::HR_HANDLED_STOP;
@@ -257,42 +257,42 @@ public:
         void ObjectRelease(Value* apValue, void* apObject);
     };
 
-    Value() : pObjectInterface(nullptr), type(VT_Undefined) {}
+    Value() : pObjectInterface(nullptr), Type(VT_Undefined) {}
     ~Value() { ChangeType(VT_Undefined); }
 
     // Bit 6 of the type says that the movie still holds the object and must release it.
     void ChangeType(ValueType auiType)
     {
-        if ((bool)((type >> 6) & 1))
+        if ((bool)((Type >> 6) & 1))
         {
-            pObjectInterface->ObjectRelease(this, value.pObj);
+            pObjectInterface->ObjectRelease(this, mValue.pObj);
             pObjectInterface = nullptr;
         }
-        type = auiType;
+        Type = auiType;
     }
 
     void SetInt(int aiValue)
     {
         ChangeType(VT_Int);
-        value.i = aiValue;
+        mValue.i = aiValue;
     }
 
     void SetNumber(double afValue)
     {
         ChangeType(VT_Number);
-        value.f = afValue;
+        mValue.f = afValue;
     }
 
     void SetString(const char* apchValue)
     {
         ChangeType(VT_String);
-        value.pch = apchValue;
+        mValue.pch = apchValue;
     }
 
-    bool IsDisplayObject() const { return (type & 0x8F) == VT_DisplayObject; }
+    bool IsDisplayObject() const { return (Type & 0x8F) == VT_DisplayObject; }
 
     ObjectInterface* pObjectInterface;   // 0x00
-    unsigned int type;                   // 0x08
+    unsigned int Type;                   // 0x08
     unsigned int unk0C;                  // 0x0C
     union
     {
@@ -300,8 +300,8 @@ public:
         int i;
         const char* pch;
         void* pObj;
-    } value;                             // 0x10
-    void* unk18;                         // 0x18
+    } mValue;                             // 0x10
+    void* DataAux;                         // 0x18
 };
 }}
 
@@ -312,20 +312,20 @@ template <class CharType, int aiBufferSize, class Allocator>
 class BSStringT
 {
 public:
-    BSStringT(const CharType* apchValue) : data(nullptr), length(0), capacity(0) { Set(apchValue); }
+    BSStringT(const CharType* apchValue) : pString(nullptr), sLen(0), sMaxLen(0) { Set(apchValue); }
     ~BSStringT() {}
 
     bool Set(const CharType* apchValue, unsigned __int64 auiLength = 0);     // 0x140044040
 
-    __forceinline unsigned int size() const { return length == 0xFFFF ? (unsigned int)strlen(data) : length; }
+    __forceinline unsigned int size() const { return sLen == 0xFFFF ? (unsigned int)strlen(pString) : sLen; }
 
-    __forceinline const CharType& operator[](unsigned __int64 auiIndex) const { return (data ? data : "")[auiIndex]; }
+    __forceinline const CharType& operator[](unsigned __int64 auiIndex) const { return (pString ? pString : "")[auiIndex]; }
 
-    __forceinline const CharType* c_str() const { return data ? data : ""; }
+    __forceinline const CharType* c_str() const { return pString ? pString : ""; }
 
-    CharType* data;            // 0x00
-    unsigned short length;     // 0x08
-    unsigned short capacity;   // 0x0A
+    CharType* pString;            // 0x00
+    unsigned short sLen;     // 0x08
+    unsigned short sMaxLen;   // 0x0A
 };
 
 // The base of every menu: the movie it is drawn in and its input receiver.
@@ -337,7 +337,7 @@ public:
     void* unk08;                          // 0x08
     void* unk10;                          // 0x10
     void* unk18;                          // 0x18
-    Scaleform::GFx::Value movie;          // 0x20
+    Scaleform::GFx::Value MenuObj;          // 0x20
     void* pUIMovie_pObject;                          // 0x40
     void* CustomRendererName_pData;                          // 0x48
     void* MenuName_pData;                          // 0x50
@@ -415,10 +415,10 @@ protected:
     float unk1F4;                         // 0x1F4
     float unk1F8;                         // 0x1F8
     float unk1FC;                         // 0x1FC
-    float CalcedPanMaximaX;               // 0x200
-    float CalcedPanMaximaY;               // 0x204
-    float CalcedPanMinimaX;               // 0x208
-    float CalcedPanMinimaY;               // 0x20C
+    float CalcedPanMaxima_x;               // 0x200
+    float CalcedPanMaxima_y;               // 0x204
+    float CalcedPanMinima_x;               // 0x208
+    float CalcedPanMinima_y;               // 0x20C
     unsigned __int64 LastAdvanceMovieTime;   // 0x210
     unsigned __int64 LastUserInteractTime;   // 0x218
     unsigned __int64 LastPanTime;            // 0x220
@@ -427,12 +427,12 @@ protected:
     void* hRotationSoundLoop;             // 0x238
     void* hZoomSoundLoop;                 // 0x240
     BGSModelMaterialSwap* pModelMaterialSwap;             // 0x248
-    float ModelInitialRotationX;          // 0x250
-    float ModelInitialRotationY;          // 0x254
-    float ModelInitialRotationZ;          // 0x258
-    float ModelTranslationOffsetX;        // 0x25C
-    float ModelTranslationOffsetY;        // 0x260
-    float ModelTranslationOffsetZ;        // 0x264
+    float ModelInitialRotation_x;          // 0x250
+    float ModelInitialRotation_y;          // 0x254
+    float ModelInitialRotation_z;          // 0x258
+    float ModelTranslationOffset_x;        // 0x25C
+    float ModelTranslationOffset_y;        // 0x260
+    float ModelTranslationOffset_z;        // 0x264
     float ModelScale;                     // 0x268
     unsigned int NumFrames;               // 0x26C
     bool bLoadingIntoInterior;            // 0x270
@@ -482,17 +482,17 @@ void LoadingMenu::SendLoadingText()
         {
             if (loadText[i] == '\r')
             {
-                char* __restrict pBuf = loadText.data;
+                char* __restrict pBuf = loadText.pString;
                 const unsigned __int64 uiPos = i;
                 if (pBuf && uiPos < loadText.size())
                     pBuf[uiPos] = ' ';
             }
         }
         // The buffer's address is kept until the movie has read it.
-        char* __restrict pData = loadText.data;
+        char* __restrict pData = loadText.pString;
 
         params[2].SetString(loadText.c_str());
-        movie.pObjectInterface->Invoke(movie.value.pObj, nullptr, "SetLoadingText", params, 3, movie.IsDisplayObject());
+        MenuObj.pObjectInterface->Invoke(MenuObj.mValue.pObj, nullptr, "SetLoadingText", params, 3, MenuObj.IsDisplayObject());
         if (pData)
             MemoryManager::Instance().Deallocate(pData, false);
     }
@@ -507,7 +507,7 @@ void LoadingMenu::SendLoadingText()
             fRatio = 0.0f;
         const double dRatio = fRatio;
         LvlParams[1].SetNumber(dRatio);
-        movie.pObjectInterface->Invoke(movie.value.pObj, nullptr, "SetLevel", LvlParams, 2, movie.IsDisplayObject());
+        MenuObj.pObjectInterface->Invoke(MenuObj.mValue.pObj, nullptr, "SetLevel", LvlParams, 2, MenuObj.IsDisplayObject());
     }
 }
 }   // namespace ns_LoadingMenu_SendLoadingText
@@ -574,22 +574,22 @@ public:
   virtual NiAVObject *GetObjectByName(const BSFixedString &arName);
   unsigned char pad10[0x20];
   NiTransform Local;
-  NiTransform World;
+  NiTransform m_kWorld;
   NiBound WorldBound;
 };
 class NiNode : public NiAVObject {};
 
 
-struct ModelEntry {
+struct BSResource_Entry {
   unsigned char pad00[0xc];
-  unsigned int uiFlags;
+  unsigned int Ctrl;
   unsigned char pad10[0x10];
-  NiPointer<NiNode> data;
+  NiPointer<NiNode> Data;
 };
-struct ModelHandle {
-  ModelEntry *pEntry;
+struct BSResource_RHandleType {
+  BSResource_Entry *pEntry;
   enum STATE { STATE_LOADED = 0x30000000, STATE_PROCESSED = 0x40000000 };
-  STATE QState() const { return static_cast<STATE>(pEntry->uiFlags & 0x70000000); }
+  STATE QState() const { return static_cast<STATE>(pEntry->Ctrl & 0x70000000); }
   bool IsLoaded() const {
     if (!pEntry)
       return false;
@@ -600,7 +600,7 @@ struct ModelHandle {
 
 struct BGSModelMaterialSwap {
   unsigned char pad00[0x30];
-  BGSMaterialSwap *pSwap;
+  BGSMaterialSwap *pSwapForm;
   float fColorRemappingIndex;
   static void Apply(NiAVObject *apObject, const BGSMaterialSwap *apSwap, float afColorIndex, float afDefault,
                     BSTextureDB::QueuedHandles *apHandles);
@@ -608,7 +608,7 @@ struct BGSModelMaterialSwap {
 class ProcessObjectsCheck {
 public:
   unsigned char pad00[8];
-  bool bStarted;
+  bool bRunning;
   unsigned char pad09[7];
   bool CheckFinished();
 };
@@ -631,7 +631,7 @@ public:
   unsigned char pad000[0xf0];
   ProcessObjectsCheck Upgrader;
   unsigned char pad100[0x18];
-  ModelHandle hForegroundModel;
+  BSResource_RHandleType hForegroundModel;
   NiAVObject *pZoomTarget;
   unsigned char pad128[0x8c];
   float MaxZoom;
@@ -640,10 +640,10 @@ public:
   float VerticalBoundOffset;
   unsigned char pad1c4[0xc];
   NiMatrix3 InitialRotation;
-  float CalcedPanMaximaX;
-  float CalcedPanMaximaY;
-  float CalcedPanMinimaX;
-  float CalcedPanMinimaY;
+  float CalcedPanMaxima_x;
+  float CalcedPanMaxima_y;
+  float CalcedPanMinima_x;
+  float CalcedPanMinima_y;
   unsigned char pad210[0x38];
   const BGSModelMaterialSwap *pModelMaterialSwap;
   NiPoint3 ModelInitialRotation;
@@ -666,10 +666,10 @@ struct GeometryBounds {
 };
 struct ScreenEdgeTest {
   NiPoint3 &testPt;
-  LoadingMenu *pThis;
+  LoadingMenu *__this;
   Interface3D::Renderer *&plmr;
   ScreenEdgeTest(NiPoint3 &arPt, LoadingMenu *apThis, Interface3D::Renderer *&arpRenderer)
-      : testPt(arPt), pThis(apThis), plmr(arpRenderer) {}
+      : testPt(arPt), __this(apThis), plmr(arpRenderer) {}
 };
 
 extern void BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(NiAVObject *apObject, GeometryBounds &arFunc);
@@ -686,11 +686,11 @@ extern BSFixedString LoadingMenuZoomTargetName;
 
 // src: PC_PDB_2019 0x1412993a0
 void LoadingMenu::InitModel() {
-  LoadingMenu_spModel = hForegroundModel.IsLoaded() ? hForegroundModel.pEntry->data : NiPointer<NiNode>();
+  LoadingMenu_spModel = hForegroundModel.IsLoaded() ? hForegroundModel.pEntry->Data : NiPointer<NiNode>();
   if (ModelRequested && LoadingMenu_spModel) {
-    if (!Upgrader.bStarted) {
+    if (!Upgrader.bRunning) {
       if (pModelMaterialSwap)
-        BGSModelMaterialSwap::Apply(LoadingMenu_spModel, pModelMaterialSwap->pSwap, pModelMaterialSwap->fColorRemappingIndex,
+        BGSModelMaterialSwap::Apply(LoadingMenu_spModel, pModelMaterialSwap->pSwapForm, pModelMaterialSwap->fColorRemappingIndex,
                                     FLT_MAX, 0);
       ProcessObjectsCheck_Set(&Upgrader, LoadingMenu_spModel);
       Main::UpgradeTexturesAndCheck(Upgrader);
@@ -710,26 +710,26 @@ void LoadingMenu::InitModel() {
       GeometryBounds bounds = {HorizontalBoundX, HorizontalBoundY, minZ, maxZ};
       BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(LoadingMenu_spModel, bounds);
       HorizontalBound = HorizontalBoundX < HorizontalBoundY ? HorizontalBoundX : HorizontalBoundY;
-      hForegroundModel.pEntry->data->Local.Translate = ModelTranslationOffset;
+      hForegroundModel.pEntry->Data->Local.Translate = ModelTranslationOffset;
       BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel->SetAttachedArtObject(LoadingMenu_spModel);
       bhkNPCollisionObject::ResetSim(LoadingMenu_spModel, true);
       HorizontalBound = sqrtf(HorizontalBound);
       VerticalBound = (maxZ - minZ) * 0.5f;
       VerticalBoundOffset = (maxZ + minZ) * 0.5f;
-      pZoomTarget = hForegroundModel.pEntry->data->GetObjectByName(LoadingMenuZoomTargetName);
+      pZoomTarget = hForegroundModel.pEntry->Data->GetObjectByName(LoadingMenuZoomTargetName);
       NiPoint3 direction(0.0f, 1.0f, 0.0f);
       if (pZoomTarget) {
-        direction = pZoomTarget->World.Translate;
+        direction = pZoomTarget->m_kWorld.Translate;
         direction.Unitize();
       }
       NiPoint3 testPt = LoadingMenu_spModel->Local.Translate - direction * (LoadingMenu_spModel->WorldBound.fRadius * MaxZoom);
       Interface3D::Renderer *plmr = BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel->GetRenderer();
-      CalcedPanMaximaX = testPt.x + BinarySearch_lambda_73a52c3e(0.0f, 2048.0f, 1.0f, ScreenEdgeTest(testPt, this, plmr));
-      CalcedPanMinimaX = testPt.x + BinarySearch_lambda_bb8dd456(-2048.0f, 0.0f, 1.0f, ScreenEdgeTest(testPt, this, plmr));
-      CalcedPanMaximaY = testPt.z + BinarySearch_lambda_b87e4430(0.0f, 2048.0f, 1.0f, ScreenEdgeTest(testPt, this, plmr));
-      CalcedPanMinimaY = testPt.z + BinarySearch_lambda_2158f985(-2048.0f, 0.0f, 1.0f, ScreenEdgeTest(testPt, this, plmr));
-      CalcedPanMaximaX = NiMax(CalcedPanMaximaX, LoadingMenu_spModel->Local.Translate.x);
-      CalcedPanMinimaX = NiMin(CalcedPanMinimaX, LoadingMenu_spModel->Local.Translate.x);
+      CalcedPanMaxima_x = testPt.x + BinarySearch_lambda_73a52c3e(0.0f, 2048.0f, 1.0f, ScreenEdgeTest(testPt, this, plmr));
+      CalcedPanMinima_x = testPt.x + BinarySearch_lambda_bb8dd456(-2048.0f, 0.0f, 1.0f, ScreenEdgeTest(testPt, this, plmr));
+      CalcedPanMaxima_y = testPt.z + BinarySearch_lambda_b87e4430(0.0f, 2048.0f, 1.0f, ScreenEdgeTest(testPt, this, plmr));
+      CalcedPanMinima_y = testPt.z + BinarySearch_lambda_2158f985(-2048.0f, 0.0f, 1.0f, ScreenEdgeTest(testPt, this, plmr));
+      CalcedPanMaxima_x = NiMax(CalcedPanMaxima_x, LoadingMenu_spModel->Local.Translate.x);
+      CalcedPanMinima_x = NiMin(CalcedPanMinima_x, LoadingMenu_spModel->Local.Translate.x);
       LoadingMenu_InitLighting(this);
       ModelRequested = false;
     }

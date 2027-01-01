@@ -158,7 +158,7 @@ struct DBTraits
 {
     struct ArgsType
     {
-        bool bIsInDataDir;
+        bool IsEffectMaterial;
     };
 };
 struct RHandle;
@@ -177,7 +177,7 @@ extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 BSResource::ErrorCode BSMaterialDB::Request(const BSResource::ID& arNameID, RHandle& arResult, bool aAllowSearch, uint32_t aPriority)
 {
     DBTraits::ArgsType args;
-    args.bIsInDataDir = arNameID.uiDir == BSMaterialDB_MaterialIDBGEM_uiExt;
+    args.IsEffectMaterial = arNameID.uiDir == BSMaterialDB_MaterialIDBGEM_uiExt;
     BSResource::ErrorCode eResult = BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData((MaterialEntryDB*)(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x100), 0, arNameID, arResult, aAllowSearch, aPriority, args);
     if (eResult == BSResource::RC_NOT_FOUND)
         BSResource_IEntryDB_QRequestQueuedCB_instance();
@@ -205,9 +205,9 @@ using namespace BSResource;
 
 struct MaterialEntry;
 struct ArgsType {
-  bool bDefault;
+  bool IsEffectMaterial;
 };
-struct RHandle {
+struct BSResource_RHandleType {
   MaterialEntry *pEntry;
 };
 
@@ -217,9 +217,9 @@ extern void BSResource_REntryCache_Remove_BSShaderData(void *self, const Materia
 extern void BSResource_EntryQueue_Push_BSShaderData(void *self, MaterialEntry *apEntry) throw();
 extern MaterialEntry *BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(void *self, const ID &arID,
                                     void (&arFunctor)(const MaterialEntry &)) throw();
-extern RHandle &BSResource_RHandleType_operator_assign_BSShaderData(RHandle *self, MaterialEntry *apRhs) throw();
+extern BSResource_RHandleType &BSResource_RHandleType_operator_assign_BSShaderData(BSResource_RHandleType *self, MaterialEntry *apRhs) throw();
 extern ErrorCode BSResource_EntryDBBase_DemandEntry_BSMaterialDB(void *self, const char *apNameText,
-                               MaterialEntry *apEntry, RHandle &arResult,
+                               MaterialEntry *apEntry, BSResource_RHandleType &arResult,
                                const ArgsType &arUserArgs,
                                bool abSearchIfNoStream) throw();
 extern void BSResource_REntryCache_NoOpFunctor_BSShaderData(const MaterialEntry &);
@@ -267,7 +267,7 @@ static __forceinline bool AcquireIfAvailOrBusy(const ID &arID, HandleType &arHan
 }
 namespace BSMaterialDB {
 // src: PC_PDB_2019 0x141c9cfd0
-ErrorCode Demand(const char *apNameText, RHandle &arResult, bool abForceReload) {
+ErrorCode Demand(const char *apNameText, BSResource_RHandleType &arResult, bool abForceReload) {
   if (!apNameText || !*apNameText)
     return RC_INVALID_NAME;
   struct {
@@ -282,7 +282,7 @@ ErrorCode Demand(const char *apNameText, RHandle &arResult, bool abForceReload) 
       BSResource_REntryCache_Remove_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB->kCache, ctx.pEntry);
   }
   ArgsType args;
-  args.bDefault = srcID.uiExt == BSMaterialDB_MaterialIDBGEM_uiExt;
+  args.IsEffectMaterial = srcID.uiExt == BSMaterialDB_MaterialIDBGEM_uiExt;
   MaterialEntryDB *db = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
   ErrorCode eResult = RC_NOT_FOUND;
   MaterialEntry *pEntry = BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(db->kCache, srcID, BSResource_REntryCache_NoOpFunctor_BSShaderData);
@@ -310,7 +310,7 @@ struct QueuedHandles {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    int32_t BusyList;
 };
 
 // vtables of the collection base and of BSMaterialDB::QueuedHandles (primary, PostFlushNotify) (src: RTTI)
@@ -331,7 +331,7 @@ QueuedHandles* ConstructBSMaterialDB_QueuedHandles(QueuedHandles* handles, void*
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSMaterialDB_IEntryDB;
     handles->queueState = 0x80000000;
     BSTArrayBase_ctor(&handles->queueSize);
-    handles->unkc8 = -1;
+    handles->BusyList = -1;
     handles->vtable = BSMaterialDB_QueuedHandles_vftable_QueuedFile;
     handles->postFlushNotifyVtable = BSMaterialDB_QueuedHandles_vftable_BSResource;
     return handles;
@@ -382,7 +382,7 @@ struct SmallAllocator {
 // A small array of handles.  src: reasoned name
 struct HandleArray {
     ~HandleArray() { BSTArray_Clear_BSMaterialDB_48(this, true); }
-    SmallAllocator allocator;
+    SmallAllocator ExtendedBuffer;
     ArrayBase base;
 };
 
@@ -393,7 +393,7 @@ struct QueuedHandles : QueueBase, LockBase {
         QueueBase::vtable = BSMaterialDB_QueuedHandles_vftable_QueuedFile;
         LockBase::vtable = BSMaterialDB_QueuedHandles_vftable_BSResource;
     }
-    HandleArray handles;
+    HandleArray HandlesA;
 };
 
 void BSMaterialDB_QueuedHandles_dtor(QueuedHandles* self)
@@ -552,7 +552,7 @@ class BSTSmartPointer
 {
 public:
     BSTSmartPointer() {}
-    T* pPointer;
+    T* pPtr;
 };
 
 namespace BSResource
@@ -665,13 +665,13 @@ namespace BSMaterialDB
             if (!pEntry)
             {
                 BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy> reader = BSResource::SDirectory2::GetReader();
-                if (BSResource::SDirectory2::Exists(*reader.pPointer, arID))
+                if (BSResource::SDirectory2::Exists(*reader.pPtr, arID))
                 {
                     lambda_c4e56dbcbaade9a534b420c52bf14714 functor;
                     functor.pReader = &reader;
                     pEntry = pDB->cache.Acquire(arID, functor);
                 }
-                BSResource::SDirectory2::HandlePolicy::ReleaseReader(reader.pPointer);
+                BSResource::SDirectory2::HandlePolicy::ReleaseReader(reader.pPtr);
             }
         }
 
@@ -771,18 +771,18 @@ void BSMaterialDB_QueuedHandles_OnErrorImpl()
 
 // @f4 0x141c9d7d0  bsmain/BSMaterialDB.cpp:298
 namespace ns_BSMaterialDB_QueuedHandles_TryCompleteTask {
-struct Object {
+struct BSMaterialDB_QueuedHandles {
     uint8_t unk00[0x78];
-    uint32_t flag;
+    uint32_t uiBusyCount;
 };
 
-void BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb(Object* self, void* arg);
+void BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb(BSMaterialDB_QueuedHandles* self, void* arg);
 
-bool BSMaterialDB_QueuedHandles_TryCompleteTask(Object* self)
+bool BSMaterialDB_QueuedHandles_TryCompleteTask(BSMaterialDB_QueuedHandles* self)
 {
     void* local;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_d3b361bb(self, &local);
-    self->flag = 0;
+    self->uiBusyCount = 0;
     return true;
 }
 }   // namespace ns_BSMaterialDB_QueuedHandles_TryCompleteTask
@@ -899,7 +899,7 @@ struct ID {
 };
 
 struct ShaderEntry;
-struct ShaderEntryCache;
+struct BSResource_REntryCache;
 
 extern ShaderEntry BSResource_REntryCache_deadbeef_BSShaderData;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -910,9 +910,9 @@ void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, boo
 void* BSResource_DAP_Allocate(uint32_t size);
 void BSResource_DAP_Deallocate(void* memory);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(ShaderEntry* entry, const ID& id);
-ShaderEntry** BSResource_REntryCache_Search_BSShaderData(const ShaderEntryCache* cache, const ID& id, const ShaderEntry* tombstone);
-ShaderEntry* BSResource_REntryCache_Create_BSShaderData(ShaderEntryCache* cache, const ID& id);
-void BSResource_REntryCache_RemoveTombstones_BSShaderData(ShaderEntryCache* cache);
+ShaderEntry** BSResource_REntryCache_Search_BSShaderData(const BSResource_REntryCache* cache, const ID& id, const ShaderEntry* tombstone);
+ShaderEntry* BSResource_REntryCache_Create_BSShaderData(BSResource_REntryCache* cache, const ID& id);
+void BSResource_REntryCache_RemoveTombstones_BSShaderData(BSResource_REntryCache* cache);
 
 struct ShaderEntry {
     ID id;
@@ -985,7 +985,7 @@ inline void InsertEntry(ShaderEntry** appTable, uint32_t auiSize, ShaderEntry* a
     } while (--uiProbes);
 }
 
-struct ShaderEntryCache {
+struct BSResource_REntryCache {
     BSTAtomicValue<volatile long> Ctrl;
     ShaderEntry** ppTable;
     uint32_t TableSize;
@@ -1031,7 +1031,7 @@ struct ShaderEntryCache {
     ShaderEntry* BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(const ID& arID, void (&arFunctor)(const ShaderEntry&));
 };
 
-ShaderEntry* ShaderEntryCache::BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(const ID& arID, void (&arFunctor)(const ShaderEntry&))
+ShaderEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BSShaderData_BSMaterialDB(const ID& arID, void (&arFunctor)(const ShaderEntry&))
 {
     ShaderEntry* pEntry = 0;
     SpinWait kWait = { 0 };
@@ -1311,42 +1311,42 @@ ResourceEntry *Cache::Acquire<lambda_c4e56dbcbaade9a534b420c52bf14714>(
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_bd0b21bd {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t field_00[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
-struct QueueSlot {
-    long lock;
-    QueueNode* head;
-    QueueNode** tail;
+struct BSResource_EntryQueue {
+    long Lock;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
-struct SlotRing {
-    QueueSlot slots[32];
-    long cursor;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[32];
+    long uiStep;
 };
 
 struct NodeSink {
     void* target;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(void* target, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(void* target, BSResource_Entry* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
-void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(SlotRing* ring, NodeSink* aFunctor)
+void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(BSResource_EntryBucketQueue* ring, NodeSink* aFunctor)
 {
     long oldValue;
     do {
-        oldValue = ring->cursor;
-    } while (_InterlockedCompareExchange(&ring->cursor, (oldValue + 1) & 0x1f, oldValue) != oldValue);
+        oldValue = ring->uiStep;
+    } while (_InterlockedCompareExchange(&ring->uiStep, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    QueueSlot* bucket = &ring->slots[index];
-    QueueNode* node = 0;
+    BSResource_EntryQueue* bucket = &ring->Buckets[index];
+    BSResource_Entry* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&bucket->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -1355,20 +1355,20 @@ void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(SlotRing* ring, NodeSin
             }
         }
         _mm_mfence();
-        QueueNode* first = bucket->head;
+        BSResource_Entry* first = bucket->pHead;
         bool found;
         if (first) {
             node = first;
-            bucket->head = first->next;
-            first->next = 0;
+            bucket->pHead = first->pNext;
+            first->pNext = 0;
             found = true;
-            if (!bucket->head)
-                bucket->tail = &bucket->head;
+            if (!bucket->pHead)
+                bucket->ppTail = &bucket->pHead;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&bucket->lock, 0);
+        _InterlockedExchange(&bucket->Lock, 0);
         if (!found)
             break;
         BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(aFunctor->target, node, index);
@@ -1679,31 +1679,31 @@ namespace BSResource
 
     struct EntryBucketNode
     {
-        uint32_t count;
+        uint32_t Lock;
         char pad04[4];
         void* pHead;
-        void* pTail;
+        void* ppTail;
     };
 
     template <typename Traits>
     struct EntryDBBase
     {
         void* pRootLocation;                    // 0x000
-        uint32_t resourcePriority;              // 0x008
-        uint8_t allowDeadLoadSkipping;          // 0x00c
+        uint32_t ResourcePriorityBase;              // 0x008
+        uint8_t bAllowDeadLoadSkipping;          // 0x00c
         char pad00d[0x080 - 0x00d];
-        volatile uint32_t ctrlValue;            // 0x080
+        volatile uint32_t ECache_Ctrl;            // 0x080
         char pad084[4];
         void* ppTable;                          // 0x088
-        uint32_t tableSize;                     // 0x090
-        uint32_t tombstoneCount;                // 0x094
-        uint32_t active;                        // 0x098
-        uint32_t maxActive;                     // 0x09c
-        uint32_t misses;                        // 0x0a0
+        uint32_t ECache_TableSize;                     // 0x090
+        uint32_t ECache_TombstoneCount;                // 0x094
+        uint32_t ECache_Active;                        // 0x098
+        uint32_t ECache_MaxActive;                     // 0x09c
+        uint32_t ECache_Misses;                        // 0x0a0
         char pad0a4[0x100 - 0x0a4];
-        char streamer[0x100600 - 0x100];        // 0x100
-        EntryBucketNode buckets[32];            // 0x100600
-        volatile uint32_t step;                 // 0x100900
+        char EStreamer[0x100600 - 0x100];        // 0x100
+        EntryBucketNode ReleaseQueue_Buckets[32];            // 0x100600
+        volatile uint32_t ReleaseQueue_uiStep;                 // 0x100900
 
     protected:
         EntryDBBase();
@@ -1717,27 +1717,27 @@ extern "C" void memset_2(void* dst, int value, uint32_t size);
 // src: PC_PDB_2019 0x141c9e780
 BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits> > >::EntryDBBase()
 {
-    resourcePriority = 8;
+    ResourcePriorityBase = 8;
     pRootLocation = nullptr;
-    allowDeadLoadSkipping = 0;
+    bAllowDeadLoadSkipping = 0;
 
     BSResource::ZeroHolder zero = { 0 };
-    ctrlValue = zero.value;
-    (void)ctrlValue;
+    ECache_Ctrl = zero.value;
+    (void)ECache_Ctrl;
 
     void* allocated = BSResource_DAP_Allocate(0x200);
-    tableSize = 0x40;
-    tombstoneCount = 0;
-    active = 0;
+    ECache_TableSize = 0x40;
+    ECache_TombstoneCount = 0;
+    ECache_Active = 0;
     ppTable = allocated;
-    maxActive = 0x10;
-    misses = 0;
+    ECache_MaxActive = 0x10;
+    ECache_Misses = 0;
     memset_2(allocated, 0, 0x200);
 
-    BSResource_Streamer_ctor_BSShaderData(streamer);
+    BSResource_Streamer_ctor_BSShaderData(EStreamer);
 
     int i = 31;
-    void** pHead = &buckets[0].pHead;
+    void** pHead = &ReleaseQueue_Buckets[0].pHead;
     do
     {
         ((uint32_t*)pHead)[-2] = 0;
@@ -1745,7 +1745,7 @@ BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSReso
         pHead[1] = pHead;
         pHead += 3;
     } while (--i >= 0);
-    step = 0;
+    ReleaseQueue_uiStep = 0;
 }
 }   // namespace ns_BSResource_EntryDBBase_ctor_BSMaterialDB
 
@@ -1760,11 +1760,11 @@ void* BSTLocklessQueue_ObjMultiProdCons_ctor_BSShaderData(void* apThis)
 
 // @f4 0x141c9e880  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData {
-struct Entry {
-    int64_t f00;
-    int64_t f08;
+struct BSResource_StreamerTraits_StreamRequest {
+    int64_t KeyHigh;
+    int64_t KeyLow;
     uint64_t f10[6];
-    Entry() : f00(-1), f08(-1) {
+    BSResource_StreamerTraits_StreamRequest() : KeyHigh(-1), KeyLow(-1) {
         f10[0] = 0;
         f10[1] = 0;
         f10[2] = 0;
@@ -1774,41 +1774,41 @@ struct Entry {
     }
 };
 
-struct Ring {
-    void* buf[16384];
-    volatile long f10000;
+struct BSTLocklessQueue_PtrMultiProdCons {
+    void* QueueA[16384];
+    volatile long uiQueueStart;
     uint8_t pad0[0x7c];
-    volatile long f10080;
+    volatile long uiQueueFetched;
     uint8_t pad1[0x7c];
-    volatile long f10100;
+    volatile long uiQueueEnd;
     uint8_t pad2[0x7c];
-    volatile long f10180;
+    volatile long uiQueueAlloced;
     uint8_t pad3[0x7c];
 
-    Ring() {
-        memset(buf, 0, sizeof(buf));
-        f10000 = 0;
-        f10100 = 0;
-        f10080 = 0;
-        f10180 = 0;
+    BSTLocklessQueue_PtrMultiProdCons() {
+        memset(QueueA, 0, sizeof(QueueA));
+        uiQueueStart = 0;
+        uiQueueEnd = 0;
+        uiQueueFetched = 0;
+        uiQueueAlloced = 0;
     }
 };
 
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(Ring* r, Entry* e);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(BSTLocklessQueue_PtrMultiProdCons* r, BSResource_StreamerTraits_StreamRequest* e);
 
-struct LockFreeEntryMap {
-    Entry entries[8192];
-    Ring ring1;
-    Ring ring2;
+struct BSTLocklessQueue_ObjQueueBase {
+    BSResource_StreamerTraits_StreamRequest ObjectA[8192];
+    BSTLocklessQueue_PtrMultiProdCons Queued;
+    BSTLocklessQueue_PtrMultiProdCons Free;
 
-    LockFreeEntryMap();
+    BSTLocklessQueue_ObjQueueBase();
 };
 
 // Initializes the lock-free entry map and enqueues all 8192 free entries.
 // src: reasoned name
-LockFreeEntryMap::LockFreeEntryMap() {
+BSTLocklessQueue_ObjQueueBase::BSTLocklessQueue_ObjQueueBase() {
     for (int i = 0; i < 8192; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(&ring2, &entries[i]);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(&Free, &ObjectA[i]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData
@@ -1816,14 +1816,14 @@ LockFreeEntryMap::LockFreeEntryMap() {
 // @f4 0x141c9ea60  bscore/bstlocklessqueue.h:193
 // A fixed buffer followed by its counters.  src: reasoned name
 struct Buffers {
-    char data[0x20000];
-    uint32_t count20000;
+    char QueueA[0x20000];
+    uint32_t uiQueueStart;
     char unknown20004[0x7c];
-    uint32_t count20080;
+    uint32_t uiQueueFetched;
     char unknown20084[0x7c];
-    uint32_t count20100;
+    uint32_t uiQueueEnd;
     char unknown20104[0x7c];
-    uint32_t count20180;
+    uint32_t uiQueueAlloced;
 
     Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor_BSShaderData();
 };
@@ -1831,11 +1831,11 @@ struct Buffers {
 // Starts with a cleared buffer and every counter at zero.
 Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSShaderData()
 {
-    memset(data, 0, sizeof(data));
-    count20000 = 0;
-    count20100 = 0;
-    count20080 = 0;
-    count20180 = 0;
+    memset(QueueA, 0, sizeof(QueueA));
+    uiQueueStart = 0;
+    uiQueueEnd = 0;
+    uiQueueFetched = 0;
+    uiQueueAlloced = 0;
     return this;
 }
 
@@ -1849,33 +1849,33 @@ struct CounterInit {
     CounterInit(uint32_t v) : value(v) {}
 };
 // A counter shared between threads.  src: reasoned name
-struct Counter {
-    volatile uint32_t value;
-    Counter(const CounterInit& init) : value(init.value) {}
+struct BSTAtomicValue_unsigned_int {
+    volatile uint32_t Value;
+    BSTAtomicValue_unsigned_int(const CounterInit& init) : Value(init.value) {}
 };
 // A table of 0x40 eight-byte slots.  src: reasoned name
-struct SlotTable {
-    Counter counter;
-    void** slots;
-    uint32_t capacity;
-    uint32_t unknown014;
-    uint32_t count;
-    uint32_t growBy;
-    uint32_t unknown020;
+struct BSResource_REntryCache {
+    BSTAtomicValue_unsigned_int Ctrl;
+    void** ppTable;
+    uint32_t TableSize;
+    uint32_t TombstoneCount;
+    uint32_t Active;
+    uint32_t MaxActive;
+    uint32_t Misses;
 
-    SlotTable();
+    BSResource_REntryCache();
 };
 
-SlotTable::SlotTable()
-    : counter(CounterInit(0))
+BSResource_REntryCache::BSResource_REntryCache()
+    : Ctrl(CounterInit(0))
 {
-    slots = (void**)BSResource_DAP_Allocate(0x200);
-    capacity = 0x40;
-    unknown014 = 0;
-    count = 0;
-    growBy = 0x10;
-    unknown020 = 0;
-    memset(slots, 0, 0x200);
+    ppTable = (void**)BSResource_DAP_Allocate(0x200);
+    TableSize = 0x40;
+    TombstoneCount = 0;
+    Active = 0;
+    MaxActive = 0x10;
+    Misses = 0;
+    memset(ppTable, 0, 0x200);
 }
 }   // namespace ns_BSResource_REntryCache_ctor_BSShaderData
 
@@ -1905,52 +1905,52 @@ struct Slot
 };
 
 // A pair of indices (-1 when empty) and six pointers.
-struct Range
+struct BSResource_StreamerTraits_StreamRequest
 {
-    Range() : first(-1), last(-1), p10(0), p18(0), p20(0), p28(0), p30(0), p38(0) {}
+    BSResource_StreamerTraits_StreamRequest() : KeyHigh(-1), KeyLow(-1), pLeft(0), pRight(0), ppRoot(0), ParentAndBlack(0), ppTableSlot(0), pEntry(0) {}
 
-    int64_t first;
-    int64_t last;
-    void* p10;
-    void* p18;
-    void* p20;
-    void* p28;
-    void* p30;
-    void* p38;
+    int64_t KeyHigh;
+    int64_t KeyLow;
+    void* pLeft;
+    void* pRight;
+    void* ppRoot;
+    void* ParentAndBlack;
+    void* ppTableSlot;
+    void* pEntry;
 };
 
 // A chained hash table header; its owner points it at the shared sentinel.
 struct Table
 {
-    Table() : size(0), free(0), entries(0), capacity(0) {}
+    Table() : IDGen(0), pRoot(0), pLowest(0), TableActive(0) {}
 
-    uint32_t size;
-    void* free;                 // 0x08
-    void* entries;              // 0x10
-    const uint32_t* sentinel;   // 0x18
-    uint32_t capacity;          // 0x20
+    uint32_t IDGen;
+    void* pRoot;                 // 0x08
+    void* pLowest;              // 0x10
+    const uint32_t* pTombstone;   // 0x18
+    uint32_t TableActive;          // 0x20
 };
 
-class Pool_BSResource_Streamer_ctor_BSShaderData
+class BSResource_Streamer
 {
 public:
-    Pool_BSResource_Streamer_ctor_BSShaderData();
+    BSResource_Streamer();
 
-    char buffer[0x20000];
-    Block_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData block;      // 0x20000
-    Slot slots[0x2000];   // 0xe0400
-    uint32_t count;                 // 0x100400
+    char pTableA[0x20000];
+    Block_BSTLocklessQueue_ObjQueueBase_ctor_BSShaderData Queue;      // 0x20000
+    Slot CArgsA[0x2000];   // 0xe0400
+    uint32_t SchedProtect;                 // 0x100400
     char pad100404[0x100440 - 0x100404];
-    Range range;          // 0x100440
+    BSResource_StreamerTraits_StreamRequest RescheduleSearchRequest;          // 0x100440
     Table table;          // 0x100480
 };
 
-Pool_BSResource_Streamer_ctor_BSShaderData::Pool_BSResource_Streamer_ctor_BSShaderData() : count(0)
+BSResource_Streamer::BSResource_Streamer() : SchedProtect(0)
 {
-    table.sentinel = &BSResource_Streamer_deadbeef_BSShaderData;
-    range.first = 0;
-    range.last = 0;
-    memset(buffer, 0, sizeof(buffer));
+    table.pTombstone = &BSResource_Streamer_deadbeef_BSShaderData;
+    RescheduleSearchRequest.KeyHigh = 0;
+    RescheduleSearchRequest.KeyLow = 0;
+    memset(pTableA, 0, sizeof(pTableA));
 }
 }   // namespace ns_BSResource_Streamer_ctor_BSShaderData
 
@@ -1960,17 +1960,17 @@ struct ArgsType { bool IsEffectMaterial; };   // the members used here
 
 void BSFixedString_ctor_2(void* string, void* other);
 
-struct Entry {
-    unsigned char flag;  // 00
+struct BSResource_EntryDBTraits_CArgs {
+    unsigned char UserArgs;  // 00
     char unk01[7];
-    char name[8];        // 08
+    char NameText[8];        // 08
 };
 
 // src: reasoned; sets the flag from *flag and copies the name; returns the entry. Name unknown.
-Entry* BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB_ArgsType(Entry* entry, void* aNameText, const ArgsType* arUserArgs)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB_ArgsType(BSResource_EntryDBTraits_CArgs* entry, void* aNameText, const ArgsType* arUserArgs)
 {
-    entry->flag = static_cast<unsigned char>(arUserArgs->IsEffectMaterial);
-    BSFixedString_ctor_2(entry->name, aNameText);
+    entry->UserArgs = static_cast<unsigned char>(arUserArgs->IsEffectMaterial);
+    BSFixedString_ctor_2(entry->NameText, aNameText);
     return entry;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB_ArgsType
@@ -1980,37 +1980,37 @@ namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB {
 
 void BSFixedString_ctor_2(RefPtr* self, const RefPtr* rhs);
 
-struct FlaggedHolder {
-    uint8_t flag;
-    RefPtr ref;
+struct BSResource_EntryDBTraits_CArgs {
+    uint8_t UserArgs;
+    RefPtr NameText;
 };
 
-FlaggedHolder* BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB(FlaggedHolder* self, const FlaggedHolder* arRhs)
+BSResource_EntryDBTraits_CArgs* BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB(BSResource_EntryDBTraits_CArgs* self, const BSResource_EntryDBTraits_CArgs* arRhs)
 {
-    self->flag = arRhs->flag;
-    BSFixedString_ctor_2(&self->ref, &arRhs->ref);
+    self->UserArgs = arRhs->UserArgs;
+    BSFixedString_ctor_2(&self->NameText, &arRhs->NameText);
     return self;
 }
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_ctor_BSMaterialDB
 
 // @f4 0x141c9ec60  bsmain/BSQueuedResourceCollection.h:109
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2 {
-struct Object
+struct BSQueuedResourceCollection_HandleEntry
 {
-    uint64_t unknown000;
+    uint64_t Handle;
     uint8_t unknown008[0x8];
-    uint32_t unknown010;
+    uint32_t NextBusy;
 };
 
 void BSFixedString_ctor_3(uint8_t* destination, uint8_t* source);
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2(Object* destination, Object* aRhs)
+BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2(BSQueuedResourceCollection_HandleEntry* destination, BSQueuedResourceCollection_HandleEntry* aRhs)
 {
-    destination->unknown000 = aRhs->unknown000;
-    aRhs->unknown000 = 0;
+    destination->Handle = aRhs->Handle;
+    aRhs->Handle = 0;
     BSFixedString_ctor_3(destination->unknown008, aRhs->unknown008);
-    destination->unknown010 = aRhs->unknown010;
-    aRhs->unknown010 = 0xffffffff;
+    destination->NextBusy = aRhs->NextBusy;
+    aRhs->NextBusy = 0xffffffff;
     return destination;
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_2
@@ -2052,7 +2052,7 @@ struct Member60 {
 
 // The count of an array; its destructor is the shared one.  src: BSTArray.h note
 struct ArrayCount {
-    uint32_t size;
+    uint32_t iSize;
     ~ArrayCount() { BSTArrayBase_dtor(this); }
 };
 
@@ -2097,75 +2097,75 @@ void BSTArray_dtor_BSMaterialDB_48(void* apArg1)
 
 // @f4 0x141c9edb0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSShaderData {
-struct QueueBlock {
-    void* items[128];
-    QueueBlock* next; // +0x400
+struct BSTObjectArena_Page {
+    void* cBuffer[128];
+    BSTObjectArena_Page* pNext; // +0x400
 };
 
-struct BlockQueue;
-void BSTObjectArenaScrapAlloc_Deallocate(BlockQueue* queue, QueueBlock* block);
-void BSTObjectArenaScrapAllocBase_dtor(BlockQueue* queue);
+struct BSTObjectArena;
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* block);
+void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* queue);
 
-struct BlockQueue {
-    void ReleaseBlock(QueueBlock* block)
+struct BSTObjectArena {
+    void ReleaseBlock(BSTObjectArena_Page* block)
     {
-        QueueBlock* next = block->next;
-        if (block == tail) {
-            readBlock = 0;
-            cursor = 0;
-            tailLink = &head;
-            tail = 0;
+        BSTObjectArena_Page* next = block->pNext;
+        if (block == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            cursor = (char*)next;
+            pCurrHeadPos = (char*)next;
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, block);
-        head = next;
+        pHead = next;
     }
 
     void ReleaseHead()
     {
-        QueueBlock* next = head->next;
-        if (head == tail) {
-            readBlock = 0;
-            cursor = 0;
-            tailLink = &head;
-            tail = 0;
+        BSTObjectArena_Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            cursor = (char*)next;
+            pCurrHeadPos = (char*)next;
         }
-        BSTObjectArenaScrapAlloc_Deallocate(this, head);
-        head = next;
+        BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
+        pHead = next;
     }
 
-    void* allocator;        // +0x00
-    QueueBlock* head;       // +0x08
-    QueueBlock** tailLink;  // +0x10
-    QueueBlock* tail;       // +0x18
-    QueueBlock* freeBlocks; // +0x20
-    void* readBlock;        // +0x28
-    char* cursor;           // +0x30
-    uint32_t count;         // +0x38
+    void* pScrapHeap;        // +0x00
+    BSTObjectArena_Page* pHead;       // +0x08
+    BSTObjectArena_Page** ppTail;  // +0x10
+    BSTObjectArena_Page* pCurr;       // +0x18
+    BSTObjectArena_Page* pAvail; // +0x20
+    void* pCurrAddPos;        // +0x28
+    char* pCurrHeadPos;           // +0x30
+    uint32_t Size;         // +0x38
 };
 
-void BSTObjectArena_dtor_BSShaderData(BlockQueue* queue)
+void BSTObjectArena_dtor_BSShaderData(BSTObjectArena* queue)
 {
-    while (queue->count) {
-        QueueBlock* block = queue->head;
-        queue->cursor += 8;
-        if (queue->cursor >= (char*)&block->next)
+    while (queue->Size) {
+        BSTObjectArena_Page* block = queue->pHead;
+        queue->pCurrHeadPos += 8;
+        if (queue->pCurrHeadPos >= (char*)&block->pNext)
             queue->ReleaseBlock(block);
-        --queue->count;
+        --queue->Size;
     }
-    while (queue->head)
+    while (queue->pHead)
         queue->ReleaseHead();
-    queue->tail = 0;
-    queue->readBlock = 0;
-    queue->cursor = 0;
-    queue->tailLink = &queue->head;
-    while (queue->freeBlocks) {
-        QueueBlock* next = queue->freeBlocks->next;
-        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->freeBlocks);
-        queue->freeBlocks = next;
+    queue->pCurr = 0;
+    queue->pCurrAddPos = 0;
+    queue->pCurrHeadPos = 0;
+    queue->ppTail = &queue->pHead;
+    while (queue->pAvail) {
+        BSTObjectArena_Page* next = queue->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->pAvail);
+        queue->pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(queue);
 }
@@ -2189,11 +2189,11 @@ namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_dtor {
 // Reference: FNV hkfreelistallocator.cpp reverse destruction. This is a sparse ABI view; large tail offsets are measured from the target, not filler arrays.
 class BSFixedString {void* value;public:~BSFixedString();};
 struct StringEntry {BSFixedString name;unsigned __int64 field8;};
-struct Pool;
-struct Drain {void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(Pool**);};
+struct BSResource_EntryDBBase;
+struct Drain {void BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(BSResource_EntryDBBase**);};
 struct Embedded {void* field0;void BSResource_REntryCache_Clear_BSShaderData();};
-struct Pool {
-unsigned __int64 field0;
+struct BSResource_EntryDBBase {
+unsigned __int64 pRootLocation;
 unsigned __int64 field8;
 unsigned __int64 field10;
 unsigned __int64 field18;
@@ -2209,7 +2209,7 @@ unsigned __int64 field60;
 unsigned __int64 field68;
 unsigned __int64 field70;
 unsigned __int64 field78;
-Embedded field80;void* allocation;
+Embedded field80;void* ECache_ppTable;
 void BSResource_EntryDBBase_EmptyLoadQueue_BSMaterialDB();
 Drain& Drains(){return *reinterpret_cast<Drain*>(reinterpret_cast<char*>(this)+0x100600);}
 StringEntry* StringEnd(){return reinterpret_cast<StringEntry*>(reinterpret_cast<char*>(this)+0x100508);}
@@ -2250,8 +2250,8 @@ unsigned __int64 fielde0;
 unsigned __int64 fielde8;
 unsigned __int64 fieldf0;
 unsigned __int64 fieldf8;
-Pool pool;~EntryDB();};}
-template<>BSResource::EntryDB<BSMaterialDB::DBTraits>::~EntryDB(){vtable=BSResource_EntryDB_BSMaterialDB_DBTraits_vftable;{Pool* current=&pool;current->BSResource_EntryDBBase_EmptyLoadQueue_BSMaterialDB();Pool* context=current;for(unsigned __int64 i=32;i;--i)current->Drains().BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(&context);BSTSingletonSDMBase_pinstanceS_BSMaterialDB=0;StringEntry* end=current->StringEnd();for(int i=8191;i>=0;--i)(--end)->name.~BSFixedString();current->field80.BSResource_REntryCache_Clear_BSShaderData();BSResource_DAP_Deallocate(current->allocation);}BSResource_IEntryDB_dtor(this);}
+BSResource_EntryDBBase pool;~EntryDB();};}
+template<>BSResource::EntryDB<BSMaterialDB::DBTraits>::~EntryDB(){vtable=BSResource_EntryDB_BSMaterialDB_DBTraits_vftable;{BSResource_EntryDBBase* current=&pool;current->BSResource_EntryDBBase_EmptyLoadQueue_BSMaterialDB();BSResource_EntryDBBase* context=current;for(unsigned __int64 i=32;i;--i)current->Drains().BSResource_EntryBucketQueue_Process_lambda_bd0b21bd(&context);BSTSingletonSDMBase_pinstanceS_BSMaterialDB=0;StringEntry* end=current->StringEnd();for(int i=8191;i>=0;--i)(--end)->name.~BSFixedString();current->field80.BSResource_REntryCache_Clear_BSShaderData();BSResource_DAP_Deallocate(current->ECache_ppTable);}BSResource_IEntryDB_dtor(this);}
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_dtor
 
 // @f4 0x141c9eff0  bsresource/BSResourceEntryDB.h:488
@@ -2260,13 +2260,13 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSResource_REntryCache_Clear_BSShaderData(void* self);
 extern "C" void BSResource_DAP_Deallocate(void* self);
 
-struct Cls {
+struct BSResource_EntryDBBase {
     uint8_t unk00[0x80];
     uint8_t unk80[8];
-    void* unk88;
+    void* ECache_ppTable;
 };
 
-extern "C" void BSResource_EntryDBBase_dtor_BSMaterialDB(Cls* self)
+extern "C" void BSResource_EntryDBBase_dtor_BSMaterialDB(BSResource_EntryDBBase* self)
 {
     int edi = 0x1fff;
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0x100508;
@@ -2276,26 +2276,26 @@ extern "C" void BSResource_EntryDBBase_dtor_BSMaterialDB(Cls* self)
         --edi;
     } while (edi >= 0);
     BSResource_REntryCache_Clear_BSShaderData(reinterpret_cast<uint8_t*>(self) + 0x80);
-    void* rcx = self->unk88;
+    void* rcx = self->ECache_ppTable;
     BSResource_DAP_Deallocate(rcx);
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BSMaterialDB
 
 // @f4 0x141c9f080  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_BSShaderData {
-class NiAVObject {
+class BSResource_REntryCache {
 public:
     uint8_t pad0[0x8];
-    void* unk8;
+    void* ppTable;
 };
 
-void BSResource_REntryCache_Clear_BSShaderData(NiAVObject* object);
+void BSResource_REntryCache_Clear_BSShaderData(BSResource_REntryCache* object);
 void BSResource_DAP_Deallocate(void* unk8);
 
-void BSResource_REntryCache_dtor_BSShaderData(NiAVObject* object)
+void BSResource_REntryCache_dtor_BSShaderData(BSResource_REntryCache* object)
 {
     BSResource_REntryCache_Clear_BSShaderData(object);
-    BSResource_DAP_Deallocate(object->unk8);
+    BSResource_DAP_Deallocate(object->ppTable);
 }
 }   // namespace ns_BSResource_REntryCache_dtor_BSShaderData
 
@@ -2337,7 +2337,7 @@ struct BSMaterialReleaseQueue
         BSSpinLock Lock;          // 0x00
         unsigned int uiPad08;     // 0x08
         unsigned int uiPad0C;     // 0x0C
-        BSMaterialEntry* pWrite;  // 0x10
+        BSMaterialEntry* ppTail;  // 0x10
     };
 
     Bucket Buckets[32];             // 0x000
@@ -2352,7 +2352,7 @@ struct BSMaterialDB
 };
 
 // A queued entry handle: the entry pointer, then its name.  // src: PDB 1.10.155
-struct MaterialEntryHandle
+struct BSQueuedResourceCollection_HandleEntry
 {
     BSMaterialEntry* pEntry;  // 0x00
     BSFixedString Name;       // 0x08
@@ -2366,7 +2366,7 @@ extern void BSFixedString_dtor(BSFixedString* name);
 // Destroys an entry handle: releases its name, then returns the entry to the release queue.
 // BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>,2>::HandleEntry::~HandleEntry
 // src: PDB 1.10.155
-void BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB(MaterialEntryHandle* handle)
+void BSQueuedResourceCollection_HandleEntry_dtor_BSMaterialDB(BSQueuedResourceCollection_HandleEntry* handle)
 {
     BSFixedString_dtor(&handle->Name);
     BSMaterialEntry* pEntry = handle->pEntry;
@@ -2538,8 +2538,8 @@ struct PostFlushNotify {
 };
 
 // src: PC_PDB_2019 HandlesA
-struct HandleArray {
-    ~HandleArray() throw() {
+struct BSTArray {
+    ~BSTArray() throw() {
         BSTArray_Clear_BSMaterialDB_48(this, true);
         BSTArrayBase_dtor(&count);
     }
@@ -2556,8 +2556,8 @@ struct HandleArray {
 // // src: PC_PDB_2019 0x141c9f300
 struct QueuedCollection : QueuedFile, PostFlushNotify {
     __forceinline ~QueuedCollection() throw() {}
-    HandleArray handles;
-    uint32_t busyList;
+    BSTArray HandlesA;
+    uint32_t BusyList;
 };
 
 static inline void HeapFree(void* block) {
@@ -2628,9 +2628,9 @@ struct ReleaseManager;
 // One per-frame list of objects whose last reference was dropped (lock, head, tail).
 struct ReleaseQueue
 {
-    int lock;
-    void* head;
-    void* tail;
+    int Lock;
+    void* pHead;
+    void* ppTail;
 };
 
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(RefObject* obj);
@@ -2643,20 +2643,20 @@ extern ReleaseManager* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
 extern ObjectPool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-struct Holder
+struct BSQueuedResourceCollection_HandleEntry
 {
-    RefObject* obj;
-    BSFixedString member;
-    Holder* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_2(unsigned int flags);
+    RefObject* Handle;
+    BSFixedString Name;
+    BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_2(unsigned int flags);
 };
 
 // Destroys the holder: tears down the member at +8, then drops the reference it holds; an object whose last
 // reference goes is queued on the release manager's list for the previous of its 32 frames. With bit 0 of flags
 // set, the holder's memory goes back to its pool (initialised on first use).
-Holder* Holder::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_2(unsigned int flags)
+BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSMaterialDB_2(unsigned int flags)
 {
-    BSFixedString_dtor(&member);
-    RefObject* object = obj;
+    BSFixedString_dtor(&Name);
+    RefObject* object = Handle;
     if (object)
     {
         ReleaseManager* manager = BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
@@ -2728,7 +2728,7 @@ struct SmallAllocator {
 // A small array of handles.  src: reasoned name
 struct HandleArray {
     ~HandleArray() { BSTArray_Clear_BSMaterialDB_48(this, true); }
-    SmallAllocator allocator;
+    SmallAllocator ExtendedBuffer;
     ArrayBase base;
 };
 
@@ -2739,7 +2739,7 @@ struct QueuedHandles : QueueBase, LockBase {
         QueueBase::vtable = BSMaterialDB_QueuedHandles_vftable_QueuedFile;
         LockBase::vtable = BSMaterialDB_QueuedHandles_vftable_BSResource;
     }
-    HandleArray handles;
+    HandleArray HandlesA;
 };
 
 // Destroys the queue and, when asked, frees its memory.
@@ -2761,20 +2761,20 @@ static __forceinline long Cas(volatile long* p, volatile long d, volatile long e
     return _InterlockedCompareExchange(p, d, e);
 }
 
-struct Lock;
+struct BSResource_REntryCache;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void* __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData(Lock* self, void* arg);
+    void* __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData(BSResource_REntryCache* self, void* arg);
 }
 
-struct Lock {
-    VolInt lock;
+struct BSResource_REntryCache {
+    VolInt Ctrl;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = Cas(&lock.v, cur + 1, cur);
+        int32_t cur = Ctrl.v & 0x7FFFFFFF;
+        long prev = Cas(&Ctrl.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -2783,11 +2783,11 @@ struct Lock {
                 } else {
                     Sleep(1);
                 }
-                cur = lock.v & 0x7FFFFFFF;
+                cur = Ctrl.v & 0x7FFFFFFF;
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&Ctrl.v, cur + 1, cur);
         }
     }
 
@@ -2801,17 +2801,17 @@ struct Lock {
 };
 
 #ifdef __clang__
-void* Lock::WithReadLock(void* arg) {
+void* BSResource_REntryCache::WithReadLock(void* arg) {
     LockRead();
     void* entry = BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData(this, arg);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
     return entry;
 }
 #else
-void Lock::WithReadLock(void* arg) {
+void BSResource_REntryCache::WithReadLock(void* arg) {
     LockRead();
     BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData(this, arg);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
 }
 #endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvail_BSShaderData

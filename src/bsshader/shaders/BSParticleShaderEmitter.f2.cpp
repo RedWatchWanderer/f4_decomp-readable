@@ -25,37 +25,37 @@ inline float DegToRad(float fDegrees) { return DEG_TO_RAD_BSParticleShaderEmitte
 class BSParticleShaderProperty {
 public:
     char pad000[0x74];
-    float fParticleSize;            // 74
-    float fParticleSizeVariance;    // 78
-    float fParticleScaleBase;       // 7C
-    float fParticleScaleVariance;   // 80
+    float fLifetime;            // 74
+    float fLifeVar;    // 78
+    float fNormalSpeed;       // 7C
+    float fNormalSpeedVar;   // 80
     char pad084[0xa8 - 0x84];
-    float fRotationInitial;         // A8
-    float fRotationInitialVariance; // AC
-    float fRotationSpeed;           // B0
-    float fRotationSpeedVariance;   // B4
+    float fRotate;         // A8
+    float fRotateVar; // AC
+    float fRotateSpeed;           // B0
+    float fRotateSpeedVar;   // B4
     char pad0b8[0x15c - 0xb8];
-    int iTextureCountU;             // 15C
-    int iTextureCountV;             // 160
+    int uiTextureCountX;             // 15C
+    int uiTextureCountY;             // 160
 };
 
 class BSParticleShaderEmitter : public NiRefObject {
 public:
     struct TextureAnimInfo {
         float fCurrentFrame;
-        unsigned int uiTotalFrames;
+        unsigned int usTotalFrames;
     };
 
     struct ParticleData {
         NiPoint3 kPosition;          // 00
         float fAge;                  // 0C
         NiPoint3 kVelocity;          // 10
-        float fSize;                 // 1C
-        float fRotation;             // 20
+        float fLifeAdjust;                 // 1C
+        float fRotationStart;             // 20
         float fRotationSpeed;        // 24
-        float fScale;                // 28
-        unsigned char ucTextureU;    // 2C
-        unsigned char ucTextureV;    // 2D
+        float fSpeedMult;                // 28
+        unsigned char ucTexCoordU;    // 2C
+        unsigned char ucTexCoordV;    // 2D
         unsigned short usFlags;      // 2E
     };
 
@@ -75,16 +75,16 @@ public:
 void BSParticleShaderEmitter::InitParticleData()
 {
     BSParticleShaderProperty* pProp = pProperty;
-    float fSizeVariance = pProp->fParticleSizeVariance / pProp->fParticleSize;
+    float fSizeVariance = pProp->fLifeVar / pProp->fLifetime;
     float fScaleVariance = 0.0f;
-    if (pProp->fParticleScaleBase != 0.0f)
-        fScaleVariance = pProp->fParticleScaleVariance / pProp->fParticleScaleBase;
-    float frotateMin = pProp->fRotationInitial - pProp->fRotationInitialVariance;
-    float frotateMax = pProp->fRotationInitial + pProp->fRotationInitialVariance;
-    float frotateSpeedMin = pProp->fRotationSpeed - pProp->fRotationSpeedVariance;
-    float frotateSpeedMax = pProp->fRotationSpeed + pProp->fRotationSpeedVariance;
-    int uitextureCountX = pProp->iTextureCountU;
-    int uitextureCountY = pProp->iTextureCountV;
+    if (pProp->fNormalSpeed != 0.0f)
+        fScaleVariance = pProp->fNormalSpeedVar / pProp->fNormalSpeed;
+    float frotateMin = pProp->fRotate - pProp->fRotateVar;
+    float frotateMax = pProp->fRotate + pProp->fRotateVar;
+    float frotateSpeedMin = pProp->fRotateSpeed - pProp->fRotateSpeedVar;
+    float frotateSpeedMax = pProp->fRotateSpeed + pProp->fRotateSpeedVar;
+    int uitextureCountX = pProp->uiTextureCountX;
+    int uitextureCountY = pProp->uiTextureCountY;
 
     for (unsigned int i = 0; i < 78; ++i) {
         InstanceDataA[i].kPosition.x = FLT_MAX;
@@ -94,14 +94,14 @@ void BSParticleShaderEmitter::InitParticleData()
         InstanceDataA[i].kVelocity.x = 0.0f;
         InstanceDataA[i].kVelocity.y = 0.0f;
         InstanceDataA[i].kVelocity.z = 0.0f;
-        InstanceDataA[i].fSize = BSRandom::Float(1.0f - fSizeVariance, 1.0f + fSizeVariance);
-        InstanceDataA[i].fRotation =
+        InstanceDataA[i].fLifeAdjust = BSRandom::Float(1.0f - fSizeVariance, 1.0f + fSizeVariance);
+        InstanceDataA[i].fRotationStart =
             DegToRad(BSRandom::Float(frotateMin, frotateMax));
         InstanceDataA[i].fRotationSpeed = DegToRad(BSRandom::Float(frotateSpeedMin, frotateSpeedMax));
-        InstanceDataA[i].fScale = BSRandom::Float(1.0f - fScaleVariance, 1.0f + fScaleVariance);
+        InstanceDataA[i].fSpeedMult = BSRandom::Float(1.0f - fScaleVariance, 1.0f + fScaleVariance);
         InstanceDataA[i].usFlags = 0;
-        InstanceDataA[i].ucTextureU = static_cast<unsigned char>(BSRandom::Int(0, uitextureCountX));
-        InstanceDataA[i].ucTextureV = static_cast<unsigned char>(BSRandom::Int(0, uitextureCountY));
+        InstanceDataA[i].ucTexCoordU = static_cast<unsigned char>(BSRandom::Int(0, uitextureCountX));
+        InstanceDataA[i].ucTexCoordV = static_cast<unsigned char>(BSRandom::Int(0, uitextureCountY));
     }
     uiParticleCount = 0;
 }

@@ -38,11 +38,11 @@ void NiBinaryStream::NiBinaryStream_dtor()
 // @f4 0x141b3f1c0  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:158
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* m_uiAbsoluteCurrentPos;
 };
 
 void* NiBinaryStream_GetPosition(UnkObject* self) {
-    return self->unk08;
+    return self->m_uiAbsoluteCurrentPos;
 }
 
 // @f4 0x141b3f1d0  gamebryo/corelibs/nisystem/NiBinaryStream.cpp:39

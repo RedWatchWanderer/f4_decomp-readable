@@ -74,9 +74,9 @@ class ExtraDataList;
 extern void ExtraDataList_dtor(ExtraDataList*);
 class ExtraDataList {
 public:
-    long refCount;
+    long uiRefCount;
     void release() {
-        if (!_InterlockedDecrement(&refCount)) {
+        if (!_InterlockedDecrement(&uiRefCount)) {
             ExtraDataList_dtor(this);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
@@ -141,7 +141,7 @@ public:
 class EffectSetting {
 public:
     unsigned char effectData[0x78];
-    TESBoundObject* associatedItem;
+    TESBoundObject* data_pAssociatedForm;
 };
 class ActiveEffect {
 public:
@@ -151,18 +151,18 @@ public:
 };
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR*) {}
-    NiPoint3 location, direction;
-    TESBoundObject* object;
-    TESObjectCELL* interior;
-    TESWorldSpace* world;
-    TESObjectREFR* reference;
-    BGSPrimitive* addPrimitive;
-    void* additionalData;
-    struct ExtraOwner { ExtraDataList* ptr; ~ExtraOwner() { if (ptr) ptr->release(); } } extra;
-    INSTANCE_FILTER* instanceFilter;
-    BGSObjectInstanceExtra* modExtra;
-    unsigned short maxLevel;
-    bool forcePersist, clearStillLoadingFlag, initializeScripts, initiallyDisabled;
+    NiPoint3 kLocation, kDirection;
+    TESBoundObject* pObject;
+    TESObjectCELL* pInterior;
+    TESWorldSpace* pWorld;
+    TESObjectREFR* pReference;
+    BGSPrimitive* pAddPrimitive;
+    void* pAdditionalData;
+    struct ExtraOwner { ExtraDataList* pPtr; ~ExtraOwner() { if (pPtr) pPtr->release(); } } spExtra;
+    INSTANCE_FILTER* pInstanceFilter;
+    BGSObjectInstanceExtra* pModExtra;
+    unsigned short uiMaxLevel;
+    bool bForcePersist, bClearStillLoadingFlag, bInitializeScripts, bInitiallyDisabled;
 };
 
 class TESDataHandler { public: ObjectRefHandle CreateReferenceAtLocation(NEW_REFR_DATA&); };
@@ -171,18 +171,18 @@ extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicP
 extern ActorHandle* BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(ActorHandle* result, Actor*);
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -204,13 +204,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
@@ -238,31 +238,31 @@ void SummonCreatureEffect::DoSummon() {
     if (!target) return;
     Actor* pownerActor = MagicTarget_GetTargetAsActor(target);
     if (!pownerActor || bSummonStarted) return;
-    TESBoundObject* creature = ActiveEffect_QEffectSetting(this)->associatedItem;
+    TESBoundObject* creature = ActiveEffect_QEffectSetting(this)->data_pAssociatedForm;
     if (!creature || !creature->Methods()->IsBoundObject(creature)) return;
     TESObjectCELL* cell = pownerActor->pParentCell;
     NiPointer<TESObjectREFR> spcreatureref;
     TESWorldSpace* world = TESObjectREFR_GetWorldSpace(pownerActor);
     NEW_REFR_DATA refData;
-    refData.location = AppearLocation;
-    refData.direction = AppearRotation;
-    refData.object = creature;
-    refData.interior = cell;
-    refData.world = world;
-    refData.reference = 0;
-    refData.addPrimitive = 0;
-    refData.additionalData = 0;
-    refData.extra.ptr = 0;
-    refData.instanceFilter = 0;
-    refData.modExtra = 0;
-    refData.maxLevel = 0;
-    refData.forcePersist = false;
-    refData.clearStillLoadingFlag = true;
-    refData.initializeScripts = true;
-    refData.initiallyDisabled = false;
+    refData.kLocation = AppearLocation;
+    refData.kDirection = AppearRotation;
+    refData.pObject = creature;
+    refData.pInterior = cell;
+    refData.pWorld = world;
+    refData.pReference = 0;
+    refData.pAddPrimitive = 0;
+    refData.pAdditionalData = 0;
+    refData.spExtra.pPtr = 0;
+    refData.pInstanceFilter = 0;
+    refData.pModExtra = 0;
+    refData.uiMaxLevel = 0;
+    refData.bForcePersist = false;
+    refData.bClearStillLoadingFlag = true;
+    refData.bInitializeScripts = true;
+    refData.bInitiallyDisabled = false;
     ObjectRefHandle hcreatureRef = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
     RefManager::GetSmartPointer(hcreatureRef, spcreatureref);
-    TESObjectREFR* ref = spcreatureref.ptr;
+    TESObjectREFR* ref = spcreatureref.m_pObject;
     if (ref) {
         Actor* actor = ref->formType == 0x41 ? static_cast<Actor*>(ref) : 0;
         if (actor) {
@@ -640,10 +640,10 @@ public:
 
 struct CheckLineOfSightFilterMisc : public BSPathing::CheckLineOfSightFilter
 {
-    CheckLineOfSightFilterMisc(bool abLargeObject) : bLargeObject(abLargeObject) {}
+    CheckLineOfSightFilterMisc(bool abLargeObject) : bIsLargeCreature(abLargeObject) {}
     virtual bool Filter(const void* apObject) const;
 
-    bool bLargeObject;          // 0x08
+    bool bIsLargeCreature;          // 0x08
 };
 
 class Pathing : public BSPathing

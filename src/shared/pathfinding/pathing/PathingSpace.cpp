@@ -15,9 +15,9 @@
 struct RC { unsigned int rc; RC() : rc(0) {} };
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
 // src: RTTI
-struct PathingSpace : RC { virtual ~PathingSpace(); void* m10; unsigned int m18; PathingSpace(); };
+struct PathingSpace : RC { virtual ~PathingSpace(); void* m10; unsigned int eType; PathingSpace(); };
 // src: RTTI
-PathingSpace::PathingSpace() : m10(0), m18(0xffffffff) {}
+PathingSpace::PathingSpace() : m10(0), eType(0xffffffff) {}
 
 // @f4 0x14077bab0  shared/pathfinding/pathing/PathingSpace.cpp:32
 namespace ns_PathingSpace_ctor_TESWorldSpace {
@@ -53,16 +53,16 @@ struct PathingSpace : PathingReference
     PathingSpace(WorldSpace* worldSpace, TESObjectCELL* cell);
 
     void* space;
-    Kind kind;
+    Kind eType;
 };
 
 inline PathingSpace::PathingSpace(WorldSpace* worldSpace, TESObjectCELL* cell)
-    : kind(Invalid)
+    : eType(Invalid)
 {
     if (worldSpace)
     {
         space = worldSpace;
-        kind = PathingSpace::ExteriorWorld;
+        eType = PathingSpace::ExteriorWorld;
         return;
     }
 
@@ -72,13 +72,13 @@ inline PathingSpace::PathingSpace(WorldSpace* worldSpace, TESObjectCELL* cell)
         if (cellWorld)
         {
             space = cellWorld;
-            kind = PathingSpace::ExteriorWorld;
+            eType = PathingSpace::ExteriorWorld;
             return;
         }
     }
 
     space = cell;
-    kind = PathingSpace::InteriorCell;
+    eType = PathingSpace::InteriorCell;
 }
 
 PathingSpace* PathingSpace_ctor(PathingSpace* pathingSpace, WorldSpace* apWorldSpace, TESObjectCELL* apCell)

@@ -542,7 +542,7 @@ class NiSkinInstance
 {
 public:
     unsigned char baseAndSkinData[24];
-    NiSkinPartition* skinPartition;
+    NiSkinPartition* m_spSkinPartition;
 };
 
 class NiTriShape
@@ -569,7 +569,7 @@ bool BSLODTriShape::GetRenderable(unsigned int auiLODMode, unsigned int auiFadeL
     bool brender = true;
     bool bmeshlodtorender;
     if (skinInstance)
-        bmeshlodtorender = skinInstance->skinPartition->GetLevelActive((auiLODMode >> 7) & 1u, auiLODMode & ~partitionFlag);
+        bmeshlodtorender = skinInstance->m_spSkinPartition->GetLevelActive((auiLODMode >> 7) & 1u, auiLODMode & ~partitionFlag);
     else
         bmeshlodtorender = GetNumPrimitivesAtLodMode(auiLODMode) != 0;
 
@@ -577,7 +577,7 @@ bool BSLODTriShape::GetRenderable(unsigned int auiLODMode, unsigned int auiFadeL
     if (abMeshLODFade)
     {
         if (skinInstance)
-            fadeActive = skinInstance->skinPartition->GetLevelActive((auiFadeLOD >> 7) & 1u, auiFadeLOD & ~partitionFlag);
+            fadeActive = skinInstance->m_spSkinPartition->GetLevelActive((auiFadeLOD >> 7) & 1u, auiFadeLOD & ~partitionFlag);
         else
             fadeActive = GetNumPrimitivesAtLodMode(auiFadeLOD) != 0;
     }
@@ -592,17 +592,17 @@ class BSLODTriShape {
 public:
     unsigned int GetNumPrimitivesAtLodMode(unsigned int mode) const;
     char geometry[0x150];
-    unsigned int lodSizes[3];
+    unsigned int uiNumPrimitivesA[3];
 };
 
 // src: PC_PDB_2019 0x141bd8cc0
 unsigned int BSLODTriShape::GetNumPrimitivesAtLodMode(unsigned int auiLODMode) const {
     unsigned int count = 0;
     if ((auiLODMode & 0x80u) > 0u) {
-        count = lodSizes[auiLODMode & ~0x80u];
+        count = uiNumPrimitivesA[auiLODMode & ~0x80u];
     } else {
         for (unsigned int i = 0; i < auiLODMode; ++i)
-            count += lodSizes[i];
+            count += uiNumPrimitivesA[i];
     }
     return count;
 }

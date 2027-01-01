@@ -10,8 +10,8 @@ public:
     void SetBlurClearMode();
     void SetPixelConstant(int aiIndex, float afVal0, float afVal1, float afVal2, float afVal3);
     char unk00[0x80];
-    int iDispatchX;   // 0x80: compute thread-group counts; names are guesses
-    int iDispatchY;   // 0x84
+    int uiDispatchX;   // 0x80: compute thread-group counts; names are guesses
+    int uiDispatchY;   // 0x84
 };
 
 namespace BSGraphics {
@@ -95,9 +95,9 @@ public:
     NiTexture* pTexture;
     int iRenderTarget, iDepthBuffer, iStencilBuffer;
     unsigned iFilterMode, iClampMode;
-    bool bAcquiredTarget;
+    bool AcquiredTarget;
 
-    ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1), iFilterMode(0), iClampMode(0), bAcquiredTarget(false) {}
+    ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1), iFilterMode(0), iClampMode(0), AcquiredTarget(false) {}
     ~ImageSpaceTexture();
     ImageSpaceTexture& operator=(ImageSpaceTexture& aTex);
     void ClearTexture();
@@ -105,7 +105,7 @@ public:
     void GetDimensions(int& auiWidth_out, int& auiHeight_out) const;
     void ReleaseTarget()
     {
-        if (bAcquiredTarget) {
+        if (AcquiredTarget) {
             if (iRenderTarget >= 0)
                 BSGraphics_gRenderTargetManager.ReleaseRenderTarget(iRenderTarget);
             else if (iDepthBuffer >= 0)
@@ -113,7 +113,7 @@ public:
             else if (iStencilBuffer >= 0)
                 BSGraphics_gRenderTargetManager.ReleaseDepthStencil(iStencilBuffer);
         }
-        bAcquiredTarget = false;
+        AcquiredTarget = false;
     }
 };
 
@@ -239,8 +239,8 @@ void ImageSpaceEffectHDRCS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
         pparam->SetPixelConstant(1, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
         pparam->SetPixelConstant(0, static_cast<float>(iBlurWidth), static_cast<float>(iBlurHeight), 1.0f / static_cast<float>(iBlurWidth),
                                  1.0f / static_cast<float>(iBlurHeight));
-        pparam->iDispatchX = (iBlurWidth - 1) / 2 + 1;
-        pparam->iDispatchY = (iBlurHeight - 1) / 2 + 1;
+        pparam->uiDispatchX = (iBlurWidth - 1) / 2 + 1;
+        pparam->uiDispatchY = (iBlurHeight - 1) / 2 + 1;
         peffect->Dispatch(pparam, false, 0, 0);
     }
     pblursrc = psrc = pdst;
@@ -304,11 +304,11 @@ void ImageSpaceEffectHDRCS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
             pparam->SetPixelConstant(2, 1.0f / fw, 1.0f / fh, 0.0f, 0.0f);
             pparam->SetPixelConstant(1, 1.0f, 1.0f, 1.0f, 1.0f);
             if (idownsample == 3) {
-                pparam->iDispatchX = (iBlurWidth - 1) / 32 + 1;
-                pparam->iDispatchY = (iBlurHeight - 1) / 32 + 1;
+                pparam->uiDispatchX = (iBlurWidth - 1) / 32 + 1;
+                pparam->uiDispatchY = (iBlurHeight - 1) / 32 + 1;
             } else {
-                pparam->iDispatchX = (iBlurWidth - 1) / 2 + 1;
-                pparam->iDispatchY = (iBlurHeight - 1) / 2 + 1;
+                pparam->uiDispatchX = (iBlurWidth - 1) / 2 + 1;
+                pparam->uiDispatchY = (iBlurHeight - 1) / 2 + 1;
             }
             peffect->Dispatch(pparam, false, 0, 0);
             psrc = pdst;
@@ -336,8 +336,8 @@ void ImageSpaceEffectHDRCS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam
         if (!peffect->bIsComputeShader) {
             peffect->Render(pgeometry, pparam);
         } else {
-            pparam->iDispatchX = (iBlurWidth - 1) / 2 + 1;
-            pparam->iDispatchY = (iBlurHeight - 1) / 2 + 1;
+            pparam->uiDispatchX = (iBlurWidth - 1) / 2 + 1;
+            pparam->uiDispatchY = (iBlurHeight - 1) / 2 + 1;
             peffect->Dispatch(pparam, false, 0, 0);
         }
         ImageSpaceEffectHDRCS_spAdaptedLight = pdst;

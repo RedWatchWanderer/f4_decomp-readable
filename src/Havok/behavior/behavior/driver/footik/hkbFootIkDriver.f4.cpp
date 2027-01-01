@@ -53,15 +53,15 @@ struct Elem16 {
 class hkbFootIkDriver : public hkReferencedObject {
 public:
     virtual ~hkbFootIkDriver();
-    hkPodArray<Elem48> m_unk10;           // +0x10
+    hkPodArray<Elem48> m_internalLegData;           // +0x10
     uint8_t unk20[0x20];                  // +0x20
-    hkPodArray<Elem16> m_unk40;           // +0x40
-    hkPodArray<uint32_t> m_unk50;         // +0x50
+    hkPodArray<Elem16> m_prevAnkleRotLSA;           // +0x40
+    hkPodArray<uint32_t> m_prevSetup_m_storage_m_words;         // +0x50
 };
 
 hkbFootIkDriver::~hkbFootIkDriver() {
-    for (int32_t i = 0; i < m_unk10.m_size; ++i) {
-        delete m_unk10.m_data[i].m_unk20;
+    for (int32_t i = 0; i < m_internalLegData.m_size; ++i) {
+        delete m_internalLegData.m_data[i].m_unk20;
     }
 }
 }   // namespace ns_hkbFootIkDriver_dtor

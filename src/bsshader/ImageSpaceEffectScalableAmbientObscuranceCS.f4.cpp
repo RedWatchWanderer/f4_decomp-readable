@@ -30,10 +30,10 @@ public:
   virtual ~ImageSpaceEffect();
   virtual void Render(BSTriShape *, ImageSpaceEffectParam *);
   struct EffectDesc {
-    unsigned startEffect, endEffect;
-    ImageSpaceEffect *effect;
-    void *inputs;
-    void *outputs;
+    unsigned StartEffect, LastEffect;
+    ImageSpaceEffect *pParentEffect;
+    void *LabelWait;
+    void *pWriteLabel;
   };
   void AcquireRenderTargets();
   void ApplyEffectTextures(int);
@@ -118,11 +118,11 @@ void ImageSpaceEffectScalableAmbientObscuranceCS::Render(
   BorrowTextures(apParam);
   AcquireRenderTargets();
   EffectDesc effectDesc;
-  effectDesc.inputs = 0;
-  effectDesc.outputs = 0;
-  effectDesc.startEffect = 0;
-  effectDesc.endEffect = 9;
-  effectDesc.effect = this;
+  effectDesc.LabelWait = 0;
+  effectDesc.pWriteLabel = 0;
+  effectDesc.StartEffect = 0;
+  effectDesc.LastEffect = 9;
+  effectDesc.pParentEffect = this;
   unsigned count = DepthBufferRendering && !AOEnabled ? 5 : pEffectList.end;
   for (unsigned i = 0; i < count; ++i) {
     if ((i == 6 || i == 8) && m_CurrentFrame == 0)

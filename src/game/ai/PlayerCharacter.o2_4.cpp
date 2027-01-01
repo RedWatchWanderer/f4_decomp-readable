@@ -84,7 +84,7 @@ void atexit_FirstThirdPersonSwitch_anonymous_namespace_QEventSource_evtSource()
 namespace ns_atexit_FusionCoreConsumed_anonymous_namespace_QEventSource_evtSource {
 struct ArrayStorage
 {
-    void* entries;
+    void* pBuffer;
 };
 
 extern ArrayStorage evtSource_pPendingUnregistersA_pBuffer_PlayerCharacter_9;
@@ -101,7 +101,7 @@ void BSTArrayHeapAllocator_dtor(ArrayStorage* storage);
 
 inline void DestroyArray(ArrayStorage& storage, ArrayCount& count)
 {
-    if (storage.entries)
+    if (storage.pBuffer)
     {
         BSTArray_DestructItems_FusionCoreConsumed(&storage, 0, count.size);
         BSTArrayHeapAllocator_Deallocate(&storage);

@@ -75,9 +75,9 @@ struct IdleSelectionMovementData
 
     int eType;
     __declspec(align(16)) NiPoint3 MovementVector;
-    __declspec(align(16)) NiPoint3A Rotation;
-    __declspec(align(16)) NiPoint3A unk30;
-    __declspec(align(16)) NiPoint3A TargetAngle;
+    __declspec(align(16)) NiPoint3A CurrentMovement_RotationSpeed;
+    __declspec(align(16)) NiPoint3A DesiredMovement_Position;
+    __declspec(align(16)) NiPoint3A DesiredMovement_Orientation;
     __declspec(align(16)) NiPoint3 LastFrameMovementVector;
     float unk5C;
     float DesiredMovement_RotationSpeed_x;
@@ -102,10 +102,10 @@ namespace MovementLargeDelta
 
     struct IdleSelectionData
     {
-        bool QHasChange() const { return From != To; }
+        bool QHasChange() const { return FromState != ToState; }
 
-        IdleState From;
-        IdleState To;
+        IdleState FromState;
+        IdleState ToState;
     };
 
     void GenerateIdleSelectionEnums(const IdleSelectionMovementData& arData, IdleSelectionData& arEnums);
@@ -164,7 +164,7 @@ class MovementHandlerAgentPlayerControls
 public:
     void* unk00;
     void* unk08;
-    IMovementState* pState;
+    IMovementState* pMovementState;
     void* unk18;
     void* unk20;
     void* unk28;
@@ -226,7 +226,7 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
             if (abMovementChangeC)
             {
                 IdleSelectionMovementData idleSelectionData;
-                reinterpret_cast<MovementStateSpeeds*>(pState)->DoGetCurrentMaxSpeeds(idleSelectionData.Speeds);
+                reinterpret_cast<MovementStateSpeeds*>(pMovementState)->DoGetCurrentMaxSpeeds(idleSelectionData.Speeds);
 
                 {
                     DirectionSpeed movementVector;
@@ -234,7 +234,7 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
                     movementVector.Angles = arPreviousFrameMovementData.MovementRotation;
                     movementVector.GetVector(idleSelectionData.MovementVector);
                 }
-                idleSelectionData.Rotation = arPreviousFrameMovementData.RotationSpeed;
+                idleSelectionData.CurrentMovement_RotationSpeed = arPreviousFrameMovementData.RotationSpeed;
                 idleSelectionData.eType = 2;
 
                 DirectionSpeed lastFrameMovementVector;
@@ -243,20 +243,20 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
                 lastFrameMovementVector.GetVector(idleSelectionData.LastFrameMovementVector);
                 // Q14: aligned temporary so the target angle is copied as one aligned quad
                 __declspec(align(16)) NiPoint3A targetAngle(NiPoint3(0.0f, 0.0f, afInputTargetAngleC));
-                idleSelectionData.TargetAngle = targetAngle;
+                idleSelectionData.DesiredMovement_Orientation = targetAngle;
 
                 float fAngleDelta = arInputData.TargetAngle_WS.z - LastSelectedIdleToDirection;
 
                 MovementLargeDelta::IdleSelectionData calculatedEnum;
                 MovementLargeDelta::GenerateIdleSelectionEnums(idleSelectionData, calculatedEnum);
 
-                if (calculatedEnum.To.eDirection == 5 && calculatedEnum.From.eState == 2)
+                if (calculatedEnum.ToState.eDirection == 5 && calculatedEnum.FromState.eState == 2)
                 {
-                    calculatedEnum.To.eState = 2;
+                    calculatedEnum.ToState.eState = 2;
                     lastFrameMovementVector.fSpeed = arPreviousFrameMovementData.fMovementSpeed;
                     lastFrameMovementVector.GetVector(idleSelectionData.LastFrameMovementVector);
                 }
-                if (calculatedEnum.From.eDirection == PathingRequestFlyOrbit::DIR_CCW && calculatedEnum.To.eDirection == 5)
+                if (calculatedEnum.FromState.eDirection == PathingRequestFlyOrbit::DIR_CCW && calculatedEnum.ToState.eDirection == 5)
                     DisableLargeDeltaTimer = 1.0f;
 
                 if (fAngleDelta > 3.1415927f)
@@ -267,12 +267,12 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
                 if (0.0f > DisableLargeDeltaTimer &&
                     (0.0f > NewIdleSelectionDelay || !abPlayingIdleC) &&
                     calculatedEnum.QHasChange() &&
-                    (!abPlayingIdleC || calculatedEnum.To.eState != LastSelectedEnum.To.eState || fabsf(fAngleDelta) > 0.7f))
+                    (!abPlayingIdleC || calculatedEnum.ToState.eState != LastSelectedEnum.ToState.eState || fabsf(fAngleDelta) > 0.7f))
                 {
-                    bResult = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithoutPathIdle(*pState, *pSelectIdle, idleSelectionData);
+                    bResult = MovementSelectIdleUtils::PickAndPlayLargeDeltaWithoutPathIdle(*pMovementState, *pSelectIdle, idleSelectionData);
                     if (bResult)
                     {
-                        if (calculatedEnum.To.eDirection == 5 && calculatedEnum.From.eState == 2)
+                        if (calculatedEnum.ToState.eDirection == 5 && calculatedEnum.FromState.eState == 2)
                             NewIdleSelectionDelay = 0.6f;
                         else
                             NewIdleSelectionDelay = 0.35f;
@@ -288,7 +288,7 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
                 if (5.0f > arInputData.fMovementSpeed)
                 {
                     bStop = true;
-                    if (LastSelectedEnum.From.eState == 2 && LastSelectedEnum.To.eDirection == 5)
+                    if (LastSelectedEnum.FromState.eState == 2 && LastSelectedEnum.ToState.eDirection == 5)
                     {
                         // Q14: blend time set after the delay test keeps the stop flag as a conditional move
                         if (NewIdleSelectionDelay > 0.0f)
@@ -296,10 +296,10 @@ bool MovementHandlerAgentPlayerControls::PlayLargeDelta(bool abPlayingIdleC, Pla
                         fBlendTime = 0.4f;
                     }
                 }
-                else if (LastSelectedEnum.To.eState == 1 && LastSelectedEnum.From.eState == 0)
+                else if (LastSelectedEnum.ToState.eState == 1 && LastSelectedEnum.FromState.eState == 0)
                 {
                     IdleSelectionMovementData idleSelectionData;
-                    reinterpret_cast<MovementStateSpeeds*>(pState)->DoGetCurrentMaxSpeeds(idleSelectionData.Speeds);
+                    reinterpret_cast<MovementStateSpeeds*>(pMovementState)->DoGetCurrentMaxSpeeds(idleSelectionData.Speeds);
                     bStop = (idleSelectionData.Speeds.fWalk + idleSelectionData.Speeds.fRun) * 0.5f < arInputData.fMovementSpeed;
                 }
                 if (bStop)

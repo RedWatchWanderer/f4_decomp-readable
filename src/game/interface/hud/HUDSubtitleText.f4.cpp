@@ -88,7 +88,7 @@ class BSGFxShaderFXTarget : public BSGFxDisplayObject,
                             public BSTEventSink<ApplyColorUpdateEvent> {
 public:
   char ShaderFX[56];
-  Targets targets;
+  Targets ShaderFXObjectsA;
   unsigned colors[2];
   BSGFxShaderFXTarget(const FlashValue &);
 };
@@ -170,8 +170,8 @@ HUDSubtitleText::HUDSubtitleText(const FlashValue &arFlashObject,
       LongSubtitle(false), WideSubtitle(false) {
   SpeakerName_tf.SetText(" ");
   SubtitleText_tf.SetText(" ");
-  targets.AddTarget(&SpeakerName_tf);
-  targets.AddTarget(&SubtitleText_tf);
+  ShaderFXObjectsA.AddTarget(&SpeakerName_tf);
+  ShaderFXObjectsA.AddTarget(&SubtitleText_tf);
 }
 }   // namespace ns_HUDSubtitleText_ctor
 
@@ -203,31 +203,31 @@ public:
     };
 
     Value(const Value& rhs)
-        : objectInterface(0), type(rhs.type), data(rhs.data), auxiliary(rhs.auxiliary) {
+        : pObjectInterface(0), Type(rhs.Type), mValue(rhs.mValue), DataAux(rhs.DataAux) {
         if (IsManagedValue()) {
-            objectInterface = rhs.objectInterface;
-            objectInterface->ObjectAddRef(this, data.object);
+            pObjectInterface = rhs.pObjectInterface;
+            pObjectInterface->ObjectAddRef(this, mValue.object);
         }
     }
 
     ~Value() {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = 0;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
 private:
-    bool IsManagedValue() const { return (type & 0x40) != 0; }
+    bool IsManagedValue() const { return (Type & 0x40) != 0; }
 
-    ObjectInterface* objectInterface;
-    unsigned int type;
+    ObjectInterface* pObjectInterface;
+    unsigned int Type;
     union {
         void* object;
         double number;
-    } data;
-    uintptr_t auxiliary;
+    } mValue;
+    uintptr_t DataAux;
 };
 }
 }
@@ -337,26 +337,26 @@ public:
     virtual ~BSTValueEventSink();
 
     struct BSTEventValueData {
-        typename Event::ValueType value;
-        bool dirty;
+        typename Event::ValueType OptionalValue;
+        bool EventReceived;
     };
 
     BSTEventValueData CopyEventData(CopyEventDataAction action) {
-        BSAutoLock<BSSpinLock> guard(lock);
-        BSTEventValueData result(eventData);
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        BSTEventValueData result(EventDataStruct);
         if (action & kClearDirty) {
-            eventData.dirty = false;
+            EventDataStruct.EventReceived = false;
         }
         if (action & kClearValue) {
-            eventData.value.Reset();
+            EventDataStruct.OptionalValue.Reset();
         }
         return result;
     }
 
 private:
     virtual void OnEvent();
-    BSTEventValueData eventData;
-    BSSpinLock lock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 
@@ -409,17 +409,17 @@ protected:
     virtual void UpdateDisplayObject();
 
 private:
-    BSGFxShaderFXTarget speakerName;
-    BSGFxShaderFXTarget subtitleText;
-    BSTValueEventSink<HUDSubtitleDisplayEvent> displayEvent;
-    BSTValueEventSource<ShowingLongSubtitleEvent> showingLong;
-    BSTValueEventSource<ShowingWideSubtitleEvent> showingWide;
-    unsigned int fontSize;
-    float textWidth;
-    float textHeight;
-    float textX;
-    bool isLong;
-    bool isWide;
+    BSGFxShaderFXTarget SpeakerName_tf;
+    BSGFxShaderFXTarget SubtitleText_tf;
+    BSTValueEventSink<HUDSubtitleDisplayEvent> SubtitleDisplayData;
+    BSTValueEventSource<ShowingLongSubtitleEvent> ShowingLongSubtitle;
+    BSTValueEventSource<ShowingWideSubtitleEvent> ShowingWideSubtitle;
+    unsigned int OriginalFontSize;
+    float OriginalSubtitleWidth;
+    float OriginalSubtitleHeight;
+    float OriginalSubtitleX;
+    bool LongSubtitle;
+    bool WideSubtitle;
 };
 
 static inline Scaleform::GFx::Value GetTextFormat(BSGFxObject& text) {
@@ -430,30 +430,30 @@ static inline Scaleform::GFx::Value GetTextFormat(BSGFxObject& text) {
 
 // src: PC_PDB_2019 0x140ad5450
 void HUDSubtitleText::UpdateDisplayObject() {
-    const auto subtitleEvent = displayEvent.CopyEventData(kClearDirty);
-    const bool hasSubtitle = subtitleEvent.value.HasValue();
+    const auto subtitleEvent = SubtitleDisplayData.CopyEventData(kClearDirty);
+    const bool hasSubtitle = subtitleEvent.OptionalValue.HasValue();
 
-    if (subtitleEvent.dirty) {
-        isLong = false;
-        isWide = false;
+    if (subtitleEvent.EventReceived) {
+        LongSubtitle = false;
+        WideSubtitle = false;
         SetWidgetDisplayEnabled(hasSubtitle);
         if (hasSubtitle) {
             object.SetMemberString("VerticalAutoSize", "none");
-            speakerName.SetText(subtitleEvent.value.Get().speaker.QString());
-            subtitleText.SetText(subtitleEvent.value.Get().subtitle.QString());
+            SpeakerName_tf.SetText(subtitleEvent.OptionalValue.Get().speaker.QString());
+            SubtitleText_tf.SetText(subtitleEvent.OptionalValue.Get().subtitle.QString());
 
-            BSGFxObject& text = subtitleText.object;
+            BSGFxObject& text = SubtitleText_tf.object;
             int maxScroll = text.GetMemberInt("maxScrollV");
             BSGFxObject textFormat(GetTextFormat(text));
-            textFormat.SetMemberUInt("size", fontSize);
+            textFormat.SetMemberUInt("size", OriginalFontSize);
             text.InvokeT<Scaleform::GFx::Value>("setTextFormat", textFormat);
-            text.SetMemberFloat("width", textWidth);
-            text.SetMemberFloat("height", textHeight);
-            text.SetMemberFloat("x", textX);
+            text.SetMemberFloat("width", OriginalSubtitleWidth);
+            text.SetMemberFloat("height", OriginalSubtitleHeight);
+            text.SetMemberFloat("x", OriginalSubtitleX);
 
-            unsigned int size = fontSize;
-            float width = textWidth;
-            float x = textX;
+            unsigned int size = OriginalFontSize;
+            float width = OriginalSubtitleWidth;
+            float x = OriginalSubtitleX;
             while (maxScroll > 1 && size > uMidSubtitleFontSize.uValue.u) {
                 --size;
                 textFormat.SetMemberUInt("size", size);
@@ -487,16 +487,16 @@ void HUDSubtitleText::UpdateDisplayObject() {
                 }
             }
 
-            isLong = text.GetMemberInt("numLines") > 2;
-            isWide = width > textWidth;
+            LongSubtitle = text.GetMemberInt("numLines") > 2;
+            WideSubtitle = width > OriginalSubtitleWidth;
             object.SetMemberString("VerticalAutoSize", "top");
         }
     }
 
-    bool longVisible = isLong && IsEnabledForHUDMode();
-    showingLong.SetValueIfDifferent(longVisible);
-    bool wideVisible = isWide && IsEnabledForHUDMode();
-    showingWide.SetValueIfDifferent(wideVisible);
+    bool longVisible = LongSubtitle && IsEnabledForHUDMode();
+    ShowingLongSubtitle.SetValueIfDifferent(longVisible);
+    bool wideVisible = WideSubtitle && IsEnabledForHUDMode();
+    ShowingWideSubtitle.SetValueIfDifferent(wideVisible);
     HUDComponentBase::UpdateDisplayObject();
 }
 }   // namespace ns_HUDSubtitleText_UpdateDisplayObject
@@ -797,8 +797,8 @@ public:
 
     ~BSTValueEventSink();
 
-    BSTEventValueData eventData;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // Stops listening to the global source; the held value goes with the object.  src: modding community (Buffout 4 PDB)
@@ -1008,17 +1008,17 @@ void* BSTValueEventSink_HUDSubtitleDisplayEvent_scalar_deleting_dtor(BSTValueEve
 
 // @f4 0x140ad91e0  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ShowingLongSubtitleEvent_SetValueIfDifferent {
-struct LockedValue
+struct BSTValueEventSource_ShowingLongSubtitleEvent
 {
     char field_0[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
-void BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(LockedValue* object);
+void BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(BSTValueEventSource_ShowingLongSubtitleEvent* object);
 
 struct SpinLockGuard
 {
@@ -1036,19 +1036,19 @@ struct SpinLockGuard
     }
 };
 
-inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValue)
+inline bool Matches(const BSTValueEventSource_ShowingLongSubtitleEvent* object, uint8_t hasValue, uint8_t newValue)
 {
-    return hasValue != 0 && object->value == newValue ? 1 : 0;
+    return hasValue != 0 && object->OptionalValue_AlignedBuffer == newValue ? 1 : 0;
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_ShowingLongSubtitleEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
+bool BSTValueEventSource_ShowingLongSubtitleEvent_SetValueIfDifferent(BSTValueEventSource_ShowingLongSubtitleEvent* object, const uint8_t* arValue)
 {
-    SpinLockGuard guard(&object->lock);
+    SpinLockGuard guard(&object->DataLock);
     uint8_t hadValue = object->hasValue;
     bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *arValue;
+        object->OptionalValue_AlignedBuffer = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ShowingLongSubtitleEvent_BroadcastEvent(object);
@@ -1059,17 +1059,17 @@ bool BSTValueEventSource_ShowingLongSubtitleEvent_SetValueIfDifferent(LockedValu
 
 // @f4 0x140ad9290  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ShowingWideSubtitleEvent_SetValueIfDifferent {
-struct LockedValue
+struct BSTValueEventSource_ShowingWideSubtitleEvent
 {
     char field_0[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
-void BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(LockedValue* object);
+void BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(BSTValueEventSource_ShowingWideSubtitleEvent* object);
 
 struct SpinLockGuard
 {
@@ -1087,19 +1087,19 @@ struct SpinLockGuard
     }
 };
 
-inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValue)
+inline bool Matches(const BSTValueEventSource_ShowingWideSubtitleEvent* object, uint8_t hasValue, uint8_t newValue)
 {
-    return hasValue != 0 && object->value == newValue ? 1 : 0;
+    return hasValue != 0 && object->OptionalValue_AlignedBuffer == newValue ? 1 : 0;
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_ShowingWideSubtitleEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
+bool BSTValueEventSource_ShowingWideSubtitleEvent_SetValueIfDifferent(BSTValueEventSource_ShowingWideSubtitleEvent* object, const uint8_t* arValue)
 {
-    SpinLockGuard guard(&object->lock);
+    SpinLockGuard guard(&object->DataLock);
     uint8_t hadValue = object->hasValue;
     bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *arValue;
+        object->OptionalValue_AlignedBuffer = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ShowingWideSubtitleEvent_BroadcastEvent(object);

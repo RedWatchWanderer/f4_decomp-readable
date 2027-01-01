@@ -34,16 +34,16 @@ class TESFurniture : public TESBoundObject
 class DoorTeleportData
 {
   public:
-    TESObjectCELL* pTeleportData;
+    TESObjectCELL* pTransitionCell;
 };
 class NiUpdateData
 {
   public:
     float fTime;
     NiCamera* pCamera;
-    unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
+    unsigned Flags, RenderObjects, FadeNodeDepth;
     NiUpdateData(unsigned flags = 0)
-        : fTime(0), pCamera(0), uiFlags(flags), uiRenderObjects(0), uiFadeNodeDepth(0)
+        : fTime(0), pCamera(0), Flags(flags), RenderObjects(0), FadeNodeDepth(0)
     {
     }
 };
@@ -170,8 +170,8 @@ struct CheckAttachGraph
 };
 struct UpdateAttachedChild
 {
-    TESObjectREFR* parent;
-    NiUpdateData& update;
+    TESObjectREFR* __this;
+    NiUpdateData& childUpdateData;
 };
 // Each visitor is passed by reference after the root. The first captures a flag and the second captures two
 // pointers.
@@ -289,7 +289,7 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
 
         if (DoorTeleportData* ptel = TESObjectREFR_GetTeleport(self))
         {
-            if (!ptel->pTeleportData)
+            if (!ptel->pTransitionCell)
             {
                 BGSOpenCloseForm::SetOpenState(self, false, true);
                 self->spExtraList.pPtr->SetLastFinishedSequence(0);

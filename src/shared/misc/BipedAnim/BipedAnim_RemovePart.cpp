@@ -340,7 +340,7 @@ struct DetachMidLambda
 
 struct DetachOuterLambda
 {
-    DetachMidLambda* pMid;
+    DetachMidLambda* arFunctor;
 };
 
 extern BSFixedString BGSRetargetOnDeleteExtraData_RetargetExtraName;

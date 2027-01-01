@@ -61,7 +61,7 @@ private:
     };
 
     hkArray<Hand> m_hands;
-    hkInt8 m_fadeCurve;
+    hkInt8 m_fadeInOutCurve;
     hkArray<InternalHandData> m_internalHandData;
 };
 

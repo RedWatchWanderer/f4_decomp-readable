@@ -214,17 +214,17 @@ namespace ModManager
 struct AsyncModRequest
 {
     AsyncModRequest(unsigned __int64 requestId, uint32_t type, uint32_t category)
-        : requestId(requestId), type(type), category(category), userData(0)
+        : _ID(requestId), _Type(type), _Result(category), _AffectedContentID(0)
     {
     }
     virtual ~AsyncModRequest();
 
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
-    unsigned __int64 requestId;
-    uint32_t type;
-    uint32_t category;
-    void* userData;
+    unsigned __int64 _ID;
+    uint32_t _Type;
+    uint32_t _Result;
+    void* _AffectedContentID;
 };
 
 void AddAsyncRequest_NoCreate(AsyncModRequest* request);
@@ -534,7 +534,7 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 // A file opened from the system.  src: PC_PDB_2019 (class name); layout src: reasoned (the size of the local, which
@@ -1028,19 +1028,19 @@ class BSStringT {
 public:
     ~BSStringT()
     {
-        C* string = data;
+        C* string = pString;
         if (string) {
             MemoryManager::GetSingleton().Deallocate(string, false);
-            data = 0;
+            pString = 0;
         }
     }
 
     // src: PC_PDB_2019 (bound name)
     bool Set(const C* string, size_t length);
 
-    C* data;
+    C* pString;
     uint16_t size;
-    uint16_t capacity;
+    uint16_t sMaxLen;
 };
 
 namespace BSPlatform {
@@ -1055,11 +1055,11 @@ namespace BSPlatform {
         BSBNetAccountInfo();
         void AcceptLegalDocument(int document);
 
-        BSStringT<char, -1, DynamicMemoryManagementPol> email;      // +00
-        BSStringT<char, -1, DynamicMemoryManagementPol> password;   // +10
-        bool newsChecked;                                            // +20
-        bool coppaChecked;                                           // +21
-        BSTArray<int> acceptedDocuments;                             // +28
+        BSStringT<char, -1, DynamicMemoryManagementPol> sEmailAddress;      // +00
+        BSStringT<char, -1, DynamicMemoryManagementPol> sUsername;   // +10
+        bool bNewsOptIn;                                            // +20
+        bool bCoppaCompliant;                                           // +21
+        BSTArray<int> AcceptedLegalDocuments;                             // +28
     };
 
     // The Bethesda.net platform.  src: PC_PDB_2019 (class name)
@@ -1128,9 +1128,9 @@ void ModManager::CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, boo
     BSTSingletonSDMBase_pinstanceS_BSPlatform->Logout();
     ShowSpinnerText("$Creating quick account...");
     BSPlatform::BSBNetAccountInfo quickAcctInfo;
-    quickAcctInfo.email.Set(astrEmailAddress.GetString(), 0);
-    quickAcctInfo.coppaChecked = aCoppaChecked;
-    quickAcctInfo.newsChecked = aNewsChecked;
+    quickAcctInfo.sEmailAddress.Set(astrEmailAddress.GetString(), 0);
+    quickAcctInfo.bCoppaCompliant = aCoppaChecked;
+    quickAcctInfo.bNewsOptIn = aNewsChecked;
     for (uint32_t i = 0; i < ModManager_LegalDocsA.size; ++i) {
         quickAcctInfo.AcceptLegalDocument(ModManager_LegalDocsA[i].id);
     }
@@ -1440,9 +1440,9 @@ public:
 
     char pad00[0xfb0];
     struct FileNode {
-        TESFile* item;
-        FileNode* next;
-    } fileList;
+        TESFile* m_item;
+        FileNode* m_pkNext;
+    } listFiles;
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -1617,14 +1617,14 @@ int MainMenu_ModManager_lambda_9a1c741b_operator_call(void* self, const char* ap
             newTitleObj.SetMember("checked", Value(pfile->GetChecked()));
             uint32_t index = 0;
             bool found = false;
-            TESDataHandler::FileNode* node = &BSTSingletonSDMBase_pinstanceS_TESDataHandler->fileList;
+            TESDataHandler::FileNode* node = &BSTSingletonSDMBase_pinstanceS_TESDataHandler->listFiles;
             while (!found) {
                 if (!node) break;
-                if (node->item == pfile)
+                if (node->m_item == pfile)
                     found = true;
                 else
                     ++index;
-                node = node->next;
+                node = node->m_pkNext;
             }
             newTitleObj.SetMember("sortIndex", Value(index));
         } else {
@@ -1659,30 +1659,30 @@ namespace Scaleform {
                 kDisplayObject = 10
             };
 
-            Value() : objectInterface(0), type(0) {}
+            Value() : pObjectInterface(0), Type(0) {}
             ~Value()
             {
                 if (IsManaged()) {
-                    objectInterface->ObjectRelease(this, value.data);
-                    objectInterface = 0;
+                    pObjectInterface->ObjectRelease(this, mValue.data);
+                    pObjectInterface = 0;
                 }
-                type = 0;
+                Type = 0;
             }
 
-            bool IsManaged() const { return (type & kManagedBit) != 0; }
-            bool IsDisplayObject() const { return (type & kTypeMask) == kDisplayObject; }
+            bool IsManaged() const { return (Type & kManagedBit) != 0; }
+            bool IsDisplayObject() const { return (Type & kTypeMask) == kDisplayObject; }
             bool GetMember(const char* name, Value* member) const
             {
-                return objectInterface->GetMember(value.data, name, member, IsDisplayObject());
+                return pObjectInterface->GetMember(mValue.data, name, member, IsDisplayObject());
             }
 
-            ObjectInterface* objectInterface;
-            uint32_t type;
+            ObjectInterface* pObjectInterface;
+            uint32_t Type;
             union {
                 double number;
                 void* data;
-            } value;
-            uint64_t dataAux;
+            } mValue;
+            uint64_t DataAux;
         };
     }
 }
@@ -1695,7 +1695,7 @@ public:
     // src: PC_PDB_2019 0x141b41fe0
     const char* QString() const;
 
-    void* data;
+    void* pData;
 };
 
 // src: PC_PDB_2019
@@ -1776,7 +1776,7 @@ public:
     uint32_t uiRefCount;     // 08
     uint64_t upStreamBuffer__Myptr;     // 10
     uint64_t unk18;     // 18
-    BSSystemFile file;  // 20
+    BSSystemFile TheFile;  // 20
     uint64_t unk30;     // 30
 };
 

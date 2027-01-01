@@ -16,47 +16,47 @@
 
 // @f4 0x14093eda0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2 {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 
-    Vec3() {}
-    Vec3(float px, float py, float pz) : x(px), y(py), z(pz) {}
+    NiPoint3() {}
+    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
 };
 
-struct Tri {
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     uint32_t u00;
     uint32_t m00;
-    uint32_t m04;
-    uint32_t m08;
-    uint32_t m0c;
-    uint32_t m10;
-    uint32_t m14;
-    uint32_t m18;
-    uint32_t m1c;
-    uint32_t m20;
-    Vec3 normal;
+    uint32_t mShape_Segment_Start_x;
+    uint32_t mShape_Segment_Start_y;
+    uint32_t mShape_Segment_Start_z;
+    uint32_t mShape_Segment_Vector_x;
+    uint32_t mShape_Segment_Vector_y;
+    uint32_t mShape_Segment_Vector_z;
+    uint32_t mShape_Segment_fSquaredLength;
+    uint32_t mShape_fRadius;
+    NiPoint3 Translation;
 };
 
-extern "C" Vec3* CombatMathUtilities_CalculateSupport_HalfSpace(Vec3* out, void* a2, const Vec3* dir);
-extern "C" Vec3* CombatMathUtilities_CalculateSupport_Capsule(Vec3* out, const void* m, const Vec3* dir);
+extern "C" NiPoint3* CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* a2, const NiPoint3* dir);
+extern "C" NiPoint3* CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, const void* m, const NiPoint3* dir);
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
-    Vec3 support1;
+NiPoint3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2(NiPoint3* out, void* arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* arShape2, const NiPoint3* arDirection) {
+    NiPoint3 support1;
     CombatMathUtilities_CalculateSupport_HalfSpace(&support1, arShape1, arDirection);
-    Vec3 support2;
+    NiPoint3 support2;
     float nx = -arDirection->x;
     float ny = -arDirection->y;
     float nz = -arDirection->z;
-    Vec3 negDir(nx, ny, nz);
+    NiPoint3 negDir(nx, ny, nz);
     CombatMathUtilities_CalculateSupport_Capsule(&support2, &arShape2->m00, &negDir);
-    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
-        support2.x += arShape2->normal.x;
-        support2.y += arShape2->normal.y;
-        support2.z += arShape2->normal.z;
+    if (arShape2->Translation.x * nx + arShape2->Translation.y * ny + arShape2->Translation.z * nz > 0.0f) {
+        support2.x += arShape2->Translation.x;
+        support2.y += arShape2->Translation.y;
+        support2.z += arShape2->Translation.z;
     }
     out->x = support1.x - support2.x;
     out->y = support1.y - support2.y;
@@ -67,48 +67,48 @@ Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Capsule_2(Vec3* 
 
 // @f4 0x14093eed0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2 {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 
-    Vec3() {}
-    Vec3(float px, float py, float pz) : x(px), y(py), z(pz) {}
+    NiPoint3() {}
+    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
 };
 
-struct Tri {
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
     uint32_t u00;
     uint32_t m00;
-    uint32_t m04;
-    uint32_t m08;
-    uint32_t m0c;
-    uint32_t m10;
-    uint32_t m14;
-    uint32_t m18;
-    uint32_t m1c;
-    uint32_t m20;
-    uint32_t m24;
-    Vec3 normal;
+    uint32_t mShape_Segment_Start_x;
+    uint32_t mShape_Segment_Start_y;
+    uint32_t mShape_Segment_Start_z;
+    uint32_t mShape_Segment_Vector_x;
+    uint32_t mShape_Segment_Vector_y;
+    uint32_t mShape_Segment_Vector_z;
+    uint32_t mShape_Segment_fSquaredLength;
+    uint32_t mShape_fRadius1;
+    uint32_t mShape_fRadius2;
+    NiPoint3 Translation;
 };
 
-extern "C" Vec3* CombatMathUtilities_CalculateSupport_HalfSpace(Vec3* out, void* a2, const Vec3* dir);
-extern "C" Vec3* CombatMathUtilities_CalculateSupport_Cone(Vec3* out, const void* m, const Vec3* dir);
+extern "C" NiPoint3* CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* a2, const NiPoint3* dir);
+extern "C" NiPoint3* CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, const void* m, const NiPoint3* dir);
 
 // Computes offset vector from transformed support point and negated direction against triangle normal.
 // src: reasoned name
-Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2(Vec3* out, void* arShape1, const Tri* arShape2, const Vec3* arDirection) {
-    Vec3 support1;
+NiPoint3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2(NiPoint3* out, void* arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* arShape2, const NiPoint3* arDirection) {
+    NiPoint3 support1;
     CombatMathUtilities_CalculateSupport_HalfSpace(&support1, arShape1, arDirection);
-    Vec3 support2;
+    NiPoint3 support2;
     float nx = -arDirection->x;
     float ny = -arDirection->y;
     float nz = -arDirection->z;
-    Vec3 negDir(nx, ny, nz);
+    NiPoint3 negDir(nx, ny, nz);
     CombatMathUtilities_CalculateSupport_Cone(&support2, &arShape2->m00, &negDir);
-    if (arShape2->normal.x * nx + arShape2->normal.y * ny + arShape2->normal.z * nz > 0.0f) {
-        support2.x += arShape2->normal.x;
-        support2.y += arShape2->normal.y;
-        support2.z += arShape2->normal.z;
+    if (arShape2->Translation.x * nx + arShape2->Translation.y * ny + arShape2->Translation.z * nz > 0.0f) {
+        support2.x += arShape2->Translation.x;
+        support2.y += arShape2->Translation.y;
+        support2.z += arShape2->Translation.z;
     }
     out->x = support1.x - support2.x;
     out->y = support1.y - support2.y;
@@ -119,21 +119,21 @@ Vec3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2(Vec3* out
 
 // @f4 0x14093f000  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2 {
-struct Context_record {
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     uint32_t field_00;
     Vector3 field_04;
-    uint32_t field_10;
-    uint32_t field_14;
-    uint32_t field_18;
-    uint32_t field_1c;
-    uint32_t field_20;
-    Vector3 field_24;
+    uint32_t mShape_m_Plane_Normal_z;
+    uint32_t mShape_m_Plane_fPosition;
+    uint32_t mShape_Point_x;
+    uint32_t mShape_Point_y;
+    uint32_t mShape_Point_z;
+    Vector3 Translation;
 };
 
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, const void* context, const Vector3* point);
 void CombatMathUtilities_CalculateSupport_HalfSpace(Vector3* result, const Vector3* origin, const Vector3* direction);
 
-Vector3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(Vector3* result, const void* arShape1, Context_record* arShape2, const Vector3* arDirection)
+Vector3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(Vector3* result, const void* arShape1, CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* arShape2, const Vector3* arDirection)
 {
     Vector3 support1;
     CombatMathUtilities_CalculateSupport_HalfSpace(&support1, arShape1, arDirection);
@@ -143,10 +143,10 @@ Vector3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(Vector3* re
     Vector3 negated = { negatedX, negatedY, negatedZ };
     Vector3 support2;
     CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->field_04, &negated);
-    if (arShape2->field_24.x * negatedX + arShape2->field_24.y * negatedY + arShape2->field_24.z * negatedZ > 0.0f) {
-        support2.x += arShape2->field_24.x;
-        support2.y += arShape2->field_24.y;
-        support2.z += arShape2->field_24.z;
+    if (arShape2->Translation.x * negatedX + arShape2->Translation.y * negatedY + arShape2->Translation.z * negatedZ > 0.0f) {
+        support2.x += arShape2->Translation.x;
+        support2.y += arShape2->Translation.y;
+        support2.z += arShape2->Translation.z;
     }
     result->x = support1.x - support2.x;
     result->y = support1.y - support2.y;
@@ -157,18 +157,18 @@ Vector3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(Vector3* re
 
 // @f4 0x14093f130  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point_2 {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -176,10 +176,10 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
+    NiPoint3 minPt;
+    NiPoint3 maxPt;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
             (d.x > 0.0f) ? maxPt.x : minPt.x,
             (d.y > 0.0f) ? maxPt.y : minPt.y,
             (d.z > 0.0f) ? maxPt.z : minPt.z
@@ -188,27 +188,27 @@ struct AABB {
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-extern Vec3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shape, const Vec3& dir);
-struct ShapeB {
+extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shape, const NiPoint3& dir);
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
     uint64_t headerData[1];
     Point base;
-    Vec3 sweep1;
-    Vec3 Support(const Vec3& d) const {
-        Vec3 p = base.Support(d);
-        if (sweep1.Dot(d) > 0.0f) p += sweep1;
+    NiPoint3 Translation;
+    NiPoint3 Support(const NiPoint3& d) const {
+        NiPoint3 p = base.Support(d);
+        if (Translation.Dot(d) > 0.0f) p += Translation;
         return p;
     }
 };
 
 // src: reasoned name (compute Minkowski support difference for ext(s0) vs point(s1))
-Vec3 ComputeSupportDiff(const void* arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
-    Vec3 negDir = -arDirection;
-    Vec3 supB = arShape2.Support(negDir);
+NiPoint3 ComputeSupportDiff(const void* arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Point& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 supB = arShape2.Support(negDir);
     return support1 - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point_2
@@ -218,14 +218,14 @@ namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_AABB {
 
 struct AABB {
     uint32_t header;
-    NiPoint3 min;
-    NiPoint3 max;
+    NiPoint3 Min;
+    NiPoint3 Max;
 
     NiPoint3 Support(const NiPoint3& dir) const {
         return NiPoint3(
-            dir.x > 0.0f ? max.x : min.x,
-            dir.y > 0.0f ? max.y : min.y,
-            dir.z > 0.0f ? max.z : min.z);
+            dir.x > 0.0f ? Max.x : Min.x,
+            dir.y > 0.0f ? Max.y : Min.y,
+            dir.z > 0.0f ? Max.z : Min.z);
     }
 };
 
@@ -301,14 +301,14 @@ namespace CombatMathUtilities {
     class Point {
     public:
         unsigned int shapeType;
-        NiPoint3 position;
+        NiPoint3 m_Point;
     };
 
     template <class Shape> class SweptShape {
     public:
         unsigned int shapeType;
-        Shape shape;
-        NiPoint3 sweep;
+        Shape mShape;
+        NiPoint3 Translation;
     };
 
     template <class Shape>
@@ -318,9 +318,9 @@ namespace CombatMathUtilities {
     // src: PC_PDB_2019 0x14093f4e0
     NiPoint3 CalculateSupport<Point>(const SweptShape<Point>& arSweptShape, const NiPoint3& arDirection)
     {
-        NiPoint3 support = arSweptShape.shape.position;
-        if (arSweptShape.sweep.Dot(arDirection) > 0.0f)
-            support += arSweptShape.sweep;
+        NiPoint3 support = arSweptShape.mShape.m_Point;
+        if (arSweptShape.Translation.Dot(arDirection) > 0.0f)
+            support += arSweptShape.Translation;
         return support;
     }
 }
@@ -328,18 +328,18 @@ namespace CombatMathUtilities {
 
 // @f4 0x14093f5c0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -347,40 +347,40 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
+    NiPoint3 Min;
+    NiPoint3 Max;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
+            (d.x > 0.0f) ? Max.x : Min.x,
+            (d.y > 0.0f) ? Max.y : Min.y,
+            (d.z > 0.0f) ? Max.z : Min.z
         );
     }
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-struct ShapeA {
+struct CombatMathUtilities_Point {
     uint32_t headerData[1];
-    Vec3 pt;
+    NiPoint3 m_Point;
 };
-struct ShapeB {
+struct CombatMathUtilities_SweptShape {
     uint32_t headerData[3];
     AABB box;
-    Vec3 sweep1;
-    Vec3 sweep2;
+    NiPoint3 mShape_Translation;
+    NiPoint3 Translation;
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs aabb(s2))
-Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 supA = arShape1.pt;
-    Vec3 negDir = -arDirection;
-    Vec3 support2 = arShape2.box.Support(negDir);
-    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep1;
-    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep2;
+NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2 = arShape2.box.Support(negDir);
+    if (arShape2.mShape_Translation.DotYXZ(negDir) > 0.0f) support2 += arShape2.mShape_Translation;
+    if (arShape2.Translation.DotYXZ(negDir) > 0.0f) support2 += arShape2.Translation;
     return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB
@@ -512,18 +512,18 @@ NiPoint3 CalculateSupport<
 
 // @f4 0x14093f920  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -531,10 +531,10 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
+    NiPoint3 minPt;
+    NiPoint3 maxPt;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
             (d.x > 0.0f) ? maxPt.x : minPt.x,
             (d.y > 0.0f) ? maxPt.y : minPt.y,
             (d.z > 0.0f) ? maxPt.z : minPt.z
@@ -543,47 +543,47 @@ struct AABB {
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-extern Vec3 CombatMathUtilities_CalculateSupport_Capsule(const void* shape, const Vec3& dir);
-struct ShapeA {
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const void* shape, const NiPoint3& dir);
+struct CombatMathUtilities_Point {
     uint32_t headerData[1];
-    Vec3 pt;
+    NiPoint3 m_Point;
 };
-struct ShapeB {
+struct CombatMathUtilities_SweptShape {
     uint64_t headerData[1];
-    uint32_t baseShape[9];
-    Vec3 sweep1;
-    Vec3 sweep2;
+    uint32_t mShape_mShape[9];
+    NiPoint3 mShape_Translation;
+    NiPoint3 Translation;
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s2))
-Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 supA = arShape1.pt;
-    Vec3 negDir = -arDirection;
-    Vec3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.baseShape, Vec3(negDir));
-    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep1;
-    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep2;
+NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.mShape_mShape, NiPoint3(negDir));
+    if (arShape2.mShape_Translation.DotYXZ(negDir) > 0.0f) support2 += arShape2.mShape_Translation;
+    if (arShape2.Translation.DotYXZ(negDir) > 0.0f) support2 += arShape2.Translation;
     return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule
 
 // @f4 0x14093fab0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -591,10 +591,10 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
+    NiPoint3 minPt;
+    NiPoint3 maxPt;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
             (d.x > 0.0f) ? maxPt.x : minPt.x,
             (d.y > 0.0f) ? maxPt.y : minPt.y,
             (d.z > 0.0f) ? maxPt.z : minPt.z
@@ -603,47 +603,47 @@ struct AABB {
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-extern Vec3 CombatMathUtilities_CalculateSupport_Cone(const void* shape, const Vec3& dir);
-struct ShapeA {
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const void* shape, const NiPoint3& dir);
+struct CombatMathUtilities_Point {
     uint32_t headerData[1];
-    Vec3 pt;
+    NiPoint3 m_Point;
 };
-struct ShapeB {
+struct CombatMathUtilities_SweptShape {
     uint64_t headerData[1];
-    uint64_t baseShape[5];
-    Vec3 sweep1;
-    Vec3 sweep2;
+    uint64_t mShape_mShape[5];
+    NiPoint3 mShape_Translation;
+    NiPoint3 Translation;
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s2))
-Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 supA = arShape1.pt;
-    Vec3 negDir = -arDirection;
-    Vec3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2.baseShape, Vec3(negDir));
-    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep1;
-    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep2;
+NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2.mShape_mShape, NiPoint3(negDir));
+    if (arShape2.mShape_Translation.DotYXZ(negDir) > 0.0f) support2 += arShape2.mShape_Translation;
+    if (arShape2.Translation.DotYXZ(negDir) > 0.0f) support2 += arShape2.Translation;
     return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone
 
 // @f4 0x14093fc40  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -651,10 +651,10 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
+    NiPoint3 minPt;
+    NiPoint3 maxPt;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
             (d.x > 0.0f) ? maxPt.x : minPt.x,
             (d.y > 0.0f) ? maxPt.y : minPt.y,
             (d.z > 0.0f) ? maxPt.z : minPt.z
@@ -663,47 +663,47 @@ struct AABB {
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-extern Vec3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shape, const Vec3& dir);
-struct ShapeA {
+extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shape, const NiPoint3& dir);
+struct CombatMathUtilities_Point {
     uint32_t headerData[1];
-    Vec3 pt;
+    NiPoint3 m_Point;
 };
-struct ShapeB {
+struct CombatMathUtilities_SweptShape {
     uint64_t headerData[1];
-    uint64_t baseShape[4];
-    Vec3 sweep1;
-    Vec3 sweep2;
+    uint64_t mShape_mShape[4];
+    NiPoint3 mShape_Translation;
+    NiPoint3 Translation;
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s2))
-Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 supA = arShape1.pt;
-    Vec3 negDir = -arDirection;
-    Vec3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.baseShape, Vec3(negDir));
-    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep1;
-    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) support2 += arShape2.sweep2;
+NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.mShape_mShape, NiPoint3(negDir));
+    if (arShape2.mShape_Translation.DotYXZ(negDir) > 0.0f) support2 += arShape2.mShape_Translation;
+    if (arShape2.Translation.DotYXZ(negDir) > 0.0f) support2 += arShape2.Translation;
     return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace
 
 // @f4 0x14093fdd0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -711,10 +711,10 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
+    NiPoint3 minPt;
+    NiPoint3 maxPt;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
             (d.x > 0.0f) ? maxPt.x : minPt.x,
             (d.y > 0.0f) ? maxPt.y : minPt.y,
             (d.z > 0.0f) ? maxPt.z : minPt.z
@@ -723,46 +723,46 @@ struct AABB {
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-struct ShapeA {
+struct CombatMathUtilities_Point {
     uint32_t headerData[1];
-    Vec3 pt;
+    NiPoint3 m_Point;
 };
-struct ShapeB {
+struct CombatMathUtilities_SweptShape {
     uint32_t headerData[3];
-    Vec3 pt;
-    Vec3 sweep1;
-    Vec3 sweep2;
+    NiPoint3 mShape_mShape_m_Point;
+    NiPoint3 mShape_Translation;
+    NiPoint3 Translation;
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs point(s2))
-Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 supA = arShape1.pt;
-    Vec3 negDir = -arDirection;
-    Vec3 supB = arShape2.pt;
-    if (arShape2.sweep1.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep1;
-    if (arShape2.sweep2.DotYXZ(negDir) > 0.0f) supB += arShape2.sweep2;
+NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 supB = arShape2.mShape_mShape_m_Point;
+    if (arShape2.mShape_Translation.DotYXZ(negDir) > 0.0f) supB += arShape2.mShape_Translation;
+    if (arShape2.Translation.DotYXZ(negDir) > 0.0f) supB += arShape2.Translation;
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape
 
 // @f4 0x1409400e0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB_2 {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -770,60 +770,60 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
+    NiPoint3 Min;
+    NiPoint3 Max;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
+            (d.x > 0.0f) ? Max.x : Min.x,
+            (d.y > 0.0f) ? Max.y : Min.y,
+            (d.z > 0.0f) ? Max.z : Min.z
         );
     }
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-struct ShapeA {
+struct CombatMathUtilities_Point {
     uint32_t headerData[1];
-    Vec3 pt;
+    NiPoint3 m_Point;
 };
-struct ShapeB {
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_AABB {
     uint64_t headerData[1];
     AABB box;
-    Vec3 sweep1;
-    Vec3 Support(const Vec3& d) const {
-        Vec3 p = box.Support(d);
-        if (sweep1.DotYXZ(d) > 0.0f) p += sweep1;
+    NiPoint3 Translation;
+    NiPoint3 Support(const NiPoint3& d) const {
+        NiPoint3 p = box.Support(d);
+        if (Translation.DotYXZ(d) > 0.0f) p += Translation;
         return p;
     }
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs aabb(s1))
-Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 supA = arShape1.pt;
-    Vec3 negDir = -arDirection;
-    Vec3 support2 = arShape2.Support(negDir);
+NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_AABB& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2 = arShape2.Support(negDir);
     return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_AABB_2
 
 // @f4 0x140940240  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2 {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -831,10 +831,10 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
+    NiPoint3 minPt;
+    NiPoint3 maxPt;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
             (d.x > 0.0f) ? maxPt.x : minPt.x,
             (d.y > 0.0f) ? maxPt.y : minPt.y,
             (d.z > 0.0f) ? maxPt.z : minPt.z
@@ -843,45 +843,45 @@ struct AABB {
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-extern Vec3 CombatMathUtilities_CalculateSupport_Box(const void* shape, const Vec3& dir);
-struct ShapeA {
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const void* shape, const NiPoint3& dir);
+struct CombatMathUtilities_Point {
     uint32_t headerData[1];
-    Vec3 pt;
+    NiPoint3 m_Point;
 };
-struct ShapeB {
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Box {
     uint64_t headerData[2];
-    uint64_t baseShape[12];
-    Vec3 sweep1;
+    uint64_t mShape[12];
+    NiPoint3 Translation;
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 supA = arShape1.pt;
-    Vec3 negDir = -arDirection;
-    Vec3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2.baseShape, Vec3(negDir));
-    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Box& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2.mShape, NiPoint3(negDir));
+    if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
     return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2
 
 // @f4 0x140940370  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2 {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -889,10 +889,10 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
+    NiPoint3 minPt;
+    NiPoint3 maxPt;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
             (d.x > 0.0f) ? maxPt.x : minPt.x,
             (d.y > 0.0f) ? maxPt.y : minPt.y,
             (d.z > 0.0f) ? maxPt.z : minPt.z
@@ -901,45 +901,45 @@ struct AABB {
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-extern Vec3 CombatMathUtilities_CalculateSupport_Capsule(const void* shape, const Vec3& dir);
-struct ShapeA {
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const void* shape, const NiPoint3& dir);
+struct CombatMathUtilities_Point {
     uint32_t headerData[1];
-    Vec3 pt;
+    NiPoint3 m_Point;
 };
-struct ShapeB {
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
     uint32_t headerData[1];
-    uint32_t baseShape[9];
-    Vec3 sweep1;
+    uint32_t mShape[9];
+    NiPoint3 Translation;
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 supA = arShape1.pt;
-    Vec3 negDir = -arDirection;
-    Vec3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.baseShape, Vec3(negDir));
-    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.mShape, NiPoint3(negDir));
+    if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
     return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2
 
 // @f4 0x1409404a0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2 {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -947,10 +947,10 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
+    NiPoint3 minPt;
+    NiPoint3 maxPt;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
             (d.x > 0.0f) ? maxPt.x : minPt.x,
             (d.y > 0.0f) ? maxPt.y : minPt.y,
             (d.z > 0.0f) ? maxPt.z : minPt.z
@@ -959,45 +959,45 @@ struct AABB {
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-extern Vec3 CombatMathUtilities_CalculateSupport_Cone(const void* shape, const Vec3& dir);
-struct ShapeA {
+extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const void* shape, const NiPoint3& dir);
+struct CombatMathUtilities_Point {
     uint32_t headerData[1];
-    Vec3 pt;
+    NiPoint3 m_Point;
 };
-struct ShapeB {
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
     uint32_t headerData[1];
-    uint32_t baseShape[10];
-    Vec3 sweep1;
+    uint32_t mShape[10];
+    NiPoint3 Translation;
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 supA = arShape1.pt;
-    Vec3 negDir = -arDirection;
-    Vec3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2.baseShape, Vec3(negDir));
-    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Cone& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2.mShape, NiPoint3(negDir));
+    if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
     return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2
 
 // @f4 0x1409405d0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2 {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -1005,10 +1005,10 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
+    NiPoint3 minPt;
+    NiPoint3 maxPt;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
             (d.x > 0.0f) ? maxPt.x : minPt.x,
             (d.y > 0.0f) ? maxPt.y : minPt.y,
             (d.z > 0.0f) ? maxPt.z : minPt.z
@@ -1017,45 +1017,45 @@ struct AABB {
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-extern Vec3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shape, const Vec3& dir);
-struct ShapeA {
+extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shape, const NiPoint3& dir);
+struct CombatMathUtilities_Point {
     uint32_t headerData[1];
-    Vec3 pt;
+    NiPoint3 m_Point;
 };
-struct ShapeB {
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     uint32_t headerData[1];
-    uint32_t baseShape[8];
-    Vec3 sweep1;
+    uint32_t mShape[8];
+    NiPoint3 Translation;
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
-Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 supA = arShape1.pt;
-    Vec3 negDir = -arDirection;
-    Vec3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.baseShape, Vec3(negDir));
-    if (arShape2.sweep1.Dot(negDir) > 0.0f) support2 += arShape2.sweep1;
+NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.mShape, NiPoint3(negDir));
+    if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
     return supA - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2
 
 // @f4 0x140940700  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_2 {
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
-    Vec3() {}
-    Vec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-    Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-    Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const Vec3& o) const {
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
+    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
+    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
+    float DotYXZ(const NiPoint3& o) const {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
@@ -1063,10 +1063,10 @@ struct Vec3 {
 };
 
 struct AABB {
-    Vec3 minPt;
-    Vec3 maxPt;
-    Vec3 Support(const Vec3& d) const {
-        return Vec3(
+    NiPoint3 minPt;
+    NiPoint3 maxPt;
+    NiPoint3 Support(const NiPoint3& d) const {
+        return NiPoint3(
             (d.x > 0.0f) ? maxPt.x : minPt.x,
             (d.y > 0.0f) ? maxPt.y : minPt.y,
             (d.z > 0.0f) ? maxPt.z : minPt.z
@@ -1075,30 +1075,30 @@ struct AABB {
 };
 
 struct Point {
-    Vec3 pt;
-    Vec3 Support(const Vec3&) const { return pt; }
+    NiPoint3 pt;
+    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
-struct ShapeA {
+struct CombatMathUtilities_Point {
     uint32_t headerData[1];
-    Vec3 pt;
+    NiPoint3 m_Point;
 };
-struct ShapeB {
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
     uint64_t headerData[1];
     Point base;
-    Vec3 sweep1;
-    Vec3 Support(const Vec3& d) const {
-        Vec3 p = base.Support(d);
-        if (sweep1.DotYXZ(d) > 0.0f) p += sweep1;
+    NiPoint3 Translation;
+    NiPoint3 Support(const NiPoint3& d) const {
+        NiPoint3 p = base.Support(d);
+        if (Translation.DotYXZ(d) > 0.0f) p += Translation;
         return p;
     }
 };
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs point(s1))
-Vec3 ComputeSupportDiff(const ShapeA& arShape1, const ShapeB& arShape2, const Vec3& arDirection) {
-    Vec3 supA = arShape1.pt;
-    Vec3 negDir = -arDirection;
-    Vec3 supB = arShape2.Support(negDir);
+NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Point& arShape2, const NiPoint3& arDirection) {
+    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 negDir = -arDirection;
+    NiPoint3 supB = arShape2.Support(negDir);
     return supA - supB;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_2
@@ -1164,34 +1164,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -1210,12 +1210,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -1278,34 +1278,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -1324,12 +1324,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -1392,34 +1392,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -1438,12 +1438,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -1506,34 +1506,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -1552,12 +1552,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -1620,34 +1620,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -1666,12 +1666,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -1734,34 +1734,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -1780,12 +1780,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -1848,34 +1848,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -1894,12 +1894,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -1962,34 +1962,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -2008,12 +2008,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -2076,34 +2076,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -2122,12 +2122,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -2190,34 +2190,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -2236,12 +2236,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -2304,34 +2304,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -2350,12 +2350,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -2418,34 +2418,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -2464,12 +2464,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -2532,34 +2532,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -2578,12 +2578,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -2646,34 +2646,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -2692,12 +2692,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -2760,34 +2760,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -2806,12 +2806,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -2874,34 +2874,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -2920,12 +2920,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -2988,34 +2988,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -3034,12 +3034,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -3102,34 +3102,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -3148,12 +3148,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -3216,34 +3216,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -3262,12 +3262,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -3330,34 +3330,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -3376,12 +3376,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -3444,34 +3444,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -3490,12 +3490,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -3558,34 +3558,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -3604,12 +3604,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -3672,34 +3672,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -3718,12 +3718,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -3786,34 +3786,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -3832,12 +3832,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Point(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -3900,34 +3900,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -3946,12 +3946,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -4014,34 +4014,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -4060,12 +4060,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -4128,34 +4128,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -4174,12 +4174,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -4242,34 +4242,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -4288,12 +4288,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -4356,34 +4356,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -4402,12 +4402,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -4470,34 +4470,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -4516,12 +4516,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -4584,34 +4584,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -4630,12 +4630,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -4698,34 +4698,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -4744,12 +4744,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -4812,34 +4812,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -4858,12 +4858,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -4926,34 +4926,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -4972,12 +4972,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -5040,34 +5040,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -5086,12 +5086,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -5154,34 +5154,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -5200,12 +5200,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -5268,34 +5268,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -5314,12 +5314,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -5382,34 +5382,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -5428,12 +5428,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -5496,34 +5496,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -5542,12 +5542,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -5610,34 +5610,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -5656,12 +5656,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -5724,34 +5724,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -5770,12 +5770,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -5838,34 +5838,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -5884,12 +5884,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -5952,34 +5952,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -5998,12 +5998,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -6066,34 +6066,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -6112,12 +6112,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -6180,34 +6180,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -6226,12 +6226,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -6294,34 +6294,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -6340,12 +6340,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -6408,34 +6408,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -6454,12 +6454,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -6522,34 +6522,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -6568,12 +6568,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -6636,34 +6636,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -6682,12 +6682,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -6750,34 +6750,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -6796,12 +6796,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -6864,34 +6864,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -6910,12 +6910,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -6978,34 +6978,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -7024,12 +7024,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -7092,34 +7092,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -7138,12 +7138,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -7206,34 +7206,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -7252,12 +7252,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -7320,34 +7320,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -7366,12 +7366,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -7434,34 +7434,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -7480,12 +7480,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -7548,34 +7548,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -7594,12 +7594,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -7662,34 +7662,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -7708,12 +7708,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -7776,34 +7776,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -7822,12 +7822,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -7890,34 +7890,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -7936,12 +7936,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -8004,34 +8004,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -8050,12 +8050,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -8118,34 +8118,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -8164,12 +8164,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -8232,34 +8232,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -8278,12 +8278,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -8346,34 +8346,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -8392,12 +8392,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -8460,34 +8460,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -8506,12 +8506,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -8574,34 +8574,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -8620,12 +8620,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -8688,34 +8688,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -8734,12 +8734,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -8802,34 +8802,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -8848,12 +8848,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -8916,34 +8916,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -8962,12 +8962,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -9030,34 +9030,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -9076,12 +9076,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -9144,34 +9144,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -9190,12 +9190,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -9258,34 +9258,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -9304,12 +9304,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -9372,34 +9372,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -9418,12 +9418,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -9486,34 +9486,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -9532,12 +9532,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -9600,34 +9600,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -9646,12 +9646,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -9714,34 +9714,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -9760,12 +9760,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -9828,34 +9828,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -9874,12 +9874,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -9942,34 +9942,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -9988,12 +9988,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -10056,34 +10056,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -10102,12 +10102,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -10170,34 +10170,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -10216,12 +10216,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -10284,34 +10284,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -10330,12 +10330,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -10398,34 +10398,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -10444,12 +10444,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -10512,34 +10512,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -10558,12 +10558,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -10626,34 +10626,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -10672,12 +10672,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -10740,34 +10740,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -10786,12 +10786,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -10854,34 +10854,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -10900,12 +10900,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -10968,34 +10968,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -11014,12 +11014,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -11082,34 +11082,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -11128,12 +11128,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -11196,34 +11196,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -11242,12 +11242,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -11310,34 +11310,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -11356,12 +11356,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -11424,34 +11424,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -11470,12 +11470,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -11538,34 +11538,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -11584,12 +11584,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -11652,34 +11652,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -11698,12 +11698,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -11766,34 +11766,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -11812,12 +11812,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Box(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -11880,34 +11880,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -11926,12 +11926,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -11994,34 +11994,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -12040,12 +12040,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -12108,34 +12108,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -12154,12 +12154,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -12222,34 +12222,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -12268,12 +12268,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -12336,34 +12336,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -12382,12 +12382,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -12450,34 +12450,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -12496,12 +12496,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -12564,34 +12564,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -12610,12 +12610,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -12678,34 +12678,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -12724,12 +12724,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -12792,34 +12792,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -12838,12 +12838,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -12906,34 +12906,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -12952,12 +12952,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -13020,34 +13020,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -13066,12 +13066,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -13134,34 +13134,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -13180,12 +13180,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -13248,34 +13248,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -13294,12 +13294,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -13362,34 +13362,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -13408,12 +13408,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -13476,34 +13476,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -13522,12 +13522,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -13590,34 +13590,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -13636,12 +13636,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -13704,34 +13704,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -13750,12 +13750,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -13818,34 +13818,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -13864,12 +13864,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -13932,34 +13932,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -13978,12 +13978,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -14046,34 +14046,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -14092,12 +14092,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -14160,34 +14160,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -14206,12 +14206,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -14274,34 +14274,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -14320,12 +14320,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -14388,34 +14388,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -14434,12 +14434,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -14502,34 +14502,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -14548,12 +14548,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -14616,34 +14616,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -14662,12 +14662,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -14730,34 +14730,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -14776,12 +14776,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -14844,34 +14844,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -14890,12 +14890,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -14958,34 +14958,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -15004,12 +15004,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -15072,34 +15072,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -15118,12 +15118,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_AABB_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -15186,34 +15186,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -15232,12 +15232,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Box_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -15300,34 +15300,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -15346,12 +15346,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Capsule_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -15414,34 +15414,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -15460,12 +15460,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Cone_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -15528,34 +15528,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -15574,12 +15574,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_HalfSpace_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -15642,34 +15642,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -15688,12 +15688,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Sphere_Point_3(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -15756,34 +15756,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -15802,12 +15802,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -15870,34 +15870,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -15916,12 +15916,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -15984,34 +15984,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -16030,12 +16030,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -16098,34 +16098,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -16144,12 +16144,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -16212,34 +16212,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -16258,12 +16258,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Sphere_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -16326,34 +16326,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -16372,12 +16372,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -16440,34 +16440,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -16486,12 +16486,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -16554,34 +16554,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -16600,12 +16600,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -16668,34 +16668,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -16714,12 +16714,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -17072,34 +17072,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -17118,12 +17118,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -17186,34 +17186,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -17232,12 +17232,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -17300,34 +17300,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -17346,12 +17346,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -17414,34 +17414,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -17460,12 +17460,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -17528,34 +17528,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -17574,12 +17574,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -17642,34 +17642,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -17688,12 +17688,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -17756,34 +17756,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -17802,12 +17802,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -17870,34 +17870,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -17916,12 +17916,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Sphere_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -17984,34 +17984,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -18030,12 +18030,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -18098,34 +18098,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -18144,12 +18144,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -18212,34 +18212,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -18258,12 +18258,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -18326,34 +18326,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -18372,12 +18372,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -18440,34 +18440,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -18486,12 +18486,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Point_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -18554,34 +18554,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -18600,12 +18600,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -18668,34 +18668,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -18714,12 +18714,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_7(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_7(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -18782,34 +18782,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -18828,12 +18828,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -18896,34 +18896,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -18942,12 +18942,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -19010,34 +19010,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -19056,12 +19056,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -19124,34 +19124,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -19170,12 +19170,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -19238,34 +19238,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -19284,12 +19284,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -19352,34 +19352,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -19398,12 +19398,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -19466,34 +19466,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -19512,12 +19512,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -19580,34 +19580,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -19626,12 +19626,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -19694,34 +19694,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -19740,12 +19740,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -19808,34 +19808,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -19854,12 +19854,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -19922,34 +19922,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -19968,12 +19968,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Sphere_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -20036,34 +20036,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -20082,12 +20082,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -20150,34 +20150,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -20196,12 +20196,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -20264,34 +20264,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -20310,12 +20310,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -20378,34 +20378,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -20424,12 +20424,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -20492,34 +20492,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -20538,12 +20538,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Point_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -20606,34 +20606,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -20652,12 +20652,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -20720,34 +20720,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -20766,12 +20766,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -20834,34 +20834,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -20880,12 +20880,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -20948,34 +20948,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -20994,12 +20994,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -21062,34 +21062,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -21108,12 +21108,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -21176,34 +21176,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -21222,12 +21222,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -21290,34 +21290,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -21336,12 +21336,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -21404,34 +21404,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -21450,12 +21450,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -21518,34 +21518,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -21564,12 +21564,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -21632,34 +21632,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -21678,12 +21678,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_6(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_6(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -21746,34 +21746,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -21792,12 +21792,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -21860,34 +21860,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -21906,12 +21906,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_4(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Point_4(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -21974,34 +21974,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -22020,12 +22020,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Sphere_2(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -22088,34 +22088,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -22134,12 +22134,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -22202,34 +22202,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -22248,12 +22248,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -22316,34 +22316,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -22362,12 +22362,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -22430,34 +22430,34 @@ struct SmallAllocator {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallAllocator* allocator) throw();
 
 // BSTSmallArray<NiPoint3, 4>: the GJK simplex.  src: reasoned layout
-struct Simplex {
-    SmallAllocator allocator;
+struct BSTSmallArray_NiPoint3_4 {
+    SmallAllocator ExtendedBuffer;
     BSTArrayBase base;
 
     void Init()
     {
-        allocator.capacity = 0;
-        allocator.isLocal = 1;
+        ExtendedBuffer.capacity = 0;
+        ExtendedBuffer.isLocal = 1;
         BSTArrayBase_ctor(&base);
     }
     void Release()
     {
         if (Data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    NiPoint3* Data() { return allocator.isLocal ? allocator.local : allocator.heap; }
+    NiPoint3* Data() { return ExtendedBuffer.isLocal ? ExtendedBuffer.local : ExtendedBuffer.heap; }
     NiPoint3& Back() { return Data()[base.size - 1]; }
 
     void PushBack(const NiPoint3& point)
     {
         SmallFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-        functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, allocator.capacity, 12);
+        functor.allocator = &ExtendedBuffer;
+        uint32_t index = base.AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&functor, ExtendedBuffer.capacity, 12);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         NiPoint3* slot = &Data()[index];
         if (slot)
@@ -22476,12 +22476,12 @@ extern const NiPoint3 NiPoint3_UNIT_X;
 extern float xmm_80000000800000008000000080000000;
 
 __declspec(noalias) NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_5(NiPoint3* out, const ShapeA* a, const ShapeB* b, const NiPoint3* direction) throw();
-bool CombatMathUtilities_UpdateSimplex(Simplex* simplex, NiPoint3* direction) throw();
+bool CombatMathUtilities_UpdateSimplex(BSTSmallArray_NiPoint3_4* simplex, NiPoint3* direction) throw();
 
 // src: reasoned name (GJK intersection test: at most 20 support steps, the simplex in a 4-point small array)
 bool GJKIntersect(const ShapeA* arShape1, const ShapeB* arShape2)
 {
-    Simplex simplex;
+    BSTSmallArray_NiPoint3_4 simplex;
     simplex.Init();
     NiPoint3 support;
     simplex.PushBack(*CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_5(&support, arShape1, arShape2, &NiPoint3_UNIT_X));
@@ -22536,9 +22536,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class AABB : public Shape
@@ -22584,9 +22584,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class Box : public Shape
@@ -22696,9 +22696,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class AABB : public Shape
@@ -22821,9 +22821,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class AABB : public Shape
@@ -27355,15 +27355,15 @@ void CombatMathUtilities_InitDispatchTable_Sphere_Point()
 
 // @f4 0x140986250  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_AABB {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_AABB();
@@ -27373,7 +27373,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Cone();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Point();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_AABB();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_AABB;
 extern char CombatMathUtilities_SetShapeLocation_AABB;
@@ -27381,7 +27381,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB;
 extern char CombatMathUtilities_LoadShape_AABB;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_AABB(void* apName)
@@ -27393,28 +27393,28 @@ void CombatMathUtilities_InitializeShape_AABB(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_AABB_2;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_AABB;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_AABB;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_AABB;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_AABB;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_AABB;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_AABB;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_AABB;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_AABB;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_AABB
 
 // @f4 0x1409862f0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Box {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Box_AABB();
@@ -27424,7 +27424,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Cone();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Point();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_Box();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_Box;
 extern char CombatMathUtilities_SetShapeLocation_Box;
@@ -27432,7 +27432,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_Box;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box;
 extern char CombatMathUtilities_LoadShape_Box;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Box;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_Box(void* apName)
@@ -27444,28 +27444,28 @@ void CombatMathUtilities_InitializeShape_Box(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_AABB();
     CombatMathUtilities_InitDispatchTable_SweptShape_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Box;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Box;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Box;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_Box;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Box;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_Box;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_Box;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_Box;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_Box;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Box;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_Box;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_Box;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Box
 
 // @f4 0x140986390  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Capsule {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_AABB();
@@ -27475,7 +27475,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Cone();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Point();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_Capsule();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_Capsule;
 extern char CombatMathUtilities_SetShapeLocation_Capsule;
@@ -27483,7 +27483,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule;
 extern char CombatMathUtilities_LoadShape_Capsule;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_Capsule(void* apName)
@@ -27495,28 +27495,28 @@ void CombatMathUtilities_InitializeShape_Capsule(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_AABB();
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Capsule_2;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Capsule;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_Capsule;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_Capsule;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_Capsule;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_Capsule;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_Capsule;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_Capsule;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_Capsule;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Capsule
 
 // @f4 0x140986430  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Cone {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_AABB();
@@ -27526,7 +27526,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_Cone();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Point();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_Cone();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_Cone;
 extern char CombatMathUtilities_SetShapeLocation_Cone;
@@ -27534,7 +27534,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone;
 extern char CombatMathUtilities_LoadShape_Cone;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_Cone(void* apName)
@@ -27546,28 +27546,28 @@ void CombatMathUtilities_InitializeShape_Cone(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_AABB();
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Cone_2;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Cone;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_Cone;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_Cone;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_Cone;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_Cone;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_Cone;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_Cone;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_Cone;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Cone
 
 // @f4 0x1409864d0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_HalfSpace {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_AABB();
@@ -27577,7 +27577,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Cone();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Point();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_HalfSpace();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace;
 extern char CombatMathUtilities_SetShapeLocation_HalfSpace;
@@ -27585,7 +27585,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace;
 extern char CombatMathUtilities_LoadShape_HalfSpace;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_HalfSpace(void* apName)
@@ -27597,28 +27597,28 @@ void CombatMathUtilities_InitializeShape_HalfSpace(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_AABB();
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_HalfSpace;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_HalfSpace;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_HalfSpace;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_HalfSpace;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_HalfSpace;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_HalfSpace;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_HalfSpace
 
 // @f4 0x140986570  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Point {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Point_AABB();
@@ -27628,7 +27628,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Cone();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Point();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_Point();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_Point;
 extern char CombatMathUtilities_SetShapeLocation_Point;
@@ -27636,7 +27636,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_Point;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point;
 extern char CombatMathUtilities_LoadShape_Point;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Point_2;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_Point(void* apName)
@@ -27648,28 +27648,28 @@ void CombatMathUtilities_InitializeShape_Point(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_AABB();
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Point_2;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Point_2;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Point;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_Point;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Point;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_Point;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_Point;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_Point;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_Point;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Point;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_Point;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_Point;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Point
 
 // @f4 0x140986610  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Sphere {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_AABB();
@@ -27679,7 +27679,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Cone();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Point();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_Sphere();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_Sphere;
 extern char CombatMathUtilities_SetShapeLocation_Sphere;
@@ -27687,7 +27687,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere;
 extern char CombatMathUtilities_LoadShape_Sphere;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_Sphere(void* apName)
@@ -27699,14 +27699,14 @@ void CombatMathUtilities_InitializeShape_Sphere(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_AABB();
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box();
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Sphere_2;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Sphere;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_Sphere;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_Sphere;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_Sphere;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_Sphere;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_Sphere;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_Sphere;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_Sphere;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Sphere
 
@@ -27730,21 +27730,21 @@ extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB_2;
 extern char CombatMathUtilities_LoadShape_AABB_2;
 
 // A 64-byte entry: a header initialised by BSCRC32_GenerateCRC_char_ForceCaseMode followed by callback slots.
-struct Entry
+struct CombatMathUtilities_ShapeData
 {
     void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
-void BSCRC32_GenerateCRC_char_ForceCaseMode(Entry* entry, void* owner, void* a3, void* a4);
+void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* owner, void* a3, void* a4);
 
-extern Entry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 extern uint32_t CombatMathUtilities_ShapeT_uiShapeType_AABB;
 
 // Registers all handler groups, then initialises the current entry and fills its callbacks.
@@ -27757,28 +27757,28 @@ void CombatMathUtilities_InitializeShape_AABB_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_AABB_HalfSpace_2();
-    Entry* shapeData = &CombatMathUtilities_pShapeDataArray[CombatMathUtilities_ShapeT_uiShapeType_AABB];
+    CombatMathUtilities_ShapeData* shapeData = &CombatMathUtilities_pShapeDataArray[CombatMathUtilities_ShapeT_uiShapeType_AABB];
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, 0, 0);
-    shapeData->unk08 = &CombatMathUtilities_GetShapeLocation_SweptShape_AABB_2;
-    shapeData->unk10 = &CombatMathUtilities_SetShapeLocation_AABB_2;
-    shapeData->unk18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2;
-    shapeData->unk20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB_2;
-    shapeData->unk28 = (void*)&CombatMathUtilities_SaveShape_AABB_2;
-    shapeData->unk30 = &CombatMathUtilities_LoadShape_AABB_2;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_AABB_2;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_AABB_2;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB_2;
+    shapeData->pSaveFunction = (void*)&CombatMathUtilities_SaveShape_AABB_2;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_AABB_2;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_AABB_2
 
 // @f4 0x140986750  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Box_2 {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Box_AABB_2();
@@ -27788,7 +27788,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Cone_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Point_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Box_Sphere_2();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_Box_2();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_Box_2;
 extern char CombatMathUtilities_SetShapeLocation_Box_2;
@@ -27796,7 +27796,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_Box_2;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box_2;
 extern char CombatMathUtilities_LoadShape_Box_2;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Box_2;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_Box_2(void* apName)
@@ -27808,28 +27808,28 @@ void CombatMathUtilities_InitializeShape_Box_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_AABB_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Box_HalfSpace_2();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Box_2;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Box_2;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Box_2;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_Box_2;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Box_2;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box_2;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_Box_2;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_Box_2;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_Box_2;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_Box_2;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Box_2;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Box_2;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_Box_2;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_Box_2;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Box_2
 
 // @f4 0x1409867f0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Capsule_2 {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_AABB_2();
@@ -27839,7 +27839,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Cone_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Point_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Sphere_2();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_Capsule_2();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2;
 extern char CombatMathUtilities_SetShapeLocation_Capsule_2;
@@ -27847,7 +27847,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule_2;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule_2;
 extern char CombatMathUtilities_LoadShape_Capsule_2;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Capsule;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_Capsule_2(void* apName)
@@ -27859,28 +27859,28 @@ void CombatMathUtilities_InitializeShape_Capsule_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_AABB_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Capsule_HalfSpace_2();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Capsule;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Capsule;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_Capsule_2;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule_2;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule_2;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_Capsule_2;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_Capsule_2;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_Capsule_2;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Capsule_2;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Capsule_2;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_Capsule_2;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_Capsule_2;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Capsule_2
 
 // @f4 0x140986890  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Cone_2 {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_AABB_2();
@@ -27890,7 +27890,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Point_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Sphere_2();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_Cone_2();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2;
 extern char CombatMathUtilities_SetShapeLocation_Cone_2;
@@ -27898,7 +27898,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone_2;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone_2;
 extern char CombatMathUtilities_LoadShape_Cone_2;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Cone;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_Cone_2(void* apName)
@@ -27910,28 +27910,28 @@ void CombatMathUtilities_InitializeShape_Cone_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_AABB_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Cone_HalfSpace_2();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Cone;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Cone;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_Cone_2;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone_2;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone_2;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_Cone_2;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_Cone_2;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_Cone_2;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Cone_2;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Cone_2;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_Cone_2;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_Cone_2;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Cone_2
 
 // @f4 0x140986930  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_HalfSpace_2 {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_AABB_2();
@@ -27941,7 +27941,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Cone_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Point_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Sphere_2();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_HalfSpace_2();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2;
 extern char CombatMathUtilities_SetShapeLocation_HalfSpace_2;
@@ -27949,7 +27949,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace_2
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace_2;
 extern char CombatMathUtilities_LoadShape_HalfSpace_2;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_HalfSpace_2(void* apName)
@@ -27961,28 +27961,28 @@ void CombatMathUtilities_InitializeShape_HalfSpace_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_AABB_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_2();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_HalfSpace_2;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace_2;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace_2;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_HalfSpace_2;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_HalfSpace_2;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_HalfSpace_2;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_HalfSpace_2;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_HalfSpace_2;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_HalfSpace_2;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_HalfSpace_2;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_HalfSpace_2
 
 // @f4 0x1409869d0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Point_2 {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Point_AABB_2();
@@ -27992,7 +27992,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Cone_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Point_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Point_Sphere_2();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_Point_2();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_Point_2;
 extern char CombatMathUtilities_SetShapeLocation_Point_2;
@@ -28000,7 +28000,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_Point_2;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point_2;
 extern char CombatMathUtilities_LoadShape_Point_2;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Point;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_Point_2(void* apName)
@@ -28012,28 +28012,28 @@ void CombatMathUtilities_InitializeShape_Point_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_AABB_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Point_HalfSpace_2();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Point;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Point;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Point_2;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_Point_2;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Point_2;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point_2;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_Point_2;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_Point_2;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_Point_2;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_Point_2;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Point_2;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Point_2;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_Point_2;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_Point_2;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Point_2
 
 // @f4 0x140986a70  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_Sphere_2 {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_AABB_2();
@@ -28043,7 +28043,7 @@ extern void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Cone_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Point_2();
 extern void CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_2();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_Sphere_2();
 extern char CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2;
 extern char CombatMathUtilities_SetShapeLocation_Sphere_2;
@@ -28051,7 +28051,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere_2;
 extern char CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere_2;
 extern char CombatMathUtilities_LoadShape_Sphere_2;
 extern unsigned int CombatMathUtilities_ShapeT_uiShapeType_Sphere;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_Sphere_2(void* apName)
@@ -28063,28 +28063,28 @@ void CombatMathUtilities_InitializeShape_Sphere_2(void* apName)
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_AABB_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_Box_2();
     CombatMathUtilities_InitDispatchTable_SweptShape_Sphere_HalfSpace_2();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Sphere;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_uiShapeType_Sphere;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_Sphere_2;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere_2;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere_2;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_Sphere_2;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_Sphere_2;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_Sphere_2;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_SweptShape_Sphere_2;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_SweptShape_Sphere_2;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_Sphere_2;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_Sphere_2;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_Sphere_2
 
 // @f4 0x140986b10  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_AABB();
@@ -28094,7 +28094,7 @@ extern void CombatMathUtilities_InitDispatchTable_AABB_Cone();
 extern void CombatMathUtilities_InitDispatchTable_AABB_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_AABB_Point();
 extern void CombatMathUtilities_InitDispatchTable_AABB_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_CombatMathUtilities_AABB();
 extern char CombatMathUtilities_GetShapeLocation_CombatMathUtilities_AABB;
 extern char CombatMathUtilities_SetShapeLocation_CombatMathUtilities_AABB;
@@ -28102,7 +28102,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_AA
 extern char CombatMathUtilities_CalculateSegmentIntersection_AABB;
 extern char CombatMathUtilities_LoadShape_CombatMathUtilities_AABB;
 extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_AABB_uiShapeType;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB(void* apName)
@@ -28114,28 +28114,28 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB(void* apName)
     CombatMathUtilities_InitDispatchTable_AABB();
     CombatMathUtilities_InitDispatchTable_AABB_Box();
     CombatMathUtilities_InitDispatchTable_AABB_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_AABB_uiShapeType;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_AABB_uiShapeType;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_AABB;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_AABB;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_AABB;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_AABB;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_CombatMathUtilities_AABB;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_CombatMathUtilities_AABB;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_AABB;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_AABB;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_AABB;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_AABB;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_CombatMathUtilities_AABB;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_CombatMathUtilities_AABB;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_AABB
 
 // @f4 0x140986bb0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Box {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_Box_AABB();
@@ -28145,7 +28145,7 @@ extern void CombatMathUtilities_InitDispatchTable_Box_Cone();
 extern void CombatMathUtilities_InitDispatchTable_Box_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_Box_Point();
 extern void CombatMathUtilities_InitDispatchTable_Box_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_CombatMathUtilities_Box();
 extern char CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box;
 extern char CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Box;
@@ -28153,7 +28153,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Bo
 extern char CombatMathUtilities_CalculateSegmentIntersection_CombatMathUtilities_Box;
 extern char CombatMathUtilities_LoadShape_CombatMathUtilities_Box;
 extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_CombatMathUtilities_Box(void* apName)
@@ -28165,28 +28165,28 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Box(void* apName)
     CombatMathUtilities_InitDispatchTable_Box_AABB();
     CombatMathUtilities_InitDispatchTable_Box();
     CombatMathUtilities_InitDispatchTable_Box_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Box_uiShapeType;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Box;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Box;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_CombatMathUtilities_Box;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_CombatMathUtilities_Box;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_CombatMathUtilities_Box;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Box;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Box;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_CombatMathUtilities_Box;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_CombatMathUtilities_Box;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_CombatMathUtilities_Box;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Box
 
 // @f4 0x140986c50  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Capsule {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_Capsule_AABB();
@@ -28196,7 +28196,7 @@ extern void CombatMathUtilities_InitDispatchTable_Capsule_Cone();
 extern void CombatMathUtilities_InitDispatchTable_Capsule_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_Capsule_Point();
 extern void CombatMathUtilities_InitDispatchTable_Capsule_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_CombatMathUtilities_Capsule();
 extern char CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule;
 extern char CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Capsule;
@@ -28204,7 +28204,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_Capsule;
 extern char CombatMathUtilities_CalculateSegmentIntersection_Capsule;
 extern char CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule;
 extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_CombatMathUtilities_Capsule(void* apName)
@@ -28216,28 +28216,28 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Capsule(void* apNam
     CombatMathUtilities_InitDispatchTable_Capsule_AABB();
     CombatMathUtilities_InitDispatchTable_Capsule_Box();
     CombatMathUtilities_InitDispatchTable_Capsule_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Capsule;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_Capsule;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_Capsule;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_CombatMathUtilities_Capsule;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Capsule;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_Capsule;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_Capsule;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_CombatMathUtilities_Capsule;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_CombatMathUtilities_Capsule;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Capsule
 
 // @f4 0x140986cf0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_Cone_AABB();
@@ -28247,7 +28247,7 @@ extern void CombatMathUtilities_InitDispatchTable_Cone();
 extern void CombatMathUtilities_InitDispatchTable_Cone_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_Cone_Point();
 extern void CombatMathUtilities_InitDispatchTable_Cone_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_CombatMathUtilities_Cone();
 extern char CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone;
 extern char CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Cone;
@@ -28255,7 +28255,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Co
 extern char CombatMathUtilities_CalculateSegmentIntersection_Cone;
 extern char CombatMathUtilities_LoadShape_CombatMathUtilities_Cone;
 extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone(void* apName)
@@ -28267,14 +28267,14 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone(void* apName)
     CombatMathUtilities_InitDispatchTable_Cone_AABB();
     CombatMathUtilities_InitDispatchTable_Cone_Box();
     CombatMathUtilities_InitDispatchTable_Cone_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Cone_uiShapeType;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Cone;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Cone;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_Cone;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_CombatMathUtilities_Cone;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_CombatMathUtilities_Cone;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Cone;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Cone;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_Cone;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_CombatMathUtilities_Cone;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_CombatMathUtilities_Cone;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone
 
@@ -28300,15 +28300,15 @@ extern char CombatMathUtilities_CalculateSegmentIntersection_HalfSpace;
 extern void CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace();
 extern char CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace;
 
-struct DispatchTable {
+struct CombatMathUtilities_ShapeData {
     void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 void CombatMathUtilities_InitializeShape_CombatMathUtilities_HalfSpace(void* apName)
@@ -28321,29 +28321,29 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_HalfSpace(void* apN
     CombatMathUtilities_InitDispatchTable_HalfSpace_Box();
     CombatMathUtilities_InitDispatchTable_HalfSpace();
 
-    DispatchTable* shapeData = (DispatchTable*)((char*)CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType * sizeof(DispatchTable));
+    CombatMathUtilities_ShapeData* shapeData = (CombatMathUtilities_ShapeData*)((char*)CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType * sizeof(CombatMathUtilities_ShapeData));
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
 
-    shapeData->unk08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace;
-    shapeData->unk10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_HalfSpace;
-    shapeData->unk18 = &CombatMathUtilities_CalculateLineIntersection_HalfSpace;
-    shapeData->unk20 = &CombatMathUtilities_CalculateSegmentIntersection_HalfSpace;
-    shapeData->unk28 = &CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace;
-    shapeData->unk30 = &CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_HalfSpace;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_HalfSpace;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_HalfSpace;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_CombatMathUtilities_HalfSpace;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_CombatMathUtilities_HalfSpace;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_HalfSpace
 
 // @f4 0x140986e30  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Point {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_Point_AABB();
@@ -28353,7 +28353,7 @@ extern void CombatMathUtilities_InitDispatchTable_Point_Cone();
 extern void CombatMathUtilities_InitDispatchTable_Point_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_Point();
 extern void CombatMathUtilities_InitDispatchTable_Point_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_CombatMathUtilities_Point();
 extern char CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point;
 extern char CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Point;
@@ -28361,7 +28361,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Po
 extern char CombatMathUtilities_CalculateSegmentIntersection_Point;
 extern char CombatMathUtilities_LoadShape_CombatMathUtilities_Point;
 extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_CombatMathUtilities_Point(void* apName)
@@ -28373,28 +28373,28 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Point(void* apName)
     CombatMathUtilities_InitDispatchTable_Point_AABB();
     CombatMathUtilities_InitDispatchTable_Point_Box();
     CombatMathUtilities_InitDispatchTable_Point_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Point;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Point;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_Point;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_CombatMathUtilities_Point;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_CombatMathUtilities_Point;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Point;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Point;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_Point;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_CombatMathUtilities_Point;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_CombatMathUtilities_Point;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Point
 
 // @f4 0x140986ed0  game/ai/combat/CombatMathUtilities.cpp:2124
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Sphere {
-struct TableEntry {
+struct CombatMathUtilities_ShapeData {
     void* field_00;
-    void* callback_08;
-    void* callback_10;
-    void* callback_18;
-    void* callback_20;
-    void* callback_28;
-    void* callback_30;
-    void* field_38;
+    void* pGetLocationFunction;
+    void* pSetLocationFunction;
+    void* pCalculateLineIntersectionFunction;
+    void* pCalculateSegmentIntersectionFunction;
+    void* pSaveFunction;
+    void* pLoadFunction;
+    void* pCreateDebugGeometryFunction;
 };
 
 extern void CombatMathUtilities_InitDispatchTable_Sphere_AABB();
@@ -28404,7 +28404,7 @@ extern void CombatMathUtilities_InitDispatchTable_Sphere_Cone();
 extern void CombatMathUtilities_InitDispatchTable_Sphere_HalfSpace();
 extern void CombatMathUtilities_InitDispatchTable_Sphere_Point();
 extern void CombatMathUtilities_InitDispatchTable_Sphere();
-extern void BSCRC32_GenerateCRC_char_ForceCaseMode(TableEntry* entry, void* arg, int flag1, int flag2);
+extern void BSCRC32_GenerateCRC_char_ForceCaseMode(CombatMathUtilities_ShapeData* entry, void* arg, int flag1, int flag2);
 extern void CombatMathUtilities_SaveShape_CombatMathUtilities_Sphere();
 extern char CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere;
 extern char CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Sphere;
@@ -28412,7 +28412,7 @@ extern char CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Sp
 extern char CombatMathUtilities_CalculateSegmentIntersection_Sphere;
 extern char CombatMathUtilities_LoadShape_CombatMathUtilities_Sphere;
 extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
-extern TableEntry* CombatMathUtilities_pShapeDataArray;
+extern CombatMathUtilities_ShapeData* CombatMathUtilities_pShapeDataArray;
 
 // Registers a new table entry after running the setup callees.
 void CombatMathUtilities_InitializeShape_CombatMathUtilities_Sphere(void* apName)
@@ -28424,14 +28424,14 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Sphere(void* apName
     CombatMathUtilities_InitDispatchTable_Sphere_AABB();
     CombatMathUtilities_InitDispatchTable_Sphere_Box();
     CombatMathUtilities_InitDispatchTable_Sphere_HalfSpace();
-    TableEntry* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
+    CombatMathUtilities_ShapeData* shapeData = CombatMathUtilities_pShapeDataArray + CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
     BSCRC32_GenerateCRC_char_ForceCaseMode(shapeData, apName, BSCRC32::FORCE_CASE_NONE, 0);
-    shapeData->callback_08 = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere;
-    shapeData->callback_10 = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Sphere;
-    shapeData->callback_18 = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Sphere;
-    shapeData->callback_20 = &CombatMathUtilities_CalculateSegmentIntersection_Sphere;
-    shapeData->callback_28 = &CombatMathUtilities_SaveShape_CombatMathUtilities_Sphere;
-    shapeData->callback_30 = &CombatMathUtilities_LoadShape_CombatMathUtilities_Sphere;
+    shapeData->pGetLocationFunction = &CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere;
+    shapeData->pSetLocationFunction = &CombatMathUtilities_SetShapeLocation_CombatMathUtilities_Sphere;
+    shapeData->pCalculateLineIntersectionFunction = &CombatMathUtilities_CalculateLineIntersection_CombatMathUtilities_Sphere;
+    shapeData->pCalculateSegmentIntersectionFunction = &CombatMathUtilities_CalculateSegmentIntersection_Sphere;
+    shapeData->pSaveFunction = &CombatMathUtilities_SaveShape_CombatMathUtilities_Sphere;
+    shapeData->pLoadFunction = &CombatMathUtilities_LoadShape_CombatMathUtilities_Sphere;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_Sphere
 

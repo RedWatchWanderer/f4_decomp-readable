@@ -86,10 +86,10 @@ public:
     NiFrustum m_kViewFrustum;        // 0x160
     float m_fMinNearPlaneDist;       // 0x17c
     float m_fMaxFarNearRatio;        // 0x180
-    float m_kPortLeft;               // 0x184
-    float m_kPortRight;              // 0x188
-    float m_kPortTop;                // 0x18c
-    float m_kPortBottom;             // 0x190
+    float m_kPort_m_left;               // 0x184
+    float m_kPort_m_right;              // 0x188
+    float m_kPort_m_top;                // 0x18c
+    float m_kPort_m_bottom;             // 0x190
     float m_fLODAdjust;              // 0x194
 };
 

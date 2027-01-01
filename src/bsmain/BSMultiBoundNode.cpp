@@ -178,7 +178,7 @@ extern "C" bool NiNode_RegisterStreamables(void* self, void* arg);
 
 struct Cls_141cd8620 {
     uint8_t unk00[0x140];
-    void* ptr140;
+    void* spMultiBound;
 };
 
 extern "C" bool BSMultiBoundNode_RegisterStreamables(Cls_141cd8620* self, void* arStream)
@@ -186,7 +186,7 @@ extern "C" bool BSMultiBoundNode_RegisterStreamables(Cls_141cd8620* self, void* 
     if (!NiNode_RegisterStreamables(self, arStream)) {
         return false;
     }
-    void* obj = self->ptr140;
+    void* obj = self->spMultiBound;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*Fn)(void*, void*);
     Fn fn = reinterpret_cast<Fn>(vtable[0xe8 / 8]);
@@ -231,7 +231,7 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiNode)
@@ -249,15 +249,15 @@ public:
     void BSMultiBoundNode_SaveBinary(NiStream& stream);
 
     unsigned char unknown010[0x130];
-    BSMultiBound* multiBound;
-    uint32_t cullingMode;
+    BSMultiBound* spMultiBound;
+    uint32_t CullingMode;
 };
 
 void BSMultiBoundNode::BSMultiBoundNode_SaveBinary(NiStream& arStream)
 {
     NiNode::NiNode_SaveBinary(arStream);
-    arStream.SaveLinkID(multiBound);
-    arStream.ostr->Write(&cullingMode, sizeof(cullingMode));
+    arStream.SaveLinkID(spMultiBound);
+    arStream.m_pkOstr->Write(&CullingMode, sizeof(CullingMode));
 }
 }   // namespace ns_BSMultiBoundNode_SaveBinary
 
@@ -413,27 +413,27 @@ public:
     uint32_t m_uiRefCount;      // 0x08
 };
 
-class Handle_141cd8810
+class NiPointer_BSMultiBound
 {
 public:
-    ~Handle_141cd8810() throw()
+    ~NiPointer_BSMultiBound() throw()
     {
-        BSMultiBound* p = object;
+        BSMultiBound* p = m_pObject;
         if (p && AtomicDecrement((long*)&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
 
     void Reset() throw()
     {
-        BSMultiBound* p = object;
+        BSMultiBound* p = m_pObject;
         if (p) {
-            object = 0;
+            m_pObject = 0;
             if (AtomicDecrement((long*)&p->m_uiRefCount) == 0)
                 p->DeleteThis();
         }
     }
 
-    BSMultiBound* object;
+    BSMultiBound* m_pObject;
 };
 
 class Base_BSNiNode_dtor
@@ -450,12 +450,12 @@ class BSMultiBoundNode : public Base_BSNiNode_dtor
 public:
     virtual ~BSMultiBoundNode() throw();
 
-    Handle_141cd8810 multiBound;    // 0x140
+    NiPointer_BSMultiBound spMultiBound;    // 0x140
 };
 
 BSMultiBoundNode::~BSMultiBoundNode() throw()
 {
-    multiBound.Reset();
+    spMultiBound.Reset();
 }
 }   // namespace ns_BSMultiBoundNode_dtor
 
@@ -552,9 +552,9 @@ template<class T> class NiTObjectArray
 {
 public:
     virtual ~NiTObjectArray();
-    T* data;
-    unsigned short capacity, freeIndex, size, growth;
-    T& operator[](unsigned int i) const { return data[i]; }
+    T* m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
+    T& operator[](unsigned int i) const { return m_pBase[i]; }
 };
 class NiNode : public NiAVObject
 {
@@ -586,7 +586,7 @@ void BSMultiBoundNode::UpdateWorldBound()
         return;
     }
 
-    unsigned int count = children.freeIndex;
+    unsigned int count = children.m_usSize;
     worldBound.m_iRadiusAsInt = 0;
     unsigned int i = 0;
     for (; i < count; ++i)
@@ -790,7 +790,7 @@ class BSMultiBound : public NiObject
 {
 public:
     unsigned char unknown010[0x8];
-    BSMultiBoundShape* data;   // 018
+    BSMultiBoundShape* spShape;   // 018
 };
 
 // src: RTTI (BSMultiBoundNode); the field as the NIF format names it (src: nif.xml (NifTools), Multi Bound).
@@ -800,12 +800,12 @@ public:
     bool BSMultiBoundNode_CheckBound_NiBound(const NiBound& bound);
 
     unsigned char unknown010[0x130];
-    BSMultiBound* multiBound;   // 140
+    BSMultiBound* spMultiBound;   // 140
 };
 
 bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_NiBound(const NiBound& aTargetBound)
 {
-    return multiBound->data->unknown158(aTargetBound);
+    return spMultiBound->spShape->unknown158(aTargetBound);
 }
 }   // namespace ns_BSMultiBoundNode_CheckBound_NiBound
 
@@ -866,7 +866,7 @@ class BSMultiBound : public NiObject
 {
 public:
     unsigned char unknown010[0x8];
-    BSMultiBoundShape* data;   // 018
+    BSMultiBoundShape* spShape;   // 018
 };
 
 // src: RTTI (BSMultiBoundNode); the field as the NIF format names it (src: nif.xml (NifTools), Multi Bound).
@@ -876,12 +876,12 @@ public:
     bool BSMultiBoundNode_CheckBound_BSMultiBound(const BSMultiBound& bound);
 
     unsigned char unknown010[0x130];
-    BSMultiBound* multiBound;   // 140
+    BSMultiBound* spMultiBound;   // 140
 };
 
 bool BSMultiBoundNode::BSMultiBoundNode_CheckBound_BSMultiBound(const BSMultiBound& aTargetBound)
 {
-    return multiBound->data->unknown150(aTargetBound);
+    return spMultiBound->spShape->unknown150(aTargetBound);
 }
 }   // namespace ns_BSMultiBoundNode_CheckBound_BSMultiBound
 
@@ -911,12 +911,12 @@ public:
 
 	void NiBinaryStreamLoadEnum_BSCullingProcess_BSCPCullingType(const void* pValue);
 
-	uint64_t position;  // 08
+	uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 void Stream141cd8e30::NiBinaryStreamLoadEnum_BSCullingProcess_BSCPCullingType(const void* pValue)
 {
-	position += Write(pValue, 4);
+	m_uiAbsoluteCurrentPos += Write(pValue, 4);
 }
 
 // @f4 0x141cd8e50  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
@@ -924,14 +924,14 @@ struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
     const Transfer* dispatch;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
 void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
     const size_t transferred = os->dispatch[6](os, value, 4);
-    os->position += transferred;
+    os->m_uiAbsoluteCurrentPos += transferred;
 }
 
 // @f4 0x141cd8e70  gamebryo/corelibs/nimain/NiStream.inl:42
@@ -943,13 +943,13 @@ struct Stream {
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
 struct Reader {
     char unknown000[0x398];
-    Stream* stream;
+    Stream* m_pkIstr;
 
     void NiStreamLoadEnum_BSCullingProcess_BSCPCullingType(void* value);
 };
@@ -957,8 +957,8 @@ struct Reader {
 // Reads 4 bytes and moves the stream on by what was read.
 void Reader::NiStreamLoadEnum_BSCullingProcess_BSCPCullingType(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 4);
+    Stream* s = m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
 }
 
 // @f4 0x141cd8ea0  gamebryo/corelibs/nimain/NiStream.inl:69
@@ -1104,10 +1104,10 @@ const NiRTTI* BSMultiBoundNode_GetRTTI(const BSMultiBoundNode*)
 // @f4 0x141cd8fb0  bsmain/BSMultiBoundNode.h:65
 struct Obj {
     char m_pad[0x148];
-    int m_value;
+    int CullingMode;
 };
 
-int BSMultiBoundNode_QCullingMode(Obj* self) { return self->m_value; }
+int BSMultiBoundNode_QCullingMode(Obj* self) { return self->CullingMode; }
 
 // @f4 0x142af4df0  bsmain/BSMultiBoundNode.cpp:34
 namespace ns_init_BSMultiBoundNode_ms_RTTI {

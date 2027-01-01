@@ -96,21 +96,21 @@ float Scaleform_Alg_Random_GetUnitFloat(void)
 struct RandomGenerator {
     uint32_t Scaleform_Alg_Random_Generator_NextRandom();
 
-    uint32_t state[8];
-    uint32_t carry;
-    uint32_t index;
+    uint32_t Q[8];
+    uint32_t C;
+    uint32_t I;
 };
 
 // Returns the next value of the multiply-with-carry sequence.
 uint32_t RandomGenerator::Scaleform_Alg_Random_Generator_NextRandom() {
-    index = (index + 1) & 7;
-    uint32_t* slot = &state[index];
-    uint64_t product = static_cast<uint64_t>(*slot) * 0x2ab5245e + carry;
-    carry = static_cast<uint32_t>(product >> 32);
-    uint32_t value = static_cast<uint32_t>(product) + carry;
-    if (value < carry) {
+    I = (I + 1) & 7;
+    uint32_t* slot = &Q[I];
+    uint64_t product = static_cast<uint64_t>(*slot) * 0x2ab5245e + C;
+    C = static_cast<uint32_t>(product >> 32);
+    uint32_t value = static_cast<uint32_t>(product) + C;
+    if (value < C) {
         ++value;
-        ++carry;
+        ++C;
     }
     return *slot = 0xfffffffe - value;
 }
@@ -147,27 +147,27 @@ unsigned long Random::NextRandom()
 // @f4 0x142355930  Scaleform/kernel/SF_Random.cpp:84
 namespace ns_Scaleform_Alg_Random_Generator_SeedRandom {
 // src: reasoned name (complement-multiply-with-carry generator, lag 8: Marsaglia's start carry 362436)
-class CMWCRandom {
+class Scaleform_Alg_Random_Generator {
 public:
     void Seed(uint32_t seed);
 
-    uint32_t state[8];
-    uint32_t carry;
-    uint32_t index;
+    uint32_t Q[8];
+    uint32_t C;
+    uint32_t I;
 };
 
 // fills the lag table from an xorshift sequence started at seed, then resets the carry and the index
-void CMWCRandom::Seed(uint32_t seed)
+void Scaleform_Alg_Random_Generator::Seed(uint32_t seed)
 {
     uint32_t x = seed;
     for (int i = 0; i < 8; i++) {
         x ^= x << 13;
         x ^= x >> 17;
         x ^= x << 5;
-        state[i] = x;
+        Q[i] = x;
     }
-    carry = 362436;
-    index = 7;
+    C = 362436;
+    I = 7;
 }
 }   // namespace ns_Scaleform_Alg_Random_Generator_SeedRandom
 
@@ -223,9 +223,9 @@ namespace ns_init_Scaleform_Alg_Generator_1 {
 // src: reasoned name (complement-multiply-with-carry generator, lag 8: Marsaglia's start carry 362436)
 class CMWCRandom {
 public:
-    uint32_t state[8];
-    uint32_t carry;
-    uint32_t index;
+    uint32_t Q[8];
+    uint32_t C;
+    uint32_t I;
 };
 
 uint32_t Scaleform_Timer_GetTicksMs();

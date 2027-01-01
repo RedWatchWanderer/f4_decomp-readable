@@ -270,7 +270,7 @@ public:
 private:
     void Cleanup();
 
-    uint64_t unknown000;
+    uint64_t VarType;
     uint64_t uiValue;
 };
 

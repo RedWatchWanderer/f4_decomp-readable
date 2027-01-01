@@ -73,7 +73,7 @@ struct hkcdStaticMeshTree
         void getPrimitiveAabb(int primitiveIndex, hkAabb& aabbOut) const;
 
         hkUint8 m_pad0[0x48];
-        const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>* m_tree;
+        const hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>* m_section;
         const Primitive* m_primitives;
     };
 };
@@ -87,8 +87,8 @@ void hkcdStaticMeshTreeCms::Decoder::getPrimitiveAabb(int localIndex, hkAabb& aa
     m_primitives[localIndex].getIndices(v);
     if (v[3] == v[2] && v[2] == v[1])
     {
-        m_tree->getNodeAabb(m_primitives[localIndex].m_indices[1], aabbOut);
+        m_section->getNodeAabb(m_primitives[localIndex].m_indices[1], aabbOut);
         return;
     }
-    m_tree->getNodeAabb(m_tree->findLeafByValue(localIndex), aabbOut);
+    m_section->getNodeAabb(m_section->findLeafByValue(localIndex), aabbOut);
 }

@@ -214,8 +214,8 @@ const char* BSEffectShaderSamplers_GetString(uint32_t auiIndex)
 
 // @f4 0x1428df5b0  bsshader/shaders/BSEffectShaderCommon.cpp:228
 struct ShaderMacro {
-    const char* name;
-    const char* definition;
+    const char* Name;
+    const char* Definition;
 };
 
 ShaderMacro* BSEffectShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apMacros)
@@ -223,161 +223,161 @@ ShaderMacro* BSEffectShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apMa
     unsigned uicurrentMacro = 0;
     if (auiTechniqueID & 0x1) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "VC";
-        macro.definition = "";
+        macro.Name = "VC";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x2) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "SKINNED";
-        macro.definition = "";
+        macro.Name = "SKINNED";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x4) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "TEXTURE";
-        macro.definition = "";
+        macro.Name = "TEXTURE";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x8) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "INDEXED_TEXTURE";
-        macro.definition = "";
+        macro.Name = "INDEXED_TEXTURE";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x10) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "FALLOFF";
-        macro.definition = "";
+        macro.Name = "FALLOFF";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x200000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "RGB_FALLOFF";
-        macro.definition = "";
+        macro.Name = "RGB_FALLOFF";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x20) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "ADDBLEND";
-        macro.definition = "";
+        macro.Name = "ADDBLEND";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x40) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "MULTBLEND";
-        macro.definition = "";
+        macro.Name = "MULTBLEND";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x80) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "PARTICLES";
-        macro.definition = "";
+        macro.Name = "PARTICLES";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x100) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "STRIP_PARTICLES";
-        macro.definition = "";
+        macro.Name = "STRIP_PARTICLES";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x200) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "MEMBRANE";
-        macro.definition = "";
+        macro.Name = "MEMBRANE";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x400) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "LIGHTING";
-        macro.definition = "";
+        macro.Name = "LIGHTING";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x800) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "PROJECTED_UV";
-        macro.definition = "";
+        macro.Name = "PROJECTED_UV";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x1000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "SOFT";
-        macro.definition = "";
+        macro.Name = "SOFT";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x2000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "GRAYSCALE_TO_COLOR";
-        macro.definition = "";
+        macro.Name = "GRAYSCALE_TO_COLOR";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x4000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "GRAYSCALE_TO_ALPHA";
-        macro.definition = "";
+        macro.Name = "GRAYSCALE_TO_ALPHA";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x8000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "IGNORE_TEX_ALPHA";
-        macro.definition = "";
+        macro.Name = "IGNORE_TEX_ALPHA";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x10000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "MULTBLEND_DECAL";
-        macro.definition = "";
+        macro.Name = "MULTBLEND_DECAL";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x20000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "ALPHA_TEST";
-        macro.definition = "";
+        macro.Name = "ALPHA_TEST";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x40000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "SKY_OBJECT";
-        macro.definition = "";
+        macro.Name = "SKY_OBJECT";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x80000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "ENVMAP";
-        macro.definition = "";
+        macro.Name = "ENVMAP";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x100000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "PIPBOY_SCREEN";
-        macro.definition = "";
+        macro.Name = "PIPBOY_SCREEN";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x400000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "PARTICLE_DISTORTION";
-        macro.definition = "";
+        macro.Name = "PARTICLE_DISTORTION";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x800000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "NORMALS";
-        macro.definition = "";
+        macro.Name = "NORMALS";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x1000000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "ENVCUBE_RAIN";
-        macro.definition = "";
+        macro.Name = "ENVCUBE_RAIN";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x2000000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "ENVCUBE_SNOW";
-        macro.definition = "";
+        macro.Name = "ENVCUBE_SNOW";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x4000000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "EYE";
-        macro.definition = "";
+        macro.Name = "EYE";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x8000000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "UI_MASK_RECTS";
-        macro.definition = "";
+        macro.Name = "UI_MASK_RECTS";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x10000000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "DECAL";
-        macro.definition = "";
+        macro.Name = "DECAL";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x20000000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "MERGE_INSTANCED";
-        macro.definition = "";
+        macro.Name = "MERGE_INSTANCED";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x40000000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "PREMULTIPLY_ALPHA";
-        macro.definition = "";
+        macro.Name = "PREMULTIPLY_ALPHA";
+        macro.Definition = "";
     }
-    apMacros[uicurrentMacro].name = 0;
-    apMacros[uicurrentMacro].definition = 0;
+    apMacros[uicurrentMacro].Name = 0;
+    apMacros[uicurrentMacro].Definition = 0;
     return apMacros;
 }
 

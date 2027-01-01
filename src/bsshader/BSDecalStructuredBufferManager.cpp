@@ -92,14 +92,14 @@ extern int BSGraphics_gRenderer;
 void BSGraphics_Renderer_DecRef_StructuredBuffer(void* manager, void* handle);
 
 struct BSDecalStructuredBufferManager {
-    void* handles[2];
+    void* pInputBuffer[2];
     void* pOutputBuffer;
     void InvalidateBuffers();
 };
 
 void BSDecalStructuredBufferManager::InvalidateBuffers()
 {
-    void** slot = handles;
+    void** slot = pInputBuffer;
     uint64_t remaining = 2;
     while (remaining != 0)
     {

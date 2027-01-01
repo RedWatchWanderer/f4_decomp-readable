@@ -46,7 +46,7 @@ class NiObjectNET : public NiObject
 public:
     const char* m_kName;
     NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_pExtraData;
+    NiExtraDataContainer* pExtra;
 };
 
 template <class T, class Owner>
@@ -192,7 +192,7 @@ class NiNode;
 class BSGeometry;
 class BSFadeNode;
 struct NiBound {
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   float radius;
 };
 struct SceneMethods {
@@ -292,8 +292,8 @@ protected:
   BSVisitControl UpdateRec(NiAVObject *object);
 };
 struct ObjectVisitor {
-  BSVisitControl &control;
-  ProcessObjects *stage;
+  BSVisitControl &eres;
+  ProcessObjects *__this;
 };
 extern void NiNode_ForEachChild_lambda_5c1e66f3(BSFadeNode *, const ObjectVisitor &);
 extern void NiNode_ForEachChild_lambda_2968b4ad(NiNode *, const ObjectVisitor &);
@@ -315,7 +315,7 @@ inline BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
           uiWantState = 2;
         if (bCalculateWantState) {
           const NiBound &b = geom->m_kWorldBound;
-          uiWantState = GetDesiredDegradeLevel(b.center, b.radius);
+          uiWantState = GetDesiredDegradeLevel(b.m_kCenter, b.radius);
         }
         prop->methods->ForEachTexture(prop, *this);
         uiWantState = saved;
@@ -329,12 +329,12 @@ inline BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
             bCalculateWantState = false;
             const NiBound &first = fade->MergedGeomBounds.data[0];
             unsigned lowest =
-                GetDesiredDegradeLevel(first.center, first.radius);
+                GetDesiredDegradeLevel(first.m_kCenter, first.radius);
             uiWantState = lowest;
             for (unsigned j = 1; j < fade->MergedGeomBounds.size; ++j) {
               const NiBound &bound = fade->MergedGeomBounds.data[j];
               unsigned want =
-                  GetDesiredDegradeLevel(bound.center, bound.radius);
+                  GetDesiredDegradeLevel(bound.m_kCenter, bound.radius);
               if (want < lowest)
                 uiWantState = lowest = want;
             }
@@ -400,7 +400,7 @@ class NiNode;
 class BSGeometry;
 class BSFadeNode;
 struct NiBound {
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   float radius;
 };
 struct SceneMethods {
@@ -489,8 +489,8 @@ public:
   BSVisitControl UpdateRec(NiAVObject *object);
 };
 struct ObjectVisitor {
-  BSVisitControl &control;
-  ProcessObjects *stage;
+  BSVisitControl &eres;
+  ProcessObjects *__this;
 };
 extern void NiNode_ForEachChild_lambda_5c1e66f3(BSFadeNode *, const ObjectVisitor &);
 extern void NiNode_ForEachChild_lambda_2968b4ad(NiNode *, const ObjectVisitor &);
@@ -510,7 +510,7 @@ BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
           uiWantState = 2;
         if (bCalculateWantState) {
           const NiBound &b = geom->m_kWorldBound;
-          uiWantState = GetDesiredDegradeLevel(b.center, b.radius);
+          uiWantState = GetDesiredDegradeLevel(b.m_kCenter, b.radius);
         }
         prop->methods->ForEachTexture(prop, *this);
         uiWantState = saved;
@@ -524,12 +524,12 @@ BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
             bCalculateWantState = false;
             const NiBound &first = fade->MergedGeomBounds.data[0];
             unsigned lowest =
-                GetDesiredDegradeLevel(first.center, first.radius);
+                GetDesiredDegradeLevel(first.m_kCenter, first.radius);
             uiWantState = lowest;
             for (unsigned j = 1; j < fade->MergedGeomBounds.size; ++j) {
               const NiBound &bound = fade->MergedGeomBounds.data[j];
               unsigned want =
-                  GetDesiredDegradeLevel(bound.center, bound.radius);
+                  GetDesiredDegradeLevel(bound.m_kCenter, bound.radius);
               if (want < lowest)
                 uiWantState = lowest = want;
             }
@@ -596,7 +596,7 @@ class NiObjectNET : public NiObject
 public:
     const char* m_kName;
     NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_pExtraData;
+    NiExtraDataContainer* pExtra;
 };
 
 template <class T, class Owner>
@@ -723,8 +723,8 @@ public:
 class BSGeometry : public NiAVObject
 {
 public:
-    NiBound modelBound;
-    NiPointer<NiProperty> properties[2]; // second entry is the shader property
+    NiBound kModelBound;
+    NiPointer<NiProperty> spProperties[2]; // second entry is the shader property
 };
 
 namespace BSVisit
@@ -759,7 +759,7 @@ BSVisit::BSVisitControl ProcessObjectsLocal::UpdateRec(NiAVObject* apObject)
     if (apObject) {
         BSGeometry* pgeom = apObject->IsGeometry();
         if (pgeom) {
-            BSShaderProperty* pprop = static_cast<BSShaderProperty*>(pgeom->properties[1].m_pObject);
+            BSShaderProperty* pprop = static_cast<BSShaderProperty*>(pgeom->spProperties[1].m_pObject);
             if (pprop)
                 pprop->ForEachTexture(this);
         } else {

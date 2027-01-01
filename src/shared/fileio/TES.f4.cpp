@@ -275,13 +275,13 @@ class ExtraDataList
 {
 public:
     uint64_t uiRefCount;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 
     void RemoveExtra(unsigned char aucType)
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kAutoLock(kLock);
-        kExtraData.RemoveExtra(aucType);
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kAutoLock(ExtraRWLock);
+        ExtraData.RemoveExtra(aucType);
     }
 };
 
@@ -359,11 +359,11 @@ namespace ns_TES_LoadInterior {
 class NiUpdateData
 {
 public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), pVisibleSet(0), uiFlags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), pVisibleSet(0), FadeNodeDepth(0) {}
     float fTime;
     NiCamera* pCamera;
     void* pVisibleSet;
-    uint32_t uiFlags;
+    uint32_t FadeNodeDepth;
 };
 
 class TESWorldSpace;
@@ -378,7 +378,7 @@ class NiNode : public NiAVObject
 {
 public:
     char pad00[0x134];
-    uint16_t usChildCount;
+    uint16_t m_kChildren_m_usESize;
 };
 
 
@@ -410,7 +410,7 @@ public:
     char pad45[0x48 - 0x45];
     ExtraDataList* spExtraList;
     char pad50[0x80 - 0x50];
-    int iRefCount;
+    int ReferencesA_iSize;
 };
 
 struct GridCell
@@ -713,9 +713,9 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
         iCurrentGridX = FloorToInt(apPos->x) >> 12;
         iCurrentGridY = FloorToInt(apPos->y) >> 12;
         apNewInterior->LoadAllTempData();
-        if (bPreemptivelyUnloadCells.uValue.b && apNewInterior->iRefCount > iLargeIntRefCount.uValue.i)
+        if (bPreemptivelyUnloadCells.uValue.b && apNewInterior->ReferencesA_iSize > iLargeIntRefCount.uValue.i)
             PurgeBufferedCells();
-        if (apNewInterior->iRefCount && apNewInterior->cCellState != TESObjectCELL::CS_ATTACHED)
+        if (apNewInterior->ReferencesA_iSize && apNewInterior->cCellState != TESObjectCELL::CS_ATTACHED)
             ShowLoadingMenu(apNewInterior->GetLocation(), true, false);
         apNewInterior->AttachToWorld(pObjRoot);
         if (spLoadedAreaBound)
@@ -738,7 +738,7 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
             BSTextureDB::PurgeUnusedTextures(false);
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseAllTES(false);
         NiNode* pRoot = apNewInterior->Load3D();
-        if (!pRoot->usChildCount) {
+        if (!pRoot->m_kChildren_m_usESize) {
             NiUpdateData UpdateData;
             pRoot->Update(UpdateData);
         }
@@ -771,11 +771,11 @@ class NiCamera;
 class NiUpdateData
 {
 public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), pVisibleSet(0), uiFlags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), pVisibleSet(0), FadeNodeDepth(0) {}
     float fTime;
     NiCamera* pCamera;
     void* pVisibleSet;
-    uint32_t uiFlags;
+    uint32_t FadeNodeDepth;
 };
 
 class NiNode;
@@ -808,7 +808,7 @@ public:
     char pad00[0x44];
     uint8_t cCellState;
     char pad45[0x80 - 0x45];
-    int iRefCount;
+    int ReferencesA_iSize;
 };
 
 struct GridCell
@@ -834,7 +834,7 @@ public:
     void Update(const NiPoint3& arPos, const UPDATE_TYPE& areType, bool abFlag);
 
     char pad00[0x10];
-    BGSTerrainNode* pLODData;
+    BGSTerrainNode* pRootNode;
 };
 
 class TESWorldSpace
@@ -877,7 +877,7 @@ public:
     void RemoveAllLights();
 
     char pad00[0x238];
-    BSPortalGraph* pPortalGraph;
+    BSPortalGraph* pBSPortalGraph;
 };
 
 class PlayerCharacter
@@ -1071,7 +1071,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
     BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pData->bEnabled = true;
     TESObjectCELL* pint = pInteriorCell;
     if (pint) {
-        BSPortalGraph* pgraph = BSShaderManager_St->pPortalGraph;
+        BSPortalGraph* pgraph = BSShaderManager_St->pBSPortalGraph;
         if (pgraph == pint->GetPortalGraph())
             BSShaderManager_St->SetPortalGraph(0);
         if (pPlayer_2->IsPipboyLightOn())
@@ -1123,7 +1123,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
     }
 
     bool bLoading = pSaveLoadGame->GetLoading();
-    if (bPreemptivelyUnloadCells.uValue.b && pint && pint->iRefCount > iLargeIntRefCount.uValue.i) {
+    if (bPreemptivelyUnloadCells.uValue.b && pint && pint->ReferencesA_iSize > iLargeIntRefCount.uValue.i) {
         TESWorldSpace* pworld = pWorldSpace;
         PurgeBufferedCells();
         SetWorldSpace(pworld, true);
@@ -1183,7 +1183,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
     BSShaderManager_St_kGridArrayCenter_x = kcenter;
     BSShaderManager_St_kOldGridArrayCenter_x = kcenter;
     BSShaderManager_St_kfGriddArrayLerpStart = BSShaderManager_St_fTimerValues_5;
-    BSShaderManager_bInLODWorld = pWorldSpace && pWorldSpace->GetTerrainManager(false)->pLODData;
+    BSShaderManager_bInLODWorld = pWorldSpace && pWorldSpace->GetTerrainManager(false)->pRootNode;
     if (!pSaveLoadGame->GetLoading())
         BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->ForceUpdateAllObstacles();
 }
@@ -1489,7 +1489,7 @@ namespace LoadingStatusChanged
 {
 struct Event
 {
-    bool bLoading;
+    bool bisLoading;
 };
 
 BSTEventSource<Event>& QEventSource();
@@ -1707,7 +1707,7 @@ public:
 class TESObjectCELL : public TESForm {
 public:
     char unknown18[0x2c];
-    uint8_t cellState;
+    uint8_t cCellState;
 };
 
 class TESWorldSpace {
@@ -1716,7 +1716,7 @@ public:
 };
 
 struct GridCell {
-    TESObjectCELL* cell;
+    TESObjectCELL* pCell;
 };
 
 class GridCellArray {
@@ -1724,7 +1724,7 @@ public:
     GridCell* Get(uint32_t x, uint32_t y) const;
 
     char unknown00[0x10];
-    uint32_t dimension;
+    uint32_t iDimension;
 };
 
 class TESDataHandler {
@@ -1746,12 +1746,12 @@ public:
     void SaveData(const T* data, uint32_t count, uint32_t flags) {
         if (count == 1) {
             T value = *data;
-            uint32_t newPosition = position + sizeof(T);
-            if (newPosition > capacity) {
+            uint32_t newPosition = iBufferPosition + sizeof(T);
+            if (newPosition > iBufferSize) {
                 ExpandBuffer(newPosition);
             }
-            *reinterpret_cast<T*>(buffer + position) = value;
-            position = newPosition;
+            *reinterpret_cast<T*>(Buffer + iBufferPosition) = value;
+            iBufferPosition = newPosition;
         } else {
             SaveDataEndian(data, sizeof(T), count, flags);
         }
@@ -1761,9 +1761,9 @@ protected:
     void ExpandBuffer(uint32_t size);
 
     uint64_t unknown00;
-    char* buffer;
-    uint32_t capacity;
-    uint32_t position;
+    char* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 struct TESInteriorState {
@@ -1822,7 +1822,7 @@ void TES::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     for (uint32_t x = 0; x < igridSize; ++x) {
         for (uint32_t y = 0; y < igridSize; ++y) {
             GridCellArray* grid = pGridCellA;
-            TESObjectCELL* cell = grid->Get(x, y)->cell;
+            TESObjectCELL* cell = grid->Get(x, y)->pCell;
             apSaveGameBuffer->SaveFormID((cell && BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(cell->formID)) ? cell->formID : 0, 0);
         }
     }
@@ -1832,17 +1832,17 @@ void TES::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     } else {
         GridCellArray* grid = pGridCellA;
         BSContainer::ForEachResult result = BSContainer::Continue;
-        for (uint32_t x = 0; x < grid->dimension && result == BSContainer::Continue; ++x) {
-            for (uint32_t y = 0; y < grid->dimension && result == BSContainer::Continue; ++y) {
-                TESObjectCELL* cell = grid->Get(x, y)->cell;
-                if (cell && cell->cellState == 8) {
+        for (uint32_t x = 0; x < grid->iDimension && result == BSContainer::Continue; ++x) {
+            for (uint32_t y = 0; y < grid->iDimension && result == BSContainer::Continue; ++y) {
+                TESObjectCELL* cell = grid->Get(x, y)->pCell;
+                if (cell && cell->cCellState == 8) {
                     result = TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(cell, functor);
                 }
             }
         }
         if (result == BSContainer::Continue && pWorldSpace) {
             TESObjectCELL* skyCell = pWorldSpace->GetSkyCell();
-            if (skyCell && skyCell->cellState == 8) {
+            if (skyCell && skyCell->cCellState == 8) {
                 TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(skyCell, functor);
             }
         }
@@ -2014,16 +2014,16 @@ struct BSTSmartPointerGamebryoRefCount {
 template <class T, class RefManager = BSTSmartPointerGamebryoRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        T* p = pObject;
+        T* p = pPtr;
         if (p)
             RefManager::Release(p);
     }
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class TESModel;
@@ -2064,12 +2064,12 @@ public:
     BSAutoQueuedResourceCollection(IO_TASK_PRIORITY aePriority, QueuedFile* apParent)
         : pParent(apParent), ePriority(aePriority) {}
     virtual ~BSAutoQueuedResourceCollection() {
-        if (spQueue)
-            spQueue->QueueMe();
+        if (spCollection)
+            spCollection->QueueMe();
     }
     const BSTSmartPointer<T>& operator->();
 
-    BSTSmartPointer<T> spQueue;
+    BSTSmartPointer<T> spCollection;
     QueuedFile* pParent;
     IO_TASK_PRIORITY ePriority;
 };
@@ -2084,7 +2084,7 @@ public:
     uint8_t pad00[0x68];
     TESModel Model;
     uint8_t pad69[0xc2 - 0x69];
-    uint8_t ucFlags;
+    uint8_t Data_cFlags;
 };
 
 class TESDataHandler {
@@ -2092,9 +2092,9 @@ public:
     BGSAddonNode* GetAddonNode(uint32_t auiIndex);
 
     uint8_t pad00[0xf82];
-    uint16_t usAddonNodeCount;
+    uint16_t arrayAddonNodes_m_usSize;
     static TESDataHandler* GetSingleton();
-    uint32_t GetAddonNodeCount() const { return usAddonNodeCount; }
+    uint32_t GetAddonNodeCount() const { return arrayAddonNodes_m_usSize; }
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -2117,10 +2117,10 @@ void TES::PreloadAddonNodes()
         spPreloadedAddonNodes = pMemory ? new (pMemory) QueuedFile(IO_TASK_PRIORITY_VERY_LOW, 0, true) : 0;
         uint32_t uiFlags = ModelLoader_uiTextureLoadLevel;
         BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queued(IO_TASK_PRIORITY_LOW, spPreloadedAddonNodes);
-        const uint32_t uiCount = BSTSingletonSDMBase_pinstanceS_TESDataHandler->usAddonNodeCount;
+        const uint32_t uiCount = BSTSingletonSDMBase_pinstanceS_TESDataHandler->arrayAddonNodes_m_usSize;
         for (uint32_t i = 0; i < uiCount; ++i) {
             BGSAddonNode* pNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(i);
-            if (pNode && (pNode->ucFlags & 2)) {
+            if (pNode && (pNode->Data_cFlags & 2)) {
                 pNode->Model.QueueChildData(spPreloadedAddonNodes, uiFlags);
                 queued->AddRequest(&pNode->Model, BSModelDB::DBTraits::ArgsType());
             }
@@ -2558,7 +2558,7 @@ void TES::PreloadForms() {
 
 // @f4 0x1400fdf30  shared/fileio/TES.cpp:8842
 namespace ns_TES_SetNavMeshInfoMap {
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct NavMeshInfoMap{virtual ~NavMeshInfoMap();};struct TES{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;NavMeshInfoMap* renderer;void TES_SetNavMeshInfoMap(NavMeshInfoMap*);};void TES::TES_SetNavMeshInfoMap(NavMeshInfoMap* apNavMeshInfoMap){if(renderer){ {Tag tag(0x49);delete renderer;}renderer=apNavMeshInfoMap;}else renderer=apNavMeshInfoMap;}
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct NavMeshInfoMap{virtual ~NavMeshInfoMap();};struct TES{void* field0;void* field8;void* pGridDistantA;void* pGridCellA;void* pObjRoot;void* pLODLandRoot;void* pObjLODWaterRoot;void* pObjLight;void* pObjFog;void* field48;void* field50;void* pInteriorCell;void* pInteriorBuffer;void* pExteriorBuffer;void* field70;void* field78;void* pfnTACCallbackFunc;void* pTACCallbackData;void* pTACRegionFilter;void* pSky;void* listActiveImageSpaceModifiers_m_item;void* listActiveImageSpaceModifiers_m_pkNext;void* fieldb0;void* CellCaptureStartTime;void* fieldc0;void* fieldc8;void* fieldd0;void* pWorldSpace;void* DeadCount_pBuffer;void* fielde8;void* fieldf0;void* spPreloadedAddonNodes;void* BloodDecalPreload1;void* spPreloadedForms;void* spPreloadedDefaultModels;void* pParticleCacheHead;void* field120;NavMeshInfoMap* pNavMeshInfoMap;void TES_SetNavMeshInfoMap(NavMeshInfoMap*);};void TES::TES_SetNavMeshInfoMap(NavMeshInfoMap* apNavMeshInfoMap){if(pNavMeshInfoMap){ {Tag tag(0x49);delete pNavMeshInfoMap;}pNavMeshInfoMap=apNavMeshInfoMap;}else pNavMeshInfoMap=apNavMeshInfoMap;}
 }   // namespace ns_TES_SetNavMeshInfoMap
 
 // @f4 0x1400fdfd0  shared/fileio/TES.cpp:8859
@@ -2665,12 +2665,12 @@ template <class T, class Allocator, class U> bool RemoveFirstEqualFast(BSTArray<
 // src: PC_PDB_2019 (NiUpdateData)
 struct NiUpdateData
 {
-    NiUpdateData() : fTime(0.0f), pCamera(0), pVisibleSet(0), uiFlags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), pVisibleSet(0), FadeNodeDepth(0) {}
 
     float fTime;
     NiCamera* pCamera;
     void* pVisibleSet;
-    unsigned int uiFlags;
+    unsigned int FadeNodeDepth;
 };
 
 // src: PC_PDB_2019 (NiAVObject)
@@ -2681,7 +2681,7 @@ public:
     void NiAVObject_Update(NiUpdateData& arData);
 
     char pad00[0xa0];
-    NiPoint3 kWorldTranslate;
+    NiPoint3 m_kWorld_m_Translate;
 };
 
 // src: PC_PDB_2019 (GridCellArray)
@@ -2839,7 +2839,7 @@ void TES::ReloadGridCells(bool abFullreload)
             pGridCellA->DetachAll();
             pWorldSpace->GetTerrainManager(false)->UnloadAll(true, false);
             BGSTerrainManager::UPDATE_TYPE eType = BGSTerrainManager::UPDATE_FORCE;
-            pWorldSpace->GetTerrainManager(false)->Update(Main_spWorldRoot->pCameraRoot->kWorldTranslate, eType, false);
+            pWorldSpace->GetTerrainManager(false)->Update(Main_spWorldRoot->pCameraRoot->m_kWorld_m_Translate, eType, false);
             pGridCellA->SetCenter(iCurrentGridX, iCurrentGridY);
             TESWorldSpace* pOldWorldSpace = pWorldSpace;
             for (unsigned int i = 0; i < iExteriorBufferSize.uValue.u; ++i)
@@ -2896,32 +2896,32 @@ namespace ns_TES_GridArrayLoad {
 class TESObjectCELL {
 public:
     char formAndComponents[64];
-    unsigned short cellFlags, gameFlags;
-    unsigned char cellState;
+    unsigned short sCellFlags, sCellGameFlags;
+    unsigned char cCellState;
 };
 class TESWorldSpace {
 public:
     char formHeader[20];
-    unsigned formID;
+    unsigned iFormID;
 };
 class BGSSaveLoadGame {
 public:
     char loadState[0x360];
-    unsigned flags;
-    bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+    unsigned iGlobalFlags;
+    bool HasFlag(unsigned bit) const { return ((iGlobalFlags >> bit) & 1) != 0; }
 };
 class NiUpdateData {
 public:
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-    float time;
-    NiCamera* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
+    float fTime;
+    NiCamera* pCamera;
+    unsigned Flags, RenderObjects, FadeNodeDepth;
 };
 class NiAVObject {};
 class NiNode : public NiAVObject {
 public:
     char objectAndChildren[0x134];
-    unsigned short childCount;
+    unsigned short m_kChildren_m_usESize;
 };
 class TES {
 public:
@@ -2999,16 +2999,16 @@ void TES::GridArrayLoad()
     short startY = short(iCurrentGridY - (uGridsToLoad_uValue_str >> 1));
     bool combined = false;
     if (TES_bLoadingMenuOpen) combined = true;
-    pSaveLoadGame->flags |= 0x10;
+    pSaveLoadGame->iGlobalFlags |= 0x10;
     if (TES_bLoadingMenuOpen && bUseMenuLoadCellPreload_uValue_str)
-        BGSCombinedCellGeometryDB_PreloadGrid(pWorldSpace->formID, startX, startY, pWorldSpace, 0);
+        BGSCombinedCellGeometryDB_PreloadGrid(pWorldSpace->iFormID, startX, startY, pWorldSpace, 0);
     short gridSize = short(uGridsToLoad_uValue_str);
     for (short x = 0; x < gridSize; ++x) {
         for (short y = 0; y < gridSize; ++y) {
             TES_LoadGridCell_int(this, x, y, startX + x, startY + y);
             TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, startX + x, startY + y, pWorldSpace, false);
             if (cell) {
-                bool interior = (cell->cellFlags & 1) != 0;
+                bool interior = (cell->sCellFlags & 1) != 0;
                 if (interior ? TES_IsInteriorBuffered(tes_2, cell) : IsExteriorBuffered(cell)) {
                     if (interior) TES_AddToInteriorBuffer(this, cell);
                     else TES_AddToExteriorBuffer(this, cell);
@@ -3016,7 +3016,7 @@ void TES::GridArrayLoad()
             }
         }
     }
-    pSaveLoadGame->flags &= ~0x10u;
+    pSaveLoadGame->iGlobalFlags &= ~0x10u;
     if (!pSaveLoadGame->HasFlag(1)) {
         bool allowChanges = !(BGSSaveLoadGame_iThreadSpecificFlags & 1);
         BGSSaveLoadGame_iThreadSpecificFlags |= 1;
@@ -3035,16 +3035,16 @@ void TES::GridArrayLoad()
             if (pWorldSpace) {
                 TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, startX + x, startY + y, pWorldSpace, false);
                 if (cell) {
-                    if (cell->cellState == 7) {
+                    if (cell->cCellState == 7) {
                         TESObjectCELL_AttachModels(cell, !combined);
                         TESObjectCELL_AttachCombinedObjectArt(cell);
                         NiNode* pRoot = TESObjectCELL_Load3D(cell);
-                        if (!pRoot->childCount) {
+                        if (!pRoot->m_kChildren_m_usESize) {
                             NiUpdateData UpdateData;
                             NiAVObject_Update(pRoot, UpdateData);
                         }
                     }
-                    if (cell->cellFlags & 1) TES_AddToInteriorBuffer(this, cell);
+                    if (cell->sCellFlags & 1) TES_AddToInteriorBuffer(this, cell);
                     else TES_AddToExteriorBuffer(this, cell);
                 }
             }
@@ -3329,12 +3329,12 @@ struct TESObjectCELL
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
     uint8_t unknown084[0x3c];
-    BSSpinLock lock;
+    BSSpinLock kSpinLock;
 };
 
 uint32_t TESObjectCELL::TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(Visitor& aFunc)
 {
-    AutoLock guard(lock);
+    AutoLock guard(kSpinLock);
     uint32_t result = 1;
     for (int32_t i = base.size - 1; i >= 0 && result == 1; --i)
     {
@@ -3359,7 +3359,7 @@ struct TESObjectCELL {
     char field_00[0x70];
     ItemArray ReferencesA;
     char field_88[0x38];
-    BSSpinLock lock;
+    BSSpinLock kSpinLock;
     int ForEachReference(void* context);
 };
 
@@ -3381,7 +3381,7 @@ struct SpinLockGuard {
 // Calls a function on each element, last to first, while it keeps returning one.
 int TESObjectCELL::ForEachReference(void* aFunc)
 {
-    SpinLockGuard guard(&lock);
+    SpinLockGuard guard(&kSpinLock);
     int result = 1;
     for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
@@ -3405,7 +3405,7 @@ struct TESObjectCELL {
     char field_00[0x70];
     ItemArray ReferencesA;
     char field_88[0x38];
-    BSSpinLock lock;
+    BSSpinLock kSpinLock;
     int ForEachReference(void* context);
 };
 
@@ -3427,7 +3427,7 @@ struct SpinLockGuard {
 // Calls a function on each element, last to first, while it keeps returning one.
 int TESObjectCELL::ForEachReference(void* aFunc)
 {
-    SpinLockGuard guard(&lock);
+    SpinLockGuard guard(&kSpinLock);
     int result = 1;
     for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
@@ -3451,7 +3451,7 @@ struct TESObjectCELL {
     char field_00[0x70];
     ItemArray ReferencesA;
     char field_88[0x38];
-    BSSpinLock lock;
+    BSSpinLock kSpinLock;
     int ForEachReference(void* context);
 };
 
@@ -3473,7 +3473,7 @@ struct SpinLockGuard {
 // Calls a function on each element, last to first, while it keeps returning one.
 int TESObjectCELL::ForEachReference(void* aFunc)
 {
-    SpinLockGuard guard(&lock);
+    SpinLockGuard guard(&kSpinLock);
     int result = 1;
     for (int64_t index = static_cast<int>(ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
         void* item = static_cast<void**>(ReferencesA.allocator.data)[index];
@@ -3790,7 +3790,7 @@ public:
 template <class T>
 class NiPointer {
 public:
-    T* object;
+    T* m_pObject;
 };
 
 struct SetCullMarkersMultiBoundFunctor {
@@ -3802,11 +3802,11 @@ struct TESObjectCELL {
     uint32_t ForEachReference(const SetCullMarkersMultiBoundFunctor& a_functor);
 
     uint8_t unk00[0x70];
-    NiPointer<TESObjectREFR>* refs;   // +0x70
+    NiPointer<TESObjectREFR>* ReferencesA_pBuffer;   // +0x70
     uint64_t capacity;                // +0x78
-    uint32_t count;                   // +0x80
+    uint32_t ReferencesA_iSize;                   // +0x80
     uint8_t unk84[0xc0 - 0x84];
-    BSSpinLock lock;                  // +0xc0
+    BSSpinLock kSpinLock;                  // +0xc0
 };
 
 // TESObjectCELL::ForEachReference<(anonymous namespace)::SetCullMarkersMultiBoundFunctor> in the 2019 build's
@@ -3814,11 +3814,11 @@ struct TESObjectCELL {
 // base is the functor's multibound (last first, under the cell lock): sets its cull-marker flag.
 uint32_t TESObjectCELL::ForEachReference(const SetCullMarkersMultiBoundFunctor& aFunc)
 {
-    BSAutoLock<BSSpinLock> guard(lock);
-    for (int64_t i = static_cast<int32_t>(count - 1); i >= 0; --i) {
-        NiPointer<TESObjectREFR>& ref = refs[i];
-        if (ref.object && ref.object->AsActor() && ref.object->baseObject == aFunc.pBoundMarker) {
-            ref.object->AsActor()->SetFlag(aFunc.bCull);
+    BSAutoLock<BSSpinLock> guard(kSpinLock);
+    for (int64_t i = static_cast<int32_t>(ReferencesA_iSize - 1); i >= 0; --i) {
+        NiPointer<TESObjectREFR>& ref = ReferencesA_pBuffer[i];
+        if (ref.m_pObject && ref.m_pObject->AsActor() && ref.m_pObject->baseObject == aFunc.pBoundMarker) {
+            ref.m_pObject->AsActor()->SetFlag(aFunc.bCull);
         }
     }
     return BSContainer::Continue;
@@ -3831,7 +3831,7 @@ namespace ns_TESObjectCELL_ForEachReference_lambda_563a471e {
 template <class T>
 class NiPointer {
 public:
-    T* object;
+    T* m_pObject;
 };
 
 namespace TESObjectREFR_Events {
@@ -3844,7 +3844,7 @@ struct TESObjectCELL {
     uint64_t capacity;                // +0x78
     uint32_t ReferencesA_iSize;                   // +0x80
     uint8_t unk84[0xc0 - 0x84];
-    BSSpinLock lock;                  // +0xc0
+    BSSpinLock kSpinLock;                  // +0xc0
     uint32_t ForEachReference();
 };
 
@@ -3852,9 +3852,9 @@ struct TESObjectCELL {
 // here). Sends the init-script event to every reference in the cell, last first, under the cell's lock.
 uint32_t TESObjectCELL::ForEachReference()
 {
-    BSAutoLock<BSSpinLock> guard(lock);
+    BSAutoLock<BSSpinLock> guard(kSpinLock);
     for (int64_t i = static_cast<int32_t>(ReferencesA_iSize - 1); i >= 0; --i) {
-        if (ReferencesA_pBuffer[i].object) {
+        if (ReferencesA_pBuffer[i].m_pObject) {
             TESObjectREFR_Events::SendInitScript(ReferencesA_pBuffer[i]);
         }
     }
@@ -3989,16 +3989,16 @@ struct Unknown_Filter {
     // operator()  src: PC_PDB_2019 0x1401076a0
     BSContainer::ForEachResult FilterReferencesOfBaseObject_CollectReferences_operator_call(TESObjectREFR* apRef) const;
 
-    const TESForm* pBaseObject;
-    const Unknown_Collect& rFunctor;
+    const TESForm* rBaseObject;
+    const Unknown_Collect& rFunc;
 };
 
 BSContainer::ForEachResult Unknown_Filter::FilterReferencesOfBaseObject_CollectReferences_operator_call(TESObjectREFR* apRef) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     Unknown_RefPtr spRef(apRef);
-    if (spRef && spRef->pObjectReference == pBaseObject) {
-        result = rFunctor(spRef);
+    if (spRef && spRef->pObjectReference == rBaseObject) {
+        result = rFunc(spRef);
     }
     return result;
 }
@@ -4014,14 +4014,14 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
     uint8_t pad00[0x18];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x10];
-    StreamRequest** ppSlot;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -4065,13 +4065,13 @@ extern void BSResource_Streamer_ScheduleRequest_BSShaderData(void* streamer, BSR
 namespace BSResource {
 
 struct Streamer {
-    StreamRequest* aTable[0x4000];
+    StreamRequest* pTableA[0x4000];
     uint8_t padTable[0x80000];
     uint8_t kQueue[0x60400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x94];
-    StreamRequest* pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pTombstone;
+    uint32_t TableActive;
 
     bool ConsumeToSchedule(StreamRequest** appDeadHead);
 };
@@ -4079,14 +4079,14 @@ struct Streamer {
 // Drains pending stream requests from the lockless queue and schedules active entries.
 // src: PC_PDB_2019 0x140109740
 bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
-    AutoLightLock guard(kLock);
+    AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
     for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {
-            uint32_t state = pEntry->uiState & 0x70000000;
+            uint32_t state = pEntry->Ctrl & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
                 BSResource_Streamer_ScheduleRequest_BSShaderData(this, preq);
                 uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x3fff);
@@ -4096,22 +4096,22 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                     if (probes == 0) {
                         break;
                     }
-                    StreamRequest* cur = aTable[idx];
-                    if (!cur || cur == pSentinel) {
+                    StreamRequest* cur = pTableA[idx];
+                    if (!cur || cur == pTombstone) {
                         slot = idx;
                     }
                     idx = (idx * 5 + 1) & 0x3fff;
                     --probes;
                 } while (slot == 0x4000);
                 bScheduled = true;
-                StreamRequest** ppSlot = &aTable[slot];
-                preq->ppSlot = ppSlot;
+                StreamRequest** ppSlot = &pTableA[slot];
+                preq->ppTableSlot = ppSlot;
                 *ppSlot = preq;
-                ++uiActiveCount;
+                ++TableActive;
                 continue;
             }
         }
-        preq->pNextDead = *appDeadHead;
+        preq->pRight = *appDeadHead;
         *appDeadHead = preq;
     }
 
@@ -4207,7 +4207,7 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 
@@ -4223,14 +4223,14 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : _p(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        if (_p) {
-            RefManager::Release(_p);
+        if (pPtr) {
+            RefManager::Release(pPtr);
         }
     }
-    T* operator->() const { return _p; }
-    T* _p;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 namespace BSResource {
@@ -4372,7 +4372,7 @@ struct EntryDBBase : public EntryDBBaseUtil, public Traits::UDBTraits {
 
     __declspec(align(128)) uint64_t ECache[16];
     uint64_t EStreamer[131232];
-    EntryBucketQueue<EntryType, 32> LoadQueue;
+    EntryBucketQueue<EntryType, 32> ReleaseQueue;
 
 private:
     bool LoadEntryFromQueue(EntryType* apEntry, const typename Traits::CArgs& arArgs, bool abSkipIfBusy);
@@ -4391,7 +4391,7 @@ bool BSResource::EntryDBBase<
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
     if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-        LoadQueue.Push(apEntry);
+        ReleaseQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
@@ -4399,7 +4399,7 @@ bool BSResource::EntryDBBase<
         }
         BSMaterialDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
         if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-            LoadQueue.Push(apEntry);
+            ReleaseQueue.Push(apEntry);
         }
         bLoaded = true;
     }
@@ -4443,9 +4443,9 @@ template <class HandleT, uint32_t M>
 struct StreamerTraits {
     struct StreamRequest {
         uint8_t unk00[0x18];
-        StreamRequest* pNext;
+        StreamRequest* pRight; // here a list link: next
         uint8_t unk20[0x18];
-        HandleT hEntry;
+        HandleT pEntry;
     };
 };
 typedef Entry<BSShaderData*, EntryDBTraits<BSMaterialDB::DBTraits, EntryDB<BSMaterialDB::DBTraits> >::CArgs> TargetEntry;
@@ -4497,8 +4497,8 @@ public:
 
     __forceinline void ReleaseRequestImpl(ReqT* apReq) {
         BSResource::TargetHandle hTmp;
-        hTmp.pEntry = apReq->hEntry.pEntry;
-        apReq->hEntry.pEntry = 0;
+        hTmp.pEntry = apReq->pEntry.pEntry;
+        apReq->pEntry.pEntry = 0;
         uint32_t uiIdx = static_cast<uint32_t>(apReq - aRequests);
         aArgs[uiIdx].~RequestArgs();
         kFreeQueue.Add(apReq);
@@ -4516,7 +4516,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 8192>::ReleaseRequestList(
     typedef BSResource::StreamerTraits<BSResource::TargetHandle, 8192>::StreamRequest ReqT;
     ReqT* pCur = apHead;
     while (pCur) {
-        ReqT* pNext = pCur->pNext;
+        ReqT* pNext = pCur->pRight;
         ReleaseRequestImpl(pCur);
         pCur = pNext;
     }

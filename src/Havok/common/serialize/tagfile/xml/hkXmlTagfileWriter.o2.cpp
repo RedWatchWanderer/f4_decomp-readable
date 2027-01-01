@@ -32,7 +32,7 @@ public:
     struct Pair
     {
         K key;
-        V value;
+        V val;
     };
     unsigned int insert(Allocator& alloc, K key, V val);
 
@@ -73,7 +73,7 @@ unsigned int MapBase<Handle, int, MapOperations<Handle> >::insert(Allocator& all
     }
     m_numElems += isNew;
     m_elem[i].key = key;
-    m_elem[i].value = val;
+    m_elem[i].val = val;
     return isNew;
 }
 }   // namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_insert
@@ -298,21 +298,21 @@ struct hkArrayUtil : hkArrayUtilBase {
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
 };
 
-struct PtrArray {
-    uint64_t* items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArray_hkDataClass {
+    uint64_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArray_hkDataClass_hkContainerHeapAllocator_pushBack(PtrArray* array, const hkDataClass* e)
+void hkArray_hkDataClass_hkContainerHeapAllocator_pushBack(hkArray_hkDataClass* array, const hkDataClass* e)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
 
-    uint64_t* slot = &array->items[array->size];
+    uint64_t* slot = &array->m_data[array->m_size];
     if (slot != 0)
         *slot = reinterpret_cast<uint64_t>(e->m_impl);
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_pushBack
 
@@ -373,8 +373,8 @@ void HandleMap::reserve(hkMemoryAllocator& alloc, int numElements) {
 
 // @f4 0x1417f3bb0  Havok/common/base/container/array/hkarray.h:348
 struct hkDataClass_MemberInfo {
- void* m_name; void* field08; void* field10; void* field18;
- hkDataClass_MemberInfo():m_name(0),field08(0),field10(0),field18(0){}
+ void* m_name; void* m_owner; void* m_type; void* m_valuePtr;
+ hkDataClass_MemberInfo():m_name(0),m_owner(0),m_type(0),m_valuePtr(0){}
 };
 // src: PC_PDB_2019 0x1417f3bb0
 void hkArray_hkDataClass_MemberInfo_hkContainerTempAllocator_setSize(hkArray<hkDataClass_MemberInfo,hkContainerTempAllocator>* self,int size){self->setSize(size);}
@@ -423,9 +423,9 @@ unsigned int Map::hkMap_tryInsert_hkDataObject_Handle_int(hkDataObject_Handle ke
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert {
 struct Table
 {
-    uint64_t unk00;
-    int32_t count;
-    int32_t capacity;
+    uint64_t m_elem;
+    int32_t m_numElems;
+    int32_t m_hashMod;
 };
 
 
@@ -436,7 +436,7 @@ struct GrowContext
 
 struct GrowResult
 {
-    uint32_t status;
+    uint32_t m_enum;
 };
 
 extern GrowResult* hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(Table* table, GrowContext* context, void* allocator, int32_t newCapacity);
@@ -444,11 +444,11 @@ extern int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_insert(Table* table, 
 
 int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(Table* table, void* alloc, const hkDataObject_Handle* key, int32_t val, layout::hkResult* res)
 {
-    if ((table->count & 0x7fffffff) * 2 > table->capacity)
+    if ((table->m_numElems & 0x7fffffff) * 2 > table->m_hashMod)
     {
         GrowContext context;
-        GrowResult* result = hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(table, &context, alloc, table->capacity * 2 + 2);
-        uint32_t status = result->status;
+        GrowResult* result = hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(table, &context, alloc, table->m_hashMod * 2 + 2);
+        uint32_t status = result->m_enum;
         res->m_enum = status;
         if (status != 0)
             return 0;
@@ -464,25 +464,25 @@ int32_t hkMapBase_hkDataObject_Handle_int_HandleOps_tryInsert(Table* table, void
 // @f4 0x1417f3d60  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:588
 struct Node
 {
-    uint32_t tag;
+    uint32_t m_subType;
 };
 
 struct Container;
 
 struct Wrapper
 {
-    Container* container;
+    Container* m_impl;
 };
 
 struct Context
 {
-    void* unk00;
+    void* m_indenter_m_indent_m_data;
 };
 
 struct ItemRef
 {
-    Container* container;
-    uint32_t index;
+    Container* m_impl;
+    uint32_t m_index;
 };
 
 struct Container
@@ -511,38 +511,38 @@ void Context_writeValue_hkDataArray_Value(Context* context, ItemRef* item, void*
 
 void Context_writeArray(Context* context, Wrapper* wrapper, void* buffer)
 {
-    Node* node = wrapper->container->getType();
+    Node* node = wrapper->m_impl->getType();
     int interval = calcWrapMod(node);
     int countdown = 1;
-    int count = wrapper->container->getSize();
+    int count = wrapper->m_impl->getSize();
     const char* name = nameFromType(node);
-    if (node->tag - 2 <= 2)
+    if (node->m_subType - 2 <= 2)
         name = 0;
 
     for (int index = 0; index < count; ++index)
     {
         if (--countdown == 0)
         {
-            hkOstream_printf(buffer, "\n%s", context->unk00);
+            hkOstream_printf(buffer, "\n%s", context->m_indenter_m_indent_m_data);
             countdown = interval;
         }
         if (name)
         {
-            if (node->tag == 5 && !wrapper->container->asString(index))
+            if (node->m_subType == 5 && !wrapper->m_impl->asString(index))
             {
                 hkOstream_printf(buffer, "<null/>");
             }
             else
             {
                 hkOstream_printf(buffer, "<%s>", name);
-                ItemRef item = { wrapper->container, static_cast<uint32_t>(index) };
+                ItemRef item = { wrapper->m_impl, static_cast<uint32_t>(index) };
                 Context_writeValue_hkDataArray_Value(context, &item, buffer);
                 hkOstream_printf(buffer, "</%s>", name);
             }
         }
         else
         {
-            ItemRef item = { wrapper->container, static_cast<uint32_t>(index) };
+            ItemRef item = { wrapper->m_impl, static_cast<uint32_t>(index) };
             Context_writeValue_hkDataArray_Value(context, &item, buffer);
             hkOstream_printf(buffer, " ");
         }

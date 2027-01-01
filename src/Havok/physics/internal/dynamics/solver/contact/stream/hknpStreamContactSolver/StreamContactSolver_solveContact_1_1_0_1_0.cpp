@@ -206,7 +206,7 @@ namespace StreamContactSolver
 
     struct SolveStateHdr
     {
-        float m_frictionMultiplier;               // 0x00
+        float frictionFraction;               // 0x00
         float m_normalImpulses[16];               // 0x04
     };
 
@@ -472,7 +472,7 @@ namespace StreamContactSolver
             // At +0x42f the zero limit skips both tangential impulses and the angular impulse.
             if (maxSquared.isEqualZero())
             {
-                state->m_frictionMultiplier = 0.0f;
+                state->frictionFraction = 0.0f;
                 return false;
             }
             else
@@ -517,12 +517,12 @@ namespace StreamContactSolver
                 upper.setMax(minMultiplier, maxMultiplier);
                 multiplier.mul(g_vectorfConstants_11_m128_f32_0);
                 multiplier.setMin(multiplier, upper);
-                multiplier.store<1>(&state->m_frictionMultiplier);
+                multiplier.store<1>(&state->frictionFraction);
             }
         }
         else
         {
-            state->m_frictionMultiplier = 1.0f;
+            state->frictionFraction = 1.0f;
         }
         return true;
     }

@@ -25,9 +25,9 @@ template <int INDEX_BITS, int AGE_SHIFT> class BSUntypedPointerHandle {};
 
 template <class T, class T_Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle {
 public:
-    BSPointerHandle() : m_handle(BSUntypedPointerHandle_21_5_hNull) {}
+    BSPointerHandle() : iBits(BSUntypedPointerHandle_21_5_hNull) {}
 
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 typedef BSPointerHandle<class TESObjectREFR> ObjectRefHandle;
@@ -79,9 +79,9 @@ public:
 
 template <class T> class BSTSmartPointer {
 public:
-    T* operator->() const { return m_ptr; }
+    T* operator->() const { return pPtr; }
 
-    T* m_ptr;
+    T* pPtr;
 };
 
 class TESObjectCELL : public TESForm {
@@ -97,11 +97,11 @@ public:
     ObjectRefHandle GetHandle();
 
     char pad30[0x88];
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
     char padC0[0x20];
-    TESBoundObject* objectReference;
+    TESBoundObject* data_pObjectReference;
     char padE8[0x18];
-    BSTSmartPointer<ExtraDataList> extraList;
+    BSTSmartPointer<ExtraDataList> spExtraList;
 };
 
 enum PROCESS_TYPE {
@@ -178,7 +178,7 @@ public:
 // src: PC_PDB_2019 0x1409ce860
 void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE aProcessTypeOverride) {
     ObjectRefHandle furnitureHandle;
-    if (actor.extraList->GetPowerArmorHandle(furnitureHandle)) {
+    if (actor.spExtraList->GetPowerArmorHandle(furnitureHandle)) {
         ScopedThreadContext context(0x65);
         PROCESS_TYPE type = aProcessTypeOverride;
         if (type == 4) {
@@ -188,20 +188,20 @@ void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE 
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(furnitureHandle, sparmorFurniture);
         TESObjectREFR* furniture = sparmorFurniture;
         if (furniture) {
-            ExtraAnimGraphPreload* preload = static_cast<ExtraAnimGraphPreload*>(actor.extraList->GetByType(0xce));
+            ExtraAnimGraphPreload* preload = static_cast<ExtraAnimGraphPreload*>(actor.spExtraList->GetByType(0xce));
             if (preload && !preload->IsFinishedLoading()) {
-                actor.extraList->SetPowerArmorState(4);
+                actor.spExtraList->SetPowerArmorState(4);
             } else {
                 if (preload) {
                     preload->bUse = true;
                 }
                 DoActorToFurnitureSwap(actor, *furniture, type);
             }
-            TESObjectCELL* pcell = actor.parentCell;
-            if (!furniture->GetHasOwner() && furniture->parentCell && pcell->GetOwner()) {
+            TESObjectCELL* pcell = actor.pParentCell;
+            if (!furniture->GetHasOwner() && furniture->pParentCell && pcell->GetOwner()) {
                 if (&actor == TESObjectREFR_pPlayerRefr || !pcell->IsActorCellOwner(&actor)) {
                     if (actor.GetCanDoFavor(true)) {
-                        furniture->SetOwner(PlayerCharacter::GetSingleton()->objectReference);
+                        furniture->SetOwner(PlayerCharacter::GetSingleton()->data_pObjectReference);
                     } else {
                         furniture->SetOwner(static_cast<TESForm*>(ResolveExtraOrBaseReferenceData(&actor)));
                     }
@@ -211,7 +211,7 @@ void PowerArmor::SwitchFromPowerArmorFurnitureLoaded(Actor& actor, PROCESS_TYPE 
                 NiPointer<Actor> spcameraTarget;
                 PlayerCamera::GetSingleton()->GetCameraTarget(spcameraTarget);
                 if (spcameraTarget == &actor) {
-                    actor.extraList->SetPowerArmorCollisionGroup(PlayerCamera::SetReferenceCollisionGroupToCamera(*furniture));
+                    actor.spExtraList->SetPowerArmorCollisionGroup(PlayerCamera::SetReferenceCollisionGroupToCamera(*furniture));
                     PlayerCamera::GetSingleton()->StartFurnitureMode(furniture);
                     ExitPowerArmor::NotifyOfExitPowerArmor();
                 }

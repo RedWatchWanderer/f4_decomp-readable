@@ -141,16 +141,16 @@ struct Atoms;
 
 struct Atoms
 {
-    unsigned short m0; // +0x0
+    unsigned short m_translations_m_type; // +0x0
     uint8_t pad2[0x2e];
-    unsigned short m30; // +0x30
+    unsigned short m_pulley_m_type; // +0x30
 };
 
 
 Atoms* hkpPulleyConstraintData_Atoms_ctor(Atoms* apArg1)
 {
-    apArg1->m0 = 3;
-    apArg1->m30 = 0x14;
+    apArg1->m_translations_m_type = 3;
+    apArg1->m_pulley_m_type = 0x14;
     return apArg1;
 }
 }   // namespace ns_hkpPulleyConstraintData_Atoms_ctor

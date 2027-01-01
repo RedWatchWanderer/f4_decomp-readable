@@ -40,7 +40,7 @@ namespace BSPlatform
     {
     public:
         uint8_t pad0[0xa];
-        bool initialized;
+        bool bInitialized;
     };
 
     class BSBNetAccountManager;
@@ -130,7 +130,7 @@ BSPlatform::BNetResult BSPlatform::BSCreationClubManager::GetFeaturedCreationsLi
         arCreationsOut.size = 0;
     }
 
-    if (pParent && pParent->initialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true))
+    if (pParent && pParent->bInitialized && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true))
     {
         const uint64_t uirequestId = BSPlatform_BSCreationClubManager_GetFeaturedCreationsListAsync(this, FeaturedCreationsCapture(eresult, arCreationsOut));
         if (uirequestId != uint64_t(-1))

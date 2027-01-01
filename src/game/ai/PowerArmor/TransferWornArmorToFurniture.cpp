@@ -73,7 +73,7 @@ public:
     void* unk50;
     BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> data;
     void* unk70;
-    BSReadWriteLock kRWLock;
+    BSReadWriteLock RWLock;
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* apLock);
@@ -110,14 +110,14 @@ public:
 // The two lambdas of the function (their bodies are separate functions).
 struct CollectWornArmorFunctor
 {
-    TESObjectARMO& rPowerArmorObject;
-    BSScrapArray<BGSInventoryItem>& rWornItems;
+    TESObjectARMO& arPowerArmorObject;
+    BSScrapArray<BGSInventoryItem>& aarmorToRemove;
 };
 
 struct MoveArmorToFurnitureFunctor
 {
-    Actor& rWearer;
-    TESObjectREFR*& rpArmorFurniture;
+    Actor& arWearer;
+    TESObjectREFR*& apArmorFurniture;
 };
 
 BSContainer::ForEachResult PowerArmor_lambda_24d552ec_operator_call(const CollectWornArmorFunctor* apThis, BGSInventoryItem* apItem);
@@ -133,7 +133,7 @@ void TransferWornArmorToFurniture(TESObjectREFR* apArmorFurniture, Actor& arWear
         BGSInventoryList* pList = arWearer.pInventoryList;
         if (pList)
         {
-            BSAutoReadLock kLock(&pList->kRWLock);
+            BSAutoReadLock kLock(&pList->RWLock);
             for (BGSInventoryItem& rItem : pList->data)
             {
                 if (HasIndexedStackActivity(&rItem, 0) && PowerArmor_lambda_24d552ec_operator_call(&kCollect, &rItem) != BSContainer::FER_CONTINUE)

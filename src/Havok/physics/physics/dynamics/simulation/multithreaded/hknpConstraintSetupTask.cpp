@@ -51,9 +51,9 @@ class hknpConstraint;
 struct hknpWorld
 {
     uint8_t pad00[0x128];
-    hknpConstraint* constraint;
+    hknpConstraint* m_constraintManager_m_constraintBuffer;
     uint8_t pad130[0x18];
-    int32_t count;
+    int32_t m_constraintManager_m_peakConstraintId;
 };
 
 
@@ -165,8 +165,8 @@ void hknpPrepareConstraintsTask::process()
     PushPair(profile, "LtPrepareConstraints", "StGather");
 
     hknpWorld* world = m_simulationContext.threadContexts[threadIndex].world;
-    const hknpConstraint* constraint = world->constraint;
-    hknpConstraintAtomSolverSetup_ConstraintStates_init(m_constraintStates, world, constraint, world->count + 1);
+    const hknpConstraint* constraint = world->m_constraintManager_m_constraintBuffer;
+    hknpConstraintAtomSolverSetup_ConstraintStates_init(m_constraintStates, world, constraint, world->m_constraintManager_m_peakConstraintId + 1);
 
     PushStamp(profile, "StGroup");
 
@@ -245,11 +245,11 @@ struct hknpSimulationContext
     void* unk00;   // 00
 };
 
-struct hkPadSpu_hknpSolverData
+struct hkPadSpu_hknpSolverData__ptr
 {
-    hkPadSpu_hknpSolverData(void* aunk00) : unk00(aunk00) {}
+    hkPadSpu_hknpSolverData__ptr(void* aunk00) : m_storage(aunk00) {}
 
-    void* unk00;   // 00
+    void* m_storage;   // 00
 };
 
 class hknpBuildConstraintJacobiansTask : public hkTask
@@ -263,7 +263,7 @@ public:
     void* m_constraintStates;   // 20 const hknpConstraintAtomSolverSetup::ConstraintStates*
     void* m_constraintGroups;   // 28 const hknpConstraintAtomSolverSetup::ConstraintGroups*
     unsigned int m_currentGroupIndex;   // 30
-    hkPadSpu_hknpSolverData m_solverData;   // 38 hkPadSpu<hknpSolverData * *>
+    hkPadSpu_hknpSolverData__ptr m_solverData;   // 38 hkPadSpu<hknpSolverData * *>
 };
 
 hknpBuildConstraintJacobiansTask::hknpBuildConstraintJacobiansTask(hknpBuildConstraintJacobiansTask::InputType inputType, hknpSimulationContext& simulationContext, hknpConstraintAtomSolverSetup::ConstraintStates const* constraintStates, hknpConstraintAtomSolverSetup::ConstraintGroups const* constraintGroups, hknpSolverData** solverData)
@@ -302,7 +302,7 @@ struct ReadAccess {
 class hknpWorld : public hkReferencedObject {
 public:
   char m_bodyAndMotionManagers[0x128 - sizeof(hkReferencedObject)];
-  hknpConstraint *m_constraints;
+  hknpConstraint *m_constraintManager_m_constraintBuffer;
   char m_worldConfig[0x498 - 0x130];
   unsigned char m_deactivationEnabled;
   char m_simulationData[0x690 - 0x499];
@@ -350,7 +350,7 @@ public:
   struct ThreadData {
     hknpCdPairStream m_activePairStream;
     char m_contactStreams[512];
-    char m_constraintJacobiansStream[256], m_constraintSolverTempsStream[256];
+    char m_jacConstraintsStream[256], m_solverTempsStream[256];
   };
   char m_solverGrids[48];
   hknpCsAtomJacGrid m_jacConstraintsGrid;
@@ -393,7 +393,7 @@ void hknpBuildConstraintJacobiansTask::process() {
   hknpSimulationThreadContext &tl = m_simulationContext.m_threadContexts[id];
   hknpSolverData::ThreadData &streams = (*m_solverData)->m_threadData[id];
   hknpWorld *world = tl.m_world;
-  hknpConstraint *constraints = world->m_constraints;
+  hknpConstraint *constraints = world->m_constraintManager_m_constraintBuffer;
   for (;;) {
     int index = _InterlockedExchangeAdd(
         &m_currentGroupIndex, 1);
@@ -405,8 +405,8 @@ void hknpBuildConstraintJacobiansTask::process() {
     hknpConstraintAtomSolverSetup_buildJacobiansMt(tl, world, constraints, m_constraintStates,
                   group.m_firstStateIndex, group.m_lastStateIndex,
                   (*m_solverData)->m_jacConstraintsGrid,
-                  streams.m_constraintJacobiansStream,
-                  streams.m_constraintSolverTempsStream,
+                  streams.m_jacConstraintsStream,
+                  streams.m_solverTempsStream,
                   active ? &streams.m_activePairStream : 0);
     HK_TIMER_INTERN(*monitor, "Et");
     if (monitor->memoryAvailable()) {

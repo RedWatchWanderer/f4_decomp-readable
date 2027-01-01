@@ -1910,7 +1910,7 @@ struct hknpContactJacobianTypes
         unsigned char m_manifoldType;
         unsigned char m_isLinkFlipped;
         unsigned char m_numContactPoints;
-        unsigned char m_enableFriction;
+        unsigned char m_frictionEnabled;
         unsigned char m_fractionOfClippedImpulseToApply;
         unsigned char m_padding[1];
         hknpCollisionFlags m_enabledModifiers;
@@ -2370,7 +2370,7 @@ static __forceinline void hknpContactSolverSetup_buildFrictionJacobian(
     frictionAng.scatter<16>(frictionJac->m_friction0Ang01);
 
     hknpContactJacobianTypes::HeaderData& manifoldData = mxJacobian->m_manifoldData[0];
-    manifoldData.m_enableFriction = 1;
+    manifoldData.m_frictionEnabled = 1;
 
     hkHalf8Util::pack<HK_ROUND_TRUNCATE, HK_IO_SIMD_ALIGNED>(friction0Lin0, friction1Lin0, frictionJac->m_friction01Lin0);
     hkMxVector<3> jac;

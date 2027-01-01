@@ -64,9 +64,9 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t strFullName_StringData_pData;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint16_t cCellFlags;  // +0x40
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
+    uint16_t sCellFlags;  // +0x40
     bool IsActorTrespassing(class TESObjectREFR* apActor);
     TESForm* GetOwner() const;
     static bool CheckOwnership(TESActorBase* apActorBase, TESForm* apOwner, int aiRank);
@@ -100,7 +100,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -127,10 +127,10 @@ public:
 
 struct WorldSpaceOwnerData {
     uint64_t unk0;
-    uint64_t unk8;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    TESForm* pOwner;  // +0x20
+    TESForm* Data_pZoneOwner;  // +0x20
 };
 
 void* ResolveCachedOrCreatedData(void* apData);
@@ -164,13 +164,13 @@ bool TESObjectDOOR::CanActorIgnoreLock(DoorLock* apDoorLock, Actor* apActor, TES
                 WorldSpaceOwnerData* pzone = (WorldSpaceOwnerData*)ResolveCachedOrCreatedData(pworld);
                 if (!pzone)
                     return true;
-                TESForm* pOwner = pzone->pOwner;
+                TESForm* pOwner = pzone->Data_pZoneOwner;
                 if (!pOwner || TESObjectCELL::CheckOwnership(apActor->GetActorBase(), pOwner, -1))
                     return true;
             }
         } else if (apActor == TESObjectREFR_pPlayerRefr && pTeleport->GetTeleportWorldSpace()) {
             TESObjectCELL* pParent = apDoorRef->pParentCell;
-            if (pParent && (pParent->cCellFlags & 1)) {
+            if (pParent && (pParent->sCellFlags & 1)) {
                 if (TESObjectCELL::CheckOwnership(apActor->GetActorBase(), pParent->GetOwner(), -1))
                     return true;
             }

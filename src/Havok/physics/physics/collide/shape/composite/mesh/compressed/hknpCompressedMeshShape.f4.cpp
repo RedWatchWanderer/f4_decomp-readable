@@ -27,10 +27,10 @@ class hknpCompressedMeshShapeCinfo
 {
 public:
 	uint64_t unk00;                    // 00
-	uint32_t m_userData;               // 08
+	uint32_t m_convexRadius;               // 08
 	bool m_mergeCoplanarTriangles;     // 0C
 	uint8_t pad0D[3];
-	float m_coplanarityTolerance;      // 10
+	float m_mergeCoplanarTrianglesTolerance;      // 10
 	bool m_flagInteriorTriangles;      // 14
 	uint8_t pad15[0xC];
 	bool m_optimizeForSpeed;           // 21
@@ -64,20 +64,20 @@ protected:
 
 public:
 	hknpCompressedMeshShapeData* m_data;                          // 60
-	hkArrayStorage<uint32_t> m_array68;    // 68
-	int m_int78;                           // 78
-	hkArrayStorage<uint32_t> m_array80;    // 80
-	int m_int90;                           // 90
+	hkArrayStorage<uint32_t> m_quadIsFlat_m_storage_m_words;    // 68
+	int m_quadIsFlat_m_storage_m_numBits;                           // 78
+	hkArrayStorage<uint32_t> m_triangleIsInterior_m_storage_m_words;    // 80
+	int m_triangleIsInterior_m_storage_m_numBits;                           // 90
 };
 
 // src: PC_PDB_2019 0x141e13cf0
-hknpCompressedMeshShape::hknpCompressedMeshShape(const hknpCompressedMeshShapeCinfo& cInfo) : m_data(0), m_int78(0), m_int90(0)
+hknpCompressedMeshShape::hknpCompressedMeshShape(const hknpCompressedMeshShapeCinfo& cInfo) : m_data(0), m_quadIsFlat_m_storage_m_numBits(0), m_triangleIsInterior_m_storage_m_numBits(0)
 {
 	m_flags |= hknpShape::NO_GET_SHAPE_KEYS_ON_SPU;
-	m_userData = cInfo.m_userData;
+	m_userData = cInfo.m_convexRadius;
 	buildInternalData(cInfo);
 	if (cInfo.m_mergeCoplanarTriangles)
-		mergeCoplanarTriangles(cInfo.m_coplanarityTolerance);
+		mergeCoplanarTriangles(cInfo.m_mergeCoplanarTrianglesTolerance);
 	if (cInfo.m_flagInteriorTriangles)
 		flagInteriorTriangles(1.2217305f);
 	if (cInfo.m_optimizeForSpeed)

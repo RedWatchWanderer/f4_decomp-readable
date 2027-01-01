@@ -69,32 +69,32 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct TempBuffer {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
+struct hkArray {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkcdPlanarGeometry_getAllPolygons(void* self, TempBuffer* buffer);
-void* hkcdVertexGeometry_createFromPlanarGeometry_hkArray(void* self, TempBuffer* buffer);
+void hkcdPlanarGeometry_getAllPolygons(void* self, hkArray* buffer);
+void* hkcdVertexGeometry_createFromPlanarGeometry_hkArray(void* self, hkArray* buffer);
 
 void* hkcdVertexGeometry_createFromPlanarGeometry(void* srcGeom)
 {
-    TempBuffer allPolys;
-    allPolys.data = 0;
-    allPolys.unk08 = 0;
-    allPolys.count = static_cast<int32_t>(0x80000000u);
+    hkArray allPolys;
+    allPolys.m_data = 0;
+    allPolys.m_size = 0;
+    allPolys.m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 
     hkcdPlanarGeometry_getAllPolygons(srcGeom, &allPolys);
     void* result = hkcdVertexGeometry_createFromPlanarGeometry_hkArray(srcGeom, &allPolys);
 
-    int32_t count = allPolys.count;
-    allPolys.unk08 = 0;
+    int32_t count = allPolys.m_capacityAndFlags;
+    allPolys.m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(allPolys.data, bytes);
+        allocator->bufFree(allPolys.m_data, bytes);
     }
     return result;
 }
@@ -251,14 +251,14 @@ void hkcdVertexGeometry::getAllPolygonIds(hkArray<VPolygonId>& vPolyIdsOut)
 // @f4 0x141fe20b0  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:77
 struct hkIntVectorData
 {
-    __m128i values;     // three integer coordinates
+    __m128i m_quad;     // three integer coordinates
 };
 
 // Sort order of the integer lines in hkcdVertexGeometry::weldLines: by the third coordinate, then the second, then the first.
 unsigned int hkcdVertexGeometryImpl_vecLess_XYZ(const hkIntVectorData& left, const hkIntVectorData& right)
 {
-    const __m128i leftValues = left.values;
-    const __m128i rightValues = right.values;
+    const __m128i leftValues = left.m_quad;
+    const __m128i rightValues = right.m_quad;
     const int equalMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(rightValues, leftValues))) & 3;
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks
@@ -267,14 +267,14 @@ unsigned int hkcdVertexGeometryImpl_vecLess_XYZ(const hkIntVectorData& left, con
 // @f4 0x141fe20f0  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:89
 struct WeldVertex
 {
-    __m128i values;     // three integer coordinates
+    __m128i m_planes;     // three integer coordinates
 };
 
 // Sort order of hkcdVertexGeometry::weldIdenticalVertices: by the third coordinate, then the second, then the first.
 unsigned int hkcdVertexGeometryImpl_vertexLess(const WeldVertex& left, const WeldVertex& right)
 {
-    const __m128i leftValues = left.values;
-    const __m128i rightValues = right.values;
+    const __m128i leftValues = left.m_planes;
+    const __m128i rightValues = right.m_planes;
     const int equalMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(rightValues, leftValues))) & 3;
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks
@@ -284,14 +284,14 @@ unsigned int hkcdVertexGeometryImpl_vertexLess(const WeldVertex& left, const Wel
 namespace ns_hkcdVertexGeometryImpl_lineLess {
 struct Line
 {
-    __m128i values;     // three integer coordinates
+    __m128i m_data;     // three integer coordinates
 };
 
 // Sort order of hkcdVertexGeometry::weldIdenticalLines: by the third coordinate, then the second, then the first.
 unsigned int hkcdVertexGeometryImpl_lineLess(const Line& lA, const Line& lB)
 {
-    const __m128i leftValues = lA.values;
-    const __m128i rightValues = lB.values;
+    const __m128i leftValues = lA.m_data;
+    const __m128i rightValues = lB.m_data;
     const int equalMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(rightValues, leftValues))) & 3;
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks
@@ -302,14 +302,14 @@ unsigned int hkcdVertexGeometryImpl_lineLess(const Line& lA, const Line& lB)
 namespace ns_hkcdVertexGeometryImpl_edgeLess {
 struct Edge
 {
-    __m128i values;     // three integer coordinates
+    __m128i m_data;     // three integer coordinates
 };
 
 // Sort order of hkcdVertexGeometry::weldIdenticalEdges: by the third coordinate, then the second, then the first.
 unsigned int hkcdVertexGeometryImpl_edgeLess(const Edge& eA, const Edge& eB)
 {
-    const __m128i leftValues = eA.values;
-    const __m128i rightValues = eB.values;
+    const __m128i leftValues = eA.m_data;
+    const __m128i rightValues = eB.m_data;
     const int equalMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpeq_epi32(rightValues, leftValues))) & 3;
     const int lessMask = _mm_movemask_ps(_mm_castsi128_ps(_mm_cmpgt_epi32(rightValues, leftValues))) & 7;
     return (0xfaf8faf0u >> ((lessMask << 2) | equalMask)) & 1;     // the table holds the answer for every combination of the masks
@@ -571,7 +571,7 @@ void hkAlgorithm_quickSort_hkcdVertexGeometryImpl(uint64_t pArr,int iSize,uint64
 namespace ns_hkAlgorithm_quickSortRecursive_Edge {
 // src: PDB 1.10.155
 
-struct __declspec(align(16)) Geom { __m128i v; };
+struct __declspec(align(16)) Geom { __m128i m_data; };
 
 void quickSortRecursive(
     Geom* pArr,
@@ -616,7 +616,7 @@ begin:
 namespace ns_hkAlgorithm_quickSortRecursive_Line {
 // src: PDB 1.10.155
 
-struct __declspec(align(16)) Geom { __m128i v; };
+struct __declspec(align(16)) Geom { __m128i m_data; };
 
 void quickSortRecursive(
     Geom* pArr,
@@ -1225,22 +1225,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
+	char* m_cur;
 	char m_pad2[8];
-	void* m_pBlockStart;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -1255,12 +1255,12 @@ template <typename T>
 class hkLocalBuffer
 {
 public:
-	T* m_pData;
-	int m_iSize;
+	T* m_data;
+	int m_size;
 
 	~hkLocalBuffer()
 	{
-		hkLifoAllocator::free(m_pData, m_iSize * (int)sizeof(T));
+		hkLifoAllocator::free(m_data, m_size * (int)sizeof(T));
 	}
 };
 
@@ -1328,23 +1328,23 @@ extern const void* const hkBaseObject_vftable[];
 struct VPolygonCollectionBase {
     const void* const* vtable;
     uint64_t unk08;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
+    void* m_storage_m_data;
+    uint32_t m_storage_m_size;
+    int32_t m_storage_m_capacityAndFlags;
 };
 
 void hkcdVertexGeometry_VPolygonCollectionBase_dtor(VPolygonCollectionBase* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk18 = 0;
+    int32_t count = buffer->m_storage_m_capacityAndFlags;
+    buffer->m_storage_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_storage_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_storage_m_data = 0;
+    buffer->m_storage_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hkcdVertexGeometry_VPolygonCollectionBase_dtor
@@ -1846,13 +1846,13 @@ template struct hkArrayBase<Elem>;
 
 // @f4 0x141fe7600  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkcdVertexGeometry_Edge_expandBy {
-struct Edge { char b[16]; };
-struct hkArr { Edge* m_data; int m_size; int m_capAndFlags; };
-Edge* hkArrayBase_hkcdVertexGeometry_Edge_expandBy(hkArr* self, hkMemoryAllocator& alloc, int n)
+struct Edge { char m_data[16]; };
+struct hkArrayBase_hkcdVertexGeometry_Edge { Edge* m_data; int m_size; int m_capacityAndFlags; };
+Edge* hkArrayBase_hkcdVertexGeometry_Edge_expandBy(hkArrayBase_hkcdVertexGeometry_Edge* self, hkMemoryAllocator& alloc, int n)
 {
   int oldSize = self->m_size;
   int need = oldSize + n;
-  int cap = self->m_capAndFlags & 0x3fffffff;
+  int cap = self->m_capacityAndFlags & 0x3fffffff;
   if (cap < need) {
     int c = cap * 2;
     hkArrayUtil::_reserve(alloc, self, (need < c) ? c : need, 16);
@@ -1864,13 +1864,13 @@ Edge* hkArrayBase_hkcdVertexGeometry_Edge_expandBy(hkArr* self, hkMemoryAllocato
 
 // @f4 0x141fe7670  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkcdVertexGeometry_Line_expandBy {
-struct Line { char b[16]; };
-struct hkArr { Line* m_data; int m_size; int m_capAndFlags; };
-Line* hkArrayBase_hkcdVertexGeometry_Line_expandBy(hkArr* self, hkMemoryAllocator& alloc, int n)
+struct Line { char m_data[16]; };
+struct hkArrayBase_hkcdVertexGeometry_Line { Line* m_data; int m_size; int m_capacityAndFlags; };
+Line* hkArrayBase_hkcdVertexGeometry_Line_expandBy(hkArrayBase_hkcdVertexGeometry_Line* self, hkMemoryAllocator& alloc, int n)
 {
   int oldSize = self->m_size;
   int need = oldSize + n;
-  int cap = self->m_capAndFlags & 0x3fffffff;
+  int cap = self->m_capacityAndFlags & 0x3fffffff;
   if (cap < need) {
     int c = cap * 2;
     hkArrayUtil::_reserve(alloc, self, (need < c) ? c : need, 16);
@@ -1883,12 +1883,12 @@ Line* hkArrayBase_hkcdVertexGeometry_Line_expandBy(hkArr* self, hkMemoryAllocato
 // @f4 0x141fe76e0  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkcdVertexGeometry_Vertex_expandBy {
 struct Vertex { char b[32]; };
-struct hkArr { Vertex* m_data; int m_size; int m_capAndFlags; };
-Vertex* hkArrayBase_hkcdVertexGeometry_Vertex_expandBy(hkArr* self, hkMemoryAllocator& alloc, int n)
+struct hkArrayBase_hkcdVertexGeometry_Vertex { Vertex* m_data; int m_size; int m_capacityAndFlags; };
+Vertex* hkArrayBase_hkcdVertexGeometry_Vertex_expandBy(hkArrayBase_hkcdVertexGeometry_Vertex* self, hkMemoryAllocator& alloc, int n)
 {
   int oldSize = self->m_size;
   int need = oldSize + n;
-  int cap = self->m_capAndFlags & 0x3fffffff;
+  int cap = self->m_capacityAndFlags & 0x3fffffff;
   if (cap < need) {
     int c = cap * 2;
     hkArrayUtil::_reserve(alloc, self, (need < c) ? c : need, 32);
@@ -1900,18 +1900,18 @@ Vertex* hkArrayBase_hkcdVertexGeometry_Vertex_expandBy(hkArr* self, hkMemoryAllo
 
 // @f4 0x141fe7750  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy {
-struct Buffer {
-    uint64_t* data;
-    int32_t count;
-    int32_t capacity;
+struct hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair {
+    uint64_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, Buffer* buffer, int32_t requiredCapacity, int32_t elementSize);
+extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair* buffer, int32_t requiredCapacity, int32_t elementSize);
 
-uint64_t* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy(Buffer* object, void* alloc, uint32_t count)
+uint64_t* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy(hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair* object, void* alloc, uint32_t count)
 {
-    int64_t index = object->count;
-    int32_t capacity = object->capacity & 0x3fffffff;
+    int64_t index = object->m_size;
+    int32_t capacity = object->m_capacityAndFlags & 0x3fffffff;
     int32_t required = (int32_t)(index + count);
     if (capacity < required) {
         capacity += capacity;
@@ -1919,8 +1919,8 @@ uint64_t* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy(Buffer* obj
         uint32_t newCount;
         hkArrayUtil_reserve(&newCount, alloc, object, required, 8);
     }
-    uint64_t* data = object->data;
-    object->count += (int32_t)count;
+    uint64_t* data = object->m_data;
+    object->m_size += (int32_t)count;
     return data + index;
 }
 }   // namespace ns_hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy
@@ -2196,44 +2196,44 @@ struct hkcdIntAabb
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArrayBase_hkcdIntAabb
 {
-    hkcdIntAabb* data;
-    int32_t size;
-    uint32_t sizeAndFlags;
+    hkcdIntAabb* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hkcdIntAabb_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const hkcdIntAabb* t)
+void hkArrayBase_hkcdIntAabb_pushBack(hkArrayBase_hkcdIntAabb* array, hkMemoryAllocator& alloc, const hkcdIntAabb* t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
-    hkcdIntAabb* slot = array->data + array->size;
+    hkcdIntAabb* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = t->unk00;
         slot->unk10 = t->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkcdIntAabb_pushBack
 
 // @f4 0x141fe7980  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_EdgeIdDiscriminant {
-struct HashTable
+struct hkArrayBase
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_reserve_hkcdVertexGeometry(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_reserve_hkcdVertexGeometry(hkArrayBase* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2324,23 +2324,23 @@ namespace ns_hkArrayBase_hkcdVertexGeometry_Vertex_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkcdVertexGeometry_Vertex
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkcdVertexGeometry_Vertex_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkcdVertexGeometry_Vertex_reserve(hkArrayBase_hkcdVertexGeometry_Vertex* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2350,7 +2350,7 @@ LocalHashSlot* hkArrayBase_hkcdVertexGeometry_Vertex_reserve(LocalHashTable* tab
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -2361,23 +2361,23 @@ namespace ns_hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_reserve(hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2387,7 +2387,7 @@ LocalHashSlot* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_reserve(LocalHa
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -3179,11 +3179,11 @@ template hkcdVertexGeometryImpl::VertexLinePair* hkArray<hkcdVertexGeometryImpl:
 
 // @f4 0x141fe8790  Havok/geometry/collide/datastructures/planar/geometry/hkcdVertexGeometry.cpp:150
 namespace ns_hkcdVertexGeometryImpl_VertexLinePair_less {
-struct VertexLinePair { unsigned char unknown[4]; unsigned key; };
+struct VertexLinePair { unsigned char unknown[4]; unsigned m_lineId; };
 
 bool hkcdVertexGeometryImpl_VertexLinePair_less(const VertexLinePair* vA, const VertexLinePair* vB)
 {
-    return vA->key < vB->key;
+    return vA->m_lineId < vB->m_lineId;
 }
 }   // namespace ns_hkcdVertexGeometryImpl_VertexLinePair_less
 
@@ -3801,9 +3801,9 @@ void hkArray<Elem, LocalAlloc>::setSize(int size) {
 // @f4 0x141fe96b0  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap {
 struct Edge;
-struct hkArray_Edge { Edge* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct hkArray_hkcdVertexGeometry_Edge { Edge* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
 
-void hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap(hkArray_Edge* self,hkArray_Edge* a)
+void hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap(hkArray_hkcdVertexGeometry_Edge* self,hkArray_hkcdVertexGeometry_Edge* a)
 {
   uint32_t value1;
   Edge* value2;
@@ -3824,9 +3824,9 @@ void hkArray_hkcdVertexGeometry_Edge_hkContainerHeapAllocator_swap(hkArray_Edge*
 // @f4 0x141fe96e0  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap {
 struct Line;
-struct hkArray_Line { Line* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct hkArray_hkcdVertexGeometry_Line { Line* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
 
-void hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap(hkArray_Line* self,hkArray_Line* a)
+void hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap(hkArray_hkcdVertexGeometry_Line* self,hkArray_hkcdVertexGeometry_Line* a)
 {
   uint32_t value1;
   Line* value2;
@@ -3847,9 +3847,9 @@ void hkArray_hkcdVertexGeometry_Line_hkContainerHeapAllocator_swap(hkArray_Line*
 // @f4 0x141fe9710  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap {
 struct Vertex;
-struct hkArray_Vertex { Vertex* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct hkArray_hkcdVertexGeometry_Vertex { Vertex* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
 
-void hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap(hkArray_Vertex* self,hkArray_Vertex* a)
+void hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap(hkArray_hkcdVertexGeometry_Vertex* self,hkArray_hkcdVertexGeometry_Vertex* a)
 {
   uint32_t value1;
   Vertex* value2;
@@ -3870,13 +3870,13 @@ void hkArray_hkcdVertexGeometry_Vertex_hkContainerHeapAllocator_swap(hkArray_Ver
 // @f4 0x141fe9740  Havok/common/base/types/hkBaseTypes.h:868
 struct Obj
 {
-    void* f;
+    void* m_storage;
     void* hkPadSpu_hkcdVertexGeometryImpl_VertexPlanePair_val();
 };
 
 void* Obj::hkPadSpu_hkcdVertexGeometryImpl_VertexPlanePair_val()
 {
-    return f;
+    return m_storage;
 }
 
 // @f4 0x141fe9750  Havok/common/base/types/hkhandle.h:67

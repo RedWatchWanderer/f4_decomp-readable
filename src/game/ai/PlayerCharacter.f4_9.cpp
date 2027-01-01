@@ -46,7 +46,7 @@ void AIProcess_ForEachMuzzleFlash_lambda_e76a39da(AIProcess* apProcess, const Ni
 struct FirstPersonLightData
 {
     char cData00[0xb8];
-    NiLight* pLight;   // 0xb8
+    NiLight* spLight;   // 0xb8
 };
 
 // src: PC_PDB_2019 (TESObjectREFR)
@@ -65,9 +65,9 @@ public:
     char cData00[0x300];
     AIProcess* pCurrentProcess;               // 0x300
     char cData308[0x3c8 - 0x308];
-    ActorMagicCaster* MagicCasters[4];        // 0x3c8
+    ActorMagicCaster* pMagicCastersA[4];        // 0x3c8
     char cData3e8[0xc28 - 0x3e8];
-    FirstPersonLightData* pFirstPersonLight;  // 0xc28
+    FirstPersonLightData* sp1stPersonLight;  // 0xc28
 };
 
 // Moves the player's first-person lights (its own, its magic casters', its spell effect's and its process's) back by
@@ -75,13 +75,13 @@ public:
 // src: PC_PDB_2019 0x140eb13e0
 void PlayerCharacter::AdjustFirstPersonLight(const NiPoint3& arAdjustPos)
 {
-    if (pFirstPersonLight && pFirstPersonLight->pLight)
-        pFirstPersonLight->pLight->kWorldTranslate = pFirstPersonLight->pLight->kWorldTranslate - arAdjustPos;
+    if (sp1stPersonLight && sp1stPersonLight->spLight)
+        sp1stPersonLight->spLight->kWorldTranslate = sp1stPersonLight->spLight->kWorldTranslate - arAdjustPos;
     auto casterVisitor = [arAdjustPos](ActorMagicCaster* apCaster) { apCaster->AdjustLight(arAdjustPos); };
     for (int i = 0; i < 4; ++i)
     {
-        if (MagicCasters[i])
-            casterVisitor(MagicCasters[i]);
+        if (pMagicCastersA[i])
+            casterVisitor(pMagicCastersA[i]);
     }
     REFR_LIGHT lightData;
     if (GetSpellEffectLight(lightData) && lightData.spLight)

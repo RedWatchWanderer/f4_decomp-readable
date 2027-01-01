@@ -263,8 +263,8 @@ struct InputBindingTable
 struct BSInputDevice
 {
     const void* dispatch;
-    uint32_t deviceType;
-    uint32_t deviceIndex;
+    uint32_t eDeviceType;
+    uint32_t _DeviceID;
     const char* deviceName;
     InputBindingTable bindings;
     InputBindingTable namedBindings;

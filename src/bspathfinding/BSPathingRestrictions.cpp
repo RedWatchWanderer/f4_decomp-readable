@@ -66,7 +66,7 @@ void BSPathingRestrictions::Write(BSPathingStreamWrite& arStream)
 // @f4 0x1425623e0  gamebryo/corelibs/nimain/nismartpointer.h:155
 struct Counted {
     char unused0[0x18];
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(Counted* object);  // drops one reference
@@ -78,7 +78,7 @@ Counted** NiPointer_BSPathingAvoidNodeArray_operator_assign_BSPathingRestriction
     Counted* old = *holder;
     if (old != apObject) {
         if (apObject) {
-            _InterlockedIncrement(&apObject->refCount);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
         *holder = apObject;
         if (old) {

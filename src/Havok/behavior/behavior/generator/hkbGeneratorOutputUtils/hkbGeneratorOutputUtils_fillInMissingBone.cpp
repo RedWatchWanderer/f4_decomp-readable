@@ -35,7 +35,7 @@ public:
     unsigned int m_boneMask[8];
     unsigned int m_partitionMask;
     short m_numBones;
-    short m_numPartitions;
+    short m_numMaxPartitions;
 };
 
 extern "C" int hkBitFieldBase_countOnes(const unsigned int* bitWords, int numBits);
@@ -69,7 +69,7 @@ void hkbGeneratorOutputUtils::fillInMissingBone(hkbGeneratorOutput& inOut, short
 
     if (boneIndex != 0)
     {
-        if (partitions.m_numPartitions <= 0)
+        if (partitions.m_numMaxPartitions <= 0)
             trackIndex = boneIndex;
         else
             trackIndex = static_cast<short>(hkBitFieldBase_countOnes(partitions.m_boneMask, boneIndex));

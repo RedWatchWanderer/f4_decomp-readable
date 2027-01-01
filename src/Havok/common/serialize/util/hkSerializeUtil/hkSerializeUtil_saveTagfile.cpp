@@ -587,11 +587,11 @@ namespace
     {
     public:
         ForwardingPackfileListerer(hkPackfileWriter::AddObjectListener* l, hkDataWorld* w, const hkClassNameRegistry* r)
-            : m_userListener(l), m_world(w), m_reg(r) {}
+            : m_listener(l), m_nativeWorld(w), m_classReg(r) {}
         virtual hkDataObject addDataObjectCallback(const hkDataObject& object);
-        hkPackfileWriter::AddObjectListener* m_userListener;
-        hkDataWorld* m_world;
-        const hkClassNameRegistry* m_reg;
+        hkPackfileWriter::AddObjectListener* m_listener;
+        hkDataWorld* m_nativeWorld;
+        const hkClassNameRegistry* m_classReg;
     };
 }
 

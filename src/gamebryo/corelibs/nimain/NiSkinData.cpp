@@ -56,9 +56,9 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);
 
     virtual size_t DoWrite(const void* buffer, size_t bytes);
-    template<class T> void Write(const T& value) { absoluteCurrentPos += DoWrite(&value, sizeof(T)); }
-    template<class T> void WriteArray(const T* values, unsigned int count) { absoluteCurrentPos += DoWrite(values, count * static_cast<unsigned int>(sizeof(T))); }
-    size_t absoluteCurrentPos;
+    template<class T> void Write(const T& value) { m_uiAbsoluteCurrentPos += DoWrite(&value, sizeof(T)); }
+    template<class T> void WriteArray(const T* values, unsigned int count) { m_uiAbsoluteCurrentPos += DoWrite(values, count * static_cast<unsigned int>(sizeof(T))); }
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream
@@ -82,15 +82,15 @@ public:
 class NiTransform
 {
 public:
-    float rotation[12];
-    float translation[3];
-    float scale;
+    float m_Rotate[12];
+    float m_Translate[3];
+    float m_fScale;
     void SaveBinary(NiStream&);
 };
 class NiBound
 {
 public:
-    float center[3];
+    float m_kCenter[3];
     float radius;
     void SaveBinary(NiStream&);
 };
@@ -99,15 +99,15 @@ class NiSkinData : public NiObject
 public:
     struct BoneVertData
     {
-        unsigned short vertexIndex;
-        float weight;
+        unsigned short m_usVert;
+        float m_fWeight;
     };
     struct BoneData
     {
-        NiTransform skinToBone;
-        NiBound bound;
-        BoneVertData* vertices;
-        unsigned short vertexCount;
+        NiTransform m_kSkinToBone;
+        NiBound m_kBound;
+        BoneVertData* m_pkBoneVertData;
+        unsigned short m_usVerts;
     };
     virtual void SaveBinary(NiStream& kStream);
     NiTransform m_kRootParentToSkin;
@@ -121,21 +121,21 @@ void NiSkinData::SaveBinary(NiStream& kStream)
     NiObject::SaveBinary(kStream);
     m_kRootParentToSkin.SaveBinary(kStream);
     kStream.m_pkOstr->Write(m_uiBones);
-    bool bBoneVertData = m_pkBoneData[0].vertices != 0;
+    bool bBoneVertData = m_pkBoneData[0].m_pkBoneVertData != 0;
     kStream.m_pkOstr->Write(bBoneVertData);
     for (unsigned int i = 0; i < m_uiBones; ++i)
     {
         BoneData& pkBoneData = m_pkBoneData[i];
-        pkBoneData.skinToBone.SaveBinary(kStream);
-        pkBoneData.bound.SaveBinary(kStream);
-        kStream.m_pkOstr->Write(pkBoneData.vertexCount);
+        pkBoneData.m_kSkinToBone.SaveBinary(kStream);
+        pkBoneData.m_kBound.SaveBinary(kStream);
+        kStream.m_pkOstr->Write(pkBoneData.m_usVerts);
         if (bBoneVertData)
         {
-            for (unsigned int v = 0; v < pkBoneData.vertexCount; ++v)
+            for (unsigned int v = 0; v < pkBoneData.m_usVerts; ++v)
             {
-                BoneVertData& pkBoneVertData = pkBoneData.vertices[v];
-                kStream.m_pkOstr->Write(pkBoneVertData.vertexIndex);
-                kStream.m_pkOstr->Write(pkBoneVertData.weight);
+                BoneVertData& pkBoneVertData = pkBoneData.m_pkBoneVertData[v];
+                kStream.m_pkOstr->Write(pkBoneVertData.m_usVert);
+                kStream.m_pkOstr->Write(pkBoneVertData.m_fWeight);
             }
         }
     }
@@ -269,7 +269,7 @@ struct NiPoint4
 // A rotation as three rows of four floats.
 struct NiMatrix3
 {
-	NiPoint4 m_rows[3];  // 00
+	NiPoint4 m_pEntry[3];  // 00
 };
 
 // The global zero point and identity rotation (zero-initialised storage, set elsewhere).
@@ -279,13 +279,13 @@ extern NiMatrix3 NiMatrix3_ZERO;
 // The object set up here: a transform (rotation, translation, scale), a point and three cleared values.
 struct BoneData
 {
-	NiMatrix3 m_rotate;        // 00
-	NiPoint3 m_translate;      // 30
-	float m_scale;             // 3C
-	NiPoint3 m_point;          // 40
+	NiMatrix3 m_kSkinToBone_m_Rotate;        // 00
+	NiPoint3 m_kSkinToBone_m_Translate;      // 30
+	float m_kSkinToBone_m_fScale;             // 3C
+	NiPoint3 m_kBound_m_kCenter;          // 40
 	int m_value4C;             // 4C
-	void* m_value50;           // 50
-	unsigned short m_value58;  // 58
+	void* m_pkBoneVertData;           // 50
+	unsigned short m_usVerts;  // 58
 
 	BoneData* NiSkinData_BoneData_ctor();
 };
@@ -294,14 +294,14 @@ struct BoneData
 // and the origin with a scale of 0; returns the object.
 BoneData* BoneData::NiSkinData_BoneData_ctor()
 {
-	m_scale = 1.0f;
-	m_point = NiPoint3_ZERO;
+	m_kSkinToBone_m_fScale = 1.0f;
+	m_kBound_m_kCenter = NiPoint3_ZERO;
 	m_value4C = 0;
-	m_value50 = 0;
-	m_value58 = 0;
-	m_scale = 0.0f;
-	m_rotate = NiMatrix3_ZERO;
-	m_translate = NiPoint3_ZERO;
+	m_pkBoneVertData = 0;
+	m_usVerts = 0;
+	m_kSkinToBone_m_fScale = 0.0f;
+	m_kSkinToBone_m_Rotate = NiMatrix3_ZERO;
+	m_kSkinToBone_m_Translate = NiPoint3_ZERO;
 	return this;
 }
 }   // namespace ns_NiSkinData_BoneData_ctor
@@ -413,22 +413,22 @@ extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
 
 // A skin binding: the base vtable at 0, the bone-data block at 0x50.
 // src: RTTI (??_7NiSkinData@@6B@)
-struct NiSkinDataObject
+struct NiSkinData
 {
     void* vtable;      // 0x00
     char pad08[0x48];
-    void* boneData;    // 0x50
+    void* m_pkBoneData;    // 0x50
 };
 
 // Releases the skin data and its bone-data block, then returns to the
 // NiRefObject base and drops the live-object count.  src: reasoned name
-void NiSkinData_Destroy(NiSkinDataObject* self)
+void NiSkinData_Destroy(NiSkinData* self)
 {
     self->vtable = NiSkinData_vftable;
 
     NiSkinData_FreeBoneVertData(self);
 
-    void* boneData = self->boneData;
+    void* boneData = self->m_pkBoneData;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
@@ -640,7 +640,7 @@ inline MemoryManager& GetMemoryManager()
 struct BoneData
 {
     char pad00[0x50];
-    void* buffer;                   // 0x50
+    void* m_pkBoneVertData;                   // 0x50
     char pad58[0x60 - 0x58];
 };
 
@@ -649,20 +649,20 @@ struct NiSkinData
     void NiSkinData_FreeBoneVertData();
 
     char pad00[0x50];
-    BoneData* entries;       // 0x50
+    BoneData* m_pkBoneData;       // 0x50
     uint32_t m_uiBones;            // 0x58
 };
 
 // Frees the buffer of every entry and clears the pointers.
 void NiSkinData::NiSkinData_FreeBoneVertData()
 {
-    if (entries)
+    if (m_pkBoneData)
     {
         for (uint32_t i = 0; i < m_uiBones; ++i)
         {
-            void* buffer = entries[i].buffer;
+            void* buffer = m_pkBoneData[i].m_pkBoneVertData;
             GetMemoryManager().Deallocate(buffer, false);
-            entries[i].buffer = 0;
+            m_pkBoneData[i].m_pkBoneVertData = 0;
         }
     }
 }

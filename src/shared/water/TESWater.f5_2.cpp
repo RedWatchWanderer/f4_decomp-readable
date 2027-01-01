@@ -51,9 +51,9 @@ struct WaterGeometryData
 {
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unk028;
     uint64_t unk030;
     uint64_t unk038;
@@ -153,7 +153,7 @@ public:
     float unknown08c;
     NiPoint3 kWorldRow2;
     float unknown09c;
-    NiPoint3 unknown0a0;
+    NiPoint3 m_kWorld_m_Translate;
     uint32_t m_kWorld_m_fScale;
     uint64_t unk0b0;
     uint64_t unk0b8;
@@ -276,14 +276,14 @@ struct WaterObjectWordFlag
 {
     uint64_t unk000;
     uint64_t unk008;
-    uint16_t unknown010;
+    uint16_t usFlags;
 };
 
 struct WaterObjectByteFlag
 {
     uint64_t unk000;
     uint64_t unk008;
-    uint8_t unknown010;
+    uint8_t ucFlags;
 };
 
 class TESWaterObject : public NiRefObject
@@ -390,11 +390,11 @@ struct TESObjectCELL
     uint64_t unk018;
     uint64_t unk020;
     uint64_t strFullName_StringData_pData;
-    uint64_t unk030;
-    uint64_t unk038;
-    uint16_t flags040;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
+    uint16_t sCellFlags;
     // Q14: sky-lighting cell flag bit (bit 7 of cell flags)
-    bool UsesSkyLighting() const { return (flags040 & 0x80) != 0; }
+    bool UsesSkyLighting() const { return (sCellFlags & 0x80) != 0; }
     uint16_t sCellGameFlags;
     uint32_t unk044;
 };
@@ -654,7 +654,7 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
 
     iAccumulationCount = 0;
     iGlobalGetWaterGeometryCount = 0;
-    const NiPoint3& viewPoint = apCullingProcess->m_pkCamera->unknown0a0;
+    const NiPoint3& viewPoint = apCullingProcess->m_pkCamera->m_kWorld_m_Translate;
     if (bSkipNextUpdate)
     {
         bSkipNextUpdate = false;
@@ -704,10 +704,10 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
         kUp *= kFrustum.m_fTop;
         NiPoint3 kRight = pCamera->GetWorldRightVector();
         kRight *= kFrustum.m_fRight;
-        kNearQuadZ[0] = ((kUp + kDir + kRight) * 15.0f + pCamera->unknown0a0).z;
-        kNearQuadZ[1] = ((kUp + kDir - kRight) * 15.0f + pCamera->unknown0a0).z;
-        kNearQuadZ[2] = ((kDir - kUp + kRight) * 15.0f + pCamera->unknown0a0).z;
-        kNearQuadZ[3] = ((kDir - kUp - kRight) * 15.0f + pCamera->unknown0a0).z;
+        kNearQuadZ[0] = ((kUp + kDir + kRight) * 15.0f + pCamera->m_kWorld_m_Translate).z;
+        kNearQuadZ[1] = ((kUp + kDir - kRight) * 15.0f + pCamera->m_kWorld_m_Translate).z;
+        kNearQuadZ[2] = ((kDir - kUp + kRight) * 15.0f + pCamera->m_kWorld_m_Translate).z;
+        kNearQuadZ[3] = ((kDir - kUp - kRight) * 15.0f + pCamera->m_kWorld_m_Translate).z;
 
         // Q14: first pair compared before the loop, which keeps the game's compare order
         float minZ = kNearQuadZ[0] < kNearQuadZ[1] ? kNearQuadZ[0] : kNearQuadZ[1];
@@ -821,9 +821,9 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
                         {
                             waterObject->ucFlags |= 1;
                             if (waterObject->spWaterReflections_m_pObject && !bUnderWater)
-                                waterObject->spWaterReflections_m_pObject->unknown010 |= 1;
+                                waterObject->spWaterReflections_m_pObject->usFlags |= 1;
                             if (waterObject->spWaterNormals_m_pObject)
-                                waterObject->spWaterNormals_m_pObject->unknown010 |= 1;
+                                waterObject->spWaterNormals_m_pObject->ucFlags |= 1;
                             if (waterObject->spWaterDisplacement_m_pObject)
                             {
                                 unsigned int stencilBit = waterObject->spWaterDisplacement_m_pObject->SetStencilBit();

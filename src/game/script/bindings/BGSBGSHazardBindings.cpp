@@ -8,13 +8,13 @@
 
 // @f4 0x1413a8260  game/script/bindings/BGSBGSHazardBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 52 as "Hazard".  src: STRING "Hazard"
 void GameScript_BindBGSHazardTypeToScript(Holder* holder)
 {
-    holder->sink->Report(52, "Hazard");
+    holder->pPtr->Report(52, "Hazard");
 }
 
 // @f4 0x142ad6b00  bsscript/bsscriptconstants.h:46

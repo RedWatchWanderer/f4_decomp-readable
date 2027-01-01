@@ -31,35 +31,35 @@ struct __declspec(align(16)) AlignedPoint {
   float x, y, z;
 };
 struct NiTransform {
-  __m128 rows[3];
-  NiPoint3 translation;
-  float scale;
+  __m128 m_Rotate[3];
+  NiPoint3 m_Translate;
+  float m_fScale;
   AlignedPoint rotate(const NiPoint3 &v) const {
     AlignedPoint r;
-    r.x = v.x * rows[0].m128_f32[0] + v.y * rows[1].m128_f32[0] +
-          v.z * rows[2].m128_f32[0];
-    r.y = v.x * rows[0].m128_f32[1] + v.y * rows[1].m128_f32[1] +
-          v.z * rows[2].m128_f32[1];
-    r.z = v.x * rows[0].m128_f32[2] + v.y * rows[1].m128_f32[2] +
-          v.z * rows[2].m128_f32[2];
+    r.x = v.x * m_Rotate[0].m128_f32[0] + v.y * m_Rotate[1].m128_f32[0] +
+          v.z * m_Rotate[2].m128_f32[0];
+    r.y = v.x * m_Rotate[0].m128_f32[1] + v.y * m_Rotate[1].m128_f32[1] +
+          v.z * m_Rotate[2].m128_f32[1];
+    r.z = v.x * m_Rotate[0].m128_f32[2] + v.y * m_Rotate[1].m128_f32[2] +
+          v.z * m_Rotate[2].m128_f32[2];
     return r;
   }
 };
 struct NiBound {
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   union {
     float radius;
     int radiusBits;
   };
-  NiBound() : center(NiPoint3_ZERO), radiusBits(0) {}
+  NiBound() : m_kCenter(NiPoint3_ZERO), radiusBits(0) {}
   NiBound &operator=(const NiBound &b) {
-    center = b.center;
+    m_kCenter = b.m_kCenter;
     radius = b.radius;
     return *this;
   }
   void Update(const NiBound &, const NiTransform &);
   bool operator==(const NiBound &b) const {
-    return center == b.center && radius == b.radius;
+    return m_kCenter == b.m_kCenter && radius == b.radius;
   }
 };
 struct Instance {
@@ -67,45 +67,45 @@ struct Instance {
 };
 struct BSGeometry {
   char sceneState[0x70];
-  NiTransform world;
-  NiBound worldBound;
+  NiTransform m_kWorld;
+  NiBound m_kWorldBound;
   char previousWorld[0x48];
-  unsigned __int64 flags;
+  unsigned __int64 m_uFlags;
   char geometryState[0x10];
-  NiBound modelBound;
-  void *properties[2];
-  Instance *skin;
-  bool fixedBound() const { return ((flags >> 13) & 1) != 0; }
-  bool boundUnchanged() const { return ((flags >> 30) & 1) != 0; }
+  NiBound kModelBound;
+  void *spProperties[2];
+  Instance *spSkinInstance;
+  bool fixedBound() const { return ((m_uFlags >> 13) & 1) != 0; }
+  bool boundUnchanged() const { return ((m_uFlags >> 30) & 1) != 0; }
   void setBoundUnchanged(bool b) {
-    unsigned __int64 next = flags;
+    unsigned __int64 next = m_uFlags;
     if (b)
       next |= 1ull << 30;
     else
       next &= ~(1ull << 30);
-    flags = next;
+    m_uFlags = next;
   }
   void UpdateWorldBound();
 };
 void BSGeometry::UpdateWorldBound() {
-  NiBound &out = worldBound;
+  NiBound &out = m_kWorldBound;
   NiBound previous = out;
   if (fixedBound() && previous.radius != 0)
     return;
-  if (skin) {
+  if (spSkinInstance) {
     NiBound bound;
-    skin->BSSkin_Instance_UpdateModelBound(bound);
+    spSkinInstance->BSSkin_Instance_UpdateModelBound(bound);
     if (_isnan(bound.radius) || !_finite(bound.radius))
       bound = previous;
-    AlignedPoint rotated = world.rotate(bound.center);
-    __m128 p = _mm_mul_ps(_mm_load_ps(&rotated.x), _mm_set1_ps(world.scale));
-    out.center.x = p.m128_f32[0];
-    out.center.y = p.m128_f32[1];
-    out.center.z = p.m128_f32[2];
-    out.center += world.translation;
-    out.radius = world.scale * bound.radius;
+    AlignedPoint rotated = m_kWorld.rotate(bound.m_kCenter);
+    __m128 p = _mm_mul_ps(_mm_load_ps(&rotated.x), _mm_set1_ps(m_kWorld.m_fScale));
+    out.m_kCenter.x = p.m128_f32[0];
+    out.m_kCenter.y = p.m128_f32[1];
+    out.m_kCenter.z = p.m128_f32[2];
+    out.m_kCenter += m_kWorld.m_Translate;
+    out.radius = m_kWorld.m_fScale * bound.radius;
   } else
-    out.Update(modelBound, world);
+    out.Update(kModelBound, m_kWorld);
   if (boundUnchanged())
     setBoundUnchanged(previous == out);
 }

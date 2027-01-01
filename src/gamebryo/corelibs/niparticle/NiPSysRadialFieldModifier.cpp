@@ -16,21 +16,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -38,7 +38,7 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysRadialFieldModifier
 {
 	char pad00[0x50];
-	uint32_t radialType;  // +0x50
+	uint32_t m_fRadialType;  // +0x50
 };
 
 void NiPSysFieldModifier_LoadBinary(NiPSysRadialFieldModifier* self, NiStream* stream);
@@ -46,7 +46,7 @@ void NiPSysFieldModifier_LoadBinary(NiPSysRadialFieldModifier* self, NiStream* s
 void NiPSysRadialFieldModifier_LoadBinary(NiPSysRadialFieldModifier* self, NiStream& kStream)
 {
 	NiPSysFieldModifier_LoadBinary(self, &kStream);
-	StreamRead(&kStream, &self->radialType, 4);
+	StreamRead(&kStream, &self->m_fRadialType, 4);
 }
 }   // namespace ns_NiPSysRadialFieldModifier_LoadBinary
 
@@ -78,19 +78,19 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
 struct File {
     char unknown000[0x3a0];
-    Stream* stream;
+    Stream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x50.  src: reasoned name
 struct Record {
     char unknown000[0x50];
-    uint32_t value;
+    uint32_t m_fRadialType;
 
     void NiPSysRadialFieldModifier_SaveBinary(File* kStream);
 };
@@ -101,8 +101,8 @@ void NiPSysFieldModifier_SaveBinary(Record* record, File* file);
 void Record::NiPSysRadialFieldModifier_SaveBinary(File* kStream)
 {
     NiPSysFieldModifier_SaveBinary(this, kStream);
-    Stream* s = kStream->stream;
-    s->position += s->Read(&value, 4);
+    Stream* s = kStream->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_fRadialType, 4);
 }
 
 // @f4 0x141c77260  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.cpp:274
@@ -130,11 +130,11 @@ struct NiObject;
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
-struct CloneMap {
+struct NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -142,41 +142,41 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
     void* pad00;
-    CloneMap cloneMap;  // +0x08
+    NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr cloneMap;  // +0x08
 };
 
 struct NiPSysRadialFieldModifier {
     char pad00[0x30];
-    NiObject* fieldObj; // +0x30
+    NiObject* m_pkFieldObj; // +0x30
 };
 
 void NiPSysRadialFieldModifier_ProcessClone(NiPSysRadialFieldModifier* self, NiCloningProcess& kCloning)
@@ -185,10 +185,10 @@ void NiPSysRadialFieldModifier_ProcessClone(NiPSysRadialFieldModifier* self, NiC
     NiObject* clone = 0;
     kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysRadialFieldModifier* dest = (NiPSysRadialFieldModifier*)clone;
-    if (self->fieldObj) {
+    if (self->m_pkFieldObj) {
         NiObject* fieldClone;
-        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
-        dest->fieldObj = cloned ? fieldClone : self->fieldObj;
+        bool cloned = kCloning.cloneMap.Lookup(self->m_pkFieldObj, fieldClone);
+        dest->m_pkFieldObj = cloned ? fieldClone : self->m_pkFieldObj;
     }
 }
 }   // namespace ns_NiPSysRadialFieldModifier_ProcessClone
@@ -224,10 +224,10 @@ public:
     NiPSysRadialFieldModifier();
     virtual ~NiPSysRadialFieldModifier();
 
-    uint32_t value;  // 50
+    uint32_t m_fRadialType;  // 50
 };
 
-NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() : value(0)
+NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() : m_fRadialType(0)
 {
 }
 }   // namespace ns_NiPSysRadialFieldModifier_ctor
@@ -283,24 +283,24 @@ const NiRTTI* NiPSysRadialFieldModifier::GetRTTI() const
 // @f4 0x141c77c00  gamebryo/corelibs/niparticle/NiPSysRadialFieldModifier.inl:21
 struct Cls {
     uint8_t unk00[0x50];
-    float value;
+    float m_fRadialType;
 };
 
 extern "C" float real_3f800000;
 
 extern "C" void NiPSysRadialFieldModifier_SetRadialType(Cls* self, float fRadialType)
 {
-    self->value = fRadialType;
+    self->m_fRadialType = fRadialType;
     float x = 0.0f;
     if (fRadialType >= 0.0f) {
         x = fRadialType;
     }
     float limit = real_3f800000;
-    self->value = x;
+    self->m_fRadialType = x;
     if (x > limit) {
-        self->value = limit;
+        self->m_fRadialType = limit;
     } else {
-        self->value = x;
+        self->m_fRadialType = x;
     }
 }
 

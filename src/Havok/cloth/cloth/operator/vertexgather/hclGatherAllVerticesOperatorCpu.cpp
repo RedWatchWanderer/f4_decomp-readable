@@ -88,34 +88,34 @@ extern "C" void hclBufferUsageTracker_flagVertexWritten(void* self, int a, int b
 
 struct Cls {
     uint8_t unk00[0x20];
-    int16_t* unk20;
-    int32_t unk28;
+    int16_t* m_vertexInputFromVertexOutput_m_data;
+    int32_t m_vertexInputFromVertexOutput_m_size;
     uint8_t unk2c[4];
-    int32_t unk30;
-    int32_t unk34;
-    uint8_t unk38;
+    int32_t m_inputBufferIdx;
+    int32_t m_outputBufferIdx;
+    uint8_t m_gatherNormals;
 };
 
 extern "C" void hclGatherAllVerticesOperator_getBufferUsage(Cls* self, void* arg)
 {
     int32_t i = 0;
-    if (self->unk28 <= 0) {
+    if (self->m_vertexInputFromVertexOutput_m_size <= 0) {
         return;
     }
     int32_t off = 0;
     do {
-        int32_t val = self->unk20[off];
+        int32_t val = self->m_vertexInputFromVertexOutput_m_data[off];
         if (val >= 0) {
-            hclBufferUsageTracker_flagVertexRead(arg, self->unk30, val, 0);
-            hclBufferUsageTracker_flagVertexWritten(arg, self->unk34, i, 0);
-            if (self->unk38 != 0) {
-                hclBufferUsageTracker_flagVertexRead(arg, self->unk30, val, 1);
-                hclBufferUsageTracker_flagVertexWritten(arg, self->unk34, i, 1);
+            hclBufferUsageTracker_flagVertexRead(arg, self->m_inputBufferIdx, val, 0);
+            hclBufferUsageTracker_flagVertexWritten(arg, self->m_outputBufferIdx, i, 0);
+            if (self->m_gatherNormals != 0) {
+                hclBufferUsageTracker_flagVertexRead(arg, self->m_inputBufferIdx, val, 1);
+                hclBufferUsageTracker_flagVertexWritten(arg, self->m_outputBufferIdx, i, 1);
             }
         }
         ++i;
         off += 1;
-    } while (i < self->unk28);
+    } while (i < self->m_vertexInputFromVertexOutput_m_size);
 }
 
 // @f4 0x141e25eb0  Havok/cloth/cloth/operator/vertexgather/hclGatherAllVerticesOperatorCpu.cpp:283
@@ -170,8 +170,8 @@ struct hkMonitorStream
 
 struct hclVectorBuffer
 {
-    void* m_data;
-    uint32_t m_numVectors;
+    void* m_bufferStart;
+    uint32_t m_numElements;
     uint32_t m_stride;
     uint32_t m_flags;
     uint32_t m_pad14;
@@ -199,11 +199,11 @@ class hclGatherAllVerticesOperator
 public:
     void* m_vtable;
     uint64_t m_refCountAndSize;
-    uint64_t m_operatorName;
+    uint64_t m_name;
     uint64_t m_operatorId;
-    void* m_vertexInputData;
-    uint32_t m_vertexInputSize;
-    uint32_t m_vertexInputCapacity;
+    void* m_vertexInputFromVertexOutput_m_data;
+    uint32_t m_vertexInputFromVertexOutput_m_size;
+    uint32_t m_vertexInputFromVertexOutput_m_capacityAndFlags;
     uint32_t m_inputBufferIdx;
     uint32_t m_outputBufferIdx;
     bool m_gatherNormals;          // 0x38
@@ -224,7 +224,7 @@ void hclGatherAllVerticesOperator::executeCpu(hclBuffer const& meshIn, hclBuffer
     hkMonitorStream* monitor = hkMonitorStream::getInstance();
     monitor->mark("TtGather All Vertices");
 
-    if (m_gatherNormals && meshIn.m_normals.m_data && meshOut.m_normals.m_data)
+    if (m_gatherNormals && meshIn.m_normals.m_bufferStart && meshOut.m_normals.m_bufferStart)
     {
         if ((meshIn.m_positions.m_flags & 1) && (meshIn.m_normals.m_flags & 1) &&
             (meshOut.m_positions.m_flags & 1) && (meshOut.m_normals.m_flags & 1))
@@ -329,10 +329,10 @@ void hclGatherAllVerticesOperator::_execute_simd_P(const hclBuffer& meshIn, cons
 namespace ns_hclGatherAllVerticesOperator_execute_simd_PN {
 struct hclVectorBuffer
 {
-    hkVector4f* uiUnknown00; // meaning unknown
-    hkUint32 uiUnknown08; // meaning unknown
-    hkUint8 uiUnknown0C; // meaning unknown
-    hkUint32 uiUnknown10; // meaning unknown
+    hkVector4f* m_bufferStart; // meaning unknown
+    hkUint32 m_numElements; // meaning unknown
+    hkUint8 m_stride; // meaning unknown
+    hkUint32 m_flags; // meaning unknown
 };
 
 struct hclTriangleBuffer
@@ -366,18 +366,18 @@ protected:
 void hclGatherAllVerticesOperator::_execute_simd_PN(const hclBuffer& meshIn, const hclBuffer& meshOut) const
 {
     const unsigned int count = m_vertexInputFromVertexOutput.getSize();
-    const hkVector4f* positions = meshIn.m_positions.uiUnknown00;
-    const hkVector4f* normals = meshIn.m_normals.uiUnknown00;
-    const hkUint8 positionStride = meshIn.m_positions.uiUnknown0C;
-    const hkUint8 normalStride = meshIn.m_normals.uiUnknown0C;
-    hkVector4f* outPositions = meshOut.m_positions.uiUnknown00;
-    hkVector4f* outNormals = meshOut.m_normals.uiUnknown00;
+    const hkVector4f* positions = meshIn.m_positions.m_bufferStart;
+    const hkVector4f* normals = meshIn.m_normals.m_bufferStart;
+    const hkUint8 positionStride = meshIn.m_positions.m_stride;
+    const hkUint8 normalStride = meshIn.m_normals.m_stride;
+    hkVector4f* outPositions = meshOut.m_positions.m_bufferStart;
+    hkVector4f* outNormals = meshOut.m_normals.m_bufferStart;
 
     hkMatrix4f transform;
     transform.setMulAffine(meshOut.m_meshFromWorld, meshIn.m_worldFromMesh);
 
-    const hkUint8 outPositionStride = meshOut.m_positions.uiUnknown0C;
-    const hkUint8 outNormalStride = meshOut.m_normals.uiUnknown0C;
+    const hkUint8 outPositionStride = meshOut.m_positions.m_stride;
+    const hkUint8 outNormalStride = meshOut.m_normals.m_stride;
     for (unsigned int i = 0; i < count; ++i)
     {
         const int vertex = m_vertexInputFromVertexOutput[i];
@@ -399,10 +399,10 @@ namespace ns_hclGatherAllVerticesOperator_execute_float_P {
 // Buffer member names below are inferred from setup and use.
 struct hclVectorBuffer
 {
-    hkVector4f* vectors;
-    hkUint32 numVectors;
-    hkUint8 strideBytes;
-    hkUint32 bufferFlags;
+    hkVector4f* m_bufferStart;
+    hkUint32 m_numElements;
+    hkUint8 m_stride;
+    hkUint32 m_flags;
 };
 
 struct hclTriangleBuffer
@@ -440,10 +440,10 @@ protected:
 void hclGatherAllVerticesOperator::_execute_float_P(const hclBuffer& meshIn, const hclBuffer& meshOut) const
 {
     const unsigned int count = m_vertexInputFromVertexOutput.getSize();
-    const hkUint8* inPositions = reinterpret_cast<const hkUint8*>(meshIn.m_positions.vectors);
-    const hkUint8 inStride = meshIn.m_positions.strideBytes;
-    hkUint8* outPositions = reinterpret_cast<hkUint8*>(meshOut.m_positions.vectors);
-    const hkUint8 outStride = meshOut.m_positions.strideBytes;
+    const hkUint8* inPositions = reinterpret_cast<const hkUint8*>(meshIn.m_positions.m_bufferStart);
+    const hkUint8 inStride = meshIn.m_positions.m_stride;
+    hkUint8* outPositions = reinterpret_cast<hkUint8*>(meshOut.m_positions.m_bufferStart);
+    const hkUint8 outStride = meshOut.m_positions.m_stride;
 
     hkMatrix4f transform;
     transform.setMulAffine(meshOut.m_meshFromWorld, meshIn.m_worldFromMesh);
@@ -537,7 +537,7 @@ struct hclOperator
 	void** pVtable;
 	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
-	Member10_Object k10;
+	Member10_Object m_name;
 	unsigned int m_type;
 };
 
@@ -548,7 +548,7 @@ hclOperator* hclOperator_ctor_hclOperatorType(hclOperator* apThis, unsigned int 
 {
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->pVtable = hclOperator_vftable;
-	hkStringPtr_ctor_char(&apThis->k10, 0);
+	hkStringPtr_ctor_char(&apThis->m_name, 0);
 	apThis->m_type = (unsigned int)type;
 	return apThis;
 }

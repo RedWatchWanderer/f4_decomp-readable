@@ -34,8 +34,8 @@ class TriShape;
 class BSTAlignedHeapArrayAllocatorBase {
 public:
   void Deallocate() throw();
-  void *data;
-  unsigned int capacity;
+  void *pBuffer;
+  unsigned int iAllocSize;
 };
 extern void BSTAlignedHeapArrayAllocatorBase_dtor(BSTAlignedHeapArrayAllocatorBase *self) throw();
 
@@ -43,7 +43,7 @@ struct CombinedElementArray {
   BSTAlignedHeapArrayAllocatorBase allocator;
   BSTArrayBase base;
   ~CombinedElementArray() throw() {
-    if (allocator.data) {
+    if (allocator.pBuffer) {
       allocator.Deallocate();
       base.size = 0;
     }
@@ -210,7 +210,7 @@ struct AlignedArray : BSTAlignedHeapArrayAllocator<16>, ResizableArrayBase
 struct BSFadeNode
 {
     uint8_t pad000[0x180];
-    AlignedArray items;  // 0x180
+    AlignedArray MergedGeomBounds;  // 0x180
 
     void BSFadeNode_SetMergedGeomBoundArrayAllocSize(uint32_t newSize);
 };
@@ -218,6 +218,6 @@ struct BSFadeNode
 // Resizes the element array.
 void BSFadeNode::BSFadeNode_SetMergedGeomBoundArrayAllocSize(uint32_t aSize)
 {
-    items.SetSize(aSize);
+    MergedGeomBounds.SetSize(aSize);
 }
 }   // namespace ns_BSFadeNode_SetMergedGeomBoundArrayAllocSize

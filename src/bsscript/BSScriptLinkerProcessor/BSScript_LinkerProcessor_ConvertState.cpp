@@ -255,11 +255,11 @@ namespace BSScript
 
     struct ConvertFunctionLambda
     {
-        LinkerProcessor* pThis;
-        UnlinkedTypes::Object& rUnlinkedClass;
-        const BSFixedString& rStateName;
-        Internal::LinkedType& rLinkerOutput;
-        bool& rFuncsValid;
+        LinkerProcessor* __this;
+        UnlinkedTypes::Object& aUnlinkedClass;
+        const BSFixedString& asStateName;
+        Internal::LinkedType& arLinkerOutput;
+        bool& bfuncsValid;
     };
 
     class LinkerProcessor : public IObjectProcessor

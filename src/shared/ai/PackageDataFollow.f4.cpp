@@ -15,11 +15,11 @@ class TESFollowPackageData : public TESPackageData {
 public:
     virtual ~TESFollowPackageData();
 
-    PackageLocation* owned;
+    PackageLocation* pStartLocation;
 };
 
 // src: RTTI (TESFollowPackageData vtable, then the TESPackageData base's)
 TESFollowPackageData::~TESFollowPackageData()
 {
-    delete owned;
+    delete pStartLocation;
 }

@@ -98,7 +98,7 @@ namespace BGSWaterCollisionManager
 class bhkWorld
 {
 public:
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058;
+    uint64_t unk000, unk008, spTaskQueue, StepListenerA_pBuffer, unk020, unk028, spBehaviorInterface, CharProxyManagerLock, CharRigidBodyManagerLock, StepListenerALock, unk050, unk058;
     hknpBSWorld* GetWorldNP() const { return spWorldNP; }
     hknpBSWorld* spWorldNP;
 };
@@ -194,14 +194,14 @@ public:
     virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled(bool bAppCulled);
     void Update(NiUpdateData& kUpdateData);
-    uint64_t unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068;
+    uint64_t m_kName, m_spControllers, pExtra, m_pkParent, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068;
     NiTransform m_kWorld;
     const NiTransform& GetWorldTransform() const { return m_kWorld; }
     const NiPoint3& GetWorldTranslate() const { return GetWorldTransform().m_Translate; }
     const NiMatrix3& GetWorldRotate() const { return GetWorldTransform().m_Rotate; }
     const NiBound& GetWorldBound() const { return m_kWorldBound; }
     NiBound m_kWorldBound;
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
+    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, m_spCollisionObject, m_uFlags, uiUserData, unk118;
 };
 
 class BSTriShape : public NiAVObject
@@ -212,11 +212,11 @@ class NiNode : public NiAVObject
 {
 public:
     uint64_t unk120;
-    NiAVObject** pChildren;
+    NiAVObject** m_kChildren_m_pBase;
     uint16_t m_kChildren_m_usMaxSize;
-    unsigned short usChildCount;
-    unsigned int GetArrayCount() const { return usChildCount; }
-    NiAVObject* GetChildUnchecked(unsigned int uiIndex) const { return pChildren[uiIndex]; }
+    unsigned short m_kChildren_m_usSize;
+    unsigned int GetArrayCount() const { return m_kChildren_m_usSize; }
+    NiAVObject* GetChildUnchecked(unsigned int uiIndex) const { return m_kChildren_m_pBase[uiIndex]; }
     NiAVObject* GetAt(unsigned int uiIndex) const { if (GetArrayCount() > uiIndex) return GetChildUnchecked(uiIndex); return 0; }
 };
 
@@ -385,9 +385,9 @@ public:
     ExtraDataList* GetExtraList() const { return spExtraList.get(); }
     void InitHavokForWaterfall();
 
-    uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0;
+    uint64_t SourceFiles, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, mLock, pSinksA_pBuffer, unk070, unk078, pPendingRegistersA_pBuffer, unk088, unk090, pPendingUnregistersA_pBuffer, unk0a0, unk0a8, unk0b0;
     TESObjectCELL* pParentCell;
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
+    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, data_pObjectReference, unk0e8, pLoadedData, pInventoryList;
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
     unsigned short usRefScale;
     unsigned char eModelState;
@@ -448,9 +448,9 @@ namespace
     class CurrentPlaneCollector : public BSTArray<NiAVObject*, BSScrapArrayAllocator>
     {
     public:
-        explicit CurrentPlaneCollector(NiAVObject* p3D) : sp3D(p3D) {}
-        NiAVObject* GetRoot() const { return sp3D; }
-        NiPointer<NiAVObject> sp3D;
+        explicit CurrentPlaneCollector(NiAVObject* p3D) : spRoot(p3D) {}
+        NiAVObject* GetRoot() const { return spRoot; }
+        NiPointer<NiAVObject> spRoot;
     };
 
     // Closure capture for the collision object traversal callback.

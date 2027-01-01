@@ -43,8 +43,8 @@ namespace
 	class hknpVelocityAccumulator
 	{
 	public:
-		hkVector4f m_linearVelocity;
-		hkVector4f m_angularVelocity;
+		hkVector4f m_linearVel;
+		hkVector4f m_angularVel;
 		hkVector4f m_invMasses;
 	};
 }
@@ -209,7 +209,7 @@ inline void _solve(const hkSymmetricMatrix3f& K, hkVector4fParameter b, hkVector
 
 inline void applyLocalAngularImpulse(hknpVelocityAccumulator* acc, hkVector4fParameter impulse)
 {
-	acc->m_angularVelocity.addMul(impulse, acc->m_invMasses);
+	acc->m_angularVel.addMul(impulse, acc->m_invMasses);
 }
 
 static inline void composePivotA(hkQuaternionfParameter rotation, hkQuaternionfParameter q1, hkQuaternionf& out)

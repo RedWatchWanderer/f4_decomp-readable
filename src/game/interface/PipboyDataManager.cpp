@@ -36,14 +36,14 @@ void BSResource_Streamer_RescheduleEntry_NiNode(char* manager, void* form, int h
 
 class FormHandle {
 public:
-    int handle;
+    int aeNewPriority;
     bool PipboyDataManager_lambda_3917b636_operator_call(layout::BSResource_RHandleType_Entry_NiNode* formOut);
 };
 
 bool FormHandle::PipboyDataManager_lambda_3917b636_operator_call(layout::BSResource_RHandleType_Entry_NiNode* aHandle) {
     void* form = aHandle->pEntry;
     if (form) {
-        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, form, handle);
+        BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, form, aeNewPriority);
     }
     return false;
 }
@@ -128,18 +128,18 @@ struct PipboyDataManager
 {
     void* unk000;                // 000
     PipboyObject RootObject;             // 008
-    uint64_t section0[0x27];     // 0A0
-    uint64_t section1[0x15];     // 1D8
-    uint64_t section2[0x1b];     // 280
-    uint64_t section3[0x33];     // 358
-    uint64_t section4[0x1d];     // 4F0
-    uint64_t section5[0x28];     // 5D8
-    uint64_t section6[0x1b];     // 718
-    uint64_t section7[0x47];     // 7F0
-    uint64_t section8[0x16];     // A28
-    uint64_t section9[0x21];     // AD8
-    uint64_t section10[0x1c];    // BE0
-    void* sections[11];          // CC0
+    uint64_t StatsData[0x27];     // 0A0
+    uint64_t SpecialData[0x15];     // 1D8
+    uint64_t PerksData[0x1b];     // 280
+    uint64_t InventoryData[0x33];     // 358
+    uint64_t QuestData[0x1d];     // 4F0
+    uint64_t WorkshopData[0x28];     // 5D8
+    uint64_t LogData[0x1b];     // 718
+    uint64_t MapData[0x47];     // 7F0
+    uint64_t RadioData[0x16];     // A28
+    uint64_t PlayerInfoData[0x21];     // AD8
+    uint64_t StatusData[0x1c];    // BE0
+    void* DataGroups[11];          // CC0
     PipboyThrottleManager ThrottleManager;    // D18
 };
 
@@ -201,30 +201,30 @@ PipboyDataManager* PipboyDataManager_ctor(PipboyDataManager* manager)
     BSTSingletonSDMBase_pinstanceS_PipboyDataManager = manager;
     PipboyObject_ctor(&manager->RootObject, 0);
 
-    PipboyStatsData_ctor(manager->section0, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_StatsObjectKeySC));
-    PipboySpecialData_ctor(manager->section1, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_SpecialObjectKeySC));
-    PipboyPerksData_ctor(manager->section2, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_PerksObjectKeySC));
-    PipboyInventoryData_ctor(manager->section3, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_PlayerInventoryObjectKeySC));
-    PipboyQuestData_ctor(manager->section4, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_QuestObjectKeySC));
-    PipboyWorkshopData_ctor(manager->section5, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_WorkshopObjectKeySC));
-    PipboyLogData_ctor(manager->section6, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_LogObjectKeySC));
-    PipboyMapData_ctor(manager->section7, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_MapObjectKeySC));
-    PipboyRadioData_ctor(manager->section8, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_RadioObjectKeySC));
-    PipboyPlayerInfoData_ctor(manager->section9, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_PlayerInfoObjectKeySC));
-    PipboyStatusData_ctor(manager->section10, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_StatusObjectKeySC));
+    PipboyStatsData_ctor(manager->StatsData, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_StatsObjectKeySC));
+    PipboySpecialData_ctor(manager->SpecialData, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_SpecialObjectKeySC));
+    PipboyPerksData_ctor(manager->PerksData, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_PerksObjectKeySC));
+    PipboyInventoryData_ctor(manager->InventoryData, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_PlayerInventoryObjectKeySC));
+    PipboyQuestData_ctor(manager->QuestData, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_QuestObjectKeySC));
+    PipboyWorkshopData_ctor(manager->WorkshopData, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_WorkshopObjectKeySC));
+    PipboyLogData_ctor(manager->LogData, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_LogObjectKeySC));
+    PipboyMapData_ctor(manager->MapData, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_MapObjectKeySC));
+    PipboyRadioData_ctor(manager->RadioData, &manager->ThrottleManager, AddArray(manager, &PipboyDataManager_RadioObjectKeySC));
+    PipboyPlayerInfoData_ctor(manager->PlayerInfoData, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_PlayerInfoObjectKeySC));
+    PipboyStatusData_ctor(manager->StatusData, &manager->ThrottleManager, AddObject(manager, &PipboyDataManager_StatusObjectKeySC));
     PipboyThrottleManager_ctor(&manager->ThrottleManager);
 
-    manager->sections[0] = manager->section0;
-    manager->sections[1] = manager->section1;
-    manager->sections[2] = manager->section2;
-    manager->sections[3] = manager->section3;
-    manager->sections[4] = manager->section4;
-    manager->sections[5] = manager->section5;
-    manager->sections[6] = manager->section6;
-    manager->sections[7] = manager->section7;
-    manager->sections[8] = manager->section8;
-    manager->sections[9] = manager->section9;
-    manager->sections[10] = manager->section10;
+    manager->DataGroups[0] = manager->StatsData;
+    manager->DataGroups[1] = manager->SpecialData;
+    manager->DataGroups[2] = manager->PerksData;
+    manager->DataGroups[3] = manager->InventoryData;
+    manager->DataGroups[4] = manager->QuestData;
+    manager->DataGroups[5] = manager->WorkshopData;
+    manager->DataGroups[6] = manager->LogData;
+    manager->DataGroups[7] = manager->MapData;
+    manager->DataGroups[8] = manager->RadioData;
+    manager->DataGroups[9] = manager->PlayerInfoData;
+    manager->DataGroups[10] = manager->StatusData;
     return manager;
 }
 }   // namespace ns_PipboyDataManager_ctor
@@ -388,8 +388,8 @@ struct PipboyDataManager
     uint8_t m_unknown000[8];
     PipboyObject RootObject;                                // +0x008
     uint8_t m_unknown010[0xbe0 - 0x10];         // +0x010
-    uint8_t m_subBe0[0xcc0 - 0xbe0];            // +0xbe0
-    void* m_apSlots[11];                        // +0xcc0
+    uint8_t StatusData[0xcc0 - 0xbe0];            // +0xbe0
+    void* DataGroups[11];                        // +0xcc0
     uint8_t m_subD18[8];                        // +0xd18
     void Update();
 };
@@ -408,21 +408,21 @@ extern "C" void PipboyThrottleManager_Update(void* object);
 void PipboyDataManager::Update()
 {
     for (int i = 0; i < 11; ++i)
-        PipboyDataGroup_LockDataGroup(m_apSlots[i]);
+        PipboyDataGroup_LockDataGroup(DataGroups[i]);
 
     UI_BeginMenuStateChange(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
-    PipboyStatusData_Update(m_subBe0);
+    PipboyStatusData_Update(StatusData);
     PipboyThrottleManager_Update(m_subD18);
 
     for (int i = 0; i < 11; ++i)
-        PipboyDataGroup_DispatchChanges(m_apSlots[i]);
+        PipboyDataGroup_DispatchChanges(DataGroups[i]);
 
     ((Sub8Vtbl*)RootObject.m_pVtbl)->m_pfn8(&RootObject);
 
     UI_EndMenuStateChange(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 
     for (int i = 0; i < 11; ++i)
-        PipboyDataGroup_UnlockDataGroup(m_apSlots[i]);
+        PipboyDataGroup_UnlockDataGroup(DataGroups[i]);
 }
 }   // namespace ns_PipboyDataManager_Update
 
@@ -510,7 +510,7 @@ struct PipboyDataGroup
 struct PipboyDataManager
 {
     uint8_t unknown000[0xcc0];
-    PipboyDataGroup* unknowncc0[0xb];
+    PipboyDataGroup* DataGroups[0xb];
     void RegisterSink(uint64_t context, int index);
 };
 
@@ -519,7 +519,7 @@ void BSTEventSource_PipboyValueChangedEvent_RegisterSink(uint8_t* field);
 void PipboyDataManager::RegisterSink(uint64_t rSink, int aeGroup)
 {
     if (aeGroup < ::PipboyDataManager::DATA_GROUP_COUNT)
-        BSTEventSource_PipboyValueChangedEvent_RegisterSink(&unknowncc0[aeGroup]->unknown008);
+        BSTEventSource_PipboyValueChangedEvent_RegisterSink(&DataGroups[aeGroup]->unknown008);
 }
 }   // namespace ns_PipboyDataManager_RegisterSink
 
@@ -534,7 +534,7 @@ struct PipboyDataGroup
 struct PipboyDataManager
 {
     uint8_t unknown000[0xcc0];
-    PipboyDataGroup* unknowncc0[0xb];
+    PipboyDataGroup* DataGroups[0xb];
     void UnregisterSink(uint64_t context, int index);
 };
 
@@ -543,7 +543,7 @@ void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(uint8_t* field);
 void PipboyDataManager::UnregisterSink(uint64_t rSink, int aeGroup)
 {
     if (aeGroup < ::PipboyDataManager::DATA_GROUP_COUNT)
-        BSTEventSource_PipboyValueChangedEvent_UnregisterSink(&unknowncc0[aeGroup]->unknown008);
+        BSTEventSource_PipboyValueChangedEvent_UnregisterSink(&DataGroups[aeGroup]->unknown008);
 }
 }   // namespace ns_PipboyDataManager_UnregisterSink
 
@@ -579,129 +579,129 @@ public:
 	void PipboyDataManager_SerializeChanges(void* a_request, bool a_flag);
 
 	uint64_t unk010;  // 010
-	uint64_t unk018;  // 018
+	uint64_t RootObject_pParentValue;  // 018
 	uint64_t unk020;  // 020
 	uint64_t unk028;  // 028
 	uint64_t unk030;  // 030
-	uint64_t unk038;  // 038
+	uint64_t RootObject_MemberMap_pTerminator;  // 038
 	uint64_t unk040;  // 040
-	uint64_t unk048;  // 048
+	uint64_t RootObject_MemberMap_pTable;  // 048
 	uint64_t unk050;  // 050
 	uint64_t unk058;  // 058
 	uint64_t unk060;  // 060
-	uint64_t unk068;  // 068
+	uint64_t RootObject_AddedMemberIds_pTerminator;  // 068
 	uint64_t unk070;  // 070
-	uint64_t unk078;  // 078
-	uint64_t unk080;  // 080
+	uint64_t RootObject_AddedMemberIds_pTable;  // 078
+	uint64_t RootObject_RemovedMemberIds_pBuffer;  // 080
 	uint64_t unk088;  // 088
 	uint64_t unk090;  // 090
 	uint64_t unk098;  // 098
 	uint64_t unk0A0;  // 0A0
-	uint64_t unk0A8;  // 0A8
-	uint64_t unk0B0;  // 0B0
+	uint64_t StatsData_mLock;  // 0A8
+	uint64_t StatsData_pSinksA_pBuffer;  // 0B0
 	uint64_t unk0B8;  // 0B8
 	uint64_t unk0C0;  // 0C0
-	uint64_t unk0C8;  // 0C8
+	uint64_t StatsData_pPendingRegistersA_pBuffer;  // 0C8
 	uint64_t unk0D0;  // 0D0
 	uint64_t unk0D8;  // 0D8
-	uint64_t unk0E0;  // 0E0
+	uint64_t StatsData_pPendingUnregistersA_pBuffer;  // 0E0
 	uint64_t unk0E8;  // 0E8
 	uint64_t unk0F0;  // 0F0
 	uint64_t unk0F8;  // 0F8
-	uint64_t unk100;  // 100
+	uint64_t StatsData_PipboyDataMutex_CriticalSection_DebugInfo;  // 100
 	uint64_t unk108;  // 108
-	uint64_t unk110;  // 110
-	uint64_t unk118;  // 118
-	uint64_t unk120;  // 120
-	uint64_t unk128;  // 128
-	uint64_t unk130;  // 130
+	uint64_t StatsData_PipboyDataMutex_CriticalSection_OwningThread;  // 110
+	uint64_t StatsData_PipboyDataMutex_CriticalSection_LockSemaphore;  // 118
+	uint64_t StatsData_PipboyDataMutex_CriticalSection_SpinCount;  // 120
+	uint64_t StatsData_rThrottleManager;  // 128
+	uint64_t StatsData_rRootValue;  // 130
 	uint64_t unk138;  // 138
 	uint64_t unk140;  // 140
 	uint64_t unk148;  // 148
 	uint64_t unk150;  // 150
 	uint64_t unk158;  // 158
 	uint64_t unk160;  // 160
-	uint64_t unk168;  // 168
-	uint64_t unk170;  // 170
+	uint64_t StatsData_rPlayerStatsObject;  // 168
+	uint64_t StatsData_pActiveEffectsArray;  // 170
 	uint64_t unk178;  // 178
 	uint64_t unk180;  // 180
 	uint64_t unk188;  // 188
-	uint64_t unk190;  // 190
+	uint64_t StatsData_ActiveEffectsMap_pTerminator;  // 190
 	uint64_t unk198;  // 198
-	uint64_t unk1A0;  // 1A0
+	uint64_t StatsData_ActiveEffectsMap_pTable;  // 1A0
 	uint64_t unk1A8;  // 1A8
 	uint64_t unk1B0;  // 1B0
 	uint64_t unk1B8;  // 1B8
-	uint64_t unk1C0;  // 1C0
+	uint64_t StatsData_ActiveEffectEntriesMap_pTerminator;  // 1C0
 	uint64_t unk1C8;  // 1C8
-	uint64_t unk1D0;  // 1D0
+	uint64_t StatsData_ActiveEffectEntriesMap_pTable;  // 1D0
 	uint64_t unk1D8;  // 1D8
-	uint64_t unk1E0;  // 1E0
-	uint64_t unk1E8;  // 1E8
+	uint64_t SpecialData_mLock;  // 1E0
+	uint64_t SpecialData_pSinksA_pBuffer;  // 1E8
 	uint64_t unk1F0;  // 1F0
 	uint64_t unk1F8;  // 1F8
-	uint64_t unk200;  // 200
+	uint64_t SpecialData_pPendingRegistersA_pBuffer;  // 200
 	uint64_t unk208;  // 208
 	uint64_t unk210;  // 210
-	uint64_t unk218;  // 218
+	uint64_t SpecialData_pPendingUnregistersA_pBuffer;  // 218
 	uint64_t unk220;  // 220
 	uint64_t unk228;  // 228
 	uint64_t unk230;  // 230
-	uint64_t unk238;  // 238
+	uint64_t SpecialData_PipboyDataMutex_CriticalSection_DebugInfo;  // 238
 	uint64_t unk240;  // 240
-	uint64_t unk248;  // 248
-	uint64_t unk250;  // 250
-	uint64_t unk258;  // 258
-	uint64_t unk260;  // 260
-	uint64_t unk268;  // 268
+	uint64_t SpecialData_PipboyDataMutex_CriticalSection_OwningThread;  // 248
+	uint64_t SpecialData_PipboyDataMutex_CriticalSection_LockSemaphore;  // 250
+	uint64_t SpecialData_PipboyDataMutex_CriticalSection_SpinCount;  // 258
+	uint64_t SpecialData_rThrottleManager;  // 260
+	uint64_t SpecialData_rRootValue;  // 268
 	uint64_t unk270;  // 270
-	uint64_t unk278;  // 278
+	uint64_t SpecialData_rSpecialsArray;  // 278
 	uint64_t unk280;  // 280
-	uint64_t unk288;  // 288
-	uint64_t unk290;  // 290
+	uint64_t PerksData_mLock;  // 288
+	uint64_t PerksData_pSinksA_pBuffer;  // 290
 	uint64_t unk298;  // 298
 	uint64_t unk2A0;  // 2A0
-	uint64_t unk2A8;  // 2A8
+	uint64_t PerksData_pPendingRegistersA_pBuffer;  // 2A8
 	uint64_t unk2B0;  // 2B0
 	uint64_t unk2B8;  // 2B8
-	uint64_t unk2C0;  // 2C0
+	uint64_t PerksData_pPendingUnregistersA_pBuffer;  // 2C0
 	uint64_t unk2C8;  // 2C8
 	uint64_t unk2D0;  // 2D0
 	uint64_t unk2D8;  // 2D8
-	uint64_t unk2E0;  // 2E0
+	uint64_t PerksData_PipboyDataMutex_CriticalSection_DebugInfo;  // 2E0
 	uint64_t unk2E8;  // 2E8
-	uint64_t unk2F0;  // 2F0
-	uint64_t unk2F8;  // 2F8
-	uint64_t unk300;  // 300
-	uint64_t unk308;  // 308
-	uint64_t unk310;  // 310
+	uint64_t PerksData_PipboyDataMutex_CriticalSection_OwningThread;  // 2F0
+	uint64_t PerksData_PipboyDataMutex_CriticalSection_LockSemaphore;  // 2F8
+	uint64_t PerksData_PipboyDataMutex_CriticalSection_SpinCount;  // 300
+	uint64_t PerksData_rThrottleManager;  // 308
+	uint64_t PerksData_rRootValue;  // 310
 	uint64_t unk318;  // 318
-	uint64_t unk320;  // 320
-	uint64_t unk328;  // 328
+	uint64_t PerksData_rPerkChains;  // 320
+	uint64_t PerksData_PerkChainRoots_pBuffer;  // 328
 	uint64_t unk330;  // 330
 	uint64_t unk338;  // 338
-	uint64_t unk340;  // 340
+	uint64_t PerksData_PerksArray_pBuffer;  // 340
 	uint64_t unk348;  // 348
 	uint64_t unk350;  // 350
 	uint64_t unk358;  // 358
-	uint64_t unk360;  // 360
-	uint64_t unk368;  // 368
+	uint64_t InventoryData_mLock;  // 360
+	uint64_t InventoryData_pSinksA_pBuffer;  // 368
 	uint64_t unk370;  // 370
 	uint64_t unk378;  // 378
-	uint64_t unk380;  // 380
+	uint64_t InventoryData_pPendingRegistersA_pBuffer;  // 380
 	uint64_t unk388;  // 388
 	uint64_t unk390;  // 390
-	uint64_t unk398;  // 398
+	uint64_t InventoryData_pPendingUnregistersA_pBuffer;  // 398
 	uint64_t unk3A0;  // 3A0
 	uint64_t unk3A8;  // 3A8
 	uint64_t unk3B0;  // 3B0
-	uint64_t unk3B8;  // 3B8
+	uint64_t InventoryData_PipboyDataMutex_CriticalSection_DebugInfo;  // 3B8
 	uint64_t unk3C0;  // 3C0
-	uint64_t unk3C8;  // 3C8
-	uint64_t unk3D0;  // 3D0
-	uint64_t unk3D8;  // 3D8
-	uint64_t unk3E0;  // 3E0
-	uint64_t unk3E8;  // 3E8
+	uint64_t InventoryData_PipboyDataMutex_CriticalSection_OwningThread;  // 3C8
+	uint64_t InventoryData_PipboyDataMutex_CriticalSection_LockSemaphore;  // 3D0
+	uint64_t InventoryData_PipboyDataMutex_CriticalSection_SpinCount;  // 3D8
+	uint64_t InventoryData_rThrottleManager;  // 3E0
+	uint64_t InventoryData_rRootValue;  // 3E8
 	uint64_t unk3F0;  // 3F0
 	uint64_t unk3F8;  // 3F8
 	uint64_t unk400;  // 400
@@ -712,143 +712,143 @@ public:
 	uint64_t unk428;  // 428
 	uint64_t unk430;  // 430
 	uint64_t unk438;  // 438
-	uint64_t unk440;  // 440
+	uint64_t InventoryData_rInventoryObject;  // 440
 	uint64_t unk448;  // 448
 	uint64_t unk450;  // 450
 	uint64_t unk458;  // 458
-	uint64_t unk460;  // 460
+	uint64_t InventoryData_ItemEntries_pTerminator;  // 460
 	uint64_t unk468;  // 468
-	uint64_t unk470;  // 470
+	uint64_t InventoryData_ItemEntries_pTable;  // 470
 	uint64_t unk478;  // 478
 	uint64_t unk480;  // 480
 	uint64_t unk488;  // 488
-	uint64_t unk490;  // 490
+	uint64_t InventoryData_InvComponents_pTerminator;  // 490
 	uint64_t unk498;  // 498
-	uint64_t unk4A0;  // 4A0
-	uint64_t unk4A8;  // 4A8
+	uint64_t InventoryData_InvComponents_pTable;  // 4A0
+	uint64_t InventoryData_SortedItems_pBuffer;  // 4A8
 	uint64_t unk4B0;  // 4B0
 	uint64_t unk4B8;  // 4B8
 	uint64_t unk4C0;  // 4C0
 	uint64_t unk4C8;  // 4C8
 	uint64_t unk4D0;  // 4D0
-	uint64_t unk4D8;  // 4D8
+	uint64_t InventoryData_QueuedRepopulateCategories_pTerminator;  // 4D8
 	uint64_t unk4E0;  // 4E0
-	uint64_t unk4E8;  // 4E8
+	uint64_t InventoryData_QueuedRepopulateCategories_pTable;  // 4E8
 	uint64_t unk4F0;  // 4F0
-	uint64_t unk4F8;  // 4F8
-	uint64_t unk500;  // 500
+	uint64_t QuestData_mLock;  // 4F8
+	uint64_t QuestData_pSinksA_pBuffer;  // 500
 	uint64_t unk508;  // 508
 	uint64_t unk510;  // 510
-	uint64_t unk518;  // 518
+	uint64_t QuestData_pPendingRegistersA_pBuffer;  // 518
 	uint64_t unk520;  // 520
 	uint64_t unk528;  // 528
-	uint64_t unk530;  // 530
+	uint64_t QuestData_pPendingUnregistersA_pBuffer;  // 530
 	uint64_t unk538;  // 538
 	uint64_t unk540;  // 540
 	uint64_t unk548;  // 548
-	uint64_t unk550;  // 550
+	uint64_t QuestData_PipboyDataMutex_CriticalSection_DebugInfo;  // 550
 	uint64_t unk558;  // 558
-	uint64_t unk560;  // 560
-	uint64_t unk568;  // 568
-	uint64_t unk570;  // 570
-	uint64_t unk578;  // 578
-	uint64_t unk580;  // 580
+	uint64_t QuestData_PipboyDataMutex_CriticalSection_OwningThread;  // 560
+	uint64_t QuestData_PipboyDataMutex_CriticalSection_LockSemaphore;  // 568
+	uint64_t QuestData_PipboyDataMutex_CriticalSection_SpinCount;  // 570
+	uint64_t QuestData_rThrottleManager;  // 578
+	uint64_t QuestData_rRootValue;  // 580
 	uint64_t unk588;  // 588
 	uint64_t unk590;  // 590
 	uint64_t unk598;  // 598
-	uint64_t unk5A0;  // 5A0
+	uint64_t QuestData_rQuestArray;  // 5A0
 	uint64_t unk5A8;  // 5A8
 	uint64_t unk5B0;  // 5B0
 	uint64_t unk5B8;  // 5B8
-	uint64_t unk5C0;  // 5C0
+	uint64_t QuestData_ObjectivesByQuest_pTerminator;  // 5C0
 	uint64_t unk5C8;  // 5C8
-	uint64_t unk5D0;  // 5D0
+	uint64_t QuestData_ObjectivesByQuest_pTable;  // 5D0
 	uint64_t unk5D8;  // 5D8
-	uint64_t unk5E0;  // 5E0
-	uint64_t unk5E8;  // 5E8
+	uint64_t WorkshopData_mLock;  // 5E0
+	uint64_t WorkshopData_pSinksA_pBuffer;  // 5E8
 	uint64_t unk5F0;  // 5F0
 	uint64_t unk5F8;  // 5F8
-	uint64_t unk600;  // 600
+	uint64_t WorkshopData_pPendingRegistersA_pBuffer;  // 600
 	uint64_t unk608;  // 608
 	uint64_t unk610;  // 610
-	uint64_t unk618;  // 618
+	uint64_t WorkshopData_pPendingUnregistersA_pBuffer;  // 618
 	uint64_t unk620;  // 620
 	uint64_t unk628;  // 628
 	uint64_t unk630;  // 630
-	uint64_t unk638;  // 638
+	uint64_t WorkshopData_PipboyDataMutex_CriticalSection_DebugInfo;  // 638
 	uint64_t unk640;  // 640
-	uint64_t unk648;  // 648
-	uint64_t unk650;  // 650
-	uint64_t unk658;  // 658
-	uint64_t unk660;  // 660
-	uint64_t unk668;  // 668
+	uint64_t WorkshopData_PipboyDataMutex_CriticalSection_OwningThread;  // 648
+	uint64_t WorkshopData_PipboyDataMutex_CriticalSection_LockSemaphore;  // 650
+	uint64_t WorkshopData_PipboyDataMutex_CriticalSection_SpinCount;  // 658
+	uint64_t WorkshopData_rThrottleManager;  // 660
+	uint64_t WorkshopData_rRootValue;  // 668
 	uint64_t unk670;  // 670
 	uint64_t unk678;  // 678
-	uint64_t unk680;  // 680
+	uint64_t WorkshopData_rWorkshopArray;  // 680
 	uint64_t unk688;  // 688
 	uint64_t unk690;  // 690
 	uint64_t unk698;  // 698
-	uint64_t unk6A0;  // 6A0
+	uint64_t WorkshopData_WorkshopMap_pTerminator;  // 6A0
 	uint64_t unk6A8;  // 6A8
-	uint64_t unk6B0;  // 6B0
+	uint64_t WorkshopData_WorkshopMap_pTable;  // 6B0
 	uint64_t unk6B8;  // 6B8
 	uint64_t unk6C0;  // 6C0
 	uint64_t unk6C8;  // 6C8
-	uint64_t unk6D0;  // 6D0
+	uint64_t WorkshopData_RatingUpdateFunctions_pTerminator;  // 6D0
 	uint64_t unk6D8;  // 6D8
-	uint64_t unk6E0;  // 6E0
+	uint64_t WorkshopData_RatingUpdateFunctions_pTable;  // 6E0
 	uint64_t unk6E8;  // 6E8
 	uint64_t unk6F0;  // 6F0
 	uint64_t unk6F8;  // 6F8
-	uint64_t unk700;  // 700
+	uint64_t WorkshopData_GetValueFunctions_pTerminator;  // 700
 	uint64_t unk708;  // 708
-	uint64_t unk710;  // 710
+	uint64_t WorkshopData_GetValueFunctions_pTable;  // 710
 	uint64_t unk718;  // 718
-	uint64_t unk720;  // 720
-	uint64_t unk728;  // 728
+	uint64_t LogData_mLock;  // 720
+	uint64_t LogData_pSinksA_pBuffer;  // 728
 	uint64_t unk730;  // 730
 	uint64_t unk738;  // 738
-	uint64_t unk740;  // 740
+	uint64_t LogData_pPendingRegistersA_pBuffer;  // 740
 	uint64_t unk748;  // 748
 	uint64_t unk750;  // 750
-	uint64_t unk758;  // 758
+	uint64_t LogData_pPendingUnregistersA_pBuffer;  // 758
 	uint64_t unk760;  // 760
 	uint64_t unk768;  // 768
 	uint64_t unk770;  // 770
-	uint64_t unk778;  // 778
+	uint64_t LogData_PipboyDataMutex_CriticalSection_DebugInfo;  // 778
 	uint64_t unk780;  // 780
-	uint64_t unk788;  // 788
-	uint64_t unk790;  // 790
-	uint64_t unk798;  // 798
-	uint64_t unk7A0;  // 7A0
-	uint64_t unk7A8;  // 7A8
+	uint64_t LogData_PipboyDataMutex_CriticalSection_OwningThread;  // 788
+	uint64_t LogData_PipboyDataMutex_CriticalSection_LockSemaphore;  // 790
+	uint64_t LogData_PipboyDataMutex_CriticalSection_SpinCount;  // 798
+	uint64_t LogData_rThrottleManager;  // 7A0
+	uint64_t LogData_rRootValue;  // 7A8
 	uint64_t unk7B0;  // 7B0
-	uint64_t unk7B8;  // 7B8
+	uint64_t LogData_rStatTypeArray;  // 7B8
 	uint64_t unk7C0;  // 7C0
 	uint64_t unk7C8;  // 7C8
 	uint64_t unk7D0;  // 7D0
-	uint64_t unk7D8;  // 7D8
+	uint64_t LogData_StatMap_pTerminator;  // 7D8
 	uint64_t unk7E0;  // 7E0
-	uint64_t unk7E8;  // 7E8
+	uint64_t LogData_StatMap_pTable;  // 7E8
 	uint64_t unk7F0;  // 7F0
-	uint64_t unk7F8;  // 7F8
-	uint64_t unk800;  // 800
+	uint64_t MapData_mLock;  // 7F8
+	uint64_t MapData_pSinksA_pBuffer;  // 800
 	uint64_t unk808;  // 808
 	uint64_t unk810;  // 810
-	uint64_t unk818;  // 818
+	uint64_t MapData_pPendingRegistersA_pBuffer;  // 818
 	uint64_t unk820;  // 820
 	uint64_t unk828;  // 828
-	uint64_t unk830;  // 830
+	uint64_t MapData_pPendingUnregistersA_pBuffer;  // 830
 	uint64_t unk838;  // 838
 	uint64_t unk840;  // 840
 	uint64_t unk848;  // 848
-	uint64_t unk850;  // 850
+	uint64_t MapData_PipboyDataMutex_CriticalSection_DebugInfo;  // 850
 	uint64_t unk858;  // 858
-	uint64_t unk860;  // 860
-	uint64_t unk868;  // 868
-	uint64_t unk870;  // 870
-	uint64_t unk878;  // 878
-	uint64_t unk880;  // 880
+	uint64_t MapData_PipboyDataMutex_CriticalSection_OwningThread;  // 860
+	uint64_t MapData_PipboyDataMutex_CriticalSection_LockSemaphore;  // 868
+	uint64_t MapData_PipboyDataMutex_CriticalSection_SpinCount;  // 870
+	uint64_t MapData_rThrottleManager;  // 878
+	uint64_t MapData_rRootValue;  // 880
 	uint64_t unk888;  // 888
 	uint64_t unk890;  // 890
 	uint64_t unk898;  // 898
@@ -859,89 +859,89 @@ public:
 	uint64_t unk8C0;  // 8C0
 	uint64_t unk8C8;  // 8C8
 	uint64_t unk8D0;  // 8D0
-	uint64_t unk8D8;  // 8D8
+	uint64_t MapData_rMapObject;  // 8D8
 	uint64_t unk8E0;  // 8E0
 	uint64_t unk8E8;  // 8E8
 	uint64_t unk8F0;  // 8F0
-	uint64_t unk8F8;  // 8F8
+	uint64_t MapData_TravelLocationsMarkers_pTerminator;  // 8F8
 	uint64_t unk900;  // 900
-	uint64_t unk908;  // 908
+	uint64_t MapData_TravelLocationsMarkers_pTable;  // 908
 	uint64_t unk910;  // 910
 	uint64_t unk918;  // 918
 	uint64_t unk920;  // 920
-	uint64_t unk928;  // 928
+	uint64_t MapData_TravelLocationRefrHandles_pTerminator;  // 928
 	uint64_t unk930;  // 930
-	uint64_t unk938;  // 938
-	uint64_t unk940;  // 940
+	uint64_t MapData_TravelLocationRefrHandles_pTable;  // 938
+	uint64_t MapData_DoorMarkers_pBuffer;  // 940
 	uint64_t unk948;  // 948
 	uint64_t unk950;  // 950
-	uint64_t unk958;  // 958
+	uint64_t MapData_DoorRefrHandles_pBuffer;  // 958
 	uint64_t unk960;  // 960
 	uint64_t unk968;  // 968
 	uint64_t unk970;  // 970
 	uint64_t unk978;  // 978
 	uint64_t unk980;  // 980
-	uint64_t unk988;  // 988
+	uint64_t MapData_LocalQuestMarkers_pTerminator;  // 988
 	uint64_t unk990;  // 990
-	uint64_t unk998;  // 998
+	uint64_t MapData_LocalQuestMarkers_pTable;  // 998
 	uint64_t unk9A0;  // 9A0
 	uint64_t unk9A8;  // 9A8
 	uint64_t unk9B0;  // 9B0
-	uint64_t unk9B8;  // 9B8
+	uint64_t MapData_WorldQuestMarkers_pTerminator;  // 9B8
 	uint64_t unk9C0;  // 9C0
-	uint64_t unk9C8;  // 9C8
+	uint64_t MapData_WorldQuestMarkers_pTable;  // 9C8
 	uint64_t unk9D0;  // 9D0
 	uint64_t unk9D8;  // 9D8
 	uint64_t unk9E0;  // 9E0
-	uint64_t unk9E8;  // 9E8
-	uint64_t unk9F0;  // 9F0
-	uint64_t unk9F8;  // 9F8
-	uint64_t unkA00;  // A00
-	uint64_t unkA08;  // A08
-	uint64_t unkA10;  // A10
-	uint64_t unkA18;  // A18
-	uint64_t unkA20;  // A20
+	uint64_t MapData_pLocalPlayerMarker;  // 9E8
+	uint64_t MapData_pWorldPlayerMarker;  // 9F0
+	uint64_t MapData_pLocalCustomMarker;  // 9F8
+	uint64_t MapData_pWorldCustomMarker;  // A00
+	uint64_t MapData_pLocalPowerArmorMarker;  // A08
+	uint64_t MapData_pWorldPowerArmorMarker;  // A10
+	uint64_t MapData_pWorldMapExtents;  // A18
+	uint64_t MapData_pLocalMapExtents;  // A20
 	uint64_t unkA28;  // A28
-	uint64_t unkA30;  // A30
-	uint64_t unkA38;  // A38
+	uint64_t RadioData_mLock;  // A30
+	uint64_t RadioData_pSinksA_pBuffer;  // A38
 	uint64_t unkA40;  // A40
 	uint64_t unkA48;  // A48
-	uint64_t unkA50;  // A50
+	uint64_t RadioData_pPendingRegistersA_pBuffer;  // A50
 	uint64_t unkA58;  // A58
 	uint64_t unkA60;  // A60
-	uint64_t unkA68;  // A68
+	uint64_t RadioData_pPendingUnregistersA_pBuffer;  // A68
 	uint64_t unkA70;  // A70
 	uint64_t unkA78;  // A78
 	uint64_t unkA80;  // A80
-	uint64_t unkA88;  // A88
+	uint64_t RadioData_PipboyDataMutex_CriticalSection_DebugInfo;  // A88
 	uint64_t unkA90;  // A90
-	uint64_t unkA98;  // A98
-	uint64_t unkAA0;  // AA0
-	uint64_t unkAA8;  // AA8
-	uint64_t unkAB0;  // AB0
-	uint64_t unkAB8;  // AB8
+	uint64_t RadioData_PipboyDataMutex_CriticalSection_OwningThread;  // A98
+	uint64_t RadioData_PipboyDataMutex_CriticalSection_LockSemaphore;  // AA0
+	uint64_t RadioData_PipboyDataMutex_CriticalSection_SpinCount;  // AA8
+	uint64_t RadioData_rThrottleManager;  // AB0
+	uint64_t RadioData_rRootValue;  // AB8
 	uint64_t unkAC0;  // AC0
 	uint64_t unkAC8;  // AC8
-	uint64_t unkAD0;  // AD0
+	uint64_t RadioData_rRadioStations;  // AD0
 	uint64_t unkAD8;  // AD8
-	uint64_t unkAE0;  // AE0
-	uint64_t unkAE8;  // AE8
+	uint64_t PlayerInfoData_mLock;  // AE0
+	uint64_t PlayerInfoData_pSinksA_pBuffer;  // AE8
 	uint64_t unkAF0;  // AF0
 	uint64_t unkAF8;  // AF8
-	uint64_t unkB00;  // B00
+	uint64_t PlayerInfoData_pPendingRegistersA_pBuffer;  // B00
 	uint64_t unkB08;  // B08
 	uint64_t unkB10;  // B10
-	uint64_t unkB18;  // B18
+	uint64_t PlayerInfoData_pPendingUnregistersA_pBuffer;  // B18
 	uint64_t unkB20;  // B20
 	uint64_t unkB28;  // B28
 	uint64_t unkB30;  // B30
-	uint64_t unkB38;  // B38
+	uint64_t PlayerInfoData_PipboyDataMutex_CriticalSection_DebugInfo;  // B38
 	uint64_t unkB40;  // B40
-	uint64_t unkB48;  // B48
-	uint64_t unkB50;  // B50
-	uint64_t unkB58;  // B58
-	uint64_t unkB60;  // B60
-	uint64_t unkB68;  // B68
+	uint64_t PlayerInfoData_PipboyDataMutex_CriticalSection_OwningThread;  // B48
+	uint64_t PlayerInfoData_PipboyDataMutex_CriticalSection_LockSemaphore;  // B50
+	uint64_t PlayerInfoData_PipboyDataMutex_CriticalSection_SpinCount;  // B58
+	uint64_t PlayerInfoData_rThrottleManager;  // B60
+	uint64_t PlayerInfoData_rRootValue;  // B68
 	uint64_t unkB70;  // B70
 	uint64_t unkB78;  // B78
 	uint64_t unkB80;  // B80
@@ -955,26 +955,26 @@ public:
 	uint64_t unkBC0;  // BC0
 	uint64_t unkBC8;  // BC8
 	uint64_t unkBD0;  // BD0
-	uint64_t unkBD8;  // BD8
+	uint64_t PlayerInfoData_rPlayerInfoObject;  // BD8
 	uint64_t unkBE0;  // BE0
-	uint64_t unkBE8;  // BE8
-	uint64_t unkBF0;  // BF0
+	uint64_t StatusData_mLock;  // BE8
+	uint64_t StatusData_pSinksA_pBuffer;  // BF0
 	uint64_t unkBF8;  // BF8
 	uint64_t unkC00;  // C00
-	uint64_t unkC08;  // C08
+	uint64_t StatusData_pPendingRegistersA_pBuffer;  // C08
 	uint64_t unkC10;  // C10
 	uint64_t unkC18;  // C18
-	uint64_t unkC20;  // C20
+	uint64_t StatusData_pPendingUnregistersA_pBuffer;  // C20
 	uint64_t unkC28;  // C28
 	uint64_t unkC30;  // C30
 	uint64_t unkC38;  // C38
-	uint64_t unkC40;  // C40
+	uint64_t StatusData_PipboyDataMutex_CriticalSection_DebugInfo;  // C40
 	uint64_t unkC48;  // C48
-	uint64_t unkC50;  // C50
-	uint64_t unkC58;  // C58
-	uint64_t unkC60;  // C60
-	uint64_t unkC68;  // C68
-	uint64_t unkC70;  // C70
+	uint64_t StatusData_PipboyDataMutex_CriticalSection_OwningThread;  // C50
+	uint64_t StatusData_PipboyDataMutex_CriticalSection_LockSemaphore;  // C58
+	uint64_t StatusData_PipboyDataMutex_CriticalSection_SpinCount;  // C60
+	uint64_t StatusData_rThrottleManager;  // C68
+	uint64_t StatusData_rRootValue;  // C70
 	uint64_t unkC78;  // C78
 	uint64_t unkC80;  // C80
 	uint64_t unkC88;  // C88
@@ -982,18 +982,18 @@ public:
 	uint64_t unkC98;  // C98
 	uint64_t unkCA0;  // CA0
 	uint64_t unkCA8;  // CA8
-	uint64_t unkCB0;  // CB0
-	uint64_t unkCB8;  // CB8
-	Lock* locks[11];  // CC0
+	uint64_t StatusData_rStatusObject;  // CB0
+	uint64_t StatusData_pPipboyEffectColorArray;  // CB8
+	Lock* DataGroups[11];  // CC0
 };
 
 void LockedProcessor::PipboyDataManager_SerializeChanges(void* a_request, bool a_flag)
 {
 	for (int32_t i = 0; i < 11; ++i)
-		locks[i]->PipboyDataGroup_LockDataGroup();
+		DataGroups[i]->PipboyDataGroup_LockDataGroup();
 	Process(a_request, a_flag);
 	for (int32_t i = 0; i < 11; ++i)
-		locks[i]->PipboyDataGroup_UnlockDataGroup();
+		DataGroups[i]->PipboyDataGroup_UnlockDataGroup();
 }
 
 // @f4 0x140c065b0  game/interface/PipboyDataManager.cpp:178
@@ -1088,7 +1088,7 @@ namespace ns_PipboyDataManager_lambda_4b72feab_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1100,11 +1100,11 @@ bool PipboyDataManager_lambda_4b72feab_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1537,21 +1537,21 @@ void BSTScatterTableBase_KillTable_BGSInstancedQuestObjective(layout::BSTScatter
 
 // @f4 0x140c07030  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject {
-struct Entry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint32_t field_04;
-    uint64_t value;
-    void* occupied;
+    uint64_t Value;
+    void* pNext;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    uint64_t field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
     uint64_t field_18;
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
 extern char MemoryManager_Instance_cbuffer;
@@ -1560,35 +1560,35 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Visits every occupied entry with a callback, optionally releases the storage, and resets the counters.
-void BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject(Table* table, void (*aFunctor)(uint32_t* key, void* value), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject(BSTScatterTableBase* table, void (*aFunctor)(uint32_t* key, void* value), bool abFreeMemory)
 {
-    Entry* entry = table->entries;
+    BSTScatterTableEntry* entry = table->pTable;
     if (entry) {
-        uint32_t uisize = table->count;
+        uint32_t uisize = table->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->occupied) {
-                    uint32_t key = entry->key;
-                    aFunctor(&key, &entry->value);
-                    entry->occupied = 0;
+                if (entry->pNext) {
+                    uint32_t key = entry->Key;
+                    aFunctor(&key, &entry->Value);
+                    entry->pNext = 0;
                 }
                 ++entry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            Entry* storage = table->entries;
+            BSTScatterTableEntry* storage = table->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
-            table->count = 0;
-            table->entries = 0;
+            table->uiSize = 0;
+            table->pTable = 0;
         }
     } else {
-        table->count = 0;
+        table->uiSize = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->uiSize;
+    table->uiLastFree = table->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject
 
@@ -1601,7 +1601,7 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy>
 struct BSTSmartPointer
 {
-    T* ptr;
+    T* pPtr;
 };
 
 struct RefCounted
@@ -1612,9 +1612,9 @@ struct RefCounted
 
 struct BSTScatterTableEntry
 {
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> key;
-    PipboyObject* value;
-    BSTScatterTableEntry* next;
+    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> Key;
+    PipboyObject* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -1630,39 +1630,39 @@ inline void PoolFree(void* block)
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
 }
 
-struct BSTScatterTable
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t count;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint64_t unk10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
     uint64_t unk18;
-    BSTScatterTableEntry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
 // src: PC_PDB_2019 0x140c070f0
-void BSTScatterTableBase_KillTable_ActiveEffect(BSTScatterTable* table, void (*aFunctor)(BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> const&, PipboyObject* const&), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_ActiveEffect(BSTScatterTableBase* table, void (*aFunctor)(BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> const&, PipboyObject* const&), bool abFreeMemory)
 {
-    BSTScatterTableEntry* entry = table->entries;
+    BSTScatterTableEntry* entry = table->pTable;
     uint64_t zero = 0;
     bool freeMemory = abFreeMemory;
     void (*functor)(BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> const&, PipboyObject* const&) = aFunctor;
-    BSTScatterTable* self = table;
+    BSTScatterTableBase* self = table;
 
     if (entry != 0)
     {
-        uint32_t uisize = table->count;
+        uint32_t uisize = table->uiSize;
         if (uisize != 0)
         {
             do
             {
                 --uisize;
-                if (entry->next != (BSTScatterTableEntry*)zero)
+                if (entry->pNext != (BSTScatterTableEntry*)zero)
                 {
-                    functor(entry->key, entry->value);
-                    entry->next = (BSTScatterTableEntry*)zero;
-                    RefCounted* ref = (RefCounted*)entry->key.ptr;
+                    functor(entry->Key, entry->Value);
+                    entry->pNext = (BSTScatterTableEntry*)zero;
+                    RefCounted* ref = (RefCounted*)entry->Key.pPtr;
                     if (ref != 0)
                     {
                         if (_InterlockedDecrement(&ref->refCount) == 0)
@@ -1677,19 +1677,19 @@ void BSTScatterTableBase_KillTable_ActiveEffect(BSTScatterTable* table, void (*a
 
         if (freeMemory)
         {
-            PoolFree(table->entries);
-            table->count = 0;
-            table->entries = 0;
+            PoolFree(table->pTable);
+            table->uiSize = 0;
+            table->pTable = 0;
         }
     }
     else
     {
-        table->count = 0;
+        table->uiSize = 0;
     }
 
-    uint32_t value = table->count;
-    table->unk08 = value;
-    table->unk0c = value;
+    uint32_t value = table->uiSize;
+    table->uiFree = value;
+    table->uiLastFree = value;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_ActiveEffect
 
@@ -1701,14 +1701,14 @@ struct Slot {
     void* field_10;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* field_18;
-    Slot* data;
+    Slot* pTable;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1718,11 +1718,11 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSFixedString_PipboyObject(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSFixedString_PipboyObject(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->data;
+    Slot* slot = container->pTable;
     if (slot) {
-        uint32_t uisize = container->count;
+        uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
@@ -1735,18 +1735,18 @@ void BSTScatterTableBase_KillTable_BSFixedString_PipboyObject(Container* contain
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            void* memory = container->data;
+            void* memory = container->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->count = 0;
-            container->data = 0;
+            container->uiSize = 0;
+            container->pTable = 0;
         }
     } else {
-        container->count = 0;
+        container->uiSize = 0;
     }
-    container->field_08 = container->count;
-    container->field_0c = container->count;
+    container->uiFree = container->uiSize;
+    container->uiLastFree = container->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_PipboyObject
 
@@ -1758,14 +1758,14 @@ struct Slot {
     void* field_10;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* field_18;
-    Slot* data;
+    Slot* pTable;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1775,11 +1775,11 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSFixedStringCS_int(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSFixedStringCS_int(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->data;
+    Slot* slot = container->pTable;
     if (slot) {
-        uint32_t uisize = container->count;
+        uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
@@ -1792,18 +1792,18 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_int(Container* container, voi
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            void* memory = container->data;
+            void* memory = container->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->count = 0;
-            container->data = 0;
+            container->uiSize = 0;
+            container->pTable = 0;
         }
     } else {
-        container->count = 0;
+        container->uiSize = 0;
     }
-    container->field_08 = container->count;
-    container->field_0c = container->count;
+    container->uiFree = container->uiSize;
+    container->uiLastFree = container->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_int
 
@@ -1815,14 +1815,14 @@ struct Slot {
     void* field_10;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* field_18;
-    Slot* data;
+    Slot* pTable;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1832,11 +1832,11 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->data;
+    Slot* slot = container->pTable;
     if (slot) {
-        uint32_t uisize = container->count;
+        uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
@@ -1849,26 +1849,26 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR(Container* cont
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            void* memory = container->data;
+            void* memory = container->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->count = 0;
-            container->data = 0;
+            container->uiSize = 0;
+            container->pTable = 0;
         }
     } else {
-        container->count = 0;
+        container->uiSize = 0;
     }
-    container->field_08 = container->count;
-    container->field_0c = container->count;
+    container->uiFree = container->uiSize;
+    container->uiLastFree = container->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c07410  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy {
-struct Entry {
+struct BSTScatterTableEntry {
     void* field_00;
-    void* payload;
+    void* pNext;
 };
 
 struct EntryTable {
@@ -1878,7 +1878,7 @@ struct EntryTable {
     uint32_t field_0c;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
-    Entry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1887,17 +1887,17 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(Entry*, Entry*), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
 {
-    Entry* entry = table->entries;
+    BSTScatterTableEntry* entry = table->entries;
     if (entry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->payload) {
+                if (entry->pNext) {
                     aFunctor(entry, entry);
-                    entry->payload = 0;
+                    entry->pNext = 0;
                 }
                 ++entry;
             } while (uisize != 0);
@@ -2250,20 +2250,20 @@ void BSTScatterTableBase_dtor_BGSInstancedQuestObjective(layout::BSTScatterTable
 
 // @f4 0x140c07e80  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject {
-struct Entry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint32_t field_04;
-    uint64_t value;
-    void* owned;
+    uint64_t Value;
+    void* pNext;
 };
 
-struct EntryTable {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t field_10[0x10];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
 extern char MemoryManager_Instance_cbuffer;
@@ -2273,32 +2273,32 @@ void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 void MemoryManager_UpdateInitState(void* heap, void* flag);
 
 // Releases the owned pointer of every entry, frees the entry block and resets the table.
-void BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject(EntryTable* table)
+void BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject(BSTScatterTableBase* table)
 {
-    Entry* entries = table->entries;
+    BSTScatterTableEntry* entries = table->pTable;
     if (entries) {
-        uint32_t remaining = table->count;
+        uint32_t remaining = table->uiSize;
         while (remaining != 0) {
             --remaining;
-            if (entries->owned) {
-                uint32_t key = entries->key;
-                BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject(&key, &entries->value);
-                entries->owned = 0;
+            if (entries->pNext) {
+                uint32_t key = entries->Key;
+                BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject(&key, &entries->Value);
+                entries->pNext = 0;
             }
             ++entries;
         }
-        void* block = table->entries;
+        void* block = table->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-        table->count = 0;
-        table->field_08 = 0;
-        table->entries = 0;
-        table->field_0c = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = 0;
+        table->uiLastFree = 0;
     } else {
-        table->count = 0;
-        table->field_08 = 0;
-        table->field_0c = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject
@@ -2314,11 +2314,11 @@ struct ActiveEffect
     uint32_t refCount;
 };
 
-struct MapEntry
+struct BSTScatterTableEntry
 {
-    ActiveEffect* value;
-    uint64_t unk08;
-    uint64_t unk10;
+    ActiveEffect* Key;
+    uint64_t Value;
+    uint64_t pNext;
 };
 
 struct HashMap
@@ -2330,28 +2330,28 @@ struct HashMap
     uint32_t unk10;
     uint32_t unk14;
     void* allocator;
-    MapEntry* buckets;
+    BSTScatterTableEntry* buckets;
 };
 
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSTScatterTableKernel_NoOpFunctor_ActiveEffect(MapEntry* entry, uint64_t* value);
+void BSTScatterTableKernel_NoOpFunctor_ActiveEffect(BSTScatterTableEntry* entry, uint64_t* value);
 void MemoryManager_UpdateInitState(uint64_t*,int*);
 void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 void BSTScatterTableBase_dtor_ActiveEffect(HashMap* map)
 {
-    MapEntry* entry = map->buckets;
+    BSTScatterTableEntry* entry = map->buckets;
     if (entry != 0) {
         uint32_t remaining = map->count;
         if (remaining != 0) {
             do {
                 --remaining;
-                if (entry->unk10 != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_ActiveEffect(entry, &entry->unk08);
-                    ActiveEffect* value = entry->value;
-                    entry->unk10 = 0;
+                if (entry->pNext != 0) {
+                    BSTScatterTableKernel_NoOpFunctor_ActiveEffect(entry, &entry->Value);
+                    ActiveEffect* value = entry->Key;
+                    entry->pNext = 0;
                     if (value != 0) {
                         if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
                             value->unk00(1);
@@ -2385,14 +2385,14 @@ struct TableEntry
     TableEntry* next;
 };
 
-struct EntryTable
+struct BSTScatterTableBase
 {
     uint32_t unknown000;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unknown010[0x10];
-    TableEntry* entries;
+    TableEntry* pTable;
 };
 
 struct MemoryPool;
@@ -2413,12 +2413,12 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_BSFixedString_PipboyObject(EntryTable* table)
+void BSTScatterTableBase_dtor_BSFixedString_PipboyObject(BSTScatterTableBase* table)
 {
-    TableEntry* entry = table->entries;
+    TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->capacity;
+        uint32_t remaining = table->uiSize;
         while (remaining-- > 0)
         {
             if (entry->next != NULL)
@@ -2430,17 +2430,17 @@ void BSTScatterTableBase_dtor_BSFixedString_PipboyObject(EntryTable* table)
             ++entry;
         }
 
-        FreeMemory(table->entries);
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->entries = NULL;
-        table->lastFree = 0;
+        FreeMemory(table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = NULL;
+        table->uiLastFree = 0;
     }
     else
     {
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->lastFree = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_PipboyObject
@@ -2454,14 +2454,14 @@ struct TableEntry
     TableEntry* next;
 };
 
-struct EntryTable
+struct BSTScatterTableBase
 {
     uint32_t unknown000;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unknown010[0x10];
-    TableEntry* entries;
+    TableEntry* pTable;
 };
 
 struct MemoryPool;
@@ -2482,12 +2482,12 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_BSFixedStringCS_int(EntryTable* table)
+void BSTScatterTableBase_dtor_BSFixedStringCS_int(BSTScatterTableBase* table)
 {
-    TableEntry* entry = table->entries;
+    TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->capacity;
+        uint32_t remaining = table->uiSize;
         while (remaining-- > 0)
         {
             if (entry->next != NULL)
@@ -2499,17 +2499,17 @@ void BSTScatterTableBase_dtor_BSFixedStringCS_int(EntryTable* table)
             ++entry;
         }
 
-        FreeMemory(table->entries);
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->entries = NULL;
-        table->lastFree = 0;
+        FreeMemory(table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = NULL;
+        table->uiLastFree = 0;
     }
     else
     {
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->lastFree = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_int
@@ -2523,14 +2523,14 @@ struct TableEntry
     TableEntry* next;
 };
 
-struct EntryTable
+struct BSTScatterTableBase
 {
     uint32_t unknown000;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unknown010[0x10];
-    TableEntry* entries;
+    TableEntry* pTable;
 };
 
 struct MemoryPool;
@@ -2551,12 +2551,12 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR(EntryTable* table)
+void BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR(BSTScatterTableBase* table)
 {
-    TableEntry* entry = table->entries;
+    TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->capacity;
+        uint32_t remaining = table->uiSize;
         while (remaining-- > 0)
         {
             if (entry->next != NULL)
@@ -2568,17 +2568,17 @@ void BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR(EntryTable* table)
             ++entry;
         }
 
-        FreeMemory(table->entries);
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->entries = NULL;
-        table->lastFree = 0;
+        FreeMemory(table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = NULL;
+        table->uiLastFree = 0;
     }
     else
     {
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->lastFree = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR
@@ -2590,12 +2590,12 @@ struct Entry {
     void* resource;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
     Counts counts;
-    uint32_t field_0c;
+    uint32_t uiLastFree;
     uint8_t field_10[16];
-    Entry* entries;
+    Entry* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy(Entry* entry, Entry* source);
@@ -2605,9 +2605,9 @@ extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Releases every entry's resource, frees the entry block and clears the counts.
-void BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy(Container* container)
+void BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy(BSTScatterTableBase* container)
 {
-    Entry* entries = container->entries;
+    Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
         uint32_t remaining = container->counts.count;
@@ -2621,18 +2621,18 @@ void BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy(Container* conta
                 ++entry;
             } while (remaining != 0);
         }
-        void* block = container->entries;
+        void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
         container->counts.count = 0;
         container->counts.field_08 = 0;
-        container->entries = 0;
-        container->field_0c = 0;
+        container->pTable = 0;
+        container->uiLastFree = 0;
     } else {
         container->counts.count = 0;
         container->counts.field_08 = 0;
-        container->field_0c = 0;
+        container->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy
@@ -2790,7 +2790,7 @@ struct PipboyPerksData
 {
     void* vtable;
     uint8_t unk08[0x58];
-    CRITICAL_SECTION criticalSection;
+    CRITICAL_SECTION PipboyDataMutex;
     uint8_t unk88[0x10];
     void* eventSinkVtable;
     uint8_t unkA0[8];
@@ -2810,7 +2810,7 @@ void PipboyPerksData_dtor(PipboyPerksData* obj)
     obj->PerkChainRoots.Destroy();
     obj->eventSinkVtable = BSTEventSink_PerkValueEvents_PerkValueChangedEvent_vftable;
     obj->vtable = PipboyDataGroup_vftable;
-    imp_DeleteCriticalSection(&obj->criticalSection);
+    imp_DeleteCriticalSection(&obj->PipboyDataMutex);
     BSTEventSource_PipboyValueChangedEvent_dtor(&obj->unk08);
 }
 }   // namespace ns_PipboyPerksData_dtor
@@ -4044,7 +4044,7 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::WorkshopModeEvent>* object
 
 // @f4 0x140c09730
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyInventoryData {
-struct BSTScatterTableEntry_int { char pad00[0x10]; BSTScatterTableEntry_int* pNext; };   // the members used here
+struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr { char pad00[0x10]; BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pNext; };   // the members used here
 
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4060,7 +4060,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyInventoryData(BSTScatterTableEntry_int* self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyInventoryData(BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* self, uint32_t flags) {
     self->pNext = nullptr;
     if (flags & 1) {
         HeapFree(reinterpret_cast<void**>(self));
@@ -4093,7 +4093,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyObject_BSTScatterTableDefa
 
 // @f4 0x140c097d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject {
-struct BSTScatterTableEntry_MagicItem { char pad00[0x10]; BSTScatterTableEntry_MagicItem* pNext; };   // the members used here
+struct BSTScatterTableEntry_MagicItem_ptr_PipboyObject_ptr { char pad00[0x10]; BSTScatterTableEntry_MagicItem_ptr_PipboyObject_ptr* pNext; };   // the members used here
 
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4109,7 +4109,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject(BSTScatterTableEntry_MagicItem* self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_MagicItem_PipboyObject(BSTScatterTableEntry_MagicItem_ptr_PipboyObject_ptr* self, uint32_t flags) {
     self->pNext = nullptr;
     if (flags & 1) {
         HeapFree(reinterpret_cast<void**>(self));
@@ -4176,15 +4176,15 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-struct Object
+struct BSTScatterTableEntry
 {
     uint8_t pad0[0x18];
-    void* field18;
+    void* pNext;
 };
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSInstancedQuestObjective(Object* apObject, unsigned char apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSInstancedQuestObjective(BSTScatterTableEntry* apObject, unsigned char apArg2)
 {
-    apObject->field18 = 0;
+    apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -4226,14 +4226,14 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_PipboyObject(BST
 
 // @f4 0x140c09960
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ActiveEffect {
-struct Object;
+struct BSTScatterTableEntry;
 struct ActiveEffect;
 
-struct Object
+struct BSTScatterTableEntry
 {
-    ActiveEffect* m0; // +0x0
+    ActiveEffect* Key; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* pNext; // +0x10
 };
 
 struct ActiveEffect
@@ -4248,13 +4248,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_ActiveEffect(Object* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_ActiveEffect(BSTScatterTableEntry* apArg1, int apArg2)
 {
-    apArg1->m10 = 0;
-    if (apArg1->m0 != 0)
+    apArg1->pNext = 0;
+    if (apArg1->Key != 0)
     {
-        ActiveEffect* value = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->uiRefCount) == 0)
+        ActiveEffect* value = apArg1->Key;
+        if (_InterlockedDecrement((long*)&apArg1->Key->uiRefCount) == 0)
         {
             value->vf0(1);
         }
@@ -4297,7 +4297,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_PipboyObject(void*
 
 // @f4 0x140c09a40
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int {
-struct BSTScatterTableEntry_BSFixedStringCS { char pad00[0x10]; void* pNext; };   // the members used here
+struct BSTScatterTableEntry_BSFixedStringCS_int_TESObjectREFR { char pad00[0x10]; void* pNext; };   // the members used here
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -4305,7 +4305,7 @@ void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int(BSTScatterTableEntry_BSFixedStringCS* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int(BSTScatterTableEntry_BSFixedStringCS_int_TESObjectREFR* apArg1, int apArg2)
 {
     apArg1->pNext = nullptr;
     BSFixedStringCS_dtor(apArg1, apArg2);
@@ -4323,7 +4323,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_int(BSTScatterTa
 
 // @f4 0x140c09aa0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_TESObjectREFR {
-struct BSTScatterTableEntry_BSFixedStringCS { char pad00[0x10]; void* pNext; };   // the members used here
+struct BSTScatterTableEntry_BSFixedStringCS_unsigned_int_TESObjectREFR { char pad00[0x10]; void* pNext; };   // the members used here
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -4331,7 +4331,7 @@ void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_TESObjectREFR(BSTScatterTableEntry_BSFixedStringCS* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_TESObjectREFR(BSTScatterTableEntry_BSFixedStringCS_unsigned_int_TESObjectREFR* apArg1, int apArg2)
 {
     apArg1->pNext = nullptr;
     BSFixedStringCS_dtor(apArg1, apArg2);
@@ -4856,11 +4856,11 @@ void *BSTSetKeyValuePolicy_ENUM_FORM_ID_ENUM_FORM_ID_QKey(void *value)
 namespace ns_BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QValue {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QValue
 
@@ -4868,96 +4868,96 @@ void* BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QValue(U
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_PipboyObject_QValue {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_unsigned_int_PipboyObject_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_PipboyObject_QValue
 
 // @f4 0x140c0a190  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_MagicItem_PipboyObject_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_MagicItem_PipboyObject_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_MagicItem_PipboyObject_QValue
 
 // @f4 0x140c0a1a0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QValue
 
 // @f4 0x140c0a1b0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESQuest {
 struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+    uint64_t Key_First;
+    uint64_t Key_Second;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_TESQuest(UnkObject* self) {
-    return &self->unk10;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESQuest
 
 // @f4 0x140c0a1c0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_ActiveEffect {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_ActiveEffect(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_ActiveEffect
 
 // @f4 0x140c0a1d0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QValue
 
 // @f4 0x140c0a1e0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_int {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_int(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_int
 
 // @f4 0x140c0a1f0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_TESObjectREFR {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_TESObjectREFR(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_TESObjectREFR
 
@@ -4965,11 +4965,11 @@ void* BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_TESObjectREFR(UnkOb
 namespace ns_BSTScatterTableEntry_QValue_PipboyInventoryData {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_PipboyInventoryData(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_PipboyInventoryData
 
@@ -4977,96 +4977,96 @@ void* BSTScatterTableEntry_QValue_PipboyInventoryData(UnkObject* self) {
 namespace ns_BSTScatterTableEntry_QValue_uint_PipboyObject {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_uint_PipboyObject(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_uint_PipboyObject
 
 // @f4 0x140c0a220  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_MagicItem {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_MagicItem(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_MagicItem
 
 // @f4 0x140c0a230  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSComponent {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BGSComponent(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSComponent
 
 // @f4 0x140c0a240  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSInstancedQuestObjective {
 struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t unk10;
+    uint64_t Key_First;
+    uint64_t Key_Second;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BGSInstancedQuestObjective(UnkObject* self) {
-    return &self->unk10;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSInstancedQuestObjective
 
 // @f4 0x140c0a250  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_ActiveEffect {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_ActiveEffect(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_ActiveEffect
 
 // @f4 0x140c0a260  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSFixedString_PipboyObject {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSFixedString_PipboyObject(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSFixedString_PipboyObject
 
 // @f4 0x140c0a270  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_int {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSFixedStringCS_int(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_int
 
 // @f4 0x140c0a280  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_TESObjectREFR {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSFixedStringCS_TESObjectREFR(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_TESObjectREFR
 
@@ -5128,38 +5128,38 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_PipboyValueChangedEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PipboyValueChangedEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_PipboyValueChangedEvent_RegisterSink(BSTEventSource_PipboyValueChangedEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	uint32_t count = lists->lock.lockCount;
+		lists->pPendingUnregistersA.RemoveAt(index);
+	uint32_t count = lists->mLock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->mLock.owningThread = 0;
 		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, count);
+		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
 	}
 	else
 	{
-		_InterlockedDecrement((long*)&lists->lock.lockCount);
+		_InterlockedDecrement((long*)&lists->mLock.lockCount);
 	}
 }
 }   // namespace ns_BSTEventSource_PipboyValueChangedEvent_RegisterSink
@@ -5175,27 +5175,27 @@ struct ListedObjectArray {
 };
 
 // A lock-guarded set of object lists.
-struct ObjectLists {
-    BSSpinLock lock;
-    ListedObjectArray activeObjects;
-    ListedObjectArray pendingObjects;
-    ListedObjectArray deferredObjects;
-    uint8_t deferring;
+struct BSTEventSource_PipboyValueChangedEvent {
+    BSSpinLock mLock;
+    ListedObjectArray pSinksA;
+    ListedObjectArray pPendingRegistersA;
+    ListedObjectArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_PipboyValueChangedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
+void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(BSTEventSource_PipboyValueChangedEvent* lists, ListedObject* pSink)
 {
     if (!pSink) {
         return;
     }
-    BSSpinLock_Lock(&lists->lock, NULL);
+    BSSpinLock_Lock(&lists->mLock, NULL);
 
     uint32_t index = 0xFFFFFFFF;
-    if (lists->deferring > 0) {
-        ListedObjectArray& deferred = lists->deferredObjects;
+    if (lists->cNotifying > 0) {
+        ListedObjectArray& deferred = lists->pPendingUnregistersA;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
@@ -5212,7 +5212,7 @@ void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(ObjectLists* lists, L
             }
         }
     } else {
-        ListedObjectArray& active = lists->activeObjects;
+        ListedObjectArray& active = lists->pSinksA;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
@@ -5223,7 +5223,7 @@ void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(ObjectLists* lists, L
         }
     }
 
-    ListedObjectArray& pending = lists->pendingObjects;
+    ListedObjectArray& pending = lists->pPendingRegistersA;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
         if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
@@ -5240,13 +5240,13 @@ void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(ObjectLists* lists, L
         --pending.base.size;
     }
 
-    uint32_t lockCount = lists->lock.lockCount;
+    uint32_t lockCount = lists->mLock.lockCount;
     if (lockCount - 1 == 0) {
-        lists->lock.owningThread = 0;
+        lists->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
     } else {
-        _InterlockedDecrement((long*)&lists->lock.lockCount);
+        _InterlockedDecrement((long*)&lists->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_PipboyValueChangedEvent_UnregisterSink

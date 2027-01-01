@@ -109,12 +109,12 @@ extern void hknpQueryAabbNmpUtil_clearNmp(hkAabb *);
 extern const __m128 g_vectorfConstants_2_m128_f32_0;
 class hknpCollisionCacheWriter {
 public:
-  void *m_stream;
+  void *m_blockStream;
   char *m_currentBlock;
-  int m_currentByteOffset, m_currentBlockNumElems;
+  int m_currentByteLocation, m_currentBlockNumElems;
   void *reserve(int size) {
-    if (m_currentByteOffset + size <= 4064)
-      return m_currentBlock + 32 + m_currentByteOffset;
+    if (m_currentByteLocation + size <= 4064)
+      return m_currentBlock + 32 + m_currentByteLocation;
     return hkBlockStreamBase_Writer_allocateAndAccessNewBlock(this);
   }
 };
@@ -126,8 +126,8 @@ struct hknpCompositeCompositeCollisionCache {
   unsigned char m_nmpTimeToLive, m_contactCacheAngularTim;
   unsigned short m_contactCacheLinearTim;
   unsigned char m_levelOfDetail, m_padding6[7];
-  void *m_childBlock;
-  unsigned m_childStart, m_numChildren;
+  void *m_childCacheRange_m_startBlock;
+  unsigned m_childStart, m_childCacheRange_m_numElements;
   hkAabb m_nmpBuffer;
   static void construct(const hknpWorld &, const hknpBody &, const hknpBody &,
                         hknpCollisionCacheWriter *);
@@ -150,8 +150,8 @@ void hknpCompositeCompositeCollisionCache::construct(
   unsigned flags = bodyA.m_flags;
   cache->m_nmpTimeToLive = 0;
   cache->m_numHits = 0;
-  cache->m_childBlock = 0;
-  cache->m_numChildren = 0;
+  cache->m_childCacheRange_m_startBlock = 0;
+  cache->m_childCacheRange_m_numElements = 0;
   cache->m_levelOfDetail = 0;
   if (checkForBodySwap(bodyA, bodyB, flags)) {
     cache->m_bodyA = bodyB.m_id;
@@ -168,7 +168,7 @@ void hknpCompositeCompositeCollisionCache::construct(
   unsigned quality = a.m_priority >= b.m_priority
                          ? b.m_supportedFlags & a.m_requestedFlags
                          : b.m_requestedFlags & a.m_supportedFlags;
-  cacheWriterInOut->m_currentByteOffset += sizeof(*cache);
+  cacheWriterInOut->m_currentByteLocation += sizeof(*cache);
   ++cacheWriterInOut->m_currentBlockNumElems;
   cache->m_qualityFlagsOrTriggerFlags = static_cast<unsigned short>(quality);
 }

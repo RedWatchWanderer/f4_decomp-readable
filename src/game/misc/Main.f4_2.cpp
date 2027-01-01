@@ -19,18 +19,18 @@ struct RefObject {
 
     void DecRef()
     {
-        uint32_t newRefCount = _InterlockedDecrement(&refCount);
+        uint32_t newRefCount = _InterlockedDecrement(&iRefCount);
         if (newRefCount == 0) {
             Release(1);
         }
     }
 
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    uint64_t field_20;
-    uint64_t field_28;
-    long refCount;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
+    long iRefCount;
 };
 
 struct RefHolder {
@@ -46,7 +46,7 @@ struct RefHolder {
 };
 
 struct CellList {
-    CellList() : field_00(0)
+    CellList() : pScrapHeap(0)
     {
         allocator.data = 0;
         allocator.capacity = 0;
@@ -61,7 +61,7 @@ struct CellList {
         BSTArrayBase_dtor(&base);
     }
 
-    void* field_00;
+    void* pScrapHeap;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
@@ -84,10 +84,10 @@ struct RegionEntry {
 
 struct RegionSet {
     char field_00[0x90];
-    RegionEntry* entries;
-    uint32_t field_98;
+    RegionEntry* CurrentPathingNodes_pBuffer;
+    uint32_t CurrentPathingNodes_iAllocSize;
     uint32_t field_9c;
-    uint32_t entryCount;
+    uint32_t CurrentPathingNodes_iSize;
 };
 
 class Shape {
@@ -133,9 +133,9 @@ public:
 
 struct Context {
     uint64_t field_00;
-    uint64_t field_08;
-    uint32_t field_10;
-    uint32_t id;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 };
 
 } // namespace
@@ -159,8 +159,8 @@ void PreloadCellsOnPath(Walker* apQueryPathFollowing, RegionSet** aspSolution, S
     }
     uint32_t limit = iPreloadPlayerFlyMountPathCellsMax_uValue_str;
     Combo spdummy;
-    for (uint32_t index = apQueryPathFollowing->GetLastNodeIndex(); index < (*aspSolution)->entryCount && spdummy.cells.base.size < limit; ++index) {
-        PreloadCellAtLocation(&(*aspSolution)->entries[index].x, &spdummy.cells);
+    for (uint32_t index = apQueryPathFollowing->GetLastNodeIndex(); index < (*aspSolution)->CurrentPathingNodes_iSize && spdummy.cells.base.size < limit; ++index) {
+        PreloadCellAtLocation(&(*aspSolution)->CurrentPathingNodes_pBuffer[index].x, &spdummy.cells);
     }
     if ((*aspRequest)->GetType() == PathingRequestFlyOrbit_GetClassType()) {
         PreloadCellAtLocation(&(*aspRequest)->firstPoint, &spdummy.cells);
@@ -172,7 +172,7 @@ void PreloadCellsOnPath(Walker* apQueryPathFollowing, RegionSet** aspSolution, S
     for (uint32_t index = 0; index < spdummy.cells.base.size; ++index) {
         spdummy.file = 0;
         const CellKey* keys = static_cast<const CellKey*>(spdummy.cells.allocator.data);
-        BGSCombinedCellGeometryDB_RequestPreload(apWorldSpace->id, keys[index].cellX, keys[index].cellY, apWorldSpace, &spdummy.file, 5);
+        BGSCombinedCellGeometryDB_RequestPreload(apWorldSpace->iFormID, keys[index].cellX, keys[index].cellY, apWorldSpace, &spdummy.file, 5);
         if (spdummy.file) {
             spdummy.file->DecRef();
         }
@@ -188,7 +188,7 @@ public:
     ~BSFixedString();
     const char* QString() const;
 
-    const char* data;
+    const char* pData;
 };
 
 // The out-of-line constructors and destructors of the array bases (see BSTArray.h).

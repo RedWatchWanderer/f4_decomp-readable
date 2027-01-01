@@ -115,7 +115,7 @@ namespace ns_hknpVehicleDefaultTransmission_calcMainTransmittedTorque {
 struct TransmissionOutput
 {
     uint8_t unk00[0x13];
-    uint8_t flag;
+    uint8_t m_delayed;
 };
 
 struct hknpVehicleInstance
@@ -131,7 +131,7 @@ struct hknpVehicleDefaultTransmission
 
 float hknpVehicleDefaultTransmission_calcMainTransmittedTorque(hknpVehicleDefaultTransmission* object, const hknpVehicleInstance* vehicle, TransmissionOutput* transmissionOut)
 {
-    if (transmissionOut->flag)
+    if (transmissionOut->m_delayed)
         return 0.0f;
 
     float scale = vehicle->m_torque;
@@ -144,22 +144,22 @@ float hknpVehicleDefaultTransmission_calcMainTransmittedTorque(hknpVehicleDefaul
 // @f4 0x141f96e20  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.cpp:145
 struct FlagHolder {
     uint8_t unk00[0xf4];
-    uint8_t flag;
+    uint8_t m_tryingToReverse;
 };
 
 struct SignedHolder {
     uint8_t unk00[0x12];
-    int8_t value;
+    int8_t m_currentGear;
 };
 
 uint8_t* hknpVehicleDefaultTransmission_calcIsReversing(uint8_t* unused, uint8_t* out, FlagHolder* holder, SignedHolder* signedHolder)
 {
-    if (holder->flag == 0) {
+    if (holder->m_tryingToReverse == 0) {
         *out = 0;
         return out;
     }
 
-    if (signedHolder->value > 0) {
+    if (signedHolder->m_currentGear > 0) {
         *out = 0;
         return out;
     }
@@ -172,11 +172,11 @@ uint8_t* hknpVehicleDefaultTransmission_calcIsReversing(uint8_t* unused, uint8_t
 namespace ns_hknpVehicleDefaultTransmission_updateCurrentGear {
 // src: PC_PDB_2019 0x141f96e50
 
-struct hkArrayFloat
+struct hkArray_float
 {
 	void* m_data;
 	int m_size;
-	int m_capacity;
+	int m_capacityAndFlags;
 };
 
 class hknpVehicleTransmission
@@ -207,8 +207,8 @@ public:
 	float m_clutchDelayTime;
 	float m_reverseGearRatio;
 	char m_pad0[4];
-	hkArrayFloat m_gearsRatio;
-	hkArrayFloat m_wheelsTorqueRatio;
+	hkArray_float m_gearsRatio;
+	hkArray_float m_wheelsTorqueRatio;
 
 	void updateCurrentGear(float deltaTime, hknpVehicleInstance const* vehicle,
 	                       hknpVehicleTransmission::TransmissionOutput& transmissionOut);
@@ -245,32 +245,32 @@ void hknpVehicleDefaultTransmission::updateCurrentGear(float deltaTime, hknpVehi
 struct Param
 {
     uint8_t unk00[0x11];
-    uint8_t flag;
-    int8_t index;
+    uint8_t m_isReversing;
+    int8_t m_currentGear;
 };
 
 struct Data
 {
     uint8_t unk00[0x18];
-    float scale;
+    float m_primaryTransmissionRatio;
     uint8_t unk1c[0x20 - 0x1c];
-    float value;
+    float m_reverseGearRatio;
     uint8_t unk24[0x28 - 0x24];
-    float* table;
+    float* m_gearsRatio_m_data;
 };
 
 
 float hknpVehicleDefaultTransmission_getCurrentRatio(Data* data, void* unused, Param* param)
 {
-    if (param->flag != 0)
+    if (param->m_isReversing != 0)
     {
-        float v = data->value;
+        float v = data->m_reverseGearRatio;
         v = -v;
-        return v * data->scale;
+        return v * data->m_primaryTransmissionRatio;
     }
 
-    int index = param->index;
-    return data->table[index] * data->scale;
+    int index = param->m_currentGear;
+    return data->m_gearsRatio_m_data[index] * data->m_primaryTransmissionRatio;
 }
 
 // @f4 0x141f96f00  Havok/physics/physics/extensions/vehicle/transmission/hknpVehicleTransmission.h:69
@@ -279,14 +279,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hknpVehicleTransmission_vftable[];
 
 Object* hknpVehicleTransmission_ctor_hknpVehicleDefaultTransmission(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hknpVehicleTransmission_vftable;
     return apArg1;
 }

@@ -8,11 +8,11 @@
 struct hknpVehicleData
 {
     char pad[0x30];
-    __m128 m_vector30;
+    __m128 m_chassisOrientation_m_col0;
     char pad2[0x6c - 0x40];
     float m_extraTorqueFactor;
     char pad3[0x190 - 0x70];
-    __m128 m_vector190;
+    __m128 m_chassisFrictionInertiaInvDiag;
 };
 
 struct hkpVelocityAccumulator
@@ -38,7 +38,7 @@ void hknpVehicleInstance::hknpVehicleInstance_getExtraTorqueFactor(float deltaTi
         float f = data->m_extraTorqueFactor * m_mainSteeringAngleAssumingNoReduction * deltaTime;
         __m128 s = _mm_load_ss(&f);
         s = _mm_shuffle_ps(s, s, 0);
-        __m128 v = _mm_mul_ps(_mm_mul_ps(s, data->m_vector30), data->m_vector190);
+        __m128 v = _mm_mul_ps(_mm_mul_ps(s, data->m_chassisOrientation_m_col0), data->m_chassisFrictionInertiaInvDiag);
         accumulatorForChassis.m_angularVel = _mm_add_ps(v, accumulatorForChassis.m_angularVel);
     }
 }

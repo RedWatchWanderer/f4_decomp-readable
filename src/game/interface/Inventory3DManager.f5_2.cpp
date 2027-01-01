@@ -61,8 +61,8 @@ public:
     InputEvent* pNext;   // 0x018
     unsigned int uiTimeCode;            // 0x20
     unsigned int eHandled;            // 0x24
-    BSFixedString userEvent;       // 0x28
-    unsigned int id;               // 0x30
+    BSFixedString strUserEvent;       // 0x28
+    unsigned int iIDCode;               // 0x30
     unsigned int unk34;            // 0x34
 };
 
@@ -70,8 +70,8 @@ public:
 class ThumbstickEvent : public IDEvent
 {
 public:
-    float fX;                      // 0x38
-    float fY;                      // 0x3C
+    float fXValue;                      // 0x38
+    float fYValue;                      // 0x3C
 };
 
 // The part of a menu that the input events are sent to. The event handlers are overloads of one name,
@@ -149,7 +149,7 @@ public:
     void* unk88;                       // 0x088
     void* unk90;                       // 0x090
     void* unk98;                       // 0x098
-    NiPoint2 lastStick;                // 0x0A0
+    NiPoint2 PreviousInput;                // 0x0A0
 };
 
 extern unsigned int UserEvents_QRightStick_local_static_guard;      // guard of RightStickStr
@@ -174,18 +174,18 @@ void Inventory3DManager::HandleEvent(const ThumbstickEvent* apEvent)
 
     if (apEvent->QUserEvent()->pData == UserEvents_QRightStick_RightStickStr.pData)
     {
-        NiPoint2 stick(apEvent->fX, apEvent->fY);
-        if (!(stick == NiPoint2_ZERO) && lastStick == NiPoint2_ZERO)
+        NiPoint2 stick(apEvent->fXValue, apEvent->fYValue);
+        if (!(stick == NiPoint2_ZERO) && PreviousInput == NiPoint2_ZERO)
             unk10 |= 8;
-        if (!(lastStick == NiPoint2_ZERO) && stick == NiPoint2_ZERO)
+        if (!(PreviousInput == NiPoint2_ZERO) && stick == NiPoint2_ZERO)
             unk10 &= ~8;
-        lastStick = stick;
+        PreviousInput = stick;
 
         // The stick turns the model around the axis it is deflected from, the faster the farther it is pushed.
         const float fSpeed = fInventory3DItemRotSpeed.uValue.f * appTimer_fRealTimeDelta;
-        const bool bX = fabs(apEvent->fX) > fabs(apEvent->fY);
-        const float fRotateX = bX ? -(apEvent->fX * fSpeed) : 0.0f;
-        const float fRotateY = bX ? 0.0f : -(apEvent->fY * fSpeed);
+        const bool bX = fabs(apEvent->fXValue) > fabs(apEvent->fYValue);
+        const float fRotateX = bX ? -(apEvent->fXValue * fSpeed) : 0.0f;
+        const float fRotateY = bX ? 0.0f : -(apEvent->fYValue * fSpeed);
         RotateModel(NiPoint2(fRotateX, fRotateY));
         const_cast<ThumbstickEvent*>(apEvent)->eHandled = ::InputEvent::HR_HANDLED_STOP;
     }
@@ -216,9 +216,9 @@ public:
     enum EventType { Button = 1 };
     enum Handling { Consumed = 2 };
 
-    EventType eventType;
+    EventType eDevice;
     unsigned char eventData[0x18];
-    mutable Handling handling;
+    mutable Handling eHandled;
     unsigned char idEventData[0x10];
     float fValue;
     float fHeldDownSecs;
@@ -237,7 +237,7 @@ private:
 // src: PC_PDB_2019 0x14128bb50
 void Inventory3DManager::HandleEvent(const ButtonEvent* apEvent)
 {
-    if (apEvent->eventType == ButtonEvent::Button) {
+    if (apEvent->eDevice == ButtonEvent::Button) {
         const unsigned int initialized = UserEvents_QClick_local_static_guard;
         if (!(initialized & 1)) {
             UserEvents_QClick_local_static_guard = initialized | 1;
@@ -246,14 +246,14 @@ void Inventory3DManager::HandleEvent(const ButtonEvent* apEvent)
         }
 
         if (UserEvents_QClick_ClickStr.data == apEvent->QUserEvent().data &&
-            apEvent->handling != ButtonEvent::Consumed) {
+            apEvent->eHandled != ButtonEvent::Consumed) {
             if (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs == 0.0f) {
                 bMouseRotation = true;
-                apEvent->handling = ButtonEvent::Consumed;
+                apEvent->eHandled = ButtonEvent::Consumed;
             }
             if (apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f) {
                 bMouseRotation = false;
-                apEvent->handling = ButtonEvent::Consumed;
+                apEvent->eHandled = ButtonEvent::Consumed;
             }
         }
     }
@@ -331,7 +331,7 @@ namespace nsInventory3DManager {
 class NewInventoryMenuItemLoadTask {
 public:
     virtual ~NewInventoryMenuItemLoadTask();
-    char taskState[0x28]; long refCount;
+    char taskState[0x28]; long iRefCount;
     char queueState[0x54];
     struct ModelEntry { char resourceData[0x20]; NiPointer<NiAVObject> model; };
     struct HandleEntry { ModelEntry *handle; char requestData[16]; };
@@ -346,8 +346,8 @@ public:
     void *spMaterialSwapMaterialTask, *spMaterialSwapTextureTask;
     TESForm *pFormToLoad;
     TESBoundObject *pBound;
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-    void DecRefCount() { if (!_InterlockedDecrement(&refCount)) delete this; }
+    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
+    void DecRefCount() { if (!_InterlockedDecrement(&iRefCount)) delete this; }
 };
 }
 class Inventory3DManager {

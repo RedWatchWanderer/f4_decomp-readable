@@ -18,11 +18,11 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    void* m18; // +0x18
+    void* m_compiledExpressionSet; // +0x18
 };
 
 extern unsigned char hkbExpressionCondition_vftable[];
@@ -30,10 +30,10 @@ void hkStringPtr_ctor(void*);
 
 void* hkbExpressionCondition_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbExpressionCondition_vftable;
     hkStringPtr_ctor(&apArg1->m10);
-    apArg1->m18 = 0;
+    apArg1->m_compiledExpressionSet = 0;
     return apArg1;
 }
 
@@ -42,19 +42,19 @@ namespace ns_hkbExpressionCondition_compile {
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() throw() { return hkContainerTempAllocator_s_alloc; }
 
-class StrBuf;
-extern void hkStringBuf_ctor_hkStringPtr(StrBuf *self, const hkStringPtr &s) throw();
-extern unsigned int hkStringBuf_replace_2(StrBuf *self, const char *from, const char *to, int rtype) throw();
-class StrBuf {
+class hkStringBuf;
+extern void hkStringBuf_ctor_hkStringPtr(hkStringBuf *self, const hkStringPtr &s) throw();
+extern unsigned int hkStringBuf_replace_2(hkStringBuf *self, const char *from, const char *to, int rtype) throw();
+class hkStringBuf {
 public:
-  StrBuf() throw() {
-    m_data = m_inplace;
+  hkStringBuf() throw() {
+    m_data = m_string_m_storage;
     m_capacityAndFlags = 0x80000080;
     m_size = 1;
-    m_inplace[0] = 0;
+    m_string_m_storage[0] = 0;
   }
-  explicit StrBuf(const hkStringPtr &s) throw() { hkStringBuf_ctor_hkStringPtr(this, s); }
-  ~StrBuf() throw() {
+  explicit hkStringBuf(const hkStringPtr &s) throw() { hkStringBuf_ctor_hkStringPtr(this, s); }
+  ~hkStringBuf() throw() {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
       getTempAllocator().bufFree(m_data, m_capacityAndFlags & 0x3fffffff);
@@ -66,7 +66,7 @@ public:
   char *m_data;
   int m_size;
   int m_capacityAndFlags;
-  char m_inplace[128];
+  char m_string_m_storage[128];
 };
 
 template <class Ops, class A> class hkCachedHashMap {
@@ -84,7 +84,7 @@ public:
 };
 
 extern bool hkbCompiledExpressionSet_addExpression(void *self, const char *expression, void *varNameToIdMap, void *characterPropertyNameToIdMap,
-                          StrBuf &errorStr) throw();
+                          hkStringBuf &errorStr) throw();
 
 class hkbCompiledExpressionSet : public hkReferencedObject {
 public:
@@ -93,7 +93,7 @@ public:
   }
   hkbCompiledExpressionSet() throw();
   bool addExpression(const char *expression, hkStringMap<int, hkContainerHeapAllocator> *varNameToIdMap,
-                     hkStringMap<int, hkContainerHeapAllocator> *characterPropertyNameToIdMap, StrBuf &errorStr) throw() {
+                     hkStringMap<int, hkContainerHeapAllocator> *characterPropertyNameToIdMap, hkStringBuf &errorStr) throw() {
     return hkbCompiledExpressionSet_addExpression(this, expression, varNameToIdMap, characterPropertyNameToIdMap, errorStr);
   }
   char m_pad[0x38 - 0x10];
@@ -142,10 +142,10 @@ void hkbExpressionCondition::compile(const hkbContext &context) throw() {
       for (int i = 0; i < numProperties; i++)
         characterPropertyNameToIdMap.insert(stringData->m_characterPropertyNames[i].cString(), i);
     }
-    StrBuf expression(m_expression);
+    hkStringBuf expression(m_expression);
     hkStringBuf_replace_2(&expression, "\t", "", 1);
     hkStringBuf_replace_2(&expression, "\n", "", 1);
-    StrBuf errorStr;
+    hkStringBuf errorStr;
     m_compiledExpressionSet->addExpression(expression.cString(), &varNameToIdMap, &characterPropertyNameToIdMap,
                                            errorStr);
   }

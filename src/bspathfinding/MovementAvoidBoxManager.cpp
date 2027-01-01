@@ -85,65 +85,65 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Arg {
+struct MovementAvoidBoxQuery {
     uint8_t unk0[0x30];
-    float f30;
-    float f34;
-    float f38;
+    float fRadius;
+    float fHeightOffset;
+    float fZAngle;
 };
 
 struct MovementAvoidBoxOperation {
-    uint32_t id;
+    uint32_t iSenderID;
     uint32_t unk0;
     uint8_t m_08[0x30];
-    float f38;
-    float f3c;
-    float f40;
+    float Query_fRadius;
+    float Query_fHeightOffset;
+    float Query_fZAngle;
     uint32_t unk1;
-    void* m_48;
+    void* pResult;
 };
 
-struct ElemArray {
-    MovementAvoidBoxOperation* data;
-    uint32_t capacity;
+struct BSTArray_MovementAvoidBoxOperation {
+    MovementAvoidBoxOperation* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 extern "C" {
-    void __fastcall BSPathingLocation_ctor_2(void* dst, Arg* arg);
+    void __fastcall BSPathingLocation_ctor_2(void* dst, MovementAvoidBoxQuery* arg);
     void __fastcall BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Add(void* arr, MovementAvoidBoxOperation* e);
     void __fastcall BSPathingLocation_dtor(void* p);
 }
 
-struct Obj {
+struct MovementAvoidBoxManager {
     uint32_t unk0;
-    BSSpinLock m_04;
+    BSSpinLock PendingOperationsLock;
     uint32_t unk1;
-    ElemArray m_10;
+    BSTArray_MovementAvoidBoxOperation m_10;
 
-    bool target(uint32_t id, Arg* arg, void* p4);
+    bool target(uint32_t id, MovementAvoidBoxQuery* arg, void* p4);
 };
 
 // src: PC_PDB_2019 0x142530a70
-bool Obj::target(uint32_t id, Arg* arg, void* p4) {
-    LockGuard guard(&m_04);
-    ElemArray* ops = &m_10;
+bool MovementAvoidBoxManager::target(uint32_t id, MovementAvoidBoxQuery* arg, void* p4) {
+    LockGuard guard(&PendingOperationsLock);
+    BSTArray_MovementAvoidBoxOperation* ops = &m_10;
     int32_t idx = -1;
-    for (uint32_t i = 0; i < ops->size && idx == -1; ++i) {
-        if (ops->data[i].id == id) {
+    for (uint32_t i = 0; i < ops->iSize && idx == -1; ++i) {
+        if (ops->pBuffer[i].iSenderID == id) {
             idx = i;
         }
     }
     bool add = (idx == -1);
     if (add) {
         MovementAvoidBoxOperation e;
-        e.id = id;
+        e.iSenderID = id;
         BSPathingLocation_ctor_2(e.m_08, arg);
-        e.f38 = arg->f30;
-        e.f3c = arg->f34;
-        e.f40 = arg->f38;
-        e.m_48 = p4;
+        e.Query_fRadius = arg->fRadius;
+        e.Query_fHeightOffset = arg->fHeightOffset;
+        e.Query_fZAngle = arg->fZAngle;
+        e.pResult = p4;
         BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_Add(ops, &e);
         BSPathingLocation_dtor(e.m_08);
     }
@@ -410,32 +410,32 @@ BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::~BSTArray() {
 
 // @f4 0x142531920  bspathfinding/MovementAvoidBoxResultSignal.h:69
 namespace ns_MovementAvoidBoxResultSignal_Result_operator_assign {
-struct RefCounted {
+struct BSPathingDoor {
     void** vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t unk0c;
 };
 
-struct Obj {
-    uint32_t unk00;
+struct MovementAvoidBoxResultSignal_Result {
+    uint32_t eType;
     uint32_t pad04;
-    RefCounted* ptr;
+    BSPathingDoor* spDoor;
 };
 
-typedef void (*FUN_VTABLE_DTOR)(RefCounted*, int);
+typedef void (*FUN_VTABLE_DTOR)(BSPathingDoor*, int);
 
-extern "C" Obj* MovementAvoidBoxResultSignal_Result_operator_assign(Obj* self, Obj* arResult)
+extern "C" MovementAvoidBoxResultSignal_Result* MovementAvoidBoxResultSignal_Result_operator_assign(MovementAvoidBoxResultSignal_Result* self, MovementAvoidBoxResultSignal_Result* arResult)
 {
-    self->unk00 = arResult->unk00;
-    RefCounted* newPtr = arResult->ptr;
-    RefCounted* oldPtr = self->ptr;
+    self->eType = arResult->eType;
+    BSPathingDoor* newPtr = arResult->spDoor;
+    BSPathingDoor* oldPtr = self->spDoor;
     if (newPtr != oldPtr) {
         if (newPtr != nullptr) {
-            _InterlockedIncrement(&newPtr->refCount);
+            _InterlockedIncrement(&newPtr->uiRefCount);
         }
-        self->ptr = newPtr;
+        self->spDoor = newPtr;
         if (oldPtr != nullptr) {
-            if (_InterlockedDecrement(&oldPtr->refCount) == 0) {
+            if (_InterlockedDecrement(&oldPtr->uiRefCount) == 0) {
                 FUN_VTABLE_DTOR dtor =
                     reinterpret_cast<FUN_VTABLE_DTOR>(oldPtr->vtable[0]);
                 dtor(oldPtr, 1);
@@ -632,18 +632,18 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
 
-    T* pObject;     // +0x00
+    T* pPtr;     // +0x00
 
     void Assign(T* pNew)
     {
-        if (pNew != pObject)
+        if (pNew != pPtr)
         {
-            T* pOld = pObject;
+            T* pOld = pPtr;
             if (pNew)
                 _InterlockedIncrement(&pNew->m_refCount);
-            pObject = pNew;
+            pPtr = pNew;
             if (pOld && _InterlockedDecrement(&pOld->m_refCount) == 0)
                 delete pOld;
         }
@@ -681,7 +681,7 @@ void MovementAvoidBoxResultSignal::Set(const MovementAvoidBoxResultSignal::Resul
     }
 
     Value.eType = arValue.eType;
-    Value.spDoor.Assign(arValue.spDoor.pObject);
+    Value.spDoor.Assign(arValue.spDoor.pPtr);
 
     _InterlockedExchange(&eState, 1);
 }

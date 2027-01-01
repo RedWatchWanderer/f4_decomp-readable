@@ -425,8 +425,8 @@ public:
     virtual void _pad_vfunc_190();
     virtual void SetParentCell(TESObjectCELL* apCell);
     unsigned char pad0[0x08];
-    unsigned int uiFormFlags;       // +0x10
-    unsigned int uiFormID;          // +0x14
+    unsigned int iFormFlags;       // +0x10
+    unsigned int iFormID;          // +0x14
     unsigned char pad18[0x02];
     unsigned char cFormType;        // +0x1a
     unsigned char pad1b[0x9d];
@@ -434,7 +434,7 @@ public:
     unsigned char padc0[0x20];
     TESBoundObject* pObjectReference;         // +0xe0
     unsigned char pade8[0x18];
-    ExtraDataList* pExtraList;      // +0x100
+    ExtraDataList* spExtraList;      // +0x100
 
     bool IsActivatingChildren();
     bool GetEditorDead() const;
@@ -512,13 +512,13 @@ public:
     virtual void SetAltered(bool abFlag);
 
     unsigned char pad0[0x08];
-    unsigned int uiFormFlags;       // +0x10
+    unsigned int iFormFlags;       // +0x10
     unsigned char pad14[0x2c];
-    unsigned short usCellFlags;     // +0x40
+    unsigned short sCellFlags;     // +0x40
     unsigned char pad42[0x02];
     unsigned char cCellState;       // +0x44
     unsigned char pad45[0x03];
-    ExtraDataList* pExtraList;      // +0x48
+    ExtraDataList* spExtraList;      // +0x48
     unsigned char pad50[0x20];
     BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA; // +0x70
     unsigned char pad88[0x40];
@@ -603,8 +603,8 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
         CellRefLockEnter();
         ReferencesA.Add(apRef);
         CellRefLockLeave();
-        apRef->pExtraList->SetPersistentCell(this);
-        if (!(usCellFlags & 1) && pWorldSpace) {
+        apRef->spExtraList->SetPersistentCell(this);
+        if (!(sCellFlags & 1) && pWorldSpace) {
             pWorldSpace->AddToPersistentRefData(apRef);
         }
         if (!TESDataHandler_bSaveLoad) {
@@ -614,9 +614,9 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
     }
 
     if (bUseCombinedObjects_uValue_str && !TESObjectREFR_GetRefPersists(apRef)) {
-        BSExtraDataMap* pMap = reinterpret_cast<BSExtraDataMap*>(pExtraList->GetByType(EXTRA_CELL_COMBINEDREFS));
+        BSExtraDataMap* pMap = reinterpret_cast<BSExtraDataMap*>(spExtraList->GetByType(EXTRA_CELL_COMBINEDREFS));
         if (pMap) {
-            unsigned int uiFormID = apRef->uiFormID;
+            unsigned int uiFormID = apRef->iFormID;
             unsigned int uiHash;
             BSCRC32::GenerateCRC(uiHash, uiFormID, 0);
             if (pMap->kFormIDs.pEntries) {
@@ -659,8 +659,8 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
         AddRefLock.Unlock();
     }
 
-    if ((usCellFlags & 1) && apRef->IsWater()) {
-        usCellFlags |= 2;
+    if ((sCellFlags & 1) && apRef->IsWater()) {
+        sCellFlags |= 2;
     }
     if (static_cast<unsigned char>(cCellState - 7) <= 1) {
         pLoadedReferenceCollection->AddReference(apRef);
@@ -672,12 +672,12 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
         if (apRef->IsActivatingChildren()) {
             AddActivatingRef(href);
         }
-        if (apRef->pExtraList->HasExtra(EXTRA_REFR_PATH)) {
+        if (apRef->spExtraList->HasExtra(EXTRA_REFR_PATH)) {
             QueueMovingRefOperation(apRef, true);
         }
     }
 
-    if (!HasBit(apRef->uiFormFlags, 11) && apRef->Get3D() && !apRef->AsActor()) {
+    if (!HasBit(apRef->iFormFlags, 11) && apRef->Get3D() && !apRef->AsActor()) {
         apRef->InitHavok();
     }
 
@@ -694,7 +694,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
             if (p3D) {
                 AttachReference3D(apRef, abOnTop, true);
             } else if (apRef->OnAddCellPerformQueueReference(this)) {
-                if (!HasBit(uiFormFlags, 13) || !apRef->AsActor()) {
+                if (!HasBit(iFormFlags, 13) || !apRef->AsActor()) {
                     Actor* pActor = apRef->AsActor();
                     if (pActor) {
                         if (!(static_cast<unsigned char>(cCellState - 7) <= 1)) {
@@ -726,7 +726,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
 
     Actor* pActor = apRef->AsActor();
     if (pActor) {
-        if (pLoadedData && HasBit(uiFormFlags, 13)) {
+        if (pLoadedData && HasBit(iFormFlags, 13)) {
             AddSkyActorRef(pActor);
         }
         if (HasLockedExtraDataType9(this)) {
@@ -736,10 +736,10 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
 
     apRef->AddLight();
 
-    if (apRef->pParentCell && !(apRef->pParentCell->usCellFlags & 1)) {
+    if (apRef->pParentCell && !(apRef->pParentCell->sCellFlags & 1)) {
         NonReentrantAutoLock guard(TESObjectCELL_AutoWaterListLock);
         if (guard.bLocked) {
-            if (HasBit(apRef->uiFormFlags, 28)) {
+            if (HasBit(apRef->iFormFlags, 28)) {
                 bool bFound = false;
                 for (BSSimpleList<ObjectRefHandle>* pIter = &TESObjectCELL_AutoWaterReflectList; pIter; pIter = pIter->m_pkNext) {
                     if (pIter->m_item == href) {

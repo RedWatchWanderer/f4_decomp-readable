@@ -28,7 +28,7 @@ public:
     bool NextChunk();
     bool GetChunkData(void* data, uint32_t size);
     unsigned char storage[0x2b8];
-    uint32_t chunkSize;                   // 0x2b8
+    uint32_t m_actualChunkSize;                   // 0x2b8
 };
 class BSFixedString
 {
@@ -95,7 +95,7 @@ class ContainerObject
 {
 public:
     void* storage[2];
-    ContainerItemExtra* pExtra;
+    ContainerItemExtra* pItemExtra;
 };
 // The count and the form ID as the file has them; also cleared as one value.
 union CONTAINER_OBJECT_FILE
@@ -142,8 +142,8 @@ public:
         }
         case 'DEOC':
             if (plastloaded_BGSRefAlias) {
-                plastloaded_BGSRefAlias->pExtra = new ContainerItemExtra();
-                plastloaded_BGSRefAlias->pExtra->Load(apFile);
+                plastloaded_BGSRefAlias->pItemExtra = new ContainerItemExtra();
+                plastloaded_BGSRefAlias->pItemExtra->Load(apFile);
                 plastloaded_BGSRefAlias = nullptr;
             }
             break;
@@ -345,11 +345,11 @@ class BGSBaseAlias
 public:
     virtual ~BGSBaseAlias();
     virtual bool Load(TESFile* apFile);
-    BSFixedString cAliasName;             // 0x08
-    TESQuest* pOwnerQuest;                    // 0x10
+    BSFixedString AliasName;             // 0x08
+    TESQuest* pOwningQuest;                    // 0x10
     unsigned uiAliasID;                   // 0x18
     unsigned uiFlags;                     // 0x1c
-    unsigned short sFillType;             // 0x20
+    unsigned short eFillType;             // 0x20
 };
 // Until the forms are linked, a form pointer holds the form ID.
 template <class T> inline T* AsPointer(unsigned formID) { return reinterpret_cast<T*>(static_cast<uintptr_t>(formID)); }
@@ -361,12 +361,12 @@ public:
 
     enum FILL_TYPE { FILL_CONDITIONS, FILL_FORCED, FILL_FROM_ALIAS, FILL_FROM_EVENT, FILL_CREATED, FILL_FROM_EXTERNAL, FILL_UNIQUE_ACTOR, FILL_NEAR_ALIAS };
     struct ConditionFillData { TESForm* pClosestTo; };
-    struct FromAliasFillData { unsigned uiAlias; TESForm* pRefType; };
-    struct FromEventFillData { uint64_t uiEvent; uint64_t uiData; };
-    struct CreatedFillData { TESForm* pObject; uint64_t uiCreateAt; uint64_t uiLevel; };
-    struct FromExternalFillData { TESForm* pQuest; uint64_t uiAlias; };
-    struct UniqueActorFillData { TESForm* pActor; };
-    struct NearAliasFillData { uint64_t uiAlias; uint64_t uiType; };
+    struct FromAliasFillData { unsigned uiForcedFromAlias; TESForm* pForcedRefType; };
+    struct FromEventFillData { uint64_t uiForcedFromEvent; uint64_t uiForcedEventData; };
+    struct CreatedFillData { TESForm* pCreateObject; uint64_t uiCreateAtAlias; uint64_t uiCreateLevelMod; };
+    struct FromExternalFillData { TESForm* pExternalQuest; uint64_t uiExternalAlias; };
+    struct UniqueActorFillData { TESForm* pUniqueActor; };
+    struct NearAliasFillData { uint64_t uiNearAlias; uint64_t uiNearFillType; };
     union GenericFillData
     {
         ReferenceHandle Forced;
@@ -400,7 +400,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
     if (!apFile->NextChunk())
         return false;
 
-    sFillType = FILL_CONDITIONS;
+    eFillType = FILL_CONDITIONS;
     FillData.uiBits[0] = 0xffffffff;
     BGSKeywordForm* pKeywords = nullptr;
     TESContainer* pContainer = nullptr;
@@ -452,7 +452,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
         }
         switch (static_cast<int>(chunk)) {
         case 'MANF':
-            if (apFile->chunkSize == 4) {
+            if (apFile->m_actualChunkSize == 4) {
                 apFile->GetChunkData(&uiFlags, sizeof(uiFlags));
             } else {
                 unsigned uiflags = 0;
@@ -463,7 +463,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
         case 'DILA': {
             char temp[0x104];
             apFile->GetChunkData(temp, sizeof(temp));
-            cAliasName = temp;
+            AliasName = temp;
             break;
         }
         case 'MANQ':
@@ -476,7 +476,7 @@ bool BGSRefAlias::Load(TESFile* apFile)
             uiFlags |= 1;
             break;
         case 'RFLA': {
-            sFillType = FILL_FORCED;
+            eFillType = FILL_FORCED;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
             TESForm_AddCompileIndex(uitempint, apFile);
@@ -486,93 +486,93 @@ bool BGSRefAlias::Load(TESFile* apFile)
                 ReferenceHandle handle;
                 *BGSRefAlias_QForcedFillData(this) = TESObjectREFR_GetHandle(ptemp.Get(), &handle);
             } else {
-                cAliasName.QString();
+                AliasName.QString();
             }
             break;
         }
         case 'AFLA': {
-            sFillType = FILL_FROM_ALIAS;
+            eFillType = FILL_FROM_ALIAS;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            QFromAliasFillData()->uiAlias = uitempint;
+            QFromAliasFillData()->uiForcedFromAlias = uitempint;
             break;
         }
         case 'TRLA': {
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            QFromAliasFillData()->pRefType = AsPointer<TESForm>(uitempint);
+            QFromAliasFillData()->pForcedRefType = AsPointer<TESForm>(uitempint);
             break;
         }
         case 'EFLA': {
-            sFillType = FILL_FROM_EVENT;
+            eFillType = FILL_FROM_EVENT;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            QFromEventFillData()->uiEvent = uitempint;
-            QFromEventFillData()->uiEvent = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventIndex(QForcedFromEvent());
+            QFromEventFillData()->uiForcedFromEvent = uitempint;
+            QFromEventFillData()->uiForcedFromEvent = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventIndex(QForcedFromEvent());
             break;
         }
         case 'DFLA': {
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            QFromEventFillData()->uiData = uitempint;
+            QFromEventFillData()->uiForcedEventData = uitempint;
             if (QForcedEventData() != 0xffffffff && !QRunOnAllEventRefs())
-                QFromEventFillData()->uiData = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventMemberIndex(QForcedFromEvent(), QForcedEventData());
+                QFromEventFillData()->uiForcedEventData = BSTSingletonImplicit<BGSStoryEventManager>::QInstance().GetEventMemberIndex(QForcedFromEvent(), QForcedEventData());
             break;
         }
         case 'OCLA': {
-            sFillType = FILL_CREATED;
+            eFillType = FILL_CREATED;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            QCreatedFillData()->pObject = AsPointer<TESForm>(uitempint);
+            QCreatedFillData()->pCreateObject = AsPointer<TESForm>(uitempint);
             break;
         }
         case 'ACLA': {
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            QCreatedFillData()->uiCreateAt = uitempint;
+            QCreatedFillData()->uiCreateAtAlias = uitempint;
             break;
         }
         case 'LCLA': {
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            QCreatedFillData()->uiLevel = uitempint;
+            QCreatedFillData()->uiCreateLevelMod = uitempint;
             break;
         }
         case 'QELA': {
-            sFillType = FILL_FROM_EXTERNAL;
+            eFillType = FILL_FROM_EXTERNAL;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            BGSRefAlias_QFromExternalFillData(this)->pQuest = AsPointer<TESForm>(uitempint);
+            BGSRefAlias_QFromExternalFillData(this)->pExternalQuest = AsPointer<TESForm>(uitempint);
             break;
         }
         case 'AELA': {
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            BGSRefAlias_QFromExternalFillData(this)->uiAlias = uitempint;
+            BGSRefAlias_QFromExternalFillData(this)->uiExternalAlias = uitempint;
             break;
         }
         case 'AULA': {
-            sFillType = FILL_UNIQUE_ACTOR;
+            eFillType = FILL_UNIQUE_ACTOR;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            QUniqueActorFillData()->pActor = AsPointer<TESForm>(uitempint);
+            QUniqueActorFillData()->pUniqueActor = AsPointer<TESForm>(uitempint);
             break;
         }
         case 'ANLA': {
-            sFillType = FILL_NEAR_ALIAS;
+            eFillType = FILL_NEAR_ALIAS;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            QNearAliasFillData()->uiAlias = uitempint;
+            QNearAliasFillData()->uiNearAlias = uitempint;
             break;
         }
         case 'TNLA': {
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
-            QNearAliasFillData()->uiType = uitempint;
+            QNearAliasFillData()->uiNearFillType = uitempint;
             break;
         }
         case 'CCLA': {
-            sFillType = FILL_CONDITIONS;
+            eFillType = FILL_CONDITIONS;
             unsigned uitempint = 0;
             apFile->GetChunkData(&uitempint, sizeof(uitempint));
             BGSRefAlias_QConditionalFillData(this)->pClosestTo = AsPointer<TESForm>(uitempint);
@@ -643,9 +643,9 @@ bool BGSRefAlias::Load(TESFile* apFile)
             break;
         }
         case 'ALLA': {
-            MemoryManager::AutoScrapBuffer buffer(apFile->chunkSize, 8);
+            MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
             unsigned* const uidata = static_cast<unsigned*>(buffer.pPtr);
-            unsigned uicount = apFile->chunkSize / sizeof(unsigned);
+            unsigned uicount = apFile->m_actualChunkSize / sizeof(unsigned);
             apFile->GetChunkData(uidata, uicount * sizeof(unsigned));
             uicount /= 2;
             pKeywordDataA->SetAllocSize(uicount);
@@ -660,8 +660,8 @@ bool BGSRefAlias::Load(TESFile* apFile)
         if (!apFile->NextChunk())
             return false;
     }
-    if (sFillType == FILL_CONDITIONS && (!pConditions || pConditions->IsEmpty())) {
-        sFillType = FILL_FORCED;
+    if (eFillType == FILL_CONDITIONS && (!pConditions || pConditions->IsEmpty())) {
+        eFillType = FILL_FORCED;
         FillData.Forced = BSUntypedPointerHandle_21_5_hNull;
     }
     return true;

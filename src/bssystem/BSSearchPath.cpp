@@ -44,8 +44,8 @@ struct NiSearchPath
 {
     const void* vtable;
     uint32_t m_uiNextPath;
-    char directory[260];
-    char filename[260];
+    char m_acFilePath[260];
+    char m_acReferencePath[260];
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;

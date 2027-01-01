@@ -17,7 +17,7 @@ struct Allocator
 	Allocator() {}
 	~Allocator() {}
 };
-struct Lambda { void* a; void* b; void* c; };
+struct Lambda { void* bsearchForNone; void* __this; void* elementToFindVar; };
 struct FuncImpl
 {
 	void** vptr;

@@ -325,17 +325,17 @@ public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
         if (arProxy.hHandle.iBits) {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
-            pPtr = spPtr.m_pObject;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject.m_pObject;
         } else {
-            pPtr = arProxy.pPtr;
+            pObject = arProxy.pPtr;
         }
     }
-    T* operator->() const { return pPtr; }
-    operator T*() const { return pPtr; }
+    T* operator->() const { return pObject; }
+    operator T*() const { return pObject; }
 
-    NiPointer<T> spPtr;
-    T* pPtr;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 class CombatController
@@ -574,8 +574,8 @@ public:
     unsigned char pad10[0x20];
     unsigned int uiOwnerID;
     unsigned int uiFlags;
-    float fTimerStart;
-    float fTimerLength;
+    float UpdateTimer_fStartTime;
+    float UpdateTimer_fTargetTime;
     unsigned char pad40[0x74];
     float fAimVariance;
     unsigned char padb8[0x18];
@@ -687,7 +687,7 @@ CombatBehaviorContextMagic::CombatBehaviorContextMagic(CombatInventoryItem* apEq
         spAimController->fAimVariance = pMagic->GetCastingType() == 2 ? fCombatMagicConcentrationAimVariance_uValue_str : fCombatMagicImmediateAimVariance_uValue_str;
         spCaster->SetAimController(spAimController);
         CombatProjectileAimController* pAim = spAimController;
-        if (AITimer_fTimer - pAim->fTimerStart >= pAim->fTimerLength && pAim->CanUpdate())
+        if (AITimer_fTimer - pAim->UpdateTimer_fStartTime >= pAim->UpdateTimer_fTargetTime && pAim->CanUpdate())
             pAim->Update();
     }
 }
@@ -753,29 +753,29 @@ public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& proxy)
     {
         if (proxy.hHandle.iBits) {
-            BSPointerHandleManagerInterface<T>::GetSmartPointer(proxy.hHandle, spPtr);
-            pPtr = spPtr;
+            BSPointerHandleManagerInterface<T>::GetSmartPointer(proxy.hHandle, spObject);
+            pObject = spObject;
         } else {
-            pPtr = proxy.pPtr;
+            pObject = proxy.pPtr;
         }
     }
-    T* operator->() const { return pPtr; }
-    operator T*() const { return pPtr; }
+    T* operator->() const { return pObject; }
+    operator T*() const { return pObject; }
 
-    NiPointer<T> spPtr;  // 00
-    T* pPtr;             // 08
+    NiPointer<T> spObject;  // 00
+    T* pObject;             // 08
 };
 
 class CombatController {
 public:
-    CombatHandlePtrProxy<Actor> GetActor() const { return CombatHandlePtrProxy<Actor>(pCachedActor, hActor); }
+    CombatHandlePtrProxy<Actor> GetActor() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
 
     char pad000[0x68];
-    BSPointerHandle<Actor> hActor;   // 68
+    BSPointerHandle<Actor> hAttacker;   // 68
     BSPointerHandle<Actor> hTarget;  // 6C
     char pad070[0x178 - 0x70];
-    Actor* pCachedActor;   // 178
-    Actor* pCachedTarget;  // 180
+    Actor* spCachedAttacker;   // 178
+    Actor* spCachedTarget;  // 180
 };
 
 class CombatBehaviorController {
@@ -931,7 +931,7 @@ public:
     bool CastSpell(MagicItem* spell, TESObjectREFR* target, bool loadCast);
 
     char pad08[0x30 - 0x08];
-    uint32_t state;  // 30
+    uint32_t eState;  // 30
 };
 
 class CombatMagicCaster {
@@ -971,7 +971,7 @@ public:
     bool CastSpell(bool dualCast) const;
 
     MagicCaster* pMagicCaster;                                       // 00
-    MagicItem* pSpell;                                               // 08
+    MagicItem* pMagic;                                               // 08
     BSTSmartPointer<CombatMagicCaster> spCombatMagicCaster;          // 10
     BSTSmartPointer<CombatProjectileAimController> spAimController;  // 18
 };
@@ -980,7 +980,7 @@ public:
 bool CombatBehaviorContextMagic::CastSpell(bool abDualCast) const
 {
     bool bresult = false;
-    if (pMagicCaster->state == 0) {
+    if (pMagicCaster->eState == 0) {
         CombatHandlePtrProxy<Actor> targetProxy = spCombatMagicCaster->GetTarget(CombatBehaviorController_pCurrentThread->pController->pCombatController);
         CombatHandlePtr<Actor> sptarget(targetProxy);
         if (abDualCast) {
@@ -988,11 +988,11 @@ bool CombatBehaviorContextMagic::CastSpell(bool abDualCast) const
             bresult = spattacker->DualCastSpell(sptarget);
         } else if (pMagicCaster->GetCastingSource() == 3) {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetActor());
-            spattacker->QuickRelease(pSpell, sptarget, 0);
+            spattacker->QuickRelease(pMagic, sptarget, 0);
             bresult = true;
         } else {
-            bresult = pMagicCaster->CastSpell(pSpell, sptarget, false);
-            if (bresult && pSpell->GetCastingType() == 2) {
+            bresult = pMagicCaster->CastSpell(pMagic, sptarget, false);
+            if (bresult && pMagic->GetCastingType() == 2) {
                 spCombatMagicCaster->NotifyStartCast(CombatBehaviorController_pCurrentThread->pController->pCombatController);
                 if (spAimController) {
                     spAimController->StartFiring();
@@ -1059,18 +1059,18 @@ class CombatHandlePtr {
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) {
         if (arProxy.hHandle.m_uiHandle) {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
-            pPtr = spPtr;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         } else {
-            pPtr = arProxy.pPtr;
+            pObject = arProxy.pPtr;
         }
     }
 
-    operator T*() const { return pPtr; }
-    T* operator->() const { return pPtr; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
 
-    NiPointer<T> spPtr;
-    T* pPtr;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 class CombatAimController;
@@ -1391,7 +1391,7 @@ public:
     uint64_t AVStorage_ModifiersA_pBuffer;                    // 350
     uint64_t unk358;                    // 358
     uint64_t unk360;                    // 360
-    uint64_t unk368;                    // 368
+    uint64_t AVStorage_AVLock;                    // 368
     uint64_t pExclusiveBranch;                    // 370
     uint64_t unk378;                    // 378
     uint64_t unk380;                    // 380
@@ -1470,7 +1470,7 @@ public:
     // src: reasoned name (the actor this controller fights for)
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtr<Actor>(pAttacker, hAttacker);
+        return CombatHandlePtr<Actor>(spCachedAttacker, hAttacker);
     }
 
     uint64_t unk0;                      // 0
@@ -1479,7 +1479,7 @@ public:
     uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
     uint64_t Map_pTable;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t Lock;                     // 30
     uint64_t unk38;                     // 38
     uint64_t pCombatGroup;                     // 40
     uint64_t pCombatState;                     // 48
@@ -1491,7 +1491,7 @@ public:
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
     uint64_t pCurrentCombatStyle;                     // 80
-    uint64_t unk88;                     // 88
+    uint64_t UpdateTimer;                     // 88
     uint64_t unk90;                     // 90
     uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
@@ -1521,7 +1521,7 @@ public:
     uint64_t unk160;                    // 160
     uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 // src: PC_PDB_2019 (CombatBehaviorController)
@@ -1721,18 +1721,18 @@ class CombatHandlePtr {
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) {
         if (arProxy.hHandle.m_uiHandle) {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
-            pPtr = spPtr;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         } else {
-            pPtr = arProxy.pPtr;
+            pObject = arProxy.pPtr;
         }
     }
 
-    operator T*() const { return pPtr; }
-    T* operator->() const { return pPtr; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
 
-    NiPointer<T> spPtr;
-    T* pPtr;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 class CombatGroup;
@@ -2245,17 +2245,17 @@ public:
     {
         if (arProxy.hHandle.uiHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2381,8 +2381,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -2404,7 +2404,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
 
     };
     enum STATUS : int;
@@ -2481,7 +2481,7 @@ void CombatBehaviorContextMagic::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     CombatBehaviorContext<CombatBehaviorContextMagic>::LoadGame(apLoadGameBuffer);
     MagicSystem::CastingSource esource = MagicSystem::kNoSource;
     apLoadGameBuffer->LoadDataEndian(&esource, sizeof(esource), sizeof(esource));
-    pMagicCaster = static_cast<ActorMagicCaster*>(spattacker.pPointer->GetMagicCaster(esource));
+    pMagicCaster = static_cast<ActorMagicCaster*>(spattacker.pObject->GetMagicCaster(esource));
     unsigned formID = 0;
     apLoadGameBuffer->LoadFormID(formID);
     pMagic = dynamic_cast<MagicItem*>(TESForm::GetFormByNumericID(formID));
@@ -2789,17 +2789,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2931,8 +2931,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;  // name inferred
-    unsigned uiCapacity;  // name inferred from buffer growth
-    unsigned uiUsed;  // name inferred from stack allocation
+    unsigned uiBufferSize;  // name inferred from buffer growth
+    unsigned uiSize;  // name inferred from stack allocation
 };
 
 template <class T, class U>
@@ -2954,7 +2954,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
 
         template <class T>
         T* Get() const;
@@ -2986,7 +2986,7 @@ public:
 template <class T>
 T* CombatBehaviorThread::ObjectPtr::Get() const
 {
-    return (T*)(pThread->Stack.pBuffer + pThread->StackFrameArray[uiStackPosition].second);
+    return (T*)(pThread->Stack.pBuffer + pThread->StackFrameArray[uiStackIndex].second);
 }
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -2999,7 +2999,7 @@ public:
 
     virtual ~MagicCaster();
 
-    uint64_t uiUnknown08;      // +08 meaning unknown
+    uint64_t hSounds_pBuffer;      // +08 meaning unknown
     uint64_t uiUnknown10;      // +10 meaning unknown
     uint64_t uiUnknown18;      // +18 meaning unknown
     uint64_t uiUnknown20;      // +20 meaning unknown
@@ -3055,8 +3055,8 @@ public:
     bool CheckDualCastSpells() const;
     bool CheckDualCastCost() const;
 
-    uint64_t uiUnknown00;   // +00 static blackboard base, meaning unknown
-    MagicItem* pMagicItem;  // +08 set from the inventory item in the constructor
+    uint64_t pMagicCaster;   // +00 static blackboard base, meaning unknown
+    MagicItem* pMagic;  // +08 set from the inventory item in the constructor
 };
 
 class CombatBehaviorBranch
@@ -3091,10 +3091,10 @@ void CombatBehaviorPrepareDualCast::Enter()
     if (pContext->CheckDualCastSpells() && pContext->CheckDualCastCost() && pContext->CheckStartCast())
     {
         bool bReady = true;
-        if (pContext->pMagicItem->GetCastingType() == MagicSystem::kConcentration)
+        if (pContext->pMagic->GetCastingType() == MagicSystem::kConcentration)
         {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-            MagicCaster* pCaster = spattacker.pPointer->GetMagicCaster(MagicSystem::kRightHand);
+            MagicCaster* pCaster = spattacker.pObject->GetMagicCaster(MagicSystem::kRightHand);
             if (pCaster->pCurrentSpell && pCaster->eState != ::MagicCaster::FIND_TARGETS)
                 bReady = false;
         }
@@ -3224,18 +3224,18 @@ struct ActorSource {
   ActorSource(Actor *apActor, const ActorHandle &ahActor) throw()
       : pDirect(apActor), hActor(apActor ? *reinterpret_cast<const ActorHandle *>(&BSUntypedPointerHandle_21_5_hNull) : ahActor) {}
 };
-struct ActorRef {
-  NiPointer<Actor> spHeld;
-  Actor *pActor;
-  ActorRef(const ActorSource &arSource) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &arSource) throw() {
     if (arSource.hActor.iBits) {
-      ActorManager::GetSmartPointer(arSource.hActor, spHeld);
-      pActor = spHeld;
+      ActorManager::GetSmartPointer(arSource.hActor, spObject);
+      pObject = spObject;
     } else
-      pActor = arSource.pDirect;
+      pObject = arSource.pDirect;
   }
-  operator Actor *() const { return pActor; }
-  Actor *operator->() const { return pActor; }
+  operator Actor *() const { return pObject; }
+  Actor *operator->() const { return pObject; }
 };
 class CombatController {
 public:
@@ -3281,7 +3281,7 @@ public:
 class CombatBehaviorThread {
 public:
   char aUnknown[0x128];
-  CombatBehaviorStack::ObjectPtr kCurrentObject;
+  CombatBehaviorStack::ObjectPtr ContextPtr;
   char pad138[0x20];
   CombatBehaviorController *pController;
   bool GetAscendingUpdate() const throw();
@@ -3297,7 +3297,7 @@ extern float fCombatMagicDualCastInterruptTime_uValue_str;
 class CombatBehaviorContextMagic {
 public:
   ActorMagicCaster* pad00;
-  MagicItem *pSpell;
+  MagicItem *pMagic;
   bool CheckDualCastSpells() const throw();
 };
 template <class T> class CombatBehaviorContextBranch {};
@@ -3312,17 +3312,17 @@ void CombatBehaviorPrepareDualCast::Update() {
     CombatBehaviorController_pCurrentThread->Ascend();
   } else {
     CombatBehaviorContextMagic *context =
-        CombatBehaviorController_pCurrentThread->kCurrentObject.GetObject<CombatBehaviorContextMagic>();
+        CombatBehaviorController_pCurrentThread->ContextPtr.GetObject<CombatBehaviorContextMagic>();
     if (!context->CheckDualCastSpells()) {
       CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
       thread->SetFailed(true);
       thread->Ascend();
     } else {
       CombatController *pController = GetCombatController();
-      ActorRef spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
+      CombatHandlePtr_Actor spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
       MagicCaster *caster = spattacker->GetMagicCaster(MagicSystem::RIGHT_HAND);
       if (caster->pCurrentSpell) {
-        if (context->pSpell->GetCastingType() == MagicSystem::CONCENTRATION &&
+        if (context->pMagic->GetCastingType() == MagicSystem::CONCENTRATION &&
             caster->eState == ::MagicCaster::FIND_TARGETS && !(fCombatMagicDualCastInterruptTime_uValue_str >= caster->fCastingTimer))
           caster->InterruptCast(false);
       } else if (spattacker->CanCast(MagicSystem::RIGHT_HAND)) {
@@ -3347,7 +3347,7 @@ public:
     BSFixedString(const char* text) throw();
     ~BSFixedString() throw();
     BSFixedString& BSFixedString_operator_assign_2(const BSFixedString& other) throw();
-    const char* data;
+    const char* pData;
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
@@ -3622,7 +3622,7 @@ bool RandomBoolChance(float a_chance);
 struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
-	BSFixedString m_name;         // 08
+	BSFixedString Name;         // 08
 	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
@@ -3640,7 +3640,7 @@ struct TreeBuilder;
 // The value returned: what CombatBehaviorTree_AddNode makes of the node's name and the builder.
 struct TreeNodeResult
 {
-	void* m_first;   // 00
+	void* NodeArray_pBuffer;   // 00
 	void* m_second;  // 08
 
 	TreeNodeResult(const TreeNodeResult& a_other);
@@ -3675,7 +3675,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic(const
 
 	char pname[260];
 	FormatTextBuffer(pname, 260, "RandomNode - %s", apName);
-	node->m_name.BSFixedString_operator_assign_2(BSFixedString(pname));
+	node->Name.BSFixedString_operator_assign_2(BSFixedString(pname));
 	CombatBehaviorTreeNode_AddChild(node, apNode);
 	return CombatBehaviorTree_AddNode(apName, apNode);
 }
@@ -3726,10 +3726,10 @@ public:
     public:
         // The object, or none when the pointer has no stack.  src: reasoned
         template <class T>
-        T* Get() const { return stack ? reinterpret_cast<T*>(stack->buffer + offset) : 0; }
+        T* Get() const { return pThread ? reinterpret_cast<T*>(pThread->buffer + uiStackIndex) : 0; }
 
-        CombatBehaviorStack* stack;
-        uint32_t offset;
+        CombatBehaviorStack* pThread;
+        uint32_t uiStackIndex;
     };
 
     // CombatBehaviorStack::CheckBuffer(uint)  // src: modding community (Buffout 4 PDB)
@@ -3757,14 +3757,14 @@ public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
     void CombatBehaviorThread_Descend_uint(uint32_t child);
 
-    CombatBehaviorStack stack;
+    CombatBehaviorStack Stack;
     uint8_t pad010[0x108];
-    uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
+    uint32_t StackFrameArray_iSize;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
-    CombatBehaviorStack::ObjectPtr context;
-    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorStack::ObjectPtr ContextPtr;
+    CombatBehaviorTreeNode* pCurrentNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
-    uint32_t state;  // src: reasoned (1: do not descend)
+    uint32_t eStatus;  // src: reasoned (1: do not descend)
 };
 
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
@@ -3824,15 +3824,15 @@ public:
     // (Buffout 4 PDB)
     void EnterContext(CombatBehaviorThread* thread, CombatBehaviorStack::ObjectPtr object)
     {
-        thread->stack.Push(thread->context);
-        CombatBehaviorStack::ObjectPtr newContext = { &thread->stack, thread->lastObjectOffset - 1 };
-        thread->context = newContext;
-        void* node = thread->activeNode;
+        thread->Stack.Push(thread->ContextPtr);
+        CombatBehaviorStack::ObjectPtr newContext = { &thread->Stack, thread->StackFrameArray_iSize - 1 };
+        thread->ContextPtr = newContext;
+        void* node = thread->pCurrentNode;
         Context* context = object.Get<Context>();
         context->Enter();
-        if (node == thread->activeNode) {
+        if (node == thread->pCurrentNode) {
             context->Update();
-            if (thread->state != 1) {
+            if (thread->eStatus != 1) {
                 thread->CombatBehaviorThread_Descend_uint(0);
             }
         }
@@ -3845,11 +3845,11 @@ template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::Enter(CombatBehaviorThread* thread)
 {
     uint32_t dataSize = (BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> >::QInstance()->dataSize + 3) & ~3u;
-    uint32_t newSize = thread->stack.size + ((dataSize + sizeof(CombatBehaviorContextMagic) + 3) & ~3u);
-    thread->stack.CombatBehaviorStack_CheckBuffer(newSize);
-    CombatBehaviorStack::ObjectPtr object = { &thread->stack, thread->stack.size };
-    thread->stack.size = newSize;
-    new (thread->stack.buffer + object.offset) CombatBehaviorContextMagic();
+    uint32_t newSize = thread->Stack.size + ((dataSize + sizeof(CombatBehaviorContextMagic) + 3) & ~3u);
+    thread->Stack.CombatBehaviorStack_CheckBuffer(newSize);
+    CombatBehaviorStack::ObjectPtr object = { &thread->Stack, thread->Stack.size };
+    thread->Stack.size = newSize;
+    new (thread->Stack.buffer + object.uiStackIndex) CombatBehaviorContextMagic();
     EnterContext(thread, object);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_Enter
@@ -3897,8 +3897,8 @@ public:
     }
 };
 
-struct SingletonArray { uint64_t aBase[3]; uint32_t uiDataSize; };
-SingletonArray* GetSingletonArray();
+struct CombatStaticBlackboardMemberArray { uint64_t MemberArray[3]; uint32_t uiMemberSize; };
+CombatStaticBlackboardMemberArray* GetSingletonArray();
 class CombatBehaviorContextMagic : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase> > {
 public:
     uint64_t u00;
@@ -3924,8 +3924,8 @@ public:
     };
 
     CombatBehaviorStack Stack;
-    uint64_t aStackFrameStorage[33];
-    uint32_t uiStackFrameCount;
+    uint64_t StackFrameArray_ExtendedBuffer[33];
+    uint32_t StackFrameArray_iSize;
     uint32_t uiStackFramePad;
     uint64_t uiStackPosition;
     ObjectPtr ContextPtr;
@@ -3942,7 +3942,7 @@ template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::LoadGame(
     CombatBehaviorThread* apThread, BGSLoadFormBuffer* apLoadGameBuffer) const
 {
-    uint32_t uiBBSize = (GetSingletonArray()->uiDataSize + 3) & ~3U;
+    uint32_t uiBBSize = (GetSingletonArray()->uiMemberSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
     uint32_t uiNewSize = uiOldOff + ((uiBBSize + static_cast<uint32_t>(0x1d) + 3) & ~3U);
     apThread->Stack.CheckBuffer(uiNewSize);
@@ -3956,6 +3956,6 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::LoadGame(
     (&apThread->Stack.uiSize)[0] = uiFrameNew;
     CombatBehaviorThread::ObjectPtr* pSaved = reinterpret_cast<CombatBehaviorThread::ObjectPtr*>((&apThread->Stack.pBuffer)[0] + uiFrameOff);
     pSaved->CopyFrom((&apThread->ContextPtr)[0]);
-    apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->uiStackFrameCount - 1);
+    apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->StackFrameArray_iSize - 1);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMagic_LoadGame

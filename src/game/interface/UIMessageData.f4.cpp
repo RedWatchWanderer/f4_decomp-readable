@@ -47,15 +47,15 @@ public:
     }
 };
 
-struct CallbackPointer {
-    IFadeDoneCallback *pObject;
-    CallbackPointer(IFadeDoneCallback *apObject) : pObject(apObject) {}
-    CallbackPointer &operator=(IFadeDoneCallback *apObject) {
-        IFadeDoneCallback *old = pObject;
+struct BSTSmartPointer_IFadeDoneCallback {
+    IFadeDoneCallback *pPtr;
+    BSTSmartPointer_IFadeDoneCallback(IFadeDoneCallback *apObject) : pPtr(apObject) {}
+    BSTSmartPointer_IFadeDoneCallback &operator=(IFadeDoneCallback *apObject) {
+        IFadeDoneCallback *old = pPtr;
         if (apObject != old) {
             if (apObject)
                 apObject->IncRefCount();
-            pObject = apObject;
+            pPtr = apObject;
             if (old)
                 old->DecRefCount();
         }
@@ -76,18 +76,18 @@ public:
 };
 
 struct FaderData : public UIMessage {
-    FaderData() : spCallback(0), uiDataFlags(0), fMinSeconds(0.0f), fFadeDuration(1.0f),
-        cFadeType(6), bFadeIn(true), bBlackFade(true), bRemainVisible(false),
-        bReserved(false), bBlockPlayerInput(true) {}
-    CallbackPointer spCallback;
-    unsigned int uiDataFlags;
+    FaderData() : spCallback(0), DataFlags(0), fMinSeconds(0.0f), fFadeDurationSecs(1.0f),
+        ucFaderDepth(6), bFadeOut(true), bBlackFade(true), bRemainVisible(false),
+        bFreezeFrame(false), bBlockPlayerInput(true) {}
+    BSTSmartPointer_IFadeDoneCallback spCallback;
+    unsigned int DataFlags;
     float fMinSeconds;
-    float fFadeDuration;
-    char cFadeType;
-    bool bFadeIn;
+    float fFadeDurationSecs;
+    char ucFaderDepth;
+    bool bFadeOut;
     bool bBlackFade;
     bool bRemainVisible;
-    bool bReserved;
+    bool bFreezeFrame;
     bool bBlockPlayerInput;
 };
 
@@ -136,17 +136,17 @@ void ShowFaderMenu(bool abFadeOut, bool abBlackFade, float afFadeDuration, bool 
     ScopedMemoryContext kContext(0x42);
     std::unique_ptr<FaderData> spMessage(new FaderData);
     FaderData *pdata = spMessage.get();
-    bool& fadeIn = pdata->bFadeIn;
+    bool& fadeIn = pdata->bFadeOut;
     bool& blackFade = pdata->bBlackFade;
     bool& remainVisible = pdata->bRemainVisible;
     fadeIn = !abFadeOut;
     blackFade = abBlackFade;
     remainVisible = abRemainVisible;
-    pdata->fFadeDuration = afFadeDuration;
+    pdata->fFadeDurationSecs = afFadeDuration;
     pdata->fMinSeconds = afMinSeconds;
     pdata->spCallback = apCallback;
     pdata->bBlockPlayerInput = abBlockPlayerInput;
-    pdata->uiDataFlags = aeDataFlags;
+    pdata->DataFlags = aeDataFlags;
     UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     UIMessageQueue_AddMessage_FaderData(pQueue, InterfaceStrings::QFaderMenu(), UI_MESSAGE_TYPE_SHOW, spMessage);
 }
@@ -227,7 +227,7 @@ class InventoryUpdateEvent
 {
 public:
     ObjectRefHandle hInventoryRef;    // name is a guess
-    bool bUpdate;                     // name is a guess
+    bool OptionalValue_hasValue;                     // name is a guess
 };
 
 // The shared layout does not yet declare the Notify method.
@@ -568,17 +568,17 @@ extern void UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(void
 
 // src: PDB 1.10.155
 struct BSFixedString {
-    const char* data;
+    const char* pData;
     BSFixedString() { BSFixedString_ctor(this); }
 };
 
 // src: PDB 1.10.155
-struct BSString {
-    char* pData;
-    uint16_t m_size;
-    uint16_t m_bufLen;
+struct BSStringT_char_1 {
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
     uint32_t pad_0c;
-    BSString() : pData(nullptr), m_size(0), m_bufLen(0) {}
+    BSStringT_char_1() : pString(nullptr), sLen(0), sMaxLen(0) {}
 };
 
 
@@ -587,7 +587,7 @@ namespace DialogueMenuUtils {
 // src: PDB 1.10.155
 struct DialogueMessageData : IUIMessageData {
     uint8_t byButtonID;
-    BSString strInfoText;
+    BSStringT_char_1 strInfoText;
     BSFixedString strAction;
     uint8_t byChallengeDifficulty;
     bool bFlag;
@@ -668,17 +668,17 @@ extern void UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(void
 
 // src: PDB 1.10.155
 struct BSFixedString {
-    const char* data;
+    const char* pData;
     BSFixedString() { BSFixedString_ctor(this); }
 };
 
 // src: PDB 1.10.155
-struct BSString {
-    char* pData;
-    uint16_t m_size;
-    uint16_t m_bufLen;
+struct BSStringT_char_1 {
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
     uint32_t pad_0c;
-    BSString() : pData(nullptr), m_size(0), m_bufLen(0) {}
+    BSStringT_char_1() : pString(nullptr), sLen(0), sMaxLen(0) {}
 };
 
 
@@ -687,7 +687,7 @@ namespace DialogueMenuUtils {
 // src: PDB 1.10.155
 struct DialogueMessageData : IUIMessageData {
     uint8_t byButtonID;
-    BSString strInfoText;
+    BSStringT_char_1 strInfoText;
     BSFixedString strAction;
     uint8_t byChallengeDifficulty;
     bool bFlag;
@@ -799,7 +799,7 @@ public:
     BSFixedString& operator=(const BSFixedString& other);
 
 private:
-    const char* entry;
+    const char* pData;
 };
 
 enum UI_MESSAGE_TYPE { kDialogueUpdate = 6 };
@@ -918,7 +918,7 @@ public:
     BSFixedString& operator=(const BSFixedString& other);
 
 private:
-    const char* entry;
+    const char* pData;
 };
 
 enum UI_MESSAGE_TYPE { kDialogueUpdate = 6 };
@@ -1130,7 +1130,7 @@ struct SmallArray {
 struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
-    BSSpinLock lock;
+    BSSpinLock UIMessagesLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
@@ -1150,7 +1150,7 @@ struct SpinLockGuard {
 // Hands an object to a helper, then appends it to the container's array under the lock.
 void UIMessageQueue_AddMessage_FaderData(UIMessageQueue* self, void* arMenu, int aeType, UIMessage** aspMessage)
 {
-    SpinLockGuard guard(&self->lock);
+    SpinLockGuard guard(&self->UIMessagesLock);
     UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
     UIMessage* object = *aspMessage;
     *aspMessage = 0;
@@ -1190,7 +1190,7 @@ struct SmallArray {
 struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
-    BSSpinLock lock;
+    BSSpinLock UIMessagesLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, int spin);
@@ -1210,7 +1210,7 @@ struct SpinLockGuard {
 // Hands an object to a helper, then appends it to the container's array under the lock.
 void UIMessageQueue_AddMessage_DialogueMenuUtils_DialogueMessageData(UIMessageQueue* self, void* arMenu, int aeType, UIMessage** aspMessage)
 {
-    SpinLockGuard guard(&self->lock);
+    SpinLockGuard guard(&self->UIMessagesLock);
     UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
     UIMessage* object = *aspMessage;
     *aspMessage = 0;
@@ -1250,7 +1250,7 @@ struct SmallArray {
 struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
-    BSSpinLock lock;
+    BSSpinLock UIMessagesLock;
     void AddMessage(void* source, int count, Object** objectSlot);
 };
 
@@ -1271,7 +1271,7 @@ struct SpinLockGuard {
 // Hands an object to a helper, then appends it to the container's array under the lock.
 void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 {
-    SpinLockGuard guard(&lock);
+    SpinLockGuard guard(&UIMessagesLock);
     UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
     Object* object = *aspMessage;
     *aspMessage = 0;
@@ -1311,7 +1311,7 @@ struct SmallArray {
 struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
-    BSSpinLock lock;
+    BSSpinLock UIMessagesLock;
     void AddMessage(void* source, int count, Object** objectSlot);
 };
 
@@ -1332,7 +1332,7 @@ struct SpinLockGuard {
 // Hands an object to a helper, then appends it to the container's array under the lock.
 void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 {
-    SpinLockGuard guard(&lock);
+    SpinLockGuard guard(&UIMessagesLock);
     UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
     Object* object = *aspMessage;
     *aspMessage = 0;
@@ -1372,7 +1372,7 @@ struct SmallArray {
 struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
-    BSSpinLock lock;
+    BSSpinLock UIMessagesLock;
     void AddMessage(void* source, int count, Object** objectSlot);
 };
 
@@ -1393,7 +1393,7 @@ struct SpinLockGuard {
 // Hands an object to a helper, then appends it to the container's array under the lock.
 void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 {
-    SpinLockGuard guard(&lock);
+    SpinLockGuard guard(&UIMessagesLock);
     UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
     Object* object = *aspMessage;
     *aspMessage = 0;
@@ -1421,8 +1421,8 @@ void BSFixedString_ctor(void* string);
 
 struct UIMessageBase {
     const void* const* vtable;
-    BSFixedString menu;
-    uint32_t type;
+    BSFixedString Menu;
+    uint32_t eType;
 
     UIMessageBase() { UIMessage_ctor(this); }
 };
@@ -1509,7 +1509,7 @@ public:
     BSFixedString();
     ~BSFixedString();
 
-    uint8_t data[0x8];
+    uint8_t pData[0x8];
 };
 
 namespace DialogueMenuUtils {

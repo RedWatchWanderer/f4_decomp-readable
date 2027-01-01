@@ -99,7 +99,7 @@ public:
     uint64_t unk08;   // 0x8
     BSFixedString m_kName;   // 0x10
     NiTimeController* m_spControllers;   // 0x18
-    NiExtraDataContainer* m_ppkExtra;   // 0x20
+    NiExtraDataContainer* pExtra;   // 0x20
 };
 class NiAVObject : public NiObjectNET
 {

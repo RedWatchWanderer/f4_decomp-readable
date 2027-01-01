@@ -149,21 +149,21 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : ptr(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     BSTSmartPointer& operator=(T* p)
     {
-        T* old = ptr;
+        T* old = pPtr;
         if (p != old)
         {
             if (p)
                 _InterlockedIncrement(&p->refCount);
-            ptr = p;
+            pPtr = p;
             if (old && AtomicDecrement(&old->refCount) == 0)
                 delete old;
         }
         return *this;
     }
-    T* ptr;
+    T* pPtr;
 };
 
 namespace GameScript
@@ -436,9 +436,9 @@ struct Variable {
     }
 };
 
-struct VarArray {
+struct BSScrapArray_BSScript_Variable {
     uint64_t pad;
-    Variable* data;
+    Variable* pBuffer;
 };
 
 struct Src {
@@ -450,13 +450,13 @@ struct Src {
 
 // Packs native struct fields into a Papyrus variable array under script memory context.
 // src: PC_PDB_2019 0x141308d90
-bool PackStruct(const Src& src, VarArray& arArgs) {
+bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
         Variable tmp;
         BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmentEventHandler(&tmp, src.p0, src.p10);
-        tmp.Swap(arArgs.data[0]);
+        tmp.Swap(arArgs.pBuffer[0]);
     }
     {
         bool b1 = src.b8;
@@ -464,7 +464,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::BOOL) {
             tmp.value = b1 ? 1ull : 0ull;
         }
-        tmp.Swap(arArgs.data[1]);
+        tmp.Swap(arArgs.pBuffer[1]);
     }
     return true;
 }
@@ -488,7 +488,7 @@ namespace BSScript
     class TypeInfo
     {
     public:
-        uint64_t uiRawType;
+        uint64_t uData;
     };
 
     class Variable
@@ -498,7 +498,7 @@ namespace BSScript
         Variable& operator=(Variable&& aRhs) throw()
         {
             std::swap(aRhs.VarType, VarType);
-            std::swap(aRhs.uValue.p, uValue.p);
+            std::swap(aRhs.uiValue.p, uiValue.p);
             return *this;
         }
         TypeInfo VarType;       // 0x00
@@ -506,7 +506,7 @@ namespace BSScript
         {
             int64_t i;
             void* p;
-        } uValue;               // 0x08
+        } uiValue;               // 0x08
 
     private:
         void Cleanup() throw();
@@ -537,8 +537,8 @@ struct Event { char pad[0x60]; TESObjectREFR* pRef; };
 // Lambda in BGSGameScriptFragmentEventHandler.cpp; captures by reference.
 struct LocalLambda
 {
-    Holder& rHolder;
-    Event& rEvent;
+    Holder& aEvt;
+    Event& __this;
 
     bool BGSGameScriptFragmentEventHandler_lambda_44d85ecd_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) throw();
 };
@@ -548,7 +548,7 @@ bool LocalLambda::BGSGameScriptFragmentEventHandler_lambda_44d85ecd_operator_cal
 {
     ScopedMemoryContext scope(0x12);
     arArgs.SetSize(1);
-    BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmentEventHandler(rHolder.pVM, rEvent.pRef);
+    BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmentEventHandler(aEvt.pVM, __this.pRef);
     arArgs[0] = std::move(var);
     return true;
 }
@@ -634,7 +634,7 @@ class BSScrapArrayAllocator
 public:
     ScrapHeap* pScrapHeap;          // 00
     void* pData;               // 08
-    unsigned int uiCapacity;   // 10
+    unsigned int uiAllocSize;   // 10
 };
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>, reduced)
@@ -653,10 +653,10 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 // The script event whose 16-bit value is sent as the fragment's single int argument (reduced).
-struct ScriptFragmentEventData
+struct TerminalMenuItemRunEvent
 {
     char unk00[0x14];
-    unsigned short usValue;   // 14
+    unsigned short usMenuItemID;   // 14
 };
 
 // Packs the event's value as the script call's single int argument (BGSGameScriptFragmentEventHandler.cpp).
@@ -664,7 +664,7 @@ struct ScriptFragmentIntArgument
 {
     bool operator()(BSScrapArray<BSScript::Variable>& arArgs) const;
 
-    const ScriptFragmentEventData* pEvent;   // 00
+    const TerminalMenuItemRunEvent* aEvt;   // 00
 };
 
 // src: reasoned (address 0x141308fb0)
@@ -672,7 +672,7 @@ bool ScriptFragmentIntArgument::operator()(BSScrapArray<BSScript::Variable>& arA
 {
     MemoryContextScope scope(0x12);
     arArgs.SetSize(1);
-    unsigned int uiValue = pEvent->usValue;
+    unsigned int uiValue = aEvt->usMenuItemID;
     BSScript::TypeInfo kType(BSScript::TypeInfo::kInt);
     BSScript::Variable kArg(kType);
     kArg.SetUInt(uiValue);
@@ -718,9 +718,9 @@ struct Variable {
     }
 };
 
-struct VarArray {
+struct BSScrapArray_BSScript_Variable {
     uint64_t pad;
-    Variable* data;
+    Variable* pBuffer;
 };
 
 struct Inner0 {
@@ -733,7 +733,7 @@ struct Src {
 
 // Packs a single native integer field into a Papyrus variable array.
 // src: PC_PDB_2019 0x141309390
-bool PackStruct(const Src& src, VarArray& arArgs) {
+bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 1);
     {
@@ -742,7 +742,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f142;
         }
-        tmp.Swap(arArgs.data[0]);
+        tmp.Swap(arArgs.pBuffer[0]);
     }
     return true;
 }
@@ -785,9 +785,9 @@ struct Variable {
     }
 };
 
-struct VarArray {
+struct BSScrapArray_BSScript_Variable {
     uint64_t pad;
-    Variable* data;
+    Variable* pBuffer;
 };
 
 struct Inner0 {
@@ -801,7 +801,7 @@ struct Src {
 
 // Packs native struct fields into a Papyrus variable array under script memory context.
 // src: PC_PDB_2019 0x1413094d0
-bool PackStruct(const Src& src, VarArray& arArgs) {
+bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
@@ -810,7 +810,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f0c2;
         }
-        tmp.Swap(arArgs.data[0]);
+        tmp.Swap(arArgs.pBuffer[0]);
     }
     {
         uint32_t f0e2 = src.p0->f0e;
@@ -818,7 +818,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f0e2;
         }
-        tmp.Swap(arArgs.data[1]);
+        tmp.Swap(arArgs.pBuffer[1]);
     }
     return true;
 }
@@ -860,21 +860,21 @@ namespace BSScript {
     // A Papyrus value: its type and its payload.  src: RTTI (BSScrapArray<BSScript::Variable>)
     class Variable {
     public:
-        Variable(const TypeInfo& type) : varType(type) { value.raw = 0; }
+        Variable(const TypeInfo& type) : VarType(type) { uiValue.raw = 0; }
         ~Variable() { BSScript_Variable_Cleanup(this); }
 
         void SetInt(uint32_t i)
         {
-            if (varType.GetRawType() == TypeInfo::kInt)
-                value.raw = i;
+            if (VarType.GetRawType() == TypeInfo::kInt)
+                uiValue.raw = i;
         }
 
-        TypeInfo varType;
+        TypeInfo VarType;
         union {
             void* object;
             uint64_t raw;
             int32_t i;
-        } value;
+        } uiValue;
     };
 }
 
@@ -889,9 +889,9 @@ public:
     uint32_t uiSize;
 };
 
-struct FragmentStageData {
-    uint32_t uiQuest;
-    uint32_t uiStage;
+struct TESSceneActionEvent {
+    uint32_t uiSceneFormID;
+    uint32_t uiActionID;
 };
 
 // Files the allocations made in its scope under a memory context.  src: reasoned name
@@ -906,23 +906,23 @@ class FragmentArgsLambda {
 public:
     bool BGSGameScriptFragmentEventHandler_lambda_2389b5b4_operator_call(ScriptArgumentArray& arArgs) const;
 
-    const FragmentStageData* pData;
+    const TESSceneActionEvent* aEvt;
 };
 
 bool FragmentArgsLambda::BGSGameScriptFragmentEventHandler_lambda_2389b5b4_operator_call(ScriptArgumentArray& arArgs) const
 {
     MemoryContextScope context(0x12);
     arArgs.BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(1);
-    uint32_t uiStage = pData->uiStage;
+    uint32_t uiStage = aEvt->uiActionID;
     BSScript::Variable var = BSScript::Variable(BSScript::TypeInfo(BSScript::TypeInfo::kInt));
     var.SetInt(uiStage);
     BSScript::Variable& rArg = arArgs.pData[0];
-    BSScript::TypeInfo type = var.varType;
-    var.varType = rArg.varType;
-    rArg.varType = type;
-    uint64_t value = var.value.raw;
-    var.value.raw = rArg.value.raw;
-    rArg.value.raw = value;
+    BSScript::TypeInfo type = var.VarType;
+    var.VarType = rArg.VarType;
+    rArg.VarType = type;
+    uint64_t value = var.uiValue.raw;
+    var.uiValue.raw = rArg.uiValue.raw;
+    rArg.uiValue.raw = value;
     return true;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_2389b5b4_operator_call
@@ -934,13 +934,13 @@ class BSFixedString
 public:
     BSFixedString& operator=(const char* string) throw();
 
-    const char* data;
+    const char* pData;
 };
 
 
-struct FormatBuffer
+struct BSStaticStringT_1024
 {
-    char buffer[0x400];     // 0x000
+    char pMemberString[0x400];     // 0x000
     char* pString;          // 0x400
     uint32_t length;        // 0x408
 };
@@ -1011,20 +1011,20 @@ public:
 
 struct SceneAction
 {
-    uint32_t formID;
-    uint32_t action;
+    uint32_t uiSceneFormID;
+    uint32_t uiActionID;
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t id);
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* out, const char* format, ...);
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* out, const char* format, ...);
 
 void BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call(SceneAction** data, BSFixedString* aSourceName)
 {
-    TESForm* form = TESForm_GetFormByNumericID((*data)->formID);
-    FormatBuffer buffer;
+    TESForm* form = TESForm_GetFormByNumericID((*data)->uiSceneFormID);
+    BSStaticStringT_1024 buffer;
     buffer.pString = 0;
     buffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "scene %s (%08X) action %u", !form ? "<null>" : form->GetFormEditorID(), (*data)->formID, (*data)->action);
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "scene %s (%08X) action %u", !form ? "<null>" : form->GetFormEditorID(), (*data)->uiSceneFormID, (*data)->uiActionID);
     *aSourceName = buffer.pString ? buffer.pString : "";
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_c7271046_operator_call
@@ -1058,7 +1058,7 @@ public:
     BSStringT() : pString(0), uiLength(0) {}
     int SPrintF(const char* apFormat, ...);
     operator const char*() const { return pString ? pString : ""; }
-    T cBuffer[N];
+    T pMemberString[N];
     T* pString;
     unsigned int uiLength;
 };
@@ -1070,23 +1070,23 @@ public:
     void* pData;
 };
 
-struct SceneInfo
+struct TESSceneEvent
 {
-    unsigned int uiFormID;
-    int iState;
+    unsigned int uiSceneFormID;
+    int eType;
 };
 
 struct Lambda
 {
-    SceneInfo* pInfo;
+    TESSceneEvent* aEvt;
     void operator()(BSFixedString& arOut) const;
 };
 
 void Lambda::operator()(BSFixedString& arOut) const
 {
-    TESForm* pscene = TESForm::GetFormByNumericID(pInfo->uiFormID);
+    TESForm* pscene = TESForm::GetFormByNumericID(aEvt->uiSceneFormID);
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
-    buffer.SPrintF("scene %s (%08X) %s", !pscene ? "<null>" : pscene->GetFormEditorID(), pInfo->uiFormID, pInfo->iState == 0 ? "begin" : "end");
+    buffer.SPrintF("scene %s (%08X) %s", !pscene ? "<null>" : pscene->GetFormEditorID(), aEvt->uiSceneFormID, aEvt->eType == 0 ? "begin" : "end");
     arOut = buffer;
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_5b7ab3e5_operator_call
@@ -1099,7 +1099,7 @@ public:
 	~BSFixedString();
 	BSFixedString& operator=(const char* text);
 
-	void* data;
+	void* pData;
 };
 
 
@@ -1122,16 +1122,16 @@ struct SceneState_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_cal
 	uint32_t phase;
 };
 
-struct TextBuffer_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call
+struct BSStaticStringT_1024
 {
-	TextBuffer_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call() : overflow(0), length(0) {}
-	char data[0x400];
-	char* overflow;
+	BSStaticStringT_1024() : pString(0), length(0) {}
+	char pMemberString[0x400];
+	char* pString;
 	int32_t length;
 };
 
 SceneForm_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call* TESForm_GetFormByNumericID(uint32_t formId);
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(TextBuffer_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call* buffer, const char* format, ...);
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* buffer, const char* format, ...);
 
 static const char* NameOf(SceneForm_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call* form)
 {
@@ -1150,10 +1150,10 @@ struct SceneRef_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call
 BSFixedString& SceneRef_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call::BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call(BSFixedString* aSourceName)
 {
 	SceneForm_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call* pscene = TESForm_GetFormByNumericID(state->formId);
-	TextBuffer_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call buffer;
+	BSStaticStringT_1024 buffer;
 	const char* name = NameOf(pscene);
 	BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "scene %s (%08X) phase %u", name, state->formId, state->phase + 1);
-	return *aSourceName = buffer.overflow ? buffer.overflow : "";
+	return *aSourceName = buffer.pString ? buffer.pString : "";
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_10a9a02b_operator_call
 
@@ -1164,35 +1164,35 @@ public:
     BSFixedString& operator=(const char* string);
 };
 
-struct BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Info {
+struct TESTopicInfoEvent {
     char unknown0[0x10];
-    uint32_t id;
-    uint32_t hasText;
+    uint32_t uiTopicInfoFormID;
+    uint32_t eType;
 };
 
 struct BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Owner {
-    BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Info* info;
+    TESTopicInfoEvent* aEvt;
 
     void BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call(BSFixedString* result);
 };
 
-struct BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Buffer {
-    char inlineData[0x400];
-    const char* text;
+struct BSStaticStringT_1024 {
+    char pMemberString[0x400];
+    const char* pString;
     uint32_t length;
 };
 
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Buffer* buffer, const char* format, uint32_t id, const char* name);
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* buffer, const char* format, uint32_t id, const char* name);
 
 
 // Formats a topic-info description with its id and begin marker into a buffer and stores it in the result string.
 void BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Owner::BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call(BSFixedString* aSourceName)
 {
-    BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call_Buffer buffer;
-    buffer.text = 0;
+    BSStaticStringT_1024 buffer;
+    buffer.pString = 0;
     buffer.length = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "topic info %08X %s", info->id, info->hasText == 0 ? "begin" : "end");
-    *aSourceName = buffer.text ? buffer.text : "";
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "topic info %08X %s", aEvt->uiTopicInfoFormID, aEvt->eType == 0 ? "begin" : "end");
+    *aSourceName = buffer.pString ? buffer.pString : "";
 }
 }   // namespace ns_BGSGameScriptFragmentEventHandler_lambda_837b3483_operator_call
 
@@ -1233,21 +1233,21 @@ struct ObjectTypeInfo
 {
     virtual ~ObjectTypeInfo();
 
-    long refCount;                   // 0x08
-    BSFixedString name;              // 0x10
+    long uiRefCount;                   // 0x08
+    BSFixedString sName;              // 0x10
 };
 
 // Holds a reference to a script class description.
-struct ObjectTypeInfoPointer
+struct BSTSmartPointer_BSScript_ObjectTypeInfo
 {
     void Release()
     {
-        ObjectTypeInfo* typeInfo = pointer;
-        if (typeInfo && _InterlockedDecrement(&typeInfo->refCount) == 0)
+        ObjectTypeInfo* typeInfo = pPtr;
+        if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
             delete typeInfo;
     }
 
-    ObjectTypeInfo* pointer;
+    ObjectTypeInfo* pPtr;
 };
 
 // A script variable's type: a raw type code, or a class pointer tagged in bit 0
@@ -1273,7 +1273,7 @@ struct TypeInfo
     };
 };
 
-TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const BSTSmartPointer_BSScript_ObjectTypeInfo* typeInfo, bool isArray);
 TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
 // Returns the class a type names, or null.
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(const TypeInfo* type);
@@ -1294,11 +1294,11 @@ void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
 void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
-struct ObjectPointer
+struct BSTSmartPointer_BSScript_Object
 {
     void Release()
     {
-        Object* object = pointer;
+        Object* object = pPtr;
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
@@ -1308,7 +1308,7 @@ struct ObjectPointer
         }
     }
 
-    Object* pointer;
+    Object* pPtr;
 };
 
 // A script value: its type and its data.
@@ -1316,18 +1316,18 @@ struct Variable
 {
     void Clear()
     {
-        type.Reset();
-        value = 0;
+        VarType.Reset();
+        uiValue = 0;
     }
 
-    TypeInfo type;                   // 0x00
-    uint64_t value;                  // 0x08
+    TypeInfo VarType;                   // 0x00
+    uint64_t uiValue;                  // 0x08
 };
 
 // Releases what a variable holds.
 void BSScript_Variable_Cleanup(Variable* variable);
 // Stores an object in the variable.
-void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const ObjectPointer* object);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const BSTSmartPointer_BSScript_Object* object);
 
 // Maps game objects to script handles.
 struct IObjectHandlePolicy
@@ -1354,7 +1354,7 @@ struct IVirtualMachine
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk40();
-    virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
+    virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer_BSScript_ObjectTypeInfo& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
     virtual void GetTypeIDForScriptObject();
@@ -1368,7 +1368,7 @@ struct IVirtualMachine
     virtual void GetScriptStructTypeNoLoad();
     virtual void GetChildStructTypes();
     virtual void UnkB0();
-    virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
+    virtual bool CreateObject(const BSFixedString& className, BSTSmartPointer_BSScript_Object& object);
     virtual void CreateStruct();
     virtual void UnkC8();
     virtual void UnkD0();
@@ -1376,7 +1376,7 @@ struct IVirtualMachine
     virtual void UnkE0();
     virtual void UnkE8();
     virtual void ForEachBoundObject();
-    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
+    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, BSTSmartPointer_BSScript_Object& object, bool exactMatch);
     virtual void MoveBoundObjects();
     virtual void ResetAllBoundObjects();
     virtual void CastObject();
@@ -1400,7 +1400,7 @@ struct IVirtualMachine
 };
 
 // Attaches a newly created script object to the game object.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler(ObjectPointer* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler(BSTSmartPointer_BSScript_Object* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
 
 // Builds the script variable for a game object of form type 0x40: finds the
 // script object bound to it, or creates and binds one, and returns it.
@@ -1412,8 +1412,8 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmen
     {
         TypeInfo type;
         {
-            ObjectTypeInfoPointer typeInfo;
-            typeInfo.pointer = NULL;
+            BSTSmartPointer_BSScript_ObjectTypeInfo typeInfo;
+            typeInfo.pPtr = NULL;
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
@@ -1430,26 +1430,26 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptFragmen
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer pnewObj;
-        pnewObj.pointer = NULL;
+        BSTSmartPointer_BSScript_Object pnewObj;
+        pnewObj.pPtr = NULL;
         uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
-        const char* className = BSFixedString_QString(&typeInfo->name);
+        const char* className = BSFixedString_QString(&typeInfo->sName);
         if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
-            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
+            && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (pnewObj.pointer)
+        if (pnewObj.pPtr)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
             Variable previous;
-            TypeInfo oldType = result.type;
-            result.type = *newType;
-            previous.type = oldType;
-            previous.value = result.value;
-            result.value = 0;
+            TypeInfo oldType = result.VarType;
+            result.VarType = *newType;
+            previous.VarType = oldType;
+            previous.uiValue = result.uiValue;
+            result.uiValue = 0;
             BSScript_Variable_Cleanup(&previous);
             BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
@@ -1470,21 +1470,21 @@ struct ObjectTypeInfo
 {
     virtual ~ObjectTypeInfo();
 
-    long refCount;                   // 0x08
-    BSFixedString name;              // 0x10
+    long uiRefCount;                   // 0x08
+    BSFixedString sName;              // 0x10
 };
 
 // Holds a reference to a script class description.
-struct ObjectTypeInfoPointer
+struct BSTSmartPointer_BSScript_ObjectTypeInfo
 {
     void Release()
     {
-        ObjectTypeInfo* typeInfo = pointer;
-        if (typeInfo && _InterlockedDecrement(&typeInfo->refCount) == 0)
+        ObjectTypeInfo* typeInfo = pPtr;
+        if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
             delete typeInfo;
     }
 
-    ObjectTypeInfo* pointer;
+    ObjectTypeInfo* pPtr;
 };
 
 // A script variable's type: a raw type code, or a class pointer tagged in bit 0
@@ -1510,7 +1510,7 @@ struct TypeInfo
     };
 };
 
-TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const BSTSmartPointer_BSScript_ObjectTypeInfo* typeInfo, bool isArray);
 TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
 // Returns the class a type names, or null.
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(const TypeInfo* type);
@@ -1531,11 +1531,11 @@ void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
 void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
-struct ObjectPointer
+struct BSTSmartPointer_BSScript_Object
 {
     void Release()
     {
-        Object* object = pointer;
+        Object* object = pPtr;
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
@@ -1545,7 +1545,7 @@ struct ObjectPointer
         }
     }
 
-    Object* pointer;
+    Object* pPtr;
 };
 
 // A script value: its type and its data.
@@ -1553,18 +1553,18 @@ struct Variable
 {
     void Clear()
     {
-        type.Reset();
-        value = 0;
+        VarType.Reset();
+        uiValue = 0;
     }
 
-    TypeInfo type;                   // 0x00
-    uint64_t value;                  // 0x08
+    TypeInfo VarType;                   // 0x00
+    uint64_t uiValue;                  // 0x08
 };
 
 // Releases what a variable holds.
 void BSScript_Variable_Cleanup(Variable* variable);
 // Stores an object in the variable.
-void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const ObjectPointer* object);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const BSTSmartPointer_BSScript_Object* object);
 
 // Maps game objects to script handles.
 struct IObjectHandlePolicy
@@ -1591,7 +1591,7 @@ struct IVirtualMachine
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk40();
-    virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
+    virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer_BSScript_ObjectTypeInfo& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
     virtual void GetTypeIDForScriptObject();
@@ -1605,7 +1605,7 @@ struct IVirtualMachine
     virtual void GetScriptStructTypeNoLoad();
     virtual void GetChildStructTypes();
     virtual void UnkB0();
-    virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
+    virtual bool CreateObject(const BSFixedString& className, BSTSmartPointer_BSScript_Object& object);
     virtual void CreateStruct();
     virtual void UnkC8();
     virtual void UnkD0();
@@ -1613,7 +1613,7 @@ struct IVirtualMachine
     virtual void UnkE0();
     virtual void UnkE8();
     virtual void ForEachBoundObject();
-    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
+    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, BSTSmartPointer_BSScript_Object& object, bool exactMatch);
     virtual void MoveBoundObjects();
     virtual void ResetAllBoundObjects();
     virtual void CastObject();
@@ -1637,7 +1637,7 @@ struct IVirtualMachine
 };
 
 // Attaches a newly created script object to the game object.
-void BSScript_Internal_BindCObject_BGSRefAlias(ObjectPointer* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
+void BSScript_Internal_BindCObject_BGSRefAlias(BSTSmartPointer_BSScript_Object* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
 
 // Builds the script variable for a game object of form type 0xa1: finds the
 // script object bound to it, or creates and binds one, and returns it.
@@ -1649,8 +1649,8 @@ Variable BSScript_Internal_CreateVarFromValue_BGSRefAlias(const void* form, IVir
     {
         TypeInfo type;
         {
-            ObjectTypeInfoPointer typeInfo;
-            typeInfo.pointer = NULL;
+            BSTSmartPointer_BSScript_ObjectTypeInfo typeInfo;
+            typeInfo.pPtr = NULL;
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
@@ -1667,26 +1667,26 @@ Variable BSScript_Internal_CreateVarFromValue_BGSRefAlias(const void* form, IVir
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer pnewObj;
-        pnewObj.pointer = NULL;
+        BSTSmartPointer_BSScript_Object pnewObj;
+        pnewObj.pPtr = NULL;
         uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0xa1, form);
-        const char* className = BSFixedString_QString(&typeInfo->name);
+        const char* className = BSFixedString_QString(&typeInfo->sName);
         if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
-            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
+            && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_BGSRefAlias(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (pnewObj.pointer)
+        if (pnewObj.pPtr)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
             Variable previous;
-            TypeInfo oldType = result.type;
-            result.type = *newType;
-            previous.type = oldType;
-            previous.value = result.value;
-            result.value = 0;
+            TypeInfo oldType = result.VarType;
+            result.VarType = *newType;
+            previous.VarType = oldType;
+            previous.uiValue = result.uiValue;
+            result.uiValue = 0;
             BSScript_Variable_Cleanup(&previous);
             BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
@@ -1768,7 +1768,7 @@ struct ObjectTypeInfo
     virtual void* destroy(uint32_t flags);
     uint32_t uiRefCount;
     uint32_t field_0c;
-    uint8_t field_10;
+    void* sName;
 };
 
 struct Object
@@ -1777,9 +1777,9 @@ struct Object
     ObjectTypeInfo* pType;
 };
 
-struct Wrapper
+struct BSTSmartPointer_BSScript_Object
 {
-    Object* node;
+    Object* pPtr;
 };
 
 struct IObjectHandlePolicy
@@ -1856,15 +1856,15 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler(Wrapper* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptFragmentEventHandler(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->pType) {
-        shared = wrapper->node->pType;
+    if (wrapper->pPtr->pType) {
+        shared = wrapper->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+    if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
@@ -1894,9 +1894,9 @@ struct Object
     ObjectTypeInfo* pType;
 };
 
-struct Owner
+struct BSTSmartPointer_BSScript_Object
 {
-    Object* holder;
+    Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -1971,15 +1971,15 @@ public:
     virtual void* GetObjectBindPolicy();
 };
 
-void BSScript_ObjectBindPolicy_BindObject(void* target, Owner* owner, void* entry);
+void BSScript_ObjectBindPolicy_BindObject(void* target, BSTSmartPointer_BSScript_Object* owner, void* entry);
 
-void BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(Owner* owner, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESPackage_BGSGameScriptFragmentEventHandler(BSTSmartPointer_BSScript_Object* owner, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     uint32_t id = 0;
     ObjectTypeInfo* object = 0;
-    if (owner->holder->pType)
+    if (owner->pPtr->pType)
     {
-        object = owner->holder->pType;
+        object = owner->pPtr->pType;
         _InterlockedIncrement(&object->uiRefCount);
     }
 
@@ -2013,8 +2013,8 @@ struct Object {
     ObjectTypeInfo* pType;
 };
 
-struct Holder {
-    Object* pair;
+struct BSTSmartPointer_BSScript_Object {
+    Object* pPtr;
 };
 
 struct IObjectHandlePolicy;
@@ -2093,15 +2093,15 @@ struct IVirtualMachine {
     SourceVTable* vtable;
 };
 
-void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
+void BSScript_ObjectBindPolicy_BindObject(void* object, BSTSmartPointer_BSScript_Object* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler(Holder* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_Actor_BGSGameScriptFragmentEventHandler(BSTSmartPointer_BSScript_Object* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pair->pType) {
-        held = holder->pair->pType;
+    if (holder->pPtr->pType) {
+        held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
     if (arVM->vtable->probe(arVM, &held->sName, &value)) {
@@ -2382,27 +2382,27 @@ struct ThreadScrapSTLAllocator {
 };
 
 // GameScript SingleSimpleArgument<...>: the fields its copy takes.  src: RTTI (type), reasoned (fields)
-struct SingleSimpleArgumentCallable {
-    uint32_t field00;
+struct GameScript_SingleSimpleArgument_unsigned_int {
+    uint32_t TheValue;
     uint8_t unknown04[0x4];
-    uint64_t field08;
-    SingleSimpleArgumentCallable(const SingleSimpleArgumentCallable& other)
-        : field00(other.field00), field08(other.field08) {}
+    uint64_t rVM;
+    GameScript_SingleSimpleArgument_unsigned_int(const GameScript_SingleSimpleArgument_unsigned_int& other)
+        : TheValue(other.TheValue), rVM(other.rVM) {}
 };
 
 // The stored function object for this callable.
 struct SingleSimpleArgumentFunctionImpl {
     const void* vtable;
-    SingleSimpleArgumentCallable callable;
+    GameScript_SingleSimpleArgument_unsigned_int callable;
     ThreadScrapAllocatorCopy allocator;
-    explicit SingleSimpleArgumentFunctionImpl(const SingleSimpleArgumentCallable& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
+    explicit SingleSimpleArgumentFunctionImpl(const GameScript_SingleSimpleArgument_unsigned_int& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const SingleSimpleArgumentCallable& aFunc)
+ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const GameScript_SingleSimpleArgument_unsigned_int& aFunc)
 {
     ThreadScrapSTLAllocator allocator;
-    SingleSimpleArgumentCallable callable(aFunc);
+    GameScript_SingleSimpleArgument_unsigned_int callable(aFunc);
     void* block = allocator.allocate(sizeof(SingleSimpleArgumentFunctionImpl));
     function->impl = block ? new (block) SingleSimpleArgumentFunctionImpl(callable) : 0;
     return function;
@@ -2511,7 +2511,7 @@ public:
 namespace GameScript {
     struct Inner {
         void** vtbl;
-        long refCount;
+        long m_uiRefCount;
     };
 
     struct RefObj {
@@ -2521,15 +2521,15 @@ namespace GameScript {
 
     class SingleActorArgument {
     public:
-        RefObj* obj;
-        uint64_t unk08;
+        RefObj* pArg;
+        uint64_t rVM;
         SingleActorArgument(const SingleActorArgument& other) throw() {
             GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(this, &other);
         }
         ~SingleActorArgument() throw() {
-            if (obj) {
-                Inner* inner = &obj->inner;
-                if (((_InterlockedExchangeAdd(&inner->refCount, -1) - 1) & 0x3ff) == 0) {
+            if (pArg) {
+                Inner* inner = &pArg->inner;
+                if (((_InterlockedExchangeAdd(&inner->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
                     ((void(*)(Inner*))inner->vtbl[1])(inner);
                 }
             }
@@ -2540,9 +2540,9 @@ namespace GameScript {
     };
 }
 
-struct FuncLayout {
+struct std_function_bool_BSScrapArray_BSScript_Variable {
     uint8_t pad0[0x18];
-    void* impl;
+    void* _Impl;
 };
 
 struct Scratch {
@@ -2557,13 +2557,13 @@ typedef std::_Func_impl<
     std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil
 > ImplType;
 
-FuncLayout* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleActorArgument(FuncLayout* dst, std::allocator_arg_t, const BSTThreadScrapSTLAllocator<void>& _Ax, GameScript::SingleActorArgument _Func)
+std_function_bool_BSScrapArray_BSScript_Variable* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleActorArgument(std_function_bool_BSScrapArray_BSScript_Variable* dst, std::allocator_arg_t, const BSTThreadScrapSTLAllocator<void>& _Ax, GameScript::SingleActorArgument _Func)
 {
     Scratch scratch;
     scratch.value = 0;
     BSTThreadScrapSTLAllocator<ImplType> al(_Ax);
     ImplType* mem = al.allocate(1);
-    dst->impl = new (mem) ImplType(_Func, _Ax);
+    dst->_Impl = new (mem) ImplType(_Func, _Ax);
     return dst;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleActorArgument
@@ -2675,7 +2675,7 @@ public:
 namespace GameScript {
     struct Inner {
         void** vtbl;
-        long refCount;
+        long m_uiRefCount;
     };
 
     struct RefObj {
@@ -2685,13 +2685,13 @@ namespace GameScript {
 
     class SingleObjectRefrHandleArgument {
     public:
-        RefObj* obj;
-        uint64_t unk08;
+        RefObj* pArg;
+        uint64_t rVM;
         SingleObjectRefrHandleArgument(const SingleObjectRefrHandleArgument& other) throw();
         ~SingleObjectRefrHandleArgument() throw() {
-            if (obj) {
-                Inner* inner = &obj->inner;
-                if (((_InterlockedExchangeAdd(&inner->refCount, -1) - 1) & 0x3ff) == 0) {
+            if (pArg) {
+                Inner* inner = &pArg->inner;
+                if (((_InterlockedExchangeAdd(&inner->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
                     ((void(*)(Inner*))inner->vtbl[1])(inner);
                 }
             }
@@ -2712,9 +2712,9 @@ struct FuncImpl {
     FuncImpl(const GameScript::SingleObjectRefrHandleArgument& a) : vptr(std_Func_impl_vftable_SingleObjectRefrHandleArgument), arg(a) {}
 };
 
-struct FuncLayout {
+struct std_function_bool_BSScrapArray_BSScript_Variable {
     uint8_t pad0[0x18];
-    void* impl;
+    void* _Impl;
 };
 
 struct Scratch {
@@ -2722,13 +2722,13 @@ struct Scratch {
 };
 
 // src: PC_PDB_2019 0x14130c330
-FuncLayout* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleObjectRefrHandleArgument(FuncLayout* dst, void* apArgTag, const BSTThreadScrapSTLAllocator<void>& _Ax, GameScript::SingleObjectRefrHandleArgument _Func)
+std_function_bool_BSScrapArray_BSScript_Variable* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleObjectRefrHandleArgument(std_function_bool_BSScrapArray_BSScript_Variable* dst, void* apArgTag, const BSTThreadScrapSTLAllocator<void>& _Ax, GameScript::SingleObjectRefrHandleArgument _Func)
 {
     Scratch scratch;
     scratch.value = 0;
     BSTThreadScrapSTLAllocator<FuncImpl> al(_Ax);
     FuncImpl* mem = al.allocate(1);
-    dst->impl = new (mem) FuncImpl(_Func);
+    dst->_Impl = new (mem) FuncImpl(_Func);
     return dst;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleObjectRefrHandleArgument
@@ -2811,8 +2811,8 @@ struct AllocationContextScope
 
 struct LocalVariable
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t VarType;
+    uint64_t uiValue;
 };
 
 struct Object;
@@ -2916,8 +2916,8 @@ struct AllocationContextScope
 
 struct LocalVariable
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t VarType;
+    uint64_t uiValue;
 };
 
 struct Object;
@@ -3021,8 +3021,8 @@ struct AllocationContextScope
 
 struct LocalVariable
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t VarType;
+    uint64_t uiValue;
 };
 
 struct Object;
@@ -3131,27 +3131,27 @@ struct ThreadScrapSTLAllocator {
 };
 
 // GameScript SingleSimpleArgument<...>: the fields its copy takes.  src: RTTI (type), reasoned (fields)
-struct SingleSimpleArgumentCallable {
-    uint32_t field00;
+struct GameScript_SingleSimpleArgument_unsigned_int {
+    uint32_t TheValue;
     uint8_t unknown04[0x4];
-    uint64_t field08;
-    SingleSimpleArgumentCallable(const SingleSimpleArgumentCallable& other)
-        : field00(other.field00), field08(other.field08) {}
+    uint64_t rVM;
+    GameScript_SingleSimpleArgument_unsigned_int(const GameScript_SingleSimpleArgument_unsigned_int& other)
+        : TheValue(other.TheValue), rVM(other.rVM) {}
 };
 
 // The stored function object for this callable.
 struct SingleSimpleArgumentFunctionImpl {
     const void* vtable;
-    SingleSimpleArgumentCallable callable;
+    GameScript_SingleSimpleArgument_unsigned_int callable;
     ThreadScrapAllocatorCopy allocator;
-    explicit SingleSimpleArgumentFunctionImpl(const SingleSimpleArgumentCallable& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
+    explicit SingleSimpleArgumentFunctionImpl(const GameScript_SingleSimpleArgument_unsigned_int& source) : vtable(std_Func_impl_vftable_SingleSimpleArgument_uint), callable(source) {}
 };
 
 // src: RTTI (std::function constructor from the callable whose _Func_impl vtable it stores)
-ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const SingleSimpleArgumentCallable& arFunctor)
+ScriptArrayCallbackFunction* ThreadScrapFunction_SingleSimpleArgument_Construct(ScriptArrayCallbackFunction* function, const GameScript_SingleSimpleArgument_unsigned_int& arFunctor)
 {
     ThreadScrapSTLAllocator allocator;
-    SingleSimpleArgumentCallable callable(arFunctor);
+    GameScript_SingleSimpleArgument_unsigned_int callable(arFunctor);
     void* block = allocator.allocate(sizeof(SingleSimpleArgumentFunctionImpl));
     function->impl = block ? new (block) SingleSimpleArgumentFunctionImpl(callable) : 0;
     return function;
@@ -3551,19 +3551,19 @@ struct Lambda672a9e28FuncImpl
     BSTThreadScrapSTLAllocator<Lambda672a9e28FuncImpl> allocator;
 };
 
-struct ScrapVariableArrayFunction
+struct std__Func_class
 {
     void _Do_alloc(const Lambda672a9e28& val, BSTThreadScrapSTLAllocator<void> ax);
 
-    void* space[3];                  // small-object storage
-    Lambda672a9e28FuncImpl* impl;    // 18
+    void* _Space[3];                  // small-object storage
+    Lambda672a9e28FuncImpl* _Impl;    // 18
 };
 
-void ScrapVariableArrayFunction::_Do_alloc(const Lambda672a9e28& _Val, BSTThreadScrapSTLAllocator<void> _Ax)
+void std__Func_class::_Do_alloc(const Lambda672a9e28& _Val, BSTThreadScrapSTLAllocator<void> _Ax)
 {
     BSTThreadScrapSTLAllocator<Lambda672a9e28FuncImpl> al = _Ax;
     Lambda672a9e28FuncImpl* ptr = al.allocate(1);
-    impl = ::new (ptr) Lambda672a9e28FuncImpl(_Val);
+    _Impl = ::new (ptr) Lambda672a9e28FuncImpl(_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_672a9e28
 
@@ -3691,17 +3691,17 @@ struct FuncImpl
 };
 
 // Function object holding the implementation pointer at offset 0x18.  // src: PDB 1.10.155
-struct FuncClass
+struct std__Func_class
 {
     unsigned char reserved[0x18];
-    FuncImpl* impl;
+    FuncImpl* _Impl;
 };
 
 // Two captured pointers of the event-handler lambda.  // src: PDB 1.10.155
 struct Callable
 {
-    void* event;
-    void* owner;
+    void* aEvt;
+    void* __this;
 };
 
 // Stateless scrap allocator forwarded to the allocation hook.  // src: PDB 1.10.155
@@ -3716,9 +3716,9 @@ struct Guard
 };
 
 // Allocates the callable in a scrap block and installs it in the function object.  // src: PDB 1.10.155
-void std_Func_class_Do_alloc_lambda_eaa26a7c(FuncClass* self, Callable* _Val, ThreadScrapAllocator _Ax)
+void std_Func_class_Do_alloc_lambda_eaa26a7c(std__Func_class* self, Callable* _Val, ThreadScrapAllocator _Ax)
 {
-    FuncClass* p = self;
+    std__Func_class* p = self;
     Guard guard;
     guard.state = 0;
 
@@ -3730,12 +3730,12 @@ void std_Func_class_Do_alloc_lambda_eaa26a7c(FuncClass* self, Callable* _Val, Th
     if (impl != nullptr)
     {
         impl->vftable = std_Func_impl_vftable_lambda_eaa26a7c;
-        impl->event = _Val->event;
-        impl->owner = _Val->owner;
-        p->impl = impl;
+        impl->event = _Val->aEvt;
+        impl->owner = _Val->__this;
+        p->_Impl = impl;
     }
     else
-        p->impl = nullptr;
+        p->_Impl = nullptr;
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_eaa26a7c
 
@@ -3779,13 +3779,13 @@ struct SingleActorArgument {
 };
 }
 
-struct FuncStorage {
+struct std__Func_class {
     void* pad[3];
-    void* impl;
+    void* _Impl;
 };
 
 // src: PC_PDB_2019 0x14130dba0
-void std_Func_class_Do_alloc_SingleActorArgument(FuncStorage* function, GameScript::SingleActorArgument& _Val, std::BSTThreadScrapSTLAllocator<void> _Ax)
+void std_Func_class_Do_alloc_SingleActorArgument(std__Func_class* function, GameScript::SingleActorArgument& _Val, std::BSTThreadScrapSTLAllocator<void> _Ax)
 {
     std::BSTThreadScrapSTLAllocator<void> allocator;
     void* block = allocator.allocate(0x20);
@@ -3797,7 +3797,7 @@ void std_Func_class_Do_alloc_SingleActorArgument(FuncStorage* function, GameScri
     } else {
         result = 0;
     }
-    function->impl = result;
+    function->_Impl = result;
 }
 }   // namespace ns_std_Func_class_Do_alloc_SingleActorArgument
 
@@ -4335,14 +4335,14 @@ struct SingleActorArgument {
 };
 }
 
-struct FuncStorage {
+struct std__Func_class {
     void* pad[3];
-    void* impl;
+    void* _Impl;
 };
 
 // src: PC_PDB_2019 0x14130dba0
 // std::_Func_class<bool,BSScrapArray<BSScript::Variable> & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Reset_alloc<GameScript::SingleAc in the 2019 PC symbols; placeholder name kept (template: std::_Func_class<bool,BSScrapArray<BSScript::Variable> & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::)
-void std_Func_class_Reset_alloc_SingleActorArgument(FuncStorage* function, GameScript::SingleActorArgument& _Val, std::BSTThreadScrapSTLAllocator<void> _Ax)
+void std_Func_class_Reset_alloc_SingleActorArgument(std__Func_class* function, GameScript::SingleActorArgument& _Val, std::BSTThreadScrapSTLAllocator<void> _Ax)
 {
     std::BSTThreadScrapSTLAllocator<void> allocator;
     void* block = allocator.allocate(0x20);
@@ -4354,7 +4354,7 @@ void std_Func_class_Reset_alloc_SingleActorArgument(FuncStorage* function, GameS
     } else {
         result = 0;
     }
-    function->impl = result;
+    function->_Impl = result;
 }
 }   // namespace ns_std_Func_class_Reset_alloc_SingleActorArgument
 
@@ -4498,17 +4498,17 @@ namespace ns_BSTArray_BSScript_Variable_BSScrapArrayAllocator_ctor_BGSGameScript
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
 
-struct PointerListB {
-    void* unk00;                      // 0x00
+struct BSTArray_BSScript_Variable_BSScrapArrayAllocator {
+    void* pScrapHeap;                      // 0x00
     BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
     BSTArrayBase base;                // 0x18 size
 };
 
 void* BSTArrayBase_ctor(BSTArrayBase* base);
 
-PointerListB* BSTArray_BSScript_Variable_BSScrapArrayAllocator_ctor_BGSGameScriptFragmentEventHandler(PointerListB* self)
+BSTArray_BSScript_Variable_BSScrapArrayAllocator* BSTArray_BSScript_Variable_BSScrapArrayAllocator_ctor_BGSGameScriptFragmentEventHandler(BSTArray_BSScript_Variable_BSScrapArrayAllocator* self)
 {
-    self->unk00 = 0;
+    self->pScrapHeap = 0;
     self->allocator.data = 0;
     self->allocator.capacity = 0;
     BSTArrayBase_ctor(&self->base);
@@ -4583,20 +4583,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSTSmartPointer_Object(OwnerBlock239D* self)
+void std_Func_class_dtor_BSTSmartPointer_Object(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSTSmartPointer_Object
@@ -4629,17 +4629,17 @@ struct TESObjectREFR
 
 // std::function implementation holding a single actor argument; the callable
 // stores the actor pointer at offset 8.  // src: PDB 1.10.155
-struct FuncImplActor
+struct std__Func_impl
 {
     const void* vftable;
-    TESObjectREFR* pObject;
+    TESObjectREFR* _Callee__Object_pArg;
 };
 
 // Destructor of the std::function wrapper for GameScript::SingleActorArgument.  // src: PDB 1.10.155
-void std_Func_impl_dtor_SingleActorArgument(FuncImplActor* self)
+void std_Func_impl_dtor_SingleActorArgument(std__Func_impl* self)
 {
     self->vftable = std_Func_impl_vftable_SingleActorArgument;
-    TESObjectREFR* object = self->pObject;
+    TESObjectREFR* object = self->_Callee__Object_pArg;
     if (object != nullptr)
         object->handleRef.DecRefHandle();
     self->vftable = std_Func_base_vftable_BSScrapArray;
@@ -4652,15 +4652,15 @@ extern "C" void* std_Func_impl_vftable_SingleObjectRefrHandleArgument;
 extern "C" void* std_Func_base_vftable_BSScrapArray;
 
 
-struct Cls {
+struct std__Func_impl {
     void* vtable;
-    uint8_t* ptr;
+    uint8_t* _Callee__Object_pArg;
 };
 
-extern "C" void std_Func_impl_dtor_SingleObjectRefrHandleArgument(Cls* self)
+extern "C" void std_Func_impl_dtor_SingleObjectRefrHandleArgument(std__Func_impl* self)
 {
     self->vtable = &std_Func_impl_vftable_SingleObjectRefrHandleArgument;
-    uint8_t* p = self->ptr;
+    uint8_t* p = self->_Callee__Object_pArg;
     if (p != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(p + 0x20);
         long prev = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -4688,14 +4688,14 @@ struct ControlBlock {
 // Holds a pointer to a shared control block; the vtable slot is switched to the base table on exit.
 struct FunctorHandle {
     void* vtable;
-    char* block;
+    char* _Callee__Object_spSpeaker;
 };
 
 // Drops one reference on the control block embedded at block + 0x20. When the new count has its low 10 bits clear,
 // the block's slot 1 (destroy) is called.
 void std_Func_impl_dtor_TopicInfoEventArguments(FunctorHandle* self) {
     self->vtable = std_Func_impl_vftable_TopicInfoEventArguments;
-    char* block = self->block;
+    char* block = self->_Callee__Object_spSpeaker;
     if (block != nullptr) {
         ControlBlock* control = (ControlBlock*)(block + 0x20);
         if ((_InterlockedDecrement(&control->refCount) & 0x3ff) == 0) {
@@ -4712,7 +4712,7 @@ struct ObjectStub
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_dtor_bool_BSScript();
@@ -4720,16 +4720,16 @@ struct ObjectStub
 
 void ObjectStub::std_function_dtor_bool_BSScript()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 
@@ -4770,9 +4770,9 @@ struct Variable {
     }
 };
 
-struct VarArray {
+struct BSScrapArray_BSScript_Variable {
     uint64_t pad;
-    Variable* data;
+    Variable* pBuffer;
 };
 
 struct Src {
@@ -4781,7 +4781,7 @@ struct Src {
 
 // Packs a single native integer field into a Papyrus variable array.
 // src: PC_PDB_2019 0x14130f740
-bool PackStruct(const Src& src, VarArray& arArgs) {
+bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 1);
     {
@@ -4790,7 +4790,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = v0;
         }
-        tmp.Swap(arArgs.data[0]);
+        tmp.Swap(arArgs.pBuffer[0]);
     }
     return true;
 }
@@ -5412,14 +5412,14 @@ void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_SingleSimpleArg
 
 // @f4 0x14130fef0
 namespace ns_std_Func_impl_scalar_deleting_dtor_SingleActorArgument {
-struct Object;
+struct std__Func_impl;
 struct TESObjectREFR;
 struct NiRefObject;
 
-struct Object
+struct std__Func_impl
 {
     void* m0; // +0x0
-    TESObjectREFR* m8; // +0x8
+    TESObjectREFR* _Callee__Object_pArg; // +0x8
 };
 
 struct TESObjectREFR
@@ -5443,12 +5443,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* std_Func_impl_scalar_deleting_dtor_SingleActorArgument(Object* apArg1, int apArg2)
+void* std_Func_impl_scalar_deleting_dtor_SingleActorArgument(std__Func_impl* apArg1, int apArg2)
 {
     apArg1->m0 = std_Func_impl_vftable_SingleActorArgument;
-    if (apArg1->m8 != 0)
+    if (apArg1->_Callee__Object_pArg != 0)
     {
-        NiRefObject* sub = (NiRefObject*)&apArg1->m8->m20;
+        NiRefObject* sub = (NiRefObject*)&apArg1->_Callee__Object_pArg->m20;
         long result = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result - 1) & 0x3ff) == 0)
         {
@@ -5470,14 +5470,14 @@ void* std_Func_impl_scalar_deleting_dtor_SingleActorArgument(Object* apArg1, int
 
 // @f4 0x14130ff80
 namespace ns_std_Func_impl_scalar_deleting_dtor_SingleObjectRefrHandleArgument {
-struct Object;
+struct std__Func_impl;
 struct TESObjectREFR;
 struct NiRefObject;
 
-struct Object
+struct std__Func_impl
 {
     void* m0; // +0x0
-    TESObjectREFR* m8; // +0x8
+    TESObjectREFR* _Callee__Object_pArg; // +0x8
 };
 
 struct TESObjectREFR
@@ -5501,12 +5501,12 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* std_Func_impl_scalar_deleting_dtor_SingleObjectRefrHandleArgument(Object* apArg1, int apArg2)
+void* std_Func_impl_scalar_deleting_dtor_SingleObjectRefrHandleArgument(std__Func_impl* apArg1, int apArg2)
 {
     apArg1->m0 = std_Func_impl_vftable_SingleObjectRefrHandleArgument;
-    if (apArg1->m8 != 0)
+    if (apArg1->_Callee__Object_pArg != 0)
     {
-        NiRefObject* sub = (NiRefObject*)&apArg1->m8->m20;
+        NiRefObject* sub = (NiRefObject*)&apArg1->_Callee__Object_pArg->m20;
         long result = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result - 1) & 0x3ff) == 0)
         {
@@ -5535,7 +5535,7 @@ struct NiRefObject;
 struct Object
 {
     void* m0; // +0x0
-    TESObjectREFR* m8; // +0x8
+    TESObjectREFR* _Callee__Object_spSpeaker; // +0x8
 };
 
 struct TESObjectREFR
@@ -5562,9 +5562,9 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* std_Func_impl_scalar_deleting_dtor_TopicInfoEventArguments(Object* apArg1, int apArg2)
 {
     apArg1->m0 = std_Func_impl_vftable_TopicInfoEventArguments;
-    if (apArg1->m8 != 0)
+    if (apArg1->_Callee__Object_spSpeaker != 0)
     {
-        NiRefObject* sub = (NiRefObject*)&apArg1->m8->m20;
+        NiRefObject* sub = (NiRefObject*)&apArg1->_Callee__Object_spSpeaker->m20;
         long result = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result - 1) & 0x3ff) == 0)
         {
@@ -5739,8 +5739,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_infoArgs;
+    void* _Callee__Object_fragmentArgs;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -5756,8 +5756,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_099db766_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_099db766;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_infoArgs = impl->_Callee__Object_infoArgs;
+        copy->_Callee__Object_fragmentArgs = impl->_Callee__Object_fragmentArgs;
     }
     return copy;
 }
@@ -5841,8 +5841,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_infoArgs;
+    void* _Callee__Object_fragmentArgs;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -5858,8 +5858,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_443487bc_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_443487bc;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_infoArgs = impl->_Callee__Object_infoArgs;
+        copy->_Callee__Object_fragmentArgs = impl->_Callee__Object_fragmentArgs;
     }
     return copy;
 }
@@ -5893,8 +5893,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_aEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -5910,8 +5910,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_44d85ecd_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_44d85ecd;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_aEvt = impl->_Callee__Object_aEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -5945,8 +5945,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_aEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -5962,8 +5962,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_53c4cd4f_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_53c4cd4f;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_aEvt = impl->_Callee__Object_aEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -5992,8 +5992,8 @@ struct FuncBase {
 
 // _Callable_obj of a lambda with one 8-byte capture.
 struct LambdaCallable {
-    const void* capture;
-    LambdaCallable(const LambdaCallable& other) : capture(other.capture) {}
+    const void* _Object;
+    LambdaCallable(const LambdaCallable& other) : _Object(other._Object) {}
 };
 
 // BSTThreadScrapSTLAllocator rebound to the 0x18-byte _Func_impl: stateless, allocates from the thread's scrap heap.
@@ -6013,10 +6013,10 @@ struct ScrapAllocator {
 
 struct LambdaFuncImpl : FuncBase {
     LambdaCallable callee;
-    ScrapAllocator allocator;
+    ScrapAllocator _Myal;
 
     LambdaFuncImpl(const LambdaCallable& value, const ScrapAllocator& alloc = ScrapAllocator())
-        : FuncBase(std_Func_impl_vftable_lambda_5b7ab3e5), callee(value), allocator(alloc)
+        : FuncBase(std_Func_impl_vftable_lambda_5b7ab3e5), callee(value), _Myal(alloc)
     {
     }
 
@@ -6027,7 +6027,7 @@ struct LambdaFuncImpl : FuncBase {
 LambdaFuncImpl* LambdaFuncImpl::std_Func_impl_Copy_BSFixedString(void* _Where)
 {
     if (_Where == 0)
-        _Where = allocator.allocate(1);
+        _Where = _Myal.allocate(1);
     ::new (_Where) LambdaFuncImpl(callee);
     return static_cast<LambdaFuncImpl*>(_Where);
 }
@@ -6061,8 +6061,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_infoArgs;
+    void* _Callee__Object_fragmentArgs;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6078,8 +6078,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_672a9e28_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_672a9e28;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_infoArgs = impl->_Callee__Object_infoArgs;
+        copy->_Callee__Object_fragmentArgs = impl->_Callee__Object_fragmentArgs;
     }
     return copy;
 }
@@ -6113,8 +6113,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_aEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6130,8 +6130,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_74a5677d_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_74a5677d;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_aEvt = impl->_Callee__Object_aEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -6165,8 +6165,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_ppackage;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6182,8 +6182,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_79fdf6b8_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_79fdf6b8;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_ppackage = impl->_Callee__Object_ppackage;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -6317,8 +6317,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_aEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6334,8 +6334,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_eaa26a7c_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_eaa26a7c;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_aEvt = impl->_Callee__Object_aEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -6359,25 +6359,25 @@ struct Allocator
 	Allocator() {}
 	~Allocator() {}
 };
-struct Lambda
+struct std__Callable_obj_GameScript_SingleSimpleArgument_unsigned_int_0
 {
-	int f0;
-	void* f8;
-	Lambda(const Lambda& o) : f0(o.f0), f8(o.f8) {}
+	int _Object_TheValue;
+	void* _Object_rVM;
+	std__Callable_obj_GameScript_SingleSimpleArgument_unsigned_int_0(const std__Callable_obj_GameScript_SingleSimpleArgument_unsigned_int_0& o) : _Object_TheValue(o._Object_TheValue), _Object_rVM(o._Object_rVM) {}
 };
-struct FuncImpl
+struct std__Func_impl
 {
 	void** vptr;
-	Lambda kCallable;
-	Allocator kAlloc;
-	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_SingleSimpleArgument_uint), kCallable(a) {}
+	std__Callable_obj_GameScript_SingleSimpleArgument_unsigned_int_0 _Callee;
+	Allocator _Myal;
+	std__Func_impl(const std__Callable_obj_GameScript_SingleSimpleArgument_unsigned_int_0& a, const Allocator&) : vptr(std_Func_impl_vftable_SingleSimpleArgument_uint), _Callee(a) {}
 };
 
-void* std_Func_impl_Copy_SingleSimpleArgument_uint(FuncImpl* apThis, void* _Where)
+void* std_Func_impl_Copy_SingleSimpleArgument_uint(std__Func_impl* apThis, void* _Where)
 {
 	if (!_Where)
-		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+		_Where = ScrapHeap_Allocate(Heap(), sizeof(std__Func_impl), 8);
+	new (_Where) std__Func_impl(apThis->_Callee, Allocator());
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_SingleSimpleArgument_uint
@@ -6489,10 +6489,10 @@ void* ScrapHeap_Allocate(void*, int, int);
 
 struct Entry {
     void* vtable;
-    TESObjectREFR* ref;
-    uint8_t flag;
+    TESObjectREFR* _Callee__Object_spSpeaker;
+    uint8_t _Callee__Object_HasBeenSaid;
     uint8_t pad11[0x7];
-    uint64_t extra;
+    uint64_t _Callee__Object_rVM;
 };
 
 struct Scratch {
@@ -6516,15 +6516,15 @@ void* std_Func_impl_Copy_TopicInfoEventArguments(Entry* src, void* mem)
     if (dst != nullptr)
     {
         dst->vtable = std_Func_impl_vftable_TopicInfoEventArguments;
-        dst->ref = src->ref;
-        TESObjectREFR* r = src->ref;
+        dst->_Callee__Object_spSpeaker = src->_Callee__Object_spSpeaker;
+        TESObjectREFR* r = src->_Callee__Object_spSpeaker;
         if (r != nullptr)
         {
             _InterlockedIncrement((long*)&r->m_uiRefCount);
         }
-        dst->ref = r;
-        dst->flag = src->flag;
-        dst->extra = src->extra;
+        dst->_Callee__Object_spSpeaker = r;
+        dst->_Callee__Object_HasBeenSaid = src->_Callee__Object_HasBeenSaid;
+        dst->_Callee__Object_rVM = src->_Callee__Object_rVM;
     }
     return dst;
 }
@@ -6567,7 +6567,7 @@ struct Lambda099db766FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda099db766FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_infoArgs;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6617,7 +6617,7 @@ struct Lambda10a9a02bFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda10a9a02bFuncImpl() {}
 
-    void* callee;
+    void* _Callee;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6667,7 +6667,7 @@ struct Lambda443487bcFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda443487bcFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_infoArgs;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6717,7 +6717,7 @@ struct Lambda44d85ecdFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda44d85ecdFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_aEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6767,7 +6767,7 @@ struct Lambda53c4cd4fFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda53c4cd4fFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_aEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6817,7 +6817,7 @@ struct Lambda5b7ab3e5FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda5b7ab3e5FuncImpl() {}
 
-    void* callee;
+    void* _Callee;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6867,7 +6867,7 @@ struct Lambda672a9e28FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda672a9e28FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_infoArgs;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6917,7 +6917,7 @@ struct Lambda74a5677dFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda74a5677dFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_aEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6967,7 +6967,7 @@ struct Lambda79fdf6b8FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda79fdf6b8FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_ppackage;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7017,7 +7017,7 @@ struct Lambda837b3483FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda837b3483FuncImpl() {}
 
-    void* callee;
+    void* _Callee;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7067,7 +7067,7 @@ struct Lambdac7271046FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdac7271046FuncImpl() {}
 
-    void* callee;
+    void* _Callee;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7117,7 +7117,7 @@ struct Lambdaeaa26a7cFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdaeaa26a7cFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_aEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7167,7 +7167,7 @@ struct SingleSimpleArgumentFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~SingleSimpleArgumentFuncImpl() {}
 
-    unsigned int argument;   // the wrapped SingleSimpleArgument<unsigned int>
+    unsigned int _Callee__Object_TheValue;   // the wrapped SingleSimpleArgument<unsigned int>
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7217,7 +7217,7 @@ struct SingleActorArgumentFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~SingleActorArgumentFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_pArg;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7267,7 +7267,7 @@ struct SingleObjectRefrHandleArgumentFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~SingleObjectRefrHandleArgumentFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_pArg;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7317,7 +7317,7 @@ struct TopicInfoEventArgumentsFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~TopicInfoEventArgumentsFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_spSpeaker;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -7999,12 +7999,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
 bool NiPointer::std_Func_class_Local_BSTSmartPointer_Object()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 
 // @f4 0x141311520  VC/functional:239
@@ -8035,8 +8035,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_infoArgs;
+    void* _Callee__Object_fragmentArgs;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8052,8 +8052,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_099db766_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_099db766;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_infoArgs = impl->_Callee__Object_infoArgs;
+        copy->_Callee__Object_fragmentArgs = impl->_Callee__Object_fragmentArgs;
     }
     return copy;
 }
@@ -8137,8 +8137,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_infoArgs;
+    void* _Callee__Object_fragmentArgs;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8154,8 +8154,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_443487bc_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_443487bc;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_infoArgs = impl->_Callee__Object_infoArgs;
+        copy->_Callee__Object_fragmentArgs = impl->_Callee__Object_fragmentArgs;
     }
     return copy;
 }
@@ -8189,8 +8189,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_aEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8206,8 +8206,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_44d85ecd_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_44d85ecd;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_aEvt = impl->_Callee__Object_aEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -8241,8 +8241,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_aEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8258,8 +8258,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_53c4cd4f_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_53c4cd4f;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_aEvt = impl->_Callee__Object_aEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -8343,8 +8343,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_infoArgs;
+    void* _Callee__Object_fragmentArgs;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8360,8 +8360,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_672a9e28_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_672a9e28;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_infoArgs = impl->_Callee__Object_infoArgs;
+        copy->_Callee__Object_fragmentArgs = impl->_Callee__Object_fragmentArgs;
     }
     return copy;
 }
@@ -8395,8 +8395,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_aEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8412,8 +8412,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_74a5677d_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_74a5677d;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_aEvt = impl->_Callee__Object_aEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -8447,8 +8447,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_ppackage;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8464,8 +8464,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_79fdf6b8_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_79fdf6b8;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_ppackage = impl->_Callee__Object_ppackage;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -8599,8 +8599,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_aEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8616,8 +8616,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_eaa26a7c_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_eaa26a7c;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_aEvt = impl->_Callee__Object_aEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -8647,7 +8647,7 @@ struct ThreadScrapSTLAllocator_311ba0 {
 };
 
 struct SingleActorArgument {
-    uint64_t actorHandle;
+    uint64_t pArg;
 };
 
 struct SingleActorArgumentFuncImpl {
@@ -8848,20 +8848,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSTSmartPointer_Object(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSTSmartPointer_Object(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSTSmartPointer_Object

@@ -52,7 +52,7 @@ public:
 };
 class TESBoundObject;
 struct LoadedInventoryModel {
-    TESForm* pItemBase;
+    TESForm* spItemBase;
     TESBoundObject* pModelObj;
     NiAVObject* spModel;
     char modelAndInterpolation[136];
@@ -153,20 +153,20 @@ struct Inventory3DManager {
 };
 
 struct lambda {
-    const NiPoint3& position;
+    const NiPoint3& testPt;
     Inventory3DManager* owner;
-    NiCamera* const& camera;
+    NiCamera* const& pcamera;
     int operator()(float aDelta) const;
 };
 
 // src: PC_PDB_2019 0x14128f880
 int lambda::operator()(float aDelta) const
 {
-    NiPoint3 worldPt = NiPoint3(aDelta - owner->fOffset30, 0.0f, 0.0f) + position;
+    NiPoint3 worldPt = NiPoint3(aDelta - owner->fOffset30, 0.0f, 0.0f) + testPt;
     float screenX = 0.0f;
     float screenY = 0.0f;
     const float extentTest = 0.00001f;
-    camera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
+    pcamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
     if (!(screenX >= 0.7f))
         return -1;
     return screenX > 0.7f;
@@ -190,14 +190,14 @@ struct Inventory3DItem {
 };
 
 
-struct Inventory3DOwner {
-    void* vtable;
-    void* parent;
-    void* firstChild;
+struct LoadedInventoryModel {
+    void* spItemBase;
+    void* pModelObj;
+    void* spModel;
     void* secondChild;
     void* thirdChild;
     void* fourthChild;
-    float offsetX;
+    float HorizontalBound;
 };
 
 struct CameraHolder {
@@ -205,20 +205,20 @@ struct CameraHolder {
 };
 
 struct lambda {
-    NiPoint3* position;
-    Inventory3DOwner* owner;
-    CameraHolder* holder;
+    NiPoint3* testPt;
+    LoadedInventoryModel* rmodel;
+    CameraHolder* pcamera;
     int operator()(float aDelta) const;
 };
 
 // src: PC_PDB_2019 0x14128f940
 int lambda::operator()(float aDelta) const
 {
-    NiPoint3 worldPt = NiPoint3(aDelta + owner->offsetX, 0.0f, 0.0f) + *position;
+    NiPoint3 worldPt = NiPoint3(aDelta + rmodel->HorizontalBound, 0.0f, 0.0f) + *testPt;
     float screenX = 0.0f;
     float screenY = 0.0f;
     const float extentTest = 0.00001f;
-    holder->camera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
+    pcamera->camera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
     if (!(screenX >= 0.25f))
         return -1;
     return screenX > 0.25f;
@@ -244,20 +244,20 @@ struct Inventory3DManager {
 };
 
 struct OffsetLambda {
-    const NiPoint3& position;
+    const NiPoint3& testPt;
     Inventory3DManager* owner;
-    NiCamera* const& camera;
+    NiCamera* const& pcamera;
     int operator()(float aDelta) const;
 };
 
 // src: PC_PDB_2019 0x14128fa00
 int OffsetLambda::operator()(float aDelta) const
 {
-    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta - owner->fZoomOffset + owner->fHeightOffset) + position;
+    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta - owner->fZoomOffset + owner->fHeightOffset) + testPt;
     float screenX = 0.0f;
     float screenY = 0.0f;
     const float extentTest = 0.00001f;
-    camera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
+    pcamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
     if (!(screenY >= 0.7f))
         return -1;
     return screenY > 0.7f;
@@ -283,20 +283,20 @@ struct Inventory3DManager {
 };
 
 struct lambda {
-    const NiPoint3& position;
+    const NiPoint3& testPt;
     Inventory3DManager* owner;
-    NiCamera* const& camera;
+    NiCamera* const& pcamera;
     int operator()(float aDelta) const;
 };
 
 // src: PC_PDB_2019 0x14128fac0
 int lambda::operator()(float aDelta) const
 {
-    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta + owner->fZoomOffset + owner->fHeightOffset) + position;
+    NiPoint3 worldPt = NiPoint3(0.0f, 0.0f, aDelta + owner->fZoomOffset + owner->fHeightOffset) + testPt;
     float screenX = 0.0f;
     float screenY = 0.0f;
     const float extentTest = 0.00001f;
-    camera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
+    pcamera->WorldPtToScreenPtNoClip(worldPt, screenX, screenY, extentTest);
     if (!(screenY >= 0.25f))
         return -1;
     return screenY > 0.25f;

@@ -8,20 +8,20 @@
 // @f4 0x1402bec40  shared/tempeffects/BSDismember.cpp:450
 class BSFixedString {
 public:
-  const char *data;
+  const char *pData;
 };
 extern const char *FixedStrings_strLimbNodeName;
 struct NodeMethods;
 class NiNode {
 public:
   NodeMethods *methods;
-  long refs;
-  BSFixedString name;
+  long m_uiRefCount;
+  BSFixedString m_kName;
   char sceneData[232];
   NiCollisionObject* collision;
-  unsigned __int64 flags;
+  unsigned __int64 m_uFlags;
   bool testFlag(unsigned bit) const {
-    return static_cast<unsigned char>(flags >> bit) & 1;
+    return static_cast<unsigned char>(m_uFlags >> bit) & 1;
   }
 };
 struct NodeMethods {
@@ -90,11 +90,11 @@ private:
   NiNode *DoClone(NiNode *, bool, bool);
 };
 struct ChildVisitor {
-  CloneBoneFunctor &operation;
-  bool &cloneNeeded;
-  bool &parentNeedsClone;
-  bool &collisionNeeded;
-  ChildClones &out;
+  CloneBoneFunctor &__this;
+  bool &bcloneNeeded;
+  bool &abParentNeedsClone;
+  bool &bcollisionNeeded;
+  ChildClones &childCloneA;
 };
 } // namespace BSDismember
 extern void NiNode_ForEachChild_lambda_cca81bb2(NiNode *, BSDismember::ChildVisitor &);
@@ -103,14 +103,14 @@ namespace BSDismember {
 NiNode *CloneBoneFunctor::DoClone(NiNode *apNode, bool abParentNeedsClone,
                                   bool abNeedCollision) {
   NiNode *result = 0;
-  if (apNode && apNode->name.data != FixedStrings_strLimbNodeName) {
+  if (apNode && apNode->m_kName.pData != FixedStrings_strLimbNodeName) {
     ChildClones childCloneA;
     bool bcloneNeeded = false, bcollisionNeeded = false;
-    if (abNeedCollision || apNode->name.data == rInput.hitBone->name.data)
+    if (abNeedCollision || apNode->m_kName.pData == rInput.hitBone->m_kName.pData)
       bcollisionNeeded = true;
     struct NoOpFunctor {
     } visitor;
-    if (rMap.root && BSTBTreePolicy_Search_BSDismember(rMap.root, apNode->name, &visitor))
+    if (rMap.root && BSTBTreePolicy_Search_BSDismember(rMap.root, apNode->m_kName, &visitor))
       bcloneNeeded = true;
     ChildVisitor collect = {*this, bcloneNeeded, abParentNeedsClone,
                             bcollisionNeeded, childCloneA};
@@ -133,7 +133,7 @@ NiNode *CloneBoneFunctor::DoClone(NiNode *apNode, bool abParentNeedsClone,
     if (bcloneNeeded || (abParentNeedsClone && childCloneA.size) ||
         childCloneA.size > 1) {
       result = BSDismember_CloneBone(apNode, rProc, bcollisionNeeded);
-      if (apNode->name.data == rInput.hitBone->name.data)
+      if (apNode->m_kName.pData == rInput.hitBone->m_kName.pData)
         pHitBone = result;
       for (auto child : childCloneA)
         result->methods->attachChild(result, child, true);

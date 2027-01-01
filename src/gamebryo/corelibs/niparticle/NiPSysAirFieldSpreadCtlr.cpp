@@ -185,9 +185,9 @@ inline PSysCtlrModifier* const& GetNext(PSysCtlrModifierNode*& position)
 struct PSysCtlrSystem {
     void* vtable;
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
     void* unk028;
     void* unk030;
     void* unk038;
@@ -270,10 +270,10 @@ struct NiPSysAirFieldSpreadCtlrView {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    const char* modifierName;  // 50
+    void* m_pkTarget;
+    void* m_spNext;
+    void* m_spInterpolator;
+    const char* m_kModifierName;  // 50
 };
 
 bool NiPSysModifierCtlr_InterpTargetIsCorrectType(NiPSysAirFieldSpreadCtlrView* controller, PSysCtlrSystem* target);  // NiPSysModifierCtlr::InterpTargetIsCorrectType (base)
@@ -285,7 +285,7 @@ bool InterpTargetIsCorrectType(NiPSysAirFieldSpreadCtlrView* controller, PSysCtl
     if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, pkTarget)) {
         return false;
     }
-    PSysCtlrModifier* modifier = GetModifierByName(pkTarget, controller->modifierName);
+    PSysCtlrModifier* modifier = GetModifierByName(pkTarget, controller->m_kModifierName);
     if (!modifier) {
         return false;
     }
@@ -389,11 +389,11 @@ const NiRTTI* NiPSysAirFieldSpreadCtlr::GetRTTI() const
 struct Object {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t m_kName;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t m_pkTarget;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t m_pkFieldObj;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
@@ -404,14 +404,14 @@ struct Object {
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
     uint32_t unk80;  // 80
-    float    value;  // 84
+    float    m_fSpread;  // 84
 
     float NiPSysAirFieldModifier_GetSpread();
 };
 
 float Object::NiPSysAirFieldModifier_GetSpread()
 {
-    return value;
+    return m_fSpread;
 }
 
 // @f4 0x142af2ea0  gamebryo/corelibs/niparticle/NiPSysAirFieldSpreadCtlr.cpp:21

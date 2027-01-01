@@ -411,18 +411,18 @@ struct Holder
 {
 	void* unk00;
 	void* unk08;
-	void* unk10;
+	void* m_kName;
 	void* unk18;
-	void* unk20;
-	void* unk28;
-	void* unk30;
-	void* m_value;  // 38
+	void* m_pkPrev;
+	void* m_pkNext;
+	void* spStream;
+	void* pRendererTexture;  // 38
 };
 
 // Returns the object's pointer at +0x38, or null when there is no object.
 void* BSShader_QBSGraphicsTexture(const Holder* apTexture)
 {
-	return apTexture ? apTexture->m_value : 0;
+	return apTexture ? apTexture->pRendererTexture : 0;
 }
 
 // @f4 0x142833a10  bsshader/ImageSpaceTexture.h:80
@@ -430,8 +430,8 @@ void* BSShader_QBSGraphicsTexture(const Holder* apTexture)
 struct Signed
 {
 	void* unk00;
-	void* unk08;
-	int m_value;  // 10
+	void* pTexture;
+	int iRenderTarget;  // 10
 
 	int ImageSpaceTexture_QIsRenderTarget();
 };
@@ -439,7 +439,7 @@ struct Signed
 // Is the value zero or more?
 int Signed::ImageSpaceTexture_QIsRenderTarget()
 {
-	return m_value >= 0;
+	return iRenderTarget >= 0;
 }
 
 // @f4 0x142833a20  bsshader/BSShaderUtil.h:241

@@ -62,7 +62,7 @@ public:
 
 template <class T>
 struct hkRefPtr {
-    hkRefPtr() : m_p(0) {}
+    hkRefPtr() : m_pntr(0) {}
     hkRefPtr(T* p) { assign(p); }
     void assign(T* p) {
         if (p && p->m_flags) {
@@ -75,9 +75,9 @@ struct hkRefPtr {
                     break;
             }
         }
-        m_p = p;
+        m_pntr = p;
     }
-    T* m_p;
+    T* m_pntr;
 };
 
 struct hkArrayChar {
@@ -90,9 +90,9 @@ struct hkArrayChar {
 class hkDisplayGeometry {
 public:
     hkDisplayGeometry() {
-        m_field8 = 0xffff0001u;
-        m_field60 = 0xb;
-        m_field10 = 0;
+        m_memSizeAndRefCount = 0xffff0001u;
+        m_type = 0xb;
+        m_geometry = 0;
         m_transform.m_col[0].m = g_vectorfConstants_29_m128_f32_0;
         m_transform.m_col[1].m = g_vectorfConstants_30_m128_f32_0;
         m_transform.m_col[2].m = g_vectorfConstants_31_m128_f32_0;
@@ -100,12 +100,12 @@ public:
     }
     virtual void dummyGeo();
 
-    unsigned int m_field8;
+    unsigned int m_memSizeAndRefCount;
     char m_pad0c[4];
-    hkGeometry* m_field10;
+    hkGeometry* m_geometry;
     char m_pad18[8];
     hkTransformf m_transform;
-    unsigned int m_field60;
+    unsigned int m_type;
     char m_pad64[12];
 };
 
@@ -198,7 +198,7 @@ struct Record
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
+    unsigned __int64 m_geometry;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
@@ -210,13 +210,13 @@ struct Record
     unsigned __int64 unk58;
     unsigned __int64 unk60;
     unsigned __int64 unk68;
-    unsigned __int64 unk70;
-    unsigned __int64 unk78;
-    int value;
+    unsigned __int64 m_mesh;
+    unsigned __int64 m_meshAsTagfile_m_data;
+    int m_meshAsTagfile_m_size;
 };
 int hkDisplayMesh_getSeriaizedMeshDataSize(const Record* record)
 {
-    return record->value;
+    return record->m_meshAsTagfile_m_size;
 }
 
 // @f4 0x141aaaf00  Havok/common/visualize/shape/hkDisplayMesh.cpp:73
@@ -226,7 +226,7 @@ class Unk {
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_geometry;
     void* unk18;
     void* unk20;
     void* unk28;
@@ -238,8 +238,8 @@ public:
     void* unk58;
     void* unk60;
     void* unk68;
-    void* unk70;
-    void* unk78;
+    void* m_mesh;
+    void* m_meshAsTagfile_m_data;
 
     void* hkDisplayMesh_getSeriaizedMeshData();
 };
@@ -247,7 +247,7 @@ public:
 // Returns the pointer stored at offset 0x78.
 void* Unk::hkDisplayMesh_getSeriaizedMeshData()
 {
-    return unk78;
+    return m_meshAsTagfile_m_data;
 }
 
 // @f4 0x141aaaf10  Havok/common/visualize/shape/hkDisplayMesh.cpp:78
@@ -256,10 +256,10 @@ class hkForwardingDisplayGeometryBuilder;
 class hkReferencedObject;
 class Object;
 
-struct PtrArray {
-    void** items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArray_hkDisplayGeometry_ptr {
+    void** m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkVtableClassRegistry {
@@ -282,8 +282,8 @@ struct hkBuiltinTypeRegistry {
     virtual hkVtableClassRegistry* getVtableClassRegistry(void* key);
 };
 
-struct FlagResult {
-    uint8_t flag;
+struct hkBool {
+    uint8_t m_bool;
 };
 
 struct hkMemoryAllocator {
@@ -311,21 +311,21 @@ extern uint8_t hkMeshBodyClass;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern Object hkContainerHeapAllocator_s_alloc;
 
-FlagResult* hkClass_isSuperClass(void* config, void* out, void* result);
+hkBool* hkClass_isSuperClass(void* config, void* out, void* result);
 void* hkDisplayMesh_ctor(void* factory, void* key);
 void hkArrayUtil_reserveMore(void*,void*,int);
 
-void hkForwardingDisplayGeometryBuilder_buildDisplayGeometries(hkForwardingDisplayGeometryBuilder* unused, void* source, PtrArray* displayGeometries)
+void hkForwardingDisplayGeometryBuilder_buildDisplayGeometries(hkForwardingDisplayGeometryBuilder* unused, void* source, hkArray_hkDisplayGeometry_ptr* displayGeometries)
 {
-    FlagResult local;
+    hkBool local;
     void* created;
 
     hkBuiltinTypeRegistry* dispatcher = hkSingleton_hkBuiltinTypeRegistry_s_instance;
     hkVtableClassRegistry* intermediate = dispatcher->getVtableClassRegistry(source);
     void* result = intermediate->getClassFromVirtualInstance(source);
-    FlagResult* flagResult = hkClass_isSuperClass(&hkMeshBodyClass, &local, result);
+    hkBool* flagResult = hkClass_isSuperClass(&hkMeshBodyClass, &local, result);
 
-    if (flagResult->flag)
+    if (flagResult->m_bool)
     {
         ThreadContext* context = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* factory = context->factoryOwner->blockAlloc(0x90);
@@ -334,11 +334,11 @@ void hkForwardingDisplayGeometryBuilder_buildDisplayGeometries(hkForwardingDispl
         else
             created = 0;
 
-        if (displayGeometries->size == (int32_t)(displayGeometries->sizeAndFlags & 0x3fffffff))
+        if (displayGeometries->m_size == (int32_t)(displayGeometries->m_capacityAndFlags & 0x3fffffff))
             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, displayGeometries, 8);
 
-        displayGeometries->items[displayGeometries->size] = created;
-        ++displayGeometries->size;
+        displayGeometries->m_data[displayGeometries->m_size] = created;
+        ++displayGeometries->m_size;
     }
 }
 }   // namespace ns_hkForwardingDisplayGeometryBuilder_buildDisplayGeometries

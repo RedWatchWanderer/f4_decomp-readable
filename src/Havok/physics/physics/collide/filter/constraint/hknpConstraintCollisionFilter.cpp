@@ -89,7 +89,7 @@ struct Block256 {
 };
 
 struct hknpBodyId {
-    uint32_t m_serialAndIndex;
+    uint32_t m_value;
 };
 
 struct hknpConstraint {
@@ -111,19 +111,19 @@ public:
         Iterator(const hknpConstraintManager& manager);
 
         bool isValid() const { return m_index != 0x7fffffff; }
-        const hknpConstraint& getConstraint() const { return m_entries[m_index]; }
+        const hknpConstraint& getConstraint() const { return m_constraints[m_index]; }
 
         void next() {
-            while (++m_index < m_count) {
-                if (m_entries[m_index].m_bodyIdA.m_serialAndIndex != 0x7fffffff) {
+            while (++m_index < m_numConstraints) {
+                if (m_constraints[m_index].m_bodyIdA.m_value != 0x7fffffff) {
                     return;
                 }
             }
             m_index = 0x7fffffff;
         }
 
-        const hknpConstraint* m_entries;
-        uint32_t m_count;
+        const hknpConstraint* m_constraints;
+        uint32_t m_numConstraints;
         uint32_t m_index;
     };
 
@@ -138,7 +138,7 @@ public:
 class hknpWorld {
 public:
     Block256 b000;
-    uint64_t f100, f108, f110, f118;
+    uint64_t f100, m_motionManager_m_activeMotionGrid_m_data, f110, f118;
     hknpConstraintManager m_constraintManager;
     Block256 b150, b250, b350, b450, b550;
     Block64 b650;
@@ -160,7 +160,7 @@ public:
 
 class hknpConstraintCollisionFilter : public hknpPairCollisionFilter {
 public:
-    uint64_t m_world, unk08, unk10, unk18, unk20, unk28;
+    uint64_t m_world, unk08, unk10, m_disabledPairs_m_elem, unk20, m_childFilter;
     hknpWorld* m_subscribedWorld;
 
     void updateFromWorld(hknpWorld* world);
@@ -188,12 +188,12 @@ struct hknpConstraintCollisionFilter;
 
 struct ConstraintEnabledSignal
 {
-	char data[0x8];
+	char m_slots[0x8];
 };
 
 struct ConstraintDisabledSignal
 {
-	char data[0x8];
+	char m_slots[0x8];
 };
 
 struct hknpWorld
@@ -408,7 +408,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
 struct HavokMemberArray {
-    uint64_t unk00;
+    uint64_t m_elem;
     uint64_t unk08;
 };
 
@@ -423,15 +423,15 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     HavokMemberArray m_disabledPairs;
-    hkReferencedObject* child;
+    hkReferencedObject* m_childFilter;
 };
 
 // Releases the child and the array, then runs the base destructor.
 void hknpPairCollisionFilter::hknpPairCollisionFilter_dtor() {
-    if (child) {
-        child->removeReference();
+    if (m_childFilter) {
+        m_childFilter->removeReference();
     }
-    child = 0;
+    m_childFilter = 0;
     hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(&m_disabledPairs, &hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_hknpPairCollisionFilter(&m_disabledPairs);
     this->hkBaseObject::~hkBaseObject();

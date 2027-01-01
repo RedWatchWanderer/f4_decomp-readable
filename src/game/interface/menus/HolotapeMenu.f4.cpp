@@ -38,15 +38,15 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const BSFixedString& other);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const char* data;
+    const char* pData;
 };
 
 // One saved holotape value.
 struct HolotapeSaveData {
-    BSFixedString key;
-    BSFixedString value;
+    BSFixedString strKey;
+    BSFixedString strValue;
 };
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -98,16 +98,16 @@ void HolotapeDataManager::SetHolotapeData(const BSFixedString& astrKey, BSFixedS
 {
     bool found = false;
     for (uint32_t index = 0; index < HolotapesDataA.size; ++index) {
-        if (HolotapesDataA.Data()[index].key == astrKey) {
-            HolotapesDataA.Data()[index].value = val;
+        if (HolotapesDataA.Data()[index].strKey == astrKey) {
+            HolotapesDataA.Data()[index].strValue = val;
             found = true;
             break;
         }
     }
     if (!found) {
         HolotapeSaveData tobeAdded;
-        tobeAdded.key = astrKey;
-        tobeAdded.value = val;
+        tobeAdded.strKey = astrKey;
+        tobeAdded.strValue = val;
         HolotapesDataA.Add(tobeAdded);
     }
 }
@@ -123,9 +123,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const BSFixedString& other);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const char* data;
+    const char* pData;
 };
 
 // The buffer a saved game is read from.  src: f4decomp_symbols.json (BGSLoadGameBuffer::LoadDataEndian)
@@ -550,7 +550,7 @@ class ContainerItemExtra;
 // ForEachContainerObject instance below (the PDB's lambda is local to ForEachInventoryItem); its call operator is declared only.
 struct lambda_34c92a667274eb1602739241884cb969
 {
-    BGSInventoryItem& rScratchItem;
+    BGSInventoryItem& ritem;
     const HolotapeCallVisit& arFunctor;
 
     BSContainer::ForEachResult operator()(ContainerObject* apContObj) const;
@@ -1041,13 +1041,13 @@ public:
     enum THUMBSTICK_ID { kLeft = 0xb, kRight = 0xc };
 
 private:
-    const char* userEvent;
+    const char* strUserEvent;
 
 public:
-    THUMBSTICK_ID thumbstick;
-    bool directionAvailable;
-    float x;
-    float y;
+    THUMBSTICK_ID iIDCode;
+    bool bDisabled;
+    float fXValue;
+    float fYValue;
 };
 
 class BSInputEventUser {
@@ -1073,8 +1073,8 @@ extern float appTimer_fRealTimeDelta;
 
 // src: PC_PDB_2019 0x140b832b0
 void HolotapeMenu::HandleEvent(const ThumbstickEvent* apEvent) {
-    Scaleform::GFx::Value params[] = {apEvent->x, -apEvent->y, appTimer_fRealTimeDelta};
-    menuObj.Invoke(apEvent->thumbstick == ThumbstickEvent::kLeft ? "OnLeftStickInput" : "OnRightStickInput", nullptr,
+    Scaleform::GFx::Value params[] = {apEvent->fXValue, -apEvent->fYValue, appTimer_fRealTimeDelta};
+    menuObj.Invoke(apEvent->iIDCode == ThumbstickEvent::kLeft ? "OnLeftStickInput" : "OnRightStickInput", nullptr,
                    params, 3);
     apEvent->SetHandled();
 }
@@ -1494,16 +1494,16 @@ struct HolotapeSaveData
     BSFixedString strValue;
 };
 
-struct StringPairArray
+struct BSTArray_HolotapeSaveData
 {
     void BSTArray_ConstructItems_HolotapeSaveData(uint32_t start, uint32_t count, const HolotapeSaveData& value);
 
-    HolotapeSaveData* entries;
+    HolotapeSaveData* pBuffer;
 };
 
-void StringPairArray::BSTArray_ConstructItems_HolotapeSaveData(uint32_t aiStartIndex, uint32_t aiCount, const HolotapeSaveData& aP0)
+void BSTArray_HolotapeSaveData::BSTArray_ConstructItems_HolotapeSaveData(uint32_t aiStartIndex, uint32_t aiCount, const HolotapeSaveData& aP0)
 {
-    HolotapeSaveData* slot = entries + aiStartIndex;
+    HolotapeSaveData* slot = pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
         new (&slot[i]) HolotapeSaveData(aP0);
 }
@@ -1512,8 +1512,8 @@ void StringPairArray::BSTArray_ConstructItems_HolotapeSaveData(uint32_t aiStartI
 // @f4 0x140b84050  shared/tesforms/world/TESObjectREFR.h:1031
 struct Manager;
 struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 struct Inner {
     char pad_00[0x20];
@@ -1521,15 +1521,15 @@ struct Inner {
 struct Owner {
     char pad_00[0x58];
     Inner inner;
-    Lock lock;
+    Lock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct Holder {
     char pad_00[0xf8];
-    Owner* owner;
+    Owner* pInventoryList;
 };
 
 void BSReadWriteLock_LockForRead(Lock* lock);
@@ -1553,16 +1553,16 @@ struct LockHold {
 
 // Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
 void TESObjectREFR_ForEachInventoryItem_lambda_ea6bc415(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
+    Owner* owner = holder->pInventoryList;
     if (owner) {
-        LockHold hold(&owner->lock);
+        LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ea6bc415(&owner->inner, value);
     } else if (!skip) {
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = value;
             TESContainer_ForEachContainerObject_lambda_34c92a66(manager, &pair);
         }
     }
@@ -1597,7 +1597,7 @@ struct Object2
     uint8_t pad8[0x8];
     void* m10;
     uint8_t pad18[0x28];
-    void* m40;
+    void* pUIMovie;
     unsigned char m48;
     uint8_t pad49[0x97];
     void* me0;
@@ -1629,7 +1629,7 @@ Object2* TMenuFactory_CreateMenu_TerminalHolotapeMenu(void* apArg1)
         void* result3 = InterfaceStrings_QTerminalMenu();
         BSFixedString_operator_assign(&result->m48, result3);
         TESAudio_ActivateCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
-        TerminalMenuUtils_PlayHolotapeMovie(result->m40);
+        TerminalMenuUtils_PlayHolotapeMovie(result->pUIMovie);
     }
     return result;
 }
@@ -1637,9 +1637,9 @@ Object2* TMenuFactory_CreateMenu_TerminalHolotapeMenu(void* apArg1)
 // @f4 0x140b84a20  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_DestructItems {
 struct BSFixedString { ~BSFixedString(); void* data; };
-struct StringPair { BSFixedString key; BSFixedString value; };
-struct StringPairArray { StringPair* data; void DestroyRange(uint32_t index, uint32_t count); };
-void StringPairArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { StringPair* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) p[i].~StringPair(); }
+struct StringPair { BSFixedString strKey; BSFixedString strValue; };
+struct BSTArray_HolotapeSaveData { StringPair* pBuffer; void DestroyRange(uint32_t index, uint32_t count); };
+void BSTArray_HolotapeSaveData::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { StringPair* p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) p[i].~StringPair(); }
 }   // namespace ns_BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140b84b20  game/interface/menus/HolotapeMenu.cpp:595
@@ -1654,21 +1654,21 @@ class Value
 public:
     enum { VT_Number = 5 };
 
-    bool IsNumber() const { return (type & 0x8f) == VT_Number; }
-    bool IsManaged() const { return (type >> 6) & 1; }
+    bool IsNumber() const { return (Type & 0x8f) == VT_Number; }
+    bool IsManaged() const { return (Type >> 6) & 1; }
     const char* GetString() const
     {
-        return IsManaged() ? *(const char**)data.object : (const char*)data.object;
+        return IsManaged() ? *(const char**)mValue.object : (const char*)mValue.object;
     }
-    double GetNumber() const { return data.number; }
+    double GetNumber() const { return mValue.number; }
 
     ObjectInterface* pObjectInterface;
-    unsigned int type;
+    unsigned int Type;
     union
     {
         void* object;
         double number;
-    } data;
+    } mValue;
     void* pad18;
 };
 
@@ -1699,7 +1699,7 @@ class BSFixedString
 public:
     BSFixedString(const char* str);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 namespace InterfaceStrings

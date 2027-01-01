@@ -78,7 +78,7 @@ struct hkVehicleFrictionDescription
         hkVector4f m_directionUp;
         hkMatrix3f m_chassisFrictionInertiaInv;
         float m_chassisMassInv;
-        float m_wheelMassRadius[2];
+        float m_wheelAxleAngularInertia[2];
         float m_wheelRadius[2];
         float m_frictionEqualizer;
     };
@@ -185,7 +185,7 @@ void hknpVehicleData::init(const hkArray<hknpVehicleSuspension::SuspensionWheelP
     ci.m_frictionEqualizer = m_frictionEqualizer;
     // Q14: zeroed in a loop over the two axles (one 8-byte store, no zero register held across the function)
     for (int i = 0; i < 2; i++)
-        ci.m_wheelMassRadius[i] = 0.0f;
+        ci.m_wheelAxleAngularInertia[i] = 0.0f;
 
     for (int i = 0; i < m_numWheels; i++)
     {
@@ -194,7 +194,7 @@ void hknpVehicleData::init(const hkArray<hknpVehicleSuspension::SuspensionWheelP
         ci.m_wheelPosition[axle].setAddMul(suspensionWheelParams[i].m_hardpointChassisSpace,
                                            suspensionWheelParams[i].m_directionChassisSpace,
                                            hkSimdFloat32::fromFloat(suspensionWheelParams[i].m_length));
-        ci.m_wheelMassRadius[axle] += m_wheelParams[i].m_mass * m_wheelParams[i].m_radius;
+        ci.m_wheelAxleAngularInertia[axle] += m_wheelParams[i].m_mass * m_wheelParams[i].m_radius;
     }
 
     hkVehicleFrictionDescriptionInitValues(ci, m_frictionDescription);

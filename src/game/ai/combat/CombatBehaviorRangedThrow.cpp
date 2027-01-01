@@ -119,7 +119,7 @@ namespace ns_CombatBehaviorRangedThrow_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -131,11 +131,11 @@ bool CombatBehaviorRangedThrow_lambda_4b841932_operator_call(void* context, Entr
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -184,7 +184,7 @@ public:
 };
 
 struct AITimeStamp {
-    float fTime;
+    float fTimeStamp;
 };
 
 struct CombatController {
@@ -208,7 +208,7 @@ extern "C" float fCombatRangedThrowDelay_uValue_str;
 extern "C" float AITimer_fTimer;
 
 static inline float GetElapsed(AITimeStamp stamp) {
-    return AITimer_fTimer - stamp.fTime;
+    return AITimer_fTimer - stamp.fTimeStamp;
 }
 
 class CombatProjectileAimController;
@@ -244,7 +244,7 @@ struct Member8_Object
 
 struct BGSEquipIndex
 {
-	char data[0x4];
+	char uiIndex[0x4];
 };
 
 
@@ -333,7 +333,7 @@ class AITimeStamp
 public:
     void LoadGame(BGSLoadGameBuffer* buffer);
 
-    float fTime;
+    float fTimeStamp;
 };
 
 
@@ -657,11 +657,11 @@ public:
         template <class T>
         T* GetObject() const {
             const ObjectEntry* pEntries = static_cast<const ObjectEntry*>(pStack->kObjects.GetBuffer());
-            return reinterpret_cast<T*>(pStack->pBuffer + pEntries[uiIndex].uiOffset);
+            return reinterpret_cast<T*>(pStack->pBuffer + pEntries[uiPosition].uiOffset);
         }
 
         CombatBehaviorStack* pStack;
-        uint32_t uiIndex;
+        uint32_t uiPosition;
     };
 
     char* pBuffer;
@@ -768,11 +768,11 @@ public:
         template <class T>
         T* GetObject() const {
             const ObjectEntry* pEntries = static_cast<const ObjectEntry*>(pStack->kObjects.GetBuffer());
-            return reinterpret_cast<T*>(pStack->pBuffer + pEntries[uiIndex].uiOffset);
+            return reinterpret_cast<T*>(pStack->pBuffer + pEntries[uiPosition].uiOffset);
         }
 
         CombatBehaviorStack* pStack;
-        uint32_t uiIndex;
+        uint32_t uiPosition;
     };
 
     char* pBuffer;
@@ -948,28 +948,28 @@ Ret CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContextThrow
 // @f4 0x14089ad40  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorThrow {
 // A growable buffer with its used size at +0x0c.  src: reasoned name
-struct Buffer {
+struct CombatBehaviorStack {
     char unknown000[0xc];
-    uint32_t size;
+    uint32_t uiSize;
 };
 
 // Where a reserved field lives.  src: reasoned name
-struct Cursor {
-    Buffer* buffer;
-    uint32_t offset;
+struct CombatBehaviorStack_ObjectPtr {
+    CombatBehaviorStack* pStack;
+    uint32_t uiPosition;
 };
 
-void CombatBehaviorStack_CheckBuffer(Buffer* buffer, uint32_t size);
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* buffer, uint32_t size);
 
 // Reserves four bytes at the end and returns where they are.
-Cursor* CombatBehaviorStack_Allocate_CombatBehaviorThrow(Buffer* buffer, Cursor* out)
+CombatBehaviorStack_ObjectPtr* CombatBehaviorStack_Allocate_CombatBehaviorThrow(CombatBehaviorStack* buffer, CombatBehaviorStack_ObjectPtr* out)
 {
-    uint32_t newSize = buffer->size + 4;
+    uint32_t newSize = buffer->uiSize + 4;
     CombatBehaviorStack_CheckBuffer(buffer, newSize);
-    uint32_t offset = buffer->size;
-    out->buffer = buffer;
-    out->offset = offset;
-    buffer->size = newSize;
+    uint32_t offset = buffer->uiSize;
+    out->pStack = buffer;
+    out->uiPosition = offset;
+    buffer->uiSize = newSize;
     return out;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorThrow
@@ -1028,10 +1028,10 @@ namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextThrow {
 struct BehaviorNode
 {
     const void* dispatchTable;
-    void* configuration;
-    BehaviorNode* parent;
-    const char* name;
-    uint32_t flags;
+    void* Name;
+    BehaviorNode* pParent;
+    const char* pChildArray;
+    uint32_t uiChildCount;
 };
 
 struct ThrowContextNode
@@ -1094,10 +1094,10 @@ public:
     }
     static void operator delete(void* block);
 
-    const char* name;              // 08 (BSFixedString)
-    CombatBehaviorTreeNode* parent; // 10
-    void* children;                 // 18
-    uint32_t childCount;            // 20
+    const char* Name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* pParent; // 10
+    void* pChildArray;                 // 18
+    uint32_t uiChildCount;            // 20
 };
 
 // src: RTTI
@@ -1136,20 +1136,20 @@ struct CombatBehaviorStack
     void Deallocate();
 };
 
-struct Info
+struct CombatStaticBlackboardMemberArray
 {
     uint8_t unknown000[0x18];
-    uint32_t length;
+    uint32_t uiMemberSize;
 };
 
-Info* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
+CombatStaticBlackboardMemberArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
 
 void CombatBehaviorContextThrow_dtor(void* buffer);
 
 void CombatBehaviorStack::Deallocate()
 {
-    Info* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
-    uint32_t blockSize = (info->length + 3) & 0xfffffffc;
+    CombatStaticBlackboardMemberArray* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
+    uint32_t blockSize = (info->uiMemberSize + 3) & 0xfffffffc;
     blockSize += 0x20;
     void* buffer = pBuffer + (uiSize - blockSize);
     CombatBehaviorContextThrow_dtor(buffer);
@@ -1178,21 +1178,21 @@ uint32_t CombatBehaviorStack_GetObjectSize_CombatBehaviorContextThrow(SizedSourc
 
 // @f4 0x14089b070  game/ai/combat/CombatBehaviorStack.h:50
 namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextThrow {
-struct UnkStruct {
-    uint64_t unk00;
+struct CombatStaticBlackboardMemberArray {
+    uint64_t MemberArray_pBuffer;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t MemberArray_iSize;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t uiMemberSize;
     uint32_t unk1c;
 };
 
-extern "C" UnkStruct* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
+extern "C" CombatStaticBlackboardMemberArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
 
 extern "C" uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextThrow()
 {
-    UnkStruct* ptr = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
-    uint32_t val = ptr->unk18;
+    CombatStaticBlackboardMemberArray* ptr = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
+    uint32_t val = ptr->uiMemberSize;
     val += 3;
     val &= 0xfffffffc;
     val += 0x20;
@@ -1232,25 +1232,25 @@ struct CopiedWords2 {
 };
 
 // src: RTTI (CombatBehaviorTreeConditionalNode<...> (decorated .?AV?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextThrow@@P81@EBAMXZ@@@@@@@@@@)), seen as its vtable, the copied words and the flag.
-struct CombatBehaviorTreeConditionalNodeView {
+struct CombatBehaviorTreeConditionalNode {
     void** vtable;  // 00
     char unk08[0x20];
-    void* copied0;  // 28
-    void* copied1;  // 30
-    bool flag;  // 38
+    void* Condition_Value_Function;  // 28
+    void* Condition_Value_Data1;  // 30
+    bool bFail;  // 38
 };
 
-void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeConditionalNodeView* object);  // the base part's constructor
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeConditionalNode* object);  // the base part's constructor
 
 // src: RTTI (CombatBehaviorTreeConditionalNode<...> (decorated .?AV?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextThrow@@P81@EBAMXZ@@@@@@@@@@)'s constructor, written out as a free function). Builds the base part, sets the vtable,
 // copies the 2 words and stores the flag; returns the object.
-CombatBehaviorTreeConditionalNodeView* CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextThrow(CombatBehaviorTreeConditionalNodeView* object, const CopiedWords2* arCondition, bool abFail)
+CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextThrow(CombatBehaviorTreeConditionalNode* object, const CopiedWords2* arCondition, bool abFail)
 {
     CombatBehaviorTreeNode_ctor(object);
     object->vtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextThrow;
-    object->copied0 = arCondition->words[0];
-    object->copied1 = arCondition->words[1];
-    object->flag = abFail;
+    object->Condition_Value_Function = arCondition->words[0];
+    object->Condition_Value_Data1 = arCondition->words[1];
+    object->bFail = abFail;
     return object;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextThrow
@@ -1315,7 +1315,7 @@ VtableObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_ctor(VtableOb
 // @f4 0x14089b270  game/ai/combat/CombatBlackboard.inl:580
 namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorContextThrow {
 // src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
-class LayoutField {
+class CombatStaticBlackboardMemberBase {
 public:
     virtual void Unk00();
     virtual void GetObjectSize();
@@ -1323,17 +1323,17 @@ public:
     virtual void Construct(void* part);  // 03 (reasoned name)
 
     char unk08[8];
-    uint32_t offset;  // 10
+    uint32_t uiOffset;  // 10
 };
 
 // src: reasoned name. A data layout: its fields and the size of the block they describe.
-struct DataLayout {
-    LayoutField** fields;  // 00
-    uint32_t capacity;     // 08
+struct CombatStaticBlackboardMemberArray {
+    CombatStaticBlackboardMemberBase** MemberArray_pBuffer;  // 00
+    uint32_t MemberArray_iAllocSize;     // 08
     char unk0C[4];
-    uint32_t count;        // 10
+    uint32_t MemberArray_iSize;        // 10
     char unk14[4];
-    uint32_t size;         // 18
+    uint32_t uiMemberSize;         // 18
 };
 
 // src: reasoned name. An object whose data block at +0x20 is described by a layout.
@@ -1342,18 +1342,18 @@ struct LayoutData20 {
     char block[1];  // 20
 };
 
-DataLayout* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();  // the layout of the block
+CombatStaticBlackboardMemberArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();  // the layout of the block
 
 // src: reasoned name (one instance of a template). Clears the block and lets every field of the layout construct
 // its part; returns the object.
 LayoutData20* CombatStaticBlackboard_ctor_CombatBehaviorContextThrow(LayoutData20* object)
 {
-    DataLayout* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
-    if (memberArray->count) {
-        memset(object->block, 0, memberArray->size);
-        for (uint32_t i = 0; i < memberArray->count; ++i) {
-            LayoutField* pmember = memberArray->fields[i];
-            pmember->Construct(reinterpret_cast<char*>(object) + pmember->offset);
+    CombatStaticBlackboardMemberArray* memberArray = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
+    if (memberArray->MemberArray_iSize) {
+        memset(object->block, 0, memberArray->uiMemberSize);
+        for (uint32_t i = 0; i < memberArray->MemberArray_iSize; ++i) {
+            CombatStaticBlackboardMemberBase* pmember = memberArray->MemberArray_pBuffer[i];
+            pmember->Construct(reinterpret_cast<char*>(object) + pmember->uiOffset);
         }
     }
     return object;
@@ -1617,18 +1617,18 @@ void* CombatBehaviorContextThrow_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x14089b7e0  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextThrow_Abort {
 // Per-thread state with a pending mode and its parent's state.  src: reasoned name
-struct ThreadState {
+struct CombatBehaviorThread {
     char unknown000[0x148];
-    int32_t mode;
+    int32_t eStatus;
     char unknown14c[4];
-    uint32_t flags;
+    uint32_t Flags;
     char unknown154[0xc];
-    ThreadState* parent;
+    CombatBehaviorThread* pParentThread;
 
-    bool IsPending() const { return (flags >> 3) & 1; }
+    bool IsPending() const { return (Flags >> 3) & 1; }
 };
 
-extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 // src: reasoned name
 struct Worker {
@@ -1641,10 +1641,10 @@ struct Worker {
 // Drops the thread's pending mode unless its parent is in the same mode, then carries on.
 void Worker::CombatBehaviorContext_CombatBehaviorContextThrow_Abort()
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
-    if (pthread->mode == 2 && pthread->IsPending() && (!pthread->parent || pthread->parent->mode != 2)) {
-        pthread->mode = 0;
-        pthread->flags &= ~8u;
+    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    if (pthread->eStatus == 2 && pthread->IsPending() && (!pthread->pParentThread || pthread->pParentThread->eStatus != 2)) {
+        pthread->eStatus = 0;
+        pthread->Flags &= ~8u;
     }
     CombatBehaviorContext_CombatBehaviorContextThrow_Fail();
 }
@@ -1754,26 +1754,26 @@ struct CombatBehaviorThread
 void CombatBehaviorThread_Ascend(CombatBehaviorThread* traversal);
 void CombatBehaviorThread_Descend_uint(CombatBehaviorThread* traversal, uint32_t childIndex);
 
-struct TraversalVisitor
+struct CombatBehaviorTreeConditionalNode
 {
     uint8_t visitorData[0x28];
-    bool (*ShouldVisitChild)();
-    void (*VisitRecord)(void* record);
-    bool skipChildren;
+    bool (*Condition_Value_Function)();
+    void (*Condition_Value_Data1)(void* record);
+    bool bFail;
 
     void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextThrow(CombatBehaviorThread* traversal);
 };
 
 // CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBe in the 2019 PC symbols; placeholder name kept (template: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBe)
-void TraversalVisitor::CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextThrow(CombatBehaviorThread* apThread)
+void CombatBehaviorTreeConditionalNode::CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorContextThrow(CombatBehaviorThread* apThread)
 {
     RecordCursor* cursor = CombatBehaviorController_pCurrentThread;
     RecordStorage* storage = cursor->storage;
-    VisitRecord(storage->data + storage->Entries()[cursor->index].offset);
-    if (ShouldVisitChild())
+    Condition_Value_Data1(storage->data + storage->Entries()[cursor->index].offset);
+    if (Condition_Value_Function())
         return CombatBehaviorThread_Descend_uint(apThread, 0);
 
-    if (skipChildren)
+    if (bFail)
         apThread->eStatus = ::CombatBehaviorThread::FAILED;
     return CombatBehaviorThread_Ascend(apThread);
 }
@@ -1781,19 +1781,19 @@ void TraversalVisitor::CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorCon
 
 // @f4 0x14089b960  game/ai/combat/CombatBehaviorTreeNode.inl:379
 namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextThrow {
-struct Source
+struct CombatBehaviorTreeCreateContextNode1
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Name;
+    uint64_t pParent;
+    uint64_t pChildArray;
     uint64_t unk20;
     uint64_t unk28;
 };
 
 struct Local
 {
-    uint64_t header;
+    uint64_t pStack;
     union {
         uint64_t whole;
         uint32_t half;
@@ -1853,7 +1853,7 @@ void CombatBehaviorStack_Allocate_CombatBehaviorContextThrow_NiPointer(CombatBeh
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* context, uint32_t newIndex);
 void CombatBehaviorThread_Descend_uint(CombatBehaviorThread* context, uint32_t flags);
 
-void CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextThrow(Source* source, CombatBehaviorThread* apThread)
+void CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextThrow(CombatBehaviorTreeCreateContextNode1* source, CombatBehaviorThread* apThread)
 {
     CombatBehaviorThread* ctx = apThread;
     Local pcontextPtr;
@@ -1891,7 +1891,7 @@ public:
     public:
         // The object, or none when the pointer has no stack.  src: reasoned
         template <class T>
-        T* Get() const { return stack ? reinterpret_cast<T*>(stack->buffer + offset) : 0; }
+        T* Get() const { return stack ? reinterpret_cast<T*>(stack->pBuffer + offset) : 0; }
 
         CombatBehaviorStack* stack;
         uint32_t offset;
@@ -1904,16 +1904,16 @@ public:
     template <class T>
     void Push(const T& value)
     {
-        uint32_t newSize = size + sizeof(T);
+        uint32_t newSize = uiSize + sizeof(T);
         CombatBehaviorStack_CheckBuffer(newSize);
-        T* slot = reinterpret_cast<T*>(buffer + size);
-        size = newSize;
+        T* slot = reinterpret_cast<T*>(pBuffer + uiSize);
+        uiSize = newSize;
         *slot = value;
     }
 
-    char* buffer;
-    uint32_t capacity;
-    uint32_t size;
+    char* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI
@@ -1923,14 +1923,14 @@ public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
     void CombatBehaviorThread_Descend_uint(uint32_t child);
 
-    CombatBehaviorStack stack;
+    CombatBehaviorStack Stack;
     uint8_t pad010[0x108];
-    uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
+    uint32_t StackFrameArray_iSize;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
-    CombatBehaviorStack::ObjectPtr context;
-    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorStack::ObjectPtr ContextPtr;
+    CombatBehaviorTreeNode* pCurrentNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
-    uint32_t state;  // src: reasoned (1: do not descend)
+    uint32_t eStatus;  // src: reasoned (1: do not descend)
 };
 
 // The context CombatBehaviorContextThrow behaviors run in.  src: RTTI
@@ -1954,15 +1954,15 @@ public:
 template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::EnterContext(CombatBehaviorThread* apThread, CombatBehaviorStack::ObjectPtr apContextPtr)
 {
-    apThread->stack.Push(apThread->context);
-    CombatBehaviorStack::ObjectPtr newContext = { &apThread->stack, apThread->lastObjectOffset - 1 };
-    apThread->context = newContext;
-    void* node = apThread->activeNode;
+    apThread->Stack.Push(apThread->ContextPtr);
+    CombatBehaviorStack::ObjectPtr newContext = { &apThread->Stack, apThread->StackFrameArray_iSize - 1 };
+    apThread->ContextPtr = newContext;
+    void* node = apThread->pCurrentNode;
     CombatBehaviorContextThrow* context = apContextPtr.Get<CombatBehaviorContextThrow>();
     context->Enter();
-    if (node == apThread->activeNode) {
+    if (node == apThread->pCurrentNode) {
         context->Update();
-        if (apThread->state != 1) {
+        if (apThread->eStatus != 1) {
             apThread->CombatBehaviorThread_Descend_uint(0);
         }
     }
@@ -2248,18 +2248,18 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorThrow_GetClassType()
 
 // @f4 0x14089bf20  game/ai/combat/CombatBlackboard.inl:733
 namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextThrow {
-struct Object
+struct CombatStaticBlackboardMemberArray
 {
     uint8_t pad0[0x18];
-    int field;
+    int uiMemberSize;
 };
 
-Object* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
+CombatStaticBlackboardMemberArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
 
 int CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextThrow()
 {
-    Object* obj = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
-    return obj->field;
+    CombatStaticBlackboardMemberArray* obj = BSTSingletonImplicit_QInstance_CombatBehaviorContextThrow();
+    return obj->uiMemberSize;
 }
 }   // namespace ns_CombatBehaviorStaticBlackboardBase_GetMemberSize_CombatBehaviorContextThrow
 
@@ -2484,14 +2484,14 @@ extern "C" void BGSEquipIndex_SaveGame(void* self, void* arg);
 extern "C" void AITimeStamp_SaveGame(void* self, void* arg);
 
 struct Cls {
-    void* base;
+    void* Stack_pBuffer;
     uint8_t unk08[0x118];
-    uint32_t offset120;
+    uint32_t uiStackPosition;
 };
 
 extern "C" void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextThrow_SaveGame(Cls* self, Cls* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->base) + apThread->offset120;
+    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack_pBuffer) + apThread->uiStackPosition;
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextThrow(base, apSaveGameBuffer);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(base));
     BGSObjectInstance_SaveGame_BGSSaveFormBuffer(base + 8, apSaveGameBuffer);

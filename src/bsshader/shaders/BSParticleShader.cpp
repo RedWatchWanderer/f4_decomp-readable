@@ -147,8 +147,8 @@ struct DeviceContext {
 };
 
 struct ConstantGroup {
-  void *buffer;
-  float *data;
+  void *pBuffer;
+  float *pData;
 };
 struct VertexShaderInfo {
   unsigned char shaderData[0x73];
@@ -195,7 +195,7 @@ bool BSParticleShader::SetupTechnique(unsigned int auiCurrentPass) {
     unsigned int height = (unsigned int)((float)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
     float aspect = (float)width / (float)height;
     unsigned char index = BSShader_pCurrentVertexShader->constantIndex;
-    float *pfscaleadjust = index != 0xff ? pperTechniqueVS->data + index : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
+    float *pfscaleadjust = index != 0xff ? pperTechniqueVS->pData + index : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
     float fooFOVAdjust = 1.0f / BSParticleShader_fFOVAdjust;
     pfscaleadjust[0] = fooFOVAdjust;
     pfscaleadjust[1] = fooFOVAdjust * aspect;
@@ -209,13 +209,13 @@ bool BSParticleShader::SetupTechnique(unsigned int auiCurrentPass) {
       }
     }
     BSGraphics_CheckCurrentThread();
-    if (pperTechniqueVS->buffer)
-      BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pperTechniqueVS->buffer, 0);
+    if (pperTechniqueVS->pBuffer)
+      BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pperTechniqueVS->pBuffer, 0);
     BSGraphics_CheckCurrentThread();
     RenderPassState &state = CurrentPassState();
-    if (pperTechniqueVS->buffer != state.geometryConstantBuffer) {
-      BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 0, 1, &pperTechniqueVS->buffer);
-      state.geometryConstantBuffer = pperTechniqueVS->buffer;
+    if (pperTechniqueVS->pBuffer != state.geometryConstantBuffer) {
+      BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 0, 1, &pperTechniqueVS->pBuffer);
+      state.geometryConstantBuffer = pperTechniqueVS->pBuffer;
     }
   }
   return bok;
@@ -386,11 +386,11 @@ public:
 namespace BSGraphics {
 class ConstantGroup {
 public:
-    float* GetConstant(unsigned char offset) const { return data + offset; }
+    float* GetConstant(unsigned char offset) const { return pData + offset; }
 
 private:
-    ID3D11Buffer* buffer;
-    float* data;
+    ID3D11Buffer* pBuffer;
+    float* pData;
 };
 
 struct VertexShader {

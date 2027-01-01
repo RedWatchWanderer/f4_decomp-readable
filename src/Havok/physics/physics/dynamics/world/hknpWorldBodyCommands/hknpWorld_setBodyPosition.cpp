@@ -179,59 +179,59 @@ struct hknpBodyManager
     hknpMotionManager* m_motionManager; // 0x08
     hkArrayBase<hknpBody> m_bodies;     // 0x10
     hkUint64 m_bmField20;               // 0x20
-    hkUint64 m_bmField28;               // 0x28
+    hkUint64 m_previousAabbs_m_data;               // 0x28
     hkUint64 m_bmField30;               // 0x30
-    hkUint64 m_bmField38;               // 0x38
+    hkUint64 m_bodyNames_m_data;               // 0x38
     hkUint64 m_bmField40;               // 0x40
-    hkUint64 m_bmField48;               // 0x48
+    hkUint64 m_propertyMap_m_elem;               // 0x48
     hkUint64 m_bmField50;               // 0x50
     hkUint64 m_bmField58;               // 0x58
     hkUint64 m_bmField60;               // 0x60
-    hkUint64 m_bmField68;               // 0x68
+    hkUint64 m_activeBodyIds_m_data;               // 0x68
     hkUint64 m_bmField70;               // 0x70
-    hkUint64 m_bmField78;               // 0x78
+    hkUint64 m_bodyIdToCellIndexMap_m_data;               // 0x78
     hkUint64 m_bmField80;               // 0x80
-    hkUint64 m_bmField88;               // 0x88
+    hkUint64 m_scheduledBodyChanges_m_data;               // 0x88
     hkUint64 m_bmField90;               // 0x90
-    hkUint64 m_bmField98;               // 0x98
+    hkUint64 m_scheduledBodyChangeIndices_m_data;               // 0x98
     hkUint64 m_bmFieldA0;               // 0xa0
-    hkUint64 m_bmFieldA8;               // 0xa8
+    hkUint64 m_bodiesToAddAsActive_m_data;               // 0xa8
     hkUint64 m_bmFieldB0;               // 0xb0
-    hkUint64 m_bmFieldB8;               // 0xb8
+    hkUint64 m_bodiesToAddAsInactive_m_data;               // 0xb8
     hkUint64 m_bmFieldC0;               // 0xc0
 };
 
 struct hknpWorldSignals
 {
-    hkSignal m_sig00;
-    hkSignal m_sig08;
-    hkSignal m_sig10;
-    hkSignal m_sig18;
-    hkSignal m_sig20;
-    hkSignal m_sig28;
-    hkSignal m_sig30;
-    hkSignal m_sig38;
-    hkSignal m_sig40;
-    hkSignal m_sig48;
-    hkSignal m_sig50;
-    hkSignal m_sig58;
-    hkSignal m_sig60;
-    hkSignal m_sig68;
-    hkSignal m_sig70;
-    hkSignal m_sig78;
-    hkSignal m_sig80;
+    hkSignal m_worldDestroyed;
+    hkSignal m_worldShifted;
+    hkSignal m_bodyBufferFull;
+    hkSignal m_bodyBufferChanged;
+    hkSignal m_bodyCreated;
+    hkSignal m_bodyAdded;
+    hkSignal m_bodyRemoved;
+    hkSignal m_bodyDestroyed;
+    hkSignal m_motionBufferFull;
+    hkSignal m_motionBufferChanged;
+    hkSignal m_motionCreated;
+    hkSignal m_motionDestroyed;
+    hkSignal m_staticBodyMoved;
+    hkSignal m_bodySwitchStaticDynamic;
+    hkSignal m_bodyAttached;
+    hkSignal m_bodyDetached;
+    hkSignal m_bodyShapeChanged;
     hkSignal2<hknpWorld*, hknpBodyId> m_bodyChanged; // 0x88
-    hkSignal m_sig90;
-    hkSignal m_sig98;
-    hkSignal m_sigA0;
-    hkSignal m_sigA8;
-    hkSignal m_sigB0;
-    hkSignal m_sigB8;
-    hkSignal m_sigC0;
-    hkSignal m_sigC8;
-    hkSignal m_sigD0;
-    hkSignal m_sigD8;
-    hkSignal m_sigE0;
+    hkSignal m_constraintBufferFull;
+    hkSignal m_constraintBufferChanged;
+    hkSignal m_constraintCreated;
+    hkSignal m_constraintDestroyed;
+    hkSignal m_constraintEnabled;
+    hkSignal m_constraintDisabled;
+    hkSignal m_immediateConstraintAdded;
+    hkSignal m_preCollide;
+    hkSignal m_postCollide;
+    hkSignal m_preSolve;
+    hkSignal m_postSolve;
 };
 
 class hknpThreadSafetyCheck
@@ -284,10 +284,10 @@ protected:
 
 public:
     hknpBodyManager m_bodyManager;                                                 // 0x010
-    hkUint64 m_motionManager00, m_motionManager08, m_motionManager10;              // 0x0d8
+    hkUint64 m_motionManager_m_bodyManager, m_motionManager_m_motions_m_data, m_motionManager10;              // 0x0d8
     hkUint64 m_motionManager18, m_motionManager20, m_motionManager28;              // 0x0f0
-    hkUint64 m_motionManager30, m_motionManager38, m_motionManager40;              // 0x108
-    hkUint64 m_constraintManager00, m_constraintManager08, m_constraintManager10;  // 0x120
+    hkUint64 m_motionManager_m_activeMotionGrid_m_data, m_motionManager38, m_motionManager40;              // 0x108
+    hkUint64 m_constraintManager_m_world, m_constraintManager_m_constraintBuffer, m_constraintManager10;  // 0x120
     hkUint64 m_constraintManager18, m_constraintManager20, m_constraintManager28;  // 0x138
     hknpModifierManager* m_modifierManager;                                        // 0x150
     hkRefPtr<hkBlockStreamAllocator> m_persistentStreamAllocator;                  // 0x158
@@ -295,8 +295,8 @@ public:
     hknpSimulation* m_simulation;                                                  // 0x168
     hknpSpaceSplitter* m_spaceSplitter;                                            // 0x170
     hknpBroadPhase* m_broadPhase;                                                  // 0x178
-    hkVector4f m_intSpaceUtil0, m_intSpaceUtil1, m_intSpaceUtil2;                  // 0x180
-    hkVector4f m_intSpaceUtil3, m_intSpaceUtil4, m_intSpaceUtil5;                  // 0x1b0
+    hkVector4f m_intSpaceUtil_m_bitOffsetLow, m_intSpaceUtil_m_bitOffsetHigh, m_intSpaceUtil_m_bitScale;                  // 0x180
+    hkVector4f m_intSpaceUtil_m_bitScaleInv, m_intSpaceUtil_m_aabb_m_min, m_intSpaceUtil_m_aabb_m_max;                  // 0x1b0
     hkSimdFloat32 m_collisionTolerance;                                            // 0x1e0
     hknpCollisionCacheManager* m_collisionCacheManager;                            // 0x1f0
     hknpCollisionDispatcher* m_collisionDispatcher;                                // 0x1f8
@@ -329,9 +329,9 @@ public:
     hkRefPtr<hknpMaterialLibrary> m_materialLibrary;                               // 0x5c8
     hkRefPtr<hknpMotionPropertiesLibrary> m_motionPropertiesLibrary;               // 0x5d0
     hkRefPtr<hknpBodyQualityLibrary> m_qualityLibrary;                             // 0x5d8
-    hkUint64 m_dirtyMaterials0, m_dirtyMaterials1, m_dirtyMaterials2;              // 0x5e0
-    hkUint64 m_dirtyQualities0, m_dirtyQualities1, m_dirtyQualities2;              // 0x5f8
-    hkUint64 m_shapeManager0, m_shapeManager1, m_shapeManager2;                    // 0x610
+    hkUint64 m_dirtyMaterials_m_storage_m_words_m_data, m_dirtyMaterials1, m_dirtyMaterials2;              // 0x5e0
+    hkUint64 m_dirtyQualities_m_storage_m_words_m_data, m_dirtyQualities1, m_dirtyQualities2;              // 0x5f8
+    hkUint64 m_shapeManager_m_mutableShapeInfos_m_data, m_shapeManager1, m_shapeManager_m_freeMutableShapeInfos_m_data;                    // 0x610
     hkUint64 m_shapeManager3, m_shapeManager4;                                     // 0x628
     hkRefPtr<hknpShapeTagCodec> m_shapeTagCodec;                                   // 0x638
     hknpNullShapeTagCodec* m_nullShapeTagCodec;                                    // 0x640

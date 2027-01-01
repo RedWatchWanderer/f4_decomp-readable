@@ -344,30 +344,30 @@ class TESRace
 {
 public:
     // Q14: the race flags' bit-number test (inline in the engine).
-    bool GetRaceFlag(unsigned int auiBit) const { return (uiRaceFlags >> auiBit) & 1; }
+    bool GetRaceFlag(unsigned int auiBit) const { return (Data_iFlags >> auiBit) & 1; }
     uint64_t unk000;
-    uint64_t unk008;
+    uint64_t SourceFiles;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
-    uint64_t unk028;
+    uint64_t strFullName;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t pSpellData;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t pFormSkin;
     uint64_t unk068;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t pKeywordsA;
     uint64_t unk090;
     uint64_t unk098;
-    uint64_t unk0a0;
+    uint64_t spAttackDataMap;
     uint64_t unk0a8;
-    uint64_t unk0b0;
+    uint64_t pProperties;
     uint64_t unk0b8;
     uint64_t unk0c0;
     uint64_t unk0c8;
@@ -393,11 +393,11 @@ public:
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
-    uint64_t unk180;
+    uint64_t Data_fHeight;
     uint64_t unk188;
     uint64_t unk190;
     uint64_t unk198;
-    unsigned int uiRaceFlags;   // 0x1a0
+    unsigned int Data_iFlags;   // 0x1a0
 };
 
 class TESObjectCELL
@@ -603,10 +603,10 @@ public:
 class BGSWorldLocation
 {
 public:
-    BGSWorldLocation() : Location(NiPoint3::ZERO), pWorldSpace(0) {}
-    NiPoint3 Location;   // 0x0
+    BGSWorldLocation() : Point(NiPoint3::ZERO), pSpace(0) {}
+    NiPoint3 Point;   // 0x0
     uint32_t unk00c;
-    TESWorldSpace* pWorldSpace;   // 0x10
+    TESWorldSpace* pSpace;   // 0x10
 };
 
 class DoorTeleportData
@@ -721,23 +721,23 @@ public:
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint64_t unk2f0;
-    uint64_t unk2f8;
-    uint64_t unk300;
-    uint64_t unk308;
-    uint64_t unk310;
-    uint64_t unk318;
-    uint64_t unk320;
-    uint64_t unk328;
-    uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pEditorLocForm;
+    uint64_t pEditorLocation;
+    uint64_t pCurrentProcess;
+    uint64_t pActorMover;
+    uint64_t pSpeakingAnimArchType;
+    uint64_t spMovementController;
+    uint64_t pInitialPackage;
+    uint64_t pCombatController;
+    uint64_t pVendorFaction;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t unk340;
     uint64_t unk348;
-    uint64_t unk350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
-    uint64_t unk368;
-    uint64_t unk370;
+    uint64_t AVStorage_AVLock;
+    uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
     uint64_t unk388;
@@ -756,7 +756,7 @@ public:
     uint64_t unk3f0;
     uint64_t unk3f8;
     uint64_t unk400;
-    uint64_t unk408;
+    uint64_t pCastPowerItems;
     uint64_t pSelectedPower;
     TESRace* GetRace() const { return pRace; }
     TESRace* pRace;   // 0x418
@@ -832,8 +832,8 @@ public:
     uint64_t unk610;
     uint64_t unk618;
     uint64_t unk620;
-    uint64_t unk628;
-    uint64_t unk630;
+    uint64_t ActorToDisplayOnHUDLock;
+    uint64_t QuestTargetLock;
     uint64_t unk638;
     uint64_t unk640;
     uint64_t unk648;
@@ -949,7 +949,7 @@ public:
     uint64_t unk9b8;
     uint64_t pFlightMountPathingSolution;
     uint64_t pFlightMountPreloadCell;
-    uint64_t unk9d0;
+    uint64_t MagicFailureSound;
     uint64_t RumorTopicInfoList_pBuffer;
     uint64_t unk9e0;
     uint64_t unk9e8;
@@ -964,7 +964,7 @@ public:
     uint64_t unka30;
     uint64_t spAutoAimDebugSphere_m_pObject;
     uint64_t pCurrHolotape;
-    uint64_t unka48;
+    uint64_t soundHand;
     uint64_t unka50;
     uint64_t unka58;
     uint64_t unka60;
@@ -992,8 +992,8 @@ public:
     uint64_t unkb10;
     uint64_t unkb18;
     uint64_t unkb20;
-    uint64_t unkb28;
-    uint64_t unkb30;
+    uint64_t PlayerCurrentCommandType_OptionalValue;
+    uint64_t PlayerCurrentCommandType_DataLock;
     uint64_t GrabSpringA_pBuffer;
     uint64_t unkb40;
     uint64_t unkb48;
@@ -1030,8 +1030,8 @@ public:
     uint64_t spNiPipboyLight_m_pObject;
     uint64_t unkc48;
     uint64_t unkc50;
-    uint64_t unkc58;
-    uint64_t unkc60;
+    uint64_t hAutoAimActor_OptionalValue;
+    uint64_t hAutoAimActor_DataLock;
     uint64_t unkc68;
     uint64_t spTargeted3D_m_pObject;
     uint64_t pCombatGroup;
@@ -1072,7 +1072,7 @@ public:
     uint64_t unkd90;
     uint64_t pLastUsedPowerArmorMarkerPath;
     uint64_t pLastUsedThrownWeapon;
-    uint64_t unkda8;
+    uint64_t hPowerArmorInteriorSoundHandle;
     uint64_t LockedTerminalsA_pBuffer;
     uint64_t unkdb8;
     uint64_t unkdc0;
@@ -1320,48 +1320,48 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > GetTeleportDoor() const { return hTeleportDoor; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > GetRefFleeTo() const { return hRefFleeTo; }
 
-    uint32_t unk0e8;
+    uint32_t pFleePoint_z;
     float fFleeTimer;   // 0xec
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > hTeleportDoor;   // 0xf0
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > hRefFleeTo;   // 0xf4
-    bool bF8;   // 0xf8
-    bool bF9;   // 0xf9
-    bool IsFleeing() const { return bFleeing; }
-    void SetFleeing(bool abVal) { bFleeing = abVal; }
+    bool bEvaluatePoint;   // 0xf8
+    bool bCombatMode;   // 0xf9
+    bool IsFleeing() const { return bFleeSucceeded; }
+    void SetFleeing(bool abVal) { bFleeSucceeded = abVal; }
     void ClearFleeTimer() { fFleeTimer *= 0.0f; }
     void AdvanceFleeTimer(float afDelta) { fFleeTimer += afDelta; }
     void StopFleeing() { SetFleeing(false); ClearFleeTimer(); }
-    bool bFleeing;   // 0xfa
-    bool bFB;   // 0xfb
+    bool bFleeSucceeded;   // 0xfa
+    bool bknowstarget;   // 0xfb
 };
 
 struct HighProcessData
 {
-    uint64_t unk000;
-    uint64_t unk008;
-    uint64_t unk010;
+    uint64_t NonMorphChannelsInstance;
+    uint64_t GunState_CollisionRequest;
+    uint64_t GunState_UpdateTimer;
     uint64_t unk018;
     uint64_t unk020;
     uint64_t unk028;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
-    uint64_t unk048;
+    uint64_t pCurrentShout;
     uint64_t unk050;
     uint64_t unk058;
     uint64_t unk060;
     uint64_t unk068;
-    uint64_t unk070;
-    uint64_t unk078;
+    uint64_t pSandBoxLocation;
+    uint64_t LastSpokenToArray_pBuffer;
     uint64_t unk080;
     uint64_t unk088;
     uint64_t unk090;
     uint64_t unk098;
     uint64_t unk0a0;
     uint64_t unk0a8;
-    uint64_t unk0b0;
+    uint64_t AnimSequencer_ActionsM_pTerminator;
     uint64_t unk0b8;
-    uint64_t unk0c0;
+    uint64_t AnimSequencer_ActionsM_pTable;
     uint64_t unk0c8;
     uint64_t unk0d0;
     uint64_t unk0d8;
@@ -1371,8 +1371,8 @@ struct HighProcessData
     uint64_t unk0f8;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
+    uint64_t PathingIdleSelectionEnums_FromState;
+    uint64_t PathingIdleSelectionEnums_ToState;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
@@ -1386,10 +1386,10 @@ struct HighProcessData
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t MyReanimateData_pReanimateSpell;
     uint64_t unk190;
     uint64_t unk198;
-    uint64_t unk1a0;
+    uint64_t CurrentMovementType_TypeName;
     uint64_t unk1a8;
     uint64_t unk1b0;
     uint64_t unk1b8;
@@ -1406,7 +1406,7 @@ struct HighProcessData
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
-    uint64_t unk228;
+    uint64_t pTeleportFadeRef;
     uint64_t unk230;
     uint64_t unk238;
     uint64_t unk240;
@@ -1418,42 +1418,42 @@ struct HighProcessData
     uint64_t unk270;
     uint64_t unk278;
     uint64_t unk280;
-    uint64_t unk288;
-    uint64_t unk290;
-    uint64_t unk298;
+    uint64_t CachedPathingLocation_pNavMesh;
+    uint64_t CachedPathingLocation_pNavMeshes;
+    uint64_t CachedPathingLocation_spCell;
     uint64_t unk2a0;
-    uint64_t unk2a8;
-    uint64_t unk2b0;
+    uint64_t pCachedPathingLocationNavmesh;
+    uint64_t CachedPathingLocationLock;
     uint64_t unk2b8;
     uint64_t unk2c0;
     uint64_t unk2c8;
     uint64_t pAvoidAreas;
     uint64_t unk2d8;
-    uint64_t unk2e0;
-    uint64_t unk2e8;
+    uint64_t strVoiceSubtitle;
+    uint64_t KnowledgeArray_pBuffer;
     uint64_t unk2f0;
     uint64_t unk2f8;
-    uint64_t unk300;
-    uint64_t unk308;
+    uint64_t KnowledgeLock;
+    uint64_t QueueofGreetingsArray_pBuffer;
     uint64_t unk310;
     uint64_t unk318;
-    uint64_t unk320;
+    uint64_t spAttackData;
     uint64_t unk328;
     uint64_t unk330;
-    uint64_t unk338;
+    uint64_t pOutputModel;
     uint64_t unk340;
     uint64_t unk348;
     uint64_t unk350;
     uint64_t unk358;
     uint64_t unk360;
-    uint32_t unk368;
-    float fGreetTimer;   // 0x36c
+    uint32_t fDetectListTimer;
+    float fIdleChatterTimer;   // 0x36c
     uint64_t unk370;
-    unsigned int uiFleeCount;   // 0x378
+    unsigned int fPackageEvalTimer;   // 0x378
     uint32_t fUseItemTimer;
     uint64_t unk380;
     uint64_t unk388;
-    uint64_t unk390;
+    uint64_t pNode;
     uint64_t unk398;
     uint64_t unk3a0;
     uint64_t unk3a8;
@@ -1463,46 +1463,46 @@ struct HighProcessData
     uint64_t unk3c8;
     uint64_t unk3d0;
     uint64_t unk3d8;
-    uint32_t unk3e0;
+    uint32_t fExclusiveTimer;
     float fIdleTimer;   // 0x3e4
     uint64_t unk3e8;
     uint64_t unk3f0;
     uint64_t unk3f8;
-    uint64_t unk400;
-    uint64_t unk408;
-    TESIdleForm* pIdle;   // 0x410
+    uint64_t pLastGreeting;
+    uint64_t pNextGreeting;
+    TESIdleForm* pIdleToPlay;   // 0x410
     uint64_t pTalkIdle;
-    BSFixedString strIdleFile;   // 0x420
+    BSFixedString LoadingDynamicIdleFilename;   // 0x420
     RefrHandle hIdleTarget;   // 0x428
     uint32_t unk42c;
-    uint64_t unk430;
-    uint64_t unk438;
+    uint64_t pCommandPackage;
+    uint64_t pGreetTopic;
     uint64_t unk440;
-    uint64_t unk448;
+    uint64_t hFaceGenGeomHandle;
     uint64_t unk450;
-    uint64_t unk458;
+    uint64_t pLastCrippleValue;
     uint64_t unk460;
-    uint64_t unk468;
+    uint64_t spHealthBarNode;
     uint64_t unk470;
     uint64_t unk478;
-    uint64_t unk480;
+    uint64_t pLeveledSpellList;
     uint64_t unk488;
     uint64_t unk490;
     uint64_t unk498;
-    uint64_t unk4a0;
+    uint64_t hLipSynchAnim;
     uint64_t unk4a8;
     uint64_t unk4b0;
-    uint64_t unk4b8;
-    uint64_t unk4c0;
-    uint64_t unk4c8;
-    uint64_t unk4d0;
+    uint64_t pActorsGeneratedDetectionEvent;
+    uint64_t spDetectionListener;
+    uint64_t UpdateDetectionTimer;
+    uint64_t spRequest;
     uint64_t unk4d8;
     uint64_t unk4e0;
     uint64_t unk4e8;
-    uint64_t unk4f0;
+    uint64_t QueuedAdjustmentA_pBuffer;
     uint64_t unk4f8;
     uint64_t unk500;
-    uint64_t unk508;
+    uint64_t LastQueuedAdjustmentA_pBuffer;
     uint64_t unk510;
     uint64_t unk518;
     uint64_t unk520;
@@ -1511,16 +1511,16 @@ struct HighProcessData
     uint64_t unk538;
     uint64_t unk540;
     uint64_t unk548;
-    uint64_t unk550;
+    uint64_t pCrimeToReactTo;
     uint64_t unk558;
-    uint64_t unk560;
+    uint64_t pRetrieveTarget;
     uint64_t unk568;
-    uint8_t unk570;
-    bool IsPlayCowerIdle() const { return bPlayCowerIdle; }
-    void SetPlayCowerIdle(bool abVal) { bPlayCowerIdle = abVal; }
-    void SetIdlePlaying(bool abVal) { bIdlePlaying = abVal; }
-    bool bPlayCowerIdle;   // 0x571
-    bool bIdlePlaying;   // 0x572
+    uint8_t bGreetingFlag;
+    bool IsPlayCowerIdle() const { return bPickNewIdle; }
+    void SetPlayCowerIdle(bool abVal) { bPickNewIdle = abVal; }
+    void SetIdlePlaying(bool abVal) { bSkipVoiceEndIdleStop = abVal; }
+    bool bPickNewIdle;   // 0x571
+    bool bSkipVoiceEndIdleStop;   // 0x572
     uint8_t bWeaponAlertDrawn;
     uint32_t unk574;
 };
@@ -1641,7 +1641,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
         return;
     }
 
-    bool bnoTarget = pfleePackage->bF9;
+    bool bnoTarget = pfleePackage->bCombatMode;
     if (!bnoTarget && pfleePackage->pPackTarg && pfleePackage->pPackTarg->GetTargReference().iBits)
     {
         RefrSmartPointer sptarget(pfleePackage->pPackTarg->GetTargReference());
@@ -1662,7 +1662,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
     float ffleeTimer = pfleePackage->fFleeTimer;
     RefrSmartPointer pavoidRef(pfleePackage->GetClosestAvoidedRef(CreateRefHandle(apActor)));
     RefrSmartPointer spfleeToRef(pfleePackage->GetRefFleeTo());
-    bool bFB = pfleePackage->bFB;
+    bool bFB = pfleePackage->bknowstarget;
     if (!bnoTarget && !pavoidRef)
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(CreateRefHandle(sppackageTarget), pavoidRef);
 
@@ -1676,14 +1676,14 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
     {
         float fradius = (float)pfleePackage->GetLocationRadius(apActor);
         if (spfleeToRef && apActor->GetDistanceSqFromReference(spfleeToRef, false, false, true) >= fradius * fradius)
-            pHigh->fGreetTimer = 0.0f;
+            pHigh->fIdleChatterTimer = 0.0f;
         else
             bsafe = false;
     }
     if (!bsafe)
     {
         if (pfleePackage->GetPackFlag(1))
-            pHigh->uiFleeCount = 0;
+            pHigh->fPackageEvalTimer = 0;
         apActor->StopMoving(1.0f);
         pfleePackage->SetFleeing(true);
         if (pHigh && !(apActor == pPlayer && BSTSingletonSDMBase_pinstanceS_VATS->iMode == 1) &&
@@ -1704,13 +1704,13 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                 {
                     BGSAction* paction = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().GetDefaultObject(BGSDefaultObjectManager::DOBJ_ACTION_COWER);
                     TESActionData action(ActionInput::ACTIONPRIORITY_2, apActor, paction, pcowerTarget);
-                    if (BGSAnimationSystemUtils::RunActionOnActorGetFile(*apActor, action, pHigh->strIdleFile, false) && action.HasResult())
+                    if (BGSAnimationSystemUtils::RunActionOnActorGetFile(*apActor, action, pHigh->LoadingDynamicIdleFilename, false) && action.HasResult())
                     {
                         pHigh->SetIdlePlaying(false);
                         pHigh->SetPlayCowerIdle(false);
                         float fidleTime = Main_iSceneIsComplex ? fAIIdleWaitTimeComplexScene_uValue_str : fAIIdleWaitTime_uValue_str;
                         SetIdleTimer(fidleTime);
-                        pHigh->pIdle = 0;
+                        pHigh->pIdleToPlay = 0;
                         pHigh->hIdleTarget = BSUntypedPointerHandle_21_5_hNull;
                     }
                     else
@@ -1721,14 +1721,14 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
             }
         }
 
-        if (pHigh->fGreetTimer <= 0.0f && !pPlayer->IsImportantConversationRunning() && !(pPlayer->ucPlayerFlagsDFD & 0x10))
+        if (pHigh->fIdleChatterTimer <= 0.0f && !pPlayer->IsImportantConversationRunning() && !(pPlayer->ucPlayerFlagsDFD & 0x10))
         {
             ProcessGreet(apActor, DT_COMBAT, DST_COMBAT_FLEE, pPlayer, 0, false, false, true, false);
-            pHigh->fGreetTimer = CalcRandomIdleChatterTime(apActor);
+            pHigh->fIdleChatterTimer = CalcRandomIdleChatterTime(apActor);
         }
         else
         {
-            pHigh->fGreetTimer -= appTimer_fDelta;
+            pHigh->fIdleChatterTimer -= appTimer_fDelta;
         }
         pfleePackage->AdvanceFleeTimer(appTimer_fDelta);
         if (pfleePackage->fFleeTimer >= 5.0f)
@@ -1788,7 +1788,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                     pfleePackage->SetRefFleeTo(0);
             }
 
-            if ((fDistanceSq < ffleeDistance * ffleeDistance && !spteleportDoor) || (!bFB && ffleeTimer == 0.0f && pfleePackage->bF8))
+            if ((fDistanceSq < ffleeDistance * ffleeDistance && !spteleportDoor) || (!bFB && ffleeTimer == 0.0f && pfleePackage->bEvaluatePoint))
             {
                 bool bsearchDoor;
                 if (fEssentialDownTimer <= 0.0f)
@@ -1801,7 +1801,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                     fEssentialDownTimer -= appTimer_fDelta;
                     bsearchDoor = false;
                 }
-                if (pfleePackage->bF8)
+                if (pfleePackage->bEvaluatePoint)
                 {
                     RefrSmartPointer spfleeTo(pfleePackage->GetRefFleeTo());
                     if (spfleeTo == pPlayer)
@@ -1866,7 +1866,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                 }
                 pfleePackage->StopFleeing();
             }
-            else if (!pfleePackage->bF8)
+            else if (!pfleePackage->bEvaluatePoint)
             {
                 PackageLocation* plocation = pfleePackage->pPackLoc;
                 if (!plocation->GetAsInteriorCell(*apActor) && ((int)plocation->GetLocType() == 0 || (int)plocation->GetLocType() == 6))
@@ -1956,13 +1956,13 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
                         {
                             BGSAction* paction = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().GetDefaultObject(BGSDefaultObjectManager::DOBJ_ACTION_COWER);
                             TESActionData action(ActionInput::ACTIONPRIORITY_2, apActor, paction, pcowerTarget);
-                            if (BGSAnimationSystemUtils::RunActionOnActorGetFile(*apActor, action, pHigh->strIdleFile, false) && action.HasResult())
+                            if (BGSAnimationSystemUtils::RunActionOnActorGetFile(*apActor, action, pHigh->LoadingDynamicIdleFilename, false) && action.HasResult())
                             {
                                 pHigh->SetIdlePlaying(false);
                                 pHigh->SetPlayCowerIdle(false);
                                 float fidleTime = Main_iSceneIsComplex ? fAIIdleWaitTimeComplexScene_uValue_str : fAIIdleWaitTime_uValue_str;
                                 SetIdleTimer(fidleTime);
-                                pHigh->pIdle = 0;
+                                pHigh->pIdleToPlay = 0;
                                 pHigh->hIdleTarget = BSUntypedPointerHandle_21_5_hNull;
                             }
                             else

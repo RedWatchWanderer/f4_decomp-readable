@@ -95,23 +95,23 @@ private:
     void MarkActorBaseChanged();
 
     struct ACTOR_BASE_DATA {
-        int flags;
-        short xpValueOffset;
-        short level;
-        unsigned short calcLevelMin;
-        unsigned short calcLevelMax;
-        unsigned short dispositionBase;
-        unsigned short templateUseFlags;
-        unsigned short bleedoutOverride;
+        int iActorBaseFlags;
+        short sXPValueOffset;
+        short sLevel;
+        unsigned short usCalcLevelMin;
+        unsigned short usCalcLevelMax;
+        unsigned short usBaseDisposition;
+        unsigned short sTemplateUseFlags;
+        unsigned short sBleedoutOverride;
     } actorData;
-    unsigned int changeFlags;
-    TESLevItem* deathItem;
-    BGSVoiceType* voiceType;
-    TESForm* baseTemplateForm;
-    TESForm** templateForms;
-    TESForm* originalBaseTemplateForm;
-    TESForm* legendaryTemplate;
-    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> factions;
+    unsigned int iChangeFlags;
+    TESLevItem* pDeathItem;
+    BGSVoiceType* pVoiceType;
+    TESForm* pBaseTemplateForm;
+    TESForm** ppTemplateFormA;
+    TESForm* pLegendChance;
+    TESForm* pLegendTemplate;
+    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionsA;
 };
 
 class TESActorBase : public TESBoundAnimObject, public TESActorBaseData {};
@@ -130,44 +130,44 @@ void TESActorBaseData::CopyComponent(BaseFormComponent* apCopyFC)
     if (!pCopy)
         return;
 
-    actorData.flags = pCopy->actorData.flags;
+    actorData.iActorBaseFlags = pCopy->actorData.iActorBaseFlags;
     MarkActorBaseChanged();
-    actorData.xpValueOffset = pCopy->actorData.xpValueOffset;
+    actorData.sXPValueOffset = pCopy->actorData.sXPValueOffset;
     MarkActorBaseChanged();
-    actorData.level = pCopy->actorData.level;
+    actorData.sLevel = pCopy->actorData.sLevel;
     MarkActorBaseChanged();
-    actorData.calcLevelMin = pCopy->actorData.calcLevelMin;
+    actorData.usCalcLevelMin = pCopy->actorData.usCalcLevelMin;
     MarkActorBaseChanged();
-    actorData.calcLevelMax = pCopy->actorData.calcLevelMax;
+    actorData.usCalcLevelMax = pCopy->actorData.usCalcLevelMax;
     MarkActorBaseChanged();
-    actorData.dispositionBase = pCopy->actorData.dispositionBase;
+    actorData.usBaseDisposition = pCopy->actorData.usBaseDisposition;
     MarkActorBaseChanged();
 
     {
         AutoMemContext context(kActorBaseDataContext);
-        factions.Clear();
+        FactionsA.Clear();
         etMemContextS = kActorBaseDataContext;
-        pCopy->factions.CopyTo(factions);
+        pCopy->FactionsA.CopyTo(FactionsA);
     }
 
-    deathItem = pCopy->deathItem;
-    voiceType = pCopy->voiceType;
-    baseTemplateForm = pCopy->baseTemplateForm;
-    actorData.templateUseFlags = pCopy->actorData.templateUseFlags;
-    if (pCopy->templateForms) {
-        if (!templateForms) {
-            templateForms = static_cast<TESForm**>(
+    pDeathItem = pCopy->pDeathItem;
+    pVoiceType = pCopy->pVoiceType;
+    pBaseTemplateForm = pCopy->pBaseTemplateForm;
+    actorData.sTemplateUseFlags = pCopy->actorData.sTemplateUseFlags;
+    if (pCopy->ppTemplateFormA) {
+        if (!ppTemplateFormA) {
+            ppTemplateFormA = static_cast<TESForm**>(
                 MemoryManager::GetSingleton().Allocate(kTemplateCount * sizeof(TESForm*), 0, false));
         }
         for (unsigned int index = 0; index < kTemplateCount; ++index)
-            templateForms[index] = pCopy->templateForms[index];
+            ppTemplateFormA[index] = pCopy->ppTemplateFormA[index];
     } else {
-        ::operator delete[](templateForms);
-        templateForms = 0;
+        ::operator delete[](ppTemplateFormA);
+        ppTemplateFormA = 0;
     }
-    originalBaseTemplateForm = pCopy->originalBaseTemplateForm;
-    legendaryTemplate = pCopy->legendaryTemplate;
-    actorData.bleedoutOverride = pCopy->actorData.bleedoutOverride;
+    pLegendChance = pCopy->pLegendChance;
+    pLegendTemplate = pCopy->pLegendTemplate;
+    actorData.sBleedoutOverride = pCopy->actorData.sBleedoutOverride;
 }
 }   // namespace ns_TESActorBaseData_CopyComponent
 

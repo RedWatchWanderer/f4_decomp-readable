@@ -181,7 +181,7 @@ namespace ns_ReanimateEffect_lambda_d9a4ba23_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -193,11 +193,11 @@ bool ReanimateEffect_lambda_d9a4ba23_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -255,7 +255,7 @@ namespace ns_ReanimateEffect_lambda_264cb8b7_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -267,11 +267,11 @@ bool ReanimateEffect_lambda_264cb8b7_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -361,8 +361,8 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x98];
-	unsigned char ua0;
-	unsigned char ua1;
+	unsigned char bGettingUp;
+	unsigned char bPermanent;
 };
 
 extern void* ReanimateEffect_vftable[];
@@ -372,8 +372,8 @@ Object* ReanimateEffect_ctor(Object* apThis, void*, void*, void*, bool abPermane
 {
 	CommandEffect_ctor();
 	apThis->pVtable = ReanimateEffect_vftable;
-	apThis->ua0 = 1;
-	apThis->ua1 = (unsigned char)((unsigned char)abPermanent);
+	apThis->bGettingUp = 1;
+	apThis->bPermanent = (unsigned char)((unsigned char)abPermanent);
 	return apThis;
 }
 
@@ -473,11 +473,11 @@ struct Actor
     char pad308[0x7C];           // +0x308
     unsigned int hMyKiller;      // +0x384
     char pad388[0xB4];           // +0x388
-    unsigned int flags;          // +0x43C
+    unsigned int uiFlags;          // +0x43C
 };
 
 // The object pointer a handle resolves to.  // src: PDB 1.10.155
-struct NiPointerActor
+struct BSPointerHandleSmartPointer
 {
     Actor* m_pObject;
 };
@@ -525,7 +525,7 @@ void ReanimateEffect::Finish()
 
     Actor* pPrevAttacker = nullptr;
     unsigned int commandedHandle = hCommandedActor;
-    NiPointerActor spcommandedActor;
+    BSPointerHandleSmartPointer spcommandedActor;
     spcommandedActor.m_pObject = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&commandedHandle, &spcommandedActor.m_pObject);
     Actor* pObject = spcommandedActor.m_pObject;
@@ -549,11 +549,11 @@ void ReanimateEffect::Finish()
         }
         else
         {
-            bool bHasKiller = (pObject->flags & 0x80000u) != 0;
+            bool bHasKiller = (pObject->uiFlags & 0x80000u) != 0;
             if (bHasKiller)
             {
                 unsigned int killerHandle = pObject->hMyKiller;
-                NiPointerActor spprevAttacker;
+                BSPointerHandleSmartPointer spprevAttacker;
                 spprevAttacker.m_pObject = nullptr;
                 BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&killerHandle, &spprevAttacker.m_pObject);
                 pPrevAttacker = spprevAttacker.m_pObject;
@@ -780,17 +780,17 @@ public:
     template <class T>
     void Write(T value)
     {
-        uint32_t end = position + sizeof(T);
-        if (end > capacity)
+        uint32_t end = iBufferPosition + sizeof(T);
+        if (end > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(end);
-        *(data + position) = value;
-        position = end;
+        *(Buffer + iBufferPosition) = value;
+        iBufferPosition = end;
     }
 
     unsigned char unknown000[0x8];
-    char* data;          // 008
-    uint32_t capacity;   // 010
-    uint32_t position;   // 014
+    char* Buffer;          // 008
+    uint32_t iBufferSize;   // 010
+    uint32_t iBufferPosition;   // 014
 };
 
 // src: RTTI (ActiveEffect)

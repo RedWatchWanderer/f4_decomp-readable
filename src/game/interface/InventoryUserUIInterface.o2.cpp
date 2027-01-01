@@ -28,7 +28,7 @@ namespace ns_InventoryUserUIUtils_ItemChangeComparator_CompareItem {
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -37,7 +37,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(&data->uiRefCount))
       delete data;
   }
 };
@@ -425,8 +425,8 @@ class InventoryUserUIInterface
 {
 public:
     BSTEventSource<InvInterfaceStateChangeEvent> stateChangeEventSource;
-    CopyHandle hInventoryHandle;
-    BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> aEntries;
+    CopyHandle hInventoryRef;
+    BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> StackedEntriesA;
 };
 
 class BGSInventoryItem
@@ -435,7 +435,7 @@ public:
     class Stack;
 
     TESBoundObject* pObject;
-    void* spStackDataUnknown010;
+    void* spStackData;
 };
 
 // @f4-second-body 0x140a980e0
@@ -505,8 +505,8 @@ BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_35531029(const B
 static_assert(sizeof(InventoryUserUIInterfaceEntry)==32,"entry stride");
 static_assert(offsetof(AddEntriesFunctor,__this)==8,"interface");
 static_assert(sizeof(AddEntriesFunctor)==24,"captures");
-static_assert(offsetof(InventoryUserUIInterface,hInventoryHandle)==88,"handle");
-static_assert(offsetof(InventoryUserUIInterface,aEntries)==96,"entries");
+static_assert(offsetof(InventoryUserUIInterface,hInventoryRef)==88,"handle");
+static_assert(offsetof(InventoryUserUIInterface,StackedEntriesA)==96,"entries");
 static_assert(offsetof(InventoryUserUIInterfaceEntry,usStackIndexA)==8,"indices");
 static_assert(offsetof(BSTSmallArrayHeapAllocatorCore,Buffer)==8,"buffer");
 static_assert(offsetof(BGSInventoryItem,pObject)==0,"object");
@@ -521,11 +521,11 @@ BSContainer::ForEachResult InventoryUserUIInterface_lambda_446b67ed_operator_cal
     for (; it != end; ++it)
     {
         const BSTTuple<const BGSInventoryItem::Stack*, BSTSmallArray<unsigned short, 4> >& processedStack = *it;
-        InventoryUserUIInterfaceEntry newEntry(apClosure->__this->hInventoryHandle, arItem.pObject, processedStack.Second[0]);
+        InventoryUserUIInterfaceEntry newEntry(apClosure->__this->hInventoryRef, arItem.pObject, processedStack.Second[0]);
         for (unsigned int i = 1; i < processedStack.Second.QSize(); ++i)
             newEntry.AddStackID(processedStack.Second[i]);
 
-        unsigned int uiItemIndex = SortedInsert(apClosure->__this->aEntries, newEntry, apClosure->arSortingFunc);
+        unsigned int uiItemIndex = SortedInsert(apClosure->__this->StackedEntriesA, newEntry, apClosure->arSortingFunc);
 
         InvInterfaceStateChangeEvent newAddEvent(InvInterfaceStateChangeEvent::ItemAdded, uiItemIndex);
         apClosure->__this->stateChangeEventSource.Notify(newAddEvent);
@@ -774,8 +774,8 @@ class InventoryUserUIInterface
 {
 public:
     BSTEventSource<InvInterfaceStateChangeEvent> stateChangeEventSource;
-    CopyHandle hInventoryHandle;
-    BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> aEntries;
+    CopyHandle hInventoryRef;
+    BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> StackedEntriesA;
 };
 
 class BGSInventoryItem
@@ -784,7 +784,7 @@ public:
     class Stack;
 
     TESBoundObject* pObject;
-    void* spStackDataUnknown010;
+    void* spStackData;
 };
 
 // @f4-second-body 0x140a980e0
@@ -854,8 +854,8 @@ BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_af80ec7b(const B
 static_assert(sizeof(InventoryUserUIInterfaceEntry)==32,"entry stride");
 static_assert(offsetof(AddEntriesFunctor,__this)==8,"interface");
 static_assert(sizeof(AddEntriesFunctor)==24,"captures");
-static_assert(offsetof(InventoryUserUIInterface,hInventoryHandle)==88,"handle");
-static_assert(offsetof(InventoryUserUIInterface,aEntries)==96,"entries");
+static_assert(offsetof(InventoryUserUIInterface,hInventoryRef)==88,"handle");
+static_assert(offsetof(InventoryUserUIInterface,StackedEntriesA)==96,"entries");
 static_assert(offsetof(InventoryUserUIInterfaceEntry,usStackIndexA)==8,"indices");
 static_assert(offsetof(BSTSmallArrayHeapAllocatorCore,Buffer)==8,"buffer");
 static_assert(offsetof(BGSInventoryItem,pObject)==0,"object");
@@ -870,11 +870,11 @@ BSContainer::ForEachResult InventoryUserUIInterface_lambda_aca54ab5_operator_cal
     for (; it != end; ++it)
     {
         const BSTTuple<const BGSInventoryItem::Stack*, BSTSmallArray<unsigned short, 4> >& processedStack = *it;
-        InventoryUserUIInterfaceEntry newEntry(apClosure->__this->hInventoryHandle, arItem.pObject, processedStack.Second[0]);
+        InventoryUserUIInterfaceEntry newEntry(apClosure->__this->hInventoryRef, arItem.pObject, processedStack.Second[0]);
         for (unsigned int i = 1; i < processedStack.Second.QSize(); ++i)
             newEntry.AddStackID(processedStack.Second[i]);
 
-        unsigned int uiItemIndex = SortedInsert(apClosure->__this->aEntries, newEntry, apClosure->arSortingFunc);
+        unsigned int uiItemIndex = SortedInsert(apClosure->__this->StackedEntriesA, newEntry, apClosure->arSortingFunc);
 
         InvInterfaceStateChangeEvent newAddEvent(InvInterfaceStateChangeEvent::ItemAdded, uiItemIndex);
         apClosure->__this->stateChangeEventSource.Notify(newAddEvent);

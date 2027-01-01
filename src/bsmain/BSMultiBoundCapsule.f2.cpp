@@ -21,9 +21,9 @@ public:
     uint32_t unkC;
     uint32_t kCullResult;
     uint32_t unk14;
-    NiPoint3 pointA;  // 18
-    NiPoint3 pointB;  // 24
-    float radius;  // 30
+    NiPoint3 PointA;  // 18
+    NiPoint3 PointB;  // 24
+    float Radius;  // 30
 };
 
 bool BSMultiBoundShape_IsEqual(BSMultiBoundCapsule* bound, BSMultiBoundCapsule* other);  // the base IsEqual
@@ -34,9 +34,9 @@ bool IsEqual(BSMultiBoundCapsule* bound, BSMultiBoundCapsule* apObject)
 {
     bool bres = BSMultiBoundShape_IsEqual(bound, apObject);
     if (bres) {
-        bres = SamePoint(bound->pointA, apObject->pointA);
-        bres &= SamePoint(bound->pointB, apObject->pointB);
-        bres &= bound->radius == apObject->radius;
+        bres = SamePoint(bound->PointA, apObject->PointA);
+        bres &= SamePoint(bound->PointB, apObject->PointB);
+        bres &= bound->Radius == apObject->Radius;
     }
     return bres;
 }

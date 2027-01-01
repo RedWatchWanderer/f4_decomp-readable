@@ -19,32 +19,32 @@ public:
         void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value*, void*) throw();
     };
 
-    Value() throw() : interface(0), type(0) {}
+    Value() throw() : pObjectInterface(0), Type(0) {}
 
     ~Value() throw()
     {
         if (IsManaged()) {
-            interface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, data.object);
-            interface = 0;
+            pObjectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, mValue.object);
+            pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    bool IsManaged() const throw() { return (type >> 6) & 1; }
-    bool IsDisplayObject() const throw() { return (type & 0x8f) == 10; }
+    bool IsManaged() const throw() { return (Type >> 6) & 1; }
+    bool IsDisplayObject() const throw() { return (Type & 0x8f) == 10; }
 
     void Invoke(const char* method, Value* result, const Value* args, size_t count) throw()
     {
-        interface->Invoke(data.object, result, method, args, count, IsDisplayObject());
+        pObjectInterface->Invoke(mValue.object, result, method, args, count, IsDisplayObject());
     }
 
-    ObjectInterface* interface;
-    unsigned type;
+    ObjectInterface* pObjectInterface;
+    unsigned Type;
     union {
         void* object;
         int number;
-    } data;
-    void* extra;
+    } mValue;
+    void* DataAux;
 };
 }
 }
@@ -81,24 +81,24 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxObjectInterface*, void
 void BSGFxDisplayObject_RemoveChild(void* owner, void* child) throw();
 void BSTArray_dtor_BSGFxFunctionBase(void* self) throw();
 
-class GFxValue {
+class Scaleform_GFx_Value {
 public:
-    GFxValue() throw() {}
-    ~GFxValue() throw()
+    Scaleform_GFx_Value() throw() {}
+    ~Scaleform_GFx_Value() throw()
     {
         if (IsManaged())
         {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(interface, this, object);
-            interface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
+            pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
 private:
-    bool IsManaged() const { return (type >> 6) & 1; }
-    GFxObjectInterface* interface;
-    uint32_t type;
-    void* object;
+    bool IsManaged() const { return (Type >> 6) & 1; }
+    GFxObjectInterface* pObjectInterface;
+    uint32_t Type;
+    void* mValue;
 };
 
 struct Member
@@ -110,15 +110,15 @@ struct Member
 class BSGFxDisplayObject {
 public:
     virtual ~BSGFxDisplayObject();
-    GFxValue value;                 // 0x08
+    Scaleform_GFx_Value value;                 // 0x08
     char pad20[8];
-    Member member;        // 0x28
-    BSGFxDisplayObject* owner;
+    Member pFunctionsA;        // 0x28
+    BSGFxDisplayObject* pParentDisplayObject;
 };
 
 BSGFxDisplayObject::~BSGFxDisplayObject()
 {
-    if (owner)
-        BSGFxDisplayObject_RemoveChild(owner, this);
+    if (pParentDisplayObject)
+        BSGFxDisplayObject_RemoveChild(pParentDisplayObject, this);
 }
 }   // namespace ns_BSGFxDisplayObject_dtor

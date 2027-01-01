@@ -76,8 +76,8 @@ class BSSystemFile;
 extern BSSystemFile *BSSystemFile_ctor_BSSystemFile_Win32_2(BSSystemFile *self, BSSystemFile *source);
 class BSSystemFile {
 public:
-  unsigned flags;
-  void *file;
+  unsigned uiFlags;
+  void *hFile;
   BSSystemFile(BSSystemFile &&source) { BSSystemFile_ctor_BSSystemFile_Win32_2(this, &source); }
   ~BSSystemFile();
 };
@@ -86,7 +86,7 @@ class NiFile {
 public:
   enum OpenMode { ReadOnly, WriteOnly, ReadWrite, AppendOnly };
   virtual ~NiFile();
-  size_t absoluteCurrentPos;
+  size_t m_uiAbsoluteCurrentPos;
   size_t m_uiBufferAllocSize, m_uiBufferReadSize, m_uiPos, m_uiCurrentFilePos;
   char *m_pBuffer;
   BSSystemFile m_kFile;
@@ -103,7 +103,7 @@ struct PageCachePointer {
 class BSFile : public NiFile {
 public:
   bool Exists() const {
-    unsigned kind = m_kFile.flags & 0x3fffffff;
+    unsigned kind = m_kFile.uiFlags & 0x3fffffff;
     if (kind == 0 || kind == 3) return true;
     return _access(pFileName, 0) != -1;
   }
@@ -287,7 +287,7 @@ public:
 
     uint32_t errorCode : 30;  // src: reasoned name
     uint32_t state : 2;       // src: reasoned name
-    void* handle;             // src: modding community
+    void* hFile;             // src: modding community
 };
 
 // src: PC_PDB_2019 (class name)
@@ -312,37 +312,37 @@ protected:
 public:
     uint64_t m_uiAbsoluteCurrentPos;
     uint64_t m_uiBufferAllocSize;
-    uint64_t bufferAllocSize;  // src: modding community
-    uint64_t bufferReadSize;   // src: modding community
-    uint64_t bufferOffset;     // src: modding community
-    char* buffer;              // src: modding community
-    BSSystemFile systemFile;   // src: modding community
-    uint32_t mode;             // src: modding community
-    bool good;                 // src: modding community
+    uint64_t m_uiBufferReadSize;  // src: modding community
+    uint64_t m_uiPos;   // src: modding community
+    uint64_t m_uiCurrentFilePos;     // src: modding community
+    char* m_pBuffer;              // src: modding community
+    BSSystemFile m_kSystemFile;   // src: modding community
+    uint32_t m_eMode;             // src: modding community
+    bool m_bGood;                 // src: modding community
     uint8_t unk4D;
     uint16_t unk4E;
     uint64_t unk50;
     uint64_t m_pAuxBuffer;
     uint64_t unk60;
     uint32_t iAuxBufferMaxIndex;
-    char fileName[260];        // src: modding community
+    char pFileName[260];        // src: modding community
 };
 
 // src: PC_PDB_2019 0x141b55170
 bool BSFile::Open(bool self, bool abTextMode)
 {
-    if (systemFile.errorCode == 0 || systemFile.errorCode == 3) {
+    if (m_kSystemFile.errorCode == 0 || m_kSystemFile.errorCode == 3) {
         return true;
     }
-    bufferReadSize = 0;
-    bufferAllocSize = 0;
-    if (char* oldBuffer = buffer) {
+    m_uiPos = 0;
+    m_uiBufferReadSize = 0;
+    if (char* oldBuffer = m_pBuffer) {
         MemoryManager::Instance().Deallocate(oldBuffer);
-        buffer = 0;
+        m_pBuffer = 0;
     }
     BSSystemFile::AccessMode access;
     BSSystemFile::OpenMode open;
-    switch (mode) {
+    switch (m_eMode) {
     case kReadOnly:
         access = BSSystemFile::kAccessRead;
         open = BSSystemFile::kOpenExisting;
@@ -364,10 +364,10 @@ bool BSFile::Open(bool self, bool abTextMode)
         open = BSSystemFile::kOpenAlways;
         break;
     }
-    BSSystemFile newfile(fileName, access, open, false, 0, false);
-    systemFile = newfile;
+    BSSystemFile newfile(pFileName, access, open, false, 0, false);
+    m_kSystemFile = newfile;
     CheckIsGood();
-    return good;
+    return m_bGood;
 }
 }   // namespace ns_BSFile_Open
 

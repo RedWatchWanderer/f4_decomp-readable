@@ -88,10 +88,10 @@ public:
     uint8_t pad0C[0x4];
     uint64_t m_geometry;   // 10
     uint8_t pad18[0x8];
-    __m128 unk20;   // 20
-    __m128 unk30;   // 30
-    __m128 unk40;   // 40
-    __m128 unk50;   // 50
+    __m128 m_transform_m_rotation_m_col0;   // 20
+    __m128 m_transform_m_rotation_m_col1;   // 30
+    __m128 m_transform_m_rotation_m_col2;   // 40
+    __m128 m_transform_m_translation;   // 50
     uint32_t m_type;   // 60
     uint8_t pad64[0xc];
     struct { __m128 unk00; } m_normal;   // 70 hkVector4f
@@ -109,10 +109,10 @@ hkDisplaySemiCircle::hkDisplaySemiCircle()
     m_type = HK_DISPLAY_SEMICIRCLE;
     m_geometry = 0;
     ((void**)this)[0] = hkDisplayGeometry_vftable;
-    unk20 = g_vectorfConstants_29_m128_f32_0;
-    unk30 = g_vectorfConstants_30_m128_f32_0;
-    unk40 = g_vectorfConstants_31_m128_f32_0;
-    unk50 = _mm_setzero_ps();
+    m_transform_m_rotation_m_col0 = g_vectorfConstants_29_m128_f32_0;
+    m_transform_m_rotation_m_col1 = g_vectorfConstants_30_m128_f32_0;
+    m_transform_m_rotation_m_col2 = g_vectorfConstants_31_m128_f32_0;
+    m_transform_m_translation = _mm_setzero_ps();
     m_normal.unk00 = _mm_setzero_ps();
     ((void**)this)[0] = hkDisplaySemiCircle_vftable;
     m_thetaMin = 0.0f;
@@ -153,7 +153,7 @@ class hkDisplaySemiCircle
 {
     uint8_t unknown000[0x70];
     uint8_t unknown070[0x20];
-    hkVector4f center;
+    hkVector4f m_center;
     uint8_t unknown0a0[0x10];
 public:
     hkVector4f getCenter();
@@ -161,14 +161,14 @@ public:
 
 hkVector4f hkDisplaySemiCircle::getCenter()
 {
-    return center;
+    return m_center;
 }
 
 // @f4 0x141aaa3f0  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:132
 // A 16-byte vector, 16-byte aligned like the engine's SSE values.
 struct Vec16
 {
-    __m128 Value;
+    __m128 m_quad;
 };
 
 // An object that keeps a vector in its tail.
@@ -179,13 +179,13 @@ public:
 
 private:
     unsigned char Header[0x80];     // 0x00
-    Vec16 Value;                    // 0x80
+    Vec16 m_perp;                    // 0x80
 };
 
 // src: PC_PDB_2019 0x141aaa3f0
 Vec16* VecHolder::hkDisplaySemiCircle_getPerp(Vec16* out)
 {
-    *out = Value;
+    *out = m_perp;
     return out;
 }
 
@@ -248,7 +248,7 @@ struct Record
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
+    unsigned __int64 m_geometry;
     unsigned __int64 unk18;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
@@ -267,12 +267,12 @@ struct Record
     unsigned __int64 unk90;
     unsigned __int64 unk98;
     unsigned __int64 unka0;
-    unsigned int unka8;
-    int value;
+    unsigned int m_radius;
+    int m_numSegments;
 };
 int hkDisplaySemiCircle_getNumSegments(const Record* record)
 {
-    return record->value;
+    return record->m_numSegments;
 }
 
 // @f4 0x141aaa5d0  Havok/common/visualize/shape/hkDisplaySemiCircle.h:16

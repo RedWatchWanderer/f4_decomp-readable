@@ -43,11 +43,11 @@ public:
 
 class NiFrustumPlanes {
 public:
-    NiFrustumPlanes() : m_uiActivePlanes(0x3f), m_uiBasePlanes(0x3f) {}
+    NiFrustumPlanes() : m_uiActivePlanes(0x3f), m_uiBasePlaneStates(0x3f) {}
     void Set(const NiCamera& kCam);
     NiPlane m_akCullingPlanes[6];
     unsigned int m_uiActivePlanes;
-    unsigned int m_uiBasePlanes;
+    unsigned int m_uiBasePlaneStates;
 };
 
 class NiAVObject {
@@ -131,7 +131,7 @@ class BSCullingGroup {
 public:
     struct CullerArenaAlloc;
     BSCullingGroup(bool abFadeNodeOnVisible)
-        : p0(0), p1(0), p2(0), p3(0), p4(0), b0(false), b2(false) { bFadeNodeOnVisible = abFadeNodeOnVisible; }
+        : pCurN(0), pCurP1(0), pCurP2(0), pCompoundFrustum(0), pCamera(0), bUseExistingVis(false), bIgnorePrecull(false) { bCallFadeNodeOnVisible = abFadeNodeOnVisible; }
     ~BSCullingGroup() { Cleanup(true, true); }
     void StartAdding(const NiCamera* apCamera);
     void SetClipPlanes(const NiFrustumPlanes& akPlanes);
@@ -141,18 +141,18 @@ public:
     void Cleanup(bool a, bool b);
 
     uint8_t pad00[0x60];
-    BSTObjectArena<CullingJob::SubGroup, CullerArenaAlloc, 16> kSubGroups;
-    BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kCullers0;
-    BSCuller* p0;
-    BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kCullers1;
-    BSCuller* p1;
-    BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kCullers2;
-    BSCuller* p2;
-    BSCompoundFrustum* p3;
-    NiCamera* p4;
-    bool b0;
-    bool bFadeNodeOnVisible;
-    bool b2;
+    BSTObjectArena<CullingJob::SubGroup, CullerArenaAlloc, 16> kP1SubGroupA;
+    BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kNodeCuller;
+    BSCuller* pCurN;
+    BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kP1GeomCuller;
+    BSCuller* pCurP1;
+    BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kP2GeomCuller;
+    BSCuller* pCurP2;
+    BSCompoundFrustum* pCompoundFrustum;
+    NiCamera* pCamera;
+    bool bUseExistingVis;
+    bool bCallFadeNodeOnVisible;
+    bool bIgnorePrecull;
 };
 
 class BSShaderUtil {
@@ -273,7 +273,7 @@ class BSTriShape : public BSGeometry
   public:
     const BSTriShapeMethods* methods;
     char geometryData[0x128];
-    NiProperty* properties[2];
+    NiProperty* spProperties[2];
 };
 namespace BSGraphics
 {
@@ -407,12 +407,12 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
     property->SetFlag(32, false);
     if (property)
         property->methods->attach(property, ptrishape);
-    NiProperty* old = ptrishape->properties[1];
+    NiProperty* old = ptrishape->spProperties[1];
     if (old != property)
     {
         if (property)
             _InterlockedIncrement(&property->refCount);
-        ptrishape->properties[1] = property;
+        ptrishape->spProperties[1] = property;
         if (old)
         {
             long remaining = _InterlockedDecrement(&old->refCount);
@@ -444,7 +444,7 @@ extern NiColorA NiColorA_YELLOW;
 extern NiColorA NiColorA_PURPLE;
 extern NiColorA NiColorA_CYAN;
 
-struct Entry { uint32_t key; uint32_t value; Entry *next; };
+struct BSTScatterTableEntry_unsigned_int_unsigned_int { uint32_t Key; uint32_t Value; BSTScatterTableEntry_unsigned_int_unsigned_int *pNext; };
 struct NoOp { };
 
 void BSShaderUtil_TintGeometry(uint8_t *, const NiColorA &, bool);
@@ -452,76 +452,76 @@ void BSShaderUtil_TintGeometry(uint8_t *, const NiColorA &, bool);
 void *ScatterAlloc(size_t);
 void ScatterFree(void *);
 
-struct BucketMap;
-void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(BucketMap *m);
-struct BucketMap {
+struct BSTScatterTableBase;
+void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(BSTScatterTableBase *m);
+struct BSTScatterTableBase {
     uint32_t pad08;
-    uint32_t uiCapacity;
+    uint32_t uiSize;
     uint32_t uiFree;
     uint32_t uiLastFree;
-    Entry *pSentinel;
+    BSTScatterTableEntry_unsigned_int_unsigned_int *pTerminator;
     uint64_t pad18;
-    Entry *pTable;
+    BSTScatterTableEntry_unsigned_int_unsigned_int *pTable;
 };
 
-static Entry *GetFreeEntry(BucketMap *m)
+static BSTScatterTableEntry_unsigned_int_unsigned_int *GetFreeEntry(BSTScatterTableBase *m)
 {
     if (m->uiFree == 0) return 0;
     for (;;) {
-        m->uiLastFree = (m->uiLastFree + 1) & (m->uiCapacity - 1);
-        Entry *e = &m->pTable[m->uiLastFree];
-        if (!e->next) return e;
+        m->uiLastFree = (m->uiLastFree + 1) & (m->uiSize - 1);
+        BSTScatterTableEntry_unsigned_int_unsigned_int *e = &m->pTable[m->uiLastFree];
+        if (!e->pNext) return e;
     }
 }
 
-bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(BucketMap *m, Entry *table, uint32_t hash, const uint32_t &key, const uint32_t &value, NoOp &op)
+bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(BSTScatterTableBase *m, BSTScatterTableEntry_unsigned_int_unsigned_int *table, uint32_t hash, const uint32_t &key, const uint32_t &value, NoOp &op)
 {
     __try {
     if (!table) return false;
-    Entry *e = &table[hash & (m->uiCapacity - 1)];
-    if (!e->next) {
+    BSTScatterTableEntry_unsigned_int_unsigned_int *e = &table[hash & (m->uiSize - 1)];
+    if (!e->pNext) {
         if (m->uiFree == 0) return false;
         --m->uiFree;
-        e->key = key;
-        e->value = value;
-        e->next = m->pSentinel;
+        e->Key = key;
+        e->Value = value;
+        e->pNext = m->pTerminator;
         return true;
     }
-    Entry *p = e;
+    BSTScatterTableEntry_unsigned_int_unsigned_int *p = e;
     do {
-        if (p->key == key) { p->value = value; return true; }
-        p = p->next;
-    } while (p != m->pSentinel);
-    Entry *f = GetFreeEntry(m);
+        if (p->Key == key) { p->Value = value; return true; }
+        p = p->pNext;
+    } while (p != m->pTerminator);
+    BSTScatterTableEntry_unsigned_int_unsigned_int *f = GetFreeEntry(m);
     if (!f) return false;
     --m->uiFree;
-    f->key = key;
-    f->value = value;
-    f->next = e->next;
-    e->next = f;
+    f->Key = key;
+    f->Value = value;
+    f->pNext = e->pNext;
+    e->pNext = f;
     return true;
     } __finally { }
 }
 
-void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(BucketMap *m)
+void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(BSTScatterTableBase *m)
 {
     __try {
-    uint32_t oldCap = m->uiCapacity;
-    Entry *oldTable = m->pTable;
+    uint32_t oldCap = m->uiSize;
+    BSTScatterTableEntry_unsigned_int_unsigned_int *oldTable = m->pTable;
     uint32_t newCap = oldCap ? oldCap * 2 : 8;
-    Entry *t = (Entry *)ScatterAlloc(newCap * sizeof(Entry));
-    for (uint32_t i = 0; i < newCap; i++) t[i].next = 0;
+    BSTScatterTableEntry_unsigned_int_unsigned_int *t = (BSTScatterTableEntry_unsigned_int_unsigned_int *)ScatterAlloc(newCap * sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int));
+    for (uint32_t i = 0; i < newCap; i++) t[i].pNext = 0;
     m->pTable = t;
-    m->uiCapacity = newCap;
+    m->uiSize = newCap;
     m->uiFree = newCap;
     m->uiLastFree = 0;
     if (oldTable) {
         for (uint32_t i = 0; i < oldCap; i++) {
-            if (oldTable[i].next) {
+            if (oldTable[i].pNext) {
                 uint32_t h;
                 NoOp op;
-                BSCRC32::GenerateCRC(h, oldTable[i].key, 0);
-                BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(m, m->pTable, h, oldTable[i].key, oldTable[i].value, op);
+                BSCRC32::GenerateCRC(h, oldTable[i].Key, 0);
+                BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(m, m->pTable, h, oldTable[i].Key, oldTable[i].Value, op);
             }
         }
         ScatterFree(oldTable);
@@ -529,42 +529,42 @@ void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(BucketMap *m)
     } __finally { }
 }
 
-void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(BucketMap *m)
+void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(BSTScatterTableBase *m)
 {
     if (m->pTable) {
         __try { ScatterFree(m->pTable); } __finally { }
         m->pTable = 0;
-        m->uiCapacity = 0;
+        m->uiSize = 0;
         m->uiFree = 0;
     }
 }
 
 struct BSTHashMap {
     uint64_t pad00;
-    BucketMap kTable;
-    BSTHashMap() { kTable.uiCapacity = 0; kTable.uiFree = 0; kTable.uiLastFree = 0; kTable.pSentinel = (Entry *)&BSTScatterTableKernel_deadbeef; kTable.pTable = 0; }
+    BSTScatterTableBase kTable;
+    BSTHashMap() { kTable.uiSize = 0; kTable.uiFree = 0; kTable.uiLastFree = 0; kTable.pTerminator = (BSTScatterTableEntry_unsigned_int_unsigned_int *)&BSTScatterTableKernel_deadbeef; kTable.pTable = 0; }
     ~BSTHashMap() { BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&kTable); }
 
     static uint32_t CalcHash(const uint32_t &key) { uint32_t h; BSCRC32::GenerateCRC(h, key, 0); return h; }
-    Entry *Find(const uint32_t &key) const {
+    BSTScatterTableEntry_unsigned_int_unsigned_int *Find(const uint32_t &key) const {
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, key, 0);
-        Entry *result = 0;
+        BSTScatterTableEntry_unsigned_int_unsigned_int *result = 0;
         if (kTable.pTable) {
-            Entry *e = &kTable.pTable[hash & (kTable.uiCapacity - 1)];
-            if (e && e->next) {
+            BSTScatterTableEntry_unsigned_int_unsigned_int *e = &kTable.pTable[hash & (kTable.uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != kTable.pSentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != kTable.pTerminator);
             }
         }
         return result;
     }
     bool GetAt(const uint32_t &key, uint32_t &value) const {
-        Entry *e = Find(key);
+        BSTScatterTableEntry_unsigned_int_unsigned_int *e = Find(key);
         bool found = e != 0;
-        if (found) { value = e->value; }
+        if (found) { value = e->Value; }
         return found;
     }
     void SetAt(const uint32_t &key, const uint32_t &value) {
@@ -703,7 +703,7 @@ class NiTexture;
 struct BSLightingShaderMaterialBase : BSShaderMaterial {
   char textureState[0x48 - 0x38];
   NiPointer<RefObject> spDiffuseTexture, spNormalTexture;
-  NiTexture* otherMap;
+  NiTexture* spRimSoftLightingTexture;
   NiPointer<RefObject> spSmoothnessSpecMaskTexture;
 };
 class BSShaderProperty : public RefObject {
@@ -726,7 +726,7 @@ public:
 };
 class BSEffectShaderMaterial : public BSShaderMaterial {
 public:
-  char effectState[0x48 - 0x38];
+  char kFalloffData[0x48 - 0x38];
   NiColorA kBaseColor;
   NiPointer<RefObject> spBaseTexture;
   char textureState[0x28];

@@ -246,10 +246,10 @@ public:
 	virtual void PotentiallyFixRagdollState();
 	virtual void UpdateNonRenderSafe(float afDelta);
 	bool UpdateQueuedScenegraph();
-	bool IsDeleted() const { return (formFlags >> 21) & 1; }
+	bool IsDeleted() const { return (iFormFlags >> 21) & 1; }
 	unsigned int unk08;
 	unsigned int unk0c;
-	unsigned int formFlags;  // 10
+	unsigned int iFormFlags;  // 10
 	unsigned int iFormID;
 	unsigned long long unk18;
 	unsigned long long unk20;
@@ -271,19 +271,19 @@ public:
 	unsigned long long unka0;
 	unsigned long long unka8;
 	unsigned long long unkb0;
-	unsigned long long unkb8;
+	unsigned long long pParentCell;
 	unsigned long long unkc0;
 	unsigned long long unkc8;
 	unsigned long long unkd0;
 	unsigned long long unkd8;
-	unsigned long long unke0;
+	unsigned long long data_pObjectReference;
 	unsigned long long unke8;
-	unsigned long long unkf0;
-	unsigned long long unkf8;
-	unsigned long long unk100;
+	unsigned long long pLoadedData;
+	unsigned long long pInventoryList;
+	unsigned long long spExtraList;
 	unsigned long long unk108;
 	unsigned long long unk110;
-	unsigned long long unk118;
+	unsigned long long pPostUpdateDispelList;
 	unsigned long long unk120;
 	unsigned long long unk128;
 	unsigned long long unk130;
@@ -342,9 +342,9 @@ public:
 	unsigned long long unk2d8;
 	unsigned long long unk2e0;
 	unsigned long long unk2e8;
-	unsigned long long unk2f0;
-	unsigned long long unk2f8;
-	AIProcess* currentProcess;  // 300
+	unsigned long long pEditorLocForm;
+	unsigned long long pEditorLocation;
+	AIProcess* pCurrentProcess;  // 300
 };
 
 template<class T> class NiPointer
@@ -368,12 +368,12 @@ void ProcessLists::UpdateActorAnimScenegraph(const NiPointer<Actor>& aspActor)
 		if (sp3D)
 			sp3D->IncRefCount();
 		bool bVisible = TestVisibility(sp3D);
-		AIProcess* pprocess = aspActor.m_pObject->currentProcess;
+		AIProcess* pprocess = aspActor.m_pObject->pCurrentProcess;
 		if (pprocess) {
 			pprocess->CheckForExpiredDetectionEvent();
 			aspActor.m_pObject->UpdateNonRenderSafe(appTimer_fDelta);
-			if (pprocess != aspActor.m_pObject->currentProcess)
-				pprocess = aspActor.m_pObject->currentProcess;
+			if (pprocess != aspActor.m_pObject->pCurrentProcess)
+				pprocess = aspActor.m_pObject->pCurrentProcess;
 			else if (bVisible)
 				pprocess->CalculateLightValue(aspActor.m_pObject, false);
 			pprocess->ResolveEquipmentQueue(aspActor.m_pObject);

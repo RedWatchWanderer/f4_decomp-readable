@@ -4240,17 +4240,17 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const cha
 struct Element {
     char data[0x4];
 };
-struct Vector {
-    Element* first;
-    Element* last;
-    Element* end;
+struct std_vector_int_bnet__impl_StdAllocator_int {
+    Element* _Myfirst;
+    Element* _Mylast;
+    Element* _Myend;
 };
-void std_vector_int_bnet_impl_StdAllocator_int_Reallocate(Vector* vector, size_t count);
+void std_vector_int_bnet_impl_StdAllocator_int_Reallocate(std_vector_int_bnet__impl_StdAllocator_int* vector, size_t count);
 
 // Reserves room for count 0x4-byte elements.
-inline void Reserve(Vector* vector, size_t count)
+inline void Reserve(std_vector_int_bnet__impl_StdAllocator_int* vector, size_t count)
 {
-    if (static_cast<size_t>(vector->end - vector->first) < count) {
+    if (static_cast<size_t>(vector->_Myend - vector->_Myfirst) < count) {
         if (count > 0x3FFFFFFFFFFFFFFF) {
             std::_Xlength_error("vector<T> too long");
         }
@@ -4259,9 +4259,9 @@ inline void Reserve(Vector* vector, size_t count)
 }
 
 // Grows the vector when count exceeds its capacity (8 when empty).
-void bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_reserve(Vector* vector, size_t count)
+void bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_reserve(std_vector_int_bnet__impl_StdAllocator_int* vector, size_t count)
 {
-    size_t capacity = vector->first != vector->last ? vector->end - vector->first : 8;
+    size_t capacity = vector->_Myfirst != vector->_Mylast ? vector->_Myend - vector->_Myfirst : 8;
     if (count > capacity) {
         Reserve(vector, count);
     }

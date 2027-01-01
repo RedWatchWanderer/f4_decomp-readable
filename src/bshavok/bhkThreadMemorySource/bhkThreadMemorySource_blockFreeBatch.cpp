@@ -39,11 +39,11 @@ public:
 
   struct Row {
     BlockPage *pPageList;
-    BlockPage *pCurrPage;
-    int iFreeBlocks;
-    int iUsedBlocks;
+    BlockPage *pCurrAlloc;
+    int iTotalFreeBlocks;
+    int iTotalAllocatedBlocks;
     int iTotalBytes;
-    int iBlockSize;
+    int iElemSize;
   };
 
   struct MegaBlockPage;

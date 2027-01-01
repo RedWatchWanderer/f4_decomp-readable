@@ -207,7 +207,7 @@ public:
     unsigned char unk000[0x68];
     ActorHandle hAttacker;      // 0x68
     unsigned char unk06c[0x10c];
-    Actor* pCachedAttacker;     // 0x178
+    Actor* spCachedAttacker;     // 0x178
 };
 
 
@@ -260,21 +260,21 @@ public:
 // The item visitor (captures the inventory).
 struct AddItemFunctor
 {
-    CombatInventory* pThis;
+    CombatInventory* __this;
 };
 
 // The per-item stack visitor.
 struct AddStacksFunctor
 {
-    bool* pbFound;
-    BGSInventoryItem* pItem;
+    bool* bnullInstanceData;
+    BGSInventoryItem* arItem;
     AddItemFunctor* pAddItem;
 };
 
 // The container object visitor.
 struct AddContainerObjectFunctor
 {
-    BGSInventoryItem* pScratch;
+    BGSInventoryItem* ritem;
     AddItemFunctor* pAddItem;
 };
 
@@ -287,11 +287,11 @@ extern const void* Actor_ForEachSpellVisitor_vftable;   // Actor::ForEachSpellVi
 // Actor::ForEachSpellVisitor adapter holding the spell lambda (captures the inventory).
 struct AddSpellAdapter
 {
-    AddSpellAdapter(CombatInventory* apThis) : pVtable(&ForEachFunctorAdapter_vftable_lambda_74d47e06), pThis(apThis) {}
+    AddSpellAdapter(CombatInventory* apThis) : pVtable(&ForEachFunctorAdapter_vftable_lambda_74d47e06), Functor(apThis) {}
     ~AddSpellAdapter() { pVtable = &Actor_ForEachSpellVisitor_vftable; }
 
     const void* pVtable;
-    CombatInventory* pThis;
+    CombatInventory* Functor;
 };
 
 struct CachedActor
@@ -305,22 +305,22 @@ struct CachedActor
 // An actor and the smart pointer that keeps it alive.
 struct ActorPointer
 {
-    Actor* operator->() const { return pActor; }
-    operator Actor*() const { return pActor; }
+    Actor* operator->() const { return pObject; }
+    operator Actor*() const { return pObject; }
 
-    NiPointer<Actor> spActor;
-    Actor* pActor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 };
 
 inline ActorPointer GetAttacker(const CombatController* apController)
 {
-    CachedActor kAttacker(apController->pCachedAttacker, apController->hAttacker);
+    CachedActor kAttacker(apController->spCachedAttacker, apController->hAttacker);
     ActorPointer kResult;
     if (kAttacker.hActor.iBits) {
-        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(kAttacker.hActor, kResult.spActor);
-        kResult.pActor = kResult.spActor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(kAttacker.hActor, kResult.spObject);
+        kResult.pObject = kResult.spObject;
     } else {
-        kResult.pActor = kAttacker.pActor;
+        kResult.pObject = kAttacker.pActor;
     }
     return kResult;
 }

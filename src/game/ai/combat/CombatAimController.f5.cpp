@@ -83,14 +83,14 @@ public:
     uint64_t uiUnknown48;  // not used here
     uint64_t uiUnknown50;  // not used here
     uint64_t uiUnknown58;  // not used here
-    uint64_t uiUnknown60;  // not used here
-    uint64_t uiUnknown68;  // not used here
+    uint64_t mLock;  // not used here
+    uint64_t pSinksA_pBuffer;  // not used here
     uint64_t uiUnknown70;  // not used here
     uint64_t uiUnknown78;  // not used here
-    uint64_t uiUnknown80;  // not used here
+    uint64_t pPendingRegistersA_pBuffer;  // not used here
     uint64_t uiUnknown88;  // not used here
     uint64_t uiUnknown90;  // not used here
-    uint64_t uiUnknown98;  // not used here
+    uint64_t pPendingUnregistersA_pBuffer;  // not used here
     uint64_t uiUnknownA0;  // not used here
     uint64_t uiUnknownA8;  // not used here
     uint64_t uiUnknownB0;  // not used here
@@ -217,17 +217,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 class CombatController;
@@ -384,9 +384,9 @@ bool CombatAimController::CheckAim(float afMaxAngle)
         Update();
 
     CombatHandlePtr<Actor> spattacker(GetAttacker());
-    float fheading = spattacker.pPointer->GetAimHeading();
+    float fheading = spattacker.pObject->GetAimHeading();
     NiPoint3 vec;
-    vec = AimLocation - spattacker.pPointer->data.Location;
+    vec = AimLocation - spattacker.pObject->data.Location;
     float fDelta = GetAngleDelta(vec.GetUnclampedZAngleFromVector(), fheading);
     return fabsf(fDelta) < afMaxAngle * 0.5f * DEG_1_CombatAimController;
 }
@@ -800,15 +800,15 @@ struct ActorSource {
     ActorSource(const ActorSource &o) : direct(o.direct), handle(o.handle) {}
     ActorSource(Actor *ptr, ActorHandle h) : direct(ptr) { handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits; }
 };
-struct ActorRef {
-    NiPointer<Actor> held;
-    Actor *actor;
-    explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+    NiPointer<Actor> spObject;
+    Actor *pObject;
+    explicit CombatHandlePtr_Actor(const ActorSource &source) {
         if (source.handle.iBits) {
-            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-            actor = held.ptr;
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+            pObject = spObject.ptr;
         } else {
-            actor = source.direct;
+            pObject = source.direct;
         }
     }
 };
@@ -824,15 +824,15 @@ public:
 extern float Actor_GetHeight(const Actor *self);
 class CombatTargetPtr {
 public:
-    NiPointer<TESObjectREFR> held;
-    TESObjectREFR *ref;
+    NiPointer<TESObjectREFR> spObject;
+    TESObjectREFR *pObject;
     Actor *pActor;
     CombatTargetPtr(const CombatTargetPtrProxy &);
 };
-struct CombatFlags {
-    unsigned bits;
-    void Set(unsigned bit) { bits |= (1u << bit); }
-    bool Test(unsigned bit) const { return ((bits >> bit) & 1) != 0; }
+struct CombatFlagsT_int {
+    unsigned Flags;
+    void Set(unsigned bit) { Flags |= (1u << bit); }
+    bool Test(unsigned bit) const { return ((Flags >> bit) & 1) != 0; }
 };
 enum ACTOR_LOS_LOCATION { LOS_DEFAULT = 2, LOS_ALTERNATE = 4 };
 class CombatUtilities {
@@ -848,7 +848,7 @@ public:
     NiPoint3 AimLocation;
     ReferenceHandle hTarget;
     unsigned ePriority, eCurrentPriority, uiOwnerID;
-    CombatFlags Flags;
+    CombatFlagsT_int Flags;
     AITimer UpdateTimer;
     bool GetTargetLastSeenLocation(NiPoint3 &) const;
     bool GetTargetLastAttackLocation(NiPoint3 &) const;
@@ -901,8 +901,8 @@ void CombatProjectileAimController::CalculateSuppressiveFireLocation() {
         return;
     NiPoint3 targetLastKnownLocation;
     NiPoint3 aimLocation;
-    ActorRef spattacker(GetAttacker());
-    Actor *attacker = spattacker.actor;
+    CombatHandlePtr_Actor spattacker(GetAttacker());
+    Actor *attacker = spattacker.pObject;
     CombatTargetPtr sptarget(GetTarget());
     CombatUtilities::CalculateAnticipatedLocationAndAim(attacker, fFireTime, AnticipatedLocation,
                                                         AnticipatedRotation, AnticipatedAimAngles);
@@ -918,14 +918,14 @@ void CombatProjectileAimController::CalculateSuppressiveFireLocation() {
             ? (TargetLocationOffset - TargetLocation) +
                   NiPoint3(0.0f, 0.0f,
                            NonnegativeHeight(HeightOffset(attacker) + TargetLocation.z - TargetLocationOffset.z))
-            : NiPoint3(0.0f, 0.0f, CombatUtilities::GetTargetAttackOffset(sptarget.ref, location).z);
+            : NiPoint3(0.0f, 0.0f, CombatUtilities::GetTargetAttackOffset(sptarget.pObject, location).z);
     if (!IsTargetSeen() && GetTargetLastKnownLocation(targetLastKnownLocation)) {
         NiPoint3 direction(targetLastKnownLocation.x - TargetLocation.x,
                            targetLastKnownLocation.y - TargetLocation.y, 0.0f);
         direction.Unitize();
         TargetLocation -= direction * fCombatAimProjectileSuppressiveFirePullbackDistance_uValue_str;
     }
-    CalculateAimLocation(AnticipatedFireLocation, *sptarget.ref, TargetLocationOffset, false, TargetLocation,
+    CalculateAimLocation(AnticipatedFireLocation, *sptarget.pObject, TargetLocationOffset, false, TargetLocation,
                          aimLocation, fImpactTime);
     AimLocation = Flags.Test(6) ? aimLocation + AimOffset : NiPoint3(aimLocation);
     UpdateTimer.fStartTime = AITimer_fTimer;

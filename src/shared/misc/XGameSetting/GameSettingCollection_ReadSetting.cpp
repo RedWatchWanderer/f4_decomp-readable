@@ -14,7 +14,7 @@ public:
 // ::ExtractValueFunctor: stores the found value.
 struct SettingExtractValueFunctor
 {
-	Setting** ppValue;
+	Setting** rValueStore;
 };
 
 // BSTBTreePolicy<...>::Search<ExtractValueFunctor>(const Node*, const BSFixedString&, ExtractValueFunctor&), by placeholder:

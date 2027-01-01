@@ -65,7 +65,7 @@ struct Object2;
 struct hkbSetWorldFromModelModifier
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
     unsigned char m60; // +0x60
 };
@@ -74,7 +74,7 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
     unsigned char m60; // +0x60
 };
@@ -88,7 +88,7 @@ void* hkbSetWorldFromModelModifier_ctor(Object2* apArg1, hkbSetWorldFromModelMod
 {
     hkbNode_ctor(apArg1, that);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = that->m50;
+    apArg1->m_enable = that->m_enable;
     apArg1->m0 = hkbSetWorldFromModelModifier_vftable;
     hkString_memCpy(&apArg1->m60, &that->m60, 0x22);
     return apArg1;
@@ -120,10 +120,10 @@ namespace ns_hkbSetWorldFromModelModifier_modify {
 struct hkbSetWorldFromModelModifier
 {
     char pad00[0x60];
-    __m128 unk60;
-    __m128 unk70;
-    uint8_t flag80;
-    uint8_t flag81;
+    __m128 m_translation;
+    __m128 m_rotation;
+    uint8_t m_setTranslation;
+    uint8_t m_setRotation;
 };
 
 struct Target
@@ -134,17 +134,17 @@ struct Target
 
 void hkbSetWorldFromModelModifier_modify(hkbSetWorldFromModelModifier* obj, void* context, Target** inOut)
 {
-    if (obj->flag80 != 0)
+    if (obj->m_setTranslation != 0)
     {
         Target* target = *inOut;
-        __m128 value = obj->unk60;
+        __m128 value = obj->m_translation;
         *(__m128*)((uint8_t*)target + target->offset) = value;
     }
 
-    if (obj->flag81 != 0)
+    if (obj->m_setRotation != 0)
     {
         Target* target = *inOut;
-        __m128 value = obj->unk70;
+        __m128 value = obj->m_rotation;
         *(__m128*)((uint8_t*)target + target->offset + 0x10) = value;
     }
 }

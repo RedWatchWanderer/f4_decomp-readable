@@ -39,12 +39,12 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID();          // 1d0
 
-    bool IsEnumeration() const { return (m_avFlags >> 2) & 1; }
+    bool IsEnumeration() const { return (uFlags >> 2) & 1; }
 
     uint8_t pad08[0x16c - 0x08];
-    uint32_t m_avFlags;                 // 16c (bit 2: takes one of a fixed set of whole values)
+    uint32_t uFlags;                 // 16c (bit 2: takes one of a fixed set of whole values)
     uint8_t pad170[0x178 - 0x170];
-    uint32_t m_numEnumValues;           // 178
+    uint32_t uiEnumCount;           // 178
 };
 
 // stand-in: ActorValueOwner
@@ -86,7 +86,7 @@ bool Cmd_SetValue_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
         return false;
 
     if (apRefObject && pinfo) {
-        if (pinfo->IsEnumeration() && (fvalue != (float)(int)fvalue || fvalue >= (float)pinfo->m_numEnumValues)) {
+        if (pinfo->IsEnumeration() && (fvalue != (float)(int)fvalue || fvalue >= (float)pinfo->uiEnumCount)) {
             if (Script_m_bSystemOutput) {
                 ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 log->PrintLine("%s - attempt made to set illegal value (%.2f).", pinfo->GetFormEditorID(), fvalue);
@@ -156,7 +156,7 @@ struct SoundCategoryFader {
     void BSSoundCategoryHandle_ctor(BSISoundCategory* category);         // sets the fader up for a category
     void BSSoundCategoryHandle_Pause(uint32_t volume, int64_t milliseconds);  // fades the category to a volume
 
-    uint64_t m_data;                    // 00
+    uint64_t pCategory;                    // 00
 };
 
 // stand-in: the owner of the sound effect category
@@ -205,10 +205,10 @@ class NiNode;
 
 // stand-in: NiUpdateData
 struct NiUpdateData {
-    float m_time;                       // 00
-    NiCamera* m_camera;                 // 08
+    float fTime;                       // 00
+    NiCamera* pCamera;                 // 08
     uint64_t m_flags;                   // 10
-    uint32_t m_renderObjects;           // 18
+    uint32_t FadeNodeDepth;           // 18
 };
 
 // stand-in: NiAVObject (virtuals up to the node cast)
@@ -290,10 +290,10 @@ bool Cmd_AddFlames_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
         afReturnValue = TESObjectREFR_AddAddonNodes(pnode);
         if (pnode && afReturnValue != 0.0f) {
             NiUpdateData UpdateData;
-            UpdateData.m_time = 0;
-            UpdateData.m_camera = 0;
+            UpdateData.fTime = 0;
+            UpdateData.pCamera = 0;
             UpdateData.m_flags = 1;
-            UpdateData.m_renderObjects = 0;
+            UpdateData.FadeNodeDepth = 0;
             pnode->NiAVObject_Update(UpdateData);
         }
         if (Script_m_bSystemOutput)
@@ -352,13 +352,13 @@ public:
 };
 
 // stand-in: the actor value list
-class ActorValueList {
+class ActorValue {
 public:
     uint8_t pad00[0x108];
-    ActorValueInfo* m_chameleon;        // 108
+    ActorValueInfo* pINVISIBILITY;        // 108
 };
 
-ActorValueList* BSTSingletonImplicit_ActorValue_QInstance();        // the actor value list
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();        // the actor value list
 float MagicSystem_GetInvisibilityMaxRefraction();                  // a refraction setting
 float MagicSystem_GetInvisibilityMinRefraction();                  // a refraction setting
 
@@ -662,7 +662,7 @@ bool Cmd_SetActorRefraction_Execute(const SCRIPT_PARAMETER* apParameters, const 
     Actor* actor = dynamic_cast<Actor*>(apRefObject);
     if (actor && actor->m_currentProcess) {
         actor->m_currentProcess->SetScriptRefractionPower(famount);
-        ActorValueInfo* value = BSTSingletonImplicit_ActorValue_QInstance()->m_chameleon;
+        ActorValueInfo* value = BSTSingletonImplicit_ActorValue_QInstance()->pINVISIBILITY;
         float chameleon = actor->m_actorValueOwner.GetActorValue(value);
         const float floored = chameleon < 0.0f ? 0.0f : chameleon;
         chameleon = floored > 1.0f ? 1.0f : floored;
@@ -750,7 +750,7 @@ class hknpBSWorld;
 struct bhkWorld
 {
     unsigned char pad00[0x60];
-    hknpBSWorld* pWorldNP;   // 0x60
+    hknpBSWorld* spWorldNP;   // 0x60
 };
 
 extern "C" bhkWorld* TESObjectCELL_GetbhkWorld(TESObjectCELL* apCell);   // TESObjectCELL::GetbhkWorld
@@ -817,11 +817,11 @@ public:
 struct ApplyImpulseVisitor
 {
     ApplyImpulseVisitor(float afX, float afY, float afZ, float afMagnitude, hknpBSWorld* apWorld)
-        : m_kDirection(afX, afY, afZ), m_fMagnitude(afMagnitude), m_pWorld(apWorld) {}
+        : impulseAxis(afX, afY, afZ), m_fMagnitude(afMagnitude), pphysicsWorld(apWorld) {}
 
-    NiPoint3 m_kDirection;   // 0x00
+    NiPoint3 impulseAxis;   // 0x00
     float m_fMagnitude;      // 0x0c
-    hknpBSWorld* m_pWorld;   // 0x10
+    hknpBSWorld* pphysicsWorld;   // 0x10
 };
 
 extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_059e7a10(NiAVObject* apObject, const ApplyImpulseVisitor& arVisitor);
@@ -869,7 +869,7 @@ bool Script::ApplyHavokImpulse(const SCRIPT_PARAMETER* apParameters, const char*
         }
 
         TESObjectCELL* pParentCell = apRefObject->pParentCell;
-        hknpBSWorld* pWorldNP = pParentCell != nullptr ? TESObjectCELL_GetbhkWorld(pParentCell)->pWorldNP : nullptr;
+        hknpBSWorld* pWorldNP = pParentCell != nullptr ? TESObjectCELL_GetbhkWorld(pParentCell)->spWorldNP : nullptr;
         hknpBSWorld* pLockWorld = pWorldNP;
         hknpBSWorldLock::LockType eType = hknpBSWorldLock::kWrite;
         if (bhkAutoWorldMark_UseEmptyMarks == 0)
@@ -1321,9 +1321,9 @@ class FindQueriedFormVisitor {
 public:
     uint32_t CheckFlagFunctor_operator_call(TESForm* form);
 
-    void* enabled;     // 00
-    FormQuery* query;  // 08
-    float* result;     // 10
+    void* rRefObject;     // 00
+    FormQuery* rScriptLocals;  // 08
+    float* rReturnValue;     // 10
 };
 
 // Sets the result to 1.0 when the query holds the form (forms failing the slot 0x2e test are passed as null),
@@ -1331,14 +1331,14 @@ public:
 uint32_t FindQueriedFormVisitor::CheckFlagFunctor_operator_call(TESForm* apForm)
 {
     TESForm* pobject = apForm->IsBoundObject() ? apForm : 0;
-    FormQuery* target = query;
-    void* active = enabled;
-    float* out = result;
+    FormQuery* target = rScriptLocals;
+    void* active = rRefObject;
+    float* out = rReturnValue;
     *out = 0.0f;
     if (active && target && ScriptLocals_CheckActionFlag(target, pobject, 0x100)) {
         *out = 1.0f;
     }
-    if (*result != 0.0f) {
+    if (*rReturnValue != 0.0f) {
         return BSContainer::Stop;
     }
     return BSContainer::Continue;

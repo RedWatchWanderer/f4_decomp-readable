@@ -121,7 +121,7 @@ class hknpCsJacRange : public hkBlockStreamBase::LinkedRange {
 struct hknpSolverStep {
   public:
     int m_currentStep;
-    hkSimdFloat32 m_integratePositionFactor;
+    hkSimdFloat32 m_intregratePositionFactor;
     int m_flags;
     void init(const hknpSolverInfo &solverInfo, int iStep, int iMicroStep);
 };

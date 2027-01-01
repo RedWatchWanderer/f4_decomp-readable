@@ -370,11 +370,11 @@ public:
     ObjectListItem();
     virtual ~ObjectListItem();
     uint8_t Clone[0x8];
-    BSUntypedPointerHandle<21,5> hHandle; // 0x10
+    BSUntypedPointerHandle<21,5> hRef; // 0x10
     TESBoundObject* pObject; // 0x18
-    int iCount; // 0x20
-    int iStatus; // 0x24
-    float fDistance; // 0x28
+    int iAmount; // 0x20
+    int uiAcquireType; // 0x24
+    float fSortDist; // 0x28
     uint8_t unknown02c[0x4];
 };
 
@@ -390,18 +390,18 @@ public:
     bool IsEquipped(unsigned int uiCount) const;
     static BGSInventoryItem& GetScratchItem();
     TESBoundObject* pObject; // 0x0
-    uint8_t Clone[0x8];
+    uint8_t spStackData[0x8];
 };
 
 class BGSInventoryList
 {
 public:
     uint8_t unknown000[0x58];
-    BGSInventoryItem* pItems; // 0x58
+    BGSInventoryItem* DataA_pBuffer; // 0x58
     uint8_t IsMobile[0x8];
-    unsigned int uiCount; // 0x68
+    unsigned int DataA_iSize; // 0x68
     uint8_t unknown06c[0xc];
-    BSReadWriteLock iLock; // 0x78
+    BSReadWriteLock RWLock; // 0x78
 };
 
 class ValidateAndAddToObjectListFunctor
@@ -435,9 +435,9 @@ namespace
     struct ContainerLambda
     {
         ContainerLambda(BGSInventoryItem* pScratchItem_, ValidateAndAddToObjectListFunctor* pFunctor_)
-            : pScratchItem(pScratchItem_), pFunctor(pFunctor_) {}
-        BGSInventoryItem* pScratchItem;
-        ValidateAndAddToObjectListFunctor* pFunctor;
+            : ritem(pScratchItem_), arFunctor(pFunctor_) {}
+        BGSInventoryItem* ritem;
+        ValidateAndAddToObjectListFunctor* arFunctor;
     };
 }
 
@@ -461,12 +461,12 @@ struct InvIter {
     BGSInventoryItem& operator*() const { return *p; }
 };
 static __forceinline InvIter InvBegin(const BGSInventoryList* list) {
-    unsigned int size = list->uiCount;
-    return InvIter(size == 0 ? 0 : list->pItems);
+    unsigned int size = list->DataA_iSize;
+    return InvIter(size == 0 ? 0 : list->DataA_pBuffer);
 }
 static __forceinline InvIter InvEnd(const BGSInventoryList* list) {
-    unsigned int size = list->uiCount;
-    return InvIter(size == 0 ? 0 : list->pItems + size);
+    unsigned int size = list->DataA_iSize;
+    return InvIter(size == 0 ? 0 : list->DataA_pBuffer + size);
 }
 
 class BGSProcedureFind
@@ -562,11 +562,11 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
         bool bNotOwner = !apCandidateRef->IsAnOwner(pActor, true, false);
         {
             ObjectListItem tempItem;
-            tempItem.hHandle = GetRefHandle(apCandidateRef);
+            tempItem.hRef = GetRefHandle(apCandidateRef);
             tempItem.pObject = 0;
-            tempItem.iCount = apCandidateRef->spExtraList->GetCount();
-            tempItem.iStatus = bNotOwner ? 3 : 1;
-            tempItem.fDistance = pActor->GetDistanceFromReference(apCandidateRef, false, false);
+            tempItem.iAmount = apCandidateRef->spExtraList->GetCount();
+            tempItem.uiAcquireType = bNotOwner ? 3 : 1;
+            tempItem.fSortDist = pActor->GetDistanceFromReference(apCandidateRef, false, false);
             pObjectList->SortedInsert(tempItem);
         }
     }
@@ -581,7 +581,7 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
         ValidateAndAddToObjectListFunctor validateAndAddObjectToList(*pActor, apCandidateRef, *pPackTarget, *pObjectList);
         if (pInventoryList)
         {
-            AutoReadLock lock(pInventoryList->iLock);
+            AutoReadLock lock(pInventoryList->RWLock);
             InvIter pItem = InvBegin(pInventoryList);
             InvIter pEnd = InvEnd(pInventoryList);
             for (; pItem != pEnd; ++pItem)

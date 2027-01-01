@@ -86,24 +86,24 @@ struct PerParticle {
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
-struct HavokArray {
-    PerParticle* data;  // 00
-    int32_t size;         // 08
-    int32_t capacity;     // 0C
+struct hkArray_hclTransitionConstraintSet_PerParticle {
+    PerParticle* m_data;  // 00
+    int32_t m_size;         // 08
+    int32_t m_capacityAndFlags;     // 0C
 
     void hkArray_dtor_hclTransitionConstraintSet();
 };
 
 // hkArray::clearAndDeallocate.
-void HavokArray::hkArray_dtor_hclTransitionConstraintSet()
+void hkArray_hclTransitionConstraintSet_PerParticle::hkArray_dtor_hclTransitionConstraintSet()
 {
-    size = 0;
-    if (capacity >= 0)
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(PerParticle)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(PerParticle)));
     }
-    data = NULL;
-    capacity = static_cast<int32_t>(0x80000000);
+    m_data = NULL;
+    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 }
 }   // namespace ns_hkArray_dtor_hclTransitionConstraintSet
 
@@ -191,47 +191,47 @@ namespace ns_hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDealloca
 
 struct PerParticle
 {
-	float x, y, z, w;
+	float x, m_toAnimDelay, m_toSimDelay, m_toSimMaxDistance;
 };
 
-struct hkVector4Array
+struct hkArrayBase_hclTransitionConstraintSet_PerParticle
 {
 	void hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate(hkMemoryAllocator* a_allocator);
 
-	PerParticle* data;            // 00
-	int32_t size;               // 08
-	int32_t capacityAndFlags;   // 0C
+	PerParticle* m_data;            // 00
+	int32_t m_size;               // 08
+	int32_t m_capacityAndFlags;   // 0C
 };
 
-void hkVector4Array::hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate(hkMemoryAllocator* alloc)
+void hkArrayBase_hclTransitionConstraintSet_PerParticle::hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate(hkMemoryAllocator* alloc)
 {
-	size = 0;
-	if (capacityAndFlags >= 0)
-		alloc->bufFree(data, (int32_t)((capacityAndFlags & 0x3FFFFFFF) * sizeof(PerParticle)));
-	data = 0;
-	capacityAndFlags = 0x80000000;
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+		alloc->bufFree(m_data, (int32_t)((m_capacityAndFlags & 0x3FFFFFFF) * sizeof(PerParticle)));
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate
 
 // @f4 0x141e03ff0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclTransitionConstraintSet {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclTransitionConstraintSet_PerParticle {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclTransitionConstraintSet(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_clearAndDeallocate_hclTransitionConstraintSet(hkArray_hclTransitionConstraintSet_PerParticle* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 16);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclTransitionConstraintSet
 

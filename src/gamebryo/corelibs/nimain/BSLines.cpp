@@ -151,7 +151,7 @@ public:
     virtual void Unk00();
 
     char pad0[0x150];
-    uint8_t state;          // 0x158
+    uint8_t ucType;          // 0x158
     char pad1[7];
     uint32_t count;         // 0x160
 };
@@ -163,7 +163,7 @@ inline BaseHelper::BaseHelper(void* self)
 
 BSLines::BSLines() : BaseHelper(this)
 {
-    state = 0xc;
+    ucType = 0xc;
     memset(&count, 0, sizeof(count));
 }
 }   // namespace ns_BSLines_ctor

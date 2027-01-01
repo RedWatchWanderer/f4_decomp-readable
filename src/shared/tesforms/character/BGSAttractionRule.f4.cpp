@@ -92,20 +92,20 @@ public:
 
 struct Member30_Object
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct Object
 {
 	char pad00[0x30];
-	Member30_Object k30;
+	Member30_Object cFormEditorID;
 };
 
 void BSFixedString_operator_assign_2(void*, const BSFixedString&);
 
 unsigned char BGSAttractionRule_SetFormEditorID(Object* apThis, const char* apArg1)
 {
-	BSFixedString_operator_assign_2(&apThis->k30, BSFixedString(apArg1));
+	BSFixedString_operator_assign_2(&apThis->cFormEditorID, BSFixedString(apArg1));
 	return 1;
 }
 

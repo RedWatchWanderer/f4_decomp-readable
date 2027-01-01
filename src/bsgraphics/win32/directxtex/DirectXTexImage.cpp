@@ -186,11 +186,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
     HRESULT Initialize1D(DXGI_FORMAT fmt, size_t length, size_t arraySize, size_t mipLevels);
 };
 
@@ -211,7 +211,7 @@ HRESULT ScratchImage::Initialize1D(DXGI_FORMAT fmt, size_t length, size_t arrayS
     if (hr < 0)
         return hr;
 
-    metadata.dimension = DirectX::TEX_DIMENSION_TEXTURE1D; // TEX_DIMENSION_TEXTURE1D
+    _metadata.dimension = DirectX::TEX_DIMENSION_TEXTURE1D; // TEX_DIMENSION_TEXTURE1D
 
     return 0;
 }
@@ -250,11 +250,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
     HRESULT Initialize2D(DXGI_FORMAT fmt, size_t width, size_t height, size_t arraySize, size_t mipLevels);
 };
 
@@ -279,35 +279,35 @@ HRESULT ScratchImage::Initialize2D(DXGI_FORMAT fmt, size_t width, size_t height,
 
     DirectX_ScratchImage_Release(this);
 
-    metadata.width = width;
-    metadata.height = height;
-    metadata.depth = 1;
-    metadata.arraySize = arraySize;
-    metadata.mipLevels = mipLevels;
-    metadata.miscFlags = 0;
-    metadata.format = fmt;
-    metadata.dimension = DirectX::TEX_DIMENSION_TEXTURE2D; // TEX_DIMENSION_TEXTURE2D
+    _metadata.width = width;
+    _metadata.height = height;
+    _metadata.depth = 1;
+    _metadata.arraySize = arraySize;
+    _metadata.mipLevels = mipLevels;
+    _metadata.miscFlags = 0;
+    _metadata.format = fmt;
+    _metadata.dimension = DirectX::TEX_DIMENSION_TEXTURE2D; // TEX_DIMENSION_TEXTURE2D
 
     size_t pixelSizeOut, nimagesOut;
-    DirectX_DetermineImageArray(metadata, 0, nimagesOut, pixelSizeOut);
+    DirectX_DetermineImageArray(_metadata, 0, nimagesOut, pixelSizeOut);
     size_t nimages = nimagesOut;
 
-    image = new Image[nimages];
-    if (!image)
+    _image = new Image[nimages];
+    if (!_image)
         return 0x8007000e; // E_OUTOFMEMORY
 
-    this->nimages = nimages;
-    memset(image, 0, sizeof(Image) * nimages);
+    this->_nimages = nimages;
+    memset(_image, 0, sizeof(Image) * nimages);
     size_t pixelSize = pixelSizeOut;
 
-    memory = reinterpret_cast<uint8_t*>(ourMemalign(16, pixelSize));
-    if (!memory)
+    _memory = reinterpret_cast<uint8_t*>(ourMemalign(16, pixelSize));
+    if (!_memory)
     {
         DirectX_ScratchImage_Release(this);
         return 0x8007000e;
     }
-    size = pixelSize;
-    if (!DirectX_SetupImageArray(memory, pixelSize, metadata, 0, image, nimages))
+    _size = pixelSize;
+    if (!DirectX_SetupImageArray(_memory, pixelSize, _metadata, 0, _image, nimages))
     {
         DirectX_ScratchImage_Release(this);
         return 0x80004005; // E_FAIL
@@ -350,11 +350,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
     HRESULT Initialize3D(DXGI_FORMAT fmt, size_t width, size_t height, size_t depth, size_t mipLevels);
 };
 
@@ -379,38 +379,38 @@ HRESULT ScratchImage::Initialize3D(DXGI_FORMAT fmt, size_t width, size_t height,
 
     DirectX_ScratchImage_Release(this);
 
-    metadata.width = width;
-    metadata.height = height;
-    metadata.depth = depth;
-    metadata.arraySize = 1;
-    metadata.mipLevels = mipLevels;
-    metadata.miscFlags = 0;
-    metadata.format = fmt;
-    metadata.dimension = DirectX::TEX_DIMENSION_TEXTURE3D; // TEX_DIMENSION_TEXTURE3D
+    _metadata.width = width;
+    _metadata.height = height;
+    _metadata.depth = depth;
+    _metadata.arraySize = 1;
+    _metadata.mipLevels = mipLevels;
+    _metadata.miscFlags = 0;
+    _metadata.format = fmt;
+    _metadata.dimension = DirectX::TEX_DIMENSION_TEXTURE3D; // TEX_DIMENSION_TEXTURE3D
 
     size_t pixelSizeOut, nimagesOut;
-    DirectX_DetermineImageArray(metadata, 0, nimagesOut, pixelSizeOut);
+    DirectX_DetermineImageArray(_metadata, 0, nimagesOut, pixelSizeOut);
     size_t nimages = nimagesOut;
 
-    image = new Image[nimages];
-    if (!image)
+    _image = new Image[nimages];
+    if (!_image)
     {
         DirectX_ScratchImage_Release(this);
         return 0x8007000e; // E_OUTOFMEMORY
     }
 
-    this->nimages = nimages;
-    memset(image, 0, sizeof(Image) * nimages);
+    this->_nimages = nimages;
+    memset(_image, 0, sizeof(Image) * nimages);
     size_t pixelSize = pixelSizeOut;
 
-    memory = reinterpret_cast<uint8_t*>(ourMemalign(16, pixelSize));
-    if (!memory)
+    _memory = reinterpret_cast<uint8_t*>(ourMemalign(16, pixelSize));
+    if (!_memory)
     {
         DirectX_ScratchImage_Release(this);
         return 0x8007000e;
     }
-    size = pixelSize;
-    if (!DirectX_SetupImageArray(memory, pixelSize, metadata, 0, image, nimages))
+    _size = pixelSize;
+    if (!DirectX_SetupImageArray(_memory, pixelSize, _metadata, 0, _image, nimages))
     {
         DirectX_ScratchImage_Release(this);
         return 0x80004005; // E_FAIL
@@ -453,11 +453,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
     HRESULT InitializeCube(DXGI_FORMAT fmt, size_t width, size_t height, size_t nCubes, size_t mipLevels);
 };
 
@@ -478,7 +478,7 @@ HRESULT ScratchImage::InitializeCube(DXGI_FORMAT fmt, size_t width, size_t heigh
     if (hr < 0)
         return hr;
 
-    metadata.miscFlags |= 4; // TEX_MISC_TEXTURECUBE
+    _metadata.miscFlags |= 4; // TEX_MISC_TEXTURECUBE
 
     return 0;
 }
@@ -517,11 +517,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
     HRESULT InitializeFromImage(const Image& srcImage, bool allow1D);
 };
 
@@ -545,7 +545,7 @@ static inline HRESULT Initialize1D(ScratchImage* self, DXGI_FORMAT fmt, size_t l
     if (hr < 0)
         return hr;
 
-    self->metadata.dimension = 2; // TEX_DIMENSION_TEXTURE1D
+    self->_metadata.dimension = 2; // TEX_DIMENSION_TEXTURE1D
 
     return 0;
 }
@@ -563,15 +563,15 @@ HRESULT ScratchImage::InitializeFromImage(const Image& srcImage, bool allow1D)
     if (!sptr)
         return 0x80004003; // E_POINTER
 
-    uint8_t* dptr = image[0].pixels;
+    uint8_t* dptr = _image[0].pixels;
     if (!dptr)
         return 0x80004003;
 
     for (size_t y = 0; y < srcImage.height; ++y)
     {
-        DirectX_CopyScanline(dptr, image[0].rowPitch, sptr, srcImage.rowPitch, srcImage.format, 0); // TEXP_SCANLINE_NONE
+        DirectX_CopyScanline(dptr, _image[0].rowPitch, sptr, srcImage.rowPitch, srcImage.format, 0); // TEXP_SCANLINE_NONE
         sptr += srcImage.rowPitch;
-        dptr += image[0].rowPitch;
+        dptr += _image[0].rowPitch;
     }
 
     return 0;
@@ -611,11 +611,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
     HRESULT InitializeArrayFromImages(const Image* images, size_t nImages, bool allow1D);
 };
 
@@ -639,7 +639,7 @@ static inline HRESULT Initialize1D(ScratchImage* self, DXGI_FORMAT fmt, size_t l
     if (hr < 0)
         return hr;
 
-    self->metadata.dimension = 2; // TEX_DIMENSION_TEXTURE1D
+    self->_metadata.dimension = 2; // TEX_DIMENSION_TEXTURE1D
 
     return 0;
 }
@@ -678,15 +678,15 @@ HRESULT ScratchImage::InitializeArrayFromImages(const Image* images, size_t nIma
         if (!sptr)
             return 0x80004003;
 
-        uint8_t* dptr = image[index].pixels;
+        uint8_t* dptr = _image[index].pixels;
         if (!dptr)
             return 0x80004003;
 
         for (size_t y = 0; y < height; ++y)
         {
-            DirectX_CopyScanline(dptr, image[index].rowPitch, sptr, images[index].rowPitch, format, 0); // TEXP_SCANLINE_NONE
+            DirectX_CopyScanline(dptr, _image[index].rowPitch, sptr, images[index].rowPitch, format, 0); // TEXP_SCANLINE_NONE
             sptr += images[index].rowPitch;
-            dptr += image[index].rowPitch;
+            dptr += _image[index].rowPitch;
         }
     }
 
@@ -727,11 +727,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
     HRESULT InitializeCubeFromImages(const Image* images, size_t nImages);
 };
 
@@ -750,7 +750,7 @@ HRESULT ScratchImage::InitializeCubeFromImages(const Image* images, size_t nImag
     if (hr < 0)
         return hr;
 
-    metadata.miscFlags |= 4; // TEX_MISC_TEXTURECUBE
+    _metadata.miscFlags |= 4; // TEX_MISC_TEXTURECUBE
     return 0;
 }
 }   // namespace ns_DirectX_ScratchImage_InitializeCubeFromImages
@@ -788,11 +788,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
     HRESULT Initialize3DFromImages(const Image* images, size_t depth);
 };
 
@@ -835,15 +835,15 @@ HRESULT ScratchImage::Initialize3DFromImages(const Image* images, size_t depth)
         if (!sptr)
             return 0x80004003;
 
-        uint8_t* dptr = image[slice].pixels;
+        uint8_t* dptr = _image[slice].pixels;
         if (!dptr)
             return 0x80004003;
 
         for (size_t y = 0; y < height; ++y)
         {
-            DirectX_CopyScanline(dptr, image[slice].rowPitch, sptr, images[slice].rowPitch, format, 0); // TEXP_SCANLINE_NONE
+            DirectX_CopyScanline(dptr, _image[slice].rowPitch, sptr, images[slice].rowPitch, format, 0); // TEXP_SCANLINE_NONE
             sptr += images[slice].rowPitch;
-            dptr += image[slice].rowPitch;
+            dptr += _image[slice].rowPitch;
         }
     }
 
@@ -891,32 +891,32 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
     void Release();
 };
 
 void ScratchImage::Release()
 {
-    nimages = 0;
-    size = 0;
+    _nimages = 0;
+    _size = 0;
 
-    if (image)
+    if (_image)
     {
-        GameFree(image, false); // delete [] _image
-        image = 0;
+        GameFree(_image, false); // delete [] _image
+        _image = 0;
     }
 
-    if (memory)
+    if (_memory)
     {
-        GameFree(memory, true); // _aligned_free
-        memory = 0;
+        GameFree(_memory, true); // _aligned_free
+        _memory = 0;
     }
 
-    memset(&metadata, 0, sizeof(metadata));
+    memset(&_metadata, 0, sizeof(_metadata));
 }
 }   // namespace ns_DirectX_ScratchImage_Release
 
@@ -957,32 +957,32 @@ enum TEX_DIMENSION
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
     const Image* GetImage(size_t mip, size_t item, size_t slice) const;
 };
 
 const Image* ScratchImage::GetImage(size_t mip, size_t item, size_t slice) const
 {
-    if (mip >= metadata.mipLevels)
+    if (mip >= _metadata.mipLevels)
         return 0;
 
     size_t index = 0;
 
-    switch (metadata.dimension)
+    switch (_metadata.dimension)
     {
     case TEX_DIMENSION_TEXTURE1D:
     case TEX_DIMENSION_TEXTURE2D:
         if (slice > 0)
             return 0;
 
-        if (item >= metadata.arraySize)
+        if (item >= _metadata.arraySize)
             return 0;
 
-        index = item * (metadata.mipLevels) + mip;
+        index = item * (_metadata.mipLevels) + mip;
         break;
 
     case TEX_DIMENSION_TEXTURE3D:
@@ -993,7 +993,7 @@ const Image* ScratchImage::GetImage(size_t mip, size_t item, size_t slice) const
         }
         else
         {
-            size_t d = metadata.depth;
+            size_t d = _metadata.depth;
 
             for (size_t level = 0; level < mip; ++level)
             {
@@ -1013,7 +1013,7 @@ const Image* ScratchImage::GetImage(size_t mip, size_t item, size_t slice) const
         return 0;
     }
 
-    return &image[index];
+    return &_image[index];
 }
 }   // namespace ns_DirectX_ScratchImage_GetImage
 

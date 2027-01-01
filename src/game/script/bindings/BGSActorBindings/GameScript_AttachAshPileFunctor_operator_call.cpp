@@ -136,8 +136,8 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() : VarType(), uVal(0) {}
-        Variable(const Variable& arOther) : VarType(), uVal(0)
+        Variable() : VarType(), uiValue(0) {}
+        Variable(const Variable& arOther) : VarType(), uiValue(0)
         {
             Assign(arOther);
         }
@@ -146,7 +146,7 @@ namespace BSScript
     public:
 
         TypeInfo VarType;
-        uint64_t uVal;
+        uint64_t uiValue;
     };
 }
 
@@ -167,21 +167,21 @@ public:
 struct DismemberedLimbEntry
 {
     uint8_t pad00[0x28];
-    uint8_t bFlag;
+    uint8_t bDisintegrationEffect;
 };
 
 struct ExtraDismemberedLimbs
 {
     uint8_t pad00[0x20];
-    DismemberedLimbEntry** pEntries;
+    DismemberedLimbEntry** DismemberedLimbs_pBuffer;
     uint8_t pad28[0x8];
-    uint32_t uiCount;
+    uint32_t DismemberedLimbs_iSize;
 };
 
 struct hknpBody
 {
     uint8_t pad00[0x48];
-    const void* pShape;
+    const void* m_shape;
 };
 
 struct __declspec(align(16)) bhkPickData
@@ -189,18 +189,18 @@ struct __declspec(align(16)) bhkPickData
     bhkPickData(uint32_t aFilter, const NiPoint3& arFrom, const NiPoint3& arTo);
     ~bhkPickData()
     {
-        if (pHitObject)
-            pHitObject->removeReference();
+        if (spCastWorld)
+            spCastWorld->removeReference();
     }
 
     uint8_t pad00[0x60];
-    __m128 vHitPos;        // 0x60
-    __m128 vHitNormal;     // 0x70
+    __m128 npResult_m_position;        // 0x60
+    __m128 npResult_m_normal;     // 0x70
     uint8_t pad80[0x28];
-    uint32_t uiShapeKey;   // 0xa8
+    uint32_t npResult_m_hitBodyInfo_m_shapeKey;   // 0xa8
     uint8_t padAC[0x14];
-    hkReferencedObject* pHitObject; // 0xc0
-    uint64_t ulFlags;      // 0xc8
+    hkReferencedObject* spCastWorld; // 0xc0
+    uint64_t CustomCollideLayers;      // 0xc8
     uint8_t padD0[0x10];   // 0xd0..0xe0
 };
 
@@ -209,7 +209,7 @@ struct __declspec(align(16)) NEW_REFR_DATA
     NEW_REFR_DATA(const NiPoint3& arLoc, const NiPoint3& arDir, TESBoundObject* apObj, TESObjectCELL* apInterior, void* apWorld)
         : pVtable(NEW_REFR_DATA_vftable)
         , Location(arLoc)
-        , Direction(arDir)
+        , kDirection(arDir)
         , pObject(apObj)
         , pInterior(apInterior)
         , pWorld(apWorld)
@@ -219,7 +219,7 @@ struct __declspec(align(16)) NEW_REFR_DATA
         , pModExtra(0)
         , uiFlags(0x1000000)
         , bForcePersist(true)
-        , bClearInitiallyDisabled(false)
+        , bInitiallyDisabled(false)
     {}
 
     ~NEW_REFR_DATA()
@@ -234,7 +234,7 @@ struct __declspec(align(16)) NEW_REFR_DATA
 
     void* const* pVtable;      // 0x00
     NiPoint3 Location;         // 0x08
-    NiPoint3 Direction;        // 0x14
+    NiPoint3 kDirection;        // 0x14
     TESBoundObject* pObject;   // 0x20
     TESObjectCELL* pInterior;  // 0x28
     void* pWorld;              // 0x30
@@ -250,7 +250,7 @@ struct __declspec(align(16)) NEW_REFR_DATA
     uint64_t pModExtra;            // 0x60
     uint32_t uiFlags;          // 0x68
     bool bForcePersist;        // 0x6c
-    bool bClearInitiallyDisabled; // 0x6d
+    bool bInitiallyDisabled; // 0x6d
 };
 
 class Pathing
@@ -314,7 +314,7 @@ public:
     uint32_t uiRefCount;        // 0x08
     uint32_t uiStackID;         // 0x0c
     ActorHandle hTargetActor;   // 0x10
-    TESBoundObject* pAshPile;   // 0x18
+    TESBoundObject* pAshObject;   // 0x18
     BSScript::IVirtualMachine* pVM; // 0x20
 };
 
@@ -327,7 +327,7 @@ BSScript::Variable AttachAshPileFunctor::operator()()
     {
         pVM->TraceStack("Cannot turn a None actor into an ash pile", uiStackID, 2);
     }
-    else if (!pAshPile)
+    else if (!pAshObject)
     {
         GameScript_LogFormError_TESForm(ptargetActor, "Cannot replace the actor with a None ash pile", pVM, uiStackID, 2);
     }
@@ -337,11 +337,11 @@ BSScript::Variable AttachAshPileFunctor::operator()()
         ExtraDismemberedLimbs* pLimbs = ExtraDataList_GetDismembermentExtra(ptargetActor->spExtraList.pPtr);
         if (pLimbs)
         {
-            uint32_t uiCount = pLimbs->uiCount;
+            uint32_t uiCount = pLimbs->DismemberedLimbs_iSize;
             for (uint32_t i = 0; i < uiCount && !bHasDismembered; ++i)
             {
-                DismemberedLimbEntry* pEntry = pLimbs->pEntries[i];
-                bHasDismembered = (pEntry && pEntry->bFlag != 0);
+                DismemberedLimbEntry* pEntry = pLimbs->DismemberedLimbs_pBuffer[i];
+                bHasDismembered = (pEntry && pEntry->bDisintegrationEffect != 0);
             }
         }
 
@@ -357,13 +357,13 @@ BSScript::Variable AttachAshPileFunctor::operator()()
 
             bool bHit = false;
             bhkPickData kpickData(0x60000, kfrom, kto);
-            kpickData.ulFlags = 0x802280a;
+            kpickData.CustomCollideLayers = 0x802280a;
             TES_Pick(tes_2, kpickData);
 
             if (bhkPickData_HasHit(&kpickData))
             {
                 const hknpBody* pBody = bhkPickData_GetBody(&kpickData);
-                uint32_t emat = bhkUtilFunctions_GetMaterialForShape(pBody->pShape, kpickData.uiShapeKey);
+                uint32_t emat = bhkUtilFunctions_GetMaterialForShape(pBody->m_shape, kpickData.npResult_m_hitBodyInfo_m_shapeKey);
                 NiPoint3 khitNormal;
                 if (bhkUtilFunctions_GetMaterialIsStairs(emat))
                 {
@@ -373,9 +373,9 @@ BSScript::Variable AttachAshPileFunctor::operator()()
                 }
                 else
                 {
-                    khitNormal.x = ExtractScaledLane(kpickData.vHitNormal, hkVector4fComparison_maskToComparison_4_BGSActorBindings);
-                    khitNormal.y = ExtractScaledLane(kpickData.vHitNormal, hkVector4fComparison_maskToComparison_8_BGSActorBindings);
-                    khitNormal.z = ExtractScaledLane(kpickData.vHitNormal, hkVector4fComparison_maskToComparison_16_BGSActorBindings);
+                    khitNormal.x = ExtractScaledLane(kpickData.npResult_m_normal, hkVector4fComparison_maskToComparison_4_BGSActorBindings);
+                    khitNormal.y = ExtractScaledLane(kpickData.npResult_m_normal, hkVector4fComparison_maskToComparison_8_BGSActorBindings);
+                    khitNormal.z = ExtractScaledLane(kpickData.npResult_m_normal, hkVector4fComparison_maskToComparison_16_BGSActorBindings);
                 }
 
                 NiMatrix3 krotMatrix;
@@ -383,9 +383,9 @@ BSScript::Variable AttachAshPileFunctor::operator()()
                 BSUtilities_GetRotationZToVectorTranspose(kNormalA, krotMatrix);
                 krotMatrix.ToEulerAnglesXYZ(krotation.x, krotation.y, krotation.z);
 
-                kloc.x = ExtractScaledLane(kpickData.vHitPos, hkVector4fComparison_maskToComparison_4_BGSActorBindings);
-                kloc.y = ExtractScaledLane(kpickData.vHitPos, hkVector4fComparison_maskToComparison_8_BGSActorBindings);
-                kloc.z = ExtractScaledLane(kpickData.vHitPos, hkVector4fComparison_maskToComparison_16_BGSActorBindings);
+                kloc.x = ExtractScaledLane(kpickData.npResult_m_position, hkVector4fComparison_maskToComparison_4_BGSActorBindings);
+                kloc.y = ExtractScaledLane(kpickData.npResult_m_position, hkVector4fComparison_maskToComparison_8_BGSActorBindings);
+                kloc.z = ExtractScaledLane(kpickData.npResult_m_position, hkVector4fComparison_maskToComparison_16_BGSActorBindings);
                 bHit = true;
             }
 
@@ -393,7 +393,7 @@ BSScript::Variable AttachAshPileFunctor::operator()()
                 TESObjectCELL* pCell = ptargetActor->pParentCell;
                 void* pWorld = TESObjectREFR_GetWorldSpace(ptargetActor);
 
-                NEW_REFR_DATA refData(kloc, krotation, pAshPile, pCell, pWorld);
+                NEW_REFR_DATA refData(kloc, krotation, pAshObject, pCell, pWorld);
 
                 NiPointer<TESObjectREFR> spashpile((NoInitTag()));
                 ResolveRef(BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData), spashpile);
@@ -425,7 +425,7 @@ BSScript::Variable AttachAshPileFunctor::operator()()
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         BSScript_Variable_QNoneValue_noneVar.VarType.uType = 0;
         BSScript_Variable_QNoneValue_noneVar.VarType.uiRawType = 0;
-        BSScript_Variable_QNoneValue_noneVar.uVal = 0;
+        BSScript_Variable_QNoneValue_noneVar.uiValue = 0;
         atexit_atonexit(&atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;

@@ -217,9 +217,9 @@ bool BSTerrainEffect::SetupTerrainEffect(char const* apEffectName, RefrHandle ah
 // @f4 0x14073b3f0  shared/tempeffects/BSTerrainEffect.cpp:206
 namespace ns_BSTerrainEffect_Update {
 struct BSTerrainEffect;
-struct Result0;
+struct NiControllerManager;
 struct Type2_50;
-struct Localm38;
+struct NiUpdateData;
 class NiNode;
 
 struct Member70_Object
@@ -237,24 +237,24 @@ struct BSTerrainEffect
 	NiNode* spModel;
 };
 
-struct Result0
+struct NiControllerManager
 {
 	char pad00[0x50];
-	Type2_50* p50;
+	Type2_50* m_kSequenceArray_m_pBase;
 };
 
 struct Type2_50
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_pObject;
 };
 
-struct Localm38
+struct NiUpdateData
 {
-	float f0;
+	float fTime;
 	char pad04[0x4];
-	unsigned __int64 u8;
+	unsigned __int64 pCamera;
 	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned int FadeNodeDepth;
 };
 
 class NiNode
@@ -305,30 +305,30 @@ public:
 };
 
 extern float fCellAppTime;
-Result0* NiControllerManager_GetNiControllerManager(NiNode*);
+NiControllerManager* NiControllerManager_GetNiControllerManager(NiNode*);
 void BSTerrainEffect_SampleAdjustments(BSTerrainEffect*, void*);
 void BSTerrainEffect_ApplyAdjustments(BSTerrainEffect*);
 
 unsigned int BSTerrainEffect_Update(BSTerrainEffect* apThis, float afTimeDelta)
 {
-	Localm38 updateData;
+	NiUpdateData updateData;
 	NiNode* p882 = apThis->spModel;
 	if (p882)
 	{
-	Result0* pmanager = NiControllerManager_GetNiControllerManager(p882);
+	NiControllerManager* pmanager = NiControllerManager_GetNiControllerManager(p882);
 	if (pmanager)
 	{
-	Type2_50* p502 = pmanager->p50;
-	if (pmanager->p50->u0)
+	Type2_50* p502 = pmanager->m_kSequenceArray_m_pBase;
+	if (pmanager->m_kSequenceArray_m_pBase->m_pObject)
 	{
 	NiNode* p883 = apThis->spModel;
 	float f202 = afTimeDelta + apThis->fAge;
 	updateData.u10 = 1;
-	updateData.u8 = 0;
-	updateData.u18 = 0;
+	updateData.pCamera = 0;
+	updateData.FadeNodeDepth = 0;
 	apThis->fAge = f202;
 	float v4 = fCellAppTime;
-	updateData.f0 = v4;
+	updateData.fTime = v4;
 	p883->UpdateControllers(&updateData);
 	BSTerrainEffect_SampleAdjustments(apThis, &apThis->DynamicAdjustmentsA);
 	BSTerrainEffect_ApplyAdjustments(apThis);
@@ -344,13 +344,13 @@ struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+    uint64_t pCell;
+    uint32_t fAge;
+    uint8_t bInitialized;
 };
 
 unsigned int BSTerrainEffect_GetManagerHandlesSaveLoad(UnkObject* self) {
-    return self->unk24;
+    return self->bInitialized;
 }
 
 // @f4 0x14073b810  shared/tempeffects/BSTerrainEffect.cpp:522
@@ -371,14 +371,14 @@ namespace ns_BSTerrainEffect_SampleAdjustments {
 // src: shared symbol map (NiMatrix3 const& in BoneAdjustment::SampleOrientation)
 class NiMatrix3 {
 public:
-    __m128 row[3];
+    __m128 m_pEntry[3];
 };
 
 class NiNode {
 public:
     char pad00[0x70];
-    NiMatrix3 m_kWorld;
-    NiPoint3 translate;
+    NiMatrix3 m_kWorld_m_Rotate;
+    NiPoint3 m_kWorld_m_Translate;
     char padAC[4];
 };
 
@@ -393,8 +393,8 @@ public:
     class BoneAdjustment {
     public:
         char pad00[0x30];
-        NiNode* object;
-        float relativeHeight;
+        NiNode* pBone;
+        float fZOffset;
         char pad3C[4];
 
         void SampleOrientation(const NiMatrix3& rotation);
@@ -406,24 +406,24 @@ private:
     void SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA);
 
     char pad00[0x88];
-    NiNode* view;
+    NiNode* spModel;
 };
 
 extern const __m128 DirectX_g_XMIdentityR3;
 extern void* tes_2;
 void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
 {
-    NiNode* view = this->view;
+    NiNode* view = this->spModel;
     if (!view) {
         return;
     }
     BoneAdjustment* end = 0;
     BoneAdjustment* adjustment = 0;
-    __m128 row0 = _mm_load_ps((const float*)&view->m_kWorld.row[0]);
-    __m128 row1 = _mm_load_ps((const float*)&view->m_kWorld.row[1]);
-    __m128 row2 = _mm_load_ps((const float*)&view->m_kWorld.row[2]);
+    __m128 row0 = _mm_load_ps((const float*)&view->m_kWorld_m_Rotate.m_pEntry[0]);
+    __m128 row1 = _mm_load_ps((const float*)&view->m_kWorld_m_Rotate.m_pEntry[1]);
+    __m128 row2 = _mm_load_ps((const float*)&view->m_kWorld_m_Rotate.m_pEntry[2]);
     __m128 row3 = DirectX_g_XMIdentityR3;
-    float viewHeight = view->translate.z;
+    float viewHeight = view->m_kWorld_m_Translate.z;
     NiMatrix3 worldToSkin;
     NiMatrix3 rotation2 = {
         _mm_shuffle_ps(_mm_shuffle_ps(row0, row1, 0x44), _mm_shuffle_ps(row2, row3, 0x44), 0x88),
@@ -439,8 +439,8 @@ void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
     for (BoneAdjustment* p = adjustment; p != end; ++p) {
         BoneAdjustment* adjustment = p;
         float height;
-        static_cast<TES*>(tes_2)->GetLandHeight(adjustment->object->translate, height);
-        adjustment->relativeHeight = height - viewHeight;
+        static_cast<TES*>(tes_2)->GetLandHeight(adjustment->pBone->m_kWorld_m_Translate, height);
+        adjustment->fZOffset = height - viewHeight;
         adjustment->SampleOrientation(worldToSkin);
     }
 }
@@ -471,7 +471,7 @@ struct Point4
 
 struct Matrix3
 {
-    Point4 entry[3];
+    Point4 m_pEntry[3];
 };
 
 struct Point3
@@ -492,53 +492,53 @@ struct Point3
     }
 };
 
-struct Node
+struct NiAVObject
 {
     char pad00[0x30];
-    Matrix3 rotate;       // 0x30
-    Point3 translate;     // 0x60
+    Matrix3 m_kLocal_m_Rotate;       // 0x30
+    Point3 m_kLocal_m_Translate;     // 0x60
 };
 
-struct Placement
+struct BSTerrainEffect_BoneAdjustment
 {
-    Matrix3 rotate;       // 0x00
-    Node* node;           // 0x30
-    float zOffset;                  // 0x38
+    Matrix3 Rotation;       // 0x00
+    NiAVObject* pBone;           // 0x30
+    float fZOffset;                  // 0x38
     char pad3c[4];
 };
 
-struct PlacementArray
+struct BSTArray_BSTerrainEffect_BoneAdjustment
 {
-    Placement* data;
-    uint32_t capacity;
+    BSTerrainEffect_BoneAdjustment* pBuffer;
+    uint32_t iAllocSize;
     char pad0c[4];
-    uint32_t size;
+    uint32_t iSize;
 
-    Placement* begin() { return size == 0 ? 0 : data; }
-    Placement* end() { return size == 0 ? 0 : data + size; }
+    BSTerrainEffect_BoneAdjustment* begin() { return iSize == 0 ? 0 : pBuffer; }
+    BSTerrainEffect_BoneAdjustment* end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
 struct BSTerrainEffect
 {
     char pad00[0x58];
-    PlacementArray first;     // 0x58
-    PlacementArray second;    // 0x70
+    BSTArray_BSTerrainEffect_BoneAdjustment TerrainAdjustmentsA;     // 0x58
+    BSTArray_BSTerrainEffect_BoneAdjustment DynamicAdjustmentsA;    // 0x70
 
     void BSTerrainEffect_ApplyAdjustments();
 };
 
-static inline void Apply(Placement* p)
+static inline void Apply(BSTerrainEffect_BoneAdjustment* p)
 {
-    Point3 pos(p->node->translate.x, p->node->translate.y, p->node->translate.z + p->zOffset);
-    p->node->translate = pos;
-    p->node->rotate = p->rotate;
+    Point3 pos(p->pBone->m_kLocal_m_Translate.x, p->pBone->m_kLocal_m_Translate.y, p->pBone->m_kLocal_m_Translate.z + p->fZOffset);
+    p->pBone->m_kLocal_m_Translate = pos;
+    p->pBone->m_kLocal_m_Rotate = p->Rotation;
 }
 
 void BSTerrainEffect::BSTerrainEffect_ApplyAdjustments()
 {
-    for (Placement* it = first.begin(), *last = first.end(); it != last; ++it)
+    for (BSTerrainEffect_BoneAdjustment* it = TerrainAdjustmentsA.begin(), *last = TerrainAdjustmentsA.end(); it != last; ++it)
         Apply(it);
-    for (Placement* it = second.begin(), *last = second.end(); it != last; ++it)
+    for (BSTerrainEffect_BoneAdjustment* it = DynamicAdjustmentsA.begin(), *last = DynamicAdjustmentsA.end(); it != last; ++it)
         Apply(it);
 }
 }   // namespace ns_BSTerrainEffect_ApplyAdjustments
@@ -674,34 +674,34 @@ struct CacheValueSource {  // src: reasoned name from the indirect value access
     const CacheValueHandle* handle;
 };
 
-struct CacheEntry {  // src: reasoned name from the table slots
+struct BSResource_Entry {  // src: reasoned name from the table slots
     CacheKey key;
-    CacheValue* value;
-    void* firstLink;
-    void* secondLink;
-    uint32_t flags;
+    CacheValue* pStream;
+    void* pNext;
+    void* Data;
+    uint32_t UserFlags;
 };
 
-struct CacheAccessState {  // src: reasoned name from the reader count and writer bit
-    volatile long nativeValue;
+struct BSTAtomicValue_unsigned_int {  // src: reasoned name from the reader count and writer bit
+    volatile long Value;
 
-    long CompareExchange(const CacheAccessState& desired, const CacheAccessState& expected)
+    long CompareExchange(const BSTAtomicValue_unsigned_int& desired, const BSTAtomicValue_unsigned_int& expected)
     {
-        return _InterlockedCompareExchange(&nativeValue, desired.nativeValue, expected.nativeValue);
+        return _InterlockedCompareExchange(&Value, desired.Value, expected.Value);
     }
 
     bool TryPromote()
     {
-        CacheAccessState desired = { LONG_MIN };
-        CacheAccessState expected = { 1 };
+        BSTAtomicValue_unsigned_int desired = { LONG_MIN };
+        BSTAtomicValue_unsigned_int expected = { 1 };
         return CompareExchange(desired, expected) == 1;
     }
 
     void ExchangeAfterFence(long replacement)
     {
-        CacheAccessState desired = { replacement };
+        BSTAtomicValue_unsigned_int desired = { replacement };
         _mm_mfence();
-        _InterlockedExchange(&nativeValue, desired.nativeValue);
+        _InterlockedExchange(&Value, desired.Value);
     }
 };
 
@@ -719,25 +719,25 @@ struct CacheLockBackoff {  // src: reasoned name from the spin count and sleep i
     }
 };
 
-struct EntryCache {  // src: reasoned name from the hashed slots and retained entries
-    CacheAccessState access;
-    CacheEntry** slots;
-    uint32_t capacity;
-    uint32_t deletedCount;
-    uint32_t entryCount;
-    uint32_t growthThreshold;
-    uint32_t revision;
+struct BSResource_REntryCache {  // src: reasoned name from the hashed slots and retained entries
+    BSTAtomicValue_unsigned_int Ctrl;
+    BSResource_Entry** ppTable;
+    uint32_t TableSize;
+    uint32_t TombstoneCount;
+    uint32_t Active;
+    uint32_t MaxActive;
+    uint32_t Misses;
 
-    CacheEntry* GetOrInsert(const CacheKey& key, const CacheValueSource& source);
+    BSResource_Entry* GetOrInsert(const CacheKey& key, const CacheValueSource& source);
 };
 
-extern CacheEntry BSResource_REntryCache_deadbeef_NiNode;
+extern BSResource_Entry BSResource_REntryCache_deadbeef_NiNode;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-CacheEntry* BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(EntryCache* cache, const CacheKey& key);
-void BSResource_REntryCache_RemoveTombstones_NiNode(EntryCache* cache);
-CacheEntry** BSResource_REntryCache_Search_NiNode(EntryCache* cache, const CacheKey& key, CacheEntry* deletedEntry);
+BSResource_Entry* BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(BSResource_REntryCache* cache, const CacheKey& key);
+void BSResource_REntryCache_RemoveTombstones_NiNode(BSResource_REntryCache* cache);
+BSResource_Entry** BSResource_REntryCache_Search_NiNode(BSResource_REntryCache* cache, const CacheKey& key, BSResource_Entry* deletedEntry);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializationState);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(CacheKey* destination, const CacheKey& key);
 void BSResource_SDirectory2_Retrieve_Stream(const CacheValue* value, CacheValue** destination);
@@ -745,57 +745,57 @@ void* BSResource_DAP_Allocate(uint32_t size);
 void BSResource_DAP_Deallocate(void* block);
 
 // src: reasoned name from looking up and inserting a reference-counted entry
-CacheEntry* EntryCache::GetOrInsert(const CacheKey& arID, const CacheValueSource& arFunctor)
+BSResource_Entry* BSResource_REntryCache::GetOrInsert(const CacheKey& arID, const CacheValueSource& arFunctor)
 {
-    CacheEntry* const deletedEntry = &BSResource_REntryCache_deadbeef_NiNode;
-    CacheEntry* entry = nullptr;
+    BSResource_Entry* const deletedEntry = &BSResource_REntryCache_deadbeef_NiNode;
+    BSResource_Entry* entry = nullptr;
     CacheLockBackoff backoff = { 0 };
     do {
-        long readers = access.nativeValue & LONG_MAX;
-        CacheAccessState expected = { readers };
-        CacheAccessState desired = { readers + 1 };
-        long observed = access.CompareExchange(desired, expected);
+        long readers = Ctrl.Value & LONG_MAX;
+        BSTAtomicValue_unsigned_int expected = { readers };
+        BSTAtomicValue_unsigned_int desired = { readers + 1 };
+        long observed = Ctrl.CompareExchange(desired, expected);
         while (observed != readers) {
             if (observed < 0) {
                 backoff.Wait();
-                readers = access.nativeValue;
+                readers = Ctrl.Value;
             } else {
                 readers = observed;
             }
             readers &= LONG_MAX;
-            expected.nativeValue = readers;
-            desired.nativeValue = readers + 1;
-            observed = access.CompareExchange(desired, expected);
+            expected.Value = readers;
+            desired.Value = readers + 1;
+            observed = Ctrl.CompareExchange(desired, expected);
         }
 
-        CacheEntry** slot = BSResource_REntryCache_Search_NiNode(this, arID, deletedEntry);
+        BSResource_Entry** slot = BSResource_REntryCache_Search_NiNode(this, arID, deletedEntry);
         if (slot) {
-            CacheEntry* current = *slot;
+            BSResource_Entry* current = *slot;
             unsigned int replacingDeleted = current == deletedEntry;
             if (!replacingDeleted && current) {
                 _InterlockedIncrement(&current->key.refCount);
                 entry = current;
                 _mm_mfence();
-                _InterlockedDecrement(&access.nativeValue);
+                _InterlockedDecrement(&Ctrl.Value);
                 continue;
             }
 
-            if (entryCount + 1 < growthThreshold) {
-                bool promoted = access.TryPromote();
+            if (Active + 1 < MaxActive) {
+                bool promoted = Ctrl.TryPromote();
                 if (!promoted) {
-                    _InterlockedDecrement(&access.nativeValue);
+                    _InterlockedDecrement(&Ctrl.Value);
                     backoff.Wait();
                     continue;
                 }
 
                 _mm_mfence();
                 entry = BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(this, arID);
-                BSResource_SDirectory2_Retrieve_Stream(arFunctor.handle->value, &entry->value);
-                if (capacity > 32 && deletedCount > capacity / 2) {
+                BSResource_SDirectory2_Retrieve_Stream(arFunctor.handle->value, &entry->pStream);
+                if (TableSize > 32 && TombstoneCount > TableSize / 2) {
                     BSResource_REntryCache_RemoveTombstones_NiNode(this);
-                    uint32_t mask = capacity - 1;
+                    uint32_t mask = TableSize - 1;
                     uint32_t index = entry->key.hash & mask;
-                    CacheEntry** currentSlots = slots;
+                    BSResource_Entry** currentSlots = ppTable;
                     uint32_t remaining = mask;
                     do {
                         if (!currentSlots[index]) {
@@ -805,33 +805,33 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& arID, const CacheValueSource
                             index = (index * 5 + 1) & mask;
                         }
                     } while (--remaining);
-                    ++entryCount;
-                    ++revision;
+                    ++Active;
+                    ++Misses;
                 } else {
                     *slot = entry;
-                    deletedCount -= replacingDeleted;
-                    ++entryCount;
-                    ++revision;
+                    TombstoneCount -= replacingDeleted;
+                    ++Active;
+                    ++Misses;
                 }
-                access.ExchangeAfterFence(0);
+                Ctrl.ExchangeAfterFence(0);
                 continue;
             }
         }
 
-        bool promoted = access.TryPromote();
+        bool promoted = Ctrl.TryPromote();
         if (!promoted) {
-            _InterlockedDecrement(&access.nativeValue);
+            _InterlockedDecrement(&Ctrl.Value);
             backoff.Wait();
             continue;
         }
 
         _mm_mfence();
-        uint32_t newCapacity = capacity << 1;
-        CacheEntry** newSlots = static_cast<CacheEntry**>(BSResource_DAP_Allocate(newCapacity * 8));
+        uint32_t newCapacity = TableSize << 1;
+        BSResource_Entry** newSlots = static_cast<BSResource_Entry**>(BSResource_DAP_Allocate(newCapacity * 8));
         memset(newSlots, 0, newCapacity * sizeof(*newSlots));
-        for (uint32_t i = 0; i < capacity; ++i) {
-            CacheEntry** currentSlots = slots;
-            CacheEntry* current = currentSlots[i];
+        for (uint32_t i = 0; i < TableSize; ++i) {
+            BSResource_Entry** currentSlots = ppTable;
+            BSResource_Entry* current = currentSlots[i];
             if (current && current != &BSResource_REntryCache_deadbeef_NiNode) {
                 uint32_t mask = newCapacity - 1;
                 uint32_t index = mask & current->key.hash;
@@ -850,17 +850,17 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& arID, const CacheValueSource
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        CacheEntry* storage = static_cast<CacheEntry*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(CacheEntry), 0, false));
+        BSResource_Entry* storage = static_cast<BSResource_Entry*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(BSResource_Entry), 0, false));
         if (storage) {
             BSResource_EntryBase_ctor_BSResourceEntryDB(&storage->key, arID);
-            storage->firstLink = nullptr;
-            storage->secondLink = nullptr;
-            storage->flags = 0;
+            storage->pNext = nullptr;
+            storage->Data = nullptr;
+            storage->UserFlags = 0;
             entry = storage;
         } else {
             entry = nullptr;
         }
-        BSResource_SDirectory2_Retrieve_Stream(arFunctor.handle->value, &entry->value);
+        BSResource_SDirectory2_Retrieve_Stream(arFunctor.handle->value, &entry->pStream);
 
         uint32_t mask = newCapacity - 1;
         uint32_t index = entry->key.hash & mask;
@@ -874,19 +874,19 @@ CacheEntry* EntryCache::GetOrInsert(const CacheKey& arID, const CacheValueSource
             }
         } while (--remaining);
 
-        BSResource_DAP_Deallocate(slots);
+        BSResource_DAP_Deallocate(ppTable);
         uint32_t newThreshold = (newCapacity * 2) / 3;
-        capacity = newCapacity;
-        slots = newSlots;
-        deletedCount = 0;
+        TableSize = newCapacity;
+        ppTable = newSlots;
+        TombstoneCount = 0;
         if (newThreshold < 16) {
             newThreshold = 16;
         }
-        ++entryCount;
-        ++revision;
-        growthThreshold = newThreshold;
+        ++Active;
+        ++Misses;
+        MaxActive = newThreshold;
 
-        access.ExchangeAfterFence(0);
+        Ctrl.ExchangeAfterFence(0);
     } while (!entry);
 
     return entry;
@@ -996,17 +996,17 @@ int32_t Find_PositionPlayerEvent_ArrayEqualFunctor(BSTPointerArray* array, void*
 
 // @f4 0x14073c7b0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PositionPlayerEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_PositionPlayerEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_PositionPlayerEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_PositionPlayerEvent(BSTArray_BSTEventSink_PositionPlayerEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1026,9 +1026,9 @@ extern "C" const __m128 NiMatrix3_IDENTITY_m_pEntry_2_v_x;
 
 class NiAVObject;
 
-struct TargetArray {
-    char* data;
-    uint32_t capacity;
+struct BSTArray_BSTerrainEffect_BoneAdjustment {
+    char* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
     uint32_t size;
 };
@@ -1037,35 +1037,35 @@ extern "C" uint32_t BSTArrayBase_AddUninitialized(void* base, void* functor, uin
 
 struct AllocatorFunctor {
     const void* vtable;
-    TargetArray* allocator;
-    AllocatorFunctor(TargetArray* a) : vtable(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), allocator(a) {}
+    BSTArray_BSTerrainEffect_BoneAdjustment* allocator;
+    AllocatorFunctor(BSTArray_BSTerrainEffect_BoneAdjustment* a) : vtable(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), allocator(a) {}
     ~AllocatorFunctor() { vtable = &BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 
 struct EffectBoneFunctor {
-    TargetArray* rTerrainAdjustmentsA;
+    BSTArray_BSTerrainEffect_BoneAdjustment* rTerrainAdjustmentsA;
 };
 
 struct FunctorClosure {
-    EffectBoneFunctor* capture;
+    EffectBoneFunctor* __this;
 };
 
-struct SourceArray {
-    const NiAVObject** data;
-    uint32_t capacity;
+struct BSTArray_NiAVObject_ptr {
+    const NiAVObject** pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(const SourceArray* self, const FunctorClosure* functor) {
-    const NiAVObject* const* cur = self->size == 0 ? nullptr : self->data;
-    const NiAVObject* const* end = self->size == 0 ? nullptr : self->data + self->size;
+uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(const BSTArray_NiAVObject_ptr* self, const FunctorClosure* functor) {
+    const NiAVObject* const* cur = self->iSize == 0 ? nullptr : self->pBuffer;
+    const NiAVObject* const* end = self->iSize == 0 ? nullptr : self->pBuffer + self->iSize;
     for (; cur != end; ++cur) {
         const NiAVObject* obj = *cur;
-        TargetArray* target = functor->capture->rTerrainAdjustmentsA;
-        uint32_t idx = BSTArrayBase_AddUninitialized(&target->size, &AllocatorFunctor(target), target->capacity, 0x40);
+        BSTArray_BSTerrainEffect_BoneAdjustment* target = functor->__this->rTerrainAdjustmentsA;
+        uint32_t idx = BSTArrayBase_AddUninitialized(&target->size, &AllocatorFunctor(target), target->iAllocSize, 0x40);
         if (idx != (uint32_t)-1) {
-            char* elem = target->data + ((size_t)idx << 6);
+            char* elem = target->pBuffer + ((size_t)idx << 6);
             if (elem) {
                 _mm_store_ps((float*)elem, _mm_load_ps((const float*)&NiMatrix3_IDENTITY));
                 _mm_store_ps((float*)elem + 4, _mm_load_ps((const float*)&NiMatrix3_IDENTITY_m_pEntry_1_v_x));
@@ -1223,11 +1223,11 @@ int BSVisit_TraverseScenegraphGeometries_InstallPhysHandlerFunctor(NiAVObject* a
 namespace ns_BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_ctor {
 struct ArrayStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-struct Array
+struct BSTArray_BSTerrainEffect_BoneAdjustment
 {
     ArrayStorage storage;
     uint32_t count;
@@ -1236,7 +1236,7 @@ struct Array
 ArrayStorage* BSTArrayHeapAllocator_ctor(ArrayStorage* storage);
 uint32_t* BSTArrayBase_ctor(uint32_t* count);
 
-Array* BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_ctor(Array* array)
+BSTArray_BSTerrainEffect_BoneAdjustment* BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_ctor(BSTArray_BSTerrainEffect_BoneAdjustment* array)
 {
     BSTArrayHeapAllocator_ctor(&array->storage);
     BSTArrayBase_ctor(&array->count);
@@ -1323,13 +1323,13 @@ public:
 struct PhysicsWorldHandler
 {
 	void** pVtable;
-	NiRefObject* p8;
+	NiRefObject* spWorld;
 };
 extern void* BSPSysHavokUpdateModifier_ICollisionObjectHandler_vftable[];
 
 void PhysicsWorldHandler_dtor(PhysicsWorldHandler* apThis)
 {
-	if (NiRefObject* p8 = apThis->p8)
+	if (NiRefObject* p8 = apThis->spWorld)
 	{
 		if (_InterlockedDecrement(&p8->m_uiRefCount) == 0)
 			p8->DeleteThis();
@@ -1367,8 +1367,8 @@ namespace BSSkin
     {
     public:
         char pad00[0x10];
-        BSTArray<const NiAVObject*, BSTArrayHeapAllocator> kBones;            // +0x10
-        BSTArray<void*, BSTArrayHeapAllocator> kWorldTransforms;               // +0x28
+        BSTArray<const NiAVObject*, BSTArrayHeapAllocator> BoneA;            // +0x10
+        BSTArray<void*, BSTArrayHeapAllocator> BoneTransA;               // +0x28
     };
 }
 
@@ -1405,7 +1405,7 @@ struct EffectBoneFunctor;
 
 struct EffectBoneClosure
 {
-    EffectBoneFunctor* pThis;
+    EffectBoneFunctor* __this;
 };
 
 void BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(const BSTArray<const NiAVObject*, BSTArrayHeapAllocator>& arArray, const EffectBoneClosure& arFunctor);
@@ -1422,14 +1422,14 @@ BSVisit::BSVisitControl EffectBoneFunctor::operator()(BSGeometry* apGeometry)
 {
     BSSkin::Instance* pskin = apGeometry->spSkinInstance;
     if (pskin) {
-        uint32_t uiBoneCount = pskin->kWorldTransforms.size;
+        uint32_t uiBoneCount = pskin->BoneTransA.size;
         if (uiBoneCount > 1) {
             rTerrainAdjustmentsA.SetCapacity(rTerrainAdjustmentsA.capacity + uiBoneCount);
             EffectBoneClosure kClosure = { this };
-            BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(pskin->kBones, kClosure);
+            BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_905efc90(pskin->BoneA, kClosure);
             return BSVisit::BSVISIT_CONTINUE;
         } else if (uiBoneCount == 1) {
-            NiNode* pNode = pskin->kBones.GetData()[0]->pParent;
+            NiNode* pNode = pskin->BoneA.GetData()[0]->pParent;
             if (pNode) {
                 BSTArray_BSTerrainEffect_BoneAdjustment_BSTArrayHeapAllocator_Add_NiNode(rDynamicAdjustmentsA, pNode);
             }
@@ -1451,10 +1451,10 @@ class BSFixedString
 public:
     bool operator==(const BSFixedString& rhs) const
     {
-        return m_kHandle == rhs.m_kHandle;
+        return pData == rhs.pData;
     }
 
-    const char* m_kHandle;
+    const char* pData;
 };
 
 class NiObject : public NiRefObject
@@ -1942,29 +1942,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_PositionPlayerEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PositionPlayerEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_PositionPlayerEvent_RegisterSink(BSTEventSource_PositionPlayerEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_PositionPlayerEvent_RegisterSink
 
@@ -1994,12 +1994,12 @@ struct PhysicsWorldHandler_RemoveFromWorld_Owner
     void PhysicsWorldHandler_RemoveFromWorld(void* arObject);
 
     uint64_t unk00;
-    void*    object; // 0x08
+    void*    spWorld; // 0x08
 };
 
 void PhysicsWorldHandler_RemoveFromWorld_Owner::PhysicsWorldHandler_RemoveFromWorld(void* arObject)
 {
-    if (object)
+    if (spWorld)
         bhkWorld_RemoveObjects(arObject, true, NULL);
 }
 
@@ -2033,27 +2033,27 @@ struct ListedObjectArray {
 };
 
 // A lock-guarded set of object lists.
-struct ObjectLists {
-    BSSpinLock lock;
-    ListedObjectArray activeObjects;
-    ListedObjectArray pendingObjects;
-    ListedObjectArray deferredObjects;
-    uint8_t deferring;
+struct BSTEventSource_PositionPlayerEvent {
+    BSSpinLock mLock;
+    ListedObjectArray pSinksA;
+    ListedObjectArray pPendingRegistersA;
+    ListedObjectArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_PositionPlayerEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_PositionPlayerEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
+void BSTEventSource_PositionPlayerEvent_UnregisterSink(BSTEventSource_PositionPlayerEvent* lists, ListedObject* pSink)
 {
     if (!pSink) {
         return;
     }
-    BSSpinLock_Lock(&lists->lock, NULL);
+    BSSpinLock_Lock(&lists->mLock, NULL);
 
     uint32_t index = 0xFFFFFFFF;
-    if (lists->deferring > 0) {
-        ListedObjectArray& deferred = lists->deferredObjects;
+    if (lists->cNotifying > 0) {
+        ListedObjectArray& deferred = lists->pPendingUnregistersA;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
@@ -2070,7 +2070,7 @@ void BSTEventSource_PositionPlayerEvent_UnregisterSink(ObjectLists* lists, Liste
             }
         }
     } else {
-        ListedObjectArray& active = lists->activeObjects;
+        ListedObjectArray& active = lists->pSinksA;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
@@ -2081,7 +2081,7 @@ void BSTEventSource_PositionPlayerEvent_UnregisterSink(ObjectLists* lists, Liste
         }
     }
 
-    ListedObjectArray& pending = lists->pendingObjects;
+    ListedObjectArray& pending = lists->pPendingRegistersA;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
         if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
@@ -2098,13 +2098,13 @@ void BSTEventSource_PositionPlayerEvent_UnregisterSink(ObjectLists* lists, Liste
         --pending.base.size;
     }
 
-    uint32_t lockCount = lists->lock.lockCount;
+    uint32_t lockCount = lists->mLock.lockCount;
     if (lockCount - 1 == 0) {
-        lists->lock.owningThread = 0;
+        lists->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
     } else {
-        _InterlockedDecrement((long*)&lists->lock.lockCount);
+        _InterlockedDecrement((long*)&lists->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_PositionPlayerEvent_UnregisterSink

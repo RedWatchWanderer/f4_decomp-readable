@@ -68,9 +68,9 @@ namespace ns_hknpMotionManager_allocateMotion {
 #define g_vectorfConstants g_vectorfConstants_2
 struct MotionPropertiesIdTag; struct hknpMotion {
  hknpMotionId m_nextFreeId;unsigned field04;unsigned __int64 field08;
- hkQuaternionf m_orientation;unsigned __int64 field20;unsigned field28;
+ hkQuaternionf m_orientation;unsigned __int64 m_inverseInertia;unsigned m_firstAttachedBodyId;
  hkHandle<unsigned,0x7fffffff,hknpSolverIdDiscriminant> m_solverId;
- unsigned __int64 field30;hknpMotionPropertiesId m_motionPropertiesId;unsigned short field3a,field3c;
+ unsigned __int64 field30;hknpMotionPropertiesId m_motionPropertiesId;unsigned short m_maxLinearAccelerationDistancePerStep,m_maxRotationToPreventTunneling;
  unsigned char m_cellIndex,m_spaceSplitterWeight;
  hkVector4f m_linearVelocity,m_angularVelocity,m_previousStepLinearVelocity,m_previousStepAngularVelocity;
 };

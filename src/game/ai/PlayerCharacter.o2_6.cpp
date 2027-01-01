@@ -39,15 +39,15 @@ struct VatsEffectTarget;
 template <class T>
 struct BSTSmartPointer
 {
-    T* pObject;
+    T* pPtr;
 };
 
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
+    uint32_t Key;
     uint32_t pad04;
-    BSTSmartPointer<VatsEffectTarget> value;
-    ScatterEntry* pNext;
+    BSTSmartPointer<VatsEffectTarget> Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ScatterTable
@@ -57,12 +57,12 @@ struct ScatterTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    ScatterEntry* pTable;
+    BSTScatterTableEntry* pTable;
 
     struct const_iterator
     {
-        ScatterEntry* pEntry;
-        ScatterEntry* pEnd;
+        BSTScatterTableEntry* pEntry;
+        BSTScatterTableEntry* pEnd;
 
         void operator++()
         {
@@ -117,7 +117,7 @@ struct ScatterTable
 extern ScatterTable PerkUtilities_HighlightedObjectMap_at_8;
 
 void BSCRC32_GenerateCRC_2(uint32_t& aruiOutCRC, uint32_t auiKey, uint32_t auiSeed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget(ScatterTable* apMap, ScatterEntry* apTable, uint32_t auiHash, const uint32_t& aruiKey, const AlwaysMatchFunctor& arMatch);
+bool BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget(ScatterTable* apMap, BSTScatterTableEntry* apTable, uint32_t auiHash, const uint32_t& aruiKey, const AlwaysMatchFunctor& arMatch);
 void VatsEffectControl_RemoveTarget(const BSTSmartPointer<VatsEffectTarget>& arTarget);
 
 void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_2dc2248e(const void* aFunctor) const
@@ -127,12 +127,12 @@ void ScatterTable::BSTScatterTableBase_ForEachImpl_lambda_2dc2248e(const void* a
     const_iterator itEnd = end();
     while (it != itEnd)
     {
-        uint32_t uiKey = it.pEntry->key;
+        uint32_t uiKey = it.pEntry->Key;
         uint32_t uiHash;
         BSCRC32_GenerateCRC_2(uiHash, uiKey, 0);
         AlwaysMatchFunctor match;
         BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget(&PerkUtilities_HighlightedObjectMap_at_8, PerkUtilities_HighlightedObjectMap_at_8.pTable, uiHash, uiKey, match);
-        VatsEffectControl_RemoveTarget(it.pEntry->value);
+        VatsEffectControl_RemoveTarget(it.pEntry->Value);
         ++it;
     }
 }
@@ -183,12 +183,12 @@ struct ArrayElementDeleter {
 
 // A hash table: topic ids to their last times.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
-class SayOnceTable {
+class BSTScatterTableBase {
 public:
     struct Entry {
-        uint32_t key;
-        SayOnceTimeStampStruct value;
-        Entry* next;
+        uint32_t Key;
+        SayOnceTimeStampStruct Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_4ea82291a2181d5a203713a4308bb5a7_>  // src: modding community (Buffout 4 PDB)
@@ -196,9 +196,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_lambda_4ea82291(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_4ea82291a2181d5a203713a4308bb5a7_: the work done on each entry (its type has no name in C++).
@@ -211,29 +211,29 @@ struct Work4ea82291 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void SayOnceTable::BSTScatterTableBase_ForEachImpl_lambda_4ea82291<Work4ea82291>(Work4ea82291& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_4ea82291<Work4ea82291>(Work4ea82291& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_4ea82291
@@ -242,46 +242,46 @@ void SayOnceTable::BSTScatterTableBase_ForEachImpl_lambda_4ea82291<Work4ea82291>
 namespace ns_BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct {
 struct BGSSaveGameBuffer {
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const void* form, unsigned int flags);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, unsigned int minSize);
 
 struct SaveFunctor {
-    BGSSaveGameBuffer** bufferSlot;
+    BGSSaveGameBuffer** apSaveGameBuffer;
 };
 
-struct ScatterEntry {
-    const void* key;
-    uint16_t values[4];
-    uint64_t occupied;
+struct BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct {
+    const void* Key;
+    uint16_t Value[4];
+    uint64_t pNext;
 };
 
-struct ScatterTable {
+struct BSTScatterTableBase {
     uint32_t unk00;
-    uint32_t count;
+    uint32_t uiSize;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pTerminator;
     uint64_t unk18;
-    ScatterEntry* entries;
+    BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* pTable;
 };
 
-static bool IsEmpty(const ScatterEntry* cur, const ScatterEntry* end) { return cur < end && cur->occupied == 0; }
+static bool IsEmpty(const BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* cur, const BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* end) { return cur < end && cur->pNext == 0; }
 
 // src: PC_PDB_2019 0x140ed0180
-void BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(const ScatterTable* table, const SaveFunctor* aFunctor)
+void BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(const BSTScatterTableBase* table, const SaveFunctor* aFunctor)
 {
-    ScatterEntry* it = 0;
-    ScatterEntry* scanEnd = 0;
-    ScatterEntry* end = 0;
+    BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* it = 0;
+    BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* scanEnd = 0;
+    BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* end = 0;
 
-    ScatterEntry* first = table->entries;
+    BSTScatterTableEntry_TESFaction_ptr_FriendshipFactionsStruct* first = table->pTable;
     if (first != 0)
     {
-        uint64_t n1 = table->count;
+        uint64_t n1 = table->uiSize;
         it = first;
         scanEnd = first + n1;
 
@@ -292,7 +292,7 @@ void BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(const ScatterTable
     end = 0;
     if (first != 0)
     {
-        uint64_t n2 = table->count;
+        uint64_t n2 = table->uiSize;
         end = first + n2;
     }
 
@@ -301,23 +301,23 @@ void BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(const ScatterTable
 
     do
     {
-        BGSSaveGameBuffer* buffer = *aFunctor->bufferSlot;
-        uint16_t* value = it->values;
-        BGSSaveGameBuffer_SaveFormID_TESForm(buffer, it->key, 0);
+        BGSSaveGameBuffer* buffer = *aFunctor->apSaveGameBuffer;
+        uint16_t* value = it->Value;
+        BGSSaveGameBuffer_SaveFormID_TESForm(buffer, it->Key, 0);
 
         uint64_t count = 4;
         do
         {
-            BGSSaveGameBuffer* current = *aFunctor->bufferSlot;
+            BGSSaveGameBuffer* current = *aFunctor->apSaveGameBuffer;
             uint16_t v = *value;
-            uint32_t newSize = current->size + 2;
-            if (newSize > current->capacity)
+            uint32_t newSize = current->iBufferPosition + 2;
+            if (newSize > current->iBufferSize)
                 BGSSaveGameBuffer_ExpandBuffer(current, newSize);
-            uint32_t offset = current->size;
-            uint8_t* data = current->data;
+            uint32_t offset = current->iBufferPosition;
+            uint8_t* data = current->Buffer;
             ++value;
             *(uint16_t*)(data + offset) = v;
-            current->size = newSize;
+            current->iBufferPosition = newSize;
         } while (--count != 0);
 
         for (;;)
@@ -325,7 +325,7 @@ void BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(const ScatterTable
             ++it;
             if (it >= scanEnd)
                 break;
-            if (it->occupied == 0)
+            if (it->pNext == 0)
                 continue;
             break;
         }
@@ -380,12 +380,12 @@ struct ArrayElementDeleter {
 
 // A hash table: factions to crime gold.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
-class CrimeGoldTable {
+class BSTScatterTableBase {
 public:
     struct Entry {
-        TESFaction* key;
-        CrimeGoldStruct value;
-        Entry* next;
+        TESFaction* Key;
+        CrimeGoldStruct Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_6b9492dc7005263e9b5b90d83ef81fbc_>  // src: modding community (Buffout 4 PDB)
@@ -393,9 +393,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_CrimeGoldStruct(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_6b9492dc7005263e9b5b90d83ef81fbc_: the work done on each faction (its type has no name in C++).
@@ -408,29 +408,29 @@ struct Work6b9492dc {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void CrimeGoldTable::BSTScatterTableBase_ForEachImpl_CrimeGoldStruct<Work6b9492dc>(Work6b9492dc& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_CrimeGoldStruct<Work6b9492dc>(Work6b9492dc& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_CrimeGoldStruct
@@ -443,12 +443,12 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_81a98a73 {
 // BSTHashMap.h, the handle after CommonLibF4 BSPointerHandle.h) until include/ has them.
 
 // A reference handle, copied through its copy constructor.
-class ReferenceHandle
+class BSPointerHandle_TESObjectREFR
 {
 public:
-    ReferenceHandle(const ReferenceHandle& other) : _handle(other._handle) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 
-    uint32_t _handle;
+    uint32_t iBits;
 };
 
 // True while an iterator is inside the entry array on an unused entry.
@@ -461,7 +461,7 @@ inline bool IsEmptySlot(const Entry* entry, const Entry* end)
 class EntryVisitor
 {
 public:
-    uint32_t PlayerCharacter_lambda_81a98a73_operator_call(uint32_t key, ReferenceHandle value) const;
+    uint32_t PlayerCharacter_lambda_81a98a73_operator_call(uint32_t key, BSPointerHandle_TESObjectREFR value) const;
 };
 
 class ScatterTable
@@ -470,7 +470,7 @@ public:
     struct Entry
     {
         uint32_t key;
-        ReferenceHandle value;
+        BSPointerHandle_TESObjectREFR value;
         Entry* next;
     };
 
@@ -542,29 +542,29 @@ struct Entry {
 
 static bool IsEmpty(const Entry* current, const Entry* limit) { return current < limit && current->field_10 == 0; }
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     uint64_t field_18;
-    Entry* entries;
+    Entry* pTable;
 
     Entry* end() const
     {
-        return entries ? entries + count : 0;
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Calls a function on each occupied entry until it returns something other than one.
-void BSTScatterTableBase_ForEachImpl_StolenItemValueStruct(Table* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_StolenItemValueStruct(BSTScatterTableBase* table, void* aFunctor)
 {
     Entry* current = 0;
     Entry* limit = 0;
-    if (table->entries) {
-        current = table->entries;
-        limit = table->entries + table->count;
+    if (table->pTable) {
+        current = table->pTable;
+        limit = table->pTable + table->uiSize;
         while (IsEmpty(current, limit))
             ++current;
     }
@@ -583,7 +583,7 @@ void BSTScatterTableBase_ForEachImpl_StolenItemValueStruct(Table* table, void* a
 // Opaque smart pointer to a Vats effect target; eight bytes of storage.  src: PDB 1.10.155
 struct VatsEffectTargetSmartPtr
 {
-    void* ptr;
+    void* pPtr;
 };
 
 // One slot in the VatsEffectTarget scatter table.  src: PDB 1.10.155
@@ -800,7 +800,7 @@ public:
     BSContainer::ForEachResult ForEachLoadedCell(const void* arFunctor, const NiPoint3& arLocation, float afDistance) const;
 };
 
-struct LocationCoord
+struct BSTPoint2_int_BSTPointDefaultOps_int
 {
     int x;
     int y;
@@ -808,7 +808,7 @@ struct LocationCoord
 
 struct Context
 {
-    LocationCoord* locationCoord;
+    BSTPoint2_int_BSTPointDefaultOps_int* locationCoord;
     const NiPoint3* arLocation;
     const float* afDistance;
     const void* arFunctor;
@@ -854,7 +854,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(const void* arFunctor, const N
     int xCoord = static_cast<int>(fx) >> 12;
     int yCoord = static_cast<int>(fy) >> 12;
 
-    LocationCoord locationCoord;
+    BSTPoint2_int_BSTPointDefaultOps_int locationCoord;
     locationCoord.x = xCoord;
     locationCoord.y = yCoord;
 
@@ -1092,7 +1092,7 @@ public:
     virtual ~BSHandleRefObject();
     virtual void DeleteThis();
 
-    volatile long refCount;     // 0x08
+    volatile long m_uiRefCount;     // 0x08
 };
 
 inline long AtomicDecrement(volatile long* v)
@@ -1110,33 +1110,33 @@ public:
     float fAge;                             // 0x224
 };
 
-struct SmartPtr
+struct NiPointer_Projectile
 {
-    Projectile* p;
+    Projectile* m_pObject;
 };
 
-bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
+bool ResolveHandle(const uint32_t* handle, NiPointer_Projectile& out);
 
 class FindReplacementSlotFunctor
 {
 public:
     BSContainer::ForEachResult operator()(const uint32_t& arhRune, uint32_t auiArrayIndex)
     {
-        SmartPtr sprune;
-        sprune.p = 0;
+        NiPointer_Projectile sprune;
+        sprune.m_pObject = 0;
         ResolveHandle(&arhRune, sprune);
-        if (!sprune.p)
+        if (!sprune.m_pObject)
         {
             uiReplacementIndex = auiArrayIndex;
             return BSContainer::kStop;
         }
-        if (!(fMaxAge >= sprune.p->fAge))
+        if (!(fMaxAge >= sprune.m_pObject->fAge))
         {
             uiReplacementIndex = auiArrayIndex;
-            fMaxAge = sprune.p->fAge;
+            fMaxAge = sprune.m_pObject->fAge;
         }
-        BSHandleRefObject* ref = &sprune.p->handleRef;
-        if ((AtomicDecrement(&ref->refCount) & 0x3ff) == 0)
+        BSHandleRefObject* ref = &sprune.m_pObject->handleRef;
+        if ((AtomicDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->DeleteThis();
         return BSContainer::kContinue;
     }
@@ -1151,19 +1151,19 @@ public:
     template <class F> void ForEachRune(F& aFunctor) const;
 
     char pad00[0x768];
-    uint32_t* runesData;    // 0x768
-    uint32_t runesCap;      // 0x770
+    uint32_t* RunesCast_pBuffer;    // 0x768
+    uint32_t RunesCast_iAllocSize;      // 0x770
     uint32_t padCap;
-    uint32_t runesSize;     // 0x778
+    uint32_t RunesCast_iSize;     // 0x778
 };
 
 // src: PC_PDB_2019 0x140ed0f00
 template <class F>
 void PlayerCharacter::ForEachRune(F& aFunctor) const
 {
-    for (uint32_t i = 0; i < runesSize; ++i)
+    for (uint32_t i = 0; i < RunesCast_iSize; ++i)
     {
-        if (aFunctor(runesData[i], i) != BSContainer::kContinue)
+        if (aFunctor(RunesCast_pBuffer[i], i) != BSContainer::kContinue)
             return;
     }
 }
@@ -1177,16 +1177,16 @@ template void PlayerCharacter::ForEachRune<FindReplacementSlotFunctor>(FindRepla
 // src: reasoned name (hash bucket lookup)
 
 struct HashEntry {
-    void* key;        // 0x00
-    void* value;      // 0x08
-    HashEntry* next;  // 0x10
+    void* Key;        // 0x00
+    void* Value;      // 0x08
+    HashEntry* pNext;  // 0x10
 };
 
 struct HashTable {
     uint32_t unk00;       // 0x00
-    uint32_t bucketCount; // 0x04
-    uint32_t unk08;       // 0x08
-    uint32_t unk0c;       // 0x0c
+    uint32_t uiSize; // 0x04
+    uint32_t uiFree;       // 0x08
+    uint32_t uiLastFree;       // 0x0c
     HashEntry* end;       // 0x10
 };
 
@@ -1194,20 +1194,20 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray
 {
     HashEntry* found = 0;
     if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->bucketCount - 1) & hash];
-        if (entry != 0 && entry->next != 0) {
+        HashEntry* entry = &buckets[(table->uiSize - 1) & hash];
+        if (entry != 0 && entry->pNext != 0) {
             void* wanted = *key;
             do {
-                if (entry->key == wanted) {
+                if (entry->Key == wanted) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry != 0 && entry != table->end);
         }
     }
     bool ok = found != 0;
     if (ok)
-        *out = found->value;
+        *out = found->Value;
     return ok;
 }

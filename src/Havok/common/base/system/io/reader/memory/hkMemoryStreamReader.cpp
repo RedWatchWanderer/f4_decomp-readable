@@ -68,19 +68,19 @@ int hkMemoryStreamReader_read(int64_t self,uint64_t buf,int nbytes)
 struct Buffer
 {
     char m_gap0[0x18];
-    int m_pos;
-    int m_end;
+    int m_bufCurrent;
+    int m_bufSize;
     int m_gap1;
-    unsigned char m_flag;
+    unsigned char m_hitEof;
 };
 
 int hkMemoryStreamReader_skip(Buffer* b, int n)
 {
-    int pos = b->m_pos;
-    int space = b->m_end - pos;
+    int pos = b->m_bufCurrent;
+    int space = b->m_bufSize - pos;
     int take = space < n ? space : n;
-    b->m_pos += take;
-    if (take == 0 && n != 0) b->m_flag = 1;
+    b->m_bufCurrent += take;
+    if (take == 0 && n != 0) b->m_hitEof = 1;
     return take;
 }
 
@@ -91,18 +91,18 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x24];
-    unsigned char m24; // +0x24
+    unsigned char m_hitEof; // +0x24
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
 Object2* hkMemoryStreamReader_isOk(Object* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = (apArg1->m24 == 0);
+    apArg2->m_bool = (apArg1->m_hitEof == 0);
     return apArg2;
 }
 
@@ -111,21 +111,21 @@ struct Stream
 {
     uint64_t unk00;
     uint64_t unk08;
-    const uint8_t* data;
-    int32_t position;
-    int32_t size;
+    const uint8_t* m_buf;
+    int32_t m_bufCurrent;
+    int32_t m_bufSize;
 };
 
 void hkMemUtil_memCpy(void* destination, const void* source, int32_t count);
 
 int32_t hkMemoryStreamReader_peek(Stream* stream, void* destination, int32_t requested)
 {
-    int32_t position = stream->position;
+    int32_t position = stream->m_bufCurrent;
     int32_t count = requested;
-    int32_t remaining = stream->size - position;
+    int32_t remaining = stream->m_bufSize - position;
     if (remaining < count)
         count = remaining;
-    hkMemUtil_memCpy(destination, stream->data + position, count);
+    hkMemUtil_memCpy(destination, stream->m_buf + position, count);
     return count;
 }
 
@@ -147,10 +147,10 @@ public:
 	virtual hkResult seek(int relOffset, SeekWhence whence);
 
 	const char* m_buf;  // 10
-	int m_current;      // 18
+	int m_bufCurrent;      // 18
 	int m_bufSize;      // 1C
 	int m_memType;          // 20
-	hkBool m_isEof;     // 24
+	hkBool m_hitEof;     // 24
 };
 
 // src: PC_PDB_2019 0x1419359f0
@@ -162,7 +162,7 @@ hkResult hkMemoryStreamReader::seek(int relOffset, SeekWhence whence)
 		absOffset = relOffset;
 		break;
 	case STREAM_CUR:
-		absOffset = m_current + relOffset;
+		absOffset = m_bufCurrent + relOffset;
 		break;
 	case STREAM_END:
 		absOffset = m_bufSize - relOffset;
@@ -176,8 +176,8 @@ hkResult hkMemoryStreamReader::seek(int relOffset, SeekWhence whence)
 		absOffset = m_bufSize;
 		result = HK_FAILURE;
 	}
-	m_current = absOffset;
-	m_isEof = false;
+	m_bufCurrent = absOffset;
+	m_hitEof = false;
 	return result;
 }
 
@@ -186,13 +186,13 @@ hkResult hkMemoryStreamReader::seek(int relOffset, SeekWhence whence)
 struct hkMemoryStreamReader_tell
 {
     uint8_t pad0[0x18];   // 0x00
-    int value;                // 0x18
+    int m_bufCurrent;                // 0x18
     int get() const;
 };
 
 int hkMemoryStreamReader_tell::get() const
 {
-    return value;
+    return m_bufCurrent;
 }
 
 // @f4 0x141935a70  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856

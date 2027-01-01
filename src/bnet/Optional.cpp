@@ -246,26 +246,26 @@ void bnet_Optional_bnet_Language_1_dtor(StandInStruct* obj)
 void bnet_impl_detail_FixedString_Append_char_128(void* self, const char* text);
 
 struct Vec {
-    char* first;
-    char* last;
-    char* end;
-    Vec() : first(0), last(0), end(0) {}
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
+    Vec() : _Myfirst(0), _Mylast(0), _Myend(0) {}
     ~Vec();
-    void clear() { last = first; }
+    void clear() { _Mylast = _Myfirst; }
 };
 
 struct FixedString128 {
-    Vec m_vec;
-    size_t m_len;
-    char m_buf[0x80];
+    Vec m_dynamicBuffer;
+    size_t m_length;
+    char m_buffer[0x80];
 
     void Clear() {
-        m_len = 0;
-        m_buf[0] = 0;
-        m_vec.clear();
+        m_length = 0;
+        m_buffer[0] = 0;
+        m_dynamicBuffer.clear();
     }
 
-    FixedString128(const char* text) : m_vec() {
+    FixedString128(const char* text) : m_dynamicBuffer() {
         Clear();
         bnet_impl_detail_FixedString_Append_char_128(this, text);
     }

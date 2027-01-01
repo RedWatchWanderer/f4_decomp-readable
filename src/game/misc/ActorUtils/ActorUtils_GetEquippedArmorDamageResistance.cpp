@@ -96,16 +96,16 @@ public:
     {
     public:
         uint8_t unk000[0x30];
-        BSTArray<ArmorDamageTypeEntry, BSTArrayHeapAllocator>* pDamageTypes; // 0x30
+        BSTArray<ArmorDamageTypeEntry, BSTArrayHeapAllocator>* pDamageTypesA; // 0x30
         uint8_t unk038[0x1c];
         uint16_t usRating; // 0x54
 
         template <class TFunctor>
         void ForEachDamageType(TFunctor& arFunctor) const
         {
-            if (pDamageTypes)
+            if (pDamageTypesA)
             {
-                for (BSTArrayConstIterator<ArmorDamageTypeEntry> iter = ArrayBegin(*pDamageTypes), iterEnd = ArrayEnd(*pDamageTypes);
+                for (BSTArrayConstIterator<ArmorDamageTypeEntry> iter = ArrayBegin(*pDamageTypesA), iterEnd = ArrayEnd(*pDamageTypesA);
                      iter != iterEnd; ++iter)
                 {
                     if (iter->pForm && iter->iValue && iter->pForm->cFormType == 0xc)
@@ -131,7 +131,7 @@ public:
     TBO_InstanceData* GetInstanceData(unsigned int auiIndex) const; // 0x1401a61f0
 
     TESBoundObject* pObject; // 0x00
-    void* pStackData; // 0x08
+    void* spStackData; // 0x08
 };
 
 // src: PC_PDB_2019 (class BGSInventoryList, size 0x80)

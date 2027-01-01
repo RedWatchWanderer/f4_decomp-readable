@@ -116,7 +116,7 @@ struct hknpConstraint {
 };
 struct hknpConstraintCinfo {
     hkRefPtr<hkpConstraintData> m_constraintData;
-    hknpBodyId m_bodyIdA, m_bodyIdB;
+    hknpBodyId m_bodyA, m_bodyB;
     unsigned char m_flags;
     hknpConstraintCinfo() : m_flags(0) {}
 };
@@ -245,8 +245,8 @@ hknpWorldSnapshot::hknpWorldSnapshot(const hknpWorld &world) {
     for (hknpConstraintManager::Iterator it(world.m_constraintManager); it.isValid(); it.next()) {
         const hknpConstraint &constraint = it.getConstraint();
         hknpConstraintCinfo &info = m_constraints.expandOne();
-        info.m_bodyIdA = constraint.m_bodyIdA;
-        info.m_bodyIdB = constraint.m_bodyIdB;
+        info.m_bodyA = constraint.m_bodyIdA;
+        info.m_bodyB = constraint.m_bodyIdB;
         info.m_constraintData = constraint.m_data;
         info.m_constraintData->addReference();
     }

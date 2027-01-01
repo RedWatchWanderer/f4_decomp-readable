@@ -253,17 +253,17 @@ public:
     enum { kMaxEntries = 6 };
 
     struct Node {
-        E entries[kMaxEntries];
-        Node* children[kMaxEntries + 1];
-        uint32_t entryCount;
+        E Entries[kMaxEntries];
+        Node* pNodes[kMaxEntries + 1];
+        uint32_t uiUsedEntries;
     };
 
-    BSTBTreePolicy() : entryCount(0), entryCapacity(kMaxEntries), root(0), freeNodes(0)
+    BSTBTreePolicy() : Map_uiActiveEntry(0), Map_uiAllocatedSize(kMaxEntries), Map_pRoot(0), Map_pAvailNodes(0)
     {
         Node* node = static_cast<Node*>(this->Allocate(NodeBytes));
-        node->entryCount = 0;
-        node->children[0] = 0;
-        root = node;
+        node->uiUsedEntries = 0;
+        node->pNodes[0] = 0;
+        Map_pRoot = node;
     }
     ~BSTBTreePolicy();
 
@@ -273,10 +273,10 @@ public:
     static void IterateNode(Node* node, SetForEachConstShimFunctor<PoweredBeforeLambda>& shim);
     static void IterateNode(Node* node, SetForEachConstShimFunctor<PoweredAfterLambda>& shim);
 
-    uint32_t entryCount;
-    uint32_t entryCapacity;
-    Node* root;
-    Node* freeNodes;
+    uint32_t Map_uiActiveEntry;
+    uint32_t Map_uiAllocatedSize;
+    Node* Map_pRoot;
+    Node* Map_pAvailNodes;
 };
 
 template <class K>
@@ -293,8 +293,8 @@ public:
     void ForEach(const F& functor) const
     {
         SetForEachConstShimFunctor<F> shim(functor);
-        if (kTree.root)
-            Iterate(kTree.root, shim);
+        if (kTree.Map_pRoot)
+            Iterate(kTree.Map_pRoot, shim);
     }
 
     static void Iterate(typename Policy::Node* node, SetForEachConstShimFunctor<PoweredBeforeLambda>& shim) { Policy::IterateNode(node, shim); }
@@ -501,18 +501,18 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         value->IncRefCount();
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -542,13 +542,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
   static bool GetSmartPointer(const H &handle, NiPointer<T> &out) throw() {
     if (handle.value) {
@@ -557,13 +557,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (out.ptr->m_uiRefCount >> 11) != index) {
+          (out.m_pObject->m_uiRefCount >> 11) != index) {
 
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 
@@ -646,15 +646,15 @@ void Workshop::RequestRepairCallback::operator()(char acButtonPressed) {
   RefManager::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
   NiPointer<TESObjectREFR> spRepairRef;
   RefManager::GetSmartPointer(hRepairRef, spRepairRef);
-  if (spRepairRef.ptr)
-    TaskQueueInterface_QueueRepairWorkshopObject(TaskQueueInterface_pInstance, *spRepairRef.ptr);
-  if (spworkshop.ptr && !PlayerCharacter_IsGodMode() && !Workshop_FreeBuild()) {
+  if (spRepairRef.m_pObject)
+    TaskQueueInterface_QueueRepairWorkshopObject(TaskQueueInterface_pInstance, *spRepairRef.m_pObject);
+  if (spworkshop.m_pObject && !PlayerCharacter_IsGodMode() && !Workshop_FreeBuild()) {
     BSScrapArray<UsedItem> useditemsA;
     ObjectRefHandle const sharedHandle(Workshop_hSharedWorkshopContainer);
     NiPointer<TESObjectREFR> spworkshopsharedcont;
     RefManager::GetSmartPointer(sharedHandle, spworkshopsharedcont);
-    BGSConstructibleObject_RefHasRequiredItems(pRecipe, *spworkshopsharedcont.ptr, &useditemsA, true);
-    nsWorkbenchUtils_GiveSpareChangeToPlayer(pRecipe->pRequiredItemA, &useditemsA, *spworkshop.ptr, true);
+    BGSConstructibleObject_RefHasRequiredItems(pRecipe, *spworkshopsharedcont.m_pObject, &useditemsA, true);
+    nsWorkbenchUtils_GiveSpareChangeToPlayer(pRecipe->pRequiredItemA, &useditemsA, *spworkshop.m_pObject, true);
     for (UsedItem &item : useditemsA) {
       const char *prefix;
       if (Workshop_bWorkshopShowItemsUsedMessage_uValue_str && (prefix = Workshop_sWorkshopItemsUsed_uValue_str) && *prefix) {
@@ -707,10 +707,10 @@ class TESForm
 public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    unsigned int GetFormID() const { return uiFormID; }
+    unsigned int GetFormID() const { return iFormID; }
 
     char cPad00[0x14];
-    unsigned int uiFormID;      // 14
+    unsigned int iFormID;      // 14
 };
 
 class TESObjectREFR : public TESForm
@@ -955,7 +955,7 @@ namespace PowerUtils
 
     struct AdjacencyVisitor
     {
-        const AdjacencyFunction* pFunction;
+        const AdjacencyFunction* arVisitor;
     };
 
     struct NoOpPreviousValueFunctor
@@ -992,36 +992,36 @@ namespace PowerUtils
 
         struct iterator
         {
-            iterator(entry_type* apData, unsigned int auiCapacity) : pEntry(0), pEnd(0)
+            iterator(entry_type* apData, unsigned int auiCapacity) : pCurr(0), pEnd(0)
             {
                 if (apData)
                 {
-                    pEntry = apData;
+                    pCurr = apData;
                     pEnd = apData + auiCapacity;
                     while (!Done())
-                        ++pEntry;
+                        ++pCurr;
                 }
             }
             iterator() {}
-            iterator(entry_type* apEntry) : pEntry(apEntry), pEnd(apEntry) {}
-            iterator(const iterator& arRhs) : pEntry(arRhs.pEntry), pEnd(arRhs.pEnd) {}
+            iterator(entry_type* apEntry) : pCurr(apEntry), pEnd(apEntry) {}
+            iterator(const iterator& arRhs) : pCurr(arRhs.pCurr), pEnd(arRhs.pEnd) {}
             iterator& operator=(const iterator& arRhs)
             {
-                pEntry = arRhs.pEntry;
+                pCurr = arRhs.pCurr;
                 pEnd = arRhs.pEnd;
                 return *this;
             }
-            bool Done() const { return pEntry >= pEnd || pEntry->pNext; }
+            bool Done() const { return pCurr >= pEnd || pCurr->pNext; }
             iterator& operator++()
             {
                 do
                 {
-                    ++pEntry;
-                } while (pEntry < pEnd && !pEntry->pNext);
+                    ++pCurr;
+                } while (pCurr < pEnd && !pCurr->pNext);
                 return *this;
             }
-            bool operator!=(const iterator& rhs) const { return pEntry != rhs.pEntry; }
-            entry_type* pEntry;
+            bool operator!=(const iterator& rhs) const { return pCurr != rhs.pCurr; }
+            entry_type* pCurr;
             entry_type* pEnd;
         };
 
@@ -1200,7 +1200,7 @@ using namespace PowerUtils;
 // @f4-second-body 0x14024a690
 AdjacencyTable::iterator AdjacencyTable::BSTScatterTableBase_RemoveAtImpl_BSTSet(const iterator& aIter)
 {
-    entry_type* pEntry = aIter.pEntry;
+    entry_type* pEntry = aIter.pCurr;
     if (pEntry)
     {
         entry_type* pNext = pEntry->GetNext();
@@ -1236,7 +1236,7 @@ AdjacencyTable::iterator AdjacencyTable::BSTScatterTableBase_RemoveAtImpl_BSTSet
             ++pEntry;
     }
     iterator kResult(aIter);
-    kResult.pEntry = pEntry;
+    kResult.pCurr = pEntry;
     return kResult;
 }
 
@@ -1334,10 +1334,10 @@ PowerGrid* PowerGrid::Split(TESObjectREFR* apNode0, TESObjectREFR* apNode1, BSSc
         {
             unsigned int uinodeID = 0;
             GridNode* padjacencySet = 0;
-            if (it.pEntry)
+            if (it.pCurr)
             {
-                uinodeID = it.pEntry->kKey;
-                padjacencySet = it.pEntry->kValue;
+                uinodeID = it.pCurr->kKey;
+                padjacencySet = it.pCurr->kValue;
             }
             TESForm* pForm = TESForm::GetFormByNumericID(uinodeID);
             if (pForm && rNodes.Find(static_cast<TESObjectREFR*>(pForm)) == (uint32_t)-1)

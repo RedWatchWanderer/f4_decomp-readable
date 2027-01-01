@@ -16,7 +16,7 @@ namespace BSSmallBlockAllocatorUtil
 struct BlockPage
 {
     char unk00[0x1a];
-    unsigned short usField;
+    unsigned short FreeElem;
 };
 struct Pool
 {
@@ -50,7 +50,7 @@ void* BSSmallBlockAllocator::AllocateFromPool(BSSmallBlockAllocatorUtil::Pool& a
     if ((&arPool.TotalFreeBlocks)[0])
     {
         pallocPage = (&arPool.pCurrAlloc)[0];
-        if (pallocPage == nullptr || !pallocPage->usField)
+        if (pallocPage == nullptr || !pallocPage->FreeElem)
             pallocPage = (&arPool.pPageList)[0];
     }
     else

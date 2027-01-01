@@ -589,7 +589,7 @@ struct hkDataClass_MemberInfo
     hkTypeManager::Type* m_type;
     const void* m_valuePtr;
 };
-struct hkDataClassCinfo
+struct hkDataClass_Cinfo
 {
     struct Member { const char* name; hkTypeManager::Type* type; const void* valuePtr; };
     const char* name;
@@ -600,7 +600,7 @@ struct hkDataClassCinfo
 class hkDataWorld : public hkReferencedObject
 {
 public:
-    virtual hkDataClassImpl* newClass(const hkDataClassCinfo& cinfo) = 0;   // slot 4
+    virtual hkDataClassImpl* newClass(const hkDataClass_Cinfo& cinfo) = 0;   // slot 4
     virtual void newObject() = 0;
     virtual void newArray() = 0;
     virtual void getType() = 0;
@@ -688,7 +688,7 @@ hkDataClassImpl* hkDataWorldDict::copyClassFromWorld(const char* name, const hkD
         return copied;
     }
     hkDataClass c = worldFrom.findClass(name);
-    hkDataClassCinfo cinfo;
+    hkDataClass_Cinfo cinfo;
     cinfo.name = c.getName();
     cinfo.version = c.getVersion();
     hkDataClass parent = c.getParent();
@@ -1711,7 +1711,7 @@ namespace ns_BasicArrayImplementation_char_dtor {
 
 struct hkDataWorld {
     uint8_t unk_00[0x18];
-    hkMemoryAllocator* allocator;
+    hkMemoryAllocator* m_allocator;
 };
 
 template <typename T>
@@ -1742,13 +1742,13 @@ class BasicArrayImplementation : public hkDataRefCounted {
 public:
     virtual ~BasicArrayImplementation();
 
-    hkArrayBase<T> m_array;
+    hkArrayBase<T> m_data;
     hkDataWorld* m_world;
 };
 
 template <>
 BasicArrayImplementation<char*>::~BasicArrayImplementation() {
-    m_array.clearAndDeallocate(*m_world->allocator);
+    m_data.clearAndDeallocate(*m_world->m_allocator);
 }
 }   // namespace ns_BasicArrayImplementation_char_dtor
 
@@ -2284,7 +2284,7 @@ public:
 // src: Reasoned layout from class lookup and allocation.
 struct ObjectTracker
 {
-    hkUlong m_worldId;
+    hkUlong m_allocator;
     hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_classes;
 
     hkDataClassImpl* findClass(const char* name) const

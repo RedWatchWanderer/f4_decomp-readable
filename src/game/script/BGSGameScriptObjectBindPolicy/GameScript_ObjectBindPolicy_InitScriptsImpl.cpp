@@ -524,13 +524,13 @@ public:
 
     IVirtualMachine* pVM;
     IVMObjectBindInterface* pBindInterface;
-    unsigned __int64 unk18;
+    unsigned __int64 kAttachedScriptsLock;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
     unsigned __int64 unk30;
-    unsigned __int64 unk38;
+    unsigned __int64 kAttachedScripts_pTerminator;
     unsigned __int64 unk40;
-    unsigned __int64 unk48;
+    unsigned __int64 kAttachedScripts_pTable;
 };
 
 } // namespace BSScript

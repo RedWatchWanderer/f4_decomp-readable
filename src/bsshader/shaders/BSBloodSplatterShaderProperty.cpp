@@ -28,8 +28,8 @@ class BSBloodSplatterShaderProperty : public BSShaderProperty {
 public:
     void CopyMembers(BSBloodSplatterShaderProperty* apDest, NiCloningProcess& arProcess);
 
-    NiPointer<NiSourceTexture> spBloodTextures[3];
-    uint32_t uiTextureType;
+    NiPointer<NiSourceTexture> spTexture[3];
+    uint32_t eTextureClampMode;
 };
 
 // src: PC_PDB_2019 0x1428326d0
@@ -37,8 +37,8 @@ void BSBloodSplatterShaderProperty::CopyMembers(BSBloodSplatterShaderProperty* p
 {
     BSShaderProperty::CopyMembers(pDest, arCloneData);
     for (int i = 0; i < 3; ++i)
-        pDest->spBloodTextures[i] = spBloodTextures[i];
-    pDest->uiTextureType = uiTextureType;
+        pDest->spTexture[i] = spTexture[i];
+    pDest->eTextureClampMode = eTextureClampMode;
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_CopyMembers
 
@@ -83,12 +83,12 @@ unsigned int BSBloodSplatterShaderProperty_QShader(const BSBloodSplatterShaderPr
 // src: modding community (BSRenderPass: its pass-group byte at +0x4C)
 struct BloodSplatterRenderPass {
     uint8_t unk00[0x4c];
-    uint8_t passGroup;  // 4C
+    uint8_t eAccumulationHint;  // 4C
 };
 
 // src: modding community (BSShaderProperty::RenderPassArray, the property's render-pass list)
 struct BloodSplatterPassList {
-    void* head;  // 00
+    void* pPassList;  // 00
 };
 
 class BSShader;
@@ -102,17 +102,17 @@ BloodSplatterRenderPass* BSShaderProperty_RenderPassArray_Add(BloodSplatterPassL
 struct BloodSplatterShaderPropertyView {
     void* vtable;
     void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    uint32_t unk28;
-    uint32_t lastRenderPassState;     // 2C
-    void* unk30;
-    BloodSplatterPassList renderPasses;  // 38
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    uint32_t fAlpha;
+    uint32_t iLastRenderPassState;     // 2C
+    void* ulFlags;
+    BloodSplatterPassList kRenderPassList;  // 38
+    void* kDebugRenderPassList;
+    void* pFadeNode;
+    void* pEffectData;
+    void* pMaterial;
     void* unk60;
     void* unk68;
     void* unk70;
@@ -125,14 +125,14 @@ struct BloodSplatterShaderPropertyView {
 BloodSplatterPassList* GetRenderPasses(BloodSplatterShaderPropertyView* property, void* geometry, uint32_t renderMode, void* accumulator)
 {
     uint32_t state = renderMode << 8;
-    if (property->lastRenderPassState != state) {
-        BSShaderProperty_RenderPassArray_Clear(&property->renderPasses);
-        BloodSplatterRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&property->renderPasses, BSBloodSplatterShader_pInstance, property, geometry,
+    if (property->iLastRenderPassState != state) {
+        BSShaderProperty_RenderPassArray_Clear(&property->kRenderPassList);
+        BloodSplatterRenderPass* pass = BSShaderProperty_RenderPassArray_Add(&property->kRenderPassList, BSBloodSplatterShader_pInstance, property, geometry,
                                                       property->unk80 != 0, false, 0, 0, 0, 0);
-        pass->passGroup = 0x13;
-        property->lastRenderPassState = state;
+        pass->eAccumulationHint = 0x13;
+        property->iLastRenderPassState = state;
     }
-    return &property->renderPasses;
+    return &property->kRenderPassList;
 }
 
 // @f4 0x142832910  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:158
@@ -146,7 +146,7 @@ struct ForEachVisitor {
 
 struct BSBloodSplatterShaderProperty {
     char unknown[0x70];
-    BloodSplatterTexture* textures[3];
+    BloodSplatterTexture* spTexture[3];
 
     int ForEachTexture(ForEachVisitor* visitor);
 };
@@ -154,7 +154,7 @@ struct BSBloodSplatterShaderProperty {
 int BSBloodSplatterShaderProperty::ForEachTexture(ForEachVisitor* arVisitor)
 {
     unsigned i = 0;
-    BloodSplatterTexture* const* texture = textures;
+    BloodSplatterTexture* const* texture = spTexture;
     int ires;
     do {
         ires = arVisitor->Visit(*texture);
@@ -179,9 +179,9 @@ void BSBloodSplatterShaderProperty_LoadTexture(uint64_t self, uint64_t auiIndex,
 // @f4 0x1428329b0  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:190
 namespace ns_BSBloodSplatterShaderProperty_SetFadeSourceRecurse {
 struct Type;extern Type BSBloodSplatterShaderProperty_ms_RTTI;struct Object;struct Node;
-struct Property{virtual void slot0();virtual void DeleteThis();virtual Type* GetType();unsigned long long unk008; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088;void* value;};
-struct Object{virtual void slot0();virtual void DeleteThis();virtual Type* GetType();virtual void slot3();virtual Node* AsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual Object* AsGeometry();unsigned long long unk008; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088; unsigned long long unk090; unsigned long long unk098; unsigned long long unk0a0; unsigned long long unk0a8; unsigned long long unk0b0; unsigned long long unk0b8; unsigned long long unk0c0; unsigned long long unk0c8; unsigned long long unk0d0; unsigned long long unk0d8; unsigned long long unk0e0; unsigned long long unk0e8; unsigned long long unk0f0; unsigned long long unk0f8; unsigned long long unk100; unsigned long long unk108; unsigned long long unk110; unsigned long long unk118; unsigned long long unk120; unsigned long long unk128; unsigned long long unk130;Property* property;};
-struct Node{unsigned long long unk000; unsigned long long unk008; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088; unsigned long long unk090; unsigned long long unk098; unsigned long long unk0a0; unsigned long long unk0a8; unsigned long long unk0b0; unsigned long long unk0b8; unsigned long long unk0c0; unsigned long long unk0c8; unsigned long long unk0d0; unsigned long long unk0d8; unsigned long long unk0e0; unsigned long long unk0e8; unsigned long long unk0f0; unsigned long long unk0f8; unsigned long long unk100; unsigned long long unk108; unsigned long long unk110; unsigned long long unk118; unsigned long long unk120;Object** children;unsigned short capacity,count;};
+struct Property{virtual void slot0();virtual void DeleteThis();virtual Type* GetType();unsigned long long unk008; unsigned long long m_kName; unsigned long long m_spControllers; unsigned long long pExtra; unsigned long long unk028; unsigned long long ulFlags; unsigned long long kRenderPassList; unsigned long long kDebugRenderPassList; unsigned long long pFadeNode; unsigned long long pEffectData; unsigned long long pMaterial; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088;void* value;};
+struct Object{virtual void slot0();virtual void DeleteThis();virtual Type* GetType();virtual void slot3();virtual Node* AsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual Object* AsGeometry();unsigned long long unk008; unsigned long long m_kName; unsigned long long m_spControllers; unsigned long long pExtra; unsigned long long m_pkParent; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088; unsigned long long unk090; unsigned long long unk098; unsigned long long unk0a0; unsigned long long unk0a8; unsigned long long unk0b0; unsigned long long unk0b8; unsigned long long unk0c0; unsigned long long unk0c8; unsigned long long unk0d0; unsigned long long unk0d8; unsigned long long unk0e0; unsigned long long unk0e8; unsigned long long unk0f0; unsigned long long unk0f8; unsigned long long m_spCollisionObject; unsigned long long m_uFlags; unsigned long long uiUserData; unsigned long long unk118; unsigned long long unk120; unsigned long long unk128; unsigned long long unk130;Property* property;};
+struct Node{unsigned long long unk000; unsigned long long unk008; unsigned long long m_kName; unsigned long long m_spControllers; unsigned long long pExtra; unsigned long long m_pkParent; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088; unsigned long long unk090; unsigned long long unk098; unsigned long long unk0a0; unsigned long long unk0a8; unsigned long long unk0b0; unsigned long long unk0b8; unsigned long long unk0c0; unsigned long long unk0c8; unsigned long long unk0d0; unsigned long long unk0d8; unsigned long long unk0e0; unsigned long long unk0e8; unsigned long long unk0f0; unsigned long long unk0f8; unsigned long long m_spCollisionObject; unsigned long long m_uFlags; unsigned long long uiUserData; unsigned long long unk118; unsigned long long unk120;Object** m_kChildren_m_pBase;unsigned short m_kChildren_m_usMaxSize,m_kChildren_m_usSize;};
 void BSBloodSplatterShaderProperty_SetFadeSourceRecurse(Object* apObject,void* apfAlphaSource){
  if(!apObject)return;
  if(apObject->AsGeometry()){
@@ -189,7 +189,7 @@ void BSBloodSplatterShaderProperty_SetFadeSourceRecurse(Object* apObject,void* a
   if(pproperty&&pproperty->GetType()==&BSBloodSplatterShaderProperty_ms_RTTI)pproperty->value=apfAlphaSource;
  }else{
   Node* pnode=apObject->AsNode();
-  if(pnode){unsigned uicount=pnode->count;for(unsigned i=0;i<uicount;++i){Object* pchild=pnode->children[i];if(pchild)BSBloodSplatterShaderProperty_SetFadeSourceRecurse(pchild,apfAlphaSource);}}
+  if(pnode){unsigned uicount=pnode->m_kChildren_m_usSize;for(unsigned i=0;i<uicount;++i){Object* pchild=pnode->m_kChildren_m_pBase[i];if(pchild)BSBloodSplatterShaderProperty_SetFadeSourceRecurse(pchild,apfAlphaSource);}}
  }
 }
 }   // namespace ns_BSBloodSplatterShaderProperty_SetFadeSourceRecurse
@@ -219,16 +219,16 @@ void* BSBloodSplatterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t ulFlags;
+    uint64_t kRenderPassList;
+    uint64_t kDebugRenderPassList;
+    uint64_t pFadeNode;
+    uint64_t pEffectData;
+    uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
     void* unk70;
@@ -276,10 +276,10 @@ void* BSBloodSplatterShaderProperty::BSBloodSplatterShaderProperty_QTexture(uint
 // @f4 0x142832b10  bsshader/shaders/BSBloodSplatterShaderProperty.h:99
 struct Obj {
     char m_pad_0x0[0x90];
-    void* m_value;
+    void* pfFadeAlpha;
 };
 
-void BSBloodSplatterShaderProperty_SetAlphaSource(Obj* self, void* pfAlphaSource) { self->m_value = pfAlphaSource; }
+void BSBloodSplatterShaderProperty_SetAlphaSource(Obj* self, void* pfAlphaSource) { self->pfFadeAlpha = pfAlphaSource; }
 
 // @f4 0x142b4bca0  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:22
 struct TypeRegistration;

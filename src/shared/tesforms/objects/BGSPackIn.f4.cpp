@@ -99,7 +99,7 @@ struct TESFile {
 };
 
 struct ScrapBufferHolder {
-    void* buffer;
+    void* pPtr;
 };
 
 struct ScopedTag {
@@ -215,7 +215,7 @@ bool BGSPackIn_Load(ChunkHandler* object, TESFile* file)
             ScopedTag tag;
             ScrapBufferHolder holder;
             MemoryManager_AutoScrapBuffer_ctor_uint64(&holder, file->m_actualChunkSize, 8);
-            void* buffer = holder.buffer;
+            void* buffer = holder.pPtr;
             TESFile_GetChunkData_uint(file, buffer, file->m_actualChunkSize);
             object->SetFormEditorID(buffer);
             MemoryManager_AutoScrapBuffer_dtor(&holder);

@@ -113,8 +113,8 @@ public:
 
     const char* pData;              // 00
     char        pad08[0x14];        // 08
-    UInt32      Flags;              // 1c
-    UInt32      Length;             // 20
+    UInt32      HashFlags;              // 1c
+    UInt32      Size;             // 20
 };
 
 class ASStringNodeHolder
@@ -142,12 +142,12 @@ int ASConstString::LocaleCompare_CaseCheck(const char* pstr, UPInt len, bool cas
     if (len == UPInt(-1))
         len = strlen(pstr);
 
-    UInt32 charLen = pNode->Length;
-    if (!(pNode->Flags & ASStringNode::Flag_CharLengthKnown))
+    UInt32 charLen = pNode->Size;
+    if (!(pNode->HashFlags & ASStringNode::Flag_CharLengthKnown))
     {
         UInt32 knownLen = (UInt32)UTF8Util::GetLength(pNode->pData, charLen);
         if (knownLen == charLen)
-            pNode->Flags |= ASStringNode::Flag_CharLengthKnown;
+            pNode->HashFlags |= ASStringNode::Flag_CharLengthKnown;
         charLen = knownLen;
     }
 
@@ -159,7 +159,7 @@ int ASConstString::LocaleCompare_CaseCheck(const char* pstr, UPInt len, bool cas
     wchar_t* pw1 = (wlen1 >= LocaleStackBufSize) ? (wchar_t*)Scaleform_Memory_pGlobalHeap->Alloc(wlen1 * 2 + 2, 0) : buf1;
     wchar_t* pw2 = (len >= LocaleStackBufSize) ? (wchar_t*)Scaleform_Memory_pGlobalHeap->Alloc(len * 2 + 2, 0) : buf2;
 
-    UTF8Util::DecodeString(pw1, pNode->pData, pNode->Length);
+    UTF8Util::DecodeString(pw1, pNode->pData, pNode->Size);
     UTF8Util::DecodeString(pw2, pstr, len);
 
     int result = caseSensitive ? wcscoll(pw1, pw2) : _wcsicoll(pw1, pw2);

@@ -34,7 +34,7 @@ public:
 
     void addTimerCommand(const char* name)
     {
-        if (m_end < m_capacityMinusCommandSize) {
+        if (m_end < m_capacityMinus16) {
             TimerCommand* command = reinterpret_cast<TimerCommand*>(m_end);
             command->m_name = name;
             command->m_time = static_cast<hkUint32>(__rdtsc());
@@ -52,7 +52,7 @@ private:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusCommandSize;
+    char* m_capacityMinus16;
 };
 
 
@@ -79,7 +79,7 @@ class hkbGeneratorOutput
 public:
     hkQsTransformf& getWorldFromModel()
     {
-        return *reinterpret_cast<hkQsTransformf*>(reinterpret_cast<char*>(m_tracks) + m_tracks->m_worldFromModel.m_dataOffset);
+        return *reinterpret_cast<hkQsTransformf*>(reinterpret_cast<char*>(m_tracks) + m_tracks->m_trackHeaders.m_dataOffset);
     }
 
 private:
@@ -98,7 +98,7 @@ private:
     };
     struct Tracks {
         __declspec(align(16)) MasterHeader m_masterHeader;
-        __declspec(align(16)) TrackHeader m_worldFromModel;
+        __declspec(align(16)) TrackHeader m_trackHeaders;
     };
 
     Tracks* m_tracks;
@@ -126,13 +126,13 @@ protected:
 private:
     hkBool m_tweenPosition;
     hkBool m_tweenRotation;
-    hkBool m_useTargetRotation;
-    float m_startTime;
+    hkBool m_useTweenDuration;
+    float m_tweenDuration;
     hkVector4f m_targetPosition;
     hkQuaternionf m_targetRotation;
     float m_duration;
-    hkQsTransformf m_initialWorldFromModel;
-    float m_elapsedTime;
+    hkQsTransformf m_startTransform;
+    float m_time;
 };
 
 // src: PC_PDB_2019 0x141f764b0
@@ -140,17 +140,17 @@ void BSTweenerModifier::modify(const hkbContext&, hkbGeneratorOutput& inOut)
 {
     hkMonitorStream::getInstance().addTimerCommand("TtBSTweenerModifier");
 
-    const float fraction = m_duration == 0.0f ? 0.0f : hkMath::clamp(m_elapsedTime / m_duration, 0.0f, 1.0f);
+    const float fraction = m_duration == 0.0f ? 0.0f : hkMath::clamp(m_time / m_duration, 0.0f, 1.0f);
     if (m_tweenPosition) {
         hkSimdFloat32 positionFraction;
         positionFraction.m_real = _mm_set1_ps(fraction);
         hkVector4f position;
-        position.setInterpolate(m_initialWorldFromModel.getTranslation(), m_targetPosition, positionFraction);
+        position.setInterpolate(m_startTransform.getTranslation(), m_targetPosition, positionFraction);
         inOut.getWorldFromModel().setTranslation(position);
     }
     if (m_tweenRotation) {
         hkQuaternionf currentRotation;
-        InterpolateRotation(m_initialWorldFromModel.getRotation(), m_targetRotation, fraction, currentRotation);
+        InterpolateRotation(m_startTransform.getRotation(), m_targetRotation, fraction, currentRotation);
         inOut.getWorldFromModel().setRotation(currentRotation);
     }
 

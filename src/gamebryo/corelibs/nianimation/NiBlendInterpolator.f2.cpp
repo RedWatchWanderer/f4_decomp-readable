@@ -17,38 +17,38 @@ struct InterpArrayItem { char data[0x20]; };
 bool NiInterpolator_IsEqual(void* self, void* other);
 bool NiBlendInterpolator_InterpArrayItem_IsEqual(InterpArrayItem* a, InterpArrayItem* b);
 
-struct Blend
+struct NiBlendInterpolator
 {
     char pad00[0x18];
-    uint8_t b18;                    // 0x18
-    uint8_t count;                  // 0x19
-    uint8_t b1a;                    // 0x1a
-    uint8_t b1b;                    // 0x1b
-    uint8_t b1c;                    // 0x1c
-    uint8_t b1d;                    // 0x1d
+    uint8_t m_uFlags;                    // 0x18
+    uint8_t m_ucArraySize;                  // 0x19
+    uint8_t m_ucInterpCount;                    // 0x1a
+    uint8_t m_ucSingleIdx;                    // 0x1b
+    uint8_t m_cHighPriority;                    // 0x1c
+    uint8_t m_cNextHighPriority;                    // 0x1d
     char pad1e[2];
-    InterpArrayItem* items;          // 0x20
-    NiObject* object;     // 0x28
-    float f30;                      // 0x30
-    float f34;                      // 0x34
+    InterpArrayItem* m_pkInterpArray;          // 0x20
+    NiObject* m_pkSingleInterpolator;     // 0x28
+    float m_fWeightThreshold;                      // 0x30
+    float m_fSingleTime;                      // 0x34
 
-    bool NiBlendInterpolator_IsEqual(Blend* other);
+    bool NiBlendInterpolator_IsEqual(NiBlendInterpolator* other);
 };
 
-bool Blend::NiBlendInterpolator_IsEqual(Blend* pkObject)
+bool NiBlendInterpolator::NiBlendInterpolator_IsEqual(NiBlendInterpolator* pkObject)
 {
     if (!NiInterpolator_IsEqual(this, pkObject))
         return false;
-    if (count != pkObject->count)
+    if (m_ucArraySize != pkObject->m_ucArraySize)
         return false;
-    for (uint8_t us = 0; us < count; ++us)
+    for (uint8_t us = 0; us < m_ucArraySize; ++us)
     {
-        if (!NiBlendInterpolator_InterpArrayItem_IsEqual(&items[us], &pkObject->items[us]))
+        if (!NiBlendInterpolator_InterpArrayItem_IsEqual(&m_pkInterpArray[us], &pkObject->m_pkInterpArray[us]))
             return false;
     }
-    if (b18 == pkObject->b18 && f30 == pkObject->f30 && b1a == pkObject->b1a && b1b == pkObject->b1b
-        && (!object || object->IsEqual(pkObject->object)) && object == pkObject->object
-        && f34 == pkObject->f34 && b1c == pkObject->b1c && b1d == pkObject->b1d)
+    if (m_uFlags == pkObject->m_uFlags && m_fWeightThreshold == pkObject->m_fWeightThreshold && m_ucInterpCount == pkObject->m_ucInterpCount && m_ucSingleIdx == pkObject->m_ucSingleIdx
+        && (!m_pkSingleInterpolator || m_pkSingleInterpolator->IsEqual(pkObject->m_pkSingleInterpolator)) && m_pkSingleInterpolator == pkObject->m_pkSingleInterpolator
+        && m_fSingleTime == pkObject->m_fSingleTime && m_cHighPriority == pkObject->m_cHighPriority && m_cNextHighPriority == pkObject->m_cNextHighPriority)
     {
         return true;
     }
@@ -59,100 +59,100 @@ bool Blend::NiBlendInterpolator_IsEqual(Blend* pkObject)
 // @f4 0x141c2a4c0  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:339
 
 struct BlendItem {
-  void *interpolator;
-  float weight, normalizedWeight;
-  signed char priority;
-  float easeSpinner, updateTime;
+  void *m_spInterpolator;
+  float m_fWeight, m_fNormalizedWeight;
+  signed char m_cPriority;
+  float m_fEaseSpinner, m_fUpdateTime;
 };
 
 struct BlendInterpolator {
   void *vtable;
-  unsigned referenceCount;
+  unsigned m_uiRefCount;
   void *interpolationState;
-  unsigned char flags, capacity, count, singleIndex;
-  signed char highPriority, nextPriority;
-  BlendItem *items;
-  void *singleInterpolator;
-  float threshold, singleTime;
-  float highSum, nextSum, highEase;
+  unsigned char m_uFlags, m_ucArraySize, m_ucInterpCount, m_ucSingleIdx;
+  signed char m_cHighPriority, m_cNextHighPriority;
+  BlendItem *m_pkInterpArray;
+  void *m_pkSingleInterpolator;
+  float m_fWeightThreshold, m_fSingleTime;
+  float m_fHighSumOfWeights, m_fNextHighSumOfWeights, m_fHighEaseSpinner;
 };
 
 extern void NiBlendInterpolator_ComputeNormalizedWeightsFor2(BlendInterpolator *blend);
 
 void NiBlendInterpolator_ComputeNormalizedWeights(BlendInterpolator *blend) {
-  if (!(blend->flags & 4))
+  if (!(blend->m_uFlags & 4))
     return;
-  blend->flags &= ~4;
-  if (blend->count == 1) {
-    blend->items[blend->singleIndex].normalizedWeight = 1.0f;
+  blend->m_uFlags &= ~4;
+  if (blend->m_ucInterpCount == 1) {
+    blend->m_pkInterpArray[blend->m_ucSingleIdx].m_fNormalizedWeight = 1.0f;
     return;
   }
-  if (blend->count == 2) {
+  if (blend->m_ucInterpCount == 2) {
     NiBlendInterpolator_ComputeNormalizedWeightsFor2(blend);
     return;
   }
-  if (blend->highSum == -FLT_MAX) {
-    blend->highSum = 0.0f;
-    blend->nextSum = 0.0f;
-    blend->highEase = 0.0f;
-    for (unsigned char i = 0; i < blend->capacity; ++i) {
-      BlendItem &item = blend->items[i];
-      if (!item.interpolator)
+  if (blend->m_fHighSumOfWeights == -FLT_MAX) {
+    blend->m_fHighSumOfWeights = 0.0f;
+    blend->m_fNextHighSumOfWeights = 0.0f;
+    blend->m_fHighEaseSpinner = 0.0f;
+    for (unsigned char i = 0; i < blend->m_ucArraySize; ++i) {
+      BlendItem &item = blend->m_pkInterpArray[i];
+      if (!item.m_spInterpolator)
         continue;
-      float fRealWeight = item.weight * item.easeSpinner;
-      if (item.priority == blend->highPriority) {
-        blend->highSum += fRealWeight;
-        if (item.easeSpinner > blend->highEase)
-          blend->highEase = item.easeSpinner;
-      } else if (item.priority == blend->nextPriority) {
-        blend->nextSum += fRealWeight;
+      float fRealWeight = item.m_fWeight * item.m_fEaseSpinner;
+      if (item.m_cPriority == blend->m_cHighPriority) {
+        blend->m_fHighSumOfWeights += fRealWeight;
+        if (item.m_fEaseSpinner > blend->m_fHighEaseSpinner)
+          blend->m_fHighEaseSpinner = item.m_fEaseSpinner;
+      } else if (item.m_cPriority == blend->m_cNextHighPriority) {
+        blend->m_fNextHighSumOfWeights += fRealWeight;
       }
     }
   }
-  float fOneMinusHighEaseSpinner = 1.0f - blend->highEase;
-  float fTotalSumOfWeights = blend->highEase * blend->highSum + fOneMinusHighEaseSpinner * blend->nextSum;
+  float fOneMinusHighEaseSpinner = 1.0f - blend->m_fHighEaseSpinner;
+  float fTotalSumOfWeights = blend->m_fHighEaseSpinner * blend->m_fHighSumOfWeights + fOneMinusHighEaseSpinner * blend->m_fNextHighSumOfWeights;
   float inverse = fTotalSumOfWeights > 0.0f ? 1.0f / fTotalSumOfWeights : 0.0f;
-  for (unsigned char i = 0; i < blend->capacity; ++i) {
-    BlendItem &item = blend->items[i];
-    if (!item.interpolator)
+  for (unsigned char i = 0; i < blend->m_ucArraySize; ++i) {
+    BlendItem &item = blend->m_pkInterpArray[i];
+    if (!item.m_spInterpolator)
       continue;
-    if (item.priority == blend->highPriority)
-      item.normalizedWeight = item.weight * blend->highEase * item.easeSpinner * inverse;
-    else if (item.priority == blend->nextPriority)
-      item.normalizedWeight = fOneMinusHighEaseSpinner * item.weight * item.easeSpinner * inverse;
+    if (item.m_cPriority == blend->m_cHighPriority)
+      item.m_fNormalizedWeight = item.m_fWeight * blend->m_fHighEaseSpinner * item.m_fEaseSpinner * inverse;
+    else if (item.m_cPriority == blend->m_cNextHighPriority)
+      item.m_fNormalizedWeight = fOneMinusHighEaseSpinner * item.m_fWeight * item.m_fEaseSpinner * inverse;
     else
-      item.normalizedWeight = 0.0f;
+      item.m_fNormalizedWeight = 0.0f;
   }
-  if (blend->threshold > 0.0f) {
+  if (blend->m_fWeightThreshold > 0.0f) {
     float fSumOfNormalizedWeights = 0.0f;
-    for (unsigned char i = 0; i < blend->capacity; ++i) {
-      BlendItem &item = blend->items[i];
-      if (item.interpolator && item.normalizedWeight != 0.0f) {
-        if (item.normalizedWeight < blend->threshold)
-          item.normalizedWeight = 0.0f;
-        fSumOfNormalizedWeights += item.normalizedWeight;
+    for (unsigned char i = 0; i < blend->m_ucArraySize; ++i) {
+      BlendItem &item = blend->m_pkInterpArray[i];
+      if (item.m_spInterpolator && item.m_fNormalizedWeight != 0.0f) {
+        if (item.m_fNormalizedWeight < blend->m_fWeightThreshold)
+          item.m_fNormalizedWeight = 0.0f;
+        fSumOfNormalizedWeights += item.m_fNormalizedWeight;
       }
     }
     if (fSumOfNormalizedWeights != 1.0f) {
       float scale = fSumOfNormalizedWeights > 0.0f ? 1.0f / fSumOfNormalizedWeights : 0.0f;
-      for (unsigned char i = 0; i < blend->capacity; ++i) {
-        BlendItem &item = blend->items[i];
-        if (item.normalizedWeight != 0.0f)
-          item.normalizedWeight *= scale;
+      for (unsigned char i = 0; i < blend->m_ucArraySize; ++i) {
+        BlendItem &item = blend->m_pkInterpArray[i];
+        if (item.m_fNormalizedWeight != 0.0f)
+          item.m_fNormalizedWeight *= scale;
       }
     }
   }
-  if (blend->flags & 2) {
+  if (blend->m_uFlags & 2) {
     unsigned char ucHighIndex = 0xff;
     float maximum = -1.0f;
-    for (unsigned char i = 0; i < blend->capacity; ++i) {
-      if (blend->items[i].normalizedWeight > maximum) {
+    for (unsigned char i = 0; i < blend->m_ucArraySize; ++i) {
+      if (blend->m_pkInterpArray[i].m_fNormalizedWeight > maximum) {
         ucHighIndex = i;
-        maximum = blend->items[i].normalizedWeight;
+        maximum = blend->m_pkInterpArray[i].m_fNormalizedWeight;
       }
-      blend->items[i].normalizedWeight = 0.0f;
+      blend->m_pkInterpArray[i].m_fNormalizedWeight = 0.0f;
     }
-    blend->items[ucHighIndex].normalizedWeight = 1.0f;
+    blend->m_pkInterpArray[ucHighIndex].m_fNormalizedWeight = 1.0f;
   }
 }
 
@@ -319,7 +319,7 @@ void NiInterpolator_GetActiveTimeRange(Interp* interp, float* a, float* b, int f
 
 struct InterpArrayItem
 {
-    Interp* interp;         // 0x00
+    Interp* m_spInterpolator;         // 0x00
     char pad[0x18];
 };
 
@@ -337,7 +337,7 @@ struct NiBlendInterpolator
     {
         if (m_ucInterpCount == 1 && i == m_ucSingleIdx)
             return m_pkSingleInterpolator;
-        return m_pkInterpArray[i].interp;
+        return m_pkInterpArray[i].m_spInterpolator;
     }
 
     void NiBlendInterpolator_GetActiveTimeRangeImpl(float& start, float& end);

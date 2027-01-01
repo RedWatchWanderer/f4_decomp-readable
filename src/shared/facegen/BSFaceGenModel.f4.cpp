@@ -50,7 +50,7 @@ struct TriEntryQueue
 {
     void* pHead;   // 0x00
     void* pTail;   // 0x08
-    void* pLock;   // 0x10
+    void* ppTail;   // 0x10
 };
 
 void BSResource_EntryQueue_Push_TRI(TriEntryQueue* apQueue, BSResource::EntryBase* apEntry);   // BSResource::EntryQueue<...>::Push
@@ -168,22 +168,22 @@ class BSTSmartPointer
 public:
     ~BSTSmartPointer()
     {
-        T* pObj = pObject;
+        T* pObj = pPtr;
         if (pObj && _InterlockedDecrement(&pObj->uiRefCount) == 0)
             delete pObj;
     }
 
     void Reset()
     {
-        T* pObj = pObject;
+        T* pObj = pPtr;
         if (pObj) {
-            pObject = 0;
+            pPtr = 0;
             if (_InterlockedDecrement(&pObj->uiRefCount) == 0)
                 delete pObj;
         }
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // src: PC_PDB_2019 (BSFaceGenModelMeshData; refcount first, from BSIntrusiveRefCounted)
@@ -371,7 +371,7 @@ public:
 
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pkExtra;
+    NiExtraDataContainer* pExtra;
 };
 
 
@@ -858,7 +858,7 @@ class BSFixedString
 public:
     BSFixedString(const char* text);
     ~BSFixedString();
-    void* data;
+    void* pData;
 };
 
 extern uint8_t BSFaceGenModelExtraData_sTag[];

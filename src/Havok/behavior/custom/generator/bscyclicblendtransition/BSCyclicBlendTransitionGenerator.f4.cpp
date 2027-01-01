@@ -12,7 +12,7 @@ namespace ns_BSCyclicBlendTransitionGenerator_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x141f63c80 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
+class hkFinishLoadedObjectFlag { public: int m_finishing; };
 
 class hkbNode
 {
@@ -39,22 +39,22 @@ public:
     hkbGeneratorPartitionInfo m50;   // 50
 };
 
-struct hkArray_hkbBlenderGenerator_hkContainerHeapAlloc_a858
+struct hkArray_hkbBlenderGenerator_ptr
 {
-    hkArray_hkbBlenderGenerator_hkContainerHeapAlloc_a858() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkbBlenderGenerator_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_short_hkContainerHeapAllocator
+struct hkArray_short
 {
-    hkArray_short_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkEnum_enum_BSCyclicBlendTransitionGenerator_Cur_7faa
@@ -78,8 +78,8 @@ public:
     float m_fBlendParameter;   // D8
     float m_fTransitionDuration;   // DC
     uint8_t m_eBlendCurve[0x8];   // E0 hkEnum<enum hkbBlendCurveUtils::BlendCurve,signed char>
-    hkArray_hkbBlenderGenerator_hkContainerHeapAlloc_a858 m_pTransitionBlenderGeneratorsA;   // E8 hkArray<hkbBlenderGenerator *,hkContainerHeapAllocator>
-    hkArray_short_hkContainerHeapAllocator m_sortedChildren;   // F8 hkArray<short,hkContainerHeapAllocator>
+    hkArray_hkbBlenderGenerator_ptr m_pTransitionBlenderGeneratorsA;   // E8 hkArray<hkbBlenderGenerator *,hkContainerHeapAllocator>
+    hkArray_short m_sortedChildren;   // F8 hkArray<short,hkContainerHeapAllocator>
     hkbGeneratorOutput* m_pTempOutput;   // 108
     hkEnum_enum_BSCyclicBlendTransitionGenerator_Cur_7faa m_currentMode;   // 110 hkEnum<enum BSCyclicBlendTransitionGenerator::CurrentBlendMode,signed char>
 };
@@ -87,7 +87,7 @@ public:
 BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator(hkFinishLoadedObjectFlag aFlag)
     : hkbGenerator(aFlag), m_pTransitionBlenderGeneratorsA(), m_sortedChildren(), m_pTempOutput(0), m_currentMode()
 {
-    if (aFlag.unk00) {
+    if (aFlag.m_finishing) {
         *(uint8_t*)((uint8_t*)this + 0x43) = (uint8_t)0x10;
     }
 }
@@ -172,7 +172,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 class hkbNode : public hkbBindable {

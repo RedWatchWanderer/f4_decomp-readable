@@ -83,14 +83,14 @@ private:
 
     hkArray<BoneInfluence> m_boneInfluences;
     hkArray<hkUint16> m_boneInfluenceStartPerVertex;
-    hkArray<hkUint16> m_transformSubset;
-    hkArray<hkMatrix4f> m_inverseBindPose;
+    hkArray<hkUint16> m_boneFromSkinMeshTransforms;
+    hkArray<hkMatrix4f> m_usedBoneGroupIds;
     hkBool m_skinPositions;
     hkBool m_skinNormals;
     hkBool m_skinTangents;
-    hkBool m_skinBitangents;
-    unsigned int m_inputBufferIdx;
-    unsigned int m_outputBufferIdx;
+    hkBool m_skinBiTangents;
+    unsigned int m_inputBufferIndex;
+    unsigned int m_outputBufferIndex;
     unsigned int m_transformSetIndex;
     hkUint16 m_startVertex;
     hkUint16 m_endVertex;
@@ -106,20 +106,20 @@ void hclSkinOperator::getBufferUsage(hclBufferUsageTracker& tracker) const
         if (influenceCount == 0)
             continue;
         if (m_skinPositions) {
-            tracker.flagVertexRead(m_inputBufferIdx, vertex, hclBufferUsage::POSITION);
-            tracker.flagVertexWritten(m_outputBufferIdx, vertex, hclBufferUsage::POSITION);
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::POSITION);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::POSITION);
         }
         if (m_skinNormals) {
-            tracker.flagVertexRead(m_inputBufferIdx, vertex, hclBufferUsage::NORMAL);
-            tracker.flagVertexWritten(m_outputBufferIdx, vertex, hclBufferUsage::NORMAL);
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::NORMAL);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::NORMAL);
         }
         if (m_skinTangents) {
-            tracker.flagVertexRead(m_inputBufferIdx, vertex, hclBufferUsage::TANGENT);
-            tracker.flagVertexWritten(m_outputBufferIdx, vertex, hclBufferUsage::TANGENT);
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::TANGENT);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::TANGENT);
         }
-        if (m_skinBitangents) {
-            tracker.flagVertexRead(m_inputBufferIdx, vertex, hclBufferUsage::BITANGENT);
-            tracker.flagVertexWritten(m_outputBufferIdx, vertex, hclBufferUsage::BITANGENT);
+        if (m_skinBiTangents) {
+            tracker.flagVertexRead(m_inputBufferIndex, vertex, hclBufferUsage::BITANGENT);
+            tracker.flagVertexWritten(m_outputBufferIndex, vertex, hclBufferUsage::BITANGENT);
         }
     }
 }
@@ -220,8 +220,8 @@ public:
 // src: reasoned (one vertex channel of a cloth buffer, 24 bytes)
 struct hclVectorBuffer
 {
-    void* m_vectors;
-    int m_numVectors;
+    void* m_bufferStart;
+    int m_numElements;
     hkUint8 m_stride;
     hkUint32 m_flags;   // bit 0: SIMD-aligned vectors
 };
@@ -321,10 +321,10 @@ void hclSkinOperator::executeCpu<DualQuaternionSkinning>(hclSkinningParameters& 
         stream.m_end = reinterpret_cast<char*>(h + 1);
     }
 
-    const bool skinPositions = m_skinPositions && bufferIn.m_positions.m_vectors && bufferOut.m_positions.m_vectors;
-    const bool skinNormals = m_skinNormals && bufferIn.m_normals.m_vectors && bufferOut.m_normals.m_vectors;
-    const bool skinTangents = m_skinTangents && bufferIn.m_tangents.m_vectors && bufferOut.m_tangents.m_vectors;
-    const bool skinBiTangents = m_skinBiTangents && bufferIn.m_biTangents.m_vectors && bufferOut.m_biTangents.m_vectors;
+    const bool skinPositions = m_skinPositions && bufferIn.m_positions.m_bufferStart && bufferOut.m_positions.m_bufferStart;
+    const bool skinNormals = m_skinNormals && bufferIn.m_normals.m_bufferStart && bufferOut.m_normals.m_bufferStart;
+    const bool skinTangents = m_skinTangents && bufferIn.m_tangents.m_bufferStart && bufferOut.m_tangents.m_bufferStart;
+    const bool skinBiTangents = m_skinBiTangents && bufferIn.m_biTangents.m_bufferStart && bufferOut.m_biTangents.m_bufferStart;
 
     const bool simdPositions = (bufferIn.m_positions.m_flags & 1) && (bufferOut.m_positions.m_flags & 1);
     const bool simdNormals = (bufferIn.m_normals.m_flags & 1) && (bufferOut.m_normals.m_flags & 1);
@@ -340,28 +340,28 @@ void hclSkinOperator::executeCpu<DualQuaternionSkinning>(hclSkinningParameters& 
         const hkUint32 startVertex = m_startVertex;
         hclBuffer& buffer = parameters.m_bufferIn;
         hclBuffer_operator_assign(&buffer, bufferIn);
-        buffer.m_positions.m_vectors = static_cast<char*>(bufferIn.m_positions.m_vectors) + bufferIn.m_positions.m_stride * startVertex;
-        buffer.m_normals.m_vectors = static_cast<char*>(bufferIn.m_normals.m_vectors) + bufferIn.m_normals.m_stride * startVertex;
-        buffer.m_tangents.m_vectors = static_cast<char*>(bufferIn.m_tangents.m_vectors) + bufferIn.m_tangents.m_stride * startVertex;
-        buffer.m_biTangents.m_vectors = static_cast<char*>(bufferIn.m_biTangents.m_vectors) + bufferIn.m_biTangents.m_stride * startVertex;
-        buffer.m_positions.m_numVectors = numVertices;
-        buffer.m_normals.m_numVectors = numVertices;
-        buffer.m_tangents.m_numVectors = numVertices;
-        buffer.m_biTangents.m_numVectors = numVertices;
+        buffer.m_positions.m_bufferStart = static_cast<char*>(bufferIn.m_positions.m_bufferStart) + bufferIn.m_positions.m_stride * startVertex;
+        buffer.m_normals.m_bufferStart = static_cast<char*>(bufferIn.m_normals.m_bufferStart) + bufferIn.m_normals.m_stride * startVertex;
+        buffer.m_tangents.m_bufferStart = static_cast<char*>(bufferIn.m_tangents.m_bufferStart) + bufferIn.m_tangents.m_stride * startVertex;
+        buffer.m_biTangents.m_bufferStart = static_cast<char*>(bufferIn.m_biTangents.m_bufferStart) + bufferIn.m_biTangents.m_stride * startVertex;
+        buffer.m_positions.m_numElements = numVertices;
+        buffer.m_normals.m_numElements = numVertices;
+        buffer.m_tangents.m_numElements = numVertices;
+        buffer.m_biTangents.m_numElements = numVertices;
     }
 
     {
         const hkUint32 startVertex = m_startVertex;
         hclBuffer& buffer = parameters.m_bufferOut;
         hclBuffer_operator_assign(&buffer, bufferOut);
-        buffer.m_positions.m_vectors = static_cast<char*>(bufferOut.m_positions.m_vectors) + bufferOut.m_positions.m_stride * startVertex;
-        buffer.m_normals.m_vectors = static_cast<char*>(bufferOut.m_normals.m_vectors) + bufferOut.m_normals.m_stride * startVertex;
-        buffer.m_tangents.m_vectors = static_cast<char*>(bufferOut.m_tangents.m_vectors) + bufferOut.m_tangents.m_stride * startVertex;
-        buffer.m_biTangents.m_vectors = static_cast<char*>(bufferOut.m_biTangents.m_vectors) + bufferOut.m_biTangents.m_stride * startVertex;
-        buffer.m_positions.m_numVectors = numVertices;
-        buffer.m_normals.m_numVectors = numVertices;
-        buffer.m_tangents.m_numVectors = numVertices;
-        buffer.m_biTangents.m_numVectors = numVertices;
+        buffer.m_positions.m_bufferStart = static_cast<char*>(bufferOut.m_positions.m_bufferStart) + bufferOut.m_positions.m_stride * startVertex;
+        buffer.m_normals.m_bufferStart = static_cast<char*>(bufferOut.m_normals.m_bufferStart) + bufferOut.m_normals.m_stride * startVertex;
+        buffer.m_tangents.m_bufferStart = static_cast<char*>(bufferOut.m_tangents.m_bufferStart) + bufferOut.m_tangents.m_stride * startVertex;
+        buffer.m_biTangents.m_bufferStart = static_cast<char*>(bufferOut.m_biTangents.m_bufferStart) + bufferOut.m_biTangents.m_stride * startVertex;
+        buffer.m_positions.m_numElements = numVertices;
+        buffer.m_normals.m_numElements = numVertices;
+        buffer.m_tangents.m_numElements = numVertices;
+        buffer.m_biTangents.m_numElements = numVertices;
     }
 
     // Q14: the stream combinations are chained through named flags (the game tests the positions+normals flag as a
@@ -473,8 +473,8 @@ public:
 // src: reasoned (one vertex channel of a cloth buffer, 24 bytes)
 struct hclVectorBuffer
 {
-    void* m_vectors;
-    int m_numVectors;
+    void* m_bufferStart;
+    int m_numElements;
     hkUint8 m_stride;
     hkUint32 m_flags;   // bit 0: SIMD-aligned vectors
 };
@@ -574,10 +574,10 @@ void hclSkinOperator::executeCpu<LinearBlendSkinning>(hclSkinningParameters& par
         stream.m_end = reinterpret_cast<char*>(h + 1);
     }
 
-    const bool skinPositions = m_skinPositions && bufferIn.m_positions.m_vectors && bufferOut.m_positions.m_vectors;
-    const bool skinNormals = m_skinNormals && bufferIn.m_normals.m_vectors && bufferOut.m_normals.m_vectors;
-    const bool skinTangents = m_skinTangents && bufferIn.m_tangents.m_vectors && bufferOut.m_tangents.m_vectors;
-    const bool skinBiTangents = m_skinBiTangents && bufferIn.m_biTangents.m_vectors && bufferOut.m_biTangents.m_vectors;
+    const bool skinPositions = m_skinPositions && bufferIn.m_positions.m_bufferStart && bufferOut.m_positions.m_bufferStart;
+    const bool skinNormals = m_skinNormals && bufferIn.m_normals.m_bufferStart && bufferOut.m_normals.m_bufferStart;
+    const bool skinTangents = m_skinTangents && bufferIn.m_tangents.m_bufferStart && bufferOut.m_tangents.m_bufferStart;
+    const bool skinBiTangents = m_skinBiTangents && bufferIn.m_biTangents.m_bufferStart && bufferOut.m_biTangents.m_bufferStart;
 
     const bool simdPositions = (bufferIn.m_positions.m_flags & 1) && (bufferOut.m_positions.m_flags & 1);
     const bool simdNormals = (bufferIn.m_normals.m_flags & 1) && (bufferOut.m_normals.m_flags & 1);
@@ -593,28 +593,28 @@ void hclSkinOperator::executeCpu<LinearBlendSkinning>(hclSkinningParameters& par
         const hkUint32 startVertex = m_startVertex;
         hclBuffer& buffer = parameters.m_bufferIn;
         hclBuffer_operator_assign(&buffer, bufferIn);
-        buffer.m_positions.m_vectors = static_cast<char*>(bufferIn.m_positions.m_vectors) + bufferIn.m_positions.m_stride * startVertex;
-        buffer.m_normals.m_vectors = static_cast<char*>(bufferIn.m_normals.m_vectors) + bufferIn.m_normals.m_stride * startVertex;
-        buffer.m_tangents.m_vectors = static_cast<char*>(bufferIn.m_tangents.m_vectors) + bufferIn.m_tangents.m_stride * startVertex;
-        buffer.m_biTangents.m_vectors = static_cast<char*>(bufferIn.m_biTangents.m_vectors) + bufferIn.m_biTangents.m_stride * startVertex;
-        buffer.m_positions.m_numVectors = numVertices;
-        buffer.m_normals.m_numVectors = numVertices;
-        buffer.m_tangents.m_numVectors = numVertices;
-        buffer.m_biTangents.m_numVectors = numVertices;
+        buffer.m_positions.m_bufferStart = static_cast<char*>(bufferIn.m_positions.m_bufferStart) + bufferIn.m_positions.m_stride * startVertex;
+        buffer.m_normals.m_bufferStart = static_cast<char*>(bufferIn.m_normals.m_bufferStart) + bufferIn.m_normals.m_stride * startVertex;
+        buffer.m_tangents.m_bufferStart = static_cast<char*>(bufferIn.m_tangents.m_bufferStart) + bufferIn.m_tangents.m_stride * startVertex;
+        buffer.m_biTangents.m_bufferStart = static_cast<char*>(bufferIn.m_biTangents.m_bufferStart) + bufferIn.m_biTangents.m_stride * startVertex;
+        buffer.m_positions.m_numElements = numVertices;
+        buffer.m_normals.m_numElements = numVertices;
+        buffer.m_tangents.m_numElements = numVertices;
+        buffer.m_biTangents.m_numElements = numVertices;
     }
 
     {
         const hkUint32 startVertex = m_startVertex;
         hclBuffer& buffer = parameters.m_bufferOut;
         hclBuffer_operator_assign(&buffer, bufferOut);
-        buffer.m_positions.m_vectors = static_cast<char*>(bufferOut.m_positions.m_vectors) + bufferOut.m_positions.m_stride * startVertex;
-        buffer.m_normals.m_vectors = static_cast<char*>(bufferOut.m_normals.m_vectors) + bufferOut.m_normals.m_stride * startVertex;
-        buffer.m_tangents.m_vectors = static_cast<char*>(bufferOut.m_tangents.m_vectors) + bufferOut.m_tangents.m_stride * startVertex;
-        buffer.m_biTangents.m_vectors = static_cast<char*>(bufferOut.m_biTangents.m_vectors) + bufferOut.m_biTangents.m_stride * startVertex;
-        buffer.m_positions.m_numVectors = numVertices;
-        buffer.m_normals.m_numVectors = numVertices;
-        buffer.m_tangents.m_numVectors = numVertices;
-        buffer.m_biTangents.m_numVectors = numVertices;
+        buffer.m_positions.m_bufferStart = static_cast<char*>(bufferOut.m_positions.m_bufferStart) + bufferOut.m_positions.m_stride * startVertex;
+        buffer.m_normals.m_bufferStart = static_cast<char*>(bufferOut.m_normals.m_bufferStart) + bufferOut.m_normals.m_stride * startVertex;
+        buffer.m_tangents.m_bufferStart = static_cast<char*>(bufferOut.m_tangents.m_bufferStart) + bufferOut.m_tangents.m_stride * startVertex;
+        buffer.m_biTangents.m_bufferStart = static_cast<char*>(bufferOut.m_biTangents.m_bufferStart) + bufferOut.m_biTangents.m_stride * startVertex;
+        buffer.m_positions.m_numElements = numVertices;
+        buffer.m_normals.m_numElements = numVertices;
+        buffer.m_tangents.m_numElements = numVertices;
+        buffer.m_biTangents.m_numElements = numVertices;
     }
 
     // Q14: the stream combinations are chained through named flags (the game tests the positions+normals flag as a
@@ -710,7 +710,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
 
 struct hkLifoAllocator {
     uint64_t unk00[2];
-    int32_t m_maxAllocSize;
+    int32_t m_slabSize;
     uint32_t pad14;
     uint8_t* m_cur;
     uint8_t* m_end;
@@ -727,7 +727,7 @@ hclDualQuaternion* hkAllocateStack_hclDualQuaternion(int n) {
     int bytes = ((n * (int)sizeof(hclDualQuaternion)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+    if (bytes <= r->m_stack.m_slabSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
         return (hclDualQuaternion*)cur;
     }
@@ -741,26 +741,26 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // memory router TLS slot
 
-struct Stack
+struct hkLifoAllocator
 {
     char pad00[0x10];
-    int limit;                  // 0x10
+    int m_slabSize;                  // 0x10
     int pad14;
-    char* top;                  // 0x18
+    char* m_cur;                  // 0x18
     char pad20[0x08];
-    char* base;                 // 0x28
+    char* m_firstNonLifoEnd;                 // 0x28
 };
 
-void hkLifoAllocator_slowBlockFree(Stack* stack, void* block, int size);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int size);
 
 void hkDeallocateStack_hclDualQuaternion(char* ptr, int n)
 {
     int size = (n * 32 + 0x7f) & 0xffffff80;
-    Stack* stack = (Stack*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (size + 0xf) & 0xfffffff0;
-    if (size <= stack->limit && ptr + aligned == stack->top && stack->base != ptr)
+    if (size <= stack->m_slabSize && ptr + aligned == stack->m_cur && stack->m_firstNonLifoEnd != ptr)
     {
-        stack->top = ptr;
+        stack->m_cur = ptr;
         return;
     }
     hkLifoAllocator_slowBlockFree(stack, ptr, aligned);
@@ -955,23 +955,23 @@ hclSkinningParameters* hclSkinningParameters_ctor(hclSkinningParameters* apThis)
 
 // @f4 0x141e5ee60  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclDualQuaternion_hkContainerHeapAllocator_dtor {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclDualQuaternion {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclDualQuaternion_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hclDualQuaternion_hkContainerHeapAllocator_dtor(hkArray_hclDualQuaternion* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 32);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hclDualQuaternion_hkContainerHeapAllocator_dtor
 
@@ -1008,23 +1008,23 @@ extern "C" void hkLifoAllocator_slowBlockFree(ScrapHeap* heap, void* block, uint
 
 // A two-buffer block: a scrap-heap array and, when it outgrows the heap, a
 // large array from the main allocator.  src: reasoned name
-struct ScrapBuffer
+struct hkLocalArray_hkMatrix4f
 {
-    void* m_pLarge;        // 0x00
-    uint32_t m_uiSize;     // 0x08
-    uint32_t m_uiCapacity; // 0x0c (bit 31: no large array)
-    void* m_pScrap;        // 0x10
-    uint32_t m_uiCount;    // 0x18
+    void* m_data;        // 0x00
+    uint32_t m_size;     // 0x08
+    uint32_t m_capacityAndFlags; // 0x0c (bit 31: no large array)
+    void* m_localMemory;        // 0x10
+    uint32_t m_initialCapacity;    // 0x18
 };
 
 // src: reasoned name — returns both arrays and resets the block to empty.
-void ScrapBuffer_Release(ScrapBuffer* self)
+void ScrapBuffer_Release(hkLocalArray_hkMatrix4f* self)
 {
-    void* pScrap = self->m_pScrap;
-    if (pScrap == self->m_pLarge)
-        self->m_uiSize = 0;
+    void* pScrap = self->m_localMemory;
+    if (pScrap == self->m_data)
+        self->m_size = 0;
 
-    int32_t size = (self->m_uiCount * 64 + 0x7f) & ~0x7f;
+    int32_t size = (self->m_initialCapacity * 64 + 0x7f) & ~0x7f;
 
     ScrapHeap* heap = (ScrapHeap*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t aligned = (size + 0xf) & ~0xf;
@@ -1039,13 +1039,13 @@ void ScrapBuffer_Release(ScrapBuffer* self)
         heap->m_pBump = pScrap;
     }
 
-    self->m_uiSize = 0;
+    self->m_size = 0;
 
-    if ((int32_t)self->m_uiCapacity >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->m_pLarge, (uint32_t)((uint64_t)(self->m_uiCapacity & 0x3fffffff) * 64));
+    if ((int32_t)self->m_capacityAndFlags >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->m_data, (uint32_t)((uint64_t)(self->m_capacityAndFlags & 0x3fffffff) * 64));
 
-    self->m_pLarge = 0;
-    self->m_uiCapacity = 0x80000000;
+    self->m_data = 0;
+    self->m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkLocalArray_hkMatrix4f_dtor
 
@@ -1083,58 +1083,58 @@ void hclSkinningParameters::hclSkinningParameters_dtor()
 
 // @f4 0x141e5f080
 namespace ns_hclBuffer_operator_assign {
-struct Cls {
+struct hclBuffer {
     uint8_t unk00[0x10];
-    uint64_t unk10;
+    uint64_t m_positions_m_bufferStart;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_triangles_m_bufferStart;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_normals_m_bufferStart;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t m_tangents_m_bufferStart;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
+    uint64_t m_biTangents_m_bufferStart;
     uint64_t unk70;
     uint64_t unk78;
-    __m128 unk80;
-    __m128 unk90;
-    __m128 unk_a0;
-    __m128 unk_b0;
-    __m128 unk_c0;
-    __m128 unk_d0;
-    __m128 unk_e0;
-    __m128 unk_f0;
-    uint32_t unk100;
+    __m128 m_worldFromMesh_m_col0;
+    __m128 m_worldFromMesh_m_col1;
+    __m128 m_worldFromMesh_m_col2;
+    __m128 m_worldFromMesh_m_col3;
+    __m128 m_meshFromWorld_m_col0;
+    __m128 m_meshFromWorld_m_col1;
+    __m128 m_meshFromWorld_m_col2;
+    __m128 m_meshFromWorld_m_col3;
+    uint32_t m_currentShadowIndex;
 };
 
-extern "C" Cls* hclBuffer_operator_assign(Cls* self, const Cls* other)
+extern "C" hclBuffer* hclBuffer_operator_assign(hclBuffer* self, const hclBuffer* other)
 {
-    self->unk10 = other->unk10;
+    self->m_positions_m_bufferStart = other->m_positions_m_bufferStart;
     self->unk18 = other->unk18;
     self->unk20 = other->unk20;
-    self->unk28 = other->unk28;
+    self->m_triangles_m_bufferStart = other->m_triangles_m_bufferStart;
     self->unk30 = other->unk30;
-    self->unk38 = other->unk38;
+    self->m_normals_m_bufferStart = other->m_normals_m_bufferStart;
     self->unk40 = other->unk40;
     self->unk48 = other->unk48;
-    self->unk50 = other->unk50;
+    self->m_tangents_m_bufferStart = other->m_tangents_m_bufferStart;
     self->unk58 = other->unk58;
     self->unk60 = other->unk60;
-    self->unk68 = other->unk68;
+    self->m_biTangents_m_bufferStart = other->m_biTangents_m_bufferStart;
     self->unk70 = other->unk70;
     self->unk78 = other->unk78;
-    self->unk80 = other->unk80;
-    self->unk90 = other->unk90;
-    self->unk_a0 = other->unk_a0;
-    self->unk_b0 = other->unk_b0;
-    self->unk_c0 = other->unk_c0;
-    self->unk_d0 = other->unk_d0;
-    self->unk_e0 = other->unk_e0;
-    self->unk_f0 = other->unk_f0;
-    self->unk100 = other->unk100;
+    self->m_worldFromMesh_m_col0 = other->m_worldFromMesh_m_col0;
+    self->m_worldFromMesh_m_col1 = other->m_worldFromMesh_m_col1;
+    self->m_worldFromMesh_m_col2 = other->m_worldFromMesh_m_col2;
+    self->m_worldFromMesh_m_col3 = other->m_worldFromMesh_m_col3;
+    self->m_meshFromWorld_m_col0 = other->m_meshFromWorld_m_col0;
+    self->m_meshFromWorld_m_col1 = other->m_meshFromWorld_m_col1;
+    self->m_meshFromWorld_m_col2 = other->m_meshFromWorld_m_col2;
+    self->m_meshFromWorld_m_col3 = other->m_meshFromWorld_m_col3;
+    self->m_currentShadowIndex = other->m_currentShadowIndex;
     return self;
 }
 }   // namespace ns_hclBuffer_operator_assign
@@ -1217,18 +1217,18 @@ struct Allocator {
     virtual void bufFree(void*, int);
 };
 struct Array {
-    Element* data;
-    int count;
-    int capacity;
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
 void Array::hkArrayBase_hclDualQuaternion_clearAndDeallocate(Allocator& allocator) {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        allocator.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 
 // @f4 0x141e5f230  Havok/cloth/cloth/operator/skin/hclSkinOperator.cxx:588
@@ -1570,17 +1570,17 @@ struct hclBuffer
 struct Object2
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    int m18; // +0x18
+    void* m_positions_m_bufferStart; // +0x10
+    int m_positions_m_numElements; // +0x18
     uint8_t pad1c[0x1c];
-    void* m38; // +0x38
-    int m40; // +0x40
+    void* m_normals_m_bufferStart; // +0x38
+    int m_normals_m_numElements; // +0x40
     uint8_t pad44[0xc];
-    void* m50; // +0x50
-    int m58; // +0x58
+    void* m_tangents_m_bufferStart; // +0x50
+    int m_tangents_m_numElements; // +0x58
     uint8_t pad5c[0xc];
-    void* m68; // +0x68
-    int m70; // +0x70
+    void* m_biTangents_m_bufferStart; // +0x68
+    int m_biTangents_m_numElements; // +0x70
 };
 
 void hclBuffer_operator_assign(void*, void*, int, void*);
@@ -1588,36 +1588,36 @@ void hclBuffer_operator_assign(void*, void*, int, void*);
 void hclBufferUtils_clampBuffer(hclBuffer* original, unsigned int startElement, unsigned int numVertices, Object2* bufferInOut)
 {
     hclBuffer_operator_assign(bufferInOut, original, numVertices, bufferInOut);
-    bufferInOut->m10 = ((uint8_t*)original->m_positions_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_positions_m_stride * startElement)));
-    bufferInOut->m38 = ((uint8_t*)original->m_normals_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_normals_m_stride * startElement)));
-    bufferInOut->m50 = ((uint8_t*)original->m_tangents_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_tangents_m_stride * startElement)));
+    bufferInOut->m_positions_m_bufferStart = ((uint8_t*)original->m_positions_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_positions_m_stride * startElement)));
+    bufferInOut->m_normals_m_bufferStart = ((uint8_t*)original->m_normals_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_normals_m_stride * startElement)));
+    bufferInOut->m_tangents_m_bufferStart = ((uint8_t*)original->m_tangents_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_tangents_m_stride * startElement)));
     void* value3 = (uint8_t*)original->m_biTangents_m_bufferStart + ((unsigned __int64)(unsigned int)(original->m_biTangents_m_stride * startElement));
-    bufferInOut->m18 = numVertices;
-    bufferInOut->m40 = numVertices;
-    bufferInOut->m58 = numVertices;
-    bufferInOut->m70 = numVertices;
-    bufferInOut->m68 = value3;
+    bufferInOut->m_positions_m_numElements = numVertices;
+    bufferInOut->m_normals_m_numElements = numVertices;
+    bufferInOut->m_tangents_m_numElements = numVertices;
+    bufferInOut->m_biTangents_m_numElements = numVertices;
+    bufferInOut->m_biTangents_m_bufferStart = value3;
 }
 }   // namespace ns_hclBufferUtils_clampBuffer
 
 // @f4 0x141e5fb70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclDualQuaternion_hkContainerHeapAllocator_clearAndDeallocate {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclDualQuaternion {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclDualQuaternion_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hclDualQuaternion_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hclDualQuaternion* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 32);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hclDualQuaternion_hkContainerHeapAllocator_clearAndDeallocate

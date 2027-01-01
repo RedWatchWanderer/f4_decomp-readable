@@ -165,11 +165,11 @@ extern char hkContainerHeapAllocator_s_alloc;
 extern void hkArrayUtil_reserveMore(void*, void*, int);
 
 // A Havok array of pointers: data, size, and the capacity with its flag bits.
-struct Array
+struct hkArray_hkaAnimationControlListener_ptr
 {
     void* m_data;
     int m_size;
-    int m_capacity;
+    int m_capacityAndFlags;
 };
 
 // The listener owner: its listener array at +0x40.
@@ -184,7 +184,7 @@ struct hkaAnimationControl
     void* m_floatTrackWeights_m_data;
     void* unk30;
     hkaAnimationBinding* m_binding;
-    Array m_listeners;  // 40
+    hkArray_hkaAnimationControlListener_ptr m_listeners;  // 40
     float m_motionTrackWeight;    // 50
     void addAnimationControlListener(hkaAnimationControlListener* listener);
 };
@@ -192,8 +192,8 @@ struct hkaAnimationControl
 // Appends a listener pointer to the owner's array, growing it by one step first when it is full.
 void hkaAnimationControl::addAnimationControlListener(hkaAnimationControlListener* listener)
 {
-    Array& a = m_listeners;
-    int n = a.m_capacity & 0x3fffffff;
+    hkArray_hkaAnimationControlListener_ptr& a = m_listeners;
+    int n = a.m_capacityAndFlags & 0x3fffffff;
     if (a.m_size == n)
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &a, 8);
     ((void**)a.m_data)[a.m_size] = listener;
@@ -508,7 +508,7 @@ class hkaAnimationBinding
 {
 public:
     void* m_vtable;                     // 0x00
-    int m_referenceCount;               // 0x08
+    int m_memSizeAndRefCount;               // 0x08
     int m_pad0c;                        // 0x0c
     void* m_pad10;                      // 0x10
     const hkaAnimation* m_animation;    // 0x18
@@ -534,7 +534,7 @@ public:
     void getExtractedMotionDeltaReferenceFrameInternal( float deltaTime, hkQsTransformf& deltaMotionOut,
                                                         float cropStartAmount, float cropEndAmount ) const;
 
-    int m_referenceCount;                    // 0x08
+    int m_memSizeAndRefCount;                    // 0x08
     float m_pad0c;                           // 0x0c
     float m_localTime;                       // 0x10
     float m_weight;                          // 0x14
@@ -577,8 +577,8 @@ class hkaAnimation
 public:
     virtual ~hkaAnimation() {}
     int m_reserved08[4];                 // 0x08 .. 0x18
-    int m_numTransformTracks;            // 0x18
-    int m_numFloatTracks;                // 0x1c
+    int m_numberOfTransformTracks;            // 0x18
+    int m_numberOfFloatTracks;                // 0x1c
 };
 
 class hkaAnimationBinding
@@ -609,9 +609,9 @@ void hkaAnimationControl::initWeights()
     if (m_binding)
     {
         m_transformTrackWeights.reserve(16);
-        m_transformTrackWeights.setSize(m_binding->m_animation->m_numTransformTracks, (unsigned char)0xff);
+        m_transformTrackWeights.setSize(m_binding->m_animation->m_numberOfTransformTracks, (unsigned char)0xff);
         m_floatTrackWeights.reserve(16);
-        m_floatTrackWeights.setSize(m_binding->m_animation->m_numFloatTracks, (unsigned char)0xff);
+        m_floatTrackWeights.setSize(m_binding->m_animation->m_numberOfFloatTracks, (unsigned char)0xff);
     }
 }
 

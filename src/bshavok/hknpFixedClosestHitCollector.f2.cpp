@@ -6,14 +6,14 @@
 struct hknpCollisionResult {
     struct BodyInfo {
         hkUint32 m_bodyId;
-        hkUint16 m_materialId;
+        hkUint16 m_shapeMaterialId;
         hkUint32 m_shapeKey;
         hkUint32 m_shapeCollisionFilterInfo;
         void* m_shapeUserData;
 
         __forceinline BodyInfo& operator=(const BodyInfo& o) {
             m_bodyId = o.m_bodyId;
-            m_materialId = o.m_materialId;
+            m_shapeMaterialId = o.m_shapeMaterialId;
             m_shapeKey = o.m_shapeKey;
             m_shapeCollisionFilterInfo = o.m_shapeCollisionFilterInfo;
             m_shapeUserData = o.m_shapeUserData;
@@ -53,29 +53,29 @@ namespace hkAlgorithm {
 struct hknpCollector {
     hkUint8 m_pad0[0x10];
     hkVector4f m_earlyOut;
-    hkArray<hknpCollisionResult> m_hits;
-    int m_maxHitIdx;
+    hkArray<hknpCollisionResult> Results;
+    int iLargestFractionIdx;
 
     void addHit(const hknpCollisionResult& hit);
 };
 
 void hknpCollector::addHit(const hknpCollisionResult& hit) {
-    if (m_hits.getSize() < m_hits.getCapacity()) {
-        m_hits.pushBack(hit);
+    if (Results.getSize() < Results.getCapacity()) {
+        Results.pushBack(hit);
         return;
     }
-    if (m_maxHitIdx == 0x7fffffff) {
-        m_maxHitIdx = 0;
-        for (int i = 1; i < m_hits.getSize(); ++i) {
-            if (m_hits[i].m_fraction > m_hits[m_maxHitIdx].m_fraction) {
-                m_maxHitIdx = i;
+    if (iLargestFractionIdx == 0x7fffffff) {
+        iLargestFractionIdx = 0;
+        for (int i = 1; i < Results.getSize(); ++i) {
+            if (Results[i].m_fraction > Results[iLargestFractionIdx].m_fraction) {
+                iLargestFractionIdx = i;
             }
         }
     }
-    if (hit.m_fraction < m_hits[m_maxHitIdx].m_fraction) {
-        m_hits[m_maxHitIdx] = hit;
+    if (hit.m_fraction < Results[iLargestFractionIdx].m_fraction) {
+        Results[iLargestFractionIdx] = hit;
     }
-    hkAlgorithm::quickSort(m_hits.begin(), m_hits.getSize());
-    m_maxHitIdx = m_hits.getSize() - 1;
-    m_earlyOut.setAll(m_hits[m_maxHitIdx].m_fraction);
+    hkAlgorithm::quickSort(Results.begin(), Results.getSize());
+    iLargestFractionIdx = Results.getSize() - 1;
+    m_earlyOut.setAll(Results[iLargestFractionIdx].m_fraction);
 }

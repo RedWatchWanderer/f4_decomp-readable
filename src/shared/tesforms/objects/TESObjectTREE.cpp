@@ -186,9 +186,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -289,9 +289,9 @@ public:
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
     uint8_t pad08[0x14 - 0x08];
-    uint32_t m_formID;      // 14
+    uint32_t iFormID;      // 14
     uint8_t pad18[0x1a - 0x18];
-    uint8_t m_formType;     // 1a
+    uint8_t cFormType;     // 1a
     uint8_t pad1b[0x20 - 0x1b];
 };
 
@@ -387,9 +387,9 @@ bool TESObjectTREE::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -446,7 +446,7 @@ bool TESObjectTREE::Load(TESFile* apFile)
             break;
         }
         case CHUNK_CNAM:
-            if (apFile->m_chunkSize == sizeof(OBJ_TREE))
+            if (apFile->m_actualChunkSize == sizeof(OBJ_TREE))
                 apFile->GetChunkData(&m_data, sizeof(m_data));
             break;
         case CHUNK_STCP:
@@ -558,16 +558,16 @@ int FormatBSString(BSString* text, const char* format, ...);
 struct ObjectReference
 {
     uint8_t headerData[0x10];
-    uint32_t formFlags;  // 0x10
+    uint32_t iFormFlags;  // 0x10
 
-    bool IsHarvested() const { return (formFlags >> 13) & 1; }
+    bool IsHarvested() const { return (iFormFlags >> 13) & 1; }
 };
 
 // Harvestable tree or plant.
 struct TreeObject
 {
     uint8_t headerData[0xc8];
-    Ingredient* produce;  // 0xc8
+    Ingredient* pProduceItem;  // 0xc8
 
     bool TESObjectTREE_GetActivateText(ObjectReference* reference, BSString& text);
 };
@@ -581,7 +581,7 @@ const char* TESObjectREFR_GetDisplayFullName(ObjectReference* reference);
 // Builds the activation prompt for a plant that still has something to harvest.
 bool TreeObject::TESObjectTREE_GetActivateText(ObjectReference* reference, BSString& text)
 {
-    if (produce && !reference->IsHarvested())
+    if (pProduceItem && !reference->IsHarvested())
     {
         const char* verb = TESObjectREFR_IsCrimeToActivate(reference) ? sSteal_uValue_str : sHarvest_uValue_str;
         FormatBSString(&text, "%s\n%s", TESObjectREFR_GetDisplayFullName(reference), verb);
@@ -712,10 +712,10 @@ namespace ns_TESObjectTREE_lambda_c47cfe90_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -725,10 +725,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESObjectTREE_lambda_c47cfe90_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -905,8 +905,8 @@ struct PlainArray
 struct BaseTreeData
 {
     void* unk00;
-    PlainArray first;
-    PlainArray second;
+    PlainArray kBranchBoneData;
+    PlainArray kParentWorldBoneRotations;
 
     void BaseTreeData_dtor();
 };
@@ -914,8 +914,8 @@ struct BaseTreeData
 // Frees both arrays, the second one first.
 void BaseTreeData::BaseTreeData_dtor()
 {
-    second.Destroy();
-    first.Destroy();
+    kParentWorldBoneRotations.Destroy();
+    kBranchBoneData.Destroy();
 }
 }   // namespace ns_BaseTreeData_dtor
 
@@ -1136,13 +1136,13 @@ ENUM_FORM_ID GetTESObjectTREEFactoryFormID(const IFormFactory*)
 
 // @f4 0x140347f00  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESObjectTREE_40_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESObjectTREE_40 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESObjectTREE_40_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESObjectTREE_40_GetFormName(ConcreteFormFactory_TESObjectTREE_40* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectTREE_40_GetFormName
 
@@ -1158,13 +1158,13 @@ OBJECT_CATEGORY_TYPE GetTESObjectTREEFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x140347f20  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESObjectTREE_40_10_3 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectName(ConcreteObjectFormFactory_TESObjectTREE_40_10_3* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectName
 
@@ -1191,10 +1191,10 @@ float TESObjectTREE_QBranchFlexibility(const layout::TESObjectTREE* record)
 // @f4 0x140347f50  shared/tesforms/objects/TESObjectTREE.h:47
 struct Obj {
     char m_pad_0x0[0xd8];
-    float m_value;
+    float Data_fTrunkFlexibility;
 };
 
-float TESObjectTREE_QTrunkFlexibility(Obj* self) { return self->m_value; }
+float TESObjectTREE_QTrunkFlexibility(Obj* self) { return self->Data_fTrunkFlexibility; }
 
 // @f4 0x1429c6520  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_TESObjectTREE[];

@@ -97,20 +97,20 @@ void NiTCBPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int 
 struct BinaryStream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual __int64 DoRead(void* dst, unsigned __int64 size);
-    __int64 position;
+    __int64 m_uiAbsoluteCurrentPos;
 };
-inline void ReadValue(BinaryStream* s, void* dst) { s->position += s->DoRead(dst, 4); }
-struct NiStream { char pad[0x398]; BinaryStream* input; };
+inline void ReadValue(BinaryStream* s, void* dst) { s->m_uiAbsoluteCurrentPos += s->DoRead(dst, 4); }
+struct NiStream { char pad[0x398]; BinaryStream* m_pkIstr; };
 struct Obj {
-    char pad[0x10]; float a; float b; float c;
+    char pad[0x10]; float m_fTension; float m_fContinuity; float m_fBias;
     void NiPosKey_LoadBinary(NiStream*);
     void NiTCBPosKey_LoadBinary(NiStream* stream);
 };
 void Obj::NiTCBPosKey_LoadBinary(NiStream* stream) {
     NiPosKey_LoadBinary(stream);
-    ReadValue(stream->input, &a);
-    ReadValue(stream->input, &b);
-    ReadValue(stream->input, &c);
+    ReadValue(stream->m_pkIstr, &m_fTension);
+    ReadValue(stream->m_pkIstr, &m_fContinuity);
+    ReadValue(stream->m_pkIstr, &m_fBias);
 }
 
 // @f4 0x141c53090  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:293
@@ -393,8 +393,8 @@ struct NiPoint3 {
 struct NiTCBPosKey {
     float m_fTime;
     NiPoint3 m_Pos;
-    float tension, continuity, bias;
-    NiPoint3 incoming, outgoing, quadratic, cubic;
+    float m_fTension, m_fContinuity, m_fBias;
+    NiPoint3 m_DS, m_DD, m_A, m_B;
 };
 
 void NiTCBPosKey_CalculateDVals(NiTCBPosKey *key, const NiPoint3 &previous, const NiPoint3 &next,
@@ -420,8 +420,8 @@ void FillTCBPositionCoefficients(NiTCBPosKey *pkKeys, unsigned uiNumKeys) {
         NiTCBPosKey &left = pkKeys[i];
         const NiTCBPosKey &right = pkKeys[i + 1];
         const NiPoint3 &start = left.m_Pos;
-        left.quadratic = (right.m_Pos - start) * 3.0f - (left.outgoing * 2.0f + right.incoming);
-        left.cubic = (left.outgoing + right.incoming) - (right.m_Pos - start) * 2.0f;
+        left.m_A = (right.m_Pos - start) * 3.0f - (left.m_DD * 2.0f + right.m_DS);
+        left.m_B = (left.m_DD + right.m_DS) - (right.m_Pos - start) * 2.0f;
     }
 }
 }   // namespace ns_NiTCBPosKey_FillDerivedVals
@@ -473,8 +473,8 @@ struct NiPoint3 {
 struct NiTCBPosKey {
     float m_fTime;
     NiPoint3 m_Pos;
-    float tension, continuity, bias;
-    NiPoint3 incoming, outgoing;
+    float m_fTension, m_fContinuity, m_fBias;
+    NiPoint3 m_DS, m_DD;
     void CalculateDVals(const NiPoint3& previous, const NiPoint3& next, float previousInterval, float nextInterval);
 };
 
@@ -484,18 +484,18 @@ void NiTCBPosKey::CalculateDVals(const NiPoint3& ptSub1, const NiPoint3& ptPlus1
     NiPoint3 diff1 = m_Pos - ptSub1;
     NiPoint3 diff2 = ptPlus1 - m_Pos;
 
-    float opb = 1.0f + bias;
-    float omb = 1.0f - bias;
-    float tension = (1.0f - this->tension) * 0.5f;
-    float homtopc = (1.0f + continuity) * tension;
-    float homtomc = (1.0f - continuity) * tension;
+    float opb = 1.0f + m_fBias;
+    float omb = 1.0f - m_fBias;
+    float tension = (1.0f - this->m_fTension) * 0.5f;
+    float homtopc = (1.0f + m_fContinuity) * tension;
+    float homtomc = (1.0f - m_fContinuity) * tension;
 
-    incoming = diff1 * (homtomc * opb) + diff2 * (homtopc * omb);
-    outgoing = diff1 * (homtopc * opb) + diff2 * (homtomc * omb);
+    m_DS = diff1 * (homtomc * opb) + diff2 * (homtopc * omb);
+    m_DD = diff1 * (homtopc * opb) + diff2 * (homtomc * omb);
 
     float invTime = 2.0f / (fPreLen + fNextLen);
-    incoming *= fPreLen * invTime;
-    outgoing *= fNextLen * invTime;
+    m_DS *= fPreLen * invTime;
+    m_DD *= fNextLen * invTime;
 }
 }   // namespace ns_NiTCBPosKey_CalculateDVals
 

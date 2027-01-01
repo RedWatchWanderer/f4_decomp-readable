@@ -146,11 +146,11 @@ public:
 class BSDistantObjectInstanceDataBlock : public DistantBlockBase_NiObject_ctor
 {
 public:
-    BSDistantObjectInstanceDataBlock() throw() : a(0), b(0), c(0) {}
+    BSDistantObjectInstanceDataBlock() throw() : pData(0), pIDs(0), c(0) {}
     virtual ~BSDistantObjectInstanceDataBlock();
 
-    void* a;
-    void* b;
+    void* pData;
+    void* pIDs;
     void* c;
 };
 

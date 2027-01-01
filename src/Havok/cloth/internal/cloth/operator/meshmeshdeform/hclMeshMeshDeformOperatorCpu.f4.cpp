@@ -33,7 +33,7 @@ public:
     };
 
     static __forceinline hkMonitorStream* getInstancePtr() { return hkMonitorStream__m_instance.getData(); }
-    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinusReserve; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
     __forceinline char* getEnd() { return m_end; }
     __forceinline void setEnd(char* ptr) { m_end = ptr; }
 
@@ -51,7 +51,7 @@ public:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusReserve;
+    char* m_capacityMinus16;
     hkBool m_isBufferAllocatedOnTheHeap;
 };
 
@@ -79,9 +79,9 @@ public:
 struct hclTriangleBuffer
 {
     void* m_bufferStart;
-    hkUint32 m_numTriangles;
+    hkUint32 m_numElements;
     hkUint8 m_stride;
-    hkUint8 m_unk0d;
+    hkUint8 m_use16BitsIndices;
     hkUint16 m_unk0e;
 };
 
@@ -105,8 +105,8 @@ public:
 struct hclMeshMeshDeformParameters
 {
     const hkMatrix4f* m_triangleTransforms;
-    const void* m_triangleVertexPairs;
-    const hkUint16* m_triangleVertexStartForVertex;
+    const void* m_influences;
+    const hkUint16* m_influenceStartPerVertex;
 };
 
 struct MethodAPPLY
@@ -199,11 +199,11 @@ void hclMeshMeshDeformOperator::executeCpu(const hclBuffer& inputMesh, const hcl
     int numTriangles = m_inputTrianglesSubset.getSize();
     if (numTriangles == 0)
     {
-        numTriangles = inputMesh.m_triangles.m_numTriangles;
+        numTriangles = inputMesh.m_triangles.m_numElements;
     }
     const int numVertices = m_endVertex - m_startVertex + 1;
 
-    if (inputMesh.m_triangles.m_numTriangles == 0)
+    if (inputMesh.m_triangles.m_numElements == 0)
     {
         return;
     }
@@ -236,8 +236,8 @@ void hclMeshMeshDeformOperator::executeCpu(const hclBuffer& inputMesh, const hcl
     {
         hclMeshMeshDeformParameters deformParams;
         deformParams.m_triangleTransforms = triangleTransforms.begin();
-        deformParams.m_triangleVertexPairs = m_triangleVertexPairs.begin();
-        deformParams.m_triangleVertexStartForVertex = m_triangleVertexStartForVertex.begin();
+        deformParams.m_influences = m_triangleVertexPairs.begin();
+        deformParams.m_influenceStartPerVertex = m_triangleVertexStartForVertex.begin();
 
         hclBuffer fakeBuffer;
         fakeBuffer = outputMesh;

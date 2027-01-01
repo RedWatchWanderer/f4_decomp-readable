@@ -348,12 +348,12 @@ inline void CopyPosition(NiPoint3 &dest, const NiPoint3 &source) {
 }
 struct ExplosionEvent {
     TESObjectCELL *cell;
-    const char *weaponName;
+    const char *weapName;
     NiPoint3 position;
     float radius, strength, bias, lifetime;
     ExplosionEvent &operator=(const ExplosionEvent &e) {
         cell = e.cell;
-        weaponName = e.weaponName;
+        weapName = e.weapName;
         CopyPosition(position, e.position);
         radius = e.radius;
         strength = e.strength;
@@ -363,9 +363,9 @@ struct ExplosionEvent {
     }
 };
 struct ExplosionTemplate {
-    float strengthMin, strengthMax, bias, radius;
-    char debrisProperties[8];
-    int debrisCountMin, debrisCountMax;
+    float strengthMinScale, strengthMaxScale, biasScale, radiusScale;
+    char weapon[8];
+    int countMin, countMax;
 };
 struct DebrisTemplate;
 class Simulation {
@@ -400,13 +400,13 @@ void ProcessExplosionEvents() throw() {
     ExplosionEvent event;
     for (const auto &source : NVFlex_explosionEvents) {
         event = source;
-        ExplosionTemplate *explosion = GetExplosion(event.weaponName);
+        ExplosionTemplate *explosion = GetExplosion(event.weapName);
         if (!explosion)
             return;
-        simulation->addExplosion(event.position, event.radius * explosion->radius,
-            event.strength * explosion->strengthMin, event.strength * explosion->strengthMax,
-            event.bias * explosion->bias, event.lifetime);
-        int count = BSRandom::Int(explosion->debrisCountMin, explosion->debrisCountMax);
+        simulation->addExplosion(event.position, event.radius * explosion->radiusScale,
+            event.strength * explosion->strengthMinScale, event.strength * explosion->strengthMaxScale,
+            event.bias * explosion->biasScale, event.lifetime);
+        int count = BSRandom::Int(explosion->countMin, explosion->countMax);
         for (int i = 0; i < count; ++i) {
             BSFixedString material;
             DebrisTemplate *debris = GetDebris("Explosion", *BSFixedString_ctor_char(&material, ""), "", 0.0f);
@@ -570,7 +570,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other) { BSFixedString_ctor_2(this, other); }
 private:
-    const char* data;
+    const char* pData;
 };
 
 struct NiPoint3 {
@@ -713,12 +713,12 @@ Obj* BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_ctor(Obj* self)
 namespace ns_BSSemaphore_ctor_NVFlex {
 struct BSSemaphore
 {
-    HANDLE handle;
+    HANDLE hSemaphore;
 };
 
 BSSemaphore* BSSemaphore_ctor_NVFlex(BSSemaphore* semaphore)
 {
-    semaphore->handle = CreateSemaphoreA(nullptr, 0, 1, nullptr);
+    semaphore->hSemaphore = CreateSemaphoreA(nullptr, 0, 1, nullptr);
     return semaphore;
 }
 }   // namespace ns_BSSemaphore_ctor_NVFlex
@@ -726,12 +726,12 @@ BSSemaphore* BSSemaphore_ctor_NVFlex(BSSemaphore* semaphore)
 // @f4 0x140269d90  bscore/win32/bssemaphore_win32.inl:22
 // A counting semaphore.
 struct BSSemaphoreBase {
-    HANDLE handle;
+    HANDLE hSemaphore;
 };
 
 // Creates the semaphore with the given initial and maximum count.
 BSSemaphoreBase* BSSemaphoreBase_ctor(BSSemaphoreBase* semaphore, LONG aiCount, LONG aiMaxCount) {
-    semaphore->handle = CreateSemaphoreA(0, aiCount, aiMaxCount, 0);
+    semaphore->hSemaphore = CreateSemaphoreA(0, aiCount, aiMaxCount, 0);
     return semaphore;
 }
 
@@ -753,8 +753,8 @@ class BSSemaphore
 {
 public:
     BSSemaphore(long initialCount, long maxCount)
-        : m_handle(CreateSemaphoreA(NULL, initialCount, maxCount, NULL)) {}
-    void* m_handle;
+        : hSemaphore(CreateSemaphoreA(NULL, initialCount, maxCount, NULL)) {}
+    void* hSemaphore;
 };
 
 class FlexThread : public BSThread
@@ -1021,26 +1021,26 @@ uint64_t NVFlex_FlexThread_dtor(uint64_t self)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NVFlex_DebrisInstanceManager_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1171,15 +1171,15 @@ uint32_t BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_Add(uint64_t sel
 // src: reasoned name
 struct Item
 {
-    void* p0;        // 0x00
-    void* p8;        // 0x08
-    uint32_t d10;    // 0x10
-    uint32_t d14;    // 0x14
-    uint32_t d18;    // 0x18
-    uint32_t d1c;    // 0x1c
-    uint32_t d20;    // 0x20
-    uint32_t d24;    // 0x24
-    uint32_t d28;    // 0x28
+    void* cell;        // 0x00
+    void* weapName;        // 0x08
+    uint32_t position_x;    // 0x10
+    uint32_t position_y;    // 0x14
+    uint32_t position_z;    // 0x18
+    uint32_t radius;    // 0x1c
+    uint32_t strength;    // 0x20
+    uint32_t bias;    // 0x24
+    uint32_t lifetime;    // 0x28
 };
 
 // The array: the heap allocator followed by the shared base with its size.
@@ -1200,15 +1200,15 @@ uint32_t BSTArray_NVFlex_SpawnExplosionEvent_BSTArrayHeapAllocator_Add(ItemArray
     if (iindex != 0xffffffff) {
         Item* dst = (Item*)self->allocator.data + iindex;
         if (dst != 0) {
-            dst->p0 = item->p0;
-            dst->p8 = item->p8;
-            dst->d10 = item->d10;
-            dst->d14 = item->d14;
-            dst->d18 = item->d18;
-            dst->d1c = item->d1c;
-            dst->d20 = item->d20;
-            dst->d24 = item->d24;
-            dst->d28 = item->d28;
+            dst->cell = item->cell;
+            dst->weapName = item->weapName;
+            dst->position_x = item->position_x;
+            dst->position_y = item->position_y;
+            dst->position_z = item->position_z;
+            dst->radius = item->radius;
+            dst->strength = item->strength;
+            dst->bias = item->bias;
+            dst->lifetime = item->lifetime;
         }
     }
     return iindex;
@@ -1391,7 +1391,7 @@ struct DebrisInstanceManager {
     virtual void unk00();
     virtual void DeleteThis();
 
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 void MemoryManager_UpdateInitState(void* lock, int* state);
@@ -1414,9 +1414,9 @@ DebrisInstanceManager* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_
     if (previous != created)
     {
         if (created)
-            _InterlockedIncrement(&created->refCount);
+            _InterlockedIncrement(&created->m_uiRefCount);
         NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance = created;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->DeleteThis();
     }
 
@@ -1450,9 +1450,9 @@ public:
     __declspec(nothrow) ~BSFixedString();
 };
 
-struct Self
+struct BSTArray_NVFlex_SpawnDebrisEvent
 {
-    char* m_p0;  // 0x00
+    char* pBuffer;  // 0x00
 };
 
 struct Elem
@@ -1462,9 +1462,9 @@ struct Elem
     char m_b[0x20];       // 0x20
 };
 
-void BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_DestructItems(Self* self, unsigned int aiStartIndex, unsigned int aiCount)
+void BSTArray_NVFlex_SpawnDebrisEvent_BSTArrayHeapAllocator_DestructItems(BSTArray_NVFlex_SpawnDebrisEvent* self, unsigned int aiStartIndex, unsigned int aiCount)
 {
-    Elem* e = (Elem*)self->m_p0 + aiStartIndex;
+    Elem* e = (Elem*)self->pBuffer + aiStartIndex;
     for (unsigned int i = 0; i < aiCount; ++i)
     {
         e->m_str.~BSFixedString();
@@ -1672,7 +1672,7 @@ extern void NVFlex_Simulation_step(FlexSolver* solver, float timeStep, bool sync
 struct FlexThread {
     uint8_t workerState[0x50];
     bool exit;
-    HANDLE workAvailable;
+    HANDLE workReady;
     HANDLE workFinished;
 
     DWORD NVFlex_FlexThread_ThreadProc();
@@ -1682,7 +1682,7 @@ DWORD FlexThread::NVFlex_FlexThread_ThreadProc() {
     flexAcquireContext(reinterpret_cast<FlexContext*>(this));
     if (!exit) {
     do {
-        WaitForSingleObject(workAvailable, DWORD(-1));
+        WaitForSingleObject(workReady, DWORD(-1));
         if (exit)
             break;
 

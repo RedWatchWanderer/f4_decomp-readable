@@ -197,10 +197,10 @@ public:
 class BSFlattenedBoneTree : public NiAVObject {
 public:
   struct BoneEntry {
-    char local[0x40];
-    NiTransform m_kWorld;
+    char Local[0x40];
+    NiTransform World;
     char parent[8];
-    NiAVObject *pNode;
+    NiAVObject *spGBNode;
     char tail[0x10];
   };
   char node[0x148 - 0xb0];
@@ -209,28 +209,28 @@ public:
 
 class BSFlattenedBoneRef {
 public:
-  BSFlattenedBoneRef() : pTree(0), iIndex(-1) {}
+  BSFlattenedBoneRef() : spBaseObj(0), iBone(-1) {}
   ~BSFlattenedBoneRef() {
-    BSFlattenedBoneTree *pObject = pTree;
+    BSFlattenedBoneTree *pObject = spBaseObj;
     if (pObject)
       pObject->DecRefCount();
   }
   const NiTransform &GetWorldTransform() const {
     const NiTransform *pResult = &NiTransform_IDENTITY;
-    if (pTree) {
-      NiAVObject *pObject = pTree;
-      if (iIndex >= 0) {
-        BSFlattenedBoneTree::BoneEntry *pBone = &pTree->pBoneA[iIndex];
-        pObject = pBone->pNode;
+    if (spBaseObj) {
+      NiAVObject *pObject = spBaseObj;
+      if (iBone >= 0) {
+        BSFlattenedBoneTree::BoneEntry *pBone = &spBaseObj->pBoneA[iBone];
+        pObject = pBone->spGBNode;
         if (!pObject)
-          return pBone->m_kWorld;
+          return pBone->World;
       }
       pResult = &pObject->m_kWorld;
     }
     return *pResult;
   }
-  BSFlattenedBoneTree *pTree;
-  int iIndex;
+  BSFlattenedBoneTree *spBaseObj;
+  int iBone;
 };
 extern bool BSFlattenedBoneTree_GetBoneByName(NiAVObject *apRoot, const BSFixedString &arName, BSFlattenedBoneRef &arOutRef);
 
@@ -250,11 +250,11 @@ class BGSProjectile {
 public:
   char form[0xc0];
   struct ProjectileData {
-    unsigned uiFlags;
+    unsigned iFlags;
     float fGravity;
     float fSpeed;
   } Data;
-  bool GetFlag(unsigned bit) const { return (Data.uiFlags >> bit) & 1; }
+  bool GetFlag(unsigned bit) const { return (Data.iFlags >> bit) & 1; }
 };
 
 class MagicItem : public TESForm {};

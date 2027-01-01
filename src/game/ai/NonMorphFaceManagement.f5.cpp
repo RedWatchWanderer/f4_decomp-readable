@@ -62,7 +62,7 @@ namespace FaceEmotionalIdles
     {
         InstanceData();
         ~InstanceData() throw();
-        unsigned handle;
+        unsigned uiInstanceHandle;
     };
 }
 
@@ -71,15 +71,15 @@ namespace BSFaceGenAnimationUtils
     struct UpdateChannelsFromLipFile
     {
         UpdateChannelsFromLipFile(const LipHandle&, BSSoundHandle, float*, unsigned, float);
-        const LipHandle& lip;
-        BSSoundHandle sound;
-        float* channels;
-        float* emotionalChannels;
-        unsigned channelCount;
-        float time;
-        float fadeIn;
-        float fadeOut;
-        unsigned sex;
+        const LipHandle& hLip;
+        BSSoundHandle hSound;
+        float* pSpeechChannelData;
+        float* pEmotionalData;
+        unsigned uiNumChannels;
+        float fCurrentTime;
+        float fBlendInTime;
+        float fBlendOutTime;
+        unsigned eSex;
     };
     enum UpdateFromLipResult { kUpdated = 0 };
     UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile&, float,
@@ -92,10 +92,10 @@ namespace AnimationSystemUtils
     {
         SetGraphVariableFunctor() {}
         SetGraphVariableFunctor(const BSFixedString& variableName, const T& variableValue)
-            : name(variableName), value(variableValue), success(true) {}
-        BSFixedString name;
-        T value;
-        bool success;
+            : VariableName(variableName), Variable(variableValue), bSuccessful(true) {}
+        BSFixedString VariableName;
+        T Variable;
+        bool bSuccessful;
     };
 }
 
@@ -182,7 +182,7 @@ namespace NonMorphFaceManagement
                         new (&setFunctor) AnimationSystemUtils::SetGraphVariableFunctor<float>(data->names[i], data->channels[i]);
                         data->manager->ForEachAnimationGraph(setFunctor);
                         BSAnimationGraphManager_ForEachSubGraphManager_EachGraphMgrFunctor(data->manager, f);
-                        setFunctor.name.~BSFixedString();
+                        setFunctor.VariableName.~BSFixedString();
                     }
                 }
             }

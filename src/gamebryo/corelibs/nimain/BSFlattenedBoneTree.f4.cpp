@@ -204,30 +204,30 @@ public:
 };
 
 // src: PDB 1.10.155 (struct, members at their offsets, the size, 0x18)
-struct CloneMapEntry
+struct BSTScatterTableEntry_NiObject_ptr_NiObject_ptr
 {
-    NiObject* pKey;
-    NiObject* pValue;
-    CloneMapEntry* pNext;
+    NiObject* Key;
+    NiObject* Value;
+    BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* pNext;
 };
 
 // src: PDB 1.10.155 (class, members at their offsets, the method)
-class CloneMapType
+class BSTHashMap_NiObject_ptr_NiObject_ptr_NiCloningProcess_TableType
 {
 public:
     bool GetAt(NiObject* aKey, NiObject*& arValue) const
     {
         unsigned int uiHash;
         BSCRC32::GenerateCRC(uiHash, (unsigned __int64)aKey, 0);
-        CloneMapEntry* pFound = 0;
+        BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* pFound = 0;
         if (pTable)
         {
-            CloneMapEntry* pEntry = &pTable[uiHash & (uiSize - 1)];
+            BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* pEntry = &pTable[uiHash & (uiSize - 1)];
             if (pEntry && pEntry->pNext)
             {
                 do
                 {
-                    if (pEntry->pKey == aKey)
+                    if (pEntry->Key == aKey)
                     {
                         pFound = pEntry;
                         break;
@@ -236,24 +236,24 @@ public:
                 } while (pEntry && pEntry != pTerminator);
             }
         }
-        CloneMapEntry* pEntry = pFound;        if (!pEntry)
+        BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* pEntry = pFound;        if (!pEntry)
             return false;
-        arValue = pEntry->pValue;
+        arValue = pEntry->Value;
         return true;
     }
     unsigned char unknown000[0xc];
     unsigned int uiSize;
     unsigned char unknown010[8];
-    CloneMapEntry* pTerminator;
+    BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* pTerminator;
     unsigned char unknown020[8];
-    CloneMapEntry* pTable;
+    BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* pTable;
 };
 
 // src: PDB 1.10.155 (class, the member at 0x0, the size, 0x78)
 class NiCloningProcess
 {
 public:
-    CloneMapType m_kCloneMap;
+    BSTHashMap_NiObject_ptr_NiObject_ptr_NiCloningProcess_TableType m_kCloneMap;
     unsigned char unknown030[0x78 - 0x30];
 };
 
@@ -529,10 +529,10 @@ public:
     unsigned char pad0[0x10];
     unsigned int ExtraA_iSize;        // +0x10
     unsigned char pad14[0x04];
-    BSReadWriteLock kLock;      // +0x18
+    BSReadWriteLock Lock;      // +0x18
 
     unsigned int GetSize() {
-        BSReadWriteLockScope lock(&kLock);
+        BSReadWriteLockScope lock(&Lock);
         return ExtraA_iSize;
     }
 };
@@ -543,19 +543,19 @@ public:
     BSTScatterTable<NiObject*, NiObject*, 256> kCloneMap;     // +0x08 (0x28B)
     unsigned char pad30[0x08];
     BSTScatterTable<NiObject*, bool, 256> kProcessMap;        // +0x38 (0x28B)
-    unsigned int eCopyType;                            // +0x60
-    unsigned char cAppendChar;                         // +0x64
+    unsigned int m_eCopyType;                            // +0x60
+    unsigned char m_cAppendChar;                         // +0x64
     unsigned char pad65[0x03];
-    NiPoint3 kScale;                                   // +0x68
+    NiPoint3 Scale;                                   // +0x68
 
     NiCloningProcess() {
         kCloneMap.pSentinel = &BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
         kProcessMap.pSentinel = &BSTScatterTableKernel_deadbeef_NiObject_bool_256;
-        eCopyType = NiObjectNET_ms_eCopyType;
-        cAppendChar = NiObjectNET_ms_cAppendCharacter;
-        kScale.x = NiPoint3_UNIT_ALL;
-        kScale.y = NiPoint3_UNIT_ALL_y;
-        kScale.z = NiPoint3_UNIT_ALL_z;
+        m_eCopyType = NiObjectNET_ms_eCopyType;
+        m_cAppendChar = NiObjectNET_ms_cAppendCharacter;
+        Scale.x = NiPoint3_UNIT_ALL;
+        Scale.y = NiPoint3_UNIT_ALL_y;
+        Scale.z = NiPoint3_UNIT_ALL_z;
     }
 };
 
@@ -609,7 +609,7 @@ public:
 
 class NiObjectNET : public NiObject {
 public:
-    BSFixedString m_name;           // +0x10
+    BSFixedString m_kName;           // +0x10
     NiTimeController* m_spControllers; // +0x18
     NiExtraDataContainer* m_spExtraData;  // +0x20
 };
@@ -837,7 +837,7 @@ NiAVObject* BSFlattenedBoneTree::ConvertNodeTree(NiAVObject* apSrcRoot)
         NiNode* pBone = info.pNode;
         bone.m_kLocal = pBone->m_kLocal;
         bone.m_kWorld = pBone->m_kWorld;
-        bone.sName = pBone->m_name;
+        bone.sName = pBone->m_kName;
         bone.sParent = info.sParent;
         bone.sFirstChild = info.sFirstChild;
         bone.sNumChildren = info.sNumChildren;
@@ -951,13 +951,13 @@ extern const NiRTTI NiNode_ms_RTTI;   // the RTTI GetRTTI() is compared with (Ni
 // The extra data block of an NiObjectNET: a BSTArray of entries guarded by a read-write lock.
 struct NiExtraDataContainer
 {
-	BSTArray<NiExtraData*> kExtra;   // 00
-	mutable BSReadWriteLock kLock;   // 18
+	BSTArray<NiExtraData*> ExtraA;   // 00
+	mutable BSReadWriteLock Lock;   // 18
 
 	unsigned int GetSize() const
 	{
-		BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(kLock);
-		return kExtra.size;
+		BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLocker(Lock);
+		return ExtraA.size;
 	}
 };
 
@@ -968,12 +968,12 @@ public:
 	NiTimeController* GetControllers() const { return m_spControllers; }
 	unsigned short GetExtraDataSize() const
 	{
-		return m_pExtra ? (unsigned short)m_pExtra->GetSize() : 0;
+		return pExtra ? (unsigned short)pExtra->GetSize() : 0;
 	}
 
 	void* m_kName;                                   // 10
 	NiPointer<NiTimeController> m_spControllers;     // 18
-	NiExtraDataContainer* m_pExtra;                  // 20
+	NiExtraDataContainer* pExtra;                  // 20
 };
 
 class NiAVObject : public NiObjectNET

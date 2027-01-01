@@ -19,11 +19,11 @@ struct Allocator
 };
 struct Lambda
 {
-	void* f0;
-	void* f8;
-	void* f10;
-	void* f18;
-	void* f20;
+	void* apLinePrefix;
+	void* curFrameIndex;
+	void* curVarIndex;
+	void* pcurFrame;
+	void* __this;
 };
 struct FuncImpl
 {

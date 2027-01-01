@@ -28,50 +28,50 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
 extern unsigned hkMemoryRouter_s_memoryRouter;
 extern void* hkbBehaviorGraph_vftable[];extern void* hkBaseObject_vftable[];
 struct Heap;struct HeapVtable{void* v0;void* v1;void* getClassType;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;
-struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};
+struct Array{void* m_data;int m_size,m_capacityAndFlags;void Clear(int stride){m_size=0;if(m_capacityAndFlags>=0)hkContainerHeapAllocator_s_alloc.Free(m_data,(m_capacityAndFlags&0x3fffffff)*stride);m_data=0;m_capacityAndFlags=0x80000000u;}};
 struct hkbNode {virtual void Delete(unsigned);virtual void v1();virtual void getClassType();virtual void Release();union{long refs;struct{unsigned short count,flags;};};void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}};
 inline void Reset(hkbNode*& p){if(p)p->Drop();p=0;}
 struct hkMemoryAllocator {virtual void v0();virtual void blockAlloc();virtual void Free(void*,unsigned);};struct TLS {void* fields[11];hkMemoryAllocator* pool;};
 inline void PoolFree(void* p,unsigned bytes){((TLS*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->pool->Free(p,bytes);}
 extern Heap hkContainerTempAllocator_s_alloc;
-struct TypedRef:hkbNode {char fields10[0x32];unsigned char kind;};
-struct hkbNodeInfo{void* unknown;TypedRef* target;};struct Entries{hkbNodeInfo** data;int count,capacity;};
-struct MapPair{long long key;hkbNode* value;};
-struct Map{MapPair* data;int count,last;int Next(int i){for(;i<=last;++i){if(data[i].key!=-1)break;}return i;}void hkMapBase_clearAndDeallocate_uint64(Heap*);void hkMapBase_dtor_uint64();void Destroy(){hkMapBase_clearAndDeallocate_uint64(&hkContainerHeapAllocator_s_alloc);hkMapBase_dtor_uint64();PoolFree(this,16);}};
+struct TypedRef:hkbNode {char fields10[0x32];unsigned char m_cloneState;};
+struct hkbNodeInfo{void* m_nodeTemplate;TypedRef* m_nodeClone;};struct hkArray_hkbNodeInfo_ptr{hkbNodeInfo** m_data;int m_size,m_capacityAndFlags;};
+struct hkMapBase_Pair{long long key;hkbNode* val;};
+struct Map{hkMapBase_Pair* data;int count,last;int Next(int i){for(;i<=last;++i){if(data[i].key!=-1)break;}return i;}void hkMapBase_clearAndDeallocate_uint64(Heap*);void hkMapBase_dtor_uint64();void Destroy(){hkMapBase_clearAndDeallocate_uint64(&hkContainerHeapAllocator_s_alloc);hkMapBase_dtor_uint64();PoolFree(this,16);}};
 struct hkbBehaviorGraph;
-struct LocalPair{hkbNode* object;void* value;};
-struct LocalArray{LocalPair* data;int count,capacity;LocalArray():data(0),count(0),capacity(0x80000000u){}void Clear(){count=0;if(capacity>=0)hkContainerTempAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*16);}};
-struct hkbGenerator{void hkbUtils_collectNodesLeafFirst(hkbBehaviorGraph*,unsigned,LocalArray*);};
+struct hkbUtils_NodeBehaviorPair{hkbNode* m_nodeTemplate;void* m_behavior;};
+struct hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator{hkbUtils_NodeBehaviorPair* m_data;int m_size,m_capacityAndFlags;hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator():m_data(0),m_size(0),m_capacityAndFlags(0x80000000u){}void Clear(){m_size=0;if(m_capacityAndFlags>=0)hkContainerTempAllocator_s_alloc.Free(m_data,(m_capacityAndFlags&0x3fffffff)*16);}};
+struct hkbGenerator{void hkbUtils_collectNodesLeafFirst(hkbBehaviorGraph*,unsigned,hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator*);};
 void hkDeepCopier_freeDeepCopy(void*,hkbGenerator*);
 class hkPseudoRandomGenerator;
 struct hkbBehaviorGraph{
 void** vtable;
 char pad8[136];
-Array a90;
-Map* pa0;
-Array aa8;
+Array m_uniqueIdPool;
+Map* m_idToStateMachineTemplateMap;
+Array m_mirroredExternalIdMap;
 hkPseudoRandomGenerator* m_pseudoRandomGenerator;
-hkbNode* pc0;
+hkbNode* m_rootGenerator;
 hkbNode* pc8;
-hkbNode* pd0;
-hkbGenerator* pd8;
-Entries* pe0;
+hkbNode* m_template;
+hkbGenerator* m_rootGeneratorClone;
+hkArray_hkbNodeInfo_ptr* m_activeNodes;
 hkbNode* pe8;
 hkbNode* pf0;
 hkbNode* pf8;
 hkbNode* p100;
 hkbNode* p108;
 hkbNode* p110;
-Map* p118;
-Map* p120;
-Array a128;
+Map* m_nodeTemplateToCloneMap;
+Map* m_stateListenerTemplateToCloneMap;
+Array m_recentlyCreatedClones;
 char pad138[16];
-Array a148;
-Array a158;
-Array a168;
-Array a178;
-Array a188;
-Array a198;
+Array m_intermediateOutputSizes;
+Array m_jobs;
+Array m_allPartitionMemory;
+Array m_internalToRootVariableIdMap;
+Array m_internalToCharacterCharacterPropertyIdMap;
+Array m_internalToRootAttributeIdMap;
 void hkbBehaviorGraph_setEventIdMap(void*);
 void hkbBehaviorGraph_setAttributeIdMap(void*);
 void hkbBehaviorGraph_setVariableIdMap(void*);
@@ -81,18 +81,18 @@ void hkbBehaviorGraph_setGlobalTransitionData(void*);
 void hkbBehaviorGraph_deleteOnDeactivate();void hkbBehaviorGraph_clearAllJobs();void hkbGenerator_dtor();void hkbBehaviorGraph_dtor();};
 void hkbBehaviorGraph::hkbBehaviorGraph_dtor(){
  vtable=hkbBehaviorGraph_vftable;
- if(pe0&&!p118){__int64 n=pe0->count;for(__int64 i=0;i<n;++i){TypedRef* p=pe0->data[i]->target;if(p->kind==2)p->Drop();}}
- if(pc0){Reset(pc0);if(pd8){LocalArray nodeInfo;pd8->hkbUtils_collectNodesLeafFirst(this,8,&nodeInfo);for(__int64 i=0,n=nodeInfo.count;i<n;++i)nodeInfo.data[i].object->Delete(0);nodeInfo.Clear();void* result;hkDeepCopier_freeDeepCopy(&result,pd8);}}
+ if(m_activeNodes&&!m_nodeTemplateToCloneMap){__int64 n=m_activeNodes->m_size;for(__int64 i=0;i<n;++i){TypedRef* p=m_activeNodes->m_data[i]->m_nodeClone;if(p->m_cloneState==2)p->Drop();}}
+ if(m_rootGenerator){Reset(m_rootGenerator);if(m_rootGeneratorClone){hkArray_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator nodeInfo;m_rootGeneratorClone->hkbUtils_collectNodesLeafFirst(this,8,&nodeInfo);for(__int64 i=0,n=nodeInfo.m_size;i<n;++i)nodeInfo.m_data[i].m_nodeTemplate->Delete(0);nodeInfo.Clear();void* result;hkDeepCopier_freeDeepCopy(&result,m_rootGeneratorClone);}}
  if(m_pseudoRandomGenerator)PoolFree(m_pseudoRandomGenerator,8);
  hkbBehaviorGraph_setEventIdMap(0);hkbBehaviorGraph_setAttributeIdMap(0);hkbBehaviorGraph_setVariableIdMap(0);hkbBehaviorGraph_setCharacterPropertyIdMap(0);hkbBehaviorGraph_setData(0);hkbBehaviorGraph_setGlobalTransitionData(0);hkbBehaviorGraph_deleteOnDeactivate();
  if(p110)p110->Drop();
- if(!p118&&pa0)pa0->Destroy();pa0=0;
- if(p118)p118->Destroy();
- if(p120){for(__int64 i=p120->Next(0);(int)i<=p120->last;i=p120->Next((int)i+1))p120->data[(int)i].value->Drop();if(p120)p120->Destroy();}
+ if(!m_nodeTemplateToCloneMap&&m_idToStateMachineTemplateMap)m_idToStateMachineTemplateMap->Destroy();m_idToStateMachineTemplateMap=0;
+ if(m_nodeTemplateToCloneMap)m_nodeTemplateToCloneMap->Destroy();
+ if(m_stateListenerTemplateToCloneMap){for(__int64 i=m_stateListenerTemplateToCloneMap->Next(0);(int)i<=m_stateListenerTemplateToCloneMap->last;i=m_stateListenerTemplateToCloneMap->Next((int)i+1))m_stateListenerTemplateToCloneMap->data[(int)i].val->Drop();if(m_stateListenerTemplateToCloneMap)m_stateListenerTemplateToCloneMap->Destroy();}
  hkbBehaviorGraph_clearAllJobs();
- a198.Clear(4);a188.Clear(4);a178.Clear(4);a168.Clear(8);a158.Clear(8);a148.Clear(2);a128.Clear(8);
- Reset(p108);Reset(p100);Reset(pf8);Reset(pf0);Reset(pe8);Reset(pd0);Reset(pc8);Reset(pc0);
- aa8.Clear(4);a90.Clear(2);hkbGenerator_dtor();
+ m_internalToRootAttributeIdMap.Clear(4);m_internalToCharacterCharacterPropertyIdMap.Clear(4);m_internalToRootVariableIdMap.Clear(4);m_allPartitionMemory.Clear(8);m_jobs.Clear(8);m_intermediateOutputSizes.Clear(2);m_recentlyCreatedClones.Clear(8);
+ Reset(p108);Reset(p100);Reset(pf8);Reset(pf0);Reset(pe8);Reset(m_template);Reset(pc8);Reset(m_rootGenerator);
+ m_mirroredExternalIdMap.Clear(4);m_uniqueIdPool.Clear(2);hkbGenerator_dtor();
 }
 }   // namespace ns_hkbBehaviorGraph_dtor
 
@@ -130,22 +130,22 @@ void hkbBehaviorGraph_requestUpdateActiveNodes(int64_t self,int64_t *context,uin
 // @f4 0x14173e7a0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3293
 namespace ns_hkbBehaviorGraph_computeCheckSumOfActiveNodeIds {
 // src: reasoned 0x14173e7a0
-struct NodeInfo_x { char pad[0x40]; unsigned short id; };
-struct hkbNodeInfo { char pad[8]; NodeInfo_x* info; };
-struct ActiveNodes_x { hkbNodeInfo** data; int size; };
+struct hkbNode { char pad[0x40]; unsigned short m_id; };
+struct hkbNodeInfo { char pad[8]; hkbNode* m_nodeClone; };
+struct hkArray_hkbNodeInfo_ptr { hkbNodeInfo** m_data; int m_size; };
 class hkbBehaviorGraph {
 public:
     int computeCheckSumOfActiveNodeIds() const;
     char pad[0xe0];
-    ActiveNodes_x* m_activeNodes;
+    hkArray_hkbNodeInfo_ptr* m_activeNodes;
 };
 int hkbBehaviorGraph::computeCheckSumOfActiveNodeIds() const
 {
     int sum = 0;
-    ActiveNodes_x* a = m_activeNodes;
+    hkArray_hkbNodeInfo_ptr* a = m_activeNodes;
     if (a) {
-        for (int i = 0; i < a->size; ++i)
-            sum += a->data[i]->info->id;
+        for (int i = 0; i < a->m_size; ++i)
+            sum += a->m_data[i]->m_nodeClone->m_id;
     }
     return sum;
 }
@@ -186,36 +186,36 @@ public:
     unsigned char m_f144[0xc];
     int m_intermediateOutputSizes_m_size;
     unsigned char m_f154[4];
-    hkbGenerateNodesJob** m_jobs_data;
-    int m_jobs_size;
-    int m_jobs_cap;
-    void** m_other_data;
-    int m_other_size;
-    int m_other_cap;
+    hkbGenerateNodesJob** m_jobs_m_data;
+    int m_jobs_m_size;
+    int m_jobs_m_capacityAndFlags;
+    void** m_allPartitionMemory_m_data;
+    int m_allPartitionMemory_m_size;
+    int m_allPartitionMemory_m_capacityAndFlags;
 
     void clearAllJobs();
 };
 
 void hkbBehaviorGraph::clearAllJobs() {
     ThreadMem* tm = (ThreadMem*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    for (int i = 0; i < m_other_size; ++i) {
-        hkMemoryRouter_easyFree(tm->m_pool, m_other_data[i]);
+    for (int i = 0; i < m_allPartitionMemory_m_size; ++i) {
+        hkMemoryRouter_easyFree(tm->m_pool, m_allPartitionMemory_m_data[i]);
     }
-    m_other_size = 0;
+    m_allPartitionMemory_m_size = 0;
     hkMemoryRouter_easyFree(tm->m_pool, m_nodePartitionInfo);
     m_nodePartitionInfo = 0;
     m_intermediateOutputSizes_m_size = 0;
     m_numIntermediateOutputs = 0;
-    for (int i = 0; i < m_jobs_size; ++i) {
-        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_data[i]->m_characterInfo);
-        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_data[i]->m_variableAndAttributeSetups);
-        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_data[i]->m_intermediateOutputSizesSpu);
-        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_data[i]->m_nodeSetups);
-        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_data[i]->m_childrenIndices);
-        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_data[i]);
-        m_jobs_data[i] = 0;
+    for (int i = 0; i < m_jobs_m_size; ++i) {
+        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_m_data[i]->m_characterInfo);
+        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_m_data[i]->m_variableAndAttributeSetups);
+        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_m_data[i]->m_intermediateOutputSizesSpu);
+        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_m_data[i]->m_nodeSetups);
+        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_m_data[i]->m_childrenIndices);
+        hkMemoryRouter_easyFree(tm->m_pool, m_jobs_m_data[i]);
+        m_jobs_m_data[i] = 0;
     }
-    m_jobs_size = 0;
+    m_jobs_m_size = 0;
 }
 }   // namespace ns_hkbBehaviorGraph_clearAllJobs
 
@@ -376,9 +376,9 @@ class hkbBehaviorGraph
 public:
     struct StateMachineInfo
     {
-        void* m_stateMachine;
+        void* m_stateMachineTemplate;
         void* m_unused08;
-        hkArrayStandIn<short>* m_eventlessTransitions;
+        hkArrayStandIn<short>* m_eventlessGlobalTransitions;
         char m_pad18[0x18];
     };
 
@@ -387,7 +387,7 @@ public:
         void* m_vtable;
         int m_memSizeAndRefCount;
         hkArrayStandIn<StateMachineInfo> m_stateMachineInfos;
-        hkArrayStandIn<int> m_eventlessStateMachineIndices;
+        hkArrayStandIn<int> m_eventlessGlobalTransitionStateMachineIndices;
     };
 
     char m_generatorBase[0xe8];
@@ -404,10 +404,10 @@ void hkbBehaviorGraph::processEventlessGlobalTransitions(const hkbContext& conte
     GlobalTransitionData* globalData = m_globalTransitionData;
     if (globalData)
     {
-        for (int i = 0; i < globalData->m_eventlessStateMachineIndices.getSize(); i++)
+        for (int i = 0; i < globalData->m_eventlessGlobalTransitionStateMachineIndices.getSize(); i++)
         {
-            StateMachineInfo* info = &m_globalTransitionData->m_stateMachineInfos[globalData->m_eventlessStateMachineIndices[i]];
-            hkArrayStandIn<short>* transitions = info->m_eventlessTransitions;
+            StateMachineInfo* info = &m_globalTransitionData->m_stateMachineInfos[globalData->m_eventlessGlobalTransitionStateMachineIndices[i]];
+            hkArrayStandIn<short>* transitions = info->m_eventlessGlobalTransitions;
             for (int j = 0; j < transitions->getSize(); j++)
             {
                 if (processGlobalTransition(context, info, (*transitions)[j]))
@@ -435,22 +435,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
+	char* m_cur;
 	char m_pad2[8];
-	void* m_pBlockStart;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -465,12 +465,12 @@ template <typename T>
 class hkLocalBuffer
 {
 public:
-	T* m_pData;
-	int m_iSize;
+	T* m_data;
+	int m_size;
 
 	~hkLocalBuffer()
 	{
-		hkLifoAllocator::free(m_pData, m_iSize * (int)sizeof(T));
+		hkLifoAllocator::free(m_data, m_size * (int)sizeof(T));
 	}
 };
 
@@ -744,12 +744,12 @@ struct hkReferencedObject {
     };
 };
 
-struct hkRefPtr {
+struct hkRefVariant {
     hkReferencedObject* m_pntr;
-    ~hkRefPtr();
+    ~hkRefVariant();
 };
 
-hkRefPtr::~hkRefPtr() {
+hkRefVariant::~hkRefVariant() {
     hkReferencedObject* ptr = m_pntr;
     if (ptr && ptr->m_memSizeAndFlags != 0) {
         long oldVal;
@@ -3368,10 +3368,10 @@ template class hkArray<hkRefPtr<hkbNodeInternalStateInfo>, hkContainerHeapAlloca
 
 // @f4 0x141748180  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.inl:359
 namespace ns_hkbBehaviorGraph_relinquishUniqueIdForTransitionEffect {
-struct UShortArray {
-    uint16_t* data;
-    uint32_t count;
-    uint32_t capacityBits;
+struct hkArray_unsigned_short {
+    uint16_t* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkbBehaviorGraph {
@@ -3393,23 +3393,23 @@ struct hkbBehaviorGraph {
     uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
-    UShortArray m_uniqueIdPool;
+    hkArray_unsigned_short m_uniqueIdPool;
     void relinquishUniqueIdForTransitionEffect(uint16_t value);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lockBase, UShortArray* array, uint32_t allocatorTag);
+void hkArrayUtil_reserveMore(void* lockBase, hkArray_unsigned_short* array, uint32_t allocatorTag);
 
 void hkbBehaviorGraph::relinquishUniqueIdForTransitionEffect(uint16_t id)
 {
-    UShortArray* array = &m_uniqueIdPool;
+    hkArray_unsigned_short* array = &m_uniqueIdPool;
 
-    if (array->count == (array->capacityBits & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 2);
 
-    array->data[(int64_t)(int32_t)array->count] = id;
-    array->count++;
+    array->m_data[(int64_t)(int32_t)array->m_size] = id;
+    array->m_size++;
 }
 }   // namespace ns_hkbBehaviorGraph_relinquishUniqueIdForTransitionEffect
 
@@ -3956,7 +3956,7 @@ public:
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    void* m_activeListener;                       // 30
+    void* m_userData;                       // 30
     uint64_t m_name_m_stringAndFlag;
     uint64_t unk40;
     uint64_t m_nodeInfo;
@@ -4001,13 +4001,13 @@ public:
     uint64_t m_allPartitionMemory_m_data;
     uint64_t unk170;
     uint64_t m_internalToRootVariableIdMap_m_data;
-    int m_numActive180;                           // 180
+    int m_internalToRootVariableIdMap_m_size;                           // 180
     int m_internalToRootVariableIdMap_m_capacityAndFlags;
     uint64_t m_internalToCharacterCharacterPropertyIdMap_m_data;
-    int m_numActive190;                           // 190
+    int m_internalToCharacterCharacterPropertyIdMap_m_size;                           // 190
     int m_internalToCharacterCharacterPropertyIdMap_m_capacityAndFlags;
     uint64_t m_internalToRootAttributeIdMap_m_data;
-    int m_numActive1a0;                           // 1a0
+    int m_internalToRootAttributeIdMap_m_size;                           // 1a0
     int m_internalToRootAttributeIdMap_m_capacityAndFlags;
     uint16_t m_nextUniqueId;
     bool m_isActive;                              // 1aa
@@ -4022,12 +4022,12 @@ void hkbBehaviorGraph::deactivate(const hkbContext& context) {
         if (m_variableMode == VARIABLE_MODE_DISCARD_WHEN_INACTIVE && m_variableValueSet)
             m_variableValueSet = 0;
         context.m_behavior = 0;
-    } else if (m_activeListener && IBehaviorGraphSymbolSwapSingleton_pInstance) {
+    } else if (m_userData && IBehaviorGraphSymbolSwapSingleton_pInstance) {
         IBehaviorGraphSymbolSwapSingleton_pInstance->OnSubBehaviorDeactivateImpl(context, this);
     }
-    m_numActive180 = 0;
-    m_numActive1a0 = 0;
-    m_numActive190 = 0;
+    m_internalToRootVariableIdMap_m_size = 0;
+    m_internalToRootAttributeIdMap_m_size = 0;
+    m_internalToCharacterCharacterPropertyIdMap_m_size = 0;
 }
 }   // namespace ns_hkbBehaviorGraph_deactivate
 
@@ -4044,7 +4044,7 @@ __forceinline void construct(ChildInfo* p, int n) {
     }
 }
 
-struct ChildInfoArray {
+struct hkArray_hkbNodeChildInfo {
     ChildInfo* m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -4063,7 +4063,7 @@ struct ChildInfoArray {
 };
 
 struct ChildrenInfo {
-    ChildInfoArray* m_childInfos;
+    hkArray_hkbNodeChildInfo* m_childInfos;
 };
 
 class hkbGenerator;
@@ -4271,16 +4271,16 @@ class hkContainerTempAllocator;
 
 struct NodeBehaviorPair
 {
-    hkbNode* node;
-    void* behavior;
+    hkbNode* m_nodeTemplate;
+    void* m_behavior;
 };
 
 template <class T, class A>
 struct hkArrayLocal
 {
-    T* data;
-    int size;
-    int capacityAndFlags;
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 void hkbUtils_collectNodesLeafFirst(hkbNode* root, const hkbBehaviorGraph* graph, int includeRoot,
@@ -4303,30 +4303,30 @@ public:
 void hkbBehaviorGraph::setToCloneStateDefault()
 {
     hkArrayLocal<NodeBehaviorPair, hkContainerTempAllocator> nodeInfo;
-    nodeInfo.data = 0;
-    nodeInfo.size = 0;
-    nodeInfo.capacityAndFlags = 0x80000000;
+    nodeInfo.m_data = 0;
+    nodeInfo.m_size = 0;
+    nodeInfo.m_capacityAndFlags = 0x80000000;
 
     hkbUtils_collectNodesLeafFirst(m_rootGenerator, this, 0, nodeInfo);
 
-    int64_t count = nodeInfo.size;
+    int64_t count = nodeInfo.m_size;
     if (count > 0)
     {
         int index = 0;
         do
         {
             index += 0x10;
-            hkbNode* node = *reinterpret_cast<hkbNode**>(reinterpret_cast<uint8_t*>(nodeInfo.data) + index - 0x10);
+            hkbNode* node = *reinterpret_cast<hkbNode**>(reinterpret_cast<uint8_t*>(nodeInfo.m_data) + index - 0x10);
             reinterpret_cast<uint8_t*>(node)[0x42] = 0;
             --count;
         } while (count != 0);
     }
 
-    int capacityAndFlags = nodeInfo.capacityAndFlags;
-    nodeInfo.size = 0;
+    int capacityAndFlags = nodeInfo.m_capacityAndFlags;
+    nodeInfo.m_size = 0;
     if (capacityAndFlags >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerTempAllocator_s_alloc)->bufFree(nodeInfo.data, (capacityAndFlags & 0x3fffffff) * 16);
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerTempAllocator_s_alloc)->bufFree(nodeInfo.m_data, (capacityAndFlags & 0x3fffffff) * 16);
     }
 }
 }   // namespace ns_hkbBehaviorGraph_setToCloneStateDefault

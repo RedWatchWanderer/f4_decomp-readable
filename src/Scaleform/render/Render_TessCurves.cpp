@@ -8,8 +8,8 @@
 
 struct ScaledShape
 {
-	uint32_t unk00;  // 00
-	float radius;    // 04
+	uint32_t Epsilon;  // 00
+	float CurveTolerance;    // 04
 };
 
 class ExtentSource
@@ -31,7 +31,7 @@ void ExtentSource::Scaleform_Render_TessellateCubicCurve(const ScaledShape* a_sh
 {
 	float firstExtent = GetFirstExtent();
 	float secondExtent = GetSecondExtent();
-	float scaledRadius = a_shape->radius * 0.25f;
+	float scaledRadius = a_shape->CurveTolerance * 0.25f;
 	Scaleform_Render_TessellateCubicRecursively(scaledRadius * scaledRadius, firstExtent, secondExtent, a_value0, a_value1, a_value2, a_value3,
 		a_value4, a_value5, 0);
 }

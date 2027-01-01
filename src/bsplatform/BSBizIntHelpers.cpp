@@ -393,46 +393,46 @@ void BSPlatform_BSBizIntEventManager_HandleBNetShutdown()
 namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetLogin {
 extern void* imp_stricmp;
 
-struct StaticString
+struct BSStaticStringT_40
 {
     uint8_t unk00[0x30];
-    uint16_t length;
+    uint16_t sLen;
     uint8_t unk32[6];
 };
 
-struct AccountIdString
+struct BSStringT_char_1
 {
-    char* data;
-    uint16_t length;
+    char* pString;
+    uint16_t sLen;
     uint8_t unk0a[6];
 };
 
 struct BSBizIntEventManager
 {
-    StaticString session;
-    StaticString persistent;
-    AccountIdString accountId;
-    uint32_t menuType;
-    uint8_t didInitial;
+    BSStaticStringT_40 sSessionUuid;
+    BSStaticStringT_40 sPersistentUuid;
+    BSStringT_char_1 sAccountId;
+    uint32_t eMenuTypeOn;
+    uint8_t bDidInitialDauEvent;
     uint8_t unk85[3];
     void HandleBNetLogin(const char* accountId);
 };
 
 extern "C" void GenerateUuid(BSBizIntEventManager* manager, uint32_t mode);
-extern "C" void GetPersistentUuid(StaticString* str);
-extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(AccountIdString* str, const char* value, uint64_t count);
+extern "C" void GetPersistentUuid(BSStaticStringT_40* str);
+extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1* str, const char* value, uint64_t count);
 extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t eventType, BSBizIntEventManager* manager, const char* label);
 
 // src: PC_PDB_2019 0x1425b0fa0
 void BSBizIntEventManager::HandleBNetLogin(const char* apAccountId)
 {
-    if (session.length == 0)
+    if (sSessionUuid.sLen == 0)
         GenerateUuid(this, 0);
 
-    if (persistent.length == 0)
-        GetPersistentUuid(&persistent);
+    if (sPersistentUuid.sLen == 0)
+        GetPersistentUuid(&sPersistentUuid);
 
-    char* raw = this->accountId.data;
+    char* raw = this->sAccountId.pString;
     const char* current = "";
     if (raw)
         current = raw;
@@ -444,13 +444,13 @@ void BSBizIntEventManager::HandleBNetLogin(const char* apAccountId)
         goto skipReset;
     }
 
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->accountId, "", 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->sAccountId, "", 0);
 
 skipReset:
     uint32_t eventType;
     const char* label;
-    if (this->accountId.length == 0) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->accountId, apAccountId, 0);
+    if (this->sAccountId.sLen == 0) {
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(&this->sAccountId, apAccountId, 0);
         label = "BI Event: Login (Initial)";
         eventType = 2;
     } else {
@@ -472,7 +472,7 @@ namespace ns_BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent {
 // src: reasoned name
 struct BSBizIntEventManager {
     char unknown000[0x80];
-    uint32_t mode;
+    uint32_t eMenuTypeOn;
 
     void BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(uint32_t index);
 };
@@ -481,7 +481,7 @@ struct BSBizIntEventManager {
 void BSBizIntEventManager::BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent(uint32_t aeClientEvent)
 {
     uint32_t modes[3] = { 1, 2, 3 };
-    mode = modes[aeClientEvent];
+    eMenuTypeOn = modes[aeClientEvent];
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleClientTrackingEvent
 
@@ -519,12 +519,12 @@ struct BSBizIntEventManager {
     uint8_t unk00[0x38];
     uint8_t unk38[0x38];
     uint8_t unk70[0x14];
-    uint8_t unk84;
+    uint8_t bDidInitialDauEvent;
 };
 
 extern "C" void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedOut(BSBizIntEventManager* self)
 {
-    self->unk84 = 0;
+    self->bDidInitialDauEvent = 0;
     BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, "", 0);
     BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self->unk38, "", 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self->unk70, "", 0);
@@ -539,22 +539,22 @@ extern "C" void LogClientEventToBNet_InternalEventType_BSPlatform(uint32_t a, vo
 
 struct BSBizIntEventManager {
     uint8_t unk00[0x30];
-    uint16_t f30;
+    uint16_t sSessionUuid_sLen;
     uint8_t unk32[0x36];
-    uint16_t f68;
+    uint16_t sPersistentUuid_sLen;
     uint8_t unk6a[0x1a];
-    uint8_t f84;
+    uint8_t bDidInitialDauEvent;
 };
 
 extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(BSBizIntEventManager* self, bool aIsConstrained)
 {
-    if (self->f84 == 0 || aIsConstrained != 0) {
+    if (self->bDidInitialDauEvent == 0 || aIsConstrained != 0) {
         return;
     }
-    if (self->f30 == 0) {
+    if (self->sSessionUuid_sLen == 0) {
         GenerateUuid(self, 0);
     }
-    if (self->f68 == 0) {
+    if (self->sPersistentUuid_sLen == 0) {
         GetPersistentUuid(&self->unk32[6]);
     }
     LogClientEventToBNet_InternalEventType_BSPlatform(1, self, "BI Event: DAU Resume");
@@ -798,7 +798,7 @@ struct BSEventLogInfo {
   ~BSEventLogInfo();
 };
 struct BSStaticString40 {
-  char storage[40];
+  char pMemberString[40];
   BSString string;
 };
 class BSBizIntEventManager {
@@ -884,28 +884,28 @@ struct BSEventLogInfo;
 
 struct BSEventLogInfo
 {
-	unsigned int u0;
+	unsigned int eEventType;
 	char pad04[0x4];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 iTimestamp;
+	unsigned __int64 sSessionId_pString;
 	unsigned int u18;
 	char pad1c[0x4];
-	unsigned __int64 u20;
+	unsigned __int64 sBizIntEventType_pString;
 	unsigned int u28;
 	char pad2c[0x4];
-	unsigned __int64 u30;
+	unsigned __int64 sPayload_pString;
 	unsigned int u38;
 };
 
 BSEventLogInfo* BSPlatform_BSEventLogInfo_ctor(BSEventLogInfo* apThis, unsigned int aeEventType, __int64 aiTimestamp)
 {
-	apThis->u0 = (unsigned int)aeEventType;
-	apThis->u8 = aiTimestamp;
-	apThis->u10 = 0;
+	apThis->eEventType = (unsigned int)aeEventType;
+	apThis->iTimestamp = aiTimestamp;
+	apThis->sSessionId_pString = 0;
 	apThis->u18 = 0;
-	apThis->u20 = 0;
+	apThis->sBizIntEventType_pString = 0;
 	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->sPayload_pString = 0;
 	apThis->u38 = 0;
 	return apThis;
 }
@@ -997,11 +997,11 @@ void BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 
 // @f4 0x1425b1ad0  bscore/bsstring.h:717
 namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_Set {
-struct StaticString {
-    char buf[0x28];
-    char* data;
-    uint16_t len;
-    uint16_t cap;
+struct BSStringT_char_40_FixedLengthMemoryManagementPol {
+    char pMemberString[0x28];
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     // Copies up to maxLen characters into fixed inline buffer storage.
     // src: reasoned name
@@ -1009,16 +1009,16 @@ struct StaticString {
 };
 
 
-bool StaticString::Set(const char* apString, size_t auiMaxLen) {
+bool BSStringT_char_40_FixedLengthMemoryManagementPol::Set(const char* apString, size_t auiMaxLen) {
     size_t slen = apString ? strlen(apString) : 0;
     if (!auiMaxLen) {
         auiMaxLen = slen + 1;
     } else {
         ++auiMaxLen;
     }
-    if (auiMaxLen > cap) {
-        data = buf;
-        cap = 0x28;
+    if (auiMaxLen > sMaxLen) {
+        pString = pMemberString;
+        sMaxLen = 0x28;
         if (auiMaxLen > 0x28) {
             auiMaxLen = 0x28;
         }
@@ -1026,27 +1026,27 @@ bool StaticString::Set(const char* apString, size_t auiMaxLen) {
     if (auiMaxLen <= slen) {
         slen = auiMaxLen - 1;
     }
-    if (data) {
+    if (pString) {
         if (apString) {
-            if (cap >= 1) {
-                size_t copyCap = (cap < slen) ? cap : slen;
-                if (apString + slen > data && data + copyCap > apString) {
-                    memmove_s(data, copyCap, apString, slen);
+            if (sMaxLen >= 1) {
+                size_t copyCap = (sMaxLen < slen) ? sMaxLen : slen;
+                if (apString + slen > pString && pString + copyCap > apString) {
+                    memmove_s(pString, copyCap, apString, slen);
                 } else {
-                    memcpy_s(data, copyCap, apString, slen);
+                    memcpy_s(pString, copyCap, apString, slen);
                 }
-                data[slen] = '\0';
-                len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
+                pString[slen] = '\0';
+                sLen = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
             } else {
-                len = 0;
+                sLen = 0;
             }
         } else if (auiMaxLen) {
-            *data = '\0';
-            len = 0;
+            *pString = '\0';
+            sLen = 0;
         } else {
-            data = 0;
-            len = 0;
-            cap = 0;
+            pString = 0;
+            sLen = 0;
+            sMaxLen = 0;
         }
     }
     return slen != 0;
@@ -1055,22 +1055,22 @@ bool StaticString::Set(const char* apString, size_t auiMaxLen) {
 
 // @f4 0x1425b1bd0  bscore/bsstring.h:779
 namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF {
-struct FixedString {
+struct BSStringT_char_40_FixedLengthMemoryManagementPol {
     uint64_t b000;
     uint64_t b008;
     uint64_t b010;
     uint64_t b018;
     uint64_t b020;
-    char* data;
-    uint16_t size;
-    uint16_t capacity;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     int BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(char* fmt, va_list args);
 };
 
 // Formats a va_list string into a 4KB stack buffer and assigns it to the fixed-capacity string.
 // src: reasoned name
-int FixedString::BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(char* apFormat, va_list aList) {
+int BSStringT_char_40_FixedLengthMemoryManagementPol::BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(char* apFormat, va_list aList) {
     char pstring[4096];
     if (strlen(apFormat) > 4096) {
         apFormat[4095] = '\0';
@@ -1078,10 +1078,10 @@ int FixedString::BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(char*
     int res = vsprintf_s(pstring, sizeof(pstring), apFormat, aList);
     size_t len = strlen(pstring);
     size_t needed = len + 1;
-    size_t curCap = capacity;
+    size_t curCap = sMaxLen;
     if (needed > curCap) {
-        data = reinterpret_cast<char*>(this);
-        capacity = 40;
+        pString = reinterpret_cast<char*>(this);
+        sMaxLen = 40;
         if (needed > 40) {
             needed = 40;
         }
@@ -1089,20 +1089,20 @@ int FixedString::BSStringT_char_40_FixedLengthMemoryManagementPol_VSPrintF(char*
     if (needed <= len) {
         len = needed - 1;
     }
-    if (data) {
-        uint16_t cap16 = capacity;
+    if (pString) {
+        uint16_t cap16 = sMaxLen;
         if (cap16 >= 1) {
             size_t capSz = cap16;
             size_t copyLen = (capSz < len) ? capSz : len;
-            if (pstring + len > data && data + copyLen > pstring) {
-                memmove_s(data, copyLen, pstring, len);
+            if (pstring + len > pString && pString + copyLen > pstring) {
+                memmove_s(pString, copyLen, pstring, len);
             } else {
-                memcpy_s(data, copyLen, pstring, len);
+                memcpy_s(pString, copyLen, pstring, len);
             }
-            data[len] = '\0';
-            size = static_cast<uint16_t>(len <= 0xffff ? len : 0xffff);
+            pString[len] = '\0';
+            sLen = static_cast<uint16_t>(len <= 0xffff ? len : 0xffff);
         } else {
-            size = 0;
+            sLen = 0;
         }
     }
     return res;

@@ -8431,15 +8431,15 @@ void bnet_impl_Memory_AllocateInstance_bnet_UgcListCategoriesResult()
 namespace ns_bnet_impl_Memory_Delete_bnet_UgcListCategoriesResult {
 
 // The heap block and its two ends; giving it back also frees the object itself.
-struct StateStorage {
-    ~StateStorage();
+struct std_vector {
+    ~std_vector();
 
-    void* unk00;                     // 00
-    void* unk08;                     // 08
-    uint64_t unk10;                  // 10
+    void* _Myfirst;                     // 00
+    void* _Mylast;                     // 08
+    uint64_t _Myend;                  // 10
 };
 
-struct ObjectState : StateStorage {
+struct ObjectState : std_vector {
     ~ObjectState();
 
     void* unk18;                     // 18
@@ -8447,10 +8447,10 @@ struct ObjectState : StateStorage {
 
 void bnet_impl_FixedVector_ClearStaticBuffer_64_40(ObjectState* state);
 void std_vector_clear_FixedString_64(ObjectState* state);
-void std_vector_Tidy_FixedString_64(StateStorage* state);
+void std_vector_Tidy_FixedString_64(std_vector* state);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* block);
 
-inline StateStorage::~StateStorage()
+inline std_vector::~std_vector()
 {
     std_vector_Tidy_FixedString_64(this);
     bnet_impl_detail_ToValue_ctor_helper(this);
@@ -8458,7 +8458,7 @@ inline StateStorage::~StateStorage()
 
 inline ObjectState::~ObjectState()
 {
-    if (unk00 == unk08)
+    if (_Myfirst == _Mylast)
         bnet_impl_FixedVector_ClearStaticBuffer_64_40(this);
     else
         std_vector_clear_FixedString_64(this);
@@ -8478,15 +8478,15 @@ void bnet_impl_Memory_Deleter_bnet_UgcListCategoriesResult(ObjectState* state)
 namespace ns_bnet_impl_Memory_Deleter_bnet_UgcListCategoriesResult {
 
 // The heap block and its two ends; giving it back also frees the object itself.
-struct StateStorage {
-    ~StateStorage();
+struct std_vector {
+    ~std_vector();
 
-    void* unk00;                     // 00
-    void* unk08;                     // 08
-    uint64_t unk10;                  // 10
+    void* _Myfirst;                     // 00
+    void* _Mylast;                     // 08
+    uint64_t _Myend;                  // 10
 };
 
-struct ObjectState : StateStorage {
+struct ObjectState : std_vector {
     ~ObjectState();
 
     void* unk18;                     // 18
@@ -8494,10 +8494,10 @@ struct ObjectState : StateStorage {
 
 void bnet_impl_FixedVector_ClearStaticBuffer_64_40(ObjectState* state);
 void std_vector_clear_FixedString_64(ObjectState* state);
-void std_vector_Tidy_FixedString_64(StateStorage* state);
+void std_vector_Tidy_FixedString_64(std_vector* state);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* block);
 
-inline StateStorage::~StateStorage()
+inline std_vector::~std_vector()
 {
     std_vector_Tidy_FixedString_64(this);
     bnet_impl_detail_ToValue_ctor_helper(this);
@@ -8505,7 +8505,7 @@ inline StateStorage::~StateStorage()
 
 inline ObjectState::~ObjectState()
 {
-    if (unk00 == unk08)
+    if (_Myfirst == _Mylast)
         bnet_impl_FixedVector_ClearStaticBuffer_64_40(this);
     else
         std_vector_clear_FixedString_64(this);
@@ -8567,29 +8567,29 @@ struct Vector
     ~Vector() { std_vector_Tidy_FixedString_32(this); }
 };
 
-struct Obj
+struct bnet__impl_FixedVector
 {
     Vector items;
-    unsigned __int64 count;
-    ~Obj();
+    unsigned __int64 m_size;
+    ~bnet__impl_FixedVector();
 };
 
-void bnet_impl_FixedVector_ClearStaticBuffer_32_16(Obj* self);
+void bnet_impl_FixedVector_ClearStaticBuffer_32_16(bnet__impl_FixedVector* self);
 
-inline Obj::~Obj()
+inline bnet__impl_FixedVector::~bnet__impl_FixedVector()
 {
     if (items.empty())
         bnet_impl_FixedVector_ClearStaticBuffer_32_16(this);
     else
         items.std_vector_clear_FixedString_32();
-    count = 0;
+    m_size = 0;
 }
 
-void bnet_impl_Memory_Delete_32_16(Obj* p)
+void bnet_impl_Memory_Delete_32_16(bnet__impl_FixedVector* p)
 {
     if (p)
     {
-        p->~Obj();
+        p->~bnet__impl_FixedVector();
         bnet_impl_detail_ToValue_ctor_helper(p);
     }
 }
@@ -8612,29 +8612,29 @@ struct Vector
     ~Vector() { std_vector_Tidy_FixedString_32(this); }
 };
 
-struct Obj
+struct bnet__impl_FixedVector
 {
     Vector items;
-    unsigned __int64 count;
-    ~Obj();
+    unsigned __int64 m_size;
+    ~bnet__impl_FixedVector();
 };
 
-void bnet_impl_FixedVector_ClearStaticBuffer_32_16(Obj* self);
+void bnet_impl_FixedVector_ClearStaticBuffer_32_16(bnet__impl_FixedVector* self);
 
-inline Obj::~Obj()
+inline bnet__impl_FixedVector::~bnet__impl_FixedVector()
 {
     if (items.empty())
         bnet_impl_FixedVector_ClearStaticBuffer_32_16(this);
     else
         items.std_vector_clear_FixedString_32();
-    count = 0;
+    m_size = 0;
 }
 
-void bnet_impl_Memory_Deleter_32_16(Obj* p)
+void bnet_impl_Memory_Deleter_32_16(bnet__impl_FixedVector* p)
 {
     if (p)
     {
-        p->~Obj();
+        p->~bnet__impl_FixedVector();
         bnet_impl_detail_ToValue_ctor_helper(p);
     }
 }
@@ -8836,19 +8836,19 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* p); // bnet free funct
 
 void std_vector_Tidy_FixedString_128(void* v); // std::vector::~vector
 
-struct Vector
+struct std_vector
 {
-    void* first;
-    void* last;
-    void* end;
-    bool empty() const { return first == last; }
+    void* _Myfirst;
+    void* _Mylast;
+    void* _Myend;
+    bool empty() const { return _Myfirst == _Mylast; }
     void std_vector_clear_FixedString_128(); // std::vector::clear
-    ~Vector() { std_vector_Tidy_FixedString_128(this); }
+    ~std_vector() { std_vector_Tidy_FixedString_128(this); }
 };
 
 struct Obj
 {
-    Vector items;
+    std_vector items;
     unsigned __int64 count;
     ~Obj();
 };
@@ -9146,29 +9146,29 @@ struct Vector
     ~Vector() { std_vector_Tidy_FixedString_10(this); }
 };
 
-struct Obj
+struct bnet__impl_FixedVector
 {
     Vector items;
-    unsigned __int64 count;
-    ~Obj();
+    unsigned __int64 m_size;
+    ~bnet__impl_FixedVector();
 };
 
-void bnet_impl_FixedVector_ClearStaticBuffer_10_16(Obj* self);
+void bnet_impl_FixedVector_ClearStaticBuffer_10_16(bnet__impl_FixedVector* self);
 
-inline Obj::~Obj()
+inline bnet__impl_FixedVector::~bnet__impl_FixedVector()
 {
     if (items.empty())
         bnet_impl_FixedVector_ClearStaticBuffer_10_16(this);
     else
         items.std_vector_clear_FixedString_10();
-    count = 0;
+    m_size = 0;
 }
 
-void bnet_impl_Memory_Delete_FixedVector_FixedString(Obj* p)
+void bnet_impl_Memory_Delete_FixedVector_FixedString(bnet__impl_FixedVector* p)
 {
     if (p)
     {
-        p->~Obj();
+        p->~bnet__impl_FixedVector();
         bnet_impl_detail_ToValue_ctor_helper(p);
     }
 }
@@ -9191,29 +9191,29 @@ struct Vector
     ~Vector() { std_vector_Tidy_FixedString_10(this); }
 };
 
-struct Obj
+struct bnet__impl_FixedVector
 {
     Vector items;
-    unsigned __int64 count;
-    ~Obj();
+    unsigned __int64 m_size;
+    ~bnet__impl_FixedVector();
 };
 
-void bnet_impl_FixedVector_ClearStaticBuffer_10_16(Obj* self);
+void bnet_impl_FixedVector_ClearStaticBuffer_10_16(bnet__impl_FixedVector* self);
 
-inline Obj::~Obj()
+inline bnet__impl_FixedVector::~bnet__impl_FixedVector()
 {
     if (items.empty())
         bnet_impl_FixedVector_ClearStaticBuffer_10_16(this);
     else
         items.std_vector_clear_FixedString_10();
-    count = 0;
+    m_size = 0;
 }
 
-void bnet_impl_Memory_Deleter_FixedVector_FixedString(Obj* p)
+void bnet_impl_Memory_Deleter_FixedVector_FixedString(bnet__impl_FixedVector* p)
 {
     if (p)
     {
-        p->~Obj();
+        p->~bnet__impl_FixedVector();
         bnet_impl_detail_ToValue_ctor_helper(p);
     }
 }

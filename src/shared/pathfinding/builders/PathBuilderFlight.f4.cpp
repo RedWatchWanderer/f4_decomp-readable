@@ -419,7 +419,7 @@ inline NiPoint3 operator-(const NiPoint3& a, const NiPoint3& b) { NiPoint3 r; r.
 class BSPathingGoal
 {
 public:
-	float fTargetAngle;                // 00
+	float TargetPoint_x;                // 00
 	char pad04[0x8];
 	float fTargetAngleTolerance;       // 0C
 	BSPathingLocation Location;        // 10
@@ -434,7 +434,7 @@ public:
 	float fSearchRadius;               // 174
 	float fSphereRadius;               // 178
 	unsigned short usMaxSearchAttempts;   // 17C
-	bool bSetGoalAngle;                // 17E
+	bool bSearchOverrideGoalAngle;                // 17E
 };
 
 template <class T>
@@ -454,7 +454,7 @@ template <class Interface>
 class BSPointerHandleSmartPointer
 {
 public:
-	void* pPtr;   // 00
+	void* m_pObject;   // 00
 };
 
 // A handle to a reference.
@@ -462,9 +462,9 @@ template <class T>
 class BSPointerHandle
 {
 public:
-	BSPointerHandle(const BSPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
+	BSPointerHandle(const BSPointerHandle& arOther) : iBits(arOther.iBits) {}
 
-	unsigned int uiHandle;   // 00
+	unsigned int iBits;   // 00
 };
 
 template <class T>
@@ -499,10 +499,10 @@ public:
 class BSPathingAvoidNodeArray : public BSTArray<BSPathingAvoidNode>
 {
 public:
-	BSPathingAvoidNodeArray() : uiRefCount(0) {}
+	BSPathingAvoidNodeArray() : m_uiRefCount(0) {}
 	~BSPathingAvoidNodeArray() { Clear(); }
 
-	unsigned int uiRefCount;   // 18
+	unsigned int m_uiRefCount;   // 18
 };
 
 class NavMeshSearchFitSphere
@@ -535,8 +535,8 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 // The captures of the lambda that adds each high actor near the landing to the nodes to avoid.
 struct AvoidActorClosure
 {
-	const RefPointer* pRef;
-	BSPathingAvoidNodeArray* pAvoidNodes;
+	const RefPointer* arspRef;
+	BSPathingAvoidNodeArray* arAvoidNodeA;
 };
 
 // That lambda's body, which the game compiled as its own function.
@@ -586,14 +586,14 @@ bool PathBuilderFlight::FindNavMeshLandingLocation(
 	if (bFound)
 	{
 		PathingRequestFlyLand* pRequest = arspRequest.pPtr;
-		if (pRequest->bSetGoalAngle)
+		if (pRequest->bSearchOverrideGoalAngle)
 		{
 			NiPoint3 kDir;
 			kDir = pRequest->Goal.Location.Location - arLandingLoc.Location;
 			float fHeading = MovementUtils::ComputeHeadingFromVector(kDir);
 			pRequest->Goal.Location.uiClientData &= ~8;
 			pRequest->Goal.Location.uiClientData |= 4;
-			pRequest->Goal.fTargetAngle = fHeading;
+			pRequest->Goal.TargetPoint_x = fHeading;
 			pRequest->Goal.fTargetAngleTolerance = 0.0f;
 		}
 	}
@@ -617,19 +617,19 @@ void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
 
-struct SharedBlockRef {
-    BSPathingSolution* block;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SharedBlockRef(const SharedBlockRef& other)
+    BSTSmartPointer_BSPathingSolution(const BSTSmartPointer_BSPathingSolution& other)
     {
-        block = other.block;
-        if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
+        pPtr = other.pPtr;
+        if (pPtr != 0)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
 
-    ~SharedBlockRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        BSPathingSolution* held = block;
+        BSPathingSolution* held = pPtr;
         if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -650,10 +650,10 @@ struct CountedRef {
 
 
 uint32_t PathingRequestFly_GetClassType();
-bool PathBuilderFlight_BuildFlightPath(CountedRef* target, SharedBlockRef* source);
+bool PathBuilderFlight_BuildFlightPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFly(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetType() == PathingRequestFly_GetClassType()) {
@@ -688,19 +688,19 @@ void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
 
-struct SharedBlockRef {
-    BSPathingSolution* block;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SharedBlockRef(const SharedBlockRef& other)
+    BSTSmartPointer_BSPathingSolution(const BSTSmartPointer_BSPathingSolution& other)
     {
-        block = other.block;
-        if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
+        pPtr = other.pPtr;
+        if (pPtr != 0)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
 
-    ~SharedBlockRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        BSPathingSolution* held = block;
+        BSPathingSolution* held = pPtr;
         if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -721,10 +721,10 @@ struct CountedRef {
 
 
 uint32_t PathingRequestFlyAction_GetClassType();
-bool PathBuilderFlight_BuildFlightActionPath(CountedRef* target, SharedBlockRef* source);
+bool PathBuilderFlight_BuildFlightActionPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyAction(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetType() == PathingRequestFlyAction_GetClassType()) {
@@ -759,19 +759,19 @@ void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
 
-struct SharedBlockRef {
-    BSPathingSolution* block;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SharedBlockRef(const SharedBlockRef& other)
+    BSTSmartPointer_BSPathingSolution(const BSTSmartPointer_BSPathingSolution& other)
     {
-        block = other.block;
-        if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
+        pPtr = other.pPtr;
+        if (pPtr != 0)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
 
-    ~SharedBlockRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        BSPathingSolution* held = block;
+        BSPathingSolution* held = pPtr;
         if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -792,10 +792,10 @@ struct CountedRef {
 
 
 uint32_t PathingRequestFlyHover_GetClassType();
-bool PathBuilderFlight_BuildFlightHoverPath(CountedRef* target, SharedBlockRef* source);
+bool PathBuilderFlight_BuildFlightHoverPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyHover(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetType() == PathingRequestFlyHover_GetClassType()) {
@@ -830,19 +830,19 @@ void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
 
-struct SharedBlockRef {
-    BSPathingSolution* block;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SharedBlockRef(const SharedBlockRef& other)
+    BSTSmartPointer_BSPathingSolution(const BSTSmartPointer_BSPathingSolution& other)
     {
-        block = other.block;
-        if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
+        pPtr = other.pPtr;
+        if (pPtr != 0)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
 
-    ~SharedBlockRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        BSPathingSolution* held = block;
+        BSPathingSolution* held = pPtr;
         if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -863,10 +863,10 @@ struct CountedRef {
 
 
 uint32_t PathingRequestFlyLand_GetClassType();
-bool PathBuilderFlight_BuildFlightLandPath(CountedRef* target, SharedBlockRef* source);
+bool PathBuilderFlight_BuildFlightLandPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyLand(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetType() == PathingRequestFlyLand_GetClassType()) {
@@ -901,19 +901,19 @@ void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
 
-struct SharedBlockRef {
-    BSPathingSolution* block;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SharedBlockRef(const SharedBlockRef& other)
+    BSTSmartPointer_BSPathingSolution(const BSTSmartPointer_BSPathingSolution& other)
     {
-        block = other.block;
-        if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
+        pPtr = other.pPtr;
+        if (pPtr != 0)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
 
-    ~SharedBlockRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        BSPathingSolution* held = block;
+        BSPathingSolution* held = pPtr;
         if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -934,10 +934,10 @@ struct CountedRef {
 
 
 uint32_t PathingRequestFlyOrbit_GetClassType();
-bool PathBuilderFlight_BuildFlightOrbitPath(CountedRef* target, SharedBlockRef* source);
+bool PathBuilderFlight_BuildFlightOrbitPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyOrbit(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetType() == PathingRequestFlyOrbit_GetClassType()) {
@@ -972,19 +972,19 @@ void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool flag);
 void BSPathingSolution_dtor(void* block);
 
 
-struct SharedBlockRef {
-    BSPathingSolution* block;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 
-    SharedBlockRef(const SharedBlockRef& other)
+    BSTSmartPointer_BSPathingSolution(const BSTSmartPointer_BSPathingSolution& other)
     {
-        block = other.block;
-        if (block != 0)
-            _InterlockedIncrement(reinterpret_cast<long*>(&block->uiRefCount));
+        pPtr = other.pPtr;
+        if (pPtr != 0)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
 
-    ~SharedBlockRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        BSPathingSolution* held = block;
+        BSPathingSolution* held = pPtr;
         if (held != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1005,10 +1005,10 @@ struct CountedRef {
 
 
 uint32_t PathingRequestFlyTakeOff_GetClassType();
-bool PathBuilderFlight_BuildFlightTakeOffPath(CountedRef* target, SharedBlockRef* source);
+bool PathBuilderFlight_BuildFlightTakeOffPath(CountedRef* target, BSTSmartPointer_BSPathingSolution* source);
 
 // Runs a handler on the request object when its type matches the expected one.
-bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyTakeOff(Handler* handler, const CountedRef& request, SharedBlockRef aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestFlyTakeOff(Handler* handler, const CountedRef& request, BSTSmartPointer_BSPathingSolution aspRetSolution)
 {
     bool handled;
     if (request.object != 0 && request.object->GetType() == PathingRequestFlyTakeOff_GetClassType()) {

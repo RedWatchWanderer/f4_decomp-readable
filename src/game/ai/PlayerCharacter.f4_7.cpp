@@ -151,21 +151,21 @@ struct hknpRayCastQuery
 {
     hknpRayCastQuery()
     {
-        materialId = hknpMaterialId(hknpMaterialId::InvalidValue);
-        uiFilterInfo = 0;
-        uiUnknown10 = 0;
-        pUnknown00 = 0;
-        ucUnknown18 = 0;
-        uiUnknown50 = 0;
+        m_filterData_m_materialId = hknpMaterialId(hknpMaterialId::InvalidValue);
+        m_filterData_m_collisionFilterInfo = 0;
+        m_filterData_m_userData = 0;
+        m_filter = 0;
+        m_levelOfDetail = 0;
+        m_flags = 0;
     }
 
-    hknpCollisionFilter* pUnknown00;
-    hknpMaterialId materialId;
-    hkUint32 uiFilterInfo;
-    hkUint64 uiUnknown10;
-    hkUint8 ucUnknown18;
+    hknpCollisionFilter* m_filter;
+    hknpMaterialId m_filterData_m_materialId;
+    hkUint32 m_filterData_m_collisionFilterInfo;
+    hkUint64 m_filterData_m_userData;
+    hkUint8 m_levelOfDetail;
     hkcdRay m_ray;
-    hkUint32 uiUnknown50;
+    hkUint32 m_flags;
 };
 
 struct hknpCollisionQueryType
@@ -179,18 +179,18 @@ struct hknpCollisionResult
     {
         void reset()
         {
-            bodyId = hknpBodyId(hknpBodyId::InvalidValue);
-            uiUnknown08 = 0xffffffff;
-            materialId = hknpMaterialId(hknpMaterialId::InvalidValue);
-            uiUnknown0C = 0;
-            uiUnknown10 = 0;
+            m_bodyId = hknpBodyId(hknpBodyId::InvalidValue);
+            m_shapeKey = 0xffffffff;
+            m_shapeMaterialId = hknpMaterialId(hknpMaterialId::InvalidValue);
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
         }
 
-        hknpBodyId bodyId;
-        hknpMaterialId materialId;
-        hkUint32 uiUnknown08;
-        hkUint32 uiUnknown0C;
-        hkUint64 uiUnknown10;
+        hknpBodyId m_bodyId;
+        hknpMaterialId m_shapeMaterialId;
+        hkUint32 m_shapeKey;
+        hkUint32 m_shapeCollisionFilterInfo;
+        hkUint64 m_shapeUserData;
     };
 
     hknpCollisionResult() { clear(); }
@@ -224,8 +224,8 @@ class hknpCollisionQueryCollector : public hkBaseObject
 public:
     virtual ~hknpCollisionQueryCollector() {}
 
-    hkUint32 uiHints;
-    hkSimdReal earlyOutHitFraction;
+    hkUint32 m_hints;
+    hkSimdReal m_earlyOutThreshold;
 };
 
 class hknpClosestHitCollector : public hknpCollisionQueryCollector
@@ -245,8 +245,8 @@ public:
     SpecificItemCollector(Actor*);
     virtual ~SpecificItemCollector() {}
 
-    CFilter filter;
-    hkUint32 uiUnknown94;
+    CFilter iFilter;
+    hkUint32 fMinHitFraction;
 };
 
 class bhkPickData
@@ -392,7 +392,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -455,7 +455,7 @@ bool PlayerCharacter::HasLOSToTarget(TESObjectREFR* apTargetRef, bool& arbPickPe
             kpickRes.pnpCollector = &kcollector;
             kpickRes.eCollectorType = bhkPickData::COLLECTOR_CLOSEST;
             CFilter icolFilter = GetCollisionFilter();
-            kpickRes.npCastQuery.uiFilterInfo = CFilter(41, icolFilter.GetGroup(), 0).uiFilter;
+            kpickRes.npCastQuery.m_filterData_m_collisionFilterInfo = CFilter(41, icolFilter.GetGroup(), 0).uiFilter;
 
             float fHeight = (apTargetRef->GetBoundMax().z - apTargetRef->GetBoundMin().z) * apTargetRef->GetScale();
             NiPoint3 temp = apTargetRef->data.Location;

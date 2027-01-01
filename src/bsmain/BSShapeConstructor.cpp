@@ -91,14 +91,14 @@ class BSBoxConstructor
   public:
     virtual ~BSBoxConstructor();
     virtual bool CreateTriangleData(ShapePoints &points, void *attributes, ShapeIndices &indices) const;
-    NiPoint3 dimensions;
+    NiPoint3 Extents;
 };
 
 bool BSBoxConstructor::CreateTriangleData(ShapePoints &arVertexArray, void *, ShapeIndices &arIndicesArray) const
 {
-    const float x = dimensions.x * 0.5f;
-    const float y = dimensions.y * 0.5f;
-    const float z = dimensions.z * 0.5f;
+    const float x = Extents.x * 0.5f;
+    const float y = Extents.y * 0.5f;
+    const float z = Extents.z * 0.5f;
     arVertexArray.setSize(8);
     arIndicesArray.setSize(36);
     arVertexArray[0] = NiPoint3(-x, y, z);
@@ -206,14 +206,14 @@ class BSBoxConstructor : public BSShapeConstructor
   public:
     virtual bool CreateTriangleData(ShapePoints &points, void *attributes, ShapeIndices &indices) const;
     virtual bool CreateWireData(ShapePoints &points, void *attributes, ShapeEdges &edges) const;
-    NiPoint3 dimensions;
+    NiPoint3 Extents;
 };
 
 bool BSBoxConstructor::CreateWireData(ShapePoints &arVertexArray, void *, ShapeEdges &arBoolArray) const
 {
-    const float x = dimensions.x * 0.5f;
-    const float y = dimensions.y * 0.5f;
-    const float z = dimensions.z * 0.5f;
+    const float x = Extents.x * 0.5f;
+    const float y = Extents.y * 0.5f;
+    const float z = Extents.z * 0.5f;
     arVertexArray.setSize(16);
     arBoolArray.setSize(16);
 
@@ -349,23 +349,23 @@ struct Vertex {
         : x(xPosition), y(yPosition), z(zPosition) {}
 };
 
-struct Arrow {
+struct BSFlatArrowConstructor {
     void* vtable;
-    float height;
-    float width;
-    float shoulderFraction;
+    float fLength;
+    float fWidth;
+    float fRatio;
 };
 
-bool BSFlatArrowConstructor_CreateTriangleData(Arrow* arrow, ScratchArray<Vertex>* arVertexArray, void*, ScratchArray<uint16_t>* arIndicesArray) {
+bool BSFlatArrowConstructor_CreateTriangleData(BSFlatArrowConstructor* arrow, ScratchArray<Vertex>* arVertexArray, void*, ScratchArray<uint16_t>* arIndicesArray) {
     arVertexArray->Reserve(7);
     arIndicesArray->Reserve(15);
-    arVertexArray->Append(Vertex(arrow->width * 0.5f, 0, 0));
-    arVertexArray->Append(Vertex(arrow->width * 0.5f, arrow->height * arrow->shoulderFraction, 0));
-    arVertexArray->Append(Vertex(arrow->width * 0.75f, arrow->height * arrow->shoulderFraction, 0));
-    arVertexArray->Append(Vertex(0, arrow->height, 0));
-    arVertexArray->Append(Vertex(arrow->width * -0.75f, arrow->height * arrow->shoulderFraction, 0));
-    arVertexArray->Append(Vertex(arrow->width * -0.5f, arrow->height * arrow->shoulderFraction, 0));
-    arVertexArray->Append(Vertex(arrow->width * -0.5f, 0, 0));
+    arVertexArray->Append(Vertex(arrow->fWidth * 0.5f, 0, 0));
+    arVertexArray->Append(Vertex(arrow->fWidth * 0.5f, arrow->fLength * arrow->fRatio, 0));
+    arVertexArray->Append(Vertex(arrow->fWidth * 0.75f, arrow->fLength * arrow->fRatio, 0));
+    arVertexArray->Append(Vertex(0, arrow->fLength, 0));
+    arVertexArray->Append(Vertex(arrow->fWidth * -0.75f, arrow->fLength * arrow->fRatio, 0));
+    arVertexArray->Append(Vertex(arrow->fWidth * -0.5f, arrow->fLength * arrow->fRatio, 0));
+    arVertexArray->Append(Vertex(arrow->fWidth * -0.5f, 0, 0));
 
     arIndicesArray->Append(1);
     arIndicesArray->Append(0);
@@ -583,9 +583,9 @@ namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_Add_BSShapeConstructor {
 // include/ does not model BSScrapArrayAllocator yet.
 class BSScrapArrayAllocator {
 public:
-    ScrapHeap* owner;         // +0x00
-    NiPoint3* data;  // +0x08
-    uint32_t capacity;   // +0x10
+    ScrapHeap* pScrapHeap;         // +0x00
+    NiPoint3* pBuffer;  // +0x08
+    uint32_t uiAllocSize;   // +0x10
 };
 
 // The array itself: allocator first, then the shared element count.
@@ -597,8 +597,8 @@ struct ScrapElementArray {
 uint32_t BSTArray_NiPoint3_BSScrapArrayAllocator_Add(ScrapElementArray* self, const NiPoint3* amValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&self->allocator);
-    uint32_t index = self->base.AddUninitialized(functor, self->allocator.capacity, sizeof(NiPoint3));
-    NiPoint3* ploc = self->allocator.data + index;
+    uint32_t index = self->base.AddUninitialized(functor, self->allocator.uiAllocSize, sizeof(NiPoint3));
+    NiPoint3* ploc = self->allocator.pBuffer + index;
     if (ploc) {
         ploc->x = amValue->x;
         ploc->y = amValue->y;

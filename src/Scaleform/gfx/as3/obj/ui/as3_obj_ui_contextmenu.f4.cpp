@@ -15,20 +15,20 @@ extern char Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_ContextMenuBuiltInItems)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_ContextMenuBuiltInItems_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -41,7 +41,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_ContextMenuBuiltInItems(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -49,7 +49,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ContextMenuBuiltInItems(void* unused, Sub
     int64_t base = obj->value_VNumber;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_ui_ContextMenuBuiltInItemsTI, &result, argv);
         value = result.value;
     }
@@ -71,20 +71,20 @@ extern char Scaleform_GFx_AS3_fl_ArrayTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_ui_ContextMenu)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_fl_ui_ContextMenu_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -97,7 +97,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_ui_ContextMenu(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -105,7 +105,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_ui_ContextMenu(void* unused, Subject* 
     int64_t base = obj->value_VNumber;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_ArrayTI, &result, argv);
         value = result.value;
     }
@@ -122,9 +122,9 @@ struct Parent;
 
 struct ASStringNode {
     char field_00[8];
-    Parent* parent;
+    Parent* pManager;
     char field_10[8];
-    int count;
+    int RefCount;
 };
 
 struct Parent {
@@ -139,14 +139,14 @@ struct ASStringManager {
 
 struct VM {
     char field_00[0x10];
-    struct StringManager* inner;
+    struct StringManager* StringManagerRef;
     char field_18[0x90];
-    unsigned char suppress;
+    unsigned char HandleException;
 };
 
 struct StringManager {
     char field_00[0x208];
-    ASStringManager* holder;
+    ASStringManager* pStringManager;
 };
 
 struct Target {
@@ -168,7 +168,7 @@ extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse_at_8;
 
 inline void Release(ASStringNode* object)
 {
-    if (--object->count == 0)
+    if (--object->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
@@ -176,15 +176,15 @@ struct Ref {
     ASStringNode* object;
     Ref(ASStringNode* value) : object(value)
     {
-        if (++object->count == 0)
+        if (++object->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
     }
     ~Ref() { Release(object); }
 };
 
-struct Frame {
-    VM* source;
-    void* data;
+struct Scaleform_GFx_AS3_UnboxArgV1 {
+    VM* Vm;
+    void* r;
     ASStringNode* counted;
 };
 
@@ -192,22 +192,22 @@ struct Frame {
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Mouse(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
     char* base = obj->base;
-    Ref guard(&vm->inner->holder->counted);
-    Frame args = { vm, result, guard.object };
-    ++args.counted->count;
+    Ref guard(&vm->StringManagerRef->pStringManager->counted);
+    Scaleform_GFx_AS3_UnboxArgV1 args = { vm, result, guard.object };
+    ++args.counted->RefCount;
     if (argc > 0) {
         unsigned int kind = argv->Flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && argv->value_VNumber == 0) {
-            ASStringNode* replacement = &args.counted->parent->counted;
-            ++replacement->count;
+            ASStringNode* replacement = &args.counted->pManager->counted;
+            ++replacement->RefCount;
             Release(args.counted);
             args.counted = replacement;
         } else {
             Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (vm->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse(base + Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse_at_8, args.data, &args.counted);
+    if (vm->HandleException == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse(base + Scaleform_GFx_AS3_ThunkFunc1_Method_Mouse_at_8, args.r, &args.counted);
     Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Mouse
@@ -218,9 +218,9 @@ struct Parent;
 
 struct ASStringNode {
     char field_00[8];
-    Parent* parent;
+    Parent* pManager;
     char field_10[8];
-    int count;
+    int RefCount;
 };
 
 struct Parent {
@@ -235,14 +235,14 @@ struct ASStringManager {
 
 struct VM {
     char field_00[0x10];
-    struct StringManager* inner;
+    struct StringManager* StringManagerRef;
     char field_18[0x90];
-    unsigned char suppress;
+    unsigned char HandleException;
 };
 
 struct StringManager {
     char field_00[0x208];
-    ASStringManager* holder;
+    ASStringManager* pStringManager;
 };
 
 struct Target {
@@ -264,7 +264,7 @@ extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Multitouch_at_8;
 
 inline void Release(ASStringNode* object)
 {
-    if (--object->count == 0)
+    if (--object->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(object);
 }
 
@@ -272,15 +272,15 @@ struct Ref {
     ASStringNode* object;
     Ref(ASStringNode* value) : object(value)
     {
-        if (++object->count == 0)
+        if (++object->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
     }
     ~Ref() { Release(object); }
 };
 
-struct Frame {
-    VM* source;
-    void* data;
+struct Scaleform_GFx_AS3_UnboxArgV1 {
+    VM* Vm;
+    void* r;
     ASStringNode* counted;
 };
 
@@ -288,22 +288,22 @@ struct Frame {
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Multitouch(void* unused, VM* vm, Target* obj, void* result, unsigned int argc, Value* argv)
 {
     char* base = obj->base;
-    Ref guard(&vm->inner->holder->counted);
-    Frame args = { vm, result, guard.object };
-    ++args.counted->count;
+    Ref guard(&vm->StringManagerRef->pStringManager->counted);
+    Scaleform_GFx_AS3_UnboxArgV1 args = { vm, result, guard.object };
+    ++args.counted->RefCount;
     if (argc > 0) {
         unsigned int kind = argv->Flags & 0x1f;
         if ((kind - 0xc <= 3 || kind == 0xa) && argv->value_VNumber == 0) {
-            ASStringNode* replacement = &args.counted->parent->counted;
-            ++replacement->count;
+            ASStringNode* replacement = &args.counted->pManager->counted;
+            ++replacement->RefCount;
             Release(args.counted);
             args.counted = replacement;
         } else {
             Scaleform_GFx_AS3_Value_Convert2String_ASString(argv, &argc, &args.counted);
         }
     }
-    if (vm->suppress == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Multitouch(base + Scaleform_GFx_AS3_ThunkFunc1_Method_Multitouch_at_8, args.data, &args.counted);
+    if (vm->HandleException == 0)
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Multitouch(base + Scaleform_GFx_AS3_ThunkFunc1_Method_Multitouch_at_8, args.r, &args.counted);
     Release(args.counted);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Multitouch
@@ -332,19 +332,19 @@ struct Object {
 };
 
 // Strong reference; bit 0 of the pointer marks a reference that is not counted.
-struct ObjectPtr {
-    ObjectPtr(const ObjectPtr& other) : object(other.object)
+struct Scaleform_GFx_AS3_SPtr {
+    Scaleform_GFx_AS3_SPtr(const Scaleform_GFx_AS3_SPtr& other) : pObject(other.pObject)
     {
-        if (object)
-            object->AddRef();
+        if (pObject)
+            pObject->AddRef();
     }
-    ~ObjectPtr()
+    ~Scaleform_GFx_AS3_SPtr()
     {
-        if (object && !(reinterpret_cast<uintptr_t>(object) & 1))
-            object->Release();
+        if (pObject && !(reinterpret_cast<uintptr_t>(pObject) & 1))
+            pObject->Release();
     }
 
-    Object* object;
+    Object* pObject;
 };
 
 // Script value holding one object reference.
@@ -360,10 +360,10 @@ struct Value {
 };
 
 // Sets value to the object behind reference.
-void Scaleform_GFx_AS3_ConvertUnsafe_fl_ui(Value* to, const ObjectPtr& from)
+void Scaleform_GFx_AS3_ConvertUnsafe_fl_ui(Value* to, const Scaleform_GFx_AS3_SPtr& from)
 {
-    ObjectPtr held(from);
-    to->AssignUnsafe(held.object);
+    Scaleform_GFx_AS3_SPtr held(from);
+    to->AssignUnsafe(held.pObject);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ConvertUnsafe_fl_ui
 

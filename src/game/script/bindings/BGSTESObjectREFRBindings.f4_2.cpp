@@ -828,13 +828,13 @@ public:
         RemoveItemData(TESBoundObject* object, int count, ITEM_REMOVE_REASON reason, unsigned int stackID,
             TESObjectREFR* destination, const NiPoint3* dropLocation, const NiPoint3* rotation);
 
-        RemoveItemStackIDs stackIDs;
-        TESBoundObject* object;
-        int count;
-        ITEM_REMOVE_REASON reason;
-        TESObjectREFR* destination;
-        const NiPoint3* dropLocation;
-        const NiPoint3* rotation;
+        RemoveItemStackIDs StackDataA;
+        TESBoundObject* pObject;
+        int iNumber;
+        ITEM_REMOVE_REASON eReason;
+        TESObjectREFR* pOtherContainer;
+        const NiPoint3* pDropLoc;
+        const NiPoint3* pRotate;
     };
 
     // Unidentified virtual slots preceding RemoveItem.
@@ -1139,9 +1139,9 @@ struct OBJ_REFR {
 template <class T, class RefCountPolicy>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class BSTSmartPointerIntrusiveRefCount;
@@ -1260,7 +1260,7 @@ public:
     virtual void Unknown6B();
     virtual void Unknown6C();
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -1279,16 +1279,16 @@ class TESObjectREFR : public TESForm,
 public:
     struct RemoveItemData {
         __forceinline RemoveItemData(TESBoundObject* apObject, int32_t aiCount, uint32_t auiStackID)
-            : pObject(apObject), iCount(aiCount), eReason(3), pOtherContainer(nullptr), pDropLoc(nullptr),
+            : pObject(apObject), iNumber(aiCount), eReason(3), pOtherContainer(nullptr), pDropLoc(nullptr),
               pRotate(nullptr) {
             if (auiStackID != 0xffffffff) {
-                StackData.Add(auiStackID);
+                StackDataA.Add(auiStackID);
             }
         }
 
-        BSTSmallArray<uint32_t, 4> StackData;
+        BSTSmallArray<uint32_t, 4> StackDataA;
         TESBoundObject* pObject;
-        int32_t iCount;
+        int32_t iNumber;
         int32_t eReason;
         TESObjectREFR* pOtherContainer;
         const NiPoint3A* pDropLoc;
@@ -1438,28 +1438,28 @@ public:
 class Variable
 {
 public:
-    Variable() : varType()
+    Variable() : VarType()
     {
-        varType.eRawType = 0;
-        value.p = 0;
+        VarType.eRawType = 0;
+        uiValue.p = 0;
     }
 
     void ChangeType(const TypeInfo& arType)
     {
         Variable kOld;
-        kOld.varType = varType;
-        varType = arType;
-        kOld.value = value;
-        value.p = 0;
+        kOld.VarType = VarType;
+        VarType = arType;
+        kOld.uiValue = uiValue;
+        uiValue.p = 0;
         kOld.Cleanup();
     }
 
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         int i;
         void* p;
-    } value;
+    } uiValue;
 
 private:
     void Cleanup();
@@ -1791,9 +1791,9 @@ namespace {
 
 // src: PC_PDB_2019 0x14141e140
 struct GetWorkshopResourceObjectsLinkedRefChildVisitor {
-    BSTArray<TESObjectREFR*, BSScrapArrayAllocator>* objects;
-    const ActorValueInfo* resource;
-    unsigned int count;
+    BSTArray<TESObjectREFR*, BSScrapArrayAllocator>* rArray;
+    const ActorValueInfo* pFilter;
+    unsigned int uiOption;
 };
 
 }  // namespace

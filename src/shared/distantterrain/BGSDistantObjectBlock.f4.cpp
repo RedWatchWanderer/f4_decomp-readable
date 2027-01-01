@@ -106,15 +106,15 @@ public:
 };
 class BSStream : public NiStream {
 public:
-  BSStream() { pRefMap = 0; }
+  BSStream() { pObjectRefMap = 0; }
   virtual ~BSStream() {
-    if (pRefMap)
-      delete pRefMap;
-    pRefMap = 0;
+    if (pObjectRefMap)
+      delete pObjectRefMap;
+    pObjectRefMap = 0;
   }
   bool Load(const char *apFileName, NiBinaryStream *apStream);
-  BSStreamObjectRefMap *pRefMap;
-  NiPointer<NiRefObject> spPending;
+  BSStreamObjectRefMap *pObjectRefMap;
+  NiPointer<NiRefObject> spNodeReferences;
 };
 
 class NiTexture;
@@ -130,7 +130,7 @@ class BGSDistantObjectBlock : public HeapObject {
 public:
   BGSDistantObjectBlock(BGSTerrainNode *apNode, BSStream &arStream);
   void *pad00[5];
-  bool bLoaded;
+  bool bDoneLoading;
 };
 
 namespace BGSBtoDB {
@@ -139,9 +139,9 @@ struct DBTraits {
   public:
     BGSTerrainNode *pNode;
     void *pad08;
-    void *spDiffuse;
-    void *spNormal;
-    void *spSpecular;
+    void *Diffuse;
+    void *Normal;
+    void *Specular;
     NiTexture *QDiffuse() const;
     NiTexture *QNormal() const;
     NiTexture *QSpecular() const;
@@ -158,14 +158,14 @@ void DBTraits::Create(BSTSmartPointer<BSResource::Stream> &arpStream,
   MemoryContext kContext(84);
   BSResourceNiBinaryStream nibinaryStream(arpStream, true, false);
   BSStream kstream;
-  BSTextureDB_WaitFor(&arArgs.spDiffuse, true);
-  BSTextureDB_WaitFor(&arArgs.spNormal, true);
-  BSTextureDB_WaitFor(&arArgs.spSpecular, true);
+  BSTextureDB_WaitFor(&arArgs.Diffuse, true);
+  BSTextureDB_WaitFor(&arArgs.Normal, true);
+  BSTextureDB_WaitFor(&arArgs.Specular, true);
   BSDistantObjectInstanceRenderer::QInstance().SetTextures(
       arArgs.QDiffuse(), arArgs.QNormal(), arArgs.QSpecular());
   if (kstream.Load(apNameText, &nibinaryStream)) {
     arResult = new BGSDistantObjectBlock(arArgs.pNode, kstream);
-    arResult->bLoaded = true;
+    arResult->bDoneLoading = true;
   }
 }
 }
@@ -288,8 +288,8 @@ struct BGSBtoDBEntryBucket
 // BSResource::EntryBucketQueue<Entry<BGSDistantObjectBlock*, ...>, 128>: Process takes the next bucket in turn.
 struct BGSBtoDBEntryBucketQueue
 {
-    BGSBtoDBEntryBucket kBuckets[128];
-    uint32_t uiNextBucket;
+    BGSBtoDBEntryBucket Buckets[128];
+    uint32_t uiStep;
 };
 
 // The BSResource::EntryDBBase<...> part of the singleton (the queue's lambda calls its ReleaseEntry).
@@ -310,7 +310,7 @@ struct BGSBtoDBEntryDB : public BSResource::IEntryDB
 // The lambda passed to EntryBucketQueue::Process captures the EntryDBBase pointer only.
 struct BGSBtoDBReleaseLambda
 {
-    BGSBtoDBEntryDBBase* pBase;
+    BGSBtoDBEntryDBBase* __this;
 };
 
 extern uint32_t BtoID_uiExt;
@@ -381,11 +381,11 @@ public:
 
 class BSStream {
 public:
-    uint32_t GetObjectCount() const { return kTopObjects.GetSize(); }
-    NiObject* GetObjectAt(uint32_t uiIndex) const { return kTopObjects.GetAt(uiIndex); }
+    uint32_t GetObjectCount() const { return m_kTopObjects.GetSize(); }
+    NiObject* GetObjectAt(uint32_t uiIndex) const { return m_kTopObjects.GetAt(uiIndex); }
 
     char pad000[0x358];
-    NiTLargeArray<NiPointer<NiObject> > kTopObjects;   // 358
+    NiTLargeArray<NiPointer<NiObject> > m_kTopObjects;   // 358
 };
 
 class BSDistantObjectInstanceRenderer {
@@ -460,7 +460,7 @@ struct ScopedMemoryContext
 struct BGSTerrainNode
 {
     char pad00[0x40];
-    uint32_t uiFlags;       // 0x40
+    uint32_t uiNodeState;       // 0x40
 };
 
 class LODObjectRoot
@@ -563,8 +563,8 @@ void BGSDistantObjectBlock::Detach()
     ScopedMemoryContext scope(0x54);
     if (spNode)
     {
-        if (BGSTerrainManager_GetLODObjectRootForLevel((pNode->uiFlags >> 21) & 0x3fc))
-            BGSTerrainManager_GetLODObjectRootForLevel((pNode->uiFlags >> 21) & 0x3fc)->DetachChild(spNode);
+        if (BGSTerrainManager_GetLODObjectRootForLevel((pNode->uiNodeState >> 21) & 0x3fc))
+            BGSTerrainManager_GetLODObjectRootForLevel((pNode->uiNodeState >> 21) & 0x3fc)->DetachChild(spNode);
     }
     RemoveInstanceGroups();
     bAttached = false;
@@ -594,11 +594,11 @@ struct BSTTuple
 class NiUpdateData
 {
 public:
-    NiUpdateData() throw() : fTime(0.0f), pCamera(0), pVisibility(0), uiFlags(0) {}
+    NiUpdateData() throw() : fTime(0.0f), pCamera(0), pVisibility(0), FadeNodeDepth(0) {}
     float fTime;
     NiCamera* pCamera;
     void* pVisibility;
-    uint32_t uiFlags;
+    uint32_t FadeNodeDepth;
 };
 
 class NiAVObject
@@ -635,18 +635,18 @@ class BGSTerrainManager
 {
 public:
     char pad00[0x28];
-    uint32_t uiCurrentLevel;    // 0x28
+    uint32_t iSegmentedBlockLevel;    // 0x28
 };
 
 class BGSTerrainNode
 {
 public:
     void UpdateBlockVisibility();
-    uint32_t GetLODLevel() const { return (uiFlags >> 21) & 0x3fc; }
+    uint32_t GetLODLevel() const { return (uiNodeState >> 21) & 0x3fc; }
 
     BGSTerrainManager* pManager;    // 0x00
     char pad08[0x40 - 0x08];
-    uint32_t uiFlags;               // 0x40
+    uint32_t uiNodeState;               // 0x40
 };
 
 NiNode* BGSTerrainManager_GetLODObjectRootForLevel(uint32_t auiLevel);    // BGSTerrainManager::GetLODObjectRootForLevel
@@ -680,7 +680,7 @@ void BGSDistantObjectBlock::Attach()
         BGSTerrainManager_GetLODObjectRootForLevel(pNode->GetLODLevel())->AttachChild(spNode, true);
         Prepare();
         BGSTerrainNode* pTerrainNode = pNode;
-        if (pTerrainNode->GetLODLevel() == pTerrainNode->pManager->uiCurrentLevel)
+        if (pTerrainNode->GetLODLevel() == pTerrainNode->pManager->iSegmentedBlockLevel)
             pTerrainNode->UpdateBlockVisibility();
         NiUpdateData updateData;
         BGSTerrainManager_spLODObjectRoot->Update(updateData);
@@ -715,7 +715,7 @@ public:
     ~BSFixedString();
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 class NiObject : public NiRefObject
@@ -779,7 +779,7 @@ public:
 private:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pExtraData;
+    NiExtraDataContainer* pExtra;
 };
 
 class NiIntegerExtraData : public NiExtraData
@@ -859,15 +859,15 @@ class TESForm : public BaseFormComponent
 public:
     enum { kInitiallyDisabled = 1 << 11 };
     static TESForm* GetFormByNumericID(unsigned int formID);
-    unsigned char GetFormType() const { return formType; }
-    bool IsDisabled() const { return (formFlags & kInitiallyDisabled) != 0; }
+    unsigned char GetFormType() const { return cFormType; }
+    bool IsDisabled() const { return (iFormFlags & kInitiallyDisabled) != 0; }
 
 private:
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    const TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 namespace BSCoreMessage
@@ -882,8 +882,8 @@ public:
     void UpdateToggles();
 
 private:
-    BGSTerrainNode* m_pTerrainNode;
-    NiPointer<NiNode> m_spNode;
+    BGSTerrainNode* pNode;
+    NiPointer<NiNode> spNode;
 };
 
 
@@ -891,7 +891,7 @@ private:
 void BGSDistantObjectBlock::UpdateToggles()
 {
     unsigned int i = 0;
-    const NiNode* root = m_spNode.get();
+    const NiNode* root = spNode.get();
     unsigned int count = root->GetChildCount();
     if (count) {
         do {
@@ -917,7 +917,7 @@ void BGSDistantObjectBlock::UpdateToggles()
                     BSCoreMessage::Assert("LOD toggle parent %x could not be found. Regenerate object LOD.", formID);
                 }
             }
-            root = m_spNode.get();
+            root = spNode.get();
             ++i;
             count = root->GetChildCount();
         } while (i < count);
@@ -937,10 +937,10 @@ struct MemoryContext {
 class NiUpdateData {
 public:
   NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
-  float time;
-  NiCamera* camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+      : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
+  float fTime;
+  NiCamera* pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
 };
 
 class BSGeometry;
@@ -1009,7 +1009,7 @@ public:
 class BGSTerrainNode {
 public:
   char pad00[0x40];
-  unsigned uiLODLevel;
+  unsigned uiNodeState;
 };
 
 
@@ -1049,7 +1049,7 @@ void BGSDistantObjectBlock::Prepare() {
         pShader = reinterpret_cast<BSShaderProperty *>(pClone);
         pGeom->AttachProperty(pClone);
       }
-      if ((pNode->uiLODLevel & 0x7f800000) == 0x800000)
+      if ((pNode->uiNodeState & 0x7f800000) == 0x800000)
         pShader->SetFlag(9, true);
       pShader->methods->SetupGeometry(pShader, pGeom);
       NiUpdateData foo;
@@ -1211,14 +1211,14 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
     uint8_t pad00[0x18];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x10];
-    StreamRequest** ppSlot;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -1262,13 +1262,13 @@ extern void BSResource_Streamer_ScheduleRequest_BGSDistantObjectBlock(void* stre
 namespace BSResource {
 
 struct Streamer {
-    StreamRequest* aTable[0x400];
+    StreamRequest* pTableA[0x400];
     uint8_t padTable[0x8000];
     uint8_t kQueue[0xa400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x94];
-    StreamRequest* pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pTombstone;
+    uint32_t TableActive;
 
     bool ConsumeToSchedule(StreamRequest** appDeadHead);
 };
@@ -1276,14 +1276,14 @@ struct Streamer {
 // Drains pending stream requests from the lockless queue and schedules active entries.
 // src: PC_PDB_2019 0x1407ac220
 bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
-    AutoLightLock guard(kLock);
+    AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
     for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantObjectBlock(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantObjectBlock(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {
-            uint32_t state = pEntry->uiState & 0x70000000;
+            uint32_t state = pEntry->Ctrl & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
                 BSResource_Streamer_ScheduleRequest_BGSDistantObjectBlock(this, preq);
                 uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x3ff);
@@ -1293,22 +1293,22 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                     if (probes == 0) {
                         break;
                     }
-                    StreamRequest* cur = aTable[idx];
-                    if (!cur || cur == pSentinel) {
+                    StreamRequest* cur = pTableA[idx];
+                    if (!cur || cur == pTombstone) {
                         slot = idx;
                     }
                     idx = (idx * 5 + 1) & 0x3ff;
                     --probes;
                 } while (slot == 0x400);
                 bScheduled = true;
-                StreamRequest** ppSlot = &aTable[slot];
-                preq->ppSlot = ppSlot;
+                StreamRequest** ppSlot = &pTableA[slot];
+                preq->ppTableSlot = ppSlot;
                 *ppSlot = preq;
-                ++uiActiveCount;
+                ++TableActive;
                 continue;
             }
         }
-        preq->pNextDead = *appDeadHead;
+        preq->pRight = *appDeadHead;
         *appDeadHead = preq;
     }
 
@@ -1348,8 +1348,8 @@ class EntryDB {};
 template <class DBTraitsT, class EntryDBT>
 struct EntryDBTraits {
     struct CArgs {
-        BGSBtoDB::DBTraits::ArgsType userArgs;
-        BSFixedString name;
+        BGSBtoDB::DBTraits::ArgsType UserArgs;
+        BSFixedString NameText;
     };
 };
 
@@ -1384,11 +1384,11 @@ public:
 
 template <class EntryT, unsigned int N>
 struct EntryBucketQueue {
-    EntryQueue<EntryT> buckets[N];
+    EntryQueue<EntryT> Buckets[N];
     volatile uint32_t uiStep;
     __forceinline void Push(EntryT* pEntry) {
         uint32_t s = uiStep + (N - 1U);
-        buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
+        Buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
     }
 };
 
@@ -1449,8 +1449,8 @@ namespace BSResource {
 
     template <class D, class DB> struct EntryDBTraits {
         struct CArgs {
-            typename D::ArgsType kArgs;
-            BSFixedString strName;
+            typename D::ArgsType UserArgs;
+            BSFixedString NameText;
         };
     };
 
@@ -1543,7 +1543,7 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 
@@ -1559,14 +1559,14 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : _p(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        if (_p) {
-            RefManager::Release(_p);
+        if (pPtr) {
+            RefManager::Release(pPtr);
         }
     }
-    T* operator->() const { return _p; }
-    T* _p;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 namespace BSResource {
@@ -1695,9 +1695,9 @@ struct DBTraits {
         BGSTerrainNode* pNode;
         int32_t iCellX;
         int32_t iCellY;
-        void* hDiffuse;
-        void* hNormal;
-        void* hSpecular;
+        void* Diffuse;
+        void* Normal;
+        void* Specular;
     };
     static void Create(
         BSTSmartPointer<BSResource::Stream>& aspStream,
@@ -1714,7 +1714,7 @@ struct EntryDBBase : public EntryDBBaseUtil, public Traits::UDBTraits {
 
     __declspec(align(128)) uint64_t ECache[16];
     uint64_t EStreamer[10400];
-    EntryBucketQueue<EntryType, 128> LoadQueue;
+    EntryBucketQueue<EntryType, 128> ReleaseQueue;
 
 private:
     bool LoadEntryFromQueue(EntryType* apEntry, const typename Traits::CArgs& arArgs, bool abSkipIfBusy);
@@ -1733,7 +1733,7 @@ bool BSResource::EntryDBBase<
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
     if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-        LoadQueue.Push(apEntry);
+        ReleaseQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
@@ -1741,7 +1741,7 @@ bool BSResource::EntryDBBase<
         }
         BGSBtoDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
         if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-            LoadQueue.Push(apEntry);
+            ReleaseQueue.Push(apEntry);
         }
         bLoaded = true;
     }
@@ -1759,21 +1759,21 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 
     inline StreamRequest* GetRight() { return pRight; }
-    inline StreamRequest* GetParent() { return (StreamRequest*)(uParent & ~uintptr_t(1)); }
+    inline StreamRequest* GetParent() { return (StreamRequest*)(ParentAndBlack & ~uintptr_t(1)); }
     inline bool HasLeft() { return pLeft != 0; }
     inline StreamRequest* GetLeft() { return pLeft; }
 };
@@ -1826,11 +1826,11 @@ namespace BSResource {
 
 struct Streamer {
     uint8_t pad00[0x14400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopBestRequest(CArgs* apArgs);
 };
@@ -1844,11 +1844,11 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantObjectBlock(this, &pdead);
             if (pReq) {
                 pResult = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, pReq, arArgsResult);
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
                     if (pReq->GetRight()) {
@@ -1867,14 +1867,14 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -1981,7 +1981,7 @@ namespace BSResource
 
     public:
         uint64_t unk080;
-        uint64_t unk088;
+        uint64_t ECache_ppTable;
         uint64_t unk090;
         uint64_t unk098;
         uint64_t unk0A0;
@@ -2083,21 +2083,21 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 
     inline StreamRequest* GetRight() { return pRight; }
-    inline StreamRequest* GetParent() { return (StreamRequest*)(uParent & ~uintptr_t(1)); }
+    inline StreamRequest* GetParent() { return (StreamRequest*)(ParentAndBlack & ~uintptr_t(1)); }
     inline bool HasLeft() { return pLeft != 0; }
     inline StreamRequest* GetLeft() { return pLeft; }
 };
@@ -2150,11 +2150,11 @@ namespace BSResource {
 
 struct Streamer {
     uint8_t pad00[0x14400];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs);
 };
@@ -2168,11 +2168,11 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     BSResource_Streamer_ConsumeToSchedule_BGSDistantObjectBlock(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BGSDistantObjectBlock(this, &pdead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
+            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
                 pentry = BSResource_Streamer_AcquireEntry_BGSDistantObjectBlock(this, pReq, arArgsResult);
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
                     if (pReq->GetRight()) {
@@ -2191,14 +2191,14 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_BGSDistantObjectBlock(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -2459,9 +2459,9 @@ template <class HandleT, uint32_t M>
 struct StreamerTraits {
     struct StreamRequest {
         uint8_t unk00[0x18];
-        StreamRequest* pNext;
+        StreamRequest* pRight;
         uint8_t unk20[0x18];
-        HandleT hEntry;
+        HandleT pEntry;
     };
 };
 typedef Entry<BGSDistantObjectBlock*, EntryDBTraits<BGSBtoDB::DBTraits, EntryDB<BGSBtoDB::DBTraits> >::CArgs> TargetEntry;
@@ -2513,8 +2513,8 @@ public:
 
     __forceinline void ReleaseRequestImpl(ReqT* apReq) {
         BSResource::TargetHandle hTmp;
-        hTmp.pEntry = apReq->hEntry.pEntry;
-        apReq->hEntry.pEntry = 0;
+        hTmp.pEntry = apReq->pEntry.pEntry;
+        apReq->pEntry.pEntry = 0;
         uint32_t uiIdx = static_cast<uint32_t>(apReq - aRequests);
         aArgs[uiIdx].~RequestArgs();
         kFreeQueue.Add(apReq);
@@ -2569,9 +2569,9 @@ template <class HandleT, uint32_t M>
 struct StreamerTraits {
     struct StreamRequest {
         uint8_t unk00[0x18];
-        StreamRequest* pNext;
+        StreamRequest* pRight; // here a list link: next
         uint8_t unk20[0x18];
-        HandleT hEntry;
+        HandleT pEntry;
     };
 };
 typedef Entry<BGSDistantObjectBlock*, EntryDBTraits<BGSBtoDB::DBTraits, EntryDB<BGSBtoDB::DBTraits> >::CArgs> TargetEntry;
@@ -2623,8 +2623,8 @@ public:
 
     __forceinline void ReleaseRequestImpl(ReqT* apReq) {
         BSResource::TargetHandle hTmp;
-        hTmp.pEntry = apReq->hEntry.pEntry;
-        apReq->hEntry.pEntry = 0;
+        hTmp.pEntry = apReq->pEntry.pEntry;
+        apReq->pEntry.pEntry = 0;
         uint32_t uiIdx = static_cast<uint32_t>(apReq - aRequests);
         aArgs[uiIdx].~RequestArgs();
         kFreeQueue.Add(apReq);
@@ -2642,7 +2642,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 512>::ReleaseRequestList(
     typedef BSResource::StreamerTraits<BSResource::TargetHandle, 512>::StreamRequest ReqT;
     ReqT* pCur = apHead;
     while (pCur) {
-        ReqT* pNext = pCur->pNext;
+        ReqT* pNext = pCur->pRight;
         ReleaseRequestImpl(pCur);
         pCur = pNext;
     }

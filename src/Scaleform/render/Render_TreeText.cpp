@@ -48,8 +48,8 @@ struct Context {
 };
 
 // The argument record the new object is initialised from.  src: reasoned name
-struct CreationArg {
-    void* value;  // +0x00
+struct Scaleform_Render_ContextImpl_NonlocalCloneArg {
+    void* pC;  // +0x00
 };
 
 // Initialises the newly allocated object from the argument.  src: reasoned name
@@ -59,13 +59,13 @@ extern "C" void Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(void* create
 extern "C" void Scaleform_Render_ContextImpl_Context_createEntryHelper(Context* self, void* created);
 
 // Allocates a 0xb0-byte object and initialises it.  src: reasoned name
-void CreateObject(Context* self, CreationArg* source)
+void CreateObject(Context* self, Scaleform_Render_ContextImpl_NonlocalCloneArg* source)
 {
     MemoryHeap* factory = self->pHeap;
     void* created = factory->vtable->allocate(factory, 0xB0, 0);
 
     if (created != NULL) {
-        void* value = source->value;
+        void* value = source->pC;
         Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(created, &value);
     }
 
@@ -129,18 +129,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_Text_DocView {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Render_TreeText(const ObjectPtr& other);
+    Scaleform_Ptr_Scaleform_Render_Text_DocView* Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Render_TreeText(const Scaleform_Ptr_Scaleform_Render_Text_DocView& other);
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Render_TreeText(const ObjectPtr& src)
+Scaleform_Ptr_Scaleform_Render_Text_DocView* Scaleform_Ptr_Scaleform_Render_Text_DocView::Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Render_TreeText(const Scaleform_Ptr_Scaleform_Render_Text_DocView& src)
 {
-    if (src.object)
-        Scaleform_RefCountImpl_AddRef(src.object);
-    object = src.object;
+    if (src.pObject)
+        Scaleform_RefCountImpl_AddRef(src.pObject);
+    pObject = src.pObject;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_ctor_Render_TreeText
@@ -151,18 +151,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_TextLayout {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_TextLayout_ctor(const ObjectPtr& other);
+    Scaleform_Ptr_Scaleform_Render_TextLayout* Scaleform_Ptr_Scaleform_Render_TextLayout_ctor(const Scaleform_Ptr_Scaleform_Render_TextLayout& other);
 };
 
 // Copies the other pointer, taking a reference.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextLayout_ctor(const ObjectPtr& src)
+Scaleform_Ptr_Scaleform_Render_TextLayout* Scaleform_Ptr_Scaleform_Render_TextLayout::Scaleform_Ptr_Scaleform_Render_TextLayout_ctor(const Scaleform_Ptr_Scaleform_Render_TextLayout& src)
 {
-    if (src.object)
-        Scaleform_RefCountImpl_AddRef(src.object);
-    object = src.object;
+    if (src.pObject)
+        Scaleform_RefCountImpl_AddRef(src.pObject);
+    pObject = src.pObject;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_ctor
@@ -174,9 +174,9 @@ namespace ns_Scaleform_Render_TreeText_NodeData_ctor {
 struct NodeData {
     void** m_pVtable;           // 0x00
     uint8_t m_pad08[0x88];      // 0x08
-    void* m_pRef90;             // 0x90
-    void* m_pRef98;             // 0x98
-    uint8_t m_bFlagA0;          // 0xa0
+    void* pDocView;             // 0x90
+    void* pLayout;             // 0x98
+    uint8_t TextFlags;          // 0xa0
 };
 
 // Copies the base subobject.  src: traced callee
@@ -195,15 +195,15 @@ NodeData* Scaleform_Render_TreeText_NodeData_ctor(NodeData* self, const NodeData
     Scaleform_Render_TreeNode_NodeData_ctor_AS3_All(self, other);
     self->m_pVtable = (void**)Scaleform_Render_TreeText_NodeData_vftable;
 
-    if (other->m_pRef90)
-        Scaleform_RefCountImpl_AddRef(other->m_pRef90);
-    self->m_pRef90 = other->m_pRef90;
+    if (other->pDocView)
+        Scaleform_RefCountImpl_AddRef(other->pDocView);
+    self->pDocView = other->pDocView;
 
-    if (other->m_pRef98)
-        Scaleform_RefCountImpl_AddRef(other->m_pRef98);
-    self->m_pRef98 = other->m_pRef98;
+    if (other->pLayout)
+        Scaleform_RefCountImpl_AddRef(other->pLayout);
+    self->pLayout = other->pLayout;
 
-    self->m_bFlagA0 = other->m_bFlagA0;
+    self->TextFlags = other->TextFlags;
     return self;
 }
 }   // namespace ns_Scaleform_Render_TreeText_NodeData_ctor
@@ -251,9 +251,9 @@ struct NodeData
 {
 	char* p0;
 	char pad08[0x88];
-	unsigned __int64 u90;
-	unsigned __int64 u98;
-	unsigned char ua0;
+	unsigned __int64 pDocView;
+	unsigned __int64 pLayout;
+	unsigned char TextFlags;
 };
 
 extern char Scaleform_Render_TreeText_NodeData_vftable[];
@@ -263,9 +263,9 @@ NodeData* Scaleform_Render_TreeText_NodeData_ctor_2(NodeData* apThis)
 {
 	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(apThis, Scaleform::Render::ContextImpl::EntryData::ET_Text);
 	apThis->p0 = Scaleform_Render_TreeText_NodeData_vftable;
-	apThis->u90 = 0;
-	apThis->u98 = 0;
-	apThis->ua0 = 0;
+	apThis->pDocView = 0;
+	apThis->pLayout = 0;
+	apThis->TextFlags = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_TreeText_NodeData_ctor_2
@@ -296,18 +296,18 @@ struct NodeData {
     uint8_t unk08[0x38];
     void* ptr40;
     uint8_t unk48[0x48];
-    void* ptr90;
-    void* ptr98;
+    void* pDocView;
+    void* pLayout;
 };
 
 extern "C" void Scaleform_Render_TreeText_NodeData_dtor(NodeData* self)
 {
     self->vtable = &Scaleform_Render_TreeText_NodeData_vftable;
-    if (self->ptr98 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr98);
+    if (self->pLayout != nullptr) {
+        Scaleform_RefCountImpl_Release(self->pLayout);
     }
-    if (self->ptr90 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr90);
+    if (self->pDocView != nullptr) {
+        Scaleform_RefCountImpl_Release(self->pDocView);
     }
     if (self->ptr40 != nullptr) {
         Scaleform_Render_StateData_destroyBag_NotEmpty(&self->ptr40);
@@ -349,20 +349,20 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 void Scaleform_RefCountImpl_Release(Object* object);
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_Text_DocView {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText_2(Object* other);
+    Scaleform_Ptr_Scaleform_Render_Text_DocView* Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText_2(Object* other);
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText_2(Object* psrc)
+Scaleform_Ptr_Scaleform_Render_Text_DocView* Scaleform_Ptr_Scaleform_Render_Text_DocView::Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText_2(Object* psrc)
 {
     if (psrc)
         Scaleform_RefCountImpl_AddRef(psrc);
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = psrc;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_operator_assign_Render_TreeText_2
@@ -373,18 +373,18 @@ struct Object;
 void Scaleform_RefCountImpl_Release(Object* object);
 
 // An owning pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_Scaleform_Render_TextLayout {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText(Object* other);
+    Scaleform_Ptr_Scaleform_Render_TextLayout* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText(Object* other);
 };
 
 // Releases the current object and takes the new one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText(Object* src)
+Scaleform_Ptr_Scaleform_Render_TextLayout* Scaleform_Ptr_Scaleform_Render_TextLayout::Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText(Object* src)
 {
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = src;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = src;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_TreeText
@@ -408,54 +408,54 @@ ObjectSlot* Scaleform_Ptr_Scaleform_Render_TextLayout_operator_assign_Render_Tre
 // @f4 0x1423f1c60
 namespace ns_Scaleform_Render_TreeText_NodeData_operator_assign {
 struct Arg1;
-struct Object;
+struct Scaleform_Render_TreeText_NodeData;
 
 struct Arg1
 {
 	char pad00[0x90];
-	unsigned __int64 u90;
-	unsigned __int64 u98;
-	unsigned char ua0;
+	unsigned __int64 pDocView;
+	unsigned __int64 pLayout;
+	unsigned char TextFlags;
 };
 
-struct Object
+struct Scaleform_Render_TreeText_NodeData
 {
 	char pad00[0x90];
-	unsigned __int64 u90;
-	unsigned __int64 u98;
-	unsigned char ua0;
+	unsigned __int64 pDocView;
+	unsigned __int64 pLayout;
+	unsigned char TextFlags;
 };
 
 void Scaleform_Render_TreeNode_NodeData_operator_assign();
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 
-Object* Scaleform_Render_TreeText_NodeData_operator_assign(Object* apThis, Arg1* apArg1)
+Scaleform_Render_TreeText_NodeData* Scaleform_Render_TreeText_NodeData_operator_assign(Scaleform_Render_TreeText_NodeData* apThis, Arg1* apArg1)
 {
 	Scaleform_Render_TreeNode_NodeData_operator_assign();
-	unsigned __int64 u902 = apArg1->u90;
+	unsigned __int64 u902 = apArg1->pDocView;
 	if (u902)
 	{
 	Scaleform_RefCountImpl_AddRef(u902);
 	}
-	unsigned __int64 u903 = apThis->u90;
+	unsigned __int64 u903 = apThis->pDocView;
 	if (u903)
 	{
 	Scaleform_RefCountImpl_Release(u903);
 	}
-	apThis->u90 = apArg1->u90;
-	unsigned __int64 u982 = apArg1->u98;
+	apThis->pDocView = apArg1->pDocView;
+	unsigned __int64 u982 = apArg1->pLayout;
 	if (u982)
 	{
 	Scaleform_RefCountImpl_AddRef(u982);
 	}
-	unsigned __int64 u983 = apThis->u98;
+	unsigned __int64 u983 = apThis->pLayout;
 	if (u983)
 	{
 	Scaleform_RefCountImpl_Release(u983);
 	}
-	apThis->u98 = apArg1->u98;
-	apThis->ua0 = (unsigned char)apArg1->ua0;
+	apThis->pLayout = apArg1->pLayout;
+	apThis->TextFlags = (unsigned char)apArg1->TextFlags;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_TreeText_NodeData_operator_assign
@@ -505,10 +505,10 @@ struct NodeData
 {
     const void* const* vtable;
     uintptr_t baseState[7];
-    StateBag managedValue;
+    StateBag States;
     uintptr_t containerState[8];
-    ReferenceCounted* source;
-    ReferenceCounted* destination;
+    ReferenceCounted* pDocView;
+    ReferenceCounted* pLayout;
 
     NodeData* Scaleform_Render_TreeText_NodeData_scalar_deleting_dtor(unsigned int destructionFlags);
 };
@@ -516,12 +516,12 @@ struct NodeData
 NodeData* NodeData::Scaleform_Render_TreeText_NodeData_scalar_deleting_dtor(unsigned int destructionFlags)
 {
     vtable = Scaleform_Render_TreeText_NodeData_vftable;
-    if (destination)
-        Scaleform_RefCountImpl_Release(destination);
-    if (source)
-        Scaleform_RefCountImpl_Release(source);
-    if (managedValue.payload)
-        Scaleform_Render_StateData_destroyBag_NotEmpty(&managedValue);
+    if (pLayout)
+        Scaleform_RefCountImpl_Release(pLayout);
+    if (pDocView)
+        Scaleform_RefCountImpl_Release(pDocView);
+    if (States.payload)
+        Scaleform_Render_StateData_destroyBag_NotEmpty(&States);
     Scaleform_Render_ContextImpl_EntryData_dtor(this);
 
     if (destructionFlags & 1)
@@ -1060,7 +1060,7 @@ struct HeapPageLookup {
 
 struct DocView {
     uint8_t unk00[0x138];
-    uint32_t value;
+    uint32_t BorderColor;
 };
 
 struct HeapSlotOwner {
@@ -1068,15 +1068,15 @@ struct HeapSlotOwner {
     DocView* info;
 };
 
-struct Result {
-    float unk00;
-    float unk04;
+struct Scaleform_Render_Size_float {
+    float Width;
+    float Height;
 };
 
 float Scaleform_Render_Text_DocView_GetTextHeight(DocView* info);
 float Scaleform_Render_Text_DocView_GetTextWidth(DocView* info);
 
-Result* Scaleform_Render_TreeText_GetTextSize(void* block, Result* result)
+Scaleform_Render_Size_float* Scaleform_Render_TreeText_GetTextSize(void* block, Scaleform_Render_Size_float* result)
 {
     uintptr_t address = (uintptr_t)block;
     HeapRegion* region = (HeapRegion*)(address & 0xfffffffffffff000ULL);
@@ -1087,11 +1087,11 @@ Result* Scaleform_Render_TreeText_GetTextSize(void* block, Result* result)
     if (info != 0) {
         float first = Scaleform_Render_Text_DocView_GetTextHeight(info);
         float second = Scaleform_Render_Text_DocView_GetTextWidth(info);
-        result->unk04 = first + 80.0f;
-        result->unk00 = second + 80.0f;
+        result->Height = first + 80.0f;
+        result->Width = second + 80.0f;
     } else {
-        result->unk00 = 0.0f;
-        result->unk04 = 0.0f;
+        result->Width = 0.0f;
+        result->Height = 0.0f;
     }
     return result;
 }
@@ -1188,9 +1188,9 @@ struct TreeText
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pNative;
+    uint64_t pRenderer;
+    uint64_t pParent;
     uint64_t unk28;
 
     EntryData* Scaleform_Render_ContextImpl_Entry_getWritableData(uint32_t selector);
@@ -1244,7 +1244,7 @@ struct TextFormat
 struct ParagraphFormat
 {
     uint64_t pAllocator;
-    uint32_t value08;
+    uint32_t RefCount;
     uint32_t unk0c;
     uint64_t pTabStops;
     uint64_t unk18;
@@ -1283,7 +1283,7 @@ void TreeText::Init(Allocator* pallocator,
     data->docView->styledText->Scaleform_Render_Text_StyledText_SetDefaultTextFormat(&tfmt);
 
     pfmt.pAllocator = 0;
-    pfmt.value08 = 1;
+    pfmt.RefCount = 1;
     pfmt.pTabStops = 0;
     pfmt.unk18 = 0;
     pfmt.unk20 = 0;
@@ -1828,7 +1828,7 @@ public:
     void SetTextFormat(const TextFormat& fmt, unsigned __int64 startPos, unsigned __int64 endPos);
 
     unsigned char reserved00[0x10];      // reference counted base
-    StyledText* pText;                   // 0x10
+    StyledText* pDocument;                   // 0x10
 };
 
 // Text::Allocator: the format store a styled text borrows
@@ -1955,15 +1955,15 @@ void Scaleform::Render::TreeText::SetLetterSpacing(float letterSpacing, unsigned
     if (pnode->pDocView)
     {
         Text::TextFormat fmt;
-        Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(&fmt, pnode->pDocView->pText->GetHeap());
+        Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(&fmt, pnode->pDocView->pDocument->GetHeap());
 
         fmt.PresentMask |= Text::TextFormat::Present_LetterSpacing;
         fmt.LetterSpacing = (__int16)(letterSpacing * 20.0f);
         pnode->pDocView->SetTextFormat(fmt, startPos, endPos);
         Text::DocView* pdocView = pnode->pDocView;
         Text::TextFormat result;
-        pdocView->pText->SetDefaultTextFormat(
-            *Scaleform_Render_Text_TextFormat_Merge(pdocView->pText->pDefaultTextFormat.operator->(), &result, &fmt));
+        pdocView->pDocument->SetDefaultTextFormat(
+            *Scaleform_Render_Text_TextFormat_Merge(pdocView->pDocument->pDefaultTextFormat.operator->(), &result, &fmt));
 
         Scaleform_Render_Text_TextFormat_dtor(&result);
         Scaleform_Render_Text_TextFormat_dtor(&fmt);
@@ -2175,7 +2175,7 @@ namespace Scaleform
                 char unk00[0x90];
                 Text::DocView* pDocView;    // 90
                 char unk98[0xa0 - 0x98];
-                unsigned char LayoutFlags;  // a0
+                unsigned char TextFlags;  // a0
             };
 
             const NodeData* GetDisplayData() const { return (const NodeData*)GetDisplayDataBase(); }
@@ -2184,7 +2184,7 @@ namespace Scaleform
             void NotifyLayoutChanged()
             {
                 NodeData* pdata = GetWritableData(Change_TextLayout);
-                pdata->LayoutFlags |= NodeData::Flag_LayoutChanged;
+                pdata->TextFlags |= NodeData::Flag_LayoutChanged;
                 AddToPropagate();
             }
 

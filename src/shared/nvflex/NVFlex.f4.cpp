@@ -329,26 +329,26 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSec
 
 struct TBO_InstanceData {
     virtual ~TBO_InstanceData();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct TESAmmo;
 
 struct BGSProjectile {
     uint8_t formHeader[0x14];
-    uint32_t formID;
+    uint32_t iFormID;
     uint8_t baseData[0xb0];
-    float speed;
+    float Data_fSpeed;
 };
 
 struct BGSObjectInstance {
-    TESObjectWEAP* object;
-    TBO_InstanceData* instanceData;
+    TESObjectWEAP* pObject;
+    TBO_InstanceData* spInstanceData;
 
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* pData = instanceData;
-        if (pData && _InterlockedDecrement(&pData->refCount) == 0)
+        TBO_InstanceData* pData = spInstanceData;
+        if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0)
             delete pData;
     }
 };
@@ -385,9 +385,9 @@ struct ProjectileLaunchData {
 
 struct CreatureTemplate {
     uint64_t templateKey;
-    void* debrisSource;
+    void* creature;
     uint8_t templateData[0x0c];
-    uint32_t projectileFormID;
+    uint32_t formId;
 };
 
 struct DebrisSpawn {
@@ -428,8 +428,8 @@ void NVFlex_SpawnDebrisFromCreature(const BGSObjectInstance& weapon, Actor& acto
     if (!pTemplate)
         return;
     TESAmmo* pAmmo = Actor_GetCurrentAmmo(&actor, equipIndex);
-    BGSProjectile* pProjectile = TESObjectWEAP_GetProjectile(weapon.object, pAmmo, weapon.instanceData);
-    if (pTemplate->projectileFormID && pProjectile->formID != pTemplate->projectileFormID)
+    BGSProjectile* pProjectile = TESObjectWEAP_GetProjectile(weapon.pObject, pAmmo, weapon.spInstanceData);
+    if (pTemplate->formId && pProjectile->iFormID != pTemplate->formId)
         return;
 
     ProjectileLaunchData launchData;
@@ -443,10 +443,10 @@ void NVFlex_SpawnDebrisFromCreature(const BGSObjectInstance& weapon, Actor& acto
     launchData.pIgnoreRef = 0;
     if (Projectile_SetOriginAndDirection(launchData)) {
         const float fPitch = -launchData.fXAngle;
-        const float fSpeed = pProjectile->speed;
+        const float fSpeed = pProjectile->Data_fSpeed;
         const float fHorizontal = cosf(fPitch) * fSpeed;
         const NiPoint3 kVelocity(sinf(launchData.fZAngle) * fHorizontal, cosf(launchData.fZAngle) * fHorizontal, sinf(fPitch) * fSpeed);
-        DebrisSpawn e = { launchData.pParentCell, pTemplate->debrisSource, launchData.origin, kVelocity };
+        DebrisSpawn e = { launchData.pParentCell, pTemplate->creature, launchData.origin, kVelocity };
         EnterCriticalSection(&NVFlex_spawnCritSec);
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&NVFlex_creatureEvents.allocator);
         const uint32_t uiIndex = NVFlex_creatureEvents.base.AddUninitialized(functor, NVFlex_creatureEvents.allocator.capacity, sizeof(DebrisSpawn));
@@ -509,23 +509,23 @@ public:
 class BGSExplosion : public TESForm {
 public:
     char explosionFields[0x11c - sizeof(TESForm)];
-    float force;
+    float Data_fForce;
 };
 
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 template <class T>
 class BGSObjectInstanceT {
 public:
-    T* object;
-    TBO_InstanceData* instanceData;
+    T* pObject;
+    TBO_InstanceData* spInstanceData;
     ~BGSObjectInstanceT() throw() {
-        TBO_InstanceData* p = instanceData;
-        if (p && !_InterlockedDecrement(&p->refCount))
+        TBO_InstanceData* p = spInstanceData;
+        if (p && !_InterlockedDecrement(&p->uiRefCount))
             delete p;
     }
 };
@@ -536,14 +536,14 @@ class SpawnExplosionEvent {
 public:
     SpawnExplosionEvent() {}
     __forceinline SpawnExplosionEvent(const SpawnExplosionEvent& o)
-        : cell(o.cell), name(o.name), position(o.position), radius(o.radius), force(o.force), bias(o.bias),
+        : cell(o.cell), weapName(o.weapName), position(o.position), radius(o.radius), strength(o.strength), bias(o.bias),
           lifetime(o.lifetime) {}
 
     TESObjectCELL* cell;
-    const char* name;
+    const char* weapName;
     NiPoint3 position;
     float radius;
-    float force;
+    float strength;
     float bias;
     float lifetime;
 };
@@ -562,24 +562,24 @@ void SpawnExplosion(TESObjectCELL* cell, BGSExplosion* expBase, BGSObjectInstanc
 {
     if (!bNVFlexEnable_uValue_str || NVFlex_disabled)
         return;
-    float force = expBase->force;
+    float force = expBase->Data_fForce;
     if (!(force > 0.0f))
         return;
     {
         {
             const char* name;
-            if (weapInst.object)
-                name = weapInst.object->fullName.GetFullName();
+            if (weapInst.pObject)
+                name = weapInst.pObject->fullName.GetFullName();
             else if (expBase->formID == 0x49193 || expBase->formID == 0x84284)
                 name = "Power Armor";
             else
                 name = "Non Weapon";
             SpawnExplosionEvent e;
             e.cell = cell;
-            e.name = name;
+            e.weapName = name;
             e.position = position;
             e.radius = radius;
-            e.force = force;
+            e.strength = force;
             e.bias = bias;
             e.lifetime = lifetime;
             EnterCriticalSection(NVFlex_spawnCritSec);
@@ -769,12 +769,12 @@ extern bool NVFlex_Simulation_addRigid(void *self, class TESObjectCELL *cell,
                           class NiPoint3 const &__formal, void *debris);
 extern void NVFlex_Simulation_endAddDebris(void *self, class TESObjectCELL *cell);
 struct CreatureTemplate {
-  float minSpeed, maxSpeed, spreadMin, spreadMax;
-  int minCount, maxCount, type;
+  float strengthMinScale, strengthMaxScale, spreadMin, spreadMax;
+  int countMin, countMax, debrisType;
 };
 struct DebrisTemplate {
   char properties[28];
-  float spread;
+  float randomVelocity;
 };
 struct CreatureEvent {
   TESObjectCELL *cell;
@@ -811,15 +811,15 @@ void ProcessCreatureEvents() {
     if (!creature)
       return;
     NiPoint3 origin = event.pos;
-    int count = BSRandom_Int_2(creature->minCount, creature->maxCount);
+    int count = BSRandom_Int_2(creature->countMin, creature->countMax);
     NVFlex_Simulation_beginAddDebris(*NVFlex_sims, event.cell);
     for (int i = 0; i < count; ++i) {
-      DebrisTemplate *debris = NVFlex_GetDebrisFromType(creature->type);
+      DebrisTemplate *debris = NVFlex_GetDebrisFromType(creature->debrisType);
       if (debris) {
         NiPoint3 pos = NVFlex_NiPoint3Neg10To10(origin);
         NiPoint3 vel = NVFlex_NiPoint3Neg1To1(
-            event.vel * BSRandom_Float(creature->minSpeed, creature->maxSpeed),
-            debris->spread);
+            event.vel * BSRandom_Float(creature->strengthMinScale, creature->strengthMaxScale),
+            debris->randomVelocity);
         if (!NVFlex_Simulation_addRigid(*NVFlex_sims, event.cell, pos, vel, vel, debris))
           break;
       }

@@ -162,7 +162,7 @@ struct hclBuffer
     hclBufferRange m_positions;
     hclBufferRange m_normals;
     void* m_unk60;
-    void* m_unk68;
+    void* m_biTangents_m_bufferStart;
     void* m_unk70;
     void* m_unk78;
     hkTransformf m_worldFromMesh;
@@ -403,11 +403,11 @@ class hclBuffer
 public:
     void* m_owner;
     void* m_buffer;
-    const hkUint8* m_data;
+    const hkUint8* m_positions_m_bufferStart;
     hkUint32 m_numElements;
     hkUint8 m_stride;
     hkVector4f m_reserved[6];
-    hkMatrix4f m_transform;
+    hkMatrix4f m_worldFromMesh;
 };
 
 template <typename taVectorAccessor, typename taOffsetCalc, typename taApplyFunc>
@@ -423,7 +423,7 @@ void _executeLocalRangeP<hclSimdVectorAccessor, NoOffsetCalc, hclConstraintSet::
     hkSimdFloat32 maxDistance; maxDistance.setFromFloat(localConstraint.m_maximumDistance);
     const hkUlong referenceVertex = localConstraint.m_referenceVertex;
     const hkUlong refOffset = referenceVertex * referenceBuffer.m_stride;
-    const hkVector4f refVertex = *reinterpret_cast<const hkVector4f*>(refOffset + referenceBuffer.m_data);
+    const hkVector4f refVertex = *reinterpret_cast<const hkVector4f*>(refOffset + referenceBuffer.m_positions_m_bufferStart);
 
     // Q14: the particle index and its position are read after the reference vertex statement and the index is
     // kept in a 32 bit local that the store reuses; this is what puts the index in rcx with the positions
@@ -431,7 +431,7 @@ void _executeLocalRangeP<hclSimdVectorAccessor, NoOffsetCalc, hclConstraintSet::
     const hkUint32 particleIndex = localConstraint.m_particleIndex;
     const hkVector4f position = particlePositions[particleIndex];
 
-    hkVector4f refPos; referenceBuffer.m_transform.transformPosition(refVertex, refPos);
+    hkVector4f refPos; referenceBuffer.m_worldFromMesh.transformPosition(refVertex, refPos);
 
     // Direction from the reference position to the particle, epsilon so that it is never zero; its approximate
     // length and unit vector (12 bit reciprocal square root, zero when the squared length is not positive).

@@ -37,14 +37,14 @@ class TeleportPath {
 public:
     TeleportPath();
 
-    BSTArray doors;
-    BSTArray points;
+    BSTArray Spaces;
+    BSTArray Doors;
     uint8_t unknown30[0x18];
-    bool valid;
+    bool bWorldMapOnly;
 };
 
 // src: modding community (Buffout 4 PDB)
-TeleportPath::TeleportPath() : valid(false)
+TeleportPath::TeleportPath() : bWorldMapOnly(false)
 {
 }
 }   // namespace ns_TeleportPath_ctor
@@ -128,7 +128,7 @@ struct Part
 {
     void BSTArray_CopyTo_TeleportLink(Part* target) const; // copies into the target
 
-    uint64_t unk00;
+    uint64_t pBuffer;
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -138,26 +138,26 @@ struct Record
     void              BSTArray_CopyTo_ParentSpaceNode(Record* target) const; // copies the first part into the target
     Record* TeleportPath_operator_assign(const Record* aPath);
 
-    uint64_t       unk00;
+    uint64_t       Spaces_pBuffer;
     uint64_t       unk08;
     uint64_t       unk10;
-    Part part;      // 0x18
+    Part Doors;      // 0x18
     uint32_t       values[6]; // 0x30
-    uint8_t        flag;      // 0x48
+    uint8_t        bWorldMapOnly;      // 0x48
 };
 
 // Copies the source record into this one.
 Record* Record::TeleportPath_operator_assign(const Record* aPath)
 {
     aPath->BSTArray_CopyTo_ParentSpaceNode(this);
-    aPath->part.BSTArray_CopyTo_TeleportLink(&part);
+    aPath->Doors.BSTArray_CopyTo_TeleportLink(&Doors);
     values[0] = aPath->values[0];
     values[1] = aPath->values[1];
     values[2] = aPath->values[2];
     values[3] = aPath->values[3];
     values[4] = aPath->values[4];
     values[5] = aPath->values[5];
-    flag = aPath->flag;
+    bWorldMapOnly = aPath->bWorldMapOnly;
     return this;
 }
 
@@ -174,17 +174,17 @@ struct Object
 {
     void TeleportPath_Clear(); // clear
 
-    Array first;  // 0x00
-    Array second; // 0x18
+    Array Spaces;  // 0x00
+    Array Doors; // 0x18
     uint8_t         unk30[0x18];
-    bool            unk48;  // 0x48
+    bool            bWorldMapOnly;  // 0x48
 };
 
 void Object::TeleportPath_Clear()
 {
-    first.Free();
-    second.Free();
-    unk48 = false;
+    Spaces.Free();
+    Doors.Free();
+    bWorldMapOnly = false;
 }
 
 // @f4 0x140780300  bsmain/BSQueuedResourceCollection.h:216
@@ -498,33 +498,33 @@ Obj* BSTArray_TeleportLink_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x140780860  bscore/BSTArray.inl:155
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_dtor {
-struct ArrayStorage
+struct BSTArray_ParentSpaceNode
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-struct ArrayCount
+struct BSTArrayBase
 {
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct HeapArray
 {
-    ArrayStorage storage;
-    ArrayCount elements;
+    BSTArray_ParentSpaceNode storage;
+    BSTArrayBase elements;
 };
 
-void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
-void BSTArrayBase_dtor(ArrayCount* elements);
-void BSTArrayHeapAllocator_dtor(ArrayStorage* storage);
+void BSTArrayHeapAllocator_Deallocate(BSTArray_ParentSpaceNode* storage);
+void BSTArrayBase_dtor(BSTArrayBase* elements);
+void BSTArrayHeapAllocator_dtor(BSTArray_ParentSpaceNode* storage);
 
 void BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_dtor(HeapArray* array)
 {
-    if (array->storage.entries)
+    if (array->storage.pBuffer)
     {
         BSTArrayHeapAllocator_Deallocate(&array->storage);
-        array->elements.count = 0;
+        array->elements.iSize = 0;
     }
     BSTArrayBase_dtor(&array->elements);
     return BSTArrayHeapAllocator_dtor(&array->storage);

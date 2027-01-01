@@ -71,9 +71,9 @@ public:
 
     unsigned int uiRefCount;
     BSTArrayHeapAllocator Vertices;
-    unsigned int uiVertexCount;
+    unsigned int Vertices_iSize;
     BSTArrayHeapAllocator Triangles;
-    unsigned int uiTriangleCount;
+    unsigned int Triangles_iSize;
 };
 
 template<> class BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>

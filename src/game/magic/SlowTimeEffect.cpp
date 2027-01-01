@@ -90,7 +90,7 @@ namespace ns_SlowTimeEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -102,11 +102,11 @@ bool SlowTimeEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -220,24 +220,24 @@ struct SlowTimeEffectView {
     void* vtable;
     void* unk008;
     void* unk010;
-    void* unk018;
+    void* HitEffectController_pEffect;
     void* unk020;
     void* unk028;
     void* unk030;
     void* unk038;
-    void* unk040;
-    void* unk048;
-    void* unk050;
-    void* unk058;
-    void* unk060;
-    void* unk068;
-    void* unk070;
-    float elapsedSeconds;     // 78
-    uint32_t unk7C;
+    void* spSourceNode;
+    void* pSpell;
+    void* pEffect;
+    void* pTarget;
+    void* pSource;
+    void* pHitEffects;
+    void* pDisplacementSpell;
+    float fElapsedSeconds;     // 78
+    uint32_t fDuration;
     void* unk80;
-    uint32_t unk88;           // 88
+    uint32_t eConditionStatus;           // 88
     uint8_t unk8C[0xb8 - 0x8c];
-    volatile long pendingState;  // B8 1 or 2, taken (and reset to 0) by the update
+    volatile long CurrUpdateStatus;  // B8 1 or 2, taken (and reset to 0) by the update
 };
 
 bool ActiveEffect_IsExpired(SlowTimeEffectView* effect);                       // whether the effect's time is not scaled
@@ -249,11 +249,11 @@ void ScriptEffect_Update(SlowTimeEffectView* effect, float elapsed);       // th
 void Update(SlowTimeEffectView* effect, float afSecondsElapsed)
 {
     if (!ActiveEffect_IsExpired(effect) && BSTimer_fGlobalTimeMultiplier > 0.0f) {
-        effect->elapsedSeconds = effect->elapsedSeconds - afSecondsElapsed + afSecondsElapsed / BSTimer_fGlobalTimeMultiplier;
+        effect->fElapsedSeconds = effect->fElapsedSeconds - afSecondsElapsed + afSecondsElapsed / BSTimer_fGlobalTimeMultiplier;
     }
-    if (_InterlockedCompareExchange(&effect->pendingState, 0, 1) == 1) {
-        effect->unk88 = 0;
-    } else if (_InterlockedCompareExchange(&effect->pendingState, 0, 2) == 2) {
+    if (_InterlockedCompareExchange(&effect->CurrUpdateStatus, 0, 1) == 1) {
+        effect->eConditionStatus = 0;
+    } else if (_InterlockedCompareExchange(&effect->CurrUpdateStatus, 0, 2) == 2) {
         ActiveEffect_EvaluateActiveStatus(effect, 0.0f, true);
     }
     ScriptEffect_Update(effect, afSecondsElapsed);
@@ -343,16 +343,16 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* buffer) const;
 
 private:
-    BSSoundHandle activeSound;
-    long pendingMenuChange;
-    bool vatsMenuOpen;
+    BSSoundHandle ActiveSound;
+    long CurrUpdateStatus;
+    bool ShouldBlockEffect;
 };
 
 // src: PC_PDB_2019 0x140c83390
 void SlowTimeEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
     ScriptEffect::SaveGame(apSaveGameBuffer);
-    const long uistatus = pendingMenuChange;
+    const long uistatus = CurrUpdateStatus;
     apSaveGameBuffer->SaveData(&uistatus, sizeof(uistatus));
 }
 }   // namespace ns_SlowTimeEffect_SaveGame
@@ -363,7 +363,7 @@ extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t
 
 struct Cls {
     uint8_t unk00[0xb8];
-    uint32_t field0b8;
+    uint32_t CurrUpdateStatus;
 };
 
 extern "C" void SlowTimeEffect_LoadGame(Cls* self, void* apLoadGameBuffer)
@@ -373,7 +373,7 @@ extern "C" void SlowTimeEffect_LoadGame(Cls* self, void* apLoadGameBuffer)
     if (result >= 0xc) {
         uint32_t out = 0;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &out, 4, 4);
-        self->field0b8 = out;
+        self->CurrUpdateStatus = out;
     }
 }
 
@@ -473,11 +473,11 @@ namespace ns_SlowTimeEffect_Finish {
 
 struct BSSoundHandle
 {
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    uint8_t eState;
 
-    BSSoundHandle() : soundID(0xFFFFFFFF), assumeSuccess(false), state(0) {}
+    BSSoundHandle() : iSoundID(0xFFFFFFFF), bAssumeSuccess(false), eState(0) {}
     bool Stop();
     bool Release(bool value);
     bool BSSoundHandle_Play();
@@ -502,7 +502,7 @@ class SlowTimeEffect
 {
 public:
     uint8_t unk00[0xb0];
-    BSSoundHandle loopSound;
+    BSSoundHandle ActiveSound;
 
     void ScriptEffect_Finish();
     void Finish();
@@ -510,8 +510,8 @@ public:
 
 void SlowTimeEffect::Finish()
 {
-    loopSound.Stop();
-    loopSound.Release(true);
+    ActiveSound.Stop();
+    ActiveSound.Release(true);
     BSTSingletonSDMBase_pinstanceS_VATS->VATS_SetMagicTimeSlowdown(0.0f, 1.0f);
     BSSoundHandle finishSound;
     BSAudioManager_QInstance()->BSAudioManager_GetSoundHandleByName(finishSound, "MAGShoutSlowTimeOut", 0.0f, 0x12, 0);
@@ -578,7 +578,7 @@ namespace ns_SlowTimeEffect_lambda_8e8e7bec_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -590,11 +590,11 @@ bool SlowTimeEffect_lambda_8e8e7bec_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -650,7 +650,7 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 pTarget;
 };
 
 extern unsigned __int64 TESObjectREFR_pPlayerRefr;
@@ -658,13 +658,13 @@ unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
 unsigned char TargetIsPlayer(Object* arArgs)
 {
-	unsigned __int64 v0 = arArgs->u0;
+	unsigned __int64 v0 = arArgs->pTarget;
 	if (v0)
 	{
 	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
 	if (targetAsActor)
 	{
-	unsigned __int64 r1 = MagicTarget_GetTargetAsActor(arArgs->u0);
+	unsigned __int64 r1 = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	unsigned __int64 v1 = r1;
 	if (v1 == TESObjectREFR_pPlayerRefr)
 	{

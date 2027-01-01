@@ -14,33 +14,33 @@ struct NiPoint3 {
 };
 class BSPathingLocation {
   public:
-    NiPoint3 position;
+    NiPoint3 Location;
     bool ResolveNavMeshInfoOnly();
     const BSNavmeshInfo *GetBestNavMeshInfo() const;
 };
 struct StaticAvoidNode {
-    NiPoint3 center;
-    float radius;
-    unsigned flags;
+    NiPoint3 Location;
+    float fRadius;
+    unsigned uiFlags;
 };
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 struct StaticAvoidNodeArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase nodes;
-    const BSNavmeshInfo *info;
+    const BSNavmeshInfo *rNavmeshInfo;
 };
-struct Bucket {
-    const BSNavmeshInfo *key;
-    StaticAvoidNodeArray *value;
-    Bucket *next;
+struct BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr {
+    const BSNavmeshInfo *Key;
+    StaticAvoidNodeArray *Value;
+    BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *pNext;
 };
 struct NodeMap {
     unsigned reserved, capacity;
     unsigned available, freeIndex;
-    Bucket *sentinel;
+    BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *sentinel;
     void *heap;
-    Bucket *entries;
+    BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *entries;
     bool find(const BSNavmeshInfo *, StaticAvoidNodeArray *&) const;
 };
 class StaticAvoidNodeManager {
@@ -56,7 +56,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
-extern bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(void *, Bucket *, unsigned, const BSNavmeshInfo *const &,
+extern bool BSTScatterTableKernel_SetAt_BSNavmeshInfo_StaticAvoidNodeArray_NoOpPreviousValueFunctor(void *, BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *, unsigned, const BSNavmeshInfo *const &,
                           StaticAvoidNodeArray *const &, void *);
 extern void BSTScatterTableBase_Rehash_StaticAvoidNodeArray(void *);
 extern unsigned Find_StaticAvoidNode(void *, const StaticAvoidNode &, unsigned, void *);
@@ -64,22 +64,22 @@ extern float fNodeDistanceThresholdSC_uValue_str;
 inline bool NodeMap::find(const BSNavmeshInfo *key, StaticAvoidNodeArray *&value) const {
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(key), 0);
-    Bucket *found = 0;
+    BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *found = 0;
     if (entries) {
-        Bucket *entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_BSNavmeshInfo_ptr_StaticAvoidNodeArray_ptr *entry = &entries[hash & (capacity - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key) {
+                if (entry->Key == key) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry && entry != sentinel);
         }
     }
     bool present = found != 0;
     if (present)
-        value = found->value;
+        value = found->Value;
     return present;
 }
 // src: PC_PDB_2019 0x140f4d4a0
@@ -106,7 +106,7 @@ void StaticAvoidNodeManager::AddAvoidNode(BSPathingLocation &arLocation, float a
         if (fresh) {
             BSTArrayHeapAllocator_ctor(&fresh->allocator);
             BSTArrayBase_ctor(&fresh->nodes);
-            fresh->info = pinfo;
+            fresh->rNavmeshInfo = pinfo;
             parray = fresh;
         } else
             parray = 0;
@@ -121,7 +121,7 @@ void StaticAvoidNodeManager::AddAvoidNode(BSPathingLocation &arLocation, float a
     }
     if (!cached)
         return;
-    const NiPoint3 position(arLocation.position);
+    const NiPoint3 position(arLocation.Location);
     const StaticAvoidNode newNode = {position, afRadius, auiFlags};
     float findPrevNode = fNodeDistanceThresholdSC_uValue_str * fNodeDistanceThresholdSC_uValue_str;
     unsigned index = Find_StaticAvoidNode(cached, newNode, 0, &findPrevNode);
@@ -138,13 +138,13 @@ void StaticAvoidNodeManager::AddAvoidNode(BSPathingLocation &arLocation, float a
         }
     } else {
         StaticAvoidNode &old = static_cast<StaticAvoidNode *>(cached->allocator.data)[index];
-        NiPoint3 delta = old.center;
+        NiPoint3 delta = old.Location;
         delta.x -= position.x;
         delta.y -= position.y;
         delta.z -= position.z;
         float radius = sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) + afRadius;
-        if (radius > old.radius)
-            old.radius = radius;
+        if (radius > old.fRadius)
+            old.fRadius = radius;
     }
 }
 }   // namespace ns_StaticAvoidNodeManager_AddAvoidNode

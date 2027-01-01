@@ -62,8 +62,8 @@ struct CachedErrorMessageImpl
 
 struct InventoryErrorFunctor
 {
-    BSScript::ErrorLogger* logger;
-    void** holder;
+    BSScript::ErrorLogger* arLogger;
+    void** apLinePrefix;
 
     int BGSGameScriptInventoryEventHandler_lambda_8d8b4e27_operator_call(uint32_t aFormID) const;
 };
@@ -71,8 +71,8 @@ struct InventoryErrorFunctor
 int InventoryErrorFunctor::BGSGameScriptInventoryEventHandler_lambda_8d8b4e27_operator_call(uint32_t aFormID) const
 {
     TESForm* form = TESForm::GetFormByNumericID(aFormID);
-    void* owner = *holder;
-    BSScript::ErrorLogger* log = logger;
+    void* owner = *apLinePrefix;
+    BSScript::ErrorLogger* log = arLogger;
 
     InnerCapture capture;
     capture.form = form;

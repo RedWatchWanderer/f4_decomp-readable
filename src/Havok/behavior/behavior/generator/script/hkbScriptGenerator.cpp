@@ -22,9 +22,9 @@ struct hkbScriptGenerator
     uint8_t pad8[0x48];
     uint8_t m50;
     uint8_t pad51[0x27];
-    void* volatile m78;
+    void* volatile m_syncInfo;
     uint8_t pad80[0x8];
-    void* volatile m88;
+    void* volatile m_child;
     uint8_t m90;
     uint8_t pad91[0x7];
     uint8_t m98;
@@ -53,8 +53,8 @@ void* hkbScriptGenerator_ctor(hkbScriptGenerator* obj)
     obj->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&obj->m50);
     obj->m0 = hkbScriptGenerator_vftable;
-    obj->m78 = 0;
-    obj->m88 = 0;
+    obj->m_syncInfo = 0;
+    obj->m_child = 0;
     hkStringPtr_ctor(&obj->m90);
     hkStringPtr_ctor(&obj->m98);
     hkStringPtr_ctor(&obj->ma0);

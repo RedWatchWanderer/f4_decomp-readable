@@ -55,8 +55,8 @@ namespace hkbInternal
 
     struct lua_State
     {
-        unsigned __int64 unknown_00;
-        unsigned __int64 unknown_08;
+        unsigned __int64 m_flags;
+        unsigned __int64 m_next;
         hks::HksGlobal* m_global;
         hks::CallStack m_callStack;
         hks::ApiStack m_apistack;

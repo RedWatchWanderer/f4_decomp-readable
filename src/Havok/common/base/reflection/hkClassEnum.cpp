@@ -29,8 +29,8 @@ public:
     const char* m_name;              // 0x00
     const Item* m_items;             // 0x08
     int m_numItems;                  // 0x10
-    hkCustomAttributes* m_pAttributes;             // 0x18
-    uint32_t m_uiFlags;              // 0x20
+    hkCustomAttributes* m_attributes;             // 0x18
+    uint32_t m_flags;              // 0x20
 };
 
 // Looks the value up and hands back its name.
@@ -183,7 +183,7 @@ class hkClassEnum;
 struct CrcWriter
 {
     void* unk00;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
     uint32_t crc;
 };
@@ -195,7 +195,7 @@ void hkClassEnum_writeSignature(void* data, CrcWriter* writer);
 uint32_t hkClassEnum_getSignature(void* data)
 {
     CrcWriter writer;
-    writer.unk08 = 0xffff0001;
+    writer.m_memSizeAndRefCount = 0xffff0001;
     writer.unk00 = hkCrc32StreamWriter_vftable;
     writer.crc = 0xffffffff;
     hkClassEnum_writeSignature(data, &writer);

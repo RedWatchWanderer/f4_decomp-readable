@@ -81,24 +81,24 @@ class NiPointer
 {
 public:
     NiPointer() {}
-    NiPointer(T* ptr) : m_ptr(ptr) {}
+    NiPointer(T* ptr) : m_pObject(ptr) {}
 
     void AssignFrom(const NiPointer& other)
     {
-        T* old = m_ptr;
-        T* fresh = other.m_ptr;
+        T* old = m_pObject;
+        T* fresh = other.m_pObject;
         if (old != fresh)
         {
             if (fresh)
                 fresh->IncRefCount();
-            m_ptr = fresh;
+            m_pObject = fresh;
             if (old && !old->DecRefCount())
                 old->DeleteThis();
         }
     }
 
 private:
-    T* m_ptr;
+    T* m_pObject;
 };
 
 class NiKeyBasedInterpolator : public NiObject

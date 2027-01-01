@@ -166,7 +166,7 @@ public:
     };
 
     unsigned long Flags;
-    WeakProxy* VWeak;
+    WeakProxy* Bonus;
     VU value;
 
 private:
@@ -178,22 +178,22 @@ public:
     KindType GetKind() const { return static_cast<KindType>(Flags & 31); }
     bool IsWeakRef() const { return (static_cast<unsigned char>(Flags >> 9) & 1) != 0; }
 
-    Value() : Flags(kUndefined), VWeak(0) {}
+    Value() : Flags(kUndefined), Bonus(0) {}
 
-    Value(Object* apObj) : Flags(kObject), VWeak(0), value(apObj) {
+    Value(Object* apObj) : Flags(kObject), Bonus(0), value(apObj) {
         if (apObj) {
             apObj->AddRef();
         }
     }
 
-    Value(Object* pthis, int ind) : VWeak(0), value(pthis, ind) {
+    Value(Object* pthis, int ind) : Bonus(0), value(pthis, ind) {
         if (pthis) {
             pthis->AddRef();
         }
         Flags = kVTableIndClosure;
     }
 
-    Value(Object* pthis, const ThunkInfo* pthunk) : Flags(kThunkClosure), VWeak(0), value(pthis, pthunk) {
+    Value(Object* pthis, const ThunkInfo* pthunk) : Flags(kThunkClosure), Bonus(0), value(pthis, pthunk) {
         if (pthis) {
             pthis->AddRef();
         }
@@ -202,9 +202,9 @@ public:
     void Release() {
         if (GetKind() > 9) {
             if (IsWeakRef()) {
-                VWeak->Release();
+                Bonus->Release();
                 Flags &= ~0x21fu;
-                VWeak = 0;
+                Bonus = 0;
                 value._1.VObj = 0;
                 value._2.VThis = 0;
             } else {
@@ -290,14 +290,14 @@ class VM {
     void ExecuteInternalUnsafe(const Value&, const Value&, Value&, unsigned int, const Value*, bool);
 public:
     bool HandleException;          // +0xA8
-    Value ExceptionValue;          // +0xB0
+    Value ExceptionObj;          // +0xB0
 
     void OutputError(const Value& e);
 
     void OutputAndIgnoreException() {
         HandleException = false;
-        OutputError(ExceptionValue);
-        ExceptionValue.SetUndefined();
+        OutputError(ExceptionObj);
+        ExceptionObj.SetUndefined();
     }
 
     void Execute(const Value& fn, const Value& self, Value& result, unsigned int count, const Value* args) {
@@ -308,7 +308,7 @@ public:
 class MovieRoot {
 public:
     char pad00[0x48];
-    VM* pVM;                         // +0x48
+    VM* pAVM_pObject;                         // +0x48
 
     void GFxValue2ASValue(const GFx::Value&, Value*);
     void ASValue2GFxValue(const Value&, GFx::Value*) const;
@@ -352,7 +352,7 @@ void VM::ExecuteInternalUnsafe(const Value& fn, const Value& self, Value& result
         break;
     default:
         HandleException = true;
-        OutputError(ExceptionValue);
+        OutputError(ExceptionObj);
         break;
     }
 }
@@ -376,7 +376,7 @@ public:
 bool Value::ObjectInterface::InvokeClosure(void* pdata, size_t dataAux, Value* presult, const Value* pargs, size_t nargs)
 {
     AS3::MovieRoot* proot = pMovieRoot->pASMovieRoot;
-    AS3::VM* vm = proot->pVM;
+    AS3::VM* vm = proot->pAVM_pObject;
 
     AS3::Object* pthis = reinterpret_cast<AS3::Object*>(reinterpret_cast<uintptr_t>(pdata) & ~uintptr_t(2));
     AS3::Value asfn;
@@ -400,8 +400,8 @@ bool Value::ObjectInterface::InvokeClosure(void* pdata, size_t dataAux, Value* p
 
     if (vm->HandleException) {
         vm->HandleException = false;
-        vm->OutputError(vm->ExceptionValue);
-        vm->ExceptionValue.SetUndefined();
+        vm->OutputError(vm->ExceptionObj);
+        vm->ExceptionObj.SetUndefined();
         return false;
     }
 

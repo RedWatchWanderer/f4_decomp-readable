@@ -246,7 +246,7 @@ public:
     // src: PC_PDB_2019 (bound names)
     BSFixedString(const char* string);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); value src: modding community (CommonLibF4)

@@ -19,7 +19,7 @@ public:
     TESEnchantableForm* TESEnchantableForm_ctor();
 
     void**   vtable;      // 0x00
-    EnchantmentItem*    enchantment; // 0x08
+    EnchantmentItem*    pFormEnchanting; // 0x08
     uint32_t castingType; // 0x10
 };
 
@@ -27,7 +27,7 @@ TESEnchantableForm* TESEnchantableForm::TESEnchantableForm_ctor()
 {
     castingType = 3;
     vtable = TESEnchantableForm_vftable;
-    memset(&enchantment, 0, 8);
+    memset(&pFormEnchanting, 0, 8);
     return this;
 }
 }   // namespace ns_TESEnchantableForm_ctor
@@ -49,16 +49,16 @@ public:
 
     void TESEnchantableForm_InitializeDataComponent();
 
-    EnchantmentItem* formEnchanting;
-    uint16_t castingType;
-    uint16_t amountOfEnchantment;
+    EnchantmentItem* pFormEnchanting;
+    uint16_t eCastingType;
+    uint16_t iAmountofEnchantment;
 };
 
 void TESEnchantableForm::TESEnchantableForm_InitializeDataComponent()
 {
-    castingType = 3;
-    amountOfEnchantment = 0;
-    formEnchanting = 0;
+    eCastingType = 3;
+    iAmountofEnchantment = 0;
+    pFormEnchanting = 0;
 }
 }   // namespace ns_TESEnchantableForm_InitializeDataComponent
 
@@ -136,9 +136,9 @@ public:
 
     void TESEnchantableForm_CopyComponent(BaseFormComponent* copy);
 
-    EnchantmentItem* formEnchanting;
-    uint16_t castingType;
-    uint16_t amountOfEnchantment;
+    EnchantmentItem* pFormEnchanting;
+    uint16_t eCastingType;
+    uint16_t iAmountofEnchantment;
 };
 
 void TESEnchantableForm::TESEnchantableForm_CopyComponent(BaseFormComponent* apCopyFC)
@@ -146,9 +146,9 @@ void TESEnchantableForm::TESEnchantableForm_CopyComponent(BaseFormComponent* apC
     TESEnchantableForm* pCopy = dynamic_cast<TESEnchantableForm*>(apCopyFC);
     if (pCopy)
     {
-        formEnchanting = pCopy->formEnchanting;
-        amountOfEnchantment = pCopy->amountOfEnchantment;
-        castingType = static_cast<uint16_t>(pCopy->GetCastingType());
+        pFormEnchanting = pCopy->pFormEnchanting;
+        iAmountofEnchantment = pCopy->iAmountofEnchantment;
+        eCastingType = static_cast<uint16_t>(pCopy->GetCastingType());
     }
 }
 }   // namespace ns_TESEnchantableForm_CopyComponent
@@ -190,9 +190,9 @@ extern "C" void* __cdecl __RTDynamicCast(void* inptr, long VfDelta, void* SrcTyp
 extern uint8_t TESForm_RTTI_Type_Descriptor[];
 extern uint8_t TESEnchantableForm_RTTI_Type_Descriptor[];
 
-struct EnchantableFormData_140150610 {
+struct TESEnchantableForm {
     uint8_t unk00[0x12];
-    uint16_t enchantmentId;
+    uint16_t iAmountofEnchantment;
 };
 
 uint16_t ExtraDataList_GetBaseCharge(void* form);
@@ -200,10 +200,10 @@ uint16_t ExtraDataList_GetBaseCharge(void* form);
 uint16_t TESEnchantableForm_GetFormBaseCharge(TESForm* apForm, void* apExtra)
 {
     uint16_t enchantmentId = 0;
-    EnchantableFormData_140150610* pEF =
-        (EnchantableFormData_140150610*)__RTDynamicCast(apForm, 0, TESForm_RTTI_Type_Descriptor, TESEnchantableForm_RTTI_Type_Descriptor, 0);
+    TESEnchantableForm* pEF =
+        (TESEnchantableForm*)__RTDynamicCast(apForm, 0, TESForm_RTTI_Type_Descriptor, TESEnchantableForm_RTTI_Type_Descriptor, 0);
     if (pEF != 0) {
-        enchantmentId = pEF->enchantmentId;
+        enchantmentId = pEF->iAmountofEnchantment;
     }
     if (enchantmentId == 0 && apExtra != 0) {
         return ExtraDataList_GetBaseCharge(apExtra);

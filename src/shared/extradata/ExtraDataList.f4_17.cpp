@@ -55,23 +55,23 @@ struct HandleEntry {
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];   // BSPointerHandleManager<TESObjectREFR>'s handle table
 
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
-class ObjectRefHandle {
+class BSPointerHandle_TESObjectREFR {
 public:
-    ObjectRefHandle(const ObjectRefHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& arHandle) : iBits(arHandle.iBits) {}
 
     // Whether the handle still names a live object (BSPointerHandleManagerInterface::IsValid).
     bool IsValid() const
     {
-        const uint32_t uiIndex = uiHandle & 0x1fffff;
+        const uint32_t uiIndex = iBits & 0x1fffff;
         const HandleEntry& kEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         bool bValid = false;
-        if ((kEntry.uiBits & (1 << 26)) && ((kEntry.uiBits ^ uiHandle) & 0x3e00000) == 0) {
+        if ((kEntry.uiBits & (1 << 26)) && ((kEntry.uiBits ^ iBits) & 0x3e00000) == 0) {
             bValid = (kEntry.pObject->m_uiRefCount >> 11) == uiIndex;
         }
         return bValid;
     }
 
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -84,7 +84,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class name and constructor).  Reasoned field.
@@ -104,11 +104,11 @@ class ExtraDataList {
 public:
     BSExtraData* AddExtra(BSExtraData* apExtra);
     bool RemoveExtra(uint8_t aeType);
-    void SetItemDropper(ObjectRefHandle ahDropper);
+    void SetItemDropper(BSPointerHandle_TESObjectREFR ahDropper);
 };
 
 // src: PC_PDB_2019 0x14008cb10
-void ExtraDataList::SetItemDropper(ObjectRefHandle ahDropper)
+void ExtraDataList::SetItemDropper(BSPointerHandle_TESObjectREFR ahDropper)
 {
     ScopedMemoryContext context(94);
     if (ahDropper.IsValid()) {
@@ -117,7 +117,7 @@ void ExtraDataList::SetItemDropper(ObjectRefHandle ahDropper)
             pextra = new ExtraItemDropper();
             AddExtra(pextra);
         }
-        pextra->hDropper = ahDropper.uiHandle;
+        pextra->hDropper = ahDropper.iBits;
     } else {
         RemoveExtra(kExtraData_ItemDropper);
     }

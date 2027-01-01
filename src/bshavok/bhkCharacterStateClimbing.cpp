@@ -18,12 +18,12 @@ namespace ns_bhkCharacterStateClimbing_Update {
 struct bhkCharacterController
 {
     char pad000[0x160];
-    __m128 velocity;            // 0x160
+    __m128 OutVelocity;            // 0x160
     char pad170[0x24];
     float verticalSpeed;        // 0x194
     char pad198[0x168];
-    uint32_t flags;             // 0x300
-    int32_t state;              // 0x304
+    uint32_t iFlags;             // 0x300
+    int32_t eWantState;              // 0x304
 };
 
 void bhkCharacterController_UpdateState(bhkCharacterController* controller);
@@ -45,13 +45,13 @@ public:
 
 void bhkCharacterStateClimbing::Update(bhkCharacterController& arInput)
 {
-    if (arInput.state != 0xb)
+    if (arInput.eWantState != 0xb)
     {
         bhkCharacterController_UpdateState(&arInput);
         return;
     }
-    uint32_t* flags = &arInput.flags;
+    uint32_t* flags = &arInput.iFlags;
     *flags |= 0x400;
-    arInput.velocity = _mm_set_ps(0.0f, arInput.verticalSpeed, 0.0f, 0.0f);
+    arInput.OutVelocity = _mm_set_ps(0.0f, arInput.verticalSpeed, 0.0f, 0.0f);
 }
 }   // namespace ns_bhkCharacterStateClimbing_Update

@@ -56,10 +56,10 @@ namespace ns_BGSAIGuardUtils_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -69,10 +69,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSAIGuardUtils_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -283,14 +283,14 @@ bool GuardUtils_CheckSuspicionsVsForm(void* node, void* expected);
 
 // A matcher that holds a target node at +0 and records a hit at +8.
 struct NodeMatcher {
-    void* target;
-    char matched;
+    void* rActor;
+    char bSuspicious;
 };
 
 int GuardUtils_CheckSuspicionsVsFormList_operator_call(NodeMatcher* self, void* apForm)
 {
-    if (GuardUtils_CheckSuspicionsVsForm(apForm, self->target)) {
-        self->matched = 1;
+    if (GuardUtils_CheckSuspicionsVsForm(apForm, self->rActor)) {
+        self->bSuspicious = 1;
         return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -309,7 +309,7 @@ public:
     const NiPoint3A& GetLocation() const { return data.Location; }
 
     uint64_t vtable;
-    uint64_t formFlags;
+    uint64_t SourceFiles;
     uint64_t formId;
     uint64_t sourceFiles;
     uint64_t handleRefObject;
@@ -320,7 +320,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -436,7 +436,7 @@ template <int N, int M> class BSUntypedPointerHandle {};
 
 class AITargetContext {
 public:
-    Actor* pActor;
+    Actor* rUser;
     TESQuest* pQuest;
 };
 
@@ -495,7 +495,7 @@ bool CheckSuspicionsVsForm(TESForm* pForm, Actor& arActor) throw();
 class FindActorToWarn {
 public:
     TESObjectREFR* pGuardedRef;
-    Actor* pActor;
+    Actor* rActor;
     TESQuest* pQuest;
     Actor* pActorToWarn;
     Actor* pActorAlreadyBeingWarned;
@@ -518,7 +518,7 @@ extern "C" void* PackageTarget_GetTargKeyword(PackageTarget*) throw();
 bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
 {
     bool bResult = true;
-    Actor* pActorLocal = pActor;
+    Actor* pActorLocal = rActor;
     TESQuest* pQuestLocal = pQuest;
     PackageTarget* pTarget = pSuspiciousOf;
     if (pTarget) {
@@ -530,7 +530,7 @@ bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
         case PTT_REF_COLLECTION:
             {
                 AITargetContext targContext;
-                targContext.pActor = pActorLocal;
+                targContext.rUser = pActorLocal;
                 targContext.pQuest = pQuestLocal;
                 NiPointer<TESObjectREFR> sprefSuspicious;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
@@ -690,10 +690,10 @@ namespace ns_BGSAIGuardUtils_lambda_707f830e_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -703,10 +703,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSAIGuardUtils_lambda_707f830e_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -793,8 +793,8 @@ namespace GuardUtils
 
     struct CheckSuspicionsVsFormList
     {
-        Actor* actor;
-        uint8_t unknown008;
+        Actor* rActor;
+        uint8_t bSuspicious;
     };
 }
 
@@ -806,22 +806,22 @@ public:
     uint8_t unknown000[0x20];
     struct Array
     {
-        TESForm** data;
+        TESForm** pBuffer;
         uint8_t unknown008[0x8];
-        uint32_t count;
+        uint32_t iSize;
         uint8_t unknown014[0x4];
     } ArrayOfForms;
 };
 
 void BGSListForm::ForEachInList(GuardUtils::CheckSuspicionsVsFormList& arFunc)
 {
-    TESForm** begin = ArrayOfForms.count == 0 ? 0 : ArrayOfForms.data;
-    TESForm** end = ArrayOfForms.count == 0 ? 0 : ArrayOfForms.data + ArrayOfForms.count;
+    TESForm** begin = ArrayOfForms.iSize == 0 ? 0 : ArrayOfForms.pBuffer;
+    TESForm** end = ArrayOfForms.iSize == 0 ? 0 : ArrayOfForms.pBuffer + ArrayOfForms.iSize;
     for (TESForm** it = begin; it != end; ++it)
     {
-        if (GuardUtils::CheckSuspicionsVsForm(*it, *arFunc.actor))
+        if (GuardUtils::CheckSuspicionsVsForm(*it, *arFunc.rActor))
         {
-            arFunc.unknown008 = 1;
+            arFunc.bSuspicious = 1;
             break;
         }
     }

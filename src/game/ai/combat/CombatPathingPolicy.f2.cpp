@@ -45,12 +45,12 @@ struct PathTriangle
 struct PathNodeLocation
 {
     PathTriangle surface;
-    PathPoint position;
+    PathPoint Location;
     unsigned char traversalData[11];
-    signed char traversalFlags;
+    signed char Flags;
     bool hasTraversalFlag() const
     {
-        return ((static_cast<unsigned>(traversalFlags) >> 2) & 1) != 0;
+        return ((static_cast<unsigned>(Flags) >> 2) & 1) != 0;
     }
 };
 struct AvoidanceArea
@@ -97,25 +97,25 @@ struct CombatCostPolicy
 };
 struct PathSegment
 {
-    PathPoint origin, delta;
-    float lengthSquared;
+    PathPoint Start, Vector;
+    float fSquaredLength;
     PathSegment(const PathPoint &a, const PathPoint &b)
-        : origin(a), delta(b - a), lengthSquared(delta.dot(delta))
+        : Start(a), Vector(b - a), fSquaredLength(Vector.dot(Vector))
     {
     }
     PathPoint at(float t) const
     {
-        return origin + delta * t;
+        return Start + Vector * t;
     }
 };
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 struct PathSphere
 {
-    unsigned short flags;
-    unsigned char group, mode;
-    PathPoint center;
-    float radius;
-    PathSphere(const PathPoint &p, float r) : flags(0), group(CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType), mode(0), center(p), radius(r)
+    unsigned short usID;
+    unsigned char ucType, Flags;
+    PathPoint Center;
+    float fRadius;
+    PathSphere(const PathPoint &p, float r) : usID(0), ucType(CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType), Flags(0), Center(p), fRadius(r)
     {
     }
 };
@@ -131,7 +131,7 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
     const AvoidanceAreas *pavoidNodeArray = policy.areas();
     if (pavoidNodeArray)
     {
-        PathSegment movementSegment(arStartLocation.position, arEndLocation.position);
+        PathSegment movementSegment(arStartLocation.Location, arEndLocation.Location);
         for (unsigned i = 0; i < pavoidNodeArray->size; ++i)
         {
             const AvoidanceArea &area = (*pavoidNodeArray)[i];
@@ -140,7 +140,7 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
                 continue;
             PathInterval fintersectionMults;
             CombatMathUtilities_CalculateIntersection_Line_Sphere(movementSegment, avoidNodeSphere, fintersectionMults.start, fintersectionMults.end);
-            const PathPoint direction(movementSegment.delta);
+            const PathPoint direction(movementSegment.Vector);
             float weight = area.weight;
             bool blocked = false;
             if (weight < real_7f7fffff && area.type == 2)
@@ -154,7 +154,7 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
                 blocked = true;
             if (blocked)
             {
-                const PathPoint offset = arStartLocation.position - avoidNodeSphere.center;
+                const PathPoint offset = arStartLocation.Location - avoidNodeSphere.Center;
                 if (policy.reverse && fintersectionMults.end >= 1.0f)
                 {
                     if ((direction.x * offset.x + direction.y * offset.y) < 0.0f)
@@ -179,11 +179,11 @@ float CombatPathingSearchPolicyStandard_CalculateCost(const CombatCostPolicy &po
             }
 
             // Compute the extra length of the spherical arc over the part inside the segment.
-            const PathPoint first = movementSegment.at(fintersectionMults.start) - avoidNodeSphere.center;
-            const PathPoint last = movementSegment.at(fintersectionMults.end) - avoidNodeSphere.center;
-            float angle = first.dot(last) / (avoidNodeSphere.radius * avoidNodeSphere.radius);
+            const PathPoint first = movementSegment.at(fintersectionMults.start) - avoidNodeSphere.Center;
+            const PathPoint last = movementSegment.at(fintersectionMults.end) - avoidNodeSphere.Center;
+            float angle = first.dot(last) / (avoidNodeSphere.fRadius * avoidNodeSphere.fRadius);
             angle = angle > -1.0f ? (angle < 1.0f ? acosf(angle) : 0.0f) : 3.14159265358979323846f;
-            const float arc = avoidNodeSphere.radius * angle;
+            const float arc = avoidNodeSphere.fRadius * angle;
             const float fintersectionPercent =
                 (fintersectionMults.end < 1.0f ? fintersectionMults.end : 1.0f) - (fintersectionMults.start > 0.0f ? fintersectionMults.start : 0.0f);
             const float detour = fintersectionPercent / (fintersectionMults.end - fintersectionMults.start) * arc - fintersectionPercent * afDistance;

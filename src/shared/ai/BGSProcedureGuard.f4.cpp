@@ -260,7 +260,7 @@ namespace GuardUtils
         bool CheckSuspicions(Actor* actor);
 
         UnmappedObjectState<3> searchState;
-        Actor* actorToWarn;
+        Actor* pActorToWarn;
         UnmappedObjectState<6> locationState;
     };
 }
@@ -345,9 +345,9 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
     if (!AIProcess_GetHostileGuard(pproc) && functor.CheckSuspicions(pPlayer_2))
         pproc->SetHostileGuard(true);
 
-    if (functor.actorToWarn) {
+    if (functor.pActorToWarn) {
         BSPointerHandle<Actor> hwarnedActor =
-            BSPointerHandleManagerInterface<Actor>::GetHandle(functor.actorToWarn);
+            BSPointerHandleManagerInterface<Actor>::GetHandle(functor.pActorToWarn);
         guard->InitiateImmediateWarningGuardPackage(hwarnedActor, pWarnAndAttackArea, hguardedRef,
             pmodifiedSuspicion, pWarnFromLoc, pWarnOnlyArea, pAttackImmediatelyArea);
     }
@@ -396,7 +396,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };
@@ -456,7 +456,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

@@ -176,9 +176,9 @@ public:
     NiPoint3A operator*(const NiPoint3A& point) const {
         const __m128 value = point.Load();
         const NiMatrix3 columns = Transpose();
-        const __m128 columnX = _mm_load_ps(columns.entries[0]);
-        const __m128 columnY = _mm_load_ps(columns.entries[1]);
-        const __m128 columnZ = _mm_load_ps(columns.entries[2]);
+        const __m128 columnX = _mm_load_ps(columns.m_pEntry[0]);
+        const __m128 columnY = _mm_load_ps(columns.m_pEntry[1]);
+        const __m128 columnZ = _mm_load_ps(columns.m_pEntry[2]);
         const __m128 x = _mm_shuffle_ps(value, value, _MM_SHUFFLE(0, 0, 0, 0));
         const __m128 y = _mm_shuffle_ps(value, value, _MM_SHUFFLE(1, 1, 1, 1));
         const __m128 z = _mm_shuffle_ps(value, value, _MM_SHUFFLE(2, 2, 2, 2));
@@ -188,9 +188,9 @@ public:
 
 private:
     NiMatrix3 Transpose() const {
-        const __m128 rowX = _mm_load_ps(entries[0]);
-        const __m128 rowY = _mm_load_ps(entries[1]);
-        const __m128 rowZ = _mm_load_ps(entries[2]);
+        const __m128 rowX = _mm_load_ps(m_pEntry[0]);
+        const __m128 rowY = _mm_load_ps(m_pEntry[1]);
+        const __m128 rowZ = _mm_load_ps(m_pEntry[2]);
         const __m128 firstPairXY = _mm_shuffle_ps(rowX, rowY, _MM_SHUFFLE(1, 0, 1, 0));
         const __m128 lastPairXY = _mm_shuffle_ps(rowZ, DirectX_g_XMIdentityR3, _MM_SHUFFLE(1, 0, 1, 0));
         const __m128 firstPairZ = _mm_shuffle_ps(rowX, rowY, _MM_SHUFFLE(3, 2, 3, 2));
@@ -199,13 +199,13 @@ private:
         const __m128 columnY = _mm_shuffle_ps(firstPairXY, lastPairXY, _MM_SHUFFLE(3, 1, 3, 1));
         const __m128 columnZ = _mm_shuffle_ps(firstPairZ, lastPairZ, _MM_SHUFFLE(2, 0, 2, 0));
         NiMatrix3 transposed;
-        _mm_store_ps(transposed.entries[0], columnX);
-        _mm_store_ps(transposed.entries[1], columnY);
-        _mm_store_ps(transposed.entries[2], columnZ);
+        _mm_store_ps(transposed.m_pEntry[0], columnX);
+        _mm_store_ps(transposed.m_pEntry[1], columnY);
+        _mm_store_ps(transposed.m_pEntry[2], columnZ);
         return transposed;
     }
 
-    __declspec(align(16)) float entries[3][4];
+    __declspec(align(16)) float m_pEntry[3][4];
 };
 
 class TESFile;
@@ -246,9 +246,9 @@ struct ActorValueChangedEvent;
 
 // src: PC_PDB_2019 (reference data), reasoned field names from its position and base object
 struct OBJ_REFR {
-    NiPoint3A angle;
-    NiPoint3A location;
-    TESBoundObject* baseObject;
+    NiPoint3A Angle;
+    NiPoint3A Location;
+    TESBoundObject* pObjectReference;
 };
 
 // src: RTTI (BGSPrimitive), reasoned name for its dimensions
@@ -256,8 +256,8 @@ class BGSPrimitive {
 public:
     virtual ~BGSPrimitive();
 
-    uint32_t primitiveType;
-    NiPoint3 bounds;
+    uint32_t eType;
+    NiPoint3 Radii;
 };
 
 // src: PC_PDB_2019 (CalcBeamData callees)
@@ -292,7 +292,7 @@ public:
 
 // src: PC_PDB_2019 0x1405598f0
 bool TESSound::CalcBeamData(const TESObjectREFR& arRef, NiPoint3A& arBeamLoc, NiPoint3A& arOffset) {
-    if (!arRef.data.baseObject || arRef.data.baseObject->formType != kFormType_Sound) {
+    if (!arRef.data.pObjectReference || arRef.data.pObjectReference->formType != kFormType_Sound) {
         return false;
     }
 
@@ -301,13 +301,13 @@ bool TESSound::CalcBeamData(const TESObjectREFR& arRef, NiPoint3A& arBeamLoc, Ni
         NiMatrix3 rot;
         arRef.GetOrientation(rot);
 
-        arOffset = pbeam->bounds * -1.0f;
+        arOffset = pbeam->Radii * -1.0f;
         arOffset = rot * arOffset;
-        arOffset += arRef.data.location;
+        arOffset += arRef.data.Location;
 
-        arBeamLoc = pbeam->bounds;
+        arBeamLoc = pbeam->Radii;
         arBeamLoc = rot * arBeamLoc;
-        arBeamLoc += arRef.data.location;
+        arBeamLoc += arRef.data.Location;
 
         const float offsetY = arOffset.y;
         arOffset.y = arBeamLoc.y;
@@ -376,9 +376,9 @@ public:
     template <class T> bool GetChunkDataStructStream(T& data);    // reads a versioned struct
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -521,9 +521,9 @@ namespace TESSoundDefs
 {
     struct RepeaterData
     {
-        float m_minDelay;       // 00
-        float m_maxDelay;       // 04
-        bool m_stackable;       // 08
+        float MinDelay;       // 00
+        float MaxDelay;       // 04
+        bool Stackable;       // 08
     };
 }
 
@@ -534,8 +534,8 @@ public:
     virtual bool Load(TESFile* file);
 
     uint8_t pad20[0x68 - 0x20];
-    BGSSoundDescriptorForm* m_descriptor;   // 68 SDSC
-    TESSoundDefs::RepeaterData m_repeater;  // 70 REPT
+    BGSSoundDescriptorForm* pDescriptor;   // 68 SDSC
+    TESSoundDefs::RepeaterData RepeatData;  // 70 REPT
 };
 
 // src: symbol map (TESSound::Load)
@@ -553,9 +553,9 @@ bool TESSound::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -575,11 +575,11 @@ bool TESSound::Load(TESFile* apFile)
         case CHUNK_SDSC: {
             uint32_t uiID = 0;
             if (apFile->TESFile_GetChunkData_uint(&uiID, sizeof(uiID)))
-                m_descriptor = (BGSSoundDescriptorForm*)(uintptr_t)uiID;
+                pDescriptor = (BGSSoundDescriptorForm*)(uintptr_t)uiID;
             break;
         }
         case CHUNK_REPT:
-            apFile->GetChunkDataStructStream(m_repeater);
+            apFile->GetChunkDataStructStream(RepeatData);
             break;
         case CHUNK_STCP:
             LoadSoundTagComponent(apFile);
@@ -683,7 +683,7 @@ struct VObject2 {
     virtual void DeleteThis();
 };
 struct NiPointer {
-    __int64 ptr;
+    __int64 m_pObject;
 };
 
 extern unsigned char bLoadMarkers_uValue_str;
@@ -710,9 +710,9 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
         __int64 second;
     } locals;
     float f;
-    __int64 ptr = arsp3d.ptr;
+    __int64 ptr = arsp3d.m_pObject;
     if (ptr != 0) {
-        arsp3d.ptr = 0;
+        arsp3d.m_pObject = 0;
         long count0 = _InterlockedDecrement((long*)((unsigned char*)ptr + 8));
         if (count0 == 0) {
             *(__int64*)ptr;
@@ -734,12 +734,12 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
     if (allocate != 0) {
         ptr2 = BSFadeNode_ctor(allocate);
     }
-    __int64 ptr3 = arsp3d.ptr;
+    __int64 ptr3 = arsp3d.m_pObject;
     if (ptr3 != ptr2) {
         if (ptr2 != 0) {
             _InterlockedIncrement((long*)((signed char*)ptr2 + 8u));
         }
-        arsp3d.ptr = ptr2;
+        arsp3d.m_pObject = ptr2;
         if (ptr3 != 0) {
             long count1 = _InterlockedDecrement((long*)(ptr3 + 8));
             if (count1 == 0) {
@@ -748,7 +748,7 @@ void TESSound::Clone3D(TESObjectREFR* apRequester, NiPointer& arsp3d)
             }
         }
     }
-    auto t4 = arsp3d.ptr;
+    auto t4 = arsp3d.m_pObject;
     __int64 name = (__int64)((::TESSound *)this)->GetFormEditorID();
     __int64 s = BSFixedString_ctor_char((__int64)&locals, name);
     NiObjectNET_SetName_2(t4, s);
@@ -809,10 +809,10 @@ namespace ns_TESSound_lambda_e8e9046b_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -822,10 +822,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESSound_lambda_e8e9046b_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -893,13 +893,13 @@ struct ThreadSafeFileMapStandIn {
 };
 
 struct FORM {
-    uint32_t type;
-    uint32_t size;
+    uint32_t form;
+    uint32_t length;
     uint32_t flags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t unknown;
+    uint32_t iFormID;
+    uint32_t iVersionControl;
+    uint16_t sFormVersion;
+    uint16_t sVCVersion;
 };
 
 namespace TESSoundDefs {
@@ -910,16 +910,16 @@ struct RepeaterData {
 };
 }
 
-struct StructStreamBuffer : BSStreamer::ScrapAllocator {
+struct BSStreamer_ScrapStreamer : BSStreamer::ScrapAllocator {
     void Acquire() { Allocate(); }
     void Release() { Free(); }
-    const uint8_t* cursor;
-    uint16_t formVersion;
+    const uint8_t* pLoc;
+    uint16_t usVersion;
     template <typename T> void Read(T& value)
     {
         uint8_t* dest = reinterpret_cast<uint8_t*>(&value);
         for (size_t i = 0; i < sizeof(T); i++)
-            dest[i] = *cursor++;
+            dest[i] = *pLoc++;
     }
 };
 
@@ -955,16 +955,16 @@ public:
 template <>
 bool TESFile::GetChunkDataStructStream<TESSoundDefs::RepeaterData>(TESSoundDefs::RepeaterData& aStruct)
 {
-    StructStreamBuffer buffer;
+    BSStreamer_ScrapStreamer buffer;
     buffer.size = m_actualChunkSize;
     buffer.Acquire();
-    buffer.cursor = static_cast<const uint8_t*>(buffer.data);
-    buffer.formVersion = m_currentform.formVersion;
+    buffer.pLoc = static_cast<const uint8_t*>(buffer.data);
+    buffer.usVersion = m_currentform.sFormVersion;
     bool ok = GetChunkData(buffer.data, buffer.size);
     if (ok) {
         buffer.Read(aStruct.MinDelay);
         buffer.Read(aStruct.MaxDelay);
-        if (buffer.formVersion >= 0x71)
+        if (buffer.usVersion >= 0x71)
             buffer.Read(aStruct.Stackable);
     }
     buffer.Release();
@@ -1094,7 +1094,7 @@ struct Result1
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x4d];
 	unsigned __int64 u68;
 	unsigned __int64 u70;
@@ -1117,7 +1117,7 @@ Result1* ConcreteFormFactory_TESSound_18_Create()
 	if (r1)
 	{
 	TESBoundAnimObject_ctor(r1);
-	r1->u1a = 0x12;
+	r1->cFormType = 0x12;
 	r1->pVtable = TESSound_vftable;
 	r1->u68 = 0;
 	r1->u70 = 0;
@@ -1146,13 +1146,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESSound, kSOUN>*)
 
 // @f4 0x14055a5a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESSound_18_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESSound_18 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESSound_18_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESSound_18_GetFormName(ConcreteFormFactory_TESSound_18* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESSound_18_GetFormName
 
@@ -1179,13 +1179,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const TESSoundObjectFactory*)
 
 // @f4 0x14055a5c0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESSound_18_23_8 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectName(ConcreteObjectFormFactory_TESSound_18_23_8* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESSound_18_23_8_GetObjectName
 

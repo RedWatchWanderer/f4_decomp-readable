@@ -32,8 +32,8 @@ public:
     char fileState[0x2b4];
     int m_currentchunkID;                  // +0x2b4
     unsigned int m_actualChunkSize;        // +0x2b8
-    unsigned int filePad2bc;
-    unsigned int uiFileOffset;             // +0x2c0
+    unsigned int m_filesize;
+    unsigned int m_fileoffset;             // +0x2c0
 };
 
 namespace BGSMod {
@@ -81,10 +81,10 @@ class TESWorldSpace : public TESForm, public TESFullName, public TESTexture {
 public:
     struct OFFSET_DATA {
         unsigned int *pCellFileOffsets;    // +0x00
-        unsigned int *pCellSizes;          // +0x08
-        NiPoint2 MinimumCoords;            // +0x10
-        NiPoint2 MaximumCoords;            // +0x18
-        unsigned int uiFileOffset;         // +0x20
+        unsigned int *pCellFileSizes;          // +0x08
+        NiPoint2 OffsetMinCoords;            // +0x10
+        NiPoint2 OffsetMaxCoords;            // +0x18
+        unsigned int iFileOffset;         // +0x20
     };
 
     virtual bool Load(TESFile *apFile);
@@ -136,7 +136,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
     if (static_cast<unsigned char>(TESFile_GetTESForm(apFile)) != WRLD_ID)
         return false;
     if (TESFile_GetMaster(apFile))
-        CreateOffsetData(apFile)->uiFileOffset = apFile->uiFileOffset;
+        CreateOffsetData(apFile)->iFileOffset = apFile->m_fileoffset;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
     int iChunk = TESFile_GetTESChunk(apFile);
@@ -160,7 +160,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
             MinimumCoords.x = MinimumCoords.x < tmpCoords.x ? MinimumCoords.x : tmpCoords.x;
             MinimumCoords.y = MinimumCoords.y < tmpCoords.y ? MinimumCoords.y : tmpCoords.y;
             if (TESFile_GetMaster(apFile))
-                CreateOffsetData(apFile)->MinimumCoords = tmpCoords;
+                CreateOffsetData(apFile)->OffsetMinCoords = tmpCoords;
             break;
         }
         case 0x344d414e: {
@@ -187,7 +187,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
             MaximumCoords.x = MaximumCoords.x > tmpCoords.x ? MaximumCoords.x : tmpCoords.x;
             MaximumCoords.y = MaximumCoords.y > tmpCoords.y ? MaximumCoords.y : tmpCoords.y;
             if (TESFile_GetMaster(apFile))
-                CreateOffsetData(apFile)->MaximumCoords = tmpCoords;
+                CreateOffsetData(apFile)->OffsetMaxCoords = tmpCoords;
             break;
         }
         case 0x44414d56:
@@ -337,10 +337,10 @@ bool TESWorldSpace::Load(TESFile *apFile)
             if (uiSize) {
                 unsigned int uiCount = uiSize / 4;
                 OFFSET_DATA *pData = CreateOffsetData(apFile);
-                if (pData->pCellSizes)
-                    delete[] pData->pCellSizes;
-                pData->pCellSizes = new unsigned int[uiCount];
-                TESFile_GetChunkData_uint(apFile, pData->pCellSizes, uiCount * 4);
+                if (pData->pCellFileSizes)
+                    delete[] pData->pCellFileSizes;
+                pData->pCellFileSizes = new unsigned int[uiCount];
+                TESFile_GetChunkData_uint(apFile, pData->pCellFileSizes, uiCount * 4);
             }
             break;
         }

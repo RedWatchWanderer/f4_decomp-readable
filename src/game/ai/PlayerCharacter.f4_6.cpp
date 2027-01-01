@@ -389,7 +389,7 @@ public:
     static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     static void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
-    uint64_t uiRepathData;   // +0x18
+    uint64_t uiNextRepath;   // +0x18
 };
 
 // TESQuest::UpdateCurrentTargets (into the quest's persistent array)

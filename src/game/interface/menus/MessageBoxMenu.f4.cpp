@@ -473,22 +473,22 @@ class MessageBoxData : public UIMessage {
     static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     BSString header, body;
     BSTArray<BSString, BSTArrayHeapAllocator> buttonNames;
-    WARNING_TYPES context;
-    IMessageBoxCallback *callback;
-    int priority;
-    bool modal, ensureUnique;
+    WARNING_TYPES _WarningContext;
+    IMessageBoxCallback *pCallback;
+    int eMenuDepth;
+    bool bModal, bEnsureUnique;
 
     __forceinline MessageBoxData(const BSString &title, const BSString &text, IMessageBoxCallback *handler,
                                  WARNING_TYPES warning, const ButtonNames &names, bool isModal, bool unique)
         : header(title.c_str()), body(text.c_str()) {
         BSTArray_ctor_MessageBoxMenu(&buttonNames, &names);
-        context = warning;
-        callback = handler;
+        _WarningContext = warning;
+        pCallback = handler;
         if (handler)
             handler->IncRef();
-        priority = warning == kPriorityWarning ? 10 : 17;
-        modal = isModal;
-        ensureUnique = unique;
+        eMenuDepth = warning == kPriorityWarning ? 10 : 17;
+        bModal = isModal;
+        bEnsureUnique = unique;
     }
 };
 struct CallbackReference {
@@ -826,38 +826,38 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        if (pObject && _InterlockedDecrement(&pObject->refCount) == 0)
-            delete pObject;
+        if (pPtr && _InterlockedDecrement(&pPtr->refCount) == 0)
+            delete pPtr;
     }
     BSTSmartPointer& operator=(const BSTSmartPointer& other)
     {
-        T* old = pObject;
-        if (other.pObject)
+        T* old = pPtr;
+        if (other.pPtr)
         {
-            pObject = other.pObject;
-            pObject->IncRef();
+            pPtr = other.pPtr;
+            pPtr->IncRef();
         }
         else
-            pObject = 0;
+            pPtr = 0;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
         return *this;
     }
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class MessageBoxData
 {
 public:
     char pad0[0x50];
-    int warningType;                                // 50
-    BSTSmartPointer<IMessageBoxCallback> callback;  // 58
+    int _WarningContext;                                // 50
+    BSTSmartPointer<IMessageBoxCallback> pCallback;  // 58
 };
 
 class MessageMenuManager
@@ -879,7 +879,7 @@ protected:
 public:
 
     char pad0[0xe8];
-    MessageBoxData* pCurrentMessage;   // e8
+    MessageBoxData* pCurrMessage;   // e8
 };
 
 // src: symbol map (?OnButtonPress@MessageBoxMenu@@IEAAXI@Z)
@@ -887,10 +887,10 @@ void MessageBoxMenu::OnButtonPress(unsigned int auiButtonIndex)
 {
     BSTSmartPointer<IMessageBoxCallback> callback;
     unsigned char button = 0;
-    if (pCurrentMessage)
+    if (pCurrMessage)
     {
-        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->lastWarningType = pCurrentMessage->warningType;
-        callback = pCurrentMessage->callback;
+        BSTSingletonSDMBase_pinstanceS_MessageMenuManager->lastWarningType = pCurrMessage->_WarningContext;
+        callback = pCurrMessage->pCallback;
         button = (unsigned char)auiButtonIndex;
         UIUtils::PlayMenuSound_PreESM(sMenuOKSoundFile_uValue_str, uMenuPreESMAttenmB_uValue_str);
     }
@@ -1087,7 +1087,7 @@ public:
     void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
 
     uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;  // +90
     uint8_t padA8[0x8];
 };
 
@@ -1122,8 +1122,8 @@ MessageBoxMenu::FXMessageBoxMenu::FXMessageBoxMenu(const Scaleform::GFx::Value& 
       BGRectBlack_mc(*GetChildElement(this, GFxValue(), "BGRectBlack_mc"))
 {
     CreateAndSetFiltersToHUD(kGameplayHUDColor, 1.0f);
-    shaderFXObjects.Add(&BGRect_mc);
-    shaderFXObjects.Add(&BGRectBlack_mc);
+    ShaderFXObjectsA.Add(&BGRect_mc);
+    ShaderFXObjectsA.Add(&BGRectBlack_mc);
 }
 }   // namespace ns_MessageBoxMenu_FXMessageBoxMenu_ctor
 

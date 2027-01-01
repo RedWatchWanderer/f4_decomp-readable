@@ -126,13 +126,13 @@ struct NiUpdateData
     float fTime;
     NiCamera* pCamera;
     unsigned long long uiFlags;
-    unsigned int uiUpdateMode;
+    unsigned int FadeNodeDepth;
 
     NiUpdateData(float afTime = 0.0f)
     {
         pCamera = 0;
         uiFlags = 0;
-        uiUpdateMode = 0;
+        FadeNodeDepth = 0;
         fTime = afTime;
     }
 };

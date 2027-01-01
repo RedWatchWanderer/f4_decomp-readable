@@ -158,49 +158,49 @@ extern unsigned Workshop_hCurrentPowerConnection;
 
 struct hknpCollisionFilter;
 struct hknpClosestPointsQuery {
-    hknpCollisionFilter* filter;
-    uint16_t materialId;
-    uint32_t collisionFilterInfo;
-    uint64_t userData;
-    uint8_t levelOfDetail;
-    const hknpShape* shape;
-    float maxDistance;
-    const hknpBody* body;
+    hknpCollisionFilter* m_filter;
+    uint16_t m_filterData_m_materialId;
+    uint32_t m_filterData_m_collisionFilterInfo;
+    uint64_t m_filterData_m_userData;
+    uint8_t m_levelOfDetail;
+    const hknpShape* m_shape;
+    float m_maxDistance;
+    const hknpBody* m_body;
 
     explicit hknpClosestPointsQuery(const hknpShape* value)
     {
-        shape = value;
-        materialId = 0xffff;
-        collisionFilterInfo = 0;
-        userData = 0;
-        filter = 0;
-        levelOfDetail = 0;
-        maxDistance = 0.0f;
-        body = 0;
+        m_shape = value;
+        m_filterData_m_materialId = 0xffff;
+        m_filterData_m_collisionFilterInfo = 0;
+        m_filterData_m_userData = 0;
+        m_filter = 0;
+        m_levelOfDetail = 0;
+        m_maxDistance = 0.0f;
+        m_body = 0;
     }
 };
 
 extern const unsigned char hknpBSCustomCollisionFilter_vftable[];
 struct hknpCollisionFilter {
     const void* vtable;
-    uint32_t sizeAndRefCount;
+    uint32_t m_memSizeAndRefCount;
     uint32_t reserved;
-    uint8_t type;
+    uint8_t m_type;
 };
 
 struct hknpBSCustomCollisionFilter : hknpCollisionFilter {
-    uint64_t collideAgainstLayers;
-    uint32_t customFilter;
-    bool ignoreNoCollisionFlag;
+    uint64_t CollideAgainstLayers;
+    uint32_t CustomFilter;
+    bool IgnoreNoCollisionFlag;
 
     hknpBSCustomCollisionFilter(uint64_t layers, uint32_t filter, bool ignore)
     {
-        ignoreNoCollisionFlag = ignore;
-        sizeAndRefCount = (0xffffu << 16) | 1;
-        type = 4;
+        IgnoreNoCollisionFlag = ignore;
+        m_memSizeAndRefCount = (0xffffu << 16) | 1;
+        m_type = 4;
         vtable = hknpBSCustomCollisionFilter_vftable;
-        collideAgainstLayers = layers;
-        customFilter = filter;
+        CollideAgainstLayers = layers;
+        CustomFilter = filter;
     }
 };
 
@@ -319,10 +319,10 @@ struct hknpWorkshopIntersectCollector : hknpAnyHitCollector {
     hknpWorkshopIntersectCollector(const hknpBSWorld& world, ReferenceArena& ignoreRefs,
                                    bool sinkable, BodyIdArena* ignoreBodies);
 
-    BodyIdArena ignoreBodies;
-    const hknpBSWorld* physicsWorld;
-    bool sinkable;
-    bool ignoreSplineIntersections;
+    BodyIdArena IgnoreBodyA;
+    const hknpBSWorld* pPhysicsWorld;
+    bool bSinkable;
+    bool IgnoreSplineIntersections;
 };
 
 static_assert(sizeof(hknpWorkshopIntersectCollector)==224 && sizeof(BodyArena)==64, "collector");
@@ -367,9 +367,9 @@ bool CheckSplineIntersections(const ContextData& arContext, TESObjectREFR& arSpl
                     hknpClosestPointsQuery query(shape);
                     hkTransformf bodyTransf;
                     if (active->GetTransform(bodyTransf)) {
-                        query.collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
+                        query.m_filterData_m_collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
                         hknpBSCustomCollisionFilter customFilter(0x20000616, 0x60000, false);
-                        query.filter = &customFilter;
+                        query.m_filter = &customFilter;
                         bhkAutoWorldMark readMark(world);
                         world.getClosestPoints(query, bodyTransf, &collector);
                     }

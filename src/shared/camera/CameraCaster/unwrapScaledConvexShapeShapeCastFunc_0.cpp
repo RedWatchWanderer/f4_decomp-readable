@@ -242,8 +242,8 @@ public:
 class hknpScaledConvexShapeBase : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_childShape;
-    int m_childShapeSize;
+    __declspec(align(16)) const hknpShape* m_coreShape;
+    int m_coreShapeSize;
     hkVector4f m_scale;
     hkVector4f m_translation;
 };
@@ -322,7 +322,7 @@ void unwrapScaledConvexShapeShapeCastFunc<0>(hknpCollisionQueryContext* queryCon
         queryShapeInfoWithScale.m_shapeScale = scaledShape->m_scale;
         queryShapeInfoWithScale.m_shapeScaleOffset = scaledShape->m_translation;
     }
-    updatedQuery.m_shape = scaledShape->m_childShape;
+    updatedQuery.m_shape = scaledShape->m_coreShape;
     _dispatchShapeCastQuery(queryContext->m_dispatcher->m_shapeCastDispatchTable, queryContext, updatedQuery, queryShapeInfoWithScale,
         targetShape, targetShapeFilterData, targetShapeInfoWithScale, queryToTarget,
         queryAndTargetSwapped, collector, startCollector);

@@ -175,35 +175,35 @@ float CombatAIFormulas_CalcCoverFlankChance(Actor* attacker);
 
 struct CombatController
 {
-    uint64_t unk00, SourceFiles_pArray, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60;
+    uint64_t unk00, SourceFiles_pArray, unk10, Map_pTerminator, unk20, Map_pTable, Lock, unk38;
+    uint64_t pCombatGroup, pCombatState, pCombatInventory, pCombatBlackboard, pBehaviorController;
     ActorHandle hAttacker;
     uint32_t hTarget_iBits;
-    uint64_t unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8;
-    uint64_t unkB0, unkB8, unkC0, unkC8, unkD0, unkD8, unkE0, unkE8;
-    uint64_t unkF0, unkF8, unk100, unk108, unk110, unk118, unk120, unk128;
-    uint64_t unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168;
+    uint64_t unk70, unk78, pCurrentCombatStyle, UpdateTimer, unk90, AimControllerArray_pBuffer, unkA0, unkA8;
+    uint64_t pActiveAimController, pCurrentAimController, ViewControllerArray_pBuffer, unkC8, unkD0, pActiveViewController, CombatAreaArray_pBuffer, unkE8;
+    uint64_t unkF0, pActiveCombatArea, TargetSelectorArray_pBuffer, unk108, unk110, spDefaultTargetSelector, pActiveTargetSelector, CombatObjectArray_pBuffer;
+    uint64_t unk130, unk138, unk140, unk148, unk150, BehaviorTreeMap_pTerminator, unk160, BehaviorTreeMap_pTable;
     uint64_t unk170;
-    Actor* pCachedAttacker;
+    Actor* spCachedAttacker;
 
     ActorHandle GetAttackerHandle() const { return hAttacker; }
 };
 
 struct CombatBehaviorController
 {
-    uint64_t unk00, SourceFiles_pArray, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60;
+    uint64_t unk00, SourceFiles_pArray, unk10, ResourceMap_pTerminator, unk20, ResourceMap_pTable, ThreadArray_pBuffer, unk38;
+    uint64_t unk40, CurrentThreadStack_pBuffer, unk50, unk58, pDefaultThread;
     CombatController* pCombatController;
 };
 
 struct CombatBehaviorThread
 {
-    uint64_t unk00, SourceFiles_pArray, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t Stack_pBuffer, SourceFiles_pArray, unk10, unk18, unk20, unk28, unk30, unk38;
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
     uint64_t unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150;
+    uint64_t unk100, unk108, unk110, unk118, unk120, ContextPtr_pThread, unk130, pCurrentNode;
+    uint64_t pPreviousNode, unk148, unk150;
     CombatBehaviorController* pController;
 };
 
@@ -219,18 +219,18 @@ struct CachedActorSource
     {}
 };
 
-struct CachedActorPointer
+struct CombatHandlePtr_Actor
 {
-    NiPointer<Actor> spActor;
+    NiPointer<Actor> spObject;
     Actor* pActor;
 
-    CachedActorPointer(const CachedActorSource& source)
-        : spActor()
+    CombatHandlePtr_Actor(const CachedActorSource& source)
+        : spObject()
     {
         if (source.hActor.handle)
         {
-            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.hActor, spActor);
-            pActor = spActor.Get();
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(source.hActor, spObject);
+            pActor = spObject.Get();
         }
         else
         {
@@ -262,7 +262,7 @@ static inline CachedActorSource GetCurrentAttacker()
 {
     CombatController* controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
     ActorHandle handle = controller->GetAttackerHandle();
-    Actor* cached = controller->pCachedAttacker;
+    Actor* cached = controller->spCachedAttacker;
     return CachedActorSource(cached, cached ? BSUntypedPointerHandle_21_5_hNull : handle);
 }
 
@@ -272,7 +272,7 @@ float CombatBehaviorContextCover::CalcCoverFlankChance() const
     float fchance = 0.0f;
     if (spCoverLocation.Get())
     {
-        CachedActorPointer spattacker(GetCurrentAttacker());
+        CombatHandlePtr_Actor spattacker(GetCurrentAttacker());
         fchance = CombatAIFormulas_CalcCoverFlankChance(spattacker.Get());
         if (fchance > 0.0f)
         {
@@ -467,9 +467,9 @@ public:
     uint64_t uiUnknown00;  // meaning unknown
     uint64_t uiUnknown08;  // meaning unknown
     uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
+    uint64_t ResourceMap_pTerminator;  // meaning unknown
     uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
+    uint64_t ResourceMap_pTable;  // meaning unknown
     BSTArray<CombatBehaviorThread*> ThreadArray;
     BSTArray<CombatBehaviorThread*> CurrentThreadStack;
     CombatBehaviorThread* pDefaultThread;
@@ -489,18 +489,18 @@ public:
 class CombatState
 {
 public:
-    uint64_t uiUnknown00;  // meaning unknown
+    uint64_t UnreachableTargetArray_pBuffer;  // meaning unknown
     uint64_t uiUnknown08;  // meaning unknown
     uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
+    uint64_t pCombatController;  // meaning unknown
     uint64_t uiUnknown20;  // meaning unknown
     uint64_t uiUnknown28;  // meaning unknown
     uint64_t uiUnknown30;  // meaning unknown
     uint64_t uiUnknown38;  // meaning unknown
     uint64_t uiUnknown40;  // meaning unknown
     uint64_t uiUnknown48;  // meaning unknown
-    uint32_t uiUnknown50;  // meaning unknown
-    float fAttackerVisibility;  // guess: mapped through the paired rush visibility settings
+    uint32_t fTargetLastObstructedTimeStamp;  // meaning unknown
+    float fTargetVisibility;  // guess: mapped through the paired rush visibility settings
 };
 
 
@@ -535,9 +535,9 @@ public:
     uint64_t uiUnknown140;  // meaning unknown
     uint64_t uiUnknown148;  // meaning unknown
     uint64_t uiUnknown150;  // meaning unknown
-    uint64_t uiUnknown158;  // meaning unknown
+    uint64_t BehaviorTreeMap_pTerminator;  // meaning unknown
     uint64_t uiUnknown160;  // meaning unknown
-    uint64_t uiUnknown168;  // meaning unknown
+    uint64_t BehaviorTreeMap_pTable;  // meaning unknown
     unsigned int uiCacheCount;
     NiPointer<Actor> spCachedAttacker;
 };
@@ -581,7 +581,7 @@ float CombatBehaviorContextCover::CalcCoverPairedRushChance() const
             if (fchance > 0.0f)
             {
                 fchance *= CombatAIFormulas::Interpolate(
-                    CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->fAttackerVisibility,
+                    CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->fTargetVisibility,
                     fCombatCoverPairedRushVisibilityMin.uValue.f, fCombatCoverPairedRushVisibilityMax.uValue.f,
                     fCombatCoverPairedRushVisibilityMultMax.uValue.f, fCombatCoverPairedRushVisibilityMultMin.uValue.f);
             }
@@ -607,7 +607,7 @@ public:
     TESFileContainer SourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
+    unsigned short sInGameFormFlags; // +18
     unsigned char cFormType;          // +1A
 };
 
@@ -789,9 +789,9 @@ public:
     uint64_t uiUnknown00;  // meaning unknown
     uint64_t uiUnknown08;  // meaning unknown
     uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
+    uint64_t ResourceMap_pTerminator;  // meaning unknown
     uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
+    uint64_t ResourceMap_pTable;  // meaning unknown
     BSTArray<CombatBehaviorThread*> ThreadArray;
     BSTArray<CombatBehaviorThread*> CurrentThreadStack;
     CombatBehaviorThread* pDefaultThread;
@@ -811,7 +811,7 @@ public:
 class CombatState
 {
 public:
-    uint64_t uiUnknown00;  // meaning unknown
+    uint64_t UnreachableTargetArray_pBuffer;  // meaning unknown
     uint64_t uiUnknown08;  // meaning unknown
     uint64_t uiUnknown10;  // meaning unknown
     uint16_t uiUnknown18;  // meaning unknown
@@ -819,7 +819,7 @@ public:
     bool bUnknown1B;
     uint32_t uiUnknown1C;
     uint16_t uiUnknown20;
-    bool bCanBlindFire;    // +22 guess
+    bool bTargetKnown;    // +22 guess
 };
 
 
@@ -854,9 +854,9 @@ public:
     uint64_t uiUnknown140;  // meaning unknown
     uint64_t uiUnknown148;  // meaning unknown
     uint64_t uiUnknown150;  // meaning unknown
-    uint64_t uiUnknown158;  // meaning unknown
+    uint64_t BehaviorTreeMap_pTerminator;  // meaning unknown
     uint64_t uiUnknown160;  // meaning unknown
-    uint64_t uiUnknown168;  // meaning unknown
+    uint64_t BehaviorTreeMap_pTable;  // meaning unknown
     unsigned int uiCacheCount;
     NiPointer<Actor> spCachedAttacker;
     NiPointer<Actor> spCachedTarget;
@@ -920,7 +920,7 @@ float CombatBehaviorContextCover::CalcBlindFireChance() const
     CombatSuppressiveFireBehavior* pSuppressiveFire = spSuppressiveFireBehavior;
     if ((!pSuppressiveFire || !pSuppressiveFire->hSuppressor.iHandle
          || pSuppressiveFire->uiRefCount < (pSuppressiveFire->hSuppressor.iHandle != pSuppressiveFire->hRequester.iHandle ? 2u : 1u))
-        && CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->bCanBlindFire && CanBlindFire())
+        && CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->bTargetKnown && CanBlindFire())
     {
         CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
         CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
@@ -1142,9 +1142,9 @@ extern float AITimer_fTimer;
 
 class AITimeStamp {
 public:
-    float GetElapsedTime() const { return AITimer_fTimer - fTime; }
+    float GetElapsedTime() const { return AITimer_fTimer - fTimeStamp; }
 
-    float fTime;
+    float fTimeStamp;
 };
 
 class CombatAIFormulas {
@@ -1435,7 +1435,7 @@ public:
     // src: reasoned name (the actor this controller fights for)
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtrProxy<Actor>(pAttacker, hAttacker);
+        return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker);
     }
 
     uint64_t unk0;                      // 0
@@ -1444,7 +1444,7 @@ public:
     uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
     uint64_t Map_pTable;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t Lock;                     // 30
     uint64_t unk38;                     // 38
     uint64_t pCombatGroup;                     // 40
     uint64_t pCombatState;                     // 48
@@ -1456,7 +1456,7 @@ public:
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
     uint64_t pCurrentCombatStyle;                     // 80
-    uint64_t unk88;                     // 88
+    uint64_t UpdateTimer;                     // 88
     uint64_t unk90;                     // 90
     uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
@@ -1486,7 +1486,7 @@ public:
     uint64_t unk160;                    // 160
     uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 // src: PC_PDB_2019 (CombatBehaviorController)
@@ -1557,7 +1557,7 @@ public:
     uint64_t pCurrentNode;                    // 138
     uint64_t pPreviousNode;                    // 140
     uint64_t unk148;                    // 148
-    uint32_t uiFlags;                   // 150  state flags
+    uint32_t Flags;                   // 150  state flags
     uint32_t uiThreadID;                    // 154
     CombatBehaviorController* pController;  // 158
 };
@@ -1576,9 +1576,9 @@ public:
     virtual ~CombatCoverLocation();
 
     // src: reasoned name (bit 10 of the cover flags: the cover does not allow blind fire)
-    bool IsNoBlindFire() const { return ((uiFlags >> 10) & 1) != 0; }
+    bool IsNoBlindFire() const { return ((Flags >> 10) & 1) != 0; }
 
-    uint32_t uiRefCount;                // 08
+    uint32_t m_uiRefCount;                // 08
     uint32_t unkc;                      // 0c
     uint64_t CoverEdge_hEdge_pNavMeshInfo;                     // 10
     uint64_t unk18;                     // 18
@@ -1600,7 +1600,7 @@ public:
     uint64_t unk98;                     // 98
     uint64_t unka0;                     // a0
     uint32_t eActorStance;                     // a8
-    uint32_t uiFlags;                   // ac
+    uint32_t Flags;                   // ac
 };
 
 class CombatSuppressiveFireBehavior;
@@ -1616,7 +1616,7 @@ struct CanBlindFireCaptures
 // src: reasoned name (the visitor object handed to ForEachEquippedItem; it refers to its captures)
 struct CanBlindFireVisitor
 {
-    CanBlindFireCaptures* pCaptures;    // 00
+    CanBlindFireCaptures* arFunctor;    // 00
 };
 
 // src: PC_PDB_2019 (AIProcess)
@@ -1714,19 +1714,19 @@ class CombatHandlePtr {
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) {
         if (arProxy.hHandle.m_uiHandle) {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
-            pPtr = spPtr;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         } else {
-            pPtr = arProxy.pPtr;
+            pObject = arProxy.pPtr;
         }
     }
 
-    operator T*() const { return pPtr; }
-    T* operator->() const { return pPtr; }
-    T& operator*() const { return *pPtr; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
+    T& operator*() const { return *pObject; }
 
-    NiPointer<T> spPtr;
-    T* pPtr;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 class CombatState {

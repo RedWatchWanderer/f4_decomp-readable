@@ -116,7 +116,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
-  TESObjectCELL *parentCell;
+  TESObjectCELL *pParentCell;
 };
 
 struct GrabSpring {
@@ -174,8 +174,8 @@ void TelekinesisEffect::Update(float afSecondsElapsed) {
         pPlayer_2->hGrabbedObject);
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hTargetRef, spref);
-    TESObjectCELL *cell = spgrab.pObject ? spgrab.pObject->parentCell : 0;
-    TESObjectCELL *pplayerCell = pPlayer_2->parentCell;
+    TESObjectCELL *cell = spgrab.pObject ? spgrab.pObject->pParentCell : 0;
+    TESObjectCELL *pplayerCell = pPlayer_2->pParentCell;
     bhkWorld *world = cell ? TESObjectCELL_GetbhkWorld(cell) : 0;
     bhkWorld *playerWorld = pplayerCell ? TESObjectCELL_GetbhkWorld(pplayerCell) : 0;
     valid = spref.pObject == spgrab.pObject && pPlayer_2->eGrabType == 2 &&

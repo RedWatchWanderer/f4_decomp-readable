@@ -36,7 +36,7 @@ struct HighProcessData {
   char movementData[0x70];
   const IAIWorldLocation* pSandBoxLocation;
   char animationData[0x378 - 0x78];
-  float fPackageEvalTimer, fActionTimer, fProcedureEvalTimer;
+  float fPackageEvalTimer, fUseItemTimer, fProcedureEvalTimer;
   char commandState[0x55c - 0x384];
   int eCommandType;
 };

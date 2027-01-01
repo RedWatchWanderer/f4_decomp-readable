@@ -28,7 +28,7 @@ class BSTList {
 public:
     bool AddBack(const T& arItem);
 
-    void* pHead;
+    void* pList;
 };
 
 class BSCompanionConnection {
@@ -38,10 +38,10 @@ public:
 
     class BSCompanionMessage {
     public:
-        uint8_t* pMessage;
-        uint64_t uiSize;
-        MESSAGE_TYPE eType;
-        bool bOwnsMessage;
+        uint8_t* pData;
+        uint64_t Length;
+        MESSAGE_TYPE Type;
+        bool DeleteOnConsume;
     };
 
     virtual ~BSCompanionConnection();
@@ -79,14 +79,14 @@ void BSCompanionConnection::QueueMessage(const uint8_t* apMessage, uint64_t aSiz
 namespace ns_BSCompanionConnection_Send {
 template <class T>
 struct BSTListNode {
-    BSTListNode* next;
-    BSTListNode* prev;
-    T data;
+    BSTListNode* pNext;
+    BSTListNode* pPrev;
+    T Data;
 };
 
 template <class T, class Alloc>
 struct BSTList {
-    BSTListNode<T>* head;
+    BSTListNode<T>* pList;
     void RemoveFirst();
 };
 
@@ -104,9 +104,9 @@ struct BSCompanionConnection {
     class BSCompanionMessage {
     public:
         const unsigned char* pData;
-        uint64_t uiSize;
-        unsigned char type;
-        bool bFreeData;
+        uint64_t Length;
+        unsigned char Type;
+        bool DeleteOnConsume;
     };
 
     virtual void Slot0() = 0;
@@ -145,19 +145,19 @@ void BSCompanionConnection::Send()
     BSCompanionMessage message;
     {
         BSAutoLock<BSSpinLock> lock(SendQueueLock);
-        message = SendQueue.head->next->data;
+        message = SendQueue.pList->pNext->Data;
         SendQueue.RemoveFirst();
     }
 
     unsigned char* header = pSendMessageHeader;
-    uint32_t length = static_cast<uint32_t>(message.uiSize);
-    WriteMessageHeader(header, length, message.type);
+    uint32_t length = static_cast<uint32_t>(message.Length);
+    WriteMessageHeader(header, length, message.Type);
     SendData(pSendMessageHeader, 5);
 
-    if (message.uiSize)
-        SendData(const_cast<unsigned char*>(message.pData), message.uiSize);
+    if (message.Length)
+        SendData(const_cast<unsigned char*>(message.pData), message.Length);
 
-    if (message.bFreeData) {
+    if (message.DeleteOnConsume) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(const_cast<unsigned char*>(message.pData), false);

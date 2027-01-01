@@ -11,8 +11,8 @@
 #include "types/BGSInstancedQuestObjective.h"
 #include "enums/PLAYER_ACTION.h"
 template <class T> struct BSTOptional {
-    T value;
-    bool engaged;
+    T AlignedBuffer;
+    bool hasValue;
 };
 class Actor;
 template <unsigned int IndexBits, unsigned int GenerationBits>
@@ -49,7 +49,7 @@ class BGSSaveGameBuffer;
 class AITimeStamp {
 public:
     void SaveGame(BGSSaveGameBuffer*) const;
-    float hours;
+    float fTimeStamp;
 };
 
 struct VelocitySample { NiPoint3 velocity; AITimeStamp time; };
@@ -60,16 +60,16 @@ class TESObjectREFR;
 class DoorTeleportData;
 struct PLAYER_TARGET_LOC {
     void SaveData(BGSSaveFormBuffer*) const;
-    TESWorldSpace *world;
-    TESObjectCELL *interior;
-    DoorTeleportData *transitionTel;
-    NiPoint3 location, angle;
-    TESObjectREFR *walkThroughDoor;
-    void (*arrivalFunc)(void *);
-    void *arrivalFuncData;
-    uint32_t furnitureRef, fastTravelMarker;
-    float fastTravelDist;
-    bool resetWeather, allowAutoSave, preventLoadMenu, skyTransition, isValid;
+    TESWorldSpace *pWorld;
+    TESObjectCELL *pInterior;
+    DoorTeleportData *pTransitionTel;
+    NiPoint3 Location, Angle;
+    TESObjectREFR *pWalkThroughDoor;
+    void (*pfnArrivalFunc)(void *);
+    void *iArrivalFuncData;
+    uint32_t hFurnitureRef, hFastTravelMarker;
+    float fFastTravelDist;
+    bool bResetWeather, bAllowAutoSave, bPreventLoadMenu, bSkyTransition, bIsValid;
 };
 static_assert(sizeof(PLAYER_TARGET_LOC) == 0x60, "queued target");
 
@@ -88,22 +88,22 @@ class ExtraDataList;
 class BGSInventoryList;
 struct LOADED_REF_DATA;
 struct OBJ_REFR {
-    NiPoint3A angle;
-    NiPoint3A location;
-    TESBoundObject* objectReference;
+    NiPoint3A Angle;
+    NiPoint3A Location;
+    TESBoundObject* pObjectReference;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     uint8_t animationAndEventInterfaces[0x88];
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
     OBJ_REFR data;
-    LOADED_REF_DATA* loadedData;
-    BGSInventoryList* inventoryList;
-    ExtraDataList* extraList;
-    uint16_t refScale;
-    int8_t modelState;
-    bool predestroyed;
-    const NiPoint3& GetPosition() const { return data.location; }
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
+    uint16_t usRefScale;
+    int8_t eModelState;
+    bool bPredestroyed;
+    const NiPoint3& GetPosition() const { return data.Location; }
     TESWorldSpace* GetWorldspace();
     void SaveInventory(BGSSaveFormBuffer*);
 };
@@ -178,19 +178,19 @@ namespace BGSCharacterTint {
 
 class TESRace : public TESForm {
 public:
-    struct FaceRelatedData { BGSCharacterTint::Template::Groups* tintingTemplate; };
+    struct FaceRelatedData { BGSCharacterTint::Template::Groups* pTintingTemplate; };
     uint8_t raceComponentsAndMorphData[0x678];
-    FaceRelatedData* faceRelatedData[2];
+    FaceRelatedData* pFaceRelatedData[2];
 };
 class TESNPC {
 public:
     SEX GetSex();
     uint8_t actorBaseFields[0x268];
-    TESRace* race;
+    TESRace* pOriginalRace;
 };
-struct Crime { uint32_t id, type; };
+struct Crime { uint32_t iRefCount, ecrime; };
 class TESFaction;
-struct CrimeGoldStruct { uint32_t violent, nonViolent, totalNonViolentAccumulated, totalViolentAccumulated; };
+struct CrimeGoldStruct { uint32_t iViolent, iNonViolent, iTotalNonViolentAccumulated, iTotalViolentAccumulated; };
 struct CrimeEntry { const TESFaction* faction; CrimeGoldStruct gold; CrimeEntry* next; };
 struct StolenItemValueStruct { uint32_t stolenItemValueNoCrime, stolenItemValueCrime; };
 struct StolenEntry { const TESFaction* faction; StolenItemValueStruct value; StolenEntry* next; };
@@ -206,7 +206,7 @@ public:
     void SaveGame(BGSSaveFormBuffer*) const;
     uint8_t equipmentData[0x28];
 };
-struct Terminal { uint32_t handle; float time; };
+struct Terminal { uint32_t First; float Second; };
 class TESQuestStageItem;
 class TESQuest : public TESForm {
 public:
@@ -215,8 +215,8 @@ public:
 class TESQuestStageItem {
 public:
     uint8_t stageState[0x15];
-    uint8_t flags;
-    TESQuest* quest;
+    uint8_t ucIndex;
+    TESQuest* m_pOwner;
 };
 typedef BSSimpleList<TESQuestStageItem*> QuestLog;
 class IteratorBase {
@@ -290,7 +290,7 @@ template<class T> struct ScatterTable {
             result = visitor(it.current);
     }
 };
-struct PlayerActionObject { float time; BSPointerHandle<TESObjectREFR> target; int32_t previous; };
+struct PlayerActionObject { float fTimer; BSPointerHandle<TESObjectREFR> hRefObj; int32_t eNext; };
 struct MapHeader { void* allocator; };
 template<class T> struct PlayerMap : public MapHeader, public ScatterTable<T> {};
 class DialoguePackage;
@@ -302,135 +302,135 @@ class TESObjectWEAP;
 class PlayerCharacter : public Actor {
 public:
     virtual void SaveGame(BGSSaveFormBuffer *);
-    uint32_t GetCombatGroupID() const { if (combatGroup) return *combatGroup; return 0; }
+    uint32_t GetCombatGroupID() const { if (pCombatGroup) return *pCombatGroup; return 0; }
     uint8_t actorBaseData[0x308];
-    TESRace* actorRace;
+    TESRace* pRace;
     uint8_t actorToDisplayOnHUDLockData[0x218];
-    PlayerMap<CrimeEntry> crimeGoldMap;
-    PlayerMap<StolenEntry> stolenItemValueMap;
-    uint8_t coverDataData[0x2c];
-    BSPointerHandle<TESObjectREFR> commandWaitMarker;
-    PlayerMap<FactionEntry> factionOwnerFriendsMap;
+    PlayerMap<CrimeEntry> CrimeGoldMap;
+    PlayerMap<StolenEntry> StolenItemValueMap;
+    uint8_t CoverData[0x2c];
+    BSPointerHandle<TESObjectREFR> hCommandWaitMarker;
+    PlayerMap<FactionEntry> FactionOwnerFriendsMap;
     uint8_t lastKnownGoodPositionData[0x18];
     NiPoint3A lastKnownGoodNavmeshPosition;
-    uint8_t bulletAutoAimData[0xc];
-    NiPoint3 cachedVelocity;
-    uint8_t currentMapMarkersData[0x18];
-    VelocityHistory velocityArray;
+    uint8_t BulletAutoAim[0xc];
+    NiPoint3 CachedVelocity;
+    uint8_t CurrentMapMarkers[0x18];
+    VelocityHistory VelocityArray;
     uint8_t runesCastData[0x60];
-    QuestLog questLog;
-    PlayerArray<Objective> objectives;
-    uint8_t questTargetsData[0x30];
-    PlayerMap<SpeechEntry> currentSayOnceInfosMap;
-    PlayerMap<SpeechEntry> currentSpeechRepeatMap;
+    QuestLog listQuestLog;
+    PlayerArray<Objective> listObjectives;
+    uint8_t QuestTargets[0x30];
+    PlayerMap<SpeechEntry> CurrentSayOnceInfosMap;
+    PlayerMap<SpeechEntry> CurrentSpeechRepeatMap;
     uint8_t droppedRefListData[0x30];
-    TESWorldSpace* cachedWorldspace;
-    NiPoint3 exteriorPosition;
+    TESWorldSpace* pCachedWorldspace;
+    NiPoint3 ExteriorPosition;
     uint8_t pipboyAnimSubGraphData[0x84];
-    PLAYER_TARGET_LOC queuedFlightLoc;
+    PLAYER_TARGET_LOC QueuedFlightLoc;
     NiPoint3A flightGridCenter;
     uint8_t flightMountPathingSolutionData[0x18];
-    PlayerArray<uint32_t> rumorTopicInfoList;
-    uint32_t testChallangeInfoID;
+    PlayerArray<uint32_t> RumorTopicInfoList;
+    uint32_t TestChallangeInfoID;
     uint8_t closestConversationAlignmentData[0x4];
-    DialoguePackage* closestConversation;
-    DialoguePackage* aiConversationRunning;
-    int32_t numberofStealWarnings;
-    float stealWarningTimer;
-    int32_t numberofPickpocketWarnings;
-    float pickPocketWarningTimer;
-    AITimeStamp warnToLeaveTimeStamp;
+    DialoguePackage* pClosestConversation;
+    DialoguePackage* pAIConversationRunning;
+    int32_t iNumberofStealWarnings;
+    float fStealWarningTimer;
+    int32_t iNumberofPickpocketWarnings;
+    float fPickPocketWarningTimer;
+    AITimeStamp WarnToLeaveTimeStamp;
     uint8_t usingTeleportDoorTimeStampData[0xc];
-    TESFaction* currentPrisonFaction;
-    uint32_t jailSentence;
+    TESFaction* pCurrentPrisonFaction;
+    uint32_t iJailSentence;
     uint8_t autoAimDebugSphereData[0x1c];
-    int32_t vampireFeedDetection;
+    int32_t iVampireFeedDetection;
     uint8_t mapMarkerIteratorData[0x8];
-    BSPointerHandle<TESObjectREFR> loopingActivateRef;
-    uint8_t dialogueCameraLastSceneIDData[0x4];
-    PlayerActionObject playerActionObjects[15];
-    int32_t mostRecentAction;
-    BSPointerHandle<Actor> actorDoingPlayerCommand;
+    BSPointerHandle<TESObjectREFR> hLoopingActivateRef;
+    uint8_t uiDialogueCameraLastSceneID[0x4];
+    PlayerActionObject PlayerActionObjectsA[15];
+    int32_t eMostRecentAction;
+    BSPointerHandle<Actor> hActorDoingPlayerCommand;
     uint8_t playerCurrentCommandTypeData[0x3c];
-    BSPointerHandle<TESObjectREFR> grabbedObject;
-    float grabObjectWeight;
-    float grabDistance;
-    uint8_t secondsToSleepPerUpdateData[0x4];
-    uint32_t sleepSeconds;
+    BSPointerHandle<TESObjectREFR> hGrabbedObject;
+    float fGrabObjectWeight;
+    float fGrabDistance;
+    uint8_t uiSecondsToSleepPerUpdate[0x4];
+    uint32_t uiSleepSeconds;
     uint8_t firstPersonBipedAnimData[0x20];
-    float eyeHeight;
-    float greetTimer;
-    uint8_t encumberedTimerData[0x4];
-    float powerAttackTimer;
+    float fEyeHeight;
+    float fGreetTimer;
+    uint8_t fEncumberedTimer[0x4];
+    float fPowerAttackTimer;
     uint8_t autoReloadTimerData[0x8];
-    int32_t hourstosleep;
-    int32_t amountStolenSold;
-    uint8_t valueStolenData[0x4];
-    BSPointerHandle<Actor> lastRiddenMount;
-    BSPointerHandle<Actor> lightTarget;
-    uint8_t sortActorDistanceTimerData[0x4];
-    float sitHeadingDelta;
-    BSPointerHandle<TESObjectREFR> playerMapMarker;
-    uint8_t playerMarkerPathData[0x8];
-    uint32_t skillTrainingsThisLevel;
+    int32_t ihourstosleep;
+    int32_t iAmountStolenSold;
+    uint8_t uiValueStolen[0x4];
+    BSPointerHandle<Actor> hLastRiddenMount;
+    BSPointerHandle<Actor> hLightTarget;
+    uint8_t fSortActorDistanceTimer[0x4];
+    float fSitHeadingDelta;
+    BSPointerHandle<TESObjectREFR> hPlayerMapMarker;
+    uint8_t pPlayerMarkerPath[0x8];
+    uint32_t uiSkillTrainingsThisLevel;
     uint8_t defaultClassAlignmentData[0x4];
-    TESClass* defaultClass;
-    uint32_t crimeCounts[7];
+    TESClass* pDefaultClass;
+    uint32_t pCrimeCounts[7];
     uint8_t pendingPoisonData[0x14];
-    int64_t totalPlayingTime;
-    uint32_t characterSeed;
+    int64_t iTotalPlayingTime;
+    uint32_t iCharacterSeed;
     uint8_t lastKnownGoodLocationData[0x1c];
-    BSLight* pipboyLight;
+    BSLight* spPipboyLight;
     uint8_t niPipboyLightData[0x10];
-    PlayerAutoAimEventSource autoAimActor;
+    PlayerAutoAimEventSource hAutoAimActor;
     uint8_t homingTargetData[0x10];
-    uint32_t* combatGroup;
-    uint8_t actorsToDisplayOnTheHUDData[0x18];
-    PlayerArray<EquippedItem> lastOneHandItems;
-    uint8_t teammateCountData[0x4];
-    float combatTimer;
-    float yieldTimer;
+    uint32_t* pCombatGroup;
+    uint8_t ActorsToDisplayOnTheHUDArray[0x18];
+    PlayerArray<EquippedItem> LastOneHandItemArray;
+    uint8_t iTeammateCount[0x4];
+    float fCombatTimer;
+    float fYieldTimer;
     uint8_t chaseTimerData[0x14];
-    AITimeStamp cachedVelocityTimeStamp;
-    float telekinesisDistance;
-    float commandTimer;
-    uint8_t dialogueCameraChangeRateData[0x4];
-    float fireWeaponEventTimer;
-    uint8_t animationObjectActionData[0x4];
-    int32_t grabType;
-    uint8_t assumedIdentityData[0x4];
-    int8_t murder;
-    uint8_t perkCount;
+    AITimeStamp fCachedVelocityTimeStamp;
+    float fTelekinesisDistance;
+    float fCommandTimer;
+    uint8_t fDialogueCameraChangeRate[0x4];
+    float fFireWeaponEventTimer;
+    uint8_t aeAnimationObjectAction[0x4];
+    int32_t eGrabType;
+    uint8_t hAssumedIdentity[0x4];
+    int8_t cMurder;
+    uint8_t _PerkCount;
     int8_t byCharGenFlag;
     uint8_t resistArrestCrimeAlignmentData[0x5];
-    Crime* resistArrestCrime;
-    BGSCharacterTint::Entries* tintingData;
-    BGSTextureSet* complexion;
-    TESRace* charGenRace;
+    Crime* pResistArrestCrime;
+    BGSCharacterTint::Entries* pTintingData;
+    BGSTextureSet* pComplexion;
+    TESRace* pCharGenRace;
     uint8_t currentAlchemyEffectData[0x10];
-    TESObjectREFR* commandTarget;
+    TESObjectREFR* pCommandTarget;
     uint8_t walkThroughDoorData[0x18];
-    float vatsCriticalCharge;
-    uint32_t vatsCriticalCount;
-    uint32_t maxVATSCriticalCount;
-    float timeBlendingOutFirstPersonOffset;
+    float fVATSCriticalCharge;
+    uint32_t uiVATSCriticalCount;
+    uint32_t uiMaxVATSCriticalCount;
+    float fTimeBlendingOutFirstPersonOffset;
     uint8_t lastMagnetismActorData[0x10];
-    BSPointerHandle<TESObjectREFR> workstationBeingLeft;
-    BSPointerHandle<Actor> actorLeavingWorkstation;
-    BGSScene* allowDialogueCameraScene;
-    BSPointerHandle<Actor> helloActor;
+    BSPointerHandle<TESObjectREFR> hWorkstationBeingLeft;
+    BSPointerHandle<Actor> hActorLeavingWorkstation;
+    BGSScene* pAllowDialogueCameraScene;
+    BSPointerHandle<Actor> hHelloActor;
     uint8_t weaponAmmoRefAlignmentData[0x4];
-    TESObjectREFR* weaponAmmoRef;
+    TESObjectREFR* pWeaponAmmoRef;
     uint8_t equippingAmmoCountData[0x8];
-    BSPointerHandle<TESObjectREFR> lastUsedPowerArmor;
+    BSPointerHandle<TESObjectREFR> hLastUsedPowerArmor;
     uint8_t lastUsedPowerArmorMarkerPathData[0xc];
-    TESObjectWEAP* lastUsedThrownWeapon;
-    uint8_t powerArmorInteriorSoundHandleData[0x8];
-    PlayerArray<Terminal> lockedTerminals;
+    TESObjectWEAP* pLastUsedThrownWeapon;
+    uint8_t hPowerArmorInteriorSoundHandle[0x8];
+    PlayerArray<Terminal> LockedTerminalsA;
     uint8_t boneMapping1stTo3rdData[0x2c];
-    int8_t queuedSwitch;
+    int8_t eQueuedSwitch;
     uint8_t charGenHUDModeAlignmentData[0x3];
-    uint32_t charGenHUDMode;
+    uint32_t CharGenHUDMode;
     bool insideMemoryHUDMode : 1;
     bool xpSyncedWithHUDNotification : 1;
     bool travelUseDoor : 1;
@@ -493,8 +493,8 @@ public:
     virtual TESForm* GetForm();
     virtual TESObjectREFR* GetReference();
     virtual Actor* GetActor();
-    uint8_t* data;
-    uint32_t capacity, position;
+    uint8_t* Buffer;
+    uint32_t iBufferSize, iBufferPosition;
 
     void SaveDataEndian(const void*, uint32_t, uint32_t, uint32_t);
     void SaveData(const NiPoint3A*, uint32_t, uint32_t);
@@ -512,12 +512,12 @@ public:
     template<class T>
     void SaveData(const T* apData, uint32_t auiCount = 1, uint32_t auiFlags = 0) {
         if (auiCount == 1) {
-            const uint32_t end = position + sizeof(T);
+            const uint32_t end = iBufferPosition + sizeof(T);
             const T val = *apData;
-            if (end > capacity)
+            if (end > iBufferSize)
                 ExpandBuffer(end);
-            *reinterpret_cast<T*>(data + position) = val;
-            position = end;
+            *reinterpret_cast<T*>(Buffer + iBufferPosition) = val;
+            iBufferPosition = end;
         } else {
             SaveDataEndian(apData, auiCount * sizeof(T), sizeof(T), auiFlags);
         }
@@ -530,14 +530,14 @@ public:
             SaveDataEndian(&copy, sizeof(NiPoint3), sizeof(float), 0);
             return;
         }
-        const uint32_t end = position + sizeof(NiPoint3);
-        if (end > capacity)
+        const uint32_t end = iBufferPosition + sizeof(NiPoint3);
+        if (end > iBufferSize)
             ExpandBuffer(end);
-        NiPoint3* target = reinterpret_cast<NiPoint3*>(data + position);
+        NiPoint3* target = reinterpret_cast<NiPoint3*>(Buffer + iBufferPosition);
         target->x = point.x;
         target->y = point.y;
         target->z = point.z;
-        position = end;
+        iBufferPosition = end;
     }
     __forceinline void SaveData(const NiPoint3* point, uint32_t size, uint32_t flags) {
         if (size == sizeof(NiPoint3))
@@ -627,115 +627,115 @@ public:
 };
 extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-static_assert(offsetof(TESNPC, race) == 0x268, "base race");
-static_assert(offsetof(TESRace, faceRelatedData) == 0x698, "race face data");
-static_assert(offsetof(BGSSaveGameBuffer, position) == 0x14 && sizeof(BGSSaveGameBuffer) == 0x18, "writer cursor");
-static_assert(offsetof(PlayerCharacter, currentSayOnceInfosMap) == 0x820 && offsetof(PlayerCharacter, currentSpeechRepeatMap) == 0x850, "speech map owners");
+static_assert(offsetof(TESNPC, pOriginalRace) == 0x268, "base race");
+static_assert(offsetof(TESRace, pFaceRelatedData) == 0x698, "race face data");
+static_assert(offsetof(BGSSaveGameBuffer, iBufferPosition) == 0x14 && sizeof(BGSSaveGameBuffer) == 0x18, "writer cursor");
+static_assert(offsetof(PlayerCharacter, CurrentSayOnceInfosMap) == 0x820 && offsetof(PlayerCharacter, CurrentSpeechRepeatMap) == 0x850, "speech map owners");
 static_assert(sizeof(CrimeEntry) == 0x20 && sizeof(StolenEntry) == 0x18 && sizeof(FactionEntry) == 0x18, "faction map slots");
-static_assert(offsetof(PlayerCharacter, cachedVelocity) == 0x72C && offsetof(PlayerCharacter, exteriorPosition) == 0x8B8, "packed points");
-static_assert(offsetof(PlayerCharacter, queuedFlightLoc) == 0x948 && offsetof(PlayerCharacter, flightGridCenter) == 0x9B0, "flight fields");
-static_assert(offsetof(PlayerCharacter, sleepSeconds) == 0xB6C && offsetof(PlayerCharacter, autoAimActor) == 0xC50 && sizeof(PlayerAutoAimEventSource) == 0x18, "player scalar fields");
-static_assert(offsetof(PlayerCharacter, lockedTerminals) == 0xDB0 && offsetof(PlayerCharacter, charGenHUDMode) == 0xDF8, "tail fields");
+static_assert(offsetof(PlayerCharacter, CachedVelocity) == 0x72C && offsetof(PlayerCharacter, ExteriorPosition) == 0x8B8, "packed points");
+static_assert(offsetof(PlayerCharacter, QueuedFlightLoc) == 0x948 && offsetof(PlayerCharacter, flightGridCenter) == 0x9B0, "flight fields");
+static_assert(offsetof(PlayerCharacter, uiSleepSeconds) == 0xB6C && offsetof(PlayerCharacter, hAutoAimActor) == 0xC50 && sizeof(PlayerAutoAimEventSource) == 0x18, "player scalar fields");
+static_assert(offsetof(PlayerCharacter, LockedTerminalsA) == 0xDB0 && offsetof(PlayerCharacter, CharGenHUDMode) == 0xDF8, "tail fields");
 // src: PC_PDB_2019 0x140ea75b0
 void PlayerCharacter::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
     Actor::SaveGame(apSaveGameBuffer);
     bool btemp;
     btemp = this->is3rdPersonModelShown;
     apSaveGameBuffer->SaveData(&btemp);
-    apSaveGameBuffer->Write(this->sleepSeconds);
+    apSaveGameBuffer->Write(this->uiSleepSeconds);
     btemp = this->actorinSneakRange;
     apSaveGameBuffer->SaveData(&btemp);
     btemp = this->greetingPlayer;
     apSaveGameBuffer->SaveData(&btemp);
-    apSaveGameBuffer->Write(this->greetTimer);
-    apSaveGameBuffer->Write(this->hourstosleep);
-    apSaveGameBuffer->Write(this->murder);
-    apSaveGameBuffer->Write(this->amountStolenSold);
+    apSaveGameBuffer->Write(this->fGreetTimer);
+    apSaveGameBuffer->Write(this->ihourstosleep);
+    apSaveGameBuffer->Write(this->cMurder);
+    apSaveGameBuffer->Write(this->iAmountStolenSold);
     btemp = this->beenAttacked;
     apSaveGameBuffer->SaveData(&btemp);
     NiPointer<TESObjectREFR> spplayerMapMarker;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(this->playerMapMarker, spplayerMapMarker);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(this->hPlayerMapMarker, spplayerMapMarker);
     const NiPoint3& markerLocation = spplayerMapMarker.get() ? spplayerMapMarker.get()->GetPosition() : NiPoint3_ZERO;
     // Q14: Capture each marker coordinate before writing the heading, as the save format does.
     NiPoint3 playerMarkerLoc;
     playerMarkerLoc.x = markerLocation.x;
     playerMarkerLoc.y = markerLocation.y;
     playerMarkerLoc.z = markerLocation.z;
-    apSaveGameBuffer->Write(this->sitHeadingDelta);
+    apSaveGameBuffer->Write(this->fSitHeadingDelta);
     apSaveGameBuffer->Write(playerMarkerLoc);
-    apSaveGameBuffer->Write(this->eyeHeight);
-    apSaveGameBuffer->Write(this->skillTrainingsThisLevel);
+    apSaveGameBuffer->Write(this->fEyeHeight);
+    apSaveGameBuffer->Write(this->uiSkillTrainingsThisLevel);
     btemp = this->isSleeping;
     apSaveGameBuffer->SaveData(&btemp);
     apSaveGameBuffer->Write(this->byCharGenFlag);
-    apSaveGameBuffer->Write(this->totalPlayingTime);
+    apSaveGameBuffer->Write(this->iTotalPlayingTime);
     btemp = this->beingChased;
     apSaveGameBuffer->SaveData(&btemp);
-    apSaveGameBuffer->SaveDataEndian(&this->grabType, sizeof(this->grabType), sizeof(this->grabType), 0);
-    apSaveGameBuffer->Write(this->grabObjectWeight);
-    apSaveGameBuffer->Write(this->grabDistance);
+    apSaveGameBuffer->SaveDataEndian(&this->eGrabType, sizeof(this->eGrabType), sizeof(this->eGrabType), 0);
+    apSaveGameBuffer->Write(this->fGrabObjectWeight);
+    apSaveGameBuffer->Write(this->fGrabDistance);
     btemp = this->showQuestItemsInInventory;
     apSaveGameBuffer->SaveData(&btemp);
-    apSaveGameBuffer->Write(this->characterSeed);
-    apSaveGameBuffer->Write(this->combatTimer);
-    apSaveGameBuffer->Write(this->yieldTimer);
-    apSaveGameBuffer->Write(this->numberofStealWarnings);
-    apSaveGameBuffer->Write(this->stealWarningTimer);
-    apSaveGameBuffer->Write(this->numberofPickpocketWarnings);
-    apSaveGameBuffer->Write(this->pickPocketWarningTimer);
-    this->warnToLeaveTimeStamp.SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->Write(this->iCharacterSeed);
+    apSaveGameBuffer->Write(this->fCombatTimer);
+    apSaveGameBuffer->Write(this->fYieldTimer);
+    apSaveGameBuffer->Write(this->iNumberofStealWarnings);
+    apSaveGameBuffer->Write(this->fStealWarningTimer);
+    apSaveGameBuffer->Write(this->iNumberofPickpocketWarnings);
+    apSaveGameBuffer->Write(this->fPickPocketWarningTimer);
+    this->WarnToLeaveTimeStamp.SaveGame(apSaveGameBuffer);
     btemp = this->speaking;
     apSaveGameBuffer->SaveData(&btemp);
     btemp = this->hostileDetection;
     apSaveGameBuffer->SaveData(&btemp);
-    apSaveGameBuffer->Write(this->vampireFeedDetection);
+    apSaveGameBuffer->Write(this->iVampireFeedDetection);
     for (int i = 0; i < 7; ++i)
-        apSaveGameBuffer->Write(this->crimeCounts[i]);
+        apSaveGameBuffer->Write(this->pCrimeCounts[i]);
     apSaveGameBuffer->SaveData(&this->lastKnownGoodNavmeshPosition, sizeof(NiPoint3A), 0);
-    apSaveGameBuffer->Write(this->cachedVelocity);
-    this->cachedVelocityTimeStamp.SaveGame(apSaveGameBuffer);
-    VelocityHistory* history = &this->velocityArray;
-    uint32_t count = history ? this->velocityArray.base.size : 0;
+    apSaveGameBuffer->Write(this->CachedVelocity);
+    this->fCachedVelocityTimeStamp.SaveGame(apSaveGameBuffer);
+    VelocityHistory* history = &this->VelocityArray;
+    uint32_t count = history ? this->VelocityArray.base.size : 0;
     apSaveGameBuffer->SaveVariableSizedValue(count);
     for (uint32_t i = 0; i < count; ++i) {
         VelocitySample& sample = static_cast<VelocitySample*>(history->heap.data)[i];
         apSaveGameBuffer->Write(sample.velocity);
         sample.time.SaveGame(apSaveGameBuffer);
     }
-    this->queuedFlightLoc.SaveData(apSaveGameBuffer);
+    this->QueuedFlightLoc.SaveData(apSaveGameBuffer);
     void* location = 0;
     TESObjectREFR* markerPtr = spplayerMapMarker.get();
     if (markerPtr) {
         location = markerPtr->GetWorldspace();
-        if (!location) location = markerPtr->parentCell;
+        if (!location) location = markerPtr->pParentCell;
     }
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->defaultClass, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pDefaultClass, 0);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, location, 0);
     BSTSingletonSDMBase_pinstanceS_PlayerRegionState->SaveGame(apSaveGameBuffer);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->closestConversation, 0);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->aiConversationRunning, 0);
-    apSaveGameBuffer->SaveFormID(this->grabbedObject);
-    apSaveGameBuffer->SaveFormID(this->autoAimActor.optionalValue.value);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pClosestConversation, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pAIConversationRunning, 0);
+    apSaveGameBuffer->SaveFormID(this->hGrabbedObject);
+    apSaveGameBuffer->SaveFormID(this->hAutoAimActor.optionalValue.AlignedBuffer);
 
     uint32_t countOffset = apSaveGameBuffer->StartVariableSizedValue();
     uint32_t actions = 0;
-    int32_t ecurr = this->mostRecentAction;
+    int32_t ecurr = this->eMostRecentAction;
     while (ecurr > PLAYER_ACTION_NONE && ecurr < PLAYER_ACTION_TOTAL) {
         ++actions;
         apSaveGameBuffer->SaveDataEndian(&ecurr, sizeof(ecurr), sizeof(ecurr), 0);
-        apSaveGameBuffer->Write(this->playerActionObjects[ecurr].time);
-        apSaveGameBuffer->SaveFormID(this->playerActionObjects[ecurr].target);
-        ecurr = this->playerActionObjects[ecurr].previous;
+        apSaveGameBuffer->Write(this->PlayerActionObjectsA[ecurr].fTimer);
+        apSaveGameBuffer->SaveFormID(this->PlayerActionObjectsA[ecurr].hRefObj);
+        ecurr = this->PlayerActionObjectsA[ecurr].eNext;
     }
     apSaveGameBuffer->SaveVariableSizedValue(actions, countOffset);
     uint32_t quests = 0;
     uint32_t questCountOffset = apSaveGameBuffer->StartVariableSizedValue();
-    for (QuestLog* link = &this->questLog; link; link = link->m_pkNext) {
+    for (QuestLog* link = &this->listQuestLog; link; link = link->m_pkNext) {
         TESQuestStageItem* stage = link->m_item;
         if (stage) {
-            TESQuest* quest = stage->quest;
+            TESQuest* quest = stage->m_pOwner;
             uint16_t sstageIndex = quest->GetStageIndexForStageItem(stage);
-            uint8_t cstageitemIndex = stage->flags;
+            uint8_t cstageitemIndex = stage->ucIndex;
             apSaveGameBuffer->SaveFormID(quest, 0);
             apSaveGameBuffer->Write(sstageIndex);
             apSaveGameBuffer->Write(cstageitemIndex);
@@ -743,8 +743,8 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
         }
     }
     apSaveGameBuffer->SaveVariableSizedValue(quests, questCountOffset);
-    PlayerArray<Objective>* objectives = &this->objectives;
-    count = objectives ? this->objectives.base.size : 0;
+    PlayerArray<Objective>* objectives = &this->listObjectives;
+    count = objectives ? this->listObjectives.base.size : 0;
     apSaveGameBuffer->SaveVariableSizedValue(count);
     for (uint32_t i = 0; i < count; ++i)
         objectives->data()[i].SaveGame(apSaveGameBuffer);
@@ -755,53 +755,53 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
     apSaveGameBuffer->Write(fcameraShakeMult);
     apSaveGameBuffer->Write(fcameraShakeCurrentTime);
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->SaveGame(apSaveGameBuffer);
-    apSaveGameBuffer->SaveVariableSizedValue(this->crimeGoldMap.size());
-    this->crimeGoldMap.ForEach(CrimeGoldVisitor(apSaveGameBuffer));
-    apSaveGameBuffer->SaveFormID(this->actorDoingPlayerCommand);
-    apSaveGameBuffer->Write(this->telekinesisDistance);
-    apSaveGameBuffer->SaveVariableSizedValue(this->stolenItemValueMap.size());
-    this->stolenItemValueMap.ForEach(StolenItemVisitor(apSaveGameBuffer));
+    apSaveGameBuffer->SaveVariableSizedValue(this->CrimeGoldMap.size());
+    this->CrimeGoldMap.ForEach(CrimeGoldVisitor(apSaveGameBuffer));
+    apSaveGameBuffer->SaveFormID(this->hActorDoingPlayerCommand);
+    apSaveGameBuffer->Write(this->fTelekinesisDistance);
+    apSaveGameBuffer->SaveVariableSizedValue(this->StolenItemValueMap.size());
+    this->StolenItemValueMap.ForEach(StolenItemVisitor(apSaveGameBuffer));
     btemp = this->attemptedYieldInCurrentCombat;
     apSaveGameBuffer->SaveData(&btemp);
-    Crime* crime = this->resistArrestCrime;
+    Crime* crime = this->pResistArrestCrime;
     uint8_t ccrimeType = 0xff;
     if (crime) {
-        ccrimeType = static_cast<uint8_t>(crime->type);
-        uint16_t icrimeIndex = ProcessLists_GetCrimeIndex(BSTSingletonSDMBase_pinstanceS_ProcessLists, crime->type, crime);
+        ccrimeType = static_cast<uint8_t>(crime->ecrime);
+        uint16_t icrimeIndex = ProcessLists_GetCrimeIndex(BSTSingletonSDMBase_pinstanceS_ProcessLists, crime->ecrime, crime);
         apSaveGameBuffer->Write(ccrimeType);
         apSaveGameBuffer->Write(icrimeIndex);
     } else {
         apSaveGameBuffer->Write(ccrimeType);
     }
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->cachedWorldspace, 0);
-    apSaveGameBuffer->Write(this->exteriorPosition);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pCachedWorldspace, 0);
+    apSaveGameBuffer->Write(this->ExteriorPosition);
     apSaveGameBuffer->SaveData(&this->flightGridCenter, sizeof(NiPoint3A), 0);
-    apSaveGameBuffer->Write(this->commandTimer);
-    apSaveGameBuffer->SaveFormID(this->lastRiddenMount);
-    apSaveGameBuffer->SaveFormID(this->commandWaitMarker);
-    apSaveGameBuffer->SaveFormID(this->lightTarget);
-    TESRace* race = GetNPC()->race;
+    apSaveGameBuffer->Write(this->fCommandTimer);
+    apSaveGameBuffer->SaveFormID(this->hLastRiddenMount);
+    apSaveGameBuffer->SaveFormID(this->hCommandWaitMarker);
+    apSaveGameBuffer->SaveFormID(this->hLightTarget);
+    TESRace* race = GetNPC()->pOriginalRace;
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, race, 0);
-    if (this->charGenRace) race = this->charGenRace;
+    if (this->pCharGenRace) race = this->pCharGenRace;
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, race, 0);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->actorRace, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pRace, 0);
     SEX uisaveSex = GetNPC()->GetSex();
     apSaveGameBuffer->Write(uisaveSex);
     uint32_t zero = 0;
     const BGSCharacterTint::Template::Groups* faceTemplate = nullptr;
-    if (this->tintingData && this->tintingData->size && race) {
-        TESRace::FaceRelatedData* face = race->faceRelatedData[GetSex()];
-        if (face) faceTemplate = face->tintingTemplate;
+    if (this->pTintingData && this->pTintingData->size && race) {
+        TESRace::FaceRelatedData* face = race->pFaceRelatedData[GetSex()];
+        if (face) faceTemplate = face->pTintingTemplate;
     }
     if (faceTemplate)
-        this->tintingData->SaveGame(*faceTemplate, apSaveGameBuffer);
+        this->pTintingData->SaveGame(*faceTemplate, apSaveGameBuffer);
     else
         apSaveGameBuffer->SaveData(&zero);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->complexion, 0);
-    apSaveGameBuffer->Write(this->jailSentence);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->currentPrisonFaction, 0);
-    apSaveGameBuffer->SaveVariableSizedValue(this->factionOwnerFriendsMap.size());
-    this->factionOwnerFriendsMap.BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(SaveVisitor(apSaveGameBuffer));
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pComplexion, 0);
+    apSaveGameBuffer->Write(this->iJailSentence);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pCurrentPrisonFaction, 0);
+    apSaveGameBuffer->SaveVariableSizedValue(this->FactionOwnerFriendsMap.size());
+    this->FactionOwnerFriendsMap.BSTScatterTableBase_ForEachImpl_FriendshipFactionsStruct(SaveVisitor(apSaveGameBuffer));
     apSaveGameBuffer->Write(this->escaping);
     apSaveGameBuffer->Write(this->crimeReporting);
     apSaveGameBuffer->Write(this->hideFirstPersonGeometry);
@@ -809,67 +809,67 @@ void PlayerCharacter::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
     apSaveGameBuffer->Write(this->aiControlledFromPos);
     apSaveGameBuffer->Write(this->aiControlledPackage);
     ActorMagicCaster_SaveReticuleController(apSaveGameBuffer);
-    PlayerArray<EquippedItem>* items = &this->lastOneHandItems;
-    count = items ? this->lastOneHandItems.base.size : 0;
+    PlayerArray<EquippedItem>* items = &this->LastOneHandItemArray;
+    count = items ? this->LastOneHandItemArray.base.size : 0;
     apSaveGameBuffer->SaveVariableSizedValue(count);
     for (uint32_t i = 0; i < count; ++i)
         items->data()[i].SaveGame(apSaveGameBuffer);
-    apSaveGameBuffer->Write(this->perkCount);
-    apSaveGameBuffer->SaveVariableSizedValue(this->currentSayOnceInfosMap.size());
-    this->currentSayOnceInfosMap.ForEach(SayOnceVisitor(apSaveGameBuffer));
-    apSaveGameBuffer->Write(this->powerAttackTimer);
+    apSaveGameBuffer->Write(this->_PerkCount);
+    apSaveGameBuffer->SaveVariableSizedValue(this->CurrentSayOnceInfosMap.size());
+    this->CurrentSayOnceInfosMap.ForEach(SayOnceVisitor(apSaveGameBuffer));
+    apSaveGameBuffer->Write(this->fPowerAttackTimer);
     apSaveGameBuffer->Write(this->healthTutorialShown);
     apSaveGameBuffer->Write(this->magickaTutorialShown);
     apSaveGameBuffer->Write(this->staminaTutorialShown);
     apSaveGameBuffer->Write(this->updateAutoAimActor);
     apSaveGameBuffer->Write(this->autoReload);
     apSaveGameBuffer->Write(this->usingScopeWithOverlay);
-    apSaveGameBuffer->Write(this->vatsCriticalCharge);
-    apSaveGameBuffer->Write(this->vatsCriticalCount);
-    apSaveGameBuffer->Write(this->maxVATSCriticalCount);
-    uint32_t uisize = this->rumorTopicInfoList.base.size;
+    apSaveGameBuffer->Write(this->fVATSCriticalCharge);
+    apSaveGameBuffer->Write(this->uiVATSCriticalCount);
+    apSaveGameBuffer->Write(this->uiMaxVATSCriticalCount);
+    uint32_t uisize = this->RumorTopicInfoList.base.size;
     apSaveGameBuffer->SaveData(&uisize);
     if (uisize) {
         uint32_t i = 0;
         while (i < uisize) {
             const uint32_t sstageIndex = i;
-            apSaveGameBuffer->SaveFormID(this->rumorTopicInfoList.data()[sstageIndex], 0);
+            apSaveGameBuffer->SaveFormID(this->RumorTopicInfoList.data()[sstageIndex], 0);
             i = sstageIndex + 1;
         }
     }
-    apSaveGameBuffer->SaveFormID(this->testChallangeInfoID, 0);
+    apSaveGameBuffer->SaveFormID(this->TestChallangeInfoID, 0);
     apSaveGameBuffer->Write(this->speechChallengeReward);
-    apSaveGameBuffer->Write(this->timeBlendingOutFirstPersonOffset);
+    apSaveGameBuffer->Write(this->fTimeBlendingOutFirstPersonOffset);
     apSaveGameBuffer->Write(this->blendOutFirstPersonOffset);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->commandTarget, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pCommandTarget, 0);
     bool savedMode = RadioManager::QPlayerRadioEnabled();
     apSaveGameBuffer->Write(savedMode);
     float ftemp = RadioManager::QCurrentPlayerFreq();
     apSaveGameBuffer->Write(ftemp);
-    bool hasLight = this->pipboyLight != 0;
+    bool hasLight = this->spPipboyLight != 0;
     apSaveGameBuffer->Write(hasLight);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->allowDialogueCameraScene, 0);
-    apSaveGameBuffer->SaveFormID(this->actorLeavingWorkstation);
-    apSaveGameBuffer->SaveFormID(this->workstationBeingLeft);
-    apSaveGameBuffer->SaveFormID(this->loopingActivateRef);
-    apSaveGameBuffer->SaveFormID(this->helloActor);
-    this->weaponAmmoRef->SaveInventory(apSaveGameBuffer);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pAllowDialogueCameraScene, 0);
+    apSaveGameBuffer->SaveFormID(this->hActorLeavingWorkstation);
+    apSaveGameBuffer->SaveFormID(this->hWorkstationBeingLeft);
+    apSaveGameBuffer->SaveFormID(this->hLoopingActivateRef);
+    apSaveGameBuffer->SaveFormID(this->hHelloActor);
+    this->pWeaponAmmoRef->SaveInventory(apSaveGameBuffer);
     btemp = this->shouldFollowerSupressIdleChatter;
     apSaveGameBuffer->SaveData(&btemp);
-    apSaveGameBuffer->Write(this->fireWeaponEventTimer);
+    apSaveGameBuffer->Write(this->fFireWeaponEventTimer);
     apSaveGameBuffer->Write(this->idleChatter);
-    apSaveGameBuffer->SaveVariableSizedValue(this->currentSpeechRepeatMap.size());
-    this->currentSpeechRepeatMap.BSTScatterTableBase_ForEachImpl_lambda_4ea82291(SaveVisitor(apSaveGameBuffer));
-    uint32_t isize = this->lockedTerminals.base.size;
+    apSaveGameBuffer->SaveVariableSizedValue(this->CurrentSpeechRepeatMap.size());
+    this->CurrentSpeechRepeatMap.BSTScatterTableBase_ForEachImpl_lambda_4ea82291(SaveVisitor(apSaveGameBuffer));
+    uint32_t isize = this->LockedTerminalsA.base.size;
     apSaveGameBuffer->SaveData(&isize);
-    this->lockedTerminals.ForEach(TerminalVisitor(apSaveGameBuffer));
-    apSaveGameBuffer->SaveFormID(this->lastUsedPowerArmor);
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->lastUsedThrownWeapon, 0);
+    this->LockedTerminalsA.ForEach(TerminalVisitor(apSaveGameBuffer));
+    apSaveGameBuffer->SaveFormID(this->hLastUsedPowerArmor);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pLastUsedThrownWeapon, 0);
     apSaveGameBuffer->Write(this->onElevator);
     apSaveGameBuffer->Write(this->sayCommandResponse);
-    int8_t queuedSwitchValue = this->queuedSwitch;
+    int8_t queuedSwitchValue = this->eQueuedSwitch;
     apSaveGameBuffer->Write(queuedSwitchValue);
-    apSaveGameBuffer->Write(this->charGenHUDMode);
+    apSaveGameBuffer->Write(this->CharGenHUDMode);
     apSaveGameBuffer->Write(this->insideMemoryHUDMode);
     bool everModded = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CheckModsLoaded(true);
     this->everModded = everModded;

@@ -101,13 +101,13 @@ struct Word10Holder
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t word10;   // 0x10
+    uint32_t DoorID;   // 0x10
 };
 
 // Reads the object's 32-bit field at 0x10.
 uint32_t PathingDoor_GetNumericID(Word10Holder* target)
 {
-    return target->word10;
+    return target->DoorID;
 }
 
 // @f4 0x140777ab0  shared/pathfinding/pathing/PathingDoor.cpp:99
@@ -140,13 +140,13 @@ public:
     virtual void Save(BSPathingStreamWrite* stream); // slot 3
 
     uint64_t unk08;
-    uint32_t doorId; // 0x10
+    uint32_t DoorID; // 0x10
 };
 
 // Virtual slot 3: writes the door id.
 void PathingDoor::Save(BSPathingStreamWrite* arStream)
 {
-    arStream->DoWriteNumericID(doorId);
+    arStream->DoWriteNumericID(DoorID);
 }
 }   // namespace ns_PathingDoor_Write
 
@@ -317,18 +317,18 @@ class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned int formFlags;
-  unsigned int formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
-  TESObjectREFR *AsReference() { return formType == 0x40 ? reinterpret_cast<TESObjectREFR *>(this) : 0; }
+  TESFileArray* SourceFiles;
+  unsigned int iFormFlags;
+  unsigned int iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
+  TESObjectREFR *AsReference() { return cFormType == 0x40 ? reinterpret_cast<TESObjectREFR *>(this) : 0; }
 };
 class TESObjectREFR;
 class DoorTeleportData {
 public:
   char pad00[8];
-  BSPointerHandle<TESObjectREFR> linkedDoor;
+  BSPointerHandle<TESObjectREFR> hLinkedDoor;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -390,7 +390,7 @@ bool PathingDoor::GetOtherSideDoorLoc(BSPathingLocation &arRetLocation) const {
     BSPointerHandleSmartPointer<TESObjectREFR> spdoor(hDoor);
     if (spdoor) {
       DoorTeleportData *pteleportData = TESObjectREFR_GetTeleport(spdoor);
-      BSPointerHandleSmartPointer<TESObjectREFR> spotherDoor(pteleportData ? pteleportData->linkedDoor : BSPointerHandle<TESObjectREFR>());
+      BSPointerHandleSmartPointer<TESObjectREFR> spotherDoor(pteleportData ? pteleportData->hLinkedDoor : BSPointerHandle<TESObjectREFR>());
       if (spotherDoor) {
         TESObjectCELL *pcell = spotherDoor->parentCell;
         Pathing *ppathing = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -429,7 +429,7 @@ public:
     virtual ~TESObjectREFR();
 
     uint8_t unk08[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b[5];
     BSHandleRefObject handleRef;
 };
@@ -473,7 +473,7 @@ bool PathingDoor::PathingDoor_GetThisSideHeading(uint32_t* arfOutHeading) {
         TESObjectREFR* form = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, DoorID);
         TESObjectREFR* reference = 0;
         if (form) {
-            reference = form->formType == 0x40 ? form : 0;
+            reference = form->cFormType == 0x40 ? form : 0;
         }
         uint32_t created;
         if (reference && (reference->handleRef.refBits & 0x3ff) == 0) {
@@ -504,27 +504,27 @@ extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
 struct TESForm
 {
     unsigned char pad00[0x1a];
-    unsigned char formType;
+    unsigned char cFormType;
     unsigned char pad1b[0x0d];
     unsigned int flags28;
 };
 
 struct TESObjectREFR;
-struct SmartPtr
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
-struct HandleRef
+struct BSHandleRefObject
 {
     void* vtable;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct TESObjectREFR
 {
     unsigned char pad00[0x20];
-    HandleRef handleRef;
+    BSHandleRefObject handleRef;
 };
 
 struct DoorTeleportData
@@ -535,7 +535,7 @@ struct DoorTeleportData
 
 TESForm* Pathing_GetFormByNumericID(void* manager, unsigned int formId);
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(unsigned int* handle, TESObjectREFR* object);
-__declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned int* handle, SmartPtr& out);
+__declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const unsigned int* handle, BSPointerHandleSmartPointer& out);
 DoorTeleportData* TESObjectREFR_GetTeleport(TESObjectREFR* object);
 DoorTeleportData* TESObjectREFR_GetLinkedDoorTeleportRotation(TESObjectREFR* object);
 
@@ -561,10 +561,10 @@ bool PathingDoor_GetOtherSideHeading(PathingDoor* self, float& arfOutHeading)
         TESForm* form = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, self->DoorID);
         TESObjectREFR* candidate = object;
         if (form != nullptr)
-            candidate = form->formType == 0x40 ? reinterpret_cast<TESObjectREFR*>(form) : nullptr;
+            candidate = form->cFormType == 0x40 ? reinterpret_cast<TESObjectREFR*>(form) : nullptr;
 
         unsigned int bits;
-        if (candidate != nullptr && (candidate->handleRef.refCount & 0x3ff) == 0)
+        if (candidate != nullptr && (candidate->handleRef.m_uiRefCount & 0x3ff) == 0)
         {
             bits = BSUntypedPointerHandle_21_5_hNull;
         }
@@ -576,10 +576,10 @@ bool PathingDoor_GetOtherSideHeading(PathingDoor* self, float& arfOutHeading)
     }
 
     unsigned int handleBits = self->hDoor;
-    SmartPtr spdoor;
-    spdoor.object = nullptr;
+    BSPointerHandleSmartPointer spdoor;
+    spdoor.m_pObject = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handleBits, spdoor);
-    TESObjectREFR* door = spdoor.object;
+    TESObjectREFR* door = spdoor.m_pObject;
     if (door != nullptr)
     {
         DoorTeleportData* pteleportData = TESObjectREFR_GetTeleport(door);
@@ -597,30 +597,30 @@ bool PathingDoor_GetOtherSideHeading(PathingDoor* self, float& arfOutHeading)
         }
         unsigned int otherBits = *nextBits;
 
-        SmartPtr spotherDoor;
-        spotherDoor.object = nullptr;
+        BSPointerHandleSmartPointer spotherDoor;
+        spotherDoor.m_pObject = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&otherBits, spotherDoor);
-        TESObjectREFR* otherDoor = spotherDoor.object;
+        TESObjectREFR* otherDoor = spotherDoor.m_pObject;
         if (otherDoor != nullptr)
         {
             arfOutHeading = *reinterpret_cast<float*>(&TESObjectREFR_GetLinkedDoorTeleportRotation(otherDoor)->pad00[8]);
             found = true;
 
-            HandleRef* otherRef = &otherDoor->handleRef;
-            long oldCount = _InterlockedDecrement(&otherRef->refCount);
+            BSHandleRefObject* otherRef = &otherDoor->handleRef;
+            long oldCount = _InterlockedDecrement(&otherRef->m_uiRefCount);
             if ((oldCount & 0x3ff) == 0)
             {
                 void** vtable = reinterpret_cast<void**>(otherRef->vtable);
-                reinterpret_cast<void (*)(HandleRef*)>(vtable[1])(otherRef);
+                reinterpret_cast<void (*)(BSHandleRefObject*)>(vtable[1])(otherRef);
             }
         }
 
-        HandleRef* doorRef = &door->handleRef;
-        long oldCount = _InterlockedDecrement(&doorRef->refCount);
+        BSHandleRefObject* doorRef = &door->handleRef;
+        long oldCount = _InterlockedDecrement(&doorRef->m_uiRefCount);
         if ((oldCount & 0x3ff) == 0)
         {
             void** vtable = reinterpret_cast<void**>(doorRef->vtable);
-            reinterpret_cast<void (*)(HandleRef*)>(vtable[1])(doorRef);
+            reinterpret_cast<void (*)(BSHandleRefObject*)>(vtable[1])(doorRef);
         }
     }
 
@@ -636,7 +636,7 @@ struct NiRefObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long count;              // 0x08
+    volatile long m_uiRefCount;              // 0x08
 };
 
 struct BaseForm
@@ -645,7 +645,7 @@ struct BaseForm
     uint32_t flags;
 };
 
-class Refr
+class TESObjectREFR
 {
 public:
     virtual void Unknown00();
@@ -711,12 +711,12 @@ public:
     char pad08[0x20 - 0x8];
     NiRefObject handleRefObject;   // 0x20
     char pad30[0xe0 - 0x30];
-    BaseForm* baseForm;     // 0xe0
+    BaseForm* data_pObjectReference;     // 0xe0
 };
 
-struct SmartPtr
+struct BSPointerHandleSmartPointer
 {
-    Refr* ptr;
+    TESObjectREFR* m_pObject;
 };
 
 class TESForm
@@ -760,7 +760,7 @@ public:
 };
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern float fDistanceFadeActorAutoLoadDoor_uValue_str;
-bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
+bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& out);
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out, TESForm* ref) throw();
 
 // src: PC_PDB_2019 0x140778460
@@ -782,17 +782,17 @@ float PathingDoor::GetApproachDistance() const
         self->hDoor = newHandle;
     }
     uint32_t h = hDoor;
-    SmartPtr spdoor;
-    spdoor.ptr = 0;
+    BSPointerHandleSmartPointer spdoor;
+    spdoor.m_pObject = 0;
     ResolveHandle(&h, spdoor);
-    Refr* refr = spdoor.ptr;
+    TESObjectREFR* refr = spdoor.m_pObject;
     if (refr)
     {
-        BaseForm* pdoor = refr->baseForm;
+        BaseForm* pdoor = refr->data_pObjectReference;
         if (pdoor && (pdoor->flags & 2))
             result = fDistanceFadeActorAutoLoadDoor_uValue_str;
         NiRefObject* o = &refr->handleRefObject;
-        if (((_InterlockedExchangeAdd(&o->count, -1) - 1) & 0x3ff) == 0)
+        if (((_InterlockedExchangeAdd(&o->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             o->DeleteThis();
     }
     return result;
@@ -908,11 +908,11 @@ template <class T, class R>
 class BSTSmartPointer
 {
 public:
-	~BSTSmartPointer() { R::Release(m_pObject); }
-	T* operator->() const { return m_pObject; }
-	operator T*() const { return m_pObject; }
+	~BSTSmartPointer() { R::Release(pPtr); }
+	T* operator->() const { return pPtr; }
+	operator T*() const { return pPtr; }
 
-	T* m_pObject;
+	T* pPtr;
 };
 
 class BSPathingDoor
@@ -968,7 +968,7 @@ class TESForm {
 public:
     virtual ~TESForm();
     uint8_t unk08[0x1a - 0x08];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b[0x20 - 0x1b];
 };
 
@@ -1031,7 +1031,7 @@ BSPointerHandle<TESObjectREFR> PathingDoor::QDoor() const
         TESForm* pform = BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID);
         TESObjectREFR* pdoor = 0;
         if (pform)
-            pdoor = pform->formType == 0x40 ? static_cast<TESObjectREFR*>(pform) : 0;
+            pdoor = pform->cFormType == 0x40 ? static_cast<TESObjectREFR*>(pform) : 0;
         hDoor = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(pdoor);
     }
     return hDoor;
@@ -1137,7 +1137,7 @@ bool PathingDoor_lambda_781539b9_helper_func_cdecl(void* const& aHandle)
 struct RefCounted
 {
 	virtual ~RefCounted();
-	long iRefCount;
+	long uiRefCount;
 };
 
 RefCounted** BSTSmartPointer_operator_assign_PathingDoor(RefCounted** apThis, RefCounted* const* apOther)
@@ -1145,9 +1145,9 @@ RefCounted** BSTSmartPointer_operator_assign_PathingDoor(RefCounted** apThis, Re
 	RefCounted* pNew = *apOther;
 	RefCounted* pOld = *apThis;
 	if (pNew)
-		_InterlockedIncrement(&pNew->iRefCount);
+		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 		delete pOld;
 	return apThis;
 }
@@ -1183,75 +1183,75 @@ void BSTScatterTableBase_KillTable_BSPathingDoor(layout::BSTScatterTableBase_uns
 
 // @f4 0x140778d60  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+inline void Fill(BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* entry, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* next, const uint32_t* key, const uintptr_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingDoor(table, entries);
+                BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingDoor(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(freeEntry, phead->next, aKey, aValue);
-                        phead->next = freeEntry;
+                        Fill(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->next = freeEntry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = freeEntry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1265,7 +1265,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
 // @f4 0x140778ed0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor {
 // BSTScatterTableBase for pathing-door creators  // src: PDB 1.10.155
-struct PathingDoorCreatorTable
+struct BSTScatterTableBase
 {
     char reserved[0x618];
     void* pTable; // src: PDB 1.10.155
@@ -1282,7 +1282,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
 void BSTScatterTableBase_Rehash_BSPathingDoor(void* apTableOwner);
 
 // BSTScatterTableBase::SetAtImpl<...>  // src: PDB 1.10.155
-bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor(PathingDoorCreatorTable* this_, unsigned int* aKey,
+bool BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_PathingDoor(BSTScatterTableBase* this_, unsigned int* aKey,
                    const void* aValue, void* arPreviousValue)
 {
     unsigned int crc;
@@ -1659,36 +1659,36 @@ void BSTScatterTableKernel_DestructEntry_BSPathingDoor(void* apEntry)
 // @f4 0x1407796b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingDoor {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr {
     uint64_t key;          // 00
-    uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+    uint64_t Value;        // 08
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
 };
 
 // Header of the table (only the members these functions touch).
-struct ScatterTable24 {
+struct BSTScatterTableKernel {
     uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+    uint32_t uiSize;         // 04  power of two
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* pTerminator;  // 10  end-of-chain marker
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(ScatterTable24* table, ScatterEntry24* apTable)
+BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* apTable)
 {
-    ScatterEntry24* presult = NULL;
-    const uint32_t freeCount = table->freeCount;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* presult = NULL;
+    const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t mask = table->uiSize - 1;
         do {
-            table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* pentry = &apTable[table->freeIndex];
-            if (!pentry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry_unsigned_int_IBSTCreator_BSPathingDoor__ptr* pentry = &apTable[table->uiLastFree];
+            if (!pentry->pNext) {
                 presult = pentry;
             }
         } while (!presult);
-        table->freeCount = freeCount - 1;
+        table->uiFree = freeCount - 1;
     }
     return presult;
 }
@@ -1857,34 +1857,34 @@ void BSTScatterTableBase_Rehash_BSPathingDoor(layout::BSTScatterTableBase_unsign
 // @f4 0x140779990  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingDoor(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingDoor(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1896,7 +1896,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -1949,7 +1949,7 @@ void init_ExpensivePathingDoorDO_SC()
 // @f4 0x142a656f0  shared/pathfinding/pathing/PathingDoor.cpp:33
 namespace ns_init_registerPathingDoor {
 struct Object;
-struct Object2;
+struct BSTScatterTableBase;
 
 struct Object
 {
@@ -1957,18 +1957,18 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-struct Object2
+struct BSTScatterTableBase
 {
     uint8_t pad0[0x618];
-    void* m618; // +0x618
+    void* pTable; // +0x618
 };
 
 extern unsigned char AutoRegisterFactory_vftable_PathingDoor[];
 extern unsigned char AutoRegisterCreator_vftable_PathingDoor[];
 extern void* registerPathingDoor;
-unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(Object2*, void*, int, void*, void*, void*);
+unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(BSTScatterTableBase*, void*, int, void*, void*, void*);
 Object* BSTSingletonImplicit_QInstance_BSPathingDoor();
-void* BSTScatterTableBase_Rehash_BSPathingDoor(Object2*);
+void* BSTScatterTableBase_Rehash_BSPathingDoor(BSTScatterTableBase*);
 void* BSCRC32_GenerateCRC_char_ForceCaseMode(void*, const char*, int, int);
 void* BSCRC32_GenerateCRC_2(void*, int, int);
 void atexit_atonexit(void (*)());
@@ -1986,19 +1986,19 @@ void init_registerPathingDoor()
         registerPathingDoor = AutoRegisterFactory_vftable_PathingDoor;
         tmp3 = &registerPathingDoor;
         Object* __restrict result2 = BSTSingletonImplicit_QInstance_BSPathingDoor();
-        Object2* sub = (Object2*)&result2->m8;
+        BSTScatterTableBase* sub = (BSTScatterTableBase*)&result2->m8;
         BSCRC32_GenerateCRC_2(&tmp4, tmp2, 0);
         int value5;
         value5 = tmp4;
         unsigned char result4;
-        result4 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(sub, sub->m618, tmp4, &tmp2, &tmp3, &tmp);
+        result4 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(sub, sub->pTable, tmp4, &tmp2, &tmp3, &tmp);
         if (0 == result4)
         {
             uint8_t result6;
             do
             {
                 BSTScatterTableBase_Rehash_BSPathingDoor(sub);
-                result6 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(sub, sub->m618, value5, &tmp2, &tmp3, &tmp);
+                result6 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSPathingDoor_PathingDoor(sub, sub->pTable, value5, &tmp2, &tmp3, &tmp);
             } while (!result6);
         }
     }

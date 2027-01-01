@@ -99,13 +99,13 @@ hclStandardLinkConstraintSet::hclStandardLinkConstraintSet()
 namespace ns_hkArray_hclStandardLinkConstraintSet_Link_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclStandardLinkConstraintSet_Link {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hclStandardLinkConstraintSet_Link_hkContainerHeapAllocator_dtor(hkArray48* self) {
+void hkArray_hclStandardLinkConstraintSet_Link_hkContainerHeapAllocator_dtor(hkArray_hclStandardLinkConstraintSet_Link* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -180,9 +180,9 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
+struct hkArray_hclStandardLinkConstraintSet_Link {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct hclStandardLinkConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void hclConstraintSet_dtor();hclStandardLinkConstraintSet* hclStandardLinkConstraintSet_scalar_deleting_dtor(unsigned);};hclStandardLinkConstraintSet* hclStandardLinkConstraintSet::hclStandardLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(12);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct hclStandardLinkConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* m_name;void* field18;hkArray_hclStandardLinkConstraintSet_Link m_links;void hclConstraintSet_dtor();hclStandardLinkConstraintSet* hclStandardLinkConstraintSet_scalar_deleting_dtor(unsigned);};hclStandardLinkConstraintSet* hclStandardLinkConstraintSet::hclStandardLinkConstraintSet_scalar_deleting_dtor(unsigned flags){m_links.release(12);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_hclStandardLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141e02440  Havok/common/base/container/array/hkarray.inl:169
@@ -197,20 +197,20 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
-    int count;
-    int capacity;
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate(Allocator& allocator);
 };
 
 // src: New Vegas Havok array release reference.
 void Array::hkArrayBase_hclStandardLinkConstraintSet_Link_clearAndDeallocate(Allocator& allocator)
 {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        allocator.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 
 // @f4 0x141e024a0  Havok/common/base/container/array/hkarray.h:343
@@ -235,24 +235,24 @@ struct Link
     unsigned char pad00[0xc];
 };
 
-struct Element12Array
+struct hkArray_hclStandardLinkConstraintSet_Link
 {
     void hkArray_clearAndDeallocate_hclStandardLinkConstraintSet();
 
-    Link* data;
-    int size;
-    int capacityAndFlags;
+    Link* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
-void Element12Array::hkArray_clearAndDeallocate_hclStandardLinkConstraintSet()
+void hkArray_hclStandardLinkConstraintSet_Link::hkArray_clearAndDeallocate_hclStandardLinkConstraintSet()
 {
-    size = 0;
-    if (capacityAndFlags >= 0) {
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * sizeof(Link));
+        allocator->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Link));
     }
-    data = 0;
-    capacityAndFlags = 0x80000000;
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet
 

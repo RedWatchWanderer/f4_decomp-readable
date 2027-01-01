@@ -135,7 +135,7 @@ class NewInventoryMenuItemLoadTask {
 public:
     virtual ~NewInventoryMenuItemLoadTask();
     char taskState[0x28];
-    long refCount;
+    long iRefCount;
     char modelRequests[0xd0 - 0x34];
     TESBoundObject *pFormToLoad;
     TESBoundObject *pBound;
@@ -143,10 +143,10 @@ public:
     float fAlpha;
     unsigned uiUniqueIndex;
     void DecRefCount() {
-        if (!_InterlockedDecrement(&refCount))
+        if (!_InterlockedDecrement(&iRefCount))
             delete this;
     }
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
 };
 } // namespace nsInventory3DManager
 class NiUpdateData {
@@ -181,8 +181,8 @@ extern Workshop::WorkshopMenuNode Workshop_RootNode;
 extern float fWorkshopFadeOut3DAlpha_uValue_str;
 struct GlassInterpolator {
     unsigned curve;
-    float start, end, duration, time;
-    bool finished;
+    float Start, Finish, fDuration, fStartTime;
+    bool bFinished;
 };
 class WorkshopMenu {
     char baseMenu[0x100];
@@ -238,7 +238,7 @@ void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
         NiAVObject *node = added.spModel.ptr;
         NiUpdateData updateData;
         unsigned row = added.row, column = added.column;
-        bool moving = fabsf(UpDownGlassAnimationInterpolator.end) > 0.01f;
+        bool moving = fabsf(UpDownGlassAnimationInterpolator.Finish) > 0.01f;
         if ((moving && static_cast<unsigned short>(row) < 3 && row > 1 ||
              !moving && static_cast<unsigned short>(row) < 2 && row > 0) &&
             column < Item3DPositions[row].size) {

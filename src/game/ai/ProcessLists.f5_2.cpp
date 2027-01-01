@@ -127,7 +127,7 @@ class ActorList : public ActorNode {
 class TESNPC {
   public:
     char header[0x70];
-    unsigned actorFlags;
+    unsigned actorData_iActorBaseFlags;
     char data[0x210 - 0x74];
     class BGSTerminal *pTerminal;
 };
@@ -237,7 +237,7 @@ void ProcessLists::DisableExcessDeadActors(float afDeltaTime) {
                 AIProcess *process = actor->pCurrentProcess;
                 if (process && Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH && AIProcess_GetFadeState(process) == AIProcess::FADE_NORMAL &&
                     !TESObjectREFR_GetQuestObject(actor) && !TESObjectREFR_HasQuestObject(actor) &&
-                    !HasFlag(Actor_GetNPC(actor)->actorFlags, 5) &&
+                    !HasFlag(Actor_GetNPC(actor)->actorData_iActorBaseFlags, 5) &&
                     !ExtraDataList_HasExtra(actor->spExtraList.pPtr, EXTRA_ALIAS_INSTANCE_ARRAY) && !TESObjectREFR_GetEditorDead(actor) &&
                     AIProcess_GetGreetingTimer(process) < 0 && !Actor_GetNPC(actor)->pTerminal && !HasChildren(actor)) {
                     ++numDead;
@@ -479,7 +479,7 @@ public:
     uint64_t data1;
     uint64_t data2;
     uint64_t data3;
-    uint64_t data4;
+    uint64_t data_pObjectReference;
     uint64_t data5;
     LOADED_REF_DATA* pLoadedData;
     BGSInventoryList* pInventoryList;

@@ -17,22 +17,22 @@ void hclConstraintSet_ctor_hclConstraintSetType(void* object, int type); // base
 // A Havok hkArray header: data, size, capacity with the 'not owned' bit.
 struct LocalHkArray
 {
-    void*    data;     // 0x00
-    int32_t  size;     // 0x08
-    uint32_t capacity; // 0x0c
+    void*    m_data;     // 0x00
+    int32_t  m_size;     // 0x08
+    uint32_t m_capacityAndFlags; // 0x0c
 
     void InitCapacityFirst()
     {
-        capacity = 0x80000000;
-        data = NULL;
-        size = 0;
+        m_capacityAndFlags = 0x80000000;
+        m_data = NULL;
+        m_size = 0;
     }
 
     void Init()
     {
-        data = NULL;
-        size = 0;
-        capacity = 0x80000000;
+        m_data = NULL;
+        m_size = 0;
+        m_capacityAndFlags = 0x80000000;
     }
 };
 
@@ -43,16 +43,16 @@ struct ConstraintSet
 
     void**       vtable; // 0x00
     uint8_t      unk08[0x18];
-    LocalHkArray   links;  // 0x20
-    LocalHkArray   extra;  // 0x30
+    LocalHkArray   m_batches;  // 0x20
+    LocalHkArray   m_singles;  // 0x30
 };
 
 ConstraintSet* ConstraintSet::hclCompressibleLinkConstraintSetMx_ctor()
 {
     hclConstraintSet_ctor_hclConstraintSetType(this, HCL_CONSTRAINTSET_COMPRESSIBLE_LINK_MX);
     vtable = hclCompressibleLinkConstraintSetMx_vftable;
-    links.InitCapacityFirst();
-    extra.Init();
+    m_batches.InitCapacityFirst();
+    m_singles.Init();
     return this;
 }
 
@@ -114,7 +114,7 @@ struct hclMxBatchReaderCpu {};
 class hclSimClothInstance {
 public:
     uint8_t pad00[0x18];
-    hkVector4f* m_particlePositionsData;
+    hkVector4f* m_particlePositions_m_data;
 };
 
 class hclCompressibleLinkConstraintSetMx {
@@ -143,7 +143,7 @@ void hclCompressibleLinkConstraintSetMx::apply(
     (void)preserveVelocity;
 
     if (constraintStiffness > 0.0f) {
-        hkVector4f* positions = simClothInstance->m_particlePositionsData;
+        hkVector4f* positions = simClothInstance->m_particlePositions_m_data;
         hkMonitorStream& stream = hkMonitorStream::getInstance();
         if (stream.m_end < stream.m_capacityMinus16) {
             hkMonitorStream::TimerCommand* cmd = reinterpret_cast<hkMonitorStream::TimerCommand*>(stream.m_end);

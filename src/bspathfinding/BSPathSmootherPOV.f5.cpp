@@ -39,7 +39,7 @@ extern bool BSNavmesh_ComputeTriangleZForLocation(const BSNavmesh *self, unsigne
                           float &arfRetZCoord);
 
 struct BSFastNavmeshTriHandle {
-    BSNavmesh *pNavmesh;
+    BSNavmesh *pNavMesh;
     unsigned short usTriangle;
 };
 
@@ -50,12 +50,12 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
     BSFastNavmeshEdgeHandle() {}
     BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle &arOther) {
-        pNavmesh = arOther.pNavmesh;
+        pNavMesh = arOther.pNavMesh;
         usTriangle = arOther.usTriangle;
         iEdge = arOther.iEdge;
     }
     BSFastNavmeshEdgeHandle &operator=(const BSFastNavmeshEdgeHandle &arOther) {
-        pNavmesh = arOther.pNavmesh;
+        pNavMesh = arOther.pNavMesh;
         usTriangle = arOther.usTriangle;
         iEdge = arOther.iEdge;
         return *this;
@@ -74,11 +74,11 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
     }
     void Set(const BSFastNavmeshTriLocation &arLocation) {
         iEdge = -1;
-        pNavmesh = arLocation.pNavmesh;
+        pNavMesh = arLocation.pNavMesh;
         usTriangle = arLocation.usTriangle;
         const NiPoint3 &rLocation = arLocation.Location;
         Location = rLocation;
-        BSNavmesh_ComputeTriangleZForLocation(pNavmesh, usTriangle, rLocation, Location.z);
+        BSNavmesh_ComputeTriangleZForLocation(pNavMesh, usTriangle, rLocation, Location.z);
     }
     NiPoint3 Location;
 };
@@ -108,10 +108,10 @@ extern AngleSinCos AngleSinCos_AngleSinCos0;
 
 struct AngleSinCosArc {
     AngleSinCosArc(const AngleSinCos &arStart, const AngleSinCos &arEnd, int aeDirection)
-        : Start(arStart), End(arEnd), eDirection(aeDirection) {}
+        : Start(arStart), End(arEnd), Dir(aeDirection) {}
     __forceinline float GetAngle() const {
         float fAngle = (End - Start).GetAngle();
-        if (eDirection == 0) {
+        if (Dir == 0) {
             if (fAngle < 0.0f)
                 fAngle += TWOPI_BSPathSmootherPOV;
         } else if (fAngle < 0.0f) {
@@ -123,7 +123,7 @@ struct AngleSinCosArc {
     }
     AngleSinCos Start;
     AngleSinCos End;
-    int eDirection;
+    int Dir;
 };
 
 struct Sphere {
@@ -133,10 +133,10 @@ struct Sphere {
 
 struct BSPathSmootherPOV {
     int eType;
-    Sphere Bound;
+    Sphere SphereData;
     char traversalData[0x1c];
-    float fCost;
-    BSPathSmootherPOV *pParent;
+    float fCostFactor;
+    BSPathSmootherPOV *pAvoidNode;
 };
 
 struct BSPathSmootherPOVTangent {
@@ -146,10 +146,10 @@ struct BSPathSmootherPOVTangent {
 };
 
 struct BSPathSmootherPOVNode {
-    BSPathSmootherPOVNode(const BSPathSmootherPOV *apPOV, int aeSide) : pPOV(apPOV), eSide(aeSide) {}
-    unsigned __int64 GetKey() const { return reinterpret_cast<unsigned __int64>(pPOV) + eSide; }
-    const BSPathSmootherPOV *pPOV;
-    int eSide;
+    BSPathSmootherPOVNode(const BSPathSmootherPOV *apPOV, int aeSide) : rPOV(apPOV), eDir(aeSide) {}
+    unsigned __int64 GetKey() const { return reinterpret_cast<unsigned __int64>(rPOV) + eDir; }
+    const BSPathSmootherPOV *rPOV;
+    int eDir;
 };
 
 struct BSPathSmootherPOVLink {
@@ -164,15 +164,15 @@ public:
     float fCost;
     float fHeuristic;
     Node NodeData;
-    Link LinkData;
+    Link ParentLink;
 };
 
 typedef AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> POVAStarNode;
 
 template <class Node, class Link> struct CopyConstructNodeHelper {
-    CopyConstructNodeHelper(void *apPool, const Node &arNode) : pPool(apPool), pNode(&arNode) {}
-    void *pPool;
-    const Node *pNode;
+    CopyConstructNodeHelper(void *apPool, const Node &arNode) : rHeap(apPool), rNodeData(&arNode) {}
+    void *rHeap;
+    const Node *rNodeData;
 };
 
 struct BSPathingLockData {
@@ -181,23 +181,23 @@ struct BSPathingLockData {
 };
 
 struct BSPathSmootherRayCastParams {
-    BSPathSmootherRayCastParams() : pFilter(0) {}
+    BSPathSmootherRayCastParams() : spActorLockData(0) {}
     BSPathSmootherRayCastParams(const BSPathSmootherRayCastParams &arOther)
-        : fWeight(arOther.fWeight), pFilter(arOther.pFilter) {
-        if (pFilter)
-            _InterlockedIncrement(&pFilter->uiRefCount);
-        bMode = arOther.bMode;
-        bPolicy = arOther.bPolicy;
+        : fPreferredCostMultiplier(arOther.fPreferredCostMultiplier), spActorLockData(arOther.spActorLockData) {
+        if (spActorLockData)
+            _InterlockedIncrement(&spActorLockData->uiRefCount);
+        ucTraversalFlags = arOther.ucTraversalFlags;
+        IgnoreLocks = arOther.IgnoreLocks;
     }
     ~BSPathSmootherRayCastParams() {
-        BSPathingLockData *pOld = pFilter;
+        BSPathingLockData *pOld = spActorLockData;
         if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
             delete pOld;
     }
-    float fWeight;
-    BSPathingLockData *pFilter;
-    bool bMode;
-    bool bPolicy;
+    float fPreferredCostMultiplier;
+    BSPathingLockData *spActorLockData;
+    bool ucTraversalFlags;
+    bool IgnoreLocks;
 };
 
 class IPathSmootherRayCast;
@@ -334,8 +334,8 @@ private:
 bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNode, const BSPathSmootherPOV &arPOV,
                                                         BSTSmallArray<POVAStarNode *, 12> &arRetNodes) {
     const BSPathSmootherPOVNode &parent = apNode->NodeData;
-    const BSPathSmootherPOVLink &parentLink = apNode->LinkData;
-    const BSPathSmootherPOV *pParentPOV = parent.pPOV;
+    const BSPathSmootherPOVLink &parentLink = apNode->ParentLink;
+    const BSPathSmootherPOV *pParentPOV = parent.rPOV;
     bool bStartNode = pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_START;
     bool bGoalNode = arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL;
     bool bIgnoreValidator = rRequest.IgnoreValidator();
@@ -350,7 +350,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
         for (unsigned i = 0; i < uiCount; ++i) {
             const BSPathSmootherPOVTangent &tangent = nodeTraversals[i];
             AngleSinCosArc arcToTangent(bStartNode ? AngleSinCos_AngleSinCos0 : parentLink.EntryAngle, tangent.ExitAngle,
-                                        parent.eSide);
+                                        parent.eDir);
             // Q14: Copy the arc before taking the exit angle to preserve the order of the angle products.
             AngleSinCos exitAngle = AngleSinCosArc(arcToTangent).End;
             BSFastNavmeshEdgeLocation parentEntryLocation(parentLink.EntryLocation);
@@ -361,20 +361,20 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
             BSFastNavmeshEdgeLocation exitLocation(parentEntryLocation);
             if (!bStartNode) {
                 bnodeIsValid =
-                    PathSmootherActorWidthCast_CheckArcAgainstNavMesh(&actorCast, parentEntryLocation, pParentPOV->Bound, arcToTangent, exitLocation);
+                    PathSmootherActorWidthCast_CheckArcAgainstNavMesh(&actorCast, parentEntryLocation, pParentPOV->SphereData, arcToTangent, exitLocation);
                 if (pTracker)
-                    pTracker->AddArcTest(pParentPOV->Bound, arcToTangent, bnodeIsValid);
+                    pTracker->AddArcTest(pParentPOV->SphereData, arcToTangent, bnodeIsValid);
                 bnodeIsValid = bnodeIsValid && rRayValidator.ValidateCastResult(*pParentPOV, exitLocation);
             }
             BSFastNavmeshEdgeLocation entryLocation;
             float fsegmentCost = 0.0f;
             float favoidNodeCost = 0.0f;
             if (bnodeIsValid) {
-                const NiPoint3 &center = arPOV.Bound.Center;
+                const NiPoint3 &center = arPOV.SphereData.Center;
                 NiPoint3 entryLoc(center);
                 AngleSinCos entryAngle(tangent.EntryAngle);
                 entryLoc +=
-                    NiPoint3(arPOV.Bound.fRadius * entryAngle.fCos, arPOV.Bound.fRadius * entryAngle.fSin, 0.0f);
+                    NiPoint3(arPOV.SphereData.fRadius * entryAngle.fCos, arPOV.SphereData.fRadius * entryAngle.fSin, 0.0f);
                 bool bHelper =
                     (pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_START && arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_NAVMESH_START_EDGE_HELPER) || (pParentPOV->eType == ::BSPathSmootherPOV::POV_TYPE_NAVMESH_GOAL_EDGE_HELPER && arPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL);
                 bool bIgnoreLeft = bHelper && tangent.eSide == 0;
@@ -385,14 +385,14 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
                     pTracker->AddRayTest(exitLocation.Location, entryLoc, bnodeIsValid);
                 if (bnodeIsValid && rRayValidator.ValidateCastResult(arPOV, entryLocation)) {
                     bnodeIsValid = bStartNode ||
-                             PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh(&actorCast, parentEntryLocation, pParentPOV->Bound, arcToTangent);
+                             PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh(&actorCast, parentEntryLocation, pParentPOV->SphereData, arcToTangent);
                     if (pTracker)
-                        pTracker->AddArcTest(pParentPOV->Bound, arcToTangent, bnodeIsValid);
-                    if (bnodeIsValid && BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(this, *apNode->NodeData.pPOV, arPOV, exitLocation.Location,
+                        pTracker->AddArcTest(pParentPOV->SphereData, arcToTangent, bnodeIsValid);
+                    if (bnodeIsValid && BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(this, *apNode->NodeData.rPOV, arPOV, exitLocation.Location,
                                                 entryLocation.Location, favoidNodeCost)) {
                         float fCost = apNode->fCost +
-                                      arcToTangent.GetAngle() * pParentPOV->Bound.fRadius * pParentPOV->fCost +
-                                      (fsegmentCost + favoidNodeCost) * arPOV.fCost;
+                                      arcToTangent.GetAngle() * pParentPOV->SphereData.fRadius * pParentPOV->fCostFactor +
+                                      (fsegmentCost + favoidNodeCost) * arPOV.fCostFactor;
                         POVAStarNode *pnode = 0;
                         BSPathSmootherPOVNode newNode(&arPOV, tangent.eSide);
                         switch (AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(this, newNode.GetKey(), fCost,
@@ -400,15 +400,15 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
                                                   NodePool, newNode),
                                               pnode)) {
                             case created: {
-                                const NiPoint3 goal = pGoalPov->Bound.Center;
-                                pnode->fHeuristic = (arPOV.Bound.Center - goal).Length() * 0.1f;
+                                const NiPoint3 goal = pGoalPov->SphereData.Center;
+                                pnode->fHeuristic = (arPOV.SphereData.Center - goal).Length() * 0.1f;
                             }
                             // Fall through to update the link for either result.
                             case ASTAR_MUST_SET_LINKDATA:
-                                pnode->LinkData.ExitLocation = exitLocation;
-                                pnode->LinkData.EntryLocation = entryLocation;
-                                pnode->LinkData.ExitAngle = exitAngle;
-                                pnode->LinkData.EntryAngle = entryAngle;
+                                pnode->ParentLink.ExitLocation = exitLocation;
+                                pnode->ParentLink.EntryLocation = entryLocation;
+                                pnode->ParentLink.ExitAngle = exitAngle;
+                                pnode->ParentLink.EntryAngle = entryAngle;
                                 arRetNodes.Add(pnode);
                                 break;
                         }
@@ -571,7 +571,7 @@ class BSNavmeshMath
 public:
     struct CSIResults
     {
-        int iType;
+        int eType;
         float fParam1;
         NiPoint3 Point1;
         float fParam2;
@@ -698,7 +698,7 @@ bool FindBestExitAngle(const BSScrapArray<BSFastNavmeshEdgeLocation>& arClosestE
             continue;
 
         BSNavmeshMath::CircleSegmentIntersection(arActorSphere, edgeSegment, results);
-        switch (results.iType)
+        switch (results.eType)
         {
         case 1:
             {

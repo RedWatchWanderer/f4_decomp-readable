@@ -400,13 +400,13 @@ public:
     void NiKeyBasedInterpolator_dtor();
 
     unsigned char pad08[0x30];
-    NiTransformData* accum;
+    NiTransformData* m_spData;
 };
 
 BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::BSRotAccumTransfInterpolator_scalar_deleting_dtor(unsigned int a_flags)
 {
     this->BSRotAccumTransfInterpolator::~BSRotAccumTransfInterpolator();
-    NiTransformData* ref = accum;
+    NiTransformData* ref = m_spData;
     if (ref && _InterlockedDecrement(&ref->m_uiRefCount) == 0) {
         ref->DeleteThis();
     }

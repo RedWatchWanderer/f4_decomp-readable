@@ -26,12 +26,12 @@ public:
     uint64_t Scaleform_Alg_LowerBound_float(void* a, void* b);
 
     void* pad;
-    void* field;
+    void* Data_Size;
 };
 
 uint64_t Obj::Scaleform_Alg_LowerBound_float(void* a, void* b)
 {
-    return Scaleform_Alg_LowerBoundSliced_float(0, field, a, b);
+    return Scaleform_Alg_LowerBoundSliced_float(0, Data_Size, a, b);
 }
 
 // @f4 0x1423e8f90  Scaleform/kernel/sf_alg.h:515
@@ -222,19 +222,19 @@ class LineBuffer
     struct Geometry
     {
         char LayoutState[8];
-        unsigned FirstVisibleLine;
+        unsigned Geom_FirstVisibleLinePos;
         char ScrollState[12];
         Rect<float> VisibleRect;
         unsigned HScrollOffset;
         unsigned char Flags;
 
-        Geometry() : FirstVisibleLine(0), HScrollOffset(0), Flags(0) {}
+        Geometry() : Geom_FirstVisibleLinePos(0), HScrollOffset(0), Flags(0) {}
     };
 
     ArrayLH<Line*, 2, ArrayDefaultPolicy> Lines;
     Geometry Geom;
     char TextLayoutState[12];
-    unsigned LastVisibleLine;
+    unsigned LastHScrollOffset;
 
 public:
     LineBuffer();
@@ -243,7 +243,7 @@ public:
 LineBuffer::LineBuffer()
 {
     Geom.VisibleRect.SetRect(0, 0, 0, 0);
-    LastVisibleLine = ~0u;
+    LastHScrollOffset = ~0u;
 }
 
 } // namespace Text
@@ -389,19 +389,19 @@ struct Flags {
 };
 
 struct LineBuffer {
-    void* unk00;
+    void* Lines_Data_Data;
     uint32_t unk08;
     uint8_t unk0c[0x38];
-    Flags unk44;
+    Flags Geom_Flags;
 };
 
 extern "C" void Scaleform_Render_Text_LineBuffer_dtor(LineBuffer* self)
 {
-    self->unk44.Set(1);
+    self->Geom_Flags.Set(1);
     uint32_t count = self->unk08;
     Scaleform_Render_Text_LineBuffer_RemoveLines(self, 0, count);
     void* global = Scaleform_Memory_pGlobalHeap;
-    void* arg = self->unk00;
+    void* arg = self->Lines_Data_Data;
     reinterpret_cast<Scaleform::MemoryHeap*>(global)->Free(arg);
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_dtor
@@ -412,27 +412,27 @@ extern "C" bool Scaleform_Render_Text_HighlighterPosIterator_IsFinished(void* se
 extern "C" void Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(void* self, uint32_t count);
 extern "C" void Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(void* self);
 
-struct Cls {
-    uint8_t* unk00;
-    uint8_t* unk08;
+struct Scaleform_Render_Text_LineBuffer_GlyphIterator {
+    uint8_t* pGlyphs;
+    uint8_t* pEndGlyphs;
     uint8_t unk10[8];
     uint8_t unk18[0x7c];
-    uint32_t unk94;
+    uint32_t Delta;
 };
 
-extern "C" void Scaleform_Render_Text_LineBuffer_GlyphIterator_operator_inc(Cls* self)
+extern "C" void Scaleform_Render_Text_LineBuffer_GlyphIterator_operator_inc(Scaleform_Render_Text_LineBuffer_GlyphIterator* self)
 {
-    uint8_t* rcx = self->unk00;
-    if (rcx != nullptr && rcx < self->unk08) {
-        if (self->unk94 == 0) {
-            self->unk94 = static_cast<uint32_t>(*reinterpret_cast<uint16_t*>(rcx + 4)) >> 0xc;
+    uint8_t* rcx = self->pGlyphs;
+    if (rcx != nullptr && rcx < self->pEndGlyphs) {
+        if (self->Delta == 0) {
+            self->Delta = static_cast<uint32_t>(*reinterpret_cast<uint16_t*>(rcx + 4)) >> 0xc;
         }
         uint8_t* rax = rcx + 8;
-        self->unk00 = rax;
-        if ((*reinterpret_cast<uint16_t*>(rax + 4) & 0xf000U) > 0 && self->unk94 > 0) {
+        self->pGlyphs = rax;
+        if ((*reinterpret_cast<uint16_t*>(rax + 4) & 0xf000U) > 0 && self->Delta > 0) {
             if (!Scaleform_Render_Text_HighlighterPosIterator_IsFinished(&self->unk18)) {
-                Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(&self->unk18, self->unk94);
-                self->unk94 = 0;
+                Scaleform_Render_Text_HighlighterPosIterator_operator_add_assign(&self->unk18, self->Delta);
+                self->Delta = 0;
             }
         }
         Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(self);
@@ -699,29 +699,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_LineBuffer(Object* object)
+void Scaleform_ArrayBase_Clear_LineBuffer(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_LineBuffer
 
@@ -1039,7 +1039,7 @@ namespace Scaleform
                 uint64_t field08;
                 uint64_t field10;
                 uint64_t field18;
-                uint32_t field20;
+                uint32_t HScrollOffset;
                 uint8_t Flags; // +0x24 -> +0x44 in LineBuffer
                 uint8_t pad25;
                 uint16_t pad26;
@@ -1493,22 +1493,22 @@ void* PackedRecord::Scaleform_Render_Text_LineBuffer_Line_GetFormatData() {
 namespace ns_Scaleform_Render_Text_LineBuffer_GetLine {
 struct LineBuffer
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Lines_Data_Data;
+    uint64_t Lines_Data_Size;
     uint8_t unk10[0x34];
-    uint8_t unk44;
+    uint8_t Geom_Flags;
 };
 
 extern "C" uint64_t Scaleform_Render_Text_LineBuffer_GetLine(LineBuffer* self, uint32_t lineIdx)
 {
-    if (lineIdx >= self->unk08)
+    if (lineIdx >= self->Lines_Data_Size)
     {
         return 0;
     }
 
-    uint64_t* array = (uint64_t*)self->unk00;
+    uint64_t* array = (uint64_t*)self->Lines_Data_Data;
     uint64_t value = array[lineIdx];
-    self->unk44 |= 1;
+    self->Geom_Flags |= 1;
     return value;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GetLine
@@ -1617,13 +1617,13 @@ struct GlyphIterator
     Value Scaleform_Render_Text_LineBuffer_GlyphIterator_GetSelectionColor() const;
 
     uint8_t unk00[0x7C];
-    Value value; // 0x7C
+    Value SelectionColor; // 0x7C
 };
 
 // Returns a copy of the value.
 Value GlyphIterator::Scaleform_Render_Text_LineBuffer_GlyphIterator_GetSelectionColor() const
 {
-    return value;
+    return SelectionColor;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_GetSelectionColor
 
@@ -1642,13 +1642,13 @@ struct GlyphIterator
     Value Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineColor() const;
 
     uint8_t unk00[0x78];
-    Value value; // 0x78
+    Value UnderlineColor; // 0x78
 };
 
 // Returns a copy of the value.
 Value GlyphIterator::Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineColor() const
 {
-    return value;
+    return UnderlineColor;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineColor
 
@@ -1656,11 +1656,11 @@ Value GlyphIterator::Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderline
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineStyle {
 struct GlyphIterator {
     char m_pad[0x90];
-    int m_value;
+    int UnderlineStyle;
     int GetUnderlineStyle();
 };
 
-int GlyphIterator::GetUnderlineStyle() { return m_value; }
+int GlyphIterator::GetUnderlineStyle() { return UnderlineStyle; }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_GetUnderlineStyle
 
 // @f4 0x1423eadc0  Scaleform/render/text/Text_LineBuffer.cpp:278
@@ -1687,14 +1687,14 @@ class LineBuffer {
     };
 
     class Line {
-        unsigned MemSizeAndFlags;
+        unsigned MemSize;
         union {
             LineData8 Data8;
             LineData32 Data32;
         };
 
     public:
-        bool IsData8() const { return (MemSizeAndFlags & Data8Flag) != 0; }
+        bool IsData8() const { return (MemSize & Data8Flag) != 0; }
         int GetOffsetY() const { return IsData8() ? Data8.OffsetY : Data32.OffsetY; }
     };
 
@@ -1821,11 +1821,11 @@ uint32_t GlyphEntry::Scaleform_Render_Text_LineBuffer_GlyphEntry_HasFmtFont() co
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_HasImage {
 struct GlyphIterator {
     char m_pad_0x0[0x88];
-    void* m_value;
+    void* pImage;
     bool HasImage();
 };
 
-bool GlyphIterator::HasImage() { return m_value != 0; }
+bool GlyphIterator::HasImage() { return pImage != 0; }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_HasImage
 
 // @f4 0x1423eae70  Scaleform/render/text/Text_LineBuffer.cpp:197
@@ -1992,25 +1992,25 @@ void LineBuffer::Line::InitLine8()
 
 // @f4 0x1423eaf00  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_LineBuffer {
-struct Buffer
+struct Scaleform_ArrayBase
 {
-    void** items;
-    uint64_t count;
+    void** Data_Data;
+    uint64_t Data_Size;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_LineBuffer(Buffer* object, uint64_t count);
+extern "C" void Scaleform_ArrayData_Resize_LineBuffer(Scaleform_ArrayBase* object, uint64_t count);
 extern "C" void memmove_2(void* destination, const void* source, uint64_t size);
 
-void Scaleform_ArrayBase_InsertAt_LineBuffer(Buffer* object, uint64_t index, void* const& val)
+void Scaleform_ArrayBase_InsertAt_LineBuffer(Scaleform_ArrayBase* object, uint64_t index, void* const& val)
 {
-    Scaleform_ArrayData_Resize_LineBuffer(object, object->count + 1);
-    uint64_t count = object->count;
+    Scaleform_ArrayData_Resize_LineBuffer(object, object->Data_Size + 1);
+    uint64_t count = object->Data_Size;
     if (index < count - 1)
     {
-        void** items = object->items;
+        void** items = object->Data_Data;
         memmove_2(&items[index + 1], &items[index], (count - index - 1) * 8);
     }
-    void** slot = &object->items[index];
+    void** slot = &object->Data_Data[index];
     if (slot != NULL)
         *slot = val;
 }
@@ -2118,9 +2118,9 @@ struct LongLineData
     uint32_t height;
 };
 
-struct TextLine
+struct Scaleform_Render_Text_LineBuffer_Line
 {
-    uint32_t memSize;
+    uint32_t MemSize;
     uint32_t unk04;
     uint64_t unk08;
     union
@@ -2129,12 +2129,12 @@ struct TextLine
         LongLineData longData;
     };
 
-    bool IsShortFormat() const { return (memSize >> 31) & 1; }
+    bool IsShortFormat() const { return (MemSize >> 31) & 1; }
     int32_t GetOffsetY() const { return IsShortFormat() ? shortData.offsetY : longData.offsetY; }
     int32_t GetHeight() const { return IsShortFormat() ? shortData.height : longData.height; }
 };
 
-struct TextRect
+struct Scaleform_Render_Rect_float
 {
     float left;
     float top;
@@ -2145,26 +2145,26 @@ struct TextRect
 
 struct LineBuffer
 {
-    TextLine** lines;
-    uint64_t size;
-    uint64_t unk10;
+    Scaleform_Render_Text_LineBuffer_Line** Lines_Data_Data;
+    uint64_t Lines_Data_Size;
+    uint64_t Lines_Data_Policy;
     uint64_t unk18;
-    uint32_t firstVisibleLine;
+    uint32_t Geom_FirstVisibleLinePos;
     uint32_t unk24;
     uint64_t unk28;
-    TextRect visibleRect;
+    Scaleform_Render_Rect_float Geom_VisibleRect;
 
     int IsLineVisible(uint32_t index, float offset) const;
 };
 
 int LineBuffer::IsLineVisible(uint32_t lineIndex, float yOffset) const
 {
-    const TextLine* line = lines[lineIndex];
-    if (lineIndex == firstVisibleLine)
-        return static_cast<float>(line->GetOffsetY()) + yOffset <= visibleRect.bottom - visibleRect.top + 20.0f;
-    if (lineIndex > firstVisibleLine)
+    const Scaleform_Render_Text_LineBuffer_Line* line = Lines_Data_Data[lineIndex];
+    if (lineIndex == Geom_FirstVisibleLinePos)
+        return static_cast<float>(line->GetOffsetY()) + yOffset <= Geom_VisibleRect.bottom - Geom_VisibleRect.top + 20.0f;
+    if (lineIndex > Geom_FirstVisibleLinePos)
     {
-        if (static_cast<float>(line->GetOffsetY() + line->GetHeight()) + yOffset <= visibleRect.bottom - visibleRect.top + 20.0f)
+        if (static_cast<float>(line->GetOffsetY() + line->GetHeight()) + yOffset <= Geom_VisibleRect.bottom - Geom_VisibleRect.top + 20.0f)
             return 1;
     }
     return 0;
@@ -2544,32 +2544,32 @@ namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_IsUnderline {
 // Scaleform_Render_Text_LineBuffer_GlyphIterator_IsUnderline: whether the 32-bit value at +0x90 is not zero.
 // src: reasoned (name unknown)
 struct GlyphIterator {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
+    uint64_t pGlyphs;  // 00
+    uint64_t pEndGlyphs;  // 08
+    uint64_t pNextFormatData;  // 10
+    uint64_t HighlighterIter_pManager;  // 18
+    uint64_t HighlighterIter_CurAdjStartPos;  // 20
+    uint64_t HighlighterIter_NumGlyphs;  // 28
+    uint64_t HighlighterIter_CurDesc_StartPos;  // 30
+    uint64_t HighlighterIter_CurDesc_Length;  // 38
+    uint64_t HighlighterIter_CurDesc_Offset;  // 40
+    uint64_t HighlighterIter_CurDesc_AdjStartPos;  // 48
+    uint64_t HighlighterIter_CurDesc_GlyphNum;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
     uint64_t unk68;  // 68
     uint64_t unk70;  // 70
     uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint32_t value;  // 90
+    uint64_t pFontHandle;  // 80
+    uint64_t pImage;  // 88
+    uint32_t UnderlineStyle;  // 90
 
     bool Scaleform_Render_Text_LineBuffer_GlyphIterator_IsUnderline();
 };
 
 bool GlyphIterator::Scaleform_Render_Text_LineBuffer_GlyphIterator_IsUnderline()
 {
-    return value != 0;
+    return UnderlineStyle != 0;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_IsUnderline
 
@@ -2578,7 +2578,7 @@ namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_IsWordWrapSeparator {
 // An object with packed flags at +0x6.  src: reasoned name
 struct GlyphEntry {
     char unknown000[0x6];
-    uint16_t bits;
+    uint16_t Flags;
 
     uint32_t Scaleform_Render_Text_LineBuffer_GlyphEntry_IsWordWrapSeparator() const;
 };
@@ -2586,7 +2586,7 @@ struct GlyphEntry {
 // The 1-bit field at bit 3.
 uint32_t GlyphEntry::Scaleform_Render_Text_LineBuffer_GlyphEntry_IsWordWrapSeparator() const
 {
-    return (bits >> 3) & 1;
+    return (Flags >> 3) & 1;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_IsWordWrapSeparator
 
@@ -2739,15 +2739,15 @@ int Scaleform::Render::Text::LineBuffer::LineYOffsetComparator::Less(const Line*
 struct TextFilter
 {
     uint8_t unk00[0x10];
-    float blurX;
-    float blurY;
-    float blurStrength;
+    float BlurX;
+    float BlurY;
+    float BlurStrength;
     uint8_t unk1c[0x24 - 0x1c];
-    float shadowBlur;
-    uint32_t unk28;
-    uint32_t shadowOffsetX;
-    uint32_t shadowOffsetY;
-    float shadowStrength;
+    float ShadowParams_BlurX;
+    uint32_t ShadowParams_BlurY;
+    uint32_t ShadowParams_Offset_x;
+    uint32_t ShadowParams_Offset_y;
+    float ShadowParams_Strength;
     uint32_t shadowColor;
     uint32_t unk3c;
     union
@@ -2760,19 +2760,19 @@ struct TextFilter
 struct TextFieldParam
 {
     uint8_t unk00[0xc];
-    uint16_t textFlags;
-    uint16_t blurX;
-    uint16_t blurY;
-    uint16_t blurStrength;
+    uint16_t TextParam_Flags;
+    uint16_t TextParam_BlurX;
+    uint16_t TextParam_BlurY;
+    uint16_t TextParam_BlurStrength;
     uint8_t unk14[0x24 - 0x14];
-    uint16_t shadowFlags;
-    uint16_t shadowBlurX;
-    uint16_t shadowBlurY;
-    uint16_t shadowStrength;
+    uint16_t ShadowParam_Flags;
+    uint16_t ShadowParam_BlurX;
+    uint16_t ShadowParam_BlurY;
+    uint16_t ShadowParam_BlurStrength;
     uint8_t unk2c[0x30 - 0x2c];
-    uint32_t shadowColor;
-    uint32_t shadowOffsetX;
-    uint32_t shadowOffsetY;
+    uint32_t ShadowColor;
+    uint32_t ShadowOffsetX;
+    uint32_t ShadowOffsetY;
 };
 
 inline uint16_t ToFixed(float value)
@@ -2782,19 +2782,19 @@ inline uint16_t ToFixed(float value)
 
 void Scaleform_Render_Text_LoadTextFieldParamFromTextFilter(TextFieldParam& params, const TextFilter& filter)
 {
-    params.blurX = ToFixed(filter.blurX);
-    params.blurY = ToFixed(filter.blurY);
-    params.textFlags = 0x80;
-    params.blurStrength = ToFixed(filter.blurStrength);
+    params.TextParam_BlurX = ToFixed(filter.BlurX);
+    params.TextParam_BlurY = ToFixed(filter.BlurY);
+    params.TextParam_Flags = 0x80;
+    params.TextParam_BlurStrength = ToFixed(filter.BlurStrength);
     if (!(filter.shadowFlagsLow & 1))
     {
-        params.shadowFlags = filter.shadowFlags & 0xfffe;
-        params.shadowBlurX = ToFixed(filter.shadowBlur);
-        params.shadowBlurY = ToFixed(filter.shadowBlur);
-        params.shadowStrength = ToFixed(filter.shadowStrength);
-        params.shadowColor = filter.shadowColor;
-        params.shadowOffsetX = filter.shadowOffsetX;
-        params.shadowOffsetY = filter.shadowOffsetY;
+        params.ShadowParam_Flags = filter.shadowFlags & 0xfffe;
+        params.ShadowParam_BlurX = ToFixed(filter.ShadowParams_BlurX);
+        params.ShadowParam_BlurY = ToFixed(filter.ShadowParams_BlurX);
+        params.ShadowParam_BlurStrength = ToFixed(filter.ShadowParams_Strength);
+        params.ShadowColor = filter.shadowColor;
+        params.ShadowOffsetX = filter.ShadowParams_Offset_x;
+        params.ShadowOffsetY = filter.ShadowParams_Offset_y;
     }
 }
 
@@ -3112,8 +3112,8 @@ void LineBuffer::RemoveLines(unsigned lineIdx, unsigned num)
 // @f4 0x1423eb700  Scaleform/kernel/sf_array.h:558
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Text {
 class Line;
-struct ArrayData_Line { Line** Data; unsigned __int64 Size; layout::ArrayDefaultPolicy Policy; };   // the members used here
-struct ArrayBase { ArrayData_Line Data; };   // the members used here
+struct Scaleform_ArrayBase { Line** Data; unsigned __int64 Size; layout::ArrayDefaultPolicy Policy; };   // the members used here
+struct ArrayBase { Scaleform_ArrayBase Data; };   // the members used here
 
 struct MemoryHeap {
     virtual void s0();
@@ -3362,75 +3362,75 @@ void GlyphInserter::ResetTo(const GlyphInserter* savedPos)
 namespace ns_Scaleform_ArrayData_Resize_LineBuffer {
 extern "C" void Scaleform_ArrayDataBase_Reserve_LineBuffer(void* self, void* param_rdx, uint64_t param_r8);
 
-struct Scaleform_ArrayData_Resize_UserDataState_Struct
+struct Scaleform_ArrayData
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Data;
+    uint64_t Size;
+    uint64_t Policy;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_LineBuffer(Scaleform_ArrayData_Resize_UserDataState_Struct* self, uint64_t newSize)
+extern "C" void Scaleform_ArrayData_Resize_LineBuffer(Scaleform_ArrayData* self, uint64_t newSize)
 {
-    if (newSize < self->unk08)
+    if (newSize < self->Size)
     {
-        if (newSize < (self->unk10 >> 1))
+        if (newSize < (self->Policy >> 1))
         {
             Scaleform_ArrayDataBase_Reserve_LineBuffer(self, self, newSize);
-            self->unk08 = newSize;
+            self->Size = newSize;
             return;
         }
     }
-    else if (newSize > self->unk10)
+    else if (newSize > self->Policy)
     {
         Scaleform_ArrayDataBase_Reserve_LineBuffer(self, self, newSize + (newSize >> 2));
-        self->unk08 = newSize;
+        self->Size = newSize;
         return;
     }
-    self->unk08 = newSize;
+    self->Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_LineBuffer
 
 // @f4 0x1423eb930  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_LineBuffer {
 extern "C" void Scaleform_ArrayDataBase_Reserve_LineBuffer(void* self, void* alloc, size_t cap);
-struct GArr {
-    void* data;
-    size_t size;
-    size_t cap;
+struct Scaleform_ArrayDataBase {
+    void* Data;
+    size_t Size;
+    size_t Policy;
     void Scaleform_ArrayDataBase_ResizeNoConstruct_LineBuffer(void* alloc, size_t newSize);
 };
-void GArr::Scaleform_ArrayDataBase_ResizeNoConstruct_LineBuffer(void* pheapAddr, size_t newSize) {
-    if (newSize < size) {
-        if (newSize >= (cap >> 1)) {
-            size = newSize;
+void Scaleform_ArrayDataBase::Scaleform_ArrayDataBase_ResizeNoConstruct_LineBuffer(void* pheapAddr, size_t newSize) {
+    if (newSize < Size) {
+        if (newSize >= (Policy >> 1)) {
+            Size = newSize;
             return;
         }
         Scaleform_ArrayDataBase_Reserve_LineBuffer(this, pheapAddr, newSize);
     } else {
-        if (newSize <= cap) {
-            size = newSize;
+        if (newSize <= Policy) {
+            Size = newSize;
             return;
         }
         Scaleform_ArrayDataBase_Reserve_LineBuffer(this, pheapAddr, newSize + (newSize >> 2));
     }
-    size = newSize;
+    Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_LineBuffer
 
 // @f4 0x1423ebdc0  Scaleform/render/text/Text_LineBuffer.cpp:311
 struct ValueObject
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Lines_Data_Data;
+    uint64_t Lines_Data_Size;
+    uint64_t Lines_Data_Policy;
     uint64_t unk18;
     uint32_t value;      // 0x20
     uint32_t unk24;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint32_t unk40;
-    uint8_t changed;     // 0x44
+    uint32_t Geom_HScrollOffset;
+    uint8_t Geom_Flags;     // 0x44
 };
 
 // Stores a new value and records that it changed.
@@ -3438,7 +3438,7 @@ void Scaleform_Render_Text_LineBuffer_SetFirstVisibleLine(ValueObject* object, u
 {
     uint32_t* valueSlot = &object->value;
     *valueSlot = value;
-    object->changed |= 1;
+    object->Geom_Flags |= 1;
 }
 
 // @f4 0x1423ebdd0  Scaleform/render/text/Text_LineBuffer.cpp:317
@@ -3452,19 +3452,19 @@ struct Record
     int unk14;
     int unk18;
     int unk1c;
-    int unk20;
+    int Geom_FirstVisibleLinePos;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
+    int Geom_VisibleRect_x1;
+    int Geom_VisibleRect_y1;
+    int Geom_VisibleRect_x2;
+    int Geom_VisibleRect_y2;
+    int Geom_HScrollOffset;
 };
 void Scaleform_Render_Text_LineBuffer_SetHScrollOffset(Record* record, int value)
 {
-    record->unk40 = value;
+    record->Geom_HScrollOffset = value;
 }
 
 // @f4 0x1423ebde0  Scaleform/render/Render_TextLayout.h:241

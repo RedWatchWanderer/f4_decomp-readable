@@ -30,7 +30,7 @@ void* NavMeshInfo_ctor(void* apThis)
 struct NavMeshInfo_dtor_Object
 {
     uint8_t unk00[0x40];
-    void* unk40;
+    void* pNavMesh;
 };
 
 struct NavMeshInfo_dtor_Target
@@ -43,7 +43,7 @@ extern "C" void BSNavmeshInfo_dtor();
 
 extern "C" void NavMeshInfo_dtor(NavMeshInfo_dtor_Object* rcx)
 {
-    void* target = rcx->unk40;
+    void* target = rcx->pNavMesh;
 
     if (target != nullptr)
     {
@@ -61,7 +61,7 @@ extern "C" void NavMeshInfo_dtor(NavMeshInfo_dtor_Object* rcx)
 struct TargetStruct
 {
     uint8_t unk00[0x40];
-    void* unk40;
+    void* pNavMesh;
 };
 
 struct DataStruct
@@ -74,11 +74,11 @@ extern "C" void NavMeshInfo_SetNavMesh(TargetStruct* self, DataStruct* data)
 {
     if (data != nullptr)
     {
-        self->unk40 = (void*)((uintptr_t)data + 0x28);
+        self->pNavMesh = (void*)((uintptr_t)data + 0x28);
         return;
     }
 
-    self->unk40 = nullptr;
+    self->pNavMesh = nullptr;
 }
 
 // @f4 0x14074cd70  shared/pathfinding/navmeshinfo/NavMeshInfo.cpp:304
@@ -143,7 +143,7 @@ namespace ns_NavMeshInfo_lambda_af45bc5b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -155,11 +155,11 @@ bool NavMeshInfo_lambda_af45bc5b_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -189,9 +189,9 @@ bool NavMeshInfo_lambda_af45bc5b_helper_func_cdecl(ManagedObject* const& aHandle
 struct Array
 {
     char pad00[8];
-    void** data;      // 0x08
+    void** pBuffer;      // 0x08
     char pad10[8];
-    uint32_t size;    // 0x18
+    uint32_t iSize;    // 0x18
 
     int BSTArray_Add_NavMeshInfo(void** item) throw();   // push back
     int AddUnique_BSPathingDoor(void** item);
@@ -200,9 +200,9 @@ struct Array
 int Array::AddUnique_BSPathingDoor(void** item)
 {
     int found = -1;
-    for (uint32_t i = 0; i < size && found == -1; ++i)
+    for (uint32_t i = 0; i < iSize && found == -1; ++i)
     {
-        if (data[i] == *item)
+        if (pBuffer[i] == *item)
             found = i;
     }
     int result = found;
@@ -228,20 +228,20 @@ int32_t Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_Arra
 
 // @f4 0x14074d440  bscore/bstarrayalg.h:220
 struct PointerArray {
-    void* vtbl;
-    const void** items;
+    void* pScrapHeap;
+    const void** pBuffer;
     signed char pad10[8];
-    uint32_t size;
+    uint32_t iSize;
 };
 
 int Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(PointerArray* array, LookupKey* key)
 {
     int found = -1;
-    for (unsigned int index = 0; index < array->size; ++index)
+    for (unsigned int index = 0; index < array->iSize; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = array->items + index;
+        const void** slot = array->pBuffer + index;
         if (*slot == key->object)
             found = index;
     }
@@ -251,24 +251,24 @@ int Find_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapA
 // @f4 0x14074d490  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_ctor_BSPathingDoor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_ctor_BSPathingDoor();
+    BSScrapArray* BSScrapArray_ctor_BSPathingDoor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_ctor_BSPathingDoor()
+BSScrapArray* BSScrapArray::BSScrapArray_ctor_BSPathingDoor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -277,24 +277,24 @@ Cls* Cls::BSScrapArray_ctor_BSPathingDoor()
 // @f4 0x14074d4c0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_NavMeshInfo {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_ctor_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator();
+    BSTArray* BSTArray_ctor_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_ctor_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator()
+BSTArray* BSTArray::BSTArray_ctor_BSTSmartPointer_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -359,18 +359,18 @@ public:
 // An object with an intrusive reference count at +8.
 struct BSPathingDoor {
     void* m_unk00;
-    volatile long m_refCount;
+    volatile long uiRefCount;
 };
 
 // A smart pointer to such an object: copying it takes a reference.
-struct EntryPointer8 {
-    BSPathingDoor* m_object;
+struct BSTSmartPointer_BSPathingDoor {
+    BSPathingDoor* pPtr;
 
-    EntryPointer8(const EntryPointer8& a_rhs) :
-        m_object(a_rhs.m_object)
+    BSTSmartPointer_BSPathingDoor(const BSTSmartPointer_BSPathingDoor& a_rhs) :
+        pPtr(a_rhs.pPtr)
     {
-        if (a_rhs.m_object)
-            _InterlockedIncrement(&a_rhs.m_object->m_refCount);
+        if (a_rhs.pPtr)
+            _InterlockedIncrement(&a_rhs.pPtr->uiRefCount);
     }
 };
 
@@ -378,16 +378,16 @@ struct EntryPointer8 {
 struct EntryPointerScrapArray : BSScrapArrayAllocator {
     BSTArrayBase base;
 
-    uint32_t BSTArray_Add_NavMeshInfo(const EntryPointer8& a_item);
+    uint32_t BSTArray_Add_NavMeshInfo(const BSTSmartPointer_BSPathingDoor& a_item);
 };
 
 // Appends a copy of a_item; returns its index, or 0xFFFFFFFF when the array could not grow.
-uint32_t EntryPointerScrapArray::BSTArray_Add_NavMeshInfo(const EntryPointer8& aValue)
+uint32_t EntryPointerScrapArray::BSTArray_Add_NavMeshInfo(const BSTSmartPointer_BSPathingDoor& aValue)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(EntryPointer8));
+    uint32_t index = base.AddUninitialized(functor, GetCapacity(), sizeof(BSTSmartPointer_BSPathingDoor));
     if (index != 0xFFFFFFFF)
-        new (&static_cast<EntryPointer8*>(data)[index]) EntryPointer8(aValue);
+        new (&static_cast<BSTSmartPointer_BSPathingDoor*>(data)[index]) BSTSmartPointer_BSPathingDoor(aValue);
     return index;
 }
 }   // namespace ns_BSTArray_Add_NavMeshInfo

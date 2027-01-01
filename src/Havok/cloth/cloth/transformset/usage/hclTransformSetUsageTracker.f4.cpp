@@ -88,7 +88,7 @@ struct hclClothState
     uint64_t unk0;
     uint64_t unk8;
     uint64_t m_name_m_stringAndFlag;
-    hkArray<int, ContainerHeap> m_usedOperators;
+    hkArray<int, ContainerHeap> m_operators;
     uint64_t m_usedBuffers_m_data;
     uint64_t unk30;
     hkArray<hclUsedTransformSet, ContainerHeap> m_usedTransformSets;
@@ -135,9 +135,9 @@ void hclTransformSetUsageTracker::trackClothDataTransformSetUsage(hclClothData* 
     {
         hclClothState* state = clothData->m_clothStateDatas[s];
         hclTransformSetUsageTracker tracker(clothData);
-        for (int i = 0; i < state->m_usedOperators.getSize(); ++i)
+        for (int i = 0; i < state->m_operators.getSize(); ++i)
         {
-            clothData->m_operators[state->m_usedOperators[i]]->fillUsage(tracker);
+            clothData->m_operators[state->m_operators[i]]->fillUsage(tracker);
         }
         for (int i = 0; i < state->m_usedTransformSets.getSize(); ++i)
         {
@@ -192,39 +192,39 @@ struct TransformTracker
 
 struct ComponentTransformTrackers
 {
-    TransformTracker parts[2];
+    TransformTracker m_componentTrackers[2];
 
 };
 
-struct PartPairArray
+struct hkArray_hclTransformSetUsageTracker_ComponentTransformTrackers
 {
-    ComponentTransformTrackers* data;
-    int size;
-    int capacityAndFlags;
+    ComponentTransformTrackers* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 class hclClothData;
 struct hclTransformSetUsageTracker
 {
     hclClothData* m_clothData;
-    PartPairArray pairs;
+    hkArray_hclTransformSetUsageTracker_ComponentTransformTrackers m_transformSetTransformUsage;
 
     void hclTransformSetUsageTracker_dtor();
 };
 
 void hclTransformSetUsageTracker::hclTransformSetUsageTracker_dtor()
 {
-    ComponentTransformTrackers* items = pairs.data;
-    for (int i = pairs.size - 1; i >= 0; --i)
+    ComponentTransformTrackers* items = m_transformSetTransformUsage.m_data;
+    for (int i = m_transformSetTransformUsage.m_size - 1; i >= 0; --i)
         items[i].~ComponentTransformTrackers();
-    pairs.size = 0;
-    if (pairs.capacityAndFlags >= 0)
+    m_transformSetTransformUsage.m_size = 0;
+    if (m_transformSetTransformUsage.m_capacityAndFlags >= 0)
     {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(pairs.data, (pairs.capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(ComponentTransformTrackers)));
+        allocator->bufFree(m_transformSetTransformUsage.m_data, (m_transformSetTransformUsage.m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(ComponentTransformTrackers)));
     }
-    pairs.data = 0;
-    pairs.capacityAndFlags = 0x80000000;
+    m_transformSetTransformUsage.m_data = 0;
+    m_transformSetTransformUsage.m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hclTransformSetUsageTracker_dtor
 

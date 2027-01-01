@@ -18,8 +18,8 @@ namespace ns_Actor_CalculateDetectionFormula {
 enum ACTOR_LOS_LOCATION { LOS_LOC_DUMMY };
 enum FIGHT_REACTION { FIGHT_REACTION_DUMMY };
 struct DetectionLevels {
-    void Set(int16_t v, int16_t s) { visual = v; sound = s; }
-    int16_t visual; int16_t sound;
+    void Set(int16_t v, int16_t s) { sVisualLevel = v; sSoundLevel = s; }
+    int16_t sVisualLevel; int16_t sSoundLevel;
 };
 
 
@@ -56,7 +56,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -189,11 +189,11 @@ struct AiFormulas {
     static void CalculateDetectionEventFormula(DetectionFormulaData& d);
 };
 
-struct ActorHandle {
-    ActorHandle(const ActorHandle& o) : v(o.v) {}
-    uint32_t v;
+struct BSPointerHandle_Actor {
+    BSPointerHandle_Actor(const BSPointerHandle_Actor& o) : iBits(o.iBits) {}
+    uint32_t iBits;
 };
-extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
+extern const BSPointerHandle_Actor BSUntypedPointerHandle_21_5_hNull;
 
 struct ProjPtr { void* p; };
 
@@ -221,12 +221,12 @@ struct ProjectileManager {
 };
 
 struct FindProjectileFunctor {
-    ActorHandle* htarget;
-    NiPoint3* headLocation;
-    DetectionData* projectileData;
-    Actor* self;
-    Actor* target;
-    DetectionData* detectionData;
+    BSPointerHandle_Actor* htarget;
+    NiPoint3* actorHeadLocation;
+    DetectionData* projectileDetectionData;
+    Actor* __this;
+    Actor* arTarget;
+    DetectionData* arDetectionData;
     int Actor_lambda_efdc1428_operator_call(ProjPtr* proj);
 };
 
@@ -261,8 +261,8 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     return spSmartPointerOut != 0;
 }
 
-ActorHandle BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(Actor* a);
-inline ActorHandle GetActorHandle(Actor* a)
+BSPointerHandle_Actor BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(Actor* a);
+inline BSPointerHandle_Actor GetActorHandle(Actor* a)
 {
     if ((a->m_uiRefCount & 0x3ff) == 0)
         return BSUntypedPointerHandle_21_5_hNull;
@@ -300,13 +300,13 @@ void Actor::CalculateDetectionFormula(Actor& arTarget, DetectionData& arDetectio
             int vis = CeilInt(arDetectionData.fVisualDetectionLevel);
             int snd = CeilInt(arDetectionData.fSoundDetectionLevel);
             int16_t v16 = (int16_t)(vis == 0 ? -1 : vis);
-            arDetectionData.DetectionLevel.visual = v16;
+            arDetectionData.DetectionLevel.sVisualLevel = v16;
             int16_t s16 = (int16_t)(snd == 0 ? -1 : snd);
-            arDetectionData.DetectionLevel.sound = s16;
+            arDetectionData.DetectionLevel.sSoundLevel = s16;
             arDetectionData.DetectedLocation = arTarget.location;
         }
-        int16_t best = arDetectionData.DetectionLevel.sound;
-        if (arDetectionData.DetectionLevel.visual > best) best = arDetectionData.DetectionLevel.visual;
+        int16_t best = arDetectionData.DetectionLevel.sSoundLevel;
+        if (arDetectionData.DetectionLevel.sVisualLevel > best) best = arDetectionData.DetectionLevel.sVisualLevel;
         if (best < 0) {
             int reaction = GetFactionFightReaction(&arTarget);
             if (reaction != 2 && reaction != 3) {
@@ -323,14 +323,14 @@ void Actor::CalculateDetectionFormula(Actor& arTarget, DetectionData& arDetectio
                     NiPoint3 actorHeadLocation;
                     // Q14: the actor's head location comes from its virtual at vtable offset 0x898 (not declared here)
                     ((GetLosLocFn)(*(void***)this)[0x898 / 8])(this, &actorHeadLocation, 1);
-                    ActorHandle htarget(GetActorHandle(&arTarget));
+                    BSPointerHandle_Actor htarget(GetActorHandle(&arTarget));
                     FindProjectileFunctor findProjectileFunctor;
                     findProjectileFunctor.htarget = &htarget;
-                    findProjectileFunctor.headLocation = &actorHeadLocation;
-                    findProjectileFunctor.projectileData = &projectileDetectionData;
-                    findProjectileFunctor.self = this;
-                    findProjectileFunctor.target = &arTarget;
-                    findProjectileFunctor.detectionData = &arDetectionData;
+                    findProjectileFunctor.actorHeadLocation = &actorHeadLocation;
+                    findProjectileFunctor.projectileDetectionData = &projectileDetectionData;
+                    findProjectileFunctor.__this = this;
+                    findProjectileFunctor.arTarget = &arTarget;
+                    findProjectileFunctor.arDetectionData = &arDetectionData;
                     {
                         ProjectileManager* mgr = BSTSingletonSDMBase_pinstanceS_Projectile;
                         BSAutoLock<BSSpinLock> guard(mgr->lock);
@@ -343,8 +343,8 @@ void Actor::CalculateDetectionFormula(Actor& arTarget, DetectionData& arDetectio
                         }
                     }
                     DetectionEvent* ev = arTarget.pCurrentProcess->GetActorsDetectionEvent();
-                    int16_t best2 = arDetectionData.DetectionLevel.sound;
-                    if (arDetectionData.DetectionLevel.visual > best2) best2 = arDetectionData.DetectionLevel.visual;
+                    int16_t best2 = arDetectionData.DetectionLevel.sSoundLevel;
+                    if (arDetectionData.DetectionLevel.sVisualLevel > best2) best2 = arDetectionData.DetectionLevel.sVisualLevel;
                     if (best2 < 0 && ev) {
                         // Q14: one named reference to the event location gives the event pointer its register
                         const NiPoint3& rEventLocation = ev->Location;

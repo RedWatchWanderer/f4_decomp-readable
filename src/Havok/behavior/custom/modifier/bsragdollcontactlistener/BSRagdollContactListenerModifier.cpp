@@ -73,11 +73,11 @@ struct hkFinishLoadedObjectFlag {
 struct BSRagdollContactListenerModifier {
     void* m_pVTable;              // +0x00
     uint8_t m_pad08[0x28];
-    volatile uint64_t m_uFlags30; // +0x30
+    volatile uint64_t m_userData; // +0x30
     uint8_t m_pad38[0x0b];
-    uint8_t m_ucField43;          // +0x43
+    uint8_t m_type;          // +0x43
     uint8_t m_pad44[0x2c];
-    uint8_t m_ucField70;          // +0x70
+    uint8_t m_throwEvent;          // +0x70
 };
 
 // Initialises the modifier.  src: RTTI (BSRagdollContactListenerModifier)
@@ -87,11 +87,11 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier_ctor_hkFinish
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag.m_finishing);
 
     self->m_pVTable = BSRagdollContactListenerModifier_vftable;
-    self->m_ucField70 = 0;
-    self->m_uFlags30 |= 2;
+    self->m_throwEvent = 0;
+    self->m_userData |= 2;
 
     if (flag.m_finishing)
-        self->m_ucField43 = 0x77;
+        self->m_type = 0x77;
 
     return self;
 }
@@ -150,17 +150,17 @@ class BSRagdollContactListenerModifier : public hkBase_hkbNode_dtor
 public:
     virtual ~BSRagdollContactListenerModifier() throw();
 
-    hkReferencedObject* shared60;     // 0x60
-    hkReferencedObject* shared68;     // 0x68
+    hkReferencedObject* m_contactEvent_m_payload;     // 0x60
+    hkReferencedObject* m_bones;     // 0x68
 };
 
 BSRagdollContactListenerModifier::~BSRagdollContactListenerModifier() throw()
 {
-    hkReferencedObject** p = &shared68;
+    hkReferencedObject** p = &m_bones;
     if (*p)
         (*p)->Release();
     *p = 0;
-    p = &shared60;
+    p = &m_contactEvent_m_payload;
     if (*p)
         (*p)->Release();
     *p = 0;
@@ -270,7 +270,7 @@ struct hkbContext
     hkbCharacter* m_character;        // 0x00
     hkbBehaviorGraph* m_rootBehavior; // 0x08
     hkbBehaviorGraph* m_behavior;     // 0x10
-    uint8_t deleteThisReferencedObject[8];
+    uint8_t m_nodeToIndexMap[8];
     hkQueue<hkbEvent>* m_eventQueue;  // 0x20
 };
 

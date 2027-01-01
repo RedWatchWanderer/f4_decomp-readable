@@ -45,7 +45,7 @@ public:
     uint64_t Map_pTerminator;
     uint64_t unk20;
     uint64_t Map_pTable;
-    uint64_t unk30;
+    uint64_t Lock;
     uint64_t unk38;
     CombatGroup* pCombatGroup;
     uint64_t unk48[41];

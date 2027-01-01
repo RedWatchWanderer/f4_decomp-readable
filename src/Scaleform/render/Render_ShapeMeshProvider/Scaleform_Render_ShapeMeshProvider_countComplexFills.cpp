@@ -96,8 +96,8 @@ template <class T, int StaticCount, int Stat>
 class ArrayStaticBuffPOD {
     MemoryHeap* pHeap;
     size_t Size;
-    size_t Capacity;
-    T StaticBuffer[StaticCount];
+    size_t Reserved;
+    T Static[StaticCount];
     T* Data;
 
 public:
@@ -124,8 +124,8 @@ public:
 
 class BitSet {
     unsigned Size;
-    unsigned StaticWord;
-    unsigned* Data;
+    unsigned Local;
+    unsigned* pData;
     MemoryHeap* pHeap;
 
     void resize(unsigned size) {
@@ -134,36 +134,36 @@ class BitSet {
         if (newWords < oldWords * 2)
             newWords = oldWords * 2;
         if (newWords > oldWords) {
-            if (Data == &StaticWord) {
-                Data = static_cast<unsigned*>(pHeap->Alloc(newWords * sizeof(*Data)));
-                Data[0] = StaticWord;
+            if (pData == &Local) {
+                pData = static_cast<unsigned*>(pHeap->Alloc(newWords * sizeof(*pData)));
+                pData[0] = Local;
             } else {
-                Data = static_cast<unsigned*>(pHeap->Realloc(Data, newWords * sizeof(*Data)));
+                pData = static_cast<unsigned*>(pHeap->Realloc(pData, newWords * sizeof(*pData)));
             }
-            memset(Data + oldWords, 0, (newWords - oldWords) * sizeof(*Data));
+            memset(pData + oldWords, 0, (newWords - oldWords) * sizeof(*pData));
             Size = newWords << 5;
         }
     }
 
 public:
-    BitSet() : Size(32), StaticWord(0), Data(&StaticWord), pHeap(Scaleform_Memory_pGlobalHeap) {}
+    BitSet() : Size(32), Local(0), pData(&Local), pHeap(Scaleform_Memory_pGlobalHeap) {}
     ~BitSet() {
-        if (Data != &StaticWord)
-            pHeap->Free(Data);
+        if (pData != &Local)
+            pHeap->Free(pData);
     }
     unsigned Get(unsigned bit) const {
-        return bit < Size ? (1u << (bit & 31)) & Data[bit >> 5] : 0u;
+        return bit < Size ? (1u << (bit & 31)) & pData[bit >> 5] : 0u;
     }
     void Set(unsigned bit) {
         if (bit >= Size)
             resize(bit + 1);
-        Data[bit >> 5] |= 1u << (bit & 31);
+        pData[bit >> 5] |= 1u << (bit & 31);
     }
 };
 
 class ShapeMeshProvider {
     struct TmpPathInfoType {
-        unsigned PathType;
+        unsigned ShapeLayer;
         unsigned Pos;
         unsigned Styles[3];
         unsigned EdgeCount;
@@ -173,7 +173,7 @@ class ShapeMeshProvider {
         unsigned FillOffset;
         unsigned FillCount;
         unsigned StrokeStyle;
-        unsigned Scale9GridType;
+        unsigned Image9GridType;
     };
 
     unsigned char MeshProviderState[0x28];

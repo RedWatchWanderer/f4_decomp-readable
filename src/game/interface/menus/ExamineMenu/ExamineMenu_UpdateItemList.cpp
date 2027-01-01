@@ -254,9 +254,9 @@ namespace InventoryUserUIUtils
     {
     public:
         ItemChangeComparator();
-        OwnedHeapArray<uint64_t> kEntries;
+        OwnedHeapArray<uint64_t> itemChangeComparator_ArmorRatingsA;
         uint8_t unk18[0x80];
-        bool bFlag98;
+        bool SortByCategory;
     };
 }
 
@@ -266,10 +266,10 @@ public:
     void ClearEntries();
 
     uint8_t unk00[0x58];
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hInventoryRef;
     uint8_t unk5c[0x04];
-    OwnedHeapArray<InventoryEntry> kEntries;
-    bool bStop;
+    OwnedHeapArray<InventoryEntry> StackedEntriesA;
+    bool bEntriesInvalid;
 };
 
 class WorkbenchMenuBase
@@ -307,15 +307,15 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Scaleform::GFx::Value::Ob
 
 struct SorterContext
 {
-    ExamineMenu** menu;
-    InventoryUserUIInterface* ui;
-    InventoryUserUIUtils::ItemChangeComparator* sorter;
+    ExamineMenu** arValidationFunc;
+    InventoryUserUIInterface* __this;
+    InventoryUserUIUtils::ItemChangeComparator* arSortingFunc;
 };
 
 struct ItemLambdaContext
 {
-    ExamineMenu* menu;
-    int* aiIndexToSelect;
+    ExamineMenu* __this;
+    int* iselectedIndex;
     int* icount;
     Scaleform::GFx::Value* newItemObj;
     PlayerRefHandle* hplayerRef;
@@ -386,14 +386,14 @@ void ExamineMenu::UpdateItemList(int aiIndexToSelect)
 
     InventoryUserUIUtils::ItemChangeComparator sorter;
     InventoryUserUIInterface* pInv = &InvInterface;
-    sorter.bFlag98 = false;
+    sorter.SortByCategory = false;
 
     ExamineMenu* pThis = this;
     pInv->ClearEntries();
 
     {
         NiPointer<TESObjectREFR> containerToEvalA;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pInv->hTarget, containerToEvalA);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pInv->hInventoryRef, containerToEvalA);
         if (containerToEvalA)
         {
             BGSInventoryList* pInvList = containerToEvalA->pInventoryList;
@@ -410,7 +410,7 @@ void ExamineMenu::UpdateItemList(int aiIndexToSelect)
         }
     }
 
-    pInv->bStop = false;
+    pInv->bEntriesInvalid = false;
     OwnedScrapArray<NiPointer<TESObjectREFR> > itemListArray;
     itemListArray.Reserve(1);
     uint32_t idx = itemListArray.AddUninitializedItem();
@@ -430,9 +430,9 @@ void ExamineMenu::UpdateItemList(int aiIndexToSelect)
     }
 
     ItemLambdaContext itemCtx = { this, &iselectedIndex, &icount, &newItemObj, &hplayerRef, &itemListArray, &entryListVal };
-    for (InventoryEntry& entry : pInv->kEntries)
+    for (InventoryEntry& entry : pInv->StackedEntriesA)
     {
-        if (pInv->bStop)
+        if (pInv->bEntriesInvalid)
             break;
         if (!ExamineMenu_lambda_543015b2_operator_call(&itemCtx, &entry))
             break;

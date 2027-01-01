@@ -402,7 +402,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& a_other);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -467,7 +467,7 @@ private:
                                        BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount>& arFragments);
 
     uint8_t unk00[0x68];
-    BSSpinLock dataLock;                                                        // +0x68
+    BSSpinLock kTopicInfoFragmentSpinLock;                                                        // +0x68
 };
 
 // src: PC_PDB_2019 0x1412d5280
@@ -477,7 +477,7 @@ void FragmentSystem::SetTopicInfoBeginFragment(uint32_t auiTopicInfoFormID, cons
                                                const BSFixedString& asFunctionName)
 {
     MemoryContextScope context(0x16);
-    BSAutoLock<BSSpinLock> guard(dataLock);
+    BSAutoLock<BSSpinLock> guard(kTopicInfoFragmentSpinLock);
     BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
     GetOrCreateTopicInfoFragments(auiTopicInfoFormID, pfragments);
     pfragments->begin = new Fragment(asObjectName, asFunctionName);
@@ -492,7 +492,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& a_other);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -557,7 +557,7 @@ private:
                                        BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount>& arFragments);
 
     uint8_t unk00[0x68];
-    BSSpinLock dataLock;                                                        // +0x68
+    BSSpinLock kTopicInfoFragmentSpinLock;                                                        // +0x68
 };
 
 // src: PC_PDB_2019 0x1412d53f0
@@ -567,7 +567,7 @@ void FragmentSystem::SetTopicInfoEndFragment(uint32_t auiTopicInfoFormID, const 
                                                const BSFixedString& asFunctionName)
 {
     MemoryContextScope context(0x16);
-    BSAutoLock<BSSpinLock> guard(dataLock);
+    BSAutoLock<BSSpinLock> guard(kTopicInfoFragmentSpinLock);
     BSTSmartPointer<BeginEndFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
     GetOrCreateTopicInfoFragments(auiTopicInfoFormID, pfragments);
     pfragments->end = new Fragment(asObjectName, asFunctionName);
@@ -1077,7 +1077,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& a_other);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1142,7 +1142,7 @@ private:
                                        BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount>& arFragments);
 
     uint8_t unk00[0xa0];
-    BSSpinLock dataLock;                                                        // +0xa0
+    BSSpinLock kSceneFragmentSpinLock;                                                        // +0xa0
 };
 
 // src: PC_PDB_2019 0x1412d5900
@@ -1152,7 +1152,7 @@ void FragmentSystem::SetSceneBeginFragment(uint32_t auiSceneFormID, const BSFixe
                                                const BSFixedString& asFunctionName)
 {
     MemoryContextScope context(0x16);
-    BSAutoLock<BSSpinLock> guard(dataLock);
+    BSAutoLock<BSSpinLock> guard(kSceneFragmentSpinLock);
     BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
     GetOrCreateSceneFragments(auiSceneFormID, pfragments);
     pfragments->begin = new Fragment(asObjectName, asFunctionName);
@@ -1167,7 +1167,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& a_other);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1232,7 +1232,7 @@ private:
                                        BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount>& arFragments);
 
     uint8_t unk00[0xa0];
-    BSSpinLock dataLock;                                                        // +0xa0
+    BSSpinLock kSceneFragmentSpinLock;                                                        // +0xa0
 };
 
 // src: PC_PDB_2019 0x1412d5a70
@@ -1242,7 +1242,7 @@ void FragmentSystem::SetSceneEndFragment(uint32_t auiSceneFormID, const BSFixedS
                                                const BSFixedString& asFunctionName)
 {
     MemoryContextScope context(0x16);
-    BSAutoLock<BSSpinLock> guard(dataLock);
+    BSAutoLock<BSSpinLock> guard(kSceneFragmentSpinLock);
     BSTSmartPointer<SceneFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
     GetOrCreateSceneFragments(auiSceneFormID, pfragments);
     pfragments->end = new Fragment(asObjectName, asFunctionName);
@@ -1567,17 +1567,17 @@ private:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t kQuestFragments_pTerminator;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
+    uint64_t kQuestFragments_pTable;
+    uint64_t kQuestFragmentSpinLock;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t kTopicInfoFragments_pTerminator;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t kTopicInfoFragments_pTable;
+    uint64_t kTopicInfoFragmentSpinLock;
     BSTHashMap<unsigned int, BSTSmartPointer<SceneFragments>, BSTDefaultScatterTable> kSceneFragments;
     BSSpinLock kSceneFragmentSpinLock;
 };
@@ -1948,17 +1948,17 @@ private:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t kQuestFragments_pTerminator;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
+    uint64_t kQuestFragments_pTable;
+    uint64_t kQuestFragmentSpinLock;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t kTopicInfoFragments_pTerminator;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t kTopicInfoFragments_pTable;
+    uint64_t kTopicInfoFragmentSpinLock;
     BSTHashMap<unsigned int, BSTSmartPointer<SceneFragments>, BSTDefaultScatterTable> kSceneFragments;
     BSSpinLock kSceneFragmentSpinLock;
 };
@@ -2033,7 +2033,7 @@ namespace ns_GameScript_FragmentSystem_SetScenePhaseEndFragment {
 class BSFixedString {
 public:
   BSFixedString(const BSFixedString &);
-  const char *text;
+  const char *pData;
 };
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -2189,10 +2189,10 @@ namespace GameScript {
 class FragmentSystem {
 public:
   struct Fragment {
-    long refs;
-    BSFixedString objectName, functionName;
+    long uiRefCount;
+    BSFixedString sObjectName, sFunctionName;
     Fragment(const BSFixedString &object, const BSFixedString &function)
-        : refs(0), objectName(object), functionName(function) {}
+        : uiRefCount(0), sObjectName(object), sFunctionName(function) {}
     static void *operator new(size_t size) throw() {
       return MemoryManager_Allocate(GetMemoryManager(), size, 0, false);
     }
@@ -2774,7 +2774,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& a_other);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2840,7 +2840,7 @@ private:
                                        BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount>& arFragments);
 
     uint8_t unk00[0xd8];
-    BSSpinLock dataLock;                                                        // +0xd8
+    BSSpinLock kPackageFragmentSpinLock;                                                        // +0xd8
 };
 
 // src: PC_PDB_2019 0x1412d6fd0
@@ -2850,7 +2850,7 @@ void FragmentSystem::SetPackageBeginFragment(uint32_t auiPackageFormID, const BS
                                                const BSFixedString& asFunctionName)
 {
     MemoryContextScope context(0x16);
-    BSAutoLock<BSSpinLock> guard(dataLock);
+    BSAutoLock<BSSpinLock> guard(kPackageFragmentSpinLock);
     BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
     GetOrCreatePackageFragments(auiPackageFormID, pfragments);
     pfragments->begin = new Fragment(asObjectName, asFunctionName);
@@ -2865,7 +2865,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& a_other);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2931,7 +2931,7 @@ private:
                                        BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount>& arFragments);
 
     uint8_t unk00[0xd8];
-    BSSpinLock dataLock;                                                        // +0xd8
+    BSSpinLock kPackageFragmentSpinLock;                                                        // +0xd8
 };
 
 // src: PC_PDB_2019 0x1412d7140
@@ -2941,7 +2941,7 @@ void FragmentSystem::SetPackageEndFragment(uint32_t auiPackageFormID, const BSFi
                                                const BSFixedString& asFunctionName)
 {
     MemoryContextScope context(0x16);
-    BSAutoLock<BSSpinLock> guard(dataLock);
+    BSAutoLock<BSSpinLock> guard(kPackageFragmentSpinLock);
     BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
     GetOrCreatePackageFragments(auiPackageFormID, pfragments);
     pfragments->end = new Fragment(asObjectName, asFunctionName);
@@ -2956,7 +2956,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& a_other);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -3022,7 +3022,7 @@ private:
                                        BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount>& arFragments);
 
     uint8_t unk00[0xd8];
-    BSSpinLock dataLock;                                                        // +0xd8
+    BSSpinLock kPackageFragmentSpinLock;                                                        // +0xd8
 };
 
 // src: PC_PDB_2019 0x1412d72b0
@@ -3032,7 +3032,7 @@ void FragmentSystem::SetPackageChangeFragment(uint32_t auiPackageFormID, const B
                                                const BSFixedString& asFunctionName)
 {
     MemoryContextScope context(0x16);
-    BSAutoLock<BSSpinLock> guard(dataLock);
+    BSAutoLock<BSSpinLock> guard(kPackageFragmentSpinLock);
     BSTSmartPointer<PackageFragments, BSTSmartPointerIntrusiveRefCount> pfragments;
     GetOrCreatePackageFragments(auiPackageFormID, pfragments);
     pfragments->change = new Fragment(asObjectName, asFunctionName);
@@ -4117,31 +4117,31 @@ private:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t kQuestFragments_pTerminator;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
+    uint64_t kQuestFragments_pTable;
+    uint64_t kQuestFragmentSpinLock;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t kTopicInfoFragments_pTerminator;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t kTopicInfoFragments_pTable;
+    uint64_t kTopicInfoFragmentSpinLock;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t kSceneFragments_pTerminator;
     uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
+    uint64_t kSceneFragments_pTable;
+    uint64_t kSceneFragmentSpinLock;
     uint64_t unk0A8;
     uint64_t unk0B0;
     uint64_t unk0B8;
-    uint64_t unk0C0;
+    uint64_t kPackageFragments_pTerminator;
     uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
+    uint64_t kPackageFragments_pTable;
+    uint64_t kPackageFragmentSpinLock;
     BSTHashMap<unsigned int, BSTSmartPointer<PerkFragments>, BSTDefaultScatterTable> kPerkFragments;
     BSSpinLock kPerkFragmentSpinLock;
 };
@@ -4503,38 +4503,38 @@ private:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t kQuestFragments_pTerminator;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
+    uint64_t kQuestFragments_pTable;
+    uint64_t kQuestFragmentSpinLock;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t kTopicInfoFragments_pTerminator;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t kTopicInfoFragments_pTable;
+    uint64_t kTopicInfoFragmentSpinLock;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t kSceneFragments_pTerminator;
     uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
+    uint64_t kSceneFragments_pTable;
+    uint64_t kSceneFragmentSpinLock;
     uint64_t unk0A8;
     uint64_t unk0B0;
     uint64_t unk0B8;
-    uint64_t unk0C0;
+    uint64_t kPackageFragments_pTerminator;
     uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
+    uint64_t kPackageFragments_pTable;
+    uint64_t kPackageFragmentSpinLock;
     uint64_t unk0E0;
     uint64_t unk0E8;
     uint64_t unk0F0;
-    uint64_t unk0F8;
+    uint64_t kPerkFragments_pTerminator;
     uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t kPerkFragments_pTable;
+    uint64_t kPerkFragmentSpinLock;
     BSTHashMap<unsigned int, BSTSmartPointer<TerminalFragments>, BSTDefaultScatterTable> kTerminalFragments;
     BSSpinLock kTerminalFragmentSpinLock;
 };
@@ -4856,45 +4856,45 @@ public:
     uint64_t unk000;
     uint64_t unk008;
     uint64_t unk010;
-    uint64_t unk018;
+    uint64_t kQuestFragments_pTerminator;
     uint64_t unk020;
-    uint64_t unk028;
-    uint64_t unk030;
+    uint64_t kQuestFragments_pTable;
+    uint64_t kQuestFragmentSpinLock;
     uint64_t unk038;
     uint64_t unk040;
     uint64_t unk048;
-    uint64_t unk050;
+    uint64_t kTopicInfoFragments_pTerminator;
     uint64_t unk058;
-    uint64_t unk060;
-    uint64_t unk068;
+    uint64_t kTopicInfoFragments_pTable;
+    uint64_t kTopicInfoFragmentSpinLock;
     uint64_t unk070;
     uint64_t unk078;
     uint64_t unk080;
-    uint64_t unk088;
+    uint64_t kSceneFragments_pTerminator;
     uint64_t unk090;
-    uint64_t unk098;
-    uint64_t unk0A0;
+    uint64_t kSceneFragments_pTable;
+    uint64_t kSceneFragmentSpinLock;
     uint64_t unk0A8;
     uint64_t unk0B0;
     uint64_t unk0B8;
-    uint64_t unk0C0;
+    uint64_t kPackageFragments_pTerminator;
     uint64_t unk0C8;
-    uint64_t unk0D0;
-    uint64_t unk0D8;
+    uint64_t kPackageFragments_pTable;
+    uint64_t kPackageFragmentSpinLock;
     uint64_t unk0E0;
     uint64_t unk0E8;
     uint64_t unk0F0;
-    uint64_t unk0F8;
+    uint64_t kPerkFragments_pTerminator;
     uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t kPerkFragments_pTable;
+    uint64_t kPerkFragmentSpinLock;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t kTerminalFragments_pTerminator;
     uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
+    uint64_t kTerminalFragments_pTable;
+    uint64_t kTerminalFragmentSpinLock;
     BSTHashMap<unsigned int, BSTSmartPointer<BSScript::BoundScript>, BSTDefaultScatterTable> kBoundScripts;
     BSSpinLock kBindInfoSpinLock;
 };
@@ -4942,21 +4942,21 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* pObject;
-    __forceinline BSTSmartPointer(T* apObj) : pObject(apObj) {
-        if (pObject) _InterlockedIncrement(&pObject->iRefCount);
+    T* pPtr;
+    __forceinline BSTSmartPointer(T* apObj) : pPtr(apObj) {
+        if (pPtr) _InterlockedIncrement(&pPtr->iRefCount);
     }
     __forceinline ~BSTSmartPointer() {
-        if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0) {
-            pObject->Destroy();
+        if (pPtr && _InterlockedDecrement(&pPtr->iRefCount) == 0) {
+            pPtr->Destroy();
         }
     }
     __forceinline BSTSmartPointer& operator=(T* apObj) {
         BSTSmartPointer tmp(apObj);
-        if (pObject != tmp.pObject) {
-            T* pOld = pObject;
-            pObject = tmp.pObject;
-            tmp.pObject = pOld;
+        if (pPtr != tmp.pPtr) {
+            T* pOld = pPtr;
+            pPtr = tmp.pPtr;
+            tmp.pPtr = pOld;
         }
         return *this;
     }
@@ -5038,7 +5038,7 @@ struct BSAutoMemContext {
 
 void GameScript::FragmentSystem::GetOrCreateQuestFragments(uint32_t auiQuestFormID, BSTSmartPointer<QuestFragments>& apFragments) {
     BSTScatterTableBase<QuestMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<QuestMapTraits>*>(this + 8);
-    if (!pMap->GetAt(auiQuestFormID, apFragments) || !apFragments.pObject) {
+    if (!pMap->GetAt(auiQuestFormID, apFragments) || !apFragments.pPtr) {
         BSAutoMemContext memCtx(0x16);
         apFragments = new QuestFragments();
         uint32_t uiHash;
@@ -5083,21 +5083,21 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* pObject;
-    __forceinline BSTSmartPointer(T* apObj) : pObject(apObj) {
-        if (pObject) _InterlockedIncrement(&pObject->iRefCount);
+    T* pPtr;
+    __forceinline BSTSmartPointer(T* apObj) : pPtr(apObj) {
+        if (pPtr) _InterlockedIncrement(&pPtr->iRefCount);
     }
     __forceinline ~BSTSmartPointer() {
-        if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0) {
-            pObject->Destroy();
+        if (pPtr && _InterlockedDecrement(&pPtr->iRefCount) == 0) {
+            pPtr->Destroy();
         }
     }
     __forceinline BSTSmartPointer& operator=(T* apObj) {
         BSTSmartPointer tmp(apObj);
-        if (pObject != tmp.pObject) {
-            T* pOld = pObject;
-            pObject = tmp.pObject;
-            tmp.pObject = pOld;
+        if (pPtr != tmp.pPtr) {
+            T* pOld = pPtr;
+            pPtr = tmp.pPtr;
+            tmp.pPtr = pOld;
         }
         return *this;
     }
@@ -5179,7 +5179,7 @@ struct BSAutoMemContext {
 
 void GameScript::FragmentSystem::GetOrCreatePerkFragments(uint32_t auiPerkFormID, BSTSmartPointer<PerkFragments>& apFragments) {
     BSTScatterTableBase<OuterMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<OuterMapTraits>*>(this + 0xe8);
-    if (!pMap->GetAt(auiPerkFormID, apFragments) || !apFragments.pObject) {
+    if (!pMap->GetAt(auiPerkFormID, apFragments) || !apFragments.pPtr) {
         BSAutoMemContext memCtx(0x16);
         apFragments = new PerkFragments();
         uint32_t uiHash;
@@ -5224,21 +5224,21 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* pObject;
-    __forceinline BSTSmartPointer(T* apObj) : pObject(apObj) {
-        if (pObject) _InterlockedIncrement(&pObject->iRefCount);
+    T* pPtr;
+    __forceinline BSTSmartPointer(T* apObj) : pPtr(apObj) {
+        if (pPtr) _InterlockedIncrement(&pPtr->iRefCount);
     }
     __forceinline ~BSTSmartPointer() {
-        if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0) {
-            pObject->Destroy();
+        if (pPtr && _InterlockedDecrement(&pPtr->iRefCount) == 0) {
+            pPtr->Destroy();
         }
     }
     __forceinline BSTSmartPointer& operator=(T* apObj) {
         BSTSmartPointer tmp(apObj);
-        if (pObject != tmp.pObject) {
-            T* pOld = pObject;
-            pObject = tmp.pObject;
-            tmp.pObject = pOld;
+        if (pPtr != tmp.pPtr) {
+            T* pOld = pPtr;
+            pPtr = tmp.pPtr;
+            tmp.pPtr = pOld;
         }
         return *this;
     }
@@ -5320,7 +5320,7 @@ struct BSAutoMemContext {
 
 void GameScript::FragmentSystem::GetOrCreateTerminalFragments(uint32_t auiTerminalFormID, BSTSmartPointer<TerminalFragments>& apFragments) {
     BSTScatterTableBase<OuterMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<OuterMapTraits>*>(this + 0x120);
-    if (!pMap->GetAt(auiTerminalFormID, apFragments) || !apFragments.pObject) {
+    if (!pMap->GetAt(auiTerminalFormID, apFragments) || !apFragments.pPtr) {
         BSAutoMemContext memCtx(0x16);
         apFragments = new TerminalFragments();
         uint32_t uiHash;
@@ -5353,7 +5353,7 @@ extern int MemoryManager_Instance_uiinitFence;
 // A reference-counted object holding two interned strings above its count.
 // src: reasoned name (the count at +0x00 and the two string members)
 struct Fragment {
-    volatile long refCount;  // 0x00
+    volatile long uiRefCount;  // 0x00
     uint32_t pad004;         // 0x04
     BSFixedString sObjectName;     // 0x08
     BSFixedString sFunctionName;    // 0x10
@@ -5369,7 +5369,7 @@ struct Fragment {
 // and returns the block to the engine heap.  src: reasoned name
 void Fragment::Release()
 {
-    if (this != NULL && _InterlockedDecrement(&refCount) == 0)
+    if (this != NULL && _InterlockedDecrement(&uiRefCount) == 0)
     {
         this->~Fragment();
 

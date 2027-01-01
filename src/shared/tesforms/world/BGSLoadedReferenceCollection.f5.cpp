@@ -280,7 +280,7 @@ public:
     char pad30[0xE0 - 0x30];
     TESForm* pObjectReference;
     char pade8[0x100 - 0xE8];
-    ExtraDataList* pExtraList;
+    ExtraDataList* spExtraList;
 
     bool GetQuestObject() const;
     float GetDistanceSqFromPoint(const NiPoint3& arPoint) const;
@@ -309,12 +309,12 @@ public:
     uint32_t eFormType;
     TESForm* pObject;
     char pad10[0x4];
-    BSPointerHandle<TESObjectREFR> hFoundRef;
-    float fFoundDistSq;
+    BSPointerHandle<TESObjectREFR> hCurrentRef;
+    float fCurrentDistanceSquared;
     BSTArray<ObjectData, BSScrapArrayAllocator> Results;
     char pad[0x40 - 0x20 - sizeof(BSTArray<ObjectData, BSScrapArrayAllocator>)];
-    NiPoint3 Position;
-    float fRadius;
+    NiPoint3 SearchCenter;
+    float fSearchRadius;
 };
 
 // CheckCanAccess
@@ -351,15 +351,15 @@ BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator
             && !static_cast<bool>((pRef->iFormFlags >> 25) & 1)) {
             FindObjectIterator* pIterator = arSelf.pIterator;
             float fdistanceSquared;
-            if (0.0f < pIterator->fRadius) {
-                fdistanceSquared = pRef->GetDistanceSqFromPoint(pIterator->Position);
+            if (0.0f < pIterator->fSearchRadius) {
+                fdistanceSquared = pRef->GetDistanceSqFromPoint(pIterator->SearchCenter);
             } else {
                 fdistanceSquared = -FLT_MAX;
             }
-            if (fdistanceSquared < arSelf.pIterator->fRadius * arSelf.pIterator->fRadius) {
+            if (fdistanceSquared < arSelf.pIterator->fSearchRadius * arSelf.pIterator->fSearchRadius) {
                 if (arSelf.rpLastObject != *arSelf.rList.ppFirst) {
-                    arSelf.pIterator->hFoundRef = ahRef;
-                    arSelf.pIterator->fFoundDistSq = fdistanceSquared;
+                    arSelf.pIterator->hCurrentRef = ahRef;
+                    arSelf.pIterator->fCurrentDistanceSquared = fdistanceSquared;
                     TESForm* pBase = pRef->pObjectReference;
                     if (pBase->cFormType == CONT_ID) {
                         if (static_cast<TESObjectCONT*>(pBase)->CanActivate(pRef, arSelf.GetActivator(), false)
@@ -380,7 +380,7 @@ BSContainer::ForEachResult BGSLoadedReferenceCollection_lambda_b7509ea5_operator
                         bMatch = pBase->cFormType == arSelf.pIterator->eFormType;
                     }
                     if ((unsigned char)bMatch && ((arSelf.ruiFlags & 8) || CheckCanAccess(pRef, arSelf.GetActivator()))) {
-                        TBO_InstanceData* pData = pRef->pExtraList->GetInstanceData();
+                        TBO_InstanceData* pData = pRef->spExtraList->GetInstanceData();
                         arSelf.pIterator->Results.Add(ahRef, BGSObjectInstance(pRef->pObjectReference, pData), fdistanceSquared);
                     }
                 }

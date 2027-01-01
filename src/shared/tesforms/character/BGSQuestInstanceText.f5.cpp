@@ -13,7 +13,7 @@ class TESForm {
 public:
     void* vtable;
     uint8_t pad08[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 extern "C" TESForm* TESForm_GetFormByEditorID_char(const char* apEditorID);
@@ -61,7 +61,7 @@ public:
 class BGSQuestInstanceText {
 public:
     uint8_t pad00[0x20];
-    BSTArray<GlobalValue> Globals;
+    BSTArray<GlobalValue> ValueDataA;
 };
 
 class InstanceDataParserFunc {
@@ -77,8 +77,8 @@ public:
 const char* InstanceDataParserFunc::GetGlobalText(const char* apSubTag, const char* apLabel) {
     const char* pResult = nullptr;
     TESForm* pForm = TESForm_GetFormByEditorID_char(apLabel);
-    if (pForm && pForm->formType == 0xB && pTextData) {
-        for (const GlobalValue& rEntry : pTextData->Globals) {
+    if (pForm && pForm->cFormType == 0xB && pTextData) {
+        for (const GlobalValue& rEntry : pTextData->ValueDataA) {
             if (rEntry.pGlobal == pForm) {
                 float fValue = rEntry.fValue;
                 if (apSubTag) {

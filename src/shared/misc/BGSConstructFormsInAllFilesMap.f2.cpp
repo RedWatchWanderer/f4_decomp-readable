@@ -71,13 +71,13 @@ public:
   virtual void form32();
   virtual TESObjectREFR *IsReference();
 
-  char sourceFiles[8];
-  unsigned int formFlags;
-  unsigned int formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
+  char SourceFiles[8];
+  unsigned int iFormFlags;
+  unsigned int iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
 
-  bool GetFlag(unsigned int bit) const { return ((formFlags >> bit) & 1) != 0; }
+  bool GetFlag(unsigned int bit) const { return ((iFormFlags >> bit) & 1) != 0; }
 };
 
 class TESBoundObject : public TESForm {
@@ -260,8 +260,8 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(const ConstructFormData
         pRef->SetScale(pRef->usRefScale * 0.01f);
     }
     if (!abStillLoading)
-      pRef->formFlags &= ~0x200000;
-    Actor *pActor = pRef->formType == 0x41 ? static_cast<Actor *>(pRef) : 0;
+      pRef->iFormFlags &= ~0x200000;
+    Actor *pActor = pRef->cFormType == 0x41 ? static_cast<Actor *>(pRef) : 0;
     if (pActor) {
       if (pActor->GetFlag(11) || pActor->GetFlag(5)) {
         ProcessLists *pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -276,7 +276,7 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(const ConstructFormData
       }
     }
   } else {
-    if (arFormData.pForm->formType == 0x2d) {
+    if (arFormData.pForm->cFormType == 0x2d) {
       TESActorBaseData *pData = static_cast<TESNPC *>(arFormData.pForm);
       pData->InitAfterLoad(false);
     }

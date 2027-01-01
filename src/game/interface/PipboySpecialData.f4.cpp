@@ -102,8 +102,8 @@ public:
   PipboyValue(size_t);
   virtual ~PipboyValue();
   unsigned uiId;
-  bool dirtyGame, dirtyCompanion;
-  PipboyValue *parent;
+  bool IsDirtyToGame, IsDirtyToCompanion;
+  PipboyValue *pParentValue;
   static void *operator new(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
   }

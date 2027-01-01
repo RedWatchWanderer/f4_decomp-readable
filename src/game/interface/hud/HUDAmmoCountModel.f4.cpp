@@ -42,9 +42,9 @@ class TESAmmo : public TESBoundObject {
 public:
   char itemData[0x168 - sizeof(TESBoundObject)];
   unsigned uiHealth;
-  unsigned char flags;
+  unsigned char data_cFlags;
   static bool GetReloadsWithAmmoRef(const TESAmmo *);
-  bool IsPlayable() const { return !((flags >> 1) & 1); }
+  bool IsPlayable() const { return !((data_cFlags >> 1) & 1); }
 };
 class TBO_InstanceData {
 public:
@@ -101,19 +101,19 @@ public:
 };
 extern Actor *pPlayer_2;
 struct PlayerAmmoCounts {
-  unsigned clip, reserve;
+  unsigned ClipAmmo, ReserveAmmo;
 };
 struct HUDExplosiveAmmoCounterData {
-  unsigned type, count;
+  unsigned Type, Count;
 };
 template <class E> class BSTValueEventSource {
 public:
   void *eventSource;
   PlayerAmmoCounts storedValue;
   bool hasValue;
-  BSSpinLock lock;
+  BSSpinLock DataLock;
   bool HasValue() {
-    BSAutoLock<BSSpinLock> guard(lock);
+    BSAutoLock<BSSpinLock> guard(DataLock);
     return hasValue;
   }
   bool SetValueIfDifferent(const PlayerAmmoCounts &);
@@ -133,8 +133,8 @@ struct EquippedVisitor {
   const HUDFindThrownWeaponFunctor &functor;
 };
 struct EquippedDispatch {
-  const unsigned char &type;
-  const EquippedVisitor &visitor;
+  const unsigned char &aeFormType;
+  const EquippedVisitor &arFunctor;
 };
 extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_2c0bdafe(const EquippedItems *, const EquippedDispatch &);
 class BSTGlobalEvent {
@@ -182,12 +182,12 @@ void HUDAmmoCountModel::UpdateAmmoCount() {
     bool infinite = currentWeapon.IsFlagSet(20);
     if (infinite) {
       total = ~0u;
-      nextAmmoCount.clip = total;
+      nextAmmoCount.ClipAmmo = total;
     } else
-      nextAmmoCount.clip = clip;
+      nextAmmoCount.ClipAmmo = clip;
     if (!infinite && (!pammo || !(pammo->uiHealth > 0)))
       total -= clip;
-    nextAmmoCount.reserve = total;
+    nextAmmoCount.ReserveAmmo = total;
     NextAmmoCount.SetValueIfDifferent(nextAmmoCount);
   } else if (NextAmmoCount.HasValue())
     NextAmmoCount.ClearValue();
@@ -208,13 +208,13 @@ void HUDAmmoCountModel::UpdateAmmoCount() {
   }
   bool found = result == 0;
   if ((!found && ExplosiveCount > 0) ||
-      (found && (data.type != ExplosiveType || data.count != ExplosiveCount))) {
+      (found && (data.Type != ExplosiveType || data.Count != ExplosiveCount))) {
     if (!BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData)
       BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData =
           new (BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData) ExplosiveEventSource(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->killer);
     BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData->source.Notify(data);
-    ExplosiveCount = data.count;
-    ExplosiveType = data.type;
+    ExplosiveCount = data.Count;
+    ExplosiveType = data.Type;
   }
 }
 }   // namespace ns_HUDAmmoCountModel_UpdateAmmoCount
@@ -255,7 +255,7 @@ bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, uint32_t a
 struct BGSInventoryItem
 {
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 
     bool IsEquipped(uint32_t auiStackIndex = 0) const
     {
@@ -265,7 +265,7 @@ struct BGSInventoryItem
     template <class F>
     void ForEachStack(const F& arFunc) const
     {
-        const Stack* pStack = pStackData;
+        const Stack* pStack = spStackData;
         bool bContinue = true;
         while (bContinue)
         {
@@ -307,20 +307,20 @@ struct BGSInventoryItemRange
 
 struct BGSInventoryList
 {
-    uint64_t uiField00;
-    uint64_t uiField08;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t uiField10;
     uint64_t uiField18;
-    uint64_t uiField20;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t uiField28;
     uint64_t uiField30;
-    uint64_t uiField38;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t uiField40;
     uint64_t uiField48;
     uint64_t uiField50;
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> kData;
+    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;
     uint64_t uiField70;
-    BSReadWriteLock rwLock;
+    BSReadWriteLock RWLock;
 };
 
 struct HUDAmmoCountState
@@ -360,7 +360,7 @@ class TESObjectREFR
 {
 public:
     uint64_t uiBase00;
-    uint64_t uiBase08;
+    uint64_t SourceFiles;
     uint64_t uiBase10;
     uint64_t uiBase18;
     uint64_t uiBase20;
@@ -371,25 +371,25 @@ public:
     uint64_t uiBase48;
     uint64_t uiBase50;
     uint64_t uiBase58;
-    uint64_t uiBase60;
-    uint64_t uiBase68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t uiBase70;
     uint64_t uiBase78;
-    uint64_t uiBase80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t uiBase88;
     uint64_t uiBase90;
-    uint64_t uiBase98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t uiBaseA0;
     uint64_t uiBaseA8;
     uint64_t uiBaseB0;
-    uint64_t uiBaseB8;
+    uint64_t pParentCell;
     uint64_t uiBaseC0;
     uint64_t uiBaseC8;
     uint64_t uiBaseD0;
     uint64_t uiBaseD8;
-    uint64_t uiBaseE0;
+    uint64_t data_pObjectReference;
     uint64_t uiBaseE8;
-    uint64_t uiBaseF0;
+    uint64_t pLoadedData;
     BGSInventoryList* pInventoryList;
 
     template <class Functor>
@@ -404,13 +404,13 @@ void TESObjectREFR::ForEachEquippedItem<EquippedAmmoCountFunctor>(const Equipped
     if (!pList)
         return;
 
-    BSAutoReadLock kLock(pList->rwLock);
+    BSAutoReadLock kLock(pList->RWLock);
 
     BGSInventoryItemRange kRange;
-    if (pList->kData.size)
+    if (pList->DataA.size)
     {
-        kRange.pCur = static_cast<const BGSInventoryItem*>(pList->kData.data);
-        kRange.pEnd = kRange.pCur + pList->kData.size;
+        kRange.pCur = static_cast<const BGSInventoryItem*>(pList->DataA.data);
+        kRange.pEnd = kRange.pCur + pList->DataA.size;
     }
 
     for (BSTArray<BGSInventoryItem>::const_iterator it(kRange.pCur), itEnd(kRange.pEnd); it != itEnd; ++it)
@@ -474,10 +474,10 @@ public:
     void BroadcastEvent();
 
     uint64_t unk00;
-    AmmoCount value;   // +0x08
+    AmmoCount OptionalValue_AlignedBuffer;   // +0x08
     bool hasValue;               // +0x10
     uint8_t pad11[3];
-    BSSpinLock lock;             // +0x14
+    BSSpinLock DataLock;             // +0x14
 };
 
 // src: PC_PDB_2019 0x140a1ac80
@@ -485,9 +485,9 @@ public:
 template <>
 void BSTValueEventSource<PlayerAmmoCountEvent>::BroadcastEvent()
 {
-    BSAutoLock<BSSpinLock> guard(lock);
+    BSAutoLock<BSSpinLock> guard(DataLock);
     if (hasValue) {
-        GetEventSource()->Notify(PlayerAmmoCountEvent(value));
+        GetEventSource()->Notify(PlayerAmmoCountEvent(OptionalValue_AlignedBuffer));
     } else {
         GetEventSource()->Notify(PlayerAmmoCountEvent());
     }
@@ -498,19 +498,19 @@ void BSTValueEventSource<PlayerAmmoCountEvent>::BroadcastEvent()
 namespace ns_BSTValueEventSource_PlayerAmmoCountEvent_SetValueIfDifferent {
 template <class T>
 struct BSTValueOptional {
-    bool operator==(const T& a_value) const { return hasValue && value == a_value; }
+    bool operator==(const T& a_value) const { return hasValue && AlignedBuffer == a_value; }
     BSTValueOptional& operator=(const T& a_value)
     {
         if (hasValue) {
-            value = a_value;
+            AlignedBuffer = a_value;
         } else {
-            value = a_value;
+            AlignedBuffer = a_value;
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -529,8 +529,8 @@ public:
     bool SetValueIfDifferent(const PlayerAmmoCounts& arValue);
 
     uint64_t unk00;
-    BSTValueOptional<PlayerAmmoCounts> value;   // +0x08
-    BSSpinLock lock;                            // +0x14
+    BSTValueOptional<PlayerAmmoCounts> OptionalValue;   // +0x08
+    BSSpinLock DataLock;                            // +0x14
 };
 
 // src: PC_PDB_2019 0x140a1b500
@@ -538,10 +538,10 @@ public:
 template <>
 bool BSTValueEventSource<PlayerAmmoCountEvent>::SetValueIfDifferent(const PlayerAmmoCounts& arValue)
 {
-    BSAutoLock<BSSpinLock> guard(lock);
-    const bool changed = !(value == arValue);
+    BSAutoLock<BSSpinLock> guard(DataLock);
+    const bool changed = !(OptionalValue == arValue);
     if (changed & changed) {
-        value = arValue;
+        OptionalValue = arValue;
         BroadcastEvent();
     }
     return changed;

@@ -275,39 +275,39 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern ObjectHandle hPlayer_2;
 
-struct SmartPtr;
-bool ResolveHandle(const unsigned *, SmartPtr &) throw();
-struct SmartPtr {
-  TESObjectREFR *p;
-  SmartPtr() throw() : p(0) {}
-  ~SmartPtr() throw() {
-    if (p)
-      p->DecRefCount();
+struct NiPointer_TESObjectREFR;
+bool ResolveHandle(const unsigned *, NiPointer_TESObjectREFR &) throw();
+struct NiPointer_TESObjectREFR {
+  TESObjectREFR *m_pObject;
+  NiPointer_TESObjectREFR() throw() : m_pObject(0) {}
+  ~NiPointer_TESObjectREFR() throw() {
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
   void Set(TESObjectREFR *value) throw() {
-    TESObjectREFR *old = p;
+    TESObjectREFR *old = m_pObject;
     if (old != value) {
       if (value)
         value->IncRefCount();
-      p = value;
+      m_pObject = value;
       if (old)
         old->DecRefCount();
     }
   }
 };
 
-inline bool ResolveHandle(const unsigned *ahHandle, SmartPtr &out) throw() {
+inline bool ResolveHandle(const unsigned *ahHandle, NiPointer_TESObjectREFR &out) throw() {
   if (*ahHandle) {
     unsigned index = *ahHandle & 0x1fffff;
     unsigned age = *ahHandle & 0x3e00000;
     HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
     out.Set(static_cast<TESObjectREFR *>(entry.object));
     if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-        (out.p->m_uiRefCount >> 11) != index)
+        (out.m_pObject->m_uiRefCount >> 11) != index)
       out.Set(0);
   } else
     out.Set(0);
-  return out.p != 0;
+  return out.m_pObject != 0;
 }
 
 template <class T, class M> class BSPointerHandleManagerInterface {
@@ -350,9 +350,9 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *package;
-  void *state;
-  BGSPackageDataList &Data() const { return *package->PackageData; }
+  BGSProcessParams *rParams;
+  void *rExecState;
+  BGSPackageDataList &Data() const { return *rParams->PackageData; }
 };
 class BGSProcedureBase {
 public:
@@ -374,17 +374,17 @@ public:
 // src: PC_PDB_2019 0x140017730
 ObjectHandle BGSProcedureRange::GetFollowTarget(BGSProcessContext &arContext) const {
   ObjectHandle result;
-  SmartPtr spleaderRef;
+  NiPointer_TESObjectREFR spleaderRef;
   TargetData *pTarget =
       static_cast<TargetData *>(Parameters.GetParam(11, arContext.Data()));
   if (pTarget) {
-    TargetContext targContext(arContext.package->actor, arContext.package->package);
+    TargetContext targContext(arContext.rParams->actor, arContext.rParams->package);
     ResolveHandle(pTarget->GetTarget(targContext).Raw(), spleaderRef);
-    while (!spleaderRef.p && pTarget->HasNextTarget()) {
+    while (!spleaderRef.m_pObject && pTarget->HasNextTarget()) {
       pTarget->NextTarget();
       ResolveHandle(pTarget->GetTarget(targContext).Raw(), spleaderRef);
     }
-    result = GetHandle(spleaderRef.p);
+    result = GetHandle(spleaderRef.m_pObject);
   } else {
     result = hPlayer_2;
   }
@@ -689,19 +689,19 @@ struct BSTScatterTableEntry {
 template <class E>
 class BSTScatterTableIterator {
 public:
-    BSTScatterTableIterator(E* apEntry, E* apLast) : entry(apEntry), last(apLast) {}
+    BSTScatterTableIterator(E* apEntry, E* apLast) : pCurr(apEntry), pEnd(apLast) {}
 
     BSTScatterTableIterator& operator++()
     {
         do {
-            ++entry;
-        } while (entry < last && entry->IsEmpty());
+            ++pCurr;
+        } while (pCurr < pEnd && pCurr->IsEmpty());
         return *this;
     }
-    bool operator!=(const BSTScatterTableIterator& other) const { return entry != other.entry; }
+    bool operator!=(const BSTScatterTableIterator& other) const { return pCurr != other.pCurr; }
 
-    E* entry;
-    E* last;
+    E* pCurr;
+    E* pEnd;
 };
 
 template <class K, class V>
@@ -733,15 +733,15 @@ public:
     iterator end() const { Entry* e = entries ? entries + size : 0; return iterator(e, e); }
     void GetAt(const iterator& aIter, K& aKey, V& aValue) const
     {
-        if (aIter.entry) {
-            aKey = aIter.entry->first;
-            aValue = aIter.entry->second;
+        if (aIter.pCurr) {
+            aKey = aIter.pCurr->first;
+            aValue = aIter.pCurr->second;
         }
     }
 
     __forceinline void RemoveAt(iterator& it)
     {
-        Entry* entry = it.entry;
+        Entry* entry = it.pCurr;
         Entry* next = entry;
         if (entry) {
             Entry* victim = entry->next;
@@ -765,10 +765,10 @@ public:
                 victim->next = 0;
                 ++free;
             }
-            while (!IsValidEntry(next, it.last))
+            while (!IsValidEntry(next, it.pEnd))
                 ++next;
         }
-        it.entry = next;
+        it.pCurr = next;
     }
 
     uint64_t unk00;
@@ -785,9 +785,9 @@ extern float AITimer_fTimer;   // the AI clock's current time
 
 class AITimeStamp {
 public:
-    float GetTimeLeft() const { return fTime - AITimer_fTimer; }
+    float GetTimeLeft() const { return fTimeStamp - AITimer_fTimer; }
 
-    float fTime;
+    float fTimeStamp;
 };
 
 
@@ -809,7 +809,7 @@ public:
 class BGSRangeFormationsSingleton;
 
 struct UpdateFollowersFunctor {
-    BGSRangeFormationsSingleton* pthis;
+    BGSRangeFormationsSingleton* __this;
     bool& bremoveLeader;
     bool& bremovedAny;
 
@@ -884,7 +884,7 @@ class Actor_14001a300;
 template <int ID, int Version>
 class BSUntypedPointerHandle_14001a300 {
 public:
-    uint32_t m_value;
+    uint32_t iBits;
 };
 
 class BSReadWriteLock_14001a300;
@@ -905,37 +905,37 @@ public:
 };
 
 
-struct BSTScatterTableEntry_14001a300 {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint32_t pad04;
-    RangeFollowerInfo* value;
-    BSTScatterTableEntry_14001a300* next;
+    RangeFollowerInfo* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct BSTHashMap_14001a300 {
+struct BSTHashMap {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t unk10;
-    uint32_t unk14;
-    BSTScatterTableEntry_14001a300* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
     uint32_t unk20;
     uint32_t unk24;
-    BSTScatterTableEntry_14001a300* entries;
+    BSTScatterTableEntry* pTable;
 
-    BSTScatterTableEntry_14001a300* Find(uint32_t hash, const uint32_t& key) const {
-        BSTScatterTableEntry_14001a300* result = nullptr;
-        if (entries) {
-            BSTScatterTableEntry_14001a300* entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next) {
+    BSTScatterTableEntry* Find(uint32_t hash, const uint32_t& key) const {
+        BSTScatterTableEntry* result = nullptr;
+        if (pTable) {
+            BSTScatterTableEntry* entry = &pTable[hash & (uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) {
+                    if (entry->Key == key) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         return result;
@@ -956,8 +956,8 @@ public:
 private:
     uint32_t m_base;
     BSReadWriteLock_14001a300 MapsLock;
-    BSTHashMap_14001a300 FollowerInfoMap;
-    BSTHashMap_14001a300 LeaderInfoMap;
+    BSTHashMap FollowerInfoMap;
+    BSTHashMap LeaderInfoMap;
 };
 
 RangeFollowerInfo* BGSRangeFormationsSingleton::BGSRangeFormationsSingleton_QFollowerInfo(BSUntypedPointerHandle_14001a300<21, 5>& ahFollower)
@@ -965,10 +965,10 @@ RangeFollowerInfo* BGSRangeFormationsSingleton::BGSRangeFormationsSingleton_QFol
     BSAutoReadLock_14001a300 guard(&MapsLock);
     uint32_t crc;
     RangeFollowerInfo* result = nullptr;
-    BSCRC32_GenerateCRC_2(crc, ahFollower.m_value, 0);
-    BSTScatterTableEntry_14001a300* entry = FollowerInfoMap.Find(crc, ahFollower.m_value);
+    BSCRC32_GenerateCRC_2(crc, ahFollower.iBits, 0);
+    BSTScatterTableEntry* entry = FollowerInfoMap.Find(crc, ahFollower.iBits);
     if (entry) {
-        result = entry->value;
+        result = entry->Value;
     }
     return result;
 }
@@ -1474,11 +1474,11 @@ public:
 
 class AITimeStamp {
 public:
-    AITimeStamp() : fTime(-FLT_MAX) {}
+    AITimeStamp() : fTimeStamp(-FLT_MAX) {}
 
     void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 
-    float fTime;
+    float fTimeStamp;
 };
 
 class RangeFollowerInfo {
@@ -1841,8 +1841,8 @@ namespace ns_TestLOS {
 // Havok query types: layouts as in the verified CalculateLOSInternal (0x1410b8e40)
 class hknpBodyId {
 public:
-  unsigned m_serialAndIndex;
-  hknpBodyId() : m_serialAndIndex(0x7fffffffu) {}
+  unsigned m_value;
+  hknpBodyId() : m_value(0x7fffffffu) {}
 };
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
@@ -1971,7 +1971,7 @@ bool TestLOS(const NiPoint3 &arStart, const NiPoint3 &arEnd, const CFilter &arCo
 // @f4 0x14001d380  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_BGSProcedureRange {
 struct BSFixedString {
-  const char *entry;
+  const char *pData;
   BSFixedString() { BSFixedString_ctor(); }
   BSFixedString(const BSFixedString &other) { BSFixedString_ctor_2(other); }
   ~BSFixedString() { BSFixedString_dtor(); }
@@ -1986,77 +1986,77 @@ struct BSFixedString {
   void BSFixedString_dtor();
 };
 typedef Setting *Value;
-struct TreeEntry {
-  BSFixedString key;
-  Value value;
-  TreeEntry &operator=(const TreeEntry &other) {
-    key = other.key;
-    value = other.value;
+struct SettingCollectionMap_Setting_Entry {
+  BSFixedString K;
+  Value pV;
+  SettingCollectionMap_Setting_Entry &operator=(const SettingCollectionMap_Setting_Entry &other) {
+    K = other.K;
+    pV = other.pV;
     return *this;
   }
-  TreeEntry() : key(), value(0) {}
-  TreeEntry(const TreeEntry &rhs) : key(rhs.key), value(rhs.value) {}
+  SettingCollectionMap_Setting_Entry() : K(), pV(0) {}
+  SettingCollectionMap_Setting_Entry(const SettingCollectionMap_Setting_Entry &rhs) : K(rhs.K), pV(rhs.pV) {}
 };
-struct Promotion;
-struct TreePage {
-  void putEntry(unsigned index, const Promotion &p);
-  TreeEntry records[4];
-  TreePage *children[5];
-  unsigned count;
+struct BSTBTreePolicy_EntryAccum;
+struct BSTBTreePolicy_Node {
+  void putEntry(unsigned index, const BSTBTreePolicy_EntryAccum &p);
+  SettingCollectionMap_Setting_Entry Entries[4];
+  BSTBTreePolicy_Node *pNodes[5];
+  unsigned uiUsedEntries;
 };
 struct Tree;
-struct Promotion {
-  TreeEntry entry;
-  TreePage *right;
-  Promotion() : right(0) {}
+struct BSTBTreePolicy_EntryAccum {
+  SettingCollectionMap_Setting_Entry Entry;
+  BSTBTreePolicy_Node *pNode;
+  BSTBTreePolicy_EntryAccum() : pNode(0) {}
 };
-struct InsertResult {
-  TreeEntry *record;
-  unsigned added;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+  SettingCollectionMap_Setting_Entry *rHandler;
+  unsigned uiUniqueKey;
 };
-extern void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Setting(Promotion *, TreePage *, unsigned);
-extern void BSTBTreePolicy_MoveToNode_Setting(TreePage *, unsigned, TreePage *, unsigned, unsigned);
-extern TreePage *BSTBTreePolicy_NewNode_Setting(Tree *);
-inline void TreePage::putEntry(unsigned index, const Promotion &p) {
-  new (records + index) TreeEntry(p.entry);
-  children[index + 1] = p.right;
+extern void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Setting(BSTBTreePolicy_EntryAccum *, BSTBTreePolicy_Node *, unsigned);
+extern void BSTBTreePolicy_MoveToNode_Setting(BSTBTreePolicy_Node *, unsigned, BSTBTreePolicy_Node *, unsigned, unsigned);
+extern BSTBTreePolicy_Node *BSTBTreePolicy_NewNode_Setting(Tree *);
+inline void BSTBTreePolicy_Node::putEntry(unsigned index, const BSTBTreePolicy_EntryAccum &p) {
+  new (Entries + index) SettingCollectionMap_Setting_Entry(p.Entry);
+  pNodes[index + 1] = p.pNode;
 }
-extern void BSTBTreePolicy_ShiftRight_Setting(TreePage *, unsigned, unsigned);
+extern void BSTBTreePolicy_ShiftRight_Setting(BSTBTreePolicy_Node *, unsigned, unsigned);
 // src: the key length, paired records, child array, and median split.
-bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, TreePage *apNode, unsigned &aruiHeightModified,
-                   Promotion &arAccum, const BSFixedString &arKey,
-                   const Value &arValue, InsertResult &arPreviousValue, bool abRequireUnique) {
+bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, BSTBTreePolicy_Node *apNode, unsigned &aruiHeightModified,
+                   BSTBTreePolicy_EntryAccum &arAccum, const BSFixedString &arKey,
+                   const Value &arValue, BSTBTreePolicy_PreviousValueInvokedDetect &arPreviousValue, bool abRequireUnique) {
   unsigned index = 0;
-  unsigned count = apNode->count;
+  unsigned count = apNode->uiUsedEntries;
   unsigned first = 0, last = count;
   if (count) {
     do {
       unsigned mid = (first + last) / 2;
       const char *incoming = arKey.QString();
-      if (incoming <= apNode->records[mid].key.QString())
+      if (incoming <= apNode->Entries[mid].K.QString())
         last = mid;
       else
         first = mid + 1;
     } while (first < last);
-    if (last < count && apNode->records[last].key.entry == arKey.entry) {
-      arPreviousValue.added = 0;
+    if (last < count && apNode->Entries[last].K.pData == arKey.pData) {
+      arPreviousValue.uiUniqueKey = 0;
       if (!abRequireUnique) {
-        apNode->records[last].value = arValue;
+        apNode->Entries[last].pV = arValue;
         return true;
       }
       return false;
     }
   }
-  TreePage *child = apNode->children[last];
-  Promotion accum;
+  BSTBTreePolicy_Node *child = apNode->pNodes[last];
+  BSTBTreePolicy_EntryAccum accum;
   bool success;
   if (child) {
     success =
         BSTBTreePolicy_InsertEntry_BGSProcedureRange(tree, child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
   } else {
     Value incoming = arValue;
-    accum.entry.key = arKey;
-    accum.entry.value = incoming;
+    accum.Entry.K = arKey;
+    accum.Entry.pV = incoming;
     aruiHeightModified = 1;
     success = true;
   }
@@ -2064,26 +2064,26 @@ bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, TreePage *apNode, 
     if (count < 4) {
       BSTBTreePolicy_ShiftRight_Setting(apNode, last, count);
       apNode->putEntry(last, accum);
-      apNode->count = count + 1;
+      apNode->uiUsedEntries = count + 1;
       aruiHeightModified = 0;
     } else {
-      TreePage *right = BSTBTreePolicy_NewNode_Setting(tree);
+      BSTBTreePolicy_Node *right = BSTBTreePolicy_NewNode_Setting(tree);
       if (last < 2) {
         BSTBTreePolicy_EntryAccum_AdoptNodeEntry_Setting(&arAccum, apNode, 1);
         unsigned move = 1 - last;
         if (move) {
-          size_t bytes = move * sizeof(TreeEntry);
-          memmove_s(apNode->records + last + 1, bytes, apNode->records + last,
+          size_t bytes = move * sizeof(SettingCollectionMap_Setting_Entry);
+          memmove_s(apNode->Entries + last + 1, bytes, apNode->Entries + last,
                     bytes);
-          bytes = move * sizeof(TreePage *);
-          memmove_s(apNode->children + 2 + last, bytes, apNode->children + 1 + last,
+          bytes = move * sizeof(BSTBTreePolicy_Node *);
+          memmove_s(apNode->pNodes + 2 + last, bytes, apNode->pNodes + 1 + last,
                     bytes);
         }
         apNode->putEntry(last, accum);
-        memcpy_s(right->records, 2 * sizeof(TreeEntry), apNode->records + 2,
-                 2 * sizeof(TreeEntry));
-        memcpy_s(right->children + 1, 2 * sizeof(TreePage *),
-                 apNode->children + 3, 2 * sizeof(TreePage *));
+        memcpy_s(right->Entries, 2 * sizeof(SettingCollectionMap_Setting_Entry), apNode->Entries + 2,
+                 2 * sizeof(SettingCollectionMap_Setting_Entry));
+        memcpy_s(right->pNodes + 1, 2 * sizeof(BSTBTreePolicy_Node *),
+                 apNode->pNodes + 3, 2 * sizeof(BSTBTreePolicy_Node *));
       } else {
         unsigned distance = last - 2;
         if (distance) {
@@ -2096,10 +2096,10 @@ bool BSTBTreePolicy_InsertEntry_BGSProcedureRange(Tree *tree, TreePage *apNode, 
         if (index < 2)
           BSTBTreePolicy_MoveToNode_Setting(right, index, apNode, 2 + index, 2 - index);
       }
-      apNode->count = 2;
-      right->count = 2;
-      right->children[0] = arAccum.right;
-      arAccum.right = right;
+      apNode->uiUsedEntries = 2;
+      right->uiUsedEntries = 2;
+      right->pNodes[0] = arAccum.pNode;
+      arAccum.pNode = right;
     }
     success = true;
   }
@@ -2114,7 +2114,7 @@ extern BSFixedString* BSFixedString_ctor(BSFixedString*);
 extern BSFixedString* BSFixedString_ctor_2(BSFixedString*, const BSFixedString&);
 extern void BSFixedString_dtor(BSFixedString*);
 class BSFixedString {
-    const char* data;
+    const char* pData;
 public:
     BSFixedString() { BSFixedString_ctor(this); }
     BSFixedString(const BSFixedString& key) { BSFixedString_ctor_2(this, key); }
@@ -2262,7 +2262,7 @@ public:
     bool HasExtra(uint8_t acType) const;
     bool RemoveExtra(uint8_t acType);
 
-    uint32_t refCount;
+    uint32_t uiRefCount;
     BaseExtraList ExtraData;
     mutable BSReadWriteLock ExtraRWLock;
 };
@@ -2281,8 +2281,8 @@ namespace ns_TESObjectREFR_HasInteraction {
 
 struct ExtraDataList {
     uint64_t refCount;
-    BaseExtraList baseExtraList;
-    BSReadWriteLock extraRWLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
@@ -2317,7 +2317,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -2337,16 +2337,16 @@ public:
     uint64_t unkE8;
     uint64_t pLoadedData;
     uint64_t pInventoryList;
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 
     // src: reasoned (acquires ExtraDataList read lock and checks BaseExtraList presence bitfield for type 0xA9)
     bool HasExtraDataA9();
 };
 
 bool TESObjectREFR::HasExtraDataA9() {
-    ExtraDataList* list = this->extraList;
-    BSAutoReadLock lock(&list->extraRWLock);
-    return BaseExtraList_HasExtra(&list->baseExtraList, EXTRA_ACTOR_INTERACTION);
+    ExtraDataList* list = this->spExtraList;
+    BSAutoReadLock lock(&list->ExtraRWLock);
+    return BaseExtraList_HasExtra(&list->ExtraData, EXTRA_ACTOR_INTERACTION);
 }
 }   // namespace ns_TESObjectREFR_HasInteraction
 
@@ -2364,13 +2364,13 @@ struct ScopedMemoryContext
 
 struct Item;
 
-struct ListNode
+struct BSSimpleList_Setting_ptr
 {
-    Item* item;
-    ListNode* next;
+    Item* m_item;
+    BSSimpleList_Setting_ptr* m_pkNext;
 };
 
-class Collection
+class SettingCollectionList_Setting
 {
 public:
     virtual void v0();
@@ -2382,22 +2382,22 @@ public:
     bool SettingCollectionList_Setting_ReadSettings();
 
     char pad08[0x110 - 0x8];
-    void* items;                // 0x110
-    ListNode list;    // 0x118
+    void* pHandle;                // 0x110
+    BSSimpleList_Setting_ptr SettingsA;    // 0x118
 };
 
-bool Collection::SettingCollectionList_Setting_ReadSettings()
+bool SettingCollectionList_Setting::SettingCollectionList_Setting_ReadSettings()
 {
     ScopedMemoryContext scope(0x63);
-    bool bres = items != 0;
+    bool bres = pHandle != 0;
     if (bres)
     {
-        ListNode* node = &list;
+        BSSimpleList_Setting_ptr* node = &SettingsA;
         while (node)
         {
-            if (node->item)
-                bres &= Validate(node->item);
-            node = node->next;
+            if (node->m_item)
+                bres &= Validate(node->m_item);
+            node = node->m_pkNext;
         }
     }
     return bres;
@@ -2413,43 +2413,43 @@ public:
     BSFixedString(const BSFixedString& other);
 
 private:
-    const char* m_data;
+    const char* pData;
 };
 
 // One 16-byte array slot: string + pointer.
-struct Slot
+struct SettingCollectionMap_Setting_Entry
 {
-    BSFixedString name; // +0x00
-    void* field08;      // +0x08
+    BSFixedString K; // +0x00
+    void* pV;      // +0x08
 };
 
 // Source element: string + two pointers.
-struct Element
+struct BSTBTreePolicy_EntryAccum
 {
-    BSFixedString name; // +0x00
-    void* field08;      // +0x08
-    void* field10;      // +0x10
+    BSFixedString Entry_K; // +0x00
+    void* Entry_pV;      // +0x08
+    void* pNode;      // +0x10
 };
 
 // Container: 16-byte slots at +0, parallel pointer array at +0x40
 // (addressed one past the index, as in the original).
-struct LocalContainer
+struct BSTBTreePolicy_Node
 {
-    Slot slots[4]; // +0x00..+0x3f
-    void* parallel[5];       // +0x40
+    SettingCollectionMap_Setting_Entry Entries[4]; // +0x00..+0x3f
+    void* pNodes[5];       // +0x40
 };
 
-void BSTBTreePolicy_Node_SetFromAccum_Setting(LocalContainer* self, unsigned int auiIndex,
-                   const Element* arAccum)
+void BSTBTreePolicy_Node_SetFromAccum_Setting(BSTBTreePolicy_Node* self, unsigned int auiIndex,
+                   const BSTBTreePolicy_EntryAccum* arAccum)
 {
-    if (&self->slots[auiIndex] != 0)
+    if (&self->Entries[auiIndex] != 0)
     {
-        Slot* slot = &self->slots[auiIndex];
-        new (&slot->name) BSFixedString(arAccum->name);
-        slot->field08 = arAccum->field08;
+        SettingCollectionMap_Setting_Entry* slot = &self->Entries[auiIndex];
+        new (&slot->K) BSFixedString(arAccum->Entry_K);
+        slot->pV = arAccum->Entry_pV;
     }
 
-    self->parallel[auiIndex + 1] = arAccum->field10;
+    self->pNodes[auiIndex + 1] = arAccum->pNode;
 }
 }   // namespace ns_BSTBTreePolicy_Node_SetFromAccum_Setting
 

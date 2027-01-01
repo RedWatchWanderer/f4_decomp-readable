@@ -106,7 +106,7 @@ void hkArrayUtil_reserveMore(void* alloc, void* array, int sizeElem);
 // hkString::memCpy
 void hkString_memCpy(void* dst, const void* src, int n);
 
-struct hkArrayCharPtr {
+struct hkArray_unsigned_char_ptr {
     char** m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -123,42 +123,42 @@ class hkMemoryTrack {
 public:
     void write(const void* data, int numBytes);
 
-    int m_numBytesPerBlock;
-    int m_numBytesLastBlock;
+    int m_numBytesPerSector;
+    int m_numBytesLastSector;
     uint64_t unk08;
-    hkArrayCharPtr m_blocks;
+    hkArray_unsigned_char_ptr m_sectors;
 };
 
 // src: PC_PDB_2019 0x1418e2bf0
 void hkMemoryTrack::write(const void* data, int numBytes)
 {
     const char* cur = static_cast<const char*>(data);
-    int bufIndex = m_blocks.m_size - 1;
+    int bufIndex = m_sectors.m_size - 1;
     while (numBytes > 0)
     {
-        int blockSize = m_numBytesPerBlock;
-        int space = blockSize - m_numBytesLastBlock;
+        int blockSize = m_numBytesPerSector;
+        int space = blockSize - m_numBytesLastSector;
         if (space == 0)
         {
             LocalHkMemoryRouter* router = static_cast<LocalHkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
             char* block = static_cast<char*>(router->m_heap->blockAlloc(blockSize));
-            m_blocks.pushBack(block);
-            space = m_numBytesPerBlock;
-            m_numBytesLastBlock = 0;
+            m_sectors.pushBack(block);
+            space = m_numBytesPerSector;
+            m_numBytesLastSector = 0;
             bufIndex++;
         }
-        char* dst = m_blocks.m_data[bufIndex] + m_numBytesLastBlock;
+        char* dst = m_sectors.m_data[bufIndex] + m_numBytesLastSector;
         if (numBytes > space)
         {
             hkString_memCpy(dst, cur, space);
             numBytes -= space;
             cur += space;
-            m_numBytesLastBlock = m_numBytesPerBlock;
+            m_numBytesLastSector = m_numBytesPerSector;
         }
         else
         {
             hkString_memCpy(dst, cur, numBytes);
-            m_numBytesLastBlock += numBytes;
+            m_numBytesLastSector += numBytes;
             break;
         }
     }
@@ -239,8 +239,8 @@ public:
     void clear();
     void appendByMove(hkMemoryTrack* other);
 
-    int m_sectorSize;
-    int m_curOffset;
+    int m_numBytesPerSector;
+    int m_numBytesLastSector;
     void* m_unk08;
     hkArray<void*> m_sectors;
 };
@@ -249,15 +249,15 @@ void hkMemoryTrack::appendByMove(hkMemoryTrack* other) {
     int numSectors = other->m_sectors.m_size;
     for (int i = 0; i < numSectors - 1; ++i) {
         void* sec = other->m_sectors.m_data[i];
-        write(sec, other->m_sectorSize);
-        int sectorSize = other->m_sectorSize;
+        write(sec, other->m_numBytesPerSector);
+        int sectorSize = other->m_numBytesPerSector;
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ((hkMemoryAllocator*)tls[11])->blockFree(sec, sectorSize);
     }
     if (numSectors != 0) {
         void* lastSec = other->m_sectors.m_data[numSectors - 1];
-        write(lastSec, other->m_curOffset);
-        int sectorSize = other->m_sectorSize;
+        write(lastSec, other->m_numBytesLastSector);
+        int sectorSize = other->m_numBytesPerSector;
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         ((hkMemoryAllocator*)tls[11])->blockFree(lastSec, sectorSize);
     }
@@ -446,25 +446,25 @@ public:
 
     int getSize() const
     {
-        return (m_numUnloadedSectors - 1 + m_sectors.getSize()) * m_sectorSize + m_lastSectorSize;
+        return (m_numSectorsUnloaded - 1 + m_sectors.getSize()) * m_numBytesPerSector + m_numBytesLastSector;
     }
 
     int getAvailable() const
     {
-        return getSize() - m_readOffset;
+        return getSize() - m_numBytesRead;
     }
 
     int getReadOffset() const
     {
-        return m_readOffset;
+        return m_numBytesRead;
     }
 
 private:
     // src: reasoned from the track size and read position
-    int m_sectorSize;
-    int m_lastSectorSize;
-    int m_readOffset;
-    int m_numUnloadedSectors;
+    int m_numBytesPerSector;
+    int m_numBytesLastSector;
+    int m_numBytesRead;
+    int m_numSectorsUnloaded;
     hkArray<unsigned char*> m_sectors;
 };
 
@@ -531,11 +531,11 @@ int Obj::hkMemoryTrackStreamReader_skip()
 // @f4 0x1418e31a0  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.cpp:152
 namespace ns_hkArrayStreamWriter_clear {
 
-struct ByteBuffer
+struct hkArrayBase_char
 {
-    uint8_t* data;
-    uint32_t length;
-    uint32_t capacity;
+    uint8_t* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct Slot
@@ -547,31 +547,31 @@ struct hkArrayStreamWriter
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
-    ByteBuffer* buffer;
-    void* key;
-    uint32_t unk20;
+    hkArrayBase_char* m_arr;
+    void* m_allocator;
+    uint32_t m_offset;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 void hkArrayStreamWriter_clear(hkArrayStreamWriter* owner)
 {
-    owner->buffer->length = 0;
-    owner->unk20 = 0;
+    owner->m_arr->m_size = 0;
+    owner->m_offset = 0;
 
-    int wanted = owner->buffer->length + 1;
-    int count = owner->buffer->capacity & 0x3fffffff;
+    int wanted = owner->m_arr->m_size + 1;
+    int count = owner->m_arr->m_capacityAndFlags & 0x3fffffff;
     if (count < wanted)
     {
         int doubled = count * 2;
         if (wanted < doubled)
             wanted = doubled;
         Slot slot;
-        hkArrayUtil_reserve((HashSlot*)&slot, owner->key, (HashTable*)owner->buffer, wanted, 1);
+        hkArrayUtil_reserve((HashSlot*)&slot, owner->m_allocator, (HashTable*)owner->m_arr, wanted, 1);
     }
 
-    owner->buffer->data[(int64_t)(int32_t)owner->buffer->length] = 0;
+    owner->m_arr->m_data[(int64_t)(int32_t)owner->m_arr->m_size] = 0;
 }
 }   // namespace ns_hkArrayStreamWriter_clear
 
@@ -579,7 +579,7 @@ void hkArrayStreamWriter_clear(hkArrayStreamWriter* owner)
 namespace ns_hkArrayStreamWriter_write {
 struct hkMemoryAllocator;
 
-struct hkArrayBaseChar
+struct hkArrayBase_char
 {
     char* m_data;
     int m_size;
@@ -601,7 +601,7 @@ public:
     virtual int write(void const* mem, int size);
 
     uint8_t pad8[0x8];
-    hkArrayBaseChar* m_arr;
+    hkArrayBase_char* m_arr;
     hkMemoryAllocator* m_allocator;
     int m_offset;
     int m_ownerShip;
@@ -610,7 +610,7 @@ public:
 // src: PC_PDB_2019 0x1418e3210
 int hkArrayStreamWriter::write(void const* mem, int size)
 {
-    hkArrayBaseChar* arr = m_arr;
+    hkArrayBase_char* arr = m_arr;
     int oldSize = arr->m_size;
     int available = oldSize - m_offset;
     int newSize;
@@ -898,13 +898,13 @@ template struct hkArray<Elem>;
 namespace ns_hkMemoryTrackStreamReader_isOk {
 
 struct hkMemoryTrack {
-    int m_scale;
-    int m_bias;
+    int m_numBytesPerSector;
+    int m_numBytesLastSector;
     int m_reserved08;
-    int m_count;
+    int m_numSectorsUnloaded;
     int m_reserved10;
     int m_reserved14;
-    int m_extent;
+    int m_sectors_m_size;
 };
 
 
@@ -925,7 +925,7 @@ public:
 // src: PC_PDB_2019 0x1418e3780
 hkBool hkMemoryTrackStreamReader::isOk() const {
     const hkMemoryTrack* track = m_track;
-    int end = (track->m_count - 1 + track->m_extent) * track->m_scale + track->m_bias;
+    int end = (track->m_numSectorsUnloaded - 1 + track->m_sectors_m_size) * track->m_numBytesPerSector + track->m_numBytesLastSector;
     return hkBool(end > m_overflowOffset);
 }
 }   // namespace ns_hkMemoryTrackStreamReader_isOk

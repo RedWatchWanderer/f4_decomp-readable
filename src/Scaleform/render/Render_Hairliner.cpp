@@ -20,29 +20,29 @@ namespace ns_Scaleform_Alg_LowerBoundSliced_Hairliner {
 // A 12-byte element.
 struct FanEdgeType
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t node1;
+    uint32_t node2;
+    uint32_t slope;
 };
 
 // A deque-style container: blocks of 16 elements reached through a block map.
-struct Deque
+struct Scaleform_Render_ArrayPaged
 {
     uint8_t             unk00[0x20];
-    FanEdgeType** map; // 0x20
+    FanEdgeType** Pages; // 0x20
 };
 
 typedef bool (*Less)(const FanEdgeType* element, uint32_t key);
 
 // lower_bound: the first position in [first, last) whose element is not less than the key.
-int64_t Scaleform_Alg_LowerBoundSliced_Hairliner(Deque* arr, int64_t start, int64_t end, const uint32_t* val, Less less)
+int64_t Scaleform_Alg_LowerBoundSliced_Hairliner(Scaleform_Render_ArrayPaged* arr, int64_t start, int64_t end, const uint32_t* val, Less less)
 {
     int64_t count = end - start;
     while (count > 0)
     {
         int64_t half = count >> 1;
         int64_t middle = start + half;
-        if (less(&arr->map[static_cast<uint64_t>(middle) >> 4][middle & 0xF], *val))
+        if (less(&arr->Pages[static_cast<uint64_t>(middle) >> 4][middle & 0xF], *val))
         {
             start = middle + 1;
             count -= half + 1;
@@ -85,9 +85,9 @@ struct HorizontalEdgeType
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
+    uint32_t y;
+    uint32_t lv;
+    uint32_t rv;
 };
 
 // Swaps the two values.
@@ -129,21 +129,21 @@ extern const uint8_t Scaleform_Render_Hairliner_vftable[];
 // A list that keeps the allocator it was created with.
 struct List
 {
-    void* allocator;   // 0x00
-    void* unk08;       // 0x08
-    uint64_t unk10;    // 0x10
-    uint64_t unk18;    // 0x18
-    uint64_t unk20;    // 0x20
+    void* pHeap;   // 0x00
+    void* Size;       // 0x08
+    uint64_t NumPages;    // 0x10
+    uint64_t MaxPages;    // 0x18
+    uint64_t Pages;    // 0x20
 };
 
 // Gives a list its allocator and empties it.
 static inline void InitList(List& list, void* allocator)
 {
-    list.allocator = allocator;
-    list.unk08 = 0;
-    list.unk10 = 0;
-    list.unk18 = 0;
-    list.unk20 = 0;
+    list.pHeap = allocator;
+    list.Size = 0;
+    list.NumPages = 0;
+    list.MaxPages = 0;
+    list.Pages = 0;
 }
 
 // The object this function sets up: an allocator, two tuning values, fifteen lists that keep the allocator and a
@@ -151,48 +151,48 @@ static inline void InitList(List& list, void* allocator)
 struct Hairliner
 {
     const void* vtable;          // 0x000
-    void* allocator;             // 0x008
-    uint32_t unk010;             // 0x010
-    float unk014;                // 0x014
-    float unk018;                // 0x018
-    List unk020;       // 0x020
-    List unk048;       // 0x048
-    List unk070;       // 0x070
-    List unk098;       // 0x098
-    uint32_t unk0c0;             // 0x0c0
-    List unk0c8;       // 0x0c8
-    List unk0f0;       // 0x0f0
-    List unk118;       // 0x118
-    List unk140;       // 0x140
-    List unk168;       // 0x168
+    void* pHeap;             // 0x008
+    uint32_t Epsilon;             // 0x010
+    float IntersectionEpsilon;                // 0x014
+    float Width;                // 0x018
+    List Paths;       // 0x020
+    List SrcVertices;       // 0x048
+    List OutVertices;       // 0x070
+    List Triangles;       // 0x098
+    uint32_t LastVertex;             // 0x0c0
+    List SrcEdges;       // 0x0c8
+    List MonoChains;       // 0x0f0
+    List MonoChainsSorted;       // 0x118
+    List Scanbeams;       // 0x140
+    List HorizontalEdges;       // 0x168
     uint64_t unk190;             // 0x190
     float unk198[6];             // 0x198: a range, minimum and maximum
-    List unk1b0;       // 0x1b0
-    List unk1d8;       // 0x1d8
-    List unk200;       // 0x200
-    List unk228;       // 0x228
-    List unk250;       // 0x250
-    List unk278;       // 0x278
+    List ActiveChains;       // 0x1b0
+    List ChainsAtBottom;       // 0x1d8
+    List ValidChains;       // 0x200
+    List Intersections;       // 0x228
+    List ContourNodes;       // 0x250
+    List FanEdges;       // 0x278
 };
 
 // Sets up the object with the given allocator.
 Hairliner* Scaleform_Render_Hairliner_ctor(Hairliner* self, void* heap)
 {
-    self->allocator = heap;
-    self->unk014 = 0.01f;
-    self->unk018 = 0.5f;
+    self->pHeap = heap;
+    self->IntersectionEpsilon = 0.01f;
+    self->Width = 0.5f;
     self->vtable = Scaleform_Render_Hairliner_vftable;
-    self->unk010 = 0;
-    InitList(self->unk020, heap);
-    InitList(self->unk048, heap);
-    InitList(self->unk070, heap);
-    InitList(self->unk098, heap);
-    self->unk0c0 = 0;
-    InitList(self->unk0c8, heap);
-    InitList(self->unk0f0, heap);
-    InitList(self->unk118, heap);
-    InitList(self->unk140, heap);
-    InitList(self->unk168, heap);
+    self->Epsilon = 0;
+    InitList(self->Paths, heap);
+    InitList(self->SrcVertices, heap);
+    InitList(self->OutVertices, heap);
+    InitList(self->Triangles, heap);
+    self->LastVertex = 0;
+    InitList(self->SrcEdges, heap);
+    InitList(self->MonoChains, heap);
+    InitList(self->MonoChainsSorted, heap);
+    InitList(self->Scanbeams, heap);
+    InitList(self->HorizontalEdges, heap);
     self->unk190 = 0;
     self->unk198[0] = -1.0e30f;
     self->unk198[1] = -1.0e30f;
@@ -200,12 +200,12 @@ Hairliner* Scaleform_Render_Hairliner_ctor(Hairliner* self, void* heap)
     self->unk198[3] = 1.0e30f;
     self->unk198[4] = -1.0e30f;
     self->unk198[5] = -1.0e30f;
-    InitList(self->unk1b0, heap);
-    InitList(self->unk1d8, heap);
-    InitList(self->unk200, heap);
-    InitList(self->unk228, heap);
-    InitList(self->unk250, heap);
-    InitList(self->unk278, heap);
+    InitList(self->ActiveChains, heap);
+    InitList(self->ChainsAtBottom, heap);
+    InitList(self->ValidChains, heap);
+    InitList(self->Intersections, heap);
+    InitList(self->ContourNodes, heap);
+    InitList(self->FanEdges, heap);
     return self;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_ctor
@@ -218,17 +218,17 @@ struct Entry {
 };
 
 // Entries stored in pages of 16, the page table at +0x20.  src: reasoned name
-struct PagedArray {
+struct Scaleform_Render_ArrayPaged {
     char unknown000[0x20];
-    Entry** pages;
+    Entry** Pages;
 
     Entry* Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner(uint64_t index) const;
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner(uint64_t i) const
+Entry* Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner(uint64_t i) const
 {
-    return &pages[i >> 4][i & 15];
+    return &Pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner
 
@@ -240,17 +240,17 @@ struct Entry {
 };
 
 // Entries stored in pages of 16, the page table at +0x20.  src: reasoned name
-struct PagedArray {
+struct Scaleform_Render_ArrayPaged {
     char unknown000[0x20];
-    Entry** pages;
+    Entry** Pages;
 
     Entry* Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner_2(uint64_t index) const;
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner_2(uint64_t i) const
+Entry* Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner_2(uint64_t i) const
 {
-    return &pages[i >> 4][i & 15];
+    return &Pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_MonoChainType_8_Render_Hairliner_2
 
@@ -262,17 +262,17 @@ struct Entry {
 };
 
 // Entries stored in pages of 16, the page table at +0x20.  src: reasoned name
-struct PagedArray {
+struct Scaleform_Render_ArrayPaged {
     char unknown000[0x20];
-    Entry** pages;
+    Entry** Pages;
 
     Entry* Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner(uint64_t index) const;
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner(uint64_t i) const
+Entry* Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner(uint64_t i) const
 {
-    return &pages[i >> 4][i & 15];
+    return &Pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner
 
@@ -284,17 +284,17 @@ struct Entry {
 };
 
 // Entries stored in pages of 16, the page table at +0x20.  src: reasoned name
-struct PagedArray {
+struct Scaleform_Render_ArrayPaged {
     char unknown000[0x20];
-    Entry** pages;
+    Entry** Pages;
 
     Entry* Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner_2(uint64_t index) const;
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner_2(uint64_t i) const
+Entry* Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner_2(uint64_t i) const
 {
-    return &pages[i >> 4][i & 15];
+    return &Pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_FanEdgeType_16_Render_Hairliner_2
 
@@ -312,17 +312,17 @@ struct Entry {
 };
 
 // Entries stored in pages of 16, the page table at +0x20.  src: reasoned name
-struct PagedArray {
+struct Scaleform_Render_ArrayPaged {
     char unknown000[0x20];
-    Entry** pages;
+    Entry** Pages;
 
     Entry* Scaleform_Render_ArrayPaged_operator_index_Hairliner_IntersectionType(uint64_t index) const;
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_IntersectionType(uint64_t i) const
+Entry* Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_operator_index_Hairliner_IntersectionType(uint64_t i) const
 {
-    return &pages[i >> 4][i & 15];
+    return &Pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_IntersectionType
 
@@ -347,17 +347,17 @@ struct Entry {
 };
 
 // Entries stored in pages of 16, the page table at +0x20.  src: reasoned name
-struct PagedArray {
+struct Scaleform_Render_ArrayPaged {
     char unknown000[0x20];
-    Entry** pages;
+    Entry** Pages;
 
     Entry* Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner(uint64_t index) const;
 };
 
 // The entry at the index.
-Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner(uint64_t i) const
+Entry* Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner(uint64_t i) const
 {
-    return &pages[i >> 4][i & 15];
+    return &Pages[i >> 4][i & 15];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner
 
@@ -365,9 +365,9 @@ Entry* PagedArray::Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVerte
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner_2 {
 struct Entry12
 {
-	int iA;
-	int iB;
-	int iC;
+	int x;
+	int y;
+	int alpha;
 };
 
 Entry12* Scaleform_Render_ArrayPaged_operator_index_Hairliner_OutVertexType_16_Render_Hairliner_2(char* apThis, unsigned __int64 i)
@@ -394,12 +394,12 @@ struct Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType_Array
     Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType_Item* Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType(uint64_t index);
 
     uint8_t               unk00[0x20];
-    Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType_Item** pages; // 0x20
+    Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType_Item** Pages; // 0x20
 };
 
 Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType_Item* Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType_Array::Scaleform_Render_ArrayPaged_operator_index_SrcEdgeType(uint64_t index)
 {
-    return &pages[index >> 4][index & 0xf];
+    return &Pages[index >> 4][index & 0xf];
 }
 
 // @f4 0x142390050  Scaleform/render/render_containers.h:230
@@ -540,17 +540,17 @@ struct BoundsTableEntry {
 
 struct BoundsTable {
     void* vtable;
-    void* owner;
+    void* pHeap;
     char pad10[0x10];
     BoundsTableEntry entriesA[4];
-    int unkC0;
+    int LastVertex;
     BoundsTableEntry entriesB[5];
     void* unk190;
     char pad198[0x8];
-    float minX;
-    float minY;
-    float maxX;
-    float maxY;
+    float MinX;
+    float MinY;
+    float MaxX;
+    float MaxY;
     BoundsTableEntry entriesC[6];
 };
 
@@ -560,7 +560,7 @@ void Scaleform_Render_Hairliner_Clear(BoundsTable* set)
     for (int i = 0; i < 4; ++i) {
         set->entriesA[i].Reset();
     }
-    set->unkC0 = 0;
+    set->LastVertex = 0;
     for (int i = 0; i < 5; ++i) {
         set->entriesB[i].Reset();
     }
@@ -568,11 +568,11 @@ void Scaleform_Render_Hairliner_Clear(BoundsTable* set)
     for (int i = 0; i < 6; ++i) {
         set->entriesC[i].Reset();
     }
-    set->minX = 1e30f;
-    set->minY = 1e30f;
-    set->maxX = -1e30f;
-    set->maxY = -1e30f;
-    Scaleform_Render_LinearHeap_ClearAndRelease(set->owner);
+    set->MinX = 1e30f;
+    set->MinY = 1e30f;
+    set->MaxX = -1e30f;
+    set->MaxY = -1e30f;
+    Scaleform_Render_LinearHeap_ClearAndRelease(set->pHeap);
 }
 
 // @f4 0x1423903f0  Scaleform/render/render_containers.h:199
@@ -737,45 +737,45 @@ void StandInClass::Scaleform_Render_ArrayPaged_ClearAndRelease_TriangleType()
 
 // @f4 0x142390530  Scaleform/render/Render_Hairliner.cpp:209
 namespace ns_Scaleform_Render_Hairliner_ClosePath {
-struct RingDeque;
-void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(RingDeque* self, uint64_t block);
+struct Scaleform_Render_ArrayPaged;
+void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(Scaleform_Render_ArrayPaged* self, uint64_t block);
 
-struct RingDeque
+struct Scaleform_Render_ArrayPaged
 {
     const uint64_t& At(uint64_t index) const
     {
-        return map[index >> 4][index & 0xf];
+        return Pages[index >> 4][index & 0xf];
     }
 
     void PushBack(const uint64_t& value)
     {
-        uint64_t block = size >> 4;
-        if (block >= blockCount)
+        uint64_t block = Size >> 4;
+        if (block >= NumPages)
             Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(this, block);
-        map[block][size & 0xf] = value;
-        ++size;
+        Pages[block][Size & 0xf] = value;
+        ++Size;
     }
 
     void* pad00;
-    uint64_t size;              // 0x08
-    uint64_t blockCount;        // 0x10
+    uint64_t Size;              // 0x08
+    uint64_t NumPages;        // 0x10
     void* pad18;
-    uint64_t** map;             // 0x20
+    uint64_t** Pages;             // 0x20
 };
 
 struct Hairliner
 {
     char pad00[0x48];
-    RingDeque entries;    // 0x48
+    Scaleform_Render_ArrayPaged SrcVertices;    // 0x48
     char pad70[0xc0 - 0x70];
-    uint32_t readIndex;             // 0xc0
+    uint32_t LastVertex;             // 0xc0
 
     void Scaleform_Render_Hairliner_ClosePath();
 };
 
 void Hairliner::Scaleform_Render_Hairliner_ClosePath()
 {
-    entries.PushBack(entries.At(readIndex));
+    SrcVertices.PushBack(SrcVertices.At(LastVertex));
 }
 }   // namespace ns_Scaleform_Render_Hairliner_ClosePath
 
@@ -926,8 +926,8 @@ void Hairliner::FinalizePath(unsigned, unsigned, bool, bool)
 // @f4 0x142390670  Scaleform/render/Render_Hairliner.h:137
 struct Scaleform_Render_Hairliner_GetLastX_Entry
 {
-    float    value;
-    uint32_t unk04;
+    float    x;
+    uint32_t y;
 };
 
 // Reasoned: a deque of 16-entry blocks; the value of the last entry.
@@ -936,22 +936,22 @@ struct Scaleform_Render_Hairliner_GetLastX_Deque
     float Scaleform_Render_Hairliner_GetLastX() const;
 
     uint8_t          unk00[0x50];
-    uint64_t         count; // 0x50
+    uint64_t         SrcVertices_Size; // 0x50
     uint8_t          unkPad[0x10];
-    Scaleform_Render_Hairliner_GetLastX_Entry**   map;   // 0x68
+    Scaleform_Render_Hairliner_GetLastX_Entry**   SrcVertices_Pages;   // 0x68
 };
 
 float Scaleform_Render_Hairliner_GetLastX_Deque::Scaleform_Render_Hairliner_GetLastX() const
 {
-    uint64_t i = count - 1;
-    return map[i >> 4][i & 0xf].value;
+    uint64_t i = SrcVertices_Size - 1;
+    return SrcVertices_Pages[i >> 4][i & 0xf].x;
 }
 
 // @f4 0x1423906a0  Scaleform/render/Render_Hairliner.h:138
 struct Scaleform_Render_Hairliner_GetLastY_Entry
 {
-    float    first;
-    float    value;
+    float    x;
+    float    y;
 };
 
 // Reasoned: a deque of 16-entry blocks; the value of the last entry.
@@ -960,30 +960,30 @@ struct Scaleform_Render_Hairliner_GetLastY_Deque
     float Scaleform_Render_Hairliner_GetLastY() const;
 
     uint8_t          unk00[0x50];
-    uint64_t         count; // 0x50
+    uint64_t         SrcVertices_Size; // 0x50
     uint8_t          unkPad[0x10];
-    Scaleform_Render_Hairliner_GetLastY_Entry**   map;   // 0x68
+    Scaleform_Render_Hairliner_GetLastY_Entry**   SrcVertices_Pages;   // 0x68
 };
 
 float Scaleform_Render_Hairliner_GetLastY_Deque::Scaleform_Render_Hairliner_GetLastY() const
 {
-    uint64_t i = count - 1;
-    return map[i >> 4][i & 0xf].value;
+    uint64_t i = SrcVertices_Size - 1;
+    return SrcVertices_Pages[i >> 4][i & 0xf].y;
 }
 
 // @f4 0x1423906d0  Scaleform/render/Render_Hairliner.cpp:1202
 namespace ns_Scaleform_Render_Hairliner_GetMesh {
-struct Arg2;
+struct Scaleform_Render_TessMesh;
 struct Object;
 
 #pragma pack(push, 1)
-struct Arg2
+struct Scaleform_Render_TessMesh
 {
-	unsigned int u0;
+	unsigned int MeshIdx;
 	unsigned __int64 u4;
 	unsigned __int64 uc;
-	unsigned int u14;
-	unsigned int u18;
+	unsigned int StartVertex;
+	unsigned int VertexCount;
 };
 #pragma pack(pop)
 
@@ -993,14 +993,14 @@ struct Object
 	unsigned int u78;
 };
 
-void Scaleform_Render_Hairliner_GetMesh(Object* apThis, void*, Arg2* mesh)
+void Scaleform_Render_Hairliner_GetMesh(Object* apThis, void*, Scaleform_Render_TessMesh* mesh)
 {
 	mesh->u4 = 1;
-	mesh->u0 = 0;
+	mesh->MeshIdx = 0;
 	mesh->uc = 0;
-	mesh->u14 = 0;
+	mesh->StartVertex = 0;
 	unsigned int u782 = apThis->u78;
-	mesh->u18 = u782;
+	mesh->VertexCount = u782;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_GetMesh
 
@@ -1008,15 +1008,15 @@ void Scaleform_Render_Hairliner_GetMesh(Object* apThis, void*, Arg2* mesh)
 namespace ns_Scaleform_Render_Hairliner_GetMeshCount {
 struct Hairliner {
     char m_pad_0x0[0xa0];
-    void* m_value;
+    void* Triangles_Size;
 };
 
 #ifdef __clang__
 // TessBase reads a full unsigned count. A bool return only defines AL.
 unsigned Scaleform_Render_Hairliner_GetMeshCount(Hairliner*) __asm__("?Scaleform_Render_Hairliner_GetMeshCount@ns_Scaleform_Render_Hairliner_GetMeshCount@@YA_NPEAUHairliner@1@@Z");
-unsigned Scaleform_Render_Hairliner_GetMeshCount(Hairliner* self) { return self->m_value != 0; }
+unsigned Scaleform_Render_Hairliner_GetMeshCount(Hairliner* self) { return self->Triangles_Size != 0; }
 #else
-bool Scaleform_Render_Hairliner_GetMeshCount(Hairliner* self) { return self->m_value != 0; }
+bool Scaleform_Render_Hairliner_GetMeshCount(Hairliner* self) { return self->Triangles_Size != 0; }
 #endif
 }   // namespace ns_Scaleform_Render_Hairliner_GetMeshCount
 
@@ -1073,120 +1073,120 @@ int Scaleform_Render_Hairliner_GetMeshVertexCount(const Record* record)
 // @f4 0x142390720  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairliner {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairliner(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairliner
 
 // @f4 0x142390730  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_FanEdgeType {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayPaged_GetSize_FanEdgeType(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_FanEdgeType
 
 // @f4 0x142390740  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_HorizontalEdgeType {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayPaged_GetSize_HorizontalEdgeType(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_HorizontalEdgeType
 
 // @f4 0x142390750  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_IntersectionType {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_IntersectionType(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_IntersectionType
 
 // @f4 0x142390760  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairliner_2 {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairliner_2(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_MonoChainType_8_Render_Hairliner_2
 
 // @f4 0x142390770  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_OutVertexType {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayPaged_GetSize_OutVertexType(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_OutVertexType
 
 // @f4 0x142390780  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_PathType {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_PathType(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_PathType
 
 // @f4 0x142390790  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_SrcEdgeType {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayPaged_GetSize_SrcEdgeType(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_SrcEdgeType
 
 // @f4 0x1423907a0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_SrcVertexType {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_SrcVertexType(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_SrcVertexType
 
 // @f4 0x1423907b0  Scaleform/render/render_containers.h:220
 namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_TriangleType {
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t pHeap;
+    void* Size;
 };
 
 void* Scaleform_Render_ArrayPaged_GetSize_Hairliner_TriangleType(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_GetSize_Hairliner_TriangleType
 
@@ -1203,29 +1203,29 @@ struct TriangleType {
 
 struct Hairliner {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pHeap;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
-    TriangleType** blocks;
+    uint64_t Paths_pHeap;
+    uint64_t Paths_Size;
+    uint64_t Paths_NumPages;
+    uint64_t Paths_MaxPages;
+    uint64_t Paths_Pages;
+    uint64_t SrcVertices_pHeap;
+    uint64_t SrcVertices_Size;
+    uint64_t SrcVertices_NumPages;
+    uint64_t SrcVertices_MaxPages;
+    uint64_t SrcVertices_Pages;
+    uint64_t OutVertices_pHeap;
+    uint64_t OutVertices_Size;
+    uint64_t OutVertices_NumPages;
+    uint64_t OutVertices_MaxPages;
+    uint64_t OutVertices_Pages;
+    uint64_t Triangles_pHeap;
+    uint64_t Triangles_Size;
+    uint64_t Triangles_NumPages;
+    uint64_t Triangles_MaxPages;
+    TriangleType** Triangles_Pages;
 };
 
 void Scaleform_Render_Hairliner_GetTrianglesI16(Hairliner* object, void* unused, uint16_t* idx, uint32_t start, uint32_t num)
@@ -1235,7 +1235,7 @@ void Scaleform_Render_Hairliner_GetTrianglesI16(Hairliner* object, void* unused,
         do {
             uint32_t index = i + start;
             ++i;
-            TriangleType* entry = &object->blocks[index >> 4][index & 0xf];
+            TriangleType* entry = &object->Triangles_Pages[index >> 4][index & 0xf];
             *idx++ = entry->unk00;
             *idx++ = entry->unk04;
             *idx++ = entry->unk08;
@@ -1358,28 +1358,28 @@ uint32_t Hairliner::GetVertices(TessMesh* mesh, TessVertex* vertices, uint32_t n
 // @f4 0x142390ab0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_MonoChainType_8_Render_Hairliner {
 // A segmented array of pointers: 16 items per block.
-struct BlockList {
-    void* vftable;       // 00
-    uint64_t count;      // 08
-    uint64_t blockCount; // 10
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;       // 00
+    uint64_t Size;      // 08
+    uint64_t NumPages; // 10
     char pad18[8];
-    void*** blocks;      // 20
+    void*** Pages;      // 20
 
     void Scaleform_Render_ArrayPaged_PushBack_Hairliner_MonoChainType_8(void* const& item);
 };
 // Make room for block `block`.
-void Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner(BlockList* list, uint64_t block);
+void Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner(Scaleform_Render_ArrayPaged* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_PushBack_Hairliner_MonoChainType_8(void* const& val)
+void Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_PushBack_Hairliner_MonoChainType_8(void* const& val)
 {
-    uint64_t block = count >> 4;
-    if (block >= blockCount)
+    uint64_t block = Size >> 4;
+    if (block >= NumPages)
     {
         Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner(this, block);
     }
-    blocks[block][count & 0xf] = val;
-    ++count;
+    Pages[block][Size & 0xf] = val;
+    ++Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_MonoChainType_8_Render_Hairliner
 
@@ -1387,36 +1387,36 @@ void BlockList::Scaleform_Render_ArrayPaged_PushBack_Hairliner_MonoChainType_8(v
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_FanEdgeType {
 struct FanEdgeType
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint32_t unknown008;
+    uint32_t node1;
+    uint32_t node2;
+    uint32_t slope;
 };
 
-struct Container
+struct Scaleform_Render_ArrayPaged
 {
     uint8_t unknown000[0x8];
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unknown018[0x8];
-    FanEdgeType** blocks;
+    FanEdgeType** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_FanEdgeType(Container* container, uint64_t index);
+void Scaleform_Render_ArrayPaged_allocPage_FanEdgeType(Scaleform_Render_ArrayPaged* container, uint64_t index);
 
-void Scaleform_Render_ArrayPaged_PushBack_FanEdgeType(Container* container, FanEdgeType* val)
+void Scaleform_Render_ArrayPaged_PushBack_FanEdgeType(Scaleform_Render_ArrayPaged* container, FanEdgeType* val)
 {
-    uint64_t index = container->count >> 4;
-    if (index >= container->capacity)
+    uint64_t index = container->Size >> 4;
+    if (index >= container->NumPages)
     {
         Scaleform_Render_ArrayPaged_allocPage_FanEdgeType(container, index);
     }
-    uint32_t slot = (uint32_t)container->count & 0xf;
-    FanEdgeType* block = container->blocks[index];
+    uint32_t slot = (uint32_t)container->Size & 0xf;
+    FanEdgeType* block = container->Pages[index];
     FanEdgeType* dest = &block[slot];
-    dest->unknown000 = val->unknown000;
-    dest->unknown004 = val->unknown004;
-    dest->unknown008 = val->unknown008;
-    ++container->count;
+    dest->node1 = val->node1;
+    dest->node2 = val->node2;
+    dest->slope = val->slope;
+    ++container->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_FanEdgeType
 
@@ -1428,21 +1428,21 @@ struct Elem20 {
 
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(uint64_t* p, uint64_t blockIdx);
 
-struct Table {
-    uint64_t unk00;
-    uint64_t count;
-    uint64_t blockCap;
-    uint64_t unk18;
-    Elem20** pages;
+struct Scaleform_Render_ArrayPaged {
+    uint64_t pHeap;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
+    Elem20** Pages;
 };
 
-void target(Table* self, const Elem20& val) {
-    uint64_t block = self->count >> 2;
-    if (block >= self->blockCap) {
-        Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(&self->unk00, block);
+void target(Scaleform_Render_ArrayPaged* self, const Elem20& val) {
+    uint64_t block = self->Size >> 2;
+    if (block >= self->NumPages) {
+        Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(&self->pHeap, block);
     }
-    self->pages[block][self->count & 3] = val;
-    ++self->count;
+    self->Pages[block][self->Size & 3] = val;
+    ++self->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_HorizontalEdgeType
 
@@ -1455,29 +1455,29 @@ struct IntersectionType
     uint64_t unknown010;
 };
 
-struct Container
+struct Scaleform_Render_ArrayPaged
 {
     uint8_t unknown000[0x8];
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unknown018[0x8];
-    IntersectionType** blocks;
+    IntersectionType** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Hairliner_IntersectionType(Container* container, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_Hairliner_IntersectionType(Scaleform_Render_ArrayPaged* container, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_Hairliner_IntersectionType(Container* container, IntersectionType* val)
+void Scaleform_Render_ArrayPaged_PushBack_Hairliner_IntersectionType(Scaleform_Render_ArrayPaged* container, IntersectionType* val)
 {
-    uint64_t blockIndex = container->count >> 4;
-    if (blockIndex >= container->capacity)
+    uint64_t blockIndex = container->Size >> 4;
+    if (blockIndex >= container->NumPages)
         Scaleform_Render_ArrayPaged_allocPage_Hairliner_IntersectionType(container, blockIndex);
-    uint32_t slot = (uint32_t)container->count & 0xf;
-    IntersectionType* block = container->blocks[blockIndex];
+    uint32_t slot = (uint32_t)container->Size & 0xf;
+    IntersectionType* block = container->Pages[blockIndex];
     IntersectionType* dest = &block[slot];
     dest->unknown000 = val->unknown000;
     dest->unknown008 = val->unknown008;
     dest->unknown010 = val->unknown010;
-    ++container->count;
+    ++container->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_IntersectionType
 
@@ -1549,64 +1549,64 @@ void ArrayPaged<Hairliner::MonoChainType, 4, 8>::PushBack(const Hairliner::MonoC
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_OutVertexType {
 struct OutVertexType
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint32_t unknown008;
+    uint32_t x;
+    uint32_t y;
+    uint32_t alpha;
 };
 
-struct Container
+struct Scaleform_Render_ArrayPaged
 {
     uint8_t unknown000[0x8];
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unknown018[0x8];
-    OutVertexType** blocks;
+    OutVertexType** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_OutVertexType(Container* container, uint64_t index);
+void Scaleform_Render_ArrayPaged_allocPage_OutVertexType(Scaleform_Render_ArrayPaged* container, uint64_t index);
 
-void Scaleform_Render_ArrayPaged_PushBack_OutVertexType(Container* container, OutVertexType* val)
+void Scaleform_Render_ArrayPaged_PushBack_OutVertexType(Scaleform_Render_ArrayPaged* container, OutVertexType* val)
 {
-    uint64_t index = container->count >> 4;
-    if (index >= container->capacity)
+    uint64_t index = container->Size >> 4;
+    if (index >= container->NumPages)
     {
         Scaleform_Render_ArrayPaged_allocPage_OutVertexType(container, index);
     }
-    uint32_t slot = (uint32_t)container->count & 0xf;
-    OutVertexType* block = container->blocks[index];
+    uint32_t slot = (uint32_t)container->Size & 0xf;
+    OutVertexType* block = container->Pages[index];
     OutVertexType* dest = &block[slot];
-    dest->unknown000 = val->unknown000;
-    dest->unknown004 = val->unknown004;
-    dest->unknown008 = val->unknown008;
-    ++container->count;
+    dest->x = val->x;
+    dest->y = val->y;
+    dest->alpha = val->alpha;
+    ++container->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_OutVertexType
 
 // @f4 0x142390d60  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_PathType {
 // A segmented array of pointers: 16 items per block.
-struct BlockList {
-    void* vftable;       // 00
-    uint64_t count;      // 08
-    uint64_t blockCount; // 10
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;       // 00
+    uint64_t Size;      // 08
+    uint64_t NumPages; // 10
     char pad18[8];
-    void*** blocks;      // 20
+    void*** Pages;      // 20
 
     void Scaleform_Render_ArrayPaged_PushBack_Hairliner_PathType(void* const& item);
 };
 // Make room for block `block`.
-void Scaleform_Render_ArrayPaged_allocPage_Hairliner_PathType(BlockList* list, uint64_t block);
+void Scaleform_Render_ArrayPaged_allocPage_Hairliner_PathType(Scaleform_Render_ArrayPaged* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_PushBack_Hairliner_PathType(void* const& val)
+void Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_PushBack_Hairliner_PathType(void* const& val)
 {
-    uint64_t block = count >> 4;
-    if (block >= blockCount)
+    uint64_t block = Size >> 4;
+    if (block >= NumPages)
     {
         Scaleform_Render_ArrayPaged_allocPage_Hairliner_PathType(this, block);
     }
-    blocks[block][count & 0xf] = val;
-    ++count;
+    Pages[block][Size & 0xf] = val;
+    ++Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_PathType
 
@@ -1619,57 +1619,57 @@ struct SrcEdgeType
     uint64_t unknown010;
 };
 
-struct Container
+struct Scaleform_Render_ArrayPaged
 {
     uint8_t unknown000[0x8];
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unknown018[0x8];
-    SrcEdgeType** blocks;
+    SrcEdgeType** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_SrcEdgeType(Container* container, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_SrcEdgeType(Scaleform_Render_ArrayPaged* container, uint64_t blockIndex);
 
-void Scaleform_Render_ArrayPaged_PushBack_SrcEdgeType(Container* container, SrcEdgeType* val)
+void Scaleform_Render_ArrayPaged_PushBack_SrcEdgeType(Scaleform_Render_ArrayPaged* container, SrcEdgeType* val)
 {
-    uint64_t blockIndex = container->count >> 4;
-    if (blockIndex >= container->capacity)
+    uint64_t blockIndex = container->Size >> 4;
+    if (blockIndex >= container->NumPages)
         Scaleform_Render_ArrayPaged_allocPage_SrcEdgeType(container, blockIndex);
-    uint32_t slot = (uint32_t)container->count & 0xf;
-    SrcEdgeType* block = container->blocks[blockIndex];
+    uint32_t slot = (uint32_t)container->Size & 0xf;
+    SrcEdgeType* block = container->Pages[blockIndex];
     SrcEdgeType* dest = &block[slot];
     dest->unknown000 = val->unknown000;
     dest->unknown008 = val->unknown008;
     dest->unknown010 = val->unknown010;
-    ++container->count;
+    ++container->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_SrcEdgeType
 
 // @f4 0x142390e30  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_SrcVertexType {
 // A segmented array of pointers: 16 items per block.
-struct BlockList {
-    void* vftable;       // 00
-    uint64_t count;      // 08
-    uint64_t blockCount; // 10
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;       // 00
+    uint64_t Size;      // 08
+    uint64_t NumPages; // 10
     char pad18[8];
-    void*** blocks;      // 20
+    void*** Pages;      // 20
 
     void Scaleform_Render_ArrayPaged_PushBack_Hairliner_SrcVertexType(void* const& item);
 };
 // Make room for block `block`.
-void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(BlockList* list, uint64_t block);
+void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(Scaleform_Render_ArrayPaged* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_Render_ArrayPaged_PushBack_Hairliner_SrcVertexType(void* const& val)
+void Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_PushBack_Hairliner_SrcVertexType(void* const& val)
 {
-    uint64_t block = count >> 4;
-    if (block >= blockCount)
+    uint64_t block = Size >> 4;
+    if (block >= NumPages)
     {
         Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(this, block);
     }
-    blocks[block][count & 0xf] = val;
-    ++count;
+    Pages[block][Size & 0xf] = val;
+    ++Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_SrcVertexType
 
@@ -1682,31 +1682,31 @@ struct TriangleType
     uint32_t unknown008;
 };
 
-struct Container
+struct Scaleform_Render_ArrayPaged
 {
     uint8_t unknown000[0x8];
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unknown018[0x8];
-    TriangleType** blocks;
+    TriangleType** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Hairliner_TriangleType(Container* container, uint64_t index);
+void Scaleform_Render_ArrayPaged_allocPage_Hairliner_TriangleType(Scaleform_Render_ArrayPaged* container, uint64_t index);
 
-void Scaleform_Render_ArrayPaged_PushBack_Hairliner_TriangleType(Container* container, TriangleType* val)
+void Scaleform_Render_ArrayPaged_PushBack_Hairliner_TriangleType(Scaleform_Render_ArrayPaged* container, TriangleType* val)
 {
-    uint64_t index = container->count >> 4;
-    if (index >= container->capacity)
+    uint64_t index = container->Size >> 4;
+    if (index >= container->NumPages)
     {
         Scaleform_Render_ArrayPaged_allocPage_Hairliner_TriangleType(container, index);
     }
-    uint32_t slot = (uint32_t)container->count & 0xf;
-    TriangleType* block = container->blocks[index];
+    uint32_t slot = (uint32_t)container->Size & 0xf;
+    TriangleType* block = container->Pages[index];
     TriangleType* dest = &block[slot];
     dest->unknown000 = val->unknown000;
     dest->unknown004 = val->unknown004;
     dest->unknown008 = val->unknown008;
-    ++container->count;
+    ++container->Size;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_PushBack_Hairliner_TriangleType
 
@@ -1725,16 +1725,16 @@ struct ToleranceParams
 struct Hairliner
 {
 	char pad00[0x10];
-	unsigned int u10;
-	unsigned int u14;
+	unsigned int Epsilon;
+	unsigned int IntersectionEpsilon;
     void SetToleranceParam(ToleranceParams* apArg1);
 };
 
 void Hairliner::SetToleranceParam(ToleranceParams* param)
 {
-	u10 = param->Epsilon;
+	Epsilon = param->Epsilon;
 	unsigned int v0 = param->IntersectionEpsilon;
-	u14 = v0;
+	IntersectionEpsilon = v0;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_SetToleranceParam
 
@@ -2138,49 +2138,49 @@ namespace Scaleform
 namespace ns_Scaleform_Render_Hairliner_addEventVertex_SrcVertexType {
 struct SrcVertexType { float x, y; };
 union Slot { float f; int i; };
-struct OutVertexType { float x, y; Slot z; };
+struct OutVertexType { float x, y; Slot alpha; };
 
-struct PointDeque {
+struct Scaleform_Render_ArrayPaged {
     char pad0[8];
-    unsigned long long count;      // 0x08 within deque (0x78 in owner)
-    unsigned long long mapSize;    // 0x10
+    unsigned long long Size;      // 0x08 within deque (0x78 in owner)
+    unsigned long long NumPages;    // 0x10
     char pad1[8];
-    OutVertexType** map;               // 0x20
+    OutVertexType** Pages;               // 0x20
 };
 
 struct Hairliner {
     char pad0[0x70];
-    PointDeque points;
-    char pad1[0x198 - 0x70 - sizeof(PointDeque)];
-    float lastX;
-    float lastY;
+    Scaleform_Render_ArrayPaged OutVertices;
+    char pad1[0x198 - 0x70 - sizeof(Scaleform_Render_ArrayPaged)];
+    float LastX;
+    float LastY;
     int addEventVertex(const SrcVertexType* p);
 };
 
-extern "C" void Scaleform_Render_ArrayPaged_allocPage_OutVertexType(PointDeque* dq, unsigned long long blockIndex);
+extern "C" void Scaleform_Render_ArrayPaged_allocPage_OutVertexType(Scaleform_Render_ArrayPaged* dq, unsigned long long blockIndex);
 
-inline void PushBack(PointDeque* dq, const OutVertexType& v)
+inline void PushBack(Scaleform_Render_ArrayPaged* dq, const OutVertexType& v)
 {
-    unsigned long long block = dq->count >> 4;
-    if (block >= dq->mapSize)
+    unsigned long long block = dq->Size >> 4;
+    if (block >= dq->NumPages)
         Scaleform_Render_ArrayPaged_allocPage_OutVertexType(dq, block);
-    dq->map[block][(unsigned int)dq->count & 0xf] = v;
-    ++dq->count;
+    dq->Pages[block][(unsigned int)dq->Size & 0xf] = v;
+    ++dq->Size;
 }
 
 // Appends a point (with weight 1) if it differs from the last one; returns last index.
 int Hairliner::addEventVertex(const SrcVertexType* v1)
 {
-    if (v1->y != lastY || v1->x != lastX) {
-        lastX = v1->x;
-        lastY = v1->y;
+    if (v1->y != LastY || v1->x != LastX) {
+        LastX = v1->x;
+        LastY = v1->y;
         OutVertexType v2;
         v2.x = v1->x;
         v2.y = v1->y;
-        v2.z.i = 1;
-        PushBack(&points, v2);
+        v2.alpha.i = 1;
+        PushBack(&OutVertices, v2);
     }
-    return (int)points.count - 1;
+    return (int)OutVertices.Size - 1;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_addEventVertex_SrcVertexType
 
@@ -2574,34 +2574,34 @@ unsigned Hairliner::addJoin(unsigned refVertex,
 // @f4 0x142391df0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
-struct HashTbl {
-    void* allocator;
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;
     unsigned char pad08[8];
-    unsigned long long count;
-    unsigned long long capacity;
-    void** slots;
+    unsigned long long NumPages;
+    unsigned long long MaxPages;
+    void** Pages;
 };
 
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned long long size);
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(HashTbl* table, unsigned long long nb)
+void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
 {
-    if (nb >= table->capacity) {
-        if (table->slots != 0) {
-            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, table->capacity * 16);
-            memcpy_2(grown, table->slots, table->count * 8);
-            table->slots = grown;
-            table->capacity = table->capacity + table->capacity;
+    if (nb >= table->MaxPages) {
+        if (table->Pages != 0) {
+            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
+            memcpy_2(grown, table->Pages, table->NumPages * 8);
+            table->Pages = grown;
+            table->MaxPages = table->MaxPages + table->MaxPages;
         } else {
-            table->capacity = 8;
-            table->slots = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x40);
+            table->MaxPages = 8;
+            table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x40);
         }
     }
-    void* slot = Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x80);
-    table->slots[nb] = slot;
-    table->count = table->count + 1;
+    void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
+    table->Pages[nb] = slot;
+    table->NumPages = table->NumPages + 1;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner
@@ -2611,39 +2611,39 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_FanEdgeType {
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* self, uint64_t size);
 extern "C" void* memcpy_2(void* dst, const void* src, uint64_t size);
 
-struct Cls {
-    void* unk00;
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;
     uint8_t unk08[8];
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t NumPages;
+    uint64_t MaxPages;
+    void* Pages;
 };
 
-extern "C" void Scaleform_Render_ArrayPaged_allocPage_FanEdgeType(Cls* self, uint64_t nb)
+extern "C" void Scaleform_Render_ArrayPaged_allocPage_FanEdgeType(Scaleform_Render_ArrayPaged* self, uint64_t nb)
 {
-    uint64_t cap = self->unk18;
+    uint64_t cap = self->MaxPages;
     if (nb >= cap) {
-        if (self->unk20 != nullptr) {
-            void* old = Scaleform_Render_LinearHeap_Alloc(self->unk00, cap << 4);
-            uint64_t count = self->unk10;
-            void* prev = self->unk20;
+        if (self->Pages != nullptr) {
+            void* old = Scaleform_Render_LinearHeap_Alloc(self->pHeap, cap << 4);
+            uint64_t count = self->NumPages;
+            void* prev = self->Pages;
             void* dst = old;
             void* rbx = old;
             memcpy_2(dst, prev, count << 3);
-            uint64_t newCap = self->unk18;
-            self->unk20 = rbx;
+            uint64_t newCap = self->MaxPages;
+            self->Pages = rbx;
             newCap += newCap;
-            self->unk18 = newCap;
+            self->MaxPages = newCap;
         } else {
-            self->unk18 = 0x10;
-            void* p = Scaleform_Render_LinearHeap_Alloc(self->unk00, 0x80);
-            self->unk20 = p;
+            self->MaxPages = 0x10;
+            void* p = Scaleform_Render_LinearHeap_Alloc(self->pHeap, 0x80);
+            self->Pages = p;
         }
     }
-    void* item = Scaleform_Render_LinearHeap_Alloc(self->unk00, 0xc0);
-    void** arr = static_cast<void**>(self->unk20);
+    void* item = Scaleform_Render_LinearHeap_Alloc(self->pHeap, 0xc0);
+    void** arr = static_cast<void**>(self->Pages);
     arr[nb] = item;
-    ++self->unk10;
+    ++self->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_FanEdgeType
 
@@ -2651,65 +2651,65 @@ extern "C" void Scaleform_Render_ArrayPaged_allocPage_FanEdgeType(Cls* self, uin
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType {
 struct Allocator;
 
-struct PointerList {
-    Allocator* allocator;
-    uint64_t field_8;
-    uint64_t count;
-    uint64_t capacity;
-    void** items;
+struct Scaleform_Render_ArrayPaged {
+    Allocator* pHeap;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
+    void** Pages;
 };
 
 extern void* Scaleform_Render_LinearHeap_Alloc(Allocator* allocator, uint64_t size);
 
-void Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(PointerList* list, uint64_t nb)
+void Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(Scaleform_Render_ArrayPaged* list, uint64_t nb)
 {
-    if (nb >= list->capacity) {
-        if (list->items) {
-            void** grown = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(list->allocator, list->capacity * 16));
-            memcpy(grown, list->items, list->count * 8);
-            list->items = grown;
-            list->capacity = list->capacity * 2;
+    if (nb >= list->MaxPages) {
+        if (list->Pages) {
+            void** grown = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(list->pHeap, list->MaxPages * 16));
+            memcpy(grown, list->Pages, list->NumPages * 8);
+            list->Pages = grown;
+            list->MaxPages = list->MaxPages * 2;
         } else {
-            list->capacity = 4;
-            list->items = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(list->allocator, 0x20));
+            list->MaxPages = 4;
+            list->Pages = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(list->pHeap, 0x20));
         }
     }
-    list->items[nb] = Scaleform_Render_LinearHeap_Alloc(list->allocator, 0x50);
-    list->count++;
+    list->Pages[nb] = Scaleform_Render_LinearHeap_Alloc(list->pHeap, 0x50);
+    list->NumPages++;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType
 
 // @f4 0x142391fd0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_IntersectionType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
-struct HashTbl {
-    void* allocator;
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;
     unsigned char pad08[8];
-    unsigned long long count;
-    unsigned long long capacity;
-    void** slots;
+    unsigned long long NumPages;
+    unsigned long long MaxPages;
+    void** Pages;
 };
 
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned long long size);
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(HashTbl* table, unsigned long long nb)
+void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
 {
-    if (nb >= table->capacity) {
-        if (table->slots != 0) {
-            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, table->capacity * 16);
-            memcpy_2(grown, table->slots, table->count * 8);
-            table->slots = grown;
-            table->capacity = table->capacity + table->capacity;
+    if (nb >= table->MaxPages) {
+        if (table->Pages != 0) {
+            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
+            memcpy_2(grown, table->Pages, table->NumPages * 8);
+            table->Pages = grown;
+            table->MaxPages = table->MaxPages + table->MaxPages;
         } else {
-            table->capacity = 0x4;
-            table->slots = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x20);
+            table->MaxPages = 0x4;
+            table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
         }
     }
-    void* slot = Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x180);
-    table->slots[nb] = slot;
-    table->count = table->count + 1;
+    void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x180);
+    table->Pages[nb] = slot;
+    table->NumPages = table->NumPages + 1;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_IntersectionType
@@ -2717,34 +2717,34 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 // @f4 0x142392070  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner_2 {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
-struct HashTbl {
-    void* allocator;
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;
     unsigned char pad08[8];
-    unsigned long long count;
-    unsigned long long capacity;
-    void** slots;
+    unsigned long long NumPages;
+    unsigned long long MaxPages;
+    void** Pages;
 };
 
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned long long size);
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(HashTbl* table, unsigned long long nb)
+void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
 {
-    if (nb >= table->capacity) {
-        if (table->slots != 0) {
-            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, table->capacity * 16);
-            memcpy_2(grown, table->slots, table->count * 8);
-            table->slots = grown;
-            table->capacity = table->capacity + table->capacity;
+    if (nb >= table->MaxPages) {
+        if (table->Pages != 0) {
+            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
+            memcpy_2(grown, table->Pages, table->NumPages * 8);
+            table->Pages = grown;
+            table->MaxPages = table->MaxPages + table->MaxPages;
         } else {
-            table->capacity = 0x8;
-            table->slots = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x40);
+            table->MaxPages = 0x8;
+            table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x40);
         }
     }
-    void* slot = Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x200);
-    table->slots[nb] = slot;
-    table->count = table->count + 1;
+    void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x200);
+    table->Pages[nb] = slot;
+    table->NumPages = table->NumPages + 1;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner_2
@@ -2752,34 +2752,34 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 // @f4 0x142392110  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_OutVertexType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
-struct HashTbl {
-    void* allocator;
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;
     unsigned char pad08[8];
-    unsigned long long count;
-    unsigned long long capacity;
-    void** slots;
+    unsigned long long NumPages;
+    unsigned long long MaxPages;
+    void** Pages;
 };
 
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned long long size);
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(HashTbl* table, unsigned long long nb)
+void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
 {
-    if (nb >= table->capacity) {
-        if (table->slots != 0) {
-            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, table->capacity * 16);
-            memcpy_2(grown, table->slots, table->count * 8);
-            table->slots = grown;
-            table->capacity = table->capacity + table->capacity;
+    if (nb >= table->MaxPages) {
+        if (table->Pages != 0) {
+            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
+            memcpy_2(grown, table->Pages, table->NumPages * 8);
+            table->Pages = grown;
+            table->MaxPages = table->MaxPages + table->MaxPages;
         } else {
-            table->capacity = 0x10;
-            table->slots = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x80);
+            table->MaxPages = 0x10;
+            table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
         }
     }
-    void* slot = Scaleform_Render_LinearHeap_Alloc(table->allocator, 0xc0);
-    table->slots[nb] = slot;
-    table->count = table->count + 1;
+    void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0xc0);
+    table->Pages[nb] = slot;
+    table->NumPages = table->NumPages + 1;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_OutVertexType
@@ -2787,34 +2787,34 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 // @f4 0x1423921b0  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_PathType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
-struct HashTbl {
-    void* allocator;
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;
     unsigned char pad08[8];
-    unsigned long long count;
-    unsigned long long capacity;
-    void** slots;
+    unsigned long long NumPages;
+    unsigned long long MaxPages;
+    void** Pages;
 };
 
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned long long size);
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(HashTbl* table, unsigned long long nb)
+void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
 {
-    if (nb >= table->capacity) {
-        if (table->slots != 0) {
-            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, table->capacity * 16);
-            memcpy_2(grown, table->slots, table->count * 8);
-            table->slots = grown;
-            table->capacity = table->capacity + table->capacity;
+    if (nb >= table->MaxPages) {
+        if (table->Pages != 0) {
+            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
+            memcpy_2(grown, table->Pages, table->NumPages * 8);
+            table->Pages = grown;
+            table->MaxPages = table->MaxPages + table->MaxPages;
         } else {
-            table->capacity = 0x4;
-            table->slots = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x20);
+            table->MaxPages = 0x4;
+            table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
         }
     }
-    void* slot = Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x80);
-    table->slots[nb] = slot;
-    table->count = table->count + 1;
+    void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
+    table->Pages[nb] = slot;
+    table->NumPages = table->NumPages + 1;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_PathType
@@ -2822,34 +2822,34 @@ void* ReserveSlot(HashTbl* table, unsigned long long nb)
 // @f4 0x142392250  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_SrcEdgeType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
-struct HashTbl {
-    void* allocator;
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;
     unsigned char pad08[8];
-    unsigned long long count;
-    unsigned long long capacity;
-    void** slots;
+    unsigned long long NumPages;
+    unsigned long long MaxPages;
+    void** Pages;
 };
 
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned long long size);
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(HashTbl* table, unsigned long long nb)
+void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
 {
-    if (nb >= table->capacity) {
-        if (table->slots != 0) {
-            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, table->capacity * 16);
-            memcpy_2(grown, table->slots, table->count * 8);
-            table->slots = grown;
-            table->capacity = table->capacity + table->capacity;
+    if (nb >= table->MaxPages) {
+        if (table->Pages != 0) {
+            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
+            memcpy_2(grown, table->Pages, table->NumPages * 8);
+            table->Pages = grown;
+            table->MaxPages = table->MaxPages + table->MaxPages;
         } else {
-            table->capacity = 0x10;
-            table->slots = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x80);
+            table->MaxPages = 0x10;
+            table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
         }
     }
-    void* slot = Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x180);
-    table->slots[nb] = slot;
-    table->count = table->count + 1;
+    void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x180);
+    table->Pages[nb] = slot;
+    table->NumPages = table->NumPages + 1;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_SrcEdgeType
@@ -2860,70 +2860,70 @@ namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType {
 void* Scaleform_Render_LinearHeap_Alloc(void* allocator, size_t size);
 
 // Holds a null-terminated-by-count table of heap nodes addressed by index.
-struct IndexedNodeTable {
-    void* allocator;    // +0x00 block allocator the nodes come from
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;    // +0x00 block allocator the nodes come from
     uint64_t reserved;  // +0x08
-    size_t count;       // +0x10 number of occupied slots
-    size_t capacity;    // +0x18 number of slots allocated
-    void** items;       // +0x20 slot table, each slot points at a node
+    size_t NumPages;       // +0x10 number of occupied slots
+    size_t MaxPages;    // +0x18 number of slots allocated
+    void** Pages;       // +0x20 slot table, each slot points at a node
 };
 
 // Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType: returns the node for the given index, growing the slot table and
 // allocating the node when the index is past the current capacity.
-void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(IndexedNodeTable* self, size_t nb)
+void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(Scaleform_Render_ArrayPaged* self, size_t nb)
 {
-    if (nb >= self->capacity)
+    if (nb >= self->MaxPages)
     {
-        if (self->items != nullptr)
+        if (self->Pages != nullptr)
         {
-            void** items = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(self->allocator, self->capacity * 16));
-            memcpy(items, self->items, self->count * 8);
-            self->items = items;
-            self->capacity *= 2;
+            void** items = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(self->pHeap, self->MaxPages * 16));
+            memcpy(items, self->Pages, self->NumPages * 8);
+            self->Pages = items;
+            self->MaxPages *= 2;
         }
         else
         {
-            self->capacity = 16;
-            self->items = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(self->allocator, 0x80));
+            self->MaxPages = 16;
+            self->Pages = static_cast<void**>(Scaleform_Render_LinearHeap_Alloc(self->pHeap, 0x80));
         }
     }
 
-    self->items[nb] = Scaleform_Render_LinearHeap_Alloc(self->allocator, 0x80);
-    self->count++;
+    self->Pages[nb] = Scaleform_Render_LinearHeap_Alloc(self->pHeap, 0x80);
+    self->NumPages++;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType
 
 // @f4 0x142392390  Scaleform/render/render_containers.h:250
 namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_TriangleType {
 // Bucket directory table: entry count at +0x10, capacity at +0x18, slot array at +0x20.
-struct HashTbl {
-    void* allocator;
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;
     unsigned char pad08[8];
-    unsigned long long count;
-    unsigned long long capacity;
-    void** slots;
+    unsigned long long NumPages;
+    unsigned long long MaxPages;
+    void** Pages;
 };
 
 extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned long long size);
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(HashTbl* table, unsigned long long nb)
+void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
 {
-    if (nb >= table->capacity) {
-        if (table->slots != 0) {
-            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, table->capacity * 16);
-            memcpy_2(grown, table->slots, table->count * 8);
-            table->slots = grown;
-            table->capacity = table->capacity + table->capacity;
+    if (nb >= table->MaxPages) {
+        if (table->Pages != 0) {
+            void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
+            memcpy_2(grown, table->Pages, table->NumPages * 8);
+            table->Pages = grown;
+            table->MaxPages = table->MaxPages + table->MaxPages;
         } else {
-            table->capacity = 0x10;
-            table->slots = (void**)Scaleform_Render_LinearHeap_Alloc(table->allocator, 0x80);
+            table->MaxPages = 0x10;
+            table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x80);
         }
     }
-    void* slot = Scaleform_Render_LinearHeap_Alloc(table->allocator, 0xc0);
-    table->slots[nb] = slot;
-    table->count = table->count + 1;
+    void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0xc0);
+    table->Pages[nb] = slot;
+    table->NumPages = table->NumPages + 1;
     return slot;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_Hairliner_TriangleType
@@ -3573,11 +3573,11 @@ void Hairliner::buildGraph()
 
 // @f4 0x142392bf0  Scaleform/render/Render_Hairliner.cpp:133
 namespace ns_Scaleform_Render_Hairliner_cmpEdges {
-struct FanEdgeType { unsigned key, unknown; float value; };
+struct FanEdgeType { unsigned node1, node2; float slope; };
 
 int Scaleform_Render_Hairliner_cmpEdges(const FanEdgeType* a, const FanEdgeType* b)
 {
-    return a->key != b->key ? a->key < b->key : a->value < b->value;
+    return a->node1 != b->node1 ? a->node1 < b->node1 : a->slope < b->slope;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_cmpEdges
 
@@ -3588,14 +3588,14 @@ namespace ns_Scaleform_Render_Hairliner_cmpHorizontalEdges {
 struct HorizontalEdgeType
 {
 	void* unk00;
-	float m_key;
+	float y;
 
 	bool Scaleform_Render_Hairliner_cmpHorizontalEdges(const HorizontalEdgeType& a_other) const;
 };
 
 bool HorizontalEdgeType::Scaleform_Render_Hairliner_cmpHorizontalEdges(const HorizontalEdgeType& b) const
 {
-	return b.m_key > m_key;
+	return b.y > y;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_cmpHorizontalEdges
 
@@ -3605,42 +3605,42 @@ namespace ns_Scaleform_Render_Hairliner_cmpMonoChains {
 
 struct MonoChainType
 {
-    void* owner;
-    float x;
-    float y;
-    float z;
+    void* edge;
+    float ySort;
+    float xb;
+    float xt;
 };
 
 bool Scaleform_Render_Hairliner_cmpMonoChains(const MonoChainType* a, const MonoChainType* b)
 {
-    if (a->x != b->x)
-        return a->x < b->x;
-    if (a->y != b->y)
-        return a->y < b->y;
-    return a->z < b->z;
+    if (a->ySort != b->ySort)
+        return a->ySort < b->ySort;
+    if (a->xb != b->xb)
+        return a->xb < b->xb;
+    return a->xt < b->xt;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_cmpMonoChains
 
 // @f4 0x142392c70  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner {
-struct PagedStorage {
-    void* heap;
-    size_t size;
-    size_t pageCount;
-    size_t pageCapacity;
-    uint64_t** pages;
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;
+    size_t Size;
+    size_t NumPages;
+    size_t MaxPages;
+    uint64_t** Pages;
 };
 
-extern void Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner(PagedStorage* storage, size_t pageIndex);
+extern void Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner(Scaleform_Render_ArrayPaged* storage, size_t pageIndex);
 
-uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner(PagedStorage* storage)
+uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner(Scaleform_Render_ArrayPaged* storage)
 {
     const size_t elementsPerPage = 16;
-    size_t pageIndex = storage->size / elementsPerPage;
-    if (pageIndex >= storage->pageCount) {
+    size_t pageIndex = storage->Size / elementsPerPage;
+    if (pageIndex >= storage->NumPages) {
         Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner(storage, pageIndex);
     }
-    return &storage->pages[pageIndex][storage->size % elementsPerPage];
+    return &storage->Pages[pageIndex][storage->Size % elementsPerPage];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner
 
@@ -3648,31 +3648,31 @@ uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_H
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_FanEdgeType {
 struct FanEdgeType
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint32_t unknown008;
+    uint32_t node1;
+    uint32_t node2;
+    uint32_t slope;
 };
 
-struct Object
+struct Scaleform_Render_ArrayPaged
 {
     uint8_t unknown000[0x8];
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unknown018[0x8];
-    FanEdgeType** blocks;
+    FanEdgeType** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_FanEdgeType(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_FanEdgeType(Scaleform_Render_ArrayPaged* object, uint64_t blockIndex);
 
-FanEdgeType* Scaleform_Render_ArrayPaged_dataPtr_FanEdgeType(Object* object)
+FanEdgeType* Scaleform_Render_ArrayPaged_dataPtr_FanEdgeType(Scaleform_Render_ArrayPaged* object)
 {
-    uint64_t blockIndex = object->count >> 4;
-    if (blockIndex >= object->capacity)
+    uint64_t blockIndex = object->Size >> 4;
+    if (blockIndex >= object->NumPages)
     {
         Scaleform_Render_ArrayPaged_allocPage_FanEdgeType(object, blockIndex);
     }
-    uint32_t slot = (uint32_t)object->count & 0xf;
-    FanEdgeType* block = object->blocks[blockIndex];
+    uint32_t slot = (uint32_t)object->Size & 0xf;
+    FanEdgeType* block = object->Pages[blockIndex];
     return &block[slot];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_FanEdgeType
@@ -3681,23 +3681,23 @@ FanEdgeType* Scaleform_Render_ArrayPaged_dataPtr_FanEdgeType(Object* object)
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_HorizontalEdgeType {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(void* self, uint64_t index);
 
-struct Cls {
+struct Scaleform_Render_ArrayPaged {
     uint8_t unk00[8];
-    uint64_t flags;
-    uint64_t count;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unk18[8];
-    void** data;
+    void** Pages;
 };
 
-extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_HorizontalEdgeType(Cls* self)
+extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_HorizontalEdgeType(Scaleform_Render_ArrayPaged* self)
 {
-    uint64_t idx = self->flags >> 2;
-    if (idx >= self->count) {
+    uint64_t idx = self->Size >> 2;
+    if (idx >= self->NumPages) {
         Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(self, idx);
     }
-    uint32_t eax = static_cast<uint32_t>(self->flags) & 3;
+    uint32_t eax = static_cast<uint32_t>(self->Size) & 3;
     uint64_t rcx = static_cast<uint64_t>(eax) * 5;
-    void** rdx = self->data;
+    void** rdx = self->Pages;
     uint8_t* rax = static_cast<uint8_t*>(rdx[idx]);
     return rax + rcx * 4;
 }
@@ -3710,26 +3710,26 @@ struct IntersectionType
     uint8_t unknown000[0x18];
 };
 
-struct Object
+struct Scaleform_Render_ArrayPaged
 {
     uint8_t unknown000[0x8];
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unknown018[0x8];
-    IntersectionType** blocks;
+    IntersectionType** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Hairliner_IntersectionType(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_Hairliner_IntersectionType(Scaleform_Render_ArrayPaged* object, uint64_t blockIndex);
 
-IntersectionType* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_IntersectionType(Object* object)
+IntersectionType* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_IntersectionType(Scaleform_Render_ArrayPaged* object)
 {
-    uint64_t blockIndex = object->count >> 4;
-    if (blockIndex >= object->capacity)
+    uint64_t blockIndex = object->Size >> 4;
+    if (blockIndex >= object->NumPages)
     {
         Scaleform_Render_ArrayPaged_allocPage_Hairliner_IntersectionType(object, blockIndex);
     }
-    uint32_t slot = (uint32_t)object->count & 0xf;
-    IntersectionType* block = object->blocks[blockIndex];
+    uint32_t slot = (uint32_t)object->Size & 0xf;
+    IntersectionType* block = object->Pages[blockIndex];
     return &block[slot];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_IntersectionType
@@ -3738,22 +3738,22 @@ IntersectionType* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_IntersectionType
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner_2 {
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner_2(void* self, uint64_t index);
 
-struct Cls {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t* unk20;
+struct Scaleform_Render_ArrayPaged {
+    uint64_t pHeap;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
+    uint64_t* Pages;
 };
 
-extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner_2(Cls* self)
+extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner_2(Scaleform_Render_ArrayPaged* self)
 {
-    uint64_t index = self->unk08 >> 4;
-    if (index >= self->unk10) {
+    uint64_t index = self->Size >> 4;
+    if (index >= self->NumPages) {
         Scaleform_Render_ArrayPaged_allocPage_Hairliner_MonoChainType_8_Render_Hairliner_2(self, index);
     }
-    uint64_t offset = (self->unk08 & 0xF) << 5;
-    return reinterpret_cast<void*>(offset + self->unk20[index]);
+    uint64_t offset = (self->Size & 0xF) << 5;
+    return reinterpret_cast<void*>(offset + self->Pages[index]);
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_Render_Hairliner_2
 
@@ -3761,55 +3761,55 @@ extern "C" void* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_MonoChainType_8_R
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_OutVertexType {
 struct OutVertexType
 {
-    uint32_t unknown000;
-    uint32_t unknown004;
-    uint32_t unknown008;
+    uint32_t x;
+    uint32_t y;
+    uint32_t alpha;
 };
 
-struct Object
+struct Scaleform_Render_ArrayPaged
 {
     uint8_t unknown000[0x8];
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unknown018[0x8];
-    OutVertexType** blocks;
+    OutVertexType** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_OutVertexType(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_OutVertexType(Scaleform_Render_ArrayPaged* object, uint64_t blockIndex);
 
-OutVertexType* Scaleform_Render_ArrayPaged_dataPtr_OutVertexType(Object* object)
+OutVertexType* Scaleform_Render_ArrayPaged_dataPtr_OutVertexType(Scaleform_Render_ArrayPaged* object)
 {
-    uint64_t blockIndex = object->count >> 4;
-    if (blockIndex >= object->capacity)
+    uint64_t blockIndex = object->Size >> 4;
+    if (blockIndex >= object->NumPages)
     {
         Scaleform_Render_ArrayPaged_allocPage_OutVertexType(object, blockIndex);
     }
-    uint32_t slot = (uint32_t)object->count & 0xf;
-    OutVertexType* block = object->blocks[blockIndex];
+    uint32_t slot = (uint32_t)object->Size & 0xf;
+    OutVertexType* block = object->Pages[blockIndex];
     return &block[slot];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_OutVertexType
 
 // @f4 0x142392e30  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_PathType {
-struct PagedStorage {
-    void* heap;
-    size_t size;
-    size_t pageCount;
-    size_t pageCapacity;
-    uint64_t** pages;
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;
+    size_t Size;
+    size_t NumPages;
+    size_t MaxPages;
+    uint64_t** Pages;
 };
 
-extern void Scaleform_Render_ArrayPaged_allocPage_Hairliner_PathType(PagedStorage* storage, size_t pageIndex);
+extern void Scaleform_Render_ArrayPaged_allocPage_Hairliner_PathType(Scaleform_Render_ArrayPaged* storage, size_t pageIndex);
 
-uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_PathType(PagedStorage* storage)
+uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_PathType(Scaleform_Render_ArrayPaged* storage)
 {
     const size_t elementsPerPage = 16;
-    size_t pageIndex = storage->size / elementsPerPage;
-    if (pageIndex >= storage->pageCount) {
+    size_t pageIndex = storage->Size / elementsPerPage;
+    if (pageIndex >= storage->NumPages) {
         Scaleform_Render_ArrayPaged_allocPage_Hairliner_PathType(storage, pageIndex);
     }
-    return &storage->pages[pageIndex][storage->size % elementsPerPage];
+    return &storage->Pages[pageIndex][storage->Size % elementsPerPage];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_PathType
 
@@ -3823,48 +3823,48 @@ struct SrcEdgeType
     unsigned char data[0x18];
 };
 
-struct PagedArray
+struct Scaleform_Render_ArrayPaged
 {
     SrcEdgeType* Scaleform_Render_ArrayPaged_dataPtr_SrcEdgeType();
     void Scaleform_Render_ArrayPaged_allocPage_SrcEdgeType(unsigned long long a_page);
 
-    void* unk00;
-    unsigned long long size;
-    unsigned long long pageCount;
-    void* unk18;
-    SrcEdgeType** pages;
+    void* pHeap;
+    unsigned long long Size;
+    unsigned long long NumPages;
+    void* MaxPages;
+    SrcEdgeType** Pages;
 };
 
-SrcEdgeType* PagedArray::Scaleform_Render_ArrayPaged_dataPtr_SrcEdgeType()
+SrcEdgeType* Scaleform_Render_ArrayPaged::Scaleform_Render_ArrayPaged_dataPtr_SrcEdgeType()
 {
-    unsigned long long page = size >> 4;
-    if (page >= pageCount) {
+    unsigned long long page = Size >> 4;
+    if (page >= NumPages) {
         Scaleform_Render_ArrayPaged_allocPage_SrcEdgeType(page);
     }
-    return &pages[page][static_cast<unsigned int>(size) & 0xf];
+    return &Pages[page][static_cast<unsigned int>(Size) & 0xf];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_SrcEdgeType
 
 // @f4 0x142392ec0  Scaleform/render/render_containers.h:271
 namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_SrcVertexType {
-struct PagedStorage {
-    void* heap;
-    size_t size;
-    size_t pageCount;
-    size_t pageCapacity;
-    uint64_t** pages;
+struct Scaleform_Render_ArrayPaged {
+    void* pHeap;
+    size_t Size;
+    size_t NumPages;
+    size_t MaxPages;
+    uint64_t** Pages;
 };
 
-extern void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(PagedStorage* storage, size_t pageIndex);
+extern void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(Scaleform_Render_ArrayPaged* storage, size_t pageIndex);
 
-uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_SrcVertexType(PagedStorage* storage)
+uint64_t* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_SrcVertexType(Scaleform_Render_ArrayPaged* storage)
 {
     const size_t elementsPerPage = 16;
-    size_t pageIndex = storage->size / elementsPerPage;
-    if (pageIndex >= storage->pageCount) {
+    size_t pageIndex = storage->Size / elementsPerPage;
+    if (pageIndex >= storage->NumPages) {
         Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(storage, pageIndex);
     }
-    return &storage->pages[pageIndex][storage->size % elementsPerPage];
+    return &storage->Pages[pageIndex][storage->Size % elementsPerPage];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_SrcVertexType
 
@@ -3877,26 +3877,26 @@ struct TriangleType
     uint32_t unknown008;
 };
 
-struct Object
+struct Scaleform_Render_ArrayPaged
 {
     uint8_t unknown000[0x8];
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t Size;
+    uint64_t NumPages;
     uint8_t unknown018[0x8];
-    TriangleType** blocks;
+    TriangleType** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_allocPage_Hairliner_TriangleType(Object* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_allocPage_Hairliner_TriangleType(Scaleform_Render_ArrayPaged* object, uint64_t blockIndex);
 
-TriangleType* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_TriangleType(Object* object)
+TriangleType* Scaleform_Render_ArrayPaged_dataPtr_Hairliner_TriangleType(Scaleform_Render_ArrayPaged* object)
 {
-    uint64_t blockIndex = object->count >> 4;
-    if (blockIndex >= object->capacity)
+    uint64_t blockIndex = object->Size >> 4;
+    if (blockIndex >= object->NumPages)
     {
         Scaleform_Render_ArrayPaged_allocPage_Hairliner_TriangleType(object, blockIndex);
     }
-    uint32_t slot = (uint32_t)object->count & 0xf;
-    TriangleType* block = object->blocks[blockIndex];
+    uint32_t slot = (uint32_t)object->Size & 0xf;
+    TriangleType* block = object->Pages[blockIndex];
     return &block[slot];
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_dataPtr_Hairliner_TriangleType
@@ -4242,14 +4242,14 @@ struct HorizontalEdgeType;
 struct HorizontalEdgeType
 {
 	char pad00[0x10];
-	unsigned int u10;
+	unsigned int rv;
 };
 
 void Scaleform_Render_Hairliner_emitEdge(unsigned __int64, unsigned int);
 
 void Scaleform_Render_Hairliner_emitEdge_HorizontalEdgeType(unsigned __int64 auiArg0, HorizontalEdgeType* he, unsigned int vertex)
 {
-	unsigned int u102 = he->u10;
+	unsigned int u102 = he->rv;
 	if (u102 != 0xffffffff)
 	{
 	if (u102 != (unsigned int)vertex)
@@ -4257,7 +4257,7 @@ void Scaleform_Render_Hairliner_emitEdge_HorizontalEdgeType(unsigned __int64 aui
 	Scaleform_Render_Hairliner_emitEdge(auiArg0, u102);
 	}
 	}
-	he->u10 = (unsigned int)vertex;
+	he->rv = (unsigned int)vertex;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_emitEdge_HorizontalEdgeType
 
@@ -4268,14 +4268,14 @@ struct MonoChainType;
 struct MonoChainType
 {
 	char pad00[0x18];
-	unsigned int u18;
+	unsigned int prevVertex;
 };
 
 void Scaleform_Render_Hairliner_emitEdge(unsigned __int64, unsigned int);
 
 void Scaleform_Render_Hairliner_emitEdge_MonoChainType(unsigned __int64 auiArg0, MonoChainType* mc, unsigned int vertex)
 {
-	unsigned int u182 = mc->u18;
+	unsigned int u182 = mc->prevVertex;
 	if (u182 != 0xffffffff)
 	{
 	if (u182 != (unsigned int)vertex)
@@ -4283,7 +4283,7 @@ void Scaleform_Render_Hairliner_emitEdge_MonoChainType(unsigned __int64 auiArg0,
 	Scaleform_Render_Hairliner_emitEdge(auiArg0, u182);
 	}
 	}
-	mc->u18 = (unsigned int)vertex;
+	mc->prevVertex = (unsigned int)vertex;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_emitEdge_MonoChainType
 
@@ -5277,9 +5277,9 @@ class Hairliner {
     struct MonoChainType { void* edge; float xb,xt; unsigned flags,position,lastVertex; };
     struct IntersectionType { MonoChainType* chain1; MonoChainType* chain2; float y; };
     char sweepState[0x1d8];
-    ArrayPaged<MonoChainType*,4,8> chainsAtBottom;
-    ArrayPaged<unsigned,4,16> validChains;
-    ArrayPaged<IntersectionType,4,4> intersections;
+    ArrayPaged<MonoChainType*,4,8> ChainsAtBottom;
+    ArrayPaged<unsigned,4,16> ValidChains;
+    ArrayPaged<IntersectionType,4,4> Intersections;
     void sweepScanbeam(const ArrayPaged<MonoChainType*,4,8>&,float);
     unsigned addEventVertex(const MonoChainType*,float,bool);
     void emitEdge(unsigned,unsigned);
@@ -5290,9 +5290,9 @@ class Hairliner {
 public: void processInterior(float yb);
 };
 void Hairliner::processInterior(float yb) {
-    sweepScanbeam(chainsAtBottom,yb);
-    for (size_t i=0; i<intersections.size; ++i) {
-        IntersectionType& hit = intersections[i];
+    sweepScanbeam(ChainsAtBottom,yb);
+    for (size_t i=0; i<Intersections.size; ++i) {
+        IntersectionType& hit = Intersections[i];
         if (hit.y > yb) {
             unsigned first = addEventVertex(hit.chain1,hit.y,true);
             Connect(hit.chain1,first);

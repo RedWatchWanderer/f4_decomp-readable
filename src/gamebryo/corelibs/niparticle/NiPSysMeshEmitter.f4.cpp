@@ -366,30 +366,30 @@ extern void BSCRC32_GenerateCRC_uint64(unsigned &crc, unsigned __int64 data, uns
 class NiCloningProcess {
 public:
   struct Node {
-    NiObject *key;
-    NiObject *value;
-    Node *next;
+    NiObject *Key;
+    NiObject *Value;
+    Node *pNext;
   };
   void *allocator;
-  unsigned flags, capacity, freeCount, lastFree;
-  Node *sentinel;
+  unsigned flags, m_kCloneMap_uiSize, m_kCloneMap_uiFree, m_kCloneMap_uiLastFree;
+  Node *m_kCloneMap_pTerminator;
   void *allocStorage;
-  Node *entries;
+  Node *m_kCloneMap_pTable;
 
   Node *Find(NiObject *const &key) const {
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
     Node *found = 0;
-    if (entries) {
-      Node *node = entries + (hash & (capacity - 1));
-      if (node && node->next) {
+    if (m_kCloneMap_pTable) {
+      Node *node = m_kCloneMap_pTable + (hash & (m_kCloneMap_uiSize - 1));
+      if (node && node->pNext) {
         do {
-          if (node->key == key) {
+          if (node->Key == key) {
             found = node;
             break;
           }
-          node = node->next;
-        } while (node && node != sentinel);
+          node = node->pNext;
+        } while (node && node != m_kCloneMap_pTerminator);
       }
     }
     return found;
@@ -398,7 +398,7 @@ public:
     Node *found = Find(key);
     bool exists = found != 0;
     if (exists)
-      value = found->value;
+      value = found->Value;
     return exists;
   }
 };
@@ -655,29 +655,29 @@ class BSTriShape : public NiRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer(T* p = 0) : object(p)
+    NiPointer(T* p = 0) : m_pObject(p)
     {
-        if (object) {
-            object->IncRefCount();
+        if (m_pObject) {
+            m_pObject->IncRefCount();
         }
     }
     ~NiPointer()
     {
-        if (object) {
-            object->DecRefCount();
+        if (m_pObject) {
+            m_pObject->DecRefCount();
         }
     }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
+    bool operator!=(const NiPointer& other) const { return m_pObject != other.m_pObject; }
 
     NiPointer& operator=(const NiPointer& other)
     {
-        T* old = object;
-        T* newObject = other.object;
+        T* old = m_pObject;
+        T* newObject = other.m_pObject;
         if (old != newObject) {
             if (newObject) {
                 newObject->IncRefCount();
             }
-            object = newObject;
+            m_pObject = newObject;
             if (old) {
                 old->DecRefCount();
             }
@@ -686,12 +686,12 @@ public:
     }
     NiPointer& operator=(T* other)
     {
-        T* old = object;
+        T* old = m_pObject;
         if (old != other) {
             if (other) {
                 other->IncRefCount();
             }
-            object = other;
+            m_pObject = other;
             if (old) {
                 old->DecRefCount();
             }
@@ -699,7 +699,7 @@ public:
         return *this;
     }
 
-    T* object;
+    T* m_pObject;
 };
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
@@ -718,11 +718,11 @@ public:
 
     void SetSize(unsigned int maxSize);
 
-    T* base;               // +08
-    uint16_t maxSize;      // +10
-    uint16_t size;         // +12 (one past the last used slot)
-    uint16_t emptyCount;   // +14 (used slots)
-    uint16_t growBy;       // +16
+    T* m_pBase;               // +08
+    uint16_t m_usMaxSize;      // +10
+    uint16_t m_usSize;         // +12 (one past the last used slot)
+    uint16_t m_usESize;   // +14 (used slots)
+    uint16_t m_usGrowBy;       // +16
 };
 
 // Changes the capacity: items past the new size are released, the rest are moved to a new block.
@@ -731,30 +731,30 @@ template <>
 void NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape> > >::SetSize(unsigned int uiMaxSize)
 {
     uint16_t newMax = static_cast<uint16_t>(uiMaxSize);
-    if (newMax == maxSize) {
+    if (newMax == m_usMaxSize) {
         return;
     }
-    if (newMax < size) {
-        for (uint16_t i = newMax; i < size; i++) {
-            if (base[i] != NiPointer<BSTriShape>(0)) {
-                base[i] = NiPointer<BSTriShape>(0);
-                emptyCount--;
+    if (newMax < m_usSize) {
+        for (uint16_t i = newMax; i < m_usSize; i++) {
+            if (m_pBase[i] != NiPointer<BSTriShape>(0)) {
+                m_pBase[i] = NiPointer<BSTriShape>(0);
+                m_usESize--;
             }
         }
-        size = newMax;
+        m_usSize = newMax;
     }
-    NiPointer<BSTriShape>* saved = base;
-    maxSize = newMax;
+    NiPointer<BSTriShape>* saved = m_pBase;
+    m_usMaxSize = newMax;
     if (newMax) {
-        base = NiTNewInterface<NiPointer<BSTriShape> >::Allocate(maxSize);
-        for (uint16_t i = 0; i < size; i++) {
-            base[i] = saved[i];
+        m_pBase = NiTNewInterface<NiPointer<BSTriShape> >::Allocate(m_usMaxSize);
+        for (uint16_t i = 0; i < m_usSize; i++) {
+            m_pBase[i] = saved[i];
         }
-        for (uint16_t i = size; i < maxSize; i++) {
-            base[i] = NiPointer<BSTriShape>(0);
+        for (uint16_t i = m_usSize; i < m_usMaxSize; i++) {
+            m_pBase[i] = NiPointer<BSTriShape>(0);
         }
     } else {
-        base = 0;
+        m_pBase = 0;
     }
     NiTNewInterface<NiPointer<BSTriShape> >::Deallocate(saved);
 }
@@ -771,29 +771,29 @@ class NiGeometry : public NiRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer(T* p = 0) : object(p)
+    NiPointer(T* p = 0) : m_pObject(p)
     {
-        if (object) {
-            object->IncRefCount();
+        if (m_pObject) {
+            m_pObject->IncRefCount();
         }
     }
     ~NiPointer()
     {
-        if (object) {
-            object->DecRefCount();
+        if (m_pObject) {
+            m_pObject->DecRefCount();
         }
     }
-    bool operator!=(const NiPointer& other) const { return object != other.object; }
+    bool operator!=(const NiPointer& other) const { return m_pObject != other.m_pObject; }
 
     NiPointer& operator=(const NiPointer& other)
     {
-        T* old = object;
-        T* newObject = other.object;
+        T* old = m_pObject;
+        T* newObject = other.m_pObject;
         if (old != newObject) {
             if (newObject) {
                 newObject->IncRefCount();
             }
-            object = newObject;
+            m_pObject = newObject;
             if (old) {
                 old->DecRefCount();
             }
@@ -802,12 +802,12 @@ public:
     }
     NiPointer& operator=(T* other)
     {
-        T* old = object;
+        T* old = m_pObject;
         if (old != other) {
             if (other) {
                 other->IncRefCount();
             }
-            object = other;
+            m_pObject = other;
             if (old) {
                 old->DecRefCount();
             }
@@ -815,7 +815,7 @@ public:
         return *this;
     }
 
-    T* object;
+    T* m_pObject;
 };
 
 // Gamebryo's array allocator that uses new and delete.  src: PC_PDB_2019 (class name)
@@ -834,11 +834,11 @@ public:
 
     void SetSize(unsigned int maxSize);
 
-    T* base;               // +08
-    uint16_t maxSize;      // +10
-    uint16_t size;         // +12 (one past the last used slot)
-    uint16_t emptyCount;   // +14 (used slots)
-    uint16_t growBy;       // +16
+    T* m_pBase;               // +08
+    uint16_t m_usMaxSize;      // +10
+    uint16_t m_usSize;         // +12 (one past the last used slot)
+    uint16_t m_usESize;   // +14 (used slots)
+    uint16_t m_usGrowBy;       // +16
 };
 
 // Changes the capacity: items past the new size are released, the rest are moved to a new block.
@@ -847,30 +847,30 @@ template <>
 void NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry> > >::SetSize(unsigned int uiMaxSize)
 {
     uint16_t newMax = static_cast<uint16_t>(uiMaxSize);
-    if (newMax == maxSize) {
+    if (newMax == m_usMaxSize) {
         return;
     }
-    if (newMax < size) {
-        for (uint16_t i = newMax; i < size; i++) {
-            if (base[i] != NiPointer<NiGeometry>(0)) {
-                base[i] = NiPointer<NiGeometry>(0);
-                emptyCount--;
+    if (newMax < m_usSize) {
+        for (uint16_t i = newMax; i < m_usSize; i++) {
+            if (m_pBase[i] != NiPointer<NiGeometry>(0)) {
+                m_pBase[i] = NiPointer<NiGeometry>(0);
+                m_usESize--;
             }
         }
-        size = newMax;
+        m_usSize = newMax;
     }
-    NiPointer<NiGeometry>* saved = base;
-    maxSize = newMax;
+    NiPointer<NiGeometry>* saved = m_pBase;
+    m_usMaxSize = newMax;
     if (newMax) {
-        base = NiTNewInterface<NiPointer<NiGeometry> >::Allocate(maxSize);
-        for (uint16_t i = 0; i < size; i++) {
-            base[i] = saved[i];
+        m_pBase = NiTNewInterface<NiPointer<NiGeometry> >::Allocate(m_usMaxSize);
+        for (uint16_t i = 0; i < m_usSize; i++) {
+            m_pBase[i] = saved[i];
         }
-        for (uint16_t i = size; i < maxSize; i++) {
-            base[i] = NiPointer<NiGeometry>(0);
+        for (uint16_t i = m_usSize; i < m_usMaxSize; i++) {
+            m_pBase[i] = NiPointer<NiGeometry>(0);
         }
     } else {
-        base = 0;
+        m_pBase = 0;
     }
     NiTNewInterface<NiPointer<NiGeometry> >::Deallocate(saved);
 }

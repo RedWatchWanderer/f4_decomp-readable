@@ -16,9 +16,9 @@ namespace ns_BGSProcedureUseWeapon_lambda_36a9ba64_operator_call {
 class TESObjectREFR;
 
 // A reference held by a smart pointer handle (NiPointer<TESObjectREFR>).  // src: PDB 1.10.155
-struct NiPointer
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* pPtr;
+    TESObjectREFR* m_pObject;
 };
 
 typedef bool (*IsDeadFn)(TESObjectREFR* pRefr, bool bCheckKillFlag);
@@ -37,7 +37,7 @@ class TESForm
 {
 public:
     TESObjectREFRVtable* vtable;        // 0x000
-    TESFileArray* pSourceFiles;                 // 0x008
+    TESFileArray* SourceFiles;                 // 0x008
     unsigned int iFormFlags;            // 0x010
     unsigned int iFormID;               // 0x014
     unsigned short sInGameFormFlags;    // 0x018
@@ -56,7 +56,7 @@ public:
 struct AimTargetFilter
 {
     TESObjectREFR* ractor;                              // 0x00
-    NiPointer* spattackTarget;                          // 0x08
+    BSPointerHandleSmartPointer* spattackTarget;                          // 0x08
     float* fdistSquaredToTarget;                        // 0x10
     float* fhalfCircleRadiusSq;                         // 0x18
     bool* breadyToFire;                                 // 0x20
@@ -81,7 +81,7 @@ unsigned int AimTargetFilter::operator()(TESObjectREFR* arRef)
 
     if (pTarget != nullptr
         && pTarget != this->ractor
-        && pTarget != this->spattackTarget->pPtr
+        && pTarget != this->spattackTarget->m_pObject
         && ((unsigned char)((unsigned int)pTarget->iFormFlags >> 0xb) & 1) == 0
         && !pTarget->vtable->IsDead(pTarget, false))
     {

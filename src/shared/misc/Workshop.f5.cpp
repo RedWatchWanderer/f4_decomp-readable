@@ -317,7 +317,7 @@ extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
 class bhkWorld {
 public:
   char pad[0x60];
-  hknpBSWorld *pWorld;
+  hknpBSWorld *spWorldNP;
 };
 
 extern bool Workshop_IsWorkshopItem(TESObjectREFR const &arRefr);
@@ -371,9 +371,9 @@ extern void PowerUtils_EnableSparks(bool abEnable, Workshop::ContextData const &
 extern void Workshop_DestroyItem(Workshop::ContextData const &arContext, RefrPointer &arspRefr, bool aPreExisting, bool aRemovingAttachedWire, bool aBatch);
 
 struct SplineLinks {
-  RefrHandle &endpoint1;
+  RefrHandle &arhSplineAttachPoint0;
   unsigned &linkType1;
-  RefrHandle &endpoint2;
+  RefrHandle &arhSplineAttachPoint1;
   unsigned &linkType2;
 };
 extern void ExtraDataList_ForEachPowerLink_lambda_f072903c(ExtraDataList *, SplineLinks &);
@@ -414,7 +414,7 @@ extern void ExtraDataList_ForEachPowerLink(ExtraDataList *self, SplineUtils::Gat
 
 struct ContextPowerLinks {
   const Workshop::ContextData *&context;
-  unsigned &count;
+  unsigned &aLevel;
 };
 extern void ExtraDataList_ForEachLinkedRefChild_lambda_e4fa9703(ExtraDataList *self, ContextPowerLinks &arFunc, BGSKeyword *apKeyword);
 __forceinline void NotifyPowerLinks(const Workshop::ContextData &arContext, TESObjectREFR *apRefr, BGSKeyword *apKeyword) {
@@ -523,8 +523,8 @@ void Workshop::FinishDestroyItem(const ContextData &arContext, RefrPointer &arsp
     TESObjectCELL *pCell;
     if (arspRefr->Is3DActive() && (pCell = arspRefr->GetParentCell()) != 0) {
       bhkWorld *pbhkWorld = TESObjectCELL_GetbhkWorld(pCell);
-      if (pbhkWorld && pbhkWorld->pWorld) {
-        hknpBSWorld *pWorld = pbhkWorld->pWorld;
+      if (pbhkWorld && pbhkWorld->spWorldNP) {
+        hknpBSWorld *pWorld = pbhkWorld->spWorldNP;
         WorldLock lock(pWorld);
         hkAabb refrAabb;
         AabbVisitor visit = {refrAabb};
@@ -553,7 +553,7 @@ extern "C" ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 struct ActorValue {
     uint64_t unk00[0x400 / 8];
-    ActorValueInfo* avInfo400;
+    ActorValueInfo* pWORKSHOP_POWER_CONNECTION;
 
     static ActorValue* QInstance() {
         return BSTSingletonImplicit_ActorValue_QInstance();
@@ -583,15 +583,15 @@ struct TESObjectREFR {
     }
 };
 
-struct RefArray {
-    TESObjectREFR** data;
-    uint32_t capacity;
+struct BSTArray_NiPointer_TESObjectREFR {
+    TESObjectREFR** pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct RefHolder {
-    TESObjectREFR* ref;
+    TESObjectREFR* m_pObject;
 };
 
 extern "C" bool Workshop_CheckSplineConnectionDistance(TESObjectREFR* a_other, TESObjectREFR* a_ref);
@@ -610,24 +610,24 @@ inline void* GetMagicType() {
     return PowerUtils_PowerConnectionKeyword_pForm;
 }
 
-struct WorkshopData {
+struct TESObjectCELL {
     uint64_t unk00[0x70 / 8];
-    RefArray refs;
+    BSTArray_NiPointer_TESObjectREFR ReferencesA;
     uint64_t unk88[(0xC0 - 0x84) / 8];
-    BSSpinLock m_lock;
+    BSSpinLock kSpinLock;
 
     uint32_t ProcessRefs(RefHolder** a_holder);
 };
 
-uint32_t WorkshopData::ProcessRefs(RefHolder** aFunc) {
-    LockGuard guard(&m_lock);
-    for (int64_t i = static_cast<int32_t>(refs.size) - 1; i >= 0; --i) {
-        TESObjectREFR* ref = refs.data[i];
+uint32_t TESObjectCELL::ProcessRefs(RefHolder** aFunc) {
+    LockGuard guard(&kSpinLock);
+    for (int64_t i = static_cast<int32_t>(ReferencesA.iSize) - 1; i >= 0; --i) {
+        TESObjectREFR* ref = ReferencesA.pBuffer[i];
         if (!ref) {
             continue;
         }
         ActorValue* av = ActorValue::QInstance();
-        if (ref->avOwner.GetActorValue(av->avInfo400) == 0.0f &&
+        if (ref->avOwner.GetActorValue(av->pWORKSHOP_POWER_CONNECTION) == 0.0f &&
             !ref->extraList.HasType(GetMagicType(), 0)) {
             continue;
         }
@@ -635,7 +635,7 @@ uint32_t WorkshopData::ProcessRefs(RefHolder** aFunc) {
         if (!base) {
             continue;
         }
-        TESObjectREFR* other = (*aFunc)->ref;
+        TESObjectREFR* other = (*aFunc)->m_pObject;
         if (other == ref) {
             continue;
         }

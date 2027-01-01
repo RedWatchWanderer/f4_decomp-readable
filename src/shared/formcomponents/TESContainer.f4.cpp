@@ -105,11 +105,11 @@ struct ContainerItemExtra {
 };
 
 struct ContainerObject {
-    uint32_t count;     // +0x00
-    const void* key;    // +0x08
-    ContainerItemExtra* extra;   // +0x10
+    uint32_t i_count;     // +0x00
+    const void* pObj;    // +0x08
+    ContainerItemExtra* pItemExtra;   // +0x10
 
-    ContainerObject() : count(1), key(0), extra(0) {}
+    ContainerObject() : i_count(1), pObj(0), pItemExtra(0) {}
 };
 
 struct TESContainer {
@@ -132,9 +132,9 @@ ContainerObject* TESContainer::TESContainer_AddObject_TESObject(TESObject* apObj
     bool found = false;
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
         entry = pContainerObjectsA[i];
-        if (entry && entry->key == apObj) {
-            if (entry->extra) {
-                if (apExtra && !entry->extra->ContainerItemExtra_Compare(apExtra)) {
+        if (entry && entry->pObj == apObj) {
+            if (entry->pItemExtra) {
+                if (apExtra && !entry->pItemExtra->ContainerItemExtra_Compare(apExtra)) {
                     found = true;
                     break;
                 }
@@ -147,17 +147,17 @@ ContainerObject* TESContainer::TESContainer_AddObject_TESObject(TESObject* apObj
     if (!found) {
         void* memory = AllocateFromHeap(sizeof(ContainerObject));
         entry = memory ? new (memory) ContainerObject() : 0;
-        entry->count = aiCount;
-        entry->key = apObj;
+        entry->i_count = aiCount;
+        entry->pObj = apObj;
         if (apExtra) {
             void* data = AllocateFromHeap(sizeof(ContainerItemExtra));
             ContainerItemExtra* copy = data ? static_cast<ContainerItemExtra*>(data)->ContainerItemExtra_ctor() : 0;
-            entry->extra = copy;
+            entry->pItemExtra = copy;
             copy->ContainerItemExtra_Copy(apExtra);
         }
         TESContainer_AddToHead(entry);
     } else {
-        entry->count += aiCount;
+        entry->i_count += aiCount;
     }
     return entry;
 }

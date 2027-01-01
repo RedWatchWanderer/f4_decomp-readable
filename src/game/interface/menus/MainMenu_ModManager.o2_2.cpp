@@ -106,17 +106,17 @@ public:
       Add(value);
   }
 };
-class FixedStringBuffer260 {
+class BSStaticStringT_260 {
 public:
-  char storage[260];
-  char *text;
-  unsigned short length, capacity;
-  FixedStringBuffer260() : text(0), length(0), capacity(0) {}
-  ~FixedStringBuffer260() { text = 0; }
-  const char *c_str() const { return text ? text : ""; }
+  char pMemberString[260];
+  char *pString;
+  unsigned short sLen, capacity;
+  BSStaticStringT_260() : pString(0), sLen(0), capacity(0) {}
+  ~BSStaticStringT_260() { pString = 0; }
+  const char *c_str() const { return pString ? pString : ""; }
 };
 
-extern int FormatFixedString260(FixedStringBuffer260 *, const char *, ...);
+extern int FormatFixedString260(BSStaticStringT_260 *, const char *, ...);
 class BSGameDataSystemUtility {
 public:
   static BSGameDataSystemUtility &QInstance();
@@ -141,14 +141,14 @@ bool WriteOut(const BSTArray<TESFile *> &);
 class IMessageBoxCallback {
 public:
   const void *vtable;
-  unsigned refCount;
+  unsigned uiRefCount;
 };
 extern const void *const ModManager_ModsChanged_ConfirmResetCallback_vftable[];
 namespace ModManager {
 class ModsChanged_ConfirmResetCallback : public IMessageBoxCallback {
 public:
   ModsChanged_ConfirmResetCallback() {
-    refCount = 0;
+    uiRefCount = 0;
     vtable = ModManager_ModsChanged_ConfirmResetCallback_vftable;
   }
   static void *operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
@@ -182,7 +182,7 @@ void StartMenuBase::InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult,
   bool changed = false;
   BSTArray<BSFixedString, BSScrapArrayAllocator> pluginToDisableA;
   char strTemp[260] = {};
-  FixedStringBuffer260 strPath;
+  BSStaticStringT_260 strPath;
   const char *suffix = sModsDownloadDirectory_uValue_str;
   FormatFixedString260(&strPath, "%s%s", BSGameDataSystemUtility::QInstance().cDataPath, suffix);
   {

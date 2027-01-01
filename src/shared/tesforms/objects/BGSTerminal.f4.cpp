@@ -171,7 +171,7 @@ public:
     BSFixedString& operator=(const char* string);
     const char* QString() const;
 
-    const char* data;
+    const char* pData;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -206,7 +206,7 @@ public:
 
         char ItemText[8];
         char ResponseText[8];
-        TESTexture* pDisplayTexture;    // 0x10 (USelectionResult)
+        TESTexture* unSelectionResult;    // 0x10 (USelectionResult)
         char Conditions[8];
         unsigned short usID;
         unsigned char ucFlags;
@@ -220,11 +220,11 @@ void BGSTerminal::MenuItem::SetDisplayResult(const TESTexture* apTexture)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
-    pDisplayTexture = memory ? new (memory) TESTexture : 0;
+    unSelectionResult = memory ? new (memory) TESTexture : 0;
     if (apTexture)
     {
         const char* text = apTexture->TextureName.QString();
-        TESTexture* pTexture = pDisplayTexture;
+        TESTexture* pTexture = unSelectionResult;
         ScopedMemoryContext_1403071f0 scope(0x62);
         pTexture->TextureName = text;
     }
@@ -463,7 +463,7 @@ public:
 class BGSLocalizedString {
 public:
     void LoadChunk(TESFile&);
-    void* text;
+    void* StringData;
 };
 
 class TESCondition {
@@ -477,7 +477,7 @@ public:
     TESTexture();
     virtual ~TESTexture();
     static void LoadTextureChunk(TESTexture*, TESFile*);
-    void* fileName;
+    void* TextureName;
 };
 
 

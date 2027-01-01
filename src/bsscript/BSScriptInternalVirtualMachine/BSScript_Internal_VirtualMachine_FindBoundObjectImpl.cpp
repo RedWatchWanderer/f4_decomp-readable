@@ -79,7 +79,7 @@ namespace BSScript
         virtual ~ObjectTypeInfo();
 
         long uiRefCount;        // 0x8
-        BSFixedString kName;    // 0x10
+        BSFixedString sName;    // 0x10
 
         void IncRef() { _InterlockedIncrement(&uiRefCount); }
         unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
@@ -283,7 +283,7 @@ namespace BSScript
                 attachedList.ForEach(kFunctor);
 
                 if (!arAttachedObj.pPtr &&
-                    (abAllowConst || (pconstObjType.pPtr && pconstObjType.pPtr->kName.pData == stypeName.pData)) &&
+                    (abAllowConst || (pconstObjType.pPtr && pconstObjType.pPtr->sName.pData == stypeName.pData)) &&
                     pconstObj.pPtr)
                 {
                     Object* pobj = pconstObj.pPtr;

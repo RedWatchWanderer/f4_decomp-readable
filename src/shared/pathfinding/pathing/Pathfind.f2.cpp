@@ -19,30 +19,30 @@ struct Point {
 };
 struct MeshInfo;
 struct BSPathingLocation {
-    Point position; MeshInfo* mesh; void* world; void* cell; unsigned short triangle, flags;
+    Point Location; MeshInfo* pNavMesh; void* pNavMeshes; void* spCell; unsigned short usTriangle, flags;
 };
 struct Door { char referenceData[0xd0]; Point position; };
 struct NavLink;
-struct ObjectHandle { unsigned value; };
+struct ObjectHandle { unsigned iBits; };
 struct BSPathingCell { virtual ~BSPathingCell(); volatile long references; };
-struct DoorStep { Door* door; void* cell; void* context; };
+struct DoorStep { Door* pDoor; void* cell; void* context; };
 template<class T> struct ScrapArray {
     void* heap; T* data; unsigned capacity, flags, count;
 };
-struct Route { ScrapArray<void*> steps; ScrapArray<NavLink*> links; };
+struct Route { ScrapArray<void*> Infos; ScrapArray<NavLink*> Doors; };
 struct DoorResults {
-    void* visited; unsigned visitedCapacity, visitedFlags, visitedCount;
-    DoorStep* doors; unsigned capacity, flags, count; void* lastLocation[3]; bool partial;
+    void* Spaces_pBuffer; unsigned Spaces_iAllocSize, visitedFlags, Spaces_iSize;
+    DoorStep* Doors_pBuffer; unsigned Doors_iAllocSize, flags, Doors_iSize; void* lastLocation[3]; bool bWorldMapOnly;
 };
 struct TeleportDoorSearch {
-    char traversal[0x158]; void* origin[3]; BSPathingLocation destination;
-    unsigned char useTarget; void* target[2]; unsigned flags; float cost;
-    BSPathingLockData* context; unsigned mode;
+    char traversal[0x158]; void* StartNode[3]; BSPathingLocation StartLocation;
+    unsigned char GoalNode_bWorldSpace; void* target[2]; unsigned Restrictions; float fMaxDist;
+    BSPathingLockData* pLockData; unsigned DoorLockDisposition;
 };
 class BSNavmeshInfo;
 struct BSNavmeshInfoSearch {
-    char traversal[0x210]; void* start; Point end;
-    BSNavmeshInfo* endMesh; void* filter; unsigned mode; unsigned char flags[4];
+    char traversal[0x210]; void* pStartMesh; Point GoalLocation;
+    BSNavmeshInfo* pGoalMesh; void* pActorLockData; unsigned DoorLockDisposition; unsigned char flags[4];
 };
 struct RouteManager;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
@@ -71,32 +71,32 @@ void* TESObjectREFR_GetTeleport(Door*);
 const Point* DoorTeleportData_GetTeleportPosition(void*);
 
 static inline void clearRoute(Route& route) {
-    BSTArray_dtor_BSTSmartPointer_BSPathingDoor(&route.links);
-    if (route.steps.data) {
-        BSScrapArrayAllocator_Deallocate(&route.steps);
-        route.steps.count = 0;
+    BSTArray_dtor_BSTSmartPointer_BSPathingDoor(&route.Doors);
+    if (route.Infos.data) {
+        BSScrapArrayAllocator_Deallocate(&route.Infos);
+        route.Infos.count = 0;
     }
-    BSTArrayBase_dtor(&route.steps.count);
+    BSTArrayBase_dtor(&route.Infos.count);
 }
 
 // Finds the next door on a route and optionally measures the distance to the destination.
 bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& arStartLoc, BSPathingLocation& arGoalLoc, void* arLockData,
                    ObjectHandle* outHandle, unsigned aeDoorLockDisp, float* apfApproxDistOut) {
-    outHandle->value = BSUntypedPointerHandle_21_5_hNull;
+    outHandle->iBits = BSUntypedPointerHandle_21_5_hNull;
     bool found = false, searchDoors = true;
     if (BSPathingLocation_ResolveNavMeshInfo(&arStartLoc) && BSPathingLocation_ResolveNavMeshInfo(&arGoalLoc)) {
         Route infoPath;
         BSScrapNavmeshInfoPath_ctor(&infoPath);
-        MeshInfo* goalMesh = arGoalLoc.mesh;
-        MeshInfo* startMesh = arStartLoc.mesh;
-        if (BSPathing_BuildNavmeshInfoPathUsingPrecomputedPaths(manager, 0, &arStartLoc.position, startMesh, &arGoalLoc.position, goalMesh, &infoPath, aeDoorLockDisp)) {
+        MeshInfo* goalMesh = arGoalLoc.pNavMesh;
+        MeshInfo* startMesh = arStartLoc.pNavMesh;
+        if (BSPathing_BuildNavmeshInfoPathUsingPrecomputedPaths(manager, 0, &arStartLoc.Location, startMesh, &arGoalLoc.Location, goalMesh, &infoPath, aeDoorLockDisp)) {
             searchDoors = false;
             if (apfApproxDistOut) *apfApproxDistOut = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(manager, &arStartLoc, &arGoalLoc, &infoPath);
-            if (infoPath.links.count) {
-                for (unsigned i = 0; i < infoPath.links.count; ++i) {
-                    if (infoPath.links.data[i]) {
+            if (infoPath.Doors.count) {
+                for (unsigned i = 0; i < infoPath.Doors.count; ++i) {
+                    if (infoPath.Doors.data[i]) {
                         ObjectHandle handle;
-                        *outHandle = *PathingDoor_QDoor(infoPath.links.data[i], &handle);
+                        *outHandle = *PathingDoor_QDoor(infoPath.Doors.data[i], &handle);
                         found = true;
                     }
                 }
@@ -110,13 +110,13 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& arSta
         DoorResults telePath;
         TeleportPath_ctor(&telePath);
         if (TeleportDoorSearch_BuildNodePath(&teleSearch, &arStartLoc, &arGoalLoc, &telePath, BSPathing_TELEPORT_DOOR_PATH_RESTRICTION::TELEPORT_DOOR_PATH_NONE, 0.0f, arLockData, aeDoorLockDisp)) {
-            if (telePath.count) {
-                Door* first = telePath.doors[0].door;
+            if (telePath.Doors_iSize) {
+                Door* first = telePath.Doors_pBuffer[0].pDoor;
                 ObjectHandle handle;
                 *outHandle = *TESObjectREFR_GetHandle(first, &handle);
                 found = true;
                 if (apfApproxDistOut) {
-                    Point position = arStartLoc.position;
+                    Point position = arStartLoc.Location;
                     float total = 0;
                     unsigned index = 0;
                     BSNavmeshInfoSearch infoSearch;
@@ -131,22 +131,22 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& arSta
                     if (held && !_InterlockedDecrement(&held->references))
                         delete held;
                     if (BSPathingLocation_ResolveNavMeshInfo(&doorLoc) &&
-                       BSNavmeshInfoSearch_Pathfind(&infoSearch, 0, &arStartLoc.position, arStartLoc.mesh, &doorLoc.position, doorLoc.mesh, &infoPath, aeDoorLockDisp, false)) {
+                       BSNavmeshInfoSearch_Pathfind(&infoSearch, 0, &arStartLoc.Location, arStartLoc.pNavMesh, &doorLoc.Location, doorLoc.pNavMesh, &infoPath, aeDoorLockDisp, false)) {
                         total = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(manager, &arStartLoc, &doorLoc, &infoPath);
                         position = *TESObjectREFR_GetLinkedDoorTeleportPosition(first);
                         index = 1;
                     }
-                    for (; index < telePath.count; ++index) {
-                        Door* door = telePath.doors[index].door;
+                    for (; index < telePath.Doors_iSize; ++index) {
+                        Door* door = telePath.Doors_pBuffer[index].pDoor;
                         total += door->position.distance(position);
                         position = *DoorTeleportData_GetTeleportPosition(TESObjectREFR_GetTeleport(door));
                     }
-                    *apfApproxDistOut = arGoalLoc.position.distance(position)+total;
+                    *apfApproxDistOut = arGoalLoc.Location.distance(position)+total;
                     BSPathingLocation_dtor(&doorLoc);
                     clearRoute(infoPath);
                     BSNavmeshInfoSearch_dtor(&infoSearch);
                 }
-            } else if (apfApproxDistOut) *apfApproxDistOut = arStartLoc.position.distance(arGoalLoc.position);
+            } else if (apfApproxDistOut) *apfApproxDistOut = arStartLoc.Location.distance(arGoalLoc.Location);
         }
         TeleportPath_dtor(&telePath);
         TeleportDoorSearch_dtor(&teleSearch);

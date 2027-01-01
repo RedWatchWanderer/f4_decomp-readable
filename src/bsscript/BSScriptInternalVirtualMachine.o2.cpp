@@ -34,26 +34,26 @@ struct ScatterTableHeader
     ScatterTableEntry* GetFreeEntry(ScatterTableEntry* entries);
 
     uint32_t pad00;
-    uint32_t capacity;   // +0x04
-    uint32_t freeCount;  // +0x08
-    uint32_t freeIndex;  // +0x0c
+    uint32_t uiSize;   // +0x04
+    uint32_t uiFree;  // +0x08
+    uint32_t uiLastFree;  // +0x0c
 };
 
 // src: reasoned name (BSTScatterTable get_free_entry): walks down from the last free slot to the next unused one.
 ScatterTableEntry* ScatterTableHeader::GetFreeEntry(ScatterTableEntry* apTable)
 {
     ScatterTableEntry* presult = 0;
-    if (freeCount)
+    if (uiFree)
     {
-        uint32_t mask = capacity - 1;
+        uint32_t mask = uiSize - 1;
         do
         {
-            freeIndex = (freeIndex - 1) & mask;
-            ScatterTableEntry* pentry = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            ScatterTableEntry* pentry = &apTable[uiLastFree];
             if (!pentry->next)
                 presult = pentry;
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -61,24 +61,24 @@ ScatterTableEntry* ScatterTableHeader::GetFreeEntry(ScatterTableEntry* apTable)
 
 // @f4 0x142766ff0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_VirtualMachine {
-struct HashEntry
+struct BSTScatterTableEntry
 {
     char field_0[0x18];
-    HashEntry* next;
+    BSTScatterTableEntry* pNext;
 };
 
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
-HashEntry* BSTScatterTableKernel_GetNewEntry_VirtualMachine(HashTable* table, HashEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_VirtualMachine(HashTable* table, BSTScatterTableEntry* apTable)
 {
-    HashEntry* presult = 0;
+    BSTScatterTableEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* pentry = &apTable[table->freeCursor];
-            if (!pentry->next)
+            BSTScatterTableEntry* pentry = &apTable[table->freeCursor];
+            if (!pentry->pNext)
                 presult = pentry;
         } while (!presult);
         table->freeCount = count - 1;
@@ -89,24 +89,24 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_VirtualMachine(HashTable* table, Ha
 
 // @f4 0x142767040  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_AttachedScript {
-struct HashEntry
+struct BSTScatterTableEntry
 {
     char field_0[0x18];
-    HashEntry* next;
+    BSTScatterTableEntry* pNext;
 };
 
 
 // Finds an unused entry by scanning the table backwards from its free cursor; returns it, or null when none are free.
-HashEntry* BSTScatterTableKernel_GetNewEntry_AttachedScript(HashTable* table, HashEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_AttachedScript(HashTable* table, BSTScatterTableEntry* apTable)
 {
-    HashEntry* presult = 0;
+    BSTScatterTableEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
         uint32_t mask = table->capacity - 1;
         do {
             table->freeCursor = (table->freeCursor - 1) & mask;
-            HashEntry* pentry = &apTable[table->freeCursor];
-            if (!pentry->next)
+            BSTScatterTableEntry* pentry = &apTable[table->freeCursor];
+            if (!pentry->pNext)
                 presult = pentry;
         } while (!presult);
         table->freeCount = count - 1;
@@ -118,36 +118,36 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_AttachedScript(HashTable* table, Ha
 // @f4 0x142767090  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_Internal_EventRelay {
 // BSTScatterTableEntry<unsigned___int64, BSTSmartPointer<BSScript::Internal::EventRelay,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntry {
-    uint64_t key;
-    void* value;
-    UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys unsigned___int64 and values BSTSmartPointer<BSScript::Internal::EventRelay,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntry* entries);
+    BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntry* UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* apTable)
 {
-    UInt64BSTSmartPointerBSScript_Internal_EventRelayBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -183,36 +183,36 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_Object(HashTable* table, Has
 // @f4 0x142767150  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_Struct {
 // BSTScatterTableEntry<unsigned___int64, BSTSmartPointer<BSScript::Struct,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry {
-    uint64_t key;
-    void* value;
-    UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys unsigned___int64 and values BSTSmartPointer<BSScript::Struct,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry* entries);
+    BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry* UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* apTable)
 {
-    UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -221,36 +221,36 @@ UInt64BSTSmartPointerBSScript_StructBSTSmartPointerIntrusiveRefCountEntry* UInt6
 // @f4 0x1427671b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSTScatterTableHeapAllocator {
 // BSTScatterTableEntry<unsigned___int64, unsigned___int64>: one slot of the hash table.
-struct UInt64UInt64Entry {
-    uint64_t key;
-    uint64_t value;
-    UInt64UInt64Entry* next;
+struct BSTScatterTableEntry_unsigned___int64_unsigned___int64 {
+    uint64_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_unsigned___int64_unsigned___int64* pNext;
 };
 
 // BSTScatterTableKernel for keys unsigned___int64 and values unsigned___int64: the counts of a hash table.
-struct UInt64UInt64EntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UInt64UInt64Entry* GetNewEntry(UInt64UInt64Entry* entries);
+    BSTScatterTableEntry_unsigned___int64_unsigned___int64* GetNewEntry(BSTScatterTableEntry_unsigned___int64_unsigned___int64* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UInt64UInt64Entry* UInt64UInt64EntryKernel::GetNewEntry(UInt64UInt64Entry* apTable)
+BSTScatterTableEntry_unsigned___int64_unsigned___int64* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_unsigned___int64_unsigned___int64* apTable)
 {
-    UInt64UInt64Entry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_unsigned___int64_unsigned___int64* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -406,34 +406,34 @@ void* BSTBTreePolicy_NewNode_BSScript(layout::BSTBTreePolicy_Object* pool)
 // @f4 0x142767b00  bscore/bstlocklessqueue.h:289
 // Lock-free ring of 256 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
 struct LockFreePointerRing {
-    void* slots[256];
-    volatile long readReserveIndex;
+    void* QueueA[256];
+    volatile long uiQueueStart;
     char pad804[0x7c];
-    volatile long readIndex;
+    volatile long uiQueueFetched;
     char pad884[0x7c];
-    volatile long publishIndex;
+    volatile long uiQueueEnd;
 };
 
 // src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
 void* PopPointer(LockFreePointerRing* ring)
 {
-    long i = ring->readReserveIndex;
+    long i = ring->uiQueueStart;
     for (;;) {
-        if (i == ring->publishIndex)
+        if (i == ring->uiQueueEnd)
             return 0;
-        if (_InterlockedCompareExchange(&ring->readReserveIndex, i + 1, i) == i)
+        if (_InterlockedCompareExchange(&ring->uiQueueStart, i + 1, i) == i)
             break;
-        i = ring->readReserveIndex;
+        i = ring->uiQueueStart;
     }
-    void* pelement = ring->slots[i & 0xff];
-    ring->slots[i & 0xff] = 0;
-    long j = ring->readIndex;
-    while (!ring->slots[ring->readIndex & 0xff]) {
-        if (ring->readIndex == ring->readReserveIndex)
+    void* pelement = ring->QueueA[i & 0xff];
+    ring->QueueA[i & 0xff] = 0;
+    long j = ring->uiQueueFetched;
+    while (!ring->QueueA[ring->uiQueueFetched & 0xff]) {
+        if (ring->uiQueueFetched == ring->uiQueueStart)
             break;
-        if (_InterlockedCompareExchange(&ring->readIndex, j + 1, j) != j)
+        if (_InterlockedCompareExchange(&ring->uiQueueFetched, j + 1, j) != j)
             break;
-        j = ring->readIndex;
+        j = ring->uiQueueFetched;
     }
     return pelement;
 }
@@ -598,59 +598,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSScript_StatsEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSScript_StatsEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSScript_StatsEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSScript_StatsEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSScript_StatsEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSScript_StatsEvent::BSTEventSource_BSScript_StatsEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSScript_StatsEvent_Notify
 
@@ -658,18 +658,18 @@ void Unknown::BSTEventSource_BSScript_StatsEvent_Notify(const UnknownEvent* arEv
 struct Queue {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual bool DoTryPop(void* out);
-    volatile long lock;
+    volatile long uiLock;
     bool BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_Pop(void* aMessage);
 };
 bool Queue::BSTCommonMessageQueue_BSScript_Internal_FunctionMessage_Pop(void* aMessage) {
     bool acquired;
     do {
-        acquired = _InterlockedCompareExchange(&lock, 1, 0) == 0;
+        acquired = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;
     } while (!acquired);
     _mm_mfence();
     bool bResult = DoTryPop(aMessage);
     _mm_mfence();
-    _InterlockedCompareExchange(&lock, 0, 1);
+    _InterlockedCompareExchange(&uiLock, 0, 1);
     return bResult;
 }
 
@@ -773,15 +773,15 @@ public:
     virtual bool DoTryPush(const T& message);
     virtual bool DoTryPop(T& message);
 
-    uint32_t queueLock;
+    uint32_t uiLock;
 };
 
 template <class T>
 bool BSTCommonMessageQueue<T>::Push(const T& aMessage)
 {
-    LockWord(queueLock);
+    LockWord(uiLock);
     bool bResult = DoTryPush(aMessage);
-    UnlockWord(queueLock);
+    UnlockWord(uiLock);
     return bResult;
 }
 
@@ -804,42 +804,42 @@ void BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Push(void)
 // @f4 0x142768190  bscore/bstbtree.h:347
 struct BTreeNode
 {
-    uint64_t keys[6];
-    BTreeNode* children[7];
-    uint32_t count;
+    uint64_t Entries[6];
+    BTreeNode* pNodes[7];
+    uint32_t uiUsedEntries;
 };
 
 struct BTreeSet
 {
-    uint64_t unk00;
+    uint64_t pScrapHeap;
     uint64_t unk08;
-    BTreeNode* root;
+    BTreeNode* pRoot;
 };
 bool BSTBTreePolicy_QContainsKeyImpl_BSTSmartPointer(BTreeSet* set, const uint64_t& key)
 {
-    if (set->root)
+    if (set->pRoot)
     {
         bool found = false;
-        BTreeNode* node = set->root;
+        BTreeNode* node = set->pRoot;
         do
         {
-            uint32_t count = node->count;
+            uint32_t count = node->uiUsedEntries;
             uint32_t lo = 0;
             uint32_t hi = count;
             while (lo < hi)
             {
                 uint32_t mid = (lo + hi) >> 1;
-                if (key <= node->keys[mid])
+                if (key <= node->Entries[mid])
                     hi = mid;
                 else
                     lo = mid + 1;
             }
-            if (hi < count && node->keys[hi] == key)
+            if (hi < count && node->Entries[hi] == key)
             {
                 found = true;
                 break;
             }
-            node = node->children[hi];
+            node = node->pNodes[hi];
         } while (node);
         return found;
     }
@@ -850,10 +850,10 @@ bool BSTBTreePolicy_QContainsKeyImpl_BSTSmartPointer(BTreeSet* set, const uint64
 namespace ns_BSScript_Internal_WritableTypeTable_QEmpty {
 struct Array {
     char pad00[0xc];
-    uint32_t end;    // 0C
-    uint32_t begin;  // 10
+    uint32_t uiSize;    // 0C
+    uint32_t uiFree;  // 10
 
-    uint32_t Count() const { return end - begin; }
+    uint32_t Count() const { return uiSize - uiFree; }
 };
 struct WritableTypeTable {
     Array* pObjTypeMap;
@@ -897,8 +897,8 @@ struct Counter
 	void* unk00;   // 00
 	void* unk08;   // 08
 	int unk10;     // 10
-	int m_first;   // 14
-	int m_second;  // 18
+	int kEvents_uiSize;   // 14
+	int kEvents_uiFree;  // 18
 
 	bool BSScript_Internal_EventRelay_QHasRelays() const;
 };
@@ -906,7 +906,7 @@ struct Counter
 // True when the two values differ (their difference is not zero).
 bool Counter::BSScript_Internal_EventRelay_QHasRelays() const
 {
-	return m_first - m_second != 0;
+	return kEvents_uiSize - kEvents_uiFree != 0;
 }
 
 // @f4 0x1427682f0  bsscript/BSScriptObject.h:70
@@ -920,14 +920,14 @@ namespace ns_BSScript_Stack_QIsInitStack {
 struct Stack
 {
     char pad00[0x84];
-    uint32_t state;                 // 0x84
+    uint32_t eStackType;                 // 0x84
 
     bool BSScript_Stack_QIsInitStack() const;
 };
 
 bool Stack::BSScript_Stack_QIsInitStack() const
 {
-    return state - 1 <= 1;
+    return eStackType - 1 <= 1;
 }
 }   // namespace ns_BSScript_Stack_QIsInitStack
 
@@ -1114,11 +1114,11 @@ int PreSaveFunctor::QObjectCount() {
 namespace ns_BSScript_Stack_QOwningTasklet {
 struct Stack {
     char m_pad_0x0[0x88];
-    void* m_value;
+    void* pOwningTasklet;
     void* QOwningTasklet();
 };
 
-void* Stack::QOwningTasklet() { return m_value; }
+void* Stack::QOwningTasklet() { return pOwningTasklet; }
 }   // namespace ns_BSScript_Stack_QOwningTasklet
 
 // @f4 0x142768490  bssystem/bstpointerandflags.h:46
@@ -1215,31 +1215,31 @@ int BSTHashMapBase_QSize_uint64_EventRelay(const int* bounds)
 
 // @f4 0x142768540  bscore/BSTObjectArena.h:154
 namespace ns_BSTObjectArena_QSize_BSScript {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    int unk38;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
+    uint64_t pCurrHeadPos;
+    int Size;
 };
 
-int BSTObjectArena_QSize_BSScript(UnkObject* self) {
-    return self->unk38;
+int BSTObjectArena_QSize_BSScript(BSTObjectArena* self) {
+    return self->Size;
 }
 }   // namespace ns_BSTObjectArena_QSize_BSScript
 
 // @f4 0x142768550  bscore/bstsmallsharedarray.h:152
 namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_QSize {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
-    int value;
+struct BSTSmallSharedArray_BSScript_Internal_AttachedScript {
+    int uiSize;
 };
 
 // Returns the object's value field.
-int BSTSmallSharedArray_BSScript_Internal_AttachedScript_QSize(Owner* self) { return self->value; }
+int BSTSmallSharedArray_BSScript_Internal_AttachedScript_QSize(BSTSmallSharedArray_BSScript_Internal_AttachedScript* self) { return self->uiSize; }
 }   // namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_QSize
 
 // @f4 0x142768560  bscore/BSTScatterTable.h:1243
@@ -1294,19 +1294,19 @@ uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
 
 // @f4 0x1427685b0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BSTSmallSharedArray {
-struct Object
+struct BSTScatterTableBase
 {
     uint32_t BSTScatterTableBase_QSizeImpl_BSTSmallSharedArray() const;
 
     uint8_t unk00[0x4];
-    uint32_t total; // 0x04
-    uint32_t used; // 0x08
+    uint32_t uiSize; // 0x04
+    uint32_t uiFree; // 0x08
 };
 
 // The difference of the two counts.
-uint32_t Object::BSTScatterTableBase_QSizeImpl_BSTSmallSharedArray() const
+uint32_t BSTScatterTableBase::BSTScatterTableBase_QSizeImpl_BSTSmallSharedArray() const
 {
-    return total - used;
+    return uiSize - uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSTSmallSharedArray
 
@@ -1320,19 +1320,19 @@ uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
 namespace ns_BSScript_Stack_QStackType {
 struct Stack {
     char m_pad_0x0[0x84];
-    int m_value;
+    int eStackType;
     int QStackType();
 };
 
-int Stack::QStackType() { return m_value; }
+int Stack::QStackType() { return eStackType; }
 }   // namespace ns_BSScript_Stack_QStackType
 
 // @f4 0x1427685e0  bsscript/BSScriptStack.h:320
 namespace ns_BSScript_Stack_QState {
 struct Stack {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t rkPolicy;
+    uint64_t pProfilePolicy;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -1342,13 +1342,13 @@ struct Stack {
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    int unk68;
+    uint64_t pTop;
+    int eState;
     int QState();
 };
 
 int Stack::QState() {
-    return unk68;
+    return eState;
 }
 }   // namespace ns_BSScript_Stack_QState
 
@@ -1765,107 +1765,107 @@ void* Array::QType() {
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_Stack {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_Stack(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_Stack
 
 // @f4 0x1427687a0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_ScriptNode {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_ScriptNode(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_ScriptNode
 
 // @f4 0x1427687b0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_TargetList {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_TargetList(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_TargetList
 
 // @f4 0x1427687c0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_VirtualMachine {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    unsigned char Value[0x10];
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_VirtualMachine(UnkObject* self) {
-    return &self->unk08;
+    return self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_VirtualMachine
 
 // @f4 0x1427687d0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_AttachedScript {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    unsigned char Value[0x10];
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_AttachedScript(UnkObject* self) {
-    return &self->unk08;
+    return self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_AttachedScript
 
 // @f4 0x1427687e0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_uint64_EventRelay {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_uint64_EventRelay(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_uint64_EventRelay
 
 // @f4 0x1427687f0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_uint64_Object {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_uint64_Object(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_uint64_Object
 
 // @f4 0x142768800  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_Struct {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_Struct(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_Struct
 
 // @f4 0x142768810  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int64_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint64_t Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int64_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int64_QValue
 
@@ -1873,107 +1873,107 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int64_unsigned_int64_QValue(UnkOb
 namespace ns_BSTScatterTableEntry_QValue_Stack {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_Stack(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_Stack
 
 // @f4 0x142768830  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_ScriptNode {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_ScriptNode(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_ScriptNode
 
 // @f4 0x142768840  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TargetList {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_TargetList(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TargetList
 
 // @f4 0x142768850  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_VirtualMachine {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    unsigned char Value[0x10];
 };
 
 void* BSTScatterTableEntry_QValue_VirtualMachine(UnkObject* self) {
-    return &self->unk08;
+    return self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_VirtualMachine
 
 // @f4 0x142768860  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_AttachedScript {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    unsigned char Value[0x10];
 };
 
 void* BSTScatterTableEntry_QValue_AttachedScript(UnkObject* self) {
-    return &self->unk08;
+    return self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_AttachedScript
 
 // @f4 0x142768870  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_Internal_EventRelay {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_Internal_EventRelay(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_Internal_EventRelay
 
 // @f4 0x142768880  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSScript_Object {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSScript_Object(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSScript_Object
 
 // @f4 0x142768890  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_Struct {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_Struct(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_Struct
 
 // @f4 0x1427688a0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_uint64_BSTScatterTableDefaultKVStorage {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint64_t Value;
 };
 
 void* BSTScatterTableEntry_QValue_uint64_BSTScatterTableDefaultKVStorage(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_uint64_BSTScatterTableDefaultKVStorage
 
@@ -2026,29 +2026,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BSScript_LogEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSScript_LogEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_BSScript_LogEvent_RegisterSink(BSTEventSource_BSScript_LogEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSScript_LogEvent_RegisterSink
 
@@ -2096,29 +2096,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_BSScript_StatsEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_BSScript_StatsEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_BSScript_StatsEvent_RegisterSink(BSTEventSource_BSScript_StatsEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSScript_StatsEvent_RegisterSink
 
@@ -2136,12 +2136,12 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount
+struct BSTScatterTableEntry
 {
-    unsigned int key;
+    unsigned int Key;
     unsigned int pad04;
-    void* value;
-    Entry_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount* next;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount
@@ -2152,20 +2152,20 @@ struct Table_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveR
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount* entries;
+    BSTScatterTableEntry* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_3(Table_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount* table, Entry_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount* source);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_3(Table_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
 
 void BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount(Table_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount* poldTable = table->entries;
+    BSTScatterTableEntry* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount* entries = (Entry_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -2175,21 +2175,21 @@ void BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount(
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount* pentry = poldTable;
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_3(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -2203,65 +2203,65 @@ void BSTScatterTableBase_Rehash_BSScript_Stack_BSTSmartPointerIntrusiveRefCount(
 
 // @f4 0x142768d30  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSScript_Stack_BSTScatterTableScrapAllocator {
-struct Entry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint8_t pad_key[12];
-    Entry* next;
+    BSTScatterTableEntry* pNext;
 };
 
-extern "C" Entry* ScrapHeap_Allocate(void* alloc, size_t size, size_t align);
+extern "C" BSTScatterTableEntry* ScrapHeap_Allocate(void* alloc, size_t size, size_t align);
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_4(void* table, Entry* entries, uint32_t hash, Entry* src);
+extern "C" void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_4(void* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* src);
 extern "C" void ScrapHeap_Deallocate(void* alloc, void* ptr);
 
-struct ScatterTable {
+struct BSTScatterTableBase {
     uint32_t f00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    void* sentinel;
-    void* alloc;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
+    void* pThreadScrapHeap;
+    BSTScatterTableEntry* pTable;
     void Rehash();
 };
 
-static inline Entry* AllocEntries(void* alloc, uint32_t n) {
-    return ScrapHeap_Allocate(alloc, sizeof(Entry) * n, 0x10);
+static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
+    return ScrapHeap_Allocate(alloc, sizeof(BSTScatterTableEntry) * n, 0x10);
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
 // src: reasoned name
-void ScatterTable::Rehash()
+void BSTScatterTableBase::Rehash()
 {
-    uint32_t uioldsize = capacity;
-    Entry* oldEntries = entries;
+    uint32_t uioldsize = uiSize;
+    BSTScatterTableEntry* oldEntries = pTable;
     uint32_t newCap = uioldsize ? uioldsize * 2 : 8;
-    Entry* newEntries = AllocEntries(alloc, newCap);
-    capacity = newCap;
-    freeCount = newCap;
-    entries = newEntries;
-    lastFree = newCap;
+    BSTScatterTableEntry* newEntries = AllocEntries(pThreadScrapHeap, newCap);
+    uiSize = newCap;
+    uiFree = newCap;
+    pTable = newEntries;
+    uiLastFree = newCap;
     if (newEntries != NULL && newCap != 0) {
-        Entry* p = newEntries;
+        BSTScatterTableEntry* p = newEntries;
         uint32_t n = newCap;
         do {
-            p->next = NULL;
+            p->pNext = NULL;
             ++p;
             --n;
         } while (n != 0);
     }
     if (oldEntries != NULL) {
-        Entry* cur = oldEntries;
+        BSTScatterTableEntry* cur = oldEntries;
         while (uioldsize != 0) {
             --uioldsize;
-            if (cur->next != NULL) {
+            if (cur->pNext != NULL) {
                 uint32_t h;
-                BSCRC32_GenerateCRC_2(&h, cur->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_4(this, entries, h, cur);
+                BSCRC32_GenerateCRC_2(&h, cur->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_4(this, pTable, h, cur);
             }
             ++cur;
         }
-        ScrapHeap_Deallocate(alloc, oldEntries);
+        ScrapHeap_Deallocate(pThreadScrapHeap, oldEntries);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSScript_Stack_BSTScatterTableScrapAllocator
@@ -2269,22 +2269,22 @@ void ScatterTable::Rehash()
 // @f4 0x142768e00  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount {
 
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2294,43 +2294,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_4(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(ScatterTable* table)
+void BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_4(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_4(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -2345,20 +2345,20 @@ namespace ns_BSTScatterTableBase_Rehash_ScriptNode {
 
 struct ScatterEntry
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	ScatterEntry* pNext;
 };
 
 struct ScatterTable
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	ScatterEntry* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	ScatterEntry* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2373,23 +2373,23 @@ void BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_5(ScatterTable* 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
 void BSTScatterTableBase_Rehash_ScriptNode(ScatterTable* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	ScatterEntry* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	ScatterEntry* entries = static_cast<ScatterEntry*>(
 		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
 		ScatterEntry* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
@@ -2400,11 +2400,11 @@ void BSTScatterTableBase_Rehash_ScriptNode(ScatterTable* table)
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_5(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_5(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -2428,12 +2428,12 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_VirtualMachine
+struct BSTScatterTableEntry
 {
-    unsigned __int64 key;
-    void* value;
+    unsigned __int64 Key;
+    void* Value_pArray;
     void* value2;
-    Entry_BSTScatterTableBase_Rehash_VirtualMachine* next;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_VirtualMachine
@@ -2444,20 +2444,20 @@ struct Table_BSTScatterTableBase_Rehash_VirtualMachine
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_VirtualMachine* entries;
+    BSTScatterTableEntry* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSScript_BSScriptInternalVirtualMachine_2(Table_BSTScatterTableBase_Rehash_VirtualMachine* table, Entry_BSTScatterTableBase_Rehash_VirtualMachine* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_VirtualMachine* source);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSScript_BSScriptInternalVirtualMachine_2(Table_BSTScatterTableBase_Rehash_VirtualMachine* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
 
 void BSTScatterTableBase_Rehash_VirtualMachine(Table_BSTScatterTableBase_Rehash_VirtualMachine* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_VirtualMachine* poldTable = table->entries;
+    BSTScatterTableEntry* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_VirtualMachine* entries = (Entry_BSTScatterTableBase_Rehash_VirtualMachine*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_VirtualMachine), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -2467,21 +2467,21 @@ void BSTScatterTableBase_Rehash_VirtualMachine(Table_BSTScatterTableBase_Rehash_
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_VirtualMachine* pentry = poldTable;
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSScript_BSScriptInternalVirtualMachine_2(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -2507,12 +2507,12 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_AttachedScript
+struct BSTScatterTableEntry
 {
-    unsigned __int64 key;
+    unsigned __int64 Key;
     void* value;
     void* value2;
-    Entry_BSTScatterTableBase_Rehash_AttachedScript* next;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_AttachedScript
@@ -2523,20 +2523,20 @@ struct Table_BSTScatterTableBase_Rehash_AttachedScript
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_AttachedScript* entries;
+    BSTScatterTableEntry* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine_3(Table_BSTScatterTableBase_Rehash_AttachedScript* table, Entry_BSTScatterTableBase_Rehash_AttachedScript* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_AttachedScript* source);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine_3(Table_BSTScatterTableBase_Rehash_AttachedScript* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
 
 void BSTScatterTableBase_Rehash_AttachedScript(Table_BSTScatterTableBase_Rehash_AttachedScript* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_AttachedScript* poldTable = table->entries;
+    BSTScatterTableEntry* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_AttachedScript* entries = (Entry_BSTScatterTableBase_Rehash_AttachedScript*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_AttachedScript), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -2546,21 +2546,21 @@ void BSTScatterTableBase_Rehash_AttachedScript(Table_BSTScatterTableBase_Rehash_
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_AttachedScript* pentry = poldTable;
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine_3(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -2575,22 +2575,22 @@ void BSTScatterTableBase_Rehash_AttachedScript(Table_BSTScatterTableBase_Rehash_
 // @f4 0x142769240  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_Internal_EventRelay {
 
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2600,43 +2600,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_Internal_EventRelay(ScatterTable* table)
+void BSTScatterTableBase_Rehash_Internal_EventRelay(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -2649,22 +2649,22 @@ void BSTScatterTableBase_Rehash_Internal_EventRelay(ScatterTable* table)
 // @f4 0x142769350  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint64_Object {
 
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2674,43 +2674,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_5(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_5(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_uint64_Object(ScatterTable* table)
+void BSTScatterTableBase_Rehash_uint64_Object(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_5(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_5(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -2723,22 +2723,22 @@ void BSTScatterTableBase_Rehash_uint64_Object(ScatterTable* table)
 // @f4 0x142769460  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_Struct {
 
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2748,43 +2748,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_Struct(ScatterTable* table)
+void BSTScatterTableBase_Rehash_Struct(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -2797,22 +2797,22 @@ void BSTScatterTableBase_Rehash_Struct(ScatterTable* table)
 // @f4 0x142769570  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_uint64_BSTScatterTableHeapAllocator {
 
-struct ScatterEntry
+struct BSTScatterTableEntry_unsigned___int64_unsigned___int64
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry_unsigned___int64_unsigned___int64* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry_unsigned___int64_unsigned___int64* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry_unsigned___int64_unsigned___int64* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2822,43 +2822,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_6(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_6(BSTScatterTableBase* table, BSTScatterTableEntry_unsigned___int64_unsigned___int64* entries, uint32_t hash, BSTScatterTableEntry_unsigned___int64_unsigned___int64* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_uint64_BSTScatterTableHeapAllocator(ScatterTable* table)
+void BSTScatterTableBase_Rehash_uint64_BSTScatterTableHeapAllocator(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry_unsigned___int64_unsigned___int64* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry_unsigned___int64_unsigned___int64* entries = static_cast<BSTScatterTableEntry_unsigned___int64_unsigned___int64*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_unsigned___int64_unsigned___int64), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry_unsigned___int64_unsigned___int64* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry_unsigned___int64_unsigned___int64* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_6(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_6(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -2908,7 +2908,7 @@ namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Relea
 class MemoryManager;
 
 struct ScriptNode {
-    volatile long referenceCount;
+    volatile long uiRefCount;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2921,7 +2921,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligne
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(ScriptNode* apPtr)
 {
-    if (apPtr && _InterlockedDecrement(&apPtr->referenceCount) == 0) {
+    if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSScript_Internal_ScriptNode_dtor(apPtr);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3046,10 +3046,10 @@ void BSTArray_DestructItems_BSScript();
 
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct SharedData_BSScript_Stack_dtor {
-    volatile long refCount;
+struct BSScript_Stack {
+    volatile long uiRefCount;
 
-    ~SharedData_BSScript_Stack_dtor() throw();
+    ~BSScript_Stack() throw();
 
     static void operator delete(void* memory) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3059,40 +3059,40 @@ struct SharedData_BSScript_Stack_dtor {
 };
 
 
-struct Entry {
-    SharedData_BSScript_Stack_dtor* data;
-    RefObject* object;
+struct BSScript_Internal_SuspendedStack {
+    BSScript_Stack* pStack;
+    RefObject* pFuncCallQuery;
 
 };
 
-class EntryArray
+class BSTArray_BSScript_Internal_SuspendedStack
 {
 public:
-    Entry* data;      // 0x00
-    uint32_t capacity;          // 0x08
+    BSScript_Internal_SuspendedStack* pBuffer;      // 0x00
+    uint32_t iAllocSize;          // 0x08
     uint32_t pad0c;
     BSTArrayBase base;          // 0x10
 
     void BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count);
 };
 
-void EntryArray::BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_BSScript_Internal_SuspendedStack::BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Remove(uint32_t aiIndex, uint32_t aiHowMany)
 {
     if (aiHowMany == base.size)
     {
-        if (data)
+        if (pBuffer)
         {
-            Entry* it = data;
+            BSScript_Internal_SuspendedStack* it = pBuffer;
             if (base.size)
             {
                 uint64_t i = base.size;
                 do
                 {
-                    RefObject* o = it->object;
+                    RefObject* o = it->pFuncCallQuery;
                     if (o && _InterlockedDecrement(&o->refCount) == 0)
                         delete o;
-                    SharedData_BSScript_Stack_dtor* d = it->data;
-                    if (d && _InterlockedDecrement(&d->refCount) == 0)
+                    BSScript_Stack* d = it->pStack;
+                    if (d && _InterlockedDecrement(&d->uiRefCount) == 0)
                         delete d;
                     ++it;
                     --i;
@@ -3103,7 +3103,7 @@ void EntryArray::BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator
         return;
     }
     BSTArray_DestructItems_BSScript();
-    base.MoveItems(data, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, 16);
+    base.MoveItems(pBuffer, aiIndex, aiIndex + aiHowMany, base.size - aiIndex - aiHowMany, 16);
     base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Remove
@@ -3238,13 +3238,13 @@ uintptr_t BSTScatterTableKernel_Remove_uint64_EventRelay(void* self, void* apTab
 // @f4 0x142769ac0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_RemoveAt {
 // BSTArrayIterator<BSScript::Internal::SuspendedStack>  // src: PDB 1.10.155
-struct SuspendedStackIterator { void* pCurrent; };
+struct BSTArrayIterator_BSScript_Internal_SuspendedStack { void* pCurrent; };
 
 // BSTArray<BSScript::Internal::SuspendedStack,BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct SuspendedStackArray
+struct BSTArray_BSScript_Internal_SuspendedStack
 {
     void* pBuffer;
-    unsigned int allocSize;
+    unsigned int iAllocSize;
     unsigned int pad;
     BSTArrayBase base;
 };
@@ -3252,18 +3252,18 @@ struct SuspendedStackArray
 struct ElementIndex
 {
     __int64 value;
-    ElementIndex(const SuspendedStackIterator& where, const SuspendedStackArray* array)
+    ElementIndex(const BSTArrayIterator_BSScript_Internal_SuspendedStack& where, const BSTArray_BSScript_Internal_SuspendedStack* array)
         : value(((char*)where.pCurrent - (char*)array->pBuffer) >> 4) {}
 };
 
 // BSTArray<BSScript::Internal::SuspendedStack,BSTArrayHeapAllocator>::Remove  // src: PDB 1.10.155
-void BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Remove(SuspendedStackArray* array, unsigned int index, unsigned int count);
+void BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Remove(BSTArray_BSScript_Internal_SuspendedStack* array, unsigned int index, unsigned int count);
 
 // Removes the element at the iterator's position and returns the iterator for that index.  // src: PDB 1.10.155
-SuspendedStackIterator* BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_RemoveAt(
-    SuspendedStackArray* array,
-    SuspendedStackIterator* result,
-    const SuspendedStackIterator& aWhere)
+BSTArrayIterator_BSScript_Internal_SuspendedStack* BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_RemoveAt(
+    BSTArray_BSScript_Internal_SuspendedStack* array,
+    BSTArrayIterator_BSScript_Internal_SuspendedStack* result,
+    const BSTArrayIterator_BSScript_Internal_SuspendedStack& aWhere)
 {
     ElementIndex idx(aWhere, array);
     BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Remove(array, (unsigned int)idx.value, 1u);
@@ -3405,17 +3405,17 @@ namespace ns_BSTScatterTableKernel_RemoveAt_Stack {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
+struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
+    void* pValueStore;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_Stack(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
-    Value functor;
-    functor.data = aValue;
+    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
+    functor.pValueStore = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_Stack
@@ -3425,17 +3425,17 @@ namespace ns_BSTScatterTableKernel_RemoveAt_AttachedScript {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
+struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
+    void* pValueStore;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_AttachedScript(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
-    Value functor;
-    functor.data = aValue;
+    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
+    functor.pValueStore = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_AttachedScript
@@ -3445,17 +3445,17 @@ namespace ns_BSTScatterTableKernel_RemoveAt_EventRelay {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
+struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
+    void* pValueStore;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_EventRelay(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
-    Value functor;
-    functor.data = aValue;
+    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
+    functor.pValueStore = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_uint64_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_EventRelay
@@ -3463,59 +3463,59 @@ void BSTScatterTableKernel_RemoveAt_EventRelay(Arg* a, Arg* apTable, Arg* auiHas
 // @f4 0x142769d20  bscore/BSTScatterTable.h:1442
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine {
 // BSTScatterTableEntry<unsigned int, BSTSmartPointer<BSScript::Stack>, ...> // src: PDB 1.10.155
-struct StackEntry
+struct BSTScatterTableEntry
 {
     unsigned int Key;      // +0
     void* Value;           // +8
-    StackEntry* pNext;     // +0x10
+    BSTScatterTableEntry* pNext;     // +0x10
 };
 
 // BSTScatterTableBase for stacks // src: PDB 1.10.155
-struct StackTable
+struct BSTScatterTableBase
 {
     unsigned char gap0;
     unsigned int uiSize;               // +4
     unsigned int uiFree;               // +8
     unsigned int uiLastFree;           // +0xC
-    StackEntry* pTerminator;           // +0x10
+    BSTScatterTableEntry* pTerminator;           // +0x10
     unsigned char gap18;
-    StackEntry* pTable;                // +0x20
+    BSTScatterTableEntry* pTable;                // +0x20
 };
 
 // Iterator of the same table // src: PDB 1.10.155
-struct StackIterator
+struct BSTScatterTableBase_Iterator
 {
-    StackEntry* pCurr;
-    StackEntry* pEnd;
+    BSTScatterTableEntry* pCurr;
+    BSTScatterTableEntry* pEnd;
 };
 
-static bool IsEmpty(const StackEntry* entry, const StackEntry* end)
+static bool IsEmpty(const BSTScatterTableEntry* entry, const BSTScatterTableEntry* end)
 {
     return entry < end && entry->pNext == nullptr;
 }
 
 extern "C" void BSCRC32_GenerateCRC_2(unsigned int* aiCRC, unsigned int key, int seed);
 extern "C" void BSTSmartPointer_operator_assign_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(void* destination, const void* source);
-extern "C" void BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Stack(StackEntry* entry, int flags);
+extern "C" void BSTScatterTableEntry_scalar_deleting_dtor_BSScript_Stack(BSTScatterTableEntry* entry, int flags);
 
 // BSTScatterTableBase<...>::RemoveAtImpl // src: PDB 1.10.155
-StackIterator* BSTScatterTableBase_RemoveAtImpl_uint_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine(StackTable* table, StackIterator* result, const StackIterator* aWhere)
+BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_uint_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine(BSTScatterTableBase* table, BSTScatterTableBase_Iterator* result, const BSTScatterTableBase_Iterator* aWhere)
 {
-    StackEntry* pCurr = aWhere->pCurr;
+    BSTScatterTableEntry* pCurr = aWhere->pCurr;
     if (pCurr != nullptr)
     {
-        StackEntry* pNext = pCurr->pNext;
+        BSTScatterTableEntry* pNext = pCurr->pNext;
         if (pNext != nullptr)
         {
             if (pNext == table->pTerminator)
             {
                 unsigned int aiCRC;
                 BSCRC32_GenerateCRC_2(&aiCRC, pCurr->Key, 0);
-                StackEntry* bucket = &table->pTable[aiCRC & (table->uiSize - 1)];
+                BSTScatterTableEntry* bucket = &table->pTable[aiCRC & (table->uiSize - 1)];
                 if (bucket != pCurr)
                 {
-                    StackEntry* predecessor = bucket;
-                    StackEntry** link = &bucket->pNext;
+                    BSTScatterTableEntry* predecessor = bucket;
+                    BSTScatterTableEntry** link = &bucket->pNext;
                     if (predecessor->pNext != pCurr)
                     {
                         do
@@ -3543,7 +3543,7 @@ StackIterator* BSTScatterTableBase_RemoveAtImpl_uint_BSTSmartPointer_BSScript_BS
         while (IsEmpty(pCurr, aWhere->pEnd))
             ++pCurr;
     }
-    StackEntry* pEnd = aWhere->pEnd;
+    BSTScatterTableEntry* pEnd = aWhere->pEnd;
     result->pCurr = pCurr;
     result->pEnd = pEnd;
     return result;
@@ -3587,86 +3587,86 @@ extern "C" {
     void __fastcall BSScript_Internal_AttachedScript_scalar_deleting_dtor(void* str, uint32_t flag);
 }
 
-struct Val {
-    uint32_t tag;
+struct BSTSmallSharedArray_BSScript_Internal_AttachedScript {
+    uint32_t uiSize;
     uint32_t pad04;
     void* ptr;
-    __forceinline ~Val() {
-        if (tag == 1) {
+    __forceinline ~BSTSmallSharedArray_BSScript_Internal_AttachedScript() {
+        if (uiSize == 1) {
             BSScript_Internal_AttachedScript_scalar_deleting_dtor(&ptr, 0);
         }
     }
 };
 
-struct Entry {
-    uint64_t key;
-    Val val;
-    Entry* next;
-    __forceinline ~Entry() {}
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    BSTSmallSharedArray_BSScript_Internal_AttachedScript Value;
+    BSTScatterTableEntry* pNext;
+    __forceinline ~BSTScatterTableEntry() {}
 };
 
-struct Iter {
-    Entry* cur;
-    Entry* end;
-    __forceinline Iter(Entry* c, Entry* e) : cur(c), end(e) {}
+struct BSTScatterTableBase_Iterator {
+    BSTScatterTableEntry* pCurr;
+    BSTScatterTableEntry* pEnd;
+    __forceinline BSTScatterTableBase_Iterator(BSTScatterTableEntry* c, BSTScatterTableEntry* e) : pCurr(c), pEnd(e) {}
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
     uint32_t pad0c;
-    Entry* sentinel;
+    BSTScatterTableEntry* pTerminator;
     uint64_t pad18;
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     // Removes the scatter-table entry at the given iterator, destroys its tagged value, and returns the next valid iterator.
     // src: PC_PDB_2019 0x142769e80
-    Iter RemoveAtImpl(const Iter& it);
+    BSTScatterTableBase_Iterator RemoveAtImpl(const BSTScatterTableBase_Iterator& it);
 };
 
-Iter Table::RemoveAtImpl(const Iter& aWhere) {
-    Entry* cur = aWhere.cur;
+BSTScatterTableBase_Iterator BSTScatterTableBase::RemoveAtImpl(const BSTScatterTableBase_Iterator& aWhere) {
+    BSTScatterTableEntry* cur = aWhere.pCurr;
     if (cur) {
-        Entry* next = cur->next;
+        BSTScatterTableEntry* next = cur->pNext;
         if (next) {
-            Entry* toFree;
-            if (next == sentinel) {
+            BSTScatterTableEntry* toFree;
+            if (next == pTerminator) {
                 uint32_t h;
-                BSCRC32_GenerateCRC_uint64(&h, cur->key, 0);
-                Entry* pprev = &entries[h & (capacity - 1)];
+                BSCRC32_GenerateCRC_uint64(&h, cur->Key, 0);
+                BSTScatterTableEntry* pprev = &pTable[h & (uiSize - 1)];
                 if (pprev != cur) {
-                    while (pprev->next != cur) {
-                        pprev = pprev->next;
+                    while (pprev->pNext != cur) {
+                        pprev = pprev->pNext;
                     }
-                    pprev->next = sentinel;
+                    pprev->pNext = pTerminator;
                 }
                 toFree = cur;
                 ++cur;
             } else {
-                cur->key = next->key;
-                BSTSmallSharedArray_BSScript_Internal_AttachedScript_operator_assign(&cur->val, &next->val);
-                cur->next = next->next;
+                cur->Key = next->Key;
+                BSTSmallSharedArray_BSScript_Internal_AttachedScript_operator_assign(&cur->Value, &next->Value);
+                cur->pNext = next->pNext;
                 if (next < cur) {
                     ++cur;
                 }
                 toFree = next;
             }
-            toFree->next = 0;
-            toFree->~Entry();
-            ++freeCount;
+            toFree->pNext = 0;
+            toFree->~BSTScatterTableEntry();
+            ++uiFree;
         }
-        Entry* end = aWhere.end;
+        BSTScatterTableEntry* end = aWhere.pEnd;
         bool go = true;
         while (go) {
-            if (cur >= end || cur->next) {
+            if (cur >= end || cur->pNext) {
                 go = false;
             } else {
                 ++cur;
             }
         }
     }
-    return Iter(cur, aWhere.end);
+    return BSTScatterTableBase_Iterator(cur, aWhere.pEnd);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint64_BSTSmallSharedArray_BSScript_BSScriptInternalVirtualMachine
 
@@ -3678,7 +3678,7 @@ struct NameEntry;
 
 struct RemovedValue
 {
-    ResourceValue* destination;
+    ResourceValue* pValueStore;
 };
 
 struct NameMap
@@ -3710,79 +3710,79 @@ bool NameMap::BSTScatterTableBase_RemoveAtImpl_uint64_BSTSmallSharedArray_BSScri
 namespace ns_BSTScatterTableBase_RemoveAtImpl_uint64_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine {
 struct Value
 {
-    uint64_t data;
+    uint64_t pPtr;
 };
 
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
+    uint64_t Key;
     Value value;
-    HashEntry* next;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableBase
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
     uint64_t field_18;
-    HashEntry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
-struct HashIterator
+struct BSTScatterTableBase_Iterator
 {
-    HashEntry* current;
-    HashEntry* end;
+    BSTScatterTableEntry* pCurr;
+    BSTScatterTableEntry* pEnd;
 };
 
-extern void BSTScatterTableEntry_dtor_EventRelay(HashEntry* entry);
+extern void BSTScatterTableEntry_dtor_EventRelay(BSTScatterTableEntry* entry);
 extern void BSTSmartPointer_operator_assign_BSScript_EventRelay(Value* destination, Value* source);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-static inline bool IsEmpty(const HashEntry* current, const HashEntry* end)
+static inline bool IsEmpty(const BSTScatterTableEntry* current, const BSTScatterTableEntry* end)
 {
-    return current < end && current->next == 0;
+    return current < end && current->pNext == 0;
 }
 
 // Removes the entry an iterator refers to and returns an iterator at the next occupied entry.
-HashIterator* BSTScatterTableBase_RemoveAtImpl_uint64_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine(HashTable* table, HashIterator* result, HashIterator* aWhere)
+BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_uint64_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine(BSTScatterTableBase* table, BSTScatterTableBase_Iterator* result, BSTScatterTableBase_Iterator* aWhere)
 {
-    HashEntry* entry = aWhere->current;
+    BSTScatterTableEntry* entry = aWhere->pCurr;
     if (entry) {
-        HashEntry* next = entry->next;
+        BSTScatterTableEntry* next = entry->pNext;
         if (next) {
-            HashEntry* removed;
-            if (next == table->chainEnd) {
+            BSTScatterTableEntry* removed;
+            if (next == table->pTerminator) {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
-                HashEntry* bucket = &table->entries[size_t(hash) & (table->capacity - 1)];
+                BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
+                BSTScatterTableEntry* bucket = &table->pTable[size_t(hash) & (table->uiSize - 1)];
                 if (bucket != entry) {
-                    HashEntry* previous = bucket;
-                    while (previous->next != entry)
-                        previous = previous->next;
-                    previous->next = table->chainEnd;
+                    BSTScatterTableEntry* previous = bucket;
+                    while (previous->pNext != entry)
+                        previous = previous->pNext;
+                    previous->pNext = table->pTerminator;
                 }
                 removed = entry;
                 ++entry;
             } else {
-                entry->key = next->key;
+                entry->Key = next->Key;
                 BSTSmartPointer_operator_assign_BSScript_EventRelay(&entry->value, &next->value);
-                entry->next = next->next;
+                entry->pNext = next->pNext;
                 if (next < entry)
                     ++entry;
                 removed = next;
             }
             BSTScatterTableEntry_dtor_EventRelay(removed);
-            ++table->freeCount;
+            ++table->uiFree;
         }
-        while (IsEmpty(entry, aWhere->end))
+        while (IsEmpty(entry, aWhere->pEnd))
             ++entry;
     }
-    HashEntry* last = aWhere->end;
-    result->current = entry;
-    result->end = last;
+    BSTScatterTableEntry* last = aWhere->pEnd;
+    result->pCurr = entry;
+    result->pEnd = last;
     return result;
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint64_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine
@@ -3836,22 +3836,22 @@ void BSTArray_RemoveFast_BSScript_StatsEvent(void* storage, uint32_t aiIndex, ui
 // @f4 0x14276a1b0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_BSTArrayIterator {
 struct Entry {
-    void* key;
-    void* value;
+    void* pStack;
+    void* pFuncCallQuery;
 };
 
-struct Iterator {
-    Iterator(Entry* p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_BSScript_Internal_SuspendedStack {
+    BSTArrayIterator_BSScript_Internal_SuspendedStack(Entry* p) : pCurrent(p) {}
+    BSTArrayIterator_BSScript_Internal_SuspendedStack(const BSTArrayIterator_BSScript_Internal_SuspendedStack& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_BSScript_Internal_SuspendedStack() {}
 
-    Entry* ptr;
+    Entry* pCurrent;
 };
 
 struct EntryArray {
-    Iterator BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_BSTArrayIterator(Iterator pos);
+    BSTArrayIterator_BSScript_Internal_SuspendedStack BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_BSTArrayIterator(BSTArrayIterator_BSScript_Internal_SuspendedStack pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_BSScript_Internal_SuspendedStack it) { return (uint32_t)(it.pCurrent - Data()); }
     void BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_uint(uint32_t index, uint32_t count);
 
     Entry* Data() { return static_cast<Entry*>(allocator.data); }
@@ -3860,14 +3860,14 @@ struct EntryArray {
     BSTArrayBase base;
 };
 
-Iterator EntryArray::BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_BSTArrayIterator(Iterator aWhere)
+BSTArrayIterator_BSScript_Internal_SuspendedStack EntryArray::BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_BSTArrayIterator(BSTArrayIterator_BSScript_Internal_SuspendedStack aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_uint(index, 1);
     if (base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_BSScript_Internal_SuspendedStack(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_BSScript_Internal_SuspendedStack(Data() + index);
 }
 }   // namespace ns_BSTArray_RemoveFast_BSScript_Internal_SuspendedStack_BSTArrayIterator
 
@@ -3902,7 +3902,7 @@ void BSTArray_RemoveFast_Array(void* self, uint32_t index, uint32_t count)
 // @f4 0x14276a320  bscore/BSTArray.inl:1146
 struct Ref {
     void* vtbl;
-    volatile long refCount;
+    volatile long uiRefCount;
     void Delete(int d) {
         typedef void (__fastcall *Fn)(void*, int);
         (*(Fn**)this)[0](this, d);
@@ -3910,10 +3910,10 @@ struct Ref {
 };
 
 struct Ptr {
-    Ref* p;
+    Ref* pPtr;
     ~Ptr() {
-        Ref* r = p;
-        if (r && _InterlockedDecrement(&r->refCount) == 0) {
+        Ref* r = pPtr;
+        if (r && _InterlockedDecrement(&r->uiRefCount) == 0) {
             r->Delete(1);
         }
     }
@@ -3978,14 +3978,14 @@ void MemoryManager_UpdateInitState(void* apBuffer, unsigned int* apInitFence);
 void BSScript_Internal_AttachedScript_scalar_deleting_dtor(void* apScript, int aFlags);
 
 // BSTSmallSharedArray<BSScript::Internal::AttachedScript>  // src: PDB 1.10.155
-struct SmallSharedArray
+struct BSTSmallSharedArray_BSScript_Internal_AttachedScript
 {
     unsigned int uiSize;         // +0x00
     void** pExternalStorage;      // +0x08: inline element (uiSize <= 1) or external block
 };
 
 // BSTSmallSharedArray<BSScript::Internal::AttachedScript>::RemoveFast  // src: PDB 1.10.155
-void BSTSmallSharedArray_BSScript_Internal_AttachedScript_RemoveFast(SmallSharedArray* this_, unsigned int auiIndex)
+void BSTSmallSharedArray_BSScript_Internal_AttachedScript_RemoveFast(BSTSmallSharedArray_BSScript_Internal_AttachedScript* this_, unsigned int auiIndex)
 {
     unsigned int uiSize = this_->uiSize;
     if (uiSize == 1)
@@ -4033,69 +4033,69 @@ struct Node
     Node* unknown300;
 };
 
-struct Object
+struct BSTObjectArena
 {
     uint8_t unknown000[0x08];
-    Node* head;
-    Node** headLink;
-    Node* tail;
-    Node* unknown020;
-    void* unknown028;
-    Node* unknown030;
+    Node* pHead;
+    Node** ppTail;
+    Node* pCurr;
+    Node* pAvail;
+    void* pCurrAddPos;
+    Node* pCurrHeadPos;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(Object* object, Node* node);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* object, Node* node);
 
-void BSTObjectArena_RemoveHeadPage_FunctionMessage(Object* object, bool abFreeMemory)
+void BSTObjectArena_RemoveHeadPage_FunctionMessage(BSTObjectArena* object, bool abFreeMemory)
 {
-    Node* node = object->head;
+    Node* node = object->pHead;
     Node* next = node->unknown300;
-    if (node == object->tail)
+    if (node == object->pCurr)
     {
-        object->headLink = &object->head;
-        object->unknown028 = NULL;
-        object->unknown030 = NULL;
-        object->tail = NULL;
+        object->ppTail = &object->pHead;
+        object->pCurrAddPos = NULL;
+        object->pCurrHeadPos = NULL;
+        object->pCurr = NULL;
     }
     else
     {
-        object->unknown030 = next;
+        object->pCurrHeadPos = next;
     }
     if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(object, node);
-        object->head = next;
+        object->pHead = next;
     }
     else
     {
-        node->unknown300 = object->unknown020;
-        Node* previousHead = object->head;
-        object->head = next;
-        object->unknown020 = previousHead;
+        node->unknown300 = object->pAvail;
+        Node* previousHead = object->pHead;
+        object->pHead = next;
+        object->pAvail = previousHead;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_FunctionMessage
 
 // @f4 0x14276a660  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_Stack {
-struct UnkMap
+struct BSTScatterTableBase
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pTerminator;
     uint64_t unk18;
-    void* entries;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine_2(UnkMap* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
+void* BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine_2(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
 
-void* BSTScatterTableBase_RemoveImpl_Stack(UnkMap* map, const uint32_t* aKey)
+void* BSTScatterTableBase_RemoveImpl_Stack(BSTScatterTableBase* map, const uint32_t* aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
     bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine_2(map, map->entries, hash, aKey, &found);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine_2(map, map->pTable, hash, aKey, &found);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_Stack
 
@@ -4129,17 +4129,17 @@ bool BSTScatterTableBase_RemoveImpl_uint64_EventRelay(HashMap* a_map, void** aKe
 
 // @f4 0x14276a750  bscore/BSTArray.inl:1173
 namespace ns_BSTArray_RemoveLast_FunctionMessage {
-struct Object {
+struct BSTArray_BSScript_Internal_FunctionMessage {
     char pad00[0x10];
-    uint32_t count;  // 10
+    uint32_t iSize;  // 10
 };
-void BSTArray_DestructItems_FunctionMessage(Object* object, uint32_t index, uint32_t count);
+void BSTArray_DestructItems_FunctionMessage(BSTArray_BSScript_Internal_FunctionMessage* object, uint32_t index, uint32_t count);
 
 // Removes the last element.
-void BSTArray_RemoveLast_FunctionMessage(Object* object)
+void BSTArray_RemoveLast_FunctionMessage(BSTArray_BSScript_Internal_FunctionMessage* object)
 {
-    BSTArray_DestructItems_FunctionMessage(object, object->count - 1, 1);
-    --object->count;
+    BSTArray_DestructItems_FunctionMessage(object, object->iSize - 1, 1);
+    --object->iSize;
 }
 }   // namespace ns_BSTArray_RemoveLast_FunctionMessage
 
@@ -4151,14 +4151,14 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    uint8_t* data;
+struct BSTArray_BSScript_Internal_SuspendedStack {
+    uint8_t* pBuffer;
     uint8_t unk08[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-struct RefCounted {
-    volatile long refCount;
+struct BSScript_Stack {
+    volatile long uiRefCount;
 };
 
 struct RefCounted2 {
@@ -4166,10 +4166,10 @@ struct RefCounted2 {
     volatile long refCount;
 };
 
-extern "C" void BSTArray_RemoveLast_SuspendedStack(Cls* self)
+extern "C" void BSTArray_RemoveLast_SuspendedStack(BSTArray_BSScript_Internal_SuspendedStack* self)
 {
-    uint32_t idx = self->count - 1;
-    uint8_t* slot = self->data + (static_cast<uint64_t>(idx) << 4);
+    uint32_t idx = self->iSize - 1;
+    uint8_t* slot = self->pBuffer + (static_cast<uint64_t>(idx) << 4);
     RefCounted2* rc2 = *reinterpret_cast<RefCounted2**>(slot + 8);
     if (rc2 != nullptr) {
         if (_InterlockedDecrement(&rc2->refCount) == 0) {
@@ -4177,9 +4177,9 @@ extern "C" void BSTArray_RemoveLast_SuspendedStack(Cls* self)
             reinterpret_cast<void(*)(void*, int)>(vtbl[0])(rc2, 1);
         }
     }
-    RefCounted* rc = *reinterpret_cast<RefCounted**>(slot);
+    BSScript_Stack* rc = *reinterpret_cast<BSScript_Stack**>(slot);
     if (rc != nullptr) {
-        if (_InterlockedDecrement(&rc->refCount) == 0) {
+        if (_InterlockedDecrement(&rc->uiRefCount) == 0) {
             BSScript_Stack_dtor(rc);
             if (MemoryManager_Instance_uiinitFence != 2U) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4187,7 +4187,7 @@ extern "C" void BSTArray_RemoveLast_SuspendedStack(Cls* self)
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rc, false);
         }
     }
-    --self->count;
+    --self->iSize;
 }
 }   // namespace ns_BSTArray_RemoveLast_SuspendedStack
 
@@ -4199,16 +4199,16 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void** data;
+struct BSTArray {
+    void** pBuffer;
     uint8_t unk08[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-extern "C" void BSTArray_RemoveLast_unique_ptr(Cls* self)
+extern "C" void BSTArray_RemoveLast_unique_ptr(BSTArray* self)
 {
-    uint32_t idx = self->count - 1;
-    void* ptr = self->data[idx];
+    uint32_t idx = self->iSize - 1;
+    void* ptr = self->pBuffer[idx];
     if (ptr != nullptr) {
         BSScript_Variable_Cleanup(static_cast<uint8_t*>(ptr) + 8);
         if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -4216,7 +4216,7 @@ extern "C" void BSTArray_RemoveLast_unique_ptr(Cls* self)
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
     }
-    --self->count;
+    --self->iSize;
 }
 }   // namespace ns_BSTArray_RemoveLast_unique_ptr
 
@@ -4224,36 +4224,36 @@ extern "C" void BSTArray_RemoveLast_unique_ptr(Cls* self)
 namespace ns_BSTObjectArena_Reserve_FunctionMessage {
 // One page of a BSTObjectArena holds 32 entries of 24 bytes followed by the
 // link to the next page. // src: PDB 1.10.155
-struct FunctionMessagePage {
-	char items[0x300];
-	FunctionMessagePage* pNext;
+struct BSTObjectArena_Page {
+	char cBuffer[0x300];
+	BSTObjectArena_Page* pNext;
 };
 
 // BSTObjectArena<BSScript::Internal::FunctionMessage, BSTObjectArenaScrapAlloc, 32>.
 // Offsets from the disassembly; field names from the PDB. // src: PDB 1.10.155
-struct FunctionMessageArena {
+struct BSTObjectArena {
 	char base[0x10];               // BSTObjectArenaScrapAlloc base
-	FunctionMessagePage** ppTail;  // +0x10
-	FunctionMessagePage* pCurr;    // +0x18
-	FunctionMessagePage* pAvail;   // +0x20
+	BSTObjectArena_Page** ppTail;  // +0x10
+	BSTObjectArena_Page* pCurr;    // +0x18
+	BSTObjectArena_Page* pAvail;   // +0x20
 	char* pCurrAddPos;             // +0x28
 	char* pCurrHeadPos;            // +0x30
 	unsigned int Size;             // +0x38
 };
 
-void* BSTObjectArenaScrapAlloc_Allocate(FunctionMessageArena* arena, unsigned int sizeBytes);
+void* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena* arena, unsigned int sizeBytes);
 
 // Returns the slot for one more FunctionMessage, moving to a fresh page when
 // the current one is used up. // src: PDB 1.10.155 (BSTObjectArena<...>::Reserve)
-char* BSTObjectArena_Reserve_FunctionMessage(FunctionMessageArena* arena)
+char* BSTObjectArena_Reserve_FunctionMessage(BSTObjectArena* arena)
 {
-	FunctionMessagePage* pCurr = arena->pCurr;
+	BSTObjectArena_Page* pCurr = arena->pCurr;
 	if (pCurr == nullptr || arena->pCurrAddPos == reinterpret_cast<char*>(&pCurr->pNext)) {
-		FunctionMessagePage* pAvail = arena->pAvail;
+		BSTObjectArena_Page* pAvail = arena->pAvail;
 		if (pAvail != nullptr)
 			arena->pAvail = pAvail->pNext;
 		else
-			pAvail = static_cast<FunctionMessagePage*>(BSTObjectArenaScrapAlloc_Allocate(arena, 0x308));
+			pAvail = static_cast<BSTObjectArena_Page*>(BSTObjectArenaScrapAlloc_Allocate(arena, 0x308));
 		if (pAvail != nullptr) {
 			pAvail->pNext = nullptr;
 			*arena->ppTail = pAvail;
@@ -4283,45 +4283,45 @@ class TableAllocator;
 
 void* ScrapHeap_Allocate(TableAllocator* allocator, uint64_t size, uint32_t alignment);   // allocates a block
 
-class ScatterTable
+class BSTScatterTableBase
 {
 public:
     struct Entry
     {
-        uint64_t key;
-        uint64_t value;
-        Entry* next;
+        uint64_t Key;
+        uint64_t Value;
+        Entry* pNext;
     };
 
     void BSTScatterTableBase_ReserveImpl_ObjectTypeInfo(uint32_t count);
 
     unsigned char unknown000[4];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    Entry* sentinel;  // ends every chain
-    TableAllocator* allocator;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    Entry* pTerminator;  // ends every chain
+    TableAllocator* pThreadScrapHeap;
+    Entry* pTable;
 };
 
-void ScatterTable::BSTScatterTableBase_ReserveImpl_ObjectTypeInfo(uint32_t auiSize)
+void BSTScatterTableBase::BSTScatterTableBase_ReserveImpl_ObjectTypeInfo(uint32_t auiSize)
 {
-    if (auiSize && !entries && !capacity)
+    if (auiSize && !pTable && !uiSize)
     {
         uint32_t newCapacity = 1;
         uint32_t doublings = 31;
         while (newCapacity < auiSize && doublings--)
             newCapacity *= 2;
-        entries = static_cast<Entry*>(ScrapHeap_Allocate(allocator, newCapacity * sizeof(Entry), 0x10));
-        if (entries)
+        pTable = static_cast<Entry*>(ScrapHeap_Allocate(pThreadScrapHeap, newCapacity * sizeof(Entry), 0x10));
+        if (pTable)
         {
-            capacity = newCapacity;
-            freeCount = newCapacity;
-            freeIndex = newCapacity;
-            Entry* entry = entries;
+            uiSize = newCapacity;
+            uiFree = newCapacity;
+            uiLastFree = newCapacity;
+            Entry* entry = pTable;
             for (uint32_t left = newCapacity; left; --left)
             {
-                entry->next = 0;
+                entry->pNext = 0;
                 ++entry;
             }
         }
@@ -4336,46 +4336,46 @@ struct HashAllocator;
 void* ScrapHeap_Allocate(HashAllocator* allocator, size_t size, size_t alignment);
 
 // One hash bucket; an empty bucket has no chain link.
-struct HashBucket
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    uint64_t value;
-    HashBucket* next;  // 0x10
+    uint64_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry* pNext;  // 0x10
 };
 
 // Hash table that allocates its buckets lazily.
-struct HashTable
+struct BSTScatterTableBase
 {
     uint32_t pad00;
-    uint32_t capacity;   // 0x04
-    uint32_t freeCount;  // 0x08
-    uint32_t freeOffset; // 0x0c
+    uint32_t uiSize;   // 0x04
+    uint32_t uiFree;  // 0x08
+    uint32_t uiLastFree; // 0x0c
     uint8_t pad10[0x8];
-    HashAllocator* allocator;  // 0x18
-    HashBucket* buckets;       // 0x20
+    HashAllocator* pThreadScrapHeap;  // 0x18
+    BSTScatterTableEntry* pTable;       // 0x20
 
     void BSTScatterTableBase_ReserveImpl_StructTypeInfo(uint32_t minimumCount);
 };
 
 // Allocates the buckets (a power of two at least minimumCount) if the table has none yet.
-void HashTable::BSTScatterTableBase_ReserveImpl_StructTypeInfo(uint32_t auiSize)
+void BSTScatterTableBase::BSTScatterTableBase_ReserveImpl_StructTypeInfo(uint32_t auiSize)
 {
-    if (!auiSize || buckets || capacity)
+    if (!auiSize || pTable || uiSize)
         return;
 
     uint32_t count = 1;
     for (int shifts = 31; count < auiSize && shifts-- != 0;)
         count += count;
 
-    buckets = static_cast<HashBucket*>(ScrapHeap_Allocate(allocator, count * sizeof(HashBucket), 16));
-    if (buckets)
+    pTable = static_cast<BSTScatterTableEntry*>(ScrapHeap_Allocate(pThreadScrapHeap, count * sizeof(BSTScatterTableEntry), 16));
+    if (pTable)
     {
-        capacity = count;
-        freeCount = count;
-        freeOffset = count;
-        HashBucket* bucket = buckets;
+        uiSize = count;
+        uiFree = count;
+        uiLastFree = count;
+        BSTScatterTableEntry* bucket = pTable;
         for (uint32_t i = count; i != 0; --i, ++bucket)
-            bucket->next = 0;
+            bucket->pNext = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_ReserveImpl_StructTypeInfo
@@ -4427,34 +4427,34 @@ void Array::BSTArray_SetAllocSize_Internal(uint32_t aiAllocSize)
 // @f4 0x14276ad20  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_3 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTSmartPointerIntrusiveRefCount(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTSmartPointerIntrusiveRefCount(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_3(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_3(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTSmartPointerIntrusiveRefCount(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -4466,7 +4466,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -4478,34 +4478,34 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 // @f4 0x14276ae70  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_4 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTScatterTableScrapAllocator(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTScatterTableScrapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_4(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BSScriptInternalVirtualMachine_4(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSScript_Stack_BSTScatterTableScrapAllocator(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -4517,7 +4517,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -4528,34 +4528,34 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_
 
 // @f4 0x14276afc0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_4 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_4(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_4(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTSmartPointerIntrusiveRefCount(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -4567,7 +4567,7 @@ bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_4(ScatterTable* 
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -4581,10 +4581,10 @@ namespace ns_BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_5 {
 struct ScatterTable
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
 extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ScriptNode(ScatterTable* table, ScatterEntry* entries);
@@ -4595,17 +4595,17 @@ bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_5(ScatterTable* 
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_ScriptNode(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -4617,7 +4617,7 @@ bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_5(ScatterTable* 
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -4628,67 +4628,67 @@ bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_5(ScatterTable* 
 
 // @f4 0x14276b260  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSScript_BSScriptInternalVirtualMachine_2 {
-struct SetEntry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    uint64_t data[2];
-    SetEntry* next;
+    uint64_t Key;
+    uint64_t Value[2];
+    BSTScatterTableEntry* pNext;
 };
 
-struct SetTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
+inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry* entries)
 {
-    SetEntry* result = 0;
-    if (table->freeCount) {
+    BSTScatterTableEntry* result = 0;
+    if (table->uiFree) {
         do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
+            BSTScatterTableEntry* entry = &entries[table->uiLastFree];
+            if (!entry->pNext) {
                 result = entry;
             }
         } while (!result);
-        --table->freeCount;
+        --table->uiFree;
     }
     return result;
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSScript_BSScriptInternalVirtualMachine_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSScript_BSScriptInternalVirtualMachine_2(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
+    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
+        phead->pNext = table->pTerminator;
+        --table->uiFree;
         return true;
     }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
+        freeEntry->pNext = phead->pNext;
+        phead->pNext = freeEntry;
     } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
+        while (pcoll->pNext != phead) {
+            pcoll = pcoll->pNext;
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
+        pcoll->pNext = freeEntry;
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
+        phead->pNext = table->pTerminator;
     }
     return true;
     }
@@ -4698,67 +4698,67 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSScript_BSScriptI
 
 // @f4 0x14276b400  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine_3 {
-struct SetEntry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    uint64_t data[2];
-    SetEntry* next;
+    uint64_t Key;
+    uint64_t Value[2];
+    BSTScatterTableEntry* pNext;
 };
 
-struct SetTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
+inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry* entries)
 {
-    SetEntry* result = 0;
-    if (table->freeCount) {
+    BSTScatterTableEntry* result = 0;
+    if (table->uiFree) {
         do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
+            BSTScatterTableEntry* entry = &entries[table->uiLastFree];
+            if (!entry->pNext) {
                 result = entry;
             }
         } while (!result);
-        --table->freeCount;
+        --table->uiFree;
     }
     return result;
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine_3(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine_3(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
+    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
+        phead->pNext = table->pTerminator;
+        --table->uiFree;
         return true;
     }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
+        freeEntry->pNext = phead->pNext;
+        phead->pNext = freeEntry;
     } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
+        while (pcoll->pNext != phead) {
+            pcoll = pcoll->pNext;
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
+        pcoll->pNext = freeEntry;
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
+        phead->pNext = table->pTerminator;
     }
     return true;
     }
@@ -4768,34 +4768,34 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArra
 
 // @f4 0x14276b5a0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_Internal_EventRelay(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_Internal_EventRelay(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_4(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_Internal_EventRelay(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -4807,7 +4807,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -4818,34 +4818,34 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
 
 // @f4 0x14276b6f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_5 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint64_Object(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint64_Object(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_5(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_5(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint64_Object(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -4857,7 +4857,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -4868,34 +4868,34 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
 
 // @f4 0x14276b840  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_Struct(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_Struct(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BSScriptInternalVirtualMachine_6(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_Struct(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -4907,7 +4907,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -4918,34 +4918,34 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmartPointer_BS
 
 // @f4 0x14276b990  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_6 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint64_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint64_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_6(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_6(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint64_BSTScatterTableHeapAllocator(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -4957,7 +4957,7 @@ bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_6(ScatterTable* 
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -4968,7 +4968,7 @@ bool BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_6(ScatterTable* 
 
 // @f4 0x14276bae0  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2 {
-struct TreeNode
+struct BSTBTreePolicy_Node
 {
     void* pChange;
     void* RefCount;
@@ -4976,54 +4976,54 @@ struct TreeNode
     void* pRenderer;
     void* pParent;
     void* PNode_pVoidPrev;
-    TreeNode* next;
+    BSTBTreePolicy_Node* next;
     void* unk38;
     void* unk40;
     void* unk48;
     void* unk50;
     void* unk58;
     void* unk60;
-    int unk68;
+    int uiUsedEntries;
 };
 
-struct NodeTree;
+struct BSTBTreePolicy;
 
-void* BSTObjectArenaScrapAlloc_Allocate(NodeTree* tree, uint32_t size);
+void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy* tree, uint32_t size);
 
-struct NodeTree
+struct BSTBTreePolicy
 {
-    void* allocator;
-    int unk08;
-    int unk0C;
-    TreeNode* root;
-    TreeNode* freeNodes;
+    void* pScrapHeap;
+    int uiActiveEntry;
+    int uiAllocatedSize;
+    BSTBTreePolicy_Node* pRoot;
+    BSTBTreePolicy_Node* pAvailNodes;
 
     bool BSTBTreePolicy_SetAtImpl_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2(void* key, void* value);
 };
 
-bool BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2(NodeTree* tree, TreeNode** root, void* key, void* value, int* result, bool flag);
+bool BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2(BSTBTreePolicy* tree, BSTBTreePolicy_Node** root, void* key, void* value, int* result, bool flag);
 
 // Makes sure the root node exists, then inserts the key and value below it.
-bool NodeTree::BSTBTreePolicy_SetAtImpl_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2(void* arKey, void* arValue)
+bool BSTBTreePolicy::BSTBTreePolicy_SetAtImpl_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2(void* arKey, void* arValue)
 {
-    if (!root)
+    if (!pRoot)
     {
-        TreeNode* node = freeNodes;
+        BSTBTreePolicy_Node* node = pAvailNodes;
         if (node)
         {
-            freeNodes = node->next;
+            pAvailNodes = node->next;
         }
         else
         {
-            node = static_cast<TreeNode*>(BSTObjectArenaScrapAlloc_Allocate(this, 0x80));
-            unk0C += 6;
+            node = static_cast<BSTBTreePolicy_Node*>(BSTObjectArenaScrapAlloc_Allocate(this, 0x80));
+            uiAllocatedSize += 6;
         }
-        node->unk68 = 0;
-        root = node;
+        node->uiUsedEntries = 0;
+        pRoot = node;
         node->next = 0;
     }
     int functor;
-    return BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2(this, &root, arKey, arValue, &functor, false);
+    return BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2(this, &pRoot, arKey, arValue, &functor, false);
 }
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2
 
@@ -5101,7 +5101,7 @@ extern "C" void BSTScatterTableBase_Rehash_ScriptNode(void* self);
 
 struct HashMap {
     char pad[0x20];
-    void* table;
+    void* pTable;
 };
 
 // Associates a value with a key, growing the table until the insert succeeds.
@@ -5110,7 +5110,7 @@ void BSTScatterTableBase_SetAtImpl_BSScriptInternalVirtualMachine_4(HashMap* sel
     uint32_t hashOut;
     BSCRC32_GenerateCRC_uint64(&hashOut, *aKey, 0);
     uint32_t hash = hashOut;
-    while (!BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_2(self, self->table, hash, aKey, aValue, &out)) {
+    while (!BSTScatterTableKernel_SetAt_BSScriptInternalVirtualMachine_2(self, self->pTable, hash, aKey, aValue, &out)) {
         BSTScatterTableBase_Rehash_ScriptNode(self);
     }
 }
@@ -5135,24 +5135,24 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSScript_BSScrip
 
 // @f4 0x14276be40  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine_3 {
-struct StringKeyScatterTable
+struct BSTScatterTableBase
 {
     char pad00[0x20];
-    void* entries;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine(StringKeyScatterTable* table, void* entries, uint32_t hash, const char* const* key, void* value, bool* replaced);
-void BSTScatterTableBase_Rehash_AttachedScript(StringKeyScatterTable* table);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine(BSTScatterTableBase* table, void* entries, uint32_t hash, const char* const* key, void* value, bool* replaced);
+void BSTScatterTableBase_Rehash_AttachedScript(BSTScatterTableBase* table);
 
 // src: reasoned name (hashes the key, then retries the insert, growing the table each time it is full)
-void StringKeyScatterTable_Insert(StringKeyScatterTable* table, const char* const* aKey, void* aValue)
+void StringKeyScatterTable_Insert(BSTScatterTableBase* table, const char* const* aKey, void* aValue)
 {
     bool replaced;
     uint32_t computed;
     BSCRC32_GenerateCRC_uint64(&computed, *aKey, 0);
     uint32_t hash = computed;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine(table, table->entries, hash, aKey, aValue, &replaced)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptInternalVirtualMachine(table, table->pTable, hash, aKey, aValue, &replaced)) {
         BSTScatterTableBase_Rehash_AttachedScript(table);
     }
 }
@@ -5228,27 +5228,27 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTScatterTableHeapAllocator(HashMap* 
 
 // @f4 0x14276c150  bscore/bstbtree.h:188
 namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSTSmartPointer {
-struct Source {
-    void* ref;    // 00
-    void* extra;  // 08
+struct BSTBTreePolicy_EntryAccum {
+    void* Entry;    // 00
+    void* pNode;  // 08
 };
-struct Table {
-    void* refs[6];     // 00
-    void* extras[7];   // 30
+struct BSTBTreePolicy_Node {
+    void* Entries[6];     // 00
+    void* pNodes[7];   // 30
 };
 void BSScript_Object_IncRef(void* ref);
 
 // Stores the source in slot index: a new reference in the first table, its extra in the second (shifted by one).
-void BSTBTreePolicy_Node_SetFromAccum_BSTSmartPointer(Table* table, uint32_t auiIndex, const Source* arAccum)
+void BSTBTreePolicy_Node_SetFromAccum_BSTSmartPointer(BSTBTreePolicy_Node* table, uint32_t auiIndex, const BSTBTreePolicy_EntryAccum* arAccum)
 {
-    void** slot = &table->refs[auiIndex];
+    void** slot = &table->Entries[auiIndex];
     if (slot) {
-        *slot = arAccum->ref;
-        if (arAccum->ref) {
-            BSScript_Object_IncRef(arAccum->ref);
+        *slot = arAccum->Entry;
+        if (arAccum->Entry) {
+            BSScript_Object_IncRef(arAccum->Entry);
         }
     }
-    table->extras[auiIndex + 1] = arAccum->extra;
+    table->pNodes[auiIndex + 1] = arAccum->pNode;
 }
 }   // namespace ns_BSTBTreePolicy_Node_SetFromAccum_BSTSmartPointer
 
@@ -5325,13 +5325,13 @@ void BSTScatterTableDefaultKVStorage_SetValue_uint64(TargetObject* self, SourceO
 namespace ns_BSTScatterTableEntry_SetValue_Internal {
 // A reference-counted handle to a shared engine object.  src: RTTI
 struct SharedHandle {
-    void* object;
+    void* pPtr;
 };
 
 // Source record: a shared handle followed by a small integral tag.
-struct SourceRecord {
-    SharedHandle handle;   // offset 0
-    uint32_t tag;          // offset 8
+struct BSScript_Internal_VirtualMachine_LoadedArrayEntry {
+    SharedHandle pArray;   // offset 0
+    uint32_t uiArraySize;          // offset 8
 };
 
 // The owned portion of a destination record.
@@ -5340,25 +5340,25 @@ struct LoadedArrayEntry {
     uint32_t uiArraySize;          // offset 8
 };
 
-struct TargetRecord;
+struct BSTScatterTableEntry;
 
 // Releases the old handle in *target, retains the handle in *source and stores it.
 // src: modding community
-void BSTSmartPointer_operator_assign_BSScript_Array_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(SharedHandle* target, SourceRecord* source);
+void BSTSmartPointer_operator_assign_BSScript_Array_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(SharedHandle* target, BSScript_Internal_VirtualMachine_LoadedArrayEntry* source);
 
 // Destination record: a prefix field followed by the owned payload.
 // src: modding community
-struct TargetRecord {
-    void* prefix;          // offset 0
-    LoadedArrayEntry payload;       // offset 8
+struct BSTScatterTableEntry {
+    void* Key;          // offset 0
+    LoadedArrayEntry Value;       // offset 8
 
-    void BSTScatterTableEntry_SetValue_Internal(SourceRecord* source);
+    void BSTScatterTableEntry_SetValue_Internal(BSScript_Internal_VirtualMachine_LoadedArrayEntry* source);
 };
 
-void TargetRecord::BSTScatterTableEntry_SetValue_Internal(SourceRecord* aValue) {
-    LoadedArrayEntry* owned = &payload;
+void BSTScatterTableEntry::BSTScatterTableEntry_SetValue_Internal(BSScript_Internal_VirtualMachine_LoadedArrayEntry* aValue) {
+    LoadedArrayEntry* owned = &Value;
     BSTSmartPointer_operator_assign_BSScript_Array_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(&owned->pArray, aValue);
-    owned->uiArraySize = aValue->tag;
+    owned->uiArraySize = aValue->uiArraySize;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_Internal
 
@@ -5390,10 +5390,10 @@ struct Stack {
 };
 
 struct StackPtr {
-    Stack* pObject;
+    Stack* pPtr;
 
     void Release() {
-        Stack* p = pObject;
+        Stack* p = pPtr;
         if (p) {
             if (_InterlockedDecrement(&p->uiRefCount) == 0) {
                 BSScript_Stack_dtor(p);
@@ -5442,7 +5442,7 @@ public:
 bool VirtualMachine::StackExists(uint32_t auiStackID)
 {
     StackPtr ktemp;
-    ktemp.pObject = 0;
+    ktemp.pPtr = 0;
     bool bResult = kVM.GetStackByID(auiStackID, ktemp);
     ktemp.Release();
     return bResult;
@@ -5501,14 +5501,14 @@ extern "C" void BSTSmartPointer_operator_assign_BSScript_Stack_BSTSmartPointerIn
 extern "C" void BSScript_Internal_SuspendedStack_dtor(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(void* self, void* ptr);
 
-struct Cls {
+struct BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128 {
     uint8_t unk00[0x1c80];
-    void* unk_1c80;
+    void* pLLQueue;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPop(Cls* self, void* aMessage)
+extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPop(BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128* self, void* aMessage)
 {
-    void* ring = self->unk_1c80;
+    void* ring = self->pLLQueue;
     void* pmessage;
     if (ring != nullptr) {
         pmessage = BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(reinterpret_cast<uint8_t*>(ring) + 0x800);
@@ -5536,7 +5536,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128
             }
         }
         BSScript_Internal_SuspendedStack_dtor(pmessage);
-        void* ring2 = self->unk_1c80;
+        void* ring2 = self->pLLQueue;
         BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(reinterpret_cast<uint8_t*>(ring2) + 0x1200, pmessage);
     }
     return bresult;
@@ -5549,9 +5549,9 @@ namespace BSScript { namespace Internal { struct FunctionMessage; } }
 
 struct BSTCommonMessageQueue_FunctionMessage_Vtbl;
 
-class BSTCommonMessageQueue_FunctionMessage {
+class BSTCommonMessageQueue_BSScript_Internal_FunctionMessage {
 public:
-    virtual ~BSTCommonMessageQueue_FunctionMessage();
+    virtual ~BSTCommonMessageQueue_BSScript_Internal_FunctionMessage();
     virtual void Push(const BSScript::Internal::FunctionMessage& aMessage);
     virtual bool TryPush(const BSScript::Internal::FunctionMessage& aMessage);
     virtual void Pop(BSScript::Internal::FunctionMessage& aMessage);
@@ -5563,11 +5563,11 @@ public:
 
 struct BSTCommonMessageQueue_FunctionMessage_Vtbl {
     void* slots[5];
-    bool (*DoTryPush)(BSTCommonMessageQueue_FunctionMessage* self, const BSScript::Internal::FunctionMessage& aMessage);
+    bool (*DoTryPush)(BSTCommonMessageQueue_BSScript_Internal_FunctionMessage* self, const BSScript::Internal::FunctionMessage& aMessage);
 };
 
 // src: PC_PDB_2019 0x14276c790
-bool BSTCommonMessageQueue_FunctionMessage::TryPush(const BSScript::Internal::FunctionMessage& aMessage)
+bool BSTCommonMessageQueue_BSScript_Internal_FunctionMessage::TryPush(const BSScript::Internal::FunctionMessage& aMessage)
 {
     bool bResult = false;
     bool acquired = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;
@@ -5586,18 +5586,18 @@ namespace ns_BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_Tr
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(void* self, void* ptr);
 
-struct Cls {
+struct BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128 {
     uint8_t unk00[0x1c80];
-    void* unk1c80;
+    void* pLLQueue;
 };
 
 struct Stack {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct IFuncCallQuery {
     uint8_t unk00[8];
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct SuspendedStack {
@@ -5605,9 +5605,9 @@ struct SuspendedStack {
     IFuncCallQuery* pFuncCallQuery;
 };
 
-extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush(Cls* self, SuspendedStack* aMessage)
+extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush(BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128* self, SuspendedStack* aMessage)
 {
-    void* rcx = static_cast<uint8_t*>(self->unk1c80) + 0x1200;
+    void* rcx = static_cast<uint8_t*>(self->pLLQueue) + 0x1200;
     void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(rcx);
     void* rdx = rax;
     bool bresult = (rax != nullptr);
@@ -5617,18 +5617,18 @@ extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128
             *reinterpret_cast<Stack**>(rdx) = a;
             Stack* a2 = aMessage->pStack;
             if (a2 != nullptr) {
-                _InterlockedIncrement(&a2->refCount);
+                _InterlockedIncrement(&a2->uiRefCount);
             }
             IFuncCallQuery* b = aMessage->pFuncCallQuery;
             *reinterpret_cast<IFuncCallQuery**>(reinterpret_cast<uint8_t*>(rdx) + 8) = b;
             IFuncCallQuery* b2 = aMessage->pFuncCallQuery;
             if (b2 != nullptr) {
-                _InterlockedIncrement(&b2->refCount);
+                _InterlockedIncrement(&b2->uiRefCount);
             }
         } else {
             rdx = nullptr;
         }
-        void* rcx2 = static_cast<uint8_t*>(self->unk1c80) + 0x800;
+        void* rcx2 = static_cast<uint8_t*>(self->pLLQueue) + 0x800;
         BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(rcx2, rdx);
     }
     return bresult;
@@ -5663,27 +5663,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSScript_LogEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSScript_LogEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BSScript_LogEvent_UnregisterSink(BSTEventSource_BSScript_LogEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -5702,10 +5702,10 @@ void BSTEventSource_BSScript_LogEvent_UnregisterSink(EventSinkLists* source, voi
         if (found != 0xFFFFFFFF)
             BSTArray_BSTEventSink_BSScript_LogEvent_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSScript_LogEvent_UnregisterSink
 
@@ -5737,27 +5737,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSScript_StatsEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_BSScript_StatsEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSScript_StatsEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BSScript_StatsEvent_UnregisterSink(BSTEventSource_BSScript_StatsEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -5776,10 +5776,10 @@ void BSTEventSource_BSScript_StatsEvent_UnregisterSink(EventSinkLists* source, v
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSScript_StatsEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSScript_StatsEvent_UnregisterSink
 
@@ -5836,8 +5836,8 @@ ScriptArrayCallbackImpl1* ThreadScrapFunction_b16391e4_Copy(const ScriptArrayCal
 // @f4 0x14276cc50  VC/Memory:1442
 namespace ns_std_unique_ptr_Delete_VirtualMachine {
 // A reference slot holding one managed object.  src: reasoned name
-struct ManagedSlot {
-    void* object;   // +0x00
+struct std_unique_ptr {
+    void* _Myptr;   // +0x00
 };
 
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
@@ -5850,9 +5850,9 @@ extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int* state
 
 // Releases the slot's object, taking the heap lock when it is not already held.
 // src: reasoned name
-void Slot_Release(ManagedSlot* self)
+void Slot_Release(std_unique_ptr* self)
 {
-    void* object = self->object;
+    void* object = self->_Myptr;
     if (!object)
         return;
     BSScript_Variable_Cleanup((char*)object + 8);
@@ -5899,7 +5899,7 @@ struct Lambdab16391e4FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdab16391e4FuncImpl() {}
 
-    void* callee;
+    void* _Callee;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -5937,12 +5937,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* reference;
+    void* _Impl;
 };
 
 bool NiRefObject::std_Func_class_Empty_BSTSmartPointer()
 {
-    return reference == 0;
+    return _Impl == 0;
 }
 
 // @f4 0x14276cd20  VC/xrefwrap:326

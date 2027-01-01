@@ -124,7 +124,7 @@ public:
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
@@ -335,7 +335,7 @@ public:
     uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
-    uint64_t unk368;
+    uint64_t AVStorage_AVLock;
     uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
@@ -423,8 +423,8 @@ public:
     uint64_t unk610;
     uint64_t unk618;
     uint64_t unk620;
-    uint64_t unk628;
-    uint64_t unk630;
+    uint64_t ActorToDisplayOnHUDLock;
+    uint64_t QuestTargetLock;
     uint64_t unk638;
     uint64_t unk640;
     uint64_t unk648;
@@ -540,7 +540,7 @@ public:
     uint64_t unk9B8;
     uint64_t pFlightMountPathingSolution;
     uint64_t pFlightMountPreloadCell;
-    uint64_t unk9D0;
+    uint64_t MagicFailureSound;
     uint64_t RumorTopicInfoList_pBuffer;
     uint64_t unk9E0;
     uint64_t unk9E8;
@@ -555,7 +555,7 @@ public:
     uint64_t unkA30;
     uint64_t spAutoAimDebugSphere_m_pObject;
     uint64_t pCurrHolotape;
-    uint64_t unkA48;
+    uint64_t soundHand;
     uint64_t unkA50;
     uint64_t unkA58;
     uint64_t unkA60;
@@ -583,8 +583,8 @@ public:
     uint64_t unkB10;
     uint64_t unkB18;
     uint64_t unkB20;
-    uint64_t unkB28;
-    uint64_t unkB30;
+    uint64_t PlayerCurrentCommandType_OptionalValue;
+    uint64_t PlayerCurrentCommandType_DataLock;
     BSTArray<hknpBSMouseSpringAction*, BSTArrayHeapAllocator> MouseSprings;
     uint64_t unkB50;
     uint64_t unkB58;
@@ -727,8 +727,8 @@ struct hknpCollisionResult
     hkReal m_fraction;
     BodyInfo m_queryBodyInfo;
     BodyInfo m_hitBodyInfo;
-    hkUint32 m_hitResultLo;
-    hkUint32 m_hitResultHi;
+    hkUint32 m_queryType;
+    hkUint32 m_hitResult;
 };
 
 extern const hkQuadFloat32 g_vectorfConstants_34_m128_f32_0;
@@ -794,12 +794,12 @@ struct hknpCollisionQuery
 struct hknpClosestPointsQuery : public hknpCollisionQuery
 {
     hknpClosestPointsQuery(const hknpShape& arShape, hkReal afMaxDistance)
-        : m_shape(&arShape), m_maxDistance(afMaxDistance), m_shapeKeyMask(0)
+        : m_shape(&arShape), m_maxDistance(afMaxDistance), m_body(0)
     {
     }
     const hknpShape* m_shape;
     hkReal m_maxDistance;
-    hkUint64 m_shapeKeyMask;
+    hkUint64 m_body;
 };
 
 class hknpShape : public hkReferencedObject
@@ -1296,7 +1296,7 @@ public:
     uint64_t HitEffectController_pEffect;
     uint64_t unk020;
     uint64_t unk028;
-    uint64_t unk030;
+    uint64_t PersistentSound;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;
     uint32_t unk3C;
     uint64_t spSourceNode_m_pObject;
@@ -1375,11 +1375,11 @@ bool TelekinesisEffect::CreateSpring()
         hknpCollisionResult* pInit = collector.m_hits.begin();
         for (int iHitInit = 9; iHitInit >= 0; --iHitInit, ++pInit)
         {
-            pInit->m_hitResultLo = 0;
+            pInit->m_queryType = 0;
             pInit->m_position.setZero();
             pInit->m_normal.setZero();
             pInit->m_fraction = 3.40282e+38f;
-            pInit->m_hitResultHi = 0;
+            pInit->m_hitResult = 0;
             pInit->m_queryBodyInfo.m_bodyId.m_serialAndIndex = 0x7fffffff;
             pInit->m_queryBodyInfo.m_shapeKey = 0xffffffff;
             pInit->m_queryBodyInfo.m_shapeMaterialId = 0xffff;

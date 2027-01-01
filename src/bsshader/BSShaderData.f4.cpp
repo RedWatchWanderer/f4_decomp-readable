@@ -264,13 +264,13 @@ public:
     uint64_t unk60;
     uint64_t unk68;
     uint64_t materialPath_pData;
-    bool alphaBlending;
-    NiAlphaProperty::AlphaFunction srcBlendMode;
-    NiAlphaProperty::AlphaFunction destBlendMode;
-    bool alphaTesting;
-    NiAlphaProperty::TestFunction testMode;
-    uint8_t alphaTestRef;
-    bool noSorter;
+    bool bAlphaBlend;
+    NiAlphaProperty::AlphaFunction eAlphaSrcBlendMode;
+    NiAlphaProperty::AlphaFunction eAlphaDestBlendMode;
+    bool bAlphaTest;
+    NiAlphaProperty::TestFunction eAlphaTestFunction;
+    uint8_t ucAlphaTestRef;
+    bool bEnableEditorAlphaRef;
     uint16_t unk8E;
     uint32_t unk90;
     uint32_t unk94;
@@ -310,18 +310,18 @@ public:
 void BSShaderData::AddAlphaProperty(NiAVObject* apTarget)
 {
     AllocatorContext context(0x1C);
-    if ((alphaBlending || alphaTesting) && !bRefraction) {
+    if ((bAlphaBlend || bAlphaTest) && !bRefraction) {
         NiAlphaProperty* alpha = new (MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false)) NiAlphaProperty;
-        alpha->SetAlphaBlending(alphaBlending);
-        alpha->SetSrcBlendMode(srcBlendMode);
-        alpha->SetDestBlendMode(destBlendMode);
-        alpha->SetAlphaTesting(alphaTesting);
-        alpha->SetTestRef(alphaTestRef);
-        alpha->SetTestMode(testMode);
+        alpha->SetAlphaBlending(bAlphaBlend);
+        alpha->SetSrcBlendMode(eAlphaSrcBlendMode);
+        alpha->SetDestBlendMode(eAlphaDestBlendMode);
+        alpha->SetAlphaTesting(bAlphaTest);
+        alpha->SetTestRef(ucAlphaTestRef);
+        alpha->SetTestMode(eAlphaTestFunction);
         if (bUniqueAlphaProperty) {
             alpha->flags.SetBit(true, 0x4000);
         }
-        alpha->SetNoSorter(noSorter);
+        alpha->SetNoSorter(bEnableEditorAlphaRef);
         if (pAlphaRefTestController) {
             pAlphaRefTestController->SetTarget(alpha);
         }
@@ -551,7 +551,7 @@ public:
     BSShaderProperty* GetShaderProperty();
 
     uint32_t uiRefCount;
-    uint32_t shaderType;  // src: reasoned name
+    uint32_t eLightingShader;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x1427bdea0
@@ -559,7 +559,7 @@ BSShaderProperty* BSShaderData::GetShaderProperty()
 {
     ScopedMemoryContext context(0x1C);
     BSShaderProperty* property = 0;
-    switch (shaderType) {
+    switch (eLightingShader) {
     case 0:
         property = new (MemoryManager::Instance().Allocate(sizeof(BSLightingShaderProperty), 0, false)) BSLightingShaderProperty;
         break;
@@ -585,7 +585,7 @@ namespace ns_BSShaderData_SetupDataEffectMaterial {
 class BSFixedString {
 public:
     BSFixedString& operator=(const char* apString);
-    const char* pString;
+    const char* pData;
 };
 
 
@@ -601,21 +601,21 @@ public:
     BSEffectShaderMaterial();
     virtual ~BSEffectShaderMaterial();
 
-    float fFalloffStartAngle;
-    float fFalloffStopAngle;
-    float fFalloffStartOpacity;
-    float fFalloffStopOpacity;
+    float kFalloffData_r;
+    float kFalloffData_g;
+    float kFalloffData_b;
+    float kFalloffData_a;
     NiColorA kBaseColor;
     char textureState[0x28];
     float fSoftFalloffDepth;
     float fBaseColorScale;
-    BSFixedString strSourceTexture;
-    BSFixedString strGreyscaleTexture;
-    BSFixedString strEnvMapTexture;
-    BSFixedString strNormalTexture;
-    BSFixedString strEnvMapMaskTexture;
-    float fEnvironmentMappingMaskScale;
-    unsigned char ucEffectFlags;
+    BSFixedString strTextureFilename;
+    BSFixedString strGrayscaleTextureFilename;
+    BSFixedString strEnvmapFilename;
+    BSFixedString strEnvmapMaskFilename;
+    BSFixedString strNormalFilename;
+    float fEnvmapScale;
+    unsigned char ucTextureClampMode;
     unsigned char ucLightingInfluence;
     unsigned char ucEnvmapMinLOD;
 };
@@ -648,14 +648,14 @@ public:
     char pad064[0x11c];
     float fEnvironmentMappingMaskScale;
     char pad184[0x10];
-    float fFalloffStartAngle;
-    float fFalloffStopAngle;
-    float fFalloffStartOpacity;
-    float fFalloffStopOpacity;
+    float FalloffData_r;
+    float FalloffData_g;
+    float FalloffData_b;
+    float FalloffData_a;
     char pad1a4[4];
-    float fSoftFalloffDepth;
+    float fSoftDepth;
     char pad1ac[0x24];
-    BSTextureSet* pTextureSet;
+    BSTextureSet* spTextureSet;
     unsigned char ucEffectFlags;
 
     void SetupDataEffectMaterial(BSEffectShaderProperty* apShaderProp);
@@ -664,25 +664,25 @@ public:
 // src: PC_PDB_2019 0x1427be4d0
 void BSShaderData::SetupDataEffectMaterial(BSEffectShaderProperty* apShaderProp) {
     BSEffectShaderMaterial mat;
-    if (pTextureSet) {
-        mat.strSourceTexture = pTextureSet->GetTextureFilename(0);
-        mat.strGreyscaleTexture = pTextureSet->GetTextureFilename(1);
-        mat.strEnvMapTexture = pTextureSet->GetTextureFilename(2);
-        mat.strEnvMapMaskTexture = pTextureSet->GetTextureFilename(3);
-        mat.strNormalTexture = pTextureSet->GetTextureFilename(4);
-        mat.ucEffectFlags = ucEffectFlags;
+    if (spTextureSet) {
+        mat.strTextureFilename = spTextureSet->GetTextureFilename(0);
+        mat.strGrayscaleTextureFilename = spTextureSet->GetTextureFilename(1);
+        mat.strEnvmapFilename = spTextureSet->GetTextureFilename(2);
+        mat.strNormalFilename = spTextureSet->GetTextureFilename(3);
+        mat.strEnvmapMaskFilename = spTextureSet->GetTextureFilename(4);
+        mat.ucTextureClampMode = ucEffectFlags;
     }
-    mat.fFalloffStartAngle = fFalloffStartAngle;
-    mat.fFalloffStopAngle = fFalloffStopAngle;
-    mat.fFalloffStartOpacity = fFalloffStartOpacity;
-    mat.fFalloffStopOpacity = fFalloffStopOpacity;
+    mat.kFalloffData_r = FalloffData_r;
+    mat.kFalloffData_g = FalloffData_g;
+    mat.kFalloffData_b = FalloffData_b;
+    mat.kFalloffData_a = FalloffData_a;
     NiColorA basecolor(EmittanceColor.r, EmittanceColor.g, EmittanceColor.b, fAlpha);
     mat.kBaseColor = basecolor;
     mat.fBaseColorScale = fEmittanceColorScale;
     mat.ucLightingInfluence = static_cast<unsigned char>(fLightingInfluence * 255.0f);
     mat.ucEnvmapMinLOD = ucEnvmapMinLOD;
-    mat.fSoftFalloffDepth = fSoftFalloffDepth;
-    mat.fEnvironmentMappingMaskScale = fEnvironmentMappingMaskScale;
+    mat.fSoftFalloffDepth = fSoftDepth;
+    mat.fEnvmapScale = fEnvironmentMappingMaskScale;
     apShaderProp->SetMaterial(&mat, true);
 }
 }   // namespace ns_BSShaderData_SetupDataEffectMaterial

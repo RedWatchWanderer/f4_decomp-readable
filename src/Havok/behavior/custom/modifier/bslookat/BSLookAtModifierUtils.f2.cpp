@@ -452,28 +452,28 @@ class hkaPose;
 extern const hkQsTransformf &hkaPose_calculateBoneModelSpace(const hkaPose *, int);
 class hkaPose {
   char skeletonAndLocalPose[24];
-  hkQsTransformf *modelPose;
-  int modelSize, modelCapacity;
-  unsigned *boneFlags;
+  hkQsTransformf *m_modelPose_m_data;
+  int m_modelPose_m_size, m_modelPose_m_capacityAndFlags;
+  unsigned *m_boneFlags_m_data;
 
 public:
   const hkQsTransformf &getBoneModelSpace(int bone) const {
-    if (!(boneFlags[bone] & 2))
-      return modelPose[bone];
+    if (!(m_boneFlags_m_data[bone] & 2))
+      return m_modelPose_m_data[bone];
     return hkaPose_calculateBoneModelSpace(this, bone);
   }
 };
 struct BSLookAtModifierBoneData {
-  short boneIndex;
+  short m_index;
   char axes[54];
-  float limitUp, limitDown;
+  float m_limitAngleDegreesLeft, m_limitAngleDegreesRight;
   char trackingData[448];
-  float angleOffset;
+  float m_currentOffsetFwd;
 };
 class BSLookAtModifier {
 public:
   char modifierState[89];
-  bool adjustLimits;
+  bool m_clampAdditive;
 };
 extern void BSLookAtModifierBoneData_GetUpAxisMS(const BSLookAtModifierBoneData *,
                           const hkQsTransformf &, hkVector4f &);
@@ -488,22 +488,22 @@ void GetBoneLimitsFwd(const BSLookAtModifier &arModifierC, const hkaPose &arPose
                    int aiBoneCountC, const BSLookAtModifierBoneData &arBoneC,
                    float &upper, float &aFwdPlaneLimitNeg) {
   hkVector4f boneUpAxisMS;
-  BSLookAtModifierBoneData_GetUpAxisMS(&arBoneC, arPoseC.getBoneModelSpace(arBoneC.boneIndex), boneUpAxisMS);
-  float upAngle = arBoneC.limitUp * 0.01745329252f;
-  float downAngle = arBoneC.limitDown * 0.01745329252f;
+  BSLookAtModifierBoneData_GetUpAxisMS(&arBoneC, arPoseC.getBoneModelSpace(arBoneC.m_index), boneUpAxisMS);
+  float upAngle = arBoneC.m_limitAngleDegreesLeft * 0.01745329252f;
+  float downAngle = arBoneC.m_limitAngleDegreesRight * 0.01745329252f;
   bool inverted = boneUpAxisMS(2) < 0;
   upper = inverted ? downAngle : upAngle;
   aFwdPlaneLimitNeg = inverted ? upAngle : downAngle;
-  if (arModifierC.adjustLimits) {
-    if (arBoneC.angleOffset > 0)
-      upper = hkMath::max2(upper - hkMath::fabs(arBoneC.angleOffset), 0.0f);
-    else if (arBoneC.angleOffset < 0)
-      aFwdPlaneLimitNeg = hkMath::max2(aFwdPlaneLimitNeg - hkMath::fabs(arBoneC.angleOffset), 0.0f);
+  if (arModifierC.m_clampAdditive) {
+    if (arBoneC.m_currentOffsetFwd > 0)
+      upper = hkMath::max2(upper - hkMath::fabs(arBoneC.m_currentOffsetFwd), 0.0f);
+    else if (arBoneC.m_currentOffsetFwd < 0)
+      aFwdPlaneLimitNeg = hkMath::max2(aFwdPlaneLimitNeg - hkMath::fabs(arBoneC.m_currentOffsetFwd), 0.0f);
     float offset = 0;
     const BSLookAtModifierBoneData &parent = GetBoneParent(arModifierC, arBoneC);
-    if (parent.boneIndex >= 0 && parent.boneIndex < aiBoneCountC) {
-      BSLookAtModifierUtils_GetBoneAngleOffsetFwd(arBoneC, arPoseC.getBoneModelSpace(arBoneC.boneIndex), parent,
-                    arPoseC.getBoneModelSpace(parent.boneIndex), offset);
+    if (parent.m_index >= 0 && parent.m_index < aiBoneCountC) {
+      BSLookAtModifierUtils_GetBoneAngleOffsetFwd(arBoneC, arPoseC.getBoneModelSpace(arBoneC.m_index), parent,
+                    arPoseC.getBoneModelSpace(parent.m_index), offset);
       if (offset > 0)
         upper = hkMath::max2(upper - hkMath::fabs(offset), 0.0f);
       else if (offset < 0)
@@ -518,22 +518,22 @@ namespace ns_GetBoneLimitsVert {
 class hkaPose {
 public:
   char localPose[0x18];
-  hkQsTransformf *modelPose;
+  hkQsTransformf *m_modelPose_m_data;
   char count[8];
-  unsigned *flags;
+  unsigned *m_boneFlags_m_data;
   const hkQsTransformf &getBoneModelSpace(int index) const;
 };
 struct BSLookAtModifierBoneData {
-  short boneIndex;
+  short m_index;
   char axisData[0x3e];
-  float limitUp, limitDown;
+  float m_limitAngleDegreesUp, m_limitAngleDegreesDown;
   char boneData[0x200 - 0x48];
-  float angleHorz, angleVert;
+  float m_currentOffsetFwd, m_currentOffsetVert;
 };
 class BSLookAtModifier {
 public:
   char modifierData[0x59];
-  bool useBoneGains;
+  bool m_clampAdditive;
 };
 extern class hkQsTransformf const &hkaPose_calculateBoneModelSpace(hkaPose const *self,
                                                  int theBoneIdx);
@@ -550,8 +550,8 @@ extern void BSLookAtModifierUtils_GetBoneAngleOffsetVert(struct BSLookAtModifier
                           float &arAngleOffsetVert);
 
 inline const hkQsTransformf &hkaPose::getBoneModelSpace(int i) const {
-  if (!(flags[i] & 2))
-    return modelPose[i];
+  if (!(m_boneFlags_m_data[i] & 2))
+    return m_modelPose_m_data[i];
   return hkaPose_calculateBoneModelSpace(this, i);
 }
 inline float reduceAngle(float limit, float offset) {
@@ -569,23 +569,23 @@ void GetBoneLimitsVert(const BSLookAtModifier &arModifierC,
                        const BSLookAtModifierBoneData &arBoneC,
                        float &aVertPlaneLimitPos, float &aVertPlaneLimitNeg) {
   hkVector4f boneUpAxisMS;
-  BSLookAtModifierBoneData_GetUpAxisMS(&arBoneC, arPoseC.getBoneModelSpace(arBoneC.boneIndex), boneUpAxisMS);
-  float hi = arBoneC.limitUp * 0.017453292f,
-        lo = arBoneC.limitDown * 0.017453292f;
+  BSLookAtModifierBoneData_GetUpAxisMS(&arBoneC, arPoseC.getBoneModelSpace(arBoneC.m_index), boneUpAxisMS);
+  float hi = arBoneC.m_limitAngleDegreesUp * 0.017453292f,
+        lo = arBoneC.m_limitAngleDegreesDown * 0.017453292f;
   bool inverted = boneUpAxisMS.m_quad.m128_f32[2] < 0;
   aVertPlaneLimitPos = inverted ? lo : hi;
   aVertPlaneLimitNeg = inverted ? hi : lo;
-  if (arModifierC.useBoneGains) {
-    if (arBoneC.angleVert > 0)
-      aVertPlaneLimitPos = reduceAngle(aVertPlaneLimitPos, arBoneC.angleVert);
-    else if (arBoneC.angleHorz < 0)
-      aVertPlaneLimitNeg = reduceAngle(aVertPlaneLimitNeg, arBoneC.angleVert);
+  if (arModifierC.m_clampAdditive) {
+    if (arBoneC.m_currentOffsetVert > 0)
+      aVertPlaneLimitPos = reduceAngle(aVertPlaneLimitPos, arBoneC.m_currentOffsetVert);
+    else if (arBoneC.m_currentOffsetFwd < 0)
+      aVertPlaneLimitNeg = reduceAngle(aVertPlaneLimitNeg, arBoneC.m_currentOffsetVert);
     float angleOffsetVert = 0;
     const BSLookAtModifierBoneData &parent =
         GetBoneParent(arModifierC, arBoneC);
-    if (parent.boneIndex >= 0 && parent.boneIndex < aiBoneCountC) {
-      BSLookAtModifierUtils_GetBoneAngleOffsetVert(arBoneC, arPoseC.getBoneModelSpace(arBoneC.boneIndex),
-                    parent, arPoseC.getBoneModelSpace(parent.boneIndex),
+    if (parent.m_index >= 0 && parent.m_index < aiBoneCountC) {
+      BSLookAtModifierUtils_GetBoneAngleOffsetVert(arBoneC, arPoseC.getBoneModelSpace(arBoneC.m_index),
+                    parent, arPoseC.getBoneModelSpace(parent.m_index),
                     angleOffsetVert);
       if (angleOffsetVert > 0)
         aVertPlaneLimitPos = reduceAngle(aVertPlaneLimitPos, angleOffsetVert);
@@ -818,7 +818,7 @@ namespace ns_GetBoneTargetRotation {
 struct BSLookAtModifierBoneData {
 public:
   char m_axes[56];
-  float m_limitLeft, m_limitRight, m_limitUp, m_limitDown;
+  float m_limitAngleDegreesLeft, m_limitAngleDegreesRight, m_limitAngleDegreesUp, m_limitAngleDegreesDown;
   char otherLimits[16];
   hkBool m_rotateAboutAxes;
   void GetFwdAxisMS(const hkQsTransformf &, hkVector4f &) const;

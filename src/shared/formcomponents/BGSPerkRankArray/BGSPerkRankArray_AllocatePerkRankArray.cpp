@@ -10,9 +10,9 @@
 struct PerkRankData
 {
     BGSPerk* pPerk;   // 0x00
-    uint8_t rank;     // 0x08
+    uint8_t cCurrentRank;     // 0x08
 
-    PerkRankData() : pPerk(0), rank(1) {}
+    PerkRankData() : pPerk(0), cCurrentRank(1) {}
 };
 
 class BGSPerkRankArray : public BaseFormComponent

@@ -14,8 +14,8 @@
 // @f4 0x1424f3260  bspathfinding/MovementLargeDelta.cpp:94
 namespace ns_MovementLargeDelta_CurrentState_SaveGame {
 struct CurrentState {
-    uint32_t unk00;
-    uint32_t unk04;
+    uint32_t eFromSpeed;
+    uint32_t eFromDirection;
 };
 
 extern "C" void MovementLargeDelta_CurrentState_SaveGame(CurrentState* self, void* arStream)
@@ -23,10 +23,10 @@ extern "C" void MovementLargeDelta_CurrentState_SaveGame(CurrentState* self, voi
     void** vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Func)(void*, uint32_t);
     Func f = reinterpret_cast<Func>(vtable[4]);
-    f(arStream, self->unk00);
+    f(arStream, self->eFromSpeed);
     void** vtable2 = *reinterpret_cast<void***>(arStream);
     Func f2 = reinterpret_cast<Func>(vtable2[4]);
-    f2(arStream, self->unk04);
+    f2(arStream, self->eFromDirection);
 }
 }   // namespace ns_MovementLargeDelta_CurrentState_SaveGame
 
@@ -57,22 +57,22 @@ extern "C" void MovementLargeDelta_CurrentState_LoadGame(layout::MovementLargeDe
 // @f4 0x1424f32f0  bspathfinding/MovementLargeDelta.cpp:118
 // Not a PairOfUInt32: the PDB (PC_PDB_2019) shows MovementLargeDelta::DesiredState here. A plain pair until the real type is written.
 struct PairOfUInt32 {
-    uint32_t first;
-    uint32_t second;
+    uint32_t eToSpeed;
+    uint32_t eToDirection;
 };
 
 // Clears a spin lock, releasing its owning thread and lock count.
 void MovementLargeDelta_DesiredState_Clear(PairOfUInt32* lock)
 {
-    lock->first = 0;
-    lock->second = 0;
+    lock->eToSpeed = 0;
+    lock->eToDirection = 0;
 }
 
 // @f4 0x1424f3300  bspathfinding/MovementLargeDelta.cpp:125
 namespace ns_MovementLargeDelta_DesiredState_SaveGame {
 struct DesiredState {
-    uint32_t unk00;
-    uint32_t unk04;
+    uint32_t eToSpeed;
+    uint32_t eToDirection;
 };
 
 extern "C" void MovementLargeDelta_DesiredState_SaveGame(DesiredState* self, void* arStream)
@@ -80,10 +80,10 @@ extern "C" void MovementLargeDelta_DesiredState_SaveGame(DesiredState* self, voi
     void** vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Func)(void*, uint32_t);
     Func f = reinterpret_cast<Func>(vtable[4]);
-    f(arStream, self->unk00);
+    f(arStream, self->eToSpeed);
     void** vtable2 = *reinterpret_cast<void***>(arStream);
     Func f2 = reinterpret_cast<Func>(vtable2[4]);
-    f2(arStream, self->unk04);
+    f2(arStream, self->eToDirection);
 }
 }   // namespace ns_MovementLargeDelta_DesiredState_SaveGame
 
@@ -322,8 +322,8 @@ void MovementLargeDelta_IEnumVisitor_dtor(void* self)
 // @f4 0x1424f3970  bspathfinding/MovementLargeDelta.cpp:348
 struct SearchState
 {
-    uint32_t first;
-    uint32_t second;
+    uint32_t eFromSpeed;
+    uint32_t eFromDirection;
 };
 
 struct SearchObject
@@ -341,10 +341,10 @@ void MovementLargeDelta_ForEachPossibleFromState(SearchObject* arVisitor)
     {
         for (uint32_t j = 1; eres == BSContainer::Continue && j < 3; ++j)
         {
-            fromState.first = j;
+            fromState.eFromSpeed = j;
             for (uint32_t i = 0; eres == BSContainer::Continue && i < 4; ++i)
             {
-                fromState.second = i;
+                fromState.eFromDirection = i;
                 eres = arVisitor->unk10(&fromState);
             }
         }
@@ -358,8 +358,8 @@ namespace MovementLargeDelta
 // src: reasoned names for the two indices of a destination state
 struct ToState
 {
-    unsigned int group;
-    unsigned int index;
+    unsigned int eToSpeed;
+    unsigned int eToDirection;
 };
 
 // src: reasoned name for the visitor's continuation result
@@ -388,17 +388,17 @@ void MovementLargeDelta::ForEachPossibleToState(MovementLargeDelta::IEnumVisitor
         unsigned int j = 1;
         for (unsigned int index = 4; result == kContinue && index < 7; ++index)
         {
-            toState.index = index;
+            toState.eToDirection = index;
             result = arVisitor.Visit(toState);
         }
 
         VisitResult groupResult = result;
         for (; groupResult == kContinue && j < 3; ++j)
         {
-            toState.group = j;
+            toState.eToSpeed = j;
             for (unsigned int index = 0; groupResult == kContinue && index < 7; ++index)
             {
-                toState.index = index;
+                toState.eToDirection = index;
                 groupResult = arVisitor.Visit(toState);
             }
         }

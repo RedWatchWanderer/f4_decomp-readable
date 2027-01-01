@@ -33,45 +33,45 @@ struct Optional {
     Optional(const Optional& a_other) : hasValue(false)
     {
         if (a_other.hasValue) {
-            new (&value) CopyObject(*reinterpret_cast<const CopyObject*>(&a_other.value));
+            new (&AlignedBuffer) CopyObject(*reinterpret_cast<const CopyObject*>(&a_other.AlignedBuffer));
             hasValue = true;
         }
     }
     ~Optional()
     {
         if (hasValue) {
-            reinterpret_cast<CopyObject*>(&value)->~CopyObject();
+            reinterpret_cast<CopyObject*>(&AlignedBuffer)->~CopyObject();
         }
     }
 
-    __declspec(align(8)) uint8_t value[sizeof(CopyObject)];   // +0x00
+    __declspec(align(8)) uint8_t AlignedBuffer[sizeof(CopyObject)];   // +0x00
     bool hasValue;                                            // +0xb8
 };
 
 struct LocalValue {
-    Optional optional;        // +0x00
-    bool extra;                         // +0xc0
+    Optional OptionalValue;        // +0x00
+    bool EventReceived;                         // +0xc0
 };
 
 struct LocalSource {
     LocalValue GetValue()
     {
-        BSAutoLock<BSSpinLock> guard(lock);
-        return current;
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        return EventDataStruct;
     }
 
     uint64_t unk00;
-    LocalValue current;            // +0x08
-    BSSpinLock lock;                    // +0xd0
+    LocalValue EventDataStruct;            // +0x08
+    BSSpinLock DataLock;                    // +0xd0
 };
 
 struct Owner {
     uint8_t unk000[0x2c0];
-    LocalSource source;            // +0x2c0
+    LocalSource QuickContainerState;            // +0x2c0
 };
 
 struct Lambda {
-    Owner* owner;
+    Owner* __this;
 
     // <lambda>::operator() in the 2019 build's symbols: copies the source's current value out under its lock and says
     // whether it had one.
@@ -80,5 +80,5 @@ struct Lambda {
 
 bool Lambda::HUDRolloverModel_lambda_a7aca241_operator_call() const
 {
-    return owner->source.GetValue().optional.hasValue;
+    return __this->QuickContainerState.GetValue().OptionalValue.hasValue;
 }

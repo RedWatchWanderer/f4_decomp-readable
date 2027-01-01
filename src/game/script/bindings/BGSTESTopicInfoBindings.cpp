@@ -61,7 +61,7 @@ class TESQuest;
 class TESTopic : public TESForm
 {
 public:
-    uint64_t unk20, unk28, unk30, unk38;
+    uint64_t unk20, strFullName, unk30, pOwnerBranch;
     TESQuest* pOwnerQuest;   // 0x40
 };
 
@@ -102,13 +102,13 @@ public:
 // The object whose first member holds the registry.  src: reasoned name
 struct FormTypeOwner
 {
-    FormTypeRegistry* m_pRegistry;  // 0x00
+    FormTypeRegistry* pPtr;  // 0x00
 };
 
 // Registers the TopicInfo form type (0x4F) with the registry.  src: reasoned name
 void RegisterTopicInfoType(FormTypeOwner* pOwner)
 {
-    pOwner->m_pRegistry->RegisterObjectType(0x4F, "TopicInfo");
+    pOwner->pPtr->RegisterObjectType(0x4F, "TopicInfo");
 }
 
 // @f4 0x14144eff0  game/script/bindings/BGSTESTopicInfoBindings.cpp:51
@@ -117,10 +117,10 @@ namespace BSScript { class IVirtualMachine; }
 class TESTopicInfo : public TESForm
 {
 public:
-    uint64_t unk20, unk28, unk30, unk38;
+    uint64_t pParentTopic, pResetGlobal, pDataInfo, objConditions;
     unsigned int unk40;
-    unsigned short usInfoFlags;   // 0x44
-    bool QSaid() const { return (usInfoFlags & 0x4000) ? true : false; }
+    unsigned short m_Data_usFlags;   // 0x44
+    bool QSaid() const { return (m_Data_usFlags & 0x4000) ? true : false; }
 };
 
 namespace GameScript {
@@ -167,15 +167,15 @@ namespace BSScript
     class BSTSmartPointer
     {
     public:
-        BSTSmartPointer() : ptr(0) {}
+        BSTSmartPointer() : pPtr(0) {}
         ~BSTSmartPointer() throw()
         {
-            T* object = ptr;
+            T* object = pPtr;
             if (object && _InterlockedDecrement(&object->refCount) == 0)
                 delete object;
         }
 
-        T* ptr;
+        T* pPtr;
     };
 
     // src: RTTI (BSScript::TypeInfo)
@@ -227,7 +227,7 @@ namespace BSScript
             virtual ~NativeFunctionBase() throw();
 
             void* unknown08[4];
-            TypeInfo returnType;  // 28
+            TypeInfo kRetType;  // 28
             void* unknown30[4];
         };
     }
@@ -250,15 +250,15 @@ namespace BSScript
         typedef Result (*Callback)(Base* self);
 
         NativeFunction0(const BSFixedString& name, const BSFixedString& objectName, Callback callback, IVirtualMachine*& vm)
-            : NF_util::NativeFunctionBase(name, objectName, false, 0), callback(callback)
+            : NF_util::NativeFunctionBase(name, objectName, false, 0), pStub(callback)
         {
             MemoryContextScope scope(0x12);
-            returnType = GetFormTypeInfo(0x50, *vm);
+            kRetType = GetFormTypeInfo(0x50, *vm);
         }
 
         virtual ~NativeFunction0() throw() {}
 
-        Callback callback;  // 50
+        Callback pStub;  // 50
     };
 
     template NativeFunction0<TESTopicInfo, TESQuest*>::NativeFunction0(const BSFixedString&, const BSFixedString&, Callback, IVirtualMachine*&);
@@ -312,17 +312,17 @@ struct AllocationContextScope
 struct NativeTopicPredicate
 {
     void** dispatch;
-    uint32_t references;
-    const char* name;
-    const char* scriptClass;
-    const char* stateName;
-    TypeInfo returnType;
-    void* parameters;
+    uint32_t uiRefCount;
+    const char* sName;
+    const char* sObjName;
+    const char* sStateName;
+    TypeInfo kRetType;
+    void* kDescTable_pEntries;
     uint32_t parameterCount;
     uint32_t parameterCapacity;
     uint32_t flags;
-    uint32_t callFlags;
-    const char* documentation;
+    uint32_t uiUserFlags;
+    const char* sDocString;
     TopicPredicate predicate;
 
     NativeTopicPredicate* BSScript_NativeFunction0_TESTopicInfo_bool_ctor(const char* name, const char* scriptClass, TopicPredicate callback);
@@ -337,7 +337,7 @@ NativeTopicPredicate* NativeTopicPredicate::BSScript_NativeFunction0_TESTopicInf
 
     AllocationContextScope scope;
     scope.Enter();
-    returnType = TypeInfo(TypeInfo::kBoolean);
+    kRetType = TypeInfo(TypeInfo::kBoolean);
     scope.Leave();
     return this;
 }
@@ -431,19 +431,19 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct VariableCopy
+struct BSScript_Variable
 {
 	enum { kRawTypeBool = 5 };
 
 	// Builds a boolean variable.
-	explicit VariableCopy(int abValue)
+	explicit BSScript_Variable(int abValue)
 	{
 		uiValue = 0;
 		VarType = TypeInfo(kRawTypeBool);
 		SetBool(static_cast<uint8_t>(abValue));
 	}
 
-	~VariableCopy() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Stores a boolean when the variable has the boolean type.
 	void SetBool(uint8_t abValue)
@@ -453,7 +453,7 @@ struct VariableCopy
 	}
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	VariableCopy& operator=(VariableCopy&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
 		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
@@ -473,13 +473,13 @@ Actor* BSScript_TypeTraits_TESTopicInfo_ExtractFromVariable(const LocalVariable&
 // Resolves the bound object, calls the native stub on it and stores the boolean result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_bool(LocalVariable& arSelf, bool (*apStub)(IVirtualMachine*, unsigned int, Actor*),
-	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, VariableCopy& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_TESTopicInfo_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		VariableCopy kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
+		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -525,30 +525,30 @@ void* UnpackScriptForm(const void* akVar) {
 // @f4 0x14144f770  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESTopicInfo_TESQuest_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_TESTopicInfo_TESQuest_ptr {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_TESTopicInfo_TESQuest_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_TESTopicInfo_TESQuest_HasStub(BSScript_NativeFunction0_TESTopicInfo_TESQuest_ptr* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_TESTopicInfo_TESQuest_HasStub
 
 // @f4 0x14144f780  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESTopicInfo_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_TESTopicInfo_bool {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_TESTopicInfo_bool_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_TESTopicInfo_bool_HasStub(BSScript_NativeFunction0_TESTopicInfo_bool* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_TESTopicInfo_bool_HasStub
 
@@ -578,14 +578,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -599,15 +599,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -623,8 +623,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_TESQuest(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_TESQuest(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESTopicInfo, TESQuest*>::MarshallAndDispatch(
@@ -645,14 +645,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -666,15 +666,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -690,8 +690,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_bool(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_bool(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESTopicInfo, bool>::MarshallAndDispatch(
@@ -712,7 +712,7 @@ struct BSScriptObject
 {
 };
 
-struct ObjectReference
+struct BSTSmartPointer_BSScript_Object
 {
     BSScriptObject* pPtr;
 };
@@ -723,7 +723,7 @@ extern unsigned __int64 BSScript_Object_pHandlePolicy;
 extern int BSScript_TypeInfo_GetRawType(const void* aTypeInfo);
 
 // BSScript::Variable::AsObjectReference  // src: PDB 1.10.155
-extern ObjectReference* BSScript_Variable_AsObjectReference(Variable* aVar);
+extern BSTSmartPointer_BSScript_Object* BSScript_Variable_AsObjectReference(Variable* aVar);
 
 // BSScript::Object::GetHandle  // src: PDB 1.10.155
 extern unsigned __int64 BSScript_Object_GetHandle(BSScriptObject* aObject);

@@ -359,7 +359,7 @@ template <class T, class Allocator = hkContainerHeapAllocator> class hkArray : p
 class hkStringPtr
 {
   public:
-    const char *m_stringAndFlags;
+    const char *m_stringAndFlag;
     ~hkStringPtr();
     hkStringPtr &operator=(const hkStringPtr &);
 };
@@ -466,7 +466,7 @@ class hknpConstraintCinfo
     hkRefPtr<hkpConstraintData> m_constraintData;
     hknpBodyId m_bodyA;
     hknpBodyId m_bodyB;
-    unsigned char m_constraintFlags;
+    unsigned char m_flags;
     hknpConstraintCinfo &operator=(const hknpConstraintCinfo &);
 };
 class hknpPhysicsSystemData : public hkReferencedObject
@@ -545,7 +545,7 @@ static_assert(offsetof(hknpBodyCinfo, m_localFrame) == 88, "hknpBodyCinfo m_loca
 static_assert(offsetof(hknpConstraintCinfo, m_constraintData) == 0, "hknpConstraintCinfo m_constraintData offset");
 static_assert(offsetof(hknpConstraintCinfo, m_bodyA) == 8, "hknpConstraintCinfo m_bodyA offset");
 static_assert(offsetof(hknpConstraintCinfo, m_bodyB) == 12, "hknpConstraintCinfo m_bodyB offset");
-static_assert(offsetof(hknpConstraintCinfo, m_constraintFlags) == 16, "hknpConstraintCinfo m_constraintFlags offset");
+static_assert(offsetof(hknpConstraintCinfo, m_flags) == 16, "hknpConstraintCinfo m_constraintFlags offset");
 static_assert(offsetof(hknpRagdollData, m_skeleton) == 120, "hknpRagdollData m_skeleton offset");
 static_assert(offsetof(hknpRagdollData, m_boneToBodyMap) == 128, "hknpRagdollData m_boneToBodyMap offset");
 static_assert(offsetof(hknpPhysicsSystemData, m_materials) == 16, "hknpPhysicsSystemData m_materials offset");
@@ -602,7 +602,7 @@ public:
 	hkRefPtr<const hknpPhysicsSystemData> m_data;
 	hknpWorld* m_world;
 	hkArray<hkUint32> m_bodyIds;
-	hkArray<void*> m_constraints;
+	hkArray<void*> m_constraintIds;
 };
 
 // Havok 2014.1 hknpRagdollData.h

@@ -44,11 +44,11 @@ public:
 class NiUpdateData {
 public:
   NiUpdateData() throw()
-      : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0),
-        uiFadeNodeDepth(0) {}
+      : fTime(0), pCamera(0), Flags(0), RenderObjects(0),
+        FadeNodeDepth(0) {}
   float fTime;
   NiCamera* pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
 };
 struct NiTransform {
   NiMatrix3 m_Rotate;
@@ -93,8 +93,8 @@ public:
   virtual void GetTranslation(NiPoint3 &arTranslation) const throw();
   char inputUser[8];
   unsigned uiRefCount;
-  TESCamera *pCamera;
-  unsigned uiId;
+  TESCamera *rCamera;
+  unsigned uiID;
 };
 
 class TESObjectREFR : public TESForm {
@@ -139,7 +139,7 @@ void DialogueCameraState::UpdateCamera() {
   GetTranslation(translation);
   NiPointer<NiNode> spcameraRoot;
   NiQuaternion newRotation;
-  if (TESCameraState::pCamera->GetCameraRoot(spcameraRoot)) {
+  if (TESCameraState::rCamera->GetCameraRoot(spcameraRoot)) {
     if (!spDialogueEventCamRef) {
       NiPoint3 casterOrigin;
       CopyPoint(casterOrigin, translation);
@@ -156,18 +156,18 @@ void DialogueCameraState::UpdateCamera() {
               CopyPoint(casterOrigin, target->m_kWorld.m_Translate);
             }
             Actor *pcollideActor;
-            if (static_cast<PlayerCamera *>(TESCameraState::pCamera)
+            if (static_cast<PlayerCamera *>(TESCameraState::rCamera)
                     ->ApplyCameraCaster(casterOrigin, translation,
                                         pcollideActor, 0))
               CopyPoint(CamTranslation, translation);
-            static_cast<PlayerCamera *>(TESCameraState::pCamera)
+            static_cast<PlayerCamera *>(TESCameraState::rCamera)
                 ->CollideAndFadeOutActor(translation, pcollideActor, false);
           }
         }
       }
     }
     GetRotation(newRotation);
-    newRotation = static_cast<PlayerCamera *>(TESCameraState::pCamera)
+    newRotation = static_cast<PlayerCamera *>(TESCameraState::rCamera)
                       ->ApplyCameraShake(newRotation);
     NiMatrix3 rot;
     newRotation.ToRotation(rot);

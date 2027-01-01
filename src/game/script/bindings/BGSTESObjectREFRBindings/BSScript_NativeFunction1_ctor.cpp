@@ -84,8 +84,8 @@ public:
 
 struct ParameterInfo
 {
-    void* name;      // 0x00
-    TypeInfo type;   // 0x08
+    void* First;      // 0x00
+    TypeInfo Second;   // 0x08
 };
 
 class BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_
@@ -108,7 +108,7 @@ public:
     NativeFunction1(const char* asName, const char* asObjName, Stub apStub, const BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& apVM);
     virtual ~NativeFunction1();
 
-    Stub callback;              // 0x50
+    Stub pStub;              // 0x50
 };
 
 }
@@ -122,10 +122,10 @@ inline BSScript::TypeInfo QTypeInfoOf(BSScript::IVirtualMachine& arVM)
 // src: PC_PDB_2019 0x1414243b0
 template <>
 BSScript::NativeFunction1<TESObjectREFR, BSScript::ArrayWrapper<TESObjectREFR*>, Actor*>::NativeFunction1(const char* asName, const char* asObjName, Stub apStub, const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& apVM)
-    : BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_(asName, asObjName, false, 1), callback(apStub)
+    : BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2_(asName, asObjName, false, 1), pStub(apStub)
 {
     ScopedMemoryContext context(0x12);
     TypeInfo ret = ArrayWrapper<TESObjectREFR*>::QTypeInfo(*apVM.pObject);
     returnType = ret;
-    parameters[0].type = ::QTypeInfoOf(*apVM.pObject);
+    parameters[0].Second = ::QTypeInfoOf(*apVM.pObject);
 }

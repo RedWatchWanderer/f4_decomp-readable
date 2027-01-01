@@ -57,14 +57,14 @@ public:
 };
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct LocalHkRefPtr {
-    LocalHkRefPtr(hkReferencedObject* pointer);
+struct LoadedBehavior {
+    LoadedBehavior(hkReferencedObject* pointer);
 
-    hkReferencedObject* object;
+    hkReferencedObject* spLoadedBehavior;
 };
 
 // src: reasoned (hkRefPtr constructor from a pointer: stores it, then takes a reference)
-LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* apLoadedBehavior) : object(apLoadedBehavior)
+LoadedBehavior::LoadedBehavior(hkReferencedObject* apLoadedBehavior) : spLoadedBehavior(apLoadedBehavior)
 {
     if (apLoadedBehavior)
         apLoadedBehavior->addReference();
@@ -75,17 +75,17 @@ LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* apLoadedBehavior) : object(apLo
 namespace ns_LoadedBehavior_ctor_BSLoadedBehavior_2 {
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct LocalHkRefPtr {
-    LocalHkRefPtr(const LocalHkRefPtr& other);
+struct LoadedBehavior {
+    LoadedBehavior(const LoadedBehavior& other);
 
-    hkReferencedObject* object;
+    hkReferencedObject* spLoadedBehavior;
 };
 
 // src: reasoned (hkRefPtr copy constructor: copies the pointer, then takes a reference)
-LocalHkRefPtr::LocalHkRefPtr(const LocalHkRefPtr& arLoadedBehavior) : object(arLoadedBehavior.object)
+LoadedBehavior::LoadedBehavior(const LoadedBehavior& arLoadedBehavior) : spLoadedBehavior(arLoadedBehavior.spLoadedBehavior)
 {
-    if (arLoadedBehavior.object)
-        arLoadedBehavior.object->addReference();
+    if (arLoadedBehavior.spLoadedBehavior)
+        arLoadedBehavior.spLoadedBehavior->addReference();
 }
 }   // namespace ns_LoadedBehavior_ctor_BSLoadedBehavior_2
 
@@ -134,14 +134,14 @@ public:
 };
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
-struct LocalHkRefPtr {
-    LocalHkRefPtr(hkReferencedObject* pointer);
+struct BSTSmartPointer_hkbBehaviorGraph_BSTSmartPointerHavokRefCount {
+    BSTSmartPointer_hkbBehaviorGraph_BSTSmartPointerHavokRefCount(hkReferencedObject* pointer);
 
-    hkReferencedObject* object;
+    hkReferencedObject* pPtr;
 };
 
 // src: reasoned (hkRefPtr constructor from a pointer: stores it, then takes a reference)
-LocalHkRefPtr::LocalHkRefPtr(hkReferencedObject* apRhs) : object(apRhs)
+BSTSmartPointer_hkbBehaviorGraph_BSTSmartPointerHavokRefCount::BSTSmartPointer_hkbBehaviorGraph_BSTSmartPointerHavokRefCount(hkReferencedObject* apRhs) : pPtr(apRhs)
 {
     if (apRhs)
         apRhs->addReference();

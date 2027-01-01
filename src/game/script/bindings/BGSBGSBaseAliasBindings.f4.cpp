@@ -167,19 +167,19 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct LocalVariable
+struct BSScript_Variable
 {
-	~LocalVariable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	LocalVariable& operator=(LocalVariable&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo kType;  // 00
+	TypeInfo VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -191,15 +191,15 @@ void* BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings(void
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_TESQuest(LocalVariable& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSBaseAlias_TESQuest(BSScript_Variable& arSelf,
 	Return* (*apStub)(IVirtualMachine*, unsigned int, Self*), VirtualMachine* apVM,
-	unsigned int auiStackID, LocalVariable& arRetValue)
+	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self* self = static_cast<Self*>(BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		LocalVariable kResult;
+		BSScript_Variable kResult;
 		BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSBaseAliasBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}

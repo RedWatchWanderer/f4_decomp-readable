@@ -12,7 +12,7 @@ namespace ns_TESWordOfPower_ctor {
 
 struct BGSLocalizedString
 {
-	char data[0x8];
+	char StringData[0x8];
 };
 
 struct TESWordOfPower
@@ -49,7 +49,7 @@ namespace ns_TESWordOfPower_dtor {
 
 struct BGSLocalizedString
 {
-	char data[0x8];
+	char StringData[0x8];
 };
 
 struct TESWordOfPower
@@ -113,9 +113,9 @@ public:
     template <class T> bool GetChunkDataStructStream(T& data);
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -266,9 +266,9 @@ bool TESWordOfPower::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -437,12 +437,12 @@ struct Result1;
 
 struct Member28_Result1
 {
-	char data[0x8];
+	char StringData[0x8];
 };
 
 struct Member30_Result1
 {
-	char data[0x8];
+	char StringData[0x8];
 };
 
 struct Result1
@@ -503,13 +503,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESWordOfPower, kWOOP>*)
 
 // @f4 0x14055ac60  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESWordOfPower_122_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESWordOfPower_122 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESWordOfPower_122_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESWordOfPower_122_GetFormName(ConcreteFormFactory_TESWordOfPower_122* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESWordOfPower_122_GetFormName
 
@@ -536,13 +536,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const TESWordOfPowerObjectFactory*)
 
 // @f4 0x14055ac80  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESWordOfPower_122_78_9 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectName(ConcreteObjectFormFactory_TESWordOfPower_122_78_9* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESWordOfPower_122_78_9_GetObjectName
 

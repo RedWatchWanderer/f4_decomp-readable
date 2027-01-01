@@ -7,9 +7,9 @@ struct hkFileLine {
 inline void* operator new(size_t, void* p) throw() { return p; }
 
 struct LocalHkArray {
-    hkFileLine* data;
-    int size;
-    int capacityAndFlags;
+    hkFileLine* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 
     void hkArrayBase_HavokError_hkFileLine_pushBack(void* allocator, const hkFileLine* value);
 };
@@ -17,8 +17,8 @@ struct LocalHkArray {
 void hkArrayUtil_reserveMore(void* allocator, void* array, int elemSize);
 
 void LocalHkArray::hkArrayBase_HavokError_hkFileLine_pushBack(void* alloc, const hkFileLine* t) {
-    if (size == (capacityAndFlags & 0x3fffffff))
+    if (m_size == (m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, this, 0x10);
-    new (&data[size]) hkFileLine(*t);
-    ++size;
+    new (&m_data[m_size]) hkFileLine(*t);
+    ++m_size;
 }

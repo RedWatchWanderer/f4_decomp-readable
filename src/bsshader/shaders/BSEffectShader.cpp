@@ -182,7 +182,7 @@ inline RenderPassState& CurrentPassState()
 
 struct BSEffectShader {
     unsigned char propertyData[0x118];
-    unsigned int flags;
+    unsigned int uiCurrentTechniqueID;
 };
 
 
@@ -211,7 +211,7 @@ void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* apCurr
             raster.rasterState = 0;
         }
     }
-    if (shader->flags & (1u << 9)) {
+    if (shader->uiCurrentTechniqueID & (1u << 9)) {
         RenderPassState& blend = CurrentPassState();
         if (blend.blendMode != 0) {
             blend.dirty |= 16;
@@ -240,14 +240,14 @@ void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* apCurr
             blend.blendMode = 0;
         }
     }
-    if (shader->flags & (1u << 30)) {
+    if (shader->uiCurrentTechniqueID & (1u << 30)) {
         RenderPassState& blend = CurrentPassState();
         if (blend.blendMode != 0) {
             blend.dirty |= 16;
             blend.blendMode = 0;
         }
     }
-    if (shader->flags & (3u << 24)) {
+    if (shader->uiCurrentTechniqueID & (3u << 24)) {
         RenderPassState& blend = CurrentPassState();
         if (blend.blendMode != 0) {
             blend.dirty |= 16;
@@ -433,8 +433,8 @@ struct BSEffectShaderData
     float fVScale;
     float fEdgeExponent;
     float fBoundDiameter;
-    uint32_t eSrcBlendMode;
-    uint32_t eDestBlendMode;
+    uint32_t eSrcBlend;
+    uint32_t eDestBlend;
     uint32_t eZTestFunc;
     uint8_t ucAlphaTestRef;
 };
@@ -442,7 +442,7 @@ struct BSEffectShaderData
 struct BSFadeNode
 {
     uint8_t pad00[0xB8];
-    float value0B8;
+    float m_kWorldBound_m_kCenter_z;
     float value0BC;
 };
 
@@ -552,7 +552,7 @@ void BSEffectShader::SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XM
         float* vertex = apVertexGroup->pData + fadeOffset;
         BSFadeNode* fade = apProp->pFadeNode;
         float fradius = fade->value0BC;
-        vertex[0] = fade->value0B8 - fradius;
+        vertex[0] = fade->m_kWorldBound_m_kCenter_z - fradius;
         vertex[1] = fradius * 2.0f;
         RenderState* state = QRenderState();
         *reinterpret_cast<uint32_t*>(&vertex[2]) = state->value6B8;
@@ -593,13 +593,13 @@ void BSEffectShader::SetupGeometryMembrane(BSShaderProperty* apProp, DirectX::XM
         SetPSTextureAddressMode(0, 3);
     }
 
-    if (pdata->eSrcBlendMode == 6 && pdata->eDestBlendMode == 7)
+    if (pdata->eSrcBlend == 6 && pdata->eDestBlend == 7)
         SetAlphaBlendMode(1);
-    else if (pdata->eSrcBlendMode == 6 && pdata->eDestBlendMode == 0)
+    else if (pdata->eSrcBlend == 6 && pdata->eDestBlend == 0)
         SetAlphaBlendMode(2);
-    else if (pdata->eSrcBlendMode == 4 && pdata->eDestBlendMode == 1)
+    else if (pdata->eSrcBlend == 4 && pdata->eDestBlend == 1)
         SetAlphaBlendMode(3);
-    else if (pdata->eSrcBlendMode == 0 && pdata->eDestBlendMode == 7)
+    else if (pdata->eSrcBlend == 0 && pdata->eDestBlend == 7)
         SetAlphaBlendMode(4);
 
     {

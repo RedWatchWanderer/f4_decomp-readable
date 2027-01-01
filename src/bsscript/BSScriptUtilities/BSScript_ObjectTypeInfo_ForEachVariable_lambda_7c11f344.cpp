@@ -78,11 +78,11 @@ namespace BSScript
 
 struct lambda_7c11f344ebd99a45ac3aa48b25bd7c6b
 {
-    BSScript::Internal::WritableStringTable* pStringTable;
+    BSScript::Internal::WritableStringTable* rstringTable;
 
     BSContainer::ForEachResult operator()(const BSFixedString& arName, const BSScript::TypeInfo& arType, const uint64_t&) const
     {
-        BSScript::Internal::WritableStringTable* pTable = pStringTable;
+        BSScript::Internal::WritableStringTable* pTable = rstringTable;
         pTable->AddToStringTable(arName);
         BSFixedString sType;
         BSScript::TypeAsString(arType, sType);

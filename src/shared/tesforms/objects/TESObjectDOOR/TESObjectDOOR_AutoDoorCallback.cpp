@@ -9,7 +9,7 @@
 class ExtraDataList;
 class UI;
 struct ObjectRefHandle {
-  unsigned int value;
+  unsigned int iBits;
 };
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -81,20 +81,20 @@ public:
 };
 } // namespace
 struct RolloverData {
-  ObjectRefHandle href;
-  BSFixedStringCS teleName;
+  ObjectRefHandle hAutoLoadDoor;
+  BSFixedStringCS DoorRolloverText;
 };
 struct AutoLoadDoorRolloverEvent {
-  __declspec(align(8)) unsigned char storage[sizeof(RolloverData)];
-  bool engaged;
-  AutoLoadDoorRolloverEvent() : engaged(false) {}
-  AutoLoadDoorRolloverEvent(const RolloverData &rhs) : engaged(false) {
-    new (storage) RolloverData(rhs);
-    engaged = true;
+  __declspec(align(8)) unsigned char OptionalValue_AlignedBuffer[sizeof(RolloverData)];
+  bool OptionalValue_hasValue;
+  AutoLoadDoorRolloverEvent() : OptionalValue_hasValue(false) {}
+  AutoLoadDoorRolloverEvent(const RolloverData &rhs) : OptionalValue_hasValue(false) {
+    new (OptionalValue_AlignedBuffer) RolloverData(rhs);
+    OptionalValue_hasValue = true;
   }
   ~AutoLoadDoorRolloverEvent() {
-    if (engaged)
-      reinterpret_cast<RolloverData *>(storage)->~RolloverData();
+    if (OptionalValue_hasValue)
+      reinterpret_cast<RolloverData *>(OptionalValue_AlignedBuffer)->~RolloverData();
   }
 };
 struct GlobalEvents {

@@ -52,7 +52,7 @@ namespace ns_hkMatrix4f_set4x4ColumnMajor_float {
 
 struct hkVector4f
 {
-    __m128 value;
+    __m128 m_quad;
 };
 
 struct hkMatrix4f
@@ -66,10 +66,10 @@ struct hkMatrix4f
 
 void hkMatrix4f::set4x4ColumnMajor(const float *p)
 {
-    m_col0.value = _mm_load_ps(p);
-    m_col1.value = _mm_load_ps(p + 4);
-    m_col2.value = _mm_load_ps(p + 8);
-    m_col3.value = _mm_load_ps(p + 12);
+    m_col0.m_quad = _mm_load_ps(p);
+    m_col1.m_quad = _mm_load_ps(p + 4);
+    m_col2.m_quad = _mm_load_ps(p + 8);
+    m_col3.m_quad = _mm_load_ps(p + 12);
 }
 }   // namespace ns_hkMatrix4f_set4x4ColumnMajor_float
 
@@ -396,7 +396,7 @@ struct hkSimdFloat32
 struct hkMatrix4f
 {
     uint8_t unknown000[0x20];
-    __m128 unknown020;
+    __m128 m_col2;
     uint8_t unknown030[0x30];
 
     const hkSimdFloat32 getElement() const;
@@ -404,7 +404,7 @@ struct hkMatrix4f
 
 const hkSimdFloat32 hkMatrix4f::getElement() const
 {
-    __m128 value = unknown020;
+    __m128 value = m_col2;
     value = _mm_shuffle_ps(value, value, 0xff);
     hkSimdFloat32 result;
     result.value = value;
@@ -445,18 +445,18 @@ const hkSimdFloat32 hkMatrix4f::getElement() const
 // @f4 0x14197de10  Havok/common/base/math/matrix/hkMatrix4f.inl:199
 struct Matrix
 {
-    __m128 row0;
-    __m128 row1;
-    __m128 row2;
-    __m128 row3;
+    __m128 m_col0;
+    __m128 m_col1;
+    __m128 m_col2;
+    __m128 m_col3;
 };
 
 void hkMatrix4f_getRow_3(Matrix* matrix, __m128* out)
 {
-    __m128 r0 = _mm_shuffle_ps(matrix->row0, matrix->row0, 0xff);
-    __m128 r1 = _mm_shuffle_ps(matrix->row1, matrix->row1, 0xff);
-    __m128 r2 = _mm_shuffle_ps(matrix->row2, matrix->row2, 0xff);
-    __m128 r3 = _mm_shuffle_ps(matrix->row3, matrix->row3, 0xff);
+    __m128 r0 = _mm_shuffle_ps(matrix->m_col0, matrix->m_col0, 0xff);
+    __m128 r1 = _mm_shuffle_ps(matrix->m_col1, matrix->m_col1, 0xff);
+    __m128 r2 = _mm_shuffle_ps(matrix->m_col2, matrix->m_col2, 0xff);
+    __m128 r3 = _mm_shuffle_ps(matrix->m_col3, matrix->m_col3, 0xff);
     __m128 lo = _mm_unpacklo_ps(r0, r1);
     __m128 hi = _mm_unpacklo_ps(r2, r3);
     *out = _mm_movelh_ps(lo, hi);

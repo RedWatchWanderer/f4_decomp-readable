@@ -4699,30 +4699,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSEventProcessedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSEventProcessedEvent_eventSource;
+extern BSTEventSource_BGSEventProcessedEvent anonymous_namespace_QSource_BGSEventProcessedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_BGSEventProcessedEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSEventProcessedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSEventProcessedEvent()
+BSTEventSource_BGSEventProcessedEvent* QSource_BGSEventProcessedEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_BGSEventProcessedEvent_local_static_guard & initialized) == 0) {
@@ -4768,30 +4768,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSLocationLoadedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSLocationLoadedEvent_eventSource;
+extern BSTEventSource_BGSLocationLoadedEvent anonymous_namespace_QSource_BGSLocationLoadedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_BGSLocationLoadedEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSLocationLoadedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSLocationLoadedEvent()
+BSTEventSource_BGSLocationLoadedEvent* QSource_BGSLocationLoadedEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_BGSLocationLoadedEvent_local_static_guard & initialized) == 0) {
@@ -4837,30 +4837,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerCompanionDismiss {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerCompanionDismiss_eventSource;
+extern BSTEventSource_BGSOnPlayerCompanionDismiss anonymous_namespace_QSource_BGSOnPlayerCompanionDismiss_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerCompanionDismiss;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCompanionDismiss();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSOnPlayerCompanionDismiss()
+BSTEventSource_BGSOnPlayerCompanionDismiss* QSource_BGSOnPlayerCompanionDismiss()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerCompanionDismiss & initialized) == 0) {
@@ -4906,30 +4906,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerCreateRobotEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerCreateRobotEvent_eventSource;
+extern BSTEventSource_BGSOnPlayerCreateRobotEvent anonymous_namespace_QSource_BGSOnPlayerCreateRobotEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerCreateRobotEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerCreateRobotEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSOnPlayerCreateRobotEvent()
+BSTEventSource_BGSOnPlayerCreateRobotEvent* QSource_BGSOnPlayerCreateRobotEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerCreateRobotEvent & initialized) == 0) {
@@ -4975,30 +4975,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerEnterVertibirdEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerEnterVertibirdEvent_eventSource;
+extern BSTEventSource_BGSOnPlayerEnterVertibirdEvent anonymous_namespace_QSource_BGSOnPlayerEnterVertibirdEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerEnterVertibirdEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerEnterVertibirdEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSOnPlayerEnterVertibirdEvent()
+BSTEventSource_BGSOnPlayerEnterVertibirdEvent* QSource_BGSOnPlayerEnterVertibirdEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerEnterVertibirdEvent & initialized) == 0) {
@@ -5044,30 +5044,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerFallLongDistances {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerFallLongDistances_eventSource;
+extern BSTEventSource_BGSOnPlayerFallLongDistances anonymous_namespace_QSource_BGSOnPlayerFallLongDistances_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerFallLongDistances;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFallLongDistances();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSOnPlayerFallLongDistances()
+BSTEventSource_BGSOnPlayerFallLongDistances* QSource_BGSOnPlayerFallLongDistances()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerFallLongDistances & initialized) == 0) {
@@ -5113,30 +5113,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerFireWeaponEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerFireWeaponEvent_eventSource;
+extern BSTEventSource_BGSOnPlayerFireWeaponEvent anonymous_namespace_QSource_BGSOnPlayerFireWeaponEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerFireWeaponEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerFireWeaponEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSOnPlayerFireWeaponEvent()
+BSTEventSource_BGSOnPlayerFireWeaponEvent* QSource_BGSOnPlayerFireWeaponEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerFireWeaponEvent & initialized) == 0) {
@@ -5182,30 +5182,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerHealTeammateEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerHealTeammateEvent_eventSource;
+extern BSTEventSource_BGSOnPlayerHealTeammateEvent anonymous_namespace_QSource_BGSOnPlayerHealTeammateEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerHealTeammateEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerHealTeammateEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSOnPlayerHealTeammateEvent()
+BSTEventSource_BGSOnPlayerHealTeammateEvent* QSource_BGSOnPlayerHealTeammateEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerHealTeammateEvent & initialized) == 0) {
@@ -5251,30 +5251,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerModArmorWeaponEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerModArmorWeaponEvent_eventSource;
+extern BSTEventSource_BGSOnPlayerModArmorWeaponEvent anonymous_namespace_QSource_BGSOnPlayerModArmorWeaponEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerModArmorWeaponEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModArmorWeaponEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSOnPlayerModArmorWeaponEvent()
+BSTEventSource_BGSOnPlayerModArmorWeaponEvent* QSource_BGSOnPlayerModArmorWeaponEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerModArmorWeaponEvent & initialized) == 0) {
@@ -5320,30 +5320,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerModRobotEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_eventSource;
+extern BSTEventSource_BGSOnPlayerModRobotEvent anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerModRobotEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSOnPlayerModRobotEvent()
+BSTEventSource_BGSOnPlayerModRobotEvent* QSource_BGSOnPlayerModRobotEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_BGSOnPlayerModRobotEvent_local_static_guard & initialized) == 0) {
@@ -5389,30 +5389,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerSwimmingEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_eventSource;
+extern BSTEventSource_BGSOnPlayerSwimmingEvent anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerSwimmingEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSOnPlayerSwimmingEvent()
+BSTEventSource_BGSOnPlayerSwimmingEvent* QSource_BGSOnPlayerSwimmingEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_BGSOnPlayerSwimmingEvent_local_static_guard & initialized) == 0) {
@@ -5458,30 +5458,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerUseWorkBenchEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSOnPlayerUseWorkBenchEvent_eventSource;
+extern BSTEventSource_BGSOnPlayerUseWorkBenchEvent anonymous_namespace_QSource_BGSOnPlayerUseWorkBenchEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnPlayerUseWorkBenchEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnPlayerUseWorkBenchEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSOnPlayerUseWorkBenchEvent()
+BSTEventSource_BGSOnPlayerUseWorkBenchEvent* QSource_BGSOnPlayerUseWorkBenchEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_BGSOnPlayerUseWorkBenchEvent & initialized) == 0) {
@@ -5527,30 +5527,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnSpeechChallengeAvailable {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSOnSpeechChallengeAvailable_eventSource;
+extern BSTEventSource_BGSOnSpeechChallengeAvailable anonymous_namespace_QSource_BGSOnSpeechChallengeAvailable_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_BGSOnSpeechChallengeAvailable;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSOnSpeechChallengeAvailable();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSOnSpeechChallengeAvailable()
+BSTEventSource_BGSOnSpeechChallengeAvailable* QSource_BGSOnSpeechChallengeAvailable()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_BGSOnSpeechChallengeAvailable & initialized) == 0) {
@@ -5596,30 +5596,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSRadiationDamageEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_BGSRadiationDamageEvent_eventSource;
+extern BSTEventSource_BGSRadiationDamageEvent anonymous_namespace_QSource_BGSRadiationDamageEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_BGSRadiationDamageEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_BGSRadiationDamageEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_BGSRadiationDamageEvent()
+BSTEventSource_BGSRadiationDamageEvent* QSource_BGSRadiationDamageEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_BGSRadiationDamageEvent_local_static_guard & initialized) == 0) {
@@ -5665,30 +5665,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_HolotapeChatterEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_HolotapeChatterEvent_eventSource;
+extern BSTEventSource_HolotapeChatterEvent anonymous_namespace_QSource_HolotapeChatterEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_HolotapeChatterEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_HolotapeChatterEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_HolotapeChatterEvent()
+BSTEventSource_HolotapeChatterEvent* QSource_HolotapeChatterEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_HolotapeChatterEvent_local_static_guard & initialized) == 0) {
@@ -5734,30 +5734,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_HolotapePlayEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_HolotapePlayEvent_eventSource;
+extern BSTEventSource_HolotapePlayEvent anonymous_namespace_QSource_HolotapePlayEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_HolotapePlayEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_HolotapePlayEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_HolotapePlayEvent()
+BSTEventSource_HolotapePlayEvent* QSource_HolotapePlayEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_HolotapePlayEvent_local_static_guard & initialized) == 0) {
@@ -5803,30 +5803,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESActivateEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESActivateEvent_eventSource;
+extern BSTEventSource_TESActivateEvent anonymous_namespace_QSource_TESActivateEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESActivateEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESActivateEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESActivateEvent()
+BSTEventSource_TESActivateEvent* QSource_TESActivateEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESActivateEvent_local_static_guard & initialized) == 0) {
@@ -5872,30 +5872,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESActiveEffectApplyRemoveEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESActiveEffectApplyRemoveEvent_eventSource;
+extern BSTEventSource_TESActiveEffectApplyRemoveEvent anonymous_namespace_QSource_TESActiveEffectApplyRemoveEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_TESActiveEffectApplyRemoveEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESActiveEffectApplyRemoveEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESActiveEffectApplyRemoveEvent()
+BSTEventSource_TESActiveEffectApplyRemoveEvent* QSource_TESActiveEffectApplyRemoveEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_TESActiveEffectApplyRemoveEvent & initialized) == 0) {
@@ -5941,30 +5941,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESActorLocationChangeEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESActorLocationChangeEvent_eventSource;
+extern BSTEventSource_TESActorLocationChangeEvent anonymous_namespace_QSource_TESActorLocationChangeEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_TESActorLocationChangeEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESActorLocationChangeEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESActorLocationChangeEvent()
+BSTEventSource_TESActorLocationChangeEvent* QSource_TESActorLocationChangeEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_TESActorLocationChangeEvent & initialized) == 0) {
@@ -6010,30 +6010,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESBookReadEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESBookReadEvent_eventSource;
+extern BSTEventSource_TESBookReadEvent anonymous_namespace_QSource_TESBookReadEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESBookReadEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESBookReadEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESBookReadEvent()
+BSTEventSource_TESBookReadEvent* QSource_TESBookReadEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESBookReadEvent_local_static_guard & initialized) == 0) {
@@ -6079,30 +6079,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESCellAttachDetachEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESCellAttachDetachEvent_eventSource;
+extern BSTEventSource_TESCellAttachDetachEvent anonymous_namespace_QSource_TESCellAttachDetachEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESCellAttachDetachEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESCellAttachDetachEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESCellAttachDetachEvent()
+BSTEventSource_TESCellAttachDetachEvent* QSource_TESCellAttachDetachEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESCellAttachDetachEvent_local_static_guard & initialized) == 0) {
@@ -6148,30 +6148,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESCellFullyLoadedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESCellFullyLoadedEvent_eventSource;
+extern BSTEventSource_TESCellFullyLoadedEvent anonymous_namespace_QSource_TESCellFullyLoadedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESCellFullyLoadedEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESCellFullyLoadedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESCellFullyLoadedEvent()
+BSTEventSource_TESCellFullyLoadedEvent* QSource_TESCellFullyLoadedEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESCellFullyLoadedEvent_local_static_guard & initialized) == 0) {
@@ -6217,30 +6217,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESCellReadyToApplyDecalsEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESCellReadyToApplyDecalsEvent_eventSource;
+extern BSTEventSource_TESCellReadyToApplyDecalsEvent anonymous_namespace_QSource_TESCellReadyToApplyDecalsEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_TESCellReadyToApplyDecalsEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESCellReadyToApplyDecalsEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESCellReadyToApplyDecalsEvent()
+BSTEventSource_TESCellReadyToApplyDecalsEvent* QSource_TESCellReadyToApplyDecalsEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_TESCellReadyToApplyDecalsEvent & initialized) == 0) {
@@ -6286,30 +6286,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESCombatEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESCombatEvent_eventSource;
+extern BSTEventSource_TESCombatEvent anonymous_namespace_QSource_TESCombatEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESCombatEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESCombatEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESCombatEvent()
+BSTEventSource_TESCombatEvent* QSource_TESCombatEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESCombatEvent_local_static_guard & initialized) == 0) {
@@ -6355,30 +6355,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESCommandModeCompleteCommandEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_eventSource;
+extern BSTEventSource_TESCommandModeCompleteCommandEvent anonymous_namespace_QSource_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_TESCommandModeCompleteCommandEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeCompleteCommandEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESCommandModeCompleteCommandEvent()
+BSTEventSource_TESCommandModeCompleteCommandEvent* QSource_TESCommandModeCompleteCommandEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_TESCommandModeCompleteCommandEvent & initialized) == 0) {
@@ -6424,30 +6424,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESCommandModeEnterEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESCommandModeEnterEvent_eventSource;
+extern BSTEventSource_TESCommandModeEnterEvent anonymous_namespace_QSource_TESCommandModeEnterEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESCommandModeEnterEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeEnterEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESCommandModeEnterEvent()
+BSTEventSource_TESCommandModeEnterEvent* QSource_TESCommandModeEnterEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESCommandModeEnterEvent_local_static_guard & initialized) == 0) {
@@ -6493,30 +6493,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESCommandModeExitEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESCommandModeExitEvent_eventSource;
+extern BSTEventSource_TESCommandModeExitEvent anonymous_namespace_QSource_TESCommandModeExitEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESCommandModeExitEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeExitEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESCommandModeExitEvent()
+BSTEventSource_TESCommandModeExitEvent* QSource_TESCommandModeExitEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESCommandModeExitEvent_local_static_guard & initialized) == 0) {
@@ -6562,30 +6562,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESCommandModeGiveCommandEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESCommandModeGiveCommandEvent_eventSource;
+extern BSTEventSource_TESCommandModeGiveCommandEvent anonymous_namespace_QSource_TESCommandModeGiveCommandEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_TESCommandModeGiveCommandEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESCommandModeGiveCommandEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESCommandModeGiveCommandEvent()
+BSTEventSource_TESCommandModeGiveCommandEvent* QSource_TESCommandModeGiveCommandEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_TESCommandModeGiveCommandEvent & initialized) == 0) {
@@ -6631,30 +6631,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESConsciousnessEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESConsciousnessEvent_eventSource;
+extern BSTEventSource_TESConsciousnessEvent anonymous_namespace_QSource_TESConsciousnessEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESConsciousnessEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESConsciousnessEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESConsciousnessEvent()
+BSTEventSource_TESConsciousnessEvent* QSource_TESConsciousnessEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESConsciousnessEvent_local_static_guard & initialized) == 0) {
@@ -6700,30 +6700,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESContainerChangedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESContainerChangedEvent_eventSource;
+extern BSTEventSource_TESContainerChangedEvent anonymous_namespace_QSource_TESContainerChangedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESContainerChangedEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESContainerChangedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESContainerChangedEvent()
+BSTEventSource_TESContainerChangedEvent* QSource_TESContainerChangedEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESContainerChangedEvent_local_static_guard & initialized) == 0) {
@@ -6769,30 +6769,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESDeathEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESDeathEvent_eventSource;
+extern BSTEventSource_TESDeathEvent anonymous_namespace_QSource_TESDeathEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESDeathEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESDeathEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESDeathEvent()
+BSTEventSource_TESDeathEvent* QSource_TESDeathEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESDeathEvent_local_static_guard & initialized) == 0) {
@@ -6838,30 +6838,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESDeferredKillEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESDeferredKillEvent_eventSource;
+extern BSTEventSource_TESDeferredKillEvent anonymous_namespace_QSource_TESDeferredKillEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESDeferredKillEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESDeferredKillEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESDeferredKillEvent()
+BSTEventSource_TESDeferredKillEvent* QSource_TESDeferredKillEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESDeferredKillEvent_local_static_guard & initialized) == 0) {
@@ -6907,30 +6907,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESDestructionStageChangedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESDestructionStageChangedEvent_eventSource;
+extern BSTEventSource_TESDestructionStageChangedEvent anonymous_namespace_QSource_TESDestructionStageChangedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_TESDestructionStageChangedEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESDestructionStageChangedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESDestructionStageChangedEvent()
+BSTEventSource_TESDestructionStageChangedEvent* QSource_TESDestructionStageChangedEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_TESDestructionStageChangedEvent & initialized) == 0) {
@@ -6976,30 +6976,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESEnterBleedoutEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESEnterBleedoutEvent_eventSource;
+extern BSTEventSource_TESEnterBleedoutEvent anonymous_namespace_QSource_TESEnterBleedoutEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESEnterBleedoutEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESEnterBleedoutEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESEnterBleedoutEvent()
+BSTEventSource_TESEnterBleedoutEvent* QSource_TESEnterBleedoutEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESEnterBleedoutEvent_local_static_guard & initialized) == 0) {
@@ -7045,30 +7045,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESEnterSneakingEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESEnterSneakingEvent_eventSource;
+extern BSTEventSource_TESEnterSneakingEvent anonymous_namespace_QSource_TESEnterSneakingEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESEnterSneakingEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESEnterSneakingEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESEnterSneakingEvent()
+BSTEventSource_TESEnterSneakingEvent* QSource_TESEnterSneakingEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESEnterSneakingEvent_local_static_guard & initialized) == 0) {
@@ -7114,30 +7114,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESEquipEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESEquipEvent_eventSource;
+extern BSTEventSource_TESEquipEvent anonymous_namespace_QSource_TESEquipEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESEquipEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESEquipEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESEquipEvent()
+BSTEventSource_TESEquipEvent* QSource_TESEquipEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESEquipEvent_local_static_guard & initialized) == 0) {
@@ -7183,30 +7183,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESEscortWaitStartEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESEscortWaitStartEvent_eventSource;
+extern BSTEventSource_TESEscortWaitStartEvent anonymous_namespace_QSource_TESEscortWaitStartEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESEscortWaitStartEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStartEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESEscortWaitStartEvent()
+BSTEventSource_TESEscortWaitStartEvent* QSource_TESEscortWaitStartEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESEscortWaitStartEvent_local_static_guard & initialized) == 0) {
@@ -7252,30 +7252,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESEscortWaitStopEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESEscortWaitStopEvent_eventSource;
+extern BSTEventSource_TESEscortWaitStopEvent anonymous_namespace_QSource_TESEscortWaitStopEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESEscortWaitStopEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESEscortWaitStopEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESEscortWaitStopEvent()
+BSTEventSource_TESEscortWaitStopEvent* QSource_TESEscortWaitStopEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESEscortWaitStopEvent_local_static_guard & initialized) == 0) {
@@ -7321,30 +7321,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESExitFurnitureEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESExitFurnitureEvent_eventSource;
+extern BSTEventSource_TESExitFurnitureEvent anonymous_namespace_QSource_TESExitFurnitureEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESExitFurnitureEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESExitFurnitureEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESExitFurnitureEvent()
+BSTEventSource_TESExitFurnitureEvent* QSource_TESExitFurnitureEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESExitFurnitureEvent_local_static_guard & initialized) == 0) {
@@ -7390,30 +7390,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESFormDeleteEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESFormDeleteEvent_eventSource;
+extern BSTEventSource_TESFormDeleteEvent anonymous_namespace_QSource_TESFormDeleteEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESFormDeleteEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESFormDeleteEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESFormDeleteEvent()
+BSTEventSource_TESFormDeleteEvent* QSource_TESFormDeleteEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESFormDeleteEvent_local_static_guard & initialized) == 0) {
@@ -7459,30 +7459,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESFormIDRemapEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESFormIDRemapEvent_eventSource;
+extern BSTEventSource_TESFormIDRemapEvent anonymous_namespace_QSource_TESFormIDRemapEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESFormIDRemapEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESFormIDRemapEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESFormIDRemapEvent()
+BSTEventSource_TESFormIDRemapEvent* QSource_TESFormIDRemapEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESFormIDRemapEvent_local_static_guard & initialized) == 0) {
@@ -7528,30 +7528,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESFurnitureEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESFurnitureEvent_eventSource;
+extern BSTEventSource_TESFurnitureEvent anonymous_namespace_QSource_TESFurnitureEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESFurnitureEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESFurnitureEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESFurnitureEvent()
+BSTEventSource_TESFurnitureEvent* QSource_TESFurnitureEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESFurnitureEvent_local_static_guard & initialized) == 0) {
@@ -7597,30 +7597,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESGrabReleaseEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESGrabReleaseEvent_eventSource;
+extern BSTEventSource_TESGrabReleaseEvent anonymous_namespace_QSource_TESGrabReleaseEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESGrabReleaseEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESGrabReleaseEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESGrabReleaseEvent()
+BSTEventSource_TESGrabReleaseEvent* QSource_TESGrabReleaseEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESGrabReleaseEvent_local_static_guard & initialized) == 0) {
@@ -7666,30 +7666,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESInitScriptEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESInitScriptEvent_eventSource;
+extern BSTEventSource_TESInitScriptEvent anonymous_namespace_QSource_TESInitScriptEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESInitScriptEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESInitScriptEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESInitScriptEvent()
+BSTEventSource_TESInitScriptEvent* QSource_TESInitScriptEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESInitScriptEvent_local_static_guard & initialized) == 0) {
@@ -7735,30 +7735,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESLimbCrippleEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESLimbCrippleEvent_eventSource;
+extern BSTEventSource_TESLimbCrippleEvent anonymous_namespace_QSource_TESLimbCrippleEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESLimbCrippleEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESLimbCrippleEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESLimbCrippleEvent()
+BSTEventSource_TESLimbCrippleEvent* QSource_TESLimbCrippleEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESLimbCrippleEvent_local_static_guard & initialized) == 0) {
@@ -7804,30 +7804,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESLoadGameEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESLoadGameEvent_eventSource;
+extern BSTEventSource_TESLoadGameEvent anonymous_namespace_QSource_TESLoadGameEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESLoadGameEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESLoadGameEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESLoadGameEvent()
+BSTEventSource_TESLoadGameEvent* QSource_TESLoadGameEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESLoadGameEvent_local_static_guard & initialized) == 0) {
@@ -7856,12 +7856,12 @@ struct EventSinkArray {
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
 class LocalBSTEventSource {
 public:
-    LocalBSTEventSource() : notifying(false) {}
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    LocalBSTEventSource() : cNotifying(false) {}
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 extern uint32_t anonymous_namespace_QSource_TESLocationClearedEvent_local_static_guard;
@@ -7913,30 +7913,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESLockChangedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESLockChangedEvent_eventSource;
+extern BSTEventSource_TESLockChangedEvent anonymous_namespace_QSource_TESLockChangedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESLockChangedEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESLockChangedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESLockChangedEvent()
+BSTEventSource_TESLockChangedEvent* QSource_TESLockChangedEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESLockChangedEvent_local_static_guard & initialized) == 0) {
@@ -7982,30 +7982,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESMagicEffectApplyEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESMagicEffectApplyEvent_eventSource;
+extern BSTEventSource_TESMagicEffectApplyEvent anonymous_namespace_QSource_TESMagicEffectApplyEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESMagicEffectApplyEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESMagicEffectApplyEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESMagicEffectApplyEvent()
+BSTEventSource_TESMagicEffectApplyEvent* QSource_TESMagicEffectApplyEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESMagicEffectApplyEvent_local_static_guard & initialized) == 0) {
@@ -8051,30 +8051,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESMagicWardHitEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESMagicWardHitEvent_eventSource;
+extern BSTEventSource_TESMagicWardHitEvent anonymous_namespace_QSource_TESMagicWardHitEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESMagicWardHitEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESMagicWardHitEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESMagicWardHitEvent()
+BSTEventSource_TESMagicWardHitEvent* QSource_TESMagicWardHitEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESMagicWardHitEvent_local_static_guard & initialized) == 0) {
@@ -8120,30 +8120,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESObjectLoadedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESObjectLoadedEvent_eventSource;
+extern BSTEventSource_TESObjectLoadedEvent anonymous_namespace_QSource_TESObjectLoadedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESObjectLoadedEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectLoadedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESObjectLoadedEvent()
+BSTEventSource_TESObjectLoadedEvent* QSource_TESObjectLoadedEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESObjectLoadedEvent_local_static_guard & initialized) == 0) {
@@ -8189,30 +8189,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESObjectREFRTranslationEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESObjectREFRTranslationEvent_eventSource;
+extern BSTEventSource_TESObjectREFRTranslationEvent anonymous_namespace_QSource_TESObjectREFRTranslationEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_TESObjectREFRTranslationEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESObjectREFRTranslationEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESObjectREFRTranslationEvent()
+BSTEventSource_TESObjectREFRTranslationEvent* QSource_TESObjectREFRTranslationEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_TESObjectREFRTranslationEvent & initialized) == 0) {
@@ -8258,30 +8258,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESOnPCDialogueTargetEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESOnPCDialogueTargetEvent_eventSource;
+extern BSTEventSource_TESOnPCDialogueTargetEvent anonymous_namespace_QSource_TESOnPCDialogueTargetEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_TESOnPCDialogueTargetEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESOnPCDialogueTargetEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESOnPCDialogueTargetEvent()
+BSTEventSource_TESOnPCDialogueTargetEvent* QSource_TESOnPCDialogueTargetEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_TESOnPCDialogueTargetEvent & initialized) == 0) {
@@ -8327,30 +8327,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESOpenCloseEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESOpenCloseEvent_eventSource;
+extern BSTEventSource_TESOpenCloseEvent anonymous_namespace_QSource_TESOpenCloseEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESOpenCloseEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESOpenCloseEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESOpenCloseEvent()
+BSTEventSource_TESOpenCloseEvent* QSource_TESOpenCloseEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESOpenCloseEvent_local_static_guard & initialized) == 0) {
@@ -8396,30 +8396,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESPackageEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESPackageEvent_eventSource;
+extern BSTEventSource_TESPackageEvent anonymous_namespace_QSource_TESPackageEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESPackageEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESPackageEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESPackageEvent()
+BSTEventSource_TESPackageEvent* QSource_TESPackageEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESPackageEvent_local_static_guard & initialized) == 0) {
@@ -8465,30 +8465,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESPerkEntryRunEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESPerkEntryRunEvent_eventSource;
+extern BSTEventSource_TESPerkEntryRunEvent anonymous_namespace_QSource_TESPerkEntryRunEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESPerkEntryRunEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESPerkEntryRunEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESPerkEntryRunEvent()
+BSTEventSource_TESPerkEntryRunEvent* QSource_TESPerkEntryRunEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESPerkEntryRunEvent_local_static_guard & initialized) == 0) {
@@ -8534,30 +8534,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESPickNewIdleEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESPickNewIdleEvent_eventSource;
+extern BSTEventSource_TESPickNewIdleEvent anonymous_namespace_QSource_TESPickNewIdleEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESPickNewIdleEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESPickNewIdleEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESPickNewIdleEvent()
+BSTEventSource_TESPickNewIdleEvent* QSource_TESPickNewIdleEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESPickNewIdleEvent_local_static_guard & initialized) == 0) {
@@ -8603,30 +8603,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESPickpocketFailedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESPickpocketFailedEvent_eventSource;
+extern BSTEventSource_TESPickpocketFailedEvent anonymous_namespace_QSource_TESPickpocketFailedEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESPickpocketFailedEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESPickpocketFailedEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESPickpocketFailedEvent()
+BSTEventSource_TESPickpocketFailedEvent* QSource_TESPickpocketFailedEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESPickpocketFailedEvent_local_static_guard & initialized) == 0) {
@@ -8672,30 +8672,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESQuestInitEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESQuestInitEvent_eventSource;
+extern BSTEventSource_TESQuestInitEvent anonymous_namespace_QSource_TESQuestInitEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESQuestInitEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESQuestInitEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESQuestInitEvent()
+BSTEventSource_TESQuestInitEvent* QSource_TESQuestInitEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESQuestInitEvent_local_static_guard & initialized) == 0) {
@@ -8741,30 +8741,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESQuestStageEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESQuestStageEvent_eventSource;
+extern BSTEventSource_TESQuestStageEvent anonymous_namespace_QSource_TESQuestStageEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESQuestStageEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESQuestStageEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESQuestStageEvent()
+BSTEventSource_TESQuestStageEvent* QSource_TESQuestStageEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESQuestStageEvent_local_static_guard & initialized) == 0) {
@@ -8810,30 +8810,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESQuestStageItemDoneEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESQuestStageItemDoneEvent_eventSource;
+extern BSTEventSource_TESQuestStageItemDoneEvent anonymous_namespace_QSource_TESQuestStageItemDoneEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_TESQuestStageItemDoneEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESQuestStageItemDoneEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESQuestStageItemDoneEvent()
+BSTEventSource_TESQuestStageItemDoneEvent* QSource_TESQuestStageItemDoneEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_TESQuestStageItemDoneEvent & initialized) == 0) {
@@ -8879,30 +8879,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESQuestStartStopEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESQuestStartStopEvent_eventSource;
+extern BSTEventSource_TESQuestStartStopEvent anonymous_namespace_QSource_TESQuestStartStopEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESQuestStartStopEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESQuestStartStopEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESQuestStartStopEvent()
+BSTEventSource_TESQuestStartStopEvent* QSource_TESQuestStartStopEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESQuestStartStopEvent_local_static_guard & initialized) == 0) {
@@ -8948,30 +8948,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESResetEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESResetEvent_eventSource;
+extern BSTEventSource_TESResetEvent anonymous_namespace_QSource_TESResetEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESResetEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESResetEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESResetEvent()
+BSTEventSource_TESResetEvent* QSource_TESResetEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESResetEvent_local_static_guard & initialized) == 0) {
@@ -9017,30 +9017,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESResolveNPCTemplatesEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESResolveNPCTemplatesEvent_eventSource;
+extern BSTEventSource_TESResolveNPCTemplatesEvent anonymous_namespace_QSource_TESResolveNPCTemplatesEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_TESResolveNPCTemplatesEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESResolveNPCTemplatesEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESResolveNPCTemplatesEvent()
+BSTEventSource_TESResolveNPCTemplatesEvent* QSource_TESResolveNPCTemplatesEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_TESResolveNPCTemplatesEvent & initialized) == 0) {
@@ -9086,30 +9086,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESSceneActionEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESSceneActionEvent_eventSource;
+extern BSTEventSource_TESSceneActionEvent anonymous_namespace_QSource_TESSceneActionEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSceneActionEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESSceneActionEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESSceneActionEvent()
+BSTEventSource_TESSceneActionEvent* QSource_TESSceneActionEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESSceneActionEvent_local_static_guard & initialized) == 0) {
@@ -9155,30 +9155,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESSceneEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESSceneEvent_eventSource;
+extern BSTEventSource_TESSceneEvent anonymous_namespace_QSource_TESSceneEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSceneEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESSceneEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESSceneEvent()
+BSTEventSource_TESSceneEvent* QSource_TESSceneEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESSceneEvent_local_static_guard & initialized) == 0) {
@@ -9224,30 +9224,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESScenePhaseEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESScenePhaseEvent_eventSource;
+extern BSTEventSource_TESScenePhaseEvent anonymous_namespace_QSource_TESScenePhaseEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESScenePhaseEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESScenePhaseEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESScenePhaseEvent()
+BSTEventSource_TESScenePhaseEvent* QSource_TESScenePhaseEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESScenePhaseEvent_local_static_guard & initialized) == 0) {
@@ -9293,30 +9293,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESSellEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESSellEvent_eventSource;
+extern BSTEventSource_TESSellEvent anonymous_namespace_QSource_TESSellEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSellEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESSellEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESSellEvent()
+BSTEventSource_TESSellEvent* QSource_TESSellEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESSellEvent_local_static_guard & initialized) == 0) {
@@ -9362,30 +9362,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESSleepStartEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESSleepStartEvent_eventSource;
+extern BSTEventSource_TESSleepStartEvent anonymous_namespace_QSource_TESSleepStartEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSleepStartEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESSleepStartEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESSleepStartEvent()
+BSTEventSource_TESSleepStartEvent* QSource_TESSleepStartEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESSleepStartEvent_local_static_guard & initialized) == 0) {
@@ -9431,30 +9431,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESSleepStopEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESSleepStopEvent_eventSource;
+extern BSTEventSource_TESSleepStopEvent anonymous_namespace_QSource_TESSleepStopEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSleepStopEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESSleepStopEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESSleepStopEvent()
+BSTEventSource_TESSleepStopEvent* QSource_TESSleepStopEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESSleepStopEvent_local_static_guard & initialized) == 0) {
@@ -9500,30 +9500,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESSpellCastEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESSpellCastEvent_eventSource;
+extern BSTEventSource_TESSpellCastEvent anonymous_namespace_QSource_TESSpellCastEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESSpellCastEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESSpellCastEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESSpellCastEvent()
+BSTEventSource_TESSpellCastEvent* QSource_TESSpellCastEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESSpellCastEvent_local_static_guard & initialized) == 0) {
@@ -9569,30 +9569,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESSwitchRaceCompleteEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESSwitchRaceCompleteEvent_eventSource;
+extern BSTEventSource_TESSwitchRaceCompleteEvent anonymous_namespace_QSource_TESSwitchRaceCompleteEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_local_static_guard_TESSwitchRaceCompleteEvent;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESSwitchRaceCompleteEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESSwitchRaceCompleteEvent()
+BSTEventSource_TESSwitchRaceCompleteEvent* QSource_TESSwitchRaceCompleteEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_local_static_guard_TESSwitchRaceCompleteEvent & initialized) == 0) {
@@ -9638,30 +9638,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESTopicInfoEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESTopicInfoEvent_eventSource;
+extern BSTEventSource_TESTopicInfoEvent anonymous_namespace_QSource_TESTopicInfoEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTopicInfoEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESTopicInfoEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESTopicInfoEvent()
+BSTEventSource_TESTopicInfoEvent* QSource_TESTopicInfoEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESTopicInfoEvent_local_static_guard & initialized) == 0) {
@@ -9707,30 +9707,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESTrackedStatsEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESTrackedStatsEvent_eventSource;
+extern BSTEventSource_TESTrackedStatsEvent anonymous_namespace_QSource_TESTrackedStatsEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTrackedStatsEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESTrackedStatsEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESTrackedStatsEvent()
+BSTEventSource_TESTrackedStatsEvent* QSource_TESTrackedStatsEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESTrackedStatsEvent_local_static_guard & initialized) == 0) {
@@ -9776,30 +9776,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESTrapHitEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESTrapHitEvent_eventSource;
+extern BSTEventSource_TESTrapHitEvent anonymous_namespace_QSource_TESTrapHitEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTrapHitEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESTrapHitEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESTrapHitEvent()
+BSTEventSource_TESTrapHitEvent* QSource_TESTrapHitEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESTrapHitEvent_local_static_guard & initialized) == 0) {
@@ -9845,30 +9845,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESTriggerEnterEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESTriggerEnterEvent_eventSource;
+extern BSTEventSource_TESTriggerEnterEvent anonymous_namespace_QSource_TESTriggerEnterEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTriggerEnterEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESTriggerEnterEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESTriggerEnterEvent()
+BSTEventSource_TESTriggerEnterEvent* QSource_TESTriggerEnterEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESTriggerEnterEvent_local_static_guard & initialized) == 0) {
@@ -9914,30 +9914,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESTriggerEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESTriggerEvent_eventSource;
+extern BSTEventSource_TESTriggerEvent anonymous_namespace_QSource_TESTriggerEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTriggerEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESTriggerEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESTriggerEvent()
+BSTEventSource_TESTriggerEvent* QSource_TESTriggerEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESTriggerEvent_local_static_guard & initialized) == 0) {
@@ -9983,30 +9983,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESTriggerLeaveEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESTriggerLeaveEvent_eventSource;
+extern BSTEventSource_TESTriggerLeaveEvent anonymous_namespace_QSource_TESTriggerLeaveEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESTriggerLeaveEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESTriggerLeaveEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESTriggerLeaveEvent()
+BSTEventSource_TESTriggerLeaveEvent* QSource_TESTriggerLeaveEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESTriggerLeaveEvent_local_static_guard & initialized) == 0) {
@@ -10052,30 +10052,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESUniqueIDChangeEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESUniqueIDChangeEvent_eventSource;
+extern BSTEventSource_TESUniqueIDChangeEvent anonymous_namespace_QSource_TESUniqueIDChangeEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESUniqueIDChangeEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESUniqueIDChangeEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESUniqueIDChangeEvent()
+BSTEventSource_TESUniqueIDChangeEvent* QSource_TESUniqueIDChangeEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESUniqueIDChangeEvent_local_static_guard & initialized) == 0) {
@@ -10121,30 +10121,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESWaitStartEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESWaitStartEvent_eventSource;
+extern BSTEventSource_TESWaitStartEvent anonymous_namespace_QSource_TESWaitStartEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESWaitStartEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESWaitStartEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESWaitStartEvent()
+BSTEventSource_TESWaitStartEvent* QSource_TESWaitStartEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESWaitStartEvent_local_static_guard & initialized) == 0) {
@@ -10190,30 +10190,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESWaitStopEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESWaitStopEvent_eventSource;
+extern BSTEventSource_TESWaitStopEvent anonymous_namespace_QSource_TESWaitStopEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESWaitStopEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESWaitStopEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESWaitStopEvent()
+BSTEventSource_TESWaitStopEvent* QSource_TESWaitStopEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESWaitStopEvent_local_static_guard & initialized) == 0) {
@@ -10259,30 +10259,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TerminalMenuItemRunEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TerminalMenuItemRunEvent_eventSource;
+extern BSTEventSource_TerminalMenuItemRunEvent anonymous_namespace_QSource_TerminalMenuItemRunEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TerminalMenuItemRunEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TerminalMenuItemRunEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TerminalMenuItemRunEvent()
+BSTEventSource_TerminalMenuItemRunEvent* QSource_TerminalMenuItemRunEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TerminalMenuItemRunEvent_local_static_guard & initialized) == 0) {
@@ -10328,30 +10328,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_WorkshopNPCTransferEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_WorkshopNPCTransferEvent_eventSource;
+extern BSTEventSource_WorkshopNPCTransferEvent anonymous_namespace_QSource_WorkshopNPCTransferEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_WorkshopNPCTransferEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_WorkshopNPCTransferEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_WorkshopNPCTransferEvent()
+BSTEventSource_WorkshopNPCTransferEvent* QSource_WorkshopNPCTransferEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_WorkshopNPCTransferEvent_local_static_guard & initialized) == 0) {
@@ -10397,30 +10397,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESHitEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState anonymous_namespace_QSource_TESHitEvent_eventSource;
+extern BSTEventSource_TESHitEvent anonymous_namespace_QSource_TESHitEvent_eventSource;
 extern uint32_t anonymous_namespace_QSource_TESHitEvent_local_static_guard;
 extern void atexit_anonymous_namespace_QSource_eventSource_TESHitEvent();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* QSource_TESHitEvent()
+BSTEventSource_TESHitEvent* QSource_TESHitEvent()
 {
     const uint32_t initialized = 1;
     if ((anonymous_namespace_QSource_TESHitEvent_local_static_guard & initialized) == 0) {
@@ -10528,9 +10528,9 @@ namespace BSStorageDefs
     enum ErrorCode { kNone = 0, kFail = 1 };
     struct StreamBuffer
     {
-        unsigned long long unk00;
-        unsigned long long unk08;
-        char* pCursor;
+        unsigned long long Capacity;
+        unsigned long long Buffer;
+        char* pHead;
     };
 }
 class BSStorage
@@ -10559,8 +10559,8 @@ BSStorageDefs::ErrorCode BSStorage::Write<unsigned int>(unsigned int akValue)
         if (result == BSStorageDefs::kNone)
         {
             BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
-            *(unsigned int*)pBuffer->pCursor = akValue;
-            pBuffer->pCursor += 4;
+            *(unsigned int*)pBuffer->pHead = akValue;
+            pBuffer->pHead += 4;
         }
         return result;
     }
@@ -11777,26 +11777,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSEventProcessedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSEventProcessedEvent_ctor(EventSourceState* source)
+BSTEventSource_BGSEventProcessedEvent* BSTEventSource_BGSEventProcessedEvent_ctor(BSTEventSource_BGSEventProcessedEvent* source)
 {
     source->Initialize();
     return source;
@@ -11837,26 +11837,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSLocationLoadedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSLocationLoadedEvent_ctor(EventSourceState* source)
+BSTEventSource_BGSLocationLoadedEvent* BSTEventSource_BGSLocationLoadedEvent_ctor(BSTEventSource_BGSLocationLoadedEvent* source)
 {
     source->Initialize();
     return source;
@@ -11897,26 +11897,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerCompanionDismiss {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSOnPlayerCompanionDismiss_ctor(EventSourceState* source)
+BSTEventSource_BGSOnPlayerCompanionDismiss* BSTEventSource_BGSOnPlayerCompanionDismiss_ctor(BSTEventSource_BGSOnPlayerCompanionDismiss* source)
 {
     source->Initialize();
     return source;
@@ -11957,26 +11957,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerCreateRobotEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSOnPlayerCreateRobotEvent_ctor(EventSourceState* source)
+BSTEventSource_BGSOnPlayerCreateRobotEvent* BSTEventSource_BGSOnPlayerCreateRobotEvent_ctor(BSTEventSource_BGSOnPlayerCreateRobotEvent* source)
 {
     source->Initialize();
     return source;
@@ -11997,18 +11997,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_BGSOnPlayerEnterVertibirdEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_BGSOnPlayerEnterVertibirdEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_BGSOnPlayerEnterVertibirdEvent::BSTEventSource_BGSOnPlayerEnterVertibirdEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BGSOnPlayerEnterVertibirdEvent_ctor
@@ -12046,26 +12046,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerFallLongDistances {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSOnPlayerFallLongDistances_ctor(EventSourceState* source)
+BSTEventSource_BGSOnPlayerFallLongDistances* BSTEventSource_BGSOnPlayerFallLongDistances_ctor(BSTEventSource_BGSOnPlayerFallLongDistances* source)
 {
     source->Initialize();
     return source;
@@ -12106,26 +12106,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerFireWeaponEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSOnPlayerFireWeaponEvent_ctor(EventSourceState* source)
+BSTEventSource_BGSOnPlayerFireWeaponEvent* BSTEventSource_BGSOnPlayerFireWeaponEvent_ctor(BSTEventSource_BGSOnPlayerFireWeaponEvent* source)
 {
     source->Initialize();
     return source;
@@ -12166,26 +12166,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerHealTeammateEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSOnPlayerHealTeammateEvent_ctor(EventSourceState* source)
+BSTEventSource_BGSOnPlayerHealTeammateEvent* BSTEventSource_BGSOnPlayerHealTeammateEvent_ctor(BSTEventSource_BGSOnPlayerHealTeammateEvent* source)
 {
     source->Initialize();
     return source;
@@ -12226,26 +12226,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerModArmorWeaponEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSOnPlayerModArmorWeaponEvent_ctor(EventSourceState* source)
+BSTEventSource_BGSOnPlayerModArmorWeaponEvent* BSTEventSource_BGSOnPlayerModArmorWeaponEvent_ctor(BSTEventSource_BGSOnPlayerModArmorWeaponEvent* source)
 {
     source->Initialize();
     return source;
@@ -12286,26 +12286,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerModRobotEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSOnPlayerModRobotEvent_ctor(EventSourceState* source)
+BSTEventSource_BGSOnPlayerModRobotEvent* BSTEventSource_BGSOnPlayerModRobotEvent_ctor(BSTEventSource_BGSOnPlayerModRobotEvent* source)
 {
     source->Initialize();
     return source;
@@ -12346,26 +12346,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerSwimmingEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSOnPlayerSwimmingEvent_ctor(EventSourceState* source)
+BSTEventSource_BGSOnPlayerSwimmingEvent* BSTEventSource_BGSOnPlayerSwimmingEvent_ctor(BSTEventSource_BGSOnPlayerSwimmingEvent* source)
 {
     source->Initialize();
     return source;
@@ -12406,26 +12406,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnPlayerUseWorkBenchEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSOnPlayerUseWorkBenchEvent_ctor(EventSourceState* source)
+BSTEventSource_BGSOnPlayerUseWorkBenchEvent* BSTEventSource_BGSOnPlayerUseWorkBenchEvent_ctor(BSTEventSource_BGSOnPlayerUseWorkBenchEvent* source)
 {
     source->Initialize();
     return source;
@@ -12466,26 +12466,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSOnSpeechChallengeAvailable {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSOnSpeechChallengeAvailable_ctor(EventSourceState* source)
+BSTEventSource_BGSOnSpeechChallengeAvailable* BSTEventSource_BGSOnSpeechChallengeAvailable_ctor(BSTEventSource_BGSOnSpeechChallengeAvailable* source)
 {
     source->Initialize();
     return source;
@@ -12526,26 +12526,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_BGSRadiationDamageEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_BGSRadiationDamageEvent_ctor(EventSourceState* source)
+BSTEventSource_BGSRadiationDamageEvent* BSTEventSource_BGSRadiationDamageEvent_ctor(BSTEventSource_BGSRadiationDamageEvent* source)
 {
     source->Initialize();
     return source;
@@ -12586,26 +12586,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_HolotapeChatterEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_HolotapeChatterEvent_ctor(EventSourceState* source)
+BSTEventSource_HolotapeChatterEvent* BSTEventSource_HolotapeChatterEvent_ctor(BSTEventSource_HolotapeChatterEvent* source)
 {
     source->Initialize();
     return source;
@@ -12646,26 +12646,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_HolotapePlayEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_HolotapePlayEvent_ctor(EventSourceState* source)
+BSTEventSource_HolotapePlayEvent* BSTEventSource_HolotapePlayEvent_ctor(BSTEventSource_HolotapePlayEvent* source)
 {
     source->Initialize();
     return source;
@@ -12700,18 +12700,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESActivateEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists();
+    BSTEventSource_TESActivateEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists::LockedLists() : flag(false)
+BSTEventSource_TESActivateEvent::BSTEventSource_TESActivateEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESActivateEvent_ctor
@@ -12749,26 +12749,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESActiveEffectApplyRemoveEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_TESActiveEffectApplyRemoveEvent_ctor(EventSourceState* source)
+BSTEventSource_TESActiveEffectApplyRemoveEvent* BSTEventSource_TESActiveEffectApplyRemoveEvent_ctor(BSTEventSource_TESActiveEffectApplyRemoveEvent* source)
 {
     source->Initialize();
     return source;
@@ -12809,26 +12809,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESActorLocationChangeEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_TESActorLocationChangeEvent_ctor(EventSourceState* source)
+BSTEventSource_TESActorLocationChangeEvent* BSTEventSource_TESActorLocationChangeEvent_ctor(BSTEventSource_TESActorLocationChangeEvent* source)
 {
     source->Initialize();
     return source;
@@ -12869,26 +12869,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESBookReadEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_TESBookReadEvent_ctor(EventSourceState* source)
+BSTEventSource_TESBookReadEvent* BSTEventSource_TESBookReadEvent_ctor(BSTEventSource_TESBookReadEvent* source)
 {
     source->Initialize();
     return source;
@@ -12929,26 +12929,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESCellAttachDetachEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_TESCellAttachDetachEvent_ctor(EventSourceState* source)
+BSTEventSource_TESCellAttachDetachEvent* BSTEventSource_TESCellAttachDetachEvent_ctor(BSTEventSource_TESCellAttachDetachEvent* source)
 {
     source->Initialize();
     return source;
@@ -12989,26 +12989,26 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_TESCellFullyLoadedEvent {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
 // Initialize the event lock, its three sink lists and the notification state.
-EventSourceState* BSTEventSource_TESCellFullyLoadedEvent_ctor(EventSourceState* source)
+BSTEventSource_TESCellFullyLoadedEvent* BSTEventSource_TESCellFullyLoadedEvent_ctor(BSTEventSource_TESCellFullyLoadedEvent* source)
 {
     source->Initialize();
     return source;
@@ -13039,17 +13039,17 @@ struct EventSinkArray {
 };
 
 struct BSTEventSource {
-    SpinLockState lock;
-    EventSinkArray sinks;
-    EventSinkArray addBuffer;
-    EventSinkArray removeBuffer;
-    bool notifying;
+    SpinLockState mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESCellReadyToApplyDecalsEvent_ctor
 
@@ -13057,13 +13057,13 @@ BSTEventSource::BSTEventSource() {
 namespace ns_BSTEventSource_TESCombatEvent_ctor {
 struct ArrayStorage
 {
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 struct ArraySize
 {
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct WorkArray
@@ -13082,11 +13082,11 @@ struct BSSpinLock
 
 struct WorkQueues
 {
-    BSSpinLock lock;
-    WorkArray pending;
-    WorkArray running;
-    WorkArray completed;
-    bool stopped;
+    BSSpinLock mLock;
+    WorkArray pSinksA;
+    WorkArray pPendingRegistersA;
+    WorkArray pPendingUnregistersA;
+    bool cNotifying;
 
     WorkQueues();
 };
@@ -13102,10 +13102,10 @@ inline void InitializeArray(WorkArray& array)
 
 WorkQueues::WorkQueues()
 {
-    InitializeArray(pending);
-    InitializeArray(running);
-    InitializeArray(completed);
-    stopped = false;
+    InitializeArray(pSinksA);
+    InitializeArray(pPendingRegistersA);
+    InitializeArray(pPendingUnregistersA);
+    cNotifying = false;
 }
 
 WorkQueues* BSTEventSource_TESCombatEvent_ctor(WorkQueues* queues)
@@ -13119,13 +13119,13 @@ WorkQueues* BSTEventSource_TESCombatEvent_ctor(WorkQueues* queues)
 namespace ns_BSTEventSource_TESCommandModeCompleteCommandEvent_ctor {
 struct ArrayStorage
 {
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 struct ArraySize
 {
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct WorkArray
@@ -13144,11 +13144,11 @@ struct BSSpinLock
 
 struct WorkQueues
 {
-    BSSpinLock lock;
-    WorkArray pending;
-    WorkArray running;
-    WorkArray completed;
-    bool stopped;
+    BSSpinLock mLock;
+    WorkArray pSinksA;
+    WorkArray pPendingRegistersA;
+    WorkArray pPendingUnregistersA;
+    bool cNotifying;
 
     WorkQueues();
 };
@@ -13164,10 +13164,10 @@ inline void InitializeArray(WorkArray& array)
 
 WorkQueues::WorkQueues()
 {
-    InitializeArray(pending);
-    InitializeArray(running);
-    InitializeArray(completed);
-    stopped = false;
+    InitializeArray(pSinksA);
+    InitializeArray(pPendingRegistersA);
+    InitializeArray(pPendingUnregistersA);
+    cNotifying = false;
 }
 
 WorkQueues* BSTEventSource_TESCommandModeCompleteCommandEvent_ctor(WorkQueues* queues)
@@ -13181,8 +13181,8 @@ WorkQueues* BSTEventSource_TESCommandModeCompleteCommandEvent_ctor(WorkQueues* q
 namespace ns_BSTEventSource_TESCommandModeEnterEvent_ctor {
 struct ArrayStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 ArrayStorage* BSTArrayHeapAllocator_ctor(ArrayStorage* storage) throw();
@@ -13224,13 +13224,13 @@ struct GuardedArrays
         }
     };
 
-    Lock lock;
-    Array pending;
-    Array active;
-    Array completed;
-    bool processing;
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    __forceinline GuardedArrays() throw() : processing(false) {}
+    __forceinline GuardedArrays() throw() : cNotifying(false) {}
     GuardedArrays* BSTEventSource_TESCommandModeEnterEvent_ctor();
 };
 
@@ -13254,18 +13254,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_TESCommandModeExitEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_TESCommandModeExitEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_TESCommandModeExitEvent::BSTEventSource_TESCommandModeExitEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESCommandModeExitEvent_ctor
@@ -13293,17 +13293,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESCommandModeGiveCommandEvent_ctor
 
@@ -13334,18 +13334,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1404469A0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESConsciousnessEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1404469A0();
+    BSTEventSource_TESConsciousnessEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1404469A0::LockedLists1404469A0() : flag(false)
+BSTEventSource_TESConsciousnessEvent::BSTEventSource_TESConsciousnessEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESConsciousnessEvent_ctor
@@ -13353,12 +13353,12 @@ LockedLists1404469A0::LockedLists1404469A0() : flag(false)
 // @f4 0x140446a10  bscore/bstevent.h:126
 namespace ns_BSTEventSource_TESContainerChangedEvent_ctor {
 struct ArrayStorage {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 struct ArraySize {
-    uint32_t count;
+    uint32_t iSize;
 };
 
 extern "C" {
@@ -13394,21 +13394,21 @@ union BSSpinLock {
     }
 };
 
-struct WorkQueues {
-    BSSpinLock lock;
-    WorkArray pending;
-    WorkArray active;
-    WorkArray completed;
-    bool stopped;
+struct BSTEventSource_TESContainerChangedEvent {
+    BSSpinLock mLock;
+    WorkArray pSinksA;
+    WorkArray pPendingRegistersA;
+    WorkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
-WorkQueues* BSTEventSource_TESContainerChangedEvent_ctor(WorkQueues* queues)
+BSTEventSource_TESContainerChangedEvent* BSTEventSource_TESContainerChangedEvent_ctor(BSTEventSource_TESContainerChangedEvent* queues)
 {
-    queues->lock.Initialize();
-    queues->pending.Initialize();
-    queues->active.Initialize();
-    queues->completed.Initialize();
-    queues->stopped = false;
+    queues->mLock.Initialize();
+    queues->pSinksA.Initialize();
+    queues->pPendingRegistersA.Initialize();
+    queues->pPendingUnregistersA.Initialize();
+    queues->cNotifying = false;
     return queues;
 }
 }   // namespace ns_BSTEventSource_TESContainerChangedEvent_ctor
@@ -13436,17 +13436,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESDeathEvent_ctor
 
@@ -13454,8 +13454,8 @@ BSTEventSource::BSTEventSource() {
 namespace ns_BSTEventSource_TESDeferredKillEvent_ctor {
 struct ArrayStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 ArrayStorage* BSTArrayHeapAllocator_ctor(ArrayStorage* storage) throw();
@@ -13497,13 +13497,13 @@ struct GuardedArrays
         }
     };
 
-    Lock lock;
-    Array pending;
-    Array active;
-    Array completed;
-    bool processing;
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    __forceinline GuardedArrays() throw() : processing(false) {}
+    __forceinline GuardedArrays() throw() : cNotifying(false) {}
     GuardedArrays* BSTEventSource_TESDeferredKillEvent_ctor();
 };
 
@@ -13541,18 +13541,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140446B60 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESDestructionStageChangedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140446B60();
+    BSTEventSource_TESDestructionStageChangedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140446B60::LockedLists140446B60() : flag(false)
+BSTEventSource_TESDestructionStageChangedEvent::BSTEventSource_TESDestructionStageChangedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESDestructionStageChangedEvent_ctor
@@ -13580,17 +13580,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESEnterBleedoutEvent_ctor
 
@@ -13621,18 +13621,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140446C40 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESEnterSneakingEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140446C40();
+    BSTEventSource_TESEnterSneakingEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140446C40::LockedLists140446C40() : flag(false)
+BSTEventSource_TESEnterSneakingEvent::BSTEventSource_TESEnterSneakingEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESEnterSneakingEvent_ctor
@@ -13650,18 +13650,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_TESEquipEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_TESEquipEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_TESEquipEvent::BSTEventSource_TESEquipEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESEquipEvent_ctor
@@ -13689,17 +13689,17 @@ struct SinkArray {
 };
 
 struct BSTEventSource {
-    EventLock lock;
-    SinkArray sinks;
-    SinkArray addBuffer;
-    SinkArray removeBuffer;
-    bool notifying;
+    EventLock mLock;
+    SinkArray pSinksA;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    bool cNotifying;
 
     BSTEventSource();
 };
 
 BSTEventSource::BSTEventSource() {
-    notifying = false;
+    cNotifying = false;
 }
 }   // namespace ns_BSTEventSource_TESEscortWaitStartEvent_ctor
 
@@ -13730,18 +13730,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140446D90 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TESEscortWaitStopEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140446D90();
+    BSTEventSource_TESEscortWaitStopEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140446D90::LockedLists140446D90() : flag(false)
+BSTEventSource_TESEscortWaitStopEvent::BSTEventSource_TESEscortWaitStopEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TESEscortWaitStopEvent_ctor

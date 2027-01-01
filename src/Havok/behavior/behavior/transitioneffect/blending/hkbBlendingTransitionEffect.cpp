@@ -117,7 +117,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 class hkbNode : public hkbBindable {
@@ -544,14 +544,14 @@ struct Item
 struct Context
 {
     uint8_t pad00[0x98];
-    Item* item;
+    Item* m_fromGenerator;
 };
 
 extern "C" void* hkbBehaviorGraph_getNodeClone(void* graph, void* node);
 
 void* hkbBlendingTransitionEffect_getFromGeneratorSyncInfo(Context* context, void* graph)
 {
-    Item* item = context->item;
+    Item* item = context->m_fromGenerator;
     uint8_t d = item->kind - 0x30;
     return d <= 0xf ? item->result : ((Item*)hkbBehaviorGraph_getNodeClone(graph, item))->result;
 }

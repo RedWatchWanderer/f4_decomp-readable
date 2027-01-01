@@ -95,33 +95,33 @@ void HitData_ClearData(HitData* object);
 struct ObjectRef
 {
     void* object;
-    uint32_t id;
+    uint32_t hSourceRef;
 
     void Clear()
     {
         object = 0;
-        id = 0;
+        hSourceRef = 0;
     }
 };
 
 // Pair of links with a count between them.
 struct LinkPair
 {
-    void* first;
-    uint64_t count;
-    void* second;
+    void* spVATSCommand;
+    uint64_t pAmmo;
+    void* pDamageTypesA;
 
     void Clear()
     {
-        first = 0;
-        second = 0;
+        spVATSCommand = 0;
+        pDamageTypesA = 0;
     }
 };
 
 class BGSAttackData;
 struct HitData
 {
-    uint8_t base[0x40];
+    uint8_t ImpactData[0x40];
     ObjectRef target;    // 0x40
     BGSAttackData* spAttackData;        // 0x50
     uint8_t timer[0x20]; // 0x58
@@ -207,7 +207,7 @@ struct HitData
     uint8_t pad68[0x10];
     VATSCommand* spVATSCommand; // +0x78
     uint8_t pad80[0x8];
-    unsigned char m88; // +0x88
+    void* pDamageTypesA; // +0x88
 };
 
 struct Object2
@@ -241,7 +241,7 @@ void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void*);
 
 void HitData_dtor(HitData* apArg1)
 {
-    Object2* sub = (Object2*)&apArg1->m88;
+    Object2* sub = (Object2*)&apArg1->pDamageTypesA;
     if (sub->m0 != 0)
     {
         BGSTypedFormValuePair_Clear(sub);
@@ -280,25 +280,25 @@ namespace ns_HitData_ClearData {
 struct TBO_InstanceData
 {
     virtual void Destroy(uint32_t flags) throw();
-    volatile long refCount;     // 0x08
+    volatile long uiRefCount;     // 0x08
 };
 
 // A temporary holding a counted reference; releases it on destruction.
-struct Handle
+struct BGSObjectInstance
 {
-    ~Handle() throw()
+    ~BGSObjectInstance() throw()
     {
-        TBO_InstanceData* p = object;
-        if (p && _InterlockedDecrement(&p->refCount) == 0)
+        TBO_InstanceData* p = spInstanceData;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             p->Destroy(1);
     }
 
     void* pad00;
-    TBO_InstanceData* object;    // 0x08
+    TBO_InstanceData* spInstanceData;    // 0x08
 };
 
-void BGSObjectInstance_ctor_TESForm(Handle* out, void* a, void* b) throw();
-void BGSObjectInstance_operator_assign(void* out, const Handle& handle) throw();
+void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* out, void* a, void* b) throw();
+void BGSObjectInstance_operator_assign(void* out, const BGSObjectInstance& handle) throw();
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* p) throw();
 void BGSTypedFormValuePair_Clear(void* p) throw();
 
@@ -337,7 +337,7 @@ void HitData::HitData_ClearData()
     pa0 = 0;
     pa8 = 0;
     {
-        Handle h;
+        BGSObjectInstance h;
         BGSObjectInstance_ctor_TESForm(&h, 0, 0);
         BGSObjectInstance_operator_assign(&field58, h);
     }
@@ -365,9 +365,9 @@ namespace ns_HitData_InitializeHitData_BSTSmartPointer {
 struct BSTSmartPointerIntrusiveRefCount {};
 class VATSCommand {
 public:
-    volatile long refCount;
-    uint32_t actionID;
-    uint32_t hTargetRef;
+    volatile long uiRefCount;
+    uint32_t eAction;
+    uint32_t hTarget;
     uint8_t pad[0x121 - 0xc];
     uint8_t flags121;
 };
@@ -376,14 +376,14 @@ template <class T, class Policy> struct BSTSmartPointer { T* pPtr; };
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData() throw() {}
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 template <class T> class BGSObjectInstanceT {
 public:
     ~BGSObjectInstanceT() throw()
     {
         TBO_InstanceData* pending = spInstanceData;
-        if (pending && !_InterlockedDecrement(&pending->refCount))
+        if (pending && !_InterlockedDecrement(&pending->uiRefCount))
             delete pending;
     }
     void* pObject;
@@ -445,10 +445,10 @@ public:
 void HitData::InitializeHitData(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>& aspVATSCommand) throw()
 {
     VATSCommand* command = aspVATSCommand.pPtr;
-    if (!command || !command->hTargetRef)
+    if (!command || !command->hTarget)
         return;
     NiPointer<TESObjectREFR> spref;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&command->hTargetRef, &spref);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&command->hTarget, &spref);
     TESObjectREFR* refr = spref.m_pObject;
     if (!refr)
         return;
@@ -456,7 +456,7 @@ void HitData::InitializeHitData(const BSTSmartPointer<VATSCommand, BSTSmartPoint
     VATSCommand* previous = spVATSCommand.pPtr;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         spVATSCommand.pPtr = incoming;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(previous);
     }
@@ -465,7 +465,7 @@ void HitData::InitializeHitData(const BSTSmartPointer<VATSCommand, BSTSmartPoint
         BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         Actor* target = refr->formType == 0x41 ? (Actor*)refr : 0;
         Actor* player = pPlayer_2;
-        InitializeHitData(player, target, weapon, BGSEquipIndex_DEFAULT, ActionPoints_IsMeleeAttackAction(current->actionID));
+        InitializeHitData(player, target, weapon, BGSEquipIndex_DEFAULT, ActionPoints_IsMeleeAttackAction(current->eAction));
     }
     if (!(aspVATSCommand.pPtr->flags121 & 0x80)) {
         uiFlags &= 0xfffffe07;
@@ -596,8 +596,8 @@ public:
     BSPointerHandle<Actor> hTarget;            // 0x44
     BSPointerHandle<TESObjectREFRBases> hSourceRef;  // 0x48
     BGSAttackData* spAttackData;       // 0x50
-    TESForm* pWeaponObject;      // 0x58
-    TBO_InstanceData* pWeaponData;        // 0x60
+    TESForm* Weapon_pObject;      // 0x58
+    TBO_InstanceData* Weapon_spInstanceData;        // 0x60
     SpellItem* pCriticalEffect;    // 0x68
     SpellItem* pHitEffect;         // 0x70
     VATSCommand* spVATSCommand;      // 0x78
@@ -1003,12 +1003,12 @@ class Actor;
 
 // Object pointer plus a counted owner reference; released by hand.
 struct SharedTarget {
-    void* object;
-    RefCountedObject* owner;
+    void* pObject;
+    RefCountedObject* spInstanceData;
 
     SharedTarget* BGSObjectInstance_ctor(const SharedTarget& other);
     void Release() {
-        RefCountedObject* current = owner;
+        RefCountedObject* current = spInstanceData;
         if (current && _InterlockedDecrement(&current->refCount) == 0)
             delete current;
     }
@@ -1017,7 +1017,7 @@ struct SharedTarget {
 class ObjectHandle {
 public:
     ObjectHandle();
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 extern ObjectHandle BSUntypedPointerHandle_21_5_hNull;
@@ -1206,7 +1206,7 @@ class ActorValueInfo;
 class TESForm {
 public:
     char header[0x1a];
-    unsigned char type;
+    unsigned char cFormType;
 };
 struct DamageType : TESForm {
     char alignment[5];
@@ -1222,7 +1222,7 @@ struct Weapon {
 class TESObjectREFR {
 public:
     char refState[0xe0];
-    TESForm* baseForm;
+    TESForm* data_pObjectReference;
 };
 class BGSDestructibleObjectForm {
 public:
@@ -1235,14 +1235,14 @@ public:
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 class HitData {
     char hitState[0x58];
-    Weapon* weapon;
-    InstanceData* instance;
+    Weapon* Weapon_pObject;
+    InstanceData* Weapon_spInstanceData;
 public:
     void ApplyTypedDamageToDestructibleRef(TESObjectREFR* target, float multiplier);
 };
 void HitData::ApplyTypedDamageToDestructibleRef(TESObjectREFR* apTarget, float afDamageMultiplier) {
-    BGSDestructibleObjectForm* destruction = apTarget ? BGSDestructibleObjectForm::GetDestructionForm(apTarget->baseForm) : 0;
-    InstanceData* data = instance ? instance : weapon ? weapon->methods->GetInstanceData(weapon) : 0;
+    BGSDestructibleObjectForm* destruction = apTarget ? BGSDestructibleObjectForm::GetDestructionForm(apTarget->data_pObjectReference) : 0;
+    InstanceData* data = Weapon_spInstanceData ? Weapon_spInstanceData : Weapon_pObject ? Weapon_pObject->methods->GetInstanceData(Weapon_pObject) : 0;
     if (destruction && data && data->damages) {
         Damages* values = data->damages;
         DamageValue* it = 0;
@@ -1251,7 +1251,7 @@ void HitData::ApplyTypedDamageToDestructibleRef(TESObjectREFR* apTarget, float a
         for (; it != end; ++it) {
             DamageType* type = it->type;
             unsigned value = it->value;
-            if (type && value && type->type == 12)
+            if (type && value && type->cFormType == 12)
                 TaskQueueInterface_pInstance->QueueUpdateDestructibleObject(apTarget, value * afDamageMultiplier, type->resistance, false);
         }
     }
@@ -1289,39 +1289,39 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // A counted pointer.  src: modding community (NiPointer)
-class NiObjectPointer {
+class NiPointer_BGSAttackData {
 public:
-    NiObjectPointer& operator=(const NiObjectPointer& other) {
-        NiRefObject* old = object;
-        NiRefObject* incoming = other.object;
+    NiPointer_BGSAttackData& operator=(const NiPointer_BGSAttackData& other) {
+        NiRefObject* old = m_pObject;
+        NiRefObject* incoming = other.m_pObject;
         if (old != incoming) {
             if (incoming) {
-                _InterlockedIncrement(&incoming->refCount);
+                _InterlockedIncrement(&incoming->m_uiRefCount);
             }
-            object = incoming;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            m_pObject = incoming;
+            if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
                 old->DeleteThis();
             }
         }
         return *this;
     }
 
-    NiRefObject* object;
+    NiRefObject* m_pObject;
 };
 
 struct HitData {
     uint8_t unk00[0x50];
-    NiObjectPointer spAttackData;
+    NiPointer_BGSAttackData spAttackData;
 
-    void HitData_SetAttackData(const NiObjectPointer& incoming);
+    void HitData_SetAttackData(const NiPointer_BGSAttackData& incoming);
 };
 
 // Replaces the slot's object.
-void HitData::HitData_SetAttackData(const NiObjectPointer& arspAttackData) {
+void HitData::HitData_SetAttackData(const NiPointer_BGSAttackData& arspAttackData) {
     spAttackData = arspAttackData;
 }
 }   // namespace ns_HitData_SetAttackData
@@ -1329,7 +1329,7 @@ void HitData::HitData_SetAttackData(const NiObjectPointer& arspAttackData) {
 // @f4 0x140fbfdb0  game/ai/combat/HitData.cpp:1470
 namespace ns_HitData_SetVATSCommand {
 struct Counted {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(Counted* object);  // drops one reference
@@ -1341,7 +1341,7 @@ void HitData_SetVATSCommand(layout::HitData* object, Counted* const* aspVATSComm
     Counted* old = reinterpret_cast<Counted*>(object->spVATSCommand.pPtr);
     if (incoming != old) {
         if (incoming) {
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         }
         object->spVATSCommand.pPtr = reinterpret_cast<VATSCommand*>(incoming);
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(old);
@@ -1435,10 +1435,10 @@ struct HandleRefVtbl
     void (*deleteThis)(void* self);
 };
 
-struct HandleRef
+struct BSHandleRefObject
 {
     HandleRefVtbl* vtable;
-    volatile long count;
+    volatile long m_uiRefCount;
 };
 
 struct ActorMethods
@@ -1451,28 +1451,28 @@ struct Actor
 {
     ActorMethods* vtable;
     char pad0[0x20 - 8];
-    HandleRef handleRef;
+    BSHandleRefObject handleRef;
     char pad1[0x260 - 0x30];
-    unsigned int formFlags;
+    unsigned int pPendingUnregistersA_iAllocSize;
 };
 
 struct TESObjectREFR
 {
     ActorMethods* vtable;
     char pad0[0x20 - 8];
-    HandleRef handleRef;
+    BSHandleRefObject handleRef;
     char pad1[0x260 - 0x30];
     unsigned long long formFlags;
 };
 
 struct ActorRef
 {
-    Actor* ptr;
+    Actor* m_pObject;
 };
 
 struct RefrRef
 {
-    TESObjectREFR* ptr;
+    TESObjectREFR* m_pObject;
 };
 
 class SpellItem;
@@ -1496,7 +1496,7 @@ struct TBO_InstanceDataVtbl
 struct TBO_InstanceData
 {
     TBO_InstanceDataVtbl* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
     char pad0[0x78 - 0x10];
     void* criticalEffect;
     char pad1[0x104 - 0x80];
@@ -1524,11 +1524,11 @@ struct HitData
     BSPHandle hTarget;
     BSPHandle hSourceRef;
     char pad1[0x58 - 0x4c];
-    TESObjectWEAP* pWeapon;
-    TBO_InstanceData* pInstanceData;
+    TESObjectWEAP* Weapon_pObject;
+    TBO_InstanceData* Weapon_spInstanceData;
     void* pCriticalEffect;
     char pad2[0x78 - 0x70];
-    VATSCommand* pVATSCommand;
+    VATSCommand* spVATSCommand;
     char pad3[0x90 - 0x80];
     float fHealthDamage;
     char pad4[0xc0 - 0x94];
@@ -1550,95 +1550,95 @@ float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
     bool bCritical = false;
 
     ActorRef spaggressor;
-    spaggressor.ptr = nullptr;
+    spaggressor.m_pObject = nullptr;
     BSPHandle aggressorHandle;
     aggressorHandle.iBits = hAggressor.iBits;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&aggressorHandle, &spaggressor.ptr);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&aggressorHandle, &spaggressor.m_pObject);
 
     ActorRef sptarget;
-    sptarget.ptr = nullptr;
+    sptarget.m_pObject = nullptr;
     BSPHandle targetHandle;
     targetHandle.iBits = hTarget.iBits;
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&targetHandle, &sptarget.ptr);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&targetHandle, &sptarget.m_pObject);
 
     BGSObjectInstance aggressorInstance;
-    BGSObjectInstance_ctor_TESForm(&aggressorInstance, spaggressor.ptr, nullptr);
+    BGSObjectInstance_ctor_TESForm(&aggressorInstance, spaggressor.m_pObject, nullptr);
     BGSObjectInstance targetInstance;
-    BGSObjectInstance_ctor_TESForm(&targetInstance, sptarget.ptr, nullptr);
+    BGSObjectInstance_ctor_TESForm(&targetInstance, sptarget.m_pObject, nullptr);
 
     if (!(((unsigned char)(uiFlags >> 12) & 1) ||
           ((unsigned char)(uiFlags >> 14) & 1) ||
           ((unsigned char)(uiFlags >> 13) & 1)))
     {
-        float fchance = CombatFormulas_GetCriticalChance(spaggressor.ptr);
-        BGSEntryPoint_HandleEntryPoint(1, spaggressor.ptr, &pWeapon, &targetInstance, &fchance);
-        BGSEntryPoint_HandleEntryPoint(17, sptarget.ptr, &pWeapon, &aggressorInstance, &fchance);
-        if (((unsigned char)(uiFlags >> 18) & 1) && pWeapon != nullptr && pWeapon->type == 9)
-            BGSEntryPoint_HandleEntryPoint(154, spaggressor.ptr, &pWeapon, &fchance);
+        float fchance = CombatFormulas_GetCriticalChance(spaggressor.m_pObject);
+        BGSEntryPoint_HandleEntryPoint(1, spaggressor.m_pObject, &Weapon_pObject, &targetInstance, &fchance);
+        BGSEntryPoint_HandleEntryPoint(17, sptarget.m_pObject, &Weapon_pObject, &aggressorInstance, &fchance);
+        if (((unsigned char)(uiFlags >> 18) & 1) && Weapon_pObject != nullptr && Weapon_pObject->type == 9)
+            BGSEntryPoint_HandleEntryPoint(154, spaggressor.m_pObject, &Weapon_pObject, &fchance);
 
         float chance = fchance * 0.01f;
         bCritical = chance >= BSRandom_Float0To1();
 
         RefrRef spsource;
-        spsource.ptr = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hSourceRef, &spsource.ptr);
-        if (spsource.ptr != nullptr)
+        spsource.m_pObject = nullptr;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hSourceRef, &spsource.m_pObject);
+        if (spsource.m_pObject != nullptr)
         {
-            if (spsource.ptr->vtable->isProjectile(spsource.ptr) != nullptr &&
-                (bCritical || (((unsigned char)(spsource.ptr->formFlags >> 24) & 1) != 0)))
+            if (spsource.m_pObject->vtable->isProjectile(spsource.m_pObject) != nullptr &&
+                (bCritical || (((unsigned char)(spsource.m_pObject->formFlags >> 24) & 1) != 0)))
                 bCritical = true;
-            HandleRef* ref = &spsource.ptr->handleRef;
-            if ((_InterlockedDecrement(&ref->count) & 0x3ff) == 0)
+            BSHandleRefObject* ref = &spsource.m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
                 ref->vtable->deleteThis(ref);
         }
     }
 
-    if (!bCritical && pVATSCommand != nullptr)
-        bCritical = ((unsigned char)(pVATSCommand->criticalAttack >> 1) & 1) != 0;
+    if (!bCritical && spVATSCommand != nullptr)
+        bCritical = ((unsigned char)(spVATSCommand->criticalAttack >> 1) & 1) != 0;
 
     float result = 0.0f;
     if (bCritical)
     {
         uiFlags |= HitData_Flag::HD_CRITICAL;
-        if (pWeapon != nullptr)
+        if (Weapon_pObject != nullptr)
         {
-            float mult = (pInstanceData != nullptr) ? pInstanceData->criticalMultiplier : pWeapon->criticalMultiplier;
+            float mult = (Weapon_spInstanceData != nullptr) ? Weapon_spInstanceData->criticalMultiplier : Weapon_pObject->criticalMultiplier;
             fCriticalDamageMult = mult;
-            BGSEntryPoint_HandleEntryPoint(2, spaggressor.ptr, &pWeapon, &targetInstance, &fCriticalDamageMult);
+            BGSEntryPoint_HandleEntryPoint(2, spaggressor.m_pObject, &Weapon_pObject, &targetInstance, &fCriticalDamageMult);
             result = (fCriticalDamageMult - 1.0f) * fHealthDamage;
-            if (pWeapon->type != 9 || !((unsigned char)(uiFlags >> 18) & 1))
+            if (Weapon_pObject->type != 9 || !((unsigned char)(uiFlags >> 18) & 1))
             {
-                bool significant = (pInstanceData != nullptr)
-                    ? (((pInstanceData->flags >> 8) & 1) != 0)
-                    : (((pWeapon->flags2a8 >> 8) & 1) != 0);
+                bool significant = (Weapon_spInstanceData != nullptr)
+                    ? (((Weapon_spInstanceData->flags >> 8) & 1) != 0)
+                    : (((Weapon_pObject->flags2a8 >> 8) & 1) != 0);
                 if (significant)
                     uiFlags |= HitData_Flag::HD_CRITICAL_ON_DEATH;
                 else
                     uiFlags &= ~HitData_Flag::HD_CRITICAL_ON_DEATH;
-                pCriticalEffect = (pInstanceData != nullptr) ? pInstanceData->criticalEffect : pWeapon->criticalEffect;
+                pCriticalEffect = (Weapon_spInstanceData != nullptr) ? Weapon_spInstanceData->criticalEffect : Weapon_pObject->criticalEffect;
             }
         }
     }
 
     TBO_InstanceData* targetInst = targetInstance.spInstanceData;
-    if (targetInst != nullptr && _InterlockedDecrement(&targetInst->refCount) == 0)
+    if (targetInst != nullptr && _InterlockedDecrement(&targetInst->uiRefCount) == 0)
         targetInst->vtable->destructor(targetInst, 1);
 
     TBO_InstanceData* aggressorInst = aggressorInstance.spInstanceData;
-    if (aggressorInst != nullptr && _InterlockedDecrement(&aggressorInst->refCount) == 0)
+    if (aggressorInst != nullptr && _InterlockedDecrement(&aggressorInst->uiRefCount) == 0)
         aggressorInst->vtable->destructor(aggressorInst, 1);
 
-    if (sptarget.ptr != nullptr)
+    if (sptarget.m_pObject != nullptr)
     {
-        HandleRef* ref = &sptarget.ptr->handleRef;
-        if ((_InterlockedDecrement(&ref->count) & 0x3ff) == 0)
+        BSHandleRefObject* ref = &sptarget.m_pObject->handleRef;
+        if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->vtable->deleteThis(ref);
     }
 
-    if (spaggressor.ptr != nullptr)
+    if (spaggressor.m_pObject != nullptr)
     {
-        HandleRef* ref = &spaggressor.ptr->handleRef;
-        if ((_InterlockedDecrement(&ref->count) & 0x3ff) == 0)
+        BSHandleRefObject* ref = &spaggressor.m_pObject->handleRef;
+        if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ref->vtable->deleteThis(ref);
     }
 
@@ -1689,13 +1689,13 @@ class EffectSetting
 {
 public:
     char pad00[0x70];
-    uint32_t flags;                 // 0x70
+    uint32_t data_iFlags;                 // 0x70
     char pad74[0xd0 - 0x74];
-    int archetype;                  // 0xd0
+    int data_eArchetype;                  // 0xd0
     char padD4[4];
-    ActorValueInfo* primaryAV;      // 0xd8
+    ActorValueInfo* data_pPrimaryAV;      // 0xd8
 
-    bool HasFlag() const { return (flags >> 2) & 1; }
+    bool HasFlag() const { return (data_iFlags >> 2) & 1; }
 };
 
 class EffectItem
@@ -1710,7 +1710,7 @@ public:
 
 struct Lambda
 {
-    float* total;
+    float* fsecondaryDamage;
 
     int operator()(EffectItem* apEffect) const;
 };
@@ -1720,14 +1720,14 @@ int Lambda::operator()(EffectItem* apEffect) const
     if (apEffect)
     {
         EffectSetting* setting = apEffect->pEffectSetting;
-        if (setting->archetype == 0 && setting->HasFlag())
+        if (setting->data_eArchetype == 0 && setting->HasFlag())
         {
-            ActorValueInfo* av = setting->primaryAV;
+            ActorValueInfo* av = setting->data_pPrimaryAV;
             if (av == BSTSingletonImplicit<ActorValue>::QInstance().avA ||
-                (av = apEffect->pEffectSetting->primaryAV) == BSTSingletonImplicit<ActorValue>::QInstance().avB)
+                (av = apEffect->pEffectSetting->data_pPrimaryAV) == BSTSingletonImplicit<ActorValue>::QInstance().avB)
             {
                 int duration = apEffect->GetDuration();
-                float* sum = total;
+                float* sum = fsecondaryDamage;
                 int count = duration > 1 ? duration : 1;
                 *sum += apEffect->GetMagnitude() * (float)count;
             }
@@ -2188,12 +2188,12 @@ template void BGSTypedFormValuePair::ForEachPair<QueueDestructibleDamageFunctor>
 // @f4 0x140fc2c00  shared/formcomponents/TESForm.h:1571
 extern "C" int HitData_lambda_86cde355_operator_call(void* self, void* a, uint32_t b);
 struct Pair {
-    void* first;
-    uint32_t second;
+    void* First;
+    uint32_t Second;
 };
 struct Arr {
-    Pair* data;
-    uint32_t cap;
+    Pair* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk;
     uint32_t size;
 };
@@ -2203,11 +2203,11 @@ void BGSTypedFormValuePair_ForEachPair_lambda_86cde355(void* self, Arr* arr) {
     Pair* begin = 0;
     uint32_t n = arr->size;
     if (n) {
-        begin = arr->data;
+        begin = arr->pBuffer;
         end = begin + n;
     }
     for (Pair* it = begin; it != end; ++it) {
-        if (!HitData_lambda_86cde355_operator_call(self, it->first, it->second)) break;
+        if (!HitData_lambda_86cde355_operator_call(self, it->First, it->Second)) break;
     }
 }
 
@@ -2216,35 +2216,35 @@ namespace ns_HitData_MultLimbDamage {
 
 struct BGSBodyPart
 {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t NodeName, TargetName, HitReactionVariablePrefix, RuntimeHitReactionData_ChainStart, RuntimeHitReactionData_ChainEnd, RuntimeHitReactionData_VariableX, RuntimeHitReactionData_VariableY, RuntimeHitReactionData_VariableZ;
+    uint64_t PartName, GoreObjectName, unk50, ExplosionSpecialDebris_cModel, ExplosionSpecialDebris_pTexturesA, ExplosionSpecialDebris_pMaterialsA, ExplosionSpecialDebris_pAddonsA, unk78;
     float fDamageMult;
-    uint32_t unk84, unk88, unk8c, unk90, unk94, unk98, unk9c;
-    uint64_t unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8;
-    uint64_t unke0, unke8, unkf0, unkf8, unk100, unk108;
+    uint32_t unk84, unk88, unk8c, unk90, unk94, Data_fExplosionGenericDebrisScale, unk9c;
+    uint64_t Data_pDismemberGenericDebris, Data_pDismemberExplosion, unkb0, Data_pOnCrippleGenericDebris, Data_pOnCrippleExplosion, unkc8, unkd0, unkd8;
+    uint64_t unke0, Data_pDismemberImpactDataSet, Data_pExplosionImpactDataSet, Data_pOnCrippleImpactDataSet, Data_pActorValue, Data_pArtObject;
     uint32_t Data_fExplosionSpecialDebrisScale;
     uint8_t Data_cFlags;
-    uint8_t flags115;
+    uint8_t Data_cType;
 };
 
 struct HandleRefObject
 {
     void* vtable;
-    long uiRefCount;
+    long m_uiRefCount;
 };
 
 struct LocalActor
 {
-    uint64_t unk00, unk08, unk10, unk18;
+    uint64_t unk00, SourceFiles, unk10, unk18;
     HandleRefObject refObject;
 };
 
-struct NiPointerActor
+struct BSPointerHandleSmartPointer
 {
-    LocalActor* pObject;
+    LocalActor* m_pObject;
 };
 
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t* a_handle, NiPointerActor* a_pointer);
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t* a_handle, BSPointerHandleSmartPointer* a_pointer);
 BGSBodyPartData* Actor_GetBodyPartData(const LocalActor* a_actor);
 BGSBodyPart* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(const BGSBodyPartData* a_data, uint32_t a_limb);
 
@@ -2257,12 +2257,12 @@ class TESAmmo;
 class HitData
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, ImpactData_spColObj, unk38;
     uint32_t hAggressor;
     uint32_t hTarget;
     uint32_t hSourceRef;
     BGSAttackData* spAttackData;
-    uint64_t Weapon0, Weapon1;
+    uint64_t Weapon_pObject, Weapon_spInstanceData;
     SpellItem* pCriticalEffect;
     SpellItem* pHitEffect;
     VATSCommand* spVATSCommand;
@@ -2292,24 +2292,24 @@ public:
 // src: PC_PDB_2019 0x140fc2d60
 void HitData::MultLimbDamage()
 {
-    NiPointerActor sptarget = { 0 };
+    BSPointerHandleSmartPointer sptarget = { 0 };
     uint32_t handle = hTarget;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &sptarget);
-    NiPointerActor target = sptarget;
-    if (target.pObject)
+    BSPointerHandleSmartPointer target = sptarget;
+    if (target.m_pObject)
     {
         if (eDamageLimb != BGSBodyPartDefs::LIMB_NONE)
         {
-            BGSBodyPartData* data = Actor_GetBodyPartData(target.pObject);
+            BGSBodyPartData* data = Actor_GetBodyPartData(target.m_pObject);
             if (data)
             {
                 BGSBodyPart* part = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(data, eDamageLimb);
                 if (part)
                 {
                     float mult = part->fDamageMult;
-                    if (target.pObject == TESObjectREFR_pPlayerRefr)
+                    if (target.m_pObject == TESObjectREFR_pPlayerRefr)
                     {
-                        if (part->flags115 == 1)
+                        if (part->Data_cType == 1)
                             mult = 1.0f;
                         mult *= fCombatPlayerBodyPartDamageMult_uValue_str;
                     }
@@ -2318,7 +2318,7 @@ void HitData::MultLimbDamage()
                 }
             }
         }
-        HandleRefObject* ref = &target.pObject->refObject;
+        HandleRefObject* ref = &target.m_pObject->refObject;
         reinterpret_cast<BSHandleRefObject*>(ref)->DecRefCount();
     }
 }
@@ -2329,21 +2329,21 @@ extern "C" uint32_t BSRandom_UnsignedInt_uint(uint32_t selector);
 
 // Object holding a table of entries and the run length of each entry.
 struct EntryTable {
-    void* entries[26];       // 0x000
-    uint32_t runs[26];       // 0x0d0
-    uint32_t selector;       // 0x138
-    uint32_t runCount;       // 0x13c
+    void* Results[26];       // 0x000
+    uint32_t Weights[26];       // 0x0d0
+    uint32_t iTotalWeight;       // 0x138
+    uint32_t iNextElement;       // 0x13c
 };
 
 // src: reasoned name - resolves an entry by walking the run-length table.
 void* BSWeightedRandom_BGSBodyPart_26_PickResult(EntryTable* table) {
-    uint32_t selector = table->selector;
+    uint32_t selector = table->iTotalWeight;
     uint32_t irandom = BSRandom_UnsignedInt_uint(selector);
-    uint32_t count = table->runCount;
+    uint32_t count = table->iNextElement;
     for (uint32_t i = 0; i < count; ++i) {
-        uint32_t run = table->runs[i];
+        uint32_t run = table->Weights[i];
         if (irandom < run)
-            return table->entries[i];
+            return table->Results[i];
         irandom -= run;
     }
     return nullptr;

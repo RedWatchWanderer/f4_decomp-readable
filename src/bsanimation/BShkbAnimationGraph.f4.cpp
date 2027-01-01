@@ -337,13 +337,13 @@ public:
     uint8_t unk000[0x1c8];
     hkbCharacter character;
     uint8_t unk1d0[0x188];
-    BSSpinLock swapDataLock;
+    BSSpinLock SwapDataLock;
     uint8_t unk360[0x18];
-    hkbBehaviorGraph* behaviorGraph;
+    hkbBehaviorGraph* sphkbBehaviorGraph;
     uint8_t unk380[0x38];
-    bhkWorld* physicsWorld;
+    bhkWorld* pPhysicsWorld;
     uint8_t unk3c0[0xa];
-    bool queuedRelink;
+    bool bQueuedRelinkGlobalTransitions;
     uint8_t unk3cb[5];
 
     void UpdateHavokState(float afDeltaTime);
@@ -376,18 +376,18 @@ void BShkbAnimationGraph::UpdateHavokState(float afDeltaTime)
 
     hkbContext context(
         &character,
-        physicsWorld ? physicsWorld->spBehaviorInterface : 0,
+        pPhysicsWorld ? pPhysicsWorld->spBehaviorInterface : 0,
         0);
 
     {
-        SpinLockGuard lock(&swapDataLock);
-        behaviorGraph->update(&context, afDeltaTime);
+        SpinLockGuard lock(&SwapDataLock);
+        sphkbBehaviorGraph->update(&context, afDeltaTime);
     }
 
-    if (queuedRelink)
+    if (bQueuedRelinkGlobalTransitions)
     {
         BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton->PerformQueuedGlobalTransitionRelink(*this);
-        queuedRelink = false;
+        bQueuedRelinkGlobalTransitions = false;
     }
 }
 }   // namespace ns_BShkbAnimationGraph_UpdateHavokState
@@ -402,13 +402,13 @@ struct hkbCharacterSetup;
 struct Object6;
 struct Object7;
 
-struct Entry
+struct hkbGeneratorOutput_TrackHeader
 {
     uint8_t pad0[0x2];
-    uint16_t m2;
+    uint16_t m_numData;
     uint8_t pad4[0x4];
-    int m8;
-    uint8_t mc;
+    int m_onFraction;
+    uint8_t m_flags;
 };
 
 struct Object4
@@ -416,34 +416,34 @@ struct Object4
     uint8_t pad0[0x4];
     int m4;
     uint8_t pad8[0x8];
-    Entry m10[1];
+    hkbGeneratorOutput_TrackHeader m10[1];
     uint8_t pad20[0x18];
     int m38;
 };
 
 struct hkbGeneratorOutput
 {
-    Object4* m0;
-    Entry& getTrack(int i) { return m0->m10[i]; }
+    Object4* m_tracks;
+    hkbGeneratorOutput_TrackHeader& getTrack(int i) { return m_tracks->m10[i]; }
 };
 
 class hkbnpPhysicsInterface;
 struct bhkWorld
 {
     uint8_t pad0[0x30];
-    hkbnpPhysicsInterface* m30;
+    hkbnpPhysicsInterface* spBehaviorInterface;
 };
 
 class hkaSkeleton;
 struct hkbCharacterSetup
 {
     uint8_t pad0[0x20];
-    hkaSkeleton* m20;
+    hkaSkeleton* m_animationSkeleton;
 };
 
 struct Object6
 {
-    Object7* m0;
+    Object7* m_tracks;
 };
 
 struct Object7
@@ -479,20 +479,20 @@ struct BShkbAnimationGraph
     uint8_t pad8[0x1c0];
     unsigned char m1c8;
     uint8_t pad1c9[0x2f];
-    Object6* m1f8;
+    Object6* CharacterInstance_m_generatorOutput;
     uint8_t pad200[0x40];
-    hkbCharacterSetup* m240;
+    hkbCharacterSetup* CharacterInstance_m_setup;
     uint8_t pad248[0x58];
     unsigned char m2a0;
     uint8_t pad2a1[0xbf];
     unsigned char m360;
     uint8_t pad361[0x17];
-    hkbBehaviorGraph* m378;
+    hkbBehaviorGraph* sphkbBehaviorGraph;
     uint8_t pad380[0x10];
-    hkbGeneratorOutput* m390;
+    hkbGeneratorOutput* pOutput;
     uint8_t pad398[0x20];
-    bhkWorld* m3b8;
-    unsigned short m3c0;
+    bhkWorld* pPhysicsWorld;
+    unsigned short usNumBones;
 };
 
 void* BShkbAnimationGraph_SyncNonTransControllers(BShkbAnimationGraph*, void*);
@@ -512,29 +512,29 @@ struct hkbContext
 
 void BShkbAnimationGraph::BShkbAnimationGraph_GenerateHavokBones()
 {
-    hkbContext context(&m1c8, m3b8 != 0 ? m3b8->m30 : 0, 0);
-    if (m390 != 0)
+    hkbContext context(&m1c8, pPhysicsWorld != 0 ? pPhysicsWorld->spBehaviorInterface : 0, 0);
+    if (pOutput != 0)
     {
-        hkbGeneratorOutput* value4 = m390;
-        for (int i = 0; i < value4->m0->m4; i++)
+        hkbGeneratorOutput* value4 = pOutput;
+        for (int i = 0; i < value4->m_tracks->m4; i++)
         {
-            value4->getTrack(i).m8 = 0;
-            value4->getTrack(i).mc &= 0xfc;
-            if ((value4->getTrack(i).mc & 0xc) != 0)
+            value4->getTrack(i).m_onFraction = 0;
+            value4->getTrack(i).m_flags &= 0xfc;
+            if ((value4->getTrack(i).m_flags & 0xc) != 0)
             {
-                value4->getTrack(i).m2 = 0;
+                value4->getTrack(i).m_numData = 0;
             }
         }
-        SetNumData(m390, m3c0, m240->m20);
-        hkbBehaviorGraph_generate_bool(m378, &context, m390, 0, 0.0f, 0);
+        SetNumData(pOutput, usNumBones, CharacterInstance_m_setup->m_animationSkeleton);
+        hkbBehaviorGraph_generate_bool(sphkbBehaviorGraph, &context, pOutput, 0, 0.0f, 0);
     }
-    m390->m0->m38 = 0x3f800000;
-    BShkbAnimationGraph_SyncNonTransControllers(this, m390);
-    BShkbAnimationGraph_InterpPose(this, m3c0, 0);
+    pOutput->m_tracks->m38 = 0x3f800000;
+    BShkbAnimationGraph_SyncNonTransControllers(this, pOutput);
+    BShkbAnimationGraph_InterpPose(this, usNumBones, 0);
     unsigned char result6 = vf19();
-    if (result6 == 0 && m3c0 != 0)
+    if (result6 == 0 && usNumBones != 0)
     {
-        BShkbUtils_SyncSceneGraphs((uint8_t*)m1f8->m0 + m1f8->m0->m34, &m2a0, m3c0, &m360);
+        BShkbUtils_SyncSceneGraphs((uint8_t*)CharacterInstance_m_generatorOutput->m_tracks + CharacterInstance_m_generatorOutput->m_tracks->m34, &m2a0, usNumBones, &m360);
     }
 }
 }   // namespace ns_BShkbAnimationGraph_GenerateHavokBones
@@ -653,9 +653,9 @@ class hkbEventQueue;
 class hkbProjectAssetManager;
 class hkbCharacter : public hkReferencedObject {
 public:
-    void* m_nearbyCharactersData;
-    int m_nearbyCharactersSize;
-    int m_nearbyCharactersCapacity;
+    void* m_nearbyCharacters_m_data;
+    int m_nearbyCharacters_m_size;
+    int m_nearbyCharacters_m_capacityAndFlags;
     uint64_t m_userData;
     int16_t m_currentLod;
     int16_t m_numTracksInLod;
@@ -674,9 +674,9 @@ public:
     hkReferencedObject* m_animationBindingSet;
     hkbSpatialQueryInterface* m_spatialQueryInterface;
     hkbWorld* m_world;
-    void* m_boneAttachmentsData;
-    int m_boneAttachmentsSize;
-    int m_boneAttachmentsCapacity;
+    void* m_boneAttachments_m_data;
+    int m_boneAttachments_m_size;
+    int m_boneAttachments_m_capacityAndFlags;
     hkbEventQueue* m_eventQueue;
     void* m_characterLuaState;
     hkbProjectAssetManager* m_assetManager;
@@ -812,15 +812,15 @@ void hkMemoryRouter_easyFree(hkMemoryAllocator* allocator, void* p);
 
 struct OutputSetup
 {
-    OutputSetup() : unk00(1), unk04(0), unk08(0), unk10(0), unk14(0x15), unk28(0) {}
+    OutputSetup() : m_numBones(1), m_numRagdollBones(0), unk08(0), m_numFloatSlots(0), m_numTracks(0x15), m_enabledTracks_m_storage_m_numBits(0) {}
 
-    int unk00;
-    int unk04;
+    int m_numBones;
+    int m_numRagdollBones;
     void* unk08;
-    int unk10;
-    int unk14;
-    hkArray<int> unk18;
-    int unk28;
+    int m_numFloatSlots;
+    int m_numTracks;
+    hkArray<int> m_enabledTracks_m_storage_m_words;
+    int m_enabledTracks_m_storage_m_numBits;
 };
 
 struct hkbGeneratorOutput
@@ -829,7 +829,7 @@ struct hkbGeneratorOutput
     {
         if (m_deleteTracks)
         {
-            void* block = data;
+            void* block = m_tracks;
             hkMemoryRouter_easyFree(getHeap(), block);
         }
     }
@@ -839,7 +839,7 @@ struct hkbGeneratorOutput
         getHeap()->blockFree(p, sizeof(hkbGeneratorOutput));
     }
 
-    void* data;
+    void* m_tracks;
     bool m_deleteTracks;
 };
 
@@ -849,35 +849,35 @@ struct hkaSkeleton
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
     uint64_t m_parentIndices_m_data;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_bones_m_data;
     uint64_t unk30;
     uint64_t m_referencePose_m_data;
     uint64_t unk40;
     uint64_t m_referenceFloats_m_data;
     uint64_t unk50;
     uint64_t m_floatSlots_m_data;
-    int unk60;
+    int m_floatSlots_m_size;
 };
 
 struct hkbCharacterSetup
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_retargetingSkeletonMappers_m_data;
     uint64_t unk18;
-    hkaSkeleton* unk20;
+    hkaSkeleton* m_animationSkeleton;
 };
 
 struct hkbCharacter
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
     uint64_t m_generatorOutput;
     uint64_t m_name;
@@ -885,10 +885,10 @@ struct hkbCharacter
     uint64_t m_ragdollInterface;
     uint64_t m_characterControllerDriver;
     uint64_t m_footIkDriver;
-    uint64_t unk60;
+    uint64_t m_handIkDriver;
     uint64_t m_dockingDriver;
     uint64_t m_aiControlDriver;
-    hkbCharacterSetup* unk78;
+    hkbCharacterSetup* m_setup;
 };
 
 void hkbCharacter_getOutputSetupInternal(hkbCharacter* entity, OutputSetup* cinfo);
@@ -996,33 +996,33 @@ struct BShkbAnimationGraph
     uint64_t sphkbBehaviorGraph;
     uint64_t uiHolderID;
     uint64_t spSkeletonRoot;
-    hkbGeneratorOutput* unk390;
-    hkbGeneratorOutput* unk398;
+    hkbGeneratorOutput* pOutput;
+    hkbGeneratorOutput* pLastOutput;
 
     void BShkbAnimationGraph_SetupGeneratorOutputs();
 };
 
 void BShkbAnimationGraph::BShkbAnimationGraph_SetupGeneratorOutputs()
 {
-    delete unk390;
-    delete unk398;
+    delete pOutput;
+    delete pLastOutput;
 
     OutputSetup setup;
     hkbCharacter_getOutputSetupInternal(&unk1c8, &setup);
-    setup.unk10 = unk1c8.unk78->unk20->unk60;
+    setup.m_numFloatSlots = unk1c8.m_setup->m_animationSkeleton->m_floatSlots_m_size;
 
     void* memory = getHeap()->blockAlloc(sizeof(hkbGeneratorOutput));
-    unk390 = memory ? hkbGeneratorOutput_ctor_OutputSetup(memory, &setup) : 0;
+    pOutput = memory ? hkbGeneratorOutput_ctor_OutputSetup(memory, &setup) : 0;
     memory = getHeap()->blockAlloc(sizeof(hkbGeneratorOutput));
-    unk398 = memory ? hkbGeneratorOutput_ctor_OutputSetup(memory, &setup) : 0;
+    pLastOutput = memory ? hkbGeneratorOutput_ctor_OutputSetup(memory, &setup) : 0;
 
-    if (unk390)
+    if (pOutput)
     {
-        SetNumData(unk390, 0, unk1c8.unk78->unk20);
+        SetNumData(pOutput, 0, unk1c8.m_setup->m_animationSkeleton);
     }
-    if (unk398)
+    if (pLastOutput)
     {
-        SetNumData(unk398, 0, unk1c8.unk78->unk20);
+        SetNumData(pLastOutput, 0, unk1c8.m_setup->m_animationSkeleton);
     }
     hkbCharacter_allocateOutput(&unk1c8);
 }
@@ -1051,7 +1051,7 @@ public:
 class hkbBehaviorGraph {
 public:
     char pad[0x30];
-    unsigned __int64 m_uniqueIdForBS;
+    unsigned __int64 m_userData;
 };
 
 class hkbStateMachine {
@@ -1071,18 +1071,18 @@ public:
 template <unsigned int N>
 class BSStaticStringT {
 public:
-    BSStaticStringT() : pString(0), uiLength(0), uiMaxLength(0) {}
+    BSStaticStringT() : pString(0), sLen(0), sMaxLen(0) {}
     const char* c_str() const { return pString ? pString : ""; }
     unsigned int length() const
     {
-        if (uiLength == 0xFFFF)
+        if (sLen == 0xFFFF)
             return (unsigned int)strlen(pString);
-        return uiLength;
+        return sLen;
     }
-    char cBuffer[N];
+    char pMemberString[N];
     const char* pString;
-    unsigned short uiLength;
-    unsigned short uiMaxLength;
+    unsigned short sLen;
+    unsigned short sMaxLen;
 };
 
 class BShkbAnimationGraph;
@@ -1155,7 +1155,7 @@ public:
     char pad[0x328];
     BSTArray<PushedSpeedContourInfo, BSTSmallArrayHeapAllocator<24> > SpeedContourQueueA;
     char pad2[0x370 - 0x350];
-    ProjectDBData* pExt;
+    ProjectDBData* pProjectDBData;
 };
 
 bool BShkbAnimationGraph::RemoveStateMachineFromContourQueue(const hkbContext& arContextC, const hkbStateMachine& arStateMachineC, PushedSpeedContourInfo& arContourInfo)
@@ -1165,10 +1165,10 @@ bool BShkbAnimationGraph::RemoveStateMachineFromContourQueue(const hkbContext& a
     BSStaticStringT<260> behaviorPrependedName;
     BShkbUtils::CreateBehaviorPrependedName(arContextC.m_behavior, arStateMachineC.m_name, behaviorPrependedName);
     if (behaviorPrependedName.length()) {
-        identifier = pExt ? pExt->Identifier : EmptyIdentifierSC_BShkbAnimationGraph;
+        identifier = pProjectDBData ? pProjectDBData->Identifier : EmptyIdentifierSC_BShkbAnimationGraph;
         hkbBehaviorGraph* pBehavior = arContextC.m_behavior;
         if (pBehavior != (arContextC.m_rootBehavior ? arContextC.m_rootBehavior : arContextC.m_character->m_behaviorGraph) && pBehavior)
-            BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton->GetSubGraphID(*this, pBehavior->m_uniqueIdForBS, identifier);
+            BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton->GetSubGraphID(*this, pBehavior->m_userData, identifier);
         if (identifier.uiID) {
             arContourInfo.Identifier = identifier;
             arContourInfo.BehaviorPrependedStateMachineName = behaviorPrependedName.c_str();
@@ -1267,7 +1267,7 @@ class bhkWorld
 {
 public:
     std::aligned_storage<0x30, 8>::type unk000;
-    hkbPhysicsInterface* pBehaviorPhysicsInterface;     // 0x30
+    hkbPhysicsInterface* spBehaviorInterface;     // 0x30
 };
 
 class BShkbAnimationGraph;
@@ -1341,7 +1341,7 @@ bool BShkbAnimationGraph::ActivateImpl()
     if (sphkbBehaviorGraph.val() && !sphkbBehaviorGraph.val()->m_isActive)
     {
         bIsInActivate = true;
-        hkbContext context(&CharacterInstance, pPhysicsWorld ? pPhysicsWorld->pBehaviorPhysicsInterface : 0, 0);
+        hkbContext context(&CharacterInstance, pPhysicsWorld ? pPhysicsWorld->spBehaviorInterface : 0, 0);
         sphkbBehaviorGraph.val()->activate(context);
         bIsInActivate = false;
         if (pSwapData)
@@ -1410,9 +1410,9 @@ struct ScatterTable {
 namespace BShkbHkxDB {
 struct ProjectDBData {
     char pad00[0xa8];
-    ScatterTable EventIDMap;
+    ScatterTable mNameToEventID;
     char padd8[0x150 - 0xd8];
-    void *pCharacterData;
+    void *phkbProjectData;
 };
 }
 
@@ -1425,9 +1425,9 @@ class hkbContext {
 public:
     void *contextState[8];
     hkBool m_eventTriggeredTransition;
-    void *nodeIdToInternalState;
-    hkbPhysicsInterface* physics;
-    hkbAttachmentManager* attachments;
+    void *m_nodeIdToInternalState;
+    hkbPhysicsInterface* m_physicsInterface;
+    hkbAttachmentManager* m_attachmentManager;
     hkbContext(hkbCharacter *, hkbPhysicsInterface *, hkbAttachmentManager *) throw();
     ~hkbContext() throw();
 };
@@ -1492,9 +1492,9 @@ bool BShkbAnimationGraph::ReceiveRequestImpl(const BSFixedString &arRequest, BSS
     bool bHandled = false;
     MemoryContext memoryContext(0x73);
     if (sphkbBehaviorGraph && sphkbBehaviorGraph->m_isActive && !bQueuedRelinkGlobalTransitions) {
-        if (pProjectDBData->pCharacterData) {
+        if (pProjectDBData->phkbProjectData) {
             int iEventID;
-            if (pProjectDBData->EventIDMap.find(arRequest, iEventID)) {
+            if (pProjectDBData->mNameToEventID.find(arRequest, iEventID)) {
                 hkbContext context(reinterpret_cast<hkbCharacter *>(CharacterInstance),
                                    pPhysicsWorld ? pPhysicsWorld->spBehaviorInterface : 0, 0);
                 {
@@ -2499,7 +2499,7 @@ extern void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier*);   
 struct SubgraphIdentifier
 {
     SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
-    void* p;
+    void* ulIdentifier;
 };
 
 class IAnimationStreamRead
@@ -2551,11 +2551,11 @@ public:
 class hkbEventQueue
 {
 public:
-    hkbEvent* data;
-    int capacity;
-    int head;
-    int tail;
-    int count;
+    hkbEvent* m_queue_m_data;
+    int m_queue_m_capacity;
+    int m_queue_m_head;
+    int m_queue_m_tail;
+    int m_queue_m_elementsInUse;
     void enqueueAll(hkbEventQueue&);          // 0x141889cf0
     inline ~hkbEventQueue();
 };
@@ -2639,15 +2639,15 @@ class NiPoint3;
 class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData
 {
-    BSAnimationUpdateData() : fDeltaTime(0.0f), p8(0), p10(0), s18(0), b1a(0), b1b(1), b1c(1), b1d(1) {}
+    BSAnimationUpdateData() : fDeltaTime(0.0f), pOptionalEyePosition(0), pUpdateFunctor(0), usMinUpdateBones(0), bForceUpdate(0), bCanInterpolate(1), bVisible(1), bEnableFootIK(1) {}
     float fDeltaTime;
-    NiPoint3* p8;
-    IPostAnimationChannelUpdateFunctor* p10;
-    unsigned short s18;
-    unsigned char b1a;
-    unsigned char b1b;
-    unsigned char b1c;
-    unsigned char b1d;
+    NiPoint3* pOptionalEyePosition;
+    IPostAnimationChannelUpdateFunctor* pUpdateFunctor;
+    unsigned short usMinUpdateBones;
+    unsigned char bForceUpdate;
+    unsigned char bCanInterpolate;
+    unsigned char bVisible;
+    unsigned char bEnableFootIK;
 };
 
 struct NoOpPreviousValueFunctor
@@ -2733,37 +2733,37 @@ namespace BShkbUtils
 
     struct SavedLayerData
     {
-        BSFixedString sName;
-        float fWeight;
-        unsigned char bFlag;
+        BSFixedString LayersGeneratorName;
+        float OnFraction;
+        unsigned char FadingState;
 
-        SavedLayerData() : fWeight(0.0f), bFlag(0) {}
+        SavedLayerData() : OnFraction(0.0f), FadingState(0) {}
     };
 
     struct SavedLayerGeneratorData
     {
-        unsigned int u1;
-        unsigned int u2;
+        unsigned int LayerStartIndex;
+        unsigned int NumberOfLayers;
     };
 
     struct SavedManualSelectorGeneratorData
     {
-        BSFixedString s0;
-        short s1;
-        short s2;
-        short s3;
+        BSFixedString CurrentGeneratorName;
+        short CurrentGeneratorIndex;
+        short ActiveTransitionInfoArrayIndex;
+        short NumActiveTransitions;
 
-        SavedManualSelectorGeneratorData() : s1(-1), s2(0), s3(0) {}
+        SavedManualSelectorGeneratorData() : CurrentGeneratorIndex(-1), ActiveTransitionInfoArrayIndex(0), NumActiveTransitions(0) {}
     };
 
     struct SavedPoseMatchingGenData
     {
-        int i1;
-        int i2;
-        float f0;
-        float f1;
-        unsigned __int16 u;
-        unsigned char b;
+        int iCurrentMatch;
+        int iBestMatch;
+        float fTimeSinceBetterMatch;
+        float fError;
+        unsigned __int16 sMode;
+        unsigned char bResetCurrentMatchLocalTime;
     };
 
     struct SavedLookAtModifierBoneData
@@ -2780,38 +2780,38 @@ namespace BShkbUtils
 
     struct SavedHavokQsTransformData
     {
-        float v[12];
+        float TransformData[12];
     };
 
     struct SavedTweenerModifierData
     {
-        SavedHavokQsTransformData currentTransform;
-        SavedHavokQsTransformData startTransform;
-        float f0;
-        float f1;
+        SavedHavokQsTransformData CurrentTransform;
+        SavedHavokQsTransformData StartTransform;
+        float fDuration;
+        float fTime;
     };
 
     struct SavedSyncClipGenData
     {
-        SavedHavokQsTransformData t0;
-        SavedHavokQsTransformData t1;
-        SavedHavokQsTransformData t2;
-        float f0;
-        unsigned char b0;
-        unsigned char b1;
+        SavedHavokQsTransformData StartWS;
+        SavedHavokQsTransformData StartMS;
+        SavedHavokQsTransformData EndWS;
+        float fCurrentLerp;
+        unsigned char bLeadChar;
+        unsigned char bAtMark;
     };
 
     struct SavedDirectAtModifierData
     {
-        unsigned char b0;
-        float f1;
-        float f2;
-        unsigned char b3;
-        float f4;
-        SavedHavokQsTransformData t0;
-        SavedHavokQsTransformData t1;
-        SavedHavokVectorData v0;
-        unsigned char b5;
+        unsigned char bFirstModify;
+        float fHeadingOffset;
+        float fPitchOffset;
+        unsigned char bUseSourceBonePoseCapture;
+        float fSourceBonePoseGain;
+        SavedHavokQsTransformData SourceBonePoseCapture;
+        SavedHavokQsTransformData SourceBonePose;
+        SavedHavokVectorData SourceBoneDirWS;
+        unsigned char SnapToTarget;
     };
 
     struct DataToLoad
@@ -2846,49 +2846,49 @@ public:
     void* vftable;
     void* pad08;
     int* pData;
-    int iCount;
-    __m128* pQuadValues;
+    int m_wordVariableValues_m_size;
+    __m128* m_quadVariableValues_m_data;
 };
 
-struct BSTMapEntry
+struct BSTScatterTableEntry_BSFixedString_int
 {
-    BSStringPool::Entry* key;
-    int value;
-    BSTMapEntry* pNext;
+    BSStringPool::Entry* Key;
+    int Value;
+    BSTScatterTableEntry_BSFixedString_int* pNext;
 };
 
-struct BSTMapTable
+struct BSTHashMap_BSFixedString_int_BSTDefaultScatterTable
 {
     unsigned char pad00[0x0c];
     unsigned int bucketCount;
     unsigned char pad10[0x08];
-    BSTMapEntry* pEnd;
+    BSTScatterTableEntry_BSFixedString_int* pTerminator;
     unsigned char pad20[0x08];
-    BSTMapEntry* pEntries;
+    BSTScatterTableEntry_BSFixedString_int* pEntries;
 
     bool GetAt(const BSFixedString& key, int& outVal) const
     {
         unsigned uiCRC = HashKey(key);
-        BSTMapEntry* pFound = nullptr;
+        BSTScatterTableEntry_BSFixedString_int* pFound = nullptr;
         if (pEntries)
         {
-            BSTMapEntry* pEnt = pEntries + (uiCRC & (bucketCount - 1));
+            BSTScatterTableEntry_BSFixedString_int* pEnt = pEntries + (uiCRC & (bucketCount - 1));
             if (pEnt && pEnt->pNext)
             {
                 do
                 {
-                    if (pEnt->key == key.pData)
+                    if (pEnt->Key == key.pData)
                     {
                         pFound = pEnt;
                         break;
                     }
                     pEnt = pEnt->pNext;
-                } while (pEnt && pEnt != pEnd);
+                } while (pEnt && pEnt != pTerminator);
             }
         }
         bool bFound = (pFound != nullptr);
         if (bFound)
-            outVal = pFound->value;
+            outVal = pFound->Value;
         return bFound;
     }
 };
@@ -2896,8 +2896,8 @@ struct BSTMapTable
 struct ProjectDBData
 {
     unsigned char pad00[0x78];
-    BSTMapTable mNameToVariableID;
-    BSTMapTable mNameToEventID;
+    BSTHashMap_BSFixedString_int_BSTDefaultScatterTable mNameToVariableID;
+    BSTHashMap_BSFixedString_int_BSTDefaultScatterTable mNameToEventID;
 };
 
 struct ScrapTable
@@ -3131,15 +3131,15 @@ namespace BShkbUtils
 {
     struct SavedLookAtModifierData
     {
-        unsigned char b0;
-        unsigned char b1;
-        unsigned char b2;
-        float weight;
-        unsigned char reuseTarget;
-        LoadedRecords<SavedLookAtModifierBoneData> eyeBones;
-        LoadedRecords<SavedLookAtModifierBoneData> bones;
+        unsigned char bPrevLookAtTarget;
+        unsigned char bTargetOutsideLimitsPrev;
+        unsigned char bUseCustomRefPose;
+        float fRefPoseGain;
+        unsigned char bSnapToTarget;
+        LoadedRecords<SavedLookAtModifierBoneData> bonesA;
+        LoadedRecords<SavedLookAtModifierBoneData> eyeBonesA;
 
-        SavedLookAtModifierData() : b0(0), b1(0), b2(0), weight(0.0f), reuseTarget(0) {}
+        SavedLookAtModifierData() : bPrevLookAtTarget(0), bTargetOutsideLimitsPrev(0), bUseCustomRefPose(0), fRefPoseGain(0.0f), bSnapToTarget(0) {}
     };
 }
 
@@ -3221,10 +3221,10 @@ inline void materializeEmptyTable(ScrapTable& t, const void* sentinel)
 
 inline hkbEventQueue::~hkbEventQueue()
 {
-    int cap = capacity;
+    int cap = m_queue_m_capacity;
     if (cap)
     {
-        hkbEvent* p = data;
+        hkbEvent* p = m_queue_m_data;
         hkMemoryRouter::getInstance().heap().blockFree(p, cap * static_cast<int>(sizeof(hkbEvent)));
     }
 }
@@ -3238,7 +3238,7 @@ struct Tracks
 class hkbGeneratorOutput
 {
 public:
-    Tracks* pTracks;
+    Tracks* m_tracks;
 };
 
 // src: PC_PDB_2019 0x141741fb0
@@ -3286,7 +3286,7 @@ public:
     unsigned char m_unknown3c0[0x3c3 - 0x3c0];
     bool bIsInLoad;
 
-    const BSTMapTable* GetEventMap() const
+    const BSTHashMap_BSFixedString_int_BSTDefaultScatterTable* GetEventMap() const
     {
         return pProjectDBData ? &pProjectDBData->mNameToEventID : nullptr;
     }
@@ -3300,7 +3300,7 @@ private:
 
 inline void ResetWorldFromModel(hkbGeneratorOutput* apOutput)
 {
-    Tracks* pBlock = apOutput->pTracks;
+    Tracks* pBlock = apOutput->m_tracks;
     hkQsTransform* pWorld = reinterpret_cast<hkQsTransform*>(reinterpret_cast<char*>(pBlock) + pBlock->transformOffset);
     pWorld->setIdentity();
 }
@@ -3490,13 +3490,13 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             const hkbVariableValueSet* rinitialValues = pGraph->m_data->m_variableInitialValues;
             if (rinitialValues)
             {
-                for (int i = 0; i < rinitialValues->iCount; ++i)
+                for (int i = 0; i < rinitialValues->m_wordVariableValues_m_size; ++i)
                 {
                     const hkInt8 type = graphData->m_variableInfos[i].m_type;
                     if (type < static_cast<hkInt8>(hkbBehaviorGraphData::VARIABLE_TYPE_POINTER))
                         current->pData[i] = rinitialValues->pData[i];
                     else if (type > static_cast<hkInt8>(hkbBehaviorGraphData::VARIABLE_TYPE_POINTER))
-                        current->pQuadValues[current->pData[i]] = rinitialValues->pQuadValues[rinitialValues->pData[i]];
+                        current->m_quadVariableValues_m_data[current->pData[i]] = rinitialValues->m_quadVariableValues_m_data[rinitialValues->pData[i]];
                 }
             }
         }
@@ -3518,7 +3518,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
                 int iVarIdx;
                 if (pProjectDBData->mNameToVariableID.GetAt(loadedVarName, iVarIdx))
                 {
-                    if (iVarIdx >= 0 && iVarIdx < pVarSet->iCount)
+                    if (iVarIdx >= 0 && iVarIdx < pVarSet->m_wordVariableValues_m_size)
                         pVarSet->pData[iVarIdx] = val;
                 }
             }
@@ -3532,7 +3532,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             {
                 int iVarIdx;
                 if (pProjectDBData->mNameToVariableID.GetAt(loadedVarName, iVarIdx))
-                    pVarSet->pQuadValues[pVarSet->pData[iVarIdx]] = _mm_load_ps(vecRead.v);
+                    pVarSet->m_quadVariableValues_m_data[pVarSet->pData[iVarIdx]] = _mm_load_ps(vecRead.v);
             }
         }
         arReadFrom.ReadString(loadedVarName);
@@ -3611,31 +3611,31 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             arReadFrom.ReadString(readLAMName);
             SavedLookAtModifierData loadedLookAtModifierData;
             SavedLookAtModifierData testData;
-            arReadFrom.ReadFlag(loadedLookAtModifierData.b0);
-            arReadFrom.ReadFlag(loadedLookAtModifierData.b1);
-            arReadFrom.ReadFlag(loadedLookAtModifierData.b2);
-            arReadFrom.ReadFloat(loadedLookAtModifierData.weight);
-            arReadFrom.ReadFlag(loadedLookAtModifierData.reuseTarget);
+            arReadFrom.ReadFlag(loadedLookAtModifierData.bPrevLookAtTarget);
+            arReadFrom.ReadFlag(loadedLookAtModifierData.bTargetOutsideLimitsPrev);
+            arReadFrom.ReadFlag(loadedLookAtModifierData.bUseCustomRefPose);
+            arReadFrom.ReadFloat(loadedLookAtModifierData.fRefPoseGain);
+            arReadFrom.ReadFlag(loadedLookAtModifierData.bSnapToTarget);
             unsigned uinumBones = 0;
             unsigned uinumEyeBones = 0;
             arReadFrom.ReadCount(uinumBones);
             arReadFrom.ReadCount(uinumEyeBones);
-            BSTArray_SetSize_BShkbUtils(&loadedLookAtModifierData.eyeBones, uinumBones);
+            BSTArray_SetSize_BShkbUtils(&loadedLookAtModifierData.bonesA, uinumBones);
             for (unsigned uj = 0; uj < uinumBones; ++uj)
-                ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.eyeBones.data) + uj);
-            BSTArray_SetSize_BShkbUtils(&loadedLookAtModifierData.bones, uinumEyeBones);
+                ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.bonesA.data) + uj);
+            BSTArray_SetSize_BShkbUtils(&loadedLookAtModifierData.eyeBonesA, uinumEyeBones);
             for (unsigned uj = 0; uj < uinumEyeBones; ++uj)
-                ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.bones.data) + uj);
+                ReadSavedLookAtModifierBoneData(&arReadFrom, static_cast<SavedLookAtModifierBoneData*>(loadedLookAtModifierData.eyeBonesA.data) + uj);
             BSTLAMEntry* pPrev = FindScrapEntry<BSTLAMEntry>(lookAtModifierData.t, readLAMName);
             if (pPrev)
             {
-                testData.b0 = pPrev->value.b0;
-                testData.b1 = pPrev->value.b1;
-                testData.b2 = pPrev->value.b2;
-                testData.weight = pPrev->value.weight;
-                testData.reuseTarget = pPrev->value.reuseTarget;
-                BSTArray_CopyTo_BShkbUtils(&pPrev->value.eyeBones, &testData.eyeBones);
-                BSTArray_CopyTo_BShkbUtils(&pPrev->value.bones, &testData.bones);
+                testData.bPrevLookAtTarget = pPrev->value.bPrevLookAtTarget;
+                testData.bTargetOutsideLimitsPrev = pPrev->value.bTargetOutsideLimitsPrev;
+                testData.bUseCustomRefPose = pPrev->value.bUseCustomRefPose;
+                testData.fRefPoseGain = pPrev->value.fRefPoseGain;
+                testData.bSnapToTarget = pPrev->value.bSnapToTarget;
+                BSTArray_CopyTo_BShkbUtils(&pPrev->value.bonesA, &testData.bonesA);
+                BSTArray_CopyTo_BShkbUtils(&pPrev->value.eyeBonesA, &testData.eyeBonesA);
             }
             unsigned uiCRC2 = HashKey(readLAMName);
             NoOpPreviousValueFunctor noOp;
@@ -3653,8 +3653,8 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     arReadFrom.ReadCount(uinumTwMInfos);
     {
         SavedTweenerModifierData loadedTweenerModifierData;
-        loadedTweenerModifierData.f0 = 0.0f;
-        loadedTweenerModifierData.f1 = 0.0f;
+        loadedTweenerModifierData.fDuration = 0.0f;
+        loadedTweenerModifierData.fTime = 0.0f;
         for (unsigned i = 0; i < uinumTwMInfos; ++i)
         {
             BSFixedString readTwMName;
@@ -3664,12 +3664,12 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
                 arReadFrom.ReadTransform(&currentTransform);
             else
                 currentTransform.setIdentity();
-            memcpy_s(&loadedTweenerModifierData.currentTransform, sizeof(SavedHavokQsTransformData), &currentTransform, sizeof(hkQsTransform));
+            memcpy_s(&loadedTweenerModifierData.CurrentTransform, sizeof(SavedHavokQsTransformData), &currentTransform, sizeof(hkQsTransform));
             hkQsTransform startTransform;
             arReadFrom.ReadTransform(&startTransform);
-            memcpy_s(&loadedTweenerModifierData.startTransform, sizeof(SavedHavokQsTransformData), &startTransform, sizeof(hkQsTransform));
-            arReadFrom.ReadFloat(loadedTweenerModifierData.f0);
-            arReadFrom.ReadFloat(loadedTweenerModifierData.f1);
+            memcpy_s(&loadedTweenerModifierData.StartTransform, sizeof(SavedHavokQsTransformData), &startTransform, sizeof(hkQsTransform));
+            arReadFrom.ReadFloat(loadedTweenerModifierData.fDuration);
+            arReadFrom.ReadFloat(loadedTweenerModifierData.fTime);
             unsigned uiCRC1 = HashKey(readTwMName);
             SavedTweenerModifierData testData;
             BSTScatterTableKernel_GetAt_SavedTweenerModifierData(&tweenerModifierData.t, tweenerModifierData.entries(), uiCRC1, &readTwMName, &testData);
@@ -3687,23 +3687,23 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     arReadFrom.ReadCount(uinumSyncClipInfos);
     {
         SavedSyncClipGenData loadedSyncClipGenData;
-        loadedSyncClipGenData.f0 = 0.0f;
-        loadedSyncClipGenData.b0 = 0;
-        loadedSyncClipGenData.b1 = 0;
+        loadedSyncClipGenData.fCurrentLerp = 0.0f;
+        loadedSyncClipGenData.bLeadChar = 0;
+        loadedSyncClipGenData.bAtMark = 0;
         for (unsigned i = 0; i < uinumSyncClipInfos; ++i)
         {
             BSFixedString readSyncClipGenName;
             arReadFrom.ReadString(readSyncClipGenName);
             hkQsTransform tempTransf;
             arReadFrom.ReadTransform(&tempTransf);
-            memcpy_s(&loadedSyncClipGenData.t0, sizeof(SavedHavokQsTransformData), &tempTransf, sizeof(SavedHavokQsTransformData));
+            memcpy_s(&loadedSyncClipGenData.StartWS, sizeof(SavedHavokQsTransformData), &tempTransf, sizeof(SavedHavokQsTransformData));
             arReadFrom.ReadTransform(&tempTransf);
-            memcpy_s(&loadedSyncClipGenData.t1, sizeof(SavedHavokQsTransformData), &tempTransf, sizeof(SavedHavokQsTransformData));
+            memcpy_s(&loadedSyncClipGenData.StartMS, sizeof(SavedHavokQsTransformData), &tempTransf, sizeof(SavedHavokQsTransformData));
             arReadFrom.ReadTransform(&tempTransf);
-            memcpy_s(&loadedSyncClipGenData.t2, sizeof(SavedHavokQsTransformData), &tempTransf, sizeof(SavedHavokQsTransformData));
-            arReadFrom.ReadFloat(loadedSyncClipGenData.f0);
-            arReadFrom.ReadFlag(loadedSyncClipGenData.b0);
-            arReadFrom.ReadFlag(loadedSyncClipGenData.b1);
+            memcpy_s(&loadedSyncClipGenData.EndWS, sizeof(SavedHavokQsTransformData), &tempTransf, sizeof(SavedHavokQsTransformData));
+            arReadFrom.ReadFloat(loadedSyncClipGenData.fCurrentLerp);
+            arReadFrom.ReadFlag(loadedSyncClipGenData.bLeadChar);
+            arReadFrom.ReadFlag(loadedSyncClipGenData.bAtMark);
             unsigned uiCRC1 = HashKey(readSyncClipGenName);
             SavedSyncClipGenData testData;
             BSTScatterTableKernel_GetAt_SavedSyncClipGenData(&syncClipGeneratorData.t, syncClipGeneratorData.entries(), uiCRC1, &readSyncClipGenName, &testData);
@@ -3757,22 +3757,22 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     arReadFrom.ReadCount(uinumPoseMatchingGenerators);
     {
         SavedPoseMatchingGenData poseMatchingGenData;
-        poseMatchingGenData.i1 = -1;
-        poseMatchingGenData.i2 = -1;
-        poseMatchingGenData.f0 = 0.0f;
-        poseMatchingGenData.f1 = 0.0f;
-        poseMatchingGenData.u = 0;
-        poseMatchingGenData.b = 0;
+        poseMatchingGenData.iCurrentMatch = -1;
+        poseMatchingGenData.iBestMatch = -1;
+        poseMatchingGenData.fTimeSinceBetterMatch = 0.0f;
+        poseMatchingGenData.fError = 0.0f;
+        poseMatchingGenData.sMode = 0;
+        poseMatchingGenData.bResetCurrentMatchLocalTime = 0;
         for (unsigned i = 0; i < uinumPoseMatchingGenerators; ++i)
         {
             BSFixedString readPoseMatchingGenName;
             arReadFrom.ReadString(readPoseMatchingGenName);
-            arReadFrom.ReadU16(poseMatchingGenData.u);
-            arReadFrom.ReadInt(poseMatchingGenData.i2);
-            arReadFrom.ReadInt(poseMatchingGenData.i1);
-            arReadFrom.ReadFloat(poseMatchingGenData.f1);
-            arReadFrom.ReadFlag(poseMatchingGenData.b);
-            arReadFrom.ReadFloat(poseMatchingGenData.f0);
+            arReadFrom.ReadU16(poseMatchingGenData.sMode);
+            arReadFrom.ReadInt(poseMatchingGenData.iBestMatch);
+            arReadFrom.ReadInt(poseMatchingGenData.iCurrentMatch);
+            arReadFrom.ReadFloat(poseMatchingGenData.fError);
+            arReadFrom.ReadFlag(poseMatchingGenData.bResetCurrentMatchLocalTime);
+            arReadFrom.ReadFloat(poseMatchingGenData.fTimeSinceBetterMatch);
             SavedPoseMatchingGenData oldPM;
             BSTPMEntry* pFound = FindScrapEntry<BSTPMEntry>(poseMatchingGeneratorData.t, readPoseMatchingGenName);
             if (pFound)
@@ -3793,28 +3793,28 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         {
             BSFixedString readDAMName;
             arReadFrom.ReadString(readDAMName);
-            loadedDirectAtModifierData.b0 = 0;
-            loadedDirectAtModifierData.f1 = 0.0f;
-            loadedDirectAtModifierData.f2 = 0.0f;
-            loadedDirectAtModifierData.b3 = 0;
-            loadedDirectAtModifierData.f4 = 0.0f;
-            loadedDirectAtModifierData.b5 = 0;
-            arReadFrom.ReadFlag(loadedDirectAtModifierData.b0);
-            arReadFrom.ReadFloat(loadedDirectAtModifierData.f1);
-            arReadFrom.ReadFloat(loadedDirectAtModifierData.f2);
-            arReadFrom.ReadFlag(loadedDirectAtModifierData.b3);
-            arReadFrom.ReadFloat(loadedDirectAtModifierData.f4);
+            loadedDirectAtModifierData.bFirstModify = 0;
+            loadedDirectAtModifierData.fHeadingOffset = 0.0f;
+            loadedDirectAtModifierData.fPitchOffset = 0.0f;
+            loadedDirectAtModifierData.bUseSourceBonePoseCapture = 0;
+            loadedDirectAtModifierData.fSourceBonePoseGain = 0.0f;
+            loadedDirectAtModifierData.SnapToTarget = 0;
+            arReadFrom.ReadFlag(loadedDirectAtModifierData.bFirstModify);
+            arReadFrom.ReadFloat(loadedDirectAtModifierData.fHeadingOffset);
+            arReadFrom.ReadFloat(loadedDirectAtModifierData.fPitchOffset);
+            arReadFrom.ReadFlag(loadedDirectAtModifierData.bUseSourceBonePoseCapture);
+            arReadFrom.ReadFloat(loadedDirectAtModifierData.fSourceBonePoseGain);
             hkQsTransform tempTransf0;
             arReadFrom.ReadTransform(&tempTransf0);
-            memcpy_s(&loadedDirectAtModifierData.t0, sizeof(SavedHavokQsTransformData), &tempTransf0, sizeof(SavedHavokQsTransformData));
+            memcpy_s(&loadedDirectAtModifierData.SourceBonePoseCapture, sizeof(SavedHavokQsTransformData), &tempTransf0, sizeof(SavedHavokQsTransformData));
             hkQsTransform tempTransf1;
             arReadFrom.ReadTransform(&tempTransf1);
-            memcpy_s(&loadedDirectAtModifierData.t1, sizeof(SavedHavokQsTransformData), &tempTransf1, sizeof(SavedHavokQsTransformData));
+            memcpy_s(&loadedDirectAtModifierData.SourceBonePose, sizeof(SavedHavokQsTransformData), &tempTransf1, sizeof(SavedHavokQsTransformData));
             hkVector4 vecRead;
             arReadFrom.ReadVector(&vecRead);
-            memcpy_s(&loadedDirectAtModifierData.v0, sizeof(SavedHavokVectorData), &vecRead, sizeof(SavedHavokVectorData));
+            memcpy_s(&loadedDirectAtModifierData.SourceBoneDirWS, sizeof(SavedHavokVectorData), &vecRead, sizeof(SavedHavokVectorData));
             if (arReadFrom.ReadByte() >= 0x2b)
-                arReadFrom.ReadFlag(loadedDirectAtModifierData.b5);
+                arReadFrom.ReadFlag(loadedDirectAtModifierData.SnapToTarget);
             unsigned uiCRC1 = HashKey(readDAMName);
             SavedDirectAtModifierData oldDAM;
             BSTScatterTableKernel_GetAt_SavedDirectAtModifierData(&directAtModifierData.t, directAtModifierData.entries(), uiCRC1, &readDAMName, &oldDAM);
@@ -3836,10 +3836,10 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         BSFixedString layerGeneratorName;
         arReadFrom.ReadString(layerGeneratorName);
         SavedLayerGeneratorData layerGenInfo;
-        layerGenInfo.u1 = 0;
-        layerGenInfo.u2 = 0;
-        arReadFrom.ReadCount(layerGenInfo.u1);
-        arReadFrom.ReadCount(layerGenInfo.u2);
+        layerGenInfo.LayerStartIndex = 0;
+        layerGenInfo.NumberOfLayers = 0;
+        arReadFrom.ReadCount(layerGenInfo.LayerStartIndex);
+        arReadFrom.ReadCount(layerGenInfo.NumberOfLayers);
         unsigned uiCRC = HashKey(layerGeneratorName);
         NoOpPreviousValueFunctor noOp;
         while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_2(&layerGeneratorData.t, layerGeneratorData.entries(), uiCRC, &layerGeneratorName, &layerGenInfo, &noOp))
@@ -3854,9 +3854,9 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     for (unsigned i = 0; i < numLayerInfos; ++i)
     {
         SavedLayerData layerInfo;
-        arReadFrom.ReadString(layerInfo.sName);
-        arReadFrom.ReadFloat(layerInfo.fWeight);
-        arReadFrom.ReadU8(layerInfo.bFlag);
+        arReadFrom.ReadString(layerInfo.LayersGeneratorName);
+        arReadFrom.ReadFloat(layerInfo.OnFraction);
+        arReadFrom.ReadU8(layerInfo.FadingState);
         layerDataA.Add(layerInfo);
     }
 
@@ -3887,10 +3887,10 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         BSFixedString manualSelectorGeneratorName;
         arReadFrom.ReadString(manualSelectorGeneratorName);
         SavedManualSelectorGeneratorData data;
-        arReadFrom.ReadShort(data.s2);
-        arReadFrom.ReadShort(data.s3);
-        arReadFrom.ReadString(data.s0);
-        arReadFrom.ReadU16(reinterpret_cast<unsigned __int16&>(data.s1));
+        arReadFrom.ReadShort(data.ActiveTransitionInfoArrayIndex);
+        arReadFrom.ReadShort(data.NumActiveTransitions);
+        arReadFrom.ReadString(data.CurrentGeneratorName);
+        arReadFrom.ReadU16(reinterpret_cast<unsigned __int16&>(data.CurrentGeneratorIndex));
         unsigned uiCRC = HashKey(manualSelectorGeneratorName);
         NoOpPreviousValueFunctor noOp;
         while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_4(&manualSelectorGeneratorDataA.t, manualSelectorGeneratorDataA.entries(), uiCRC, &manualSelectorGeneratorName, &data, &noOp))
@@ -3931,13 +3931,13 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             pGraph->updateSyncOnActiveNodes(context);
         }
         BSAnimationUpdateData updateData;
-        updateData.b1a = 1;
+        updateData.bForceUpdate = 1;
         UpdateImpl(updateData);
         if (hkbEventQueue* pEventQueue = CharacterInstance.m_eventQueue)
         {
-            pEventQueue->head = 0;
-            pEventQueue->tail = 0;
-            pEventQueue->count = 0;
+            pEventQueue->m_queue_m_head = 0;
+            pEventQueue->m_queue_m_tail = 0;
+            pEventQueue->m_queue_m_elementsInUse = 0;
         }
         GenerateImpl(0);
     }
@@ -3945,9 +3945,9 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
     {
         if (hkbEventQueue* pEventQueue = CharacterInstance.m_eventQueue)
         {
-            pEventQueue->head = 0;
-            pEventQueue->tail = 0;
-            pEventQueue->count = 0;
+            pEventQueue->m_queue_m_head = 0;
+            pEventQueue->m_queue_m_tail = 0;
+            pEventQueue->m_queue_m_elementsInUse = 0;
         }
     }
 
@@ -3961,7 +3961,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     bIsInLoad = false;
     ResetGeneratingInternals();
-    if (CharacterInstance.m_eventQueue && tempQueue.count)
+    if (CharacterInstance.m_eventQueue && tempQueue.m_queue_m_elementsInUse)
         CharacterInstance.m_eventQueue->enqueueAll(tempQueue);
 
     return true;
@@ -4070,7 +4070,7 @@ namespace ns_BShkbAnimationGraph_AddRagdollToPhysicsWorldImpl {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
 struct hknpBodyId {
-  int value;
+  int m_value;
 };
 class hkbPhysicsInterface;
 class hkbCharacter;
@@ -4109,7 +4109,7 @@ public:
 };
 class hkbnpRagdollInterface : public hkbRagdollInterface {
 public:
-  char interfaceData[8];
+  char m_physicsInterface[8];
   hknpRagdoll *m_ragdoll;
 
   void setAddedToWorld(bool);
@@ -4151,7 +4151,7 @@ public:
   void getBodyVelocity(hknpBodyId, hkVector4f &, hkVector4f &) const;
   __forceinline const hknpBody &getBody(hknpBodyId id) {
     ScopedReadAccess reader(m_threadSafetyCheck);
-    const hknpBody &body = m_bodies[id.value];
+    const hknpBody &body = m_bodies[id.m_value];
 
     return body;
   }
@@ -4313,7 +4313,7 @@ class bhkWorld
 {
 public:
     uint8_t pad00[0x60];
-    hknpBSWorld* pWorld;   // 60
+    hknpBSWorld* spWorldNP;   // 60
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -4343,7 +4343,7 @@ public:
         {
             if (apWorld)
             {
-                pWorld = apWorld->pWorld;
+                pWorld = apWorld->spWorldNP;
                 if (pWorld)
                     Lock();
             }
@@ -4536,30 +4536,30 @@ class hkbEventQueue;
 class hkbProjectAssetManager;
 class hkbCharacter : public hkReferencedObject {
 public:
-    void* pUnknown10;                            // 10
+    void* m_nearbyCharacters_m_data;                            // 10
     void* pUnknown18;                            // 18
-    void* pUnknown20;                            // 20
+    void* m_userData;                            // 20
     void* pUnknown28;                            // 28
     hkbGeneratorOutput* m_generatorOutput;       // 30
-    void* pUnknown38;                            // 38
+    void* m_name;                            // 38
     hkbRagdollDriver* m_ragdollDriver;           // 40
-    hkbRagdollInterface* pUnknown48;                            // 48
-    hkbCharacterControllerDriver* pUnknown50;                            // 50
-    hkbFootIkDriver* pUnknown58;                            // 58
-    hkbHandIkDriver* pUnknown60;                            // 60
-    hkbDockingDriver* pUnknown68;                            // 68
-    hkReferencedObject* pUnknown70;                            // 70
+    hkbRagdollInterface* m_ragdollInterface;                            // 48
+    hkbCharacterControllerDriver* m_characterControllerDriver;                            // 50
+    hkbFootIkDriver* m_footIkDriver;                            // 58
+    hkbHandIkDriver* m_handIkDriver;                            // 60
+    hkbDockingDriver* m_dockingDriver;                            // 68
+    hkReferencedObject* m_aiControlDriver;                            // 70
     hkbCharacterSetup* m_setup;                  // 78
-    hkbBehaviorGraph* pUnknown80;                            // 80
-    hkbProjectData* pUnknown88;                            // 88
-    hkbAnimationBindingSet* pUnknown90;                            // 90
-    hkbSpatialQueryInterface* pUnknown98;                            // 98
-    hkbWorld* pUnknownA0;                            // A0
-    void* pUnknownA8;                            // A8
+    hkbBehaviorGraph* m_behaviorGraph;                            // 80
+    hkbProjectData* m_projectData;                            // 88
+    hkbAnimationBindingSet* m_animationBindingSet;                            // 90
+    hkbSpatialQueryInterface* m_spatialQueryInterface;                            // 98
+    hkbWorld* m_world;                            // A0
+    void* m_boneAttachments_m_data;                            // A8
     void* pUnknownB0;                            // B0
-    hkbEventQueue* pUnknownB8;                            // B8
-    void* pUnknownC0;                            // C0
-    hkbProjectAssetManager* pUnknownC8;                            // C8
+    hkbEventQueue* m_eventQueue;                            // B8
+    void* m_characterLuaState;                            // C0
+    hkbProjectAssetManager* m_assetManager;                            // C8
     void* pUnknownD0;                            // D0
 };
 
@@ -4571,18 +4571,18 @@ public:
     hkbContext(hkbCharacter* character, hkbPhysicsInterface* physicsInterface, hkbAttachmentManager* attachmentManager);
     ~hkbContext();
 
-    hkbCharacter* pUnknown00;   // 00
-    hkbBehaviorGraph* pUnknown08;   // 08
-    hkbBehaviorGraph* pUnknown10;   // 10
-    void* pUnknown18;   // 18
-    hkbEventQueue* pUnknown20;   // 20
-    hkbSharedEventQueue* pUnknown28;   // 28
-    hkbGeneratorOutputListener* pUnknown30;   // 30
-    hkbSyncVariableSetup* pUnknown38;   // 38
+    hkbCharacter* m_character;   // 00
+    hkbBehaviorGraph* m_rootBehavior;   // 08
+    hkbBehaviorGraph* m_behavior;   // 10
+    void* m_nodeToIndexMap;   // 18
+    hkbEventQueue* m_eventQueue;   // 20
+    hkbSharedEventQueue* m_sharedEventQueue;   // 28
+    hkbGeneratorOutputListener* m_generatorOutputListener;   // 30
+    hkbSyncVariableSetup* m_syncVariableSetup;   // 38
     void* pUnknown40;   // 40
-    void* pUnknown48;   // 48
-    hkbPhysicsInterface* pUnknown50;   // 50
-    hkbAttachmentManager* pUnknown58;   // 58
+    void* m_nodeIdToInternalState;   // 48
+    hkbPhysicsInterface* m_physicsInterface;   // 50
+    hkbAttachmentManager* m_attachmentManager;   // 58
 };
 
 class hkTaskQueue;
@@ -4590,11 +4590,11 @@ class bhkWorld {
 public:
     void* pUnknown00;                         // 00
     void* pUnknown08;                         // 08
-    hkTaskQueue* pUnknown10;                         // 10
-    void* pUnknown18;                         // 18
+    hkTaskQueue* spTaskQueue;                         // 10
+    void* StepListenerA_pBuffer;                         // 18
     void* pUnknown20;                         // 20
     void* pUnknown28;                         // 28
-    hkbPhysicsInterface* pPhysicsInterface;   // 30
+    hkbPhysicsInterface* spBehaviorInterface;   // 30
 };
 
 class BShkbAutoScrapTracks;
@@ -4613,13 +4613,13 @@ public:
         BShkbAutoScrapTracks_ctor(this, character, behaviorGraph, externalBuffer);
     }
     ~BShkbAutoScrapTracks() {
-        if (!bExternalBuffer) {
-            MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(pTracks);
+        if (!bBorrowedMemory) {
+            MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(pScrapTracks);
         }
     }
 
-    hkbGeneratorOutput::Tracks* pTracks;   // 00
-    bool bExternalBuffer;                  // 08
+    hkbGeneratorOutput::Tracks* pScrapTracks;   // 00
+    bool bBorrowedMemory;                  // 08
 };
 
 
@@ -4725,7 +4725,7 @@ void BShkbAnimationGraph::InitRagdollImpl() {
     if (CharacterInstance.m_ragdollDriver && CharacterInstance.m_setup) {
         VirtualSlot06();
         BShkbAutoScrapTracks tracks(&CharacterInstance, sphkbBehaviorGraph, 0);
-        hkbGeneratorOutput temp(tracks.pTracks);
+        hkbGeneratorOutput temp(tracks.pScrapTracks);
         const hkVector4f* sourceWorldFromModel = CharacterInstance.m_generatorOutput->getWorldFromModel();
         hkVector4f* worldFromModel = temp.accessWorldFromModel();
         worldFromModel[0] = sourceWorldFromModel[0];
@@ -4733,7 +4733,7 @@ void BShkbAnimationGraph::InitRagdollImpl() {
         worldFromModel[2] = sourceWorldFromModel[2];
         hkString_memCpy(temp.accessPoseLocal(), CharacterInstance.m_generatorOutput->getPoseLocal(),
                       temp.getNumPoseLocal() * 3 * sizeof(hkVector4f));
-        hkbContext context(&CharacterInstance, pPhysicsWorld ? pPhysicsWorld->pPhysicsInterface : 0, 0);
+        hkbContext context(&CharacterInstance, pPhysicsWorld ? pPhysicsWorld->spBehaviorInterface : 0, 0);
         CharacterInstance.m_ragdollDriver->driveToPose(0.0f, context, temp);
     }
 }
@@ -4759,8 +4759,8 @@ static __forceinline unsigned HashOf(short key) {
 }
 struct ScrapTable {
     struct Entry {
-        short key, value;
-        Entry *next;
+        short Key, Value;
+        Entry *pNext;
     };
     unsigned flags, capacity, freeCount, lastFree;
     Entry *sentinel;
@@ -4774,9 +4774,9 @@ struct ScrapTable {
             Entry *entry = entries;
             for (unsigned left = capacity; left; ++entry) {
                 --left;
-                if (entry->next) {
-                    BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_short(entry->key, entry->value);
-                    entry->next = 0;
+                if (entry->pNext) {
+                    BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_short(entry->Key, entry->Value);
+                    entry->pNext = 0;
                 }
             }
             ScrapHeap_Deallocate(heap, entries);
@@ -4794,14 +4794,14 @@ struct ScrapTable {
         Entry *found = 0;
         if (entries) {
             Entry *entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next) {
+            if (entry && entry->pNext) {
                 Entry *end = sentinel;
                 do {
-                    if (entry->key == bone) {
+                    if (entry->Key == bone) {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != end);
             }
         }
@@ -4810,7 +4810,7 @@ struct ScrapTable {
         if (ok)
             result = found;
         if (ok)
-            bone = result->value;
+            bone = result->Value;
     }
 };
 
@@ -4885,7 +4885,7 @@ class hkbCharacter : public hkReferencedObject {
     hkRefPtr<hkbCharacterSetup> m_setup;
 };
 struct hknpBodyId {
-    int value;
+    int m_value;
 };
 class ScopedReadAccess {
     hknpThreadSafetyCheck &check;
@@ -4902,7 +4902,7 @@ class hknpWorld {
     hknpThreadSafetyCheck m_threadSafetyCheck;
     __forceinline const hknpBody &getBody(hknpBodyId id) {
         ScopedReadAccess read(m_threadSafetyCheck);
-        const hknpBody &body = m_bodies[id.value];
+        const hknpBody &body = m_bodies[id.m_value];
         return body;
     }
 };
@@ -4973,8 +4973,8 @@ class NiNode : public NiAVObject {
   public:
     struct Children {
         void *vfptr;
-        NiAVObject **data;
-        unsigned short capacity, size;
+        NiAVObject **m_pBase;
+        unsigned short m_usMaxSize, m_usSize;
     } m_kChildren;
 };
 class BSFlattenedBoneRef {
@@ -4983,15 +4983,15 @@ class BSFlattenedBoneRef {
     int iBone;
 };
 struct FindSystem {
-    bhkRagdollSystem *&result;
+    bhkRagdollSystem *&pragdollSystem;
 };
 struct FindBone {
-    bhkRagdollSystem *system;
-    NiAVObject *object;
-    unsigned &index;
+    bhkRagdollSystem *pragdollSystem;
+    NiAVObject *pmapBoneAV;
+    unsigned &uiBoneIdxAV;
 };
 struct MarkRagdoll {
-    bhkRagdollSystem *system;
+    bhkRagdollSystem *pragdollSystem;
 };
 extern int BSVisit_TraverseScenegraphNPCollision_lambda_e1b71fb1(NiAVObject *root, FindSystem &visit);
 extern int BSVisit_TraverseScenegraphNPCollision_lambda_e7b98a6f(NiAVObject *root, FindBone &visit);
@@ -5110,13 +5110,13 @@ bool ReplaceRagdoll(hkbCharacter &arCharacterInstance, NiAVObject &arRoot,
                     if (object) {
                         auto *collision = object->m_spCollisionObject;
                         if (collision && collision->vfptr->AsNPCollisionObject(collision) &&
-                            collision->spSystem == mark.system)
+                            collision->spSystem == mark.pragdollSystem)
                             collision->m_uFlags |= 0x400;
                         NiNode *node = object->vfptr->AsNode(object);
                         if (node) {
-                            unsigned count = node->m_kChildren.size;
+                            unsigned count = node->m_kChildren.m_usSize;
                             for (; i < count && result != 1; ++i) {
-                                NiAVObject *child = node->m_kChildren.data[i];
+                                NiAVObject *child = node->m_kChildren.m_pBase[i];
                                 result = BSVisit_TraverseScenegraphNPCollision_lambda_48478ede(child, mark);
                             }
                         }
@@ -5261,61 +5261,61 @@ void PushedSpeedContourArray::BSTArray_ConditionalRemove_BShkbAnimationGraph(con
 namespace ns_BSTScatterTableBase_ForEachImpl_BShkbAnimationGraphInternal {
 
 
-struct StringBlock {
-    StringBlock() : next(0) {}
-    char entries[32 * sizeof(BSFixedString)];
-    StringBlock* next;
+struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page {
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page() : pNext(0) {}
+    char cBuffer[32 * sizeof(BSFixedString)];
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pNext;
 };
 
-class StringArena : public BSTObjectArenaScrapAlloc {
+class BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32 : public BSTObjectArenaScrapAlloc {
 public:
     __forceinline void Add(const BSFixedString& arItem) {
-        if (!tail || write == reinterpret_cast<BSFixedString*>(tail->entries) + 32) {
-            StringBlock* pBlock = freeBlocks;
+        if (!pCurr || pCurrAddPos == reinterpret_cast<BSFixedString*>(pCurr->cBuffer) + 32) {
+            BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pBlock = pAvail;
             if (pBlock) {
-                freeBlocks = pBlock->next;
+                pAvail = pBlock->pNext;
             } else {
-                pBlock = static_cast<StringBlock*>(Allocate(sizeof(StringBlock)));
+                pBlock = static_cast<BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page*>(Allocate(sizeof(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page)));
             }
-            StringBlock* pNew = pBlock ? new (pBlock) StringBlock : 0;
+            BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pNew = pBlock ? new (pBlock) BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page : 0;
             if (pNew) {
-                *tailLink = pNew;
-                tailLink = &pNew->next;
+                *ppTail = pNew;
+                ppTail = &pNew->pNext;
             }
-            tail = pNew;
-            write = reinterpret_cast<BSFixedString*>(pNew);
-            if (!read)
-                read = reinterpret_cast<BSFixedString*>(pNew);
+            pCurr = pNew;
+            pCurrAddPos = reinterpret_cast<BSFixedString*>(pNew);
+            if (!pCurrHeadPos)
+                pCurrHeadPos = reinterpret_cast<BSFixedString*>(pNew);
         }
-        BSFixedString* pSlot = write;
-        ++count;
-        ++write;
+        BSFixedString* pSlot = pCurrAddPos;
+        ++Size;
+        ++pCurrAddPos;
         if (pSlot)
             new (pSlot) BSFixedString(arItem);
     }
 
-    StringBlock* head;
-    StringBlock** tailLink;
-    StringBlock* tail;
-    StringBlock* freeBlocks;
-    BSFixedString* write;
-    BSFixedString* read;
-    unsigned int count;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pHead;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page** ppTail;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pCurr;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Page* pAvail;
+    BSFixedString* pCurrAddPos;
+    BSFixedString* pCurrHeadPos;
+    unsigned int Size;
 };
 
 struct PublishChannelsFunctor {
-    StringArena* pArena;
+    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* rChannelsA;
 };
 
-struct ChannelEntry {
-    BSFixedString key;
-    int value;
-    ChannelEntry* next;
+struct BSTScatterTableEntry_BSFixedString_int {
+    BSFixedString Key;
+    int Value;
+    BSTScatterTableEntry_BSFixedString_int* pNext;
 };
 
 struct ChannelIterator {
-    ChannelEntry* cur;
-    ChannelEntry* limit;
+    BSTScatterTableEntry_BSFixedString_int* cur;
+    BSTScatterTableEntry_BSFixedString_int* limit;
 };
 
 class ChannelTable {
@@ -5329,7 +5329,7 @@ public:
             it.cur = entries;
             bool found = false;
             while (!found && it.cur < it.limit) {
-                if (it.cur->next) found = true; else ++it.cur;
+                if (it.cur->pNext) found = true; else ++it.cur;
             }
         }
         return it;
@@ -5350,19 +5350,19 @@ public:
     uint32_t freeCount;
     void* sentinel;
     void* allocator;
-    ChannelEntry* entries;
+    BSTScatterTableEntry_BSFixedString_int* entries;
 };
 
 // src: PC_PDB_2019 0x14162aa60
 void ChannelTable::ForEachImpl(const PublishChannelsFunctor& aFunctor) const
 {
     ChannelIterator it = Begin();
-    ChannelEntry* pEnd = entries ? entries + capacity : 0;
+    BSTScatterTableEntry_BSFixedString_int* pEnd = entries ? entries + capacity : 0;
     while (it.cur != pEnd) {
-        aFunctor.pArena->Add(it.cur->key);
+        aFunctor.rChannelsA->Add(it.cur->Key);
         do {
             ++it.cur;
-        } while (it.cur < it.limit && !it.cur->next);
+        } while (it.cur < it.limit && !it.cur->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BShkbAnimationGraphInternal
@@ -6072,8 +6072,8 @@ hkaSkeleton::hkaSkeleton(const hkaSkeleton& skel) : hkReferencedObject(skel)
 // @f4 0x141634ef0  bscore/BSTArray.inl:155
 
 struct NamePair {
-    BSFixedString first;
-    BSFixedString second;
+    BSFixedString ToStateName;
+    BSFixedString EventName;
     uint64_t unk10;
 };
 
@@ -6084,9 +6084,9 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 struct NamePairArray {
     void BSTArray_dtor_SavedIntervalTransitionInfo();
 
-    void* heap;
+    void* pScrapHeap;
     NamePair* data;
-    uint32_t capacity;
+    uint32_t uiAllocSize;
     uint32_t unk14;
     BSTArrayBase base;
 };
@@ -6553,79 +6553,79 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     void Clear(bool freePages);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x14163f080
 template <>
 void BSTObjectArena<BShkbUtils::SavedActiveTransitionInfo, BSTObjectArenaScrapAlloc, 32>::Clear(bool abFreeMemory)
 {
-    while (size) {
-        front->~SavedActiveTransitionInfo();
-        ++front;
-        Page* page = head;
-        Page** link = &page->next;
-        if (front >= reinterpret_cast<BShkbUtils::SavedActiveTransitionInfo*>(link)) {
+    while (Size) {
+        pCurrHeadPos->~SavedActiveTransitionInfo();
+        ++pCurrHeadPos;
+        Page* page = pHead;
+        Page** link = &page->pNext;
+        if (pCurrHeadPos >= reinterpret_cast<BShkbUtils::SavedActiveTransitionInfo*>(link)) {
             Page* next = *link;
-            if (page == last) {
-                back = 0;
-                front = 0;
-                tail = &head;
-                last = 0;
+            if (page == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                front = next->items;
+                pCurrHeadPos = next->cBuffer;
             }
             if (abFreeMemory) {
                 this->Deallocate(page);
-                head = next;
+                pHead = next;
             } else {
-                *link = this->freePages;
-                this->freePages = head;
-                head = next;
+                *link = this->pAvail;
+                this->pAvail = pHead;
+                pHead = next;
             }
         }
-        --size;
+        --Size;
     }
-    while (head) {
-        Page* next = head->next;
-        if (head == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
+    while (pHead) {
+        Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            front = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (abFreeMemory) {
-            this->Deallocate(head);
+            this->Deallocate(pHead);
         } else {
-            head->next = this->freePages;
-            this->freePages = head;
+            pHead->pNext = this->pAvail;
+            this->pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
-    last = 0;
-    back = 0;
-    front = 0;
-    tail = &head;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (this->freePages) {
-            Page* next = this->freePages->next;
-            this->Deallocate(this->freePages);
-            this->freePages = next;
+        while (this->pAvail) {
+            Page* next = this->pAvail->pNext;
+            this->Deallocate(this->pAvail);
+            this->pAvail = next;
         }
     }
 }
@@ -6774,9 +6774,9 @@ namespace ns_BSTArray_Insert_BShkbAnimationGraph_PushedSpeedContourInfo {
 class BShkbAnimationGraph {
 public:
     struct PushedSpeedContourInfo {
-        SubgraphIdentifier subgraph;
-        BSFixedString contourName;
-        bool active;
+        SubgraphIdentifier Identifier;
+        BSFixedString BehaviorPrependedStateMachineName;
+        bool bInUse;
     };
 };
 
@@ -6925,9 +6925,9 @@ public:
 };
 
 // Status returned by the array growth helper.
-struct ArrayResult {
-    ArrayResult() : failed(0) {}
-    int32_t failed;
+struct hkResult {
+    hkResult() : m_enum(0) {}
+    int32_t m_enum;
 };
 
 struct ArrayStorage {
@@ -6936,7 +6936,7 @@ struct ArrayStorage {
     int32_t capacity;
 };
 
-ArrayResult hkArrayUtil_reserve(hkMemoryAllocator* allocator, ArrayStorage* array, int32_t capacity, int32_t itemSize);
+hkResult hkArrayUtil_reserve(hkMemoryAllocator* allocator, ArrayStorage* array, int32_t capacity, int32_t itemSize);
 
 // Reference-counted string handle; the low bit of the stored pointer is a tag.
 // The out-of-line bodies live at the FUN_ addresses below.
@@ -6949,7 +6949,7 @@ struct StringHandle {
     void hkStringPtr_dtor();
     StringHandle& hkStringPtr_operator_assign(const StringHandle& other);
 
-    void* data;
+    void* m_stringAndFlag;
 };
 
 template <class T>

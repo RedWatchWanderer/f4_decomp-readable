@@ -148,14 +148,14 @@ extern "C" const NiPoint3 NiPoint3_UNIT_ALL;
 
 class NiCloningProcess {
 public:
-    CloneMap<NiObject*> cloneMap;
-    CloneMap<bool> processMap;
-    unsigned int copyType;
-    char appendChar;
-    NiPoint3 scale;
+    CloneMap<NiObject*> m_kCloneMap;
+    CloneMap<bool> m_kProcessMap;
+    unsigned int m_eCopyType;
+    char m_cAppendChar;
+    NiPoint3 Scale;
 
-    NiCloningProcess() : cloneMap(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), processMap(&BSTScatterTableKernel_deadbeef_NiObject_bool_256),
-        copyType(NiObjectNET_ms_eCopyType), appendChar(NiObjectNET_ms_cAppendCharacter), scale(NiPoint3_UNIT_ALL) {}
+    NiCloningProcess() : m_kCloneMap(&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256), m_kProcessMap(&BSTScatterTableKernel_deadbeef_NiObject_bool_256),
+        m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter), Scale(NiPoint3_UNIT_ALL) {}
 };
 
 class BSGeometry;
@@ -172,13 +172,13 @@ class BSGeometry : public NiAVObject {
 public:
     uint64_t GetVertexDesc() const;
     void SetVertexDesc(uint64_t desc) { BSGeometry_SetVertexDesc(this, desc); }
-    NiBound modelBound;
-    class NiProperty* properties[2];
-    void* skinInstance;
-    void* rendererData;
-    uint64_t vertexDesc;
-    unsigned char type;
-    bool registered;
+    NiBound kModelBound;
+    class NiProperty* spProperties[2];
+    void* spSkinInstance;
+    void* pRendererData;
+    uint64_t uiVertexDesc;
+    unsigned char ucType;
+    bool Registered;
 };
 
 class BSTriShape : public BSGeometry {
@@ -221,7 +221,7 @@ BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape(BSTriShape* apTriSh
     NiCloningProcess kclone;
     apTriShape->CopyMembers(this, kclone);
     SetVertexDesc(GetVertexDesc() | 0x8000000000000080ull);
-    type = 10;
+    ucType = 10;
     uiMaxInstancesPerGroup = IRendererResourceManager_pInstance->vtable->setupInstances(IRendererResourceManager_pInstance, this, auiMaxInstances);
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_ctor_BSTriShape
@@ -279,21 +279,21 @@ class BSMultiStreamInstanceTriShape : public BSInstanceTriShape
 public:
     BSMultiStreamInstanceTriShape(void* apRendererData, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiTriangleCount, unsigned int auiMaxInstances);
     virtual ~BSMultiStreamInstanceTriShape();
-    Array kStreams;     // +0x170
-    unsigned int uiField188;
-    unsigned int uiMaxInstances;  // +0x18c
-    unsigned int uiField190;
-    void* pField198;
+    Array GroupsA;     // +0x170
+    unsigned int uiNumTrianglesPerInstance;
+    unsigned int uiMaxInstancesPerGroup;  // +0x18c
+    unsigned int fMaxFar;
+    void* pfInstanceDataBuffer;
     void* pField1a0;
-    unsigned int uiField1a8;
+    unsigned int uiActiveGroupCount;
 };
 
 BSMultiStreamInstanceTriShape::BSMultiStreamInstanceTriShape(void* apRendererData, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiTriangleCount, unsigned int auiMaxInstances)
     : BSInstanceTriShape(apRendererData, auiVertexDesc, auiVertexCount, auiTriangleCount),
-      uiField188(0), uiMaxInstances(0), uiField190(0), pField198(0), pField1a0(0), uiField1a8(0)
+      uiNumTrianglesPerInstance(0), uiMaxInstancesPerGroup(0), fMaxFar(0), pfInstanceDataBuffer(0), pField1a0(0), uiActiveGroupCount(0)
 {
     ucType = 10;
-    uiMaxInstances = IRendererResourceManager_pInstance->vtbl->Slot45(IRendererResourceManager_pInstance, this, auiMaxInstances);
+    uiMaxInstancesPerGroup = IRendererResourceManager_pInstance->vtbl->Slot45(IRendererResourceManager_pInstance, this, auiMaxInstances);
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_ctor_uint64
 
@@ -363,14 +363,14 @@ public:
     virtual ~BSMultiStreamInstanceTriShape();
 
 private:
-    InstanceGroupArray groups;
+    InstanceGroupArray GroupsA;
     char rest[0x28];
 };
 
 // src: PC_PDB_2019 0x141cc3270
 BSMultiStreamInstanceTriShape::~BSMultiStreamInstanceTriShape() {
-    for (uint32_t i = 0; i < groups.base.size; ++i) {
-        InstanceGroup* group = static_cast<InstanceGroup**>(groups.allocator.data)[i];
+    for (uint32_t i = 0; i < GroupsA.base.size; ++i) {
+        InstanceGroup* group = static_cast<InstanceGroup**>(GroupsA.allocator.data)[i];
         if (!group)
             continue;
         IRendererResourceManager_pInstance->DecRefVertexBuffer(group->attachNode);
@@ -454,7 +454,7 @@ public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
 };
 
-struct NiBound { float center[3], radius; };
+struct NiBound { float m_kCenter[3], radius; };
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;
@@ -612,7 +612,7 @@ public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
 };
 
-struct NiBound { float center[3], radius; };
+struct NiBound { float m_kCenter[3], radius; };
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;
@@ -755,7 +755,7 @@ public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
 };
 
-struct NiBound { float center[3], radius; };
+struct NiBound { float m_kCenter[3], radius; };
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;
@@ -898,17 +898,17 @@ public:
     // @f4-second-body 0x140185860
     BSMultiBoundAABB(const NiPoint3& arCenter, const NiPoint3& arHalfExtents)
     {
-        kCenter.x = arCenter.x;
-        kCenter.y = arCenter.y;
-        kCenter.z = arCenter.z;
-        kHalfExtents.x = arHalfExtents.x;
-        kHalfExtents.y = arHalfExtents.y;
-        kHalfExtents.z = arHalfExtents.z;
+        Center.x = arCenter.x;
+        Center.y = arCenter.y;
+        Center.z = arCenter.z;
+        HalfExtents.x = arHalfExtents.x;
+        HalfExtents.y = arHalfExtents.y;
+        HalfExtents.z = arHalfExtents.z;
     }
     virtual ~BSMultiBoundAABB();
 
-    NiPoint3A kCenter;        // 0x20
-    NiPoint3A kHalfExtents;   // 0x30
+    NiPoint3A Center;        // 0x20
+    NiPoint3A HalfExtents;   // 0x30
 };
 
 // src: PC_PDB_2019 (BSNonReentrantSpinLock, 4 bytes); the game inlines Lock and Unlock (kept copy of Lock: 0x140004c90)
@@ -973,30 +973,30 @@ public:
         // @f4-second-body 0x141cc5110
         InstanceGroup(const NiPoint3& arCenter, const NiPoint3& arHalfExtents, bool abVisible, unsigned int auiNumTriangles,
             unsigned int auiNumInstances, unsigned short* apfInstanceData, unsigned int auiFloatsPerInstance)
-            : kBound(arCenter, arHalfExtents), uiNumTriangles(auiNumTriangles), uiNumInstances(auiNumInstances),
-              bVisible(abVisible), bCulled(false)
+            : Bound(arCenter, arHalfExtents), uiNumTriangles(auiNumTriangles), uiInstanceCount(auiNumInstances),
+              bVisible(abVisible), bHidden(false)
         {
             unsigned int uiSize = auiNumInstances * auiFloatsPerInstance * 2;
-            pInstanceBuffer = IRendererResourceManager_pInstance->CreateVertexBuffer(uiSize, apfInstanceData, 0, 0);
+            pVertexStream = IRendererResourceManager_pInstance->CreateVertexBuffer(uiSize, apfInstanceData, 0, 0);
         }
 
-        BSMultiBoundAABB kBound;     // 0x00
-        void* pInstanceBuffer;       // 0x40
+        BSMultiBoundAABB Bound;     // 0x00
+        void* pVertexStream;       // 0x40
         unsigned int uiNumTriangles; // 0x48
-        unsigned int uiNumInstances; // 0x4C
+        unsigned int uiInstanceCount; // 0x4C
         bool bVisible;               // 0x50 (names of 0x50 and 0x51 are guesses)
-        bool bCulled;                // 0x51
+        bool bHidden;                // 0x51
     };
 
     // A group waiting to be attached to its shape.  src: PC_PDB_2019 (type name)
     struct GroupAttachTask
     {
         GroupAttachTask(BSMultiStreamInstanceTriShape* apShape, InstanceGroup* apGroup, BSTArray<unsigned int, BSTArrayHeapAllocator>* apHandles)
-            : pShape(apShape), pGroup(apGroup), pHandles(apHandles)
+            : pTriShape(apShape), pGroup(apGroup), pHandles(apHandles)
         {
         }
 
-        BSMultiStreamInstanceTriShape* pShape;
+        BSMultiStreamInstanceTriShape* pTriShape;
         InstanceGroup* pGroup;
         BSTArray<unsigned int, BSTArrayHeapAllocator>* pHandles;
     };
@@ -1007,11 +1007,11 @@ public:
     void* vtable;                           // 0x000 (fields up to 0x170 belong to the bases)
     unsigned int m_uiRefCount;              // 0x008
     unsigned char ucUnknown0C[0x54];        // 0x00C
-    NiPoint3 kLocalTranslate;               // 0x060
+    NiPoint3 m_kLocal_m_Translate;               // 0x060
     unsigned char ucUnknown6C[0x50];        // 0x06C
     float fWorldBoundRadius;                // 0x0BC
     unsigned char ucUnknownC0[0x48];        // 0x0C0
-    uint64_t uiFlags;                       // 0x108
+    uint64_t m_uFlags;                       // 0x108
     unsigned char ucUnknown110[0x60];       // 0x110
     BSTArray<InstanceGroup*, BSTArrayHeapAllocator> GroupsA;   // 0x170
     unsigned int uiNumTrianglesPerInstance; // 0x188
@@ -1036,10 +1036,10 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(unsigned int auiInstanceCount
     unsigned short* pfData = apfInstanceData;
     for (unsigned int i = 0; i < auiInstanceCount; ++i)
     {
-        kMin.x = NiMin(kMin.x, BSUtilities_ConvertHalfToFloat(*pfData) + kLocalTranslate.x);
-        kMax.x = NiMax(kMax.x, BSUtilities_ConvertHalfToFloat(*pfData++) + kLocalTranslate.x);
-        kMin.y = NiMin(kMin.y, BSUtilities_ConvertHalfToFloat(*pfData) + kLocalTranslate.y);
-        kMax.y = NiMax(kMax.y, BSUtilities_ConvertHalfToFloat(*pfData++) + kLocalTranslate.y);
+        kMin.x = NiMin(kMin.x, BSUtilities_ConvertHalfToFloat(*pfData) + m_kLocal_m_Translate.x);
+        kMax.x = NiMax(kMax.x, BSUtilities_ConvertHalfToFloat(*pfData++) + m_kLocal_m_Translate.x);
+        kMin.y = NiMin(kMin.y, BSUtilities_ConvertHalfToFloat(*pfData) + m_kLocal_m_Translate.y);
+        kMax.y = NiMax(kMax.y, BSUtilities_ConvertHalfToFloat(*pfData++) + m_kLocal_m_Translate.y);
         kMin.z = NiMin(kMin.z, BSUtilities_ConvertHalfToFloat(*pfData));
         kMax.z = NiMax(kMax.z, BSUtilities_ConvertHalfToFloat(*pfData++));
         pfData += auiFloatsPerInstance - 3;
@@ -1056,7 +1056,7 @@ void BSMultiStreamInstanceTriShape::AddGroupQueued(unsigned int auiInstanceCount
 
     BSMultiStreamInstanceTriShape_AddGroupLock.Lock();
     BSMultiStreamInstanceTriShape_GroupAttachQueue.Add(this, pGroup, &arHandles);
-    uiFlags |= 0x800;
+    m_uFlags |= 0x800;
     fWorldBoundRadius = 1.0f;
     BSMultiStreamInstanceTriShape_AddGroupLock.Unlock();
 }
@@ -1131,7 +1131,7 @@ public:
     __declspec(align(16)) NiPoint3 center, halfExtents;
 };
 
-struct NiBound { float center[3], radius; };
+struct NiBound { float m_kCenter[3], radius; };
 class NiAVObject : public NiObjectNET {
 public:
     class NiNode* parent;

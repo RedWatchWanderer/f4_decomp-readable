@@ -209,18 +209,18 @@ public:
 
         BufferAllocator();
 
-        D3DBufferHeap aHeaps[8];   // count and size from the constructor's array construction
+        D3DBufferHeap HeapA[8];   // count and size from the constructor's array construction
         // Storage for a pool object the constructor builds in place.
         uint64_t uiUnknown980;   // meaning unknown
-        uint64_t uiUnknown988;   // meaning unknown
-        uint64_t uiUnknown990;   // meaning unknown
+        uint64_t StoreBlockAllocator_Alloc_MyPool_pPageList;   // meaning unknown
+        uint64_t StoreBlockAllocator_Alloc_MyPool_pCurrAlloc;   // meaning unknown
         uint64_t uiUnknown998;   // meaning unknown
         uint64_t uiUnknown9A0;   // meaning unknown
-        uint64_t uiUnknown9A8;   // meaning unknown
+        uint64_t StoreBlockAllocator_Alloc_pOwner;   // meaning unknown
         uint64_t uiUnknown9B0;   // meaning unknown
         uint64_t uiUnknown9B8;   // meaning unknown
-        unsigned int uiUnknown9C0;   // meaning unknown
-        unsigned int uiUnknown9C4;   // meaning unknown
+        unsigned int CurrAllocHeap;   // meaning unknown
+        unsigned int HeapsInUse;   // meaning unknown
     };
 
     BSD3DResourceCreator();

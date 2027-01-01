@@ -19,31 +19,31 @@ namespace ns_hkPlatformObjectWriter_Cache_ctor {
 // field types, their members after offsets)
 
 
-struct hkPointerMap_void_const_void_hkContainerHeapAllo_3f5
+struct hkPointerMap_void_ptr_void_ptr
 {
-    hkPointerMap_void_const_void_hkContainerHeapAllo_3f5() : unk00(0), unk08(0), unk0C((uint32_t)0xffffffff) {}
+    hkPointerMap_void_ptr_void_ptr() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod((uint32_t)0xffffffff) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_map_m_elem;   // 00
+    uint32_t m_map_m_numElems;   // 08
+    uint32_t m_map_m_hashMod;   // 0C
 };
 
-struct hkPointerMap_hkClass_const_int_hkContainerHeapAl_e676
+struct hkPointerMap_hkClass_ptr_int
 {
-    hkPointerMap_hkClass_const_int_hkContainerHeapAl_e676() : unk00(0), unk08(0), unk0C((uint32_t)0xffffffff) {}
+    hkPointerMap_hkClass_ptr_int() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod((uint32_t)0xffffffff) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_map_m_elem;   // 00
+    uint32_t m_map_m_numElems;   // 08
+    uint32_t m_map_m_hashMod;   // 0C
 };
 
-struct hkArray_void_hkContainerHeapAllocator
+struct hkArray_void_ptr
 {
-    hkArray_void_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_void_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 namespace hkPlatformObjectWriter {
@@ -52,9 +52,9 @@ class Cache : public hkReferencedObject
 public:
     Cache();
 
-    hkPointerMap_void_const_void_hkContainerHeapAllo_3f5 m_platformClassFromHostClass;   // 10 hkPointerMap<void const *,void *,hkContainerHeapAllocator>
-    hkPointerMap_hkClass_const_int_hkContainerHeapAl_e676 m_platformClassComputed;   // 20 hkPointerMap<hkClass const *,int,hkContainerHeapAllocator>
-    hkArray_void_hkContainerHeapAllocator m_allocations;   // 30 hkArray<void *,hkContainerHeapAllocator>
+    hkPointerMap_void_ptr_void_ptr m_platformClassFromHostClass;   // 10 hkPointerMap<void const *,void *,hkContainerHeapAllocator>
+    hkPointerMap_hkClass_ptr_int m_platformClassComputed;   // 20 hkPointerMap<hkClass const *,int,hkContainerHeapAllocator>
+    hkArray_void_ptr m_allocations;   // 30 hkArray<void *,hkContainerHeapAllocator>
 };
 }
 

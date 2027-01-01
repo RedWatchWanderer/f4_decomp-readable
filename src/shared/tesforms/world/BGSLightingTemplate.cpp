@@ -178,12 +178,12 @@ struct BGSLightingTemplate_SetDataDirectionalXY_Object
     void BGSLightingTemplate_SetDataDirectionalXY(uint32_t degrees);
 
     uint8_t  unk00[0x34];
-    uint32_t angle; // 0x34
+    uint32_t Data_iDirectionalXY; // 0x34
 };
 
 void BGSLightingTemplate_SetDataDirectionalXY_Object::BGSLightingTemplate_SetDataDirectionalXY(uint32_t degrees)
 {
-    angle = degrees > 360 ? 360 : degrees;
+    Data_iDirectionalXY = degrees > 360 ? 360 : degrees;
 }
 
 // @f4 0x140378d70  shared/tesforms/world/BGSLightingTemplate.cpp:194
@@ -214,19 +214,19 @@ void BGSLightingTemplate::BGSLightingTemplate_SetDataDirectionalZ(uint32_t aiVal
 struct RatioOwnerA0
 {
     uint64_t unk00; // 00
-    uint64_t unk08; // 08
+    uint64_t SourceFiles; // 08
     uint64_t unk10; // 10
     uint64_t unk18; // 18
     uint64_t unk20; // 20
     uint64_t unk28; // 28
     uint64_t unk30; // 30
     float unk38;    // 38
-    float ratio;    // 3C
+    float Data_fDirectionalFade;    // 3C
 };
 
 float BGSLightingTemplate_GetDataDirectionalFade(RatioOwnerA0* owner)
 {
-    return owner->ratio;
+    return owner->Data_fDirectionalFade;
 }
 
 // @f4 0x140378db0  shared/tesforms/world/BGSLightingTemplate.cpp:215
@@ -281,7 +281,7 @@ int BGSLightingTemplate::GetDataFogFar() { return Data_iFogColorFar; }
 // @f4 0x140378de0  shared/tesforms/world/BGSLightingTemplate.cpp:232
 struct C {
     long long unk00;
-    long long unk08;
+    long long SourceFiles;
     long long unk10;
     long long unk18;
     long long unk20;
@@ -300,19 +300,19 @@ struct C {
     unsigned char pad81;
     unsigned char pad82;
     unsigned char pad83;
-    unsigned int unk84;
+    unsigned int Data_iFogColorHighNear;
 };
 
 unsigned int BGSLightingTemplate_GetDataFogHighNear(C* self)
 {
-    return self->unk84;
+    return self->Data_iFogColorHighNear;
 }
 
 // @f4 0x140378df0  shared/tesforms/world/BGSLightingTemplate.cpp:236
 namespace ns_BGSLightingTemplate_GetDataFogHighFar {
 struct BGSLightingTemplate {
     long long unk00;
-    long long unk08;
+    long long SourceFiles;
     long long unk10;
     long long unk18;
     long long unk20;
@@ -595,7 +595,7 @@ float BGSLightingTemplate::BGSLightingTemplate_GetDataFogFarPlane() const
 // @f4 0x140379070  shared/tesforms/world/BGSLightingTemplate.cpp:377
 namespace ns_BGSLightingTemplate_SetDataFogFarPlane {
 struct BGSLightingTemplate {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028;
     float Data_fFogFar;
     void SetDataFogFarPlane(float value);
 };
@@ -644,7 +644,7 @@ float BGSLightingTemplate::BGSLightingTemplate_GetDataFogHeightMid() const
 // @f4 0x140379090  shared/tesforms/world/BGSLightingTemplate.cpp:391
 namespace ns_BGSLightingTemplate_SetDataFogHeightMid {
 struct BGSLightingTemplate {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; int f078;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; int Data_uiLightingTemplateInheritanceFlags;
     float Data_fFogHeightMid;
     void SetDataFogHeightMid(float value);
 };
@@ -722,7 +722,7 @@ float BGSLightingTemplate::BGSLightingTemplate_GetDataFogPower() const
 // @f4 0x140379110  shared/tesforms/world/BGSLightingTemplate.cpp:447
 namespace ns_BGSLightingTemplate_SetDataFogPower {
 struct BGSLightingTemplate {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; int f040;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; int Data_fClipDist;
     float Data_fFogPower;
     void SetDataFogPower(float value);
 };
@@ -737,7 +737,7 @@ void BGSLightingTemplate::SetDataFogPower(float afVal)
 // @f4 0x140379120  shared/tesforms/world/BGSLightingTemplate.cpp:454
 namespace ns_BGSLightingTemplate_GetDataFogClamp {
 struct BGSLightingTemplate {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; int f068;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; int Data_iFogColorFar;
     float Data_fFogClamp;
     float GetDataFogClamp();
 };
@@ -752,7 +752,7 @@ float BGSLightingTemplate::GetDataFogClamp()
 // @f4 0x140379130  shared/tesforms/world/BGSLightingTemplate.cpp:461
 namespace ns_BGSLightingTemplate_SetDataFogClamp {
 struct BGSLightingTemplate {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; int f068;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; int Data_iFogColorFar;
     float Data_fFogClamp;
     void SetDataFogClamp(float value);
 };
@@ -781,7 +781,7 @@ void BGSLightingTemplate_SetDataFogHighDensityScale(layout::BGSLightingTemplate*
 // @f4 0x140379160  shared/tesforms/world/BGSLightingTemplate.cpp:484
 namespace ns_BGSLightingTemplate_GetDataClipDist {
 struct BGSLightingTemplate {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
     float Data_fClipDist;
     float GetDataClipDist();
 };
@@ -796,7 +796,7 @@ float BGSLightingTemplate::GetDataClipDist()
 // @f4 0x140379170  shared/tesforms/world/BGSLightingTemplate.cpp:491
 namespace ns_BGSLightingTemplate_SetDataClipDist {
 struct BGSLightingTemplate {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
     float Data_fClipDist;
     void SetDataClipDist(float value);
 };
@@ -811,7 +811,7 @@ void BGSLightingTemplate::SetDataClipDist(float afVal)
 // @f4 0x140379180  shared/tesforms/world/BGSLightingTemplate.cpp:511
 namespace ns_BGSLightingTemplate_GetDataLightFadeStart {
 struct BGSLightingTemplate {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068;
     float Data_fLightFadeStart;
     float GetDataLightFadeStart();
 };
@@ -826,7 +826,7 @@ float BGSLightingTemplate::GetDataLightFadeStart()
 // @f4 0x140379190  shared/tesforms/world/BGSLightingTemplate.cpp:518
 namespace ns_BGSLightingTemplate_SetDataLightFadeStart {
 struct BGSLightingTemplate {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068;
     float Data_fLightFadeStart;
     void SetDataLightFadeStart(float value);
 };
@@ -841,7 +841,7 @@ void BGSLightingTemplate::SetDataLightFadeStart(float afVal)
 // @f4 0x1403791a0  shared/tesforms/world/BGSLightingTemplate.cpp:525
 namespace ns_BGSLightingTemplate_GetDataLightFadeEnd {
 struct BGSLightingTemplate {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; int f070;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; int Data_fLightFadeStart;
     float Data_fLightFadeEnd;
     float GetDataLightFadeEnd();
 };
@@ -856,7 +856,7 @@ float BGSLightingTemplate::GetDataLightFadeEnd()
 // @f4 0x1403791b0  shared/tesforms/world/BGSLightingTemplate.cpp:532
 namespace ns_BGSLightingTemplate_SetDataLightFadeEnd {
 struct BGSLightingTemplate {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; int f070;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; int Data_fLightFadeStart;
     float Data_fLightFadeEnd;
     void SetDataLightFadeEnd(float value);
 };
@@ -903,14 +903,14 @@ public:
 
     virtual ~TESForm();
     char pad08[0x10 - 0x8];
-    uint32_t flags;             // 0x10
+    uint32_t iFormFlags;             // 0x10
     char pad14[0xB0 - 0x14];
     union
     {
         uint32_t godRaysId;     // 0xB0
         BGSGodRays* godRays;
     };
-    bool IsDeleted() const { return (flags >> 3) & 1; }
+    bool IsDeleted() const { return (iFormFlags >> 3) & 1; }
 };
 
 
@@ -1224,13 +1224,13 @@ ENUM_FORM_ID GetBGSLightingTemplateFactoryFormID(const IFormFactory*)
 
 // @f4 0x1403798e0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSLightingTemplate_112_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSLightingTemplate_112 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSLightingTemplate_112_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSLightingTemplate_112_GetFormName(ConcreteFormFactory_BGSLightingTemplate_112* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSLightingTemplate_112_GetFormName
 
@@ -1246,13 +1246,13 @@ OBJECT_CATEGORY_TYPE GetBGSLightingTemplateFactoryObjectCategory(const IFormFact
 
 // @f4 0x140379900  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectName(ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectName
 

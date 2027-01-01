@@ -92,16 +92,16 @@ void* getVtablehkbFootIkModifier()
 namespace ns_hkbFootIkModifier_Leg_dtor {
 // src: PC_PDB_2019 0x141de3f50
 
-struct hkbClipTrigger {
+struct hkbFootIkModifier_Leg {
     uint8_t unk00[0x58];
-    hkRefObj* m_pntr;
+    hkRefObj* m_ungroundedEvent_m_payload;
 };
 
-void target(hkbClipTrigger* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
+void target(hkbFootIkModifier_Leg* self) {
+    if (self->m_ungroundedEvent_m_payload) {
+        self->m_ungroundedEvent_m_payload->removeReference();
     }
-    self->m_pntr = nullptr;
+    self->m_ungroundedEvent_m_payload = nullptr;
 }
 }   // namespace ns_hkbFootIkModifier_Leg_dtor
 
@@ -126,7 +126,7 @@ void hkbFootIkModifier_Leg_operator_delete(int64_t p)
 class hkbFootIkModifier_Leg {
 public:
     char pad[0x58];
-    hkReferencedObject* m_ground;
+    hkReferencedObject* m_ungroundedEvent_m_payload;
     char pad2[0x90 - 0x60];
 
     __forceinline void operator delete(void* p, hk_size_t) {

@@ -8,7 +8,7 @@ struct ImageSpaceEffectMotionBlur;
 struct ImageSpaceEffectMotionBlur
 {
 	void** pVtable;
-	unsigned char u8;
+	unsigned char bIsActive;
 };
 
 extern float ImageSpaceEffectMotionBlur_fThreshold;
@@ -18,7 +18,7 @@ void ImageSpaceEffect_ctor();
 ImageSpaceEffectMotionBlur* ImageSpaceEffectMotionBlur_ctor(ImageSpaceEffectMotionBlur* apThis)
 {
 	ImageSpaceEffect_ctor();
-	apThis->u8 = 1;
+	apThis->bIsActive = 1;
 	apThis->pVtable = ImageSpaceEffectMotionBlur_vftable;
 	ImageSpaceEffectMotionBlur_fThreshold = 70.0f;
 	return apThis;
@@ -34,7 +34,7 @@ public:
 };
 
 // NiTArray<ImageSpaceEffectItem*> (Gamebryo array: base, max size, size, used size, grow-by).  src: reasoned (layout)
-struct ImageSpaceEffectItemArray {
+struct NiTPrimitiveArray_ImageSpaceEffectParam_ptr {
     void SetAt(uint16_t index, ImageSpaceEffectParam* element)
     {
         if (index >= m_usSize) {
@@ -57,10 +57,10 @@ struct ImageSpaceEffectItemArray {
 };
 
 // ImageSpaceEffectMotionBlur over its ImageSpaceEffect base.  src: RTTI
-struct ImageSpaceEffectMotionBlur_Object {
+struct ImageSpaceEffectMotionBlur {
     const void* const* vtable;
     uint8_t base[0x20];
-    ImageSpaceEffectItemArray items;
+    NiTPrimitiveArray_ImageSpaceEffectParam_ptr pEffectParamList;
 };
 
 // vtable of ImageSpaceEffectMotionBlur (src: RTTI)
@@ -69,12 +69,12 @@ extern const void* const ImageSpaceEffectMotionBlur_vftable[];
 void ImageSpaceEffect_dtor(void* effect);
 
 // src: RTTI (ImageSpaceEffectMotionBlur vtable): its destructor
-void DestroyImageSpaceEffectMotionBlur(ImageSpaceEffectMotionBlur_Object* effect)
+void DestroyImageSpaceEffectMotionBlur(ImageSpaceEffectMotionBlur* effect)
 {
     effect->vtable = ImageSpaceEffectMotionBlur_vftable;
-    if (ImageSpaceEffectParam* item = effect->items.m_pBase[0]) {
+    if (ImageSpaceEffectParam* item = effect->pEffectParamList.m_pBase[0]) {
         delete item;
-        effect->items.SetAt(0, nullptr);
+        effect->pEffectParamList.SetAt(0, nullptr);
     }
     ImageSpaceEffect_dtor(effect);
 }
@@ -128,13 +128,13 @@ namespace ns_ImageSpaceEffectMotionBlur_IsActive {
 extern bool bMBEnable_uValue_str;
 struct ImageSpaceEffectMotionBlur {
     char pad00[8];
-    bool enabled;  // 08
+    bool bIsActive;  // 08
 };
 
 // True when both the global flag at 0x1438c9ad8 and the object's flag are set.
 bool ImageSpaceEffectMotionBlur_IsActive(const ImageSpaceEffectMotionBlur* object)
 {
-    return bMBEnable_uValue_str && object->enabled;
+    return bMBEnable_uValue_str && object->bIsActive;
 }
 }   // namespace ns_ImageSpaceEffectMotionBlur_IsActive
 

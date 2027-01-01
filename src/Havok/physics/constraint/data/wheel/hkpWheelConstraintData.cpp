@@ -400,7 +400,7 @@ class hkpWheelConstraintData
 public:
 	struct Atoms
 	{
-		unsigned short m_transformsAtomType;      // +0x00 (0x20)
+		unsigned short m_suspensionBase_m_type;      // +0x00 (0x20)
 		unsigned short m_transformsAtomPad;       // +0x02
 		unsigned int m_transformsAtomFlags[3];    // +0x04
 
@@ -409,8 +409,8 @@ public:
 
 		unsigned char m_opaqueAtoms[0x50];        // +0x90 (0xb0)
 
-		hkRotationf m_axleFrameA;                 // +0xe0 (0x100)
-		hkRotationf m_axleFrameB;                 // +0x110 (0x130)
+		hkRotationf m_steeringBase_m_rotationA;                 // +0xe0 (0x100)
+		hkRotationf m_steeringBase_m_rotationB;                 // +0x110 (0x130)
 		unsigned char m_tail[0x10];               // +0x140 (0x160)
 	};
 
@@ -465,11 +465,11 @@ void hkpWheelConstraintData::setInBodySpace(hkVector4f const& pivotA, hkVector4f
 	m_atoms.m_transformB.getColumn(2).setCross(m_atoms.m_transformB.getColumn(0),
 	                                           m_atoms.m_transformB.getColumn(1));
 
-	hkRotationf& axleFrameA = m_atoms.m_axleFrameA;
+	hkRotationf& axleFrameA = m_atoms.m_steeringBase_m_rotationA;
 	axleFrameA.getColumn(0) = axleA;
 	axleFrameA.getColumn(0).normalize3();
 
-	hkRotationf& axleFrameB = m_atoms.m_axleFrameB;
+	hkRotationf& axleFrameB = m_atoms.m_steeringBase_m_rotationB;
 	axleFrameB.getColumn(0) = axleB;
 	axleFrameB.getColumn(0).normalize3();
 	m_initialAxleInB = axleFrameB.getColumn(0);
@@ -638,21 +638,21 @@ void hkpWheelConstraintData_getConstraintInfo(hkpWheelConstraintData* apArg1, vo
 // @f4 0x14192e5c0  Havok/physics/constraint/data/wheel/hkpWheelConstraintData.cpp:142
 struct Result
 {
-    uint32_t unk00;
-    uint32_t unk04;
+    uint32_t m_sizeOfExternalRuntime;
+    uint32_t m_numSolverResults;
 };
 
 void hkpWheelConstraintData_getRuntimeInfo(void* unused, uint8_t flag, Result* result)
 {
     if (flag)
     {
-        result->unk04 = 6;
-        result->unk00 = 0x30;
+        result->m_numSolverResults = 6;
+        result->m_sizeOfExternalRuntime = 0x30;
     }
     else
     {
-        result->unk00 = 0;
-        result->unk04 = 0;
+        result->m_sizeOfExternalRuntime = 0;
+        result->m_numSolverResults = 0;
     }
 }
 

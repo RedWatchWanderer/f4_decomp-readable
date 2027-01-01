@@ -390,8 +390,8 @@ protected:
 // src: RTTI, with reasoned names for the sun geometry and glare
 class Sun : public SkyObject {
 public:
-    NiPointer<NiAVObject> spSun;
-    NiPointer<NiAVObject> spGlare;
+    NiPointer<NiAVObject> spSunBaseNode;
+    NiPointer<NiAVObject> spSunGlareNode;
 };
 
 // src: RTTI, with reasoned names for per-layer cloud geometry and textures
@@ -399,14 +399,14 @@ class Clouds : public SkyObject {
 public:
     enum { CloudLayerCount = 32 };
 
-    NiPointer<BSGeometry> spCloudGeometry[CloudLayerCount];
-    NiPointer<NiTexture> spCloudTextures[CloudLayerCount];
-    NiPointer<NiTexture> spTransitionTextures[CloudLayerCount];
+    NiPointer<BSGeometry> spClouds[CloudLayerCount];
+    NiPointer<NiTexture> hTransTexture[CloudLayerCount];
+    NiPointer<NiTexture> spTransTexture[CloudLayerCount];
     NiPointer<NiTexture> spCloudNormalTextures[CloudLayerCount];
     NiPointer<NiTexture> spTransitionNormalTextures[CloudLayerCount];
     bool bTexturesLoaded;
     bool bTransitionActive;
-    bool bReloadTextures;
+    bool bForceUpdate;
 };
 
 // src: RTTI, with reasoned names for precipitation rendering state
@@ -424,10 +424,10 @@ class Precipitation {
     NiPointer<NiNode> spSnowRoot;
     float occlusionTransform[4][4];
     float occlusionBounds[6];
-    float fCurrentPrecipitation;
-    float fLastPrecipitation;
-    float fWetnessUpdateTime;
-    float fWetness;
+    float fLastCubeSize;
+    float fCurrentParticleDensity;
+    float fLastParticleDensity;
+    float PrevWetness;
 };
 
 // src: reasoned names for cell state associated with an interior transition
@@ -540,9 +540,9 @@ void Sky::SetMode(SKY_MODE aeNewMode)
 {
     if (pPrecip) {
         if (tes_2->pInteriorCell && 0.0f == fLastExtWetness) {
-            fLastExtWetness = pPrecip->fWetness;
+            fLastExtWetness = pPrecip->PrevWetness;
         } else {
-            pPrecip->fWetness = fLastExtWetness;
+            pPrecip->PrevWetness = fLastExtWetness;
             fLastExtWetness = 0.0f;
         }
     }
@@ -551,10 +551,10 @@ void Sky::SetMode(SKY_MODE aeNewMode)
     if ((eMode == SKY_MODE_NONE || eMode == SKY_MODE_INTERIOR || eMode == SKY_MODE_WORLD_MAP) && bgoingToFullOrSkydome) {
         ReloadAllTextures();
         if (pClouds) {
-            pClouds->bReloadTextures = true;
+            pClouds->bForceUpdate = true;
         }
-        if (pSun && pSun->spSun) {
-            pSun->spSun->SetAppCulled(aeNewMode == SKY_MODE_SKYDOME_ONLY);
+        if (pSun && pSun->spSunBaseNode) {
+            pSun->spSunBaseNode->SetAppCulled(aeNewMode == SKY_MODE_SKYDOME_ONLY);
         }
     } else if ((eMode == SKY_MODE_SKYDOME_ONLY || eMode == SKY_MODE_FULL || eMode == SKY_MODE_WORLD_MAP) &&
                (aeNewMode == SKY_MODE_NONE || aeNewMode == SKY_MODE_INTERIOR)) {
@@ -571,7 +571,7 @@ void Sky::SetMode(SKY_MODE aeNewMode)
         spRoot->SetAppCulled(!bshowsky);
     }
     if (pSun) {
-        pSun->spGlare->SetAppCulled(!bshowsky);
+        pSun->spSunGlareNode->SetAppCulled(!bshowsky);
     }
 
     if (!bshowsky && BSImagespaceShaderLensFlare_pSolarLensFlare_DO) {
@@ -735,19 +735,19 @@ class Clouds;
 class Precipitation;
 struct Sky {
     Block64 unk000;
-    TESClimate* currentClimate;
-    TESWeather* currentWeather;
-    TESWeather* lastWeather;
-    TESWeather* defaultWeather;
-    TESWeather* overrideWeather;
-    TESRegion* currentRegion;
+    TESClimate* pCurrentClimate;
+    TESWeather* pCurrentWeather;
+    TESWeather* pLastWeather;
+    TESWeather* pDefaultWeather;
+    TESWeather* pOverrideWeather;
+    TESRegion* pCurrentRegion;
     uint64_t pAtmosphere;
     uint64_t pStars;
     uint64_t pSun;
-    Clouds* clouds;
+    Clouds* pClouds;
     uint64_t pMasser;
     uint64_t pSecunda;
-    Precipitation* precipitation;
+    Precipitation* pPrecip;
     Block512 unk0A8;
     Block64 unk2A8;
     Block64 unk2E8;
@@ -757,17 +757,17 @@ struct Sky {
     uint64_t unk340;
     uint64_t unk348;
     uint64_t unk350;
-    float currentGameHour;
-    float lastWeatherUpdate;
-    float currentWeatherPct;
+    float fCurrentGameHour;
+    float fLastWeatherUpdate;
+    float fCurrentWeatherPct;
     uint32_t fLastWindDirection;
     uint32_t fLastWindDirectionRange;
-    uint32_t mode;
+    uint32_t eMode;
     uint64_t pSkySoundList;
     uint64_t unk378;
     uint64_t uiFlashTime;
     uint64_t unk388;
-    float weatherPctSave;
+    float fAccelBeginPct;
     union {
         uint32_t flags;
         struct {
@@ -787,21 +787,21 @@ struct Sky {
 };
 
 void Sky::UpdateWeather() {
-    if (!currentClimate) {
+    if (!pCurrentClimate) {
         return;
     }
 
-    if (overrideWeather) {
-        float elapsed = currentGameHour + (currentGameHour < lastWeatherUpdate ? 24.0f : 0.0f) - lastWeatherUpdate;
+    if (pOverrideWeather) {
+        float elapsed = fCurrentGameHour + (fCurrentGameHour < fLastWeatherUpdate ? 24.0f : 0.0f) - fLastWeatherUpdate;
         if (elapsed > Sky_GetCurrentWeatherDuration(this)) {
             flag21 = 1;
-            overrideWeather = nullptr;
+            pOverrideWeather = nullptr;
         }
     }
 
-    bool shouldUpdate = (overrideWeather == nullptr);
+    bool shouldUpdate = (pOverrideWeather == nullptr);
     bool forceRegionUpdate = false;
-    if (currentWeather && pSaveLoadGame->IsBit1()) {
+    if (pCurrentWeather && pSaveLoadGame->IsBit1()) {
         shouldUpdate = false;
         forceRegionUpdate = true;
     }
@@ -816,81 +816,81 @@ void Sky::UpdateWeather() {
             region = BSTSingletonSDMBase_pinstanceS_PlayerRegionState->defaultRegion;
         }
 
-        bool bvalidWeatherForRegion = !region || TESRegion_UsesWeather(region, currentWeather);
+        bool bvalidWeatherForRegion = !region || TESRegion_UsesWeather(region, pCurrentWeather);
 
-        TESRegion* oldRegion = currentRegion;
+        TESRegion* oldRegion = pCurrentRegion;
         if (oldRegion != region || !bvalidWeatherForRegion || flag21) {
             if (region) {
                 nextWeather = TESRegion_SelectWeather(region);
-                if (currentWeather != nextWeather && bvalidWeatherForRegion) {
+                if (pCurrentWeather != nextWeather && bvalidWeatherForRegion) {
                     if (BSRandom_Float0To1() > Sky_GetCurrentWeatherTimeElapsed(this) / Sky_GetCurrentWeatherDuration(this)) {
-                        nextWeather = currentWeather;
+                        nextWeather = pCurrentWeather;
                     }
                 }
             } else if (oldRegion) {
-                if (currentWeather != defaultWeather && TESWeatherList_UsesWeather(&currentClimate->weatherList, currentWeather)) {
+                if (pCurrentWeather != pDefaultWeather && TESWeatherList_UsesWeather(&pCurrentClimate->weatherList, pCurrentWeather)) {
                     if (BSRandom_Float0To1() > Sky_GetCurrentWeatherTimeElapsed(this) / Sky_GetCurrentWeatherDuration(this)) {
-                        defaultWeather = currentWeather;
+                        pDefaultWeather = pCurrentWeather;
                     }
                 }
-                if (!defaultWeather) {
-                    defaultWeather = TESWeatherList_GetRandomWeather(&currentClimate->weatherList);
+                if (!pDefaultWeather) {
+                    pDefaultWeather = TESWeatherList_GetRandomWeather(&pCurrentClimate->weatherList);
                 }
-                if (!defaultWeather) {
-                    defaultWeather = TESForm_GetFormByNumericID(0x15e);
+                if (!pDefaultWeather) {
+                    pDefaultWeather = TESForm_GetFormByNumericID(0x15e);
                 }
-                nextWeather = defaultWeather;
+                nextWeather = pDefaultWeather;
             }
-            currentRegion = region;
+            pCurrentRegion = region;
         } else if (Sky_GetCurrentWeatherTimeElapsed(this) > Sky_GetCurrentWeatherDuration(this)) {
             if (oldRegion) {
                 nextWeather = TESRegion_SelectWeather(oldRegion);
             } else {
-                defaultWeather = TESWeatherList_GetRandomWeather(&currentClimate->weatherList);
-                if (!defaultWeather) {
-                    defaultWeather = TESForm_GetFormByNumericID(0x15e);
+                pDefaultWeather = TESWeatherList_GetRandomWeather(&pCurrentClimate->weatherList);
+                if (!pDefaultWeather) {
+                    pDefaultWeather = TESForm_GetFormByNumericID(0x15e);
                 }
-                nextWeather = defaultWeather;
+                nextWeather = pDefaultWeather;
             }
         } else if (!oldRegion) {
-            if (!defaultWeather) {
-                defaultWeather = TESWeatherList_GetRandomWeather(&currentClimate->weatherList);
+            if (!pDefaultWeather) {
+                pDefaultWeather = TESWeatherList_GetRandomWeather(&pCurrentClimate->weatherList);
             }
-            if (!defaultWeather) {
-                defaultWeather = TESForm_GetFormByNumericID(0x15e);
+            if (!pDefaultWeather) {
+                pDefaultWeather = TESForm_GetFormByNumericID(0x15e);
             }
-            nextWeather = defaultWeather;
+            nextWeather = pDefaultWeather;
         }
     } else {
-        nextWeather = overrideWeather;
+        nextWeather = pOverrideWeather;
     }
 
-    if (!currentWeather && !nextWeather) {
-        if (!defaultWeather) {
-            defaultWeather = TESWeatherList_GetRandomWeather(&currentClimate->weatherList);
+    if (!pCurrentWeather && !nextWeather) {
+        if (!pDefaultWeather) {
+            pDefaultWeather = TESWeatherList_GetRandomWeather(&pCurrentClimate->weatherList);
         }
-        if (!defaultWeather) {
-            defaultWeather = TESForm_GetFormByNumericID(0x15e);
+        if (!pDefaultWeather) {
+            pDefaultWeather = TESForm_GetFormByNumericID(0x15e);
         }
-        nextWeather = defaultWeather;
+        nextWeather = pDefaultWeather;
     }
 
     bool notifyRegions = forceRegionUpdate;
-    if (nextWeather && (!lastWeather || flag4) && nextWeather != currentWeather) {
-        if (!(flags & 0x1000010u) && mode != 1 && mode != 2) {
-            lastWeather = currentWeather;
+    if (nextWeather && (!pLastWeather || flag4) && nextWeather != pCurrentWeather) {
+        if (!(flags & 0x1000010u) && eMode != 1 && eMode != 2) {
+            pLastWeather = pCurrentWeather;
         } else {
-            lastWeather = nullptr;
-            if (precipitation) {
-                Precipitation_FlushAll(precipitation);
+            pLastWeather = nullptr;
+            if (pPrecip) {
+                Precipitation_FlushAll(pPrecip);
             }
-            if (clouds) {
-                Clouds_ClearTransTextures(clouds);
+            if (pClouds) {
+                Clouds_ClearTransTextures(pClouds);
             }
         }
-        currentWeather = nextWeather;
+        pCurrentWeather = nextWeather;
         if (!pSaveLoadGame->IsBit1()) {
-            lastWeatherUpdate = currentGameHour;
+            fLastWeatherUpdate = fCurrentGameHour;
         }
         flag0 = 1;
         flag22 = 0;
@@ -903,41 +903,41 @@ void Sky::UpdateWeather() {
         TESRegionList* list = BSTSingletonSDMBase_pinstanceS_TESDataHandler->regionList;
         if (list) {
             for (TESRegionListNode* node = &list->head; node && node->region; node = node->next) {
-                TESRegion_SetCurrentWeather(node->region, currentWeather);
+                TESRegion_SetCurrentWeather(node->region, pCurrentWeather);
             }
         }
     }
 
-    if (!currentWeather) {
-        currentWeatherPct = 0.0f;
-    } else if (!lastWeather) {
-        currentWeatherPct = 1.0f;
+    if (!pCurrentWeather) {
+        fCurrentWeatherPct = 0.0f;
+    } else if (!pLastWeather) {
+        fCurrentWeatherPct = 1.0f;
     } else {
-        float elapsed = currentGameHour + (currentGameHour < lastWeatherUpdate ? 24.0f : 0.0f) - lastWeatherUpdate;
-        float transDuration = (static_cast<float>(currentWeather->transDelta) / 255.0f) * (fWeatherTransMax_uValue_str - fWeatherTransMin_uValue_str) + fWeatherTransMin_uValue_str;
-        currentWeatherPct = elapsed / transDuration;
+        float elapsed = fCurrentGameHour + (fCurrentGameHour < fLastWeatherUpdate ? 24.0f : 0.0f) - fLastWeatherUpdate;
+        float transDuration = (static_cast<float>(pCurrentWeather->transDelta) / 255.0f) * (fWeatherTransMax_uValue_str - fWeatherTransMin_uValue_str) + fWeatherTransMin_uValue_str;
+        fCurrentWeatherPct = elapsed / transDuration;
     }
 
     if (flags & 8u) {
-        currentWeatherPct = (currentWeatherPct - weatherPctSave) * (fWeatherTransAccel_uValue_str + 1.0f) + weatherPctSave;
+        fCurrentWeatherPct = (fCurrentWeatherPct - fAccelBeginPct) * (fWeatherTransAccel_uValue_str + 1.0f) + fAccelBeginPct;
     }
 
-    if (currentWeatherPct > 1.0f) {
+    if (fCurrentWeatherPct > 1.0f) {
         flags &= ~8u;
-        lastWeather = nullptr;
-        currentWeatherPct = 1.0f;
-        weatherPctSave = 0.0f;
+        pLastWeather = nullptr;
+        fCurrentWeatherPct = 1.0f;
+        fAccelBeginPct = 0.0f;
     }
 
     Sky_UpdateSkyStaticReferences(this);
 
-    if (currentWeather && lastWeather) {
+    if (pCurrentWeather && pLastWeather) {
         flags |= 0x400000u;
     } else {
         flags &= ~0x400000u;
     }
 
-    bool rainOcclusion = bPrecipitationOcclusion_uValue_str && currentWeather && (currentWeather->weatherFlags & 0x40u);
+    bool rainOcclusion = bPrecipitationOcclusion_uValue_str && pCurrentWeather && (pCurrentWeather->weatherFlags & 0x40u);
     if (rainOcclusion != Precipitation_bRainOcclusion) {
         Precipitation_ToggleRainOcclusion();
     }
@@ -977,7 +977,7 @@ struct TESWeatherFog {
 class TESWeather {
 public:
   char pad000[0xa80];
-  TESWeatherFog FogData;
+  TESWeatherFog fFogData;
 };
 
 class Sky;
@@ -1140,53 +1140,53 @@ void Sky::UpdateFog() {
       else
         fday = 0.0f;
       float fNightBasis = 1.0f - fday;
-      fFogDistances[0] = fNightBasis * pCurrentWeather->FogData.fNightNear + fday * pCurrentWeather->FogData.fDayNear;
-      fFogDistances[1] = fNightBasis * pCurrentWeather->FogData.fNightFar + fday * pCurrentWeather->FogData.fDayFar;
+      fFogDistances[0] = fNightBasis * pCurrentWeather->fFogData.fNightNear + fday * pCurrentWeather->fFogData.fDayNear;
+      fFogDistances[1] = fNightBasis * pCurrentWeather->fFogData.fNightFar + fday * pCurrentWeather->fFogData.fDayFar;
       fFogDistances[4] =
-          fNightBasis * pCurrentWeather->FogData.fNightNearHeightMid + fday * pCurrentWeather->FogData.fDayNearHeightMid;
-      fFogDistances[5] = fNightBasis * pCurrentWeather->FogData.fNightNearHeightRange +
-                         fday * pCurrentWeather->FogData.fDayNearHeightRange;
+          fNightBasis * pCurrentWeather->fFogData.fNightNearHeightMid + fday * pCurrentWeather->fFogData.fDayNearHeightMid;
+      fFogDistances[5] = fNightBasis * pCurrentWeather->fFogData.fNightNearHeightRange +
+                         fday * pCurrentWeather->fFogData.fDayNearHeightRange;
       fFogDistances[6] =
-          fNightBasis * pCurrentWeather->FogData.fNightFarHeightMid + fday * pCurrentWeather->FogData.fDayFarHeightMid;
-      fFogDistances[7] = fNightBasis * pCurrentWeather->FogData.fNightFarHeightRange +
-                         fday * pCurrentWeather->FogData.fDayFarHeightRange;
-      fFogPower = fNightBasis * pCurrentWeather->FogData.fNightPower + fday * pCurrentWeather->FogData.fDayPower;
-      fFogClamp = fNightBasis * pCurrentWeather->FogData.fNightClamp + fday * pCurrentWeather->FogData.fDayClamp;
-      fFogHighDensityScale = fNightBasis * pCurrentWeather->FogData.fNightHighDensityScale +
-                             fday * pCurrentWeather->FogData.fDayHighDensityScale;
+          fNightBasis * pCurrentWeather->fFogData.fNightFarHeightMid + fday * pCurrentWeather->fFogData.fDayFarHeightMid;
+      fFogDistances[7] = fNightBasis * pCurrentWeather->fFogData.fNightFarHeightRange +
+                         fday * pCurrentWeather->fFogData.fDayFarHeightRange;
+      fFogPower = fNightBasis * pCurrentWeather->fFogData.fNightPower + fday * pCurrentWeather->fFogData.fDayPower;
+      fFogClamp = fNightBasis * pCurrentWeather->fFogData.fNightClamp + fday * pCurrentWeather->fFogData.fDayClamp;
+      fFogHighDensityScale = fNightBasis * pCurrentWeather->fFogData.fNightHighDensityScale +
+                             fday * pCurrentWeather->fFogData.fDayHighDensityScale;
       if (pLastWeather) {
         fFogDistances[0] *= fCurrentWeatherPct;
         fFogDistances[0] +=
-            (fNightBasis * pLastWeather->FogData.fNightNear + fday * pLastWeather->FogData.fDayNear) *
+            (fNightBasis * pLastWeather->fFogData.fNightNear + fday * pLastWeather->fFogData.fDayNear) *
             (1.0f - fCurrentWeatherPct);
         fFogDistances[1] *= fCurrentWeatherPct;
-        fFogDistances[1] += (fNightBasis * pLastWeather->FogData.fNightFar + fday * pLastWeather->FogData.fDayFar) *
+        fFogDistances[1] += (fNightBasis * pLastWeather->fFogData.fNightFar + fday * pLastWeather->fFogData.fDayFar) *
                             (1.0f - fCurrentWeatherPct);
         fFogDistances[4] *= fCurrentWeatherPct;
-        fFogDistances[4] += (fNightBasis * pLastWeather->FogData.fNightNearHeightMid +
-                             fday * pLastWeather->FogData.fDayNearHeightMid) *
+        fFogDistances[4] += (fNightBasis * pLastWeather->fFogData.fNightNearHeightMid +
+                             fday * pLastWeather->fFogData.fDayNearHeightMid) *
                             (1.0f - fCurrentWeatherPct);
         fFogDistances[5] *= fCurrentWeatherPct;
-        fFogDistances[5] += (fNightBasis * pLastWeather->FogData.fNightNearHeightRange +
-                             fday * pLastWeather->FogData.fDayNearHeightRange) *
+        fFogDistances[5] += (fNightBasis * pLastWeather->fFogData.fNightNearHeightRange +
+                             fday * pLastWeather->fFogData.fDayNearHeightRange) *
                             (1.0f - fCurrentWeatherPct);
         fFogDistances[6] *= fCurrentWeatherPct;
-        fFogDistances[6] += (fNightBasis * pLastWeather->FogData.fNightFarHeightMid +
-                             fday * pLastWeather->FogData.fDayFarHeightMid) *
+        fFogDistances[6] += (fNightBasis * pLastWeather->fFogData.fNightFarHeightMid +
+                             fday * pLastWeather->fFogData.fDayFarHeightMid) *
                             (1.0f - fCurrentWeatherPct);
         fFogDistances[7] *= fCurrentWeatherPct;
-        fFogDistances[7] += (fNightBasis * pLastWeather->FogData.fNightFarHeightRange +
-                             fday * pLastWeather->FogData.fDayFarHeightRange) *
+        fFogDistances[7] += (fNightBasis * pLastWeather->fFogData.fNightFarHeightRange +
+                             fday * pLastWeather->fFogData.fDayFarHeightRange) *
                             (1.0f - fCurrentWeatherPct);
         fFogPower *= fCurrentWeatherPct;
-        fFogPower += (fNightBasis * pLastWeather->FogData.fNightPower + fday * pLastWeather->FogData.fDayPower) *
+        fFogPower += (fNightBasis * pLastWeather->fFogData.fNightPower + fday * pLastWeather->fFogData.fDayPower) *
                      (1.0f - fCurrentWeatherPct);
         fFogClamp *= fCurrentWeatherPct;
-        fFogClamp += (fNightBasis * pLastWeather->FogData.fNightClamp + fday * pLastWeather->FogData.fDayClamp) *
+        fFogClamp += (fNightBasis * pLastWeather->fFogData.fNightClamp + fday * pLastWeather->fFogData.fDayClamp) *
                      (1.0f - fCurrentWeatherPct);
         fFogHighDensityScale *= fCurrentWeatherPct;
-        fFogHighDensityScale += (fNightBasis * pLastWeather->FogData.fNightHighDensityScale +
-                                 fday * pLastWeather->FogData.fDayHighDensityScale) *
+        fFogHighDensityScale += (fNightBasis * pLastWeather->fFogData.fNightHighDensityScale +
+                                 fday * pLastWeather->fFogData.fDayHighDensityScale) *
                                 (1.0f - fCurrentWeatherPct);
       }
     }
@@ -1259,15 +1259,15 @@ struct TESWeather {
 };
 struct Sky {
   unsigned char sceneAndClimate[0x48];
-  TESWeather *currentWeather, *lastWeather;
+  TESWeather *pCurrentWeather, *pLastWeather;
   unsigned char skyLighting[0x31c - 0x58];
-  float windSpeed, windAngle, windTurbulence;
-  float fogDistances[8], fogHeight, fogPower, fogClamp, fogHighDensityScale;
-  float currentGameHour, lastWeatherUpdate, currentWeatherPct;
-  float lastWindDirection, lastWindDirectionRange;
-  unsigned mode;
+  float fWindSpeed, fWindAngle, fWindTurbulence;
+  float fFogDistances[8], fFogHeight, fFogPower, fFogClamp, fFogHighDensityScale;
+  float fCurrentGameHour, fLastWeatherUpdate, fCurrentWeatherPct;
+  float fLastWindDirection, fLastWindDirectionRange;
+  unsigned eMode;
   unsigned char skySoundAndFlash[0x394 - 0x370];
-  unsigned flags;
+  unsigned uiFlags;
   void UpdateWind();
 };
 struct WeatherUpdateState {
@@ -1283,41 +1283,41 @@ extern float BSRandom_Float(float low, float high);
 
 // src: Sky weather and wind fields in the public class layout.
 void Sky::UpdateWind() {
-  if (!currentWeather || mode != 3)
+  if (!pCurrentWeather || eMode != 3)
     return;
-  float foldWindSpeed = windSpeed;
-  windSpeed = currentWeather->speed / 255.0f;
-  if (lastWeather) {
-    windSpeed *= currentWeatherPct;
-    windSpeed += (lastWeather->speed / 255.0f) * (1.0f - currentWeatherPct);
+  float foldWindSpeed = fWindSpeed;
+  fWindSpeed = pCurrentWeather->speed / 255.0f;
+  if (pLastWeather) {
+    fWindSpeed *= fCurrentWeatherPct;
+    fWindSpeed += (pLastWeather->speed / 255.0f) * (1.0f - fCurrentWeatherPct);
   }
-  if (foldWindSpeed != windSpeed) {
-    flags |= 0x100000;
-    BSShaderManager_fWindMagnitude = windSpeed;
+  if (foldWindSpeed != fWindSpeed) {
+    uiFlags |= 0x100000;
+    BSShaderManager_fWindMagnitude = fWindSpeed;
   }
-  float oldTurbulence = windTurbulence;
-  windTurbulence = currentWeather->turbulence / 255.0f;
-  if (lastWeather) {
-    windTurbulence *= currentWeatherPct;
-    windTurbulence +=
-        (lastWeather->turbulence / 255.0f) * (1.0f - currentWeatherPct);
+  float oldTurbulence = fWindTurbulence;
+  fWindTurbulence = pCurrentWeather->turbulence / 255.0f;
+  if (pLastWeather) {
+    fWindTurbulence *= fCurrentWeatherPct;
+    fWindTurbulence +=
+        (pLastWeather->turbulence / 255.0f) * (1.0f - fCurrentWeatherPct);
   }
-  if (oldTurbulence != windTurbulence || foldWindSpeed != windSpeed) {
-    flags |= 0x100000;
-    BSShaderManager_fWindFrequency = (1.0f - windTurbulence) * fWindLowestFrequency_uValue_str +
-                    windTurbulence * fWindHighestFrequency_uValue_str;
+  if (oldTurbulence != fWindTurbulence || foldWindSpeed != fWindSpeed) {
+    uiFlags |= 0x100000;
+    BSShaderManager_fWindFrequency = (1.0f - fWindTurbulence) * fWindLowestFrequency_uValue_str +
+                    fWindTurbulence * fWindHighestFrequency_uValue_str;
     BSShaderManager_fWindMinSpeed =
-        ((1.0f - windTurbulence) + windTurbulence * fWindSpeedLowestLowMultiplier_uValue_str) * windSpeed;
+        ((1.0f - fWindTurbulence) + fWindTurbulence * fWindSpeedLowestLowMultiplier_uValue_str) * fWindSpeed;
     BSShaderManager_fWindMaxSpeed =
-        ((1.0f - windTurbulence) + windTurbulence * fWindSpeedHighestHighMultiplier_uValue_str) * windSpeed;
+        ((1.0f - fWindTurbulence) + fWindTurbulence * fWindSpeedHighestHighMultiplier_uValue_str) * fWindSpeed;
   }
-  float direction = currentWeather->direction / 255.0f * 360.0f;
-  float range = currentWeather->directionRange / 255.0f * 180.0f;
-  if (((flags & 3) > 0) ||
+  float direction = pCurrentWeather->direction / 255.0f * 360.0f;
+  float range = pCurrentWeather->directionRange / 255.0f * 180.0f;
+  if (((uiFlags & 3) > 0) ||
       (static_cast<unsigned char>(pSaveLoadGame->flags >> 1) & 1) ||
-      direction != lastWindDirection || range != lastWindDirectionRange) {
-    lastWindDirection = direction;
-    lastWindDirectionRange = range;
+      direction != fLastWindDirection || range != fLastWindDirectionRange) {
+    fLastWindDirection = direction;
+    fLastWindDirectionRange = range;
     float offset = range * 0.5f;
     if (offset > 0.0f) {
       float deviation = offset;
@@ -1338,9 +1338,9 @@ void Sky::UpdateWind() {
       angle -= TWOPI_Sky;
     else if (angle < 0.0f)
       angle += TWOPI_Sky;
-    flags |= 0x100000;
-    windAngle = angle;
-    BSShaderManager_fWindAngle = windAngle;
+    uiFlags |= 0x100000;
+    fWindAngle = angle;
+    BSShaderManager_fWindAngle = fWindAngle;
   }
 }
 }   // namespace ns_Sky_UpdateWind
@@ -1801,10 +1801,10 @@ public:
 namespace BSModelDB {
     struct DBTraits {
         struct ArgsType {
-            ArgsType() : uiLODFadeMult(0), uiLoadLevel(0), bPrepareAfterLoad(true), bFaceGenModel(false), bUseErrorMarker(true),
+            ArgsType() : eLODFadeMult(0), uiLoadLevel(0), bPrepareAfterLoad(true), bFaceGenModel(false), bUseErrorMarker(true),
                          bPerformProcess(true), bCreateFadeNode(false), bLoadTextures(true) {}
 
-            uint32_t uiLODFadeMult;
+            uint32_t eLODFadeMult;
             uint32_t uiLoadLevel;
             uint8_t bPrepareAfterLoad : 1;
             uint8_t bFaceGenModel : 1;
@@ -1835,12 +1835,12 @@ namespace BSResource {
     public:
         bool IsLoaded() const
         {
-            uint32_t uiState = uiCtrl & 0x70000000;
+            uint32_t uiState = Ctrl & 0x70000000;
             return uiState == 0x30000000 || uiState == 0x40000000;
         }
 
         char pad_00[0xc];
-        volatile uint32_t uiCtrl;
+        volatile uint32_t Ctrl;
         char pad_10[0x10];
         T Data;
     };
@@ -2257,22 +2257,22 @@ struct ReferenceEffect {
       methods->deleteThis(this);
   }
 };
-struct EffectPtr {
-  ReferenceEffect *p;
+struct NiPointer_ReferenceEffect {
+  ReferenceEffect *m_pObject;
   void clear() {
-    if (p) {
-      ReferenceEffect *old = p;
-      p = 0;
+    if (m_pObject) {
+      ReferenceEffect *old = m_pObject;
+      m_pObject = 0;
       old->release();
     }
   }
-  void set(const EffectPtr &rhs) {
-    ReferenceEffect *old = p;
-    ReferenceEffect *value = rhs.p;
+  void set(const NiPointer_ReferenceEffect &rhs) {
+    ReferenceEffect *old = m_pObject;
+    ReferenceEffect *value = rhs.m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->m_uiRefCount);
-      p = value;
+      m_pObject = value;
       if (old)
         old->release();
     }
@@ -2294,14 +2294,14 @@ extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern bool Sky_EffectsEnabled;
 extern bool MagicTarget_IsSpellTarget(void *, MagicItem *);
 extern void TESObjectREFR_QuickRelease_MagicItem(Player *, MagicItem *, Player *, void *);
-struct ActorHandle {
-  unsigned value;
-  ActorHandle(unsigned n) : value(n) {}
-  ActorHandle(const ActorHandle &h) : value(h.value) {}
+struct BSPointerHandle_Actor {
+  unsigned iBits;
+  BSPointerHandle_Actor(unsigned n) : iBits(n) {}
+  BSPointerHandle_Actor(const BSPointerHandle_Actor &h) : iBits(h.iBits) {}
 };
-extern bool MagicTarget_Dispel_BSPointerHandle(void *, const MagicItem *, ActorHandle, void *);
+extern bool MagicTarget_Dispel_BSPointerHandle(void *, const MagicItem *, BSPointerHandle_Actor, void *);
 extern void ReferenceEffect_InstantiateHitEffects(SkyEffectController &, BSSimpleList<ReferenceEffect *> *);
-extern void *NiPointer_ReferenceEffect_operator_assign_Sky_2(EffectPtr *, ReferenceEffect *);
+extern void *NiPointer_ReferenceEffect_operator_assign_Sky_2(NiPointer_ReferenceEffect *, ReferenceEffect *);
 extern void BSSimpleList_ReferenceEffect_dtor(BSSimpleList<ReferenceEffect *> *);
 struct Sky {
   char skyState[0x48];
@@ -2313,7 +2313,7 @@ struct Sky {
   char modeState[0x394 - 0x370];
   unsigned uiFlags;
   char extraState[0x420 - 0x398];
-  EffectPtr spCurrentReferenceEffect, spLastReferenceEffect;
+  NiPointer_ReferenceEffect spCurrentReferenceEffect, spLastReferenceEffect;
   SkyEffectController EffectController;
   void UpdateEffects();
 };
@@ -2322,8 +2322,8 @@ void Sky::UpdateEffects() {
   if (eMode != ::Sky::SM_FULL)
     return;
   if ((uiFlags & 3) > 0) {
-    if (spLastReferenceEffect.p) {
-      spLastReferenceEffect.p->pController = 0;
+    if (spLastReferenceEffect.m_pObject) {
+      spLastReferenceEffect.m_pObject->pController = 0;
       spLastReferenceEffect.clear();
     }
     spLastReferenceEffect.set(spCurrentReferenceEffect);
@@ -2337,10 +2337,10 @@ void Sky::UpdateEffects() {
       MagicItem *spell = pLastWeather->spell;
       if (spell && MagicTarget_IsSpellTarget(&pPlayer_2->magicTarget, spell))
         MagicTarget_Dispel_BSPointerHandle(&pPlayer_2->magicTarget, spell,
-                      ActorHandle(BSUntypedPointerHandle_21_5_hNull), 0);
+                      BSPointerHandle_Actor(BSUntypedPointerHandle_21_5_hNull), 0);
     }
   }
-  if (!spCurrentReferenceEffect.p && pCurrentWeather &&
+  if (!spCurrentReferenceEffect.m_pObject && pCurrentWeather &&
       EffectController.methods->getEffect(&EffectController) &&
       pCurrentWeather->fadeIn * (1.f / 255.f) <= fCurrentWeatherPct) {
     BSSimpleList<ReferenceEffect *> TmpList;
@@ -2350,21 +2350,21 @@ void Sky::UpdateEffects() {
     NiPointer_ReferenceEffect_operator_assign_Sky_2(&spCurrentReferenceEffect, TmpList.m_item);
     BSSimpleList_ReferenceEffect_dtor(&TmpList);
   }
-  if (spLastReferenceEffect.p &&
+  if (spLastReferenceEffect.m_pObject &&
       (pLastWeather ? pLastWeather->fadeOut * (1.f / 255.f) : -1.f) <=
           fCurrentWeatherPct) {
-    spLastReferenceEffect.p->pController = 0;
+    spLastReferenceEffect.m_pObject->pController = 0;
     spLastReferenceEffect.clear();
   }
-  if (spCurrentReferenceEffect.p) {
-    ReferenceEffect *model = spCurrentReferenceEffect.p->methods->asModel(
-        spCurrentReferenceEffect.p);
+  if (spCurrentReferenceEffect.m_pObject) {
+    ReferenceEffect *model = spCurrentReferenceEffect.m_pObject->methods->asModel(
+        spCurrentReferenceEffect.m_pObject);
     if (model)
       model->methods->setActive(model, !Sky_EffectsEnabled);
   }
-  if (spLastReferenceEffect.p) {
+  if (spLastReferenceEffect.m_pObject) {
     ReferenceEffect *model =
-        spLastReferenceEffect.p->methods->asModel(spLastReferenceEffect.p);
+        spLastReferenceEffect.m_pObject->methods->asModel(spLastReferenceEffect.m_pObject);
     if (model)
       model->methods->setActive(model, !Sky_EffectsEnabled);
   }
@@ -2691,18 +2691,18 @@ public:
         virtual BSContainer::ForEachResult operator()(TESObjectSTAT* stat) = 0;
     };
 
-    void ForEachSkyStatic(SkyStaticFunctor& functor) { skyStatics.ForEach(functor); }
+    void ForEachSkyStatic(SkyStaticFunctor& functor) { SkyStaticsA.ForEach(functor); }
 
     char pad000[0xdd8];
-    BSTArray<TESObjectSTAT*, BSTArrayHeapAllocator> skyStatics;
+    BSTArray<TESObjectSTAT*, BSTArrayHeapAllocator> SkyStaticsA;
 };
 
 class SkyStaticFindFunctor : public TESWeather::SkyStaticFunctor {
 public:
-    SkyStaticFindFunctor(TESBoundObject* object) : pObject(object), bFound(false) {}
+    SkyStaticFindFunctor(TESBoundObject* object) : rTargetObj(object), bFound(false) {}
     virtual BSContainer::ForEachResult operator()(TESObjectSTAT* stat);
 
-    TESBoundObject* pObject;
+    TESBoundObject* rTargetObj;
     bool bFound;
 };
 
@@ -2718,7 +2718,7 @@ class Sky {
 public:
     class SkyStaticRefData {
     public:
-        BSPointerHandle<TESObjectREFR> hRef;
+        BSPointerHandle<TESObjectREFR> Data_First;
         bool bInCurrentWeather : 1;
         bool bInLastWeather : 1;
     };
@@ -2739,7 +2739,7 @@ public:
 bool Sky::UpdateSkyStaticReference(SkyStaticRefData& data)
 {
     bool bResult = false;
-    BSPointerHandle<TESObjectREFR> hRef = data.hRef;
+    BSPointerHandle<TESObjectREFR> hRef = data.Data_First;
     NiPointer<TESObjectREFR> spskyStaticRef;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spskyStaticRef);
     if (spskyStaticRef && spskyStaticRef->Get3D()) {
@@ -2969,18 +2969,18 @@ void GetTimes(float afGameHour, TESWeather::ColorTime& aeTime1, TESWeather::Colo
 namespace ns_ColorCIELabToRGB {
 extern "C" float powf(float, float);
 
-struct LabColor {
-    float lightness, a, b;
+struct NiColor {
+    float r, g, b;
 };
 
 struct RGBColor {
-    float red, green, blue;
+    float r, g, b;
 };
 
 // src: REASONED from the CIELAB inverse transfer, D65 white point and sRGB transfer
-void ConvertLabToRGB(const LabColor& cielch, RGBColor& aOut) {
-    float y = (cielch.lightness + 16.0f) / 116.0f;
-    float x = cielch.a / 500.0f + y;
+void ConvertLabToRGB(const NiColor& cielch, RGBColor& aOut) {
+    float y = (cielch.r + 16.0f) / 116.0f;
+    float x = cielch.g / 500.0f + y;
     float z = y - cielch.b / 200.0f;
 
     y = y * y * y > 0.008856f ? y * y * y : (y - 16.0f / 116.0f) / 7.787f;
@@ -2997,9 +2997,9 @@ void ConvertLabToRGB(const LabColor& cielch, RGBColor& aOut) {
     r = r > 0.0031308f ? 1.055f * powf(r, 1.0f / 2.4f) - 0.055f : 12.92f * r;
     g = g > 0.0031308f ? 1.055f * powf(g, 1.0f / 2.4f) - 0.055f : 12.92f * g;
     b = b > 0.0031308f ? 1.055f * powf(b, 1.0f / 2.4f) - 0.055f : 12.92f * b;
-    aOut.red = r;
-    aOut.green = g;
-    aOut.blue = b;
+    aOut.r = r;
+    aOut.g = g;
+    aOut.b = b;
 }
 }   // namespace ns_ColorCIELabToRGB
 
@@ -3008,17 +3008,17 @@ namespace ns_ColorRGBtoCIELab {
 extern "C" float powf(float, float);
 
 struct ColorRGB {
-    float red, green, blue;
+    float r, g, b;
 };
 
 struct NiColor {
-    float lightness, a, b;
+    float r, g, b;
 };
 
 void ColorRGBtoCIELab(const ColorRGB& rgb, NiColor& aOut) {
-    float r = rgb.red;
-    float g = rgb.green;
-    float b = rgb.blue;
+    float r = rgb.r;
+    float g = rgb.g;
+    float b = rgb.b;
     r = r > 0.04045f ? powf((r + 0.055f) / 1.055f, 2.4f) : r / 12.92f;
     g = g > 0.04045f ? powf((g + 0.055f) / 1.055f, 2.4f) : g / 12.92f;
     b = b > 0.04045f ? powf((b + 0.055f) / 1.055f, 2.4f) : b / 12.92f;
@@ -3032,8 +3032,8 @@ void ColorRGBtoCIELab(const ColorRGB& rgb, NiColor& aOut) {
     x = x > 0.008856f ? powf(x, 1.0f / 3.0f) : 7.787f * x + 16.0f / 116.0f;
     y = y > 0.008856f ? powf(y, 1.0f / 3.0f) : 7.787f * y + 16.0f / 116.0f;
     z = z > 0.008856f ? powf(z, 1.0f / 3.0f) : 7.787f * z + 16.0f / 116.0f;
-    aOut.lightness = 116.0f * y - 16.0f;
-    aOut.a = 500.0f * (x - y);
+    aOut.r = 116.0f * y - 16.0f;
+    aOut.g = 500.0f * (x - y);
     aOut.b = 200.0f * (y - z);
 }
 }   // namespace ns_ColorRGBtoCIELab
@@ -3053,31 +3053,31 @@ struct TESClimate
 struct Sky
 {
     char pad0[0x40];
-    TESClimate* source;   // 0x40
+    TESClimate* pCurrentClimate;   // 0x40
     char pad1[0x394 - 0x48];
-    uint32_t flags;             // 0x394
+    uint32_t uiFlags;             // 0x394
 
     float Sky_GetBeginSunriseColors();
 };
 
 float Sky::Sky_GetBeginSunriseColors()
 {
-    if (flags & 0x2000)
+    if (uiFlags & 0x2000)
     {
-        if ((flags & 0x200) && source)
+        if ((uiFlags & 0x200) && pCurrentClimate)
         {
-            Sky_GetSunriseBegin_fcache = (float)source->value * 0.16666667f;
-            flags &= ~0x200;
+            Sky_GetSunriseBegin_fcache = (float)pCurrentClimate->value * 0.16666667f;
+            uiFlags &= ~0x200;
         }
         float t = Sky_GetSunriseBegin_fcache - Sky_fDaytimeColorExtension_uValue_str;
         if (t < 0.0f)
         {
             Sky_GetBeginSunriseColors_fcache = 0.0f;
-            flags &= ~0x2000;
+            uiFlags &= ~0x2000;
             return Sky_GetBeginSunriseColors_fcache;
         }
         Sky_GetBeginSunriseColors_fcache = t;
-        flags &= ~0x2000;
+        uiFlags &= ~0x2000;
     }
     return Sky_GetBeginSunriseColors_fcache;
 }

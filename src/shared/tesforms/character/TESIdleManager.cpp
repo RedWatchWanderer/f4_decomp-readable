@@ -115,10 +115,10 @@ namespace ns_TESIdleManager_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -128,10 +128,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESIdleManager_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -151,8 +151,8 @@ EVENT_COLLECT_FILTER* EVENT_COLLECT_FILTER_ctor_TESIdleManager(EVENT_COLLECT_FIL
 // A 32-bit value at +0x0 with a flag at +0x4 saying it is set.
 struct OptionalInt
 {
-	int m_value;  // 00
-	bool m_set;   // 04
+	int AnimationFilter;  // 00
+	bool bDefaultCheckConditions;   // 04
 
 	OptionalInt* EVENT_COLLECT_FILTER_ctor_uint(int aAnimationFilter);
 };
@@ -160,8 +160,8 @@ struct OptionalInt
 // Stores the value, marks it set and returns the object.
 OptionalInt* OptionalInt::EVENT_COLLECT_FILTER_ctor_uint(int aAnimationFilter)
 {
-	m_value = aAnimationFilter;
-	m_set = true;
+	AnimationFilter = aAnimationFilter;
+	bDefaultCheckConditions = true;
 	return this;
 }
 
@@ -195,7 +195,7 @@ public:
 
     uint8_t GetFormType() const { return cFormType; }
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -207,7 +207,7 @@ class BGSAction : public TESForm {};
 class NiFormArray;
 class TESIdleForm : public TESForm {
 public:
-    TESConditionItem* pConditions;
+    TESConditionItem* Conditions;
     uint64_t uiData;
     NiFormArray* pChildIdles;
     TESIdleForm* pParentIdle;
@@ -269,15 +269,15 @@ void TESIdleManager::RemoveLoadedIdle(void* apIdle)
 // @f4 0x1405aa330  shared/tesforms/character/TESIdleManager.cpp:129
 struct TESIdleManager_AddIdleForAction_Source {
     char unknown0[0x28];
-    uint32_t index;
+    uint32_t uiIndex;
 };
 
 struct TESIdleManager_AddIdleForAction_Table {
     char unknown0[8];
-    void** slots;
-    uint32_t unknown10;
-    uint32_t size;
-    uint32_t used;
+    void** ActionAnimA_m_pBase;
+    uint32_t ActionAnimA_m_uiMaxSize;
+    uint32_t ActionAnimA_m_uiSize;
+    uint32_t ActionAnimA_m_uiESize;
 };
 
 void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(TESIdleManager_AddIdleForAction_Table* table, uint32_t size);
@@ -286,17 +286,17 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(TESIdleManager_Add
 void TESIdleManager_AddIdleForAction(void* unused, void* apIdle, TESIdleManager_AddIdleForAction_Source* apAction, TESIdleManager_AddIdleForAction_Table* apRoot)
 {
     if (apIdle && apAction && apRoot) {
-        uint32_t uiindex = apAction->index;
-        if (uiindex >= apRoot->size) {
+        uint32_t uiindex = apAction->uiIndex;
+        if (uiindex >= apRoot->ActionAnimA_m_uiSize) {
             NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(apRoot, uiindex + 1);
         }
-        if (uiindex >= apRoot->size) {
-            apRoot->size = uiindex + 1;
-            apRoot->used++;
-        } else if (!apRoot->slots[uiindex]) {
-            apRoot->used++;
+        if (uiindex >= apRoot->ActionAnimA_m_uiSize) {
+            apRoot->ActionAnimA_m_uiSize = uiindex + 1;
+            apRoot->ActionAnimA_m_uiESize++;
+        } else if (!apRoot->ActionAnimA_m_pBase[uiindex]) {
+            apRoot->ActionAnimA_m_uiESize++;
         }
-        apRoot->slots[uiindex] = apIdle;
+        apRoot->ActionAnimA_m_pBase[uiindex] = apIdle;
     }
 }
 
@@ -342,7 +342,7 @@ struct NiFormArray
 {
 	void* vptr;
 	TESForm** m_pBase;
-	unsigned m_uiReserved;
+	unsigned m_uiMaxSize;
 	unsigned m_uiSize;
 	unsigned m_uiESize;
 
@@ -357,7 +357,7 @@ struct NiFormArray
 struct IDLE_ANIM_ROOT
 {
 	NiFormArray ActionAnimA;
-	NiFormArray ActionAnimB;
+	NiFormArray LooseAnimA;
 };
 
 // A hash bucket entry in the case-insensitive idle array map.
@@ -433,17 +433,17 @@ void TESIdleManager::DestroyRootIdleArrayForms()
 				value->ActionAnimA.m_pBase[j] = nullptr;
 			value->ActionAnimA.ResetCounts();
 
-			unsigned count2 = value->ActionAnimB.m_uiSize;
+			unsigned count2 = value->LooseAnimA.m_uiSize;
 			for (unsigned k = 0; k < count2; ++k)
 			{
-				TESForm* form = NiFormArray_GetFormAt(&value->ActionAnimB, k);
+				TESForm* form = NiFormArray_GetFormAt(&value->LooseAnimA, k);
 				if (form)
 					delete form;
 			}
-			for (unsigned m = 0; m < value->ActionAnimB.m_uiSize; ++m)
-				value->ActionAnimB.m_pBase[m] = nullptr;
-			value->ActionAnimB.m_uiSize = 0;
-			value->ActionAnimB.m_uiESize = 0;
+			for (unsigned m = 0; m < value->LooseAnimA.m_uiSize; ++m)
+				value->LooseAnimA.m_pBase[m] = nullptr;
+			value->LooseAnimA.m_uiSize = 0;
+			value->LooseAnimA.m_uiESize = 0;
 		}
 	}
 }
@@ -500,7 +500,7 @@ struct TESIdleForm;
 
 struct BSFixedString
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct TESIdleForm
@@ -534,7 +534,7 @@ public:
     ~BSFixedString() throw();
     BSFixedString& operator=(const BSFixedString& other) throw();
     const char* QString() const throw();
-    const char* data;
+    const char* pData;
 };
 
 
@@ -593,7 +593,7 @@ public:
     ~BSFixedString() throw();
     BSFixedString& operator=(const BSFixedString& other) throw();
     const char* QString() const throw();
-    const char* data;
+    const char* pData;
 };
 
 
@@ -1003,29 +1003,29 @@ public:
 
     void SetAt(uint32_t index, T element)
     {
-        if (index >= size)
+        if (index >= ActionAnimA_m_uiSize)
         {
-            size = index + 1;
+            ActionAnimA_m_uiSize = index + 1;
             if (element != 0)
-                ++usedCount;
+                ++ActionAnimA_m_uiESize;
         }
         else if (element != 0)
         {
-            if (base[index] == 0)
-                ++usedCount;
+            if (ActionAnimA_m_pBase[index] == 0)
+                ++ActionAnimA_m_uiESize;
         }
-        else if (base[index] != 0)
+        else if (ActionAnimA_m_pBase[index] != 0)
         {
-            --usedCount;
+            --ActionAnimA_m_uiESize;
         }
-        base[index] = element;
+        ActionAnimA_m_pBase[index] = element;
     }
 
-    T* base;
-    uint32_t maxSize;
-    uint32_t size;
-    uint32_t usedCount;
-    uint32_t growBy;
+    T* ActionAnimA_m_pBase;
+    uint32_t ActionAnimA_m_uiMaxSize;
+    uint32_t ActionAnimA_m_uiSize;
+    uint32_t ActionAnimA_m_uiESize;
+    uint32_t ActionAnimA_m_uiGrowBy;
 };
 
 struct TESIdleManager
@@ -1041,7 +1041,7 @@ void TESIdleManager::TESIdleManager_RemoveAsActionRoot(TESForm* apIdle)
         NiTLargePrimitiveArray<TESForm*>* proot = TESIdleManager_GetIdleAnimRoot_TESForm(apIdle);
         if (proot)
         {
-            uint32_t uicount = proot->size;
+            uint32_t uicount = proot->ActionAnimA_m_uiSize;
             for (uint32_t i = 0; i < uicount; ++i)
             {
                 if (proot->NiFormArray_GetFormAt(i) == apIdle)
@@ -1079,7 +1079,7 @@ struct GlobalState
 struct Entry
 {
     char unk00[0x10];
-    uint32_t flags;            // 0x10
+    uint32_t iFormFlags;            // 0x10
 };
 
 struct Match
@@ -1162,7 +1162,7 @@ Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(TESIdleManager* source, Form* 
             if (item) {
                 uint32_t key = apAction->uiIndex;
                 Entry* entry = NiFormArray_GetFormAt(item, key);
-                if (entry && !((uint8_t)(entry->flags >> 5) & 1)) {
+                if (entry && !((uint8_t)(entry->iFormFlags >> 5) & 1)) {
                     QueryContext paramdata;
                     ConditionCheckParams_ctor_TESForm(&paramdata, apActionRef, apTargetRef, 0);
                     result = TESIdleForm_GetIdleToPlay(entry, &paramdata, referenceData);
@@ -1254,25 +1254,25 @@ struct ObjectEventFinder {
         BSTArray<const TESIdleForm*, BSScrapArrayAllocator>& arOutArray,
         const EVENT_COLLECT_FILTER* apFilterData,
         bool abIgnoreConditions)
-        : pActionRef(apActionRef),
-          pActivatedRef(apActivatedRef),
-          pOutArray(&arOutArray),
-          pFilterData(apFilterData),
-          bIgnoreConditions(abIgnoreConditions),
-          bFound(false) {
-        if (!pActionRef) pActionRef = apActivatedRef;
+        : pTestActionRef(apActionRef),
+          pTestActivatedRef(apActivatedRef),
+          rOutArray(&arOutArray),
+          pFilter(apFilterData),
+          bIgnoreConditionsC(abIgnoreConditions),
+          bSuccess(false) {
+        if (!pTestActionRef) pTestActionRef = apActivatedRef;
     }
 
     BSContainer::ForEachResult operator()(TESIdleForm* apIdle) {
         return ObjectEventFinder_operator_call(this, apIdle);
     }
 
-    const TESObjectREFR* pActionRef;
-    const TESObjectREFR* pActivatedRef;
-    BSTArray<const TESIdleForm*, BSScrapArrayAllocator>* pOutArray;
-    const EVENT_COLLECT_FILTER* pFilterData;
-    bool bIgnoreConditions;
-    bool bFound;
+    const TESObjectREFR* pTestActionRef;
+    const TESObjectREFR* pTestActivatedRef;
+    BSTArray<const TESIdleForm*, BSScrapArrayAllocator>* rOutArray;
+    const EVENT_COLLECT_FILTER* pFilter;
+    bool bIgnoreConditionsC;
+    bool bSuccess;
 };
 
 class TESIdleForm : public TESForm {
@@ -1325,7 +1325,7 @@ bool TESIdleManager::CollectActionIdlesForRoot(
     if (pactionroot) {
         ObjectEventFinder eventfinder(apActionRef, apActivatedRef, arOutArray, apFilterData, abIgnoreConditionsC);
         pactionroot->ForEachIdle(eventfinder);
-        bResult = eventfinder.bFound;
+        bResult = eventfinder.bSuccess;
     }
     return bResult;
 }
@@ -1741,18 +1741,18 @@ struct Filter {
     void* field60;
     void* field68;
 };
-struct Input { void* field00; void* field08; void* field10; void* field18; void* value; };
-struct Context { void* first; void** second; ItemArray* array; };
+struct TESIdleForm { void* field00; void* SourceFiles; void* field10; void* field18; void* Conditions; };
+struct Context { void* arActionRef; void** apTargetRef; ItemArray* arIdleArray; };
 void ConditionCheckParams_ctor_TESForm(Filter*, void*, void*, int);
 bool TESCondition_IsTrue_ConditionCheckParams(void*, Filter*);
-bool TESIdleForm_CheckIdleEvent(Input*);
-int TESIdleManager_lambda_75c70356_operator_call(Context* context, Input* apIdle)
+bool TESIdleForm_CheckIdleEvent(TESIdleForm*);
+int TESIdleManager_lambda_75c70356_operator_call(Context* context, TESIdleForm* apIdle)
 {
     Filter paramData;
-    ConditionCheckParams_ctor_TESForm(&paramData, context->first, *context->second, 0);
-    int result = TESCondition_IsTrue_ConditionCheckParams(&apIdle->value, &paramData) != 0;
+    ConditionCheckParams_ctor_TESForm(&paramData, context->arActionRef, *context->apTargetRef, 0);
+    int result = TESCondition_IsTrue_ConditionCheckParams(&apIdle->Conditions, &paramData) != 0;
     if (result == 1 && TESIdleForm_CheckIdleEvent(apIdle)) {
-        ItemArray* array = context->array;
+        ItemArray* array = context->arIdleArray;
 
         uint32_t index = array->base.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&array->allocator), array->allocator.capacity, 8);
         if (index != 0xffffffff) {
@@ -1799,10 +1799,10 @@ namespace ns_TESIdleManager_lambda_db9e3c93_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1812,10 +1812,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESIdleManager_lambda_db9e3c93_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -2061,21 +2061,21 @@ int32_t Find_IDLE_ANIM_ROOT(const void* self, const uint64_t* val, uint32_t star
 
 // @f4 0x1405ac5e0  bscore/bstarrayalg.h:220
 namespace ns_Find_IDLE_ANIM_ROOT_BSScrapArrayAllocator_IDLE_ANIM_ROOT {
-struct PointerArray {
-    void* vtbl;
-    const void** items;
+struct BSTArray_IDLE_ANIM_ROOT_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    const void** pBuffer;
     signed char pad10[8];
-    uint32_t size;
+    uint32_t iSize;
 };
 
-int Find_IDLE_ANIM_ROOT_BSScrapArrayAllocator_IDLE_ANIM_ROOT(PointerArray* arArray, LookupKey* arValue)
+int Find_IDLE_ANIM_ROOT_BSScrapArrayAllocator_IDLE_ANIM_ROOT(BSTArray_IDLE_ANIM_ROOT_ptr_BSScrapArrayAllocator* arArray, LookupKey* arValue)
 {
     int found = -1;
-    for (unsigned int index = 0; index < arArray->size; ++index)
+    for (unsigned int index = 0; index < arArray->iSize; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = arArray->items + index;
+        const void** slot = arArray->pBuffer + index;
         if (*slot == arValue->object)
             found = index;
     }
@@ -2139,9 +2139,9 @@ struct TESIdleForm;
 struct NiFormArray
 {
     char pad00[8];
-    TESIdleForm** data;  // 0x08
+    TESIdleForm** m_pBase;  // 0x08
     char pad10[4];
-    uint32_t size;          // 0x14
+    uint32_t m_uiSize;          // 0x14
 };
 
 struct TESIdleForm
@@ -2162,11 +2162,11 @@ void TESIdleForm::TESIdleForm_ForEachIdle_lambda_75c70356(void* arFunc)
         bool done = false;
         while (!done)
         {
-            if (uiindex >= pChildIdles->size)
+            if (uiindex >= pChildIdles->m_uiSize)
                 done = true;
             else
             {
-                TESIdleForm* child = pChildIdles->data[uiindex];
+                TESIdleForm* child = pChildIdles->m_pBase[uiindex];
                 if (child)
                     child->TESIdleForm_ForEachIdle_lambda_75c70356(arFunc);
                 ++uiindex;
@@ -2183,9 +2183,9 @@ struct TESIdleForm;
 struct NiFormArray
 {
     char pad00[8];
-    TESIdleForm** data;  // 0x08
+    TESIdleForm** m_pBase;  // 0x08
     char pad10[4];
-    uint32_t size;          // 0x14
+    uint32_t m_uiSize;          // 0x14
 };
 
 struct TESIdleForm
@@ -2206,11 +2206,11 @@ void TESIdleForm::TESIdleForm_ForEachIdle_ObjectEventFinder(void* arFunc)
         bool done = false;
         while (!done)
         {
-            if (uiindex >= pChildIdles->size)
+            if (uiindex >= pChildIdles->m_uiSize)
                 done = true;
             else
             {
-                TESIdleForm* child = pChildIdles->data[uiindex];
+                TESIdleForm* child = pChildIdles->m_pBase[uiindex];
                 if (child)
                     child->TESIdleForm_ForEachIdle_ObjectEventFinder(arFunc);
                 ++uiindex;
@@ -2229,7 +2229,7 @@ struct TESConditionItem
 {
     TESConditionItem* pNext;   // 0x00
     uint8_t pad08[0x28];                // 0x08
-    uint8_t cFlags;                     // 0x30
+    uint8_t Data_iFlags;                     // 0x30
 };
 
 struct ConditionCheckParams
@@ -2293,7 +2293,7 @@ bool TESCondition::TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck
             if (!bInOr)
             {
                 bblockval = arIsTrueFunc(*pItem, aParamData);
-                if ((pItem->cFlags & 1) != 0)
+                if ((pItem->Data_iFlags & 1) != 0)
                 {
                     bInOr = true;
                 }
@@ -2308,7 +2308,7 @@ bool TESCondition::TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck
                 {
                     bblockval = arIsTrueFunc(*pItem, aParamData);
                 }
-                if ((pItem->cFlags & 1) == 0)
+                if ((pItem->Data_iFlags & 1) == 0)
                 {
                     bInOr = false;
                     bretval &= bblockval;
@@ -2559,28 +2559,28 @@ namespace ns_NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM_ROOT
 extern "C" void *NiMalloc_uint64(unsigned int bytes);
 extern "C" char NiTMapBase_vftable_IDLE_ANIM_ROOT;
 
-struct MapStub
+struct NiTMapBase
 {
     void *vtable;
-    unsigned int bucketCount;
+    unsigned int m_uiHashSize;
     unsigned int pad0c;
-    void *buckets;
-    unsigned int size;
+    void *m_ppkHashTable;
+    unsigned int m_kAllocator;
 
     // src: RTTI vtable ??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@@PEBVNiObject@@I@@6B@ - stores the table vtable,
     // allocates the bucket array and clears it.
-    MapStub *NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM_ROOT_ctor(unsigned int buckets_);
+    NiTMapBase *NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM_ROOT_ctor(unsigned int buckets_);
 };
 
-MapStub *MapStub::NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM_ROOT_ctor(unsigned int uiHashSize)
+NiTMapBase *NiTMapBase::NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM_ROOT_ctor(unsigned int uiHashSize)
 {
-    this->bucketCount = uiHashSize;
+    this->m_uiHashSize = uiHashSize;
     this->vtable = &NiTMapBase_vftable_IDLE_ANIM_ROOT;
-    this->size = 0;
+    this->m_kAllocator = 0;
 
     void *table = NiMalloc_uint64(uiHashSize * 8);
-    this->buckets = table;
-    memset(table, 0, (size_t)this->bucketCount * 8);
+    this->m_ppkHashTable = table;
+    memset(table, 0, (size_t)this->m_uiHashSize * 8);
 
     return this;
 }
@@ -2650,24 +2650,24 @@ extern "C" void* memset_2(void* dest, int value, size_t count);
 
 struct NiTStringTemplateMap {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_uiHashSize;
     uint32_t unk0c;
-    void* unk10;
-    uint32_t unk18;
+    void* m_ppkHashTable;
+    uint32_t m_kAllocator;
     uint32_t unk1c;
-    uint8_t unk20;
+    uint8_t m_bCopy;
 };
 
 extern "C" NiTStringTemplateMap* NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_ctor(NiTStringTemplateMap* self, uint32_t uiHashSize, uint8_t bCopy)
 {
     self->vtable = &NiTMapBase_vftable_IDLE_ANIM_ROOT;
-    self->unk08 = uiHashSize;
-    self->unk18 = 0;
+    self->m_uiHashSize = uiHashSize;
+    self->m_kAllocator = 0;
     void* mem = NiMalloc_uint64(uiHashSize * 8);
-    self->unk10 = mem;
-    memset_2(mem, 0, static_cast<size_t>(self->unk08) * 8);
+    self->m_ppkHashTable = mem;
+    memset_2(mem, 0, static_cast<size_t>(self->m_uiHashSize) * 8);
     self->vtable = &NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_vftable;
-    self->unk20 = bCopy;
+    self->m_bCopy = bCopy;
     return self;
 }
 }   // namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_ctor
@@ -2698,23 +2698,23 @@ void IDLE_ANIM_ROOTPtrArrayScrap::BSScrapArray_IDLE_ANIM_ROOT_dtor()
 
 // @f4 0x1405acdd0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_IDLE_ANIM_ROOT_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_IDLE_ANIM_ROOT_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_dtor()
+void BSTArray_IDLE_ANIM_ROOT_ptr_BSScrapArrayAllocator::BSTArray_IDLE_ANIM_ROOT_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -2750,7 +2750,7 @@ void TESIdleFormPtrArray::BSTArray_TESIdleForm_BSTArrayHeapAllocator_dtor()
 // @f4 0x1405acec0  gamebryo/corelibs/nimain/nitmap.inl:17
 namespace ns_NiTMap_char_IDLE_ANIM_ROOT_dtor {
 // NiTMap<const char*, IDLE_ANIM_ROOT*> (Gamebryo hash map; hash table at +0x10).  src: RTTI
-struct NiTMap_char_IDLE_ANIM_ROOT {
+struct NiTMap_char_ptr_IDLE_ANIM_ROOT_ptr {
     const void* const* vtable;
     uint32_t m_uiHashSize;
     void** m_ppkHashTable;
@@ -2760,12 +2760,12 @@ struct NiTMap_char_IDLE_ANIM_ROOT {
 extern const void* const NiTMap_char_IDLE_ANIM_ROOT_vftable[];
 extern const void* const NiTMapBase_vftable_IDLE_ANIM_ROOT[];
 // RemoveAll of this map type
-void NiTMapBase_RemoveAll_IDLE_ANIM_ROOT(NiTMap_char_IDLE_ANIM_ROOT* map);
+void NiTMapBase_RemoveAll_IDLE_ANIM_ROOT(NiTMap_char_ptr_IDLE_ANIM_ROOT_ptr* map);
 // NiFree
 void NiFree_NiMemoryDefines(void* memory);
 
 // src: RTTI: destructor of NiTMap<const char*, IDLE_ANIM_ROOT*> (NiTMapBase destructor inlined)
-void DestroyNiTMap_char_IDLE_ANIM_ROOT(NiTMap_char_IDLE_ANIM_ROOT* map)
+void DestroyNiTMap_char_IDLE_ANIM_ROOT(NiTMap_char_ptr_IDLE_ANIM_ROOT_ptr* map)
 {
     map->vtable = NiTMap_char_IDLE_ANIM_ROOT_vftable;
     NiTMapBase_RemoveAll_IDLE_ANIM_ROOT(map);
@@ -2807,7 +2807,7 @@ void NiTMapBase_DFALL_NiTMapItem_char_IDLE_ANIM_ROOT_char_IDLE_ANIM_ROOT_dtor(Id
 // @f4 0x1405acf40  gamebryo/corelibs/nimain/nitstringmap.inl:40
 namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor {
 extern void* NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_vftable[];extern void* NiTMap_char_IDLE_ANIM_ROOT_vftable[];extern void* NiTMapBase_vftable_IDLE_ANIM_ROOT[];void NiFree_NiMemoryDefines(void*);
-struct Item{Item* next;const char* key;void* value;};struct Map{void* vtable;unsigned hashSize,field0c;Item** buckets;void* field18;bool copy;void NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();void NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor();};void Map::NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor(){vtable=NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_vftable;if(copy){for(unsigned i=0;i<hashSize;++i){Item* item=buckets[i];while(item){Item* old=item;item=item->next;NiFree_NiMemoryDefines((void*)old->key);}}}vtable=NiTMap_char_IDLE_ANIM_ROOT_vftable;NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();vtable=NiTMapBase_vftable_IDLE_ANIM_ROOT;NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();NiFree_NiMemoryDefines(buckets);}
+struct NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr{NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* m_pkNext;const char* m_key;void* m_val;};struct NiTStringTemplateMap{void* vtable;unsigned m_uiHashSize,field0c;NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr** m_ppkHashTable;void* field18;bool m_bCopy;void NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();void NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor();};void NiTStringTemplateMap::NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor(){vtable=NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_vftable;if(m_bCopy){for(unsigned i=0;i<m_uiHashSize;++i){NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* item=m_ppkHashTable[i];while(item){NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* old=item;item=item->m_pkNext;NiFree_NiMemoryDefines((void*)old->m_key);}}}vtable=NiTMap_char_IDLE_ANIM_ROOT_vftable;NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();vtable=NiTMapBase_vftable_IDLE_ANIM_ROOT;NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();NiFree_NiMemoryDefines(m_ppkHashTable);}
 }   // namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_dtor
 
 // @f4 0x1405acfe0
@@ -2904,15 +2904,15 @@ enum class ConditionCommand : unsigned {
 };
 // The stored condition index is relative to the script command section.
 struct TESConditionItem {
-    TESConditionItem* next;
+    TESConditionItem* pNext;
     union {
         void* global;
         float value;
     } comparison;
-    unsigned runOnRef, dataID;
-    unsigned short function;
-    void* parameters[2];
-    unsigned char flags, runOnObject;
+    unsigned Data_hRunOnRef, Data_uiDataID;
+    unsigned short Data_FunctionData_iFunction;
+    void* Data_FunctionData_pParam[2];
+    unsigned char Data_iFlags, Data_eObject;
 };
 struct AnimationGraphHolder {
     void* vtable;
@@ -2922,25 +2922,25 @@ struct TESObjectREFR {
     AnimationGraphHolder graph;
 };
 struct ConditionCheckParams {
-    TESObjectREFR* subject;
-    TESObjectREFR* target;
+    TESObjectREFR* pActionRef;
+    TESObjectREFR* pTargetRef;
 };
-struct FurnitureConditionFilter {
-    unsigned entryExitMask;
-    bool evaluateOtherConditions;
+struct EVENT_COLLECT_FILTER {
+    unsigned AnimationFilter;
+    bool bDefaultCheckConditions;
 };
-struct ConditionFilterContext {
-    const FurnitureConditionFilter* filter;
+struct ConditionItemIsTrueForActivateObjectCheck {
+    const EVENT_COLLECT_FILTER* pFilter;
 };
 bool IAnimationGraphManagerHolder_HasAnimationGraphManager(AnimationGraphHolder*);
 bool TESConditionItem_IsTrue_ConditionCheckParams(const TESConditionItem*, ConditionCheckParams&);
 
-bool ConditionItemIsTrueForActivateObjectCheck_operator_call(const ConditionFilterContext* context, const TESConditionItem* arItem,
+bool ConditionItemIsTrueForActivateObjectCheck_operator_call(const ConditionItemIsTrueForActivateObjectCheck* context, const TESConditionItem* arItem,
                    ConditionCheckParams& arParams) {
     bool result = true;
-    const FurnitureConditionFilter* filter = context->filter;
+    const EVENT_COLLECT_FILTER* filter = context->pFilter;
     if (filter) {
-        switch (static_cast<ConditionCommand>(arItem->function + 0x1000u)) {
+        switch (static_cast<ConditionCommand>(arItem->Data_FunctionData_iFunction + 0x1000u)) {
         case ConditionCommand::GET_ITEM_COUNT:
         case ConditionCommand::GET_IS_RACE:
         case ConditionCommand::GET_IS_ID:
@@ -2957,7 +2957,7 @@ bool ConditionItemIsTrueForActivateObjectCheck_operator_call(const ConditionFilt
         case ConditionCommand::GET_ACTIVATION_HEIGHT:
         case ConditionCommand::GET_KNOCKSTATE_ENUM:
         case ConditionCommand::CURR_FURN_HAS_KEYWORD:
-            if (arItem->runOnObject == 1 || arParams.subject != arParams.target)
+            if (arItem->Data_eObject == 1 || arParams.pActionRef != arParams.pTargetRef)
                 result = TESConditionItem_IsTrue_ConditionCheckParams(arItem, arParams);
             break;
         case ConditionCommand::GET_ACTOR_VALUE:
@@ -2996,16 +2996,16 @@ bool ConditionItemIsTrueForActivateObjectCheck_operator_call(const ConditionFilt
             break;
         case ConditionCommand::IS_FURN_ENTRYTYPE:
         case ConditionCommand::IS_FURN_EXITTYPE:
-            result = (reinterpret_cast<uintptr_t>(arItem->parameters[0]) & filter->entryExitMask) > 0;
+            result = (reinterpret_cast<uintptr_t>(arItem->Data_FunctionData_pParam[0]) & filter->AnimationFilter) > 0;
             break;
         case ConditionCommand::GET_GRAPH_VARIABLE_FLOAT:
         case ConditionCommand::GET_GRAPH_VARIABLE_INT:
-            if ((arItem->runOnObject == 0 && arParams.subject && IAnimationGraphManagerHolder_HasAnimationGraphManager(&arParams.subject->graph)) ||
-                (arItem->runOnObject == 0 && arParams.target && IAnimationGraphManagerHolder_HasAnimationGraphManager(&arParams.target->graph)))
+            if ((arItem->Data_eObject == 0 && arParams.pActionRef && IAnimationGraphManagerHolder_HasAnimationGraphManager(&arParams.pActionRef->graph)) ||
+                (arItem->Data_eObject == 0 && arParams.pTargetRef && IAnimationGraphManagerHolder_HasAnimationGraphManager(&arParams.pTargetRef->graph)))
                 result = TESConditionItem_IsTrue_ConditionCheckParams(arItem, arParams);
             break;
         default:
-            result = !filter->evaluateOtherConditions || TESConditionItem_IsTrue_ConditionCheckParams(arItem, arParams);
+            result = !filter->bDefaultCheckConditions || TESConditionItem_IsTrue_ConditionCheckParams(arItem, arParams);
             break;
         }
     } else {
@@ -3187,7 +3187,7 @@ struct IDLE_ANIM_ROOT
     void* m20; // +0x20
     void* LooseAnimA_m_pBase; // +0x28
     uint8_t pad30[0x10];
-    unsigned char m40; // +0x40
+    void* BehaviorGraphName; // +0x40
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3200,7 +3200,7 @@ void* BSFixedString_dtor(void*, int);
 
 void* IDLE_ANIM_ROOT_scalar_deleting_dtor(IDLE_ANIM_ROOT* apArg1, int apArg2)
 {
-    BSFixedString_dtor(&apArg1->m40, apArg2);
+    BSFixedString_dtor(&apArg1->BehaviorGraphName, apArg2);
     void* value2 = apArg1->LooseAnimA_m_pBase;
     apArg1->m20 = NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
     NiFree_NiMemoryDefines(value2);
@@ -3433,14 +3433,14 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkNext;
+    uint64_t m_key;
+    uint64_t m_val;
 };
 
 extern "C" void NiTMap_char_IDLE_ANIM_ROOT_DeleteItem(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
-    pkItem->unk10 = 0;
+    pkItem->m_val = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -3452,13 +3452,13 @@ extern "C" void NiTMap_char_IDLE_ANIM_ROOT_DeleteItem(void* self, NiTMap_TESFile
 struct Cls {
     void** vtable;
     uint8_t unk08[8];
-    void** buckets;
+    void** m_ppkHashTable;
 };
 
 extern "C" bool NiTMapBase_GetAt_char(Cls* self, void* key, void** val)
 {
     uint32_t uiIndex = reinterpret_cast<uint32_t(*)(Cls*)>(self->vtable[1])(self);
-    void* pkItem = self->buckets[uiIndex];
+    void* pkItem = self->m_ppkHashTable[uiIndex];
     if (pkItem != nullptr) {
         do {
             void* value = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pkItem) + 8);
@@ -3563,7 +3563,7 @@ bool NiTStringTemplateMap_IsKeysEqual_NiTMap(void*, const char* pcKey1, const ch
 struct LookupTable
 {
     uint8_t unknown000[8];
-    uint32_t modulus;
+    uint32_t m_uiHashSize;
 };
 
 uint32_t BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_KeyToHashIndex(LookupTable* object, const char* text)
@@ -3571,7 +3571,7 @@ uint32_t BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_KeyToHashIndex(LookupTable* 
     uint32_t hash = 0;
     for (const char* current = text; *current; ++current)
         hash = hash * 33 + (char)tolower(*current);
-    return hash % object->modulus;
+    return hash % object->m_uiHashSize;
 }
 
 // @f4 0x1405ade30  gamebryo/corelibs/nimain/nitmapbase.inl:171
@@ -3652,27 +3652,27 @@ void BSTArray_TESIdleForm_BSTArrayHeapAllocator_Remove(void* storage, uint32_t f
 // @f4 0x1405adfb0  gamebryo/corelibs/nimain/nitmapbase.inl:130
 namespace ns_NiTMapBase_RemoveAll_IDLE_ANIM_ROOT {
 // src: New Vegas Hash-map clear / remove all entries reference.
-struct MapEntry
+struct NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr
 {
-    MapEntry* next;
+    NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* m_pkNext;
 };
-struct PointerMap
+struct NiTMapBase
 {
     virtual void vf00();
     virtual void KeyToHashIndex();
     virtual void IsKeysEqual();
     virtual void SetValue();
-    virtual void ClearValue(MapEntry*);
+    virtual void ClearValue(NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr*);
     virtual void NewItem();
-    virtual void DeleteItem(MapEntry*);
+    virtual void DeleteItem(NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr*);
 
     unsigned int m_uiHashSize;
-    MapEntry** m_ppkHashTable;
+    NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr** m_ppkHashTable;
     int m_kAllocator_m_uiCount;
 
     void __thiscall NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();
 };
-void __thiscall PointerMap::NiTMapBase_RemoveAll_IDLE_ANIM_ROOT()
+void __thiscall NiTMapBase::NiTMapBase_RemoveAll_IDLE_ANIM_ROOT()
 {
     unsigned int i;
 
@@ -3680,8 +3680,8 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_IDLE_ANIM_ROOT()
     {
         while (this->m_ppkHashTable[i] != 0)
         {
-            MapEntry* pkSave = this->m_ppkHashTable[i];
-            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->next;
+            NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* pkSave = this->m_ppkHashTable[i];
+            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->m_pkNext;
             this->ClearValue(pkSave);
             this->DeleteItem(pkSave);
         }
@@ -3693,18 +3693,18 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_IDLE_ANIM_ROOT()
 
 // @f4 0x1405ae060  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveAt {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_TESIdleForm_ptr {
+    BSTArrayIterator_TESIdleForm_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_TESIdleForm_ptr(const BSTArrayIterator_TESIdleForm_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_TESIdleForm_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveAt(Iterator pos);
+    BSTArrayIterator_TESIdleForm_ptr BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_TESIdleForm_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_TESIdleForm_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     void Clear()
@@ -3728,38 +3728,38 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
+BSTArrayIterator_TESIdleForm_ptr PointerArray::BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_TESIdleForm_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_TESIdleForm_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_TESIdleForm_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x1405ae100  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_TESIdleForm_ptr {
+    BSTArrayIterator_TESIdleForm_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_TESIdleForm_ptr(const BSTArrayIterator_TESIdleForm_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_TESIdleForm_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
+    BSTArrayIterator_TESIdleForm_ptr BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_TESIdleForm_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_TESIdleForm_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
+BSTArrayIterator_TESIdleForm_ptr PointerArray::BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_TESIdleForm_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
@@ -3769,9 +3769,9 @@ Iterator PointerArray::BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BST
     }
     base.MoveItems(allocator.data, index, base.size - moved, moved, sizeof(void*));
     if (--base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_TESIdleForm_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_TESIdleForm_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
@@ -3794,11 +3794,11 @@ void BSTArray_TESIdleForm_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, u
 namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt {
 extern int MemoryManager_Instance_uiinitFence;
 struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-struct Node{Node* next;void* key;void* value;};
-struct Map{virtual void slot0();virtual unsigned Hash(void*);virtual bool Equal(void*,void*);virtual void Set(Node*,void*,void*);unsigned bucketCount;Node** buckets;unsigned count;unsigned reserved;bool keepKey;void NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(void*,void*);};
-void Map::NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(void* pcKey,void* val){unsigned uiIndex=Hash(pcKey);Node* pkItem=buckets[uiIndex];while(pkItem){if(Equal(pcKey,pkItem->key)){if(!keepKey)pkItem->key=pcKey;pkItem->value=val;return;}pkItem=pkItem->next;}
+struct NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr{NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* m_pkNext;void* m_key;void* m_val;};
+struct NiTStringTemplateMap{virtual void slot0();virtual unsigned Hash(void*);virtual bool Equal(void*,void*);virtual void Set(NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr*,void*,void*);unsigned m_uiHashSize;NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr** m_ppkHashTable;unsigned m_kAllocator;unsigned reserved;bool m_bCopy;void NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(void*,void*);};
+void NiTStringTemplateMap::NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(void* pcKey,void* val){unsigned uiIndex=Hash(pcKey);NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* pkItem=m_ppkHashTable[uiIndex];while(pkItem){if(Equal(pcKey,pkItem->m_key)){if(!m_bCopy)pkItem->m_key=pcKey;pkItem->m_val=val;return;}pkItem=pkItem->m_pkNext;}
  if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
- pkItem=(Node*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Node),0,false);Set(pkItem,pcKey,val);pkItem->next=buckets[uiIndex];buckets[uiIndex]=pkItem;++count;
+ pkItem=(NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr),0,false);Set(pkItem,pcKey,val);pkItem->m_pkNext=m_ppkHashTable[uiIndex];m_ppkHashTable[uiIndex]=pkItem;++m_kAllocator;
 }
 }   // namespace ns_NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt
 
@@ -3811,22 +3811,22 @@ public:
     struct OFFSET_DATA;
 };
 
-struct WorldOffsetMapItem
+struct NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr
 {
-    WorldOffsetMapItem* next;
-    TESFile* key;
+    NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* m_pkNext;
+    TESFile* m_key;
     TESWorldSpace::OFFSET_DATA* value;
 };
 
 class WorldOffsetMap
 {
 public:
-    void NiTMapBase_SetValue_IDLE_ANIM_ROOT(WorldOffsetMapItem* item, TESFile* file, TESWorldSpace::OFFSET_DATA* offsets);
+    void NiTMapBase_SetValue_IDLE_ANIM_ROOT(NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* item, TESFile* file, TESWorldSpace::OFFSET_DATA* offsets);
 };
 
-void WorldOffsetMap::NiTMapBase_SetValue_IDLE_ANIM_ROOT(WorldOffsetMapItem* pkItem, TESFile* key, TESWorldSpace::OFFSET_DATA* val)
+void WorldOffsetMap::NiTMapBase_SetValue_IDLE_ANIM_ROOT(NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* pkItem, TESFile* key, TESWorldSpace::OFFSET_DATA* val)
 {
-    pkItem->key = key;
+    pkItem->m_key = key;
     pkItem->value = val;
 }
 }   // namespace ns_NiTMapBase_SetValue_IDLE_ANIM_ROOT

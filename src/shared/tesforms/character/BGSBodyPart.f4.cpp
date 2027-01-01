@@ -94,15 +94,15 @@ namespace ns_BGSBodyPart_Load {
 struct TESFile
 {
     uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
+    uint16_t m_currentform_sFormVersion;            // +0x2b0
     uint16_t m_currentform_sVCVersion;
     uint32_t m_currentchunkID;
-    uint32_t chunkSize;          // +0x2b8
+    uint32_t m_actualChunkSize;          // +0x2b8
 };
 
 struct AutoScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 class BSFixedString
@@ -119,36 +119,36 @@ class BGSExplosion;
 struct OLD_PART_DATA
 {
     OLD_PART_DATA()
-        : damageMult(1.0f), unk08(0), unk10(0), scale18(1.0f), unk20(0), unk28(0), scale30(1.0f),
-          translate(NiPoint3_ZERO), rotate(NiPoint3_ZERO), unk50(0), unk58(0), scale60(1.0f),
-          flags(0), partType(0xff), healthPercent(5), actorValue(0xff), toHitChance(100),
-          unk69(0), unk6a(0), unk6b(0), unk6c(0), unk6d(0), unk6e(0)
+        : fDamageMult(1.0f), pExplosionGenericDebris(0), pExplosion(0), fExplosionGenericDebrisScale(1.0f), pDismemberGenericDebris(0), pDismemberExplosion(0), fDismemberGenericDebrisScale(1.0f),
+          kGoreTranslate(NiPoint3_ZERO), kGoreRotate(NiPoint3_ZERO), pDismemberImpactDataSet(0), pExplosionImpactDataSet(0), fExplosionSpecialDebrisScale(1.0f),
+          cFlags(0), cType(0xff), cHealthPercent(5), cActorValue(0xff), cToHitChance(100),
+          cExplosionChance(0), cDismemberGenericDebrisCount(0), cExplosionGenericDebrisCount(0), cDismemberDecalCount(0), cExplosionDecalCount(0), cGeometrySegmentIndex(0)
     {
     }
 
-    float   damageMult;          // +0x00
-    BGSDebris*   unk08;
-    BGSExplosion*   unk10;
-    float   scale18;
-    BGSDebris*   unk20;
-    BGSExplosion*   unk28;
-    float   scale30;             // +0x30
-    Point3  translate;           // +0x34
-    Point3  rotate;              // +0x40
-    BGSImpactDataSet*   unk50;
-    BGSImpactDataSet*   unk58;
-    float   scale60;             // +0x60
-    uint8_t flags;               // +0x64
-    uint8_t partType;
-    uint8_t healthPercent;
-    uint8_t actorValue;
-    uint8_t toHitChance;         // +0x68
-    uint8_t unk69;
-    uint8_t unk6a;
-    uint8_t unk6b;
-    uint8_t unk6c;
-    uint8_t unk6d;
-    uint8_t unk6e;
+    float   fDamageMult;          // +0x00
+    BGSDebris*   pExplosionGenericDebris;
+    BGSExplosion*   pExplosion;
+    float   fExplosionGenericDebrisScale;
+    BGSDebris*   pDismemberGenericDebris;
+    BGSExplosion*   pDismemberExplosion;
+    float   fDismemberGenericDebrisScale;             // +0x30
+    Point3  kGoreTranslate;           // +0x34
+    Point3  kGoreRotate;              // +0x40
+    BGSImpactDataSet*   pDismemberImpactDataSet;
+    BGSImpactDataSet*   pExplosionImpactDataSet;
+    float   fExplosionSpecialDebrisScale;             // +0x60
+    uint8_t cFlags;               // +0x64
+    uint8_t cType;
+    uint8_t cHealthPercent;
+    uint8_t cActorValue;
+    uint8_t cToHitChance;         // +0x68
+    uint8_t cExplosionChance;
+    uint8_t cDismemberGenericDebrisCount;
+    uint8_t cExplosionGenericDebrisCount;
+    uint8_t cDismemberDecalCount;
+    uint8_t cExplosionDecalCount;
+    uint8_t cGeometrySegmentIndex;
 };
 
 
@@ -176,23 +176,23 @@ struct BGSBodyPart
 {
     bool BGSBodyPart_Load(TESFile* file);
 
-    BSFixedString partNode;      // +0x00
-    BSFixedString targetName;    // +0x08
-    BSFixedString goreBase;      // +0x10
+    BSFixedString NodeName;      // +0x00
+    BSFixedString TargetName;    // +0x08
+    BSFixedString HitReactionVariablePrefix;      // +0x10
     BSFixedString unk18;
-    BSFixedString unk20;
-    BSFixedString goreName1;     // +0x28
-    BSFixedString goreName2;     // +0x30
-    BSFixedString goreName3;     // +0x38
-    uint64_t      unk40;         // +0x40
-    BSFixedString limbName;      // +0x48
-    TESModel     model;         // +0x50
-    uint8_t       data[0xa8];    // +0x80
-    uint64_t      unk128;
-    uint64_t      unk130;
-    uint64_t      unk138;
-    uint64_t      unk140;
-    uint64_t      unk148;
+    BSFixedString RuntimeHitReactionData_ChainEnd;
+    BSFixedString RuntimeHitReactionData_VariableX;     // +0x28
+    BSFixedString RuntimeHitReactionData_VariableY;     // +0x30
+    BSFixedString RuntimeHitReactionData_VariableZ;     // +0x38
+    uint64_t      PartName;         // +0x40
+    BSFixedString GoreObjectName;      // +0x48
+    TESModel     ExplosionSpecialDebris;         // +0x50
+    uint8_t       Data[0xa8];    // +0x80
+    uint64_t      pDismemberBlood;
+    uint64_t      pBloodImpactMaterial;
+    uint64_t      pOnCrippleBloodImpactMaterial;
+    uint64_t      pMeatCapTextureSet;
+    uint64_t      pMeatCollarTextureSet;
 };
 
 bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
@@ -202,7 +202,7 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
 
     if (TESFile_GetTESChunk(file) == BPTN_ID)
     {
-        BGSLocalizedString_LoadChunk(&unk40, file);
+        BGSLocalizedString_LoadChunk(&PartName, file);
         if (!TESFile_NextChunk(file))
             return false;
     }
@@ -216,10 +216,10 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
 
     {
         AutoScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-        char* cbuffer = buffer.data;
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
+        char* cbuffer = buffer.pPtr;
         TESFile_GetChunkData_char(file, cbuffer);
-        BSFixedString_operator_assign_2(&partNode, BSFixedString(cbuffer));
+        BSFixedString_operator_assign_2(&NodeName, BSFixedString(cbuffer));
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
@@ -230,10 +230,10 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
 
     {
         AutoScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-        char* cbuffer = buffer.data;
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
+        char* cbuffer = buffer.pPtr;
         TESFile_GetChunkData_char(file, cbuffer);
-        BSFixedString_operator_assign_2(&targetName, BSFixedString(cbuffer));
+        BSFixedString_operator_assign_2(&TargetName, BSFixedString(cbuffer));
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
@@ -247,15 +247,15 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
     if (TESFile_GetTESChunk(file) != BPND_ID)
         return false;
 
-    if (file->version < 0x4e)
+    if (file->m_currentform_sFormVersion < 0x4e)
     {
         OLD_PART_DATA koldData;
         TESFile_GetChunkDataStructStream_OLD_PART_DATA(file, &koldData);
-        OLD_PART_DATA_CopyTo(&koldData, data);
+        OLD_PART_DATA_CopyTo(&koldData, Data);
     }
     else
     {
-        TESFile_GetChunkDataStructStream_PART_DATA(file, data);
+        TESFile_GetChunkDataStructStream_PART_DATA(file, Data);
     }
 
     if (!TESFile_NextChunk(file))
@@ -263,58 +263,58 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
     if (TESFile_GetTESChunk(file) != NAM1_ID)
         return false;
 
-    if (file->chunkSize)
+    if (file->m_actualChunkSize)
     {
         AutoScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-        char* cbuffer = buffer.data;
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
+        char* cbuffer = buffer.pPtr;
         TESFile_GetChunkData_char(file, cbuffer);
-        model.SetModel(cbuffer);
+        ExplosionSpecialDebris.SetModel(cbuffer);
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
-    if (file->version < 3)
+    if (file->m_currentform_sFormVersion < 3)
     {
         if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM2_ID)
-            return file->version < 2;
-        if (file->chunkSize)
+            return file->m_currentform_sFormVersion < 2;
+        if (file->m_actualChunkSize)
         {
             AutoScrapBuffer buffer;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-            TESFile_GetChunkData_char(file, buffer.data);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
+            TESFile_GetChunkData_char(file, buffer.pPtr);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
         }
         if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM3_ID)
-            return file->version < 2;
-        if (file->chunkSize)
+            return file->m_currentform_sFormVersion < 2;
+        if (file->m_actualChunkSize)
         {
             AutoScrapBuffer buffer;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-            TESFile_GetChunkData_char(file, buffer.data);
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
+            TESFile_GetChunkData_char(file, buffer.pPtr);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
         }
     }
 
     if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM4_ID)
-        return file->version < 2;
+        return file->m_currentform_sFormVersion < 2;
 
-    if (file->chunkSize)
+    if (file->m_actualChunkSize)
     {
         AutoScrapBuffer buffer;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->chunkSize, 8);
-        char* cbuffer = buffer.data;
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, file->m_actualChunkSize, 8);
+        char* cbuffer = buffer.pPtr;
         TESFile_GetChunkData_char(file, cbuffer);
-        BSFixedString_operator_assign_2(&limbName, BSFixedString(cbuffer));
+        BSFixedString_operator_assign_2(&GoreObjectName, BSFixedString(cbuffer));
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
     if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM5_ID)
         return true;
 
-    if (file->chunkSize != 0)
-        TESModel_LoadModelChildDataChunk(&model, file);
+    if (file->m_actualChunkSize != 0)
+        TESModel_LoadModelChildDataChunk(&ExplosionSpecialDebris, file);
 
-    if (file->version < 0x2a)
+    if (file->m_currentform_sFormVersion < 0x2a)
         return true;
 
     char cbuffer[0x104];
@@ -328,7 +328,7 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
     if (TESFile_NextChunk(file) && TESFile_GetTESChunk(file) == FNAM_ID)
     {
         TESFile_GetChunkData_char(file, cbuffer);
-        BSFixedString_operator_assign_2(&unk20, BSFixedString(cbuffer));
+        BSFixedString_operator_assign_2(&RuntimeHitReactionData_ChainEnd, BSFixedString(cbuffer));
     }
     if (TESFile_NextChunk(file))
     {
@@ -336,35 +336,35 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
         {
             uint32_t value = 0;
             TESFile_GetChunkData_uint(file, &value, 4);
-            unk128 = value;
+            pDismemberBlood = value;
             TESFile_NextChunk(file);
         }
         if (TESFile_GetTESChunk(file) == INAM_ID)
         {
             uint32_t value = 0;
             TESFile_GetChunkData_uint(file, &value, 4);
-            unk130 = value;
+            pBloodImpactMaterial = value;
             TESFile_NextChunk(file);
         }
         if (TESFile_GetTESChunk(file) == JNAM_ID)
         {
             uint32_t value = 0;
             TESFile_GetChunkData_uint(file, &value, 4);
-            unk138 = value;
+            pOnCrippleBloodImpactMaterial = value;
             TESFile_NextChunk(file);
         }
         if (TESFile_GetTESChunk(file) == CNAM_ID)
         {
             uint32_t value = 0;
             TESFile_GetChunkData_uint(file, &value, 4);
-            unk140 = value;
+            pMeatCapTextureSet = value;
             TESFile_NextChunk(file);
         }
         if (TESFile_GetTESChunk(file) == NAM2_ID)
         {
             uint32_t value = 0;
             TESFile_GetChunkData_uint(file, &value, 4);
-            unk148 = value;
+            pMeatCollarTextureSet = value;
             TESFile_NextChunk(file);
         }
     }
@@ -373,15 +373,15 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
         return true;
 
     TESFile_GetChunkData_char(file, cbuffer);
-    BSFixedString_operator_assign_2(&goreBase, BSFixedString(cbuffer));
-    if (BSFixedString_QLength(&goreBase) != 0)
+    BSFixedString_operator_assign_2(&HitReactionVariablePrefix, BSFixedString(cbuffer));
+    if (BSFixedString_QLength(&HitReactionVariablePrefix) != 0)
     {
-        FormatTextBuffer(tempName, 0x104, "%s%s", BSFixedString_QString(&goreBase), BSFixedString_QString(&FixedStrings_strHitReactionXChainTwist));
-        BSFixedString_operator_assign_2(&goreName1, BSFixedString(tempName));
-        FormatTextBuffer(tempName, 0x104, "%s%s", BSFixedString_QString(&goreBase), BSFixedString_QString(&FixedStrings_strHitReactionYChainTwist));
-        BSFixedString_operator_assign_2(&goreName2, BSFixedString(tempName));
-        FormatTextBuffer(tempName, 0x104, "%s%s", BSFixedString_QString(&goreBase), BSFixedString_QString(&FixedStrings_strHitReactionZChainTwist));
-        BSFixedString_operator_assign_2(&goreName3, BSFixedString(tempName));
+        FormatTextBuffer(tempName, 0x104, "%s%s", BSFixedString_QString(&HitReactionVariablePrefix), BSFixedString_QString(&FixedStrings_strHitReactionXChainTwist));
+        BSFixedString_operator_assign_2(&RuntimeHitReactionData_VariableX, BSFixedString(tempName));
+        FormatTextBuffer(tempName, 0x104, "%s%s", BSFixedString_QString(&HitReactionVariablePrefix), BSFixedString_QString(&FixedStrings_strHitReactionYChainTwist));
+        BSFixedString_operator_assign_2(&RuntimeHitReactionData_VariableY, BSFixedString(tempName));
+        FormatTextBuffer(tempName, 0x104, "%s%s", BSFixedString_QString(&HitReactionVariablePrefix), BSFixedString_QString(&FixedStrings_strHitReactionZChainTwist));
+        BSFixedString_operator_assign_2(&RuntimeHitReactionData_VariableZ, BSFixedString(tempName));
     }
     return true;
 }
@@ -390,20 +390,20 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
 // @f4 0x14055de80  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_OLD_PART_DATA {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
-struct ScrapBuffer
+struct BSStreamer_ScrapStreamer
 {
-    ScrapBuffer(uint32_t a_size) :
-        size(a_size)
+    BSStreamer_ScrapStreamer(uint32_t a_size) :
+        uiSize(a_size)
     {
         BSStreamer_ScrapAllocator_Allocate();
     }
-    ~ScrapBuffer() { BSStreamer_ScrapAllocator_Free(); }
+    ~BSStreamer_ScrapStreamer() { BSStreamer_ScrapAllocator_Free(); }
 
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
-    uint32_t size;   // 08
+    void* BufferA;      // 00
+    uint32_t uiSize;   // 08
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
@@ -413,9 +413,9 @@ struct ScrapStreamer
         buffer(a_size)
     {}
 
-    ScrapBuffer buffer;   // 00
+    BSStreamer_ScrapStreamer buffer;   // 00
     void* pLoc;        // 10
-    uint16_t version;     // 18
+    uint16_t usVersion;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
@@ -424,9 +424,9 @@ void OLD_PART_DATA_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 bool TESFile_GetChunkDataStructStream_OLD_PART_DATA(SaveSource* a_source, void* aStruct)
 {
     ScrapStreamer buffer(a_source->dataSize);
-    buffer.pLoc = buffer.buffer.data;
-    buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    buffer.pLoc = buffer.buffer.BufferA;
+    buffer.usVersion = a_source->version;
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
         OLD_PART_DATA_LoadFrom(aStruct, &buffer);
     }
@@ -437,20 +437,20 @@ bool TESFile_GetChunkDataStructStream_OLD_PART_DATA(SaveSource* a_source, void* 
 // @f4 0x14055df00  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_PART_DATA {
 // Scrap-heap backed temporary buffer: the size is set first, then the storage is allocated.
-struct ScrapBuffer
+struct BSStreamer_ScrapStreamer
 {
-    ScrapBuffer(uint32_t a_size) :
-        size(a_size)
+    BSStreamer_ScrapStreamer(uint32_t a_size) :
+        uiSize(a_size)
     {
         BSStreamer_ScrapAllocator_Allocate();
     }
-    ~ScrapBuffer() { BSStreamer_ScrapAllocator_Free(); }
+    ~BSStreamer_ScrapStreamer() { BSStreamer_ScrapAllocator_Free(); }
 
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
-    uint32_t size;   // 08
+    void* BufferA;      // 00
+    uint32_t uiSize;   // 08
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
@@ -460,9 +460,9 @@ struct ScrapStreamer
         buffer(a_size)
     {}
 
-    ScrapBuffer buffer;   // 00
+    BSStreamer_ScrapStreamer buffer;   // 00
     void* pLoc;        // 10
-    uint16_t version;     // 18
+    uint16_t usVersion;     // 18
 };
 
 bool TESFile_GetChunkData_uint(SaveSource* a_source, void* a_data, uint32_t a_size);
@@ -471,9 +471,9 @@ void PART_DATA_LoadFrom(void* a_target, ScrapStreamer* a_buffer);
 bool TESFile_GetChunkDataStructStream_PART_DATA(SaveSource* a_source, void* aStruct)
 {
     ScrapStreamer buffer(a_source->dataSize);
-    buffer.pLoc = buffer.buffer.data;
-    buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    buffer.pLoc = buffer.buffer.BufferA;
+    buffer.usVersion = a_source->version;
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
         PART_DATA_LoadFrom(aStruct, &buffer);
     }

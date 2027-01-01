@@ -173,7 +173,7 @@ public:
 class CombatInventory {
 public:
   char inventoryState[0x1b4];
-  float fMaximumRange;
+  float fOptimalMinRange;
 };
 class CombatController {
 public:
@@ -192,11 +192,11 @@ public:
 
 class CombatRange {
 public:
-  float fMin;
-  float fMax;
+  float fMinRange;
+  float fMaxRange;
   void Set(float afMin, float afMax) {
-    fMin = afMin;
-    fMax = afMax;
+    fMinRange = afMin;
+    fMaxRange = afMax;
   }
 };
 
@@ -259,14 +259,14 @@ void CombatAIFormulas::CalcAcquireObjectRanges(Actor *apActor, Actor *apTarget, 
   }
   float fWeaponRange = 0.0f;
   if (apActor->pCombatController)
-    fWeaponRange = apActor->pCombatController->pCombatInventory->fMaximumRange;
+    fWeaponRange = apActor->pCombatController->pCombatInventory->fOptimalMinRange;
   fWeaponRange += fCombatAcquireObjectOptimalRangeOffset.uValue.f;
   float fDistanceSquared = CombatUtilities::CalculateDistanceSquared(apActor, apTarget);
-  if (fDistanceSquared > arAcquireRange.fMax * arAcquireRange.fMax && fDistanceSquared > fWeaponRange * fWeaponRange) {
+  if (fDistanceSquared > arAcquireRange.fMaxRange * arAcquireRange.fMaxRange && fDistanceSquared > fWeaponRange * fWeaponRange) {
     float fDistance = sqrtf(fDistanceSquared) - fWeaponRange;
     float fMaximum = fCombatAcquireObjectMaximumDistance.uValue.f;
     fDistance = fDistance < fMaximum ? fDistance : fMaximum;
-    arAcquireRange.fMax = arAcquireRange.fMax > fDistance ? arAcquireRange.fMax : fDistance;
+    arAcquireRange.fMaxRange = arAcquireRange.fMaxRange > fDistance ? arAcquireRange.fMaxRange : fDistance;
   }
 }
 }   // namespace ns_CombatAIFormulas_CalcAcquireObjectRanges

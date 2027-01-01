@@ -134,39 +134,39 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->DoRead(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->Write(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSValueNode@@, a NiNode); the fields this function loads (modding community: the value and its flags)
 struct ValueNodeStreamView {
     void* vtable;
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -193,17 +193,17 @@ struct ValueNodeStreamView {
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* unk100;
+    void* m_spCollisionObject;
     void* unk108;
-    void* unk110;
+    void* uiUserData;
     void* unk118;
     void* unk120;
-    void* unk128;
+    void* m_kChildren_m_pBase;
     void* unk130;
     void* unk138;
     uint8_t valueFlags;  // 140
     uint8_t unk141[3];
-    int value;           // 144
+    int iValue;           // 144
 };
 
 void NiNode_LoadBinary(ValueNodeStreamView* node, PairStream& stream);  // NiNode::LoadBinary
@@ -215,7 +215,7 @@ void LoadBinary(ValueNodeStreamView* node, PairStream& arStream)
     NiNode_LoadBinary(node, arStream);
     int ival;
     PairLoadBinary(arStream, ival);
-    node->value = ival;
+    node->iValue = ival;
     PairLoadBinary(arStream, node->valueFlags);
 }
 
@@ -297,19 +297,19 @@ public:
     void NiNode_SaveBinary(NiStream* stream);
 
     char pad08[0x140 - 0x8];
-    uint8_t flag;                   // 0x140
+    uint8_t m_uFlags;                   // 0x140
     char pad141[3];
-    uint32_t value;                 // 0x144
+    uint32_t iValue;                 // 0x144
 };
 
 void BSValueNode::BSValueNode_SaveBinary(NiStream& arStream)
 {
     NiNode_SaveBinary(&arStream);
-    uint32_t ival = value;
+    uint32_t ival = iValue;
     NiBinaryStream* out = arStream.m_pkOstr;
     out->m_uiAbsoluteCurrentPos += out->Write(&ival, 4);
     out = arStream.m_pkOstr;
-    out->m_uiAbsoluteCurrentPos += out->Write(&flag, 1);
+    out->m_uiAbsoluteCurrentPos += out->Write(&m_uFlags, 1);
 }
 }   // namespace ns_BSValueNode_SaveBinary
 
@@ -403,10 +403,10 @@ struct BSValueNode
 {
 	void** pVtable;
 	char pad08[0x138];
-	volatile unsigned char u140;
+	volatile unsigned char m_uFlags;
 	char pad141[0x3];
-	volatile unsigned int u144;
-	volatile unsigned __int64 u148;
+	volatile unsigned int iValue;
+	volatile unsigned __int64 spReservedObject;
 };
 extern void* BSValueNode_vftable[];
 void BSNiNode_ctor(BSValueNode* apThis);
@@ -415,10 +415,10 @@ BSValueNode* BSValueNode_ctor(BSValueNode* apThis)
 {
 	BSNiNode_ctor(apThis);
 	apThis->pVtable = BSValueNode_vftable;
-	apThis->u140 = 0;
-	apThis->u148 = 0;
-	apThis->u144 = 0;
-	apThis->u140 = 0;
+	apThis->m_uFlags = 0;
+	apThis->spReservedObject = 0;
+	apThis->iValue = 0;
+	apThis->m_uFlags = 0;
 	return apThis;
 }
 }   // namespace ns_BSValueNode_ctor
@@ -498,7 +498,7 @@ BSValueNode* BSValueNode_ctor_NiNode(BSValueNode* pNode, ValueObject* apNode)
 // @f4 0x141cae440  bsmain/BSValueNode.cpp:250
 // src: modding community (BSFixedString: one pooled string)
 struct ValueNodeName {
-    const char* data;
+    const char* pData;
 };
 
 const char* BSFixedString_QString(const ValueNodeName* name);  // BSFixedString::c_str (modding-community name)
@@ -507,10 +507,10 @@ const char* BSFixedString_QString(const ValueNodeName* name);  // BSFixedString:
 struct ValueNodeView {
     void* vtable;
     void* unk08;
-    ValueNodeName name;  // 10
-    void* unk018;
-    void* unk020;
-    void* unk028;
+    ValueNodeName m_kName;  // 10
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -537,16 +537,16 @@ struct ValueNodeView {
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject;
+    void* m_uFlags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
-    void* unk128;
+    void* m_kChildren_m_pBase;
     void* unk130;
     void* unk138;
     uint32_t unk140;
-    int value;           // 144
+    int iValue;           // 144
 };
 
 // src: reasoned name: the characters a value suffix is made of ('#', '@' and the digits)
@@ -576,7 +576,7 @@ inline bool IsValueCharacter(char c)
 bool ParseValue(ValueNodeView* node)
 {
     bool found = false;
-    const char* pValue = BSFixedString_QString(&node->name);
+    const char* pValue = BSFixedString_QString(&node->m_kName);
     unsigned int length = (unsigned int)strlen(pValue);
     unsigned int uicurrPos = 1;
     while (IsValueCharacter(pValue[length - uicurrPos]) && uicurrPos <= length) {
@@ -586,7 +586,7 @@ bool ParseValue(ValueNodeView* node)
     if (*pValue) {
         found = true;
     }
-    node->value = atoi(pValue);
+    node->iValue = atoi(pValue);
     return found;
 }
 
@@ -684,7 +684,7 @@ namespace ns_BSValueNode_ReserveAssociatedObject {
 struct NiObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // An object holding a counted pointer at +0x148.  src: reasoned name
@@ -701,9 +701,9 @@ void BSValueNode::BSValueNode_ReserveAssociatedObject(NiObject* apObject)
     NiObject* old = spReservedObject;
     if (old != apObject) {
         if (apObject)
-            _InterlockedIncrement(&apObject->refCount);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         spReservedObject = apObject;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
 }
@@ -875,9 +875,9 @@ struct NiAVObject
 struct NiTObjectArray
 {
     uint8_t pad00[0x128];
-    NiAVObject** items;
+    NiAVObject** m_kChildren_m_pBase;
     uint8_t pad130[2];
-    uint16_t count;
+    uint16_t m_kChildren_m_usSize;
 };
 
 struct NiNode
@@ -892,7 +892,7 @@ struct lambda_314b56da7c7a3f16916a0c129823dea9
 
 static bool HasNext(NiNode const* self, uint32_t index)
 {
-    return index < self->m_kChildren.count && self != nullptr;
+    return index < self->m_kChildren.m_kChildren_m_usSize && self != nullptr;
 }
 
 // Real name (symbols of the 2019-10-20 PC development build):
@@ -904,7 +904,7 @@ BSContainer::ForEachResult NiNode_ForEachChild_lambda_314b56da(NiNode* self,
     uint32_t uicurChild = 0;
     while (HasNext(self, uicurChild))
     {
-        NiAVObject* pchild = self->m_kChildren.items[uicurChild];
+        NiAVObject* pchild = self->m_kChildren.m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr && pchild->vtable->IsLight(pchild) != nullptr)
             pchild->vtable->SetAppCulled(pchild, *aFunctor.bAppCulled);
         ++uicurChild;
@@ -966,17 +966,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x398];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkIstr;
 
     void NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* buffer);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* value)
+void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode
@@ -996,17 +996,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x3a0];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkOstr;
 
     void NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode(void* buffer);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode(void* value)
+void NiStream::NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode
@@ -1089,7 +1089,7 @@ public:
 
     void* BSValueNode_scalar_deleting_dtor(uint32_t flags);
 
-    Handle object;    // 0x148
+    Handle spReservedObject;    // 0x148
 };
 
 void* BSValueNode::BSValueNode_scalar_deleting_dtor(uint32_t flags)
@@ -1131,10 +1131,10 @@ void SetByteBitAt140Mask1(uint8_t* fields, bool abBillboard) {
 // @f4 0x141caeb20  bsmain/BSValueNode.h:52
 struct Obj {
     char m_pad[0x144];
-    int m_value;
+    int iValue;
 };
 
-void BSValueNode_SetValue(Obj* self, int aiVal) { self->m_value = aiVal; }
+void BSValueNode_SetValue(Obj* self, int aiVal) { self->iValue = aiVal; }
 
 // @f4 0x142af46b0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSValueNode {

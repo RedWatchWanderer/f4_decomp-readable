@@ -21,7 +21,7 @@ class hkbNode
 public:
     struct ChildrenInfo
     {
-        hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>* m_children;
+        hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>* m_childInfos;
     };
 
     virtual ~hkbNode();
@@ -130,9 +130,9 @@ hkbNode* GraphInspectionInactiveHelper(const hkbContext& arContext, hkbNode& arN
     } else if (arNode.getMaxNumChildren(0) == 1) {
         hkLocalArray<hkbNodeChildInfo> childInfos(1);
         hkbNode::ChildrenInfo childInfo;
-        childInfo.m_children = &childInfos;
+        childInfo.m_childInfos = &childInfos;
         arNode.getChildren(0, childInfo);
-        if (childInfo.m_children->getSize() > 0) result = (*childInfo.m_children)[0].m_node;
+        if (childInfo.m_childInfos->getSize() > 0) result = (*childInfo.m_childInfos)[0].m_node;
     }
     return result;
 }

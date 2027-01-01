@@ -83,7 +83,7 @@ extern void NiNode_DetachAllChildren(NiNode *self);
 
 struct WorkshopMenuGeometry {
   char pad00[0x28];
-  NiNode *spRoot;
+  NiNode *spDisplay3DRoot;
 };
 
 namespace nsInventory3DManager {
@@ -218,7 +218,7 @@ using Workshop::WorkshopMenuNode;
 
 class WorkshopMenu;
 struct BuildListLambda {
-  WorkshopMenu *menu;
+  WorkshopMenu *__this;
   bool *abLeft;
   BSTArray<LoadEntry> *tmploadTaskA;
 };
@@ -308,14 +308,14 @@ public:
 
   void *vtbl;
   char pad08[0x18];
-  Value menuObj;
+  Value MenuObj;
   char pad40[0xc0];
   BSTArray<NiPoint3> Item3DPositions[4];
   BSTArray<DisplayEntry> DisplayItemModelsA;
   char pad178[0x178];
   BSTArray<LoadEntry> spLoadTaskA;
   char pad308[8];
-  float UpDownGlassCurrent;
+  float UpDownGlassAnimationInterpolator_Finish;
   char pad314[0x6c];
   WorkshopMenuGeometry *spDisplayGeometry;
   char pad388[0xa6];
@@ -325,7 +325,7 @@ public:
 // src: PC_PDB_2019 0x140bf3410
 void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
   MemoryContextScope context(0x42);
-  NiNode_DetachAllChildren(spDisplayGeometry->spRoot);
+  NiNode_DetachAllChildren(spDisplayGeometry->spDisplay3DRoot);
   SetItemCount(0);
 
   BSTArray<LoadEntry> tmploadTaskA;
@@ -359,7 +359,7 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
         DisplayItemModelsA[uiIndex].first.usColumn =
             static_cast<unsigned short>(spLoadTaskA[j].second.y);
 
-        bool moving = fabsf(UpDownGlassCurrent) > 0.01f;
+        bool moving = fabsf(UpDownGlassAnimationInterpolator_Finish) > 0.01f;
         unsigned uirow = DisplayItemModelsA[uiIndex].first.usRow;
         if ((moving && DisplayItemModelsA[uiIndex].first.usRow < 3 && uirow > 1) ||
             (!moving && DisplayItemModelsA[uiIndex].first.usRow < 2 && uirow > 0)) {
@@ -371,7 +371,7 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
                 DisplayItemModelsA[uiIndex].first.pBoundObj, pobj, uirow,
                 DisplayItemModelsA[uiIndex].first.usColumn,
                 DisplayItemModelsA[uiIndex].first.fItemRotation);
-            spDisplayGeometry->spRoot->AttachChild(pobj, true);
+            spDisplayGeometry->spDisplay3DRoot->AttachChild(pobj, true);
           }
         }
         if (!bInEditMode) {
@@ -410,16 +410,16 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
                             : 0;
       {
         Value arg(stored);
-        menuObj.Invoke("SetItemCount", 0, &arg, 1);
+        MenuObj.Invoke("SetItemCount", 0, &arg, 1);
       }
       unsigned isNew = pnode ? Workshop_GetWorkshopMenuNodeOriginFileIndex(*pnode) : 0;
       {
         Value arg(isNew);
-        menuObj.Invoke("SetItemIsNew", 0, &arg, 1);
+        MenuObj.Invoke("SetItemIsNew", 0, &arg, 1);
       }
     } else {
       Value arg(0u);
-      menuObj.Invoke("SetItemCount", 0, &arg, 1);
+      MenuObj.Invoke("SetItemCount", 0, &arg, 1);
     }
   }
   UpdateValidDirectionArrows();
@@ -436,11 +436,11 @@ public:
   virtual NiAVObject *IsSwitchNode();
   virtual NiAVObject *IsFadeNode();
   char sceneData[0x60 - sizeof(NiRefObject)];
-  NiPoint3 translation;
+  NiPoint3 m_kLocal_m_Translate;
   void SetTranslate(float x, float y, float z) {
-    translation.x = x;
-    translation.y = y;
-    translation.z = z;
+    m_kLocal_m_Translate.x = x;
+    m_kLocal_m_Translate.y = y;
+    m_kLocal_m_Translate.z = z;
   }
 };
 class NiNode : public NiAVObject {
@@ -453,18 +453,18 @@ public:
   }
 };
 template <class T> struct NiPointer {
-  T *p;
-  NiPointer() : p(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (p)
-      p->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
   void Set(T *next) {
-    T *old = p;
+    T *old = m_pObject;
     if (old != next) {
       if (next)
         next->IncRefCount();
-      p = next;
+      m_pObject = next;
       if (old)
         old->DecRefCount();
     }
@@ -497,18 +497,18 @@ public:
 };
 class NiUpdateData {
 public:
-  float time;
-  NiCamera* camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+  float fTime;
+  NiCamera* pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
   NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+      : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
-struct ModelArgs {
-  ModelArgs() throw()
-      : iLODFadeMult(0), uiLoadLevel(0), bPrepareAfterLoad(true),
+struct BSModelDB_DBTraits_ArgsType {
+  BSModelDB_DBTraits_ArgsType() throw()
+      : eLODFadeMult(0), uiLoadLevel(0), bPrepareAfterLoad(true),
         bFaceGenModel(false), bUseErrorMarker(true), bPerformProcess(true),
         bCreateFadeNode(true), bLoadTextures(true) {}
-  int iLODFadeMult;
+  int eLODFadeMult;
   unsigned uiLoadLevel;
   unsigned char bPrepareAfterLoad : 1;
   unsigned char bFaceGenModel : 1;
@@ -580,8 +580,8 @@ WorkshopMenuGeometry::WorkshopMenuGeometry() {
     Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(p3DRenderer, 0, "Materials\\Interface\\ModMenuShadow.BGEM");
     p3DRenderer->iCustomRenderTarget = 37;
     p3DRenderer->iCustomSwapTarget = -1;
-    Interface3D_Renderer_Offscreen_Set3D(p3DRenderer, spDisplay3DRoot.p);
-    ModelArgs dbArgs;
+    Interface3D_Renderer_Offscreen_Set3D(p3DRenderer, spDisplay3DRoot.m_pObject);
+    BSModelDB_DBTraits_ArgsType dbArgs;
     float ratio = static_cast<float>(BSGraphics_gState_uiBackBufferWidth) / BSGraphics_gState_uiBackBufferHeight;
     if (!(fabsf(1.6f - ratio) > 0.0001f))
       BSModelDB_Demand("Interface/WorkshopMenu/WorkshopMenuGlass16x10.nif",
@@ -589,12 +589,12 @@ WorkshopMenuGeometry::WorkshopMenuGeometry() {
     else
       BSModelDB_Demand("Interface/WorkshopMenu/WorkshopMenuGlass.nif", &spdbGlass,
                     &dbArgs);
-    Interface3D_Renderer_MainScreen_SetScreenAttached3D(p3DRenderer, spdbGlass.p->IsFadeNode());
-    spdbGlass.p->SetTranslate(0, fWorkshopMenuItemGlassPosition_uValue_str, 0);
+    Interface3D_Renderer_MainScreen_SetScreenAttached3D(p3DRenderer, spdbGlass.m_pObject->IsFadeNode());
+    spdbGlass.m_pObject->SetTranslate(0, fWorkshopMenuItemGlassPosition_uValue_str, 0);
     NiUpdateData updateData;
-    NiAVObject_Update(spdbGlass.p, updateData);
-    if (spdbGlass.p)
-      SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(this, *spdbGlass.p, IO_TASK_PRIORITY_MID);
+    NiAVObject_Update(spdbGlass.m_pObject, updateData);
+    if (spdbGlass.m_pObject)
+      SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(this, *spdbGlass.m_pObject, IO_TASK_PRIORITY_MID);
   }
 }
 }   // namespace ns_WorkshopMenuGeometry_ctor

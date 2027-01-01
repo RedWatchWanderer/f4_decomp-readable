@@ -40,9 +40,9 @@ namespace hkcdWingedEdge
 {
     struct Vertex
     {
-        hkVector4f unknown000;
-        hkVector4f unknown010;
-        hkVector4f unknown020;
+        hkVector4f m_position;
+        hkVector4f m_pointAinA;
+        hkVector4f m_pointBinX;
     };
 }
 
@@ -52,11 +52,11 @@ void hkcdConvexPenetrationUtil_getPointForSimplex(hkcdConvexPenetrationUtil* obj
     hkVector4f firstPoint;
     hkVector4f secondPoint;
     object->m_shapeInterface_m_storage->getSupportingVertices(object->m_shapeA_m_storage, direction, object->m_shapeB_m_storage,
-                                   object, &result->unknown010, &secondPoint,
+                                   object, &result->m_pointAinA, &secondPoint,
                                    &firstPoint);
-    result->unknown000.unknown000 = _mm_sub_ps(result->unknown010.unknown000,
+    result->m_position.unknown000 = _mm_sub_ps(result->m_pointAinA.unknown000,
                                                firstPoint.unknown000);
-    result->unknown020.unknown000 = _mm_shuffle_ps(
+    result->m_pointBinX.unknown000 = _mm_shuffle_ps(
         firstPoint.unknown000,
         _mm_unpackhi_ps(firstPoint.unknown000, secondPoint.unknown000),
         0xc4);

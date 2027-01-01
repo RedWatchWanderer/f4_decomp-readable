@@ -40,17 +40,17 @@ struct hkRelocElem8  { char d[8]; };
 
 class hkRelocationInfo {
 public:
-    hkArray<hkRelocElem8> m_a00;   // 0x00
-    hkArray<hkRelocElem32> m_a10;  // 0x10
-    hkArray<hkRelocElem16> m_a20;  // 0x20
-    hkArray<hkRelocElem16> m_a30;  // 0x30
-    hkStorageStringMap<int, hkContainerHeapAllocator>* m_map; // 0x40
+    hkArray<hkRelocElem8> m_local;   // 0x00
+    hkArray<hkRelocElem32> m_global;  // 0x10
+    hkArray<hkRelocElem16> m_finish;  // 0x20
+    hkArray<hkRelocElem16> m_imports;  // 0x30
+    hkStorageStringMap<int, hkContainerHeapAllocator>* m_pool; // 0x40
 
     ~hkRelocationInfo();
 };
 
 hkRelocationInfo::~hkRelocationInfo() {
-    hkStorageStringMap<int, hkContainerHeapAllocator>* p = m_map;
+    hkStorageStringMap<int, hkContainerHeapAllocator>* p = m_pool;
     if (p) {
         p->clear();
         ((hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>*)p)->~hkCachedHashMap();

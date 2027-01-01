@@ -25,7 +25,7 @@ struct BSTriShape {
     volatile long m_uiRefCount;
 };
 
-struct EffectParamArray {
+struct NiTPrimitiveArray_ImageSpaceEffectParam_ptr {
     void* vftable;
     ImageSpaceEffectParam** m_pBase;
     uint16_t m_usMaxSize;
@@ -39,8 +39,8 @@ struct ImageSpaceEffectWaterDisplacement {
     bool bIsActive;
     bool bParamsChanged;
     char pad0[6];
-    EffectParamArray pEffectList;
-    EffectParamArray pEffectParamList;
+    NiTPrimitiveArray_ImageSpaceEffectParam_ptr pEffectList;
+    NiTPrimitiveArray_ImageSpaceEffectParam_ptr pEffectParamList;
     char pad1[0x70];
     BSTriShape* spPartialScreenTriShape;
 
@@ -106,25 +106,25 @@ struct ImageSpaceManager {
     ImageSpaceEffect** pEffectList_m_pBase;
 };
 struct PassArray {
-    ShaderPass** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ShaderPass** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 
     void SetAt(unsigned short index, ShaderPass* pass) {
-        if (index >= size) {
-            size = index + 1;
-            if (pass) ++occupied;
+        if (index >= m_usSize) {
+            m_usSize = index + 1;
+            if (pass) ++m_usESize;
         } else if (pass) {
-            if (!entries[index]) ++occupied;
-        } else if (entries[index]) {
-            --occupied;
+            if (!m_pBase[index]) ++m_usESize;
+        } else if (m_pBase[index]) {
+            --m_usESize;
         }
-        entries[index] = pass;
+        m_pBase[index] = pass;
     }
 };
 struct RenderTargets {
     const void* dispatch;
-    void** entries;
-    unsigned short capacity, size, occupied, growBy;
+    void** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 };
 struct ImageSpaceEffectWaterDisplacement {
     char effectState[0x30];
@@ -438,15 +438,15 @@ struct ArrayStorage
     uint32_t capacity;
 };
 
-struct ManagedArray
+struct BSTArray_NiPoint2
 {
     ArrayStorage storage;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-extern ManagedArray ImageSpaceEffectWaterDisplacement_fDisplaceOffset;
+extern BSTArray_NiPoint2 ImageSpaceEffectWaterDisplacement_fDisplaceOffset;
 
-void BSTArray_NiPoint2_BSTArrayHeapAllocator_DestructItems(ManagedArray* array, uint32_t first, uint32_t count);
+void BSTArray_NiPoint2_BSTArrayHeapAllocator_DestructItems(BSTArray_NiPoint2* array, uint32_t first, uint32_t count);
 void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
 void BSTArrayBase_dtor(uint32_t* count);
 void BSTArrayHeapAllocator_dtor(ArrayStorage* storage);
@@ -455,11 +455,11 @@ void atexit_ImageSpaceEffectWaterDisplacement_fDisplaceOffset()
 {
     if (ImageSpaceEffectWaterDisplacement_fDisplaceOffset.storage.entries)
     {
-        BSTArray_NiPoint2_BSTArrayHeapAllocator_DestructItems(&ImageSpaceEffectWaterDisplacement_fDisplaceOffset, 0, ImageSpaceEffectWaterDisplacement_fDisplaceOffset.count);
+        BSTArray_NiPoint2_BSTArrayHeapAllocator_DestructItems(&ImageSpaceEffectWaterDisplacement_fDisplaceOffset, 0, ImageSpaceEffectWaterDisplacement_fDisplaceOffset.iSize);
         BSTArrayHeapAllocator_Deallocate(&ImageSpaceEffectWaterDisplacement_fDisplaceOffset.storage);
-        ImageSpaceEffectWaterDisplacement_fDisplaceOffset.count = 0;
+        ImageSpaceEffectWaterDisplacement_fDisplaceOffset.iSize = 0;
     }
-    BSTArrayBase_dtor(&ImageSpaceEffectWaterDisplacement_fDisplaceOffset.count);
+    BSTArrayBase_dtor(&ImageSpaceEffectWaterDisplacement_fDisplaceOffset.iSize);
     return BSTArrayHeapAllocator_dtor(&ImageSpaceEffectWaterDisplacement_fDisplaceOffset.storage);
 }
 }   // namespace ns_atexit_ImageSpaceEffectWaterDisplacement_fDisplaceOffset

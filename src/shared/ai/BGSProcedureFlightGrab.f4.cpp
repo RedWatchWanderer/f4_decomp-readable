@@ -187,9 +187,9 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *package;
-  BGSProcedureFlightGrabExecState *state;
-  BGSPackageDataList &Data() const { return *package->PackageData; }
+  BGSProcessParams *rParams;
+  BGSProcedureFlightGrabExecState *rExecState;
+  BGSPackageDataList &Data() const { return *rParams->PackageData; }
   void SetNodeFailed();
 };
 class BGSProcedureBase {
@@ -212,11 +212,11 @@ protected:
 
 // src: PC_PDB_2019 0x1406d8ba0
 void BGSProcedureFlightGrab::UpdateExecState(BGSProcessContext &arContext) const {
-  BGSProcedureFlightGrabExecState *pState = arContext.state;
+  BGSProcedureFlightGrabExecState *pState = arContext.rExecState;
   if (!RefrHandles::IsValid(pState->hTarget)) {
     TargetData *pTarget = static_cast<TargetData *>(Parameters.BGSProcedureBase_ParameterArray_GetParam_2(0, arContext.Data()));
     if (pTarget) {
-      TargetContext targContext(*arContext.package->actor, arContext.package->package);
+      TargetContext targContext(*arContext.rParams->actor, arContext.rParams->package);
       pState->hTarget = pTarget->GetTarget(targContext);
       while (!RefrHandles::IsValid(pState->hTarget) && pTarget->HasNextTarget()) {
         pTarget->NextTarget();
@@ -227,7 +227,7 @@ void BGSProcedureFlightGrab::UpdateExecState(BGSProcessContext &arContext) const
   NiPointer<TESObjectREFR> sptarget;
   RefrHandles::GetSmartPointer(pState->hTarget, sptarget);
   if (!sptarget || sptarget->IsDisabled() ||
-      (sptarget->IsDead(false) && arContext.package->actor->QLifeState() != 6))
+      (sptarget->IsDead(false) && arContext.rParams->actor->QLifeState() != 6))
     arContext.SetNodeFailed();
 }
 }   // namespace ns_BGSProcedureFlightGrab_UpdateExecState
@@ -697,7 +697,7 @@ public:
     uint8_t pad110[0x20];
     uint32_t uiFlags;                       // +0x130
     uint8_t pad134[0x1cc];
-    AIProcess* currentProcess;              // +0x300
+    AIProcess* pCurrentProcess;              // +0x300
 };
 
 class TESQuest;
@@ -794,7 +794,7 @@ void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext& arContext) const
 {
     Actor* actor = arContext.rParams.pActor;
     FlightGrabExecState& state = static_cast<FlightGrabExecState&>(arContext.rExecState);
-    if (!actor->currentProcess)
+    if (!actor->pCurrentProcess)
         return;
     UpdateExecState(arContext);
     NiPointer<TESObjectREFR> sptarget;
@@ -909,9 +909,9 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 template <class T, class H>
 class BSPointerHandle {
 public:
-    BSPointerHandle() : uiHandle(BSUntypedPointerHandle_21_5_hNull) {}
-    BSPointerHandle(const BSPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
-    unsigned int uiHandle;
+    BSPointerHandle() : iBits(BSUntypedPointerHandle_21_5_hNull) {}
+    BSPointerHandle(const BSPointerHandle& arOther) : iBits(arOther.iBits) {}
+    unsigned int iBits;
 };
 
 template <unsigned int A, unsigned int B>
@@ -1127,7 +1127,7 @@ public:
     unsigned __int64 unk2E8;
     unsigned __int64 pEditorLocForm;
     unsigned __int64 pEditorLocation;
-    AIProcess* currentProcess;        // 300
+    AIProcess* pCurrentProcess;        // 300
 };
 
 
@@ -1177,7 +1177,7 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
 {
     BGSProcedureFlightGrabExecState& rExec = static_cast<BGSProcedureFlightGrabExecState&>(arContext.rExecState);
     Actor* ractor = arContext.rParams.pActor;
-    if (ractor->currentProcess) {
+    if (ractor->pCurrentProcess) {
         UpdateExecState(arContext);
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rExec.hTarget, sptarget);
@@ -1269,7 +1269,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

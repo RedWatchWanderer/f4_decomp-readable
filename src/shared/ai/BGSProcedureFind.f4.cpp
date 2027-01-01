@@ -139,15 +139,15 @@ struct BGSInventoryItemIterator {
 class BGSInventoryList {
 public:
   char eventSource[0x58];
-  BGSInventoryItem *pData;
+  BGSInventoryItem *DataA_pBuffer;
   size_t uiCapacity;
-  unsigned int uiSize;
+  unsigned int DataA_iSize;
   unsigned int pad6c;
   float fCachedWeight;
   unsigned int hOwner;
   BSReadWriteLock RWLock;
-  __forceinline BGSInventoryItem *begin() { return uiSize == 0 ? 0 : pData; }
-  __forceinline BGSInventoryItem *end() { return uiSize == 0 ? 0 : pData + uiSize; }
+  __forceinline BGSInventoryItem *begin() { return DataA_iSize == 0 ? 0 : DataA_pBuffer; }
+  __forceinline BGSInventoryItem *end() { return DataA_iSize == 0 ? 0 : DataA_pBuffer + DataA_iSize; }
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -214,9 +214,9 @@ enum PACKAGE_OBJECT_TYPE {};
 
 class AITargetContext {
 public:
-  AITargetContext(Actor *apActor, void *apPackage) : pActor(apActor), pPackage(apPackage) {}
-  Actor *pActor;
-  void *pPackage;
+  AITargetContext(Actor *apActor, void *apPackage) : rUser(apActor), pQuest(apPackage) {}
+  Actor *rUser;
+  void *pQuest;
 };
 
 class PackageTarget {
@@ -251,7 +251,7 @@ public:
   TESBoundObject *pObject;
   int iAmount;
   unsigned int uiAcquireType;
-  float fDistance;
+  float fSortDist;
 };
 
 class BGSPackageDataObjectList : public BGSNamedPackageData, public IPackageData {
@@ -267,20 +267,20 @@ public:
   bool ValidateAndAddToObjectList(TESBoundObject *apObj, bool abWorn);
   bool operator()(BGSInventoryItem &arItem) {
     TESBoundObject *pObject = arItem.pObject;
-    if (ValidateAndAddToObjectList(pObject, arItem.IsEquipped(0)) && bStopAtFirst)
+    if (ValidateAndAddToObjectList(pObject, arItem.IsEquipped(0)) && bStopAfterFirstFind)
       return false;
     return true;
   }
-  Actor *pActor;
-  TESObjectREFR *pContainerRef;
-  PackageTarget *pTarget;
-  BGSPackageDataObjectList *pList;
-  bool bStopAtFirst;
+  Actor *rActor;
+  TESObjectREFR *pCandidateRef;
+  PackageTarget *rPackTarget;
+  BGSPackageDataObjectList *rObjectList;
+  bool bStopAfterFirstFind;
 };
 
 struct ContainerObjectFunctor {
-  BGSInventoryItem *pScratchItem;
-  ValidateAndAddToObjectListFunctor *pFunctor;
+  BGSInventoryItem *ritem;
+  ValidateAndAddToObjectListFunctor *arFunctor;
 };
 extern void TESContainer_ForEachContainerObject_lambda_c4051fff(TESContainer *self, const ContainerObjectFunctor &arFunctor);
 
@@ -313,34 +313,34 @@ float Float(float aMin, float aMax);
 class BGSProcedureFindExecState : public IProcedureTreeExecState {
 public:
   IAIWorldLocation *pLocation;
-  float fSearchTimer;
-  bool bSearchNow;
+  float fRepeatSearchDelay;
+  bool bInitializing;
 };
 
 class BGSProcessContext {
 public:
   struct Data {
-    Actor *pActor;
-    void *pPackage;
-    BGSPackageDataList *pPackageDataList;
+    Actor *rProcessingActor;
+    void *pQuest;
+    BGSPackageDataList *PackageData;
     char pad18[0x14];
-    int iProcessLevel;
+    int eProcessLevel;
     char pad30[2];
-    bool bFoundTarget;
-  } *pData;
-  IProcedureTreeExecState *pExecState;
+    bool bContinueProcessing;
+  } *rParams;
+  IProcedureTreeExecState *rExecState;
   void SetNodeFailed();
   void SetNodeSucceeded();
-  Actor *GetActor() const { return pData->pActor; }
+  Actor *GetActor() const { return rParams->rProcessingActor; }
 };
 
 struct FindFilterData {
-  Actor *pActor;
-  PackageTarget *pTarget;
-  BGSPackageDataObjectList *pList;
-  bool bSearchContainers;
-  bool bOwnedOnly;
-  IAIWorldLocation *pLocation;
+  Actor *rActor;
+  PackageTarget *rPackageTarget;
+  BGSPackageDataObjectList *rObjectList;
+  bool bSearchContainer;
+  bool UseOwnedOnly;
+  IAIWorldLocation *rLocation;
 };
 
 extern IPackageData *BGSProcedureBase_ParameterArray_GetParam_2(const void *self, unsigned int aiIndex, BGSPackageDataList &aPackageDataList);
@@ -374,29 +374,29 @@ public:
 
 // src: PC_PDB_2019 0x1406d1c60
 void BGSProcedureFind::Process(BGSProcessContext &arContext) const {
-  BGSProcedureFindExecState *pExecState = static_cast<BGSProcedureFindExecState *>(arContext.pExecState);
-  if (Main_iSceneIsComplex && !pExecState->bSearchNow)
+  BGSProcedureFindExecState *pExecState = static_cast<BGSProcedureFindExecState *>(arContext.rExecState);
+  if (Main_iSceneIsComplex && !pExecState->bInitializing)
     return;
   Actor *pActor = arContext.GetActor();
   if (!pExecState->pLocation || !pExecState->pLocation->IsValid())
     Setup(arContext);
   if (pExecState->pLocation && pExecState->pLocation->IsValid()) {
     BGSPackageDataTargetSelector *pTargetData =
-        static_cast<BGSPackageDataTargetSelector *>(Params.GetParam(1, *arContext.pData->pPackageDataList));
+        static_cast<BGSPackageDataTargetSelector *>(Params.GetParam(1, *arContext.rParams->PackageData));
     BGSPackageDataObjectList *pList =
-        static_cast<BGSPackageDataObjectList *>(Params.GetParam(2, *arContext.pData->pPackageDataList));
+        static_cast<BGSPackageDataObjectList *>(Params.GetParam(2, *arContext.rParams->PackageData));
     BGSPackageDataBool *pInventoryData =
-        static_cast<BGSPackageDataBool *>(Params.GetParam(3, *arContext.pData->pPackageDataList));
+        static_cast<BGSPackageDataBool *>(Params.GetParam(3, *arContext.rParams->PackageData));
     bool bSearchInventory = pInventoryData ? pInventoryData->GetValue() : true;
     BGSPackageDataBool *pRandomizeData =
-        static_cast<BGSPackageDataBool *>(Params.GetParam(4, *arContext.pData->pPackageDataList));
+        static_cast<BGSPackageDataBool *>(Params.GetParam(4, *arContext.rParams->PackageData));
     bool bRandomize = pRandomizeData ? pRandomizeData->GetValue() : false;
     bool bStartTimer = false;
     BGSPackageDataBool *pOwnedData =
-        static_cast<BGSPackageDataBool *>(Params.GetParam(5, *arContext.pData->pPackageDataList));
+        static_cast<BGSPackageDataBool *>(Params.GetParam(5, *arContext.rParams->PackageData));
     bool bOwnedOnly = pOwnedData ? pOwnedData->GetValue() : false;
-    if (pExecState->fSearchTimer > 0.0f)
-      pExecState->fSearchTimer -= appTimer_fDelta;
+    if (pExecState->fRepeatSearchDelay > 0.0f)
+      pExecState->fRepeatSearchDelay -= appTimer_fDelta;
     if (pTargetData && pList) {
       pList->Clear();
       PackageTarget *pTarget = pTargetData->pTarget;
@@ -406,7 +406,7 @@ void BGSProcedureFind::Process(BGSProcessContext &arContext) const {
       case PACK_TARG_LINKED_REF:
       case PACK_TARG_REF_ALIAS:
       case PACK_TARG_UNKNOWN: {
-        AITargetContext targetContext(arContext.pData->pActor, arContext.pData->pPackage);
+        AITargetContext targetContext(arContext.rParams->rProcessingActor, arContext.rParams->pQuest);
         NiPointer<TESObjectREFR> spref = pTarget->GetRef(targetContext).get();
         if (spref) {
           FindFilterData evalContext = {pActor, pTarget, pList, false, bOwnedOnly, pExecState->pLocation};
@@ -420,7 +420,7 @@ void BGSProcedureFind::Process(BGSProcessContext &arContext) const {
         tempItem.hRef = pActor->GetHandle();
         tempItem.pObject = 0;
         tempItem.uiAcquireType = 0;
-        tempItem.fDistance = 0.0f;
+        tempItem.fSortDist = 0.0f;
         pList->SortedInsert(tempItem);
         break;
       }
@@ -454,9 +454,9 @@ void BGSProcedureFind::Process(BGSProcessContext &arContext) const {
           }
         }
         FindFilterData evalContext = {pActor, pTarget, pList, bSearchContainers, bOwnedOnly, pExecState->pLocation};
-        bStartTimer = arContext.pData->iProcessLevel <= 1;
-        if (!pExecState->bSearchNow) {
-          if (!bStartTimer || !(pExecState->fSearchTimer <= 0.0f) || !BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckPermissionForEnumRefs()) {
+        bStartTimer = arContext.rParams->eProcessLevel <= 1;
+        if (!pExecState->bInitializing) {
+          if (!bStartTimer || !(pExecState->fRepeatSearchDelay <= 0.0f) || !BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckPermissionForEnumRefs()) {
             bStartTimer = false;
             break;
           }
@@ -490,16 +490,16 @@ void BGSProcedureFind::Process(BGSProcessContext &arContext) const {
         if (bRandomize)
           pList->Randomize();
         arContext.SetNodeSucceeded();
-        if (pExecState->bSearchNow)
-          arContext.pData->bFoundTarget = true;
-      } else if (bStartTimer && pExecState->fSearchTimer <= 0.0f) {
-        pExecState->fSearchTimer = BSRandom::Float(3.0f, 5.0f);
+        if (pExecState->bInitializing)
+          arContext.rParams->bContinueProcessing = true;
+      } else if (bStartTimer && pExecState->fRepeatSearchDelay <= 0.0f) {
+        pExecState->fRepeatSearchDelay = BSRandom::Float(3.0f, 5.0f);
       }
     } else {
       arContext.SetNodeFailed();
     }
   }
-  pExecState->bSearchNow = false;
+  pExecState->bInitializing = false;
 }
 }   // namespace ns_BGSProcedureFind_Process
 
@@ -819,7 +819,7 @@ class TESObjectREFR : public TESForm
 {
 public:
     char pad20[0x8];
-    uint32_t uiRefCount;
+    uint32_t m_uiRefCount;
     char pad2c[0x50 - 0x2C];
     IKeywordFormBase KeywordBase;
 
@@ -867,10 +867,10 @@ public:
     virtual ~ObjectListItem();
     void* pad08;
     BSPointerHandle<TESObjectREFR> hRef;
-    TESBoundObject* pObj;
-    int iCount;
-    int eLocation;
-    float fDistance;
+    TESBoundObject* pObject;
+    int iAmount;
+    int uiAcquireType;
+    float fSortDist;
 };
 
 class BGSPackageDataObjectList
@@ -884,7 +884,7 @@ BSPointerHandle<TESObjectREFR> BSPointerHandleManagerInterface_TESObjectREFR_Han
 
 inline BSPointerHandle<TESObjectREFR> MakeRefHandle(TESObjectREFR* apRef)
 {
-    if (apRef && (apRef->uiRefCount & 0x3FF) == 0) {
+    if (apRef && (apRef->m_uiRefCount & 0x3FF) == 0) {
         return BSUntypedPointerHandle_21_5_hNull;
     }
     return BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(apRef);
@@ -936,30 +936,30 @@ bool ValidateAndAddToObjectListFunctor::ValidateAndAddToObjectList(TESBoundObjec
         bValid = false;
     } else if (bValid && pCandidateRef) {
         ObjectListItem tempItem;
-        tempItem.pObj = apObj;
+        tempItem.pObject = apObj;
         tempItem.hRef = MakeRefHandle(pCandidateRef);
-        tempItem.fDistance = rActor.GetDistanceFromReference(pCandidateRef, false, false);
+        tempItem.fSortDist = rActor.GetDistanceFromReference(pCandidateRef, false, false);
         if (TESObjectREFR_HasContainer(pCandidateRef)) {
-            tempItem.eLocation = BGSCameraShot::CO_TARGET;
-            tempItem.iCount = pCandidateRef->GetInventoryObjectCount(tempItem.pObj);
+            tempItem.uiAcquireType = BGSCameraShot::CO_TARGET;
+            tempItem.iAmount = pCandidateRef->GetInventoryObjectCount(tempItem.pObject);
         } else {
-            tempItem.eLocation = BGSCameraShot::CO_PROJECTILE;
-            tempItem.iCount = 1;
+            tempItem.uiAcquireType = BGSCameraShot::CO_PROJECTILE;
+            tempItem.iAmount = 1;
         }
         if (pCandidateRef == &rActor) {
-            tempItem.eLocation = BGSCameraShot::CO_ATTACKER;
-            tempItem.fDistance = 0.0f;
+            tempItem.uiAcquireType = BGSCameraShot::CO_ATTACKER;
+            tempItem.fSortDist = 0.0f;
         } else if (pCandidateRef->AsActor()) {
             if (pCandidateRef->IsDead(false)) {
-                tempItem.eLocation = BGSCameraShot::CO_TARGET;
+                tempItem.uiAcquireType = BGSCameraShot::CO_TARGET;
             } else {
-                tempItem.eLocation = abWorn ? 5 : 4;
+                tempItem.uiAcquireType = abWorn ? 5 : 4;
             }
         } else if (TESFaction* pFaction = TESObjectREFR_GetOwnerAsFaction(pCandidateRef)) {
             if (abWorn) {
-                tempItem.eLocation = 5;
+                tempItem.uiAcquireType = 5;
             } else {
-                tempItem.eLocation = rActor.IsInFaction(pFaction) ? 2 : 4;
+                tempItem.uiAcquireType = rActor.IsInFaction(pFaction) ? 2 : 4;
             }
         }
         rObjectList.SortedInsert(tempItem);
@@ -980,8 +980,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -1018,8 +1018,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_c4051fff(manager, &pair);
         }
     }
@@ -1069,7 +1069,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

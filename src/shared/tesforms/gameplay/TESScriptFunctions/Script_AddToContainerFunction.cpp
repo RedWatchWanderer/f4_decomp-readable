@@ -82,16 +82,16 @@ public:
 class InventoryContainerReference
 {
 public:
-    explicit InventoryContainerReference(TESObjectREFR* reference) throw() : object(reference) {}
+    explicit InventoryContainerReference(TESObjectREFR* reference) throw() : m_pObject(reference) {}
     ~InventoryContainerReference() throw()
     {
-        if (object)
-            object->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
-    operator TESObjectREFR*() const { return object; }
+    operator TESObjectREFR*() const { return m_pObject; }
 
 private:
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
 // src: PC_PDB_2019 0x1404fe780

@@ -124,7 +124,7 @@ public:
 class TESObjectREFR {
 public:
     uint8_t unk_0000[0xb8];
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
     uint8_t unk_00c0[0x10];
     NiPoint3 location;
 
@@ -138,7 +138,7 @@ public:
     void PreloadWorld(TESWorldSpace* worldSpace, int x, int y, bool flag);
 
     uint8_t unk_0000[0x58];
-    TESObjectCELL* gridCells;
+    TESObjectCELL* pInteriorCell;
 };
 
 namespace GameScript {
@@ -165,13 +165,13 @@ void mem_ObjectReference_PreloadTargetArea(BSScript::IVirtualMachine* apVM, unsi
     if (ptel) {
         ppreloadint = ptel->GetTeleportCell();
     } else {
-        ppreloadint = apSelf->parentCell;
+        ppreloadint = apSelf->pParentCell;
     }
     if (ppreloadint && (ppreloadint->flags & 1)) {
         tes_2->PreloadInterior(ppreloadint);
         return;
     }
-    if (tes_2->gridCells) {
+    if (tes_2->pInteriorCell) {
         TESWorldSpace* pworld = 0;
         int x = 0;
         int y = 0;

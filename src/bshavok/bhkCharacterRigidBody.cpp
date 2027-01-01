@@ -1162,22 +1162,22 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141e1f8b0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_AddConstraintImmediateCmd {
-struct Object;
+struct BSTArray;
 struct AddConstraintImmediateCmd;
 struct Object3;
 
-struct Object
+struct BSTArray
 {
-    void* m0;
-    int m8;
+    void* pBuffer;
+    int iAllocSize;
     uint8_t padc[0x4];
     unsigned char m10;
 };
 
 struct AddConstraintImmediateCmd
 {
-    __m128 m0;
-    __m128 m10;
+    __m128 ContactPoint_m_position;
+    __m128 ContactPoint_m_separatingNormal;
     void* pSolverData;
     int BodyId_m_value;
     int OtherBodyId_m_value;
@@ -1203,20 +1203,20 @@ struct StackObj20
 extern unsigned char BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 
-int BSTArray_Add_AddConstraintImmediateCmd(Object* apArg1, AddConstraintImmediateCmd* aValue)
+int BSTArray_Add_AddConstraintImmediateCmd(BSTArray* apArg1, AddConstraintImmediateCmd* aValue)
 {
     StackObj20 tmp;
-    int value = apArg1->m8;
+    int value = apArg1->iAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     unsigned int iindex = BSTArrayBase_AddUninitialized(&apArg1->m10, &tmp, value, 0x40);
     if (iindex != -1)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + ((uint64_t)iindex << 6));
+        Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + ((uint64_t)iindex << 6));
         if (sub != 0)
         {
-            sub->m0 = aValue->m0;
-            sub->m10 = aValue->m10;
+            sub->m0 = aValue->ContactPoint_m_position;
+            sub->m10 = aValue->ContactPoint_m_separatingNormal;
             sub->m20 = aValue->pSolverData;
             sub->m28 = aValue->BodyId_m_value;
             sub->m2c = aValue->OtherBodyId_m_value;
@@ -1244,7 +1244,7 @@ struct Object
 struct SetCharRBLinVelCmd
 {
     void* pCharRb; // +0x0
-    __m128 m10; // +0x10
+    __m128 LinearVel; // +0x10
     int TimeStep; // +0x20
 };
 
@@ -1277,7 +1277,7 @@ int BSTArray_Add_SetCharRBLinVelCmd(Object* apArg1, SetCharRBLinVelCmd* aValue)
         if (sub != 0)
         {
             sub->m0 = aValue->pCharRb;
-            sub->m10 = aValue->m10;
+            sub->m10 = aValue->LinearVel;
             sub->m20 = aValue->TimeStep;
         }
     }
@@ -1537,21 +1537,21 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // A 64-byte element whose two indices start out as "none".
 struct ContactPointInfo {
-    ContactPointInfo() : m_firstIndex(-1), m_secondIndex(-1) {}
+    ContactPointInfo() : m_characterShapeKey(-1), m_otherBodyShapeKey(-1) {}
 
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    int m_firstIndex;
-    int m_secondIndex;
+    int m_characterShapeKey;
+    int m_otherBodyShapeKey;
     uint64_t unk30;
     uint64_t unk38;
 };
 
 // Havok's array storage: the elements, their count, and the capacity with its flags.  src: Havok SDK naming
-struct ElementArray {
+struct hkArray_hknpCharacterRigidBody_ContactPointInfo {
     enum { CAPACITY_MASK = 0x3FFFFFFF };
 
     int getCapacity() const { return m_capacityAndFlags & static_cast<int>(CAPACITY_MASK); }
@@ -1573,7 +1573,7 @@ struct ElementArray {
 
 // Sets the number of elements, growing the storage when needed (to at least double the capacity) and constructing
 // every new element.
-void ElementArray::hkArray_setSize_hknpCharacterRigidBody(int size)
+void hkArray_hknpCharacterRigidBody_ContactPointInfo::hkArray_setSize_hknpCharacterRigidBody(int size)
 {
     int capacity = getCapacity();
     if (capacity < size) {

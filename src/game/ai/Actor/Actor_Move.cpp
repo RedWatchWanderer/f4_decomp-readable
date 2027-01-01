@@ -21,34 +21,34 @@ class VATSCommand;
 
 class CFilter {
 public:
-    unsigned int filter;
+    unsigned int uiFilter;
     bool NeedsUpdate() const {
-        if ((filter & 0x7f) == 0x1e)
+        if ((uiFilter & 0x7f) == 0x1e)
             return GetBit15();
         return false;
     }
-    bool GetBit15() const { return (filter >> 15) & 1; }
+    bool GetBit15() const { return (uiFilter >> 15) & 1; }
 };
 
 // The controller stores the entire delta in one aligned move.
 __declspec(align(16)) struct MoveData {
-    NiPoint3A angle;      // 0x00
-    NiPoint3A delta;      // 0x10
+    NiPoint3A Angle;      // 0x00
+    NiPoint3A Displacement;      // 0x10
     float fTime;          // 0x20
-    float fSpeed;         // 0x24
-    bool bUpdate;         // 0x28
-    bool bDefer;          // 0x29
+    float fCurrMoveSpeed;         // 0x24
+    bool bVisible;         // 0x28
+    bool bDeferMove;          // 0x29
     MoveData(const NiPoint3& arAngle, const NiPoint3& arDelta, float afTime, bool abDefer) {
-        angle.x = arAngle.x;
-        angle.y = arAngle.y;
-        angle.z = arAngle.z;
-        delta.x = arDelta.x;
-        delta.y = arDelta.y;
-        delta.z = arDelta.z;
+        Angle.x = arAngle.x;
+        Angle.y = arAngle.y;
+        Angle.z = arAngle.z;
+        Displacement.x = arDelta.x;
+        Displacement.y = arDelta.y;
+        Displacement.z = arDelta.z;
         fTime = afTime;
-        fSpeed = 0.0f;
-        bUpdate = true;
-        bDefer = abDefer;
+        fCurrMoveSpeed = 0.0f;
+        bVisible = true;
+        bDeferMove = abDefer;
     }
 };
 
@@ -62,22 +62,22 @@ public:
     void** vtbl;                 // 0x000
     char pad008[0x28];
     char moveFinishSource[0x270]; // 0x030 BSTEventSource<bhkCharacterMoveFinishEvent>
-    char context[0x60];          // 0x2a0 hknpCharacterContext
-    unsigned int flags;          // 0x300
-    bool GetBit5() const { return (flags >> 5) & 1; }
-    bool GetBit8() const { return (flags >> 8) & 1; }
-    bool GetBit11() const { return (flags >> 11) & 1; }
+    char Context[0x60];          // 0x2a0 hknpCharacterContext
+    unsigned int iFlags;          // 0x300
+    bool GetBit5() const { return (iFlags >> 5) & 1; }
+    bool GetBit8() const { return (iFlags >> 8) & 1; }
+    bool GetBit11() const { return (iFlags >> 11) & 1; }
     char pad304[0x38];
-    float fUnk33c;               // 0x33c
+    float fPitchMult;               // 0x33c
     char pad340[4];
-    float fUnk344;               // 0x344
+    float fSwimFloatHeight;               // 0x344
 };
 
 class TESObjectCELL {
 public:
     char pad[0x10];
-    unsigned int flags;
-    bool GetBit13() const { return (flags >> 13) & 1; }
+    unsigned int iFormFlags;
+    bool GetBit13() const { return (iFormFlags >> 13) & 1; }
 };
 
 class TESRace {
@@ -91,8 +91,8 @@ class NiAVObject {
 public:
     void** vtbl;
     char pad[0x100];
-    unsigned long long flags; // 0x108
-    bool GetBit14() const { return (flags >> 14) & 1; }
+    unsigned long long m_uFlags; // 0x108
+    bool GetBit14() const { return (m_uFlags >> 14) & 1; }
 };
 
 class VATS {
@@ -100,13 +100,13 @@ public:
     char pad[0x40];
     int eMode;        // 0x40
     char pad44[0x4c];
-    Actor* pTarget;   // 0x90
+    Actor* spVATSTarget;   // 0x90
 };
 
 class TES {
 public:
     char pad[0x58];
-    TESObjectCELL* pUnk58;
+    TESObjectCELL* pInteriorCell;
 };
 
 class BSAnimationGraphManager {
@@ -126,7 +126,7 @@ struct GraphManagerPtr {
 };
 
 struct VATSCommandPtr {
-    VATSCommand* p;
+    VATSCommand* pPtr;
 };
 
 class bhkCharacterMoveFinishEvent {
@@ -348,10 +348,10 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
         Actor* pTarget = 0;
         if (BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1) {
             VATSCommandPtr spcommand;
-            spcommand.p = 0;
+            spcommand.pPtr = 0;
             if (VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &spcommand))
-                pTarget = BSTSingletonSDMBase_pinstanceS_VATS->pTarget;
-            BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(spcommand.p);
+                pTarget = BSTSingletonSDMBase_pinstanceS_VATS->spVATSTarget;
+            BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(spcommand.pPtr);
         }
         if (pTarget != self) {
             eResult = NavMeshMovement_Move(*self, pos, deltaMove, SIT_SLEEP_NORMAL);
@@ -368,22 +368,22 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
         }
     }
     if (pController)
-        pController->flags &= ~0x400000;
+        pController->iFlags &= ~0x400000;
     if (eSitState == 0) {
         if (pController) {
-            if (!(pController->flags & 0x20000)) {
+            if (!(pController->iFlags & 0x20000)) {
                 CFilter filter = pController->GetCollisionFilterInfo();
                 if (filter.NeedsUpdate()) {
-                    filter.filter &= ~0x8000;
+                    filter.uiFilter &= ~0x8000;
                     bhkWorldLock lock(bhkNPCollisionObject_GetWorld(pController));
-                    CV(pController)->SetCollisionFilter(filter.filter);
+                    CV(pController)->SetCollisionFilter(filter.uiFilter);
                 }
             }
             if (bPlayer) {
                 if (bImmobile)
-                    pController->flags |= 0x8000000;
+                    pController->iFlags |= 0x8000000;
                 else
-                    pController->flags &= ~0x8000000;
+                    pController->iFlags &= ~0x8000000;
             }
         }
         bool bisGraphPhysicsDriven = false;
@@ -398,7 +398,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
             (!Actor_ShouldBeRagdolled(self) || CV(pController)->GetBody())) {
             __declspec(align(16)) NiPoint3A refAngle;
             _mm_store_ps(&refAngle.x, _mm_load_ps(&self->data.Angle.x));
-            if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == hknpCharacterState::HK_CHARACTER_USER_STATE_1 && MagicTarget_FindEffect(self, EffectArchetypes::JETPACK, true))
+            if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->Context)) == hknpCharacterState::HK_CHARACTER_USER_STATE_1 && MagicTarget_FindEffect(self, EffectArchetypes::JETPACK, true))
                 refAngle.x = 0.0f;
             MoveData md(refAngle, deltaMove, afDeltaTime, abDefer);
             if (!bPlayer) {
@@ -406,9 +406,9 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                 BSFadeNode* pFade;
                 if (p3d && p3d->GetBit14() &&
                     (pFade = reinterpret_cast<NiObject*>(p3d)->IsFadeNode()) != 0)
-                    md.bUpdate = BSFadeNode_ShouldUpdate(pFade, Main_WorldRootCamera(), 0.8f);
+                    md.bVisible = BSFadeNode_ShouldUpdate(pFade, Main_WorldRootCamera(), 0.8f);
                 else
-                    md.bUpdate = true;
+                    md.bVisible = true;
             }
             if (pController->GetBit11()) {
                 Rotation rot = Rotation::AboutZ(-AV(self)->GetHeading());
@@ -417,15 +417,15 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                 hkVector4f hkpos;
                 GetHkPosition(pController, hkpos.m_quad);
                 deltaMove = pos - NiPoint3A(_mm_mul_ps(hkpos.m_quad, vHk2BSScaleSC_Actor));
-                md.delta = rot.Transpose().Transform(deltaMove);
+                md.Displacement = rot.Transpose().Transform(deltaMove);
             }
-            if (pController->flags & 0x6000000)
-                pController->flags &= ~0x20;
-            pController->fUnk33c = appTimer_fDelta * fQuadrupedPitchMult_uValue_str;
+            if (pController->iFlags & 0x6000000)
+                pController->iFlags &= ~0x20;
+            pController->fPitchMult = appTimer_fDelta * fQuadrupedPitchMult_uValue_str;
             if (LengthSquared(deltaMove) > 0.0f)
-                md.fSpeed = Actor_GetDesiredSpeed(self);
+                md.fCurrMoveSpeed = Actor_GetDesiredSpeed(self);
             else
-                md.fSpeed = 0.0f;
+                md.fCurrMoveSpeed = 0.0f;
             if (bImmobile) {
                 eResult = bhkCharacterController_MoveImmobile(pController, md, bPlayer);
                 if (eResult == 2)
@@ -433,7 +433,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
             } else {
                 SubscribeControllerToWorld(*pController);
                 eResult = bhkCharacterController_Move(pController, md);
-                if (self == TESObjectREFR_pPlayerRefr && hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == hknpCharacterState::HK_CHARACTER_USER_STATE_0 && pController->fUnk344 < 0.5f) {
+                if (self == TESObjectREFR_pPlayerRefr && hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->Context)) == hknpCharacterState::HK_CHARACTER_USER_STATE_0 && pController->fSwimFloatHeight < 0.5f) {
                     NiPoint3 pos2 = self->data.Location;
                     float fWater = TESObjectREFR_GetRelevantWaterHeight(self) - 10.0f;
                     if (pos2.z < fWater) {
@@ -453,11 +453,11 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                 GetHkPosition(pController, hkpos.m_quad);
                 _mm_store_ps(&pos.x, _mm_mul_ps(hkpos.m_quad, vHk2BSScaleSC_Actor));
                 if ((state.nFlyState == 0 || state.nFlyState == 5) && !AV(self)->DoesFloat()) {
-                    if ((pController->flags & 1) && !bImmobile)
-                        Actor_SetHeading_float(self, md.angle.z);
+                    if ((pController->iFlags & 1) && !bImmobile)
+                        Actor_SetHeading_float(self, md.Angle.z);
                     bool bhit = false;
                     BGSFootIkRaycastInterfaceDB_GetCastResults(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB, *self, bhit);
-                    if (!tes_2->pUnk58 && !pController->GetBit8() && !bhit && self->pParentCell &&
+                    if (!tes_2->pInteriorCell && !pController->GetBit8() && !bhit && self->pParentCell &&
                         TESObjectCELL_GetHideLand_NiPoint3A(self->pParentCell, pos) < 2) {
                         float fheight = 0.0f;
                         TES_GetLandHeight(tes_2, pos, fheight);
@@ -475,11 +475,11 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                 AdjustPosition(&pos, AV(self)->GetHeading(), &deltaMove, 0.0f);
             if (!pController)
                 goto sendEvent; // null source, no unsubscribe (+0x93f -> +0xbb3)
-            if (self->nKnockState == 6 && !(pController->flags & 0x100)) {
+            if (self->nKnockState == 6 && !(pController->iFlags & 0x100)) {
                 if (!bhkCharacterController_IsRBController(pController)) {
                     __declspec(align(16)) NiPoint3A rot;
                     _mm_store_ps(&rot.x, _mm_load_ps(&self->data.Angle.x));
-                    if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == hknpCharacterState::HK_CHARACTER_USER_STATE_1 && MagicTarget_FindEffect(self, EffectArchetypes::JETPACK, true))
+                    if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->Context)) == hknpCharacterState::HK_CHARACTER_USER_STATE_1 && MagicTarget_FindEffect(self, EffectArchetypes::JETPACK, true))
                         rot.x = 0.0f;
                     _mm_store_ps(&deltaMove.x, _mm_mul_ps(GetUpDownwardVelocity, vHk2BSScaleSC_Actor));
                     SubscribeControllerToWorld(*pController);

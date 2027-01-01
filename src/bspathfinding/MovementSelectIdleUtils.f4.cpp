@@ -21,7 +21,7 @@ public:
 class NiMatrix3
 {
 public:
-    NiPoint4 entry[3];
+    NiPoint4 m_pEntry[3];
 };
 
 class BSFixedString
@@ -54,9 +54,9 @@ struct IdleMovementData
 
 struct IdleResultMovementData : IdleMovementData
 {
-    IdleResultMovementData() : uiUnknownD8(0) {}
-    BSFixedString UnknownD0;    // meaning unknown
-    uint32_t uiUnknownD8;    // meaning unknown
+    IdleResultMovementData() : IdleFormID(0) {}
+    BSFixedString DynamicAnimationFilename;    // meaning unknown
+    uint32_t IdleFormID;    // meaning unknown
 };
 
 class MovementCorrection
@@ -124,10 +124,10 @@ public:
 
 struct DesiredMovementData
 {
-    __declspec(align(16)) NiPoint3A kUnknown00;
-    __declspec(align(16)) NiPoint3A Rotation;    // name is a guess
-    __declspec(align(16)) NiPoint3A Velocity;    // name is a guess
-    __declspec(align(16)) NiPoint3A kUnknown30;
+    __declspec(align(16)) NiPoint3A Position;
+    __declspec(align(16)) NiPoint3A Orientation;    // name is a guess
+    __declspec(align(16)) NiPoint3A MovementSpeed;    // name is a guess
+    __declspec(align(16)) NiPoint3A RotationSpeed;
 };
 
 struct IdleSelectionMovementData
@@ -182,9 +182,9 @@ inline void StorePoint(NiPoint3A& arPoint, DirectX::FXMVECTOR aValue)
 inline DirectX::XMVECTOR RotateVector(const NiMatrix3& arMatrix, DirectX::FXMVECTOR aVector)
 {
     using namespace DirectX;
-    XMVECTOR result = XMVectorMultiply(XMVectorSplatX(aVector), _mm_load_ps(&arMatrix.entry[0].x));
-    result = XMVectorAdd(result, XMVectorMultiply(XMVectorSplatY(aVector), _mm_load_ps(&arMatrix.entry[1].x)));
-    return XMVectorAdd(result, XMVectorMultiply(XMVectorSplatZ(aVector), _mm_load_ps(&arMatrix.entry[2].x)));
+    XMVECTOR result = XMVectorMultiply(XMVectorSplatX(aVector), _mm_load_ps(&arMatrix.m_pEntry[0].x));
+    result = XMVectorAdd(result, XMVectorMultiply(XMVectorSplatY(aVector), _mm_load_ps(&arMatrix.m_pEntry[1].x)));
+    return XMVectorAdd(result, XMVectorMultiply(XMVectorSplatZ(aVector), _mm_load_ps(&arMatrix.m_pEntry[2].x)));
 }
 
 // Length, or zero when it is infinite.
@@ -228,17 +228,17 @@ bool MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(IMovementState c
         {
             bPlayed = true;
             __declspec(align(16)) NiPoint3A orientationAngleCorrection;
-            StorePoint(orientationAngleCorrection, XMVectorSubtract(LoadPoint(arMovementDataC.DesiredMovement.Rotation), LoadPoint(resultData.kUnknown10)));
+            StorePoint(orientationAngleCorrection, XMVectorSubtract(LoadPoint(arMovementDataC.DesiredMovement.Orientation), LoadPoint(resultData.kUnknown10)));
             MovementUtils::WrapEulerAngleVector(orientationAngleCorrection);
             orientationAngleCorrection.y = 0.0f;
 
             NiMatrix3 desiredOrientationChange;
             MovementUtils::ComputeRotationFromEulerAngles(resultData.kUnknown10.z, resultData.kUnknown10.x, resultData.kUnknown10.y, desiredOrientationChange);
-            const NiPoint3& direction = XMVectorGetX(XMVector3LengthSq(LoadPoint(arMovementDataC.DesiredMovement.Velocity))) >= fMinMoveSpeedSqrS_MovementSelectIdleUtils ? arMovementDataC.DesiredMovement.Velocity : WorldForwardS_MovementSelectIdleUtils;
+            const NiPoint3& direction = XMVectorGetX(XMVector3LengthSq(LoadPoint(arMovementDataC.DesiredMovement.MovementSpeed))) >= fMinMoveSpeedSqrS_MovementSelectIdleUtils ? arMovementDataC.DesiredMovement.MovementSpeed : WorldForwardS_MovementSelectIdleUtils;
             __declspec(align(16)) NiPoint3A desiredMovementVector;
-            desiredMovementVector.x = desiredOrientationChange.entry[0].x * direction.x + desiredOrientationChange.entry[1].x * direction.y + desiredOrientationChange.entry[2].x * direction.z;
-            desiredMovementVector.y = desiredOrientationChange.entry[0].y * direction.x + desiredOrientationChange.entry[1].y * direction.y + desiredOrientationChange.entry[2].y * direction.z;
-            desiredMovementVector.z = desiredOrientationChange.entry[0].z * direction.x + desiredOrientationChange.entry[1].z * direction.y + desiredOrientationChange.entry[2].z * direction.z;
+            desiredMovementVector.x = desiredOrientationChange.m_pEntry[0].x * direction.x + desiredOrientationChange.m_pEntry[1].x * direction.y + desiredOrientationChange.m_pEntry[2].x * direction.z;
+            desiredMovementVector.y = desiredOrientationChange.m_pEntry[0].y * direction.x + desiredOrientationChange.m_pEntry[1].y * direction.y + desiredOrientationChange.m_pEntry[2].y * direction.z;
+            desiredMovementVector.z = desiredOrientationChange.m_pEntry[0].z * direction.x + desiredOrientationChange.m_pEntry[1].z * direction.y + desiredOrientationChange.m_pEntry[2].z * direction.z;
             __declspec(align(16)) NiPoint3A unitMovement;
             StorePoint(unitMovement, SafeNormalize3(LoadPoint(desiredMovementVector)));
             __declspec(align(16)) NiPoint3A movement;
@@ -254,7 +254,7 @@ bool MovementSelectIdleUtils::PickAndPlayLargeDeltaWithPathIdle(IMovementState c
                 StorePoint(desiredMovementVector, RotateVector(actorCCRot, XMVectorSubtract(LoadPoint(movement), LoadPoint(resultData.kUnknown00))));
                 correction.SetupCorrectionFixedDelta(resultData, desiredMovementVector, orientationAngleCorrection);
             }
-            arSelectIdleInterface.PlayIdle(resultData.uiUnknownD8, resultData.UnknownD0, correction, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->uiUnknown28);
+            arSelectIdleInterface.PlayIdle(resultData.IdleFormID, resultData.DynamicAnimationFilename, correction, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->uiUnknown28);
         }
     }
     return bPlayed;

@@ -570,16 +570,16 @@ struct IdleMovementData {
 };
 struct IdleResultMovementData {
   IdleMovementData MovementData;
-  void *pIdle;
+  void *DynamicAnimationFilename;
 };
 template <unsigned Align> struct BSTObjectArenaScrapAlignAlloc;
 template <class T, class Allocator, unsigned Count> class BSTObjectArena {
 public:
   struct Page {
-    char items[Count * sizeof(T)];
+    char cBuffer[Count * sizeof(T)];
     Page *pNext;
-    T *Begin() { return reinterpret_cast<T *>(items); }
-    T *End() { return reinterpret_cast<T *>(items) + Count; }
+    T *Begin() { return reinterpret_cast<T *>(cBuffer); }
+    T *End() { return reinterpret_cast<T *>(cBuffer) + Count; }
   };
   struct iterator {
     T *pItem;
@@ -608,8 +608,8 @@ public:
     }
   };
   iterator end() const {
-    T *p = pEnd;
-    Page *pg = pTail;
+    T *p = pCurrAddPos;
+    Page *pg = pCurr;
     if (pg && p >= pg->End()) {
       pg = pg->pNext;
       if (pg)
@@ -618,16 +618,16 @@ public:
     return iterator(p);
   }
   iterator begin() const {
-    return pBegin == pEnd ? end() : iterator(pHead, pBegin);
+    return pCurrHeadPos == pCurrAddPos ? end() : iterator(pHead, pCurrHeadPos);
   }
-  void *pHeap;
+  void *pScrapHeap;
   Page *pHead;
-  Page **ppNext;
-  Page *pTail;
-  Page *pFree;
-  T *pEnd;
-  T *pBegin;
-  unsigned int uiSize;
+  Page **ppTail;
+  Page *pCurr;
+  Page *pAvail;
+  T *pCurrAddPos;
+  T *pCurrHeadPos;
+  unsigned int Size;
 };
 static inline __m128 Length3(__m128 v) {
   __m128 sq = _mm_mul_ps(v, v);
@@ -799,7 +799,7 @@ SelectClosestIdleToPath::operator()(const IdleArena &arPotentialIdleA) {
       best = &*it;
     }
   }
-  if (bIdleRequired && !best && arPotentialIdleA.uiSize > 0)
+  if (bIdleRequired && !best && arPotentialIdleA.Size > 0)
     best = arPotentialIdleA.begin().pItem;
   return best;
 }

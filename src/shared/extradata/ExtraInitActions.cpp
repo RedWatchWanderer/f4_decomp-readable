@@ -96,18 +96,18 @@ void InitActionI_OnFinishLoadGame()
 
 // @f4 0x140044a40  shared/extradata/ExtraInitActions.cpp:77
 namespace ns_InitActionI_Prepend {
-struct Object;
+struct std_unique_ptr_InitActionI;
 struct Object2;
 struct InitActionI;
 
-struct Object
+struct std_unique_ptr_InitActionI
 {
-    InitActionI* m0; // +0x0
+    InitActionI* _Myptr; // +0x0
 };
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* _Myptr; // +0x0
 };
 
 struct InitActionI
@@ -117,19 +117,19 @@ struct InitActionI
 
 void InitActionI_Append(Object2*, void*, void*);
 
-void InitActionI_Prepend(Object2* apArg1, Object* aAction)
+void InitActionI_Prepend(Object2* apArg1, std_unique_ptr_InitActionI* aAction)
 {
-    void* value = apArg1->m0;
-    apArg1->m0 = aAction->m0;
-    aAction->m0 = 0;
+    void* value = apArg1->_Myptr;
+    apArg1->_Myptr = aAction->_Myptr;
+    aAction->_Myptr = 0;
     {
         void* tmp;
         tmp = value;
         InitActionI_Append(apArg1, &tmp, value);
     }
-    if (aAction->m0 != 0)
+    if (aAction->_Myptr != 0)
     {
-        aAction->m0->vf0(1);
+        aAction->_Myptr->vf0(1);
         return;
     }
 }
@@ -139,22 +139,22 @@ void InitActionI_Prepend(Object2* apArg1, Object* aAction)
 namespace ns_InitActionI_Remove {
 struct InitActionI {
     char pad[8];
-    char payload[8];
+    char upNext[8];
 };
 
-struct List {
-    InitActionI* head;
+struct std_unique_ptr_InitActionI {
+    InitActionI* _Myptr;
 };
 
-List* std_unique_ptr_operator_assign_InitActionI_unique_ptr(List* list, void* payload);
-List* InitActionI_ForEach_lambda_660a9935(InitActionI* head, InitActionI*** where);
+std_unique_ptr_InitActionI* std_unique_ptr_operator_assign_InitActionI_unique_ptr(std_unique_ptr_InitActionI* list, void* payload);
+std_unique_ptr_InitActionI* InitActionI_ForEach_lambda_660a9935(InitActionI* head, InitActionI*** where);
 
-void InitActionI_Remove(List* arHead, InitActionI* apAction)
+void InitActionI_Remove(std_unique_ptr_InitActionI* arHead, InitActionI* apAction)
 {
-    InitActionI* head = arHead->head;
+    InitActionI* head = arHead->_Myptr;
     if (head && apAction) {
         if (apAction == head) {
-            std_unique_ptr_operator_assign_InitActionI_unique_ptr(arHead, apAction->payload);
+            std_unique_ptr_operator_assign_InitActionI_unique_ptr(arHead, apAction->upNext);
         } else {
             InitActionI** p = &apAction;
             InitActionI_ForEach_lambda_660a9935(head, &p);
@@ -167,16 +167,16 @@ void InitActionI_Remove(List* arHead, InitActionI* apAction)
 namespace ns_ExtraInitActions_dtor {
 extern "C" char ExtraInitActions_vftable[];
 extern "C" char BSExtraData_vftable[];
-struct ExtraInitActions { void* vtbl; char pad[0x10]; void* f18; };
+struct ExtraInitActions { void* vtbl; char pad[0x10]; void* upHead; };
 void ExtraInitActions_dtor(ExtraInitActions* self) {
     self->vtbl = ExtraInitActions_vftable;
-    void* p = self->f18;
+    void* p = self->upHead;
     if (p) {
         void** vt = *(void***)p;
         delete reinterpret_cast<InitActionI*>(p);
-        self->f18 = nullptr;
+        self->upHead = nullptr;
     }
-    void* q = self->f18;
+    void* q = self->upHead;
     if (q) {
         void** vt = *(void***)q;
         delete reinterpret_cast<InitActionI*>(q);
@@ -188,10 +188,10 @@ void ExtraInitActions_dtor(ExtraInitActions* self) {
 // @f4 0x140044b40  shared/extradata/ExtraInitActions.cpp:141
 namespace ns_ExtraInitActions_Find {
 class InitActionI;
-struct NodePtr
+struct std_unique_ptr_InitActionI
 {
-    InitActionI* p;
-    operator InitActionI*() const { return p; }
+    InitActionI* _Myptr;
+    operator InitActionI*() const { return _Myptr; }
 };
 
 class InitActionI
@@ -205,7 +205,7 @@ public:
     virtual void OnFinishLoadGame();
     virtual uint32_t GetType();
 
-    NodePtr upNext;             // 0x08
+    std_unique_ptr_InitActionI upNext;             // 0x08
 };
 
 class ExtraInitActions
@@ -214,7 +214,7 @@ public:
     InitActionI* ExtraInitActions_Find(uint32_t id);
 
     char pad00[0x18];
-    NodePtr upHead;             // 0x18
+    std_unique_ptr_InitActionI upHead;             // 0x18
 };
 
 InitActionI* ExtraInitActions::ExtraInitActions_Find(uint32_t aType)
@@ -239,7 +239,7 @@ namespace ns_ExtraInitActions_Append {
 void InitActionI_Append(std::unique_ptr<InitActionI>* queue, std::unique_ptr<InitActionI> action) throw();
 
 // The object that keeps the pending init actions (one is found per form by the caller).
-class InitActionQueue
+class ExtraInitActions
 {
 public:
     void AddAction(std::unique_ptr<InitActionI> action) throw();
@@ -250,7 +250,7 @@ public:
 
 // src: reasoned name (takes ownership of the action and appends it to the queue at +0x18; callers pass newly built
 // BGSConveyorBelt::ConveyorBelt init actions)
-void InitActionQueue::AddAction(std::unique_ptr<InitActionI> aAction)
+void ExtraInitActions::AddAction(std::unique_ptr<InitActionI> aAction)
 {
     InitActionI_Append(&actions, std::move(aAction));
 }
@@ -302,24 +302,24 @@ namespace ns_ExtraInitActions_Remove {
 struct InitActionI;
 void InitActionI_ForEach_lambda_660a9935(InitActionI*, void*);
 void std_unique_ptr_operator_assign_InitActionI_unique_ptr(void*, void*);
-struct UniquePtr {
-    InitActionI* p;
-    UniquePtr& operator=(UniquePtr&& o) { std_unique_ptr_operator_assign_InitActionI_unique_ptr(this, &o); return *this; }
+struct std_unique_ptr_InitActionI {
+    InitActionI* _Myptr;
+    std_unique_ptr_InitActionI& operator=(std_unique_ptr_InitActionI&& o) { std_unique_ptr_operator_assign_InitActionI_unique_ptr(this, &o); return *this; }
 };
-struct InitActionI { uint64_t pad; UniquePtr upNext; void ForEach(void* fn) { InitActionI_ForEach_lambda_660a9935(this, fn); } };
-struct ExtraInitActions { uint8_t pad[0x18]; UniquePtr upHead; bool Remove(InitActionI*); };
+struct InitActionI { uint64_t pad; std_unique_ptr_InitActionI upNext; void ForEach(void* fn) { InitActionI_ForEach_lambda_660a9935(this, fn); } };
+struct ExtraInitActions { uint8_t pad[0x18]; std_unique_ptr_InitActionI upHead; bool Remove(InitActionI*); };
 struct Closure { InitActionI** pp; };
 bool ExtraInitActions::Remove(InitActionI* apAction) {
     InitActionI* spill = apAction;
-    InitActionI* cur = upHead.p;
+    InitActionI* cur = upHead._Myptr;
     if (cur && spill) {
-        if (spill == cur) upHead = static_cast<UniquePtr&&>(spill->upNext);
+        if (spill == cur) upHead = static_cast<std_unique_ptr_InitActionI&&>(spill->upNext);
         else {
             Closure c; c.pp = &spill;
             cur->ForEach(&c);
         }
     }
-    return upHead.p == nullptr;
+    return upHead._Myptr == nullptr;
 }
 }   // namespace ns_ExtraInitActions_Remove
 
@@ -359,8 +359,8 @@ class ExtraDataList
 {
 public:
     void* __vftable;                // 00
-    BaseExtraList kExtraData;       // 08
-    BSReadWriteLock kExtraRWLock;   // 20
+    BaseExtraList ExtraData;       // 08
+    BSReadWriteLock ExtraRWLock;   // 20
 };
 
 // src: PC_PDB_2019 (TESObjectREFR, reduced to the extra list)
@@ -405,8 +405,8 @@ void ExtraInitActions::RemoveAction(TESObjectREFR& arReference, InitActionI* apA
     ExtraInitActions* pextra;
     {
         ExtraDataList* pList = arReference.spExtraList;
-        BSAutoReadLock kLock(&pList->kExtraRWLock);
-        pextra = static_cast<ExtraInitActions*>(pList->kExtraData.GetExtraData(kInitActions));
+        BSAutoReadLock kLock(&pList->ExtraRWLock);
+        pextra = static_cast<ExtraInitActions*>(pList->ExtraData.GetExtraData(kInitActions));
     }
     if (pextra)
     {
@@ -426,8 +426,8 @@ void ExtraInitActions::RemoveAction(TESObjectREFR& arReference, InitActionI* apA
         if (!pextra->upHead)
         {
             ExtraDataList* pList = arReference.spExtraList;
-            BSAutoWriteLock kLock(&pList->kExtraRWLock);
-            pList->kExtraData.RemoveExtra(pextra, true);
+            BSAutoWriteLock kLock(&pList->ExtraRWLock);
+            pList->ExtraData.RemoveExtra(pextra, true);
         }
     }
 }
@@ -672,56 +672,56 @@ public:
 };
 
 // An owning pointer: the release happens on destruction.  src: reasoned name
-class NiPointer {
+class std_unique_ptr_InitActionI {
 public:
-    NiPointer() throw() : m_pObject(NULL) {}
+    std_unique_ptr_InitActionI() throw() : _Myptr(NULL) {}
 
-    ~NiPointer() throw()
+    ~std_unique_ptr_InitActionI() throw()
     {
-        if (m_pObject != NULL)
-            delete m_pObject;
+        if (_Myptr != NULL)
+            delete _Myptr;
     }
 
-    NiPointer& operator=(NiPointer& other) throw()
+    std_unique_ptr_InitActionI& operator=(std_unique_ptr_InitActionI& other) throw()
     {
         if (this != &other)
         {
-            InitActionI* pOld = m_pObject;
-            InitActionI* pNew = other.m_pObject;
-            other.m_pObject = NULL;
+            InitActionI* pOld = _Myptr;
+            InitActionI* pNew = other._Myptr;
+            other._Myptr = NULL;
             if (pNew != pOld)
             {
                 if (pOld != NULL)
                     delete pOld;
-                m_pObject = pNew;
+                _Myptr = pNew;
             }
         }
         return *this;
     }
 
-    InitActionI* m_pObject;   // +0x00
+    InitActionI* _Myptr;   // +0x00
 };
 
 // The source holder: the slot the pointer is taken from.  src: reasoned name
 struct SourceHolder {
-    NiPointer* m_pSlot0;   // +0x00
+    std_unique_ptr_InitActionI* m_pSlot0;   // +0x00
 };
 
 // The destination holder: the pointer slot at +0x08.  src: reasoned name
 struct DestHolder {
     uint8_t m_pad00[0x08];
-    NiPointer m_sp8;   // +0x08
+    std_unique_ptr_InitActionI m_sp8;   // +0x08
 };
 
 // Moves the source pointer into the destination slot when it is still empty.
 // src: reasoned name
 bool ExtraInitActions_lambda_0d0705f6_operator_call(SourceHolder* pSource, DestHolder* pDest)
 {
-    if (pDest->m_sp8.m_pObject == NULL)
+    if (pDest->m_sp8._Myptr == NULL)
     {
-        NiPointer temp;
-        temp.m_pObject = pSource->m_pSlot0->m_pObject;
-        pSource->m_pSlot0->m_pObject = NULL;
+        std_unique_ptr_InitActionI temp;
+        temp._Myptr = pSource->m_pSlot0->_Myptr;
+        pSource->m_pSlot0->_Myptr = NULL;
         pDest->m_sp8 = temp;
         return false;
     }
@@ -751,14 +751,14 @@ public:
     bool ExtraInitActions_lambda_660a9935_operator_call(InitActionI* arTest);
 
 private:
-    std::unique_ptr<InitActionI>* m_action;
+    std::unique_ptr<InitActionI>* apAction;
 };
 
 bool InitActionMatcher::ExtraInitActions_lambda_660a9935_operator_call(InitActionI* arTest)
 {
-    if (arTest->m_next.get() == m_action->get())
+    if (arTest->m_next.get() == apAction->get())
     {
-        std::unique_ptr<InitActionI> unlinked = std::move((*m_action)->m_next);
+        std::unique_ptr<InitActionI> unlinked = std::move((*apAction)->m_next);
         arTest->m_next = std::move(unlinked);
         return false;
     }
@@ -774,16 +774,16 @@ struct B {
 };
 
 struct A {
-    void* p;
-    void** out;
+    void* aType;
+    void** pfound;
 };
 
 bool ExtraInitActions_lambda_363e0d7d_operator_call(A* a, B* arAction)
 {
     uint32_t v = reinterpret_cast<InitActionI*>(arAction)->GetType();
-    if (v == *(uint32_t*)a->p)
-        *a->out = arAction;
-    return *a->out == nullptr;
+    if (v == *(uint32_t*)a->aType)
+        *a->pfound = arAction;
+    return *a->pfound == nullptr;
 }
 }   // namespace ns_ExtraInitActions_lambda_363e0d7d_operator_call
 
@@ -794,7 +794,7 @@ struct I {
     virtual void vf2();
     virtual void SaveGame(void*);
 };
-struct Holder { void* ptr; };
+struct Holder { void* apSaveGameBuffer; };
 
 bool ExtraInitActions_lambda_6acc13bd_operator_call(Holder* a, I* arAction)
 {
@@ -903,16 +903,16 @@ struct InitActionI {
     virtual uint32_t GetType();
     InitActionI* upNext;
 };
-struct H { void* keyholder; InitActionI** out; };
+struct H { void* aType; InitActionI** pfound; };
 
 void InitActionI_ForEach_lambda_363e0d7d(InitActionI* self, H* arFunc)
 {
     while (self) {
         uint32_t v = self->GetType();
-        uint32_t key = *(uint32_t*)arFunc->keyholder;
+        uint32_t key = *(uint32_t*)arFunc->aType;
         if (v == key)
-            *arFunc->out = self;
-        if (*arFunc->out != nullptr)
+            *arFunc->pfound = self;
+        if (*arFunc->pfound != nullptr)
             break;
         self = self->upNext;
     }
@@ -948,44 +948,44 @@ void InitActionI::ForEach(EventPayload** arFunc)
 
 // @f4 0x140045720  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions {
-struct TableEntry
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr
 {
-	uint32_t key;
-	void* value;
-	TableEntry* next;
+	uint32_t Key;
+	void* Value;
+	BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pNext;
 };
 
-struct TableHeader
+struct BSTScatterTableKernel
 {
 	uint32_t unk00;
-	uint32_t capacity;
+	uint32_t uiSize;
 	uint64_t unk08;
-	TableEntry* sentinel;
+	BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pTerminator;
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
-	TableEntry* found = NULL;
+	BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* found = NULL;
 	if (apTable)
 	{
-		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-		if (entry && entry->next)
+		BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != table->sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != table->pTerminator);
 		}
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*aValue = found->value;
+		*aValue = found->Value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions
@@ -993,8 +993,8 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_E
 // @f4 0x140045790  bscore/BSTScatterTable.h:962
 struct MapEntry {
     void* key;
-    void* value;
-    MapEntry* next;
+    void* Value;
+    MapEntry* pNext;
 };
 
 struct HashMapWithCallbacks {
@@ -1004,41 +1004,41 @@ struct HashMapWithCallbacks {
 
 struct ExtendedMap {
     uint32_t unk00;
-    uint32_t count;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint32_t unk10;
     uint32_t unk14;
     uint8_t unk18[0x180];
-    MapEntry* buckets;
+    MapEntry* pTable;
 };
 
 typedef void (*EntryCallback)(MapEntry* entry, void** value);
 
 void BSTScatterTableBase_KillTable_InitActionI(ExtendedMap* map, EntryCallback callback, bool freeBuckets)
 {
-    MapEntry* pentry = map->buckets;
+    MapEntry* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->count;
+        uint32_t uisize = map->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (pentry->next != 0) {
-                    callback(pentry, &pentry->value);
-                    pentry->next = 0;
+                if (pentry->pNext != 0) {
+                    callback(pentry, &pentry->Value);
+                    pentry->pNext = 0;
                 }
                 ++pentry;
             } while (uisize != 0);
         }
         if (freeBuckets) {
-            map->count = 0;
-            map->buckets = 0;
+            map->uiSize = 0;
+            map->pTable = 0;
         }
     } else {
-        map->count = 0;
+        map->uiSize = 0;
     }
-    map->unk08 = map->count;
-    map->unk0c = map->count;
+    map->uiFree = map->uiSize;
+    map->uiLastFree = map->uiSize;
 }
 
 // @f4 0x140045a90  bscore/BSTScatterTable.h:1024
@@ -1050,25 +1050,25 @@ struct Entry
     Entry* next;            // 0x10: null when the slot is empty
 };
 
-struct Table
+struct BSTScatterTableBase
 {
     uint32_t pad000;
-    uint32_t capacity;                // 0x04
-    uint32_t free;                    // 0x08
-    uint32_t grow;                    // 0x0C
+    uint32_t uiSize;                // 0x04
+    uint32_t uiFree;                    // 0x08
+    uint32_t uiLastFree;                    // 0x0C
     char pad010[0x198 - 0x10];
-    Entry* entries;         // 0x198
+    Entry* pTable;         // 0x198
 };
 
 void BSTScatterTableKernel_NoOpFunctor_InitActionI(Entry* entry, void* value);
 
 // Destroys every used entry and resets the table to empty.
-void BSTScatterTableBase_dtor_InitActionI(Table* table)
+void BSTScatterTableBase_dtor_InitActionI(BSTScatterTableBase* table)
 {
-    Entry* entry = table->entries;
+    Entry* entry = table->pTable;
     if (entry)
     {
-        uint32_t count = table->capacity;
+        uint32_t count = table->uiSize;
         while (count--)
         {
             if (entry->next)
@@ -1078,34 +1078,34 @@ void BSTScatterTableBase_dtor_InitActionI(Table* table)
             }
             ++entry;
         }
-        table->capacity = 0;
-        table->free = 0;
-        table->entries = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = 0;
     }
     else
     {
-        table->capacity = 0;
-        table->free = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
     }
-    table->grow = 0;
+    table->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_InitActionI
 
 // @f4 0x140045b90  VC/Memory:1381
 namespace ns_std_unique_ptr_operator_assign_InitActionI_unique_ptr {
 struct InitActionI { virtual ~InitActionI(); };
-struct S { InitActionI* ptr; };
+struct std_unique_ptr_InitActionI { InitActionI* _Myptr; };
 
-S* std_unique_ptr_operator_assign_InitActionI_unique_ptr(S* self, S* _Right)
+std_unique_ptr_InitActionI* std_unique_ptr_operator_assign_InitActionI_unique_ptr(std_unique_ptr_InitActionI* self, std_unique_ptr_InitActionI* _Right)
 {
     if (self != _Right) {
-        InitActionI* p = _Right->ptr;
-        _Right->ptr = nullptr;
-        InitActionI* q = self->ptr;
+        InitActionI* p = _Right->_Myptr;
+        _Right->_Myptr = nullptr;
+        InitActionI* q = self->_Myptr;
         if (p != q) {
             if (q)
                 delete q;
-            self->ptr = p;
+            self->_Myptr = p;
         }
     }
     return self;
@@ -1150,19 +1150,19 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // BSTScatterTableEntry<uint, IBSTCreator<InitActionI>*>: one slot of the hash table.
-struct UintIBSTCreatorInitActionIEntry {
-    uint32_t key;
-    void* value;
-    UintIBSTCreatorInitActionIEntry* next;
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pNext;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    UintIBSTCreatorInitActionIEntry* BSTScatterTableEntry_scalar_deleting_dtor_InitActionI(uint32_t flags);
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableEntry_scalar_deleting_dtor_InitActionI(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-UintIBSTCreatorInitActionIEntry* UintIBSTCreatorInitActionIEntry::BSTScatterTableEntry_scalar_deleting_dtor_InitActionI(uint32_t flags)
+BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr::BSTScatterTableEntry_scalar_deleting_dtor_InitActionI(uint32_t flags)
 {
-    next = nullptr;
+    pNext = nullptr;
     if (flags & 1) {
         GetMemoryManager().MemoryManager_Deallocate(this, false);
     }
@@ -1197,22 +1197,22 @@ public:
 };
 
 
-struct OwnedInitActions
+struct std_unique_ptr_InitActionI
 {
-    InitActionI* actions;
+    InitActionI* _Myptr;
 
     void Reset()
     {
-        if (actions)
+        if (_Myptr)
         {
-            delete actions;
-            actions = 0;
+            delete _Myptr;
+            _Myptr = 0;
         }
     }
 
-    __forceinline ~OwnedInitActions() throw()
+    __forceinline ~std_unique_ptr_InitActionI() throw()
     {
-        delete actions;
+        delete _Myptr;
     }
 };
 
@@ -1221,13 +1221,13 @@ class ExtraInitActions : public BSExtraData
 public:
     __forceinline virtual ~ExtraInitActions() throw()
     {
-        initialActions.Reset();
+        upHead.Reset();
     }
 
     ExtraInitActions* ExtraInitActions_scalar_deleting_dtor(uint32_t flags);
 
 private:
-    OwnedInitActions initialActions;
+    std_unique_ptr_InitActionI upHead;
 };
 
 ExtraInitActions* ExtraInitActions::ExtraInitActions_scalar_deleting_dtor(uint32_t flags)
@@ -1261,40 +1261,40 @@ void* CreateByName(const BSFixedString& name)
 // @f4 0x140045de0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2 {
 // One entry of the hash map: key, value, chain link.
-struct Entry {
-    uint32_t key;            // 00
-    void* value;             // 08
-    Entry* next;    // 10 (null when the slot is empty)
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr {
+    uint32_t Key;            // 00
+    void* Value;             // 08
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pNext;    // 10 (null when the slot is empty)
 };
 
 // A BSTScatterTable keyed by uint32_t.
-struct ScatterTable {
+struct BSTScatterTableKernel {
     char pad00[4];
-    uint32_t capacity;          // 04
+    uint32_t uiSize;          // 04
     char pad08[8];
-    Entry* sentinel;   // 10 (end of chain)
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pTerminator;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2(Entry* entries, uint32_t hash, const uint32_t& key);
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2(BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2(Entry* apTable, uint32_t aHashValue, const uint32_t& aKey)
+BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_InitActionI_ExtraInitActions_2(BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    Entry* result = NULL;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* result = NULL;
     if (apTable != NULL)
     {
-        Entry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry != NULL && entry->next != NULL)
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry != NULL && entry->pNext != NULL)
         {
             do
             {
-                if (entry->key == aKey)
+                if (entry->Key == aKey)
                 {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry != NULL && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry != NULL && entry != pTerminator);
         }
     }
     return result;
@@ -1305,28 +1305,28 @@ Entry* ScatterTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreat
 namespace ns_BSTScatterTableBase_GetAtImpl_InitActionI {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct Entry { uint32_t key; void* value; Entry* next; };
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr { uint32_t Key; void* Value; BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pNext; };
 
-struct Table {
+struct BSTScatterTableBase {
     uint8_t pad0[0x4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pTerminator;
     uint8_t pad18[0x180];
-    Entry* entries;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pTable;
 
-    __forceinline Entry* find(const uint32_t& key)
+    __forceinline BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* find(const uint32_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -1334,12 +1334,12 @@ struct Table {
 };
 
 // src: reasoned name (hash-table get: copies the mapped value out when the key is present)
-bool ScatterTableGet(Table* table, const uint32_t& aKey, void*& aValue)
+bool ScatterTableGet(BSTScatterTableBase* table, const uint32_t& aKey, void*& aValue)
 {
-    Entry* entry = table->find(aKey);
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* entry = table->find(aKey);
     bool found = entry != 0;
     if (found)
-        aValue = entry->value;
+        aValue = entry->Value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_InitActionI
@@ -1348,28 +1348,28 @@ bool ScatterTableGet(Table* table, const uint32_t& aKey, void*& aValue)
 namespace ns_BSTFactoryManager_GetFactory_InitActionI {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct Entry { uint32_t key; void* value; Entry* next; };
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr { uint32_t Key; void* Value; BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pNext; };
 
-struct Table {
+struct BSTStaticHashMapBase_ScatterTableType {
     uint8_t pad0[0x4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pTerminator;
     uint8_t pad18[0x180];
-    Entry* entries;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* pTable;
 
-    __forceinline Entry* find(const uint32_t& key)
+    __forceinline BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* find(const uint32_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -1378,16 +1378,16 @@ struct Table {
 
 struct Owner {
     uint8_t pad0[0x8];
-    Table table;
+    BSTStaticHashMapBase_ScatterTableType table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(arName);
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* e = table->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_InitActionI
@@ -1406,12 +1406,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* reference;
+    void* upHead;
 };
 
 bool NiRefObject::ExtraInitActions_QEmpty()
 {
-    return reference == 0;
+    return upHead == 0;
 }
 }   // namespace ns_ExtraInitActions_QEmpty
 
@@ -1533,14 +1533,14 @@ public:
     void RemoveExtra(BSExtraData* extra, bool deleteIt);
 
     char pad00[8];
-    BaseExtraList extraData;        // 0x08
-    BSReadWriteLock extraLock;      // 0x20
+    BaseExtraList ExtraData;        // 0x08
+    BSReadWriteLock ExtraRWLock;      // 0x20
 };
 
 void ExtraDataList::RemoveExtra(BSExtraData* apExtra, bool abDelete)
 {
-    BSAutoWriteLock guard(&extraLock);
-    extraData.RemoveExtra(apExtra, abDelete);
+    BSAutoWriteLock guard(&ExtraRWLock);
+    ExtraData.RemoveExtra(apExtra, abDelete);
 }
 }   // namespace ns_ExtraDataList_RemoveExtra_BSExtraData
 

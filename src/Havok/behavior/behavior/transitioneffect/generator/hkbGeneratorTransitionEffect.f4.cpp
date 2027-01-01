@@ -42,7 +42,7 @@ class __declspec(novtable) hkbTransitionEffect : public hkbGenerator {
 public:
     virtual ~hkbTransitionEffect() {}
     void* hkbTransitionEffect_scalar_deleting_dtor(unsigned flags);   // scalar deleting destructor
-    hkRefPtr<hkReferencedObject> m_toGeneratorSelfTransition;   // 90
+    hkRefPtr<hkReferencedObject> m_patchedBindingInfo;   // 90
     uint64_t m_fromGenerator;
     uint64_t m_toGenerator;
 };

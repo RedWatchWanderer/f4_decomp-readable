@@ -65,14 +65,14 @@ struct hkMemoryAllocator
 struct Object3
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     void* m10; // +0x10
-    int m18; // +0x18
-    unsigned int m1c; // +0x1c
-    void* m20; // +0x20
-    int m28; // +0x28
-    unsigned int m2c; // +0x2c
+    int m_vertices_m_size; // +0x18
+    unsigned int m_vertices_m_capacityAndFlags; // +0x1c
+    void* m_triangles_m_data; // +0x20
+    int m_triangles_m_size; // +0x28
+    unsigned int m_triangles_m_capacityAndFlags; // +0x2c
 };
 
 class hkGeometry;
@@ -102,14 +102,14 @@ void hkDisplayPlane_buildGeometry(hkDisplayPlane* apArg1)
     Object3* value3;
     if (result2 != 0)
     {
-        result2->m8 = 0xffff0001;
+        result2->m_memSizeAndRefCount = 0xffff0001;
         result2->m0 = hkGeometry_vftable;
-        (&result2->m1c)[0] = 0x80000000;
+        (&result2->m_vertices_m_capacityAndFlags)[0] = 0x80000000;
         (&result2->m10)[0] = 0;
-        result2->m18 = 0;
-        result2->m20 = 0;
-        result2->m28 = 0;
-        (&result2->m2c)[0] = 0x80000000;
+        result2->m_vertices_m_size = 0;
+        result2->m_triangles_m_data = 0;
+        result2->m_triangles_m_size = 0;
+        (&result2->m_triangles_m_capacityAndFlags)[0] = 0x80000000;
         value3 = result2;
     }
     else
@@ -125,7 +125,7 @@ void hkDisplayPlane_buildGeometry(hkDisplayPlane* apArg1)
 struct UnkContainer {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_geometry;
     void* unk18;
     void* unk20;
     void* unk28;

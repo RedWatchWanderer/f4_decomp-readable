@@ -31,8 +31,8 @@ struct ReadGuard {
 };
 class HasQuestObjectFunctor {
 public:
-  bool hasQuestObject;
-  HasQuestObjectFunctor() throw() : hasQuestObject(false) {}
+  bool bFound;
+  HasQuestObjectFunctor() throw() : bFound(false) {}
 };
 struct InventoryArray : BSTArrayHeapAllocator, BSTArrayBase {};
 extern int BSTArray_ForEach_HasQuestObjectFunctor(InventoryArray *, HasQuestObjectFunctor &) throw();
@@ -55,27 +55,27 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
-  operator T *() const { return ptr; }
-  T *operator->() const { return ptr; }
+  operator T *() const { return m_pObject; }
+  T *operator->() const { return m_pObject; }
   void reset() throw() {
-    if (ptr) {
+    if (m_pObject) {
       NiPointer previous;
-      previous.ptr = ptr;
-      ptr = 0;
+      previous.m_pObject = m_pObject;
+      m_pObject = 0;
     }
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         value->IncRefCount();
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->DecRefCount();
     }
@@ -109,12 +109,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.reset();
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 
@@ -151,8 +151,8 @@ struct OBJ_REFR {
   char alignment[8];
 };
 template <class T> struct BSTSmartPointer {
-  T *ptr;
-  T *operator->() const { return ptr; }
+  T *pPtr;
+  T *operator->() const { return pPtr; }
 };
 class TESObjectCELL;
 class LOADED_REF_DATA;
@@ -215,7 +215,7 @@ void TESObjectREFR::ResetInventory(bool abLeveledOnly) throw() {
         ReadGuard guard(inventory->RWLock);
         BSTArray_ForEach_HasQuestObjectFunctor(&inventory->DataA, functor);
       }
-      if (functor.hasQuestObject)
+      if (functor.bFound)
         abLeveledOnly = true;
     }
   }
@@ -244,7 +244,7 @@ void TESObjectREFR::ResetInventory(bool abLeveledOnly) throw() {
   DroppedItems *pdroplist = spExtraList->GetDroppedItemList();
   while (pdroplist && !BSSimpleList_IsEmpty(pdroplist)) {
     BSPointerHandleSmartPointer<TESObjectREFR> spdropref(pdroplist->m_item);
-    TESObjectREFR *const &drop = spdropref.ptr;
+    TESObjectREFR *const &drop = spdropref.m_pObject;
     if (drop) {
       drop->spExtraList->SetItemDropper(DropHandle());
       if (!drop->spExtraList->HasQuestObjectAlias()) {

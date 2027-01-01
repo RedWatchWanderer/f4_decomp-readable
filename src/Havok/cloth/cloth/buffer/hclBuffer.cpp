@@ -17,10 +17,10 @@ extern __m128 g_vectorfConstants_32_m128_f32_0;
 
 
 struct Matrix4 {
-    __m128 col0;
-    __m128 col1;
-    __m128 col2;
-    __m128 col3;
+    __m128 m_col0;
+    __m128 m_col1;
+    __m128 m_col2;
+    __m128 m_col3;
 };
 
 class hclBuffer : public hkReferencedObject {
@@ -28,60 +28,60 @@ public:
     hclBuffer();
     virtual ~hclBuffer();
 
-    void* positions;        // +0x10
-    int32_t positionStride; // +0x18
-    uint8_t positionType;   // +0x1c
-    int32_t positionFlag;   // +0x20
-    void* triangles;        // +0x28
-    int32_t triangleCount;  // +0x30
-    uint8_t triangleType;   // +0x34
-    uint8_t triangleFlags;  // +0x35
-    void* normals;          // +0x38
-    int32_t normalStride;   // +0x40
-    uint8_t normalType;     // +0x44
-    int32_t normalFlag;     // +0x48
-    void* tangents;         // +0x50
-    int32_t tangentStride;  // +0x58
-    uint8_t tangentType;    // +0x5c
-    int32_t tangentFlag;    // +0x60
-    void* bitangents;       // +0x68
-    int32_t bitangentStride;// +0x70
-    uint8_t bitangentType;  // +0x74
-    int32_t bitangentFlag;  // +0x78
-    Matrix4 transform0;     // +0x80
-    Matrix4 transform1;     // +0xc0
+    void* m_positions_m_bufferStart;        // +0x10
+    int32_t m_positions_m_numElements; // +0x18
+    uint8_t m_positions_m_stride;   // +0x1c
+    int32_t m_positions_m_flags;   // +0x20
+    void* m_triangles_m_bufferStart;        // +0x28
+    int32_t m_triangles_m_numElements;  // +0x30
+    uint8_t m_triangles_m_stride;   // +0x34
+    uint8_t m_triangles_m_use16BitsIndices;  // +0x35
+    void* m_normals_m_bufferStart;          // +0x38
+    int32_t m_normals_m_numElements;   // +0x40
+    uint8_t m_normals_m_stride;     // +0x44
+    int32_t m_normals_m_flags;     // +0x48
+    void* m_tangents_m_bufferStart;         // +0x50
+    int32_t m_tangents_m_numElements;  // +0x58
+    uint8_t m_tangents_m_stride;    // +0x5c
+    int32_t m_tangents_m_flags;    // +0x60
+    void* m_biTangents_m_bufferStart;       // +0x68
+    int32_t m_biTangents_m_numElements;// +0x70
+    uint8_t m_biTangents_m_stride;  // +0x74
+    int32_t m_biTangents_m_flags;  // +0x78
+    Matrix4 m_worldFromMesh;     // +0x80
+    Matrix4 m_meshFromWorld;     // +0xc0
 };
 
 hclBuffer::hclBuffer()
 {
-    positions = 0;
-    positionStride = 0;
-    positionType = 0;
-    positionFlag = 0;
-    triangles = 0;
-    triangleCount = 0;
-    triangleType = 0;
-    triangleFlags = 0;
-    normals = 0;
-    normalStride = 0;
-    normalType = 0;
-    normalFlag = 0;
-    tangents = 0;
-    tangentStride = 0;
-    tangentType = 0;
-    tangentFlag = 0;
-    bitangents = 0;
-    bitangentStride = 0;
-    bitangentType = 0;
-    bitangentFlag = 0;
-    transform0.col0 = g_vectorfConstants_29_m128_f32_0;
-    transform0.col1 = g_vectorfConstants_30_m128_f32_0;
-    transform0.col2 = g_vectorfConstants_31_m128_f32_0;
-    transform0.col3 = g_vectorfConstants_32_m128_f32_0;
-    transform1.col0 = g_vectorfConstants_29_m128_f32_0;
-    transform1.col1 = g_vectorfConstants_30_m128_f32_0;
-    transform1.col2 = g_vectorfConstants_31_m128_f32_0;
-    transform1.col3 = g_vectorfConstants_32_m128_f32_0;
+    m_positions_m_bufferStart = 0;
+    m_positions_m_numElements = 0;
+    m_positions_m_stride = 0;
+    m_positions_m_flags = 0;
+    m_triangles_m_bufferStart = 0;
+    m_triangles_m_numElements = 0;
+    m_triangles_m_stride = 0;
+    m_triangles_m_use16BitsIndices = 0;
+    m_normals_m_bufferStart = 0;
+    m_normals_m_numElements = 0;
+    m_normals_m_stride = 0;
+    m_normals_m_flags = 0;
+    m_tangents_m_bufferStart = 0;
+    m_tangents_m_numElements = 0;
+    m_tangents_m_stride = 0;
+    m_tangents_m_flags = 0;
+    m_biTangents_m_bufferStart = 0;
+    m_biTangents_m_numElements = 0;
+    m_biTangents_m_stride = 0;
+    m_biTangents_m_flags = 0;
+    m_worldFromMesh.m_col0 = g_vectorfConstants_29_m128_f32_0;
+    m_worldFromMesh.m_col1 = g_vectorfConstants_30_m128_f32_0;
+    m_worldFromMesh.m_col2 = g_vectorfConstants_31_m128_f32_0;
+    m_worldFromMesh.m_col3 = g_vectorfConstants_32_m128_f32_0;
+    m_meshFromWorld.m_col0 = g_vectorfConstants_29_m128_f32_0;
+    m_meshFromWorld.m_col1 = g_vectorfConstants_30_m128_f32_0;
+    m_meshFromWorld.m_col2 = g_vectorfConstants_31_m128_f32_0;
+    m_meshFromWorld.m_col3 = g_vectorfConstants_32_m128_f32_0;
 }
 
 // @f4 0x141e18b50  Havok/cloth/cloth/buffer/hclBuffer.cpp:19
@@ -109,17 +109,17 @@ uint8_t* InitializeFields0And8AndC(uint8_t* fields) {
 namespace ns_hclVectorBuffer_ctor {
 // A small state block cleared by its constructor: an object pointer, a count,
 // a flag byte and a second count.  src: reasoned name
-struct StateBlock {
-    void* object;      // 0x00
-    uint32_t count;    // 0x08
-    uint8_t flag;      // 0x0C
-    uint32_t limit;    // 0x10
+struct hclVectorBuffer {
+    void* m_bufferStart;      // 0x00
+    uint32_t m_numElements;    // 0x08
+    uint8_t m_stride;      // 0x0C
+    uint32_t m_flags;    // 0x10
 
-    StateBlock();
+    hclVectorBuffer();
 };
 
-StateBlock::StateBlock()
-    : object(0), count(0), flag(0), limit(0)
+hclVectorBuffer::hclVectorBuffer()
+    : m_bufferStart(0), m_numElements(0), m_stride(0), m_flags(0)
 {
 }
 }   // namespace ns_hclVectorBuffer_ctor

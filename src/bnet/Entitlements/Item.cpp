@@ -18,17 +18,17 @@ void bnet_impl_detail_FixedString_Append_40_uint64(void*, const void*, void*);
 void bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_operator_assign(void*, const void*);
 void bnet_impl_FixedVector_operator_assign_Platform_8(void*, const void*);
 
-struct FixedStr256
+struct bnet__impl__detail_FixedString
 {
     void* m0;
-    void* m8;
-    char buf[0x100];
+    void* m_length;
+    char m_buffer[0x100];
 
-    FixedStr256(const FixedStr256& other)
+    bnet__impl__detail_FixedString(const bnet__impl__detail_FixedString& other)
     {
-        m8 = 0;
-        buf[0] = 0;
-        bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(this, other.buf, other.m8);
+        m_length = 0;
+        m_buffer[0] = 0;
+        bnet_impl_detail_FixedString_Append_char_256_0_1_uint64(this, other.m_buffer, other.m_length);
     }
 };
 
@@ -86,7 +86,7 @@ struct bnet_Entitlements_Item_ctor
     int m4;
     int m8;
     int mc;
-    FixedStr256 s1;
+    bnet__impl__detail_FixedString s1;
     DynStr<0x38, bnet_impl_detail_FixedString_Append_50_uint64> s2;
     DynStr<0xc8, bnet_impl_detail_FixedString_Append_200_uint64> s3;
     DynStr<0x50, bnet_impl_detail_FixedString_Append_80_uint64> s4;
@@ -101,7 +101,7 @@ struct bnet_Entitlements_Item_ctor
     uint8_t m332;
     void* m338;
     DynStr<0x28, bnet_impl_detail_FixedString_Append_40_uint64> s6;
-    FixedStr256 s7;
+    bnet__impl__detail_FixedString s7;
     DynVec<0x20, bnet_impl_FixedVector_int_8_1_bnet_impl_StdAllocator_int_operator_assign> v1;
     DynVec<0x20, bnet_impl_FixedVector_operator_assign_Platform_8> v2;
 

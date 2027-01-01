@@ -479,17 +479,17 @@ class BGSInventoryItem
 {
 public:
     static BGSInventoryItem& GetScratchItem();
-    TESBoundObject* object;
-    void* stacks;
+    TESBoundObject* pObject;
+    void* spStackData;
 };
 
 class BGSInventoryList
 {
 public:
     char pad00[0x58];
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> data; // +0x58: items(+0x58), cap(+0x60), size(+0x68)
+    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA; // +0x58: items(+0x58), cap(+0x60), size(+0x68)
     char pad70[0x08];
-    BSReadWriteLock lock;
+    BSReadWriteLock RWLock;
 };
 
 class TESObjectREFR : public TESForm
@@ -501,9 +501,9 @@ public:
         RemoveItemData(TESBoundObject* apObject, int aiNumber, ITEM_REMOVE_REASON aeReason, unsigned int auiStackID,
                        TESObjectREFR* apOtherCont, const NiPoint3* apDropLoc, const NiPoint3* apRotate)
             : pObject(apObject)
-            , iCount(aiNumber)
+            , iNumber(aiNumber)
             , eReason(aeReason)
-            , pMoveToRef(apOtherCont)
+            , pOtherContainer(apOtherCont)
             , pDropLoc(apDropLoc)
             , pRotate(apRotate)
         {
@@ -515,9 +515,9 @@ public:
 
         BSTSmallArray<unsigned int, 4> StackDataA; // +0x00 (size 0x20)
         TESBoundObject* pObject;                   // +0x20
-        int iCount;                                // +0x28
+        int iNumber;                                // +0x28
         ITEM_REMOVE_REASON eReason;                // +0x2c
-        TESObjectREFR* pMoveToRef;                 // +0x30
+        TESObjectREFR* pOtherContainer;                 // +0x30
         const NiPoint3* pDropLoc;                  // +0x38
         const NiPoint3* pRotate;                   // +0x40
     };
@@ -725,8 +725,8 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
         BGSInventoryList* pInv = apContainer->pInventoryList;
         if (pInv)
         {
-            BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(pInv->lock);
-            for (BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::iterator pCur = pInv->data.begin(), pEnd = pInv->data.end(); pCur != pEnd; ++pCur)
+            BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(pInv->RWLock);
+            for (BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::iterator pCur = pInv->DataA.begin(), pEnd = pInv->DataA.end(); pCur != pEnd; ++pCur)
             {
                 if (findIt(*pCur) != static_cast<BSContainer::ForEachResult>(1))
                     break;

@@ -182,26 +182,26 @@ void* BSMultiBoundAABB_operator_new(uint64_t blocksize)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSMultiBoundShape_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -216,7 +216,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct RefHolder140 {
@@ -232,9 +232,9 @@ void RefHolder140::BSMultiBoundNode_SetMultiBound(NiRefObject* apMultiBound)
     NiRefObject* old = slot;
     if (old != apMultiBound) {
         if (apMultiBound)
-            _InterlockedIncrement(&apMultiBound->refCount);
+            _InterlockedIncrement(&apMultiBound->m_uiRefCount);
         slot = apMultiBound;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
 }
@@ -244,26 +244,26 @@ struct RefCounted
 {
     virtual void unknown000();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Holder
 {
     uint8_t unknown000[0x18];
-    RefCounted* current;
+    RefCounted* spShape;
 };
 
 void BSMultiBound_SetShape(Holder* holder, RefCounted* apShape)
 {
-    RefCounted* previous = holder->current;
+    RefCounted* previous = holder->spShape;
     if (previous != apShape)
     {
         if (apShape != NULL)
-            _InterlockedIncrement(&apShape->refCount);
-        holder->current = apShape;
+            _InterlockedIncrement(&apShape->m_uiRefCount);
+        holder->spShape = apShape;
         if (previous != NULL)
         {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
+            if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
                 previous->DeleteThis();
         }
     }

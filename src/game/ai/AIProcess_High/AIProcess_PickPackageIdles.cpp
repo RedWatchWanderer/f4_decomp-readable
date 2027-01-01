@@ -61,7 +61,7 @@ public:
     PackageTarget* pPackTarg;   // 0x40
     BGSIdleCollection* pIdleCollection;   // 0x48
     unsigned char pad_0050[0x28];
-    TESIdleForm* pBeginIdle;   // 0x78: OnBegin.pIdle
+    TESIdleForm* OnBegin_pIdle;   // 0x78: OnBegin.pIdle
 };
 
 // src: PDB 1.10.155 (ExtraDataList; only the package lookup this step calls)
@@ -159,7 +159,7 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
                     ++this_->pMiddleHigh->iPackageIdleNumber;
 
                 this_->pMiddleHigh->pCurrentIdle = idlearray[this_->pMiddleHigh->iPackageIdleNumber];
-                if (pPackage->pBeginIdle == this_->pMiddleHigh->pCurrentIdle)
+                if (pPackage->OnBegin_pIdle == this_->pMiddleHigh->pCurrentIdle)
                     this_->pMiddleHigh->pCurrentIdle = nullptr;
 
                 if (this_->pMiddleHigh->iPackageIdleNumber + 1 >= (int)icount && (pIdlecollection->cIdleFlags & 4) != 0)
@@ -189,7 +189,7 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
                     }
                 }
 
-                if (pPackage->pBeginIdle == this_->pMiddleHigh->pCurrentIdle)
+                if (pPackage->OnBegin_pIdle == this_->pMiddleHigh->pCurrentIdle)
                     this_->pMiddleHigh->pCurrentIdle = nullptr;
 
                 if (this_->pMiddleHigh->pCurrentIdle != nullptr)

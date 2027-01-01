@@ -17,13 +17,13 @@ struct BSInterpValueModifier
 {
     void* m_pVtable;      // 0x00
     uint8_t m_auGap08[0x28];
-    uint64_t m_uFlags30;  // 0x30
+    uint64_t m_userData;  // 0x30
     uint8_t m_auGap38[0x18];
-    uint8_t m_bEnabled;   // 0x50
+    uint8_t m_enable;   // 0x50
     uint8_t m_auGap51[7];
     void* m_pField58;     // 0x58
     void* m_pField60;     // 0x60
-    uint32_t m_uField68;  // 0x68
+    uint32_t m_timeStep;  // 0x68
 };
 
 // src: reasoned name — initialises the interpolation value modifier.
@@ -31,11 +31,11 @@ BSInterpValueModifier* BSInterpValueModifier_ctor(BSInterpValueModifier* self)
 {
     hkbNode_ctor_hkbNodeType(self, 0x70);
     self->m_pVtable = BSInterpValueModifier_vftable;
-    self->m_bEnabled = 1;
+    self->m_enable = 1;
     self->m_pField58 = NULL;
     self->m_pField60 = NULL;
-    self->m_uField68 = 0;
-    self->m_uFlags30 |= 2;
+    self->m_timeStep = 0;
+    self->m_userData |= 2;
     return self;
 }
 }   // namespace ns_BSInterpValueModifier_ctor
@@ -55,23 +55,23 @@ public:
     uint8_t interpMode;         // 0x43
 };
 
-struct InterpOptions
+struct hkFinishLoadedObjectFlag
 {
-    int interpolate;
+    int m_finishing;
 };
 
 // src: RTTI (??_7BSInterpValueModifier@@6B@)
 class BSInterpValueModifier : public BSInterpModifierBase_hkbNode_ctor_hkFinishLoadedObjectFlag
 {
 public:
-    BSInterpValueModifier(InterpOptions options);
+    BSInterpValueModifier(hkFinishLoadedObjectFlag options);
     virtual ~BSInterpValueModifier();
 };
 
-BSInterpValueModifier::BSInterpValueModifier(InterpOptions flag)
+BSInterpValueModifier::BSInterpValueModifier(hkFinishLoadedObjectFlag flag)
 {
     flags |= 2;
-    if (flag.interpolate)
+    if (flag.m_finishing)
         interpMode = 0x70;
 }
 }   // namespace ns_BSInterpValueModifier_ctor_hkFinishLoadedObjectFlag
@@ -212,13 +212,13 @@ struct BSInterpValueModifier
 struct Arg1
 {
 	char pad00[0x50];
-	unsigned char u50;
+	unsigned char m_enable;
 	char pad51[0x7];
-	unsigned int u58;
-	unsigned int u5c;
-	unsigned int u60;
-	unsigned int u64;
-	unsigned int u68;
+	unsigned int m_source;
+	unsigned int m_target;
+	unsigned int m_result;
+	unsigned int m_gain;
+	unsigned int m_timeStep;
 };
 
 extern void* hkbModifier_vftable[];
@@ -229,13 +229,13 @@ BSInterpValueModifier* BSInterpValueModifier_ctor_2(BSInterpValueModifier* apThi
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)mod->u50;
+	apThis->m_enable = (unsigned char)mod->m_enable;
 	apThis->pVtable = BSInterpValueModifier_vftable;
-	apThis->m_source = mod->u58;
-	apThis->m_target = mod->u5c;
-	apThis->m_result = mod->u60;
-	apThis->m_gain = mod->u64;
-	unsigned int u682 = mod->u68;
+	apThis->m_source = mod->m_source;
+	apThis->m_target = mod->m_target;
+	apThis->m_result = mod->m_result;
+	apThis->m_gain = mod->m_gain;
+	unsigned int u682 = mod->m_timeStep;
 	apThis->m_userData = apThis->m_userData | 2;
 	apThis->m_timeStep = u682;
 	return apThis;

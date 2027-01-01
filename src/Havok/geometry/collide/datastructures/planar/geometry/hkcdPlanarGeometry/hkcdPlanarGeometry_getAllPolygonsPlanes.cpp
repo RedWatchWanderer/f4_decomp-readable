@@ -60,7 +60,7 @@ class hkcdPlanarGeometryPlanesCollection;
 
 class hkcdPlanarGeometry : public hkcdPlanarEntity {
     hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;
-    hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polygons;
+    hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polys;
 
 public:
     typedef hkcdPlanarGeometryPolygonCollection PolygonCollection;
@@ -79,8 +79,8 @@ void hkcdPlanarGeometry::getAllPolygonsPlanes(const hkArray<PolygonId>& polygons
     planesOut.setSize(0);
     for (int i = polygonsIn.getSize() - 1; i >= 0; --i) {
         const PolygonId id = polygonsIn[i];
-        const hkUint32* polygon = m_polygons->getPolygon(id);
-        const int numBounds = collectBoundaryPlanes ? m_polygons->getNumBoundaryPlanes(id) : 0;
+        const hkUint32* polygon = m_polys->getPolygon(id);
+        const int numBounds = collectBoundaryPlanes ? m_polys->getNumBoundaryPlanes(id) : 0;
         PlaneId* planes = planesOut.expandBy(numBounds + 1);
         for (int j = numBounds - 1; j >= 0; --j) {
             planes[j] = PlaneId(polygon[PolygonCollection::FIRST_BOUNDARY_PLANE +

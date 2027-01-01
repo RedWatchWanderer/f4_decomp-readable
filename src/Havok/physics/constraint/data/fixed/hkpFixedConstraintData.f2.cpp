@@ -24,9 +24,9 @@ public:
     struct Atoms
     {
         unsigned char m_state[0x94];        // 0x00
-        float m_maximumLinearImpulse;       // 0x94
+        float m_setupStabilization_m_maxLinImpulse;       // 0x94
         unsigned char m_gap[0x0D];          // 0x98
-        bool m_limitValid;                  // 0xA5
+        bool m_ballSocket_m_enableLinearImpulseLimit;                  // 0xA5
     };
 
     virtual void reservedSlot();
@@ -37,8 +37,8 @@ public:
 
 void hkpFixedConstraintData_setMaximumLinearImpulse(hkpFixedConstraintData* self, float maxLinearImpulse)
 {
-    self->m_atoms.m_maximumLinearImpulse = maxLinearImpulse;
-    self->m_atoms.m_limitValid = 3.40282e38f > maxLinearImpulse;
+    self->m_atoms.m_setupStabilization_m_maxLinImpulse = maxLinearImpulse;
+    self->m_atoms.m_ballSocket_m_enableLinearImpulseLimit = 3.40282e38f > maxLinearImpulse;
 }
 }   // namespace ns_hkpFixedConstraintData_setMaximumLinearImpulse
 

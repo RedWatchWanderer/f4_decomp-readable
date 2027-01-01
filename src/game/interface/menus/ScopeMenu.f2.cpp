@@ -38,17 +38,17 @@ class Value {
 using Scaleform::GFx::Value;
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 protected:
-  Value menuObj;
+  Value MenuObj;
 
 public:
   void SetMenuCanBeVisible(bool);
 
 protected:
-  void *uiMovie;
+  void *pUIMovie;
   BSFixedString CustomRendererName;
   BSFixedString MenuName;
   unsigned uiMenuFlags;
-  unsigned inputState, platform;
+  unsigned AdvanceWithoutRenderCount, platform;
   unsigned char ucDepthPriority;
   int eInputContext;
 };
@@ -90,10 +90,10 @@ public:
 };
 class NiUpdateData {
 public:
-  float time;
-  void *camera, *updateObjects;
-  unsigned flags;
-  NiUpdateData() : time(0), camera(0), updateObjects(0), flags(0) {}
+  float fTime;
+  void *pCamera, *updateObjects;
+  unsigned FadeNodeDepth;
+  NiUpdateData() : fTime(0), pCamera(0), updateObjects(0), FadeNodeDepth(0) {}
 };
 class NiNode;
 class NiAVObject : public NiRefObject {
@@ -103,7 +103,7 @@ public:
   virtual const NiNode *IsNode() const;
   void Update(NiUpdateData &);
   char netAndTransform[0x50];
-  NiPoint3 translation;
+  NiPoint3 m_kLocal_m_Translate;
 };
 class NiNode : public NiAVObject {};
 class BSScaleformManager;
@@ -119,7 +119,7 @@ enum ScreenMode { kScopeScreen = 2 };
 class Renderer {
 public:
   char renderState[0x53];
-  bool bEnabledOnMainScreen;
+  bool bPostAA;
   void MainScreen_SetScreenAttached3D(NiAVObject *);
   void MainScreen_SetBackgroundMode(BackgroundMode);
   void Offscreen_SetDisplayMode(ScreenMode, const char *, const char *);
@@ -131,8 +131,8 @@ struct ModelEntry {
   NiAVObject *object;
 };
 struct ModelQueue {
-  unsigned lock;
-  ModelEntry *head, **tail;
+  unsigned Lock;
+  ModelEntry *pHead, **ppTail;
 };
 extern void BSResource_EntryQueue_Push_NiNode(void *, void *);
 struct ReleaseQueue {
@@ -150,13 +150,13 @@ struct ModelDatabase {
   ReleaseQueue queue;
 };
 extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
-struct ModelArgs {
-  int lod;
-  unsigned loadLevel;
+struct BSModelDB_DBTraits_ArgsType {
+  int eLODFadeMult;
+  unsigned uiLoadLevel;
   unsigned char prepareAfterLoad : 1, faceGenModel : 1, useErrorMarker : 1,
       performProcess : 1, createFadeNode : 1, loadTextures : 1;
-  ModelArgs()
-      : lod(0), loadLevel(0), prepareAfterLoad(1), faceGenModel(0),
+  BSModelDB_DBTraits_ArgsType()
+      : eLODFadeMult(0), uiLoadLevel(0), prepareAfterLoad(1), faceGenModel(0),
         useErrorMarker(1), performProcess(1), createFadeNode(1),
         loadTextures(1) {}
 };
@@ -198,10 +198,10 @@ ScopeMenu::ScopeMenu(const UIMessage &) throw() : bWasIn3rdPerson(false) {
   ucDepthPriority = 3;
   eInputContext = 17;
   const char *name = BSFixedString_QString(&InterfaceStrings::QScopeMenu());
-  BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, *this, &uiMovie, name, "_root.ScopeMenuInstance",
+  BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, *this, &pUIMovie, name, "_root.ScopeMenuInstance",
                 3, 0.0f);
   SetMenuCanBeVisible(false);
-  BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&pFilterHolder, &menuObj);
+  BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&pFilterHolder, &MenuObj);
   ShaderFXObjectsA.Append(pFilterHolder);
   GameMenuBase_SetUpButtonBar(this, *pFilterHolder, "ButtonHintInstance", GAMEPLAY_HUD_COLOR);
   BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(spInputLayer.ptr, "Scope Menu Input Layer");
@@ -212,7 +212,7 @@ ScopeMenu::ScopeMenu(const UIMessage &) throw() : bWasIn3rdPerson(false) {
   if (prenderer) {
     NiTexture::SetAllowDegrade(false);
     ModelEntry *hModel = 0;
-    ModelArgs argstype;
+    BSModelDB_DBTraits_ArgsType argstype;
     float aspect = float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight);
     if (fabsf(1.6f - aspect) <= 0.0001f)
       BSModelDB_Demand_BSResource(sFlatModelNif16x10.uValue.str, &hModel, &argstype);
@@ -224,13 +224,13 @@ ScopeMenu::ScopeMenu(const UIMessage &) throw() : bWasIn3rdPerson(false) {
     float x = fUIFlatModel_TranslateX.uValue.f;
     float y = fUIFlatModel_TranslateY.uValue.f;
     float z = fUIFlatModel_TranslateZ.uValue.f;
-    model->translation.x = x;
-    model->translation.y = y;
-    model->translation.z = z;
+    model->m_kLocal_m_Translate.x = x;
+    model->m_kLocal_m_Translate.y = y;
+    model->m_kLocal_m_Translate.z = z;
     NiUpdateData data;
     model->Update(data);
     prenderer->MainScreen_SetScreenAttached3D(model);
-    prenderer->bEnabledOnMainScreen = true;
+    prenderer->bPostAA = true;
     prenderer->MainScreen_SetBackgroundMode(Interface3D::kDefaultBackground);
     prenderer->Offscreen_SetDisplayMode(Interface3D::kScopeScreen, 0,
                                        sFlatModelMaterial.uValue.str);

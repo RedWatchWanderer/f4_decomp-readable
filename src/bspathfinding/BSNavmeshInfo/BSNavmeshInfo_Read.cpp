@@ -151,8 +151,8 @@ public:
   ~BSNavmeshBounds();
   void Read(BSPathingStreamRead& arStream);
 
-  NiPoint3 Min;
-  NiPoint3 Max;
+  NiPoint3 BoundingBoxMin;
+  NiPoint3 BoundingBoxMax;
   NiPoint3 A;
   NiPoint3 B;
 };

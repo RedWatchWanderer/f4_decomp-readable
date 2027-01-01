@@ -4,7 +4,7 @@
 class BSFixedString
 {
 public:
-    const char* data;
+    const char* pData;
 };
 
 namespace BSCRC32 { void GenerateCRC(unsigned int&, unsigned __int64, unsigned int); }
@@ -13,27 +13,27 @@ class hkbBehaviorGraph;
 class hkbVariableValueSet : public hkReferencedObject
 {
 public:
-    hkArray<int> words;
-    hkArray<hkVector4f> quads;
+    hkArray<int> m_wordVariableValues;
+    hkArray<hkVector4f> m_quadVariableValues;
 };
 namespace BShkbUtils { hkbVariableValueSet* GetCurrentVariableSetFromGraph(hkbBehaviorGraph*); }
 
 namespace BShkbHkxDB {
 struct VariableEntry
 {
-    const char* name;
-    int index;
-    VariableEntry* next;
+    const char* Key;
+    int Value;
+    VariableEntry* pNext;
 };
 class ProjectDBData
 {
 public:
     unsigned char state[0x84];
-    unsigned int capacity;
+    unsigned int mNameToVariableID_uiSize;
     unsigned char tableState[8];
-    VariableEntry* sentinel;
+    VariableEntry* mNameToVariableID_pTerminator;
     unsigned char allocator[8];
-    VariableEntry* entries;
+    VariableEntry* mNameToVariableID_pTable;
 
 
 };
@@ -57,26 +57,26 @@ template<> bool BShkbAnimationGraph::GetQuadVariableImplHelper<hkVector4f>(const
     typedef BShkbHkxDB::VariableEntry Entry;
     BShkbHkxDB::ProjectDBData* db = pProjectDBData;
     unsigned int hash;
-    BSCRC32::GenerateCRC(hash, reinterpret_cast<uintptr_t>(arVarName.data), 0);
+    BSCRC32::GenerateCRC(hash, reinterpret_cast<uintptr_t>(arVarName.pData), 0);
     Entry* found = 0;
-    if (db->entries)
+    if (db->mNameToVariableID_pTable)
     {
-        Entry* it = db->entries + (hash & (db->capacity - 1));
-        if (it && it->next)
+        Entry* it = db->mNameToVariableID_pTable + (hash & (db->mNameToVariableID_uiSize - 1));
+        if (it && it->pNext)
         {
             do
             {
-                if (it->name == arVarName.data) { found = it; break; }
-                it = it->next;
-            } while (it && it != db->sentinel);
+                if (it->Key == arVarName.pData) { found = it; break; }
+                it = it->pNext;
+            } while (it && it != db->mNameToVariableID_pTerminator);
         }
     }
     bool ok = found != 0;
     int ivarID;
-    if (ok) ivarID = found->index;
+    if (ok) ivarID = found->Value;
     if (!ok) return false;
-    if (ivarID < 0 || ivarID >= pvalueSet->words.getSize()) return false;
-    arVal = pvalueSet->quads[pvalueSet->words[ivarID]];
+    if (ivarID < 0 || ivarID >= pvalueSet->m_wordVariableValues.getSize()) return false;
+    arVal = pvalueSet->m_quadVariableValues[pvalueSet->m_wordVariableValues[ivarID]];
     return true;
 }
 

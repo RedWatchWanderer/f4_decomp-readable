@@ -97,25 +97,25 @@ public:
   virtual ~BSPathingLOSGridMap();
   virtual void Read(PathingStreamLoadGame &stream);
   char pad[0x80 - 8];
-  volatile long refCount;
+  volatile long iRefCount;
   static void *operator new(size_t size) {
     return MemoryManager::GetSingleton().Allocate(size, 0, false);
   }
 };
 
 struct AITimeStamp {
-  float t;
-  AITimeStamp() throw() : t(-FLT_MAX) {}
+  float fTimeStamp;
+  AITimeStamp() throw() : fTimeStamp(-FLT_MAX) {}
 };
 struct CombatFlags {
-  int flags;
-  CombatFlags() throw() : flags(0) {}
+  int Flags;
+  CombatFlags() throw() : Flags(0) {}
 };
 struct BGSWorldLocation {
   float x, y, z;
   unsigned pad;
-  TESForm* pCell;
-  BGSWorldLocation() throw() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z), pCell(0) {}
+  TESForm* pSpace;
+  BGSWorldLocation() throw() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z), pSpace(0) {}
 };
 struct CombatSearchLocation {
   BGSWorldLocation Location;
@@ -129,11 +129,11 @@ struct CombatSearchLocation {
 };
 struct CombatSearchDoor {
   RefHandle hDoor;
-  RefHandle hLinked;
-  bool b0;
-  bool b1;
-  bool b2;
-  CombatSearchDoor() throw() : b0(false), b1(false), b2(false) {}
+  RefHandle hLinkedDoor;
+  bool ucFailedAttempts;
+  bool bInvestigated;
+  bool bReserved;
+  CombatSearchDoor() throw() : ucFailedAttempts(false), bInvestigated(false), bReserved(false) {}
 };
 class CombatTarget {
 public:
@@ -300,10 +300,10 @@ void CombatGroup::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     for (unsigned i = 0; i < uiDoorCount; ++i) {
       CombatSearchDoor &door = SearchTeleportDoors[i];
       LoadHandle<TESObjectREFR>(apLoadGameBuffer, door.hDoor);
-      LoadHandle<TESObjectREFR>(apLoadGameBuffer, door.hLinked);
-      apLoadGameBuffer->LoadDataEndian(&door.b0, 1, 1);
-      apLoadGameBuffer->LoadDataEndian(&door.b1, 1, 1);
-      apLoadGameBuffer->LoadDataEndian(&door.b2, 1, 1);
+      LoadHandle<TESObjectREFR>(apLoadGameBuffer, door.hLinkedDoor);
+      apLoadGameBuffer->LoadDataEndian(&door.ucFailedAttempts, 1, 1);
+      apLoadGameBuffer->LoadDataEndian(&door.bInvestigated, 1, 1);
+      apLoadGameBuffer->LoadDataEndian(&door.bReserved, 1, 1);
     }
 
     bool bhasPathingLOSGridMap = false;
@@ -313,10 +313,10 @@ void CombatGroup::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
       BSPathingLOSGridMap *old = spPathingLOSGridMap;
       if (map != old) {
         if (map)
-          _InterlockedIncrement(&map->refCount);
+          _InterlockedIncrement(&map->iRefCount);
         spPathingLOSGridMap = map;
         if (old) {
-          unsigned count = _InterlockedDecrement(&old->refCount);
+          unsigned count = _InterlockedDecrement(&old->iRefCount);
           if (count == 0)
             delete old;
         }

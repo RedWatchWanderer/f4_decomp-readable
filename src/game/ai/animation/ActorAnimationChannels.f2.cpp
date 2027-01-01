@@ -28,15 +28,15 @@ public:
     T values[N];
     Page *next;
   };
-  Page *head;
-  Page **appendLink;
-  Page *tail;
-  Page *freePages;
-  T *back;
-  T *front;
-  unsigned count;
+  Page *pHead;
+  Page **ppTail;
+  Page *pCurr;
+  Page *pAvail;
+  T *pCurrAddPos;
+  T *pCurrHeadPos;
+  unsigned Size;
   BSTObjectArena()
-      : head(0), appendLink(&head), tail(0), freePages(0), back(0), front(0), count(0) {}
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
   ~BSTObjectArena() throw();
 };
 
@@ -64,7 +64,7 @@ public:
 
 namespace AnimationSpeedInformationTypes {
 struct RequestedSpeed { RequestedSpeed(float); float fSpeed; };
-struct GraphSpeedInput { float fSpeed; };
+struct GraphSpeedInput { float fGraphSpeedInput; };
 struct AnimationStateAdjustment;
 enum GraphSpeedInputResponse { NoResponse };
 }
@@ -101,14 +101,14 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
-    T* pObject;
-    BSTSmartPointer() : pObject(0) {}
+    T* pPtr;
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        T* object = pObject;
+        T* object = pPtr;
         if (object && !_InterlockedDecrement(&object->refCount))
             delete object;
     }
-    T* operator->() const { return pObject; }
+    T* operator->() const { return pPtr; }
 };
 namespace BGSAnimationSystemUtils { bool UseSpeedContoursForMovementCalculations(const Actor&); }
 namespace AnimationSystemUtils { bool GetActiveContourFromHolder(const IAnimationGraphManagerHolder&, BSTSmartPointer<AnimationSpeedContour>&); }
@@ -140,7 +140,7 @@ template<> void ActorSpeedChannel<Actor,float>::operator()(const BSFixedString&,
         AdjustmentArena adjustmentA;
         if (spcontour->GetGraphSpeedForRequestedSpeedAndDirection(RequestedSpeed(arfVal), Actor_GetDirection(&arActorC), lastAdjustmentA, graphInput, adjustmentA) != NoResponse) {
             if (abAllowEventQueuesC && arActorC.pCurrentProcess) arActorC.pCurrentProcess->QueueAnimationGraphAdjustments(adjustmentA);
-            arfVal = graphInput.fSpeed;
+            arfVal = graphInput.fGraphSpeedInput;
         }
     }
     if (abAllowEventQueuesC) {

@@ -196,7 +196,7 @@ class BGSInventoryItem
 public:
     BGSInventoryItem(TESBoundObject* apObject, ExtraDataList* apExtra, unsigned int auiCount);
     TESBoundObject* pObject;
-    void* pStackData;
+    void* spStackData;
 };
 
 template <class K, class V>
@@ -224,10 +224,10 @@ public:
     class ComponentBuilderFunctor
     {
     public:
-        ComponentBuilderFunctor() : uiCount(0) {}
+        ComponentBuilderFunctor() : uiIndex(0) {}
         BSTArray<BGSComponent*> Components;     // 0x00
-        void* pOwner;                           // 0x18
-        uint32_t uiCount;                       // 0x20
+        void* pObject;                           // 0x18
+        uint32_t uiIndex;                       // 0x20
     };
 
     enum INSPECT_MODE_STATE { INSPECT_MODE_NONE = 0 };
@@ -352,7 +352,7 @@ public:
     // src: PC_PDB_2019 (bound names)
     BSFixedString(const char* text);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 // What a UI message asks of a menu.  src: PC_PDB_2019 (enum name); values src: modding community (CommonLibF4)
@@ -966,7 +966,7 @@ namespace InterfaceStrings
 class TESBoundObject : public TESForm
 {
 public:
-    uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060;
+    uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t ObjectTemplate_ItemA_pBuffer; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t PreviewTransform_pTransform; uint64_t SoundTagComponent;
 };
 
 // src: PDB 1.10.155 (the form components before the keyword form in TESObjectMISC: bases and sizes)
@@ -1066,7 +1066,7 @@ public:
     void StoreModelPosition();
     void Zoom(float afZoom);
 
-    uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118;
+    uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t LoadedModelsA_pBuffer; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t PreviousInput; uint64_t spLoadTask; uint64_t pTempRef; uint64_t spOriginalExtra; uint64_t str3DRendererName; uint64_t QueuedDisplayItem_pObject; uint64_t QueuedDisplayItem_spStackData; uint64_t unk0D8; uint64_t pItemBase; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t DisableRendererUsers_pTerminator; uint64_t unk110; uint64_t DisableRendererUsers_pTable;
     float fStoredXRotation;  // 120
     float fZoomDirection;    // 124
     float fZoomProgress;     // 128
@@ -1147,7 +1147,7 @@ public:
         }
     }
 
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050;
+    uint64_t mLock; uint64_t pSinksA_pBuffer; uint64_t unk010; uint64_t unk018; uint64_t pPendingRegistersA_pBuffer; uint64_t unk028; uint64_t unk030; uint64_t pPendingUnregistersA_pBuffer; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050;
     BSPointerHandle<TESObjectREFR> hInventoryRef;  // 58
     BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator> StackedEntriesA;  // 60
     bool bEntriesInvalid;  // 78
@@ -1197,7 +1197,7 @@ public:
 
     Scaleform::GFx::Value MenuObj;  // 20
     Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;  // 40
-    uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068;
+    uint64_t CustomRendererName_pData; uint64_t MenuName; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068;
 };
 
 struct UIShaderFXInfo;
@@ -1220,7 +1220,7 @@ protected:
 public:
     BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator> ShaderFXObjectsA;  // 70
     std::unique_ptr<BSGFxShaderFXTarget> pFilterHolder;  // 88
-    uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8;
+    uint64_t pButtonHintBar_mc__Myptr; uint64_t CachedColorFXInfosA_pBuffer; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t CachedQuadsLock; uint64_t MenuHUDMode_AlignedBuffer; uint64_t unk0D8;
 };
 
 // src: PDB 1.10.155 (class template BSTTuple and its members)
@@ -1271,16 +1271,16 @@ class TBO_InstanceData;
 class BGSInventoryList
 {
 public:
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078;
+    uint64_t mLock; uint64_t pSinksA_pBuffer; uint64_t unk010; uint64_t unk018; uint64_t pPendingRegistersA_pBuffer; uint64_t unk028; uint64_t unk030; uint64_t pPendingUnregistersA_pBuffer; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t DataA_pBuffer; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t RWLock;
 };
 
 // src: PDB 1.10.155 (base, the required-item array member)
 class BGSConstructibleObject : public TESForm
 {
 public:
-    uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData;
+    uint64_t unk020; uint64_t pPickupSound; uint64_t pPutdownSound; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData;
     BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>* pRequiredItemA;  // 50
-    uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080;
+    uint64_t Conditions_pHead; uint64_t pCreatedItem; uint64_t pBenchKeyword; uint64_t ShortName_StringData_pData; uint64_t FilterKeywordA_pArray; uint64_t unk080;
 };
 
 // src: PC_PDB_2019 (RequestInventoryItem); src: PDB 1.10.155 (the method)
@@ -1289,7 +1289,7 @@ class BGSInventoryInterface
 public:
     const BGSInventoryItem* RequestInventoryItem(const unsigned int& auiID) const;
 
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8;
+    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t AgentArray_pBuffer; uint64_t unk0C0; uint64_t unk0C8;
 };
 
 // src: PC_PDB_2019 0x140bebe50 (GetInventoryFilterFlag); src: PDB 1.10.155 (base, members, virtual slots 20 to 27)
@@ -1334,7 +1334,7 @@ public:
                             const BGSInventoryList& arInventory,
                             BSScrapArray<BSTTuple<TESBoundObject*, unsigned int> >& arRequiredItems);
 
-    uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108;
+    uint64_t spSharedContainerRef_m_pObject; uint64_t spWorkbenchContainerRef; uint64_t SharedContainersA_pBuffer; uint64_t unk0F8; uint64_t unk100; uint64_t unk108;
     Inventory3DManager _3DModelManager;  // 110
     BGSInventoryList OptimizedAutoBuildInv;  // 250
     BSTArray<ModChoiceData, BSTArrayHeapAllocator> ModChoiceArray;  // 2D0
@@ -1346,8 +1346,8 @@ public:
     bool VATSWasEnabled;                // 2F3
     uint32_t unk2F4;
     NiPointer<TESObjectREFR> spWorkbenchRef;  // 2F8
-    uint64_t spRecipeExtraDataList_pPtr; uint64_t unk308; uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328;
-    uint32_t eHighlightMode; uint8_t unk334;
+    uint64_t spRecipeExtraDataList_pPtr; uint64_t spdbItem3DGeometry; uint64_t QueuedCraftingComponentsA_pBuffer; uint64_t unk318; uint64_t unk320; uint64_t uiSoundTimer;
+    uint32_t eHighlightMode; uint8_t AutoRumblePause;
     bool bInitialized;                  // 335
     bool bSoundsQueued;                 // 336
     uint8_t unk337; uint64_t unk338;
@@ -1406,7 +1406,7 @@ public:
     void CreateOKMessage(const char* apMessage, const char* apTitle, IMessageBoxCallback* apCallback, WARNING_TYPES aeWarning,
                          bool abShowCancel);
 
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData;
+    uint64_t unk000; uint64_t unk008; uint64_t MessagesA_pBuffer; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData;
 };
 
 // src: PDB 1.10.155 (the virtual slots)
@@ -1423,7 +1423,7 @@ class ControlMap
 public:
     void SetTextEntryMode(bool abEnabled);
 
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140;
+    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t LinkedMappingsA_pBuffer; uint64_t unk118; uint64_t unk120; uint64_t ContextPriorityStack_pBuffer; uint64_t unk130; uint64_t unk138; uint64_t unk140;
 };
 
 // src: PC_PDB_2019 0x14204cb90 (AddMessage); src: PDB 1.10.155 (the method)
@@ -1432,7 +1432,7 @@ class UIMessageQueue
 public:
     void AddMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType);
 
-    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t pComponentDataA; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8; uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8; uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t unk218;
+    uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t Conditions_pHead; uint64_t unk060; uint64_t unk068; uint64_t ShortName_StringData_pData; uint64_t unk078; uint64_t unk080; uint64_t unk088; uint64_t pButtonHintBar_mc__Myptr; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t CachedBackgroundFXInfosA_pBuffer; uint64_t unk0B8; uint64_t unk0C0; uint64_t unk0C8; uint64_t unk0D0; uint64_t unk0D8; uint64_t spSharedContainerRef_m_pObject; uint64_t unk0E8; uint64_t unk0F0; uint64_t unk0F8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t pComponentDataA; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1A0; uint64_t unk1A8; uint64_t unk1B0; uint64_t unk1B8; uint64_t unk1C0; uint64_t unk1C8; uint64_t unk1D0; uint64_t unk1D8; uint64_t unk1E0; uint64_t unk1E8; uint64_t unk1F0; uint64_t unk1F8; uint64_t unk200; uint64_t unk208; uint64_t unk210; uint64_t UIMessagesLock;
 };
 
 class BSInputDeviceManager;
@@ -1610,15 +1610,15 @@ public:
     void UpdateRequiredPartsList();
     static void VirtualKeyboardDone(void* apData, const char* apText);
 
-    uint64_t ComponentFunctor_Components_pBuffer; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360;
+    uint64_t ComponentFunctor_Components_pBuffer; uint64_t unk348; uint64_t unk350; uint64_t ComponentFunctor_pObject; uint64_t unk360;
     INSPECT_MODE_STATE eInspectModeState;  // 368
     BSPointerHandle<TESObjectREFR> InventorySource;  // 36C
     InventoryUserUIInterface InvInterface;  // 370
     InventoryInterface::Handle hModItem;  // 3F0
     unsigned int ModStack;  // 3F4
-    uint64_t unk3F8; uint64_t unk400; uint64_t unk408; uint64_t unk410; uint64_t unk418; uint64_t unk420;
+    uint64_t unk3F8; uint64_t unk400; uint64_t unk408; uint64_t ScrappableItemsMap_pTerminator; uint64_t unk418; uint64_t ScrappableItemsMap_pTable;
     BSTArray<BSTTuple<TESBoundObject*, unsigned int>, BSTArrayHeapAllocator> ScrappingArrayA;  // 428
-    uint64_t SlotObjects_pBuffer; uint64_t unk448; uint64_t unk450; uint64_t unk458; uint64_t unk460;
+    uint64_t SlotObjects_pBuffer; uint64_t unk448; uint64_t unk450; uint64_t spExtraDataList; uint64_t unk460;
     Scaleform::GFx::Value ButtonAnimBase;  // 468
     Scaleform::GFx::Value ItemList;  // 488
     Scaleform::GFx::Value ItemNameTextField;  // 4A8
@@ -1630,7 +1630,7 @@ public:
     bool bQueueItemHighlight;  // 558
     uint8_t unk559; uint16_t unk55A;
     float ZoomDistance;  // 55C
-    uint64_t unk560; uint64_t unk568; uint64_t unk570; uint64_t unk578; uint64_t unk580; uint64_t unk588; uint64_t unk590;
+    uint64_t unk560; uint64_t unk568; uint64_t unk570; uint64_t QueuedSoundArray_pBuffer; uint64_t unk580; uint64_t unk588; uint64_t hattachPointSource3D;
     const BGSMod::Attachment::Mod* pNullMod;  // 598
     Scaleform::GFx::Value RequirementsList;  // 5A0
     Scaleform::GFx::Value ItemSelectList;  // 5C0
@@ -1646,7 +1646,7 @@ public:
     bool ShowFeaturedItemMessage;  // 5F0
     char renameItemTo[260];  // 5F1
     char renameItemCancelState[260];  // 6F5
-    uint8_t unk7F9; uint16_t unk7FA; uint32_t unk7FC; uint64_t unk800; uint64_t unk808;
+    uint8_t unk7F9; uint16_t unk7FA; uint32_t unk7FC; uint64_t spInputLayer; uint64_t unk808;
 };
 namespace
 {
@@ -2149,8 +2149,8 @@ void ExamineMenu::UpdateRequiredPartsList()
 namespace ns_ExamineMenu_ShowInspectMenu {
 // src: PC_PDB_2019 0x140b19a90
 
-struct Source {
-    uint32_t formId;
+struct BSPointerHandle_TESObjectREFR {
+    uint32_t iBits;
 };
 
 struct Local {
@@ -2158,10 +2158,10 @@ struct Local {
     uint64_t unk08;
 };
 
-struct Global {
+struct PipboyManager {
     uint8_t unk00[0x1bc];
-    uint32_t id;
-    uint32_t value;
+    uint32_t hInspectRequestItem;
+    uint32_t InspectRequestStack;
 };
 
 struct Object {
@@ -2177,7 +2177,7 @@ struct Object {
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-extern Global* BSTSingletonSDMBase_pinstanceS_PipboyManager;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -2199,18 +2199,18 @@ struct Scope {
     ~Scope() { etMemContextS = saved; }
 };
 
-void ExamineMenu_ShowInspectMenu(Source* ahOwner, void* ahItem, uint32_t aStackID,
+void ExamineMenu_ShowInspectMenu(BSPointerHandle_TESObjectREFR* ahOwner, void* ahItem, uint32_t aStackID,
                    bool aSingleItemOnly, bool aForFeaturedItem, bool aShowFeaturedItemMessage)
 {
     Scope scope(0x42);
     void* manager = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     void* handle = InterfaceStrings_QPipboyMenu();
     if (UI_GetMenuOpen_BSFixedString(manager, handle)) {
-        Global* global = BSTSingletonSDMBase_pinstanceS_PipboyManager;
+        PipboyManager* global = BSTSingletonSDMBase_pinstanceS_PipboyManager;
         Local local;
         void* item = InventoryInterface_Handle_ctor_BGSInventoryInterface(&local, ahItem);
-        InventoryInterface_Handle_operator_assign(&global->id, item);
-        global->value = aStackID;
+        InventoryInterface_Handle_operator_assign(&global->hInspectRequestItem, item);
+        global->InspectRequestStack = aStackID;
         InventoryInterface_Handle_dtor(item);
         PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_LOWER_REASON::LR_INSPECT);
     } else {
@@ -2218,7 +2218,7 @@ void ExamineMenu_ShowInspectMenu(Source* ahOwner, void* ahItem, uint32_t aStackI
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
         Object* object = memory ? WorkbenchMenuBase_InitParams_ctor(memory) : 0;
-        object->formId = ahOwner->formId;
+        object->formId = ahOwner->iBits;
         InventoryInterface_Handle_operator_assign((uint32_t*)&object->handle, ahItem);
         object->flag3 = aForFeaturedItem;
         object->value = aStackID;
@@ -2338,7 +2338,7 @@ namespace InventoryInterface {
     public:
         // src: PC_PDB_2019 (bound name)
         Handle& operator=(const unsigned int& id);
-        unsigned int id;
+        unsigned int uiID;
     };
 }
 // The id of no item.  src: reasoned
@@ -2545,7 +2545,7 @@ public:
 class IDEvent : public InputEvent {
 public:
     BSFixedString strUserEvent;      // +28
-    uint32_t idCode;                 // +30
+    uint32_t iIDCode;                 // +30
     uint32_t pad34;
 };
 // A thumbstick input.  src: PC_PDB_2019 (class name and field names)
@@ -2623,11 +2623,11 @@ void ExamineMenu::HandleEvent(const ThumbstickEvent* apEvent)
 {
     Scaleform::GFx::Value allowRotate(false);
     menuObj.Invoke("AllowRotate", &allowRotate);
-    if (apEvent->idCode == ThumbstickEvent::kRightThumbstick && apEvent->ePrevDir == ThumbstickEvent::kNone && apEvent->eCurrDir != ThumbstickEvent::kNone &&
+    if (apEvent->iIDCode == ThumbstickEvent::kRightThumbstick && apEvent->ePrevDir == ThumbstickEvent::kNone && apEvent->eCurrDir != ThumbstickEvent::kNone &&
         !allowRotate.GetBool()) {
         Scaleform::GFx::Value directionVal(apEvent->eCurrDir);
         menuObj.Invoke("onRightThumbstickInput", 0, &directionVal, 1);
-    } else if (apEvent->idCode == ThumbstickEvent::kLeftThumbstick) {
+    } else if (apEvent->iIDCode == ThumbstickEvent::kLeftThumbstick) {
         if (ExamineConfirmMenu_pConfirmCallback) {
             if (apEvent->ePrevDir == ThumbstickEvent::kNone && apEvent->eCurrDir != ThumbstickEvent::kNone) {
                 Scaleform::GFx::Value directionVal(apEvent->eCurrDir);
@@ -2790,9 +2790,9 @@ public:
     void OnVirtualKeyboardCancel();
 
     uint8_t pad000[0x20];  // src: reasoned (the menu object starts at +0x20)
-    Scaleform::GFx::Value menuObj;
+    Scaleform::GFx::Value MenuObj;
     uint8_t pad040[0x5ab];  // src: reasoned (the flag is at +0x5eb)
-    bool virtualKeyboardOpen;
+    bool bTextEntry;
     uint8_t pad5ec[0x109];  // src: reasoned (the name is at +0x6f5)
     char editName[1];
 };
@@ -2801,8 +2801,8 @@ public:
 void ExamineMenu::OnVirtualKeyboardCancel()
 {
     Scaleform::GFx::Value argsA(editName);
-    menuObj.Invoke("CancelVirtualKeyboardNameEdit", 0, &argsA, 1);
-    virtualKeyboardOpen = false;
+    MenuObj.Invoke("CancelVirtualKeyboardNameEdit", 0, &argsA, 1);
+    bTextEntry = false;
     BSTSingletonSDMBase_pinstanceS_ControlMap->SetTextEntryMode(false);
 }
 }   // namespace ns_ExamineMenu_OnVirtualKeyboardCancel
@@ -2875,12 +2875,12 @@ public:
 } // namespace GFx
 } // namespace Scaleform
 using Scaleform::GFx::Value;
-class BSString {
+class BSStringT_char_1 {
 public:
   char *pString;
   unsigned short sLen, sMaxLen;
-  BSString() : pString(0), sLen(0), sMaxLen(0) {}
-  ~BSString() {
+  BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
+  ~BSStringT_char_1() {
     char *buffer = pString;
     if (buffer)
       MemoryManager::Instance().Deallocate(buffer, false);
@@ -2914,12 +2914,12 @@ public:
   InstanceData data;
   ModelArray ModelArrayData;
 };
-class InstancePtr {
+class BSTSmartPointer_TBO_InstanceData {
 public:
-  TESObjectARMO::InstanceData *ptr;
-  InstancePtr() : ptr(0) {}
-  ~InstancePtr() {
-    TESObjectARMO::InstanceData *data = ptr;
+  TESObjectARMO::InstanceData *pPtr;
+  BSTSmartPointer_TBO_InstanceData() : pPtr(0) {}
+  ~BSTSmartPointer_TBO_InstanceData() {
+    TESObjectARMO::InstanceData *data = pPtr;
     if (data && !_InterlockedDecrement(&data->refCount))
       delete data;
   }
@@ -2937,7 +2937,7 @@ extern Actor *pPlayer_2;
 extern int Actor_GetSex(const Actor *);
 extern const char *TESObjectARMA_GetBipedModel(TESObjectARMA *, int);
 extern void BGSObjectInstanceExtra_CreateBaseInstanceData(const BGSObjectInstanceExtra *,
-                          const TESBoundObject *, InstancePtr &);
+                          const TESBoundObject *, BSTSmartPointer_TBO_InstanceData &);
 namespace BSModelDB {
 struct ArgsType {
   unsigned eLODFadeMult, uiLoadLevel;
@@ -2970,7 +2970,7 @@ public:
 };
 extern BGSMessage *BGSFeaturedItemMessage_GetFeaturedItemMessage(TESForm *);
 extern LegendaryMod *ExtraDataList_GetLegendaryMod(const ExtraDataList *);
-extern void TESDescription_GetDescription(const TESDescription *, BSString &, const TESForm *);
+extern void TESDescription_GetDescription(const TESDescription *, BSStringT_char_1 &, const TESForm *);
 class ExamineMenu {
 public:
   virtual void MenuSlot0();
@@ -3050,12 +3050,12 @@ void ExamineMenu::ShowCurrent3D() {
     TESBoundObject *pobj = GetSelectedObject();
     if (pobj && pobj->cFormType == ARMO_ID) {
       TESObjectARMO *armor = static_cast<TESObjectARMO *>(pobj);
-      InstancePtr spcurrentExtra;
+      BSTSmartPointer_TBO_InstanceData spcurrentExtra;
       const BGSObjectInstanceExtra *extra = GetInstanceExtra();
       BGSInventoryItem *modded = GetModdedItem();
       if (extra && modded)
         BGSObjectInstanceExtra_CreateBaseInstanceData(extra, modded->pObject, spcurrentExtra);
-      unsigned id = spcurrentExtra.ptr ? spcurrentExtra.ptr->usIndex
+      unsigned id = spcurrentExtra.pPtr ? spcurrentExtra.pPtr->usIndex
                                        : armor->data.usIndex;
       ModelArray *addons = &armor->ModelArrayData;
       if (addons && addons->size) {
@@ -3082,7 +3082,7 @@ void ExamineMenu::ShowCurrent3D() {
     _3DModelManager.QueueLoad3D(*item, 0, 0);
   }
   UIUtils_SetText(ItemNameTextField, GetItemName(), false, false);
-  BSString description;
+  BSStringT_char_1 description;
 
   const bool validItem = item && item->pObject;
   if (validItem) {
@@ -3127,17 +3127,17 @@ public:
         VTC_TypeMask = 0x8f
     };
 
-    __forceinline Value() : objectInterface(0), type(VT_Undefined) {}
+    __forceinline Value() : pObjectInterface(0), Type(VT_Undefined) {}
     __forceinline ~Value() {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data);
+            pObjectInterface->ObjectRelease(this, data);
         }
     }
     __forceinline ValueType GetType() const {
-        return static_cast<ValueType>(type & VTC_TypeMask);
+        return static_cast<ValueType>(Type & VTC_TypeMask);
     }
     __forceinline bool IsManagedValue() const {
-        return ((type >> 6) & 1) != 0;
+        return ((Type >> 6) & 1) != 0;
     }
     __forceinline bool IsDisplayObject() const {
         return GetType() == VT_DisplayObject;
@@ -3149,11 +3149,11 @@ public:
         return intValue;
     }
     __forceinline bool GetMember(const char* name, Value* value) const {
-        return objectInterface->GetMember(data, name, value, IsDisplayObject());
+        return pObjectInterface->GetMember(data, name, value, IsDisplayObject());
     }
 
-    ObjectInterface* objectInterface;
-    uint32_t type;
+    ObjectInterface* pObjectInterface;
+    uint32_t Type;
     uint32_t pad0c;
     union {
         void* data;
@@ -3370,8 +3370,8 @@ struct SlotSortLambda
 // Inserts the slots of a keyword into the menu's sorted slot list.
 struct KeywordNodeClosure
 {
-    ExamineMenu* pMenu;
-    SlotSortLambda* pSort;
+    ExamineMenu* __this;
+    SlotSortLambda* sortedInsertFunctor;
 };
 
 // The lambdas of the instance extra walk, innermost capture first.
@@ -3389,7 +3389,7 @@ struct ModDataLambda
 
 struct ModIndexLambda
 {
-    ModDataLambda* pDataLambda;
+    ModDataLambda* arFunctor;
 };
 
 // src: PC_PDB_2019 (BGSObjectInstanceExtra)
@@ -3769,16 +3769,16 @@ class ExamineMenu : public WorkbenchMenuBase {
 public:
     // Collects the components of a recipe.  src: PC_PDB_2019 (class name); layout src: reasoned
     struct ComponentBuilderFunctor {
-        BSTArray<BSTTuple<BGSComponent*, unsigned char>, BSTArrayHeapAllocator> components;   // +00
-        TESBoundObject* object;                                                                // +18
-        unsigned int partCount;                                                                // +20
+        BSTArray<BSTTuple<BGSComponent*, unsigned char>, BSTArrayHeapAllocator> Components;   // +00
+        TESBoundObject* pObject;                                                                // +18
+        unsigned int uiIndex;                                                                // +20
 
         // Starts a new collection for the object.  src: reasoned
         void Reset(TESBoundObject* newObject)
         {
-            object = newObject;
-            partCount = 0;
-            components.clear();
+            pObject = newObject;
+            uiIndex = 0;
+            Components.clear();
         }
     };
 
@@ -3804,14 +3804,14 @@ void ExamineMenu::FindMiscItemComponents(TESBoundObject* apObj)
     if (misc->componentData) {
         BGSTypedFormValuePair::ForEachPair(ComponentFunctor, misc->componentData);
     }
-    if (ComponentFunctor.components.size > 0) {
-        _3DModelManager.HighlightPart(ComponentFunctor.components[ComponentFunctor.partCount - 1].second);
+    if (ComponentFunctor.Components.size > 0) {
+        _3DModelManager.HighlightPart(ComponentFunctor.Components[ComponentFunctor.uiIndex - 1].second);
         Scaleform::GFx::Value entryList;
         if (ModSlotList.GetMember("entryList", &entryList)) {
             entryList.RemoveElements();
             _lambda_889f7d8b20ef4d2199d8513aac8e41c8_ lambda = { this, entryList };
-            BSTTuple<BGSComponent*, unsigned char>* it = ComponentFunctor.components.begin();
-            BSTTuple<BGSComponent*, unsigned char>* end = ComponentFunctor.components.end();
+            BSTTuple<BGSComponent*, unsigned char>* it = ComponentFunctor.Components.begin();
+            BSTTuple<BGSComponent*, unsigned char>* end = ComponentFunctor.Components.end();
             for (; it != end; ++it) {
                 if (lambda(*it) != BSContainer::kContinue) {
                     break;
@@ -3877,8 +3877,8 @@ class BridgeI;
 } // namespace BGSMod
 using BGSMod::Property::BridgeI;
 template <class A, class B> struct BSTTuple {
-  A first;
-  B second;
+  A First;
+  B Second;
 };
 template <class T> class BSScrapArray;
 class ExamineMenu {
@@ -3905,26 +3905,26 @@ public:
 
 typedef ExamineMenu::ModTuple ModTuple;
 
-struct SpData {
-  SpData() : ptr(0) {}
-  ~SpData() {
-    TBO_InstanceData *object = ptr;
+struct BSTSmartPointer_TBO_InstanceData {
+  BSTSmartPointer_TBO_InstanceData() : pPtr(0) {}
+  ~BSTSmartPointer_TBO_InstanceData() {
+    TBO_InstanceData *object = pPtr;
     if (object) {
       if (_InterlockedDecrement(&object->refCount) == 0)
         delete object;
     }
   }
-  TBO_InstanceData *ptr;
+  TBO_InstanceData *pPtr;
 };
 
-struct PropValue {
-  unsigned type;
+struct BGSMod_Filter_Value {
+  unsigned eOP;
   union {
     float f;
     int i;
     const char *s;
     void *p;
-  } v;
+  } uValue;
 };
 
 namespace BGSMod {
@@ -3939,7 +3939,7 @@ public:
     float (*GetScale)(const BridgeI *, unsigned);
     void *slots6Through9[4];
     bool (*GetValue)(const BridgeI *, unsigned, TBO_InstanceData *,
-                     PropValue &);
+                     BGSMod_Filter_Value &);
   };
   const Methods *methods;
 };
@@ -3958,18 +3958,18 @@ struct ModOnlyVisitor {
   PropertyDataVisitor *a;
 };
 struct ModVisitor {
-  ModOnlyVisitor *b;
+  ModOnlyVisitor *arFunctor;
 };
 struct PropertyListVisitor {
-  TBO_InstanceData **ppdata;
-  const BridgeI **ppbridge;
-  ScrapArray *arr;
+  TBO_InstanceData **pmod;
+  const BridgeI **pbridge;
+  ScrapArray *tmpArray;
 };
 extern void BGSObjectInstanceExtra_ForEachModIndexData_lambda_20f599ac(BGSObjectInstanceExtra *self, ModVisitor *fn);
 extern void BGSObjectInstanceExtra_ForEachObjectModPropertyModAndRank_lambda_f287a051(BGSObjectInstanceExtra *self, PropertyListVisitor *fn,
                           TESBoundObject *apObject, bool abFlag);
 extern void BGSObjectInstanceExtra_CreateBaseInstanceData(BGSObjectInstanceExtra *self,
-                          TESBoundObject *apObject, SpData &arpInstanceData);
+                          TESBoundObject *apObject, BSTSmartPointer_TBO_InstanceData &arpInstanceData);
 
 // src: PC_PDB_2019 0x140b1bda0
 void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
@@ -3991,38 +3991,38 @@ void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
       }
     }
   } else if (pmodextra) {
-    SpData spdata;
+    BSTSmartPointer_TBO_InstanceData spdata;
     BGSObjectInstanceExtra_CreateBaseInstanceData(pmodextra, apObject, spdata);
     unsigned count = pbridge->methods->GetCount(pbridge);
     for (unsigned i = 0; i < count; ++i) {
-      PropValue kvalue;
-      kvalue.type = 0xff;
-      kvalue.v.p = 0;
-      if (!pbridge->methods->GetValue(pbridge, i, spdata.ptr, kvalue))
+      BGSMod_Filter_Value kvalue;
+      kvalue.eOP = 0xff;
+      kvalue.uValue.p = 0;
+      if (!pbridge->methods->GetValue(pbridge, i, spdata.pPtr, kvalue))
         continue;
       ModTuple modInfo;
       const BridgeI::Methods *methods = pbridge->methods;
-      modInfo.second.iValue = INT_MAX;
-      modInfo.second.fValue = FLT_MAX;
-      modInfo.second.fMultBy = FLT_MAX;
-      modInfo.second.bMult = false;
-      modInfo.first.Set(methods->GetName(pbridge, i), 0);
+      modInfo.Second.iValue = INT_MAX;
+      modInfo.Second.fValue = FLT_MAX;
+      modInfo.Second.fMultBy = FLT_MAX;
+      modInfo.Second.bMult = false;
+      modInfo.First.Set(methods->GetName(pbridge, i), 0);
       float scale = pbridge->methods->GetScale(pbridge, i);
-      int type = kvalue.type;
+      int type = kvalue.eOP;
       switch (type) {
       case 0:
-        modInfo.second.fValue = kvalue.v.f * scale;
+        modInfo.Second.fValue = kvalue.uValue.f * scale;
         break;
       case 1:
-        modInfo.second.fValue = (float)kvalue.v.i * scale;
+        modInfo.Second.fValue = (float)kvalue.uValue.i * scale;
         break;
       case 2:
-        modInfo.second.Value.Set(kvalue.v.s, 0);
+        modInfo.Second.Value.Set(kvalue.uValue.s, 0);
         break;
       default:
         continue;
       }
-      if (modInfo.first.Length() != 0)
+      if (modInfo.First.Length() != 0)
         BSTArray_Add_PropertyModInfo(&tmpArray, modInfo);
     }
   }
@@ -4035,34 +4035,34 @@ struct Value;
 
 struct ObjectInterface {
     void* unk00;
-    void* movieRoot;
+    void* pMovieRoot;
 };
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface* objectInterface, Value* value, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface* objectInterface, void* data, const char* name, const Value* value, bool isDisplayObject);
 
 struct Value {
-    Value(int number) : objectInterface(0), type(3) { data.number = number; }
+    Value(int number) : pObjectInterface(0), Type(3) { mValue.number = number; }
     ~Value()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
         }
     }
 
-    bool IsManagedValue() const { return (type >> 6) & 1; }
-    bool IsDisplayObject() const { return (type & 0x8f) == 0xa; }
+    bool IsManagedValue() const { return (Type >> 6) & 1; }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0xa; }
     bool SetMember(const char* name, const Value& value)
     {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.object, name, &value, IsDisplayObject());
     }
 
-    ObjectInterface* objectInterface;
-    uint32_t type;
+    ObjectInterface* pObjectInterface;
+    uint32_t Type;
     union {
         int number;
         void* object;
-    } data;
+    } mValue;
 };
 
 struct ListEntry {
@@ -4329,14 +4329,14 @@ public:
     struct ComponentBuilderFunctor {
         struct Part {
             NiAVObject* object;
-            unsigned char partIndex;              // +08
+            unsigned char Second;              // +08
         };
-        Part* parts;                              // +00
-        uint32_t partCapacity;
+        Part* Components_pBuffer;                              // +00
+        uint32_t Components_iAllocSize;
         uint32_t pad0C;
-        uint32_t partCount;                       // +10
+        uint32_t Components_iSize;                       // +10
         uint8_t pad14[0xc];
-        unsigned int uiCurrentPart;               // +20
+        unsigned int uiIndex;               // +20
         uint32_t pad24;
     };
     // The state of the inspect mode.  src: PC_PDB_2019 (enum name); value src: reasoned
@@ -4351,10 +4351,10 @@ public:
     INSPECT_MODE_STATE eInspectModeState;            // +368
     uint8_t pad36c[0xd4];
     struct SlotObjectArray {
-        void* data;
-        uint32_t capacity;
+        void* pBuffer;
+        uint32_t iAllocSize;
         uint32_t pad0C;
-        uint32_t size;
+        uint32_t iSize;
         uint32_t pad14;
     } SlotObjects;                                   // +440
     uint8_t pad458[8];
@@ -4368,16 +4368,16 @@ public:
 void ExamineMenu::PreviousItemPart()
 {
     if (eInspectModeState == kInspectNone && GetCurrent3DLoaded()) {
-        if (ComponentFunctor.partCount) {
-            ++ComponentFunctor.uiCurrentPart;
-            if (ComponentFunctor.uiCurrentPart > ComponentFunctor.partCount) {
-                ComponentFunctor.uiCurrentPart = 1;
+        if (ComponentFunctor.Components_iSize) {
+            ++ComponentFunctor.uiIndex;
+            if (ComponentFunctor.uiIndex > ComponentFunctor.Components_iSize) {
+                ComponentFunctor.uiIndex = 1;
             }
-            _3DModelManager.HighlightPart(ComponentFunctor.parts[ComponentFunctor.uiCurrentPart - 1].partIndex);
-            ModSlotList.SetMember("selectedIndex", Scaleform::GFx::Value(int(ComponentFunctor.uiCurrentPart - 1)));
+            _3DModelManager.HighlightPart(ComponentFunctor.Components_pBuffer[ComponentFunctor.uiIndex - 1].Second);
+            ModSlotList.SetMember("selectedIndex", Scaleform::GFx::Value(int(ComponentFunctor.uiIndex - 1)));
             UIUtils::PlayMenuSound("UIMenuFocus");
-        } else if (SlotObjects.size) {
-            uiSlotObjectIndex = uiSlotObjectIndex >= SlotObjects.size - 1 ? 0 : uiSlotObjectIndex + 1;
+        } else if (SlotObjects.iSize) {
+            uiSlotObjectIndex = uiSlotObjectIndex >= SlotObjects.iSize - 1 ? 0 : uiSlotObjectIndex + 1;
             ModSlotList.SetMember("selectedIndex", Scaleform::GFx::Value(int(uiSlotObjectIndex)));
             HighlightWeaponPart();
             UIUtils::PlayMenuSound("UIMenuFocus");
@@ -4469,8 +4469,8 @@ extern void Inventory3DManager_StoreModelPosition(Inventory3DManager *self);
 
 class BSPointerHandle {
 public:
-  BSPointerHandle(const BSPointerHandle &other) : iHandleID(other.iHandleID) {}
-  uint32_t iHandleID;
+  BSPointerHandle(const BSPointerHandle &other) : iBits(other.iBits) {}
+  uint32_t iBits;
 };
 extern BSPointerHandle BSUntypedPointerHandle_21_5_hNull;
 
@@ -4501,7 +4501,7 @@ public:
   };
 
   TESBoundObject *pObject;
-  void *pStackData;
+  void *spStackData;
 };
 
 extern bool BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem *self,
@@ -4524,9 +4524,9 @@ struct ApplyChangesFunctor {
   int8_t iSlot;
 };
 
-struct SlotObject {
-  NiAVObject *pObject;
-  const BGSKeyword *pKeyword;
+struct BSTTuple_NiAVObject_ptr_BGSKeyword_ptr {
+  NiAVObject *First;
+  const BGSKeyword *Second;
 };
 
 struct ModEntry {
@@ -4554,17 +4554,17 @@ protected:
 public:
   uint8_t pad08[0x108];
   uint8_t Inventory3D[0x1c0];
-  ModEntry *pEntries;     // 0x2d0
-  uint32_t uiEntriesCap;
+  ModEntry *ModChoiceArray_pBuffer;     // 0x2d0
+  uint32_t ModChoiceArray_iAllocSize;
   uint32_t uiCapPad;
-  uint32_t uiEntriesSize; // 0x2e0
+  uint32_t ModChoiceArray_iSize; // 0x2e0
   uint32_t uiPad;
-  uint32_t uiSelectedIndex; // 0x2e8
+  uint32_t uiModChoiceIndex; // 0x2e8
   uint8_t pad2ec[0x440 - 0x2ec];
-  SlotObject *pSlotObjects; // 0x440
-  uint32_t uiSlotCap;
+  BSTTuple_NiAVObject_ptr_BGSKeyword_ptr *SlotObjects_pBuffer; // 0x440
+  uint32_t SlotObjects_iAllocSize;
   uint32_t uiSlotPad;
-  uint32_t uiSlotCount;     // 0x450
+  uint32_t SlotObjects_iSize;     // 0x450
   uint8_t pad454[0x460 - 0x454];
   uint32_t uiSlotObjectIndex; // 0x460
   uint8_t pad464[0x4e8 - 0x464];
@@ -4584,20 +4584,20 @@ public:
 void ExamineMenu::AttachModToPreview(bool abStoreModelPosition) {
   VatsEffectControl_ClearTargets();
   VatsEffectControl_Disable(true);
-  if (uiSlotObjectIndex < uiSlotCount) {
-    pKeyword = pSlotObjects[uiSlotObjectIndex].pKeyword;
+  if (uiSlotObjectIndex < SlotObjects_iSize) {
+    pKeyword = SlotObjects_pBuffer[uiSlotObjectIndex].Second;
     bHighlightStoredItem = true;
   }
   if (abStoreModelPosition)
     Inventory3DManager_StoreModelPosition(reinterpret_cast<Inventory3DManager *>(Inventory3D));
-  uint32_t count = uiEntriesSize;
-  if (uiSelectedIndex >= count)
-    uiSelectedIndex = 0;
+  uint32_t count = ModChoiceArray_iSize;
+  if (uiModChoiceIndex >= count)
+    uiModChoiceIndex = 0;
   if (count != 0) {
     if (pNullMod == 0 && GetCurrentModSelected()) {
       RevertToInventoryItem();
     } else {
-      BGSInventoryItem *element = pEntries[uiSelectedIndex].pItem;
+      BGSInventoryItem *element = ModChoiceArray_pBuffer[uiModChoiceIndex].pItem;
       CreateModdedInventoryItem();
       BGSObjectInstanceExtra *addMod =
           GetModExtra() ? BGSObjectInstanceExtra_MakeCopy(*GetModExtra()) : 0;
@@ -4654,8 +4654,8 @@ struct ScopedReadLock {
 
 struct ExtraDataList {
     uint8_t unk00[8];
-    uint8_t sub8[0x18];
-    BSReadWriteLock lock20;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
 extern ExtraDataList* BGSInventoryItem_GetExtraDataAt(void** pp, int idx);
@@ -4699,8 +4699,8 @@ void* LocalFn(ExamineMenu* self) {
     if (pp) {
         ExtraDataList* inner = BGSInventoryItem_GetExtraDataAt(pp, 0);
         if (inner) {
-            ScopedReadLock guard(&inner->lock20);
-            return BaseExtraList_GetExtraData(inner->sub8, EXTRA_OBJECTINSTANCE);
+            ScopedReadLock guard(&inner->ExtraRWLock);
+            return BaseExtraList_GetExtraData(inner->ExtraData, EXTRA_OBJECTINSTANCE);
         }
     }
     return 0;
@@ -4949,7 +4949,7 @@ public:
     uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unk0b8;
     uint64_t unk0c0;
-    uint64_t unk0c8;
+    uint64_t CachedQuadsLock;
     uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unk0d8;
     uint64_t spSharedContainerRef_m_pObject;
@@ -4978,7 +4978,7 @@ public:
     uint64_t unk198;
     uint64_t unk1a0;
     uint64_t unk1a8;
-    uint64_t unk1b0;
+    uint64_t _3DModelManager_PreviousInput;
     uint64_t _3DModelManager_spLoadTask_m_pObject;
     uint64_t _3DModelManager_pTempRef;
     uint64_t _3DModelManager_spOriginalExtra_pPtr;
@@ -4998,7 +4998,7 @@ public:
     uint64_t unk238;
     uint64_t unk240;
     uint64_t unk248;
-    uint64_t unk250;
+    uint64_t OptimizedAutoBuildInv_mLock;
     uint64_t OptimizedAutoBuildInv_pSinksA_pBuffer;
     uint64_t unk260;
     uint64_t unk268;
@@ -5013,7 +5013,7 @@ public:
     uint64_t unk2b0;
     uint64_t unk2b8;
     uint64_t unk2c0;
-    uint64_t unk2c8;
+    uint64_t OptimizedAutoBuildInv_RWLock;
     uint64_t ModChoiceArray_pBuffer;
     uint64_t unk2d8;
     uint64_t unk2e0;
@@ -5034,7 +5034,7 @@ public:
     uint64_t ComponentFunctor_pObject;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t InvInterface_mLock;
     uint64_t InvInterface_pSinksA_pBuffer;
     uint64_t unk380;
     uint64_t unk388;
@@ -5195,20 +5195,20 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    explicit BSTSmartPointer(T* rhs) : ptr(rhs)
+    explicit BSTSmartPointer(T* rhs) : pPtr(rhs)
     {
-        if (ptr) {
-            RefManager<T>::Acquire(ptr);
+        if (pPtr) {
+            RefManager<T>::Acquire(pPtr);
         }
     }
     ~BSTSmartPointer()
     {
-        T* old = ptr;
+        T* old = pPtr;
         if (old && _InterlockedDecrement(&old->refCount) == 0) {
             delete old;
         }
     }
-    T* ptr;
+    T* pPtr;
 };
 
 // The VATS highlight of the examined item.  src: PC_PDB_2019 (class name)
@@ -5302,9 +5302,9 @@ class NiAVObject : public NiObjectNET {
 
 
 // An array of children.  src: PC_PDB_2019 NiTObjectArray<NiPointer<NiAVObject> >
-class Unknown_ChildArray {
+class NiTObjectArray_NiPointer_NiAVObject {
 public:
-    virtual ~Unknown_ChildArray();
+    virtual ~NiTObjectArray_NiPointer_NiAVObject();
 
     NiAVObject** m_pBase;
     uint16_t m_usMaxSize;
@@ -5347,7 +5347,7 @@ public:
     uint64_t m_uFlags_Flags;
     uint64_t uiUserData;
     uint64_t unk118;
-    Unknown_ChildArray m_kChildren;
+    NiTObjectArray_NiPointer_NiAVObject m_kChildren;
 };
 
 // A BSTArray<NiPointer<NiAVObject> > on the heap allocator.  src: PC_PDB_2019 (BSTArray layout)
@@ -5412,30 +5412,30 @@ public:
 };
 
 // A BSTSmartPointer<VatsEffectTarget>.  src: PC_PDB_2019 BSTSmartPointer
-class Unknown_TargetPtr {
+class BSTSmartPointer_VatsEffectTarget {
 public:
-    explicit Unknown_TargetPtr(VatsEffectTarget* apObject) : pObject(apObject)
+    explicit BSTSmartPointer_VatsEffectTarget(VatsEffectTarget* apObject) : pPtr(apObject)
     {
-        if (pObject) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&pObject->uiRefCount));
+        if (pPtr) {
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
         }
     }
-    ~Unknown_TargetPtr()
+    ~BSTSmartPointer_VatsEffectTarget()
     {
-        VatsEffectTarget* pTarget = pObject;
+        VatsEffectTarget* pTarget = pPtr;
         if (pTarget && _InterlockedDecrement(reinterpret_cast<long*>(&pTarget->uiRefCount)) == 0) {
             delete pTarget;
         }
     }
 
-    VatsEffectTarget* pObject;
+    VatsEffectTarget* pPtr;
 };
 
 // The VATS highlights.  src: f4decomp_symbols.json
 class VatsEffectControl {
 public:
     // VatsEffectControl::AddTarget.  src: f4decomp_symbols.json
-    static void AddTarget(const Unknown_TargetPtr& arTarget);
+    static void AddTarget(const BSTSmartPointer_VatsEffectTarget& arTarget);
 };
 
 // The extra data key of a reparented part, and the parts that were not reparented.
@@ -5463,7 +5463,7 @@ void ExamineMenu::RecursiveWeaponTreeReparentedOnly(NiNode* apNode, NiNode* apDe
             bool bIsPart = pChildNode && strlen(pChildNode->m_kName.QString()) > 2 && pChildNode->m_kName.QString()[0] == 'P'
                 && pChildNode->m_kName.QString()[1] == '-';
             if (bFound) {
-                Unknown_TargetPtr sptarget(new VatsEffectTarget(pobj));
+                BSTSmartPointer_VatsEffectTarget sptarget(new VatsEffectTarget(pobj));
                 VatsEffectControl::AddTarget(sptarget);
                 return;
             }
@@ -5512,7 +5512,7 @@ class BSTSmartPointer {
 public:
     // src: PC_PDB_2019 (bound name)
     const BSTSmartPointer& operator=(T* rhs);
-    T* ptr;
+    T* pPtr;
 };
 
 // The extra data of a reference or a stack.  src: PC_PDB_2019 (class name); size src: reasoned (0x28)
@@ -5550,23 +5550,23 @@ public:
     public:
         uint8_t pad00[0x18];
         BSTSmartPointer<ExtraDataList> spExtra;   // +18
-        unsigned int count;                       // +20
+        unsigned int uiCount;                       // +20
     };
 
     // Sets the object, the count and the extra data of the item.  src: reasoned
     void Set(TESBoundObject* newObject, unsigned int count, ExtraDataList* extra)
     {
-        object = newObject;
-        if (stackData) {
-            stackData->count = count;
+        pObject = newObject;
+        if (spStackData) {
+            spStackData->uiCount = count;
         }
-        if (stackData) {
-            stackData->spExtra = extra;
+        if (spStackData) {
+            spStackData->spExtra = extra;
         }
     }
 
-    TESBoundObject* object;   // +00
-    Stack* stackData;         // +08
+    TESBoundObject* pObject;   // +00
+    Stack* spStackData;         // +08
 };
 
 class InventoryUserUIInterfaceEntry;
@@ -5590,7 +5590,7 @@ public:
     // InventoryUserUIInterfaceEntry::ForEachEntryStack<lambda>  // src: PC_PDB_2019 0x140b2b9a0
     void ForEachEntryStack(_lambda_2b82c6cd2b376296f24f961b4c377aaf_& functor) const;
 
-    unsigned int handle;                     // +00
+    unsigned int hInvHandle;                     // +00
     uint32_t pad04;
     uint32_t stackCapacity;                  // +08  high bit: the indexes are stored here
     uint32_t stackCount;                     // +0C
@@ -5610,17 +5610,17 @@ public:
     // The entry at an index, or the empty one.  src: reasoned
     const InventoryUserUIInterfaceEntry& GetEntry(int index) const
     {
-        return !updating && index >= 0 && unsigned int(index) < entryCount ? entries[unsigned int(index)]
+        return !bEntriesInvalid && index >= 0 && unsigned int(index) < StackedEntriesA_iSize ? StackedEntriesA_pBuffer[unsigned int(index)]
                                                                             : InventoryUserUIInterface_INVALID_ENTRY;
     }
 
     uint8_t pad00[0x60];
-    InventoryUserUIInterfaceEntry* entries;   // +60
-    uint32_t entryCapacity;
+    InventoryUserUIInterfaceEntry* StackedEntriesA_pBuffer;   // +60
+    uint32_t StackedEntriesA_iAllocSize;
     uint32_t pad6C;
-    uint32_t entryCount;                      // +70
+    uint32_t StackedEntriesA_iSize;                      // +70
     uint32_t pad74;
-    bool updating;                            // +78
+    bool bEntriesInvalid;                            // +78
     uint8_t pad79[7];
 };
 
@@ -5661,7 +5661,7 @@ public:
 void ExamineMenu::CreateModdedInventoryItem()
 {
     const InventoryUserUIInterfaceEntry& entry = InvInterface.GetEntry(GetSelectedIndex());
-    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.handle);
+    const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
     if (item) {
         void* memory = MemoryManager::GetSingleton().Allocate(sizeof(ExtraDataList), 0, false);
         ExtraDataList* extra = memory ? new (memory) ExtraDataList : 0;
@@ -5669,17 +5669,17 @@ void ExamineMenu::CreateModdedInventoryItem()
             extra->CopyList(item->GetExtraDataAt(entry.GetFirstStack()));
         }
         unsigned int count = 0;
-        if (item->object && item->object->formType == kAMMO) {
+        if (item->pObject && item->pObject->formType == kAMMO) {
             count = 0;
             _lambda_2b82c6cd2b376296f24f961b4c377aaf_ lambda = { count };
             entry.ForEachEntryStack(lambda);
         } else {
             count = 1;
         }
-        ModdedInventoryItem.Set(item->object, count,
+        ModdedInventoryItem.Set(item->pObject, count,
             extra ? extra : const_cast<ExtraDataList*>(item->GetExtraDataAt(entry.GetFirstStack())));
     } else {
-        ModdedInventoryItem.Set(0, 0, spExtraDataList.ptr);
+        ModdedInventoryItem.Set(0, 0, spExtraDataList.pPtr);
     }
 }
 }   // namespace ns_ExamineMenu_CreateModdedInventoryItem
@@ -5771,19 +5771,19 @@ namespace BSContainer {
 // A form and a count, as kept in a recipe's component list.  src: PC_PDB_2019 (class name BSTTuple)
 template <class A, class B>
 struct BSTTuple {
-    A first;
-    B second;
+    A First;
+    B Second;
 };
 
 // A list of components.  src: reasoned (a BSTArray: data +0, capacity +8, size +10)
-struct ComponentArray {
+struct BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal {
     typedef BSTTuple<TESForm*, unsigned int> value_type;
-    value_type* begin() const { return size == 0 ? 0 : data; }
-    value_type* end() const { return size == 0 ? 0 : data + size; }
-    value_type* data;
-    uint32_t capacity;
+    value_type* begin() const { return iSize == 0 ? 0 : pBuffer; }
+    value_type* end() const { return iSize == 0 ? 0 : pBuffer + iSize; }
+    value_type* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0C;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // The Scaleform callback side of a menu.  src: PC_PDB_2019 (class name and virtual order)
@@ -5806,7 +5806,7 @@ public:
     // One possible modification.  src: PC_PDB_2019 (class name); layout src: reasoned (0x38 bytes)
     struct ModChoiceData {
         uint8_t pad00[0x10];
-        ComponentArray* requiredItems;           // +10
+        BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* pRequiredItems;           // +10
         uint8_t pad18[0x20];
     };
 
@@ -5859,13 +5859,13 @@ void ExamineMenu::UpdateItemSelectList()
         {
             _lambda_a53904bf36f58ee2e3a05f6d6e838a85_ lambda = { this, &itemArray, &uicount, &categoryName };
             if (modChoiceIndex < modChoiceArray.size) {
-                ComponentArray* items = modChoiceArray.data[modChoiceIndex].requiredItems;
+                BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* items = modChoiceArray.data[modChoiceIndex].pRequiredItems;
                 if (items) {
                     BSContainer::ForEachResult result = BSContainer::kContinue;
-                    ComponentArray::value_type* it = items->begin();
-                    ComponentArray::value_type* end = items->end();
+                    BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal::value_type* it = items->begin();
+                    BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal::value_type* end = items->end();
                     for (; it != end; ++it) {
-                        result = lambda(it->first, it->second);
+                        result = lambda(it->First, it->Second);
                         if (result == BSContainer::kStop) {
                             break;
                         }
@@ -6319,22 +6319,22 @@ extern const void* const ModConfirmCallback_vftable[];
 
 class ExamineMenu;
 
-class ModConfirmCallback : public ExamineConfirmMenu::ICallback {
+class ExamineConfirmMenu_ICallback : public ExamineConfirmMenu::ICallback {
 public:
-    ModConfirmCallback(ExamineMenu* apMenu)
+    ExamineConfirmMenu_ICallback(ExamineMenu* apMenu)
     {
-        pMenu = apMenu;
+        pThisMenu = apMenu;
         pVTable = ModConfirmCallback_vftable;
     }
 
-    ExamineMenu* pMenu;
+    ExamineMenu* pThisMenu;
 };
 
 class WorkbenchMenuBase {
 public:
     struct ModChoiceData {
         char pad00[0x10];
-        RequirementArray* pRequirements;
+        RequirementArray* pRequiredItems;
     };
 
     virtual void Unk00();
@@ -6393,7 +6393,7 @@ public:
     char pad08[0x18];
     Scaleform::GFx::Value MenuObj;
     char pad40[0x250 - 0x40];
-    char InventoryList[8];
+    char OptimizedAutoBuildInv_mLock[8];
 };
 
 class ExamineMenu : public WorkbenchMenuBase {
@@ -6416,12 +6416,12 @@ bool ExamineMenu::TryCreate()
         if (bretVal)
         {
             ConsumedItemArray consumedItems;
-            bretVal = GenerateBestRecipe(GetCurrentModChoiceData()->pRequirements, *(const BGSInventoryList*)InventoryList, consumedItems);
+            bretVal = GenerateBestRecipe(GetCurrentModChoiceData()->pRequiredItems, *(const BGSInventoryList*)OptimizedAutoBuildInv_mLock, consumedItems);
             char buildQuestion[0x104];
             memset(buildQuestion, 0, sizeof(buildQuestion));
             GetBuildConfirmQuestion(buildQuestion, sizeof(buildQuestion));
-            ModConfirmCallback* pCallback = new (MemoryManager::Instance().Allocate(sizeof(ModConfirmCallback), 0, false)) ModConfirmCallback(this);
-            ExamineConfirmMenu::InitDataBuild* pInitData = new (MemoryManager::Instance().Allocate(sizeof(ExamineConfirmMenu::InitDataBuild), 0, false)) ExamineConfirmMenu::InitDataBuild(buildQuestion, GetBuildItemName(), *GetCurrentModChoiceData()->pRequirements, consumedItems);
+            ExamineConfirmMenu_ICallback* pCallback = new (MemoryManager::Instance().Allocate(sizeof(ExamineConfirmMenu_ICallback), 0, false)) ExamineConfirmMenu_ICallback(this);
+            ExamineConfirmMenu::InitDataBuild* pInitData = new (MemoryManager::Instance().Allocate(sizeof(ExamineConfirmMenu::InitDataBuild), 0, false)) ExamineConfirmMenu::InitDataBuild(buildQuestion, GetBuildItemName(), *GetCurrentModChoiceData()->pRequiredItems, consumedItems);
             ShowConfirmMenu(pInitData, pCallback);
         }
         else
@@ -6729,7 +6729,7 @@ public:
         return stacks[index];
     }
 
-    unsigned int handle;                     // +00
+    unsigned int hInvHandle;                     // +00
     uint32_t pad04;
     uint32_t stackCapacity;                  // +08  high bit: the indexes are stored here
     uint32_t pad0C;
@@ -6737,7 +6737,7 @@ public:
         uint16_t* heapStacks;
         uint16_t localStacks[4];
     };                                       // +10
-    uint32_t stackCount;                     // +18
+    uint32_t usStackIndexA_iSize;                     // +18
     uint32_t pad1C;
 };
 
@@ -6745,16 +6745,16 @@ public:
 // entries at +60, a flag at +78)
 class InventoryUserUIInterface {
 public:
-    const InventoryUserUIInterfaceEntry* begin() const { return entryCount == 0 ? 0 : entries; }
-    const InventoryUserUIInterfaceEntry* end() const { return entryCount == 0 ? 0 : entries + entryCount; }
+    const InventoryUserUIInterfaceEntry* begin() const { return StackedEntriesA_iSize == 0 ? 0 : StackedEntriesA_pBuffer; }
+    const InventoryUserUIInterfaceEntry* end() const { return StackedEntriesA_iSize == 0 ? 0 : StackedEntriesA_pBuffer + StackedEntriesA_iSize; }
 
     uint8_t pad00[0x60];
-    InventoryUserUIInterfaceEntry* entries;   // +60
-    uint32_t entryCapacity;
+    InventoryUserUIInterfaceEntry* StackedEntriesA_pBuffer;   // +60
+    uint32_t StackedEntriesA_iAllocSize;
     uint32_t pad6C;
-    uint32_t entryCount;                      // +70
+    uint32_t StackedEntriesA_iSize;                      // +70
     uint32_t pad74;
-    bool updating;                            // +78
+    bool bEntriesInvalid;                            // +78
     uint8_t pad79[7];
 };
 
@@ -6810,12 +6810,12 @@ void ExamineMenu::SetFilter()
     const InventoryUserUIInterfaceEntry* it = InvInterface.begin();
     const InventoryUserUIInterfaceEntry* end = InvInterface.end();
     for (; it != end; ++it) {
-        if (InvInterface.updating) {
+        if (InvInterface.bEntriesInvalid) {
             break;
         }
-        if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(it->handle) && it->handle == hModItem) {
+        if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(it->hInvHandle) && it->hInvHandle == hModItem) {
             int found = -1;
-            for (unsigned int i = 0; i < it->stackCount && found == -1; ++i) {
+            for (unsigned int i = 0; i < it->usStackIndexA_iSize && found == -1; ++i) {
                 if (it->GetStack(i) == ModStack) {
                     found = i;
                 }
@@ -7048,7 +7048,7 @@ class ExamineMenu : public WorkbenchMenuBase {
 public:
     // Collects the components of a recipe.  src: PC_PDB_2019 (class name); layout src: reasoned (an array first)
     struct ComponentBuilderFunctor {
-        BSTArray<BSTTuple<BGSComponent*, unsigned int> > components;
+        BSTArray<BSTTuple<BGSComponent*, unsigned int> > Components;
         uint8_t pad18[0x10];
     };
 
@@ -7083,7 +7083,7 @@ void ExamineMenu::UpdateModSlotList()
 {
     TESBoundObject* pobj = GetCurrentObj();
     if (pobj) {
-        ComponentFunctor.components.clear();
+        ComponentFunctor.Components.clear();
         SlotObjects.reset();
         unsigned char type = pobj->formType;
         if (type == kMISC) {
@@ -7124,7 +7124,7 @@ struct Reward {
   unsigned count;
 };
 struct Entry {
-  unsigned handle;
+  unsigned hInvHandle;
   char data[28];
 };
 struct Mapping {
@@ -7185,7 +7185,7 @@ template <class T> struct ArrayIterator : BSTArrayIteratorBase {
 
 class BGSInventoryItem {
 public:
-  TESForm *object;
+  TESForm *pObject;
 };
 struct ScrapArray : BSTArray<Reward, BSScrapArrayAllocator> {
   ScrapArray() {
@@ -7292,7 +7292,7 @@ struct MatchForm {
   unsigned &id;
   const unsigned &recipe;
   bool operator()(TESForm *form) const {
-    if (form->GetFormID() == item->object->GetFormID()) {
+    if (form->GetFormID() == item->pObject->GetFormID()) {
       found = true;
       id = recipe;
     }
@@ -7317,11 +7317,11 @@ class ExamineMenu {
   };
   Methods *methods;
   char menu[0x3d0 - 8];
-  Entry *entries;
+  Entry *InvInterface_StackedEntriesA_pBuffer;
   char allocation[8];
-  unsigned entryCount;
+  unsigned InvInterface_StackedEntriesA_iSize;
   unsigned itemListFlags;
-  bool invalid;
+  bool InvInterface_bEntriesInvalid;
   char inventoryState[0x3f8 - 0x3e9];
   ScrapMap ScrappableItemsMap;
   RewardArray ScrappingArrayA;
@@ -7355,8 +7355,8 @@ void ExamineMenu::BuildWeaponScrappingArray() {
   }
   int index = GetSelectedIndex();
   const unsigned &handle =
-      !invalid && index >= 0 && static_cast<unsigned>(index) < entryCount
-          ? entries[static_cast<unsigned>(index)].handle
+      !InvInterface_bEntriesInvalid && index >= 0 && static_cast<unsigned>(index) < InvInterface_StackedEntriesA_iSize
+          ? InvInterface_StackedEntriesA_pBuffer[static_cast<unsigned>(index)].hInvHandle
           : InventoryUserUIInterface_INVALID_ENTRY;
   const BGSInventoryItem *item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(handle);
   if (item) {
@@ -7631,9 +7631,9 @@ namespace ComponentCountVerifyFunc_ctor
         ComponentCountVerifyFunc(const Scaleform::GFx::Value& arRequirements, const Scaleform::GFx::Value& arEntries);
         virtual void Visit(unsigned int idx, const Scaleform::GFx::Value& val);
 
-        unsigned int uiCount;                       // 08
-        Scaleform::GFx::Value RequirementsList;     // 10
-        Scaleform::GFx::Value EntryList;            // 30
+        unsigned int uiComponentSatisfiedCount;                       // 08
+        Scaleform::GFx::Value CategoryList;     // 10
+        Scaleform::GFx::Value ComponentsEntryList;            // 30
     };
 }
 using ComponentCountVerifyFunc_ctor::ComponentCountVerifyFunc;
@@ -7835,7 +7835,7 @@ public:
     uint64_t unk28;
     uint64_t MenuObj_mValue;
     uint64_t MenuObj_DataAux;
-    Scaleform::GFx::Movie* pMovie;
+    Scaleform::GFx::Movie* pUIMovie;
 };
 
 class ExamineMenu : public WorkbenchMenuBase {
@@ -7848,7 +7848,7 @@ void ExamineMenu::FillPerkArrayForRecipe(const ModChoiceData& arData, Scaleform:
 {
     for (auto perk = arData.RequiredPerksA.begin(), end = arData.RequiredPerksA.end(); perk != end; ++perk) {
         Scaleform::GFx::Value perkInfo;
-        Scaleform_GFx_Movie_CreateObject(pMovie, &perkInfo, 0, 0, 0);
+        Scaleform_GFx_Movie_CreateObject(pUIMovie, &perkInfo, 0, 0, 0);
 
         Scaleform::GFx::Value tmpVal;
         tmpVal.SetString(perk->first->GetFullName());
@@ -8213,7 +8213,7 @@ public:
     void EnableShadedBackground(BackgroundColorTypes type, float alpha);
 
     uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;  // +90
     uint8_t padA8[0x8];
 };
 
@@ -8264,17 +8264,17 @@ namespace ExamineMenu {
         FXExamineMenu(const Scaleform::GFx::Value& value);
         BSEventNotifyControl ProcessEvent(const ApplyColorUpdateEvent& event, BSTEventSource<ApplyColorUpdateEvent>* source);
 
-        FXExamineSubMenu inventoryBase;          // +0B0
-        BSGFxShaderFXTarget perkPanel0;          // +210
-        BSGFxShaderFXTarget perkPanel1;          // +2C0
-        BSGFxShaderFXTarget perkPanelPath;       // +370
-        BSGFxShaderFXTarget itemName;            // +420
-        BSGFxShaderFXTarget legendaryItemDescription;  // +4D0
-        BSGFxShaderFXTarget inventoryBracketBase;      // +580
-        BSGFxShaderFXTarget modSlotBracketBase;        // +630
-        BSGFxShaderFXTarget modBracketBase;            // +6E0
-        BSGFxShaderFXTarget itemCardList;              // +790
-        BSGFxShaderFXTarget currentModsBase;           // +840
+        FXExamineSubMenu InventoryBase_mc;          // +0B0
+        BSGFxShaderFXTarget PerkPanel0_mc;          // +210
+        BSGFxShaderFXTarget PerkPanel1_mc;          // +2C0
+        BSGFxShaderFXTarget FeaturedItemVaultboy_mc;       // +370
+        BSGFxShaderFXTarget ItemName_tf;            // +420
+        BSGFxShaderFXTarget LegendaryItemDescription_tf;  // +4D0
+        BSGFxShaderFXTarget InventoryBracketBase_mc;      // +580
+        BSGFxShaderFXTarget ModSlotBracketBase_mc;        // +630
+        BSGFxShaderFXTarget ModBracketBase_mc;            // +6E0
+        BSGFxShaderFXTarget ItemCardList_mc;              // +790
+        BSGFxShaderFXTarget CurrentModsBase_mc;           // +840
         Slot slots[3];                                  // +8F0
         EventSource events;                  // +918
     };
@@ -8284,35 +8284,35 @@ namespace ExamineMenu {
 // src: PC_PDB_2019 0x140b21c70
 ExamineMenu::FXExamineMenu::FXExamineMenu(const Scaleform::GFx::Value& arFlashObject)
     : BSGFxShaderFXTarget(arFlashObject),
-      inventoryBase(*GetChildElement(this, GFxValue(), "InventoryBase_mc")),
-      perkPanel0(*GetChildElement(this, GFxValue(), "PerkPanel0_mc")),
-      perkPanel1(*GetChildElement(this, GFxValue(), "PerkPanel1_mc")),
-      perkPanelPath(GetMemberObjectByPath("VaultBoySafeRectGroup_mc.FeaturedItemVaultboy_mc")),
-      itemName(*GetChildElement(this, GFxValue(), "ItemName_tf")),
-      legendaryItemDescription(*GetChildElement(this, GFxValue(), "LegendaryItemDescription_tf")),
-      inventoryBracketBase(*GetChildElement(this, GFxValue(), "InventoryBracketBase_mc")),
-      modSlotBracketBase(*GetChildElement(this, GFxValue(), "ModSlotBracketBase_mc")),
-      modBracketBase(*GetChildElement(this, GFxValue(), "ModBracketBase_mc")),
-      itemCardList(*GetChildElement(this, GFxValue(), "ItemCardList_mc")),
-      currentModsBase(*GetChildElement(this, GFxValue(), "CurrentModsBase_mc"))
+      InventoryBase_mc(*GetChildElement(this, GFxValue(), "InventoryBase_mc")),
+      PerkPanel0_mc(*GetChildElement(this, GFxValue(), "PerkPanel0_mc")),
+      PerkPanel1_mc(*GetChildElement(this, GFxValue(), "PerkPanel1_mc")),
+      FeaturedItemVaultboy_mc(GetMemberObjectByPath("VaultBoySafeRectGroup_mc.FeaturedItemVaultboy_mc")),
+      ItemName_tf(*GetChildElement(this, GFxValue(), "ItemName_tf")),
+      LegendaryItemDescription_tf(*GetChildElement(this, GFxValue(), "LegendaryItemDescription_tf")),
+      InventoryBracketBase_mc(*GetChildElement(this, GFxValue(), "InventoryBracketBase_mc")),
+      ModSlotBracketBase_mc(*GetChildElement(this, GFxValue(), "ModSlotBracketBase_mc")),
+      ModBracketBase_mc(*GetChildElement(this, GFxValue(), "ModBracketBase_mc")),
+      ItemCardList_mc(*GetChildElement(this, GFxValue(), "ItemCardList_mc")),
+      CurrentModsBase_mc(*GetChildElement(this, GFxValue(), "CurrentModsBase_mc"))
 {
-    BSGFxShaderFXTarget* sub = &inventoryBase;
-    shaderFXObjects.Add(sub);
+    BSGFxShaderFXTarget* sub = &InventoryBase_mc;
+    ShaderFXObjectsA.Add(sub);
     const float alpha = 1.0f;
-    perkPanel0.EnableShadedBackground(kBackgroundColorStandard, alpha);
-    perkPanel1.EnableShadedBackground(kBackgroundColorStandard, alpha);
-    perkPanelPath.EnableShadedBackground(kBackgroundColorStandard, alpha);
-    shaderFXObjects.Add(&perkPanel0);
-    shaderFXObjects.Add(&perkPanel1);
-    shaderFXObjects.Add(&perkPanelPath);
-    shaderFXObjects.Add(&itemName);
-    shaderFXObjects.Add(&legendaryItemDescription);
-    shaderFXObjects.Add(&inventoryBracketBase);
-    shaderFXObjects.Add(&modSlotBracketBase);
-    shaderFXObjects.Add(&modBracketBase);
-    shaderFXObjects.Add(&itemCardList);
-    shaderFXObjects.Add(&currentModsBase);
-    perkPanelPath.SetMemberBool("visible", false);
+    PerkPanel0_mc.EnableShadedBackground(kBackgroundColorStandard, alpha);
+    PerkPanel1_mc.EnableShadedBackground(kBackgroundColorStandard, alpha);
+    FeaturedItemVaultboy_mc.EnableShadedBackground(kBackgroundColorStandard, alpha);
+    ShaderFXObjectsA.Add(&PerkPanel0_mc);
+    ShaderFXObjectsA.Add(&PerkPanel1_mc);
+    ShaderFXObjectsA.Add(&FeaturedItemVaultboy_mc);
+    ShaderFXObjectsA.Add(&ItemName_tf);
+    ShaderFXObjectsA.Add(&LegendaryItemDescription_tf);
+    ShaderFXObjectsA.Add(&InventoryBracketBase_mc);
+    ShaderFXObjectsA.Add(&ModSlotBracketBase_mc);
+    ShaderFXObjectsA.Add(&ModBracketBase_mc);
+    ShaderFXObjectsA.Add(&ItemCardList_mc);
+    ShaderFXObjectsA.Add(&CurrentModsBase_mc);
+    FeaturedItemVaultboy_mc.SetMemberBool("visible", false);
 }
 }   // namespace ns_ExamineMenu_FXExamineMenu_ctor
 
@@ -8329,34 +8329,34 @@ class Value {
 
     enum ValueType : unsigned { VT_Undefined = 0, VT_String = 6 };
 
-    ObjectInterface* objectInterface;
-    ValueType type;
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
     union {
         void* object;
         const char* string;
-    } data;
-    uint64_t dataAux;
+    } mValue;
+    uint64_t DataAux;
 
-    bool IsManagedValue() const { return (static_cast<unsigned char>(type >> 6) & 1) != 0; }
+    bool IsManagedValue() const { return (static_cast<unsigned char>(Type >> 6) & 1) != 0; }
 
     void ReleaseManagedValue()
     {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
     }
 
 public:
-    explicit Value(const char* text) : objectInterface(nullptr), type(VT_String)
+    explicit Value(const char* text) : pObjectInterface(nullptr), Type(VT_String)
     {
-        data.string = text;
+        mValue.string = text;
     }
 
     ~Value()
     {
         ReleaseManagedValue();
-        type = VT_Undefined;
+        Type = VT_Undefined;
     }
 };
 }
@@ -8377,11 +8377,11 @@ public:
 };
 
 template <class T> class BSTOptional {
-    typename std::aligned_storage<sizeof(T), __alignof(T)>::type storage;
+    typename std::aligned_storage<sizeof(T), __alignof(T)>::type AlignedBuffer;
     bool hasValue;
 
-    T& GetValue() { return *reinterpret_cast<T*>(&storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(&storage); }
+    T& GetValue() { return *reinterpret_cast<T*>(&AlignedBuffer); }
+    const T& GetValue() const { return *reinterpret_cast<const T*>(&AlignedBuffer); }
     bool IsEqual(const T& value) const { return hasValue && value == GetValue(); }
 
 public:
@@ -8390,7 +8390,7 @@ public:
         if (hasValue) {
             GetValue() = value;
         } else {
-            new (&storage) T(value);
+            new (&AlignedBuffer) T(value);
             hasValue = true;
         }
         return *this;
@@ -8411,8 +8411,8 @@ public:
 };
 
 template <class Event> class BSTValueEventSource {
-    BSTOptional<typename Event::ValueType> currentValue;
-    BSSpinLock lock;
+    BSTOptional<typename Event::ValueType> OptionalValue;
+    BSSpinLock DataLock;
 
 public:
     virtual ~BSTValueEventSource();
@@ -8420,8 +8420,8 @@ public:
 
     bool SetValueIfDifferent(const typename Event::ValueType& value)
     {
-        BSAutoLock<BSSpinLock> guard(lock);
-        const bool different = currentValue.SetValueIfDifferent(value);
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        const bool different = OptionalValue.SetValueIfDifferent(value);
         if (different)
             BroadcastEvent();
         return different;
@@ -8434,18 +8434,18 @@ class ExamineMenu {
 public:
     class FXExamineMenu {
         struct FeaturedItemTimer {
-            float remainingSeconds;
-            float initialSeconds;
-            bool active;
+            float TimeRemaining;
+            float CountdownDuration;
+            bool IsActive;
         };
 
         unsigned char menuState[0x378];
         BSGFxObject featuredItemVaultBoy;
         unsigned char examineState[0x540];
-        FeaturedItemTimer waitTimer;
-        FeaturedItemTimer displayTimer;
-        FeaturedItemTimer unloadTimer;
-        BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent> showingFeaturedItemVaultBoy;
+        FeaturedItemTimer VBDelayTimer;
+        FeaturedItemTimer VBDisplayTimer;
+        FeaturedItemTimer VBCooldownTimer;
+        BSTValueEventSource<ShowingFeaturedItemVaultBoyEvent> ShowingFeaturedItemVaultBoy;
 
     public:
         void ShowFeaturedItemVaultBoy(const BSFixedStringCS& swfPath);
@@ -8455,12 +8455,12 @@ public:
 // src: PC_PDB_2019 0x140b22470
 void ExamineMenu::FXExamineMenu::ShowFeaturedItemVaultBoy(const BSFixedStringCS& arSwfName)
 {
-    showingFeaturedItemVaultBoy.SetValueIfDifferent(true);
+    ShowingFeaturedItemVaultBoy.SetValueIfDifferent(true);
 
     const float seconds = iFeaturedItemVaultboyWaitTime.uValue.u * 0.001f;
-    waitTimer.active = true;
-    waitTimer.remainingSeconds = seconds;
-    waitTimer.initialSeconds = seconds;
+    VBDelayTimer.IsActive = true;
+    VBDelayTimer.TimeRemaining = seconds;
+    VBDelayTimer.CountdownDuration = seconds;
 
     featuredItemVaultBoy.InvokeT("SWFLoad", arSwfName.QString());
 }
@@ -8582,7 +8582,7 @@ public:
     void EnableShadedBackground(BackgroundColorTypes type, float alpha);
 
     uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;  // +90
     uint8_t padA8[0x8];
 };
 
@@ -8608,7 +8608,7 @@ namespace ExamineMenu {
             FXExamineSubMenu(const Scaleform::GFx::Value& value);
             BSEventNotifyControl ProcessEvent(const ApplyColorUpdateEvent& event, BSTEventSource<ApplyColorUpdateEvent>* source);
 
-            BSGFxShaderFXTarget brackets;  // +0B0
+            BSGFxShaderFXTarget Bracket_mc;  // +0B0
         };
     };
 }
@@ -8616,10 +8616,10 @@ namespace ExamineMenu {
 // Builds the brackets from the movie's clip and registers them for the shader effects.  src: PC_PDB_2019 0x140b225b0
 ExamineMenu::FXExamineMenu::FXExamineSubMenu::FXExamineSubMenu(const Scaleform::GFx::Value& arFlashObject)
     : BSGFxShaderFXTarget(arFlashObject),
-      brackets(*GetChildElement(this, GFxValue(), "Brackets_mc"))
+      Bracket_mc(*GetChildElement(this, GFxValue(), "Brackets_mc"))
 {
-    brackets.EnableShadedBackground(kBackgroundColorStandard, 1.0f);
-    shaderFXObjects.Add(&brackets);
+    Bracket_mc.EnableShadedBackground(kBackgroundColorStandard, 1.0f);
+    ShaderFXObjectsA.Add(&Bracket_mc);
 }
 }   // namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_ctor
 
@@ -8708,35 +8708,35 @@ struct TextOwner
 	TESFullName text;  // 68
 };
 
-struct TextEntry
+struct BSTTuple_BGSComponent_ptr_unsigned_char
 {
-	TextOwner* owner;  // 00
+	TextOwner* First;  // 00
 };
 
-struct MenuHolder
+struct ExamineMenu
 {
 	uint8_t                    unk00[0x40];
-	Scaleform::GFx::Movie*     movie;  // 40
+	Scaleform::GFx::Movie*     pUIMovie;  // 40
 };
 
 // src: string "text" - visitor that appends one { text } object per entry to a Scaleform array.
 struct TextArrayBuilder
 {
-	uint32_t ExamineMenu_lambda_889f7d8b_operator_call(TextEntry* a_entry);
+	uint32_t ExamineMenu_lambda_889f7d8b_operator_call(BSTTuple_BGSComponent_ptr_unsigned_char* a_entry);
 
-	MenuHolder* menu;   // 00
-	Value*      array;  // 08
+	ExamineMenu* __this;   // 00
+	Value*      entryList;  // 08
 };
 
-uint32_t TextArrayBuilder::ExamineMenu_lambda_889f7d8b_operator_call(TextEntry* atuple)
+uint32_t TextArrayBuilder::ExamineMenu_lambda_889f7d8b_operator_call(BSTTuple_BGSComponent_ptr_unsigned_char* atuple)
 {
 	Value obj;
-	menu->movie->CreateObject(&obj, 0, 0, 0);
+	__this->pUIMovie->CreateObject(&obj, 0, 0, 0);
 	{
-		Value text(atuple->owner->text.GetFullName());
+		Value text(atuple->First->text.GetFullName());
 		obj.SetMember("text", text);
 	}
-	array->PushBack(obj);
+	entryList->PushBack(obj);
 	return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_889f7d8b_operator_call
@@ -8940,7 +8940,7 @@ public:
 	virtual bool ShouldShowModSlot(const BGSKeyword* apKeyword);   // 228
 
 	char pad008[0x438];
-	BSTArray<NodeKeyword> KeywordNodesA;   // 440
+	BSTArray<NodeKeyword> SlotObjects;   // 440
 };
 
 class TaskQueueInterface
@@ -8956,8 +8956,8 @@ extern TaskQueueInterface* TaskQueueInterface_pInstance;
 // The captures of the lambda ExamineMenu runs over an item's keywords.
 struct KeywordNodeClosure
 {
-	ExamineMenu* pMenu;   // 00
-	void* pContext;       // 08
+	ExamineMenu* __this;   // 00
+	void* sortedInsertFunctor;       // 08
 
 	int ExamineMenu_lambda_aaf486ae_operator_call(const BGSKeyword* aKeyword) const;
 };
@@ -8975,13 +8975,13 @@ int KeywordNodeClosure::ExamineMenu_lambda_aaf486ae_operator_call(const BGSKeywo
 			pName = p;
 
 
-	spRoot = pMenu->GetPreviewRoot();
+	spRoot = __this->GetPreviewRoot();
 	if (spRoot && pName && *pName)
 	{
 		char nodeName[260] = "\0";
 		strcpy_s(nodeName, 260, "P-");
 		strcat_s(nodeName, 260, pName);
-		if (pMenu->ShouldShowModSlot(aKeyword))
+		if (__this->ShouldShowModSlot(aKeyword))
 		{
 			BSFixedString kName;
 			NiAVObject* pNode = spRoot->GetObjectByName(*BSFixedString_ctor_char(&kName, nodeName));
@@ -8990,7 +8990,7 @@ int KeywordNodeClosure::ExamineMenu_lambda_aaf486ae_operator_call(const BGSKeywo
 			{
 				if (strlen(aKeyword->GetDisplayName()))
 				{
-					pMenu->KeywordNodesA.InsertSorted<NodeKeywordLess>(NodeKeyword(pNode, aKeyword), pContext);
+					__this->SlotObjects.InsertSorted<NodeKeywordLess>(NodeKeyword(pNode, aKeyword), sortedInsertFunctor);
 				}
 			}
 			else
@@ -9001,7 +9001,7 @@ int KeywordNodeClosure::ExamineMenu_lambda_aaf486ae_operator_call(const BGSKeywo
 				BSFixedString kNewName;
 				NiObjectNET_SetName_2(pNewNode, *BSFixedString_ctor_char(&kNewName, nodeName));
 				BSFixedString_dtor(&kNewName);
-				pMenu->KeywordNodesA.InsertSorted<NodeKeywordLess>(NodeKeyword(pNewNode, aKeyword), pContext);
+				__this->SlotObjects.InsertSorted<NodeKeywordLess>(NodeKeyword(pNewNode, aKeyword), sortedInsertFunctor);
 			}
 		}
 	}
@@ -9026,7 +9026,7 @@ template <class T1, class T2>
 struct BSTTuple
 {
     T1 first;
-    T2 second;
+    T2 Second;
 };
 
 
@@ -9131,9 +9131,9 @@ public:
     virtual bool ShouldShowModSlot(BGSKeyword* apKeyword);   // +0x228
 
     char cPad08[0x40 - 0x08];
-    Scaleform::GFx::Movie* uiMovie;   // 40
+    Scaleform::GFx::Movie* pUIMovie;   // 40
     char cPad48[0x5ed - 0x48];
-    bool bFlag5ed;                    // 5ED
+    bool InspectMode;                    // 5ED
 };
 
 // The outer lambda's second by-reference capture; its type is not known (only its address is passed on).
@@ -9175,34 +9175,34 @@ struct ExamineSlotLambda
 {
     BSContainer::ForEachResult operator()(const BSTTuple<unsigned int, BGSKeyword*>& atuple) const;
 
-    ExamineMenu* pMenu;
-    ExamineModEntry*& rpEntry;
-    Scaleform::GFx::Value& rslotList;
+    ExamineMenu* __this;
+    ExamineModEntry*& pinspectMenuNullModKeyword;
+    Scaleform::GFx::Value& entryList;
 };
 
 // src: PC_PDB_2019 0x140b23180
 BSContainer::ForEachResult ExamineSlotLambda::operator()(const BSTTuple<unsigned int, BGSKeyword*>& atuple) const
 {
     Scaleform::GFx::Value obj;
-    pMenu->uiMovie->Scaleform_GFx_Movie_CreateObject(&obj, 0, 0, 0);
+    __this->pUIMovie->Scaleform_GFx_Movie_CreateObject(&obj, 0, 0, 0);
     bool bnameFound = false;
-    Scaleform::GFx::Value slotName(atuple.second->GetDisplayName());
+    Scaleform::GFx::Value slotName(atuple.Second->GetDisplayName());
     obj.SetMember("slotName", slotName);
     obj.SetMember("enabled", Scaleform::GFx::Value(true));
-    BGSObjectInstanceExtra* pmodextra = pMenu->GetObjectInstanceExtra();
+    BGSObjectInstanceExtra* pmodextra = __this->GetObjectInstanceExtra();
     if (pmodextra)
     {
-        ExamineSlotModLambda kModFunc = { atuple, rpEntry, pMenu, obj, rslotList, bnameFound };
+        ExamineSlotModLambda kModFunc = { atuple, pinspectMenuNullModKeyword, __this, obj, entryList, bnameFound };
         bool bStop = false;
         ExamineSlotModWrapper kWrapper = { bStop, kModFunc };
         lambda_a687f2d4cab31158512ee36627f26c91 kFunc = { kWrapper };
         pmodextra->ForEachModIndexData(kFunc);
     }
-    if (!pMenu->bFlag5ed && !bnameFound && atuple.second->GetDisplayName() && strlen(atuple.second->GetDisplayName()))
+    if (!__this->InspectMode && !bnameFound && atuple.Second->GetDisplayName() && strlen(atuple.Second->GetDisplayName()))
     {
-        obj.SetMember("filterFlag", Scaleform::GFx::Value(pMenu->ShouldShowModSlot(atuple.second) ? 1 : 2));
-        obj.SetMember("text", Scaleform::GFx::Value(atuple.second->GetDisplayName()));
-        rslotList.PushBack(obj);
+        obj.SetMember("filterFlag", Scaleform::GFx::Value(__this->ShouldShowModSlot(atuple.Second) ? 1 : 2));
+        obj.SetMember("text", Scaleform::GFx::Value(atuple.Second->GetDisplayName()));
+        entryList.PushBack(obj);
     }
     return BSContainer::kContinue;
 }
@@ -9222,22 +9222,22 @@ void Scaleform_GFx_Value_ObjectInterface_PushBack(MovieInterface*, void*, const 
 
 struct Value
 {
-    MovieInterface* objectInterface;
+    MovieInterface* pObjectInterface;
     enum Type { Undefined, Boolean = 2, UInt = 4, String = 6, Display = 10, Mask = 0x8f } type;
-    union { uint32_t integer; void* object; bool boolean; const char* text; } data;
-    void* movieState;
+    union { uint32_t integer; void* object; bool boolean; const char* text; } mValue;
+    void* DataAux;
 
-    Value() : objectInterface(0), type(Undefined) {}
-    explicit Value(bool v) : objectInterface(0), type(Boolean) { data.boolean = v; }
-    explicit Value(uint32_t v) : objectInterface(0), type(UInt) { data.integer = v; }
-    explicit Value(const char* v) : objectInterface(0), type(String) { data.text = v; }
+    Value() : pObjectInterface(0), type(Undefined) {}
+    explicit Value(bool v) : pObjectInterface(0), type(Boolean) { mValue.boolean = v; }
+    explicit Value(uint32_t v) : pObjectInterface(0), type(UInt) { mValue.integer = v; }
+    explicit Value(const char* v) : pObjectInterface(0), type(String) { mValue.text = v; }
     ~Value() { Clear(); }
     void Clear()
     {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0)
         {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
-            objectInterface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
+            pObjectInterface = 0;
         }
         type = Undefined;
     }
@@ -9245,14 +9245,14 @@ struct Value
     {
         Clear();
         type = Boolean;
-        data.boolean = v;
+        mValue.boolean = v;
     }
-    bool GetBool() const { return data.boolean; }
+    bool GetBool() const { return mValue.boolean; }
     void Set(const char* name, const Value& value)
     {
-        Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, (type & Mask) == Display);
+        Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.object, name, &value, (type & Mask) == Display);
     }
-    void PushBack(const Value& value) { Scaleform_GFx_Value_ObjectInterface_PushBack(objectInterface, data.object, &value); }
+    void PushBack(const Value& value) { Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, mValue.object, &value); }
 };
 
 struct MovieView;
@@ -9262,21 +9262,21 @@ void UIUtils_CreateManagedString(MovieView* movie, Value* out, const char* text)
 
 
 
-class BSString
+class BSStringT_char_1
 {
 public:
-    BSString() : data(0), size(0), capacity(0) {}
-    ~BSString();
-    const char* c_str() const { return data ? data : ""; }
-    char* data;
-    uint16_t size;
-    uint16_t capacity;
+    BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
+    ~BSStringT_char_1();
+    const char* c_str() const { return pString ? pString : ""; }
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 class TESDescription
 {
 public:
-    void Get(BSString* out, TESForm* owner);
+    void Get(BSStringT_char_1* out, TESForm* owner);
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -9290,12 +9290,12 @@ inline void HeapFree(void* block)
     MemoryManager_Instance_cbuffer.Deallocate(block, false);
 }
 
-inline BSString::~BSString()
+inline BSStringT_char_1::~BSStringT_char_1()
 {
-    if (data)
+    if (pString)
     {
-        HeapFree(data);
-        data = 0;
+        HeapFree(pString);
+        pString = 0;
     }
 }
 
@@ -9349,10 +9349,10 @@ struct BGSConstructibleObject
 struct ModChoiceData
 {
     BGSPerk* perk;
-    BGSConstructibleObject* link;
-    void* owner;
+    BGSConstructibleObject* pRecipe;
+    void* pRequiredItems;
     uint8_t pad18[0x30 - 0x18];
-    uint8_t rank;
+    uint8_t cRank;
 };
 
 bool BGSConstructibleObject_ListHasRequiredItems(void* owner, void* list, void* a, void* b);
@@ -9408,7 +9408,7 @@ struct BGSInventoryList
 struct TESObjectREFR
 {
     uint8_t pad00[0xF8];
-    BGSInventoryList* rankList;
+    BGSInventoryList* pInventoryList;
 };
 
 class ExamineMenu
@@ -9420,7 +9420,7 @@ public:
     uint8_t pad48[0xE0 - 0x48];
     TESObjectREFR* spSharedContainerRef;
     uint8_t padE8[0x250 - 0xE8];
-    uint8_t requirementList[8];
+    uint8_t OptimizedAutoBuildInv_mLock[8];
 
     // slot 64
     const char* GetRankText(uint8_t rank) { return ((const char*(*)(ExamineMenu*, uint8_t))((void**)vtable)[64])(this, rank); }
@@ -9444,10 +9444,10 @@ struct PerkListBuilder;
 // Context for the rank visitor.
 struct RankVisitor
 {
-    ModChoiceData* entry;
-    PerkListBuilder* builder;
-    Value* object;
-    bool* found;
+    ModChoiceData* apObj;
+    PerkListBuilder* __this;
+    Value* tmpObj;
+    bool* looseModFound;
 };
 int ExamineMenu_lambda_9bab4bf8_operator_call(RankVisitor* visitor, RankElement* element);
 
@@ -9460,25 +9460,25 @@ void* BGSInventoryItem_GetScratchItem();
 
 struct RankSourceArg
 {
-    void* key;
-    RankVisitor* visitor;
+    void* ritem;
+    RankVisitor* arFunctor;
 };
 
 // Context for the follow-up visitor.
 struct LinkVisitor
 {
-    BGSPerk** perk;
-    uint8_t* rank;
-    ModChoiceData* entry;
-    int32_t* selectIndex;
-    int32_t* count;
-    void* extra;
+    BGSPerk** pmod;
+    uint8_t* crank;
+    ModChoiceData* apObj;
+    int32_t* iselectedIndex;
+    int32_t* iindex;
+    void* modFound;
 };
 
 struct LinkVisitorArg
 {
-    bool* done;
-    LinkVisitor* visitor;
+    bool* abIgnoreCollections;
+    LinkVisitor* arFunctor;
 };
 
 struct LinkSource
@@ -9506,7 +9506,7 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
     Scaleform_GFx_Movie_CreateObject(menu->pUIMovie, &tmpObj, 0, 0, 0);
     nullMod.SetBoolean(pmod->keywords.BGSTypedKeywordValueArray_4_HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->nullModKeyword));
     tmpObj.Set("nullMod", nullMod);
-    uint8_t rank = entry->rank;
+    uint8_t rank = entry->cRank;
     char ptemp[260];
     memset(ptemp, 0, sizeof(ptemp));
     if (rank > 1 && !nullMod.GetBool())
@@ -9527,11 +9527,11 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
     bool looseModFound = false;
     {
     RankVisitor visitor;
-    visitor.entry = entry;
-    visitor.builder = this;
-    visitor.object = &tmpObj;
-    visitor.found = &looseModFound;
-    BGSInventoryList* rankList = menu->spSharedContainerRef->rankList;
+    visitor.apObj = entry;
+    visitor.__this = this;
+    visitor.tmpObj = &tmpObj;
+    visitor.looseModFound = &looseModFound;
+    BGSInventoryList* rankList = menu->spSharedContainerRef->pInventoryList;
     if (rankList)
     {
         RankLockGuard guard(&rankList->RWLock);
@@ -9548,8 +9548,8 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
         if (source)
         {
             RankSourceArg arg;
-            arg.key = BGSInventoryItem_GetScratchItem();
-            arg.visitor = &visitor;
+            arg.ritem = BGSInventoryItem_GetScratchItem();
+            arg.arFunctor = &visitor;
             source->TESContainer_ForEachContainerObject_lambda_17bbcc4d(&arg);
         }
     }
@@ -9558,16 +9558,16 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
         Value rankValue((uint32_t)rank);
         tmpObj.Set("rank", rankValue);
     }
-    BSString modDescription;
+    BSStringT_char_1 modDescription;
     pmod->description.Get(&modDescription, 0);
     {
         Value descriptionValue(modDescription.c_str());
         tmpObj.Set("description", descriptionValue);
     }
     menu->Refresh();
-    bool hasRequired = (BGSConstructibleObject_ListHasRequiredItems(entry->owner, menu->requirementList, 0, 0)
-        && (!entry->link || !entry->link->Conditions
-            || ((ConditionList*)&entry->link->Conditions)->TESCondition_IsTrue_TESObjectREFR(pPlayer_2, pPlayer_2)))
+    bool hasRequired = (BGSConstructibleObject_ListHasRequiredItems(entry->pRequiredItems, menu->OptimizedAutoBuildInv_mLock, 0, 0)
+        && (!entry->pRecipe || !entry->pRecipe->Conditions
+            || ((ConditionList*)&entry->pRecipe->Conditions)->TESCondition_IsTrue_TESObjectREFR(pPlayer_2, pPlayer_2)))
         || looseModFound;
     {
         Value hasRequiredValue(hasRequired);
@@ -9577,27 +9577,27 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
     nsUIUtils_pModdedObject = 0;
     nsUIUtils_pModdedInstanceData = 0;
     Value tmpVal;
-    tmpVal.SetBoolean(search->FavoritesManager_IsModFavorite(entry->link));
+    tmpVal.SetBoolean(search->FavoritesManager_IsModFavorite(entry->pRecipe));
     tmpObj.Set("modTaggedForSearch", tmpVal);
     Value tmpArray;
     Scaleform_GFx_Movie_CreateArray(menu->pUIMovie, &tmpArray);
-    if (entry->link)
+    if (entry->pRecipe)
         ExamineMenu_FillPerkArrayForRecipe(menu, entry, &tmpArray);
     tmpObj.Set("perkData", tmpArray);
     list->PushBack(tmpObj);
     if (*source && *selectIndex == -1)
     {
         LinkVisitor linkVisitor;
-        linkVisitor.perk = &pmod;
-        linkVisitor.rank = &rank;
-        linkVisitor.entry = entry;
-        linkVisitor.selectIndex = selectIndex;
-        linkVisitor.count = count;
-        linkVisitor.extra = extra;
+        linkVisitor.pmod = &pmod;
+        linkVisitor.crank = &rank;
+        linkVisitor.apObj = entry;
+        linkVisitor.iselectedIndex = selectIndex;
+        linkVisitor.iindex = count;
+        linkVisitor.modFound = extra;
         bool done = false;
         LinkVisitorArg arg;
-        arg.done = &done;
-        arg.visitor = &linkVisitor;
+        arg.abIgnoreCollections = &done;
+        arg.arFunctor = &linkVisitor;
         (*source)->BGSObjectInstanceExtra_ForEachMod_lambda_c310b87b(&arg);
     }
     ++*count;
@@ -9608,7 +9608,7 @@ int PerkListBuilder::ExamineMenu_lambda_fe293f0f_operator_call(ModChoiceData* en
 // @f4 0x140b24630  game/interface/menus/ExamineMenu.cpp:2563
 namespace ns_ExamineMenu_lambda_b7609155_operator_call {
 // src: symbol map
-class BSString;
+class BSStringT_char_1;
 // src: RTTI
 class TESForm;
 struct MovieValue;
@@ -9679,33 +9679,33 @@ void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 void MemoryManager_Deallocate(uint64_t* manager, OwnedObject* block, int aligned);
 
 // src: symbol map
-class BSString
+class BSStringT_char_1
 {
 public:
-    BSString() : text(0), lengths(0) {}
-    ~BSString()
+    BSStringT_char_1() : pString(0), lengths(0) {}
+    ~BSStringT_char_1()
     {
-        char* block = text;
+        char* block = pString;
         if (block)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reinterpret_cast<OwnedObject*>(block), 0);
-            text = 0;
+            pString = 0;
         }
     }
 
-    char* text;                      // 0x00
+    char* pString;                      // 0x00
     uint32_t lengths;                // 0x08
 };
 
-static inline const char* TextOrEmpty(const BSString& s) { return s.text ? s.text : ""; }
+static inline const char* TextOrEmpty(const BSStringT_char_1& s) { return s.pString ? s.pString : ""; }
 
 // src: RTTI TESDescription
 class TESDescription
 {
 public:
-    void Get(BSString* text, TESForm* owner);
+    void Get(BSStringT_char_1* text, TESForm* owner);
 };
 
 struct NamedPart
@@ -9741,17 +9741,17 @@ struct TESObjectMISC
     uint8_t cFormType;                // 0x1a
 };
 
-struct ExtraNode
+struct BGSInventoryItem_Stack
 {
     uint8_t field00[0x10];
-    ExtraNode* next;       // 0x10
-    void* data;                      // 0x18
+    BGSInventoryItem_Stack* spNextStack;       // 0x10
+    void* spExtra;                      // 0x18
 };
 
-struct InventoryEntry
+struct BGSInventoryItem
 {
-    TESObjectMISC* form;   // 0x00
-    ExtraNode* extra;      // 0x08
+    TESObjectMISC* pObject;   // 0x00
+    BGSInventoryItem_Stack* spStackData;      // 0x08
 };
 
 struct AttachSlot
@@ -9861,18 +9861,18 @@ struct SelectVisitor
 
 struct AddLooseMod
 {
-    ExamineMenu* menu;         // 0x00
-    ModValue* list;        // 0x08
-    void** selection;                // 0x10
-    uint32_t* index;                 // 0x18
-    void* field20;
-    void* field28;
+    ExamineMenu* __this;         // 0x00
+    ModValue* entryList;        // 0x08
+    void** pmodextra;                // 0x10
+    uint32_t* iselectedIndex;                 // 0x18
+    void* iindex;
+    void* modFound;
 };
 
 Mod* TESObjectMISC_GetDefaultMod(TESObjectMISC* form);
 void* BGSKeyword_GetTypedKeywordByIndex(uint32_t kind, uint16_t attachPoint);
 bool BGSMod_Attachment_Mod_CanBeUsedOnForm(Mod* mod, void* instance, void* item);
-int Find_lambda_18a51ba4(uint8_t* known, InventoryEntry* entry, uint32_t start, AddLooseMod** context);
+int Find_lambda_18a51ba4(uint8_t* known, BGSInventoryItem* entry, uint32_t start, AddLooseMod** context);
 void Scaleform_GFx_Movie_CreateObject(void* view, ModValue* value, void* first, void* second, uint32_t count);
 uint8_t* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 bool BGSTypedKeywordValueArray_4_HasKeyword(uint8_t* requirements, void* player);
@@ -9881,42 +9881,42 @@ int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 void UIUtils_CreateManagedString(void* view, ModValue* value, const char* text);
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1107c60e(void*,void*);
 
-static inline int FindKnownMod(AddLooseMod* context, InventoryEntry* entry)
+static inline int FindKnownMod(AddLooseMod* context, BGSInventoryItem* entry)
 {
-    uint8_t* known = context->menu->KnownMods();
+    uint8_t* known = context->__this->KnownMods();
     AddLooseMod* self = context;
     return Find_lambda_18a51ba4(known, entry, 0, &self);
 }
 
 // Adds a loose weapon or armor mod from the inventory to the menu's list.
-int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEntry* entry)
+int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, BGSInventoryItem* entry)
 {
-    TESObjectMISC* form = entry->form;
+    TESObjectMISC* form = entry->pObject;
     if (form && form->cFormType == MISC_ID && (static_cast<uint8_t>(form->iFormFlags >> 7) & 1))
     {
         Mod* pmod = TESObjectMISC_GetDefaultMod(form);
-        void* slotPoint = context->menu->Slots()[context->menu->SlotIndex()].point;
+        void* slotPoint = context->__this->Slots()[context->__this->SlotIndex()].point;
         if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, pmod->AttachPoint()) == slotPoint)
         {
-            if (BGSMod_Attachment_Mod_CanBeUsedOnForm(pmod, context->menu->GetCurrentObj(), context->menu->GetItemExtraDataList()))
+            if (BGSMod_Attachment_Mod_CanBeUsedOnForm(pmod, context->__this->GetCurrentObj(), context->__this->GetItemExtraDataList()))
             {
                 if (FindKnownMod(context, entry) == -1)
                 {
                     ModValue tmpObj;
                     ModValue nullMod;
-                    Scaleform_GFx_Movie_CreateObject(context->menu->View(), &tmpObj, 0, 0, 0);
+                    Scaleform_GFx_Movie_CreateObject(context->__this->View(), &tmpObj, 0, 0, 0);
                     void* player = *reinterpret_cast<void**>(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() + 0xb18);
                     nullMod.SetBoolean(BGSTypedKeywordValueArray_4_HasKeyword(pmod->Requirements(), player));
                     tmpObj.SetMember("nullMod", nullMod);
 
                     uint32_t rank = 0;
-                    ExtraNode* node = entry->extra;
+                    BGSInventoryItem_Stack* node = entry->spStackData;
                     do
                     {
                         if (!node)
                             break;
-                        rank = ExtraDataList_GetModRank(node->data);
-                        node = node->next;
+                        rank = ExtraDataList_GetModRank(node->spExtra);
+                        node = node->spNextStack;
                     } while (!rank);
 
                     char ptemp[260];
@@ -9924,7 +9924,7 @@ int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEnt
                     if (rank > 1 && !nullMod.boolean)
                     {
                         Mod* named = pmod;
-                        const char* rankName = context->menu->GetRankSuffix(rank);
+                        const char* rankName = context->__this->GetRankSuffix(rank);
                         BSsprintf_char_uint64(ptemp, sizeof(ptemp), "%s %s", named->NamePart()->GetFullName(), rankName);
                     }
                     else
@@ -9933,25 +9933,25 @@ int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEnt
                     }
 
                     ModValue str;
-                    UIUtils_CreateManagedString(context->menu->View(), &str, ptemp);
+                    UIUtils_CreateManagedString(context->__this->View(), &str, ptemp);
                     tmpObj.SetMember("text", str);
                     tmpObj.SetMember("hasLooseMod", ModValue(true));
                     tmpObj.SetMember("looseModRank", ModValue(rank));
                     tmpObj.SetMember("rank", ModValue(rank));
 
-                    BSString modDescription;
+                    BSStringT_char_1 modDescription;
                     pmod->Description()->Get(&modDescription, 0);
                     tmpObj.SetMember("description", ModValue(TextOrEmpty(modDescription)));
                     tmpObj.SetMember("hasRequired", ModValue(true));
 
                     uint8_t rankByte = static_cast<uint8_t>(rank);
-                    if (context->menu->AddLooseModToModChoiceArray(pmod, rankByte))
-                        context->list->PushBack(tmpObj);
+                    if (context->__this->AddLooseModToModChoiceArray(pmod, rankByte))
+                        context->entryList->PushBack(tmpObj);
 
-                    void* selection = *context->selection;
-                    if (selection && *context->index == static_cast<uint32_t>(-1))
+                    void* selection = *context->pmodextra;
+                    if (selection && *context->iselectedIndex == static_cast<uint32_t>(-1))
                     {
-                        SelectContext selectContext = { &pmod, &rankByte, context->index, context->field20, context->field28 };
+                        SelectContext selectContext = { &pmod, &rankByte, context->iselectedIndex, context->iindex, context->modFound };
                         bool found = false;
                         SelectResult result = { &found, &selectContext };
                         SelectVisitor visitor = { &result };
@@ -10261,7 +10261,7 @@ namespace
 // call operator is declared only: it runs only inside the declared-only ForEachContainerObject instance below.
 struct MiscItemContainerVisit
 {
-    BGSInventoryItem& rScratchItem;
+    BGSInventoryItem& ritem;
     const MiscItemFinder& arFunctor;
 
     BSContainer::ForEachResult operator()(ContainerObject* apContObj) const;
@@ -10457,53 +10457,53 @@ struct ExtraDataList {
     char pHead[0x08];
     BaseExtraList list;
     char unk18[0x08];
-    BSReadWriteLock lock;
+    BSReadWriteLock ExtraRWLock;
 };
 
 namespace InventoryInterface {
     class Handle {
     public:
-        unsigned int id;
+        unsigned int uiID;
         Handle& operator=(const unsigned int& rhs);
     };
 }
 
-struct TargetObj {
+struct ExamineMenu {
     char pHead[0x3f0];
-    InventoryInterface::Handle handle;
-    unsigned int unk3f4;
+    InventoryInterface::Handle hModItem;
+    unsigned int ModStack;
 };
 
-struct ArgObj {
+struct BGSInventoryItem_Stack {
     char pHead[0x18];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtra;
 };
 
 struct ExamineFunctor {
-    BSExtraData** ppData;
-    TargetObj* pTarget;
-    unsigned int* pNewHandle;
-    unsigned int* pCounter;
+    BSExtraData** pextra;
+    ExamineMenu* __this;
+    unsigned int* rcurrEntry;
+    unsigned int* stackID;
 
-    int operator()(const ArgObj& arg) const;
+    int operator()(const BGSInventoryItem_Stack& arg) const;
 };
 
-int ExamineFunctor::operator()(const ArgObj& arg) const {
+int ExamineFunctor::operator()(const BGSInventoryItem_Stack& arg) const {
     int result = 1;
-    ExtraDataList* pextraData = arg.extraList;
+    ExtraDataList* pextraData = arg.spExtra;
     if (pextraData) {
         BSExtraData* data;
         {
-            BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(pextraData->lock);
+            BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(pextraData->ExtraRWLock);
             data = pextraData->list.GetExtraData(0x35);
         }
-        if (data && *ppData && !(*ppData)->Compare(data)) {
-            pTarget->handle = *pNewHandle;
-            pTarget->unk3f4 = *pCounter;
+        if (data && *pextra && !(*pextra)->Compare(data)) {
+            __this->hModItem = *rcurrEntry;
+            __this->ModStack = *stackID;
             result = 0;
         }
     }
-    ++(*pCounter);
+    ++(*stackID);
     return result;
 }
 }   // namespace ns_ExamineMenu_lambda_10867f62_operator_call
@@ -11211,18 +11211,18 @@ public:
 
 // Adds up how many of one form the inventory holds.
 struct CountFormFunctor {
-    TESForm** form;
-    unsigned int* total;
+    TESForm** apForm;
+    unsigned int* uitotal;
 };
 
 struct ContainerItemFunctor {
-    BGSInventoryItem* scratchItem;
-    CountFormFunctor* functor;
+    BGSInventoryItem* ritem;
+    CountFormFunctor* arFunctor;
 };
 
 class BGSInventoryList {
 public:
-    uint64_t unk00;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
@@ -11235,7 +11235,7 @@ public:
     uint64_t unk50;
     BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> dataA;
     uint64_t unk70;
-    mutable BSReadWriteLock rwLock;
+    mutable BSReadWriteLock RWLock;
 };
 
 class TESObjectREFR {
@@ -11252,7 +11252,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -11298,7 +11298,7 @@ public:
     uint64_t unk28;
     uint64_t MenuObj_mValue;
     uint64_t MenuObj_DataAux;
-    Scaleform::GFx::Movie* pMovie;
+    Scaleform::GFx::Movie* pUIMovie;
     uint64_t CustomRendererName_pData;
     uint64_t MenuName_pData;
     uint64_t unk58;
@@ -11315,10 +11315,10 @@ public:
     uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkB8;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t CachedQuadsLock;
     uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkD8;
-    TESObjectREFR* pContainerRef;
+    TESObjectREFR* spSharedContainerRef;
     uint64_t spWorkbenchContainerRef_m_pObject;
     uint64_t SharedContainersA_pBuffer;
     uint64_t unkF8;
@@ -11344,7 +11344,7 @@ public:
     uint64_t unk198;
     uint64_t unk1A0;
     uint64_t unk1A8;
-    uint64_t unk1B0;
+    uint64_t _3DModelManager_PreviousInput;
     uint64_t _3DModelManager_spLoadTask_m_pObject;
     uint64_t _3DModelManager_pTempRef;
     uint64_t _3DModelManager_spOriginalExtra_pPtr;
@@ -11364,7 +11364,7 @@ public:
     uint64_t unk238;
     uint64_t unk240;
     uint64_t unk248;
-    uint64_t unk250;
+    uint64_t OptimizedAutoBuildInv_mLock;
     uint64_t OptimizedAutoBuildInv_pSinksA_pBuffer;
     uint64_t unk260;
     uint64_t unk268;
@@ -11379,9 +11379,9 @@ public:
     uint64_t unk2B0;
     uint64_t unk2B8;
     uint64_t unk2C0;
-    uint64_t unk2C8;
+    uint64_t OptimizedAutoBuildInv_RWLock;
     BSTArray<ModChoiceData, BSTArrayHeapAllocator> ModChoiceArray;
-    uint32_t uiCurrentModChoice;
+    uint32_t uiModChoiceIndex;
 };
 
 // A value that clears itself when it goes out of scope.
@@ -11395,17 +11395,17 @@ class RequiredComponentFunctor {
 public:
     int ExamineMenu_lambda_9c81b566_operator_call(TESForm* apForm, unsigned int auiCount);
 
-    ExamineMenu* menu;
+    ExamineMenu* __this;
     const BSScrapArray<BSTTuple<TESBoundObject*, unsigned int>>* items;
-    unsigned int* satisfiedCount;
-    Scaleform::GFx::Value* components;
-    bool* hasComponents;
+    unsigned int* SatisfiedComponentsCount;
+    Scaleform::GFx::Value* tmpArray;
+    bool* bitemHasRequirements;
 };
 
 int RequiredComponentFunctor::ExamineMenu_lambda_9c81b566_operator_call(TESForm* apForm, unsigned int auiCount)
 {
     Scaleform::GFx::Value itemInfo;
-    Scaleform_GFx_Movie_CreateObject(menu->pMovie, &itemInfo, 0, 0, 0);
+    Scaleform_GFx_Movie_CreateObject(__this->pUIMovie, &itemInfo, 0, 0, 0);
 
     ScopedValue name;
     ScopedValue requiredCount;
@@ -11418,16 +11418,16 @@ int RequiredComponentFunctor::ExamineMenu_lambda_9c81b566_operator_call(TESForm*
         itemInfo.SetMember("requiredCount", requiredCount);
         itemInfo.SetMember("taggedForSearch", BSTSingletonSDMBase_pinstanceS_FavoritesManager->IsComponentFavorite(reinterpret_cast<TESBoundObject*>(apForm)));
 
-        unsigned int index = BGSTypedFormValuePair::FindIndexForForm(apForm, menu->ModChoiceArray[menu->uiCurrentModChoice].pRequiredItems);
+        unsigned int index = BGSTypedFormValuePair::FindIndexForForm(apForm, __this->ModChoiceArray[__this->uiModChoiceIndex].pRequiredItems);
         unsigned int uiunaccountedFor = 0;
-        BGSConstructibleObject::RequiredItemArrayHasItem(menu->ModChoiceArray[menu->uiCurrentModChoice].pRequiredItems, index, items, &uiunaccountedFor);
+        BGSConstructibleObject::RequiredItemArrayHasItem(__this->ModChoiceArray[__this->uiModChoiceIndex].pRequiredItems, index, items, &uiunaccountedFor);
 
         unsigned int uitotal = 0;
         CountFormFunctor functor = { &apForm, &uitotal };
-        TESObjectREFR* ref = menu->pContainerRef;
+        TESObjectREFR* ref = __this->spSharedContainerRef;
         BGSInventoryList* inventory = ref->pInventoryList;
         if (inventory) {
-            BSAutoReadLock lock(inventory->rwLock);
+            BSAutoReadLock lock(inventory->RWLock);
             BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_5fbeff62(&inventory->dataA, functor);
         } else {
             TESContainer* container = TESObjectREFR_HasContainer(ref);
@@ -11440,10 +11440,10 @@ int RequiredComponentFunctor::ExamineMenu_lambda_9c81b566_operator_call(TESForm*
         accountedFor.SetUInt(uitotal);
         itemInfo.SetMember("accountedFor", accountedFor);
         if (requiredCount == accountedFor)
-            ++*satisfiedCount;
-        components->PushBack(itemInfo);
+            ++*SatisfiedComponentsCount;
+        tmpArray->PushBack(itemInfo);
     }
-    *hasComponents = true;
+    *bitemHasRequirements = true;
     return BSContainer::Continue;
 }
 }   // namespace ns_ExamineMenu_lambda_9c81b566_operator_call
@@ -11564,13 +11564,13 @@ class BGSInventoryInterface;
 
 class BGSInventoryItem {
 public:
-  TESForm *object;
+  TESForm *pObject;
 };
 
 
 struct BGSTypedKeywordValueArray {
-  void *array;
-  uint32_t size;
+  void *pArray;
+  uint32_t uiSize;
 };
 
 class BGSAttachParentArray : public BaseFormComponent {
@@ -11586,22 +11586,22 @@ extern BaseFormComponent *TESForm_GetFormComponent_2(TESForm *self,
                                         unsigned int auiComponentType);
 extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
-struct StackIDArray {
+struct BSTSmallArray_unsigned_short_4 {
   uint32_t capacity;
   uint32_t pad;
   union {
     uint16_t *heap;
     uint16_t local[4];
   };
-  uint32_t size;
+  uint32_t iSize;
 
   uint16_t *data() { return (capacity & 0x80000000) ? local : heap; }
   uint16_t &operator[](uint32_t i) { return data()[i]; }
 };
 
-struct InventoryEntry {
-  uint32_t handleID;
-  StackIDArray stackIDs;
+struct InventoryUserUIInterfaceEntry {
+  uint32_t hInvHandle;
+  BSTSmallArray_unsigned_short_4 usStackIndexA;
 };
 
 class ExamineMenu {
@@ -11662,85 +11662,85 @@ public:
   virtual void GetIsValidInventoryItem();
   virtual void GetMenuName();
   virtual void OnSwitchBaseItem();
-  virtual void PopulateInventoryItemObj(const uint32_t &index, const InventoryEntry &entry,
+  virtual void PopulateInventoryItemObj(const uint32_t &index, const InventoryUserUIInterfaceEntry &entry,
                             Value &out);
   uint8_t unk08[0x18];
-  Value itemNameObj;
-  Scaleform::GFx::Movie *movie;
+  Value MenuObj;
+  Scaleform::GFx::Movie *pUIMovie;
   uint8_t unk48[0x3a8];
-  uint32_t curHandleID;
-  uint32_t curStackID;
+  uint32_t hModItem;
+  uint32_t ModStack;
   uint8_t unk3f8[0x90];
-  Value selectedObj;
+  Value ItemList;
   uint8_t unk4a8[0x145];
-  bool flagX;
+  bool InspectMode;
 };
 
 struct SlotVisitor {
-  bool *shown;
-  BGSInventoryItem **item;
-  const InventoryEntry *entry;
-  void *ref;
+  bool *shouldShowASlot;
+  BGSInventoryItem **apItem;
+  const InventoryUserUIInterfaceEntry *arEntry;
+  void *containerToEvalA;
 };
 extern void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_62d768cb(BGSTypedKeywordValueArray *array, SlotVisitor *visitor);
 
 struct EntryLambda {
-  ExamineMenu *menu;
-  int32_t &selectedIndex;
-  int32_t &counter;
-  Value &entryObj;
-  uint32_t &listIndex;
-  void *ref;
-  Value &list;
-  int operator()(const InventoryEntry &arEntry) const;
+  ExamineMenu *__this;
+  int32_t &iselectedIndex;
+  int32_t &icount;
+  Value &newItemObj;
+  uint32_t &hplayerRef;
+  void *containerToEvalA;
+  Value &itemListArray;
+  int operator()(const InventoryUserUIInterfaceEntry &arEntry) const;
 };
 
 // src: PC_PDB_2019 0x140b26e90
-int EntryLambda::operator()(const InventoryEntry &arEntry) const {
-  const BGSInventoryItem *apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.handleID);
+int EntryLambda::operator()(const InventoryUserUIInterfaceEntry &arEntry) const {
+  const BGSInventoryItem *apItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.hInvHandle);
   if (apItem) {
-    InventoryEntry &e = const_cast<InventoryEntry &>(arEntry);
-    if (arEntry.handleID == menu->curHandleID) {
+    InventoryUserUIInterfaceEntry &e = const_cast<InventoryUserUIInterfaceEntry &>(arEntry);
+    if (arEntry.hInvHandle == __this->hModItem) {
       int32_t idx = -1;
-      for (uint32_t i = 0; i < e.stackIDs.size && idx == -1; ++i) {
-        if (e.stackIDs[i] == menu->curStackID)
+      for (uint32_t i = 0; i < e.usStackIndexA.iSize && idx == -1; ++i) {
+        if (e.usStackIndexA[i] == __this->ModStack)
           idx = i;
       }
       if (idx != -1) {
-        selectedIndex = counter;
-        menu->selectedObj.SetMember("selectedIndex", Value(selectedIndex));
-        Value name(BGSInventoryItem_GetDisplayFullName_uint(apItem, e.stackIDs[0]));
-        menu->itemNameObj.SetMember("itemName", name);
+        iselectedIndex = icount;
+        __this->ItemList.SetMember("selectedIndex", Value(iselectedIndex));
+        Value name(BGSInventoryItem_GetDisplayFullName_uint(apItem, e.usStackIndexA[0]));
+        __this->MenuObj.SetMember("itemName", name);
       }
     }
-    Scaleform::GFx::Scaleform_GFx_Movie_CreateObject(menu->movie, &entryObj, 0, 0, 0);
+    Scaleform::GFx::Scaleform_GFx_Movie_CreateObject(__this->pUIMovie, &newItemObj, 0, 0, 0);
     {
-      uint32_t id = listIndex;
-      menu->PopulateInventoryItemObj(id, arEntry, entryObj);
+      uint32_t id = hplayerRef;
+      __this->PopulateInventoryItemObj(id, arEntry, newItemObj);
     }
-    entryObj.SetMember("enabled", Value(true));
-    TESForm *form = apItem->object;
+    newItemObj.SetMember("enabled", Value(true));
+    TESForm *form = apItem->pObject;
     BGSAttachParentArray *comp =
         static_cast<BGSAttachParentArray *>(TESForm_GetFormComponent_2(form, 'APPA'));
-    bool hideItem = !comp || comp->parents.size == 0;
+    bool hideItem = !comp || comp->parents.uiSize == 0;
     if (comp && !hideItem) {
       bool shown = false;
       SlotVisitor visitor = {&shown, const_cast<BGSInventoryItem **>(&apItem),
-                             &arEntry, ref};
+                             &arEntry, containerToEvalA};
       BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_62d768cb(&comp->parents, &visitor);
       hideItem = !shown;
     }
-    if (!menu->flagX && hideItem)
-      entryObj.SetMember("filterFlag", Value(0));
-    if (menu->flagX) {
+    if (!__this->InspectMode && hideItem)
+      newItemObj.SetMember("filterFlag", Value(0));
+    if (__this->InspectMode) {
       Value filterFlagVal(0);
-      entryObj.GetMember("filterFlag", &filterFlagVal);
+      newItemObj.GetMember("filterFlag", &filterFlagVal);
       filterFlagVal = Value(filterFlagVal.GetInt() & ~1);
-      entryObj.SetMember("filterFlag", filterFlagVal);
+      newItemObj.SetMember("filterFlag", filterFlagVal);
     }
-    list.PushBack(entryObj);
+    itemListArray.PushBack(newItemObj);
   }
-  ++counter;
+  ++icount;
   return 1;
 }
 }   // namespace ns_ExamineMenu_lambda_543015b2_operator_call
@@ -11832,10 +11832,10 @@ public:
 class BGSInventoryList {
 public:
     uint64_t aEventSourceState[11];
-    BSTArray<BGSInventoryItem> kData;
+    BSTArray<BGSInventoryItem> DataA;
     float fCachedWeight;
-    uint32_t uiCachedFlags;
-    BSReadWriteLock rwLock;
+    uint32_t hOwner;
+    BSReadWriteLock RWLock;
 };
 
 class TESContainer;
@@ -11906,21 +11906,21 @@ public:
         ScrapComponentArray& arOutScrap);
 
     uint64_t aMenuBase[8];
-    Scaleform::Ptr<Scaleform::GFx::Movie> spMovie;
+    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;
     uint64_t aMenuState[19];
-    TESObjectREFR* pInventoryRef;
+    TESObjectREFR* spSharedContainerRef;
     uint64_t aWorkbenchState[45];
-    BGSInventoryList kInventoryList;
-    BSTArray<ModChoiceData> aModChoiceData;
-    uint32_t uiCurrentModIndex;
+    BGSInventoryList OptimizedAutoBuildInv;
+    BSTArray<ModChoiceData> ModChoiceArray;
+    uint32_t uiModChoiceIndex;
 };
 
 struct MiscItemFinder;
 BSContainer::ForEachResult MiscItemFinder_operator_call(MiscItemFinder* apFinder, BGSInventoryItem* apItem);
 
 struct ContainerObjectAdapter {
-    BGSInventoryItem* pScratch;
-    MiscItemFinder* pFinder;
+    BGSInventoryItem* ritem;
+    MiscItemFinder* arFunctor;
 };
 
 void TESContainer_ForEachContainerObject_lambda_56d307b5(TESContainer* apContainer, ContainerObjectAdapter& arFunc);
@@ -11934,25 +11934,25 @@ struct MiscItemFinder {
         WorkbenchMenuBase* apMenu,
         ComponentArray* apRecipeComponents,
         const BGSInventoryList& arInventory)
-        : aComponents()
-        , pForm(apForm)
-        , pComponentsArr(apComponentsArr)
-        , spMovie(apMovie)
-        , uiIndex(auiIndex)
-        , uiFoundCount(0) {
-        apMenu->GenerateBestRecipe(apRecipeComponents, arInventory, aComponents);
+        : RequiredItems()
+        , pSearchIngredient(apForm)
+        , pOutItemsA(apComponentsArr)
+        , pUIMovie(apMovie)
+        , uiCount(auiIndex)
+        , uiAccountedFor(0) {
+        apMenu->GenerateBestRecipe(apRecipeComponents, arInventory, RequiredItems);
     }
 
     BSContainer::ForEachResult operator()(BGSInventoryItem& arItem) {
         return MiscItemFinder_operator_call(this, &arItem);
     }
 
-    ScrapComponentArray aComponents;
-    TESBoundObject* pForm;
-    Scaleform::GFx::Value* pComponentsArr;
-    Scaleform::Ptr<Scaleform::GFx::Movie> spMovie;
-    uint32_t uiIndex;
-    uint32_t uiFoundCount;
+    ScrapComponentArray RequiredItems;
+    TESBoundObject* pSearchIngredient;
+    Scaleform::GFx::Value* pOutItemsA;
+    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;
+    uint32_t uiCount;
+    uint32_t uiAccountedFor;
 };
 
 class TESObjectREFR {
@@ -11963,10 +11963,10 @@ public:
 
 // src: PC_PDB_2019 0x140b27840
 struct ExamineComponentVisitor {
-    WorkbenchMenuBase* pMenu;
-    Scaleform::GFx::Value* pComponentsArr;
-    uint32_t* pIndex;
-    uint32_t* pFlags;
+    WorkbenchMenuBase* __this;
+    Scaleform::GFx::Value* itemArray;
+    uint32_t* uicount;
+    uint32_t* showTagButton;
 
     // src: PC_PDB_2019 0x140b27840
     BSContainer::ForEachResult operator()(TESBoundObject* apForm, uint32_t auiCount) const;
@@ -11977,21 +11977,21 @@ BSContainer::ForEachResult ExamineComponentVisitor::operator()(TESBoundObject* a
     if (apForm->IsBoundObject()) {
         const char* pFullName = TESFullName::GetFullName(apForm);
         if (strlen(pFullName)) {
-            uint32_t uiIndex = (*pIndex)++;
+            uint32_t uiIndex = (*uicount)++;
             MiscItemFinder invfunc(
                 apForm,
-                pComponentsArr,
-                pMenu->spMovie.pObject,
+                itemArray,
+                __this->pUIMovie.pObject,
                 uiIndex,
-                pMenu,
-                static_cast<WorkbenchMenuBase::ModChoiceData*>(pMenu->aModChoiceData.data)[pMenu->uiCurrentModIndex].pComponents,
-                pMenu->kInventoryList);
+                __this,
+                static_cast<WorkbenchMenuBase::ModChoiceData*>(__this->ModChoiceArray.data)[__this->uiModChoiceIndex].pComponents,
+                __this->OptimizedAutoBuildInv);
 
-            TESObjectREFR* pRef = pMenu->pInventoryRef;
+            TESObjectREFR* pRef = __this->spSharedContainerRef;
             BGSInventoryList* pList = pRef->pInventoryList;
             if (pList) {
-                BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(pList->rwLock);
-                pList->kData.ForEach(invfunc);
+                BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(pList->RWLock);
+                pList->DataA.ForEach(invfunc);
             } else {
                 TESContainer* pContainer = TESObjectREFR_HasContainer(pRef);
                 if (pContainer) {
@@ -12002,9 +12002,9 @@ BSContainer::ForEachResult ExamineComponentVisitor::operator()(TESBoundObject* a
             }
 
             if (BSTSingletonSDMBase_pinstanceS_FavoritesManager->IsComponentFavorite(apForm)) {
-                *pFlags |= 1;
-            } else if (!BSTSingletonSDMBase_pinstanceS_FavoritesManager->IsComponentFavorite(apForm) && invfunc.uiFoundCount < auiCount) {
-                *pFlags |= 2;
+                *showTagButton |= 1;
+            } else if (!BSTSingletonSDMBase_pinstanceS_FavoritesManager->IsComponentFavorite(apForm) && invfunc.uiAccountedFor < auiCount) {
+                *showTagButton |= 2;
             }
         }
     }
@@ -12031,8 +12031,8 @@ class BSUntypedPointerHandle {};
 template <class T, class H>
 class BSPointerHandle {
 public:
-    BSPointerHandle(const BSPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
-    unsigned int uiHandle;
+    BSPointerHandle(const BSPointerHandle& arOther) : iBits(arOther.iBits) {}
+    unsigned int iBits;
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -12162,7 +12162,7 @@ class InventoryUserUIInterface : public InvInterfaceStateChangeEventSource {
 public:
     unsigned char eventSourceState[0x58];
     ObjectRefHandle hInventoryRef;
-    BSTArray<InventoryUserUIInterfaceEntry> stackedEntries;
+    BSTArray<InventoryUserUIInterfaceEntry> StackedEntriesA;
 };
 
 struct ProcessedStack {
@@ -12172,19 +12172,19 @@ struct ProcessedStack {
 
 // Closure of the lambda run by BGSInventoryItem::ForEachStack.
 struct lambda_14f0d974ff2cefe4bb17e6eb6a976d0d {
-    BSTArray<ProcessedStack, BSScrapArrayAllocator>* pprocessedStacksA;
-    unsigned short* puistackID;
-    void* pvalidationFunctor;
-    const BGSInventoryItem* pitem;
+    BSTArray<ProcessedStack, BSScrapArrayAllocator>* processedStacksA;
+    unsigned short* uistackID;
+    void* arValidationFunc;
+    const BGSInventoryItem* arItem;
 };
 
 void BGSInventoryItem_ForEachStack_lambda_14f0d974(const BGSInventoryItem* apItem, const lambda_14f0d974ff2cefe4bb17e6eb6a976d0d& arFunctor);
 
 // Closure of this lambda.
 struct lambda_0f881832d1ec985b3fd5319fc03fb414 {
-    void* pvalidationFunctor;
-    InventoryUserUIInterface* pinterface;
-    const InventoryUserUIUtils::ItemSorter* psorter;
+    void* arValidationFunc;
+    InventoryUserUIInterface* __this;
+    const InventoryUserUIUtils::ItemSorter* arSortingFunc;
 };
 
 template <class T, class Compare>
@@ -12221,19 +12221,19 @@ int ExamineMenu_lambda_0f881832_operator_call(const lambda_0f881832d1ec985b3fd53
     unsigned short uistackID = 0;
     {
         lambda_14f0d974ff2cefe4bb17e6eb6a976d0d functor = {
-            &processedStacksA, &uistackID, apThis->pvalidationFunctor, &arItem
+            &processedStacksA, &uistackID, apThis->arValidationFunc, &arItem
         };
         BGSInventoryItem_ForEachStack_lambda_14f0d974(&arItem, functor);
     }
 
     for (ProcessedStack* pstack = processedStacksA.begin(), *pend = processedStacksA.end(); pstack != pend; ++pstack) {
-        InventoryUserUIInterfaceEntry newEntry(apThis->pinterface->hInventoryRef, arItem.pObject, pstack->usStackIDs[0]);
+        InventoryUserUIInterfaceEntry newEntry(apThis->__this->hInventoryRef, arItem.pObject, pstack->usStackIDs[0]);
         for (unsigned int i = 1; i < pstack->usStackIDs.size; ++i)
             newEntry.AddStackID(pstack->usStackIDs[i]);
 
         InvInterfaceStateChangeEvent newAddEvent(
-            0, SortedInsert(apThis->pinterface->stackedEntries, newEntry, *apThis->psorter));
-        apThis->pinterface->BSTEventSource_InvInterfaceStateChangeEvent_Notify(newAddEvent);
+            0, SortedInsert(apThis->__this->StackedEntriesA, newEntry, *apThis->arSortingFunc));
+        apThis->__this->BSTEventSource_InvInterfaceStateChangeEvent_Notify(newAddEvent);
     }
     return BSContainer::Continue;
 }
@@ -12444,10 +12444,10 @@ public:
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event>
 {
 public:
-    BSTArray<BGSInventoryItem> Items;  // name is a guess
+    BSTArray<BGSInventoryItem> DataA;  // name is a guess
     float fCachedWeight;               // name is a guess
     BSPointerHandle<TESObjectREFR> hOwner;  // name is a guess
-    BSReadWriteLock Lock;              // name is a guess
+    BSReadWriteLock RWLock;              // name is a guess
 };
 
 namespace InventoryUserUIUtils { class ItemSorter; }
@@ -12485,9 +12485,9 @@ void InventoryUserUIInterface::AddEntries(
         BGSInventoryList* list = spcontainerRef->pInventoryList;
         if (list) {
             lambda_0f881832d1ec985b3fd5319fc03fb414 visitor = { arValidationFunc, this, arSortingFunc };
-            BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(list->Lock);
-            BSTArray<BGSInventoryItem>::iterator item = list->Items.begin();
-            BSTArray<BGSInventoryItem>::iterator end = list->Items.end();
+            BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> guard(list->RWLock);
+            BSTArray<BGSInventoryItem>::iterator item = list->DataA.begin();
+            BSTArray<BGSInventoryItem>::iterator end = list->DataA.end();
             for (; item != end; ++item) {
                 if (ExamineMenu_lambda_0f881832_operator_call(visitor, *item) != BSContainer::kContinue)
                     break;
@@ -12654,8 +12654,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -12692,8 +12692,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_826a0cd1(manager, &pair);
         }
     }
@@ -12713,8 +12713,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -12751,8 +12751,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_fad52c7d(manager, &pair);
         }
     }
@@ -12772,8 +12772,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -12810,8 +12810,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_17bbcc4d(manager, &pair);
         }
     }
@@ -12831,8 +12831,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -12869,8 +12869,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_57f086bd(manager, &pair);
         }
     }
@@ -12890,8 +12890,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -12928,8 +12928,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_e5f0aa51(manager, &pair);
         }
     }
@@ -12949,8 +12949,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -12987,8 +12987,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_673420cd(manager, &pair);
         }
     }
@@ -13008,8 +13008,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -13046,8 +13046,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_56d307b5(manager, &pair);
         }
     }
@@ -13380,7 +13380,7 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    T* pObject;
+    T* pPtr;
 };
 
 class BSTSmallArrayHeapAllocatorCore
@@ -13484,7 +13484,7 @@ public:
     public:
         uint8_t aStackHeader[0x10];
         BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spNextStack;
-        ExtraDataList* pExtra;
+        ExtraDataList* spExtra;
     };
 
     template <class Functor>
@@ -13579,8 +13579,8 @@ struct lambda_14f0d974ff2cefe4bb17e6eb6a976d0d
         bool bFound = false;
         for (QuickContainerGroupedStack& rEntry : rGroupedStacks)
         {
-            const ExtraDataList* pOther = rEntry.pStack->pExtra;
-            if (!arStack.pExtra->CompareListForUI(*pOther))
+            const ExtraDataList* pOther = rEntry.pStack->spExtra;
+            if (!arStack.spExtra->CompareListForUI(*pOther))
             {
                 rEntry.aStackIDs.push_back(rStackIndex);
                 bFound = true;
@@ -13610,7 +13610,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_14f0d974ff2cefe
     const lambda_14f0d974ff2cefe4bb17e6eb6a976d0d& arFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    const Stack* pStack = spStackData.pObject;
+    const Stack* pStack = spStackData.pPtr;
     while (eResult == BSContainer::kContinue)
     {
         if (!pStack)
@@ -13618,7 +13618,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachStack<lambda_14f0d974ff2cefe
             break;
         }
         eResult = arFunctor(*pStack);
-        pStack = pStack->spNextStack.pObject;
+        pStack = pStack->spNextStack.pPtr;
     }
     return eResult;
 }
@@ -13946,16 +13946,16 @@ public:
   struct Stack {
     char referenceData[16];
     Stack *spNextStack;
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> extra;
-    unsigned count;
+    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtra;
+    unsigned uiCount;
   };
-  TESForm *object;
+  TESForm *pObject;
   Stack *spStackData;
 
   struct SumCount {
     unsigned &count;
     bool operator()(const Stack &s) const {
-      count += s.count;
+      count += s.uiCount;
       return true;
     }
   };
@@ -14037,7 +14037,7 @@ struct FindFormFunc : ArrayVisitor {
   bool found;
   FindFormFunc(const BGSInventoryItem &item) : found(false) {
     vtable = FindFormFunc_vftable;
-    form = item.object;
+    form = item.pObject;
   }
 };
 namespace BSContainer {
@@ -14056,11 +14056,11 @@ public:
 }
 // src: PC_PDB_2019 0x140b2f8f0
 BSContainer::ForEachResult MiscItemFinder::operator()(BGSInventoryItem const &arItem) {
-  if (!arItem.object || ExtraDataList_HasQuestObjectAlias(BGSInventoryItem_GetStackAt(&arItem, 0)->extra.pPtr))
+  if (!arItem.pObject || ExtraDataList_HasQuestObjectAlias(BGSInventoryItem_GetStackAt(&arItem, 0)->spExtra.pPtr))
     return BSContainer::Continue;
   unsigned count = 0;
-  TESObjectMISC *misc = arItem.object && arItem.object->cFormType == 35
-                            ? static_cast<TESObjectMISC *>(arItem.object)
+  TESObjectMISC *misc = arItem.pObject && arItem.pObject->cFormType == 35
+                            ? static_cast<TESObjectMISC *>(arItem.pObject)
                             : 0;
   TESForm *ingredient = component && component->cFormType == 8 ? component : 0;
   if (misc && ingredient) {
@@ -14069,7 +14069,7 @@ BSContainer::ForEachResult MiscItemFinder::operator()(BGSInventoryItem const &ar
       arItem.sumCount(count);
       count *= amount;
     }
-  } else if (arItem.object == component) {
+  } else if (arItem.pObject == component) {
     arItem.sumCount(count);
   }
   if (count) {
@@ -14089,14 +14089,14 @@ BSContainer::ForEachResult MiscItemFinder::operator()(BGSInventoryItem const &ar
     } else {
       Scaleform_GFx_Movie_CreateObject(movie, &obj, 0, 0, 0);
       ScopedValue tmpVal, tmpArray;
-      setUInt(tmpVal, arItem.object->GetFormID());
+      setUInt(tmpVal, arItem.pObject->GetFormID());
       setMember(obj, "formID", tmpVal);
       const char *name = BGSInventoryItem_GetDisplayFullName_uint(&arItem, 0);
       release(tmpVal);
       tmpVal.Type = Value::VT_String;
       tmpVal.mValue.pString = name;
       setMember(obj, "text", tmpVal);
-      setUInt(tmpVal, BGSInventoryItem_GetStackAt(&arItem, 0)->count);
+      setUInt(tmpVal, BGSInventoryItem_GetStackAt(&arItem, 0)->uiCount);
       setMember(obj, "invCount", tmpVal);
       accountedFor += count;
       setMember(obj, "usedCount", ScopedValue(count));
@@ -14167,16 +14167,16 @@ struct BSTTuple {
 typedef BSTTuple<BSString, ExamineMenu::PropertyModInfo> Unknown_Item;
 
 // The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
-struct Unknown_Allocator {
-    void* heap;
-    void* data;
-    uint32_t capacity;
+struct BSTArray {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
     const void* const* vtable;
-    Unknown_Allocator* allocator;
+    BSTArray* allocator;
 };
 
 // A BSTArray<BSTTuple<BSString, ExamineMenu::PropertyModInfo>, BSScrapArrayAllocator>.  src: PC_PDB_2019 (BSTArray layout)
@@ -14185,7 +14185,7 @@ struct Unknown_Array {
     // src: PC_PDB_2019 0x140b304c0 (BSTArray<BSTTuple<BSStringT,ExamineMenu::PropertyModInfo>,BSScrapArrayAllocator>::Add)
     uint32_t BSTArray_Add_PropertyModInfo(const Unknown_Item& aValue);
 
-    Unknown_Allocator allocator;
+    BSTArray allocator;
     BSTArrayBase base;
 };
 
@@ -14194,10 +14194,10 @@ uint32_t Unknown_Array::BSTArray_Add_PropertyModInfo(const Unknown_Item& aValue)
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.allocator = &allocator;
-    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(Unknown_Item));
+    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.uiAllocSize, sizeof(Unknown_Item));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xffffffff) {
-        new (static_cast<Unknown_Item*>(allocator.data) + index) Unknown_Item(aValue);
+        new (static_cast<Unknown_Item*>(allocator.pBuffer) + index) Unknown_Item(aValue);
     }
     return index;
 }
@@ -14209,15 +14209,15 @@ namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ClearValue {
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct Owner {
+struct BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent {
     uint64_t unk00;
-    uint8_t unk08;
-    bool pending;
+    uint8_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
     uint16_t unk0A;
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
-void BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_BroadcastEvent(Owner* self);
+void BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_BroadcastEvent(BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent* self);
 
 struct Locker {
     Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
@@ -14238,11 +14238,11 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ClearValue(Owner* self)
+void BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ClearValue(BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent* self)
 {
-    Locker locker(&self->lock);
-    if (self->pending) {
-        self->pending = false;
+    Locker locker(&self->DataLock);
+    if (self->OptionalValue_hasValue) {
+        self->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_BroadcastEvent(self);
 }
@@ -14382,17 +14382,17 @@ int BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_ProcessEvent(ValueSourc
 
 // @f4 0x140b31640  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_SetValueIfDifferent {
-struct LockedValue
+struct BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent
 {
     char field_0[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
-void BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_BroadcastEvent(LockedValue* object);
+void BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_BroadcastEvent(BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent* object);
 
 struct SpinLockGuard
 {
@@ -14410,19 +14410,19 @@ struct SpinLockGuard
     }
 };
 
-inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValue)
+inline bool Matches(const BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent* object, uint8_t hasValue, uint8_t newValue)
 {
-    return hasValue != 0 && object->value == newValue ? 1 : 0;
+    return hasValue != 0 && object->OptionalValue_AlignedBuffer == newValue ? 1 : 0;
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
+bool BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_SetValueIfDifferent(BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent* object, const uint8_t* arValue)
 {
-    SpinLockGuard guard(&object->lock);
+    SpinLockGuard guard(&object->DataLock);
     uint8_t hadValue = object->hasValue;
     bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *arValue;
+        object->OptionalValue_AlignedBuffer = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_BroadcastEvent(object);
@@ -14517,8 +14517,8 @@ public:
 struct RemoveUsedCountFunc
 {
     uint8_t pad00[8];
-    Scaleform::GFx::Value Root;      // +0x08
-    Scaleform::GFx::Value ItemList;  // +0x28
+    Scaleform::GFx::Value CategoryObj;      // +0x08
+    Scaleform::GFx::Value EntryList;  // +0x28
     uint8_t pad48[4];
     uint32_t uiCurrentlyProvided;         // +0x4c
     uint32_t iFilter;           // +0x50
@@ -14534,16 +14534,16 @@ void RemoveUsedCountFunc::Visit(unsigned int uiIndex, Scaleform::GFx::Value* val
         Scaleform::GFx::Value usedCount;
         Scaleform::GFx::Value accountedFor;
         Scaleform::GFx::Value currElement;
-        ItemList.GetElement(uiIndex, &currElement);
+        EntryList.GetElement(uiIndex, &currElement);
         val->GetMember("invCount", &invCount);
         val->GetMember("usedCount", &usedCount);
         invCount.SetUInt(invCount.GetUInt() + usedCount.GetUInt());
         usedCount.SetUInt(0);
-        Root.GetMember("accountedFor", &accountedFor);
+        CategoryObj.GetMember("accountedFor", &accountedFor);
         accountedFor.SetUInt(accountedFor.GetUInt() - uiCurrentlyProvided);
         currElement.SetMember("usedCount", usedCount);
         currElement.SetMember("invCount", invCount);
-        Root.SetMember("accountedFor", accountedFor);
+        CategoryObj.SetMember("accountedFor", accountedFor);
     }
 }
 }   // namespace ns_RemoveUsedCountFunc_Visit
@@ -14578,17 +14578,17 @@ protected:
 class BSExtraData {
 public:
     virtual ~BSExtraData();
-    explicit BSExtraData(unsigned char type) : pNext(0), uiUnknown10(0), cType(type) {}
+    explicit BSExtraData(unsigned char type) : pNext(0), usFlags(0), cEtype(type) {}
     // Field names below are guesses (only their offsets are known).
     BSExtraData* pNext;
-    unsigned short uiUnknown10; // meaning unknown
-    unsigned char cType;
+    unsigned short usFlags; // meaning unknown
+    unsigned char cEtype;
 };
 
 class BGSObjectInstanceExtra : public BSExtraData {
 public:
     virtual ~BGSObjectInstanceExtra();
-    BGSObjectInstanceExtra() : BSExtraData(0x35), pModData(0) {}
+    BGSObjectInstanceExtra() : BSExtraData(0x35), pValues(0) {}
     static void* operator new(size_t size) {
         return MemoryManager::GetSingleton().Allocate(size, 0, false);
     }
@@ -14596,7 +14596,7 @@ public:
     void AddMod(const BGSMod::Attachment::Mod&, unsigned char, unsigned char, bool);
     unsigned RemoveInvalidMods(const BGSAttachParentArray*);
 
-    void* pModData; // inferred from mod operations
+    void* pValues; // inferred from mod operations
     unsigned short usItemIndex; // inferred from GetItem
 };
 
@@ -14607,7 +14607,7 @@ public:
     // Field names below are guesses (only their offsets are known).
     BSExtraData* pHead;
     BSExtraData** ppTail;
-    unsigned char* pPresenceBits;
+    unsigned char* pFlags;
 };
 
 
@@ -14616,17 +14616,17 @@ public:
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
     void RemoveExtra(unsigned char type) {
-        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> guard(lock);
-        list.RemoveExtra(type);
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> guard(ExtraRWLock);
+        ExtraData.RemoveExtra(type);
     }
     void AddExtra(BSExtraData* extra) {
-        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> guard(lock);
-        list.AddExtra(extra);
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> guard(ExtraRWLock);
+        ExtraData.AddExtra(extra);
     }
     TBO_InstanceData* CreateInstanceData(TESBoundObject*, bool);
     void SetFavorite(char);
-    BaseExtraList list;
-    BSReadWriteLock lock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;

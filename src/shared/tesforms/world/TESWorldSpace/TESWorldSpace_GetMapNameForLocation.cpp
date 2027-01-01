@@ -79,7 +79,7 @@ public:
 class TESObjectCELL {
 public:
     char pad00[0x28];
-    BGSLocalizedString FullName;
+    BGSLocalizedString strFullName;
 
     TESRegionList* GetRegionList(bool abCreate);
 };
@@ -97,7 +97,7 @@ public:
 class TESWorldSpace {
 public:
     char pad00[0x28];
-    BGSLocalizedString FullName;
+    BGSLocalizedString strFullName;
 
     const BGSLocalizedString& GetMapNameForLocation(const NiPoint3& arWorldLoc) const;
 };
@@ -131,7 +131,7 @@ const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& a
             if (pMap)
                 lastMapName = pMap->MapName;
             else
-                lastMapName = pcell->FullName;
+                lastMapName = pcell->strFullName;
         } else {
             BSSimpleList<TESRegion*>* pNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->pRegionList;
             TESRegionPoint regpt;
@@ -166,7 +166,7 @@ const BGSLocalizedString& TESWorldSpace::GetMapNameForLocation(const NiPoint3& a
         }
 
         if (!lastMapName.QLength()) {
-            lastMapName = FullName;
+            lastMapName = strFullName;
             if (!lastMapName.QLength())
                 lastMapName.SetString(TESObjectCELL_sDefaultCellName_uValue_str);
         }

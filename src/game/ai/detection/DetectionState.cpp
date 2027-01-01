@@ -98,13 +98,13 @@ extern float AITimer_fTimer;
 // float slots, a short pair, and a 7-bit mode field whose high bits are kept across updates.
 struct Entry {
     unsigned int pad00[4];      // +0x00
-    unsigned int base[3];       // +0x10
-    unsigned int alt[3];        // +0x1c
-    unsigned int active[3];     // +0x28
-    unsigned int inactive[3];   // +0x34
-    unsigned int v40;           // +0x40
-    unsigned int v44;           // +0x44
-    unsigned int v48;           // +0x48
+    unsigned int Last360LOSLocation[3];       // +0x10
+    unsigned int LastVisibleLocation[3];        // +0x1c
+    unsigned int LastDetectedLocation[3];     // +0x28
+    unsigned int DetectedEventLocation[3];   // +0x34
+    unsigned int fLast360LOSTimeStamp;           // +0x40
+    unsigned int fLastDetectedTimeStamp;           // +0x44
+    unsigned int fDetectionRunTimeStamp;           // +0x48
     union {
         int pair;               // +0x4c as a dword
         struct {
@@ -139,28 +139,28 @@ void DetectionState_SetDetectionData(Entry* self, int aDetectionLevel, unsigned 
     self->modeRaw |= packed;
     if (self->m_c) {
         ab360LOS.value = AITimer_fTimer;
-        self->v40 = ab360LOS.bits;
-        self->base[0] = arTargetLocation[0];
-        self->base[1] = arTargetLocation[1];
-        self->base[2] = arTargetLocation[2];
-        self->alt[0] = arVisibleLocation[0];
-        self->alt[1] = arVisibleLocation[1];
-        self->alt[2] = arVisibleLocation[2];
+        self->fLast360LOSTimeStamp = ab360LOS.bits;
+        self->Last360LOSLocation[0] = arTargetLocation[0];
+        self->Last360LOSLocation[1] = arTargetLocation[1];
+        self->Last360LOSLocation[2] = arTargetLocation[2];
+        self->LastVisibleLocation[0] = arVisibleLocation[0];
+        self->LastVisibleLocation[1] = arVisibleLocation[1];
+        self->LastVisibleLocation[2] = arVisibleLocation[2];
     }
     int m = (self->countLo > self->countHi) ? self->countLo : self->countHi;
     if (m > 0) {
         ab360LOS.value = AITimer_fTimer;
-        self->v44 = ab360LOS.bits;
-        self->active[0] = arDetectedLocation[0];
-        self->active[1] = arDetectedLocation[1];
-        self->active[2] = arDetectedLocation[2];
+        self->fLastDetectedTimeStamp = ab360LOS.bits;
+        self->LastDetectedLocation[0] = arDetectedLocation[0];
+        self->LastDetectedLocation[1] = arDetectedLocation[1];
+        self->LastDetectedLocation[2] = arDetectedLocation[2];
     } else if (m == 0) {
-        self->inactive[0] = arDetectedLocation[0];
-        self->inactive[1] = arDetectedLocation[1];
-        self->inactive[2] = arDetectedLocation[2];
+        self->DetectedEventLocation[0] = arDetectedLocation[0];
+        self->DetectedEventLocation[1] = arDetectedLocation[1];
+        self->DetectedEventLocation[2] = arDetectedLocation[2];
     }
     ab360LOS.value = AITimer_fTimer;
-    self->v48 = ab360LOS.bits;
+    self->fDetectionRunTimeStamp = ab360LOS.bits;
 }
 
 // @f4 0x140f62040  game/ai/detection/DetectionState.cpp:65
@@ -225,20 +225,20 @@ void DetectionState::Clear()
 // @f4 0x140f62120  game/ai/detection/DetectionState.cpp:83
 struct Params {
 	uint8_t unk00[0x10];
-	uint32_t unk10;
-	uint32_t unk14;
-	uint32_t unk18;
-	uint32_t unk1c;
-	uint32_t unk20;
-	uint32_t unk24;
-	uint32_t unk28;
-	uint32_t unk2c;
-	uint32_t unk30;
+	uint32_t Last360LOSLocation_x;
+	uint32_t Last360LOSLocation_y;
+	uint32_t Last360LOSLocation_z;
+	uint32_t LastVisibleLocation_x;
+	uint32_t LastVisibleLocation_y;
+	uint32_t LastVisibleLocation_z;
+	uint32_t LastDetectedLocation_x;
+	uint32_t LastDetectedLocation_y;
+	uint32_t LastDetectedLocation_z;
 	uint8_t unk34[0xc];
-	uint32_t unk40;
-	uint32_t unk44;
-	uint32_t unk48;
-	uint32_t unk4c;
+	uint32_t fLast360LOSTimeStamp;
+	uint32_t fLastDetectedTimeStamp;
+	uint32_t fDetectionRunTimeStamp;
+	uint32_t DetectionLevel;
 	uint32_t modeBits : 2;
 	uint32_t flagBit2 : 1;
 	uint32_t flagBit3 : 1;
@@ -250,23 +250,23 @@ void DetectionState_Copy(Params* dest, const Params* source)
 {
 	if (!source)
 		return;
-	dest->unk4c = source->unk4c;
+	dest->DetectionLevel = source->DetectionLevel;
 	dest->modeBits = source->modeBits;
 	dest->flagBit2 = (uint8_t)source->flagBit2;
 	dest->flagBit3 = (uint8_t)source->flagBit3;
 	dest->levelBits = source->levelBits;
-	dest->unk40 = source->unk40;
-	dest->unk10 = source->unk10;
-	dest->unk14 = source->unk14;
-	dest->unk18 = source->unk18;
-	dest->unk1c = source->unk1c;
-	dest->unk20 = source->unk20;
-	dest->unk24 = source->unk24;
-	dest->unk44 = source->unk44;
-	dest->unk28 = source->unk28;
-	dest->unk2c = source->unk2c;
-	dest->unk30 = source->unk30;
-	dest->unk48 = source->unk48;
+	dest->fLast360LOSTimeStamp = source->fLast360LOSTimeStamp;
+	dest->Last360LOSLocation_x = source->Last360LOSLocation_x;
+	dest->Last360LOSLocation_y = source->Last360LOSLocation_y;
+	dest->Last360LOSLocation_z = source->Last360LOSLocation_z;
+	dest->LastVisibleLocation_x = source->LastVisibleLocation_x;
+	dest->LastVisibleLocation_y = source->LastVisibleLocation_y;
+	dest->LastVisibleLocation_z = source->LastVisibleLocation_z;
+	dest->fLastDetectedTimeStamp = source->fLastDetectedTimeStamp;
+	dest->LastDetectedLocation_x = source->LastDetectedLocation_x;
+	dest->LastDetectedLocation_y = source->LastDetectedLocation_y;
+	dest->LastDetectedLocation_z = source->LastDetectedLocation_z;
+	dest->fDetectionRunTimeStamp = source->fDetectionRunTimeStamp;
 }
 
 // @f4 0x140f621f0  game/ai/detection/DetectionState.cpp:103
@@ -289,17 +289,17 @@ struct NiPoint3 {
 
 struct BGSSaveGameBuffer {
     void* unknown00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 
     template<class T>
     void Write(T value) {
-        const uint32_t end = size + sizeof(value);
-        if (end > capacity)
+        const uint32_t end = iBufferPosition + sizeof(value);
+        if (end > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, end);
-        *reinterpret_cast<T*>(data + size) = value;
-        size = end;
+        *reinterpret_cast<T*>(Buffer + iBufferPosition) = value;
+        iBufferPosition = end;
     }
     void WriteByte(uint8_t value) { WriteData(&value, sizeof(value)); }
     void WriteData(const void* source, uint32_t length) {
@@ -318,7 +318,7 @@ class DetectionState : public NiRefObject {
 public:
     NiPoint3 locations[4];
     AITimeStamp times[3];
-    DetectionLevels level;
+    DetectionLevels DetectionLevel;
     uint32_t flags;
     void SaveGame(BGSSaveGameBuffer& buffer) const;
 };
@@ -326,7 +326,7 @@ public:
 // src: DetectionState RTTI, caller in ActorKnowledge and the paired level/time serializers.
 void DetectionState::SaveGame(BGSSaveGameBuffer& apSaveGameBuffer) const
 {
-    DetectionLevels_SaveGame(&level, apSaveGameBuffer);
+    DetectionLevels_SaveGame(&DetectionLevel, apSaveGameBuffer);
     apSaveGameBuffer.WriteByte((flags >> 2) & 1);
     apSaveGameBuffer.WriteByte((flags >> 3) & 1);
     apSaveGameBuffer.WriteByte((flags >> 4) & 7);

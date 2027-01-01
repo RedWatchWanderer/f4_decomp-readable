@@ -57,8 +57,8 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  T *operator->() const { return ptr; }
+  T *m_pObject;
+  T *operator->() const { return m_pObject; }
 };
 template <class T> class BSTSmartPointer {
 public:
@@ -166,7 +166,7 @@ void NavMeshObstacleManager::UpdateObstacle(
                     OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE);
     spObstacle->Navmeshes.clearAndFree();
   }
-  NavMeshObstacleManager_UpdateObstacleData(spObstacle.ptr);
+  NavMeshObstacleManager_UpdateObstacleData(spObstacle.m_pObject);
   float minHeight = fObstacleManagerMinHeightS_uValue_str, minWidth = fObstacleManagerMinWidthS_uValue_str;
   __m128 extent = _mm_sub_ps(spObstacle->aabbMax, spObstacle->aabbMin);
   float height = extent.m128_f32[2];

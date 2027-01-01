@@ -197,7 +197,7 @@ class Actor : public TESObjectREFR {
 public:
     void SetCommandState(bool abFlag, bool abWorkShopCommandMode);
     char pad30[0x300 - 0x30];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 class PlayerCharacter : public Actor {
@@ -253,8 +253,8 @@ void CompanionListener::OnButtonRelease(MultiActivateManager::BUTTON_INDEX aInde
             Actor* pactor = AsActor(spref);
             if (pactor) {
                 pactor->SetCommandState(false, false);
-                if (pactor->currentProcess && !pactor->currentProcess->GetCommandPackage())
-                    pPlayer_2->currentProcess->QueueDialogueToSay(pPlayer_2, (DIALOGUE_TYPE)DT_COMMANDDIALOGUE, (DIALOGUE_SUBTYPE)DST_COMMANDDIALOGUE_RELEASE, 0, pactor);
+                if (pactor->pCurrentProcess && !pactor->pCurrentProcess->GetCommandPackage())
+                    pPlayer_2->pCurrentProcess->QueueDialogueToSay(pPlayer_2, (DIALOGUE_TYPE)DT_COMMANDDIALOGUE, (DIALOGUE_SUBTYPE)DST_COMMANDDIALOGUE_RELEASE, 0, pactor);
             }
             break;
         }
@@ -263,7 +263,7 @@ void CompanionListener::OnButtonRelease(MultiActivateManager::BUTTON_INDEX aInde
             pPlayer_2->SetActorDoingPlayerCommand(0);
             if (pactor) {
                 pactor->SetCommandState(false, false);
-                if (!pactor->IsTalking() && pactor->currentProcess->ProcessGreet(pactor, (DIALOGUE_TYPE)DT_FAVORS, (DIALOGUE_SUBTYPE)DST_FAVOR_TRADE, pPlayer_2, 0, false, false, false, false))
+                if (!pactor->IsTalking() && pactor->pCurrentProcess->ProcessGreet(pactor, (DIALOGUE_TYPE)DT_FAVORS, (DIALOGUE_SUBTYPE)DST_FAVOR_TRADE, pPlayer_2, 0, false, false, false, false))
                     break;
             }
             ContainerMenu::OpenContainerMenu(*spref, (ContainerMenuMode)TEAMMATE, false);

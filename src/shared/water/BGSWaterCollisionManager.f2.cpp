@@ -45,7 +45,7 @@ class hknpBody {
 };
 
 struct hknpMotion {
-    hkVector4f m_centerOfMass;
+    hkVector4f m_centerOfMassAndMassFactor;
     char pad10[0x10];
     hkHalf m_inverseInertia[4];
     char pad28[0x80 - 0x28];
@@ -107,8 +107,8 @@ class bhkNPCollisionObject {
 
 struct BodyIdSet {
     struct Entry {
-        hknpBodyId key;
-        Entry *next;
+        hknpBodyId Item;
+        Entry *pNext;
     };
     struct NoOpPreviousValueFunctor {};
     unsigned pad00;
@@ -195,11 +195,11 @@ static __forceinline bool Contains(const BodyIdSet &set, const hknpBodyId &key) 
     BSCRC32::GenerateCRC(hash, key.value(), 0);
     if (set.entries) {
         const BodyIdSet::Entry *cursor = set.entries + ((set.capacity - 1) & size_t(hash));
-        if (cursor && cursor->next) {
+        if (cursor && cursor->pNext) {
             do {
-                if (cursor->key.value() == key.value())
+                if (cursor->Item.value() == key.value())
                     return true;
-                cursor = cursor->next;
+                cursor = cursor->pNext;
             } while (cursor && cursor != set.sentinel);
         }
     }
@@ -211,25 +211,25 @@ static __forceinline void Remove(BodyIdSet &set, const hknpBodyId &key) {
     BSCRC32::GenerateCRC(hash, key.value(), 0);
     if (set.entries) {
         BodyIdSet::Entry *entry = set.entries + ((set.capacity - 1) & size_t(hash));
-        if (entry->next) {
+        if (entry->pNext) {
             BodyIdSet::Entry *previous = 0;
             do {
-                if (entry->key.value() == key.value()) {
-                    BodyIdSet::Entry *next = entry->next;
+                if (entry->Item.value() == key.value()) {
+                    BodyIdSet::Entry *next = entry->pNext;
                     if (next == set.sentinel) {
                         if (previous)
-                            previous->next = set.sentinel;
-                        entry->next = 0;
+                            previous->pNext = set.sentinel;
+                        entry->pNext = 0;
                     } else {
-                        entry->next = 0;
+                        entry->pNext = 0;
                         memcpy_s(entry, sizeof(BodyIdSet::Entry), next, sizeof(BodyIdSet::Entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
                     ++set.freeCount;
                     break;
                 }
                 previous = entry;
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry != set.sentinel);
         }
     }
@@ -283,7 +283,7 @@ RB_RESULT ProcessBody(hknpBodyId aBodyId, hknpBSWorld *apPhysicsWorld, float afT
                 bConstrained = false;
             bool bFree = !bConstrained;
 
-            hkVector4f centerOfMass = apPhysicsWorld->getMotion(body.m_motionId).m_centerOfMass;
+            hkVector4f centerOfMass = apPhysicsWorld->getMotion(body.m_motionId).m_centerOfMassAndMassFactor;
             float fSubmerged = (afWaterHeight - centerOfMass(2)) / (aabb.m_max(2) - centerOfMass(2));
             if (fSubmerged <= fFloatingObjectStartBobAtSubmergedPercent.uValue.f && fbuoyancy > 0.0f)
                 fbuoyancy *= fFloatingObjectBobbingForceMultiplier.uValue.f;

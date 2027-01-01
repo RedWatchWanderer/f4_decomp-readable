@@ -27,11 +27,11 @@ public:
     unsigned short gridBit : 1;
     unsigned short padBits : 15;
     char pad1[0xd8 - 0x6c];
-    void* m_data;
-    size_t m_count;
+    void* mDisplayList_DisplayObjectArray_Data_Data;
+    size_t mDisplayList_DisplayObjectArray_Data_Size;
     virtual void PropagateScale9GridExists();
 };
-struct Entry { DisplayObjContainer* p; char pad[8]; };
+struct Entry { DisplayObjContainer* pCharacter; char pad[8]; };
 struct Idx { Entry* p; };
 
 
@@ -40,11 +40,11 @@ void DisplayObjContainer::PropagateScale9GridExists() {
     bool hasGrid = !(GetScale9Grid()).IsEmpty();
 
     if (gridBit || !hasGrid) {
-        size_t n = m_count;
+        size_t n = mDisplayList_DisplayObjectArray_Data_Size;
         if (n != 0) {
             unsigned short mask = 0xfffe;
             do {
-                DisplayObjContainer* kid = ((Entry*)m_data)[i].p;
+                DisplayObjContainer* kid = ((Entry*)mDisplayList_DisplayObjectArray_Data_Data)[i].pCharacter;
                 if (gridBit || hasGrid)
                     kid->gridBit = 1;
                 else

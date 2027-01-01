@@ -221,14 +221,14 @@ template <class T>
 class BSStreamParser
 {
 public:
-    BSStreamParser(BSStreamParserData* apData) : pCurrent(0), pData(apData), uiSize(0)
+    BSStreamParser(BSStreamParserData* apData) : pReadPosition(0), pData(apData), StreamSizeInBytes(0)
     {
-        buffer[0] = 0;
+        pReadBufferA[0] = 0;
         BSResource::Stream* pstream = pData->GetStream();
         if (pstream) {
             BSResource::Info info;
             pstream->DoGetInfo(info);
-            uiSize = info.fileSize;
+            StreamSizeInBytes = info.fileSize;
         }
     }
     ~BSStreamParser()
@@ -239,21 +239,21 @@ public:
 
     bool BeginParse()
     {
-        pCurrent = buffer;
+        pReadPosition = pReadBufferA;
         return pData->Begin();
     }
     void EndParse()
     {
         pData->End();
-        pCurrent = 0;
+        pReadPosition = 0;
     }
     bool BufferStream();
     bool GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& arToken, const T* apDelimiters);
 
-    T buffer[256];
-    T* pCurrent;
+    T pReadBufferA[256];
+    T* pReadPosition;
     BSStreamParserData* pData;
-    uint64_t uiSize;
+    uint64_t StreamSizeInBytes;
 };
 
 namespace Scaleform
@@ -394,20 +394,20 @@ bool BSStreamParser<T>::GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& a
     static __declspec(thread) uint32_t uiDelimiters[8];
 
     bool bfound = false;
-    if (pCurrent) {
+    if (pReadPosition) {
         for (const T* pc = apDelimiters; pc && *pc; ++pc)
             uiDelimiters[(*pc >> 5) & 7] |= 1 << (*pc & 31);
 
-        while (*pCurrent || BufferStream()) {
-            while (!bfound && *pCurrent && (uiDelimiters[(*pCurrent >> 5) & 7] & (1 << (*pCurrent & 31))))
-                ++pCurrent;
-            if (*pCurrent) {
-                T* pstart = pCurrent;
-                while (*pCurrent && !(uiDelimiters[(*pCurrent >> 5) & 7] & (1 << (*pCurrent & 31))))
-                    ++pCurrent;
-                if (*pCurrent) {
-                    *pCurrent = 0;
-                    ++pCurrent;
+        while (*pReadPosition || BufferStream()) {
+            while (!bfound && *pReadPosition && (uiDelimiters[(*pReadPosition >> 5) & 7] & (1 << (*pReadPosition & 31))))
+                ++pReadPosition;
+            if (*pReadPosition) {
+                T* pstart = pReadPosition;
+                while (*pReadPosition && !(uiDelimiters[(*pReadPosition >> 5) & 7] & (1 << (*pReadPosition & 31))))
+                    ++pReadPosition;
+                if (*pReadPosition) {
+                    *pReadPosition = 0;
+                    ++pReadPosition;
                     if (!bfound)
                         arToken.Set(pstart, 0);
                     else
@@ -616,7 +616,7 @@ protected:
 
 private:
     unsigned char ManagerState[0x20];
-    Scaleform::Ptr<Scaleform::GFx::DrawTextManager> pTextManager;
+    Scaleform::Ptr<Scaleform::GFx::DrawTextManager> spTextManager;
 };
 
 // src: PC_PDB_2019 0x142111960
@@ -624,10 +624,10 @@ void BSScaleformManager::SetupTextManager(Scaleform::GFx::MovieDef* apFontLib)
 {
     using Scaleform::GFx::DrawTextManager;
     const AutoMemContext context(kScaleformTextContext);
-    if (!pTextManager.GetPtr())
+    if (!spTextManager.GetPtr())
     {
         void* storage = Scaleform::Scaleform_Memory_pGlobalHeap->Alloc(sizeof(DrawTextManager));
-        pTextManager.Pick(storage ? new (storage) DrawTextManager(apFontLib) : nullptr);
+        spTextManager.Pick(storage ? new (storage) DrawTextManager(apFontLib) : nullptr);
 
         DrawTextManager::TextParams textParams;
         textParams.FontName = sDebugTextFont_uValue_str;
@@ -636,7 +636,7 @@ void BSScaleformManager::SetupTextManager(Scaleform::GFx::MovieDef* apFontLib)
         textParams.FontStyle = DrawTextManager::Normal;
         textParams.HAlignment = DrawTextManager::Align_Left;
         textParams.Multiline = false;
-        pTextManager->SetDefaultTextParams(textParams);
+        spTextManager->SetDefaultTextParams(textParams);
     }
 }
 }   // namespace ns_BSScaleformManager_SetupTextManager

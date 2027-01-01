@@ -11,15 +11,15 @@
 // @f4 0x1416de480  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:51
 struct PathHolder
 {
-    uint64_t unk00;
-    const char* path;
+    uint64_t m_fs;
+    const char* m_path;
 };
 
 const char* hkString_strRchr(const char* text, int character);
 
 const char* hkFileSystem_Entry_getName(PathHolder* holder)
 {
-    const char* found = hkString_strRchr((const char*)((uintptr_t)holder->path & ~(uintptr_t)1), 0x2f);
+    const char* found = hkString_strRchr((const char*)((uintptr_t)holder->m_path & ~(uintptr_t)1), 0x2f);
     if (found != 0)
     {
         const char* p = found;
@@ -30,7 +30,7 @@ const char* hkFileSystem_Entry_getName(PathHolder* holder)
         if (*p != 0)
             return p;
     }
-    return (const char*)((uintptr_t)holder->path & ~(uintptr_t)1);
+    return (const char*)((uintptr_t)holder->m_path & ~(uintptr_t)1);
 }
 
 // @f4 0x1416de4f0  Havok/common/base/system/io/filesystem/hkFileSystem.cpp:70
@@ -94,7 +94,7 @@ class hkFileSystem
 public:
     struct Entry
     {
-        hkStringPtr m_name;
+        hkStringPtr m_fs;
         unsigned char m_pad[0x28 - sizeof(hkStringPtr)];
     };
 
@@ -203,37 +203,37 @@ void hkArrayUtil_constructWithCopy_hkStringPtr(hkStringPtr* t, int n, void* tcop
 // @f4 0x1416deba0
 namespace ns_hkFileSystem_Entry_ctor {
 struct Entry;
-struct Object2;
+struct hkFileSystem_Entry;
 
 struct Entry
 {
-    void* m0; // +0x0
+    void* m_fs; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
+    void* m_mtime; // +0x10
+    void* m_size; // +0x18
+    int m_flags; // +0x20
 };
 
-struct Object2
+struct hkFileSystem_Entry
 {
-    void* m0; // +0x0
+    void* m_fs; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
+    void* m_mtime; // +0x10
+    void* m_size; // +0x18
+    int m_flags; // +0x20
 };
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkFileSystem_Entry_ctor(Object2* apArg1, Entry* apArg2)
+void* hkFileSystem_Entry_ctor(hkFileSystem_Entry* apArg1, Entry* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
+    apArg1->m_fs = apArg2->m_fs;
     hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
-    apArg1->m10 = apArg2->m10;
-    apArg1->m18 = apArg2->m18;
-    apArg1->m20 = apArg2->m20;
+    apArg1->m_mtime = apArg2->m_mtime;
+    apArg1->m_size = apArg2->m_size;
+    apArg1->m_flags = apArg2->m_flags;
     return apArg1;
 }
 }   // namespace ns_hkFileSystem_Entry_ctor
@@ -241,22 +241,22 @@ void* hkFileSystem_Entry_ctor(Object2* apArg1, Entry* apArg2)
 // @f4 0x1416debf0  Havok/common/base/system/io/filesystem/hkFileSystem.h:98
 struct Container
 {
-    void* unk00;
-    uint64_t unk08;
-    void* unk10;
-    int64_t unk18;
-    uint32_t unk20;
+    void* m_fs;
+    uint64_t m_path;
+    void* m_mtime;
+    int64_t m_size;
+    uint32_t m_flags;
 };
 
 void hkStringPtr_ctor(void* self);
 
 Container* hkFileSystem_Entry_ctor_2(Container* self)
 {
-    self->unk00 = 0;
-    hkStringPtr_ctor(&self->unk08);
-    self->unk10 = 0;
-    self->unk18 = -1;
-    self->unk20 = 0;
+    self->m_fs = 0;
+    hkStringPtr_ctor(&self->m_path);
+    self->m_mtime = 0;
+    self->m_size = -1;
+    self->m_flags = 0;
     return self;
 }
 
@@ -413,7 +413,7 @@ __forceinline void deallocateBlock(void* block, int capacity)
 struct hkArray {
     hkStringPtr* m_data;
     int m_size;
-    int m_capacity;
+    int m_capacityAndFlags;
     int getSize() const { return m_size; }
 };
 
@@ -436,7 +436,7 @@ Iterator::~Iterator()
         hkStringPtr_dtor(&data[i]);
     }
 
-    const int cap = m_todo.m_capacity;
+    const int cap = m_todo.m_capacityAndFlags;
     m_todo.m_size = 0;
     if (cap >= 0) {
         void* const block = m_todo.m_data;
@@ -445,7 +445,7 @@ Iterator::~Iterator()
 
     hkStringPtr* const entry = (hkStringPtr*)((unsigned char*)this + 0x20);
     m_todo.m_data = nullptr;
-    m_todo.m_capacity = (int)0x80000000u;
+    m_todo.m_capacityAndFlags = (int)0x80000000u;
     hkStringPtr_dtor(entry);
 
     clearRefPtr(m_impl);
@@ -553,25 +553,25 @@ void hkRefPtr_hkFileSystem_Iterator_Impl_operator_assign(hkRefPtr_x* self, hkRef
 
 // @f4 0x1416defa0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkFileSystem_Entry_pushBack {
-struct Object;
+struct hkArrayBase_hkFileSystem_Entry;
 struct Entry;
 struct Object3;
 
-struct Object
+struct hkArrayBase_hkFileSystem_Entry
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct Entry
 {
-    void* m0; // +0x0
+    void* m_fs; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
+    void* m_mtime; // +0x10
+    void* m_size; // +0x18
+    int m_flags; // +0x20
 };
 
 struct Object3
@@ -585,26 +585,26 @@ struct Object3
 };
 
 void hkStringPtr_ctor_2(void*, void*);
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArrayBase_hkFileSystem_Entry*, int);
 
-void hkArrayBase_hkFileSystem_Entry_pushBack(Object* apArg1, void* alloc, Entry* t)
+void hkArrayBase_hkFileSystem_Entry_pushBack(hkArrayBase_hkFileSystem_Entry* apArg1, void* alloc, Entry* t)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 0x28);
     }
-    Object3* value4 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
+    Object3* value4 = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        sub->m0 = t->m0;
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
+        sub->m0 = t->m_fs;
         hkStringPtr_ctor_2(&sub->m8, &t->m8);
-        sub->m10 = t->m10;
-        sub->m18 = t->m18;
-        sub->m20 = t->m20;
+        sub->m10 = t->m_mtime;
+        sub->m18 = t->m_size;
+        sub->m20 = t->m_flags;
         value4 = sub;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArrayBase_hkFileSystem_Entry_pushBack
 
@@ -612,25 +612,25 @@ void hkArrayBase_hkFileSystem_Entry_pushBack(Object* apArg1, void* alloc, Entry*
 namespace ns_hkArrayBase_hkStringPtr_pushBack {
 struct Item8;
 
-struct Object {
-    void* items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArrayBase_hkStringPtr {
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(void* lock, Object* array, int32_t itemSize);
+void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkStringPtr* array, int32_t itemSize);
 void hkStringPtr_ctor_2(Item8*,void*);
 
-void hkArrayBase_hkStringPtr_pushBack(Object* array, void* alloc, void* t)
+void hkArrayBase_hkStringPtr_pushBack(hkArrayBase_hkStringPtr* array, void* alloc, void* t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 8);
 
-    void* slot = (char*)array->items + (int64_t)array->size * 8;
+    void* slot = (char*)array->m_data + (int64_t)array->m_size * 8;
     if (slot != 0)
         hkStringPtr_ctor_2((Item8*)slot, t);
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_pushBack
 
@@ -650,12 +650,12 @@ struct DirectoryListing
 
 struct Entry
 {
-    void* m0; // +0x0
+    void* m_fs; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
+    void* m_mtime; // +0x10
+    void* m_size; // +0x18
+    int m_flags; // +0x20
 };
 
 struct Object3
@@ -682,11 +682,11 @@ void DirectoryListing::addEntry(Entry* ent)
     if (((uint8_t*)m_entries_m_data + (__int64)m_entries_m_size * 40) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)m_entries_m_data + (__int64)m_entries_m_size * 40);
-        sub->m0 = ent->m0;
+        sub->m0 = ent->m_fs;
         hkStringPtr_ctor_2(&sub->m8, &ent->m8);
-        sub->m10 = ent->m10;
-        sub->m18 = ent->m18;
-        sub->m20 = ent->m20;
+        sub->m10 = ent->m_mtime;
+        sub->m18 = ent->m_size;
+        sub->m20 = ent->m_flags;
         value4 = sub;
     }
     ++m_entries_m_size;
@@ -724,25 +724,25 @@ void hkArrayBase<hkStringPtr>::popBack(int numToRemove)
 
 // @f4 0x1416df1b0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack {
-struct Object;
+struct hkArray_hkFileSystem_Entry;
 struct Entry;
 struct Object3;
 
-struct Object
+struct hkArray_hkFileSystem_Entry
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct Entry
 {
-    void* m0; // +0x0
+    void* m_fs; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
+    void* m_mtime; // +0x10
+    void* m_size; // +0x18
+    int m_flags; // +0x20
 };
 
 struct Object3
@@ -757,26 +757,26 @@ struct Object3
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkStringPtr_ctor_2(void*, void*);
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArray_hkFileSystem_Entry*, int);
 
-void hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack(Object* apArg1, Entry* e)
+void hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack(hkArray_hkFileSystem_Entry* apArg1, Entry* e)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 0x28);
     }
-    Object3* value4 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40) != 0)
+    Object3* value4 = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 40);
-        sub->m0 = e->m0;
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 40);
+        sub->m0 = e->m_fs;
         hkStringPtr_ctor_2(&sub->m8, &e->m8);
-        sub->m10 = e->m10;
-        sub->m18 = e->m18;
-        sub->m20 = e->m20;
+        sub->m10 = e->m_mtime;
+        sub->m18 = e->m_size;
+        sub->m20 = e->m_flags;
         value4 = sub;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArray_hkFileSystem_Entry_hkContainerHeapAllocator_pushBack
 
@@ -785,26 +785,26 @@ namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack {
 struct Item8;
 struct Object;
 
-struct LocalObject {
-    void* items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArray_hkStringPtr {
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,Object*,int32_t);
 void hkStringPtr_ctor_2(Item8*,void*);
 
-void hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack(LocalObject* array, const void* e)
+void hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack(hkArray_hkStringPtr* array, const void* e)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (Object*)array, 8);
 
-    void* slot = (char*)array->items + (int64_t)array->size * 8;
+    void* slot = (char*)array->m_data + (int64_t)array->m_size * 8;
     if (slot != 0)
         hkStringPtr_ctor_2((Item8*)slot, (void*)e);
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_pushBack
 

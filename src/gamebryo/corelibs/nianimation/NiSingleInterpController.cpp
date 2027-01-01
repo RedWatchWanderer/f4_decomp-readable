@@ -118,13 +118,13 @@ public:
     void NiSingleInterpController_LoadBinary(NiStream& stream);
 
     unsigned char unknown010[0x38];
-    NiPointer<NiInterpolator> interpolator;
+    NiPointer<NiInterpolator> m_spInterpolator;
 };
 
 void NiSingleInterpController::NiSingleInterpController_LoadBinary(NiStream& kStream)
 {
     NiInterpController::NiInterpController_LoadBinary(kStream);
-    interpolator = static_cast<NiInterpolator*>(kStream.NiStream_ResolveLinkID());
+    m_spInterpolator = static_cast<NiInterpolator*>(kStream.NiStream_ResolveLinkID());
 }
 }   // namespace ns_NiSingleInterpController_LoadBinary
 
@@ -198,7 +198,7 @@ class NiSingleInterpController
 {
 public:
     char pad00[0x48];
-    NiInterpolator* interpolator;   // 0x48
+    NiInterpolator* m_spInterpolator;   // 0x48
 
     bool NiSingleInterpController_SaveBinary(NiStream& stream);
 };
@@ -209,7 +209,7 @@ void NiInterpController_SaveBinary(NiSingleInterpController* controller, NiStrea
 bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream& kStream)
 {
     NiInterpController_SaveBinary(this, &kStream);
-    return kStream.Process(interpolator);
+    return kStream.Process(m_spInterpolator);
 }
 }   // namespace ns_NiSingleInterpController_SaveBinary
 
@@ -283,9 +283,9 @@ extern uint16_t NiInterpController_INVALID_INDEX;   // the invalid interpolator 
 class BSFixedString
 {
 public:
-    bool operator==(const BSFixedString& other) const { return _data == other._data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const char* _data;
+    const char* pData;
 };
 
 // src: RTTI (NiObjectNET)
@@ -295,7 +295,7 @@ public:
     virtual ~NiObjectNET();
 
     unsigned char unknown008[0x8];
-    BSFixedString name;
+    BSFixedString m_kName;
 };
 
 // src: RTTI (NiSingleInterpController)
@@ -306,12 +306,12 @@ public:
     uint16_t NiSingleInterpController_GetInterpolatorIndexFx(const BSFixedString& id) const;
 
     unsigned char unknown008[0x30];
-    NiObjectNET* target;
+    NiObjectNET* m_pkTarget;
 };
 
 uint16_t NiSingleInterpController::NiSingleInterpController_GetInterpolatorIndexFx(const BSFixedString& arName) const
 {
-    if (target->name == arName)
+    if (m_pkTarget->m_kName == arName)
         return 0;
     return NiInterpController_INVALID_INDEX;
 }
@@ -371,12 +371,12 @@ public:
     void NiSingleInterpController_SetInterpolator(NiInterpolator* value, uint16_t index);
 
     unsigned char unknown010[0x38];
-    NiPointer<NiInterpolator> interpolator;   // 048
+    NiPointer<NiInterpolator> m_spInterpolator;   // 048
 };
 
 void NiSingleInterpController::NiSingleInterpController_SetInterpolator(NiInterpolator* pkInterpolator, uint16_t usIndex)
 {
-    interpolator = pkInterpolator;
+    m_spInterpolator = pkInterpolator;
 }
 }   // namespace ns_NiSingleInterpController_SetInterpolator
 
@@ -454,10 +454,10 @@ public:
     uint16_t flagged : 1;
     uint16_t flagRest : 10;
     char pad12[0x1c - 0x12];
-    float startTime;                // 0x1c
-    float endTime;                  // 0x20
+    float m_fLoKeyTime;                // 0x1c
+    float m_fHiKeyTime;                  // 0x20
     char pad24[0x48 - 0x24];
-    Target_141c1fa60* target;       // 0x48
+    Target_141c1fa60* m_spInterpolator;       // 0x48
 };
 
 void NiInterpolator_GetActiveTimeRange(Target_141c1fa60* target, float* start, float* end, bool flag);
@@ -467,8 +467,8 @@ void NiSingleInterpController::NiSingleInterpController_ResetTimeExtrema()
     if (!IsFlagged())
     {
         NiInterpController_ResetTimeExtrema();
-        if (target)
-            NiInterpolator_GetActiveTimeRange(target, &startTime, &endTime, true);
+        if (m_spInterpolator)
+            NiInterpolator_GetActiveTimeRange(m_spInterpolator, &m_fLoKeyTime, &m_fHiKeyTime, true);
     }
 }
 }   // namespace ns_NiSingleInterpController_ResetTimeExtrema
@@ -497,13 +497,13 @@ class NiSingleInterpController : public NiInterpController
 public:
     void NiSingleInterpController_GuaranteeTimeRange(float start, float end);
 
-    NiInterpolator* interpolator;   // 048
+    NiInterpolator* m_spInterpolator;   // 048
 };
 
 void NiSingleInterpController::NiSingleInterpController_GuaranteeTimeRange(float fStartTime, float fEndTime)
 {
-    if (interpolator)
-        interpolator->GuaranteeTimeRange(fStartTime, fEndTime);
+    if (m_spInterpolator)
+        m_spInterpolator->GuaranteeTimeRange(fStartTime, fEndTime);
 }
 }   // namespace ns_NiSingleInterpController_GuaranteeTimeRange
 
@@ -536,14 +536,14 @@ public:
     void NiSingleInterpController_ProcessClone(NiCloningProcess& cloning);
 
     unsigned char unknown010[0x38];
-    NiInterpolator* interpolator;
+    NiInterpolator* m_spInterpolator;
 };
 
 void NiSingleInterpController::NiSingleInterpController_ProcessClone(NiCloningProcess& kCloning)
 {
     NiTimeController::NiTimeController_ProcessClone(kCloning);
-    if (interpolator)
-        interpolator->ProcessClone(kCloning);
+    if (m_spInterpolator)
+        m_spInterpolator->ProcessClone(kCloning);
 }
 }   // namespace ns_NiSingleInterpController_ProcessClone
 
@@ -552,7 +552,7 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x40];
-	volatile unsigned __int64 uiValue;
+	volatile unsigned __int64 m_spInterpolator;
 };
 extern void* NiSingleInterpController_vftable[];
 void NiInterpController_ctor(Object* apThis);
@@ -561,7 +561,7 @@ Object* NiSingleInterpController_ctor(Object* apThis)
 {
 	NiInterpController_ctor(apThis);
 	apThis->pVtable = NiSingleInterpController_vftable;
-	apThis->uiValue = 0;
+	apThis->m_spInterpolator = 0;
 	return apThis;
 }
 
@@ -633,12 +633,12 @@ public:
     virtual bool InterpTargetIsCorrectType(NiObjectNET* object) const;
 
     unsigned char unknown010[0x28];
-    NiObjectNET* target;   // 038
+    NiObjectNET* m_pkTarget;   // 038
 };
 
 bool NiSingleInterpController::NiSingleInterpController_TargetIsRequiredType() const
 {
-    return InterpTargetIsCorrectType(target);
+    return InterpTargetIsCorrectType(m_pkTarget);
 }
 }   // namespace ns_NiSingleInterpController_TargetIsRequiredType
 
@@ -727,7 +727,7 @@ public:
     void* unk30;
     NiObjectNET* m_pkTarget;
     NiTimeController* m_spNext_m_pObject;
-    NiInterpolator* interpolator;  // 48
+    NiInterpolator* m_spInterpolator;  // 48
 };
 
 
@@ -744,7 +744,7 @@ struct InterpolatorRefCount {
 // the memory to the engine heap when bit 0 of flags is set.
 void* ScalarDeletingDestructor(NiSingleInterpController* object, unsigned int flags)
 {
-    NiInterpolator* interpolator = object->interpolator;
+    NiInterpolator* interpolator = object->m_spInterpolator;
     if (interpolator && _InterlockedDecrement(&reinterpret_cast<InterpolatorRefCount*>(interpolator)->refCount) == 0) {
         interpolator->DeleteThis();
     }

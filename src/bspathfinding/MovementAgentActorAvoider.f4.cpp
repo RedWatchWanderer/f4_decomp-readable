@@ -465,7 +465,7 @@ template <class T, class Allocator, unsigned int N>
 class BSTObjectArena : public Allocator {
 public:
     struct Page {
-        T aObjects[N];
+        T cBuffer[N];
         Page* pNext;
     };
 
@@ -535,9 +535,9 @@ public:
     ObstacleMovingSphere();
     ~ObstacleMovingSphere();
     // src: reasoned (seven floats, copied member-wise; field names guessed)
-    NiPoint3 kApex;
+    NiPoint3 SphereData_Center;
     NiPoint3 kAxis;
-    float fHalfAngle;
+    float SphereData_Velocity_z;
 };
 namespace Utilities {
 bool BuildVOForMovingSphere(float fRadius, const NiPoint3& rkPosition, float fOtherRadius, const NiPoint3& rkVelocity, ObstacleMovingSphere& rObstacle);
@@ -599,7 +599,7 @@ class MovementAgent {
 public:
     virtual ~MovementAgent();
     uint32_t uiRefCount;
-    IMovementState* pMovementController;
+    IMovementState* pMovementState;
 };
 
 class IMovementQueryActorAvoidance {
@@ -626,7 +626,7 @@ bool MovementAgentActorAvoider::GetSphereObstacles(BSTObjectArena<VelocityObstac
 {
     arMovingSphereObstacles.Clear(false);
     if (spRequest) {
-        float fRadius = pMovementController->DoGetMovementRadius();
+        float fRadius = pMovementState->DoGetMovementRadius();
         for (uint32_t i = 0; i < AvoidActorsA.GetSize(); ++i) {
             if (spRequest->QActorAvoidanceParameters().ShouldAvoidActor(MyID, Priority, AvoidActorsA[i].uiID, AvoidActorsA[i].Priority)) {
                 VelocityObstacle::ObstacleMovingSphere robstacle;

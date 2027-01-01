@@ -228,22 +228,22 @@ void GetMidpoint(const GenerationParams& arParams, NiPoint3& arMidpoint)
 // @f4 0x141cdae20  bsmain/BSProceduralGeometry.cpp:1078
 struct Params
 {
-    float v0;                           // 0x00
-    float v1;                           // 0x04
-    float v2;                           // 0x08
-    float v3;                           // 0x0c
-    float v4;                           // 0x10
+    float fLength;                           // 0x00
+    float fLengthVar;                           // 0x04
+    float fWidth;                           // 0x08
+    float fChildWidthMultiplier;                           // 0x0c
+    float fArcOffset;                           // 0x10
     char pad14[4];
-    uint8_t flag0;                      // 0x18
-    uint8_t flag1;                      // 0x19
+    uint8_t bFadeMainBolt;                      // 0x18
+    uint8_t bFadeChildBolts;                      // 0x19
 
     bool BSProceduralGeometry_Lightning_operator_eq_ProcessParams(const Params& arParam2) const;
 };
 
 bool Params::BSProceduralGeometry_Lightning_operator_eq_ProcessParams(const Params& arParam2) const
 {
-    return v0 == arParam2.v0 && v1 == arParam2.v1 && v2 == arParam2.v2 && v3 == arParam2.v3 && v4 == arParam2.v4
-        && flag0 == arParam2.flag0 && flag1 == arParam2.flag1;
+    return fLength == arParam2.fLength && fLengthVar == arParam2.fLengthVar && fWidth == arParam2.fWidth && fChildWidthMultiplier == arParam2.fChildWidthMultiplier && fArcOffset == arParam2.fArcOffset
+        && bFadeMainBolt == arParam2.bFadeMainBolt && bFadeChildBolts == arParam2.bFadeChildBolts;
 }
 
 // @f4 0x141cdc830  bsmain/BSProceduralGeometry.cpp:849

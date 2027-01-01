@@ -210,13 +210,13 @@ class BSGeometry {
 public:
     struct RendererData {
         unsigned char rendererState[8];
-        unsigned int refCount;
+        unsigned int m_uiRefCount;
     };
 
     unsigned char geometryState[0x140];
     RendererData* rendererData;
     unsigned char registrationState[0x11];
-    bool registered;
+    bool Registered;
 };
 
 class BSBatchRenderer {
@@ -257,9 +257,9 @@ extern __declspec(thread) BSBatchRenderer::GeometryGroup* BSBatchRenderer_pCurre
 
 // src: PC_PDB_2019 0x142860a60
 void BSMTAManager::RegisterObject(BSGeometry* apGeometry) {
-    if (!apGeometry->registered) {
+    if (!apGeometry->Registered) {
         BSGeometry::RendererData* rendererData = apGeometry->rendererData;
-        if (rendererData && rendererData->refCount > 1) {
+        if (rendererData && rendererData->m_uiRefCount > 1) {
             const unsigned int count = BSMTAManager_CalculateBoneMatricesTasksA.GetSize();
             unsigned int index = static_cast<unsigned int>(-1);
             for (unsigned int i = 0; i < count && index == static_cast<unsigned int>(-1); ++i) {
@@ -270,7 +270,7 @@ void BSMTAManager::RegisterObject(BSGeometry* apGeometry) {
                 BSMTAManager_CalculateBoneMatricesTasksA.Add(apGeometry);
         }
         BSMTAManager_RegisterObjectTasksA.Add(apGeometry, BSBatchRenderer_iGroupingAlphas, BSBatchRenderer_pCurrentAlphaGroup, BSBatchRenderer_bAlphaGroupZPrePass);
-        apGeometry->registered = true;
+        apGeometry->Registered = true;
     }
 }
 }   // namespace ns_BSMTAManager_RegisterObject
@@ -760,20 +760,20 @@ struct Object
     Object* unk140;
 };
 
-struct Array
+struct BSTArray_BSMTAManager_CalculateBoneMatricesTask
 {
-    Object** items;
+    Object** pBuffer;
     uint64_t unk08;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-uint32_t Find_BSMTAManager_CalculateBoneMatricesTask_ArrayEqualFunctor(Array* arArray, Object** arValue, uint32_t aiStartIndex)
+uint32_t Find_BSMTAManager_CalculateBoneMatricesTask_ArrayEqualFunctor(BSTArray_BSMTAManager_CalculateBoneMatricesTask* arArray, Object** arValue, uint32_t aiStartIndex)
 {
     uint32_t found = UINT32_MAX;
     uint32_t index = aiStartIndex;
-    while (index < arArray->size && found == UINT32_MAX)
+    while (index < arArray->iSize && found == UINT32_MAX)
     {
-        Object* item = arArray->items[index];
+        Object* item = arArray->pBuffer[index];
         if (item->unk140 == (*arValue)->unk140)
             found = index;
         ++index;
@@ -788,10 +788,10 @@ struct Object
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -818,32 +818,32 @@ struct Object
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject;
+    uint64_t m_uFlags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
-    void* unk140;
+    void* spSkinInstance;
 };
 
-struct Array
+struct BSTArray_BSMTAManager_CalculateBoneMatricesTask
 {
-    Object** items;
-    uint32_t unk08;
+    Object** pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-uint32_t Find_BSMTAManager_CalculateBoneMatricesTask_BSTArray(Array* arArray, Object** arValue)
+uint32_t Find_BSMTAManager_CalculateBoneMatricesTask_BSTArray(BSTArray_BSMTAManager_CalculateBoneMatricesTask* arArray, Object** arValue)
 {
     uint32_t found = UINT32_MAX;
-    for (uint32_t i = 0; i < arArray->size && found == UINT32_MAX; ++i)
+    for (uint32_t i = 0; i < arArray->iSize && found == UINT32_MAX; ++i)
     {
-        Object* item = arArray->items[i];
-        if (item->unk140 == (*arValue)->unk140)
+        Object* item = arArray->pBuffer[i];
+        if (item->spSkinInstance == (*arValue)->spSkinInstance)
             found = i;
     }
     return found;
@@ -937,13 +937,13 @@ class JobData {
 public:
     JobData();
 
-    BSTArray jobs;
-    BSTArray done;
-    void* event;
+    BSTArray RegisterBatchRendererPassA;
+    BSTArray RegisterGeometryGroupPassA;
+    void* FinishedEvent;
 };
 
 // src: modding community (Buffout 4 PDB)
-JobData::JobData() : event(CreateEventA(0, 0, 0, 0))
+JobData::JobData() : FinishedEvent(CreateEventA(0, 0, 0, 0))
 {
 }
 }
@@ -1298,14 +1298,14 @@ void BSBatchRenderer_RegisterPass(void* first, void* second);
 struct Pair {
     void BSMTAManager_RegisterBatchRendererPassTask_Execute();
 
-    void* first;
-    void* second;
+    void* pBatchRenderer;
+    void* pRenderPass;
 };
 
 // Forwards the pair's two values to the shared routine.
 void Pair::BSMTAManager_RegisterBatchRendererPassTask_Execute()
 {
-    BSBatchRenderer_RegisterPass(first, second);
+    BSBatchRenderer_RegisterPass(pBatchRenderer, pRenderPass);
 }
 
 // @f4 0x142861ac0  bsshader/BSMTAManager.cpp:221

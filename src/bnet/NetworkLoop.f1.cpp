@@ -55,14 +55,14 @@ struct FixedString : StringStorage {
   }
 };
 struct StatusMessage {
-  size_t capacity, length;
-  char buffer[256];
+  size_t capacity, m_length;
+  char m_buffer[256];
   void assign(const char *text);
 };
 extern void bnet_impl_detail_FixedString_Append_char_256_0_uint64(StatusMessage *, const char *, size_t);
 __forceinline void StatusMessage::assign(const char *text) {
-  length = 0;
-  buffer[0] = 0;
+  m_length = 0;
+  m_buffer[0] = 0;
   if (!text) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
       bnet_Logger_Log_bnet_BdkMemoryLogT(::bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");

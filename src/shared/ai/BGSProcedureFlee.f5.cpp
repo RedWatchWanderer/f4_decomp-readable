@@ -17,9 +17,9 @@ extern "C" const __m128 DirectX_g_XMInfinity;
 struct FleeProcedureState
 {
     unsigned char pad_0000[0x34];
-    float fAvoidanceRadius;
+    float fAvoidNodeRadius;
     unsigned char pad_0038[0x2a];
-    bool bCheckActor;
+    bool bForgetDeadThreats;
 }; // src: reasoned
 
 class BSPathingAvoidNode
@@ -127,10 +127,10 @@ struct ActorFleeStateView
 
 struct lambda_fd6042d759cfc159b9459f558d788a84
 {
-    FleeProcedureState* procedure;
-    const NiPoint3A& actorLocation;
-    ActorFleeStateView* actor;
-    AvoidNodeArray*& avoidNodes;
+    FleeProcedureState* __this;
+    const NiPoint3A& ractorLocC;
+    ActorFleeStateView* arActor;
+    AvoidNodeArray*& pavoidNodeArray;
 
     __int64 operator()(const ReferenceHandle& arHandle, bool& abShouldRemove) const;
 };
@@ -147,14 +147,14 @@ __int64 lambda_fd6042d759cfc159b9459f558d788a84::operator()(
     abShouldRemove = spref == nullptr ||
                         (formFlags = spref->iFormFlags,
                          (static_cast<unsigned char>(formFlags >> 11) & 1) != 0) ||
-                        (procedure->bCheckActor &&
+                        (__this->bForgetDeadThreats &&
                          ((TESObjectREFR *)spref)->IsDead(false));
     if (!abShouldRemove)
     {
-        const float squaredRadius = procedure->fAvoidanceRadius * procedure->fAvoidanceRadius;
+        const float squaredRadius = __this->fAvoidNodeRadius * __this->fAvoidNodeRadius;
         const float cost = squaredRadius > 100.0f ? squaredRadius : 100.0f;
         __declspec(align(16)) NiPoint3A vectorToActor;
-        _mm_store_ps(reinterpret_cast<float*>(&vectorToActor), _mm_sub_ps(object->data.Location, actorLocation));
+        _mm_store_ps(reinterpret_cast<float*>(&vectorToActor), _mm_sub_ps(object->data.Location, ractorLocC));
         __m128 vectorToActorValue = static_cast<__m128>(vectorToActor);
         __m128 squaredVector = _mm_mul_ps(vectorToActorValue, vectorToActorValue);
         __m128 shuffledVector = _mm_shuffle_ps(squaredVector, squaredVector, 0x66);
@@ -166,15 +166,15 @@ __int64 lambda_fd6042d759cfc159b9459f558d788a84::operator()(
         vectorLength = _mm_and_ps(
             _mm_cmpneq_ps(DirectX_g_XMInfinity, vectorLength), vectorLength);
 
-        ActorState* actorState = &actor->movementState;
+        ActorState* actorState = &arActor->movementState;
         ActorStateRadiusFunction* functions =
             reinterpret_cast<ActorStateRadiusFunction*>(*reinterpret_cast<void***>(actorState));
         float distance = _mm_cvtss_f32(vectorLength);
         distance -= functions[11](actorState);
-        const float radius = distance < procedure->fAvoidanceRadius ? distance : procedure->fAvoidanceRadius;
+        const float radius = distance < __this->fAvoidNodeRadius ? distance : __this->fAvoidNodeRadius;
         if (radius > 0.0f)
         {
-            AvoidNodeArray* arr = avoidNodes;
+            AvoidNodeArray* arr = pavoidNodeArray;
             arr->Add(BSPathingAvoidNode(object->data.Location, radius, cost));
         }
     }

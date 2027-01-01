@@ -20,16 +20,16 @@ public:
         std_vector_Tidy_FixedString_64(this);
     }
 
-    void* m_begin;
-    void* m_end;
-    void* m_capacity;
+    void* _Myfirst;
+    void* _Mylast;
+    void* _Myend;
 };
 
 class FixedVector : public VectorBase {
 public:
     ~FixedVector()
     {
-        if (m_begin == m_end)
+        if (_Myfirst == _Mylast)
             bnet_impl_FixedVector_ClearStaticBuffer_64_40(this);
         else
             std_vector_clear_FixedString_64(this);

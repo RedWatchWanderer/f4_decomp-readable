@@ -84,9 +84,9 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);
 
     virtual size_t DoWrite(const void* buffer, size_t bytes);
-    template<class T> void Write(const T& value) { absoluteCurrentPos += DoWrite(&value, sizeof(T)); }
-    template<class T> void WriteArray(const T* values, unsigned int count) { absoluteCurrentPos += DoWrite(values, count * static_cast<unsigned int>(sizeof(T))); }
-    size_t absoluteCurrentPos;
+    template<class T> void Write(const T& value) { m_uiAbsoluteCurrentPos += DoWrite(&value, sizeof(T)); }
+    template<class T> void WriteArray(const T* values, unsigned int count) { m_uiAbsoluteCurrentPos += DoWrite(values, count * static_cast<unsigned int>(sizeof(T))); }
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream
@@ -143,8 +143,8 @@ public:
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1C;
-    uint32_t value20;  // 20
-    uint32_t value24;  // 24
+    uint32_t m_uiControlPointCount;  // 20
+    uint32_t m_uiCompactControlPointCount;  // 24
 };
 
 bool NiObject_IsEqual(NiBSplineData* object, NiBSplineData* other);  // the base class's IsEqual
@@ -156,8 +156,8 @@ bool IsEqual(NiBSplineData* object, NiBSplineData* pkObject)
     if (!NiObject_IsEqual(object, pkObject)) {
         return false;
     }
-    if (pkObject->value20 != object->value20 ||
-        pkObject->value24 != object->value24) {
+    if (pkObject->m_uiControlPointCount != object->m_uiControlPointCount ||
+        pkObject->m_uiCompactControlPointCount != object->m_uiCompactControlPointCount) {
         return false;
     }
     return true;
@@ -198,15 +198,15 @@ extern "C" volatile long NiRefObject_ms_uiObjects;
 struct NiBSplineData {
     void* vtable;
     uint64_t unk08;
-    void* ptr10;
-    void* ptr18;
+    void* m_pafControlPoints;
+    void* m_pasCompactControlPoints;
 };
 
 extern "C" void NiBSplineData_dtor(NiBSplineData* self)
 {
     self->vtable = &NiBSplineData_vftable;
-    NiFree_NiMemoryDefines(self->ptr10);
-    NiFree_NiMemoryDefines(self->ptr18);
+    NiFree_NiMemoryDefines(self->m_pafControlPoints);
+    NiFree_NiMemoryDefines(self->m_pasCompactControlPoints);
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
@@ -251,17 +251,17 @@ extern "C" uint32_t NiBSplineData_InsertControlPoints(NiBSplineData* self, const
 // @f4 0x141c35670  gamebryo/corelibs/nianimation/NiBSplineData.cpp:77
 namespace ns_NiBSplineData_InsertAndCompactControlPoints {
 // Converted block returned by value: the 16-bit data plus two float extents.
-struct ConvertedBlock
+struct NiCompUtility_NiCompArray
 {
-	unsigned short* data;
-	float width;
-	float height;
+	unsigned short* m_asArray;
+	float m_fOffset;
+	float m_fHalfRange;
 	void* extra;
 };
 
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
-ConvertedBlock NiCompUtility_CompressFloatArray(const void* source, unsigned int count);
+NiCompUtility_NiCompArray NiCompUtility_CompressFloatArray(const void* source, unsigned int count);
 
 // Owner of a growable buffer of 16-bit values.
 struct NiBSplineData
@@ -280,19 +280,19 @@ unsigned int NiBSplineData::NiBSplineData_InsertAndCompactControlPoints(const vo
 {
 	unsigned int uiNewSize = m_uiCompactControlPointCount + uiCount * uiDimension;
 	unsigned short* pasNewCPArray = (unsigned short*)NiMalloc_uint64((size_t)uiNewSize * sizeof(unsigned short));
-	ConvertedBlock kArray = NiCompUtility_CompressFloatArray(pafControlPoints, uiCount * uiDimension);
-	*fHalfRange = kArray.height;
-	*fOffset = kArray.width;
+	NiCompUtility_NiCompArray kArray = NiCompUtility_CompressFloatArray(pafControlPoints, uiCount * uiDimension);
+	*fHalfRange = kArray.m_fHalfRange;
+	*fOffset = kArray.m_fOffset;
 	unsigned int newBytes = uiNewSize * sizeof(unsigned short);
 	unsigned int uiOldSizeInBytes = m_uiCompactControlPointCount * sizeof(unsigned short);
 	memcpy_s(pasNewCPArray, newBytes, m_pasCompactControlPoints, uiOldSizeInBytes);
 	unsigned short* pasNewCPInsert = pasNewCPArray + m_uiCompactControlPointCount;
-	memcpy_s(pasNewCPInsert, newBytes - uiOldSizeInBytes, kArray.data, newBytes - uiOldSizeInBytes);
+	memcpy_s(pasNewCPInsert, newBytes - uiOldSizeInBytes, kArray.m_asArray, newBytes - uiOldSizeInBytes);
 	unsigned short* oldBuffer = m_pasCompactControlPoints;
 	m_uiCompactControlPointCount = uiNewSize;
 	NiFree_NiMemoryDefines(oldBuffer);
 	m_pasCompactControlPoints = pasNewCPArray;
-	NiFree_NiMemoryDefines(kArray.data);
+	NiFree_NiMemoryDefines(kArray.m_asArray);
 	return (unsigned int)(pasNewCPInsert - pasNewCPArray);
 }
 }   // namespace ns_NiBSplineData_InsertAndCompactControlPoints
@@ -300,24 +300,24 @@ unsigned int NiBSplineData::NiBSplineData_InsertAndCompactControlPoints(const vo
 // @f4 0x141c357c0  gamebryo/corelibs/nianimation/NiBSplineData.cpp:142
 namespace ns_NiBSplineData_GetValueDegree3 {
 // Cubic B-spline basis: the weights of the four control points around one time.
-class CubicSplineBasis
+class NiBSplineBasis_float_3
 {
 public:
     void ComputeBasisWeights(float t, int& minIndex, int& maxIndex);
 
-    int quantity;
-    float values[4];
+    int m_iQuantity;
+    float m_afValue[4];
 };
 
-CubicSplineBasis* NiBSplineBasisData_GetDegree3Basis(NiBSplineBasisData* basisData);
+NiBSplineBasis_float_3* NiBSplineBasisData_GetDegree3Basis(NiBSplineBasisData* basisData);
 
 // B-spline control point data (an NiObject): control point floats after the ref count.
 class NiBSplineData
 {
 public:
     void* vtable;
-    unsigned int refCount;
-    float* controlPoints;
+    unsigned int m_uiRefCount;
+    float* m_pafControlPoints;
 public:
     void GetValueDegree3(float t, float* out, unsigned int dimension, NiBSplineBasisData* basisData, unsigned int handle);
 };
@@ -329,17 +329,17 @@ void NiBSplineData::GetValueDegree3(float fTime, float* afPos, unsigned int uiDi
 {
     int iMin = 0;
     int iMax = 0;
-    CubicSplineBasis* kBasis = NiBSplineBasisData_GetDegree3Basis(pkBasisData);
+    NiBSplineBasis_float_3* kBasis = NiBSplineBasisData_GetDegree3Basis(pkBasisData);
     kBasis->ComputeBasisWeights(fTime, iMin, iMax);
 
-    const float* pfSource = controlPoints + kControlPointHandle + iMin * uiDimension;
-    float fBasisValue = kBasis->values[0];
+    const float* pfSource = m_pafControlPoints + kControlPointHandle + iMin * uiDimension;
+    float fBasisValue = kBasis->m_afValue[0];
     for (unsigned int i = 0; i < uiDimension; ++i)
         afPos[i] = fBasisValue * *pfSource++;
 
     for (int k = iMin + 1, j = 1; k <= iMax; ++k, ++j)
     {
-        fBasisValue = kBasis->values[j];
+        fBasisValue = kBasis->m_afValue[j];
         for (unsigned int i = 0; i < uiDimension; ++i)
             afPos[i] += fBasisValue * *pfSource++;
     }
@@ -624,8 +624,8 @@ namespace ns_NiStreamLoadBinary_short_uint {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -645,32 +645,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Reads count values from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamLoadBinary<short>(NiStream& kStream, short* pValue, uint32_t uiNumEls)
 {
-    NiBinaryStreamLoad(*kStream.input, pValue, uiNumEls);
+    NiBinaryStreamLoad(*kStream.m_pkIstr, pValue, uiNumEls);
 }
 }   // namespace ns_NiStreamLoadBinary_short_uint
 
@@ -680,8 +680,8 @@ namespace ns_NiStreamSaveBinary_short_uint {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -701,32 +701,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Writes count values to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamSaveBinary<short>(NiStream& arStream, short* apValue, uint32_t auiNumEls)
 {
-    NiBinaryStreamSave(*arStream.output, apValue, auiNumEls);
+    NiBinaryStreamSave(*arStream.m_pkOstr, apValue, auiNumEls);
 }
 }   // namespace ns_NiStreamSaveBinary_short_uint
 
@@ -756,14 +756,14 @@ class NiBSplineData : public NiRefObject
 public:
     virtual __forceinline ~NiBSplineData() throw()
     {
-        NiFree_NiMemoryDefines(controlPoints);
-        NiFree_NiMemoryDefines(compactControlPoints);
+        NiFree_NiMemoryDefines(m_pafControlPoints);
+        NiFree_NiMemoryDefines(m_pasCompactControlPoints);
     }
 
     NiBSplineData* NiBSplineData_scalar_deleting_dtor(uint32_t flags);
 
-    void* controlPoints;
-    void* compactControlPoints;
+    void* m_pafControlPoints;
+    void* m_pasCompactControlPoints;
 };
 
 NiBSplineData* NiBSplineData::NiBSplineData_scalar_deleting_dtor(uint32_t flags)
@@ -783,32 +783,32 @@ NiBSplineData* NiBSplineData::NiBSplineData_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x141c35d40  gamebryo/corelibs/nianimation/nibsplinebasis.inl:166
 namespace ns_NiBSplineBasis_float_3_Compute {
-struct CubicSplineBasis
+struct NiBSplineBasis_float_3
 {
-    int count;
+    int m_iQuantity;
     float weight0, weight1, weight2, weight3;
-    float lastTime;
-    int first, last;
+    float m_fLastTime;
+    int m_iMin, m_iMax;
     void ComputeBasisWeights(float time, int& start, int& end);
 };
 // Caches the span for a time value and computes the four cubic spline basis weights, handling counts from 4 to 7 and above.
 // src: Fallout New Vegas CubicSplineBasis::ComputeBasisWeights reference.
-void CubicSplineBasis::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
+void NiBSplineBasis_float_3::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
 {
-    if (*reinterpret_cast<unsigned int*>(&fTime) == *reinterpret_cast<unsigned int*>(&lastTime))
+    if (*reinterpret_cast<unsigned int*>(&fTime) == *reinterpret_cast<unsigned int*>(&m_fLastTime))
     {
-        iMin = first;
-        iMax = last;
+        iMin = m_iMin;
+        iMax = m_iMax;
         return;
     }
-    *reinterpret_cast<unsigned int*>(&lastTime) = *reinterpret_cast<unsigned int*>(&fTime);
-    int iQm3 = count - 3;
-    int i = !(fTime >= 1.0f) ? int(fTime * iQm3) + 3 : count - 1;
-    first = iMin = i - 3;
-    last = iMax = i;
+    *reinterpret_cast<unsigned int*>(&m_fLastTime) = *reinterpret_cast<unsigned int*>(&fTime);
+    int iQm3 = m_iQuantity - 3;
+    int i = !(fTime >= 1.0f) ? int(fTime * iQm3) + 3 : m_iQuantity - 1;
+    m_iMin = iMin = i - 3;
+    m_iMax = iMax = i;
     float scaledTime = float(iQm3) * fTime;
     const float third = 1.0f / 3.0f;
-    if (count >= 7)
+    if (m_iQuantity >= 7)
     {
         int iQm2 = iQm3 + 1;
         int iQm1 = iQm2 + 1;
@@ -839,7 +839,7 @@ void CubicSplineBasis::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
         weight2 = middle * tb + ft * right;
         weight3 = tc * right;
     }
-    else if (count == 6)
+    else if (m_iQuantity == 6)
     {
         if (i == 3)
         {
@@ -886,7 +886,7 @@ void CubicSplineBasis::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
             weight3 = right * tc;
         }
     }
-    else if (count == 5)
+    else if (m_iQuantity == 5)
     {
         if (i == 3)
         {
@@ -916,7 +916,7 @@ void CubicSplineBasis::ComputeBasisWeights(float fTime, int& iMin, int& iMax)
             weight3 = right * tc;
         }
     }
-    else if (count == 4)
+    else if (m_iQuantity == 4)
     {
         float lower = 1.0f - scaledTime;
         float right = scaledTime * scaledTime;

@@ -75,10 +75,10 @@ public:
 		BoundingVolume(const hclConvexHeightFieldShape& shape, const hkSimdFloat32& radius, const hkTransformf& transform);
 
 		// Q14: stand-in inline member: the particle lies inside the bounding sphere
-		inline bool canCollide(const hkVector4f& position) const { return (m_center.distanceToSquared(position) - m_radiusSquared).getReal() < 0.0f; }
+		inline bool canCollide(const hkVector4f& position) const { return (m_center.distanceToSquared(position) - m_distanceSqr).getReal() < 0.0f; }
 
 		hkVector4f m_center;
-		hkSimdFloat32 m_radiusSquared;
+		hkSimdFloat32 m_distanceSqr;
 	};
 };
 
@@ -151,16 +151,16 @@ struct ContactPoint
 {
 	hkVector4f m_contactPoint;
 	hkVector4f m_contactNormal;
-	hkVector4f m_collidableVelocity;
+	hkVector4f m_contactVelocity;
 };
 
 struct hclContactPointSet
 {
-	ContactPoint* m_contactData;
+	ContactPoint* m_contactPoints;
 	uint64_t m_particleIndices;
-	hkBool* m_isPinched;
-	hkBool* m_wasContacted;
-	hkInt8* m_priorities;
+	hkBool* m_contactEnabled;
+	hkBool* m_particlePinched;
+	hkInt8* m_contactPinchPriority;
 	uint64_t unk28;
 };
 
@@ -191,7 +191,7 @@ public:
 	hkArray<const void*> m_allActions;
 	hkArray<int> m_allActionIds;
 	hclContactPointSet m_contactPointSet;
-	int m_numRuntimeCollidables;
+	int m_runtimeCollidablesSize;
 	int m_runtimeCollidablesCapacity;
 	hclCollidable* m_runtimeCollidables;
 };
@@ -199,18 +199,18 @@ public:
 class hclPinchedContactHandlerCPU
 {
 public:
-	hkBool* m_isPinched;
-	hkBool* m_wasContacted;
-	hkInt8* m_priorities;
-	ContactPoint* m_contactData;
+	hkBool* m_contactEnabledInOut;
+	hkBool* m_particlePinchedInOut;
+	hkInt8* m_contactPinchPriorityInOut;
+	ContactPoint* m_contactPointsOut;
 	hkUint16 m_firstParticle;
 
 	// Q14: stand-in constructor (fields read in the order the original reads them)
 	inline hclPinchedContactHandlerCPU(hclSimClothInstance* simClothInstance, const hclSimClothData* simClothData)
-		: m_isPinched(simClothInstance->m_contactPointSet.m_isPinched)
-		, m_wasContacted(simClothInstance->m_contactPointSet.m_wasContacted)
-		, m_priorities(simClothInstance->m_contactPointSet.m_priorities)
-		, m_contactData(simClothInstance->m_contactPointSet.m_contactData)
+		: m_contactEnabledInOut(simClothInstance->m_contactPointSet.m_contactEnabled)
+		, m_particlePinchedInOut(simClothInstance->m_contactPointSet.m_particlePinched)
+		, m_contactPinchPriorityInOut(simClothInstance->m_contactPointSet.m_contactPinchPriority)
+		, m_contactPointsOut(simClothInstance->m_contactPointSet.m_contactPoints)
 		, m_firstParticle(simClothData->m_minPinchedParticleIndex)
 	{
 	}
@@ -331,7 +331,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 	// Q14: one handler object serves every shape (the original passes the same stack slot at all eight calls)
 	hclRegularContactHandler regularContactHandler;
 	const int numStaticCollidables = simClothInstance->m_simClothData->m_perInstanceCollidables.getSize();
-	for (int i = 0; i < simClothInstance->m_numRuntimeCollidables; i++)
+	for (int i = 0; i < simClothInstance->m_runtimeCollidablesSize; i++)
 	{
 		const hclCollidable& collidable = simClothInstance->m_runtimeCollidables[i];
 		const bool dynamic = i >= numStaticCollidables;
@@ -1347,16 +1347,16 @@ struct ContactPoint
 {
 	hkVector4f m_contactPoint;
 	hkVector4f m_contactNormal;
-	hkVector4f m_collidableVelocity;
+	hkVector4f m_contactVelocity;
 };
 
 struct hclContactPointSet
 {
-	ContactPoint* m_contactData;
+	ContactPoint* m_contactPoints;
 	uint64_t m_particleIndices;
-	hkBool* m_isPinched;
-	hkBool* m_wasContacted;
-	hkInt8* m_priorities;
+	hkBool* m_contactEnabled;
+	hkBool* m_particlePinched;
+	hkInt8* m_contactPinchPriority;
 	uint64_t unk28;
 };
 
@@ -1397,11 +1397,11 @@ public:
 class hclPinchedContactHandlerCPU
 {
 public:
-	hkBool* m_isPinched;
-	hkBool* m_wasContacted;
-	hkInt8* m_priorities;
-	ContactPoint* m_contactData;
-	hkUint16 m_firstParticle;
+	hkBool* m_contactEnabledInOut;
+	hkBool* m_particlePinchedInOut;
+	hkInt8* m_contactPinchPriorityInOut;
+	ContactPoint* m_contactPointsOut;
+	hkUint16 m_minPinchedParticleIndex;
 };
 
 void hclSinkParticle(hkUint16 particleIndex, hkReal radius, hkReal friction, hkReal timestep);
@@ -1410,7 +1410,7 @@ void hclSinkHandler(const hkBool* isPinched, const hkBool* wasContacted, const h
 // Q14: stand-in body (the game's own body is matched separately): it only reads the particle lists
 void collideAndSolveSingleCollidable_hclTaperedCapsuleShape_hclPinchedContactHandlerCPU(const hclCollidable* pCollidable, const hkArray<hkUint16>& particles, const hkArray<hkReal>& radii, const hkArray<hkReal>& frictions, hclSimClothInstance* simClothInstance, float timestepf, hclPinchedContactHandlerCPU& contactHandler)
 {
-	hclSinkHandler(contactHandler.m_isPinched, contactHandler.m_wasContacted, contactHandler.m_priorities, contactHandler.m_contactData, contactHandler.m_firstParticle);
+	hclSinkHandler(contactHandler.m_contactEnabledInOut, contactHandler.m_particlePinchedInOut, contactHandler.m_contactPinchPriorityInOut, contactHandler.m_contactPointsOut, contactHandler.m_minPinchedParticleIndex);
 	for (int i = 0; i < particles.getSize(); i++)
 	{
 		hclSinkParticle(particles[i], radii[i], frictions[i], timestepf);
@@ -1490,11 +1490,11 @@ void _collectParticles(int collidableIndex, bool dynamic, hclSimClothInstance* s
 		if ((unsigned int)numPinch > 0)
 		{
 			hclPinchedContactHandlerCPU pinchedContactHandler;
-			pinchedContactHandler.m_isPinched = simClothInstance->m_contactPointSet.m_isPinched;
-			pinchedContactHandler.m_wasContacted = simClothInstance->m_contactPointSet.m_wasContacted;
-			pinchedContactHandler.m_priorities = simClothInstance->m_contactPointSet.m_priorities;
-			pinchedContactHandler.m_contactData = simClothInstance->m_contactPointSet.m_contactData;
-			pinchedContactHandler.m_firstParticle = simClothData->m_minPinchedParticleIndex;
+			pinchedContactHandler.m_contactEnabledInOut = simClothInstance->m_contactPointSet.m_contactEnabled;
+			pinchedContactHandler.m_particlePinchedInOut = simClothInstance->m_contactPointSet.m_particlePinched;
+			pinchedContactHandler.m_contactPinchPriorityInOut = simClothInstance->m_contactPointSet.m_contactPinchPriority;
+			pinchedContactHandler.m_contactPointsOut = simClothInstance->m_contactPointSet.m_contactPoints;
+			pinchedContactHandler.m_minPinchedParticleIndex = simClothData->m_minPinchedParticleIndex;
 			const int numParticlesToSolve = collectedPinchEnabledParticles.getSize();
 			hkLocalArray<hkReal> radii(numParticlesToSolve);
 			hkLocalArray<hkReal> frictions(numParticlesToSolve);

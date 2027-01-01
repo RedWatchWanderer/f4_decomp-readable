@@ -21,8 +21,8 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 public:
   char bufferState[0x40];
-  unsigned changeFlags;
-  bool HasChange(unsigned bit) const { return ((changeFlags >> bit) & 1) != 0; }
+  unsigned iChangeFlags;
+  bool HasChange(unsigned bit) const { return ((iChangeFlags >> bit) & 1) != 0; }
 };
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -50,10 +50,10 @@ inline void FreeSpellArray(void *block) {
 class TESSpellList : public BaseFormComponent {
 public:
   struct SpellData {
-    SpellItem **spells;
-    TESLevSpell **leveledSpells;
-    TESShout **shouts;
-    unsigned spellCount, leveledSpellCount, shoutCount;
+    SpellItem **pSpellsA;
+    TESLevSpell **pLevSpellsA;
+    TESShout **pShoutsA;
+    unsigned uiNumSpells, uiNumLevSpells, uiNumShouts;
   };
   SpellData *pSpellData;
   void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -66,54 +66,54 @@ void TESSpellList::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   unsigned iloadCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
   if (!iloadCount) {
     if (pSpellData) {
-      operator_delete_array(pSpellData->spells);
-      pSpellData->spells = 0;
-      pSpellData->spellCount = 0;
+      operator_delete_array(pSpellData->pSpellsA);
+      pSpellData->pSpellsA = 0;
+      pSpellData->uiNumSpells = 0;
     }
   } else {
-    if (iloadCount != pSpellData->spellCount) {
-      operator_delete_array(pSpellData->spells);
-      pSpellData->spells = new (formArray) SpellItem *[iloadCount];
-      pSpellData->spellCount = iloadCount;
+    if (iloadCount != pSpellData->uiNumSpells) {
+      operator_delete_array(pSpellData->pSpellsA);
+      pSpellData->pSpellsA = new (formArray) SpellItem *[iloadCount];
+      pSpellData->uiNumSpells = iloadCount;
     }
     for (unsigned i = 0; i < iloadCount; ++i) {
-      SpellItem *&slot = pSpellData->spells[i];
+      SpellItem *&slot = pSpellData->pSpellsA[i];
       slot = apLoadGameBuffer->LoadForm<SpellItem>();
     }
   }
   iloadCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
   if (!iloadCount) {
     if (pSpellData) {
-      FreeSpellArray(pSpellData->leveledSpells);
-      pSpellData->leveledSpells = 0;
-      pSpellData->leveledSpellCount = 0;
+      FreeSpellArray(pSpellData->pLevSpellsA);
+      pSpellData->pLevSpellsA = 0;
+      pSpellData->uiNumLevSpells = 0;
     }
   } else {
-    if (iloadCount != pSpellData->leveledSpellCount) {
-      FreeSpellArray(pSpellData->leveledSpells);
-      pSpellData->leveledSpells = new (spellArray) TESLevSpell *[iloadCount];
-      pSpellData->leveledSpellCount = iloadCount;
+    if (iloadCount != pSpellData->uiNumLevSpells) {
+      FreeSpellArray(pSpellData->pLevSpellsA);
+      pSpellData->pLevSpellsA = new (spellArray) TESLevSpell *[iloadCount];
+      pSpellData->uiNumLevSpells = iloadCount;
     }
     for (unsigned i = 0; i < iloadCount; ++i) {
-      TESLevSpell *&slot = pSpellData->leveledSpells[i];
+      TESLevSpell *&slot = pSpellData->pLevSpellsA[i];
       slot = apLoadGameBuffer->LoadForm<TESLevSpell>();
     }
   }
   iloadCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
   if (!iloadCount) {
     if (pSpellData) {
-      FreeSpellArray(pSpellData->shouts);
-      pSpellData->shouts = 0;
-      pSpellData->shoutCount = 0;
+      FreeSpellArray(pSpellData->pShoutsA);
+      pSpellData->pShoutsA = 0;
+      pSpellData->uiNumShouts = 0;
     }
   } else {
-    if (iloadCount != pSpellData->shoutCount) {
-      FreeSpellArray(pSpellData->shouts);
-      pSpellData->shouts = new (spellArray) TESShout *[iloadCount];
-      pSpellData->shoutCount = iloadCount;
+    if (iloadCount != pSpellData->uiNumShouts) {
+      FreeSpellArray(pSpellData->pShoutsA);
+      pSpellData->pShoutsA = new (spellArray) TESShout *[iloadCount];
+      pSpellData->uiNumShouts = iloadCount;
     }
     for (unsigned i = 0; i < iloadCount; ++i) {
-      TESShout *&slot = pSpellData->shouts[i];
+      TESShout *&slot = pSpellData->pShoutsA[i];
       slot = apLoadGameBuffer->LoadForm<TESShout>();
     }
   }

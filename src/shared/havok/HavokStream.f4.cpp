@@ -111,7 +111,7 @@ public:
     HavokError();
 
 private:
-    IgnoredLocationList ignoredLocations;
+    IgnoredLocationList m_disabledReports;
     DiagnosticMap disabledIds;
     void Disable(int32_t id)
     {
@@ -217,13 +217,13 @@ public:
 protected:
     void KillArray(hkArray<hkFileLine, hkContainerHeapAllocator>& a);
 public:
-    hkArray<hkFileLine, hkContainerHeapAllocator> m_array;
+    hkArray<hkFileLine, hkContainerHeapAllocator> m_disabledReports;
     hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> > m_map;
 };
 
 HavokError::~HavokError()
 {
-    KillArray(m_array);
+    KillArray(m_disabledReports);
     m_map.clearAndDeallocate(hkContainerHeapAllocator_s_alloc);
 }
 }   // namespace ns_HavokError_dtor

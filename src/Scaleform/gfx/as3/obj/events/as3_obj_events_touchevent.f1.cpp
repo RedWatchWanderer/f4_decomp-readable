@@ -4,11 +4,11 @@
 
 // @f4 0x14221f0a0  Scaleform/gfx/as3/obj/events/as3_obj_events_eventdispatcher.cpp:1211
 namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject {
-struct ReleaseRecord14221F0A0
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    uint64_t unk08;
+    uint64_t Bonus;
     uint8_t unk10[0x10];
 };
 
@@ -18,47 +18,47 @@ struct TargetObject14221F0A0
     void* target;
 };
 
-struct OwnerObject14221F0A0
+struct Scaleform_GFx_AS3_Traits
 {
     uint8_t unk000[0x80];
-    TargetObject14221F0A0* target;
+    TargetObject14221F0A0* pVM;
 };
 
-struct FunctionContext14221F0A0
+struct Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher
 {
     uint8_t unk000[0x28];
-    OwnerObject14221F0A0* owner;
+    Scaleform_GFx_AS3_Traits* pTraits;
 };
 
-void Scaleform_GFx_AS3_Value_ctor_ASString(ReleaseRecord14221F0A0* records, void* source);
-void Scaleform_GFx_AS3_ASVM_constructInstance(void* object, uint64_t* result, void* target, uint32_t count, ReleaseRecord14221F0A0* records);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(ReleaseRecord14221F0A0* record);
-void Scaleform_GFx_AS3_Value_ReleaseInternal(ReleaseRecord14221F0A0* record);
+void Scaleform_GFx_AS3_Value_ctor_ASString(Scaleform_GFx_AS3_Value* records, void* source);
+void Scaleform_GFx_AS3_ASVM_constructInstance(void* object, uint64_t* result, void* target, uint32_t count, Scaleform_GFx_AS3_Value* records);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* record);
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* record);
 
-uint64_t* Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(FunctionContext14221F0A0* context, uint64_t* result, void* type, bool bubbles, bool cancelable)
+uint64_t* Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher* context, uint64_t* result, void* type, bool bubbles, bool cancelable)
 {
     *result = 0;
 
-    ReleaseRecord14221F0A0 params[3];
+    Scaleform_GFx_AS3_Value params[3];
     Scaleform_GFx_AS3_Value_ctor_ASString(params, type);
 
     uint8_t extraByte = cancelable;
-    params[1].flags = 1;
+    params[1].Flags = 1;
     params[2].unk10[0] = extraByte;
-    OwnerObject14221F0A0* owner = context->owner;
-    params[1].unk08 = 0;
+    Scaleform_GFx_AS3_Traits* owner = context->pTraits;
+    params[1].Bonus = 0;
     params[1].unk10[0] = bubbles;
-    params[2].flags = 1;
-    params[2].unk08 = 0;
+    params[2].Flags = 1;
+    params[2].Bonus = 0;
 
-    TargetObject14221F0A0* targetObject = owner->target;
+    TargetObject14221F0A0* targetObject = owner->pVM;
     Scaleform_GFx_AS3_ASVM_constructInstance(targetObject, result, targetObject->target, 3, params);
 
-    ReleaseRecord14221F0A0* record = params + 3;
+    Scaleform_GFx_AS3_Value* record = params + 3;
     for (int index = 2; index >= 0; --index)
     {
         --record;
-        uint32_t flags = record->flags;
+        uint32_t flags = record->Flags;
         if ((int32_t)(flags & 0x1f) > 9)
         {
             uint8_t shifted = (uint8_t)(flags >> 9);
@@ -184,7 +184,7 @@ struct EventDispatcher {
     unsigned char pad0[0x20];
     unsigned int RefCount;
     unsigned char pad1[4];
-    void* pTraitsObj;
+    void* pTraits;
 protected:
     void DoDispatchEvent(Event* evt, DisplayObject* dispObject);  // src: PC_PDB_2019 0x1422213c0
 };
@@ -255,7 +255,7 @@ void Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::DoDispatchEvent
         this->RefCount = (this->RefCount + 1) & 0x8fbfffff;
     ++dispObject->RefCount;
 
-    TraitsObj* traitsObj = (TraitsObj*)this->pTraitsObj;
+    TraitsObj* traitsObj = (TraitsObj*)this->pTraits;
     VmObj* vm = (VmObj*)traitsObj->pVM;
     void* mheap = vm->MHeap;
 

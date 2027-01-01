@@ -64,10 +64,10 @@ public:
 
 class BSModsManager {
     void DownloadBinaryDataSyncCallback(BNetResult aeRes, uint64_t auiReqId, const char* apStr, BNetResult* apOutRes);
-    bool IsReady() const { return pPlatform && pPlatform->bInitialized && pAccountMgr && pAccountMgr->IsLoggedIn(true); }
+    bool IsReady() const { return pParent && pParent->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true); }
 public:
-    BSBethesdaPlatform* pPlatform;
-    BSBNetAccountManager* pAccountMgr;
+    BSBethesdaPlatform* pParent;
+    BSBNetAccountManager* pAccountManager;
 
     uint64_t DownloadBinaryDataAsync(const char* apId, int aiA, int aiB, const char* apPath, size_t aSize, Fn_t aCb);
     BNetResult DownloadBinaryData(const char* apId, int aiA, int aiB, const char* apPath, size_t aSize);
@@ -79,7 +79,7 @@ BNetResult BSModsManager::DownloadBinaryData(const char* apContentId, int aiProj
     BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
         uint64_t uirequestId = DownloadBinaryDataAsync(apContentId, aiProjectId, aiBranchId, apFileName, auiFileSize, std::bind(&BSModsManager::DownloadBinaryDataSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

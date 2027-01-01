@@ -55,10 +55,10 @@ hkReferencedObject* hkbCharacterControllerModifier_createInternalState(hkbCharac
 class SourceRecord {
 public:
     char m_pad[0x85];
-    unsigned char m_byte85;
+    unsigned char m_isTouchingGround;
     char m_gap[0x90 - 0x86];
-    __m128 m_vector;
-    unsigned char m_byteA0;
+    __m128 m_gravity;
+    unsigned char m_isInitialVelocityAdded;
 };
 
 class DestinationRecord {
@@ -70,9 +70,9 @@ public:
 };
 
 void hkbCharacterControllerModifier_getInternalState(SourceRecord const* source, DestinationRecord* destination) {
-    destination->m_vector = source->m_vector;
-    destination->m_byte20 = source->m_byteA0;
-    destination->m_byte21 = source->m_byte85;
+    destination->m_vector = source->m_gravity;
+    destination->m_byte20 = source->m_isInitialVelocityAdded;
+    destination->m_byte21 = source->m_isTouchingGround;
 }
 
 // @f4 0x141fc9e80  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifierInternalState.cpp:30
@@ -83,7 +83,7 @@ void hkbCharacterControllerModifier_getInternalState(SourceRecord const* source,
 // A 16-byte aligned block the copy moves in one go.
 __declspec(align(16)) struct AlignedBlock
 {
-    float m_values[4]; // 0x00
+    float m_quad[4]; // 0x00
 };
 
 // The state that is copied in.
@@ -103,18 +103,18 @@ public:
 
 private:
     unsigned char unknown_00[0x85]; // 0x00
-    unsigned char m_flagB;          // 0x85
+    unsigned char m_isTouchingGround;          // 0x85
     unsigned char unknown_86[0x0a]; // 0x86
-    AlignedBlock m_block;           // 0x90
-    unsigned char m_flagA;          // 0xa0
+    AlignedBlock m_gravity;           // 0x90
+    unsigned char m_isInitialVelocityAdded;          // 0xa0
 };
 
 // Copies the block and the two flags out of another state object.
 void TargetState::CopyFrom(SourceState const& src)
 {
-    _mm_store_ps(reinterpret_cast<float*>(&m_block), _mm_load_ps(reinterpret_cast<const float*>(&src.m_block)));
-    m_flagA = src.m_flagA;
-    m_flagB = src.m_flagB;
+    _mm_store_ps(reinterpret_cast<float*>(&m_gravity), _mm_load_ps(reinterpret_cast<const float*>(&src.m_block)));
+    m_isInitialVelocityAdded = src.m_flagA;
+    m_isTouchingGround = src.m_flagB;
 }
 
 // @f4 0x141fc9ea0  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifierInternalState.h:26
@@ -123,14 +123,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbCharacterControllerModifierInternalState_vftable[];
 
 Object* hkbCharacterControllerModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbCharacterControllerModifierInternalState_vftable;
     return apArg1;
 }

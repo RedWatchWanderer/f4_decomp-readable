@@ -1059,12 +1059,12 @@ public:
     template<class T>
     struct ArrayStub
     {
-        T*    pData;
+        T*    Data_Data;
         UPInt Size;
         UPInt Capacity;
 
         UPInt GetSize() const { return Size; }
-        T& operator[](UPInt i) { return pData[i]; }
+        T& operator[](UPInt i) { return Data_Data[i]; }
     };
 
     void MarkAllEntriesForRemoval(DisplayObjectBase* owner, unsigned targetFrame);

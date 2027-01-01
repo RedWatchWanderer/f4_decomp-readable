@@ -93,7 +93,7 @@ public:
 
   char referenceState[0x88];
   TESObjectCELL *pParentCell;
-  char angle[0x10];
+  char data_Angle[0x10];
   NiPoint3 Location;
   TESBoundObject *pObjectReference;
   char referenceData[0x28];
@@ -121,11 +121,11 @@ public:
   TESObjectREFR *GetLocationReference(Actor *apActor);
   bool IsAtLocation(Actor *apActor, int aiFlags) { return (*(bool (***)(TESPackage *, Actor *, int))this)[76](this, apActor, aiFlags); }
   bool IsInRange(Actor *apActor, int aiDistance) { return (*(bool (***)(TESPackage *, Actor *, int))this)[77](this, apActor, aiDistance); }
-  bool GetOncePerDay() const { return (uiPackFlags >> 2) & 1; }
+  bool GetOncePerDay() const { return (PackData_iPackFlags >> 2) & 1; }
 
   void *vtbl;
   char formData[0x18];
-  unsigned int uiPackFlags;
+  unsigned int PackData_iPackFlags;
   unsigned char cPackType;
 };
 
@@ -147,7 +147,7 @@ struct MiddleHighProcessData {
   char animState[0x478 - 0xe8];
   unsigned int iCurrentFurnitureMarkerId;
   char furnitureState[0x494 - 0x47c];
-  short sFurnitureAlignState;
+  short iAnimActionSuccess;
 };
 
 extern TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
@@ -306,10 +306,10 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
           SetTargetActivated(true);
           return true;
         }
-        if (!pMiddleHigh->sFurnitureAlignState) {
+        if (!pMiddleHigh->iAnimActionSuccess) {
           AddToProcedureIndexRunning(apActor, 1);
           hGenericLocation = BSPointerHandle<TESObjectREFR>();
-          pMiddleHigh->sFurnitureAlignState = 1;
+          pMiddleHigh->iAnimActionSuccess = 1;
           return true;
         }
         AlignToFurnitureAndAddPostAnimSitSleep(*apActor);
@@ -326,10 +326,10 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
         SetTargetActivated(true);
         return true;
       }
-      if (!pMiddleHigh->sFurnitureAlignState) {
+      if (!pMiddleHigh->iAnimActionSuccess) {
         AddToProcedureIndexRunning(apActor, 1);
         hGenericLocation = BSPointerHandle<TESObjectREFR>();
-        pMiddleHigh->sFurnitureAlignState = 1;
+        pMiddleHigh->iAnimActionSuccess = 1;
         return true;
       }
       AlignToFurnitureAndAddPostAnimSitSleep(*apActor);

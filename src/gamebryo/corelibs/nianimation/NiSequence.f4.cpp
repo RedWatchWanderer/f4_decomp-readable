@@ -257,11 +257,11 @@ public:
 
     void SetSize(unsigned int maxSize);
 
-    T* base;               // +08
-    uint16_t maxSize;      // +10
-    uint16_t size;         // +12 (one past the last used slot)
-    uint16_t emptyCount;   // +14 (used slots)
-    uint16_t growBy;       // +16
+    T* m_pBase;               // +08
+    uint16_t m_usMaxSize;      // +10
+    uint16_t m_usSize;         // +12 (one past the last used slot)
+    uint16_t m_usESize;   // +14 (used slots)
+    uint16_t m_usGrowBy;       // +16
 };
 
 // Changes the capacity: items past the new size are released, the rest are moved to a new block.
@@ -270,30 +270,30 @@ template <>
 void NiTArray<NiPointer<NiTransformController>, NiTNewInterface<NiPointer<NiTransformController> > >::SetSize(unsigned int uiMaxSize)
 {
     uint16_t newMax = static_cast<uint16_t>(uiMaxSize);
-    if (newMax == maxSize) {
+    if (newMax == m_usMaxSize) {
         return;
     }
-    if (newMax < size) {
-        for (uint16_t i = newMax; i < size; i++) {
-            if (base[i] != NiPointer<NiTransformController>(0)) {
-                base[i] = NiPointer<NiTransformController>(0);
-                emptyCount--;
+    if (newMax < m_usSize) {
+        for (uint16_t i = newMax; i < m_usSize; i++) {
+            if (m_pBase[i] != NiPointer<NiTransformController>(0)) {
+                m_pBase[i] = NiPointer<NiTransformController>(0);
+                m_usESize--;
             }
         }
-        size = newMax;
+        m_usSize = newMax;
     }
-    NiPointer<NiTransformController>* saved = base;
-    maxSize = newMax;
+    NiPointer<NiTransformController>* saved = m_pBase;
+    m_usMaxSize = newMax;
     if (newMax) {
-        base = NiTNewInterface<NiPointer<NiTransformController> >::Allocate(maxSize);
-        for (uint16_t i = 0; i < size; i++) {
-            base[i] = saved[i];
+        m_pBase = NiTNewInterface<NiPointer<NiTransformController> >::Allocate(m_usMaxSize);
+        for (uint16_t i = 0; i < m_usSize; i++) {
+            m_pBase[i] = saved[i];
         }
-        for (uint16_t i = size; i < maxSize; i++) {
-            base[i] = NiPointer<NiTransformController>(0);
+        for (uint16_t i = m_usSize; i < m_usMaxSize; i++) {
+            m_pBase[i] = NiPointer<NiTransformController>(0);
         }
     } else {
-        base = 0;
+        m_pBase = 0;
     }
     NiTNewInterface<NiPointer<NiTransformController> >::Deallocate(saved);
 }

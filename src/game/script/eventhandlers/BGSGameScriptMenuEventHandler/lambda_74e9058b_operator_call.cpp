@@ -258,9 +258,9 @@ extern BSFixedString sOnTutorialEventC;   // sOnTutorialEvent
 // The event lambda's captures
 struct EventClosure
 {
-	BSScript::IVirtualMachine* pVM;
-	void* pCapture1;
-	void* pCapture2;
+	BSScript::IVirtualMachine* aVM;
+	void* arEventName;
+	void* apAssocMessage;
 
 	BSContainer::ForEachResult BGSGameScriptMenuEventHandler_lambda_74e9058b_operator_call(const ObjectPtr& apRegisteredObj) const;
 };
@@ -270,11 +270,11 @@ BSContainer::ForEachResult EventClosure::BGSGameScriptMenuEventHandler_lambda_74
 {
 	if (apRegisteredObj.pPtr)
 	{
-		void* p1 = pCapture1; BSScript::IVirtualMachine* p0 = pVM; void* p2 = pCapture2;
+		void* p1 = arEventName; BSScript::IVirtualMachine* p0 = aVM; void* p2 = apAssocMessage;
 		ArgsClosure kArgs = { p1, p0, p2 };
 		ScrapFunction kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 		BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
-		pVM->DispatchMethodCall(apRegisteredObj, sOnTutorialEventC, kFunc, spCallback);
+		aVM->DispatchMethodCall(apRegisteredObj, sOnTutorialEventC, kFunc, spCallback);
 	}
 	return BSContainer::Continue;
 }

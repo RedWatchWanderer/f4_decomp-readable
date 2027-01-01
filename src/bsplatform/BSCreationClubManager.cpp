@@ -223,13 +223,13 @@ protected:
 } // namespace _detail
 
 struct UgcPagedFilter : public _detail::UgcFilterInfo {
-    int32_t iSortType;
-    int32_t iSortOrder;
-    int32_t iPage;
-    int32_t iCount;
+    int32_t m_sort;
+    int32_t m_order;
+    int32_t m_page;
+    int32_t m_resultCount;
 
     __forceinline UgcPagedFilter(int32_t aSortType, int32_t aSortOrder, int32_t aPage, int32_t aCount)
-        : _detail::UgcFilterInfo(), iSortType(aSortType), iSortOrder(aSortOrder), iPage(aPage), iCount(aCount) {}
+        : _detail::UgcFilterInfo(), m_sort(aSortType), m_order(aSortOrder), m_page(aPage), m_resultCount(aCount) {}
 };
 
 } // namespace bnet
@@ -346,8 +346,8 @@ struct Platform {
 
 struct AccountMgr {
     uint8_t pad00[0x10];
-    void* pSession;
-    void* GetSession() const { return pSession; }
+    void* upUser_m_ptr;
+    void* GetSession() const { return upUser_m_ptr; }
 };
 
 } // namespace BSPlatform
@@ -522,12 +522,12 @@ namespace BSPlatform {
 class BSAsyncRequestBase {
 public:
   virtual ~BSAsyncRequestBase();
-  uint64_t unk08;
-  uint64_t unk10;
-  uint64_t unk18;
-  uint64_t unk20;
-  uint64_t unk28;
-  uint64_t unk30;
+  uint64_t asyncProxy_m_observer_m_observable;
+  uint64_t asyncProxy_m_observer_m_terminationState;
+  uint64_t asyncProxy_m_observer_m_mutex;
+  uint64_t asyncProxy_m_operationId;
+  uint64_t iCreateTime;
+  uint64_t sName;
   uint64_t unk38;
 };
 
@@ -683,12 +683,12 @@ namespace BSPlatform {
 class BSAsyncRequestBase {
 public:
   virtual ~BSAsyncRequestBase();
-  uint64_t unk08;
-  uint64_t unk10;
-  uint64_t unk18;
-  uint64_t unk20;
-  uint64_t unk28;
-  uint64_t unk30;
+  uint64_t asyncProxy_m_observer_m_observable;
+  uint64_t asyncProxy_m_observer_m_terminationState;
+  uint64_t asyncProxy_m_observer_m_mutex;
+  uint64_t asyncProxy_m_operationId;
+  uint64_t iCreateTime;
+  uint64_t sName;
   uint64_t unk38;
 };
 
@@ -848,12 +848,12 @@ namespace BSPlatform {
 class BSAsyncRequestBase {
 public:
   virtual ~BSAsyncRequestBase();
-  uint64_t unk08;
-  uint64_t unk10;
-  uint64_t unk18;
-  uint64_t unk20;
-  uint64_t unk28;
-  uint64_t unk30;
+  uint64_t asyncProxy_m_observer_m_observable;
+  uint64_t asyncProxy_m_observer_m_terminationState;
+  uint64_t asyncProxy_m_observer_m_mutex;
+  uint64_t asyncProxy_m_operationId;
+  uint64_t iCreateTime;
+  uint64_t sName;
   uint64_t unk38;
 };
 
@@ -939,13 +939,13 @@ public:
 class UgcCategory
 {
 public:
-    std::vector<char> vec;
-    unsigned __int64 len;
-    char inlineBuf[0x40];
+    std::vector<char> m_dynamicBuffer;
+    unsigned __int64 m_length;
+    char m_buffer[0x40];
 
     char const* c_str() const
     {
-        return vec.capacity() ? vec.data() : inlineBuf;
+        return m_dynamicBuffer.capacity() ? m_dynamicBuffer.data() : m_buffer;
     }
 };
 
@@ -1204,12 +1204,12 @@ namespace BSPlatform {
 class BSAsyncRequestBase {
 public:
   virtual ~BSAsyncRequestBase();
-  uint64_t unk08;
-  uint64_t unk10;
-  uint64_t unk18;
-  uint64_t unk20;
-  uint64_t unk28;
-  uint64_t unk30;
+  uint64_t asyncProxy_m_observer_m_observable;
+  uint64_t asyncProxy_m_observer_m_terminationState;
+  uint64_t asyncProxy_m_observer_m_mutex;
+  uint64_t asyncProxy_m_operationId;
+  uint64_t iCreateTime;
+  uint64_t sName;
   uint64_t unk38;
 };
 
@@ -1434,14 +1434,14 @@ public:
 } // namespace BSPlatform
 
 struct BSCreationClubManager {
-    void* request;
+    void* pParent;
 };
 
 struct StringRange {
     char reserved0[8];
-    char* end;
+    char* m_documentId_m_dynamicBuffer__Myfirst;
     char reserved10[8];
-    void* inlineEnd;
+    void* m_documentId_m_dynamicBuffer__Myend;
     char reserved20[8];
     char inlineData[0x10];
 };
@@ -1452,7 +1452,7 @@ void BSPlatform_BSCreationClubManager_OnCreateCreation(BSCreationClubManager* ho
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(reinterpret_cast<void*>(aOperationId), aeErrorCode, arHttpResponseInfo);
 
     BSPlatform::BSAsyncRequestBase* prequestBase = static_cast<BSPlatform::BSAsyncRequestBase*>(
-        BSPlatform_BSBethesdaPlatform_GetRequest(holder->request, reinterpret_cast<void*>(aOperationId)));
+        BSPlatform_BSBethesdaPlatform_GetRequest(holder->pParent, reinterpret_cast<void*>(aOperationId)));
     if (!prequestBase)
         return;
 
@@ -1468,8 +1468,8 @@ void BSPlatform_BSCreationClubManager_OnCreateCreation(BSCreationClubManager* ho
     if (eresult == BSPlatform::BNetResult::Success) {
         StringRange* strings = *aupResult;
         if (strings) {
-            char* text = strings->end;
-            if (strings->inlineEnd == text)
+            char* text = strings->m_documentId_m_dynamicBuffer__Myfirst;
+            if (strings->m_documentId_m_dynamicBuffer__Myend == text)
                 text = strings->inlineData;
             std_Func_class_operator_call_BSModsManager(&request->callback, 0, reinterpret_cast<void*>(aOperationId), text);
             goto done;
@@ -1479,7 +1479,7 @@ void BSPlatform_BSCreationClubManager_OnCreateCreation(BSCreationClubManager* ho
     request->callback(eresult, aOperationId, "");
 
 done:
-    BSPlatform_BSBethesdaPlatform_DeleteRequest(holder->request, reinterpret_cast<void*>(aOperationId));
+    BSPlatform_BSBethesdaPlatform_DeleteRequest(holder->pParent, reinterpret_cast<void*>(aOperationId));
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnCreateCreation
 
@@ -1494,7 +1494,7 @@ namespace BSPlatform
 struct LocalBSAsyncRequestBase
 {
     virtual ~LocalBSAsyncRequestBase();
-    unsigned long long requestID, unk10, unk18, unk20, unk28, unk30, unk38;
+    unsigned long long asyncProxy_m_observer_m_observable, asyncProxy_m_observer_m_terminationState, asyncProxy_m_observer_m_mutex, asyncProxy_m_operationId, iCreateTime, sName, unk38;
 };
 
 template <class Callback>
@@ -1520,7 +1520,7 @@ extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsig
 
 struct BSCreationClubManager
 {
-    void* manager;
+    void* pParent;
     void OnUpdateCreation(unsigned long long a_id, void* a_unused, void* a_response, void* a_extra);
 };
 
@@ -1530,7 +1530,7 @@ void BSCreationClubManager::OnUpdateCreation(unsigned long long aOperationId, vo
                  void* aeErrorCode, void* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(manager, aOperationId);
+    LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, aOperationId);
     if (prequestBase) {
         ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -1540,7 +1540,7 @@ void BSCreationClubManager::OnUpdateCreation(unsigned long long aOperationId, vo
                 prequest->callback(eresult, aOperationId);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager, aOperationId);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnUpdateCreation
@@ -1573,8 +1573,8 @@ struct ResultPayload;
 struct RequestEvent;
 struct RequestStatus;
 
-struct RequestManager {
-    RequestRegistry* registry;
+struct BSPlatform_BSCreationClubManager {
+    RequestRegistry* pParent;
 };
 
 void BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(RequestId request, const ResultPayload* payload, const RequestStatus* status);
@@ -1582,11 +1582,11 @@ BSPlatform::BSAsyncRequestBase* BSPlatform_BSBethesdaPlatform_GetRequest(Request
 BSPlatform::BNetResult BSPlatform_GetBNetResult(const ResultPayload* payload);
 void BSPlatform_BSBethesdaPlatform_DeleteRequest(RequestRegistry* registry, RequestId request);
 
-void BSPlatform_BSCreationClubManager_OnDeleteCreation(RequestManager* manager, RequestId aOperationId, const RequestEvent*,
+void BSPlatform_BSCreationClubManager_OnDeleteCreation(BSPlatform_BSCreationClubManager* manager, RequestId aOperationId, const RequestEvent*,
     const ResultPayload* aeErrorCode, const RequestStatus* arHttpResponseInfo)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
-    BSPlatform::BSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(manager->registry, aOperationId);
+    BSPlatform::BSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(manager->pParent, aOperationId);
     if (prequestBase) {
         CompletionRequest* prequest = dynamic_cast<CompletionRequest*>(prequestBase);
         if (prequest) {
@@ -1594,7 +1594,7 @@ void BSPlatform_BSCreationClubManager_OnDeleteCreation(RequestManager* manager, 
             if (prequest->callback)
                 prequest->callback(eresult, aOperationId);
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager->registry, aOperationId);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager->pParent, aOperationId);
     }
 }
 }   // namespace ns_BSPlatform_BSCreationClubManager_OnDeleteCreation
@@ -1704,12 +1704,12 @@ namespace BSPlatform {
 class BSAsyncRequestBase {
 public:
   virtual ~BSAsyncRequestBase();
-  uint64_t unk08;
-  uint64_t unk10;
-  uint64_t unk18;
-  uint64_t unk20;
-  uint64_t unk28;
-  uint64_t unk30;
+  uint64_t asyncProxy_m_observer_m_observable;
+  uint64_t asyncProxy_m_observer_m_terminationState;
+  uint64_t asyncProxy_m_observer_m_mutex;
+  uint64_t asyncProxy_m_operationId;
+  uint64_t iCreateTime;
+  uint64_t sName;
   uint64_t unk38;
 };
 
@@ -1798,10 +1798,10 @@ struct Inner : InnerBase
 
 struct Outer
 {
-    __forceinline Outer(void *aHeader, const Inner &src) : header(aHeader), inner(src) {}
+    __forceinline Outer(void *aHeader, const Inner &src) : __this(aHeader), aCallback(src) {}
 
-    void *header;     // +0
-    Inner inner;      // +8
+    void *__this;     // +0
+    Inner aCallback;      // +8
 };
 
 // src: reasoned (copy constructor of a derived object holding a cloned pointer)
@@ -1871,20 +1871,20 @@ namespace BSPlatform {
         ~BSCreation();
 
         uint8_t unk00[2];
-        uint8_t ucFlag02;
+        uint8_t bIsBundle;
         uint8_t unk03[0x105];
     };
 }
 
-struct BSCreationConstIter {
-    const BSPlatform::BSCreation* p;
-    BSCreationConstIter() {}
+struct BSTArrayConstIterator_BSPlatform_BSCreation {
+    const BSPlatform::BSCreation* pCurrent;
+    BSTArrayConstIterator_BSPlatform_BSCreation() {}
 };
 
 struct LocalIter {
     const BSPlatform::BSCreation* p;
-    LocalIter(const BSCreationConstIter& it) : p(it.p) {}
-    bool operator!=(const BSCreationConstIter* o) const { bool r = (p != o->p); return r; }
+    LocalIter(const BSTArrayConstIterator_BSPlatform_BSCreation& it) : p(it.pCurrent) {}
+    bool operator!=(const BSTArrayConstIterator_BSPlatform_BSCreation* o) const { bool r = (p != o->pCurrent); return r; }
     LocalIter& operator++() { ++p; return *this; }
 };
 
@@ -1895,11 +1895,11 @@ private:
     void ConstructItems(uint32_t firstIndex, uint32_t count, const U& source);
 
 public:
-    BSCreationConstIter BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu_2() const;
-    BSCreationConstIter* BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu_2(BSCreationConstIter* out) const;
+    BSTArrayConstIterator_BSPlatform_BSCreation BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu_2() const;
+    BSTArrayConstIterator_BSPlatform_BSCreation* BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu_2(BSTArrayConstIterator_BSPlatform_BSCreation* out) const;
 
-    BSCreationConstIter begin() const { return BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu_2(); }
-    BSCreationConstIter* end(BSCreationConstIter* out) const { return BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu_2(out); }
+    BSTArrayConstIterator_BSPlatform_BSCreation begin() const { return BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_begin_CreationClubMenu_2(); }
+    BSTArrayConstIterator_BSPlatform_BSCreation* end(BSTArrayConstIterator_BSPlatform_BSCreation* out) const { return BSTArray_BSPlatform_BSCreation_BSTArrayHeapAllocator_end_CreationClubMenu_2(out); }
 
     ~BSTArray()
     {
@@ -1937,8 +1937,8 @@ struct LambdaCapture {
     uint64_t storage00;
     uint64_t storage08;
     uint64_t storage10;
-    CallbackImpl* pCallbackImpl;
-    void* pUserData;
+    CallbackImpl* aCallback__Impl;
+    void* auiOriginalRequestId;
 
     void BSCreationClubManager_lambda_0fb5607c_operator_call(uint32_t aeResult, uint32_t auiRequestId, const BSTArray<BSPlatform::BSCreation>& arCreations) const;
 };
@@ -1952,14 +1952,14 @@ void LambdaCapture::BSCreationClubManager_lambda_0fb5607c_operator_call(
 
     if (aeResult == ::BSPlatform::BNET_SUCCESS)
     {
-        BSCreationConstIter startIt = arCreations.begin();
-        BSCreationConstIter endBuf;
+        BSTArrayConstIterator_BSPlatform_BSCreation startIt = arCreations.begin();
+        BSTArrayConstIterator_BSPlatform_BSCreation endBuf;
         if (LocalIter(startIt) != arCreations.end(&endBuf))
         {
             LocalIter it(startIt);
             do
             {
-                if (it.p->ucFlag02 == 0)
+                if (it.p->bIsBundle == 0)
                 {
                     creations.PushBack(*it.p);
                 }
@@ -1968,11 +1968,11 @@ void LambdaCapture::BSCreationClubManager_lambda_0fb5607c_operator_call(
         }
     }
 
-    if (pCallbackImpl)
+    if (aCallback__Impl)
     {
-        void* userData = pUserData;
+        void* userData = auiOriginalRequestId;
         uint32_t res = aeResult;
-        pCallbackImpl->DoCall(static_cast<uint32_t&&>(res), static_cast<void*&&>(userData), creations);
+        aCallback__Impl->DoCall(static_cast<uint32_t&&>(res), static_cast<void*&&>(userData), creations);
     }
 }
 }   // namespace ns_BSCreationClubManager_lambda_0fb5607c_operator_call
@@ -2009,7 +2009,7 @@ struct CallableWrapper {
 
 // src: PC_PDB_2019 0x1425d2b00
 struct std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2 : public CreationCallbackBase {
-    CallableWrapper<CreationCallbackCapture> callee;
+    CallableWrapper<CreationCallbackCapture> _Callee;
 
     std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2(CreationCallbackCapture&& val, const void* alloc);
     virtual ~std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2();
@@ -2017,7 +2017,7 @@ struct std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManag
 
 std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2::std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2(CreationCallbackCapture&& _Val, const void* _Ax)
     : CreationCallbackBase()
-    , callee(std::forward<CreationCallbackCapture>(_Val)) {
+    , _Callee(std::forward<CreationCallbackCapture>(_Val)) {
     (void)_Ax;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager
@@ -2035,8 +2035,8 @@ struct _Func_base {
 };
 
 struct Lambda_f0b55f18912cae1fd1caa24112611e2d {
-    void* m_this;
-    std::function<void(int, unsigned long long, const void*)> m_callback;
+    void* _Object___this;
+    std::function<void(int, unsigned long long, const void*)> _Object_aCallback;
 };
 
 struct Func_impl : _Func_base {
@@ -2170,7 +2170,7 @@ struct CallableWrapper {
 
 // src: PC_PDB_2019 0x1425d2b00
 struct std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager : public CreationCallbackBase {
-    CallableWrapper<CreationCallbackCapture> callee;
+    CallableWrapper<CreationCallbackCapture> _Callee;
 
     std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager(CreationCallbackCapture&& val, const void* alloc);
     virtual ~std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager();
@@ -2178,7 +2178,7 @@ struct std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManag
 
 std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager::std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager(CreationCallbackCapture&& _Val, const void* _Ax)
     : CreationCallbackBase()
-    , callee(std::forward<CreationCallbackCapture>(_Val)) {
+    , _Callee(std::forward<CreationCallbackCapture>(_Val)) {
     (void)_Ax;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_3
@@ -2196,8 +2196,8 @@ struct _Func_base {
 };
 
 struct Lambda_f0b55f18912cae1fd1caa24112611e2d {
-    void* m_this;
-    std::function<void(int, unsigned long long, const void*)> m_callback;
+    void* _Object___this;
+    std::function<void(int, unsigned long long, const void*)> _Object_aCallback;
 };
 
 struct Func_impl : _Func_base {
@@ -2304,7 +2304,7 @@ namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_l
 extern char std_Func_impl_vftable_lambda_07bd1a2a[];
 
 struct Lambda {
-    void* capture;
+    void* eresult;
 };
 
 struct FuncImpl {
@@ -2322,7 +2322,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
         if (obj)
         {
             obj->vtable = std_Func_impl_vftable_lambda_07bd1a2a;
-            obj->capture = _Func->capture;
+            obj->capture = _Func->eresult;
             impl = obj;
         }
         else
@@ -2345,7 +2345,7 @@ extern char std_Func_impl_vftable_lambda_0bac696f[];
 
 struct Lambda
 {
-    void* capture;
+    void* eresult;
 };
 
 struct FuncImpl
@@ -2365,7 +2365,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
         if (obj)
         {
             obj->vtable = std_Func_impl_vftable_lambda_0bac696f;
-            obj->capture = _Func->capture;
+            obj->capture = _Func->eresult;
             impl = obj;
         }
         else
@@ -2740,7 +2740,7 @@ namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_l
 extern char std_Func_impl_vftable_lambda_a48f425a[];
 
 struct Lambda {
-    void* capture;
+    void* eresult;
 };
 
 struct FuncImpl {
@@ -2758,7 +2758,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
         if (obj)
         {
             obj->vtable = std_Func_impl_vftable_lambda_a48f425a;
-            obj->capture = _Func->capture;
+            obj->capture = _Func->eresult;
             impl = obj;
         }
         else
@@ -2781,7 +2781,7 @@ extern char std_Func_impl_vftable_lambda_a4dff8ae[];
 
 struct Lambda
 {
-    void* capture;
+    void* eresult;
 };
 
 struct FuncImpl
@@ -2801,7 +2801,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
         if (obj)
         {
             obj->vtable = std_Func_impl_vftable_lambda_a4dff8ae;
-            obj->capture = _Func->capture;
+            obj->capture = _Func->eresult;
             impl = obj;
         }
         else
@@ -2823,7 +2823,7 @@ namespace ns_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_l
 extern char std_Func_impl_vftable_lambda_a9ebd384[];
 
 struct Lambda {
-    void* capture;
+    void* eresult;
 };
 
 struct FuncImpl {
@@ -2841,7 +2841,7 @@ FuncImpl* std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_ctor_lamb
         if (obj)
         {
             obj->vtable = std_Func_impl_vftable_lambda_a9ebd384;
-            obj->capture = _Func->capture;
+            obj->capture = _Func->eresult;
             impl = obj;
         }
         else
@@ -3070,21 +3070,21 @@ Func::Func(const void* _Func) {
 namespace ns_bnet_Optional_bool_1_operator_assign {
 extern "C" void* bnet_detail_Optional_bool_GetRefData_BSModsManager(void* self);
 
-struct bnet_Optional_bool_1_operator_assign_Struct {
-    uint8_t unk00;
-    uint8_t unk01;
+struct bnet_Optional_bool_1 {
+    uint8_t m_data;
+    uint8_t m_hasData;
 };
 
-extern "C" bnet_Optional_bool_1_operator_assign_Struct* bnet_Optional_bool_1_operator_assign(bnet_Optional_bool_1_operator_assign_Struct* self, uint8_t* data)
+extern "C" bnet_Optional_bool_1* bnet_Optional_bool_1_operator_assign(bnet_Optional_bool_1* self, uint8_t* data)
 {
-    if (self->unk01 != 0) {
+    if (self->m_hasData != 0) {
         uint8_t* p = static_cast<uint8_t*>(bnet_detail_Optional_bool_GetRefData_BSModsManager(self));
         *p = *data;
     } else {
         uint8_t v = *data;
-        self->unk00 = v;
+        self->m_data = v;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        self->unk01 = 1;
+        self->m_hasData = 1;
     }
     return self;
 }
@@ -3097,19 +3097,19 @@ struct bnet_detail_Optional_bool_operator_assign_OptionalByte
     uint8_t* bnet_detail_Optional_bool_GetRefData_BSModsManager(); // the stored value
     bnet_detail_Optional_bool_operator_assign_OptionalByte* bnet_detail_Optional_bool_operator_assign(const uint8_t& value);
 
-    uint8_t value;   // 0x00
-    bool    engaged; // 0x01
+    uint8_t m_data;   // 0x00
+    bool    m_hasData; // 0x01
 };
 
 // Assignment from a value.
 bnet_detail_Optional_bool_operator_assign_OptionalByte* bnet_detail_Optional_bool_operator_assign_OptionalByte::bnet_detail_Optional_bool_operator_assign(const uint8_t& data)
 {
-    if (engaged)
+    if (m_hasData)
         *bnet_detail_Optional_bool_GetRefData_BSModsManager() = data;
     else
     {
-        new (&value) uint8_t(data);
-        engaged = true;
+        new (&m_data) uint8_t(data);
+        m_hasData = true;
     }
     return this;
 }
@@ -3255,8 +3255,8 @@ class CallbackBind : public CB
 public:
     virtual void Invoke(typename CB::ResultType& result, const typename CB::InfoType& info);
 
-    T* object;
-    void* method;
+    T* m_listener;
+    void* m_fct;
 };
 
 // Owning pointer that deletes through bnet's allocator.
@@ -3266,7 +3266,7 @@ class UniquePtr
 public:
     ~UniquePtr();
 
-    T* ptr;
+    T* m_ptr;
 };
 
 namespace _impl {
@@ -3480,12 +3480,12 @@ struct BoundCallback {
 };
 
 struct UniquePtr {
-	void *ptr;
-	void *deleter;
+	void *m_ptr;
+	void *m_deleter;
 	~UniquePtr()
 	{
-		if (ptr)
-			FreeDefaultAlignedAllocation(ptr);
+		if (m_ptr)
+			FreeDefaultAlignedAllocation(m_ptr);
 	}
 };
 
@@ -3573,12 +3573,12 @@ struct BoundCallback {
 };
 
 struct UniquePtr {
-	void *ptr;
-	void *deleter;
+	void *m_ptr;
+	void *m_deleter;
 	~UniquePtr()
 	{
-		if (ptr)
-			FreeDefaultAlignedAllocation(ptr);
+		if (m_ptr)
+			FreeDefaultAlignedAllocation(m_ptr);
 	}
 };
 
@@ -3666,12 +3666,12 @@ struct BoundCallback {
 };
 
 struct UniquePtr {
-	void *ptr;
-	void *deleter;
+	void *m_ptr;
+	void *m_deleter;
 	~UniquePtr()
 	{
-		if (ptr)
-			FreeDefaultAlignedAllocation(ptr);
+		if (m_ptr)
+			FreeDefaultAlignedAllocation(m_ptr);
 	}
 };
 
@@ -3759,12 +3759,12 @@ struct BoundCallback {
 };
 
 struct UniquePtr {
-	void *ptr;
-	void *deleter;
+	void *m_ptr;
+	void *m_deleter;
 	~UniquePtr()
 	{
-		if (ptr)
-			FreeDefaultAlignedAllocation(ptr);
+		if (m_ptr)
+			FreeDefaultAlignedAllocation(m_ptr);
 	}
 };
 
@@ -3852,12 +3852,12 @@ struct BoundCallback {
 };
 
 struct UniquePtr {
-	void *ptr;
-	void *deleter;
+	void *m_ptr;
+	void *m_deleter;
 	~UniquePtr()
 	{
-		if (ptr)
-			FreeDefaultAlignedAllocation(ptr);
+		if (m_ptr)
+			FreeDefaultAlignedAllocation(m_ptr);
 	}
 };
 
@@ -3945,12 +3945,12 @@ struct BoundCallback {
 };
 
 struct UniquePtr {
-	void *ptr;
-	void *deleter;
+	void *m_ptr;
+	void *m_deleter;
 	~UniquePtr()
 	{
-		if (ptr)
-			FreeDefaultAlignedAllocation(ptr);
+		if (m_ptr)
+			FreeDefaultAlignedAllocation(m_ptr);
 	}
 };
 
@@ -4038,12 +4038,12 @@ struct BoundCallback {
 };
 
 struct UniquePtr {
-	void *ptr;
-	void *deleter;
+	void *m_ptr;
+	void *m_deleter;
 	~UniquePtr()
 	{
-		if (ptr)
-			FreeDefaultAlignedAllocation(ptr);
+		if (m_ptr)
+			FreeDefaultAlignedAllocation(m_ptr);
 	}
 };
 
@@ -4131,12 +4131,12 @@ struct BoundCallback {
 };
 
 struct UniquePtr {
-	void *ptr;
-	void *deleter;
+	void *m_ptr;
+	void *m_deleter;
 	~UniquePtr()
 	{
-		if (ptr)
-			FreeDefaultAlignedAllocation(ptr);
+		if (m_ptr)
+			FreeDefaultAlignedAllocation(m_ptr);
 	}
 };
 
@@ -4188,23 +4188,23 @@ namespace ns_bnet_Callback_DefaultData_Catalog {
 // A Bethesda.net callback object's reset of its owning pointer (custom deleter): move the pointer and its
 // deleter into a local, release the pointer through the deleter, and let the local's destructor run the
 // deleter once more on the now-null pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
+struct bnet_UniquePtr_bnet_VCCS_Catalog_Item {
+	void *m_ptr;
+	void (*m_deleter)(void *);
 
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
+	bnet_UniquePtr_bnet_VCCS_Catalog_Item() : m_ptr(0), m_deleter(0) {}
+	~bnet_UniquePtr_bnet_VCCS_Catalog_Item()
 	{
-		if (deleter) {
-			deleter(ptr);
+		if (m_deleter) {
+			m_deleter(m_ptr);
 		}
 	}
 	void reset()
 	{
-		if (deleter) {
-			deleter(ptr);
+		if (m_deleter) {
+			m_deleter(m_ptr);
 		}
-		ptr = 0;
+		m_ptr = 0;
 	}
 };
 
@@ -4216,16 +4216,16 @@ inline T Take(T &slot)
 	return taken;
 }
 
-struct CallbackStub {
+struct bnet_Callback {
 	char pad[0x18];
-	DeleterPtrStub owned;
+	bnet_UniquePtr_bnet_VCCS_Catalog_Item m_data;
 };
 
-void bnet_Callback_DefaultData_Catalog(CallbackStub *self)
+void bnet_Callback_DefaultData_Catalog(bnet_Callback *self)
 {
-	DeleterPtrStub local;
-	local.deleter = Take(self->owned.deleter);
-	local.ptr = Take(self->owned.ptr);
+	bnet_UniquePtr_bnet_VCCS_Catalog_Item local;
+	local.m_deleter = Take(self->m_data.m_deleter);
+	local.m_ptr = Take(self->m_data.m_ptr);
 	local.reset();
 }
 }   // namespace ns_bnet_Callback_DefaultData_Catalog
@@ -4236,23 +4236,23 @@ namespace ns_bnet_Callback_DefaultData_PurchaseResult {
 // A Bethesda.net callback object's reset of its owning pointer (custom deleter): move the pointer and its
 // deleter into a local, release the pointer through the deleter, and let the local's destructor run the
 // deleter once more on the now-null pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
+struct bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult {
+	void *m_ptr;
+	void (*m_deleter)(void *);
 
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
+	bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult() : m_ptr(0), m_deleter(0) {}
+	~bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult()
 	{
-		if (deleter) {
-			deleter(ptr);
+		if (m_deleter) {
+			m_deleter(m_ptr);
 		}
 	}
 	void reset()
 	{
-		if (deleter) {
-			deleter(ptr);
+		if (m_deleter) {
+			m_deleter(m_ptr);
 		}
-		ptr = 0;
+		m_ptr = 0;
 	}
 };
 
@@ -4264,16 +4264,16 @@ inline T Take(T &slot)
 	return taken;
 }
 
-struct CallbackStub {
+struct bnet_Callback {
 	char pad[0x18];
-	DeleterPtrStub owned;
+	bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult m_data;
 };
 
-void bnet_Callback_DefaultData_PurchaseResult(CallbackStub *self)
+void bnet_Callback_DefaultData_PurchaseResult(bnet_Callback *self)
 {
-	DeleterPtrStub local;
-	local.deleter = Take(self->owned.deleter);
-	local.ptr = Take(self->owned.ptr);
+	bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult local;
+	local.m_deleter = Take(self->m_data.m_deleter);
+	local.m_ptr = Take(self->m_data.m_ptr);
 	local.reset();
 }
 }   // namespace ns_bnet_Callback_DefaultData_PurchaseResult
@@ -4702,11 +4702,11 @@ public:
     char responseState[0x440];
 };
 template<class Base, class Receiver> class CallbackBind : public Base {
-    Receiver* receiver;
-    void* method;
+    Receiver* m_listener;
+    void* m_fct;
 public:
     virtual ~CallbackBind();
-    CallbackBind(const CallbackBind& source) : Base(source), receiver(source.receiver), method(source.method) {}
+    CallbackBind(const CallbackBind& source) : Base(source), m_listener(source.m_listener), m_fct(source.m_fct) {}
     static void* operator new(size_t, void* storage) { return storage; }
 };
 typedef CallbackBind<Callback<bnet_std::void_t, HttpResponseInfo>, BSPlatform::BSCreationClubManager> ClubCallback;
@@ -5315,11 +5315,11 @@ public:
 template<class Base, class Receiver>
 class CallbackBind : public Base {
 public:
-    Receiver* receiver;
-    void* method;
+    Receiver* m_listener;
+    void* m_fct;
 
     CallbackBind(CallbackBind& source)
-        : Base(source), receiver(source.receiver), method(source.method) {}
+        : Base(source), m_listener(source.m_listener), m_fct(source.m_fct) {}
 
     virtual Base* Clone();
 
@@ -7398,10 +7398,10 @@ public:
 };
 
 // std::_Func_class<void, BNetResult, uint64_t, const BSTArray<BSCreation>&>
-class CreationListFuncClass
+class std__Func_class
 {
 public:
-    void std_Func_class_Do_alloc_lambda_0fb5607c(CreationListLambda&& _Val, CreationListAllocator<CreationListFuncClass> _Ax);
+    void std_Func_class_Do_alloc_lambda_0fb5607c(CreationListLambda&& _Val, CreationListAllocator<std__Func_class> _Ax);
 
     union
     {
@@ -7412,7 +7412,7 @@ public:
 };
 
 // _Do_alloc: stores a copy of the lambda on the heap
-void CreationListFuncClass::std_Func_class_Do_alloc_lambda_0fb5607c(CreationListLambda&& _Val, CreationListAllocator<CreationListFuncClass> _Ax)
+void std__Func_class::std_Func_class_Do_alloc_lambda_0fb5607c(CreationListLambda&& _Val, CreationListAllocator<std__Func_class> _Ax)
 {
     CreationListLambdaImpl* _Vptr = 0;
     CreationListAllocator<CreationListLambdaImpl> _Al = _Ax;
@@ -7714,17 +7714,17 @@ struct CallbackImplementation : CallbackBase
     Allocator allocator;
 };
 
-struct Callback
+struct std__Func_class
 {
-    void Set(CallbackBase* value) { implementation = value; }
+    void Set(CallbackBase* value) { _Impl = value; }
 
-    unsigned char inlineStorage[24];
-    CallbackBase* implementation;
+    unsigned char _Space[24];
+    CallbackBase* _Impl;
 };
 
-typedef CallbackImplementation<EntitlementCapture, HeapAllocator<Callback> > EntitlementImplementation;
+typedef CallbackImplementation<EntitlementCapture, HeapAllocator<std__Func_class> > EntitlementImplementation;
 
-void std_Func_class_Do_alloc_lambda_f0b55f18(Callback* callback, EntitlementCapture&& _Val, HeapAllocator<Callback> _Ax)
+void std_Func_class_Do_alloc_lambda_f0b55f18(std__Func_class* callback, EntitlementCapture&& _Val, HeapAllocator<std__Func_class> _Ax)
 {
     HeapAllocator<EntitlementImplementation> implementationAllocator;
     void* _Vptr = implementationAllocator.allocate(1);
@@ -7909,8 +7909,8 @@ struct CreationReceiver;
 
 struct CreationCallback
 {
-    QueryContext* query;
-    CreationReceiver* receiver;
+    QueryContext* eresult;
+    CreationReceiver* arCreationsOut;
 };
 
 struct CallbackImplementation
@@ -7920,15 +7920,15 @@ struct CallbackImplementation
     void* allocatorState;
 };
 
-struct CreationCallbackFunction
+struct std__Func_class
 {
-    void* inlineStorage[3];
-    CallbackImplementation* implementation;
+    void* _Space[3];
+    CallbackImplementation* _Impl;
 
     void std_Func_class_Reset_lambda_72b2a867(const CreationCallback& callback);
 };
 
-void CreationCallbackFunction::std_Func_class_Reset_lambda_72b2a867(const CreationCallback& _Val)
+void std__Func_class::std_Func_class_Reset_lambda_72b2a867(const CreationCallback& _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7939,7 +7939,7 @@ void CreationCallbackFunction::std_Func_class_Reset_lambda_72b2a867(const Creati
 
     callable->dispatch = std_Func_impl_vftable_lambda_72b2a867;
     callable->callback = _Val;
-    implementation = callable;
+    _Impl = callable;
 }
 }   // namespace ns_std_Func_class_Reset_lambda_72b2a867
 
@@ -7958,8 +7958,8 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alig
 
 struct CallbackCapture
 {
-    ResultReceiver* receiver;
-    RequestContext* context;
+    ResultReceiver* eresult;
+    RequestContext* arCategoriesOut;
 };
 
 struct ResultCallback
@@ -7969,13 +7969,13 @@ struct ResultCallback
     void* allocatorState;
 };
 
-struct CallbackStorage
+struct std__Func_class
 {
-    void* inlineStorage[3];
-    ResultCallback* callback;
+    void* _Space[3];
+    ResultCallback* _Impl;
 };
 
-void std_Func_class_Reset_lambda_ac270bf7(CallbackStorage* storage, const CallbackCapture& _Val)
+void std_Func_class_Reset_lambda_ac270bf7(std__Func_class* storage, const CallbackCapture& _Val)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7986,9 +7986,9 @@ void std_Func_class_Reset_lambda_ac270bf7(CallbackStorage* storage, const Callba
         std::_Xbad_alloc();
 
     callback->dispatch = std_Func_impl_vftable_lambda_ac270bf7;
-    callback->capture.receiver = _Val.receiver;
-    callback->capture.context = _Val.context;
-    storage->callback = callback;
+    callback->capture.eresult = _Val.eresult;
+    callback->capture.arCategoriesOut = _Val.arCategoriesOut;
+    storage->_Impl = callback;
 }
 }   // namespace ns_std_Func_class_Reset_lambda_ac270bf7
 
@@ -8404,11 +8404,11 @@ struct Func : FuncBase
 };
 struct Holder
 {
-    Func func;
-    void *tail;       // +0x20
+    Func aCallback;
+    void *auiOriginalRequestId;       // +0x20
     Holder(const Holder &src);
 };
-Holder::Holder(const Holder &src) : func(src.func), tail(src.tail)
+Holder::Holder(const Holder &src) : aCallback(src.aCallback), auiOriginalRequestId(src.auiOriginalRequestId)
 {
 }
 }   // namespace ns_BSCreationClubManager_lambda_0fb5607c_ctor_2
@@ -8420,15 +8420,15 @@ class BSCreationClubManager;
 // Closure captured by value: the owning manager and the completion callback.
 struct CreationClubCallbackClosure
 {
-    BSCreationClubManager* pManager;
-    std::function<void(bool)> fnCallback;
+    BSCreationClubManager* __this;
+    std::function<void(bool)> aCallback;
 
     CreationClubCallbackClosure(const CreationClubCallbackClosure& __that);
 };
 
 // src: PC_PDB_2019 0x1425d0ef0
 CreationClubCallbackClosure::CreationClubCallbackClosure(const CreationClubCallbackClosure& __that)
-    : pManager(__that.pManager), fnCallback(__that.fnCallback)
+    : __this(__that.__this), aCallback(__that.aCallback)
 {
 }
 }   // namespace ns_BSCreationClubManager_lambda_f0b55f18_ctor_2
@@ -8503,7 +8503,7 @@ namespace BSPlatform
 		BSAsyncRequest(bnet::AsyncOperationProxy&& aAsyncProxy, Callback&& aCallback);
 		virtual ~BSAsyncRequest() {}
 
-		Callback fCallback;
+		Callback callback;
 	};
 }
 
@@ -8511,7 +8511,7 @@ namespace BSPlatform
 template <class Callback>
 BSPlatform::BSAsyncRequest<Callback>::BSAsyncRequest(bnet::AsyncOperationProxy&& aAsyncProxy, Callback&& aCallback) :
 	BSAsyncRequestBase(static_cast<bnet::AsyncOperationProxy&&>(aAsyncProxy)),
-	fCallback(static_cast<Callback&&>(aCallback))
+	callback(static_cast<Callback&&>(aCallback))
 {
 }
 
@@ -8526,8 +8526,8 @@ extern "C" extern const void* bnet_CallbackBind_vftable_UgcPagedContentListResul
 struct Obj {
     const void** vptr;
     uint64_t unk08[0x8a];
-    uint64_t unk458;
-    uint64_t unk460;
+    uint64_t m_listener;
+    uint64_t m_fct;
 };
 
 extern "C" void bnet_Callback_ctor_UgcPagedContentListResult(Obj* self, Obj* other);
@@ -8535,8 +8535,8 @@ extern "C" void bnet_Callback_ctor_UgcPagedContentListResult(Obj* self, Obj* oth
 Obj* bnet_CallbackBind_ctor_UgcPagedContentListResult_BSCreationClubManager(Obj* self, Obj* other) {
     bnet_Callback_ctor_UgcPagedContentListResult(self, other);
     self->vptr = bnet_CallbackBind_vftable_UgcPagedContentListResult_BSCreationClubManager;
-    self->unk458 = other->unk458;
-    self->unk460 = other->unk460;
+    self->m_listener = other->m_listener;
+    self->m_fct = other->m_fct;
     return self;
 }
 }   // namespace ns_bnet_CallbackBind_ctor_UgcPagedContentListResult_BSCreationClubManager
@@ -8548,14 +8548,14 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
 
-struct Pair {
-    void* a;
-    void* b;
+struct bnet_UniquePtr {
+    void* m_ptr;
+    void* m_deleter;
 };
 
-Pair* bnet_UniquePtr_ctor_bnet_std_void_t_BSCreationClubManager(Pair* self, void* ptr, void* deleter) {
-    self->a = ptr;
-    self->b = deleter;
+bnet_UniquePtr* bnet_UniquePtr_ctor_bnet_std_void_t_BSCreationClubManager(bnet_UniquePtr* self, void* ptr, void* deleter) {
+    self->m_ptr = ptr;
+    self->m_deleter = deleter;
     if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
@@ -8570,14 +8570,14 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
 
-struct Pair {
-    void* a;
-    void* b;
+struct bnet_UniquePtr {
+    void* m_ptr;
+    void* m_deleter;
 };
 
-Pair* bnet_UniquePtr_ctor_CallbackBind_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager(Pair* self, void* ptr, void* deleter) {
-    self->a = ptr;
-    self->b = deleter;
+bnet_UniquePtr* bnet_UniquePtr_ctor_CallbackBind_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager(bnet_UniquePtr* self, void* ptr, void* deleter) {
+    self->m_ptr = ptr;
+    self->m_deleter = deleter;
     if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
@@ -8592,14 +8592,14 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
 
-struct Pair {
-    void* a;
-    void* b;
+struct bnet_UniquePtr {
+    void* m_ptr;
+    void* m_deleter;
 };
 
-Pair* bnet_UniquePtr_ctor_Balance(Pair* self, void* ptr, void* deleter) {
-    self->a = ptr;
-    self->b = deleter;
+bnet_UniquePtr* bnet_UniquePtr_ctor_Balance(bnet_UniquePtr* self, void* ptr, void* deleter) {
+    self->m_ptr = ptr;
+    self->m_deleter = deleter;
     if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
@@ -8614,14 +8614,14 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
 
-struct Pair {
-    void* a;
-    void* b;
+struct bnet_UniquePtr {
+    void* m_ptr;
+    void* m_deleter;
 };
 
-Pair* bnet_UniquePtr_ctor_Catalog(Pair* self, void* ptr, void* deleter) {
-    self->a = ptr;
-    self->b = deleter;
+bnet_UniquePtr* bnet_UniquePtr_ctor_Catalog(bnet_UniquePtr* self, void* ptr, void* deleter) {
+    self->m_ptr = ptr;
+    self->m_deleter = deleter;
     if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
@@ -8636,14 +8636,14 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
 
-struct Pair {
-    void* a;
-    void* b;
+struct bnet_UniquePtr {
+    void* m_ptr;
+    void* m_deleter;
 };
 
-Pair* bnet_UniquePtr_ctor_PurchaseResult(Pair* self, void* ptr, void* deleter) {
-    self->a = ptr;
-    self->b = deleter;
+bnet_UniquePtr* bnet_UniquePtr_ctor_PurchaseResult(bnet_UniquePtr* self, void* ptr, void* deleter) {
+    self->m_ptr = ptr;
+    self->m_deleter = deleter;
     if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
@@ -8658,14 +8658,14 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
 
-struct Pair {
-    void* a;
-    void* b;
+struct bnet_UniquePtr {
+    void* m_ptr;
+    void* m_deleter;
 };
 
-Pair* bnet_UniquePtr_ctor_UgcContent_BSCreationClubManager(Pair* self, void* ptr, void* deleter) {
-    self->a = ptr;
-    self->b = deleter;
+bnet_UniquePtr* bnet_UniquePtr_ctor_UgcContent_BSCreationClubManager(bnet_UniquePtr* self, void* ptr, void* deleter) {
+    self->m_ptr = ptr;
+    self->m_deleter = deleter;
     if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
@@ -8680,14 +8680,14 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
 
-struct Pair {
-    void* a;
-    void* b;
+struct bnet_UniquePtr {
+    void* m_ptr;
+    void* m_deleter;
 };
 
-Pair* bnet_UniquePtr_ctor_UgcCreationResult_BSCreationClubManager(Pair* self, void* ptr, void* deleter) {
-    self->a = ptr;
-    self->b = deleter;
+bnet_UniquePtr* bnet_UniquePtr_ctor_UgcCreationResult_BSCreationClubManager(bnet_UniquePtr* self, void* ptr, void* deleter) {
+    self->m_ptr = ptr;
+    self->m_deleter = deleter;
     if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
@@ -8702,14 +8702,14 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
 
-struct Pair {
-    void* a;
-    void* b;
+struct bnet_UniquePtr {
+    void* m_ptr;
+    void* m_deleter;
 };
 
-Pair* bnet_UniquePtr_ctor_UgcListCategoriesResult_BSCreationClubManager(Pair* self, void* ptr, void* deleter) {
-    self->a = ptr;
-    self->b = deleter;
+bnet_UniquePtr* bnet_UniquePtr_ctor_UgcListCategoriesResult_BSCreationClubManager(bnet_UniquePtr* self, void* ptr, void* deleter) {
+    self->m_ptr = ptr;
+    self->m_deleter = deleter;
     if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
@@ -8725,18 +8725,18 @@ namespace ns_bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager
 
 bool bnet_impl_OnAssertFail(const char* a_expression, const char* a_message, const char* a_file, int a_line);
 
-struct UniquePtrHolder
+struct bnet_UniquePtr
 {
-    UniquePtrHolder* bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* a_ptr, void* a_deleter);
+    bnet_UniquePtr* bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* a_ptr, void* a_deleter);
 
-    void* ptr;
-    void* deleter;
+    void* m_ptr;
+    void* m_deleter;
 };
 
-UniquePtrHolder* UniquePtrHolder::bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* a_ptr, void* a_deleter)
+bnet_UniquePtr* bnet_UniquePtr::bnet_UniquePtr_ctor_UgcPagedContentListResult_BSCreationClubManager(void* a_ptr, void* a_deleter)
 {
-    ptr = a_ptr;
-    deleter = a_deleter;
+    m_ptr = a_ptr;
+    m_deleter = a_deleter;
     if (a_ptr && !a_deleter &&
         bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer",
                       "g:\\_f4\\code\\gamesln\\sdk\\bethesdanet\\bnet-sdk-cpp\\include\\impl/memory/UniquePtrFactory.h",
@@ -8777,11 +8777,11 @@ struct Func : FuncBase
 };
 struct Holder
 {
-    Func func;
-    void *tail;       // +0x20
+    Func _Object_aCallback;
+    void *_Object_auiOriginalRequestId;       // +0x20
     Holder(const Holder &src);
 };
-Holder::Holder(const Holder &_Right) : func(_Right.func), tail(_Right.tail)
+Holder::Holder(const Holder &_Right) : _Object_aCallback(_Right._Object_aCallback), _Object_auiOriginalRequestId(_Right._Object_auiOriginalRequestId)
 {
 }
 }   // namespace ns_std_Callable_obj_lambda_0fb5607c_0_ctor_Callable_obj_BSCreationClubManager
@@ -8819,16 +8819,16 @@ struct Function : FunctionBase
 
 struct Holder
 {
-    Function function;
-    void* tail;
+    Function _Object_aCallback;
+    void* _Object_auiOriginalRequestId;
 
-    __forceinline Holder(const Function& aFunction, void* const& aTail) : function(aFunction), tail(aTail) {}
+    __forceinline Holder(const Function& aFunction, void* const& aTail) : _Object_aCallback(aFunction), _Object_auiOriginalRequestId(aTail) {}
 };
 
 // src: reasoned (copy constructor of an object holding a cloned pointer member)
 Holder* std_Callable_base_lambda_0fb5607c_0_ctor_BSCreationClubManager(Holder* dst, Holder* _Right)
 {
-    dst->Holder::Holder(_Right->function, _Right->tail);
+    dst->Holder::Holder(_Right->_Object_aCallback, _Right->_Object_auiOriginalRequestId);
     return dst;
 }
 
@@ -8868,10 +8868,10 @@ struct Inner : InnerBase
 
 struct Outer
 {
-    __forceinline Outer(const Outer &src) : header(src.header), inner(src.inner) {}
+    __forceinline Outer(const Outer &src) : _Object___this(src._Object___this), _Object_aCallback(src._Object_aCallback) {}
 
-    void *header;     // +0
-    Inner inner;      // +8
+    void *_Object___this;     // +0
+    Inner _Object_aCallback;      // +8
 };
 
 // src: reasoned (copy constructor of a derived object holding a cloned pointer)
@@ -8890,8 +8890,8 @@ Outer *std_Callable_obj_lambda_f0b55f18_0_ctor_Callable_obj_BSCreationClubManage
 // The wrapped lambda's captures.
 struct std_Callable_obj_lambda_f0b55f18_0_ctor_Callable_obj_BSCreationClubManager_2_Lambda
 {
-    void*                 pCapture;  // 0x00
-    std::function<void()> callback;  // 0x08
+    void*                 _Object___this;  // 0x00
+    std::function<void()> _Object_aCallback;  // 0x08
 };
 
 // std::_Callable_obj<lambda, 0>
@@ -8939,7 +8939,7 @@ struct CallableWrapper {
 
 // src: PC_PDB_2019 0x1425d2b00
 struct std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2 : public CreationCallbackBase {
-    CallableWrapper<CreationCallbackCapture> callee;
+    CallableWrapper<CreationCallbackCapture> _Callee;
 
     std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2(CreationCallbackCapture&& val, const void* alloc);
     virtual ~std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2();
@@ -8947,7 +8947,7 @@ struct std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManag
 
 std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2::std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_2(CreationCallbackCapture&& _Val, const void* _Ax)
     : CreationCallbackBase()
-    , callee(std::forward<CreationCallbackCapture>(_Val)) {
+    , _Callee(std::forward<CreationCallbackCapture>(_Val)) {
     (void)_Ax;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_BSCreationClubManager_5
@@ -8963,8 +8963,8 @@ struct _Func_base {
 };
 
 struct Lambda_f0b55f18912cae1fd1caa24112611e2d {
-    void* m_this;
-    std::function<void(int, unsigned long long, const void*)> m_callback;
+    void* _Object___this;
+    std::function<void(int, unsigned long long, const void*)> _Object_aCallback;
 };
 
 struct _Func_impl : _Func_base {
@@ -9096,7 +9096,7 @@ struct ObjectStub
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *aCallback__Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void BSCreationClubManager_lambda_0fb5607c_dtor();
@@ -9104,16 +9104,16 @@ struct ObjectStub
 
 void ObjectStub::BSCreationClubManager_lambda_0fb5607c_dtor()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->aCallback__Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->aCallback__Impl = 0;
     }
 
-    held = this->ref;
+    held = this->aCallback__Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->aCallback__Impl = 0;
     }
 }
 }   // namespace ns_BSCreationClubManager_lambda_0fb5607c_dtor
@@ -9174,17 +9174,17 @@ struct FunctionImpl {
     virtual void DeleteThis(bool deallocate);
 };
 
-struct FunctionBox {
-    char space[0x18];
-    FunctionImpl *impl;
+struct std_function {
+    char _Space[0x18];
+    FunctionImpl *_Impl;
     void Reset()
     {
-        if (impl) {
-            impl->DeleteThis(impl != reinterpret_cast<FunctionImpl *>(this));
-            impl = 0;
+        if (_Impl) {
+            _Impl->DeleteThis(_Impl != reinterpret_cast<FunctionImpl *>(this));
+            _Impl = 0;
         }
     }
-    ~FunctionBox() { Reset(); }
+    ~std_function() { Reset(); }
 };
 
 namespace BSPlatform {
@@ -9198,14 +9198,14 @@ public:
 
 class BSAsyncRequestDerived : public BSAsyncRequestBase {
 public:
-    FunctionBox callback;
+    std_function callback;
 };
 }
 
 void BSPlatform_BSAsyncRequest_dtor_uint(BSPlatform::BSAsyncRequestDerived *self)
 {
     self->callback.Reset();
-    self->callback.~FunctionBox();
+    self->callback.~std_function();
     self->BSPlatform::BSAsyncRequestBase::~BSAsyncRequestBase();
 }
 }   // namespace ns_BSPlatform_BSAsyncRequest_dtor_uint
@@ -9244,17 +9244,17 @@ struct FunctionImpl {
     virtual void DeleteThis(bool deallocate);
 };
 
-struct FunctionBox {
-    char space[0x18];
-    FunctionImpl *impl;
+struct std_function {
+    char _Space[0x18];
+    FunctionImpl *_Impl;
     void Reset()
     {
-        if (impl) {
-            impl->DeleteThis(impl != reinterpret_cast<FunctionImpl *>(this));
-            impl = 0;
+        if (_Impl) {
+            _Impl->DeleteThis(_Impl != reinterpret_cast<FunctionImpl *>(this));
+            _Impl = 0;
         }
     }
-    ~FunctionBox() { Reset(); }
+    ~std_function() { Reset(); }
 };
 
 namespace BSPlatform {
@@ -9268,14 +9268,14 @@ public:
 
 class BSAsyncRequestDerived : public BSAsyncRequestBase {
 public:
-    FunctionBox callback;
+    std_function callback;
 };
 }
 
 void BSPlatform_BSAsyncRequest_dtor_BSTArray_BSCreation(BSPlatform::BSAsyncRequestDerived *self)
 {
     self->callback.Reset();
-    self->callback.~FunctionBox();
+    self->callback.~std_function();
     self->BSPlatform::BSAsyncRequestBase::~BSAsyncRequestBase();
 }
 }   // namespace ns_BSPlatform_BSAsyncRequest_dtor_BSTArray_BSCreation
@@ -9314,17 +9314,17 @@ struct FunctionImpl {
     virtual void DeleteThis(bool deallocate);
 };
 
-struct FunctionBox {
-    char space[0x18];
-    FunctionImpl *impl;
+struct std_function {
+    char _Space[0x18];
+    FunctionImpl *_Impl;
     void Reset()
     {
-        if (impl) {
-            impl->DeleteThis(impl != reinterpret_cast<FunctionImpl *>(this));
-            impl = 0;
+        if (_Impl) {
+            _Impl->DeleteThis(_Impl != reinterpret_cast<FunctionImpl *>(this));
+            _Impl = 0;
         }
     }
-    ~FunctionBox() { Reset(); }
+    ~std_function() { Reset(); }
 };
 
 namespace BSPlatform {
@@ -9338,14 +9338,14 @@ public:
 
 class BSAsyncRequestDerived : public BSAsyncRequestBase {
 public:
-    FunctionBox callback;
+    std_function callback;
 };
 }
 
 void BSPlatform_BSAsyncRequest_dtor_BSCreation(BSPlatform::BSAsyncRequestDerived *self)
 {
     self->callback.Reset();
-    self->callback.~FunctionBox();
+    self->callback.~std_function();
     self->BSPlatform::BSAsyncRequestBase::~BSAsyncRequestBase();
 }
 }   // namespace ns_BSPlatform_BSAsyncRequest_dtor_BSCreation
@@ -9384,17 +9384,17 @@ struct FunctionImpl {
     virtual void DeleteThis(bool deallocate);
 };
 
-struct FunctionBox {
-    char space[0x18];
-    FunctionImpl *impl;
+struct std_function_void_BSPlatform_BNetResult_unsigned___int64_int {
+    char _Space[0x18];
+    FunctionImpl *_Impl;
     void Reset()
     {
-        if (impl) {
-            impl->DeleteThis(impl != reinterpret_cast<FunctionImpl *>(this));
-            impl = 0;
+        if (_Impl) {
+            _Impl->DeleteThis(_Impl != reinterpret_cast<FunctionImpl *>(this));
+            _Impl = 0;
         }
     }
-    ~FunctionBox() { Reset(); }
+    ~std_function_void_BSPlatform_BNetResult_unsigned___int64_int() { Reset(); }
 };
 
 namespace BSPlatform {
@@ -9408,14 +9408,14 @@ public:
 
 class BSAsyncRequestDerived : public BSAsyncRequestBase {
 public:
-    FunctionBox callback;
+    std_function_void_BSPlatform_BNetResult_unsigned___int64_int callback;
 };
 }
 
 void BSPlatform_BSAsyncRequest_dtor_int(BSPlatform::BSAsyncRequestDerived *self)
 {
     self->callback.Reset();
-    self->callback.~FunctionBox();
+    self->callback.~std_function_void_BSPlatform_BNetResult_unsigned___int64_int();
     self->BSPlatform::BSAsyncRequestBase::~BSAsyncRequestBase();
 }
 }   // namespace ns_BSPlatform_BSAsyncRequest_dtor_int
@@ -9656,19 +9656,19 @@ void bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo(CallbackSlot* slot
 
 // @f4 0x1425d3af0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:53
 namespace ns_bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo {
-struct CallbackResource
+struct bnet_UniquePtr
 {
-    void* resource;
-    void (*release)(void* resource);
+    void* m_ptr;
+    void (*m_deleter)(void* resource);
 
     void bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo();
 };
 
-void CallbackResource::bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo()
+void bnet_UniquePtr::bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo()
 {
-    if (release)
-        release(resource);
-    resource = 0;
+    if (m_deleter)
+        m_deleter(m_ptr);
+    m_ptr = 0;
 }
 }   // namespace ns_bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo
 
@@ -9798,7 +9798,7 @@ struct ObjectStub
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Object_aCallback__Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_Callable_base_lambda_0fb5607c_0_dtor();
@@ -9806,16 +9806,16 @@ struct ObjectStub
 
 void ObjectStub::std_Callable_base_lambda_0fb5607c_0_dtor()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Object_aCallback__Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Object_aCallback__Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Object_aCallback__Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Object_aCallback__Impl = 0;
     }
 }
 }   // namespace ns_std_Callable_base_lambda_0fb5607c_0_dtor
@@ -9849,7 +9849,7 @@ struct ObjectStub
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Object_aCallback__Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_Callable_obj_lambda_0fb5607c_0_dtor();
@@ -9857,16 +9857,16 @@ struct ObjectStub
 
 void ObjectStub::std_Callable_obj_lambda_0fb5607c_0_dtor()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Object_aCallback__Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Object_aCallback__Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Object_aCallback__Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Object_aCallback__Impl = 0;
     }
 }
 }   // namespace ns_std_Callable_obj_lambda_0fb5607c_0_dtor
@@ -9985,7 +9985,7 @@ extern "C" void* std_Func_base_vftable_BSPlatform_BNetResult_uint64_20;
 struct Cls {
     void* vtable;
     uint8_t unk08[0x18];
-    void* unk20;
+    void* _Callee__Object_aCallback__Impl;
 };
 
 extern "C" void std_Func_impl_dtor_lambda_0fb5607c(Cls* self)
@@ -10167,31 +10167,31 @@ ByteBuffer& ByteBuffer::bnet_impl_detail_FixedString_operator_assign_char_96(con
 
 // @f4 0x1425d4290  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:212
 namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_Balance_operator_assign {
-struct CallbackOwnedPointer {
+struct bnet_UniquePtr_bnet_VCCS_Wallet_Balance {
     typedef void (*Release)(void*);
 
-    void* object;
-    Release release;
+    void* m_ptr;
+    Release m_deleter;
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
+bnet_UniquePtr_bnet_VCCS_Wallet_Balance* MoveCallbackOwnedPointer(bnet_UniquePtr_bnet_VCCS_Wallet_Balance* destination, bnet_UniquePtr_bnet_VCCS_Wallet_Balance* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = other->release;
-    const CallbackOwnedPointer::Release previousRelease = destination->release;
-    destination->release = sourceRelease;
+    const bnet_UniquePtr_bnet_VCCS_Wallet_Balance::Release sourceRelease = other->m_deleter;
+    const bnet_UniquePtr_bnet_VCCS_Wallet_Balance::Release previousRelease = destination->m_deleter;
+    destination->m_deleter = sourceRelease;
 
-    void* incoming = other->object;
-    other->release = previousRelease;
-    void* previous = destination->object;
-    destination->object = incoming;
+    void* incoming = other->m_ptr;
+    other->m_deleter = previousRelease;
+    void* previous = destination->m_ptr;
+    destination->m_ptr = incoming;
 
-    const CallbackOwnedPointer::Release release = other->release;
-    other->object = previous;
+    const bnet_UniquePtr_bnet_VCCS_Wallet_Balance::Release release = other->m_deleter;
+    other->m_ptr = previous;
     if (release) {
         release(previous);
     }
-    other->object = nullptr;
+    other->m_ptr = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_Balance_operator_assign
@@ -10202,57 +10202,57 @@ typedef void (*ResourceRelease)(Resource*);
 
 struct OwnedResource
 {
-    Resource* resource;
-    ResourceRelease release;
+    Resource* m_ptr;
+    ResourceRelease m_deleter;
 
     OwnedResource& bnet_UniquePtr_bnet_VCCS_Catalog_Item_operator_assign(OwnedResource&& other);
 };
 
 OwnedResource& OwnedResource::bnet_UniquePtr_bnet_VCCS_Catalog_Item_operator_assign(OwnedResource&& other)
 {
-    ResourceRelease incomingRelease = other.release;
-    ResourceRelease oldRelease = release;
-    release = incomingRelease;
-    other.release = oldRelease;
+    ResourceRelease incomingRelease = other.m_deleter;
+    ResourceRelease oldRelease = m_deleter;
+    m_deleter = incomingRelease;
+    other.m_deleter = oldRelease;
 
-    Resource* incomingResource = other.resource;
-    Resource* previous = resource;
-    resource = incomingResource;
-    ResourceRelease releasePrevious = other.release;
-    other.resource = previous;
+    Resource* incomingResource = other.m_ptr;
+    Resource* previous = m_ptr;
+    m_ptr = incomingResource;
+    ResourceRelease releasePrevious = other.m_deleter;
+    other.m_ptr = previous;
     if (releasePrevious)
         releasePrevious(previous);
-    other.resource = 0;
+    other.m_ptr = 0;
     return *this;
 }
 
 // @f4 0x1425d4370  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:212
 namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_operator_assign {
-struct CallbackOwnedPointer {
+struct bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult {
     typedef void (*Release)(void*);
 
-    void* object;
-    Release release;
+    void* m_ptr;
+    Release m_deleter;
 };
 
 // src: reasoned name from moving both ownership fields and releasing the old object.
-CallbackOwnedPointer* MoveCallbackOwnedPointer(CallbackOwnedPointer* destination, CallbackOwnedPointer* other)
+bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult* MoveCallbackOwnedPointer(bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult* destination, bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult* other)
 {
-    const CallbackOwnedPointer::Release sourceRelease = other->release;
-    const CallbackOwnedPointer::Release previousRelease = destination->release;
-    destination->release = sourceRelease;
+    const bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult::Release sourceRelease = other->m_deleter;
+    const bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult::Release previousRelease = destination->m_deleter;
+    destination->m_deleter = sourceRelease;
 
-    void* incoming = other->object;
-    other->release = previousRelease;
-    void* previous = destination->object;
-    destination->object = incoming;
+    void* incoming = other->m_ptr;
+    other->m_deleter = previousRelease;
+    void* previous = destination->m_ptr;
+    destination->m_ptr = incoming;
 
-    const CallbackOwnedPointer::Release release = other->release;
-    other->object = previous;
+    const bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult::Release release = other->m_deleter;
+    other->m_ptr = previous;
     if (release) {
         release(previous);
     }
-    other->object = nullptr;
+    other->m_ptr = nullptr;
     return destination;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult_operator_assign
@@ -10333,22 +10333,22 @@ struct Callable
     virtual void _Do_call(uint32_t& a, void*& b, uint32_t& c); // slot 2
 };
 
-struct Function
+struct std__Func_class
 {
     void std_Func_class_operator_call_BSPlatform_int(uint32_t a, void* b, uint32_t c);
 
-    uint8_t             _Copy[0x18];
-    Callable* impl; // 0x18
+    uint8_t             _Space[0x18];
+    Callable* _Impl; // 0x18
 };
 
 // std::function call operator: throws bad_function_call when empty.
-void Function::std_Func_class_operator_call_BSPlatform_int(uint32_t _Vx0, void* _Vx1, uint32_t _Vx2)
+void std__Func_class::std_Func_class_operator_call_BSPlatform_int(uint32_t _Vx0, void* _Vx1, uint32_t _Vx2)
 {
-    if (!impl)
+    if (!_Impl)
     {
         std::_Xbad_function_call();
     }
-    impl->_Do_call(_Vx0, _Vx1, _Vx2);
+    _Impl->_Do_call(_Vx0, _Vx1, _Vx2);
 }
 }   // namespace ns_std_Func_class_operator_call_BSPlatform_int
 
@@ -10463,7 +10463,7 @@ struct Callback {
     void* vtable;
     uint8_t pad[0x10];
     void* result;
-    void* destructor;
+    void* m_data_m_deleter;
 };
 
 extern "C" uint8_t bnet_Callback_vftable_Balance[];
@@ -10471,7 +10471,7 @@ extern "C" uint8_t bnet_BaseCallback_vftable[];
 
 Callback* Destroy(Callback* self, uint32_t doDelete) try {
         self->vtable = bnet_Callback_vftable_Balance;
-        void (*dtor)(void*) = (void (*)(void*))self->destructor;
+        void (*dtor)(void*) = (void (*)(void*))self->m_data_m_deleter;
         if (dtor) dtor(self->result);
         self->result = 0;
         self->vtable = bnet_BaseCallback_vftable;
@@ -10497,7 +10497,7 @@ struct Callback {
     void* vtable;
     uint8_t pad[0x10];
     void* result;
-    void* destructor;
+    void* m_data_m_deleter;
 };
 
 extern "C" uint8_t bnet_Callback_vftable_Catalog[];
@@ -10505,7 +10505,7 @@ extern "C" uint8_t bnet_BaseCallback_vftable[];
 
 Callback* bnet_Callback_scalar_deleting_dtor_Catalog(Callback* self, uint32_t doDelete) try {
         self->vtable = bnet_Callback_vftable_Catalog;
-        void (*dtor)(void*) = (void (*)(void*))self->destructor;
+        void (*dtor)(void*) = (void (*)(void*))self->m_data_m_deleter;
         if (dtor) dtor(self->result);
         self->result = 0;
         self->vtable = bnet_BaseCallback_vftable;
@@ -10531,7 +10531,7 @@ struct Callback {
     void* vtable;
     uint8_t pad[0x10];
     void* result;
-    void* destructor;
+    void* m_data_m_deleter;
 };
 
 extern "C" uint8_t bnet_Callback_vftable_PurchaseResult[];
@@ -10539,7 +10539,7 @@ extern "C" uint8_t bnet_BaseCallback_vftable[];
 
 Callback* bnet_Callback_scalar_deleting_dtor_Wallet(Callback* self, uint32_t doDelete) try {
         self->vtable = bnet_Callback_vftable_PurchaseResult;
-        void (*dtor)(void*) = (void (*)(void*))self->destructor;
+        void (*dtor)(void*) = (void (*)(void*))self->m_data_m_deleter;
         if (dtor) dtor(self->result);
         self->result = 0;
         self->vtable = bnet_BaseCallback_vftable;
@@ -11819,31 +11819,31 @@ typedef int (*DispatchFn)(void* aContext, void* aOperationId, void* aRequest,
 
 // The network operation record.
 // src: reasoned name
-struct NetObject
+struct bnet_CallbackBind
 {
     char pad0[0x08];
-    void* m_pOperationId;   // +0x08
+    void* m_operationId;   // +0x08
     char pad10[0x01];
     char m_request[0x07];   // +0x11
-    void* m_pCallback;      // +0x18
+    void* m_error;      // +0x18
     char m_state[0x08];     // +0x20
     char pad28[0x420];
-    void* m_pContext;       // +0x448
-    DispatchFn m_pfnDispatch;  // +0x450
+    void* m_listener;       // +0x448
+    DispatchFn m_fct;  // +0x450
 };
 
 // Fails the operation-id assertion and dispatches the request.
 // src: reasoned name
-void bnet_CallbackBind_Call_BSCreationClubManager(NetObject* self)
+void bnet_CallbackBind_Call_BSCreationClubManager(bnet_CallbackBind* self)
 {
-    if (self->m_pOperationId == (void*)-1)
+    if (self->m_operationId == (void*)-1)
     {
         if (bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID", "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3C))
             __debugbreak();
     }
 
-    self->m_pfnDispatch(self->m_pContext, self->m_pOperationId, self->m_request,
-                        self->m_pCallback, self->m_state);
+    self->m_fct(self->m_listener, self->m_operationId, self->m_request,
+                        self->m_error, self->m_state);
 }
 }   // namespace ns_bnet_CallbackBind_Call_bnet_std_BSCreationClubManager
 
@@ -11857,34 +11857,34 @@ extern "C" {
 
 struct CallbackBind {
     void* vftable;
-    long long m_id;
-    unsigned char m_called;
+    long long m_operationId;
+    unsigned char m_dataSet;
     char unk11[7];
-    void* m_ctx;
-    void (*m_fn)(void*);
-    void* m_arg28;
-    char m_arg30[0x428];
-    void* m_target;
-    void (*m_invoke)(void* target, long long id, void* cb, void* arg28, void* arg30);
+    void* m_data_m_ptr;
+    void (*m_data_m_deleter)(void*);
+    void* m_error;
+    char m_status[0x428];
+    void* m_listener;
+    void (*m_fct)(void* target, long long id, void* cb, void* arg28, void* arg30);
 
     void Call();
 };
 
 // src: PC_PDB_2019 0x1425d5800
 void CallbackBind::Call() {
-    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    bool result_bnet_assert_internal__COUNTER__ = (m_operationId != -1);
     if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID", "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
-    void* a28 = m_arg28;
-    if (!m_called) {
+    void* a28 = m_error;
+    if (!m_dataSet) {
         CallbackMove tmp;
-        tmp.Take(m_ctx, m_fn);
+        tmp.Take(m_data_m_ptr, m_data_m_deleter);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }
     }
-    m_invoke(m_target, m_id, &m_ctx, a28, m_arg30);
+    m_fct(m_listener, m_operationId, &m_data_m_ptr, a28, m_status);
 }
 }   // namespace ns_bnet_CallbackBind_Call_UniquePtr_FixedVector_UgcContent_25_1_HttpResponseInfo_BSPlatform_BSCreationClubManager
 
@@ -11917,34 +11917,34 @@ struct CallbackMove {
 
 struct CallbackBind {
     void* vftable;
-    long long m_id;
-    unsigned char m_called;
+    long long m_operationId;
+    unsigned char m_dataSet;
     char unk11[7];
-    void* m_ctx;
-    void (*m_fn)(void*);
-    void* m_arg28;
-    char m_arg30[0x428];
-    void* m_target;
-    void (*m_invoke)(void* target, long long id, void* cb, void* arg28, void* arg30);
+    void* m_data_m_ptr;
+    void (*m_data_m_deleter)(void*);
+    void* m_error;
+    char m_status[0x428];
+    void* m_listener;
+    void (*m_fct)(void* target, long long id, void* cb, void* arg28, void* arg30);
 
     void Call();
 };
 
 // src: PC_PDB_2019 0x1425d58c0
 void CallbackBind::Call() {
-    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    bool result_bnet_assert_internal__COUNTER__ = (m_operationId != -1);
     if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID", "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
-    void* a28 = m_arg28;
-    if (!m_called) {
+    void* a28 = m_error;
+    if (!m_dataSet) {
         CallbackMove tmp;
-        tmp.Take(m_ctx, m_fn);
+        tmp.Take(m_data_m_ptr, m_data_m_deleter);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }
     }
-    m_invoke(m_target, m_id, &m_ctx, a28, m_arg30);
+    m_fct(m_listener, m_operationId, &m_data_m_ptr, a28, m_status);
 }
 }   // namespace ns_bnet_CallbackBind_Call_Balance
 
@@ -11977,34 +11977,34 @@ struct CallbackMove {
 
 struct CallbackBind {
     void* vftable;
-    long long m_id;
-    unsigned char m_called;
+    long long m_operationId;
+    unsigned char m_dataSet;
     char unk11[7];
-    void* m_ctx;
-    void (*m_fn)(void*);
-    void* m_arg28;
-    char m_arg30[0x428];
-    void* m_target;
-    void (*m_invoke)(void* target, long long id, void* cb, void* arg28, void* arg30);
+    void* m_data_m_ptr;
+    void (*m_data_m_deleter)(void*);
+    void* m_error;
+    char m_status[0x428];
+    void* m_listener;
+    void (*m_fct)(void* target, long long id, void* cb, void* arg28, void* arg30);
 
     void Call();
 };
 
 // src: PC_PDB_2019 0x1425d5980
 void CallbackBind::Call() {
-    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    bool result_bnet_assert_internal__COUNTER__ = (m_operationId != -1);
     if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID", "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
-    void* a28 = m_arg28;
-    if (!m_called) {
+    void* a28 = m_error;
+    if (!m_dataSet) {
         CallbackMove tmp;
-        tmp.Take(m_ctx, m_fn);
+        tmp.Take(m_data_m_ptr, m_data_m_deleter);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }
     }
-    m_invoke(m_target, m_id, &m_ctx, a28, m_arg30);
+    m_fct(m_listener, m_operationId, &m_data_m_ptr, a28, m_status);
 }
 }   // namespace ns_bnet_CallbackBind_Call_Catalog
 
@@ -12037,34 +12037,34 @@ struct CallbackMove {
 
 struct CallbackBind {
     void* vftable;
-    long long m_id;
-    unsigned char m_called;
+    long long m_operationId;
+    unsigned char m_dataSet;
     char unk11[7];
-    void* m_ctx;
-    void (*m_fn)(void*);
-    void* m_arg28;
-    char m_arg30[0x428];
-    void* m_target;
-    void (*m_invoke)(void* target, long long id, void* cb, void* arg28, void* arg30);
+    void* m_data_m_ptr;
+    void (*m_data_m_deleter)(void*);
+    void* m_error;
+    char m_status[0x428];
+    void* m_listener;
+    void (*m_fct)(void* target, long long id, void* cb, void* arg28, void* arg30);
 
     void Call();
 };
 
 // src: PC_PDB_2019 0x1425d5a40
 void CallbackBind::Call() {
-    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    bool result_bnet_assert_internal__COUNTER__ = (m_operationId != -1);
     if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID", "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
-    void* a28 = m_arg28;
-    if (!m_called) {
+    void* a28 = m_error;
+    if (!m_dataSet) {
         CallbackMove tmp;
-        tmp.Take(m_ctx, m_fn);
+        tmp.Take(m_data_m_ptr, m_data_m_deleter);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }
     }
-    m_invoke(m_target, m_id, &m_ctx, a28, m_arg30);
+    m_fct(m_listener, m_operationId, &m_data_m_ptr, a28, m_status);
 }
 }   // namespace ns_bnet_CallbackBind_Call_Wallet_PurchaseResult
 
@@ -12097,34 +12097,34 @@ struct CallbackMove {
 
 struct CallbackBind {
     void* vftable;
-    long long m_id;
-    unsigned char m_called;
+    long long m_operationId;
+    unsigned char m_dataSet;
     char unk11[7];
-    void* m_ctx;
-    void (*m_fn)(void*);
-    void* m_arg28;
-    char m_arg30[0x428];
-    void* m_target;
-    void (*m_invoke)(void* target, long long id, void* cb, void* arg28, void* arg30);
+    void* m_data_m_ptr;
+    void (*m_data_m_deleter)(void*);
+    void* m_error;
+    char m_status[0x428];
+    void* m_listener;
+    void (*m_fct)(void* target, long long id, void* cb, void* arg28, void* arg30);
 
     void Call();
 };
 
 // src: PC_PDB_2019 0x1425d5b00
 void CallbackBind::Call() {
-    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    bool result_bnet_assert_internal__COUNTER__ = (m_operationId != -1);
     if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID", "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
-    void* a28 = m_arg28;
-    if (!m_called) {
+    void* a28 = m_error;
+    if (!m_dataSet) {
         CallbackMove tmp;
-        tmp.Take(m_ctx, m_fn);
+        tmp.Take(m_data_m_ptr, m_data_m_deleter);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }
     }
-    m_invoke(m_target, m_id, &m_ctx, a28, m_arg30);
+    m_fct(m_listener, m_operationId, &m_data_m_ptr, a28, m_status);
 }
 }   // namespace ns_bnet_CallbackBind_Call_UgcContent_BSCreationClubManager
 
@@ -12157,34 +12157,34 @@ struct CallbackMove {
 
 struct CallbackBind {
     void* vftable;
-    long long m_id;
-    unsigned char m_called;
+    long long m_operationId;
+    unsigned char m_dataSet;
     char unk11[7];
-    void* m_ctx;
-    void (*m_fn)(void*);
-    void* m_arg28;
-    char m_arg30[0x428];
-    void* m_target;
-    void (*m_invoke)(void* target, long long id, void* cb, void* arg28, void* arg30);
+    void* m_data_m_ptr;
+    void (*m_data_m_deleter)(void*);
+    void* m_error;
+    char m_status[0x428];
+    void* m_listener;
+    void (*m_fct)(void* target, long long id, void* cb, void* arg28, void* arg30);
 
     void Call();
 };
 
 // src: PC_PDB_2019 0x1425d5bc0
 void CallbackBind::Call() {
-    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    bool result_bnet_assert_internal__COUNTER__ = (m_operationId != -1);
     if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID", "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
-    void* a28 = m_arg28;
-    if (!m_called) {
+    void* a28 = m_error;
+    if (!m_dataSet) {
         CallbackMove tmp;
-        tmp.Take(m_ctx, m_fn);
+        tmp.Take(m_data_m_ptr, m_data_m_deleter);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }
     }
-    m_invoke(m_target, m_id, &m_ctx, a28, m_arg30);
+    m_fct(m_listener, m_operationId, &m_data_m_ptr, a28, m_status);
 }
 }   // namespace ns_bnet_CallbackBind_Call_UgcCreationResult_BSCreationClubManager
 
@@ -12217,34 +12217,34 @@ struct CallbackMove {
 
 struct CallbackBind {
     void* vftable;
-    long long m_id;
-    unsigned char m_called;
+    long long m_operationId;
+    unsigned char m_dataSet;
     char unk11[7];
-    void* m_ctx;
-    void (*m_fn)(void*);
-    void* m_arg28;
-    char m_arg30[0x428];
-    void* m_target;
-    void (*m_invoke)(void* target, long long id, void* cb, void* arg28, void* arg30);
+    void* m_data_m_ptr;
+    void (*m_data_m_deleter)(void*);
+    void* m_error;
+    char m_status[0x428];
+    void* m_listener;
+    void (*m_fct)(void* target, long long id, void* cb, void* arg28, void* arg30);
 
     void Call();
 };
 
 // src: PC_PDB_2019 0x1425d5c80
 void CallbackBind::Call() {
-    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    bool result_bnet_assert_internal__COUNTER__ = (m_operationId != -1);
     if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID", "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
-    void* a28 = m_arg28;
-    if (!m_called) {
+    void* a28 = m_error;
+    if (!m_dataSet) {
         CallbackMove tmp;
-        tmp.Take(m_ctx, m_fn);
+        tmp.Take(m_data_m_ptr, m_data_m_deleter);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }
     }
-    m_invoke(m_target, m_id, &m_ctx, a28, m_arg30);
+    m_fct(m_listener, m_operationId, &m_data_m_ptr, a28, m_status);
 }
 }   // namespace ns_bnet_CallbackBind_Call_UgcListCategoriesResult_BSCreationClubManager
 
@@ -12277,34 +12277,34 @@ struct CallbackMove {
 
 struct CallbackBind {
     void* vftable;
-    long long m_id;
-    unsigned char m_called;
+    long long m_operationId;
+    unsigned char m_dataSet;
     char unk11[7];
-    void* m_ctx;
-    void (*m_fn)(void*);
-    void* m_arg28;
-    char m_arg30[0x428];
-    void* m_target;
-    void (*m_invoke)(void* target, long long id, void* cb, void* arg28, void* arg30);
+    void* m_data_m_ptr;
+    void (*m_data_m_deleter)(void*);
+    void* m_error;
+    char m_status[0x428];
+    void* m_listener;
+    void (*m_fct)(void* target, long long id, void* cb, void* arg28, void* arg30);
 
     void Call();
 };
 
 // src: PC_PDB_2019 0x1425d5d40
 void CallbackBind::Call() {
-    bool result_bnet_assert_internal__COUNTER__ = (m_id != -1);
+    bool result_bnet_assert_internal__COUNTER__ = (m_operationId != -1);
     if (!result_bnet_assert_internal__COUNTER__ && bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID", "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 0x3c)) {
         __debugbreak();
     }
-    void* a28 = m_arg28;
-    if (!m_called) {
+    void* a28 = m_error;
+    if (!m_dataSet) {
         CallbackMove tmp;
-        tmp.Take(m_ctx, m_fn);
+        tmp.Take(m_data_m_ptr, m_data_m_deleter);
         if (tmp.m_fn) {
             tmp.m_fn(tmp.m_ctx);
         }
     }
-    m_invoke(m_target, m_id, &m_ctx, a28, m_arg30);
+    m_fct(m_listener, m_operationId, &m_data_m_ptr, a28, m_status);
 }
 }   // namespace ns_bnet_CallbackBind_Call_UgcPagedContentListResult_BSCreationClubManager
 
@@ -12334,10 +12334,10 @@ namespace ns_bnet_CallbackBind_Clone_bnet_std_BSCreationClubManager {
 class LocalCallbackBind;
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -12347,8 +12347,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_bnet_std_BSCreationClubManager(const LocalCallbackBind& source);
-bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_bnet_std_BSCreationClubManager(const LocalCallbackBind& source);
+bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor bnet_impl_UniquePtrFactory_StaticCast_bnet_std_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1425d5e30.
 class LocalCallbackBind
@@ -12379,10 +12379,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -12392,8 +12392,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager(const LocalCallbackBind& source);
-bnet_UniquePtr_dtor_Callback_FixedVector_UgcContent bnet_impl_UniquePtrFactory_StaticCast_UgcContent_25_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_Callback_FixedVector_UgcContent bnet_impl_UniquePtrFactory_StaticCast_UgcContent_25_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1425d5e90.
 class LocalCallbackBind
@@ -12424,10 +12424,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -12437,8 +12437,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_3(const LocalCallbackBind& source);
-bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_Balance_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_3(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_Balance_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1425d5ef0.
 class LocalCallbackBind
@@ -12469,10 +12469,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -12482,8 +12482,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_5(const LocalCallbackBind& source);
-bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Catalog_Item_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_5(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Catalog_Item_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1425d5f50.
 class LocalCallbackBind
@@ -12514,10 +12514,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -12527,8 +12527,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_7(const LocalCallbackBind& source);
-bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_PurchaseResult_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_7(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_PurchaseResult_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1425d5fb0.
 class LocalCallbackBind
@@ -12687,10 +12687,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -12700,8 +12700,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_13(const LocalCallbackBind& source);
-bnet_UniquePtr_dtor_UgcListCategoriesResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_UgcListCategoriesResult_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_13(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_UgcListCategoriesResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_UgcListCategoriesResult_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1425d60d0.
 class LocalCallbackBind
@@ -12732,10 +12732,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -12745,8 +12745,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_15(const LocalCallbackBind& source);
-bnet_UniquePtr_dtor_UgcPagedContentListResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_UgcPagedContentListResult_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_15(const LocalCallbackBind& source);
+bnet_UniquePtr_dtor_UgcPagedContentListResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_UgcPagedContentListResult_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose Clone is at 0x1425d6130.
 class LocalCallbackBind
@@ -12766,61 +12766,61 @@ bnet_UniquePtr_dtor_UgcPagedContentListResult_HttpResponseInfo LocalCallbackBind
 // The block whose pointer field at offset 0x28 this accessor reads.
 struct OwnedBlockN {
     void* unk00;
-    void* unk08;
+    void* m_operationId;
     void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_data_m_ptr;
+    void* m_data_m_deleter;
+    void* m_error;
 };
 
 // Returns the pointer stored at offset 0x28 of the block.
 void* bnet_Callback_GetError_Balance(OwnedBlockN* self)
 {
-    return self->unk28;
+    return self->m_error;
 }
 
 // @f4 0x1425d61d0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:136
 // The block whose pointer field at offset 0x28 this accessor reads.
 struct OwnedBlockO {
     void* unk00;
-    void* unk08;
+    void* m_operationId;
     void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* m_data_m_ptr;
+    void* m_data_m_deleter;
+    void* m_error;
 };
 
 // Returns the pointer stored at offset 0x28 of the block.
 void* bnet_Callback_GetError_Catalog(OwnedBlockO* self)
 {
-    return self->unk28;
+    return self->m_error;
 }
 
 // @f4 0x1425d61e0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:136
 struct CallbackView
 {
     void *field00;
-    void *field08;
+    void *m_operationId;
     void *field10;
-    void *field18;
-    void *field20;
-    void *value;
+    void *m_data_m_ptr;
+    void *m_data_m_deleter;
+    void *m_error;
 };
 
 void *bnet_Callback_GetError_PurchaseResult(const CallbackView *callback)
 {
-    return callback->value;
+    return callback->m_error;
 }
 
 // @f4 0x1425d61f0  bscore/BSTArray.inl:519
 namespace ns_BSTArray_GetFirst_bnet {
-struct Holder {
-    void *unk000;   // +0x00
+struct BSTArray_bnet_VCCS_Fulfillment_EntitlementId {
+    void *pBuffer;   // +0x00
 };
 
-void *BSTArray_GetFirst_bnet(Holder *self)
+void *BSTArray_GetFirst_bnet(BSTArray_bnet_VCCS_Fulfillment_EntitlementId *self)
 {
-    return self->unk000;
+    return self->pBuffer;
 }
 }   // namespace ns_BSTArray_GetFirst_bnet
 
@@ -12828,8 +12828,8 @@ void *BSTArray_GetFirst_bnet(Holder *self)
 // A two-pointer cursor handed back to the caller.
 struct Cursor
 {
-    void* first;
-    void* second;
+    void* m_array;
+    void* m_size;
 };
 
 // A large owner object: a current entry pointer at 0x3BF0, a limit at 0x3BF8,
@@ -12845,8 +12845,8 @@ Cursor* bnet_VCCS_Catalog_Item_GetFulfillments(CursorOwner* self, Cursor* out)
     void* value = *(void**)(base + 0x3C08);
     if (current == *(void**)(base + 0x3BF8))
         current = base + 0x3C10;
-    out->first = current;
-    out->second = value;
+    out->m_array = current;
+    out->m_size = value;
     return out;
 }
 
@@ -12885,16 +12885,16 @@ Holder *bnet_impl_FixedVector_GetRefDynamicBuffer_BSCreationClubManager(Holder *
 namespace ns_bnet_Callback_GetStatus_Balance {
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_operationId;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
+    uint64_t m_data_m_ptr;
+    uint64_t m_data_m_deleter;
+    uint64_t m_error;
+    unsigned char m_status[0x428];
 };
 
 void* bnet_Callback_GetStatus_Balance(UnkObject* self) {
-    return &self->unk30;
+    return self->m_status;
 }
 }   // namespace ns_bnet_Callback_GetStatus_Balance
 
@@ -12902,16 +12902,16 @@ void* bnet_Callback_GetStatus_Balance(UnkObject* self) {
 namespace ns_bnet_Callback_GetStatus_Item {
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_operationId;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint8_t unk30;
+    uint64_t m_data_m_ptr;
+    uint64_t m_data_m_deleter;
+    uint64_t m_error;
+    unsigned char m_status[0x428];
 };
 
 void* bnet_Callback_GetStatus_Item(UnkObject* self) {
-    return &self->unk30;
+    return self->m_status;
 }
 }   // namespace ns_bnet_Callback_GetStatus_Item
 
@@ -13465,10 +13465,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -13478,8 +13478,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_4(LocalCallbackBind& source);
-bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_Balance_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_4(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_VCCS_Wallet_Balance_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_Balance_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x1425d6440.
 class LocalCallbackBind
@@ -13510,10 +13510,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -13523,8 +13523,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_6(LocalCallbackBind& source);
-bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Catalog_Item_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_6(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_VCCS_Catalog_Item_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Catalog_Item_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x1425d64a0.
 class LocalCallbackBind
@@ -13555,10 +13555,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -13568,8 +13568,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_8(LocalCallbackBind& source);
-bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_PurchaseResult_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_8(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_VCCS_Wallet_PurchaseResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_VCCS_Wallet_PurchaseResult_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x1425d6500.
 class LocalCallbackBind
@@ -13730,10 +13730,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -13743,8 +13743,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_14(LocalCallbackBind& source);
-bnet_UniquePtr_dtor_UgcListCategoriesResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_UgcListCategoriesResult_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_14(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_UgcListCategoriesResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_UgcListCategoriesResult_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x1425d6620.
 class LocalCallbackBind
@@ -13775,10 +13775,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackBind_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackBind_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -13788,8 +13788,8 @@ public:
     void (*m_deleter)(LocalCallbackBind*);
 };
 
-CallbackBind_Ptr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_16(LocalCallbackBind& source);
-bnet_UniquePtr_dtor_UgcPagedContentListResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_UgcPagedContentListResult_BSCreationClubManager(CallbackBind_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackBind_Callback_UniquePtr_BSCreationClubManager_16(LocalCallbackBind& source);
+bnet_UniquePtr_dtor_UgcPagedContentListResult_HttpResponseInfo bnet_impl_UniquePtrFactory_StaticCast_UgcPagedContentListResult_BSCreationClubManager(bnet_UniquePtr&& source);
 
 // bnet::CallbackBind, the instance whose MakePtr is at 0x1425d6680.
 class LocalCallbackBind
@@ -13888,23 +13888,23 @@ namespace ns_bnet_Callback_MoveData_Catalog {
 // A Bethesda.net callback object's data accessor: when no data has been set it first clears the owning pointer
 // (pointer and custom deleter moved into a local, released through the deleter, destructor runs it once more on
 // null), then returns a reference to the owned pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
+struct bnet_UniquePtr_bnet_VCCS_Catalog_Item {
+	void *m_ptr;
+	void (*m_deleter)(void *);
 
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
+	bnet_UniquePtr_bnet_VCCS_Catalog_Item() : m_ptr(0), m_deleter(0) {}
+	~bnet_UniquePtr_bnet_VCCS_Catalog_Item()
 	{
-		if (deleter) {
-			deleter(ptr);
+		if (m_deleter) {
+			m_deleter(m_ptr);
 		}
 	}
 	void reset()
 	{
-		if (deleter) {
-			deleter(ptr);
+		if (m_deleter) {
+			m_deleter(m_ptr);
 		}
-		ptr = 0;
+		m_ptr = 0;
 	}
 };
 
@@ -13916,22 +13916,22 @@ inline T Take(T &slot)
 	return taken;
 }
 
-struct CallbackStub {
+struct bnet_Callback {
 	char pad[0x10];
-	bool dataSet;
+	bool m_dataSet;
 	char pad2[7];
-	DeleterPtrStub owned;
+	bnet_UniquePtr_bnet_VCCS_Catalog_Item m_data;
 };
 
-DeleterPtrStub *bnet_Callback_MoveData_Catalog(CallbackStub *self)
+bnet_UniquePtr_bnet_VCCS_Catalog_Item *bnet_Callback_MoveData_Catalog(bnet_Callback *self)
 {
-	if (!self->dataSet) {
-		DeleterPtrStub local;
-		local.deleter = Take(self->owned.deleter);
-		local.ptr = Take(self->owned.ptr);
+	if (!self->m_dataSet) {
+		bnet_UniquePtr_bnet_VCCS_Catalog_Item local;
+		local.m_deleter = Take(self->m_data.m_deleter);
+		local.m_ptr = Take(self->m_data.m_ptr);
 		local.reset();
 	}
-	return &self->owned;
+	return &self->m_data;
 }
 }   // namespace ns_bnet_Callback_MoveData_Catalog
 
@@ -13941,23 +13941,23 @@ namespace ns_bnet_Callback_MoveData_PurchaseResult {
 // A Bethesda.net callback object's data accessor: when no data has been set it first clears the owning pointer
 // (pointer and custom deleter moved into a local, released through the deleter, destructor runs it once more on
 // null), then returns a reference to the owned pointer.
-struct DeleterPtrStub {
-	void *ptr;
-	void (*deleter)(void *);
+struct bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult {
+	void *m_ptr;
+	void (*m_deleter)(void *);
 
-	DeleterPtrStub() : ptr(0), deleter(0) {}
-	~DeleterPtrStub()
+	bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult() : m_ptr(0), m_deleter(0) {}
+	~bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult()
 	{
-		if (deleter) {
-			deleter(ptr);
+		if (m_deleter) {
+			m_deleter(m_ptr);
 		}
 	}
 	void reset()
 	{
-		if (deleter) {
-			deleter(ptr);
+		if (m_deleter) {
+			m_deleter(m_ptr);
 		}
-		ptr = 0;
+		m_ptr = 0;
 	}
 };
 
@@ -13969,22 +13969,22 @@ inline T Take(T &slot)
 	return taken;
 }
 
-struct CallbackStub {
+struct bnet_Callback {
 	char pad[0x10];
-	bool dataSet;
+	bool m_dataSet;
 	char pad2[7];
-	DeleterPtrStub owned;
+	bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult m_data;
 };
 
-DeleterPtrStub *bnet_Callback_MoveData_Wallet(CallbackStub *self)
+bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult *bnet_Callback_MoveData_Wallet(bnet_Callback *self)
 {
-	if (!self->dataSet) {
-		DeleterPtrStub local;
-		local.deleter = Take(self->owned.deleter);
-		local.ptr = Take(self->owned.ptr);
+	if (!self->m_dataSet) {
+		bnet_UniquePtr_bnet_VCCS_Wallet_PurchaseResult local;
+		local.m_deleter = Take(self->m_data.m_deleter);
+		local.m_ptr = Take(self->m_data.m_ptr);
 		local.reset();
 	}
-	return &self->owned;
+	return &self->m_data;
 }
 }   // namespace ns_bnet_Callback_MoveData_PurchaseResult
 
@@ -13994,10 +13994,10 @@ extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
 extern "C" void bnet_impl_detail_FixedString_Append_char_96(void* self, void* ptr);
 
 struct Cls {
-    void* data;
-    void* unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    void* m_dynamicBuffer__Myfirst;
+    void* m_dynamicBuffer__Mylast;
+    uint64_t m_dynamicBuffer__Myend;
+    uint64_t m_length;
     uint8_t unk20;
 };
 
@@ -14005,12 +14005,12 @@ extern "C" void bnet_UgcCreationInfo_SetCreationClubAuthorEmail(uint8_t* self, v
 {
     Cls* sub = reinterpret_cast<Cls*>(self + 0x1ba0);
     void* p = email;
-    sub->unk18 = 0;
+    sub->m_length = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     sub->unk20 = 0;
     reinterpret_cast<void(__fastcall*)(void*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(sub);
-    void* d = sub->data;
-    sub->unk08 = d;
+    void* d = sub->m_dynamicBuffer__Myfirst;
+    sub->m_dynamicBuffer__Mylast = d;
     bnet_impl_detail_FixedString_Append_char_96(sub, p);
 }
 }   // namespace ns_bnet_UgcCreationInfo_SetCreationClubAuthorEmail
@@ -14136,8 +14136,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationOut;
 
 	FuncImpl* std_Func_impl_Copy_lambda_0334f482(FuncImpl* dest);
 };
@@ -14155,8 +14155,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_0334f482(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_0334f482;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationOut = this->_Callee__Object_arCreationOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0334f482
@@ -14317,18 +14317,18 @@ struct ImplBase {
 };
 
 struct FuncImpl : ImplBase {
-    FuncImpl(Callable&& value, const Allocator& al = Allocator()) : callee(value), alloc(al) {}
+    FuncImpl(Callable&& value, const Allocator& al = Allocator()) : callee(value), _Myal(al) {}
 
     virtual ~FuncImpl();
 
     Callable callee;
-    Allocator alloc;
+    Allocator _Myal;
 };
 
 void* std_Func_impl_Copy_lambda_0fb5607c(FuncImpl* self, void* _Where)
 {
     if (_Where == 0)
-        _Where = self->alloc.allocate(1);
+        _Where = self->_Myal.allocate(1);
     ::new (_Where) FuncImpl(static_cast<Callable&&>(self->callee));
     return _Where;
 }
@@ -14350,8 +14350,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationsOut;
 
 	FuncImpl* std_Func_impl_Copy_lambda_19d063ef(FuncImpl* dest);
 };
@@ -14369,8 +14369,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_19d063ef(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_19d063ef;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationsOut = this->_Callee__Object_arCreationsOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_19d063ef
@@ -14391,8 +14391,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationsOut;
 
 	FuncImpl* std_Func_impl_Copy_lambda_4af6dde3(FuncImpl* dest);
 };
@@ -14410,8 +14410,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_4af6dde3(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_4af6dde3;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationsOut = this->_Callee__Object_arCreationsOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_4af6dde3
@@ -14432,8 +14432,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationsOut;
 
 	FuncImpl* std_Func_impl_Copy_lambda_5168267b(FuncImpl* dest);
 };
@@ -14451,8 +14451,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_5168267b(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_5168267b;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationsOut = this->_Callee__Object_arCreationsOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_5168267b
@@ -14473,8 +14473,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arContentIdOut;
 
 	FuncImpl* std_Func_impl_Copy_lambda_5e1d7808(FuncImpl* dest);
 };
@@ -14492,8 +14492,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_5e1d7808(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_5e1d7808;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arContentIdOut = this->_Callee__Object_arContentIdOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_5e1d7808
@@ -14544,8 +14544,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationsOut;
 
 	FuncImpl* std_Func_impl_Copy_lambda_72b2a867(FuncImpl* dest);
 };
@@ -14563,8 +14563,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_72b2a867(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_72b2a867;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationsOut = this->_Callee__Object_arCreationsOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_72b2a867
@@ -14735,8 +14735,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCategoriesOut;
 
 	FuncImpl* std_Func_impl_Copy_lambda_ac270bf7(FuncImpl* dest);
 };
@@ -14754,8 +14754,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_ac270bf7(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_ac270bf7;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCategoriesOut = this->_Callee__Object_arCategoriesOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_ac270bf7
@@ -14776,8 +14776,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arCreationsOut;
 
 	FuncImpl* std_Func_impl_Copy_lambda_d0a2a575(FuncImpl* dest);
 };
@@ -14795,8 +14795,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_d0a2a575(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_d0a2a575;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arCreationsOut = this->_Callee__Object_arCreationsOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_d0a2a575
@@ -14866,14 +14866,14 @@ struct CallbackImplBase {
 struct CreationClubCallbackImpl : CallbackImplBase {
     virtual ~CreationClubCallbackImpl();
 
-    BSPlatform::BSCreationClubManager* receiver;
-    CreationListCallback continuation;
-    std::allocator<CreationClubCallbackImpl> allocator;
+    BSPlatform::BSCreationClubManager* _Callee__Object___this;
+    CreationListCallback _Callee__Object_aCallback;
+    std::allocator<CreationClubCallbackImpl> _Myal;
 
     inline CreationClubCallbackImpl(const CreationClubCallbackImpl& source,
         const std::allocator<CreationClubCallbackImpl>& allocator)
-        : receiver(source.receiver), continuation(source.continuation),
-          allocator(allocator)
+        : _Callee__Object___this(source._Callee__Object___this), _Callee__Object_aCallback(source._Callee__Object_aCallback),
+          _Myal(allocator)
     {
     }
 };
@@ -14890,7 +14890,7 @@ inline void* AllocateCallback(size_t size)
 // src: PC_PDB_2019 0x1425d71e0
 CreationClubCallbackImpl* std_Func_impl_Copy_lambda_f0b55f18(const CreationClubCallbackImpl* source, void* _Where)
 {
-    std::allocator<CreationClubCallbackImpl> allocator(source->allocator);
+    std::allocator<CreationClubCallbackImpl> allocator(source->_Myal);
     if (!_Where)
         _Where = AllocateCallback(sizeof(CreationClubCallbackImpl));
 
@@ -14915,8 +14915,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_eresult;
+	void* _Callee__Object_arEntitlementIdListOut;
 
 	FuncImpl* std_Func_impl_Copy_lambda_fe01bf3e(FuncImpl* dest);
 };
@@ -14934,8 +14934,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_fe01bf3e(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_fe01bf3e;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_eresult = this->_Callee__Object_eresult;
+	_Where->_Callee__Object_arEntitlementIdListOut = this->_Callee__Object_arEntitlementIdListOut;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_fe01bf3e

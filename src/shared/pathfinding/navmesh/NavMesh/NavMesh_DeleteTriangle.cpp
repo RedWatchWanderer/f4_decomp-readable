@@ -100,8 +100,8 @@ namespace BSCRC32 {
     void GenerateCRC(unsigned int& aiCRC, unsigned int auiData, unsigned int aInitialValue);
 }
 struct CoverEntry {
-    unsigned short key, value;
-    CoverEntry* next;
+    unsigned short Key, Value;
+    CoverEntry* pNext;
 };
 struct CoverTable;
 // The cover insertion passes the table, entry buffer and hash before the two word references.
@@ -127,27 +127,27 @@ struct CoverTable {
         if (!entries)
             return false;
         CoverEntry* entry = entries + (hash & (capacity - 1));
-        if (!entry->next)
+        if (!entry->pNext)
             return false;
         CoverEntry* previous = 0;
         do {
-            if (entry->key == key) {
-                CoverEntry* next = entry->next;
-                value = entry->value;
+            if (entry->Key == key) {
+                CoverEntry* next = entry->pNext;
+                value = entry->Value;
                 if (next == sentinel) {
                     if (previous)
-                        previous->next = sentinel;
-                    entry->next = 0;
+                        previous->pNext = sentinel;
+                    entry->pNext = 0;
                 } else {
-                    entry->next = 0;
+                    entry->pNext = 0;
                     memcpy_s(entry, sizeof(*entry), next, sizeof(*next));
-                    next->next = 0;
+                    next->pNext = 0;
                 }
                 ++freeCount;
                 return true;
             }
             previous = entry;
-            entry = entry->next;
+            entry = entry->pNext;
         } while (entry != sentinel);
         return false;
     }

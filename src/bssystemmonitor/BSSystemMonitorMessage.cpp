@@ -10,37 +10,37 @@
 // @f4 0x14292a150  bssystemmonitor/BSSystemMonitorMessage.cpp:251
 // A small record whose string field is copied in from a caller-supplied source.
 struct NameRecord {
-    int count;        // +0x00
-    int capacity;     // +0x04
-    int flags;        // +0x08
-    char name[0x20];  // +0x0c
+    int uiEndianFlag;        // +0x00
+    int uiMsgSize;     // +0x04
+    int eType;        // +0x08
+    char cVersionString[0x20];  // +0x0c
 
     NameRecord* BSSystemMonitorMessageTargetInfo_ctor(const char* apcVersionString);
 };
 
 NameRecord* NameRecord::BSSystemMonitorMessageTargetInfo_ctor(const char* apcVersionString) {
-    capacity = 0x2c;
-    flags = 1;
-    count = 1;
-    name[0] = '\0';
+    uiMsgSize = 0x2c;
+    eType = 1;
+    uiEndianFlag = 1;
+    cVersionString[0] = '\0';
     if (apcVersionString)
-        strcpy_s(name, sizeof(name), apcVersionString);
+        strcpy_s(cVersionString, sizeof(cVersionString), apcVersionString);
     return this;
 }
 
 // @f4 0x14292a210  bssystemmonitor/BSSystemMonitorMessage.cpp:271
 struct Version {
-    uint32_t major;  // 00
-    uint32_t minor;  // 04
-    uint32_t patch;  // 08
+    uint32_t uiEndianFlag;  // 00
+    uint32_t uiMsgSize;  // 04
+    uint32_t eType;  // 08
 };
 
 // Initializes to 1.12.2.
 Version* BSSystemMonitorMessageNewSession_ctor(Version* version)
 {
-    version->minor = 12;
-    version->patch = 2;
-    version->major = 1;
+    version->uiMsgSize = 12;
+    version->eType = 2;
+    version->uiEndianFlag = 1;
     return version;
 }
 
@@ -252,8 +252,8 @@ void ReverseByteOrderOf7Dwords(uint8_t* bytes) {
 namespace endian_record {
 struct Record {
     uint32_t prefix[3];
-    uint8_t payload[256];
-    uint32_t trailingWord;
+    uint8_t cFileNameA[256];
+    uint32_t eOpType;
     uint64_t trailingValues[4];
 };
 
@@ -272,7 +272,7 @@ void SwapRecordEndianness(endian_record::Record* record) {
     ReverseBytes(record->prefix[0]);
     ReverseBytes(record->prefix[1]);
     ReverseBytes(record->prefix[2]);
-    ReverseBytes(record->trailingWord);
+    ReverseBytes(record->eOpType);
     ReverseBytes(record->trailingValues[0]);
     ReverseBytes(record->trailingValues[1]);
     ReverseBytes(record->trailingValues[2]);
@@ -433,11 +433,11 @@ void BSSystemMonitorMessageMemoryCaptureContainer::DoEndianConvert()
 namespace ns_BSSystemMonitorMessageMemoryCaptureModule_DoEndianConvert {
 // Byte-swapped file header: three dwords at the start and one at +0x10c.  src: reasoned layout (swap offsets)
 struct SwappedHeader {
-    uint8_t magic[4];
-    uint8_t version[4];
-    uint8_t size[4];
+    uint8_t uiEndianFlag[4];
+    uint8_t uiMsgSize[4];
+    uint8_t eType[4];
     uint8_t unk0C[0x100];
-    uint8_t count[4];
+    uint8_t uiSize[4];
 };
 
 inline void SwapBytes(uint8_t& first, uint8_t& second)
@@ -456,10 +456,10 @@ inline void SwapDword(uint8_t* bytes)
 // src: reasoned name (reverses the byte order of the header's four dword fields in place)
 void SwappedHeader_SwapByteOrder(SwappedHeader* header)
 {
-    SwapDword(header->magic);
-    SwapDword(header->version);
-    SwapDword(header->size);
-    SwapDword(header->count);
+    SwapDword(header->uiEndianFlag);
+    SwapDword(header->uiMsgSize);
+    SwapDword(header->eType);
+    SwapDword(header->uiSize);
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureModule_DoEndianConvert
 
@@ -467,11 +467,11 @@ void SwappedHeader_SwapByteOrder(SwappedHeader* header)
 namespace ns_BSSystemMonitorMessageMemoryCaptureMisc_DoEndianConvert {
 // Byte-swapped file header: three dwords at the start and one at +0x10c.  src: reasoned layout (swap offsets)
 struct SwappedHeader {
-    uint8_t magic[4];
-    uint8_t version[4];
-    uint8_t size[4];
+    uint8_t uiEndianFlag[4];
+    uint8_t uiMsgSize[4];
+    uint8_t eType[4];
     uint8_t unk0C[0x100];
-    uint8_t count[4];
+    uint8_t uiSize[4];
 };
 
 inline void SwapBytes(uint8_t& first, uint8_t& second)
@@ -490,10 +490,10 @@ inline void SwapDword(uint8_t* bytes)
 // src: reasoned name (reverses the byte order of the header's four dword fields in place)
 void SwappedHeader_SwapByteOrder(SwappedHeader* header)
 {
-    SwapDword(header->magic);
-    SwapDword(header->version);
-    SwapDword(header->size);
-    SwapDword(header->count);
+    SwapDword(header->uiEndianFlag);
+    SwapDword(header->uiMsgSize);
+    SwapDword(header->eType);
+    SwapDword(header->uiSize);
 }
 }   // namespace ns_BSSystemMonitorMessageMemoryCaptureMisc_DoEndianConvert
 
@@ -675,9 +675,9 @@ __forceinline void SwapEndian32(uint8_t* bytes) {
 struct BSSystemMonitorMessageMemoryCaptureWalkingBlocks {
     void BSSystemMonitorMessageMemoryCaptureWalkingBlocks_DoEndianConvert();
 
-    uint8_t magic[4];
-    uint8_t version[4];
-    uint8_t size[4];
+    uint8_t uiEndianFlag[4];
+    uint8_t uiMsgSize[4];
+    uint8_t eType[4];
     uint32_t unk0c;
     uint8_t offset[4];
     uint32_t unk14;
@@ -686,9 +686,9 @@ struct BSSystemMonitorMessageMemoryCaptureWalkingBlocks {
 
 // Converts the big-endian header fields in place.
 void BSSystemMonitorMessageMemoryCaptureWalkingBlocks::BSSystemMonitorMessageMemoryCaptureWalkingBlocks_DoEndianConvert() {
-    SwapEndian32(magic);
-    SwapEndian32(version);
-    SwapEndian32(size);
+    SwapEndian32(uiEndianFlag);
+    SwapEndian32(uiMsgSize);
+    SwapEndian32(eType);
     SwapEndian32(offset);
     SwapEndian32(count);
 }
@@ -768,9 +768,9 @@ struct SwapRecord {
 // A header of four 32-bit fields (the last is the record count) followed by the records.
 struct SwapTable {
     uint32_t field0;
-    uint32_t field4;
-    uint32_t field8;
-    uint32_t count;
+    uint32_t uiMsgSize;
+    uint32_t eType;
+    uint32_t uiNumBlocks;
     SwapRecord records[1];
 };
 
@@ -778,10 +778,10 @@ struct SwapTable {
 void BSSystemMonitorMessageMemoryCaptureOverlayBlocks_DoEndianConvert(SwapTable* table)
 {
     SwapBytes32((uint8_t*)&table->field0);
-    SwapBytes32((uint8_t*)&table->field4);
-    SwapBytes32((uint8_t*)&table->field8);
-    SwapBytes32((uint8_t*)&table->count);
-    for (uint32_t i = 0; i < table->count; ++i) {
+    SwapBytes32((uint8_t*)&table->uiMsgSize);
+    SwapBytes32((uint8_t*)&table->eType);
+    SwapBytes32((uint8_t*)&table->uiNumBlocks);
+    for (uint32_t i = 0; i < table->uiNumBlocks; ++i) {
         SwapRecord& record = table->records[i];
         SwapBytes32((uint8_t*)&record.a);
         SwapBytes32((uint8_t*)&record.b);
@@ -804,26 +804,26 @@ void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
 
 // @f4 0x14292b5e0  bssystemmonitor/BSSystemMonitorMessage.cpp:535
 struct Request {
-    uint32_t kind;   // 00
-    uint32_t a;      // 04
-    uint32_t b;      // 08
+    uint32_t uiEndianFlag;   // 00
+    uint32_t uiMsgSize;      // 04
+    uint32_t eType;      // 08
     char pad0c[4];
-    void* x;         // 10
-    void* y;         // 18
-    void* z;         // 20
-    uint32_t c;      // 28
+    void* uiThreadID;         // 10
+    void* uiAddress;         // 18
+    void* uiAddressSpaceStart;         // 20
+    uint32_t StackTrace_uiNumFrames;      // 28
 };
 
 // Initializes a kind-1 request (240, 29) with the three pointers.
 Request* BSSystemMonitorMessagePageFault_ctor(Request* request, void* auiThreadID, void* auiAddress, void* auiAddressSpaceStart)
 {
-    request->a = 0xF0;
-    request->b = 0x1D;
-    request->kind = 1;
-    request->x = auiThreadID;
-    request->y = auiAddress;
-    request->z = auiAddressSpaceStart;
-    request->c = 0;
+    request->uiMsgSize = 0xF0;
+    request->eType = 0x1D;
+    request->uiEndianFlag = 1;
+    request->uiThreadID = auiThreadID;
+    request->uiAddress = auiAddress;
+    request->uiAddressSpaceStart = auiAddressSpaceStart;
+    request->StackTrace_uiNumFrames = 0;
     return request;
 }
 
@@ -862,13 +862,13 @@ class BSSystemMonitorStackTrace
 public:
     void DoEndianConvert()
     {
-        BSByteSwap32((char*)&uiDepth);
+        BSByteSwap32((char*)&uiNumFrames);
 
-        for (unsigned int i = 0; i < uiDepth; i++)
+        for (unsigned int i = 0; i < uiNumFrames; i++)
             BSByteSwap32((char*)&uiFrames[i]);
     }
 
-    unsigned int uiDepth;            // 0x00
+    unsigned int uiNumFrames;            // 0x00
     unsigned int uiFrames[45];       // 0x04
 };
 

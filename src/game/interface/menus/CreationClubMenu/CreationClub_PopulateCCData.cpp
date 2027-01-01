@@ -223,14 +223,14 @@ typedef std::function<void(BNetResult, unsigned __int64, const BSTArray<BSCreati
     CreationListCallback;
 class BSSearchParams {
 public:
-  BSSearchParams() : iSearchType(1), uiPageSize(500), uiProductId(0) {}
+  BSSearchParams() : iPage(1), iCount(500), eSearchOrder(0) {}
   void AddCategory(const char *apCategory);
 
-  int iSearchType;
-  unsigned uiPageSize;
-  unsigned uiProductId;
-  BSString strText;
-  BSString strSort;
+  int iPage;
+  unsigned iCount;
+  unsigned eSearchOrder;
+  BSString sSearchText;
+  BSString sSearchAuthor;
   BSTArray<BSString, BSTArrayHeapAllocator> Categories;
 };
 class BSBethesdaPlatform {
@@ -330,8 +330,8 @@ void CreationClub::PopulateCCData() {
         newObject.SetMember("order", ScopedValue((int)categories.size + 2));
         newObject.SetMember("category", ScopedValue(2u));
         BSPlatform::BSSearchParams params;
-        params.uiProductId = CreationClub_DefaultSortOrder;
-        params.uiPageSize = CreationClub_DefaultNumResults > 0 ? CreationClub_DefaultNumResults : 1;
+        params.eSearchOrder = CreationClub_DefaultSortOrder;
+        params.iCount = CreationClub_DefaultNumResults > 0 ? CreationClub_DefaultNumResults : 1;
         unsigned __int64 uiRequestId = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetPurchasedCreationsListAsync(
             params, BSPlatform::CreationListCallback(BnetCreationListCallbackFn));
         if (uiRequestId != (unsigned __int64)-1) {
@@ -360,8 +360,8 @@ void CreationClub::PopulateCCData() {
       CreationClub_CreationCategoryArray.PushBack(newObject);
       BSPlatform::BSSearchParams params;
       params.AddCategory(category.c_str());
-      params.uiProductId = CreationClub_DefaultSortOrder;
-      params.uiPageSize = CreationClub_DefaultNumResults > 0 ? CreationClub_DefaultNumResults : 1;
+      params.eSearchOrder = CreationClub_DefaultSortOrder;
+      params.iCount = CreationClub_DefaultNumResults > 0 ? CreationClub_DefaultNumResults : 1;
       unsigned __int64 uiRequestId =
           BSTSingletonSDMBase_pinstanceS_BSPlatform->SearchCreationsAsync(params, BSPlatform::CreationListCallback(BnetCreationListCallbackFn));
       if (uiRequestId != (unsigned __int64)-1) {

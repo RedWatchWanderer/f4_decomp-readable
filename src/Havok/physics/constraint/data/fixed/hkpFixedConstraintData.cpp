@@ -92,34 +92,34 @@ int Obj::hkpFixedConstraintData_getType()
 
 // @f4 0x14192b700  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:90
 namespace ns_hkpFixedConstraintData_isValid {
-struct Object;
-struct Object2;
+struct hkpFixedConstraintData;
+struct hkBool;
 
-struct Object
+struct hkpFixedConstraintData
 {
     uint8_t pad0[0xb2];
-    unsigned char mb2; // +0xb2
+    unsigned char m_atoms_m_setupStabilization_m_enabled; // +0xb2
     uint8_t padb3[0xf];
-    unsigned char mc2; // +0xc2
+    unsigned char m_atoms_m_ballSocket_m_solvingMethod; // +0xc2
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkpFixedConstraintData_isValid(Object* apArg1, Object2* apArg2)
+hkBool* hkpFixedConstraintData_isValid(hkpFixedConstraintData* apArg1, hkBool* apArg2)
 {
-    if (apArg1->mc2 == 0)
+    if (apArg1->m_atoms_m_ballSocket_m_solvingMethod == 0)
     {
-        if (apArg1->mb2 == 0)
+        if (apArg1->m_atoms_m_setupStabilization_m_enabled == 0)
         {
-            apArg2->m0 = 0;
+            apArg2->m_bool = 0;
             return apArg2;
         }
     }
-    apArg2->m0 = 1;
+    apArg2->m_bool = 1;
     return apArg2;
 }
 }   // namespace ns_hkpFixedConstraintData_isValid
@@ -150,14 +150,14 @@ public:
     void setMaximumAngularImpulse(float maxImpulse);
 
     char m_constraintData[184];
-    float m_maxAngularImpulse; // in m_atoms (angular motor/friction atom)
+    float m_atoms_m_setupStabilization_m_maxAngImpulse; // in m_atoms (angular motor/friction atom)
 };
 
 // Stores the most angular impulse the fixed constraint may apply.
 // (The 2019 symbols put getMaximumAngularImpulse here, but this code is a setter.)
 void hkpFixedConstraintData::setMaximumAngularImpulse(float maxAngularImpulse)
 {
-    m_maxAngularImpulse = maxAngularImpulse;
+    m_atoms_m_setupStabilization_m_maxAngImpulse = maxAngularImpulse;
 }
 }   // namespace ns_hkpFixedConstraintData_setMaximumAngularImpulse
 
@@ -215,7 +215,7 @@ public:
     struct Atoms
     {
         unsigned char m_state[0xA3];        // 0x00
-        unsigned char m_bodyToNotify;       // 0xA3
+        unsigned char m_ballSocket_m_bodiesToNotify;       // 0xA3
     };
 
     virtual void reservedSlot();
@@ -227,7 +227,7 @@ private:
 
 void hkpFixedConstraintData::setBodyToNotify(int bodyIdx)
 {
-    m_atoms.m_bodyToNotify = 1 << bodyIdx;
+    m_atoms.m_ballSocket_m_bodiesToNotify = 1 << bodyIdx;
 }
 }   // namespace ns_hkpFixedConstraintData_setBodyToNotify
 
@@ -249,9 +249,9 @@ uint32_t hkpFixedConstraintData_getNotifiedBodyIndex(const hkpFixedConstraintDat
 struct StateObject
 {
     char pad00[0xb2];
-    uint8_t unkB2;
+    uint8_t m_atoms_m_setupStabilization_m_enabled;
     char padB3[0xc2 - 0xb3];
-    uint8_t unkC2;
+    uint8_t m_atoms_m_ballSocket_m_solvingMethod;
 };
 
 void hkpFixedConstraintData_setSolvingMethod(StateObject* object, int mode)
@@ -260,31 +260,31 @@ void hkpFixedConstraintData_setSolvingMethod(StateObject* object, int mode)
     {
         if (--mode != 0)
             return;
-        object->unkB2 = (uint8_t)mode;
-        object->unkC2 = 1;
+        object->m_atoms_m_setupStabilization_m_enabled = (uint8_t)mode;
+        object->m_atoms_m_ballSocket_m_solvingMethod = 1;
     }
     else
     {
-        object->unkB2 = 1;
-        object->unkC2 = 0;
+        object->m_atoms_m_setupStabilization_m_enabled = 1;
+        object->m_atoms_m_ballSocket_m_solvingMethod = 0;
     }
 }
 
 // @f4 0x14192b800  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:133
 namespace ns_hkpFixedConstraintData_getInertiaStabilizationFactor {
 struct Object;
-struct Object2;
+struct hkResult;
 struct Object3;
 
 struct Object
 {
     uint8_t pad0[0xcc];
-    int mcc; // +0xcc
+    int m_atoms_m_ballSocket_m_inertiaStabilizationFactor; // +0xcc
 };
 
-struct Object2
+struct hkResult
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 struct Object3
@@ -293,10 +293,10 @@ struct Object3
 };
 
 
-Object2* hkpFixedConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* inertiaStabilizationFactorOut)
+hkResult* hkpFixedConstraintData_getInertiaStabilizationFactor(Object* apArg1, hkResult* apArg2, Object3* inertiaStabilizationFactorOut)
 {
-    int value = apArg1->mcc;
-    apArg2->m0 = 0;
+    int value = apArg1->m_atoms_m_ballSocket_m_inertiaStabilizationFactor;
+    apArg2->m_enum = 0;
     inertiaStabilizationFactorOut->m0 = value;
     return apArg2;
 }
@@ -316,7 +316,7 @@ struct hkpFixedConstraintData
 {
     __int64 m_q00;
     __int64 m_q08;
-    __int64 m_q10;
+    __int64 m_userData;
     __int64 m_q18;
     __int64 m_q20;
     __int64 m_q28;
@@ -339,7 +339,7 @@ struct hkpFixedConstraintData
     __int64 m_qb0;
     __int64 m_qb8;
     __int64 m_qc0;
-    float m_qc8;
+    float m_atoms_m_ballSocket_m_breachImpulse;
     float m_inertiaStabilizationFactor;
 };
 

@@ -69,8 +69,8 @@ struct hkIArchive
     void* m0; // +0x0
     unsigned int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
+    void* m_streamReader; // +0x10
+    unsigned char m_byteSwap; // +0x18
 };
 
 struct Object2
@@ -113,8 +113,8 @@ hkIArchive* hkIArchive_ctor_int(hkIArchive* apArg1, void* mem, int memSize, unsi
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkIArchive_vftable;
-    (&apArg1->m10)[0] = 0;
-    apArg1->m18 = byteswap;
+    (&apArg1->m_streamReader)[0] = 0;
+    apArg1->m_byteSwap = byteswap;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->blockAlloc(0 + 0x28);
     void* value4 = 0;
@@ -123,11 +123,11 @@ hkIArchive* hkIArchive_ctor_int(hkIArchive* apArg1, void* mem, int memSize, unsi
         void* result3 = hkMemoryStreamReader_ctor(result2, mem, memSize, 0 + 2);
         value4 = result3;
     }
-    if (apArg1->m10 != 0 && apArg1->m10 != value4)
+    if (apArg1->m_streamReader != 0 && apArg1->m_streamReader != value4)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_streamReader);
     }
-    apArg1->m10 = value4;
+    apArg1->m_streamReader = value4;
     return apArg1;
 }
 }   // namespace ns_hkIArchive_ctor_int
@@ -240,15 +240,15 @@ void hkIArchive::readRaw()
 
 // @f4 0x141941520  Havok/common/base/system/io/iarchive/hkIArchive.cpp:124
 namespace ns_hkIArchive_isOk {
-struct Object;
+struct hkIArchive;
 struct hkStreamReader;
 struct Object3;
-struct Object4;
+struct hkBool;
 
-struct Object
+struct hkIArchive
 {
     uint8_t pad0[0x10];
-    hkStreamReader* m10; // +0x10
+    hkStreamReader* m_streamReader; // +0x10
 };
 
 struct hkStreamReader
@@ -265,24 +265,24 @@ struct Object3
     unsigned char m0; // +0x0
 };
 
-struct Object4
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-void* hkIArchive_isOk(Object* apArg1, Object4* apArg2)
+void* hkIArchive_isOk(hkIArchive* apArg1, hkBool* apArg2)
 {
     __int64 tmp;
-    if (apArg1->m10 != 0)
+    if (apArg1->m_streamReader != 0)
     {
-        if (apArg1->m10->isOk(&tmp)->m0 != 0)
+        if (apArg1->m_streamReader->isOk(&tmp)->m0 != 0)
         {
-            apArg2->m0 = 1;
+            apArg2->m_bool = 1;
             return apArg2;
         }
     }
-    apArg2->m0 = 0;
+    apArg2->m_bool = 0;
     return apArg2;
 }
 }   // namespace ns_hkIArchive_isOk

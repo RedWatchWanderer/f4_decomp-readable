@@ -22,11 +22,11 @@ struct LockGuard {
 };
 
 struct StatsEvent {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    uint32_t d;
-    uint32_t e;
+    uint32_t uiTimersCount;
+    uint32_t uiLOSEventCount;
+    uint32_t uiDistanceEventCount;
+    uint32_t uiPersistCount;
+    uint32_t uiPageMemSize;
 };
 
 extern "C" float fVMUpdateBudgetMS_uValue_str;
@@ -49,24 +49,24 @@ struct GameVM {
     uint8_t statsSource[0x58];           // +0x58
     IVirtualMachine* pImpl;              // +0xb0
     uint8_t unkB8[0x29];
-    bool kLoggerFlag_e1;                 // +0xe1
+    bool kMemoryPagePolicy_bOutOfMemory;                 // +0xe1
     uint8_t unkE2[0x0a];
-    uint32_t kLoggerCount_ec;            // +0xec
+    uint32_t kMemoryPagePolicy_uiCurrentMemorySize;            // +0xec
     uint8_t unkF0[0xf0];
     uint8_t kHandlePolicy[0x08];         // +0x1e0
-    BSSpinLock kHandleLock;              // +0x1e8
+    BSSpinLock kHandlePolicy_kPersistLock;              // +0x1e8
     uint8_t unk1f0[0x0c];
-    uint32_t handleCountA;               // +0x1fc
-    uint32_t handleCountB;               // +0x200
+    uint32_t kHandlePolicy_kPersistRefCount_uiSize;               // +0x1fc
+    uint32_t kHandlePolicy_kPersistRefCount_uiFree;               // +0x200
     uint8_t unk204[0x3f4];
     BSSpinLock kFreezeLock;              // +0x5f8
     bool bFrozen;                        // +0x600
     uint8_t unk601[0x17];
     bool bUpdateHasBeenRun;              // +0x618
     uint8_t unk619[0x816f];
-    BSSpinLock unk8788Lock;              // +0x8788
+    BSSpinLock kStatsWarningLock;              // +0x8788
     uint8_t unk8790[0x10];
-    uint32_t unk87a0Flags;               // +0x87a0
+    uint32_t uiOverflowFlags;               // +0x87a0
 
     void HandleOverflows();
     void Update(float dt);
@@ -91,25 +91,25 @@ void GameVM::Update(float dt) {
         GameScript_TimerEventHandler_Update(BSTSingletonSDMBase_pinstanceS_TimerEventHandler, c0);
         GameScript_LOSEventHandler_Update(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, uilosCount);
         GameScript_DistanceEventHandler_Update(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, uidistanceCount);
-        uint32_t e = kLoggerCount_ec;
+        uint32_t e = kMemoryPagePolicy_uiCurrentMemorySize;
         uint32_t d;
         {
-            LockGuard guard(&kHandleLock);
-            d = handleCountA - handleCountB;
+            LockGuard guard(&kHandlePolicy_kPersistLock);
+            d = kHandlePolicy_kPersistRefCount_uiSize - kHandlePolicy_kPersistRefCount_uiFree;
         }
         StatsEvent ev;
-        ev.a = c0;
-        ev.b = uilosCount;
-        ev.c = uidistanceCount;
-        ev.d = d;
-        ev.e = e;
+        ev.uiTimersCount = c0;
+        ev.uiLOSEventCount = uilosCount;
+        ev.uiDistanceEventCount = uidistanceCount;
+        ev.uiPersistCount = d;
+        ev.uiPageMemSize = e;
         BSTEventSource_GameScript_StatsEvent_Notify(statsSource, ev);
         {
-            LockGuard guard(&unk8788Lock);
-            if (kLoggerFlag_e1) {
-                unk87a0Flags |= 8u;
+            LockGuard guard(&kStatsWarningLock);
+            if (kMemoryPagePolicy_bOutOfMemory) {
+                uiOverflowFlags |= 8u;
             } else {
-                unk87a0Flags &= ~8u;
+                uiOverflowFlags &= ~8u;
             }
         }
     }

@@ -108,7 +108,7 @@ static inline void CopyRow(NiPoint4& dest, const NiPoint4& src) {
     dest.v.w = src.v.w;
 }
 
-struct TransformedBounds {
+struct BSNavmeshMath_OrientedBoundingBox {
     NiTransform Transform;
     NiPoint3 MinLocalPos, MaxLocalPos;
 };
@@ -118,13 +118,13 @@ struct AxisBounds {
 };
 
 namespace BSNavmeshMath {
-class OrientedBoundingBox : public TransformedBounds {};
+class OrientedBoundingBox : public BSNavmeshMath_OrientedBoundingBox {};
 struct AxisAlignedBoundingBox {
     NiPoint3 Min, Max;
 };
 }
 
-extern AxisBounds& ComputeWorldBoxBounds(AxisBounds& arResult, const TransformedBounds& arBounds);
+extern AxisBounds& ComputeWorldBoxBounds(AxisBounds& arResult, const BSNavmeshMath_OrientedBoundingBox& arBounds);
 
 template <class T>
 inline T& GetAt(const BSTArray<T, BSTArrayHeapAllocator>& arArray, unsigned int auiIndex) {
@@ -305,7 +305,7 @@ void DynamicNavmesh::AddNavmeshForObject(const TESObjectREFR* const apRef,
                 const float minPadding = -2.0f;
                 NiPoint3 kBoxMin(aabb.Min.x - minPadding, aabb.Min.y - minPadding, aabb.Min.z - minPadding);
                 NiPoint3 kBoxMax(aabb.Max.x - 2.0f, aabb.Max.y - 2.0f, aabb.Max.z - 2.0f);
-                TransformedBounds obb;
+                BSNavmeshMath_OrientedBoundingBox obb;
                 CopyRow(obb.Transform.m_Rotate.m_pEntry[0], arBounds.Transform.m_Rotate.m_pEntry[0]);
                 CopyRow(obb.Transform.m_Rotate.m_pEntry[1], arBounds.Transform.m_Rotate.m_pEntry[1]);
                 CopyRow(obb.Transform.m_Rotate.m_pEntry[2], arBounds.Transform.m_Rotate.m_pEntry[2]);
@@ -398,8 +398,8 @@ struct BSNavmeshVertex {
 class NavMesh {
 public:
     uint8_t unk00[0x38];
-    BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> vertices;
-    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> triangles;
+    BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
+    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
 };
 
 class BSNavmeshMath {
@@ -436,15 +436,15 @@ void DynamicNavmesh::PartitionNavmeshByNormal(const BSTSmartPointer<NavMesh, BST
         arOUTPartitions.Deallocate();
         arOUTPartitions.size = 0;
     }
-    int triangleCount = static_cast<uint16_t>(arspNavmesh.pPtr->triangles.size);
+    int triangleCount = static_cast<uint16_t>(arspNavmesh.pPtr->Triangles.size);
     for (uint16_t i = 0; i < triangleCount; ++i) {
-        const BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(arspNavmesh.pPtr->triangles.data)[i];
+        const BSNavmeshTriangle& triangle = static_cast<BSNavmeshTriangle*>(arspNavmesh.pPtr->Triangles.data)[i];
         bool excluded = (triangle.flags & 0x20) != 0;  // src: reasoned (flag bit 5 skips the triangle)
         if (excluded)
             continue;
-        const NiPoint3& a = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->vertices.data)[triangle.vertices[0]].location;
-        const NiPoint3& b = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->vertices.data)[triangle.vertices[1]].location;
-        const NiPoint3& c = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->vertices.data)[triangle.vertices[2]].location;
+        const NiPoint3& a = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->Vertices.data)[triangle.vertices[0]].location;
+        const NiPoint3& b = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->Vertices.data)[triangle.vertices[1]].location;
+        const NiPoint3& c = static_cast<BSNavmeshVertex*>(arspNavmesh.pPtr->Vertices.data)[triangle.vertices[2]].location;
         BSNavmeshMath::CalculateTriangleNormalAndArea(a, b, c, normal);
 
         bool found = false;
@@ -620,8 +620,8 @@ class OrientedBoundingBox
 {
 public:
     NiTransform Transform;
-    NiPoint3 Min;
-    NiPoint3 Max;
+    NiPoint3 MinLocalPos;
+    NiPoint3 MaxLocalPos;
 };
 
 // src: PC_PDB_2019 (BSNavmeshMath::AxisAlignedBoundingBox)
@@ -753,12 +753,12 @@ void DynamicNavmesh::CreateObstaclesForNavmeshUndercut(const BSTSmartPointer<Nav
 
                 BSNavmeshMath::OrientedBoundingBox obb;
                 CopyTransform(obb.Transform, arTransform);
-                obb.Min.x = kMin.x;
-                obb.Min.y = kMin.y;
-                obb.Min.z = kMin.z;
-                obb.Max.x = kMax.x;
-                obb.Max.y = kMax.y;
-                obb.Max.z = kMax.z;
+                obb.MinLocalPos.x = kMin.x;
+                obb.MinLocalPos.y = kMin.y;
+                obb.MinLocalPos.z = kMin.z;
+                obb.MaxLocalPos.x = kMax.x;
+                obb.MaxLocalPos.y = kMax.y;
+                obb.MaxLocalPos.z = kMax.z;
                 BSNavmeshMath::AxisAlignedBoundingBox aabb(obb);
                 spObstacle->aabbMin = aabb.Min;
                 spObstacle->aabbMax = aabb.Max;
@@ -789,12 +789,12 @@ void DynamicNavmesh::CreateObstaclesForNavmeshUndercut(const BSTSmartPointer<Nav
 
                 BSNavmeshMath::OrientedBoundingBox obb;
                 CopyTransform(obb.Transform, arTransform);
-                obb.Min.x = kMin.x;
-                obb.Min.y = kMin.y;
-                obb.Min.z = kMin.z;
-                obb.Max.x = kMax.x;
-                obb.Max.y = kMax.y;
-                obb.Max.z = kMax.z;
+                obb.MinLocalPos.x = kMin.x;
+                obb.MinLocalPos.y = kMin.y;
+                obb.MinLocalPos.z = kMin.z;
+                obb.MaxLocalPos.x = kMax.x;
+                obb.MaxLocalPos.y = kMax.y;
+                obb.MaxLocalPos.z = kMax.z;
                 BSNavmeshMath::AxisAlignedBoundingBox aabb(obb);
                 spLast->aabbMin = aabb.Min;
                 spLast->aabbMax = aabb.Max;
@@ -935,8 +935,8 @@ template <class T, class Policy> class BSTSmartPointer {
 typedef BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> NavMeshPtr;
 
 struct BSFastNavmeshTriangleHandle {
-    BSNavmesh* pNavmesh;
-    unsigned short usTriangleIndex;
+    BSNavmesh* pNavMesh;
+    unsigned short usTriangle;
 };
 struct BSFastNavmeshEdgeHandle {
     BSFastNavmeshTriangleHandle Triangle;
@@ -993,7 +993,7 @@ void DynamicNavmesh::BuildThread::TessellateConnectableEdges(NavMeshPtr& arspNav
         GatherOpenEdges_BSTSmartPointer(arspNavmeshB, openEdgesB, 0, 0xffff);
         for (unsigned int a = 0; a < openEdgesA.QSize(); ++a) {
             const BSFastNavmeshEdgeHandle& edgeA = openEdgesA[a];
-            const BSNavmeshTriangle& triA = arspNavmeshA->Triangles[edgeA.Triangle.usTriangleIndex];
+            const BSNavmeshTriangle& triA = arspNavmeshA->Triangles[edgeA.Triangle.usTriangle];
             if (triA.IsDeleted())
                 continue;
             const NiPoint3& a0 = arspNavmeshA->Vertices[triA.GetVertexIndex(edgeA.iEdgeIndex)].location;
@@ -1003,7 +1003,7 @@ void DynamicNavmesh::BuildThread::TessellateConnectableEdges(NavMeshPtr& arspNav
             dirA.Unitize();
             for (unsigned int b = 0; b < openEdgesB.QSize(); ++b) {
                 const BSFastNavmeshEdgeHandle& edgeB = openEdgesB[b];
-                const BSNavmeshTriangle& triB = arspNavmeshB->Triangles[edgeB.Triangle.usTriangleIndex];
+                const BSNavmeshTriangle& triB = arspNavmeshB->Triangles[edgeB.Triangle.usTriangle];
                 if (triB.IsDeleted())
                     continue;
                 const NiPoint3& b0 = arspNavmeshB->Vertices[triB.GetVertexIndex(edgeB.iEdgeIndex)].location;
@@ -1545,22 +1545,22 @@ public:
 };
 
 struct BSNavmeshTriangle {
-  bool IsDeleted() const { return ((triangleFlags >> 5) & 1) != 0; }
+  bool IsDeleted() const { return ((TriangleFlags >> 5) & 1) != 0; }
   unsigned short GetCoverCount() const {
-    return (unsigned short)((triangleFlags >> 13) & 7);
+    return (unsigned short)((TriangleFlags >> 13) & 7);
   }
   void SetCoverCount(unsigned short ausCount) {
     if (ausCount > 7)
       ausCount = 7;
-    triangleFlags =
-        (triangleFlags & 0xffff1fff) | ((unsigned int)ausCount << 13);
+    TriangleFlags =
+        (TriangleFlags & 0xffff1fff) | ((unsigned int)ausCount << 13);
   }
 
-  unsigned short vertices[3];
-  unsigned short triangles[3];
-  float height;
-  unsigned int triangleFlags;
-  char traversalFlags;
+  unsigned short Vertices[3];
+  unsigned short Triangles[3];
+  float fHeight;
+  unsigned int TriangleFlags;
+  char ucTraversalFlags;
 };
 
 static __forceinline float NiMin(float a, float b) { return a < b ? a : b; }
@@ -1617,35 +1617,35 @@ public:
 
 template <class T> class NavMeshPointer {
 public:
-  NavMeshPointer() : pObject(0) {}
-  NavMeshPointer(const NavMeshPointer &arRhs) : pObject(arRhs.pObject) {
-    if (pObject)
-      pObject->IncRefCount();
+  NavMeshPointer() : pPtr(0) {}
+  NavMeshPointer(const NavMeshPointer &arRhs) : pPtr(arRhs.pPtr) {
+    if (pPtr)
+      pPtr->IncRefCount();
   }
   ~NavMeshPointer() {
-    if (pObject && pObject->DecRef() == 0)
-      delete pObject;
+    if (pPtr && pPtr->DecRef() == 0)
+      delete pPtr;
   }
   void reset(T *apObject) {
-    T *old = pObject;
+    T *old = pPtr;
     if (apObject != old) {
       if (apObject)
         apObject->IncRefCount();
-      pObject = apObject;
+      pPtr = apObject;
       if (old && old->DecRef() == 0)
         delete old;
     }
   }
-  T *operator->() const { return pObject; }
-  bool operator!() const { return pObject == 0; }
+  T *operator->() const { return pPtr; }
+  bool operator!() const { return pPtr == 0; }
 
-  T *pObject;
+  T *pPtr;
 };
 
-struct ScatterEntry {
-  unsigned short key;
-  unsigned short value;
-  ScatterEntry *pNext;
+struct BSTScatterTableEntry_unsigned_short_unsigned_short {
+  unsigned short Key;
+  unsigned short Value;
+  BSTScatterTableEntry_unsigned_short_unsigned_short *pNext;
 };
 
 extern void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort(const unsigned short &arKey,
@@ -1654,7 +1654,7 @@ extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData,
                           unsigned int aInitialValue);
 
 struct ScatterTable {
-  bool BSTScatterTableKernel_SetAt_BSDynamicNavmesh(ScatterEntry *apTable, unsigned int auiHash,
+  bool BSTScatterTableKernel_SetAt_BSDynamicNavmesh(BSTScatterTableEntry_unsigned_short_unsigned_short *apTable, unsigned int auiHash,
                      const unsigned short &arKey, const unsigned short &arValue,
                      NoOpPreviousValueFunctor &arHandler);
   void BSTScatterTableBase_Rehash_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator();
@@ -1666,7 +1666,7 @@ struct ScatterTable {
   }
   __forceinline void Clear() {
     if (pEntries) {
-      ScatterEntry *e = pEntries;
+      BSTScatterTableEntry_unsigned_short_unsigned_short *e = pEntries;
       unsigned int n = uiSize;
       while (n) {
         --n;
@@ -1674,7 +1674,7 @@ struct ScatterTable {
           ++e;
           continue;
         }
-        BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort(e->key, e->value);
+        BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_ushort(e->Key, e->Value);
         e->pNext = 0;
         ++e;
       }
@@ -1684,14 +1684,14 @@ struct ScatterTable {
     uiSize = 0;
     freeSlots = 0;
   }
-  __forceinline ScatterEntry *Find(unsigned short ausKey) const {
+  __forceinline BSTScatterTableEntry_unsigned_short_unsigned_short *Find(unsigned short ausKey) const {
     unsigned int hash = HashKey(ausKey);
-    ScatterEntry *pResult = 0;
+    BSTScatterTableEntry_unsigned_short_unsigned_short *pResult = 0;
     if (pEntries) {
-      ScatterEntry *e = &pEntries[hash & (uiSize - 1)];
+      BSTScatterTableEntry_unsigned_short_unsigned_short *e = &pEntries[hash & (uiSize - 1)];
       if (e && e->pNext) {
         do {
-          if (e->key == ausKey) {
+          if (e->Key == ausKey) {
             pResult = e;
             break;
           }
@@ -1703,10 +1703,10 @@ struct ScatterTable {
   }
   __forceinline bool GetAt(unsigned short ausKey,
                            unsigned short &arValue) const {
-    ScatterEntry *e = Find(ausKey);
+    BSTScatterTableEntry_unsigned_short_unsigned_short *e = Find(ausKey);
     bool bFound = e != 0;
     if (bFound)
-      arValue = e->value;
+      arValue = e->Value;
     return bFound;
   }
   __forceinline void SetAt(const unsigned short &arKey, unsigned int hash,
@@ -1725,9 +1725,9 @@ struct ScatterTable {
     } counters;
     unsigned long long freeSlots;
   };
-  ScatterEntry *pTerminator;
+  BSTScatterTableEntry_unsigned_short_unsigned_short *pTerminator;
   ScrapHeap *pScrapHeap;
-  ScatterEntry *pEntries;
+  BSTScatterTableEntry_unsigned_short_unsigned_short *pEntries;
 };
 
 struct VertexMap {
@@ -1736,37 +1736,37 @@ struct VertexMap {
 };
 
 struct Closure {
-  TESObjectCELL **ppParentCell;
-  VertexMap *pVertexMap;
-  NavMeshPointer<NavMesh> *pspOriginal;
-  NavArray<NavMeshPointer<NavMesh>, BSScrapArrayAllocator> *pNewNavmeshes;
+  TESObjectCELL **pparentCell;
+  VertexMap *vertRemapTable;
+  NavMeshPointer<NavMesh> *arspNavmesh;
+  NavArray<NavMeshPointer<NavMesh>, BSScrapArrayAllocator> *arOutNewNavmeshesA;
 };
 
 // The cell visitor receives four captures before the cell reference and returns
 // a full word.
 // src: PC_PDB_2019 0x1424df8c0
 unsigned int BSDynamicNavmesh_lambda_0ac9e295_operator_call(const Closure *self, TESObjectCELL &arCurrentCell) {
-  if (!arCurrentCell.IsBorderCell() && &arCurrentCell != *self->ppParentCell) {
+  if (!arCurrentCell.IsBorderCell() && &arCurrentCell != *self->pparentCell) {
     NavMeshPointer<NavMesh> spNewNavmesh;
     float fMinX = (float)(arCurrentCell.GetDataX() << 12);
     float fMinY = (float)(arCurrentCell.GetDataY() << 12);
     float fMaxX = fMinX + 4096.0f;
     float fMaxY = fMinY + 4096.0f;
-    self->pVertexMap->table.Clear();
+    self->vertRemapTable->table.Clear();
     for (unsigned short i = 0;; ++i) {
       if (i >=
-          static_cast<unsigned short>((*self->pspOriginal)->Triangles.size))
+          static_cast<unsigned short>((*self->arspNavmesh)->Triangles.size))
         break;
-      BSNavmeshTriangle &triangle = (*self->pspOriginal)->Triangles[i];
+      BSNavmeshTriangle &triangle = (*self->arspNavmesh)->Triangles[i];
       if (triangle.IsDeleted())
         continue;
       unsigned short usverts[3];
-      usverts[0] = triangle.vertices[0];
-      usverts[1] = triangle.vertices[1];
-      usverts[2] = triangle.vertices[2];
-      const NiPoint2 p0 = (*self->pspOriginal)->Vertices[usverts[0]].XY();
-      const NiPoint2 p1 = (*self->pspOriginal)->Vertices[usverts[1]].XY();
-      const NiPoint2 p2 = (*self->pspOriginal)->Vertices[usverts[2]].XY();
+      usverts[0] = triangle.Vertices[0];
+      usverts[1] = triangle.Vertices[1];
+      usverts[2] = triangle.Vertices[2];
+      const NiPoint2 p0 = (*self->arspNavmesh)->Vertices[usverts[0]].XY();
+      const NiPoint2 p1 = (*self->arspNavmesh)->Vertices[usverts[1]].XY();
+      const NiPoint2 p2 = (*self->arspNavmesh)->Vertices[usverts[2]].XY();
       float fTriMinY = NiMin(p0.y, NiMin(p1.y, p2.y));
       float fTriMinX = NiMin(p0.x, NiMin(p1.x, p2.x));
       float fTriMaxY = NiMax(p0.y, NiMax(p1.y, p2.y));
@@ -1776,40 +1776,40 @@ unsigned int BSDynamicNavmesh_lambda_0ac9e295_operator_call(const Closure *self,
         continue;
       if (!spNewNavmesh) {
         spNewNavmesh.reset(new NavMesh);
-        self->pNewNavmeshes->Add(spNewNavmesh);
+        self->arOutNewNavmeshesA->Add(spNewNavmesh);
         spNewNavmesh->SetParentCell(&arCurrentCell);
       }
       BSNavmeshTriangle newTri;
-      const float height = triangle.height;
-      const unsigned int triangleFlags = triangle.triangleFlags;
-      newTri.traversalFlags = triangle.traversalFlags;
-      newTri.height = height;
-      newTri.triangleFlags = triangleFlags;
+      const float height = triangle.fHeight;
+      const unsigned int triangleFlags = triangle.TriangleFlags;
+      newTri.ucTraversalFlags = triangle.ucTraversalFlags;
+      newTri.fHeight = height;
+      newTri.TriangleFlags = triangleFlags;
       newTri.SetCoverCount(newTri.GetCoverCount());
-      newTri.triangles[0] = 0xffff;
-      newTri.triangles[1] = 0xffff;
-      newTri.triangles[2] = 0xffff;
+      newTri.Triangles[0] = 0xffff;
+      newTri.Triangles[1] = 0xffff;
+      newTri.Triangles[2] = 0xffff;
       unsigned short newVertIndex[3];
       newVertIndex[0] = 0xffff;
       newVertIndex[1] = 0xffff;
       newVertIndex[2] = 0xffff;
       for (int j = 0; j < 3; ++j) {
-        const unsigned short originalVertIndex = triangle.vertices[j];
+        const unsigned short originalVertIndex = triangle.Vertices[j];
         // Keep the index available while insertion takes the original by
         // reference.
         const unsigned short vertexIndex = originalVertIndex;
-        if (!self->pVertexMap->table.GetAt(vertexIndex, newVertIndex[j])) {
+        if (!self->vertRemapTable->table.GetAt(vertexIndex, newVertIndex[j])) {
           newVertIndex[j] = spNewNavmesh->GetOrCreateVertexAt(
-              (*self->pspOriginal)->Vertices.begin()[vertexIndex].location,
+              (*self->arspNavmesh)->Vertices.begin()[vertexIndex].location,
               -1.0f);
-          ScatterTable &map = self->pVertexMap->table;
+          ScatterTable &map = self->vertRemapTable->table;
           map.SetAt(originalVertIndex, ScatterTable::HashKey(vertexIndex),
                     newVertIndex[j]);
         }
       }
-      newTri.vertices[0] = newVertIndex[0];
-      newTri.vertices[1] = newVertIndex[1];
-      newTri.vertices[2] = newVertIndex[2];
+      newTri.Vertices[0] = newVertIndex[0];
+      newTri.Vertices[1] = newVertIndex[1];
+      newTri.Vertices[2] = newVertIndex[2];
       spNewNavmesh->AddTriangle(newTri);
     }
   }

@@ -45,7 +45,7 @@ public:
         size_t uiLength = strlen(apString);
         size_t uiSize = uiLength + 1;
         if (uiSize) {
-            pString = aBuffer;
+            pString = pMemberString;
             sMaxLen = N;
             if (uiSize > N)
                 uiSize = N;
@@ -73,7 +73,7 @@ public:
     uint32_t GetLength() const { return sLen == 0xFFFF ? (uint32_t)strlen(pString) : sLen; }
     const T* c_str() const { return pString ? pString : ""; }
 
-    T aBuffer[N];
+    T pMemberString[N];
     T* pString;
     uint16_t sLen;
     uint16_t sMaxLen;
@@ -123,13 +123,13 @@ public:
 
 
 struct NiUpdateData {
-    NiUpdateData(float afTime, uint32_t auiFlags) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiUpdateMask(0), uiRenderObjects(0) {}
+    NiUpdateData(float afTime, uint32_t auiFlags) : fTime(afTime), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0) {}
 
     float fTime;
     NiCamera* pCamera;
-    uint32_t uiFlags;
-    uint32_t uiUpdateMask;
-    uint32_t uiRenderObjects;
+    uint32_t Flags;
+    uint32_t RenderObjects;
+    uint32_t FadeNodeDepth;
 };
 
 
@@ -341,9 +341,9 @@ void SetDoorIDOpen(uint32_t auiDoorID, bool abOpen);
 
 class BipedAnim;
 struct LoadBipedObjectsFunctor {
-    LoadBipedObjectsFunctor(IAnimationStreamRead& arStream) : pStream(&arStream) {}
+    LoadBipedObjectsFunctor(IAnimationStreamRead& arStream) : rLoadGameStream(&arStream) {}
 
-    IAnimationStreamRead* pStream;
+    IAnimationStreamRead* rLoadGameStream;
 };
 
 class BipedAnim {
@@ -421,9 +421,9 @@ struct OBJ_REFR {
 
 struct LOADED_REF_DATA {
     char pad00[0x20];
-    uint16_t usFlags;
-    bool GetQueued() const { return (usFlags >> 10) & 1; }
-    bool GetAdded() const { return (usFlags >> 9) & 1; }
+    uint16_t iFlags;
+    bool GetQueued() const { return (iFlags >> 10) & 1; }
+    bool GetAdded() const { return (iFlags >> 9) & 1; }
 };
 
 class BGSInventoryList;
@@ -462,7 +462,7 @@ public:
     void ClearAnimationAdded()
     {
         if (pLoadedData)
-            pLoadedData->usFlags &= ~0x200;
+            pLoadedData->iFlags &= ~0x200;
     }
 
     TESObjectCELL* pParentCell;

@@ -68,7 +68,7 @@ class hkaSkeletonMapper : public hkReferencedObject
 {
 public:
 	hkArray< hkQsTransformf, hkContainerHeapAllocator >	m_poseA;	// 0x10
-	hkArray< hkQsTransformf, hkContainerHeapAllocator >	m_poseB;	// 0x20
+	hkArray< hkQsTransformf, hkContainerHeapAllocator >	m_mapping_m_partitionMap;	// 0x20
 };
 
 class hkbRagdollInterface : public hkReferencedObject

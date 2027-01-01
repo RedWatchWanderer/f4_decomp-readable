@@ -273,7 +273,7 @@ struct BGSCameraShot;
 struct VATSCameraContext;
 struct NiAVObject;
 struct TESActionData;
-struct WeaponInstance;
+struct BGSObjectInstanceT_TESObjectWEAP;
 struct ProjectileImpact;
 struct TESAmmo;
 struct ImageSpaceModifierInstance;
@@ -308,19 +308,19 @@ struct __declspec(align(16)) VATSCommand {
         ActionCount = 12
     };
 
-    long refs;
+    long uiRefCount;
     Action action;
     RefHandle target;
-    unsigned limb;
+    unsigned eLimb;
     NiAVObject* aimAt;
     unsigned char hitData[0xe8];
-    SpellItem* meleeImpactEffect;
+    SpellItem* pMeleeImpactEffect;
     float actionPointCost;
     float minActionTime;
     float actionExecuteDelay;
     float fakeShotFrequency;
-    float damageMult;
-    unsigned loadedAmmoCount;
+    float fDamageMult;
+    unsigned uiLoadedAmmoCount;
     unsigned char fireShots;
     bool bStranger : 1;
     bool bParalyzingPalm : 1;
@@ -342,46 +342,46 @@ static_assert(offsetof(VATSCommand, fireShots) == 0x120, "VATS command layout");
 extern "C" void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSCommand*);
 
 // src: reasoned
-struct CommandPtr {
-    CommandPtr() : ptr(0) {}
-    explicit CommandPtr(VATSCommand* command) : ptr(command) { if (ptr) _InterlockedIncrement(&ptr->refs); }
-    CommandPtr(const CommandPtr& other) { VATSCommand* p = other.ptr; ptr = p; if (p) _InterlockedIncrement(&p->refs); }
-    CommandPtr(CommandPtr&& other) : ptr(other.ptr) { other.ptr = 0; }
-    ~CommandPtr() { BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(ptr); }
+struct BSTSmartPointer_VATSCommand {
+    BSTSmartPointer_VATSCommand() : pPtr(0) {}
+    explicit BSTSmartPointer_VATSCommand(VATSCommand* command) : pPtr(command) { if (pPtr) _InterlockedIncrement(&pPtr->uiRefCount); }
+    BSTSmartPointer_VATSCommand(const BSTSmartPointer_VATSCommand& other) { VATSCommand* p = other.pPtr; pPtr = p; if (p) _InterlockedIncrement(&p->uiRefCount); }
+    BSTSmartPointer_VATSCommand(BSTSmartPointer_VATSCommand&& other) : pPtr(other.pPtr) { other.pPtr = 0; }
+    ~BSTSmartPointer_VATSCommand() { BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(pPtr); }
 
-    const CommandPtr& operator=(const CommandPtr& other) {
-        if (other.ptr != ptr) {
-            VATSCommand* previous = ptr;
-            CommandPtr tmp(other);
-            ptr = tmp.ptr;
-            tmp.ptr = previous;
+    const BSTSmartPointer_VATSCommand& operator=(const BSTSmartPointer_VATSCommand& other) {
+        if (other.pPtr != pPtr) {
+            VATSCommand* previous = pPtr;
+            BSTSmartPointer_VATSCommand tmp(other);
+            pPtr = tmp.pPtr;
+            tmp.pPtr = previous;
         }
         return *this;
     }
 
-    VATSCommand* operator->() const { return ptr; }
-    operator bool() const { return ptr != 0; }
+    VATSCommand* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
 
-    VATSCommand* ptr;
+    VATSCommand* pPtr;
 };
 
 struct CommandArray : BSTArrayHeapAllocator, BSTArrayBase {
-    CommandPtr* Entries() const { return static_cast<CommandPtr*>(data); }
-    unsigned Find(const CommandPtr& arValue) const {
-        CommandPtr* entries = Entries();
+    BSTSmartPointer_VATSCommand* Entries() const { return static_cast<BSTSmartPointer_VATSCommand*>(data); }
+    unsigned Find(const BSTSmartPointer_VATSCommand& arValue) const {
+        BSTSmartPointer_VATSCommand* entries = Entries();
         for (unsigned i = 0; i < size; ++i) {
-            if (entries[i].ptr == arValue.ptr)
+            if (entries[i].pPtr == arValue.pPtr)
                 return i;
         }
         return static_cast<unsigned>(-1);
     }
-    void Add(const CommandPtr& command) {
+    void Add(const BSTSmartPointer_VATSCommand& command) {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-        unsigned index = AddUninitialized(allocator, capacity, sizeof(CommandPtr));
+        unsigned index = AddUninitialized(allocator, capacity, sizeof(BSTSmartPointer_VATSCommand));
         if (index != static_cast<unsigned>(-1)) {
-            CommandPtr* entry = Entries() + index;
+            BSTSmartPointer_VATSCommand* entry = Entries() + index;
             if (entry)
-                new (entry) CommandPtr(command);
+                new (entry) BSTSmartPointer_VATSCommand(command);
         }
     }
 };
@@ -418,11 +418,11 @@ static_assert(offsetof(ImageSpaceModifierInstance, target) == 0x18, "ImageSpaceM
 // src: PDB 1.10.155
 struct SceneFlags {
     unsigned char avObjectBase[0x108];
-    uint64_t flags;
-    bool QFlag(uint64_t f) const { return (flags & f) != 0; }
+    uint64_t m_uFlags;
+    bool QFlag(uint64_t f) const { return (m_uFlags & f) != 0; }
     float fade;
     float lastUpdatedFade;
-    float alpha;
+    float fFadeAmount;
 };
 
 struct ReferenceMethods {
@@ -443,14 +443,14 @@ struct HandleRefObject {
         void (*deleteThis)(HandleRefObject*);
     };
     Methods* methods;
-    volatile long refsAndHandle;
+    volatile long m_uiRefCount;
 
     void IncRefCount() {
-        _InterlockedIncrement(&refsAndHandle);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void DecRefCount() {
-        if ((_InterlockedDecrement(&refsAndHandle) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             methods->deleteThis(this);
     }
 };
@@ -470,7 +470,7 @@ struct TESObjectREFR {
     enum { ActorForm = 65 };
     const ReferenceMethods* methods;
     unsigned char formBase[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
     HandleRefObject handleRef;
     unsigned char referenceData[0xa0];
     Point3A location;
@@ -507,23 +507,23 @@ struct Actor : TESObjectREFR {
 
 struct ProjectileImpact {
     float location[3];
-    float normal[3];
-    uint64_t decalQuery;
-    unsigned collidee;
-    void* collisionObject;
-    void* material;
-    int limb;
-    int collisionLayer;
-    void* closestBone;
-    int resultOverride;
-    float decalSize;
-    unsigned collisionShapeKey;
-    short worldObjectCount;
-    short worldObjectIndex;
-    bool processed;
-    bool spellCast;
-    bool effectSpawned;
-    bool backface;
+    float kNormal[3];
+    uint64_t hImpactDecalQuery;
+    unsigned hCollidee;
+    void* spColObj;
+    void* pMaterialType;
+    int eDamageLimb;
+    int eCollisionLayer;
+    void* spClosestBone;
+    int eResultOverride;
+    float fDecalSize;
+    unsigned iCollisionShapeKey;
+    short sTargetWorldObjectCount;
+    short sTargetWorldObjectIndex;
+    bool bProcessed;
+    bool bSpellCast;
+    bool bEffectSpawned;
+    bool bBackface;
 };
 static_assert(sizeof(ProjectileImpact) == 0x60, "impact layout");
 
@@ -543,7 +543,7 @@ struct Projectile : TESObjectREFR {
         ImpactIterator End() const {
             return ImpactIterator(size == 0 ? 0 : static_cast<const ProjectileImpact*>(data) + size);
         }
-    } impacts;
+    } ImpactsA;
     unsigned char projectileData[0x138];
     uint64_t flags;
     bool QFlag(uint64_t f) const { return (flags & f) != 0; }
@@ -555,56 +555,56 @@ struct BGSCameraShot {
     Action cameraAction;
     unsigned location;
     unsigned target;
-    unsigned flags;
-    float playerTimeMult;
-    float targetTimeMult;
-    float globalTimeMult;
-    float maxTime;
-    float minTime;
-    float targetPercentBetweenActors;
-    float nearTargetDistance;
+    unsigned Data_iFlags;
+    float Data_fPlayerTimeMult;
+    float Data_fTargetTimeMult;
+    float Data_fGlobalTimeMult;
+    float Data_fMaxTime;
+    float Data_fMinTime;
+    float Data_fTargetPercentBetweenActors;
+    float Data_fNearTargetDistance;
 };
 
 struct BGSCameraPath {
     unsigned char formAndCond[0x28];
-    BSSimpleList<BGSCameraShot*> shotList;
-    unsigned char pathData;
+    BSSimpleList<BGSCameraShot*> ShotList;
+    unsigned char data;
 };
-static_assert(offsetof(BGSCameraPath, shotList) == 0x28, "BGSCameraPath layout");
+static_assert(offsetof(BGSCameraPath, ShotList) == 0x28, "BGSCameraPath layout");
 
 struct VATSCameraContext {
-    BGSCameraPath* forceCameraPath;
-    BGSCameraPath* cameraPath;
-    BSSimpleList<BGSCameraShot*>* cameraList;
+    BGSCameraPath* pForceCameraPath;
+    BGSCameraPath* pCameraPath;
+    BSSimpleList<BGSCameraShot*>* pCameraList;
     BGSCameraShot* camera;
-    ImageSpaceModifierInstance* imagespaceMod;
-    ImageSpaceModifierInstance* transitionImagespaceMod;
+    ImageSpaceModifierInstance* pImagespaceMod;
+    ImageSpaceModifierInstance* pTransitionImagespaceMod;
     BGSCameraShot::Action cameraAction;
-    CommandPtr cameraCommand;
-    CommandPtr previousCommand;
-    float cameraTimer;
-    float cameraMinTimer;
-    float dynamicCamCutTime;
-    float dynamicCamShotTimer;
-    float dynamicCamActionTime;
-    float dynamicCamIntroTime;
-    float dynamicCamOutroTime;
-    float nextHitFrameSec;
-    bool advanceCameraShot;
+    BSTSmartPointer_VATSCommand cameraCommand;
+    BSTSmartPointer_VATSCommand previousCommand;
+    float fCameraTimer;
+    float fCameraMinTimer;
+    float fDynamicCamCutTime;
+    float fDynamicCamShotTimer;
+    float fDynamicCamActionTime;
+    float fDynamicCamIntroTime;
+    float fDynamicCamOutroTime;
+    float fNextHitFrameSec;
+    bool bAdvanceCameraShot;
     bool hasFollowCamera;
     bool hasHitCamera;
-    bool dynamicCameraTimes;
-    bool calculateHitFrame;
-    bool forceFirstPerson;
-    bool cameraPathFinished;
-    NiPoint3 dollyStartingPos;
-    float dollyStartTime;
-    float dollyPercentage;
-    float dollyTime;
-    bool dollyToNewPos;
-    bool playCameraZoomSounds;
+    bool bDynamicCameraTimes;
+    bool bCalculateHitFrame;
+    bool bForce1stPerson;
+    bool bCameraPathFinished;
+    NiPoint3 DollyStartingPos;
+    float fDollyStartTime;
+    float fDollyPercentage;
+    float fDollyTime;
+    bool bDollyToNewPos;
+    bool bPlayCameraZoomSounds;
 };
-static_assert(offsetof(VATSCameraContext, dollyStartingPos) == 0x70, "VATSCameraContext layout");
+static_assert(offsetof(VATSCameraContext, DollyStartingPos) == 0x70, "VATSCameraContext layout");
 
 class TESIdleForm;
 struct VATS {
@@ -631,8 +631,8 @@ struct VATS {
     NiPointer<Actor> attacker;
     NiPointer<Actor> stranger;
     Projectile* predictionProjectile;
-    CommandPtr reloadCommand;
-    CommandPtr sightedCommand;
+    BSTSmartPointer_VATSCommand reloadCommand;
+    BSTSmartPointer_VATSCommand sightedCommand;
     float playbackTimer;
     float commandTimer;
     bool projectileNearTarget;
@@ -647,7 +647,7 @@ struct VATS {
 static_assert(sizeof(VATS) == 0xd8, "VATS layout");
 
 struct ImpactVisitor {
-    VATS* owner;
+    VATS* __this;
 };
 
 struct TESAmmo {
@@ -657,12 +657,12 @@ struct TESAmmo {
 
 struct WeaponData {
     virtual ~WeaponData();
-    volatile long refs;
+    volatile long uiRefCount;
     unsigned char instancePad[0x104];
     unsigned uiFlags;
 
     void DecRef() {
-        if (_InterlockedDecrement(&refs) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             delete this;
     }
 };
@@ -676,13 +676,13 @@ struct Weapon {
 };
 static_assert(offsetof(Weapon, weaponType) == 0x2cf, "Weapon layout");
 
-struct WeaponInstance {
+struct BGSObjectInstanceT_TESObjectWEAP {
     Weapon* object;
-    WeaponData* data;
+    WeaponData* spInstanceData;
 
-    ~WeaponInstance() {
-        WeaponData* p = data;
-        if (p && _InterlockedDecrement(&p->refs) == 0)
+    ~BGSObjectInstanceT_TESObjectWEAP() {
+        WeaponData* p = spInstanceData;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
 };
@@ -711,7 +711,7 @@ extern "C" {
     void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const RefHandle*, NiPointer<TESObjectREFR>*);
     void ActionInput_dtor(void*);
     void ActionInput_ctor(void*, int, Actor*, BGSAction*, TESObjectREFR*, ActionInputData);
-    void BGSObjectInstance_operator_assign(WeaponInstance*, const WeaponInstance*);
+    void BGSObjectInstance_operator_assign(BGSObjectInstanceT_TESObjectWEAP*, const BGSObjectInstanceT_TESObjectWEAP*);
     unsigned TESAmmo_GetInventoryAmmoTotal(TESObjectREFR*, TESAmmo*);
     void NiPointer_Actor_operator_assign_TESFurniture(NiPointer<Actor>*, const NiPointer<Actor>*);
     float TESObjectREFR_GetHealth(TESObjectREFR*);
@@ -737,8 +737,8 @@ extern "C" {
     float Actor_GetHealthPercentage(Actor*);
     unsigned Actor_GetCurrentAmmoCount(Actor*, unsigned);
     TESAmmo* Actor_GetCurrentAmmo(Actor*, unsigned);
-    void Actor_GetCurrentWeapon(Actor*, WeaponInstance*, unsigned);
-    WeaponInstance* Actor_GetUnarmedWeapon(Actor*, WeaponInstance*);
+    void Actor_GetCurrentWeapon(Actor*, BGSObjectInstanceT_TESObjectWEAP*, unsigned);
+    BGSObjectInstanceT_TESObjectWEAP* Actor_GetUnarmedWeapon(Actor*, BGSObjectInstanceT_TESObjectWEAP*);
     int Actor_GetAttackState(Actor*, unsigned);
     bool Actor_IsAttacking(Actor*, unsigned);
     void Actor_PerformAction_uint(Actor*, int, void*);
@@ -749,17 +749,17 @@ extern "C" {
     VATSCommand* VATSCommand_ctor(void*);
     VATSCommand* VATSCommand_ctor_2(void*, const VATSCommand*);
     void VATS_AimActorAtObject(Actor*, NiAVObject* const*, bool);
-    void VATS_SetupSightedCommand(const CommandPtr*, const RefHandle*, NiAVObject* const*);
-    void VATS_SetupReloadCommand(const CommandPtr*, const RefHandle*, NiAVObject* const*);
+    void VATS_SetupSightedCommand(const BSTSmartPointer_VATSCommand*, const RefHandle*, NiAVObject* const*);
+    void VATS_SetupReloadCommand(const BSTSmartPointer_VATSCommand*, const RefHandle*, NiAVObject* const*);
     void VATS_SetMode(VATS*, VATS::Mode);
-    bool VATS_GetCurrentAction(VATS*, CommandPtr*);
-    void VATS_GetConditionFunctionAction(VATS*, CommandPtr*);
+    bool VATS_GetCurrentAction(VATS*, BSTSmartPointer_VATSCommand*);
+    void VATS_GetConditionFunctionAction(VATS*, BSTSmartPointer_VATSCommand*);
     void VATS_SetFirstProjectile(VATS*, const NiPointer<Projectile>*);
     void VATS_ClearCommandList(VATS*);
     void VATS_UpdateVATSLight(VATS*, const Point3A*, const NiPointer<TESObjectREFR>*);
     void VATS_FreeHeadAction(VATS*);
-    void VATS_PrepareCommandQueue(VATS*, CommandPtr*);
-    void VATS_EvaluateCommand(VATS*, CommandPtr*);
+    void VATS_PrepareCommandQueue(VATS*, BSTSmartPointer_VATSCommand*);
+    void VATS_EvaluateCommand(VATS*, BSTSmartPointer_VATSCommand*);
     void VATS_SetupAttackerWarp(VATS*, VATSCommand*);
     void VATS_KillPredictionProjectile(VATS*);
     void VATS_SetNextAttackAsCritical(VATS*);
@@ -774,11 +774,11 @@ extern "C" {
     void VATSCameraContext_ClearContext(VATSCameraContext*);
     void VATSCameraContext_InitializeCamera(VATSCameraContext*, const VATSCommand*, const NiPointer<Actor>*, const NiPointer<TESObjectREFR>*,
         const NiPointer<Projectile>*, const NiPointer<Projectile>*);
-    bool BSTArray_Insert_VATSCommand(CommandArray*, unsigned, const CommandPtr*);
+    bool BSTArray_Insert_VATSCommand(CommandArray*, unsigned, const BSTSmartPointer_VATSCommand*);
     void BSTArray_Remove_VATSCommand(CommandArray*, unsigned, unsigned);
     void VATSCameraContext_SetCameraTimes(VATSCameraContext*, const NiPointer<Actor>*, const NiPointer<TESObjectREFR>*,
-        const NiPointer<Projectile>*, CommandPtr*);
-    void VATSCameraContext_UpdateCamera(VATSCameraContext*, const CommandPtr*, const NiPointer<Actor>*, const NiPointer<TESObjectREFR>*,
+        const NiPointer<Projectile>*, BSTSmartPointer_VATSCommand*);
+    void VATSCameraContext_UpdateCamera(VATSCameraContext*, const BSTSmartPointer_VATSCommand*, const NiPointer<Actor>*, const NiPointer<TESObjectREFR>*,
         float, float, const NiPointer<Projectile>*, const NiPointer<Projectile>*, BGSCameraPath*);
     void VATSCameraContext_UpdateCurrentCameraAction(VATSCameraContext*, VATSCommand*, unsigned, const NiPointer<Projectile>*, const NiPointer<Projectile>*);
     bool PlayerCamera_GetCameraPosition(PlayerCamera*, NiPoint3*, bool);
@@ -805,8 +805,8 @@ struct ActionInput {
     TESObjectREFR* source;
     TESObjectREFR* target;
     BGSAction* action;
-    int priority;
-    unsigned data;
+    int ePriority;
+    unsigned ActionData;
 
     ActionInput(Actor* actor, TESObjectREFR* target, ActionInputData data) {
         ActionInput_ctor(this, ::ActionInput::AP_TRY, actor, 0, target, data);
@@ -868,8 +868,8 @@ void VATS::Update() {
         beam->methods->updateImpl(beam, 0.0f);
         if (!BeamProjectile_GetCastResultValid(beam)) {
             const ImpactVisitor visitor = { vats };
-            ImpactIterator first = beam->impacts.Begin();
-            const ImpactIterator last = beam->impacts.End();
+            ImpactIterator first = beam->ImpactsA.Begin();
+            const ImpactIterator last = beam->ImpactsA.End();
             for (; first != last; ++first) {
                 if (VATS_lambda_bea43af5_operator_call(&visitor, first.entry) != 1)
                     break;
@@ -883,7 +883,7 @@ void VATS::Update() {
     NiPointer<Actor>& attacker = vats->attacker;
     if (!attacker)
         return;
-    CommandPtr spcurrentCommand;
+    BSTSmartPointer_VATSCommand spcurrentCommand;
     bool closeMenu = false;
     const bool playbackInput = BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x800);
     const float normalTime = 1.0f;
@@ -891,16 +891,16 @@ void VATS::Update() {
         {
             BSAutoLock<BSSpinLock> queueLock(vats->spinLock);
             if (vats->mode != VATS::None) {
-                CommandPtr active;
+                BSTSmartPointer_VATSCommand active;
                 if (pPlayer_2->IsInSyncAnim() ||
                     (VATS_GetCurrentAction(vats, &active) && active->bStranger)) {
-                    CommandPtr head;
+                    BSTSmartPointer_VATSCommand head;
                     bool hasHead;
                     {
                         BSAutoLock<BSSpinLock> headLock(vats->spinLock);
                         if (vats->commands.size)
                             head = vats->commands.Entries()[0];
-                        hasHead = head.ptr != 0;
+                        hasHead = head.pPtr != 0;
                     }
                     if (hasHead && head->fireShots > 1) {
                         head->fireShots = 0;
@@ -928,7 +928,7 @@ void VATS::Update() {
             if (vats->wantsStranger) {
                 TESObjectREFR* target = vats->target;
                 Actor* strangerTarget = 0;
-                if (target && target->formType == TESObjectREFR::ActorForm)
+                if (target && target->cFormType == TESObjectREFR::ActorForm)
                     strangerTarget = static_cast<Actor*>(target);
                 vats->wantsStranger = vats->stranger && vats->firstAttackFired && strangerTarget &&
                     !strangerTarget->methods->isDead(strangerTarget, false) &&
@@ -938,17 +938,17 @@ void VATS::Update() {
                     NiPointer_Actor_operator_assign_TESFurniture(&attacker, &vats->stranger);
                     TESObjectREFR_SetLinkedRef(vats->stranger, vats->target, 0);
                     void* storage = operator_new(sizeof(VATSCommand));
-                    CommandPtr command(storage ? VATSCommand_ctor(storage) : 0);
+                    BSTSmartPointer_VATSCommand command(storage ? VATSCommand_ctor(storage) : 0);
                     command->bStranger = true;
                     command->bExecuteAction = false;
                     command->bActionExecuteSuccess = true;
                     command->target = vats->target->GetHandle();
                     command->fireShots = 1;
                     Actor* stranger = vats->stranger;
-                    WeaponInstance weap;
+                    BGSObjectInstanceT_TESObjectWEAP weap;
                     Actor_GetCurrentWeapon(stranger, &weap, BGSEquipIndex_DEFAULT);
                     if (!weap.object) {
-                        WeaponInstance unarmed;
+                        BGSObjectInstanceT_TESObjectWEAP unarmed;
                         BGSObjectInstance_operator_assign(&weap, Actor_GetUnarmedWeapon(stranger, &unarmed));
                     }
                     command->action = ActionPoints_GetAttackAction(weap.object ? weap.object->weaponType : WEAPON_TYPE_COUNT);
@@ -978,7 +978,7 @@ void VATS::Update() {
         if (vats->applyCritical) {
             VATS_SetNextAttackAsCritical(vats);
             if (spcurrentCommand->bCriticalAttack && ActionPoints_IsMeleeAttackAction(spcurrentCommand->action)) {
-                vats->cameraContext->calculateHitFrame = true;
+                vats->cameraContext->bCalculateHitFrame = true;
                 spcurrentCommand->bExecuteAction = true;
                 spcurrentCommand->bActionExecuteSuccess = false;
                 spcurrentCommand->bShotFired = false;
@@ -1002,7 +1002,7 @@ void VATS::Update() {
             if (vats->commandTimer > funused) {
                 if (!spcurrentCommand->bShotFired) {
                     retire = true;
-                    VATSUtils_StopCommandAction(spcurrentCommand.ptr, attacker);
+                    VATSUtils_StopCommandAction(spcurrentCommand.pPtr, attacker);
                 } else if (!Actor_IsAttacking(attacker, BGSEquipIndex_INVALID)) {
                     Actor_PerformAction_uint(attacker, 39, 0);
                     retire = true;
@@ -1015,9 +1015,9 @@ void VATS::Update() {
             const NiPointer<Projectile>& projRef = vats->firstProjectile ? vats->firstProjectile : vats->lastProjectile;
             Projectile* projectile = projRef;
             VATSCameraContext* context = vats->cameraContext;
-            if (context->camera->nearTargetDistance > 0.0f &&
+            if (context->camera->Data_fNearTargetDistance > 0.0f &&
                 (vats->projectileNearTarget || (projectile && projectile->QFlag(1ULL << 31)))) {
-                context->advanceCameraShot = true;
+                context->bAdvanceCameraShot = true;
             }
             if (projectile && !projectile->QFlag(1ULL << 25) && target &&
                 vats->cameraContext->camera->cameraAction == BGSCameraShot::Fly) {
@@ -1030,19 +1030,19 @@ void VATS::Update() {
                         NiPointer<Projectile> empty;
                         vats->lastProjectile = empty;
                     }
-                    vats->cameraContext->advanceCameraShot = true;
+                    vats->cameraContext->bAdvanceCameraShot = true;
                 }
             }
         }
 
-        if (spcurrentCommand.ptr != vats->cameraContext->cameraCommand.ptr) {
+        if (spcurrentCommand.pPtr != vats->cameraContext->cameraCommand.pPtr) {
             VATS_PrepareCommandQueue(vats, &spcurrentCommand);
         }
 
         bool chained = false;
         BGSCameraPath* newPath = 0;
         if (!VATSUtils_bWaitingForPath) {
-            CommandPtr spnextCommand(vats->commands.size > 1 ? CommandPtr(vats->commands.Entries()[1]) : CommandPtr());
+            BSTSmartPointer_VATSCommand spnextCommand(vats->commands.size > 1 ? BSTSmartPointer_VATSCommand(vats->commands.Entries()[1]) : BSTSmartPointer_VATSCommand());
             bool chain = spnextCommand && spnextCommand->bAttemptChain &&
                 Actor_GetAttackState(pPlayer_2, BGSEquipIndex_DEFAULT) == ATTACK_STATE_NEXT_ATTACK &&
                 target && !target->methods->isDead(target, false) &&
@@ -1050,18 +1050,18 @@ void VATS::Update() {
                 ActionPoints_IsMeleeAttackAction(spnextCommand->action) && !spcurrentCommand->bCriticalAttack &&
                 !spnextCommand->bCriticalAttack;
 
-            if (vats->cameraContext->cameraPathFinished || chain) {
+            if (vats->cameraContext->bCameraPathFinished || chain) {
                 if (chain) {
                     spnextCommand->bAttemptChain = false;
                     TESActionData chainActionData(attacker, target);
                     VATS_EvaluateCommand(vats, &spnextCommand);
-                    VATS_QueryCommandAction(vats, attacker, spnextCommand.ptr, &chainActionData);
-                    VATS_ExecuteCommandAction(vats, attacker, spnextCommand.ptr, &chainActionData);
+                    VATS_QueryCommandAction(vats, attacker, spnextCommand.pPtr, &chainActionData);
+                    VATS_ExecuteCommandAction(vats, attacker, spnextCommand.pPtr, &chainActionData);
                     chained = spnextCommand->bActionExecuteSuccess;
                     if (chained) {
-                        vats->cameraContext->calculateHitFrame = true;
+                        vats->cameraContext->bCalculateHitFrame = true;
                         VATS_FreeHeadAction(vats);
-                        newPath = vats->cameraContext->forceCameraPath;
+                        newPath = vats->cameraContext->pForceCameraPath;
                         if (!newPath) {
                             float funused;
                             newPath = BGSCameraPathManager_GetCameraPathToPlay(pCameraPathManager, attacker, target, &funused);
@@ -1073,13 +1073,13 @@ void VATS::Update() {
                     }
                 }
 
-                if (vats->cameraContext->cameraPathFinished || chained) {
+                if (vats->cameraContext->bCameraPathFinished || chained) {
                     if (!chain) {
-                        CommandPtr spevaluateCommand;
+                        BSTSmartPointer_VATSCommand spevaluateCommand;
                         VATS_GetConditionFunctionAction(vats, &spevaluateCommand);
                         VATS_EvaluateCommand(vats, &spevaluateCommand);
                     }
-                    VATS_SetupAttackerWarp(vats, spcurrentCommand.ptr);
+                    VATS_SetupAttackerWarp(vats, spcurrentCommand.pPtr);
                 }
             }
         }
@@ -1088,7 +1088,7 @@ void VATS::Update() {
             if (spcurrentCommand->bAllowWarp &&
                 (vats->wantsStranger || (ActionPoints_IsMeleeAttackAction(spcurrentCommand->action) &&
                     !spcurrentCommand->bSyncedAnim &&
-                    (vats->cameraContext->cameraPathFinished ||
+                    (vats->cameraContext->bCameraPathFinished ||
                         (!spcurrentCommand->bAttemptChain && spcurrentCommand->bActionExecuteSuccess))))) {
                 spcurrentCommand->bAllowWarp = false;
                 VATSUtils_MoveToPathPosition(&attacker, &target);
@@ -1096,15 +1096,15 @@ void VATS::Update() {
                     Actor_SetAlphaMult(vats->stranger, 3.0f);
                     SceneFlags* p3d = vats->stranger->methods->get3D(vats->stranger);
                     if (p3d) {
-                        p3d->flags |= 0x8000;
-                        p3d->alpha = 1.0f;
+                        p3d->m_uFlags |= 0x8000;
+                        p3d->fFadeAmount = 1.0f;
                     }
                     vats->stranger->ActorMethods().updateVisibility(vats->stranger);
                 }
             }
 
             VATSCameraContext* context = vats->cameraContext;
-            if (context->cameraPathFinished && !spcurrentCommand->bCriticalAttack &&
+            if (context->bCameraPathFinished && !spcurrentCommand->bCriticalAttack &&
                 spcurrentCommand->bExecuteAction &&
                 (!context->cameraCommand || ActionPoints_IsMeleeAttackAction(context->cameraCommand->action))) {
                 Actor* source = attacker;
@@ -1113,16 +1113,16 @@ void VATS::Update() {
 
             TESActionData actionData(attacker, target);
             if (!chained && spcurrentCommand->bExecuteAction)
-                VATS_QueryCommandAction(vats, attacker, spcurrentCommand.ptr, &actionData);
+                VATS_QueryCommandAction(vats, attacker, spcurrentCommand.pPtr, &actionData);
 
             VATSCameraContext_UpdateCamera(vats->cameraContext, &spcurrentCommand, &attacker, &target,
                 vats->commandTimer, vats->playbackTimer, &vats->firstProjectile, &vats->lastProjectile, newPath);
 
-            if (!vats->cameraContext->cameraPathFinished && spcurrentCommand->bExecuteAction &&
+            if (!vats->cameraContext->bCameraPathFinished && spcurrentCommand->bExecuteAction &&
                 vats->commandTimer >= spcurrentCommand->actionExecuteDelay) {
-                VATS_ExecuteCommandAction(vats, attacker, spcurrentCommand.ptr, &actionData);
+                VATS_ExecuteCommandAction(vats, attacker, spcurrentCommand.pPtr, &actionData);
                 if (spcurrentCommand->bActionExecuteSuccess && ActionPoints_IsMeleeAttackAction(spcurrentCommand->action))
-                    vats->cameraContext->calculateHitFrame = true;
+                    vats->cameraContext->bCalculateHitFrame = true;
                 if (!spcurrentCommand->bExecuteAction && !spcurrentCommand->bActionExecuteSuccess &&
                     spcurrentCommand->action != VATSCommand::SightedEnter) {
                     VATS_FreeHeadAction(vats);
@@ -1130,27 +1130,27 @@ void VATS::Update() {
             }
 
             if (ActionPoints_IsAttackAction(spcurrentCommand->action)) {
-                if (vats->cameraContext->cameraPathFinished) {
+                if (vats->cameraContext->bCameraPathFinished) {
                     retire = true;
-                } else if (!vats->cameraContext->dynamicCameraTimes && !spcurrentCommand->fireShots &&
-                    vats->cameraContext->cameraMinTimer <= 0.0f) {
+                } else if (!vats->cameraContext->bDynamicCameraTimes && !spcurrentCommand->fireShots &&
+                    vats->cameraContext->fCameraMinTimer <= 0.0f) {
                     if (ActionPoints_IsMeleeAttackAction(spcurrentCommand->action)) {
-                        VATSCameraContext_UpdateCurrentCameraAction(vats->cameraContext, spcurrentCommand.ptr, attacker->state.meleeAttackState,
+                        VATSCameraContext_UpdateCurrentCameraAction(vats->cameraContext, spcurrentCommand.pPtr, attacker->state.meleeAttackState,
                             &vats->firstProjectile, &vats->lastProjectile);
                         retire = true;
-                    } else if (vats->cameraContext->cameraPathFinished ||
+                    } else if (vats->cameraContext->bCameraPathFinished ||
                         (vats->cameraContext->camera && vats->cameraContext->camera->cameraAction != BGSCameraShot::Fly)) {
                         retire = true;
                     }
                 }
 
-                CommandPtr spnextCommand(vats->commands.size > 1 ? CommandPtr(vats->commands.Entries()[1]) : CommandPtr());
+                BSTSmartPointer_VATSCommand spnextCommand(vats->commands.size > 1 ? BSTSmartPointer_VATSCommand(vats->commands.Entries()[1]) : BSTSmartPointer_VATSCommand());
                 if (!spcurrentCommand->fireShots && spnextCommand && spnextCommand->action != VATSCommand::Reload) {
                     VATS_PrepareCommandQueue(vats, &spnextCommand);
                     if (spnextCommand->action == VATSCommand::Reload) {
                         TESActionData reloadActionData(attacker, target);
-                        VATS_QueryCommandAction(vats, attacker, spnextCommand.ptr, &reloadActionData);
-                        VATS_ExecuteCommandAction(vats, attacker, spnextCommand.ptr, &reloadActionData);
+                        VATS_QueryCommandAction(vats, attacker, spnextCommand.pPtr, &reloadActionData);
+                        VATS_ExecuteCommandAction(vats, attacker, spnextCommand.pPtr, &reloadActionData);
                     }
                 }
             } else {
@@ -1205,7 +1205,7 @@ extern "C" void VATS_SetFirstProjectile(VATS* vats, const NiPointer<Projectile>*
     Projectile* currentFirst = vats->firstProjectile;
     if (currentFirst && currentFirst->QFlag(1ULL << 31)) {
         BGSCameraShot* cam = vats->cameraContext->camera;
-        if (cam && cam->nearTargetDistance > 0.0f)
+        if (cam && cam->Data_fNearTargetDistance > 0.0f)
             vats->projectileNearTarget = true;
     }
 
@@ -1226,21 +1226,21 @@ extern "C" void VATS_SetFirstProjectile(VATS* vats, const NiPointer<Projectile>*
         BGSCameraShot_SetCameraTarget(vats->cameraContext->camera, tgt3d);
     }
     if (vats->commands.size && vats->attacker) {
-        VATSCameraContext_UpdateCurrentCameraAction(vats->cameraContext, vats->commands.Entries()[0].ptr,
+        VATSCameraContext_UpdateCurrentCameraAction(vats->cameraContext, vats->commands.Entries()[0].pPtr,
             vats->attacker->state.meleeAttackState, &vats->firstProjectile, &vats->lastProjectile);
     }
     if (*spProjectile) {
         VATSCameraContext* ctx = vats->cameraContext;
         if (ctx->cameraAction > ctx->camera->cameraAction &&
-            (ctx->cameraMinTimer <= 0.0f || ctx->dynamicCameraTimes)) {
-            ctx->advanceCameraShot = true;
+            (ctx->fCameraMinTimer <= 0.0f || ctx->bDynamicCameraTimes)) {
+            ctx->bAdvanceCameraShot = true;
         }
     }
 }
 
 // src: PC_PDB_2019 0x140fe5f50 (VATS::PrepareCommandQueue)
 // @f4-second-body 0x140fe5f50
-extern "C" void VATS_PrepareCommandQueue(VATS* vats, CommandPtr* spCommand) {
+extern "C" void VATS_PrepareCommandQueue(VATS* vats, BSTSmartPointer_VATSCommand* spCommand) {
     if (!*spCommand || !ActionPoints_IsAttackAction((*spCommand)->action) ||
         ActionPoints_IsMeleeAttackAction((*spCommand)->action) || (*spCommand)->bStranger) {
         return;
@@ -1281,7 +1281,7 @@ extern "C" void VATS_PrepareCommandQueue(VATS* vats, CommandPtr* spCommand) {
     if (loadedAmmo < shotsAvailable) {
         unsigned char remaining = static_cast<unsigned char>(shotsAvailable - loadedAmmo);
         void* mem = operator_new(sizeof(VATSCommand));
-        CommandPtr splitCmd(mem ? VATSCommand_ctor_2(mem, spCommand->ptr) : 0);
+        BSTSmartPointer_VATSCommand splitCmd(mem ? VATSCommand_ctor_2(mem, spCommand->pPtr) : 0);
         splitCmd->fireShots = remaining;
         splitCmd->actionPointCost = static_cast<float>(remaining) * costPerShot;
         BSTArray_Insert_VATSCommand(&vats->commands, idx + 1, &splitCmd);
@@ -1290,18 +1290,18 @@ extern "C" void VATS_PrepareCommandQueue(VATS* vats, CommandPtr* spCommand) {
 
 // src: PC_PDB_2019 0x140fedea0 (VATSCameraContext::UpdateCamera)
 // @f4-second-body 0x140fedea0
-extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const CommandPtr* spCommand,
+extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const BSTSmartPointer_VATSCommand* spCommand,
     const NiPointer<Actor>* spAttacker, const NiPointer<TESObjectREFR>* spTarget,
     float commandTimer, float playbackTimer,
     const NiPointer<Projectile>* spFirstProjectile, const NiPointer<Projectile>* spLastProjectile,
     BGSCameraPath* forcePath) {
-    if (ctx->cameraCommand.ptr != spCommand->ptr) {
+    if (ctx->cameraCommand.pPtr != spCommand->pPtr) {
         ctx->previousCommand = ctx->cameraCommand;
         ctx->cameraCommand = *spCommand;
         if (ctx->previousCommand &&
             (ctx->previousCommand->action == VATSCommand::SightedEnter ||
              ctx->previousCommand->action == VATSCommand::Reload)) {
-            CommandPtr cmdCopy(*spCommand);
+            BSTSmartPointer_VATSCommand cmdCopy(*spCommand);
             VATSCameraContext_SetCameraTimes(ctx, spAttacker, spTarget, spFirstProjectile, &cmdCopy);
         } else {
             VATSCameraContext_ClearContext(ctx);
@@ -1312,82 +1312,82 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const Com
         commandTimer > fVATSCommandIntroTime_uValue_str &&
         (*spCommand)->action != VATSCommand::SightedEnter &&
         (*spCommand)->action != VATSCommand::Reload) {
-        ctx->cameraMinTimer -= appTimer_fRealTimeDelta;
-        if (ctx->cameraMinTimer < 0.0f)
-            ctx->cameraMinTimer = 0.0f;
-        ctx->cameraTimer -= appTimer_fRealTimeDelta;
-        if (ctx->cameraTimer < 0.0f)
-            ctx->cameraTimer = 0.0f;
-        ctx->dynamicCamShotTimer += appTimer_fRealTimeDelta;
+        ctx->fCameraMinTimer -= appTimer_fRealTimeDelta;
+        if (ctx->fCameraMinTimer < 0.0f)
+            ctx->fCameraMinTimer = 0.0f;
+        ctx->fCameraTimer -= appTimer_fRealTimeDelta;
+        if (ctx->fCameraTimer < 0.0f)
+            ctx->fCameraTimer = 0.0f;
+        ctx->fDynamicCamShotTimer += appTimer_fRealTimeDelta;
     }
 
-    if (!ctx->cameraList || forcePath) {
+    if (!ctx->pCameraList || forcePath) {
         BGSCameraPath* path = forcePath;
         if (!path) {
             float unusedMaxTime = 0.0f;
-            path = ctx->forceCameraPath;
+            path = ctx->pForceCameraPath;
             if (!path)
                 path = BGSCameraPathManager_GetCameraPathToPlay(pCameraPathManager, *spAttacker, *spTarget, &unusedMaxTime);
         }
-        ctx->cameraPath = path;
+        ctx->pCameraPath = path;
         BGSCameraShot_ResetPath();
-        ctx->cameraList = ctx->cameraPath ? &ctx->cameraPath->shotList : 0;
-        ctx->cameraPathFinished = false;
-        if (ctx->cameraPath)
-            ctx->dynamicCameraTimes = ((ctx->cameraPath->pathData >> 2) & 1) != 0;
-        for (BSSimpleList<BGSCameraShot*>* node = ctx->cameraList; node && node->m_item; node = node->m_pkNext) {
+        ctx->pCameraList = ctx->pCameraPath ? &ctx->pCameraPath->ShotList : 0;
+        ctx->bCameraPathFinished = false;
+        if (ctx->pCameraPath)
+            ctx->bDynamicCameraTimes = ((ctx->pCameraPath->data >> 2) & 1) != 0;
+        for (BSSimpleList<BGSCameraShot*>* node = ctx->pCameraList; node && node->m_item; node = node->m_pkNext) {
             ctx->hasFollowCamera = ctx->hasFollowCamera || node->m_item->cameraAction == BGSCameraShot::Fly;
             ctx->hasHitCamera = ctx->hasHitCamera || node->m_item->cameraAction == BGSCameraShot::Hit;
         }
-        ctx->advanceCameraShot = true;
+        ctx->bAdvanceCameraShot = true;
     }
 
-    VATSCameraContext_UpdateCurrentCameraAction(ctx, spCommand->ptr, (*spAttacker)->state.meleeAttackState, spFirstProjectile, spLastProjectile);
+    VATSCameraContext_UpdateCurrentCameraAction(ctx, spCommand->pPtr, (*spAttacker)->state.meleeAttackState, spFirstProjectile, spLastProjectile);
 
-    WeaponInstance playerWeapon;
+    BGSObjectInstanceT_TESObjectWEAP playerWeapon;
     Actor_GetCurrentWeapon(pPlayer_2, &playerWeapon, BGSEquipIndex_DEFAULT);
 
     if (ctx->camera && ActionPoints_IsMeleeAttackAction(ctx->cameraCommand->action)) {
         if (ctx->camera->cameraAction == BGSCameraShot::Shoot &&
             ctx->cameraCommand->bExecuteAction &&
-            ctx->dynamicCamCutTime >= 0.0f) {
-            ctx->dynamicCamCutTime = -1.0f;
+            ctx->fDynamicCamCutTime >= 0.0f) {
+            ctx->fDynamicCamCutTime = -1.0f;
         }
-        if (ctx->calculateHitFrame) {
-            ctx->calculateHitFrame = false;
+        if (ctx->bCalculateHitFrame) {
+            ctx->bCalculateHitFrame = false;
             bool isFlag15 = false;
             if (playerWeapon.object) {
-                unsigned flags = playerWeapon.data ? playerWeapon.data->uiFlags : playerWeapon.object->uiFlags;
+                unsigned flags = playerWeapon.spInstanceData ? playerWeapon.spInstanceData->uiFlags : playerWeapon.object->uiFlags;
                 isFlag15 = ((flags >> 15) & 1) != 0;
             }
-            GetTimeUntilImpactFrameSec(spAttacker, spTarget, &ctx->nextHitFrameSec,
+            GetTimeUntilImpactFrameSec(spAttacker, spTarget, &ctx->fNextHitFrameSec,
                 ctx->cameraCommand->bSyncedAnim, isFlag15);
-            CommandPtr cmdCopy(ctx->cameraCommand);
+            BSTSmartPointer_VATSCommand cmdCopy(ctx->cameraCommand);
             VATSCameraContext_SetCameraTimes(ctx, spAttacker, spTarget, spFirstProjectile, &cmdCopy);
         }
     }
 
     if (ctx->camera) {
-        if (ctx->dynamicCameraTimes) {
-            ctx->advanceCameraShot = ctx->advanceCameraShot ||
-                (ctx->dynamicCamCutTime >= 0.0f && ctx->dynamicCamCutTime < ctx->dynamicCamShotTimer);
+        if (ctx->bDynamicCameraTimes) {
+            ctx->bAdvanceCameraShot = ctx->bAdvanceCameraShot ||
+                (ctx->fDynamicCamCutTime >= 0.0f && ctx->fDynamicCamCutTime < ctx->fDynamicCamShotTimer);
         } else {
-            ctx->advanceCameraShot = ctx->advanceCameraShot ||
-                (ctx->cameraMinTimer <= 0.0f &&
-                 (ctx->cameraAction > ctx->camera->cameraAction || ctx->cameraTimer <= 0.0f));
+            ctx->bAdvanceCameraShot = ctx->bAdvanceCameraShot ||
+                (ctx->fCameraMinTimer <= 0.0f &&
+                 (ctx->cameraAction > ctx->camera->cameraAction || ctx->fCameraTimer <= 0.0f));
         }
     }
 
     bool hasScope = false;
     if (playerWeapon.object) {
-        unsigned flags = playerWeapon.data ? playerWeapon.data->uiFlags : playerWeapon.object->uiFlags;
+        unsigned flags = playerWeapon.spInstanceData ? playerWeapon.spInstanceData->uiFlags : playerWeapon.object->uiFlags;
         hasScope = ((flags >> 21) & 1) != 0;
     }
 
-    while (ctx->advanceCameraShot) {
-        ctx->advanceCameraShot = false;
+    while (ctx->bAdvanceCameraShot) {
+        ctx->bAdvanceCameraShot = false;
         BGSCameraShot* prevCam = ctx->camera;
-        BSSimpleList<BGSCameraShot*>* node = ctx->cameraList;
+        BSSimpleList<BGSCameraShot*>* node = ctx->pCameraList;
         if (prevCam) {
             while (node) {
                 BGSCameraShot* item = node->m_item;
@@ -1401,19 +1401,19 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const Com
             if (prevCam)
                 BGSCameraShot_FreeCamera(prevCam);
             ctx->camera = nextCam;
-            ctx->cameraTimer = 0.0f;
-            ctx->cameraMinTimer = 0.0f;
-            ctx->dynamicCamCutTime = -1.0f;
-            ctx->dynamicCamShotTimer = 0.0f;
-            ctx->dynamicCamActionTime = 0.0f;
-            ctx->dynamicCamIntroTime = 0.0f;
-            ctx->dynamicCamOutroTime = 0.0f;
+            ctx->fCameraTimer = 0.0f;
+            ctx->fCameraMinTimer = 0.0f;
+            ctx->fDynamicCamCutTime = -1.0f;
+            ctx->fDynamicCamShotTimer = 0.0f;
+            ctx->fDynamicCamActionTime = 0.0f;
+            ctx->fDynamicCamIntroTime = 0.0f;
+            ctx->fDynamicCamOutroTime = 0.0f;
         }
-        ctx->cameraPathFinished = (nextCam == 0);
-        if (!ctx->cameraPathFinished) {
-            CommandPtr cmdCopy(*spCommand);
+        ctx->bCameraPathFinished = (nextCam == 0);
+        if (!ctx->bCameraPathFinished) {
+            BSTSmartPointer_VATSCommand cmdCopy(*spCommand);
             VATSCameraContext_SetCameraTimes(ctx, spAttacker, spTarget, spFirstProjectile, &cmdCopy);
-            if (ctx->camera && ((ctx->camera->flags & 8) || ctx->forceFirstPerson)) {
+            if (ctx->camera && ((ctx->camera->Data_iFlags & 8) || ctx->bForce1stPerson)) {
                 PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
                 if (hasScope) {
                     BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_SHOW, 2);
@@ -1425,18 +1425,18 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const Com
                     BSUIMessageData_SendUIMessage(InterfaceStrings_QScopeMenu(), UIMT_HIDE, 3);
             }
             if (ctx->camera && !BGSCameraShot_IsInitialized(ctx->camera)) {
-                VATSCameraContext_InitializeCamera(ctx, spCommand->ptr, spAttacker, spTarget, spFirstProjectile, spLastProjectile);
+                VATSCameraContext_InitializeCamera(ctx, spCommand->pPtr, spAttacker, spTarget, spFirstProjectile, spLastProjectile);
                 if (!BGSCameraShot_IsInitialized(ctx->camera))
-                    ctx->advanceCameraShot = true;
+                    ctx->bAdvanceCameraShot = true;
             }
         }
     }
 
     if (ctx->camera) {
         if (BGSCameraShot_IsInitialized(ctx->camera)) {
-            if (ctx->dollyToNewPos && ctx->dollyStartTime < 0.0f) {
-                ctx->dollyStartTime = playbackTimer;
-                PlayerCamera_GetCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, &ctx->dollyStartingPos, true);
+            if (ctx->bDollyToNewPos && ctx->fDollyStartTime < 0.0f) {
+                ctx->fDollyStartTime = playbackTimer;
+                PlayerCamera_GetCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, &ctx->DollyStartingPos, true);
             }
             NiPoint3 camPos;
             PlayerCamera_GetCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, &camPos, true);
@@ -1452,8 +1452,8 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const Com
                     PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
                     NiPointer<TESObjectREFR> cmdTarget;
                     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&ctx->cameraCommand->target, &cmdTarget);
-                    if (ctx->imagespaceMod && cmdTarget)
-                        ctx->imagespaceMod->target = cmdTarget->methods->get3DFirst(cmdTarget, false);
+                    if (ctx->pImagespaceMod && cmdTarget)
+                        ctx->pImagespaceMod->target = cmdTarget->methods->get3DFirst(cmdTarget, false);
                     if (hasScope) {
                         unsigned gs = pPlayer_2->state.gunState;
                         if (gs == 6 || gs == 8) {
@@ -1468,35 +1468,35 @@ extern "C" void VATSCameraContext_UpdateCamera(VATSCameraContext* ctx, const Com
             invalidPt.y = NiPoint3_INFINITY_POINT3_y;
             invalidPt.z = NiPoint3_INFINITY_POINT3_z;
             BGSCameraShot_Update(ctx->camera, playbackTimer, &invalidPt);
-            if (ctx->dollyToNewPos && ctx->dollyTime > 0.0f) {
-                float dx = camPos.x - ctx->dollyStartingPos.x;
-                float dy = camPos.y - ctx->dollyStartingPos.y;
-                float dz = camPos.z - ctx->dollyStartingPos.z;
+            if (ctx->bDollyToNewPos && ctx->fDollyTime > 0.0f) {
+                float dx = camPos.x - ctx->DollyStartingPos.x;
+                float dy = camPos.y - ctx->DollyStartingPos.y;
+                float dz = camPos.z - ctx->DollyStartingPos.z;
                 if (sqrtf(dy * dy + dx * dx + dz * dz) > fVATSCameraDollyMin_uValue_str &&
                     ctx->cameraAction != BGSCameraShot::Shoot) {
-                    if (ctx->dollyPercentage == 0.0f && !ctx->playCameraZoomSounds)
+                    if (ctx->fDollyPercentage == 0.0f && !ctx->bPlayCameraZoomSounds)
                         UIUtils_PlayMenuSound_char(str_UIVATSCameraIn);
-                    ctx->dollyPercentage = (playbackTimer - ctx->dollyStartTime) / ctx->dollyTime;
-                    if (ctx->dollyPercentage < 1.0f) {
+                    ctx->fDollyPercentage = (playbackTimer - ctx->fDollyStartTime) / ctx->fDollyTime;
+                    if (ctx->fDollyPercentage < 1.0f) {
                         NiPoint3 interp;
-                        interp.x = dx * ctx->dollyPercentage + ctx->dollyStartingPos.x;
-                        interp.y = dy * ctx->dollyPercentage + ctx->dollyStartingPos.y;
-                        interp.z = dz * ctx->dollyPercentage + ctx->dollyStartingPos.z;
+                        interp.x = dx * ctx->fDollyPercentage + ctx->DollyStartingPos.x;
+                        interp.y = dy * ctx->fDollyPercentage + ctx->DollyStartingPos.y;
+                        interp.z = dz * ctx->fDollyPercentage + ctx->DollyStartingPos.z;
                         PlayerCamera_SetSpecialCameraPosition(BSTSingletonSDMBase_pinstanceS_PlayerCamera, &interp);
                     } else {
-                        ctx->dollyToNewPos = false;
+                        ctx->bDollyToNewPos = false;
                     }
                 } else {
-                    ctx->dollyToNewPos = false;
+                    ctx->bDollyToNewPos = false;
                 }
             }
-            float timeMult = ctx->dollyToNewPos ? real_3a83126f : ctx->camera->globalTimeMult;
+            float timeMult = ctx->bDollyToNewPos ? real_3a83126f : ctx->camera->Data_fGlobalTimeMult;
             BSTimer_SetGlobalTimeMultiplier(&appTimer, timeMult, false);
-            if (ctx->transitionImagespaceMod) {
-                float pct = ctx->dollyPercentage;
+            if (ctx->pTransitionImagespaceMod) {
+                float pct = ctx->fDollyPercentage;
                 if (pct > real_3f000000)
                     pct = 1.0f - pct;
-                ctx->transitionImagespaceMod->strength = fVATSCamTransRBStrengthCap_uValue_str * pct;
+                ctx->pTransitionImagespaceMod->strength = fVATSCamTransRBStrengthCap_uValue_str * pct;
             }
         } else {
             BSTimer_SetGlobalTimeMultiplier(&appTimer, 1.0f, false);
@@ -1646,7 +1646,7 @@ public:
 
 struct hknpBodyId
 {
-    uint32_t iBodyId;
+    uint32_t m_value;
 };
 
 class hknpBody
@@ -1722,13 +1722,13 @@ public:
     float GetGravity() const { return QFlag(17) ? 1.0f : fGravity; }
     float GetSpeed() const { return fSpeed; }
     unsigned char pad000[0xc0];
-    bool QFlag(uint32_t auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
-    uint32_t uiFlags;   // 0xc0
+    bool QFlag(uint32_t auiBit) const { return ((Data_iFlags >> auiBit) & 1) != 0; }
+    uint32_t Data_iFlags;   // 0xc0
     float fGravity; // 0xc4
     float fSpeed; // 0xc8
     unsigned char pad0cc[0x74];
-    BGSProjectile* pAltProjectile;  // 0x140
-    unsigned char ucField148;   // 0x148
+    BGSProjectile* Data_pVATSProjectile;  // 0x140
+    unsigned char Data_ucTracerFrequency;   // 0x148
 };
 
 class BGSEntryPoint
@@ -1945,11 +1945,11 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
     if (GetCurrentAction(spCommand) && spCommand->spAimAtObj && arLaunchData.pProjectileBase)
     {
         if (rCameraContext.pField18 && rCameraContext.pField18->QFlag(4) &&
-            arLaunchData.pProjectileBase->pAltProjectile)
+            arLaunchData.pProjectileBase->Data_pVATSProjectile)
         {
-            arLaunchData.pProjectileBase = arLaunchData.pProjectileBase->pAltProjectile;
+            arLaunchData.pProjectileBase = arLaunchData.pProjectileBase->Data_pVATSProjectile;
         }
-        else if (arLaunchData.pProjectileBase->ucField148 > 0 && spCommand->bAttackChanceHit)
+        else if (arLaunchData.pProjectileBase->Data_ucTracerFrequency > 0 && spCommand->bAttackChanceHit)
         {
             arLaunchData.bTracer = true;
         }
@@ -1964,7 +1964,7 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
         }
         if (spCommand->bAttackChanceHit)
         {
-            const uint32_t uiProjectileFlags = arLaunchData.pProjectileBase->uiFlags;
+            const uint32_t uiProjectileFlags = arLaunchData.pProjectileBase->Data_iFlags;
             if (((uiProjectileFlags >> 16) & 1) || ((uiProjectileFlags >> 22) & 1))
                 arLaunchData.bIgnoreNearCollisions = true;
         }
@@ -1980,7 +1980,7 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
         AlignedPoint aimAtPos(spCommand->spAimAtObj->m_kWorld.m_Translate);
         bhkNPCollisionObject* pcollisionObj = bhkNPCollisionObject::GetbhkNPCollisionObject(spCommand->spAimAtObj);
         const hknpBody* pBody = 0;
-        if (pcollisionObj && pcollisionObj->GetBodyId().iBodyId != 0x7fffffff &&
+        if (pcollisionObj && pcollisionObj->GetBodyId().m_value != 0x7fffffff &&
             (pBody = pcollisionObj->GetBody()) != 0)
         {
             if (pBody->ucFlags & 2)
@@ -2824,24 +2824,24 @@ public:
     };
 
     uint64_t uiUnknown00;    // meaning unknown (form and model data up to +0x60)
-    uint64_t uiUnknown08;    // meaning unknown
+    uint64_t SourceFiles;    // meaning unknown
     uint64_t uiUnknown10;    // meaning unknown
     uint64_t uiUnknown18;    // meaning unknown
     uint64_t uiUnknown20;    // meaning unknown
-    uint64_t uiUnknown28;    // meaning unknown
-    uint64_t uiUnknown30;    // meaning unknown
-    uint64_t uiUnknown38;    // meaning unknown
-    uint64_t uiUnknown40;    // meaning unknown
+    uint64_t cModel;    // meaning unknown
+    uint64_t pTexturesA;    // meaning unknown
+    uint64_t pMaterialsA;    // meaning unknown
+    uint64_t pAddonsA;    // meaning unknown
     uint64_t uiUnknown48;    // meaning unknown
     uint64_t uiUnknown50;    // meaning unknown
-    uint64_t uiUnknown58;    // meaning unknown
-    CAM_ACTION eAction;      // +60 (name a guess)
-    uint32_t uiUnknown64;    // meaning unknown
-    uint32_t uiUnknown68;    // meaning unknown
-    uint32_t uiUnknown6C;    // meaning unknown
-    float fUnknown70;        // meaning unknown
-    float fUnknown74;        // meaning unknown
-    float fUnknown78;        // meaning unknown
+    uint64_t pFormImageSpaceModifying;    // meaning unknown
+    CAM_ACTION Data_eCameraAction;      // +60 (name a guess)
+    uint32_t Data_eLocation;    // meaning unknown
+    uint32_t Data_eTarget;    // meaning unknown
+    uint32_t Data_iFlags;    // meaning unknown
+    float Data_fPlayerTimeMult;        // meaning unknown
+    float Data_fTargetTimeMult;        // meaning unknown
+    float Data_fGlobalTimeMult;        // meaning unknown
     float fMaxTime;          // +7C (name a guess)
     float fMinTime;          // +80 (name a guess)
 };
@@ -2912,7 +2912,7 @@ void VATSCameraContext::SetCameraTimes(const NiPointer<Actor>& aspVATSAttacker,
             }
 
             BGSCameraShot* pNextShot = pNextNode ? pNextNode->m_item : 0;
-            if (pNextShot && pNextShot->fMaxTime != 0.0f && pNextShot->eAction != BGSCameraShot::kActionUnknown1)
+            if (pNextShot && pNextShot->fMaxTime != 0.0f && pNextShot->Data_eCameraAction != BGSCameraShot::kActionUnknown1)
             {
                 float fCutTime = fDynamicCamIntroTime + pNextShot->fMaxTime;
                 fDynamicCamCutTime = fCutTime < 0.0f ? 0.0f : fCutTime;
@@ -2999,7 +2999,7 @@ public:
   int eAction; // 0x4
   RefHandle hTarget;
   char commandData[0x120 - 0xc];
-  unsigned char ucFlags0;
+  unsigned char ucFireShots;
   unsigned char ucFlags1; // 0x121: bit 3 = the hit-frame flag, bit 4 = keeps the calculate flag
   unsigned char ucFlags2; // 0x122: bit 2 = synced animation
 };
@@ -3026,15 +3026,15 @@ public:
 class BGSCameraShot {
 public:
   bool IsFirstPerson() const {
-    unsigned int uiFlags = flags;
+    unsigned int uiFlags = Data_iFlags;
     return (uiFlags >> 3) & 1;
   }
   char shotHeader[0x60];
   int eCamAction; // 0x60
   char shotData[8];
-  unsigned int flags; // 0x6c
+  unsigned int Data_iFlags; // 0x6c
   char timingData[8];
-  float fTimeMultiplier; // 0x78
+  float Data_fGlobalTimeMult; // 0x78
 };
 
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
@@ -3053,14 +3053,14 @@ public:
 template <class T> class BGSObjectInstanceT {
 public:
   T *pObject;
-  typename T::InstanceData *pInstance;
+  typename T::InstanceData *spInstanceData;
   bool TestFlag(unsigned int auiBit) const {
-    if (pInstance)
-      return (pInstance->flags >> auiBit) & 1;
+    if (spInstanceData)
+      return (spInstanceData->flags >> auiBit) & 1;
     return (pObject->flags >> auiBit) & 1;
   }
   ~BGSObjectInstanceT() {
-    typename T::InstanceData *p = pInstance;
+    typename T::InstanceData *p = spInstanceData;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
       delete p;
   }
@@ -3075,9 +3075,9 @@ typedef BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> VATSComma
 
 class BGSCameraPath : public TESForm {
 public:
-  char pathData[8];
-  BSSimpleList<BGSCameraShot *> cameraShots;
-  unsigned char flags;
+  char Conditions[8];
+  BSSimpleList<BGSCameraShot *> ShotList;
+  unsigned char data;
 };
 
 extern void VATSCameraContext_SetCameraTimes(VATSCameraContext *self, const NiPointer<Actor> &aspVATSAttacker,
@@ -3209,10 +3209,10 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
                                                      aspVATSTarget, fcameraPathMaxTime);
     }
     BGSCameraShot_ResetPath();
-    pCameraList = pCameraPath ? &pCameraPath->cameraShots : 0;
+    pCameraList = pCameraPath ? &pCameraPath->ShotList : 0;
     bCameraPathFinished = false;
     if (pCameraPath)
-      bDynamicCameraTimes = (pCameraPath->flags >> 2) & 1;
+      bDynamicCameraTimes = (pCameraPath->data >> 2) & 1;
     for (BSSimpleList<BGSCameraShot *> *pNode = pCameraList; pNode && pNode->m_item; pNode = pNode->m_pkNext) {
       bHasFollowCamera = bHasFollowCamera || pNode->m_item->eCamAction == 1;
       bHasHitCamera = bHasHitCamera || pNode->m_item->eCamAction == 2;
@@ -3347,7 +3347,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
       if (bDollyToNewPos)
         BSTimer_SetGlobalTimeMultiplier(&appTimer, 0.001f, false);
       else
-        BSTimer_SetGlobalTimeMultiplier(&appTimer, pCamera->fTimeMultiplier, false);
+        BSTimer_SetGlobalTimeMultiplier(&appTimer, pCamera->Data_fGlobalTimeMult, false);
       if (pTransitionImagespaceMod) {
         // Mirror the normalized playback time about the midpoint of the transition.
         afPlaybackTime = fDollyPercentage;
@@ -3360,7 +3360,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
   }
 
   if (!pCamera && !(aspCurrentCommand.pPtr->ucFlags1 & 0x10))
-    aspCurrentCommand.pPtr->ucFlags0 = 0;
+    aspCurrentCommand.pPtr->ucFireShots = 0;
 }
 }   // namespace ns_VATSCameraContext_UpdateCamera
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

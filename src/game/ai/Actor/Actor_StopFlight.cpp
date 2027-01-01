@@ -147,7 +147,7 @@ extern unsigned PathingRequestFlyLand_GetClassType();
 
 struct TESIdleForm {
   char actionRecord[0x50];
-  BSFixedString animEvent;
+  BSFixedString AnimEventName;
 };
 
 class PathingRequestFlyLand : public BSPathingRequest {
@@ -209,7 +209,7 @@ void StopFlight(Actor *actor, bool abImmediate) {
     PathingRequestFlyLand *landing =
         static_cast<PathingRequestFlyLand *>(sprequest.pObject);
     if (landing->pLandAction)
-      actionData.AnimEvent = landing->pLandAction->animEvent;
+      actionData.AnimEvent = landing->pLandAction->AnimEventName;
     PathingRequestFlyLand *current =
         static_cast<PathingRequestFlyLand *>(sprequest.pObject);
     float heading = (current->Goal.Location.uiClientData & 12) == 4

@@ -114,10 +114,10 @@ struct ClothTransformAccess;
 struct SkinBatch;
 struct SkinBatchLists
 {
-    ClothArray<SkinBatch> fourInfluences;
-    ClothArray<SkinBatch> threeInfluences;
-    ClothArray<SkinBatch> twoInfluences;
-    ClothArray<SkinBatch> oneInfluence;
+    ClothArray<SkinBatch> m_fourBlendEntries;
+    ClothArray<SkinBatch> m_threeBlendEntries;
+    ClothArray<SkinBatch> m_twoBlendEntries;
+    ClothArray<SkinBatch> m_oneBlendEntries;
 };
 
 struct ObjectSpaceSkinOperator
@@ -357,7 +357,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -408,7 +408,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_FloatC
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -458,7 +458,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -509,7 +509,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -559,7 +559,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -610,7 +610,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -660,7 +660,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -711,7 +711,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -761,7 +761,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -812,7 +812,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDCo
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -862,7 +862,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -913,7 +913,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPNTB_UnpackedBlockD
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -963,7 +963,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1014,7 +1014,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu(Wor
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -1065,7 +1065,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1116,7 +1116,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_2(W
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -1167,7 +1167,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1218,7 +1218,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_3(W
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -1269,7 +1269,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1320,7 +1320,7 @@ void hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_4(W
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)

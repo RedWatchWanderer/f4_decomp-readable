@@ -30,9 +30,9 @@ public:
 
     uint32_t m_memSizeAndRefCount;        // 08
     hkbVariableBindingSet* m_variableBindingSet;           // 10
-    void* m_cachedBindablesData;          // 18
-    int32_t m_cachedBindablesSize;        // 20
-    int32_t m_cachedBindablesCapacity;    // 24
+    void* m_cachedBindables_m_data;          // 18
+    int32_t m_cachedBindables_m_size;        // 20
+    int32_t m_cachedBindables_m_capacityAndFlags;    // 24
     bool m_areBindablesCached;            // 28
     bool m_hasEnableChanged;              // 29
     uint64_t m_userData;                  // 30
@@ -152,7 +152,7 @@ public:
   };
   struct Tracks {
     int m_numBytes,m_numTracks;
-    char masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   bool hasTrack(int id) const {

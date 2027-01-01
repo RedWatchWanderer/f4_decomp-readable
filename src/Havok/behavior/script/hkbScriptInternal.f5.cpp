@@ -245,10 +245,10 @@ public:
 
     void AddTail(const T& item) {
         CNode* pNewNode = new CNode(item);
-        pNewNode->pPrev = m_pTail;
-        pNewNode->pNext = 0;
+        pNewNode->m_pPrev = m_pTail;
+        pNewNode->m_pNext = 0;
         if (m_pTail) {
-            m_pTail->pNext = pNewNode;
+            m_pTail->m_pNext = pNewNode;
         } else {
             m_pHead = pNewNode;
         }
@@ -263,10 +263,10 @@ public:
 
 template <>
 struct SimpleList<KeyValue>::CNode {
-    CNode(const KeyValue& d) : data(d) {}
-    CNode* pNext;
-    CNode* pPrev;
-    KeyValue data;
+    CNode(const KeyValue& d) : m_element(d) {}
+    CNode* m_pNext;
+    CNode* m_pPrev;
+    KeyValue m_element;
 };
 
 class LuaTableIterator {
@@ -322,7 +322,7 @@ template <>
 SimpleList<KeyValue>::~SimpleList() {
     while (m_pHead) {
         CNode* p = m_pHead;
-        m_pHead = m_pHead->pNext;
+        m_pHead = m_pHead->m_pNext;
         delete p;
     }
     m_pTail = 0;
@@ -464,8 +464,8 @@ bool LuaState::DumpObject(LuaStateOutFile& file, LuaObject& key, LuaObject& valu
 
                 for (SimpleList<KeyValue>::CNode* pos = keys.m_pHead; pos; ) {
                     SimpleList<KeyValue>::CNode* cur = pos;
-                    pos = pos->pNext;
-                    KeyValue& kv = cur->data;
+                    pos = pos->m_pNext;
+                    KeyValue& kv = cur->m_element;
                     bool ret = DumpObject(file, kv.key, kv.value, flags, indentLevel + 1, maxIndentLevel);
                     if (indentLevel != -1 && ret) {
                         file.Print(",");
@@ -1406,11 +1406,11 @@ namespace hkbInternal
                 size_t max_footprint;           // 0x360
                 unsigned int mflags;            // 0x368
                 malloc_segment seg;             // 0x370
-                void* extp;                     // 0x390
-                size_t exts;                    // 0x398
-                size_t uiExtra3a0;              // 0x3a0
-                size_t uiStateSize;             // 0x3a8
-                size_t uiInitialSize;           // 0x3b0
+                void* hksAllocator;                     // 0x390
+                size_t hksAllocatorUserdata;                    // 0x398
+                size_t hksBase;              // 0x3a0
+                size_t hksCurrentSize;             // 0x3a8
+                size_t hks_size;           // 0x3b0
                 char cData3b8[0x3d0 - 0x3b8];
             };
 
@@ -1485,11 +1485,11 @@ malloc_state* hkbInternal_hks_dlmalloc_init_user_mstate(char* tbase, size_t tsiz
     m->magic = magic;
     m->release_checks = MAX_RELEASE_CHECK_RATE;
     m->mflags = mflags | USE_NONCONTIGUOUS_BIT;
-    m->extp = 0;
-    m->exts = 0;
-    m->uiExtra3a0 = 0;
-    m->uiStateSize = msize;
-    m->uiInitialSize = tsize;
+    m->hksAllocator = 0;
+    m->hksAllocatorUserdata = 0;
+    m->hksBase = 0;
+    m->hksCurrentSize = msize;
+    m->hks_size = tsize;
     hkbInternal_hks_dlmalloc_init_bins(m);
     // next_chunk(mem2chunk(m)), written out (Q14: the order of the additions).
     mn = (malloc_chunk*)((char*)m - 16 + (mem2chunk(m)->head & ~(size_t)7));
@@ -2138,7 +2138,7 @@ class GarbageCollector
 // src: PC_PDB_2019 hkbInternal::hks::HksGlobal
 struct HksGlobal
 {
-    char m_header[0x58];
+    char m_memory[0x58];
     GarbageCollector m_collector;
 };
 
@@ -2396,7 +2396,7 @@ public:
     void tableRehashBarrier(HashTable* t);
 
     unsigned char unknown000[0x60];
-    int m_gcPhase;   // +0x60 (reasoned name: 1 while tables are being marked)
+    int m_phase;   // +0x60 (reasoned name: 1 while tables are being marked)
 };
 
 // src: reasoned layout (the global state holds the collector at +0x58)
@@ -2591,7 +2591,7 @@ void HashTable::doRehash(lua_State* s, const HksObject* key)
         resize(s, m_arraySize, m_mask + 2);
     }
     GarbageCollector& gc = s->m_global->m_collector;
-    if (gc.m_gcPhase == 1)
+    if (gc.m_phase == 1)
         gc.tableRehashBarrier(this);
 }
 }
@@ -2626,19 +2626,19 @@ public:
     void readToken();
     const CompilerToken& getCurrentToken() const;
 
-    void* m_pUnknown00;   // 0x00
-    void* m_pUnknown08;   // 0x08
-    void* m_pUnknown10;   // 0x10
-    void* m_pUnknown18;   // 0x18
-    void* m_pUnknown20;   // 0x20
-    void* m_pUnknown28;   // 0x28
+    void* m_state;   // 0x00
+    void* m_currentBuffer_m_state;   // 0x08
+    void* m_currentBuffer_m_buffer;   // 0x10
+    void* m_currentBuffer_m_bufferSize;   // 0x18
+    void* m_currentBuffer_m_dataLen;   // 0x20
+    void* m_reader_m_state;   // 0x28
     void* m_pUnknown30;   // 0x30
-    void* m_pUnknown38;   // 0x38
-    void* m_pUnknown40;   // 0x40
-    void* m_pUnknown48;   // 0x48
+    void* m_reader_m_userData;   // 0x38
+    void* m_reader_m_bytesRemaining;   // 0x40
+    void* m_reader_m_bufferPos;   // 0x48
     void* m_pUnknown50;   // 0x50
     void* m_pUnknown58;   // 0x58
-    CompilerToken m_currentToken;   // 0x60
+    CompilerToken m_curToken;   // 0x60
 };
 
 // src: reasoned name (unnamed member of the same unit, hkbScriptInternal.cpp, kept out of line under /Ob1: the
@@ -2648,7 +2648,7 @@ public:
 // @f4-second-body 0x141a1ecf0
 const CompilerToken& CompilerLexer::getCurrentToken() const
 {
-    return m_currentToken;
+    return m_curToken;
 }
 
 // src: PC_PDB_2019 (vftable ??_7CompilerParseAcceptor; slot names and signatures from its override in Preprocessor,
@@ -2890,37 +2890,37 @@ namespace hkbInternal
             class iterator
             {
             public:
-                T* get() const { return m_ptr; }
+                T* get() const { return m_iterPos; }
 
                 T* prev()
                 {
-                    if (m_ptr)
+                    if (m_iterPos)
                     {
-                        if (m_ptr == m_node->m_data)
+                        if (m_iterPos == m_iterNode->m_data)
                         {
-                            m_node = m_node->m_prev;
-                            if (m_node)
+                            m_iterNode = m_iterNode->m_prev;
+                            if (m_iterNode)
                             {
-                                m_ptr = m_node->m_data + (N - 1);
+                                m_iterPos = m_iterNode->m_data + (N - 1);
                                 --m_index;
                             }
                             else
                             {
-                                m_ptr = 0;
+                                m_iterPos = 0;
                             }
                         }
                         else
                         {
-                            --m_ptr;
+                            --m_iterPos;
                             --m_index;
                         }
                     }
-                    return m_ptr;
+                    return m_iterPos;
                 }
 
-                HksDynamicVector* m_vector;
-                Node* m_node;
-                T* m_ptr;
+                HksDynamicVector* m_container;
+                Node* m_iterNode;
+                T* m_iterPos;
                 unsigned int m_index;
             };
 
@@ -2953,18 +2953,18 @@ namespace hkbInternal
         typename HksDynamicVector<T, N, M>::iterator HksDynamicVector<T, N, M>::getEndIterator()
         {
             iterator it;
-            it.m_vector = this;
+            it.m_container = this;
             if (m_top)
             {
-                it.m_node = m_current;
-                it.m_ptr = m_end;
+                it.m_iterNode = m_current;
+                it.m_iterPos = m_end;
                 it.m_index = m_size;
                 it.prev();
             }
             else
             {
-                it.m_node = 0;
-                it.m_ptr = 0;
+                it.m_iterNode = 0;
+                it.m_iterPos = 0;
                 it.m_index = 0;
             }
             return it;
@@ -3040,9 +3040,9 @@ namespace hkbInternal
             {
             public:
                 int m_breakList;
-                int m_hasUpvalue;
+                int m_hasUpvals;
                 int m_isBreakable;
-                unsigned short m_numActiveLocals;
+                unsigned short m_numActVars;
             };
 
             class FunctionGenerationState
@@ -3078,10 +3078,10 @@ namespace hkbInternal
                 {
                     HksDynamicVector<BlockState, 16, 2>::iterator it = m_localBlocks.getEndIterator();
                     BlockState* bl = it.get();
-                    while (bl && bl->m_numActiveLocals > i)
+                    while (bl && bl->m_numActVars > i)
                         bl = it.prev();
                     if (bl)
-                        bl->m_hasUpvalue = 1;
+                        bl->m_hasUpvals = 1;
                 }
                 return EXP_LOCAL;
             }
@@ -3288,13 +3288,13 @@ struct ChunkHeader
 
 struct Method : ChunkHeader
 {
-    unsigned short m_numUpvals;
+    unsigned short num_upvals;
 };
 
 struct UpValue : ChunkHeader
 {
     unsigned char m_unk10[0x20 - 0x10];
-    HksObject* m_v;
+    HksObject* loc;
 };
 
 struct HksClosure : ChunkHeader
@@ -3347,11 +3347,11 @@ private:
 void HeapVisualizer::pre(HksClosure* obj)
 {
     print_object_start(obj, "HksClosure");
-    write("\t\t<upvalues count=\"%d\" />\n", obj->m_method->m_numUpvals);
+    write("\t\t<upvalues count=\"%d\" />\n", obj->m_method->num_upvals);
     print_link(obj->m_method, "method");
-    for (int i = 0; i < obj->m_method->m_numUpvals; ++i)
+    for (int i = 0; i < obj->m_method->num_upvals; ++i)
     {
-        HksObject* v = obj->m_upvalues[i]->m_v;
+        HksObject* v = obj->m_upvalues[i]->loc;
         if (hkbInternal_hks_heavy(v))
             print_link(v->v.ptr, "upvalue");
     }
@@ -3551,7 +3551,7 @@ namespace hkbInternal
 		uint64_t unk10;
 		hks::CallStack m_callStack;
 		hks::ApiStack m_apistack;
-		uint64_t unk68;
+		uint64_t pending;
 		uint64_t unk70;
 		hks::HashTable* m_global;
 	};
@@ -3589,7 +3589,7 @@ namespace hkbInternal
 	{
 		struct InternString
 		{
-			uint64_t m_header0;
+			uint64_t m_flags;
 			uint64_t m_lengthbits;
 			uint32_t m_hash;
 			char m_data[4];
@@ -7200,7 +7200,7 @@ struct HksGlobal
     GarbageCollector m_collector;
     uint8_t unk1a8[0x20];
     HksObject m_registry;
-    const StructProto** m_structProtos; // offset 0x1d8, indexed by prototype number minus one
+    const StructProto** m_protoList_m_protoList; // offset 0x1d8, indexed by prototype number minus one
     uint8_t unk1e0[0x28];
     StaticStringCache m_staticStringCache;
     uint8_t unk498[0x110];
@@ -7427,7 +7427,7 @@ HksObject HashTable::getByString(const HksObject key) const
 // @f4-second-body 0x141a0df00
 const StructProto* StructUtil::findProto(lua_State* s, unsigned int index)
 {
-    return s->m_global->m_structProtos[index - 1];
+    return s->m_global->m_protoList_m_protoList[index - 1];
 }
 
 HksObject gettable_event_outofline_table(lua_State* s, const HksObject table, const HksObject* key, const hksInstruction* PC, unsigned int counter);
@@ -9430,7 +9430,7 @@ struct HksGlobal
     GarbageCollector m_collector;
     uint8_t unk1a8[0x20];
     HksObject m_registry;
-    StructProto** m_structProtos;
+    StructProto** m_protoList_m_protoList;
     uint8_t unk1e0[0x28];
     StaticStringCache m_staticStringCache;
     uint8_t unk498[0x110];
@@ -9943,7 +9943,7 @@ namespace hks {
 // @f4-second-body 0x141a0df00
 const StructProto* StructUtil::findProto(lua_State* s, unsigned int index)
 {
-    return s->m_global->m_structProtos[index - 1];
+    return s->m_global->m_protoList_m_protoList[index - 1];
 }
 
 // Hash of a pointer that is aligned to eight bytes.

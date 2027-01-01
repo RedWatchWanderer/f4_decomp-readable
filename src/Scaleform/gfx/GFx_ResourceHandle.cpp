@@ -29,7 +29,7 @@ void Scaleform_DestructArray_Scaleform_GFx_ResourceBindData(ResourceBindData* po
 // @f4 0x1421ecdc0  Scaleform/gfx/GFx_ResourceHandle.h:200
 namespace ns_Scaleform_GFx_ResourceBindData_ctor {
 struct ResourceBindData;
-struct Object2;
+struct Scaleform_GFx_ResourceBindData;
 
 struct ResourceBindData
 {
@@ -37,28 +37,28 @@ struct ResourceBindData
     void* pBinding; // +0x8
 };
 
-struct Object2
+struct Scaleform_GFx_ResourceBindData
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pResource; // +0x0
+    void* pBinding; // +0x8
 };
 
-void Scaleform_GFx_Resource_AddRef(void*, Object2*);
+void Scaleform_GFx_Resource_AddRef(void*, Scaleform_GFx_ResourceBindData*);
 void Scaleform_GFx_Resource_Release(void*);
 
-void* Scaleform_GFx_ResourceBindData_ctor(ResourceBindData* apArg1, Object2* src)
+void* Scaleform_GFx_ResourceBindData_ctor(ResourceBindData* apArg1, Scaleform_GFx_ResourceBindData* src)
 {
     apArg1->pResource = 0;
-    if (src->m0 != 0)
+    if (src->pResource != 0)
     {
-        Scaleform_GFx_Resource_AddRef(src->m0, src);
+        Scaleform_GFx_Resource_AddRef(src->pResource, src);
     }
     if (0 != apArg1->pResource)
     {
         Scaleform_GFx_Resource_Release(apArg1->pResource);
     }
-    apArg1->pResource = src->m0;
-    apArg1->pBinding = src->m8;
+    apArg1->pResource = src->pResource;
+    apArg1->pBinding = src->pBinding;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceBindData_ctor
@@ -101,7 +101,7 @@ struct ResourceBinding;
 struct ResourceBinding
 {
     uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+    unsigned char ResourceLock[0x28]; // +0x18
 };
 
 void Scaleform_Lock_dtor(void*);
@@ -110,7 +110,7 @@ void Scaleform_GFx_ResourceBinding_Destroy(void*);
 void Scaleform_GFx_ResourceBinding_dtor(ResourceBinding* apArg1)
 {
     Scaleform_GFx_ResourceBinding_Destroy(apArg1);
-    Scaleform_Lock_dtor(&apArg1->m18);
+    Scaleform_Lock_dtor(apArg1->ResourceLock);
 }
 }   // namespace ns_Scaleform_GFx_ResourceBinding_dtor
 

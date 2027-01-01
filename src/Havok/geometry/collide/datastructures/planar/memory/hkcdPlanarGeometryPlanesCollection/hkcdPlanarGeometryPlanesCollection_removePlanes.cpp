@@ -40,10 +40,10 @@ private:
     typedef hkcdPlanarGeometryPrimitives::Plane Plane;
     typedef hkcdPlanarGeometryPredicates::OrientationCacheBase<12> OrientationCache;
 
-    hkVector4 m_offset;
+    hkVector4 m_offsetAndScale;
     hkArray<Plane> m_planes;
-    mutable OrientationCache* m_orientationCache;
-    hkCriticalSection* m_cacheLock;
+    mutable OrientationCache* m_cache;
+    hkCriticalSection* m_criticalAccess;
 };
 
 // src: PC_PDB_2019 0x141f242b0
@@ -71,8 +71,8 @@ void hkcdPlanarGeometryPlanesCollection::removePlanes(const hkBitField& planesTo
 
     newPlanes.optimizeCapacity(0, true);
     m_planes.swap(newPlanes);
-    if (m_orientationCache) {
-        delete m_orientationCache;
-        m_orientationCache = 0;
+    if (m_cache) {
+        delete m_cache;
+        m_cache = 0;
     }
 }

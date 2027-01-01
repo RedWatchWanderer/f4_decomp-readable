@@ -120,13 +120,13 @@ struct BSInputEnableManager
       InputEventSource<struct UserEventEnabledEvent>,
       InputEventSource<struct OtherEventEnabledEvent>,
       InputEventSource<struct InputEnableLayerDestroyedEvent> {
-  InputLock cacheLock;
+  InputLock kCacheLock;
   LayerFlags cached, forced;
-  InputLock layerLock;
-  InputArray<LayerFlags> layers;
-  InputArray<LayerHandle> wrappers;
-  InputNames names;
-  bool saving;
+  InputLock kLayerLock;
+  InputArray<LayerFlags> kLayers;
+  InputArray<LayerHandle> kLayerWrappers;
+  InputNames kDebugNames;
+  bool IsCurrentlyInSaveLoad;
   BSInputEnableManager(bool debugNames);
 };
 inline InputSingleton::InputSingleton() {
@@ -141,8 +141,8 @@ struct MemoryContext {
 };
 // src: modding community, input enable manager layout
 BSInputEnableManager::BSInputEnableManager(bool abEnableDebugNames)
-    : cached(~0u, ~0u), forced(0, 0), layers(100), wrappers(100),
-      names(abEnableDebugNames), saving(false) {
+    : cached(~0u, ~0u), forced(0, 0), kLayers(100), kLayerWrappers(100),
+      kDebugNames(abEnableDebugNames), IsCurrentlyInSaveLoad(false) {
   MemoryContext context(86);
   for (unsigned uicurLayer = 0; uicurLayer < 100; ++uicurLayer) {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -150,7 +150,7 @@ BSInputEnableManager::BSInputEnableManager(bool abEnableDebugNames)
     void *memory =
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSInputEnableLayer), 0, false);
     BSInputEnableLayer *layer = new (memory) BSInputEnableLayer(uicurLayer);
-    static_cast<LayerHandle *>(wrappers.storage.data)[uicurLayer].set(layer);
+    static_cast<LayerHandle *>(kLayerWrappers.storage.data)[uicurLayer].set(layer);
   }
   context.restore();
 }
@@ -258,18 +258,18 @@ void BSInputEnableManager_AllocateNewLayer(BSInputEnableManager* apArg1, void* a
 namespace ns_BSInputEnableManager_IsLayerInUse {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint8_t flag);
 
-struct LockedEntry
+struct BSInputEnableLayer
 {
-    uint32_t unk00;
-    uint32_t lockCount;
+    uint32_t uiLayerID;
+    uint32_t uiRefCount;
 };
 
 struct BSInputEnableManager
 {
     uint8_t unk000[0x128];
-    BSSpinLock lock;
+    BSSpinLock kLayerLock;
     uint8_t unk130[0x18];
-    LockedEntry** kLayerWrappers_pBuffer;
+    BSInputEnableLayer** kLayerWrappers_pBuffer;
     uint8_t unk150[0x08];
     uint32_t kLayerWrappers_iSize;
     bool IsLayerInUse(uint32_t index);
@@ -277,15 +277,15 @@ struct BSInputEnableManager
 
 bool BSInputEnableManager::IsLayerInUse(uint32_t auiLayerID)
 {
-    BSSpinLock* lock = &this->lock;
+    BSSpinLock* lock = &this->kLayerLock;
     bool result = false;
 
     BSSpinLock_Lock(lock, 0);
 
     if (auiLayerID < kLayerWrappers_iSize)
     {
-        LockedEntry* entry = kLayerWrappers_pBuffer[auiLayerID];
-        result = entry->lockCount > 1;
+        BSInputEnableLayer* entry = kLayerWrappers_pBuffer[auiLayerID];
+        result = entry->uiRefCount > 1;
     }
 
     if (lock != 0)
@@ -320,57 +320,57 @@ struct LockGuard {
 
 struct BSInputEnableLayer {
     uint32_t uiLayerID;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 extern "C" void BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(BSInputEnableLayer* a_layer);
 
-struct LayerPtr {
-    BSInputEnableLayer* ptr;
+struct BSTSmartPointer_BSInputEnableLayer {
+    BSInputEnableLayer* pPtr;
     void Reset() {
-        if (ptr) {
-            BSInputEnableLayer* old = ptr;
-            ptr = nullptr;
+        if (pPtr) {
+            BSInputEnableLayer* old = pPtr;
+            pPtr = nullptr;
             BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(old);
         }
     }
-    LayerPtr& operator=(const LayerPtr& a_rhs) {
-        if (a_rhs.ptr != ptr) {
-            BSInputEnableLayer* old = ptr;
-            BSInputEnableLayer* rhs = a_rhs.ptr;
+    BSTSmartPointer_BSInputEnableLayer& operator=(const BSTSmartPointer_BSInputEnableLayer& a_rhs) {
+        if (a_rhs.pPtr != pPtr) {
+            BSInputEnableLayer* old = pPtr;
+            BSInputEnableLayer* rhs = a_rhs.pPtr;
             if (rhs) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&rhs->refCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&rhs->uiRefCount));
             }
-            ptr = rhs;
+            pPtr = rhs;
             BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(old);
         }
         return *this;
     }
 };
 
-struct LayerArray {
-    LayerPtr* data;
-    uint32_t capacity;
+struct BSTArray {
+    BSTSmartPointer_BSInputEnableLayer* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct BSInputEnableManager {
     uint64_t uiLayerID[0x128 / 8];
-    BSSpinLock m_lock;
-    uint64_t unk130[(0x148 - 0x130) / 8];
-    LayerArray layers;
+    BSSpinLock kLayerLock;
+    uint64_t kLayers[(0x148 - 0x130) / 8];
+    BSTArray kLayerWrappers;
 
-    bool GetLayer(uint32_t a_idx, LayerPtr& a_out);
+    bool GetLayer(uint32_t a_idx, BSTSmartPointer_BSInputEnableLayer& a_out);
 };
 
-bool BSInputEnableManager::GetLayer(uint32_t auiLayerID, LayerPtr& arpLayer) {
+bool BSInputEnableManager::GetLayer(uint32_t auiLayerID, BSTSmartPointer_BSInputEnableLayer& arpLayer) {
     arpLayer.Reset();
-    LockGuard guard(&m_lock);
-    if (auiLayerID < layers.size && layers.data[auiLayerID].ptr->refCount > 1) {
-        arpLayer = layers.data[auiLayerID];
+    LockGuard guard(&kLayerLock);
+    if (auiLayerID < kLayerWrappers.iSize && kLayerWrappers.pBuffer[auiLayerID].pPtr->uiRefCount > 1) {
+        arpLayer = kLayerWrappers.pBuffer[auiLayerID];
     }
-    return arpLayer.ptr != nullptr;
+    return arpLayer.pPtr != nullptr;
 }
 }   // namespace ns_BSInputEnableManager_GetLayer
 
@@ -389,9 +389,9 @@ struct ScopedMemoryContext
 struct Object;
 void BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(Object* object) throw();      // release
 
-struct Handle
+struct BSTSmartPointer_BSInputEnableLayer
 {
-    Object* object;
+    Object* pPtr;
 };
 
 struct BSInputEnableManager;
@@ -399,29 +399,29 @@ struct BSInputEnableManager;
 // Search state handed to the lookup.
 struct Request
 {
-    const uint32_t* key;
-    BSInputEnableManager* manager;
-    Handle* result;
+    const uint32_t* auiLayerID;
+    BSInputEnableManager* __this;
+    BSTSmartPointer_BSInputEnableLayer* arpNewLayer;
 };
 
 void BSInputEnableManager_NotifyLayerChanged_lambda_614d467d(BSInputEnableManager* manager, Request* request, void* arg) throw();
 
 struct BSInputEnableManager
 {
-    bool BSInputEnableManager_GetLayerFromIDAlways(uint32_t key, Handle* result);
+    bool BSInputEnableManager_GetLayerFromIDAlways(uint32_t key, BSTSmartPointer_BSInputEnableLayer* result);
 };
 
-bool BSInputEnableManager::BSInputEnableManager_GetLayerFromIDAlways(uint32_t auiLayerID, Handle* arpNewLayer)
+bool BSInputEnableManager::BSInputEnableManager_GetLayerFromIDAlways(uint32_t auiLayerID, BSTSmartPointer_BSInputEnableLayer* arpNewLayer)
 {
     ScopedMemoryContext scope(0x56);
-    if (Object* old = arpNewLayer->object)
+    if (Object* old = arpNewLayer->pPtr)
     {
-        arpNewLayer->object = 0;
+        arpNewLayer->pPtr = 0;
         BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(old);
     }
     Request request = { &auiLayerID, this, arpNewLayer };
     BSInputEnableManager_NotifyLayerChanged_lambda_614d467d(this, &request, 0);
-    return arpNewLayer->object != 0;
+    return arpNewLayer->pPtr != 0;
 }
 }   // namespace ns_BSInputEnableManager_GetLayerFromIDAlways
 
@@ -432,14 +432,14 @@ void BSSpinLock_Lock(BSSpinLock* lock, int unk);
 struct BSInputEnableManager
 {
     uint8_t unk000[0x110];
-    BSSpinLock lock;
+    BSSpinLock kCacheLock;
     uint8_t unk118[0x120 - 0x118 - 0x8 + 0x8];
     bool UserEventEnabled(uint32_t flags);
 };
 
 bool BSInputEnableManager::UserEventEnabled(uint32_t auiUserEventFlags)
 {
-    BSSpinLock* lock = &this->lock;
+    BSSpinLock* lock = &this->kCacheLock;
     BSSpinLock_Lock(lock, 0);
 
     bool bretVal = (((fields::BSInputEnableManager *)this)->uiForceEnableInputUserEventsFlags & auiUserEventFlags) != 0;
@@ -473,7 +473,7 @@ bool BSInputEnableManager::UserEventEnabled(uint32_t auiUserEventFlags)
 namespace ns_BSInputEnableManager_OtherEventEnabled {
 struct BSInputEnableManager {
     char unknown0[0x110];
-    BSSpinLock lock;
+    BSSpinLock kCacheLock;
     uint32_t uiCachedInputUserEventsFlags;
     uint32_t uiCachedOtherInputEventsFlags;
     uint32_t uiForceEnableInputUserEventsFlags;
@@ -486,7 +486,7 @@ void BSSpinLock_Lock(BSSpinLock* lock, int spins);
 // Tests the flags against the object's masks while holding its lock: true when any is set in the any-mask or all are set in the all-mask.
 bool BSInputEnableManager::OtherEventEnabled(uint32_t auiOtherEventFlags)
 {
-    BSSpinLock* lock = &this->lock;
+    BSSpinLock* lock = &this->kCacheLock;
     BSSpinLock_Lock(lock, 0);
     bool bretVal = (uiForceOtherInputEventsFlags & auiOtherEventFlags) != 0;
     if (!bretVal) {
@@ -540,14 +540,14 @@ struct BSInputEnableManager
     void BSInputEnableManager_ForceUserEventEnabled(uint32_t mask, bool set) throw();
 
     char pad00[0x110];
-    BSSpinLock lock;            // 0x110
+    BSSpinLock kCacheLock;            // 0x110
     char pad118[8];
     uint32_t uiForceEnableInputUserEventsFlags;             // 0x120
 };
 
 void BSInputEnableManager::BSInputEnableManager_ForceUserEventEnabled(uint32_t auiUserEventFlags, bool abEnable) throw()
 {
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&kCacheLock);
     if (abEnable)
         uiForceEnableInputUserEventsFlags |= auiUserEventFlags;
     else
@@ -571,14 +571,14 @@ struct LockGuard {
 
 struct BSInputEnableManager {
     uint8_t unk00[0x110];
-    BSSpinLock lock;
+    BSSpinLock kCacheLock;
     uint8_t unk118[0xc];
     uint32_t uiForceOtherInputEventsFlags;
     void ForceOtherEventEnabled(uint32_t mask, bool set);
 };
 
 void BSInputEnableManager::ForceOtherEventEnabled(uint32_t auiOtherEventFlags, bool abEnable) {
-    LockGuard guard(&lock);
+    LockGuard guard(&kCacheLock);
     if (abEnable) {
         uiForceOtherInputEventsFlags |= auiOtherEventFlags;
     } else {
@@ -603,14 +603,14 @@ struct LockGuard {
 
 struct BSInputEnableManager {
     uint8_t unk00[0x110];
-    BSSpinLock lock;
+    BSSpinLock kCacheLock;
     uint8_t unk118[0x8];
     uint64_t val120;
     void ClearForcedState();
 };
 
 void BSInputEnableManager::ClearForcedState() {
-    LockGuard guard(&lock);
+    LockGuard guard(&kCacheLock);
     val120 = 0;
 }
 }   // namespace ns_BSInputEnableManager_ClearForcedState
@@ -650,14 +650,14 @@ public:
     void BSInputEnableManager_StartSaveLoad() throw();
 
     char pad00[0x128];
-    BSSpinLock lock;                // 0x128
+    BSSpinLock kLayerLock;                // 0x128
     char pad130[0x178 - 0x130];
     bool IsCurrentlyInSaveLoad;                      // 0x178
 };
 
 void BSInputEnableManager::BSInputEnableManager_StartSaveLoad() throw()
 {
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&kLayerLock);
     IsCurrentlyInSaveLoad = true;
 }
 }   // namespace ns_BSInputEnableManager_StartSaveLoad
@@ -678,14 +678,14 @@ struct LockGuard {
 
 struct BSInputEnableManager {
     uint8_t unk00[0x128];
-    BSSpinLock lock;
+    BSSpinLock kLayerLock;
     uint8_t unk130[0x48];
     uint8_t IsCurrentlyInSaveLoad;
     void EndSaveLoad();
 };
 
 void BSInputEnableManager::EndSaveLoad() {
-    LockGuard guard(&lock);
+    LockGuard guard(&kLayerLock);
     IsCurrentlyInSaveLoad = 0;
 }
 }   // namespace ns_BSInputEnableManager_EndSaveLoad
@@ -736,19 +736,19 @@ void BSInputEnableManager_OtherEventFlagsToStrings(unsigned __int64 auiUserEvent
 
 // @f4 0x141b21e00  bsdevices/BSInputEnableManager.cpp:593
 namespace ns_BSInputEnableManager_UserEventEnabled_2 {
-struct QueueLock
+struct BSSpinLock
 {
-    long owner;
-    long count;
+    long OwningThread;
+    long uiLockCount;
 };
 
-void BSSpinLock_Lock(QueueLock* lock, uint32_t spinCount);
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 
 struct QueueGuard
 {
-    QueueLock* lock;
+    BSSpinLock* lock;
 
-    void Enter(QueueLock* queueLock)
+    void Enter(BSSpinLock* queueLock)
     {
         lock = queueLock;
         BSSpinLock_Lock(lock, 0);
@@ -758,17 +758,17 @@ struct QueueGuard
     {
         if (lock)
         {
-            long current = lock->count;
+            long current = lock->uiLockCount;
             long remaining = current - 1;
             if (!remaining)
             {
-                lock->owner = remaining;
+                lock->OwningThread = remaining;
                 _mm_mfence();
-                _InterlockedCompareExchange(&lock->count, remaining, current);
+                _InterlockedCompareExchange(&lock->uiLockCount, remaining, current);
             }
             else
             {
-                _InterlockedDecrement(&lock->count);
+                _InterlockedDecrement(&lock->uiLockCount);
             }
         }
     }
@@ -782,7 +782,7 @@ struct FlagEntry
 
 struct FlagTable
 {
-    QueueLock lock;
+    BSSpinLock lock;
     FlagEntry* entries;
     uint32_t capacity;
     uint32_t allocatorState;
@@ -837,10 +837,10 @@ class BSInputEnableManager;
 // The original passes a lambda capturing these by reference; the same captures as a named functor.
 struct EnableUserEventFunctor
 {
-    unsigned int* puiLayer;
-    BSInputEnableManager* pManager;
-    unsigned int* puiUserEventFlags;
-    bool* pbEnable;
+    unsigned int* auiLayer;
+    BSInputEnableManager* __this;
+    unsigned int* auiUserEventFlags;
+    bool* abEnable;
 };
 
 class BSInputEnableManager
@@ -890,17 +890,17 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-struct Entry
+struct BSInputEnableManager_EnableLayer
 {
-    uint32_t key;
-    uint32_t flags;
+    uint32_t uiInputUserEvents;
+    uint32_t uiOtherInputEvents;
 };
 
 struct BSInputEnableManager
 {
     char pad00[0x128];
-    BSSpinLock lock;            // 0x128
-    Entry* entries;   // 0x130
+    BSSpinLock kLayerLock;            // 0x128
+    BSInputEnableManager_EnableLayer* kLayers_pBuffer;   // 0x130
     uint32_t kLayers_iAllocSize;          // 0x138
     uint32_t pad13c;
     uint32_t kLayers_iSize;             // 0x140
@@ -911,9 +911,9 @@ struct BSInputEnableManager
 bool BSInputEnableManager::BSInputEnableManager_OtherEventEnabled_2(uint32_t auiLayer, uint32_t auiOtherEventFlags)
 {
     bool result = false;
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&kLayerLock);
     if (auiLayer < kLayers_iSize)
-        result = (entries[auiLayer].flags & auiOtherEventFlags) == auiOtherEventFlags;
+        result = (kLayers_pBuffer[auiLayer].uiOtherInputEvents & auiOtherEventFlags) == auiOtherEventFlags;
     return result;
 }
 }   // namespace ns_BSInputEnableManager_OtherEventEnabled_2
@@ -944,8 +944,8 @@ struct BSInputEnableManager;
 
 struct WalkFunctor
 {
-	uint32_t* value;               // 00
-	BSInputEnableManager* target;  // 08
+	uint32_t* auiLayer;               // 00
+	BSInputEnableManager* __this;  // 08
 };
 
 struct BSInputEnableManager
@@ -961,8 +961,8 @@ void BSInputEnableManager::BSInputEnableManager_ResetLayer(uint32_t auiLayer)
 	int32_t saved = etMemContextS;
 	etMemContextS = 86;
 	WalkFunctor functor;
-	functor.value = &auiLayer;
-	functor.target = this;
+	functor.auiLayer = &auiLayer;
+	functor.__this = this;
 	BSInputEnableManager_NotifyLayerChanged_lambda_43246aca(&functor, UserEvents::SENDER_NONE);
 	etMemContextS = saved;
 }
@@ -982,7 +982,7 @@ extern "C" void BSFixedString_operator_assign(BSFixedString* dest, BSFixedString
 
 struct BSInputEnableManager {
     uint8_t unk000[0x128];
-    BSSpinLock lock;
+    BSSpinLock kLayerLock;
     uint8_t unk130[0x30];
     BSFixedString* kDebugNames_pBuffer;
     uint8_t unk168[0x08];
@@ -1004,7 +1004,7 @@ void BSInputEnableManager::GetLayerDebugName(uint32_t auiLayerID, BSFixedString&
 
     BSFixedString_operator_assign(&arsDebugName, &BSFixedString_QEmptyString_empty);
 
-    BSSpinLock* lock = &this->lock;
+    BSSpinLock* lock = &this->kLayerLock;
     lock->Lock();
 
     if (auiLayerID < kDebugNames_iSize)
@@ -1158,10 +1158,10 @@ struct MaskPair
 	}
 };
 
-struct MaskEntry
+struct BSInputEnableLayer
 {
-	uint32_t unk00;  // 00
-	uint32_t count;  // 04
+	uint32_t uiLayerID;  // 00
+	uint32_t uiRefCount;  // 04
 };
 
 struct BSInputEnableManager
@@ -1210,7 +1210,7 @@ struct BSInputEnableManager
 	uint64_t unk138;        // 138
 	uint32_t kLayers_iSize;    // 140
 	uint32_t unk144;        // 144
-	MaskEntry** entries;    // 148
+	BSInputEnableLayer** kLayerWrappers_pBuffer;    // 148
 };
 
 void BSInputEnableManager::BSInputEnableManager_UpdateCachedResults()
@@ -1218,7 +1218,7 @@ void BSInputEnableManager::BSInputEnableManager_UpdateCachedResults()
 	combined.low = 0xFFFFFFFF;
 	combined.high = 0xFFFFFFFF;
 	for (uint32_t i = 0; i < kLayers_iSize; ++i) {
-		if (entries[i]->count > 1) {
+		if (kLayerWrappers_pBuffer[i]->uiRefCount > 1) {
 			combined &= kLayers_pBuffer[i];
 		}
 	}
@@ -1237,16 +1237,16 @@ struct OutputMethods {
 struct BinaryOutput {
     OutputMethods* methods;
     void* source;
-    StreamBuffer* buffer;
-    bool buffered;
+    StreamBuffer* upStreamBuffer;
+    bool UseStreamBuffer;
 
     template <class T>
     int put(T& value) {
         int error;
-        if (buffered && buffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             error = BSStorage_PrepareStreamBuffer(this, sizeof(T));
             if (!error) {
-                StreamBuffer* active = buffer;
+                StreamBuffer* active = upStreamBuffer;
                 *reinterpret_cast<T*>(active->cursor) = value;
                 active->cursor += sizeof(T);
             }
@@ -1258,17 +1258,17 @@ struct BinaryOutput {
 };
 
 struct Pair {
-    unsigned first;
-    unsigned second;
+    unsigned uiInputUserEvents;
+    unsigned uiOtherInputEvents;
 };
 
 bool BSInputEnableManager_EnableLayer_Save(const Pair* pair, BinaryOutput* arkSaveBuffer) {
     {
-        unsigned first = pair->first;
+        unsigned first = pair->uiInputUserEvents;
         if (arkSaveBuffer->put(first)) goto failed;
     }
     {
-        unsigned second = pair->second;
+        unsigned second = pair->uiOtherInputEvents;
         if (arkSaveBuffer->put(second)) goto failed;
     }
     return true;
@@ -1321,14 +1321,14 @@ void BSInputEnableManager_LayerFreed(void* table, unsigned int id);
 
 struct BSInputEnableLayer {
     unsigned int uiLayerID;          // 00
-    volatile long refCount;   // 04
+    volatile long uiRefCount;   // 04
     long DecRef();
 };
 
 // src: reasoned; drops a reference and tells the global table (BSInputEnableManager_LayerFreed) when only its own reference remains. Name unknown.
 long BSInputEnableLayer::DecRef()
 {
-    long count = _InterlockedDecrement(&refCount);
+    long count = _InterlockedDecrement(&uiRefCount);
     if (count == 1) {
         BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, uiLayerID);
     }
@@ -1354,11 +1354,11 @@ struct Inner {
 };
 
 struct Holder {
-    Inner* inner;
+    Inner* asDebugName;
 };
 
 void BSInputEnableManager_lambda_51898d9d_operator_call(Holder* self, void* out) {
-    const char* text = self->inner->text;
+    const char* text = self->asDebugName->text;
     if (text) {
         BSFixedString_operator_shl(out, text);
         return;
@@ -1376,28 +1376,28 @@ void BSInputEnableManager_lambda_51898d9d_operator_call(Holder* self, void* out)
 
 // @f4 0x141b22530  bsdevices/BSInputEnableManager.cpp:165
 namespace ns_BSInputEnableManager_lambda_0f518b3e_operator_call {
-struct Ref { char pad000[0x04]; long m_refCount; };
-struct Holder { Ref* m_p0; };
-struct Self { Holder* m_p0; };
-extern "C" void BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(Ref* aOld, Holder* aHolder);
+struct Ref { char pad000[0x04]; long uiRefCount; };
+struct BSTSmartPointer_BSInputEnableLayer { Ref* pPtr; };
+struct Self { BSTSmartPointer_BSInputEnableLayer* arpNewLayer; };
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(Ref* aOld, BSTSmartPointer_BSInputEnableLayer* aHolder);
 
 bool BSInputEnableManager_lambda_0f518b3e_operator_call(Self* self, Ref** akCurLayer)
 {
     Ref* n = *akCurLayer;
-    if ((unsigned long)n->m_refCount <= 1)
+    if ((unsigned long)n->uiRefCount <= 1)
     {
-        Holder* h = self->m_p0;
-        Ref* old = h->m_p0;
+        BSTSmartPointer_BSInputEnableLayer* h = self->arpNewLayer;
+        Ref* old = h->pPtr;
         if (n != old)
         {
             Ref* p = *akCurLayer;
             if (p != NULL)
-                _InterlockedIncrement(&p->m_refCount);
-            h->m_p0 = p;
+                _InterlockedIncrement(&p->uiRefCount);
+            h->pPtr = p;
             BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(old, h);
         }
     }
-    return self->m_p0->m_p0 == NULL;
+    return self->arpNewLayer->pPtr == NULL;
 }
 }   // namespace ns_BSInputEnableManager_lambda_0f518b3e_operator_call
 
@@ -1405,16 +1405,16 @@ bool BSInputEnableManager_lambda_0f518b3e_operator_call(Self* self, Ref** akCurL
 namespace ns_BSInputEnableManager_lambda_614d467d_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct BSInputEnableManager;
 struct Object4;
-struct Object5;
+struct BSTSmartPointer_BSInputEnableLayer;
 struct Object6;
 
 struct Object
 {
-    Object2* m0;
-    Object3* m8;
-    Object5* m10;
+    Object2* auiLayerID;
+    BSInputEnableManager* __this;
+    BSTSmartPointer_BSInputEnableLayer* arpNewLayer;
 };
 
 struct Object2
@@ -1422,12 +1422,12 @@ struct Object2
     unsigned int m0;
 };
 
-struct Object3
+struct BSInputEnableManager
 {
     uint8_t pad0[0x148];
-    void* m148;
+    void* kLayerWrappers_pBuffer;
     uint8_t pad150[0x8];
-    unsigned int m158;
+    unsigned int kLayerWrappers_iSize;
 };
 
 struct Object4
@@ -1435,9 +1435,9 @@ struct Object4
     Object6* m0;
 };
 
-struct Object5
+struct BSTSmartPointer_BSInputEnableLayer
 {
-    void* m0;
+    void* pPtr;
 };
 
 struct Object6
@@ -1451,29 +1451,29 @@ void* BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(void*, void*, 
 
 bool BSInputEnableManager_lambda_614d467d_operator_call(Object* apArg1)
 {
-    if (apArg1->m0->m0 < apArg1->m8->m158)
+    if (apArg1->auiLayerID->m0 < apArg1->__this->kLayerWrappers_iSize)
     {
-        Object4* sub = (Object4*)((uint8_t*)apArg1->m8->m148 + ((unsigned __int64)(unsigned int)apArg1->m0->m0) * 8);
+        Object4* sub = (Object4*)((uint8_t*)apArg1->__this->kLayerWrappers_pBuffer + ((unsigned __int64)(unsigned int)apArg1->auiLayerID->m0) * 8);
         bool value11 = (sub->m0->m4 <= 1);
-        if (sub->m0 != apArg1->m10->m0)
+        if (sub->m0 != apArg1->arpNewLayer->pPtr)
         {
             bool value6 = (sub->m0->m4 <= 1);
             void* value7 = sub->m0;
-            Object5* value8 = apArg1->m10;
-            void* value9 = apArg1->m10->m0;
+            BSTSmartPointer_BSInputEnableLayer* value8 = apArg1->arpNewLayer;
+            void* value9 = apArg1->arpNewLayer->pPtr;
             if (sub->m0 != 0)
             {
                 void* value2 = sub->m0;
-                void* value3 = apArg1->m10;
-                void* value4 = apArg1->m10->m0;
+                void* value3 = apArg1->arpNewLayer;
+                void* value4 = apArg1->arpNewLayer->pPtr;
                 bool value5 = (sub->m0->m4 <= 1);
                 _InterlockedIncrement((long*)&sub->m0->m4);
                 value6 = value5;
                 value7 = value2;
-                value8 = (Object5*)value3;
+                value8 = (BSTSmartPointer_BSInputEnableLayer*)value3;
                 value9 = value4;
             }
-            value8->m0 = value7;
+            value8->pPtr = value7;
             BSTSmartPointerIntrusiveRefCount_BSInputEnableLayer_Release(value9, value8, sub);
             value11 = value6;
         }
@@ -1489,24 +1489,24 @@ extern "C" void* BSFixedString_QEmptyString();
 extern "C" void BSFixedString_operator_assign(void* a, void* b);
 
 struct Cls {
-    uint8_t* unk00;
-    uint32_t* unk08;
-    uint8_t* unk10;
+    uint8_t* blayerFreed;
+    uint32_t* auiLayer;
+    uint8_t* __this;
 };
 
 extern "C" uint8_t BSInputEnableManager_lambda_6bafdd82_operator_call(Cls* self)
 {
-    uint8_t* p10 = self->unk10;
-    uint32_t* p08 = self->unk08;
+    uint8_t* p10 = self->__this;
+    uint32_t* p08 = self->auiLayer;
     uint32_t eax = *reinterpret_cast<uint32_t*>(p10 + 0x140);
-    *self->unk00 = (*p08 < eax) ? 1 : 0;
-    if (*self->unk00 != 0) {
-        uint32_t edx = *self->unk08;
-        uint8_t* rax = self->unk10;
+    *self->blayerFreed = (*p08 < eax) ? 1 : 0;
+    if (*self->blayerFreed != 0) {
+        uint32_t edx = *self->auiLayer;
+        uint8_t* rax = self->__this;
         uint64_t* rcx = *reinterpret_cast<uint64_t**>(rax + 0x130);
         rcx[edx] = 0xffffffffffffffffULL;
-        uint32_t* rax2 = self->unk08;
-        uint8_t* rdx2 = self->unk10;
+        uint32_t* rax2 = self->auiLayer;
+        uint8_t* rdx2 = self->__this;
         uint32_t ecx = *rax2;
         if (ecx < *reinterpret_cast<uint32_t*>(rdx2 + 0x170)) {
             uint8_t* rax3 = *reinterpret_cast<uint8_t**>(rdx2 + 0x160);
@@ -1515,7 +1515,7 @@ extern "C" uint8_t BSInputEnableManager_lambda_6bafdd82_operator_call(Cls* self)
             BSFixedString_operator_assign(rbx, r);
         }
     }
-    return *self->unk00;
+    return *self->blayerFreed;
 }
 }   // namespace ns_BSInputEnableManager_lambda_6bafdd82_operator_call
 
@@ -1551,7 +1551,7 @@ extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 extern "C" void BSFixedString_dtor(void* self);
 
 struct LocalBSFixedString {
-    void* data;
+    void* pData;
 };
 
 extern "C" void ConvertFlagsToStrings_lambda_20b52263(uint32_t auiFlags, uint8_t abFlagsAreForceEnable, void* akConversionFunction, void* arsFlagsAsStrings)
@@ -1601,17 +1601,17 @@ int32_t Find_InputEnableLayerDestroyedEvent_ArrayEqualFunctor(BSTPointerArray* a
 
 // @f4 0x141b22c60  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_InputEnableLayerDestroyedEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_InputEnableLayerDestroyedEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_InputEnableLayerDestroyedEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_InputEnableLayerDestroyedEvent(BSTArray_BSTEventSink_InputEnableLayerDestroyedEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1639,17 +1639,17 @@ int32_t Find_OtherEventEnabledEvent_ArrayEqualFunctor(BSTPointerArray* arArray, 
 
 // @f4 0x141b22d00  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_OtherEventEnabledEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_OtherEventEnabledEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_OtherEventEnabledEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_OtherEventEnabledEvent(BSTArray_BSTEventSink_OtherEventEnabledEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1677,17 +1677,17 @@ int32_t Find_UserEventEnabledEvent_ArrayEqualFunctor(BSTPointerArray* arArray, v
 
 // @f4 0x141b22da0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_UserEventEnabledEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_UserEventEnabledEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_UserEventEnabledEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_UserEventEnabledEvent(BSTArray_BSTEventSink_UserEventEnabledEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1851,13 +1851,13 @@ bool IsInArray(BSTEventSinkUserEventEnabledEventPtrArray& arArray, BSTEventSinkU
 // @f4 0x141b23190  bsdevices/BSInputEnableManager.cpp:213
 namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_43246aca {
 struct BSSpinLock {
-    volatile uint32_t owningThread;
-    volatile long lockCount;
+    volatile uint32_t OwningThread;
+    volatile long uiLockCount;
 };
 
 struct LayerEntry {
-    uint32_t userFlags;
-    uint32_t otherFlags;
+    uint32_t uiInputUserEvents;
+    uint32_t uiOtherInputEvents;
 };
 
 struct EventData {
@@ -1871,19 +1871,19 @@ struct BSInputEnableManager {
     uint8_t pad00[0x08];
     uint8_t userSource[0x58];
     uint8_t otherSource[0xb0];
-    BSSpinLock cacheLock;
-    uint32_t cachedUser;
-    uint32_t cachedOther;
+    BSSpinLock kCacheLock;
+    uint32_t uiCachedInputUserEventsFlags;
+    uint32_t uiCachedOtherInputEventsFlags;
     uint8_t pad120[0x08];
-    BSSpinLock layerLock;
-    LayerEntry* layers;
+    BSSpinLock kLayerLock;
+    LayerEntry* kLayers_pBuffer;
     uint8_t pad138[0x08];
-    uint32_t layerCount;
+    uint32_t kLayers_iSize;
 };
 
 struct LayerCtx {
-    const uint32_t* index;
-    BSInputEnableManager* mgr;
+    const uint32_t* auiLayer;
+    BSInputEnableManager* __this;
 };
 
 extern "C" {
@@ -1900,24 +1900,24 @@ struct SpinLockGuard {
     }
     __forceinline ~SpinLockGuard() {
         if (lock) {
-            long cur = lock->lockCount;
+            long cur = lock->uiLockCount;
             if (cur - 1 == 0) {
-                lock->owningThread = 0;
+                lock->OwningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange(&lock->lockCount, 0, cur);
+                _InterlockedCompareExchange(&lock->uiLockCount, 0, cur);
             } else {
-                _InterlockedDecrement(&lock->lockCount);
+                _InterlockedDecrement(&lock->uiLockCount);
             }
         }
     }
 };
 
 static __forceinline bool ApplyLayerOp(const LayerCtx* ctx) {
-    uint32_t idx = *ctx->index;
-    BSInputEnableManager* mgr = ctx->mgr;
-    bool ok = (idx < mgr->layerCount);
+    uint32_t idx = *ctx->auiLayer;
+    BSInputEnableManager* mgr = ctx->__this;
+    bool ok = (idx < mgr->kLayers_iSize);
     if (ok) {
-        *reinterpret_cast<uint64_t*>(&mgr->layers[idx]) = 0xffffffffffffffffULL;
+        *reinterpret_cast<uint64_t*>(&mgr->kLayers_pBuffer[idx]) = 0xffffffffffffffffULL;
     }
     return ok;
 }
@@ -1930,14 +1930,14 @@ void ResetInputLayerFlags(BSInputEnableManager* self, const LayerCtx* akFunctor,
     uint32_t oldOther = 0;
     uint32_t newOther = 0;
     {
-        SpinLockGuard g1(self->layerLock);
+        SpinLockGuard g1(self->kLayerLock);
         if (ApplyLayerOp(akFunctor)) {
-            SpinLockGuard g2(self->cacheLock);
-            oldUser = self->cachedUser;
-            oldOther = self->cachedOther;
+            SpinLockGuard g2(self->kCacheLock);
+            oldUser = self->uiCachedInputUserEventsFlags;
+            oldOther = self->uiCachedOtherInputEventsFlags;
             BSInputEnableManager_UpdateCachedResults(self);
-            newUser = self->cachedUser;
-            newOther = self->cachedOther;
+            newUser = self->uiCachedInputUserEventsFlags;
+            newOther = self->uiCachedOtherInputEventsFlags;
         }
     }
     if (oldUser != newUser) {
@@ -1952,13 +1952,13 @@ void ResetInputLayerFlags(BSInputEnableManager* self, const LayerCtx* akFunctor,
 // @f4 0x141b232e0  bsdevices/BSInputEnableManager.cpp:213
 namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_449cd4b7 {
 struct BSSpinLock {
-    volatile uint32_t owningThread;
-    volatile long lockCount;
+    volatile uint32_t OwningThread;
+    volatile long uiLockCount;
 };
 
-struct LayerEntry {
-    uint32_t userFlags;
-    uint32_t otherFlags;
+struct BSInputEnableManager_EnableLayer {
+    uint32_t uiInputUserEvents;
+    uint32_t uiOtherInputEvents;
 };
 
 struct EventData {
@@ -1972,21 +1972,21 @@ struct BSInputEnableManager {
     uint8_t pad00[0x08];
     uint8_t userSource[0x58];
     uint8_t otherSource[0xb0];
-    BSSpinLock cacheLock;
-    uint32_t cachedUser;
-    uint32_t cachedOther;
+    BSSpinLock kCacheLock;
+    uint32_t uiCachedInputUserEventsFlags;
+    uint32_t uiCachedOtherInputEventsFlags;
     uint8_t pad120[0x08];
-    BSSpinLock layerLock;
-    LayerEntry* layers;
+    BSSpinLock kLayerLock;
+    BSInputEnableManager_EnableLayer* kLayers_pBuffer;
     uint8_t pad138[0x08];
-    uint32_t layerCount;
+    uint32_t kLayers_iSize;
 };
 
 struct LayerCtx {
-    const uint32_t* index;
-    BSInputEnableManager* mgr;
-    const uint32_t* mask;
-    const bool* enable;
+    const uint32_t* auiLayer;
+    BSInputEnableManager* __this;
+    const uint32_t* auiUserEventFlags;
+    const bool* abEnable;
 };
 
 extern "C" {
@@ -2003,29 +2003,29 @@ struct SpinLockGuard {
     }
     __forceinline ~SpinLockGuard() {
         if (lock) {
-            long cur = lock->lockCount;
+            long cur = lock->uiLockCount;
             if (cur - 1 == 0) {
-                lock->owningThread = 0;
+                lock->OwningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange(&lock->lockCount, 0, cur);
+                _InterlockedCompareExchange(&lock->uiLockCount, 0, cur);
             } else {
-                _InterlockedDecrement(&lock->lockCount);
+                _InterlockedDecrement(&lock->uiLockCount);
             }
         }
     }
 };
 
 static __forceinline bool ApplyLayerOp(const LayerCtx* ctx) {
-    uint32_t idx = *ctx->index;
-    BSInputEnableManager* mgr = ctx->mgr;
-    bool ok = (idx < mgr->layerCount);
+    uint32_t idx = *ctx->auiLayer;
+    BSInputEnableManager* mgr = ctx->__this;
+    bool ok = (idx < mgr->kLayers_iSize);
     if (ok) {
-        uint32_t mask = *ctx->mask;
-        LayerEntry* entry = &mgr->layers[idx];
-        if (*ctx->enable) {
-            entry->userFlags |= mask;
+        uint32_t mask = *ctx->auiUserEventFlags;
+        BSInputEnableManager_EnableLayer* entry = &mgr->kLayers_pBuffer[idx];
+        if (*ctx->abEnable) {
+            entry->uiInputUserEvents |= mask;
         } else {
-            entry->userFlags &= ~mask;
+            entry->uiInputUserEvents &= ~mask;
         }
     }
     return ok;
@@ -2039,14 +2039,14 @@ void UpdateInputLayerUserFlags(BSInputEnableManager* self, const LayerCtx* akFun
     uint32_t oldOther = 0;
     uint32_t newOther = 0;
     {
-        SpinLockGuard g1(self->layerLock);
+        SpinLockGuard g1(self->kLayerLock);
         if (ApplyLayerOp(akFunctor)) {
-            SpinLockGuard g2(self->cacheLock);
-            oldUser = self->cachedUser;
-            oldOther = self->cachedOther;
+            SpinLockGuard g2(self->kCacheLock);
+            oldUser = self->uiCachedInputUserEventsFlags;
+            oldOther = self->uiCachedOtherInputEventsFlags;
             BSInputEnableManager_UpdateCachedResults(self);
-            newUser = self->cachedUser;
-            newOther = self->cachedOther;
+            newUser = self->uiCachedInputUserEventsFlags;
+            newOther = self->uiCachedOtherInputEventsFlags;
         }
     }
     if (oldUser != newUser) {
@@ -2061,13 +2061,13 @@ void UpdateInputLayerUserFlags(BSInputEnableManager* self, const LayerCtx* akFun
 // @f4 0x141b236e0  bsdevices/BSInputEnableManager.cpp:213
 namespace ns_BSInputEnableManager_NotifyLayerChanged_lambda_b89fe127 {
 struct BSSpinLock {
-    volatile uint32_t owningThread;
-    volatile long lockCount;
+    volatile uint32_t OwningThread;
+    volatile long uiLockCount;
 };
 
-struct LayerEntry {
-    uint32_t userFlags;
-    uint32_t otherFlags;
+struct BSInputEnableManager_EnableLayer {
+    uint32_t uiInputUserEvents;
+    uint32_t uiOtherInputEvents;
 };
 
 struct EventData {
@@ -2081,21 +2081,21 @@ struct BSInputEnableManager {
     uint8_t pad00[0x08];
     uint8_t userSource[0x58];
     uint8_t otherSource[0xb0];
-    BSSpinLock cacheLock;
-    uint32_t cachedUser;
-    uint32_t cachedOther;
+    BSSpinLock kCacheLock;
+    uint32_t uiCachedInputUserEventsFlags;
+    uint32_t uiCachedOtherInputEventsFlags;
     uint8_t pad120[0x08];
-    BSSpinLock layerLock;
-    LayerEntry* layers;
+    BSSpinLock kLayerLock;
+    BSInputEnableManager_EnableLayer* kLayers_pBuffer;
     uint8_t pad138[0x08];
-    uint32_t layerCount;
+    uint32_t kLayers_iSize;
 };
 
 struct LayerCtx {
-    const uint32_t* index;
-    BSInputEnableManager* mgr;
-    const uint32_t* mask;
-    const bool* enable;
+    const uint32_t* auiLayer;
+    BSInputEnableManager* __this;
+    const uint32_t* auiOtherEventFlags;
+    const bool* abEnable;
 };
 
 extern "C" {
@@ -2112,29 +2112,29 @@ struct SpinLockGuard {
     }
     __forceinline ~SpinLockGuard() {
         if (lock) {
-            long cur = lock->lockCount;
+            long cur = lock->uiLockCount;
             if (cur - 1 == 0) {
-                lock->owningThread = 0;
+                lock->OwningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange(&lock->lockCount, 0, cur);
+                _InterlockedCompareExchange(&lock->uiLockCount, 0, cur);
             } else {
-                _InterlockedDecrement(&lock->lockCount);
+                _InterlockedDecrement(&lock->uiLockCount);
             }
         }
     }
 };
 
 static __forceinline bool ApplyLayerOp(const LayerCtx* ctx) {
-    uint32_t idx = *ctx->index;
-    BSInputEnableManager* mgr = ctx->mgr;
-    bool ok = (idx < mgr->layerCount);
+    uint32_t idx = *ctx->auiLayer;
+    BSInputEnableManager* mgr = ctx->__this;
+    bool ok = (idx < mgr->kLayers_iSize);
     if (ok) {
-        uint32_t mask = *ctx->mask;
-        LayerEntry* entry = &mgr->layers[idx];
-        if (*ctx->enable) {
-            entry->otherFlags |= mask;
+        uint32_t mask = *ctx->auiOtherEventFlags;
+        BSInputEnableManager_EnableLayer* entry = &mgr->kLayers_pBuffer[idx];
+        if (*ctx->abEnable) {
+            entry->uiOtherInputEvents |= mask;
         } else {
-            entry->otherFlags &= ~mask;
+            entry->uiOtherInputEvents &= ~mask;
         }
     }
     return ok;
@@ -2148,14 +2148,14 @@ void UpdateInputLayerOtherFlags(BSInputEnableManager* self, const LayerCtx* akFu
     uint32_t oldOther = 0;
     uint32_t newOther = 0;
     {
-        SpinLockGuard g1(self->layerLock);
+        SpinLockGuard g1(self->kLayerLock);
         if (ApplyLayerOp(akFunctor)) {
-            SpinLockGuard g2(self->cacheLock);
-            oldUser = self->cachedUser;
-            oldOther = self->cachedOther;
+            SpinLockGuard g2(self->kCacheLock);
+            oldUser = self->uiCachedInputUserEventsFlags;
+            oldOther = self->uiCachedOtherInputEventsFlags;
             BSInputEnableManager_UpdateCachedResults(self);
-            newUser = self->cachedUser;
-            newOther = self->cachedOther;
+            newUser = self->uiCachedInputUserEventsFlags;
+            newOther = self->uiCachedOtherInputEventsFlags;
         }
     }
     if (oldUser != newUser) {
@@ -2299,18 +2299,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141B23A20 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_InputEnableLayerDestroyedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141B23A20();
+    BSTEventSource_InputEnableLayerDestroyedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141B23A20::LockedLists141B23A20() : flag(false)
+BSTEventSource_InputEnableLayerDestroyedEvent::BSTEventSource_InputEnableLayerDestroyedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_InputEnableLayerDestroyedEvent_ctor
@@ -2342,18 +2342,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141B23A90 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_OtherEventEnabledEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141B23A90();
+    BSTEventSource_OtherEventEnabledEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141B23A90::LockedLists141B23A90() : flag(false)
+BSTEventSource_OtherEventEnabledEvent::BSTEventSource_OtherEventEnabledEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_OtherEventEnabledEvent_ctor
@@ -2385,18 +2385,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141B23B00 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_UserEventEnabledEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141B23B00();
+    BSTEventSource_UserEventEnabledEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141B23B00::LockedLists141B23B00() : flag(false)
+BSTEventSource_UserEventEnabledEvent::BSTEventSource_UserEventEnabledEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_UserEventEnabledEvent_ctor
@@ -2405,20 +2405,20 @@ LockedLists141B23B00::LockedLists141B23B00() : flag(false)
 namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor {
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-struct BSFixedString {
-    uint32_t unk00;
+struct BSInputEnableManager_ActiveDisableLayerInfo {
+    uint32_t uiLayerID;
     uint32_t pad04;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    void* sDebugName;
+    uint32_t uiUserEventFlags;
+    uint32_t uiOtherEventFlags;
 };
 
-extern "C" BSFixedString* BSInputEnableManager_ActiveDisableLayerInfo_ctor(BSFixedString* self, const BSFixedString* other)
+extern "C" BSInputEnableManager_ActiveDisableLayerInfo* BSInputEnableManager_ActiveDisableLayerInfo_ctor(BSInputEnableManager_ActiveDisableLayerInfo* self, const BSInputEnableManager_ActiveDisableLayerInfo* other)
 {
-    self->unk00 = other->unk00;
-    BSFixedString_ctor_2(&self->unk08, &other->unk08);
-    self->unk10 = other->unk10;
-    self->unk14 = other->unk14;
+    self->uiLayerID = other->uiLayerID;
+    BSFixedString_ctor_2(&self->sDebugName, &other->sDebugName);
+    self->uiUserEventFlags = other->uiUserEventFlags;
+    self->uiOtherEventFlags = other->uiOtherEventFlags;
     return self;
 }
 }   // namespace ns_BSInputEnableManager_ActiveDisableLayerInfo_ctor
@@ -2461,7 +2461,7 @@ struct RootObject {
 };
 
 struct FixedStringData {
-    void* unk00;
+    void* pData;
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -2583,9 +2583,9 @@ namespace ns_BSTObjectArena_Add_BSInputEnableManager {
 extern "C" void* BSTObjectArena_Reserve_BSInputEnableManager(void* self);
 extern "C" void BSFixedString_ctor_2(void* dst, void* src);
 
-struct Cls {
+struct BSTObjectArena {
     uint8_t unk00[0x38];
-    uint32_t count;
+    uint32_t Size;
 };
 
 struct ActiveDisableLayerInfo {
@@ -2596,7 +2596,7 @@ struct ActiveDisableLayerInfo {
     uint32_t uiOtherEventFlags;
 };
 
-extern "C" uint32_t BSTObjectArena_Add_BSInputEnableManager(Cls* self, ActiveDisableLayerInfo* amValue)
+extern "C" uint32_t BSTObjectArena_Add_BSInputEnableManager(BSTObjectArena* self, ActiveDisableLayerInfo* amValue)
 {
     ActiveDisableLayerInfo* node = static_cast<ActiveDisableLayerInfo*>(BSTObjectArena_Reserve_BSInputEnableManager(self));
     if (node != nullptr) {
@@ -2605,7 +2605,7 @@ extern "C" uint32_t BSTObjectArena_Add_BSInputEnableManager(Cls* self, ActiveDis
         node->uiUserEventFlags = amValue->uiUserEventFlags;
         node->uiOtherEventFlags = amValue->uiOtherEventFlags;
     }
-    return self->count - 1;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_BSInputEnableManager
 
@@ -2708,30 +2708,30 @@ namespace ns_BSTArray_InitialSetup_BSInputEnableLayer {
 
 bool BSTArrayBase_InitialReserve(void* arrayBase, const void* functor, uint32_t reserveSize, uint32_t elemSize);
 
-struct SmartPtrArray
+struct BSTArray
 {
-    SmartPtr* data;
-    uint32_t capacity;
+    SmartPtr* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0C;
-    uint32_t size;
+    uint32_t iSize;
 
     bool BSTArray_InitialSetup_BSInputEnableLayer(uint32_t aiReserveSize, uint32_t aiInitialSize);
 };
 
-bool SmartPtrArray::BSTArray_InitialSetup_BSInputEnableLayer(uint32_t aiReserveSize, uint32_t aiInitialSize)
+bool BSTArray::BSTArray_InitialSetup_BSInputEnableLayer(uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     uint32_t reserveSize = (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize;
-    size = 0;
+    iSize = 0;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(this));
-    bool ok = BSTArrayBase_InitialReserve(&size, &functor, reserveSize, sizeof(SmartPtr));
+    bool ok = BSTArrayBase_InitialReserve(&iSize, &functor, reserveSize, sizeof(SmartPtr));
     if (ok && aiInitialSize != 0)
     {
-        SmartPtr* p = data;
+        SmartPtr* p = pBuffer;
         for (uint32_t i = 0; i < aiInitialSize; ++i)
         {
             new (p + i) SmartPtr();
         }
-        size = aiInitialSize;
+        iSize = aiInitialSize;
     }
     return ok;
 }
@@ -2754,28 +2754,28 @@ struct Elem {
     Elem() : val(0) {}
 };
 
-struct Arr {
-    Elem* pData;
-    uint32_t uiCapacity;
+struct BSTArray_BSInputEnableManager_EnableLayer {
+    Elem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
-    uint32_t uiSize;
+    uint32_t iSize;
 
     bool InitialSetup(uint32_t initCap, uint32_t initSize);
 };
 
-bool Arr::InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uiSize = 0;
+bool BSTArray_BSInputEnableManager_EnableLayer::InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize) {
+    iSize = 0;
     uint32_t allocCap = (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize;
     LocalFunc func;
     func.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     func.allocator = this;
-    bool ok = BSTArrayBase_InitialReserve(&uiSize, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), allocCap, sizeof(Elem));
+    bool ok = BSTArrayBase_InitialReserve(&iSize, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&func), allocCap, sizeof(Elem));
     if (ok && aiInitialSize) {
-        Elem* p = pData;
+        Elem* p = pBuffer;
         for (uint32_t i = 0; i < aiInitialSize; ++i) {
             ::new (&p[i]) Elem();
         }
-        uiSize = aiInitialSize;
+        iSize = aiInitialSize;
     }
     return ok;
 }
@@ -2915,59 +2915,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_InputEnableLayerDestroyedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_InputEnableLayerDestroyedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_InputEnableLayerDestroyedEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_InputEnableLayerDestroyedEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_InputEnableLayerDestroyedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_InputEnableLayerDestroyedEvent::BSTEventSource_InputEnableLayerDestroyedEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_InputEnableLayerDestroyedEvent_Notify
 
@@ -3057,59 +3057,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_OtherEventEnabledEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_OtherEventEnabledEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_OtherEventEnabledEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_OtherEventEnabledEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_OtherEventEnabledEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_OtherEventEnabledEvent::BSTEventSource_OtherEventEnabledEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_OtherEventEnabledEvent_Notify
 
@@ -3199,59 +3199,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_UserEventEnabledEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_UserEventEnabledEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_UserEventEnabledEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_UserEventEnabledEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_UserEventEnabledEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_UserEventEnabledEvent::BSTEventSource_UserEventEnabledEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_UserEventEnabledEvent_Notify
 
@@ -3299,29 +3299,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_InputEnableLayerDestroyedEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_InputEnableLayerDestroyedEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_InputEnableLayerDestroyedEvent_RegisterSink(BSTEventSource_InputEnableLayerDestroyedEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_InputEnableLayerDestroyedEvent_RegisterSink
 
@@ -3369,29 +3369,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_OtherEventEnabledEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_OtherEventEnabledEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_OtherEventEnabledEvent_RegisterSink(BSTEventSource_OtherEventEnabledEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_OtherEventEnabledEvent_RegisterSink
 
@@ -3454,11 +3454,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void RegisterSink(BSTEventSink* sink);
@@ -3469,24 +3469,24 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_UserEventEnabledEvent_RegisterSink
 
@@ -3544,51 +3544,51 @@ namespace ns_BSTObjectArena_Reserve_BSInputEnableManager {
 struct Arena;
 
 
-struct EntryBlock
+struct BSTObjectArena_Page
 {
-    QueueEntry entries[32];
-    EntryBlock* next;
+    QueueEntry cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct EntryPool
+struct BSTObjectArena
 {
-    Arena* arena;
-    EntryBlock* firstBlock;
-    EntryBlock** appendLink;
-    EntryBlock* currentBlock;
-    EntryBlock* freeBlocks;
-    QueueEntry* nextEntry;
-    QueueEntry* readCursor;
-    uint32_t entryCount;
+    Arena* pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    QueueEntry* pCurrAddPos;
+    QueueEntry* pCurrHeadPos;
+    uint32_t Size;
 };
 
-EntryBlock* BSTObjectArenaScrapAlloc_Allocate(EntryPool* pool, uint32_t size);
+BSTObjectArena_Page* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena* pool, uint32_t size);
 
-QueueEntry* BSTObjectArena_Reserve_BSInputEnableManager(EntryPool* pool)
+QueueEntry* BSTObjectArena_Reserve_BSInputEnableManager(BSTObjectArena* pool)
 {
-    if (!pool->currentBlock || pool->nextEntry == pool->currentBlock->entries + 32)
+    if (!pool->pCurr || pool->pCurrAddPos == pool->pCurr->cBuffer + 32)
     {
-        EntryBlock* block = pool->freeBlocks;
+        BSTObjectArena_Page* block = pool->pAvail;
         if (block)
-            pool->freeBlocks = block->next;
+            pool->pAvail = block->pNext;
         else
-            block = BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(EntryBlock));
+            block = BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(BSTObjectArena_Page));
 
         if (block)
         {
-            block->next = 0;
-            *pool->appendLink = block;
-            pool->appendLink = &block->next;
+            block->pNext = 0;
+            *pool->ppTail = block;
+            pool->ppTail = &block->pNext;
         }
 
-        pool->currentBlock = block;
-        pool->nextEntry = block ? block->entries : 0;
-        if (!pool->readCursor)
-            pool->readCursor = pool->nextEntry;
+        pool->pCurr = block;
+        pool->pCurrAddPos = block ? block->cBuffer : 0;
+        if (!pool->pCurrHeadPos)
+            pool->pCurrHeadPos = pool->pCurrAddPos;
     }
 
-    ++pool->entryCount;
-    return pool->nextEntry++;
+    ++pool->Size;
+    return pool->pCurrAddPos++;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSInputEnableManager
 
@@ -3606,20 +3606,20 @@ bool __fastcall BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, uint
 void __fastcall BSTArray_DestructItems_BSInputEnableLayer(void*, uint32_t, uint32_t);
 }
 
-struct RefObj {
-    uint32_t index;
-    volatile long refCount;
+struct BSInputEnableLayer {
+    uint32_t uiLayerID;
+    volatile long uiRefCount;
 };
 
-struct SmartPtr {
-    RefObj* ptr;
-    __forceinline SmartPtr() : ptr(0) {}
-    __forceinline ~SmartPtr() {
-        RefObj* p = ptr;
+struct BSTSmartPointer_BSInputEnableLayer {
+    BSInputEnableLayer* pPtr;
+    __forceinline BSTSmartPointer_BSInputEnableLayer() : pPtr(0) {}
+    __forceinline ~BSTSmartPointer_BSInputEnableLayer() {
+        BSInputEnableLayer* p = pPtr;
         if (p) {
-            long rc = _InterlockedDecrement(&p->refCount);
+            long rc = _InterlockedDecrement(&p->uiRefCount);
             if (rc == 1) {
-                BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, p->index);
+                BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, p->uiLayerID);
             } else if (rc == 0) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3631,20 +3631,20 @@ struct SmartPtr {
 };
 
 struct SmartPtrHeapAlloc {
-    SmartPtr* data;
+    BSTSmartPointer_BSInputEnableLayer* data;
     uint32_t capacity;
     uint32_t pad;
 };
 
-struct SmartPtrArray : public SmartPtrHeapAlloc {
-    uint32_t size;
+struct BSTArray : public SmartPtrHeapAlloc {
+    uint32_t iSize;
 
     __forceinline void ConstructItems(uint32_t start, uint32_t count) {
-        SmartPtr* p = &data[start];
+        BSTSmartPointer_BSInputEnableLayer* p = &data[start];
         if (count != 0) {
             size_t i = count;
             do {
-                new (p) SmartPtr();
+                new (p) BSTSmartPointer_BSInputEnableLayer();
                 ++p;
             } while (--i);
         }
@@ -3652,16 +3652,16 @@ struct SmartPtrArray : public SmartPtrHeapAlloc {
 
     __forceinline void Clear() {
         if (data) {
-            SmartPtr* p = data;
-            uint32_t count = size;
+            BSTSmartPointer_BSInputEnableLayer* p = data;
+            uint32_t count = iSize;
             if (count != 0) {
                 size_t i = count;
                 do {
-                    p->~SmartPtr();
+                    p->~BSTSmartPointer_BSInputEnableLayer();
                     ++p;
                 } while (--i);
             }
-            size = 0;
+            iSize = 0;
         }
     }
 
@@ -3669,28 +3669,28 @@ struct SmartPtrArray : public SmartPtrHeapAlloc {
     bool BSTArray_SetSize_BSInputEnableLayer(uint32_t newSize);
 };
 
-bool SmartPtrArray::BSTArray_SetSize_BSInputEnableLayer(uint32_t aiNewSize) {
+bool BSTArray::BSTArray_SetSize_BSInputEnableLayer(uint32_t aiNewSize) {
     bool bres = true;
     if (aiNewSize == 0) {
         Clear();
-    } else if (aiNewSize == size) {
+    } else if (aiNewSize == iSize) {
         bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(SmartPtr));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSTSmartPointer_BSInputEnableLayer));
         } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(SmartPtr));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, iSize, 0, 0, sizeof(BSTSmartPointer_BSInputEnableLayer));
         }
         if (bres) {
-            ConstructItems(size, aiNewSize - size);
+            ConstructItems(iSize, aiNewSize - iSize);
         }
-    } else if (aiNewSize < size) {
-        BSTArray_DestructItems_BSInputEnableLayer(this, aiNewSize, size - aiNewSize);
+    } else if (aiNewSize < iSize) {
+        BSTArray_DestructItems_BSInputEnableLayer(this, aiNewSize, iSize - aiNewSize);
     } else {
-        ConstructItems(size, aiNewSize - size);
+        ConstructItems(iSize, aiNewSize - iSize);
     }
     if (bres) {
-        size = aiNewSize;
+        iSize = aiNewSize;
     }
     return bres;
 }
@@ -3777,27 +3777,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_InputEnableLayerDestroyedEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_InputEnableLayerDestroyedEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_InputEnableLayerDestroyedEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_InputEnableLayerDestroyedEvent_UnregisterSink(BSTEventSource_InputEnableLayerDestroyedEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -3816,10 +3816,10 @@ void BSTEventSource_InputEnableLayerDestroyedEvent_UnregisterSink(EventSinkLists
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_InputEnableLayerDestroyedEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_InputEnableLayerDestroyedEvent_UnregisterSink
 
@@ -3851,27 +3851,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_OtherEventEnabledEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_OtherEventEnabledEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_OtherEventEnabledEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_OtherEventEnabledEvent_UnregisterSink(BSTEventSource_OtherEventEnabledEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -3890,10 +3890,10 @@ void BSTEventSource_OtherEventEnabledEvent_UnregisterSink(EventSinkLists* source
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_OtherEventEnabledEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_OtherEventEnabledEvent_UnregisterSink
 
@@ -3925,27 +3925,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_UserEventEnabledEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_UserEventEnabledEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_UserEventEnabledEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_UserEventEnabledEvent_UnregisterSink(BSTEventSource_UserEventEnabledEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -3964,10 +3964,10 @@ void BSTEventSource_UserEventEnabledEvent_UnregisterSink(EventSinkLists* source,
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_UserEventEnabledEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_UserEventEnabledEvent_UnregisterSink
 

@@ -189,9 +189,9 @@ inline PSysCtlrModifier* const& GetNext(PSysCtlrModifierNode*& position)
 struct PSysCtlrSystem {
     void* vtable;
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
     void* unk028;
     void* unk030;
     void* unk038;
@@ -274,10 +274,10 @@ struct NiPSysAirFieldInheritVelocityCtlrView {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    const char* modifierName;  // 50
+    void* m_pkTarget;
+    void* m_spNext;
+    void* m_spInterpolator;
+    const char* m_kModifierName;  // 50
 };
 
 bool NiPSysModifierCtlr_InterpTargetIsCorrectType(NiPSysAirFieldInheritVelocityCtlrView* controller, PSysCtlrSystem* target);  // NiPSysModifierCtlr::InterpTargetIsCorrectType (base)
@@ -289,7 +289,7 @@ bool InterpTargetIsCorrectType(NiPSysAirFieldInheritVelocityCtlrView* controller
     if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, pkTarget)) {
         return false;
     }
-    PSysCtlrModifier* modifier = GetModifierByName(pkTarget, controller->modifierName);
+    PSysCtlrModifier* modifier = GetModifierByName(pkTarget, controller->m_kModifierName);
     if (!modifier) {
         return false;
     }
@@ -347,7 +347,7 @@ public:
     virtual void SetTargetFloatValue(float fValue);
 
     unsigned char m_unused_0008[0x50];      // +0x08
-    NiPSysAirFieldModifier* m_pTarget;      // +0x58
+    NiPSysAirFieldModifier* m_pkModifier;      // +0x58
 };
 
 // src: PC_PDB_2019 0x141c68130
@@ -357,7 +357,7 @@ void NiPSysAirFieldInheritVelocityCtlr::SetTargetFloatValue(float fValue)
         fValue = 0.0f;
     if (fValue > 1.0f)
         fValue = 1.0f;
-    m_pTarget->m_fInheritVelocity = fValue;
+    m_pkModifier->m_fInheritVelocity = fValue;
 }
 }   // namespace ns_NiPSysAirFieldInheritVelocityCtlr_SetTargetFloatValue
 
@@ -421,11 +421,11 @@ class Cls {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_pkTarget;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_pkFieldObj;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
@@ -434,8 +434,8 @@ public:
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint32_t unk78;
-    float m_f7c;
+    uint32_t m_fAirFriction;
+    float m_fInheritVelocity;
 
     void NiPSysAirFieldModifier_SetInheritVelocity(float fInherit);
 };
@@ -444,7 +444,7 @@ void Cls::NiPSysAirFieldModifier_SetInheritVelocity(float fInherit)
     float t = fInherit;
     if (!(fInherit >= 0.0f)) { t = 0.0f; }
     else if (fInherit > 1.0f) { t = 1.0f; }
-    m_f7c = t;
+    m_fInheritVelocity = t;
 }
 
 // @f4 0x142af2dc0  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:21

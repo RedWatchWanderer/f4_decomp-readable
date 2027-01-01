@@ -213,10 +213,10 @@ struct ContainerObject;
 
 struct Arg1
 {
-	unsigned int u0;
+	unsigned int i_count;
 	char pad04[0x4];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 pObj;
+	unsigned __int64 pItemExtra;
 };
 
 struct ContainerObject
@@ -237,11 +237,11 @@ unsigned char ContainerObject::Compare(Arg1* apCompare)
 	{
 	return 1;
 	}
-	if (i_count != apCompare->u0)
+	if (i_count != apCompare->i_count)
 	{
 	return 1;
 	}
-	if (pObj != apCompare->u8)
+	if (pObj != apCompare->pObj)
 	{
 	return 1;
 	}
@@ -251,7 +251,7 @@ unsigned char ContainerObject::Compare(Arg1* apCompare)
 	unsigned char r0 = ContainerItemExtra_IsDefault(u102);
 	if (!(unsigned char)r0)
 	{
-	if (!apCompare->u10)
+	if (!apCompare->pItemExtra)
 	{
 	return 1;
 	}
@@ -259,7 +259,7 @@ unsigned char ContainerObject::Compare(Arg1* apCompare)
 	}
 	if (!pItemExtra)
 	{
-	unsigned __int64 u103 = apCompare->u10;
+	unsigned __int64 u103 = apCompare->pItemExtra;
 	if (u103)
 	{
 	unsigned char r1 = ContainerItemExtra_IsDefault(u103);
@@ -272,7 +272,7 @@ unsigned char ContainerObject::Compare(Arg1* apCompare)
 	unsigned __int64 u104 = pItemExtra;
 	if (u104)
 	{
-	unsigned __int64 u105 = apCompare->u10;
+	unsigned __int64 u105 = apCompare->pItemExtra;
 	if (u105)
 	{
 	unsigned char compare = ContainerItemExtra_Compare(u104, u105);
@@ -291,16 +291,16 @@ namespace ns_TESContainer_ctor {
 struct TESContainer
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pContainerObjectsA;
+	unsigned int uiNumContainerObjects;
 };
 extern void* TESContainer_vftable[];
 
 TESContainer* TESContainer_ctor(TESContainer* apThis)
 {
 	apThis->pVtable = TESContainer_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->pContainerObjectsA = 0;
+	apThis->uiNumContainerObjects = 0;
 	return apThis;
 }
 }   // namespace ns_TESContainer_ctor
@@ -589,10 +589,10 @@ bool TESContainer::HasObject(uint32_t aiFormID)
 // @f4 0x14014f090  shared/formcomponents/TESContainer.cpp:1113
 namespace ns_TESContainer_GetContainerWeight {
 struct TESForm {
-    bool IsDeleted() const { return ((flags >> 5) & 1) != 0; }
+    bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
 
     uint8_t unk00[0x10];
-    uint32_t flags;
+    uint32_t iFormFlags;
 };
 
 float TESWeightForm_GetFormWeight(TESForm* form, void* unused);
@@ -637,14 +637,14 @@ struct TESContainer
 {
     void* allocator;
     ContainerObject** pContainerObjectsA;
-    uint32_t count;
+    uint32_t uiNumContainerObjects;
 
     int32_t TESContainer_GetObjectCount(const ItemForm* form) const;
 };
 
 int32_t TESContainer::TESContainer_GetObjectCount(const ItemForm* apObject) const
 {
-    const uint32_t size = count;
+    const uint32_t size = uiNumContainerObjects;
     int32_t icount = 0;
     if (size)
     {
@@ -669,7 +669,7 @@ namespace ns_TESContainer_Compare {
 struct TESForm
 {
     uint8_t unk00[0x1a];
-    uint8_t formType;  // 1A
+    uint8_t cFormType;  // 1A
     uint8_t unk1B[0x2cf - 0x1b];
     int8_t sortPriority;  // 2CF
 };
@@ -691,8 +691,8 @@ int8_t TESContainer::TESContainer_Compare(ContainerObject* obj1, ContainerObject
     if (!obj1 || !obj2)
         return 0;
     int8_t returnVal = 1;
-    uint8_t type1 = obj1->pObj->formType;
-    uint8_t secondType = obj2->pObj->formType;
+    uint8_t type1 = obj1->pObj->cFormType;
+    uint8_t secondType = obj2->pObj->cFormType;
     switch (type1)
     {
     default:
@@ -789,10 +789,10 @@ struct BOUND_DATA {
     int16_t boundMax[3];
 };
 class TESBoundObject : public TESObject {
-    BOUND_DATA boundData;
-    BGSMod::Template::Items templateItems;
-    BGSPreviewTransform previewTransform;
-    BGSSoundTagComponent soundTag;
+    BOUND_DATA BoundData;
+    BGSMod::Template::Items ObjectTemplate;
+    BGSPreviewTransform PreviewTransform;
+    BGSSoundTagComponent SoundTagComponent;
 };
 class TESBoundAnimObject : public TESBoundObject {};
 
@@ -843,7 +843,7 @@ struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class TESObjectCELL;
-struct OBJ_REFR { NiPoint3A angle, location; TESBoundObject* objectReference; };
+struct OBJ_REFR { NiPoint3A Angle, Location; TESBoundObject* pObjectReference; };
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
     public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder,
@@ -865,7 +865,7 @@ bool TESContainer::ContainerCanHoldForm(const TESForm* apForm)
     bool canHold = false;
     if (apForm) {
         if (const TESObjectREFR* pref = apForm->AsReference())
-            canHold = ContainerCanHoldForm(pref->data.objectReference);
+            canHold = ContainerCanHoldForm(pref->data.pObjectReference);
         else if (apForm->GetFormType() == kLIGH)
             canHold = (static_cast<const TESObjectLIGH*>(apForm)->data.flags & OBJ_LIGH::kCanCarry) != 0;
         else if (apForm->GetFormType() == kPROJ)

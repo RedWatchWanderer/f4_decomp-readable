@@ -107,9 +107,9 @@ public:
     void GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -235,7 +235,7 @@ class TESEyes : public TESForm, public TESFullName, public TESTexture
 public:
     bool Load(TESFile* file);
 
-    uint8_t m_flags;    // 40
+    uint8_t cFlags;    // 40
 };
 
 // src: RTTI (TESEyes vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -253,9 +253,9 @@ bool TESEyes::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -279,7 +279,7 @@ bool TESEyes::Load(TESFile* apFile)
             static_cast<TESTexture*>(this)->LoadTextureChunk(apFile);
             break;
         case CHUNK_DATA:
-            apFile->GetChunkData(&m_flags, sizeof(m_flags));
+            apFile->GetChunkData(&cFlags, sizeof(cFlags));
             break;
         case CHUNK_STCP:
             LoadSoundTagComponent(apFile);
@@ -482,13 +482,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESEyes, kEYES>*)
 
 // @f4 0x1405a42a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESEyes_16_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESEyes_16 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESEyes_16_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESEyes_16_GetFormName(ConcreteFormFactory_TESEyes_16* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESEyes_16_GetFormName
 
@@ -515,13 +515,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const TESEyesObjectFactory*)
 
 // @f4 0x1405a42c0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESEyes_16_51_9 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectName(ConcreteObjectFormFactory_TESEyes_16_51_9* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESEyes_16_51_9_GetObjectName
 

@@ -140,39 +140,39 @@ public:
     {
         Key key;
         Value value;
-        Entry* next;
+        Entry* pNext;
     };
 
     unsigned char pad_00[0x0c];
     unsigned int uiSize;
-    unsigned int uiFreeCount;
-    unsigned int uiFreeIdx;
-    Entry* pSentinel;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    Entry* pTerminator;
     unsigned char pad_20[0x08];
-    Entry* pEntries;
+    Entry* pTable;
 
     Entry* FindEntry(const Key& arKey) const
     {
         unsigned int uiHash;
         BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(arKey), 0);
         Entry* pFound = 0;
-        if (pEntries)
+        if (pTable)
         {
-            Entry* pEntry = &pEntries[uiHash & (uiSize - 1)];
-            if (pEntry && pEntry->next != 0)
+            Entry* pEntry = &pTable[uiHash & (uiSize - 1)];
+            if (pEntry && pEntry->pNext != 0)
             {
                 do
                 {
                     if (pEntry->key != arKey)
                     {
-                        pEntry = pEntry->next;
+                        pEntry = pEntry->pNext;
                     }
                     else
                     {
                         pFound = pEntry;
                         break;
                     }
-                } while (pEntry && pEntry != pSentinel);
+                } while (pEntry && pEntry != pTerminator);
             }
         }
         return pFound;

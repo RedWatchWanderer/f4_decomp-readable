@@ -162,7 +162,7 @@ struct SmallAllocator {
 // A small array of handles.  src: reasoned name
 struct HandleArray {
     ~HandleArray() { BSTArray_Clear_BShkbHkxDB_48(this, true); }
-    SmallAllocator allocator;
+    SmallAllocator ExtendedBuffer;
     ArrayBase base;
 };
 
@@ -173,7 +173,7 @@ struct QueuedHandles : QueueBase, LockBase {
         QueueBase::vtable = BShkbHkxDB_QueuedHandles_vftable_QueuedFile;
         LockBase::vtable = BShkbHkxDB_QueuedHandles_vftable_BSResource;
     }
-    HandleArray handles;
+    HandleArray HandlesA;
 };
 
 // Destroys the queue and, when asked, frees its memory.
@@ -459,18 +459,18 @@ AnimationCacheTraits::TEntry* REntryCache<AnimationCacheTraits>::AcquireIfExist(
 namespace ns_BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData {
 struct ID
 {
-    uint32_t lo;    // 00
-    uint32_t hi;    // 04
-    uint32_t extra; // 08
+    uint32_t uiFile;    // 00
+    uint32_t uiExt;    // 04
+    uint32_t uiDir; // 08
 
-    uint64_t Wide() const { return ((uint64_t)hi << 32) | lo; }
-    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (extra == a_rhs.extra); }
+    uint64_t Wide() const { return ((uint64_t)uiExt << 32) | uiFile; }
+    bool operator==(const ID& a_rhs) const { return (Wide() == a_rhs.Wide()) & (uiDir == a_rhs.uiDir); }
 };
 
 struct Entry
 {
-    ID key;                // 00
-    volatile long refCount; // 0C
+    ID NameID;                // 00
+    volatile long Ctrl; // 0C
 };
 
 extern Entry BSResource_REntryCache_deadbeef_BSAnimationDBData;
@@ -483,8 +483,8 @@ Entry* BSResource_REntryCache_AcquireIfExistImpl_BSAnimationDBData(void* a_map, 
     Entry** slot = BSResource_REntryCache_Search_BSAnimationDBData(a_map, arID, &BSResource_REntryCache_deadbeef_BSAnimationDBData);
     if (slot) {
         Entry* pentry = *slot;
-        if (pentry && pentry != &BSResource_REntryCache_deadbeef_BSAnimationDBData && pentry->key == *arID) {
-            _InterlockedIncrement(&pentry->refCount);
+        if (pentry && pentry != &BSResource_REntryCache_deadbeef_BSAnimationDBData && pentry->NameID == *arID) {
+            _InterlockedIncrement(&pentry->Ctrl);
             _mm_mfence();
             result = pentry;
         }
@@ -582,32 +582,32 @@ struct Unknown_Item {
 };
 
 // A BSTSmallArray of 24-byte items.
-class Unknown {
+class BSTArray {
 public:
     Unknown_Item* Data()
     {
         void* items;
-        if (allocator.capacity & 0x80000000) {
-            items = &allocator.heapData;
+        if (ExtendedBuffer.capacity & 0x80000000) {
+            items = &ExtendedBuffer.heapData;
         } else {
-            items = allocator.heapData;
+            items = ExtendedBuffer.heapData;
         }
         return static_cast<Unknown_Item*>(items);
     }
 
     uint32_t BSTArray_Add_BShkbHkxDB_48(Unknown_Item& item);
 
-    Unknown_Allocator allocator;
+    Unknown_Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
 // Adds an item at the end, moving it in; returns its index.
-uint32_t Unknown::BSTArray_Add_BShkbHkxDB_48(Unknown_Item& amValue)
+uint32_t BSTArray::BSTArray_Add_BShkbHkxDB_48(Unknown_Item& amValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_vftable;
-    functor.allocator = &allocator;
-    uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, 24);
+    functor.allocator = &ExtendedBuffer;
+    uint32_t iindex = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), ExtendedBuffer.capacity & 0x7fffffff, 24);
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     new (Data() + iindex) Unknown_Item(static_cast<Unknown_Item&&>(amValue));
     return iindex;
@@ -618,7 +618,7 @@ uint32_t Unknown::BSTArray_Add_BShkbHkxDB_48(Unknown_Item& amValue)
 struct TargetObject
 {
     uint8_t unknown000[0x38];
-    uint32_t unknown038;
+    uint32_t Size;
 };
 
 struct SourceObject
@@ -638,7 +638,7 @@ uint32_t BSTObjectArena_Add_BSAnimationDBData(TargetObject* object, SourceObject
     DestinationObject* result = BSTObjectArena_Reserve_BSAnimationDBData(object, arElem);
     if (result != NULL)
         result->unknown000 = arElem->unknown000;
-    return object->unknown038 - 1;
+    return object->Size - 1;
 }
 
 // @f4 0x1414ab720  bscore/BSTArray.inl:731
@@ -723,8 +723,8 @@ struct Bucket
 
 struct EntryBucketQueue
 {
-    Bucket       m_Buckets[32];         // +0x0000
-    unsigned int m_uiCount;             // +0x300
+    Bucket       Buckets[32];         // +0x0000
+    unsigned int uiStep;             // +0x300
 };
 
 struct EntryDBBase
@@ -743,9 +743,9 @@ void EntryDBBase::CancelEntry(Entry *apEntry)
     EntryBucketQueue &queue = ReleaseQueue;
 
     unsigned int a[1];
-    a[0] = queue.m_uiCount + 31;
+    a[0] = queue.uiStep + 31;
 
-    Bucket *bucket = &queue.m_Buckets[a[0] & 31];
+    Bucket *bucket = &queue.Buckets[a[0] & 31];
     BSResource_EntryQueue_Push_BSAnimationDBData(bucket, apEntry);
 }
 }   // namespace ns_BSResource_EntryDBBase_CancelEntry_BShkbHkxDB
@@ -942,70 +942,70 @@ void BSTArray<HkxHandle, BSTArrayHeapAllocator>::Clear(bool abFreeMemory) {
 // @f4 0x1414ab9d0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSAnimationDBData {
 // One block of the arena: 128 slots, then the link to the next block.
-struct ArenaPage
+struct BSTObjectArena_Page
 {
-    void* slots[128];
-    ArenaPage* next;
+    void* cBuffer[128];
+    BSTObjectArena_Page* pNext;
 };
 
-struct ObjectArena
+struct BSTObjectArena
 {
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    void** writePos;        // 28
-    void** readPos;         // 30
-    uint32_t count;         // 38
+    void* pScrapHeap;
+    BSTObjectArena_Page* pHead;        // 08: oldest block
+    BSTObjectArena_Page** ppTail;   // 10
+    BSTObjectArena_Page* pCurr;     // 18: block being filled
+    BSTObjectArena_Page* pAvail;   // 20
+    void** pCurrAddPos;        // 28
+    void** pCurrHeadPos;         // 30
+    uint32_t Size;         // 38
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
 
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
+inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next, bool release)
 {
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
+    if (page == arena->pCurr) {
+        arena->pCurrAddPos = 0;
+        arena->pCurrHeadPos = 0;
+        arena->ppTail = &arena->pHead;
+        arena->pCurr = 0;
     } else {
-        arena->readPos = next->slots;
+        arena->pCurrHeadPos = next->cBuffer;
     }
     if (release) {
         BSTObjectArenaScrapAlloc_Deallocate(arena, page);
     } else {
-        page->next = arena->freePages;
-        arena->freePages = arena->head;
+        page->pNext = arena->pAvail;
+        arena->pAvail = arena->pHead;
     }
-    arena->head = next;
+    arena->pHead = next;
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_BSAnimationDBData(ObjectArena* arena, bool abFreeMemory)
+void BSTObjectArena_Clear_BSAnimationDBData(BSTObjectArena* arena, bool abFreeMemory)
 {
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 128) {
-            ArenaPage* next = page->next;
+    while (arena->Size) {
+        BSTObjectArena_Page* page = arena->pHead;
+        ++arena->pCurrHeadPos;
+        if (arena->pCurrHeadPos >= page->cBuffer + 128) {
+            BSTObjectArena_Page* next = page->pNext;
             ReleaseHead(arena, page, next, abFreeMemory);
         }
-        --arena->count;
+        --arena->Size;
     }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, abFreeMemory);
+    while (arena->pHead) {
+        BSTObjectArena_Page* next = arena->pHead->pNext;
+        ReleaseHead(arena, arena->pHead, next, abFreeMemory);
     }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
+    arena->pCurr = 0;
+    arena->pCurrAddPos = 0;
+    arena->pCurrHeadPos = 0;
+    arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
+    while (arena->pAvail) {
+        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
+        arena->pAvail = next;
     }
     }
 }
@@ -1016,16 +1016,16 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData {
 // BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData: clears the object's 0x4000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Object {
+struct BSTLocklessQueue_PtrMultiProdCons {
     void BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData();
 
-    uint64_t       table[0x800];  // 0
+    uint64_t       QueueA[0x800];  // 0
     Bucket buckets[4];    // 4000
 };
 
-void Object::BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData()
+void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Clear_BSAnimationDBData()
 {
-    memset(table, 0, sizeof(table));
+    memset(QueueA, 0, sizeof(QueueA));
     buckets[0].count = 0;
     buckets[2].count = 0;
     buckets[1].count = 0;
@@ -1039,51 +1039,51 @@ namespace ns_BSTObjectArena_ClearFront_BSAnimationDBData {
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
 
-struct SlotPool
+struct BSTObjectArena
 {
     void BSTObjectArena_ClearFront_BSAnimationDBData(bool releaseBlock);
 
     uint8_t unknown000[8];
-    SlotBlock* head;
-    SlotBlock** tail;
-    SlotBlock* current;
-    SlotBlock* freeBlocks;
-    void** writeCursor;
-    void** readCursor;
-    uint32_t count;
+    SlotBlock* pHead;
+    SlotBlock** ppTail;
+    SlotBlock* pCurr;
+    SlotBlock* pAvail;
+    void** pCurrAddPos;
+    void** pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* pool, SlotBlock* block);
 
-void SlotPool::BSTObjectArena_ClearFront_BSAnimationDBData(bool abFreeMemory)
+void BSTObjectArena::BSTObjectArena_ClearFront_BSAnimationDBData(bool abFreeMemory)
 {
-    ++readCursor;
-    if (readCursor >= head->slots + 128)
+    ++pCurrHeadPos;
+    if (pCurrHeadPos >= pHead->slots + 128)
     {
-        SlotBlock* next = head->next;
-        if (head == current)
+        SlotBlock* next = pHead->next;
+        if (pHead == pCurr)
         {
-            tail = &head;
-            writeCursor = 0;
-            readCursor = 0;
-            current = 0;
+            ppTail = &pHead;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            pCurr = 0;
         }
         else
         {
-            readCursor = next->slots;
+            pCurrHeadPos = next->slots;
         }
         if (abFreeMemory)
         {
-            BSTObjectArenaScrapAlloc_Deallocate(this, head);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
         }
         else
         {
-            head->next = freeBlocks;
-            freeBlocks = head;
+            pHead->next = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
-    --count;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSAnimationDBData
 
@@ -1095,22 +1095,22 @@ struct EntryName
 {
 	void BSFixedString_ctor_2(const EntryName& a_source);
 
-	void* data;  // 00
+	void* pData;  // 00
 };
 
 struct NamedEntry
 {
-	EntryName name;  // 00
-	void* value;     // 08
-	void* next;      // 10
+	EntryName Key;  // 00
+	void* Value;     // 08
+	void* pNext;      // 10
 };
 
 void BSTScatterTableKernel_ConstructEntry_BSAnimationDBData(NamedEntry* apEntry, void* apNext, const EntryName& aKey, void* const* aValue)
 {
 	if (apEntry) {
-		apEntry->name.BSFixedString_ctor_2(aKey);
-		apEntry->value = *aValue;
-		apEntry->next = apNext;
+		apEntry->Key.BSFixedString_ctor_2(aKey);
+		apEntry->Value = *aValue;
+		apEntry->pNext = apNext;
 	}
 }
 
@@ -1228,30 +1228,30 @@ template class BSTDerivedCreator<BShkbHkxDB::hkxDBData, BSAnimationDBData>;
 
 // @f4 0x1414abd50  bsresource/bsresourceentrycache.h:770
 namespace ns_BSResource_REntryCache_Create_BSAnimationDBData {
-struct HeapObject {
+struct BSResource_Entry {
     uint8_t field_00[0x18];
-    void* field_18;
-    void* field_20;
-    uint32_t field_28;
+    void* pNext;
+    void* Data;
+    uint32_t UserFlags;
 };
 
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(char* heap, int* state);
 void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
-void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
-HeapObject* BSResource_REntryCache_Create_BSAnimationDBData(void* owner, void* arID)
+BSResource_Entry* BSResource_REntryCache_Create_BSAnimationDBData(void* owner, void* arID)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSResource_Entry), 0, false));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
-        object->field_18 = 0;
-        object->field_20 = 0;
-        object->field_28 = 0;
+        object->pNext = 0;
+        object->Data = 0;
+        object->UserFlags = 0;
         return object;
     }
     return 0;

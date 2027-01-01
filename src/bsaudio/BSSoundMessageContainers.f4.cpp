@@ -55,17 +55,17 @@ struct BSSoundMessage
     // Lets go of the held object through the garbage list, so it is freed on the main thread.
     ~BSSoundMessage()
     {
-        if (spObject)
+        if (spData)
         {
-            NiObjectGarbage::Add(NiPointer<NiRefObject>(spObject));
-            spObject = 0;
+            NiObjectGarbage::Add(NiPointer<NiRefObject>(spData));
+            spData = 0;
         }
     }
 
     void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     char cData00[0x20];
-    NiPointer<NiRefObject> spObject;   // 0x20
+    NiPointer<NiRefObject> spData;   // 0x20
     BSSoundMessage* pNext;               // 0x28
 };
 

@@ -405,13 +405,13 @@ struct hkEnum_enum_hkbParametricMotionGenerator_MotionS_827f
     uint8_t pad01[0x7];
 };
 
-struct hkArray_hkRefPtr_hkbGenerator_hkContainerHeapAll_101d
+struct hkArray_hkRefPtr_hkbGenerator
 {
-    hkArray_hkRefPtr_hkbGenerator_hkContainerHeapAll_101d() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkRefPtr_hkbGenerator() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkArray_hkSimdFloat32_hkContainerHeapAllocator
@@ -430,7 +430,7 @@ public:
     hkbParametricMotionGenerator();
 
     hkEnum_enum_hkbParametricMotionGenerator_MotionS_827f m_motionSpace;   // 90 hkEnum<enum hkbParametricMotionGenerator::MotionSpaceType,signed char>
-    hkArray_hkRefPtr_hkbGenerator_hkContainerHeapAll_101d m_generators;   // 98 hkArray<hkRefPtr<hkbGenerator>,hkContainerHeapAllocator>
+    hkArray_hkRefPtr_hkbGenerator m_generators;   // 98 hkArray<hkRefPtr<hkbGenerator>,hkContainerHeapAllocator>
     float m_xAxisParameterValue;   // A8
     float m_yAxisParameterValue;   // AC
     uint8_t m_paramsDomain[0x20];   // B0 hkAabb
@@ -455,15 +455,15 @@ struct hkbProceduralBlenderGenerator
 {
     void* vtable;
     unsigned char rest[0x3b];
-    unsigned char flags;
+    unsigned char m_type;
     unsigned char tail[0x94];
 };
 
-struct hkArrayData
+struct hkArray_hkSimdFloat32
 {
-    void* data;
-    int size;
-    int capacityAndFlags;
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 extern void hkbProceduralBlenderGenerator_ctor_hkFinishLoadedObjectFlag(void* generator, hkFinishLoadedObjectFlag flag);
@@ -471,7 +471,7 @@ extern void hkbProceduralBlenderGenerator_ctor_hkFinishLoadedObjectFlag(void* ge
 struct hkbParametricMotionGenerator
 {
     hkbProceduralBlenderGenerator base;
-    hkArrayData clipDurations;
+    hkArray_hkSimdFloat32 m_clipDurations;
     unsigned char tail[0x48];
 
     hkbParametricMotionGenerator(hkFinishLoadedObjectFlag flag);
@@ -481,11 +481,11 @@ hkbParametricMotionGenerator::hkbParametricMotionGenerator(hkFinishLoadedObjectF
 {
     hkbProceduralBlenderGenerator_ctor_hkFinishLoadedObjectFlag(this, flag);
     base.vtable = hkbParametricMotionGenerator_vftable;
-    clipDurations.data = nullptr;
-    clipDurations.size = 0;
-    clipDurations.capacityAndFlags = 0x80000000;
+    m_clipDurations.m_data = nullptr;
+    m_clipDurations.m_size = 0;
+    m_clipDurations.m_capacityAndFlags = 0x80000000;
     if (flag.m_finishing != 0)
-        base.flags = 0xc;
+        base.m_type = 0xc;
 }
 }   // namespace ns_hkbParametricMotionGenerator_ctor_hkFinishLoadedObjectFlag
 
@@ -522,9 +522,9 @@ struct GeneratorHead : Base {
 
 // src: RTTI hkbParametricMotionGenerator
 struct Generator : GeneratorHead {
-    HkArray motions;
+    HkArray m_generators;
     char unknown0a8[0xd8 - 0xa8];
-    HkArray blendTree;
+    HkArray m_clipDurations;
 
     Generator(void* flag);
 };
@@ -665,24 +665,24 @@ struct Record
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
+    unsigned __int64 m_variableBindingSet;
+    unsigned __int64 m_cachedBindables_m_data;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
+    unsigned __int64 m_userData;
+    unsigned __int64 m_name;
     unsigned __int64 unk40;
-    unsigned __int64 unk48;
+    unsigned __int64 m_nodeInfo;
     unsigned __int64 unk50;
     unsigned __int64 unk58;
     unsigned __int64 unk60;
     unsigned __int64 unk68;
     unsigned __int64 unk70;
-    unsigned __int64 unk78;
+    unsigned __int64 m_syncInfo;
     unsigned __int64 unk80;
-    unsigned __int64 unk88;
+    unsigned __int64 m_blender;
     unsigned __int64 unk90;
-    unsigned __int64 unk98;
+    unsigned __int64 m_generators_m_data;
     int value;
 };
 int hkbParametricMotionGenerator_getNumGenerators(const Record* record)
@@ -694,12 +694,12 @@ int hkbParametricMotionGenerator_getNumGenerators(const Record* record)
 struct TableHolder
 {
     uint8_t unk00[0x98];
-    void** entries;
+    void** m_generators_m_data;
 };
 
 void* hkbParametricMotionGenerator_getGenerator(TableHolder* holder, int index)
 {
-    return holder->entries[index];
+    return holder->m_generators_m_data[index];
 }
 
 // @f4 0x1419b1c60  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:334
@@ -826,7 +826,7 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0xd0];
-    Object2* md0; // +0xd0
+    Object2* m_animationSpace; // +0xd0
 };
 
 struct Object2
@@ -839,11 +839,11 @@ void hkbProceduralBlenderGenerator_cleanup(void*);
 void hkbParametricMotionGenerator_cleanup(Object* apArg1)
 {
     hkbProceduralBlenderGenerator_cleanup(apArg1);
-    if (apArg1->md0 != 0)
+    if (apArg1->m_animationSpace != 0)
     {
-        delete apArg1->md0;
+        delete apArg1->m_animationSpace;
     }
-    apArg1->md0 = 0;
+    apArg1->m_animationSpace = 0;
 }
 
 // @f4 0x1419b1ea0  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:154
@@ -943,11 +943,11 @@ namespace ns_hkbParametricMotionGenerator_isValid_int {
 
 struct hkbGenerator;
 
-struct hkbParametricMotionGenerator_Array
+struct hkArray_hkRefPtr_hkbGenerator
 {
-    hkbGenerator** data;
-    int32_t count;
-    int32_t capacity;
+    hkbGenerator** m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 struct hkbProceduralBlenderGenerator
@@ -958,17 +958,17 @@ struct hkbProceduralBlenderGenerator
 struct hkbParametricMotionGenerator : hkbProceduralBlenderGenerator
 {
     uint8_t unknown090[0x8];
-    hkbParametricMotionGenerator_Array m_generators;
+    hkArray_hkRefPtr_hkbGenerator m_generators;
 
     bool hkbParametricMotionGenerator_isValid(int generatorIndex) const;
 };
 
 bool hkbParametricMotionGenerator::hkbParametricMotionGenerator_isValid(int generatorIndex) const
 {
-    if (generatorIndex >= 0 && generatorIndex < m_generators.count)
+    if (generatorIndex >= 0 && generatorIndex < m_generators.m_size)
     {
         int64_t index = generatorIndex;
-        if (m_generators.data[index] != nullptr)
+        if (m_generators.m_data[index] != nullptr)
             return true;
     }
     return false;
@@ -1654,19 +1654,19 @@ template hkSimdFloat32* hkArrayBase<hkSimdFloat32>::_expandBy(hkMemoryAllocator&
 
 // @f4 0x1419b2cd0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkRefPtr_hkbGenerator_reserve {
-struct HashTable
+struct hkArrayBase_hkRefPtr_hkbGenerator
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkRefPtr_hkbGenerator* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkRefPtr_hkbGenerator_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkRefPtr_hkbGenerator_reserve(hkArrayBase_hkRefPtr_hkbGenerator* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;

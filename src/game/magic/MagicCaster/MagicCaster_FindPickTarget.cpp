@@ -290,11 +290,11 @@ private:
 public:
 
     uint64_t unk030, unk038, unk040, unk048, unk050, unk058;
-    uint64_t unk060, unk068, unk070, unk078, unk080, unk088;
-    uint64_t unk090, unk098, unk0a0, unk0a8, unk0b0;
+    uint64_t mLock, pSinksA_pBuffer, unk070, unk078, pPendingRegistersA_pBuffer, unk088;
+    uint64_t unk090, pPendingUnregistersA_pBuffer, unk0a0, unk0a8, unk0b0;
     TESObjectCELL* pParentCell;  // b8
     OBJ_REFR data;  // c0
-    uint64_t unk0f0, unk0f8, unk100, unk108;
+    uint64_t pLoadedData, pInventoryList, spExtraList, unk108;
 };
 
 // src: PDB 1.10.155 (Actor base, virtual slots 198-199, non-virtual members, and members; size 0x490)
@@ -308,7 +308,7 @@ public:
     float GetLooking() const;
     bool GetGhost() const;
 
-    uint64_t unk110, unk118, unk120, unk128, unk130, unk138;
+    uint64_t unk110, pPostUpdateDispelList, unk120, unk128, unk130, unk138;
     uint64_t unk140, unk148, unk150, unk158, unk160, unk168;
     uint64_t unk170, unk178, unk180, unk188, unk190, unk198;
     uint64_t unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8;
@@ -318,7 +318,7 @@ public:
     uint64_t unk260, unk268, unk270, unk278, unk280, unk288;
     uint64_t unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8;
     uint64_t unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8;
-    uint64_t unk2f0, unk2f8, unk300, unk308, unk310, unk318;
+    uint64_t pEditorLocForm, pEditorLocation, pCurrentProcess, pActorMover, pSpeakingAnimArchType, spMovementController;
     uint64_t pInitialPackage;
     CombatController* pCombatController;  // 328
 
@@ -436,7 +436,7 @@ public:
     void ExplodeActor(Actor* apTargetActor, NiPoint3 aSourceLoc, EffectItem* apDominantEffect);
     unsigned int GetAimTargetID() const { MagicItem* p = pCurrentSpell; unsigned int s = GetCastingSource(); return s | (p ? p->GetFormID() << 8 : 0); }
 
-    uint64_t unk008, unk010, unk018;
+    uint64_t hSounds_pBuffer, unk010, unk018;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hDesiredTarget;  // 20
     MagicItem* pCurrentSpell;  // 28
     State eState;  // 30
@@ -516,8 +516,8 @@ public:
 struct hknpCollisionResult
 {
     hkVector4f m_position;  // 00
-    uint64_t unk010, unk018, unk020, unk028, unk030, unk038;
-    uint64_t unk040, unk048, unk050, unk058;
+    uint64_t unk010, unk018, unk020, unk028, unk030, m_queryBodyInfo_m_shapeUserData;
+    uint64_t unk040, unk048, m_hitBodyInfo_m_shapeUserData, unk058;
 };
 struct hknpRayCastQueryResult : public hknpCollisionResult
 {

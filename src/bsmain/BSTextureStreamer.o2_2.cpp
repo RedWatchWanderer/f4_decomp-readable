@@ -11,14 +11,14 @@
 // @f4 0x141cb3e50  bscore/BSTArray.inl:584
 struct RefObject {
     char pad[0xc];
-    volatile long refs;
+    volatile long uiFlags;
 
     void AddRef() {
-        long seen = refs;
+        long seen = uiFlags;
         long expected;
         do {
             expected = seen;
-            seen = _InterlockedCompareExchange(&refs, expected + 0x1000, expected);
+            seen = _InterlockedCompareExchange(&uiFlags, expected + 0x1000, expected);
         } while (seen != expected);
     }
 };

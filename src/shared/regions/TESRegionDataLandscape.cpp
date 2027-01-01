@@ -15,26 +15,26 @@
 // @f4 0x14028cc70  shared/regions/TESRegionDataLandscape.cpp:28
 namespace ns_TESRegionDataLandscape_ctor {
 struct TESRegionDataLandscape;
-struct Object2;
+struct TESTexture;
 
 struct TESRegionDataLandscape
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* pCanopyShadowTexture; // +0x10
 };
 
-struct Object2
+struct TESTexture
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* TextureName; // +0x8
 };
 
 extern __declspec(thread) int etMemContextS;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESRegionDataLandscape_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-Object2* TESTexture_ctor(void*);
+TESTexture* TESTexture_ctor(void*);
 void* TESRegionData_ctor(void*);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -49,20 +49,20 @@ void* TESRegionDataLandscape_ctor(TESRegionDataLandscape* apArg1)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
-    Object2* value6;
+    TESTexture* value6;
     if (result3 != 0)
     {
-        Object2* result4 = TESTexture_ctor(result3);
+        TESTexture* result4 = TESTexture_ctor(result3);
         value6 = result4;
     }
     else
     {
         value6 = 0;
     }
-    apArg1->m10 = value6;
+    apArg1->pCanopyShadowTexture = value6;
     int value7 = etMemContextS;
     etMemContextS = 0x62;
-    BSFixedString_operator_shl(&value6->m8, "Trees\\CanopyShadow.dds");
+    BSFixedString_operator_shl(&value6->TextureName, "Trees\\CanopyShadow.dds");
     etMemContextS = value7;
     return apArg1;
 }
@@ -76,13 +76,13 @@ extern "C" void TESRegionData_dtor(void* self);
 struct TESRegionDataLandscape {
     void* vtable;
     uint64_t unk08;
-    void* ptr10;
+    void* pCanopyShadowTexture;
 };
 
 extern "C" void TESRegionDataLandscape_dtor(TESRegionDataLandscape* self)
 {
     self->vtable = &TESRegionDataLandscape_vftable;
-    void* p = self->ptr10;
+    void* p = self->pCanopyShadowTexture;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*, int)>(vt[0])(p, 1);
@@ -103,7 +103,7 @@ struct TESRegionDataLandscape
 {
     const void* vtable;
     uint32_t regionFlags;
-    RegionIcon* icon;
+    RegionIcon* pCanopyShadowTexture;
 
     bool LoadRegionDataLandscape(TESFile* file);
 };
@@ -118,7 +118,7 @@ bool TESRegionDataLandscape::LoadRegionDataLandscape(TESFile* apFile)
     const uint32_t iconChunk = 'I' | ('C' << 8) | ('O' << 16) | ('N' << 24);
     if (TESFile_GetTESChunk(apFile) == iconChunk)
     {
-        TESTexture_LoadTextureChunk(icon, apFile);
+        TESTexture_LoadTextureChunk(pCanopyShadowTexture, apFile);
     }
     return true;
 }
@@ -258,7 +258,7 @@ class TESTexture
 public:
     virtual ~TESTexture();
 
-    BSFixedString textureName;   // 08
+    BSFixedString TextureName;   // 08
 };
 
 
@@ -274,7 +274,7 @@ public:
 
 bool TESRegionDataLandscape::Validate() const
 {
-    if (pCanopyShadowTexture && pCanopyShadowTexture->textureName.QLength())
+    if (pCanopyShadowTexture && pCanopyShadowTexture->TextureName.QLength())
         return true;
     return false;
 }
@@ -358,15 +358,15 @@ public:
 
     void**               vtable; // 0x00
     uint64_t             unk08;
-    TESTexture* data;   // 0x10
+    TESTexture* pCanopyShadowTexture;   // 0x10
 };
 
 // The scalar deleting destructor.
 TESRegionDataLandscape* TESRegionDataLandscape::TESRegionDataLandscape_scalar_deleting_dtor(uint32_t flags)
 {
     vtable = TESRegionDataLandscape_vftable;
-    if (data)
-        delete data;
+    if (pCanopyShadowTexture)
+        delete pCanopyShadowTexture;
     TESRegionData_dtor();
     if (flags & 1)
         MemoryManager::GetSingleton().Deallocate(this, false);

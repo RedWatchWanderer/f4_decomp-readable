@@ -27,20 +27,20 @@ struct XINPUT_CAPABILITIES {
 
 struct ScePadData {
     uint32_t buttons;
-    uint8_t leftStickX;
-    uint8_t leftStickY;
-    uint8_t rightStickX;
-    uint8_t rightStickY;
-    uint8_t l2Analog;
-    uint8_t r2Analog;
-    uint8_t analogReserved[2];
+    uint8_t leftStick_x;
+    uint8_t leftStick_y;
+    uint8_t rightStick_x;
+    uint8_t rightStick_y;
+    uint8_t analogButtons_l2;
+    uint8_t analogButtons_r2;
+    uint8_t analogButtons_padding[2];
     float orientation[4];
     float acceleration[3];
     float angularVelocity[3];
     uint8_t touchData[24];
     bool connected;
     uint64_t timestamp;
-    uint8_t extUnitData[16];
+    uint8_t extensionUnitData[16];
     uint8_t connectedCount;
     uint8_t reserve[15];
 };
@@ -83,7 +83,7 @@ class BSPCGamepadDeviceHandler;
 
 class BSPCGamepadDeviceDelegate : public BSGamepadDevice {
 public:
-    BSPCGamepadDeviceHandler* pGamepadHandler;
+    BSPCGamepadDeviceHandler* pGamepadDeviceHandler;
 };
 
 class BSPCGamepadDevice : public BSPCGamepadDeviceDelegate {
@@ -181,7 +181,7 @@ void BSPCGamepadDeviceHandler::FindConnectedGamepadID() {
             }
             if (!pCurrentPCGamePadDelegate) {
                 pCurrentPCGamePadDelegate = pnewDeviceDelegate;
-                pnewDeviceDelegate->pGamepadHandler = this;
+                pnewDeviceDelegate->pGamepadDeviceHandler = this;
                 pCurrentPCGamePadDelegate->deviceID = deviceID;
                 pCurrentPCGamePadDelegate->Initialize();
             }

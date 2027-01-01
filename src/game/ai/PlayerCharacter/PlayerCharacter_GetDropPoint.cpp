@@ -87,7 +87,7 @@ public:
     uint64_t unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8;
     uint64_t unk4e0, unk4e8, unk4f0, unk4f8, unk500, unk508;
     uint64_t unk510, unk518, unk520, unk528, unk530, unk538;
-    uint64_t unk540, unk548, unk550, unk558, unk560, unk568;
+    uint64_t unk540, unk548, m_neighborWeldingModifier, m_motionWeldingModifier, m_triangleWeldingModifier, unk568;
     uint64_t unk570, unk578, unk580, unk588, unk590, unk598;
     uint64_t unk5a0, unk5a8, unk5b0, unk5b8, unk5c0, unk5c8;
     uint64_t unk5d0, unk5d8, unk5e0;
@@ -114,42 +114,42 @@ public:
         return m_modifierManager->m_collisionFilter;
     }
 
-    uint64_t unk010, unk018, unk020, unk028, unk030, unk038;
-    uint64_t unk040, unk048, unk050, unk058, unk060, unk068;
-    uint64_t unk070, unk078, unk080, unk088, unk090, unk098;
-    uint64_t unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8;
-    uint64_t unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128;
+    uint64_t m_bodyManager_m_world, m_bodyManager_m_motionManager, m_bodyManager_m_bodies_m_data, unk028, unk030, m_bodyManager_m_previousAabbs_m_data;
+    uint64_t unk040, m_bodyManager_m_bodyNames_m_data, unk050, m_bodyManager_m_propertyMap_m_elem, unk060, unk068;
+    uint64_t unk070, m_bodyManager_m_activeBodyIds_m_data, unk080, m_bodyManager_m_bodyIdToCellIndexMap_m_data, unk090, m_bodyManager_m_scheduledBodyChanges_m_data;
+    uint64_t unk0a0, m_bodyManager_m_scheduledBodyChangeIndices_m_data, unk0b0, m_bodyManager_m_bodiesToAddAsActive_m_data, unk0c0, m_bodyManager_m_bodiesToAddAsInactive_m_data;
+    uint64_t unk0d0, m_motionManager_m_bodyManager, m_motionManager_m_motions_m_data, unk0e8, unk0f0, unk0f8;
+    uint64_t unk100, m_motionManager_m_activeMotionGrid_m_data, unk110, unk118, m_constraintManager_m_world, m_constraintManager_m_constraintBuffer;
     uint64_t unk130, unk138, unk140, unk148;
     hknpModifierManager* m_modifierManager;
-    uint64_t unk158, unk160, unk168, unk170, unk178, unk180;
+    uint64_t m_persistentStreamAllocator, m_stepLocalStreamAllocator, m_simulation, m_spaceSplitter, m_broadPhase, unk180;
     uint64_t unk188, unk190, unk198, unk1a0, unk1a8, unk1b0;
     uint64_t unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0;
-    uint64_t unk1e8, unk1f0, unk1f8, unk200, unk208, unk210;
-    uint64_t unk218, unk220, unk228, unk230, unk238, unk240;
+    uint64_t unk1e8, m_collisionCacheManager, m_collisionDispatcher, m_collisionQueryDispatcher, unk208, m_lastFrameContactData_m_allocator;
+    uint64_t unk218, m_lastFrameContactData_m_blockStreamPpu, unk228, m_lastFrameContactData_m_blocks_m_data, unk238, unk240;
     uint64_t unk248, unk250, unk258, unk260, unk268, unk270;
     uint64_t unk278, unk280, unk288, unk290, unk298, unk2a0;
     uint64_t unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0;
     uint64_t unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300;
-    uint64_t unk308, unk310, unk318, unk320, unk328, unk330;
+    uint64_t unk308, unk310, m_contactSolver, m_constraintAtomSolver, unk328, unk330;
     uint64_t unk338, unk340, unk348, unk350, unk358, unk360;
     uint64_t unk368, unk370, unk378, unk380, unk388, unk390;
     uint64_t unk398, unk3a0, unk3a8, unk3b0, unk3b8, unk3c0;
     uint64_t unk3c8, unk3d0, unk3d8, unk3e0, unk3e8, unk3f0;
     uint64_t unk3f8, unk400, unk408, unk410, unk418, unk420;
     uint64_t unk428, unk430, unk438, unk440, unk448, unk450;
-    uint64_t unk458, unk460, unk468, unk470, unk478, unk480;
-    uint64_t unk488, unk490, unk498, unk4a0, unk4a8, unk4b0;
-    uint64_t unk4b8, unk4c0, unk4c8, unk4d0, unk4d8, unk4e0;
-    uint64_t unk4e8, unk4f0, unk4f8, unk500, unk508, unk510;
-    uint64_t unk518, unk520, unk528, unk530, unk538, unk540;
-    uint64_t unk548, unk550, unk558, unk560, unk568, unk570;
-    uint64_t unk578, unk580, unk588, unk590, unk598, unk5a0;
-    uint64_t unk5a8, unk5b0, unk5b8, unk5c0, unk5c8, unk5d0;
-    uint64_t unk5d8, unk5e0, unk5e8, unk5f0, unk5f8, unk600;
-    uint64_t unk608, unk610, unk618, unk620, unk628, unk630;
-    uint64_t unk638, unk640, unk648, unk650, unk658, unk660;
-    uint64_t unk668, unk670, unk678, unk680, unk688;
+    uint64_t unk458, unk460, unk468, unk470, m_solverVelocities_m_data, unk480;
+    uint64_t m_solverSumVelocities_m_data, unk490, unk498, m_deactivationManager, unk4a8, m_signals_m_worldDestroyed;
+    uint64_t m_signals_m_worldShifted, m_signals_m_bodyBufferFull, m_signals_m_bodyBufferChanged, m_signals_m_bodyCreated, m_signals_m_bodyAdded, m_signals_m_bodyRemoved;
+    uint64_t m_signals_m_bodyDestroyed, m_signals_m_motionBufferFull, m_signals_m_motionBufferChanged, m_signals_m_motionCreated, m_signals_m_motionDestroyed, m_signals_m_staticBodyMoved;
+    uint64_t m_signals_m_bodySwitchStaticDynamic, m_signals_m_bodyAttached, m_signals_m_bodyDetached, m_signals_m_bodyShapeChanged, m_signals_m_bodyChanged, m_signals_m_constraintBufferFull;
+    uint64_t m_signals_m_constraintBufferChanged, m_signals_m_constraintCreated, m_signals_m_constraintDestroyed, m_signals_m_constraintEnabled, m_signals_m_constraintDisabled, m_signals_m_immediateConstraintAdded;
+    uint64_t m_signals_m_preCollide, m_signals_m_postCollide, m_signals_m_preSolve, m_signals_m_postSolve, m_commandDispatcher, m_traceDispatcher;
+    uint64_t m_userData, unk5b0, unk5b8, m_defaultModifierSet, m_materialLibrary, m_motionPropertiesLibrary;
+    uint64_t m_qualityLibrary, m_dirtyMaterials_m_storage_m_words_m_data, unk5e8, unk5f0, m_dirtyQualities_m_storage_m_words_m_data, unk600;
+    uint64_t unk608, m_shapeManager_m_mutableShapeInfos_m_data, unk618, m_shapeManager_m_freeMutableShapeInfos_m_data, unk628, unk630;
+    uint64_t m_shapeTagCodec, m_nullShapeTagCodec, m_eventDispatcher, m_internalPhysicsCommandDispatcher, unk658, m_postCollideTask;
+    uint64_t m_postSolveTask, unk670, m_simulationContext, m_actionManager, unk688;
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
@@ -171,8 +171,8 @@ class bhkWorld
 public:
     bool PickObject(bhkPickData& pickData);
 
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028;
-    uint64_t unk030, unk038, unk040, unk048, unk050, unk058;
+    uint64_t unk000, unk008, spTaskQueue, StepListenerA_pBuffer, unk020, unk028;
+    uint64_t spBehaviorInterface, CharProxyManagerLock, CharRigidBodyManagerLock, StepListenerALock, unk050, unk058;
     hkRefPtr<hknpBSWorld> spWorldNP;
 };
 
@@ -237,15 +237,15 @@ public:
     bhkPickData(CFilter filter, const NiPoint3& origin, const NiPoint3& direction, float length);
     float GetHitFraction() const;
 
-    hkVector4f unk000, unk010, unk020, unk030, unk040, unk050;
-    hkVector4f unk060, unk070, unk080, unk090, unk0a0, unk0b0;
+    hkVector4f unk000, unk010, npCastQuery_m_ray_m_origin, npCastQuery_m_ray_m_direction, npCastQuery_m_ray_m_invDirection, unk050;
+    hkVector4f npResult_m_position, npResult_m_normal, unk080, unk090, unk0a0, unk0b0;
     hkRefPtr<const hknpBSWorld> spCastWorld;
-    uint64_t customCollideLayers;
+    uint64_t CustomCollideLayers;
     hknpCollisionQueryCollector* pnpCollector;
     uint32_t eCollectorType;
-    bool incrementPickTime;
-    bool allowFailedPicks;
-    bool pickFailed;
+    bool IncrementPickTime;
+    bool AllowFailedPicks;
+    bool bPickFailed;
 };
 
 class hknpShape : public hkReferencedObject
@@ -323,9 +323,9 @@ public:
     virtual int getNumHits() const = 0;
     virtual const hknpCollisionResult* getHits() const = 0;
 
-    int hints;
+    int m_hints;
     uint32_t unknown00c;
-    hkSimdFloat32 earlyOutThreshold;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 extern const hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
@@ -333,8 +333,8 @@ extern const hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 class hknpAnyHitCollector : public hknpCollisionQueryCollector
 {
 public:
-    hkVector4f unknown020;
-    hkVector4f unknown030;
+    hkVector4f m_hit_m_position;
+    hkVector4f m_hit_m_normal;
     uint32_t m_hit_m_fraction_m_storage;
     uint32_t unknown044;
     uint32_t m_hit_m_queryBodyInfo_m_bodyId_m_value;
@@ -363,9 +363,9 @@ public:
     {
         m_hit_m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hit_m_hitResult_m_storage = 0;
-        earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
-        unknown020.setZero();
-        unknown030.setZero();
+        m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+        m_hit_m_position.setZero();
+        m_hit_m_normal.setZero();
         m_hit_m_fraction_m_storage = 0x7f7fffee;
         m_hit_m_queryBodyInfo_m_bodyId_m_value = 0x7fffffff;
         m_hit_m_queryBodyInfo_m_shapeKey_m_storage = 0xffffffff;
@@ -378,7 +378,7 @@ public:
         m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage = 0;
         m_hit_m_hitBodyInfo_m_shapeUserData_m_storage = 0;
         m_hasHit = false;
-        hints = 1;
+        m_hints = 1;
     }
 };
 
@@ -386,7 +386,7 @@ struct hknpCollisionQuery
 {
     hknpCollisionFilter* m_filter;
     uint16_t m_materialId;
-    uint32_t m_filterInfo;
+    uint32_t m_filterData_m_collisionFilterInfo;
     uint64_t m_userData;
     uint8_t m_levelOfDetail;
 };
@@ -401,7 +401,7 @@ struct hknpClosestPointsQuery : hknpCollisionQuery
     hknpClosestPointsQuery()
     {
         m_materialId = 0xffff;
-        m_filterInfo = 0;
+        m_filterData_m_collisionFilterInfo = 0;
         m_userData = 0;
         m_filter = 0;
         m_levelOfDetail = 0;
@@ -484,13 +484,13 @@ public:
     float GetScale() const;
 
     uint64_t unk020, unk028, unk030, unk038, unk040, unk048;
-    uint64_t unk050, unk058, unk060, unk068, unk070, unk078;
-    uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8;
+    uint64_t unk050, unk058, mLock, pSinksA_pBuffer, unk070, unk078;
+    uint64_t pPendingRegistersA_pBuffer, unk088, unk090, pPendingUnregistersA_pBuffer, unk0a0, unk0a8;
     uint64_t unk0b0;
     TESObjectCELL* GetParentCell() const { return pParentCell; }
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
-    uint64_t unk0f0, unk0f8, unk100, unk108;
+    uint64_t pLoadedData, pInventoryList, spExtraList, unk108;
 };
 
 class Actor : public TESObjectREFR
@@ -626,39 +626,39 @@ public:
     uint64_t unk580, unk588, unk590, unk598, unk5a0, unk5a8;
     uint64_t unk5b0, unk5b8, unk5c0, unk5c8, unk5d0, unk5d8;
     uint64_t unk5e0, unk5e8, unk5f0, unk5f8, unk600, unk608;
-    uint64_t unk610, unk618, unk620, unk628, unk630, unk638;
-    uint64_t unk640, unk648, unk650, unk658, unk660, unk668;
-    uint64_t unk670, unk678, unk680, unk688, unk690, unk698;
+    uint64_t unk610, unk618, unk620, ActorToDisplayOnHUDLock, QuestTargetLock, unk638;
+    uint64_t unk640, unk648, CrimeGoldMap_pTerminator, unk658, CrimeGoldMap_pTable, unk668;
+    uint64_t unk670, unk678, StolenItemValueMap_pTerminator, unk688, StolenItemValueMap_pTable, unk698;
     uint64_t unk6a0, unk6a8, unk6b0, unk6b8, unk6c0, unk6c8;
-    uint64_t unk6d0, unk6d8, unk6e0, unk6e8, unk6f0, unk6f8;
+    uint64_t unk6d0, unk6d8, FactionOwnerFriendsMap_pTerminator, unk6e8, FactionOwnerFriendsMap_pTable, unk6f8;
     uint64_t unk700, unk708, unk710, unk718, unk720, unk728;
-    uint64_t unk730, unk738, unk740, unk748, unk750, unk758;
-    uint64_t unk760, unk768, unk770, unk778, unk780, unk788;
-    uint64_t unk790, unk798, unk7a0, unk7a8, unk7b0, unk7b8;
-    uint64_t unk7c0, unk7c8, unk7d0, unk7d8, unk7e0, unk7e8;
-    uint64_t unk7f0, unk7f8, unk800, unk808, unk810, unk818;
-    uint64_t unk820, unk828, unk830, unk838, unk840, unk848;
-    uint64_t unk850, unk858, unk860, unk868, unk870, unk878;
-    uint64_t unk880, unk888, unk890, unk898, unk8a0, unk8a8;
-    uint64_t unk8b0, unk8b8, unk8c0, unk8c8, unk8d0, unk8d8;
-    uint64_t unk8e0, unk8e8, unk8f0, unk8f8, unk900, unk908;
-    uint64_t unk910, unk918, unk920, unk928, unk930, unk938;
-    uint64_t unk940, unk948, unk950, unk958, unk960, unk968;
-    uint64_t unk970, unk978, unk980, unk988, unk990, unk998;
-    uint64_t unk9a0, unk9a8, unk9b0, unk9b8, unk9c0, unk9c8;
-    uint64_t unk9d0, unk9d8, unk9e0, unk9e8, unk9f0, unk9f8;
-    uint64_t unka00, unka08, unka10, unka18, unka20, unka28;
-    uint64_t unka30, unka38, unka40, unka48, unka50, unka58;
+    uint64_t unk730, CurrentMapMarkers_pBuffer, unk740, unk748, VelocityArray_pBuffer, unk758;
+    uint64_t unk760, RunesCast_pBuffer, unk770, unk778, pAnimationImageSpaceModifierA_pBuffer, unk788;
+    uint64_t unk790, pAnimationImageSpaceInstanceA_pBuffer, unk7a0, unk7a8, PlayerLights_pBuffer, unk7b8;
+    uint64_t unk7c0, listQuestLog_m_item, listQuestLog_m_pkNext, listObjectives_pBuffer, unk7e0, unk7e8;
+    uint64_t unk7f0, unk7f8, unk800, QuestTargets_pTerminator, unk810, QuestTargets_pTable;
+    uint64_t unk820, unk828, unk830, CurrentSayOnceInfosMap_pTerminator, unk840, CurrentSayOnceInfosMap_pTable;
+    uint64_t unk850, unk858, unk860, CurrentSpeechRepeatMap_pTerminator, unk870, CurrentSpeechRepeatMap_pTable;
+    uint64_t unk880, DroppedRefList_m_pkNext, unk890, unk898, RandomDoorSpaceMap_m_ppkHashTable, unk8a8;
+    uint64_t pCachedWorldspace, unk8b8, unk8c0, unk8c8, unk8d0, unk8d8;
+    uint64_t unk8e0, kQueuedTargetLoc_pWorld, kQueuedTargetLoc_pInterior, kQueuedTargetLoc_pTransitionTel, unk900, unk908;
+    uint64_t unk910, kQueuedTargetLoc_pWalkThroughDoor, kQueuedTargetLoc_pfnArrivalFunc, kQueuedTargetLoc_iArrivalFuncData, unk930, unk938;
+    uint64_t unk940, QueuedFlightLoc_pWorld, QueuedFlightLoc_pInterior, QueuedFlightLoc_pTransitionTel, unk960, unk968;
+    uint64_t unk970, QueuedFlightLoc_pWalkThroughDoor, QueuedFlightLoc_pfnArrivalFunc, QueuedFlightLoc_iArrivalFuncData, unk990, unk998;
+    uint64_t unk9a0, unk9a8, unk9b0, unk9b8, pFlightMountPathingSolution, pFlightMountPreloadCell;
+    uint64_t MagicFailureSound, RumorTopicInfoList_pBuffer, unk9e0, unk9e8, unk9f0, pClosestConversation;
+    uint64_t pAIConversationRunning, unka08, unka10, unka18, spIronsightsDOFInstance, pCurrentPrisonFaction;
+    uint64_t unka30, spAutoAimDebugSphere, pCurrHolotape, soundHand, unka50, unka58;
     uint64_t unka60, unka68, unka70, unka78, unka80, unka88;
     uint64_t unka90, unka98, unkaa0, unkaa8, unkab0, unkab8;
     uint64_t unkac0, unkac8, unkad0, unkad8, unkae0, unkae8;
     uint64_t unkaf0, unkaf8, unkb00, unkb08, unkb10, unkb18;
-    uint64_t unkb20, unkb28, unkb30, unkb38, unkb40, unkb48;
-    uint64_t unkb50, unkb58, unkb60, unkb68, unkb70, unkb78;
-    uint64_t unkb80, unkb88, unkb90, unkb98, unkba0, unkba8;
-    uint64_t unkbb0, unkbb8, unkbc0, unkbc8, unkbd0, unkbd8;
-    uint64_t unkbe0, unkbe8, unkbf0, unkbf8, unkc00, unkc08;
-    uint64_t unkc10, unkc18, unkc20, unkc28, unkc30, unkc38;
+    uint64_t unkb20, PlayerCurrentCommandType_OptionalValue, PlayerCurrentCommandType_DataLock, GrabSpringA_pBuffer, unkb40, unkb48;
+    uint64_t unkb50, unkb58, unkb60, unkb68, sp1stPersonBipedAnim, sp1stPerson3D;
+    uint64_t p1stPersonTorso, p1stPersonEye, unkb90, unkb98, unkba0, unkba8;
+    uint64_t unkbb0, unkbb8, unkbc0, pPlayerMarkerPath, unkbd0, pDefaultClass;
+    uint64_t unkbe0, unkbe8, unkbf0, unkbf8, pPendingPoison, iLastPlayingTimeUpdate;
+    uint64_t iTotalPlayingTime, unkc18, pLastKnownGoodLocation, sp1stPersonLight, sp3rdPersonLight, spPipboyLight;
     uint64_t spNiPipboyLight_m_pObject;
     float fDropAngleMod;
     float fLastDropAngleMod;
@@ -775,7 +775,7 @@ bool PlayerCharacter::GetDropPoint(TESBoundObject* apObject, NiPoint3& aPoint, b
             hknpAnyHitCollector hitCollector;
             hknpClosestPointsQuery query;
             query.m_shape = pShape;
-            query.m_filterInfo = CFilter(0x2e, pPlayer->GetCollisionFilter().GetGroup(), 0).uiFilter;
+            query.m_filterData_m_collisionFilterInfo = CFilter(0x2e, pPlayer->GetCollisionFilter().GetGroup(), 0).uiFilter;
 
             hkVector4f location;
             location(0) = aPoint.x * fBS2HkScaleSC_PlayerCharacter;
@@ -823,19 +823,19 @@ bhkPickData::bhkPickData(CFilter filter, const NiPoint3& origin, const NiPoint3&
     unk000.setZero();
     unk010.setZero();
     unk050.setZero();
-    unk060.setZero();
-    unk070.setZero();
+    npResult_m_position.setZero();
+    npResult_m_normal.setZero();
     unk080.setZero();
     unk090.setZero();
     unk0a0.setZero();
     unk0b0.setZero();
     spCastWorld = 0;
-    customCollideLayers = 0;
+    CustomCollideLayers = 0;
     pnpCollector = 0;
     eCollectorType = bhkPickData_COLLECTOR_TYPE::INVALID;
-    incrementPickTime = true;
-    allowFailedPicks = true;
-    pickFailed = false;
+    IncrementPickTime = true;
+    AllowFailedPicks = true;
+    bPickFailed = false;
 
     hkVector4f o;
     o.set(origin.x * scale, origin.y * scale, origin.z * scale, 0.0f);
@@ -843,13 +843,13 @@ bhkPickData::bhkPickData(CFilter filter, const NiPoint3& origin, const NiPoint3&
     d.set(direction.x, direction.y, direction.z, length * scale);
     hkVector4fComparison eqz = d.equalZero();
     d.zeroIfTrue(eqz);
-    unk030 = d;
+    npCastQuery_m_ray_m_direction = d;
     hkVector4f inv;
     inv.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(d);
     hkVector4fComparison neg = d.lessZero();
     inv.setInt24W(neg.getMask<hkVector4ComparisonMask::MASK_XYZ>());
-    unk040 = inv;
-    unk020 = o;
+    npCastQuery_m_ray_m_invDirection = inv;
+    npCastQuery_m_ray_m_origin = o;
     hkVector4f f;
     f.setZero();
     f.setInt24W(filter.uiFilter);

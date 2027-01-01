@@ -220,10 +220,10 @@ class hkpRackAndPinionConstraintData : public hkpConstraintData
 {
 public:
     char pad20[0x10];
-    hkRotationf m_rotationA;   // +0x30
-    __m128 m_translationA;     // +0x60
-    hkRotationf m_rotationB;   // +0x70
-    __m128 m_translationB;     // +0xa0
+    hkRotationf m_atoms_m_transforms_m_transformA_m_rotation;   // +0x30
+    __m128 m_atoms_m_transforms_m_transformA_m_translation;     // +0x60
+    hkRotationf m_atoms_m_transforms_m_transformB_m_rotation;   // +0x70
+    __m128 m_atoms_m_transforms_m_transformB_m_translation;     // +0xa0
     char padb0[4];
     float m_pinionRadiusOrScrewPitch; // +0xb4
     char padb8[8];
@@ -232,7 +232,7 @@ public:
 
 hkBool hkpRackAndPinionConstraintData::isValid() const
 {
-    return m_rotationA.isOrthonormal() && m_rotationB.isOrthonormal() && !hkMath::equal(0.0f, m_pinionRadiusOrScrewPitch);
+    return m_atoms_m_transforms_m_transformA_m_rotation.isOrthonormal() && m_atoms_m_transforms_m_transformB_m_rotation.isOrthonormal() && !hkMath::equal(0.0f, m_pinionRadiusOrScrewPitch);
 }
 }   // namespace ns_hkpRackAndPinionConstraintData_isValid
 
@@ -276,16 +276,16 @@ void hkpRackAndPinionConstraintData_getRuntimeInfo(const hkpRackAndPinionConstra
 // @f4 0x141f77060  Havok/physics/constraint/data/rackandpinion/hkpRackAndPinionConstraintData.h:69
 // A partially initialised description record: two 16-bit type codes.  src: reasoned name
 struct Record {
-    uint16_t first;           // 0x00
+    uint16_t m_transforms_m_type;           // 0x00
     uint8_t pad002[0x8e];     // 0x02
-    uint16_t second;          // 0x90
+    uint16_t m_rackAndPinion_m_type;          // 0x90
 };
 
 // Fills in the two type codes and returns the record.  src: reasoned name
 Record* hkpRackAndPinionConstraintData_Atoms_ctor(Record* self)
 {
-    self->first = 2;
-    self->second = 0x15;
+    self->m_transforms_m_type = 2;
+    self->m_rackAndPinion_m_type = 0x15;
     return self;
 }
 

@@ -50,8 +50,8 @@ class hkbRotateCharacterModifier
 public:
     virtual void setInternalState(hkReferencedObject const& internalStateIn);
 
-    unsigned __int64 unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    unsigned __int64 unk40, unk48, unk50, unk58, unk60, unk68;
+    unsigned __int64 unk08, m_variableBindingSet, m_cachedBindables_m_data, unk20, unk28, m_userData, m_name;
+    unsigned __int64 unk40, m_nodeInfo, unk50, unk58, unk60, unk68;
     float m_angle;
 };
 
@@ -68,14 +68,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbRotateCharacterModifierInternalState_vftable[];
 
 Object* hkbRotateCharacterModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbRotateCharacterModifierInternalState_vftable;
     return apArg1;
 }

@@ -26,10 +26,10 @@ __forceinline void operator delete(void* apPtr) throw()
 
 struct CallbackLock
 {
-    CallbackLock() throw() : owningThread(0), lockCount(0) {}
+    CallbackLock() throw() : OwningThread(0), uiLockCount(0) {}
 
-    unsigned int owningThread;
-    volatile unsigned int lockCount;
+    unsigned int OwningThread;
+    volatile unsigned int uiLockCount;
 };
 
 struct BSIntrusiveRefCounted

@@ -61,12 +61,12 @@ float TESRace_GetExplosionGenericDebrisScale(TESRace* self, BGSBodyPart* apBodyP
 // src: TESRace record loader and its idle chatter subrecords.
 
 struct IdleChatterTime {
-  float minimum, maximum;
+  float fMin, fMax;
 };
 struct IdleChatterTimeEntry {
-  TESRace *key;
-  IdleChatterTime value;
-  IdleChatterTimeEntry *next;
+  TESRace *Key;
+  IdleChatterTime Value;
+  IdleChatterTimeEntry *pNext;
 };
 struct OverwriteExisting {};
 extern void BSCRC32_GenerateCRC_uint64(unsigned *result, TESRace *key, unsigned seed);
@@ -89,9 +89,9 @@ struct IdleChatterTimeMap {
     IdleChatterTimeEntry *match = 0;
     if (entries) {
       IdleChatterTimeEntry *entry = entries + ((capacity - 1) & index);
-      if (entry && entry->next) {
-        while (entry && entry->key != key) {
-          entry = entry->next;
+      if (entry && entry->pNext) {
+        while (entry && entry->Key != key) {
+          entry = entry->pNext;
           if (!entry)
             break;
           if (entry == end)
@@ -101,7 +101,7 @@ struct IdleChatterTimeMap {
       }
     }
     if (match) {
-      result = match->value;
+      result = match->Value;
       return true;
     }
     return false;
@@ -119,35 +119,35 @@ void TESRace::SetChatterMaxValue(float amount) {
   IdleChatterTime value = {0.0f, 0.0f};
   TESRace *target = this;
   bool found = TESRace_AllIdleChatterMinMaxMap_at_8.find(target, value);
-  if ((!found || value.minimum == 0.0f) && amount == 0.0f) {
+  if ((!found || value.fMin == 0.0f) && amount == 0.0f) {
     size_t index = TESRace_AllIdleChatterMinMaxMap_at_8.hash(this);
     if (!TESRace_AllIdleChatterMinMaxMap_at_8.entries)
       return;
     IdleChatterTimeEntry *entry =
         TESRace_AllIdleChatterMinMaxMap_at_8.entries + ((TESRace_AllIdleChatterMinMaxMap_at_8.capacity - 1) & index);
-    if (!entry->next)
+    if (!entry->pNext)
       return;
     IdleChatterTimeEntry *previous = 0;
     do {
-      if (entry->key == this) {
-        IdleChatterTimeEntry *next = entry->next;
+      if (entry->Key == this) {
+        IdleChatterTimeEntry *next = entry->pNext;
         if (next == TESRace_AllIdleChatterMinMaxMap_at_8.end) {
           if (previous)
-            previous->next = TESRace_AllIdleChatterMinMaxMap_at_8.end;
-          entry->next = 0;
+            previous->pNext = TESRace_AllIdleChatterMinMaxMap_at_8.end;
+          entry->pNext = 0;
         } else {
-          entry->next = 0;
+          entry->pNext = 0;
           memcpy_s(entry, sizeof(*entry), next, sizeof(*next));
-          next->next = 0;
+          next->pNext = 0;
         }
         ++TESRace_AllIdleChatterMinMaxMap_at_8.freeCount;
         return;
       }
       previous = entry;
-      entry = entry->next;
+      entry = entry->pNext;
     } while (entry != TESRace_AllIdleChatterMinMaxMap_at_8.end);
   } else {
-    value.maximum = amount;
+    value.fMax = amount;
     TESRace_AllIdleChatterMinMaxMap_at_8.insert(this, value);
   }
 }
@@ -157,23 +157,23 @@ void TESRace::SetChatterMaxValue(float amount) {
 namespace ns_TESRace_SetChatterMinValue {
 // src: TESRace record loader and its idle chatter subrecords.
 struct TESRace;
-struct IdleChatterTime {
-  float minimum, maximum;
+struct IDLE_CHATTER_VALUE {
+  float fMin, fMax;
 };
-struct IdleChatterTimeEntry {
-  TESRace *key;
-  IdleChatterTime value;
-  IdleChatterTimeEntry *next;
+struct BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE {
+  TESRace *Key;
+  IDLE_CHATTER_VALUE Value;
+  BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE *pNext;
 };
 struct OverwriteExisting {};
 extern void BSCRC32_GenerateCRC_uint64(unsigned *result, TESRace *key, unsigned seed);
 struct IdleChatterTimeMap {
   unsigned state, capacity, freeCount, lastFree;
-  IdleChatterTimeEntry *end;
+  BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE *end;
   void *allocator;
-  IdleChatterTimeEntry *entries;
-  bool BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor(IdleChatterTimeEntry *, unsigned, TESRace *const &,
-                     const IdleChatterTime &, const OverwriteExisting &);
+  BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE *entries;
+  bool BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor(BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE *, unsigned, TESRace *const &,
+                     const IDLE_CHATTER_VALUE &, const OverwriteExisting &);
   void BSTScatterTableBase_Rehash_TESRace();
 
   static unsigned hash(TESRace *key) {
@@ -181,14 +181,14 @@ struct IdleChatterTimeMap {
     BSCRC32_GenerateCRC_uint64(&result, key, 0);
     return result;
   }
-  bool find(TESRace *const &key, IdleChatterTime &result) const {
+  bool find(TESRace *const &key, IDLE_CHATTER_VALUE &result) const {
     size_t index = hash(key);
-    IdleChatterTimeEntry *match = 0;
+    BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE *match = 0;
     if (entries) {
-      IdleChatterTimeEntry *entry = entries + ((capacity - 1) & index);
-      if (entry && entry->next) {
-        while (entry && entry->key != key) {
-          entry = entry->next;
+      BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE *entry = entries + ((capacity - 1) & index);
+      if (entry && entry->pNext) {
+        while (entry && entry->Key != key) {
+          entry = entry->pNext;
           if (!entry)
             break;
           if (entry == end)
@@ -198,12 +198,12 @@ struct IdleChatterTimeMap {
       }
     }
     if (match) {
-      result = match->value;
+      result = match->Value;
       return true;
     }
     return false;
   }
-  void insert(TESRace *key, const IdleChatterTime &value) {
+  void insert(TESRace *key, const IDLE_CHATTER_VALUE &value) {
     unsigned index = hash(key);
     OverwriteExisting overwrite;
     while (!BSTScatterTableKernel_SetAt_TESRace_IDLE_CHATTER_VALUE_NoOpPreviousValueFunctor(entries, index, key, value, overwrite))
@@ -213,38 +213,38 @@ struct IdleChatterTimeMap {
 extern IdleChatterTimeMap TESRace_AllIdleChatterMinMaxMap_at_8;
 
 void TESRace_SetChatterMinValue(TESRace *key, float afMin) {
-  IdleChatterTime chatterdata = {0.0f, 0.0f};
+  IDLE_CHATTER_VALUE chatterdata = {0.0f, 0.0f};
   TESRace *target = key;
   bool found = TESRace_AllIdleChatterMinMaxMap_at_8.find(target, chatterdata);
-  if ((!found || chatterdata.maximum == 0.0f) && afMin == 0.0f) {
+  if ((!found || chatterdata.fMax == 0.0f) && afMin == 0.0f) {
     size_t index = TESRace_AllIdleChatterMinMaxMap_at_8.hash(key);
     if (!TESRace_AllIdleChatterMinMaxMap_at_8.entries)
       return;
-    IdleChatterTimeEntry *entry =
+    BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE *entry =
         TESRace_AllIdleChatterMinMaxMap_at_8.entries + ((TESRace_AllIdleChatterMinMaxMap_at_8.capacity - 1) & index);
-    if (!entry->next)
+    if (!entry->pNext)
       return;
-    IdleChatterTimeEntry *previous = 0;
+    BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE *previous = 0;
     do {
-      if (entry->key == key) {
-        IdleChatterTimeEntry *next = entry->next;
+      if (entry->Key == key) {
+        BSTScatterTableEntry_TESRace_ptr_IDLE_CHATTER_VALUE *next = entry->pNext;
         if (next == TESRace_AllIdleChatterMinMaxMap_at_8.end) {
           if (previous)
-            previous->next = TESRace_AllIdleChatterMinMaxMap_at_8.end;
-          entry->next = 0;
+            previous->pNext = TESRace_AllIdleChatterMinMaxMap_at_8.end;
+          entry->pNext = 0;
         } else {
-          entry->next = 0;
+          entry->pNext = 0;
           memcpy_s(entry, sizeof(*entry), next, sizeof(*next));
-          next->next = 0;
+          next->pNext = 0;
         }
         ++TESRace_AllIdleChatterMinMaxMap_at_8.freeCount;
         return;
       }
       previous = entry;
-      entry = entry->next;
+      entry = entry->pNext;
     } while (entry != TESRace_AllIdleChatterMinMaxMap_at_8.end);
   } else {
-    chatterdata.minimum = afMin;
+    chatterdata.fMin = afMin;
     TESRace_AllIdleChatterMinMaxMap_at_8.insert(key, chatterdata);
   }
 }

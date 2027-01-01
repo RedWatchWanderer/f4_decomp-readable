@@ -120,7 +120,7 @@ public:
     bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);              // reads the current chunk
 
     uint8_t pad000[0x2b8];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class ScrapHeap
@@ -156,16 +156,16 @@ namespace BSResource
         ID(const char* path);
         ID& operator=(const ID& other)
         {
-            m_dir = other.m_dir;
-            const uint64_t fileAndExt = ((uint64_t)other.m_ext << 32) | other.m_file;
-            m_file = (uint32_t)fileAndExt;
-            m_ext = (uint32_t)(fileAndExt >> 32);
+            uiDir = other.uiDir;
+            const uint64_t fileAndExt = ((uint64_t)other.uiExt << 32) | other.uiFile;
+            uiFile = (uint32_t)fileAndExt;
+            uiExt = (uint32_t)(fileAndExt >> 32);
             return *this;
         }
 
-        uint32_t m_file;    // 00
-        uint32_t m_ext;     // 04
-        uint32_t m_dir;     // 08
+        uint32_t uiFile;    // 00
+        uint32_t uiExt;     // 04
+        uint32_t uiDir;     // 08
     };
 }
 
@@ -217,9 +217,9 @@ inline void SortCuePoints(FloatArray& array)
 
 struct LoopData
 {
-    float m_begin;          // 00
-    float m_end;            // 04
-    uint32_t m_count;       // 08
+    float fLoopBegin;          // 00
+    float fLoopEnd;            // 04
+    uint32_t uiLoopCount;       // 08
 };
 
 class BGSMusicTrack
@@ -249,11 +249,11 @@ class BGSMusicSingleTrack : public BGSMusicTrack
 public:
     void Load(TESFile* file);
 
-    BSResource::ID m_trackID;       // 18 ANAM
-    BSResource::ID m_finaleID;      // 24 BNAM
-    FloatArray m_cuePoints;         // 30 FNAM
+    BSResource::ID TrackID;       // 18 ANAM
+    BSResource::ID FinaleID;      // 24 BNAM
+    FloatArray CuePointsA;         // 30 FNAM
     uint8_t pad48[0x58 - 0x48];
-    LoopData* m_loopData;           // 58 LNAM
+    LoopData* pLoopData;           // 58 LNAM
 };
 
 // src: reasoned name (vtable slot 12 of BGSMusicSingleTrack: reads the track's chunks)
@@ -266,27 +266,27 @@ void BGSMusicSingleTrack::Load(TESFile* apFile)
             case CHUNK_ANAM: {
                 char pmessage[0x104];
                 if (apFile->TESFile_GetChunkData_uint(pmessage, sizeof(pmessage))) {
-                    m_trackID = BSResource::ID(ResourcePath(pmessage, "music\\").m_path);
+                    TrackID = BSResource::ID(ResourcePath(pmessage, "music\\").m_path);
                 }
                 break;
             }
             case CHUNK_BNAM: {
                 char pmessage[0x104];
                 if (apFile->TESFile_GetChunkData_uint(pmessage, sizeof(pmessage))) {
-                    m_finaleID = BSResource::ID(ResourcePath(pmessage, "music\\").m_path);
+                    FinaleID = BSResource::ID(ResourcePath(pmessage, "music\\").m_path);
                 }
                 break;
             }
             case CHUNK_FNAM: {
-                const uint32_t size = apFile->m_chunkSize;
+                const uint32_t size = apFile->m_actualChunkSize;
                 const uint32_t count = size >> 2;
-                m_cuePoints.SetSize(count);
+                CuePointsA.SetSize(count);
                 float* cuePoints = (float*)GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Allocate(size, 8);
                 apFile->TESFile_GetChunkData_uint(cuePoints, size);
                 for (uint32_t i = 0; i < count; ++i)
-                    m_cuePoints.data_()[i] = cuePoints[i];
+                    CuePointsA.data_()[i] = cuePoints[i];
                 GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Deallocate(cuePoints);
-                SortCuePoints(m_cuePoints);
+                SortCuePoints(CuePointsA);
                 break;
             }
             case CHUNK_LNAM: {
@@ -294,13 +294,13 @@ void BGSMusicSingleTrack::Load(TESFile* apFile)
                 void* memory = GetMemoryManager().Allocate(sizeof(LoopData), 0, false);
                 if (memory) {
                     loopData = static_cast<LoopData*>(memory);
-                    loopData->m_begin = 0;
-                    loopData->m_end = 0;
-                    loopData->m_count = 0;
+                    loopData->fLoopBegin = 0;
+                    loopData->fLoopEnd = 0;
+                    loopData->uiLoopCount = 0;
                 } else {
                     loopData = 0;
                 }
-                m_loopData = loopData;
+                pLoopData = loopData;
                 apFile->TESFile_GetChunkData_uint(loopData, sizeof(LoopData));
                 break;
             }
@@ -361,8 +361,8 @@ class BGSMusicTrack : public BSIMusicTrack {
 class BGSMusicSingleTrack : public BGSMusicTrack {
     virtual void DoUpdate();
     struct LoopData {
-        float fStart; // inferred names
-        float fEnd;
+        float fLoopBegin; // inferred names
+        float fLoopEnd;
     };
     BSResource::ID TrackID;
     BSResource::ID FinaleID;
@@ -403,9 +403,9 @@ void BGSMusicSingleTrack::DoUpdate()
         }
     } else if (GetStatus() == Playing && uiLoopsRemaining && pLoopData &&
                uiLastKnownPlaybackPosition != hTrackHandle.GetPlaybackPosition()) {
-        uint32_t end = BSAudioUtil::SecondsToMilliseconds(pLoopData->fEnd);
+        uint32_t end = BSAudioUtil::SecondsToMilliseconds(pLoopData->fLoopEnd);
         if (uicurrentTime >= end || end - uicurrentTime < 50) {
-            hTrackHandle.Seek(BSAudioUtil::SecondsToMilliseconds(pLoopData->fStart));
+            hTrackHandle.Seek(BSAudioUtil::SecondsToMilliseconds(pLoopData->fLoopBegin));
             --uiLoopsRemaining;
             uiLastKnownPlaybackPosition = uicurrentTime;
         }
@@ -533,9 +533,9 @@ void BGSMusicSingleTrack_ApplySettings(Track* self, int32_t argument)
 namespace ns_BGSMusicSingleTrack_DoFinish {
 namespace BSResource {
 struct ID {
-    unsigned int file;
-    unsigned int ext;
-    unsigned int dir;
+    unsigned int uiFile;
+    unsigned int uiExt;
+    unsigned int uiDir;
 };
 }
 
@@ -611,7 +611,7 @@ void BGSMusicSingleTrack::DoFinish(bool abImmediate, float afFadeTime)
         unsigned int endMs = BSAudioUtil::SecondsToMilliseconds(items[count - 1]);
         unsigned int position = uiLastKnownPlaybackPosition;
         uiNextCuePoint = FindClosestCuePoint(&CuePointsA, position * fSecondsPerMillisecondC_BGSMusicSingleTrack);
-        if (CuePointsA.size != 0 && FinaleID.file != 0 && endMs > position) {
+        if (CuePointsA.size != 0 && FinaleID.uiFile != 0 && endMs > position) {
             BSAudioManager* audio = BSAudioManager_QInstance();
             audio->GetSoundHandleByFile(hFinaleHandle, FinaleID, 0xb2, 0x40, 0);
             BGSDefaultObjectManager* mgr = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -647,9 +647,9 @@ class BSSoundHandle
 public:
     bool BSSoundHandle_FadeTo(uint16_t volume, uint16_t milliseconds);   // fades the sound
 
-    uint32_t soundID;
-    bool assumeSuccess;
-    int8_t state;
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    int8_t eState;
 };
 
 // src: RTTI (BSIMusicTrack); trackStatus after CommonLibF4 FormComponents.h
@@ -673,12 +673,12 @@ public:
     void DoSetDuckingAttenuation(uint16_t ducking);   // DoSetDuckingAttenuation (src: CommonLibF4 FormComponents.h, BSIMusicTrack slot 09)
 
     unsigned char unknown010[0x50];
-    BSSoundHandle soundHandle;   // 060
+    BSSoundHandle hTrackHandle;   // 060
 };
 
 void BGSMusicSingleTrack::DoSetDuckingAttenuation(uint16_t ausDucking)
 {
-    soundHandle.BSSoundHandle_FadeTo(ausDucking, BSAudioUtil_ClampFadeTimeSeconds(fMusicDuckingSeconds_uValue_str));
+    hTrackHandle.BSSoundHandle_FadeTo(ausDucking, BSAudioUtil_ClampFadeTimeSeconds(fMusicDuckingSeconds_uValue_str));
 }
 }   // namespace ns_BGSMusicSingleTrack_DoSetDuckingAttenuation
 
@@ -691,7 +691,7 @@ void BSSoundHandle_FadeTo(void* self, uint32_t a, uint32_t b);
 struct BGSMusicSingleTrack
 {
     char pad[0x60];
-    char member[8];
+    char hTrackHandle[8];
 
     void DoClearDucking();
 };
@@ -699,7 +699,7 @@ struct BGSMusicSingleTrack
 void BGSMusicSingleTrack::DoClearDucking()
 {
     uint16_t v = BSAudioUtil_ClampFadeTimeSeconds(fMusicUnDuckingSeconds_uValue_str);
-    BSSoundHandle_FadeTo(member, 0, v);
+    BSSoundHandle_FadeTo(hTrackHandle, 0, v);
 }
 }   // namespace ns_BGSMusicSingleTrack_DoClearDucking
 
@@ -735,12 +735,12 @@ public:
     float GetDurationImpl() const;   // GetDurationImpl (src: CommonLibF4 FormComponents.h, BSIMusicTrack slot 05)
 
     unsigned char unknown010[0x50];
-    BSSoundHandle soundHandle;   // 060
+    BSSoundHandle hTrackHandle;   // 060
 };
 
 float BGSMusicSingleTrack::GetDurationImpl() const
 {
-    return static_cast<float>(soundHandle.GetDuration()) * fSecondsPerMillisecondC_BGSMusicSingleTrack;
+    return static_cast<float>(hTrackHandle.GetDuration()) * fSecondsPerMillisecondC_BGSMusicSingleTrack;
 }
 }   // namespace ns_BGSMusicSingleTrack_GetDurationImpl
 
@@ -830,35 +830,35 @@ void QuickSort_float_ArrayQuickSortFunctor_float_BSTArrayHeapAllocator(CountedLi
 namespace ns_QuickSort_float_BSTArrayHeapAllocator {
 
 // An array sorted in place; the element count sits at +0x10.  src: reasoned name
-struct SortedArray {
+struct BSTArray_float {
     char unknown000[0x10];
-    uint32_t size;
+    uint32_t iSize;
 
     void QuickSort_float_BSTArrayHeapAllocator();
 };
 
-uint32_t ArrayPartitionRecursive_float_ArrayQuickSortFunctor(SortedArray* array, Less* less, uint32_t low, uint32_t high);
-void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(SortedArray* array, Less* less, uint32_t low, uint32_t high);
+uint32_t ArrayPartitionRecursive_float_ArrayQuickSortFunctor(BSTArray_float* array, Less* less, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(BSTArray_float* array, Less* less, uint32_t low, uint32_t high);
 
 // Quick-sorts the whole array with the given ordering: partition, then sort each side.  src: reasoned name
 template <class Compare>
-inline void SortAll(SortedArray* array, Compare* compare)
+inline void SortAll(BSTArray_float* array, Compare* compare)
 {
-    uint32_t count = array->size;
+    uint32_t count = array->iSize;
     if (count > 1) {
         uint32_t high = count - 1;
         if (0 < high) {
             uint32_t pivot = ArrayPartitionRecursive_float_ArrayQuickSortFunctor(array, compare, 0, high);
             if (0 < pivot)
                 ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(array, compare, 0, pivot - 1);
-            if (pivot < array->size - 1)
+            if (pivot < array->iSize - 1)
                 ArrayQuickSortRecursive_float_ArrayQuickSortFunctor(array, compare, pivot + 1, high);
         }
     }
 }
 
 // Sorts the whole array.
-void SortedArray::QuickSort_float_BSTArrayHeapAllocator()
+void BSTArray_float::QuickSort_float_BSTArrayHeapAllocator()
 {
     SortAll(this, &Less());
 }
@@ -1316,7 +1316,7 @@ extern char atexit_registerBGSMusicSingleTrackTrack;
 
 struct Registry {
     uint8_t pad_00[0xd8];
-    void* table;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, int flag_a, int flag_b);
@@ -1340,7 +1340,7 @@ int init_registerBGSMusicSingleTrackTrack() {
         uint32_t key;
         BSCRC32_GenerateCRC_2(&key, id, 0);
         uint32_t hash = key;
-        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(registry, registry->table, hash, &id, &factory, &result)) {
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicPaletteTrack(registry, registry->pTable, hash, &id, &factory, &result)) {
             BSTScatterTableBase_Rehash_BSIMusicTrack(registry);
         }
     }

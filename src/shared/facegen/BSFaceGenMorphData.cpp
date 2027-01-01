@@ -44,10 +44,10 @@ namespace ns_BSFaceGenMorphData_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -57,10 +57,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BSFaceGenMorphData_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -174,8 +174,8 @@ struct BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch
     BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch();
     ~BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch();
 
-    Counted* object;  // 00
-    void* extra;      // 08
+    Counted* pStoreBlock;  // 00
+    void* pAddress;      // 08
 };
 
 struct BSFaceGenMorphDataHead_ApplyDynamicMorph_MorphOwner;
@@ -386,7 +386,7 @@ void        BSFixedString_ctor_2(void* dest, const void* source) throw();       
 struct FffTriFileDataS
 {
     uint8_t  unk00[0x10];
-    uint32_t count; // 0x10
+    uint32_t diffMorphList_iSize; // 0x10
 };
 
 // src: reasoned
@@ -403,7 +403,7 @@ void BSFaceGenMorphDataHead::BSFaceGenMorphDataHead_GetDiffMorphNames(void* arMo
 {
     TableLock maccess;
     CompactingStore_Accessor_ctor(&maccess);
-    uint32_t uisize = rTri->count;
+    uint32_t uisize = rTri->diffMorphList_iSize;
     if (uisize > 0xB0)
         uisize = 0xB0;
     for (uint32_t i = 0; i < uisize; ++i)
@@ -425,29 +425,29 @@ namespace ns_BSFaceGenMorphDataHead_GetMorphByIndex {
 void* FffTriFileDataS_GetDiffMorph(void* arrays, void* context, uint32_t index);
 void* FffTriFileDataS_GetStatMorph(void* arrays, void* context, uint32_t index);
 
-struct LookupOwner {
+struct BSFaceGenMorphDataHead {
     uint64_t reserved0;
     uint64_t reserved8;
-    void* records;
-    uint8_t mapping[0x6c];
+    void* rTri;
+    uint8_t MorphMapping[0x6c];
 
     // src: reasoned name -- scans the byte-key mapping and resolves a record from one of the two arrays.
     void* FindRecord(void* context, uint8_t key);
 };
 
-void* LookupOwner::FindRecord(void* arAccessor, uint8_t aeMatchingIndex)
+void* BSFaceGenMorphDataHead::FindRecord(void* arAccessor, uint8_t aeMatchingIndex)
 {
     void* found = nullptr;
     for (uint32_t i = 0; i < 0x6c; i += 2) {
         if (found)
             break;
-        if (mapping[i] == aeMatchingIndex) {
-            uint32_t slot = mapping[i + 1];
+        if (MorphMapping[i] == aeMatchingIndex) {
+            uint32_t slot = MorphMapping[i + 1];
             void* match = nullptr;
             if (slot < 0xb0)
-                match = FffTriFileDataS_GetDiffMorph(records, arAccessor, slot);
+                match = FffTriFileDataS_GetDiffMorph(rTri, arAccessor, slot);
             else if (slot < 0xff)
-                match = FffTriFileDataS_GetStatMorph(records, arAccessor, slot - 0xb0);
+                match = FffTriFileDataS_GetStatMorph(rTri, arAccessor, slot - 0xb0);
             found = match;
         }
     }
@@ -691,7 +691,7 @@ public:
     void UnlockDynamicData() throw();
 
     char pad158[0x164 - 0x158];
-    unsigned short usNumVertices;    // 164 (BSTriShape)
+    unsigned short VertexCount;    // 164 (BSTriShape)
 };
 
 // src: PC_PDB_2019 (NiExtraData, reduced)
@@ -724,7 +724,7 @@ BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry* apMesh) thr
     MemoryContextScope scope(0x50);
     BSDynamicTriShape* pdtri = apMesh->IsDynamicTriShape();
     if (pdtri) {
-        iVertsCount = iVertsModelCount = pdtri->usNumVertices;
+        iVertsCount = iVertsModelCount = pdtri->VertexCount;
         AllocateBaseVerts();
         CompactingStore::Accessor maccess;
         NiPoint3* pDest = pBaseVerts;
@@ -842,7 +842,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* pString);
     ~BSFixedString();
-    void* m_pData;   // +0x00
+    void* pData;   // +0x00
 };
 
 // The global fixed string.  src: data in the executable
@@ -1054,11 +1054,11 @@ struct NiExtraData_dtor_ {
 
 class NiPoint3;
 struct BSFaceGenBaseMorphExtraData : NiExtraData_dtor_ {
-    NiPoint3* morphData;
+    NiPoint3* pBaseVerts;
 
     ~BSFaceGenBaseMorphExtraData() throw()
     {
-        void* buffer = morphData;
+        void* buffer = pBaseVerts;
         if (buffer) {
             void* manager = GetMemoryManager();
             MemoryManager_Deallocate(manager, buffer, false);
@@ -1265,18 +1265,18 @@ struct SmallArrayAllocator {
     };
 };
 
-struct SmallArray {
+struct BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4 {
     void BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory);
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 10
 };
 
-void SmallArray::BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Clear(bool abFreeMemory)
+void BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4::BSTArray_unsigned_char_BSTSmallArrayHeapAllocator_4_Clear(bool abFreeMemory)
 {
-    if (allocator.Data()) {
+    if (ExtendedBuffer.Data()) {
         if (abFreeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
     }

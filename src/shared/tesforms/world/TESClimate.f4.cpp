@@ -119,7 +119,7 @@ static inline MemoryManager &GetMemoryManager() {
 }
 
 class BSFixedString {
-    const char *data;
+    const char *pData;
 
   public:
     BSFixedString &operator=(const char *);
@@ -153,12 +153,12 @@ struct ID;
 }
 class TESGlobal;
 struct WeatherEntry {
-    TESWeather *weather;
-    unsigned chance;
-    TESGlobal *chanceVar;
+    TESWeather *pWeather;
+    unsigned uiChance;
+    TESGlobal *pChanceVar;
     void *operator new(size_t size) throw() { return GetMemoryManager().Allocate(size, 0, false); }
     void operator delete(void *ptr) { GetMemoryManager().Deallocate(ptr, false); }
-    WeatherEntry() : weather(0), chance(0), chanceVar(0) {}
+    WeatherEntry() : pWeather(0), uiChance(0), pChanceVar(0) {}
 };
 typedef BSSimpleList<WeatherEntry *> WeatherList;
 extern void BSSimpleList_WeatherEntry_RemoveAll(WeatherList *, void *, void *);
@@ -201,9 +201,9 @@ void TESClimate::MakeDefault() {
     }
     weatherList.m_item = 0;
     WeatherEntry *entry = new WeatherEntry;
-    entry->weather = dynamic_cast<TESWeather *>(TESForm::GetFormByNumericID(0x15e));
-    entry->chance = 100;
-    if (entry->weather) {
+    entry->pWeather = dynamic_cast<TESWeather *>(TESForm::GetFormByNumericID(0x15e));
+    entry->uiChance = 100;
+    if (entry->pWeather) {
         if (weatherList.m_item) {
             WeatherList *node = new WeatherNode(weatherList.m_item);
             node->m_pkNext = weatherList.m_pkNext;

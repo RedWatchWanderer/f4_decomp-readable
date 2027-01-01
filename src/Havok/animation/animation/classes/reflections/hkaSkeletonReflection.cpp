@@ -143,7 +143,7 @@ public:
 class hkaSkeleton {
 public:
     virtual void* getClass();
-    int m_referenceCount;
+    int m_memSizeAndRefCount;
     hkStringPtr m_name;
     unsigned char m_unk18[0x70];
 };

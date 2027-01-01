@@ -15,7 +15,7 @@ struct hkbCharacter;
 struct hkbCharacter
 {
     uint8_t pad0[0xc0];
-    void* mc0; // +0xc0
+    void* m_characterLuaState; // +0xc0
     void clearLuaState();
 };
 
@@ -23,11 +23,11 @@ void hkbLuaBase_closeLua(void*);
 
 void hkbCharacter::clearLuaState()
 {
-    if (mc0 != 0)
+    if (m_characterLuaState != 0)
     {
-        hkbLuaBase_closeLua(mc0);
+        hkbLuaBase_closeLua(m_characterLuaState);
     }
-    mc0 = 0;
+    m_characterLuaState = 0;
 }
 }   // namespace ns_hkbCharacter_clearLuaState
 
@@ -69,11 +69,11 @@ struct hkbBehaviorGraph
 struct hkbCharacter
 {
     uint8_t unk00[0x80];
-    hkbBehaviorGraph* listener;
+    hkbBehaviorGraph* m_behaviorGraph;
     uint8_t unk88[0x18];
-    hkbWorld* source;
+    hkbWorld* m_world;
     uint8_t unka8[0x18];
-    uint64_t handle;
+    uint64_t m_characterLuaState;
     void rebuildLuaScripts();
 };
 
@@ -88,14 +88,14 @@ bool hkbCharacter_connectLuaDebugger(Outer*);
 
 void hkbCharacter::rebuildLuaScripts()
 {
-    if (handle == 0)
+    if (m_characterLuaState == 0)
         return;
 
     hkbContext context;
 
     uint64_t arg3 = 0;
     uint64_t arg4 = 0;
-    hkbWorld* source = this->source;
+    hkbWorld* source = this->m_world;
     if (source != 0) {
         arg4 = source->m_attachmentManager;
         arg3 = source->m_physicsInterface;
@@ -103,7 +103,7 @@ void hkbCharacter::rebuildLuaScripts()
     hkbContext_ctor_hkbCharacter(&context, this, arg3, arg4);
 
     bool flag;
-    hkbBehaviorGraph* listener = this->listener;
+    hkbBehaviorGraph* listener = this->m_behaviorGraph;
     if (listener != 0 && listener->m_isActive != 0) {
         flag = true;
         listener->deactivate(&context);
@@ -114,14 +114,14 @@ void hkbCharacter::rebuildLuaScripts()
     bool changed = hkbCharacter_isLuaDebuggerConnected(reinterpret_cast<LocalObject*>(this));
     hkbCharacter_disconnectLuaDebugger(reinterpret_cast<Object*>(this));
     hkbCharacter_clearLuaState(this);
-    handle = hkbLuaBase_initLua();
+    m_characterLuaState = hkbLuaBase_initLua();
     hkbCharacter_initScriptFiles(this);
 
     if (changed)
         hkbCharacter_connectLuaDebugger(reinterpret_cast<Outer*>(this));
 
     if (flag)
-        this->listener->activate(&context);
+        this->m_behaviorGraph->activate(&context);
 
     hkbContext_dtor(&context);
 }
@@ -138,9 +138,9 @@ struct hkbWorld
 struct hkbCharacter
 {
     uint8_t unk00[0xa0];
-    hkbWorld* inner;
+    hkbWorld* m_world;
     uint8_t unkA8[0x18];
-    void* target;
+    void* m_characterLuaState;
     bool connectLuaDebugger();
 };
 
@@ -148,10 +148,10 @@ bool hkbLuaBase_initDebugger(void* target, uint32_t value);
 
 bool hkbCharacter::connectLuaDebugger()
 {
-    void* target = this->target;
+    void* target = this->m_characterLuaState;
     if (target)
     {
-        hkbWorld* inner = this->inner;
+        hkbWorld* inner = this->m_world;
         uint32_t value = inner ? inner->m_scriptDebuggerPort : 0xffffffff;
         return hkbLuaBase_initDebugger(target, value);
     }
@@ -181,7 +181,7 @@ void hkbCharacter::disconnectLuaDebugger()
 namespace ns_hkbCharacter_isLuaDebuggerConnected {
 struct hkbCharacter {
     char pad00[0xc0];
-    void* pTarget;
+    void* m_characterLuaState;
     bool isLuaDebuggerConnected() const;
 };
 
@@ -189,7 +189,7 @@ bool hkbLuaBase_isLuaDebuggerConnected(void* target);
 
 bool hkbCharacter::isLuaDebuggerConnected() const
 {
-    void* target = pTarget;
+    void* target = m_characterLuaState;
     if (target != 0)
         return hkbLuaBase_isLuaDebuggerConnected(target);
     return false;
@@ -226,31 +226,31 @@ uint64_t hkbCharacter_getFilenameFromFunction(layout::hkbCharacter* argument1,ui
 namespace ns_hkbCharacter_getLineNumberFromFunction {
 struct hkbCharacter {
     uint8_t unk00[0xc0];
-    void* container;
+    void* m_characterLuaState;
     int getLineNumberFromFunction(layout::hkStringPtr* keyPtr);
 };
 
-struct LookupResult {
+struct hkbLuaBase_LuaFileInfo {
     uint8_t unk00[8];
-    uint32_t value08;
+    uint32_t m_lineNumber;
 };
 
-void hkStringPtr_ctor(LookupResult* result);
-void hkStringPtr_dtor(LookupResult* result);
-int hkbLuaBase_getFileInfoFromFunction(void* container, uint64_t key, LookupResult* result);
+void hkStringPtr_ctor(hkbLuaBase_LuaFileInfo* result);
+void hkStringPtr_dtor(hkbLuaBase_LuaFileInfo* result);
+int hkbLuaBase_getFileInfoFromFunction(void* container, uint64_t key, hkbLuaBase_LuaFileInfo* result);
 
 int hkbCharacter::getLineNumberFromFunction(layout::hkStringPtr* functionName)
 {
-    if (container == 0)
+    if (m_characterLuaState == 0)
         return -1;
 
-    LookupResult nativeResultFileInfo;
+    hkbLuaBase_LuaFileInfo nativeResultFileInfo;
     hkStringPtr_ctor(&nativeResultFileInfo);
 
     uint64_t key = reinterpret_cast<uint64_t>(functionName->m_stringAndFlag) & 0xfffffffffffffffe;
-    if (hkbLuaBase_getFileInfoFromFunction(container, key, &nativeResultFileInfo))
+    if (hkbLuaBase_getFileInfoFromFunction(m_characterLuaState, key, &nativeResultFileInfo))
     {
-        uint32_t value = nativeResultFileInfo.value08;
+        uint32_t value = nativeResultFileInfo.m_lineNumber;
         hkStringPtr_dtor(&nativeResultFileInfo);
         return (int)value;
     }
@@ -268,11 +268,11 @@ struct LookupResult;
 struct hkbCharacter
 {
     uint8_t unk00[0x78];
-    void* linkA;
+    void* m_setup;
     uint8_t unk80[0x8];
-    void* linkB;
+    void* m_projectData;
     uint8_t unk90[0x30];
-    uint64_t active;
+    uint64_t m_characterLuaState;
     void activateInternal(void* argument);
 };
 
@@ -326,16 +326,16 @@ void hkbLuaBase_callLua(EventData* data, uint32_t first, uint32_t second);
 void hkbCharacter::activateInternal(void* context)
 {
     hkbCharacter_initializeLua(this, context);
-    if (active == 0)
+    if (m_characterLuaState == 0)
         return;
 
     EventData options;
     hkbLuaBase_LuaOptions_ctor(&options, context);
 
-    uint64_t first = ((ChainC*)((ChainB*)((ChainA*)linkA)->next)->next)->taggedValue;
+    uint64_t first = ((ChainC*)((ChainB*)((ChainA*)m_setup)->next)->next)->taggedValue;
     options.first = first & ~1ULL;
 
-    ChainE* chain = (ChainE*)((ChainD*)linkB)->next;
+    ChainE* chain = (ChainE*)((ChainD*)m_projectData)->next;
     Scratch scratch;
     uint64_t second = chain->taggedValue;
     options.code = 0x7344ee80;
@@ -370,11 +370,11 @@ public:
     };
     static int callLua(const LuaOptions *, bool, bool *);
 };
-struct hkbCharacterStringDataX { char pad[0xc8]; hkStringPtr m_script; };
+struct hkbCharacterStringDataX { char pad[0xc8]; hkStringPtr m_luaScriptOnCharacterDeactivated; };
 struct hkbCharacterDataX { char pad[0xb0]; hkbCharacterStringDataX *m_stringData; };
 struct hkbCharacterSetupX { char pad[0x40]; hkbCharacterDataX *m_data; };
-struct hkbRoot2X { char pad[0x68]; hkStringPtr m_root; };
-struct hkbBehaviorGraphX { char pad[0x20]; hkbRoot2X *m_next; };
+struct hkbRoot2X { char pad[0x68]; hkStringPtr m_scriptsPath; };
+struct hkbBehaviorGraphX { char pad[0x20]; hkbRoot2X *m_stringData; };
 class hkbCharacter {
 public:
     char pad0[0x78];
@@ -392,8 +392,8 @@ void hkbCharacter::deactivateInternal(const hkbContext *context)
 {
     if (m_world) {
         hkbLuaBase::LuaOptions options(context);
-        options.m_script = m_setup->m_data->m_stringData->m_script.cString();
-        options.m_rootPath = m_graph->m_next->m_root.cString();
+        options.m_script = m_setup->m_data->m_stringData->m_luaScriptOnCharacterDeactivated.cString();
+        options.m_rootPath = m_graph->m_stringData->m_scriptsPath.cString();
         options.m_internalData = 0x7344ee80;
         options.m_callerName = getName().cString();
         hkbLuaBase::callLua(&options, false, 0);
@@ -408,8 +408,8 @@ struct Element {
 };
 
 struct ElementOwner {
-    Element* items;
-    int32_t count;
+    Element* m_data;
+    int32_t m_size;
 };
 
 struct Checkable {
@@ -427,15 +427,15 @@ bool hkbCharacter_hasScriptConditional(ElementOwner* owner)
         return false;
 
     int index = 0;
-    if (owner->count > 0)
+    if (owner->m_size > 0)
     {
         do
         {
-            Checkable* item = (Checkable*)owner->items[index].unk28;
+            Checkable* item = (Checkable*)owner->m_data[index].unk28;
             if (item != 0 && item->unk28())
                 return true;
             ++index;
-        } while (index < owner->count);
+        } while (index < owner->m_size);
     }
     return false;
 }

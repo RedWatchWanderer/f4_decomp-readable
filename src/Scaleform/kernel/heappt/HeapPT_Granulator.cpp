@@ -243,7 +243,7 @@ namespace Scaleform
 namespace ns_Scaleform_HeapPT_Granulator_Free {
 struct TreeSeg {
     char pad00[0x30];
-    int64_t refCount;       // 0x30
+    int64_t UseCount;       // 0x30
 };
 
 struct Granulator {
@@ -262,7 +262,7 @@ bool Granulator::Scaleform_HeapPT_Granulator_Free(void* ptr, void* size, void* a
 {
     TreeSeg* node = Scaleform_RadixTree_FindLeEq_HeapPT(first);
     Scaleform_HeapPT_AllocLite_Free(second, node, ptr, size, alignSize);
-    if (--node->refCount == 0)
+    if (--node->UseCount == 0)
         return Scaleform_HeapPT_Granulator_freeSegment(this, node);
     return true;
 }
@@ -308,13 +308,13 @@ struct HdrPage;
 
 struct TreeSeg
 {
-    void* unk00;
+    void* AddrParent;
     void* unk08;
     void* unk10;
     HdrPage* Headers;
     UByte* Buffer;
     UPInt Size;
-    void* unk30;
+    void* UseCount;
     unsigned AlignShift;
     unsigned HeadBytes;
 };
@@ -335,7 +335,7 @@ public:
     void Extend(TreeSeg* seg, UPInt incSize);
     UPInt GetMinSize() const { return MinSize; }
 
-    void* unk00;
+    void* MinShift;
     UPInt MinSize;
 };
 
@@ -463,35 +463,35 @@ bool Granulator::ReallocInPlace(void* oldPtr, UPInt oldSize, UPInt newSize, UPIn
 // @f4 0x14241ddd0  Scaleform/kernel/sf_radixtree.h:157
 struct TreeNode
 {
-    TreeNode* parent;
-    TreeNode* child[2];
+    TreeNode* AddrParent;
+    TreeNode* AddrChild[2];
 };
 
 struct Tree
 {
-    TreeNode* root;
+    TreeNode* Root;
 
     void Scaleform_RadixTree_Remove_TreeSeg(TreeNode* node);
 };
 
 void Tree::Scaleform_RadixTree_Remove_TreeSeg(TreeNode* node)
 {
-    TreeNode** link = &node->child[1];
+    TreeNode** link = &node->AddrChild[1];
     TreeNode* leaf = *link;
     if (!leaf)
     {
-        link = &node->child[0];
+        link = &node->AddrChild[0];
         leaf = *link;
     }
     if (leaf)
     {
         while (true)
         {
-            TreeNode** next = &leaf->child[1];
+            TreeNode** next = &leaf->AddrChild[1];
             TreeNode* n = *next;
             if (!n)
             {
-                next = &leaf->child[0];
+                next = &leaf->AddrChild[0];
                 n = *next;
                 if (!n)
                 {
@@ -503,37 +503,37 @@ void Tree::Scaleform_RadixTree_Remove_TreeSeg(TreeNode* node)
         }
         *link = nullptr;
     }
-    TreeNode* parent = node->parent;
+    TreeNode* parent = node->AddrParent;
     if (parent)
     {
-        if (node == root)
+        if (node == Root)
         {
-            root = leaf;
+            Root = leaf;
         }
         else
         {
-            parent->child[parent->child[0] != node] = leaf;
+            parent->AddrChild[parent->AddrChild[0] != node] = leaf;
         }
         if (leaf)
         {
-            leaf->parent = parent;
-            TreeNode* left = node->child[0];
+            leaf->AddrParent = parent;
+            TreeNode* left = node->AddrChild[0];
             if (left)
             {
-                leaf->child[0] = left;
-                left->parent = leaf;
+                leaf->AddrChild[0] = left;
+                left->AddrParent = leaf;
             }
-            TreeNode* right = node->child[1];
+            TreeNode* right = node->AddrChild[1];
             if (right)
             {
-                leaf->child[1] = right;
-                right->parent = leaf;
+                leaf->AddrChild[1] = right;
+                right->AddrParent = leaf;
             }
         }
     }
-    node->child[1] = nullptr;
-    node->child[0] = nullptr;
-    node->parent = nullptr;
+    node->AddrChild[1] = nullptr;
+    node->AddrChild[0] = nullptr;
+    node->AddrParent = nullptr;
 }
 
 // @f4 0x14241dee0  Scaleform/kernel/heappt/HeapPT_Granulator.cpp:403
@@ -549,22 +549,22 @@ void Scaleform_HeapPT_Granulator_VisitMem(unsigned __int64 auiArg0, unsigned __i
 // body, the heap block whose data pointer is passed along, and the spin lock subobject.
 class Scaleform_HeapPT_Granulator_VisitSegments_class {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pSysAlloc;
+    uint64_t Granularity;
+    uint64_t HdrPageSize;
+    uint64_t HdrCapacity;
+    uint64_t MinAlign;
+    uint64_t MaxAlign;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t FreeSeg_Root_AddrParent;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t FreeSeg_Root_Headers;
+    uint64_t FreeSeg_Root_Buffer;
+    uint64_t FreeSeg_Root_Size;
+    uint64_t FreeSeg_Root_UseCount;
     uint64_t unk80;
     BSTArrayHeapAllocator m_heap;   // +0x88 (data at +0x88, capacity at +0x90)
     BSSpinLock m_lock;              // +0x98
@@ -975,7 +975,7 @@ public:
     void ReleaseSegment(TreeSeg* seg);
     UPInt GetMinSize() const { return MinSize; }
 
-    void* unk00;
+    void* MinShift;
     UPInt MinSize;
 };
 
@@ -1120,15 +1120,15 @@ struct Segment
     uint8_t Unk00[8];    // +0x00
     Segment* pChildren;  // +0x08
     Segment* pNext;      // +0x10
-    uintptr_t Offset;    // +0x18
-    uintptr_t Limit;     // +0x20
-    uintptr_t Address;   // +0x28
+    uintptr_t Headers;    // +0x18
+    uintptr_t Buffer;     // +0x20
+    uintptr_t Size;   // +0x28
 };
 
 struct Granulator
 {
     uint8_t Unk00[0x10];  // +0x00
-    uintptr_t BaseAddress;
+    uintptr_t HdrPageSize;
 
     void visitSegments(Segment* psegment, MemVisitor* pvisitor, unsigned int type);
 };
@@ -1143,15 +1143,15 @@ void Granulator::visitSegments(Segment* node, MemVisitor* visitor, unsigned int 
     {
         visitSegments(node->pChildren, visitor, cat);
 
-        uintptr_t limit = node->Limit;
-        uintptr_t start = node->Offset + BaseAddress;
+        uintptr_t limit = node->Buffer;
+        uintptr_t start = node->Headers + HdrPageSize;
         uintptr_t adjust = 0;
 
         if (start == limit)
-            adjust = BaseAddress;
+            adjust = HdrPageSize;
 
         size_t size = (limit - adjust + 0xFFF) & ~(uintptr_t)0xFFF;
-        uintptr_t address = (node->Address + adjust) & ~(uintptr_t)0xFFF;
+        uintptr_t address = (node->Size + adjust) & ~(uintptr_t)0xFFF;
 
         visitor->Visit(cat, 0, size, address);
 

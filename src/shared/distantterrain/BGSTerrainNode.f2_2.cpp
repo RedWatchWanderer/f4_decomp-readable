@@ -16,10 +16,10 @@ class BGSTerrainManager
 {
 public:
     char cData00[0x20];
-    unsigned int uiMinLOD;        // 0x20
+    unsigned int iMinLevel;        // 0x20
     char cData24[0xa8 - 0x24];
-    bool bForceLOD;               // 0xa8
-    unsigned int uiForcedLOD;     // 0xac
+    bool bLockedLOD;               // 0xa8
+    unsigned int uiLockedTerrainLOD;     // 0xac
 };
 
 extern float BGSTerrainNode_fCellWidth;   // the size of one cell
@@ -51,11 +51,11 @@ public:
 bool BGSTerrainNode::ShouldSplitTerrain(const NiPoint3& aViewPosition)
 {
     const unsigned int uilevel = GetSize();
-    if (uilevel == pManager->uiMinLOD)
+    if (uilevel == pManager->iMinLevel)
         return false;
-    if (pManager->bForceLOD)
+    if (pManager->bLockedLOD)
     {
-        if (uilevel != pManager->uiForcedLOD)
+        if (uilevel != pManager->uiLockedTerrainLOD)
             return true;
         return false;
     }

@@ -31,9 +31,9 @@ inline void operator delete[](void* apData)
 class BGSTypedKeywordValue
 {
 public:
-    BGSTypedKeywordValue() : uiIndex(0xFFFF) {}
+    BGSTypedKeywordValue() : KeywordIndex(0xFFFF) {}
 
-    unsigned short uiIndex; // 0x00
+    unsigned short KeywordIndex; // 0x00
 };
 
 class BGSTypedKeywordValueArray

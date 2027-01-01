@@ -137,17 +137,17 @@ extern float TESObjectREFR_GetModelBoundSize(TESObjectREFR const* self);  // TES
 extern float Actor_GetWidth(Actor const* self);          // Actor::GetActorWidthOrRefDiameter (virtual, called directly)
 
 struct BSNavmeshTriangle {
-    unsigned short vertices[3];
-    unsigned short triangles[3];
-    float height;
-    unsigned int triangleFlags;
-    char traversalFlags;
+    unsigned short Vertices[3];
+    unsigned short Triangles[3];
+    float fHeight;
+    unsigned int TriangleFlags;
+    char ucTraversalFlags;
 };
 
 class BSNavmesh {
 public:
     char meshData[0x28];
-    BSNavmeshTriangle* triangles;
+    BSNavmeshTriangle* Triangles_pBuffer;
     bool ComputeTriangleZForLocation(unsigned short ausTriangleIndex, const NiPoint3& arLocation, float& arfRetZCoord) const;
 };
 extern BSNavmeshInfo* BSNavmesh_QNavmeshInfo(BSNavmesh const* self);  // BSNavmesh::QNavmeshInfo
@@ -164,7 +164,7 @@ struct BSFastNavmeshTriHandle {
 };
 
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 location;
+    NiPoint3 Location;
 };
 
 struct FindTriangleForLocationFilter {
@@ -173,9 +173,9 @@ struct FindTriangleForLocationFilter {
 };
 
 struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter {
-    float fMaxHeight;
-    float fMinHeight;
-    unsigned char flags;
+    float fMaxDistAbove;
+    float fMaxDistBelow;
+    unsigned char ucTraversalFlags;
     FindTriangleForLocationTraversableFilter(unsigned char aFlags, float a, float b);
     virtual bool Check();
 };
@@ -228,7 +228,7 @@ struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
 };
 
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
-    NiPoint3 location;
+    NiPoint3 Location;
     BSFastNavmeshEdgeLocation() {}
 };
 
@@ -237,14 +237,14 @@ class CombatNavmeshSearch;
 class CombatPathingRequest;
 class CombatPathingSearchPolicyStandard {
 public:
-    CombatNavmeshSearch* a;
-    CombatPathingRequest* b;
-    bool c0;
-    bool c1;
-    bool d;
-    bool e;
-    bool f;
-    CombatPathingSearchPolicyStandard() : a(0), b(0), c0(false), c1(false), d(true), e(false), f(false) {}
+    CombatNavmeshSearch* pSearch;
+    CombatPathingRequest* pRequest;
+    bool bBackwardSearch;
+    bool bLargeActor;
+    bool bCanWalk;
+    bool bCanSwim;
+    bool bCanFloat;
+    CombatPathingSearchPolicyStandard() : pSearch(0), pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
     void Setup(Actor* apActor);
 };
 
@@ -292,18 +292,18 @@ __forceinline bool CheckNavmeshLineOfSight(BSPathingLocation& arStart, const NiP
         BSFastNavmeshEdgeLocation start;
         start.navmesh = arStart.pNavMesh->navmesh;
         start.triangle = arStart.usTriangle;
-        start.location = arStart.Location;
+        start.Location = arStart.Location;
         BSNavmeshRaycast raycast(start, arEnd);
         start.edge = -1;
         BSFastNavmeshEdgeLocation hit;
         clear = Cast(raycast, arMatcher, arFilter, hit);
-        if (hit.navmesh->triangles[hit.triangle].traversalFlags & 4) {
-            hit.location.z = NiMax(hit.location.z, NiMin(arEnd.z, tes_2->GetWaterHeight(hit.location)));
+        if (hit.navmesh->Triangles_pBuffer[hit.triangle].ucTraversalFlags & 4) {
+            hit.Location.z = NiMax(hit.Location.z, NiMin(arEnd.z, tes_2->GetWaterHeight(hit.Location)));
         } else if (!clear) {
-            hit.navmesh->ComputeTriangleZForLocation(hit.triangle, hit.location, hit.location.z);
+            hit.navmesh->ComputeTriangleZForLocation(hit.triangle, hit.Location, hit.Location.z);
         }
         BSPathingLocation location;
-        BSPathingLocation_operator_assign(&arIntersection, *BSPathingLocation_ctor_ushort(&location, hit.location, BSNavmesh_QNavmeshInfo(hit.navmesh), hit.triangle));
+        BSPathingLocation_operator_assign(&arIntersection, *BSPathingLocation_ctor_ushort(&location, hit.Location, BSNavmesh_QNavmeshInfo(hit.navmesh), hit.triangle));
         BSPathingLocation_dtor(&location);
     } else {
         BSPathingLocation_operator_assign(&arIntersection, arStart);
@@ -381,8 +381,8 @@ bool CombatUtilities::CheckStraightPathNavmesh(TESObjectREFR* apRef, const NiPoi
                                                     (pActor && IsFlyer(pActor)) ? FLT_MAX : 180.0f, 64.0f);
     BSFastNavmeshTriLocation startTriangleLocation;
     if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&startPathingLocation.value, filter) && BSPathingLocation_GetFastNavMeshTriLocation(&startPathingLocation.value, startTriangleLocation) &&
-        IsWithinHeight(startPathingLocation.value, filter.fMaxHeight)) {
-        if (!(startTriangleLocation.navmesh->triangles[startTriangleLocation.triangle].traversalFlags & 4) ||
+        IsWithinHeight(startPathingLocation.value, filter.fMaxDistAbove)) {
+        if (!(startTriangleLocation.navmesh->Triangles_pBuffer[startTriangleLocation.triangle].ucTraversalFlags & 4) ||
             (pActor && (Actor_FightsInWater(pActor) || Actor_GoesOverWater(pActor)))) {
             float fminDistanceSquared = afMinDistance < 0.0f ? real_7f7fffff
                                    : afMinDistance > 0.0f ? (fradius1 + afMinDistance) * (fradius1 + afMinDistance)

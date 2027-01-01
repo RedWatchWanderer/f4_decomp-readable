@@ -84,15 +84,15 @@ struct BSDistantTreeShaderProperty : BSShaderProperty
 	BSDistantTreeShaderProperty();
 	virtual ~BSDistantTreeShaderProperty();
 
-	unsigned int m_unk70;  // 70
-	NiPointerCounted<NiRefObject> m_object78;  // 78
-	BSRenderPass* m_unk80;  // 80
+	unsigned int uiInstanceCount;  // 70
+	NiPointerCounted<NiRefObject> spTexture;  // 78
+	BSRenderPass* pDepthRenderPass;  // 80
 };
 
 // Sets the value at +0x70 to 0x4b, assigns null to the pointer at +0x78 (it starts null), clears the field at +0x80.
 BSDistantTreeShaderProperty::BSDistantTreeShaderProperty()
 {
-	m_unk70 = 0x4b;
-	m_object78 = 0;
-	m_unk80 = 0;
+	uiInstanceCount = 0x4b;
+	spTexture = 0;
+	pDepthRenderPass = 0;
 }

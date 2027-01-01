@@ -5,31 +5,31 @@
 namespace ns_Json_Value_end_jsoncpp {
 struct Self
 {
-    void** m_pField0;   // 0x00
+    void** value_;   // 0x00
     int8_t m_iField8;   // 0x08
 };
 
-struct Result
+struct Json_ValueIterator
 {
-    void*   m_pField0;  // 0x00
-    uint8_t m_uField8;  // 0x08
+    void*   current_;  // 0x00
+    uint8_t isNull_;  // 0x08
 };
 
-Result* Json_Value_end_jsoncpp(Self* self, Result* out)
+Json_ValueIterator* Json_Value_end_jsoncpp(Self* self, Json_ValueIterator* out)
 {
     int v = self->m_iField8;
     if (v == 6 || v == 7)
     {
-        void** p = self->m_pField0;
+        void** p = self->value_;
         if (p)
         {
-            out->m_pField0 = *p;
-            out->m_uField8 = 0;
+            out->current_ = *p;
+            out->isNull_ = 0;
             return out;
         }
     }
-    out->m_pField0 = NULL;
-    uint8_t* slot = &out->m_uField8;
+    out->current_ = NULL;
+    uint8_t* slot = &out->isNull_;
     *slot = 1;
     return out;
 }
@@ -38,14 +38,14 @@ Result* Json_Value_end_jsoncpp(Self* self, Result* out)
 // @f4 0x141494f20  jsoncpp/src/lib_json/jsoncpp.cpp:3750
 namespace ns_Json_Value_end_jsoncpp_2 {
 // The result object: a pointer plus a status byte.  src: reasoned name
-struct Result {
-    void* m_pField00;    // +0x00
-    uint8_t m_ucField08; // +0x08
+struct Json_ValueConstIterator {
+    void* current_;    // +0x00
+    uint8_t isNull_; // +0x08
 };
 
 // The source object.  src: reasoned name
 struct Self {
-    void* m_pField00;   // +0x00
+    void* value_;   // +0x00
     int8_t m_cField08;  // +0x08
 };
 
@@ -55,23 +55,23 @@ struct Self {
 // The two-equality spelling makes cl emit `add eax,-6; cmp eax,1; ja`, and
 // the byte-store pointer is what schedules the return pointer between the two
 // fail stores.
-Result* Json_Value_end_jsoncpp_2(Self* self, Result* pResult)
+Json_ValueConstIterator* Json_Value_end_jsoncpp_2(Self* self, Json_ValueConstIterator* pResult)
 {
     int iValue = self->m_cField08;
 
     if (iValue == 6 || iValue == 7) {
-        void* pValue = self->m_pField00;
+        void* pValue = self->value_;
         if (!pValue)
             goto fail;
 
-        pResult->m_pField00 = *(void**)pValue;
-        pResult->m_ucField08 = 0;
+        pResult->current_ = *(void**)pValue;
+        pResult->isNull_ = 0;
         return pResult;
     }
 
 fail:
-    pResult->m_pField00 = 0;
-    uint8_t* pSlot = &pResult->m_ucField08;
+    pResult->current_ = 0;
+    uint8_t* pSlot = &pResult->isNull_;
     *pSlot = 1;
     return pResult;
 }
@@ -102,11 +102,11 @@ extern "C" Pair* std_Tree_equal_range(void* key, Pair* out, void* extra)
 // @f4 0x141494f90  VC/xtree:1508
 struct TreeNode
 {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    char color;
-    char isNil;
+    TreeNode* _Left;
+    TreeNode* _Parent;
+    TreeNode* _Right;
+    char _Color;
+    char _Isnil;
 };
 
 struct TreeIterator
@@ -128,16 +128,16 @@ struct TreeIterator
 
     TreeIterator& operator++()
     {
-        if (node->isNil)
+        if (node->_Isnil)
             return *this;
-        if (!node->right->isNil)
+        if (!node->_Right->_Isnil)
         {
-            node = leftmost(node->right);
+            node = leftmost(node->_Right);
         }
         else
         {
             TreeNode* parent;
-            while (!(parent = node->parent)->isNil && node == parent->right)
+            while (!(parent = node->_Parent)->_Isnil && node == parent->_Right)
                 node = parent;
             node = parent;
         }
@@ -146,8 +146,8 @@ struct TreeIterator
 
     static TreeNode* leftmost(TreeNode* start)
     {
-        while (!start->left->isNil)
-            start = start->left;
+        while (!start->_Left->_Isnil)
+            start = start->_Left;
         return start;
     }
     TreeIterator operator++(int)
@@ -160,8 +160,8 @@ struct TreeIterator
 
 struct Tree
 {
-    TreeNode* head;
-    size_t count;
+    TreeNode* _Myhead;
+    size_t _Mysize;
 
     void std_Tree_Erase_Json(TreeNode* node);
     TreeIterator std_Tree_erase_Tmap_traits_Json_Value_jsoncpp_2(TreeIterator position);
@@ -171,14 +171,14 @@ struct Tree
 // Erases the range [first, last) of a tree and returns the iterator after it.
 TreeIterator Tree::std_Tree_erase_Tmap_traits_Json_Value_jsoncpp(TreeIterator first, TreeIterator last)
 {
-    if (first.node == head->left && last.node == head)
+    if (first.node == _Myhead->_Left && last.node == _Myhead)
     {
-        std_Tree_Erase_Json(head->parent);
-        head->parent = head;
-        head->left = head;
-        head->right = head;
-        count = 0;
-        return TreeIterator(head->left);
+        std_Tree_Erase_Json(_Myhead->_Parent);
+        _Myhead->_Parent = _Myhead;
+        _Myhead->_Left = _Myhead;
+        _Myhead->_Right = _Myhead;
+        _Mysize = 0;
+        return TreeIterator(_Myhead->_Left);
     }
     while (first != last)
         std_Tree_erase_Tmap_traits_Json_Value_jsoncpp_2(first++);

@@ -856,10 +856,10 @@ namespace GameScript
             }
 
         public:
-            unsigned __int64 unk00;            // 0x0
-            unsigned __int64 unk08;            // 0x8
-            BSScript::IVirtualMachine* pVM;    // 0x10
-            IHandleTypeCheck* pTypeCheck;      // 0x18
+            unsigned __int64 hCObjHandle;            // 0x0
+            unsigned __int64 pObjType;            // 0x8
+            BSScript::IVirtualMachine* rVM;    // 0x10
+            IHandleTypeCheck* pBindInterface;      // 0x18
         };
     }
 }
@@ -903,7 +903,7 @@ namespace GameScript
                     BSScrapArray<BSScript::BoundScript::SimpleValue> elementValuesA;
                     aValue.AsArray(elementValuesA);
                     BSTSmartPointer<BSScript::Array> pnewArray;
-                    if (pVM->CreateArray(aDestType, elementValuesA.QSize(), pnewArray))
+                    if (rVM->CreateArray(aDestType, elementValuesA.QSize(), pnewArray))
                     {
                         unsigned int uicurDest = 0;
                         lambda_db77b26963b319c5bbc31ae3cbf1c8d3 kFunctor(aDestType, bretVal, this, asPropName, pnewArray, uicurDest);
@@ -917,7 +917,7 @@ namespace GameScript
                     else
                     {
                         bretVal = false;
-                        PostError(*pVM, lambda_ba40e40a40d2895650e1b615719542b0(this, asElementErrorName, asPropName));
+                        PostError(*rVM, lambda_ba40e40a40d2895650e1b615719542b0(this, asElementErrorName, asPropName));
                     }
                 }
                 else
@@ -962,11 +962,11 @@ namespace GameScript
                     }
                     case BSScript::TypeInfo::VAR:
                         bretVal = false;
-                        PostError(*pVM, lambda_172af002300d2a96541d1e913078d1a7(this, asElementErrorName, asPropName));
+                        PostError(*rVM, lambda_172af002300d2a96541d1e913078d1a7(this, asElementErrorName, asPropName));
                         break;
                     case BSScript::TypeInfo::OBJECT:
                     {
-                        BSScript::IObjectHandlePolicy& rHandlePolicy = pVM->GetObjectHandlePolicy();
+                        BSScript::IObjectHandlePolicy& rHandlePolicy = rVM->GetObjectHandlePolicy();
                         unsigned __int64 hobjHandle = rHandlePolicy.EmptyHandle();
                         aValue.AsObjectHandle(hobjHandle);
                         BSTSmartPointer<BSScript::ObjectTypeInfo> pdestObjType(aDestType.GetObjectTypeInfo());
@@ -974,28 +974,28 @@ namespace GameScript
                         if (hobjHandle != rHandlePolicy.EmptyHandle())
                         {
                             BSTSmartPointer<BSScript::Object> pobj;
-                            pVM->FindBoundObject(hobjHandle, sdestObjTypeName, false, pobj, false);
+                            rVM->FindBoundObject(hobjHandle, sdestObjTypeName, false, pobj, false);
                             if (!pobj)
                             {
                                 unsigned int uitypeID = 0;
-                                if (pVM->GetTypeIDForScriptObject(sdestObjTypeName, uitypeID) &&
-                                    pTypeCheck->HandleIsType(sdestObjTypeName, hobjHandle))
+                                if (rVM->GetTypeIDForScriptObject(sdestObjTypeName, uitypeID) &&
+                                    pBindInterface->HandleIsType(sdestObjTypeName, hobjHandle))
                                 {
-                                    if (pVM->CreateObject(sdestObjTypeName, pobj))
+                                    if (rVM->CreateObject(sdestObjTypeName, pobj))
                                     {
-                                        pVM->GetObjectBindPolicy().BindObject(pobj, hobjHandle);
+                                        rVM->GetObjectBindPolicy().BindObject(pobj, hobjHandle);
                                     }
                                     else
                                     {
                                         bretVal = false;
-                                        PostError(*pVM, lambda_033381a3e53eabbac9a4c55b3f82524d(rHandlePolicy, this, asElementErrorName, asPropName,
+                                        PostError(*rVM, lambda_033381a3e53eabbac9a4c55b3f82524d(rHandlePolicy, this, asElementErrorName, asPropName,
                                                                                           sdestObjTypeName));
                                     }
                                 }
                                 else
                                 {
                                     bretVal = false;
-                                    PostError(*pVM, lambda_d261d8e3cad3a65f4d97016a06523df4(rHandlePolicy, hobjHandle, this, asElementErrorName, asPropName));
+                                    PostError(*rVM, lambda_d261d8e3cad3a65f4d97016a06523df4(rHandlePolicy, hobjHandle, this, asElementErrorName, asPropName));
                                 }
                             }
                             if (pobj)
@@ -1016,7 +1016,7 @@ namespace GameScript
                         aValue.AsStruct(structElements);
                         BSTSmartPointer<BSScript::StructTypeInfo> pstructType(aDestType.GetStructTypeInfo());
                         BSTSmartPointer<BSScript::Struct> pnewStruct;
-                        if (pVM->CreateStruct(pstructType->sName, pnewStruct))
+                        if (rVM->CreateStruct(pstructType->sName, pnewStruct))
                         {
                             lambda_6431ab121f50d37dcf41edb9deea62fc kFunctor(pstructType, bretVal, this, asPropName, pnewStruct, asElementErrorName);
                             structElements.ForEach(kFunctor);
@@ -1037,7 +1037,7 @@ namespace GameScript
                         else
                         {
                             bretVal = false;
-                            PostError(*pVM, lambda_cf21a7415e2878270ec9d59d793ad883(this, asElementErrorName, asPropName, pstructType));
+                            PostError(*rVM, lambda_cf21a7415e2878270ec9d59d793ad883(this, asElementErrorName, asPropName, pstructType));
                         }
                         break;
                     }
@@ -1046,7 +1046,7 @@ namespace GameScript
             }
             else
             {
-                PostError(*pVM, lambda_8381241688a84f917e957d5c9204a167(this, asElementErrorName, asPropName));
+                PostError(*rVM, lambda_8381241688a84f917e957d5c9204a167(this, asElementErrorName, asPropName));
                 bretVal = false;
             }
             return bretVal;

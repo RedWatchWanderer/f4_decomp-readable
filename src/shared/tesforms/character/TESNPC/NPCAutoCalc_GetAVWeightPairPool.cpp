@@ -19,12 +19,12 @@ namespace NPCAutoCalc
     class AVWeightPair
     {
     public:
-        AVWeightPair() : unk00(0), pad08(0), unk10(0), unk18(0) {}
+        AVWeightPair() : pInfo(0), pad08(0), pPrev(0), pNext(0) {}
 
-        unsigned long long unk00;
+        unsigned long long pInfo;
         unsigned int pad08;
-        unsigned long long unk10;
-        unsigned long long unk18;
+        unsigned long long pPrev;
+        unsigned long long pNext;
     };
 
     class AVWeightPairPool

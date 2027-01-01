@@ -853,7 +853,7 @@ void hknpCharacterProxyInternals::validateManifold() throw()
 // @f4 0x141a8b000  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Manifold.cpp:269
 namespace ns_hknpCharacterProxyInternals_createConstraintsFromManifold {
 struct hknpCharacterProxyInternals;
-struct Object2;
+struct hkArray_hkSurfaceConstraintInfo;
 struct StackObj60;
 
 struct hknpCharacterProxyInternals
@@ -867,14 +867,14 @@ struct hknpCharacterProxyInternals
     int m_userPlanes;
     uint8_t padf0[0x30];
     float m_maxSlopeCosine;
-    void createConstraintsFromManifold(float apArg2, Object2* apArg3);
+    void createConstraintsFromManifold(float apArg2, hkArray_hkSurfaceConstraintInfo* apArg3);
 };
 
-struct Object2
+struct hkArray_hkSurfaceConstraintInfo
 {
-    void* m0;
-    int m8;
-    int mc;
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 struct StackObj60
@@ -884,31 +884,31 @@ struct StackObj60
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserve(void*, void*, void*, int, int);
 void hknpCharacterProxyInternals_createSurfaceConstraint(hknpCharacterProxyInternals*, void*, float, void*);
-void hknpCharacterProxyInternals_addMaxSlopePlane(void*, float, void*, int, Object2*);
+void hknpCharacterProxyInternals_addMaxSlopePlane(void*, float, void*, int, hkArray_hkSurfaceConstraintInfo*);
 
-void hknpCharacterProxyInternals::createConstraintsFromManifold(float timeTravelled, Object2* constraints)
+void hknpCharacterProxyInternals::createConstraintsFromManifold(float timeTravelled, hkArray_hkSurfaceConstraintInfo* constraints)
 {
     StackObj60 tmp;
     int value = m_manifold_m_size;
     int count = 0;
     __int64 offset = 0;
-    (&constraints->m8)[0] = value;
-    (&constraints->m8)[0] = value;
+    (&constraints->m_size)[0] = value;
+    (&constraints->m_size)[0] = value;
     if (value > 0)
     {
         __int64 r14v = 0;
         do
         {
-            hknpCharacterProxyInternals_createSurfaceConstraint(this, (uint8_t*)m_manifold_m_data + r14v, timeTravelled, (uint8_t*)constraints->m0 + r14v);
+            hknpCharacterProxyInternals_createSurfaceConstraint(this, (uint8_t*)m_manifold_m_data + r14v, timeTravelled, (uint8_t*)constraints->m_data + r14v);
             hknpCharacterProxyInternals_addMaxSlopePlane(&tmp, m_maxSlopeCosine, &md0, count, constraints);
             count = count + 1;
             r14v = r14v + 0x40;
         } while (count < value);
         offset = r14v;
     }
-    if (((int)((constraints->mc & 0x3fffffff) - constraints->m8)) < m_userPlanes && ((int)(constraints->mc & 0x3fffffff)) < ((int)(m_userPlanes + constraints->m8)))
+    if (((int)((constraints->m_capacityAndFlags & 0x3fffffff) - constraints->m_size)) < m_userPlanes && ((int)(constraints->m_capacityAndFlags & 0x3fffffff)) < ((int)(m_userPlanes + constraints->m_size)))
     {
-        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, constraints, (((int)(m_userPlanes + constraints->m8)) < ((int)((constraints->mc & 0x3fffffff) + (constraints->mc & 0x3fffffff))) ? (constraints->mc & 0x3fffffff) + (constraints->mc & 0x3fffffff) : m_userPlanes + constraints->m8), 0x40);
+        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, constraints, (((int)(m_userPlanes + constraints->m_size)) < ((int)((constraints->m_capacityAndFlags & 0x3fffffff) + (constraints->m_capacityAndFlags & 0x3fffffff))) ? (constraints->m_capacityAndFlags & 0x3fffffff) + (constraints->m_capacityAndFlags & 0x3fffffff) : m_userPlanes + constraints->m_size), 0x40);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_createConstraintsFromManifold
@@ -964,7 +964,7 @@ struct hknpBody
 	hkUint32 m_flags;                       // 0x40
 	hkUint8 unknown044[0x24];                  // 0x44
 	hknpMotionId m_motionId;               // 0x68
-	hkUint8 unknown06C[0x4];                   // 0x6c
+	hkUint8 m_broadPhaseId[0x4];                   // 0x6c
 	hknpMaterialId m_materialId;           // 0x70
 	hkUint8 unknown072[0x1e];                  // 0x72
 
@@ -1229,8 +1229,8 @@ public:
 class hkLifoAllocator {
 public:
     char m_pad[0x10];
-    int m_maxSize;
-    char* m_current;
+    int m_slabSize;
+    char* m_cur;
     char* m_end;
 
 protected:
@@ -1243,11 +1243,11 @@ Contact* hkAllocateStack_hknpCharacterProxy_Contact(int n, char const* what) {
     hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = n * static_cast<int>(sizeof(Contact));
     int aligned = (bytes + 0x7f) & ~0x7f;
-    char* pointer = allocator->m_current;
+    char* pointer = allocator->m_cur;
     char* newPointer = pointer + aligned;
-    if (aligned > allocator->m_maxSize || newPointer > allocator->m_end)
+    if (aligned > allocator->m_slabSize || newPointer > allocator->m_end)
         return static_cast<Contact*>(allocator->allocateFromNewSlab(aligned));
-    allocator->m_current = newPointer;
+    allocator->m_cur = newPointer;
     return reinterpret_cast<Contact*>(pointer);
 }
 }   // namespace ns_hkAllocateStack_hknpCharacterProxy_Contact
@@ -1302,11 +1302,11 @@ protected:
     void *m_cur; char pad2[8];
     void *m_firstNonLifoEnd;
 };
-struct hkLocalArrayStub {
+struct hkLocalArray_hknpCharacterProxy_Contact {
     char *m_data; int m_size; int m_capacityAndFlags; char *m_localMemory; int m_initialCapacity;
-    ~hkLocalArrayStub();
+    ~hkLocalArray_hknpCharacterProxy_Contact();
 };
-hkLocalArrayStub::~hkLocalArrayStub()
+hkLocalArray_hknpCharacterProxy_Contact::~hkLocalArray_hknpCharacterProxy_Contact()
 {
     if (m_localMemory == m_data) m_size = 0;
     int numBytes = (m_initialCapacity * (1 << 6) + 127) & ~127;

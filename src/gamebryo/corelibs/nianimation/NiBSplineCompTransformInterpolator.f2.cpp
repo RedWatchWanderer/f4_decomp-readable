@@ -74,17 +74,17 @@ bool NiBSplineCompTransformInterpolator::NiBSplineCompTransformInterpolator_IsEq
 // @f4 0x141c38120  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:48
 // Source: FNV nibsplinetransforminterpolator.cpp; target handle layout and compressed spline parameters.
 struct Vector {float x,y,z;Vector(float a,float b,float c):x(a),y(b),z(c){}};
-struct Quaternion {float w,x,y,z;Quaternion(float a,float b,float c,float d):w(a),x(b),y(c),z(d){}void NiQuaternion_FastNormalize();};
-struct Transform {Vector translation;Quaternion rotation;float scale;void SetRotation(const Quaternion& q){rotation.w=q.w;rotation.x=q.x;rotation.y=q.y;rotation.z=q.z;}bool Valid() const {return scale!=-3.4028234663852886e+38f||rotation.x!=-3.4028234663852886e+38f||translation.x!=-3.4028234663852886e+38f;}};
+struct Quaternion {float m_fW,m_fX,m_fY,m_fZ;Quaternion(float a,float b,float c,float d):m_fW(a),m_fX(b),m_fY(c),m_fZ(d){}void NiQuaternion_FastNormalize();};
+struct Transform {Vector m_kTranslate;Quaternion m_kRotate;float m_fScale;void SetRotation(const Quaternion& q){m_kRotate.m_fW=q.m_fW;m_kRotate.m_fX=q.m_fX;m_kRotate.m_fY=q.m_fY;m_kRotate.m_fZ=q.m_fZ;}bool Valid() const {return m_fScale!=-3.4028234663852886e+38f||m_kRotate.m_fX!=-3.4028234663852886e+38f||m_kTranslate.x!=-3.4028234663852886e+38f;}};
 struct Spline {void NiBSplineData_GetCompactedValueDegree3(float,float*,unsigned int,void*,unsigned int,float,float);};
-struct Interpolator {virtual void slot0();void* field08;float lastTime;int field14;float startTime,endTime;Spline* data;void* basis;Transform transform;unsigned int translationHandle,rotationHandle,scaleHandle;int field5c;float translationBias,translationMultiplier,rotationBias,rotationMultiplier,scaleBias,scaleMultiplier;bool NiBSplineCompTransformInterpolator_Update_NiQuatTransform(float,void*,Transform&);};
+struct Interpolator {virtual void slot0();void* field08;float m_fLastTime;int field14;float m_fStartTime,m_fEndTime;Spline* m_spData;void* m_spBasisData;Transform m_kTransformValue;unsigned int m_kTransCPHandle,m_kRotCPHandle,m_kScaleCPHandle;int field5c;float translationBias,translationMultiplier,rotationBias,rotationMultiplier,scaleBias,scaleMultiplier;bool NiBSplineCompTransformInterpolator_Update_NiQuatTransform(float,void*,Transform&);};
 bool Interpolator::NiBSplineCompTransformInterpolator_Update_NiQuatTransform(float fTime,void*,Transform& kValue){
- if(lastTime==fTime){kValue=transform;if(!transform.Valid())return false;return true;}
- float ratio=(fTime-startTime)/(endTime-startTime);float afValues[4];
- if(translationHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,afValues,3,basis,translationHandle,translationBias,translationMultiplier);transform.translation.x=afValues[0];transform.translation.y=afValues[1];transform.translation.z=afValues[2];}
- if(rotationHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,afValues,4,basis,rotationHandle,rotationBias,rotationMultiplier);transform.SetRotation(Quaternion(afValues[0],afValues[1],afValues[2],afValues[3]));transform.rotation.NiQuaternion_FastNormalize();}
- if(scaleHandle!=0xffff){data->NiBSplineData_GetCompactedValueDegree3(ratio,afValues,1,basis,scaleHandle,scaleBias,scaleMultiplier);transform.scale=afValues[0];}
- kValue=transform;if(!transform.Valid())return false;lastTime=fTime;return true;
+ if(m_fLastTime==fTime){kValue=m_kTransformValue;if(!m_kTransformValue.Valid())return false;return true;}
+ float ratio=(fTime-m_fStartTime)/(m_fEndTime-m_fStartTime);float afValues[4];
+ if(m_kTransCPHandle!=0xffff){m_spData->NiBSplineData_GetCompactedValueDegree3(ratio,afValues,3,m_spBasisData,m_kTransCPHandle,translationBias,translationMultiplier);m_kTransformValue.m_kTranslate.x=afValues[0];m_kTransformValue.m_kTranslate.y=afValues[1];m_kTransformValue.m_kTranslate.z=afValues[2];}
+ if(m_kRotCPHandle!=0xffff){m_spData->NiBSplineData_GetCompactedValueDegree3(ratio,afValues,4,m_spBasisData,m_kRotCPHandle,rotationBias,rotationMultiplier);m_kTransformValue.SetRotation(Quaternion(afValues[0],afValues[1],afValues[2],afValues[3]));m_kTransformValue.m_kRotate.NiQuaternion_FastNormalize();}
+ if(m_kScaleCPHandle!=0xffff){m_spData->NiBSplineData_GetCompactedValueDegree3(ratio,afValues,1,m_spBasisData,m_kScaleCPHandle,scaleBias,scaleMultiplier);m_kTransformValue.m_fScale=afValues[0];}
+ kValue=m_kTransformValue;if(!m_kTransformValue.Valid())return false;m_fLastTime=fTime;return true;
 }
 
 // @f4 0x142af16b0  gamebryo/corelibs/nimain/NiQuaternion.inl:220

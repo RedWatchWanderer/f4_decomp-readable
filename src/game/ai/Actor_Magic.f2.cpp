@@ -36,10 +36,10 @@ extern bool Actor_GetEssential(const Actor *, bool);
 class EffectSetting {
 public:
   char form[0x70];
-  unsigned flags;
+  unsigned data_iFlags;
   char effectFields[0xd8 - 0x74];
   ActorValueInfo *pPrimaryAV;
-  bool flag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+  bool flag(unsigned bit) const { return ((data_iFlags >> bit) & 1) != 0; }
 };
 class EffectItem {
 public:
@@ -49,10 +49,10 @@ public:
 class MagicItem {
 public:
   char form[0x98];
-  EffectItem **effects;
+  EffectItem **listOfEffects_pBuffer;
   unsigned long long capacity;
-  unsigned size;
-  EffectItem *get(unsigned i) { return i < size ? effects[i] : 0; }
+  unsigned listOfEffects_iSize;
+  EffectItem *get(unsigned i) { return i < listOfEffects_iSize ? listOfEffects_pBuffer[i] : 0; }
 };
 class MagicTarget {
 public:
@@ -107,7 +107,7 @@ bool Actor::WouldSpellKill(Actor *apCaster, MagicItem *apSpell, bool abDualCast,
   float fpower = abDualCast ? MagicFormulas_CalcDualCastingEffectivenessMult(apCaster ? &apCaster->values : 0,
                                           MagicItem_GetCost(apSpell, apCaster))
                           : 1.0f;
-  for (unsigned i = 0; i < apSpell->size; ++i) {
+  for (unsigned i = 0; i < apSpell->listOfEffects_iSize; ++i) {
     EffectItem *effect = apSpell->get(i);
     EffectSetting *setting = effect->pEffectSetting;
     if (!setting->flag(2))
@@ -394,7 +394,7 @@ public:
     virtual void RefMethod191();
     virtual bool IsDead(bool abNotEssential) const;
     char pad08[0x10 - 0x08];
-    unsigned int formFlags;
+    unsigned int iFormFlags;
     char pad14[0x110 - 0x14];
     MagicTarget magicTarget;
     char pad118[0x300 - 0x118];
@@ -404,7 +404,7 @@ public:
     char pad3e8[0x474 - 0x3e8];
     float fLastUpdate;
 
-    bool IsDisabled() const { return ((formFlags >> 21) & 1) != 0; }
+    bool IsDisabled() const { return ((iFormFlags >> 21) & 1) != 0; }
     bool CallIsDead(bool abNotEssential) const throw() {
         bool bDead = IsDead(abNotEssential);
         return bDead;

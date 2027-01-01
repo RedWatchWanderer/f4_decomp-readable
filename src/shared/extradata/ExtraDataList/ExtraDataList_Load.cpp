@@ -50,11 +50,11 @@ class ExtraNavMeshPortal;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 struct RADIO_DATA
 {
-    float frequency;
-    float range;
-    float other;
-    bool flag;
-    RADIO_DATA() : frequency(0.0f), range(0.0f), other(0.0f), flag(false) {}
+    float fRadioStation;
+    float fMinWeakSignalRange;
+    float fMaxWeakSignalRange;
+    bool bIgnoreDistanceCheck;
+    RADIO_DATA() : fRadioStation(0.0f), fMinWeakSignalRange(0.0f), fMaxWeakSignalRange(0.0f), bIgnoreDistanceCheck(false) {}
 };
 struct ExtraLightDataStruct; class ExtraMapMarker; class ExtraTeleport;
 class CollisionData;
@@ -80,8 +80,8 @@ class TESFile
     TESObjectCELL* m_pCurrCell;
     unsigned m_currRefOffset;
     struct RecordHeader {
-        unsigned type, dataSize, flags, formId, revision;
-        unsigned short version, unknown;
+        unsigned form, length, flags, iFormID, iVersionControl;
+        unsigned short sFormVersion, sVCVersion;
     } m_currentform;
     CHUNK_ID m_currentchunkID;
     unsigned m_actualChunkSize;
@@ -94,7 +94,7 @@ public:
     bool GetMaster() const;
 
     unsigned GetChunkSize() const { return m_actualChunkSize; }
-    unsigned short GetFormVersion() const { return m_currentform.version; }
+    unsigned short GetFormVersion() const { return m_currentform.sFormVersion; }
 };
 // Engine stand-in hierarchies: field offsets, member names and virtual
 // function order taken from the 2019-10-20 development build's type table.
@@ -478,14 +478,14 @@ class NAVMESH_PORTAL
 {
 public:
     FormPointer mesh;
-    unsigned short triangle;
+    unsigned short iTriIndex;
 };
 class ExtraNavMeshPortal : public BSExtraData
 {
 public:
     void* pPortals;
-    unsigned short usCount;
-    explicit ExtraNavMeshPortal(const NAVMESH_PORTAL& portal) : BSExtraData(0x57), pPortals(portal.mesh.pointer), usCount(portal.triangle) {}
+    unsigned short Portal_iTriIndex;
+    explicit ExtraNavMeshPortal(const NAVMESH_PORTAL& portal) : BSExtraData(0x57), pPortals(portal.mesh.pointer), Portal_iTriIndex(portal.iTriIndex) {}
 };
 
 class ExtraBendableSplineParams : public BSExtraData
@@ -495,7 +495,7 @@ public:
     struct ParamData_Untilv24 {
         float common[5];
         float legacyTangent[2];
-        unsigned char flags;
+        unsigned char bEndDetached;
         ParamData_Untilv24();
     };
     struct ParamData {
@@ -513,33 +513,33 @@ struct REF_ACTIVATE_DATA
 class RoomRefData
 {
 public:
-    RoomRefData() throw() : uiID(0), pOwner(nullptr), linkedRoom(0), pLinkedRooms(nullptr),
-        bFlags(0), pParent(nullptr), pCell(nullptr) {}
+    RoomRefData() throw() : PortalList_m_item(0), PortalList_m_pkNext(nullptr), RoomList_m_item(0), RoomList_m_pkNext(nullptr),
+        cMaster(0), pLightingTemplate(nullptr), pImageSpace(nullptr) {}
 
-    unsigned int uiID;
-    void* pOwner;
+    unsigned int PortalList_m_item;
+    void* PortalList_m_pkNext;
     struct LinkedRoom
     {
-        RefHandle reference;
-        LinkedRoom* next;
-        explicit LinkedRoom(const RefHandle& handle) : reference(handle), next(nullptr) {}
+        RefHandle m_item;
+        LinkedRoom* m_pkNext;
+        explicit LinkedRoom(const RefHandle& handle) : m_item(handle), m_pkNext(nullptr) {}
         static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
         static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
     };
     __forceinline void AddLinkedRoom(const RefHandle& handle)
     {
-        if (linkedRoom.handle.i) {
-            LinkedRoom* linked = new LinkedRoom(linkedRoom);
-            linked->next = pLinkedRooms;
-            pLinkedRooms = linked;
+        if (RoomList_m_item.handle.i) {
+            LinkedRoom* linked = new LinkedRoom(RoomList_m_item);
+            linked->m_pkNext = RoomList_m_pkNext;
+            RoomList_m_pkNext = linked;
         }
-        linkedRoom = handle;
+        RoomList_m_item = handle;
     }
-    RefHandle linkedRoom;
-    LinkedRoom* pLinkedRooms;
-    unsigned char bFlags;
-    void* pParent;
-    void* pCell;
+    RefHandle RoomList_m_item;
+    LinkedRoom* RoomList_m_pkNext;
+    unsigned char cMaster;
+    void* pLightingTemplate;
+    void* pImageSpace;
 };
 
 class OWNERSHIP_DATA
@@ -617,8 +617,8 @@ class ExtraGIDBuffer : public BSExtraData
 {
 public:
     char* pBuffer;
-    unsigned int uiLength;
-    ExtraGIDBuffer() throw() : BSExtraData(0xb2), pBuffer(0), uiLength(0) {}
+    unsigned int uiBufferSize;
+    ExtraGIDBuffer() throw() : BSExtraData(0xb2), pBuffer(0), uiBufferSize(0) {}
 };
 class RefTarget
 {
@@ -766,7 +766,7 @@ public:
     bool Load(TESFile* apFile);
     MultiBoundMarkerData() throw() ;
 private:
-    float m_halfExtents[3];
+    float HalfExtents[3];
 };
 class PatrolRefData
 {
@@ -804,11 +804,11 @@ struct WaterReferenceExtraList
 class ExtraInteriorLODWorldspace : public BSExtraData
 {
 public:
-    TESWorldSpace* pInterior;
+    TESWorldSpace* pWorldSpace;
     float kOffset_x;
     float kOffset_y;
     float kOffset_z;
-    ExtraInteriorLODWorldspace() throw() : BSExtraData(0xca), pInterior(0) { kOffset_x = NiPoint3_ZERO; kOffset_y = NiPoint3_ZERO_y; kOffset_z = NiPoint3_ZERO_z; }
+    ExtraInteriorLODWorldspace() throw() : BSExtraData(0xca), pWorldSpace(0) { kOffset_x = NiPoint3_ZERO; kOffset_y = NiPoint3_ZERO_y; kOffset_z = NiPoint3_ZERO_z; }
 };
 class TESRegion
 {
@@ -843,25 +843,25 @@ public:
 class OcclusionPlaneLinkedRefData
 {
 public:
-    unsigned long long m_linkedRefs[2];
+    unsigned long long hLinkedRefs[2];
     OcclusionPlaneLinkedRefData() throw()
     {
-        m_linkedRefs[0] = 0;
-        m_linkedRefs[1] = 0;
+        hLinkedRefs[0] = 0;
+        hLinkedRefs[1] = 0;
     }
 };
 class CollisionData
 {
 public:
-    unsigned m_layer;
-    CollisionData() throw() : m_layer(0x16) {}
+    unsigned eLayer;
+    CollisionData() throw() : eLayer(0x16) {}
 };
 extern "C" const float ExtraLightDataStruct_fDefaultFOV, ExtraLightDataStruct_fDefaultFade, ExtraLightDataStruct_fDefaultEndDistanceCap, ExtraLightDataStruct_fDefaultShadowDepthBias, ExtraLightDataStruct_fDefaultSpotNearClip, ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
 struct ExtraLightDataStruct
 {
-    float fovOffset, fadeOffset, endDistance, shadowBias, nearClip, powerAdjust;
-    ExtraLightDataStruct() : fovOffset(ExtraLightDataStruct_fDefaultFOV), fadeOffset(ExtraLightDataStruct_fDefaultFade), endDistance(ExtraLightDataStruct_fDefaultEndDistanceCap),
-        shadowBias(ExtraLightDataStruct_fDefaultShadowDepthBias), nearClip(ExtraLightDataStruct_fDefaultSpotNearClip), powerAdjust(ExtraLightDataStruct_fDefaultVolumetricLightIntensity) {}
+    float fFOV, fFade, fEndDistanceCap, fShadowDepthBias, fSpotNearClip, fVolumetricLightIntensity;
+    ExtraLightDataStruct() : fFOV(ExtraLightDataStruct_fDefaultFOV), fFade(ExtraLightDataStruct_fDefaultFade), fEndDistanceCap(ExtraLightDataStruct_fDefaultEndDistanceCap),
+        fShadowDepthBias(ExtraLightDataStruct_fDefaultShadowDepthBias), fSpotNearClip(ExtraLightDataStruct_fDefaultSpotNearClip), fVolumetricLightIntensity(ExtraLightDataStruct_fDefaultVolumetricLightIntensity) {}
 };
 
 class ExtraEnableStateParent : public BSExtraData
@@ -1096,7 +1096,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
             if (gid->pBuffer)
                 delete[] gid->pBuffer;
             gid->pBuffer = new char[uisize];
-            gid->uiLength = uisize;
+            gid->uiBufferSize = uisize;
             apFile->GetChunkData(gid->pBuffer, uisize);
         }
         break;
@@ -1157,7 +1157,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
             apFile->GetChunkData(&oldData, sizeof(oldData));
             memcpy_s(spline->m_parameters.common, sizeof(spline->m_parameters.common),
                 oldData.common, sizeof(oldData.common));
-            spline->m_parameters.flags = oldData.flags;
+            spline->m_parameters.flags = oldData.bEndDetached;
         }
         break;
     }
@@ -1464,7 +1464,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         NAVMESH_PORTAL portal;
         portal.mesh.pointer = nullptr;
         portal.mesh.formId = filedata.formId;
-        portal.triangle = filedata.count;
+        portal.iTriIndex = filedata.count;
         ExtraNavMeshPortal extraPortal(portal);
         SetNavMeshPortal(&extraPortal);
         break;
@@ -1577,7 +1577,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         unsigned uiloaddata = 0;
         unsigned formId = 0;
         apFile->GetChunkData(&uiloaddata, sizeof(uiloaddata));
-        roomData->bFlags = static_cast<unsigned char>(uiloaddata >> 16);
+        roomData->cMaster = static_cast<unsigned char>(uiloaddata >> 16);
         uiloaddata = static_cast<unsigned short>(uiloaddata);
         const bool hasLightingTemplate = (uiloaddata & 0x4000) != 0;
         const bool hasImageSpace = (uiloaddata & 0x8000) != 0;
@@ -1585,12 +1585,12 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         if (hasImageSpace) {
             apFile->NextChunk();
             apFile->GetChunkData(&formId, sizeof(formId));
-            roomData->pParent = reinterpret_cast<void*>(static_cast<uintptr_t>(formId));
+            roomData->pLightingTemplate = reinterpret_cast<void*>(static_cast<uintptr_t>(formId));
         }
         if (hasLightingTemplate) {
             apFile->NextChunk();
             apFile->GetChunkData(&formId, sizeof(formId));
-            roomData->pCell = reinterpret_cast<void*>(static_cast<uintptr_t>(formId));
+            roomData->pImageSpace = reinterpret_cast<void*>(static_cast<uintptr_t>(formId));
         }
         for (unsigned index = 0; index < uiloaddata; ++index) {
             apFile->NextChunk();

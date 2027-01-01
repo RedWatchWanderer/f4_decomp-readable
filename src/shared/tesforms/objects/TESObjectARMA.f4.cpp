@@ -875,9 +875,9 @@ template void ConcreteFormFactory<TESObjectARMA, 105>::ConcreteObjectFormFactory
 // Three dwords copied into the object.
 struct Values
 {
-    unsigned int value00; // +0x00
-    unsigned int value04; // +0x04
-    unsigned int value08; // +0x08
+    unsigned int x; // +0x00
+    unsigned int y; // +0x04
+    unsigned int z; // +0x08
 };
 
 // Record initialized in place. The destination fields are volatile so the
@@ -885,10 +885,10 @@ struct Values
 struct Object
 {
     BSFixedString name;            // +0x00
-    volatile unsigned int field08; // +0x08
-    volatile unsigned int field0C; // +0x0c
-    volatile unsigned int field10; // +0x10
-    void* volatile field18;        // +0x18
+    volatile unsigned int Value_x; // +0x08
+    volatile unsigned int Value_y; // +0x0c
+    volatile unsigned int Value_z; // +0x10
+    void* volatile pNext;        // +0x18
 };
 
 void BSTScatterTableKernel_ConstructEntry_NiPoint3(Object* self, void* p,
@@ -900,10 +900,10 @@ void BSTScatterTableKernel_ConstructEntry_NiPoint3(Object* self, void* p,
 
     new (&self->name) BSFixedString(name);
 
-    self->field08 = values->value00;
-    self->field0C = values->value04;
-    self->field10 = values->value08;
-    self->field18 = p;
+    self->Value_x = values->x;
+    self->Value_y = values->y;
+    self->Value_z = values->z;
+    self->pNext = p;
 }
 
 // @f4 0x1429c4f50  shared/tesforms/objects/TESObjectARMA.cpp:40

@@ -110,7 +110,7 @@ struct MessageBuilder
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_writer;
     uint64_t unk18;
 };
 
@@ -299,14 +299,14 @@ struct RefTarget
 
 struct Source
 {
-    uint64_t unk00;
-    RefTarget* target;
+    uint64_t m_name;
+    RefTarget* m_value;
 };
 
 struct Result
 {
-    uint64_t unk00;
-    RefTarget* target;
+    uint64_t m_name;
+    RefTarget* m_value;
 };
 
 void hkStringPtr_ctor_2(Result* result);
@@ -315,7 +315,7 @@ Result* hkxAttribute_ctor_hkxAttributeGroup(Result* result, Source* source)
 {
     hkStringPtr_ctor_2(result);
 
-    RefTarget* target = source->target;
+    RefTarget* target = source->m_value;
     if (target != 0 && target->flag != 0)
     {
         for (;;)
@@ -329,7 +329,7 @@ Result* hkxAttribute_ctor_hkxAttributeGroup(Result* result, Source* source)
         }
     }
 
-    result->target = source->target;
+    result->m_value = source->m_value;
     return result;
 }
 

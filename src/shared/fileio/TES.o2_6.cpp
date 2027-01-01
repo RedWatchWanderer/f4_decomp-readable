@@ -125,7 +125,7 @@ bool TES_GetLandColorAtPosition(void* self, NiPoint3* acoord, void* acolor)
 
 // @f4 0x1400fa240  shared/fileio/TES.cpp:7278
 namespace ns_TES_GetLandGeometry {
-struct TESObjectCELL { uint8_t pad[0x44]; uint8_t kind; };
+struct TESObjectCELL { uint8_t pad[0x44]; uint8_t cCellState; };
 extern "C" TESObjectCELL* TES_GetGridCellCell(void* self, int x, int y);
 extern "C" TESObjectLAND* TESObjectCELL_GetLand(TESObjectCELL* self);
 extern "C" BSGeometry* TESObjectLAND_GetGeometry_NiPoint3(TESObjectLAND* self, const NiPoint3& coord);
@@ -149,7 +149,7 @@ BSGeometry* TES::GetLandGeometry(const NiPoint3& acoord)
     int cy = iy >> 12;
     TESObjectCELL* ptestcell = TES_GetGridCellCell(this, cx, cy);
     if (!ptestcell) goto done;
-    uint32_t k = ptestcell->kind;
+    uint32_t k = ptestcell->cCellState;
     if (k < 3 || k > 8) goto done;
     TESObjectLAND* land = TESObjectCELL_GetLand(ptestcell);
     return TESObjectLAND_GetGeometry_NiPoint3(land, acoord);
@@ -207,7 +207,7 @@ namespace ns_TES_GetMaterialType {
 
 struct GridCell
 {
-    TESObjectCELL* database;
+    TESObjectCELL* pCell;
 };
 
 struct GlobalManager_1400fa880
@@ -314,7 +314,7 @@ unsigned int TES::GetMaterialType(const NiPoint3& arCoord)
     {
         uint32_t count = uGridsToLoad_uValue_str >> 1;
         GridCell* instance = GridCellArray_Get(manager->provider, count, count);
-        database = instance->database;
+        database = instance->pCell;
     }
     if (database)
     {
@@ -630,7 +630,7 @@ public:
     char pad08[0x10 - 0x08];
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t sInFileFlags;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
 
     uint8_t GetFormType() const { return cFormType; }

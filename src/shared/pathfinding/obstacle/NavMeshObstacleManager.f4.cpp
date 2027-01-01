@@ -281,7 +281,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -613,7 +613,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -2234,10 +2234,10 @@ public:
 
 template <class K, class V>
 struct BSTScatterTableEntry {
-    K first;
-    V second;
-    BSTScatterTableEntry* next;
-    bool IsEmpty() const { return !next; }
+    K Key;
+    V Value;
+    BSTScatterTableEntry* pNext;
+    bool IsEmpty() const { return !pNext; }
 };
 
 template <class E>
@@ -2269,29 +2269,29 @@ public:
     {
         Entry* entry = 0;
         Entry* last = 0;
-        if (entries) {
-            entry = entries;
-            last = entries + size;
+        if (pTable) {
+            entry = pTable;
+            last = pTable + uiSize;
             while (!IsValidEntry(entry, last))
                 ++entry;
         }
         return iterator(entry, last);
     }
-    iterator end() const { Entry* e = entries ? entries + size : 0; return iterator(e, e); }
+    iterator end() const { Entry* e = pTable ? pTable + uiSize : 0; return iterator(e, e); }
     void GetAt(const iterator& aIter, V& aValue) const
     {
         if (aIter.entry)
-            aValue = aIter.entry->second;
+            aValue = aIter.entry->Value;
     }
 
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t size;
-    uint32_t free;
-    uint32_t lastFree;
-    Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    Entry* pTerminator;
     uint64_t unk20;
-    Entry* entries;
+    Entry* pTable;
 };
 
 
@@ -2367,55 +2367,55 @@ public:
   }
 };
 
-struct TaskEntry {
-  uint32_t key;
-  ObstacleTaskData *value;
-  TaskEntry *next;
+struct BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr {
+  uint32_t Key;
+  ObstacleTaskData *Value;
+  BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr *pNext;
 };
 
-struct TaskIterator {
-  TaskEntry *cur;
-  TaskEntry *limit;
+struct BSTScatterTableBase_Iterator {
+  BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr *pCurr;
+  BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr *pEnd;
 };
-static __forceinline void Advance(TaskEntry **cursor, TaskEntry *limit) {
-  TaskEntry *&cur = *cursor;
+static __forceinline void Advance(BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr **cursor, BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr *limit) {
+  BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr *&cur = *cursor;
   do {
     ++cur;
-  } while (cur < limit && !cur->next);
+  } while (cur < limit && !cur->pNext);
 }
 class TaskTable {
 public:
-  __forceinline TaskIterator Begin() const {
-    TaskIterator iter = {0, 0};
+  __forceinline BSTScatterTableBase_Iterator Begin() const {
+    BSTScatterTableBase_Iterator iter = {0, 0};
     if (entries) {
-      iter.limit = entries + capacity;
-      iter.cur = entries;
+      iter.pEnd = entries + capacity;
+      iter.pCurr = entries;
       bool found = false;
-      while (!found && iter.cur < iter.limit) {
-        if (iter.cur->next)
+      while (!found && iter.pCurr < iter.pEnd) {
+        if (iter.pCurr->pNext)
           found = true;
         else
-          ++iter.cur;
+          ++iter.pCurr;
       }
     }
     return iter;
   }
 
-  __forceinline TaskIterator End() const {
-    TaskEntry *end = entries ? entries + capacity : 0;
-    TaskIterator iter = {end, end};
+  __forceinline BSTScatterTableBase_Iterator End() const {
+    BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr *end = entries ? entries + capacity : 0;
+    BSTScatterTableBase_Iterator iter = {end, end};
     return iter;
   }
 
   __forceinline void Clear() {
     if (entries) {
-      TaskEntry *entry = entries;
+      BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr *entry = entries;
       uint32_t remaining = capacity;
       while (remaining) {
         --remaining;
-        if (entry->next) {
-          BSTScatterTableKernel_NoOpFunctor_ObstacleTaskData(entry->key, entry->value);
-          entry->next = 0;
+        if (entry->pNext) {
+          BSTScatterTableKernel_NoOpFunctor_ObstacleTaskData(entry->Key, entry->Value);
+          entry->pNext = 0;
         }
         ++entry;
       }
@@ -2432,7 +2432,7 @@ public:
   uint32_t freeCount;
   void *sentinel;
   void *allocator;
-  TaskEntry *entries;
+  BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr *entries;
 };
 
 static __forceinline void Acquire(BSSpinLock &lock) {
@@ -2466,13 +2466,13 @@ private:
 
 // src: PC_PDB_2019 0x140759c60
 void NavMeshObstacleManager::QueueTasks() {
-  TaskIterator end = CurrentNavMeshTaskMap.End();
+  BSTScatterTableBase_Iterator end = CurrentNavMeshTaskMap.End();
   ObstacleTaskData *task = 0;
-  TaskIterator begin = CurrentNavMeshTaskMap.Begin();
-  TaskIterator iter = {begin.cur, begin.limit};
-  while (iter.cur != end.cur) {
-    if (iter.cur)
-      task = iter.cur->value;
+  BSTScatterTableBase_Iterator begin = CurrentNavMeshTaskMap.Begin();
+  BSTScatterTableBase_Iterator iter = {begin.pCurr, begin.pEnd};
+  while (iter.pCurr != end.pCurr) {
+    if (iter.pCurr)
+      task = iter.pCurr->Value;
     if (bBackgroundNavmeshUpdate_uValue_str) {
       PushTask(task);
     } else {
@@ -2481,7 +2481,7 @@ void NavMeshObstacleManager::QueueTasks() {
       ProcessedTaskLock.Unlock();
       task->Process();
     }
-    Advance(&iter.cur, iter.limit);
+    Advance(&iter.pCurr, iter.pEnd);
   }
   ObstacleTaskletJobber.Flush();
   CurrentNavMeshTaskMap.Clear();
@@ -3808,16 +3808,16 @@ private:
     uint64_t ObstacleTaskletJobber_uiAddedCount;
     uint64_t unk230;
     uint64_t unk238;
-    BSTHashMap<unsigned int, ObstacleTaskData*, BSTDefaultScatterTable> TaskMap;
+    BSTHashMap<unsigned int, ObstacleTaskData*, BSTDefaultScatterTable> CurrentNavMeshTaskMap;
 };
 
 // src: PC_PDB_2019 0x14075b050
 ObstacleTaskData* NavMeshObstacleManager::GetTaskForNavMesh(BSNavmeshInfo* apNavMesh)
 {
     ObstacleTaskData* ptask;
-    if (!TaskMap.GetAt(apNavMesh->GetID(), ptask)) {
+    if (!CurrentNavMeshTaskMap.GetAt(apNavMesh->GetID(), ptask)) {
         ptask = new ObstacleTaskData(apNavMesh);
-        TaskMap.SetAt(apNavMesh->GetID(), ptask);
+        CurrentNavMeshTaskMap.SetAt(apNavMesh->GetID(), ptask);
     }
     return ptask;
 }
@@ -4758,9 +4758,9 @@ bool RemoveFirstEqualFast(BSTArray<T, Allocator>& array, const U& item)
 
 class BSNavmeshObstacleData : public NiRefObject {
 public:
-    const bhkNPCollisionObject* GetCollisionObject() const { return pCollisionObject; }
+    const bhkNPCollisionObject* GetCollisionObject() const { return pColObj; }
 
-    const bhkNPCollisionObject* pCollisionObject;
+    const bhkNPCollisionObject* pColObj;
     uint64_t spCoverData_m_pObject;
     uint64_t unk020;
     uint64_t unk028;
@@ -5509,10 +5509,10 @@ public:
     virtual ~BSNavmeshObstacleData();
 
     uint64_t unk08;
-    bhkNPCollisionObject* pCollisionObject;
+    bhkNPCollisionObject* pColObj;
     uint64_t unk18[33];
     uint16_t unk120;
-    bool bAlwaysCut;
+    bool bExternallyControlled;
     uint8_t unk123;
     uint32_t unk124;
     uint64_t unk128[4];
@@ -5684,7 +5684,7 @@ private:
     void UpdateObstaclesForReference(unsigned int auiFormID, TESObjectREFR* apRef);
     void ReallyAddObstaclesForReference(TESObjectREFR* apRef);
 
-    BSTHashMap<unsigned int, BSTSmartPointer<NiRefObject>, BSTDefaultScatterTable> RefMap;
+    BSTHashMap<unsigned int, BSTSmartPointer<NiRefObject>, BSTDefaultScatterTable> FormIDMap;
 };
 
 struct CollisionVisitor {
@@ -5696,7 +5696,7 @@ struct CollisionVisitor {
 struct AddObstaclesFunctor {
     BSContainer::ForEachResult NavMeshObstacleManager_lambda_700f89ad_operator_call(TESObjectREFR* const& pref, bool& abRemove) const;
 
-    NavMeshObstacleManager* pManager;
+    NavMeshObstacleManager* __this;
 };
 
 // src: PC_PDB_2019 0x14075de00
@@ -5704,30 +5704,30 @@ BSContainer::ForEachResult AddObstaclesFunctor::NavMeshObstacleManager_lambda_70
 {
     BSTSmartPointer<NiRefObject> spData;
     unsigned int uiformID = pref->iFormID;
-    if (pManager->RefMap.GetAt(uiformID, spData)) {
-        pManager->UpdateObstaclesForReference(pref->iFormID, pref);
+    if (__this->FormIDMap.GetAt(uiformID, spData)) {
+        __this->UpdateObstaclesForReference(pref->iFormID, pref);
         abRemove = true;
     } else if (pref->Get3D()) {
         BSNavmeshObstacleData tempData;
         if (pref->keywords.HasKeyword(PowerArmor_GetFurnitureKeyword(), 0)
             || (!pref->IsDynamic(false) && pref->keywords.HasKeyword(InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0)))
-            tempData.bAlwaysCut = true;
+            tempData.bExternallyControlled = true;
         else {
-            tempData.bAlwaysCut = false;
-            tempData.bAlwaysCut = TESForm_IsCreated(pref) && !pref->IsDynamic(false);
+            tempData.bExternallyControlled = false;
+            tempData.bExternallyControlled = TESForm_IsCreated(pref) && !pref->IsDynamic(false);
         }
         NiAVObject* p3D = pref->Get3D();
         BSVisit_TraverseScenegraphNPCollision_lambda_ba8eb634(p3D, CollisionVisitor(tempData));
         bool bAdd = false;
-        if (!tempData.pCollisionObject) {
-            if (tempData.bAlwaysCut)
+        if (!tempData.pColObj) {
+            if (tempData.bExternallyControlled)
                 goto add;
         } else {
-            if (tempData.pCollisionObject->GetBodyId().isValid())
-                bAdd = tempData.pCollisionObject->GetBody()->IsAddedToWorld();
-            if (bAdd || tempData.bAlwaysCut) {
+            if (tempData.pColObj->GetBodyId().isValid())
+                bAdd = tempData.pColObj->GetBody()->IsAddedToWorld();
+            if (bAdd || tempData.bExternallyControlled) {
 add:
-                pManager->ReallyAddObstaclesForReference(pref);
+                __this->ReallyAddObstaclesForReference(pref);
                 abRemove = true;
             }
         }
@@ -6412,7 +6412,7 @@ enum ForEachResult {
 struct ClosedDoorFunctor {
     BSContainer::ForEachResult NavMeshObstacleManager_lambda_3e7442e0_operator_call(TESObjectREFR* const& pdoor, bool& abRemove);
 
-    NavMeshObstacleManager* pManager;
+    NavMeshObstacleManager* __this;
 };
 
 // src: PC_PDB_2019 0x14075e0a0
@@ -6432,12 +6432,12 @@ BSContainer::ForEachResult ClosedDoorFunctor::NavMeshObstacleManager_lambda_3e74
                 BSTArray<NiPointer<NavMesh>, BSScrapArrayAllocator>::iterator itEnd = navmeshes.iend();
                 BSTArray<NiPointer<NavMesh>, BSScrapArrayAllocator>::iterator& iter = it;   // Q14: the walk goes through a reference
                 for (; iter != itEnd; ++iter) {
-                    pManager->GetTaskForNavMesh((*iter)->QNavmeshInfo())->AddOperation(obst, static_cast<OBSTACLE_TASK_TYPE>(OBSTACLE_TASK_TYPE_ADD_DOOR));
+                    __this->GetTaskForNavMesh((*iter)->QNavmeshInfo())->AddOperation(obst, static_cast<OBSTACLE_TASK_TYPE>(OBSTACLE_TASK_TYPE_ADD_DOOR));
                     AddUnique(obst->NavmeshInfoA, (*iter)->QNavmeshInfo());
                 }
             }
-            pManager->OpenDoorMap.RemoveAt(pdoor->GetFormID());
-            pManager->ClosedDoorMap.SetAt(pdoor->GetFormID(), spArray);
+            __this->OpenDoorMap.RemoveAt(pdoor->GetFormID());
+            __this->ClosedDoorMap.SetAt(pdoor->GetFormID(), spArray);
         }
         abRemove = true;
     }
@@ -6542,7 +6542,7 @@ enum ForEachResult { STOP = 0, CONTINUE = 1 };
 class DebugTextPrinterFunctor {
 public:
     BSContainer::ForEachResult DebugTextPrinterFunctor_operator_call_NiPointer(unsigned int auiFormID, NiPointer<BSNavmeshReferenceObstacleArray> arspArray);
-    IDebugText* pPrinter;
+    IDebugText* pText;
 };
 
 // src: PC_PDB_2019 0x140762db0  `anonymous namespace'::DebugTextPrinterFunctor::operator()
@@ -6550,10 +6550,10 @@ BSContainer::ForEachResult DebugTextPrinterFunctor::DebugTextPrinterFunctor_oper
 {
     TESForm* pform = BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(auiFormID);
     if (pform)
-        pPrinter->Print(1, 3, "Reference: %s(%08x)", pform->GetFormEditorID(), pform->GetFormID());
+        pText->Print(1, 3, "Reference: %s(%08x)", pform->GetFormEditorID(), pform->GetFormID());
     for (uint32_t i = 0; i < arspArray->ObstacleArray.GetSize(); ++i) {
         for (uint32_t j = 0; j < arspArray->ObstacleArray[i]->NavMeshArray.GetSize(); ++j)
-            pPrinter->Print(1, 3, "Navmesh %08x", arspArray->ObstacleArray[i]->NavMeshArray[j]->uiNavMeshID);
+            pText->Print(1, 3, "Navmesh %08x", arspArray->ObstacleArray[i]->NavMeshArray[j]->uiNavMeshID);
     }
     return BSContainer::CONTINUE;
 }

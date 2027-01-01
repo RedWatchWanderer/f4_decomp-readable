@@ -82,12 +82,12 @@ void hknpMxContactJacobianUtil_disableContacts(int64_t mxJac,int mxIdx)
 struct FloatArray
 {
     uint8_t unk00[0x34];
-    float values[1];
+    float m_maxImpulsePerStep[1];
 };
 
 void hknpMxContactJacobianUtil_setMaxImpulse(FloatArray* mxJac, int mxId, float impulse)
 {
-    mxJac->values[mxId] = impulse;
+    mxJac->m_maxImpulsePerStep[mxId] = impulse;
 }
 
 // @f4 0x141997cf0  Havok/physics/internal/dynamics/solver/contact/mx/hknpMxContactJacobianUtil.cpp:120

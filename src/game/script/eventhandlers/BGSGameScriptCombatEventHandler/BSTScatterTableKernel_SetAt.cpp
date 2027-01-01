@@ -42,7 +42,7 @@ public:
     unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
     long uiRefCount;                                   // 0x00
-    BSTArray<HitFilter*, BSTArrayHeapAllocator> FiltersA;       // 0x08
+    BSTArray<HitFilter*, BSTArrayHeapAllocator> Filters;       // 0x08
 };
 }
 }

@@ -23,7 +23,7 @@ class hknpBSWorld;
 class bhkWorld {
 public:
   char wrapperData[0x60];
-  hknpBSWorld *world;
+  hknpBSWorld *spWorldNP;
 };
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 extern const NiPoint3 NiPoint3_ZERO, NiPoint3_UNIT_Y;
@@ -102,7 +102,7 @@ struct WorldLock {
   Mode mode;
   WorldLock(bhkWorld *owner) : mode(Write) {
     if (!bhkAutoWorldMark_UseEmptyMarks) {
-      world = owner ? owner->world : 0;
+      world = owner ? owner->spWorldNP : 0;
       if (world)
         hknpBSWorld_markForWrite(world);
     } else {
@@ -166,7 +166,7 @@ static inline XMMATRIX XMMatrixRotationZ(float Angle) {
 
 namespace RagdollSystemUtils {
 struct HasRagdollFunctor {
-  bool bHasRagdoll;
+  bool bSuccess;
 };
 } // namespace RagdollSystemUtils
 
@@ -188,7 +188,7 @@ void Actor::KillDying() {
               ->GetAnimationGraphManagerImpl(manager))
         BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(manager.ptr, &hasRagdollFunct);
     }
-    if (!hasRagdollFunct.bHasRagdoll)
+    if (!hasRagdollFunct.bSuccess)
       TESHavokUtilities_NotifyReferenceOfDynamicMovement(*this, true);
     bhkWorld *world = pParentCell ? TESObjectCELL_GetbhkWorld(pParentCell) : 0;
     if (world) {

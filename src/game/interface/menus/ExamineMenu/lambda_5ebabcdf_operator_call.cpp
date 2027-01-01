@@ -66,7 +66,7 @@ struct ModChoiceData {
 class WorkbenchMenuBase {
 public:
   unsigned char menuState[0x40];
-  Movie* movie;
+  Movie* pUIMovie;
   unsigned char menuData[0x98];
   TESObjectREFR* spSharedContainerRef;
   unsigned char containersAndModels[0x168];
@@ -80,8 +80,8 @@ extern bool WorkbenchMenuBase_GenerateBestRecipe(WorkbenchMenuBase *self, void *
                           BGSInventoryList const &list, void *outItems) throw(); // Q14: non-throwing inventory operation.
 extern int MiscItemFinder_operator_call(void *self, BGSInventoryItem const &item) throw(); // Q14: non-throwing inventory operation.
 struct ModContainerVisit {
-  BGSInventoryItem &scratch;
-  void *inner;
+  BGSInventoryItem &ritem;
+  void *arFunctor;
 };
 extern void TESContainer_ForEachContainerObject_lambda_56d307b5(TESContainer *container, ModContainerVisit *visitor) throw(); // Q14: non-throwing inventory operation.
 
@@ -96,35 +96,35 @@ struct ScrapTuples : BSScrapArrayAllocator, BSTArrayBase {
 
 struct MiscItemFinder {
   ScrapTuples outItems;
-  TESBoundObject *component;
-  Value *outArray;
-  Movie *movie;
-  uint32_t total;
-  uint32_t accountedFor;
+  TESBoundObject *pSearchIngredient;
+  Value *pOutItemsA;
+  Movie *pUIMovie;
+  uint32_t uiCount;
+  uint32_t uiAccountedFor;
   MiscItemFinder(ExamineMenu &arExamineMenu, TESBoundObject *apIngredient, Value *apOutArray,
                  Movie &arUIMovie, unsigned auiCount, void *apRequiredItems,
                  const BGSInventoryList &arOptimizedList) {
     Movie *m = &arUIMovie;
-    component = apIngredient;
-    outArray = apOutArray;
+    pSearchIngredient = apIngredient;
+    pOutItemsA = apOutArray;
     if (m)
       Scaleform_RefCountImpl_AddRef(m);
-    movie = m;
-    total = auiCount;
-    accountedFor = 0;
+    pUIMovie = m;
+    uiCount = auiCount;
+    uiAccountedFor = 0;
     WorkbenchMenuBase_GenerateBestRecipe(&arExamineMenu, apRequiredItems, arOptimizedList, &outItems);
   }
   ~MiscItemFinder() {
-    if (movie)
-      Scaleform_GFx_Movie_Release(movie);
+    if (pUIMovie)
+      Scaleform_GFx_Movie_Release(pUIMovie);
   }
 };
 
 struct lambda_5ebabcdff3c73801d9e6f0f7cf481b40 {
-  ExamineMenu *menu;
-  Value *outArray;
-  unsigned &count;
-  const unsigned &flags;
+  ExamineMenu *__this;
+  Value *itemArray;
+  unsigned &uicount;
+  const unsigned &tagResult;
   int operator()(TESForm *apForm, unsigned auiCount) const;
 };
 
@@ -134,9 +134,9 @@ int lambda_5ebabcdff3c73801d9e6f0f7cf481b40::operator()(TESForm *apForm, unsigne
     TESBoundObject *ingredient = static_cast<TESBoundObject*>(apForm);
     const char *name = TESFullName::GetFullName(ingredient);
     if (strlen(name)) {
-      MiscItemFinder invfunc(*menu, ingredient, outArray, *menu->movie, count++,
-                             menu->ModChoiceArray[menu->uiModChoiceIndex].pRequiredItems, menu->OptimizedAutoBuildInv);
-      BGSInventoryList *list = menu->spSharedContainerRef->pInventoryList;
+      MiscItemFinder invfunc(*__this, ingredient, itemArray, *__this->pUIMovie, uicount++,
+                             __this->ModChoiceArray[__this->uiModChoiceIndex].pRequiredItems, __this->OptimizedAutoBuildInv);
+      BGSInventoryList *list = __this->spSharedContainerRef->pInventoryList;
       if (list) {
         ReadLock lock(&list->RWLock);
         ItemIter it(list->begin());
@@ -146,16 +146,16 @@ int lambda_5ebabcdff3c73801d9e6f0f7cf481b40::operator()(TESForm *apForm, unsigne
             break;
         }
       } else {
-        TESContainer *cont = TESObjectREFR_HasContainer(menu->spSharedContainerRef);
+        TESContainer *cont = TESObjectREFR_HasContainer(__this->spSharedContainerRef);
         if (cont) {
           ModContainerVisit visit = {BGSInventoryItem_GetScratchItem(), &invfunc};
           TESContainer_ForEachContainerObject_lambda_56d307b5(cont, &visit);
         }
       }
-      if (flags & 2) {
-        if (!FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, ingredient) && invfunc.accountedFor < auiCount)
+      if (tagResult & 2) {
+        if (!FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, ingredient) && invfunc.uiAccountedFor < auiCount)
           FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, ingredient);
-      } else if ((flags & 1) && FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, ingredient)) {
+      } else if ((tagResult & 1) && FavoritesManager_IsComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, ingredient)) {
         FavoritesManager_ToggleComponentFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, ingredient);
       }
     }

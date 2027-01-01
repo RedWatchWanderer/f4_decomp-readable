@@ -29,16 +29,16 @@ struct MemoryContext
 class TESBoundObject;
 struct CONTAINER_OBJECT_FILE
 {
-    unsigned objectID;
-    int count;
+    unsigned iObjectID;
+    int iCount;
 };
 class ContainerObject
 {
 public:
-    int count;
-    TESBoundObject *object;
-    ContainerItemExtra *extra;
-    ContainerObject() : count(1), object(0), extra(0) {}
+    int i_count;
+    TESBoundObject *pObj;
+    ContainerItemExtra *pItemExtra;
+    ContainerObject() : i_count(1), pObj(0), pItemExtra(0) {}
     static void *operator new(size_t size) { return MemoryManager_Allocate(GetMemoryManager(), size, 0, false); }
 };
 class TESContainer
@@ -58,8 +58,8 @@ ContainerObject *TESContainer::AddObject(CONTAINER_OBJECT_FILE *apCOFile)
         return 0;
 
     ContainerObject *entry = new ContainerObject;
-    entry->object = reinterpret_cast<TESBoundObject *>(static_cast<uintptr_t>(apCOFile->objectID));
-    entry->count = apCOFile->count;
+    entry->pObj = reinterpret_cast<TESBoundObject *>(static_cast<uintptr_t>(apCOFile->iObjectID));
+    entry->i_count = apCOFile->iCount;
 
     bool inserted = false;
     for (unsigned i = 0; i < uiNumContainerObjects; ++i) {

@@ -76,33 +76,33 @@ class NiTexture {
 public:
   virtual ~NiTexture();
   virtual void DeleteThis();
-  long referenceCount;
-  void IncRefCount() { _InterlockedIncrement(&referenceCount); }
+  long m_uiRefCount;
+  void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
   void DecRefCount() {
-    unsigned remaining = _InterlockedDecrement(&referenceCount);
+    unsigned remaining = _InterlockedDecrement(&m_uiRefCount);
     if (remaining == 0)
       DeleteThis();
   }
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer(T *value = 0) : ptr(value) {
-    if (ptr)
-      ptr->IncRefCount();
+  T *m_pObject;
+  NiPointer(T *value = 0) : m_pObject(value) {
+    if (m_pObject)
+      m_pObject->IncRefCount();
   }
   ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
   NiPointer &operator=(const NiPointer &other) {
-    T *next = other.ptr;
-    T *old = ptr;
+    T *next = other.m_pObject;
+    T *old = m_pObject;
     if (old == next)
       return *this;
     if (next)
       next->IncRefCount();
-    ptr = next;
+    m_pObject = next;
     if (!old)
       return *this;
     old->DecRefCount();
@@ -159,14 +159,14 @@ void ImageSpaceEffectVatsTarget::Setup(ImageSpaceManager *apManager,
   BSShaderManager_GetTexture("Textures\\VatsFX\\VatsFX.dds", true, texture, false, false,
                 false);
   spEffectsTexture = texture;
-  ImageSpaceTexture_SetTexture(ptex, spEffectsTexture.ptr);
+  ImageSpaceTexture_SetTexture(ptex, spEffectsTexture.m_pObject);
   ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
   ImageSpaceEffect_SetTexture(this, 4, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
   ptex = pTextures.data[4];
   BSShaderManager_GetTexture("Textures\\AnimObjects\\Pipboy\\PipboyVScan.dds", true, texture,
                 false, false, false);
   spVScanTexture = texture;
-  ImageSpaceTexture_SetTexture(ptex, spVScanTexture.ptr);
+  ImageSpaceTexture_SetTexture(ptex, spVScanTexture.m_pObject);
   ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
 
   ImageSpaceShaderParam *pparam = new ImageSpaceShaderParam;

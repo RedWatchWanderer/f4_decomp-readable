@@ -35,11 +35,11 @@ struct FORM
     uint32_t form;
     uint32_t length;
     uint32_t flags;
-    uint32_t formID;
+    uint32_t iFormID;
     uint16_t sTimeStamp;
     uint16_t sVCID;
-    uint16_t sVersion;
-    uint16_t sUnknown;
+    uint16_t sFormVersion;
+    uint16_t sVCVersion;
 };
 
 class TESFile
@@ -77,14 +77,14 @@ public:
     {
         upStreamBuffer = 0;
         UseStreamBuffer = false;
-        uiSize = auiSize;
-        uiPos = 0;
+        uiBufferSize = auiSize;
+        uiCurrentPos = 0;
         pBuffer = apBuffer;
     }
     ~BSMemStorage();
 
-    uint64_t uiSize;
-    uint64_t uiPos;
+    uint64_t uiBufferSize;
+    uint64_t uiCurrentPos;
     void* pBuffer;
 };
 
@@ -203,18 +203,18 @@ namespace BSScript
 class BSTSmartPointerVM
 {
 public:
-    BSTSmartPointerVM(const BSTSmartPointerVM& ar) : pObject(0)
+    BSTSmartPointerVM(const BSTSmartPointerVM& ar) : pPtr(0)
     {
-        if (ar.pObject)
+        if (ar.pPtr)
         {
-            pObject = ar.pObject;
-            pObject->IncRef();
+            pPtr = ar.pPtr;
+            pPtr->IncRef();
         }
     }
-    ~BSTSmartPointerVM() {  if (pObject) pObject->DecRef();  }
-    BSScript::IVirtualMachine* operator->() const { return pObject; }
+    ~BSTSmartPointerVM() {  if (pPtr) pPtr->DecRef();  }
+    BSScript::IVirtualMachine* operator->() const { return pPtr; }
 
-    BSScript::IVirtualMachine* pObject;
+    BSScript::IVirtualMachine* pPtr;
 };
 
 class GameVM
@@ -331,7 +331,7 @@ public:
 void TESForm::LoadVMData(TESFile* apFile) const
 {
     MemoryContextScope context(0x16);
-    if (apFile->m_currentform.sVersion >= 0x12)
+    if (apFile->m_currentform.sFormVersion >= 0x12)
     {
         BSTSmartPointerVM pvm(BSTSingletonSDMBase_pinstanceS_GameVM->spVM);
         BSScript::ObjectBindPolicy& rbindPolicy = pvm->GetObjectBindPolicy();

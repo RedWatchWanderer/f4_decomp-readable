@@ -59,20 +59,20 @@ struct BSTSmallArrayLocal {
     }
 };
 
-template <class T> struct BSScrapArray { void* a; void* b; uint32_t c; };
+template <class T> struct BSScrapArray { void* pScrapHeap; void* pBuffer; uint32_t uiAllocSize; };
 typedef BSTSmallArrayLocal<SubgraphHandle> SubgraphHandleArray;
 
 struct BSAnimationGraphManager {
     virtual ~BSAnimationGraphManager();
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
-struct SpGraphManager {
-    BSAnimationGraphManager* p;
-    SpGraphManager() : p(0) {}
-    ~SpGraphManager() {
-        BSAnimationGraphManager* obj = p;
-        if (obj && _InterlockedDecrement((long*)&obj->refCount) == 0)
+struct BSTSmartPointer_BSAnimationGraphManager {
+    BSAnimationGraphManager* pPtr;
+    BSTSmartPointer_BSAnimationGraphManager() : pPtr(0) {}
+    ~BSTSmartPointer_BSAnimationGraphManager() {
+        BSAnimationGraphManager* obj = pPtr;
+        if (obj && _InterlockedDecrement((long*)&obj->uiRefCount) == 0)
             delete obj;
     }
 };
@@ -82,7 +82,7 @@ struct IAnimationGraphManagerHolder {
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManagerImpl(SpGraphManager& out);
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer_BSAnimationGraphManager& out);
 };
 
 
@@ -372,7 +372,7 @@ struct VisitFunctor {
     bool result;
 };
 
-struct VisitRef { VisitFunctor* f; };
+struct VisitRef { VisitFunctor* rFunctor; };
 
 void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(BSAnimationGraphManager* mgr, VisitRef* visitor);
 
@@ -380,11 +380,11 @@ namespace BGSAnimationSystemUtils {
 // src: PC_PDB_2019 0x140f917c0
 bool RequestAnimationSubGraph(const Actor& arActorC, const uint32_t& areRole, const BSScrapArray<const IKeywordFormBase*>& arTargetA, const uint32_t& arePriorityC, SubgraphHandleArray& arSubGraphHandleA)
 {
-    SpGraphManager spgraphManager;
+    BSTSmartPointer_BSAnimationGraphManager spgraphManager;
     SubgraphHandleArray subGraphIDA;
     Actor* actor = (Actor*)&arActorC;
     if (actor->graphHolder.GetAnimationGraphManagerImpl(spgraphManager)) {
-        BSAnimationGraphManager* mgr = spgraphManager.p;
+        BSAnimationGraphManager* mgr = spgraphManager.pPtr;
         AIProcess* process = actor->GetVisualsRace();
         if (process) {
             bool r;
@@ -402,7 +402,7 @@ bool RequestAnimationSubGraph(const Actor& arActorC, const uint32_t& areRole, co
                 f.first = true;
                 f.result = false;
                 VisitRef ref;
-                ref.f = &f;
+                ref.rFunctor = &f;
                 BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(mgr, &ref);
                 r = f.result;
                 if (r && actor->pCurrentProcess)
@@ -492,20 +492,20 @@ template <class T, unsigned N> struct BSTSmallArray {
 
 template <class A, class B> struct BSTTuple { A first; B second; };
 
-class ChunkQueue : private BSTObjectArenaScrapAllocBase {
+class BSTObjectArena : private BSTObjectArenaScrapAllocBase {
 public:
   typedef BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier> Value;
-  struct Page { Value entries[32]; Page *next; };
-  Page *head;
-  Page **next;
-  Page *tail;
-  Page *freePages;
-  Value *endPos;
-  Value *beginPos;
+  struct Page { Value cBuffer[32]; Page *pNext; };
+  Page *pHead;
+  Page **ppTail;
+  Page *pCurr;
+  Page *pAvail;
+  Value *pCurrAddPos;
+  Value *pCurrHeadPos;
   unsigned size;
-  ChunkQueue() throw()
-      : head(0), next(&head), tail(0), freePages(0), endPos(0), beginPos(0), size(0) {}
-  ~ChunkQueue() throw();
+  BSTObjectArena() throw()
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), size(0) {}
+  ~BSTObjectArena() throw();
 };
 
 class Actor;
@@ -517,25 +517,25 @@ class Actor {
 public:
   ActorVtbl *vtbl;
   char pad[0x2f8];
-  AIProcess *currentProcess;
+  AIProcess *pCurrentProcess;
 };
 
 struct SubBehaviorLoadingFunctor {
-  ChunkQueue *pIdleManagerRoots;
-  void *pOwner;
-  BGSAnimationSubGraphDataSingleton::Role eRole;
-  const Actor *pActor;
-  BSScrapArray<const IKeywordFormBase *> *pTargetA;
-  IO_TASK_PRIORITY ePriority;
-  BSTSmallArray<SubgraphHandle, 2> *pSubGraphHandleA;
-  BSTSmallArray<SubgraphIdentifier, 2> *pSubGraphIDA;
-  bool bFirst;
+  BSTObjectArena *rIdleManagerRootsA;
+  void *rRaceC;
+  BGSAnimationSubGraphDataSingleton::Role eRoleC;
+  const Actor *rActorC;
+  BSScrapArray<const IKeywordFormBase *> *rTargetAC;
+  IO_TASK_PRIORITY ePriorityC;
+  BSTSmallArray<SubgraphHandle, 2> *rHandleContainer;
+  BSTSmallArray<SubgraphIdentifier, 2> *rIDContainer;
+  bool bThird;
   bool bSuccess;
 };
-template <class F> struct VisithkbGraphFunctor { F *pFunctor; };
+template <class F> struct VisithkbGraphFunctor { F *rFunctor; };
 
 extern void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(const BSAnimationGraphManager *self, const VisithkbGraphFunctor<SubBehaviorLoadingFunctor> &arFunctorC) throw();
-extern void BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaScrapAlloc(ChunkQueue &arIdleManagerRoots, AIProcess &arMiddleHighProcess) throw();
+extern void BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaScrapAlloc(BSTObjectArena &arIdleManagerRoots, AIProcess &arMiddleHighProcess) throw();
 
 namespace BGSAnimationSystemUtils {
 // src: PC_PDB_2019 0x140f91980
@@ -548,24 +548,24 @@ bool RequestAnimationSubGraph(const Actor &arActorC, const BSAnimationGraphManag
   bool bResult = false;
   void *pOwner = arActorC.vtbl->GetSubGraphOwner(&arActorC);
   if (pOwner) {
-    ChunkQueue idleManagerRoots;
+    BSTObjectArena idleManagerRoots;
     SubBehaviorLoadingFunctor functor;
-    functor.pIdleManagerRoots = &idleManagerRoots;
-    functor.pOwner = pOwner;
-    functor.eRole = areRole;
-    functor.pActor = &arActorC;
-    functor.pTargetA = &targetA;
-    functor.ePriority = arePriorityC;
-    functor.pSubGraphHandleA = &arSubGraphHandleA;
-    functor.pSubGraphIDA = &subGraphIDA;
-    functor.bFirst = true;
+    functor.rIdleManagerRootsA = &idleManagerRoots;
+    functor.rRaceC = pOwner;
+    functor.eRoleC = areRole;
+    functor.rActorC = &arActorC;
+    functor.rTargetAC = &targetA;
+    functor.ePriorityC = arePriorityC;
+    functor.rHandleContainer = &arSubGraphHandleA;
+    functor.rIDContainer = &subGraphIDA;
+    functor.bThird = true;
     functor.bSuccess = false;
     VisithkbGraphFunctor<SubBehaviorLoadingFunctor> visitor;
-    visitor.pFunctor = &functor;
+    visitor.rFunctor = &functor;
     BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(&arAnimationGraphManager, visitor);
     bResult = functor.bSuccess;
-    if (bResult && arActorC.currentProcess)
-      BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaScrapAlloc(idleManagerRoots, *arActorC.currentProcess);
+    if (bResult && arActorC.pCurrentProcess)
+      BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArenaScrapAlloc(idleManagerRoots, *arActorC.pCurrentProcess);
   }
   return bResult;
 }
@@ -583,12 +583,12 @@ void BSTArrayBase_dtor(BSTArrayBase* apArray);
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
 class BSScrapArrayAllocator {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiCapacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiAllocSize(0) {}
     void Deallocate();
 
     ScrapHeap* pScrapHeap;
     void* pData;
-    uint32_t uiCapacity;
+    uint32_t uiAllocSize;
 };
 
 template <class T, class Allocator>

@@ -445,53 +445,53 @@ public:
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
   NiPointer &operator=(T *rhs) throw() {
-    if (ptr != rhs) {
-      T *old = ptr;
+    if (m_pObject != rhs) {
+      T *old = m_pObject;
       if (rhs)
         _InterlockedIncrement(&rhs->refCount);
-      ptr = rhs;
+      m_pObject = rhs;
       if (old)
         old->DecRefCount();
     }
     return *this;
   }
-  T *operator->() const { return ptr; }
+  T *operator->() const { return m_pObject; }
 };
 
 class NiCamera;
 class BSFadeNode;
 class NiUpdateData {
 public:
-  float time;
-  NiCamera *camera;
+  float fTime;
+  NiCamera *pCamera;
   unsigned long long flags;
-  unsigned updateFlags;
+  unsigned FadeNodeDepth;
   NiUpdateData(float t, NiCamera *c, unsigned long long f)
-      : time(t), camera(c), flags(f), updateFlags(0) {}
+      : fTime(t), pCamera(c), flags(f), FadeNodeDepth(0) {}
 };
 struct NiPoint3A;
 struct NiTransform {
   NiPoint3A operator*(const NiPoint3 &p) const;
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 class NiCamera {
 public:
   char pad0[0x30];
-  NiTransform kLocal;
-  NiTransform kWorld;
+  NiTransform m_kLocal;
+  NiTransform m_kWorld;
   char pad1[0x160 - 0xb0];
   NiFrustum m_kViewFrustum;
   char pad2[0x184 - 0x17c];
   struct Rect {
-    float left, right, top, bottom;
+    float m_left, m_right, m_top, m_bottom;
     Rect(float l, float r, float t, float b)
-        : left(l), right(r), top(t), bottom(b) {}
-  } kPort;
-  float fLODAdjust;
+        : m_left(l), m_right(r), m_top(t), m_bottom(b) {}
+  } m_kPort;
+  float m_fLODAdjust;
 };
 class NiNode {
 public:
@@ -503,37 +503,37 @@ public:
   virtual void IsSwitchNode();
   virtual BSFadeNode *AsFadeNode();
   char pad[0x108 - 8];
-  unsigned long long flags;
-  bool IsFadeNode() const { return (flags >> 14) & 1; }
+  unsigned long long m_uFlags;
+  bool IsFadeNode() const { return (m_uFlags >> 14) & 1; }
 };
 class NiLight {
 public:
   char pad0[0x28];
-  NiNode *parent;
+  NiNode *m_pkParent;
   char pad1[0x70 - 0x30];
-  NiTransform kWorld;
-  NiPoint3 kBoundCenter;
+  NiTransform m_kWorld;
+  NiPoint3 m_kWorldBound_m_kCenter;
   float fBoundRadius;
   char pad3[0x108 - 0xc0];
   unsigned flags;
   char pad4[0x138 - 0x10c];
-  float fRadius;
+  float m_kSpec_r;
 };
 struct NiBound {
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   union {
     float fRadius;
     int iRadius;
   };
 };
 struct FadeUpdateData {
-  NiPoint3 kPos;
-  float fLODAdjust;
+  NiPoint3 Pos;
+  float fFadeAdjust;
 };
 class BSFadeNode {
 public:
   char pad[0x118];
-  float fMaxAlpha;
+  float fFadeAmount;
   char pad1[0x1a0 - 0x11c];
   float fCurrentFade;
 };
@@ -552,7 +552,7 @@ public:
   char tail[0x590 - 0x564];
 };
 struct NiRect {
-  unsigned left, right, top, bottom;
+  unsigned m_left, m_right, m_top, m_bottom;
 };
 struct ShadowMapData {
   float kProjection[4][4];
@@ -633,7 +633,7 @@ static inline NiPoint3A Rotate(const NiMatrix3 &rot, const NiPoint3 &p) {
   return r;
 }
 inline NiPoint3A NiTransform::operator*(const NiPoint3 &p) const {
-  return Rotate(rotate, p) * scale + NiPoint3A(translate);
+  return Rotate(m_Rotate, p) * m_fScale + NiPoint3A(m_Translate);
 }
 // src: PC_PDB_2019 0x1428d9e40
 bool BSShadowFrustumLight::UpdateCamerasI(
@@ -642,14 +642,14 @@ bool BSShadowFrustumLight::UpdateCamerasI(
   if (!(spLight->flags & 1)) {
     NiCamera *camera = Map(0).spCamera;
     if (bDynamicLight) {
-      camera->kLocal.translate = spLight->kWorld.translate;
-      camera->kLocal.rotate = spLight->kWorld.rotate;
+      camera->m_kLocal.m_Translate = spLight->m_kWorld.m_Translate;
+      camera->m_kLocal.m_Rotate = spLight->m_kWorld.m_Rotate;
       NiFrustum kfrustum = camera->m_kViewFrustum;
-      kfrustum.m_fFar = fFarClip > 0 ? fFarClip : spLight->fRadius;
+      kfrustum.m_fFar = fFarClip > 0 ? fFarClip : spLight->m_kSpec_r;
       kfrustum.m_fNear = fNearClip;
       NiCamera_SetViewFrustum(camera, kfrustum);
     }
-    if (!Map(0).spAccumulator.ptr) {
+    if (!Map(0).spAccumulator.m_pObject) {
       MemoryContext context(0x1b);
       Map(0).spAccumulator = new BSShaderAccumulator(BCM_DEFAULT);
       Map(0).spAccumulator->eRenderMode = 15;
@@ -658,12 +658,12 @@ bool BSShadowFrustumLight::UpdateCamerasI(
     unsigned uiMax = BSShadowLight_uiPrimaryResolution;
     NiBound lightbound;
     lightbound = spGeometry->kModelBound;
-    NiTransform &transform = spLight->kWorld;
-    NiPoint3A center = transform * lightbound.center;
+    NiTransform &transform = spLight->m_kWorld;
+    NiPoint3A center = transform * lightbound.m_kCenter;
     NiPoint3 eye = BSShaderManager_St->kEyePosition;
-    float dx = center.x - eye.x - apViewCamera->kWorld.translate.x;
-    float dy = center.y - eye.y - apViewCamera->kWorld.translate.y;
-    float dz = center.z - eye.z - apViewCamera->kWorld.translate.z;
+    float dx = center.x - eye.x - apViewCamera->m_kWorld.m_Translate.x;
+    float dy = center.y - eye.y - apViewCamera->m_kWorld.m_Translate.y;
+    float dz = center.z - eye.z - apViewCamera->m_kWorld.m_Translate.z;
     float dist = (sqrtf(dx * dx + dy * dy + dz * dz) - lightbound.fRadius) /
                  flocalShadowMapHalveEveryXUnit_uValue_str;
     if (dist < 0)
@@ -673,40 +673,40 @@ bool BSShadowFrustumLight::UpdateCamerasI(
       uiSize = uiMax;
     if (uiSize < 128)
       uiSize = 128;
-    Map(0).kShadowMapRect.bottom = 0;
-    Map(0).kShadowMapRect.right = uiSize;
-    Map(0).kShadowMapRect.top = 0;
-    Map(0).kShadowMapRect.top = uiSize;
+    Map(0).kShadowMapRect.m_bottom = 0;
+    Map(0).kShadowMapRect.m_right = uiSize;
+    Map(0).kShadowMapRect.m_top = 0;
+    Map(0).kShadowMapRect.m_top = uiSize;
     float ratio = (float)uiSize / (float)uiMax;
     float scale = ratio > 1.0f ? 1.0f : ratio;
-    camera->kPort = NiCamera::Rect(0, scale, scale, 0);
+    camera->m_kPort = NiCamera::Rect(0, scale, scale, 0);
     NiUpdateData kupdata(0, 0, 0);
     NiAVObject_Update(camera, kupdata);
     usFrustumCull = BSLight_FrustumFrustumIntersection(this, apViewCamera, camera) ? 0 : 0xff;
     float fade = fLODDimmer;
     if (usFrustumCull != 0xff) {
-      float x = center.x - apViewCamera->kWorld.translate.x;
-      float y = center.y - apViewCamera->kWorld.translate.y;
-      float z = center.z - apViewCamera->kWorld.translate.z;
+      float x = center.x - apViewCamera->m_kWorld.m_Translate.x;
+      float y = center.y - apViewCamera->m_kWorld.m_Translate.y;
+      float z = center.z - apViewCamera->m_kWorld.m_Translate.z;
       if (!bLODFade ||
           (x * x + y * y + z * z - lightbound.fRadius * lightbound.fRadius) *
-                  apViewCamera->fLODAdjust >=
+                  apViewCamera->m_fLODAdjust >=
               BSShadowLight_fFadeDistanceSquared) {
         fade = 0;
         usFrustumCull = 0xff;
       } else {
-        NiNode *parent = spLight->parent;
+        NiNode *parent = spLight->m_pkParent;
         if (parent && parent->IsFadeNode()) {
           BSFadeNode *node = parent->AsFadeNode();
           if (node) {
             if (usFrustumCull != 0xff)
               BSFadeNode_OnVisibleFrameOnly(node);
             FadeUpdateData udData;
-            udData.kPos.x = apViewCamera->kWorld.translate.x;
-            udData.kPos.y = apViewCamera->kWorld.translate.y;
-            udData.kPos.z = apViewCamera->kWorld.translate.z;
-            udData.fLODAdjust = apViewCamera->fLODAdjust;
-            BSFadeNode_UpdateFadeAmount(node, node->fMaxAlpha, udData);
+            udData.Pos.x = apViewCamera->m_kWorld.m_Translate.x;
+            udData.Pos.y = apViewCamera->m_kWorld.m_Translate.y;
+            udData.Pos.z = apViewCamera->m_kWorld.m_Translate.z;
+            udData.fFadeAdjust = apViewCamera->m_fLODAdjust;
+            BSFadeNode_UpdateFadeAmount(node, node->fFadeAmount, udData);
             fade = node->fCurrentFade;
           }
         }

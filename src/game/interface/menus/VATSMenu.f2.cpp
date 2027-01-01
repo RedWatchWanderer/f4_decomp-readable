@@ -123,11 +123,11 @@ struct InputEvent {
     void* unk10;
     InputEvent* pNext;
     int uiTimeCode;
-    int deviceType;
+    int eHandled;
     void* strUserEvent_pData;
     void* unk30;
-    float x;
-    float y;
+    float fValue;
+    float fHeldDownSecs;
 };
 
 struct VatsMenuObj {
@@ -191,7 +191,7 @@ struct VATSMenu {
 void VATSMenu::VATSMenu_HandleEvent_ButtonEvent(InputEvent* apEvent)
 {
     owner->Notifier()->Unk08();
-    if (apEvent->deviceType == 2)
+    if (apEvent->eHandled == 2)
         return;
     if (!(UserEvents_QZoomIn_local_static_guard & 1)) {
         UserEvents_QZoomIn_local_static_guard |= 1;
@@ -204,9 +204,9 @@ void VATSMenu::VATSMenu_HandleEvent_ButtonEvent(InputEvent* apEvent)
         return;
     if (owner->Mode() != 4)
         return;
-    if (apEvent->x != 0.0f && apEvent->y == 0.0f) {
+    if (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs == 0.0f) {
         flags &= ~0x10404u;
-    } else if (apEvent->x == 0.0f && apEvent->y >= 0.0f) {
+    } else if (apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f) {
         flags |= 0x10404;
         MenuCursor_CenterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         if (owner->PendingState() != 0)
@@ -331,9 +331,9 @@ void SetShowEffect(bool abShow) {
 namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ButtonEvent {
 class BSFixedString {
 public:
-  const char *pString;
+  const char *pData;
   BSFixedString(const char *) throw();
-  bool operator==(const BSFixedString &arRHS) const throw() { return pString == arRHS.pString; }
+  bool operator==(const BSFixedString &arRHS) const throw() { return pData == arRHS.pData; }
 };
 
 namespace UserEvents {
@@ -366,7 +366,7 @@ public:
   virtual ~InputEvent() throw();
   virtual bool HasIDCode() const throw();
   virtual const BSFixedString &QUserEvent() const throw();
-  int eDeviceType;
+  int eDevice;
   int pad0c;
   int eEventType;
   int pad14;
@@ -426,7 +426,7 @@ public:
   unsigned int uiSelectedPartIndex;
   int eStateIndex;
   char pad123c[0x15cd - 0x123c];
-  bool bCancelHeld;
+  bool bExitInputPressed;
 
   virtual void HandleEvent(const ButtonEvent *apEvent) throw();
   void CancelTargetSelect() throw();
@@ -450,13 +450,13 @@ void VatsMenuObj::HandleEvent(const ButtonEvent *apEvent) throw() {
   const BSFixedString &revent = apEvent->QUserEvent();
   bool bbuttonJustPressed = apEvent->IsDown();
   if (revent == QCancel()) {
-    if (bCancelHeld) {
+    if (bExitInputPressed) {
       if (eStateIndex == 5)
         BSTSingletonSDMBase_pinstanceS_VATS->QuitVATSPlayback(true, false, false);
       else if ((unsigned)(eStateIndex - 3) <= 1)
         CancelTargetSelect();
     }
-    bCancelHeld = bbuttonJustPressed;
+    bExitInputPressed = bbuttonJustPressed;
   } else if (apEvent->IsUp() && revent == UserEvents::QClick() && (unsigned)(eStateIndex - 3) <= 1) {
     if (!MousePickTarget()) {
       float fRatio = (float)BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosY / (float)BSGraphics_gState_uiBackBufferHeight;
@@ -569,14 +569,14 @@ namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickTarget {
 class NiAVObject;
 class NiTransform {
 public:
-  float rotate[12];
-  NiPoint3 translate;
-  float scale;
+  float m_Rotate[12];
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 class NiAVObject {
 public:
   char pad[0x70];
-  NiTransform world;
+  NiTransform m_kWorld;
 };
 class Projectile {
 public:
@@ -776,7 +776,7 @@ public:
 namespace VATSMenuPrivate {
 struct TargetHeading {
   unsigned int uiTargetIndex;
-  float fHeading;
+  float fHeadingOffset;
 };
 class VatsMenuObj {
   char pad0[0x220];
@@ -816,7 +816,7 @@ bool VatsMenuObj::MousePickTarget() {
     float pickLength = 10000.0f;
     if (Projectile::PickSceneGraph(pRagDoll, origin, dir, pickLength, false)) {
       float screenZ, screenX, screenY;
-      pCamera->WorldPtToScreenPt3(pRagDoll->world.translate, screenX, screenY, screenZ, 1e-5f);
+      pCamera->WorldPtToScreenPt3(pRagDoll->m_kWorld.m_Translate, screenX, screenY, screenZ, 1e-5f);
       if (screenZ < bestZ) {
         bestZ = screenZ;
         bestIndex = i;
@@ -981,9 +981,9 @@ class VatsMenuObj
 struct lambda_3cc52c5bc63062d21b6b33555d838b96
 {
     int operator()(unsigned auiIndex1, unsigned auiIndex2) const;
-    VatsMenuObj* pThis;
-    NiPoint3* pcamPos;
-    NiPoint3* pcamVec;
+    VatsMenuObj* __this;
+    NiPoint3* camPos;
+    NiPoint3* camVec;
 };
 }
 
@@ -1017,22 +1017,22 @@ static inline float viewAngle(float cosine)
 int VATSMenuPrivate::lambda_3cc52c5bc63062d21b6b33555d838b96::operator()(unsigned auiIndex1,
                                                                          unsigned auiIndex2) const
 {
-    Actor* a = asActor(pThis->GetTarget(auiIndex1));
-    Actor* b = asActor(pThis->GetTarget(auiIndex2));
+    Actor* a = asActor(__this->GetTarget(auiIndex1));
+    Actor* b = asActor(__this->GetTarget(auiIndex2));
     int priorityA = a && !Actor_GetHostileToActor(a, pPlayer_2) ? 1 : 0;
     int priorityB = b && !Actor_GetHostileToActor(b, pPlayer_2) ? 1 : 0;
     int isortVal = priorityA - priorityB;
     if (!isortVal)
     {
-        NiPoint3 deltaA = pThis->GetTarget(auiIndex1)->data.Location - NiPoint3A(cameraPosition(*pcamPos));
-        const TESObjectREFR* targetB = pThis->GetTarget(auiIndex2);
-        const NiPoint3& directionA = *pcamVec;
-        const __m128 origin = cameraPosition(*pcamPos);
+        NiPoint3 deltaA = __this->GetTarget(auiIndex1)->data.Location - NiPoint3A(cameraPosition(*camPos));
+        const TESObjectREFR* targetB = __this->GetTarget(auiIndex2);
+        const NiPoint3& directionA = *camVec;
+        const __m128 origin = cameraPosition(*camPos);
         // Location starts on a 16-byte boundary. The fourth lane is padding.
         const NiPoint4 posB = reinterpret_cast<const NiPoint4&>(targetB->data.Location);
         NiPoint3 deltaB = NiPoint3A(_mm_sub_ps(_mm_load_ps(posB.m_pt), origin));
         float forwardA = deltaA.Dot(directionA);
-        float ftarget2Dot = deltaB.Dot(*pcamVec);
+        float ftarget2Dot = deltaB.Dot(*camVec);
         if (forwardA < 0.0f && ftarget2Dot >= 0.0f)
             return 1;
         if (ftarget2Dot < 0.0f && forwardA >= 0.0f)
@@ -1060,8 +1060,8 @@ namespace ns_VATSMenuPrivate_TargetHeadingComparator {
 namespace VATSMenuPrivate {
 struct TargetHeading
 {
-    uint32_t unk00;
-    float heading;      // 0x04
+    uint32_t uiTargetIndex;
+    float fHeadingOffset;      // 0x04
 };
 }
 
@@ -1069,9 +1069,9 @@ struct TargetHeading
 int VATSMenuPrivate_TargetHeadingComparator(const VATSMenuPrivate::TargetHeading& arTarget1, const VATSMenuPrivate::TargetHeading& arTarget2)
 {
     int icompareResult = 0;
-    if (arTarget1.heading < arTarget2.heading)
+    if (arTarget1.fHeadingOffset < arTarget2.fHeadingOffset)
         icompareResult = -1;
-    else if (arTarget1.heading > arTarget2.heading)
+    else if (arTarget1.fHeadingOffset > arTarget2.fHeadingOffset)
         icompareResult = 1;
     return icompareResult;
 }
@@ -1081,26 +1081,26 @@ int VATSMenuPrivate_TargetHeadingComparator(const VATSMenuPrivate::TargetHeading
 namespace ns_VATSMenuPrivate_ActionInfo_ctor_ActionPoints {
 float BSRandom_Float0To1();
 
-struct NiPointerTESObjectREFR {
+struct NiPointer_TESObjectREFR {
     void* m_pObject;
 };
 
-struct NiPointerNiAVObject {
+struct NiPointer_NiAVObject {
     void* m_pObject;
 };
 
 namespace VATSMenuPrivate {
 struct PartInfo {
     const void* pPart;
-    NiPointerNiAVObject spPartObj;
+    NiPointer_NiAVObject spPartObj;
     uint8_t pad16[28];
     unsigned int fChanceToHit;
 };
 
 struct ActionInfo {
-    NiPointerTESObjectREFR spTarget;
+    NiPointer_TESObjectREFR spTarget;
     const void* pPart;
-    NiPointerNiAVObject spAimObj;
+    NiPointer_NiAVObject spAimObj;
     int eAction;
     unsigned int uiNumRoundsToFire;
     unsigned int uiLoadedAmmoCount;
@@ -1110,12 +1110,12 @@ struct ActionInfo {
     bool bAttackSuccess;
     bool bCritical;
 
-    ActionInfo(int aeAction, NiPointerTESObjectREFR const& aspTarget, PartInfo const& arTargetPart, unsigned int auiNumRoundsToFire, unsigned int auiLoadedAmmoCount, float afCost);
+    ActionInfo(int aeAction, NiPointer_TESObjectREFR const& aspTarget, PartInfo const& arTargetPart, unsigned int auiNumRoundsToFire, unsigned int auiLoadedAmmoCount, float afCost);
 };
 }
 
 // src: PC_PDB_2019 0x140be37c0
-VATSMenuPrivate::ActionInfo::ActionInfo(int aeAction, NiPointerTESObjectREFR const& aspTarget, VATSMenuPrivate::PartInfo const& arTargetPart, unsigned int auiNumRoundsToFire, unsigned int auiLoadedAmmoCount, float afCost)
+VATSMenuPrivate::ActionInfo::ActionInfo(int aeAction, NiPointer_TESObjectREFR const& aspTarget, VATSMenuPrivate::PartInfo const& arTargetPart, unsigned int auiNumRoundsToFire, unsigned int auiLoadedAmmoCount, float afCost)
 {
     void* target = aspTarget.m_pObject;
     spTarget.m_pObject = target;

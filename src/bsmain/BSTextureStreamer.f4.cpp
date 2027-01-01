@@ -321,7 +321,7 @@ namespace BSResource
     struct TextureEntry
     {
         uint8_t pad_00[0x20];
-        NiPointer<NiRefObject> data;   // 0x20
+        NiPointer<NiRefObject> Data;   // 0x20
     };
     struct TextureHandle
     {
@@ -350,7 +350,7 @@ bool TextureEntryDB::BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_la
     {
         NiPointer<NiRefObject> data;
         arCreate(data);
-        arHandle.pEntry->data = data;
+        arHandle.pEntry->Data = data;
         BSResource::EntryDBBaseUtil::PostDemandEntryAction((BSResource::EntryBase*)arHandle.pEntry);
         bResult = true;
     }
@@ -1055,7 +1055,7 @@ namespace BSResource
     struct FileID
     {
         unsigned int uiFile;   // 0x00
-        unsigned int unk04;    // 0x04
+        unsigned int uiExt;    // 0x04
     };
 
     struct ID : FileID
@@ -1127,7 +1127,7 @@ namespace BSBTreeFile
         struct PageEntry
         {
             typename T1::LeafNode* pPage;   // 0x0
-            unsigned long long uiPageID;    // 0x8
+            unsigned long long uiPageIndex;    // 0x8
         };
 
         struct Cursor
@@ -1140,7 +1140,7 @@ namespace BSBTreeFile
                 for (int i = (int)T2 - 1; i >= 0; i--)
                 {
                     e->pPage = 0;
-                    e->uiPageID = 0;
+                    e->uiPageIndex = 0;
                     e++;
                 }
                 memset(uiPosA, 0, 32);
@@ -1162,10 +1162,10 @@ namespace BSBTreeFile
             typename T1::EntryType entry;           // 0x148
         };
 
-        void* pPager;                          // 0x00
+        void* pFPol;                          // 0x00
         typename T1::LeafNode* pRoot;          // 0x08
-        unsigned long long uiRootPageID;       // 0x10
-        unsigned int unk18;                    // 0x18
+        unsigned long long uiRootPageIndex;       // 0x10
+        unsigned int uiActive;                    // 0x18
         unsigned int uiDepth;                  // 0x1C
 
         bool CursorGoto(Cursor& aCursor, const typename T1::KeyType& aKey) const;
@@ -1210,9 +1210,9 @@ namespace BSTextureIndex
             // Q14: __forceinline keeps the construction (and with it the base class's) inlined in ExistsIn
             __forceinline CursorWithEntry(Index* aOwner)
             {
-                pLock = &aOwner->lock;
+                pLock = &aOwner->RWLock;
                 pLock->LockForRead();
-                pOwner = aOwner;
+                rIndex = aOwner;
             }
 
             ~CursorWithEntry()
@@ -1223,7 +1223,7 @@ namespace BSTextureIndex
                     unsigned int i = cursor.uiDepth - 1;
                     do
                     {
-                        cursor.PageA[i].uiPageID = 0;
+                        cursor.PageA[i].uiPageIndex = 0;
                         cursor.uiPosA[i] = 0;
                     } while (i-- > 0);
                     cursor.uiDepth = 0;
@@ -1233,12 +1233,12 @@ namespace BSTextureIndex
             }
 
             BSReadWriteLock* pLock;             // 0x1C8
-            Index* pOwner;                      // 0x1D0
+            Index* rIndex;                      // 0x1D0
         };
 
         unsigned char unk0000[0xC38];           // 0x000: the file index table
-        Tree tree;                              // 0xC38
-        BSReadWriteLock lock;                   // 0xC58
+        Tree Tr;                              // 0xC38
+        BSReadWriteLock RWLock;                   // 0xC58
     };
 }
 
@@ -1271,7 +1271,7 @@ namespace BSTextureStreamer
     {
         typedef BSTextureIndex::Index<Pager, BSGraphics::TextureHeader> TextureIndex;
         TextureIndex::CursorWithEntry rdr(&Tr);
-        bool result = Tr.tree.CursorGoto(rdr.cursor, arID) && Tr.tree.CursorGetAt(rdr.cursor, rdr.entry);
+        bool result = Tr.Tr.CursorGoto(rdr.cursor, arID) && Tr.Tr.CursorGetAt(rdr.cursor, rdr.entry);
         return result;
     }
 }
@@ -1282,7 +1282,7 @@ namespace BSTextureStreamer
 namespace ns_BSTextureStreamer_Manager_HandleUpgradeLoadRequest {
 namespace BSResource { class Stream; }
 struct BSTSmartPointerIntrusiveRefCount {};
-template<class T, class Policy> class BSTSmartPointer { public: T* ptr; };
+template<class T, class Policy> class BSTSmartPointer { public: T* pPtr; };
 class BSResourceNiBinaryStream {
     void* streamState[5];
 public:
@@ -1291,10 +1291,10 @@ public:
 };
 struct Texture {
     char objectState[24];
-    unsigned flags;
+    unsigned uiFlags;
     char textureState[20];
-    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> resourceStream;
-    void* rendererTexture;
+    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
+    void* pRendererTexture;
 };
 struct Renderer;
 extern Renderer BSGraphics_gRenderer;
@@ -1302,22 +1302,22 @@ void BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(Renderer*, void*, BSRe
 
 namespace BSTextureStreamer {
 struct TextureRequest {
-    char descriptor[128];
-    unsigned uncompressedSizes[4];
-    unsigned long long parentAndBlack;
-    TextureRequest* left;
-    TextureRequest* right;
-    TextureRequest** root;
-    TextureRequest* next;
-    TextureRequest* batchLink;
-    void* handle;
-    Texture* texture;
-    const char* name;
-    unsigned* userTag;
-    void* inputBuffer;
-    unsigned minLOD, priority, requestID, totalLoadSize;
+    char Desc[128];
+    unsigned uiUncompressedSizesA[4];
+    unsigned long long uiParentAndBlack;
+    TextureRequest* pLeft;
+    TextureRequest* pRight;
+    TextureRequest** ppRoot;
+    TextureRequest* pNext;
+    TextureRequest* pAuxBatchLink;
+    void* Handle;
+    Texture* spTexture;
+    const char* Name;
+    unsigned* puiUserTag;
+    void* pInputBuffer;
+    unsigned uiMinLODOrSlice, uiPriority, uiReqID, uiTotalLoadSize;
 };
-struct TextureModifyBatch { void* owner; TextureRequest* head; TextureRequest** tail; };
+struct TextureModifyBatch { void* owner; TextureRequest* pHead; TextureRequest** ppTail; };
 struct LocalHeap { void* Allocate(unsigned); };
 struct Manager {
     char threadState[128];
@@ -1346,21 +1346,21 @@ inline void Manager::Unlink(TextureRequest* request) {
 // src: PC_PDB_2019 0x141cb7410
 void Manager::HandleUpgradeLoadRequest(TextureModifyBatch& arWaitQueue, LocalHeap& arHeap, TextureRequest* apReq) {
     TextureRequest* request = apReq;
-    Texture* texture = request->texture;
-    if (texture->resourceStream.ptr) {
-        BSResourceNiBinaryStream stream(apReq->texture->resourceStream, true, false);
-        BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, texture->rendererTexture, &stream);
+    Texture* texture = request->spTexture;
+    if (texture->spStream.pPtr) {
+        BSResourceNiBinaryStream stream(apReq->spTexture->spStream, true, false);
+        BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, texture->pRendererTexture, &stream);
         Unlink(request);
-        texture->flags &= ~16u;
+        texture->uiFlags &= ~16u;
         ReleaseRequest(apReq);
     } else {
-        request->inputBuffer = arHeap.Allocate(request->totalLoadSize);
-        if (request->inputBuffer) {
+        request->pInputBuffer = arHeap.Allocate(request->uiTotalLoadSize);
+        if (request->pInputBuffer) {
             StartStreamingChunks(request);
             Unlink(request);
-            *arWaitQueue.tail = request;
-            arWaitQueue.tail = &request->next;
-            *arWaitQueue.tail = 0;
+            *arWaitQueue.ppTail = request;
+            arWaitQueue.ppTail = &request->pNext;
+            *arWaitQueue.ppTail = 0;
         }
     }
 }
@@ -1804,22 +1804,22 @@ template <class T> class ArchiveEventSink : public BSTEventSink<T> {
 namespace BSResource {
 enum ErrorCode { kNone };
 struct ID {
-    unsigned file, ext, dir;
-    ID() : file(0), ext(0), dir(0) {}
-    unsigned __int64 fileID() const { return (static_cast<unsigned __int64>(ext) << 32) | file; }
-    bool operator==(const ID &rhs) const { return (dir == rhs.dir) & (fileID() == rhs.fileID()); }
+    unsigned uiFile, uiExt, uiDir;
+    ID() : uiFile(0), uiExt(0), uiDir(0) {}
+    unsigned __int64 fileID() const { return (static_cast<unsigned __int64>(uiExt) << 32) | uiFile; }
+    bool operator==(const ID &rhs) const { return (uiDir == rhs.uiDir) & (fileID() == rhs.fileID()); }
     bool operator<(const ID &rhs) const {
-        return (dir < rhs.dir) | ((dir == rhs.dir) & (fileID() < rhs.fileID()));
+        return (uiDir < rhs.uiDir) | ((uiDir == rhs.uiDir) & (fileID() < rhs.fileID()));
     }
 };
 class NameFoundEvent;
 namespace Archive2 {
 class DataReader {
   public:
-    StreamPtr stream;
-    void *dataLoader;
-    void *stringLoader;
-    unsigned totalFiles;
+    StreamPtr spStream;
+    void *pDataLoader;
+    void *pStringLoader;
+    unsigned TotalFiles;
     ErrorCode GetData(void *, size_t) const;
     const char *QCurrentString() const;
     ErrorCode NextString() const;
@@ -1828,10 +1828,10 @@ class DataReader {
 class RegisteredEvent {
   public:
     enum { kDX10 = 0x30315844 };
-    DataReader reader;
-    ID nameID;
-    const char *nameText;
-    unsigned contentsFormat, fileCount;
+    DataReader Reader;
+    ID NameID;
+    const char *pNameText;
+    unsigned ContentsFormat, FileCount;
 };
 struct ClearRegistryEvent;
 } // namespace Archive2
@@ -1863,11 +1863,11 @@ struct TextureEntryHeader {
     TextureEntryHeader() : id(), dataFileIndex(0), chunkCount(0), chunkOffset(0) {}
 };
 struct TextureDesc : TextureEntryHeader {
-    unsigned __int64 header;
-    Chunk chunks[4];
-    BSFixedString name;
-    __forceinline TextureDesc() : TextureEntryHeader(), header(0) {
-        chunkOffset = sizeof(TextureEntryHeader) + sizeof(header);
+    unsigned __int64 Info;
+    Chunk ChunkA[4];
+    BSFixedString StreamName;
+    __forceinline TextureDesc() : TextureEntryHeader(), Info(0) {
+        chunkOffset = sizeof(TextureEntryHeader) + sizeof(Info);
     }
 };
 // Interior and leaf pages share the count and leaf flag in the final word.
@@ -1900,38 +1900,38 @@ struct Page {
 };
 static_assert(sizeof(Page) == 4096, "Texture index page size");
 struct PageRef {
-    Page *page;
-    unsigned __int64 handle;
-    PageRef() : page(0), handle(0) {}
+    Page *pPage;
+    unsigned __int64 uiPageIndex;
+    PageRef() : pPage(0), uiPageIndex(0) {}
 };
 struct Cursor {
-    PageRef levels[16];
-    unsigned positions[16];
-    unsigned depth;
+    PageRef PageA[16];
+    unsigned uiPosA[16];
+    unsigned uiDepth;
     __forceinline Cursor() {
         const unsigned half = 8;
-        memset(positions, 0, half * sizeof(unsigned));
-        memset(positions + half, 0, half * sizeof(unsigned));
-        depth = 0;
+        memset(uiPosA, 0, half * sizeof(unsigned));
+        memset(uiPosA + half, 0, half * sizeof(unsigned));
+        uiDepth = 0;
     }
     void clear() {
-        if (depth) {
-            unsigned i = depth - 1;
+        if (uiDepth) {
+            unsigned i = uiDepth - 1;
             do {
-                levels[i].handle = 0;
-                positions[i] = 0;
+                PageA[i].uiPageIndex = 0;
+                uiPosA[i] = 0;
             } while (i--);
-            depth = 0;
+            uiDepth = 0;
         }
     }
 };
 // Leaf search takes the same page pointer the cursor used for the leaf test.
 extern bool BSBTreeFile_PGFSEDL_Search_BSTextureStreamer(const Page *, const ID &, unsigned &);
 struct Tree {
-    void *pager;
-    Page *root;
-    unsigned __int64 rootIndex;
-    unsigned count, height;
+    void *pFPol;
+    Page *pRoot;
+    unsigned __int64 uiRootPageIndex;
+    unsigned uiActive, uiDepth;
 };
 // CursorInsertAt receives the tree first, then the cursor and both descriptors by reference.
 extern bool BSBTreeFile_BPTree_CursorInsertAt_BSTextureStreamer(Tree *, Cursor &, const TextureDesc &, TextureDesc &, bool);
@@ -1942,10 +1942,10 @@ struct TextureIndex {
 };
 struct Writer {
     Cursor cursor;
-    TextureDesc previous;
+    TextureDesc E;
     WriteLock lock;
-    TextureIndex &files;
-    __forceinline Writer(TextureIndex &ix) : lock(ix.writeLock), files(ix) {}
+    TextureIndex &rIndex;
+    __forceinline Writer(TextureIndex &ix) : lock(ix.writeLock), rIndex(ix) {}
     ~Writer() { cursor.clear(); }
 };
 // GetDataFileIndex and AddDataFile both receive the index as their first argument.
@@ -1970,59 +1970,59 @@ using namespace BSTextureStreamer;
 using BSResource::Archive2::RegisteredEvent;
 // src: PC_PDB_2019 0x141cb85a0
 BSEventNotifyControl Manager::ProcessEvent(const RegisteredEvent &arEvt, BSTEventSource<RegisteredEvent> *) {
-    if (arEvt.contentsFormat == RegisteredEvent::kDX10 && arEvt.fileCount) {
+    if (arEvt.ContentsFormat == RegisteredEvent::kDX10 && arEvt.FileCount) {
         MemoryContext context(42);
         TextureIndex &index = Tr;
         Writer wrtr(index);
         TextureDesc e;
         WriteLock streams(StreamArrayLock);
         BSResource::ErrorCode ec = BSResource::kNone;
-        unsigned file = BSTextureIndex_Index_GetDataFileIndex(&index, arEvt.nameID);
-        for (unsigned i = 0; i < arEvt.fileCount; ++i) {
+        unsigned file = BSTextureIndex_Index_GetDataFileIndex(&index, arEvt.NameID);
+        for (unsigned i = 0; i < arEvt.FileCount; ++i) {
             if (ec)
                 break;
-            ec = arEvt.reader.GetData(&e, e.chunkOffset);
+            ec = arEvt.Reader.GetData(&e, e.chunkOffset);
             if (ec)
                 continue;
-            ec = arEvt.reader.GetData(e.chunks, e.chunkCount * sizeof(Chunk));
+            ec = arEvt.Reader.GetData(e.ChunkA, e.chunkCount * sizeof(Chunk));
             if (ec)
                 continue;
             e.dataFileIndex = static_cast<unsigned char>(file);
-            if (const char *pstring = arEvt.reader.QCurrentString()) {
-                e.name << pstring;
-                ec = arEvt.reader.NextString();
+            if (const char *pstring = arEvt.Reader.QCurrentString()) {
+                e.StreamName << pstring;
+                ec = arEvt.Reader.NextString();
             }
 
             Tree &tr = index.tree;
             const ID &key = e.id;
             bool found = false;
-            if (wrtr.cursor.levels[0].page != tr.root) {
-                wrtr.cursor.levels[0].page = tr.root;
-                wrtr.cursor.levels[0].handle = tr.rootIndex;
+            if (wrtr.cursor.PageA[0].pPage != tr.pRoot) {
+                wrtr.cursor.PageA[0].pPage = tr.pRoot;
+                wrtr.cursor.PageA[0].uiPageIndex = tr.uiRootPageIndex;
             }
 
             unsigned depth = 0;
             do {
-                Page *page = wrtr.cursor.levels[depth].page;
+                Page *page = wrtr.cursor.PageA[depth].pPage;
                 Page *branch = page->branch();
                 if (branch) {
                     unsigned pos = branch->search(key);
-                    wrtr.cursor.positions[depth++] = pos;
-                    if (wrtr.cursor.levels[depth].handle != branch->children[pos]) {
-                        wrtr.cursor.levels[depth].page = reinterpret_cast<Page *>(branch->children[pos]);
-                        wrtr.cursor.levels[depth].handle = branch->children[pos];
+                    wrtr.cursor.uiPosA[depth++] = pos;
+                    if (wrtr.cursor.PageA[depth].uiPageIndex != branch->children[pos]) {
+                        wrtr.cursor.PageA[depth].pPage = reinterpret_cast<Page *>(branch->children[pos]);
+                        wrtr.cursor.PageA[depth].uiPageIndex = branch->children[pos];
                     }
                 } else {
-                    found = BSBTreeFile_PGFSEDL_Search_BSTextureStreamer(page, key, wrtr.cursor.positions[depth++]);
+                    found = BSBTreeFile_PGFSEDL_Search_BSTextureStreamer(page, key, wrtr.cursor.uiPosA[depth++]);
                 }
-            } while (depth < tr.height);
-            wrtr.cursor.depth = depth;
+            } while (depth < tr.uiDepth);
+            wrtr.cursor.uiDepth = depth;
 
-            BSBTreeFile_BPTree_CursorInsertAt_BSTextureStreamer(&tr, wrtr.cursor, e, wrtr.previous, found);
+            BSBTreeFile_BPTree_CursorInsertAt_BSTextureStreamer(&tr, wrtr.cursor, e, wrtr.E, found);
         }
         if (!ec)
-            BSTextureIndex_Index_AddDataFile(&index, arEvt.reader.stream, arEvt.nameID, static_cast<unsigned char>(file));
-        arEvt.reader.Reset();
+            BSTextureIndex_Index_AddDataFile(&index, arEvt.Reader.spStream, arEvt.NameID, static_cast<unsigned char>(file));
+        arEvt.Reader.Reset();
     }
     return kContinue;
 }
@@ -2067,37 +2067,37 @@ struct TextureEntryHeader {
     TextureEntryHeader() : id(), dataFileIndex(0), chunkCount(0), chunkOffset(0) {}
 };
 struct TextureDesc : TextureEntryHeader {
-    unsigned __int64 header;
-    Chunk chunks[4];
-    BSFixedString name;
-    __forceinline TextureDesc() : TextureEntryHeader(), header(0) {
-        chunkOffset = sizeof(TextureEntryHeader) + sizeof(header);
+    unsigned __int64 Info;
+    Chunk ChunkA[4];
+    BSFixedString StreamName;
+    __forceinline TextureDesc() : TextureEntryHeader(), Info(0) {
+        chunkOffset = sizeof(TextureEntryHeader) + sizeof(Info);
     }
 };
 struct Page;
 struct PageRef {
-    Page* page;
-    unsigned __int64 handle;
-    PageRef() : page(0), handle(0) {}
+    Page* pPage;
+    unsigned __int64 uiPageIndex;
+    PageRef() : pPage(0), uiPageIndex(0) {}
 };
 struct Cursor {
-    PageRef levels[16];
-    unsigned positions[16];
-    unsigned depth;
+    PageRef PageA[16];
+    unsigned uiPosA[16];
+    unsigned uiDepth;
     __forceinline Cursor() {
         const unsigned half = 8;
-        memset(positions, 0, half * sizeof(unsigned));
-        memset(positions + half, 0, half * sizeof(unsigned));
-        depth = 0;
+        memset(uiPosA, 0, half * sizeof(unsigned));
+        memset(uiPosA + half, 0, half * sizeof(unsigned));
+        uiDepth = 0;
     }
     void clear() {
-        if (depth) {
-            unsigned i = depth - 1;
+        if (uiDepth) {
+            unsigned i = uiDepth - 1;
             do {
-                levels[i].handle = 0;
-                positions[i] = 0;
+                PageA[i].uiPageIndex = 0;
+                uiPosA[i] = 0;
             } while (i--);
-            depth = 0;
+            uiDepth = 0;
         }
     }
 };
@@ -2108,10 +2108,10 @@ struct TextureIndex {
 };
 struct Writer {
     Cursor cursor;
-    TextureDesc previous;
+    TextureDesc E;
     WriteLock lock;
-    TextureIndex& files;
-    __forceinline Writer(TextureIndex& ix) : lock(ix.writeLock), files(ix) {}
+    TextureIndex& rIndex;
+    __forceinline Writer(TextureIndex& ix) : lock(ix.writeLock), rIndex(ix) {}
     ~Writer() { cursor.clear(); }
 };
 
@@ -2458,22 +2458,22 @@ namespace BSTextureStreamer
         TextureDescHeader() { memset(this, 0, sizeof(*this)); }
         ~TextureDescHeader() {}
 
-        uint32_t uiField0;      // 0x0
-        uint32_t uiField4;      // 0x4
-        uint32_t uiField8;      // 0x8
-        uint8_t ucFlags;        // 0xc
+        uint32_t ID_uiFile;      // 0x0
+        uint32_t ID_uiExt;      // 0x4
+        uint32_t ID_uiDir;      // 0x8
+        uint8_t ucDataFileIndex;        // 0xc
         uint8_t ucChunkCount;   // 0xd
         uint16_t usChunkOffset; // 0xe
     };
 
     struct ChunkDesc
     {
-        ChunkDesc() : uiOffset(0), uiPacked(0), uiUnpacked(0), usMipFirst(0), usMipLast(0) {}
+        ChunkDesc() : uiDataFileOffset(0), uiSize(0), uiUncompressedSize(0), usMipFirst(0), usMipLast(0) {}
         ~ChunkDesc() {}
 
-        uint64_t uiOffset;    // 0x0
-        uint32_t uiPacked;    // 0x8
-        uint32_t uiUnpacked;  // 0xc
+        uint64_t uiDataFileOffset;    // 0x0
+        uint32_t uiSize;    // 0x8
+        uint32_t uiUncompressedSize;  // 0xc
         uint16_t usMipFirst;  // 0x10
         uint16_t usMipLast;   // 0x12
     };
@@ -2481,10 +2481,10 @@ namespace BSTextureStreamer
     template <class T>
     struct NativeDesc : TextureDescHeader
     {
-        NativeDesc() { usChunkOffset = offsetof(NativeDesc, Chunks); }
+        NativeDesc() { usChunkOffset = offsetof(NativeDesc, ChunkA); }
 
-        T Header;                 // 0x10
-        ChunkDesc Chunks[4];      // 0x18
+        T Info;                 // 0x10
+        ChunkDesc ChunkA[4];      // 0x18
         BSFixedString StreamName; // 0x78
     };
 
@@ -2676,11 +2676,11 @@ class BSResourceNiBinaryStream
 public:
     BSResourceNiBinaryStream(const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arStream, bool abWritable, bool abBuffered);
     virtual ~BSResourceNiBinaryStream();
-    uint64_t uiAbsoluteCurrentPos;
+    uint64_t m_uiAbsoluteCurrentPos;
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
     void* pBuffer;
-    uint64_t uiBufferPos;
-    uint32_t uiLastError;
+    uint64_t uiStreamPos;
+    uint32_t eLastError;
 };
 class NiTexture : public NiRefObject
 {
@@ -2698,10 +2698,10 @@ struct TextureDBEntry : public BSResource::EntryBase
     NiPointer<NiTexture> spObject;
 };
 // The request's handle to its texture database entry.
-class TextureEntryHandle
+class BSResource_RHandleType
 {
 public:
-    TextureEntryHandle& operator=(TextureDBEntry* apEntry);
+    BSResource_RHandleType& operator=(TextureDBEntry* apEntry);
     operator TextureDBEntry*() const { return pEntry; }
     TextureDBEntry* operator->() const { return pEntry; }
     TextureDBEntry* pEntry;
@@ -2815,7 +2815,7 @@ struct TextureRequest
     uint64_t unka8;
     TextureRequest* pNext;
     uint64_t unkb8;
-    TextureEntryHandle Handle;
+    BSResource_RHandleType Handle;
     NiPointer<NiTexture> spTexture;
     BSFixedString Name;
     volatile uint32_t* puiUserTag;   // volatile in the PDB
@@ -2865,13 +2865,13 @@ public:
     LocalHeap();
     ~LocalHeap()
     {
-        if (pBase)
-            VirtualFree(pBase, 0, 0x8000);
+        if (pMemoryBase)
+            VirtualFree(pMemoryBase, 0, 0x8000);
     }
     void* Allocate(unsigned int auiSize);
     void Deallocate(void* apMemory);
-    void* pBase;
-    uint64_t uiUsed;
+    void* pMemoryBase;
+    uint64_t pFreeList;
     uint64_t uiSize;
 };
 class Pager
@@ -2882,28 +2882,28 @@ public:
 template<class T> class StreamArray
 {
 public:
-    unsigned int size() const { return uiSize; }
+    unsigned int size() const { return iSize; }
     T& operator[](unsigned int auiIndex) { return pBuffer[auiIndex]; }
     T* pBuffer;
-    uint32_t uiCapacity;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t uiSize;
+    uint32_t iSize;
     uint32_t pad14;
 };
 struct TextureIndex
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t NameTable_pTableA;
     uint64_t m_kName_pData;
     uint64_t unk18;
-    StreamArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> > Streams;
+    StreamArray<BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> > DataFileA;
     void* apPages[389];
     // src: PC_PDB_2019 0x141cb6880 (BSTextureIndex::Index<Pager,TextureHeader>::GetDataFileAt); proven body, kept copy 0x141cb6880
     bool GetDataFileAt(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arspStream, unsigned int auiIndex)
     {
-        bool bValid = auiIndex < Streams.size();
+        bool bValid = auiIndex < DataFileA.size();
         if (bValid)
-            arspStream = Streams[auiIndex];
+            arspStream = DataFileA[auiIndex];
         return bValid;
     }
 };
@@ -2920,14 +2920,14 @@ class RequestPool
 {
 public:
     void Add(TextureRequest* apReq);
-    TextureRequest* apSlots[4096];
+    TextureRequest* QueueA[4096];
     uint64_t auiCursors[64];
 };
 struct RequestQueue
 {
     uint64_t auiHeader[64];
     TextureRequest aObjects[2048];
-    RequestPool FreeRequests;
+    RequestPool Free;
 };
 struct EscalateRequest
 {
@@ -3051,7 +3051,7 @@ void BSTextureStreamer::Manager::ReleaseRequest(TextureRequest*& apReq)
     apReq->bNeedTagSignal = true;
     apReq->bDegradeInProgress = false;
     if (apReq->bQueueAllocated)
-        Requests.FreeRequests.Add(apReq);
+        Requests.Free.Add(apReq);
     apReq = 0;
 }
 // src: PC_PDB_2019 0x141cba640

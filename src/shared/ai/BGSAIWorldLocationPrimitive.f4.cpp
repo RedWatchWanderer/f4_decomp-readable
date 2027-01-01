@@ -780,14 +780,14 @@ namespace ns_BGSAIWorldLocationPrimitive_GetRadius {
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer() {
-        if (object) {
-            object->DecRefCount();
+        if (m_pObject) {
+            m_pObject->DecRefCount();
         }
     }
 
-    T* object;
+    T* m_pObject;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, NiPointer<TESObjectREFR>& reference);
@@ -807,16 +807,16 @@ public:
     void* vtable;
     uint32_t reference;
     uint32_t unk0C;
-    BGSPrimitive* shape;
+    BGSPrimitive* pPrim;
 };
 
 // Returns the smaller extent of the shape while the reference exists, else 0.
 float BGSAIWorldLocationPrimitive::GetRadius() {
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&reference, spref);
-    if (spref.object) {
-        float length = shape->Radii_y;
-        float extent = shape->Radii_x;
+    if (spref.m_pObject) {
+        float length = pPrim->Radii_y;
+        float extent = pPrim->Radii_x;
         if (extent >= length) {
             extent = length;
         }

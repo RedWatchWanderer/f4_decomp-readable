@@ -520,9 +520,9 @@ protected:
     BSGFxObject FlashObject;
 
 private:
-    BSGFxDisplayObject* parent;
-    float width;
-    float height;
+    BSGFxDisplayObject* pParentDisplayObject;
+    float InitialState_OriginalWidth;
+    float InitialState_OriginalHeight;
 };
 
 enum BSEventNotifyControl { kContinue, kStop };

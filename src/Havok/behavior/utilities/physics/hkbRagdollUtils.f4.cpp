@@ -387,7 +387,7 @@ static __forceinline void *hkAllocateThread(size_t bytes)
 class hkStringPtr
 {
   public:
-    const char *m_stringAndFlags;
+    const char *m_stringAndFlag;
     hkStringPtr();
     hkStringPtr(const hkStringPtr &);
     ~hkStringPtr();

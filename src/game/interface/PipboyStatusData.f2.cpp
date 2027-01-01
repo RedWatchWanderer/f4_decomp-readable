@@ -101,12 +101,12 @@ public:
     template <class T> PipboyPrimitiveValue<T>* GetPrimitiveMember(const BSFixedString& key)
     {
         PipboyValue* member = nullptr;
-        memberMap.GetAt(key, member);
+        MemberMap.GetAt(key, member);
         return static_cast<PipboyPrimitiveValue<T>*>(member);
     }
 
 private:
-    BSTHashMap<BSFixedString, PipboyValue*> memberMap;
+    BSTHashMap<BSFixedString, PipboyValue*> MemberMap;
 };
 
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -118,11 +118,11 @@ class PipboyArray : public PipboyValue {
 public:
     template <class T> PipboyPrimitiveValue<T>* GetPrimitiveMember(unsigned index)
     {
-        return static_cast<PipboyPrimitiveValue<T>*>(children[index]);
+        return static_cast<PipboyPrimitiveValue<T>*>(Elements[index]);
     }
 
 private:
-    BSTArray<PipboyValue*> children;
+    BSTArray<PipboyValue*> Elements;
 };
 
 class PlayerCamera {
@@ -146,20 +146,20 @@ private:
     bool IsInAnimation() const;
 
     unsigned char statusState[0xd0];
-    PipboyObject* status;
-    PipboyArray* effectColor;
+    PipboyObject* rStatusObject;
+    PipboyArray* pPipboyEffectColorArray;
 };
 
 // src: PC_PDB_2019 0x140c452b0
 void PipboyStatusData::Update()
 {
-    PipboyPrimitiveValue<bool>* animationValue = status->GetPrimitiveMember<bool>(PipboyStatusData_IsInAnimationKeySC);
+    PipboyPrimitiveValue<bool>* animationValue = rStatusObject->GetPrimitiveMember<bool>(PipboyStatusData_IsInAnimationKeySC);
     animationValue->SetValue(IsInAnimation());
 
     const bool inAutoVanity = BSTSingletonSDMBase_pinstanceS_PlayerCamera && BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsInAutoVanityMode();
-    status->GetPrimitiveMember<bool>(PipboyStatusData_IsInAutoVanityKeySC)->SetValue(inAutoVanity);
+    rStatusObject->GetPrimitiveMember<bool>(PipboyStatusData_IsInAutoVanityKeySC)->SetValue(inAutoVanity);
 
-    effectColor->GetPrimitiveMember<float>(0)->SetValue(fPipboyEffectColorR.uValue.f);
-    effectColor->GetPrimitiveMember<float>(1)->SetValue(fPipboyEffectColorG.uValue.f);
-    effectColor->GetPrimitiveMember<float>(2)->SetValue(fPipboyEffectColorB.uValue.f);
+    pPipboyEffectColorArray->GetPrimitiveMember<float>(0)->SetValue(fPipboyEffectColorR.uValue.f);
+    pPipboyEffectColorArray->GetPrimitiveMember<float>(1)->SetValue(fPipboyEffectColorG.uValue.f);
+    pPipboyEffectColorArray->GetPrimitiveMember<float>(2)->SetValue(fPipboyEffectColorB.uValue.f);
 }

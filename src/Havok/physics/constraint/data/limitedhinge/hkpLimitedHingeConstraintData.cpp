@@ -51,22 +51,22 @@ struct GridLayout
     uint64_t unk90;
     uint64_t unk98;
     uint32_t unkA0;
-    int16_t unkA4;
-    int16_t unkA6;
-    int16_t unkA8;
+    int16_t m_angMotor_m_initializedOffset;
+    int16_t m_angMotor_m_previousTargetAngleOffset;
+    int16_t m_angMotor_m_correspondingAngLimitSolverResultOffset;
 };
 
 GridLayout* hkpLimitedHingeConstraintData_Atoms_ctor(GridLayout* layout, int preset)
 {
-    layout->unkA4 = -1;
-    layout->unkA6 = -1;
-    layout->unkA8 = -1;
+    layout->m_angMotor_m_initializedOffset = -1;
+    layout->m_angMotor_m_previousTargetAngleOffset = -1;
+    layout->m_angMotor_m_correspondingAngLimitSolverResultOffset = -1;
 
     if (preset)
     {
-        layout->unkA4 = 0x50;
-        layout->unkA6 = 0x54;
-        layout->unkA8 = 0x20;
+        layout->m_angMotor_m_initializedOffset = 0x50;
+        layout->m_angMotor_m_previousTargetAngleOffset = 0x54;
+        layout->m_angMotor_m_correspondingAngLimitSolverResultOffset = 0x20;
     }
 
     return layout;
@@ -476,12 +476,12 @@ namespace ns_hkpLimitedHingeConstraintData_setBodyToNotify {
 struct hkpLimitedHingeConstraintData
 {
     uint8_t unknown000[0x11b];
-    uint8_t bodyToNotify;
+    uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 };
 
 void hkpLimitedHingeConstraintData_setBodyToNotify(hkpLimitedHingeConstraintData* object, int bodyIdx)
 {
-    object->bodyToNotify = (uint8_t)(1 << bodyIdx);
+    object->m_atoms_m_ballSocket_m_bodiesToNotify = (uint8_t)(1 << bodyIdx);
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_setBodyToNotify
 
@@ -521,9 +521,9 @@ public:
 	virtual void setSolvingMethod(hkpConstraintAtom::SolvingMethod method);
 
 	char m_prefix[0xaa];        // 0x8 .. 0xb1
-	unsigned char m_atomByte;   // 0xb2
+	unsigned char m_atoms_m_setupStabilization_m_enabled;   // 0xb2
 	char m_gap[0x67];           // 0xb3 .. 0x119
-	unsigned char m_flagByte;   // 0x11a
+	unsigned char m_atoms_m_ballSocket_m_solvingMethod;   // 0x11a
 };
 
 void hkpLimitedHingeConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingMethod method)
@@ -531,12 +531,12 @@ void hkpLimitedHingeConstraintData::setSolvingMethod(hkpConstraintAtom::SolvingM
 	switch (method)
 	{
 	case hkpConstraintAtom::SOLVING_METHOD_0:
-		m_atomByte = 1;
-		m_flagByte = 0;
+		m_atoms_m_setupStabilization_m_enabled = 1;
+		m_atoms_m_ballSocket_m_solvingMethod = 0;
 		break;
 	case hkpConstraintAtom::SOLVING_METHOD_1:
-		m_atomByte = 0;
-		m_flagByte = 1;
+		m_atoms_m_setupStabilization_m_enabled = 0;
+		m_atoms_m_ballSocket_m_solvingMethod = 1;
 		break;
 	}
 }
@@ -550,12 +550,12 @@ struct Object3;
 struct Object
 {
     uint8_t pad0[0x124];
-    int m124; // +0x124
+    int m_atoms_m_ballSocket_m_inertiaStabilizationFactor; // +0x124
 };
 
 struct Object2
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 struct Object3
@@ -566,8 +566,8 @@ struct Object3
 
 Object2* hkpLimitedHingeConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* apArg3)
 {
-    int value = apArg1->m124;
-    apArg2->m0 = 0;
+    int value = apArg1->m_atoms_m_ballSocket_m_inertiaStabilizationFactor;
+    apArg2->m_enum = 0;
     apArg3->m0 = value;
     return apArg2;
 }
@@ -639,8 +639,8 @@ hkEnum_hkpConstraintAtom_AtomType_unsigned_short_ctor_hkpLimitedHingeConstraintD
 }
 
 // @f4 0x14192af60  Havok/common/base/types/hkBaseTypes.h:753
-struct Obj { unsigned char f; Obj(int e); };
-Obj::Obj(int e) { f = (unsigned char)e; }
+struct Obj { unsigned char m_storage; Obj(int e); };
+Obj::Obj(int e) { m_storage = (unsigned char)e; }
 
 // @f4 0x14192af70  Havok/common/base/types/hkBaseTypes.h:749
 // src: PC_PDB_2019 0x14192af70  hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>::hkEnum<hkpConstraintAtom::SolvingMethod,unsigned char>()

@@ -22,13 +22,13 @@ public:
 class NiStream {
 public:
     char pad0[0x398];
-    NiBinaryStream* reader;     // +0x398: the byte source the loader reads through
+    NiBinaryStream* m_pkIstr;     // +0x398: the byte source the loader reads through
 };
 
 
 // Reads n bytes into data and accounts for them on the stream.
 inline void ReadBytes(NiStream& stream, void* data, unsigned n) {
-    NiBinaryStream* reader = stream.reader;
+    NiBinaryStream* reader = stream.m_pkIstr;
     reader->m_uiAbsoluteCurrentPos += reader->Read(data, n);
 }
 
@@ -37,9 +37,9 @@ public:
     // A single-byte set of flags, so the flag byte has its own initialisation.
     class NiTFlagsU8 {
     public:
-        unsigned char m_uFlags;
-        NiTFlagsU8() : m_uFlags(0) {}
-        void SetFlags(unsigned char flags) { m_uFlags = flags; }
+        unsigned char Flags;
+        NiTFlagsU8() : Flags(0) {}
+        void SetFlags(unsigned char flags) { Flags = flags; }
     };
 
     // One geometry stream: how it is read, its size, and where it lands in the block.

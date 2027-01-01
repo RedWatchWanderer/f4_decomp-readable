@@ -114,7 +114,7 @@ namespace ns_Inventory3DManager_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -126,11 +126,11 @@ bool Inventory3DManager_lambda_4b841932_operator_call(void* context, Entry** aHa
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -139,7 +139,7 @@ bool Inventory3DManager_lambda_4b841932_operator_call(void* context, Entry** aHa
 // @f4 0x141289c70  game/interface/Inventory3DManager.cpp:1483
 namespace ns_BaseLoadedInventoryModel_ctor_TESForm {
 struct BaseLoadedInventoryModel;
-struct Object3;
+struct NiPointer_NiAVObject;
 
 class TESBoundObject;
 struct BaseLoadedInventoryModel
@@ -156,9 +156,9 @@ struct BaseLoadedInventoryModel
 };
 
 
-struct Object3
+struct NiPointer_NiAVObject
 {
-    NiAVObject* m0; // +0x0
+    NiAVObject* m_pObject; // +0x0
 };
 
 
@@ -167,7 +167,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 unsigned char TESForm_IsCreated(void*, void*, void*, void*);
 void BGSCreatedObjectManager_IncrementRef(void*, void*);
 
-void* BaseLoadedInventoryModel_ctor_TESForm(BaseLoadedInventoryModel* apArg1, TESForm* apItemBase, TESBoundObject* apModelObj, Object3* aspModel, float afBoundRadius)
+void* BaseLoadedInventoryModel_ctor_TESForm(BaseLoadedInventoryModel* apArg1, TESForm* apItemBase, TESBoundObject* apModelObj, NiPointer_NiAVObject* aspModel, float afBoundRadius)
 {
     apArg1->spItemBase = apItemBase;
     if ((apItemBase != 0 && (TESForm_IsCreated(apItemBase, apItemBase, apModelObj, aspModel)) != 0) && apItemBase->cFormType == ALCH_ID)
@@ -175,12 +175,12 @@ void* BaseLoadedInventoryModel_ctor_TESForm(BaseLoadedInventoryModel* apArg1, TE
         BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apItemBase);
     }
     apArg1->pModelObj = apModelObj;
-    apArg1->spModel = aspModel->m0;
-    void* value2 = aspModel->m0;
-    if (aspModel->m0 != 0)
+    apArg1->spModel = aspModel->m_pObject;
+    void* value2 = aspModel->m_pObject;
+    if (aspModel->m_pObject != 0)
     {
-        void* value = aspModel->m0;
-        _InterlockedIncrement((long*)&aspModel->m0->m_uiRefCount);
+        void* value = aspModel->m_pObject;
+        _InterlockedIncrement((long*)&aspModel->m_pObject->m_uiRefCount);
         value2 = value;
     }
     apArg1->spModel = value2;
@@ -222,7 +222,7 @@ class NiAVObject
 public:
 	virtual void V0();
 	virtual void DeleteThis();
-	volatile long u8;
+	volatile long m_uiRefCount;
 };
 
 
@@ -243,7 +243,7 @@ void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apThis)
 	NiAVObject* p102 = apThis->spModel;
 	if (p102)
 	{
-	if (!_InterlockedDecrement(&p102->u8))
+	if (!_InterlockedDecrement(&p102->m_uiRefCount))
 	{
 	p102->DeleteThis();
 	}
@@ -348,19 +348,19 @@ LoadedInventoryModel::LoadedInventoryModel(TESForm* apItemBase, TESBoundObject* 
 namespace ns_LoadedInventoryModel_Update {
 struct NiTransform
 {
-    NiMatrix3 rotate;       // 0x00
-    NiPoint3 translate;     // 0x30
-    float scale;
+    NiMatrix3 m_Rotate;       // 0x00
+    NiPoint3 m_Translate;     // 0x30
+    float m_fScale;
 };
 class NiUpdateData
 {
 public:
-    NiUpdateData(NiCamera* cam) { flags = 0; renderObjects = 0; fadeNodeDepth = 0; camera = cam; time = 0.0f; }
-    float time;
-    NiCamera* camera;
-    unsigned int flags;
-    unsigned int renderObjects;
-    unsigned int fadeNodeDepth;
+    NiUpdateData(NiCamera* cam) { Flags = 0; RenderObjects = 0; FadeNodeDepth = 0; pCamera = cam; fTime = 0.0f; }
+    float fTime;
+    NiCamera* pCamera;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
 };
 class NiAVObject
 {
@@ -375,8 +375,8 @@ typedef NiAVObject NiNode;
 
 struct RotationPositionInfo
 {
-    NiPoint3 position;
-    NiQuaternion rotation;
+    NiPoint3 Position;
+    NiQuaternion Rotation;
 };
 
 class GetCurrentRotationPositionFunctor {};
@@ -393,10 +393,10 @@ struct LoadedInventoryModel
 {
     TESForm* pad00;
     TESBoundObject* pad08;
-    NiNode* pModel;                 // 0x10 (via base)
+    NiNode* spModel;                 // 0x10 (via base)
     char pad18[0x40 - 0x18];
     BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, GetCurrentRotationPositionFunctor> LocationRotationInterp; // 0x40
-    bool update;                    // 0x84
+    bool LocationRotationInterp_bFinished;                    // 0x84
     char pad85[3];
     NiNode* pLightOffsetNode;       // 0x88
     unsigned __int64 ItemHash;      // 0x90
@@ -408,28 +408,28 @@ struct LoadedInventoryModel
 void LoadedInventoryModel::Update()
 {
     RotationPositionInfo currPos;
-    if (!update)
+    if (!LocationRotationInterp_bFinished)
     {
         LocationRotationInterp.GetCurrent(currPos);
-        float x = currPos.position.x;
-        float y = currPos.position.y;
-        NiNode* model = pModel;
-        float z = currPos.position.z;
-        model->m_kLocal.translate.x = x;
-        model->m_kLocal.translate.y = y;
-        model->m_kLocal.translate.z = z;
+        float x = currPos.Position.x;
+        float y = currPos.Position.y;
+        NiNode* model = spModel;
+        float z = currPos.Position.z;
+        model->m_kLocal.m_Translate.x = x;
+        model->m_kLocal.m_Translate.y = y;
+        model->m_kLocal.m_Translate.z = z;
         NiNode* light = pLightOffsetNode;
-        light->m_kLocal.translate.x = x;
-        light->m_kLocal.translate.y = y;
-        light->m_kLocal.translate.z = z;
-        currPos.rotation.ToRotation(pModel->m_kLocal.rotate);
+        light->m_kLocal.m_Translate.x = x;
+        light->m_kLocal.m_Translate.y = y;
+        light->m_kLocal.m_Translate.z = z;
+        currPos.Rotation.ToRotation(spModel->m_kLocal.m_Rotate);
     }
-    else if (!(pModel->m_uFlags & 1))
+    else if (!(spModel->m_uFlags & 1))
     {
         LocationRotationInterp.GetCurrent(currPos);
     }
     NiUpdateData data(pRenderCamera);
-    pModel->Update(data);
+    spModel->Update(data);
 }
 }   // namespace ns_LoadedInventoryModel_Update
 
@@ -613,7 +613,7 @@ struct TESForm;
 struct LoadedInventoryModel
 {
     char pad[0x10];
-    NiAVObject* pObject;
+    NiAVObject* spModel;
     char remaining[0x88];
 };
 
@@ -732,7 +732,7 @@ void Inventory3DManager::Display()
             update.Flags = zero;
             update.RenderObjects = zero;
             update.FadeNodeDepth = zero;
-            NiAVObject_Update(lastModel(LoadedModelsA)->pObject, &update);
+            NiAVObject_Update(lastModel(LoadedModelsA)->spModel, &update);
         }
     }
     BSShaderManager_St_uiTextureTransformFlipMode = 1;
@@ -749,8 +749,8 @@ class TESObjectREFR;
 
 template <class T, class Untyped> class BSPointerHandle {
 public:
-    BSPointerHandle(const BSPointerHandle &r) : handle(r.handle) {}
-    unsigned int handle;
+    BSPointerHandle(const BSPointerHandle &r) : iBits(r.iBits) {}
+    unsigned int iBits;
 };
 template <int A, int B> class BSUntypedPointerHandle {};
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -841,7 +841,7 @@ public:
 
 
 struct LoadedInventoryModel {
-    TESForm *pItemBase;      // 0x0
+    TESForm *spItemBase;      // 0x0
     TESForm *pModelObj;      // 0x8
     NiRefObject *spModel;    // 0x10
     unsigned char pad[0x88];
@@ -852,7 +852,7 @@ struct LoadedInventoryModel {
             delete pModelObj;
         if (spModel)
             spModel->DecRefCount();
-        TESForm *item = pItemBase;
+        TESForm *item = spItemBase;
         if (item && TESForm_IsCreated(item) && item->cFormType == ALCH_ID)
             BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->DecrementRef(reinterpret_cast<AlchemyItem *>(item));
     }
@@ -942,7 +942,7 @@ public:
     class Stack {
     public:
         virtual ~Stack();
-        uint32_t refCount;
+        uint32_t uiRefCount;
         Stack* spNextStack;
         ExtraDataList* spExtra;
         uint32_t uiCount;
@@ -1072,7 +1072,7 @@ class NiBound
 public:
     NiBound() {}
 
-    NiPoint3 center;   // 0x00
+    NiPoint3 m_kCenter;   // 0x00
     union
     {
         float radius;             // 0x0C
@@ -1110,7 +1110,7 @@ public:
     void* m_kName_pData;                   // 0x010
     NiTimeController* m_spControllers_m_pObject;                   // 0x018
     NiExtraDataContainer* pExtra;                   // 0x020
-    NiAVObject* pParent;           // 0x028
+    NiAVObject* m_pkParent;           // 0x028
     void* unk30;                   // 0x030
     void* unk38;                   // 0x038
     float unk40;                   // 0x040
@@ -1121,8 +1121,8 @@ public:
     float unk54;                   // 0x054
     float unk58;                   // 0x058
     float unk5C;                   // 0x05C
-    NiPoint3 m_kLocalTranslate;    // 0x060
-    float m_fLocalScale;           // 0x06C
+    NiPoint3 m_kLocal_m_Translate;    // 0x060
+    float m_kLocal_m_fScale;           // 0x06C
 };
 
 // One item the inventory's 3D view has loaded.
@@ -1132,7 +1132,7 @@ class LoadedInventoryModel
 public:
     TESForm* spItemBase_pPtr;                   // 0x000
     TESBoundObject* pModelObj;                   // 0x008
-    NiAVObject* pObject;           // 0x010
+    NiAVObject* spModel;           // 0x010
     float PanMinima_x;                   // 0x018
     float PanMinima_y;                   // 0x01C
     float PanMaxima_x;                   // 0x020
@@ -1202,31 +1202,31 @@ void Inventory3DManager::Pan(const NiPoint2& arDelta)
     if (LoadedModelsA.empty())
         return;
     LoadedInventoryModel& rmodel = LoadedModelsA.back();
-    NiAVObject* pObject = rmodel.pObject;
+    NiAVObject* pObject = rmodel.spModel;
     if (!pObject)
         return;
     NiBound bound;
     bound.radiusBits = 0;
-    bound.center = NiPoint3_ZERO;
+    bound.m_kCenter = NiPoint3_ZERO;
     nsInventory3DManager::CalcWorldBound(pObject, bound);
 
     // Move the item by the stick, scaled by its size; the height does not change.
-    NiAVObject* p = rmodel.pObject;
-    float fX = bound.radius * arDelta.x + p->m_kLocalTranslate.x;
-    float fZ = bound.radius * arDelta.y + p->m_kLocalTranslate.z;
-    NiPoint3 kPos(fX, p->m_kLocalTranslate.y, fZ);
+    NiAVObject* p = rmodel.spModel;
+    float fX = bound.radius * arDelta.x + p->m_kLocal_m_Translate.x;
+    float fZ = bound.radius * arDelta.y + p->m_kLocal_m_Translate.z;
+    NiPoint3 kPos(fX, p->m_kLocal_m_Translate.y, fZ);
 
     // Keep the item inside the area it may occupy.
-    kPos.x = Max(kPos.x, rmodel.PanMinima_x - (bound.center.x - rmodel.pObject->m_kLocalTranslate.x));
-    kPos.x = Min(kPos.x, rmodel.PanMaxima_x - (bound.center.x - rmodel.pObject->m_kLocalTranslate.x));
+    kPos.x = Max(kPos.x, rmodel.PanMinima_x - (bound.m_kCenter.x - rmodel.spModel->m_kLocal_m_Translate.x));
+    kPos.x = Min(kPos.x, rmodel.PanMaxima_x - (bound.m_kCenter.x - rmodel.spModel->m_kLocal_m_Translate.x));
     kPos.z = Max(kPos.z, rmodel.PanMinima_y);
     kPos.z = Min(kPos.z, rmodel.PanMaxima_y);
 
-    NiPoint3& kT = rmodel.pObject->m_kLocalTranslate;
+    NiPoint3& kT = rmodel.spModel->m_kLocal_m_Translate;
     kT.z = kPos.z;
     kT.x = kPos.x;
     kT.y = kPos.y;
-    rmodel.pObject->Update(NiUpdateData());
+    rmodel.spModel->Update(NiUpdateData());
 }
 }   // namespace ns_Inventory3DManager_Pan
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -1266,7 +1266,7 @@ public:
     void* m_kName_pData;                   // 0x010
     NiTimeController* m_spControllers_m_pObject;                   // 0x018
     NiExtraDataContainer* pExtra;                   // 0x020
-    NiAVObject* pParent;           // 0x028
+    NiAVObject* m_pkParent;           // 0x028
     void* unk30;                   // 0x030
     void* unk38;                   // 0x038
     float unk40;                   // 0x040
@@ -1277,8 +1277,8 @@ public:
     float unk54;                   // 0x054
     float unk58;                   // 0x058
     float unk5C;                   // 0x05C
-    NiPoint3 m_kLocalTranslate;    // 0x060
-    float m_fLocalScale;           // 0x06C
+    NiPoint3 m_kLocal_m_Translate;    // 0x060
+    float m_kLocal_m_fScale;           // 0x06C
 };
 
 // One item the inventory's 3D view has loaded.
@@ -1288,7 +1288,7 @@ class LoadedInventoryModel
 public:
     TESForm* spItemBase_pPtr;                   // 0x000
     TESBoundObject* pModelObj;                   // 0x008
-    NiAVObject* pObject;           // 0x010
+    NiAVObject* spModel;           // 0x010
     float PanMinima_x;                   // 0x018
     float PanMinima_y;                   // 0x01C
     float PanMaxima_x;                   // 0x020
@@ -1346,14 +1346,14 @@ void Inventory3DManager::Zoom(float aDelta)
     if (LoadedModelsA.empty())
         return;
     LoadedInventoryModel& model = LoadedModelsA.back();
-    if (!model.pObject)
+    if (!model.spModel)
         return;
-    NiAVObject* pObject = model.pObject;
+    NiAVObject* pObject = model.spModel;
 
     // Move the item up or down by the zoom amount, scaled like the item itself.
-    NiPoint3& kTranslate = pObject->m_kLocalTranslate;
+    NiPoint3& kTranslate = pObject->m_kLocal_m_Translate;
     NiPoint3 kPos = kTranslate;
-    kPos.y += aDelta * pObject->m_fLocalScale;
+    kPos.y += aDelta * pObject->m_kLocal_m_fScale;
     kTranslate = kPos;
 
     NiUpdateData update;
@@ -1397,43 +1397,43 @@ unsigned char Inventory3DManager::GetModelAvailable()
 namespace ns_Inventory3DManager_GetModelTranslate {
 extern NiPoint3 NiPoint3_ZERO;
 
-struct PathNode {
+struct NiAVObject {
     uint8_t unk00[0xa0];
-    NiPoint3 worldTranslate;
+    NiPoint3 m_kWorld_m_Translate;
 };
 
-struct PathStage {
-    uint64_t unk00;
-    uint64_t unk08;
-    PathNode* node;
+struct LoadedInventoryModel {
+    uint64_t spItemBase;
+    uint64_t pModelObj;
+    NiAVObject* spModel;
     uint8_t unk18[0x88];
 };
 
-struct StageArray {
-    bool empty() const { return size == 0; }
-    const PathStage& back() const { return data[size - 1]; }
+struct BSTArray_LoadedInventoryModel {
+    bool empty() const { return iSize == 0; }
+    const LoadedInventoryModel& back() const { return pBuffer[iSize - 1]; }
 
-    PathStage* data;
+    LoadedInventoryModel* pBuffer;
     uint64_t capacity;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct Inventory3DManager {
     NiPoint3 Inventory3DManager_GetModelTranslate() const;
 
     uint8_t unk00[0x30];
-    StageArray stages;
+    BSTArray_LoadedInventoryModel LoadedModelsA;
     uint8_t unk48[0x60];
     void* override;
     uint8_t unkb0[0x88];
-    bool finished;
+    bool bQueueShowItem;
 };
 
 // The last stage's node position, or the zero point when overridden, empty or finished.
 NiPoint3 Inventory3DManager::Inventory3DManager_GetModelTranslate() const {
     const NiPoint3* position;
-    if (!override && !stages.empty() && !finished) {
-        position = &stages.back().node->worldTranslate;
+    if (!override && !LoadedModelsA.empty() && !bQueueShowItem) {
+        position = &LoadedModelsA.back().spModel->m_kWorld_m_Translate;
     } else {
         position = &NiPoint3_ZERO;
     }
@@ -1551,17 +1551,17 @@ void Inventory3DManager::GetModelInitialRotation(NiMatrix3& arMatrix)
 // @f4 0x14128b5e0  game/interface/Inventory3DManager.cpp:337
 namespace ns_Inventory3DManager_GetModelScale {
 
-struct Data
+struct NiAVObject
 {
     uint8_t unk00[0x6c];
-    float   value; // 0x6c
+    float   m_kLocal_m_fScale; // 0x6c
 };
 
 // A 0xa0-byte entry.
-struct Entry
+struct LoadedInventoryModel
 {
     uint8_t         unk00[0x10];
-    Data* data; // 0x10
+    NiAVObject* spModel; // 0x10
     uint8_t         unk18[0x88];
 };
 
@@ -1574,14 +1574,14 @@ struct Inventory3DManager
     // A BSTArray of entries.
     struct Array
     {
-        bool             empty() const { return size == 0; }
-        Entry& back() const { return data[size - 1]; }
+        bool             empty() const { return iSize == 0; }
+        LoadedInventoryModel& back() const { return pBuffer[iSize - 1]; }
 
-        Entry* data;     // 0x30
-        uint32_t         capacity; // 0x38
+        LoadedInventoryModel* pBuffer;     // 0x30
+        uint32_t         iAllocSize; // 0x38
         uint32_t         pad3C;
-        uint32_t         size;     // 0x40
-    } entries;
+        uint32_t         iSize;     // 0x40
+    } LoadedModelsA;
     uint8_t          unk048[0x60];
     void*            spLoadTask;   // 0xa8
     uint8_t          unk0B0[0x88];
@@ -1591,11 +1591,11 @@ struct Inventory3DManager
 // The last entry's value, or 1 when there is none or the object is busy.
 float Inventory3DManager::Inventory3DManager_GetModelScale() const
 {
-    if (spLoadTask || entries.empty() || bQueueShowItem)
+    if (spLoadTask || LoadedModelsA.empty() || bQueueShowItem)
     {
         return 1.0f;
     }
-    return entries.back().data->value;
+    return LoadedModelsA.back().spModel->m_kLocal_m_fScale;
 }
 }   // namespace ns_Inventory3DManager_GetModelScale
 
@@ -1629,13 +1629,13 @@ void Inventory3DManager::SetModelScreenPosition(const NiPoint3* arPosition, bool
 // @f4 0x14128b660  game/interface/Inventory3DManager.cpp:351
 struct Self {
     void* f000; void* f008; void* f010; void* f018;
-    float value;
+    float ModelScale;
 };
 
 // src: reasoned - float accessor at offset 0x20
 void Inventory3DManager_SetModelScale(Self* self, float aScale)
 {
-    self->value = aScale;
+    self->ModelScale = aScale;
 }
 
 // @f4 0x14128b670  game/interface/Inventory3DManager.cpp:685
@@ -1644,7 +1644,7 @@ namespace Interface3D {
     class Renderer {
     public:
         uint8_t pad0[0x4d];
-        unsigned char m4d;
+        unsigned char _Offscreen3DEnabled;
     };
 }
 
@@ -1659,7 +1659,7 @@ struct ScatterTable {
 class Inventory3DManager {
 public:
     uint8_t pad0[0xc0];
-    BSFixedString rendererName;
+    BSFixedString str3DRendererName;
     uint8_t padC8[0x30];
     ScatterTable scatter;
 public:
@@ -1678,7 +1678,7 @@ void Inventory3DManager::EnableRendering(const BSFixedString& aUserID) {
     ScatterTable& users = scatter;
     BSCRC32_GenerateCRC_uint64(&uiHash, (uint64_t)aUserID.pData, 0);
     BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_BSTSetKeyValuePolicy(&users, users.table, uiHash, &aUserID, &result);
-    Interface3D::Renderer* pRenderer = Interface3D_Renderer_GetByName(&rendererName);
+    Interface3D::Renderer* pRenderer = Interface3D_Renderer_GetByName(&str3DRendererName);
     if (pRenderer != 0) {
         unsigned char enabled;
         if (Inventory3DManager_AllRenderingDisabled != 0 || (users.size - users.capacity) != 0) {
@@ -1686,7 +1686,7 @@ void Inventory3DManager::EnableRendering(const BSFixedString& aUserID) {
         } else {
             enabled = 1;
         }
-        pRenderer->m4d = enabled;
+        pRenderer->_Offscreen3DEnabled = enabled;
     }
 }
 }   // namespace ns_Inventory3DManager_EnableRendering
@@ -1759,10 +1759,10 @@ void Inventory3DManager::DisableRendering(const BSFixedString& aUserID)
 
 // @f4 0x14128b790  game/interface/Inventory3DManager.cpp:702
 namespace ns_Inventory3DManager_UpdateRenderingEnable {
-struct Target
+struct Interface3D_Renderer
 {
 	char pad00[0x4d];
-	uint8_t flag;               // 0x4d
+	uint8_t _Offscreen3DEnabled;               // 0x4d
 };
 
 struct Inventory3DManager
@@ -1776,14 +1776,14 @@ struct Inventory3DManager
 
 extern uint8_t Inventory3DManager_AllRenderingDisabled;
 
-Target* Interface3D_Renderer_GetByName(void* sub);
+Interface3D_Renderer* Interface3D_Renderer_GetByName(void* sub);
 
 void Inventory3DManager::UpdateRenderingEnable()
 {
-	Target* p3DRenderer = Interface3D_Renderer_GetByName(sub);
+	Interface3D_Renderer* p3DRenderer = Interface3D_Renderer_GetByName(sub);
 	if (p3DRenderer) {
 		bool v = !Inventory3DManager_AllRenderingDisabled && DisableRendererUsers_uiSize - DisableRendererUsers_uiFree == 0;
-		p3DRenderer->flag = v;
+		p3DRenderer->_Offscreen3DEnabled = v;
 	}
 }
 }   // namespace ns_Inventory3DManager_UpdateRenderingEnable
@@ -1926,7 +1926,7 @@ public:
     volatile long uiRefCount;                  // 0x00
     uint8_t pad04[0x34];                       // 0x04
     BSGeometrySegmentFlagData segmentFlagData; // 0x38
-    bool bSingleSegment;                       // 0xA0
+    bool bPartiallyLit;                       // 0xA0
     uint8_t padA1[7];                          // 0xA1
 };
 
@@ -1974,14 +1974,14 @@ class Inventory3DManager : public BSInputEventUser {
 public:
     void HighlightPart(unsigned int auiIndex);
     __forceinline NiAVObject* GetLastModel() const throw() {
-        uint32_t i = nModels - 1;
-        return pModels[i].spModel;
+        uint32_t i = LoadedModelsA_iSize - 1;
+        return LoadedModelsA_pBuffer[i].spModel;
     }
 
     uint8_t pad10[0x20];                                             // 0x10
-    LoadedInventoryModel* pModels;                                   // 0x30
+    LoadedInventoryModel* LoadedModelsA_pBuffer;                                   // 0x30
     uint8_t pad38[8];                                                // 0x38
-    uint32_t nModels;                                                // 0x40
+    uint32_t LoadedModelsA_iSize;                                                // 0x40
     uint8_t pad44[0x64];                                             // 0x44
     void* spLoadTask;                                                // 0xA8
     uint8_t padB0[0x84];                                             // 0xB0
@@ -1992,19 +1992,19 @@ public:
 // src: PC_PDB_2019 0x14128bc00
 void Inventory3DManager::HighlightPart(unsigned int auiIndex) {
     uiHightlightedPart = auiIndex;
-    if (!spLoadTask && nModels != 0 && !bQueueShowItem) {
+    if (!spLoadTask && LoadedModelsA_iSize != 0 && !bQueueShowItem) {
         VatsEffectControl::ClearTargets();
         VatsEffectControl::Enable(false, false);
         BSTSmartPointer<VatsEffectTarget> sptarget(
             new VatsEffectTarget(GetLastModel()));
         VatsEffectTarget* pTarget = sptarget.pPtr;
-        if (!pTarget->bSingleSegment) {
+        if (!pTarget->bPartiallyLit) {
             pTarget->segmentFlagData.SetAllSegmentBoneNames(BSGeometrySegmentFlagData_SegmentBoneDisabledC);
         }
         pTarget->segmentFlagData.SetSegmentBoneName(
             (static_cast<uint32_t>(static_cast<uint8_t>(auiIndex)) << 16) | 0xff00,
             BSGeometrySegmentFlagData_SegmentBoneDefaultC);
-        pTarget->bSingleSegment = true;
+        pTarget->bPartiallyLit = true;
         VatsEffectControl::AddTarget(sptarget);
     }
 }
@@ -2086,24 +2086,24 @@ template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : m_pObject(0) {}
-    BSTSmartPointer(T* pObject) : m_pObject(pObject)
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(T* pObject) : pPtr(pObject)
     {
-        if (m_pObject)
-            m_pObject->IncRefCount();
+        if (pPtr)
+            pPtr->IncRefCount();
     }
 
-    T* Get() const { return m_pObject; }
+    T* Get() const { return pPtr; }
 
     void Release()
     {
-        T* pObject = m_pObject;
+        T* pObject = pPtr;
         if (pObject && pObject->DecRefCount() == 0)
             delete pObject;
     }
 
 private:
-    T* m_pObject;
+    T* pPtr;
 };
 
 class VatsEffectControl
@@ -2148,18 +2148,18 @@ class NiQuaternion
 public:
     void FromRotation(const NiMatrix3& rotation);
 
-    float w;
-    float x;
-    float y;
-    float z;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 class NiTransform
 {
 public:
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 
@@ -2169,20 +2169,20 @@ class NiAVObject
 public:
     virtual ~NiAVObject();
 
-    uint32_t refCount;
-    void* name;
-    NiTimeController* controllers;
-    NiExtraDataContainer* extraData;
-    NiNode* parent;
-    NiTransform local;
+    uint32_t m_uiRefCount;
+    void* m_kName;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
 };
 
 class TESForm;
 class TESBoundObject;
 struct LoadedInventoryModel
 {
-    TESForm* item;
-    TESBoundObject* extra;
+    TESForm* spItemBase;
+    TESBoundObject* pModelObj;
     NiAVObject* spModel;
     uint8_t unk18[0x88];
 };
@@ -2223,8 +2223,8 @@ void Inventory3DManager::StoreModelPosition()
     {
         bUseStoredModelPosition = true;
         LoadedInventoryModel& model = LoadedModelsA.back();
-        StoredPostion = model.spModel->local.translate;
-        StoredRotation.FromRotation(model.spModel->local.rotate);
+        StoredPostion = model.spModel->m_kLocal.m_Translate;
+        StoredRotation.FromRotation(model.spModel->m_kLocal.m_Rotate);
     }
 }
 }   // namespace ns_Inventory3DManager_StoreModelPosition
@@ -2246,7 +2246,7 @@ __declspec(align(16)) class NiMatrix3
 public:
     bool ToEulerAnglesZYX(float& arfZAngle, float& arfYAngle, float& arfXAngle) const;
 
-    NiPoint4 entry[3];
+    NiPoint4 m_pEntry[3];
 };
 
 class NiAVObject
@@ -2345,7 +2345,7 @@ void Inventory3DManager_QueueLoad3D(layout::Inventory3DManager* self, BGSInvento
 // @f4 0x14128c7d0  game/interface/Inventory3DManager.cpp:851
 namespace ns_Inventory3DManager_GetBoundObj {
 // src: PC_PDB_2019 0x14128c7d0
-class BSString {
+class BSStringT_char_1 {
  public:
   char* pString;
   unsigned short sLen;
@@ -2359,7 +2359,7 @@ class TESBoundObject {
 };
 
 struct TESDescription {
-  void Get(BSString* apOut, TESForm* apParent);
+  void Get(BSStringT_char_1* apOut, TESForm* apParent);
 };
 
 class Inventory3DManager;
@@ -2417,7 +2417,7 @@ TESBoundObject* Inventory3DManager::GetBoundObj(TESForm* apItemBase) const {
   if (type == 0x1e) {
     TESFormWithDescription* item = (TESFormWithDescription*)apItemBase;
     TESBoundObject* result = (TESBoundObject*)apItemBase;
-    BSString text = {0, 0, 0};
+    BSStringT_char_1 text = {0, 0, 0};
     item->Description.Get(&text, 0);
     char* data = text.pString;
     unsigned len = text.sLen == 0xFFFF ? (unsigned)strlen(data) : text.sLen;
@@ -2705,7 +2705,7 @@ struct InventoryTableCapture {
 };
 
 struct CalcWorldBoundVisitor {
-    InventoryTableCapture* m_data;
+    InventoryTableCapture* objsToIgnore;
 };
 
 // src: PC_PDB_2019 0x14128ec60
@@ -2728,7 +2728,7 @@ addToTable:
     NiPointer<NiAVObject> key;
     key.m_pObject = apObj;
     _InterlockedIncrement(&apObj->m_uiRefCount);
-    InventoryTable* table = &visitor->m_data->m_table;
+    InventoryTable* table = &visitor->objsToIgnore->m_table;
     unsigned int crc;
     BSCRC32::GenerateCRC(crc, reinterpret_cast<unsigned __int64>(apObj), 0);
     const unsigned int hash = crc;
@@ -3018,7 +3018,7 @@ struct SceneGraphCollector {
 
 // The visitor handed to the scene-graph walk.  // src: reasoned
 struct SceneGraphVisitor {
-    SceneGraphCollector* m_pCollector; // 0x00
+    SceneGraphCollector* objsToIgnore; // 0x00
 };
 
 
@@ -3064,7 +3064,7 @@ add_entry:
     aValue = apObject->m_pkParent;
     _InterlockedIncrement(&apObject->m_uiRefCount);
 
-    SceneGraphMap* pMap = &apVisitor->m_pCollector->m_kMap;
+    SceneGraphMap* pMap = &apVisitor->objsToIgnore->m_kMap;
     BSCRC32_GenerateCRC_uint64(&aiCRC, (__int64)apObject, 0);
     unsigned int uiHash = aiCRC;
     while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager(pMap, pMap->m_pkTable, uiHash, &aKey, &aValue,
@@ -3311,19 +3311,19 @@ namespace ns_Inventory3DManager_lambda_130e467d_operator_call {
 extern "C" void* Interface3D_Renderer_GetByName(void* self);
 extern "C" uint8_t Inventory3DManager_AllRenderingDisabled;
 
-struct Cls {
+struct Inventory3DManager {
     uint8_t unk00[0xc0];
     uint8_t unkC0[0x3c];
-    uint32_t f0fc;
-    uint32_t f100;
+    uint32_t DisableRendererUsers_uiSize;
+    uint32_t DisableRendererUsers_uiFree;
 };
 
-extern "C" int Inventory3DManager_lambda_130e467d_operator_call(void* self, Cls* apManager)
+extern "C" int Inventory3DManager_lambda_130e467d_operator_call(void* self, Inventory3DManager* apManager)
 {
     void* result = Interface3D_Renderer_GetByName(&apManager->unkC0);
     if (result != nullptr) {
         uint8_t cl;
-        if (Inventory3DManager_AllRenderingDisabled != 0 || apManager->f0fc - apManager->f100 != 0) {
+        if (Inventory3DManager_AllRenderingDisabled != 0 || apManager->DisableRendererUsers_uiSize - apManager->DisableRendererUsers_uiFree != 0) {
             cl = 0;
         } else {
             cl = 1;
@@ -3382,30 +3382,30 @@ inline void MemoryManagerFree(void* memory) {
 }
 
 // std::string as laid out by VC++ 2012, released through the game's memory manager.
-struct ModelNameString {
+struct std_basic_string_char {
     union {
         char buffer[16];
         char* pointer;
     };
-    size_t size;      // 10
-    size_t capacity;  // 18
+    size_t _Mysize;      // 10
+    size_t _Myres;  // 18
 
-    ModelNameString() {
-        capacity = 15;
-        size = 0;
+    std_basic_string_char() {
+        _Myres = 15;
+        _Mysize = 0;
         buffer[0] = 0;
     }
 
     void Release() {
-        if (capacity >= 16) {
+        if (_Myres >= 16) {
             MemoryManagerFree(pointer);
         }
     }
 
-    const char* Data() const { return capacity >= 16 ? pointer : buffer; }
+    const char* Data() const { return _Myres >= 16 ? pointer : buffer; }
 };
 
-ModelNameString* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(ModelNameString* text, const char* value, size_t length);  // basic_string::assign
+std_basic_string_char* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(std_basic_string_char* text, const char* value, size_t length);  // basic_string::assign
 
 BSFixedString* BSFixedString_ctor(BSFixedString* text);  // BSFixedString::BSFixedString
 void BSFixedString_dtor(BSFixedString* text);            // BSFixedString::~BSFixedString
@@ -3449,7 +3449,7 @@ public:
 };
 
 struct ModelHandle {
-    void* entry;
+    void* pEntry;
 };
 
 struct ArgsType {
@@ -3488,9 +3488,9 @@ struct QueueFirstPersonModel {
 int QueueFirstPersonModel::Inventory3DManager_lambda_69226b11_operator_call(TESForm* arMod) {
     {
         const char* name = arMod->modelSource.GetFullName();
-        ModelNameString modelName;
+        std_basic_string_char modelName;
         std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&modelName, name, *name == 0 ? 0 : strlen(name));
-        uint64_t hash = HashModelName(modelName.Data(), modelName.size);
+        uint64_t hash = HashModelName(modelName.Data(), modelName._Mysize);
         file->nameChecksum += (hash >> 32) ^ hash;
         modelName.Release();
     }
@@ -3767,55 +3767,55 @@ namespace ns_Inventory3DManager_lambda_4a3d8279_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
 
-struct LookupForm
+struct BGSMod_Attachment_Mod
 {
     char unknown000[0x10];
-    uint32_t flags;
+    uint32_t iFormFlags;
 
-    bool IsFlag7() const { return (flags >> 7) & 1; }
+    bool IsFlag7() const { return (iFormFlags >> 7) & 1; }
 };
 
-LookupForm* BGSObjectInstanceExtra_GetModFromID(uint32_t formID);
+BGSMod_Attachment_Mod* BGSObjectInstanceExtra_GetModFromID(uint32_t formID);
 
-struct Entry
+struct BGSMod_ObjectIndexData
 {
-    uint32_t formID;
-    bool unk04;
-    uint8_t unk05;
-    uint8_t unk06;
+    uint32_t uiObjectID;
+    bool ucIndex;
+    uint8_t ucRank;
+    uint8_t bDisabled;
 };
 
 struct Target;
 
-int32_t Inventory3DManager_lambda_925c7cc0_operator_call(Target* target, LookupForm* form, bool option);
+int32_t Inventory3DManager_lambda_925c7cc0_operator_call(Target* target, BGSMod_Attachment_Mod* form, bool option);
 
 struct VisitContext
 {
-    bool* filtered;
-    Target* target;
+    bool* abIgnoreCollections;
+    Target* arFunctor;
 
-    int32_t Visit(LookupForm* form, const Entry* entry)
+    int32_t Visit(BGSMod_Attachment_Mod* form, const BGSMod_ObjectIndexData* entry)
     {
         int32_t result = 1;
-        if (!entry->unk06 && (!*filtered || !form->IsFlag7()))
-            result = Inventory3DManager_lambda_925c7cc0_operator_call(target, form, entry->unk04);
+        if (!entry->bDisabled && (!*abIgnoreCollections || !form->IsFlag7()))
+            result = Inventory3DManager_lambda_925c7cc0_operator_call(arFunctor, form, entry->ucIndex);
         return result;
     }
 };
 
 struct EntryVisitor
 {
-    VisitContext* context;
+    VisitContext* arFunctor;
 
-    int32_t Inventory3DManager_lambda_4a3d8279_operator_call(const Entry* entry);
+    int32_t Inventory3DManager_lambda_4a3d8279_operator_call(const BGSMod_ObjectIndexData* entry);
 };
 
-int32_t EntryVisitor::Inventory3DManager_lambda_4a3d8279_operator_call(const Entry* arData)
+int32_t EntryVisitor::Inventory3DManager_lambda_4a3d8279_operator_call(const BGSMod_ObjectIndexData* arData)
 {
     int32_t result = 1;
-    LookupForm* form = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    BGSMod_Attachment_Mod* form = BGSObjectInstanceExtra_GetModFromID(arData->uiObjectID);
     if (form)
-        result = context->Visit(form, arData);
+        result = arFunctor->Visit(form, arData);
     return result;
 }
 }   // namespace ns_Inventory3DManager_lambda_4a3d8279_operator_call
@@ -3825,55 +3825,55 @@ namespace ns_Inventory3DManager_lambda_1eff7c84_operator_call {
 // addr: 0x1403546d0
 // src: reasoned
 
-struct LookupForm
+struct BGSMod_Attachment_Mod
 {
     char unknown000[0x10];
-    uint32_t flags;
+    uint32_t iFormFlags;
 
-    bool IsFlag7() const { return (flags >> 7) & 1; }
+    bool IsFlag7() const { return (iFormFlags >> 7) & 1; }
 };
 
-LookupForm* BGSObjectInstanceExtra_GetModFromID(uint32_t formID);
+BGSMod_Attachment_Mod* BGSObjectInstanceExtra_GetModFromID(uint32_t formID);
 
-struct Entry
+struct BGSMod_ObjectIndexData
 {
-    uint32_t formID;
-    bool unk04;
-    uint8_t unk05;
-    uint8_t unk06;
+    uint32_t uiObjectID;
+    bool ucIndex;
+    uint8_t ucRank;
+    uint8_t bDisabled;
 };
 
 struct Target;
 
-int32_t Inventory3DManager_lambda_69226b11_operator_call(Target* target, LookupForm* form, bool option);
+int32_t Inventory3DManager_lambda_69226b11_operator_call(Target* target, BGSMod_Attachment_Mod* form, bool option);
 
 struct VisitContext
 {
-    bool* filtered;
-    Target* target;
+    bool* abIgnoreCollections;
+    Target* arFunctor;
 
-    int32_t Visit(LookupForm* form, const Entry* entry)
+    int32_t Visit(BGSMod_Attachment_Mod* form, const BGSMod_ObjectIndexData* entry)
     {
         int32_t result = 1;
-        if (!entry->unk06 && (!*filtered || !form->IsFlag7()))
-            result = Inventory3DManager_lambda_69226b11_operator_call(target, form, entry->unk04);
+        if (!entry->bDisabled && (!*abIgnoreCollections || !form->IsFlag7()))
+            result = Inventory3DManager_lambda_69226b11_operator_call(arFunctor, form, entry->ucIndex);
         return result;
     }
 };
 
 struct EntryVisitor
 {
-    VisitContext* context;
+    VisitContext* arFunctor;
 
-    int32_t Inventory3DManager_lambda_1eff7c84_operator_call(const Entry* entry);
+    int32_t Inventory3DManager_lambda_1eff7c84_operator_call(const BGSMod_ObjectIndexData* entry);
 };
 
-int32_t EntryVisitor::Inventory3DManager_lambda_1eff7c84_operator_call(const Entry* arData)
+int32_t EntryVisitor::Inventory3DManager_lambda_1eff7c84_operator_call(const BGSMod_ObjectIndexData* arData)
 {
     int32_t eres = BSContainer::Continue;
-    LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
+    BGSMod_Attachment_Mod* pmod = BGSObjectInstanceExtra_GetModFromID(arData->uiObjectID);
     if (pmod)
-        eres = context->Visit(pmod, arData);
+        eres = arFunctor->Visit(pmod, arData);
     return eres;
 }
 }   // namespace ns_Inventory3DManager_lambda_1eff7c84_operator_call
@@ -3939,10 +3939,10 @@ uint32_t BSCRC32_CRC_Inventory3DManager_BSIntToType(uint64_t* aData, uint32_t aI
 
 // @f4 0x141290d50  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager {
-struct ScatterTableEntry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    ScatterTableEntry* next;
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ScatterTable
@@ -3951,34 +3951,34 @@ struct ScatterTable
     uint32_t capacity;
     uint32_t free;
     uint32_t good;
-    ScatterTableEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey)
+bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey)
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Item == *arKey) {
                     removed = true;
-                    ScatterTableEntry* next = entry->next;
+                    BSTScatterTableEntry* next = entry->pNext;
                     if (next == table->sentinel) {
                         if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
+                            previous->pNext = table->sentinel;
+                        entry->pNext = 0;
                     } else {
-                        entry->next = 0;
+                        entry->pNext = 0;
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
                     ++table->free;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!removed && entry != table->sentinel);
         }
@@ -3994,14 +3994,14 @@ class BSFixedString {
 public:
     BSFixedString(const char* string);
     ~BSFixedString();
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
-struct ScatterTableEntry
+struct BSTScatterTableEntry
 {
-    BSFixedString key;
-    ScatterTableEntry* next;
+    BSFixedString Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ScatterTable
@@ -4010,36 +4010,36 @@ struct ScatterTable
     uint32_t capacity;
     uint32_t free;
     uint32_t good;
-    ScatterTableEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey)
+bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey)
 {
     bool bresult = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Item == *arKey) {
                     bresult = true;
-                    ScatterTableEntry* next = entry->next;
+                    BSTScatterTableEntry* next = entry->pNext;
                     if (next == table->sentinel) {
                         if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                        entry->key.~BSFixedString();
+                            previous->pNext = table->sentinel;
+                        entry->pNext = 0;
+                        entry->Item.~BSFixedString();
                     } else {
-                        entry->next = 0;
-                        entry->key.~BSFixedString();
+                        entry->pNext = 0;
+                        entry->Item.~BSFixedString();
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
                     ++table->free;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!bresult && entry != table->sentinel);
         }
@@ -4063,34 +4063,34 @@ struct NiAVObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refCount;     // 0x08
+    volatile long m_uiRefCount;     // 0x08
 };
 
-struct Holder
+struct BSTArray_LoadedInventoryModel
 {
-    LoadedInventoryModel* elems;
+    LoadedInventoryModel* pBuffer;
 };
 
-struct Ref
+struct NiPointer_NiAVObject
 {
-    NiAVObject* p;
+    NiAVObject* m_pObject;
 };
 
-void LoadedInventoryModel_ctor(LoadedInventoryModel* elem, void* a, void* b, Ref* ref, float f, void* c, void* d);
+void LoadedInventoryModel_ctor(LoadedInventoryModel* elem, void* a, void* b, NiPointer_NiAVObject* ref, float f, void* c, void* d);
 
-void BSTArray_ConstructItems_LoadedInventoryModel(Holder* self, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1, Ref* aP2, float aP3, void* aP4, void* aP5)
+void BSTArray_ConstructItems_LoadedInventoryModel(BSTArray_LoadedInventoryModel* self, uint32_t aiStartIndex, uint32_t aiCount, void* aP0, void* aP1, NiPointer_NiAVObject* aP2, float aP3, void* aP4, void* aP5)
 {
-    LoadedInventoryModel* elem = &self->elems[aiStartIndex];
+    LoadedInventoryModel* elem = &self->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (elem)
             LoadedInventoryModel_ctor(elem, aP0, aP1, aP2, aP3, aP4, aP5);
         ++elem;
     }
-    NiAVObject* p = aP2->p;
+    NiAVObject* p = aP2->m_pObject;
     if (p)
     {
-        if (AtomicDecrement(&p->refCount) == 0)
+        if (AtomicDecrement(&p->m_uiRefCount) == 0)
             p->DeleteThis();
     }
 }
@@ -4220,14 +4220,14 @@ public:
         virtual ~Stack();
 
         uint32_t uiRefCount;     // 08
-        Stack* pNextStack;       // 10
-        ExtraDataList* pExtra;   // 18
+        Stack* spNextStack;       // 10
+        ExtraDataList* spExtra;   // 18
         uint32_t uiCount;       // 20
         uint16_t usFlags;        // 24
     };
 
     TESBoundObject* pObject;       // 00
-    Stack* pStackData;   // 08
+    Stack* spStackData;   // 08
 };
 
 class BGSInventoryInterface {
@@ -4239,7 +4239,7 @@ extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterfa
 
 namespace InventoryInterface {
 struct Handle {
-    uint32_t id;
+    uint32_t uiID;
 };
 }
 
@@ -4258,11 +4258,11 @@ struct BSTSmallArray {
         T* pHeapData;
         T localData[N];
     };                     // 08
-    uint32_t uiSize;       // 10
+    uint32_t iSize;       // 10
 
     const T* GetData() const { return (uiCapacity & 0x80000000) ? localData : pHeapData; }
     const T& operator[](uint32_t auiIndex) const { return GetData()[auiIndex]; }
-    uint32_t size() const { return uiSize; }
+    uint32_t size() const { return iSize; }
 };
 
 class InventoryUserUIInterfaceEntry {
@@ -4282,7 +4282,7 @@ struct StackTotals {
     void operator()(const BGSInventoryItem::Stack& arStack) const
     {
         if (!*ppExtra) {
-            *ppExtra = arStack.pExtra;
+            *ppExtra = arStack.spExtra;
         }
         *pCount = static_cast<uint16_t>(*pCount + arStack.uiCount);
     }
@@ -4292,11 +4292,11 @@ struct StackTotals {
 template <class T>
 void InventoryUserUIInterfaceEntry::ForEachEntryStack(const T& arFunctor) const
 {
-    const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hInvHandle.id);
+    const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hInvHandle.uiID);
     if (pItem) {
         uint32_t uiIndex = 0;
         uint32_t uiStackIndex = 0;
-        const BGSInventoryItem::Stack* pStack = pItem->pStackData;
+        const BGSInventoryItem::Stack* pStack = pItem->spStackData;
         BSContainer::ForEachResult eResult;
         do {
             if (!pStack) {
@@ -4310,7 +4310,7 @@ void InventoryUserUIInterfaceEntry::ForEachEntryStack(const T& arFunctor) const
                     eResult = BSContainer::Stop;
                 }
             }
-            pStack = pStack->pNextStack;
+            pStack = pStack->spNextStack;
             ++uiStackIndex;
         } while (eResult == BSContainer::Continue);
     }
@@ -4789,8 +4789,8 @@ public:
     template <class F>
     struct SetForEachConstShimFunctor
     {
-        BSContainer::ForEachResult operator()(const typename Traits::key_type& arKey) const { return (*pFunctor)(arKey); }
-        const F* pFunctor;
+        BSContainer::ForEachResult operator()(const typename Traits::key_type& arKey) const { return (*rFunctor)(arKey); }
+        const F* rFunctor;
     };
 
     template <class F>
@@ -4895,24 +4895,24 @@ namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84 {
 extern "C" void* BGSObjectInstanceExtra_GetModFromID(uint32_t value);
 extern "C" uint32_t Inventory3DManager_lambda_69226b11_operator_call(void* context, void* record, uint8_t kind);
 
-struct SubBlock {
-    void* base;
-    uint32_t offset;
+struct BSTDataBuffer_1_BSDataBufferHeapAllocator {
+    void* pBuffer;
+    uint32_t uiSize;
 };
 
 struct BGSObjectInstanceExtra {
     uint8_t reserved[0x18];
-    SubBlock* pValues;
+    BSTDataBuffer_1_BSDataBufferHeapAllocator* pValues;
 };
 
 // BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(BGSObjectInstanceExtra* owner, void** arFunctor)
 {
-    SubBlock* sub = owner->pValues;
+    BSTDataBuffer_1_BSDataBufferHeapAllocator* sub = owner->pValues;
     if (!sub)
         return;
 
-    void* base = sub->base;
+    void* base = sub->pBuffer;
     uint32_t index = 0;
     uint32_t sum;
     uint32_t passes;
@@ -4921,7 +4921,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1eff7c84(BGSObjectInstanc
 
     if (!base)
         goto empty;
-    uint8_t* cursor = (uint8_t*)base + sub->offset;
+    uint8_t* cursor = (uint8_t*)base + sub->uiSize;
     if (!cursor)
         goto empty;
 
@@ -4998,41 +4998,41 @@ struct Item {
     uint8_t field_07;
 };
 
-struct Source {
-    uint8_t* data;
-    uint32_t offset;
+struct BSTDataBuffer_1_BSDataBufferHeapAllocator {
+    uint8_t* pBuffer;
+    uint32_t uiSize;
 };
 
 struct Context {
-    char* flags;
-    void* target;
+    char* abIgnoreCollections;
+    void* arFunctor;
 };
 
-struct Object {
+struct BGSMod_Attachment_Mod {
     uint8_t pad[0x10];
-    uint32_t flags;
+    uint32_t iFormFlags;
 };
 
 struct BGSObjectInstanceExtra {
     uint8_t pad[0x18];
-    Source* pValues;
+    BSTDataBuffer_1_BSDataBufferHeapAllocator* pValues;
 };
 
-extern Object* BGSObjectInstanceExtra_GetModFromID(uint32_t id);
-extern int Inventory3DManager_lambda_925c7cc0_operator_call(void* target, Object* object, uint8_t arg);
+extern BGSMod_Attachment_Mod* BGSObjectInstanceExtra_GetModFromID(uint32_t id);
+extern int Inventory3DManager_lambda_925c7cc0_operator_call(void* target, BGSMod_Attachment_Mod* object, uint8_t arg);
 
 // Visits each item of a packed table until a visitor stops it.
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(BGSObjectInstanceExtra* self, Context** arFunctor)
 {
-    Source* source = self->pValues;
+    BSTDataBuffer_1_BSDataBufferHeapAllocator* source = self->pValues;
     if (!source)
         return;
-    uint8_t* data = source->data;
+    uint8_t* data = source->pBuffer;
     Item* items;
     uint32_t count;
     bool found = false;
     if (data) {
-        Header* header = reinterpret_cast<Header*>(data + source->offset);
+        Header* header = reinterpret_cast<Header*>(data + source->uiSize);
         if (header) {
             uint32_t sum = 0;
             for (uint32_t i = 0; i < 1; i++) {
@@ -5055,11 +5055,11 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(BGSObjectInstanc
     }
     for (uint32_t index = 0; index < count; index++) {
         Item* item = &items[index];
-        Object* object = BGSObjectInstanceExtra_GetModFromID(item->id);
+        BGSMod_Attachment_Mod* object = BGSObjectInstanceExtra_GetModFromID(item->id);
         if (object) {
             Context* current = *arFunctor;
-            if (!item->skip && (!*current->flags || !(static_cast<bool>(object->flags >> 7 & 1)))) {
-                if (!Inventory3DManager_lambda_925c7cc0_operator_call(current->target, object, item->arg))
+            if (!item->skip && (!*current->abIgnoreCollections || !(static_cast<bool>(object->iFormFlags >> 7 & 1)))) {
+                if (!Inventory3DManager_lambda_925c7cc0_operator_call(current->arFunctor, object, item->arg))
                     return;
             }
         }
@@ -5069,9 +5069,9 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_4a3d8279(BGSObjectInstanc
 
 // @f4 0x141291920  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_Inventory3DManager {
-struct Entry {
-    void* field_00;
-    void* payload;
+struct BSTScatterTableEntry {
+    void* Item;
+    void* pNext;
 };
 
 struct EntryTable {
@@ -5081,7 +5081,7 @@ struct EntryTable {
     uint32_t field_0c;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
-    Entry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -5090,17 +5090,17 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_Inventory3DManager(EntryTable* table, void (*aFunctor)(Entry*, Entry*), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_Inventory3DManager(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
 {
-    Entry* entry = table->entries;
+    BSTScatterTableEntry* entry = table->entries;
     if (entry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->payload) {
+                if (entry->pNext) {
                     aFunctor(entry, entry);
-                    entry->payload = 0;
+                    entry->pNext = 0;
                 }
                 ++entry;
             } while (uisize != 0);
@@ -5124,52 +5124,52 @@ void BSTScatterTableBase_KillTable_Inventory3DManager(EntryTable* table, void (*
 // @f4 0x1412919e0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_NiAVObject_NiNode {
 // Reference-counted payload held by an element.
-struct Payload;
+struct NiAVObject;
 struct PayloadVtbl {
     char pad00[0x08];
-    void (*release)(Payload* self);   // +0x08
+    void (*release)(NiAVObject* self);   // +0x08
 };
-struct Payload {
+struct NiAVObject {
     PayloadVtbl*   vtbl;      // +0x00
-    volatile long  refCount;  // +0x08
+    volatile long  m_uiRefCount;  // +0x08
 };
 
 // One slot of the container: a refcounted pointer, a value and a payload.
-struct Element {
-    Payload*  object;   // +0x00
-    uint64_t  value;    // +0x08
-    void*     extra;    // +0x10
+struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr {
+    NiAVObject*  Key;   // +0x00
+    uint64_t  Value;    // +0x08
+    void*     pNext;    // +0x10
 };
 
 // Container with a heap block of elements.  src: reasoned name
-struct Container {
+struct BSTScatterTableBase {
     char       pad00[0x04];
-    uint32_t   count;      // +0x04
-    uint32_t   field08;    // +0x08
-    uint32_t   field0c;    // +0x0c
+    uint32_t   uiSize;      // +0x04
+    uint32_t   uiFree;    // +0x08
+    uint32_t   uiLastFree;    // +0x0c
     char       pad10[0x08];
-    void*      allocator;  // +0x18
-    Element*   data;       // +0x20
+    void*      pThreadScrapHeap;  // +0x18
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*   pTable;       // +0x20
 };
 
 void ScrapHeap_Deallocate(void* allocator, void* block);
 
 // Destroys the container's elements, running the visitor on each, and frees
 // the block when asked.  src: reasoned name
-void BSTScatterTableBase_KillTable_NiAVObject_NiNode(Container* self, void (*aFunctor)(Element*, uint64_t*),
+void BSTScatterTableBase_KillTable_NiAVObject_NiNode(BSTScatterTableBase* self, void (*aFunctor)(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*, uint64_t*),
                    bool abFreeMemory)
 {
-    Element* pentry = self->data;
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* pentry = self->pTable;
     if (pentry) {
-        uint32_t remaining = self->count;
+        uint32_t remaining = self->uiSize;
         while (remaining != 0) {
             --remaining;
-            if (pentry->extra) {
-                aFunctor(pentry, &pentry->value);
-                Payload* payload = pentry->object;
-                pentry->extra = NULL;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                NiAVObject* payload = pentry->Key;
+                pentry->pNext = NULL;
                 if (payload) {
-                    long remaining = _InterlockedDecrement(&payload->refCount);
+                    long remaining = _InterlockedDecrement(&payload->m_uiRefCount);
                     if (remaining == 0)
                         payload->vtbl->release(payload);
                 }
@@ -5178,16 +5178,16 @@ void BSTScatterTableBase_KillTable_NiAVObject_NiNode(Container* self, void (*aFu
         }
 
         if (abFreeMemory) {
-            ScrapHeap_Deallocate(self->allocator, self->data);
-            self->count = 0;
-            self->data = NULL;
+            ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
+            self->uiSize = 0;
+            self->pTable = NULL;
         }
     } else {
-        self->count = 0;
+        self->uiSize = 0;
     }
 
-    self->field08 = self->count;
-    self->field0c = self->count;
+    self->uiFree = self->uiSize;
+    self->uiLastFree = self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_NiAVObject_NiNode
 
@@ -5250,13 +5250,13 @@ uint32_t QueuedResourceList::DrainPending() {
 
 // @f4 0x141291c10  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_5e612388 {
-struct ResourceEntry {
+struct BSResource_Entry {
     uint32_t pad00[3];
-    volatile uint32_t uiFlags;
+    volatile uint32_t Ctrl;
 };
 
 struct HandleEntry {
-    ResourceEntry* pEntry;
+    BSResource_Entry* pEntry;
     uint64_t uiTimestamp;
     uint32_t uiNext;
     uint32_t pad14;
@@ -5283,7 +5283,7 @@ struct RescheduleFunctor {
 
 extern "C" {
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSModelDB;
-void BSResource_Streamer_RescheduleEntry_NiNode(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
+void BSResource_Streamer_RescheduleEntry_NiNode(void* apStreamer, BSResource_Entry* apEntry, uint32_t auiPriority);
 }
 
 class BSQueuedResourceCollection {
@@ -5303,11 +5303,11 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
     uint32_t* pCur = &BusyList;
     uint32_t idx = *pCur;
     while (idx != 0xFFFFFFFFu) {
-        ResourceEntry* pEntry = HandlesA.Data()[idx].pEntry;
+        BSResource_Entry* pEntry = HandlesA.Data()[idx].pEntry;
         if (pEntry) {
-            uint32_t state = pEntry->uiFlags & 0x70000000u;
+            uint32_t state = pEntry->Ctrl & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
-                ResourceEntry* pResched = HandlesA.Data()[idx].pEntry;
+                BSResource_Entry* pResched = HandlesA.Data()[idx].pEntry;
                 if (pResched) {
                     BSResource_Streamer_RescheduleEntry_NiNode(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x200, pResched, aFunctor.uiPriority);
                 }
@@ -5326,13 +5326,13 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
 
 // @f4 0x141291d30  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_713cfb1c {
-struct ResourceEntry {
+struct BSResource_Entry {
     uint32_t pad00[3];
-    volatile uint32_t uiFlags;
+    volatile uint32_t Ctrl;
 };
 
 struct HandleEntry {
-    ResourceEntry* pEntry;
+    BSResource_Entry* pEntry;
     uint64_t unk08;
     uint32_t uiNext;
     uint32_t pad14;
@@ -5354,12 +5354,12 @@ struct SmallArray {
 };
 
 struct RescheduleFunctor {
-    uint32_t uiPriority;
+    uint32_t aeNewPriority;
 };
 
 extern "C" {
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
-void BSResource_Streamer_RescheduleEntry_NiTexture(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
+void BSResource_Streamer_RescheduleEntry_NiTexture(void* apStreamer, BSResource_Entry* apEntry, uint32_t auiPriority);
 }
 
 class BSQueuedResourceCollection {
@@ -5379,13 +5379,13 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
     uint32_t* pCur = &BusyList;
     uint32_t idx = *pCur;
     while (idx != 0xFFFFFFFFu) {
-        ResourceEntry* pEntry = HandlesA.Data()[idx].pEntry;
+        BSResource_Entry* pEntry = HandlesA.Data()[idx].pEntry;
         if (pEntry) {
-            uint32_t state = pEntry->uiFlags & 0x70000000u;
+            uint32_t state = pEntry->Ctrl & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
-                ResourceEntry* pResched = HandlesA.Data()[idx].pEntry;
+                BSResource_Entry* pResched = HandlesA.Data()[idx].pEntry;
                 if (pResched) {
-                    BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, pResched, aFunctor.uiPriority);
+                    BSResource_Streamer_RescheduleEntry_NiTexture(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x200, pResched, aFunctor.aeNewPriority);
                 }
                 pCur = &HandlesA.Data()[idx].uiNext;
                 idx = *pCur;
@@ -5403,14 +5403,14 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
 // @f4 0x141291e50  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_b440dda1 {
 // src: reasoned from the reference count and queued load state.
-struct ModelResource {
+struct BSResource_Entry {
     const void* vtable;
-    uint32_t referenceCount;
-    volatile uint32_t state;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 
     bool IsQueued() const
     {
-        return IsQueued(state);
+        return IsQueued(Ctrl);
     }
 
     static bool IsQueued(uint32_t state)
@@ -5431,7 +5431,7 @@ struct BSQueuedResourceCollectionBase {
 // src: PC_PDB_2019 0x1402e5f40
 struct BSQueuedResourceCollection : BSQueuedResourceCollectionBase {
     struct HandleEntry {
-        ModelResource* resource;
+        BSResource_Entry* resource;
         uint64_t key;
         uint32_t next;
         uint32_t generation;
@@ -5509,28 +5509,28 @@ private:
 struct LoadArguments : CArgs {
     LoadArguments() : CArgs(NULL, true, false, true, false, true) {}
 
-    BSFixedString name;
+    BSFixedString NameText;
 };
 
-struct ModelLoadQueue;
+struct BSResource_EntryDBBase;
 
-extern "C" ModelResource* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, const ModelResource* resource, LoadArguments& args);
-extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(ModelLoadQueue* database, ModelResource* resource, const LoadArguments& args,
+extern "C" BSResource_Entry* BSResource_Streamer_PopMatchingEntry_NiNode(void* streamer, const BSResource_Entry* resource, LoadArguments& args);
+extern "C" bool BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(BSResource_EntryDBBase* database, BSResource_Entry* resource, const LoadArguments& args,
                             bool background);
 
 // src: reasoned from the database and streamer calls.
-struct ModelLoadQueue {
-    __forceinline uint32_t LoadIfQueued(ModelResource* resource)
+struct BSResource_EntryDBBase {
+    __forceinline uint32_t LoadIfQueued(BSResource_Entry* resource)
     {
-        const uint32_t state = resource->state;
-        if (ModelResource::IsQueued(state)) {
+        const uint32_t state = resource->Ctrl;
+        if (BSResource_Entry::IsQueued(state)) {
             {
                 LoadArguments args;
                 if (BSResource_Streamer_PopMatchingEntry_NiNode(&streamer, resource, args)) {
                     BSResource_EntryDBBase_LoadEntryFromQueue_BSModelDB(this, resource, args, false);
                 }
             }
-            return resource->state;
+            return resource->Ctrl;
         }
         return state;
     }
@@ -5542,7 +5542,7 @@ struct ModelLoadQueue {
 // src: reasoned from the database and streamer calls.
 struct ModelDatabase {
     std::aligned_storage<0x100, 8>::type registry;
-    ModelLoadQueue entryDatabase;
+    BSResource_EntryDBBase entryDatabase;
 };
 
 extern "C" ModelDatabase* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -5553,7 +5553,7 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles()
     uint32_t index = BusyList;
     if (index != UINT32_MAX) {
         do {
-            ModelResource* resource = HandlesA.Entries()[index].resource;
+            BSResource_Entry* resource = HandlesA.Entries()[index].resource;
             if (resource && resource->IsQueued()) {
                 resource = HandlesA.Entries()[index].resource;
                 ModelDatabase* database = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -5628,13 +5628,13 @@ uint32_t QueuedResourceList::DrainPending() {
 
 // @f4 0x1412921e0  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_fc345401 {
-struct ResourceEntry {
+struct BSResource_Entry {
     uint32_t pad00[3];
-    volatile uint32_t uiFlags;
+    volatile uint32_t Ctrl;
 };
 
 struct HandleEntry {
-    ResourceEntry* pEntry;
+    BSResource_Entry* pEntry;
     uint64_t uiTimestamp;
     uint32_t uiNext;
     uint32_t pad14;
@@ -5656,12 +5656,12 @@ struct SmallArray {
 };
 
 struct RescheduleFunctor {
-    uint32_t uiPriority;
+    uint32_t aeNewPriority;
 };
 
 extern "C" {
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apStreamer, ResourceEntry* apEntry, uint32_t auiPriority);
+void BSResource_Streamer_RescheduleEntry_BSShaderData(void* apStreamer, BSResource_Entry* apEntry, uint32_t auiPriority);
 }
 
 class BSQueuedResourceCollection {
@@ -5681,13 +5681,13 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
     uint32_t* pCur = &BusyList;
     uint32_t idx = *pCur;
     while (idx != 0xFFFFFFFFu) {
-        ResourceEntry* pEntry = HandlesA.Data()[idx].pEntry;
+        BSResource_Entry* pEntry = HandlesA.Data()[idx].pEntry;
         if (pEntry) {
-            uint32_t state = pEntry->uiFlags & 0x70000000u;
+            uint32_t state = pEntry->Ctrl & 0x70000000u;
             if (state == 0x10000000u || state == 0x20000000u) {
-                ResourceEntry* pResched = HandlesA.Data()[idx].pEntry;
+                BSResource_Entry* pResched = HandlesA.Data()[idx].pEntry;
                 if (pResched) {
-                    BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, pResched, aFunctor.uiPriority);
+                    BSResource_Streamer_RescheduleEntry_BSShaderData(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x200, pResched, aFunctor.aeNewPriority);
                 }
                 pCur = &HandlesA.Data()[idx].uiNext;
                 idx = *pCur;
@@ -5704,16 +5704,16 @@ uint32_t BSQueuedResourceCollection::ProcessBusyHandles(const RescheduleFunctor&
 
 // @f4 0x141292340  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
-struct ScatterEntry {
-    uint64_t key;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 
-    ScatterEntry(const uint64_t& newKey, ScatterEntry* nextEntry)
-        : key(newKey), next(nextEntry) {}
+    BSTScatterTableEntry(const uint64_t& newKey, BSTScatterTableEntry* nextEntry)
+        : Item(newKey), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_Inventory3DManager(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_Inventory3DManager(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -5721,46 +5721,46 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
     // src: reasoned name (insert 8-byte key into scatter set without growing)
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint64_t* key);
+    bool InsertEntry(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey) {
+bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, sentinel);
+        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *aKey) {
+                if (cur->Item == *aKey) {
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Inventory3DManager(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_Inventory3DManager(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Item, 0);
+                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry(*aKey, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -5775,28 +5775,28 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager {
 struct NiAVObject {
     uint64_t unk00;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
-struct NiPtr {
-    NiAVObject* ptr;
-    NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiAVObject* p = other.ptr;
-        if (p) { _InterlockedIncrement(&p->refCount); }
-        ptr = p;
+struct NiPointer_NiAVObject {
+    NiAVObject* m_pObject;
+    NiPointer_NiAVObject(const NiPointer_NiAVObject& other) : m_pObject(other.m_pObject) {
+        NiAVObject* p = other.m_pObject;
+        if (p) { _InterlockedIncrement(&p->m_uiRefCount); }
+        m_pObject = p;
     }
 };
 
-struct ScatterEntry {
-    NiPtr key;
-    uint64_t value;
-    ScatterEntry* next;
-    ScatterEntry(const NiPtr& newKey, const uint64_t& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr {
+    NiPointer_NiAVObject Key;
+    uint64_t Value;
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* pNext;
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(const NiPointer_NiAVObject& newKey, const uint64_t& newValue, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(ScatterTable* table, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, NiAVObject* key, uint32_t seed);
 
 struct ScatterTable {
@@ -5804,45 +5804,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const NiPtr* key, const uint64_t* value);
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* sentinel;
+    bool SetAt(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* entries, uint32_t hash, const NiPointer_NiAVObject* key, const uint64_t* value);
 };
 
 // src: PC_PDB_2019 0x141292470
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const NiPtr* aKey, const uint64_t* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* entries, uint32_t auiHashValue, const NiPointer_NiAVObject* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* cur = entry;
             do {
-                if (cur->key.ptr == aKey->ptr) {
-                    cur->value = *aValue;
+                if (cur->Key.m_pObject == aKey->m_pObject) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(this, entries);
+                BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.ptr, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.m_pObject, 0);
+                    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr), entry, sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -6153,25 +6153,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
-struct Entry {
+struct BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ptr {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
-Entry* BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ctor(Entry* entry)
+BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ptr* BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ctor(BSTDefaultScrapScatterTable_NiPointer_NiAVObject_NiNode_ptr* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -6193,27 +6193,27 @@ void* MemoryManager_GetThreadScrapHeap(void* global);
 
 // The trailing pair of words written by the constructor.
 struct Tail {
-    void* perThread;
-    uint64_t unk08;
+    void* pThreadScrapHeap;
+    uint64_t pTable;
 };
 
-struct InventoryState {
+struct BSTHashMapBase {
     uint64_t unk00;
     uint32_t unk04;
-    uint32_t fieldC;
-    uint32_t field10;
-    uint32_t field14;
-    void* field18;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     Tail tail;
 };
 
-InventoryState* BSTHashMapBase_ctor_NiPointer_NiAVObject_NiNode(InventoryState* self)
+BSTHashMapBase* BSTHashMapBase_ctor_NiPointer_NiAVObject_NiNode(BSTHashMapBase* self)
 {
     uint64_t zero = 0;
-    self->field18 = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-    self->fieldC = 0;
-    self->field10 = 0;
-    self->field14 = 0;
+    self->pTerminator = &BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
+    self->uiSize = 0;
+    self->uiFree = 0;
+    self->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     Tail t = { MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), zero };
@@ -6231,25 +6231,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
-struct Entry {
+struct BSTScatterTableBase {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
-Entry* BSTScatterTableBase_ctor_NiAVObject_NiNode(Entry* entry)
+BSTScatterTableBase* BSTScatterTableBase_ctor_NiAVObject_NiNode(BSTScatterTableBase* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_NiAVObject_NiNode;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -6351,22 +6351,22 @@ extern "C" void** BSTSmartPointer_ctor_Inventory3DManager(layout::BSTSmartPointe
 
 // @f4 0x141293010  bsmain/BSQueuedResourceCollection.h:109
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1 {
-struct Object
+struct BSQueuedResourceCollection_HandleEntry
 {
-    uint64_t unknown000;
+    uint64_t Handle;
     uint8_t unknown008[0x8];
-    uint32_t unknown010;
+    uint32_t NextBusy;
 };
 
 void BSFixedString_ctor_3(uint8_t* destination, uint8_t* source);
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1(Object* destination, Object* aRhs)
+BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1(BSQueuedResourceCollection_HandleEntry* destination, BSQueuedResourceCollection_HandleEntry* aRhs)
 {
-    destination->unknown000 = aRhs->unknown000;
-    aRhs->unknown000 = 0;
+    destination->Handle = aRhs->Handle;
+    aRhs->Handle = 0;
     BSFixedString_ctor_3(destination->unknown008, aRhs->unknown008);
-    destination->unknown010 = aRhs->unknown010;
-    aRhs->unknown010 = 0xffffffff;
+    destination->NextBusy = aRhs->NextBusy;
+    aRhs->NextBusy = 0xffffffff;
     return destination;
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1
@@ -6391,22 +6391,22 @@ void** BSQueuedResourceCollection_HandleEntry_ctor_BSMaterialDB_1_BSShaderData(H
 
 // @f4 0x1412930a0  bsmain/BSQueuedResourceCollection.h:109
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1 {
-struct Object
+struct BSQueuedResourceCollection_HandleEntry
 {
-    uint64_t unknown000;
+    uint64_t Handle;
     uint8_t unknown008[0x8];
-    uint32_t unknown010;
+    uint32_t NextBusy;
 };
 
 void BSFixedString_ctor_3(uint8_t* destination, uint8_t* source);
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1(Object* destination, Object* aRhs)
+BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1(BSQueuedResourceCollection_HandleEntry* destination, BSQueuedResourceCollection_HandleEntry* aRhs)
 {
-    destination->unknown000 = aRhs->unknown000;
-    aRhs->unknown000 = 0;
+    destination->Handle = aRhs->Handle;
+    aRhs->Handle = 0;
     BSFixedString_ctor_3(destination->unknown008, aRhs->unknown008);
-    destination->unknown010 = aRhs->unknown010;
-    aRhs->unknown010 = 0xffffffff;
+    destination->NextBusy = aRhs->NextBusy;
+    aRhs->NextBusy = 0xffffffff;
     return destination;
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BSTextureDB_1
@@ -6539,7 +6539,7 @@ struct Member60 {
 
 // The count of an array; its destructor is the shared one.  src: BSTArray.h note
 struct ArrayCount {
-    uint32_t size;
+    uint32_t iSize;
     ~ArrayCount() { BSTArrayBase_dtor(this); }
 };
 
@@ -6591,7 +6591,7 @@ struct Member60 {
 
 // The count of an array; its destructor is the shared one.  src: BSTArray.h note
 struct ArrayCount {
-    uint32_t size;
+    uint32_t iSize;
     ~ArrayCount() { BSTArrayBase_dtor(this); }
 };
 
@@ -6707,12 +6707,12 @@ struct Entry {
     void* resource;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
     Counts counts;
-    uint32_t field_0c;
+    uint32_t uiLastFree;
     uint8_t field_10[16];
-    Entry* entries;
+    Entry* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_Inventory3DManager(Entry* entry, Entry* source);
@@ -6722,9 +6722,9 @@ extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Releases every entry's resource, frees the entry block and clears the counts.
-void BSTScatterTableBase_dtor_Inventory3DManager(Container* container)
+void BSTScatterTableBase_dtor_Inventory3DManager(BSTScatterTableBase* container)
 {
-    Entry* entries = container->entries;
+    Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
         uint32_t remaining = container->counts.count;
@@ -6738,18 +6738,18 @@ void BSTScatterTableBase_dtor_Inventory3DManager(Container* container)
                 ++entry;
             } while (remaining != 0);
         }
-        void* block = container->entries;
+        void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
         container->counts.count = 0;
         container->counts.field_08 = 0;
-        container->entries = 0;
-        container->field_0c = 0;
+        container->pTable = 0;
+        container->uiLastFree = 0;
     } else {
         container->counts.count = 0;
         container->counts.field_08 = 0;
-        container->field_0c = 0;
+        container->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_Inventory3DManager
@@ -6776,14 +6776,14 @@ struct Entry {
     Entry* next;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t size;
+    uint32_t uiSize;
     uint32_t pad8;
-    uint32_t free;
+    uint32_t uiLastFree;
     uint32_t pad10[2];
-    void* allocator;
-    Entry* entries;
+    void* pThreadScrapHeap;
+    Entry* pTable;
 
     void BSTScatterTableBase_dtor_NiAVObject_NiNode();
 };
@@ -6791,11 +6791,11 @@ struct Table {
 void BSTScatterTableKernel_NoOpFunctor_NiAVObject_NiNode(Entry* e, void* key);
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-void Table::BSTScatterTableBase_dtor_NiAVObject_NiNode()
+void BSTScatterTableBase::BSTScatterTableBase_dtor_NiAVObject_NiNode()
 {
-    Entry* e = entries;
+    Entry* e = pTable;
     if (e) {
-        uint32_t n = size;
+        uint32_t n = uiSize;
         while (n) {
             --n;
             if (e->next) {
@@ -6809,15 +6809,15 @@ void Table::BSTScatterTableBase_dtor_NiAVObject_NiNode()
             }
             ++e;
         }
-        ScrapHeap_Deallocate(allocator, entries);
-        size = 0;
+        ScrapHeap_Deallocate(pThreadScrapHeap, pTable);
+        uiSize = 0;
         pad8 = 0;
-        entries = 0;
-        free = 0;
+        pTable = 0;
+        uiLastFree = 0;
     } else {
-        size = 0;
+        uiSize = 0;
         pad8 = 0;
-        free = 0;
+        uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_NiAVObject_NiNode
@@ -7135,8 +7135,8 @@ struct PostFlushNotify {
 };
 
 // src: PC_PDB_2019 HandlesA
-struct HandleArray {
-    ~HandleArray() throw() {
+struct BSTArray {
+    ~BSTArray() throw() {
         BSTArray_Clear_BSMaterialDB_1(this, true);
         BSTArrayBase_dtor(&count);
     }
@@ -7150,8 +7150,8 @@ struct HandleArray {
 // // src: PC_PDB_2019 0x141293e60
 struct QueuedCollection : QueuedFile, PostFlushNotify {
     __forceinline ~QueuedCollection() throw() {}
-    HandleArray handles;
-    uint32_t busyList;
+    BSTArray HandlesA;
+    uint32_t BusyList;
 };
 
 static inline void HeapFree(void* block) {
@@ -7212,8 +7212,8 @@ struct PostFlushNotify {
 };
 
 // src: PC_PDB_2019 HandlesA
-struct HandleArray {
-    ~HandleArray() throw() {
+struct BSTArray {
+    ~BSTArray() throw() {
         BSTArray_Clear_BSTextureDB_1(this, true);
         BSTArrayBase_dtor(&count);
     }
@@ -7227,8 +7227,8 @@ struct HandleArray {
 // // src: PC_PDB_2019 0x141293ef0
 struct QueuedCollection : QueuedFile, PostFlushNotify {
     __forceinline ~QueuedCollection() throw() {}
-    HandleArray handles;
-    uint32_t busyList;
+    BSTArray HandlesA;
+    uint32_t BusyList;
 };
 
 static inline void HeapFree(void* block) {
@@ -7284,18 +7284,18 @@ public:
 	volatile long m_uiRefCount;
 };
 
-struct Object
+struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr
 {
-	NiRefObject* p0;
+	NiRefObject* Key;
 	char pad08[0x8];
-	unsigned __int64 u10;
+	unsigned __int64 pNext;
 };
 
 
-Object* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_NiNode(Object* apThis, unsigned int auiFlags)
+BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_NiNode(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* apThis, unsigned int auiFlags)
 {
-	apThis->u10 = 0;
-	if (NiRefObject* p0 = apThis->p0)
+	apThis->pNext = 0;
+	if (NiRefObject* p0 = apThis->Key)
 	{
 		if (_InterlockedDecrement(&p0->m_uiRefCount) == 0)
 			p0->DeleteThis();
@@ -7411,8 +7411,8 @@ namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextu
 
 struct Bucket {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHead;
+    uint64_t ppTail;
 };
 
 struct Registry {
@@ -7431,19 +7431,19 @@ extern "C" void BSResource_EntryQueue_Push_NiTexture(void* apBucket, void* apObj
 extern "C" void MemoryManager_UpdateInitState(uint64_t* apBuffer, int* apFence);
 extern "C" void MemoryManager_Deallocate(uint64_t* apBuffer, void* apObject, bool abFlag);
 
-struct NativeClosure {
-    void* data;
-    uint64_t name;
+struct BSQueuedResourceCollection_HandleEntry {
+    void* Handle;
+    uint64_t Name;
 
     void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextureDB_1(uint32_t flags);
 };
 
 // BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,1>::HandleEntry::`scalar deleting destructor' in the 2019 PC symbols; placeholder name kept (deleting destructor with 1 parameters)
-void* NativeClosure::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextureDB_1(uint32_t flags)
+void* BSQueuedResourceCollection_HandleEntry::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSTextureDB_1(uint32_t flags)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(this) + 8);
 
-    void* object = data;
+    void* object = Handle;
     if (object != 0) {
         Registry* registry = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(object)) {
@@ -7627,7 +7627,7 @@ struct SmallArrayHeap24Core {
 };
 
 // BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<24>>  // src: PDB 1.10.155
-struct HandleEntryArray {
+struct BSTArray {
     SmallArrayHeap24Core ExtendedBuffer;  // +0x00
     BSTArrayBase Base;                    // +0x20
 };
@@ -7635,14 +7635,14 @@ struct HandleEntryArray {
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24>>  // src: PDB 1.10.155
 struct SmallArray24Functor {
     const unsigned char* vftable;
-    HandleEntryArray* allocator;
+    BSTArray* allocator;
 
-    SmallArray24Functor(HandleEntryArray* a)
+    SmallArray24Functor(BSTArray* a)
         : vftable(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable), allocator(a) {}
 };
 
 // BSTArray<HandleEntry, BSTSmallArrayHeapAllocator<24>>::Add  // src: PDB 1.10.155
-uint32_t BSTArray_Add_BSMaterialDB_24(HandleEntryArray* aArray, HandleEntry* amValue)
+uint32_t BSTArray_Add_BSMaterialDB_24(BSTArray* aArray, HandleEntry* amValue)
 {
     uint32_t core = aArray->ExtendedBuffer.Core;
     SmallArray24Functor functor(aArray);
@@ -7823,24 +7823,24 @@ void BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_Clear(StringArra
 
 // @f4 0x141294c50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Clear {
-struct EntryArray
+struct BSTArray_LoadedInventoryModel
 {
-    void* data;
+    void* pBuffer;
     void* allocator;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-void BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems(EntryArray* array, uint32_t first, uint32_t count);
-void BSTArrayHeapAllocator_Deallocate(EntryArray* array);
+void BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems(BSTArray_LoadedInventoryModel* array, uint32_t first, uint32_t count);
+void BSTArrayHeapAllocator_Deallocate(BSTArray_LoadedInventoryModel* array);
 
-void BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Clear(EntryArray* array, bool abFreeMemory)
+void BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Clear(BSTArray_LoadedInventoryModel* array, bool abFreeMemory)
 {
-    if (array->data)
+    if (array->pBuffer)
     {
-        BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems(array, 0, array->size);
+        BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems(array, 0, array->iSize);
         if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(array);
-        array->size = 0;
+        array->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Clear
@@ -7870,18 +7870,18 @@ void BSFixedString_dtor(void* entry);
 
 struct Entry
 {
-    void* unk00;
+    void* First;
     void* unk08;
 };
 
-struct Owner
+struct BSTArray_BSTTuple_BSFixedString_bool
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
-void BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_BSTTuple_BSFixedString_bool_BSTArrayHeapAllocator_DestructItems(BSTArray_BSTTuple_BSFixedString_bool* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* ploc = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSFixedString_dtor(ploc);
@@ -7965,22 +7965,22 @@ struct QueuedElementArray {
     };
 };
 
-struct LocalBSQueuedResourceCollection {
+struct BSQueuedResourceCollection {
     void* vtable;
     char pad08[0x70];
     uint32_t uiBusyCount;
     char pad7C[0xC];
-    QueuedElementArray kElements;
+    QueuedElementArray HandlesA_ExtendedBuffer;
     char padA8[0x8];
     uint32_t BusyList;
 };
 
-unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_1(LocalBSQueuedResourceCollection* self)
+unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_1(BSQueuedResourceCollection* self)
 {
     uint32_t* pLink = &self->BusyList;
     uint32_t index;
     while ((index = *pLink) != 0xFFFFFFFFu) {
-        QueuedElement* pData = (self->kElements.uiCapacity & 0x80000000u) ? (QueuedElement*)self->kElements.kLocal : self->kElements.pHeap;
+        QueuedElement* pData = (self->HandlesA_ExtendedBuffer.uiCapacity & 0x80000000u) ? (QueuedElement*)self->HandlesA_ExtendedBuffer.kLocal : self->HandlesA_ExtendedBuffer.pHeap;
         QueuedEntry* pEntry = pData[index].pEntry;
         bool bBusy = false;
         if (pEntry) {
@@ -7988,10 +7988,10 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSMaterialDB_1(Loca
             bBusy = state == 0x10000000u || state == 0x20000000u;
         }
         if (bBusy) {
-            pData = (self->kElements.uiCapacity & 0x80000000u) ? (QueuedElement*)self->kElements.kLocal : self->kElements.pHeap;
+            pData = (self->HandlesA_ExtendedBuffer.uiCapacity & 0x80000000u) ? (QueuedElement*)self->HandlesA_ExtendedBuffer.kLocal : self->HandlesA_ExtendedBuffer.pHeap;
             pLink = &pData[index].uiNext;
         } else {
-            pData = (self->kElements.uiCapacity & 0x80000000u) ? (QueuedElement*)self->kElements.kLocal : self->kElements.pHeap;
+            pData = (self->HandlesA_ExtendedBuffer.uiCapacity & 0x80000000u) ? (QueuedElement*)self->HandlesA_ExtendedBuffer.kLocal : self->HandlesA_ExtendedBuffer.pHeap;
             *pLink = pData[index].uiNext;
             --self->uiBusyCount;
         }
@@ -8027,22 +8027,22 @@ struct QueuedElementArray {
     };
 };
 
-struct LocalBSQueuedResourceCollection {
+struct BSQueuedResourceCollection {
     void* vtable;
     char pad08[0x70];
     uint32_t uiBusyCount;
     char pad7C[0xC];
-    QueuedElementArray kElements;
+    QueuedElementArray HandlesA_ExtendedBuffer;
     char padA8[0x8];
     uint32_t BusyList;
 };
 
-unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_1(LocalBSQueuedResourceCollection* self)
+unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_1(BSQueuedResourceCollection* self)
 {
     uint32_t* pLink = &self->BusyList;
     uint32_t index;
     while ((index = *pLink) != 0xFFFFFFFFu) {
-        QueuedElement* pData = (self->kElements.uiCapacity & 0x80000000u) ? (QueuedElement*)self->kElements.kLocal : self->kElements.pHeap;
+        QueuedElement* pData = (self->HandlesA_ExtendedBuffer.uiCapacity & 0x80000000u) ? (QueuedElement*)self->HandlesA_ExtendedBuffer.kLocal : self->HandlesA_ExtendedBuffer.pHeap;
         QueuedEntry* pEntry = pData[index].pEntry;
         bool bBusy = false;
         if (pEntry) {
@@ -8050,10 +8050,10 @@ unsigned int BSQueuedResourceCollection_DoGetBusyHandleCount_BSTextureDB_1(Local
             bBusy = state == 0x10000000u || state == 0x20000000u;
         }
         if (bBusy) {
-            pData = (self->kElements.uiCapacity & 0x80000000u) ? (QueuedElement*)self->kElements.kLocal : self->kElements.pHeap;
+            pData = (self->HandlesA_ExtendedBuffer.uiCapacity & 0x80000000u) ? (QueuedElement*)self->HandlesA_ExtendedBuffer.kLocal : self->HandlesA_ExtendedBuffer.pHeap;
             pLink = &pData[index].uiNext;
         } else {
-            pData = (self->kElements.uiCapacity & 0x80000000u) ? (QueuedElement*)self->kElements.kLocal : self->kElements.pHeap;
+            pData = (self->HandlesA_ExtendedBuffer.uiCapacity & 0x80000000u) ? (QueuedElement*)self->HandlesA_ExtendedBuffer.kLocal : self->HandlesA_ExtendedBuffer.pHeap;
             *pLink = pData[index].uiNext;
             --self->uiBusyCount;
         }
@@ -8134,18 +8134,18 @@ void BSQueuedResourceCollection_DoRegisterPostFlush_BSTextureDB_1(Object* object
 struct SourceContainer
 {
     uint8_t unk00[0x20];
-    uint64_t data_ptr;
+    uint64_t pTable;
 };
 
 struct ResultStruct
 {
-    uint64_t field_0x00;
-    uint64_t field_0x08;
+    uint64_t pCurr;
+    uint64_t pEnd;
 };
 
 extern "C" ResultStruct* BSTScatterTableBase_EndImpl_Inventory3DManager(SourceContainer* self, ResultStruct* out_result)
 {
-    uint64_t base_ptr = self->data_ptr;
+    uint64_t base_ptr = self->pTable;
 
     if (base_ptr != 0)
     {
@@ -8153,13 +8153,13 @@ extern "C" ResultStruct* BSTScatterTableBase_EndImpl_Inventory3DManager(SourceCo
         uint64_t offset = static_cast<uint64_t>(count) << 4;
         uint64_t element_ptr = base_ptr + offset;
 
-        out_result->field_0x00 = element_ptr;
-        out_result->field_0x08 = element_ptr;
+        out_result->pCurr = element_ptr;
+        out_result->pEnd = element_ptr;
         return out_result;
     }
 
-    out_result->field_0x00 = 0;
-    out_result->field_0x08 = 0;
+    out_result->pCurr = 0;
+    out_result->pEnd = 0;
     return out_result;
 }
 
@@ -8173,23 +8173,23 @@ struct ScatterIterator
     ScatterIterator(ScatterEntry* first, ScatterEntry* last) : entry(first), end(last) {}
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterEntry* sentinel;
-    void* allocator;
-    ScatterEntry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
+    void* pThreadScrapHeap;
+    ScatterEntry* pTable;
 
     ScatterIterator BSTScatterTableBase_EndImpl_NiAVObject();
 };
 
 // end(): an iterator positioned one past the last bucket.
-ScatterIterator ScatterTable::BSTScatterTableBase_EndImpl_NiAVObject()
+ScatterIterator BSTScatterTableBase::BSTScatterTableBase_EndImpl_NiAVObject()
 {
-    ScatterEntry* pend = entries ? entries + capacity : 0;
+    ScatterEntry* pend = pTable ? pTable + uiSize : 0;
     return ScatterIterator(pend, pend);
 }
 }   // namespace ns_BSTScatterTableBase_EndImpl_NiAVObject
@@ -8200,21 +8200,21 @@ struct ClearVisitor {
 
 struct PendingQueue {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t spParent;
+    uint64_t pChildren;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
-    uint32_t pendingCount;
+    uint64_t pNext;
+    uint32_t uiBusyCount;
     uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_da656769(ClearVisitor& visitor);
     void BSQueuedResourceCollection_ForceLoad_BSMaterialDB_1();
 };
@@ -8224,7 +8224,7 @@ void PendingQueue::BSQueuedResourceCollection_ForceLoad_BSMaterialDB_1()
 {
     ClearVisitor visitor;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_da656769(visitor);
-    pendingCount = 0;
+    uiBusyCount = 0;
 }
 
 // @f4 0x141295230  bsmain/BSQueuedResourceCollection.h:249
@@ -8297,16 +8297,16 @@ template<class Database, unsigned Capacity>
 class BSQueuedResourceCollection {
 public:
     virtual void GenerateKey();
-    QueueKey key;
+    QueueKey iKey;
 };
 
 // src: PC_PDB_2019 0x1412952a0
 template<>
 void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 1>::GenerateKey() {
     const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
-    const unsigned char priority = key.parts.priority;
+    const unsigned char priority = iKey.parts.priority;
     const unsigned int serial = _InterlockedIncrement(&IOTask_iStaticOffset);
-    key.value = static_cast<unsigned short>(sequence) + ((uint64_t(1) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
+    iKey.value = static_cast<unsigned short>(sequence) + ((uint64_t(1) << 48) + ((int64_t(serial) << 16) + (uint64_t(priority) << 56)));
 }
 }   // namespace ns_BSQueuedResourceCollection_GenerateKey_BSTextureDB_1
 
@@ -8412,34 +8412,34 @@ float BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, GetCurren
 
 // @f4 0x1412954c0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_Inventory3DManager {
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint64_t value;     // 00
-    HashEntry* next;    // 08
+    uint64_t Item;     // 00
+    BSTScatterTableEntry* pNext;    // 08
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
+    uint32_t uiSize;    // 04
+    uint32_t uiFree;   // 08
+    uint32_t uiLastFree;  // 0C
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_Inventory3DManager(HashTable* table, HashEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_Inventory3DManager(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
 {
-    HashEntry* presult = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
+    BSTScatterTableEntry* presult = 0;
+    if (table->uiFree != 0) {
+        uint32_t mask = table->uiSize - 1;
         do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &apTable[table->freeOffset];
-            if (pentry->next == 0) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
+            if (pentry->pNext == 0) {
                 presult = pentry;
             }
         } while (presult == 0);
-        --table->freeCount;
+        --table->uiFree;
     }
     return presult;
 }
@@ -8448,17 +8448,17 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_Inventory3DManager(HashTable* table
 // @f4 0x141295510  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<NiPointer<NiAVObject>, NiNode*>: one slot of the hash table.
 struct NiPointerNiAVObjectNiNodeEntry {
-    void* key;
-    void* value;
-    NiPointerNiAVObjectNiNodeEntry* next;
+    void* Key;
+    void* Value;
+    NiPointerNiAVObjectNiNodeEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys NiPointer<NiAVObject> and values NiNode*: the counts of a hash table.
 struct NiPointerNiAVObjectNiNodeEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     NiPointerNiAVObjectNiNodeEntry* GetNewEntry(NiPointerNiAVObjectNiNodeEntry* apTable);
@@ -8468,15 +8468,15 @@ struct NiPointerNiAVObjectNiNodeEntryKernel {
 NiPointerNiAVObjectNiNodeEntry* NiPointerNiAVObjectNiNodeEntryKernel::GetNewEntry(NiPointerNiAVObjectNiNodeEntry* apTable)
 {
     NiPointerNiAVObjectNiNodeEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -8550,29 +8550,29 @@ struct UnknownRecord
 {
     int unk00;
     int unk04;
-    int unk08;
+    int ColorFXInfosA_iAllocSize;
     int unk0c;
-    int unk10;
+    int ColorFXInfosA_iSize;
     int unk14;
     int unk18;
     int unk1c;
-    int unk20;
+    int BackgroundFXInfosA_iAllocSize;
     int unk24;
-    int unk28;
+    int BackgroundFXInfosA_iSize;
     int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
-    int unk48;
-    unsigned char unk4c;
-    unsigned char unk4d;
+    int CachedQuadsLock_uiWriterThread;
+    int CachedQuadsLock_uiLock;
+    int ClearColor_r;
+    int ClearColor_g;
+    int ClearColor_b;
+    int ClearColor_a;
+    int OpacityAlpha;
+    unsigned char bEnabled;
+    unsigned char _Offscreen3DEnabled;
 };
 void Interface3D_Renderer_Offscreen_Enable3D(UnknownRecord* record, unsigned char aFlag)
 {
-    record->unk4d = aFlag;
+    record->_Offscreen3DEnabled = aFlag;
 }
 
 // @f4 0x1412957a0  bsmain/BSQueuedResourceCollection.h:244
@@ -8630,7 +8630,7 @@ void* BGSTransform::QData() {
 
 // @f4 0x1412957f0  bsmenu/bstinterpolator.h:40
 namespace ns_BSTInterpolator_QFinished {
-struct UnkObject {
+struct BSTInterpolator {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -8639,12 +8639,12 @@ struct UnkObject {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint32_t unk40;
-    uint8_t unk44;
+    uint32_t fStartTime;
+    uint8_t bFinished;
 };
 
-unsigned int BSTInterpolator_QFinished(UnkObject* self) {
-    return self->unk44;
+unsigned int BSTInterpolator_QFinished(BSTInterpolator* self) {
+    return self->bFinished;
 }
 }   // namespace ns_BSTInterpolator_QFinished
 
@@ -8704,50 +8704,50 @@ Obj* BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager(Obj* self) 
 
 // @f4 0x141295880  bscore/bsthashmap.h:309
 namespace ns_BSTHashMapBase_QSize_NiNode {
-struct Obj {
+struct BSTHashMapBase {
     char m_pad_0x0[0xc];
-    int m_a;
-    int m_b;
+    int uiSize;
+    int uiFree;
 };
-int BSTHashMapBase_QSize_NiNode(Obj* self) { return self->m_a - self->m_b; }
+int BSTHashMapBase_QSize_NiNode(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
 }   // namespace ns_BSTHashMapBase_QSize_NiNode
 
 // @f4 0x141295890  bscore/bstset.h:91
 namespace ns_BSTSetBase_QSize_BSFixedString {
-struct Obj {
+struct BSTSetBase {
     char m_pad_0x0[0xc];
-    int m_a;
-    int m_b;
+    int uiSize;
+    int uiFree;
 };
-int BSTSetBase_QSize_BSFixedString(Obj* self) { return self->m_a - self->m_b; }
+int BSTSetBase_QSize_BSFixedString(BSTSetBase* self) { return self->uiSize - self->uiFree; }
 }   // namespace ns_BSTSetBase_QSize_BSFixedString
 
 // @f4 0x1412958a0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_NiNode {
-struct UnkObject {
+struct BSTScatterTableBase {
     int unk00;
-    int unk04;
-    int unk08;
+    int uiSize;
+    int uiFree;
 };
 
 // Difference between the two counters held by the object.
-int BSTScatterTableBase_QSizeImpl_NiNode(UnkObject* obj)
+int BSTScatterTableBase_QSizeImpl_NiNode(BSTScatterTableBase* obj)
 {
-    return obj->unk04 - obj->unk08;
+    return obj->uiSize - obj->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_NiNode
 
 // @f4 0x1412958b0  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BSTSetKeyValuePolicy {
-struct Record
+struct BSTScatterTableBase
 {
     unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
+    unsigned int uiSize;
+    unsigned int uiFree;
 };
-unsigned int BSTScatterTableBase_QSizeImpl_BSFixedString_BSTSetKeyValuePolicy(const Record* record)
+unsigned int BSTScatterTableBase_QSizeImpl_BSFixedString_BSTSetKeyValuePolicy(const BSTScatterTableBase* record)
 {
-    return record->unk04 - record->unk08;
+    return record->uiSize - record->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BSTSetKeyValuePolicy
 
@@ -8786,12 +8786,12 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ni
 // @f4 0x1412958e0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_NiPointer_NiAVObject_NiNode_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_NiPointer_NiAVObject_NiNode_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_NiPointer_NiAVObject_NiNode_QValue
 
@@ -8804,12 +8804,12 @@ void* BSTScatterTableEntry_QValue_Inventory3DManager(void* value)
 // @f4 0x141295900  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_NiAVObject_NiNode {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_NiAVObject_NiNode(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_NiAVObject_NiNode
 
@@ -8821,29 +8821,29 @@ void* BSTSetKeyValuePolicy_Inventory3DManager_Inventory3DManager_QValue(void* va
 
 // @f4 0x141295920  bscore/BSTArray.inl:328
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_RBegin {
-struct Object;
+struct BSTArray_LoadedInventoryModel;
 struct Arg1;
 
-struct Object
+struct BSTArray_LoadedInventoryModel
 {
-	unsigned __int64 u0;
+	unsigned __int64 pBuffer;
 	char pad08[0x8];
-	unsigned int u10;
+	unsigned int iSize;
 };
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pCurrent;
 };
 
-Arg1* BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_RBegin(Object* apThis, Arg1* apArg1)
+Arg1* BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_RBegin(BSTArray_LoadedInventoryModel* apThis, Arg1* apArg1)
 {
-	if (!apThis->u10)
+	if (!apThis->iSize)
 	{
-	apArg1->u0 = 0;
+	apArg1->pCurrent = 0;
 	return apArg1;
 	}
-	apArg1->u0 = (((unsigned __int64)(apThis->u10 - 1) * 5) << 5) + apThis->u0;
+	apArg1->pCurrent = (((unsigned __int64)(apThis->iSize - 1) * 5) << 5) + apThis->pBuffer;
 	return apArg1;
 }
 }   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_RBegin
@@ -8862,10 +8862,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_Inventory3DManager
+struct BSTScatterTableEntry
 {
-    unsigned __int64 key;
-    Entry_BSTScatterTableBase_Rehash_Inventory3DManager* next;
+    unsigned __int64 Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_Inventory3DManager
@@ -8876,20 +8876,20 @@ struct Table_BSTScatterTableBase_Rehash_Inventory3DManager
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_Inventory3DManager* entries;
+    BSTScatterTableEntry* entries;
 };
 
-void BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_Inventory3DManager* table, Entry_BSTScatterTableBase_Rehash_Inventory3DManager* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_Inventory3DManager* source);
+void BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_Inventory3DManager* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
 
 void BSTScatterTableBase_Rehash_Inventory3DManager(Table_BSTScatterTableBase_Rehash_Inventory3DManager* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_Inventory3DManager* poldTable = table->entries;
+    BSTScatterTableEntry* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_Inventory3DManager* entries = (Entry_BSTScatterTableBase_Rehash_Inventory3DManager*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_Inventory3DManager), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -8899,21 +8899,21 @@ void BSTScatterTableBase_Rehash_Inventory3DManager(Table_BSTScatterTableBase_Reh
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_Inventory3DManager* pentry = poldTable;
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->Item, 0);
                 BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -8928,62 +8928,62 @@ void BSTScatterTableBase_Rehash_Inventory3DManager(Table_BSTScatterTableBase_Reh
 // @f4 0x141295a60  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_NiAVObject_NiNode {
 // Element of the hashed array (0x18 bytes).
-struct Node {
-    void* key;
-    void* f08;
-    void* f10;
+struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr {
+    void* Key;
+    void* Value;
+    void* pNext;
 };
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTScatterTableBase {
 public:
     uint32_t unk00;         // +0x00
-    uint32_t f04;           // +0x04 count
-    uint32_t f08;           // +0x08
-    uint32_t f0c;           // +0x0c
+    uint32_t uiSize;           // +0x04 count
+    uint32_t uiFree;           // +0x08
+    uint32_t uiLastFree;           // +0x0c
     uint32_t unk10;         // +0x10
     uint32_t unk14;         // +0x14
-    void* f18;              // +0x18 allocator context
-    Node* f20;     // +0x20 data
+    void* pThreadScrapHeap;              // +0x18 allocator context
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* pTable;     // +0x20 data
 
     void BSTScatterTableBase_Rehash_NiAVObject_NiNode();
 };
 
 extern void* ScrapHeap_Allocate(void*, uint64_t, int);
 extern void BSCRC32_GenerateCRC_uint64(int*, void*, int);
-extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(Cls*, Node*, int, Node*);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(BSTScatterTableBase*, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*, int, BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*);
 extern void ScrapHeap_Deallocate(void*, void*);
 
-void Cls::BSTScatterTableBase_Rehash_NiAVObject_NiNode()
+void BSTScatterTableBase::BSTScatterTableBase_Rehash_NiAVObject_NiNode()
 {
-    uint32_t count = f04;
-    Node* old = f20;
+    uint32_t count = uiSize;
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* old = pTable;
     uint32_t cap = count ? count * 2 : 8;
-    Node* data = (Node*)ScrapHeap_Allocate(f18, (uint64_t)cap * sizeof(Node), 16);
-    f04 = cap;
-    f08 = cap;
-    f20 = data;
-    f0c = cap;
+    BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* data = (BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr), 16);
+    uiSize = cap;
+    uiFree = cap;
+    pTable = data;
+    uiLastFree = cap;
     if (data) {
-        Node* q = data;
+        BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* q = data;
         for (uint32_t i = cap; i != 0; --i) {
-            q->f10 = 0;
+            q->pNext = 0;
             ++q;
         }
     }
     if (old) {
-        Node* p = old;
+        BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr* p = old;
         uint32_t i = count;
         while (i != 0) {
             --i;
-            if (p->f10) {
+            if (p->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(this, f20, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(this, pTable, h, p);
             }
             ++p;
         }
-        ScrapHeap_Deallocate(f18, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, old);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiAVObject_NiNode
@@ -9128,66 +9128,66 @@ bool BSTScatterTableBase_RemoveImpl_BSFixedString_BSTSetKeyValuePolicy(HashMap* 
 
 // @f4 0x141295d50  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct SetEntry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    SetEntry* next;
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
-struct SetTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
+inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry* entries)
 {
-    SetEntry* result = 0;
-    if (table->freeCount) {
+    BSTScatterTableEntry* result = 0;
+    if (table->uiFree) {
         do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
+            BSTScatterTableEntry* entry = &entries[table->uiLastFree];
+            if (!entry->pNext) {
                 result = entry;
             }
         } while (!result);
-        --table->freeCount;
+        --table->uiFree;
     }
     return result;
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
+    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
+        phead->pNext = table->pTerminator;
+        --table->uiFree;
         return true;
     }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Item, 0);
+    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
+        freeEntry->pNext = phead->pNext;
+        phead->pNext = freeEntry;
     } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
+        while (pcoll->pNext != phead) {
+            pcoll = pcoll->pNext;
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
+        pcoll->pNext = freeEntry;
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
+        phead->pNext = table->pTerminator;
     }
     return true;
     }
@@ -9197,34 +9197,34 @@ bool BSTScatterTableKernel_SetAt_Inventory3DManager_BSTSetKeyValuePolicy_BSTScat
 
 // @f4 0x141295ef0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inventory3DManager_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiAVObject_NiNode(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -9236,7 +9236,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiAVObject_Inve
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -9287,9 +9287,9 @@ struct Entry
     char bytes[0xA0];
 };
 
-struct EntryArray
+struct BSTArray_LoadedInventoryModel
 {
-    Entry* entries;
+    Entry* pBuffer;
 
     void BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Swap(uint32_t first, uint32_t second);
 };
@@ -9297,10 +9297,10 @@ struct EntryArray
 void BSTArrayInternal_SwapElements(void* first, void* second, void* scratch, uint32_t size);
 
 // Swaps two entries through a stack buffer.
-void EntryArray::BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Swap(uint32_t aiIndex1, uint32_t aiIndex2)
+void BSTArray_LoadedInventoryModel::BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Swap(uint32_t aiIndex1, uint32_t aiIndex2)
 {
     Entry scratch;
-    BSTArrayInternal_SwapElements(&entries[aiIndex1], &entries[aiIndex2], &scratch, sizeof(Entry));
+    BSTArrayInternal_SwapElements(&pBuffer[aiIndex1], &pBuffer[aiIndex2], &scratch, sizeof(Entry));
 }
 }   // namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_Swap
 

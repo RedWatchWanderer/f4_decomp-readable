@@ -173,14 +173,14 @@ public:
     }
 };
 
-struct RefPtr {
-    hkReferencedObject* pPtr;
+struct hkRefPtr_hkReferencedObject {
+    hkReferencedObject* m_pntr;
 
     void Release() {
-        if (pPtr) {
-            pPtr->RemoveReference();
+        if (m_pntr) {
+            m_pntr->RemoveReference();
         }
-        pPtr = 0;
+        m_pntr = 0;
     }
 };
 
@@ -188,13 +188,13 @@ class hkLocalFrame;
 class hkbCharacter;
 class hkbHandle : public hkReferencedObject {
 public:
-    hkLocalFrame* pFrame;
-    RefPtr spRigidBody;
-    hkbCharacter* pCharacter;
+    hkLocalFrame* m_frame;
+    hkRefPtr_hkReferencedObject m_rigidBody;
+    hkbCharacter* m_character;
     uint8_t ucPad28[0x10];
 
     void DestroyHandle() {
-        spRigidBody.Release();
+        m_rigidBody.Release();
         this->hkBaseObject::~hkBaseObject();
     }
 };

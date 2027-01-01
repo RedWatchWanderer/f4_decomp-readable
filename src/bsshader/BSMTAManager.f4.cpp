@@ -126,9 +126,9 @@ struct BSMTAManager
 struct JobData
 {
     char pad00[0x10];
-    uint32_t uiSizeA;           // 0x10  RegisterBatchRendererPassA size
+    uint32_t RegisterBatchRendererPassA_iSize;           // 0x10  RegisterBatchRendererPassA size
     char pad14[0x14];
-    uint32_t uiSizeB;           // 0x28  RegisterGeometryGroupPassA size
+    uint32_t RegisterGeometryGroupPassA_iSize;           // 0x28  RegisterGeometryGroupPassA size
 };
 
 struct RegisterObjectTask
@@ -136,11 +136,11 @@ struct RegisterObjectTask
     void Execute();
 
     char pad00[0x20];
-    JobData* pJobData;          // 0x20
-    uint32_t uiStartA;          // 0x28
-    uint32_t uiCountA;          // 0x2c
-    uint32_t uiStartB;          // 0x30
-    uint32_t uiCountB;          // 0x34
+    JobData* pOwner;          // 0x20
+    uint32_t RegisterBatchRendererPassIndex;          // 0x28
+    uint32_t RegisterBatchRendererPassCount;          // 0x2c
+    uint32_t RegisterGeometryGroupPassIndex;          // 0x30
+    uint32_t RegisterGeometryGroupPassCount;          // 0x34
 };
 
 static void RegisterObjects(JobData& arJobData);
@@ -158,12 +158,12 @@ void BSMTAManager::RegisterObjects(BSMTAManager::JobData& arJobData)
     while (idx < BSMTAManager_RegisterObjectTasksA_iSize)
     {
         RegisterObjectTask& rtask = BSMTAManager_RegisterObjectTasksA[idx];
-        rtask.pJobData = &arJobData;
-        rtask.uiStartA = arJobData.uiSizeA;
-        rtask.uiStartB = arJobData.uiSizeB;
+        rtask.pOwner = &arJobData;
+        rtask.RegisterBatchRendererPassIndex = arJobData.RegisterBatchRendererPassA_iSize;
+        rtask.RegisterGeometryGroupPassIndex = arJobData.RegisterGeometryGroupPassA_iSize;
         rtask.Execute();
-        rtask.uiCountA = arJobData.uiSizeA - rtask.uiStartA;
-        rtask.uiCountB = arJobData.uiSizeB - rtask.uiStartB;
+        rtask.RegisterBatchRendererPassCount = arJobData.RegisterBatchRendererPassA_iSize - rtask.RegisterBatchRendererPassIndex;
+        rtask.RegisterGeometryGroupPassCount = arJobData.RegisterGeometryGroupPassA_iSize - rtask.RegisterGeometryGroupPassIndex;
         idx = _InterlockedExchangeAdd(&BSMTAManager_RegisterObjectIndex, 1);
     }
 }

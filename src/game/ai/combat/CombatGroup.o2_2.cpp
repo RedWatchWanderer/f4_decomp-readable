@@ -36,24 +36,24 @@ public:
 extern "C" { extern float fCombatClusterHeadingLookAtTargetWeight_uValue_str; }
 
 struct Ctx {
-    NiPoint3* m_accum;     // +0x00
-    NiPoint3* m_hevec;     // +0x08
-    void*     m_arr;       // +0x10
-    float*    m_floatOut;  // +0x18
+    NiPoint3* clusterHeadingVector;     // +0x00
+    NiPoint3* actorHeadingVector;     // +0x08
+    void*     locationArray;       // +0x10
+    float*    ftotalWeight;  // +0x18
 };
 
 int lambda(Ctx* ctx, const Actor* arMember) {
     float fweight = arMember->HasLookAtTarget() ? fCombatClusterHeadingLookAtTargetWeight_uValue_str : 1.0f;
     float heading = arMember->GetAimHeading();
-    NiPoint3& hp = CombatUtilities::CalculateHeadingVector(heading, *ctx->m_hevec);
+    NiPoint3& hp = CombatUtilities::CalculateHeadingVector(heading, *ctx->actorHeadingVector);
     NiPoint3 scaled;
     scaled.x = fweight * hp.x;
     scaled.y = fweight * hp.y;
     scaled.z = fweight * hp.z;
-    NiPoint3* acc = ctx->m_accum;
+    NiPoint3* acc = ctx->clusterHeadingVector;
     acc->x += scaled.x; acc->y += scaled.y; acc->z += scaled.z;
     __m128 aimv = _mm_load_ps((const float*)&arMember->m_aimPoint);
-    ((BSTArray<NiPoint3, BSScrapArrayAllocator>*)ctx->m_arr)->Add(*(NiPoint3A*)&aimv);
-    *ctx->m_floatOut += fweight;
+    ((BSTArray<NiPoint3, BSScrapArrayAllocator>*)ctx->locationArray)->Add(*(NiPoint3A*)&aimv);
+    *ctx->ftotalWeight += fweight;
     return BSContainer::Continue;
 }

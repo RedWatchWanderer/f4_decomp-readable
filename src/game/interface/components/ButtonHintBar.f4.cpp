@@ -27,7 +27,7 @@ class BSFixedStringCS
 public:
     BSFixedStringCS(const char* s) throw();
     ~BSFixedStringCS() throw();
-    void* pNode;
+    void* pData;
 };
 
 class BSGFxObject

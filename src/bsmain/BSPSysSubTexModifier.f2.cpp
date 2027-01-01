@@ -17,13 +17,13 @@ public:
     void* unk18;
     NiParticleSystem* m_pkTarget;
     void* unk28;
-    float startFrame;  // 30
-    float startFrameFudge;  // 34
-    float endFrame;  // 38
-    float loopStartFrame;  // 3C
-    float loopStartFrameFudge;  // 40
-    float frameCount;  // 44
-    float frameCountFudge;  // 48
+    float fStartFrame;  // 30
+    float fStartFrameFudge;  // 34
+    float fEndFrame;  // 38
+    float fLoopStartFrame;  // 3C
+    float fLoopStartFrameFudge;  // 40
+    float fFrameCount;  // 44
+    float fFrameCountFudge;  // 48
 };
 
 bool NiPSysModifier_IsEqual(BSPSysSubTexModifier* modifier, BSPSysSubTexModifier* other);  // NiPSysModifier::IsEqual
@@ -35,13 +35,13 @@ bool IsEqual(BSPSysSubTexModifier* modifier, BSPSysSubTexModifier* pkObject)
     if (!NiPSysModifier_IsEqual(modifier, pkObject)) {
         return false;
     }
-    if (pkObject->startFrame != modifier->startFrame ||
-        pkObject->startFrameFudge != modifier->startFrameFudge ||
-        pkObject->endFrame != modifier->endFrame ||
-        pkObject->loopStartFrame != modifier->loopStartFrame ||
-        pkObject->loopStartFrameFudge != modifier->loopStartFrameFudge ||
-        pkObject->frameCount != modifier->frameCount ||
-        pkObject->frameCountFudge != modifier->frameCountFudge) {
+    if (pkObject->fStartFrame != modifier->fStartFrame ||
+        pkObject->fStartFrameFudge != modifier->fStartFrameFudge ||
+        pkObject->fEndFrame != modifier->fEndFrame ||
+        pkObject->fLoopStartFrame != modifier->fLoopStartFrame ||
+        pkObject->fLoopStartFrameFudge != modifier->fLoopStartFrameFudge ||
+        pkObject->fFrameCount != modifier->fFrameCount ||
+        pkObject->fFrameCountFudge != modifier->fFrameCountFudge) {
         return false;
     }
     return true;

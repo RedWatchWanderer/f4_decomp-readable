@@ -68,7 +68,7 @@ namespace ns_ActorEquipManager_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -80,11 +80,11 @@ bool ActorEquipManager_lambda_4b841932_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -145,9 +145,9 @@ void ObjectEquipParams::SaveGame(Writer* apSaveGameBuffer)
 
 // @f4 0x140e1bb80  game/ai/ActorEquipManager.cpp:77
 namespace ns_ObjectEquipParams_LoadGame {
-TESForm* TESForm_GetFormByNumericID(unsigned);struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};struct ObjectEquipParams{unsigned f0,f4;BGSEquipSlot* p8;BGSEquipSlot* p10;unsigned char f18,f19,f1a,f1b,f1c,f1d;void ObjectEquipParams_LoadGame(BGSLoadFormBuffer*);};
+TESForm* TESForm_GetFormByNumericID(unsigned);struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};struct ObjectEquipParams{unsigned uiStackID,uiNumber;BGSEquipSlot* pEquipSlot;BGSEquipSlot* pSlotBeingReplaced;unsigned char bQueueEquip,bForceEquip,bPlayEquipSounds,bApplyNow,bLocked,bExtraWasDeleted;void ObjectEquipParams_LoadGame(BGSLoadFormBuffer*);};
 BGSEquipSlot* ReadSlot(BGSLoadFormBuffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSEquipSlot*>(TESForm_GetFormByNumericID(id));}
-void ObjectEquipParams::ObjectEquipParams_LoadGame(BGSLoadFormBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);p8=ReadSlot(apLoadGameBuffer);p10=ReadSlot(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f18,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f19,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1a,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1b,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1d,1,1);}
+void ObjectEquipParams::ObjectEquipParams_LoadGame(BGSLoadFormBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&uiNumber,4,4);pEquipSlot=ReadSlot(apLoadGameBuffer);pSlotBeingReplaced=ReadSlot(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bQueueEquip,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bForceEquip,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bPlayEquipSounds,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bApplyNow,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bExtraWasDeleted,1,1);}
 }   // namespace ns_ObjectEquipParams_LoadGame
 
 // @f4 0x140e1bf80  game/ai/ActorEquipManager.cpp:264
@@ -158,11 +158,11 @@ class TBO_InstanceData
 {
 public:
     virtual void DeleteThis(unsigned int flags);
-    volatile long refCount;
+    volatile long uiRefCount;
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&refCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             DeleteThis(1);
     }
 };
@@ -299,7 +299,7 @@ extern "C" void ActorEquipManager_UnequipItems(void* self, void* apActor, void* 
 // @f4 0x140e1cbc0  game/ai/ActorEquipManager.cpp:588
 namespace ns_ActorEquipManager_ToggleEquipSpell {
 struct Actor;
-struct Localm18;
+struct BGSObjectInstance;
 class TBO_InstanceData;
 
 struct Actor
@@ -308,10 +308,10 @@ struct Actor
 	unsigned __int64 a3e8[1];
 };
 
-struct Localm18
+struct BGSObjectInstance
 {
 	char pad00[0x8];
-	TBO_InstanceData* p8;
+	TBO_InstanceData* spInstanceData;
 };
 
 class TBO_InstanceData
@@ -319,7 +319,7 @@ class TBO_InstanceData
 
 public:
 	virtual void V0(unsigned int);
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 void BGSObjectInstance_ctor_TESForm(void*, unsigned __int64, unsigned int);
@@ -331,17 +331,17 @@ void ActorEquipManager_UnequipSpell_BGSEquipSlot(unsigned __int64, Actor*, unsig
 
 void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Actor* apActor, unsigned __int64 apSpell, unsigned __int64 apSlot)
 {
-	Localm18 kLocalm18;
+	BGSObjectInstance kLocalm18;
 	unsigned __int64 v1;
 	v1 = apSlot;
 	if (!apSlot)
 	{
 	BGSObjectInstance_ctor_TESForm(&kLocalm18, apSpell, 0);
 	unsigned __int64 desiredEquipSlot = ActorEquipManager_GetDesiredEquipSlot(auiArg0, apActor, &kLocalm18);
-	TBO_InstanceData* v0 = kLocalm18.p8;
+	TBO_InstanceData* v0 = kLocalm18.spInstanceData;
 	if (v0)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&v0->uiRefCount))
 	{
 	v0->V0(1);
 	}
@@ -528,7 +528,7 @@ public:
   class InstanceData {
   public:
     char data[0x137];
-    signed char type;
+    signed char eType;
   };
 };
 
@@ -542,17 +542,17 @@ public:
   class Stack {
   public:
     void *vtable;
-    long refCount;
-    Stack *nextStack;
-    ExtraDataList *extra;
-    unsigned count;
-    unsigned short flags;
-    bool IsEquipped() const { return (flags >> 3) & 1; }
+    long uiRefCount;
+    Stack *spNextStack;
+    ExtraDataList *spExtra;
+    unsigned uiCount;
+    unsigned short usFlags;
+    bool IsEquipped() const { return (usFlags >> 3) & 1; }
     bool HasKeyword(const BGSKeyword *apKeyword,
                     const BGSKeywordForm *apBaseKeywords) const throw();
   };
-  TESBoundObject *object;
-  Stack *stackData;
+  TESBoundObject *pObject;
+  Stack *spStackData;
   const Stack *GetStackAt(unsigned auiIndex) const throw();
 };
 
@@ -566,7 +566,7 @@ class InventoryInterface {
 public:
   class Handle {
   public:
-    unsigned id;
+    unsigned uiID;
   };
 };
 
@@ -608,21 +608,21 @@ ActorEquipManager::CanEquip(Actor &arActor,
                             const InventoryInterface::Handle &arhItem,
                             unsigned auiStackID) {
   CanEquipResult result = kOK;
-  const BGSInventoryItem *item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.id);
+  const BGSInventoryItem *item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.uiID);
   if (item) {
     const BGSInventoryItem::Stack *pstack = item->GetStackAt(auiStackID);
-    if (pstack && item->object && item->object->GetFormType() != AMMO_ID) {
-      BGSKeywordForm *pbaseKeywords = BGSKeywordForm::GetFormAsKeywordForm(item->object);
+    if (pstack && item->pObject && item->pObject->GetFormType() != AMMO_ID) {
+      BGSKeywordForm *pbaseKeywords = BGSKeywordForm::GetFormAsKeywordForm(item->pObject);
       bool inPowerArmor = PowerArmor::QActorInPowerArmor(arActor);
       if (pstack->IsEquipped())
         result = kEquipped;
-      else if (ExtraDataList_IsBroken(pstack->extra))
+      else if (ExtraDataList_IsBroken(pstack->spExtra))
         result = kBroken;
       else if (&arActor == TESObjectREFR_pPlayerRefr &&
                pstack->HasKeyword(PlayerCannotEquipKeyword_pForm, pbaseKeywords))
         result = kKeyword;
-      TESBoundObject *object = item->object;
-      switch (item->object->GetFormType()) {
+      TESBoundObject *object = item->pObject;
+      switch (item->pObject->GetFormType()) {
       case ARMO_ID: {
         TESObjectARMO *armor = FormCast<TESObjectARMO>(object);
         bool bitemIsPowerArmorArmor = pstack->HasKeyword(PowerArmor_GetArmorKeyword(), pbaseKeywords);
@@ -649,7 +649,7 @@ ActorEquipManager::CanEquip(Actor &arActor,
         const TESObjectWEAP::InstanceData *pweapdata =
             reinterpret_cast<const TESObjectWEAP::InstanceData *>(
                 weapon->GetBaseInstanceData());
-        if (inPowerArmor && pweapdata && (pweapdata->type == -1 || pweapdata->type == 0))
+        if (inPowerArmor && pweapdata && (pweapdata->eType == -1 || pweapdata->eType == 0))
           result = kPowerArmorBlocked;
         break;
       }
@@ -680,7 +680,7 @@ enum ENUM_FORM_ID { SPEL = 0x19, SCRL = 0x1a, ARMO = 0x1d, WEAP = 0x2b };
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData() throw();
-    long refCount;
+    long uiRefCount;
 };
 
 class TESFileArray;
@@ -789,13 +789,13 @@ public:
     virtual void Unk64() throw();
     virtual void Unk65() throw();
     virtual void Unk66() throw();
-    ENUM_FORM_ID GetFormType() const throw() { return static_cast<ENUM_FORM_ID>(formType); }
+    ENUM_FORM_ID GetFormType() const throw() { return static_cast<ENUM_FORM_ID>(cFormType); }
 
-    TESFileArray* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 class MagicItem : public TESForm {
@@ -810,7 +810,7 @@ public:
     struct ParentArray : public BSTArrayHeapAllocator, public BSTArrayBase {
         BGSEquipSlot *operator[](unsigned int auiIndex) const throw() { return static_cast<BGSEquipSlot **>(data)[auiIndex]; }
     };
-    ParentArray ParentSlotsA;
+    ParentArray ParentSlotA;
     unsigned int uiFlags;
 };
 
@@ -843,7 +843,7 @@ public:
     BGSObjectInstance(const BGSObjectInstance &) throw();
     ~BGSObjectInstance() throw() {
         TBO_InstanceData *pdata = spInstanceData;
-        if (pdata && _InterlockedDecrement(&pdata->refCount) == 0)
+        if (pdata && _InterlockedDecrement(&pdata->uiRefCount) == 0)
             delete pdata;
     }
 };
@@ -862,7 +862,7 @@ extern BIPED_OBJECT TESObjectREFR_GetShieldObject(TESObjectREFR *self) throw();
 class Actor : public TESObjectREFR {
 public:
     const BGSEquipSlot *GetMagicEquipSlot(MagicSystem::CastingSource aeSource) const throw();
-    AIProcess *currentProcess;
+    AIProcess *pCurrentProcess;
 };
 
 class ActorEquipManager {
@@ -892,17 +892,17 @@ const BGSEquipSlot *ActorEquipManager::GetDesiredEquipSlot(Actor *apEquipper, co
         }
     case SCRL:
         pSlot = BGSEquipType::GetEquipSlotForForm(arItem.pObject, 0);
-        if (pSlot->ParentSlotsA.size > 1 && !(pSlot->uiFlags & 1)) {
+        if (pSlot->ParentSlotA.size > 1 && !(pSlot->uiFlags & 1)) {
             const BGSEquipSlot *pEquipSlot = pSlot;
             bool bEmpty = false;
-            for (int i = pEquipSlot->ParentSlotsA.size - 1; i >= 0; --i) {
-                pSlot = pEquipSlot->ParentSlotsA[i];
-                bEmpty = !apEquipper->currentProcess->GetEquippedItem(pSlot).pObject;
+            for (int i = pEquipSlot->ParentSlotA.size - 1; i >= 0; --i) {
+                pSlot = pEquipSlot->ParentSlotA[i];
+                bEmpty = !apEquipper->pCurrentProcess->GetEquippedItem(pSlot).pObject;
                 if (bEmpty)
                     break;
             }
             if (!bEmpty || pSlot == pEquipSlot)
-                pSlot = pEquipSlot->ParentSlotsA[pEquipSlot->ParentSlotsA.size - 1];
+                pSlot = pEquipSlot->ParentSlotA[pEquipSlot->ParentSlotA.size - 1];
         }
         break;
     }
@@ -1019,7 +1019,7 @@ public:
     uint8_t  unk000[0x1a8];
     uint32_t eLoweringReason;              // +0x1a8
     uint8_t  unk1ac[0x4];
-    TESForm* pItemToUse;          // +0x1b0
+    TESForm* pItemAnimOnClose;          // +0x1b0
     uint8_t  unk1b8[0xe];
     bool     bPipboyOpening;              // +0x1c6
     bool     bPipboyClosing;              // +0x1c7
@@ -1067,7 +1067,7 @@ bool ActorEquipManager::UseObject(Actor* apActor, const BGSObjectInstanceT<TESBo
             if (apActor == TESObjectREFR_pPlayerRefr &&
                 (BSTSingletonSDMBase_pinstanceS_PipboyManager->QPipboyActive() || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyOpening || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyClosing || BSTSingletonSDMBase_pinstanceS_PipboyManager->eLoweringReason != 0))
             {
-                BSTSingletonSDMBase_pinstanceS_PipboyManager->pItemToUse = arObject.pObject;
+                BSTSingletonSDMBase_pinstanceS_PipboyManager->pItemAnimOnClose = arObject.pObject;
                 bUsed = StimpakObject_pForm != arObject.pObject;
             }
             else
@@ -1240,17 +1240,17 @@ uint64_t ActorEquipManager_lambda_cc268e97_operator_call(lambda_cc268e97* self,B
 // @f4 0x140e1d480  game/ai/ActorEquipManager.cpp:387
 namespace ns_ActorEquipManager_lambda_bcb6ee27_operator_call {
 struct ActorEquipManager_lambda_bcb6ee27_operator_call_A;
-struct ActorEquipManager_lambda_bcb6ee27_operator_call_Item
+struct EquippedItem
 {
     uint8_t unk00[0x10];
-    void*   value; // 0x10
+    void*   pEquipSlot; // 0x10
 };
-bool TESObjectREFR_CanUnequipObject(ActorEquipManager_lambda_bcb6ee27_operator_call_A* a, ActorEquipManager_lambda_bcb6ee27_operator_call_Item* item, void* value);
+bool TESObjectREFR_CanUnequipObject(ActorEquipManager_lambda_bcb6ee27_operator_call_A* a, EquippedItem* item, void* value);
 
 // Reasoned: predicate; whether the item (with its value at 0x10) matches.
-int32_t ActorEquipManager_lambda_bcb6ee27_operator_call(ActorEquipManager_lambda_bcb6ee27_operator_call_A*** a, ActorEquipManager_lambda_bcb6ee27_operator_call_Item* arEquippedItem)
+int32_t ActorEquipManager_lambda_bcb6ee27_operator_call(ActorEquipManager_lambda_bcb6ee27_operator_call_A*** a, EquippedItem* arEquippedItem)
 {
-    return TESObjectREFR_CanUnequipObject(**a, arEquippedItem, arEquippedItem->value) != 0;
+    return TESObjectREFR_CanUnequipObject(**a, arEquippedItem, arEquippedItem->pEquipSlot) != 0;
 }
 }   // namespace ns_ActorEquipManager_lambda_bcb6ee27_operator_call
 
@@ -1262,26 +1262,26 @@ namespace ns_ActorEquipManager_lambda_3a54c598_operator_call {
 struct TESForm
 {
     uint8_t pad00[0x1a];
-    uint8_t formType;  // 0x1a
+    uint8_t cFormType;  // 0x1a
 };
 
 struct BGSObjectInstance
 {
-    TESForm* object;  // 0x00
-    TBO_InstanceData* instanceData;         // 0x08
+    TESForm* pObject;  // 0x00
+    TBO_InstanceData* spInstanceData;         // 0x08
 };
 
 struct EquippedItem
 {
-    BGSObjectInstance item;  // 0x00
-    const BGSEquipSlot* equipSlot;             // 0x10
+    BGSObjectInstance Item;  // 0x00
+    const BGSEquipSlot* pEquipSlot;             // 0x10
 };
 
 struct Closure
 {
-    void* equipManager;   // 0x00
-    void** actor;         // 0x08
-    bool* queueUnequip;   // 0x10
+    void* __this;   // 0x00
+    void** apActor;         // 0x08
+    bool* abQueueEquip;   // 0x10
 };
 
 enum ForEachResult
@@ -1297,14 +1297,14 @@ extern bool ActorEquipManager_UnequipObject(void* equipManager, void* actor, con
 
 ForEachResult ActorEquipManager_lambda_3a54c598_operator_call(const Closure* closure, const EquippedItem& arEquippedItem)
 {
-    bool queueUnequip = *closure->queueUnequip;
-    void* actor = *closure->actor;
-    void* equipManager = closure->equipManager;
+    bool queueUnequip = *closure->abQueueEquip;
+    void* actor = *closure->apActor;
+    void* equipManager = closure->__this;
     if (actor) {
-        if (arEquippedItem.item.object->formType == 0x19) {
-            ActorEquipManager_UnequipSpell_BGSEquipSlot(equipManager, actor, arEquippedItem.item.object, arEquippedItem.equipSlot);
+        if (arEquippedItem.Item.pObject->cFormType == 0x19) {
+            ActorEquipManager_UnequipSpell_BGSEquipSlot(equipManager, actor, arEquippedItem.Item.pObject, arEquippedItem.pEquipSlot);
         } else {
-            ActorEquipManager_UnequipObject(equipManager, actor, arEquippedItem.item, 0xffffffff, arEquippedItem.equipSlot, 0xffffffff, queueUnequip, true, false, false, 0);
+            ActorEquipManager_UnequipObject(equipManager, actor, arEquippedItem.Item, 0xffffffff, arEquippedItem.pEquipSlot, 0xffffffff, queueUnequip, true, false, false, 0);
         }
     }
     return kContinue;
@@ -1316,8 +1316,8 @@ namespace ns_ActorEquipManager_lambda_33b29fcc_operator_call {
 // The object holding the pointer-to-pointer and the counter pointer.  src: reasoned name
 struct Object
 {
-    void** field0;   // +0x00
-    int*   field8;   // +0x08
+    void** spdesiredStack;   // +0x00
+    int*   newStackID;   // +0x08
 };
 
 // Tests the argument against the stored pointer.  src: reasoned name
@@ -1326,10 +1326,10 @@ extern "C" bool BGSInventoryItem_Stack_operator_eq(void* arg2, void* p);
 // Returns the negated result and counts failures.  src: reasoned name
 int ActorEquipManager_lambda_33b29fcc_operator_call(Object* self, void* arStack)
 {
-    void* p = *self->field0;
+    void* p = *self->spdesiredStack;
     bool foundStack = BGSInventoryItem_Stack_operator_eq(arStack, p);
     if (!foundStack)
-        ++*self->field8;
+        ++*self->newStackID;
     return !foundStack;
 }
 }   // namespace ns_ActorEquipManager_lambda_33b29fcc_operator_call
@@ -1386,30 +1386,30 @@ unsigned int ActorEquipManager_lambda_919b325d_operator_call(Object* apThis)
 
 // @f4 0x140e1d6d0  game/ai/ActorEquipManager.cpp:1040
 namespace ns_ActorEquipManager_DoEquip {
-struct Arg3;
-struct Arg2;
+struct ObjectEquipParams;
+struct BGSObjectInstanceT_TESBoundObject;
 struct Type2_0;
 struct Local10;
 class TBO_InstanceData;
 
-struct Arg3
+struct ObjectEquipParams
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pEquipSlot;
 	char pad10[0x8];
-	unsigned char u18;
+	unsigned char bQueueEquip;
 };
 
-struct Arg2
+struct BGSObjectInstanceT_TESBoundObject
 {
-	Type2_0* p0;
-	TBO_InstanceData* p8;
+	Type2_0* pObject;
+	TBO_InstanceData* spInstanceData;
 };
 
 struct Type2_0
 {
 	char pad00[0x1a];
-	unsigned char u1a;
+	unsigned char cFormType;
 };
 
 struct Local10
@@ -1422,46 +1422,46 @@ class TBO_InstanceData
 
 public:
 	virtual ~TBO_InstanceData();
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
-void Actor_QueueEquipObject(unsigned __int64, Type2_0*, Arg3*);
-void Actor_EquipObject(unsigned __int64, Arg2*, Arg3*);
+void Actor_QueueEquipObject(unsigned __int64, Type2_0*, ObjectEquipParams*);
+void Actor_EquipObject(unsigned __int64, BGSObjectInstanceT_TESBoundObject*, ObjectEquipParams*);
 unsigned int Actor_GetMagicCastingSource_BGSEquipSlot(unsigned __int64, unsigned __int64);
 void Actor_SetSelectedSpell(unsigned __int64, unsigned int, Type2_0*);
 unsigned __int64 TESObjectREFR_GetHandle(unsigned __int64, void*);
 void SendUIMessage_SendInventoryUpdateMessage(unsigned __int64, Type2_0*);
 
-void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, Arg2* aObject, Arg3* arParams)
+void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, BGSObjectInstanceT_TESBoundObject* aObject, ObjectEquipParams* arParams)
 {
 	Local10 kLocal10;
 	if (auiArg1)
 	{
-	if (arParams->u18)
+	if (arParams->bQueueEquip)
 	{
-	Actor_QueueEquipObject(auiArg1, aObject->p0, arParams);
+	Actor_QueueEquipObject(auiArg1, aObject->pObject, arParams);
 	}
 	else
 	{
 	Actor_EquipObject(auiArg1, aObject, arParams);
 	}
-	if (aObject->p0->u1a == 0x1a)
+	if (aObject->pObject->cFormType == 0x1a)
 	{
-	unsigned __int64 v0 = arParams->u8;
+	unsigned __int64 v0 = arParams->pEquipSlot;
 	if (v0)
 	{
 	unsigned int bGSEquipSlot = Actor_GetMagicCastingSource_BGSEquipSlot(auiArg1, v0);
-	Actor_SetSelectedSpell(auiArg1, (unsigned int)bGSEquipSlot, aObject->p0);
+	Actor_SetSelectedSpell(auiArg1, (unsigned int)bGSEquipSlot, aObject->pObject);
 	}
 	}
-	Type2_0* v1 = aObject->p0;
+	Type2_0* v1 = aObject->pObject;
 	unsigned __int64 handle = TESObjectREFR_GetHandle(auiArg1, &kLocal10);
 	SendUIMessage_SendInventoryUpdateMessage(handle, v1);
 	}
-	TBO_InstanceData* v2 = aObject->p8;
+	TBO_InstanceData* v2 = aObject->spInstanceData;
 	if (v2)
 	{
-	if (!_InterlockedDecrement(&v2->u8))
+	if (!_InterlockedDecrement(&v2->uiRefCount))
 	{
 	delete v2;
 	}
@@ -1783,23 +1783,23 @@ struct Owner;
 bool Actor_IsCrippled(Owner* owner, void* package);
 bool ActorUtils_InCanUseForCombatFurniture(Owner* owner);
 
-struct PackageItem {
+struct BGSEquipSlot {
     uint8_t unk00[0x40];
-    void* package;
+    void* pConditionActorValue;
 };
 
 struct PackageCheckFunctor {
-    uint32_t ActorEquipManager_lambda_0dd7b510_operator_call(PackageItem* item);
+    uint32_t ActorEquipManager_lambda_0dd7b510_operator_call(BGSEquipSlot* item);
 
-    bool* result;
-    Owner** owner;
+    bool* bcrippled;
+    Owner** apEquipper;
 };
 
 // Records whether the item's package applies; stops on the first match.
-uint32_t PackageCheckFunctor::ActorEquipManager_lambda_0dd7b510_operator_call(PackageItem* apEquipSlot) {
-    void* package = apEquipSlot->package;
-    *result = package && Actor_IsCrippled(*owner, package) && !ActorUtils_InCanUseForCombatFurniture(*owner);
-    return *result == false;
+uint32_t PackageCheckFunctor::ActorEquipManager_lambda_0dd7b510_operator_call(BGSEquipSlot* apEquipSlot) {
+    void* package = apEquipSlot->pConditionActorValue;
+    *bcrippled = package && Actor_IsCrippled(*apEquipper, package) && !ActorUtils_InCanUseForCombatFurniture(*apEquipper);
+    return *bcrippled == false;
 }
 }   // namespace ns_ActorEquipManager_lambda_0dd7b510_operator_call
 
@@ -1815,28 +1815,28 @@ enum VisitResult
 };
 
 // Item visited by the functor; its parameter is at 0x10.
-struct VisitedItem
+struct EquippedItem
 {
     uint8_t pad00[0x10];
-    void* parameter;  // 0x10
+    void* pEquipSlot;  // 0x10
 };
 
-bool TESObjectREFR_CanUnequipObject(ConditionTarget* target, VisitedItem* item, void* parameter);
+bool TESObjectREFR_CanUnequipObject(ConditionTarget* target, EquippedItem* item, void* parameter);
 
 // Visitor that keeps checking items against a target while all checks pass.
 struct AllItemsPassFunctor
 {
-    bool* allPass;
-    ConditionTarget** target;  // 0x08
+    bool* ballowEquip;
+    ConditionTarget** apEquipper;  // 0x08
 
-    VisitResult ActorEquipManager_lambda_7324d07e_operator_call(VisitedItem* item);
+    VisitResult ActorEquipManager_lambda_7324d07e_operator_call(EquippedItem* item);
 };
 
 // Checks one item; keeps visiting while every item so far has passed.
-VisitResult AllItemsPassFunctor::ActorEquipManager_lambda_7324d07e_operator_call(VisitedItem* arEquippedItem)
+VisitResult AllItemsPassFunctor::ActorEquipManager_lambda_7324d07e_operator_call(EquippedItem* arEquippedItem)
 {
-    *allPass = *allPass && TESObjectREFR_CanUnequipObject(*target, arEquippedItem, arEquippedItem->parameter);
-    return *allPass ? kContinue : kStop;
+    *ballowEquip = *ballowEquip && TESObjectREFR_CanUnequipObject(*apEquipper, arEquippedItem, arEquippedItem->pEquipSlot);
+    return *ballowEquip ? kContinue : kStop;
 }
 }   // namespace ns_ActorEquipManager_lambda_7324d07e_operator_call
 
@@ -1869,19 +1869,19 @@ namespace ns_ActorEquipManager_lambda_49ed00ed_operator_call {
 // addr: 0x140e1e0e0
 // src: public symbols, PC_PDB_2019 0x140e1e0e0 (lambda call operator, param apContObj)
 
-struct Holder {
+struct BGSInventoryItem_Stack {
     uint8_t unk00[0x20];
-    uint32_t count;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* object;
-    Holder* holder;
+struct BGSInventoryItem {
+    void* pObject;
+    BGSInventoryItem_Stack* spStackData;
 };
 
-struct Source {
-    uint32_t value;
-    void* pointer;
+struct ContainerObject {
+    uint32_t i_count;
+    void* pObj;
 };
 
 struct Actor {
@@ -2006,16 +2006,16 @@ struct Actor {
 bool HasIndexedStackActivity(const void* apItem, unsigned int aiIndex);
 
 struct Captures {
-    void** ppObject;
-    Actor** ppDispatch;
-    bool* pFlag;
+    void** arObject;
+    Actor** apActor;
+    bool* abLocked;
 
-    uint32_t operator()(Target* apItem) const
+    uint32_t operator()(BGSInventoryItem* apItem) const
     {
         uint32_t uiResult = 1;
-        if (apItem->object == *ppObject && HasIndexedStackActivity(apItem, 0))
+        if (apItem->pObject == *arObject && HasIndexedStackActivity(apItem, 0))
         {
-            (*ppDispatch)->SetEquipStateLocked(*ppObject, *pFlag);
+            (*apActor)->SetEquipStateLocked(*arObject, *abLocked);
             uiResult = 0;
         }
         return uiResult;
@@ -2023,23 +2023,23 @@ struct Captures {
 };
 
 struct Lambda {
-    Target* pTarget;
-    Captures* pCaptures;
+    BGSInventoryItem* ritem;
+    Captures* arFunctor;
 
-    uint32_t ActorEquipManager_lambda_49ed00ed_operator_call(Source* apContObj) const;
+    uint32_t ActorEquipManager_lambda_49ed00ed_operator_call(ContainerObject* apContObj) const;
 };
 
-uint32_t Lambda::ActorEquipManager_lambda_49ed00ed_operator_call(Source* apContObj) const
+uint32_t Lambda::ActorEquipManager_lambda_49ed00ed_operator_call(ContainerObject* apContObj) const
 {
     uint32_t uiResult = 1;
     if (apContObj)
     {
-        Target* pItem = pTarget;
-        uint32_t uiCount = apContObj->value;
-        pItem->object = apContObj->pointer;
-        if (pItem->holder)
-            pItem->holder->count = uiCount < 1 ? 1 : uiCount;
-        uiResult = (*pCaptures)(pTarget);
+        BGSInventoryItem* pItem = ritem;
+        uint32_t uiCount = apContObj->i_count;
+        pItem->pObject = apContObj->pObj;
+        if (pItem->spStackData)
+            pItem->spStackData->uiCount = uiCount < 1 ? 1 : uiCount;
+        uiResult = (*arFunctor)(ritem);
     }
     return uiResult;
 }
@@ -2051,23 +2051,23 @@ struct Owner;
 bool Actor_IsCrippled(Owner* owner, void* package);
 bool ActorUtils_InCanUseForCombatFurniture(Owner* owner);
 
-struct PackageItem {
+struct BGSEquipSlot {
     uint8_t unk00[0x40];
-    void* package;
+    void* pConditionActorValue;
 };
 
 struct PackageCheckFunctor {
-    uint32_t ActorEquipManager_lambda_5a997000_operator_call(PackageItem* item);
+    uint32_t ActorEquipManager_lambda_5a997000_operator_call(BGSEquipSlot* item);
 
-    bool* result;
-    Owner** owner;
+    bool* bcrippled;
+    Owner** apEquipper;
 };
 
 // Records whether the item's package applies; stops on the first match.
-uint32_t PackageCheckFunctor::ActorEquipManager_lambda_5a997000_operator_call(PackageItem* apEquipSlot) {
-    void* package = apEquipSlot->package;
-    *result = package && Actor_IsCrippled(*owner, package) && !ActorUtils_InCanUseForCombatFurniture(*owner);
-    return *result == false;
+uint32_t PackageCheckFunctor::ActorEquipManager_lambda_5a997000_operator_call(BGSEquipSlot* apEquipSlot) {
+    void* package = apEquipSlot->pConditionActorValue;
+    *bcrippled = package && Actor_IsCrippled(*apEquipper, package) && !ActorUtils_InCanUseForCombatFurniture(*apEquipper);
+    return *bcrippled == false;
 }
 }   // namespace ns_ActorEquipManager_lambda_5a997000_operator_call
 
@@ -2078,25 +2078,25 @@ struct Target
     void* data;
 };
 
-struct Event
+struct EquippedItem
 {
     char pad00[0x10];
-    void* key;          // 0x10
+    void* pEquipSlot;          // 0x10
 };
 
-bool TESObjectREFR_CanUnequipObject(Target* target, Event* event, void* key);
+bool TESObjectREFR_CanUnequipObject(Target* target, EquippedItem* event, void* key);
 
 // Lambda closure: captures an accumulated flag and the target by reference.
 struct Closure
 {
-    bool* ok;
-    Target** target;
-    int ActorEquipManager_lambda_910ab8cb_operator_call(Event* event);
+    bool* ballowEquip;
+    Target** apEquipper;
+    int ActorEquipManager_lambda_910ab8cb_operator_call(EquippedItem* event);
 };
-int Closure::ActorEquipManager_lambda_910ab8cb_operator_call(Event* arEquippedItem)
+int Closure::ActorEquipManager_lambda_910ab8cb_operator_call(EquippedItem* arEquippedItem)
 {
-    *ok = *ok && TESObjectREFR_CanUnequipObject(*target, arEquippedItem, arEquippedItem->key);
-    return *ok != 0;
+    *ballowEquip = *ballowEquip && TESObjectREFR_CanUnequipObject(*apEquipper, arEquippedItem, arEquippedItem->pEquipSlot);
+    return *ballowEquip != 0;
 }
 }   // namespace ns_ActorEquipManager_lambda_910ab8cb_operator_call
 
@@ -2185,22 +2185,22 @@ public:
 };
 extern PlayerCharacter* pPlayer_2;
 
-struct ScrapArray
+struct BSTArray_EquippedItem_BSScrapArrayAllocator
 {
-    void* heap;
-    EquippedItem* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    EquippedItem* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 
-    EquippedItem* begin() { return size == 0 ? 0 : data; }
-    EquippedItem* end() { return size == 0 ? 0 : data + size; }
+    EquippedItem* begin() { return iSize == 0 ? 0 : pBuffer; }
+    EquippedItem* end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
 struct ForEachFunctor {};
 
 // src: PC_PDB_2019 0x140e1f200
-int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_1b1d7206(ScrapArray* arr, const ForEachFunctor& functor)
+int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_1b1d7206(BSTArray_EquippedItem_BSScrapArrayAllocator* arr, const ForEachFunctor& functor)
 {
     EquippedItem* it = arr->begin();
     EquippedItem* last = arr->end();
@@ -2223,15 +2223,15 @@ enum ForEachResult {
 
 struct BGSObjectInstance {
     bool operator==(const BGSObjectInstance& arRhs) const {
-        return pObject == arRhs.pObject && pInstanceData == arRhs.pInstanceData;
+        return pObject == arRhs.pObject && spInstanceData == arRhs.spInstanceData;
     }
 
     TESForm* pObject;                   // +0x00
-    TBO_InstanceData* pInstanceData;    // +0x08
+    TBO_InstanceData* spInstanceData;    // +0x08
 };
 
 struct EquippedItem {
-    BGSObjectInstance item;             // +0x00
+    BGSObjectInstance Item;             // +0x00
     const BGSEquipSlot* pEquipSlot;     // +0x10
     char rest[0x10];                              // +0x18
 };
@@ -2240,9 +2240,9 @@ struct EquippedItem {
 // counts when the wanted item carries no instance data and the base object agrees.
 struct SlotFinder {
     ForEachResult operator()(EquippedItem& arEntry) const {
-        if (rWanted == arEntry.item)
+        if (rWanted == arEntry.Item)
             rpSlot = arEntry.pEquipSlot;
-        else if (!rWanted.pInstanceData && arEntry.item.pObject == rWanted.pObject)
+        else if (!rWanted.spInstanceData && arEntry.Item.pObject == rWanted.pObject)
             rpSlot = arEntry.pEquipSlot;
         return kContinue;
     }
@@ -2278,40 +2278,40 @@ ForEachResult LocalBSTArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach
 // @f4 0x140e1f2d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598 {
 
-struct Entry
+struct EquippedItem
 {
-    void* object;
+    void* Item_pObject;
     uint8_t pad8[0x8];
-    void* slot;
+    void* pEquipSlot;
     uint8_t pad18[0x8];
     uint64_t pad;
 };
 
 struct Functor
 {
-    void* actor;
-    void** spell;
-    bool* flag;
+    void* __this;
+    void** apActor;
+    bool* abQueueEquip;
 };
 
-struct Array
+struct BSTArray_EquippedItem_BSScrapArrayAllocator
 {
-    void* heap;
-    Entry* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    EquippedItem* pBuffer;
+    uint32_t uiAllocSize;
     uint8_t pad14[0x4];
-    uint32_t count;
+    uint32_t iSize;
 
-    Entry* begin() const
+    EquippedItem* begin() const
     {
-        return !count ? 0 : data;
+        return !iSize ? 0 : pBuffer;
     }
 
-    Entry* end() const
+    EquippedItem* end() const
     {
-        if (!count)
+        if (!iSize)
             return 0;
-        return data + count;
+        return pBuffer + iSize;
     }
 
     int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598(const Functor& functor) const;
@@ -2320,26 +2320,26 @@ struct Array
 extern "C" void ActorEquipManager_UnequipSpell_BGSEquipSlot(void* actor, void* spell, void* object, const void* slot);
 extern "C" bool ActorEquipManager_UnequipObject(void* actor, void* spell, const BGSObjectInstance& item, uint32_t arg4, const void* slot, uint32_t arg6, bool flag, bool arg8, bool arg9, bool arg10, const void* arg11);
 
-int Array::BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598(const Functor& functor) const
+int BSTArray_EquippedItem_BSScrapArrayAllocator::BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598(const Functor& functor) const
 {
-    Entry* it = this->begin();
-    Entry* end = this->end();
+    EquippedItem* it = this->begin();
+    EquippedItem* end = this->end();
     for (; it != end; ++it)
     {
-        bool* flagSlot = functor.flag;
-        void* actor = functor.actor;
+        bool* flagSlot = functor.abQueueEquip;
+        void* actor = functor.__this;
         bool flag = *flagSlot;
-        void* spell = *functor.spell;
+        void* spell = *functor.apActor;
         if (spell != 0)
         {
-            void* object = it->object;
+            void* object = it->Item_pObject;
             if (*(uint8_t*)((uint8_t*)object + 0x1a) == 0x19)
             {
-                ActorEquipManager_UnequipSpell_BGSEquipSlot(actor, spell, object, it->slot);
+                ActorEquipManager_UnequipSpell_BGSEquipSlot(actor, spell, object, it->pEquipSlot);
             }
             else
             {
-                void* slot = it->slot;
+                void* slot = it->pEquipSlot;
                 ActorEquipManager_UnequipObject(actor, spell, *(BGSObjectInstance*)it, 0xffffffff, slot, 0xffffffff, flag, true, false, false, 0);
             }
         }
@@ -2417,8 +2417,8 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_6453dabd(PointerL
 // @f4 0x140e1f500  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31 {
 struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
+    uint64_t pObject;
+    uint64_t spStackData;
 };
 
 struct ElementList {
@@ -2467,7 +2467,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_lambda_66e60d31(void* argument);
 };
@@ -2477,31 +2477,31 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31(voi
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31 on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_66e60d31(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_66e60d31(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_66e60d31
 
 // @f4 0x140e1f5e0  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e {
-struct Object;
+struct BSTArray_EquippedItem_BSScrapArrayAllocator;
 struct Object2;
 struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
+struct BSTArray_EquippedItem_BSScrapArrayAllocator
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* pBuffer;
     uint8_t pad10[0x8];
-    int m18;
+    int iSize;
 };
 
 struct Object2
 {
-    Object3* m0;
-    Object5* m8;
+    Object3* ballowEquip;
+    Object5* apEquipper;
 };
 
 struct Object3
@@ -2522,25 +2522,25 @@ struct Object5
 
 extern "C" unsigned char TESObjectREFR_CanUnequipObject(void*, void*, void*);
 
-int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(Object* apArg1, Object2* functor)
+int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(BSTArray_EquippedItem_BSScrapArrayAllocator* apArg1, Object2* functor)
 {
     void* value;
-    if (apArg1->m18 == 0)
+    if (apArg1->iSize == 0)
     {
         value = 0;
     }
     else
     {
-        value = apArg1->m8;
+        value = apArg1->pBuffer;
     }
     void* value3;
-    if (apArg1->m18 == 0)
+    if (apArg1->iSize == 0)
     {
         value3 = 0;
     }
     else
     {
-        value3 = (uint8_t*)apArg1->m8 + (((unsigned __int64)(unsigned int)apArg1->m18) * 5) * 8;
+        value3 = (uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)apArg1->iSize) * 5) * 8;
     }
     int result = 1;
     if (value != value3)
@@ -2549,7 +2549,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(Object* 
         do
         {
             int value5;
-            if (functor->m0->m0 != 0 && (TESObjectREFR_CanUnequipObject(functor->m8->m0, cur, cur->m10)) != 0)
+            if (functor->ballowEquip->m0 != 0 && (TESObjectREFR_CanUnequipObject(functor->apEquipper->m0, cur, cur->m10)) != 0)
             {
                 value5 = 1;
             }
@@ -2557,8 +2557,8 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_7324d07e(Object* 
             {
                 value5 = 0;
             }
-            functor->m0->m0 = (unsigned char)value5;
-            result = (functor->m0->m0 != 0);
+            functor->ballowEquip->m0 = (unsigned char)value5;
+            result = (functor->ballowEquip->m0 != 0);
             if (result != 1)
             {
                 break;
@@ -2627,19 +2627,19 @@ int ElementArray::BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_910
 // @f4 0x140e1f740  bscore/BSTArray.h:700
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27 {
 // src: PC_PDB_2019 0x140e1f740
-struct EquippedItem { char instance[0x10]; const void* slot; char pad[0x10]; };
-struct EquipArray { void* pad; EquippedItem* data; char pad2[8]; unsigned int size; };
+struct EquippedItem { char Item[0x10]; const void* pEquipSlot; char pad[0x10]; };
+struct BSTArray_EquippedItem_BSScrapArrayAllocator { void* pad; EquippedItem* pBuffer; char pad2[8]; unsigned int iSize; };
 struct Holder { TESObjectREFR* ref; };
-struct Lambda { Holder* h; };
+struct Lambda { Holder* apActor; };
 bool TESObjectREFR_CanUnequipObject(TESObjectREFR* self, const void* inst, const void* slot);
-int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27(EquipArray* arr, const Lambda* functor) {
+int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27(BSTArray_EquippedItem_BSScrapArrayAllocator* arr, const Lambda* functor) {
     EquippedItem* it;
     EquippedItem* end;
-    if (arr->size == 0) it = 0; else it = arr->data;
-    if (arr->size == 0) end = 0; else end = arr->data + arr->size;
+    if (arr->iSize == 0) it = 0; else it = arr->pBuffer;
+    if (arr->iSize == 0) end = 0; else end = arr->pBuffer + arr->iSize;
     int r = 1;
     for (; it != end; ++it) {
-        r = TESObjectREFR_CanUnequipObject(functor->h->ref, it, it->slot) ? 1 : 0;
+        r = TESObjectREFR_CanUnequipObject(functor->apActor->ref, it, it->pEquipSlot) ? 1 : 0;
         if (r != 1) break;
     }
     return r;
@@ -2650,9 +2650,9 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27(EquipArr
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97 {
 bool HasIndexedStackActivity(const void* stack, uint32_t index);
 
-struct Elem {
-    void* key;
-    void* extra;
+struct BGSInventoryItem {
+    void* pObject;
+    void* spStackData;
 };
 
 struct Actor {
@@ -2774,32 +2774,32 @@ struct Actor {
 };
 
 struct Ctx {
-    void** match;
-    Actor** target;
-    uint8_t* flag;
+    void** arObject;
+    Actor** apActor;
+    uint8_t* abLocked;
 };
 
 struct Array {
-    Elem* data;
+    BGSInventoryItem* data;
     uint32_t pad;
     uint32_t pad2;
     uint32_t size;
 
-    Elem* begin() { return size == 0 ? 0 : data; }
-    Elem* end() { return size == 0 ? 0 : data + size; }
+    BGSInventoryItem* begin() { return size == 0 ? 0 : data; }
+    BGSInventoryItem* end() { return size == 0 ? 0 : data + size; }
 
     int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(Ctx* ctx);
 };
 
 int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(Ctx* functor)
 {
-    Elem* it = begin();
-    Elem* last = end();
+    BGSInventoryItem* it = begin();
+    BGSInventoryItem* last = end();
     int result = 1;
     for (; it != last; ++it) {
         int r = 1;
-        if (it->key == *functor->match && HasIndexedStackActivity(it, 0)) {
-            (*functor->target)->SetEquipStateLocked(*functor->match, *functor->flag);
+        if (it->pObject == *functor->arObject && HasIndexedStackActivity(it, 0)) {
+            (*functor->apActor)->SetEquipStateLocked(*functor->arObject, *functor->abLocked);
             r = 0;
         }
         result = r;
@@ -2831,12 +2831,12 @@ struct BGSInventoryList {
     char pad00[0x58];
     Inner inner;      // 0x58
     char pad59[0x78 - 0x58 - 1];
-    BSSpinLock lock;            // 0x78
+    BSSpinLock RWLock;            // 0x78
 };
 
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_cc268e97(void* arFunctor)
 {
-    AutoLock guard(&lock);
+    AutoLock guard(&RWLock);
     inner.BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97(arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_cc268e97
@@ -3110,13 +3110,13 @@ public:
     struct Stack
     {
         char cData[0x20];
-        unsigned int iCount;
+        unsigned int uiCount;
     };
 
     bool BGSInventoryItem_IsEquipped_uint(unsigned int auiStackID) const;   // BGSInventoryItem::IsEquipped
 
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 };
 
 // src: PC_PDB_2019 (TESContainer, 24 bytes)
@@ -3282,8 +3282,8 @@ public:
             BGSInventoryItem& rItem = rScratchItem;
             const unsigned int uiCount = apObject->uiCount;
             rItem.pObject = apObject->pObject;
-            if (rItem.pStackData)
-                rItem.pStackData->iCount = uiCount < 1 ? 1 : uiCount;
+            if (rItem.spStackData)
+                rItem.spStackData->uiCount = uiCount < 1 ? 1 : uiCount;
             eResult = rFunctor(rScratchItem);
         }
         return eResult;
@@ -3318,12 +3318,12 @@ struct BGSEquipSlot {
 };
 
 struct Context_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d {
-    void* target;
-    void** second;
-    void* third;
-    uint32_t* count;
-    BGSEquipSlot** source;
-    uint8_t* mode;
+    void* __this;
+    void** apActor;
+    void* equippedItemData;
+    uint32_t* iamount;
+    BGSEquipSlot** pitemEquipSlot;
+    uint8_t* shouldQueueEquip;
 };
 
 void* BGSEquipSlot_GetBaseSlot(BGSEquipSlot* source, uint32_t index);
@@ -3332,9 +3332,9 @@ void ActorEquipManager_UnequipObject(void* target, void* second, void* third, ui
 int BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d(BGSInventoryEquipSlots* flags, Context_BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_919b325d* arFunctor) {
     for (uint32_t i = 0; i < 3; ++i) {
         if (flags->uiSlots & (1 << i)) {
-            uint8_t* mode = arFunctor->mode;
-            void* item = BGSEquipSlot_GetBaseSlot(*arFunctor->source, i);
-            ActorEquipManager_UnequipObject(arFunctor->target, *arFunctor->second, arFunctor->third, *arFunctor->count, item, -1, *mode, 0, 1, 0, 0);
+            uint8_t* mode = arFunctor->shouldQueueEquip;
+            void* item = BGSEquipSlot_GetBaseSlot(*arFunctor->pitemEquipSlot, i);
+            ActorEquipManager_UnequipObject(arFunctor->__this, *arFunctor->apActor, arFunctor->equippedItemData, *arFunctor->iamount, item, -1, *mode, 0, 1, 0, 0);
         }
     }
     return BSContainer::Continue;
@@ -3363,27 +3363,27 @@ struct ReadLockGuard {
 
 // 16-byte entry.  src: reasoned layout
 struct LocalEntry {
-    void* first;
-    void* second;
+    void* pObject;
+    void* spStackData;
 };
 
 // Entry list: array data at +0x58, count at +0x68, lock at +0x78.  src: reasoned layout
-struct EntryList {
+struct BGSInventoryList {
     uint8_t unk00[0x58];
-    LocalEntry* entries;
-    uint32_t capacity;
+    LocalEntry* DataA_pBuffer;
+    uint32_t DataA_iAllocSize;
     uint32_t pad64;
-    uint32_t count;
+    uint32_t DataA_iSize;
     uint8_t unk6C[0xc];
-    EntryLock lock;
+    EntryLock RWLock;
 
-    inline LocalEntry* Begin() { return !count ? 0 : entries; }
-    inline LocalEntry* End() { return !count ? 0 : entries + count; }
+    inline LocalEntry* Begin() { return !DataA_iSize ? 0 : DataA_pBuffer; }
+    inline LocalEntry* End() { return !DataA_iSize ? 0 : DataA_pBuffer + DataA_iSize; }
 };
 
-struct EntryOwner {
+struct TESObjectREFR {
     uint8_t unk00[0xf8];
-    EntryList* list;
+    BGSInventoryList* pInventoryList;
 };
 
 struct EntryVisitor;
@@ -3392,12 +3392,12 @@ bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
 uint32_t UnequipFormTypeFunctor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
+void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
 {
-    EntryList* list = owner->list;
+    BGSInventoryList* list = owner->pInventoryList;
     if (!list)
         return;
-    ReadLockGuard guard(&list->lock);
+    ReadLockGuard guard(&list->RWLock);
     struct { LocalEntry* p; } it;
     it.p = list->Begin();
     LocalEntry* end = list->End();
@@ -3447,8 +3447,8 @@ struct Stack
 
 struct SearchData
 {
-    void** value;
-    int* count;
+    void** spdesiredStack;
+    int* newStackID;
 };
 
 class TESBoundObject;
@@ -3467,11 +3467,11 @@ int BGSInventoryItem::ForEachStack(SearchData* arFunctor)
     int missing = 1;
     while (missing == 1 && pstack)
     {
-        void* value = *arFunctor->value;
+        void* value = *arFunctor->spdesiredStack;
         bool found = BGSInventoryItem_Stack_operator_eq(pstack, value);
         if (!found)
         {
-            ++*arFunctor->count;
+            ++*arFunctor->newStackID;
         }
         pstack = pstack->spNextStack;
         missing = !found;
@@ -3483,14 +3483,14 @@ int BGSInventoryItem::ForEachStack(SearchData* arFunctor)
 // @f4 0x140e1ffd0  game/ai/ActorEquipManager.h:71
 namespace ns_ObjectEquipParams_GetInstanceData_BGSObjectInstanceT_TESBoundObject {
 // src: PC_PDB_2019 0x140e1ffd0
-struct TBO_InstanceData { virtual ~TBO_InstanceData(); volatile long refCount; };
-struct BGSObjectInstanceT { void* field00; TBO_InstanceData* instance; };
+struct TBO_InstanceData { virtual ~TBO_InstanceData(); volatile long uiRefCount; };
+struct BGSObjectInstanceT { void* pObject; TBO_InstanceData* spInstanceData; };
 struct ObjectEquipParams { const TBO_InstanceData* GetInstanceData(const BGSObjectInstanceT& aEquipItem); };
 struct P { TBO_InstanceData* ptr; };
 const TBO_InstanceData* ObjectEquipParams::GetInstanceData(const BGSObjectInstanceT& aEquipItem)
 {
-    P h = { aEquipItem.instance };
-    if (h.ptr != nullptr && _InterlockedDecrement(&h.ptr->refCount) == 0) delete h.ptr;
+    P h = { aEquipItem.spInstanceData };
+    if (h.ptr != nullptr && _InterlockedDecrement(&h.ptr->uiRefCount) == 0) delete h.ptr;
     return h.ptr;
 }
 }   // namespace ns_ObjectEquipParams_GetInstanceData_BGSObjectInstanceT_TESBoundObject
@@ -3618,59 +3618,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ActorEquipManagerEvent_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ActorEquipManagerEvent_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ActorEquipManagerEvent_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ActorEquipManagerEvent_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ActorEquipManagerEvent_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ActorEquipManagerEvent_Event::BSTEventSource_ActorEquipManagerEvent_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ActorEquipManagerEvent_Event_Notify
 

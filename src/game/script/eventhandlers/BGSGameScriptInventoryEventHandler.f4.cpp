@@ -50,13 +50,13 @@ struct FilterEntry {
 
 struct InventoryEventHandler {
     char pad_00[0x40];
-    BSSpinLock filterLock;
+    BSSpinLock InventoryFilterLock;
     char pad_48[0xc];
-    uint32_t count;
-    uint32_t freeCount;
-    uint32_t freeIndex;
+    uint32_t InventoryFilters_uiSize;
+    uint32_t InventoryFilters_uiFree;
+    uint32_t InventoryFilters_uiLastFree;
     char pad_60[0x10];
-    FilterEntry* entries;
+    FilterEntry* InventoryFilters_pTable;
     void DropAllRunningData();
 };
 
@@ -66,10 +66,10 @@ void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(FilterEntry* entry);
 void InventoryEventHandler::DropAllRunningData()
 {
     AllocationTagScope tag(0x12);
-    AutoLock guard(&filterLock);
-    FilterEntry* entry = entries;
+    AutoLock guard(&InventoryFilterLock);
+    FilterEntry* entry = InventoryFilters_pTable;
     if (entry) {
-        uint32_t remaining = count;
+        uint32_t remaining = InventoryFilters_uiSize;
         if (remaining) {
             do {
                 remaining--;
@@ -82,10 +82,10 @@ void InventoryEventHandler::DropAllRunningData()
             } while (remaining);
         }
     } else {
-        count = 0;
+        InventoryFilters_uiSize = 0;
     }
-    freeCount = count;
-    freeIndex = count;
+    InventoryFilters_uiFree = InventoryFilters_uiSize;
+    InventoryFilters_uiLastFree = InventoryFilters_uiSize;
 }
 }   // namespace ns_GameScript_InventoryEventHandler_DropAllRunningData
 
@@ -94,9 +94,9 @@ namespace ns_GameScript_InventoryEventHandler_SaveGame {
 namespace BSStorageDefs {
 enum ErrorCode { kSuccess = 0 };
 struct StreamBuffer {
-  void *pStart;
-  void *pEnd;
-  char *pCurrent;
+  void *Capacity;
+  void *Buffer;
+  char *pHead;
 };
 } // namespace BSStorageDefs
 class BSStorage {
@@ -114,8 +114,8 @@ public:
       eResult = PrepareStreamBuffer(auiSize);
       if (eResult == BSStorageDefs::kSuccess) {
         BSStorageDefs::StreamBuffer *pBuffer = upStreamBuffer;
-        *reinterpret_cast<unsigned int *>(pBuffer->pCurrent) = *static_cast<const unsigned int *>(apData);
-        pBuffer->pCurrent += auiSize;
+        *reinterpret_cast<unsigned int *>(pBuffer->pHead) = *static_cast<const unsigned int *>(apData);
+        pBuffer->pHead += auiSize;
       }
     } else {
       eResult = Write(auiSize, apData);
@@ -224,15 +224,15 @@ public:
   struct SaveFilterFunctor {
     BSContainer::ForEachResult BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call(const BSTSmartPointer<BSScript::Object> &arObject,
                        const BSTSmartPointer<Internal::InventoryFilter> &arFilter) const;
-    bool *pbResult;
-    BSStorage *pStorage;
-    const BSScript::IVMSaveLoadInterface *pInterface;
+    bool *bretVal;
+    BSStorage *arStorage;
+    const BSScript::IVMSaveLoadInterface *aSaveLoadInterface;
   };
 
   bool SaveGame(const BSScript::IVMSaveLoadInterface &arInterface, BSStorage &arStorage) const;
 
-  GameVM *prGameVM;
-  HandlePolicy *prHandlePolicy;
+  GameVM *rGameVM;
+  HandlePolicy *rHandlePolicy;
   BSTSmartPointer<BSScript::IVirtualMachine> pVM;
   mutable BSSpinLock InventoryFilterLock;
   FilterMap InventoryFilters;
@@ -573,23 +573,23 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    BSSpinLock kFilterLock;
-    BSTHashMap<BSTSmartPointer<BSScript::Object>, BSTSmartPointer<Internal::InventoryFilter>, BSTDefaultScatterTable> kFilters;
+    uint64_t rGameVM;
+    uint64_t rHandlePolicy;
+    uint64_t pVM;
+    BSSpinLock InventoryFilterLock;
+    BSTHashMap<BSTSmartPointer<BSScript::Object>, BSTSmartPointer<Internal::InventoryFilter>, BSTDefaultScatterTable> InventoryFilters;
 };
 
 // src: PC_PDB_2019 0x141327160
 void InventoryEventHandler::AddInventoryEventFilter(const BSTSmartPointer<BSScript::Object>& apObject, const TESForm* apFilter)
 {
     AutoMemContext context(0x12);
-    BSAutoLock<BSSpinLock> lock(kFilterLock);
+    BSAutoLock<BSSpinLock> lock(InventoryFilterLock);
 
     BSTSmartPointer<Internal::InventoryFilter> pfilter;
-    if (!kFilters.GetAt(apObject, pfilter) || !pfilter) {
+    if (!InventoryFilters.GetAt(apObject, pfilter) || !pfilter) {
         pfilter = new Internal::InventoryFilter();
-        kFilters.SetAt(apObject, pfilter);
+        InventoryFilters.SetAt(apObject, pfilter);
     }
     pfilter->AddFilter(apFilter);
 }
@@ -1522,7 +1522,7 @@ class GameVM;
 class TESForm {
 public:
   char formData[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -1535,10 +1535,10 @@ public:
   NiRefObject handleRef;
 };
 struct HolotapePlayEvent {
-  TESForm *form;
-  NiPointer<TESObjectREFR> player;
-  unsigned targetFormID;
-  unsigned short effectID;
+  TESForm *spHolotapeOriginalRef;
+  NiPointer<TESObjectREFR> spTerminal;
+  unsigned uiHolotapeBaseID;
+  unsigned short usHolotapeRefID;
 };
 struct TESEquipEvent;
 namespace BSScript {
@@ -1553,15 +1553,15 @@ public:
 } // namespace BSScript
 template <class T> class BSScrapArray;
 template <class T> class ScriptPointer {
-  T *ptr;
+  T *pPtr;
   static void ReleaseIfSet(T *p) {
     if (p && p->DecRefCount() == 0)
       delete p;
   }
 
 public:
-  ScriptPointer() : ptr(0) {}
-  ~ScriptPointer() { ReleaseIfSet(ptr); }
+  ScriptPointer() : pPtr(0) {}
+  ~ScriptPointer() { ReleaseIfSet(pPtr); }
 };
 namespace GameScript {
 class SingleObjectRefrHandleArgument;
@@ -1652,25 +1652,25 @@ BSEventNotifyControl
 InventoryEventHandler::ProcessEvent(const HolotapePlayEvent &arEvt,
                                     BSTEventSource<HolotapePlayEvent> *) {
   ScriptContext context;
-  if (arEvt.effectID || arEvt.form) {
-    bool hasEffect = arEvt.effectID != 0;
+  if (arEvt.usHolotapeRefID || arEvt.spHolotapeOriginalRef) {
+    bool hasEffect = arEvt.usHolotapeRefID != 0;
     if (hasEffect) {
-      VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.effectID, arEvt.targetFormID);
+      VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usHolotapeRefID, arEvt.uiHolotapeBaseID);
       Filter filter;
-      pVM->SendEvent(effect, sOnHolotapePlayEventC, GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(arEvt.player, *pVM),
+      pVM->SendEvent(effect, sOnHolotapePlayEventC, GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(arEvt.spTerminal, *pVM),
                      filter, Callback());
     }
-    if (arEvt.form) {
+    if (arEvt.spHolotapeOriginalRef) {
       VMHandle handle =
-          rHandlePolicy.GetHandle(arEvt.form->formType, arEvt.form);
+          rHandlePolicy.GetHandle(arEvt.spHolotapeOriginalRef->cFormType, arEvt.spHolotapeOriginalRef);
       if (hasEffect) {
         Filter filter;
         GameVM_SendEventToRelated(&rGameVM, handle, sOnHolotapePlayEventC,
-                      GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(arEvt.player, *pVM), filter, Callback());
+                      GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(arEvt.spTerminal, *pVM), filter, Callback());
       } else {
         Filter filter;
         GameVM_SendEventToObjectAndRelated(&rGameVM, handle, sOnHolotapePlayEventC,
-                      GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(arEvt.player, *pVM), filter, Callback());
+                      GameScript_SingleObjectRefrHandleArgument_ctor_NiPointer(arEvt.spTerminal, *pVM), filter, Callback());
       }
     }
   }
@@ -1694,7 +1694,7 @@ extern BSFixedString *BSFixedString_ctor_2(BSFixedString *, const BSFixedString 
 extern void BSFixedString_dtor(BSFixedString *);
 class BSFixedString {
 public:
-  const char *data;
+  const char *pData;
   BSFixedString(const BSFixedString &key) { BSFixedString_ctor_2(this, key); }
   ~BSFixedString() { BSFixedString_dtor(this); }
 };
@@ -1707,9 +1707,9 @@ class TESObjectREFR {
 public:
   void **methods;
   char formData[0xc];
-  unsigned formID;
-  char formFlags[2];
-  unsigned char formType;
+  unsigned iFormID;
+  char sInGameFormFlags[2];
+  unsigned char cFormType;
   char refData[5];
   NiRefObject handleRef;
 };
@@ -1717,9 +1717,9 @@ class TESForm {
 public:
   void **methods;
   char formData[0xc];
-  unsigned formID;
-  char formFlags[2];
-  unsigned char formType;
+  unsigned iFormID;
+  char sInGameFormFlags[2];
+  unsigned char cFormType;
   TESObjectREFR *AsReference() {
     typedef TESObjectREFR *(*Get)(TESForm *);
     return reinterpret_cast<Get>(methods[51])(this);
@@ -1727,14 +1727,14 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
 };
 struct TESEquipEvent {
-  NiPointer<TESObjectREFR> actor;
-  unsigned baseObject;
-  unsigned originalRefr;
-  unsigned short uniqueID;
-  bool equipped;
+  NiPointer<TESObjectREFR> hActor;
+  unsigned uiBaseObjectFormID;
+  unsigned uiOriginalRefrFormID;
+  unsigned short usUniqueID;
+  bool bEquipped;
 };
 namespace BSScript {
 class Object;
@@ -1748,15 +1748,15 @@ public:
 } // namespace BSScript
 template <class T> class BSScrapArray;
 template <class T> class ScriptPointer {
-  T *ptr;
+  T *pPtr;
   static void ReleaseIfSet(T *p) {
     if (p && p->DecRefCount() == 0)
       delete p;
   }
 
 public:
-  ScriptPointer() : ptr(0) {}
-  ~ScriptPointer() { ReleaseIfSet(ptr); }
+  ScriptPointer() : pPtr(0) {}
+  ~ScriptPointer() { ReleaseIfSet(pPtr); }
 };
 namespace GameScript {
 class SingleActorArgument;
@@ -1774,24 +1774,24 @@ struct ArgImpl {
   ArgMethods *methods;
   ArgImpl(ArgMethods *m) : methods(m) {}
 };
-struct ArgFunction {
-  void *storage[3];
-  ArgImpl *impl;
-  ~ArgFunction() {
-    if (impl) {
-      impl->methods->destroy(impl, static_cast<void *>(impl) != storage);
-      impl = 0;
+struct BSTThreadScrapFunction_bool_BSScrapArray_BSScript_Variable {
+  void *Functor__Space[3];
+  ArgImpl *Functor__Impl;
+  ~BSTThreadScrapFunction_bool_BSScrapArray_BSScript_Variable() {
+    if (Functor__Impl) {
+      Functor__Impl->methods->destroy(Functor__Impl, static_cast<void *>(Functor__Impl) != Functor__Space);
+      Functor__Impl = 0;
     }
   }
 };
-extern ArgFunction BSCore_CreateThreadScrapFunction_SingleActorArgument(SingleActorArgument &&);
+extern BSTThreadScrapFunction_bool_BSScrapArray_BSScript_Variable BSCore_CreateThreadScrapFunction_SingleActorArgument(SingleActorArgument &&);
 struct Arguments {
-  ArgFunction fn;
+  BSTThreadScrapFunction_bool_BSScrapArray_BSScript_Variable fn;
   Arguments(SingleActorArgument &&a)
       : fn(BSCore_CreateThreadScrapFunction_SingleActorArgument(static_cast<SingleActorArgument &&>(a))) {}
   typedef BSTThreadScrapSTLAllocator<void> Alloc;
   template <class C> void Reset(const C &capture, Alloc) {
-    fn.impl = new typename C::Impl(capture);
+    fn.Functor__Impl = new typename C::Impl(capture);
   }
   template <class C> Arguments(const C &capture) { Reset(capture, Alloc()); }
 };
@@ -1902,37 +1902,37 @@ BSEventNotifyControl
 InventoryEventHandler::ProcessEvent(const TESEquipEvent &arEvt,
                                     BSTEventSource<TESEquipEvent> *) {
   ScriptContext context;
-  BSFixedString sactorFuncName(arEvt.equipped ? sOnItemEquippedEventC : sOnItemUnequippedEventC);
-  TESForm *refForm = TESForm_GetFormByNumericID(arEvt.originalRefr);
+  BSFixedString sactorFuncName(arEvt.bEquipped ? sOnItemEquippedEventC : sOnItemUnequippedEventC);
+  TESForm *refForm = TESForm_GetFormByNumericID(arEvt.uiOriginalRefrFormID);
   TESObjectREFR *prefr = refForm ? refForm->AsReference() : 0;
-  VMHandle actor = rHandlePolicy.GetHandle(arEvt.actor.ptr->formType,
-                                           arEvt.actor.ptr);
-  TESForm *pbaseObj = TESForm_GetFormByNumericID(arEvt.baseObject);
+  VMHandle actor = rHandlePolicy.GetHandle(arEvt.hActor.m_pObject->cFormType,
+                                           arEvt.hActor.m_pObject);
+  TESForm *pbaseObj = TESForm_GetFormByNumericID(arEvt.uiBaseObjectFormID);
   {
     Filter filter;
     ActorCapture capture = {&pbaseObj, this, &prefr};
     Arguments args(capture);
     GameVM_SendEventToObjectAndRelated(&rGameVM, actor, sactorFuncName, args, filter, Callback());
   }
-  if (arEvt.uniqueID || prefr) {
-    BSFixedString sobjFuncName(arEvt.equipped ? sOnEquippedEventC : sOnUnequippedEventC);
-    bool hasUniqueID = arEvt.uniqueID != 0;
+  if (arEvt.usUniqueID || prefr) {
+    BSFixedString sobjFuncName(arEvt.bEquipped ? sOnEquippedEventC : sOnUnequippedEventC);
+    bool hasUniqueID = arEvt.usUniqueID != 0;
     if (hasUniqueID) {
-      VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.uniqueID, arEvt.actor.ptr->formID);
+      VMHandle effect = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usUniqueID, arEvt.hActor.m_pObject->iFormID);
       Filter filter;
-      pVM->SendEvent(effect, sobjFuncName, GameScript_SingleActorArgument_ctor_NiPointer(arEvt.actor, *pVM),
+      pVM->SendEvent(effect, sobjFuncName, GameScript_SingleActorArgument_ctor_NiPointer(arEvt.hActor, *pVM),
                      filter, Callback());
     }
     if (prefr) {
-      VMHandle handle = rHandlePolicy.GetHandle(prefr->formType, prefr);
+      VMHandle handle = rHandlePolicy.GetHandle(prefr->cFormType, prefr);
       if (hasUniqueID) {
         Filter filter;
         GameVM_SendEventToRelated(&rGameVM, handle, sobjFuncName,
-                      GameScript_SingleActorArgument_ctor_NiPointer(arEvt.actor, *pVM), filter, Callback());
+                      GameScript_SingleActorArgument_ctor_NiPointer(arEvt.hActor, *pVM), filter, Callback());
       } else {
         Filter filter;
         GameVM_SendEventToObjectAndRelated(&rGameVM, handle, sobjFuncName,
-                      GameScript_SingleActorArgument_ctor_NiPointer(arEvt.actor, *pVM), filter, Callback());
+                      GameScript_SingleActorArgument_ctor_NiPointer(arEvt.hActor, *pVM), filter, Callback());
       }
     }
   }
@@ -1987,20 +1987,20 @@ struct ScriptContext {
   ~ScriptContext() { etMemContextS = previous; }
 };
 
-struct EventOwner {
+struct GameScript_InventoryEventHandler {
   char pad[0x38];
-  ScriptVM *vm;
+  ScriptVM *pVM;
 };
-struct EventData {
+struct TESContainerChangedEvent {
   char pad[0xc];
-  unsigned count;
+  unsigned iItemCount;
 };
 // Captures of the lambda, in capture order.
 struct Closure {
-  EventOwner *owner;
-  void **first;
-  EventData *data;
-  void **second;
+  GameScript_InventoryEventHandler *__this;
+  void **pbaseObj;
+  TESContainerChangedEvent *arEvt;
+  void **pitemReference;
 };
 
 // Variable move assignment: swap both words, the old value is cleaned up by the temporary's destructor.
@@ -2020,20 +2020,20 @@ static __forceinline void takeValue(ScriptVariable *output, ScriptVariable &boun
 bool BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call(Closure *self, Arguments &arArgs, void *apTargetContainerForEvent) {
   ScriptContext context;
   BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 4);
-  ScriptVM *vm = self->owner->vm;
+  ScriptVM *vm = self->__this->pVM;
   {
-    ScriptVariable bound = BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryEventHandler(*self->first, vm);
+    ScriptVariable bound = BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryEventHandler(*self->pbaseObj, vm);
     takeValue(&arArgs.entries[0], bound);
   }
   {
-    unsigned count = self->data->count;
+    unsigned count = self->arEvt->iItemCount;
     ScriptVariable bound((SCRIPT_LOCAL(3)));
     if (BSScript_TypeInfo_GetRawType(&bound) == BSScript::TypeInfo_RawType::INT)
       bound.value = count;
     takeValue(&arArgs.entries[1], bound);
   }
   {
-    ScriptVariable bound = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler(*self->second, vm);
+    ScriptVariable bound = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler(*self->pitemReference, vm);
     takeValue(&arArgs.entries[2], bound);
   }
   {
@@ -2140,40 +2140,40 @@ template <typename T>
 class BSTSmartPointer
 {
 public:
-    T* m_ptr;
+    T* pPtr;
 
-    BSTSmartPointer() : m_ptr(0) {}
-    BSTSmartPointer(T* apPtr) : m_ptr(apPtr)
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(T* apPtr) : pPtr(apPtr)
     {
-        if (m_ptr)
+        if (pPtr)
         {
-            m_ptr->IncRef();
+            pPtr->IncRef();
         }
     }
-    BSTSmartPointer(const BSTSmartPointer& arOther) : m_ptr(arOther.m_ptr)
+    BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr)
     {
-        if (m_ptr)
+        if (pPtr)
         {
-            m_ptr->IncRef();
+            pPtr->IncRef();
         }
     }
     ~BSTSmartPointer()
     {
-        if (m_ptr)
+        if (pPtr)
         {
-            m_ptr->DecRef();
+            pPtr->DecRef();
         }
     }
 
     BSTSmartPointer& operator=(const BSTSmartPointer& arOther)
     {
-        if (m_ptr != arOther.m_ptr)
+        if (pPtr != arOther.pPtr)
         {
-            T* pOld = m_ptr;
-            m_ptr = arOther.m_ptr;
-            if (m_ptr)
+            T* pOld = pPtr;
+            pPtr = arOther.pPtr;
+            if (pPtr)
             {
-                m_ptr->IncRef();
+                pPtr->IncRef();
             }
             if (pOld)
             {
@@ -2183,41 +2183,41 @@ public:
         return *this;
     }
 
-    T* operator->() const { return m_ptr; }
-    operator bool() const { return m_ptr != 0; }
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
 };
 
 struct InventoryFilterEntry
 {
-    unsigned __int64 key;
-    BSTSmartPointer<GameScript::Internal::InventoryFilter> value;
+    unsigned __int64 Key;
+    BSTSmartPointer<GameScript::Internal::InventoryFilter> Value;
     InventoryFilterEntry* pNext;
 };
 
-struct InventoryFilterMap
+struct BSTHashMap
 {
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t m_uiSize;
-    uint32_t m_uiFreeCount;
-    uint32_t m_uiLastFree;
-    const InventoryFilterEntry* m_pSentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const InventoryFilterEntry* pTerminator;
     uint64_t unk20;
-    InventoryFilterEntry* m_pEntries;
+    InventoryFilterEntry* pTable;
 };
 
-struct BGSGameScriptInventoryEventHandler
+struct GameScript_InventoryEventHandler
 {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    BSSpinLock m_lock;
-    InventoryFilterMap m_filterMap;
+    uint64_t unk00, unk08, unk10, unk18, unk20, rGameVM, rHandlePolicy, pVM;
+    BSSpinLock InventoryFilterLock;
+    BSTHashMap InventoryFilters;
 };
 
 struct InventoryEventFilterFunctor
 {
-    BGSGameScriptInventoryEventHandler* m_pHandler;
-    const TESForm* const* m_ppBaseObj;
-    const TESObjectREFR* const* m_ppRef;
+    GameScript_InventoryEventHandler* __this;
+    const TESForm* const* pbaseObj;
+    const TESObjectREFR* const* pitemReference;
 
     bool operator()(const unsigned __int64* apObject) const;
 };
@@ -2226,41 +2226,41 @@ struct InventoryEventFilterFunctor
 bool InventoryEventFilterFunctor::operator()(const unsigned __int64* apObject) const
 {
     bool bResult = false;
-    BSAutoLock<BSSpinLock> lock(m_pHandler->m_lock);
+    BSAutoLock<BSSpinLock> lock(__this->InventoryFilterLock);
 
     BSTSmartPointer<GameScript::Internal::InventoryFilter> spFilter;
-    const InventoryFilterMap& map = m_pHandler->m_filterMap;
+    const BSTHashMap& map = __this->InventoryFilters;
 
     unsigned int uiHash;
     BSCRC32::GenerateCRC(uiHash, *apObject, 0);
 
     InventoryFilterEntry* pFound = 0;
-    if (map.m_pEntries)
+    if (map.pTable)
     {
-        InventoryFilterEntry* pEntry = &map.m_pEntries[uiHash & (map.m_uiSize - 1)];
+        InventoryFilterEntry* pEntry = &map.pTable[uiHash & (map.uiSize - 1)];
         if (pEntry && pEntry->pNext != 0)
         {
             do
             {
-                if (pEntry->key == *apObject)
+                if (pEntry->Key == *apObject)
                 {
                     pFound = pEntry;
                     break;
                 }
                 pEntry = pEntry->pNext;
-            } while (pEntry && pEntry != map.m_pSentinel);
+            } while (pEntry && pEntry != map.pTerminator);
         }
     }
 
     bool bFound = (pFound != 0);
     if (bFound)
     {
-        spFilter = pFound->value;
+        spFilter = pFound->Value;
     }
 
     if (bFound && spFilter)
     {
-        bResult = spFilter->PassesFilter(*m_ppBaseObj, *m_ppRef);
+        bResult = spFilter->PassesFilter(*pbaseObj, *pitemReference);
     }
 
     return bResult;
@@ -2274,11 +2274,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -2287,7 +2287,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -2320,7 +2320,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -2361,8 +2361,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -2370,15 +2370,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x0, &tp.ptr)) {
+            if (arVM->ResolveType(0x0, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;

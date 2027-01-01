@@ -108,10 +108,10 @@ public:
 
 struct SubtitleInfo {
     SpeakerHandle hSpeaker; // name inferred
-    BSFixedStringCS text; // name inferred
+    BSFixedStringCS strSubtitleText; // name inferred
     TESTopicInfo* pTopicInfo; // name inferred
-    int priority; // name inferred
-    float distanceSquared; // name inferred
+    int ePriority; // name inferred
+    float fDistFromPlayer; // name inferred
 };
 
 typedef BSTArray<SubtitleInfo, BSTArrayHeapAllocator> SubtitleStorage;
@@ -210,7 +210,7 @@ public:
 
 inline BSContainer::ForEachResult RemoveLowPriority::operator()(SubtitleInfo& arInfo, bool& abShouldDelete) const
 {
-    abShouldDelete = arInfo.priority <= 0;
+    abShouldDelete = arInfo.ePriority <= 0;
     return BSContainer::Continue;
 }
 
@@ -304,9 +304,9 @@ class TESObjectREFR
 {
 public:
 	char padding00[0x1a];       // 00
-	unsigned char formType;     // 1a
+	unsigned char cFormType;     // 1a
 	char padding1B[0xd];        // 1b
-	unsigned refCount;          // 28
+	unsigned m_uiRefCount;          // 28
 	char padding2C[0x2d4];      // 2c
 	void* pObjectReference;     // 300
 };
@@ -316,10 +316,10 @@ class SubtitleManager
 {
 public:
 	char singleton[8];                 // 00
-	char subtitlePriorityArray[0x18];  // 08
+	char SubtitlePriorityArray[0x18];  // 08
 	unsigned hCurrentSpeaker;          // 20
 	char padding24[4];                 // 24
-	char subtitleDisplayData[0x28];    // 28
+	char SubtitleDisplayData[0x28];    // 28
 
 	void HideSubtitle(TESObjectREFR* apSpeaker);
 };
@@ -340,19 +340,19 @@ void SubtitleManager::HideSubtitle(TESObjectREFR* apSpeaker)
 	BSReadWriteLock_LockForWrite(nsSubtitleMgr_SubtitleLock);
 
 	unsigned hhideCaller;
-	if (apSpeaker == nullptr || (apSpeaker->refCount & 0x3ff) != 0)
+	if (apSpeaker == nullptr || (apSpeaker->m_uiRefCount & 0x3ff) != 0)
 		BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&hhideCaller, apSpeaker);
 	else
 		hhideCaller = BSUntypedPointerHandle_21_5_hNull;
 
 	TESObjectREFR* apSpeakera = reinterpret_cast<TESObjectREFR*>(&hhideCaller);
-	BSTArray_ConditionalRemove_SubtitleInfo(subtitlePriorityArray, &apSpeakera, false);
+	BSTArray_ConditionalRemove_SubtitleInfo(SubtitlePriorityArray, &apSpeakera, false);
 
 	if (hCurrentSpeaker == hhideCaller)
 	{
-		BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue(subtitleDisplayData);
+		BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValueIfHasValue(SubtitleDisplayData);
 
-		TESObjectREFR* speaker = (apSpeaker->formType == 0x41) ? apSpeaker : nullptr;
+		TESObjectREFR* speaker = (apSpeaker->cFormType == 0x41) ? apSpeaker : nullptr;
 		if (speaker != nullptr && apSpeaker->pObjectReference != nullptr)
 			AIProcess_ClearSubtitleItem(apSpeaker->pObjectReference);
 
@@ -408,16 +408,16 @@ public:
 };
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR>, reduced)
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t uiHandle;   // 00
+    uint32_t iBits;   // 00
 };
 
 // src: PC_PDB_2019 (SubtitleInfo)
 struct SubtitleInfo
 {
-    ObjectRefHandle hSpeaker;    // 00
-    BSFixedStringCS Subtitle;    // 08
+    BSPointerHandle_TESObjectREFR hSpeaker;    // 00
+    BSFixedStringCS strSubtitleText;    // 08
     float fTargetDistance;       // 10
     bool bForceDisplay;          // 14
     char unk15[0x20 - 0x15];
@@ -459,7 +459,7 @@ public:
 
     void* pSingletonPad;                                                 // 00
     BSTArray<SubtitleInfo, BSTArrayHeapAllocator> SubtitlePriorityArray; // 08
-    ObjectRefHandle hCurrentSpeaker;                                     // 20
+    BSPointerHandle_TESObjectREFR hCurrentSpeaker;                                     // 20
     BSTValueEventSource<HUDSubtitleDisplayEvent> SubtitleDisplayData;    // 28
 };
 
@@ -469,7 +469,7 @@ void SubtitleManager::KillSubtitles()
     BSAutoWriteLock locker(&nsSubtitleMgr_SubtitleLock);
     SubtitleDisplayData.ClearValueIfHasValue();
     SubtitlePriorityArray.Clear();
-    hCurrentSpeaker.uiHandle = BSUntypedPointerHandle_21_5_hNull;
+    hCurrentSpeaker.iBits = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_SubtitleManager_KillSubtitles
 
@@ -666,11 +666,11 @@ namespace ns_BSTArray_ConditionalRemove_lambda_a9ed18cf {
 
 template<class T> class NiPointer {
 public:
-    T* ptr;
-    NiPointer() : ptr(0) {}
+    T* m_pObject;
+    NiPointer() : m_pObject(0) {}
     ~NiPointer() {
-        if (ptr)
-            ptr->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 };
 
@@ -709,7 +709,7 @@ struct HideSubtitlePredicate {
         if (!abRemove) {
             NiPointer<TESObjectREFR> speaker;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arInfo.hSpeaker, speaker);
-            abRemove = !speaker.ptr;
+            abRemove = !speaker.m_pObject;
         }
         return BSContainer::kContinue;
     }
@@ -936,32 +936,32 @@ struct BSFixedString
 
 struct SubtitleInfo
 {
-    uint32_t key;
+    uint32_t hSpeaker;
     BSFixedString name;
     uint64_t pTopicInfo;
     uint32_t ePriority;
     uint32_t fDistFromPlayer;
 
     SubtitleInfo(const SubtitleInfo& other)
-        : key(other.key), name(other.name), pTopicInfo(other.pTopicInfo), ePriority(other.ePriority), fDistFromPlayer(other.fDistFromPlayer)
+        : hSpeaker(other.hSpeaker), name(other.name), pTopicInfo(other.pTopicInfo), ePriority(other.ePriority), fDistFromPlayer(other.fDistFromPlayer)
     {
     }
 };
 
-struct NamedEntryArray
+struct BSTArray_SubtitleInfo
 {
-    SubtitleInfo* data;
-    uint32_t capacity;
+    SubtitleInfo* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo(uint32_t index, uint32_t count, const SubtitleInfo& value);
 };
 
 // Copy-constructs count entries from value, starting at index.
-void NamedEntryArray::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo(uint32_t aiStartIndex, uint32_t aiCount, const SubtitleInfo& aP0)
+void BSTArray_SubtitleInfo::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_ConstructItems_SubtitleInfo(uint32_t aiStartIndex, uint32_t aiCount, const SubtitleInfo& aP0)
 {
-    SubtitleInfo* entry = data + aiStartIndex;
+    SubtitleInfo* entry = pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         new (entry) SubtitleInfo(aP0);
@@ -1153,17 +1153,17 @@ public:
     // BSTValueEventSource<HUDSubtitleDisplayEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Drops the held value and announces it, when there is one.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSource<HUDSubtitleDisplayEvent>::ClearValueIfHasValue()
 {
-    BSAutoLock locker(dataLock);
-    if (optionalValue.HasValue()) {
-        optionalValue.Reset();
+    BSAutoLock locker(DataLock);
+    if (OptionalValue.HasValue()) {
+        OptionalValue.Reset();
         BroadcastEvent();
     }
 }
@@ -1268,16 +1268,16 @@ public:
     // BSTValueEventSource<HUDSubtitleDisplayEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Stores the value and sends it when it differs from the one held; true when it did.  src: modding community (Buffout 4 PDB)
 template <>
 bool BSTValueEventSource<HUDSubtitleDisplayEvent>::SetValueIfDifferent(ValueType& arValue)
 {
-    BSAutoLock locker(dataLock);
-    bool valueSet = optionalValue.SetValueIfDifferent(arValue);
+    BSAutoLock locker(DataLock);
+    bool valueSet = OptionalValue.SetValueIfDifferent(arValue);
     if (valueSet) {
         BroadcastEvent();
     }

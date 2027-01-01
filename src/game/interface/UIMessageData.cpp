@@ -43,7 +43,7 @@ namespace ns_UIMessageData_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -55,11 +55,11 @@ bool UIMessageData_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -91,41 +91,41 @@ struct NiBinaryStream
 };
 
 // A block holding one separately allocated buffer.
-struct BufferHolder
+struct BSStringT_char_1
 {
-    void* buffer;
+    void* pString;
 };
 
-struct Message
+struct ConsoleData
 {
     const void* const* vtable;       // 0x00
     uint8_t unk08[0x18];
-    BufferHolder* holder;  // 0x20
+    BSStringT_char_1* pString;  // 0x20
     uint64_t unk28;
-    NiBinaryStream* member;   // 0x30
+    NiBinaryStream* pFile;   // 0x30
 
 };
 
-void UIMessage_dtor(Message* message);
+void UIMessage_dtor(ConsoleData* message);
 
-void ConsoleData_dtor(Message* message)
+void ConsoleData_dtor(ConsoleData* message)
 {
     message->vtable = ConsoleData_vftable;
 
-    BufferHolder* owned = message->holder;
+    BSStringT_char_1* owned = message->pString;
     if (owned)
     {
-        void* buf = owned->buffer;
+        void* buf = owned->pString;
         if (buf)
         {
             Free(buf);
-            owned->buffer = 0;
+            owned->pString = 0;
         }
         Free(owned);
     }
 
-    if (message->member)
-        delete message->member;
+    if (message->pFile)
+        delete message->pFile;
 
     message->vtable = IUIMessageData_vftable;
     UIMessage_dtor(message);
@@ -517,103 +517,103 @@ bool UIMessageData_lambda_267a5cbf_helper_func_cdecl(void* entry)
 
 // @f4 0x1412baec0  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_FaderData {
-struct Object;
-struct Object2;
+struct std_unique_ptr_FaderData;
+struct FaderData;
 
-struct Object
+struct std_unique_ptr_FaderData
 {
-    void* m0; // +0x0
+    void* _Myptr; // +0x0
     void* UIMessageDataFactory_CreateT_FaderData();
 };
 
-struct Object2
+struct FaderData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* spCallback; // +0x18
     void* m20; // +0x20
-    int m28; // +0x28
+    int fFadeDurationSecs; // +0x28
     int m2c; // +0x2c
-    uint8_t m30;
-    uint8_t m30_hi; // +0x30
+    uint8_t bFreezeFrame;
+    uint8_t bBlockPlayerInput; // +0x30
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern bool FaderData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-Object2* MemoryManager_Allocate(void*, int, int, int);
+FaderData* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* UIMessage_ctor(Object2*);
+void* UIMessage_ctor(FaderData*);
 
-void* Object::UIMessageDataFactory_CreateT_FaderData()
+void* std_unique_ptr_FaderData::UIMessageDataFactory_CreateT_FaderData()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object2* __restrict result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x38, 0, 0));
+    FaderData* __restrict result2 = (FaderData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x38, 0, 0));
     if (result2)
     {
         UIMessage_ctor(result2);
-        this->m0 = result2;
+        this->_Myptr = result2;
         result2->m0 = FaderData_vftable;
-        (&result2->m18)[0] = 0;
+        (&result2->spCallback)[0] = 0;
         result2->m20 = 0;
-        result2->m28 = 0x3f800000;
+        result2->fFadeDurationSecs = 0x3f800000;
         result2->m2c = 0x10106;
-        result2->m30 = 0x0; (&result2->m30_hi)[0] = 0x1;
+        result2->bFreezeFrame = 0x0; (&result2->bBlockPlayerInput)[0] = 0x1;
         return this;
     }
-    this->m0 = result2;
+    this->_Myptr = result2;
     return this;
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_FaderData
 
 // @f4 0x1412bb000  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_InventoryUpdateData {
-struct Object;
-struct Object2;
+struct std_unique_ptr_InventoryUpdateData;
+struct InventoryUpdateData;
 
-struct Object
+struct std_unique_ptr_InventoryUpdateData
 {
-    void* m0; // +0x0
+    void* _Myptr; // +0x0
 };
 
-struct Object2
+struct InventoryUpdateData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     int m18; // +0x18
     uint8_t pad1c[0x4];
-    void* m20; // +0x20
+    void* pUpdateObj; // +0x20
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char InventoryUpdateData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-Object2* MemoryManager_Allocate(void*, int, int32_t, int);
+InventoryUpdateData* MemoryManager_Allocate(void*, int, int32_t, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* UIMessage_ctor(Object2*);
+void* UIMessage_ctor(InventoryUpdateData*);
 
-void* UIMessageDataFactory_CreateT_InventoryUpdateData(Object* __restrict apArg1)
+void* UIMessageDataFactory_CreateT_InventoryUpdateData(std_unique_ptr_InventoryUpdateData* __restrict apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object2* result2;
-    result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+    InventoryUpdateData* result2;
+    result2 = (InventoryUpdateData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
     if (0 != result2)
     {
         UIMessage_ctor(result2);
-        (&apArg1->m0)[0] = result2;
+        (&apArg1->_Myptr)[0] = result2;
         result2->m0 = InventoryUpdateData_vftable;
         (&result2->m18)[0] = BSUntypedPointerHandle_21_5_hNull;
-        result2->m20 = 0;
+        result2->pUpdateObj = 0;
         return apArg1;
     }
-    apArg1->m0 = 0;
+    apArg1->_Myptr = 0;
     return apArg1;
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_InventoryUpdateData
@@ -623,8 +623,8 @@ namespace ns_UIMessageDataFactory_CreateT_LoadingMenuData {
 struct UIMessage
 {
     const void* vtable;
-    FixedString menuName;
-    uint32_t type;
+    FixedString Menu;
+    uint32_t eType;
 };
 struct LoadingMenuData
 {
@@ -859,7 +859,7 @@ struct RefHandleUIData
 {
 	void** pVtable;
 	char pad08[0x10];
-	volatile unsigned int uiValue;
+	volatile unsigned int hRef;
 };
 extern void* RefHandleUIData_vftable[];
 void UIMessage_ctor(RefHandleUIData* apThis);
@@ -868,7 +868,7 @@ RefHandleUIData* RefHandleUIData_ctor(RefHandleUIData* apThis)
 {
 	UIMessage_ctor(apThis);
 	apThis->pVtable = RefHandleUIData_vftable;
-	apThis->uiValue = 0;
+	apThis->hRef = 0;
 	return apThis;
 }
 }   // namespace ns_RefHandleUIData_ctor
@@ -891,7 +891,7 @@ ConstructedObject* TESFormUIData_ctor(ConstructedObject* object)
 
 // @f4 0x1412bb680
 namespace ns_DialogueMenuUtils_DialogueMessageData_dtor {
-struct BSFixedString { void* data; ~BSFixedString(); };
+struct BSFixedString { void* pData; ~BSFixedString(); };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
@@ -903,11 +903,11 @@ public:
 void UIMessage_dtor(IUIMessageData*);
 class DialogueMessageData : public IUIMessageData {
 public:
-    void* strInfoText_pString; char pad2[8]; BSFixedString name;
+    void* strInfoText_pString; char pad2[8]; BSFixedString strAction;
     void DialogueMenuUtils_DialogueMessageData_dtor();
 };
 void DialogueMessageData::DialogueMenuUtils_DialogueMessageData_dtor() {
-    name.~BSFixedString();
+    strAction.~BSFixedString();
     void* p = strInfoText_pString;
     if (p) {
         if (MemoryManager_Instance_uiinitFence.state != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1043,7 +1043,7 @@ extern char MemoryManager_Instance_cbuffer[];
 
 // Interned engine string handle.  src: modding community
 struct BSFixedString {
-    const char* data;
+    const char* pData;
     ~BSFixedString() { BSFixedString_dtor(this); }
 };
 
@@ -1052,14 +1052,14 @@ class IUIMessageData {
 public:
     virtual ~IUIMessageData() { UIMessage_dtor(this); }
 
-    uint64_t type;
+    uint64_t Menu;
     uint64_t unknown10;
 };
 
 // UI message data carrying one string.  src: RTTI (BSUIMessageData layout)
 class StringUIMessageData : public IUIMessageData {
 public:
-    BSFixedString text;
+    BSFixedString strAction;
 };
 
 // Scalar deleting destructor of a UI message data object that carries one string.  src: reasoned name
@@ -1136,7 +1136,7 @@ struct IFadeDoneCallback
 {
     virtual ~IFadeDoneCallback(); // slot 0
 
-    volatile long refCount; // 0x08
+    volatile long uiRefCount; // 0x08
 };
 
 // src: reasoned
@@ -1163,7 +1163,7 @@ void FaderData::FaderData_Init()
     if (old)
     {
         spCallback = NULL;
-        if (_InterlockedDecrement(&old->refCount) == 0)
+        if (_InterlockedDecrement(&old->uiRefCount) == 0)
             delete old;
     }
     unk20 = NULL;
@@ -1263,59 +1263,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_InventoryUpdateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_InventoryUpdateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_InventoryUpdateEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_InventoryUpdateEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_InventoryUpdateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_InventoryUpdateEvent::BSTEventSource_InventoryUpdateEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_InventoryUpdateEvent_Notify
 

@@ -10,32 +10,32 @@
 // @f4 0x140d0b100  game/misc/AppDebugContexts.cpp:20
 struct ProfilerCategory
 {
-    const char* name;
-    uint32_t id;
-    uint32_t unk0c;
+    const char* pcName;
+    uint32_t iId;
+    uint32_t iParentId;
 };
 
 ProfilerCategory* DebugContextTracker_GetUserContextInfo(ProfilerCategory* category, uint32_t aeUserContext)
 {
-    category->id = aeUserContext;
+    category->iId = aeUserContext;
 
     switch (aeUserContext)
     {
     case DEBUG_CONTEXT_USER_0:
-        category->name = "Artificial Intelligence";
-        category->unk0c = 0;
+        category->pcName = "Artificial Intelligence";
+        category->iParentId = 0;
         break;
     case 13:
-        category->name = "Pathfinding";
-        category->unk0c = 12;
+        category->pcName = "Pathfinding";
+        category->iParentId = 12;
         break;
     case 14:
-        category->name = "Combat AI";
-        category->unk0c = 12;
+        category->pcName = "Combat AI";
+        category->iParentId = 12;
         break;
     default:
-        category->name = 0;
-        category->unk0c = 0;
+        category->pcName = 0;
+        category->iParentId = 0;
         break;
     }
 

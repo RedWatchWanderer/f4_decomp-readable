@@ -126,10 +126,10 @@ public:
   virtual void AVObjectSlot055();
   virtual void AVObjectSlot056();
   virtual void AVObjectSlot057();
-  NiNode *GetParent() const { return m_pParent; }
-  NiNode *m_pParent;
+  NiNode *GetParent() const { return m_pkParent; }
+  NiNode *m_pkParent;
   char transform[0x6c - 0x30];
-  float fLocalScale;
+  float m_kLocal_m_fScale;
   char avData[0x120 - 0x70];
 };
 template <class T> class NiTNewInterface {};
@@ -164,14 +164,14 @@ class BSFlattenedBoneRef {
 public:
   BSFlattenedBoneRef() : iBone(-1) {}
   NiAVObject *GetNode() const {
-    NiAVObject *pNode = spTree;
-    if (iBone >= 0 && spTree) {
+    NiAVObject *pNode = spBaseObj;
+    if (iBone >= 0 && spBaseObj) {
       bool bDefer = false;
-      pNode = spTree->GetOrCreateBoneNode(iBone, bDefer);
+      pNode = spBaseObj->GetOrCreateBoneNode(iBone, bDefer);
     }
     return pNode;
   }
-  NiPointer<BSFlattenedBoneTree> spTree;
+  NiPointer<BSFlattenedBoneTree> spBaseObj;
   int iBone;
 };
 
@@ -342,7 +342,7 @@ class TBO_InstanceData;
 class TESObjectARMA;
 struct BIPOBJECT {
   TESForm *pParent;
-  TBO_InstanceData* pInstanceData;
+  TBO_InstanceData* Parent_spInstanceData;
   BGSObjectInstanceExtra* pModExtra;
   TESObjectARMA* pArmorAddon;
   TESModel *pPart;
@@ -350,19 +350,19 @@ struct BIPOBJECT {
 };
 enum BIPED_OBJECT { BIPED_OBJECT_NONE = -1 };
 struct ExtraDataFinder {
-  NiExtraData **ppResult;
+  NiExtraData **pparentextra;
 };
 struct Unculler {
-  NiAVObject *pRoot;
+  NiAVObject *pSkeleton;
 };
 class NiCamera;
 class NiUpdateData {
 public:
   NiUpdateData(float afTime, unsigned auiFlags)
-      : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+      : fTime(afTime), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0) {}
   float fTime;
   NiCamera* pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
 };
 
 enum WEAPON_TYPE {};
@@ -496,7 +496,7 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
 
   float fScale = 1.0f;
   if (pParent) {
-    fScale = pParent->fLocalScale;
+    fScale = pParent->m_kLocal_m_fScale;
     if (bWeapon) {
       if (!pActor || (!(static_cast<unsigned char>(pActor->pRace->uiFlags2 >> 16) & 1) &&
                       (!pActor->pCurrentProcess || AIProcess_GetShouldWeaponsBeCulled(pActor->pCurrentProcess))))
@@ -529,7 +529,7 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
     if (apSkeleton == pPlayer_2->Get3D(true)) {
       pbackpackObj->SetAppCulled(true);
     } else {
-      pbackpackObj->fLocalScale = fabsf(fScale);
+      pbackpackObj->m_kLocal_m_fScale = fabsf(fScale);
       NiExtraData *pTarget = pbackpackObj->GetExtraData(BSFixedString("UPB"));
       if (pTarget) {
         NiAVObject *pTargetNode =

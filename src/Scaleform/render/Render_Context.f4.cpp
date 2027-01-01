@@ -211,29 +211,29 @@ namespace Scaleform
             class Context
             {
             public:
-                void* unk00;
-                void* unk08;
-                void* unk10;
-                void* unk18;
+                void* pHeap;
+                void* CreateThreadId;
+                void* Table_pContext;
+                void* Table_pHeap;
                 void* unk20;
                 void* unk28;
                 void* unk30;
                 void* unk38;
-                void* unk40;
-                void* unk48;
-                void* unk50;
+                void* Table_FreeNodes_Root_pNative;
+                void* Table_FreeNodes_Root_pRenderer;
+                void* Table_FreeNodes_Root_pParent;
                 void* unk58;
                 void* unk60;
-                void* unk68;
+                void* Table_pActiveSnapshot;
                 ContextLock* pCaptureLock;
                 void* unk78;
                 void* unk80;
-                void* unk88;
+                void* pRenderer;
                 void* unk90;
-                void* unk98;
+                void* pShutdownEvent;
                 void* unkA0;
                 void* unkA8;
-                void* unkB0;
+                void* RenderNode_pContext;
                 List<RTHandle::HandleData> RTHandleList;
             };
 
@@ -386,7 +386,7 @@ struct SnapshotPage : public ListNode<SnapshotPage>
 struct EntryPage : public ListNode<EntryPage>
 {
     UPInt UseCount;
-    void* pFreeEntries;
+    void* pSnapshot;
     SnapshotPage* pSnapshotPage;
 };
 
@@ -406,9 +406,9 @@ public:
     MemoryHeap* pHeap;
     List<EntryPage> EntryPages;
     List<EntryPage> FreePages;
-    UPInt EntryPageCount;
-    UPInt FreeEntryCount;
-    void* pFreeEntries;
+    UPInt FreeNodes_Root_pNative;
+    UPInt FreeNodes_Root_pRenderer;
+    void* FreeNodes_Root_pParent;
     void* pFreeEntriesTail;
     UPInt SnapshotPageCount;
     UPInt Reserved;
@@ -1257,7 +1257,7 @@ namespace Scaleform
                 unsigned char unknownField000[0x70];
                 Ptr<ContextLock> pCaptureLock;      // +0x70
                 List<ContextCaptureNotify> CaptureNotifyList;   // +0x78
-                unsigned char unknownField088[8];
+                unsigned char pRenderer[8];
                 bool MultiThreadedUse;              // +0x90
                 bool NextCaptureCalledInFrame;      // +0x91
                 volatile bool CaptureCalled;                 // +0x92
@@ -1357,41 +1357,41 @@ public:
 extern MemoryHeap *Scaleform_Memory_pGlobalHeap;
 namespace Render {
 template <class T> class DepthUpdateArrayPOD {
-  T *pArray;
+  T *pDepth;
 
 public:
-  unsigned Size, Capacity;
+  unsigned DepthUsed, DepthAvailable;
   MemoryHeap *pHeap;
-  T NullValue, StaticArray[32];
+  T NullValue, ArrayReserve[32];
   DepthUpdateArrayPOD(MemoryHeap *heap, T empty)
-      : pArray(StaticArray), Size(0), Capacity(32), pHeap(heap),
+      : pDepth(ArrayReserve), DepthUsed(0), DepthAvailable(32), pHeap(heap),
         NullValue(empty) {
     for (unsigned i = 0; i < 32; ++i)
-      StaticArray[i] = NullValue;
+      ArrayReserve[i] = NullValue;
   }
   ~DepthUpdateArrayPOD() {
-    if (pArray != StaticArray)
-      Scaleform_Memory_pGlobalHeap->Free(pArray);
+    if (pDepth != ArrayReserve)
+      Scaleform_Memory_pGlobalHeap->Free(pDepth);
   }
-  T operator[](unsigned i) const { return pArray[i]; }
+  T operator[](unsigned i) const { return pDepth[i]; }
   __forceinline void Link(unsigned depth, T *pnext, T value) {
-    if (depth >= Capacity) {
+    if (depth >= DepthAvailable) {
       unsigned size = depth + 1, capacity = (size + 31) & ~31u;
       T *array = static_cast<T *>(pHeap->Alloc(sizeof(T) * capacity));
       if (!array)
         return;
-      memcpy(array, pArray, sizeof(T) * Size);
-      unsigned count = capacity - Size;
+      memcpy(array, pDepth, sizeof(T) * DepthUsed);
+      unsigned count = capacity - DepthUsed;
       for (unsigned i = 0; i < count; ++i)
-        array[Size + i] = NullValue;
-      if (pArray != StaticArray)
-        Scaleform_Memory_pGlobalHeap->Free(pArray);
-      pArray = array;
-      Capacity = size;
+        array[DepthUsed + i] = NullValue;
+      if (pDepth != ArrayReserve)
+        Scaleform_Memory_pGlobalHeap->Free(pDepth);
+      pDepth = array;
+      DepthAvailable = size;
     }
-    *pnext = pArray[depth];
-    pArray[depth] = value;
-    Size = Size < depth + 1 ? depth + 1 : Size;
+    *pnext = pDepth[depth];
+    pDepth[depth] = value;
+    DepthUsed = DepthUsed < depth + 1 ? depth + 1 : DepthUsed;
   }
 };
 namespace ContextImpl {
@@ -1477,7 +1477,7 @@ void Context::PropagateChangesUp() {
     p = next;
   }
   snapshot->PropagateEntrys.Clear();
-  for (unsigned depth = DepthUpdates.Size - 1; depth + 1 > 0; --depth) {
+  for (unsigned depth = DepthUpdates.DepthUsed - 1; depth + 1 > 0; --depth) {
     for (Node *p = DepthUpdates[depth]; p;) {
       Entry *entry = p->entry();
       if (entry->data()->PropagateUp(entry)) {

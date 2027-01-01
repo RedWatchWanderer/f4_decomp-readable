@@ -38,35 +38,35 @@ namespace BSResource
             long lOld;
             do
             {
-                lOld = flags;
-            } while (_InterlockedCompareExchange(&flags, lOld & ~0xE, lOld) != lOld);
+                lOld = uiFlags;
+            } while (_InterlockedCompareExchange(&uiFlags, lOld & ~0xE, lOld) != lOld);
             DoClose();
         }
 
         void IncRef()
         {
-            long observed = flags;
+            long observed = uiFlags;
             long previous;
             do {
                 previous = observed;
-                observed = _InterlockedCompareExchange(&flags, previous + 0x1000, previous);
+                observed = _InterlockedCompareExchange(&uiFlags, previous + 0x1000, previous);
             } while (observed != previous);
         }
 
         unsigned long DecRef()
         {
-            long observed = flags;
+            long observed = uiFlags;
             long previous, next;
             do {
                 previous = observed;
                 next = previous - 0x1000;
-                observed = _InterlockedCompareExchange(&flags, next, previous);
+                observed = _InterlockedCompareExchange(&uiFlags, next, previous);
             } while (observed != previous);
             return next & 0xfffff000;
         }
 
         uint32_t uiTotalSize;
-        long flags;
+        long uiFlags;
     };
 
     class Stream : public StreamBase {};
@@ -131,14 +131,14 @@ namespace RiffFile
     // Field names past the format reference are guesses from their use here.
     struct RiffMetaData
     {
-        XAudio2CompatibleFormat& rFormat;
-        uint64_t uiUnknown08;   // meaning unknown
+        XAudio2CompatibleFormat& rFormatData;
+        uint64_t CuePointsA_pBuffer;   // meaning unknown
         uint64_t uiUnknown10;   // meaning unknown
         uint64_t uiUnknown18;   // meaning unknown
-        uint32_t uiDataOffset;
+        uint32_t uiDataIndex;
         uint32_t uiDataSize;
-        uint32_t uiDPDSOffset;
-        uint32_t uiDPDSCount;
+        uint32_t uiDPDSIndex;
+        uint32_t uiDPDSPackets;
         uint64_t uiUnknown30;   // meaning unknown
         uint32_t bValid : 1;   // guessed name
     };
@@ -168,8 +168,8 @@ class BSXAudio2DataSrc : public BSAudioDataSrc<BSXAudio2DataSrc>
 public:
     struct XAud2SoundBuffer
     {
-        uint32_t uiBytes;     // guessed name
-        uint8_t* pData;  // guessed name
+        uint32_t uiSize;     // guessed name
+        uint8_t* pbBuffer;  // guessed name
     };
     enum AsyncOpenState
     {
@@ -197,13 +197,13 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen()
         uint8_t* pData = AsyncBuffer.pData;
         if (0x161 == XA2Format.usFormatTag)
         {
-            uint32_t count = RiffData.uiDPDSCount;
+            uint32_t count = RiffData.uiDPDSPackets;
             if (count && XA2Format.usBlockAlign && RiffData.uiDataSize / XA2Format.usBlockAlign == count)
             {
                 result = true;
                 pDPDSArray = new unsigned int[count];
-                memcpy_s(pDPDSArray, RiffData.uiDPDSCount * sizeof(unsigned int), pData + RiffData.uiDPDSOffset,
-                         RiffData.uiDPDSCount * sizeof(unsigned int));
+                memcpy_s(pDPDSArray, RiffData.uiDPDSPackets * sizeof(unsigned int), pData + RiffData.uiDPDSIndex,
+                         RiffData.uiDPDSPackets * sizeof(unsigned int));
             }
             else
             {
@@ -212,13 +212,13 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen()
         }
         if (result)
         {
-            uint32_t uiusableSize = Min(RiffData.uiDataSize, AsyncBuffer.uiDataSize - RiffData.uiDataOffset);
-            memmove_s(AsyncBuffer.pBuffer, AsyncBuffer.uiBufferSize, pData + RiffData.uiDataOffset, uiusableSize);
-            LeadBuff.uiBytes = uiusableSize;
+            uint32_t uiusableSize = Min(RiffData.uiDataSize, AsyncBuffer.uiDataSize - RiffData.uiDataIndex);
+            memmove_s(AsyncBuffer.pBuffer, AsyncBuffer.uiBufferSize, pData + RiffData.uiDataIndex, uiusableSize);
+            LeadBuff.uiSize = uiusableSize;
             bool bAlign = bAlignToBlock;
             if (bAlign)
-                LeadBuff.uiBytes = uiusableSize - uiusableSize % (XA2Format.usBlockAlign * 3);
-            LeadBuff.pData = AsyncBuffer.pBuffer;
+                LeadBuff.uiSize = uiusableSize - uiusableSize % (XA2Format.usBlockAlign * 3);
+            LeadBuff.pbBuffer = AsyncBuffer.pBuffer;
         }
     }
     if (bReleaseStream)

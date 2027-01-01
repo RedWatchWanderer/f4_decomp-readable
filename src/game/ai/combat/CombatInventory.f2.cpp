@@ -61,11 +61,11 @@ extern "C" float fCombatRangedDistance_uValue_str;
 
 struct Cls {
     uint8_t unk00[0x1bc];
-    float unk1bc;
+    float fActorExtents;
     uint8_t unk1c0[0x14];
-    float unk1d4;
+    float fMinimumRange;
     uint8_t unk1d8[0x10];
-    int16_t unk1e8;
+    int16_t Flags;
 };
 
 struct Vtbl {
@@ -79,17 +79,17 @@ extern "C" bool CombatInventory_CheckMinimumRange(Cls* self, void* obj)
     float xmm0 = vtbl->unk30(obj);
     if (xmm0 > 0.0f) {
         if (xmm0 < fCombatRangedDistance_uValue_str) {
-            int eax = self->unk1e8;
+            int eax = self->Flags;
             eax = static_cast<unsigned int>(eax) >> 1;
             if ((static_cast<unsigned char>(eax) & 1) != 0) {
                 xmm0 = CombatInventory_CalculateModifiedOptimalRange(self, obj);
             }
         }
-        xmm0 += self->unk1bc;
+        xmm0 += self->fActorExtents;
     } else {
         xmm0 = FLT_MAX;
     }
-    return xmm0 > self->unk1d4;
+    return xmm0 > self->fMinimumRange;
 }
 
 // @f4 0x1410451d0  game/ai/combat/CombatInventory.cpp:2063
@@ -99,9 +99,9 @@ class ActorValueInfo;
 
 class CombatInventoryItemResource {
 public:
-    CombatInventoryItemResource() : actorValue(0), cost(0.0f) {}
-    const ActorValueInfo* actorValue;
-    float cost;
+    CombatInventoryItemResource() : pActorValue(0), fValue(0.0f) {}
+    const ActorValueInfo* pActorValue;
+    float fValue;
 };
 
 class CombatInventoryItem {
@@ -116,7 +116,7 @@ public:
 
 class CombatInventory {
 public:
-    CombatController* controller;
+    CombatController* pCombatController;
 };
 
 class CombatInventoryResourceManager {
@@ -132,19 +132,19 @@ public:
     bool CheckResourceUnused(CombatInventoryItem* item);
 
 private:
-    BSTArray<ActorValueEntry, BSScrapArrayAllocator> entries;
-    Actor* actor;
-    CombatInventory* inventory;
+    BSTArray<ActorValueEntry, BSScrapArrayAllocator> ActorValueArray;
+    Actor* pOwner;
+    CombatInventory* pInventory;
 };
 
 // src: PC_PDB_2019 0x1410451d0
 bool CombatInventoryResourceManager::CheckResourceUnused(CombatInventoryItem* apItem)
 {
     CombatInventoryItemResource resource;
-    if (apItem->GetResource(inventory->controller, resource)) {
-        ActorValueEntry& entry = GetActorValueEntry(apItem, resource.actorValue);
+    if (apItem->GetResource(pInventory->pCombatController, resource)) {
+        ActorValueEntry& entry = GetActorValueEntry(apItem, resource.pActorValue);
         if (entry.remainingValue == entry.initialValue)
-            entry.remainingValue -= resource.cost;
+            entry.remainingValue -= resource.fValue;
         else
             return false;
     }
@@ -180,7 +180,7 @@ struct Obj {
 
 struct Self {
     uint64_t unk_field_2[59];
-    float unk1d8;
+    float fOptimalRangeMult;
 };
 
 extern "C" float CombatInventory_CalculateOptimalRange(Self* self, Obj* obj)
@@ -190,7 +190,7 @@ extern "C" float CombatInventory_CalculateOptimalRange(Self* self, Obj* obj)
     if (result < limit) {
         limit = result;
     }
-    float scaled = result * self->unk1d8;
+    float scaled = result * self->fOptimalRangeMult;
     if (scaled > limit) {
         return scaled;
     }

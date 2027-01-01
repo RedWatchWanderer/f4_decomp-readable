@@ -24,7 +24,7 @@ struct BSLightingShaderProperty {
     BSLightingShaderMaterialBase *pMaterial;
     char lightingData[0xb8 - 0x60];
     NiColor *pEmitColor;
-    char emittanceSource[8];
+    char rootName[8];
     float fEmitColorScale;
     NiColor GetEmittanceColor() const {
         NiColor result(*pEmitColor);

@@ -71,23 +71,23 @@ SingleObjectRefrHandleArgument* GameScript_SingleObjectRefrHandleArgument_ctor_N
 // @f4 0x1412c5870  game/script/BGSGameScriptArgumentHelpers.cpp:31
 struct RefObj {
     char pad[0x28];
-    volatile long ref;
+    volatile long m_uiRefCount;
 };
 
 struct Handle {
-    RefObj* object;
-    uint64_t extra;
+    RefObj* pArg;
+    uint64_t rVM;
     Handle* GameScript_SingleObjectRefrHandleArgument_ctor_BGSGameScriptArgumentHelpers(const Handle* src);
 };
 
 Handle* Handle::GameScript_SingleObjectRefrHandleArgument_ctor_BGSGameScriptArgumentHelpers(const Handle* src)
 {
-    object = src->object;
-    RefObj* o = src->object;
+    pArg = src->pArg;
+    RefObj* o = src->pArg;
     if (o)
-        _InterlockedIncrement(&o->ref);
-    object = o;
-    extra = src->extra;
+        _InterlockedIncrement(&o->m_uiRefCount);
+    pArg = o;
+    rVM = src->rVM;
     return this;
 }
 
@@ -253,50 +253,50 @@ extern "C" {
 struct RefObject
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 struct Variable
 {
-    uint64_t first;
-    uint64_t second;
+    uint64_t VarType;
+    uint64_t uiValue;
 };
 
 struct U64W { uint64_t v; };
 
-struct GlobalVar
+struct BSScript_Variable
 {
     union
     {
         uint64_t all;
         uint32_t low;
     };
-    uint64_t second;
+    uint64_t uiValue;
 };
 
-struct Source
+struct GameScript_SingleActorArgument
 {
     RefObject* pArg;
-    void* pVM;
+    void* rVM;
 };
 
-struct Target
+struct BSScrapArray_BSScript_Variable
 {
-    void* unk00;
-    Variable* pVar;
+    void* pScrapHeap;
+    Variable* pBuffer;
 };
 
 extern "C" {
     extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
-    extern GlobalVar BSScript_Variable_QNoneValue_noneVar;
+    extern BSScript_Variable BSScript_Variable_QNoneValue_noneVar;
     extern char atexit_BSScript_Variable_QNoneValue_noneVar[];
-    bool BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(Target* target, uint32_t count);
+    bool BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(BSScrapArray_BSScript_Variable* target, uint32_t count);
     void BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(Variable* result, RefObject* object, void* vm);
     void BSScript_Variable_Cleanup(Variable* var);
-    void BSScript_Variable_Assign(Variable* var, GlobalVar* global);
+    void BSScript_Variable_Assign(Variable* var, BSScript_Variable* global);
     int atexit_atonexit(void* fn);
 }
 
@@ -313,7 +313,7 @@ static inline void swap64(uint64_t& a, uint64_t& b)
     b = tmp;
 }
 
-bool GameScript_SingleActorArgument_operator_call(Source* source, Target* arArgs)
+bool GameScript_SingleActorArgument_operator_call(GameScript_SingleActorArgument* source, BSScrapArray_BSScript_Variable* arArgs)
 {
     AutoAllocContext ctx;
 
@@ -322,18 +322,18 @@ bool GameScript_SingleActorArgument_operator_call(Source* source, Target* arArgs
     RefObject* object = source->pArg;
     RefObject* form = 0;
     if (object)
-        form = (object->formType == 0x41) ? object : 0;
+        form = (object->cFormType == 0x41) ? object : 0;
 
     if (form != 0)
     {
         Variable local;
-        BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(&local, object, source->pVM);
+        BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(&local, object, source->rVM);
 
-        Variable* pair = arArgs->pVar;
-        U64W keep = { local.first };
-        local.first = pair->first;
-        pair->first = keep.v;
-        swap64(local.second, pair->second);
+        Variable* pair = arArgs->pBuffer;
+        U64W keep = { local.VarType };
+        local.VarType = pair->VarType;
+        pair->VarType = keep.v;
+        swap64(local.uiValue, pair->uiValue);
         BSScript_Variable_Cleanup(&local);
     }
     else
@@ -342,13 +342,13 @@ bool GameScript_SingleActorArgument_operator_call(Source* source, Target* arArgs
         if ((flags & 1) == 0)
         {
             BSScript_Variable_QNoneValue_noneVar.all = 0;
-            BSScript_Variable_QNoneValue_noneVar.second = 0;
+            BSScript_Variable_QNoneValue_noneVar.uiValue = 0;
             BSScript_Variable_QNoneValue_noneVar.low = 0;
             flags |= 1;
             BSScript_Variable_QNoneValue_local_static_guard = flags;
             atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
         }
-        BSScript_Variable_Assign(arArgs->pVar, &BSScript_Variable_QNoneValue_noneVar);
+        BSScript_Variable_Assign(arArgs->pBuffer, &BSScript_Variable_QNoneValue_noneVar);
     }
 
     return true;
@@ -392,21 +392,21 @@ struct ObjectTypeInfo
 {
     virtual ~ObjectTypeInfo();
 
-    long refCount;                   // 0x08
-    BSFixedString name;              // 0x10
+    long uiRefCount;                   // 0x08
+    BSFixedString sName;              // 0x10
 };
 
 // Holds a reference to a script class description.
-struct ObjectTypeInfoPointer
+struct BSTSmartPointer_BSScript_ObjectTypeInfo
 {
     void Release()
     {
-        ObjectTypeInfo* typeInfo = pointer;
-        if (typeInfo && _InterlockedDecrement(&typeInfo->refCount) == 0)
+        ObjectTypeInfo* typeInfo = pPtr;
+        if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
             delete typeInfo;
     }
 
-    ObjectTypeInfo* pointer;
+    ObjectTypeInfo* pPtr;
 };
 
 // A script variable's type: a raw type code, or a class pointer tagged in bit 0
@@ -432,7 +432,7 @@ struct TypeInfo
     };
 };
 
-TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const BSTSmartPointer_BSScript_ObjectTypeInfo* typeInfo, bool isArray);
 TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
 // Returns the class a type names, or null.
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(const TypeInfo* type);
@@ -453,11 +453,11 @@ void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
 void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
-struct ObjectPointer
+struct BSTSmartPointer_BSScript_Object
 {
     void Release()
     {
-        Object* object = pointer;
+        Object* object = pPtr;
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
@@ -467,7 +467,7 @@ struct ObjectPointer
         }
     }
 
-    Object* pointer;
+    Object* pPtr;
 };
 
 // A script value: its type and its data.
@@ -475,18 +475,18 @@ struct Variable
 {
     void Clear()
     {
-        type.Reset();
-        value = 0;
+        VarType.Reset();
+        uiValue = 0;
     }
 
-    TypeInfo type;                   // 0x00
-    uint64_t value;                  // 0x08
+    TypeInfo VarType;                   // 0x00
+    uint64_t uiValue;                  // 0x08
 };
 
 // Releases what a variable holds.
 void BSScript_Variable_Cleanup(Variable* variable);
 // Stores an object in the variable.
-void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const ObjectPointer* object);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const BSTSmartPointer_BSScript_Object* object);
 
 // Maps game objects to script handles.
 struct IObjectHandlePolicy
@@ -513,7 +513,7 @@ struct IVirtualMachine
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk40();
-    virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
+    virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer_BSScript_ObjectTypeInfo& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
     virtual void GetTypeIDForScriptObject();
@@ -527,7 +527,7 @@ struct IVirtualMachine
     virtual void GetScriptStructTypeNoLoad();
     virtual void GetChildStructTypes();
     virtual void UnkB0();
-    virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
+    virtual bool CreateObject(const BSFixedString& className, BSTSmartPointer_BSScript_Object& object);
     virtual void CreateStruct();
     virtual void UnkC8();
     virtual void UnkD0();
@@ -535,7 +535,7 @@ struct IVirtualMachine
     virtual void UnkE0();
     virtual void UnkE8();
     virtual void ForEachBoundObject();
-    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
+    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, BSTSmartPointer_BSScript_Object& object, bool exactMatch);
     virtual void MoveBoundObjects();
     virtual void ResetAllBoundObjects();
     virtual void CastObject();
@@ -559,7 +559,7 @@ struct IVirtualMachine
 };
 
 // Attaches a newly created script object to the game object.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptArgumentHelpers(ObjectPointer* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptArgumentHelpers(BSTSmartPointer_BSScript_Object* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
 
 // Builds the script variable for a game object of form type 0x40: finds the
 // script object bound to it, or creates and binds one, and returns it.
@@ -571,8 +571,8 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumen
     {
         TypeInfo type;
         {
-            ObjectTypeInfoPointer typeInfo;
-            typeInfo.pointer = NULL;
+            BSTSmartPointer_BSScript_ObjectTypeInfo typeInfo;
+            typeInfo.pPtr = NULL;
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
@@ -589,26 +589,26 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumen
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer pnewObj;
-        pnewObj.pointer = NULL;
+        BSTSmartPointer_BSScript_Object pnewObj;
+        pnewObj.pPtr = NULL;
         uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
-        const char* className = BSFixedString_QString(&typeInfo->name);
+        const char* className = BSFixedString_QString(&typeInfo->sName);
         if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
-            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
+            && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptArgumentHelpers(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (pnewObj.pointer)
+        if (pnewObj.pPtr)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
             Variable previous;
-            TypeInfo oldType = result.type;
-            result.type = *newType;
-            previous.type = oldType;
-            previous.value = result.value;
-            result.value = 0;
+            TypeInfo oldType = result.VarType;
+            result.VarType = *newType;
+            previous.VarType = oldType;
+            previous.uiValue = result.uiValue;
+            result.uiValue = 0;
             BSScript_Variable_Cleanup(&previous);
             BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
@@ -623,7 +623,7 @@ namespace ns_BGSGameScriptArgumentHelpers_lambda_11def1fa_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -635,11 +635,11 @@ bool BGSGameScriptArgumentHelpers_lambda_11def1fa_operator_call(void* context, E
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -695,7 +695,7 @@ struct ObjectTypeInfo
     virtual void* destroy(uint32_t flags);
     uint32_t uiRefCount;
     uint32_t field_0c;
-    uint8_t field_10;
+    void* sName;
 };
 
 struct Object
@@ -704,9 +704,9 @@ struct Object
     ObjectTypeInfo* pType;
 };
 
-struct Wrapper
+struct BSTSmartPointer_BSScript_Object
 {
-    Object* node;
+    Object* pPtr;
 };
 
 struct IObjectHandlePolicy
@@ -783,15 +783,15 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptArgumentHelpers(Wrapper* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptArgumentHelpers(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->pType) {
-        shared = wrapper->node->pType;
+    if (wrapper->pPtr->pType) {
+        shared = wrapper->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+    if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
@@ -823,8 +823,8 @@ struct Object {
     ObjectTypeInfo* pType;
 };
 
-struct Holder {
-    Object* pair;
+struct BSTSmartPointer_BSScript_Object {
+    Object* pPtr;
 };
 
 struct IObjectHandlePolicy;
@@ -903,15 +903,15 @@ struct IVirtualMachine {
     SourceVTable* vtable;
 };
 
-void BSScript_ObjectBindPolicy_BindObject(void* object, Holder* holder, void* item);
+void BSScript_ObjectBindPolicy_BindObject(void* object, BSTSmartPointer_BSScript_Object* holder, void* item);
 
 // Generic: forwards a shared item through a sink when the probe accepts it.
-void BSScript_Internal_BindCObject_Actor_BGSGameScriptArgumentHelpers(Holder* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_Actor_BGSGameScriptArgumentHelpers(BSTSmartPointer_BSScript_Object* holder, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* held = 0;
     uint32_t value = 0;
-    if (holder->pair->pType) {
-        held = holder->pair->pType;
+    if (holder->pPtr->pType) {
+        held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
     if (arVM->vtable->probe(arVM, &held->sName, &value)) {

@@ -13,21 +13,21 @@ extern "C" void NiPSysFieldModifier_CopyMembers(void* self);
 
 struct Cls {
     uint8_t unk00[0x50];
-    float f50;
-    float f54;
+    float m_fFrequency;
+    float m_fFrequencyUpdateTime;
 };
 
 extern "C" void NiPSysTurbulenceFieldModifier_CopyMembers(Cls* self, Cls* pkDest)
 {
     NiPSysFieldModifier_CopyMembers(self);
-    float v = self->f50;
+    float v = self->m_fFrequency;
     if (v < 0.0001f) {
-        pkDest->f50 = v;
-        pkDest->f54 = 10000.0f;
+        pkDest->m_fFrequency = v;
+        pkDest->m_fFrequencyUpdateTime = 10000.0f;
         return;
     }
-    pkDest->f50 = v;
-    pkDest->f54 = 1.0f / v;
+    pkDest->m_fFrequency = v;
+    pkDest->m_fFrequencyUpdateTime = 1.0f / v;
 }
 
 // @f4 0x141c7af80  gamebryo/corelibs/niparticle/NiPSysTurbulenceFieldModifier.cpp:276

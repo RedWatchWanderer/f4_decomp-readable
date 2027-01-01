@@ -104,8 +104,8 @@ public:
 
     TESObjectCELL* bufferedCell;
     GridCellArray* distantGrid;
-    GridCellArray* loadedGrid;
-    GridCellArray* gridCells;
+    GridCellArray* pGridDistantA;
+    GridCellArray* pGridCellA;
 };
 
 
@@ -136,8 +136,8 @@ namespace {
 
 // src: PC_PDB_2019
 struct FindStartingWorld {
-    TESWorldSpace* world;
-    BSFixedString editorID;
+    TESWorldSpace* pFindWorld;
+    BSFixedString cSearchString;
 };
 
 }  // namespace
@@ -212,7 +212,7 @@ bool Main_InitStartCell(TESObjectCELL*& apOutStartCell)
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->SetMasterFileLargeBuffer(-1);
         if (initGrid) {
             tes_2->InitGridCells(pos, true);
-            tes_2->gridCells->AttachAllLand3D();
+            tes_2->pGridCellA->AttachAllLand3D();
         }
     }
 

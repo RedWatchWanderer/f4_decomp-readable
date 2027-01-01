@@ -162,7 +162,7 @@ void TESObject_Clone3D()
 // @f4 0x140323630  shared/tesforms/objects/TESObject.cpp:2239
 struct Owner {
     uint8_t pad0[0xf0];
-    void* child;
+    void* pLoadedData;
 };
 
 void BSModelDB_HandleListHead_Clear(void* child);
@@ -171,7 +171,7 @@ void TESObject_ClearRequesterHandle(void* unused, Owner* owner)
 {
     if (owner != nullptr)
     {
-        void* child = owner->child;
+        void* child = owner->pLoadedData;
         if (child != nullptr)
         {
             BSModelDB_HandleListHead_Clear(child);
@@ -222,10 +222,10 @@ public:
     virtual bool QIsLODLandObject();
 
     uint64_t SourceFiles_pArray;
-    uint32_t flags;
+    uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1B;
     uint32_t unk1C;
 };
@@ -248,10 +248,10 @@ public:
 // src: PC_PDB_2019 0x140323650
 bool TESObject::IsMarker()
 {
-    bool result = (flags >> 23) & 1;
+    bool result = (iFormFlags >> 23) & 1;
     if (!result)
     {
-        switch (formType)
+        switch (cFormType)
         {
         case 36:
             if (QIsLODLandObject())
@@ -296,12 +296,12 @@ public:
     bool IsOcclusionMarker() const;
 
     unsigned char unknown000[0x1A];
-    uint8_t formType;                    // src: CommonLibF4 TESForms.h
+    uint8_t cFormType;                    // src: CommonLibF4 TESForms.h
 };
 
 bool TESObject::IsOcclusionMarker() const
 {
-    return formType == 0x24 && (pRoomMarker == this || pPlaneMarker == this || pPortalMarker == this);
+    return cFormType == 0x24 && (pRoomMarker == this || pPlaneMarker == this || pPortalMarker == this);
 }
 }   // namespace ns_TESObject_IsOcclusionMarker
 
@@ -317,12 +317,12 @@ struct ContextSave {
     uint32_t old;
 };
 
-struct Request {
-    Request() : unk08(0), unk10(0), unk18(0), value(0.0f) {}
-    float value;
-    void* unk08;
+struct NiUpdateData {
+    NiUpdateData() : pCamera(0), unk10(0), FadeNodeDepth(0), fTime(0.0f) {}
+    float fTime;
+    void* pCamera;
     void* unk10;
-    int32_t unk18;
+    int32_t FadeNodeDepth;
 };
 
 void ProcessForwardableRequest(void* target, void* request);
@@ -422,7 +422,7 @@ bool TESObject_ReplaceModel(TESObject* self)
 {
     ContextSave save(100);
     void* target = self->GetTarget(0);
-    Request UpdateData;
+    NiUpdateData UpdateData;
     ProcessForwardableRequest(target, &UpdateData);
     save.Restore();
     return true;
@@ -497,7 +497,7 @@ struct Arg1;
 struct Arg1
 {
 	char pad00[0x1a];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x425];
 	unsigned int u440;
 };
@@ -512,7 +512,7 @@ void TESObject_GetModelFileName(unsigned __int64 auiArg0, Arg1* apRef)
 {
 	if (apRef)
 	{
-	if ((apRef->u1a == 0x41 ? apRef : 0))
+	if ((apRef->cFormType == 0x41 ? apRef : 0))
 	{
 	if (((unsigned char)(apRef->u440 >> 5) & 1))
 	{
@@ -863,12 +863,12 @@ struct TESBoundObject
 struct Source
 {
     char prefix[32];
-    BOUND_DATA value;
+    BOUND_DATA BoundData;
 };
 
 void TESBoundObject_CopyBoundData(TESBoundObject* destination, const Source* apCopy)
 {
-    destination->BoundData = apCopy->value;
+    destination->BoundData = apCopy->BoundData;
 }
 }   // namespace ns_TESBoundObject_CopyBoundData
 
@@ -1107,8 +1107,8 @@ void TESBoundObject_LoadObjectBound(uint64_t self, uint64_t apFile)
 // @f4 0x140325270  shared/tesforms/objects/TESObject.cpp:1146
 struct Record
 {
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48;
-    unsigned __int64 member;
+    unsigned __int64 field00, SourceFiles, field10, field18, field20, field28, field30, ObjectTemplate_ItemA_pBuffer, field40, field48;
+    unsigned char PreviewTransform[0x10];
 };
 extern void BGSPreviewTransform_Load(void* member, void* source);
 
@@ -1116,28 +1116,28 @@ extern void BGSPreviewTransform_Load(void* member, void* source);
 void LoadMemberIfSourcePresent(Record* record, void* source)
 {
     if (source)
-        BGSPreviewTransform_Load(&record->member, source);
+        BGSPreviewTransform_Load(record->PreviewTransform, source);
 }
 
 // @f4 0x140325290  shared/tesforms/objects/TESObject.cpp:2797
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ObjectTemplate_ItemA_pBuffer;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint8_t unk60;
+    uint64_t PreviewTransform_pTransform;
+    unsigned char SoundTagComponent[0x8];
 };
 
 void* TESBoundObject_GetSoundTagComponent(UnkObject* self) {
-    return &self->unk60;
+    return self->SoundTagComponent;
 }
 
 // @f4 0x1403252a0  shared/tesforms/objects/TESObject.cpp:2805

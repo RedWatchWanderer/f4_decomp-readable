@@ -19,23 +19,23 @@ extern "C" void* BSKeyboardDevice_vftable;
 
 struct Device {
     void* vtbl;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t eDeviceType;
+    uint32_t _DeviceID;
     uint64_t unk10;
     uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    void* unk28;
+    uint32_t DeviceButtons_uiSize;
+    uint32_t DeviceButtons_uiFree;
+    uint32_t DeviceButtons_uiLastFree;
+    void* DeviceButtons_pTerminator;
     uint64_t unk30;
     uint32_t unk38;
     uint32_t unk3c;
     uint64_t unk40;
     uint32_t unk48;
-    uint32_t unk4c;
-    uint32_t unk50;
-    uint32_t unk54;
-    void* unk58;
+    uint32_t ButtonNameIDMap_uiSize;
+    uint32_t ButtonNameIDMap_uiFree;
+    uint32_t ButtonNameIDMap_uiLastFree;
+    void* ButtonNameIDMap_pTerminator;
     uint64_t unk60;
     uint32_t unk68;
     uint32_t unk6c;
@@ -43,11 +43,11 @@ struct Device {
 
 struct LayoutData {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t m_pBuffer;
+    uint64_t m_uiPos;
+    uint64_t m_uiEnd;
+    uint64_t m_uiAllocSize;
     uint64_t unk30;
 };
 
@@ -58,20 +58,20 @@ void NiMemStream_dtor(LayoutData* data);
 
 Device* BSKeyboardDevice_ctor(Device* device)
 {
-    device->unk08 = 0;
-    device->unk0c = 0;
-    (&device->unk28)[0] = &BSTScatterTableKernel_deadbeef_BSInputDevice;
-    device->unk1c = 0;
-    device->unk20 = 0;
-    device->unk24 = 0;
+    device->eDeviceType = 0;
+    device->_DeviceID = 0;
+    (&device->DeviceButtons_pTerminator)[0] = &BSTScatterTableKernel_deadbeef_BSInputDevice;
+    device->DeviceButtons_uiSize = 0;
+    device->DeviceButtons_uiFree = 0;
+    device->DeviceButtons_uiLastFree = 0;
     device->unk38 = 0;
     device->unk3c = 0;
-    (&device->unk4c)[0] = 0;
-    device->unk50 = 0;
-    device->unk54 = 0;
+    (&device->ButtonNameIDMap_uiSize)[0] = 0;
+    device->ButtonNameIDMap_uiFree = 0;
+    device->ButtonNameIDMap_uiLastFree = 0;
     (&device->unk68)[0] = 0;
     device->unk6c = 0;
-    device->unk58 = &BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
+    device->ButtonNameIDMap_pTerminator = &BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
     device->vtbl = &BSKeyboardDevice_vftable;
 
     char klid[16];
@@ -109,7 +109,7 @@ public:
   ~BSFixedStringCS() throw();
   BSFixedStringCS &operator=(const BSFixedStringCS &) throw();
   BSFixedStringCS &operator=(BSFixedStringCS &&) throw();
-  const char *data;
+  const char *pData;
 };
 
 class NiBinaryStream {
@@ -169,7 +169,7 @@ public:
   struct InputButton {
     BSFixedStringCS strName;
     float fHeldDownSecs;
-    unsigned uiKeycode;
+    unsigned uiKeyCode;
   };
   virtual void Initialize() = 0;
   int eDeviceType;

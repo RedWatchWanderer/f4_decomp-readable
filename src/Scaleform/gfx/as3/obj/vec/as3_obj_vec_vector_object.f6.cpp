@@ -84,19 +84,19 @@ private:
 public:
   int kind() const { return flags & 31; }
   unsigned long flags;
-  void *bonus;
+  void *Bonus;
   union {
     void *object;
     unsigned index;
     bool boolean;
   } data;
   void *second;
-  Value() : flags(0), bonus(0) {}
-  Value(long n) : flags(2), bonus(0) { data.index = static_cast<unsigned>(n); }
-  Value(unsigned i) : flags(3), bonus(0) { data.index = i; }
+  Value() : flags(0), Bonus(0) {}
+  Value(long n) : flags(2), Bonus(0) { data.index = static_cast<unsigned>(n); }
+  Value(unsigned i) : flags(3), Bonus(0) { data.index = i; }
   Value(Instances::fl_vec::Vector_int &obj) { Scaleform_GFx_AS3_Value_ctor_Object(this, &obj); }
   Value(const Value &src)
-      : flags(src.flags), bonus(src.bonus), data(src.data), second(src.second) {
+      : flags(src.flags), Bonus(src.Bonus), data(src.data), second(src.second) {
     if (src.kind() > 9) {
       if (flag(src.flags, 9))
         src.AddRefWeakRef();
@@ -958,21 +958,21 @@ private:
 public:
   int kind() const { return flags & 31; }
   unsigned long flags;
-  void *bonus;
+  void *Bonus;
   union {
     void *object;
     unsigned index;
     bool boolean;
   } data;
   void *second;
-  Value() : flags(0), bonus(0) {}
-  Value(unsigned long n) : flags(3), bonus(0) {
+  Value() : flags(0), Bonus(0) {}
+  Value(unsigned long n) : flags(3), Bonus(0) {
     data.index = static_cast<unsigned>(n);
   }
-  Value(unsigned i) : flags(3), bonus(0) { data.index = i; }
+  Value(unsigned i) : flags(3), Bonus(0) { data.index = i; }
   Value(Instances::fl_vec::Vector_uint &obj) { Scaleform_GFx_AS3_Value_ctor_Object(this, &obj); }
   Value(const Value &src)
-      : flags(src.flags), bonus(src.bonus), data(src.data), second(src.second) {
+      : flags(src.flags), Bonus(src.Bonus), data(src.data), second(src.second) {
     if (src.kind() > 9) {
       if (flag(src.flags, 9))
         src.AddRefWeakRef();

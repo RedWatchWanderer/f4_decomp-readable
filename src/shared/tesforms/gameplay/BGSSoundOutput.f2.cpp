@@ -12,64 +12,64 @@ struct CurveKey {
     value = v;
   }
 };
-struct KeyBlock {
-  CurveKey keys[32];
-  KeyBlock *next;
+struct BSTObjectArena_Page {
+  CurveKey cBuffer[32];
+  BSTObjectArena_Page *pNext;
 };
-struct KeyList;
-extern KeyBlock *BSTObjectArenaScrapAlloc_Allocate(KeyList *, unsigned long long);
+struct BSTObjectArena;
+extern BSTObjectArena_Page *BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena *, unsigned long long);
 struct KeyIterator {
   CurveKey *key;
-  KeyBlock *block;
-  KeyIterator(CurveKey *k, KeyBlock *b) : key(k), block(b) {}
+  BSTObjectArena_Page *block;
+  KeyIterator(CurveKey *k, BSTObjectArena_Page *b) : key(k), block(b) {}
   KeyIterator(const KeyIterator &it) : key(it.key), block(it.block) {}
   CurveKey *operator->() const { return key; }
 };
-extern CurveKey *BSTObjectArena_Reserve_BSISoundOutputModel(KeyList *);
-struct KeyList {
-  void *allocator;
-  KeyBlock *first, **link, *last, *spare;
-  CurveKey *next, *beginKey;
-  unsigned size;
+extern CurveKey *BSTObjectArena_Reserve_BSISoundOutputModel(BSTObjectArena *);
+struct BSTObjectArena {
+  void *pScrapHeap;
+  BSTObjectArena_Page *pHead, **ppTail, *pCurr, *pAvail;
+  CurveKey *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
 
-  KeyBlock *acquireBlock() {
-    KeyBlock *block = spare;
+  BSTObjectArena_Page *acquireBlock() {
+    BSTObjectArena_Page *block = pAvail;
     if (block)
-      spare = block->next;
+      pAvail = block->pNext;
     else
-      block = BSTObjectArenaScrapAlloc_Allocate(this, sizeof(KeyBlock));
+      block = BSTObjectArenaScrapAlloc_Allocate(this, sizeof(BSTObjectArena_Page));
     return block;
   }
-  KeyBlock *appendBlock() {
-    KeyBlock *block = acquireBlock();
+  BSTObjectArena_Page *appendBlock() {
+    BSTObjectArena_Page *block = acquireBlock();
     if (block) {
-      block->next = 0;
-      *link = block;
-      link = &block->next;
+      block->pNext = 0;
+      *ppTail = block;
+      ppTail = &block->pNext;
       return block;
     }
     return 0;
   }
   CurveKey *reserveKey() {
-    if (!last || next == last->keys + 32) {
-      KeyBlock *block = appendBlock();
-      last = block;
-      next = block ? block->keys : 0;
-      if (!beginKey)
-        beginKey = next;
+    if (!pCurr || pCurrAddPos == pCurr->cBuffer + 32) {
+      BSTObjectArena_Page *block = appendBlock();
+      pCurr = block;
+      pCurrAddPos = block ? block->cBuffer : 0;
+      if (!pCurrHeadPos)
+        pCurrHeadPos = pCurrAddPos;
     }
-    ++size;
-    return next++;
+    ++Size;
+    return pCurrAddPos++;
   }
 
   KeyIterator end() const {
-    CurveKey *k = next;
-    if (last && k >= last->keys + 32 && last->next)
-      k = last->next->keys;
+    CurveKey *k = pCurrAddPos;
+    if (pCurr && k >= pCurr->cBuffer + 32 && pCurr->pNext)
+      k = pCurr->pNext->cBuffer;
     return KeyIterator(k, 0);
   }
   KeyIterator begin() const {
-    return beginKey == next ? end() : KeyIterator(first ? beginKey : 0, first);
+    return pCurrHeadPos == pCurrAddPos ? end() : KeyIterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 };
 struct DynamicAttenuationCharacteristics {
@@ -78,7 +78,7 @@ struct DynamicAttenuationCharacteristics {
   unsigned char attack[4], release[4];
 };
 extern float fAbsoluteMaxDistC;
-void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const DynamicAttenuationCharacteristics &shape, KeyList &arAttenCurveA) {
+void BGSSoundOutput_DynamicAttenuationCharacteristics_GetAttenCurve(const DynamicAttenuationCharacteristics &shape, BSTObjectArena &arAttenCurveA) {
   if (CurveKey *key = BSTObjectArena_Reserve_BSISoundOutputModel(&arAttenCurveA))
     key->set(0.0f, 1.0f);
   if (shape.attackEnd != 0.0f) {
@@ -133,71 +133,71 @@ namespace ns_BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDista
 struct CurveKey {
   float position, value;
 };
-struct KeyPage {
-  CurveKey keys[32];
-  KeyPage *next;
+struct BSTObjectArena_Page {
+  CurveKey cBuffer[32];
+  BSTObjectArena_Page *pNext;
 };
 struct KeyIterator {
   CurveKey *key;
-  KeyPage *page;
-  KeyIterator(CurveKey *value, KeyPage *owner) : key(value), page(owner) {}
+  BSTObjectArena_Page *page;
+  KeyIterator(CurveKey *value, BSTObjectArena_Page *owner) : key(value), page(owner) {}
   void operator++() {
     ++key;
-    if (key >= page->keys + 32) {
-      page = page->next;
+    if (key >= page->cBuffer + 32) {
+      page = page->pNext;
       if (page)
-        key = page->keys;
+        key = page->cBuffer;
     }
   }
 };
-struct CurveKeyQueue {
-  void *allocator;
-  KeyPage *head;
-  KeyPage **appendLink;
-  KeyPage *tail;
-  void *spare;
-  CurveKey *back;
-  CurveKey *front;
-  unsigned size;
+struct BSTObjectArena {
+  void *pScrapHeap;
+  BSTObjectArena_Page *pHead;
+  BSTObjectArena_Page **ppTail;
+  BSTObjectArena_Page *pCurr;
+  void *pAvail;
+  CurveKey *pCurrAddPos;
+  CurveKey *pCurrHeadPos;
+  unsigned Size;
   void BSTObjectArenaScrapAllocBase_ctor();
   void BSTObjectArena_dtor_BSISoundOutputModel();
-  CurveKeyQueue() {
+  BSTObjectArena() {
     BSTObjectArenaScrapAllocBase_ctor();
-    head = 0;
-    appendLink = &head;
-    tail = 0;
-    spare = 0;
-    back = 0;
-    front = 0;
-    size = 0;
+    pHead = 0;
+    ppTail = &pHead;
+    pCurr = 0;
+    pAvail = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    Size = 0;
   }
   KeyIterator end() const {
-    CurveKey *last = back;
-    if (tail && last >= tail->keys + 32 && tail->next)
-      last = tail->next->keys;
+    CurveKey *last = pCurrAddPos;
+    if (pCurr && last >= pCurr->cBuffer + 32 && pCurr->pNext)
+      last = pCurr->pNext->cBuffer;
     return KeyIterator(last, 0);
   }
   KeyIterator begin() const {
-    return front == back ? end() : KeyIterator(head ? front : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? end() : KeyIterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 };
 struct DynamicAttenuationCharacteristics {
   virtual ~DynamicAttenuationCharacteristics();
   virtual void reset() = 0;
-  virtual void fillKeys(CurveKeyQueue &) const = 0;
-  float start, fullStart, fullEnd, end;
+  virtual void fillKeys(BSTObjectArena &) const = 0;
+  float Data_fFadeInStart, Data_fFadeInEnd, Data_fFadeOutStart, end;
   unsigned char levels[8];
   float BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance(float distance) const;
 };
 float DynamicAttenuationCharacteristics::BGSSoundOutput_DynamicAttenuationCharacteristics_GetVolumeFromDistance(float afDistance) const {
   float result = 0.00001f;
-  if (fullStart != 0.0f && afDistance <= start)
+  if (Data_fFadeInEnd != 0.0f && afDistance <= Data_fFadeInStart)
     return levels[0] * 0.01f;
   if (afDistance >= end)
     return levels[7] * 0.01f;
-  if (afDistance >= fullStart && afDistance <= fullEnd)
+  if (afDistance >= Data_fFadeInEnd && afDistance <= Data_fFadeOutStart)
     return 1.0f;
-  CurveKeyQueue attenCurve;
+  BSTObjectArena attenCurve;
   fillKeys(attenCurve);
   bool found = false;
   KeyIterator current = attenCurve.begin();

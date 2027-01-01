@@ -30,7 +30,7 @@ class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
 
-    TESFileArray* pSourceFiles;   // +0x08
+    TESFileArray* SourceFiles;   // +0x08
     uint32_t iFormFlags;  // +0x10
     uint32_t iFormID;     // +0x14
     uint16_t sInGameFormFlags; // +0x18
@@ -38,13 +38,13 @@ public:
 };
 
 struct ContainerObject {
-    int32_t iCount;           // +0x00
+    int32_t i_count;           // +0x00
     TESBoundObject* pObj;     // +0x08
 };
 
 class TESContainer : public BaseFormComponent {
 public:
-    ContainerObject** pContainerObjectA; // +0x08
+    ContainerObject** pContainerObjectsA; // +0x08
     uint32_t uiNumContainerObjects;      // +0x10
 };
 
@@ -137,8 +137,8 @@ public:
 template <class T, class RefCount>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return pObject; }
-    T* pObject;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 struct BSTSmartPointerIntrusiveRefCount;
 
@@ -154,8 +154,8 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t strFullName_StringData_pData;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint32_t unk40;
     CELL_STATE GetCellState() const { return (CELL_STATE)cCellState; }
 
@@ -355,7 +355,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -561,7 +561,7 @@ public:
     uint64_t unk220;
     uint64_t AttachParents_pArray;
     uint64_t unk230;
-    uint64_t unk238;
+    uint64_t data;
     uint64_t pCl;
     uint64_t pHeadRelatedData;
     uint64_t pGiftFilter;
@@ -575,7 +575,7 @@ public:
     uint64_t pCreatureSounds;
     uint64_t ShortName_StringData_pData;
     uint64_t pFarSkin;
-    TESFurniture* pPowerArmorFurniture; // +0x2a8
+    TESFurniture* pPowerArmorFurn; // +0x2a8
 };
 
 // PowerArmor::GetFrameKeyword and PowerArmor::GetBatteryKeyword (not in the shared symbol map yet)
@@ -595,7 +595,7 @@ bool TESObjectREFR::InitInventoryIfRequired(bool abIgnoreContainerExtraData)
         pContainer = (TESContainer*)TESForm_GetFormComponent_2(data.pObjectReference, 0x544e4343);
     Actor* pActor = cFormType == ACHR_ID ? (Actor*)this : 0;
     if (pContainer) {
-        ContainerObject** pcontainerObjectsA = pContainer->pContainerObjectA;
+        ContainerObject** pcontainerObjectsA = pContainer->pContainerObjectsA;
         uint32_t uinumcontainerObjects = pContainer->uiNumContainerObjects;
         // A qualifying entry ends the scan by moving the index past the end.
         for (uint32_t i = 0; i < uinumcontainerObjects; ++i) {
@@ -647,7 +647,7 @@ bool TESObjectREFR::InitInventoryIfRequired(bool abIgnoreContainerExtraData)
             InitScripts();
         }
 
-        if (pActor && pActor->GetNPC() && pActor->GetNPC()->pPowerArmorFurniture) {
+        if (pActor && pActor->GetNPC() && pActor->GetNPC()->pPowerArmorFurn) {
             if (!GetKeywordItemCount(PowerArmor_GetFrameKeyword(), ARMO_ID, true, 0) &&
                 !spExtraList->GetLinkedRef(PowerArmor_GetLinkedFurnitureKeyword(), true))
                 PowerArmor::SwitchToPowerArmor(*pActor, 0, false);

@@ -77,11 +77,11 @@ struct BSAutoLock_141276b50
     BSSpinLock* lock;
 };
 
-struct Entry_141276b50
+struct HelpMessageManager_Data
 {
     char pad00[0x38];
-    uint8_t active;         // 0x38
-    uint8_t pending;        // 0x39
+    uint8_t bActive;         // 0x38
+    uint8_t bGenerateCompletionEvent;        // 0x39
     char pad3a[6];
 };
 
@@ -91,21 +91,21 @@ struct HelpMessageManager
     void HelpMessageManager_DeactivateMessageIndex(uint32_t index) throw();
 
     char pad00[0x20];
-    Entry_141276b50* entries;   // 0x20
+    HelpMessageManager_Data* ActiveArray_pBuffer;   // 0x20
     char pad28[8];
-    uint32_t count;             // 0x30
+    uint32_t ActiveArray_iSize;             // 0x30
     char pad34[0x40 - 0x34];
-    BSSpinLock lock;            // 0x40
+    BSSpinLock HelpMessageArrayLock;            // 0x40
 };
 
 void HelpMessageManager::HelpMessageManager_ClearHelpMessages() throw()
 {
-    BSAutoLock_141276b50 guard(&lock);
-    for (uint32_t i = 0; i < count; ++i)
+    BSAutoLock_141276b50 guard(&HelpMessageArrayLock);
+    for (uint32_t i = 0; i < ActiveArray_iSize; ++i)
     {
-        if (entries[i].active)
+        if (ActiveArray_pBuffer[i].bActive)
         {
-            entries[i].pending = 0;
+            ActiveArray_pBuffer[i].bGenerateCompletionEvent = 0;
             HelpMessageManager_DeactivateMessageIndex(i);
         }
     }
@@ -120,13 +120,13 @@ extern void BSFixedString_dtor(BSFixedString*) throw();
 extern BSFixedString& BSFixedString_operator_assign(BSFixedString*, const BSFixedString&) throw();
 class TutorialEvent {
 public:
-    BSFixedString strEvent;
-    const BGSMessage* pMessage;
+    BSFixedString EventName;
+    const BGSMessage* pAssocMsg;
     TutorialEvent(const BSFixedString& event, const BGSMessage* message) {
-        BSFixedString_ctor_2(&strEvent, event);
-        pMessage = message;
+        BSFixedString_ctor_2(&EventName, event);
+        pAssocMsg = message;
     }
-    ~TutorialEvent() { BSFixedString_dtor(&strEvent); }
+    ~TutorialEvent() { BSFixedString_dtor(&EventName); }
 };
 template<class T> class BSTEventSource {
 public:
@@ -140,13 +140,13 @@ extern EventSources* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBu
 extern float appTimer_fRealTimeDelta;
 template<class T> class BSTOptional {
 public:
-    T value;
-    bool engaged;
+    T AlignedBuffer;
+    bool hasValue;
     void operator=(const T& text) {
-        if (engaged) BSFixedString_operator_assign(&value, text);
+        if (hasValue) BSFixedString_operator_assign(&AlignedBuffer, text);
         else {
-            BSFixedString_ctor_2(&value, text);
-            engaged = true;
+            BSFixedString_ctor_2(&AlignedBuffer, text);
+            hasValue = true;
         }
     }
 };
@@ -249,25 +249,25 @@ struct BGSSaveGameBuffer {
     // Appends one 32-bit value, growing the buffer first when needed.
     void WriteUInt32(uint32_t value)
     {
-        uint32_t end = position + 4;
+        uint32_t end = iBufferPosition + 4;
         if (end > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, end);
-        *(uint32_t*)(data + position) = value;
-        position = end;
+        *(uint32_t*)(Buffer + iBufferPosition) = value;
+        iBufferPosition = end;
     }
 
     uint64_t unk00;
-    uint8_t* data;
+    uint8_t* Buffer;
     uint32_t iBufferSize;
-    uint32_t position;
+    uint32_t iBufferPosition;
 };
 
 // One 64-byte entry of the list.
 struct Entry141276e30 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pMessageForm;
+    uint64_t strEvent;
+    uint64_t strMsg;
+    uint64_t strContext;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -283,10 +283,10 @@ struct HelpMessageManager {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    EntryArray141276e30 entries;
-    uint32_t value38;
-    uint32_t value3C;
-    BSSpinLock lock;
+    EntryArray141276e30 ActiveArray;
+    uint32_t uiCurrentMessageIndex;
+    uint32_t iCurrentMessageGroup;
+    BSSpinLock HelpMessageArrayLock;
     void SaveGame(BGSSaveGameBuffer* buffer);
 };
 
@@ -317,15 +317,15 @@ void HelpMessageManager_Data_SaveGame(Entry141276e30* entry, BGSSaveGameBuffer* 
 // Writes the entry count, each entry and the two trailing values to the buffer, under the list's lock.
 void HelpMessageManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    SpinLockGuard141276e30 guard(&lock);
-    EntryArray141276e30* entries = &this->entries;
-    uint32_t saveGameArrayCount = entries ? this->entries.size : 0;
+    SpinLockGuard141276e30 guard(&HelpMessageArrayLock);
+    EntryArray141276e30* entries = &this->ActiveArray;
+    uint32_t saveGameArrayCount = entries ? this->ActiveArray.size : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, saveGameArrayCount);
     for (uint32_t i = 0; i < saveGameArrayCount; ++i)
         HelpMessageManager_Data_SaveGame(&((Entry141276e30*)entries->data)[i], apSaveGameBuffer);
 
-    apSaveGameBuffer->WriteUInt32(value38);
-    apSaveGameBuffer->WriteUInt32(value3C);
+    apSaveGameBuffer->WriteUInt32(uiCurrentMessageIndex);
+    apSaveGameBuffer->WriteUInt32(iCurrentMessageGroup);
 }
 }   // namespace ns_HelpMessageManager_SaveGame
 
@@ -333,9 +333,9 @@ void HelpMessageManager::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 // HelpMessageManager::FinishLoadGame  src: PDB 1.10.155
 struct HelpMessageManager {
     char pad[0x30];                      // base classes and the active array header
-    uint32_t activeMessageCount;         // ActiveArray.iSize  // src: PDB 1.10.155
+    uint32_t ActiveArray_iSize;         // ActiveArray.iSize  // src: PDB 1.10.155
     char pad2[0xc];
-    BSSpinLock helpMessageArrayLock;     // src: PDB 1.10.155
+    BSSpinLock HelpMessageArrayLock;     // src: PDB 1.10.155
 
     void FinishLoadGame(void* aUnused);  // src: PDB 1.10.155
 };
@@ -350,10 +350,10 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 // when an active message survives the load, then releases the lock.
 void HelpMessageManager::FinishLoadGame(void* aUnused)
 {
-    BSSpinLock* pHelpMessageArrayLock = &helpMessageArrayLock;
+    BSSpinLock* pHelpMessageArrayLock = &HelpMessageArrayLock;
     BSSpinLock_Lock(pHelpMessageArrayLock, 0);
 
-    if (activeMessageCount != 0)
+    if (ActiveArray_iSize != 0)
         BSInputEventQueue_RestartTimeCount(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue, this);
 
     if (pHelpMessageArrayLock != nullptr)
@@ -528,11 +528,11 @@ public:
                 SaveDataEndian(&aValue, sizeof(T), sizeof(T), 0);
             } else {
                 const T copy = aValue;
-                const uint32_t uiSize = m_size + sizeof(T);
-                if (uiSize > m_capacity)
+                const uint32_t uiSize = iBufferPosition + sizeof(T);
+                if (uiSize > iBufferSize)
                     ExpandBuffer(uiSize);
-                *(T*)(m_buffer + m_size) = copy;
-                m_size = uiSize;
+                *(T*)(Buffer + iBufferPosition) = copy;
+                iBufferPosition = uiSize;
             }
         }
     }
@@ -541,9 +541,9 @@ protected:
     void ExpandBuffer(uint32_t auiSize);
 
 public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 
 
@@ -595,8 +595,8 @@ void HelpMessageManager::Data::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) con
 namespace ns_HelpMessageManager_Data_LoadGame {
 TESForm* TESForm_GetFormByNumericID(unsigned);struct BGSLoadGameBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadStringA_BSFixedString(void*);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
 BGSMessage* ReadMessage(BGSLoadGameBuffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSMessage*>(TESForm_GetFormByNumericID(id));}
-struct Data{BGSMessage* p0;void*p8;void*p10;void*p18;unsigned f20,f24,f28,f2c,f30,f34;unsigned char f38,f39;void HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*);};
-void Data::HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p8);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p10);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&p18);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f34,4,4);p0=ReadMessage(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f38,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f39,1,1);}
+struct Data{BGSMessage* pMessageForm;void*strEvent;void*strMsg;void*strContext;unsigned fDuration,fInterval,fTimeElapsed,uiShowingsLeft,uiMessageConversionFailures,iGroup;unsigned char bActive,bGenerateCompletionEvent;void HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*);};
+void Data::HelpMessageManager_Data_LoadGame(BGSLoadGameBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&strEvent);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&strMsg);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fDuration,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fInterval,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&uiShowingsLeft,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fTimeElapsed,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadStringA_BSFixedString(&strContext);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&iGroup,4,4);pMessageForm=ReadMessage(apLoadGameBuffer);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bActive,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bGenerateCompletionEvent,1,1);}
 }   // namespace ns_HelpMessageManager_Data_LoadGame
 
 // @f4 0x1412778c0  shared/tesforms/character/BGSBaseAlias.h:166
@@ -659,15 +659,15 @@ uint32_t HelpMessageManager_lambda_94bd1de9_operator_call(char* self, char* arDa
 namespace ns_Find_BGSMessage {
 struct Entry
 {
-    uint64_t value;
+    uint64_t pMessageForm;
     uint8_t unknown008[0x38];
 };
 
-struct Container
+struct BSTArray_HelpMessageManager_Data
 {
-    Entry* entries;
+    Entry* pBuffer;
     uint8_t unknown008[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct SearchValue
@@ -675,13 +675,13 @@ struct SearchValue
     uint64_t value;
 };
 
-int Find_BGSMessage(Container* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_BGSMessage(BSTArray_HelpMessageManager_Data* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int result = -1;
     for (; aiStartIndex < count && result == -1; ++aiStartIndex)
     {
-        if (arArray->entries[aiStartIndex].value == arValue->value)
+        if (arArray->pBuffer[aiStartIndex].pMessageForm == arValue->value)
             result = aiStartIndex;
     }
     return result;
@@ -706,31 +706,31 @@ uint32_t Find_HelpMessageManager_Data(uint8_t* arr, const uint64_t* key, uint32_
 namespace ns_Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BGSMessage {
 struct Element
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pMessageForm;
+    uint64_t strEvent;
+    uint64_t strMsg;
+    uint64_t strContext;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
 };
 
-struct Array
+struct BSTArray_HelpMessageManager_Data
 {
-    Element* data;
-    uint32_t unk08;
+    Element* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-uint32_t Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BGSMessage(Array* arArray, uint64_t* arValue)
+uint32_t Find_HelpMessageManager_Data_BSTArrayHeapAllocator_BGSMessage(BSTArray_HelpMessageManager_Data* arArray, uint64_t* arValue)
 {
     uint32_t found = UINT32_MAX;
-    uint32_t count = arArray->size;
+    uint32_t count = arArray->iSize;
     for (uint32_t index = 0; index < count && found == UINT32_MAX; ++index)
     {
-        if (arArray->data[index].unk00 == *arValue)
+        if (arArray->pBuffer[index].pMessageForm == *arValue)
             found = index;
     }
     return found;
@@ -963,35 +963,35 @@ char* HelpMessageManager_Data_ctor(char* self, char* arg1)
 // @f4 0x141277e30  game/interface/HelpMessageManager.h:73
 namespace ns_HelpMessageManager_Data_ctor_2 {
 struct Data {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    float minValue;
-    float maxValue;
-    float unk28;
-    int32_t unk2c;
-    int32_t unk30;
-    int32_t unk34;
-    uint8_t flagA;
-    uint8_t flagB;
+    uint64_t pMessageForm;
+    uint64_t strEvent;
+    uint64_t strMsg;
+    uint64_t strContext;
+    float fDuration;
+    float fInterval;
+    float fTimeElapsed;
+    int32_t uiShowingsLeft;
+    int32_t uiMessageConversionFailures;
+    int32_t iGroup;
+    uint8_t bActive;
+    uint8_t bGenerateCompletionEvent;
 };
 
 void BSFixedString_ctor(void* object);
 
 Data* HelpMessageManager_Data_ctor_2(Data* record)
 {
-    record->unk00 = 0;
-    BSFixedString_ctor(&record->unk08);
-    BSFixedString_ctor(&record->unk10);
-    BSFixedString_ctor(&record->unk18);
-    record->minValue = 3.402823466e+38f;
-    record->maxValue = 3.402823466e+38f;
-    record->unk28 = 0.0f;
-    record->unk2c = -1;
-    record->unk34 = 0;
-    record->flagA = 1;
-    record->flagB = 1;
+    record->pMessageForm = 0;
+    BSFixedString_ctor(&record->strEvent);
+    BSFixedString_ctor(&record->strMsg);
+    BSFixedString_ctor(&record->strContext);
+    record->fDuration = 3.402823466e+38f;
+    record->fInterval = 3.402823466e+38f;
+    record->fTimeElapsed = 0.0f;
+    record->uiShowingsLeft = -1;
+    record->iGroup = 0;
+    record->bActive = 1;
+    record->bGenerateCompletionEvent = 1;
     return record;
 }
 }   // namespace ns_HelpMessageManager_Data_ctor_2
@@ -1033,55 +1033,55 @@ uint32_t HelpMessageManager_DataArray::AddUninitialized()
 namespace ns_BSTArray_ConstructDefaultItems_HelpMessageManager {
 struct BSFixedString_ctor_
 {
-	const char* data;
+	const char* pData;
 };
 
 void BSFixedString_ctor(BSFixedString_ctor_* self) throw();
 
-struct Element
+struct HelpMessageManager_Data
 {
-	Element() throw()
-		: unk00(0)
+	HelpMessageManager_Data() throw()
+		: pMessageForm(0)
 	{
-		BSFixedString_ctor(&name1);
-		BSFixedString_ctor(&name2);
-		BSFixedString_ctor(&name3);
-		unk20 = 3.402823466e+38f;
-		unk24 = 3.402823466e+38f;
-		unk28 = 0.0f;
-		unk2c = -1;
-		unk34 = 0;
-		flagA = true;
-		flagB = true;
+		BSFixedString_ctor(&strEvent);
+		BSFixedString_ctor(&strMsg);
+		BSFixedString_ctor(&strContext);
+		fDuration = 3.402823466e+38f;
+		fInterval = 3.402823466e+38f;
+		fTimeElapsed = 0.0f;
+		uiShowingsLeft = -1;
+		iGroup = 0;
+		bActive = true;
+		bGenerateCompletionEvent = true;
 	}
 
-	void* unk00;                            // 0x00
-	BSFixedString_ctor_ name1;      // 0x08
-	BSFixedString_ctor_ name2;      // 0x10
-	BSFixedString_ctor_ name3;      // 0x18
-	float unk20;                            // 0x20
-	float unk24;                            // 0x24
-	float unk28;                            // 0x28
-	int32_t unk2c;                          // 0x2c
-	uint32_t unk30;                         // 0x30
-	uint32_t unk34;                         // 0x34
-	bool flagA;                             // 0x38
-	bool flagB;                             // 0x39
+	void* pMessageForm;                            // 0x00
+	BSFixedString_ctor_ strEvent;      // 0x08
+	BSFixedString_ctor_ strMsg;      // 0x10
+	BSFixedString_ctor_ strContext;      // 0x18
+	float fDuration;                            // 0x20
+	float fInterval;                            // 0x24
+	float fTimeElapsed;                            // 0x28
+	int32_t uiShowingsLeft;                          // 0x2c
+	uint32_t uiMessageConversionFailures;                         // 0x30
+	uint32_t iGroup;                         // 0x34
+	bool bActive;                             // 0x38
+	bool bGenerateCompletionEvent;                             // 0x39
 	char pad3a[6];
 };
 
-struct ElementArray
+struct BSTArray_HelpMessageManager_Data
 {
 	void BSTArray_ConstructDefaultItems_HelpMessageManager(uint32_t first, uint32_t count) throw();
 
-	Element* data;
+	HelpMessageManager_Data* pBuffer;
 };
 
-void ElementArray::BSTArray_ConstructDefaultItems_HelpMessageManager(uint32_t aiStartIndex, uint32_t aiCount) throw()
+void BSTArray_HelpMessageManager_Data::BSTArray_ConstructDefaultItems_HelpMessageManager(uint32_t aiStartIndex, uint32_t aiCount) throw()
 {
-	Element* e = data + aiStartIndex;
+	HelpMessageManager_Data* e = pBuffer + aiStartIndex;
 	for (uint32_t i = 0; i < aiCount; ++i, ++e)
-		new (e) Element();
+		new (e) HelpMessageManager_Data();
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_HelpMessageManager
 
@@ -1107,7 +1107,7 @@ class BGSMessage;
 class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString*);
 class BSFixedString {
-    const char* data;
+    const char* pData;
 public:
     ~BSFixedString() throw() { BSFixedString_dtor(this); }
 };

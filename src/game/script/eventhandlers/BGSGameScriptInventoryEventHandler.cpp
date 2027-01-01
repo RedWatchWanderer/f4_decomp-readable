@@ -79,21 +79,21 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : ptr(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     BSTSmartPointer& operator=(T* p)
     {
-        T* old = ptr;
+        T* old = pPtr;
         if (p != old)
         {
             if (p)
                 _InterlockedIncrement(&p->refCount);
-            ptr = p;
+            pPtr = p;
             if (old && AtomicDecrement(&old->refCount) == 0)
                 delete old;
         }
         return *this;
     }
-    T* ptr;
+    T* pPtr;
 };
 
 namespace GameScript
@@ -480,7 +480,7 @@ class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -776,23 +776,23 @@ void GameScript::Internal::InventoryFilter::AddFilter(const TESForm* apFilterFor
 
 // @f4 0x141329080  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:174
 namespace ns_GameScript_Internal_InventoryFilter_RemoveFilter {
-struct FilterEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
+    uint32_t Item;
     uint32_t unk04;
-    FilterEntry* next;
+    BSTScatterTableEntry* pNext;
 };
 
 
 struct InventoryFilter
 {
     uint8_t unk00[0x14];
-    uint32_t bucketCount;
-    uint32_t count;
+    uint32_t Filters_uiSize;
+    uint32_t Filters_uiFree;
     uint8_t unk1c[4];
-    FilterEntry* sentinel;
+    BSTScatterTableEntry* Filters_pTerminator;
     uint8_t unk28[8];
-    FilterEntry* table;
+    BSTScatterTableEntry* Filters_pTable;
     void RemoveFilter(const TESForm* form);
 };
 
@@ -805,74 +805,74 @@ void InventoryFilter::RemoveFilter(const TESForm* form)
         uint32_t formId = form->iFormID;
         BSCRC32_GenerateCRC_2(crc, formId, 0);
 
-        FilterEntry* table = this->table;
+        BSTScatterTableEntry* table = this->Filters_pTable;
         if (table == 0)
             return;
 
-        uint32_t index = (bucketCount - 1) & crc;
-        FilterEntry* entry = &table[index];
-        if ((&entry->next)[0] == 0)
+        uint32_t index = (Filters_uiSize - 1) & crc;
+        BSTScatterTableEntry* entry = &table[index];
+        if ((&entry->pNext)[0] == 0)
             return;
 
-        FilterEntry* empty = 0;
-        FilterEntry* previous = empty;
+        BSTScatterTableEntry* empty = 0;
+        BSTScatterTableEntry* previous = empty;
         for (;;) {
-            if (entry->key == formId)
+            if (entry->Item == formId)
                 break;
             previous = entry;
-            entry = (&entry->next)[0];
-            if (entry != (&sentinel)[0])
+            entry = (&entry->pNext)[0];
+            if (entry != (&Filters_pTerminator)[0])
                 continue;
             return;
         }
 
-        if ((&entry->next)[0] == (&sentinel)[0]) {
+        if ((&entry->pNext)[0] == (&Filters_pTerminator)[0]) {
             if (previous != 0)
-                (&previous->next)[0] = (&sentinel)[0];
-            (&entry->next)[0] = empty;
+                (&previous->pNext)[0] = (&Filters_pTerminator)[0];
+            (&entry->pNext)[0] = empty;
         } else {
-            FilterEntry* nextEntry = (&entry->next)[0];
-            (&entry->next)[0] = empty;
-            memcpy_s(entry, sizeof(FilterEntry), nextEntry, sizeof(FilterEntry));
-            (&nextEntry->next)[0] = empty;
+            BSTScatterTableEntry* nextEntry = (&entry->pNext)[0];
+            (&entry->pNext)[0] = empty;
+            memcpy_s(entry, sizeof(BSTScatterTableEntry), nextEntry, sizeof(BSTScatterTableEntry));
+            (&nextEntry->pNext)[0] = empty;
         }
-        (&count)[0]++;
+        (&Filters_uiFree)[0]++;
     } else {
         BSCRC32_GenerateCRC_2(crc, 0, 0);
 
-        FilterEntry* table = this->table;
+        BSTScatterTableEntry* table = this->Filters_pTable;
         if (table == 0)
             return;
 
-        uint32_t index = (bucketCount - 1) & crc;
-        FilterEntry* entry = &table[index];
-        if ((&entry->next)[0] == 0)
+        uint32_t index = (Filters_uiSize - 1) & crc;
+        BSTScatterTableEntry* entry = &table[index];
+        if ((&entry->pNext)[0] == 0)
             return;
 
-        FilterEntry* empty = 0;
+        BSTScatterTableEntry* empty = 0;
         uint32_t key = (uint32_t)(uintptr_t)empty;
-        FilterEntry* previous = empty;
+        BSTScatterTableEntry* previous = empty;
         for (;;) {
-            if (entry->key == key)
+            if (entry->Item == key)
                 break;
             previous = entry;
-            entry = (&entry->next)[0];
-            if (entry != (&sentinel)[0])
+            entry = (&entry->pNext)[0];
+            if (entry != (&Filters_pTerminator)[0])
                 continue;
             return;
         }
 
-        if ((&entry->next)[0] == (&sentinel)[0]) {
+        if ((&entry->pNext)[0] == (&Filters_pTerminator)[0]) {
             if (previous != 0)
-                (&previous->next)[0] = (&sentinel)[0];
-            (&entry->next)[0] = empty;
+                (&previous->pNext)[0] = (&Filters_pTerminator)[0];
+            (&entry->pNext)[0] = empty;
         } else {
-            FilterEntry* nextEntry = (&entry->next)[0];
-            (&entry->next)[0] = empty;
-            memcpy_s(entry, sizeof(FilterEntry), nextEntry, sizeof(FilterEntry));
-            (&nextEntry->next)[0] = empty;
+            BSTScatterTableEntry* nextEntry = (&entry->pNext)[0];
+            (&entry->pNext)[0] = empty;
+            memcpy_s(entry, sizeof(BSTScatterTableEntry), nextEntry, sizeof(BSTScatterTableEntry));
+            (&nextEntry->pNext)[0] = empty;
         }
-        (&count)[0]++;
+        (&Filters_uiFree)[0]++;
     }
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_RemoveFilter
@@ -883,27 +883,27 @@ class TESForm;
 class TESObjectREFR;
 
 // BSTScatterTableEntry<unsigned int, unsigned int, BSTSetKeyValuePolicy>  // src: PDB 1.10.155
-struct FilterEntry
+struct BSTScatterTableEntry
 {
-    unsigned int uiFormID;
-    FilterEntry* pNext;
+    unsigned int Item;
+    BSTScatterTableEntry* pNext;
 };
 
 // BSTScatterTable<unsigned int, unsigned int, ...> holding the filter's form IDs  // src: PDB 1.10.155
-struct FilterSet
+struct BSTSet_unsigned_int
 {
     char pad00[0x0C];
     unsigned int uiSize;     // +0x0C
     char pad10[0x18];
-    FilterEntry* pTable;     // +0x28
+    BSTScatterTableEntry* pTable;     // +0x28
 };
 
 // Arguments the visitor lambda works on.
 struct FilterMatcher
 {
-    bool* pbfound;
-    const TESForm** ppBaseObject;
-    const TESObjectREFR** ppRefr;
+    bool* bfound;
+    const TESForm** apBaseObject;
+    const TESObjectREFR** apRefr;
 };
 
 extern int BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(FilterMatcher* matcher, unsigned int uiFormID);
@@ -919,7 +919,7 @@ public:
 
 private:
     char pad00[0x08];        // BSIntrusiveRefCounted base  // src: PDB 1.10.155
-    FilterSet Filters;       // +0x08  // src: PDB 1.10.155
+    BSTSet_unsigned_int Filters;       // +0x08  // src: PDB 1.10.155
 };
 }
 }
@@ -932,14 +932,14 @@ bool GameScript::Internal::InventoryFilter::PassesFilter(TESForm const* apBaseOb
         return false;
 
     FilterMatcher matcher;
-    matcher.pbfound = &bfound;
-    matcher.ppBaseObject = &apBaseObject;
-    matcher.ppRefr = &apRefr;
+    matcher.bfound = &bfound;
+    matcher.apBaseObject = &apBaseObject;
+    matcher.apRefr = &apRefr;
 
-    FilterEntry* pTable = Filters.pTable;
-    FilterEntry* pEnd = nullptr;
-    FilterEntry* pCurr = nullptr;
-    FilterEntry* pLast = nullptr;
+    BSTScatterTableEntry* pTable = Filters.pTable;
+    BSTScatterTableEntry* pEnd = nullptr;
+    BSTScatterTableEntry* pCurr = nullptr;
+    BSTScatterTableEntry* pLast = nullptr;
 
     if (pTable != nullptr)
     {
@@ -959,7 +959,7 @@ bool GameScript::Internal::InventoryFilter::PassesFilter(TESForm const* apBaseOb
         {
             if (iResult != 1)
                 break;
-            iResult = BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(&matcher, pCurr->uiFormID);
+            iResult = BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(&matcher, pCurr->Item);
             do
                 ++pCurr;
             while (pCurr < pLast && pCurr->pNext == nullptr);
@@ -1037,7 +1037,7 @@ struct WriteFunctor
 union WriteSlot
 {
     uint32_t count;
-    WriteFunctor* functor;
+    WriteFunctor* rFunctor;
 };
 
 void BSTScatterTableBase_ForEachImpl_lambda_1db04ca2(const FilterSet* filters, WriteSlot* slot);
@@ -1071,7 +1071,7 @@ bool GameScript::Internal::InventoryFilter::Save(BSStorage& arStorage) const
         WriteFunctor writeFunctor;
         writeFunctor.bretVal = &bretVal;
         writeFunctor.arStorage = &arStorage;
-        slot.functor = &writeFunctor;
+        slot.rFunctor = &writeFunctor;
         BSTScatterTableBase_ForEachImpl_lambda_1db04ca2(filters, &slot);
     }
     return bretVal;
@@ -1083,7 +1083,7 @@ namespace ns_GameScript_Internal_InventoryFilter_SaveEmpty {
 struct StreamBuffer
 {
     uint8_t unknown000[0x10];
-    int* writePointer;
+    int* pHead;
 };
 
 class BSStorage
@@ -1113,8 +1113,8 @@ bool GameScript_Internal_InventoryFilter_SaveEmpty(BSStorage& arStorage)
     if (result == 0)
     {
         StreamBuffer* buffer = arStorage.upStreamBuffer;
-        *buffer->writePointer = value;
-        ++buffer->writePointer;
+        *buffer->pHead = value;
+        ++buffer->pHead;
     }
     return result == 0;
 }
@@ -1143,7 +1143,7 @@ template <typename K> struct BSTScatterTableDefaultHashPolicy {};
 template <typename K, typename V, typename Policy>
 struct BSTScatterTableEntry {
     K key;
-    BSTScatterTableEntry* next;
+    BSTScatterTableEntry* pNext;
 };
 template <typename K, typename V, typename Policy, typename Hash, typename Alloc, uint32_t N>
 struct BSTScatterTableTraits {};
@@ -1154,12 +1154,12 @@ template <typename Traits>
 class BSTScatterTableBase {
 public:
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    SetEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    SetEntry* pTerminator;
     uint64_t pad18;
-    SetEntry* entries;
+    SetEntry* pTable;
 
     static __forceinline uint32_t Hash(const uint32_t& key) {
         uint32_t crc;
@@ -1169,20 +1169,20 @@ public:
 
     static __forceinline void Construct(SetEntry* e, const uint32_t& k, SetEntry* n) {
         e->key = k;
-        e->next = n;
+        e->pNext = n;
     }
 
     __forceinline SetEntry* GetFreeEntry(SetEntry* table) {
         SetEntry* result = 0;
-        if (freeCount) {
+        if (uiFree) {
             do {
-                lastFree = (lastFree - 1) & (capacity - 1);
-                SetEntry* cand = &table[lastFree];
-                if (!cand->next) {
+                uiLastFree = (uiLastFree - 1) & (uiSize - 1);
+                SetEntry* cand = &table[uiLastFree];
+                if (!cand->pNext) {
                     result = cand;
                 }
             } while (!result);
-            --freeCount;
+            --uiFree;
         }
         return result;
     }
@@ -1191,11 +1191,11 @@ public:
         if (!table) {
             return false;
         }
-        uint32_t mask = capacity - 1;
+        uint32_t mask = uiSize - 1;
         SetEntry* entry = &table[hash & mask];
-        if (!entry->next) {
-            Construct(entry, key, sentinel);
-            --freeCount;
+        if (!entry->pNext) {
+            Construct(entry, key, pTerminator);
+            --uiFree;
             return true;
         }
         SetEntry* cur = entry;
@@ -1203,33 +1203,33 @@ public:
             if (cur->key == key) {
                 return true;
             }
-            cur = cur->next;
-        } while (cur != sentinel);
+            cur = cur->pNext;
+        } while (cur != pTerminator);
 
         SetEntry* freeEntry = GetFreeEntry(table);
         if (!freeEntry) {
             return false;
         }
 
-        SetEntry* home = &table[Hash(entry->key) & (capacity - 1)];
+        SetEntry* home = &table[Hash(entry->key) & (uiSize - 1)];
         if (entry == home) {
-            Construct(freeEntry, key, entry->next);
-            entry->next = freeEntry;
+            Construct(freeEntry, key, entry->pNext);
+            entry->pNext = freeEntry;
         } else {
             SetEntry* prev = home;
-            while (prev->next != entry) {
-                prev = prev->next;
+            while (prev->pNext != entry) {
+                prev = prev->pNext;
             }
             memcpy_s(freeEntry, sizeof(SetEntry), entry, sizeof(SetEntry));
-            prev->next = freeEntry;
-            Construct(entry, key, sentinel);
+            prev->pNext = freeEntry;
+            Construct(entry, key, pTerminator);
         }
         return true;
     }
 
     __forceinline void Insert(const uint32_t& key) {
         uint32_t hash = Hash(key);
-        while (!SetAt(entries, hash, key)) {
+        while (!SetAt(pTable, hash, key)) {
             Rehash();
         }
     }
@@ -1316,33 +1316,33 @@ void InventoryFilter::DumpEventInformationToLog(void* apLinePrefix, void* arLogg
 
 // @f4 0x141329800  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:191
 namespace ns_BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call {
-struct EvalNode
+struct TESForm
 {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
 };
 
 struct EvalContext
 {
-    bool* status;
-    void** left;
-    void** right;
+    bool* bfound;
+    void** apBaseObject;
+    void** apRefr;
 };
 
-EvalNode* TESForm_GetFormByNumericID(int type);
-void BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5(EvalNode* node, void** args);
+TESForm* TESForm_GetFormByNumericID(int type);
+void BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5(TESForm* node, void** args);
 bool SimpleFormPassesFilter_TESForm_TESObjectREFR(void* left, void* right);
 
 bool BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(EvalContext* context, int auiFormID)
 {
-    EvalNode* pfilterForm = TESForm_GetFormByNumericID(auiFormID);
-    void* rightValue = *context->right;
-    void* leftValue = *context->left;
+    TESForm* pfilterForm = TESForm_GetFormByNumericID(auiFormID);
+    void* rightValue = *context->apRefr;
+    void* leftValue = *context->apBaseObject;
     bool failed = pfilterForm == 0;
 
     if (!failed && leftValue != 0)
     {
-        if (pfilterForm->unk1a == 0x5e)
+        if (pfilterForm->cFormType == 0x5e)
         {
             void* args[3];
             args[0] = &failed;
@@ -1356,8 +1356,8 @@ bool BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(EvalContex
         }
     }
 
-    *context->status = failed;
-    return *context->status == 0;
+    *context->bfound = failed;
+    return *context->bfound == 0;
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call
 
@@ -1493,9 +1493,9 @@ public:
 };
 
 struct lambda_131d4fd078bb4d82eb8320ba562fe43d {
-    bool& rbSuccess;
+    bool& bretVal;
     BSStorage& rStorage;
-    const IVMSaveLoadInterface* pHandlePolicy;
+    const IVMSaveLoadInterface* aSaveLoadInterface;
 
     BSContainer::ForEachResult operator()(void* const& apObject, const GameScript::Internal::InventoryFilter* const& apFilter) const;
 };
@@ -1503,13 +1503,13 @@ struct lambda_131d4fd078bb4d82eb8320ba562fe43d {
 // src: PC_PDB_2019 0x141329aa0
 BSContainer::ForEachResult lambda_131d4fd078bb4d82eb8320ba562fe43d::operator()(void* const& apObject, const GameScript::Internal::InventoryFilter* const& apFilter) const
 {
-    rbSuccess = rbSuccess && (rStorage.WriteValue(pHandlePolicy->GetSaveHandleForObject(apObject)) == BSStorageDefs::kNone);
+    bretVal = bretVal && (rStorage.WriteValue(aSaveLoadInterface->GetSaveHandleForObject(apObject)) == BSStorageDefs::kNone);
     if (apFilter) {
-        rbSuccess = rbSuccess && apFilter->Save(rStorage);
+        bretVal = bretVal && apFilter->Save(rStorage);
     } else {
-        rbSuccess = rbSuccess && GameScript::Internal::InventoryFilter::SaveEmpty(rStorage);
+        bretVal = bretVal && GameScript::Internal::InventoryFilter::SaveEmpty(rStorage);
     }
-    return rbSuccess ? BSContainer::kContinue : BSContainer::kStop;
+    return bretVal ? BSContainer::kContinue : BSContainer::kStop;
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call
 
@@ -1554,7 +1554,7 @@ namespace BSScript
     class TypeInfo
     {
     public:
-        uint64_t uiRawType;
+        uint64_t uData;
     };
 
     class Variable
@@ -1564,7 +1564,7 @@ namespace BSScript
         Variable& operator=(Variable&& aRhs) throw()
         {
             std::swap(aRhs.VarType, VarType);
-            std::swap(aRhs.uValue.p, uValue.p);
+            std::swap(aRhs.uiValue.p, uiValue.p);
             return *this;
         }
         TypeInfo VarType;       // 0x00
@@ -1572,7 +1572,7 @@ namespace BSScript
         {
             int64_t i;
             void* p;
-        } uValue;               // 0x08
+        } uiValue;               // 0x08
 
     private:
         void Cleanup() throw();
@@ -1602,9 +1602,9 @@ struct Holder { char pad[0x38]; void* pVM; };
 // Lambda in BGSGameScriptInventoryEventHandler.cpp; captures by reference.
 struct LocalLambda
 {
-    TESObjectREFR*& rpFirst;
-    Holder& rHolder;
-    TESObjectREFR*& rpSecond;
+    TESObjectREFR*& pnewContainer;
+    Holder& __this;
+    TESObjectREFR*& poldContainer;
 
     bool BGSGameScriptInventoryEventHandler_lambda_3786e970_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) throw();
 };
@@ -1615,11 +1615,11 @@ bool LocalLambda::BGSGameScriptInventoryEventHandler_lambda_3786e970_operator_ca
     ScopedMemoryContext scope(0x12);
     arArgs.SetSize(2);
     {
-        BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler(rpFirst, rHolder.pVM);
+        BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler(pnewContainer, __this.pVM);
         arArgs[0] = std::move(var);
     }
     {
-        BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler(rpSecond, rHolder.pVM);
+        BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler(poldContainer, __this.pVM);
         arArgs[1] = std::move(var);
     }
     return true;
@@ -1645,7 +1645,7 @@ namespace BSScript
     class TypeInfo
     {
     public:
-        uint64_t uiRawType;
+        uint64_t uData;
     };
 
     class Variable
@@ -1655,7 +1655,7 @@ namespace BSScript
         Variable& operator=(Variable&& aRhs) throw()
         {
             std::swap(aRhs.VarType, VarType);
-            std::swap(aRhs.uValue.p, uValue.p);
+            std::swap(aRhs.uiValue.p, uiValue.p);
             return *this;
         }
         TypeInfo VarType;       // 0x00
@@ -1663,7 +1663,7 @@ namespace BSScript
         {
             int64_t i;
             void* p;
-        } uValue;               // 0x08
+        } uiValue;               // 0x08
 
     private:
         void Cleanup() throw();
@@ -1694,9 +1694,9 @@ struct Holder { char pad[0x38]; void* pVM; };
 // Lambda in BGSGameScriptInventoryEventHandler.cpp; captures by reference.
 struct LocalLambda
 {
-    TESObjectREFR*& rpFirst;
-    Holder& rHolder;
-    TESObjectREFR*& rpSecond;
+    TESObjectREFR*& pbaseObj;
+    Holder& __this;
+    TESObjectREFR*& prefr;
 
     bool BGSGameScriptInventoryEventHandler_lambda_3786e970_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) throw();
 };
@@ -1707,11 +1707,11 @@ bool LocalLambda::BGSGameScriptInventoryEventHandler_lambda_3786e970_operator_ca
     ScopedMemoryContext scope(0x12);
     arArgs.SetSize(2);
     {
-        BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryEventHandler(rpFirst, rHolder.pVM);
+        BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryEventHandler(pbaseObj, __this.pVM);
         arArgs[0] = std::move(var);
     }
     {
-        BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler(rpSecond, rHolder.pVM);
+        BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryEventHandler(prefr, __this.pVM);
         arArgs[1] = std::move(var);
     }
     return true;
@@ -1734,21 +1734,21 @@ public:
 
 class Variable {
 public:
-    Variable(const TypeInfo& t) : type(t), data(0) {}
+    Variable(const TypeInfo& t) : VarType(t), uiValue(0) {}
     void ReplaceWith(Variable& other) {
-        std::swap(other.type, type);
-        std::swap(other.data, data);
+        std::swap(other.VarType, VarType);
+        std::swap(other.uiValue, uiValue);
         other.Cleanup();
     }
     void FromString(const BSFixedString& value);
     void FromFloat(float f) {
-        if (type.GetRawType() == TypeInfo::kFloat)
-            data = *(uint32_t*)&f;
+        if (VarType.GetRawType() == TypeInfo::kFloat)
+            uiValue = *(uint32_t*)&f;
     }
 private:
     void Cleanup();
-    TypeInfo type;
-    uint64_t data;
+    TypeInfo VarType;
+    uint64_t uiValue;
 };
 }
 
@@ -1765,9 +1765,9 @@ template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
 struct HolotapeChatterEvent {
-    TESObjectREFR* source;
-    BSFixedString chatter;
-    float time;
+    TESObjectREFR* spRef;
+    BSFixedString strChatter;
+    float fNumericData;
 };
 
 class ThreadMemoryContext {
@@ -1784,7 +1784,7 @@ private:
 
 struct HolotapeChatterCallback {
     bool BGSGameScriptInventoryEventHandler_lambda_ce7b2ef8_operator_call(BSScrapArray<BSScript::Variable>& arArgs) const;
-    const HolotapeChatterEvent* event;
+    const HolotapeChatterEvent* arEvt;
 };
 
 // src: PC_PDB_2019 0x14132a1c0 (lambda operator() in BGSGameScriptInventoryEventHandler.cpp)
@@ -1793,11 +1793,11 @@ bool HolotapeChatterCallback::BGSGameScriptInventoryEventHandler_lambda_ce7b2ef8
     arArgs.SetSize(2);
     {
         BSScript::Variable argument(BSScript::TypeInfo::kString);
-        argument.FromString(event->chatter);
+        argument.FromString(arEvt->strChatter);
         arArgs[0].ReplaceWith(argument);
     }
     {
-        const float time = event->time;
+        const float time = arEvt->fNumericData;
         BSScript::Variable argument(BSScript::TypeInfo::kFloat);
         argument.FromFloat(time);
         arArgs[1].ReplaceWith(argument);
@@ -1818,23 +1818,23 @@ public:
 };
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
-struct FormatBuffer
+struct BSStaticStringT_1024
 {
-    char        text[0x400];
-    const char* result;
+    char        pMemberString[0x400];
+    const char* pString;
     int         length;
 
-    FormatBuffer() : result(0), length(0) {}
+    BSStaticStringT_1024() : pString(0), length(0) {}
 };
 
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* a_buffer, const char* a_format, ...);
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* a_buffer, const char* a_format, ...);
 
 // Builds the "Animation Events:" header line, prefixed by the owner's indent string.
 void BGSGameScriptInventoryEventHandler_lambda_4e0beadb_operator_call(const lambda_4e0beadb* a_prefix, BSFixedString* arMessage)
 {
-    FormatBuffer buffer;
+    BSStaticStringT_1024 buffer;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%sInventory Filters:", a_prefix->apLinePrefix);
-    *arMessage = buffer.result ? buffer.result : "";
+    *arMessage = buffer.pString ? buffer.pString : "";
 }
 }   // namespace ns_BGSGameScriptInventoryEventHandler_lambda_4e0beadb_operator_call
 
@@ -1861,11 +1861,11 @@ struct Target {
     uint64_t unk10;
 };
 
-struct Output {
-    Target* target;
+struct BSTSmartPointer_GameScript_Internal_InventoryFilter {
+    Target* pPtr;
 };
 
-struct Info {
+struct BSStaticStringT_64 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1874,18 +1874,18 @@ struct Info {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    void* unk40;
+    void* pString;
 };
 
 struct Context {
-    void* unk00;
-    uint64_t unk08;
-    void* unk10;
-    Info* unk18;
+    void* aObject;
+    uint64_t aScriptName;
+    void* arLogger;
+    BSStaticStringT_64* indentedPrefix;
 };
 
-struct Message {
-    void* function;
+struct BSTSmartPointer_BSScript_Object {
+    void* pPtr;
 };
 
 struct FixedString {
@@ -1930,16 +1930,16 @@ void BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(MessageData* data,
 void BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(void* target, Slots** indirect);
 }
 
-int BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call(Context* context, Message* message, Output* aspFilter)
+int BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call(Context* context, BSTSmartPointer_BSScript_Object* message, BSTSmartPointer_GameScript_Internal_InventoryFilter* aspFilter)
 {
-    if (message->function != 0 && BSScript_Object_GetHandle(message->function) == context->unk00 &&
-        (!BSFixedString_QLength(&context->unk08) || BSScript_IsTypeOrParentType(&context->unk08, message->function)))
+    if (message->pPtr != 0 && BSScript_Object_GetHandle(message->pPtr) == context->aObject &&
+        (!BSFixedString_QLength(&context->aScriptName) || BSScript_IsTypeOrParentType(&context->aScriptName, message->pPtr)))
     {
 
     Slots slots;
-    slots.first = context->unk18;
+    slots.first = context->indentedPrefix;
     slots.second = message;
-    void* object = context->unk10;
+    void* object = context->arLogger;
 
     CachedError error;
     BSScript_ICachedErrorMessage_ctor(&error);
@@ -1958,18 +1958,18 @@ int BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call(Context* co
     filterPrefix.name.length = 0;
 
     void* name = fallback;
-    if (context->unk18->unk40 != 0)
-        name = context->unk18->unk40;
+    if (context->indentedPrefix->pString != 0)
+        name = context->indentedPrefix->pString;
     BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(&filterPrefix, "%s\t", name);
 
     if (filterPrefix.name.data != 0)
         fallback = filterPrefix.name.data;
 
-    slots.first = context->unk10;
+    slots.first = context->arLogger;
     void* finalName = fallback;
     slots.second = &finalName;
     Slots* indirect = &slots;
-    BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(&aspFilter->target->unk10, &indirect);
+    BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(&aspFilter->pPtr->unk10, &indirect);
 
     }
     return BSContainer::Continue;
@@ -2008,15 +2008,15 @@ public:
 };
 
 // Fixed-capacity text builder the engine's formatting helper writes through.
-struct TextBuffer
+struct BSStaticStringT_1024
 {
-    char buffer[0x400];   // +0x000
-    const char* data;     // +0x400
+    char pMemberString[0x400];   // +0x000
+    const char* pString;     // +0x400
     uint32_t length;      // +0x408
 
-    TextBuffer() : data(0), length(0) {}
+    BSStaticStringT_1024() : pString(0), length(0) {}
 
-    const char* c_str() const { return data ? data : ""; }
+    const char* c_str() const { return pString ? pString : ""; }
 };
 
 BSFixedString& BGSGameScriptInventoryEventHandler_lambda_93e4c1ed_operator_call(InventoryRef* self, BSFixedString& arMessage)
@@ -2025,7 +2025,7 @@ BSFixedString& BGSGameScriptInventoryEventHandler_lambda_93e4c1ed_operator_call(
 
     BSScript_Object_CastToString(self->dataHolder->value, objectString, 0x400, 0);
 
-    TextBuffer buffer;
+    BSStaticStringT_1024 buffer;
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "%s%s contains inventory filters:",
                   self->nameHolder->name ? self->nameHolder->name : "",
                   objectString);
@@ -2071,21 +2071,21 @@ struct ObjectTypeInfo
 {
     virtual ~ObjectTypeInfo();
 
-    long refCount;                   // 0x08
-    BSFixedString name;              // 0x10
+    long uiRefCount;                   // 0x08
+    BSFixedString sName;              // 0x10
 };
 
 // Holds a reference to a script class description.
-struct ObjectTypeInfoPointer
+struct BSTSmartPointer_BSScript_ObjectTypeInfo
 {
     void Release()
     {
-        ObjectTypeInfo* typeInfo = pointer;
-        if (typeInfo && _InterlockedDecrement(&typeInfo->refCount) == 0)
+        ObjectTypeInfo* typeInfo = pPtr;
+        if (typeInfo && _InterlockedDecrement(&typeInfo->uiRefCount) == 0)
             delete typeInfo;
     }
 
-    ObjectTypeInfo* pointer;
+    ObjectTypeInfo* pPtr;
 };
 
 // A script variable's type: a raw type code, or a class pointer tagged in bit 0
@@ -2111,7 +2111,7 @@ struct TypeInfo
     };
 };
 
-TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const ObjectTypeInfoPointer* typeInfo, bool isArray);
+TypeInfo* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(TypeInfo* type, const BSTSmartPointer_BSScript_ObjectTypeInfo* typeInfo, bool isArray);
 TypeInfo* BSScript_TypeInfo_ctor_ObjectTypeInfo(TypeInfo* type, ObjectTypeInfo* typeInfo, bool isArray);
 // Returns the class a type names, or null.
 ObjectTypeInfo* BSScript_TypeInfo_GetObjectTypeInfo(const TypeInfo* type);
@@ -2130,11 +2130,11 @@ void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // Holds a reference to a bound script object.
-struct ObjectPointer
+struct BSTSmartPointer_BSScript_Object
 {
     void Release()
     {
-        Object* object = pointer;
+        Object* object = pPtr;
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
@@ -2144,7 +2144,7 @@ struct ObjectPointer
         }
     }
 
-    Object* pointer;
+    Object* pPtr;
 };
 
 // A script value: its type and its data.
@@ -2152,18 +2152,18 @@ struct Variable
 {
     void Clear()
     {
-        type.Reset();
-        value = 0;
+        VarType.Reset();
+        uiValue = 0;
     }
 
-    TypeInfo type;                   // 0x00
-    uint64_t value;                  // 0x08
+    TypeInfo VarType;                   // 0x00
+    uint64_t uiValue;                  // 0x08
 };
 
 // Releases what a variable holds.
 void BSScript_Variable_Cleanup(Variable* variable);
 // Stores an object in the variable.
-void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const ObjectPointer* object);
+void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const BSTSmartPointer_BSScript_Object* object);
 
 // Maps game objects to script handles.
 struct IObjectHandlePolicy
@@ -2190,7 +2190,7 @@ struct IVirtualMachine
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk40();
-    virtual bool GetScriptObjectType(uint32_t formType, ObjectTypeInfoPointer& typeInfo);
+    virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer_BSScript_ObjectTypeInfo& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
     virtual void GetTypeIDForScriptObject();
@@ -2204,7 +2204,7 @@ struct IVirtualMachine
     virtual void GetScriptStructTypeNoLoad();
     virtual void GetChildStructTypes();
     virtual void UnkB0();
-    virtual bool CreateObject(const BSFixedString& className, ObjectPointer& object);
+    virtual bool CreateObject(const BSFixedString& className, BSTSmartPointer_BSScript_Object& object);
     virtual void CreateStruct();
     virtual void UnkC8();
     virtual void UnkD0();
@@ -2212,7 +2212,7 @@ struct IVirtualMachine
     virtual void UnkE0();
     virtual void UnkE8();
     virtual void ForEachBoundObject();
-    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, ObjectPointer& object, bool exactMatch);
+    virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, BSTSmartPointer_BSScript_Object& object, bool exactMatch);
     virtual void MoveBoundObjects();
     virtual void ResetAllBoundObjects();
     virtual void CastObject();
@@ -2236,7 +2236,7 @@ struct IVirtualMachine
 };
 
 // Attaches a newly created script object to the game object.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHandler(ObjectPointer* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHandler(BSTSmartPointer_BSScript_Object* object, const void* form, IObjectHandlePolicy* policy, IVirtualMachine* vm);
 
 // Builds the script variable for a game object of form type 0x40: finds the
 // script object bound to it, or creates and binds one, and returns it.
@@ -2248,8 +2248,8 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInvento
     {
         TypeInfo type;
         {
-            ObjectTypeInfoPointer typeInfo;
-            typeInfo.pointer = NULL;
+            BSTSmartPointer_BSScript_ObjectTypeInfo typeInfo;
+            typeInfo.pPtr = NULL;
             TypeInfo found;
             TypeInfo fallback;
             const TypeInfo* source;
@@ -2266,26 +2266,26 @@ Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInvento
         }
 
         ObjectTypeInfo* typeInfo = BSScript_TypeInfo_GetObjectTypeInfo(&type);
-        ObjectPointer pnewObj;
-        pnewObj.pointer = NULL;
+        BSTSmartPointer_BSScript_Object pnewObj;
+        pnewObj.pPtr = NULL;
         uint64_t handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x40, form);
-        const char* className = BSFixedString_QString(&typeInfo->name);
+        const char* className = BSFixedString_QString(&typeInfo->sName);
         if (!arVM->FindBoundObject(handle, className, false, pnewObj, false)
-            && arVM->CreateObject(typeInfo->name, pnewObj) && pnewObj.pointer)
+            && arVM->CreateObject(typeInfo->sName, pnewObj) && pnewObj.pPtr)
         {
             BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHandler(&pnewObj, form, arVM->GetObjectHandlePolicy(), arVM);
         }
 
-        if (pnewObj.pointer)
+        if (pnewObj.pPtr)
         {
             TypeInfo objectType;
             const TypeInfo* newType = BSScript_TypeInfo_ctor_ObjectTypeInfo(&objectType, typeInfo, false);
             Variable previous;
-            TypeInfo oldType = result.type;
-            result.type = *newType;
-            previous.type = oldType;
-            previous.value = result.value;
-            result.value = 0;
+            TypeInfo oldType = result.VarType;
+            result.VarType = *newType;
+            previous.VarType = oldType;
+            previous.uiValue = result.uiValue;
+            result.uiValue = 0;
             BSScript_Variable_Cleanup(&previous);
             BSScript_Variable_FromObject_BSScriptVariable(&result, &pnewObj);
         }
@@ -2367,7 +2367,7 @@ struct ObjectTypeInfo
     virtual void* destroy(uint32_t flags);
     uint32_t uiRefCount;
     uint32_t field_0c;
-    uint8_t field_10;
+    void* sName;
 };
 
 struct Object
@@ -2376,9 +2376,9 @@ struct Object
     ObjectTypeInfo* pType;
 };
 
-struct Wrapper
+struct BSTSmartPointer_BSScript_Object
 {
-    Object* node;
+    Object* pPtr;
 };
 
 struct IObjectHandlePolicy
@@ -2455,15 +2455,15 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHandler(Wrapper* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryEventHandler(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->pType) {
-        shared = wrapper->node->pType;
+    if (wrapper->pPtr->pType) {
+        shared = wrapper->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+    if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
@@ -2494,8 +2494,8 @@ struct Object {
     NiObjectNET* pType;  // 08
 };
 
-struct Owner {
-    Object* data;  // 00
+struct BSTSmartPointer_BSScript_Object {
+    Object* pPtr;  // 00
 };
 
 struct IObjectHandlePolicy {
@@ -2539,14 +2539,14 @@ struct IVirtualMachine : Registry {
     virtual void* GetObjectBindPolicy();  // 1A8
 };
 
-void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
+void BSScript_ObjectBindPolicy_BindObject(void* manager, BSTSmartPointer_BSScript_Object* owner, void* item);
 
-void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler(Owner* owner, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler(BSTSmartPointer_BSScript_Object* owner, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     uint32_t index = 0;
     NiObjectNET* object = 0;
-    if (owner->data->pType) {
-        object = owner->data->pType;
+    if (owner->pPtr->pType) {
+        object = owner->pPtr->pType;
         _InterlockedIncrement(&object->refCount);
     }
     if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
@@ -2595,17 +2595,17 @@ char* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_Bind(char* sel
 // @f4 0x14132b9a0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_InventoryFilter {
 // Pooled key handle: equality compares the pointers; destroyed out of line.  src: reasoned (layout from use)
-struct ScatterTableKey {
-    bool operator==(const ScatterTableKey& other) const { return data == other.data; }
-    const void* data;
+struct BSTSmartPointer_BSScript_Object {
+    bool operator==(const BSTSmartPointer_BSScript_Object& other) const { return pPtr == other.pPtr; }
+    const void* pPtr;
 };
-extern void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(ScatterTableKey* key);
+extern void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(BSTSmartPointer_BSScript_Object* key);
 
-struct ScatterTableEntry
+struct BSTScatterTableEntry
 {
-    ScatterTableKey key;
-    uint64_t value;
-    ScatterTableEntry* next;
+    BSTSmartPointer_BSScript_Object Key;
+    uint64_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ScatterTable
@@ -2614,36 +2614,36 @@ struct ScatterTable
     uint32_t capacity;
     uint32_t free;
     uint32_t good;
-    ScatterTableEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 };
 
 // src: reasoned name (BSTScatterTable remove keyed by a pooled handle: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const ScatterTableKey* arKey)
+bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTSmartPointer_BSScript_Object* arKey)
 {
     bool bresult = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Key == *arKey) {
                     bresult = true;
-                    ScatterTableEntry* next = entry->next;
+                    BSTScatterTableEntry* next = entry->pNext;
                     if (next == table->sentinel) {
                         if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(&entry->key);
+                            previous->pNext = table->sentinel;
+                        entry->pNext = 0;
+                        BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(&entry->Key);
                     } else {
-                        entry->next = 0;
-                        BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(&entry->key);
+                        entry->pNext = 0;
+                        BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(&entry->Key);
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
                     ++table->free;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!bresult && entry != table->sentinel);
         }
@@ -2659,11 +2659,11 @@ void std_Func_class_Do_alloc_TESObjectREFR(void* self, const void* descriptor, v
 
 struct Descriptor
 {
-    uint64_t a;
-    uint64_t b;
-    uint64_t c;
-    uint64_t d;
-    uint64_t e;
+    uint64_t _Myfun___this;
+    uint64_t _Myfun_pbaseObj;
+    uint64_t _Myfun_arEvt;
+    uint64_t _Myfun_pitemReference;
+    uint64_t _Mybargs__Myfirst;
 };
 
 void* BSCore_CreateThreadScrapFunction_Bind(void* self, const Descriptor* arFunctor)
@@ -2701,23 +2701,23 @@ void BSTSetBase_ForEach_lambda_8d8b4e27(void* self, void* arFunctor)
 namespace ns_BSTSetBase_ForEach_lambda_eef4d553 {
 extern "C" uint32_t BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(void* visitor, uint32_t key);
 
-struct Entry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Item;
     uint32_t padKey;
-    Entry* next;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -2729,33 +2729,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTSetBase {
     uint8_t pad0[0xC];
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied hash-table entries until visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void* arFunctor) {
+void TraverseEntries(BSTSetBase* table, void* arFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(arFunctor, it.cur->key);
+        cont = BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(arFunctor, it.cur->Item);
         it.Advance();
     }
 }
@@ -2763,10 +2763,10 @@ void TraverseEntries(Table* table, void* arFunctor) {
 
 // @f4 0x14132be60  shared/tesforms/gameplay/BGSListForm.h:130
 namespace ns_BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5 {
-struct IndexBuffer {
-    uint32_t* values;
+struct BSTArray_unsigned_int {
+    uint32_t* pBuffer;
     uint64_t unk08;
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct BGSListForm {
@@ -2777,13 +2777,13 @@ struct BGSListForm {
     void** ArrayOfForms_pBuffer;
     uint64_t unk28;
     uint32_t ArrayOfForms_iSize;
-    IndexBuffer* pScriptAddedTempFormA;
+    BSTArray_unsigned_int* pScriptAddedTempFormA;
 };
 
 struct State {
-    uint8_t* result;
-    void** first;
-    void** second;
+    uint8_t* bretVal;
+    void** apBaseObjectToCheck;
+    void** apRefrToCheck;
 };
 
 uint8_t SimpleFormPassesFilter_TESForm_TESObjectREFR(void* a, void* b);
@@ -2796,19 +2796,19 @@ void BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5(BGSListForm* source, Sta
 
     for (; i < source->ArrayOfForms_iSize && ok == 1; ++i) {
         void* item = source->ArrayOfForms_pBuffer[i];
-        void** second = arFunc->second;
-        void** first = arFunc->first;
-        *arFunc->result = reinterpret_cast<uint8_t (*)(void*, void*, void*)>(SimpleFormPassesFilter_TESForm_TESObjectREFR)(*first, *second, item);
-        ok = (*arFunc->result == 0);
+        void** second = arFunc->apRefrToCheck;
+        void** first = arFunc->apBaseObjectToCheck;
+        *arFunc->bretVal = reinterpret_cast<uint8_t (*)(void*, void*, void*)>(SimpleFormPassesFilter_TESForm_TESObjectREFR)(*first, *second, item);
+        ok = (*arFunc->bretVal == 0);
     }
 
     if (source->pScriptAddedTempFormA && ok == 1) {
-        for (i = 0; i < source->pScriptAddedTempFormA->count && ok == 1; ++i) {
-            void* item = TESForm_GetFormByNumericID(source->pScriptAddedTempFormA->values[i]);
-            void** second = arFunc->second;
-            void** first = arFunc->first;
-            *arFunc->result = reinterpret_cast<uint8_t (*)(void*, void*, void*)>(SimpleFormPassesFilter_TESForm_TESObjectREFR)(*first, *second, item);
-            ok = (*arFunc->result == 0);
+        for (i = 0; i < source->pScriptAddedTempFormA->iSize && ok == 1; ++i) {
+            void* item = TESForm_GetFormByNumericID(source->pScriptAddedTempFormA->pBuffer[i]);
+            void** second = arFunc->apRefrToCheck;
+            void** first = arFunc->apBaseObjectToCheck;
+            *arFunc->bretVal = reinterpret_cast<uint8_t (*)(void*, void*, void*)>(SimpleFormPassesFilter_TESForm_TESObjectREFR)(*first, *second, item);
+            ok = (*arFunc->bretVal == 0);
         }
     }
 }
@@ -2818,47 +2818,47 @@ void BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5(BGSListForm* source, Sta
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_131d4fd0 {
 int BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call(void* context, void* key, void* value);
 
-struct Entry {
-    uint64_t field_00;
-    uint64_t field_08;
-    void* field_10;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    uint64_t Value;
+    void* pNext;
 };
 
-static bool IsEmpty(const Entry* current, const Entry* limit) { return current < limit && current->field_10 == 0; }
+static bool IsEmpty(const BSTScatterTableEntry* current, const BSTScatterTableEntry* limit) { return current < limit && current->pNext == 0; }
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     uint64_t field_18;
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
-    Entry* end() const
+    BSTScatterTableEntry* end() const
     {
-        return entries ? entries + count : 0;
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Calls a function on each occupied entry until it returns something other than one.
-void BSTScatterTableBase_ForEachImpl_lambda_131d4fd0(Table* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_131d4fd0(BSTScatterTableBase* table, void* aFunctor)
 {
-    Entry* current = 0;
-    Entry* limit = 0;
-    if (table->entries) {
-        current = table->entries;
-        limit = table->entries + table->count;
+    BSTScatterTableEntry* current = 0;
+    BSTScatterTableEntry* limit = 0;
+    if (table->pTable) {
+        current = table->pTable;
+        limit = table->pTable + table->uiSize;
         while (IsEmpty(current, limit))
             ++current;
     }
-    Entry* end = table->end();
+    BSTScatterTableEntry* end = table->end();
     int result = 1;
     while (current != end && result == 1) {
-        result = BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call(aFunctor, current, &current->field_08);
+        result = BGSGameScriptInventoryEventHandler_lambda_131d4fd0_operator_call(aFunctor, current, &current->Value);
         do {
             ++current;
-        } while (current < limit && current->field_10 == 0);
+        } while (current < limit && current->pNext == 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_131d4fd0
@@ -2868,8 +2868,8 @@ namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfa19c96 {
 // BSTScatterTableEntry  // src: PDB 1.10.155
 struct BSTScatterTableEntry
 {
-    void* key;
-    void* value;
+    void* Key;
+    void* Value;
     BSTScatterTableEntry* pNext;
 };
 
@@ -2911,7 +2911,7 @@ void BSTScatterTableBase::ForEachImpl(const void* aFunctor)
         if (result != 1) {
             break;
         }
-        result = BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call(aFunctor, pCurr, &pCurr->value);
+        result = BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call(aFunctor, pCurr, &pCurr->Value);
         do {
             ++pCurr;
         } while (pCurr < pLast && pCurr->pNext == nullptr);
@@ -2953,8 +2953,8 @@ static_assert(sizeof(InventoryFormSetTable) == 40, "table layout");
 
 // State the shim functor closes over.
 struct InventoryErrorSource {
-    void* m_logger;
-    BSFixedString* m_text;
+    void* arLogger;
+    BSFixedString* apLinePrefix;
 };
 
 // The functor's captured values: the message text and the offending form.
@@ -2971,7 +2971,7 @@ struct CachedInventoryErrorMessage {
 };
 
 struct InventoryEventForEachFunctor {
-    InventoryErrorSource* m_source;
+    InventoryErrorSource* rFunctor;
 };
 
 void BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(InventoryFormSetTable const* self, InventoryEventForEachFunctor const* aFunctor)
@@ -2993,7 +2993,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(InventoryFormSetTable const
         return;
 
     do {
-        void* pSrcLog = aFunctor->m_source;
+        void* pSrcLog = aFunctor->rFunctor;
         TESForm* pForm = TESForm::GetFormByNumericID(p->key);
         void* pText = ((void**)pSrcLog)[1];
         void* pTextData = *(void**)pText;
@@ -3020,23 +3020,23 @@ void BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(InventoryFormSetTable const
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_eef4d553 {
 extern "C" uint32_t BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(void* visitor, uint32_t key);
 
-struct Entry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Item;
     uint32_t padKey;
-    Entry* next;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry* cur;
+    BSTScatterTableEntry* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -3048,33 +3048,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied hash-table entries until indirect visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void** aFunctor) {
+void TraverseEntries(BSTScatterTableBase* table, void** aFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(*aFunctor, it.cur->key);
+        cont = BGSGameScriptInventoryEventHandler_lambda_eef4d553_operator_call(*aFunctor, it.cur->Item);
         it.Advance();
     }
 }
@@ -3131,11 +3131,11 @@ bool WriteFormIDToSave(BSStorage& storage, uint32_t formID);
 
 // A hash table: a set of form ids.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
-class FormIDSet {
+class BSTScatterTableBase {
 public:
     struct Entry {
-        uint32_t key;
-        Entry* next;
+        uint32_t Item;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<uint,BSTScatterTableDefaultHashPolicy,BSTScatterTableH  // src: modding community (Buffout 4 PDB)
@@ -3143,9 +3143,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_lambda_1db04ca2(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_1db04ca2823299075effd8511c5ece2a_: writes each form id until one fails (its type has no name in C++).
@@ -3173,29 +3173,29 @@ struct SetForEachShimFunctor {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void FormIDSet::BSTScatterTableBase_ForEachImpl_lambda_1db04ca2<SetForEachShimFunctor<WriteFormIDs>>(SetForEachShimFunctor<WriteFormIDs>& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_1db04ca2<SetForEachShimFunctor<WriteFormIDs>>(SetForEachShimFunctor<WriteFormIDs>& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult eresult = BSContainer::kContinue;
     while (entry != stop && eresult == BSContainer::kContinue) {
-        eresult = functor(entry->key);
+        eresult = functor(entry->Item);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_1db04ca2
@@ -3235,14 +3235,14 @@ struct Slot {
     void* field_10;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* field_18;
-    Slot* data;
+    Slot* pTable;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3252,11 +3252,11 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_InventoryFilter(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_InventoryFilter(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->data;
+    Slot* slot = container->pTable;
     if (slot) {
-        uint32_t uisize = container->count;
+        uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
@@ -3269,18 +3269,18 @@ void BSTScatterTableBase_KillTable_InventoryFilter(Container* container, void (*
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            void* memory = container->data;
+            void* memory = container->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->count = 0;
-            container->data = 0;
+            container->uiSize = 0;
+            container->pTable = 0;
         }
     } else {
-        container->count = 0;
+        container->uiSize = 0;
     }
-    container->field_08 = container->count;
-    container->field_0c = container->count;
+    container->uiFree = container->uiSize;
+    container->uiLastFree = container->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_InventoryFilter
 
@@ -3475,16 +3475,16 @@ struct Object {
 };
 
 // The key: BSTSmartPointer<BSScript::Object>.
-struct FixedStr {
-    Object* pData;
-    __forceinline FixedStr(const FixedStr& o) : pData(o.pData) {
-        if (o.pData) { o.pData->BSScript_Object_IncRef(); }
+struct BSTSmartPointer_BSScript_Object {
+    Object* pPtr;
+    __forceinline BSTSmartPointer_BSScript_Object(const BSTSmartPointer_BSScript_Object& o) : pPtr(o.pPtr) {
+        if (o.pPtr) { o.pPtr->BSScript_Object_IncRef(); }
     }
 };
 
 // GameScript::Internal::InventoryFilter: an intrusive count, then a set at +0x10 that its destructor tears down.
 struct InventoryFilter {
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t unk04;
     uint64_t unk08;
     uint64_t member10;
@@ -3494,18 +3494,18 @@ extern "C" {
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(uint64_t* m);   // the filter set's BSTScatterTableBase destructor
 }
 
-struct SmartPtr {
-    InventoryFilter* ptr;
+struct BSTSmartPointer_GameScript_Internal_InventoryFilter {
+    InventoryFilter* pPtr;
 
-    __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        InventoryFilter* old = ptr;
-        InventoryFilter* p = other.ptr;
+    __forceinline BSTSmartPointer_GameScript_Internal_InventoryFilter& operator=(const BSTSmartPointer_GameScript_Internal_InventoryFilter& other) {
+        InventoryFilter* old = pPtr;
+        InventoryFilter* p = other.pPtr;
         if (p != old) {
             if (p) {
-                _InterlockedIncrement(&p->refCount);
+                _InterlockedIncrement(&p->uiRefCount);
             }
-            ptr = p;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            pPtr = p;
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(&old->member10);
                 MemoryManager::Instance().Deallocate(old, false);
             }
@@ -3513,25 +3513,25 @@ struct SmartPtr {
         return *this;
     }
 
-    __forceinline SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
-        if (other.ptr) { _InterlockedIncrement(&other.ptr->refCount); }
+    __forceinline BSTSmartPointer_GameScript_Internal_InventoryFilter(const BSTSmartPointer_GameScript_Internal_InventoryFilter& other) : pPtr(other.pPtr) {
+        if (other.pPtr) { _InterlockedIncrement(&other.pPtr->uiRefCount); }
     }
 };
 
-struct ScatterEntry;
-extern "C" void BSTScatterTableKernel_ConstructEntry_InventoryFilter(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const SmartPtr* value);
+struct BSTScatterTableEntry;
+extern "C" void BSTScatterTableKernel_ConstructEntry_InventoryFilter(BSTScatterTableEntry* dst, BSTScatterTableEntry* next, const BSTSmartPointer_BSScript_Object* key, const BSTSmartPointer_GameScript_Internal_InventoryFilter* value);
 
-struct ScatterEntry {
-    FixedStr key;
-    SmartPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    BSTSmartPointer_BSScript_Object Key;
+    BSTSmartPointer_GameScript_Internal_InventoryFilter Value;
+    BSTScatterTableEntry* pNext;
 
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const SmartPtr& newValue)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    __forceinline BSTScatterTableEntry(BSTScatterTableEntry* nextEntry, const BSTSmartPointer_BSScript_Object& newKey, const BSTSmartPointer_GameScript_Internal_InventoryFilter& newValue)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_InventoryFilter(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_InventoryFilter(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
@@ -3539,44 +3539,44 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const SmartPtr* value);
+    BSTScatterTableEntry* sentinel;
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const BSTSmartPointer_BSScript_Object* key, const BSTSmartPointer_GameScript_Internal_InventoryFilter* value);
 };
 
 // src: PC_PDB_2019 0x14132c610 (sibling 0x14016e920 is the BSFixedString-keyed table)
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const SmartPtr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTSmartPointer_BSScript_Object* aKey, const BSTSmartPointer_GameScript_Internal_InventoryFilter* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->key.pData == aKey->pData) {
-                    cur->value = *aValue;
+                if (cur->Key.pPtr == aKey->pPtr) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_InventoryFilter(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_InventoryFilter(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pPtr, 0);
+                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry_InventoryFilter(freeEntry, entry->next, aKey, aValue);
-                        entry->next = freeEntry;
+                        BSTScatterTableKernel_ConstructEntry_InventoryFilter(freeEntry, entry->pNext, aKey, aValue);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
                         BSTScatterTableKernel_ConstructEntry_InventoryFilter(entry, sentinel, aKey, aValue);
                     }
                     result = true;
@@ -3837,11 +3837,11 @@ struct BSTThreadScrapSTLAllocator {
 };
 
 struct InventoryEventBinding {
-    void* field00;
-    void* field08;
-    void* field10;
-    void* field18;
-    void* field20;
+    void* _Myfun___this;
+    void* _Myfun_pbaseObj;
+    void* _Myfun_arEvt;
+    void* _Myfun_pitemReference;
+    void* _Mybargs__Myfirst;
 };
 
 struct InventoryEventImpl {
@@ -3850,13 +3850,13 @@ struct InventoryEventImpl {
     uint8_t pad30[0x10];
 };
 
-struct InventoryEventFunction {
-    void* storage[3];
-    InventoryEventImpl* impl;
+struct std__Func_class {
+    void* _Space[3];
+    InventoryEventImpl* _Impl;
 };
 
 // src: PC_PDB_2019 0x14132cb40
-void std_Func_class_Do_alloc_TESObjectREFR(InventoryEventFunction* self, const InventoryEventBinding& _Val, BSTThreadScrapSTLAllocator _Ax)
+void std_Func_class_Do_alloc_TESObjectREFR(std__Func_class* self, const InventoryEventBinding& _Val, BSTThreadScrapSTLAllocator _Ax)
 {
     BSTThreadScrapSTLAllocator allocator;
     InventoryEventImpl* result = 0;
@@ -3866,7 +3866,7 @@ void std_Func_class_Do_alloc_TESObjectREFR(InventoryEventFunction* self, const I
         result->vtable = std_Func_impl_vftable_lambda_ffd3f523;
         result->binding = _Val;
     }
-    self->impl = result;
+    self->_Impl = result;
 }
 }   // namespace ns_std_Func_class_Do_alloc_TESObjectREFR
 
@@ -4036,7 +4036,7 @@ namespace GameScript { namespace Internal {
 // InventoryFilter ref-count word at offset zero. // src: PDB 1.10.155
 struct InventoryFilter
 {
-    long refCount;
+    long uiRefCount;
 };
 }}
 
@@ -4045,23 +4045,23 @@ void BSScript_Object_IncRef(BSScript::Object* aObject);
 
 // BSTScatterTableDefaultKVStorage<BSTSmartPointer<BSScript::Object>,
 // BSTSmartPointer<GameScript::Internal::InventoryFilter> > // src: PDB 1.10.155
-struct ScatterTableKVStorage
+struct BSTScatterTableDefaultKVStorage
 {
-    BSScript::Object* key;
-    GameScript::Internal::InventoryFilter* value;
+    BSScript::Object* Key;
+    GameScript::Internal::InventoryFilter* Value;
 };
 
 // BSTScatterTableDefaultKVStorage<...>::BSTScatterTableDefaultKVStorage // src: PDB 1.10.155
-ScatterTableKVStorage* BSTScatterTableDefaultKVStorage_ctor_InventoryFilter(ScatterTableKVStorage* thisPtr,
+BSTScatterTableDefaultKVStorage* BSTScatterTableDefaultKVStorage_ctor_InventoryFilter(BSTScatterTableDefaultKVStorage* thisPtr,
                                      BSScript::Object* const* aKey,
                                      GameScript::Internal::InventoryFilter* const* aValue)
 {
-    thisPtr->key = *aKey;
+    thisPtr->Key = *aKey;
     if (*aKey != nullptr)
         BSScript_Object_IncRef(*aKey);
-    thisPtr->value = *aValue;
+    thisPtr->Value = *aValue;
     if (*aValue != nullptr)
-        _InterlockedIncrement(&(*aValue)->refCount);
+        _InterlockedIncrement(&(*aValue)->uiRefCount);
     return thisPtr;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_InventoryFilter
@@ -4099,16 +4099,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_ctor
@@ -4122,16 +4122,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_ctor
@@ -4145,16 +4145,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_ctor
@@ -4168,16 +4168,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_ctor
@@ -4191,14 +4191,14 @@ struct TableEntry
     TableEntry* next;
 };
 
-struct EntryTable
+struct BSTScatterTableBase
 {
     uint32_t unknown000;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unknown010[0x10];
-    TableEntry* entries;
+    TableEntry* pTable;
 };
 
 struct MemoryPool;
@@ -4219,12 +4219,12 @@ inline void FreeMemory(void* memory)
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_InventoryFilter(EntryTable* table)
+void BSTScatterTableBase_dtor_InventoryFilter(BSTScatterTableBase* table)
 {
-    TableEntry* entry = table->entries;
+    TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->capacity;
+        uint32_t remaining = table->uiSize;
         while (remaining-- > 0)
         {
             if (entry->next != NULL)
@@ -4236,17 +4236,17 @@ void BSTScatterTableBase_dtor_InventoryFilter(EntryTable* table)
             ++entry;
         }
 
-        FreeMemory(table->entries);
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->entries = NULL;
-        table->lastFree = 0;
+        FreeMemory(table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = NULL;
+        table->uiLastFree = 0;
     }
     else
     {
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->lastFree = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_InventoryFilter
@@ -4277,15 +4277,15 @@ struct InventoryFilter
     uint64_t unk08;
 };
 
-struct Unknown_Holder
+struct BSTScatterTableDefaultKVStorage
 {
-    Unknown_Object* object;
-    InventoryFilter* shared;
+    Unknown_Object* Key;
+    InventoryFilter* Value;
 };
 
-void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(Unknown_Holder* holder)
+void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(BSTScatterTableDefaultKVStorage* holder)
 {
-    InventoryFilter* shared = holder->shared;
+    InventoryFilter* shared = holder->Value;
     if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0) {
         BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(reinterpret_cast<Unknown_Payload*>(shared + 1));
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4294,7 +4294,7 @@ void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(Unknown_Holder* holder
         MemoryManager_Instance_cbuffer.Deallocate(shared, false);
     }
 
-    Unknown_Object* object = holder->object;
+    Unknown_Object* object = holder->Key;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4398,29 +4398,29 @@ struct SharedPayload {
     void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy();
 };
 
-struct SharedData {
-    volatile long refCount;
+struct GameScript_Internal_InventoryFilter {
+    volatile long uiRefCount;
     uint32_t pad04;
     uint64_t unk08;
     SharedPayload payload;
 };
 
-struct SharedPointer {
-    SharedPointer& BSTSmartPointer_operator_assign_InventoryFilter(const SharedPointer& other);
+struct BSTSmartPointer_GameScript_Internal_InventoryFilter {
+    BSTSmartPointer_GameScript_Internal_InventoryFilter& BSTSmartPointer_operator_assign_InventoryFilter(const BSTSmartPointer_GameScript_Internal_InventoryFilter& other);
 
-    SharedData* data;
+    GameScript_Internal_InventoryFilter* pPtr;
 };
 
 // Assigns other, releasing the old data.
-SharedPointer& SharedPointer::BSTSmartPointer_operator_assign_InventoryFilter(const SharedPointer& aRhs) {
-    SharedData* incoming = aRhs.data;
-    SharedData* old = data;
+BSTSmartPointer_GameScript_Internal_InventoryFilter& BSTSmartPointer_GameScript_Internal_InventoryFilter::BSTSmartPointer_operator_assign_InventoryFilter(const BSTSmartPointer_GameScript_Internal_InventoryFilter& aRhs) {
+    GameScript_Internal_InventoryFilter* incoming = aRhs.pPtr;
+    GameScript_Internal_InventoryFilter* old = pPtr;
     if (incoming != old) {
         if (incoming) {
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         }
-        data = incoming;
-        if (old && !_InterlockedDecrement(&old->refCount)) {
+        pPtr = incoming;
+        if (old && !_InterlockedDecrement(&old->uiRefCount)) {
             old->payload.BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy();
             GetMemoryManager()->Deallocate(old, false);
         }
@@ -4676,8 +4676,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -4688,7 +4688,7 @@ void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // E
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4715,15 +4715,15 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
 struct CachedErrorMessage
 {
     const void* vtable;
-    const void* formatterContext;
-    InternedString cachedText;
+    const void* Functor;
+    InternedString sCachedValue;
 
     CachedErrorMessage* BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_5eb4f15b(uint32_t destructionFlags);
 };
 
 CachedErrorMessage* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_5eb4f15b(uint32_t destructionFlags)
 {
-    BSFixedString_dtor(&cachedText);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (destructionFlags & 1)
     {
@@ -4748,8 +4748,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -4760,7 +4760,7 @@ void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // E
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4783,8 +4783,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct LocalCachedErrorMessageImpl {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -4795,7 +4795,7 @@ void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // E
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5102,30 +5102,30 @@ void* BSTScatterTableHeapAllocator_Allocate_InventoryFilter(ArrayAllocator*, uin
 // @f4 0x14132e470  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryFilter {
 class InventoryFilter;
-struct BSTSmartPointer_InventoryFilter { InventoryFilter* pPtr; };   // the members used here
+struct BSTSmartPointer_GameScript_Internal_InventoryFilter { InventoryFilter* pPtr; };   // the members used here
 
-struct TargetObject
+struct BSTScatterTableEntry
 {
-    void* unknown000;
-    void* unknown008;
-    void* unknown010;
+    void* Key;
+    void* Value;
+    void* pNext;
 };
 
 void BSScript_Object_IncRef(void* ptr);
 
 extern "C" long _InterlockedIncrement(long* addend);
 
-void BSTScatterTableKernel_ConstructEntry_InventoryFilter(TargetObject* apEntry, void* apNext, layout::BSTSmartPointer_Object* aKey, BSTSmartPointer_InventoryFilter* aValue)
+void BSTScatterTableKernel_ConstructEntry_InventoryFilter(BSTScatterTableEntry* apEntry, void* apNext, layout::BSTSmartPointer_Object* aKey, BSTSmartPointer_GameScript_Internal_InventoryFilter* aValue)
 {
     if (apEntry == NULL)
         return;
-    apEntry->unknown000 = aKey->pPtr;
+    apEntry->Key = aKey->pPtr;
     if (aKey->pPtr != NULL)
         BSScript_Object_IncRef(aKey->pPtr);
-    apEntry->unknown008 = aValue->pPtr;
+    apEntry->Value = aValue->pPtr;
     if (aValue->pPtr != NULL)
         _InterlockedIncrement((long*)aValue->pPtr);
-    apEntry->unknown010 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_InventoryFilter
 
@@ -5150,20 +5150,20 @@ void BSTScatterTableHeapAllocator_Deallocate_InventoryFilter(void*, void* apBloc
 
 // @f4 0x14132e560  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2 {
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint8_t unknown000[4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t unknown008[8];
-    HashNode* sentinel;
+    HashNode* pTerminator;
 };
 
-HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(HashTable* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
+HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
     HashNode* found = NULL;
     if (apTable != NULL)
     {
-        uint32_t bucket = (table->capacity - 1) & aHashValue;
+        uint32_t bucket = (table->uiSize - 1) & aHashValue;
         HashNode* node = &apTable[bucket];
         if (node != NULL && node->next != NULL)
         {
@@ -5176,7 +5176,7 @@ HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSSc
                     break;
                 }
                 node = node->next;
-            } while (node != NULL && node != table->sentinel);
+            } while (node != NULL && node != table->pTerminator);
         }
     }
     return found;
@@ -5185,27 +5185,27 @@ HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTSmartPointer_BSSc
 
 // @f4 0x14132e5c0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_InventoryFilter {
-struct HashTable {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    HashEntry* sentinel;
+    HashEntry* pTerminator;
     uint64_t field_18;
-    HashEntry* entries;
+    HashEntry* pTable;
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 void BSTSmartPointer_operator_assign_InventoryFilter(void* destination, void* source);
 
 // Looks up a key in a chained hash table and copies the found value to the destination.
-bool BSTScatterTableBase_GetAtImpl_InventoryFilter(HashTable* table, layout::BSTSmartPointer_Object* aKey, void* aValue)
+bool BSTScatterTableBase_GetAtImpl_InventoryFilter(BSTScatterTableBase* table, layout::BSTSmartPointer_Object* aKey, void* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pPtr), 0);
 
     HashEntry* found = 0;
-    if (table->entries) {
-        HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
+    if (table->pTable) {
+        HashEntry* entry = &table->pTable[hash & (table->uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == reinterpret_cast<uint64_t>(aKey->pPtr)) {
@@ -5213,7 +5213,7 @@ bool BSTScatterTableBase_GetAtImpl_InventoryFilter(HashTable* table, layout::BST
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != table->sentinel);
+            } while (entry && entry != table->pTerminator);
         }
     }
 
@@ -5273,8 +5273,8 @@ class CachedInventoryFiltersMessage : public ICachedErrorMessage
 public:
     virtual void GetErrorMsg(BSFixedString& arMessage) const;
 
-    InventoryFiltersMessageFunctor functor;     // 08 lambda
-    mutable BSFixedString sCachedMessage;   // 10
+    InventoryFiltersMessageFunctor Functor;     // 08 lambda
+    mutable BSFixedString sCachedValue;   // 10
 };
 
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;          // guard of the shared empty string
@@ -5289,10 +5289,10 @@ void CachedInventoryFiltersMessage::GetErrorMsg(BSFixedString& arMessage) const
         new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (sCachedMessage == BSFixedString_QEmptyString_empty) {
-        functor(sCachedMessage);
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
+        Functor(sCachedValue);
     }
-    arMessage = sCachedMessage;
+    arMessage = sCachedValue;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_GetErrorMsg
 
@@ -5352,13 +5352,13 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg(Messa
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg {
 // Engine string handle, stored as one pointer-sized field.
 struct BSFixedString {
-    const char* handle;
+    const char* pData;
 };
 
 struct CachedErrorMessageStandIn {
     void* field_00;
-    void*** field_08;
-    BSFixedString name;
+    void*** Functor;
+    BSFixedString sCachedValue;
 };
 
 struct FormattedMessageBuffer {
@@ -5387,34 +5387,34 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg(Cache
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, text);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (self->name.handle == BSFixedString_QEmptyString_empty.handle) {
+    if (self->sCachedValue.pData == BSFixedString_QEmptyString_empty.pData) {
         FormattedMessageBuffer buffer;
         buffer.formatted = 0;
         buffer.length = 0;
-        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Object with save ID 0x%016I64X is missing, discarding inventory event filter", **self->field_08);
+        BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Object with save ID 0x%016I64X is missing, discarding inventory event filter", **self->Functor);
         if (buffer.formatted != 0) {
             text = buffer.formatted;
         }
-        BSFixedString_operator_shl(&self->name, text);
+        BSFixedString_operator_shl(&self->sCachedValue, text);
     }
-    return BSFixedString_operator_assign(arMessage, &self->name);
+    return BSFixedString_operator_assign(arMessage, &self->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg
 
 // @f4 0x14132e900  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<GameScript::Internal::InventoryFilter,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry {
-    void* key;
-    void* value;
-    BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* next;
+    void* Key;
+    void* Value;
+    BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> and values BSTSmartPointer<GameScript::Internal::InventoryFilter,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
 struct BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* apTable);
@@ -5424,15 +5424,15 @@ struct BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPoi
 BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -5447,18 +5447,18 @@ void BSTScatterTableKernel_NoOpFunctor_InventoryFilter()
 
 // @f4 0x14132ea00  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:144
 namespace ns_GameScript_Internal_InventoryFilter_QHasFilters {
-struct Record
+struct GameScript_Internal_InventoryFilter
 {
     unsigned __int64 field00, field08;
     unsigned int field10;
-    unsigned int first;
-    unsigned int second;
+    unsigned int Filters_uiSize;
+    unsigned int Filters_uiFree;
 };
 
 // src: reasoned - tests whether the record's two integer values differ.
-bool RecordValuesDiffer(const Record* record)
+bool RecordValuesDiffer(const GameScript_Internal_InventoryFilter* record)
 {
-    return (record->first - record->second) != 0;
+    return (record->Filters_uiSize - record->Filters_uiFree) != 0;
 }
 }   // namespace ns_GameScript_Internal_InventoryFilter_QHasFilters
 
@@ -5493,22 +5493,22 @@ void* BSTScatterTableEntry_QKey_InventoryFilter(void* value)
 // @f4 0x14132ea40  bscore/bsthashmap.h:309
 struct Obj {
     char m_pad_0x0[0xc];
-    int m_a;
-    int m_b;
+    int uiSize;
+    int uiFree;
 };
-int BSTHashMapBase_QSize_InventoryFilter(Obj* self) { return self->m_a - self->m_b; }
+int BSTHashMapBase_QSize_InventoryFilter(Obj* self) { return self->uiSize - self->uiFree; }
 
 // @f4 0x14132ea50  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_InventoryFilter {
-struct Record
+struct BSTScatterTableBase
 {
     unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
+    unsigned int uiSize;
+    unsigned int uiFree;
 };
-unsigned int BSTScatterTableBase_QSizeImpl_InventoryFilter(const Record* record)
+unsigned int BSTScatterTableBase_QSizeImpl_InventoryFilter(const BSTScatterTableBase* record)
 {
-    return record->unk04 - record->unk08;
+    return record->uiSize - record->uiFree;
 }
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_InventoryFilter
 
@@ -5531,46 +5531,46 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_In
 // @f4 0x14132ea70  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_InventoryFilter {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_InventoryFilter(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_InventoryFilter
 
 // @f4 0x14132ea80  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_InventoryFilter {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_InventoryFilter(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_InventoryFilter
 
 // @f4 0x14132ea90  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_InventoryFilter {
 
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -5580,43 +5580,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_InventoryFilter(ScatterTable* table)
+void BSTScatterTableBase_Rehash_InventoryFilter(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptInventoryEventHandler_2(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -5703,7 +5703,7 @@ public:
     struct Entry
     {
         Pair pair;
-        Entry* next;
+        Entry* pNext;
     };
 
     // The last argument receives the removed key and value (this callee does not fill it).
@@ -5748,21 +5748,21 @@ struct Elem185 {
 };
 
 // Holder: buffer at +0x20, counts at +0x04/+0x08/+0x0c.
-struct H185 {
+struct BSTScatterTableBase {
     char pad1[4];           // Q4 debt (0x00-0x03)
-    uint32_t f04;           // +0x04
-    uint32_t f08;           // +0x08
-    uint32_t fc;            // +0x0c
+    uint32_t uiSize;           // +0x04
+    uint32_t uiFree;           // +0x08
+    uint32_t uiLastFree;            // +0x0c
     char pad2[0x10];        // Q4 debt (0x10-0x1f)
-    void* f20;              // +0x20
+    void* pTable;              // +0x20
 };
 
-void BSTScatterTableBase_ReserveImpl_InventoryFilter(H185* h, uint32_t auiSize)
+void BSTScatterTableBase_ReserveImpl_InventoryFilter(BSTScatterTableBase* h, uint32_t auiSize)
 {
     if (auiSize == 0) {
         return;
     }
-    if (h->f20 != 0 || h->f04 != 0) {
+    if (h->pTable != 0 || h->uiSize != 0) {
         return;
     }
     uint32_t n = 1;
@@ -5774,11 +5774,11 @@ void BSTScatterTableBase_ReserveImpl_InventoryFilter(H185* h, uint32_t auiSize)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (int64_t)n * 24, 0, 0);
-    h->f20 = mem;
+    h->pTable = mem;
     if (mem) {
-        h->f04 = n;
-        h->f08 = n;
-        h->fc = n;
+        h->uiSize = n;
+        h->uiFree = n;
+        h->uiLastFree = n;
         if (n) {
             Elem185* e = (Elem185*)mem;
             do {
@@ -5873,9 +5873,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
+    void* _Callee__Object_pbaseObj;
+    void* _Callee__Object___this;
+    void* _Callee__Object_prefr;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -5891,9 +5891,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_0bc23d5b_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_0bc23d5b;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object_pbaseObj = impl->_Callee__Object_pbaseObj;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_prefr = impl->_Callee__Object_prefr;
     }
     return copy;
 }
@@ -5927,9 +5927,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
+    void* _Callee__Object_pnewContainer;
+    void* _Callee__Object___this;
+    void* _Callee__Object_poldContainer;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -5945,9 +5945,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_3786e970_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_3786e970;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object_pnewContainer = impl->_Callee__Object_pnewContainer;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_poldContainer = impl->_Callee__Object_poldContainer;
     }
     return copy;
 }
@@ -5981,8 +5981,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -5998,8 +5998,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ce7b2ef8_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ce7b2ef8;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -6033,9 +6033,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
+    void* _Callee__Object___this;
+    void* _Callee__Object_pbaseObj;
+    void* _Callee__Object_pitemReference;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6051,9 +6051,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_fde5815b_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_fde5815b;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_pbaseObj = impl->_Callee__Object_pbaseObj;
+        copy->_Callee__Object_pitemReference = impl->_Callee__Object_pitemReference;
     }
     return copy;
 }
@@ -6135,7 +6135,7 @@ struct Lambda0bc23d5bFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda0bc23d5bFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_pbaseObj;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6223,7 +6223,7 @@ struct Lambdace7b2ef8FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdace7b2ef8FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6273,7 +6273,7 @@ struct Lambdafde5815bFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdafde5815bFuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object___this;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6323,7 +6323,7 @@ struct Lambdaffd3f523FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdaffd3f523FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object__Myfun___this;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -6590,9 +6590,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
+    void* _Callee__Object_pbaseObj;
+    void* _Callee__Object___this;
+    void* _Callee__Object_prefr;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6608,9 +6608,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_0bc23d5b_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_0bc23d5b;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object_pbaseObj = impl->_Callee__Object_pbaseObj;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_prefr = impl->_Callee__Object_prefr;
     }
     return copy;
 }
@@ -6644,9 +6644,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
+    void* _Callee__Object_pnewContainer;
+    void* _Callee__Object___this;
+    void* _Callee__Object_poldContainer;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6662,9 +6662,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_3786e970_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_3786e970;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object_pnewContainer = impl->_Callee__Object_pnewContainer;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_poldContainer = impl->_Callee__Object_poldContainer;
     }
     return copy;
 }
@@ -6698,8 +6698,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arEvt;
+    void* _Callee__Object___this;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6715,8 +6715,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ce7b2ef8_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ce7b2ef8;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
     }
     return copy;
 }
@@ -6750,9 +6750,9 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's three captures.
 struct ScriptArrayCallbackImpl3 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
+    void* _Callee__Object___this;
+    void* _Callee__Object_pbaseObj;
+    void* _Callee__Object_pitemReference;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -6768,9 +6768,9 @@ ScriptArrayCallbackImpl3* ThreadScrapFunction_fde5815b_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_fde5815b;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
+        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->_Callee__Object_pbaseObj = impl->_Callee__Object_pbaseObj;
+        copy->_Callee__Object_pitemReference = impl->_Callee__Object_pitemReference;
     }
     return copy;
 }
@@ -6801,11 +6801,11 @@ struct ThreadScrapSTLAllocator_32f830 {
 
 struct InventoryEventCallbackImpl {
     const void* vtable;
-    void* capture0;
-    void* capture1;
-    void* capture2;
-    void* capture3;
-    void* capture4;
+    void* _Callee__Object__Myfun___this;
+    void* _Callee__Object__Myfun_pbaseObj;
+    void* _Callee__Object__Myfun_arEvt;
+    void* _Callee__Object__Myfun_pitemReference;
+    void* _Callee__Object__Mybargs__Myfirst;
     ThreadScrapSTLAllocator_32f830 allocator;
     uint8_t pad50[8];
 };
@@ -6820,11 +6820,11 @@ InventoryEventCallbackImpl* std_Func_impl_Move_TESObjectREFR(InventoryEventCallb
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ffd3f523;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
-        copy->capture2 = impl->capture2;
-        copy->capture3 = impl->capture3;
-        copy->capture4 = impl->capture4;
+        copy->_Callee__Object__Myfun___this = impl->_Callee__Object__Myfun___this;
+        copy->_Callee__Object__Myfun_pbaseObj = impl->_Callee__Object__Myfun_pbaseObj;
+        copy->_Callee__Object__Myfun_arEvt = impl->_Callee__Object__Myfun_arEvt;
+        copy->_Callee__Object__Myfun_pitemReference = impl->_Callee__Object__Myfun_pitemReference;
+        copy->_Callee__Object__Mybargs__Myfirst = impl->_Callee__Object__Mybargs__Myfirst;
     }
     return copy;
 }

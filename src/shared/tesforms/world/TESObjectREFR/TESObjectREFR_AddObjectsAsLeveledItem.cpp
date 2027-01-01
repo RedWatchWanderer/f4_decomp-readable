@@ -206,7 +206,7 @@ public:
         DataA.ForEach(arFunctor);
     }
 
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
+    uint64_t mLock, pSinksA_pBuffer, unk10, unk18, pPendingRegistersA_pBuffer, unk28, unk30, pPendingUnregistersA_pBuffer, unk40, unk48, unk50;
     BSTArray<BGSInventoryItem> DataA;   // 58
     uint64_t unk70;
     BSReadWriteLock RWLock;             // 78
@@ -223,7 +223,7 @@ public:
 class FindOutfitFunctor
 {
 public:
-    FindOutfitFunctor(BGSOutfit* apOutfit, TESBoundObject* apTargetObj) : pOutfit(apOutfit), pTargetObj(apTargetObj), bFound(false) {}
+    FindOutfitFunctor(BGSOutfit* apOutfit, TESBoundObject* apTargetObj) : rOutfit(apOutfit), pTargetObj(apTargetObj), bFound(false) {}
 
     // Q14: the marker test as a helper taking the outfit's form ID (read before the call)
     static bool IsOutfitItem(const ExtraDataList* apList, unsigned int auiOutfitID)
@@ -241,14 +241,14 @@ public:
                 if (!pStack)
                     break;
                 ExtraDataList* pList = pStack->spExtra.get();
-                bFound = pList->HasType(0x8e) && IsOutfitItem(pList, pOutfit->GetFormID());
+                bFound = pList->HasType(0x8e) && IsOutfitItem(pList, rOutfit->GetFormID());
                 pStack = pStack->spNextStack.get();
             } while (!bFound);
         }
         return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
-    BGSOutfit* pOutfit;           // 00
+    BGSOutfit* rOutfit;           // 00
     TESBoundObject* pTargetObj;   // 08
     bool bFound;                  // 10
 };
@@ -256,8 +256,8 @@ public:
 // The container walk's closure: the scratch item and the functor it passes each container object to.
 struct lambda_78193e8b5be37364e6f477ea2835835e
 {
-    BGSInventoryItem* pScratch;
-    FindOutfitFunctor* pFunctor;
+    BGSInventoryItem* ritem;
+    FindOutfitFunctor* arFunctor;
 };
 
 class ContainerItemExtra
@@ -284,7 +284,7 @@ struct CALCED_OBJECT
 class Main
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20;
+    uint64_t unk00, sortedVisibleHighActorsA_pBuffer, unk10, unk18, unk20;
     bool bOnIdle;   // 28
 };
 
@@ -295,15 +295,15 @@ public:
     bool IsLoading() const { return ((iGlobalFlags >> 1) & 1) != 0; }
     bool IsSaving() const { return ((iGlobalFlags >> 5) & 1) != 0; }
 
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058;
-    uint64_t unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
-    uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;
+    uint64_t SavedFiles_FileA_pBuffer, unk008, unk010, SavedFiles_SmallFileA_pBuffer, unk020, unk028, unk030, unk038, unk040, WorldspaceFormIDMap_FormIDToIndexMap_pTerminator, unk050, WorldspaceFormIDMap_FormIDToIndexMap_pTable;
+    uint64_t unk060, unk068, unk070, WorldspaceFormIDMap_IndexToFormIDMap_pTerminator, unk080, WorldspaceFormIDMap_IndexToFormIDMap_pTable, unk090, unk098, unk0a0, unk0a8, QueuedInitPackageLocationsActorMap_pTerminator, unk0b8;
+    uint64_t QueuedInitPackageLocationsActorMap_pTable, QueuedMoveToEditorLocationArray_pBuffer, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, ReferencesMap_MovedReferencesMap_pTerminator, unk100, ReferencesMap_MovedReferencesMap_pTable, unk110, unk118;
+    uint64_t unk120, ReferencesMap_InteriorReferencesMap_pTerminator, unk130, ReferencesMap_InteriorReferencesMap_pTable, unk140, unk148, unk150, ReferencesMap_WorldspaceReferencesMap_pTerminator, unk160, ReferencesMap_WorldspaceReferencesMap_pTable, ReferencesMap_Lock, unk178;
+    uint64_t unk180, unk188, ChangedFormIDMap_pTerminator, unk198, ChangedFormIDMap_pTable, unk1a8, unk1b0, unk1b8, ReconstructForms_pTerminator, unk1c8, ReconstructForms_pTable, unk1d8;
     uint64_t unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
     uint64_t unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298;
-    uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;
-    uint64_t unk300, unk308, unk310, unk318, unk320, unk328, unk330, unk338, unk340, unk348, unk350, unk358;
+    uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, FormIDMap_FormIDToIndexMap_pTerminator, unk2d8, FormIDMap_FormIDToIndexMap_pTable, unk2e8, unk2f0, unk2f8;
+    uint64_t FormIDMap_IndexToFormIDMap_pTerminator, unk308, FormIDMap_IndexToFormIDMap_pTable, unk318, History_Notes_pBuffer, unk328, unk330, FormDataArray_pBuffer, unk340, unk348, pChangesMap, pOldChangesMap;
     unsigned int iGlobalFlags;   // 360
 };
 
@@ -330,8 +330,8 @@ public:
             {
                 BGSInventoryItem& rScratch = BGSInventoryItem::GetScratchItem();
                 lambda_78193e8b5be37364e6f477ea2835835e functor;
-                functor.pScratch = &rScratch;
-                functor.pFunctor = &arFunctor;
+                functor.ritem = &rScratch;
+                functor.arFunctor = &arFunctor;
                 pContainer->ForEachContainerObject(functor);
             }
         }
@@ -339,8 +339,8 @@ public:
 
     void AddObjectsAsLeveledItem(const BSScrapArray<CALCED_OBJECT>& arObjects, int aiLevItemFormID, BGSOutfit* apOutfit);
 
-    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
-    uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0;
+    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, mLock, pSinksA_pBuffer, unk070, unk078;
+    uint64_t pPendingRegistersA_pBuffer, unk088, unk090, pPendingUnregistersA_pBuffer, unk0a0, unk0a8, unk0b0;
     class TESObjectCELL* pParentCell;   // b8
     OBJ_REFR data;                      // c0
     LOADED_REF_DATA* pLoadedData;                  // f0

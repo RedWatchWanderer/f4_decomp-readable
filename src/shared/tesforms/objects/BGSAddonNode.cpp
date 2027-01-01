@@ -43,9 +43,9 @@ extern void* BGSAddonNode_vftable_BGSModelMaterialSwap[];
 
 struct AddonNodeData
 {
-    uint16_t masterParticleSystemCap;
-    uint8_t flags;
-    uint32_t lock;
+    uint16_t Data_usMasterParticleCap;
+    uint8_t Data_cFlags;
+    uint32_t MasterParticleLock;
 };
 
 class BGSSoundDescriptorForm;
@@ -120,8 +120,8 @@ class TESObjectLIGH;
 
 struct ADDON_DATA
 {
-    uint16_t masterParticleCap;
-    int8_t flags;
+    uint16_t usMasterParticleCap;
+    int8_t cFlags;
 };
 
 // src: RTTI (BGSAddonNode)
@@ -131,16 +131,16 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0xB0];
-    BGSSoundDescriptorForm* sound;
-    TESObjectLIGH* light;
-    ADDON_DATA data;
+    BGSSoundDescriptorForm* pSound;
+    TESObjectLIGH* pLight;
+    ADDON_DATA Data;
 };
 
 void BGSAddonNode::InitializeData()
 {
-    sound = 0;
-    light = 0;
-    data = ADDON_DATA();
+    pSound = 0;
+    pLight = 0;
+    Data = ADDON_DATA();
 }
 }   // namespace ns_BGSAddonNode_InitializeData
 
@@ -159,7 +159,7 @@ public:
     virtual ~TESForm();
 
     char pad08[0x10 - 0x08];
-    uint32_t flags;                 // 0x10
+    uint32_t iFormFlags;                 // 0x10
     char pad14[0xb0 - 0x14];
 };
 
@@ -181,7 +181,7 @@ class BGSAddonNode : public TESForm
 public:
     virtual void InitItemImpl();
 
-    bool IsInitialized() const { return (flags >> 3) & 1; }
+    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
 
     union
     {
@@ -218,27 +218,27 @@ void BGSAddonNode::InitItemImpl()
 
 // @f4 0x1402e1760  shared/tesforms/objects/BGSAddonNode.cpp:185
 namespace ns_BGSAddonNode_AddAttachedMasterParticleSystemsToManager {
-struct Result0;
+struct BSXFlags;
 
-struct Result0
+struct BSXFlags
 {
 	char pad00[0x18];
-	unsigned int u18;
+	unsigned int m_iValue;
 };
 
-Result0* BSXFlags_Find();
+BSXFlags* BSXFlags_Find();
 void AddOnNodeAddingVisitor();
 void BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(unsigned __int64, void*);
 
 void BGSAddonNode_AddAttachedMasterParticleSystemsToManager(unsigned __int64 arRootNode)
 {
-	Result0* pbsx = BSXFlags_Find();
-	Result0* v0 = pbsx;
+	BSXFlags* pbsx = BSXFlags_Find();
+	BSXFlags* v0 = pbsx;
 	if (v0)
 	{
-	if (((unsigned char)(v0->u18 >> 4) & 1))
+	if (((unsigned char)(v0->m_iValue >> 4) & 1))
 	{
-	unsigned int v1 = v0->u18 >> 4;
+	unsigned int v1 = v0->m_iValue >> 4;
 	BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(arRootNode, AddOnNodeAddingVisitor);
 	return;
 	}
@@ -588,8 +588,8 @@ void KillAddonLoopingSound(__int64 arNodeExtra)
 namespace ns_BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds_ScoredEntry_SortFunctor {
 struct ScoredEntry
 {
-    uint32_t unk00, unk04, unk08;
-    float score;   // 0x0c
+    uint32_t unk00, unk04, CurrDistSq;
+    float Score;   // 0x0c
 };
 
 // src: reasoned name (sorts the array of ScoredEntry in BGSAddonNodeSoundHandleExtra::UpdateLoopingSounds)
@@ -597,9 +597,9 @@ struct ScoredEntry
 int CompareScoredEntries(const ScoredEntry& arLeft, const ScoredEntry& arRight)
 {
     int iret = 0;
-    if (arLeft.score > arRight.score)
+    if (arLeft.Score > arRight.Score)
         iret = 1;
-    else if (arLeft.score < arRight.score)
+    else if (arLeft.Score < arRight.Score)
         iret = -1;
     return iret;
 }
@@ -643,24 +643,24 @@ struct NearItem {
 };
 
 struct NearArray {
-    void* allocator;
-    NearItem* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    NearItem* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad014;
     BSTArrayBase base;
 };
 
 struct FarArray {
-    void* allocator;
-    AddonNode** data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    AddonNode** pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad014;
     BSTArrayBase base;
 };
 
 struct Lambda {
-    NearArray* pNear;
-    FarArray* pFar;
+    NearArray* inRange;
+    FarArray* outOfRange;
 };
 
 int BGSAddonNode_lambda_a2bb76b9_operator_call(Lambda* self, void* __formal, AddonNode* const& arEntry)
@@ -670,22 +670,22 @@ int BGSAddonNode_lambda_a2bb76b9_operator_call(Lambda* self, void* __formal, Add
     AddonNode* node = arEntry;
     float ratio = distSq / node->fRadius;
     if (!(ratio > 1.0f)) {
-        NearArray* arr = self->pNear;
+        NearArray* arr = self->inRange;
         NearItem sentry;
         sentry.pNode = node;
         sentry.fDistanceSq = distSq;
         sentry.fRatio = ratio;
-        uint32_t index = arr->base.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(arr)), arr->capacity, 0x10);
+        uint32_t index = arr->base.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(arr)), arr->uiAllocSize, 0x10);
         if (index != 0xffffffff) {
-            NearItem* slot = &arr->data[index];
+            NearItem* slot = &arr->pBuffer[index];
             if (slot != NULL) {
                 *slot = sentry;
             }
         }
     } else {
-        FarArray* arr = self->pFar;
-        uint32_t index = arr->base.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(arr)), arr->capacity, 8);
-        AddonNode** slot = &arr->data[index];
+        FarArray* arr = self->outOfRange;
+        uint32_t index = arr->base.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(arr)), arr->uiAllocSize, 8);
+        AddonNode** slot = &arr->pBuffer[index];
         if (slot != NULL) {
             *slot = node;
         }
@@ -827,7 +827,7 @@ struct ArrayStorage
 struct SortableArray
 {
     ArrayStorage storage;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 typedef int32_t (*EntryComparison)(const SortEntry* left, const SortEntry* right);
@@ -844,7 +844,7 @@ void ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(SortableArray* arArray
             ArrayQuickSortRecursive_BGSAddonNodeSoundHandleExtra(arArray, arFunctor, aiLowIndex, pivotPosition - 1);
         }
 
-        if (pivotPosition >= arArray->size - 1)
+        if (pivotPosition >= arArray->iSize - 1)
         {
             break;
         }
@@ -1259,10 +1259,10 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 
-    T* ptr;
+    T* pPtr;
 };
 
 // The extra data that holds an addon node's sound.  src: RTTI
@@ -1278,9 +1278,9 @@ struct AddonLoopingSoundEntry;
 class AddonSoundTable {
 public:
     struct Entry {
-        BGSAddonNodeSoundHandleExtra* key;
-        BSTSmartPointer<AddonLoopingSoundEntry> value;
-        Entry* next;
+        BGSAddonNodeSoundHandleExtra* Key;
+        BSTSmartPointer<AddonLoopingSoundEntry> Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_a2bb76b9116bcde59ee56021df29dd47_>  // src: modding community (Buffout 4 PDB)
@@ -1288,9 +1288,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_a2bb76b9116bcde59ee56021df29dd47_: the work done on each entry (its type has no name in C++).
@@ -1307,25 +1307,25 @@ void AddonSoundTable::BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9<Worka2bb76
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a2bb76b9
@@ -1469,11 +1469,11 @@ namespace ns_BSTScatterTableKernel_SetAt_BGSAddonNode {
 struct NiAVObject {
     virtual ~NiAVObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct AddonLoopingSoundEntry {
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t unk04;
     NiAVObject* spRoot;
 };
@@ -1485,19 +1485,19 @@ void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
 }
 
 struct SmartPtr {
-    AddonLoopingSoundEntry* ptr;
+    AddonLoopingSoundEntry* pPtr;
 
     __forceinline SmartPtr& operator=(const SmartPtr& other) {
-        AddonLoopingSoundEntry* old = ptr;
-        AddonLoopingSoundEntry* p = other.ptr;
+        AddonLoopingSoundEntry* old = pPtr;
+        AddonLoopingSoundEntry* p = other.pPtr;
         if (p != old) {
             if (p) {
-                _InterlockedIncrement(&p->refCount);
+                _InterlockedIncrement(&p->uiRefCount);
             }
-            ptr = p;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            pPtr = p;
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 NiAVObject* in = old->spRoot;
-                if (in && _InterlockedDecrement(&in->refCount) == 0) {
+                if (in && _InterlockedDecrement(&in->m_uiRefCount) == 0) {
                     in->DeleteThis();
                 }
                 if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1509,19 +1509,19 @@ struct SmartPtr {
         return *this;
     }
 
-    SmartPtr(const SmartPtr& other) : ptr(other.ptr) {
-        if (other.ptr) {
-            _InterlockedIncrement(&other.ptr->refCount);
+    SmartPtr(const SmartPtr& other) : pPtr(other.pPtr) {
+        if (other.pPtr) {
+            _InterlockedIncrement(&other.pPtr->uiRefCount);
         }
     }
 };
 
 struct ScatterEntry {
-    uint64_t key;
-    SmartPtr value;
-    ScatterEntry* next;
+    uint64_t Key;
+    SmartPtr Value;
+    ScatterEntry* pNext;
     ScatterEntry(const uint64_t& newKey, const SmartPtr& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
@@ -1542,35 +1542,35 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
+        if (!entry->pNext) {
             new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        home->pNext = freeEntry;
                         new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
@@ -1588,7 +1588,7 @@ struct SharedValue;
 
 struct ValuePointer
 {
-    SharedValue* value;
+    SharedValue* pPtr;
 };
 
 
@@ -1655,16 +1655,16 @@ class NiAVObject : public NiObject
 struct NiTObjectArray
 {
     uint8_t unknown000[0x8];
-    NiAVObject** _data;
+    NiAVObject** m_pBase;
     uint8_t unknown010[0x2];
-    uint16_t _freeIdx;
+    uint16_t m_usSize;
 };
 
 class NiNode : public NiAVObject
 {
 public:
     uint8_t unknown008[0x118];
-    NiTObjectArray children;
+    NiTObjectArray m_kChildren;
 };
 
 typedef BSVisit::BSVisitControl (__cdecl *ScenegraphVisitor)(NiAVObject*);
@@ -1686,10 +1686,10 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_c
             }
             else
             {
-                uint32_t icount = pnode->children._freeIdx;
+                uint32_t icount = pnode->m_kChildren.m_usSize;
                 for (uint32_t i = 0; i < icount && econtrol != BSVisit::Stop; ++i)
                 {
-                    NiAVObject* pthing = pnode->children._data[i];
+                    NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
                         econtrol = BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(pthing, visitor);
                 }
@@ -1908,9 +1908,9 @@ void BGSAddonNodeSoundHandleExtra_UpdateLoopingSoundsVoid_2_ScoredEntryArrayScra
 // @f4 0x1402e3590  bscore/BSTArray.inl:155
 namespace ns_BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
@@ -1923,7 +1923,7 @@ void BSTArrayBase_dtor(ArrayCount* count);
 // Frees the array's block, empties it and destroys the count.
 void AllocatorArray::BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1934,9 +1934,9 @@ void AllocatorArray::BSTArray_AddonLoopingSoundEntry_BSScrapArrayAllocator_dtor(
 // @f4 0x1402e35c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BGSAddonNodeSoundHandleExtra {
 struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
@@ -1949,7 +1949,7 @@ void BSTArrayBase_dtor(ArrayCount* count);
 // Frees the array's block, empties it and destroys the count.
 void AllocatorArray::BSTArray_dtor_BGSAddonNodeSoundHandleExtra()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1966,7 +1966,7 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[8];
-    void* unk08;
+    void* Value;
 };
 
 struct RefCounted {
@@ -1982,7 +1982,7 @@ struct RefCounted2 {
 
 extern "C" void BSTScatterTableDefaultKVStorage_dtor_BGSAddonNodeSoundHandleExtra(Cls* self)
 {
-    RefCounted* rbx = static_cast<RefCounted*>(self->unk08);
+    RefCounted* rbx = static_cast<RefCounted*>(self->Value);
     if (rbx == nullptr) {
         return;
     }
@@ -2012,8 +2012,8 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* Value;
+    void* pNext;
 };
 
 struct RefCounted {
@@ -2029,8 +2029,8 @@ struct RefCounted2 {
 
 extern "C" void BSTScatterTableEntry_dtor_BGSAddonNodeSoundHandleExtra(Cls* self)
 {
-    RefCounted* rbx = static_cast<RefCounted*>(self->unk08);
-    self->unk10 = nullptr;
+    RefCounted* rbx = static_cast<RefCounted*>(self->Value);
+    self->pNext = nullptr;
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->refCount) == 0) {
             RefCounted2* inner = static_cast<RefCounted2*>(rbx->unk08);
@@ -2065,9 +2065,9 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
-    volatile long refCount;
+    volatile long uiRefCount;
     uint8_t unk04[4];
-    void* unk08;
+    void* spRoot;
 };
 
 struct Inner {
@@ -2079,8 +2079,8 @@ extern "C" void BSTSmartPointer_dtor_AddonLoopingSoundEntry(RefCounted** self)
 {
     RefCounted* ptr = *self;
     if (ptr != nullptr) {
-        if (_InterlockedDecrement(&ptr->refCount) == 0) {
-            Inner* inner = static_cast<Inner*>(ptr->unk08);
+        if (_InterlockedDecrement(&ptr->uiRefCount) == 0) {
+            Inner* inner = static_cast<Inner*>(ptr->spRoot);
             if (inner != nullptr) {
                 if (_InterlockedDecrement(&inner->refCount) == 0) {
                     reinterpret_cast<void(*)(Inner*)>(inner->vtable[1])(inner);
@@ -2130,20 +2130,20 @@ struct AddonLoopingSoundEntry
 
 struct RefPtr
 {
-    AddonLoopingSoundEntry* object;
+    AddonLoopingSoundEntry* pPtr;
 };
 
 void BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(AddonLoopingSoundEntry* object);
 
 RefPtr* BSTSmartPointer_operator_assign_AddonLoopingSoundEntry(RefPtr* self, RefPtr* aRhs)
 {
-    AddonLoopingSoundEntry* newObject = aRhs->object;
-    AddonLoopingSoundEntry* oldObject = self->object;
+    AddonLoopingSoundEntry* newObject = aRhs->pPtr;
+    AddonLoopingSoundEntry* oldObject = self->pPtr;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
             _InterlockedIncrement(&newObject->uiRefCount);
-        self->object = newObject;
+        self->pPtr = newObject;
         BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(oldObject);
     }
     return self;
@@ -2597,9 +2597,9 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSAddonNodeSoundHandleExtra(void*,
 // @f4 0x1402e3fd0  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSAddonNode_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
@@ -2607,7 +2607,7 @@ struct HashTable {
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSAddonNode_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+        TableEntry* entry = &table[hash & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = key;
             do {
@@ -2616,7 +2616,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSAddonNode_2(TableEntry* ta
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -2636,13 +2636,13 @@ ENUM_FORM_ID GetBGSAddonNodeFactoryFormID(const IFormFactory*)
 
 // @f4 0x1402e4040  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSAddonNode_97_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSAddonNode_97 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSAddonNode_97_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSAddonNode_97_GetFormName(ConcreteFormFactory_BGSAddonNode_97* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSAddonNode_97_GetFormName
 
@@ -2650,7 +2650,7 @@ void* ConcreteFormFactory_BGSAddonNode_97_GetFormName(UnkObject* self) {
 // An object with a 16-bit field at offset 0xC0.
 struct Object1402e4050 {
     uint8_t unk000[0xC0];
-    uint16_t unkC0;
+    uint16_t Data_usMasterParticleCap;
 
     uint16_t BGSAddonNode_GetMasterParticleCap();
 };
@@ -2658,7 +2658,7 @@ struct Object1402e4050 {
 // Returns the 16-bit field at 0xC0.
 uint16_t Object1402e4050::BGSAddonNode_GetMasterParticleCap()
 {
-    return unkC0;
+    return Data_usMasterParticleCap;
 }
 
 // @f4 0x1402e4060  bsmain/BSParticleSystemManager.h:90
@@ -2675,17 +2675,17 @@ void* BSParticleSystemManager_GetMasterParticleSystemManager()
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra {
 // BSTScatterTableEntry<BGSAddonNodeSoundHandleExtra*, BSTSmartPointer<`anonymous_namespace'::AddonLoopingSoundEntry,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry {
-    void* key;
-    void* value;
-    BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* next;
+    void* Key;
+    void* Value;
+    BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys BGSAddonNodeSoundHandleExtra* and values BSTSmartPointer<`anonymous_namespace'::AddonLoopingSoundEntry,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
 struct BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra(BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* entries);
@@ -2695,15 +2695,15 @@ struct BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopi
 BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra(BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* apTable)
 {
     BGSAddonNodeSoundHandleExtraBSTSmartPointerAnonymous_namespace_AddonLoopingSoundEntryBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -2723,13 +2723,13 @@ OBJECT_CATEGORY_TYPE GetBGSAddonNodeFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1402e40e0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSAddonNode_97_41_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectName(ConcreteObjectFormFactory_BGSAddonNode_97_41_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectName
 
@@ -2749,13 +2749,13 @@ OBJECT_TYPE GetBGSAddonNodeFactoryObjectType(const IFormFactory*)
 
 struct Node140cd2190 {
     char pad[0x10];
-    void* field10;
+    void* pNext;
 };
 
 Node140cd2190* BSTScatterTableKernel_GetOccupied_BGSAddonNodeSoundHandleExtra(Node140cd2190* apStart, Node140cd2190* apEnd)
 {
     auto keepGoing = [](Node140cd2190* c, Node140cd2190* e) {
-        return c < e && c->field10 == nullptr;
+        return c < e && c->pNext == nullptr;
     };
     while (keepGoing(apStart, apEnd))
         apStart = (Node140cd2190*)((char*)apStart + 0x18);
@@ -2854,16 +2854,16 @@ void BSTScatterTableKernel_NoOpFunctor_BGSAddonNodeSoundHandleExtra()
 struct HashTableHeader_1402e4270
 {
     unsigned int pad00;         // 00
-    unsigned int capacity;      // 04
+    unsigned int uiSize;      // 04
     unsigned long long pad08;   // 08
-    HashEntry* sentinel;        // 10
+    HashEntry* pTerminator;        // 10
 };
 
 bool BSTScatterTableKernel_QContainsKey_BGSAddonNodeSoundHandleExtra(HashTableHeader_1402e4270* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
 {
     HashEntry* found = 0;
     if (entries) {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
+        HashEntry* entry = &entries[hash & (table->uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == *key) {
@@ -2874,7 +2874,7 @@ bool BSTScatterTableKernel_QContainsKey_BGSAddonNodeSoundHandleExtra(HashTableHe
                 if (!entry) {
                     break;
                 }
-            } while (entry != table->sentinel);
+            } while (entry != table->pTerminator);
         }
     }
     return found ? true : false;
@@ -2888,7 +2888,7 @@ namespace ns_BSTScatterTableBase_QContainsKeyImpl_BGSAddonNodeSoundHandleExtra {
 struct ScatterTableEntry
 {
     BGSAddonNodeSoundHandleExtra* Key;  // 0x00
-    void* pValue;                       // 0x08
+    void* Value;                       // 0x08
     ScatterTableEntry* pNext;           // 0x10
 };
 
@@ -2976,7 +2976,7 @@ struct BSTScatterTable {
     struct Entry {
         Key key;
         Value value;
-        Entry* next;
+        Entry* pNext;
     };
 
     uint32_t tableFlags;
@@ -3022,7 +3022,7 @@ void BSTScatterTable<uint64_t, uint64_t, SecondaryFormPairMapTag>::Grow() {
     if (newEntries) {
         Entry* cur = newEntries;
         for (uint32_t count = newCapacity; count != 0; --count) {
-            cur->next = nullptr;
+            cur->pNext = nullptr;
             ++cur;
         }
     }
@@ -3032,7 +3032,7 @@ void BSTScatterTable<uint64_t, uint64_t, SecondaryFormPairMapTag>::Grow() {
         uint32_t uioldsize = oldCapacity;
         while (uioldsize != 0) {
             --uioldsize;
-            if (pentry->next != nullptr) {
+            if (pentry->pNext != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
                 BSTScatterTableKernel_SetAt_BGSAddonNode_2(this, entries, hash, pentry);
@@ -3051,7 +3051,7 @@ class NiAVObject;
 
 struct AddonLoopingSoundEntry
 {
-	volatile long u0;
+	volatile long uiRefCount;
 	char pad04[0x4];
 	NiAVObject* spRoot;
 };
@@ -3062,7 +3062,7 @@ class NiAVObject
 public:
 	virtual void V0();
 	virtual void DeleteThis();
-	volatile long u8;
+	volatile long m_uiRefCount;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -3073,12 +3073,12 @@ void BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(AddonLoopin
 {
 	if (apPtr)
 	{
-	if (!_InterlockedDecrement(&apPtr->u0))
+	if (!_InterlockedDecrement(&apPtr->uiRefCount))
 	{
 	NiAVObject* v0 = apPtr->spRoot;
 	if (v0)
 	{
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&v0->m_uiRefCount))
 	{
 	v0->DeleteThis();
 	}
@@ -3155,7 +3155,7 @@ namespace ns_BSTScatterTableBase_RemoveImpl_BGSAddonNodeSoundHandleExtra {
 struct HashedNameTable
 {
     void* header[4];
-    void* buckets;
+    void* pTable;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
@@ -3167,7 +3167,7 @@ void InsertHashedName_1402e45d0(HashedNameTable* table, const char** aKey)
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra(table, table->buckets, hash, aKey, &inserted);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra(table, table->pTable, hash, aKey, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSAddonNodeSoundHandleExtra
 
@@ -3178,9 +3178,9 @@ class BSTScatterTable {
 public:
     // src: modding community
     struct Entry {
-        uint64_t key;
-        uint64_t value;
-        Entry* next;
+        uint64_t Key;
+        uint64_t Value;
+        Entry* pNext;
     };
 
     uint32_t tableFlags;
@@ -3204,27 +3204,27 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSAddonNode_2(Entry* entries,
     bool result = false;
     if (entries) {
         Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
+        if (!phead->pNext) {
             memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->next = sentinel;
+            phead->pNext = sentinel;
             --freeCount;
         } else {
             Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSAddonNodeSoundHandleExtra(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
             Entry* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead) {
+                    pcoll = pcoll->pNext;
                 }
                 memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->next = pentry;
+                pcoll->pNext = pentry;
                 memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->next = sentinel;
+                phead->pNext = sentinel;
             }
         }
         result = true;
@@ -3239,9 +3239,9 @@ struct HashMap_1402e4780
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pTerminator;
     uint64_t unk18;
-    void* entries;  // 20
+    void* pTable;  // 20
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
@@ -3254,7 +3254,7 @@ void BSTScatterTableBase_SetAtImpl_BGSAddonNode_2(HashMap_1402e4780* map, void**
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSAddonNode(map, map->entries, keyHash, aKey, aValue, &result))
+    while (!BSTScatterTableKernel_SetAt_BGSAddonNode(map, map->pTable, keyHash, aKey, aValue, &result))
         BSTScatterTableBase_Rehash_BGSAddonNodeSoundHandleExtra(map);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSAddonNode_2
@@ -3269,8 +3269,8 @@ struct Item16 {
 
 // Container with a spin lock word ahead of the element storage.
 struct Array16 {
-    BSSpinLock lock;
-    Item16* data;
+    BSSpinLock pScrapHeap;
+    Item16* pBuffer;
 };
 
 // Exchanges two elements through a caller-supplied scratch buffer.
@@ -3280,7 +3280,7 @@ extern "C" void BSTArrayInternal_SwapElements(void* a, void* b, void* scratch, u
 // the 16-byte stride, the spin-lock container layout and the swap helper call.
 void SwapElements16(Array16* self, uint32_t aiIndex1, uint32_t aiIndex2) {
     Item16 scratch;
-    BSTArrayInternal_SwapElements(&self->data[aiIndex1], &self->data[aiIndex2], &scratch, sizeof(Item16));
+    BSTArrayInternal_SwapElements(&self->pBuffer[aiIndex1], &self->pBuffer[aiIndex2], &scratch, sizeof(Item16));
 }
 }   // namespace ns_BSTArray_Swap_BGSAddonNodeSoundHandleExtra
 

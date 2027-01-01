@@ -15,7 +15,7 @@ struct NiTextKey
 {
 	float m_fTime;
 	char pad04[0x4];
-	Member8_Object k8;
+	Member8_Object m_kText;
 };
 
 void BSFixedString_ctor(void*);
@@ -23,9 +23,9 @@ void BSFixedString_operator_assign(void*, unsigned __int64);
 
 NiTextKey* NiTextKey_ctor_float(NiTextKey* apThis, float fTime, unsigned __int64 kText)
 {
-	BSFixedString_ctor(&apThis->k8);
+	BSFixedString_ctor(&apThis->m_kText);
 	apThis->m_fTime = fTime;
-	BSFixedString_operator_assign(&apThis->k8, kText);
+	BSFixedString_operator_assign(&apThis->m_kText, kText);
 	return apThis;
 }
 }   // namespace ns_NiTextKey_ctor_float
@@ -37,14 +37,14 @@ struct NiTextKey;
 struct NiTextKey
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* m_kText; // +0x8
 };
 
 void BSFixedString_dtor(void*);
 
 void NiTextKey_dtor(NiTextKey* apArg1)
 {
-    BSFixedString_dtor(&apArg1->m8);
+    BSFixedString_dtor(&apArg1->m_kText);
 }
 }   // namespace ns_NiTextKey_dtor
 
@@ -130,7 +130,7 @@ public:
     void LoadFixedString(BSFixedString& string);
 
     uint8_t unknown000[0x398];
-    NiBinaryStream* interface398;
+    NiBinaryStream* m_pkIstr;
 };
 
 class Object
@@ -146,7 +146,7 @@ public:
 
 void Object::NiTextKey_LoadBinary(NiStream& stream)
 {
-    NiBinaryStream* reader = stream.interface398;
+    NiBinaryStream* reader = stream.m_pkIstr;
     uint64_t result = reader->DoRead(this, 4);
     reader->m_uiAbsoluteCurrentPos += result;
     stream.LoadFixedString(string008);
@@ -158,7 +158,7 @@ namespace ns_NiTextKey_SaveBinary {
 struct NiTextKey
 {
     uint8_t unknown000[0x8];
-    uint8_t unknown008;
+    unsigned char m_kText[0x8];
 };
 
 struct NiBinaryStream
@@ -187,7 +187,7 @@ void NiTextKey_SaveBinary(NiTextKey* result, NiStream& stream)
     NiBinaryStream* accumulator = stream.m_pkOstr;
     uint64_t added = accumulator->DoWrite(result, 4);
     accumulator->m_uiAbsoluteCurrentPos += added;
-    NiStream_SaveFixedString(&stream, &result->unknown008);
+    NiStream_SaveFixedString(&stream, result->m_kText);
 }
 }   // namespace ns_NiTextKey_SaveBinary
 
@@ -209,12 +209,12 @@ public:
 struct NiTextKey
 {
     uint8_t unknown000[0x8];
-    uint8_t unknown008;
+    unsigned char m_kText[0x8];
     void RegisterStreamables(NiStream& object);
 };
 
 void NiTextKey::RegisterStreamables(NiStream& stream)
 {
-    stream.RegisterFixedString(&unknown008);
+    stream.RegisterFixedString(m_kText);
 }
 }   // namespace ns_NiTextKey_RegisterStreamables

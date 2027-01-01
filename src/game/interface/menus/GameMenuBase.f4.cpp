@@ -181,20 +181,20 @@ protected:
     virtual bool CacheShaderFXQuadsForRenderer_Impl();
 
     char cData08[0x98 - 8];
-    UIShaderFXInfoArray kShaderFXQuads;             // 0x98
-    UIShaderFXInfoArray kShaderFXBackgroundQuads;   // 0xb0
-    BSReadWriteLock kShaderFXLock;                  // 0xc8
+    UIShaderFXInfoArray CachedColorFXInfosA;             // 0x98
+    UIShaderFXInfoArray CachedBackgroundFXInfosA;   // 0xb0
+    BSReadWriteLock CachedQuadsLock;                  // 0xc8
 };
 
 // Gathers the menu's shader effect quads for the renderer; true when there are any.
 // src: PC_PDB_2019 0x140b32870
 bool GameMenuBase::CacheShaderFXQuadsForRenderer_Impl()
 {
-    BSAutoWriteLock kLock(&kShaderFXLock);
-    kShaderFXQuads.clear();
-    kShaderFXBackgroundQuads.clear();
-    AppendShaderFXInfos(kShaderFXQuads, kShaderFXBackgroundQuads);
-    return kShaderFXQuads.size != 0 || kShaderFXBackgroundQuads.size != 0;
+    BSAutoWriteLock kLock(&CachedQuadsLock);
+    CachedColorFXInfosA.clear();
+    CachedBackgroundFXInfosA.clear();
+    AppendShaderFXInfos(CachedColorFXInfosA, CachedBackgroundFXInfosA);
+    return CachedColorFXInfosA.size != 0 || CachedBackgroundFXInfosA.size != 0;
 }
 }   // namespace ns_GameMenuBase_CacheShaderFXQuadsForRenderer_Impl
 
@@ -424,7 +424,7 @@ public:
     void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
 
     uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;  // +90
     uint8_t padA8[0x8];
 };
 

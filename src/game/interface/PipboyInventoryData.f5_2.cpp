@@ -452,7 +452,7 @@ public:
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refs;
+  long uiRefCount;
   char flags[0x24];
   ItemArray<BSTTuple<TESForm *, unsigned>> *pDamageTypesA;
   char attributes[0x1c];
@@ -489,7 +489,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
     TBO_InstanceData *p = spInstanceData;
-    if (p && !_InterlockedDecrement(&p->refs))
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
 };

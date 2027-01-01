@@ -222,7 +222,7 @@ NiLookAtInterpolator::NiLookAtInterpolator(NiAVObject* pkLookAt, Axis eAxis, boo
 namespace ns_NiLookAtInterpolator_dtor {
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const char*);
     ~BSFixedString();
     BSFixedString& operator=(const BSFixedString&);
@@ -261,22 +261,22 @@ class BSFixedString
 public:
     BSFixedString(const char* text) throw();
     ~BSFixedString() throw();
-    const char* data;
+    const char* pData;
 };
 
 
 // src: modding community, named scene object.
 struct NiAVObject : NiObject
 {
-    BSFixedString name;
+    BSFixedString m_kName;
 };
 
 // src: RTTI, interpolator that tracks a named scene object.
 struct NiLookAtInterpolator : NiInterpolator
 {
-    uint16_t flags;
-    NiAVObject* lookAt;
-    BSFixedString lookAtName;
+    uint16_t m_uFlags;
+    NiAVObject* m_pkLookAt;
+    BSFixedString m_kLookAtName;
     bool ResolveLookAtName();
 };
 
@@ -291,11 +291,11 @@ extern int atexit_atonexit(void (*cleanup)());
 // src: reasoned name, stores the tracked object's name before clearing its pointer.
 bool NiLookAtInterpolator::ResolveLookAtName()
 {
-    const char* name = BSFixedString_QString(&lookAt->name);
+    const char* name = BSFixedString_QString(&m_pkLookAt->m_kName);
     if (name)
     {
-        BSFixedString_operator_assign(&lookAtName, &BSFixedString(name));
-        lookAt = 0;
+        BSFixedString_operator_assign(&m_kLookAtName, &BSFixedString(name));
+        m_pkLookAt = 0;
         return true;
     }
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
@@ -304,7 +304,7 @@ bool NiLookAtInterpolator::ResolveLookAtName()
         new (&BSFixedString_QEmptyString_empty) BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&lookAtName, &BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&m_kLookAtName, &BSFixedString_QEmptyString_empty);
     return false;
 }
 }   // namespace ns_NiLookAtInterpolator_SetUpDependencies

@@ -9,13 +9,13 @@ struct hkTypeInfo
 {
 	const char* m_typeName;
 	const char* m_scopedName;
-	void (*m_finishLoadedObject)(void* a_object, int a_finishing);
-	void (*m_cleanupLoadedObject)(void* a_object);
+	void (*m_finishLoadedObjectFunction)(void* a_object, int a_finishing);
+	void (*m_cleanupLoadedObjectFunction)(void* a_object);
 	const void* m_vtable;
 	uint64_t m_size;
 
 	hkTypeInfo(const char* a_typeName, const char* a_scopedName, void (*a_finish)(void*, int), void (*a_cleanup)(void*), const void* a_vtable, uint64_t a_size) :
-		m_typeName(a_typeName), m_scopedName(a_scopedName), m_finishLoadedObject(a_finish), m_cleanupLoadedObject(a_cleanup), m_vtable(a_vtable), m_size(a_size)
+		m_typeName(a_typeName), m_scopedName(a_scopedName), m_finishLoadedObjectFunction(a_finish), m_cleanupLoadedObjectFunction(a_cleanup), m_vtable(a_vtable), m_size(a_size)
 	{
 	}
 };

@@ -816,12 +816,12 @@ public:
 };
 
 struct AvoidVisitor {
-    BGSProcedureFleeExecState* self;
-    const char* field;
+    BGSProcedureFleeExecState* __this;
+    const char* ractorLocC;
     const Actor* actor;
     BSPathingAvoidNodeArray** out;
     AvoidVisitor(BGSProcedureFleeExecState* self, const Actor& actor, BSPathingAvoidNodeArray** out)
-        : self(self), field(&actor.field), actor(&actor), out(out) {}
+        : __this(self), ractorLocC(&actor.field), actor(&actor), out(out) {}
 };
 enum VisitAction { Stop, Continue };
 extern VisitAction BGSProcedureFlee_lambda_fd6042d7_operator_call(AvoidVisitor* visitor, unsigned* handle, bool* remove);
@@ -1174,7 +1174,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

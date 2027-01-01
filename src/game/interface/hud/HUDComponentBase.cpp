@@ -132,7 +132,7 @@ void HUDActionPointMeter::HUDComponentBase_UpdateHUDMode()
 // src: reasoned name. An object with a byte at +0xf2.
 struct ByteAtf2 {
     char unk00[0xf2];
-    uint8_t value;  // f2
+    uint8_t DisplayWarningColor;  // f2
 };
 
 void BSGFxShaderFXTarget_SetToHUDColor(ByteAtf2* object, uint8_t value);  // takes the object and the byte
@@ -140,7 +140,7 @@ void BSGFxShaderFXTarget_SetToHUDColor(ByteAtf2* object, uint8_t value);  // tak
 // src: reasoned name (one instance of a forwarding template). Calls 0x1420f1d40 with the object and its byte at +0xf2.
 void HUDComponentBase_SetColor(ByteAtf2* object)
 {
-    BSGFxShaderFXTarget_SetToHUDColor(object, object->value);
+    BSGFxShaderFXTarget_SetToHUDColor(object, object->DisplayWarningColor);
 }
 
 // @f4 0x140a22cc0  game/interface/hud/HUDComponentBase.cpp:127
@@ -248,14 +248,14 @@ bool HUDComponentBase::HUDComponentBase_IsWidgetDisplayEnabled() const
 // only the byte field at 0xF0 is known so far.
 struct UnkA22DA0 {
     void* unk00;
-    void* unk08;
+    void* pObjectInterface;
     void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
+    void* mValue;
+    void* DataAux;
+    void* pFunctionsA_pBuffer;
     void* unk30;
     void* unk38;
-    void* unk40;
+    void* pParentDisplayObject;
     void* unk48;
     void* unk50;
     void* unk58;
@@ -265,19 +265,19 @@ struct UnkA22DA0 {
     void* unk78;
     void* unk80;
     void* unk88;
-    void* unk90;
+    void* ShaderFXObjectsA_pBuffer;
     void* unk98;
     void* unkA0;
     void* unkA8;
-    void* unkB0;
-    void* unkB8;
+    void* FadeOutTimer_StartTime;
+    void* FadeOutTimer_EndTime;
     void* unkC0;
-    void* unkC8;
+    void* ValidHUDModes_ValidHUDModesA_pBuffer;
     void* unkD0;
     void* unkD8;
     void* unkE0;
     void* unkE8;
-    unsigned char unkF0;
+    unsigned char bFlashElementsRegistered;
 
     void HUDComponentBase_OnRegisterFlashElements();
 };
@@ -285,7 +285,7 @@ struct UnkA22DA0 {
 // Sets the one-byte flag at 0xF0.
 void UnkA22DA0::HUDComponentBase_OnRegisterFlashElements()
 {
-    unkF0 = 1;
+    bFlashElementsRegistered = 1;
 }
 
 // @f4 0x140a22db0  game/interface/hud/HUDComponentBase.cpp:57
@@ -316,17 +316,17 @@ class HUDComponentBase {
 public:
     HUDComponentBase_vtbl* vtbl;
     char unk08[0xb8 - 0x08];
-    uint64_t showUntil;
-    bool fading;
+    uint64_t FadeOutTimer_EndTime;
+    bool FadeOutTimer_IsActive;
     char unkC1[0xf1 - 0xc1];
-    bool forceVisible;
+    bool bWidgetDisplayEnabled;
 
     bool Impl_IsVisible();
 };
 
 bool HUDComponentBase::Impl_IsVisible()
 {
-    if (forceVisible || (fading && appTimer_uiLastTime < showUntil)) {
+    if (bWidgetDisplayEnabled || (FadeOutTimer_IsActive && appTimer_uiLastTime < FadeOutTimer_EndTime)) {
         if (vtbl->CanShow(this) && !pPlayer_2->vtbl->IsHUDHidden(pPlayer_2, 0))
             return true;
     }
@@ -338,13 +338,13 @@ bool HUDComponentBase::Impl_IsVisible()
 // src: reasoned name. An object with a uint8_t field at +0xe4.
 struct FieldHolder_u8_e4 {
     char unk00[0xe4];
-    uint8_t field;  // e4
+    uint8_t ValidHUDModes_bCanBeVisible;  // e4
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 uint8_t HUDComponentBase_IsValidHUDMode(const FieldHolder_u8_e4* holder)
 {
-    return holder->field;
+    return holder->ValidHUDModes_bCanBeVisible;
 }
 
 // @f4 0x140a22e20  game/interface/hud/HUDComponentBase.cpp:48
@@ -361,15 +361,15 @@ struct Object
     void HUDComponentBase_SetDisplayWarningColor(bool aDisplayWarningColor);
 
     uint8_t unk08[0xEA];
-    bool    flag; // 0xF2
+    bool    DisplayWarningColor; // 0xF2
 };
 
 // Sets the flag and updates the object when it changes.
 void Object::HUDComponentBase_SetDisplayWarningColor(bool aDisplayWarningColor)
 {
-    if (flag != aDisplayWarningColor)
+    if (DisplayWarningColor != aDisplayWarningColor)
     {
-        flag = aDisplayWarningColor;
+        DisplayWarningColor = aDisplayWarningColor;
         Update();
     }
 }

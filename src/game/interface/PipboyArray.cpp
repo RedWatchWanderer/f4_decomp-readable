@@ -18,15 +18,15 @@
 struct ObjectWithValue28 {
   void *unk00;
   void *unk08;
-  void *unk10;
-  void *unk18;
+  void *pParentValue;
+  void *Elements_pBuffer;
   void *unk20;
-  uint32_t value28;
+  uint32_t Elements_iSize;
 };
 
 // src: reasoned name: reads the 32-bit value at offset 0x28.
 uint32_t ReadValue28(const ObjectWithValue28 *object) {
-  return object->value28;
+  return object->Elements_iSize;
 }
 
 // @f4 0x140c04270  game/interface/PipboyArray.cpp:73
@@ -101,27 +101,27 @@ struct Task {
     virtual void unk00();
     virtual void unk08();
     uint8_t field08[4];
-    uint8_t pending;
+    uint8_t IsDirtyToGame;
 };
 
 struct TaskQueue {
     uint64_t unk00;
-    uint32_t field08;
-    uint8_t pending;
+    uint32_t uiId;
+    uint8_t IsDirtyToGame;
     uint8_t unk0d[3];
-    uint64_t unk10;
-    Task** tasks;
+    uint64_t pParentValue;
+    Task** Elements_pBuffer;
     uint64_t unk20;
-    uint32_t count;
+    uint32_t Elements_iSize;
 };
 
 void PipboyArray_ClearDirtyToGame(TaskQueue* queue)
 {
-    queue->pending = 0;
-    for (uint32_t i = 0; i < queue->count; ++i)
+    queue->IsDirtyToGame = 0;
+    for (uint32_t i = 0; i < queue->Elements_iSize; ++i)
     {
-        Task* task = queue->tasks[i];
-        if (task->pending != 0)
+        Task* task = queue->Elements_pBuffer[i];
+        if (task->IsDirtyToGame != 0)
             task->unk08();
     }
 }
@@ -129,9 +129,9 @@ void PipboyArray_ClearDirtyToGame(TaskQueue* queue)
 // @f4 0x140c043d0  game/interface/PipboyArray.cpp:134
 struct Source {
     uint8_t unk00[0x18];
-    void** items;
+    void** Elements_pBuffer;
     uint8_t unk20[8];
-    uint32_t count;
+    uint32_t Elements_iSize;
 };
 
 struct Unknown {
@@ -151,11 +151,11 @@ void PipboyArray_Serialize(Source* source, void* output)
     char parsed[0x28];
     char other[0x28];
 
-    for (uint32_t i = 0; i < source->count; ++i)
+    for (uint32_t i = 0; i < source->Elements_iSize; ++i)
     {
         Json_Value_ctor_ValueType(parsed, Json::nullValue);
 
-        Unknown* item = (Unknown*)source->items[i];
+        Unknown* item = (Unknown*)source->Elements_pBuffer[i];
         item->unk10(parsed);
 
         void* value = Json_Value_ctor_jsoncpp(other, parsed);
@@ -172,11 +172,11 @@ public:
     template <class T>
     void Write(T value)
     {
-        buffer->Write(&value, sizeof(value));
+        rByteBuffer->Write(&value, sizeof(value));
     }
 
 private:
-    BSByteBuffer* buffer;
+    BSByteBuffer* rByteBuffer;
 };
 
 class PipboyValue {
@@ -268,29 +268,29 @@ public:
     virtual void SerializeChanges(BSBinarySerializer& serializer, bool full);
 
 private:
-    BSTArray<PipboyValue*> children;
+    BSTArray<PipboyValue*> Elements;
     char arrayState[8];
     BSTScatterTableKernel<PipboyIdSetTraits> addedIds;
-    BSTArray<uint32_t> removedIds;
-    bool orderChanged;
+    BSTArray<uint32_t> RemovedElementIds;
+    bool bNewlyCreated;
 };
 
 // src: PC_PDB_2019 0x140c04470
 void PipboyArray::SerializeChanges(BSBinarySerializer& arSerializer, bool abFullSerialize)
 {
-    for (uint32_t i = 0; i < children.size(); ++i) {
-        if (abFullSerialize || children[i]->IsDirtyToPipboy())
-            children[i]->SerializeChanges(arSerializer, abFullSerialize);
+    for (uint32_t i = 0; i < Elements.size(); ++i) {
+        if (abFullSerialize || Elements[i]->IsDirtyToPipboy())
+            Elements[i]->SerializeChanges(arSerializer, abFullSerialize);
     }
 
-    if (!addedIds.Empty() || removedIds.size() || abFullSerialize || orderChanged) {
+    if (!addedIds.Empty() || RemovedElementIds.size() || abFullSerialize || bNewlyCreated) {
         PipboyValue::SerializeChanges(arSerializer, abFullSerialize);
-        arSerializer.Write(static_cast<uint16_t>(children.size()));
-        for (uint32_t i = 0; i < children.size(); ++i)
-            arSerializer.Write(children[i]->GetId());
+        arSerializer.Write(static_cast<uint16_t>(Elements.size()));
+        for (uint32_t i = 0; i < Elements.size(); ++i)
+            arSerializer.Write(Elements[i]->GetId());
         addedIds.Clear();
-        removedIds.ClearAndRelease();
-        orderChanged = false;
+        RemovedElementIds.ClearAndRelease();
+        bNewlyCreated = false;
     } else {
         dirtyToPipboy = false;
     }
@@ -397,7 +397,7 @@ class BSTSet
 
 
 class PipboyArray : public PipboyValue {
-    BSTArray<PipboyValue*> elements;
+    BSTArray<PipboyValue*> Elements;
     uint64_t reserved;
     BSTSet<uint32_t> addedElements;
 
@@ -406,7 +406,7 @@ class PipboyArray : public PipboyValue {
 
 // src: shared symbol map
 void PipboyArray::AddElement(PipboyValue* apElement) {
-    elements.PushBack(apElement);
+    Elements.PushBack(apElement);
     typedef BSTSet<uint32_t>::Entry Entry;
 
     const uint32_t key = apElement->GetId();
@@ -1046,12 +1046,12 @@ void PipboyValuePtrArray::Clear(bool abFreeMemory)
 // @f4 0x140c04e90  game/interface/PipboyValue.h:50
 struct UnkObject {
     uint64_t unk00;
-    uint32_t unk08;
-    uint8_t unk0C;
+    uint32_t uiId;
+    uint8_t IsDirtyToGame;
 };
 
 void PipboyValue_ClearDirtyToGame(UnkObject* self) {
-    self->unk0C = 0;
+    self->IsDirtyToGame = 0;
 }
 
 // @f4 0x140c04ea0  bscore/BSTArray.inl:1452

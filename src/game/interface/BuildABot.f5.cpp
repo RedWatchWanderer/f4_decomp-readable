@@ -66,8 +66,8 @@ public:
     void* unkA8;
     void* unkB0;
     TESObjectCELL* pParentCell;
-    float fAngleX;
-    float fAngleY;
+    float data_Angle_x;
+    float data_Angle_y;
     float fAngleZ;
 };
 
@@ -128,7 +128,7 @@ protected:
 
 public:
     TESObjectREFR* spRef;
-    TESObjectREFR* spTarget;
+    TESObjectREFR* spTargetRef;
     BGSAction* pAction;
     uint32_t ePriority;
     Data ActionData;

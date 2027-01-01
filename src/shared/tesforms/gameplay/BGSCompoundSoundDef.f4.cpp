@@ -146,9 +146,9 @@ enum ForEachResult {
 
 // Collects the descriptor forms named by the loaded form IDs of `form`'s file.  src: reasoned name
 struct DescriptorResolver {
-    explicit DescriptorResolver(TESForm* form) : form(form) {}
+    explicit DescriptorResolver(TESForm* form) : pOwner(form) {}
 
-    TESForm* form;
+    TESForm* pOwner;
     uint64_t unk08;
     SoundDescriptorSet resolved;
 };

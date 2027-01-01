@@ -267,14 +267,14 @@ public:
 class NiStream {
 public:
     uint8_t pad000[0x200];
-    uint32_t fileVersion;
+    uint32_t m_uiNifFileVersion;
     uint8_t pad204[0x194];
-    NiBinaryStream* inputStream;
+    NiBinaryStream* m_pkIstr;
 };
 
 template <class T>
 inline void NiStreamLoadBinary(NiStream& stream, T& value) {
-    stream.inputStream->Read(&value, static_cast<uint32_t>(sizeof(T)));
+    stream.m_pkIstr->Read(&value, static_cast<uint32_t>(sizeof(T)));
 }
 
 extern "C" void NiPSysData_LoadBinary(NiMeshPSysData* data, NiStream& stream);
@@ -288,23 +288,23 @@ public:
     virtual void LoadBinary(NiStream& stream);
 
     uint8_t pad08[0x0a];
-    uint16_t maxNumParticles;
+    uint16_t m_usVertices;
     uint8_t pad14[0xa4];
     bool fillPoolsOnLoad;
     uint8_t padB9[3];
-    uint32_t defaultPoolSize;
-    NiTArray<NiTObjectArray<NiPointer<NiAVObject>>*> pools;
+    uint32_t m_uiDefaultPoolSize;
+    NiTArray<NiTObjectArray<NiPointer<NiAVObject>>*> m_kPools;
 };
 
 // src: RTTI, modding community
 void NiMeshPSysData::LoadBinary(NiStream& stream) {
     NiPSysData_LoadBinary(this, stream);
 
-    if (stream.fileVersion <= 0x0A010000u) {
-        defaultPoolSize = maxNumParticles;
+    if (stream.m_uiNifFileVersion <= 0x0A010000u) {
+        m_uiDefaultPoolSize = m_usVertices;
         NiMeshPSysData_SetNumGenerations(this, 1);
     } else {
-        NiStreamLoadBinary(stream, defaultPoolSize);
+        NiStreamLoadBinary(stream, m_uiDefaultPoolSize);
 
         uint8_t fillPools;
         NiStreamLoadBinary(stream, fillPools);
@@ -312,7 +312,7 @@ void NiMeshPSysData::LoadBinary(NiStream& stream) {
 
         uint32_t uiNumGenerations;
         NiStreamLoadBinary(stream, uiNumGenerations);
-        NiTArray_SetSize_NiTObjectArray(&pools, uiNumGenerations);
+        NiTArray_SetSize_NiTObjectArray(&m_kPools, uiNumGenerations);
 
         for (uint32_t i = 0; i < uiNumGenerations; ++i) {
             uint32_t uiGenerationPoolSize;
@@ -321,7 +321,7 @@ void NiMeshPSysData::LoadBinary(NiStream& stream) {
                 NiTObjectArray<NiPointer<NiAVObject>>* pool =
                     new NiTObjectArray<NiPointer<NiAVObject>>();
                 NiTArray_SetSize_NiAVObject_NiTNewInterface(pool, uiGenerationPoolSize);
-                pools.SetAt(i, pool);
+                m_kPools.SetAt(i, pool);
             }
         }
     }
@@ -439,7 +439,7 @@ struct NiBinaryStream {
     virtual void DoRead();
     virtual size_t DoWrite(const void* buffer, size_t byteCount);
 
-    size_t bytesWritten;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 
@@ -458,16 +458,16 @@ struct NiStream {
     virtual void SaveLinkID(NiObject* object);
 
     uint8_t padding_8[0x398];
-    NiBinaryStream* binaryStream;
+    NiBinaryStream* m_pkOstr;
 
     template <class T> void WriteValue(T value) {
-        NiBinaryStream* sink = binaryStream;
-        sink->bytesWritten += sink->DoWrite(&value, sizeof(T));
+        NiBinaryStream* sink = m_pkOstr;
+        sink->m_uiAbsoluteCurrentPos += sink->DoWrite(&value, sizeof(T));
     }
 
     void WriteBytes(const void* buffer, size_t byteCount) {
-        NiBinaryStream* sink = binaryStream;
-        sink->bytesWritten += sink->DoWrite(buffer, byteCount);
+        NiBinaryStream* sink = m_pkOstr;
+        sink->m_uiAbsoluteCurrentPos += sink->DoWrite(buffer, byteCount);
     }
 };
 
@@ -475,9 +475,9 @@ struct NiMeshPSysData;
 
 void NiPSysData_SaveBinary(NiMeshPSysData* data, NiStream* stream);
 
-struct PoolEntry {
+struct NiTObjectArray_NiPointer_NiAVObject {
     uint8_t padding_0[0x10];
-    uint16_t maxSize;
+    uint16_t m_usMaxSize;
 };
 
 struct NiMeshPSysData {
@@ -514,31 +514,31 @@ struct NiMeshPSysData {
     virtual void SaveBinary(NiStream& stream);
 
     uint8_t base_8[0xa8];
-    NiObject* particleMeshes;
+    NiObject* m_spParticleMeshes;
     bool fillPoolsOnLoad;
     uint8_t padding_b9[3];
-    uint32_t defaultPoolSize;
+    uint32_t m_uiDefaultPoolSize;
     uint8_t padding_c0[8];
-    PoolEntry** pools;
+    NiTObjectArray_NiPointer_NiAVObject** m_kPools_m_pBase;
     uint8_t padding_d0[2];
-    uint16_t poolCount;
+    uint16_t m_kPools_m_usSize;
 };
 
 // src: RTTI (NiMeshPSysData, virtual function slot 30); the method name and field names come from the New Vegas twin
 void NiMeshPSysData::SaveBinary(NiStream& kStream)
 {
     NiPSysData_SaveBinary(this, &kStream);
-    kStream.WriteBytes(&defaultPoolSize, 4);
+    kStream.WriteBytes(&m_uiDefaultPoolSize, 4);
     kStream.WriteValue(fillPoolsOnLoad);
-    kStream.WriteValue<uint32_t>(poolCount);
-    for (uint32_t uiLoop = 0; uiLoop < poolCount; ++uiLoop) {
-        if (pools[uiLoop]) {
-            kStream.WriteValue<uint32_t>(pools[uiLoop]->maxSize);
+    kStream.WriteValue<uint32_t>(m_kPools_m_usSize);
+    for (uint32_t uiLoop = 0; uiLoop < m_kPools_m_usSize; ++uiLoop) {
+        if (m_kPools_m_pBase[uiLoop]) {
+            kStream.WriteValue<uint32_t>(m_kPools_m_pBase[uiLoop]->m_usMaxSize);
         } else {
             kStream.WriteValue<uint32_t>(0);
         }
     }
-    kStream.SaveLinkID(particleMeshes);
+    kStream.SaveLinkID(m_spParticleMeshes);
 }
 }   // namespace ns_NiMeshPSysData_SaveBinary
 
@@ -663,11 +663,11 @@ public:
     void* unk088;
     NiParticleInfo* m_pkParticleInfo;
     void* m_pfRotationSpeeds;
-    uint16_t addedCount;        // A0
-    uint16_t activeCount;       // A2
+    uint16_t m_usNumAddedParticles;        // A0
+    uint16_t m_usAddedParticlesBase;       // A2
     uint32_t unkA4;
     void* unkA8;
-    NiNode* meshes;   // B0
+    NiNode* m_spParticleMeshes;   // B0
 };
 
 void NiPSysData_ResolveAddedParticles(NiMeshPSysData* data);  // the base data's reset
@@ -676,8 +676,8 @@ void NiPSysData_ResolveAddedParticles(NiMeshPSysData* data);  // the base data's
 // active ones, then runs the base data's reset.
 void ResetMeshes(NiMeshPSysData* data)
 {
-    for (uint16_t us = data->activeCount; us < data->addedCount + data->activeCount; ++us) {
-        NiAVObject* pkMesh = data->meshes->m_kChildren_m_pBase[us];
+    for (uint16_t us = data->m_usAddedParticlesBase; us < data->m_usNumAddedParticles + data->m_usAddedParticlesBase; ++us) {
+        NiAVObject* pkMesh = data->m_spParticleMeshes->m_kChildren_m_pBase[us];
         if (pkMesh) {
             pkMesh->SetAppCulled(false);
         }
@@ -743,13 +743,13 @@ struct GraphManager
 struct GraphHolder
 {
     uint8_t m_auPad00[0xb0];
-    GraphManager* m_pManager;  // 0xb0
+    GraphManager* m_spParticleMeshes;  // 0xb0
 };
 
 void NiMeshPSysData_ProcessClone(GraphHolder* self, void* arg)
 {
     NiObject_ProcessClone(self, arg);
-    self->m_pManager->ProcessClone(arg);
+    self->m_spParticleMeshes->ProcessClone(arg);
 }
 
 // @f4 0x141c67040  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:64
@@ -758,12 +758,12 @@ struct NiMeshPSysData
 {
 	void** pVtable;
 	char pad08[0xa8];
-	volatile unsigned __int64 ub0;
-	volatile unsigned char ub8;
+	volatile unsigned __int64 m_spParticleMeshes;
+	volatile unsigned char m_bFillPoolsOnLoad;
 	char padb9[0x3];
-	volatile unsigned int ubc;
+	volatile unsigned int m_uiDefaultPoolSize;
 	void** pVtablec0;
-	volatile unsigned __int64 uc8;
+	volatile unsigned __int64 m_kPools_m_pBase;
 	volatile unsigned int ud0;
 	volatile unsigned int ud4;
 };
@@ -775,13 +775,13 @@ NiMeshPSysData* NiMeshPSysData_ctor(NiMeshPSysData* apThis)
 {
 	NiPSysData_ctor(apThis);
 	apThis->pVtable = NiMeshPSysData_vftable;
-	apThis->ub0 = 0;
-	apThis->ub8 = 0;
-	apThis->ubc = 0;
+	apThis->m_spParticleMeshes = 0;
+	apThis->m_bFillPoolsOnLoad = 0;
+	apThis->m_uiDefaultPoolSize = 0;
 	apThis->ud0 = 0;
 	apThis->pVtablec0 = NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject_vftable;
 	apThis->ud4 = 0x10000;
-	apThis->uc8 = 0;
+	apThis->m_kPools_m_pBase = 0;
 	return apThis;
 }
 }   // namespace ns_NiMeshPSysData_ctor
@@ -799,7 +799,7 @@ void CreateNS_NiMeshPSysData_Create(void)
 // @f4 0x141c670c0  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_ctor_NiTObjectArray {
 // NiTArray<NiTObjectArray<NiPointer<NiAVObject>>*, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>>*>> (Gamebryo array of 8-byte NiTObjectArray<NiPointer<NiAVObject>>* elements: base, max size, size, used size, grow-by).  src: RTTI
-struct NiTArray_NiTObjectArray_NiPointer_NiAVObject {
+struct NiTArray {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -814,7 +814,7 @@ extern const void* const NiTArray_vftable_NiTObjectArray[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<NiTObjectArray<NiPointer<NiAVObject>>*, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>>*>>(maxSize, growBy)
-NiTArray_NiTObjectArray_NiPointer_NiAVObject* ConstructNiTArray_NiTObjectArray_NiPointer_NiAVObject(NiTArray_NiTObjectArray_NiPointer_NiAVObject* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray* ConstructNiTArray_NiTObjectArray_NiPointer_NiAVObject(NiTArray* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_NiTObjectArray;
     array->m_usMaxSize = uiMaxSize;
@@ -834,7 +834,7 @@ NiTArray_NiTObjectArray_NiPointer_NiAVObject* ConstructNiTArray_NiTObjectArray_N
 namespace ns_NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject_ctor {
 // NiTPrimitiveArray<NiTObjectArray<NiPointer<NiAVObject>>*>, a NiTArray<NiTObjectArray<NiPointer<NiAVObject>>*, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>>*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
-struct NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject {
+struct NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject__ptr {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -850,7 +850,7 @@ extern const void* const NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject_v
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<NiTObjectArray<NiPointer<NiAVObject>>*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject* ConstructNiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject(NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject__ptr* ConstructNiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject(NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject__ptr* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_vftable_NiTObjectArray;
     array->m_usMaxSize = uiMaxSize;
@@ -874,9 +874,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiTObjectArray;
 
-struct ArrayObject {
+struct NiTArray {
     void* vtable;
-    void* items;
+    void* m_pBase;
 };
 
 void NiFree_NiMemoryDefines(void* memory);
@@ -884,10 +884,10 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
-void* NiTArray_scalar_deleting_dtor_NiTObjectArray(ArrayObject* self, uint32_t flags)
+void* NiTArray_scalar_deleting_dtor_NiTObjectArray(NiTArray* self, uint32_t flags)
 {
     self->vtable = &NiTArray_vftable_NiTObjectArray;
-    NiFree_NiMemoryDefines(self->items);
+    NiFree_NiMemoryDefines(self->m_pBase);
 
     if ((flags & 1) != 0)
     {
@@ -924,12 +924,12 @@ class NiTObjectArray_NiPointerNiAVObject;
 
 // NiTArray<NiTObjectArray<NiPointer<NiAVObject>> *, NiTMallocInterface<...>>: base of the primitive
 // array, holding the data pointer the elements live in // src: PDB 1.10.155
-struct NiTPrimitiveArray_NiAVObjectArrayPtrs {
+struct NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject__ptr {
     const unsigned char* __vftable;
     NiTObjectArray_NiPointerNiAVObject** m_pBase;
 };
 
-void* NiTPrimitiveArray_scalar_deleting_dtor_NiTObjectArray(NiTPrimitiveArray_NiAVObjectArrayPtrs* pThis, unsigned int a2)
+void* NiTPrimitiveArray_scalar_deleting_dtor_NiTObjectArray(NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject__ptr* pThis, unsigned int a2)
 {
     pThis->__vftable = NiTArray_vftable_NiTObjectArray;
     NiFree_NiMemoryDefines(pThis->m_pBase);
@@ -986,28 +986,28 @@ const NiRTTI* NiMeshPSysData::GetRTTI() const
 struct ObjectPool
 {
     unsigned char pad000[8];
-    void** base;              // +0x08
+    void** m_pBase;              // +0x08
     unsigned char pad010[2];
-    unsigned short count;     // +0x12
-    unsigned short highWater; // +0x14
+    unsigned short m_usSize;     // +0x12
+    unsigned short m_usESize; // +0x14
 };
 
 // Pops the last object from the pool.
 void* NiTArray_RemoveEnd_NiTObjectArray(ObjectPool* self)
 {
-    unsigned short n = self->count;
+    unsigned short n = self->m_usSize;
     if (n == 0)
         return 0;
 
     unsigned short m = n - 1;
     size_t index = m;
-    self->count = (unsigned short)index;
+    self->m_usSize = (unsigned short)index;
 
-    void* element = self->base[index];
-    self->base[index] = 0;
+    void* element = self->m_pBase[index];
+    self->m_pBase[index] = 0;
 
     if (element)
-        self->highWater += 0xffff;
+        self->m_usESize += 0xffff;
 
     return element;
 }
@@ -1018,36 +1018,36 @@ void* NiTArray_RemoveEnd_NiTObjectArray(ObjectPool* self)
 struct SlotArray
 {
     void*           owner;
-    void**          slots;
-    unsigned short  capacity;
-    unsigned short  size;
-    unsigned short  occupied;
+    void**          m_pBase;
+    unsigned short  m_usMaxSize;
+    unsigned short  m_usSize;
+    unsigned short  m_usESize;
 };
 
 void NiTArray_SetAt_NiTObjectArray(SlotArray* array, unsigned int uiIndex, void** element)
 {
-    if (uiIndex >= array->size) {
-        array->size = (unsigned short)(uiIndex + 1);
+    if (uiIndex >= array->m_usSize) {
+        array->m_usSize = (unsigned short)(uiIndex + 1);
         if (*element) {
-            ++array->occupied;
+            ++array->m_usESize;
         }
     } else if (*element) {
-        if (!array->slots[uiIndex]) {
-            ++array->occupied;
+        if (!array->m_pBase[uiIndex]) {
+            ++array->m_usESize;
         }
-    } else if (array->slots[uiIndex]) {
-        --array->occupied;
+    } else if (array->m_pBase[uiIndex]) {
+        --array->m_usESize;
     }
-    array->slots[uiIndex] = *element;
+    array->m_pBase[uiIndex] = *element;
 }
 
 // @f4 0x141c67440  gamebryo/corelibs/niparticle/NiMeshPSysData.inl:135
 struct Obj {
     char m_pad[0xb8];
-    unsigned char m_value;
+    unsigned char m_bFillPoolsOnLoad;
 };
 
-void NiMeshPSysData_SetFillPoolsOnLoad(Obj* self, unsigned char bFill) { self->m_value = bFill; }
+void NiMeshPSysData_SetFillPoolsOnLoad(Obj* self, unsigned char bFill) { self->m_bFillPoolsOnLoad = bFill; }
 
 // @f4 0x141c67450  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_SetSize_NiTObjectArray {
@@ -1055,50 +1055,50 @@ namespace ns_NiTArray_SetSize_NiTObjectArray {
 // block is reallocated, and the vacated slots of the new block are nulled.
 // count tracks the number of non-null entries in the array.
 
-struct PointerArray
+struct NiTArray
 {
     void* vtable;
-    void** data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t count;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
 };
 
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_SetSize_NiTObjectArray(PointerArray* array, uint16_t uiMaxSize)
+void NiTArray_SetSize_NiTObjectArray(NiTArray* array, uint16_t uiMaxSize)
 {
-    if (uiMaxSize == array->capacity)
+    if (uiMaxSize == array->m_usMaxSize)
         return;
 
-    if (uiMaxSize < array->size)
+    if (uiMaxSize < array->m_usSize)
     {
-        for (uint16_t i = uiMaxSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->m_usSize; ++i)
         {
-            if (array->data[i])
+            if (array->m_pBase[i])
             {
-                array->data[i] = 0;
-                --array->count;
+                array->m_pBase[i] = 0;
+                --array->m_usESize;
             }
         }
-        array->size = uiMaxSize;
+        array->m_usSize = uiMaxSize;
     }
 
-    void** pSaveBase = array->data;
-    array->capacity = uiMaxSize;
+    void** pSaveBase = array->m_pBase;
+    array->m_usMaxSize = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
-        for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = pSaveBase[i];
-        for (uint16_t j = array->size; j < array->capacity; ++j)
-            array->data[j] = 0;
+        array->m_pBase = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
+        for (uint16_t i = 0; i < array->m_usSize; ++i)
+            array->m_pBase[i] = pSaveBase[i];
+        for (uint16_t j = array->m_usSize; j < array->m_usMaxSize; ++j)
+            array->m_pBase[j] = 0;
     }
     else
     {
-        array->data = 0;
+        array->m_pBase = 0;
     }
 
     NiFree_NiMemoryDefines(pSaveBase);

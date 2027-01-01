@@ -51,10 +51,10 @@ public:
 };
 
 // src: PC_PDB_2019 (NiStream layout)
-class NiTLargeObjectArrayNiObject
+class NiTLargeObjectArray_NiPointer_NiObject
 {
 public:
-    virtual ~NiTLargeObjectArrayNiObject();
+    virtual ~NiTLargeObjectArray_NiPointer_NiObject();
 
     NiPointer<NiObject>* m_pBase;   // +0x08
     unsigned int m_uiMaxSize;       // +0x10
@@ -71,7 +71,7 @@ public:
 
     BSStreamHeader m_BSStreamHeader;                      // +0x008
     unsigned char m_gapGroupsToObjects[0x358 - 0x1d0];    // m_kGroups .. m_kObjectSizes, not used here
-    NiTLargeObjectArrayNiObject m_kTopObjects;            // +0x358
+    NiTLargeObjectArray_NiPointer_NiObject m_kTopObjects;            // +0x358
     unsigned char m_gapFixedStrings[0x20];                // m_kFixedStrings, not used here
     NiBinaryStream* m_pkIstr;                             // +0x398
     NiBinaryStream* m_pkOstr;                             // +0x3a0
@@ -108,7 +108,7 @@ public:
     {
         unsigned int uiUserIndex;    // src: reasoned
         unsigned int uiBoneID;       // src: reasoned
-        float fCutOffsets[8];        // src: reasoned (FLT_MAX ends the list)
+        float fValidCutOffsets[8];        // src: reasoned (FLT_MAX ends the list)
     };
 
     void SaveBinary(NiStream& kStream);
@@ -137,13 +137,13 @@ void BSGeometrySegmentSharedData::SaveBinary(NiStream& kStream)
         unsigned int numValidCutOffsets = 0;
         for (unsigned int j = 0; j < 8; ++j)
         {
-            if (pPerSegmentSharedData[i].fCutOffsets[j] == FLT_MAX)
+            if (pPerSegmentSharedData[i].fValidCutOffsets[j] == FLT_MAX)
                 break;
             ++numValidCutOffsets;
         }
         NiStreamSaveBinary(kStream, numValidCutOffsets);
         for (unsigned int j = 0; j < numValidCutOffsets; ++j)
-            NiStreamSaveBinary(kStream, pPerSegmentSharedData[i].fCutOffsets[j]);
+            NiStreamSaveBinary(kStream, pPerSegmentSharedData[i].fValidCutOffsets[j]);
     }
 
     const char* pPath = kStream.m_BSStreamHeader.acMaxFilePath;

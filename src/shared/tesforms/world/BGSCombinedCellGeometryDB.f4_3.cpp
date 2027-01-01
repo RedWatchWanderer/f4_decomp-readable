@@ -329,12 +329,12 @@ extern ResourceEntry *BSResource_REntryCache_Acquire_ModelDB_StorageType(Cache *
 extern void BSResource_REntryCache_NoOpFunctor_ModelDB(const ResourceEntry &);
 extern ResourceEntry *BSResource_REntryCache_AcquireIfExist_ModelDB(Cache *, const ID &);
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Cursor *);
-struct Reader {
-  Cursor *cursor;
-  ~Reader() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(cursor); }
+struct BSTSmartPointer {
+  Cursor *pPtr;
+  ~BSTSmartPointer() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pPtr); }
 };
 // GetReader returns one cursor by value and its destructor releases that cursor.
-extern Reader BSResource_SDirectory2_GetReader();
+extern BSTSmartPointer BSResource_SDirectory2_GetReader();
 extern bool BSResource_SDirectory2_Exists(Cursor &, const ID &);
 enum RequestAction { NoAction, QueueToStreamer };
 extern ErrorCode BSResource_EntryDBBaseUtil_RequestEntryAction(EntryDBBase *, EntryBase *, RequestAction &, unsigned);
@@ -365,9 +365,9 @@ class QueuedHandles {
     else {
       e = BSResource_REntryCache_AcquireIfExist_ModelDB(&db->ECache, aID);
       if (!e) {
-        Reader reader = BSResource_SDirectory2_GetReader();
-        if (BSResource_SDirectory2_Exists(*reader.cursor, aID)) {
-          e = BSResource_REntryCache_Acquire_lambda_34deed59(&db->ECache, aID, CursorInitializer(reader.cursor));
+        BSTSmartPointer reader = BSResource_SDirectory2_GetReader();
+        if (BSResource_SDirectory2_Exists(*reader.pPtr, aID)) {
+          e = BSResource_REntryCache_Acquire_lambda_34deed59(&db->ECache, aID, CursorInitializer(reader.pPtr));
         }
       }
     }

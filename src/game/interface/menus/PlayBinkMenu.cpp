@@ -42,7 +42,7 @@ void PlayBinkMenu_dtor(char* self)
 // @f4 0x140ba1780  game/interface/menus/PlayBinkMenu.cpp:230
 // src: modding community (BSFixedString: one pooled string pointer, compared by pointer)
 struct BinkControlName {
-    const char* data;
+    const char* pData;
 };
 
 // src: reasoned layout: the object at +0x18 of the UI singleton, its count at +0x30
@@ -81,7 +81,7 @@ public:
     virtual const BinkControlName* QUserEvent();  // slot 2
 
     void* unk08;
-    int eventType;  // 10
+    int eEventType;  // 10
 };
 
 const BinkControlName* UserEvents_QYButton();  // the control name the menu waits for
@@ -128,9 +128,9 @@ bool ShouldHandleEvent(PlayBinkMenuInputView* menu, BinkInputEvent* event)
 {
     BinkUIView* ui = pMoviePlayer;
     if (ui->HasMenus() && !ui->unk41 && (menu->flagsF0 & 1)) {
-        if (event->eventType == 0 || event->eventType == 3) {
+        if (event->eEventType == 0 || event->eEventType == 3) {
             const BinkControlName* name = event->QUserEvent();
-            if (menu->unkE0 > 0 && name->data != UserEvents_QYButton()->data) {
+            if (menu->unkE0 > 0 && name->pData != UserEvents_QYButton()->pData) {
                 return false;
             }
             return true;
@@ -338,17 +338,17 @@ int32_t Find_BinkMovieStoppedPlayingEvent_ArrayEqualFunctor(BSTPointerArray* arr
 
 // @f4 0x140ba1db0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BinkMovieStoppedPlayingEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_BinkMovieStoppedPlayingEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BinkMovieStoppedPlayingEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BinkMovieStoppedPlayingEvent(BSTArray_BSTEventSink_BinkMovieStoppedPlayingEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -506,18 +506,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140BA1FE0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BinkMovieStoppedPlayingEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140BA1FE0();
+    BSTEventSource_BinkMovieStoppedPlayingEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140BA1FE0::LockedLists140BA1FE0() : flag(false)
+BSTEventSource_BinkMovieStoppedPlayingEvent::BSTEventSource_BinkMovieStoppedPlayingEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_ctor
@@ -588,8 +588,8 @@ namespace nsPlayBinkMenu {
 
 struct InitData
 {
-    BSFixedString movieName;   // 00
-    uint32_t flags;            // 08
+    BSFixedString Filename;   // 00
+    uint32_t DataFlags;            // 08
 };
 
 // src: RTTI (nsPlayBinkMenu::InitDataMessage)
@@ -599,10 +599,10 @@ public:
     InitDataMessage(const InitData& data);
     virtual ~InitDataMessage() throw();
 
-    InitData data;    // 18
+    InitData MenuInitData;    // 18
 };
 
-InitDataMessage::InitDataMessage(const InitData& arInitData) : data(arInitData)
+InitDataMessage::InitDataMessage(const InitData& arInitData) : MenuInitData(arInitData)
 {
 }
 
@@ -641,20 +641,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BinkMovieStoppedPlayingEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(Object* object) {
+void BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(BSTEventSource_BinkMovieStoppedPlayingEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -664,7 +664,7 @@ void BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -674,7 +674,7 @@ void BSTEventSource_BinkMovieStoppedPlayingEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -704,7 +704,7 @@ namespace ns_nsPlayBinkMenu_InitDataMessage_dtor {
 
 struct InitDataMessage {
     IUIMessageData header;
-    unsigned char payload[0x8];
+    unsigned char MenuInitData_Filename[0x8];
 };
 
 void BSFixedString_dtor(void* p);
@@ -714,7 +714,7 @@ void* UIMessage_dtor(InitDataMessage* p);
 void* nsPlayBinkMenu_InitDataMessage_dtor(InitDataMessage* self)
 {
     __assume(self != 0);
-    BSFixedString_dtor(&self->payload);
+    BSFixedString_dtor(&self->MenuInitData_Filename);
     ::new (self) IUIMessageData();
     return UIMessage_dtor(self);
 }
@@ -1110,11 +1110,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void RegisterSink(BSTEventSink* sink);
@@ -1125,24 +1125,24 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_RegisterSink
 
@@ -1228,11 +1228,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -1243,25 +1243,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BinkMovieStoppedPlayingEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_UnregisterSink
 

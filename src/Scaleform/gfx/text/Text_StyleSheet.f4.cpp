@@ -1010,10 +1010,10 @@ struct ArrayDefaultPolicy {};
 
 template<class T, int, class P = ArrayDefaultPolicy> class Array {
 public:
-    T* Data;
-    UPInt Size;
-    UPInt Policy;
-    UPInt GetSize() const { return Size; }
+    T* Data_Data;
+    UPInt Data_Size;
+    UPInt Data_Policy;
+    UPInt GetSize() const { return Data_Size; }
 };
 
 namespace Render { namespace Text { struct Style; } }

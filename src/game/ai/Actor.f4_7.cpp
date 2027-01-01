@@ -197,7 +197,7 @@ class Actor : public ActorVtable {
 public:
     void SetProcessMe(bool abProcessMe, bool abFlag);
     BSPointerHandle<Actor> CreateRefHandle() {
-        if ((uiRefCount & 0x3ff) == 0) {
+        if ((m_uiRefCount & 0x3ff) == 0) {
             return BSPointerHandle<Actor>(BSUntypedPointerHandle_21_5_hNull);
         }
         return BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(this);
@@ -223,7 +223,7 @@ public:
     uint8_t pad14[0x1a - 0x14];
     uint8_t cFormType;                   // 0x01a
     uint8_t pad1B[0x28 - 0x1b];
-    uint32_t uiRefCount;                 // 0x028
+    uint32_t m_uiRefCount;                 // 0x028
     uint8_t pad2C[0x130 - 0x2c];
     struct ActorStateData {
         uint32_t state1;
@@ -232,9 +232,9 @@ public:
     } actorState;
     uint8_t pad138[0x2d0 - 0x138];
     struct NiTFlags {
-        uint32_t m_uFlags;
-        void ClearAll() { m_uFlags = 0; }
-        void SetFlags(uint32_t f) { m_uFlags |= f; }
+        uint32_t Flags;
+        void ClearAll() { Flags = 0; }
+        void SetFlags(uint32_t f) { Flags |= f; }
     } m_uFlags;
     float fUpdateTargetTimer;            // 0x2d4
     NiPoint3 EditorLocCoord;             // 0x2d8
@@ -502,7 +502,7 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    TESFileArray* pSourceFiles;                 // 08
+    TESFileArray* SourceFiles;                 // 08
     unsigned int iFormFlags;            // 10
     unsigned int iFormID;               // 14
     unsigned short sInGameFormFlags;    // 18
@@ -532,9 +532,9 @@ class EquippedItemData;
 class EquippedItem
 {
 public:
-    BGSObjectInstance item;             // 00
+    BGSObjectInstance Item;             // 00
     const BGSEquipSlot* pEquipSlot;     // 10
-    BGSEquipIndex equipIndex;           // 18
+    BGSEquipIndex EquipIndex;           // 18
     EquippedItemData* spData;                       // 20
 };
 
@@ -568,8 +568,8 @@ public:
     NiAVObject* GetAt(unsigned int uiIndex) const { return m_kChildren.GetAt(uiIndex); }
 
     unsigned char pad010[0x70 - 0x10];
-    NiMatrix3 kWorldRotate;             // 70
-    NiPoint3 kWorldTranslate;           // a0
+    NiMatrix3 m_kWorld_m_Rotate;             // 70
+    NiPoint3 m_kWorld_m_Translate;           // a0
     unsigned char pad0ac[0x120 - 0xac];
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;     // 120
 };
@@ -849,33 +849,33 @@ struct lambda_31ff2ca609117dfbcd029adba8696161
 {
     BSContainer::ForEachResult operator()(const EquippedItem& arEquippedItem) const;
 
-    Actor* pThis;
-    bool& rbDropped;
+    Actor* __this;
+    bool& bresult;
 };
 
 // src: PC_PDB_2019 0x140dc74e0
 BSContainer::ForEachResult lambda_31ff2ca609117dfbcd029adba8696161::operator()(const EquippedItem& arEquippedItem) const
 {
-    if (arEquippedItem.item.pObject->cFormType == 0x2b) {
-        const TESObjectWEAP* pWeapon = static_cast<const TESObjectWEAP*>(arEquippedItem.item.pObject);
-        if ((pWeapon->eWeaponType != 10 && pWeapon->eWeaponType != 11) || pThis->IsStartingAttack(arEquippedItem.equipIndex)) {
+    if (arEquippedItem.Item.pObject->cFormType == 0x2b) {
+        const TESObjectWEAP* pWeapon = static_cast<const TESObjectWEAP*>(arEquippedItem.Item.pObject);
+        if ((pWeapon->eWeaponType != 10 && pWeapon->eWeaponType != 11) || __this->IsStartingAttack(arEquippedItem.EquipIndex)) {
             // Q14: the index is read into a local before the biped call (the game loads it there; written in the
             // argument list it is read after the call)
-            const BGSEquipIndex equipIndex = arEquippedItem.equipIndex;
-            NiNode* pnode = pThis->pCurrentProcess->GetWeaponBone(*pThis, pThis->GetBiped(false), equipIndex);
-            NiPoint3 point(pnode ? pnode->kWorldTranslate : pThis->kLocation);
+            const BGSEquipIndex equipIndex = arEquippedItem.EquipIndex;
+            NiNode* pnode = __this->pCurrentProcess->GetWeaponBone(*__this, __this->GetBiped(false), equipIndex);
+            NiPoint3 point(pnode ? pnode->m_kWorld_m_Translate : __this->kLocation);
             NiPoint3 rotate(NiPoint3_ZERO);
             NiPointer<NiAVObject> spAddOn3D;
             if (pnode) {
-                pnode->kWorldRotate.ToEulerAnglesXYZ(rotate.x, rotate.y, rotate.z);
+                pnode->m_kWorld_m_Rotate.ToEulerAnglesXYZ(rotate.x, rotate.y, rotate.z);
                 if (pnode->GetArrayCount() > 0)
                     spAddOn3D = pnode->GetAt(0);
             }
-            NiPointer<TESObjectREFR> spdropref = pThis->DropObject(arEquippedItem.item, 0, 1, &point, &rotate).get();
+            NiPointer<TESObjectREFR> spdropref = __this->DropObject(arEquippedItem.Item, 0, 1, &point, &rotate).get();
             if (spdropref) {
-                TESObjectREFR::SetDroppedItemData(pThis, spdropref);
+                TESObjectREFR::SetDroppedItemData(__this, spdropref);
                 spdropref->DropAddOn3DReplacement(spAddOn3D);
-                rbDropped = true;
+                bresult = true;
             }
         }
     }

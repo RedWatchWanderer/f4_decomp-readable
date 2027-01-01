@@ -15,12 +15,12 @@ class ScrapHeap;
 // The scrap-heap block of a BSScrapArray.  src: RTTI (class key)
 class BSScrapArrayAllocator {
 public:
-    BSScrapArrayAllocator() : pHeap(0), pBuffer(0), uiBufferSize(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
     void Deallocate();
 
-    ScrapHeap* pHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 // The inline-or-heap block of a BSTSmallArray.

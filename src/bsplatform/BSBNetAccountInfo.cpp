@@ -293,35 +293,35 @@ bool Array::BSTArray_int_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 
 struct Source {
-    void* value;
+    void* pBuffer;
     int unused08;
     int unused0c;
-    int flag;
+    int iSize;
 };
 
 void* BSTArray_int_BSTArrayHeapAllocator_begin(Source* self, void* out)
 {
-    if (self->flag == 0)
+    if (self->iSize == 0)
         *(void**)out = 0;
     else
-        *(void**)out = self->value;
+        *(void**)out = self->pBuffer;
     return out;
 }
 
 // @f4 0x14256c1f0  bscore/BSTArray.inl:297
 struct SourceStruct {
-    uint64_t unk00;
+    uint64_t pBuffer;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t iSize;
     uint32_t unk14;
 };
 
 extern "C" uint64_t* BSTArray_int_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    if (self->unk10 == 0) {
+    if (self->iSize == 0) {
         *dest = 0;
     } else {
 
-        uint32_t count = self->unk10;
+        uint32_t count = self->iSize;
         uintptr_t* base = (uintptr_t*)self;
         uintptr_t first_element = base[0];
 

@@ -91,7 +91,7 @@ public:
 
 class BSPathingSolution {
 public:
-  unsigned refCount;
+  unsigned uiRefCount;
   BSTSmallArray<BSVirtualPathingNode, 2> VirtualPathingNodes;
   const BSPathingLocation& GetVirtualLocation(unsigned i) {
     return GetVirtualNode(i)->GetLocation();

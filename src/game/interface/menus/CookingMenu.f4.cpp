@@ -101,7 +101,7 @@ struct ReferenceEventBases { virtual ~ReferenceEventBases(); char events[0x28]; 
 class TESObjectREFR : public TESForm, public ReferenceEventBases, public IKeywordFormBase {
 public:
     char referenceState[0xe0-0x58];
-    TESForm* objectReference;
+    TESForm* data_pObjectReference;
     char loadedState[0x18];
     ExtraDataList* spExtraList;
     bool HasKeyword(const BGSKeyword* keyword) const {
@@ -109,7 +109,7 @@ public:
         TBO_InstanceData* data = ExtraDataList_GetInstanceData(spExtraList);
         return keywordForm->HasKeyword(keyword, data);
     }
-    TESForm* GetObjectReference() const { return objectReference; }
+    TESForm* GetObjectReference() const { return data_pObjectReference; }
 };
 class PlayerCharacter : public TESObjectREFR {
 public:
@@ -128,16 +128,16 @@ extern float fCookingExpBase_uValue_str, fCookingExpMult_uValue_str, fCookingExp
 extern TBO_InstanceData* ExtraDataList_GetInstanceData(const ExtraDataList*);
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T, class Policy> class BSTSmartPointer {
-    T* ptr;
+    T* pPtr;
 public:
-    BSTSmartPointer() : ptr(0) {}
-    BSTSmartPointer(const BSTSmartPointer& other) : ptr(other.ptr) { if (ptr) ptr->IncRef(); }
-    ~BSTSmartPointer() { if (ptr) ptr->DecRef(); }
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr) { if (pPtr) pPtr->IncRef(); }
+    ~BSTSmartPointer() { if (pPtr) pPtr->DecRef(); }
 };
 class ExtraDataList { public: void IncRef(); void DecRef(); };
 typedef BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> ExtraListPtr;
 extern void TESObjectREFR_AddInventoryItem(TESObjectREFR*, TESBoundObject*, ExtraListPtr, unsigned, TESObjectREFR*, const void*, const TESObjectREFR*);
-struct TutorialEvent { BSFixedString eventName; TESForm* associatedForm; };
+struct TutorialEvent { BSFixedString EventName; TESForm* pAssocMsg; };
 struct TutorialEventSources { char otherSources[0x120]; char tutorialSource; };
 extern TutorialEventSources* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString*, const char*);
@@ -169,8 +169,8 @@ public:
 }}
 struct ModChoiceData {
     TESForm* object;
-    const BGSConstructibleObject* recipe;
-    void* requiredItems;
+    const BGSConstructibleObject* pRecipe;
+    void* pRequiredItems;
     BSTArrayHeapAllocator requiredPerkStorage;
     BSTArrayBase requiredPerks;
     unsigned char rank, index;
@@ -204,7 +204,7 @@ protected:
 void CookingMenu::BuildConfirmed(bool)
 {
     PlayerCharacter::ScopedInventoryChangeMessageContext suppressDropSounds(false, true);
-    const BGSConstructibleObject* pcobj = ModChoiceArray[uiModChoiceIndex].recipe;
+    const BGSConstructibleObject* pcobj = ModChoiceArray[uiModChoiceIndex].pRecipe;
     if (pcobj) {
         TESForm* item = pcobj->pCreatedItem;
         TESBoundObject* bound = item && item->IsBoundObject() ? static_cast<TESBoundObject*>(item) : 0;
@@ -224,10 +224,10 @@ void CookingMenu::BuildConfirmed(bool)
         {
             BSFixedString name;
             TutorialEvent event;
-            BSFixedString_ctor_2(&event.eventName, *BSFixedString_ctor_char(&name, "CookingSuccess"));
-            event.associatedForm = 0;
+            BSFixedString_ctor_2(&event.EventName, *BSFixedString_ctor_char(&name, "CookingSuccess"));
+            event.pAssocMsg = 0;
             BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorialSource, event);
-            BSFixedString_dtor(&event.eventName);
+            BSFixedString_dtor(&event.EventName);
             BSFixedString_dtor(&name);
         }
         TESFurniture* furniture = spWorkbenchRef && spWorkbenchRef->GetObjectReference()->cFormType == FURN_ID
@@ -616,11 +616,11 @@ class TESBoundObject;
 // and its stacks)
 class BGSInventoryItem {
 public:
-    BGSInventoryItem() : object(0), stacks(0) {}
+    BGSInventoryItem() : pObject(0), spStackData(0) {}
     // src: PC_PDB_2019 (bound name)
     ~BGSInventoryItem();
-    TESBoundObject* object;
-    void* stacks;
+    TESBoundObject* pObject;
+    void* spStackData;
 };
 
 // A pair of values.  src: PC_PDB_2019 (class name)
@@ -795,8 +795,8 @@ public:
     unsigned char formComponents[0x40];
     TESForm* pCreatedItem;   // 0x60
     BGSKeyword* pBenchKeyword;   // 0x68
-    unsigned int uiData;   // 0x70
-    BGSTypedKeywordValueArray9 FilterKeywords;   // 0x78
+    unsigned int Data;   // 0x70
+    BGSTypedKeywordValueArray9 FilterKeywordA;   // 0x78
 };
 
 class WorkbenchMenuBase
@@ -818,19 +818,19 @@ class CookingMenu;
 // Adds the mod choices of one recipe whose filter keyword matches the current slot.
 struct AddRecipeModChoices
 {
-    const BGSKeyword** ppslot;
-    BGSConstructibleObject** ppobj;
-    TESBoundObject** ppcreated;
-    CookingMenu* pmenu;
+    const BGSKeyword** pslot;
+    BGSConstructibleObject** apObj;
+    TESBoundObject** pcreatedObj;
+    CookingMenu* __this;
 };
 
 // Adds one mod choice to the menu's entry list.
 struct AddModChoiceEntry
 {
-    CookingMenu* pmenu;
-    Scaleform::GFx::Value* pentryList;
-    TESBoundObject** pplastBuiltItem;
-    unsigned int* puiindex;
+    CookingMenu* __this;
+    Scaleform::GFx::Value* entryList;
+    TESBoundObject** plastBuiltItem;
+    unsigned int* uiindex;
 };
 
 // Orders the mod choices.
@@ -939,7 +939,7 @@ void CookingMenu::UpdateModChoiceList()
         if (pcreatedObj)
         {
             AddRecipeModChoices visitor = { &pslot, &apObj, &pcreatedObj, this };
-            BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d(&apObj->FilterKeywords, visitor);
+            BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d(&apObj->FilterKeywordA, visitor);
         }
     }
 
@@ -1403,18 +1403,18 @@ enum ForEachResult {
 struct Unknown_Lambda {
     BSContainer::ForEachResult CookingMenu_lambda_1a3c5b5d_operator_call(BGSKeyword* apKeyword) const;
 
-    BGSKeyword** ppKeyword;
+    BGSKeyword** pslot;
     BGSConstructibleObject** ppRecipe;
-    TESBoundObject** ppObject;
-    WorkbenchMenuBase* pMenu;
+    TESBoundObject** pcreatedObj;
+    WorkbenchMenuBase* __this;
 };
 
 BSContainer::ForEachResult Unknown_Lambda::CookingMenu_lambda_1a3c5b5d_operator_call(BGSKeyword* apKeyword) const
 {
     bool added = false;
-    if (apKeyword == *ppKeyword) {
-        WorkbenchMenuBase::ModChoiceData kdata(*ppRecipe, *ppObject, 0);
-        pMenu->ModChoiceArray.Add(kdata);
+    if (apKeyword == *pslot) {
+        WorkbenchMenuBase::ModChoiceData kdata(*ppRecipe, *pcreatedObj, 0);
+        __this->ModChoiceArray.Add(kdata);
         added = true;
     }
     return added ? BSContainer::kStop : BSContainer::kContinue;
@@ -1435,51 +1435,51 @@ void Scaleform_GFx_Value_ObjectInterface_PushBack(void* objectInterface, uint64_
 // A Scaleform value: its object interface, type tag and payload.
 struct Value
 {
-    void* objectInterface;           // 0x00
-    uint32_t type;                   // 0x08
+    void* pObjectInterface;           // 0x00
+    uint32_t Type;                   // 0x08
     union
     {
         uint64_t raw;
         bool boolean;
         const char* string;
     };                               // 0x10
-    uint64_t unk18;
+    uint64_t DataAux;
 
-    Value() : objectInterface(0), type(0) {}
-    explicit Value(bool value) : objectInterface(0), type(2) { boolean = value; }
-    explicit Value(const char* value) : objectInterface(0), type(6) { string = value; }
+    Value() : pObjectInterface(0), Type(0) {}
+    explicit Value(bool value) : pObjectInterface(0), Type(2) { boolean = value; }
+    explicit Value(const char* value) : pObjectInterface(0), Type(6) { string = value; }
     ~Value()
     {
         if (IsManaged())
         {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, raw);
-            objectInterface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, raw);
+            pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    bool IsManaged() const { return (static_cast<uint8_t>(type >> 6) & 1) != 0; }
-    bool IsDisplayObject() const { return (type & 0x8f) == 0xa; }
+    bool IsManaged() const { return (static_cast<uint8_t>(Type >> 6) & 1) != 0; }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0xa; }
 
     void SetBoolean(bool value)
     {
         if (IsManaged())
         {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, raw);
-            objectInterface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, raw);
+            pObjectInterface = 0;
         }
-        type = 2;
+        Type = 2;
         boolean = value;
     }
 
     void SetMember(const char* name, const Value& value)
     {
-        Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, raw, name, &value, IsDisplayObject());
+        Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, raw, name, &value, IsDisplayObject());
     }
 
     void PushBack(const Value& value)
     {
-        Scaleform_GFx_Value_ObjectInterface_PushBack(objectInterface, raw, &value);
+        Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, raw, &value);
     }
 };
 
@@ -1489,24 +1489,24 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 void MemoryManager_Deallocate(uint64_t* manager, OwnedObject* block, int aligned);
 
-class StringBuffer
+class BSStringT_char_1
 {
 public:
-    StringBuffer() : text(0), lengths(0) {}
-    ~StringBuffer()
+    BSStringT_char_1() : pString(0), lengths(0) {}
+    ~BSStringT_char_1()
     {
-        char* block = text;
+        char* block = pString;
         if (block)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reinterpret_cast<OwnedObject*>(block), 0);
-            text = 0;
+            pString = 0;
         }
     }
-    const char* c_str() const { return text ? text : ""; }
+    const char* c_str() const { return pString ? pString : ""; }
 
-    char* text;                      // 0x00
+    char* pString;                      // 0x00
     uint32_t lengths;                // 0x08
 };
 
@@ -1529,8 +1529,8 @@ public:
 struct ModChoiceData
 {
     TESBoundObject* form;            // 0x00
-    BGSConstructibleObject* instance;// 0x08
-    void* requirement;               // 0x10
+    BGSConstructibleObject* pRecipe;// 0x08
+    void* pRequiredItems;               // 0x10
 };
 
 struct ExamineMenu
@@ -1544,10 +1544,10 @@ struct ExamineMenu
 
 struct AddPerkEntry
 {
-    ExamineMenu* menu;        // 0x00
-    Value* list;       // 0x08
-    TESBoundObject** selected;       // 0x10
-    uint32_t* index;                 // 0x18
+    ExamineMenu* __this;        // 0x00
+    Value* entryList;       // 0x08
+    TESBoundObject** plastBuiltItem;       // 0x10
+    uint32_t* uiindex;                 // 0x18
 };
 
 extern void* pPlayer_2;
@@ -1571,37 +1571,37 @@ static inline bool ConditionsPass(BGSConstructibleObject* instance)
 int CookingMenu_lambda_df302c8a_operator_call(AddPerkEntry* context, ModChoiceData* arObj)
 {
     Value tmpObj;
-    Scaleform_GFx_Movie_CreateObject(context->menu->pUIMovie, &tmpObj, 0, 0, 0);
+    Scaleform_GFx_Movie_CreateObject(context->__this->pUIMovie, &tmpObj, 0, 0, 0);
 
     Value str;
-    void* view = context->menu->pUIMovie;
+    void* view = context->__this->pUIMovie;
     UIUtils_CreateManagedString(view, &str, TESFullName_GetFullName_TESForm(arObj->form));
     tmpObj.SetMember("text", str);
     tmpObj.SetMember("noScroll", Value(true));
 
     TESDescription* pdesc = dynamic_cast<TESDescription*>(arObj->form);
-    StringBuffer cdescription;
+    BSStringT_char_1 cdescription;
     if (pdesc)
         pdesc->Get((BSString*)&cdescription, 0);
     tmpObj.SetMember("description", Value(cdescription.c_str()));
 
-    const bool hasRequired = BGSConstructibleObject_ListHasRequiredItems(arObj->requirement, context->menu->requirementContext, 0, 0)
-        && ConditionsPass(arObj->instance);
+    const bool hasRequired = BGSConstructibleObject_ListHasRequiredItems(arObj->pRequiredItems, context->__this->requirementContext, 0, 0)
+        && ConditionsPass(arObj->pRecipe);
     tmpObj.SetMember("hasRequired", Value(hasRequired));
 
     Value tmpVal;
-    tmpVal.SetBoolean(FavoritesManager_IsModFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, arObj->instance));
+    tmpVal.SetBoolean(FavoritesManager_IsModFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, arObj->pRecipe));
     tmpObj.SetMember("modTaggedForSearch", tmpVal);
 
     Value tmpArray;
-    Scaleform_GFx_Movie_CreateArray(context->menu->pUIMovie, &tmpArray);
-    ExamineMenu_FillPerkArrayForRecipe(context->menu, arObj, &tmpArray);
+    Scaleform_GFx_Movie_CreateArray(context->__this->pUIMovie, &tmpArray);
+    ExamineMenu_FillPerkArrayForRecipe(context->__this, arObj, &tmpArray);
     tmpObj.SetMember("perkData", tmpArray);
 
-    context->list->PushBack(tmpObj);
-    if (arObj->form == *context->selected)
-        context->menu->uiModChoiceIndex = *context->index;
-    ++*context->index;
+    context->entryList->PushBack(tmpObj);
+    if (arObj->form == *context->plastBuiltItem)
+        context->__this->uiModChoiceIndex = *context->uiindex;
+    ++*context->uiindex;
     return BSContainer::Continue;
 }
 }   // namespace ns_CookingMenu_lambda_df302c8a_operator_call
@@ -1678,7 +1678,7 @@ public:
 class CookingMenu {
 public:
     char unk00[0x40];
-    Scaleform::GFx::Movie* uiMovie;   // 40
+    Scaleform::GFx::Movie* pUIMovie;   // 40
 };
 
 // src: PC_PDB_2019 (the member-name strings "text", "slotName" and "enabled" in .rdata)
@@ -1693,29 +1693,29 @@ enum ForEachResult
 }
 
 // The element visited: a keyword after its key.
-struct CookingKeywordEntry {
+struct BSTTuple_NiAVObject_ptr_BGSKeyword_ptr {
     unsigned int uiKey;      // 00
-    BGSKeyword* pKeyword;    // 08
+    BGSKeyword* Second;    // 08
 };
 
 // The lambda's captures: the menu and the array (by reference).
 struct AddKeywordLambda
 {
-    BSContainer::ForEachResult CookingMenu_lambda_a56343be_operator_call(const CookingKeywordEntry& arEntry) const;
+    BSContainer::ForEachResult CookingMenu_lambda_a56343be_operator_call(const BSTTuple_NiAVObject_ptr_BGSKeyword_ptr& arEntry) const;
 
-    CookingMenu* pMenu;                // 00
-    Scaleform::GFx::Value* pArray;     // 08
+    CookingMenu* __this;                // 00
+    Scaleform::GFx::Value* entryList;     // 08
 };
 
-BSContainer::ForEachResult AddKeywordLambda::CookingMenu_lambda_a56343be_operator_call(const CookingKeywordEntry& arTuple) const
+BSContainer::ForEachResult AddKeywordLambda::CookingMenu_lambda_a56343be_operator_call(const BSTTuple_NiAVObject_ptr_BGSKeyword_ptr& arTuple) const
 {
-    BGSKeyword* pkeyword = arTuple.pKeyword;
+    BGSKeyword* pkeyword = arTuple.Second;
     Scaleform::GFx::Value tmpObj;
-    pMenu->uiMovie->Scaleform_GFx_Movie_CreateObject(&tmpObj);
+    __this->pUIMovie->Scaleform_GFx_Movie_CreateObject(&tmpObj);
     tmpObj.SetMember("text", Scaleform::GFx::Value(pkeyword->GetDisplayName()));
     tmpObj.SetMember("slotName", Scaleform::GFx::Value(pkeyword->GetDisplayName()));
     tmpObj.SetMember("enabled", Scaleform::GFx::Value(true));
-    pArray->PushBack(tmpObj);
+    entryList->PushBack(tmpObj);
     return BSContainer::kContinue;
 }
 }   // namespace ns_CookingMenu_lambda_a56343be_operator_call
@@ -1951,21 +1951,21 @@ struct Unknown_Lambda {
 };
 
 // One keyword of a typed keyword array.  src: PC_PDB_2019 BGSTypedKeywordValue<9>
-struct Unknown_Value {
+struct BGSTypedKeywordValue_9 {
     uint16_t KeywordIndex;
 };
 
 // A BGSTypedKeywordValueArray<9>.  src: PC_PDB_2019 (layout)
-class Unknown {
+class BGSTypedKeywordValueArray_9 {
 public:
     // ForEachKeyword with the cooking menu's lambda.  src: PC_PDB_2019 0x140b13630
     void BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d(const Unknown_Lambda& aFunc) const;
 
-    Unknown_Value* pArray;
+    BGSTypedKeywordValue_9* pArray;
     uint32_t uiSize;
 };
 
-void Unknown::BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d(const Unknown_Lambda& aFunc) const
+void BGSTypedKeywordValueArray_9::BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d(const Unknown_Lambda& aFunc) const
 {
     for (uint32_t i = 0; i < uiSize; ++i) {
         if (aFunc(BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(::BGSKeyword::RecipeFilter), pArray[i].KeywordIndex)) == BSContainer::kStop) {

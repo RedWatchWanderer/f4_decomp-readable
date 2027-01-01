@@ -106,28 +106,28 @@ struct ParticleState {
   char state[0x50];
   void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_dtor();
 };
-struct FlexSimulation {
-  ~FlexSimulation();
+struct NVFlex_Simulation {
+  ~NVFlex_Simulation();
   FlexSolver *solver;
   FlexContainer *container;
   char solverSettings[0x188];
   HeapArray particles, instances, assets;
-  FlexArray rigidOffsets, rigidIndices, rigidCoefficients, rigidPositions,
-      rigidNormals, rotations, translations;
+  FlexArray rigidOffsets, rigidIndices, rigidCoefficients, rigidLocalPositions,
+      rigidDebrisIds, rigidRotations, rigidTranslations;
   HeapArray shapes, shapeIndices, shapeMaterials, shapeFlags;
   unsigned long long shapeState;
   HeapArray constraints;
-  FlexArray constraintsBuffer;
+  FlexArray forceFields;
   ParticleState particleState;
-  NiRefObject *scene;
-  char simulationState[0x208];
+  NiRefObject *renderer;
+  char timeStepper[0x208];
   GeometryCache collisionGeometry;
-  void *lowerBound, *upperBound;
+  void *simLower, *simUpper;
 };
 // src: paired solver and container construction and release
-FlexSimulation::~FlexSimulation() {
-  flexFree(lowerBound);
-  flexFree(upperBound);
+NVFlex_Simulation::~NVFlex_Simulation() {
+  flexFree(simLower);
+  flexFree(simUpper);
   if (container) {
     flexExtDestroyContainer(container);
     container = 0;
@@ -137,20 +137,20 @@ FlexSimulation::~FlexSimulation() {
     solver = 0;
   }
   collisionGeometry.NVFlex_CollisionGeometryCache_dtor();
-  NiRefObject *object = scene;
+  NiRefObject *object = renderer;
   if (object)
     object->release();
   particleState.BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_dtor();
-  constraintsBuffer.destroy();
+  forceFields.destroy();
   constraints.destroy();
   shapeFlags.destroy();
   shapeMaterials.destroy();
   shapeIndices.destroy();
   shapes.destroy();
-  translations.destroy();
-  rotations.destroy();
-  rigidNormals.destroy();
-  rigidPositions.destroy();
+  rigidTranslations.destroy();
+  rigidRotations.destroy();
+  rigidDebrisIds.destroy();
+  rigidLocalPositions.destroy();
   rigidCoefficients.destroy();
   rigidIndices.destroy();
   rigidOffsets.destroy();
@@ -443,8 +443,8 @@ __declspec(align(16)) struct Point4Pair {
 
 struct Simulation {
     uint8_t unk00[0x738];
-    NiPoint3* unk738;
-    NiPoint3* unk740;
+    NiPoint3* simLower;
+    NiPoint3* simUpper;
     void computeBounds(Point4Pair* result);
 };
 
@@ -452,14 +452,14 @@ void Simulation::computeBounds(Point4Pair* aabb)
 {
     float scale = fBS2HkScaleSC_Simulation;
 
-    NiPoint3* first = unk738;
+    NiPoint3* first = simLower;
     Point4Pair hkLower;
     hkLower.first.x = scale * first->x;
     hkLower.first.y = scale * first->y;
     hkLower.first.z = scale * first->z;
     hkLower.first.w = 0.0f;
 
-    NiPoint3* second = unk740;
+    NiPoint3* second = simUpper;
     hkLower.second.x = scale * second->x;
     hkLower.second.y = scale * second->y;
     hkLower.second.z = scale * second->z;
@@ -605,8 +605,8 @@ private:
     void updateForceFields(float dt);
 
 public:
-    uint64_t unk000;
-    uint64_t unk008;
+    uint64_t solver;
+    uint64_t container;
     uint64_t unk010;
     uint64_t unk018;
     uint64_t unk020;
@@ -648,54 +648,54 @@ public:
     uint64_t unk140;
     uint64_t unk148;
     uint64_t unk150;
-    uint64_t unk158;
-    uint64_t unk160;
-    uint64_t unk168;
+    uint64_t predictBoundsCallback_mFunction;
+    uint64_t predictBoundsCallback_mSolverData;
+    uint64_t predictBoundsCallback_mUserData;
     uint64_t unk170;
-    uint64_t unk178;
-    uint64_t unk180;
+    uint64_t predictBoundsCallback_mHostAnswer;
+    uint64_t predictBoundsCallback_mDeviceAnswer;
     uint64_t unk188;
     uint64_t unk190;
-    uint64_t unk198;
+    uint64_t newParticles_pBuffer;
     uint64_t unk1a0;
     uint64_t unk1a8;
-    uint64_t unk1b0;
+    uint64_t newVelocities_pBuffer;
     uint64_t unk1b8;
     uint64_t unk1c0;
-    uint64_t unk1c8;
+    uint64_t newPhases_pBuffer;
     uint64_t unk1d0;
     uint64_t unk1d8;
-    uint64_t unk1e0;
+    uint64_t rigidOffsets_pBuffer;
     uint64_t unk1e8;
     uint64_t unk1f0;
-    uint64_t unk1f8;
+    uint64_t rigidIndices_pBuffer;
     uint64_t unk200;
     uint64_t unk208;
-    uint64_t unk210;
+    uint64_t rigidCoefficients_pBuffer;
     uint64_t unk218;
     uint64_t unk220;
-    uint64_t unk228;
+    uint64_t rigidLocalPositions_pBuffer;
     uint64_t unk230;
     uint64_t unk238;
-    uint64_t unk240;
+    uint64_t rigidDebrisIds_pBuffer;
     uint64_t unk248;
     uint64_t unk250;
-    uint64_t unk258;
+    uint64_t rigidRotations_pBuffer;
     uint64_t unk260;
     uint64_t unk268;
-    uint64_t unk270;
+    uint64_t rigidTranslations_pBuffer;
     uint64_t unk278;
     uint64_t unk280;
-    uint64_t unk288;
+    uint64_t rigidRotationsPrev_pBuffer;
     uint64_t unk290;
     uint64_t unk298;
-    uint64_t unk2a0;
+    uint64_t rigidTranslationsPrev_pBuffer;
     uint64_t unk2a8;
     uint64_t unk2b0;
-    uint64_t unk2b8;
+    uint64_t rigidRotationsNext_pBuffer;
     uint64_t unk2c0;
     uint64_t unk2c8;
-    uint64_t unk2d0;
+    uint64_t rigidTranslationsNext_pBuffer;
     uint64_t unk2d8;
     uint64_t unk2e0;
     uint64_t unk2e8;
@@ -749,36 +749,36 @@ struct GlobalData
 
 struct Simulation
 {
-    void* m0;
-    void* m8;
+    void* solver;
+    void* container;
     uint8_t pad10[0x184];
-    float m194;
+    float maxTimeStep;
     uint8_t pad198[0x48];
-    void* m1e0;
+    void* rigidOffsets_pBuffer;
     uint8_t pad1e8[0x10];
-    void* m1f8;
+    void* rigidIndices_pBuffer;
     uint8_t pad200[0x10];
-    void* m210;
+    void* rigidCoefficients_pBuffer;
     uint8_t pad218[0x8];
-    int m220;
+    int rigidCoefficients_iSize;
     uint8_t pad224[0x4];
-    void* m228;
+    void* rigidLocalPositions_pBuffer;
     uint8_t pad230[0x28];
-    void* m258;
+    void* rigidRotations_pBuffer;
     uint8_t pad260[0x10];
-    void* m270;
+    void* rigidTranslations_pBuffer;
     uint8_t pad278[0x90];
-    void* m308;
+    void* forceFields_pBuffer;
     uint8_t pad310[0x8];
-    int m318;
+    int forceFields_iSize;
     uint8_t pad31c[0x14];
-    int m330;
+    int instances_iSize;
     uint8_t pad334[0xc];
-    void* m340;
-    void* m348;
-    void* m350;
-    void* m358;
-    int m360;
+    void* positions;
+    void* phases;
+    void* velocities;
+    void* activeIndices;
+    int numActive;
     uint8_t pad364[0x21c];
     unsigned char m580;
     uint8_t pad581[0x1b7];
@@ -813,33 +813,33 @@ void Simulation::tick(float dt)
     unsigned char t[24];
     unsigned char t2[24];
     NVFlex_Timer_NVFlex_timer_CPU_ctor(t, "tick");
-    flexSetParticles(m0, m340, m360, 2);
-    flexSetVelocities(m0, m350, m360, 2);
-    flexSetPhases(m0, m348, m360, 2);
-    flexSetActive(m0, m358, m360, 2);
-    if (m220) {
-        flexSetRigids(m0, m1e0, m1f8, m228, nullptr, m210, m258, m270, m220, 2);
+    flexSetParticles(solver, positions, numActive, 2);
+    flexSetVelocities(solver, velocities, numActive, 2);
+    flexSetPhases(solver, phases, numActive, 2);
+    flexSetActive(solver, activeIndices, numActive, 2);
+    if (rigidCoefficients_iSize) {
+        flexSetRigids(solver, rigidOffsets_pBuffer, rigidIndices_pBuffer, rigidLocalPositions_pBuffer, nullptr, rigidCoefficients_pBuffer, rigidRotations_pBuffer, rigidTranslations_pBuffer, rigidCoefficients_iSize, 2);
     } else {
-        flexSetRigids(m0, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0, 2);
+        flexSetRigids(solver, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, 0, 2);
     }
-    if (m318) {
-        flexExtSetForceFields(m8, m308, m318, 2);
+    if (forceFields_iSize) {
+        flexExtSetForceFields(container, forceFields_pBuffer, forceFields_iSize, 2);
     } else {
-        flexExtSetForceFields(m8, nullptr, 0, 2);
+        flexExtSetForceFields(container, nullptr, 0, 2);
     }
-    flexUpdateSolver(m0, dt, 2, 0);
-    flexGetParticles(m0, m340, m360, 2);
-    flexGetVelocities(m0, m350, m360, 2);
-    flexGetBounds(m0, simLower, simUpper, 2);
-    if (m330) {
-        flexGetRigidTransforms(m0, m258, m270, 2);
+    flexUpdateSolver(solver, dt, 2, 0);
+    flexGetParticles(solver, positions, numActive, 2);
+    flexGetVelocities(solver, velocities, numActive, 2);
+    flexGetBounds(solver, simLower, simUpper, 2);
+    if (instances_iSize) {
+        flexGetRigidTransforms(solver, rigidRotations_pBuffer, rigidTranslations_pBuffer, 2);
     }
     NVFlex_Timer_NVFlex_timer_CPU_ctor(t2, "waitTime");
     flexSetFence();
     flexWaitFence();
     NVFlex_CollisionGeometryCache_TrimTriangleMeshes(&m580);
     NVFlex_Timer_NVFlex_timer_CPU_dtor(t2);
-    if (m360 == 0) {
+    if (numActive == 0) {
         GlobalData* g = (GlobalData*)pPlayer_2;
         NiPoint3* u = simUpper;
         u->x = g->m700;
@@ -851,7 +851,7 @@ void Simulation::tick(float dt)
         l->z = u->z;
     }
     NiPoint3* l = simLower;
-    float margin = NVFlex_maxSpeed * m194;
+    float margin = NVFlex_maxSpeed * maxTimeStep;
     l->x -= margin;
     l->y -= margin;
     l->z -= margin;
@@ -1072,12 +1072,12 @@ void InstanceArray::BSTArray_ConstructItems_Simulation(unsigned int aiStartIndex
 // @f4 0x14026e770  bscore/BSTArray.inl:1352
 struct ValueArray
 {
-    uint32_t* elements;
+    uint32_t* pBuffer;
 };
 
 void BSTArray_hknpBodyId_BSTArrayHeapAllocator_ConstructItems_hknpBodyId(ValueArray* object, uint32_t aiStartIndex, uint32_t aiCount, const uint32_t& value)
 {
-    uint32_t* entry = object->elements + aiStartIndex;
+    uint32_t* entry = object->pBuffer + aiStartIndex;
     if (aiCount == 0)
         return;
     uint64_t remaining = aiCount;
@@ -1140,8 +1140,8 @@ namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_uint {
 namespace NVFlex {
 class PinnedArrayAllocator {
 public:
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 }
 #endif
@@ -1163,8 +1163,8 @@ struct ArrayStorage {
 // Initialize empty backing storage, then allocate space for the requested element count.
 ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
+    storage->allocator.pBuffer = 0;
+    storage->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
     BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 4);
@@ -1176,11 +1176,11 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_int_NVFlex_PinnedArrayAlloc
 
 // @f4 0x14026e860  bscore/BSTArray.inl:43
 namespace ns_BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_Simulation {
-struct BSTArray_int { void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+struct BSTArray_int_NVFlex_PinnedArrayAllocator { void* pBuffer; unsigned int uiAllocSize; };   // the members used here
 
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_Simulation(BSTArray_int* apArg1)
+void* BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_Simulation(BSTArray_int_NVFlex_PinnedArrayAllocator* apArg1)
 {
     apArg1->pBuffer = nullptr;
     apArg1->uiAllocSize = 0;
@@ -1191,11 +1191,11 @@ void* BSTArray_int_NVFlex_PinnedArrayAllocator_ctor_Simulation(BSTArray_int* apA
 
 // @f4 0x14026e890  bscore/BSTArray.inl:43
 namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_ctor {
-struct BSTArray_float { void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+struct BSTArray_float_NVFlex_PinnedArrayAllocator { void* pBuffer; unsigned int uiAllocSize; };   // the members used here
 
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_float_NVFlex_PinnedArrayAllocator_ctor(BSTArray_float* apArg1)
+void* BSTArray_float_NVFlex_PinnedArrayAllocator_ctor(BSTArray_float_NVFlex_PinnedArrayAllocator* apArg1)
 {
     apArg1->pBuffer = nullptr;
     apArg1->uiAllocSize = 0;
@@ -1213,8 +1213,8 @@ namespace ns_BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_ctor {
 namespace NVFlex {
 class PinnedArrayAllocator {
 public:
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 }
 #endif
@@ -1236,8 +1236,8 @@ struct ArrayStorage {
 // Initialize empty backing storage, then allocate space for the requested element count.
 ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_ctor(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
+    storage->allocator.pBuffer = 0;
+    storage->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
     BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 16);
@@ -1277,11 +1277,11 @@ Obj* BSTArray_NVFlex_Simulation_Explosion_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x14026e970  bscore/BSTArray.inl:43
 namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_ctor {
-struct BSTArray_FlexExtForceField { void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+struct BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator { void* pBuffer; unsigned int uiAllocSize; };   // the members used here
 
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_ctor(BSTArray_FlexExtForceField* apArg1)
+void* BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_ctor(BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator* apArg1)
 {
     apArg1->pBuffer = nullptr;
     apArg1->uiAllocSize = 0;
@@ -1327,8 +1327,8 @@ namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_uint {
 namespace NVFlex {
 class PinnedArrayAllocator {
 public:
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 }
 #endif
@@ -1350,8 +1350,8 @@ struct ArrayStorage {
 // Initialize empty backing storage, then allocate space for the requested element count.
 ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
+    storage->allocator.pBuffer = 0;
+    storage->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
     BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 16);
@@ -1363,11 +1363,11 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Quaternion_NVFlex_Pi
 
 // @f4 0x14026ea50  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_Simulation {
-struct BSTArray_Quaternion { void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+struct BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator { void* pBuffer; unsigned int uiAllocSize; };   // the members used here
 
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_Simulation(BSTArray_Quaternion* apArg1)
+void* BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_ctor_Simulation(BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator* apArg1)
 {
     apArg1->pBuffer = nullptr;
     apArg1->uiAllocSize = 0;
@@ -1385,8 +1385,8 @@ namespace ns_BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_ctor {
 namespace NVFlex {
 class PinnedArrayAllocator {
 public:
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 }
 #endif
@@ -1408,8 +1408,8 @@ struct ArrayStorage {
 // Initialize empty backing storage, then allocate space for the requested element count.
 ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NVFlex_Triangle_NVFlex_PinnedArrayAllocator_ctor(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
+    storage->allocator.pBuffer = 0;
+    storage->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
     BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 12);
@@ -1442,8 +1442,8 @@ namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_uint {
 namespace NVFlex {
 class PinnedArrayAllocator {
 public:
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 }
 #endif
@@ -1465,8 +1465,8 @@ struct ArrayStorage {
 // Initialize empty backing storage, then allocate space for the requested element count.
 ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_uint(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
+    storage->allocator.pBuffer = 0;
+    storage->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
     BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 12);
@@ -1478,11 +1478,11 @@ ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint3_NVFlex_PinnedArray
 
 // @f4 0x14026eb80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_Simulation {
-struct BSTArray_NiPoint3 { void* pBuffer; unsigned int uiAllocSize; };   // the members used here
+struct BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator { void* pBuffer; unsigned int uiAllocSize; };   // the members used here
 
 void BSTArrayBase_ctor(void*);
 
-void* BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_Simulation(BSTArray_NiPoint3* apArg1)
+void* BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator_ctor_Simulation(BSTArray_NiPoint3_NVFlex_PinnedArrayAllocator* apArg1)
 {
     apArg1->pBuffer = nullptr;
     apArg1->uiAllocSize = 0;
@@ -1523,8 +1523,8 @@ namespace ns_BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_ctor {
 namespace NVFlex {
 class PinnedArrayAllocator {
 public:
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 }
 #endif
@@ -1546,8 +1546,8 @@ struct ArrayStorage {
 // Initialize empty backing storage, then allocate space for the requested element count.
 ArrayStorage<NVFlex::PinnedArrayAllocator>* BSTArray_NiPoint4_NVFlex_PinnedArrayAllocator_ctor(ArrayStorage<NVFlex::PinnedArrayAllocator>* storage, uint32_t aiReserveSize)
 {
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
+    storage->allocator.pBuffer = 0;
+    storage->allocator.uiAllocSize = 0;
     BSTArrayBase_ctor(&storage->array);
     BSTArrayAllocatorFunctor<NVFlex::PinnedArrayAllocator> allocate(&storage->allocator);
     BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 16);
@@ -1608,15 +1608,15 @@ struct MapTable {
 };
 
 struct HashMap {
-    HashMap(uint32_t* end) : capacity(0), freeCount(0), good(0) { sentinel = end; }
+    HashMap(uint32_t* end) : uiSize(0), uiFree(0), uiLastFree(0) { pTerminator = end; }
 
     char pad00[0xc];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t good;
-    uint32_t* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint32_t* pTerminator;
     uint64_t pad20;
-    MapTable table;
+    MapTable pTable;
 };
 
 class CollisionGeometryCache {
@@ -1676,17 +1676,17 @@ void IntArray::BSTArray_int_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x14026f450  bscore/BSTArray.inl:155
 namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_dtor {
-class NiAVObject {
+class BSTArray_float_NVFlex_PinnedArrayAllocator {
 public:
-    void* unk00;
+    void* pBuffer;
 };
 
-void NVFlex_PinnedArrayAllocator_Deallocate(NiAVObject* object);
+void NVFlex_PinnedArrayAllocator_Deallocate(BSTArray_float_NVFlex_PinnedArrayAllocator* object);
 void BSTArrayBase_dtor(void* arg);
 
-void BSTArray_float_NVFlex_PinnedArrayAllocator_dtor(NiAVObject* apArg1)
+void BSTArray_float_NVFlex_PinnedArrayAllocator_dtor(BSTArray_float_NVFlex_PinnedArrayAllocator* apArg1)
 {
-    if (apArg1->unk00) {
+    if (apArg1->pBuffer) {
         NVFlex_PinnedArrayAllocator_Deallocate(apArg1);
         *((uint32_t*)apArg1 + 4) = 0;
     }
@@ -1721,17 +1721,17 @@ void NVFlex_Simulation_ExplosionArray::BSTArray_NVFlex_Simulation_Explosion_BSTA
 
 // @f4 0x14026f4c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_dtor {
-class NiAVObject {
+class BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator {
 public:
-    void* unk00;
+    void* pBuffer;
 };
 
-void NVFlex_PinnedArrayAllocator_Deallocate(NiAVObject* object);
+void NVFlex_PinnedArrayAllocator_Deallocate(BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator* object);
 void BSTArrayBase_dtor(void* arg);
 
-void BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_dtor(NiAVObject* apArg1)
+void BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_dtor(BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator* apArg1)
 {
-    if (apArg1->unk00) {
+    if (apArg1->pBuffer) {
         NVFlex_PinnedArrayAllocator_Deallocate(apArg1);
         *((uint32_t*)apArg1 + 4) = 0;
     }
@@ -1885,26 +1885,26 @@ void NiPoint4Array::BSTArray_NiPoint4_BSTArrayHeapAllocator_dtor()
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NVFlex_DebrisRenderer_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -2309,12 +2309,12 @@ void IntArray::Clear(bool abFreeMemory)
 
 // @f4 0x14026fd00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_float_NVFlex_PinnedArrayAllocator_Clear {
-struct BSTArray_float { void* pBuffer; };   // the members used here
+struct BSTArray_float_NVFlex_PinnedArrayAllocator { void* pBuffer; };   // the members used here
 
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_float_NVFlex_PinnedArrayAllocator_Clear(BSTArray_float* array, bool abFreeMemory) {
+void BSTArray_float_NVFlex_PinnedArrayAllocator_Clear(BSTArray_float_NVFlex_PinnedArrayAllocator* array, bool abFreeMemory) {
     if (array->pBuffer) {
         if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
@@ -2348,12 +2348,12 @@ void NVFlex_Simulation_ExplosionArray::Clear(bool abFreeMemory)
 
 // @f4 0x14026fd60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Clear {
-struct BSTArray_FlexExtForceField { void* pBuffer; };   // the members used here
+struct BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator { void* pBuffer; };   // the members used here
 
 void NVFlex_PinnedArrayAllocator_Deallocate(void* array);
 
 // src: REASONED; Clears the array and optionally frees its storage.
-void BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Clear(BSTArray_FlexExtForceField* array, bool abFreeMemory) {
+void BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator_Clear(BSTArray_FlexExtForceField_NVFlex_PinnedArrayAllocator* array, bool abFreeMemory) {
     if (array->pBuffer) {
         if (abFreeMemory) {
             NVFlex_PinnedArrayAllocator_Deallocate(array);
@@ -2381,16 +2381,16 @@ class NiAVObject
 public:
     virtual void FirstVirtual() {}
     virtual void Release() {}
-    long uiRefCount; // 0x08
+    long m_uiRefCount; // 0x08
 };
 
 struct NiPointer
 {
-    NiAVObject* pObject; // 0x00
+    NiAVObject* m_pObject; // 0x00
 };
 
 // One vertex-simulation instance, 0x40 bytes; the node pointer sits at 0x30. // src: PDB 1.10.155
-struct NVFlexSimulationInstance
+struct NVFlex_Simulation_Instance
 {
     NVFlexQuaternion rotation; // 0x00
     NiPoint3 translation;      // 0x10
@@ -2403,20 +2403,20 @@ struct NVFlexSimulationInstance
 };
 
 // BSTArray<NVFlex::Simulation::Instance,BSTArrayHeapAllocator> // src: PDB 1.10.155
-struct NVFlexInstanceArray
+struct BSTArray_NVFlex_Simulation_Instance
 {
-    NVFlexSimulationInstance* pBuffer; // 0x00
+    NVFlex_Simulation_Instance* pBuffer; // 0x00
     unsigned __int64 reserved;         // 0x08
     unsigned int iSize;                // 0x10
 };
 
 // BSTArrayHeapAllocator::Deallocate // src: PDB 1.10.155
-void BSTArrayHeapAllocator_Deallocate(NVFlexInstanceArray* apArray);
+void BSTArrayHeapAllocator_Deallocate(BSTArray_NVFlex_Simulation_Instance* apArray);
 
 // BSTArray<NVFlex::Simulation::Instance,BSTArrayHeapAllocator>::Clear // src: PDB 1.10.155
-void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Clear(NVFlexInstanceArray* this_, bool abFreeMemory)
+void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Clear(BSTArray_NVFlex_Simulation_Instance* this_, bool abFreeMemory)
 {
-    NVFlexSimulationInstance* pBuffer = this_->pBuffer;
+    NVFlex_Simulation_Instance* pBuffer = this_->pBuffer;
     if (pBuffer != nullptr)
     {
         if (this_->iSize != 0)
@@ -2424,10 +2424,10 @@ void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_Clear(NVFlexInsta
             unsigned __int64 i = this_->iSize;
             do
             {
-                NiAVObject* pObject = pBuffer->node.pObject;
+                NiAVObject* pObject = pBuffer->node.m_pObject;
                 if (pObject != nullptr)
                 {
-                    long oldCount = _InterlockedDecrement(&pObject->uiRefCount);
+                    long oldCount = _InterlockedDecrement(&pObject->m_uiRefCount);
                     if (oldCount == 0)
                         pObject->Release();
                 }
@@ -2528,12 +2528,12 @@ struct Entry
 
 struct EntryArray
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
 void BSTArray_ConstructDefaultItems_NVFlex(EntryArray* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* ploc = &object->entries[aiStartIndex];
+    Entry* ploc = &object->pBuffer[aiStartIndex];
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
@@ -2560,14 +2560,14 @@ struct TableEntry {
 
 // The table owning the entries: the base pointer at +0x08.  src: reasoned name
 struct EntryTable {
-    TableEntry* entries;  // 0x00
+    TableEntry* pBuffer;  // 0x00
 };
 
 // Clears the two pointers of each of the count entries starting at the given index.
 // src: reasoned name
 void BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_ConstructDefaultItems(EntryTable* self, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    TableEntry* ploc = &self->entries[aiStartIndex];
+    TableEntry* ploc = &self->pBuffer[aiStartIndex];
     if (aiCount != 0) {
         uint64_t remaining = aiCount;
         do {
@@ -2601,19 +2601,19 @@ namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Deallocate {
 class PinnedArrayAllocator;
 void NVFlex_PinnedArrayAllocator_Deallocate(PinnedArrayAllocator* allocator);
 
-class PinnedArrayAllocatorFunctor
+class BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator
 {
 public:
     void BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Deallocate();
 
 private:
     const void* vtable;
-    PinnedArrayAllocator* allocator;
+    PinnedArrayAllocator* pAllocator;
 };
 
-void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Deallocate()
+void BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator::BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Deallocate()
 {
-    NVFlex_PinnedArrayAllocator_Deallocate(allocator);
+    NVFlex_PinnedArrayAllocator_Deallocate(pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_NVFlex_PinnedArrayAllocator_Deallocate
 
@@ -2647,7 +2647,7 @@ struct RefCountedObject
     virtual void unk00();
     virtual void unk08();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct Slot
@@ -2658,22 +2658,22 @@ struct Slot
     void* unk18;
     void* unk20;
     void* unk28;
-    RefCountedObject* object;
-    void* unk38;
+    RefCountedObject* node;
+    void* debris;
 };
 
 struct SlotOwner
 {
-    Slot* slots;
+    Slot* pBuffer;
 };
 
 void BSTArray_NVFlex_Simulation_Instance_BSTArrayHeapAllocator_DestructItems(SlotOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot* ploc = &owner->slots[aiStartIndex];
+    Slot* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        RefCountedObject* object = ploc->object;
-        if (object && _InterlockedDecrement(&object->refCount) == 0)
+        RefCountedObject* object = ploc->node;
+        if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0)
             object->unk08();
         ++ploc;
     }
@@ -2802,18 +2802,18 @@ struct SampleBuffer
 {
     void FlexExtSmoothTimeStepper_Push(float dt);
 
-    float samples[128];     // 0x000
-    int32_t count;          // 0x200
-    float maximum;          // 0x204
+    float mData[128];     // 0x000
+    int32_t mCount;          // 0x200
+    float mMaxDt;          // 0x204
 };
 
 void SampleBuffer::FlexExtSmoothTimeStepper_Push(float dt)
 {
-    int index = count % 128;
-    if (dt >= maximum)
-        dt = maximum;
-    samples[index] = dt;
-    ++count;
+    int index = mCount % 128;
+    if (dt >= mMaxDt)
+        dt = mMaxDt;
+    mData[index] = dt;
+    ++mCount;
 }
 
 // @f4 0x140270410  bshavok/bhkCollisionFilter.h:98
@@ -2890,7 +2890,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -2901,7 +2901,7 @@ struct Object {
 
 void Object::NiPointer_NVFlex_DebrisRenderer_Release(DebrisRenderer* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }
@@ -3074,9 +3074,9 @@ struct LocalPinnedArrayAllocator
 };
 
 // BSTArray of NVFlex::Quaternion with NVFlex::PinnedArrayAllocator
-struct QuatArray : public LocalPinnedArrayAllocator
+struct BSTArray_NVFlex_Quaternion : public LocalPinnedArrayAllocator
 {
-    unsigned int uiSize;
+    unsigned int iSize;
 
     // SetSize
     bool BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(unsigned int aiNewSize);
@@ -3095,19 +3095,19 @@ static inline void ConstructItems(LocalQuaternion* apItems, unsigned int auiCoun
     }
 }
 
-bool QuatArray::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(unsigned int aiNewSize)
+bool BSTArray_NVFlex_Quaternion::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(unsigned int aiNewSize)
 {
     bool bResult = true;
     if (aiNewSize == 0)
     {
         if (pData)
         {
-            uiSize = 0;
+            iSize = 0;
         }
     }
     else
     {
-        unsigned int uiOldSize = uiSize;
+        unsigned int uiOldSize = iSize;
         if (aiNewSize == uiOldSize)
         {
             bResult = true;
@@ -3127,7 +3127,7 @@ bool QuatArray::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(unsigne
                 }
                 if (bResult)
                 {
-                    ConstructItems((LocalQuaternion*)pData + uiSize, aiNewSize - uiSize);
+                    ConstructItems((LocalQuaternion*)pData + iSize, aiNewSize - iSize);
                 }
             }
             else if (aiNewSize >= uiOldSize)
@@ -3138,7 +3138,7 @@ bool QuatArray::BSTArray_NVFlex_Quaternion_BSTArrayHeapAllocator_SetSize(unsigne
     }
     if (bResult)
     {
-        uiSize = aiNewSize;
+        iSize = aiNewSize;
     }
     return bResult;
 }

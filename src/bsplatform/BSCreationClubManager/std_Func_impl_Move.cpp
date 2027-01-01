@@ -53,8 +53,8 @@ struct InnerFunction : FuncClass
 
 struct Lambda
 {
-    void* pCapture;
-    InnerFunction kCallback;
+    void* _Object___this;
+    InnerFunction _Object_aCallback;
 };
 
 

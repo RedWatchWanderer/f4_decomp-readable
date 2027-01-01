@@ -52,11 +52,11 @@ protected:
 public:
     virtual ~ActionInput();
 
-    TESObjectREFR* pRef;
-    TESObjectREFR* pTargetRef;
+    TESObjectREFR* spRef;
+    TESObjectREFR* spTargetRef;
     BGSAction* pAction;
     ACTIONPRIORITY ePriority;
-    Data kData;
+    Data ActionData;
 };
 
 class ActionOutput
@@ -119,9 +119,9 @@ struct CharacterData
 {
     uint8_t kTransformAndGraphData[0x100];
     BSFixedString sEventName;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hCharacter;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRefr;
     uint8_t kSyncStateData[0x36];
-    bool bNeedsGraphReset;
+    bool bAddedToScene;
     uint8_t kTailData[0xd];
 };
 
@@ -200,7 +200,7 @@ bool BGSSynchronizedAnimationInstance::PlayerSwitchedBehaviorGraphs(Actor& arPla
     bool bSwitched = false;
     for (CharacterData& rChar : CurSceneCharactersA)
     {
-        if (MatchesActorHandle(arPlayer, rChar.hCharacter) && rChar.bNeedsGraphReset)
+        if (MatchesActorHandle(arPlayer, rChar.hRefr) && rChar.bAddedToScene)
         {
             ActionInput::Data inputData(0.0f);
             TESActionData actionData(ActionInput::PRIORITY_2, &arPlayer, AnimationSystemUtils_GetDefaultObjectForActionInstantInitializeToBaseState(), 0, inputData);

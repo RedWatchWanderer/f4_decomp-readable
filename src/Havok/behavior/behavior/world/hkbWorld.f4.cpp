@@ -227,7 +227,7 @@ class hkbSharedEventQueue
         hkbCharacter *m_character;
         int m_characterId;
     };
-    hkArray<QueueEntry> m_entries;
+    hkArray<QueueEntry> m_queue;
     hkCriticalSection m_criticalSection;
     __forceinline hkbSharedEventQueue() : m_criticalSection(0)
     {
@@ -336,7 +336,7 @@ class hkbCharacterControllerSceneModifier : public hkbSceneModifier
 {
   public:
     hkbPhysicsInterface *m_physicsInterface;
-    hkBool m_stepCharacterControllers;
+    hkBool m_stepPhysicsOnlyIfNecessary;
     hkbCharacterControllerSceneModifier();
 };
 class hkbFootIkSceneModifier : public hkbSceneModifier
@@ -433,7 +433,7 @@ hkbWorld::hkbWorld(const hkbWorldCinfo &cinfo)
         docking->removeReference();
         hkbCharacterControllerSceneModifier *controller = new hkbCharacterControllerSceneModifier;
         controller->m_physicsInterface = m_physicsInterface.val();
-        controller->m_stepCharacterControllers = true;
+        controller->m_stepPhysicsOnlyIfNecessary = true;
         m_sceneModifiers.pushBack(controller);
         controller->removeReference();
         hkbFootIkSceneModifier *footIk = new hkbFootIkSceneModifier;
@@ -570,7 +570,7 @@ public:
         hkbCharacter* m_character;
         int m_characterId;
     };
-    hkArray<QueueEntry> m_entries;
+    hkArray<QueueEntry> m_queue;
     hkCriticalSection m_criticalSection;
     static __forceinline void operator delete(void* memory, size_t size)
     {
@@ -700,7 +700,7 @@ public:
 class hkbContext {
 public:
     hkbCharacter* m_character;
-    hkbBehaviorGraph* m_behaviorGraph;
+    hkbBehaviorGraph* m_rootBehavior;
     uint8_t m_unk10[0x50];
 
     hkbContext(hkbCharacter* character, hkbPhysicsInterface* physicsInterface, hkbAttachmentManager* attachmentManager);
@@ -736,7 +736,7 @@ public:
     hkArray<hkbWorldListener*> m_listeners;
     hkbSymbolLinker m_eventLinker;
     uint8_t m_unk41[0x0f];
-    hkStringMap<int> m_eventMap;
+    hkStringMap<int> m_eventLinker_m_nameToIdMap;
     hkbSymbolLinker m_variableLinker;
     uint8_t m_unk69[0x27];
     hkbSymbolLinker m_attributeLinker;
@@ -760,12 +760,12 @@ void hkbWorld::link(hkbCharacter* character, hkbBehaviorGraph* behavior) {
     behavior->computeUniqueNodeIds(uniqueId);
     {
         hkbContext context(character, 0, 0);
-        context.m_behaviorGraph = behavior;
+        context.m_rootBehavior = behavior;
         hkbBehaviorLinkingUtils::precomputeNodeTemplates(context, behavior);
         if (character->getAnimationBindingSet()) {
-            hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(character->accessAnimationBindingSet(), m_eventMap);
+            hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(character->accessAnimationBindingSet(), m_eventLinker_m_nameToIdMap);
         }
-        hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(*behavior, m_eventMap);
+        hkbBehaviorLinkingUtils::convertAnnotationsToTriggers(*behavior, m_eventLinker_m_nameToIdMap);
     }
     for (int i = 0; i < m_listeners.getSize(); ++i) {
         m_listeners[i]->postLinkCallback(character, behavior);
@@ -1381,28 +1381,28 @@ public:
     void* m_vtbl;
     void* m_memSizeAndFlags;
     void* m_reserved[4];
-    hkbWorldListener** m_listenersData;
-    int m_listenersSize;
-    int m_listenersCap;
+    hkbWorldListener** m_listeners_m_data;
+    int m_listeners_m_size;
+    int m_listeners_m_capacityAndFlags;
     void* m_worldState[25];
-    _RTL_CRITICAL_SECTION* m_criticalSection;
+    _RTL_CRITICAL_SECTION* m_notifyListenersCriticalSection;
 };
 
 void hkbWorld::notifyListenersOfEvents(hkbCharacter& character, hkbEventQueue& eventQueue, bool raisedBySdk) {
-    if (m_criticalSection) {
-        EnterCriticalSection(m_criticalSection);
+    if (m_notifyListenersCriticalSection) {
+        EnterCriticalSection(m_notifyListenersCriticalSection);
     }
-    for (int i = 0; i < m_listenersSize; ++i) {
+    for (int i = 0; i < m_listeners_m_size; ++i) {
         hkbEventQueue tempQueue;
         tempQueue.enqueueAll(eventQueue);
         while (tempQueue.m_elementsInUse != 0) {
             hkbEvent e;
             tempQueue.dequeue(e);
-            m_listenersData[i]->eventRaisedCallback(character, e, raisedBySdk);
+            m_listeners_m_data[i]->eventRaisedCallback(character, e, raisedBySdk);
         }
     }
-    if (m_criticalSection) {
-        LeaveCriticalSection(m_criticalSection);
+    if (m_notifyListenersCriticalSection) {
+        LeaveCriticalSection(m_notifyListenersCriticalSection);
     }
 }
 }   // namespace ns_hkbWorld_notifyListenersOfEvents
@@ -1439,8 +1439,8 @@ class hkbSharedEventQueue {
 public:
   void sortDeterministically(const hkPointerMap<const hkbCharacter *, int> &characterToId);
   void transferEvents(const hkPointerMap<const hkbCharacter *, hkbEventQueue *> &characterToEventQueue);
-  void *m_events;
-  int m_numEvents;
+  void *m_queue_m_data;
+  int m_queue_m_size;
 };
 
 struct hkbCharacterData {
@@ -1467,7 +1467,7 @@ protected:
 
 // src: PC_PDB_2019 0x1418c3cb0
 void hkbWorld::transferSharedEvents() {
-  if (m_sharedEventQueue->m_numEvents > 0) {
+  if (m_sharedEventQueue->m_queue_m_size > 0) {
     hkLocalPointerMap<const hkbCharacter *, hkbEventQueue *> characterToEventQueue(m_characters->m_numCharacters);
     hkLocalPointerMap<const hkbCharacter *, int> characterToId(m_characters->m_numCharacters);
     for (int i = 0; i < m_characters->m_numCharacters; i++) {

@@ -29,7 +29,7 @@ enum Platform : int;
 template <class T> class UniquePtr;
 
 struct OptionalBool {
-  bool value, present;
+  bool m_data, m_hasData;
 };
 
 class UgcContent;
@@ -79,11 +79,11 @@ struct AuthorName : CharStorage {
   }
 };
 struct ContentFilter : bnet::_detail::UgcFilterInfo {
-  AuthorName author;
-  int sort, order, page, count;
+  AuthorName m_authorName;
+  int m_sort, m_order, m_page, m_resultCount;
   __forceinline ContentFilter(int key, int direction, int firstPage,
                               int pageSize)
-      : sort(key), order(direction), page(firstPage), count(pageSize) {}
+      : m_sort(key), m_order(direction), m_page(firstPage), m_resultCount(pageSize) {}
 };
 extern int BSPlatform_GetBDKSortOrder(int);
 extern int BSPlatform_GetBDKSortType(int);
@@ -116,7 +116,7 @@ typedef BSTArray<unsigned, BSTArrayHeapAllocator> Entitlements;
 class BSBethesdaPlatform {
 public:
   char initializationData[10];
-  bool initialized;
+  bool bInitialized;
 };
 struct Operation;
 extern void bnet_impl_Observer_Release(Operation *);
@@ -220,23 +220,23 @@ struct CreationCallback : CallbackBase {
 
 struct IdSpan {
   const uint64_t *data;
-  size_t count;
+  size_t m_size;
 };
 extern Operation bnet_Ugc_ListContentByVccsEntitlementIds(const IdSpan &, const ContentFilter &,
                                const CreationCallback &);
 struct EntitlementIterator {
-  const unsigned *current;
-  const unsigned &operator*() const { return *current; }
+  const unsigned *pCurrent;
+  const unsigned &operator*() const { return *pCurrent; }
   bool operator!=(const EntitlementIterator &rhs) const {
-    return current != rhs.current;
+    return pCurrent != rhs.pCurrent;
   }
   EntitlementIterator &operator++() {
-    ++current;
+    ++pCurrent;
     return *this;
   }
   EntitlementIterator() {}
   EntitlementIterator(const EntitlementIterator &other)
-      : current(other.current) {}
+      : pCurrent(other.pCurrent) {}
   ~EntitlementIterator() {}
 };
 struct EntitlementRange : Entitlements {
@@ -265,7 +265,7 @@ struct ExpandedIds : BSTArray<uint64_t, BSTArrayHeapAllocator> {
 uint64_t BSCreationClubManager::GetCreationsListFromVccsEntitlementsAsync(
     const Entitlements &arEntitlementIdList, Completion aCallback) {
   uint64_t uirequestId = uint64_t(-1);
-  if (pParent && pParent->initialized && arEntitlementIdList.size > 0) {
+  if (pParent && pParent->bInitialized && arEntitlementIdList.size > 0) {
     BSSearchParams searchParams;
     int count = searchParams.iCount, page = searchParams.iPage;
     int order = searchParams.eSearchOrder;
@@ -277,11 +277,11 @@ uint64_t BSCreationClubManager::GetCreationsListFromVccsEntitlementsAsync(
     const char *currency = BSPlatform_GetProductName();
     browseInfo.m_product.clear();
     bnet_impl_detail_FixedString_Append_char_128(&browseInfo.m_product, currency);
-    if (browseInfo.m_creationClubContent.present)
+    if (browseInfo.m_creationClubContent.m_hasData)
       bnet_detail_Optional_bool_GetRefData_BSModsManager(&browseInfo.m_creationClubContent) = true;
     else {
-      browseInfo.m_creationClubContent.value = true;
-      browseInfo.m_creationClubContent.present = true;
+      browseInfo.m_creationClubContent.m_data = true;
+      browseInfo.m_creationClubContent.m_hasData = true;
     }
     ExpandedIds entitlementIdList(arEntitlementIdList.size);
     {

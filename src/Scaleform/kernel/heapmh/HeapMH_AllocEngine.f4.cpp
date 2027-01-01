@@ -315,7 +315,7 @@ namespace HeapMH {
 class RootMH {
 public:
     PageMH* ResolveAddress(size_t addr) const;
-    uint64_t unk00;
+    uint64_t pSysAlloc;
     Lock RootLock;                                  // 08
     uint64_t unk30, unk38, unk40;
     RadixTree<NodeMH, TreeNodeAccessor> HeapTree;   // 48
@@ -324,7 +324,7 @@ class AllocBitSet2MH { public: size_t GetUsableSize(const PageMH* page, const vo
 class AllocEngineMH {
 public:
     size_t GetUsableSize(void* ptr);
-    uint64_t pSysAlloc, pHeap, unk10;
+    uint64_t pSysAlloc, pHeap, MinAlignSize;
     AllocBitSet2MH Allocator;   // 18
 };
 }}

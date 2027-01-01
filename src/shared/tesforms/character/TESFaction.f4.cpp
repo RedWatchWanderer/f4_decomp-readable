@@ -129,14 +129,14 @@ inline void* AllocateFromHeap(size_t size)
 struct EntryName {
     void BGSLocalizedString_ctor();
 
-    void* text;
+    void* StringData;
 };
 
 struct EntryData {
     void TESTexture_ctor();
 
     void* unk00;
-    void* unk08;
+    void* TextureName;
 };
 
 // Entry kept in the owner's list: two names and a data block.
@@ -146,14 +146,14 @@ struct Entry {
 
     Entry()
     {
-        name.BGSLocalizedString_ctor();
-        label.BGSLocalizedString_ctor();
-        data.TESTexture_ctor();
+        MaleRankTitle.BGSLocalizedString_ctor();
+        FemaleRankTitle.BGSLocalizedString_ctor();
+        TextureInsignia.TESTexture_ctor();
     }
 
-    EntryName name;
-    EntryName label;
-    EntryData data;
+    EntryName MaleRankTitle;
+    EntryName FemaleRankTitle;
+    EntryData TextureInsignia;
 };
 
 template <class T> struct SimpleList {
@@ -161,10 +161,10 @@ template <class T> struct SimpleList {
         static void* operator new(size_t size) { return AllocateFromHeap(size); }
         static void operator delete(void* memory);
 
-        Node(T* value) : item(value), next(0) {}
+        Node(T* value) : m_item(value), m_pkNext(0) {}
 
-        T* item;
-        Node* next;
+        T* m_item;
+        Node* m_pkNext;
     };
 
     Node head;
@@ -172,7 +172,7 @@ template <class T> struct SimpleList {
 
 struct EntryOwner {
     uint8_t unk00[0xe0];
-    SimpleList<Entry> entries;
+    SimpleList<Entry> m_rankDataList;
 
     uint32_t TESFaction_AddRankData();
 };
@@ -183,10 +183,10 @@ uint32_t EntryOwner::TESFaction_AddRankData()
     uint32_t index = 0;
     Entry* pdata = new Entry();
     SimpleList<Entry>::Node* last = 0;
-    SimpleList<Entry>::Node* node = &entries.head;
+    SimpleList<Entry>::Node* node = &m_rankDataList.head;
     while (node) {
-        SimpleList<Entry>::Node* next = node->next;
-        if (!next && !node->item)
+        SimpleList<Entry>::Node* next = node->m_pkNext;
+        if (!next && !node->m_item)
             break;
         ++index;
         last = node;
@@ -195,21 +195,21 @@ uint32_t EntryOwner::TESFaction_AddRankData()
     if (last) {
         if (pdata) {
             SimpleList<Entry>::Node* tail = last;
-            while (tail->next)
-                tail = tail->next;
-            if (tail->item)
-                tail->next = new SimpleList<Entry>::Node(pdata);
+            while (tail->m_pkNext)
+                tail = tail->m_pkNext;
+            if (tail->m_item)
+                tail->m_pkNext = new SimpleList<Entry>::Node(pdata);
             else
-                tail->item = pdata;
+                tail->m_item = pdata;
         }
     } else if (pdata) {
-        SimpleList<Entry>::Node& head = entries.head;
-        if (head.item) {
-            SimpleList<Entry>::Node* moved = new SimpleList<Entry>::Node(head.item);
-            moved->next = head.next;
-            head.next = moved;
+        SimpleList<Entry>::Node& head = m_rankDataList.head;
+        if (head.m_item) {
+            SimpleList<Entry>::Node* moved = new SimpleList<Entry>::Node(head.m_item);
+            moved->m_pkNext = head.m_pkNext;
+            head.m_pkNext = moved;
         }
-        head.item = pdata;
+        head.m_item = pdata;
     }
     return index;
 }
@@ -219,7 +219,7 @@ uint32_t EntryOwner::TESFaction_AddRankData()
 struct ScrapBuffer
 {
     ScrapBuffer(uint32_t a_size) :
-        size(a_size)
+        uiSize(a_size)
     {
         BSStreamer_ScrapAllocator_Allocate();
     }
@@ -228,8 +228,8 @@ struct ScrapBuffer
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
-    uint32_t size;   // 08
+    void* BufferA;      // 00
+    uint32_t uiSize;   // 08
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
@@ -240,7 +240,7 @@ struct VersionedBuffer
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
@@ -250,9 +250,9 @@ void GROUP_REACTION_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 bool TESFile_GetChunkDataStructStream_GROUP_REACTION(SaveSource* a_source, void* a_target)
 {
     VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
         GROUP_REACTION_LoadFrom(a_target, &buffer);
     }

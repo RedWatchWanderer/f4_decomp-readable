@@ -44,7 +44,7 @@ struct WorkshopEntry {
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    RefObject* object;
+    RefObject* m_shape;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
@@ -53,8 +53,8 @@ struct WorkshopEntry {
 };
 
 struct WorkshopEntryArray {
-    WorkshopEntry* data;
-    int32_t count;
+    WorkshopEntry* m_data;
+    int32_t m_size;
 };
 
 // Remove the entry at the given index, releasing its object and moving the last
@@ -63,8 +63,8 @@ int Workshop_lambda_2bee5597_operator_call(WorkshopEntryArray** capture, int rem
 {
     WorkshopEntryArray* array = *capture;
     int index = removeIndex;
-    WorkshopEntry* entry = &array->data[index];
-    RefObject* object = entry->object;
+    WorkshopEntry* entry = &array->m_data[index];
+    RefObject* object = entry->m_shape;
     if (object != 0 && object->counts.lockCount != 0) {
         for (;;) {
             uint32_t old = (uint32_t)object->refAndLock;
@@ -76,10 +76,10 @@ int Workshop_lambda_2bee5597_operator_call(WorkshopEntryArray** capture, int rem
             }
         }
     }
-    entry->object = 0;
-    if (--array->count != index) {
-        const uint64_t* src = reinterpret_cast<const uint64_t*>(&array->data[array->count]);
-        uint64_t* dst = reinterpret_cast<uint64_t*>(&array->data[index]);
+    entry->m_shape = 0;
+    if (--array->m_size != index) {
+        const uint64_t* src = reinterpret_cast<const uint64_t*>(&array->m_data[array->m_size]);
+        uint64_t* dst = reinterpret_cast<uint64_t*>(&array->m_data[index]);
         for (int n = 0; n < 16; ++n)
             dst[n] = src[n];
     }

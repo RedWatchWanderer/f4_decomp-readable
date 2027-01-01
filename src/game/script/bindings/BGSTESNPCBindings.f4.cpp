@@ -30,7 +30,7 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-  T *ptr;
+  T *pPtr;
 };
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -98,20 +98,20 @@ typedef void (*Callback)();
 
 struct NativeFunction {
   const NativeDispatch *dispatch;
-  unsigned references;
-  const char *name;
-  const char *objectName;
-  const char *stateName;
-  TypeInfo result;
+  unsigned uiRefCount;
+  const char *sName;
+  const char *sObjName;
+  const char *sStateName;
+  TypeInfo kRetType;
   struct ParameterTable {
     Parameter *entries;
     unsigned short count, total;
-  } parameters;
-  bool isStatic;
+  } kDescTable;
+  bool bStatic;
   unsigned char flags[2];
-  unsigned userFlags;
-  const char *documentation;
-  Callback callback;
+  unsigned uiUserFlags;
+  const char *sDocString;
+  Callback pStub;
   static void *operator new(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
   }
@@ -143,9 +143,9 @@ struct NativeFunction0Form : NativeFunction {
                       const BSTSmartPointer<IVirtualMachine> &apVM) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 0);
     dispatch = vtable;
-    callback = apStub;
+    pStub = apStub;
     MemoryContext context(0x12);
-    result = formType(apVM.ptr, formId);
+    kRetType = formType(apVM.pPtr, formId);
     context.restore();
   }
 };
@@ -156,9 +156,9 @@ struct NativeFunction0Plain : NativeFunction {
                        const NativeDispatch *vtable, unsigned type) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 0);
     dispatch = vtable;
-    callback = apStub;
+    pStub = apStub;
     MemoryContext context(0x12);
-    result = TypeInfo(type);
+    kRetType = TypeInfo(type);
     context.restore();
   }
 };
@@ -169,10 +169,10 @@ struct NativeFunction1VoidBool : NativeFunction {
                           const NativeDispatch *vtable) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(this, asName, asObjName, false, 1);
     dispatch = vtable;
-    callback = apStub;
+    pStub = apStub;
     MemoryContext context(0x12);
-    result = TypeInfo(0);
-    parameters.entries[0].type = TypeInfo(5);
+    kRetType = TypeInfo(0);
+    kDescTable.entries[0].type = TypeInfo(5);
     context.restore();
   }
 };
@@ -219,28 +219,28 @@ namespace GameScript {
 // src: PC_PDB_2019 0x1413f4210
 void BindTESNPCToScript(const BSTSmartPointer<IVirtualMachine> &apVM) {
   MemoryContext context(0x17);
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction0Form("GetClass", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetClass_ActorBase_GetClass, &BSScript_NativeFunction0_TESNPC_TESClass_vftable, 0xd, apVM));
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction0Plain("GetDeadCount", "ActorBase", GameScript_mem_ActorBase_GetDeadCount, &BSScript_NativeFunction0_TESNPC_int_vftable, 3));
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction0Form("GetGiftFilter", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetGiftFilter_ActorBase_GetGiftFilter, &BSScript_NativeFunction0_TESNPC_BGSListForm_vftable, 0x5e, apVM));
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction0Form("GetRace", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetRace_ActorBase_GetRace, &BSScript_NativeFunction0_TESNPC_TESRace_vftable, 0x11, apVM));
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction0Plain("GetLevel", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetLevel_ActorBase_GetLevel, &BSScript_NativeFunction0_TESNPC_unsigned_int_vftable, 3));
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction0Plain("GetLevelExact", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetLevelExact_ActorBase_GetLevelExact, &BSScript_NativeFunction0_TESNPC_unsigned_int_vftable, 3));
-  apVM.ptr->methods->setFunctionFlags(apVM.ptr, "ActorBase", "GetLevelExact", true);
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction0Plain("GetSex", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetSex_ActorBase_GetSex, &BSScript_NativeFunction0_TESNPC_int_vftable, 3));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Form("GetClass", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetClass_ActorBase_GetClass, &BSScript_NativeFunction0_TESNPC_TESClass_vftable, 0xd, apVM));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("GetDeadCount", "ActorBase", GameScript_mem_ActorBase_GetDeadCount, &BSScript_NativeFunction0_TESNPC_int_vftable, 3));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Form("GetGiftFilter", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetGiftFilter_ActorBase_GetGiftFilter, &BSScript_NativeFunction0_TESNPC_BGSListForm_vftable, 0x5e, apVM));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Form("GetRace", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetRace_ActorBase_GetRace, &BSScript_NativeFunction0_TESNPC_TESRace_vftable, 0x11, apVM));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("GetLevel", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetLevel_ActorBase_GetLevel, &BSScript_NativeFunction0_TESNPC_unsigned_int_vftable, 3));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("GetLevelExact", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetLevelExact_ActorBase_GetLevelExact, &BSScript_NativeFunction0_TESNPC_unsigned_int_vftable, 3));
+  apVM.pPtr->methods->setFunctionFlags(apVM.pPtr, "ActorBase", "GetLevelExact", true);
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("GetSex", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetSex_ActorBase_GetSex, &BSScript_NativeFunction0_TESNPC_int_vftable, 3));
   {
     NativeFunction *p = new NativeFunction;
-    apVM.ptr->methods->registerFunction(apVM.ptr, p ? BSScript_NativeFunction0_TESNPC_Actor_ctor(p, "GetUniqueActor", "ActorBase", GameScript_mem_ActorBase_GetUniqueActor, apVM) : 0);
+    apVM.pPtr->methods->registerFunction(apVM.pPtr, p ? BSScript_NativeFunction0_TESNPC_Actor_ctor(p, "GetUniqueActor", "ActorBase", GameScript_mem_ActorBase_GetUniqueActor, apVM) : 0);
   }
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction0Plain("IsEssential", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsEssential_ActorBase_IsEssential, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction0Plain("IsInvulnerable", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsInvulnerable_ActorBase_IsInvulnerable, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction0Plain("IsProtected", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsProtected_ActorBase_IsProtected, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction0Plain("IsUnique", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsUnique_ActorBase_IsUnique, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction1VoidBool("SetEssential", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetEssential_ActorBase_SetEssential, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction1VoidBool("SetInvulnerable", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetInvulnerable_ActorBase_SetInvulnerable, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
-  apVM.ptr->methods->registerFunction(apVM.ptr, new NativeFunction1VoidBool("SetProtected", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetProtected_ActorBase_SetProtected, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("IsEssential", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsEssential_ActorBase_IsEssential, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("IsInvulnerable", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsInvulnerable_ActorBase_IsInvulnerable, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("IsProtected", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsProtected_ActorBase_IsProtected, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("IsUnique", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsUnique_ActorBase_IsUnique, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction1VoidBool("SetEssential", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetEssential_ActorBase_SetEssential, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction1VoidBool("SetInvulnerable", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetInvulnerable_ActorBase_SetInvulnerable, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
+  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction1VoidBool("SetProtected", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetProtected_ActorBase_SetProtected, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
   {
     NativeFunction *p = new NativeFunction;
-    apVM.ptr->methods->registerFunction(apVM.ptr, p ? BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_ctor(p, "SetOutfit", "ActorBase", GameScript_mem_ActorBase_SetOutfit, apVM) : 0);
+    apVM.pPtr->methods->registerFunction(apVM.pPtr, p ? BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_ctor(p, "SetOutfit", "ActorBase", GameScript_mem_ActorBase_SetOutfit, apVM) : 0);
   }
   context.restore();
 }
@@ -254,11 +254,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -267,7 +267,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -300,7 +300,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_BGSListForm(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -341,8 +341,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -350,15 +350,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x5e, &tp.ptr)) {
+            if (arVM->ResolveType(0x5e, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -390,15 +390,15 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
 namespace ns_BSScript_Internal_CreateVarFromValue_Actor_BGSTESNPCBindings {
 struct ObjectTypeInfo {
     virtual void DeleteThis(uint32_t flags);
-    long refCount;
+    long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
     }
@@ -406,7 +406,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -439,7 +439,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_Actor_BGSTESNPCBindings(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -480,8 +480,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -489,15 +489,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x41, &tp.ptr)) {
+            if (arVM->ResolveType(0x41, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -562,8 +562,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -777,8 +777,8 @@ public:
     {
         BSAutoMemContext kMemCtx(0x12);
         kRetType = GetRawType<RetT>::Get(apVM);
-        kDescTable.pEntries[0].second = GetRawType<Arg0>::Get(apVM);
-        kDescTable.pEntries[1].second = GetRawType<Arg1>::Get(apVM);
+        kDescTable.pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
+        kDescTable.pEntries[1].Second = GetRawType<Arg1>::Get(apVM);
     }
 
     virtual ~NativeFunction2();
@@ -879,7 +879,7 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union ValueUnion {
         int32_t i;
         uint32_t u;
@@ -887,25 +887,25 @@ public:
         bool b;
         uint64_t raw;
         void* p;
-    } value;
+    } uiValue;
 
     Variable()
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
     }
 
-    explicit Variable(TypeInfo aType) : varType(aType)
+    explicit Variable(TypeInfo aType) : VarType(aType)
     {
-        value.raw = 0;
+        uiValue.raw = 0;
     }
 
     Variable(const Variable& arRhs)
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
         Assign(arRhs);
     }
 
@@ -916,27 +916,27 @@ public:
 
     Variable& operator=(Variable&& arRhs)
     {
-        TypeInfo rhsType = arRhs.varType;
-        arRhs.varType = varType;
-        varType = rhsType;
-        uint64_t oldVal = value.raw;
-        uint64_t rhsVal = arRhs.value.raw;
-        arRhs.value.raw = oldVal;
-        value.raw = rhsVal;
+        TypeInfo rhsType = arRhs.VarType;
+        arRhs.VarType = VarType;
+        VarType = rhsType;
+        uint64_t oldVal = uiValue.raw;
+        uint64_t rhsVal = arRhs.uiValue.raw;
+        arRhs.uiValue.raw = oldVal;
+        uiValue.raw = rhsVal;
         return *this;
     }
 
     void SetSInt(int32_t aiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = static_cast<uint32_t>(aiVal);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = static_cast<uint32_t>(aiVal);
         }
     }
 
     void SetUInt(uint32_t auiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = auiVal;
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = auiVal;
         }
     }
 
@@ -944,15 +944,15 @@ public:
     {
         union { float f; uint32_t u; } conv;
         conv.f = afVal;
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.raw = conv.u;
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.raw = conv.u;
         }
     }
 
     void SetBool(bool abVal)
     {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.raw = abVal ? 1ULL : 0ULL;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.raw = abVal ? 1ULL : 0ULL;
         }
     }
 
@@ -1188,7 +1188,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     typedef GameScript::RefrOrInventoryObj StorageType;
     static __forceinline bool Unpack(const Variable& arSelf, IVirtualMachine&, StorageType& arOut)
     {
-        if (arSelf.varType.GetRawType() == TypeInfo::kObject) {
+        if (arSelf.VarType.GetRawType() == TypeInfo::kObject) {
             Object* pObj = arSelf.AsObjectReference().get();
             if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
@@ -1326,7 +1326,7 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union ValueUnion {
         int32_t i;
         uint32_t u;
@@ -1334,25 +1334,25 @@ public:
         bool b;
         uint64_t raw;
         void* p;
-    } value;
+    } uiValue;
 
     Variable()
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
     }
 
-    explicit Variable(TypeInfo aType) : varType(aType)
+    explicit Variable(TypeInfo aType) : VarType(aType)
     {
-        value.raw = 0;
+        uiValue.raw = 0;
     }
 
     Variable(const Variable& arRhs)
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
         Assign(arRhs);
     }
 
@@ -1363,27 +1363,27 @@ public:
 
     Variable& operator=(Variable&& arRhs)
     {
-        TypeInfo rhsType = arRhs.varType;
-        arRhs.varType = varType;
-        varType = rhsType;
-        uint64_t oldVal = value.raw;
-        uint64_t rhsVal = arRhs.value.raw;
-        arRhs.value.raw = oldVal;
-        value.raw = rhsVal;
+        TypeInfo rhsType = arRhs.VarType;
+        arRhs.VarType = VarType;
+        VarType = rhsType;
+        uint64_t oldVal = uiValue.raw;
+        uint64_t rhsVal = arRhs.uiValue.raw;
+        arRhs.uiValue.raw = oldVal;
+        uiValue.raw = rhsVal;
         return *this;
     }
 
     void SetSInt(int32_t aiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = static_cast<uint32_t>(aiVal);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = static_cast<uint32_t>(aiVal);
         }
     }
 
     void SetUInt(uint32_t auiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = auiVal;
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = auiVal;
         }
     }
 
@@ -1391,15 +1391,15 @@ public:
     {
         union { float f; uint32_t u; } conv;
         conv.f = afVal;
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.raw = conv.u;
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.raw = conv.u;
         }
     }
 
     void SetBool(bool abVal)
     {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.raw = abVal ? 1ULL : 0ULL;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.raw = abVal ? 1ULL : 0ULL;
         }
     }
 
@@ -1635,7 +1635,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     typedef GameScript::RefrOrInventoryObj StorageType;
     static __forceinline bool Unpack(const Variable& arSelf, IVirtualMachine&, StorageType& arOut)
     {
-        if (arSelf.varType.GetRawType() == TypeInfo::kObject) {
+        if (arSelf.VarType.GetRawType() == TypeInfo::kObject) {
             Object* pObj = arSelf.AsObjectReference().get();
             if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
@@ -1718,19 +1718,19 @@ struct TypeInfo_1413f6910
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413f6910
+struct BSScript_Variable
 {
-	~Variable_1413f6910() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413f6910& operator=(Variable_1413f6910&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo_1413f6910 kType;  // 00
+	TypeInfo_1413f6910 VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -1742,15 +1742,15 @@ void* BSScript_Internal_CreateVarFromValue_Actor_BGSTESNPCBindings(void* apResul
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_Actor(Variable_1413f6910& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_Actor(BSScript_Variable& arSelf,
 	Return_1413f6910* (*apStub)(IVirtualMachine_1413f6910*, unsigned int, Self_1413f6910*), VirtualMachine_1413f6910* apVM,
-	unsigned int auiStackID, Variable_1413f6910& arRetValue)
+	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413f6910* self = reinterpret_cast<Self_1413f6910*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		Variable_1413f6910 kResult;
+		BSScript_Variable kResult;
 		BSScript_Internal_CreateVarFromValue_Actor_BGSTESNPCBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f6910*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
@@ -1786,19 +1786,19 @@ struct TypeInfo_1413f69b0
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413f69b0
+struct BSScript_Variable
 {
-	~Variable_1413f69b0() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413f69b0& operator=(Variable_1413f69b0&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo_1413f69b0 kType;  // 00
+	TypeInfo_1413f69b0 VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -1810,15 +1810,15 @@ void* BSScript_Internal_CreateVarFromValue_BGSListForm(void* apResult, void* apV
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_BGSListForm(Variable_1413f69b0& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_BGSListForm(BSScript_Variable& arSelf,
 	Return_1413f69b0* (*apStub)(IVirtualMachine_1413f69b0*, unsigned int, Self_1413f69b0*), VirtualMachine_1413f69b0* apVM,
-	unsigned int auiStackID, Variable_1413f69b0& arRetValue)
+	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413f69b0* self = reinterpret_cast<Self_1413f69b0*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		Variable_1413f69b0 kResult;
+		BSScript_Variable kResult;
 		BSScript_Internal_CreateVarFromValue_BGSListForm(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f69b0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
@@ -1854,19 +1854,19 @@ struct TypeInfo_1413f6a50
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413f6a50
+struct BSScript_Variable
 {
-	~Variable_1413f6a50() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413f6a50& operator=(Variable_1413f6a50&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo_1413f6a50 kType;  // 00
+	TypeInfo_1413f6a50 VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -1878,15 +1878,15 @@ void* BSScript_Internal_CreateVarFromValue_TESClass(void* apResult, void* apValu
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESClass(Variable_1413f6a50& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESClass(BSScript_Variable& arSelf,
 	Return_1413f6a50* (*apStub)(IVirtualMachine_1413f6a50*, unsigned int, Self_1413f6a50*), VirtualMachine_1413f6a50* apVM,
-	unsigned int auiStackID, Variable_1413f6a50& arRetValue)
+	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413f6a50* self = reinterpret_cast<Self_1413f6a50*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		Variable_1413f6a50 kResult;
+		BSScript_Variable kResult;
 		BSScript_Internal_CreateVarFromValue_TESClass(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f6a50*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
@@ -1922,19 +1922,19 @@ struct TypeInfo_1413f6af0
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct Variable_1413f6af0
+struct BSScript_Variable
 {
-	~Variable_1413f6af0() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	Variable_1413f6af0& operator=(Variable_1413f6af0&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo_1413f6af0 kType;  // 00
+	TypeInfo_1413f6af0 VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -1946,15 +1946,15 @@ void* BSScript_Internal_CreateVarFromValue_TESRace_BGSTESNPCBindings(void* apRes
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_TESRace(Variable_1413f6af0& arSelf,
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESNPC_TESRace(BSScript_Variable& arSelf,
 	Return_1413f6af0* (*apStub)(IVirtualMachine_1413f6af0*, unsigned int, Self_1413f6af0*), VirtualMachine_1413f6af0* apVM,
-	unsigned int auiStackID, Variable_1413f6af0& arRetValue)
+	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413f6af0* self = reinterpret_cast<Self_1413f6af0*>(BSScript_TypeTraits_TESNPC_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		Variable_1413f6af0 kResult;
+		BSScript_Variable kResult;
 		BSScript_Internal_CreateVarFromValue_TESRace_BGSTESNPCBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413f6af0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}

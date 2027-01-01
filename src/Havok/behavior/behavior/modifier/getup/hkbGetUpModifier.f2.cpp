@@ -17,7 +17,7 @@ struct hkbGetUpModifier {
     uint8_t pad0[0x10];
     const hkbVariableBindingSet* m_variableBindingSet;
     uint8_t pad18[0x48];
-    __m128 groundNormal;
+    __m128 m_groundNormal;
     uint32_t m_duration;
     float m_alignWithGroundDuration;
     int16_t m_rootBoneIndex;
@@ -47,7 +47,7 @@ extern "C" bool hkbGetUpModifier_isValid(const hkbGetUpModifier* self, const hkb
 
     bool hasDur = (self->m_alignWithGroundDuration > 0.0f) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "alignWithGroundDuration") != 0);
 
-    __m128 diff = _mm_sub_ps(self->groundNormal, g_vectorfConstants_2_m128_f32_0);
+    __m128 diff = _mm_sub_ps(self->m_groundNormal, g_vectorfConstants_2_m128_f32_0);
     __m128 absDiff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
     bool isZero = (_mm_movemask_ps(_mm_cmple_ps(absDiff, _mm_set1_ps(0.001f))) == 0xf);
     bool hasNormal = !isZero || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "groundNormal") != 0);

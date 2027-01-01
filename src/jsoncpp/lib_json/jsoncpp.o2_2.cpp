@@ -12,7 +12,7 @@ bool Json_Value_isUInt64(void* value);
 
 // src: modding community (jsoncpp Json::Value layout: the type byte at +8)
 struct Value {
-    void* value;         // 00
+    void* value_;         // 00
     unsigned char type;  // 08
     bool isDouble();
 };
@@ -136,22 +136,22 @@ bool Json_Value_isIntegral(void* value)
 namespace ns_Json_Value_isMember_basic_string {
 extern "C" size_t Json_Value_find(const char* arg1, const char* first, const char* last);
 
-struct StringObj
+struct std_basic_string_char
 {
     union
     {
         char inline_buf[0x10];
         char* heap_buf;
     };
-    size_t length;
-    size_t capacity;
+    size_t _Mysize;
+    size_t _Myres;
 };
 
-bool Json_Value_isMember_basic_string(const char* self, const StringObj* key)
+bool Json_Value_isMember_basic_string(const char* self, const std_basic_string_char* key)
 {
-    const size_t cap = key->capacity;
+    const size_t cap = key->_Myres;
     const char* begin = (cap >= 0x10) ? key->heap_buf : key->inline_buf;
-    const size_t len = key->length;
+    const size_t len = key->_Mysize;
     const char* first = (cap >= 0x10) ? key->heap_buf : (const char*)key;
     const char* last = begin + len;
     return Json_Value_find(self, first, last) != 0;

@@ -105,9 +105,9 @@ extern PlayerCharacter *pPlayer_2;
 class JailStoryEvent {
   public:
     RefHandle hGuard;
-    TESFaction *faction;
-    BGSLocation *location;
-    unsigned bounty;
+    TESFaction *pCrimeGroup;
+    BGSLocation *pLocation;
+    unsigned iCrimeGold;
 };
 // The event constructor takes the resolved guard and bounty before the faction and location.
 extern JailStoryEvent *BGSJailEvent_ctor(JailStoryEvent *, TESObjectREFR *, unsigned, TESFaction *,

@@ -92,32 +92,32 @@ struct DismemberCSData {
     unsigned limbCuffIndexCount;   // 0x94
     uint32_t unk98;
     unsigned hitBone;   // 0x9C
-    unsigned boneMask[8];   // 0xA0
+    unsigned DismembermentComputeOutput_BoneUsage[8];   // 0xA0
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t OriginalVertexDesc;
-    void * vertexDesc;   // 0xE0
+    void * NewVertexDesc;   // 0xE0
     uint64_t unkE8;
-    void * vertexBuffer;   // 0xF0
-    unsigned vertexCount;   // 0xF8
+    void * pNewVertexBuffer;   // 0xF0
+    unsigned NewVertexBufferSize;   // 0xF8
     uint32_t unkFC;
     uint64_t pOutputStructuredBuffer;
-    void * originalIndexBuffer;   // 0x108
-    unsigned originalIndexCount;   // 0x110
+    void * pNewBodyIndexBuffer;   // 0x108
+    unsigned NewBodyIndexBufferSize;   // 0x110
     uint32_t unk114;
-    void * stumpIndexBuffer;   // 0x118
+    void * pNewLimbIndexBuffer;   // 0x118
     uint64_t unk120;
-    void * limbIndexBuffer;   // 0x128
-    void * limbCapIndexBuffer;   // 0x130
-    void * stumpCapIndexBuffer;   // 0x138
-    void * limbCuffIndexBuffer;   // 0x140
+    void * pNewStumpIndexBuffer;   // 0x128
+    void * pNewLimbStumpIndexBuffer;   // 0x130
+    void * pNewBodyMeatCuffIndexBuffer;   // 0x138
+    void * pNewLimbMeatCuffIndexBuffer;   // 0x140
     uint64_t unk148;
-    NiTransform localTransform;   // 0x150
-    NiTransform worldTransform;   // 0x190
-    __m128 cutPos;   // 0x1D0
-    __m128 cutNormal;   // 0x1E0
-    NiPointer<BSSubIndexTriShape> geometry;   // 0x1F0
+    NiTransform SharedXForm;   // 0x150
+    NiTransform OriginOffset;   // 0x190
+    __m128 CutPos;   // 0x1D0
+    __m128 CutNormal;   // 0x1E0
+    NiPointer<BSSubIndexTriShape> pOriginalTri;   // 0x1F0
 };
 class BSGeometrySegmentData : public NiRefObject {
 public:
@@ -260,19 +260,19 @@ public:
     virtual void SetSegmentData(BSGeometrySegmentData *data);
     BSShaderProperty *QShaderProperty() const { return property; }
     BSSubIndexTriShape *parent;   // 0x28
-    NiTransform local;   // 0x30
+    NiTransform m_kLocal;   // 0x30
     uint64_t unk70[22];
     NiPoint3 boundCenter;   // 0x120
     uint32_t kModelBound_m_iRadiusAsInt;
     uint64_t unk130;
     NiPointer<BSShaderProperty> property;   // 0x138
-    Instance *skin;   // 0x140
+    Instance *spSkinInstance;   // 0x140
 };
 class BSSubIndexTriShape : public BSGeometry {};
 struct BoneReference {
-    BoneReference() : index(-1) {}
-    NiPointer<BoneNode> root;   // 0x00
-    int index;   // 0x08
+    BoneReference() : iBone(-1) {}
+    NiPointer<BoneNode> spBaseObj;   // 0x00
+    int iBone;   // 0x08
 };
 
 // The bone name map: a B-tree whose nodes come from the scrap heap.
@@ -300,26 +300,26 @@ public:
 template <class Key, class Value, class EntryType, class Alloc, unsigned PageSize, unsigned Flags> class BSTBTreePolicy {
 public:
     struct Node {
-        EntryType entry;   // 0x00
+        EntryType Entries;   // 0x00
         Node *children[2];   // 0x30
         uint64_t unk40[5];
-        unsigned count;   // 0x68
+        unsigned uiUsedEntries;   // 0x68
     };
     enum InsertMode { REPLACE_PRESENT, KEEP_PRESENT };
     struct NoOpFunctor {};
     template <class Functor> struct PreviousValueInvokedDetect {
-        PreviousValueInvokedDetect(Functor &functor) : next(functor), added(1) {}
-        Functor &next;
-        unsigned added;
+        PreviousValueInvokedDetect(Functor &functor) : rHandler(functor), uiUniqueKey(1) {}
+        Functor &rHandler;
+        unsigned uiUniqueKey;
     };
     struct EntryAccum {
-        EntryAccum() : key(static_cast<const char *>(0)), right(0) {}
+        EntryAccum() : Entry(static_cast<const char *>(0)), pNode(0) {}
         void MoveToNode(Node *node) {
-            new (&node->entry.kName) Key(key);
-            node->children[1] = right;
+            new (&node->Entries.kName) Key(Entry);
+            node->children[1] = pNode;
         }
-        Key key;
-        Node *right;
+        Key Entry;
+        Node *pNode;
     };
     bool SetAtIfNotPresentImpl(const Key &key, const Value &value) {
         NoOpFunctor functor;
@@ -327,11 +327,11 @@ public:
     }
 private:
     template <class Functor> bool InsertEntryAtRoot(const Key &key, const Value &value, Functor &functor, InsertMode mode) {
-        if (!root) {
-            root = NewNode();
-            root->children[0] = 0;
+        if (!pRoot) {
+            pRoot = NewNode();
+            pRoot->children[0] = 0;
         }
-        return InsertEntry(root, key, value, functor, mode);
+        return InsertEntry(pRoot, key, value, functor, mode);
     }
 public:
     template <class Functor> bool InsertEntry(Node *&top, const Key &key, const Value &value, Functor &functor, InsertMode mode) {
@@ -342,31 +342,31 @@ public:
         bool inserted = BSTBTreePolicy_InsertEntry_BSFixedString_BSDismember_BoneMapEntry_PreviousValueInvokedDetect(this, node, splits, accum, key, value, detect, mode == KEEP_PRESENT);
         if (splits) {
             Node *parent = NewNode();
-            parent->count = 1;
+            parent->uiUsedEntries = 1;
             parent->children[0] = node;
             accum.MoveToNode(parent);
             top = parent;
         }
-        used += detect.added;
+        uiActiveEntry += detect.uiUniqueKey;
         return inserted;
     }
     Node *NewNode() {
-        Node *node = freeNodes;
+        Node *node = pAvailNodes;
         if (node)
-            freeNodes = node->children[0];
+            pAvailNodes = node->children[0];
         else {
             node = static_cast<Node *>(arena.Allocate(PageSize));
-            capacity += 6;
+            uiAllocatedSize += 6;
         }
         node->children[0] = 0;
-        node->count = 0;
+        node->uiUsedEntries = 0;
         return node;
     }
     Alloc arena;   // 0x00
-    unsigned used;   // 0x08
-    unsigned capacity;   // 0x0C
-    Node *root;   // 0x10
-    Node *freeNodes;   // 0x18
+    unsigned uiActiveEntry;   // 0x08
+    unsigned uiAllocatedSize;   // 0x0C
+    Node *pRoot;   // 0x10
+    Node *pAvailNodes;   // 0x18
 };
 template <class Key, class Value, class EntryType, class Alloc, unsigned PageSize, unsigned Flags> class BSTBTree
     : public BSTHashMapBase<BSTHashMapTraits<Key, Value, BSTBTreePolicy<Key, Value, EntryType, Alloc, PageSize, Flags> > > {
@@ -481,19 +481,19 @@ extern CopyType NiObjectNET_ms_eCopyType;
 class NiCloningProcess {
 public:
     // Q14: the scale is copied field by field so all five constructor copies stay inside the inline budget.
-    NiCloningProcess() : copyType(NiObjectNET_ms_eCopyType), appendCharacter(NiObjectNET_ms_cAppendCharacter) { scale.x = NiPoint3_UNIT_ALL.x; scale.y = NiPoint3_UNIT_ALL.y; scale.z = NiPoint3_UNIT_ALL.z; }
+    NiCloningProcess() : m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) { Scale.x = NiPoint3_UNIT_ALL.x; Scale.y = NiPoint3_UNIT_ALL.y; Scale.z = NiPoint3_UNIT_ALL.z; }
     static CopyType GetDefaultCopyType() { return NiObjectNET_ms_eCopyType; }
     static unsigned char GetDefaultAppendCharacter() { return NiObjectNET_ms_cAppendCharacter; }
     static const NiPoint3 &GetDefaultScale() { return NiPoint3_UNIT_ALL; }
-    void SetScale(float size) { scale.x = scale.y = scale.z = size; }
+    void SetScale(float size) { Scale.x = Scale.y = Scale.z = size; }
 
     uint64_t unk00;
     NiTCloneMap<NiObject *> cloneMap;   // 0x08
     uint64_t unk30;
     NiTCloneMap<bool> processMap;   // 0x38
-    CopyType copyType;   // 0x60
-    unsigned char appendCharacter;   // 0x64
-    NiPoint3 scale;   // 0x68
+    CopyType m_eCopyType;   // 0x60
+    unsigned char m_cAppendChar;   // 0x64
+    NiPoint3 Scale;   // 0x68
 };
 class BSCloningProcess : public NiCloningProcess {
 public:
@@ -536,13 +536,13 @@ extern BSFixedString BSDismembermentLimbExtraData_sTag, BSDismembermentExtraData
 class BSDismembermentLimbExtraData : public NiExtraData {
 public:
     enum GEOMETRY_TYPE { STUMP, LIMB, LIMB_CAP, STUMP_CAP, MEAT_CUFF };
-    BSDismembermentLimbExtraData(int limbIndex, GEOMETRY_TYPE geometry) : limb(limbIndex), type(geometry) {
+    BSDismembermentLimbExtraData(int limbIndex, GEOMETRY_TYPE geometry) : iValue(limbIndex), eGeometryType(geometry) {
         NiExtraData_SetName(this, &BSDismembermentLimbExtraData_sTag);
     }
     static const BSFixedString &Tag() { return BSDismembermentLimbExtraData_sTag; }
     virtual ~BSDismembermentLimbExtraData();
-    int limb;   // 0x18
-    GEOMETRY_TYPE type;   // 0x1C
+    int iValue;   // 0x18
+    GEOMETRY_TYPE eGeometryType;   // 0x1C
 };
 class NiProperty;
 // The flags word of a scene object; each class packs its own fields into it.
@@ -567,37 +567,37 @@ public:
         SetAlphaBlending(false);
         SetSrcBlendMode(ALPHA_SRCALPHA);
         SetDestBlendMode(ALPHA_INVSRCALPHA);
-        flags.SetBit(false, 0x200);
-        flags.SetField(TEST_ALWAYS, 0x1c00, 10);
-        testRef = 0;
+        m_uFlags.SetBit(false, 0x200);
+        m_uFlags.SetField(TEST_ALWAYS, 0x1c00, 10);
+        m_ucAlphaTestRef = 0;
     }
     virtual ~NiAlphaProperty();
-    void SetAlphaBlending(bool enable) { flags.SetBit(enable, 0x1); }
-    void SetSrcBlendMode(AlphaFunction mode) { flags.SetField(mode, 0x1e, 1); }
-    void SetDestBlendMode(AlphaFunction mode) { flags.SetField(mode, 0x1e0, 5); }
-    void SetAlphaTesting(bool enable) { flags.SetBit(enable, 0x200); }
-    void SetTestMode(TestFunction mode) { flags.SetField(mode, 0x1c00, 10); }
+    void SetAlphaBlending(bool enable) { m_uFlags.SetBit(enable, 0x1); }
+    void SetSrcBlendMode(AlphaFunction mode) { m_uFlags.SetField(mode, 0x1e, 1); }
+    void SetDestBlendMode(AlphaFunction mode) { m_uFlags.SetField(mode, 0x1e0, 5); }
+    void SetAlphaTesting(bool enable) { m_uFlags.SetBit(enable, 0x200); }
+    void SetTestMode(TestFunction mode) { m_uFlags.SetField(mode, 0x1c00, 10); }
 private:
-    NiTFlags<unsigned short, NiProperty> flags;   // 0x28
-    unsigned char testRef;   // 0x2A
+    NiTFlags<unsigned short, NiProperty> m_uFlags;   // 0x28
+    unsigned char m_ucAlphaTestRef;   // 0x2A
 };
 
 // One severed piece queued for the game thread.
 namespace BSDismember {
 struct SeveredLimbData {
     SeveredLimbData() {}
-    SeveredLimbData(const SeveredLimbData &other) : spGeometry(other.spGeometry), localTransform(other.localTransform),
-        worldTransform(other.worldTransform) {
-        _mm_store_ps(&cutPosition.x, _mm_load_ps(&other.cutPosition.x));
-        _mm_store_ps(&cutNormal.x, _mm_load_ps(&other.cutNormal.x));
-        meatCuff = other.meatCuff;
+    SeveredLimbData(const SeveredLimbData &other) : spLimb(other.spLimb), kSharedBoneXForm(other.kSharedBoneXForm),
+        kOriginOffset(other.kOriginOffset) {
+        _mm_store_ps(&f3CutPos.x, _mm_load_ps(&other.f3CutPos.x));
+        _mm_store_ps(&f3CutDir.x, _mm_load_ps(&other.f3CutDir.x));
+        bMeatCollar = other.bMeatCollar;
     }
-    NiPointer<BSSubIndexTriShape> spGeometry;   // 0x00
-    NiTransform localTransform;   // 0x10
-    NiTransform worldTransform;   // 0x50
-    AlignedPoint3 cutPosition;   // 0x90
-    AlignedPoint3 cutNormal;   // 0xA0
-    bool meatCuff;   // 0xB0
+    NiPointer<BSSubIndexTriShape> spLimb;   // 0x00
+    NiTransform kSharedBoneXForm;   // 0x10
+    NiTransform kOriginOffset;   // 0x50
+    AlignedPoint3 f3CutPos;   // 0x90
+    AlignedPoint3 f3CutDir;   // 0xA0
+    bool bMeatCollar;   // 0xB0
 };
 }
 using BSDismember::SeveredLimbData;
@@ -640,30 +640,30 @@ struct CutParameters {
     bool inverted;   // 0xD4
 };
 struct CutSettings {
-    NiMatrix3 rotation;   // 0x00
+    NiMatrix3 CreationData_ReferencePose_m_Rotate;   // 0x00
     uint64_t unk30[4];
-    void *material;   // 0x50
+    void *CreationData_spDismemberBone;   // 0x50
     uint64_t unk58[5];
-    uint32_t unk80;
-    float nearLimit;   // 0x84
-    float farLimit;   // 0x88
-    int limb;   // 0x8C
-    uint32_t unk90;
-    unsigned segment;   // 0x94
+    uint32_t CreationData_fCutOffset;
+    float CreationData_fCutRadius;   // 0x84
+    float CreationData_fTessellationFactor;   // 0x88
+    int CreationData_eLimb;   // 0x8C
+    uint32_t CreationData_eDismemberCause;
+    unsigned CreationData_uiSeg;   // 0x94
     uint8_t unk98[3];
-    bool flag9B;   // 0x9B
+    bool CreationData_bExplode;   // 0x9B
     uint8_t unk9C[2];
-    bool flag9E;   // 0x9E
+    bool CreationData_bNoBodyStump;   // 0x9E
 };
 struct CutVisitor {
-    CutParameters *cut;
-    bool *clipped;
-    const CutSettings *settings;
+    CutParameters *arHitData;
+    bool *abMeatCollar;
+    const CutSettings *arShaderData;
 };
 struct CutPlane {
     uint8_t unk0000[0x8440];
-    AlignedPoint3 origin;   // 0x8440
-    AlignedPoint3 normal;   // 0x8450
+    AlignedPoint3 RefPoseBinormal;   // 0x8440
+    AlignedPoint3 RefPoseTangent;   // 0x8450
 };
 struct BuildContext {
     AlignedPoint3 *center;
@@ -729,17 +729,17 @@ inline AlignedPoint3 Apply(const NiTransform &t, const AlignedPoint3 &v) {
 }
 // src: PC_PDB_2019 0x1402b4b90
 int BuildContext::operator()(DismemberCSData *task) const {
-    NiPointer<BSSubIndexTriShape> &source = task->geometry;
+    NiPointer<BSSubIndexTriShape> &source = task->pOriginalTri;
     {
       BSSubIndexTriShape *geometry = source;
-      Instance *skin = geometry->skin;
+      Instance *skin = geometry->spSkinInstance;
       if (geometry->parent) {
           // Compute the cut bounds before connecting the selected skin bones.
-          AlignedPoint3 cutPosition(task->cutPos);
-          AlignedPoint3 cutNormal(task->cutNormal);
+          AlignedPoint3 cutPosition(task->CutPos);
+          AlignedPoint3 cutNormal(task->CutNormal);
           if (*center == NiPoint3::ZERO) {
               NiMatrix3 inverse;
-              if (!NiMatrix3_Inverse_Workshop(&target->rotation, &inverse)) {
+              if (!NiMatrix3_Inverse_Workshop(&target->CreationData_ReferencePose_m_Rotate, &inverse)) {
                   Row(inverse.m_pEntry[0]) = _mm_setzero_ps();
                   Row(inverse.m_pEntry[1]) = _mm_setzero_ps();
                   Row(inverse.m_pEntry[2]) = _mm_setzero_ps();
@@ -750,18 +750,18 @@ int BuildContext::operator()(DismemberCSData *task) const {
               __m128 midpoint = DirectX::XMVectorAdd(minimum, DirectX::XMVectorMultiply(DirectX::XMVectorSubtract(maximum, minimum), xmm_3f0000003f0000003f0000003f000000));
               DirectX::XMStoreFloat3A(reinterpret_cast<DirectX::XMFLOAT3A *>(center), midpoint);
               DirectX::XMStoreFloat3A(reinterpret_cast<DirectX::XMFLOAT3A *>(extent), DirectX::XMVectorAbs(DirectX::XMVectorSubtract(minimum, maximum)));
-              *center = Apply(geometry->local, *center);
-              *center = Apply(task->worldTransform, *center);
+              *center = Apply(geometry->m_kLocal, *center);
+              *center = Apply(task->OriginOffset, *center);
           }
           for (unsigned bone = 0; bone < 256; bone++) {
-              if (!(task->boneMask[bone >> 5] & (1u << (bone & 31))) || bone >= skin->BoneA_iSize)
+              if (!(task->DismembermentComputeOutput_BoneUsage[bone >> 5] & (1u << (bone & 31))) || bone >= skin->BoneA_iSize)
                   continue;
               BoneReference reference;
               BSSkin_Instance_GetFlattenedBoneReference(skin, bone, &reference);
-              BoneNode *found = reference.root;
-              if (reference.index >= 0 && found) {
+              BoneNode *found = reference.spBaseObj;
+              if (reference.iBone >= 0 && found) {
                   bool created = false;
-                  found = BSFlattenedBoneTree_GetOrCreateBoneNode_int(found, reference.index, &created);
+                  found = BSFlattenedBoneTree_GetOrCreateBoneNode_int(found, reference.iBone, &created);
               }
               NiPointer<BoneNode> node(found);
               skin->BoneA_pBuffer[bone] = node;
@@ -770,15 +770,15 @@ int BuildContext::operator()(DismemberCSData *task) const {
           }
           // Build the skinned geometry used as the source for the detached pieces.
           NiPointer<BSSubIndexTriShape> mesh;
-          if (task->vertexCount > 0 && task->hitBone != 255) {
+          if (task->NewVertexBufferSize > 0 && task->hitBone != 255) {
               BSCloningProcess cloning(1.0f);
               cloning.SetScale(1.0f);
-              cloning.copyType = COPY_EXACT;
-              void *buffers = BSGraphics_Renderer_CreateTriShape_IndexBuffer(&BSGraphics_gRenderer, task->vertexBuffer, task->vertexDesc, task->limbIndexBuffer);
-              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->vertexBuffer);
-              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->limbIndexBuffer);
+              cloning.m_eCopyType = COPY_EXACT;
+              void *buffers = BSGraphics_Renderer_CreateTriShape_IndexBuffer(&BSGraphics_gRenderer, task->pNewVertexBuffer, task->NewVertexDesc, task->pNewStumpIndexBuffer);
+              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->pNewVertexBuffer);
+              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->pNewStumpIndexBuffer);
               void *memory = MemoryManager::Instance().Allocate(0x190, 16, true);
-              mesh = memory ? BSSubIndexTriShape_ctor_uint64(memory, buffers, task->vertexDesc, task->vertexCount, task->limbIndexCount / 3, 1) : 0;
+              mesh = memory ? BSSubIndexTriShape_ctor_uint64(memory, buffers, task->NewVertexDesc, task->NewVertexBufferSize, task->limbIndexCount / 3, 1) : 0;
               AlignedPoint3 lower(task->boundMin);
               AlignedPoint3 upper(task->boundMax);
               NiPoint3 bounds[2];
@@ -798,111 +798,111 @@ int BuildContext::operator()(DismemberCSData *task) const {
           }
           NiPointer<BSGeometrySegmentData> originalData(geometry->GetSegmentData());
           NiPointer<BSGeometrySegmentData> meshData(mesh ? mesh->GetSegmentData() : 0);
-          if (task->originalIndexCount && !target->flag9E) {
-              BSSubIndexTriShape_SetCustomIndexBuffer(source, task->originalIndexCount, task->originalIndexBuffer);
-              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->originalIndexBuffer);
+          if (task->NewBodyIndexBufferSize && !target->CreationData_bNoBodyStump) {
+              BSSubIndexTriShape_SetCustomIndexBuffer(source, task->NewBodyIndexBufferSize, task->pNewBodyIndexBuffer);
+              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->pNewBodyIndexBuffer);
           } else {
-              for (unsigned i = 0; i < BSGeometrySegmentData_GetSubSegmentCount(originalData, target->segment); ++i)
-                  BSGeometrySegmentData_DisableSegment(originalData, target->segment, i, false);
+              for (unsigned i = 0; i < BSGeometrySegmentData_GetSubSegmentCount(originalData, target->CreationData_uiSeg); ++i)
+                  BSGeometrySegmentData_DisableSegment(originalData, target->CreationData_uiSeg, i, false);
           }
           // Existing geometry can already carry a dismemberment attachment.
           void *existing = NiControllerManager_GetNiControllerManager(geometry);
-          if (!target->flag9E && task->limbIndexCount > 0 && mesh && !existing) {
+          if (!target->CreationData_bNoBodyStump && task->limbIndexCount > 0 && mesh && !existing) {
               BSCloningProcess cloning(1.0f);
               cloning.SetScale(1.0f);
-              cloning.copyType = COPY_EXACT;
+              cloning.m_eCopyType = COPY_EXACT;
               NiPointer<BSSubIndexTriShape> piece(static_cast<BSSubIndexTriShape *>(NiObject_Clone_NiCloningProcess(mesh, &cloning)));
-              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->limb, BSDismembermentLimbExtraData::LIMB);
+              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::LIMB);
               NiObjectNET_RemoveExtraData(piece, &BSDismembermentLimbExtraData::Tag());
               NiObjectNET_AddExtraData(piece, extra);
               BSDismembermentExtraData *attached = NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData(geometry);
-              BSDismembermentExtraData_AddObjectForBodyPart(attached, target->limb, piece);
+              BSDismembermentExtraData_AddObjectForBodyPart(attached, target->CreationData_eLimb, piece);
               BSShaderProperty *shader = piece->QShaderProperty();
               BSShaderProperty_SetFlag(shader, 25, true);
               BSShaderProperty_SetFlag(shader, 47, true);
               piece->SetSegmentData(meshData);
-              BSSubIndexTriShape_SetCustomIndexBuffer(piece, task->limbIndexCount, task->limbIndexBuffer);
-              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->limbIndexBuffer);
+              BSSubIndexTriShape_SetCustomIndexBuffer(piece, task->limbIndexCount, task->pNewStumpIndexBuffer);
+              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->pNewStumpIndexBuffer);
               BSSubIndexTriShape_AdjustSegmentData(piece, 0, 255, task->limbIndexCount / 3, true);
               CutParameters cut;
               cut.origin = cutPosition;
               cut.center = NiPoint3(*center);
               cut.normal = cutNormal;
-              cut.planeOrigin = NiPoint3(cutPlane->origin);
-              cut.planeNormal = NiPoint3(cutPlane->normal);
+              cut.planeOrigin = NiPoint3(cutPlane->RefPoseBinormal);
+              cut.planeNormal = NiPoint3(cutPlane->RefPoseTangent);
               cut.radius = (extent->z + extent->y) * 0.5f;
-              cut.nearLimit = target->nearLimit;
-              cut.material = target->material;
-              cut.farLimit = target->farLimit;
-              cut.localTransform = task->localTransform;
-              cut.worldTransform = task->worldTransform;
+              cut.nearLimit = target->CreationData_fCutRadius;
+              cut.material = target->CreationData_spDismemberBone;
+              cut.farLimit = target->CreationData_fTessellationFactor;
+              cut.localTransform = task->SharedXForm;
+              cut.worldTransform = task->OriginOffset;
               cut.inverted = false;
               ClipPiece(piece, cut, target, false);
               geometry->parent->AttachChild(piece, true);
           }
-          if (!target->flag9B && task->stumpIndexCount > 0 && !existing) {
+          if (!target->CreationData_bExplode && task->stumpIndexCount > 0 && !existing) {
               BSCloningProcess cloning(1.0f);
               cloning.SetScale(1.0f);
-              cloning.copyType = COPY_EXACT;
+              cloning.m_eCopyType = COPY_EXACT;
               NiPointer<BSSubIndexTriShape> remaining(static_cast<BSSubIndexTriShape *>(NiObject_Clone_NiCloningProcess(geometry, &cloning)));
               NiObjectNET_RemoveExtraData(remaining, &BSDismembermentExtraData_sTag);
               BSDismembermentExtraData *attached = NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData(geometry);
-              attached->limbObjects[target->limb].Add(remaining);
+              attached->limbObjects[target->CreationData_eLimb].Add(remaining);
               remaining->SetSegmentData(originalData);
-              BSSubIndexTriShape_SetCustomIndexBuffer(remaining, task->stumpIndexCount, task->stumpIndexBuffer);
-              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->stumpIndexBuffer);
-              BSSubIndexTriShape_AdjustSegmentData(remaining, target->segment, 255, task->stumpIndexCount / 3, true);
+              BSSubIndexTriShape_SetCustomIndexBuffer(remaining, task->stumpIndexCount, task->pNewLimbIndexBuffer);
+              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->pNewLimbIndexBuffer);
+              BSSubIndexTriShape_AdjustSegmentData(remaining, target->CreationData_uiSeg, 255, task->stumpIndexCount / 3, true);
               NameBuffer buffer;
               buffer.SPrintF("%s_%s", namePrefix, static_cast<const char *>(geometry->GetName()));
               NiObjectNET_SetName_2(remaining, BSFixedString(buffer));
-              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->limb, BSDismembermentLimbExtraData::STUMP);
+              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::STUMP);
               NiObjectNET_RemoveExtraData(remaining, &BSDismembermentLimbExtraData::Tag());
               NiObjectNET_AddExtraData(remaining, extra);
               SeveredLimbData record;
-              record.spGeometry = remaining;
-              record.cutPosition = cutPosition;
-              record.cutNormal = -cutNormal;
-              record.localTransform = task->localTransform;
-              record.worldTransform = task->worldTransform;
-              record.meatCuff = false;
+              record.spLimb = remaining;
+              record.f3CutPos = cutPosition;
+              record.f3CutDir = -cutNormal;
+              record.kSharedBoneXForm = task->SharedXForm;
+              record.kOriginOffset = task->OriginOffset;
+              record.bMeatCollar = false;
               output->BSTArray_Add_BSDismember(record);
           }
-          if (!target->flag9B && task->limbCapIndexCount > 0 && mesh && !existing) {
+          if (!target->CreationData_bExplode && task->limbCapIndexCount > 0 && mesh && !existing) {
               BSCloningProcess cloning(1.0f);
               cloning.SetScale(1.0f);
-              cloning.copyType = COPY_EXACT;
+              cloning.m_eCopyType = COPY_EXACT;
               NiPointer<BSSubIndexTriShape> piece(static_cast<BSSubIndexTriShape *>(NiObject_Clone_NiCloningProcess(mesh, &cloning)));
               BSShaderProperty *shader = piece->QShaderProperty();
               BSShaderProperty_SetFlag(shader, 25, true);
               BSShaderProperty_SetFlag(shader, 47, true);
-              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->limb, BSDismembermentLimbExtraData::LIMB_CAP);
+              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::LIMB_CAP);
               NiObjectNET_RemoveExtraData(piece, &BSDismembermentLimbExtraData::Tag());
               NiObjectNET_AddExtraData(piece, extra);
               BSDismembermentExtraData *attached = NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData(geometry);
-              BSDismembermentExtraData_AddObjectForBodyPart(attached, target->limb, piece);
+              BSDismembermentExtraData_AddObjectForBodyPart(attached, target->CreationData_eLimb, piece);
               piece->SetSegmentData(meshData);
-              BSSubIndexTriShape_SetCustomIndexBuffer(piece, task->limbCapIndexCount, task->limbCapIndexBuffer);
-              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->limbCapIndexBuffer);
+              BSSubIndexTriShape_SetCustomIndexBuffer(piece, task->limbCapIndexCount, task->pNewLimbStumpIndexBuffer);
+              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->pNewLimbStumpIndexBuffer);
               BSSubIndexTriShape_AdjustSegmentData(piece, 0, 255, task->limbCapIndexCount / 3, true);
               SeveredLimbData record;
-              record.spGeometry = piece;
-              record.cutPosition = cutPosition;
-              record.cutNormal = -cutNormal;
-              record.localTransform = task->localTransform;
-              record.worldTransform = task->worldTransform;
-              record.meatCuff = false;
+              record.spLimb = piece;
+              record.f3CutPos = cutPosition;
+              record.f3CutDir = -cutNormal;
+              record.kSharedBoneXForm = task->SharedXForm;
+              record.kOriginOffset = task->OriginOffset;
+              record.bMeatCollar = false;
               output->BSTArray_Add_BSDismember(record);
           }
-          if (!target->flag9E && task->stumpCapIndexCount > 0 && mesh && !existing) {
+          if (!target->CreationData_bNoBodyStump && task->stumpCapIndexCount > 0 && mesh && !existing) {
               BSCloningProcess cloning(1.0f);
               cloning.SetScale(1.0f);
-              cloning.copyType = COPY_EXACT;
+              cloning.m_eCopyType = COPY_EXACT;
               NiPointer<BSSubIndexTriShape> piece(static_cast<BSSubIndexTriShape *>(NiObject_Clone_NiCloningProcess(mesh, &cloning)));
               BSDismembermentExtraData *attached = NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData(geometry);
-              BSDismembermentExtraData_AddObjectForBodyPart(attached, target->limb, piece);
+              BSDismembermentExtraData_AddObjectForBodyPart(attached, target->CreationData_eLimb, piece);
               piece->SetSegmentData(meshData);
-              BSSubIndexTriShape_SetCustomIndexBuffer(piece, task->stumpCapIndexCount, task->stumpCapIndexBuffer);
-              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->stumpCapIndexBuffer);
+              BSSubIndexTriShape_SetCustomIndexBuffer(piece, task->stumpCapIndexCount, task->pNewBodyMeatCuffIndexBuffer);
+              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->pNewBodyMeatCuffIndexBuffer);
               BSSubIndexTriShape_AdjustSegmentData(piece, 0, 255, task->stumpCapIndexCount / 3, true);
               BSShaderProperty *shader = piece->QShaderProperty();
               BSShaderProperty_SetFlag(shader, 27, true);
@@ -916,34 +916,34 @@ int BuildContext::operator()(DismemberCSData *task) const {
               cut.origin = cutPosition;
               cut.center = NiPoint3(*center);
               cut.normal = cutNormal;
-              cut.planeOrigin = NiPoint3(cutPlane->origin);
-              cut.planeNormal = NiPoint3(cutPlane->normal);
+              cut.planeOrigin = NiPoint3(cutPlane->RefPoseBinormal);
+              cut.planeNormal = NiPoint3(cutPlane->RefPoseTangent);
               cut.radius = (extent->z + extent->y) * 0.5f;
-              cut.nearLimit = target->nearLimit;
-              cut.material = target->material;
-              cut.localTransform = task->localTransform;
-              cut.worldTransform = task->worldTransform;
+              cut.nearLimit = target->CreationData_fCutRadius;
+              cut.material = target->CreationData_spDismemberBone;
+              cut.localTransform = task->SharedXForm;
+              cut.worldTransform = task->OriginOffset;
               cut.inverted = false;
               ClipPiece(piece, cut, target, true);
               NameBuffer buffer;
               buffer.SPrintF("MeatCuff_%s", static_cast<const char *>(geometry->GetName()));
               NiObjectNET_SetName_2(piece, BSFixedString(buffer));
-              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->limb, BSDismembermentLimbExtraData::STUMP_CAP);
+              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::STUMP_CAP);
               NiObjectNET_RemoveExtraData(piece, &BSDismembermentLimbExtraData::Tag());
               NiObjectNET_AddExtraData(piece, extra);
               geometry->parent->AttachChild(piece, true);
           }
-          if (!target->flag9B && task->limbCuffIndexCount > 0 && mesh && !existing) {
+          if (!target->CreationData_bExplode && task->limbCuffIndexCount > 0 && mesh && !existing) {
               BSCloningProcess cloning(1.0f);
               cloning.SetScale(1.0f);
-              cloning.copyType = COPY_EXACT;
+              cloning.m_eCopyType = COPY_EXACT;
               NiPointer<BSSubIndexTriShape> reference(static_cast<BSSubIndexTriShape *>(NiObject_Clone_NiCloningProcess(mesh.operator->(), &cloning)));
               BSDismembermentExtraData *attached = NiObjectNET_GetOrCreateExtraDataType_BSDismembermentExtraData(geometry);
-              BSDismembermentExtraData_AddObjectForBodyPart(attached, target->limb, NiPointer_BSSubIndexTriShape_operator_cast_BSSubIndexTriShape(&reference));
+              BSDismembermentExtraData_AddObjectForBodyPart(attached, target->CreationData_eLimb, NiPointer_BSSubIndexTriShape_operator_cast_BSSubIndexTriShape(&reference));
               BSSubIndexTriShape *piece = reference.operator->();
               piece->SetSegmentData(NiPointer_BSGeometrySegmentData_operator_cast_BSGeometrySegmentData(&meshData));
-              BSSubIndexTriShape_SetCustomIndexBuffer(piece, task->limbCuffIndexCount, task->limbCuffIndexBuffer);
-              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->limbCuffIndexBuffer);
+              BSSubIndexTriShape_SetCustomIndexBuffer(piece, task->limbCuffIndexCount, task->pNewLimbMeatCuffIndexBuffer);
+              BSGraphics_Renderer_InvalidateBuffer(&BSGraphics_gRenderer, task->pNewLimbMeatCuffIndexBuffer);
               BSSubIndexTriShape_AdjustSegmentData(piece, 0, 255, task->limbCuffIndexCount / 3, true);
               BSShaderProperty *shader = piece->QShaderProperty();
               BSShaderProperty_SetFlag(shader, 27, true);
@@ -956,17 +956,17 @@ int BuildContext::operator()(DismemberCSData *task) const {
               BSStaticStringT_4096_ctor buffer;
               buffer.SPrintF("MeatCuff_%s", static_cast<const char *>(geometry->GetName()));
               NiObjectNET_SetName_2(piece, BSFixedString(buffer));
-              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->limb, BSDismembermentLimbExtraData::MEAT_CUFF);
+              BSDismembermentLimbExtraData *extra = new BSDismembermentLimbExtraData(target->CreationData_eLimb, BSDismembermentLimbExtraData::MEAT_CUFF);
               NiObjectNET_RemoveExtraData(piece, &BSDismembermentLimbExtraData::Tag());
               NiObjectNET_AddExtraData(piece, extra);
               {
               SeveredLimbData record;
-              NiPointer_BSSubIndexTriShape_operator_assign_BSDismember(&record.spGeometry, &reference);
-              record.cutPosition.NiPoint3A_operator_assign(cutPosition);
-              record.cutNormal.NiPoint3A_operator_assign(cutNormal.NiPoint3A_operator_sub());
-              record.localTransform = task->localTransform;
-              record.worldTransform = task->worldTransform;
-              record.meatCuff = true;
+              NiPointer_BSSubIndexTriShape_operator_assign_BSDismember(&record.spLimb, &reference);
+              record.f3CutPos.NiPoint3A_operator_assign(cutPosition);
+              record.f3CutDir.NiPoint3A_operator_assign(cutNormal.NiPoint3A_operator_sub());
+              record.kSharedBoneXForm = task->SharedXForm;
+              record.kOriginOffset = task->OriginOffset;
+              record.bMeatCollar = true;
               output->BSTArray_Add_BSDismember(record);
               }
               buffer.BSStaticStringT_4096_dtor();

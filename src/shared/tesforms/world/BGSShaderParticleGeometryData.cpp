@@ -33,14 +33,14 @@ extern "C" void BSFixedString_ctor(void *p);
 extern "C" void BGSShaderParticleGeometryData_InitializeData(void *p);
 extern "C" void *BGSShaderParticleGeometryData_vftable[];
 
-struct Base {
-  Base() {
+struct TESForm {
+  TESForm() {
     TESForm_ctor(this);
     vptr = BGSShaderParticleGeometryData_vftable;
   }
   void *vptr;
   uint8_t pad08[0x12];
-  uint8_t type;
+  uint8_t cFormType;
   uint8_t pad1b[5];
 };
 struct M20 {
@@ -59,18 +59,18 @@ struct M38 {
 };
 struct M48 {
   M48() { BSFixedString_ctor(this); }
-  uint8_t d[8];
+  uint8_t pData[8];
 };
 
-struct Obj : Base {
+struct Obj : TESForm {
   Obj();
-  Array a;
-  M38 c;
-  M48 d;
+  Array Data;
+  M38 rParticleTexture;
+  M48 MaterialName;
 };
 
 Obj::Obj() {
-  type = 0x3b;
+  cFormType = 0x3b;
   BGSShaderParticleGeometryData_InitializeData(this);
 }
 }   // namespace ns_BGSShaderParticleGeometryData_ctor
@@ -85,20 +85,20 @@ struct BSFixedString
 };
 struct BGSShaderParticleGeometryData;
 
-struct ParticlePropertyStorage
+struct BSTArrayHeapAllocator
 {
-    ParticleProperties* entries;
-    uint32_t capacity;
+    ParticleProperties* pBuffer;
+    uint32_t iAllocSize;
 };
 
-struct ParticlePropertyCount
+struct BSTArrayBase
 {
-    uint32_t count;
+    uint32_t iSize;
 };
 
-void BSTArrayHeapAllocator_Deallocate(ParticlePropertyStorage* storage);
-void BSTArrayBase_dtor(ParticlePropertyCount* count);
-void BSTArrayHeapAllocator_dtor(ParticlePropertyStorage* storage);
+void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* storage);
+void BSTArrayBase_dtor(BSTArrayBase* count);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* storage);
 void TESTexture_dtor(TESTexture* texture);
 void BSFixedString_dtor(BSFixedString* name);
 void TESForm_dtor(BGSShaderParticleGeometryData* form);
@@ -112,15 +112,15 @@ struct TESTexture
 
 struct ParticlePropertyArray
 {
-    ParticlePropertyStorage storage;
-    ParticlePropertyCount size;
+    BSTArrayHeapAllocator storage;
+    BSTArrayBase size;
 
     void Destroy()
     {
-        if (storage.entries)
+        if (storage.pBuffer)
         {
             BSTArrayHeapAllocator_Deallocate(&storage);
-            size.count = 0;
+            size.iSize = 0;
         }
         BSTArrayBase_dtor(&size);
         BSTArrayHeapAllocator_dtor(&storage);
@@ -131,14 +131,14 @@ class TESFileArray;
 struct BGSShaderParticleGeometryData
 {
     void* const* vtable;
-    TESFileArray* file;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadState;
-    uint8_t formType;
-    ParticlePropertyArray properties;
-    TESTexture texture;
-    BSFixedString textureName;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
+    ParticlePropertyArray Data;
+    TESTexture rParticleTexture;
+    BSFixedString MaterialName;
 
     void BGSShaderParticleGeometryData_dtor();
 };
@@ -146,9 +146,9 @@ struct BGSShaderParticleGeometryData
 void BGSShaderParticleGeometryData::BGSShaderParticleGeometryData_dtor()
 {
     vtable = BGSShaderParticleGeometryData_vftable;
-    BSFixedString_dtor(&textureName);
-    TESTexture_dtor(&texture);
-    properties.Destroy();
+    BSFixedString_dtor(&MaterialName);
+    TESTexture_dtor(&rParticleTexture);
+    Data.Destroy();
     return TESForm_dtor(this);
 }
 }   // namespace ns_BGSShaderParticleGeometryData_dtor
@@ -183,9 +183,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -300,7 +300,7 @@ public:
     BSFixedString& operator=(const char* string);
     const char* BSFixedString_QString() const;                            // the string (c_str)
 
-    const char* m_data;
+    const char* pData;
 };
 
 class TESTexture
@@ -330,14 +330,14 @@ public:
 };
 
 // src: symbol map (BSTArray<SETTING_VALUE>::SetSize)
-struct SettingArray
+struct BSTArray_SETTING_VALUE
 {
     bool BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize(uint32_t size);                            // SetSize
 
-    SETTING_VALUE* m_data;  // 00
-    uint32_t m_capacity;    // 08
+    SETTING_VALUE* pBuffer;  // 00
+    uint32_t iAllocSize;    // 08
     uint32_t pad0c;
-    uint32_t m_size;        // 10
+    uint32_t iSize;        // 10
 };
 
 // stand-in storage for a TESTexture temporary (constructor, LoadTextureChunk and destructor called explicitly)
@@ -348,7 +348,7 @@ struct TextureTemp
     void TESTexture_dtor();                                         // TESTexture::~TESTexture
 
     void* m_vtable;             // 00
-    BSFixedString m_name;       // 08
+    BSFixedString TextureName;       // 08
 };
 
 // src: RTTI (BGSShaderParticleGeometryData)
@@ -357,9 +357,9 @@ class BGSShaderParticleGeometryData : public TESForm
 public:
     virtual bool Load(TESFile* file);
 
-    SettingArray m_settings;    // 20 DATA
+    BSTArray_SETTING_VALUE Data;    // 20 DATA
     uint8_t pad38[0x48 - 0x38];
-    BSFixedString m_material;   // 48 MNAM
+    BSFixedString MaterialName;   // 48 MNAM
 };
 
 // src: symbol map (BGSShaderParticleGeometryData::Load)
@@ -375,9 +375,9 @@ bool BGSShaderParticleGeometryData::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -387,10 +387,10 @@ bool BGSShaderParticleGeometryData::Load(TESFile* apFile)
             LoadVMData(apFile);
             break;
         case CHUNK_DATA: {
-            const uint32_t count = apFile->m_chunkSize / sizeof(SETTING_VALUE);
-            if (m_settings.m_size < count)
-                m_settings.BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize(count);
-            apFile->GetChunkData(m_settings.m_data, count * sizeof(SETTING_VALUE));
+            const uint32_t count = apFile->m_actualChunkSize / sizeof(SETTING_VALUE);
+            if (Data.iSize < count)
+                Data.BSTArray_SETTING_VALUE_BSTArrayHeapAllocator_SetSize(count);
+            apFile->GetChunkData(Data.pBuffer, count * sizeof(SETTING_VALUE));
             break;
         }
         case CHUNK_ICON: {
@@ -401,9 +401,9 @@ bool BGSShaderParticleGeometryData::Load(TESFile* apFile)
             break;
         }
         case CHUNK_MNAM:
-            if (apFile->m_chunkSize) {
+            if (apFile->m_actualChunkSize) {
                 ScrapBuffer buffer;
-                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+                buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
                 char* name = buffer.m_data;
                 apFile->GetChunkData(name);
                 const size_t length = strlen(name);
@@ -411,7 +411,7 @@ bool BGSShaderParticleGeometryData::Load(TESFile* apFile)
                     for (size_t i = 0; i < length; ++i)
                         name[i] = name[i + 1];
                 }
-                m_material = name;
+                MaterialName = name;
                 buffer.MemoryManager_AutoScrapBuffer_dtor();
             }
             break;
@@ -434,14 +434,14 @@ bool BGSShaderParticleGeometryData::Load(TESFile* apFile)
             break;
         chunk = apFile->GetTESChunk();
     }
-    if (m_settings.m_data[7].u <= 0)
-        m_settings.m_data[7].u = 1;
-    if (m_settings.m_data[8].u <= 0)
-        m_settings.m_data[8].u = 1;
-    if (m_settings.m_data[10].u <= 0)
-        m_settings.m_data[10].u = 0x1000;
-    if (m_settings.m_data[11].f <= 1.0f)
-        m_settings.m_data[11].f = 1.0f;
+    if (Data.pBuffer[7].u <= 0)
+        Data.pBuffer[7].u = 1;
+    if (Data.pBuffer[8].u <= 0)
+        Data.pBuffer[8].u = 1;
+    if (Data.pBuffer[10].u <= 0)
+        Data.pBuffer[10].u = 0x1000;
+    if (Data.pBuffer[11].f <= 1.0f)
+        Data.pBuffer[11].f = 1.0f;
     return true;
 }
 }   // namespace ns_BGSShaderParticleGeometryData_Load
@@ -455,7 +455,7 @@ struct SettingValue {
 };
 
 // BSTArray<SETTING_VALUE, BSTArrayHeapAllocator> as laid out in the object.  src: PDB 1.10.155
-struct SettingArray {
+struct BSTArray_SETTING_VALUE {
     SettingValue* pBuffer;   // +0x00
     uint32_t iAllocSize;     // +0x08
     uint32_t reserved;       // +0x0C
@@ -465,11 +465,11 @@ struct SettingArray {
 struct BGSShaderParticleGeometryData {
     virtual void InitializeData(); // src: PC_PDB_2019 0x14038ebc0
     char placeholder[0x18];
-    SettingArray Data;       // +0x20
+    BSTArray_SETTING_VALUE Data;       // +0x20
 };
 
 // BSStringT<char, -1, DynamicMemoryManagementPol>.  src: PDB 1.10.155
-struct TempString {
+struct BSStringT_char_1 {
     char* pString;           // +0x00
     unsigned short sLen;     // +0x08
     unsigned short sMaxLen;  // +0x0A
@@ -487,7 +487,7 @@ extern "C" void MemoryManager_Deallocate(void* cbuffer, void* ptr, int zero);
 void BGSShaderParticleGeometryData::InitializeData()
 {
     uint32_t iSize = this->Data.iSize;
-    SettingArray* pData = &this->Data;
+    BSTArray_SETTING_VALUE* pData = &this->Data;
     std::atomic_signal_fence(std::memory_order_seq_cst);
 
     if (iSize == 12
@@ -513,7 +513,7 @@ void BGSShaderParticleGeometryData::InitializeData()
         }
         else
         {
-            TempString strtmp;
+            BSStringT_char_1 strtmp;
             strtmp.pString = nullptr;
             strtmp.sLen = 0;
             strtmp.sMaxLen = 0;
@@ -711,18 +711,18 @@ protected:
 
 public:
     BSParticleShaderProperty* pProperty;
-    uint16_t usType;
+    uint16_t uiEmitterType;
     uint16_t uiParticleCount;
     float fAlpha;
     float fGenerateRemainder;
     float fMaxParticleRatio;
     void* pTextureAnims;
-    ParticleData slots[78];
+    ParticleData InstanceDataA[78];
 };
 
 // src: PC_PDB_2019 0x14038fee0
 BSParticleShaderEmitter::BSParticleShaderEmitter(EMITTER_TYPE aeType)
-    : pProperty(0), usType(static_cast<uint16_t>(aeType)), uiParticleCount(0), fAlpha(1.0f), fGenerateRemainder(0.5f), fMaxParticleRatio(1.0f), pTextureAnims(0) {}
+    : pProperty(0), uiEmitterType(static_cast<uint16_t>(aeType)), uiParticleCount(0), fAlpha(1.0f), fGenerateRemainder(0.5f), fMaxParticleRatio(1.0f), pTextureAnims(0) {}
 }   // namespace ns_BSParticleShaderEmitter_ctor
 
 // @f4 0x14038ff60  bsshader/shaders/BSParticleShaderEmitter.h:323
@@ -1047,26 +1047,26 @@ void BSShaderData_dtor(BSShaderData* apThis)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1507,13 +1507,13 @@ ENUM_FORM_ID GetBGSShaderParticleGeometryDataFactoryFormID(const IFormFactory*)
 
 // @f4 0x1403908e0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSShaderParticleGeometryData_59 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormName(ConcreteFormFactory_BGSShaderParticleGeometryData_59* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormName
 
@@ -1529,13 +1529,13 @@ OBJECT_CATEGORY_TYPE GetBGSShaderParticleGeometryDataFactoryObjectCategory(const
 
 // @f4 0x140390900  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSShaderParticleGeometryData {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSShaderParticleGeometryData_59_88_7 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_GetObjectName_BGSShaderParticleGeometryData(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_GetObjectName_BGSShaderParticleGeometryData(ConcreteObjectFormFactory_BGSShaderParticleGeometryData_59_88_7* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSShaderParticleGeometryData
 
@@ -1588,12 +1588,12 @@ struct BGSShaderParticleGeometryData_QDataF_Table
     float BGSShaderParticleGeometryData_QDataF(uint32_t index) const;
 
     uint8_t              unk00[0x20];
-    BGSShaderParticleGeometryData_QDataF_Entry* entries; // 0x20
+    BGSShaderParticleGeometryData_QDataF_Entry* Data_pBuffer; // 0x20
 };
 
 float BGSShaderParticleGeometryData_QDataF_Table::BGSShaderParticleGeometryData_QDataF(uint32_t index) const
 {
-    return entries[index].value;
+    return Data_pBuffer[index].value;
 }
 
 // @f4 0x140390970  shared/tesforms/world/BGSShaderParticleGeometryData.h:82
@@ -1724,12 +1724,12 @@ struct BGSShaderParticleGeometryData_SetData_float_Table
     void BGSShaderParticleGeometryData_SetData_float(uint32_t index, float value);
 
     uint8_t              unk00[0x20];
-    BGSShaderParticleGeometryData_SetData_float_Entry* entries; // 0x20
+    BGSShaderParticleGeometryData_SetData_float_Entry* Data_pBuffer; // 0x20
 };
 
 void BGSShaderParticleGeometryData_SetData_float_Table::BGSShaderParticleGeometryData_SetData_float(uint32_t index, float value)
 {
-    entries[index].value = value;
+    Data_pBuffer[index].value = value;
 }
 
 // @f4 0x140390a80  bsshader/shaders/BSEffectShaderProperty.h:284

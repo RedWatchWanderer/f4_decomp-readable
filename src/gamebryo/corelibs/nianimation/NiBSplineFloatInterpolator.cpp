@@ -19,7 +19,7 @@ struct Arg1;
 struct NiBSplineFloatInterpolator
 {
 	char pad00[0x30];
-	unsigned int u30;
+	unsigned int m_fFloatValue;
 	unsigned int m_kFloatCPHandle;
     void CopyMembers(Arg1* apArg1);
 };
@@ -27,8 +27,8 @@ struct NiBSplineFloatInterpolator
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
+	unsigned int m_fFloatValue;
+	unsigned int m_kFloatCPHandle;
 };
 
 void NiBSplineInterpolator_CopyMembers();
@@ -36,9 +36,9 @@ void NiBSplineInterpolator_CopyMembers();
 void NiBSplineFloatInterpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBSplineInterpolator_CopyMembers();
-	pkDest->u30 = u30;
+	pkDest->m_fFloatValue = m_fFloatValue;
 	unsigned int u342 = m_kFloatCPHandle;
-	pkDest->u34 = u342;
+	pkDest->m_kFloatCPHandle = u342;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_CopyMembers
 
@@ -321,26 +321,26 @@ class Data_141c389e0 {
 public:
     virtual void Slot00();
     virtual void DeleteThis();
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 struct Interpolator_141c389e0 {
     char unk00[0x20];
-    Data_141c389e0* data;   // 20
+    Data_141c389e0* m_spData;   // 20
     char unk28[8];
-    float value;            // 30
-    unsigned int cache;     // 34
+    float m_fFloatValue;            // 30
+    unsigned int m_kFloatCPHandle;     // 34
 };
 
 // src: modding community (NiFloatInterpolator::SetPoseValue shape): stores the pose value and drops the key data. Name unknown.
 void NiBSplineFloatInterpolator_SetPoseValue(Interpolator_141c389e0* interpolator, float fPoseValue)
 {
-    interpolator->value = fPoseValue;
-    Data_141c389e0* data = interpolator->data;
+    interpolator->m_fFloatValue = fPoseValue;
+    Data_141c389e0* data = interpolator->m_spData;
     if (data) {
-        interpolator->cache = 0xffff;
-        interpolator->data = 0;
-        if (_InterlockedDecrement(&data->refCount) == 0) {
+        interpolator->m_kFloatCPHandle = 0xffff;
+        interpolator->m_spData = 0;
+        if (_InterlockedDecrement(&data->m_uiRefCount) == 0) {
             data->DeleteThis();
         }
     }
@@ -408,14 +408,14 @@ public:
     uint32_t NiBSplineFloatInterpolator_GetControlHandle(uint16_t channel) const;
 
     unsigned char unknown008[0x2C];
-    uint32_t handle;    // 034
+    uint32_t m_kFloatCPHandle;    // 034
 };
 
 uint32_t NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_GetControlHandle(uint16_t usChannel) const
 {
     if (usChannel != 0)
         return 0xFFFF;
-    return handle;
+    return m_kFloatCPHandle;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_GetControlHandle
 
@@ -434,13 +434,13 @@ public:
     void NiBSplineFloatInterpolator_SetControlHandle(uint32_t newHandle, uint16_t channel);
 
     unsigned char unknown008[0x2C];
-    uint32_t handle;    // 034
+    uint32_t m_kFloatCPHandle;    // 034
 };
 
 void NiBSplineFloatInterpolator::NiBSplineFloatInterpolator_SetControlHandle(uint32_t kControlHandle, uint16_t usChannel)
 {
     if (usChannel == 0)
-        handle = kControlHandle;
+        m_kFloatCPHandle = kControlHandle;
 }
 }   // namespace ns_NiBSplineFloatInterpolator_SetControlHandle
 

@@ -7,24 +7,24 @@
 struct BSNavmesh;
 struct __declspec(align(16)) Direction { float x, y, z, w; };
 struct TriangleHandle { BSNavmesh* mesh; unsigned short triangle; };
-struct PathPoint { TriangleHandle face; NiPoint3 position; };
+struct PathPoint { TriangleHandle face; NiPoint3 Location; };
 struct TriangleEdge {
     TriangleHandle face;
     int edgeIndex;
 };
 struct NavLocation : TriangleEdge {
-    NiPoint3 position;
+    NiPoint3 Location;
     NavLocation() {}
     NavLocation(const PathPoint& src) {
         face.mesh = src.face.mesh;
         face.triangle = src.face.triangle;
         edgeIndex = -1;
-        position.x = src.position.x;
-        position.y = src.position.y;
-        position.z = src.position.z;
+        Location.x = src.Location.x;
+        Location.y = src.Location.y;
+        Location.z = src.Location.z;
     }
 };
-struct NavSegment { const NavLocation& start; const NiPoint3& end; };
+struct NavSegment { const NavLocation& rStartLocation; const NiPoint3& rGoalLocation; };
 struct TraversalContext;
 typedef bool (*TraversalFilter)(const NavLocation&, const NavLocation&, int);
 extern bool TangentScalerEdgeTraversalFunctor(const NavLocation&, const NavLocation&, int);
@@ -35,7 +35,7 @@ void BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers(void*, flo
                    const Direction& arSecondUnitTangent, float afSecondMagnitude, float& arfOutFirstMagnitude, float& arfOutSecondMagnitude) {
     NavLocation startEdgeLoc(arFirstLocation), endEdgeLoc(arSecondLocation);
     NavLocation startEdgeEndLocation(arFirstLocation), endEdgeEndLocation(arSecondLocation), ignore;
-    NavSegment middleCast = {startEdgeEndLocation, endEdgeEndLocation.position};
+    NavSegment middleCast = {startEdgeEndLocation, endEdgeEndLocation.Location};
     arfOutFirstMagnitude = afMaxScale * afFirstMagnitude;
     arfOutSecondMagnitude = afMaxScale * afSecondMagnitude;
     for (unsigned uiretryCount = 0; uiretryCount < 3; ++uiretryCount) {
@@ -45,13 +45,13 @@ void BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers(void*, flo
             goal.x *= span;
             goal.y *= span;
             goal.z *= span;
-            goal.x += startEdgeLoc.position.x;
-            goal.y += startEdgeLoc.position.y;
-            goal.z += startEdgeLoc.position.z;
+            goal.x += startEdgeLoc.Location.x;
+            goal.y += startEdgeLoc.Location.y;
+            goal.z += startEdgeLoc.Location.z;
             NavSegment ray = {startEdgeLoc, goal};
             if (!BSNavmeshRaycast_Cast_bool(ray, arMatchingEdgeFunctor, TangentScalerEdgeTraversalFunctor, startEdgeEndLocation)) {
-                float dx = startEdgeEndLocation.position.x - arFirstLocation.position.x;
-                float dy = startEdgeEndLocation.position.y - arFirstLocation.position.y;
+                float dx = startEdgeEndLocation.Location.x - arFirstLocation.Location.x;
+                float dy = startEdgeEndLocation.Location.y - arFirstLocation.Location.y;
                 float limit = sqrtf(dx * dx + dy * dy) * 3.0f;
                 arfOutFirstMagnitude = arfOutFirstMagnitude < limit ? arfOutFirstMagnitude : limit;
             }
@@ -62,13 +62,13 @@ void BSPathing_CheckTangents_FindMatchingEdgeFunctorKeepSmartPointers(void*, flo
             goal.x *= span;
             goal.y *= span;
             goal.z *= span;
-            goal.x += endEdgeLoc.position.x;
-            goal.y += endEdgeLoc.position.y;
-            goal.z += endEdgeLoc.position.z;
+            goal.x += endEdgeLoc.Location.x;
+            goal.y += endEdgeLoc.Location.y;
+            goal.z += endEdgeLoc.Location.z;
             NavSegment ray = {endEdgeLoc, goal};
             if (!BSNavmeshRaycast_Cast_bool(ray, arMatchingEdgeFunctor, TangentScalerEdgeTraversalFunctor, endEdgeEndLocation)) {
-                float dx = endEdgeEndLocation.position.x - arSecondLocation.position.x;
-                float dy = endEdgeEndLocation.position.y - arSecondLocation.position.y;
+                float dx = endEdgeEndLocation.Location.x - arSecondLocation.Location.x;
+                float dy = endEdgeEndLocation.Location.y - arSecondLocation.Location.y;
                 float limit = sqrtf(dx * dx + dy * dy) * 3.0f;
                 arfOutSecondMagnitude = arfOutSecondMagnitude < limit ? arfOutSecondMagnitude : limit;
             }

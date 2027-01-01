@@ -36,8 +36,8 @@ struct Mid : public Base {
 };
 
 struct LocalOp : public Mid {
-    Arr a1;
-    Arr a2;
+    Arr m_localPNs;
+    Arr m_localUnpackedPNs;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
@@ -64,9 +64,9 @@ public:
 
 // A heap block of items; the top bit of capacity marks storage that must not be freed.
 struct HeapArray {
-    void* items;            // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0c
+    void* m_data;            // 0x00
+    uint32_t m_size;          // 0x08
+    uint32_t m_capacityAndFlags;      // 0x0c
 };
 
 struct hclObjectSpaceMeshMeshDeformPNOperator {
@@ -87,12 +87,12 @@ static inline hkMemoryAllocator* Allocator()
 
 static inline void Release(HeapArray* array, uint32_t stride)
 {
-    uint32_t capacity = array->capacity;
-    array->size = 0;
+    uint32_t capacity = array->m_capacityAndFlags;
+    array->m_size = 0;
     if ((int)capacity >= 0)
-        Allocator()->bufFree(array->items, (capacity & 0x3fffffff) * stride);
-    array->items = 0;
-    array->capacity = 0x80000000;
+        Allocator()->bufFree(array->m_data, (capacity & 0x3fffffff) * stride);
+    array->m_data = 0;
+    array->m_capacityAndFlags = 0x80000000;
 }
 
 void hclObjectSpaceMeshMeshDeformPNOperator_dtor(hclObjectSpaceMeshMeshDeformPNOperator* self)
@@ -134,19 +134,19 @@ public:
     void getBufferUsage(void* context);
 
     uint8_t  unk00[0x20];
-    uint32_t inputBuffer;  // 0x20
-    uint32_t outputBuffer; // 0x24
+    uint32_t m_inputBufferIdx;  // 0x20
+    uint32_t m_outputBufferIdx; // 0x24
     uint8_t  unk28[0x28];
-    uint8_t  deformer[0x10]; // 0x50
+    uint8_t  m_objectSpaceDeformer_m_fourBlendEntries[0x10]; // 0x50
 };
 
 // Virtual slot 7: prepares the input buffer, then runs both deform passes into the output buffer.
 void hclObjectSpaceMeshMeshDeformPNOperator::getBufferUsage(void* tracker)
 {
-    hclBufferUsageTracker_flagTrianglesRead(tracker, inputBuffer);
-    hclBufferUsageTracker_flagAllVerticesRead(tracker, inputBuffer, hclBufferUsage::COMPONENT_POSITION);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, tracker, outputBuffer, hclBufferUsage::COMPONENT_POSITION);
-    hclObjectSpaceDeformer_flagVerticesWritten(deformer, tracker, outputBuffer, hclBufferUsage::COMPONENT_NORMAL);
+    hclBufferUsageTracker_flagTrianglesRead(tracker, m_inputBufferIdx);
+    hclBufferUsageTracker_flagAllVerticesRead(tracker, m_inputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+    hclObjectSpaceDeformer_flagVerticesWritten(m_objectSpaceDeformer_m_fourBlendEntries, tracker, m_outputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+    hclObjectSpaceDeformer_flagVerticesWritten(m_objectSpaceDeformer_m_fourBlendEntries, tracker, m_outputBufferIdx, hclBufferUsage::COMPONENT_NORMAL);
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformPNOperator_getBufferUsage
 

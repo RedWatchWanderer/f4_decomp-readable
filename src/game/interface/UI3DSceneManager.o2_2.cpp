@@ -61,32 +61,32 @@ public:
     void PushLightScheme(INTERFACE_LIGHT_SCHEME aeScheme);
 
     unsigned char m_reserved0[8];           // 0x00
-    BSCullingProcess* pCullingProcess;      // 0x08
+    BSCullingProcess* p3dInterfaceCullingProcess;      // 0x08
     unsigned char m_reserved1[0x28 - 0x10]; // 0x10
-    ShadowSceneNode* pShadowScene;          // 0x28
-    MenuLight* Lights[8];                   // 0x30
-    MenuLight** ppCurrentLights;            // 0x70
+    ShadowSceneNode* pShadowNode;          // 0x28
+    MenuLight* pSchemeParentNodesA[8];                   // 0x30
+    MenuLight** LightingSchemes_pBuffer;            // 0x70
     unsigned char m_reserved2[0x88 - 0x78]; // 0x78
-    unsigned int CurrentScheme;             // 0x88
-    LightSchemeArray SchemeStack;           // 0x90
+    unsigned int eLightScheme;             // 0x88
+    LightSchemeArray LightSchemeStackA;           // 0x90
 };
 
 void UI3DSceneManager::PushLightScheme(INTERFACE_LIGHT_SCHEME aeScheme)
 {
-    if (CurrentScheme != 0)
+    if (eLightScheme != 0)
     {
-        MenuLight* pcurrent = ppCurrentLights[CurrentScheme];
+        MenuLight* pcurrent = LightingSchemes_pBuffer[eLightScheme];
         if (pcurrent)
             pcurrent->ClearLights();
     }
 
-    pShadowScene->ProcessQueuedLights(pCullingProcess);
+    pShadowNode->ProcessQueuedLights(p3dInterfaceCullingProcess);
 
-    MenuLight* plight = Lights[aeScheme];
+    MenuLight* plight = pSchemeParentNodesA[aeScheme];
     plight->m_color[0] = NiPoint3_ZERO;
     plight->m_color[1] = NiPoint3_ZERO_y;
     plight->m_color[2] = NiPoint3_ZERO_z;
 
-    SchemeStack.push(aeScheme);
-    CurrentScheme = aeScheme;
+    LightSchemeStackA.push(aeScheme);
+    eLightScheme = aeScheme;
 }

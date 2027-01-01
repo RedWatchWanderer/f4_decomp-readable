@@ -47,17 +47,17 @@ protected:
     bool TestNxE2();
 
     unsigned char m_initialState[0x40];
-    NiPoint3 m_kPosition;           // 0x40
-    NiPoint3 m_kVelocity;           // 0x4c
-    NiPoint3 m_kCross;              // 0x58
-    float m_fCrossLengthSquared;    // 0x64
+    NiPoint3 m_kD;           // 0x40
+    NiPoint3 m_kW;           // 0x4c
+    NiPoint3 m_kNxM;              // 0x58
+    float m_fNxMdNxM;    // 0x64
     unsigned char m_firstState[0x90];
-    NiPoint3 m_kNormal;             // 0xf8
+    NiPoint3 m_kN;             // 0xf8
     unsigned char m_secondState[0x34];
-    float m_fPlaneDistance;         // 0x138
-    float m_fPlaneSpeed;            // 0x13c
+    float m_fNdD;         // 0x138
+    float m_fNdW;            // 0x13c
     unsigned char m_thirdState[0x54];
-    NiPoint3 m_kAxis;               // 0x194
+    NiPoint3 m_kM;               // 0x194
     unsigned char m_axisState[0xac];
     float m_fTime;                  // 0x24c
 };
@@ -82,15 +82,15 @@ bool NiTriIntersect::Test(float fTime)
         return false;
 
     NiPoint3 kCross;
-    kCross.x = m_kNormal.y * m_kAxis.z - m_kNormal.z * m_kAxis.y;
-    kCross.y = m_kAxis.x * m_kNormal.z - m_kNormal.x * m_kAxis.z;
-    kCross.z = m_kNormal.x * m_kAxis.y - m_kAxis.x * m_kNormal.y;
-    m_kCross = kCross;
+    kCross.x = m_kN.y * m_kM.z - m_kN.z * m_kM.y;
+    kCross.y = m_kM.x * m_kN.z - m_kN.x * m_kM.z;
+    kCross.z = m_kN.x * m_kM.y - m_kM.x * m_kN.y;
+    m_kNxM = kCross;
     float fLengthSquared = kCross.x * kCross.x;
     fLengthSquared += kCross.y * kCross.y;
     fLengthSquared += kCross.z * kCross.z;
-    m_fCrossLengthSquared = fLengthSquared;
-    if (m_fCrossLengthSquared > NiTriIntersect_ms_fEpsilon) {
+    m_fNxMdNxM = fLengthSquared;
+    if (m_fNxMdNxM > NiTriIntersect_ms_fEpsilon) {
         if (!TestE0xF0())
             return false;
         if (!TestE0xF1())
@@ -111,12 +111,12 @@ bool NiTriIntersect::Test(float fTime)
             return false;
     } else {
         // The triangles' planes are parallel: move to the time the planes meet, if they do.
-        if (fabsf(m_fPlaneSpeed) > NiTriIntersect_ms_fEpsilon) {
-            float t = -(m_fPlaneDistance / m_fPlaneSpeed);
-            m_kPosition += t * m_kVelocity;
-            m_kVelocity.x = NiPoint3_ZERO.x;
-            m_kVelocity.y = NiPoint3_ZERO.y;
-            m_kVelocity.z = NiPoint3_ZERO.z;
+        if (fabsf(m_fNdW) > NiTriIntersect_ms_fEpsilon) {
+            float t = -(m_fNdD / m_fNdW);
+            m_kD += t * m_kW;
+            m_kW.x = NiPoint3_ZERO.x;
+            m_kW.y = NiPoint3_ZERO.y;
+            m_kW.z = NiPoint3_ZERO.z;
         }
         if (!TestMxF0())
             return false;
@@ -782,31 +782,31 @@ bool NiTriIntersect::TestE1xF1()
 // @f4 0x141bf56e0  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:555
 struct Cls {
     uint8_t unk00[0xa4];
-    float f0a4;
-    float f0a8;
-    float f0ac;
+    float m_fE1xF0dD;
+    float m_fE1xF1dD;
+    float m_fE1xF2dD;
     uint8_t unk0b0[0x18];
-    float f0c8;
-    float f0cc;
-    float f0d0;
+    float m_fE1xF0dW;
+    float m_fE1xF1dW;
+    float m_fE1xF2dW;
     uint8_t unk0d4[0x60];
-    float f134;
+    float m_fNdF2;
     uint8_t unk138[0x94];
-    float f1cc;
+    float m_fMdE1;
     uint8_t unk1d0[0x7c];
-    float f24c;
+    float m_fTime;
 };
 
 extern "C" bool NiTriIntersect_TestE1xF2(Cls* self)
 {
-    float xmm2 = self->f0a8;
-    float xmm0 = self->f0cc;
-    float fPMax = self->f134;
+    float xmm2 = self->m_fE1xF1dD;
+    float xmm0 = self->m_fE1xF1dW;
+    float fPMax = self->m_fNdF2;
     float xmm1 = 0.0f;
-    xmm2 = xmm2 - self->f0a4;
-    xmm0 = xmm0 - self->f0c8;
-    self->f0ac = xmm2;
-    self->f0d0 = xmm0;
+    xmm2 = xmm2 - self->m_fE1xF0dD;
+    xmm0 = xmm0 - self->m_fE1xF0dW;
+    self->m_fE1xF2dD = xmm2;
+    self->m_fE1xF2dW = xmm0;
     float fPMin;
     if (fPMax >= xmm1) {
         fPMin = xmm1;
@@ -814,7 +814,7 @@ extern "C" bool NiTriIntersect_TestE1xF2(Cls* self)
         fPMin = fPMax;
         fPMax = xmm1;
     }
-    xmm1 = xmm2 - self->f1cc;
+    xmm1 = xmm2 - self->m_fMdE1;
     float fQMin;
     if (xmm1 >= xmm2) {
         fQMin = xmm2;
@@ -823,7 +823,7 @@ extern "C" bool NiTriIntersect_TestE1xF2(Cls* self)
         xmm1 = xmm2;
     }
     if (fQMin > fPMax) {
-        xmm0 = xmm0 * self->f24c;
+        xmm0 = xmm0 * self->m_fTime;
         xmm0 = xmm0 + fQMin;
         if (xmm0 > fPMax) {
             return false;
@@ -832,7 +832,7 @@ extern "C" bool NiTriIntersect_TestE1xF2(Cls* self)
         if (xmm1 >= fPMin) {
             return true;
         }
-        xmm0 = xmm0 * self->f24c;
+        xmm0 = xmm0 * self->m_fTime;
         xmm0 = xmm0 + xmm1;
         if (xmm0 < fPMin) {
             return false;
@@ -847,11 +847,11 @@ struct MotionState
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_rkV0;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_rkV1;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -863,20 +863,20 @@ struct MotionState
     uint64_t unk80;
     uint64_t unk88;
     uint64_t unk90;
-    float unk98;
-    uint32_t unk9c;
-    uint32_t unka0;
-    float unkA4;
+    float m_fE0xF0dD;
+    uint32_t m_fE0xF1dD;
+    uint32_t m_fE0xF2dD;
+    float m_fE1xF0dD;
     uint64_t unka8;
-    float unkB0;
-    uint32_t unkb4;
-    uint32_t unkb8;
-    float unkBC;
+    float m_fE2xF0dD;
+    uint32_t m_fE2xF1dD;
+    uint32_t m_fE2xF2dD;
+    float m_fE0xF0dW;
     uint64_t unkc0;
-    float unkC8;
-    uint32_t unkcc;
-    uint32_t unkd0;
-    float unkD4;
+    float m_fE1xF0dW;
+    uint32_t m_fE1xF1dW;
+    uint32_t m_fE1xF2dW;
+    float m_fE2xF0dW;
     uint64_t unkd8;
     uint64_t unke0;
     uint64_t unke8;
@@ -887,8 +887,8 @@ struct MotionState
     uint64_t unk110;
     uint64_t unk118;
     uint64_t unk120;
-    uint32_t unk128;
-    float unk12C;
+    uint32_t m_fNdN;
+    float m_fNdF0;
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
@@ -908,10 +908,10 @@ struct MotionState
     uint64_t unk1b0;
     uint64_t unk1b8;
     uint64_t unk1c0;
-    float unk1C8;
-    float unk1CC;
-    float unk1D0;
-    uint32_t unk1d4;
+    float m_fMdE0;
+    float m_fMdE1;
+    float m_fMdE2;
+    uint32_t m_fMdD;
     uint64_t unk1d8;
     uint64_t unk1e0;
     uint64_t unk1e8;
@@ -927,19 +927,19 @@ struct MotionState
     uint64_t unk238;
     uint64_t unk240;
     uint32_t unk248;
-    float unk24C;
+    float m_fTime;
 };
 
 bool NiTriIntersect_TestE2xF0(MotionState* object)
 {
-    float v0 = object->unkA4 - object->unk98;
-    float v1 = object->unkC8 - object->unkBC;
-    float v2 = object->unk1CC - object->unk1C8;
-    float limit = object->unk12C;
+    float v0 = object->m_fE1xF0dD - object->m_fE0xF0dD;
+    float v1 = object->m_fE1xF0dW - object->m_fE0xF0dW;
+    float v2 = object->m_fMdE1 - object->m_fMdE0;
+    float limit = object->m_fNdF0;
 
-    object->unkB0 = v0;
-    object->unkD4 = v1;
-    object->unk1D0 = v2;
+    object->m_fE2xF0dD = v0;
+    object->m_fE2xF0dW = v1;
+    object->m_fMdE2 = v2;
 
     float upper = limit;
     float fPMin;
@@ -961,10 +961,10 @@ bool NiTriIntersect_TestE2xF0(MotionState* object)
     }
 
     if (fQMin > upper) {
-        if (v1 * object->unk24C + fQMin > upper)
+        if (v1 * object->m_fTime + fQMin > upper)
             return false;
     } else if (mx < fPMin) {
-        if (v1 * object->unk24C + mx < fPMin)
+        if (v1 * object->m_fTime + mx < fPMin)
             return false;
     }
     return true;
@@ -1705,81 +1705,81 @@ bool NiTriIntersect::FindE1xF2()
 
 // @f4 0x141bf9680  gamebryo/corelibs/nicollision/NiTriIntersect.cpp:1229
 namespace ns_NiTriIntersect_PEdgeQEdgeIntersect {
-struct ContactVector {
+struct NiPoint3 {
     float x, y, z;
 
-    ContactVector() {}
-    ContactVector(float xx, float yy, float zz) : x(xx), y(yy), z(zz) {}
-    ContactVector &operator=(const ContactVector &b) {
+    NiPoint3() {}
+    NiPoint3(float xx, float yy, float zz) : x(xx), y(yy), z(zz) {}
+    NiPoint3 &operator=(const NiPoint3 &b) {
         x = b.x;
         y = b.y;
         z = b.z;
         return *this;
     }
-    ContactVector operator+(const ContactVector &b) const {
-        ContactVector v;
+    NiPoint3 operator+(const NiPoint3 &b) const {
+        NiPoint3 v;
         v.x = x + b.x;
         v.y = y + b.y;
         v.z = z + b.z;
         return v;
     }
-    ContactVector operator-(const ContactVector &b) const {
-        return ContactVector(x - b.x, y - b.y, z - b.z);
+    NiPoint3 operator-(const NiPoint3 &b) const {
+        return NiPoint3(x - b.x, y - b.y, z - b.z);
     }
-    ContactVector operator*(float s) const {
-        ContactVector v;
+    NiPoint3 operator*(float s) const {
+        NiPoint3 v;
         v.x = x * s;
         v.y = y * s;
         v.z = z * s;
         return v;
     }
-    float dot(const ContactVector &b) const { return x * b.x + y * b.y + z * b.z; }
+    float dot(const NiPoint3 &b) const { return x * b.x + y * b.y + z * b.z; }
 };
 
-struct TriangleContactQuery {
-    const ContactVector *firstVertices[3], *firstVelocity, *secondVertices[3], *secondVelocity;
-    ContactVector displacement, relativeVelocity, motionAxis;
-    float motionProjection;
-    ContactVector edgeAxes[4];
+struct NiTriIntersect {
+    const NiPoint3 *m_apkP[3], *m_rkV0, *m_apkQ[3], *m_rkV1;
+    NiPoint3 m_kD, m_kW, m_kNxM;
+    float m_fNxMdNxM;
+    NiPoint3 edgeAxes[4];
     float axisProjections[6][3];
-    ContactVector firstEdge, secondEdge, normal, sideAxes[3];
-    float normalSquared, faceProjections[20];
-    ContactVector otherEdges[2], separatingAxis, otherSideAxes[3];
-    float otherNormalSquared, edgeProjection[2], otherFaceProjections[18];
-    int contactSide;
+    NiPoint3 firstEdge, secondEdge, m_kN, sideAxes[3];
+    float m_fNdN, faceProjections[20];
+    NiPoint3 otherEdges[2], m_kM, otherSideAxes[3];
+    float m_fMdM, edgeProjection[2], otherFaceProjections[18];
+    int m_uiAxis;
     float intervals[6];
     int vertexIndices[6];
-    float duration, time;
-    ContactVector point;
+    float m_fTime, m_fIntrTime;
+    NiPoint3 m_kIntrPt;
 };
 
 extern float NiTriIntersect_ms_fEpsilon;
 
 // src: reasoned from the swept triangle edge-contact calculation
-void FindSweptEdgeContact(TriangleContactQuery* q, const ContactVector& rkP0, const ContactVector& rkP1,
-                          const ContactVector& rkQ0, const ContactVector& rkQ1)
+void FindSweptEdgeContact(NiTriIntersect* q, const NiPoint3& rkP0, const NiPoint3& rkP1,
+                          const NiPoint3& rkQ0, const NiPoint3& rkQ1)
 {
-    ContactVector diffp = rkP1 - rkP0;
-    ContactVector delta = q->relativeVelocity * q->time;
-    ContactVector diff0 = (rkQ0 + delta) - rkP0;
-    float fDot = q->separatingAxis.dot(diffp);
+    NiPoint3 diffp = rkP1 - rkP0;
+    NiPoint3 delta = q->m_kW * q->m_fIntrTime;
+    NiPoint3 diff0 = (rkQ0 + delta) - rkP0;
+    float fDot = q->m_kM.dot(diffp);
     if (fabsf(fDot) > NiTriIntersect_ms_fEpsilon) {
-        float t = q->separatingAxis.dot(diff0) / fDot;
-        q->point = (rkP0 + *q->firstVelocity * q->time) + diffp * t;
+        float t = q->m_kM.dot(diff0) / fDot;
+        q->m_kIntrPt = (rkP0 + *q->m_rkV0 * q->m_fIntrTime) + diffp * t;
     } else {
-        ContactVector diff1 = (rkQ1 + delta) - rkP1;
+        NiPoint3 diff1 = (rkQ1 + delta) - rkP1;
         float fDot0 = diffp.dot(diff0);
         float fDot1 = diffp.dot(diff1);
         if (fDot0 <= fDot1) {
             if (fDot0 >= 0.0f)
-                q->point = rkQ0 + *q->secondVelocity * q->time;
+                q->m_kIntrPt = rkQ0 + *q->m_rkV1 * q->m_fIntrTime;
             else
-                q->point = rkP0 + *q->firstVelocity * q->time;
+                q->m_kIntrPt = rkP0 + *q->m_rkV0 * q->m_fIntrTime;
         } else {
             if (fDot1 >= 0.0f)
-                q->point = rkQ1 + *q->secondVelocity * q->time;
+                q->m_kIntrPt = rkQ1 + *q->m_rkV1 * q->m_fIntrTime;
             else
-                q->point = rkP0 + *q->firstVelocity * q->time;
+                q->m_kIntrPt = rkP0 + *q->m_rkV0 * q->m_fIntrTime;
         }
     }
 }
@@ -1826,11 +1826,11 @@ struct NiPoint3 {
 };
 
 struct NiTriIntersect {
-    const NiPoint3 *firstVertices[3];
+    const NiPoint3 *m_apkP[3];
     const NiPoint3 *m_rkV0;
-    const NiPoint3 *secondVertices[3];
+    const NiPoint3 *m_apkQ[3];
     const NiPoint3 *m_rkV1;
-    NiPoint3 displacement, relativeVelocity;
+    NiPoint3 m_kD, m_kW;
     unsigned char axes[0xa0];
     NiPoint3 m_kM;
     unsigned char projections[0x28];
@@ -1848,7 +1848,7 @@ struct NiTriIntersect {
 extern float NiTriIntersect_ms_fEpsilon;
 
 void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &rkP0, const NiPoint3 &rkP1) {
-    NiPoint3 delta = *secondVertices[0] + relativeVelocity * m_fIntrTime;
+    NiPoint3 delta = *m_apkQ[0] + m_kW * m_fIntrTime;
     NiPoint3 diff0 = rkP0 - delta;
     float u = -normal.dot(secondEdge.cross(diff0));
     if (u >= 0.0f) {
@@ -1870,14 +1870,14 @@ void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &rkP0, const NiPoint3 &r
     if (edgeProjection[0] > NiTriIntersect_ms_fEpsilon) {
         float p = diff0.dot(m_kM);
         if (p >= 0.0f && p <= edgeProjection[0]) {
-            m_kIntrPt = *secondVertices[0] + *m_rkV1 * m_fIntrTime +
+            m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        firstEdge * (p / edgeProjection[0]);
             return;
         }
     } else if (edgeProjection[0] < -NiTriIntersect_ms_fEpsilon) {
         float p = diff0.dot(m_kM);
         if (edgeProjection[0] <= p && p <= 0.0f) {
-            m_kIntrPt = *secondVertices[0] + *m_rkV1 * m_fIntrTime +
+            m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        firstEdge * (p / edgeProjection[0]);
             return;
         }
@@ -1885,19 +1885,19 @@ void NiTriIntersect::PEdgeQFaceIntersect(const NiPoint3 &rkP0, const NiPoint3 &r
     if (edgeProjection[1] > NiTriIntersect_ms_fEpsilon) {
         float p = diff0.dot(m_kM);
         if (p >= 0.0f && p <= edgeProjection[1]) {
-            m_kIntrPt = *secondVertices[0] + *m_rkV1 * m_fIntrTime +
+            m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        secondEdge * (p / edgeProjection[1]);
             return;
         }
     } else if (edgeProjection[1] < -NiTriIntersect_ms_fEpsilon) {
         float p = diff0.dot(m_kM);
         if (edgeProjection[1] <= p && p <= 0.0f) {
-            m_kIntrPt = *secondVertices[0] + *m_rkV1 * m_fIntrTime +
+            m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime +
                        secondEdge * (p / edgeProjection[1]);
             return;
         }
     }
-    m_kIntrPt = *secondVertices[0] + *m_rkV1 * m_fIntrTime;
+    m_kIntrPt = *m_apkQ[0] + *m_rkV1 * m_fIntrTime;
 }
 }   // namespace ns_NiTriIntersect_PEdgeQFaceIntersect
 
@@ -1942,76 +1942,76 @@ struct NiPoint3 {
 };
 
 struct NiTriIntersect {
-    const NiPoint3 *firstVertices[3], *firstVelocity, *secondVertices[3], *secondVelocity;
-    NiPoint3 displacement, relativeVelocity, motionAxis;
-    float motionProjection;
+    const NiPoint3 *m_apkP[3], *m_rkV0, *m_apkQ[3], *m_rkV1;
+    NiPoint3 m_kD, m_kW, m_kNxM;
+    float m_fNxMdNxM;
     NiPoint3 edgeAxes[4];
     float axisProjections[6][3];
-    NiPoint3 firstEdge, secondEdge, normal, sideAxes[3];
-    float normalSquared, faceProjections[20];
-    NiPoint3 otherEdges[2], separatingAxis, otherSideAxes[3];
-    float otherNormalSquared, edgeProjection[2], otherFaceProjections[18];
-    int contactSide;
+    NiPoint3 firstEdge, secondEdge, m_kN, sideAxes[3];
+    float m_fNdN, faceProjections[20];
+    NiPoint3 otherEdges[2], m_kM, otherSideAxes[3];
+    float m_fMdM, edgeProjection[2], otherFaceProjections[18];
+    int m_uiAxis;
     float intervals[6];
     int vertexIndices[6];
-    float duration, time;
-    NiPoint3 point;
+    float m_fTime, m_fIntrTime;
+    NiPoint3 m_kIntrPt;
     void PFaceQEdgeIntersect(const NiPoint3 &start, const NiPoint3 &end);
 };
 
 extern float NiTriIntersect_ms_fEpsilon;
 
 void NiTriIntersect::PFaceQEdgeIntersect(const NiPoint3 &rkQ0, const NiPoint3 &rkQ1) {
-    NiPoint3 delta = relativeVelocity * time - *firstVertices[0];
+    NiPoint3 delta = m_kW * m_fIntrTime - *m_apkP[0];
     NiPoint3 diff0 = rkQ0 + delta;
-    float u = -normal.dot(secondEdge.cross(diff0));
+    float u = -m_kN.dot(secondEdge.cross(diff0));
     if (u >= 0.0f) {
-        float v = normal.dot(firstEdge.cross(diff0));
-        if (v >= 0.0f && u + v <= normalSquared) {
-            point = rkQ0 + *secondVelocity * time;
+        float v = m_kN.dot(firstEdge.cross(diff0));
+        if (v >= 0.0f && u + v <= m_fNdN) {
+            m_kIntrPt = rkQ0 + *m_rkV1 * m_fIntrTime;
             return;
         }
     }
     NiPoint3 endOffset = rkQ1 + delta;
-    u = -normal.dot(secondEdge.cross(endOffset));
+    u = -m_kN.dot(secondEdge.cross(endOffset));
     if (u >= 0.0f) {
-        float v = normal.dot(firstEdge.cross(endOffset));
-        if (v >= 0.0f && u + v <= normalSquared) {
-            point = rkQ1 + *secondVelocity * time;
+        float v = m_kN.dot(firstEdge.cross(endOffset));
+        if (v >= 0.0f && u + v <= m_fNdN) {
+            m_kIntrPt = rkQ1 + *m_rkV1 * m_fIntrTime;
             return;
         }
     }
     if (edgeProjection[0] > NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(separatingAxis);
+        float p = diff0.dot(m_kM);
         if (p >= 0.0f && p <= edgeProjection[0]) {
-            point = *firstVertices[0] + *firstVelocity * time +
+            m_kIntrPt = *m_apkP[0] + *m_rkV0 * m_fIntrTime +
                        firstEdge * (p / edgeProjection[0]);
             return;
         }
     } else if (edgeProjection[0] < -NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(separatingAxis);
+        float p = diff0.dot(m_kM);
         if (edgeProjection[0] <= p && p <= 0.0f) {
-            point = *firstVertices[0] + *firstVelocity * time +
+            m_kIntrPt = *m_apkP[0] + *m_rkV0 * m_fIntrTime +
                        firstEdge * (p / edgeProjection[0]);
             return;
         }
     }
     if (edgeProjection[1] > NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(separatingAxis);
+        float p = diff0.dot(m_kM);
         if (p >= 0.0f && p <= edgeProjection[1]) {
-            point = *firstVertices[0] + *firstVelocity * time +
+            m_kIntrPt = *m_apkP[0] + *m_rkV0 * m_fIntrTime +
                        secondEdge * (p / edgeProjection[1]);
             return;
         }
     } else if (edgeProjection[1] < -NiTriIntersect_ms_fEpsilon) {
-        float p = diff0.dot(separatingAxis);
+        float p = diff0.dot(m_kM);
         if (edgeProjection[1] <= p && p <= 0.0f) {
-            point = *firstVertices[0] + *firstVelocity * time +
+            m_kIntrPt = *m_apkP[0] + *m_rkV0 * m_fIntrTime +
                        secondEdge * (p / edgeProjection[1]);
             return;
         }
     }
-    point = *firstVertices[0] + *firstVelocity * time;
+    m_kIntrPt = *m_apkP[0] + *m_rkV0 * m_fIntrTime;
 }
 }   // namespace ns_NiTriIntersect_PFaceQEdgeIntersect
 
@@ -2540,8 +2540,8 @@ struct NiTriIntersect {
     TriangleAxes m_kM;
     char secondProjections[0x218 - 0x1c8];
     int m_uiAxis;
-    float firstProjection[3], secondProjection[3];
-    int firstVertex[3], secondVertex[3];
+    float m_afPSort[3], m_afQSort[3];
+    int m_aiPIndex[3], m_aiQIndex[3];
     int m_fTime;
     float m_fIntrTime;
     NiPoint3 m_kIntrPt;
@@ -2560,38 +2560,38 @@ void NiTriIntersect::LocateIntersection() {
             m_kIntrPt = first.center();
         else
             m_kIntrPt = second.center();
-    } else if (secondProjection[0] > firstProjection[2]) {
-        if (firstProjection[1] < firstProjection[2])
-            m_kIntrPt = first.atTime(firstVertex[2], m_fIntrTime);
-        else if (firstProjection[0] < firstProjection[1]) {
-            if (secondProjection[0] < secondProjection[1])
-                m_kIntrPt = second.atTime(secondVertex[0], m_fIntrTime);
-            else if (secondProjection[1] < secondProjection[2])
-                NiTriIntersect_PEdgeQEdgeIntersect(this, first.vertex[firstVertex[1]], first.vertex[firstVertex[2]],
-                              second.vertex[secondVertex[0]], second.vertex[secondVertex[1]]);
+    } else if (m_afQSort[0] > m_afPSort[2]) {
+        if (m_afPSort[1] < m_afPSort[2])
+            m_kIntrPt = first.atTime(m_aiPIndex[2], m_fIntrTime);
+        else if (m_afPSort[0] < m_afPSort[1]) {
+            if (m_afQSort[0] < m_afQSort[1])
+                m_kIntrPt = second.atTime(m_aiQIndex[0], m_fIntrTime);
+            else if (m_afQSort[1] < m_afQSort[2])
+                NiTriIntersect_PEdgeQEdgeIntersect(this, first.vertex[m_aiPIndex[1]], first.vertex[m_aiPIndex[2]],
+                              second.vertex[m_aiQIndex[0]], second.vertex[m_aiQIndex[1]]);
             else
-                NiTriIntersect_PEdgeQFaceIntersect(this, first.vertex[firstVertex[1]], first.vertex[firstVertex[2]]);
-        } else if (secondProjection[0] < secondProjection[1])
-            m_kIntrPt = second.atTime(secondVertex[0], m_fIntrTime);
-        else if (secondProjection[1] < secondProjection[2])
-            NiTriIntersect_PFaceQEdgeIntersect(this, second.vertex[secondVertex[0]], second.vertex[secondVertex[1]]);
+                NiTriIntersect_PEdgeQFaceIntersect(this, first.vertex[m_aiPIndex[1]], first.vertex[m_aiPIndex[2]]);
+        } else if (m_afQSort[0] < m_afQSort[1])
+            m_kIntrPt = second.atTime(m_aiQIndex[0], m_fIntrTime);
+        else if (m_afQSort[1] < m_afQSort[2])
+            NiTriIntersect_PFaceQEdgeIntersect(this, second.vertex[m_aiQIndex[0]], second.vertex[m_aiQIndex[1]]);
         else
             NiTriIntersect_PFaceQFaceIntersect(this);
-    } else if (secondProjection[2] < firstProjection[0]) {
-        if (firstProjection[0] < firstProjection[1])
-            m_kIntrPt = first.atTime(firstVertex[0], m_fIntrTime);
-        else if (firstProjection[1] < firstProjection[2]) {
-            if (secondProjection[1] < secondProjection[2])
-                m_kIntrPt = second.atTime(secondVertex[2], m_fIntrTime);
-            else if (secondProjection[0] < secondProjection[1])
-                NiTriIntersect_PEdgeQEdgeIntersect(this, first.vertex[firstVertex[0]], first.vertex[firstVertex[1]],
-                              second.vertex[secondVertex[1]], second.vertex[secondVertex[2]]);
+    } else if (m_afQSort[2] < m_afPSort[0]) {
+        if (m_afPSort[0] < m_afPSort[1])
+            m_kIntrPt = first.atTime(m_aiPIndex[0], m_fIntrTime);
+        else if (m_afPSort[1] < m_afPSort[2]) {
+            if (m_afQSort[1] < m_afQSort[2])
+                m_kIntrPt = second.atTime(m_aiQIndex[2], m_fIntrTime);
+            else if (m_afQSort[0] < m_afQSort[1])
+                NiTriIntersect_PEdgeQEdgeIntersect(this, first.vertex[m_aiPIndex[0]], first.vertex[m_aiPIndex[1]],
+                              second.vertex[m_aiQIndex[1]], second.vertex[m_aiQIndex[2]]);
             else
-                NiTriIntersect_PEdgeQFaceIntersect(this, first.vertex[firstVertex[0]], first.vertex[firstVertex[1]]);
-        } else if (secondProjection[1] < secondProjection[2])
-            m_kIntrPt = second.atTime(secondVertex[2], m_fIntrTime);
-        else if (secondProjection[0] < secondProjection[1])
-            NiTriIntersect_PFaceQEdgeIntersect(this, second.vertex[secondVertex[1]], second.vertex[secondVertex[2]]);
+                NiTriIntersect_PEdgeQFaceIntersect(this, first.vertex[m_aiPIndex[0]], first.vertex[m_aiPIndex[1]]);
+        } else if (m_afQSort[1] < m_afQSort[2])
+            m_kIntrPt = second.atTime(m_aiQIndex[2], m_fIntrTime);
+        else if (m_afQSort[0] < m_afQSort[1])
+            NiTriIntersect_PFaceQEdgeIntersect(this, second.vertex[m_aiQIndex[1]], second.vertex[m_aiQIndex[2]]);
         else
             NiTriIntersect_PFaceQFaceIntersect(this);
     }

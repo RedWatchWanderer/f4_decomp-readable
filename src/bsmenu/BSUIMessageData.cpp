@@ -320,7 +320,7 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const BSFixedString&);
 private:
-    const char* data;
+    const char* pData;
 };
 
 enum UI_MESSAGE_TYPE {};

@@ -62,7 +62,7 @@ namespace BSGraphics
     class TriShape
     {
     public:
-        uint64_t VertexDesc;
+        uint64_t uiVertexDesc;
     };
 
     // Stand-in: the renderer.
@@ -184,25 +184,25 @@ public:
     uint64_t unk40;
     NiPointer<NiTexture> spDiffuseTexture;       // 0x48
     NiPointer<NiTexture> spNormalTexture;        // 0x50
-    NiPointer<NiTexture> spRimSoftLightTexture;  // 0x58
-    NiPointer<NiTexture> spSmoothSpecTexture;    // 0x60
+    NiPointer<NiTexture> spRimSoftLightingTexture;  // 0x58
+    NiPointer<NiTexture> spSmoothnessSpecMaskTexture;    // 0x60
     NiPointer<NiTexture> spLookupTexture;        // 0x68
     NiPointer<NiTexture> spWrinkleTexture;       // 0x70
     NiPointer<BSTextureSet> spTextureSet;        // 0x78
     uint64_t unk80;
-    uint32_t uiParam88;
-    uint32_t uiParam8c;
+    uint32_t fSmoothness;
+    uint32_t fSpecularColorScale;
     uint32_t fFresnelPower;
-    float fParam94;
-    float fParam98;
-    float fParam9c;
-    float fParamA0;
-    float fParamA4;
-    float fParamA8;
-    uint32_t uiParamAc;
+    float fWetnessControl_SpecScale;
+    float fWetnessControl_SpecPowerScale;
+    float fWetnessControl_SpecMin;
+    float fWetnessControl_EnvMapScale;
+    float fWetnessControl_FresnelPower;
+    float fWetnessControl_Metalness;
+    uint32_t fSubSurfaceLightRolloff;
     uint32_t fRimLightPower;
-    uint32_t uiParamB4;
-    uint32_t uiParamB8;
+    uint32_t fBackLightPower;
+    uint32_t fLookupScale;
     uint32_t LoadTextureSetLock_uiLock;
 };
 
@@ -264,7 +264,7 @@ public:
     uint64_t m_spControllers_m_pObject;
     uint64_t pExtra;
     uint64_t unk28;
-    uint64_t Flags;                                  // 0x30
+    uint64_t ulFlags;                                  // 0x30
     uint64_t kRenderPassList_pPassList;
     uint64_t kDebugRenderPassList_pPassList;
     uint64_t pFadeNode;
@@ -302,12 +302,12 @@ public:
 class NiAlphaProperty : public NiObject
 {
 public:
-    bool GetAlphaTesting() const { return ((m_usFlags >> 9) & 1) != 0; }
+    bool GetAlphaTesting() const { return ((m_uFlags >> 9) & 1) != 0; }
 
     uint64_t m_kName_pData;
     uint64_t m_spControllers_m_pObject;
     uint64_t pExtra;
-    unsigned short m_usFlags;         // 0x28
+    unsigned short m_uFlags;         // 0x28
     unsigned char m_ucAlphaTestRef;   // 0x2a
 };
 
@@ -482,8 +482,8 @@ struct CombinedSubGeomData
 {
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unka0, pDepthRenderPass, unkb0, unkb8, rootName_pData, unkc8;
-    NiBound kBound;      // 0xd0
-    NiNode* pParent;     // 0xe0
+    NiBound ModelBound;      // 0xd0
+    NiNode* pParentNode;     // 0xe0
     uint64_t unke8;
 };
 
@@ -495,26 +495,26 @@ public:
     {
         struct Entry
         {
-            Entry() : pBuffer(0), uiCount(0) {}
+            Entry() : TexIndicesA_pElements(0), TexIndicesA_uiNumElements(0) {}
             ~Entry()
             {
-                if (pBuffer)
+                if (TexIndicesA_pElements)
                 {
-                    delete[] pBuffer;
-                    pBuffer = 0;
+                    delete[] TexIndicesA_pElements;
+                    TexIndicesA_pElements = 0;
                 }
             }
 
-            char* pBuffer;
-            unsigned int uiCount;
-            char* pNames;
+            char* TexIndicesA_pElements;
+            unsigned int TexIndicesA_uiNumElements;
+            char* pLoadDescs;
             uint64_t m_spControllers_m_pObject;
             uint64_t pExtra;
         };
 
         void Initialize(unsigned int auiCount);
 
-        Entry Entries[5];
+        Entry Descs[5];
     };
 
     static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0x10, true); }
@@ -535,8 +535,8 @@ public:
     NiPointer<NiTexture> spSmoothSpecArray;   // 0x1a8
     NiPointer<NiTexture> spGlowArray;         // 0x1b0
     NiPointer<NiTexture> spLookupArray;       // 0x1b8
-    CombinedSubGeomData* pSubGeomData;        // 0x1c0
-    uint64_t unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210;
+    CombinedSubGeomData* WorldDatas_pBuffer;        // 0x1c0
+    uint64_t unk1c8, unk1d0, pCombinedData, pDynamicData, pMaterialData, pLocalMaterialData, unk1f8, EnvMapArray_pBuffer, unk208, unk210;
 };
 
 class lambda_b27fa9bdf2ab79b38a35d3cda3a059c4
@@ -683,7 +683,7 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
             continue;
 
         // Each flag test written as a greater-than-zero comparison
-        uint64_t uiFlags = pProperty->Flags;
+        uint64_t uiFlags = pProperty->ulFlags;
         bDecal |= (uiFlags & 0x4000000) > 0;
         bTwoSided |= (uiFlags & 0x1000000000) > 0;
         bGlowMap |= (uiFlags & 0x4000000000) > 0;
@@ -698,24 +698,24 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
         BSLightingShaderProperty* pLighting = static_cast<BSLightingShaderProperty*>(pProperty);
         BSLightingShaderMaterialBase* pMaterial = pProperty->pMaterial;
         // Each store indexes the buffer itself (no reference local), keeping the buffer in a saved register
-        pGeomData[uiNumCombined].uiParam00 = pMaterial->uiParam88;
-        pGeomData[uiNumCombined].uiParam04 = pMaterial->uiParam8c;
-        pGeomData[uiNumCombined].uiParam08 = pMaterial->uiParamB4;
-        pGeomData[uiNumCombined].uiParam0c = pMaterial->uiParamAc;
+        pGeomData[uiNumCombined].uiParam00 = pMaterial->fSmoothness;
+        pGeomData[uiNumCombined].uiParam04 = pMaterial->fSpecularColorScale;
+        pGeomData[uiNumCombined].uiParam08 = pMaterial->fBackLightPower;
+        pGeomData[uiNumCombined].uiParam0c = pMaterial->fSubSurfaceLightRolloff;
         pGeomData[uiNumCombined].EmitColor = NiColorA(*pLighting->pEmitColor * pLighting->fEmitColorScale, 0.0f);
-        pGeomData[uiNumCombined].uiParam54 = pMaterial->uiParamB8;
-        pGeomData[uiNumCombined].fParam20 = pMaterial->fParam94;
-        pGeomData[uiNumCombined].fParam24 = pMaterial->fParam98;
-        pGeomData[uiNumCombined].fParam28 = pMaterial->fParam9c;
-        pGeomData[uiNumCombined].fParam28 = pMaterial->fParamA8;
+        pGeomData[uiNumCombined].uiParam54 = pMaterial->fLookupScale;
+        pGeomData[uiNumCombined].fParam20 = pMaterial->fWetnessControl_SpecScale;
+        pGeomData[uiNumCombined].fParam24 = pMaterial->fWetnessControl_SpecPowerScale;
+        pGeomData[uiNumCombined].fParam28 = pMaterial->fWetnessControl_SpecMin;
+        pGeomData[uiNumCombined].fParam28 = pMaterial->fWetnessControl_Metalness;
 
         if (bEnvMap)
         {
             BSLightingShaderMaterialEnvmap* penvmat = pMaterial->GetEnvmapMaterial();
             pGeomData[uiNumCombined].fEnvmapScale = penvmat ? penvmat->fEnvmapScale : 0.0f;
-            pGeomData[uiNumCombined].fEnvParam30 = penvmat ? penvmat->fParamA0 : 0.0f;
-            pGeomData[uiNumCombined].fEnvParam34 = penvmat ? penvmat->fParamA4 : 0.0f;
-            pGeomData[uiNumCombined].fEnvParam38 = penvmat ? penvmat->fParamA8 : 0.0f;
+            pGeomData[uiNumCombined].fEnvParam30 = penvmat ? penvmat->fWetnessControl_EnvMapScale : 0.0f;
+            pGeomData[uiNumCombined].fEnvParam34 = penvmat ? penvmat->fWetnessControl_FresnelPower : 0.0f;
+            pGeomData[uiNumCombined].fEnvParam38 = penvmat ? penvmat->fWetnessControl_Metalness : 0.0f;
             pGeomData[uiNumCombined].uiEnvParam3c = 0;
             EnvMapTextures[i] = penvmat && penvmat->spEnvTexture ? penvmat->spEnvTexture->pRendererTexture : 0;
         }
@@ -743,7 +743,7 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
             NiTexture* pniTexA[5];
             pniTexA[0] = pMaterial->spDiffuseTexture;
             pniTexA[1] = pMaterial->spNormalTexture;
-            pniTexA[2] = pMaterial->spSmoothSpecTexture;
+            pniTexA[2] = pMaterial->spSmoothnessSpecMaskTexture;
             pniTexA[3] = bGlowMap ? static_cast<NiTexture*>(static_cast<BSLightingShaderMaterialGlowmap*>(pMaterial)->spGlowTexture) : 0;
             pniTexA[4] = bGrayscale ? static_cast<NiTexture*>(pMaterial->spLookupTexture) : 0;
             BSGraphics::Texture* aptextures[5];
@@ -784,11 +784,11 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
     else if (uiNumCombined > 1)
     {
         BSGraphics::TriShape* ptrishape = BSGraphics::gRenderer.CreateTriShape(ptrishapes);
-        BSCombinedTriShape* pCombined = new BSCombinedTriShape(ptrishape, ptrishape->VertexDesc, uiNumVertices, uiNumTriangles, uiNumCombined, sizeof(CombinedGeomData), pGeomData, EnvMapTextures);
+        BSCombinedTriShape* pCombined = new BSCombinedTriShape(ptrishape, ptrishape->uiVertexDesc, uiNumVertices, uiNumTriangles, uiNumCombined, sizeof(CombinedGeomData), pGeomData, EnvMapTextures);
         delete[] pGeomData;
 
         BSLightingShaderProperty* pProperty = new BSLightingShaderProperty;
-        pProperty->SetFlag(0x25, (ptrishape->VertexDesc & 0x802000000000000) != 0);
+        pProperty->SetFlag(0x25, (ptrishape->uiVertexDesc & 0x802000000000000) != 0);
         pProperty->SetFlag(0x1a, bDecal);
         pProperty->SetFlag(0x24, bTwoSided);
         pProperty->SetFlag(0x26, bGlowMap);
@@ -810,8 +810,8 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
             if (pCombined)
             {
                 pCombined->SetSubGeomLocalTransform(pGeom->m_kLocal, i);
-                pCombined->pSubGeomData[i].kBound.SetCenterAndRadius(pGeom->kModelBound.m_kCenter, pGeom->kModelBound.m_fRadius);
-                pCombined->pSubGeomData[i].pParent = pGeom->m_pkParent;
+                pCombined->WorldDatas_pBuffer[i].ModelBound.SetCenterAndRadius(pGeom->kModelBound.m_kCenter, pGeom->kModelBound.m_fRadius);
+                pCombined->WorldDatas_pBuffer[i].pParentNode = pGeom->m_pkParent;
             }
             if (aDetachGeometries)
             {
@@ -838,8 +838,8 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
         pCombined->UpdateMaterialData(texarrayInfos);
         for (unsigned int i = 0; i < 5; ++i)
         {
-            delete[] texarrayInfos.Entries[i].pNames;
-            texarrayInfos.Entries[i].pNames = 0;
+            delete[] texarrayInfos.Descs[i].pLoadDescs;
+            texarrayInfos.Descs[i].pLoadDescs = 0;
         }
 
         char buf[256];
@@ -869,7 +869,7 @@ void BSShaderUtil::CombineSortedObjects(NiNode* apParent, BSTriShape** apGeoms, 
         }
         pMaterial->spDiffuseTexture = pDiffuse;
         pMaterial->spNormalTexture = pNormal;
-        pMaterial->spSmoothSpecTexture = pSmoothSpec;
+        pMaterial->spSmoothnessSpecMaskTexture = pSmoothSpec;
         pMaterial->spTextureSet = pTextureSet;
         pProperty->SetMaterial(reinterpret_cast<BSShaderMaterial*>(pMaterial), false);
         pCombined->spShaderProperty = pProperty;

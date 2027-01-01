@@ -285,7 +285,7 @@ struct NiColor {
     float red, green, blue;
 };
 struct NiBound {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
 };
 struct BSMergeInstancedTriShape;
@@ -322,23 +322,23 @@ struct NiColorA {
     float x, y, z, w;
 };
 struct Point2 {
-    float x, y;
+    float x, g;
     Point2 operator-(const Point2& v) const {
         Point2 r = *this;
         r.x -= v.x;
-        r.y -= v.y;
+        r.g -= v.g;
         return r;
     }
     Point2 operator+(const Point2& v) const {
         Point2 r = *this;
         r.x += v.x;
-        r.y += v.y;
+        r.g += v.g;
         return r;
     }
     Point2 operator*(float f) const {
         Point2 r = *this;
         r.x *= f;
-        r.y *= f;
+        r.g *= f;
         return r;
     }
 };
@@ -348,13 +348,13 @@ class StructuredBuffer;
 
 class Texture {
 public:
-    ID3D11ShaderResourceView *view;
-    ID3D11Texture2D *texture;
-    ID3D11UnorderedAccessView *unorderedView;
+    ID3D11ShaderResourceView *pSRView;
+    ID3D11Texture2D *pTexture2D;
+    ID3D11UnorderedAccessView *pUAView;
     void *pStreamData, *pRequestEventToWait;
-    uint64_t header;
+    uint64_t Header;
     unsigned PendingRequests, uiRefCount, uiCreationFrame;
-    uint8_t minLOD;
+    uint8_t uiMinLOD;
 };
 }
 
@@ -407,31 +407,31 @@ static_assert(offsetof(ShadowSceneNode, fWorldWetnessLevel) == 0x2f8 &&
 class NiTexture {
 public:
     void *vtable;
-    unsigned refCount;
-    const char *name;
-    unsigned flags;
-    NiTexture *previous, *next;
-    void *stream;
+    unsigned m_uiRefCount;
+    const char *m_kName;
+    unsigned uiFlags;
+    NiTexture *m_pkPrev, *m_pkNext;
+    void *spStream;
     BSGraphics::Texture* rendererTexture;
 };
 struct BSEffectShaderData {
     uint64_t refCount;
-    void *nodeFilter;
-    NiTexture *shaderTexture, *paletteTexture, *blockOutTexture;
-    unsigned clampMode;
-    NiColorA fillColor, rimColor;
-    float fillScale, fillAlpha, rimAlpha, uOffset, vOffset, uScale, vScale, edgeExponent, boundDiameter;
-    unsigned srcBlend, destBlend, zTestFunc;
-    uint8_t alphaTestRef;
+    void *pNodeFilterFunction;
+    NiTexture *spBaseTexture, *spPaletteTexture, *spBlockOutTexture;
+    unsigned eTextureClampMode;
+    NiColorA fillColor, RimColor;
+    float fillScale, fillAlpha, fBaseRimAlpha, fUOffset, fVOffset, fUScale, fVScale, fEdgeExponent, fBoundDiameter;
+    unsigned eSrcBlend, eDestBlend, eZTestFunc;
+    uint8_t ucAlphaTestRef;
 };
 class NiAlphaProperty {
 public:
     void *vtable;
-    unsigned refCount;
-    const char *name;
-    void *controllers, *extraData;
-    uint16_t flags;
-    uint8_t alphaTestRef;
+    unsigned m_uiRefCount;
+    const char *m_kName;
+    void *m_spControllers, *pExtra;
+    uint16_t m_uFlags;
+    uint8_t m_ucAlphaTestRef;
 };
 struct BSLightingShaderMaterialBase;
 
@@ -470,16 +470,16 @@ struct BSLightingShaderMaterialSkinTint : BSLightingShaderMaterialBase {
     NiColorA tint;
 };
 struct BSLightingShaderMaterialLandscape : BSLightingShaderMaterialBase {
-    bool useScreenSpaceReflections[3];
-    float specScale[3], specPower[3], specMin[3], envMapScale[3], fresnelPower[3], metalness[3];
-    unsigned layerCount;
+    bool bLandscape_WetnessControl_UseScreenSpaceReflections[3];
+    float fLandscape_WetnessControl_SpecScale[3], fLandscape_WetnessControl_SpecPowerScale[3], fLandscape_WetnessControl_SpecMin[3], fLandscape_WetnessControl_EnvMapScale[3], fLandscape_WetnessControl_FresnelPower[3], fLandscape_WetnessControl_Metalness[3];
+    unsigned uiNumLandscapeTextures;
     NiPointer<NiTexture> spLandscapeDiffuseTexture[3], spLandscapeNormalTexture[3], spLandscapeSmoothSpecTexture[3];
-    NiTexture *layerTexture;
+    NiTexture *spLandscapeLODBlendTexture;
     NiPointer<NiTexture> spLandscapeNoiseTexture, spLandscapeDetailNormalTexture;
     Point2 tileParams;
 };
 struct BSFadeNode : NiAVObject {
-    void *childrenVtable, *children;
+    void *childrenVtable, *m_kChildren_m_pBase;
     uint64_t childrenCounts;
     unsigned dirtyState;
     float meshLODFade;
@@ -490,11 +490,11 @@ struct BSFadeNode : NiAVObject {
     struct PropertyLightData {
         unsigned lightListFence, shadowAccumFlags, lightListChanged;
         GeometryArray lightList;
-    } lightData;
-    GeometryArray geometries, mergedBounds;
-    float nearDistSqr, farDistSqr, currentFade, decalFade, boundRadius, timeSinceUpdate;
-    int frameCounter;
-    float previousMaxA, currentShaderLOD, previousShaderLOD;
+    } kLightData;
+    GeometryArray kGeomArray, MergedGeomBounds;
+    float fNearDistSqr, fFarDistSqr, fCurrentFade, fCurrentDecalFade, fBoundRadius, fTimeSinceUpdate;
+    int iFrameCounter;
+    float fPreviousMaxA, fCurrentShaderLODLevel, fPreviousShaderLODLevel;
 };
 struct NiRTTI {
     const char *name;
@@ -516,20 +516,20 @@ public:
     virtual ~BSShaderProperty();
     virtual void DeleteThis() = 0;
     virtual const NiRTTI *GetRTTI() const = 0;
-    bool GetFlag(uint64_t flag) const { return (flags & flag) > 0; }
-    unsigned refCount;
-    const char *name;
-    void *controllers, *extraData;
-    float alpha;
-    int lastRenderPassState;
-    uint64_t flags;
-    void *renderPass, *debugPass;
-    BSFadeNode *fadeNode;
-    BSEffectShaderData *effectData;
-    BSLightingShaderMaterialBase *material;
-    unsigned lastAccumTime;
-    float lodFade;
-    BSNonReentrantSpinLock clearPassLock;
+    bool GetFlag(uint64_t flag) const { return (ulFlags & flag) > 0; }
+    unsigned m_uiRefCount;
+    const char *m_kName;
+    void *m_spControllers, *pExtra;
+    float fAlpha;
+    int iLastRenderPassState;
+    uint64_t ulFlags;
+    void *kRenderPassList, *kDebugRenderPassList;
+    BSFadeNode *pFadeNode;
+    BSEffectShaderData *pEffectData;
+    BSLightingShaderMaterialBase *pMaterial;
+    unsigned uiLastAccumTime;
+    float fLODFade;
+    BSNonReentrantSpinLock ClearRenderPassesLock;
 };
 struct BSLightingShaderProperty : BSShaderProperty {
     NiColorA projectedUVParams, projectedUVColor;
@@ -543,7 +543,7 @@ struct BSLightingShaderProperty : BSShaderProperty {
 };
 struct BSLeafAnimNode : BSFadeNode {
     float GetAdjustedAmplitude() const;
-    float distanceSquared, animationScale, animationFactor, fRunningTime, previousWindTime;
+    float fSqrDistanceToCamera, fLeafAmplitudeRefr, fLeafFrequency, fRunningTime, fPreviousTimer;
 };
 struct BSGrassShaderProperty : BSLightingShaderProperty {
     BSFixedString TextureFilename;
@@ -662,9 +662,9 @@ enum TextureFilterMode { kPointFilter = 0, kLinearFilter = 1 };
 
 class ConstantGroup {
 public:
-    ID3D11Buffer *buffer;
+    ID3D11Buffer *pBuffer;
     float *data;
-    bool cpuWorkBuffer;
+    bool DataIsCpuWorkBuffer;
     void Map();
 };
 class PixelShader {
@@ -782,7 +782,7 @@ static_assert(offsetof(BSShaderMaterial, uniqueCode) == 0x30 &&
                   offsetof(BSLightingShaderMaterialBase, wetMetalness) == 0xa8,
               "wetness");
 static_assert(offsetof(BSSkin::Instance, transform) == 0x60 &&
-                  offsetof(BSLeafAnimNode, previousWindTime) == 0x1d0,
+                  offsetof(BSLeafAnimNode, fPreviousTimer) == 0x1d0,
               "skin and wind node");
 static_assert(offsetof(BSGeometry, skinInstance) == 0x140 &&
                   offsetof(BSMergeInstancedTriShape, pVertexShaderConstants) == 0x180,
@@ -790,7 +790,7 @@ static_assert(offsetof(BSGeometry, skinInstance) == 0x140 &&
 static_assert(offsetof(BSCombinedTriShape, pCombinedData) == 0x1d8 &&
                   offsetof(BSCombinedTriShape, uiNumObjects) == 0x1f8 && sizeof(BSCombinedTriShape::CombinedData) == 0x64,
               "palette");
-static_assert(offsetof(BSFadeNode, meshLODFade) == 0x13c && offsetof(BSFadeNode, currentFade) == 0x1a0,
+static_assert(offsetof(BSFadeNode, meshLODFade) == 0x13c && offsetof(BSFadeNode, fCurrentFade) == 0x1a0,
               "fade node");
 static_assert(offsetof(BSLightingShaderProperty, stencilRef) == 0xe2 &&
                   offsetof(BSLightingShaderProperty, emitColor) == 0xb8,
@@ -798,10 +798,10 @@ static_assert(offsetof(BSLightingShaderProperty, stencilRef) == 0xe2 &&
 static_assert(offsetof(BSGrassShaderProperty, windScale) == 0xf4 &&
                   sizeof(BSLightingShaderMaterialBase) == 0xc0,
               "wind and material");
-static_assert(offsetof(BSLightingShaderMaterialLandscape, metalness) == 0x100 &&
+static_assert(offsetof(BSLightingShaderMaterialLandscape, fLandscape_WetnessControl_Metalness) == 0x100 &&
                   offsetof(BSLightingShaderMaterialLandscape, tileParams) == 0x170,
               "layers");
-static_assert(offsetof(BSEffectShaderData, alphaTestRef) == 0x7c && offsetof(NiAlphaProperty, flags) == 0x28,
+static_assert(offsetof(BSEffectShaderData, ucAlphaTestRef) == 0x7c && offsetof(NiAlphaProperty, m_uFlags) == 0x28,
               "alpha");
 static_assert(offsetof(RendererShadowState, view) == 0x720 &&
                   offsetof(RendererShadowState, psAddress) == 0x360,
@@ -854,9 +854,9 @@ __forceinline RendererShadowState* ShadowState() {
 template <class Shader> __forceinline ConstantGroup* MapGeometryGroup(Shader* shader) {
     CheckCurrentThread();
     ConstantGroup* group = &BSGraphics_pCurContext->GetConstantBuffer(shader, kGeometryConstants);
-    if (group->buffer) {
+    if (group->pBuffer) {
         D3D11_MAPPED_SUBRESOURCE mapped;
-        BSGraphics_pContext->Map(group->buffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
+        BSGraphics_pContext->Map(group->pBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
         group->data = static_cast<float*>(mapped.pData);
     }
     return group;
@@ -864,8 +864,8 @@ template <class Shader> __forceinline ConstantGroup* MapGeometryGroup(Shader* sh
 
 inline void UnmapGroup(ConstantGroup* group) {
     CheckCurrentThread();
-    if (group->buffer)
-        BSGraphics_pContext->Unmap(group->buffer, 0);
+    if (group->pBuffer)
+        BSGraphics_pContext->Unmap(group->pBuffer, 0);
 }
 
 inline Texture* TextureData(NiTexture* texture) { return texture ? texture->rendererTexture : nullptr; }
@@ -1173,13 +1173,13 @@ __forceinline void SetPixelSampler(unsigned slot, unsigned address, unsigned fil
 // Q14: take the texture smart pointer by const reference.
 __forceinline void SetPixelTexture(unsigned slot, const NiPointer<NiTexture>& source) {
     Texture* texture = source.m_pObject ? source.m_pObject->rendererTexture : nullptr;
-    void* view = texture ? texture->view : 0;
+    void* view = texture ? texture->pSRView : 0;
     RendererShadowState* state = ShadowState();
     if (state->psTexture[slot] != view) {
         state->psResourceBits |= 1u << slot;
         state->psTexture[slot] = view;
-        if (texture && state->psMinLOD[slot] != texture->minLOD) {
-            state->psMinLOD[slot] = texture->minLOD;
+        if (texture && state->psMinLOD[slot] != texture->uiMinLOD) {
+            state->psMinLOD[slot] = texture->uiMinLOD;
             state->psSamplerBits |= 1u << slot;
         }
     }
@@ -1327,8 +1327,8 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
     float* environment = PS(pixel, 20);
     if (property->GetFlag(BSShaderProperty::EnvironmentMap) || environmentStrength > 0.0f) {
         BSLightingShaderMaterialEnvmap* envmap = property->GetFlag(BSShaderProperty::EnvironmentMap)
-            ? static_cast<BSLightingShaderMaterialEnvmap*>(property->material) : nullptr;
-        BSLightingShaderMaterialBase* material = property->material;
+            ? static_cast<BSLightingShaderMaterialEnvmap*>(property->pMaterial) : nullptr;
+        BSLightingShaderMaterialBase* material = property->pMaterial;
         // Q14: keep the source separate and give the wetness fallback an explicit null arm.
         Texture* source = TextureData(envmap ? envmap->envMap : nullptr);
         Texture* texture = source;
@@ -1353,7 +1353,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
         environment[2] = 0.0f;
         environment[3] = 0.0f;
     }
-    BSEffectShaderData* effect = property->effectData;
+    BSEffectShaderData* effect = property->pEffectData;
     if (ConstantSlot slot = ConstantSlot(vertex, BSShader_pCurrentVertexShader->offsets[24])) {
         float* out = slot.Data();
         RendererShadowState* state = ShadowState();
@@ -1457,7 +1457,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
             if (hull) {
                 if (ConstantSlot slot = ConstantSlot(hull, BSShader_pCurrentHullShader->offsets[9])) {
                     float tessellation = extra->storage.records[0].tessellation;
-                    if (property->fadeNode != ShaderManager::DefaultFadeNode() && property->fadeNode && ShaderManager::Camera()) {
+                    if (property->pFadeNode != ShaderManager::DefaultFadeNode() && property->pFadeNode && ShaderManager::Camera()) {
                         const NiPoint3 offset = geometry->world.m_Translate - ShaderManager::Camera()->world.m_Translate;
                         const float distance = sqrtf(offset.x * offset.x + offset.y * offset.y + offset.z * offset.z);
                         float level = TessellationFade(distance) * (1.0f - tessellation) + tessellation;
@@ -1533,7 +1533,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
 
     if (features & (1u << 18)) {
         float* out = PS(pixel, 4);
-        BSLightingShaderMaterialBase* base = property->material;
+        BSLightingShaderMaterialBase* base = property->pMaterial;
         if (base->GetFeature() == 5) {
             BSLightingShaderMaterialSkinTint* material = static_cast<BSLightingShaderMaterialSkinTint*>(base);
             const NiColorA tint = {powf(material->tint.x, 2.2f), powf(material->tint.y, 2.2f),
@@ -1543,7 +1543,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
             *reinterpret_cast<NiColorA*>(out) = NiColorA_BLACK;
         }
     } else if (features & (1u << 26)) {
-        *PS(pixel, 4) = property->material->lookupScale;
+        *PS(pixel, 4) = property->pMaterial->lookupScale;
     }
     const unsigned int projected = features & (1u << 23);
     if (projected && !(features & (1u << 10))) {
@@ -1554,19 +1554,19 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
         BSShaderManager_xmPipBoyWorldView = XMMatrixTranspose(*out);
     }
     if (features & (1u << 10)) {
-        BSFadeNode* node = property->fadeNode;
+        BSFadeNode* node = property->pFadeNode;
         if (node == ShaderManager::DefaultFadeNode())
             node = nullptr;
         BSLeafAnimNode* tree = node ? node->IsLeafAnimNode() : nullptr;
         float* out = VS(vertex, 16);
         out[0] = BSShaderManager_fWindAngle;
         out[1] = 0.0f;
-        out[2] = tree ? tree->previousWindTime : 0.0f;
+        out[2] = tree ? tree->fPreviousTimer : 0.0f;
         out[3] = WindTime();
         if (tree)
-            tree->previousWindTime = out[3];
+            tree->fPreviousTimer = out[3];
         if (BSShader_pCurrentVertexShader->offsets[7] != 255) {
-            const float distance = tree ? FastSqrt(tree->distanceSquared) : 0.0f;
+            const float distance = tree ? FastSqrt(tree->fSqrDistanceToCamera) : 0.0f;
             const float begin = BSShaderManager_St_fLeafAnimDampenDistStartSPU, end = BSShaderManager_St_fLeafAnimDampenDistEndSPU;
             float amplitude = tree ? tree->GetAdjustedAmplitude() : 1.0f;
             float strength = Lerp(amplitude, 0.0f, (distance - begin) / (end - begin));
@@ -1579,7 +1579,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
             params[0] = radius;
             params[1] = 0.0f;
             params[2] = tree ? amplitude : 0.0f;
-            params[3] = tree ? tree->animationFactor : 1.0f;
+            params[3] = tree ? tree->fLeafFrequency : 1.0f;
         }
         if (projected && IsExactKindOf(BSGrassShaderProperty_ms_RTTI, apCurrentPass->pShaderProperty))
             out[1] = static_cast<BSGrassShaderProperty*>(apCurrentPass->pShaderProperty)->windScale;
@@ -1624,36 +1624,36 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
         SetupGeometryAlphaBlending(alpha, property);
         useEffect = false;
     }
-    if ((alpha && (alpha->flags & 1)) || alphaTested || useEffect) {
+    if ((alpha && (alpha->m_uFlags & 1)) || alphaTested || useEffect) {
         float* out = PS(pixel, 2);
         if (useEffect) {
             if (ConstantSlot slot = ConstantSlot(pixel, BSShader_pCurrentPixelShader->offsets[17])) {
                 float* params = slot.Data();
                 params[1] = params[3] = 0.0f;
                 if (effect) {
-                    params[0] = AlphaRef(effect->alphaTestRef);
+                    params[0] = AlphaRef(effect->ucAlphaTestRef);
                     params[3] = 1.0f;
-                    BSGraphics_gRenderer.SetTexture(12, TextureData(effect->blockOutTexture));
+                    BSGraphics_gRenderer.SetTexture(12, TextureData(effect->spBlockOutTexture));
                     BSGraphics_gRenderer.SetTextureMode(12, kPrePassTextureAddress, kLinearFilter);
                 }
-                params[2] = apCurrentPass->ucLODMode & 0x80 ? property->fadeNode->meshLODFade : property->alpha;
+                params[2] = apCurrentPass->ucLODMode & 0x80 ? property->pFadeNode->meshLODFade : property->fAlpha;
                 params[1] = property->GetFlag(BSShaderProperty::InvertedFadePattern) ? -1.0f : 1.0f;
                 BSGraphics_gRenderer.SetTexture(15, TextureData(BSGraphics_gState_pDefaultTextureDissolvePattern_m_pObject));
                 BSGraphics_gRenderer.SetTextureMode(15, kPrePassTextureAddress, kPointFilter);
             }
         }
-        if (alphaTested || (alpha && (alpha->flags & 1))) {
-            float threshold = AlphaRef(alpha->alphaTestRef);
-            if (alpha->alphaTestRef == 4)
+        if (alphaTested || (alpha && (alpha->m_uFlags & 1))) {
+            float threshold = AlphaRef(alpha->m_ucAlphaTestRef);
+            if (alpha->m_ucAlphaTestRef == 4)
                 threshold += 0.003921568859368563f;
             out[3] = threshold;
         }
     }
     if (features & (1u << 15)) {
         float* out = PS(pixel, 3);
-        out[0] = property->alpha;
-        out[1] = alpha && (alpha->flags & 1) ? 1.0f : 0.0f;
-        if (alpha && (alpha->flags & 1) && (features & (1u << 17))) {
+        out[0] = property->fAlpha;
+        out[1] = alpha && (alpha->m_uFlags & 1) ? 1.0f : 0.0f;
+        if (alpha && (alpha->m_uFlags & 1) && (features & (1u << 17))) {
             RendererShadowState* state = ShadowState();
             if (state->writeMode != 2) {
                 state->stateFlags |= 16;
@@ -1667,7 +1667,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
     emittance[2] = powf(property->Emittance().blue * property->emitColorScale, 2.2f);
     if (features & (1u << 14)) {
         const BSLightingShaderMaterialGlowmap* glowmap =
-            static_cast<const BSLightingShaderMaterialGlowmap*>(property->material);
+            static_cast<const BSLightingShaderMaterialGlowmap*>(property->pMaterial);
         BSGraphics_gRenderer.SetTexture(3, TextureData(glowmap->glowTexture));
         SetPixelSampler(3, 3, 1);
     }
@@ -1683,12 +1683,12 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
         if (blend == 1.0f)
             BSShaderManager_St_bLODFadeInProgress = false;
         BSLightingShaderMaterialLandscape* material =
-            static_cast<BSLightingShaderMaterialLandscape*>(geometry->shaderProperty->material);
+            static_cast<BSLightingShaderMaterialLandscape*>(geometry->shaderProperty->pMaterial);
         out[0] = material->tileParams.x;
-        out[1] = material->tileParams.y;
+        out[1] = material->tileParams.g;
         out[2] = lerpedcenter.x;
-        out[3] = lerpedcenter.y;
-        BSGraphics_gRenderer.SetTexture(14, TextureData(material->layerTexture));
+        out[3] = lerpedcenter.g;
+        BSGraphics_gRenderer.SetTexture(14, TextureData(material->spLandscapeLODBlendTexture));
         RendererShadowState* state = ShadowState();
         if (state->psAddress[14] != 0) {
             state->psSamplerBits |= 1u << 14;
@@ -1697,7 +1697,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
     }
     if (ConstantSlot slot = ConstantSlot(pixel, BSShader_pCurrentPixelShader->offsets[1])) {
         float* out = slot.Data();
-        const BSLightingShaderMaterialBase* material = property->material;
+        const BSLightingShaderMaterialBase* material = property->pMaterial;
         out[2] = material->backLightPower;
         out[3] = material->subsurfaceRolloff;
         if (features & (1u << 9)) {
@@ -1709,7 +1709,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
         }
     }
     if (ConstantSlot slot = ConstantSlot(pixel, BSShader_pCurrentPixelShader->offsets[7])) {
-        const BSLightingShaderMaterialBase* material = property->material;
+        const BSLightingShaderMaterialBase* material = property->pMaterial;
         float* out = slot.Data();
         if ((hasMerge || !(features & (1u << 28))) && !layered) {
             out[0] = material->wetPowerScale;
@@ -1719,7 +1719,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
             out[1] = -1.0f;
         }
     }
-    const BSLightingShaderMaterialBase* material = property->material;
+    const BSLightingShaderMaterialBase* material = property->pMaterial;
     if (ConstantSlot slot = ConstantSlot(pixel, BSShader_pCurrentPixelShader->offsets[8])) {
         float* out = slot.Data();
         out[0] = material->wetSpecScale;
@@ -1728,18 +1728,18 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
         out[3] = material->wetMetalness;
         if (layered) {
             const BSLightingShaderMaterialLandscape* landscape =
-                static_cast<const BSLightingShaderMaterialLandscape*>(property->material);
-            for (unsigned i = 0; i < landscape->layerCount; ++i) {
+                static_cast<const BSLightingShaderMaterialLandscape*>(property->pMaterial);
+            for (unsigned i = 0; i < landscape->uiNumLandscapeTextures; ++i) {
                 if (ConstantSlot slot = ConstantSlot(pixel, BSShader_pCurrentPixelShader->offsets[10 + i])) {
                     float* params = slot.Data();
-                    params[0] = landscape->specScale[i];
-                    params[1] = landscape->specPower[i];
-                    params[2] = landscape->specMin[i];
-                    params[3] = landscape->metalness[i];
+                    params[0] = landscape->fLandscape_WetnessControl_SpecScale[i];
+                    params[1] = landscape->fLandscape_WetnessControl_SpecPowerScale[i];
+                    params[2] = landscape->fLandscape_WetnessControl_SpecMin[i];
+                    params[3] = landscape->fLandscape_WetnessControl_Metalness[i];
                 }
             }
         } else {
-            BSLightingShaderMaterialBase* base = property->material;
+            BSLightingShaderMaterialBase* base = property->pMaterial;
             if (base->GetFeature() == 1) {
                 const BSLightingShaderMaterialEnvmap* envmap = static_cast<const BSLightingShaderMaterialEnvmap*>(base);
                 if (ConstantSlot slot = ConstantSlot(pixel, BSShader_pCurrentPixelShader->offsets[8])) {
@@ -1766,7 +1766,7 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
         }
     }
     if (apCurrentPass->eAccumulationHint == 10) {
-        const float fFadeAmount = (apCurrentPass->ucLODMode & 0x80) > 0 ? property->fadeNode->meshLODFade : property->fadeNode->currentFade;
+        const float fFadeAmount = (apCurrentPass->ucLODMode & 0x80) > 0 ? property->pFadeNode->meshLODFade : property->pFadeNode->fCurrentFade;
         SetStencil(11, static_cast<uint8_t>(static_cast<unsigned>(fFadeAmount * 31.0f)));
     } else {
         unsigned int stencilRef = property->stencilRef;
@@ -1792,11 +1792,11 @@ void BSDFPrePassShader::SetupGeometry(BSRenderPass* apCurrentPass) {
     if (domain) {
         UnmapGroup(domain);
         CheckCurrentThread();
-        BSGraphics_pContext->DSSetConstantBuffers(2, 1, &domain->buffer);
+        BSGraphics_pContext->DSSetConstantBuffers(2, 1, &domain->pBuffer);
     }
     if (hull) {
         UnmapGroup(hull);
         CheckCurrentThread();
-        BSGraphics_pContext->HSSetConstantBuffers(2, 1, &hull->buffer);
+        BSGraphics_pContext->HSSetConstantBuffers(2, 1, &hull->pBuffer);
     }
 }

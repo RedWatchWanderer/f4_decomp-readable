@@ -144,8 +144,8 @@ public:
   };
   NiPoint3 MaxExtent, MinExtent;
   struct StatePtr {
-    DefaultState *ptr;
-    StatePtr() : ptr(0) {}
+    DefaultState *pPtr;
+    StatePtr() : pPtr(0) {}
   } spDefaultState;
   NiPointer<NiCamera> spCamera;
   float fZRotation;
@@ -159,15 +159,15 @@ LocalMapCamera::LocalMapCamera()
   spCameraRoot->AttachChild(spCamera.ptr, true);
   SetZRotation(fZRotation);
   DefaultState *state = new DefaultState(this);
-  DefaultState *old = spDefaultState.ptr;
+  DefaultState *old = spDefaultState.pPtr;
   if (state != old) {
     if (state)
       _InterlockedIncrement(&state->refCount);
-    spDefaultState.ptr = state;
+    spDefaultState.pPtr = state;
     if (old && !_InterlockedDecrement(&old->refCount))
       delete old;
   }
-  SetCameraState(spDefaultState.ptr);
+  SetCameraState(spDefaultState.pPtr);
 }
 }   // namespace ns_LocalMapCamera_ctor
 
@@ -449,8 +449,8 @@ class LocalMapCamera : public TESCamera
 public:
     virtual ~LocalMapCamera() {}
 
-    float kMaxExtent[3];
-    float kMinExtent[3];
+    float MaxExtent[3];
+    float MinExtent[3];
     BSTSmartPointer<TESCameraState> spDefaultState;
     NiPointer<NiCamera> spCamera;
     float fZRotation;
@@ -505,17 +505,17 @@ class LocalMapRenderer;
 
 class NiAVObject : public NiRefObject {
 public:
-    const NiPoint3& GetWorldTranslate() const { return kWorldTranslate; }
-    bool GetFlag(unsigned __int64 mask) const { return (uiFlags & mask) != 0; }
+    const NiPoint3& GetWorldTranslate() const { return m_kWorld_m_Translate; }
+    bool GetFlag(unsigned __int64 mask) const { return (m_uFlags & mask) != 0; }
     bool GetAppCulled() const { return GetFlag(1); }
     // The cull setter occupies virtual slot 45.
     void SetAppCulled(bool abCull) {
         (*reinterpret_cast<void (***)(NiAVObject*, bool)>(this))[45](this, abCull);
     }
     char objectState[0xa0 - 0x10];
-    NiPoint3 kWorldTranslate;
+    NiPoint3 m_kWorld_m_Translate;
     char worldTail[0x108 - 0xac];
-    unsigned __int64 uiFlags;
+    unsigned __int64 m_uFlags;
     char boundState[0x120 - 0x110];
 };
 template <class T> class NiPointer {
@@ -619,8 +619,8 @@ class GridCellArray {
 public:
     void* vtbl;
     int iCenterX, iCenterY;
-    unsigned int uiSize;
-    unsigned int GetSize() const { return uiSize; }
+    unsigned int iDimension;
+    unsigned int GetSize() const { return iDimension; }
     GridCell* Get(unsigned int, unsigned int) const;
 };
 namespace BSContainer {
@@ -630,9 +630,9 @@ namespace {
 struct AccumulateSceneFunctor {
     BSContainer::ForEachResult operator()(TESObjectCELL&) const;
     explicit AccumulateSceneFunctor(LocalMapRenderer* renderer) : pRenderer(renderer) {}
-    void SetExterior(bool exterior) { bExterior = exterior; }
+    void SetExterior(bool exterior) { bAccumulateLand = exterior; }
     LocalMapRenderer* pRenderer;
-    bool bExterior;
+    bool bAccumulateLand;
 };
 int NearestCellSort(TESObjectCELL*, TESObjectCELL*);
 } // namespace
@@ -646,9 +646,9 @@ class TES {
 public:
     static TES* GetSingleton();
     TESObjectCELL* GetInteriorCell() const { return pInteriorCell; }
-    GridCellArray* GetGridCells() const { return pGridCells; }
+    GridCellArray* GetGridCells() const { return pGridCellA; }
     char tesHead[0x18];
-    GridCellArray* pGridCells;
+    GridCellArray* pGridCellA;
     char tesMid[0x58 - 0x20];
     TESObjectCELL* pInteriorCell;
     TESWorldSpace* GetWorldSpace() const;
@@ -684,9 +684,9 @@ class ScrapHeap;
 template <class T, class Alloc, int N> class BSTObjectArena : public Alloc {
 public:
     struct Page {
-        T items[N];
+        T cBuffer[N];
         Page* GetNext() const { return pNext; }
-        T* begin() { return items; }
+        T* begin() { return cBuffer; }
         T* end() { return begin() + N; }
         Page* pNext;
     };
@@ -882,7 +882,7 @@ inline Main* Main::GetSingleton() {
 }
 struct BSPortalGraph {
     char state[0x58];
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> AlwaysRenderArray;
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> m_kAlwaysRenderChildren;
 };
 class BSPortalGraphEntry {
 public:
@@ -905,15 +905,15 @@ public:
 };
 struct ImageSpaceEffect {
     char state[0xa8];
-    void SetActive(bool active) { bActive = active; }
-    bool bActive;
+    void SetActive(bool active) { bUseDynamicResolution = active; }
+    bool bUseDynamicResolution;
 };
 class ImageSpaceManager {
 public:
     static ImageSpaceManager* GetSingleton();
     char state[0x18];
-    ImageSpaceEffect* GetEffect(unsigned index) const { return pEffects[index]; }
-    ImageSpaceEffect** pEffects;
+    ImageSpaceEffect* GetEffect(unsigned index) const { return pEffectList_m_pBase[index]; }
+    ImageSpaceEffect** pEffectList_m_pBase;
 };
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
 inline ImageSpaceManager* ImageSpaceManager::GetSingleton() {
@@ -1191,7 +1191,7 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
     }
     BSPortalGraphEntry* pportalEntry = Main::GetSingleton()->GetCameraPortalGraphEntry();
     if (pportalEntry && pportalEntry->GetGraph())
-        BSShaderUtil::AccumulateSceneArray(pCamera, pportalEntry->GetGraph()->AlwaysRenderArray, Culler, false);
+        BSShaderUtil::AccumulateSceneArray(pCamera, pportalEntry->GetGraph()->m_kAlwaysRenderChildren, Culler, false);
     BSShaderUtil::AccumulateScene(pCamera, pscene->GetAt(9), Culler, false);
     BSShaderUtil::AccumulateScene(pCamera, pscene->GetAt(8), Culler, false);
     BSGraphics::SetUpdateEnabled(false);

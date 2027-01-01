@@ -6,10 +6,10 @@
 // @f4 0x1428c6ef0  bsshader/BSPSysSimpleColorModifier.cpp:329
 class NiColorA {
 public:
-    float m_fRed;
-    float m_fGreen;
-    float m_fBlue;
-    float m_fAlpha;
+    float r;
+    float g;
+    float b;
+    float a;
 
     bool NiColorA_operator_eq(const NiColorA* pkOther) const;
 };
@@ -54,7 +54,7 @@ bool BSPSysSimpleColorModifier::IsEqual(NiObject* pkObject)
 // @f4 0x1428c7180  bsshader/BSPSysSimpleColorModifier.cpp:81
 // Reference: saved FO3 particle color interpolation source (read-only), adapted to target's cache and alpha propagation.
 struct MyColorA {float r,g,b,a;};
-struct NiParticleInfo {float field0,field4,field8,m_fXValue,m_fYValue,field14,field18,field1c;};
+struct NiParticleInfo {float m_kVelocity_x,m_kVelocity_y,m_kVelocity_z,m_fAge,m_fLifeSpan,m_fLastUpdate,field18,field1c;};
 struct Type {const char* name;const Type* base;};extern const Type NiMeshPSysData_ms_RTTI;
 struct AlphaTarget {void BSShaderUtil_SetMaterialAlpha(float,bool);};
 struct Objects {
@@ -239,7 +239,7 @@ bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime
 
         pcurrentParticle = &pkParticleInfo3[us];
 
-        fNormAge3 = pcurrentParticle->m_fXValue / pcurrentParticle->m_fYValue;
+        fNormAge3 = pcurrentParticle->m_fAge / pcurrentParticle->m_fLifeSpan;
 
         if (fcolor1FadeDuration != 0.0 && fNormAge3 < m_fColor2Start)
 

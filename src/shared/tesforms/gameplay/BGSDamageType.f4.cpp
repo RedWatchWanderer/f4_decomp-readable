@@ -45,15 +45,15 @@ private:
 }
 
 struct OLD_Data {
-    unsigned int firstValue;
-    uint64_t secondValue;
+    unsigned int eResistance;
+    uint64_t pSpell;
 };
 
 class TESFile {
     char fileState[0x2b0];
-    unsigned short formVersion;
+    unsigned short m_currentform_sFormVersion;
     char chunkHeader[6];
-    unsigned int chunkSize;
+    unsigned int m_actualChunkSize;
 
 public:
     bool GetChunkData(void* data, unsigned int size);
@@ -62,15 +62,15 @@ public:
 
 // src: PC_PDB_2019 0x1402d1610
 template <> bool TESFile::GetChunkDataStructStream<OLD_Data>(OLD_Data& output) {
-    BSStreamer::BaseT<BSStreamer::ScrapAllocator> stream(chunkSize);
-    stream.SetVersion(formVersion);
+    BSStreamer::BaseT<BSStreamer::ScrapAllocator> stream(m_actualChunkSize);
+    stream.SetVersion(m_currentform_sFormVersion);
     const bool read = GetChunkData(stream.GetBuffer(), stream.GetSize());
     if (read) {
         unsigned int first = 0;
         unsigned int second = 0;
         stream >> first >> second;
-        output.firstValue = first;
-        output.secondValue = second;
+        output.eResistance = first;
+        output.pSpell = second;
     }
     return read;
 }

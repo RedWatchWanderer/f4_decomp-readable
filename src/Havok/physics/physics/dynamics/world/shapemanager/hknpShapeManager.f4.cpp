@@ -42,25 +42,25 @@ public:
         ~MutableShapeInfo();
     };
 
-    hkArray<MutableShapeInfo*> m_a00; // 0x00
-    hkArray<MutableShapeInfo*> m_a10; // 0x10
+    hkArray<MutableShapeInfo*> m_mutableShapeInfos; // 0x00
+    hkArray<MutableShapeInfo*> m_freeMutableShapeInfos; // 0x10
 
     ~hknpShapeManager();
 };
 
 hknpShapeManager::~hknpShapeManager() {
-    int n0 = m_a00.m_size;
+    int n0 = m_mutableShapeInfos.m_size;
     for (int i = 0; i < n0; ++i) {
-        MutableShapeInfo* p = m_a00.m_data[i];
+        MutableShapeInfo* p = m_mutableShapeInfos.m_data[i];
         if (p) {
             p->~MutableShapeInfo();
             hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             router->m_heap->blockFree(p, 0x28);
         }
     }
-    int n1 = m_a10.m_size;
+    int n1 = m_freeMutableShapeInfos.m_size;
     for (int i = 0; i < n1; ++i) {
-        MutableShapeInfo* p = m_a10.m_data[i];
+        MutableShapeInfo* p = m_freeMutableShapeInfos.m_data[i];
         if (p) {
             p->~MutableShapeInfo();
             hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -83,7 +83,7 @@ public:
         {
             return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(size));
         }
-        hknpShapeManager* m_manager;
+        hknpShapeManager* m_shapeManager;
         const hknpShape* m_shape;
         hkArray<hknpBodyId> m_bodyIds;
         void* m_next;
@@ -94,16 +94,16 @@ public:
 private:
     int findMutableShape(const hknpShape* shape) const
     {
-        const int numShapes = m_mutableShapes.getSize();
+        const int numShapes = m_mutableShapeInfos.getSize();
         for (int i = 0; i < numShapes; ++i) {
-            if (m_mutableShapes[i]->m_shape == shape)
+            if (m_mutableShapeInfos[i]->m_shape == shape)
                 return i;
         }
         return -1;
     }
 
-    hkArray<MutableShapeInfo*> m_mutableShapes;
-    hkArray<MutableShapeInfo*> m_freeMutableShapes;
+    hkArray<MutableShapeInfo*> m_mutableShapeInfos;
+    hkArray<MutableShapeInfo*> m_freeMutableShapeInfos;
 };
 
 // src: PC_PDB_2019 0x14174fc90
@@ -111,16 +111,16 @@ void hknpShapeManager::registerBodyWithMutableShape(hknpBody& body)
 {
     int index = findMutableShape(body.m_shape);
     if (index == -1) {
-        index = m_mutableShapes.getSize();
-        if (m_freeMutableShapes.isEmpty()) {
+        index = m_mutableShapeInfos.getSize();
+        if (m_freeMutableShapeInfos.isEmpty()) {
             MutableShapeInfo* info = new MutableShapeInfo(this);
-            m_mutableShapes.pushBack(info);
+            m_mutableShapeInfos.pushBack(info);
         } else {
-            m_mutableShapes.pushBack(m_freeMutableShapes.back());
-            m_freeMutableShapes.popBack();
+            m_mutableShapeInfos.pushBack(m_freeMutableShapeInfos.back());
+            m_freeMutableShapeInfos.popBack();
         }
-        m_mutableShapes[index]->init(body.m_shape);
+        m_mutableShapeInfos[index]->init(body.m_shape);
     }
-    m_mutableShapes[index]->m_bodyIds.pushBack(body.m_id);
+    m_mutableShapeInfos[index]->m_bodyIds.pushBack(body.m_id);
 }
 }   // namespace ns_hknpShapeManager_registerBodyWithMutableShape

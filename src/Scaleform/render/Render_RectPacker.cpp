@@ -41,12 +41,12 @@ struct Scaleform_ArrayPagedBase_operator_index_NodeType_Array
     Scaleform_ArrayPagedBase_operator_index_NodeType_Item* Scaleform_ArrayPagedBase_operator_index_NodeType(uint64_t index);
 
     uint8_t               unk00[0x20];
-    Scaleform_ArrayPagedBase_operator_index_NodeType_Item** pages; // 0x20
+    Scaleform_ArrayPagedBase_operator_index_NodeType_Item** Pages; // 0x20
 };
 
 Scaleform_ArrayPagedBase_operator_index_NodeType_Item* Scaleform_ArrayPagedBase_operator_index_NodeType_Array::Scaleform_ArrayPagedBase_operator_index_NodeType(uint64_t index)
 {
-    return &pages[index >> 8][index & 0xff];
+    return &Pages[index >> 8][index & 0xff];
 }
 
 // @f4 0x142451330  Scaleform/kernel/sf_arraypaged.h:327
@@ -57,12 +57,12 @@ struct Scaleform_ArrayPagedBase_operator_index_RectType_Struct
     uint16_t unk02;
     uint32_t unk04;
     uint8_t unk08[0x18];
-    void* unk20;
+    void* Pages;
 };
 
 extern "C" void* Scaleform_ArrayPagedBase_operator_index_RectType(Scaleform_ArrayPagedBase_operator_index_RectType_Struct* self, uint64_t rdx)
 {
-    void** r8_ptr = (void**)self->unk20;
+    void** r8_ptr = (void**)self->Pages;
     uint8_t dl = (uint8_t)(rdx & 0xFF);
     uint64_t r9 = rdx >> 8;
     uint64_t rcx = (uint64_t)dl + (uint64_t)dl * 2;
@@ -74,24 +74,24 @@ extern "C" void* Scaleform_ArrayPagedBase_operator_index_RectType(Scaleform_Arra
 // @f4 0x142451350  Scaleform/kernel/sf_allocator.h:270
 struct DataBlock7
 {
-    uint32_t field00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0c;
-    uint32_t field10;
-    uint32_t field14;
-    uint32_t field18;
+    uint32_t x;
+    uint32_t y;
+    uint32_t Width;
+    uint32_t Height;
+    uint32_t Id;
+    uint32_t Node1;
+    uint32_t Node2;
 };
 
 extern "C" void Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_NodeType_Construct(DataBlock7* dest, DataBlock7* src)
 {
-    dest->field00 = src->field00;
-    dest->field04 = src->field04;
-    dest->field08 = src->field08;
-    dest->field0c = src->field0c;
-    dest->field10 = src->field10;
-    dest->field14 = src->field14;
-    dest->field18 = src->field18;
+    dest->x = src->x;
+    dest->y = src->y;
+    dest->Width = src->Width;
+    dest->Height = src->Height;
+    dest->Id = src->Id;
+    dest->Node1 = src->Node1;
+    dest->Node2 = src->Node2;
 }
 
 // @f4 0x142451380  Scaleform/kernel/sf_allocator.h:270
@@ -108,19 +108,19 @@ uint64_t ShiftLeftQwordAt10By6(const uint64_t* fields) {
 
 // @f4 0x1424513a0  Scaleform/kernel/sf_arraypaged.h:236
 namespace ns_Scaleform_ArrayPagedBase_GetCapacity_NodeType {
-class ShiftedValueOwner {
+class Scaleform_ArrayPagedBase {
 public:
     uint64_t Scaleform_ArrayPagedBase_GetCapacity_NodeType() const;
 
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t value;
+    uint64_t Size;
+    uint64_t NumPages;
 };
 
 // Returns the stored value shifted up by one byte.
-uint64_t ShiftedValueOwner::Scaleform_ArrayPagedBase_GetCapacity_NodeType() const
+uint64_t Scaleform_ArrayPagedBase::Scaleform_ArrayPagedBase_GetCapacity_NodeType() const
 {
-    return value << 8;
+    return NumPages << 8;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_NodeType
 
@@ -132,19 +132,19 @@ uint64_t ShiftLeftQwordAt10By4(const uint64_t* fields) {
 
 // @f4 0x1424513c0  Scaleform/kernel/sf_arraypaged.h:236
 namespace ns_Scaleform_ArrayPagedBase_GetCapacity_RectType {
-class ShiftedValueOwner {
+class Scaleform_ArrayPagedBase {
 public:
     uint64_t Scaleform_ArrayPagedBase_GetCapacity_RectType() const;
 
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t value;
+    uint64_t Size;
+    uint64_t NumPages;
 };
 
 // Returns the stored value shifted up by one byte.
-uint64_t ShiftedValueOwner::Scaleform_ArrayPagedBase_GetCapacity_RectType() const
+uint64_t Scaleform_ArrayPagedBase::Scaleform_ArrayPagedBase_GetCapacity_RectType() const
 {
-    return value << 8;
+    return NumPages << 8;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_RectType
 
@@ -152,48 +152,48 @@ uint64_t ShiftedValueOwner::Scaleform_ArrayPagedBase_GetCapacity_RectType() cons
 struct Obj
 {
     char pad00[0x10];
-    uint64_t a;     // 0x10
-    uint64_t b;     // 0x18
+    uint64_t NumPages;     // 0x10
+    uint64_t MaxPages;     // 0x18
 };
 
 uint64_t Scaleform_ArrayPagedBase_GetNumBytes_uint(Obj* self)
 {
-    return ((self->a * 32) + self->b) * 8;
+    return ((self->NumPages * 32) + self->MaxPages) * 8;
 }
 
 // @f4 0x1424513f0  Scaleform/kernel/sf_arraypaged.h:241
 namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_NodeType {
-struct Object;
+struct Scaleform_ArrayPagedBase;
 
-struct Object
+struct Scaleform_ArrayPagedBase
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 NumPages;
+	unsigned __int64 MaxPages;
 };
 
-unsigned __int64 Scaleform_ArrayPagedBase_GetNumBytes_NodeType(Object* apThis)
+unsigned __int64 Scaleform_ArrayPagedBase_GetNumBytes_NodeType(Scaleform_ArrayPagedBase* apThis)
 {
 
-	return ((apThis->u10 * 0x380) + apThis->u18) << 3;
+	return ((apThis->NumPages * 0x380) + apThis->MaxPages) << 3;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_NodeType
 
 // @f4 0x142451410  Scaleform/kernel/sf_arraypaged.h:241
 namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_PackType {
-struct Object;
+struct Scaleform_ArrayPagedBase;
 
-struct Object
+struct Scaleform_ArrayPagedBase
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 NumPages;
+	unsigned __int64 MaxPages;
 };
 
-unsigned __int64 Scaleform_ArrayPagedBase_GetNumBytes_PackType(Object* apThis)
+unsigned __int64 Scaleform_ArrayPagedBase_GetNumBytes_PackType(Scaleform_ArrayPagedBase* apThis)
 {
 
-	return ((apThis->u10 << 4) + apThis->u18) << 3;
+	return ((apThis->NumPages << 4) + apThis->MaxPages) << 3;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_GetNumBytes_PackType
 
@@ -201,15 +201,15 @@ unsigned __int64 Scaleform_ArrayPagedBase_GetNumBytes_PackType(Object* apThis)
 struct Scaleform_ArrayPagedBase_GetNumBytes_RectType_Context
 {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
 };
 
 extern "C" uint64_t Scaleform_ArrayPagedBase_GetNumBytes_RectType(Scaleform_ArrayPagedBase_GetNumBytes_RectType_Context* self)
 {
-    uint64_t rax = self->unk10;
-    uint64_t rdx = self->unk18;
+    uint64_t rax = self->NumPages;
+    uint64_t rdx = self->MaxPages;
 
     rax = (rax + rax * 2);
     rax = (rax << 7) + rdx;
@@ -220,38 +220,38 @@ extern "C" uint64_t Scaleform_ArrayPagedBase_GetNumBytes_RectType(Scaleform_Arra
 // The object whose element counts determine the total size.  src: reasoned name
 struct SizedObject {
     unsigned char pad00[0x28];  // 0x028
-    uint64_t f28;               // 0x028
-    uint64_t f30;               // 0x030
+    uint64_t SrcRects_NumPages;               // 0x028
+    uint64_t SrcRects_MaxPages;               // 0x030
     unsigned char pad38[0x18];  // 0x038
-    uint64_t f50;               // 0x050
-    uint64_t f58;               // 0x058
+    uint64_t PackedRects_NumPages;               // 0x050
+    uint64_t PackedRects_MaxPages;               // 0x058
     unsigned char pad60[0x18];  // 0x060
-    uint64_t f78;               // 0x078
-    uint64_t f80;               // 0x080
+    uint64_t Packs_NumPages;               // 0x078
+    uint64_t Packs_MaxPages;               // 0x080
     unsigned char pad88[0x18];  // 0x088
-    uint64_t fA0;               // 0x0a0
-    uint64_t fA8;               // 0x0a8
+    uint64_t PackTree_NumPages;               // 0x0a0
+    uint64_t PackTree_MaxPages;               // 0x0a8
     unsigned char padB0[0x18];  // 0x0b0
-    uint64_t fC8;               // 0x0c8
-    uint64_t fD0;               // 0x0d0
+    uint64_t Failed_NumPages;               // 0x0c8
+    uint64_t Failed_MaxPages;               // 0x0d0
 };
 
 // Total size of the object's arrays.  src: reasoned name
 uint64_t Scaleform_Render_RectPacker_GetNumBytes(SizedObject* self)
 {
-    return (16 * (self->f78 + 2 * (self->fC8 + 28 * self->fA0 + 12 * (self->f28 + self->f50)))
-            + self->fD0 + self->fA8 + self->f80 + self->f58 + self->f30) * 8;
+    return (16 * (self->Packs_NumPages + 2 * (self->Failed_NumPages + 28 * self->PackTree_NumPages + 12 * (self->SrcRects_NumPages + self->PackedRects_NumPages)))
+            + self->Failed_MaxPages + self->PackTree_MaxPages + self->Packs_MaxPages + self->PackedRects_MaxPages + self->SrcRects_MaxPages) * 8;
 }
 
 // @f4 0x1424514a0  Scaleform/kernel/sf_arraypaged.h:317
 namespace ns_Scaleform_ArrayPagedBase_GetSize_NodeType {
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* Size;
 };
 
 void* Scaleform_ArrayPagedBase_GetSize_NodeType(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_GetSize_NodeType
 
@@ -259,11 +259,11 @@ void* Scaleform_ArrayPagedBase_GetSize_NodeType(UnkObject* self) {
 namespace ns_Scaleform_ArrayPagedBase_GetSize_RectType {
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* Size;
 };
 
 void* Scaleform_ArrayPagedBase_GetSize_RectType(UnkObject* self) {
-    return self->unk08;
+    return self->Size;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_GetSize_RectType
 
@@ -296,7 +296,7 @@ public:
         int Split[2];
         int Flags;
     };
-    struct PackType { unsigned Start, Count; };
+    struct PackType { unsigned StartRect, NumRects; };
 
     void Pack();
 private:
@@ -310,7 +310,7 @@ public:
     ArrayPagedLH<RectType, 8> PackedRects;
     ArrayPagedLH<PackType, 4> Packs;
     ArrayPagedLH<NodeType, 8> PackTree;
-    char rest[224 - 184];
+    char Failed[224 - 184];
 };
 
 extern "C" void Scaleform_Alg_QuickSortSliced_ArrayPagedLH_POD(void* arr, size_t b, size_t e, bool (*cmp)(const RectPacker::RectType&, const RectPacker::RectType&));
@@ -351,9 +351,9 @@ void RectPacker::Pack()
             packRects(0, 0);
             if (NumPacked > before) {
                 PackType pack;
-                pack.Start = (unsigned)PackedRects.Size;
+                pack.StartRect = (unsigned)PackedRects.Size;
                 emitPacked();
-                pack.Count = (unsigned)PackedRects.Size - pack.Start;
+                pack.NumRects = (unsigned)PackedRects.Size - pack.StartRect;
                 Packs.PushBack(pack);
             }
         } while (NumPacked < SrcRects.Size);
@@ -366,61 +366,61 @@ void RectPacker::Pack()
 // @f4 0x142451650  Scaleform/kernel/sf_arraypaged.h:181
 namespace ns_Scaleform_ArrayPagedBase_PushBack_NodeType {
 struct NodeType {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
+    uint32_t x;
+    uint32_t y;
+    uint32_t Width;
+    uint32_t Height;
+    uint32_t Id;
+    uint32_t Node1;
+    uint32_t Node2;
 };
 
-struct ChunkedList {
+struct Scaleform_ArrayPagedBase {
     uint64_t unk00;
-    uint64_t count;
-    uint64_t chunkCount;
-    uint64_t unk18;
-    NodeType** chunks;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
+    NodeType** Pages;
 };
 
-void Scaleform_ArrayPagedBase_allocatePage_NodeType(ChunkedList* list, uint64_t chunk);
+void Scaleform_ArrayPagedBase_allocatePage_NodeType(Scaleform_ArrayPagedBase* list, uint64_t chunk);
 
-void Scaleform_ArrayPagedBase_PushBack_NodeType(ChunkedList* self, const NodeType* val)
+void Scaleform_ArrayPagedBase_PushBack_NodeType(Scaleform_ArrayPagedBase* self, const NodeType* val)
 {
-    uint64_t chunk = self->count >> 8;
-    if (chunk >= self->chunkCount)
+    uint64_t chunk = self->Size >> 8;
+    if (chunk >= self->NumPages)
         Scaleform_ArrayPagedBase_allocatePage_NodeType(self, chunk);
-    NodeType* slot = self->chunks[chunk] + (uint8_t)self->count;
+    NodeType* slot = self->Pages[chunk] + (uint8_t)self->Size;
     *slot = *val;
-    ++self->count;
+    ++self->Size;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_NodeType
 
 // @f4 0x1424516d0  Scaleform/kernel/sf_arraypaged.h:181
 namespace ns_Scaleform_ArrayPagedBase_PushBack_PackType {
 // A segmented array of pointers: 16 items per block.
-struct BlockList {
+struct Scaleform_ArrayPagedBase {
     void* vftable;       // 00
-    uint64_t count;      // 08
-    uint64_t blockCount; // 10
+    uint64_t Size;      // 08
+    uint64_t NumPages; // 10
     char pad18[8];
-    void*** blocks;      // 20
+    void*** Pages;      // 20
 
     void Scaleform_ArrayPagedBase_PushBack_PackType(void* const& item);
 };
 // Make room for block `block`.
-void Scaleform_ArrayPagedBase_allocatePage_PackType(BlockList* list, uint64_t block);
+void Scaleform_ArrayPagedBase_allocatePage_PackType(Scaleform_ArrayPagedBase* list, uint64_t block);
 
 // Append `item`, adding a block when the last one is full.
-void BlockList::Scaleform_ArrayPagedBase_PushBack_PackType(void* const& val)
+void Scaleform_ArrayPagedBase::Scaleform_ArrayPagedBase_PushBack_PackType(void* const& val)
 {
-    uint64_t block = count >> 4;
-    if (block >= blockCount)
+    uint64_t block = Size >> 4;
+    if (block >= NumPages)
     {
         Scaleform_ArrayPagedBase_allocatePage_PackType(this, block);
     }
-    blocks[block][count & 0xf] = val;
-    ++count;
+    Pages[block][Size & 0xf] = val;
+    ++Size;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_PushBack_PackType
 
@@ -428,22 +428,22 @@ void BlockList::Scaleform_ArrayPagedBase_PushBack_PackType(void* const& val)
 namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_NodeType {
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_NodeType(void* self, uint64_t index);
 
-struct Cls {
+struct Scaleform_ArrayPagedBase {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void** unk20;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
+    void** Pages;
 };
 
-extern "C" void* Scaleform_ArrayPagedBase_acquireDataPtr_NodeType(Cls* self)
+extern "C" void* Scaleform_ArrayPagedBase_acquireDataPtr_NodeType(Scaleform_ArrayPagedBase* self)
 {
-    uint64_t index = self->unk08 >> 8;
-    if (index >= self->unk10) {
+    uint64_t index = self->Size >> 8;
+    if (index >= self->NumPages) {
         Scaleform_ArrayPagedBase_allocatePage_NodeType(self, index);
     }
     uint64_t stride = static_cast<uint64_t>(*(reinterpret_cast<uint8_t*>(self) + 8));
-    return reinterpret_cast<uint8_t*>(self->unk20[index]) + stride * 0x1C;
+    return reinterpret_cast<uint8_t*>(self->Pages[index]) + stride * 0x1C;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_NodeType
 
@@ -452,21 +452,21 @@ namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_PackType {
 // Scaleform_ArrayPagedBase_allocatePage_PackType grows the page table and allocates the requested page.
 void Scaleform_ArrayPagedBase_allocatePage_PackType(void* obj, uint64_t index);
 
-// A paged table: unk08 packs a page index (high bits) and a 16-byte slot (low 4 bits).
-struct Scaleform_ArrayPagedBase_acquireDataPtr_PackType_PageTable {
+// A paged table: Size packs a page index (high bits) and a 16-byte slot (low 4 bits).
+struct Scaleform_ArrayPagedBase {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t** unk20;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
+    uint64_t** Pages;
 };
 
-void* Scaleform_ArrayPagedBase_acquireDataPtr_PackType(Scaleform_ArrayPagedBase_acquireDataPtr_PackType_PageTable* self) {
-    uint64_t page = self->unk08 >> 4;
-    if (page >= self->unk10)
+void* Scaleform_ArrayPagedBase_acquireDataPtr_PackType(Scaleform_ArrayPagedBase* self) {
+    uint64_t page = self->Size >> 4;
+    if (page >= self->NumPages)
         Scaleform_ArrayPagedBase_allocatePage_PackType(self, page);
-    uint32_t slot = (uint32_t)self->unk08 & 0xfu;
-    return &self->unk20[page][slot];
+    uint32_t slot = (uint32_t)self->Size & 0xfu;
+    return &self->Pages[page][slot];
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_PackType
 
@@ -483,14 +483,14 @@ struct MemoryHeap {
     virtual void* AllocAutoHeap(void* owner, size_t sz, AllocInfo* info);
 };
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
-struct PagedArr {
+struct Scaleform_ArrayPagedBase {
     void* pad;
     unsigned __int64 Size;
     unsigned __int64 NumPages;
     unsigned __int64 MaxPages;
     void** Pages;
 };
-void Scaleform_ArrayPagedBase_allocatePage_NodeType(PagedArr* a, unsigned __int64 nb)
+void Scaleform_ArrayPagedBase_allocatePage_NodeType(Scaleform_ArrayPagedBase* a, unsigned __int64 nb)
 {
     AllocInfo info;
     if (nb >= a->MaxPages) {
@@ -575,7 +575,7 @@ public:
     {
         unsigned x;
         unsigned y;
-        unsigned id;
+        unsigned Id;
     };
 };
 
@@ -635,13 +635,13 @@ class RectPacker
 public:
     struct RectType
     {
-        unsigned int x, y, id;
+        unsigned int x, y, Id;
     };
     struct NodeType
     {
         unsigned int x, y;
         unsigned int pad08, pad0c;
-        unsigned int id;
+        unsigned int Id;
         unsigned int pad14, pad18;
     };
     struct PackType {};
@@ -668,12 +668,12 @@ void RectPacker::emitPacked()
     for (size_t i = 0; i < PackTree.GetSize(); ++i)
     {
         const NodeType& node = PackTree[i];
-        if (node.id != 0xffffffff)
+        if (node.Id != 0xffffffff)
         {
             RectType r;
             r.x = node.x;
             r.y = node.y;
-            r.id = node.id;
+            r.Id = node.Id;
             PackedRects.PushBack(r);
         }
     }
@@ -706,7 +706,7 @@ namespace Render {
 class RectPacker {
 private:
     struct RectType {
-        unsigned w, h, id;
+        unsigned x, y, Id;
     };
 
     struct NodeType {
@@ -722,33 +722,33 @@ private:
     unsigned Width, Height;
     unsigned NumPacked;
     unsigned MinWidth, MinHeight;
-    PagedStorage<RectType, 8> Rects;
+    PagedStorage<RectType, 8> SrcRects;
     PagedStorage<RectType, 8> PackedRects;
     PagedStorage<uint64_t, 4> Packs;
-    PagedStorage<NodeType, 8> Nodes;
+    PagedStorage<NodeType, 8> PackTree;
 };
 
 // src: PC_PDB_2019 0x1424519e0
 void RectPacker::packRects(unsigned nodeIdx, unsigned start)
 {
-    NodeType* node = &Nodes[nodeIdx];
+    NodeType* node = &PackTree[nodeIdx];
     while (node->w >= MinWidth && node->h >= MinHeight) {
         size_t rectIndex = start;
         RectType* rect;
         for (;; ++rectIndex) {
-            if (rectIndex >= Rects.GetSize())
+            if (rectIndex >= SrcRects.GetSize())
                 return;
-            rect = &Rects[rectIndex];
-            if (!(rect->id & PackedFlag) && rect->w <= node->w && rect->h <= node->h)
+            rect = &SrcRects[rectIndex];
+            if (!(rect->Id & PackedFlag) && rect->x <= node->w && rect->y <= node->h)
                 break;
         }
         splitSpace(nodeIdx, *rect);
-        rect->id |= PackedFlag;
+        rect->Id |= PackedFlag;
         ++NumPacked;
         start = static_cast<unsigned>(rectIndex);
         packRects(node->left, start);
         nodeIdx = node->right;
-        node = &Nodes[nodeIdx];
+        node = &PackTree[nodeIdx];
     }
 }
 } }

@@ -25,8 +25,8 @@ struct hkbNodeInfo
     hkbNode* m_node;
     hkbNode* m_nodeTemplate;
     hkbBehaviorGraph* m_behavior;
-    hkReferencedObject* m_internalState;
-    hkUint64 m_activationState;
+    hkReferencedObject* m_rootwardmostParentClone;
+    hkUint64 m_parentClone;
     hkArray<hkbNodeChildInfo> m_activeChildren;
 };
 
@@ -53,7 +53,7 @@ public:
     // src: reasoned name for the output array in getChildren.
     struct ChildrenInfo
     {
-        hkArray<hkbNodeChildInfo>* m_children;
+        hkArray<hkbNodeChildInfo>* m_childInfos;
     };
 
     enum GetChildrenFlags
@@ -84,7 +84,7 @@ class hkLocalArray : public hkArrayBase<T>
 {
 public:
     explicit __forceinline hkLocalArray(int capacity)
-        : m_localCapacity(capacity)
+        : m_initialCapacity(capacity)
     {
         m_localMemory = this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
         this->m_capacityAndFlags = capacity | hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
@@ -100,13 +100,13 @@ public:
         if (m_localMemory == this->m_data) {
             this->clear();
         }
-        hkDeallocateStack(m_localMemory, m_localCapacity);
+        hkDeallocateStack(m_localMemory, m_initialCapacity);
         this->_clearAndDeallocate(hkContainerHeapAllocator().get(this));
     }
 
 private:
     T* m_localMemory;
-    int m_localCapacity;
+    int m_initialCapacity;
 };
 
 template <>

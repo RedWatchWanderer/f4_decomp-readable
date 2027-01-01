@@ -194,7 +194,7 @@ public:
     virtual bool IsEqual(NiObject* pkObject);   // slot 31
 
     SequenceArray m_kSequenceArray;             // +0x48
-    unsigned char m_aucUnused60[0x10];          // +0x60
+    unsigned char m_kActiveSequences[0x10];          // +0x60
     StringMap     m_kStringMap;                 // +0x70
     unsigned char m_aucUnusedA0[0x28];          // +0xA0 .. +0xC8
 };
@@ -572,8 +572,8 @@ struct NiTObjectSet
 {
     ~NiTObjectSet() { NiTNewInterface<T>::Deallocate(m_pBase); }
     T* m_pBase;
-    uint32_t m_uiMaxSize;
-    uint32_t m_uiSize;
+    uint32_t m_uiAlloced;
+    uint32_t m_uiUsed;
 };
 
 template <class T>
@@ -604,7 +604,7 @@ NiControllerManager::~NiControllerManager()
 {
     m_kSequenceArray.RemoveAll();
     BSAnimNoteListener* listener = pListener;
-    m_kTempBlendSeqs.m_uiSize = 0;
+    m_kTempBlendSeqs.m_uiUsed = 0;
     delete listener;
 }
 }   // namespace ns_NiControllerManager_dtor
@@ -909,9 +909,9 @@ public:
     bool AddSequence(NiControllerSequence* pkSequence, const BSFixedString& kName, bool bStoreTargets = true);
 
     NiTObjectArray<NiPointer<NiControllerSequence> > m_kSequenceArray;
-    void* m_kActiveSequencesBase;
-    unsigned int m_kActiveSequencesAlloced;
-    unsigned int m_kActiveSequencesUsed;
+    void* m_kActiveSequences_m_pBase;
+    unsigned int m_kActiveSequences_m_uiAlloced;
+    unsigned int m_kActiveSequences_m_uiUsed;
     BSTHashMap<BSFixedString, NiControllerSequence*> m_kStringMap;
 };
 
@@ -1258,9 +1258,9 @@ public:
     bool AddSequence(NiControllerSequence* pkSequence, const BSFixedString& kName, bool bStoreTargets = true);
 
     NiTObjectArray<NiPointer<NiControllerSequence> > m_kSequenceArray;
-    void* m_kActiveSequencesBase;
-    unsigned int m_kActiveSequencesAlloced;
-    unsigned int m_kActiveSequencesUsed;
+    void* m_kActiveSequences_m_pBase;
+    unsigned int m_kActiveSequences_m_uiAlloced;
+    unsigned int m_kActiveSequences_m_uiUsed;
     BSTHashMap<BSFixedString, NiControllerSequence*> m_kStringMap;
 };
 
@@ -1638,9 +1638,9 @@ public:
     bool AddSequence(NiControllerSequence* pkSequence, const BSFixedString& kName, bool bStoreTargets = true);
 
     NiTObjectArray<NiPointer<NiControllerSequence> > m_kSequenceArray;
-    void* m_kActiveSequencesBase;
-    unsigned int m_kActiveSequencesAlloced;
-    unsigned int m_kActiveSequencesUsed;
+    void* m_kActiveSequences_m_pBase;
+    unsigned int m_kActiveSequences_m_uiAlloced;
+    unsigned int m_kActiveSequences_m_uiUsed;
     BSTHashMap<BSFixedString, NiControllerSequence*> m_kStringMap;
 };
 
@@ -1996,9 +1996,9 @@ public:
     bool AddSequence(NiControllerSequence* pkSequence, const BSFixedString& kName, bool bStoreTargets = true);
 
     NiTObjectArray<NiPointer<NiControllerSequence> > m_kSequenceArray;
-    void* m_kActiveSequencesBase;
-    unsigned int m_kActiveSequencesAlloced;
-    unsigned int m_kActiveSequencesUsed;
+    void* m_kActiveSequences_m_pBase;
+    unsigned int m_kActiveSequences_m_uiAlloced;
+    unsigned int m_kActiveSequences_m_uiUsed;
     BSTHashMap<BSFixedString, NiControllerSequence*> m_kStringMap;
 };
 
@@ -2201,26 +2201,26 @@ template <class Entry>
 class BSTScatterTableIterator {
 public:
     BSTScatterTableIterator() {}
-    BSTScatterTableIterator(Entry* apEntry, Entry* apEnd) : pEntry(apEntry), pEnd(apEnd) {}
+    BSTScatterTableIterator(Entry* apEntry, Entry* apEnd) : pCurr(apEntry), pEnd(apEnd) {}
     ~BSTScatterTableIterator() {}
     BSTScatterTableIterator& operator=(const BSTScatterTableIterator& arOther)
     {
-        pEntry = arOther.pEntry;
+        pCurr = arOther.pCurr;
         pEnd = arOther.pEnd;
         return *this;
     }
-    bool AtFree() const { return pEntry < pEnd && !pEntry->pNext; }
+    bool AtFree() const { return pCurr < pEnd && !pCurr->pNext; }
     void SkipFree()
     {
         while (AtFree())
-            ++pEntry;
+            ++pCurr;
     }
-    bool operator!=(const BSTScatterTableIterator& arOther) const { return pEntry != arOther.pEntry; }
+    bool operator!=(const BSTScatterTableIterator& arOther) const { return pCurr != arOther.pCurr; }
     BSTScatterTableIterator& operator++()
     {
         do {
-            ++pEntry;
-        } while (pEntry < pEnd && !pEntry->pNext);
+            ++pCurr;
+        } while (pCurr < pEnd && !pCurr->pNext);
         return *this;
     }
     // Q14: the entry is read through the address of the member; the game keeps the iterator's entry pointer in
@@ -2228,12 +2228,12 @@ public:
     template <class V>
     void GetValue(V& arValue) const
     {
-        Entry* const* ppEntry = &pEntry;
+        Entry* const* ppEntry = &pCurr;
         if (*ppEntry)
             arValue = (*ppEntry)->kValue;
     }
 
-    Entry* pEntry;
+    Entry* pCurr;
     Entry* pEnd;
 };
 
@@ -2263,7 +2263,7 @@ public:
     {
         iterator kBegin(0, 0);
         if (pEntries) {
-            kBegin.pEntry = pEntries;
+            kBegin.pCurr = pEntries;
             kBegin.pEnd = pEntries + this->uiSize;
             kBegin.SkipFree();
         }
@@ -2277,7 +2277,7 @@ public:
     // Q14: __forceinline is shaping: the game has the removal inline in this function
     __forceinline iterator erase(iterator& arIt)
     {
-        entry_type* pEntry = arIt.pEntry;
+        entry_type* pEntry = arIt.pCurr;
         iterator kNext(pEntry, arIt.pEnd);
         if (pEntry) {
             entry_type* pRemove = pEntry->pNext;
@@ -2290,13 +2290,13 @@ public:
                         pPrev->pNext = const_cast<entry_type*>(this->pSentinel);
                     }
                     pRemove = pEntry;
-                    kNext.pEntry = pEntry + 1;
+                    kNext.pCurr = pEntry + 1;
                 } else {
                     pEntry->kKey = pRemove->kKey;
                     pEntry->kValue = pRemove->kValue;
                     pEntry->pNext = pRemove->pNext;
                     if (pRemove < pEntry)
-                        kNext.pEntry = pEntry + 1;
+                        kNext.pCurr = pEntry + 1;
                 }
                 pRemove->pNext = 0;
                 pRemove->kKey.~key_type();
@@ -2467,30 +2467,30 @@ void BSCRC32_GenerateCRC_uint64(unsigned *, unsigned __int64, unsigned);
 class NiCloningProcess {
 public:
   struct Node {
-    NiObject *key;
-    NiObject *value;
-    Node *next;
+    NiObject *Key;
+    NiObject *Value;
+    Node *pNext;
   };
   void *allocator;
-  unsigned flags, capacity, freeCount, lastFree;
-  Node *sentinel;
+  unsigned flags, m_kCloneMap_uiSize, m_kCloneMap_uiFree, m_kCloneMap_uiLastFree;
+  Node *m_kCloneMap_pTerminator;
   void *allocStorage;
-  Node *entries;
+  Node *m_kCloneMap_pTable;
 
   Node *Find(NiObject *key) const {
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<unsigned __int64>(key), 0);
     Node *found = 0;
-    if (entries) {
-      Node *node = entries + (hash & (capacity - 1));
-      if (node && node->next) {
+    if (m_kCloneMap_pTable) {
+      Node *node = m_kCloneMap_pTable + (hash & (m_kCloneMap_uiSize - 1));
+      if (node && node->pNext) {
         do {
-          if (node->key == key) {
+          if (node->Key == key) {
             found = node;
             break;
           }
-          node = node->next;
-        } while (node && node != sentinel);
+          node = node->pNext;
+        } while (node && node != m_kCloneMap_pTerminator);
       }
     }
     return found;
@@ -2499,14 +2499,14 @@ public:
     Node *found = Find(key);
     bool exists = found != 0;
     if (exists)
-      value = found->value;
+      value = found->Value;
     return exists;
   }
 };
 template <class T> struct NiTObjectArray {
   void *methods;
-  T *data;
-  unsigned short capacity, size, effectiveSize, growBy;
+  T *m_pBase;
+  unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 };
 template <class T> struct NiTObjectSet {
   T *data;
@@ -2544,8 +2544,8 @@ void NiControllerManager::ProcessClone(NiCloningProcess &kCloning) {
   NiTimeController_ProcessClone(kCloning);
   const NiTObjectArray<NiPointer<NiControllerSequence>> &sequences =
       m_kSequenceArray;
-  for (unsigned i = 0; i < sequences.size; ++i) {
-    NiControllerSequence *sequence = sequences.data[i].ptr;
+  for (unsigned i = 0; i < sequences.m_usSize; ++i) {
+    NiControllerSequence *sequence = sequences.m_pBase[i].ptr;
     if (sequence) {
       sequence->ProcessClone(kCloning);
       sequence->NiControllerSequence_StoreTargets(target);
@@ -2588,11 +2588,11 @@ public:
 
     void SetSize(unsigned int maxSize);
 
-    T* base;               // +08
-    uint16_t maxSize;      // +10
-    uint16_t size;         // +12 (one past the last used slot)
-    uint16_t emptyCount;   // +14 (used slots)
-    uint16_t growBy;       // +16
+    T* m_pBase;               // +08
+    uint16_t m_usMaxSize;      // +10
+    uint16_t m_usSize;         // +12 (one past the last used slot)
+    uint16_t m_usESize;   // +14 (used slots)
+    uint16_t m_usGrowBy;       // +16
 };
 
 // Changes the capacity: items past the new size are released, the rest are moved to a new block.
@@ -2601,30 +2601,30 @@ template <>
 void NiTArray<NiPointer<NiControllerSequence>, NiTNewInterface<NiPointer<NiControllerSequence> > >::SetSize(unsigned int uiMaxSize)
 {
     uint16_t newMax = static_cast<uint16_t>(uiMaxSize);
-    if (newMax == maxSize) {
+    if (newMax == m_usMaxSize) {
         return;
     }
-    if (newMax < size) {
-        for (uint16_t i = newMax; i < size; i++) {
-            if (base[i] != NiPointer<NiControllerSequence>(0)) {
-                base[i] = NiPointer<NiControllerSequence>(0);
-                emptyCount--;
+    if (newMax < m_usSize) {
+        for (uint16_t i = newMax; i < m_usSize; i++) {
+            if (m_pBase[i] != NiPointer<NiControllerSequence>(0)) {
+                m_pBase[i] = NiPointer<NiControllerSequence>(0);
+                m_usESize--;
             }
         }
-        size = newMax;
+        m_usSize = newMax;
     }
-    NiPointer<NiControllerSequence>* saved = base;
-    maxSize = newMax;
+    NiPointer<NiControllerSequence>* saved = m_pBase;
+    m_usMaxSize = newMax;
     if (newMax) {
-        base = NiTNewInterface<NiPointer<NiControllerSequence> >::Allocate(maxSize);
-        for (uint16_t i = 0; i < size; i++) {
-            base[i] = saved[i];
+        m_pBase = NiTNewInterface<NiPointer<NiControllerSequence> >::Allocate(m_usMaxSize);
+        for (uint16_t i = 0; i < m_usSize; i++) {
+            m_pBase[i] = saved[i];
         }
-        for (uint16_t i = size; i < maxSize; i++) {
-            base[i] = NiPointer<NiControllerSequence>(0);
+        for (uint16_t i = m_usSize; i < m_usMaxSize; i++) {
+            m_pBase[i] = NiPointer<NiControllerSequence>(0);
         }
     } else {
-        base = 0;
+        m_pBase = 0;
     }
     NiTNewInterface<NiPointer<NiControllerSequence> >::Deallocate(saved);
 }

@@ -139,9 +139,9 @@ struct RobotSelection : RefPointer {
 };
 class TutorialEvent {
 public:
-  BSFixedString id;
-  BGSMessage* context;
-  TutorialEvent(const BSFixedString &name) : id(name), context(0) {}
+  BSFixedString EventName;
+  BGSMessage* pAssocMsg;
+  TutorialEvent(const BSFixedString &name) : EventName(name), pAssocMsg(0) {}
 };
 struct TutorialEvents {
   char eventSources[0x120];
@@ -266,8 +266,8 @@ template <class F> __forceinline void ForEachStack(Stack *stack, F &visit) {
   }
 }
 struct ContainerScan {
-  BGSInventoryItem &item;
-  ScanLooseMods &visit;
+  BGSInventoryItem &ritem;
+  ScanLooseMods &arFunctor;
 };
 // src: PC_PDB_2019 0x140bab5b0
 void RobotModMenu::BuildConfirmed(bool __formal) {

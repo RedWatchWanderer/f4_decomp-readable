@@ -28,15 +28,15 @@ inline ScrapHeap* GetThreadScrapHeap()
 #pragma pack(push, 4)
 struct Argument {
     enum Type { kNone = 0, kIdentifier = 1, kString = 2, kInt = 3, kLiteral8 = 8 };
-    Argument() : eType(kNone) { data.i = 0; memset(&data, 0, sizeof(data)); }
+    Argument() : kType(kNone) { cValBuffer.i = 0; memset(&cValBuffer, 0, sizeof(cValBuffer)); }
     ~Argument() { Release(); }
     void Release()
     {
-        if (eType == kIdentifier || eType == kString || eType == kLiteral8)
-            BSFixedString_dtor(reinterpret_cast<BSFixedString*>(&data));
+        if (kType == kIdentifier || kType == kString || kType == kLiteral8)
+            BSFixedString_dtor(reinterpret_cast<BSFixedString*>(&cValBuffer));
     }
-    Type eType;
-    union { int i; void* p; } data;
+    Type kType;
+    union { int i; void* p; } cValBuffer;
 };
 #pragma pack(pop)
 
@@ -50,10 +50,10 @@ struct TypeInfo {
 };
 
 struct Variable {
-    Variable() { value.p = 0; varType.data.eRawType = TypeInfo::kNone; }
+    Variable() { uiValue.p = 0; VarType.data.eRawType = TypeInfo::kNone; }
     ~Variable();
-    TypeInfo varType;
-    union { void* p; } value;
+    TypeInfo VarType;
+    union { void* p; } uiValue;
 };
 void BSScript_Variable_Cleanup(Variable*);
 inline Variable::~Variable() { BSScript_Variable_Cleanup(this); }
@@ -147,15 +147,15 @@ struct GetElementFunction {
     explicit GetElementFunction(GetElementFn aFn)
     {
         GetElementImpl* p = new (ScrapHeap_Allocate(GetThreadScrapHeap(), sizeof(GetElementImpl), 8)) GetElementImpl(aFn);
-        pImpl = reinterpret_cast<FuncImpl*>(p);
+        Functor__Impl = reinterpret_cast<FuncImpl*>(p);
     }
     ~GetElementFunction()
     {
-        if (pImpl)
-            pImpl->DeleteThis(pImpl != reinterpret_cast<FuncImpl*>(this));
+        if (Functor__Impl)
+            Functor__Impl->DeleteThis(Functor__Impl != reinterpret_cast<FuncImpl*>(this));
     }
-    void* space[3];
-    FuncImpl* pImpl;
+    void* Functor__Space[3];
+    FuncImpl* Functor__Impl;
 };
 
 namespace BSScript {
@@ -188,7 +188,7 @@ __forceinline void SetArrayElement(CodeTasklet* self, BSBitReader& arArgStream, 
     Variable destIndexVar;
     Variable sourceVar;
     if (bvalid && BSScript_Internal_CodeTasklet_ConvertArgument(self, destIndexArg, destIndexVar) && BSScript_Internal_CodeTasklet_ConvertArgument(self, sourceArg, sourceVar)) {
-        if (TypeInfo(TypeInfo::kInt) != destIndexVar.varType) {
+        if (TypeInfo(TypeInfo::kInt) != destIndexVar.VarType) {
             NotIntMessageFn fn = { self };
             self->rkErrorLogger->PostError(fn, 2);
         } else {

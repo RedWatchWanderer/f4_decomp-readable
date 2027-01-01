@@ -105,7 +105,7 @@ public:
     void LinkObject(NiStream& stream);
 
     uint32_t                     uiBoundFrameCount;
-    NiPointer<BSMultiBoundShape> shape; // 0x18
+    NiPointer<BSMultiBoundShape> spShape; // 0x18
 };
 
 
@@ -117,7 +117,7 @@ BSMultiBoundShape* NiStream_GetObjectFromLinkID(NiStream& stream);              
 void BSMultiBound::LinkObject(NiStream& stream)
 {
     NiObject_LinkObject(this, stream);
-    shape = NiStream_GetObjectFromLinkID(stream);
+    spShape = NiStream_GetObjectFromLinkID(stream);
 }
 
 // @f4 0x141caa700  bsmain/BSMultiBound.cpp:111
@@ -227,26 +227,26 @@ struct BSMultiBoundShape
     virtual void unk00();
     virtual void DeleteThis(); // slot 1
 
-    volatile long refCount; // 0x08
+    volatile long m_uiRefCount; // 0x08
 };
 
 // src: Bethesda's NiPointer
-struct Pointer
+struct NiPointer_BSMultiBoundShape
 {
     void Reset()
     {
-        BSMultiBoundShape* old = ptr;
+        BSMultiBoundShape* old = m_pObject;
         if (old)
         {
-            ptr = NULL;
-            if (_InterlockedDecrement(&old->refCount) == 0)
+            m_pObject = NULL;
+            if (_InterlockedDecrement(&old->m_uiRefCount) == 0)
             {
                 old->DeleteThis();
             }
         }
     }
 
-    BSMultiBoundShape* volatile ptr;
+    BSMultiBoundShape* volatile m_pObject;
 };
 
 // src: RTTI
@@ -258,16 +258,16 @@ struct BSMultiBound
     uint8_t           unk08[8];
     uint32_t          uiBoundFrameCount;  // 0x10
     uint8_t           unk14[4];
-    Pointer data;   // 0x18
+    NiPointer_BSMultiBoundShape spShape;   // 0x18
 };
 
 BSMultiBound* BSMultiBound::BSMultiBound_ctor()
 {
     NiObject_ctor(this);
     vtable = BSMultiBound_vftable;
-    data.ptr = NULL;
+    spShape.m_pObject = NULL;
     uiBoundFrameCount = 0;
-    data.Reset();
+    spShape.Reset();
     return this;
 }
 }   // namespace ns_BSMultiBound_ctor
@@ -428,16 +428,16 @@ void NiPointer_BSMultiBoundShape_dtor(NiRefObject** apObject)
 
 // @f4 0x141caa990  gamebryo/corelibs/nimain/nismartpointer.h:179
 namespace ns_NiPointer_BSMultiBoundShape_operator_eq {
-class NiObject {
+class NiPointer_BSMultiBoundShape {
 public:
-    bool NiPointer_BSMultiBoundShape_operator_eq(const NiObject* other);
+    bool NiPointer_BSMultiBoundShape_operator_eq(const NiPointer_BSMultiBoundShape* other);
 
-    void* vtable;
+    void* m_pObject;
 };
 
-bool NiObject::NiPointer_BSMultiBoundShape_operator_eq(const NiObject* ptr)
+bool NiPointer_BSMultiBoundShape::NiPointer_BSMultiBoundShape_operator_eq(const NiPointer_BSMultiBoundShape* ptr)
 {
-    return vtable == ptr->vtable;
+    return m_pObject == ptr->m_pObject;
 }
 }   // namespace ns_NiPointer_BSMultiBoundShape_operator_eq
 

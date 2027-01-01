@@ -52,7 +52,7 @@ public:
 
     void* hkbScriptCondition_scalar_deleting_dtor(unsigned int auiFlags);
 
-    hkStringPtr m_member10;
+    hkStringPtr m_conditionScript;
 };
 
 // The compiler-generated scalar deleting destructor, written out under the placeholder name.

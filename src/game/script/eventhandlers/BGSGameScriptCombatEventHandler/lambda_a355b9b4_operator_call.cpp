@@ -13,17 +13,17 @@ typedef BSScript::IVirtualMachine VirtualMachine;
 typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> RegisteredObject;
 
 struct FilterVisit {
-  bool &passed;
-  const TESObjectREFR *&cause;
-  const TESForm *&source;
-  const BGSProjectile *&projectile;
-  bool &powerHit, &sneakHit, &bashHit, &blockHit;
-  const BSScript::IObjectHandlePolicy &policy;
+  bool &bretVal;
+  const TESObjectREFR *&apCause;
+  const TESForm *&apSource;
+  const BGSProjectile *&apProjectile;
+  bool &abPowerHit, &abSneakHit, &abBashHit, &abBlockHit;
+  const BSScript::IObjectHandlePolicy &aHandlePolicy;
   FilterVisit(bool &ok, const TESObjectREFR *&c, const TESForm *&s,
               const BGSProjectile *&p, bool &power, bool &sneak, bool &bash,
               bool &block, const BSScript::IObjectHandlePolicy &h)
-      : passed(ok), cause(c), source(s), projectile(p), powerHit(power),
-        sneakHit(sneak), bashHit(bash), blockHit(block), policy(h) {}
+      : bretVal(ok), apCause(c), apSource(s), apProjectile(p), abPowerHit(power),
+        abSneakHit(sneak), abBashHit(bash), abBlockHit(block), aHandlePolicy(h) {}
 };
 struct FilterArray : BSTArrayHeapAllocator, BSTArrayBase {};
 extern void BSTArray_ConditionalRemove_lambda_d99059b8(FilterArray *, const FilterVisit &, bool);
@@ -149,13 +149,13 @@ extern BSFixedString sOnHitEventC;
 
 // The visitor captures its arguments by reference and takes three parameters.
 struct HitRegistrationVisitor {
-  const TESObjectREFR *const &cause;
-  const TESForm *const &source;
-  const BGSProjectile *const &projectile;
-  const bool &powerHit, &sneakHit, &bashHit, &blockHit;
-  VirtualMachine &vm;
-  const TESObjectREFR &target;
-  const BSFixedString &material;
+  const TESObjectREFR *const &apCause;
+  const TESForm *const &apSource;
+  const BGSProjectile *const &apProjectile;
+  const bool &abPowerHit, &abSneakHit, &abBashHit, &abBlockHit;
+  VirtualMachine &aVM;
+  const TESObjectREFR &aTarget;
+  const BSFixedString &arMaterial;
   unsigned operator()(const RegisteredObject &, HitFilterSet *const &,
                       bool &) const;
 };
@@ -167,14 +167,14 @@ unsigned HitRegistrationVisitor::operator()(
   arbRemove = true;
   HitFilterSet *set = apFilterSet;
   if (set) {
-    if (set->CheckFilterAndRemove(cause, source, projectile, powerHit, sneakHit,
-                                  bashHit, blockHit,
-                                  vm.GetObjectHandlePolicy())) {
-      HitArguments args(target, vm, cause, source, projectile, powerHit,
-                        sneakHit, bashHit, blockHit, material);
+    if (set->CheckFilterAndRemove(apCause, apSource, apProjectile, abPowerHit, abSneakHit,
+                                  abBashHit, abBlockHit,
+                                  aVM.GetObjectHandlePolicy())) {
+      HitArguments args(aTarget, aVM, apCause, apSource, apProjectile, abPowerHit,
+                        abSneakHit, abBashHit, abBlockHit, arMaterial);
       EventArguments pack(args);
       CompletionPtr completion;
-      vm.DispatchMethodCall(apRegisteredObj, sOnHitEventC, pack, completion);
+      aVM.DispatchMethodCall(apRegisteredObj, sOnHitEventC, pack, completion);
     }
     arbRemove = apFilterSet->filters.size == 0;
   }

@@ -167,20 +167,20 @@ class hkLifoAllocator
 {
 public:
     char pad00[0x10];
-    int slabSize;           // 0x10
-    char* cur;              // 0x18
-    char* end;              // 0x20
+    int m_slabSize;           // 0x10
+    char* m_cur;              // 0x18
+    char* m_end;              // 0x20
 
 protected:
     void* allocateFromNewSlab(int size);
 
-    friend struct hkLocalArrayVector2f;
+    friend struct hkLocalArray_hkVector2f;
 };
 
 
-struct hkLocalArrayVector2f
+struct hkLocalArray_hkVector2f
 {
-    hkLocalArrayVector2f(int capacity);
+    hkLocalArray_hkVector2f(int capacity);
 
     hkVector2f* m_data;           // 0x00
     int m_size;                             // 0x08
@@ -190,7 +190,7 @@ struct hkLocalArrayVector2f
 };
 
 // src: PC_PDB_2019 0x141a68070
-hkLocalArrayVector2f::hkLocalArrayVector2f(int capacity)
+hkLocalArray_hkVector2f::hkLocalArray_hkVector2f(int capacity)
 {
     m_capacityAndFlags = 0x80000000;
     m_initialCapacity = capacity;
@@ -201,13 +201,13 @@ hkLocalArrayVector2f::hkLocalArrayVector2f(int capacity)
     {
         hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int bytes = (capacity * (int)sizeof(hkVector2f) + 127) & ~127;
-        char* p = allocator->cur;
+        char* p = allocator->m_cur;
         char* next = p + bytes;
-        if (bytes > allocator->slabSize || next > allocator->end)
+        if (bytes > allocator->m_slabSize || next > allocator->m_end)
             memory = allocator->allocateFromNewSlab(bytes);
         else
         {
-            allocator->cur = next;
+            allocator->m_cur = next;
             memory = p;
         }
     }
@@ -259,11 +259,11 @@ protected:
     template <typename T> friend class hkLocalArray;
 public:
     char pad[0x10];
-    int slabSize;               // 0x10
+    int m_slabSize;               // 0x10
     int pad14;
-    char* current;              // 0x18
-    char* end;                  // 0x20
-    char* firstNonLifoEnd;      // 0x28
+    char* m_cur;              // 0x18
+    char* m_end;                  // 0x20
+    char* m_firstNonLifoEnd;      // 0x28
 };
 
 class hkMemoryAllocator
@@ -304,10 +304,10 @@ hkLocalArray<hkVector2f>::~hkLocalArray()
     int bytes = (m_initialCapacity * (int)sizeof(hkVector2f) + 127) & 0xffffff80;
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (bytes + 15) & 0xfffffff0;
-    if (bytes > allocator->slabSize || (char*)local + aligned != allocator->current || allocator->firstNonLifoEnd == (char*)local)
+    if (bytes > allocator->m_slabSize || (char*)local + aligned != allocator->m_cur || allocator->m_firstNonLifoEnd == (char*)local)
         allocator->slowBlockFree(local, aligned);
     else
-        allocator->current = (char*)local;
+        allocator->m_cur = (char*)local;
     int flags = m_capacityAndFlags;
     m_size = 0;
     if (flags >= 0)

@@ -55,14 +55,14 @@ struct BSStorage
     template <class T>
     __forceinline uint32_t Write(T value)
     {
-        if (UseStreamBuffer && cursor)
+        if (UseStreamBuffer && upStreamBuffer)
         {
             uint32_t error = BSStorage_PrepareStreamBuffer(sizeof(T));
             if (error)
             {
                 return error;
             }
-            StreamBuffer* target = cursor;
+            StreamBuffer* target = upStreamBuffer;
             *reinterpret_cast<T*>(target->pHead) = value;
             target->pHead += sizeof(T);
             return 0;
@@ -71,7 +71,7 @@ struct BSStorage
     }
 
     uint64_t          unk08;
-    StreamBuffer* cursor; // 0x10
+    StreamBuffer* upStreamBuffer; // 0x10
     bool              UseStreamBuffer; // 0x18
 };
 
@@ -86,15 +86,15 @@ struct DelayFunctor
 
     bool GameScript_DelayFunctor_Save(BSStorage& buffer);
 
-    uint32_t unk08;
-    uint32_t id; // 0x0C
+    uint32_t uiRefCount;
+    uint32_t uiStackID; // 0x0C
 };
 
 // Writes the object's type byte and id, then its own data.
 bool DelayFunctor::GameScript_DelayFunctor_Save(BSStorage& arStorage)
 {
     uint8_t type = GetType();
-    if (type < 0x1F && !arStorage.Write(type) && !arStorage.Write(id) && SaveData(&arStorage))
+    if (type < 0x1F && !arStorage.Write(type) && !arStorage.Write(uiStackID) && SaveData(&arStorage))
     {
         return true;
     }
@@ -220,7 +220,7 @@ public:
     bool GameScript_DelayFunctor_Load(BSStorage* stream, uint32_t arg, void* extra);
 
     char pad08[4];
-    uint32_t value;     // 0x0c
+    uint32_t uiStackID;     // 0x0c
 };
 
 bool DelayFunctor::GameScript_DelayFunctor_Load(BSStorage* aStorage, uint32_t aScriptSaveVersion, void* arDataValid)
@@ -228,7 +228,7 @@ bool DelayFunctor::GameScript_DelayFunctor_Load(BSStorage* aStorage, uint32_t aS
     uint32_t v;
     if (aStorage->Read(4, &v) == 0)
     {
-        value = v;
+        uiStackID = v;
         if (Load(aStorage, aScriptSaveVersion, arDataValid))
             return true;
     }
@@ -309,7 +309,7 @@ void GameScript_DelayFunctorFactory_UnregisterFactory(int aeType)
 // @f4 0x1412d49d0  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    RefObject* pPtr;
 
     RefPtr* BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor(RefObject* other);
 };
@@ -317,11 +317,11 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor(RefObject* other)
 {
-    RefObject* old = object;
+    RefObject* old = pPtr;
     if (other != old) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        pPtr = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }

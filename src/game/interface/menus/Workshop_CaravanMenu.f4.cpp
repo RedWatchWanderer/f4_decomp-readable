@@ -326,10 +326,10 @@ template <class CharT, int Size, class Policy>
 class BSStringT
 {
 public:
-    const CharT* pData;
+    const CharT* pString;
     uint32_t uiLen;
     bool Set(const CharT* apStr, uint64_t auiLen = 0);
-    const CharT* c_str() const { return pData ? pData : ""; }
+    const CharT* c_str() const { return pString ? pString : ""; }
 };
 
 
@@ -390,11 +390,11 @@ class Workshop_CaravanMenu : public IMenu
 public:
     uint8_t pad40[0xa0];
     nsWS_Caravan::MessageData CurrData;
-    BSPointerHandle<TESObjectREFR> refHandle;
+    BSPointerHandle<TESObjectREFR> CurrData_hScriptRef;
     uint8_t padFC[0x34];
-    BSStringT<char, -1, DynamicMemoryManagementPol> confirmStr;
+    BSStringT<char, -1, DynamicMemoryManagementPol> CurrData_strConfirmMessage;
     uint8_t pad140[2];
-    bool bSkipHeader;
+    bool CurrData_TurnOffHeader;
 
     // src: PC_PDB_2019 0x140c00cb0
     virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& arMessage);
@@ -411,22 +411,22 @@ UI_MESSAGE_RESULTS Workshop_CaravanMenu::ProcessMessage(UIMessage& arMessage)
         CurrData.CopyData(arMessage.QData());
         menuObj.Invoke("onShowMenu");
 
-        if (strlen(confirmStr.c_str()) == 0)
-            confirmStr.Set(sWNPCConfirmDefault_uValue_str, 0);
+        if (strlen(CurrData_strConfirmMessage.c_str()) == 0)
+            CurrData_strConfirmMessage.Set(sWNPCConfirmDefault_uValue_str, 0);
 
-        Scaleform::GFx::Value arg(confirmStr.c_str());
+        Scaleform::GFx::Value arg(CurrData_strConfirmMessage.c_str());
         menuObj.SetMember("confirmMessage", arg);
 
         NiPointer<TESObjectREFR> spscriptNPCRef;
         {
             TESObjectREFR* pRaw = 0;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(refHandle, reinterpret_cast<NiPointer<TESObjectREFR>&>(pRaw));
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(CurrData_hScriptRef, reinterpret_cast<NiPointer<TESObjectREFR>&>(pRaw));
             spscriptNPCRef.m_pObject = pRaw;
         }
         if (spscriptNPCRef.m_pObject)
         {
             char headerText[260] = { 0, 0 };
-            if (!bSkipHeader)
+            if (!CurrData_TurnOffHeader)
             {
                 const char* fmt = sWNPCSendTo_uValue_str;
                 FormatTextBuffer(headerText, 260, fmt, spscriptNPCRef.m_pObject->GetDisplayFullName());
@@ -546,7 +546,7 @@ public:
   ~Variable() { Cleanup(); }
   static const Variable& QNoneValue();
 
-  uint64_t uiType;
+  uint64_t VarType;
   uint64_t uiValue;
 
 private:
@@ -654,9 +654,9 @@ public:
   char pad00[0x18];
   BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActor;  // 0x18
   char pad1c[4];
-  BGSKeyword* pKeyword;                                                    // 0x20
+  BGSKeyword* pResultKW;                                                    // 0x20
   char pad28[0x18];
-  BSTSmartPointer<BSScript::IVirtualMachine> pVM;                         // 0x40
+  BSTSmartPointer<BSScript::IVirtualMachine> spVM;                         // 0x40
   uint32_t uiStackID;                                                      // 0x48
 };
 
@@ -688,8 +688,8 @@ void Workshop_CaravanMenu::Call(const Scaleform::GFx::FunctionHandler::Params& p
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spscriptRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(CurrData.hActor, spscriptRef);
         BGSLocation* pLocation = static_cast<BGSLocation*>(TESForm::GetFormByNumericID(params.pArgs[0].GetUInt()));
-        TESObjectREFR_Events::SendWNPCTransferEvent(spscriptRef, pLocation, CurrData.pKeyword);
-        BSScript::IVirtualMachine* pVM = CurrData.pVM.get();
+        TESObjectREFR_Events::SendWNPCTransferEvent(spscriptRef, pLocation, CurrData.pResultKW);
+        BSScript::IVirtualMachine* pVM = CurrData.spVM.get();
         if (pVM) {
           pVM->ReturnFromLatent(CurrData.uiStackID, ToVariable(pLocation, pVM));
         }
@@ -698,8 +698,8 @@ void Workshop_CaravanMenu::Call(const Scaleform::GFx::FunctionHandler::Params& p
       }
       break;
     case 2: {
-      if (CurrData.pVM)
-        CurrData.pVM->ReturnFromLatent(CurrData.uiStackID, BSScript::Variable::QNoneValue());
+      if (CurrData.spVM)
+        CurrData.spVM->ReturnFromLatent(CurrData.uiStackID, BSScript::Variable::QNoneValue());
       UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QWorkshop_CaravanMenu(), UIMSG_HIDE);
       break;
@@ -719,17 +719,17 @@ public:
     GFxValue& Storage() throw() { return *this; }
 
 private:
-    GFxObjectInterface* interface;
-    uint32_t type;
-    bool IsManaged() const { return (type >> 6) & 1; }
-    void* object;
+    GFxObjectInterface* pObjectInterface;
+    uint32_t Type;
+    bool IsManaged() const { return (Type >> 6) & 1; }
+    void* mValue;
 };
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxObjectInterface*, GFxValue*, void*) throw();
 
 inline GFxValue::~GFxValue() throw() {
     if (IsManaged())
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(interface, this, object);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
 }
 
 GFxValue* BSGFxObject_GetMember(GFxValue*, GFxValue&, const char*) throw();
@@ -745,67 +745,67 @@ protected:
 struct ApplyColorUpdateEvent;
 
 
-class BSGFxShaderFXTarget_ctor_Scaleform_Value_;
+class BSGFxShaderFXTarget;
 
 struct DisplayChildren {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase entries;
 
-    void Add(BSGFxShaderFXTarget_ctor_Scaleform_Value_* display) {
+    void Add(BSGFxShaderFXTarget* display) {
         const uint32_t capacity = allocator.capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocate(&allocator);
         const uint32_t index = entries.AddUninitialized(allocate, capacity, sizeof(display));
-        BSGFxShaderFXTarget_ctor_Scaleform_Value_** data =
-            static_cast<BSGFxShaderFXTarget_ctor_Scaleform_Value_**>(allocator.data);
-        BSGFxShaderFXTarget_ctor_Scaleform_Value_** slot = data + index;
+        BSGFxShaderFXTarget** data =
+            static_cast<BSGFxShaderFXTarget**>(allocator.data);
+        BSGFxShaderFXTarget** slot = data + index;
         if (slot)
             *slot = display;
     }
 };
 
-class __declspec(novtable) BSGFxShaderFXTarget_ctor_Scaleform_Value_
+class __declspec(novtable) BSGFxShaderFXTarget
     : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_(const GFxValue&) throw();
+    BSGFxShaderFXTarget(const GFxValue&) throw();
 
     virtual void UpdateDisplay();
     virtual void ProcessEvent();
 
 protected:
-    unsigned char effects[0x38];
-    DisplayChildren children;
+    unsigned char ShaderFX[0x38];
+    DisplayChildren ShaderFXObjectsA;
     void* effectOwner;
 };
 
 
-void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(BSGFxShaderFXTarget_ctor_Scaleform_Value_*, unsigned, float);
+void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(BSGFxShaderFXTarget*, unsigned, float);
 
 
 namespace Workshop_CaravanMenu {
-class FXWorkshopCaravanMenu : public BSGFxShaderFXTarget_ctor_Scaleform_Value_ { // src: named vtables
+class FXWorkshopCaravanMenu : public BSGFxShaderFXTarget { // src: named vtables
 public:
     FXWorkshopCaravanMenu(const GFxValue& parent);
     virtual void UpdateDisplay();
     virtual void ProcessEvent();
 
 private:
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ firstDisplay;
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ secondDisplay;
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ thirdDisplay;
-    BSGFxShaderFXTarget_ctor_Scaleform_Value_ fourthDisplay;
+    BSGFxShaderFXTarget BracketContainer_mc;
+    BSGFxShaderFXTarget CaravanList_mc;
+    BSGFxShaderFXTarget ConfirmMessage_tf;
+    BSGFxShaderFXTarget Header_tf;
 };
 
 FXWorkshopCaravanMenu::FXWorkshopCaravanMenu(const GFxValue& arMenuObj)
-    : BSGFxShaderFXTarget_ctor_Scaleform_Value_(arMenuObj),
-      firstDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "BracketContainer_mc")),
-      secondDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "CaravanList_mc")),
-      thirdDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "ConfirmMessage_tf")),
-      fourthDisplay(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Header_tf")) {
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(&firstDisplay, GAMEPLAY_HUD_COLOR, 1.0f);
-    children.Add(&firstDisplay);
-    children.Add(&secondDisplay);
-    children.Add(&thirdDisplay);
-    children.Add(&fourthDisplay);
+    : BSGFxShaderFXTarget(arMenuObj),
+      BracketContainer_mc(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "BracketContainer_mc")),
+      CaravanList_mc(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "CaravanList_mc")),
+      ConfirmMessage_tf(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "ConfirmMessage_tf")),
+      Header_tf(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Header_tf")) {
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(&BracketContainer_mc, GAMEPLAY_HUD_COLOR, 1.0f);
+    ShaderFXObjectsA.Add(&BracketContainer_mc);
+    ShaderFXObjectsA.Add(&CaravanList_mc);
+    ShaderFXObjectsA.Add(&ConfirmMessage_tf);
+    ShaderFXObjectsA.Add(&Header_tf);
 }
 }
 }   // namespace ns_Workshop_CaravanMenu_FXWorkshopCaravanMenu_ctor
@@ -869,7 +869,7 @@ public:
 
 	void SetMenuAndType(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType);
 
-	uint64_t uiMenuName;       // 0x08: the menu's BSFixedString, written by SetMenuAndType only
+	uint64_t Menu;       // 0x08: the menu's BSFixedString, written by SetMenuAndType only
 	UI_MESSAGE_TYPE eType;     // 0x10
 
 protected:
@@ -1121,38 +1121,38 @@ template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-	BSTSmartPointer() : pObject(0) {}
+	BSTSmartPointer() : pPtr(0) {}
 	~BSTSmartPointer()
 	{
-		T* p = pObject;
+		T* p = pPtr;
 		if (p && _InterlockedDecrement((long*)&p->uiRefCount) == 0)
 			delete p;
 	}
 	void Release()
 	{
-		T* p = pObject;
+		T* p = pPtr;
 		if (p)
 		{
-			pObject = 0;
+			pPtr = 0;
 			if (_InterlockedDecrement((long*)&p->uiRefCount) == 0)
 				delete p;
 		}
 	}
 	const BSTSmartPointer& operator=(T* apObject)
 	{
-		if (apObject != pObject)
+		if (apObject != pPtr)
 		{
-			T* pOld = pObject;
+			T* pOld = pPtr;
 			if (apObject)
 				_InterlockedIncrement((long*)&apObject->uiRefCount);
-			pObject = apObject;
+			pPtr = apObject;
 			if (pOld && _InterlockedDecrement((long*)&pOld->uiRefCount) == 0)
 				delete pOld;
 		}
 		return *this;
 	}
 
-	T* pObject;
+	T* pPtr;
 };
 
 // src: PC_PDB_2019 (class UIMessage)
@@ -1179,7 +1179,7 @@ namespace nsWS_Caravan
 	class MessageData : public IUIMessageData
 	{
 	public:
-		MessageData() : pResultKeyword(0), pIncludeList(0)
+		MessageData() : pResultKW(0), pIncludeList(0)
 		{
 			pExcludeList = 0;
 			Clear();
@@ -1188,27 +1188,27 @@ namespace nsWS_Caravan
 		{
 			strConfirmMessage = "";
 			spVM.Release();
-			uiScriptStackID = 0;
+			uiStackID = 0;
 			pHighlightLoc = 0;
-			bExcludeZeroPopulation = false;
-			bOnlyOwnedWorkshops = true;
-			bTurnOffHeader = false;
-			bOnlyPotentialVassalSettlements = false;
+			ExcludeZeroPopulation = false;
+			OnlyOwnedWorkshops = true;
+			TurnOffHeader = false;
+			OnlyPotentialVassalSettlements = false;
 		}
 
-		BSPointerHandle<TESObjectREFR> hRef;                     // 18
-		const BGSKeyword* pResultKeyword;                        // 20
+		BSPointerHandle<TESObjectREFR> hScriptRef;                     // 18
+		const BGSKeyword* pResultKW;                        // 20
 		const BGSListForm* pIncludeList;                         // 28
 		const BGSListForm* pExcludeList;                         // 30
 		const BGSLocation* pHighlightLoc;                        // 38
 		BSTSmartPointer<BSScript::IVirtualMachine> spVM;         // 40
-		unsigned int uiScriptStackID;                            // 48
+		unsigned int uiStackID;                            // 48
 		BSStringT<char, -1, DynamicMemoryManagementPol> strConfirmMessage; // 50
-		bool bExcludeZeroPopulation;                             // 60
-		bool bOnlyOwnedWorkshops;                                // 61
-		bool bTurnOffHeader;                                     // 62
-		bool bOnlyPotentialVassalSettlements;                    // 63
-		bool bDisableReservedByQuests;                           // 64
+		bool ExcludeZeroPopulation;                             // 60
+		bool OnlyOwnedWorkshops;                                // 61
+		bool TurnOffHeader;                                     // 62
+		bool OnlyPotentialVassalSettlements;                    // 63
+		bool DisableReservedByQuests;                           // 64
 	};
 
 	unsigned int CanShowMenu(const BSPointerHandle<TESObjectREFR>& ahRef, const BGSKeyword* apResultKeyword, const BSStringT<char, -1, DynamicMemoryManagementPol>& astrConfirmMessage, const BGSLocation* apHighlightLoc, const BGSListForm* apIncludeList, const BGSListForm* apExcludeList, bool abExcludeZeroPopulation, bool abOnlyOwnedWorkshops, bool abTurnOffHeader, bool abOnlyPotentialVassalSettlements, bool abDisableReservedByQuests, BSScript::IVirtualMachine* apVM, unsigned int auiScriptStackID);
@@ -1227,19 +1227,19 @@ void nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(const nsWS_Caravan::Messa
 unsigned int nsWS_Caravan::CanShowMenu(const BSPointerHandle<TESObjectREFR>& ahRef, const BGSKeyword* apResultKeyword, const BSStringT<char, -1, DynamicMemoryManagementPol>& astrConfirmMessage, const BGSLocation* apHighlightLoc, const BGSListForm* apIncludeList, const BGSListForm* apExcludeList, bool abExcludeZeroPopulation, bool abOnlyOwnedWorkshops, bool abTurnOffHeader, bool abOnlyPotentialVassalSettlements, bool abDisableReservedByQuests, BSScript::IVirtualMachine* apVM, unsigned int auiScriptStackID)
 {
 	MessageData data;
-	data.hRef = ahRef;
-	data.pResultKeyword = apResultKeyword;
+	data.hScriptRef = ahRef;
+	data.pResultKW = apResultKeyword;
 	data.pIncludeList = apIncludeList;
 	data.pExcludeList = apExcludeList;
 	data.strConfirmMessage = astrConfirmMessage;
 	data.spVM = apVM;
-	data.uiScriptStackID = auiScriptStackID;
+	data.uiStackID = auiScriptStackID;
 	data.pHighlightLoc = apHighlightLoc;
-	data.bExcludeZeroPopulation = abExcludeZeroPopulation;
-	data.bOnlyOwnedWorkshops = abOnlyOwnedWorkshops;
-	data.bTurnOffHeader = abTurnOffHeader;
-	data.bOnlyPotentialVassalSettlements = abOnlyPotentialVassalSettlements;
-	data.bDisableReservedByQuests = abDisableReservedByQuests;
+	data.ExcludeZeroPopulation = abExcludeZeroPopulation;
+	data.OnlyOwnedWorkshops = abOnlyOwnedWorkshops;
+	data.TurnOffHeader = abTurnOffHeader;
+	data.OnlyPotentialVassalSettlements = abOnlyPotentialVassalSettlements;
+	data.DisableReservedByQuests = abDisableReservedByQuests;
 	unsigned int count = 0;
 	CountWorkshops kCounter = { count };
 	nsWS_Caravan_ForEachValidWorkshop_lambda_68481d89(data, kCounter);
@@ -1355,8 +1355,8 @@ namespace nsWS_Caravan
 // src: reasoned name (two captures: a closure of more than eight bytes is passed by address)
 struct lambda_830a8caa0c7b4d97ea59150812389743
 {
-    void* pFirstCapture;
-    void* pSecondCapture;
+    void* __this;
+    void* highlightIdx;
 };
 
 // src: PC_PDB_2019 (the closure that tests one workshop and hands a valid one on; it captures by reference)

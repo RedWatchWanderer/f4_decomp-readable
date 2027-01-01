@@ -46,17 +46,17 @@ public:
 template <class T, class Alloc>
 class BSTArray : public Alloc {
 public:
-    uint32_t size;
+    uint32_t iSize;
     uint32_t padSize;
     __forceinline void Clear() {
         T* p = static_cast<T*>(this->data);
         if (p) {
-            uint32_t n = size;
+            uint32_t n = iSize;
             for (uint32_t i = 0; i < n; ++i) {
                 p[i].~T();
             }
             this->Deallocate();
-            size = 0;
+            iSize = 0;
         }
     }
 };
@@ -82,11 +82,11 @@ public:
 
 class BSModsManager {
     void GetCategoriesListSyncCallback(BNetResult aeRes, uint64_t auiReqId, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>& arIn, BNetResult* apOutRes, BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>* apOut);
-    bool IsReady() const { return pPlatform && pPlatform->bInitialized; }
+    bool IsReady() const { return pParent && pParent->bInitialized; }
 public:
-    BSBethesdaPlatform* pPlatform;
+    BSBethesdaPlatform* pParent;
     uint8_t pad08[0x18];
-    BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> cachedCategories;
+    BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> CachedCategories;
 
     uint64_t GetCategoriesListAsync(Fn_t aCb);
     BNetResult GetCategoriesList(BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator>& arOut, bool bUseCache);
@@ -99,11 +99,11 @@ BNetResult BSModsManager::GetCategoriesList(BSTArray<BSStringT<char, -1, Dynamic
     arCategories.Clear();
     BNetResult ret = kBNetResult_OK;
     if (IsReady()) {
-        if (cachedCategories.size != 0 && abUseCacheIfAvailable) {
-            BSTArray_CopyTo_BSStringT(&cachedCategories, &arCategories);
+        if (CachedCategories.iSize != 0 && abUseCacheIfAvailable) {
+            BSTArray_CopyTo_BSStringT(&CachedCategories, &arCategories);
         } else {
             uint64_t uirequestId = GetCategoriesListAsync(std::bind(&BSModsManager::GetCategoriesListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arCategories));
-            pPlatform->FlushRequest(uirequestId);
+            pParent->FlushRequest(uirequestId);
             ret = eresult;
         }
     } else {

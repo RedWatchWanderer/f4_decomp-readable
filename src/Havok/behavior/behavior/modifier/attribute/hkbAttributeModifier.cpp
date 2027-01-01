@@ -34,18 +34,18 @@ void hkbAttributeModifier_cloneNode(uint64_t self)
 // @f4 0x141ecbe80  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifier.cpp:37
 struct IndexList {
     uint8_t unk00[0x58];
-    int64_t* indices;
-    int32_t count;
+    int64_t* m_assignments_m_data;
+    int32_t m_assignments_m_size;
 };
 
 void hkStringPtr_operator_assign_char(void* context, const char* message);
 
 bool hkbAttributeModifier_isValid(IndexList* list, void* unused, void* context)
 {
-    int64_t count = list->count;
+    int64_t count = list->m_assignments_m_size;
     int64_t i = 0;
     if (count > 0) {
-        int64_t* index = list->indices;
+        int64_t* index = list->m_assignments_m_data;
         do {
             if (*(int32_t*)index == -1) {
                 hkStringPtr_operator_assign_char(context, "One of the assignment index is unspecified.");
@@ -102,11 +102,11 @@ public:
     virtual ~hkbNode();
 
     void* m_unk08;
-    hkbVariableBindingSet* m_unk10;
+    hkbVariableBindingSet* m_variableBindingSet;
     void* m_unk18[4];
     void* m_name;
     unsigned char m_unk40[3];
-    unsigned char m_nodeType;
+    unsigned char m_type;
 };
 
 class hkbModifier : public hkbNode
@@ -129,7 +129,7 @@ hkbAttributeModifier::hkbAttributeModifier(hkFinishLoadedObjectFlag flag)
     : hkbModifier(flag)
 {
     if (flag.m_finishing)
-        m_nodeType = 0x41;
+        m_type = 0x41;
 }
 }   // namespace ns_hkbAttributeModifier_ctor_hkFinishLoadedObjectFlag
 
@@ -367,14 +367,14 @@ struct HashTable
     int unk00;
     int unk04;
     int unk08;
-    uint32_t count;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkbAttributeModifier_Assignment_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -404,25 +404,25 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkbAttributeModifier_Assignment {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_clearAndDeallocate_hkbAttributeModifier(PointerArray* array)
+void hkArray_clearAndDeallocate_hkbAttributeModifier(hkArray_hkbAttributeModifier_Assignment* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbAttributeModifier
 

@@ -245,7 +245,7 @@ struct hkResult {
 
 void hkArrayUtil_reserveMore(void* allocator, void* array, uint32_t itemSize);
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc;
-struct hkArrayPtr {
+struct hkArray_hkProcess_ptr {
     void** m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -284,14 +284,14 @@ struct hkProcessBase {
 };
 
 struct hkCommandRouter {
-    uint64_t unk00, unk08, unk10, unk18, unk20;
+    uint64_t unk00, unk08, m_commandMap_m_map_m_elem, unk18, unk20;
 };
 
 struct hkServerProcessHandler : public hkObjectBase, public hkHandlerBase, public hkProcessBase {
     virtual hkResult createProcess(int id);
 
     hkCommandRouter m_commandRouter;
-    hkArrayPtr m_processList;
+    hkArray_hkProcess_ptr m_processList;
     uint64_t m_contexts;
 };
 
@@ -384,10 +384,10 @@ public:
     virtual ~hkProcess();
 
     void* pUnknown08;
-    hkDisplaySerializeIStream* pUnknown10;
-    hkDisplaySerializeOStream* pUnknown18;
-    hkDebugDisplayHandler* pUnknown20;
-    void* pUnknown28;
+    hkDisplaySerializeIStream* m_inStream;
+    hkDisplaySerializeOStream* m_outStream;
+    hkDebugDisplayHandler* m_displayHandler;
+    void* m_processHandler;
 };
 
 
@@ -397,7 +397,7 @@ public:
 
     void* pUnknown00;
     void* pUnknown08;
-    void* pUnknown10;
+    void* m_commandMap_m_map_m_elem;
     void* pUnknown18;
     void* pUnknown20;
 };
@@ -671,19 +671,19 @@ struct hkProcess {
 
 struct hkServerProcessHandler {
     uint8_t unk00[0x70];
-    hkProcess** items;
-    int32_t count;
+    hkProcess** m_processList_m_data;
+    int32_t m_processList_m_size;
     int findProcessByTag(int id);
 };
 
 int hkServerProcessHandler::findProcessByTag(int tag)
 {
-    int64_t count = this->count;
+    int64_t count = this->m_processList_m_size;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
         do {
-            hkProcess* item = items[i];
+            hkProcess* item = m_processList_m_data[i];
             if (item->getProcessTag() == tag)
                 return index;
             ++i;
@@ -728,7 +728,7 @@ struct hkCommandRouter
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_commandMap[0x10]; // +0x10
 };
 
 extern unsigned char hkCommandRouter_vftable[];
@@ -738,7 +738,7 @@ void* hkCommandRouter_ctor(hkCommandRouter* apArg1)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkCommandRouter_vftable;
-    hkMultiMap_ctor_uint64_hkMultiMapOperations(&apArg1->m10);
+    hkMultiMap_ctor_uint64_hkMultiMapOperations(apArg1->m_commandMap);
     return apArg1;
 }
 }   // namespace ns_hkCommandRouter_ctor
@@ -751,7 +751,7 @@ struct hkCommandRouter
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_commandMap[0x10]; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -759,7 +759,7 @@ void hkMultiMap_dtor_hkMultiMapOperations(void*);
 
 void* hkCommandRouter_dtor(hkCommandRouter* apArg1)
 {
-    hkMultiMap_dtor_hkMultiMapOperations(&apArg1->m10);
+    hkMultiMap_dtor_hkMultiMapOperations(apArg1->m_commandMap);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -922,7 +922,7 @@ class hkMultiMap_dtor_hkMultiMapOperations_
 {
 public:
     ~hkMultiMap_dtor_hkMultiMapOperations_() throw();
-    void* storage[2];
+    void* m_map[2];
 };
 
 // src: PC_PDB_2019 0x141a780c0

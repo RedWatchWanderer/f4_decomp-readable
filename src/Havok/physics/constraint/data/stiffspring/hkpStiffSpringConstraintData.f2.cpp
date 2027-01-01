@@ -5,14 +5,14 @@
 struct Range
 {
     uint8_t unk00[0x64];
-    float low;
-    float high;
+    float m_atoms_m_spring_m_length;
+    float m_atoms_m_spring_m_maxLength;
 };
 
 bool* hkpStiffSpringConstraintData_isValid(Range* range, bool* result)
 {
-    float low = range->low;
-    if (low > 0.0f && low <= range->high)
+    float low = range->m_atoms_m_spring_m_length;
+    if (low > 0.0f && low <= range->m_atoms_m_spring_m_maxLength)
         *result = true;
     else
         *result = false;

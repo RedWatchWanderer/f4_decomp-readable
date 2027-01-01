@@ -272,20 +272,20 @@ public:
 	virtual void UpdateAlpha();  // 7D8
 
 	uint8_t unk008[0x2F8];
-	AIProcess* currentProcess;  // 300
+	AIProcess* pCurrentProcess;  // 300
 };
 
 // src: PC_PDB_2019 0x14138a870 (GameScript::`anonymous namespace'::mem_Actor_SetAlpha)
 void GameScript_mem_Actor_SetAlpha(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, float arg1, bool arg2)
 {
-	if (apSelf->currentProcess) {
+	if (apSelf->pCurrentProcess) {
 		if (arg1 > 1.0f)
 			arg1 = 1.0f;
 		else if (arg1 < 0.0f)
 			arg1 = 0.0f;
 		if (!arg2)
 			arg1 += 2.0f;
-		apSelf->currentProcess->SetAlphaMult(arg1);
+		apSelf->pCurrentProcess->SetAlphaMult(arg1);
 		apSelf->UpdateAlpha();
 	} else {
 		GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), "has no AI process and so cannot have its alpha set", apVM, auiStackID, BSScript::ErrorLogger::kError);

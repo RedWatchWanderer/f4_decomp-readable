@@ -12,7 +12,7 @@ extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(
 extern "C" const char* BSFixedString_QString(void* self);
 
 struct Cls {
-    void* data;
+    void* pString;
     uint32_t size;
 };
 
@@ -25,7 +25,7 @@ struct Src {
 
 extern "C" Cls* ListChildren(Cls* self, void* arg)
 {
-    self->data = nullptr;
+    self->pString = nullptr;
     self->size = 0;
     Src* src = reinterpret_cast<Src*>(
         reinterpret_cast<NiAVObject*>(arg)->IsNode());
@@ -64,7 +64,7 @@ namespace ns_BGSSaveLoadGlobalFunc_lambda_bc44678c_operator_call {
 struct TriShapeEntry;
 
 // BSResource::RHandleType: a load handle whose first member is the entry it resolves to // src: PDB 1.10.155
-struct TriShapeHandle {
+struct BSResource_RHandleType {
     TriShapeEntry* pEntry;
 };
 
@@ -74,7 +74,7 @@ void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* streamer, TriS
 
 // Reschedules the entry behind aHandle with the streamer so it is retried; a null entry does nothing.
 // <lambda_bc44678c4e3612a6412551aa7a76b5ca>::operator() // src: PDB 1.10.155
-bool BGSSaveLoadGlobalFunc_lambda_bc44678c_operator_call(const TriShapeHandle* aHandle, TriShapeEntry** aEntry)
+bool BGSSaveLoadGlobalFunc_lambda_bc44678c_operator_call(const BSResource_RHandleType* aHandle, TriShapeEntry** aEntry)
 {
     TriShapeEntry* entry = *aEntry;
     if (entry != nullptr) {

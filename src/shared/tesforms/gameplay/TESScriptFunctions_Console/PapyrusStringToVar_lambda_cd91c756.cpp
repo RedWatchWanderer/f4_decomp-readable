@@ -85,13 +85,13 @@ public:
 
 struct ErrorLambda
 {
-    IFunction* const* ppFunction;
-    const unsigned int* puiParam;
+    IFunction* const* spfunction;
+    const unsigned int* curParam;
 
     void operator()(const char* apReason) const
     {
-        const char* pName = (*ppFunction)->GetName().QString();
-        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Function %s parameter %u failed conversion - %s", pName, *puiParam + 1, apReason);
+        const char* pName = (*spfunction)->GetName().QString();
+        BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Function %s parameter %u failed conversion - %s", pName, *curParam + 1, apReason);
     }
 };
 

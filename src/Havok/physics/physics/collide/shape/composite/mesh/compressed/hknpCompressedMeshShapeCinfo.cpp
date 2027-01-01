@@ -30,9 +30,9 @@ struct hkBool_14
 
 struct hkBool_20
 {
-    hkBool_20() : unk00(0) {}
+    hkBool_20() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 struct hkBool_21
@@ -74,7 +74,7 @@ namespace ns_hknpDefaultCompressedMeshShapeCinfo_getNumVertices {
 struct hkGeometry
 {
     uint8_t unknown000[0x18];
-    int numVertices;
+    int m_vertices_m_size;
 };
 
 struct Base
@@ -85,14 +85,14 @@ struct Base
 class hknpDefaultCompressedMeshShapeCinfo : public Base
 {
 public:
-    hkGeometry* geometry;
+    hkGeometry* m_geometry;
     uint8_t unknown040[0x10];
 
     int getNumVertices() const
     {
-        if (geometry != nullptr)
+        if (m_geometry != nullptr)
         {
-            return geometry->numVertices;
+            return m_geometry->m_vertices_m_size;
         }
         return 0;
     }
@@ -117,15 +117,15 @@ struct hkGeometry
 struct hknpDefaultCompressedMeshShapeCinfo
 {
     uint8_t unknown000[0x38];
-    hkGeometry* geometry;
+    hkGeometry* m_geometry;
     uint8_t unknown040[0x10];
 };
 
 int hknpDefaultCompressedMeshShapeCinfo_getNumTriangles(const hknpDefaultCompressedMeshShapeCinfo* object)
 {
-    if (object->geometry != nullptr)
+    if (object->m_geometry != nullptr)
     {
-        return object->geometry->m_triangles_m_size;
+        return object->m_geometry->m_triangles_m_size;
     }
     return 0;
 }
@@ -193,21 +193,21 @@ struct TriangleShapeTagEntry
     uint8_t unknown00e[2];
 };
 
-struct hknpDefaultCompressedMeshShapeCinfo_Data
+struct hkGeometry
 {
     uint8_t unknown000[0x20];
-    TriangleShapeTagEntry* triangleShapeTags;
+    TriangleShapeTagEntry* m_triangles_m_data;
 };
 
 struct hknpDefaultCompressedMeshShapeCinfo
 {
     uint8_t unknown000[0x38];
-    hknpDefaultCompressedMeshShapeCinfo_Data* data;
+    hkGeometry* m_geometry;
 };
 
 unsigned short hknpDefaultCompressedMeshShapeCinfo_getTriangleShapeTag(const hknpDefaultCompressedMeshShapeCinfo* object, int triangleIndex)
 {
-    return object->data->triangleShapeTags[triangleIndex].triangleShapeTag;
+    return object->m_geometry->m_triangles_m_data[triangleIndex].triangleShapeTag;
 }
 }   // namespace ns_hknpDefaultCompressedMeshShapeCinfo_getTriangleShapeTag
 
@@ -233,15 +233,15 @@ struct Table
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* entries;
+    uint64_t m_triangleIndexToShapeKeyMap;
+    uint64_t m_triangleIndexToVertexOrderMap;
+    uint64_t m_geometry;
+    void* m_convexShapes;
 };
 
 void* hknpDefaultCompressedMeshShapeCinfo_getConvexShape(const Table* table, int index)
 {
-    return (uint8_t*)table->entries + (int64_t)index * 128;
+    return (uint8_t*)table->m_convexShapes + (int64_t)index * 128;
 }
 
 // @f4 0x141e13cd0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.cpp:68
@@ -252,7 +252,7 @@ class hknpShapeInstance
 {
 public:
     unsigned long long m_reserved[11]; // 0x00
-    unsigned short m_tag;              // 0x58
+    unsigned short m_shapeTag;              // 0x58
     unsigned long long m_rest[4];      // 0x60
 };
 
@@ -278,5 +278,5 @@ private:
 
 unsigned short hknpDefaultCompressedMeshShapeCinfo::getConvexShapeTag(int convexIndex) const
 {
-    return m_convexShapes[convexIndex].m_tag;
+    return m_convexShapes[convexIndex].m_shapeTag;
 }

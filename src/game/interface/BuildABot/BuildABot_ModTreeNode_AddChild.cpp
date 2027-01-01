@@ -57,19 +57,19 @@ private:
     // whether one of this node's children carries the keyword and index
     bool QHasChild(const BGSKeyword& arKeyword, unsigned char aIndex) const
     {
-        for (ModTreeNode* pNode : children) {
-            if (pNode && pNode->keyword == &arKeyword && pNode->index == aIndex)
+        for (ModTreeNode* pNode : ChildrenA) {
+            if (pNode && pNode->pKeyword == &arKeyword && pNode->ucIndex == aIndex)
                 return true;
         }
         return false;
     }
 
     unsigned char unused000[0x8];
-    BSTArray<ModTreeNode*, BSTArrayHeapAllocator> children;
+    BSTArray<ModTreeNode*, BSTArrayHeapAllocator> ChildrenA;
     unsigned char unused020[0x20];
-    const BGSKeyword* keyword;
+    const BGSKeyword* pKeyword;
     unsigned char unused048[0x4];
-    unsigned char index;
+    unsigned char ucIndex;
     unsigned char unused04D[0x3];
 };
 
@@ -81,7 +81,7 @@ ModTreeNode* ModTreeNode::AddChild(const BGSKeyword& arKeyword, unsigned char aI
         void* pMemory = MemoryManager::Instance().Allocate(sizeof(ModTreeNode), 0, false);
         if (pMemory)
             pNew = new (pMemory) ModTreeNode(*this, arKeyword, aIndex, aAddEmptyAvailableEntry);
-        children.Add(pNew);
+        ChildrenA.Add(pNew);
     }
     return pNew;
 }

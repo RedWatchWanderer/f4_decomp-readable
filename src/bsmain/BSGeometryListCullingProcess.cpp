@@ -132,32 +132,32 @@ public:
     virtual void AppendVirtual(BSGeometry& geometry);
 
 private:
-    BSTArray<BSGeometry*> geometries;
-    BSTArray<unsigned> groupStarts;
-    BSTArray<unsigned> groupEnds;
-    NiBoundPtrArray groupBounds;
-    BSTArray<bool> groupFlags;
-    NiBound* currentBound;
-    unsigned currentGroup;
-    bool currentGroupFlag;
-    bool collectGroups;
+    BSTArray<BSGeometry*> pObjectA;
+    BSTArray<unsigned> AlphaGroupStartIndexA;
+    BSTArray<unsigned> AlphaGroupStopIndexA;
+    NiBoundPtrArray AlphaGroupBoundA;
+    BSTArray<bool> AlphaGroupZPrePassA;
+    NiBound* pAlphaGroupBound;
+    unsigned uiAlphaGroupIndex;
+    bool bAlphaGroupZPrePass;
+    bool bGroupingAlphas;
 };
 
 // src: PC_PDB_2019 0x142977c50
 void BSGeometryListCullingProcess::AppendVirtual(BSGeometry& arVisible)
 {
-    if (collectGroups) {
-        if (currentGroup == ~0u) {
-            currentGroup = groupStarts.GetSize();
-            groupStarts.EmplaceBack(geometries.GetSize());
-            groupEnds.EmplaceBack(geometries.GetSize());
-            groupBounds.Add(currentBound);
-            groupFlags.PushBack(currentGroupFlag);
+    if (bGroupingAlphas) {
+        if (uiAlphaGroupIndex == ~0u) {
+            uiAlphaGroupIndex = AlphaGroupStartIndexA.GetSize();
+            AlphaGroupStartIndexA.EmplaceBack(pObjectA.GetSize());
+            AlphaGroupStopIndexA.EmplaceBack(pObjectA.GetSize());
+            AlphaGroupBoundA.Add(pAlphaGroupBound);
+            AlphaGroupZPrePassA.PushBack(bAlphaGroupZPrePass);
         } else {
-            ++groupEnds[currentGroup];
+            ++AlphaGroupStopIndexA[uiAlphaGroupIndex];
         }
     }
-    geometries.PushBack(&arVisible);
+    pObjectA.PushBack(&arVisible);
     if (visibleArray)
         BSCullingProcess::AppendVirtual(arVisible);
 }
@@ -226,7 +226,7 @@ public:
     void BSGeometryListCullingProcess_AppendNonAccum(CulledObject* object);
 
     uint8_t unk008[0x1a0 - 8];
-    CulledObjectArray geometry;  // 1A0 the collected objects
+    CulledObjectArray pObjectA;  // 1A0 the collected objects
 };
 
 // src: RTTI (slot 28 of BSGeometryListCullingProcess's vtable); the function's name is not known. Objects that
@@ -238,7 +238,7 @@ void GeometryListCullingView::BSGeometryListCullingProcess_AppendNonAccum(Culled
         Slot27(pgeom);
         return;
     }
-    geometry.PushBack(object);
+    pObjectA.PushBack(object);
 }
 
 // @f4 0x142977e80  bsmain/BSGeometryListCullingProcess.cpp:97
@@ -377,17 +377,17 @@ struct Culler
     void* field18;
 };
 
-struct ObjectArray
+struct BSTArray_NiAVObject_ptr
 {
-    NiAVObject** data;
+    NiAVObject** pBuffer;
     char pad[8];
-    unsigned int size;
+    unsigned int iSize;
 };
 
 struct BSGeometryListCullingProcess
 {
     char pad[0x1a0];
-    ObjectArray objects;
+    BSTArray_NiAVObject_ptr pObjectA;
 
     // src: PC_PDB_2019 0x142977fb0
     void CullCollectedGeometry(BSCullingProcess* apCuller) const;
@@ -395,17 +395,17 @@ struct BSGeometryListCullingProcess
 
 void BSGeometryListCullingProcess::CullCollectedGeometry(BSCullingProcess* apCuller) const
 {
-    unsigned int n = objects.size;
+    unsigned int n = pObjectA.iSize;
     if (n)
     {
         Culler* c = (Culler*)apCuller;
-        NiAVObject* first = objects.data[0];
+        NiAVObject* first = pObjectA.pBuffer[0];
         void* p = c->field18;
         c->vptr->processFirst(apCuller, p, first, 0);
         for (unsigned int i = 1; i < n; ++i)
         {
             Culler* cv = (Culler*)apCuller;
-            NiAVObject* obj = objects.data[i];
+            NiAVObject* obj = pObjectA.pBuffer[i];
             cv->vptr->addObject(apCuller, obj);
         }
     }

@@ -192,23 +192,23 @@ void BGSStoryManagerBranchNode_AcceptVisitor(void *value, VirtualObject *aVisito
 // @f4 0x1407f1400  shared/radiant story/BGSStoryManagerBranchNode.cpp:152
 struct Cls {
     uint8_t unk00[0x48];
-    void** items;
+    void** Children_pBuffer;
     uint8_t unk50[0x8];
-    uint32_t count;
+    uint32_t Children_iSize;
 };
 
 extern "C" uint32_t BGSStoryManagerBranchNode_GetQuestsStarted(Cls* self)
 {
     uint32_t total = 0;
     uint32_t i = 0;
-    if (self->count > 0) {
+    if (self->Children_iSize > 0) {
         do {
-            void* obj = self->items[i];
+            void* obj = self->Children_pBuffer[i];
             void** vtbl = *reinterpret_cast<void***>(obj);
             typedef uint32_t (__fastcall *Fn)(void*);
             total += reinterpret_cast<Fn>(vtbl[0x270 / 8])(obj);
             ++i;
-        } while (i < self->count);
+        } while (i < self->Children_iSize);
     }
     return total;
 }
@@ -231,17 +231,17 @@ int32_t Find_BGSStoryManagerNodeBase_ArrayEqualFunctor(BSTPointerArray* array, v
 
 // @f4 0x1407f14d0  bscore/bstarrayalg.h:220
 namespace ns_Find_BGSStoryManagerNodeBase_BSTArray {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BGSStoryManagerNodeBase_ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BGSStoryManagerNodeBase_BSTArray(PointerArray* arArray, void* const& arValue)
+int32_t Find_BGSStoryManagerNodeBase_BSTArray(BSTArray_BGSStoryManagerNodeBase_ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -405,12 +405,12 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSStoryManagerBranchNode, kSMB
 struct Word08Holder
 {
     uint64_t unk00; // 000
-    uint64_t unk08; // 008
+    uint64_t pName; // 008
 };
 
 uint64_t ConcreteFormFactory_BGSStoryManagerBranchNode_116_GetFormName(Word08Holder* object)
 {
-    return object->unk08;
+    return object->pName;
 }
 
 // @f4 0x1407f1730  bscore/BSTArray.inl:745

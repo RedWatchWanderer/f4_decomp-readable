@@ -74,13 +74,13 @@ extern "C" void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t count, uint64_t it
 
 // A holder of the thread scrap heap.  src: reasoned name
 struct ScrapHeapRef {
-    ScrapHeap* heap;   // +0x00
+    ScrapHeap* pScrapHeap;   // +0x00
 };
 
 // Allocates an array from the holder's scrap heap.
 void* BSTObjectArenaScrapAlloc_Allocate(ScrapHeapRef* self, uint32_t auiSize)
 {
-    return ScrapHeap_Allocate(self->heap, auiSize, 8);
+    return ScrapHeap_Allocate(self->pScrapHeap, auiSize, 8);
 }
 
 // @f4 0x141b138c0  bscore/BSTObjectArena.cpp:32

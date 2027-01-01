@@ -42,7 +42,7 @@ namespace ns_HUDActorValueMeterBase_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -54,11 +54,11 @@ bool HUDActorValueMeterBase_lambda_4b841932_operator_call(void* context, Entry**
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -316,13 +316,13 @@ bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& arHUDDataBase)
 // src: reasoned name. An object with a void* field at +0x3f8.
 struct FieldHolder_ptr_3f8 {
     char unk00[0x3f8];
-    void* field;  // 3f8
+    void* pActorValue;  // 3f8
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 void* HUDActorValueMeterBase_GetValueInfo(const FieldHolder_ptr_3f8* holder)
 {
-    return holder->field;
+    return holder->pActorValue;
 }
 
 // @f4 0x140a0df50  game/interface/hud/HUDActorValueMeterBase.cpp:93
@@ -405,7 +405,7 @@ namespace ns_HUDActorValueMeterBase_lambda_adc91ed2_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -417,11 +417,11 @@ bool HUDActorValueMeterBase_lambda_adc91ed2_operator_call(void* context, Entry**
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -635,9 +635,9 @@ struct HUDActorValueMeterBase {
     char unk000[0x330];
     char part330[8];  // 330
     char unk338[0xa8];
-    char part3E0[8];  // 3E0
-    char part3E8[8];  // 3E8
-    char part3F0[8];  // 3F0
+    char BarFlashStartSound[8];  // 3E0
+    char BarFlashedBrightSound[8];  // 3E8
+    char BarFlashedDarkSound[8];  // 3F0
 };
 
 void BSFixedString_dtor(void* part);  // destroys a member
@@ -648,9 +648,9 @@ void HUDMeterBase_dtor(void* object);  // a base part's destructor
 // then returns the memory to the engine heap when bit 0 of flags is set.
 void* HUDActorValueMeterBase_scalar_deleting_dtor(HUDActorValueMeterBase* object, unsigned int flags)
 {
-    BSFixedString_dtor(object->part3F0);
-    BSFixedString_dtor(object->part3E8);
-    BSFixedString_dtor(object->part3E0);
+    BSFixedString_dtor(object->BarFlashedDarkSound);
+    BSFixedString_dtor(object->BarFlashedBrightSound);
+    BSFixedString_dtor(object->BarFlashStartSound);
     BSGFxShaderFXTarget_dtor(object->part330);
     HUDMeterBase_dtor(object);
     if (flags & 1) {
@@ -687,9 +687,9 @@ void BSTFunction_HUDActorValueMeterBase_CallFlashFunction(void* self)
 struct HandleOwner
 {
 	void* unk00;
-	void* unk08;
+	void* Menu;
 	void* unk10;
-	void* m_handle;  // 18
+	void* MessageType;  // 18
 
 	bool HUDDataBase_IsType(void* const& aType) const;
 };
@@ -697,7 +697,7 @@ struct HandleOwner
 // Whether the value held at +0x18 equals the one passed by reference.
 bool HandleOwner::HUDDataBase_IsType(void* const& aType) const
 {
-	return m_handle == aType;
+	return MessageType == aType;
 }
 
 // @f4 0x142a782b0  bsmain/bspointerhandlemanager.h:615

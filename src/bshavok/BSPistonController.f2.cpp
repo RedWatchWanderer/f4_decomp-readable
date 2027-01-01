@@ -24,12 +24,12 @@ struct NiPoint4 {
   }
 };
 struct __declspec(align(16)) NiMatrix3 {
-  NiPoint4 entry[3];
+  NiPoint4 m_pEntry[3];
 };
 struct NiTransform {
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 
 extern const NiTransform NiTransform_IDENTITY;
@@ -42,12 +42,12 @@ struct NiAVObject {
   virtual NiNode *IsNode();
   virtual const NiNode *IsNode() const;
   char objectData[0x20];
-  NiNode *parent;
-  NiTransform local;
+  NiNode *m_pkParent;
+  NiTransform m_kLocal;
 };
 struct NiNode : NiAVObject {
   char worldAndBounds[0x128 - 0x70];
-  NiAVObject **children;
+  NiAVObject **m_kChildren_m_pBase;
 };
 
 struct PistonDispatch;
@@ -63,10 +63,10 @@ struct PistonContext;
 
 // src: RTTI for BSPistonController and the NiCollisionObject constructor
 struct BSPistonController : NiCollisionObject {
-  PistonTarget *target;
-  PistonContext *context;
-  float firstLength, secondLength;
-  bool hasLengths;
+  PistonTarget *pUpperMountTarget;
+  PistonContext *pUpperMountPoint;
+  float fShaftLength, fPistonLength;
+  bool bEnabled;
 
   BSPistonController(NiAVObject *object, PistonTarget *target,
                      PistonContext *context);
@@ -76,32 +76,32 @@ BSPistonController::BSPistonController(NiAVObject *apPiston, PistonTarget *apTar
                                        PistonContext *arTargetCP) {
   NiCollisionObject_ctor_NiAVObject(apPiston);
   dispatch = &BSPistonController_vftable;
-  this->target = apTargetAV;
-  this->context = arTargetCP;
-  firstLength = secondLength = 0.0f;
-  hasLengths = false;
+  this->pUpperMountTarget = apTargetAV;
+  this->pUpperMountPoint = arTargetCP;
+  fShaftLength = fPistonLength = 0.0f;
+  bEnabled = false;
   if (!apPiston)
     return;
   NiNode *node = apPiston->IsNode();
   if (!node)
     return;
-  if (NiNode *parent = apPiston->parent) {
-    parent->local.rotate = apPiston->local.rotate;
-    parent->local.translate = apPiston->local.translate;
-    parent->local.scale = apPiston->local.scale;
-    apPiston->local = NiTransform_IDENTITY;
+  if (NiNode *parent = apPiston->m_pkParent) {
+    parent->m_kLocal.m_Rotate = apPiston->m_kLocal.m_Rotate;
+    parent->m_kLocal.m_Translate = apPiston->m_kLocal.m_Translate;
+    parent->m_kLocal.m_fScale = apPiston->m_kLocal.m_fScale;
+    apPiston->m_kLocal = NiTransform_IDENTITY;
   }
-  NiAVObject *first = node->children[0];
+  NiAVObject *first = node->m_kChildren_m_pBase[0];
   if (!first)
     return;
   NiNode *pshaftNode = first->IsNode();
   if (!pshaftNode)
     return;
-  NiAVObject *pupperMount = pshaftNode->children[0];
+  NiAVObject *pupperMount = pshaftNode->m_kChildren_m_pBase[0];
   if (pupperMount) {
-    secondLength = fabsf(pupperMount->local.translate.x);
-    firstLength = fabsf(first->local.translate.x);
-    hasLengths = true;
+    fPistonLength = fabsf(pupperMount->m_kLocal.m_Translate.x);
+    fShaftLength = fabsf(first->m_kLocal.m_Translate.x);
+    bEnabled = true;
   }
 }
 }   // namespace ns_BSPistonController_ctor_NiAVObject
@@ -334,7 +334,7 @@ class NiNode : public NiAVObject {
   public:
     struct Children {
         void *methods;
-        NiNode **data;
+        NiNode **m_pBase;
     } m_kChildren;
 };
 class NiCollisionObject {
@@ -401,11 +401,11 @@ void BSPistonController::UpdateWorldData(NiUpdateData &arUpdateData) {
             length = maxTravel;
         else if (length < fShaftLength)
             length = fShaftLength;
-        NiNode *pshaft = m_pkSceneObject->m_kChildren.data[0];
+        NiNode *pshaft = m_pkSceneObject->m_kChildren.m_pBase[0];
         if (pshaft) {
             const NiPoint3& start = pshaft->GetTranslate();
             pshaft->SetTranslate(NiPoint3(length, start.y, start.z));
-            NiNode *end = pshaft->m_kChildren.data[0];
+            NiNode *end = pshaft->m_kChildren.m_pBase[0];
             if (end) {
                 const NiPoint3& tip = end->GetTranslate();
                 end->SetTranslate(NiPoint3(distance - (length + fPistonLength), tip.y, tip.z));

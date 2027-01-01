@@ -16,9 +16,9 @@ struct LEVELED_OBJECT
 {
     TESForm* pForm;                 // 0x00
     ContainerItemExtra* pItemExtra; // 0x08
-    uint16_t usLevel;               // 0x10
-    uint16_t usCount;               // 0x12
-    uint8_t ucChanceNone;           // 0x14
+    uint16_t sCount;               // 0x10
+    uint16_t sLevel;               // 0x12
+    uint8_t cChanceNone;           // 0x14
     uint8_t ucUnk15[3];             // 0x15
 
     ~LEVELED_OBJECT();

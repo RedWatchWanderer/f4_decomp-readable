@@ -379,7 +379,7 @@ namespace Render { namespace HAL {
 struct BlendStackEntry {
     Ptr<RefCountVImplStandIn> pPrimitive;   // 00
     Ptr<VirtualRefObject> pRenderTarget;    // 08
-    Ptr<VirtualRefObject> pLayerTarget;     // 10
+    Ptr<VirtualRefObject> pLayerAlpha;     // 10
     uint64_t unk18;
 };
 }}
@@ -794,9 +794,9 @@ struct MatrixState
 
 struct RenderTargetEntry
 {
-    TargetPointer renderTarget;
+    TargetPointer pRenderTarget;
     char pad008[8];
-    MatrixState oldMatrixState;
+    MatrixState OldMatrixState;
 };
 
 // src: PC_PDB_2019 0x142149ca0
@@ -1331,8 +1331,8 @@ public:
     struct BlendStackEntry
     {
         PtrPrim<Primitive> pPrimitive;
-        PtrTarget<RenderTarget> pRT;
-        PtrTarget<RenderTarget> pLayerRT;
+        PtrTarget<RenderTarget> pRenderTarget;
+        PtrTarget<RenderTarget> pLayerAlpha;
         void* pUnused;
     };
 };
@@ -1555,7 +1555,7 @@ namespace Scaleform
 					Ptr<RefCountVImpl> pResource;  // 288
 				};
 				Data               data;           // 010
-				uint64_t unk2A0;
+				uint64_t OldMatrixState_pHAL;
 				uint64_t unk2A8;
 				uint64_t unk2B0;
 				uint64_t unk2B8;
@@ -4448,9 +4448,9 @@ class HAL : public Render::HAL {
     const VTable& Methods() const { return **reinterpret_cast<const VTable* const*>(this); }
 
     unsigned char driverState[0x38460];
-    ID3D11DeviceContext* deviceContext;
+    ID3D11DeviceContext* pDeviceContext;
     unsigned char pipelineStates[0x478];
-    ID3D11DepthStencilState* depthStencilStates[8];
+    ID3D11DepthStencilState* DepthStencilStates[8];
 
 public:
     virtual void applyDepthStencilMode(DepthStencilMode mode, unsigned stencilReference);
@@ -4472,7 +4472,7 @@ void HAL::applyDepthStencilMode(DepthStencilMode mode, unsigned stencilReference
 {
     ScopedRenderEvent event(*this, Event_DepthStencil, "Scaleform::Render::D3D1x::HAL::applyDepthStencilMode");
     if (mode != depthStencilMode || stencilRef != stencilReference) {
-        deviceContext->OMSetDepthStencilState(depthStencilStates[mode], stencilReference);
+        pDeviceContext->OMSetDepthStencilState(DepthStencilStates[mode], stencilReference);
         stencilRef = stencilReference;
         if (Scaleform_Render_HAL_DepthStencilModeTable[mode].colorWrite != Scaleform_Render_HAL_DepthStencilModeTable[depthStencilMode].colorWrite) {
             depthStencilMode = mode;
@@ -4516,7 +4516,7 @@ private:
     bool CanUseStencil;
     bool HasDepth;
     unsigned char RenderState[0x38690 - 0x234];
-    ID3D11DeviceContext* DeviceContext;
+    ID3D11DeviceContext* pDeviceContext;
 };
 
 // src: PC_PDB_2019 0x142152a40
@@ -4527,7 +4527,7 @@ bool HAL::checkDepthStencilBufferCaps()
         HasDepth = false;
         ContextResource<ID3D11DepthStencilView> depthStencilTarget;
         ContextResource<ID3D11RenderTargetView> renderTarget;
-        DeviceContext->OMGetRenderTargets(1, &renderTarget.Pointer, &depthStencilTarget.Pointer);
+        pDeviceContext->OMGetRenderTargets(1, &renderTarget.Pointer, &depthStencilTarget.Pointer);
         if (depthStencilTarget.Pointer) {
             D3D11_DEPTH_STENCIL_VIEW_DESC desc;
             depthStencilTarget.Pointer->GetDesc(&desc);

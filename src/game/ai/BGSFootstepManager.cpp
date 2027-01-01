@@ -229,18 +229,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140E8FBC0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BGSFootstepEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140E8FBC0();
+    BSTEventSource_BGSFootstepEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140E8FBC0::LockedLists140E8FBC0() : flag(false)
+BSTEventSource_BGSFootstepEvent::BSTEventSource_BGSFootstepEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BGSFootstepEvent_ctor
@@ -277,20 +277,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BGSFootstepEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BGSFootstepEvent_dtor(Object* object) {
+void BSTEventSource_BGSFootstepEvent_dtor(BSTEventSource_BGSFootstepEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -300,7 +300,7 @@ void BSTEventSource_BGSFootstepEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -310,7 +310,7 @@ void BSTEventSource_BGSFootstepEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;

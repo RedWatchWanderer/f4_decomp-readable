@@ -15,7 +15,7 @@ public:
     ~TESCondition();
     void Copy(const TESCondition* apCopy, TESForm* apForm);
 
-    unsigned long long unk00;
+    unsigned long long pHead;
 };
 
 struct EffectSettingFlags
@@ -58,20 +58,20 @@ class EffectSetting
 {
 public:
     unsigned long long unk00;
-    unsigned long long unk08;
+    unsigned long long SourceFiles;
     unsigned long long unk10;
     unsigned long long unk18;
     unsigned long long unk20;
-    unsigned long long unk28;
+    unsigned long long strFullName;
     unsigned long long unk30;
-    unsigned long long unk38;
+    unsigned long long pMenuDispObject;
     unsigned long long unk40;
     unsigned long long unk48;
-    unsigned long long unk50;
+    unsigned long long pKeywordsA;
     unsigned long long unk58;
-    unsigned long long unk60;
-    unsigned long long unk68;
-    EffectSettingFlags flags;
+    unsigned long long pFilterValidationFunction;
+    unsigned long long pFilterValidationItem;
+    EffectSettingFlags data_iFlags;
 };
 
 struct EffectItemData
@@ -100,27 +100,27 @@ void EffectItem::Copy(const EffectItem* apCopy)
     pEffectSetting = apCopy->pEffectSetting;
     RecalculateRawCost();
 
-    bool noMagnitude = apCopy->pEffectSetting->flags.noMagnitude;
+    bool noMagnitude = apCopy->pEffectSetting->data_iFlags.noMagnitude;
     float magnitude = noMagnitude ? 0.0f : apCopy->data.fMagnitude;
-    bool thisNoMagnitude = pEffectSetting->flags.noMagnitude;
+    bool thisNoMagnitude = pEffectSetting->data_iFlags.noMagnitude;
     if (!thisNoMagnitude && magnitude >= 0.0f)
     {
         data.fMagnitude = magnitude;
         RecalculateRawCost();
     }
 
-    bool noArea = apCopy->pEffectSetting->flags.noArea;
+    bool noArea = apCopy->pEffectSetting->data_iFlags.noArea;
     int area = noArea ? 0 : apCopy->data.iArea;
-    bool thisNoArea = pEffectSetting->flags.noArea;
+    bool thisNoArea = pEffectSetting->data_iFlags.noArea;
     if (!thisNoArea && area >= 0)
     {
         data.iArea = area;
         RecalculateRawCost();
     }
 
-    bool noDuration = apCopy->pEffectSetting->flags.noDuration;
+    bool noDuration = apCopy->pEffectSetting->data_iFlags.noDuration;
     int duration = noDuration ? 0 : apCopy->data.iDuration;
-    bool thisNoDuration = pEffectSetting->flags.noDuration;
+    bool thisNoDuration = pEffectSetting->data_iFlags.noDuration;
     if (!thisNoDuration && duration >= 0)
     {
         data.iDuration = duration;

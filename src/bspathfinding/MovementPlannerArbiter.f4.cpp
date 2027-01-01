@@ -46,7 +46,7 @@ namespace VelocityObstacle
 		~ObstaclePolygon();
 		bool CheckVelocity(const NiPoint3& arLocation, const NiPoint3& arVelocity, float& arfTOI, float& arfTOE) const;
 
-		unsigned int uiUnknownA0;
+		unsigned int eType;
 	};
 }
 

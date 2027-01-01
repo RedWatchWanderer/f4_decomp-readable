@@ -203,14 +203,14 @@ namespace FirstThirdPersonSwitch
 // The functor AIProcess::ForEachEquippedItem runs for every equipped item.  src: reasoned
 struct EquippedItemFunctor
 {
-    bool* pbFirstPersonItem;   // 0x0
+    bool* arFunctor;   // 0x0
 };
 
 // The functor BSVisit::TraverseScenegraphNodes walks the scene graph with.  src: reasoned
 struct SceneGraphFunctor
 {
-    TESObjectLIGH** ppLight;  // 0x0
-    NiNode** ppNode;          // 0x8
+    TESObjectLIGH** plightObj;  // 0x0
+    NiNode** spfoundLightAddon;          // 0x8
 };
 
 extern "C"
@@ -285,8 +285,8 @@ inline void GetAddonLightHelper(NiAVObject* ap3D, NiPointer<NiNode>& arspNode, T
     kFound.pLight = nullptr;
     NiPointer<NiNode> spNode;
     SceneGraphFunctor kFunctor;
-    kFunctor.ppLight = &kFound.pLight;
-    kFunctor.ppNode = &spNode.m_pObject;
+    kFunctor.plightObj = &kFound.pLight;
+    kFunctor.spfoundLightAddon = &spNode.m_pObject;
     BSVisit_TraverseScenegraphNodes_lambda_72a26a41(ap3D, &kFunctor);
     if (appLight != nullptr && kFound.pLight != nullptr && spNode.m_pObject != nullptr)
         *appLight = kFound.pLight;
@@ -382,7 +382,7 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
 
     ItemResult kResult;
     EquippedItemFunctor kItemFunctor;
-    kItemFunctor.pbFirstPersonItem = &kResult.kFlag.bFound;
+    kItemFunctor.arFunctor = &kResult.kFlag.bFound;
     AIProcess_ForEachEquippedItem_lambda_dce27d52(pCurrentProcess, 0x2b, &kItemFunctor);
 
     CachedValues* pCachedValues = pCurrentProcess->pCachedValues;

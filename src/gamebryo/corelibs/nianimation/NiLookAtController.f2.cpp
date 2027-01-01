@@ -168,9 +168,9 @@ class NiNode : public NiAVObject {};
 
 class NiTimeController : public NiObject {
 protected:
-    bool GetActive() const { return ((m_usFlags >> 3) & 1) != 0; }
+    bool GetActive() const { return ((m_uFlags >> 3) & 1) != 0; }
 
-    unsigned short m_usFlags;
+    unsigned short m_uFlags;
     float m_fFrequency, m_fPhase, m_fLoKeyTime, m_fHiKeyTime;
     float m_fStartTime, m_fLastTime, m_fWeightedLastTime, m_fScaledTime;
     NiObjectNET* m_pkTarget;
@@ -184,10 +184,10 @@ public:
 private:
     enum Axis { X_AXIS, Y_AXIS, Z_AXIS };
 
-    bool GetFlip() const { return (m_usLookAtFlags & 1) != 0; }
-    Axis GetAxis() const { return static_cast<Axis>((m_usLookAtFlags >> 1) & 3); }
+    bool GetFlip() const { return (m_uFlags & 1) != 0; }
+    Axis GetAxis() const { return static_cast<Axis>((m_uFlags >> 1) & 3); }
 
-    unsigned short m_usLookAtFlags;
+    unsigned short m_uFlags;
     NiAVObject* m_pkLookAt;
 };
 

@@ -635,7 +635,7 @@ struct AabbInt
 };
 
 
-struct PadSpuInt
+struct hkPadSpu_int
 {
     int m_storage;
 };
@@ -645,7 +645,7 @@ static inline uint32_t overlapYZ(const AabbInt& query, const AabbInt& box)
     return ((query.maxY - box.minY) | (query.maxZ - box.minZ) | (box.maxY - query.minY) | (box.maxZ - query.minZ)) & 0x80000000;
 }
 
-hkKeyPair* hk1AxisSweep_scanList_1(const AabbInt& query, const AabbInt* __restrict sxyz, hkKeyPair* __restrict pairsOut, const hkKeyPair* __restrict end, PadSpuInt& numPairsSkipped)
+hkKeyPair* hk1AxisSweep_scanList_1(const AabbInt& query, const AabbInt* __restrict sxyz, hkKeyPair* __restrict pairsOut, const hkKeyPair* __restrict end, hkPadSpu_int& numPairsSkipped)
 {
     uint32_t qMaxX = query.maxX;
     if (sxyz[0].minX <= qMaxX)
@@ -739,7 +739,7 @@ struct AabbInt {
     char bytes[0x20];
 };
 
-struct Array {
+struct hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator {
     AabbInt* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
@@ -747,7 +747,7 @@ struct Array {
 
 // src: PC_PDB_2019 0x141985ce0 (hkArray<hk1AxisSweep::AabbInt,hkContainerTempAllocator>::hkArray<hk1AxisSweep::AabbInt,hkContainerTempAllocator>)
 // An array of n elements: a buffer from the container allocator (its capacity is what the allocator gave), or empty for 0.
-Array* hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_ctor(Array* array, int n)
+hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator* hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_ctor(hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator* array, int n)
 {
     array->m_data = 0;
     array->m_size = 0;
@@ -927,23 +927,23 @@ template struct hkArray<Elem>;
 
 // @f4 0x141985fb0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkKeyPair_hkContainerHeapAllocator_expandOne {
-struct QwordArray {
-    uint64_t* data;
-    int32_t size;
-    uint32_t flags;
+struct hkArray_hkKeyPair {
+    uint64_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lockBase, QwordArray* array, uint32_t itemSize);
+void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkKeyPair* array, uint32_t itemSize);
 
-uint64_t* hkArray_hkKeyPair_hkContainerHeapAllocator_expandOne(QwordArray* array)
+uint64_t* hkArray_hkKeyPair_hkContainerHeapAllocator_expandOne(hkArray_hkKeyPair* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
 
-    uint64_t* slot = &array->data[array->size];
-    array->size++;
+    uint64_t* slot = &array->m_data[array->m_size];
+    array->m_size++;
     return slot;
 }
 }   // namespace ns_hkArray_hkKeyPair_hkContainerHeapAllocator_expandOne

@@ -97,15 +97,15 @@ struct GFSDK_GodraysLib_ViewerDesc {
   XMFLOAT4X4 mProj;
   XMFLOAT4X4 mViewProj;
   NiPoint3 vEyePosition;
-  unsigned uViewportWidth;
-  unsigned uViewportHeight;
+  unsigned uWidth;
+  unsigned uHeight;
 };
 struct GFSDK_GodraysLib_MediumDesc {
   NiColor vAir;
   NiColor vFwd;
   NiColor vBack;
-  float fPhaseFwd;
-  float fPhaseBack;
+  float fFwdScatterPhase;
+  float fBackScatterPhase;
   NiColor vExtra;
 };
 __declspec(dllimport) GFSDK_GodraysLib_Status GFSDK_GodraysLib_BeginAccumulation(
@@ -208,9 +208,9 @@ void BeginAccumulation(NiCamera *apViewerCam, unsigned aiViewerSceneIdx, unsigne
 
   GFSDK_GodraysLib_MediumDesc mediumDesc;
   GFSDK_GodraysLib_ViewerDesc viewerDesc;
-  viewerDesc.uViewportWidth =
+  viewerDesc.uWidth =
       (unsigned)((float)BSGraphics_gRenderTargetManager.pRenderTargetDataA[(int)aiViewerDepthIdx].uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
-  viewerDesc.uViewportHeight =
+  viewerDesc.uHeight =
       (unsigned)((float)BSGraphics_gRenderTargetManager.pRenderTargetDataA[(int)aiViewerDepthIdx].uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
 
   XMMATRIX viewer_view, viewer_proj, viewer_viewproj;
@@ -242,8 +242,8 @@ void BeginAccumulation(NiCamera *apViewerCam, unsigned aiViewerSceneIdx, unsigne
   mediumDesc.vFwd = apMedium->vScatterFwd * scale;
   NiColor back_scatter_value = apMedium->vScatterBack * scale;
   mediumDesc.vBack = back_scatter_value;
-  mediumDesc.fPhaseFwd = apMedium->fScatterFwdPhase;
-  mediumDesc.fPhaseBack = apMedium->fScatterBackPhase;
+  mediumDesc.fFwdScatterPhase = apMedium->fScatterFwdPhase;
+  mediumDesc.fBackScatterPhase = apMedium->fScatterBackPhase;
   NiColor vExtra = NVGodrays_absorption_color * scale;
   mediumDesc.vExtra.r = vExtra.r;
   mediumDesc.vExtra.g = vExtra.g;

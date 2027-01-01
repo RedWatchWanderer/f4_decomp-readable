@@ -53,10 +53,10 @@ struct BSPathingAvoidNodeArray {
 
 template <typename T>
 struct NiPointer {
-    T* ptr;
-    NiPointer(const NiPointer& arOther) : ptr(arOther.ptr) {
-        if (arOther.ptr) {
-            arOther.ptr->IncRef();
+    T* pPtr;
+    NiPointer(const NiPointer& arOther) : pPtr(arOther.pPtr) {
+        if (arOther.pPtr) {
+            arOther.pPtr->IncRef();
         }
     }
 };
@@ -78,7 +78,7 @@ struct BSTSmartPointer {
 struct BSPathingRestrictions {
     BSTSmartPointer<BSPathingAvoidNodeArray> spAvoidNodes;
     NiPoint3 Center;
-    float fDistFromCenter;
+    float AreaRestrictions_fRadius;
 };
 
 struct BSPathingSearchParameters {
@@ -92,8 +92,8 @@ struct BSPathingActorAttributes {
     uint64_t unk00;
     uint64_t unk08;
     NiPointer<BSPathingDoorData> spDoorData;
-    uint32_t doorFlags;
-    uint8_t flags;
+    uint32_t uiData;
+    uint8_t ucTraversalFlags;
     uint8_t pad1d[3];
 };
 
@@ -109,56 +109,56 @@ public:
 
     bool GetLargeCreature() const;
     bool GetAvoidPreferred() const { return ((SearchParameters.flags >> 5) & 1) != 0; }
-    bool GetCanSwim() const { return (ActorAttributes.flags & 1) != 0; }
-    bool GetCanWalk() const { return ((ActorAttributes.flags >> 1) & 1) != 0; }
-    bool GetCanFly() const { return ((ActorAttributes.flags >> 2) & 1) != 0; }
-    bool GetCanOpenDoors() const { return ((ActorAttributes.flags >> 3) & 1) != 0; }
+    bool GetCanSwim() const { return (ActorAttributes.ucTraversalFlags & 1) != 0; }
+    bool GetCanWalk() const { return ((ActorAttributes.ucTraversalFlags >> 1) & 1) != 0; }
+    bool GetCanFly() const { return ((ActorAttributes.ucTraversalFlags >> 2) & 1) != 0; }
+    bool GetCanOpenDoors() const { return ((ActorAttributes.ucTraversalFlags >> 3) & 1) != 0; }
 };
 
 class BSNavmeshArrayLock {
 public:
     BSNavmeshArrayLock(BSScrapArray<BSNavmeshInfo const*> const& arHighLevelSolution);
-    uint8_t lockData[0x110];
+    uint8_t Navmeshes[0x110];
 };
 
 struct NavmeshSearchHighLevelSolutionFilter {
-    BSScrapArray<BSNavmeshInfo const*> const* pSolution;
-    BSNavmeshArrayLock ArrayLock;
+    BSScrapArray<BSNavmeshInfo const*> const* rHighLevelSolution;
+    BSNavmeshArrayLock LockMeshes;
 
     NavmeshSearchHighLevelSolutionFilter(BSScrapArray<BSNavmeshInfo const*> const& arSolution)
-        : pSolution(&arSolution), ArrayLock(arSolution) {}
+        : rHighLevelSolution(&arSolution), LockMeshes(arSolution) {}
 };
 
 
 struct NavmeshSearchDistFromCenterFilter {
-    NiPoint3 const* pCenter;
-    float fMaxDistSq;
+    NiPoint3 const* rCenter;
+    float fSqrRadius;
     uint32_t pad0c;
 
     NavmeshSearchDistFromCenterFilter(NiPoint3 const& arCenter, float afMaxDist) {
         float fDist = (afMaxDist == FLT_MAX) ? 0.0f : afMaxDist;
-        pCenter = &arCenter;
-        fMaxDistSq = fDist * fDist;
+        rCenter = &arCenter;
+        fSqrRadius = fDist * fDist;
     }
 };
 
 struct NavmeshSearchDoorFilter {
     NiPointer<BSPathingDoorData> spDoorData;
     bool bCanOpenDoors;
-    bool bFlag4;
+    bool IgnoreLocks;
     uint8_t pad0a[6];
 
     NavmeshSearchDoorFilter(NiPointer<BSPathingDoorData> const& aspData, bool abCanOpen, bool abFlag4)
-        : spDoorData(aspData), bCanOpenDoors(abCanOpen), bFlag4(abFlag4) {}
+        : spDoorData(aspData), bCanOpenDoors(abCanOpen), IgnoreLocks(abFlag4) {}
 };
 
 struct NavmeshSearchBadNodeFilter {
-    BSScrapArray<BSFastNavmeshEdgeHandle> const* pBadNodes;
-    float fCostMultiplier;
+    BSScrapArray<BSFastNavmeshEdgeHandle> const* rBadNodes;
+    float fBadNodeCostMultiplier;
     uint32_t pad0c;
 
     NavmeshSearchBadNodeFilter(BSScrapArray<BSFastNavmeshEdgeHandle> const& arBadNodes, float afMult)
-        : fCostMultiplier(afMult), pBadNodes(&arBadNodes) {}
+        : fBadNodeCostMultiplier(afMult), rBadNodes(&arBadNodes) {}
 };
 
 class NavmeshSearchTriangleFlagFilter {
@@ -173,7 +173,7 @@ public:
         float afWaterMult,
         float afWaterCrossMult,
         bool abLarge);
-    uint8_t filterData[0x58];
+    uint8_t FlagFilters[0x58];
 };
 
 struct NavmeshSearchAvoidNodeFilter {
@@ -219,11 +219,11 @@ BSNavmeshSearchFilters::BSNavmeshSearchFilters(
     BSScrapArray<BSNavmeshInfo const*> const& arHighLevelSolution,
     BSScrapArray<BSFastNavmeshEdgeHandle> const& arBadNodes)
     : HighLevelSolutionFilter(arHighLevelSolution),
-      DistFromCenterFilter(arRequest.Restrictions.Center, arRequest.Restrictions.fDistFromCenter),
+      DistFromCenterFilter(arRequest.Restrictions.Center, arRequest.Restrictions.AreaRestrictions_fRadius),
       DoorFilter(
           arRequest.ActorAttributes.spDoorData,
-          (arRequest.ActorAttributes.doorFlags & 0xc) != 8,
-          (arRequest.ActorAttributes.doorFlags & 0xc) == 4),
+          (arRequest.ActorAttributes.uiData & 0xc) != 8,
+          (arRequest.ActorAttributes.uiData & 0xc) == 4),
       BadNodeFilter(arBadNodes, fBadTriangleMultiplierSC.uValue.f),
       TriangleFlagsFilter(
           arRequest.GetAvoidPreferred() ? fAvoidPreferredTriangleMultiplierSC.uValue.f : fPreferredTriangleMultiplierSC.uValue.f,

@@ -24,13 +24,13 @@
 // A small object whose first byte is a flag.
 struct FlagByte
 {
-    unsigned char flag;
+    unsigned char m_onTheFlyNotifications;
 };
 
 // src: reasoned name (sets the flag and returns the object).
 FlagByte* hclWorld_Options_ctor(FlagByte* self)
 {
-    self->flag = 1;
+    self->m_onTheFlyNotifications = 1;
     return self;
 }
 
@@ -267,23 +267,23 @@ public:
 	void hclWorld_registerWorldCollidable(hkReferencedObject* a_object);
 
 	uint64_t unk08;                         // 08
-	uint64_t unk10;                         // 10
+	uint64_t m_clothInstances_m_data;                         // 10
 	uint64_t unk18;                         // 18
-	hkArray<hkReferencedObject*> m_objects;  // 20
-	uint64_t unk30;                         // 30
+	hkArray<hkReferencedObject*> m_worldCollidables;  // 20
+	uint64_t m_actions_m_data;                         // 30
 	uint64_t unk38;                         // 38
-	hkArray<hclWorldListener*> m_listeners;  // 40
+	hkArray<hclWorldListener*> m_worldListeners;  // 40
 };
 
 void hclWorld::hclWorld_registerWorldCollidable(hkReferencedObject* collidable)
 {
-	if (m_objects.indexOf(collidable) >= 0) {
+	if (m_worldCollidables.indexOf(collidable) >= 0) {
 		return;
 	}
 	collidable->addReference();
-	m_objects.pushBack(collidable);
-	for (int i = 0; i < m_listeners.m_size; ++i) {
-		m_listeners.m_data[i]->collidableAddedCallback(collidable);
+	m_worldCollidables.pushBack(collidable);
+	for (int i = 0; i < m_worldListeners.m_size; ++i) {
+		m_worldListeners.m_data[i]->collidableAddedCallback(collidable);
 	}
 }
 }   // namespace ns_hclWorld_registerWorldCollidable
@@ -378,12 +378,12 @@ struct PointerArray {
 struct hclWorld {
     void* unk00;                            // 00
     void* unk08;                            // 08
-    void* unk10;                            // 10
+    void* m_clothInstances_m_data;                            // 10
     void* unk18;                            // 18
-    PointerArray<hclCollidable*> entries;    // 20
-    void* unk30;                            // 30
+    PointerArray<hclCollidable*> m_worldCollidables;    // 20
+    void* m_actions_m_data;                            // 30
     void* unk38;                            // 38
-    PointerArray<hclWorldListener*> listeners; // 40
+    PointerArray<hclWorldListener*> m_worldListeners; // 40
 
     void hclWorld_unregisterWorldCollidable(hclCollidable* entry);
 };
@@ -391,11 +391,11 @@ struct hclWorld {
 // Drops the entry (the last one takes its slot), tells every listener, then releases the owner's reference.
 void hclWorld::hclWorld_unregisterWorldCollidable(hclCollidable* collidable)
 {
-    int32_t index = entries.IndexOf(collidable);
+    int32_t index = m_worldCollidables.IndexOf(collidable);
     if (index >= 0) {
-        entries.RemoveAt(index);
-        for (int32_t i = 0; i < listeners.size; ++i) {
-            listeners.data[i]->collidableRemovedCallback(collidable);
+        m_worldCollidables.RemoveAt(index);
+        for (int32_t i = 0; i < m_worldListeners.size; ++i) {
+            m_worldListeners.data[i]->collidableRemovedCallback(collidable);
         }
         collidable->RemoveReference();
     }
@@ -429,8 +429,8 @@ struct Object2
 struct hclWorld
 {
     uint8_t pad0[0x40];
-    void* m40;
-    int m48;
+    void* m_worldListeners_m_data;
+    int m_worldListeners_m_size;
     void addClothJobs(hkJobQueue* apArg2, int apArg3, float apArg4, void* apArg5, void* apArg6);
 };
 
@@ -470,16 +470,16 @@ void hclWorld::addClothJobs(hkJobQueue* jobQueue, int maxNumThreads, float times
         result3->m8 = (Object2*)&value5->m10;
     }
     int i = 0;
-    if (m48 > i)
+    if (m_worldListeners_m_size > i)
     {
         uint8_t* offset = 0;
         do
         {
-            hclWorldListener* sub = (hclWorldListener*)(*(void**)((uint8_t*)m40 + (uint64_t)(intptr_t)offset));
+            hclWorldListener* sub = (hclWorldListener*)(*(void**)((uint8_t*)m_worldListeners_m_data + (uint64_t)(intptr_t)offset));
             sub->preSimulationCallback(this, timestep);
             offset = offset + 8;
             i = i + 1;
-        } while (i < m48);
+        } while (i < m_worldListeners_m_size);
     }
     Object* result5 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
     const char* et = "Et";
@@ -580,8 +580,8 @@ struct hclWorldListener
 struct hclWorld
 {
     uint8_t unk00[0x40];
-    hclWorldListener** jobs;
-    int32_t jobCount;
+    hclWorldListener** m_worldListeners_m_data;
+    int32_t m_worldListeners_m_size;
     void addValidClothJobs(hkJobQueue* queue, int32_t count, float value, void* context);
 };
 
@@ -594,8 +594,8 @@ void hclWorld::addValidClothJobs(hkJobQueue* jobQueue, int32_t maxNumThreads, fl
     hclWorld_allocateBuffers(this, buffer, maxNumThreads);
     AddTrace("TtPre Simulation Callbacks");
 
-    for (int32_t i = 0; i < jobCount; ++i)
-        jobs[i]->preSimulationCallback(this, timestep);
+    for (int32_t i = 0; i < m_worldListeners_m_size; ++i)
+        m_worldListeners_m_data[i]->preSimulationCallback(this, timestep);
 
     const char* repeatedName = "Et";
     AddTraceMid(repeatedName);
@@ -659,28 +659,28 @@ struct hclClothInstance;
 struct hclClothState
 {
     char data00[0x18];
-    int32_t* operatorIndices;   // 0x18
-    int32_t operatorCount;      // 0x20
+    int32_t* m_operators_m_data;   // 0x18
+    int32_t m_operators_m_size;      // 0x20
 };
 
 struct hclClothData
 {
     char data00[0x10];
-    uintptr_t name;             // 0x10 string pointer, low bit flags ownership
+    uintptr_t m_name;             // 0x10 string pointer, low bit flags ownership
     char data18[0x30];
-    hclOperator** operators;    // 0x48
-    int32_t operatorCount;      // 0x50
-    hclClothState** states;     // 0x58
+    hclOperator** m_operators_m_data;    // 0x48
+    int32_t m_operators_m_size;      // 0x50
+    hclClothState** m_clothStateDatas_m_data;     // 0x58
 };
 
 struct hclOperatorExecutionData
 {
-    float timestep;                 // 0x00
-    hclWorld* world;                // 0x08
-    hclClothInstance* instance;     // 0x10
-    void* buffer;                   // 0x18
-    bool simulateOnly;              // 0x20
-    int32_t operatorOffset;         // 0x24
+    float m_timeStep;                 // 0x00
+    hclWorld* m_world;                // 0x08
+    hclClothInstance* m_clothInstance;     // 0x10
+    void* m_runtimeBuffer;                   // 0x18
+    bool m_onTheFlyNotifications;              // 0x20
+    int32_t m_stateTiming;         // 0x24
 };
 
 struct hclOperatorDispatcher
@@ -692,8 +692,8 @@ struct hclClothInstance
 {
     void* vtable;                   // 0x00
     uint64_t data08;                // 0x08
-    hclClothData* clothData;        // 0x10
-    int32_t currentState;           // 0x18
+    hclClothData* m_clothData;        // 0x10
+    int32_t m_currentState;           // 0x18
 
     void _preExecuteCloth(hclOperatorExecutionData& data);   // pre-execute
     void _postExecuteCloth(hclOperatorExecutionData& data);   // post-execute
@@ -713,13 +713,13 @@ struct hclWorld
 {
     void* vtable;                           // 0x00
     uint64_t data08;                        // 0x08
-    hclClothInstance** instances;           // 0x10
-    int32_t instanceCount;                  // 0x18
+    hclClothInstance** m_clothInstances_m_data;           // 0x10
+    int32_t m_clothInstances_m_size;                  // 0x18
     char data1c[0x24];
-    hclWorldListener** listeners;       // 0x40
-    int32_t listenerCount;                  // 0x48
+    hclWorldListener** m_worldListeners_m_data;       // 0x40
+    int32_t m_worldListeners_m_size;                  // 0x48
     char data4c[0x4d];
-    bool simulateOnly;                      // 0x99
+    bool m_onTheFlyNotifications;                      // 0x99
 
     void hclWorld_allocateBuffers(void* buffer, int32_t threadCount);   // allocate buffers
     void* _getNextAvailableBuffer();                                  // next available buffer
@@ -730,29 +730,29 @@ struct hclWorld
 void hclWorld::stepSingleThreaded(float timestep, void* buffer)
 {
     hclWorld_allocateBuffers(buffer, 1);
-    for (int32_t i = 0; i < listenerCount; ++i)
-        listeners[i]->preSimulationCallback(this, timestep);
+    for (int32_t i = 0; i < m_worldListeners_m_size; ++i)
+        m_worldListeners_m_data[i]->preSimulationCallback(this, timestep);
 
-    const int32_t count = instanceCount;
+    const int32_t count = m_clothInstances_m_size;
     for (int64_t index = 0; index < count; ++index) {
-        hclClothInstance* instance = instances[index];
-        if (instance->clothData->states[instance->currentState]->operatorCount == 0)
+        hclClothInstance* instance = m_clothInstances_m_data[index];
+        if (instance->m_clothData->m_clothStateDatas_m_data[instance->m_currentState]->m_operators_m_size == 0)
             continue;
 
         hclOperatorExecutionData runtimeData;
-        runtimeData.timestep = timestep;
-        runtimeData.operatorOffset = 0;
-        runtimeData.instance = instance;
-        runtimeData.world = this;
-        runtimeData.buffer = _getNextAvailableBuffer();
-        runtimeData.simulateOnly = simulateOnly;
+        runtimeData.m_timeStep = timestep;
+        runtimeData.m_stateTiming = 0;
+        runtimeData.m_clothInstance = instance;
+        runtimeData.m_world = this;
+        runtimeData.m_runtimeBuffer = _getNextAvailableBuffer();
+        runtimeData.m_onTheFlyNotifications = m_onTheFlyNotifications;
 
-        hclClothData* cloth = instance->clothData;
-        const hclClothState* state = cloth->states[instance->currentState];
+        hclClothData* cloth = instance->m_clothData;
+        const hclClothState* state = cloth->m_clothStateDatas_m_data[instance->m_currentState];
         if (MonitorStream::Get()->MemoryAvailable()) {
             ObjectTimerEvent* event = reinterpret_cast<ObjectTimerEvent*>(MonitorStream::Get()->GetEnd());
             event->label = "Ot";
-            event->object = instance->clothData->name & ~static_cast<uintptr_t>(1);
+            event->object = instance->m_clothData->m_name & ~static_cast<uintptr_t>(1);
             const uint64_t ticks = __rdtsc();
             const unsigned long slot = hkMonitorStream_m_instance;
             event->cycle = static_cast<uint32_t>(ticks);
@@ -761,8 +761,8 @@ void hclWorld::stepSingleThreaded(float timestep, void* buffer)
         instance->_preExecuteCloth(runtimeData);
 
         MonitorStream::Get()->Mark("TtExecute Operators");
-        for (int32_t op = 0; op < state->operatorCount; ++op)
-            hclOperatorDispatcher::_dispatchCpu(cloth->operators[state->operatorIndices[op]], runtimeData);
+        for (int32_t op = 0; op < state->m_operators_m_size; ++op)
+            hclOperatorDispatcher::_dispatchCpu(cloth->m_operators_m_data[state->m_operators_m_data[op]], runtimeData);
         MonitorStream* stream = MonitorStream::Get();
         if (stream->MemoryAvailable()) {
             TimerEvent* event = reinterpret_cast<TimerEvent*>(stream->GetEnd());
@@ -821,22 +821,22 @@ int hclWorld::calcStepBufferSize(int maxNumberThreads)
 // @f4 0x141dcfdc0  Havok/cloth/cloth/world/hclWorld.cpp:669
 namespace ns_hclWorld_addWorldListener {
 class hclWorldListener;
-struct PushArray {
-    void** data;
-    int32_t count;
-    uint32_t capacity;
+struct hkArray_hclWorldListener_ptr {
+    void** m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hclWorld {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_clothInstances_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_worldCollidables_m_data;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_actions_m_data;
     uint64_t unk38;
-    PushArray arr;
+    hkArray_hclWorldListener_ptr arr;
     void addWorldListener(hclWorldListener* value);
 };
 
@@ -844,12 +844,12 @@ extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
 extern "C" char hkContainerHeapAllocator_s_alloc;
 
 void hclWorld::addWorldListener(hclWorldListener* worldListener) {
-    PushArray* arr = &this->arr;
-    if (arr->count == (int32_t)(arr->capacity & 0x3fffffff)) {
+    hkArray_hclWorldListener_ptr* arr = &this->arr;
+    if (arr->m_size == (int32_t)(arr->m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
     }
-    arr->data[arr->count] = worldListener;
-    ++arr->count;
+    arr->m_data[arr->m_size] = worldListener;
+    ++arr->m_size;
 }
 }   // namespace ns_hclWorld_addWorldListener
 
@@ -863,22 +863,22 @@ extern "C" char hkContainerHeapAllocator_s_alloc[];
 struct hclAction
 {
     char pad0[8];
-    volatile long m_uiRefAndFlags;  // +0x08 (low 16 bits are the count)
+    volatile long m_memSizeAndRefCount;  // +0x08 (low 16 bits are the count)
 };
 
 // A counted array of entries.  src: reasoned name
-struct EntryArray
+struct hkArray_hclAction_ptr
 {
-    hclAction** m_pData;            // +0x00
-    int m_iCount;               // +0x08
-    unsigned int m_uiCapacity;  // +0x0C (low 30 bits are the capacity)
+    hclAction** m_data;            // +0x00
+    int m_size;               // +0x08
+    unsigned int m_capacityAndFlags;  // +0x0C (low 30 bits are the capacity)
 };
 
 // The owner of the array.  src: reasoned name
 struct hclWorld
 {
     char pad0[0x30];
-    EntryArray m_array;  // +0x30
+    hkArray_hclAction_ptr m_array;  // +0x30
     void addAction(hclAction* aEntry);
 };
 
@@ -900,13 +900,13 @@ static __forceinline void AddRef16(volatile long* aValue)
 void hclWorld::addAction(hclAction* action)
 {
     if (*(unsigned short*)((char*)action + 0x0A) != 0)
-        AddRef16(&action->m_uiRefAndFlags);
+        AddRef16(&action->m_memSizeAndRefCount);
 
-    EntryArray* array = &m_array;
-    if (array->m_iCount == (int)(array->m_uiCapacity & 0x3FFFFFFF))
+    hkArray_hclAction_ptr* array = &m_array;
+    if (array->m_size == (int)(array->m_capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
-    array->m_pData[array->m_iCount] = action;
-    ++array->m_iCount;
+    array->m_data[array->m_size] = action;
+    ++array->m_size;
 }
 }   // namespace ns_hclWorld_addAction
 
@@ -921,37 +921,37 @@ public:
     virtual void notifyB(void* out, const void* in);
 };
 
-struct ItemA { int key; char v[12]; };
-struct ItemB { int key; char pad[4]; char v[24]; };
-struct hclEntry {
+struct hclClothState_BufferAccess { int m_bufferIndex; char v[12]; };
+struct hclClothState_TransformSetAccess { int m_transformSetIndex; char pad[4]; char m_transformSetUsage[24]; };
+struct hclClothState {
     char pad0[0x28];
-    ItemA* dataA;
-    int countA;
+    hclClothState_BufferAccess* m_usedBuffers_m_data;
+    int m_usedBuffers_m_size;
     char pad1[4];
-    ItemB* dataB;
-    int countB;
+    hclClothState_TransformSetAccess* m_usedTransformSets_m_data;
+    int m_usedTransformSets_m_size;
 };
 
-struct hclTable {
+struct hclClothData {
     char pad[0x58];
-    hclEntry** entries;
+    hclClothState** m_clothStateDatas_m_data;
 };
 
-struct hclInstance {
+struct hclClothInstance {
     char pad0[0x10];
-    hclTable* table;
-    int index;
+    hclClothData* m_clothData;
+    int m_currentState;
     char pad1[0x30 - 0x1c];
-    hclListener** listenersA;
+    hclListener** m_buffers_m_data;
     char pad2[8];
-    hclListener** listenersB;
+    hclListener** m_transformSets_m_data;
 };
 
 class hclWorld {
 public:
     char pad0[0x10];
-    hclInstance** instances;
-    int numInstances;
+    hclClothInstance** m_clothInstances_m_data;
+    int m_clothInstances_m_size;
     void triggerPreStepNotifications() const;
 };
 
@@ -959,14 +959,14 @@ void hclWorld::triggerPreStepNotifications() const
 {
     char outA[8];
     char outB[8];
-    for (int i = 0; i < numInstances; i++) {
-        hclInstance* inst = instances[i];
-        hclEntry* e = inst->table->entries[inst->index];
-        for (int j = 0; j < e->countA; j++) {
-            inst->listenersA[e->dataA[j].key]->notifyB(outA, e->dataA[j].v);
+    for (int i = 0; i < m_clothInstances_m_size; i++) {
+        hclClothInstance* inst = m_clothInstances_m_data[i];
+        hclClothState* e = inst->m_clothData->m_clothStateDatas_m_data[inst->m_currentState];
+        for (int j = 0; j < e->m_usedBuffers_m_size; j++) {
+            inst->m_buffers_m_data[e->m_usedBuffers_m_data[j].m_bufferIndex]->notifyB(outA, e->m_usedBuffers_m_data[j].v);
         }
-        for (int j = 0; j < e->countB; j++) {
-            inst->listenersB[e->dataB[j].key]->notifyA(outB, e->dataB[j].v);
+        for (int j = 0; j < e->m_usedTransformSets_m_size; j++) {
+            inst->m_transformSets_m_data[e->m_usedTransformSets_m_data[j].m_transformSetIndex]->notifyA(outB, e->m_usedTransformSets_m_data[j].m_transformSetUsage);
         }
     }
 }
@@ -1000,14 +1000,14 @@ struct hclClothInstance : hkReferencedObject {
     hclWorldListener* const* m_listeners;      // 0x40
 };
 
-struct hclClothInstanceArray {
+struct hkArray_hclClothInstance_ptr {
     hclClothInstance* const* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
 
 struct hclWorld : hkReferencedObject {
-    hclClothInstanceArray m_clothInstances;    // 0x10
+    hkArray_hclClothInstance_ptr m_clothInstances;    // 0x10
 
     void triggerPostStepNotifications() const;
 };
@@ -1091,21 +1091,21 @@ struct hclWorldListener {
 struct hclWorld {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_clothInstances_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_worldCollidables_m_data;
     uint64_t unk28;
-    uint64_t field30;
+    uint64_t m_actions_m_data;
     uint64_t unk38;
-    hclWorldListener** listeners;
-    int32_t listenerCount;
+    hclWorldListener** m_worldListeners_m_data;
+    int32_t m_worldListeners_m_size;
     void firePostSimulateCallback(float value);
 };
 
 void hclWorld::firePostSimulateCallback(float timestep)
 {
-    for (int32_t i = 0; i < listenerCount; ++i) {
-        hclWorldListener* listener = listeners[i];
+    for (int32_t i = 0; i < m_worldListeners_m_size; ++i) {
+        hclWorldListener* listener = m_worldListeners_m_data[i];
         listener->postSimulationCallback(this, timestep);
     }
 }
@@ -1119,29 +1119,29 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct hclWorld
 {
     char pad00[0x50];
-    void** items;               // 0x50
-    int count;                  // 0x58
+    void** m_buffers_m_data;               // 0x50
+    int m_buffers_m_size;                  // 0x58
     char pad5c[4];
-    char* used;                 // 0x60
+    char* m_bufferInUse_m_data;                 // 0x60
     char pad68[8];
-    char lock[0x28];            // 0x70
+    char m_buffersCriticalSection[0x28];            // 0x70
 };
 
 void* hclWorld_getNextAvailableBuffer(hclWorld* pool)
 {
-    EnterCriticalSection(pool->lock);
+    EnterCriticalSection(pool->m_buffersCriticalSection);
     int i = 0;
-    for (int64_t n = 0; n < pool->count; ++n, ++i)
+    for (int64_t n = 0; n < pool->m_buffers_m_size; ++n, ++i)
     {
-        if (!pool->used[n])
+        if (!pool->m_bufferInUse_m_data[n])
         {
             int64_t slot = i;
-            pool->used[slot] = 1;
-            LeaveCriticalSection(pool->lock);
-            return pool->items[slot];
+            pool->m_bufferInUse_m_data[slot] = 1;
+            LeaveCriticalSection(pool->m_buffersCriticalSection);
+            return pool->m_buffers_m_data[slot];
         }
     }
-    LeaveCriticalSection(pool->lock);
+    LeaveCriticalSection(pool->m_buffersCriticalSection);
     return 0;
 }
 }   // namespace ns_hclWorld_getNextAvailableBuffer
@@ -1149,25 +1149,25 @@ void* hclWorld_getNextAvailableBuffer(hclWorld* pool)
 // @f4 0x141dd0350  Havok/cloth/cloth/world/hclWorld.cpp:287
 struct SubscriberList {
     uint8_t unk00[0x50];
-    void** entries;
-    int count;
+    void** m_buffers_m_data;
+    int m_buffers_m_size;
     uint8_t unk5c[4];
-    uint8_t* flags;
+    uint8_t* m_bufferInUse_m_data;
     uint8_t unk68[8];
-    CRITICAL_SECTION lock;
+    CRITICAL_SECTION m_buffersCriticalSection;
 };
 
 void hclWorld_returnBuffer(SubscriberList* list, void* target)
 {
-    EnterCriticalSection(&list->lock);
-    int64_t count = list->count;
+    EnterCriticalSection(&list->m_buffersCriticalSection);
+    int64_t count = list->m_buffers_m_size;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
-        void** entry = list->entries;
+        void** entry = list->m_buffers_m_data;
         do {
             if (*entry == target) {
-                list->flags[(int64_t)index] = 0;
+                list->m_bufferInUse_m_data[(int64_t)index] = 0;
                 break;
             }
             ++i;
@@ -1175,7 +1175,7 @@ void hclWorld_returnBuffer(SubscriberList* list, void* target)
             entry = entry + 1;
         } while (i < count);
     }
-    LeaveCriticalSection(&list->lock);
+    LeaveCriticalSection(&list->m_buffersCriticalSection);
 }
 
 // @f4 0x141dd03d0  Havok/cloth/cloth/world/hclWorld.cpp:307
@@ -1183,20 +1183,20 @@ struct Record
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
+    unsigned __int64 m_clothInstances_m_data;
     unsigned __int64 unk18;
-    unsigned __int64 unk20;
+    unsigned __int64 m_worldCollidables_m_data;
     unsigned __int64 unk28;
-    unsigned __int64 unk30;
+    unsigned __int64 m_actions_m_data;
     unsigned __int64 unk38;
-    unsigned __int64 unk40;
+    unsigned __int64 m_worldListeners_m_data;
     unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    int value;
+    unsigned __int64 m_buffers_m_data;
+    int m_buffers_m_size;
 };
 unsigned int hclWorld_reusingBuffers(const Record* record)
 {
-    return record->value > 0;
+    return record->m_buffers_m_size > 0;
 }
 
 // @f4 0x141dd03e0  Havok/cloth/cloth/world/hclWorld.cpp:888
@@ -1661,89 +1661,89 @@ begin:
 
 // @f4 0x141dd10c0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_dtor {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclClothInstance_ptr {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclClothInstance_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hclClothInstance_hkContainerHeapAllocator_dtor(hkArray_hclClothInstance_ptr* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_dtor
 
 // @f4 0x141dd1120  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclWorldListener_hkContainerHeapAllocator_dtor {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclWorldListener_ptr {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclWorldListener_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hclWorldListener_hkContainerHeapAllocator_dtor(hkArray_hclWorldListener_ptr* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hclWorldListener_hkContainerHeapAllocator_dtor
 
 // @f4 0x141dd1180  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclAction_hkContainerHeapAllocator_dtor {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclAction_ptr {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclAction_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hclAction_hkContainerHeapAllocator_dtor(hkArray_hclAction_ptr* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hclAction_hkContainerHeapAllocator_dtor
 
 // @f4 0x141dd11e0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_dtor_hclWorld {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclCollidable_ptr {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclCollidable_hkContainerHeapAllocator_dtor_hclWorld(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hclCollidable_hkContainerHeapAllocator_dtor_hclWorld(hkArray_hclCollidable_ptr* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_dtor_hclWorld
 
@@ -1793,19 +1793,19 @@ struct hkMemoryAllocator {
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array {
-    Element* data;
-    int count;
-    int capacity;
+struct hkArrayBase_hclClothInstance_ptr {
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hclClothInstance_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclClothInstance_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+void hkArrayBase_hclClothInstance_ptr::hkArrayBase_hclClothInstance_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclClothInstance_clearAndDeallocate
 
@@ -1821,22 +1821,22 @@ public:
     virtual void bufFree(void *memory, int size);
 };
 
-struct ArrayStorage
+struct hkArrayBase_hclWorldListener_ptr
 {
-    void *data;
-    int size;
-    int capacity;
+    void *m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
-void hkArrayBase_hclWorldListener_clearAndDeallocate(ArrayStorage *array, hkMemoryAllocator *alloc)
+void hkArrayBase_hclWorldListener_clearAndDeallocate(hkArrayBase_hclWorldListener_ptr *array, hkMemoryAllocator *alloc)
 {
-    int capacity = array->capacity;
-    array->size = 0;
+    int capacity = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacity >= 0) {
-        alloc->bufFree(array->data, (capacity & 0x3fffffff) * 8);
+        alloc->bufFree(array->m_data, (capacity & 0x3fffffff) * 8);
     }
-    array->data = 0;
-    array->capacity = (int)0x80000000;
+    array->m_data = 0;
+    array->m_capacityAndFlags = (int)0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclWorldListener_clearAndDeallocate
 
@@ -1852,21 +1852,21 @@ struct hkMemoryAllocator
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array
+struct hkArrayBase_hclAction_ptr
 {
-    Element* data;
-    int count;
-    int capacity;
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hclAction_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
-void Array::hkArrayBase_hclAction_clearAndDeallocate(hkMemoryAllocator& alloc)
+void hkArrayBase_hclAction_ptr::hkArrayBase_hclAction_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclAction_clearAndDeallocate
 
@@ -1880,19 +1880,19 @@ struct hkMemoryAllocator {
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array {
-    Element* data;
-    int count;
-    int capacity;
+struct hkArrayBase_hclCollidable_ptr {
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(hkMemoryAllocator& alloc) {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+void hkArrayBase_hclCollidable_ptr::hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld(hkMemoryAllocator& alloc) {
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld
 
@@ -1905,14 +1905,14 @@ template<class T> inline void ConstructWithCopy(T* destination, int count, const
 }
 struct Allocator;
 extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct Array {
- Element* data; int count; int capacity;
+struct hkArrayBase_hclClothInstance_ptr {
+ Element* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_hclClothInstance_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hclClothInstance_pushBack(Allocator& alloc, const Element& t) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(data+count,1,t);
- ++count;
+void hkArrayBase_hclClothInstance_ptr::hkArrayBase_hclClothInstance_pushBack(Allocator& alloc, const Element& t) {
+ if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(m_data+m_size,1,t);
+ ++m_size;
 }
 }   // namespace ns_hkArrayBase_hclClothInstance_pushBack
 
@@ -1925,14 +1925,14 @@ template<class T> inline void ConstructWithCopy(T* destination, int count, const
 }
 struct Allocator;
 extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct Array {
- Element* data; int count; int capacity;
+struct hkArrayBase_hclWorldListener_ptr {
+ Element* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_hclWorldListener_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hclWorldListener_pushBack(Allocator& alloc, const Element& t) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(data+count,1,t);
- ++count;
+void hkArrayBase_hclWorldListener_ptr::hkArrayBase_hclWorldListener_pushBack(Allocator& alloc, const Element& t) {
+ if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(m_data+m_size,1,t);
+ ++m_size;
 }
 }   // namespace ns_hkArrayBase_hclWorldListener_pushBack
 
@@ -1945,14 +1945,14 @@ template<class T> inline void ConstructWithCopy(T* destination, int count, const
 }
 struct Allocator;
 extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct Array {
- Element* data; int count; int capacity;
+struct hkArrayBase_hclAction_ptr {
+ Element* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_hclAction_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hclAction_pushBack(Allocator& alloc, const Element& t) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(data+count,1,t);
- ++count;
+void hkArrayBase_hclAction_ptr::hkArrayBase_hclAction_pushBack(Allocator& alloc, const Element& t) {
+ if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(m_data+m_size,1,t);
+ ++m_size;
 }
 }   // namespace ns_hkArrayBase_hclAction_pushBack
 
@@ -1965,14 +1965,14 @@ template<class T> inline void ConstructWithCopy(T* destination, int count, const
 }
 struct Allocator;
 extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct Array {
- Element* data; int count; int capacity;
+struct hkArrayBase_hclCollidable_ptr {
+ Element* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_hclCollidable_pushBack_hclWorld(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hclCollidable_pushBack_hclWorld(Allocator& alloc, const Element& t) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(data+count,1,t);
- ++count;
+void hkArrayBase_hclCollidable_ptr::hkArrayBase_hclCollidable_pushBack_hclWorld(Allocator& alloc, const Element& t) {
+ if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(m_data+m_size,1,t);
+ ++m_size;
 }
 }   // namespace ns_hkArrayBase_hclCollidable_pushBack_hclWorld
 
@@ -1993,7 +1993,7 @@ struct hclFullClothJob {
 };
 
 // Havok's dynamic array base with the allocator passed in.
-struct Matrix4Array {
+struct hkArrayBase_hclFullClothJob {
     enum { CAPACITY_MASK = 0x3FFFFFFF };
 
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
@@ -2006,7 +2006,7 @@ struct Matrix4Array {
 };
 
 // Appends a copy of a_item, growing the storage through the allocator first when the array is full.
-void Matrix4Array::hkArrayBase_hclFullClothJob_pushBack(hkMemoryAllocator& alloc, const hclFullClothJob& t)
+void hkArrayBase_hclFullClothJob::hkArrayBase_hclFullClothJob_pushBack(hkMemoryAllocator& alloc, const hclFullClothJob& t)
 {
     if (m_size == getCapacity())
         hkArrayUtil_reserveMore(&alloc, this, sizeof(hclFullClothJob));
@@ -2019,13 +2019,13 @@ void Matrix4Array::hkArrayBase_hclFullClothJob_pushBack(hkMemoryAllocator& alloc
 namespace ns_hkArrayBase_void_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
-struct hkArray16 {
+struct hkArrayBase_void_ptr {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_void_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
+int32_t* hkArrayBase_void_reserve(hkArrayBase_void_ptr* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
@@ -2040,8 +2040,8 @@ int32_t* hkArrayBase_void_reserve(hkArray16* self, int32_t* res, void* alloc, in
 // @f4 0x141dd1720  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_void_setSize {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArray8 { uint64_t* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArrayBase_void_setSize(hkArray8* self, void* alloc, int numElem, const uint64_t& fill) {
+struct hkArrayBase_void_ptr { uint64_t* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+void hkArrayBase_void_setSize(hkArrayBase_void_ptr* self, void* alloc, int numElem, const uint64_t& fill) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < numElem) {
         int32_t res;
@@ -2060,67 +2060,67 @@ void hkArrayBase_void_setSize(hkArray8* self, void* alloc, int numElem, const ui
 
 // @f4 0x141dd17f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_clearAndDeallocate {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclClothInstance_ptr {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclClothInstance_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hclClothInstance_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hclClothInstance_ptr* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hclClothInstance_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141dd1850  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclWorldListener_hkContainerHeapAllocator_clearAndDeallocate {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclWorldListener_ptr {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclWorldListener_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hclWorldListener_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hclWorldListener_ptr* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hclWorldListener_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141dd18b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclAction_hkContainerHeapAllocator_clearAndDeallocate {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclAction_ptr {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclAction_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_hclAction_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hclAction_ptr* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 8);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hclAction_hkContainerHeapAllocator_clearAndDeallocate
 
@@ -2143,28 +2143,28 @@ inline void ReleaseMemory(void* memory, uint32_t size)
     allocator->bufFree(memory, size);
 }
 
-struct PointerArray
+struct hkArray_hclCollidable_ptr
 {
-    void** entries;
-    uint32_t count;
-    int32_t capacityAndFlags;
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclWorld();
 };
 
-void PointerArray::hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclWorld()
+void hkArray_hclCollidable_ptr::hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclWorld()
 {
-    const int32_t capacity = capacityAndFlags;
-    count = 0;
+    const int32_t capacity = m_capacityAndFlags;
+    m_size = 0;
     if (capacity >= 0)
     {
-        ReleaseMemory(entries, (capacity & 0x3fffffff) * sizeof(*entries));
-        entries = 0;
-        capacityAndFlags = INT32_MIN;
+        ReleaseMemory(m_data, (capacity & 0x3fffffff) * sizeof(*m_data));
+        m_data = 0;
+        m_capacityAndFlags = INT32_MIN;
         return;
     }
-    entries = 0;
-    capacityAndFlags = INT32_MIN;
+    m_data = 0;
+    m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_hclCollidable_hkContainerHeapAllocator_clearAndDeallocate_hclWorld
 
@@ -2202,53 +2202,53 @@ void hclWorldListener_collidableRemovedCallback(hclWorldListener* object)
 
 // @f4 0x141dd19b0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hclClothInstance_getCapacity {
-struct Object {
+struct hkArrayBase_hclClothInstance_ptr {
     uint8_t pad0[0xc];
-    uint32_t field;
+    uint32_t m_capacityAndFlags;
 };
 
-uint32_t hkArrayBase_hclClothInstance_getCapacity(Object* obj)
+uint32_t hkArrayBase_hclClothInstance_getCapacity(hkArrayBase_hclClothInstance_ptr* obj)
 {
-    return obj->field & 0x3fffffff;
+    return obj->m_capacityAndFlags & 0x3fffffff;
 }
 }   // namespace ns_hkArrayBase_hclClothInstance_getCapacity
 
 // @f4 0x141dd19c0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hclWorldListener_getCapacity {
-struct Object {
+struct hkArrayBase_hclWorldListener_ptr {
     uint8_t pad0[0xc];
-    uint32_t field;
+    uint32_t m_capacityAndFlags;
 };
 
-uint32_t hkArrayBase_hclWorldListener_getCapacity(Object* obj)
+uint32_t hkArrayBase_hclWorldListener_getCapacity(hkArrayBase_hclWorldListener_ptr* obj)
 {
-    return obj->field & 0x3fffffff;
+    return obj->m_capacityAndFlags & 0x3fffffff;
 }
 }   // namespace ns_hkArrayBase_hclWorldListener_getCapacity
 
 // @f4 0x141dd19d0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hclAction_getCapacity {
-struct Object {
+struct hkArrayBase_hclAction_ptr {
     uint8_t pad0[0xc];
-    uint32_t field;
+    uint32_t m_capacityAndFlags;
 };
 
-uint32_t hkArrayBase_hclAction_getCapacity(Object* obj)
+uint32_t hkArrayBase_hclAction_getCapacity(hkArrayBase_hclAction_ptr* obj)
 {
-    return obj->field & 0x3fffffff;
+    return obj->m_capacityAndFlags & 0x3fffffff;
 }
 }   // namespace ns_hkArrayBase_hclAction_getCapacity
 
 // @f4 0x141dd19e0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hclCollidable_getCapacity {
-struct Object {
+struct hkArrayBase_hclCollidable_ptr {
     uint8_t pad0[0xc];
-    uint32_t field;
+    uint32_t m_capacityAndFlags;
 };
 
-uint32_t hkArrayBase_hclCollidable_getCapacity(Object* obj)
+uint32_t hkArrayBase_hclCollidable_getCapacity(hkArrayBase_hclCollidable_ptr* obj)
 {
-    return obj->field & 0x3fffffff;
+    return obj->m_capacityAndFlags & 0x3fffffff;
 }
 }   // namespace ns_hkArrayBase_hclCollidable_getCapacity
 
@@ -2260,93 +2260,93 @@ uint64_t MaskQwordAt10ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 
 // @f4 0x141dd1a00  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld {
-struct UnknownRecord
+struct hkArrayBase_hclCollidable_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
 };
-int hkArrayBase_hclCollidable_getSize_hclWorld(const UnknownRecord* record)
+int hkArrayBase_hclCollidable_getSize_hclWorld(const hkArrayBase_hclCollidable_ptr* record)
 {
-    return record->unk08;
+    return record->m_size;
 }
 }   // namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld
 
 // @f4 0x141dd1a10  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclWorldListener_getSize {
-struct Object
+struct hkArrayBase_hclWorldListener_ptr
 {
     uint8_t unk00[0x8];
-    uint32_t value; // 0x08
+    uint32_t m_size; // 0x08
 };
 
 // Returns the 32-bit field at offset 0x8.
-uint32_t hkArrayBase_hclWorldListener_getSize(const Object* object)
+uint32_t hkArrayBase_hclWorldListener_getSize(const hkArrayBase_hclWorldListener_ptr* object)
 {
-    return object->value;
+    return object->m_size;
 }
 }   // namespace ns_hkArrayBase_hclWorldListener_getSize
 
 // @f4 0x141dd1a20  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclAction_getSize {
-struct UnknownRecord
+struct hkArrayBase_hclAction_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
 };
-int hkArrayBase_hclAction_getSize(const UnknownRecord* record)
+int hkArrayBase_hclAction_getSize(const hkArrayBase_hclAction_ptr* record)
 {
-    return record->unk08;
+    return record->m_size;
 }
 }   // namespace ns_hkArrayBase_hclAction_getSize
 
 // @f4 0x141dd1a30  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld_2 {
-struct UnknownRecord
+struct hkArrayBase_hclCollidable_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
 };
-int hkArrayBase_hclCollidable_getSize_hclWorld_2(const UnknownRecord* record)
+int hkArrayBase_hclCollidable_getSize_hclWorld_2(const hkArrayBase_hclCollidable_ptr* record)
 {
-    return record->unk08;
+    return record->m_size;
 }
 }   // namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld_2
 
 // @f4 0x141dd1a40  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclClothState_BufferAccess_getSize {
-struct UnknownRecord
+struct hkArrayBase_hclClothState_BufferAccess
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
 };
-int hkArrayBase_hclClothState_BufferAccess_getSize(const UnknownRecord* record)
+int hkArrayBase_hclClothState_BufferAccess_getSize(const hkArrayBase_hclClothState_BufferAccess* record)
 {
-    return record->unk08;
+    return record->m_size;
 }
 }   // namespace ns_hkArrayBase_hclClothState_BufferAccess_getSize
 
 // @f4 0x141dd1a50  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hclWorldListener_indexOf {
 struct Body;
-struct BodyArray
+struct hkArrayBase_hclWorldListener_ptr
 {
-    Body** data;
-    int size;
-    int capacity;
+    Body** m_data;
+    int m_size;
+    int m_capacityAndFlags;
     int hkArrayBase_hclWorldListener_indexOf(Body* const& value, int first, int last) const;
 };
 
 // src: New Vegas Havok array search reference.
-int BodyArray::hkArrayBase_hclWorldListener_indexOf(Body* const& t, int startIdx, int endIdx) const
+int hkArrayBase_hclWorldListener_ptr::hkArrayBase_hclWorldListener_indexOf(Body* const& t, int startIdx, int endIdx) const
 {
     if (endIdx < 0)
-        endIdx = size;
+        endIdx = m_size;
     for (int i = startIdx; i < endIdx; ++i)
-        if (data[i] == t)
+        if (m_data[i] == t)
             return i;
     return -1;
 }
@@ -2355,21 +2355,21 @@ int BodyArray::hkArrayBase_hclWorldListener_indexOf(Body* const& t, int startIdx
 // @f4 0x141dd1a90  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hclAction_indexOf {
 struct Body;
-struct BodyArray
+struct hkArrayBase_hclAction_ptr
 {
-    Body** data;
-    int size;
-    int capacity;
+    Body** m_data;
+    int m_size;
+    int m_capacityAndFlags;
     int hkArrayBase_hclAction_indexOf(Body* const& value, int first, int last) const;
 };
 
 // src: New Vegas Havok array search reference.
-int BodyArray::hkArrayBase_hclAction_indexOf(Body* const& t, int startIdx, int endIdx) const
+int hkArrayBase_hclAction_ptr::hkArrayBase_hclAction_indexOf(Body* const& t, int startIdx, int endIdx) const
 {
     if (endIdx < 0)
-        endIdx = size;
+        endIdx = m_size;
     for (int i = startIdx; i < endIdx; ++i)
-        if (data[i] == t)
+        if (m_data[i] == t)
             return i;
     return -1;
 }
@@ -2378,21 +2378,21 @@ int BodyArray::hkArrayBase_hclAction_indexOf(Body* const& t, int startIdx, int e
 // @f4 0x141dd1ad0  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hclCollidable_indexOf {
 struct Body;
-struct BodyArray
+struct hkArrayBase_hclCollidable_ptr
 {
-    Body** data;
-    int size;
-    int capacity;
+    Body** m_data;
+    int m_size;
+    int m_capacityAndFlags;
     int hkArrayBase_hclCollidable_indexOf(Body* const& value, int first, int last) const;
 };
 
 // src: New Vegas Havok array search reference.
-int BodyArray::hkArrayBase_hclCollidable_indexOf(Body* const& t, int startIdx, int endIdx) const
+int hkArrayBase_hclCollidable_ptr::hkArrayBase_hclCollidable_indexOf(Body* const& t, int startIdx, int endIdx) const
 {
     if (endIdx < 0)
-        endIdx = size;
+        endIdx = m_size;
     for (int i = startIdx; i < endIdx; ++i)
-        if (data[i] == t)
+        if (m_data[i] == t)
             return i;
     return -1;
 }
@@ -2703,14 +2703,14 @@ struct __declspec(align(16)) hclFullClothJob
     unsigned __int64 m_executionData[7];
 };
 
-struct hkArrayJob
+struct hkArray_hclFullClothJob
 {
     hclFullClothJob* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
 
-void hkArray_hclFullClothJob_hkContainerHeapAllocator_pushBack(hkArrayJob* self, const hclFullClothJob* e)
+void hkArray_hclFullClothJob_hkContainerHeapAllocator_pushBack(hkArray_hclFullClothJob* self, const hclFullClothJob* e)
 {
     if (self->m_size == (self->m_capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (const void**)&self->m_data, sizeof(hclFullClothJob));
@@ -2725,8 +2725,8 @@ void hkArray_hclFullClothJob_hkContainerHeapAllocator_pushBack(hkArrayJob* self,
 namespace ns_hkArray_void_hkContainerHeapAllocator_setSize {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray8 { uint64_t* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_void_hkContainerHeapAllocator_setSize(hkArray8* self, int numElem, const uint64_t& fill) {
+struct hkArray_void_ptr { uint64_t* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+void hkArray_void_hkContainerHeapAllocator_setSize(hkArray_void_ptr* self, int numElem, const uint64_t& fill) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < numElem) {
         int32_t res;

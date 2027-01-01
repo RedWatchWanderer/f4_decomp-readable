@@ -117,8 +117,8 @@ public:
 
 class BSTriShape : public BSGeometry {
 public:
-    unsigned int uiTriangles;       // 0x160
-    unsigned short usVertices;      // 0x164
+    unsigned int TriangleCount;       // 0x160
+    unsigned short VertexCount;      // 0x164
 };
 
 class NiPick {
@@ -254,10 +254,10 @@ public:
 // The visitors capture these references in the order shown.
 class lambda_8689f2c3bb318757c6a23e05d3fdd2e8 {
 public:
-    BSTriShape*& pface;
-    BSTriShape*& phairline;
-    BSTriShape*& phair;
-    BSTriShape*& peyes;
+    BSTriShape*& apFace;
+    BSTriShape*& apHairline;
+    BSTriShape*& apHair;
+    BSTriShape*& apEyes;
 };
 class lambda_d80d1d38b9e67943a26ac759aab160d6 {
 public:
@@ -330,10 +330,10 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
             phair = 0;
         bool bunhighlight = false;
         if (pface) {
-            unsigned int uifacevertices = pface->usVertices;
+            unsigned int uifacevertices = pface->VertexCount;
             MemoryManager::AutoScrapBuffer ptbuffer(uifacevertices * sizeof(NiPoint3), 8);
             NiPoint3* ppoints = static_cast<NiPoint3*>(ptbuffer.pPtr);
-            unsigned int uitriangles = pface->uiTriangles;
+            unsigned int uitriangles = pface->TriangleCount;
             MemoryManager::AutoScrapBuffer idxuffer(uitriangles * 3 * sizeof(unsigned short), 8);
             unsigned short* pindices = static_cast<unsigned short*>(idxuffer.pPtr);
             BSGraphics::TriShapeDataAccess* ptsda = BSGraphics::Utility::GetTriShapeDataAccess(pface, true);
@@ -344,8 +344,8 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
             unsigned __int64 udesc = pface->GetVertexDesc();
             const unsigned short* puvs = static_cast<const unsigned short*>(ptsda->pData) + ((udesc >> 6) & 0x3c);
             unsigned int uistride = (unsigned int)(udesc << 2) & 0x3c;
-            DirectX::PackedVector::XMConvertHalfToFloatStream(&ptexcoords->x, sizeof(NiPoint2), puvs, uistride, pface->usVertices);
-            DirectX::PackedVector::XMConvertHalfToFloatStream(&ptexcoords->y, sizeof(NiPoint2), puvs + 1, uistride, pface->usVertices);
+            DirectX::PackedVector::XMConvertHalfToFloatStream(&ptexcoords->x, sizeof(NiPoint2), puvs, uistride, pface->VertexCount);
+            DirectX::PackedVector::XMConvertHalfToFloatStream(&ptexcoords->y, sizeof(NiPoint2), puvs + 1, uistride, pface->VertexCount);
             BSGraphics::Utility::ApplySkinningToGeometry(pface, ppoints, 0, ptsda);
             BSGraphics_gRenderer.ReleaseTriShapeDataAccess(ptsda);
             NiPointer<BSTriShape> spface = BSGraphics::Utility::CreateTriShape(uitriangles, pindices, uifacevertices, ppoints, ptexcoords, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
@@ -356,10 +356,10 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
             NiPick ktemppick(0, 8);
             NiPointer<BSTriShape> speyes;
             if (peyes) {
-                unsigned int uieyevert = peyes->usVertices;
+                unsigned int uieyevert = peyes->VertexCount;
                 MemoryManager::AutoScrapBuffer ptbuffer2(uieyevert * sizeof(NiPoint3), 8);
                 NiPoint3* peyepoints = static_cast<NiPoint3*>(ptbuffer2.pPtr);
-                unsigned int uieyetriangles = peyes->uiTriangles;
+                unsigned int uieyetriangles = peyes->TriangleCount;
                 MemoryManager::AutoScrapBuffer idxuffer2(uieyetriangles * 3 * sizeof(unsigned short), 8);
                 unsigned short* peyeindices = static_cast<unsigned short*>(idxuffer2.pPtr);
                 BSGraphics::TriShapeDataAccess* peyetsda = BSGraphics::Utility::GetTriShapeDataAccess(peyes, true);
@@ -486,10 +486,10 @@ PickFaceGeomType PickFaceRegion(TESObjectREFR* apRefObject, const NiPoint3& aOri
             } while (false);
         }
         if (kreturn == PICK_NONE && phair) {
-            unsigned int uihairvertices = phair->usVertices;
+            unsigned int uihairvertices = phair->VertexCount;
             MemoryManager::AutoScrapBuffer ptbuffer(uihairvertices * sizeof(NiPoint3), 8);
             NiPoint3* phairpoints = static_cast<NiPoint3*>(ptbuffer.pPtr);
-            unsigned int uihairtri = phair->uiTriangles;
+            unsigned int uihairtri = phair->TriangleCount;
             MemoryManager::AutoScrapBuffer idxuffer(uihairtri * 3 * sizeof(unsigned short), 8);
             unsigned short* phairindices = static_cast<unsigned short*>(idxuffer.pPtr);
             BSGraphics::TriShapeDataAccess* phairtsda = BSGraphics::Utility::GetTriShapeDataAccess(phair, true);

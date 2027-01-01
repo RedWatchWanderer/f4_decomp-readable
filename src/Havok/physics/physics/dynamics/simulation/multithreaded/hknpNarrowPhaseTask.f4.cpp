@@ -98,11 +98,11 @@ struct hknpGridEntries
 
 struct hknpCollisionCacheStream
 {
-    hkUint64 unk000;
+    hkUint64 m_allocator;
     hkUint64 unk008;
-    hkUint64 unk010;
+    hkUint64 m_blockStreamPpu;
     hkUint64 unk018;
-    hkUint64 unk020;
+    hkUint64 m_blocks_m_data;
     hkUint64 unk028;
     hkUint64 unk030;
     hkUint64 unk038;
@@ -185,11 +185,11 @@ struct hkIntSpaceUtil
 
 struct hknpLastFrameContactData
 {
-    hkUint64 unk000;
+    hkUint64 m_allocator;
     hkUint64 unk008;
-    hkUint64 unk010;
+    hkUint64 m_blockStreamPpu;
     hkUint64 unk018;
-    hkUint64 unk020;
+    hkUint64 m_blocks_m_data;
     hkUint64 unk028;
     hkUint64 unk030;
     hkUint64 unk038;
@@ -235,7 +235,7 @@ struct hknpBodyManager
 
 struct hknpMotionManager
 {
-    hknpBodyManager* m_world;
+    hknpBodyManager* m_bodyManager;
     hkArray<hknpMotion> m_motions;
 };
 
@@ -249,43 +249,43 @@ public:
     hkUint64 m_memSizeAndRefCount;
     hknpBodyManager m_bodyManager;
     hkUint64 unk030;
-    hkUint64 unk038;
+    hkUint64 m_bodyManager_m_previousAabbs_m_data;
     hkUint64 unk040;
-    hkUint64 unk048;
+    hkUint64 m_bodyManager_m_bodyNames_m_data;
     hkUint64 unk050;
-    hkUint64 unk058;
+    hkUint64 m_bodyManager_m_propertyMap_m_elem;
     hkUint64 unk060;
     hkUint64 unk068;
     hkUint64 unk070;
-    hkUint64 unk078;
+    hkUint64 m_bodyManager_m_activeBodyIds_m_data;
     hkUint64 unk080;
-    hkUint64 unk088;
+    hkUint64 m_bodyManager_m_bodyIdToCellIndexMap_m_data;
     hkUint64 unk090;
-    hkUint64 unk098;
+    hkUint64 m_bodyManager_m_scheduledBodyChanges_m_data;
     hkUint64 unk0a0;
-    hkUint64 unk0a8;
+    hkUint64 m_bodyManager_m_scheduledBodyChangeIndices_m_data;
     hkUint64 unk0b0;
-    hkUint64 unk0b8;
+    hkUint64 m_bodyManager_m_bodiesToAddAsActive_m_data;
     hkUint64 unk0c0;
-    hkUint64 unk0c8;
+    hkUint64 m_bodyManager_m_bodiesToAddAsInactive_m_data;
     hkUint64 unk0d0;
     hknpMotionManager m_motionManager;
     hkUint64 unk0f0;
     hkUint64 unk0f8;
     hkUint64 unk100;
-    hkUint64 unk108;
+    hkUint64 m_motionManager_m_activeMotionGrid_m_data;
     hkUint64 unk110;
     hkUint64 unk118;
-    hkUint64 unk120;
-    hkUint64 unk128;
+    hkUint64 m_constraintManager_m_world;
+    hkUint64 m_constraintManager_m_constraintBuffer;
     hkUint64 unk130;
     hkUint64 unk138;
     hkUint64 unk140;
     hkUint64 unk148;
-    hkUint64 unk150;
-    hkUint64 unk158;
-    hkUint64 unk160;
-    hkUint64 unk168;
+    hkUint64 m_modifierManager;
+    hkUint64 m_persistentStreamAllocator;
+    hkUint64 m_stepLocalStreamAllocator;
+    hkUint64 m_simulation;
     hknpSpaceSplitter* m_spaceSplitter;
     hknpBroadPhase* m_broadPhase;
     hkIntSpaceUtil m_intSpaceUtil;
@@ -296,8 +296,8 @@ public:
     hkBool m_contactCachingEnabled;
     hknpLastFrameContactData m_lastFrameContactData;
     hkUint64 unk310;
-    hkUint64 unk318;
-    hkUint64 unk320;
+    hkUint64 m_contactSolver;
+    hkUint64 m_constraintAtomSolver;
     hkUint64 unk328;
     hknpSolverInfo m_solverInfo;
 };
@@ -310,9 +310,9 @@ public:
     hkUint32 m_numQualities;
     const hknpMaterial* m_materials;
     hkUint32 m_numMaterials;
-    hkUint64 unk028;
-    hkUint64 unk030;
-    hkUint64 unk038;
+    hkUint64 m_motionProperties;
+    hkUint64 m_modifierManager;
+    hkUint64 m_shapeTagCodec;
     hkUint64 unk040;
     hkUint64 unk048;
     hkUint64 unk050;
@@ -377,11 +377,11 @@ public:
     hkUint64 unk228;
     hkUint64 unk230;
     hkUint64 unk238;
-    hkUint64 unk240;
-    hkUint64 unk248;
-    hkUint64 unk250;
-    hkUint64 unk258;
-    hkUint64 unk260;
+    hkUint64 m_deactivationData;
+    hkUint64 m_solverStepInfo;
+    hkUint64 m_deactivationStepInfo;
+    hkUint64 m_cellIdxToGlobalSolverId;
+    hkUint64 m_spaceSplitterData;
     hkUint64 unk268;
     hkThreadLocalBlockStreamAllocator* m_tempAllocator;
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
@@ -436,14 +436,14 @@ public:
 
     struct ExistingPairsSubTask
     {
-        hkBlockStreamBase::Range m_range;
-        int m_cost;
+        hkBlockStreamBase::Range m_crossGridJacobianRange;
+        int m_relativeCost;
         hkUint8 m_linkIndex;
         hkUint8 m_cellIndex;
         hkUint16 unk16;
         hkUint64 unk18;
 
-        __forceinline bool operator<(const ExistingPairsSubTask& other) const { return m_cost > other.m_cost; }
+        __forceinline bool operator<(const ExistingPairsSubTask& other) const { return m_relativeCost > other.m_relativeCost; }
     };
 
     struct NewPairSubTask
@@ -823,7 +823,7 @@ void hknpNarrowPhaseTask::init(hknpSimulationContext& simulationContext, hknpSol
                     hkUint8* pLink = &subTask.m_linkIndex;
                     *pLink = hkUint8(linkIndex);
                     subTask.m_cellIndex = (cellA == cellB) ? hkUint8(cellA) : hkUint8(0xff);
-                    subTask.m_cost = numCaches * 10;
+                    subTask.m_relativeCost = numCaches * 10;
                 }
             }
         }
@@ -1112,8 +1112,8 @@ public:
     };
 
     struct ExistingPairsSubTask {
-        hkBlockStreamBase::Range m_range;
-        int m_cost;
+        hkBlockStreamBase::Range m_crossGridJacobianRange;
+        int m_relativeCost;
         uint8_t m_linkIndex;
         uint8_t m_cellIndex;
     };
@@ -1128,7 +1128,7 @@ public:
         void init(hknpSimulationThreadContext const& threadContext, InputType inputType);
 
         uint8_t m_data0[0x700];
-        bool m_initialized;
+        bool m_isInitialized;
         uint8_t m_data1[0x710 - 0x701];
     };
 
@@ -1138,16 +1138,16 @@ public:
     hknpNarrowPhaseData m_sharedData;
     InputType m_inputType;
     ExistingPairsSubTask* m_existingPairsSubTasks;
-    int m_numExistingPairsSubTasks;
-    int m_existingPairsSubTasksCapacity;
+    int m_existingPairsSubTasks_m_size;
+    int m_existingPairsSubTasks_m_capacityAndFlags;
     NewPairSubTask* m_newPairSubTasks;
-    int m_numNewPairSubTasks;
-    int m_newPairSubTasksCapacity;
+    int m_newPairSubTasks_m_size;
+    int m_newPairSubTasks_m_capacityAndFlags;
     unsigned int m_currentSubTaskIndex;
     unsigned int* m_currentSubTaskIndexPpu;
     ThreadOutput* m_threadOutputs;
-    int m_numThreadOutputs;
-    int m_threadOutputsCapacity;
+    int m_threadOutputs_m_size;
+    int m_threadOutputs_m_capacityAndFlags;
     hknpSolverData* m_solverData;
     hknpCollisionCacheStream* m_cacheStreamIn;
     hknpCollisionCacheStream* m_childCacheStreamIn;
@@ -1328,7 +1328,7 @@ __forceinline void hknpNarrowPhaseTask::processExistingPairsSubTask(
     hknpCsContactJacRange fixedJacobianRangeOut;
     fixedJacobianRangeOut.setStartPoint(&writers.m_fixedJacobianWriter);
 
-    subTask->m_range.setStartPointForCollide(&writers.m_crossGridJacobianWriter);
+    subTask->m_crossGridJacobianRange.setStartPointForCollide(&writers.m_crossGridJacobianWriter);
 
     hknpCollisionCacheConsumer cacheConsumer;
     cacheConsumer.setToRange(
@@ -1396,7 +1396,7 @@ __forceinline void hknpNarrowPhaseTask::processExistingPairsSubTask(
 
     movingJacobianRangeOut.setEndPoint(&writers.m_movingJacobianWriter);
     fixedJacobianRangeOut.setEndPoint(&writers.m_fixedJacobianWriter);
-    subTask->m_range.setEndPoint(&writers.m_crossGridJacobianWriter);
+    subTask->m_crossGridJacobianRange.setEndPoint(&writers.m_crossGridJacobianWriter);
 
     if (movingJacobianRangeOut.m_numElements != 0) {
         addRange(writers.m_movingJacobianWriter, solverData->m_jacMovingGrid[linkIndex], movingJacobianRangeOut);
@@ -1513,7 +1513,7 @@ __forceinline int hkAtomicExchangeAdd(unsigned int* variable, int amount) { retu
 // src: PC_PDB_2019 0x1418fa350
 void hknpNarrowPhaseTask::process()
 {
-    if (m_numThreadOutputs == 0 || m_waitForCacheDeactivation) {
+    if (m_threadOutputs_m_size == 0 || m_waitForCacheDeactivation) {
         return;
     }
 
@@ -1534,7 +1534,7 @@ void hknpNarrowPhaseTask::process()
     hknpSolverData::ThreadData* threadData = &m_solverData->m_threadData[threadIdx];
 
     ThreadOutput& threadOutput = m_threadOutputs[threadIdx - m_firstThread];
-    if (!threadOutput.m_initialized) {
+    if (!threadOutput.m_isInitialized) {
         threadOutput.init(threadContext, m_inputType);
     }
 
@@ -1545,7 +1545,7 @@ void hknpNarrowPhaseTask::process()
     threadContext.m_modifierManager->m_constraintSolvers[0]->setupJacobianInjectors(
         threadContext.m_jacInjectors, jacobianWriters, m_inputType == INPUT_EXISTING_PAIRS ? 3 : 2);
 
-    const int numSubTasks = m_inputType == INPUT_EXISTING_PAIRS ? m_numExistingPairsSubTasks : m_numNewPairSubTasks;
+    const int numSubTasks = m_inputType == INPUT_EXISTING_PAIRS ? m_existingPairsSubTasks_m_size : m_newPairSubTasks_m_size;
     hknpCollideTimers collideTimers;
 
     for (;;) {

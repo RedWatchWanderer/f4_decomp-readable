@@ -19,22 +19,22 @@ struct NiPoint3 {
     NiPoint3 operator*(float k) const { return NiPoint3(x * k, y * k, z * k); }
 };
 struct NiMatrix3 {
-    float row[3][4];
+    float m_pEntry[3][4];
     NiPoint3 rotate(const NiPoint3& v) const {
-        return NiPoint3(v.x * row[0][0] + v.y * row[1][0] + v.z * row[2][0],
-                        v.x * row[0][1] + v.y * row[1][1] + v.z * row[2][1],
-                        v.x * row[0][2] + v.y * row[1][2] + v.z * row[2][2]);
+        return NiPoint3(v.x * m_pEntry[0][0] + v.y * m_pEntry[1][0] + v.z * m_pEntry[2][0],
+                        v.x * m_pEntry[0][1] + v.y * m_pEntry[1][1] + v.z * m_pEntry[2][1],
+                        v.x * m_pEntry[0][2] + v.y * m_pEntry[1][2] + v.z * m_pEntry[2][2]);
     }
 };
 struct NiTransform {
-    NiMatrix3 rotation;
-    NiPoint3 translation;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 struct NiAVObject {
     char objectNet[0x28];
-    NiAVObject* parent;
-    NiTransform local, world;
+    NiAVObject* m_pkParent;
+    NiTransform m_kLocal, m_kWorld;
 };
 struct BSPSysArrayEmitter {
     char modifier[0x20];
@@ -50,19 +50,19 @@ void BSPSysArrayEmitter_GetPointFromObject(const BSPSysArrayEmitter& emitter, Ni
                              NiPoint3& arPos, NiPoint3& arVel)
 {
     if (pObject) {
-        const NiAVObject* pparent = pObject->parent;
+        const NiAVObject* pparent = pObject->m_pkParent;
         if (emitter.mode != 1 && pparent) {
-            arPos = pObject->world.translation - pparent->world.translation;
-            arPos = arPos * BSRandom_Float0To1() + pparent->world.translation;
+            arPos = pObject->m_kWorld.m_Translate - pparent->m_kWorld.m_Translate;
+            arPos = arPos * BSRandom_Float0To1() + pparent->m_kWorld.m_Translate;
             if (emitter.target) {
-                float fscale = emitter.target->world.scale;
+                float fscale = emitter.target->m_kWorld.m_fScale;
                 if (fscale != 1.0f && fscale != 0.0f)
                     arPos *= 1.0f / fscale;
             }
         } else {
-            arPos = pObject->world.translation;
+            arPos = pObject->m_kWorld.m_Translate;
             if (emitter.mode == 1)
-                arVel = pObject->world.rotation.rotate(arVel);
+                arVel = pObject->m_kWorld.m_Rotate.rotate(arVel);
         }
     } else {
         arPos = NiPoint3_ZERO;

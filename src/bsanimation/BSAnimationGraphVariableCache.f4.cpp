@@ -17,10 +17,10 @@ class BSFixedString {
 public:
     ~BSFixedString();
 
-    bool operator==(const BSFixedString& other) const { return entry == other.entry; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
 private:
-    const char* entry;
+    const char* pData;
 };
 
 
@@ -28,9 +28,9 @@ class BShkbAnimationGraph {
 public:
     virtual ~BShkbAnimationGraph();
 
-    void IncRef() { _InterlockedIncrement(&refCount); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
     void DecRef() {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             delete this;
         }
     }
@@ -39,7 +39,7 @@ public:
     hkbVariableValue* GetVariableSlot(const BSFixedString& name) const;
 
 private:
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -54,13 +54,13 @@ template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
     BSTSmartPointer& operator=(const BSTSmartPointer& other) {
-        T* replacement = other.ptr;
-        T* previous = ptr;
+        T* replacement = other.pPtr;
+        T* previous = pPtr;
         if (replacement != previous) {
             if (replacement) {
                 RefCount::Acquire(replacement);
             }
-            ptr = replacement;
+            pPtr = replacement;
             if (previous) {
                 RefCount::Release(previous);
             }
@@ -68,10 +68,10 @@ public:
         return *this;
     }
 
-    T* get() const { return ptr; }
+    T* get() const { return pPtr; }
 
 private:
-    T* ptr;
+    T* pPtr;
 };
 
 // The graph must report the slot-lookup tag before either cache can use its slots.
@@ -165,39 +165,39 @@ public:
     void SetAnimationGraph(const BSTSmartPointer<BShkbAnimationGraph>& newGraph);
 
 private:
-    BSTArray<AnimVariableCacheInfo> cachedVariables;
-    BSTArray<hkbVariableValue*> indexedSlots;
-    BSSpinLock* updateLock;
-    BSTSmartPointer<BShkbAnimationGraph> graph;
+    BSTArray<AnimVariableCacheInfo> VariableCacheA;
+    BSTArray<hkbVariableValue*> VariableQuickLookupA;
+    BSSpinLock* rLock;
+    BSTSmartPointer<BShkbAnimationGraph> spGraphToCacheFor;
 };
 
 // src: shared 1.10.163 symbol map
 void BSAnimationGraphVariableCache::SetAnimationGraph(const BSTSmartPointer<BShkbAnimationGraph>& aspGraphToCacheFor) {
     AutoMemoryContext memoryContext(0x73);
-    BSAutoLock<BSSpinLock> lock(*updateLock);
-    graph = aspGraphToCacheFor;
-    indexedSlots.SetSize(NumVarIds);
+    BSAutoLock<BSSpinLock> lock(*rLock);
+    spGraphToCacheFor = aspGraphToCacheFor;
+    VariableQuickLookupA.SetSize(NumVarIds);
 
-    if (!graph.get()) {
-        cachedVariables.Clear(false);
+    if (!spGraphToCacheFor.get()) {
+        VariableCacheA.Clear(false);
         for (uint32_t i = 0; i < NumVarIds; ++i) {
-            indexedSlots[i] = nullptr;
+            VariableQuickLookupA[i] = nullptr;
         }
     } else {
-        BSTArray<AnimVariableCacheInfo> oldCache(cachedVariables.GetCapacity());
-        cachedVariables.Swap(oldCache);
+        BSTArray<AnimVariableCacheInfo> oldCache(VariableCacheA.GetCapacity());
+        VariableCacheA.Swap(oldCache);
         for (uint32_t i = 0; i < oldCache.GetSize(); ++i) {
             const AnimVariableCacheInfo* previousEntries = oldCache.GetData();
-            BShkbAnimationGraph* activeGraph = graph.get();
+            BShkbAnimationGraph* activeGraph = spGraphToCacheFor.get();
             hkbVariableValue* pvalue = activeGraph->GetGraphTypeImpl() == BShkbAnimationGraph_GraphTypeName
                 ? activeGraph->GetVariableSlot(previousEntries[i].name)
                 : nullptr;
-            cachedVariables.Add<const BSFixedString&, hkbVariableValue*>(oldCache[i].name, pvalue);
+            VariableCacheA.Add<const BSFixedString&, hkbVariableValue*>(oldCache[i].name, pvalue);
         }
         for (uint32_t i = 0; i < NumVarIds; ++i) {
-            BShkbAnimationGraph* activeGraph = graph.get();
+            BShkbAnimationGraph* activeGraph = spGraphToCacheFor.get();
             const BSFixedString& name = AnimationVariableIDNames[i];
-            indexedSlots[i] = activeGraph->GetGraphTypeImpl() == BShkbAnimationGraph_GraphTypeName
+            VariableQuickLookupA[i] = activeGraph->GetGraphTypeImpl() == BShkbAnimationGraph_GraphTypeName
                 ? activeGraph->GetVariableSlot(name)
                 : nullptr;
         }

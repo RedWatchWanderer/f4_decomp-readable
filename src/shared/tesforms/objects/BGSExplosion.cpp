@@ -212,9 +212,9 @@ public:
     bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -413,9 +413,9 @@ bool BGSExplosion::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -495,7 +495,7 @@ public:
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
     bool IsInitialized() const {
-        return ((formFlags >> 3) & 1) != 0;
+        return ((iFormFlags >> 3) & 1) != 0;
     }
 
     template <class T>
@@ -516,7 +516,7 @@ public:
     }
 
     uint8_t pad08[0x08];
-    uint32_t formFlags;
+    uint32_t iFormFlags;
     uint8_t pad14[0x0C];
 };
 
@@ -525,15 +525,15 @@ class TESObjectLIGH : public TESForm {};
 class BGSProjectile : public TESForm {};
 
 struct BGSExplosionData {
-    TESObjectLIGH* light;
-    BGSSoundDescriptorForm* sound1;
-    BGSSoundDescriptorForm* sound2;
-    BGSImpactDataSet* impactDataSet;
-    TESBoundObject* impactPlacedObject;
-    BGSProjectile* spawnProjectile;
+    TESObjectLIGH* pLight;
+    BGSSoundDescriptorForm* pSound1;
+    BGSSoundDescriptorForm* pSound2;
+    BGSImpactDataSet* pImpactDataSet;
+    TESBoundObject* pImpactPlacedObject;
+    BGSProjectile* pSpawnProjectile;
     uint8_t pad30[0x1C];
-    float innerRadius;
-    float outerRadius;
+    float fInnerRadius;
+    float fOuterRadius;
 };
 
 class BGSExplosion : public TESBoundObject {
@@ -554,14 +554,14 @@ void BGSExplosion::InitItemImpl() {
         return;
     }
 
-    data.outerRadius = MaxFloat(data.innerRadius, data.outerRadius);
+    data.fOuterRadius = MaxFloat(data.fInnerRadius, data.fOuterRadius);
 
-    ResolveForm(data.light);
-    ResolveSound(data.sound1);
-    ResolveSound(data.sound2);
-    ResolveForm(data.impactDataSet);
-    ResolveForm(data.impactPlacedObject);
-    ResolveForm(data.spawnProjectile);
+    ResolveForm(data.pLight);
+    ResolveSound(data.pSound1);
+    ResolveSound(data.pSound2);
+    ResolveForm(data.pImpactDataSet);
+    ResolveForm(data.pImpactPlacedObject);
+    ResolveForm(data.pSpawnProjectile);
 
     TESForm_SetInitialized(this, true);
 }
@@ -621,21 +621,21 @@ struct Object;
 struct Object
 {
 	char pad00[0x138];
-	unsigned int u138;
+	unsigned int Data_eSoundLevel;
 };
 
 void AiFormulas_GetSoundLevelValue(unsigned int, float);
 
 void BGSExplosion_GetSoundLevelValue(Object* apThis)
 {
-	AiFormulas_GetSoundLevelValue(apThis->u138, 1.0f);
+	AiFormulas_GetSoundLevelValue(apThis->Data_eSoundLevel, 1.0f);
 }
 
 // @f4 0x1402edb20  shared/tesforms/objects/BGSExplosion.cpp:317
 // An object with 32-bit flags at +0x134.  src: reasoned name
 struct Flags {
     char unknown000[0x134];
-    uint32_t bits;
+    uint32_t Data_uiFlags;
 
     void BGSExplosion_SetFlag(uint32_t mask, bool on);
 };
@@ -644,9 +644,9 @@ struct Flags {
 void Flags::BGSExplosion_SetFlag(uint32_t mask, bool on)
 {
     if (on)
-        bits |= mask;
+        Data_uiFlags |= mask;
     else
-        bits &= ~mask;
+        Data_uiFlags &= ~mask;
 }
 
 // @f4 0x1402edb40  shared/tesforms/objects/BGSExplosion.cpp:329
@@ -954,14 +954,14 @@ struct RecordDestination;
 
 struct ChunkView
 {
-    void* data;
-    uint16_t type;
+    void* pLoc;
+    uint16_t usVersion;
 };
 
-struct ScratchBuffer
+struct BSStreamer_ScrapStreamer
 {
-    void* data;
-    uint32_t length;
+    void* BufferA;
+    uint32_t uiSize;
     ChunkView view;
 };
 
@@ -975,25 +975,25 @@ struct TESFile
     bool TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestination* destination);
 };
 
-void BSStreamer_ScrapAllocator_Allocate(ScratchBuffer* buffer);
-void BSStreamer_ScrapAllocator_Free(ScratchBuffer* buffer);
+void BSStreamer_ScrapAllocator_Allocate(BSStreamer_ScrapStreamer* buffer);
+void BSStreamer_ScrapAllocator_Free(BSStreamer_ScrapStreamer* buffer);
 bool TESFile_GetChunkData_uint(TESFile* reader, void* destination, uint32_t bytes);
-void BGSExplosionData_LoadFrom(RecordDestination* destination, ScratchBuffer* buffer);
+void BGSExplosionData_LoadFrom(RecordDestination* destination, BSStreamer_ScrapStreamer* buffer);
 
 inline bool ReadChunk(TESFile* reader, const ChunkView& view, uint32_t bytes)
 {
-    return TESFile_GetChunkData_uint(reader, view.data, bytes);
+    return TESFile_GetChunkData_uint(reader, view.pLoc, bytes);
 }
 
 bool TESFile::TESFile_GetChunkDataStructStream_BGSExplosionData(RecordDestination* aStruct)
 {
-    ScratchBuffer buffer;
-    buffer.length = m_actualChunkSize;
+    BSStreamer_ScrapStreamer buffer;
+    buffer.uiSize = m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer);
 
-    buffer.view.data = buffer.data;
-    buffer.view.type = m_currentform_sFormVersion;
-    const bool bres = ReadChunk(this, buffer.view, buffer.length);
+    buffer.view.pLoc = buffer.BufferA;
+    buffer.view.usVersion = m_currentform_sFormVersion;
+    const bool bres = ReadChunk(this, buffer.view, buffer.uiSize);
     if (bres)
     {
         BGSExplosionData_LoadFrom(aStruct, &buffer);
@@ -1205,13 +1205,13 @@ ENUM_FORM_ID GetBGSExplosionFactoryFormID(const IFormFactory*)
 
 // @f4 0x1402ee310  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSExplosion_90_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSExplosion_90 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSExplosion_90_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSExplosion_90_GetFormName(ConcreteFormFactory_BGSExplosion_90* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSExplosion_90_GetFormName
 
@@ -1241,13 +1241,13 @@ OBJECT_CATEGORY_TYPE GetBGSExplosionFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1402ee340  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSExplosion_90_34_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectName(ConcreteObjectFormFactory_BGSExplosion_90_34_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectName
 

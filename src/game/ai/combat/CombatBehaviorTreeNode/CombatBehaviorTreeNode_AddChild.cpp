@@ -21,8 +21,8 @@ struct CombatBehaviorTreeNode;
 
 struct PackageNode {
     uint64_t unk00;
-    uint64_t unk08;
-    CombatBehaviorTreeNode* group;
+    uint64_t Name;
+    CombatBehaviorTreeNode* pParent;
 };
 
 struct CombatBehaviorTreeNode {
@@ -39,5 +39,5 @@ void CombatBehaviorTreeNode::CombatBehaviorTreeNode_AddChild(PackageNode* apChil
     uiChildCount = count;
     pChildArray = new PackageNode*[count];
     pChildArray[0] = apChild;
-    apChild->group = this;
+    apChild->pParent = this;
 }

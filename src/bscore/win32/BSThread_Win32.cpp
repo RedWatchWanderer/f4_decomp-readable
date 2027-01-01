@@ -51,19 +51,19 @@ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 struct BSThread {
     void* vtable;
     uint8_t unk08[0x28];
-    void* handle;
+    void* m_ThreadHandle;
     uint8_t unk38[0x10];
-    uint8_t flag48;
+    uint8_t bThreadIsActive;
 };
 
 extern "C" void BSThread_dtor(BSThread* self)
 {
     self->vtable = &BSThread_vftable;
-    if (self->handle != nullptr) {
-        self->flag48 = 0;
+    if (self->m_ThreadHandle != nullptr) {
+        self->bThreadIsActive = 0;
         EnterCriticalSection(&self->unk08);
-        CloseHandle(self->handle);
-        self->handle = nullptr;
+        CloseHandle(self->m_ThreadHandle);
+        self->m_ThreadHandle = nullptr;
         LeaveCriticalSection(&self->unk08);
     }
     DeleteCriticalSection(&self->unk08);

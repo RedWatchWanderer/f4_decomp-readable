@@ -33,27 +33,27 @@ struct IRendererResourceManager {  // src: reasoned name (global memory manager 
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
 
-struct TrackedRecord {  // src: reasoned name
+struct BSTriShape {  // src: reasoned name
     char pad0[0x148];
-    void* ptr;
+    void* pRendererData;
     char pad1[0x10];
-    int count;
-    short flags;
+    int TriangleCount;
+    short VertexCount;
 };
 
-void TransferTrackedRecord(TrackedRecord* src, TrackedRecord* pkDest)  // src: reasoned name
+void TransferTrackedRecord(BSTriShape* src, BSTriShape* pkDest)  // src: reasoned name
 {
     BSGeometry_CopyMembers(src, pkDest);
-    if (src->ptr != pkDest->ptr)
+    if (src->pRendererData != pkDest->pRendererData)
     {
-        if (src->ptr)
-            IRendererResourceManager_pInstance->IncRefTriShape(src->ptr);
-        if (pkDest->ptr)
-            IRendererResourceManager_pInstance->DecRefTriShape(pkDest->ptr);
-        BSGeometry_SetRendererData(pkDest, src->ptr);
+        if (src->pRendererData)
+            IRendererResourceManager_pInstance->IncRefTriShape(src->pRendererData);
+        if (pkDest->pRendererData)
+            IRendererResourceManager_pInstance->DecRefTriShape(pkDest->pRendererData);
+        BSGeometry_SetRendererData(pkDest, src->pRendererData);
     }
-    pkDest->count = src->count;
-    pkDest->flags = src->flags;
+    pkDest->TriangleCount = src->TriangleCount;
+    pkDest->VertexCount = src->VertexCount;
 }
 }   // namespace ns_BSTriShape_CopyMembers
 
@@ -93,11 +93,11 @@ public:
     unsigned __int64 BinaryWrite(const void* apBuffer, unsigned __int64 auiBytes)
     {
         const unsigned __int64 uiWritten = Write(apBuffer, auiBytes);
-        uiAbsoluteCurrentPos += uiWritten;
+        m_uiAbsoluteCurrentPos += uiWritten;
         return uiWritten;
     }
 
-    unsigned __int64 uiAbsoluteCurrentPos;   // 0x08
+    unsigned __int64 m_uiAbsoluteCurrentPos;   // 0x08
 };
 
 // src: PC_PDB_2019 (NiStream: the output stream m_pkOstr at 0x3a0)
@@ -118,16 +118,16 @@ namespace BSGraphics
     class TriShapeDataAccess
     {
     public:
-        void* pIndexBuffer;            // 0x00
+        void* pQuery;            // 0x00
         char cData08[0x18];
-        unsigned int uiIndexOffset;    // 0x20
-        char* pVertexData;             // 0x28
+        unsigned int uiVBSize;    // 0x20
+        char* pData;             // 0x28
         unsigned short* pIndices;      // 0x30
 
         // The index data: inside the vertex data when the shape has one buffer, otherwise its own copy.
         const void* GetIndexData() const
         {
-            return pIndexBuffer ? pVertexData + uiIndexOffset : static_cast<const void*>(pIndices);
+            return pQuery ? pData + uiVBSize : static_cast<const void*>(pIndices);
         }
     };
 
@@ -154,13 +154,13 @@ public:
 
     unsigned __int64 GetVertexDesc() const;
     static unsigned int GetVertexSize(unsigned __int64 auiDesc) { return static_cast<unsigned int>(auiDesc << 2) & 0x3c; }
-    bool QFlag(unsigned int auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
+    bool QFlag(unsigned int auiBit) const { return ((m_uFlags >> auiBit) & 1) != 0; }
 
     char cData08[0x108 - 0x8];
-    unsigned __int64 uiFlags;       // 0x108
+    unsigned __int64 m_uFlags;       // 0x108
     char cData110[0x148 - 0x110];
     void* pRendererData;            // 0x148
-    char cData150[0x158 - 0x150];
+    char uiVertexDesc[0x158 - 0x150];
     unsigned char ucType;           // 0x158
 };
 
@@ -196,7 +196,7 @@ void BSTriShape::SaveBinary(NiStream& kStream)
         if (pRendererData)
         {
             BSGraphics::TriShapeDataAccess* paccess = BSGraphics::Utility::GetTriShapeDataAccess(this, true);
-            kStream.m_pkOstr->BinaryWrite(paccess->pVertexData, uivertexdatasize);
+            kStream.m_pkOstr->BinaryWrite(paccess->pData, uivertexdatasize);
             kStream.m_pkOstr->BinaryWrite(paccess->GetIndexData(), uiIndexSize / 2 * 2);
             BSGraphics_gRenderer.ReleaseTriShapeDataAccess(paccess);
         }
@@ -248,8 +248,8 @@ public:
     ~BSTriShape() override;
 
 private:
-    uint32_t numTriangles;
-    uint16_t numVertices;
+    uint32_t TriangleCount;
+    uint16_t VertexCount;
 };
 
 static_assert(sizeof(NiAVObject) == 0x120, "Scene object layout");
@@ -257,7 +257,7 @@ static_assert(sizeof(BSGeometry) == 0x160, "Geometry layout");
 
 // src: PC_PDB_2019 0x141bb65f0
 BSTriShape::BSTriShape(void* apRendererData, uint64_t auiVertexDesc, unsigned int auiVertexCount, unsigned int auiTriangleCount)
-    : BSGeometry(apRendererData, auiVertexDesc), numTriangles(auiTriangleCount), numVertices(static_cast<uint16_t>(auiVertexCount))
+    : BSGeometry(apRendererData, auiVertexDesc), TriangleCount(auiTriangleCount), VertexCount(static_cast<uint16_t>(auiVertexCount))
 {
     geometryType = kTriShape;
 }
@@ -376,11 +376,11 @@ class BSDynPosData : public EngineObject
 public:
     virtual ~BSDynPosData()
     {
-        GameHeapFree(positions);
-        positions = 0;
+        GameHeapFree(pBuffer);
+        pBuffer = 0;
     }
 
-    void* positions;  // 0x18
+    void* pBuffer;  // 0x18
 
     void BSDynPosData_dtor();
 };

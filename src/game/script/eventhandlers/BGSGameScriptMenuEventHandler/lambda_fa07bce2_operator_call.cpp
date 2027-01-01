@@ -265,8 +265,8 @@ struct Handler
 
 struct EventClosure
 {
-	Handler* pHandler;
-	void* pCapture1;
+	Handler* __this;
+	void* arEvent;
 
 	BSContainer::ForEachResult BGSGameScriptMenuEventHandler_lambda_fa07bce2_operator_call(ObjectPtr aspObj) const;
 };
@@ -274,9 +274,9 @@ struct EventClosure
 // src: PC_PDB_2019 0x141338dd0
 BSContainer::ForEachResult EventClosure::BGSGameScriptMenuEventHandler_lambda_fa07bce2_operator_call(ObjectPtr apObj) const
 {
-	ArgsClosure kArgs = { pCapture1, this };
+	ArgsClosure kArgs = { arEvent, this };
 	ScrapFunction kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
-	BSScript::IVirtualMachine* pVM = pHandler->pVM;
+	BSScript::IVirtualMachine* pVM = __this->pVM;
 	BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
 	pVM->DispatchMethodCall(apObj, sOnLooksMenuEventC, kFunc, spCallback);
 	return BSContainer::Continue;

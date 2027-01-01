@@ -105,12 +105,12 @@ class BSMultiTargetTreadTransfController : public NiTimeController_NiInterpContr
 public:
     static void* operator new(size_t size) { return HeapAllocate(size); }
     static void operator delete(void*) {}
-    BSMultiTargetTreadTransfController() : targets(0), targetCount(0), transforms(0), transformCount(0) {}
+    BSMultiTargetTreadTransfController() : BlendInterpsA(0), usNumInterps(0), pLinksA(0), usNumLinks(0) {}
     virtual ~BSMultiTargetTreadTransfController() {}
-    BSBlendTreadTransfInterpolator* targets;
-    uint16_t targetCount;
-    void* transforms;
-    uint16_t transformCount;
+    BSBlendTreadTransfInterpolator* BlendInterpsA;
+    uint16_t usNumInterps;
+    void* pLinksA;
+    uint16_t usNumLinks;
 };
 
 void NiInterpController_CopyMembers(BSMultiTargetTreadTransfController* source, BSMultiTargetTreadTransfController* clone, NiObjectCopyInfo* info);
@@ -350,17 +350,17 @@ extern uint16_t NiInterpController_INVALID_INDEX;
 
 struct LinkAVObj
 {
-    uint16_t id;
+    uint16_t usBlendIdx;
     uint16_t pad02[3];
-    NiAVObject* target;
-    uint64_t value;
+    NiAVObject* pTarget;
+    uint64_t pLink;
 };
 
 struct BSMultiTargetTreadTransfController
 {
     uint8_t pad[0x58];
-    LinkAVObj** slots;
-    uint16_t count;
+    LinkAVObj** pLinksA;
+    uint16_t usNumLinks;
 
     uint16_t BSMultiTargetTreadTransfController_AddInterpolatorTarget(NiAVObject* target, uint16_t id, uint64_t value);
 };
@@ -368,13 +368,13 @@ struct BSMultiTargetTreadTransfController
 uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_AddInterpolatorTarget(NiAVObject* apTarget, uint16_t ausBlendIdx, uint64_t apLink)
 {
     uint16_t i = 0;
-    while ((int)i < (int)count)
+    while ((int)i < (int)usNumLinks)
     {
-        if (!slots[i]->target)
+        if (!pLinksA[i]->pTarget)
         {
-            slots[i]->value = apLink;
-            slots[i]->id = ausBlendIdx;
-            slots[i]->target = apTarget;
+            pLinksA[i]->pLink = apLink;
+            pLinksA[i]->usBlendIdx = ausBlendIdx;
+            pLinksA[i]->pTarget = apTarget;
             apTarget->m_uFlags |= 0x80;
             return i;
         }
@@ -414,12 +414,12 @@ extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
 extern const float NiQuatTransform_INVALID_SCALE;
 struct NiAVObject {
   char sceneGraphData[0x30];
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_kLocal_m_Rotate;
+  NiPoint3 m_kLocal_m_Translate;
+  float m_kLocal_m_fScale;
   char worldState[0x98];
-  unsigned __int64 flags;
-  bool selective() const { return (flags & 2) != 0; }
+  unsigned __int64 m_uFlags;
+  bool selective() const { return (m_uFlags & 2) != 0; }
 };
 struct NiQuatTransform {
   NiPoint3 translate;
@@ -447,25 +447,25 @@ struct LinkAVObj {
 };
 struct BSMultiTargetTreadTransfController {
   char objectState[0x10];
-  unsigned short flags;
+  unsigned short m_uFlags;
   char controllerState[0x36];
-  BSBlendTreadTransfInterpolator *interpolators;
-  unsigned short interpolatorCount;
-  LinkAVObj **bindings;
-  unsigned short bindingCount;
-  bool active() const { return ((flags >> 3) & 1) != 0; }
+  BSBlendTreadTransfInterpolator *BlendInterpsA;
+  unsigned short usNumInterps;
+  LinkAVObj **pLinksA;
+  unsigned short usNumLinks;
+  bool active() const { return ((m_uFlags >> 3) & 1) != 0; }
   void Update(const float &time);
 };
 void BSMultiTargetTreadTransfController::Update(const float &UpdateData) {
   if (!active())
     return;
   NiQuatTransform kTransform;
-  for (int us = 0; us < interpolatorCount; ++us) {
-    if (!interpolators[us].methods->update(&interpolators[us], UpdateData, 0, &kTransform))
+  for (int us = 0; us < usNumInterps; ++us) {
+    if (!BlendInterpsA[us].methods->update(&BlendInterpsA[us], UpdateData, 0, &kTransform))
       continue;
-    float t = interpolators[us].weight;
-    for (unsigned short ul = 0; ul < bindingCount; ++ul) {
-      LinkAVObj &binding = *bindings[ul];
+    float t = BlendInterpsA[us].weight;
+    for (unsigned short ul = 0; ul < usNumLinks; ++ul) {
+      LinkAVObj &binding = *pLinksA[ul];
       if (us != binding.usBlendIdx || !binding.pTarget ||
           !binding.pTarget->selective())
         continue;
@@ -480,8 +480,8 @@ void BSMultiTargetTreadTransfController::Update(const float &UpdateData) {
       curPos += finish * t;
       NiQuaternion curRot;
       curRot.Slerp(u, endRot, startRot);
-      bindings[ul]->pTarget->translate = curPos;
-      curRot.ToRotation(bindings[ul]->pTarget->rotate);
+      pLinksA[ul]->pTarget->m_kLocal_m_Translate = curPos;
+      curRot.ToRotation(pLinksA[ul]->pTarget->m_kLocal_m_Rotate);
     }
   }
 }
@@ -574,7 +574,7 @@ struct NiAVObject
 struct LinkAVObj
 {
 	char pad00[8];
-	NiAVObject* target;  // 0x08
+	NiAVObject* pTarget;  // 0x08
 };
 
 struct BSMultiTargetTreadTransfController
@@ -593,7 +593,7 @@ uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_
 {
 	for (uint16_t us = 0; (int)us < (int)usNumInterps; ++us)
 	{
-		NiAVObject* t = pLinksA[us]->target;
+		NiAVObject* t = pLinksA[us]->pTarget;
 		if (t && t->m_kName == reinterpret_cast<uint64_t>(arName->pData))
 			return us;
 	}
@@ -702,15 +702,15 @@ public:
     void* unk30;
     NiObjectNET* m_pkTarget;
     NiTimeController* m_spNext_m_pObject;
-    BSBlendTreadTransfInterpolator* interpolators;  // 48
-    uint16_t interpolatorCount;  // 50
+    BSBlendTreadTransfInterpolator* BlendInterpsA;  // 48
+    uint16_t usNumInterps;  // 50
 };
 
 // src: RTTI (slot 61 of BSMultiTargetTreadTransfController's vtable) and a reasoned name. Passes the update on to every interpolator it holds.
 void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float afStartTime, float afEndTime)
 {
-    for (uint16_t us = 0; us < controller->interpolatorCount; ++us) {
-        controller->interpolators[us].GuaranteeTimeRange(afStartTime, afEndTime);
+    for (uint16_t us = 0; us < controller->usNumInterps; ++us) {
+        controller->BlendInterpsA[us].GuaranteeTimeRange(afStartTime, afEndTime);
     }
 }
 }   // namespace ns_BSMultiTargetTreadTransfController_GuaranteeTimeRange

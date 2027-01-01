@@ -68,15 +68,15 @@ struct ActorSource {
   }
 };
 
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  __forceinline ActorRef(const ActorSource &source) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  __forceinline CombatHandlePtr_Actor(const ActorSource &source) throw() {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 
@@ -87,7 +87,7 @@ public:
   CombatState *pCombatState;
   char handles[0x18];
   ActorHandle hAttacker, hTarget;
-  unsigned stanceState, eStance;
+  unsigned hLastTarget, eCurrentStance;
   char stanceData[0x100];
   Actor *spCachedAttacker;
   Actor *spCachedTarget;
@@ -119,8 +119,8 @@ struct CombatBehaviorThread {
   struct Cursor {
     BehaviorFrames *frames;
     unsigned index, depth;
-  } current;
-  Cursor getCurrent() const { return current; }
+  } ContextPtr;
+  Cursor getCurrent() const { return ContextPtr; }
   char data[0x20];
   CombatBehaviorController *pController;
 };
@@ -141,8 +141,8 @@ static __forceinline AITimer &timer(CombatBehaviorThread *t) {
                                       StrafeRestrictionTimer_uiOffset);
 }
 struct CombatRange {
-  float min, max;
-  float clamp(float value) const { return value > max ? max : (value < min ? min : value); }
+  float fMinRange, fMaxRange;
+  float clamp(float value) const { return value > fMaxRange ? fMaxRange : (value < fMinRange ? fMinRange : value); }
 };
 template <class T> struct CombatFlagsT {
   T value;
@@ -265,12 +265,12 @@ static inline float square(const NiPoint3 &p) { return p.Dot(p); }
 // src: PC_PDB_2019 0x14118b5a0
 void CombatBehaviorStrafe::Enter() throw() {
   CombatController *active = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-  ActorRef spattacker(ActorSource(active->spCachedAttacker, active->hAttacker));
+  CombatHandlePtr_Actor spattacker(ActorSource(active->spCachedAttacker, active->hAttacker));
   active = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-  ActorRef sptarget(ActorSource(active->spCachedTarget, active->hTarget));
+  CombatHandlePtr_Actor sptarget(ActorSource(active->spCachedTarget, active->hTarget));
 
-  Actor *actor = spattacker.actor;
-  Actor *target = sptarget.actor;
+  Actor *actor = spattacker.pObject;
+  Actor *target = sptarget.pObject;
   const NiPoint3 &goal = target->data.Location;
   CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
   if (elapsed(timer(CombatBehaviorController_pCurrentThread)) && !Actor_IsMovementAnimationDriven(actor) &&
@@ -290,10 +290,10 @@ void CombatBehaviorStrafe::Enter() throw() {
       CombatRange optimalRange = {0, 0};
       CombatAIFormulas_CalcActiveOptimalRanges(actor, goal, optimalRange);
       float nearRange = distance;
-      if (distance >= optimalRange.min)
+      if (distance >= optimalRange.fMinRange)
         nearRange = optimalRange.clamp(distance - spread);
       float fdistanceMax =
-          distance <= optimalRange.max ? optimalRange.clamp(distance + spread) : distance;
+          distance <= optimalRange.fMaxRange ? optimalRange.clamp(distance + spread) : distance;
       NiPoint3 movementVectorArray[2];
       BSUtilities_RotateVector_2(targetVec * BSRandom_Float(nearRange, fdistanceMax), angle, movementVectorArray[0],
                     2);
@@ -312,7 +312,7 @@ void CombatBehaviorStrafe::Enter() throw() {
         int flags = lineOfSight ? 0x2b : 0x23;
         if (!CombatController_CheckStraightPath(controller, newLocation, fspeed, radius, flags))
           continue;
-        if (controller->eStance == 2 && roll(fCombatStrafeCrouchChance_uValue_str) &&
+        if (controller->eCurrentStance == 2 && roll(fCombatStrafeCrouchChance_uValue_str) &&
             square(actor->data.Location - newLocation) < fCombatStrafeCrouchDistanceMax_uValue_str * fCombatStrafeCrouchDistanceMax_uValue_str &&
             (!lineOfSight || CombatController_CheckAim(controller, newLocation)))
           CombatController_ChangeStance(controller, COMBAT_STANCE_CROUCH);
@@ -363,7 +363,7 @@ extern void CombatController_ClearStance(void* controller);
 // src: PDB 1.10.155 (CombatBehaviorCrouch::CrouchTimer, AITimer)
 struct CombatBehaviorCrouch
 {
-    float fTimer;
+    float CrouchTimer_fStartTime;
     float fTargetTime;
     void Exit();
 };
@@ -448,8 +448,8 @@ void CombatBehaviorCrouch::Exit() // src: PDB 1.10.155 (CombatBehaviorCrouch::Ex
 namespace ns_CombatBehaviorCheckRangedTarget_Update {
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle &, NiPointer<Actor> &);
@@ -468,7 +468,7 @@ struct ActorRef {
   void Resolve(const ActorSource &source) {
     if (source.handle.iBits) {
       BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held.ptr;
+      actor = held.m_pObject;
     } else {
       actor = source.direct;
     }
@@ -532,15 +532,15 @@ static inline bool TooClose(const ActorSource &attacker,
   Actor *actor = attacker.direct;
   ActorRef &targetRef = target.result;
   targetRef.Resolve(target.source);
-  if (targetRef.held.ptr) {
-    targetRef.held.ptr->DecRefCount();
+  if (targetRef.held.m_pObject) {
+    targetRef.held.m_pObject->DecRefCount();
     actor = attacker.direct;
   }
 
   ActorRef attackerRef;
   if (attacker.handle.iBits) {
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(attacker.handle, attackerRef.held);
-    attackerRef.actor = attackerRef.held.ptr;
+    attackerRef.actor = attackerRef.held.m_pObject;
     actor = attackerRef.actor;
     if (actor) {
       actor->DecRefCount();
@@ -668,7 +668,7 @@ struct CombatController {
   char movementData[0x10];
   ActorHandle hAttacker, hTarget;
   char areaData[0x88];
-  CombatArea *spCombatArea;
+  CombatArea *pActiveCombatArea;
   char actorData[0x78];
   Actor *spCachedAttacker, *spCachedTarget;
 };
@@ -693,15 +693,15 @@ struct ActorSource {
   ActorSource(Actor *a, ActorHandle h)
       : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &src) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &src) {
     if (src.handle.iBits) {
-      ActorHandleManager::GetSmartPointer(src.handle, held);
-      actor = held.m_pObject;
+      ActorHandleManager::GetSmartPointer(src.handle, spObject);
+      pObject = spObject.m_pObject;
     } else
-      actor = src.direct;
+      pObject = src.direct;
   }
 };
 
@@ -762,13 +762,13 @@ void CombatBehaviorAcquireOptimalRange::Update() throw() {
     if (CurrentController()->GetCombatState().GetTargetLastSuspectedLocation(
             targetLocation)) {
       CombatController *controller = CurrentController();
-      ActorRef spattacker(
+      CombatHandlePtr_Actor spattacker(
           ActorSource(controller->spCachedAttacker, controller->hAttacker));
       CombatRange optimalRange;
-      CombatAIFormulas::CalcOptimalRanges(spattacker.actor, targetLocation,
+      CombatAIFormulas::CalcOptimalRanges(spattacker.pObject, targetLocation,
                                           optimalRange);
       float distance = CombatUtilities::CalculateDistanceSquared(
-          spattacker.actor, targetLocation);
+          spattacker.pObject, targetLocation);
       if (distance >= optimalRange.fMinRange * optimalRange.fMinRange &&
           distance <= optimalRange.fMaxRange * optimalRange.fMaxRange &&
           CombatBehaviorContextFindAttackLocation::CheckTargetVisible())
@@ -787,15 +787,15 @@ struct CombatRange_ClampDistance_Range
 {
     float CombatRange_ClampDistance(float afDistance) const;
 
-    float minimum; // 0x00
-    float maximum; // 0x04
+    float fMinRange; // 0x00
+    float fMaxRange; // 0x04
 };
 
 float CombatRange_ClampDistance_Range::CombatRange_ClampDistance(float afDistance) const
 {
-    float lo = minimum;
-    if (afDistance > maximum)
-        return maximum;
+    float lo = fMinRange;
+    if (afDistance > fMaxRange)
+        return fMaxRange;
     if (afDistance < lo)
         return lo;
     return afDistance;

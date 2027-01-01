@@ -25,9 +25,9 @@ class TESBoundObject;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class Policy> class BSTSmartPointer {
 public:
-  T *ptr;
-  BSTSmartPointer() : ptr(0) {}
-  BSTSmartPointer(const BSTSmartPointer &p) : ptr(p.ptr) {}
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
+  BSTSmartPointer(const BSTSmartPointer &p) : pPtr(p.pPtr) {}
 };
 class TESObjectREFR;
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -44,8 +44,8 @@ public:
     int uiCount;
     unsigned short usFlags;
   };
-  TESBoundObject *object;
-  Stack *stackData;
+  TESBoundObject *pObject;
+  Stack *spStackData;
 };
 class BGSInventoryInterface {
 public:
@@ -90,17 +90,17 @@ struct StackIndices : BSTSmallArrayHeapAllocator<16>, BSTArrayBase {
   }
 };
 struct RemoveItemData {
-  StackIndices stacks;
-  TESBoundObject *object;
-  int count, reason;
-  TESObjectREFR *transferTo;
-  const void *dropLoc;
-  const void *rotate;
+  StackIndices StackDataA;
+  TESBoundObject *pObject;
+  int iNumber, eReason;
+  TESObjectREFR *pOtherContainer;
+  const void *pDropLoc;
+  const void *pRotate;
   RemoveItemData(TESBoundObject *item, int n, int why, unsigned stack, TESObjectREFR *container,
                  const NiPoint3 *pos, const NiPoint3 *angle)
-      : object(item), count(n), reason(why), transferTo(container), dropLoc(pos), rotate(angle) {
+      : pObject(item), iNumber(n), eReason(why), pOtherContainer(container), pDropLoc(pos), pRotate(angle) {
     if (stack != ~0u)
-      stacks.Add(stack);
+      StackDataA.Add(stack);
   }
 };
 class TESObjectREFR : public TESForm {
@@ -246,7 +246,7 @@ inline void VisitInventoryStacks(SelectStack &visitStack) {
     visitStack.entryIndex = 0;
     unsigned stackIndex = 0;
     int result = 1;
-    BGSInventoryItem::Stack *stack = current->stackData;
+    BGSInventoryItem::Stack *stack = current->spStackData;
     while (result == 1 && stack) {
       result = visitStack(*stack, stackIndex);
       stack = stack->spNextStack;
@@ -266,7 +266,7 @@ void ExamineMenu::ScrapCurrentItem(unsigned aItemIndex) throw() {
   unsigned uistackToUse = entry.usStackIndexA.data()[0];
   SelectStack visitStack(entry, uistackToUse);
   VisitInventoryStacks(visitStack);
-  RemoveItemData remdata(item->object, 1, 0, uistackToUse, 0, 0, 0);
+  RemoveItemData remdata(item->pObject, 1, 0, uistackToUse, 0, 0, 0);
   pPlayer_2->RemoveItem(remdata);
   UpdateOptimizedAutoBuildInv();
   methods->UpdateItemList(this, false);

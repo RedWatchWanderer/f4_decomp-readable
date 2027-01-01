@@ -286,7 +286,7 @@ template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {
 public:
   struct Page {
-    char buffer[sizeof(T) * PageSize];
+    char cBuffer[sizeof(T) * PageSize];
     Page *pNext;
   };
 
@@ -306,7 +306,7 @@ public:
     const_iterator &operator++() {
       ++pPos;
       if (reinterpret_cast<const char *>(pPos) >=
-          pPage->buffer + sizeof(pPage->buffer)) {
+          pPage->cBuffer + sizeof(pPage->cBuffer)) {
         pPage = pPage->pNext;
         if (pPage)
           pPos = reinterpret_cast<const T *>(pPage);
@@ -316,32 +316,32 @@ public:
   };
 
   BSTObjectArena()
-      : pHead(0), ppNext(&pHead), pTail(0), pFree(0), pEnd(0), pBegin(0),
-        uiSize(0) {}
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
+        Size(0) {}
   ~BSTObjectArena();
 
-  unsigned size() const { return uiSize; }
+  unsigned size() const { return Size; }
   const_iterator end() const {
-    const T *pPos = pEnd;
-    if (pTail &&
-        reinterpret_cast<const char *>(pEnd) >=
-            pTail->buffer + sizeof(pTail->buffer) &&
-        pTail->pNext)
-      pPos = reinterpret_cast<const T *>(pTail->pNext);
+    const T *pPos = pCurrAddPos;
+    if (pCurr &&
+        reinterpret_cast<const char *>(pCurrAddPos) >=
+            pCurr->cBuffer + sizeof(pCurr->cBuffer) &&
+        pCurr->pNext)
+      pPos = reinterpret_cast<const T *>(pCurr->pNext);
     return const_iterator(pPos, 0);
   }
   const_iterator begin() const {
-    return pBegin == pEnd ? end() : const_iterator(pHead ? pBegin : 0, pHead);
+    return pCurrHeadPos == pCurrAddPos ? end() : const_iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 
 private:
   Page *pHead;
-  Page **ppNext;
-  Page *pTail;
-  Page *pFree;
-  T *pEnd;
-  T *pBegin;
-  unsigned uiSize;
+  Page **ppTail;
+  Page *pCurr;
+  Page *pAvail;
+  T *pCurrAddPos;
+  T *pCurrHeadPos;
+  unsigned Size;
 };
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>
     FilenameArena;
@@ -353,10 +353,10 @@ public:
 };
 template <class T> class BSTSmartPointer {
 public:
-  T *pObject;
-  BSTSmartPointer() : pObject(0) {}
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    T *pOld = pObject;
+    T *pOld = pPtr;
     if (pOld && _InterlockedDecrement(&pOld->uiRefCount) == 0)
       delete pOld;
   }
@@ -380,11 +380,11 @@ public:
   void SaveString(const char *apString, unsigned aiUnusuedMetaDataArg);
   void SaveDataEndian(const void *apData, unsigned auiSize, unsigned, unsigned);
   template <class T> void Write(T aValue) {
-    unsigned uiEnd = uiBufferPosition + sizeof(T);
-    if (uiEnd > uiBufferSize)
+    unsigned uiEnd = iBufferPosition + sizeof(T);
+    if (uiEnd > iBufferSize)
       ExpandBuffer(uiEnd);
-    *reinterpret_cast<T *>(pBuffer + uiBufferPosition) = aValue;
-    uiBufferPosition = uiEnd;
+    *reinterpret_cast<T *>(pBuffer + iBufferPosition) = aValue;
+    iBufferPosition = uiEnd;
   }
   template <class T> void SaveData(const T *apData, unsigned auiSize) {
     if (auiSize == sizeof(T))
@@ -399,16 +399,16 @@ protected:
 public:
   void *pVtable;
   char *pBuffer;
-  unsigned uiBufferSize;
-  unsigned uiBufferPosition;
+  unsigned iBufferSize;
+  unsigned iBufferPosition;
 };
 
 struct SaveActiveIdles {
-  BSFixedString *pProjectName;
-  FilenameArena *pFilenames;
+  BSFixedString *projectName;
+  FilenameArena *dynamicFilenameA;
 };
 struct SaveActiveIdlesVisitor {
-  SaveActiveIdles *pFunctor;
+  SaveActiveIdles *rFunctor;
 };
 extern void BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb(BSAnimationGraphManager *,
                           SaveActiveIdlesVisitor &);
@@ -424,7 +424,7 @@ void SaveActiveDynamicIdlesForActor(const Actor &arActorC,
           spmanager)) {
     SaveActiveIdles saveActiveIdles = {&projectName, &dynamicFilenameA};
     SaveActiveIdlesVisitor myhkbVisitor = {&saveActiveIdles};
-    BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb(spmanager.pObject, myhkbVisitor);
+    BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb(spmanager.pPtr, myhkbVisitor);
   }
   apSaveGameBuffer->SaveString(projectName.QString(), 0);
   unsigned uinumIdle = dynamicFilenameA.size();
@@ -627,12 +627,12 @@ struct SaveSubgraphsFunctor
 {
     SaveSubgraphsFunctor(BGSSaveGameBuffer*& arpSaveGameBuffer, const TESRace* apRace) :
         ppSaveGameBuffer(&arpSaveGameBuffer),
-        pRace(apRace)
+        pvisualsRace(apRace)
     {
     }
 
     BGSSaveGameBuffer** ppSaveGameBuffer;   // name guessed
-    const TESRace* pRace;                   // name guessed
+    const TESRace* pvisualsRace;                   // name guessed
 };
 
 void BSTObjectArena_ForEach_lambda_338fdea3(BehaviorRootArena& arRootDataA, const SaveSubgraphsFunctor& arFunctor);
@@ -752,49 +752,49 @@ struct EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
 EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc* allocator, size_t size);
 void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArenaScrapAlloc* allocator);
 
-struct EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
+struct BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32 {
     BSTObjectArenaScrapAlloc allocator;
-    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* head;
-    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor** tail;
-    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* current;
-    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* freeBlocks;
-    SubGraphData* nextSlot;
-    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* first;
-    uint32_t count;
+    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* pHead;
+    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor** ppTail;
+    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* pCurr;
+    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* pAvail;
+    SubGraphData* pCurrAddPos;
+    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* pCurrHeadPos;
+    uint32_t Size;
 
-    EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor() : head(0), tail(&head), current(0), freeBlocks(0), nextSlot(0), first(0), count(0) {}
-    ~EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor();
+    BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
+    ~BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32();
 
     void Add(SubGraphData* entry)
     {
-        if (!current || nextSlot == current->entries + 32) {
-            EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* block = freeBlocks;
+        if (!pCurr || pCurrAddPos == pCurr->entries + 32) {
+            EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* block = pAvail;
             if (block)
-                freeBlocks = block->next;
+                pAvail = block->next;
             else
                 block = BSTObjectArenaScrapAlloc_Allocate(&allocator, sizeof(EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor));
             if (block) {
                 EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor** link = &block->next;
                 *link = 0;
-                *tail = block;
-                tail = link;
-                current = block;
+                *ppTail = block;
+                ppTail = link;
+                pCurr = block;
             } else {
                 block = 0;
-                current = 0;
+                pCurr = 0;
             }
-            first = first ? first : block;
-            nextSlot = block->entries;
+            pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : block;
+            pCurrAddPos = block->entries;
         }
-        ++count;
-        SubGraphData* placed = nextSlot++;
+        ++Size;
+        SubGraphData* placed = pCurrAddPos++;
         if (placed)
             SubGraphData_ctor_BGSAnimationSubGraphDataSingleton_2(placed, entry);
     }
 };
-void BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Clear(EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* list, bool freeBlocks);
+void BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32* list, bool freeBlocks);
 
-inline EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::~EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor()
+inline BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32::~BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32()
 {
     BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Clear(this, true);
     BSTObjectArenaScrapAllocBase_dtor(&allocator);
@@ -805,20 +805,20 @@ void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* out, uint
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* buffer, BSFixedString* out);
 void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_SetSize(SmallArray_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor<BSFixedString>* names, uint32_t count);
 int BSFixedString_QLength(BSFixedString* name);
-void ExtraDataList_SetSavedUnrecoverableSubgraphs(void* owner, EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* first, EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* second);
+void ExtraDataList_SetSavedUnrecoverableSubgraphs(void* owner, BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32* first, BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32* second);
 
-struct Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
+struct Actor {
     void LoadGame(BGSLoadGameBuffer* buffer);
 
     uint8_t unk000[0x100];
-    void* target;
+    void* spExtraList;
 };
 
-void Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::LoadGame(BGSLoadGameBuffer* buffer)
+void Actor::LoadGame(BGSLoadGameBuffer* buffer)
 {
     uint32_t numActiveButReleasedSubgraph = 0;
     BGSLoadGameBuffer_LoadDataEndian(buffer, &numActiveButReleasedSubgraph, 4, 4);
-    EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor activeButReleasedSubgraphA;
+    BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32 activeButReleasedSubgraphA;
     for (uint32_t i = 0; i < numActiveButReleasedSubgraph; ++i) {
         SubGraphData loadedData;
         BGSLoadGameBuffer_LoadStringA_BSFixedString(buffer, &loadedData.GraphName);
@@ -835,7 +835,7 @@ void Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::LoadGame(
             activeButReleasedSubgraphA.Add(&loadedData);
     }
     uint32_t numloadedButToBeReplacedSubgraph = 0;
-    EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor loadedButToBeReplacedBehaviorRootA;
+    BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32 loadedButToBeReplacedBehaviorRootA;
     if (buffer->GetVersion() >= 0x27) {
         BGSLoadGameBuffer_LoadDataEndian(buffer, &numloadedButToBeReplacedSubgraph, 4, 4);
         for (uint32_t i = 0; i < numloadedButToBeReplacedSubgraph; ++i) {
@@ -858,7 +858,7 @@ void Owner_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor::LoadGame(
         }
     }
     if (numActiveButReleasedSubgraph > 0 || numloadedButToBeReplacedSubgraph != 0)
-        ExtraDataList_SetSavedUnrecoverableSubgraphs(target, &activeButReleasedSubgraphA, &loadedButToBeReplacedBehaviorRootA);
+        ExtraDataList_SetSavedUnrecoverableSubgraphs(spExtraList, &activeButReleasedSubgraphA, &loadedButToBeReplacedBehaviorRootA);
 }
 }   // namespace ns_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor
 
@@ -870,7 +870,7 @@ namespace ns_BGSAnimationSystemUtils_ApplyUnrecoverableSubgraphsForLoadedActor {
 
 struct PoolAllocator_BSTObjectArenaScrapAllocBase_ctor {
     PoolAllocator_BSTObjectArenaScrapAllocBase_ctor() throw();
-    void* unk00;
+    void* pScrapHeap;
 };
 void BSTObjectArenaScrapAllocBase_dtor(PoolAllocator_BSTObjectArenaScrapAllocBase_ctor* allocator) throw();
 
@@ -878,15 +878,15 @@ struct EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor;
 
 struct EntryListBase_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
     PoolAllocator_BSTObjectArenaScrapAllocBase_ctor allocator;
-    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* head;
-    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor** tail;
-    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* current;
-    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* freeBlocks;
-    void* nextSlot;
-    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* first;
-    uint32_t count;
+    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* pHead;
+    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor** ppTail;
+    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* pCurr;
+    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* pAvail;
+    void* pCurrAddPos;
+    EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* pCurrHeadPos;
+    uint32_t Size;
 
-    EntryListBase_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor() : head(0), tail(&head), current(0), freeBlocks(0), nextSlot(0), first(0), count(0) {}
+    EntryListBase_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
 };
 
 void BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Clear(EntryListBase_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* list, bool freeBlocks) throw();
@@ -905,16 +905,16 @@ struct EntryList3_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena :
 };
 
 struct VisitState_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena {
-    EntryListBase_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* first;
-    void* target;
-    EntryListBase_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* third;
-    uint32_t unk18;
-    uint8_t unk1C;
-    uint8_t found;
+    EntryListBase_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* rDataToLoadA;
+    void* pProcess;
+    EntryListBase_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* rLoadedHandleA;
+    uint32_t ePriorityC;
+    uint8_t bFirst;
+    uint8_t bSuccess;
 };
 
 struct Visitor_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena {
-    VisitState_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena* state;
+    VisitState_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena* rFunctor;
 };
 
 class Entity_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena;
@@ -1077,30 +1077,30 @@ public:
     uint8_t unk008[0xF8];
     void* spExtraList;
     uint8_t unk108[0x1F8];
-    void* target;
+    void* pCurrentProcess;
 };
 
 void Actor::Update(Entity_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena* arAnimationGraphManagerC)
 {
     EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor savedActiveButReleasedSubgraphDataA;
     EntryList_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor savedLoadedButToBeReplacedSubgraphDataA;
-    if (target) {
+    if (pCurrentProcess) {
         if (ExtraDataList_GetSavedUnrecoverableSubgraphs(spExtraList, &savedActiveButReleasedSubgraphDataA, &savedLoadedButToBeReplacedSubgraphDataA)) {
-            AIProcess_ApplyLoadedButToBeReplacedRootData(target, this, arAnimationGraphManagerC, &savedLoadedButToBeReplacedSubgraphDataA);
+            AIProcess_ApplyLoadedButToBeReplacedRootData(pCurrentProcess, this, arAnimationGraphManagerC, &savedLoadedButToBeReplacedSubgraphDataA);
             EntryList3_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena savedActiveButReleasedSubgraphHandleA;
             bool found = false;
-            if (GetVisualsRace() && savedActiveButReleasedSubgraphDataA.count) {
+            if (GetVisualsRace() && savedActiveButReleasedSubgraphDataA.Size) {
                 VisitState_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena state;
-                state.first = &savedActiveButReleasedSubgraphDataA;
-                state.unk18 = 0;
-                state.target = target;
-                state.unk1C = 0;
-                state.found = 0;
-                state.third = &savedActiveButReleasedSubgraphHandleA;
+                state.rDataToLoadA = &savedActiveButReleasedSubgraphDataA;
+                state.ePriorityC = 0;
+                state.pProcess = pCurrentProcess;
+                state.bFirst = 0;
+                state.bSuccess = 0;
+                state.rLoadedHandleA = &savedActiveButReleasedSubgraphHandleA;
                 Visitor_BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena visitor;
-                visitor.state = &state;
+                visitor.rFunctor = &state;
                 BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(arAnimationGraphManagerC, &visitor);
-                if (state.found)
+                if (state.bSuccess)
                     found = true;
             }
             if (found)
@@ -1128,24 +1128,24 @@ public:
 template <class T, class Allocator, unsigned int BlockSize>
 class BSTObjectArena : public Allocator {
 public:
-    BSTObjectArena() : firstBlock(0), tailLink(&firstBlock), lastBlock(0), freeBlocks(0), write(0), read(0), size(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
 private:
     struct Block;
-    Block* firstBlock;
-    Block** tailLink;
-    Block* lastBlock;
-    Block* freeBlocks;
-    T* write;
-    T* read;
-    unsigned int size;
+    Block* pHead;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    unsigned int Size;
 };
 
 class BSAnimationGraphManager {
 public:
     void DecRefCount() {
-        if (_InterlockedDecrement(&refCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             vtable->destroy(this, 1);
     }
 
@@ -1154,7 +1154,7 @@ private:
         void (*destroy)(BSAnimationGraphManager*, unsigned int);
     };
     const VTable* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1257,7 +1257,7 @@ public:
         T* pHeap;
         char cLocal[16];
     };
-    unsigned int uiSize;  // 18
+    unsigned int iSize;  // 18
 };
 
 // src: PC_PDB_2019 (BSAnimationGraphManager, reduced: intrusive reference count at +8)
@@ -1279,15 +1279,15 @@ template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement(&pOld->iRefCount) == 0)
             delete pOld;
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // src: PC_PDB_2019 (IAnimationGraphManagerHolder, reduced)
@@ -1330,7 +1330,7 @@ namespace BGSAnimationSystemUtils
         const IO_TASK_PRIORITY& arePriorityC)
     {
         BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
-        bool bloaded = arSubGraphHandleAC.uiSize == 0;
+        bool bloaded = arSubGraphHandleAC.iSize == 0;
         if (!bloaded)
         {
             if (arActorC.GetAnimationGraphManagerImpl(spgraphManager))
@@ -1363,24 +1363,24 @@ struct IAnimationGraphManagerHolder
     virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager** out);
 };
 
-struct Arg
+struct BSTSmallArray_SubgraphHandle_2
 {
     char pad00[0x18];
-    uint32_t count;                 // 0x18
+    uint32_t iSize;                 // 0x18
 };
 
 struct Actor;
 
 struct Visitor
 {
-    Arg* arg;
-    Actor* owner;
-    bool flag;
+    BSTSmallArray_SubgraphHandle_2* rHandleContainer;
+    Actor* rActorC;
+    bool bShouldPerformRelinkC;
 };
 
 struct Callback
 {
-    Visitor* visitor;
+    Visitor* rFunctor;
 };
 
 void BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils(BSAnimationGraphManager* target, Callback* callback) throw();
@@ -1390,7 +1390,7 @@ struct Actor
     char pad00[0x48];
     IAnimationGraphManagerHolder provider;    // 0x48
 
-    void BGSAnimationSystemUtils_ReleaseSubGraph(Arg* arg, bool flag);
+    void BGSAnimationSystemUtils_ReleaseSubGraph(BSTSmallArray_SubgraphHandle_2* arg, bool flag);
 };
 
 struct TargetPtr
@@ -1406,14 +1406,14 @@ struct TargetPtr
     BSAnimationGraphManager* object;
 };
 
-void Actor::BGSAnimationSystemUtils_ReleaseSubGraph(Arg* arg, bool abShouldPerformRelinkC)
+void Actor::BGSAnimationSystemUtils_ReleaseSubGraph(BSTSmallArray_SubgraphHandle_2* arg, bool abShouldPerformRelinkC)
 {
     Callback myhkbVisitor;
     TargetPtr target;
-    if (arg->count != 0 && provider.GetAnimationGraphManagerImpl(&target.object))
+    if (arg->iSize != 0 && provider.GetAnimationGraphManagerImpl(&target.object))
     {
         Visitor myreleaser = { arg, this, abShouldPerformRelinkC };
-        myhkbVisitor.visitor = &myreleaser;
+        myhkbVisitor.rFunctor = &myreleaser;
         BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils(target.object, &myhkbVisitor);
     }
 }
@@ -1533,20 +1533,20 @@ public:
 template <class T, uint32_t N, class AllocPolicy>
 class BSStringT {
 public:
-    BSStringT(const char* apString) : pData(0), sLength(0), sMaxLength(0) {
+    BSStringT(const char* apString) : pString(0), sLen(0), sMaxLen(0) {
         Set(apString, 0);
     }
     ~BSStringT() {
-        pData = 0;
+        pString = 0;
     }
 
     bool Set(const char* apString, size_t aiLength);
-    const char* Get() const { return pData ? pData : ""; }
+    const char* Get() const { return pString ? pString : ""; }
 
-    T pBuffer[N];
-    T* pData;
-    uint16_t sLength;
-    uint16_t sMaxLength;
+    T pMemberString[N];
+    T* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -1591,14 +1591,14 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        if (pObject) {
-            RefCountPolicy::Release(pObject);
+        if (pPtr) {
+            RefCountPolicy::Release(pPtr);
         }
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class BSAnimationGraphManager {
@@ -1799,7 +1799,7 @@ public:
 class TESIdleForm {
 public:
     uint64_t headerPadding[11];
-    BSFixedString animFileName;
+    BSFixedString AnimFileName;
 };
 
 class BGSActionData {
@@ -1867,7 +1867,7 @@ bool BGSAnimationSystemUtils::RunActionOnActorGetFile(
     if (arActor.GetAnimationGraphManager(spmanager)) {
         arActionData.uiActionFlags = 1;
         if (arActionData.DoIt() && arActionData.sEvent.QLength()) {
-            BSFixedString animFilePath(arActionData.pTargetIdle ? arActionData.pTargetIdle->animFileName
+            BSFixedString animFilePath(arActionData.pTargetIdle ? arActionData.pTargetIdle->AnimFileName
                                                                 : BSFixedString::QEmptyString());
             BSStringT<char, 260, FixedLengthMemoryManagementPol> animOutPath(animFilePath.QString());
             const BGSKeyword* pKeyword1 =
@@ -1919,14 +1919,14 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount<T> >
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        if (pObject) {
-            RefCountPolicy::Release(pObject);
+        if (pPtr) {
+            RefCountPolicy::Release(pPtr);
         }
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class BSAnimationGraphManager {
@@ -1943,23 +1943,23 @@ public:
 class NiPoint3;
 struct BSAnimationUpdateData {
     BSAnimationUpdateData(float afDeltaTime)
-        : pUnk08(0),
-          pUnk10(0),
-          usUnk18(0xffff),
-          bUnk1A(false),
-          bUnk1B(false),
+        : pOptionalEyePosition(0),
+          pUpdateFunctor(0),
+          usMinUpdateBones(0xffff),
+          bForceUpdate(false),
+          bCanInterpolate(false),
           fDeltaTime(afDeltaTime),
-          bUnk1C(true),
-          bUnk1D(false) {}
+          bVisible(true),
+          bEnableFootIK(false) {}
 
     float fDeltaTime;
-    NiPoint3* pUnk08;
-    IPostAnimationChannelUpdateFunctor* pUnk10;
-    uint16_t usUnk18;
-    bool bUnk1A;
-    bool bUnk1B;
-    bool bUnk1C;
-    bool bUnk1D;
+    NiPoint3* pOptionalEyePosition;
+    IPostAnimationChannelUpdateFunctor* pUpdateFunctor;
+    uint16_t usMinUpdateBones;
+    bool bForceUpdate;
+    bool bCanInterpolate;
+    bool bVisible;
+    bool bEnableFootIK;
 };
 
 class IAnimationGraphManagerHolder {
@@ -1985,16 +1985,16 @@ public:
 class NiUpdateData {
 public:
     NiUpdateData(uint32_t auiFlags)
-        : uiTime(0), pUnk08(0), uiFlags(auiFlags), uiUnk14(0), uiUnk18(0) {}
+        : uiTime(0), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0) {}
 
     union {
         float fTime;
         uint32_t uiTime;
     };
-    NiCamera* pUnk08;
-    uint32_t uiFlags;
-    uint32_t uiUnk14;
-    uint32_t uiUnk18;
+    NiCamera* pCamera;
+    uint32_t Flags;
+    uint32_t RenderObjects;
+    uint32_t FadeNodeDepth;
 };
 
 class NiAVObject {
@@ -2002,14 +2002,14 @@ public:
     void UpdateSelected(NiUpdateData& arData);
 
     bool IsCulled() const {
-        return flags.bCulled;
+        return m_uFlags.bCulled;
     }
 
     uint64_t pad00[0x21];
     struct {
         uint64_t bLow : 39;
         uint64_t bCulled : 1;
-    } flags;
+    } m_uFlags;
 };
 
 class TESForm {
@@ -2207,11 +2207,11 @@ protected:
         Data aData);
 
 public:
-    TESObjectREFR* pRef;
-    TESObjectREFR* pTargetRef;
+    TESObjectREFR* spRef;
+    TESObjectREFR* spTargetRef;
     BGSAction* pAction;
     ACTIONPRIORITY ePriority;
-    Data data;
+    Data ActionData;
 };
 
 class TESIdleForm;
@@ -2340,16 +2340,16 @@ public:
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(0) {}
+    NiPointer() : pPtr(0) {}
     ~NiPointer() {
-        T* held = object;
+        T* held = pPtr;
         if (held && _InterlockedDecrement(&held->refCount) == 0) {
             delete held;
         }
     }
-    operator T*() const { return object; }
+    operator T*() const { return pPtr; }
 
-    T* object;
+    T* pPtr;
 };
 
 class IAnimationGraphManagerHolder {
@@ -2363,11 +2363,11 @@ public:
 
 // Records that the visited target matched.
 struct MatchFlag {
-    bool* matched;
+    bool* bshouldInitialize;
 };
 
 struct MatchVisitor {
-    MatchFlag* flag;
+    MatchFlag* rFunctor;
 };
 
 class Process;
@@ -2376,7 +2376,7 @@ struct Actor {
     uint8_t unk00[0x48];
     IAnimationGraphManagerHolder source;
     uint8_t unk50[0x2b0];
-    Process* process;
+    Process* pCurrentProcess;
 };
 
 bool Actor_ShouldBeRagdolled(Actor* actor);
@@ -2386,7 +2386,7 @@ void BGSAnimationSystemUtils_InitializeActorInstant(Actor* actor, bool flag);
 
 // When the actor is not excluded and its current target reports a match, flags the actor.
 void BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(Actor& actor) {
-    Process* pcurrentProcess = actor.process;
+    Process* pcurrentProcess = actor.pCurrentProcess;
     NiPointer<BSAnimationGraphManager> spmanager;
     if (!Actor_ShouldBeRagdolled(&actor) && pcurrentProcess && !AIProcess_GetQueuedModifyInitialAnimationPose(pcurrentProcess) && actor.source.GetAnimationGraphManagerImpl(spmanager)) {
         bool matched = false;
@@ -2468,12 +2468,12 @@ struct SubGraphData {
     }
 
     uint64_t Identifier_ulIdentifier;
-    BSTSmallArray<uint64_t, 1> array0;
-    BSTSmallArray<uint64_t, 1> array1;
-    BSTSmallArray<BSFixedString, 1> otherPaths;
+    BSTSmallArray<uint64_t, 1> ActorKeywordA;
+    BSTSmallArray<uint64_t, 1> TargetKeywordA;
+    BSTSmallArray<BSFixedString, 1> AnimationPathA;
     uint32_t eRole;
     uint32_t unk54;
-    BSFixedString name;
+    BSFixedString GraphName;
     uint64_t unk60;
     uint16_t OwnedRaceIndex;
     uint8_t bFirst;
@@ -2491,34 +2491,34 @@ public:
     void SaveData(const void* src, uint32_t len) {
         if (len == 1) {
             uint8_t val = *static_cast<const uint8_t*>(src);
-            uint32_t newSize = size + 1;
-            if (newSize > capacity) {
+            uint32_t newSize = iBufferPosition + 1;
+            if (newSize > iBufferSize) {
                 ExpandBuffer(newSize);
             }
-            data[size] = val;
-            size = newSize;
+            Buffer[iBufferPosition] = val;
+            iBufferPosition = newSize;
         } else if (len == 4) {
             uint32_t val = *reinterpret_cast<const uint32_t*>(src);
-            uint32_t newSize = size + 4;
-            if (newSize > capacity) {
+            uint32_t newSize = iBufferPosition + 4;
+            if (newSize > iBufferSize) {
                 ExpandBuffer(newSize);
             }
-            *reinterpret_cast<uint32_t*>(data + size) = val;
-            size = newSize;
+            *reinterpret_cast<uint32_t*>(Buffer + iBufferPosition) = val;
+            iBufferPosition = newSize;
         } else {
-            uint32_t newSize = size + len;
-            if (newSize > capacity) {
+            uint32_t newSize = iBufferPosition + len;
+            if (newSize > iBufferSize) {
                 ExpandBuffer(newSize);
             }
-            memcpy_s(data + size, capacity - size, src, len);
-            size = newSize;
+            memcpy_s(Buffer + iBufferPosition, iBufferSize - iBufferPosition, src, len);
+            iBufferPosition = newSize;
         }
     }
 
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 class BGSAnimationSubGraphDataSingleton {
@@ -2528,17 +2528,17 @@ public:
 
 extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 
-struct AnimationRootSource {
+struct TESRace {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t formID;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 };
 
-struct AnimationRootData {
-    uint64_t unk00;
-    uint64_t unk08;
-    SubgraphIdentifier identifier;
+struct BGSBehaviorRootData {
+    uint64_t IdleManagerRootToUse;
+    uint64_t BehaviorRootFilename;
+    SubgraphIdentifier Identifier;
 };
 
 enum ForEachResult {
@@ -2547,29 +2547,29 @@ enum ForEachResult {
 };
 
 struct LocalLambda {
-    BGSSaveGameBuffer** buffer;
-    AnimationRootSource* source;
+    BGSSaveGameBuffer** apSaveGameBuffer;
+    TESRace* pvisualsRace;
 
-    ForEachResult operator()(const AnimationRootData* arRootData) const;
+    ForEachResult operator()(const BGSBehaviorRootData* arRootData) const;
 };
 
 // src: PC_PDB_2019 0x140f937c0 (the save lambda without the role; sibling 0x140f939d0 also saves it)
-ForEachResult LocalLambda::operator()(const AnimationRootData* arRootData) const {
+ForEachResult LocalLambda::operator()(const BGSBehaviorRootData* arRootData) const {
     SubGraphData dataToSave;
-    BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->RetrieveSubGraphData(source->formID, arRootData->identifier, dataToSave);
+    BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->RetrieveSubGraphData(pvisualsRace->iFormID, arRootData->Identifier, dataToSave);
 
-    (*buffer)->SaveString(dataToSave.name.QString(), 0);
+    (*apSaveGameBuffer)->SaveString(dataToSave.GraphName.QString(), 0);
 
-    uint32_t numAnimationPaths = dataToSave.otherPaths.size;
-    (*buffer)->SaveData(&numAnimationPaths, sizeof(numAnimationPaths));
+    uint32_t numAnimationPaths = dataToSave.AnimationPathA.size;
+    (*apSaveGameBuffer)->SaveData(&numAnimationPaths, sizeof(numAnimationPaths));
 
-    BSTSmallArray<BSFixedString, 1>::iterator it = dataToSave.otherPaths.begin();
-    BSTSmallArray<BSFixedString, 1>::iterator end = dataToSave.otherPaths.end();
+    BSTSmallArray<BSFixedString, 1>::iterator it = dataToSave.AnimationPathA.begin();
+    BSTSmallArray<BSFixedString, 1>::iterator end = dataToSave.AnimationPathA.end();
     for (; it != end; ++it) {
-        (*buffer)->SaveString(it->QString(), 0);
+        (*apSaveGameBuffer)->SaveString(it->QString(), 0);
     }
 
-    (*buffer)->SaveData(&dataToSave.bFirst, sizeof(dataToSave.bFirst));
+    (*apSaveGameBuffer)->SaveData(&dataToSave.bFirst, sizeof(dataToSave.bFirst));
 
     return kContinue;
 }
@@ -2655,12 +2655,12 @@ struct SubGraphData {
     }
 
     uint64_t Identifier_ulIdentifier;
-    BSTSmallArray<uint64_t, 1> array0;
-    BSTSmallArray<uint64_t, 1> array1;
-    BSTSmallArray<BSFixedString, 1> otherPaths;
+    BSTSmallArray<uint64_t, 1> ActorKeywordA;
+    BSTSmallArray<uint64_t, 1> TargetKeywordA;
+    BSTSmallArray<BSFixedString, 1> AnimationPathA;
     uint32_t eRole;
     uint32_t unk54;
-    BSFixedString name;
+    BSFixedString GraphName;
     uint64_t unk60;
     uint16_t OwnedRaceIndex;
     uint8_t bFirst;
@@ -2678,34 +2678,34 @@ public:
     void SaveData(const void* src, uint32_t len) {
         if (len == 1) {
             uint8_t val = *static_cast<const uint8_t*>(src);
-            uint32_t newSize = size + 1;
-            if (newSize > capacity) {
+            uint32_t newSize = iBufferPosition + 1;
+            if (newSize > iBufferSize) {
                 ExpandBuffer(newSize);
             }
-            data[size] = val;
-            size = newSize;
+            Buffer[iBufferPosition] = val;
+            iBufferPosition = newSize;
         } else if (len == 4) {
             uint32_t val = *reinterpret_cast<const uint32_t*>(src);
-            uint32_t newSize = size + 4;
-            if (newSize > capacity) {
+            uint32_t newSize = iBufferPosition + 4;
+            if (newSize > iBufferSize) {
                 ExpandBuffer(newSize);
             }
-            *reinterpret_cast<uint32_t*>(data + size) = val;
-            size = newSize;
+            *reinterpret_cast<uint32_t*>(Buffer + iBufferPosition) = val;
+            iBufferPosition = newSize;
         } else {
-            uint32_t newSize = size + len;
-            if (newSize > capacity) {
+            uint32_t newSize = iBufferPosition + len;
+            if (newSize > iBufferSize) {
                 ExpandBuffer(newSize);
             }
-            memcpy_s(data + size, capacity - size, src, len);
-            size = newSize;
+            memcpy_s(Buffer + iBufferPosition, iBufferSize - iBufferPosition, src, len);
+            iBufferPosition = newSize;
         }
     }
 
     uint64_t unk00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 class BGSAnimationSubGraphDataSingleton {
@@ -2715,11 +2715,11 @@ public:
 
 extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 
-struct AnimationRootSource {
+struct TESRace {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t formID;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 };
 
 struct AnimationRootData {
@@ -2734,8 +2734,8 @@ enum ForEachResult {
 };
 
 struct lambda_d31be99fbe2e481d5d3d6764fbbcd177 {
-    BGSSaveGameBuffer** buffer;
-    AnimationRootSource* source;
+    BGSSaveGameBuffer** apSaveGameBuffer;
+    TESRace* pvisualsRace;
 
     ForEachResult operator()(const AnimationRootData* arRootData) const;
 };
@@ -2743,22 +2743,22 @@ struct lambda_d31be99fbe2e481d5d3d6764fbbcd177 {
 // src: PC_PDB_2019 0x140f939d0
 ForEachResult lambda_d31be99fbe2e481d5d3d6764fbbcd177::operator()(const AnimationRootData* arRootData) const {
     SubGraphData dataToSave;
-    BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->RetrieveSubGraphData(source->formID, arRootData->identifier, dataToSave);
+    BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton->RetrieveSubGraphData(pvisualsRace->iFormID, arRootData->identifier, dataToSave);
 
     uint32_t role = dataToSave.eRole;
-    (*buffer)->SaveData(&role, sizeof(role));
-    (*buffer)->SaveString(dataToSave.name.QString(), 0);
+    (*apSaveGameBuffer)->SaveData(&role, sizeof(role));
+    (*apSaveGameBuffer)->SaveString(dataToSave.GraphName.QString(), 0);
 
-    uint32_t numAnimationPaths = dataToSave.otherPaths.size;
-    (*buffer)->SaveData(&numAnimationPaths, sizeof(numAnimationPaths));
+    uint32_t numAnimationPaths = dataToSave.AnimationPathA.size;
+    (*apSaveGameBuffer)->SaveData(&numAnimationPaths, sizeof(numAnimationPaths));
 
-    BSTSmallArray<BSFixedString, 1>::iterator it = dataToSave.otherPaths.begin();
-    BSTSmallArray<BSFixedString, 1>::iterator end = dataToSave.otherPaths.end();
+    BSTSmallArray<BSFixedString, 1>::iterator it = dataToSave.AnimationPathA.begin();
+    BSTSmallArray<BSFixedString, 1>::iterator end = dataToSave.AnimationPathA.end();
     for (; it != end; ++it) {
-        (*buffer)->SaveString(it->QString(), 0);
+        (*apSaveGameBuffer)->SaveString(it->QString(), 0);
     }
 
-    (*buffer)->SaveData(&dataToSave.bFirst, sizeof(dataToSave.bFirst));
+    (*apSaveGameBuffer)->SaveData(&dataToSave.bFirst, sizeof(dataToSave.bFirst));
 
     return kContinue;
 }
@@ -3138,9 +3138,9 @@ struct SaveRootDataFunctor {
   }
 };
 
-struct BehaviorRootArena {
+struct BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32 {
   struct Page {
-    char buffer[sizeof(BGSBehaviorRootData) * 32];
+    char cBuffer[sizeof(BGSBehaviorRootData) * 32];
     Page *pNext;
   };
 
@@ -3156,11 +3156,11 @@ struct BehaviorRootArena {
 
 // BSTObjectArena<BGSBehaviorRootData,BSTObjectArenaScrapAlloc,32>::ForEach<lambda_338fdea3...>, as a plain function.
 // src: PC_PDB_2019 0x140f95530
-BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_338fdea3(const BehaviorRootArena *self, const SaveRootDataFunctor &aFunctor) {
-  BehaviorRootArena::Page *pPage = self->pHead;
+BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_338fdea3(const BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32 *self, const SaveRootDataFunctor &aFunctor) {
+  BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32::Page *pPage = self->pHead;
   unsigned int uiRemaining = self->Size;
   char *pPos = self->pCurrHeadPos;
-  char *pPageEnd = pPage->buffer + sizeof(pPage->buffer);
+  char *pPageEnd = pPage->cBuffer + sizeof(pPage->cBuffer);
   while (uiRemaining) {
     --uiRemaining;
     if (aFunctor(*reinterpret_cast<BGSBehaviorRootData *>(pPos)) == BSContainer::kStop)
@@ -3169,8 +3169,8 @@ BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_338fdea3(const Behavior
     if (pPos >= pPageEnd) {
       pPage = pPage->pNext;
       if (pPage) {
-        pPos = pPage->buffer;
-        pPageEnd = pPage->buffer + sizeof(pPage->buffer);
+        pPos = pPage->cBuffer;
+        pPageEnd = pPage->cBuffer + sizeof(pPage->cBuffer);
       }
     }
   }
@@ -3303,9 +3303,9 @@ struct SaveRootDataFunctor {
   }
 };
 
-struct BehaviorRootArena {
+struct BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32 {
   struct Page {
-    char buffer[sizeof(BGSBehaviorRootData) * 32];
+    char cBuffer[sizeof(BGSBehaviorRootData) * 32];
     Page *pNext;
   };
 
@@ -3321,11 +3321,11 @@ struct BehaviorRootArena {
 
 // BSTObjectArena<BGSBehaviorRootData,BSTObjectArenaScrapAlloc,32>::ForEach<lambda_d31be99f...>, as a plain function.
 // src: PC_PDB_2019 0x140f958b0
-BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_d31be99f(const BehaviorRootArena *self, const SaveRootDataFunctor &aFunctor) {
-  BehaviorRootArena::Page *pPage = self->pHead;
+BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_d31be99f(const BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32 *self, const SaveRootDataFunctor &aFunctor) {
+  BSTObjectArena_BGSBehaviorRootData_BSTObjectArenaScrapAlloc_32::Page *pPage = self->pHead;
   unsigned int uiRemaining = self->Size;
   char *pPos = self->pCurrHeadPos;
-  char *pPageEnd = pPage->buffer + sizeof(pPage->buffer);
+  char *pPageEnd = pPage->cBuffer + sizeof(pPage->cBuffer);
   while (uiRemaining) {
     --uiRemaining;
     if (aFunctor(*reinterpret_cast<BGSBehaviorRootData *>(pPos)) == BSContainer::kStop)
@@ -3334,8 +3334,8 @@ BSContainer::ForEachResult BSTObjectArena_ForEach_lambda_d31be99f(const Behavior
     if (pPos >= pPageEnd) {
       pPage = pPage->pNext;
       if (pPage) {
-        pPos = pPage->buffer;
-        pPageEnd = pPage->buffer + sizeof(pPage->buffer);
+        pPos = pPage->cBuffer;
+        pPageEnd = pPage->cBuffer + sizeof(pPage->cBuffer);
       }
     }
   }
@@ -3382,7 +3382,7 @@ struct BSAnimationGraphManager {
     uint64_t unkB0;
     uint64_t VariableCache_rLock;
     uint64_t VariableCache_spGraphToCacheFor;
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
     uint64_t slDependentManagerLock;
     uint32_t uiActiveGraph;
 };
@@ -3415,7 +3415,7 @@ struct Locker {
 void BSAnimationGraphManager_VisitActiveGraph_lambda_27d4e7fb(BSAnimationGraphManager* self, void* arFunctorC)
 {
     ContextScope context(0x73);
-    Locker locker(&self->lock);
+    Locker locker(&self->slUpdateLock);
     uint32_t index = self->uiActiveGraph;
     if (index < self->spGraphA_iSize) {
         uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
@@ -3468,14 +3468,14 @@ public:
 template <class T, uint32_t N>
 class BSTSmallArray {
 public:
-    uint32_t size() const { return uiSize; }
+    uint32_t size() const { return iSize; }
     const T* data() const { return (uiCapacity & 0x80000000) ? reinterpret_cast<const T*>(&pHeap) : pHeap; }
     const T& operator[](uint32_t auiIndex) const { return data()[auiIndex]; }
 
     uint32_t uiCapacity;  // +0x00
     uint32_t uiPad04;
     T* pHeap;             // +0x08, or the first inline element
-    uint32_t uiSize;      // +0x10
+    uint32_t iSize;      // +0x10
 };
 
 class BSAnimationGraphEvent;
@@ -3504,7 +3504,7 @@ public:
 // The closure of the lambda in the caller: captures the result by reference. Its call sets the result to
 // whether the character is in its reference pose.
 struct Unknown_Lambda {
-    bool* pbResult;
+    bool* bshouldInitialize;
 };
 
 namespace AnimationSystemUtils {
@@ -3512,7 +3512,7 @@ namespace AnimationSystemUtils {
 template <class F>
 class VisithkbGraphFunctor {
 public:
-    F* pFunctor;
+    F* rFunctor;
 };
 }
 
@@ -3527,8 +3527,8 @@ void BSAnimationGraphManager::VisitActiveGraph<AnimationSystemUtils::VisithkbGra
         if (rspGraph) {
             if (*BShkbAnimationGraph_GetGraphTypeImpl(rspGraph) == BShkbAnimationGraph_GraphTypeName) {
                 hkbCharacter& rCharacter = rspGraph->GetCharacter();
-                Unknown_Lambda* pFunctor = arFunctorC.pFunctor;
-                *pFunctor->pbResult = BSBehaviorGraphSwapUtils::IsCharacterInReferencePoseState(rCharacter);
+                Unknown_Lambda* pFunctor = arFunctorC.rFunctor;
+                *pFunctor->bshouldInitialize = BSBehaviorGraphSwapUtils::IsCharacterInReferencePoseState(rCharacter);
             }
         }
     }
@@ -3563,15 +3563,15 @@ template <class Key, class Value, class Table>
 class BSTHashMap
 {
 public:
-    BSTHashMap() : uiCapacity(0), uiFree(0), uiLastFree(0), pSentinel(&BSTScatterTableKernel_deadbeef_BSResponse), pEntries(0) {}
+    BSTHashMap() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_BSResponse), pTable(0) {}
 
     char pad00[0x0c];
-    unsigned int uiCapacity;   // 0c
+    unsigned int uiSize;   // 0c
     unsigned int uiFree;       // 10
     unsigned int uiLastFree;   // 14
-    const void* pSentinel;     // 18
+    const void* pTerminator;     // 18
     char pad20[0x28 - 0x20];
-    void* pEntries;            // 28
+    void* pTable;            // 28
 };
 
 // src: PC_PDB_2019 (ResponseDefinitionMissPolicy<T, Key>)

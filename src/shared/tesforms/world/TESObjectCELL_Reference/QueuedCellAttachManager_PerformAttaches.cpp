@@ -263,7 +263,7 @@ class QueuedNodeAttaches
 public:
     void PerformAttaches() const;
 
-    NiPointer<NiRefObject> unknown000;                          // 0x00
+    NiPointer<NiRefObject> spParentNode;                          // 0x00
     void (*pAttachFunc)(TESObjectREFR&, NiNode*, bool); // 0x08
     BSTObjectArena<QueuedAttachData, BSTObjectArenaHeapAlloc, 128> ChildrenToAttach; // 0x10
 };

@@ -85,7 +85,7 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 
 struct BSFixedString
 {
-    void* data;
+    void* pData;
 };
 
 // member names
@@ -129,37 +129,37 @@ public:
     bool value;                  // +0x18
 };
 
-struct MemberEntry
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr
 {
-    void*            key;
-    PipboyBoolValue* value;
-    MemberEntry*     next;
+    void*            Key;
+    PipboyBoolValue* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr*     pNext;
 };
 
-struct MemberMap
+struct BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable
 {
     uint64_t     unk00;
     uint32_t     unk08;
-    uint32_t     capacity;       // +0x0c
-    uint32_t     freeCount;
-    uint32_t     freeIndex;
-    MemberEntry* sentinel;       // +0x18
+    uint32_t     uiSize;       // +0x0c
+    uint32_t     uiFree;
+    uint32_t     uiLastFree;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;       // +0x18
     uint64_t     unk20;
-    MemberEntry* entries;        // +0x28
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;        // +0x28
 
-    MemberEntry* FindEntry(uint32_t hash, void* key)
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* FindEntry(uint32_t hash, void* key)
     {
-        MemberEntry* found = 0;
-        if (entries) {
-            MemberEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* found = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) {
+                    if (e->Key == key) {
                         found = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return found;
@@ -169,10 +169,10 @@ struct MemberMap
     {
         PipboyBoolValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
-        MemberEntry* e = FindEntry(hash, key.data);
+        BSCRC32_GenerateCRC_uint64(&hash, key.pData, 0);
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = FindEntry(hash, key.pData);
         if (e)
-            result = e->value;
+            result = e->Value;
         return result;
     }
 };
@@ -183,7 +183,7 @@ public:
     uint64_t  unk00;
     uint64_t  unk08;
     uint64_t  pParentValue;
-    MemberMap members;           // +0x18
+    BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable members;           // +0x18
 };
 
 class PipboyArray;
@@ -396,7 +396,7 @@ public:
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t mLock;
     uint64_t unk068;
     uint64_t unk070;
     uint64_t unk078;
@@ -612,7 +612,7 @@ public:
     void UpdatePipboyNotEquipped();
     void Populate(bool full);
 
-    PipboyObject* object;        // +0xd0
+    PipboyObject* rStatusObject;        // +0xd0
 };
 
 void PipboyStatusData::Populate(bool abNewGame)
@@ -625,22 +625,22 @@ void PipboyStatusData::Populate(bool abNewGame)
     VATSEvents_RegisterForModeChange(this);
     BSInputEnableManager_RegisterForUserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, this);
 
-    object->members.Find(PipboyStatusData_IsDataUnavailableKeySC)->Set(false);
+    rStatusObject->members.Find(PipboyStatusData_IsDataUnavailableKeySC)->Set(false);
     PlayerCharacter* player = pPlayer_2;
-    object->members.Find(PipboyStatusData_IsPlayerDeadKeySC)->Set(player->IsDead(0));
+    rStatusObject->members.Find(PipboyStatusData_IsPlayerDeadKeySC)->Set(player->IsDead(0));
     bool flag = (pPlayer_2->flags440 >> 3) & 1;
-    object->members.Find(PipboyStatusData_IsPlayerInDialogueKeySC)->Set(flag);
-    PipboyBoolValue* v = object->members.Find(PipboyStatusData_IsInAnimationKeySC);
+    rStatusObject->members.Find(PipboyStatusData_IsPlayerInDialogueKeySC)->Set(flag);
+    PipboyBoolValue* v = rStatusObject->members.Find(PipboyStatusData_IsInAnimationKeySC);
     v->Set(IsInAnimation());
-    object->members.Find(PipboyStatusData_IsInVatsKeySC)->Set(false);
-    object->members.Find(PipboyStatusData_IsLoadingKeySC)->Set(false);
+    rStatusObject->members.Find(PipboyStatusData_IsInVatsKeySC)->Set(false);
+    rStatusObject->members.Find(PipboyStatusData_IsLoadingKeySC)->Set(false);
     bool workshop = BSTSingletonSDMBase_pinstanceS_PlayerCamera && PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
-    object->members.Find(PipboyStatusData_IsInAutoVanityKeySC)->Set(workshop);
-    object->members.Find(PipboyStatusData_IsPlayerMovementLockedSC)->Set(false);
-    object->members.Find(PipboyStatusData_IsPlayerPipboyLockedSC)->Set(false);
+    rStatusObject->members.Find(PipboyStatusData_IsInAutoVanityKeySC)->Set(workshop);
+    rStatusObject->members.Find(PipboyStatusData_IsPlayerMovementLockedSC)->Set(false);
+    rStatusObject->members.Find(PipboyStatusData_IsPlayerPipboyLockedSC)->Set(false);
 
-    if (!object->members.Find(PipboyStatusData_MinigameFormIdArrayKeySC)) {
-        PipboyObject* parent = object;
+    if (!rStatusObject->members.Find(PipboyStatusData_MinigameFormIdArrayKeySC)) {
+        PipboyObject* parent = rStatusObject;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
@@ -669,7 +669,7 @@ void PipboyStatusData::Populate(bool abNewGame)
     UpdateMenuOpened();
     UpdateInVatsPlayback();
     if (abNewGame)
-        object->members.Find(PipboyStatusData_IsPipboyNotEquippedKeySC)->Set(true);
+        rStatusObject->members.Find(PipboyStatusData_IsPipboyNotEquippedKeySC)->Set(true);
     else
         UpdatePipboyNotEquipped();
 }
@@ -955,11 +955,11 @@ public:
 class PipboyStatusData
 {
 public:
-    uint64_t m_unk00, m_unk08, m_unk10, m_unk18;
-    uint64_t m_unk20, m_unk28, m_unk30, m_unk38;
-    uint64_t m_unk40, m_unk48, m_unk50, m_unk58;
-    uint64_t m_unk60, m_unk68, m_unk70, m_unk78;
-    uint64_t m_unk80, m_unk88, m_unk90, m_unk98;
+    uint64_t m_unk00, mLock, pSinksA_pBuffer, m_unk18;
+    uint64_t m_unk20, pPendingRegistersA_pBuffer, m_unk30, m_unk38;
+    uint64_t pPendingUnregistersA_pBuffer, m_unk48, m_unk50, m_unk58;
+    uint64_t PipboyDataMutex_CriticalSection_DebugInfo, m_unk68, PipboyDataMutex_CriticalSection_OwningThread, PipboyDataMutex_CriticalSection_LockSemaphore;
+    uint64_t PipboyDataMutex_CriticalSection_SpinCount, rThrottleManager, rRootValue, m_unk98;
     uint64_t m_unkA0, m_unkA8, m_unkB0, m_unkB8;
     uint64_t m_unkC0, m_unkC8;
     PipboyObject& rStatusObject;
@@ -980,11 +980,11 @@ bool PipboyStatusData::IsDataAvailable() const
 namespace ns_PipboyStatusData_IsReadOnly {
 class BSFixedString {
 public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    uint64_t HashKey() const { return reinterpret_cast<uint64_t>(data); }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    uint64_t HashKey() const { return reinterpret_cast<uint64_t>(pData); }
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 namespace BSCRC32 {
@@ -1055,10 +1055,10 @@ public:
     template <class T>
     PipboyPrimitiveValue<T>* GetPrimitiveMember(const BSFixedString& key);
 
-    bool GetMember(const BSFixedString& key, PipboyValue*& value) const { return members.GetAt(key, value); }
+    bool GetMember(const BSFixedString& key, PipboyValue*& value) const { return MemberMap.GetAt(key, value); }
 
 private:
-    BSTHashMap<BSFixedString, PipboyValue*> members;
+    BSTHashMap<BSFixedString, PipboyValue*> MemberMap;
 };
 
 extern "C" const BSFixedString PipboyStatusData_IsDataUnavailableKeySC; // IsDataUnavailable
@@ -1078,24 +1078,24 @@ public:
 
 private:
     unsigned char statusState[0xd0];
-    PipboyObject* status;
+    PipboyObject* rStatusObject;
 };
 
 // src: PC_PDB_2019 0x140c45530
 bool PipboyStatusData::IsReadOnly() const
 {
     PipboyValue* flag = nullptr;
-    status->GetMember(PipboyStatusData_IsDataUnavailableKeySC, flag);
+    rStatusObject->GetMember(PipboyStatusData_IsDataUnavailableKeySC, flag);
     return static_cast<const PipboyPrimitiveValue<bool>*>(flag)->GetValue() ||
-           status->GetPrimitiveMember<bool>(PipboyStatusData_IsPlayerDeadKeySC)->GetValue() ||
-           status->GetPrimitiveMember<bool>(PipboyStatusData_IsMenuOpenKeySC)->GetValue() ||
-           status->GetPrimitiveMember<bool>(PipboyStatusData_IsPipboyNotEquippedKeySC)->GetValue() ||
-           status->GetPrimitiveMember<bool>(PipboyStatusData_IsInAnimationKeySC)->GetValue() ||
-           status->GetPrimitiveMember<bool>(PipboyStatusData_IsInVatsKeySC)->GetValue() ||
-           status->GetPrimitiveMember<bool>(PipboyStatusData_IsInVatsPlaybackKeySC)->GetValue() ||
-           status->GetPrimitiveMember<bool>(PipboyStatusData_IsInAutoVanityKeySC)->GetValue() ||
-           status->GetPrimitiveMember<bool>(PipboyStatusData_IsPlayerPipboyLockedSC)->GetValue() ||
-           status->GetPrimitiveMember<bool>(PipboyStatusData_IsPlayerMovementLockedSC)->GetValue();
+           rStatusObject->GetPrimitiveMember<bool>(PipboyStatusData_IsPlayerDeadKeySC)->GetValue() ||
+           rStatusObject->GetPrimitiveMember<bool>(PipboyStatusData_IsMenuOpenKeySC)->GetValue() ||
+           rStatusObject->GetPrimitiveMember<bool>(PipboyStatusData_IsPipboyNotEquippedKeySC)->GetValue() ||
+           rStatusObject->GetPrimitiveMember<bool>(PipboyStatusData_IsInAnimationKeySC)->GetValue() ||
+           rStatusObject->GetPrimitiveMember<bool>(PipboyStatusData_IsInVatsKeySC)->GetValue() ||
+           rStatusObject->GetPrimitiveMember<bool>(PipboyStatusData_IsInVatsPlaybackKeySC)->GetValue() ||
+           rStatusObject->GetPrimitiveMember<bool>(PipboyStatusData_IsInAutoVanityKeySC)->GetValue() ||
+           rStatusObject->GetPrimitiveMember<bool>(PipboyStatusData_IsPlayerPipboyLockedSC)->GetValue() ||
+           rStatusObject->GetPrimitiveMember<bool>(PipboyStatusData_IsPlayerMovementLockedSC)->GetValue();
 }
 }   // namespace ns_PipboyStatusData_IsReadOnly
 
@@ -1160,56 +1160,56 @@ public:
 };
 
 // One slot of a member map: the name, the value and the next slot of the chain.
-struct Unknown_Entry {
-    const char* key;
-    PipboyValue* value;
-    Unknown_Entry* next;
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr {
+    const char* Key;
+    PipboyValue* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext;
 };
 
 // A position in the map, or nowhere.
 struct Unknown_Iterator {
-    explicit Unknown_Iterator(Unknown_Entry* entry) : entry(entry) {}
+    explicit Unknown_Iterator(BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry) : entry(entry) {}
 
-    Unknown_Entry* entry;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry;
 };
 
 // A BSTHashMap<BSFixedString, PipboyValue*>.  src: PC_PDB_2019 (PipboyObject::MemberMap), modding community (BSTScatterTable layout)
-struct Unknown_MemberMap {
-    Unknown_Entry* GetBucket(uint32_t hash) { return &entries[hash & (capacity - 1)]; }
+struct BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable {
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* GetBucket(uint32_t hash) { return &pTable[hash & (uiSize - 1)]; }
 
     bool GetAt(const BSFixedString& key, PipboyValue*& value)
     {
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pString), 0);
-        Unknown_Entry* found = nullptr;
-        if (entries) {
-            Unknown_Entry* entry = GetBucket(hash);
-            if (entry && entry->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* found = nullptr;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = GetBucket(hash);
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key.pString) {
+                    if (entry->Key == key.pString) {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         Unknown_Iterator it(found);
         bool result = it.entry != nullptr;
         if (result) {
-            value = it.entry->value;
+            value = it.entry->Value;
         }
         return result;
     }
 
     void* unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t good;
-    Unknown_Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     void* unk20;
-    Unknown_Entry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 };
 
 // src: PC_PDB_2019 PipboyObject
@@ -1224,7 +1224,7 @@ public:
         return static_cast<PipboyPrimitiveValue<T>*>(value);
     }
 
-    Unknown_MemberMap MemberMap;
+    BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable MemberMap;
 };
 
 class PipboyArray;
@@ -1351,56 +1351,56 @@ public:
 };
 
 // One slot of a member map: the name, the value and the next slot of the chain.
-struct Unknown_Entry {
-    const char* key;
-    PipboyValue* value;
-    Unknown_Entry* next;
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr {
+    const char* Key;
+    PipboyValue* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext;
 };
 
 // A position in the map, or nowhere.
 struct Unknown_Iterator {
-    explicit Unknown_Iterator(Unknown_Entry* entry) : entry(entry) {}
+    explicit Unknown_Iterator(BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry) : entry(entry) {}
 
-    Unknown_Entry* entry;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry;
 };
 
 // A BSTHashMap<BSFixedString, PipboyValue*>.  src: PC_PDB_2019 (PipboyObject::MemberMap), modding community (BSTScatterTable layout)
-struct Unknown_MemberMap {
-    Unknown_Entry* GetBucket(uint32_t hash) { return &entries[hash & (capacity - 1)]; }
+struct BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable {
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* GetBucket(uint32_t hash) { return &pTable[hash & (uiSize - 1)]; }
 
     bool GetAt(const BSFixedString& key, PipboyValue*& value)
     {
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pString), 0);
-        Unknown_Entry* found = nullptr;
-        if (entries) {
-            Unknown_Entry* entry = GetBucket(hash);
-            if (entry && entry->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* found = nullptr;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = GetBucket(hash);
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key.pString) {
+                    if (entry->Key == key.pString) {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         Unknown_Iterator it(found);
         bool result = it.entry != nullptr;
         if (result) {
-            value = it.entry->value;
+            value = it.entry->Value;
         }
         return result;
     }
 
     void* unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t good;
-    Unknown_Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     void* unk20;
-    Unknown_Entry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 };
 
 // src: PC_PDB_2019 PipboyObject
@@ -1415,7 +1415,7 @@ public:
         return static_cast<PipboyPrimitiveValue<T>*>(value);
     }
 
-    Unknown_MemberMap MemberMap;
+    BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable MemberMap;
 };
 
 class PipboyArray;
@@ -1745,56 +1745,56 @@ public:
 };
 
 // One slot of a member map: the name, the value and the next slot of the chain.
-struct Unknown_Entry {
-    const char* key;
-    PipboyValue* value;
-    Unknown_Entry* next;
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr {
+    const char* Key;
+    PipboyValue* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext;
 };
 
 // A position in the map, or nowhere.
 struct Unknown_Iterator {
-    explicit Unknown_Iterator(Unknown_Entry* entry) : entry(entry) {}
+    explicit Unknown_Iterator(BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry) : entry(entry) {}
 
-    Unknown_Entry* entry;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry;
 };
 
 // A BSTHashMap<BSFixedString, PipboyValue*>.  src: PC_PDB_2019 (PipboyObject::MemberMap), modding community (BSTScatterTable layout)
-struct Unknown_MemberMap {
-    Unknown_Entry* GetBucket(uint32_t hash) { return &entries[hash & (capacity - 1)]; }
+struct BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable {
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* GetBucket(uint32_t hash) { return &pTable[hash & (uiSize - 1)]; }
 
     bool GetAt(const BSFixedString& key, PipboyValue*& value)
     {
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pString), 0);
-        Unknown_Entry* found = nullptr;
-        if (entries) {
-            Unknown_Entry* entry = GetBucket(hash);
-            if (entry && entry->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* found = nullptr;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = GetBucket(hash);
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key.pString) {
+                    if (entry->Key == key.pString) {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         Unknown_Iterator it(found);
         bool result = it.entry != nullptr;
         if (result) {
-            value = it.entry->value;
+            value = it.entry->Value;
         }
         return result;
     }
 
     void* unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t good;
-    Unknown_Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     void* unk20;
-    Unknown_Entry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 };
 
 // src: PC_PDB_2019 PipboyObject
@@ -1815,7 +1815,7 @@ public:
         *GetPrimitiveMember<T>(arName) = aValue;
     }
 
-    Unknown_MemberMap MemberMap;
+    BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable MemberMap;
 };
 
 class PipboyArray;
@@ -2141,26 +2141,26 @@ public:
     unsigned char inventoryEventState[0x58];
     BSTArray<BGSInventoryItem> inventory;
     unsigned char inventoryState[8];
-    BSReadWriteLock inventoryLock;
+    BSReadWriteLock RWLock;
 };
 
 class PlayerCharacter {
 public:
     unsigned char referenceState[0xf8];
-    BGSInventoryList* inventoryList;
+    BGSInventoryList* pInventoryList;
 };
 extern "C" PlayerCharacter* pPlayer_2;
 
 enum BIPED_OBJECT : int;
 class PipboyStatusData;
 struct FindPipboy {
-    PipboyStatusData* status;
-    const BIPED_OBJECT& slot;
-    bool& found;
+    PipboyStatusData* __this;
+    const BIPED_OBJECT& pipboyObject;
+    bool& bpipboyFound;
 };
 struct VisitPipboyContainer {
-    BGSInventoryItem& scratchItem;
-    const FindPipboy& findPipboy;
+    BGSInventoryItem& ritem;
+    const FindPipboy& arFunctor;
 };
 extern "C" BIPED_OBJECT TESObjectREFR_GetPipboyObject(const PlayerCharacter* player);
 extern "C" TESContainer* TESObjectREFR_HasContainer(PlayerCharacter* player);
@@ -2253,20 +2253,20 @@ class PipboyObject : public PipboyValue {
 public:
     template <class T> void GetPrimitiveMember(const BSFixedString& key, PipboyPrimitiveValue<T>*& member)
     {
-        const auto* entry = memberMap.Find(key);
+        const auto* entry = MemberMap.Find(key);
         if (entry)
             member = static_cast<PipboyPrimitiveValue<T>*>(entry->value);
     }
 
 private:
-    BSTHashMap<BSFixedString, PipboyValue*> memberMap;
+    BSTHashMap<BSFixedString, PipboyValue*> MemberMap;
 };
 
 class PipboyStatusData {
     void UpdatePipboyNotEquipped();
 
     unsigned char statusState[0xd0];
-    PipboyObject* status;
+    PipboyObject* rStatusObject;
 };
 
 // src: PC_PDB_2019 0x140c45c30
@@ -2277,8 +2277,8 @@ void PipboyStatusData::UpdatePipboyNotEquipped()
         const BIPED_OBJECT pipboyObject = TESObjectREFR_GetPipboyObject(pPlayer_2);
         const FindPipboy findPipboy = { this, pipboyObject, bpipboyFound };
         PlayerCharacter* player = pPlayer_2;
-        if (BGSInventoryList* list = player->inventoryList) {
-            BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(list->inventoryLock);
+        if (BGSInventoryList* list = player->pInventoryList) {
+            BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(list->RWLock);
             BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(&list->inventory, findPipboy);
         } else if (TESContainer* container = TESObjectREFR_HasContainer(player)) {
             const VisitPipboyContainer visitor = { BGSInventoryItem::GetScratchItem(), findPipboy };
@@ -2286,7 +2286,7 @@ void PipboyStatusData::UpdatePipboyNotEquipped()
         }
     }
     PipboyPrimitiveValue<bool>* notEquipped = nullptr;
-    status->GetPrimitiveMember(PipboyStatusData_IsPipboyNotEquippedKeySC, notEquipped);
+    rStatusObject->GetPrimitiveMember(PipboyStatusData_IsPipboyNotEquippedKeySC, notEquipped);
     const bool newValue = !bpipboyFound;
     notEquipped->SetValue(newValue);
 }
@@ -2460,9 +2460,9 @@ struct BGSBipedObjectForm {
 
 struct Object {
     uint8_t unk00[0x14];
-    uint32_t value;
-    uint8_t ClearDataComponent[2];
-    uint8_t type;
+    uint32_t iFormID;
+    uint8_t sInGameFormFlags[2];
+    uint8_t cFormType;
     uint8_t unk1b[0x1c5];
     BGSBipedObjectForm subObject;
 };
@@ -2481,12 +2481,12 @@ uint8_t PipboyStatusData_IsObjectPipboy(const PipboyStatusData* arg, Object* arO
 {
     uint32_t kind = TESObjectREFR_GetPipboyObject(pPlayer_2);
 
-    if (arObject->type != 0x1d)
+    if (arObject->cFormType != 0x1d)
         return 0;
     if (!arObject->subObject.FillsBipedSlot(kind))
         return 0;
 
-    return arObject->value != PipboyDusty_pForm->value;
+    return arObject->iFormID != PipboyDusty_pForm->value;
 }
 }   // namespace ns_PipboyStatusData_IsObjectPipboy
 
@@ -2508,9 +2508,9 @@ struct BGSBipedObjectForm
 struct Object
 {
     uint8_t unknown000[0x14];
-    uint32_t unknown014;
-    uint8_t ClearDataComponent[2];
-    uint8_t unknown01a;
+    uint32_t iFormID;
+    uint8_t sInGameFormFlags[2];
+    uint8_t cFormType;
     uint8_t unknown01b[0x1c5];
     BGSBipedObjectForm unknown1e0;
 };
@@ -2525,11 +2525,11 @@ extern GlobalData* PipboyDusty_pForm;
 
 uint8_t PipboyStatusData_IsObjectPipboy_BIPED_OBJECT(const PipboyStatusData* context, Object* arObject, int pipboyObject)
 {
-    if (arObject->unknown01a != 0x1d)
+    if (arObject->cFormType != 0x1d)
         return false;
     if (!arObject->unknown1e0.FillsBipedSlot(pipboyObject))
         return false;
-    return arObject->unknown014 != PipboyDusty_pForm->unknown014;
+    return arObject->iFormID != PipboyDusty_pForm->unknown014;
 }
 }   // namespace ns_PipboyStatusData_IsObjectPipboy_BIPED_OBJECT
 
@@ -2806,23 +2806,23 @@ namespace ns_PipboyStatusData_lambda_e10f84fe_operator_call {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 // src: PDB 1.10.155 - BSResource::Entry ref-count control word
-struct ResourceEntryCtrl {
+struct BSTAtomicValue_unsigned_int {
     volatile unsigned int Value;  // offset 0x0c in ResourceEntry
 };
 
 // src: PDB 1.10.155 - BSResource::Entry<...>
-struct ResourceEntry {
+struct BSResource_Entry {
     char pad0[0x0c];
-    ResourceEntryCtrl Ctrl;
+    BSTAtomicValue_unsigned_int Ctrl;
 };
 
 // src: PDB 1.10.155 - BSResource::EntryDBBase<...>::ForceLoadEntry
-extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* dbBase, ResourceEntry* entry);
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* dbBase, BSResource_Entry* entry);
 
 // src: PDB 1.10.155 - <lambda_e10f84fe9d4a90297b44bf737a28d2ec>::operator()
-char PipboyStatusData_lambda_e10f84fe_operator_call(void* aHandle, ResourceEntry** a2)
+char PipboyStatusData_lambda_e10f84fe_operator_call(void* aHandle, BSResource_Entry** a2)
 {
-    ResourceEntry* entry = *a2;
+    BSResource_Entry* entry = *a2;
     unsigned __int64 instance = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     unsigned int state = entry->Ctrl.Value & 0x70000000u;
     state += 0xF0000000u;
@@ -2901,67 +2901,67 @@ struct BGSBipedObjectForm
 struct Form
 {
 	uint8_t  unk000[0x14];
-	uint32_t formID;    // 014
+	uint32_t iFormID;    // 014
 	uint8_t  unk018[0x2];
-	uint8_t  formType;  // 01A
+	uint8_t  cFormType;  // 01A
 	uint8_t  unk01B[0x1E0 - 0x1B];
 	BGSBipedObjectForm tester; // 1E0
 };
 
 extern Form* PipboyDusty_pForm;
 
-struct CountExtra
+struct BGSInventoryItem_Stack
 {
 	uint8_t  unk00[0x20];
-	uint32_t count;  // 20
+	uint32_t uiCount;  // 20
 };
 
-struct InventoryEntry
+struct ContainerObject
 {
-	uint32_t count;  // 00
-	Form*    object; // 08
+	uint32_t i_count;  // 00
+	Form*    pObj; // 08
 };
 
-struct CurrentItem
+struct BGSInventoryItem
 {
 	void Set(uint32_t a_count, Form* a_object)
 	{
-		object = a_object;
-		if (extra)
-			extra->count = a_count < 1 ? 1 : a_count;
+		pObject = a_object;
+		if (spStackData)
+			spStackData->uiCount = a_count < 1 ? 1 : a_count;
 	}
 
-	Form*       object;  // 00
-	CountExtra* extra;   // 08
+	Form*       pObject;  // 00
+	BGSInventoryItem_Stack* spStackData;   // 08
 };
 
 struct SearchState
 {
-	void*     unk00;          // 00
-	uint32_t* requiredCount;  // 08
-	bool*     found;          // 10
+	void*     __this;          // 00
+	uint32_t* pipboyObject;  // 08
+	bool*     bpipboyFound;          // 10
 };
 
 struct FindItemFunctor
 {
-	uint32_t operator()(InventoryEntry* a_entry);
+	uint32_t operator()(ContainerObject* a_entry);
 
-	CurrentItem* current;  // 00
-	SearchState* state;    // 08
+	BGSInventoryItem* ritem;  // 00
+	SearchState* arFunctor;    // 08
 };
 
-uint32_t FindItemFunctor::operator()(InventoryEntry* a_entry)
+uint32_t FindItemFunctor::operator()(ContainerObject* a_entry)
 {
 	uint32_t result = 1;
 	if (a_entry) {
-		current->Set(a_entry->count, a_entry->object);
+		ritem->Set(a_entry->i_count, a_entry->pObj);
 
-		Form* form = current->object;
-		SearchState* search = state;
-		uint32_t required = *search->requiredCount;
-		if (form->formType == 0x1D && form->tester.AcceptsCount(required) &&
-			form->formID != PipboyDusty_pForm->formID) {
-			*search->found = true;
+		Form* form = ritem->pObject;
+		SearchState* search = arFunctor;
+		uint32_t required = *search->pipboyObject;
+		if (form->cFormType == 0x1D && form->tester.AcceptsCount(required) &&
+			form->iFormID != PipboyDusty_pForm->iFormID) {
+			*search->bpipboyFound = true;
 			result = 0;
 		}
 	}
@@ -3026,17 +3026,17 @@ struct ActorValueOwner
 struct Form
 {
     char pad00[0x14];
-    uint32_t formID;            // 0x14
+    uint32_t iFormID;            // 0x14
     char pad18[2];
-    uint8_t formType;           // 0x1a
+    uint8_t cFormType;           // 0x1a
     char pad1b[0x1e0 - 0x1b];
     ActorValueOwner owner;    // 0x1e0
 };
 
 struct Item
 {
-    Form* object;
-    void* stack;
+    Form* pObject;
+    void* spStackData;
 };
 
 struct Singleton { char pad[0x14]; uint32_t formID; };
@@ -3049,9 +3049,9 @@ struct Functor
     bool* pFound;               // 0x10
     bool operator()(Item& item) const
     {
-        Form* form = item.object;
+        Form* form = item.pObject;
         uint32_t id = *pID;
-        if (form->formType == 0x1d && form->owner.Check(id) && form->formID != PipboyDusty_pForm->formID)
+        if (form->cFormType == 0x1d && form->owner.Check(id) && form->iFormID != PipboyDusty_pForm->formID)
         {
             *pFound = true;
             return false;
@@ -3060,21 +3060,21 @@ struct Functor
     }
 };
 
-struct ItemArray
+struct BSTArray_BGSInventoryItem
 {
-    Item* data;       // 0x00
+    Item* pBuffer;       // 0x00
     char pad08[8];
-    uint32_t count;             // 0x10
+    uint32_t iSize;             // 0x10
 
-    Item* begin() const { return count ? data : 0; }
-    Item* end() const { return count ? data + count : 0; }
+    Item* begin() const { return iSize ? pBuffer : 0; }
+    Item* end() const { return iSize ? pBuffer + iSize : 0; }
     int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(const Functor& functor) const;
 };
 
-int ItemArray::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(const Functor& functor) const
+int BSTArray_BGSInventoryItem::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(const Functor& functor) const
 {
-    Item* it = count == 0 ? 0 : data;
-    Item* last = count == 0 ? 0 : data + count;
+    Item* it = iSize == 0 ? 0 : pBuffer;
+    Item* last = iSize == 0 ? 0 : pBuffer + iSize;
     int r = 1;
     for (; it != last; ++it)
     {
@@ -3103,7 +3103,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_lambda_bf5eea74(void* argument);
 };
@@ -3113,7 +3113,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(voi
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74 on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_bf5eea74(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bf5eea74(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_bf5eea74
@@ -3151,7 +3151,7 @@ public:
 
     uint8_t formHeader[0x14];
     uint32_t iFormID;
-    uint8_t formFlags[2];
+    uint8_t sInGameFormFlags[2];
     uint8_t cFormType;
     uint8_t objectData[0x1c5];
     BGSBipedObjectForm kAvailability;
@@ -3161,7 +3161,7 @@ extern TESBoundObject* PipboyDusty_pForm;
 
 struct ContainerObject
 {
-    uint32_t i;
+    uint32_t i_count;
     TESBoundObject* pObj;
 };
 
@@ -3217,7 +3217,7 @@ struct ContainerObjectFunctor
 {
     BSContainer::ForEachResult operator()(ContainerObject& arObject) const
     {
-        pItem->Set(arObject.pObj, arObject.i);
+        pItem->Set(arObject.pObj, arObject.i_count);
         return (*pItemFunctor)(*pItem);
     }
 

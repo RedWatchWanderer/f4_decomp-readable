@@ -192,13 +192,13 @@ struct BGSProcedureUseWeaponExecState {
     BGSProcedureTravelExecState* pTravelExecState;
     TESForm *pWeaponObject;
     int uiWeaponType;
-    ObjectHandle actorHandle, attackTarget;
+    ObjectHandle hAttacker, hAttackTarget;
 };
 struct BGSProcessParams { Actor *pActor; TESPackage *pPackage; BGSPackageDataList *pData; };
 class BGSProcessContext {
 public:
-    BGSProcessParams *pPackageContext;
-    BGSProcedureUseWeaponExecState *pExecState;
+    BGSProcessParams *rParams;
+    BGSProcedureUseWeaponExecState *rExecState;
 };
 class BGSProcedureBase {
 public:
@@ -218,22 +218,22 @@ extern int TESPackage_GetObjectTypeFromForm(TESForm *);
 
 // src: PC_PDB_2019 0x14070ede0
 void BGSProcedureUseWeapon::InitExecState(BGSProcessContext &arContext) const {
-    Actor *actor = arContext.pPackageContext->pActor;
+    Actor *actor = arContext.rParams->pActor;
     if (!actor->pCurrentProcess) return;
-    BGSProcedureUseWeaponExecState &rexecState = *arContext.pExecState;
+    BGSProcedureUseWeaponExecState &rexecState = *arContext.rExecState;
     if (rexecState.pWeaponObject || rexecState.uiWeaponType) return;
-    BGSPackageDataList &data = *arContext.pPackageContext->pData;
+    BGSPackageDataList &data = *arContext.rParams->pData;
     AllocateLocation(arContext, 0, rexecState.pLocation);
-    AITargetContext targContext(actor, arContext.pPackageContext->pPackage);
+    AITargetContext targContext(actor, arContext.rParams->pPackage);
     IAITarget *pattackItem = static_cast<BGSPackageDataTarget *>(Parameters.GetParam(2, data));
-    rexecState.actorHandle = actor->GetHandle();
-    rexecState.attackTarget = pattackItem->GetTargetHandle(targContext);
+    rexecState.hAttacker = actor->GetHandle();
+    rexecState.hAttackTarget = pattackItem->GetTargetHandle(targContext);
     NiPointer<TESObjectREFR> spattackTarget;
-    RefManager::GetSmartPointer(rexecState.attackTarget, spattackTarget);
+    RefManager::GetSmartPointer(rexecState.hAttackTarget, spattackTarget);
     while (!spattackTarget && pattackItem->HasNextTarget()) {
         pattackItem->AdvanceTarget();
-        rexecState.attackTarget = pattackItem->GetTargetHandle(targContext);
-        RefManager::GetSmartPointer(rexecState.attackTarget, spattackTarget);
+        rexecState.hAttackTarget = pattackItem->GetTargetHandle(targContext);
+        RefManager::GetSmartPointer(rexecState.hAttackTarget, spattackTarget);
     }
     if (!rexecState.pWeaponObject && !rexecState.uiWeaponType) {
         TESForm *weapon = 0;
@@ -258,7 +258,7 @@ void BGSProcedureUseWeapon::InitExecState(BGSProcessContext &arContext) const {
             break;
         }
         default: {
-            AITargetContext targetContext(actor, arContext.pPackageContext->pPackage);
+            AITargetContext targetContext(actor, arContext.rParams->pPackage);
             BSPointerHandleSmartPointer<RefManager> spweaponRef(ptargetWeapon->GetRef(targetContext));
             if (spweaponRef) weapon = spweaponRef->pBaseObject;
         }

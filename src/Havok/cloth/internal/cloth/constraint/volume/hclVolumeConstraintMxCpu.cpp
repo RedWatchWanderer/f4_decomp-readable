@@ -12,25 +12,25 @@
 
 // @f4 0x141f91200  Havok/common/base/math/vector/mx/hkmxvectorfutil.inl:788
 struct Mat4 {
-    __m128 rows[4];
+    __m128 m_vec[4];
 };
 
 // Multiplies four 3D row vectors by an affine 3x4 transform matrix.
 // src: reasoned name
 void MulTransform(const Mat4* lhs, const Mat4* rhs, Mat4* out) {
-    __m128 c0 = lhs->rows[0];
-    __m128 c1 = lhs->rows[1];
-    __m128 c2 = lhs->rows[2];
-    __m128 c3 = lhs->rows[3];
-    __m128 r0 = rhs->rows[0];
-    __m128 r1 = rhs->rows[1];
-    __m128 r2 = rhs->rows[2];
-    __m128 r3 = rhs->rows[3];
+    __m128 c0 = lhs->m_vec[0];
+    __m128 c1 = lhs->m_vec[1];
+    __m128 c2 = lhs->m_vec[2];
+    __m128 c3 = lhs->m_vec[3];
+    __m128 r0 = rhs->m_vec[0];
+    __m128 r1 = rhs->m_vec[1];
+    __m128 r2 = rhs->m_vec[2];
+    __m128 r3 = rhs->m_vec[3];
 
-    out->rows[0] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r0, r0, 0x00), c0), c3), _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0x55), c1)), _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0xaa), c2));
-    out->rows[1] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r1, r1, 0x00), c0), c3), _mm_mul_ps(_mm_shuffle_ps(r1, r1, 0x55), c1)), _mm_mul_ps(_mm_shuffle_ps(r1, r1, 0xaa), c2));
-    out->rows[2] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r2, r2, 0x00), c0), c3), _mm_mul_ps(_mm_shuffle_ps(r2, r2, 0x55), c1)), _mm_mul_ps(_mm_shuffle_ps(r2, r2, 0xaa), c2));
-    out->rows[3] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r3, r3, 0x00), c0), c3), _mm_mul_ps(_mm_shuffle_ps(r3, r3, 0x55), c1)), _mm_mul_ps(_mm_shuffle_ps(r3, r3, 0xaa), c2));
+    out->m_vec[0] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r0, r0, 0x00), c0), c3), _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0x55), c1)), _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0xaa), c2));
+    out->m_vec[1] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r1, r1, 0x00), c0), c3), _mm_mul_ps(_mm_shuffle_ps(r1, r1, 0x55), c1)), _mm_mul_ps(_mm_shuffle_ps(r1, r1, 0xaa), c2));
+    out->m_vec[2] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r2, r2, 0x00), c0), c3), _mm_mul_ps(_mm_shuffle_ps(r2, r2, 0x55), c1)), _mm_mul_ps(_mm_shuffle_ps(r2, r2, 0xaa), c2));
+    out->m_vec[3] = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r3, r3, 0x00), c0), c3), _mm_mul_ps(_mm_shuffle_ps(r3, r3, 0x55), c1)), _mm_mul_ps(_mm_shuffle_ps(r3, r3, 0xaa), c2));
 }
 
 // @f4 0x141f91310  Havok/cloth/internal/cloth/constraint/volume/hclVolumeConstraintMxCpu.cpp:28
@@ -215,7 +215,7 @@ public:
     char pad00[0x18];
     hkVector4f* m_particlePositions;  // 18
     char pad20[0xB0 - 0x20];
-    hkArray<hclConstraintInstanceEntry> m_constraintData;  // B0
+    hkArray<hclConstraintInstanceEntry> m_constraintInstanceDatas;  // B0
 };
 
 
@@ -261,9 +261,9 @@ void hclVolumeConstraintMx::apply(hclSimClothInstance* simClothInstance, const h
 {
     if (constraintStiffness > 0.0f) {
         hclConstraintInstanceData* instanceData = 0;
-        for (int i = 0; i < simClothInstance->m_constraintData.getSize(); i++) {
-            if (simClothInstance->m_constraintData.m_data[i].m_index == index) {
-                instanceData = simClothInstance->m_constraintData.m_data[i].m_data;
+        for (int i = 0; i < simClothInstance->m_constraintInstanceDatas.getSize(); i++) {
+            if (simClothInstance->m_constraintInstanceDatas.m_data[i].m_index == index) {
+                instanceData = simClothInstance->m_constraintInstanceDatas.m_data[i].m_data;
                 break;
             }
         }
@@ -587,7 +587,7 @@ struct SimdTransform
 // Four SIMD points (x, y, z in the low lanes).
 struct SimdPoints4
 {
-	__m128 point[4];
+	__m128 m_vec[4];
 };
 
 // Applies an affine transform to four packed points.
@@ -598,24 +598,24 @@ void hkMxVectorUtil_transformPosition_4(const SimdTransform* transform, const Si
 	__m128 translation = transform->translation;
 	__m128 axisY = transform->axisY;
 	__m128 axisZ = transform->axisZ;
-	__m128 p0 = in->point[0];
-	__m128 p1 = in->point[1];
-	__m128 p2 = in->point[2];
-	__m128 p3 = in->point[3];
+	__m128 p0 = in->m_vec[0];
+	__m128 p1 = in->m_vec[1];
+	__m128 p2 = in->m_vec[2];
+	__m128 p3 = in->m_vec[3];
 	__m128 x3 = _mm_shuffle_ps(p3, p3, 0x00);
-	out->point[0] = _mm_add_ps(_mm_add_ps(_mm_add_ps(
+	out->m_vec[0] = _mm_add_ps(_mm_add_ps(_mm_add_ps(
 		_mm_mul_ps(_mm_shuffle_ps(p0, p0, 0x00), axisX), translation),
 		_mm_mul_ps(_mm_shuffle_ps(p0, p0, 0x55), axisY)),
 		_mm_mul_ps(_mm_shuffle_ps(p0, p0, 0xaa), axisZ));
-	out->point[1] = _mm_add_ps(_mm_add_ps(_mm_add_ps(
+	out->m_vec[1] = _mm_add_ps(_mm_add_ps(_mm_add_ps(
 		_mm_mul_ps(_mm_shuffle_ps(p1, p1, 0x00), axisX), translation),
 		_mm_mul_ps(_mm_shuffle_ps(p1, p1, 0x55), axisY)),
 		_mm_mul_ps(_mm_shuffle_ps(p1, p1, 0xaa), axisZ));
-	out->point[2] = _mm_add_ps(_mm_add_ps(_mm_add_ps(
+	out->m_vec[2] = _mm_add_ps(_mm_add_ps(_mm_add_ps(
 		_mm_mul_ps(_mm_shuffle_ps(p2, p2, 0x00), axisX), translation),
 		_mm_mul_ps(_mm_shuffle_ps(p2, p2, 0x55), axisY)),
 		_mm_mul_ps(_mm_shuffle_ps(p2, p2, 0xaa), axisZ));
-	out->point[3] = _mm_add_ps(_mm_add_ps(_mm_add_ps(
+	out->m_vec[3] = _mm_add_ps(_mm_add_ps(_mm_add_ps(
 		_mm_mul_ps(x3, axisX), translation),
 		_mm_mul_ps(_mm_shuffle_ps(p3, p3, 0x55), axisY)),
 		_mm_mul_ps(_mm_shuffle_ps(p3, p3, 0xaa), axisZ));

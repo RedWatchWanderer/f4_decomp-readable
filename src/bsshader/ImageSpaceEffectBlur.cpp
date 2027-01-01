@@ -29,20 +29,20 @@ public:
     ImageSpaceEffectBlur();
     virtual void update();
 
-    int32_t m_blurAmount;
+    int32_t iRadius;
     struct {
         char m_passLow : 8;
         char m_passHigh : 8;
     };
-    uint8_t m_enabled;
+    uint8_t bComputeShader;
 };
 
 ImageSpaceEffectBlur::ImageSpaceEffectBlur() {
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(m_array, 4);
-    m_blurAmount = -1;
+    iRadius = -1;
     m_passLow = 0;
     m_passHigh = 1;
-    m_enabled = 0;
+    bComputeShader = 0;
 }
 }   // namespace ns_ImageSpaceEffectBlur_ctor
 
@@ -104,11 +104,11 @@ namespace ns_ImageSpaceEffectFullScreenBlur_ctor {
 struct EffectArray
 {
     void* vtable;
-    void** entries;
-    uint16_t capacity;
-    uint16_t length;
-    uint16_t count;
-    uint16_t growth;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 };
 
 class ImageSpaceEffect;
@@ -131,15 +131,15 @@ public:
 
 protected:
     uint16_t flags;
-    EffectArray childEffects;
-    EffectArray parameters;
+    EffectArray pEffectList;
+    EffectArray pEffectParamList;
     EffectArray inputTextures;
-    EffectArray outputTextures;
-    EffectArray inputs;
-    EffectArray samplerIndices;
-    bool active;
-    uint32_t passCount;
-    bool enabled;
+    EffectArray pVSTextures;
+    EffectArray pEffectInputs;
+    EffectArray pEffectOutput;
+    bool bIsComputeShader;
+    uint32_t iNbOutput;
+    bool bUseDynamicResolution;
 };
 
 class NiTexture;
@@ -175,7 +175,7 @@ public:
     ImageSpaceEffectFullScreenBlur* ImageSpaceEffectFullScreenBlur_ctor();
 
 private:
-    ImageSpaceTexture bindings[3];
+    ImageSpaceTexture pBufferA[3];
 };
 
 ImageSpaceEffectFullScreenBlur* ImageSpaceEffectFullScreenBlur::ImageSpaceEffectFullScreenBlur_ctor()
@@ -262,19 +262,19 @@ struct ImageSpaceManager {
     ImageSpaceEffect** pEffectList_m_pBase;
 };
 struct PassArray {
-    ShaderPass** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ShaderPass** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 
     void SetAt(unsigned short index, ShaderPass* pass) {
-        if (index >= size) {
-            size = index + 1;
-            if (pass) ++occupied;
+        if (index >= m_usSize) {
+            m_usSize = index + 1;
+            if (pass) ++m_usESize;
         } else if (pass) {
-            if (!entries[index]) ++occupied;
-        } else if (entries[index]) {
-            --occupied;
+            if (!m_pBase[index]) ++m_usESize;
+        } else if (m_pBase[index]) {
+            --m_usESize;
         }
-        entries[index] = pass;
+        m_pBase[index] = pass;
     }
 };
 struct RenderTargets {
@@ -444,29 +444,29 @@ public:
 
     void SetAt(uint32_t index, const T& element)
     {
-        if (index >= size)
+        if (index >= m_usSize)
         {
-            size = (uint16_t)(index + 1);
+            m_usSize = (uint16_t)(index + 1);
             if (element != T(0))
-                ++usedSize;
+                ++m_usESize;
         }
         else if (element != T(0))
         {
-            if (base[index] == T(0))
-                ++usedSize;
+            if (m_pBase[index] == T(0))
+                ++m_usESize;
         }
-        else if (base[index] != T(0))
+        else if (m_pBase[index] != T(0))
         {
-            --usedSize;
+            --m_usESize;
         }
-        base[index] = element;
+        m_pBase[index] = element;
     }
 
-    T* base;            // 0x08
-    uint16_t maxSize;   // 0x10
-    uint16_t size;      // 0x12
-    uint16_t usedSize;  // 0x14
-    uint16_t growBy;    // 0x16
+    T* m_pBase;            // 0x08
+    uint16_t m_usMaxSize;   // 0x10
+    uint16_t m_usSize;      // 0x12
+    uint16_t m_usESize;  // 0x14
+    uint16_t m_usGrowBy;    // 0x16
 };
 
 class ImageSpaceTexture;
@@ -479,14 +479,14 @@ public:
 
     void* vtable;                                   // 0x00
     char pad08[0x40 - 0x8];
-    NiTArray<ImageSpaceTexture*> textures;          // 0x40
+    NiTArray<ImageSpaceTexture*> pTextures;          // 0x40
 };
 
 // Virtual slot 6: clears texture slots 2 and 3.
 void ImageSpaceEffectFullScreenBlur::ReturnTextures()
 {
-    textures.SetAt(2, 0);
-    textures.SetAt(3, 0);
+    pTextures.SetAt(2, 0);
+    pTextures.SetAt(3, 0);
 }
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_ReturnTextures
 
@@ -652,15 +652,15 @@ void ImageSpaceEffectBlur_SetComputeShader(ImageSpaceEffectBlur* self, bool abCo
 // @f4 0x1428995d0  bsshader/ImageSpaceShaderParam.h:85
 struct Object {
     char pad00[0x80];
-    uint32_t width;   // 80
-    uint32_t height;  // 84
+    uint32_t uiDispatchX;   // 80
+    uint32_t uiDispatchY;  // 84
 };
 
 // Stores the two values at +0x80 and +0x84.
 void ImageSpaceShaderParam_SetDispatchValues(Object* object, uint32_t auiDispatchX, uint32_t auiDispatchY)
 {
-    object->width = auiDispatchX;
-    object->height = auiDispatchY;
+    object->uiDispatchX = auiDispatchX;
+    object->uiDispatchY = auiDispatchY;
 }
 
 // @f4 0x1428995e0  bsshader/ImageSpaceEffectBlur.h:81

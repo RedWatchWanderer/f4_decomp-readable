@@ -126,7 +126,7 @@ TESObjectMISC_ClearData();TESObjectMISC_dtor(this);}
 // src: reasoned (name unknown)
 struct Inner {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t SourceFiles;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
@@ -572,13 +572,13 @@ ENUM_FORM_ID GetTESKeyFactoryFormID(const IFormFactory*)
 
 // @f4 0x14031b640  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESKey_47_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESKey_47 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESKey_47_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESKey_47_GetFormName(ConcreteFormFactory_TESKey_47* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESKey_47_GetFormName
 
@@ -596,13 +596,13 @@ OBJECT_CATEGORY_TYPE GetTESKeyFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14031b660  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESKey_47_19_1 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectName(ConcreteObjectFormFactory_TESKey_47_19_1* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectName
 

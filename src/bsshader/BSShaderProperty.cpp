@@ -58,17 +58,17 @@ struct BSShaderProperty {
 
 struct Cls_dst {
     uint8_t unk00[0x28];
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint64_t unk30;
+    uint32_t fAlpha;
+    uint32_t iLastRenderPassState;
+    uint64_t ulFlags;
     uint8_t unk38[0x20];
-    void* unk58;
+    void* pMaterial;
 };
 
 extern "C" void BSShaderProperty_CopyMembers(BSShaderProperty* self, Cls_dst* pDest)
 {
     NiShadeProperty_CopyMembers(self, pDest);
-    pDest->unk30 = self->ulFlags;
+    pDest->ulFlags = self->ulFlags;
     void* rdx = self->pMaterial;
     if (rdx != nullptr) {
         if (self->m_spControllers == 0 && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdx) + 0x30) == 0) {
@@ -77,11 +77,11 @@ extern "C" void BSShaderProperty_CopyMembers(BSShaderProperty* self, Cls_dst* pD
             BSShaderProperty_SetMaterial(pDest, rdx, true);
         }
     } else {
-        pDest->unk58 = nullptr;
+        pDest->pMaterial = nullptr;
     }
     uint32_t eax = self->fAlpha;
-    pDest->unk2c = 0x7fffffff;
-    pDest->unk28 = eax;
+    pDest->iLastRenderPassState = 0x7fffffff;
+    pDest->fAlpha = eax;
 }
 }   // namespace ns_BSShaderProperty_CopyMembers
 
@@ -154,8 +154,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // Layout after CommonLibF4 NiPoint2.h.
@@ -175,8 +175,8 @@ public:
     virtual ~BSShaderMaterial();
 
     unsigned char unknown008[0x4];
-    NiPoint2 textCoordOffset[2];
-    NiPoint2 textCoordScale[2];
+    NiPoint2 kTexCoordOffset[2];
+    NiPoint2 kTexCoordScale[2];
 };
 
 // src: RTTI (NiShadeProperty)
@@ -195,17 +195,17 @@ class BSShaderProperty : public NiShadeProperty
 public:
     void SaveBinary(NiStream& stream);
 
-    uint64_t flags;
+    uint64_t ulFlags;
     unsigned char unknown038[0x20];
-    BSShaderMaterial* shaderMaterial;
+    BSShaderMaterial* pMaterial;
 };
 
 void BSShaderProperty::SaveBinary(NiStream& kStream)
 {
     NiShadeProperty::SaveBinary(kStream);
-    kStream.ostr->Write(&flags, sizeof(flags));
-    shaderMaterial->textCoordOffset[0].SaveBinary(kStream);
-    shaderMaterial->textCoordScale[0].SaveBinary(kStream);
+    kStream.m_pkOstr->Write(&ulFlags, sizeof(ulFlags));
+    pMaterial->kTexCoordOffset[0].SaveBinary(kStream);
+    pMaterial->kTexCoordScale[0].SaveBinary(kStream);
 }
 }   // namespace ns_BSShaderProperty_SaveBinary
 
@@ -231,16 +231,16 @@ public:
     virtual void GetBufferInfo();
     virtual size_t ReadBytes(void* buffer, size_t bytes);
 
-    size_t position;  // +0x08
+    size_t m_uiAbsoluteCurrentPos;  // +0x08
 
-    void BinaryRead(void* buffer, size_t bytes) { position += ReadBytes(buffer, bytes); }
+    void BinaryRead(void* buffer, size_t bytes) { m_uiAbsoluteCurrentPos += ReadBytes(buffer, bytes); }
 };
 
 // Object stream: file version at +8, input stream at +0x398.
 class NiStream {
 public:
     void* unk00;
-    uint32_t version;  // +0x08
+    uint32_t m_BSStreamHeader_uiVersion;  // +0x08
 
     NiBinaryStream* GetInput() const { return *reinterpret_cast<NiBinaryStream* const*>(reinterpret_cast<const uint8_t*>(this) + 0x398); }
 };
@@ -276,20 +276,20 @@ public:
     NiExtraDataContainer* pExtra;
     uint32_t fAlpha;
     uint32_t iLastRenderPassState;  // +0x2C
-    uint64_t flags;  // +0x30
+    uint64_t ulFlags;  // +0x30
 };
 
 // Loads the shader flags (clearing two retired bits from old files) and the two points of the data block.
 void BSShaderProperty::BSShaderProperty_LoadBinary_BSShaderMaterial(NiStream& kStream, BSShaderMaterial* apMaterial) {
     NiShadeProperty_LoadBinary(kStream, apMaterial);
-    kStream.GetInput()->BinaryRead(&flags, sizeof(flags));
-    if (kStream.version < 0x6d) {
-        if (flags & (1ull << 25))
+    kStream.GetInput()->BinaryRead(&ulFlags, sizeof(ulFlags));
+    if (kStream.m_BSStreamHeader_uiVersion < 0x6d) {
+        if (ulFlags & (1ull << 25))
             iLastRenderPassState = 0x7fffffff;
-        flags &= ~(1ull << 25);
-        if (flags & (1ull << 47))
+        ulFlags &= ~(1ull << 25);
+        if (ulFlags & (1ull << 47))
             iLastRenderPassState = 0x7fffffff;
-        flags &= ~(1ull << 47);
+        ulFlags &= ~(1ull << 47);
     }
     apMaterial->first.LoadBinary(kStream);
     apMaterial->second.LoadBinary(kStream);
@@ -318,7 +318,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern "C" void* BSShaderProperty_vftable;
 
 struct BSEffectShaderData {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 class BSShaderMaterial;
@@ -342,7 +342,7 @@ extern "C" void BSShaderProperty_dtor(BSShaderProperty* self)
     }
     BSEffectShaderData* p50 = self->pEffectData;
     if (p50 != nullptr) {
-        if (_InterlockedDecrement(&p50->refCount) == 0) {
+        if (_InterlockedDecrement(&p50->uiRefCount) == 0) {
             BSEffectShaderData* q = self->pEffectData;
             if (q != nullptr) {
                 BSEffectShaderData_scalar_deleting_dtor(q, 1);
@@ -373,13 +373,13 @@ void BSRenderPass_operator_delete(BSRenderPass* node, size_t size);
 
 struct RenderPassArray
 {
-    BSRenderPass* head;
+    BSRenderPass* pPassList;
     void BSShaderProperty_RenderPassArray_Clear();
 };
 
 void RenderPassArray::BSShaderProperty_RenderPassArray_Clear()
 {
-    BSRenderPass* pcurr = head;
+    BSRenderPass* pcurr = pPassList;
     while (pcurr)
     {
         BSRenderPass* pnext = pcurr->pNext;
@@ -387,7 +387,7 @@ void RenderPassArray::BSShaderProperty_RenderPassArray_Clear()
         BSRenderPass_operator_delete(pcurr, sizeof(BSRenderPass));
         pcurr = pnext;
     }
-    head = 0;
+    pPassList = 0;
 }
 }   // namespace ns_BSShaderProperty_RenderPassArray_Clear
 
@@ -404,7 +404,7 @@ extern "C" void BSShaderProperty_RenderPassArray_Clear(void* owner);
 struct BSRenderPass
 {
     uint8_t m_auGap00[0x38];
-    BSRenderPass* m_pNext;  // 0x38
+    BSRenderPass* pNext;  // 0x38
 };
 
 // src: reasoned name — releases the passes that follow the given one, or the
@@ -413,12 +413,12 @@ void BSShaderProperty_RenderPassArray_ClearAfter(void* owner, BSRenderPass* apSt
 {
     if (apStart != NULL)
     {
-        BSRenderPass* pcurr = apStart->m_pNext;
+        BSRenderPass* pcurr = apStart->pNext;
         BSRenderPass_SetNext(apStart, NULL);
 
         while (pcurr != NULL)
         {
-            BSRenderPass* pnext = pcurr->m_pNext;
+            BSRenderPass* pnext = pcurr->pNext;
             BSRenderPass_dtor(pcurr);
             BSRenderPass_operator_delete(pcurr, 0x58);
             pcurr = pnext;
@@ -435,7 +435,7 @@ void BSShaderProperty_RenderPassArray_ClearAfter(void* owner, BSRenderPass* apSt
 namespace ns_BSShaderProperty_RenderPassArray_AddHead {
 class BSRenderPass;
 struct RenderPassArray {
-    void* head;
+    void* pPassList;
     void AddHead(BSRenderPass* node);
 };
 void BSRenderPass_SetNext(void* node, void* head);
@@ -443,8 +443,8 @@ void BSRenderPass_SetNext(void* node, void* head);
 // Links the node in front of the head and makes it the head.
 void RenderPassArray::AddHead(BSRenderPass* apPass)
 {
-    BSRenderPass_SetNext(apPass, head);
-    head = apPass;
+    BSRenderPass_SetNext(apPass, pPassList);
+    pPassList = apPass;
 }
 }   // namespace ns_BSShaderProperty_RenderPassArray_AddHead
 
@@ -549,19 +549,19 @@ extern uint64_t BSUtilityShader_pInstance;  // current frame stamp
 
 struct CachedRecord
 {
-	uint64_t unk00;   // 00
-	uint64_t stamp;   // 08
-	void*    owner;   // 10
-	void*    arg;     // 18
+	uint64_t pCommandBuffer;   // 00
+	uint64_t pShader;   // 08
+	void*    pShaderProperty;   // 10
+	void*    pGeometry;     // 18
 	uint8_t  unk20[0x28];
-	uint32_t flags;   // 48
+	uint32_t uiPassEnum;   // 48
 };
 
 struct CachedRecordPtr
 {
 	void BSShaderProperty_RenderPassArray_Add(void* a1, void* a2, void* a3, uint32_t a4, bool a5, void* a6, void* a7, void* a8, void* a9);  // create
 
-	CachedRecord* record;
+	CachedRecord* pPassList;
 };
 
 // src: reasoned - the cached record, created on demand and refreshed once per frame stamp while flags are set.
@@ -634,7 +634,7 @@ public:
 	CachedRecordPtr* BSShaderProperty_GetSilhouetteRenderPass(void* a_arg);
 
 	uint8_t         unk08[0x38];
-	CachedRecordPtr cached;  // 40
+	CachedRecordPtr kDebugRenderPassList;  // 40
 };
 
 CachedRecordPtr* RecordSource::BSShaderProperty_GetSilhouetteRenderPass(void* a_arg)
@@ -642,18 +642,18 @@ CachedRecordPtr* RecordSource::BSShaderProperty_GetSilhouetteRenderPass(void* a_
 	AllocContext context(28);
 	uint32_t flags = GetRecordFlags();
 	if (flags) {
-		if (!cached.record)
-			cached.BSShaderProperty_RenderPassArray_Add(0, 0, 0, 0, false, 0, 0, 0, 0);
-		CachedRecord* record = cached.record;
-		if (record->stamp != BSUtilityShader_pInstance) {
-			record->stamp = BSUtilityShader_pInstance;
-			record->owner = this;
-			record->flags = flags | 0x80000;
-			record->arg = a_arg;
+		if (!kDebugRenderPassList.pPassList)
+			kDebugRenderPassList.BSShaderProperty_RenderPassArray_Add(0, 0, 0, 0, false, 0, 0, 0, 0);
+		CachedRecord* record = kDebugRenderPassList.pPassList;
+		if (record->pShader != BSUtilityShader_pInstance) {
+			record->pShader = BSUtilityShader_pInstance;
+			record->pShaderProperty = this;
+			record->uiPassEnum = flags | 0x80000;
+			record->pGeometry = a_arg;
 		}
 	}
 	context.Restore();
-	return &cached;
+	return &kDebugRenderPassList;
 }
 
 // @f4 0x1427bc3a0  bsshader/BSShaderProperty.cpp:843
@@ -687,8 +687,8 @@ public:
     void SetFlag(uint32_t flag, bool enable);
 
     char unk00[0x2c];
-    int32_t lastRenderPassState;
-    uint64_t flags;
+    int32_t iLastRenderPassState;
+    uint64_t ulFlags;
 };
 
 // Sets or clears one flag; a change makes the render passes be rebuilt.  src: modding community (F4SE 0.6.23)
@@ -696,15 +696,15 @@ void BSShaderProperty::SetFlag(uint32_t aiFlag, bool abSetFlag)
 {
     uint64_t uimask = 1ULL << aiFlag;
     if (abSetFlag) {
-        if (!(flags & uimask)) {
-            lastRenderPassState = 0x7FFFFFFF;
+        if (!(ulFlags & uimask)) {
+            iLastRenderPassState = 0x7FFFFFFF;
         }
-        flags |= uimask;
+        ulFlags |= uimask;
     } else {
-        if (flags & uimask) {
-            lastRenderPassState = 0x7FFFFFFF;
+        if (ulFlags & uimask) {
+            iLastRenderPassState = 0x7FFFFFFF;
         }
-        flags &= ~uimask;
+        ulFlags &= ~uimask;
     }
 }
 }   // namespace ns_BSShaderProperty_SetFlag
@@ -761,7 +761,7 @@ class BSShaderMaterial;
 class BSShaderProperty {
 public:
     struct RenderPassArray {
-        void* pHead;
+        void* pPassList;
         void Clear();
     };
 
@@ -1083,7 +1083,7 @@ private:
 class NiObjectNET : public NiObject {
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pExtraData;
+    NiExtraDataContainer* pExtra;
 };
 
 class NiAVObject : public NiObjectNET {
@@ -1538,7 +1538,7 @@ struct Part {
 // An object with an optional part at +0x48.  src: reasoned name
 struct Owner {
     char unknown000[0x48];
-    Part* part;
+    Part* pFadeNode;
 
     Member* BSShaderProperty_QLightData() const;
 };
@@ -1546,7 +1546,7 @@ struct Owner {
 // The part's member, or the default when there is no part.
 Member* Owner::BSShaderProperty_QLightData() const
 {
-    return part ? &part->member : 0;
+    return pFadeNode ? &pFadeNode->member : 0;
 }
 
 // @f4 0x1427bccf0  bsshader/BSShaderPropertyLightData.h:45

@@ -103,26 +103,26 @@ hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx()
 namespace ns_hkArray_hclBendLinkConstraintSetMx_Batch_hkContainerHeapAllocator_dtor {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capAndFlags;
+struct hkArray_hclBendLinkConstraintSetMx_Batch {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // Resets element count to zero and deallocates owned array storage.
     // src: reasoned name
     void ClearAndDeallocate();
 };
 
-void Array::ClearAndDeallocate() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_hclBendLinkConstraintSetMx_Batch::ClearAndDeallocate() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x1c0);
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x1c0);
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     }
 }
 }   // namespace ns_hkArray_hclBendLinkConstraintSetMx_Batch_hkContainerHeapAllocator_dtor
@@ -131,13 +131,13 @@ void Array::ClearAndDeallocate() {
 namespace ns_hkArray_hclBendLinkConstraintSetMx_Single_hkContainerHeapAllocator_dtor {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclBendLinkConstraintSetMx_Single {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_hclBendLinkConstraintSetMx_Single_hkContainerHeapAllocator_dtor(hkArray48* self) {
+void hkArray_hclBendLinkConstraintSetMx_Single_hkContainerHeapAllocator_dtor(hkArray_hclBendLinkConstraintSetMx_Single* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -154,8 +154,8 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-struct hclBendLinkConstraintSetMx{void* field00;void* field08;void* field10;void* field18;ArrayStorage first;ArrayStorage second;void hclConstraintSet_dtor();void hclBendLinkConstraintSetMx_dtor();};void hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx_dtor(){second.release(28);first.release(448);hclConstraintSet_dtor();}
+struct ArrayStorage {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
+struct hclBendLinkConstraintSetMx{void* field00;void* field08;void* m_name;void* field18;ArrayStorage m_batches;ArrayStorage m_singles;void hclConstraintSet_dtor();void hclBendLinkConstraintSetMx_dtor();};void hclBendLinkConstraintSetMx::hclBendLinkConstraintSetMx_dtor(){m_singles.release(28);m_batches.release(448);hclConstraintSet_dtor();}
 }   // namespace ns_hclBendLinkConstraintSetMx_dtor
 
 // @f4 0x141df4a70  Havok/cloth/cloth/constraint/bendlink/hclBendLinkConstraintSetMx.h:32
@@ -219,9 +219,9 @@ struct Batch
 // Array whose capacity word keeps flag bits at the top; bit 31 means the storage is not owned.
 struct LargeElementArray
 {
-    Batch* data;
-    int size;                  // 0x08
-    int capacityAndFlags;      // 0x0c
+    Batch* m_data;
+    int m_size;                  // 0x08
+    int m_capacityAndFlags;      // 0x0c
 
     void hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
@@ -229,11 +229,11 @@ struct LargeElementArray
 // Empties the array and frees owned storage, leaving it with no buffer.
 void LargeElementArray::hkArrayBase_hclBendLinkConstraintSetMx_Batch_clearAndDeallocate(hkMemoryAllocator& allocator)
 {
-    size = 0;
-    if (capacityAndFlags >= 0)
-        allocator.bufFree(data, (capacityAndFlags & 0x3fffffff) * sizeof(Batch));
-    data = 0;
-    capacityAndFlags = 0x80000000;
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
+        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Batch));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 
 // @f4 0x141df4b80  Havok/common/base/container/array/hkarray.inl:169
@@ -278,26 +278,26 @@ void hkArrayBase<hclBendLinkConstraintSetMx::Single>::_clearAndDeallocate(hkMemo
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Batch {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capAndFlags;
+struct hkArray_hclBendLinkConstraintSetMx_Batch {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // Resets element count to zero and deallocates owned array storage.
     // src: reasoned name
     void ClearAndDeallocate();
 };
 
-void Array::ClearAndDeallocate() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_hclBendLinkConstraintSetMx_Batch::ClearAndDeallocate() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0x1c0);
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x1c0);
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     }
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Batch
@@ -306,13 +306,13 @@ void Array::ClearAndDeallocate() {
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Single {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclBendLinkConstraintSetMx_Single {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx(hkArray_hclBendLinkConstraintSetMx_Single* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;

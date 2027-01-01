@@ -16,11 +16,11 @@ static SpellMemory& spellMemory() {
 void* AllocateDefaultAlignedBytes(size_t auiBytes);
 void* operator new[](size_t auiBytes);
 struct SpellData {
-    SpellItem** spells;
-    TESLevSpell** leveled;
-    TESShout** shouts;
-    unsigned count, leveledCount, shoutCount;
-    SpellData() : spells(0), leveled(0), shouts(0), count(0), leveledCount(0), shoutCount(0) {}
+    SpellItem** pSpellsA;
+    TESLevSpell** pLevSpellsA;
+    TESShout** pShoutsA;
+    unsigned uiNumSpells, uiNumLevSpells, uiNumShouts;
+    SpellData() : pSpellsA(0), pLevSpellsA(0), pShoutsA(0), uiNumSpells(0), uiNumLevSpells(0), uiNumShouts(0) {}
     static void* operator new(size_t size) {
         return AllocateDefaultAlignedBytes(size);
     }
@@ -51,10 +51,10 @@ bool TESSpellList::AddSpell(TESLevSpell* apSpellIn) {
     if (apSpellIn) {
         bool found = false;
         if (pSpellData) {
-            for (unsigned i = 0; i < pSpellData->leveledCount; ++i) {
-                if (pSpellData->leveled[i] == apSpellIn) {
+            for (unsigned i = 0; i < pSpellData->uiNumLevSpells; ++i) {
+                if (pSpellData->pLevSpellsA[i] == apSpellIn) {
                     found = true;
-                    i = pSpellData->leveledCount;
+                    i = pSpellData->uiNumLevSpells;
                 }
             }
         }
@@ -62,14 +62,14 @@ bool TESSpellList::AddSpell(TESLevSpell* apSpellIn) {
             return false;
         if (!pSpellData)
             pSpellData = new SpellData();
-        TESLevSpell** ppnewlevspells = new TESLevSpell*[pSpellData->leveledCount + 1];
-        for (unsigned i = 0; i < pSpellData->leveledCount; ++i)
-            ppnewlevspells[i] = pSpellData->leveled[i];
-        ppnewlevspells[pSpellData->leveledCount] = apSpellIn;
-        TESLevSpell** old = pSpellData->leveled;
+        TESLevSpell** ppnewlevspells = new TESLevSpell*[pSpellData->uiNumLevSpells + 1];
+        for (unsigned i = 0; i < pSpellData->uiNumLevSpells; ++i)
+            ppnewlevspells[i] = pSpellData->pLevSpellsA[i];
+        ppnewlevspells[pSpellData->uiNumLevSpells] = apSpellIn;
+        TESLevSpell** old = pSpellData->pLevSpellsA;
         spellMemory().MemoryManager_Deallocate(old, false);
-        pSpellData->leveled = ppnewlevspells;
-        ++pSpellData->leveledCount;
+        pSpellData->pLevSpellsA = ppnewlevspells;
+        ++pSpellData->uiNumLevSpells;
         return true;
     }
     return false;

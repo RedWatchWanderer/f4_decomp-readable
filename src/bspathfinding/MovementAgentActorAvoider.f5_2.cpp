@@ -136,11 +136,11 @@ public:
     struct AvoidanceData
     {
         NiPoint3 Location;
-        NiPoint3 unknown00C;
+        NiPoint3 MovementDirection;
         MovementAvoidancePriority Priority;
-        unsigned int iActorID;
-        float fActorRadius;
-        float fMovementSpeed;
+        unsigned int ActorID;
+        float ActorRadius;
+        float MovementSpeed;
     };
 
     virtual ~IMovementAvoidanceManager();
@@ -288,7 +288,7 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float afTimeDelta)
     for (unsigned int i = 0; i < auiCount; ++i)
     {
         IMovementAvoidanceManager::AvoidanceData* pData = &avoidActorsA[i];  // Q14: the location and speed copies read through this pointer, the other fields through the array, as the original addresses them
-        if (avoidActorsA[i].iActorID != MyID)
+        if (avoidActorsA[i].ActorID != MyID)
         {
             float fDifference = avoidActorsA[i].Location.z - actorLocation.z;
             fDifference = fabsf(fDifference);
@@ -299,7 +299,7 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float afTimeDelta)
                 AvoidActorInfo* pOldBuffer = static_cast<AvoidActorInfo*>(oldArrayCopy.QBuffer());
                 for (unsigned int j = 0; j < auiOldCount && iFound == -1; ++j)
                 {
-                    if (FindAvoidInfoByNumericID(pOldBuffer[j], avoidActorsA[i].iActorID))
+                    if (FindAvoidInfoByNumericID(pOldBuffer[j], avoidActorsA[i].ActorID))
                         iFound = static_cast<int>(j);
                 }
                 bool bNew = iFound == -1;
@@ -308,8 +308,8 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float afTimeDelta)
                 {
                     unsigned int index = AvoidActorsA.AddUninitialized();
                     pInfo = &AvoidActorsA[index];
-                    pInfo->iActorID = avoidActorsA[i].iActorID;
-                    pInfo->fActorRadius = avoidActorsA[i].fActorRadius;
+                    pInfo->iActorID = avoidActorsA[i].ActorID;
+                    pInfo->fActorRadius = avoidActorsA[i].ActorRadius;
                     pInfo->fTimeSinceLastCheck = 0.0f;
                     pInfo->AvoidNodeLocation = NiPoint3_INFINITY_POINT3;
                 }
@@ -321,10 +321,10 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float afTimeDelta)
                 }
                 const float fMinSpeed = real_40a00000;  // Q14: the speed threshold read once before the copies
                 pInfo->CurrentLocation = pData->Location;
-                pInfo->MovementDirection.x = avoidActorsA[i].unknown00C.x;
-                pInfo->MovementDirection.y = avoidActorsA[i].unknown00C.y;
-                pInfo->MovementDirection.z = avoidActorsA[i].unknown00C.z;
-                pInfo->fMovementSpeed = pData->fMovementSpeed;
+                pInfo->MovementDirection.x = avoidActorsA[i].MovementDirection.x;
+                pInfo->MovementDirection.y = avoidActorsA[i].MovementDirection.y;
+                pInfo->MovementDirection.z = avoidActorsA[i].MovementDirection.z;
+                pInfo->fMovementSpeed = pData->MovementSpeed;
                 pInfo->Priority = avoidActorsA[i].Priority;
 
                 bool bFar = fMinSpeed <= pInfo->fMovementSpeed;

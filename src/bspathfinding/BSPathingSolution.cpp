@@ -253,12 +253,12 @@ struct BSScrapArrayAllocator
     uint32_t capacity;
 };
 
-struct EntryArray
+struct BSTArray_BSPathingNode
 {
-    Entry* data;
-    uint32_t capacity;
+    Entry* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t size;
+    uint32_t iSize;
     uint32_t pad14;
 };
 
@@ -274,7 +274,7 @@ struct BSPathingSolution
     uint64_t pad10[15];
     uint32_t iFirstLoadedVirtualNodeIndex;
     uint32_t iLastLoadedVirtualNodeIndex;
-    EntryArray entries;
+    BSTArray_BSPathingNode CurrentPathingNodes;
     float fGoalRadius;
     bool bIncompletePath;
     bool bRequestGoalUnused;
@@ -287,10 +287,10 @@ void BSPathingSolution::BSPathingSolution_Write(BSPathingStreamWrite& arStream)
     BSPathingStream_Trait_Write_BSVirtualPathingNode(&arStream, &header);
     arStream.WriteUInt(iFirstLoadedVirtualNodeIndex);
     arStream.WriteUInt(iLastLoadedVirtualNodeIndex);
-    uint32_t count = entries.size;
+    uint32_t count = CurrentPathingNodes.iSize;
     arStream.WriteCount(count);
     for (uint32_t i = 0; i < count; ++i)
-        BSPathingNode_Write(&entries.data[i], &arStream);
+        BSPathingNode_Write(&CurrentPathingNodes.pBuffer[i], &arStream);
     arStream.WriteFloat(fGoalRadius);
     arStream.WriteBool(bIncompletePath);
     arStream.WriteBool(bRequestGoalUnused);
@@ -405,10 +405,10 @@ private:
         BSVirtualPathingNode* allocatedNodes;
         BSVirtualPathingNode localNodes[2];
     };
-    unsigned virtualNodeCount;
+    unsigned VirtualPathingNodes_iSize;
     unsigned pathState;
-    unsigned detailStart;
-    unsigned detailEnd;
+    unsigned iFirstLoadedVirtualNodeIndex;
+    unsigned iLastLoadedVirtualNodeIndex;
     BSTArrayHeapAllocator detailedNodesStorage;
     BSTArrayBase detailedNodes;
 
@@ -421,11 +421,11 @@ private:
 // src: PC_PDB_2019 0x14249ca00
 bool BSPathingSolution::IsValid() const
 {
-    bool valid = virtualNodeCount > 1;
+    bool valid = VirtualPathingNodes_iSize > 1;
     if (valid) {
-        if (detailStart != UINT_MAX && detailEnd != UINT_MAX)
+        if (iFirstLoadedVirtualNodeIndex != UINT_MAX && iLastLoadedVirtualNodeIndex != UINT_MAX)
             valid = detailedNodes.size > 1;
-        for (unsigned i = 0; i < virtualNodeCount - 1; ++i) {
+        for (unsigned i = 0; i < VirtualPathingNodes_iSize - 1; ++i) {
             if (!valid)
                 break;
             if (!VirtualNode(i).IsVirtualTeleportDoorNode()) {
@@ -473,12 +473,12 @@ float BSPathingSolution::BSPathingSolution_ComputeVirtualPathLength()
 // @f4 0x14249d2e0  bspathfinding/BSPathingSolution.cpp:1583
 namespace ns_BSPathingSolution_ComputeTotalPathLength {
 // BSTSmallArray<BSVirtualPathingNode,2>: only the element count (at +0x78 inside the array) is used here
-struct VirtualNodeArray
+struct BSTSmallArray_BSVirtualPathingNode_2
 {
-    uint32_t size() const { return uiSize; }
+    uint32_t size() const { return iSize; }
 
     char pad00[0x78];
-    uint32_t uiSize;        // 0x78
+    uint32_t iSize;        // 0x78
     char pad7c[4];
 };
 
@@ -491,7 +491,7 @@ public:
     float ComputeDetailedPathLength() const;
 
     void* pad00;                                        // BSIntrusiveRefCounted
-    VirtualNodeArray VirtualPathingNodes;     // 0x08
+    BSTSmallArray_BSVirtualPathingNode_2 VirtualPathingNodes;     // 0x08
     int iFirstLoadedVirtualNodeIndex;                   // 0x88
     int iLastLoadedVirtualNodeIndex;                    // 0x8c
 };
@@ -523,8 +523,8 @@ float BSPathingSolution::ComputeTotalPathLength() const
 // @f4 0x14249d410  bspathfinding/BSPathingSolution.cpp:655
 namespace ns_BSPathingSolution_ComputeDistanceBetweenParameters {
 struct HermiteSegment {
-  PathPoint cubic, quadratic, linear, origin, displacement;
-  float inversePlanarLengthSquared;
+  PathPoint cubic, quadratic, linear, origin, SplineDelta;
+  float fOneOverDeltaSqrXYLength;
   void BSPathingSpline_ctor();
   void BSPathingSpline_SetKeys_NiPoint3(const PathPoint &, const PathPoint &, const PathPoint &,
                      const PathPoint &, bool);
@@ -623,8 +623,8 @@ private:
 
 class BSPathingNode {
 public:
-    BSPathingLocation PathingLocation;
-    MovementMessage* Action;
+    BSPathingLocation Location;
+    MovementMessage* spActionAtNode;
     NiPoint3 Tangent;
 };
 
@@ -667,15 +667,15 @@ float BSPathingSolution::ComputeDistanceToParameter(float afParameter) const
     for (int i = 0; i < segment; ++i) {
         const BSPathingNode& start = CurrentPathingNodes[i];
         const BSPathingNode& end = CurrentPathingNodes[i + 1];
-        spline.SetKeys(start.PathingLocation.Location, start.Tangent,
-                       end.PathingLocation.Location, end.Tangent, false);
+        spline.SetKeys(start.Location.Location, start.Tangent,
+                       end.Location.Location, end.Tangent, false);
         distance += spline.ApproxLength(0.0f, 1.0f, 2);
     }
 
     const BSPathingNode& start = CurrentPathingNodes[segment];
     const BSPathingNode& end = CurrentPathingNodes[segment + 1];
-    spline.SetKeys(start.PathingLocation.Location, start.Tangent,
-                   end.PathingLocation.Location, end.Tangent, false);
+    spline.SetKeys(start.Location.Location, start.Tangent,
+                   end.Location.Location, end.Tangent, false);
     return spline.ApproxLength(0.0f, afParameter - static_cast<float>(segment), 2) + distance;
 }
 }   // namespace ns_BSPathingSolution_ComputeDistanceToParameter
@@ -691,9 +691,9 @@ struct BSPathingSolution
     bool FindPointOnPath(float apArg2, float apArg3, bool apArg4, void* apArg5, void* apArg6, float apArg7);
 };
 
-struct StackObj80
+struct BSPathingSpline_SqrLengthFromPointFunctor
 {
-    void* m0;
+    void* rPoint;
 };
 
 bool BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*, float, void*);
@@ -702,12 +702,12 @@ bool BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(BSPathingSolution*, v
 bool BSPathingSolution::FindPointOnPath(float afCurrentParameter, float afDist, bool abForward, void* arfNewSplineT, void* arNewPoint, float afTolerance)
 {
     unsigned char startLocation[12];
-    StackObj80 functor;
+    BSPathingSpline_SqrLengthFromPointFunctor functor;
     bool bret = CurrentPathingNodes_iSize > 0;
     if (bret)
     {
         BSPathingSolution_ComputeLocationFromParameter(this, afCurrentParameter, startLocation);
-        functor.m0 = startLocation;
+        functor.rPoint = startLocation;
         bret = BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(this, &functor, afCurrentParameter, afDist, abForward, arfNewSplineT, arNewPoint, afTolerance);
     }
     return bret;
@@ -931,11 +931,11 @@ struct BSPathingSolution
 {
 	char pad00[0x8];
 	Member8_Object VirtualPathingNodes;
-	unsigned int u88;
-	unsigned int u8c;
+	unsigned int iFirstLoadedVirtualNodeIndex;
+	unsigned int iLastLoadedVirtualNodeIndex;
 	Member90_Object CurrentPathingNodes;
-	unsigned char uac;
-	unsigned char uad;
+	unsigned char bIncompletePath;
+	unsigned char bRequestGoalUnused;
     void CopyTo(Arg1* apArg1);
 };
 
@@ -952,12 +952,12 @@ struct Member90_Arg1
 struct Arg1
 {
 	char pad00[0x8];
-	Member8_Arg1 k8;
-	unsigned int u88;
-	unsigned int u8c;
+	Member8_Arg1 VirtualPathingNodes;
+	unsigned int iFirstLoadedVirtualNodeIndex;
+	unsigned int iLastLoadedVirtualNodeIndex;
 	Member90_Arg1 k90;
-	unsigned char uac;
-	unsigned char uad;
+	unsigned char bIncompletePath;
+	unsigned char bRequestGoalUnused;
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
@@ -968,11 +968,11 @@ void BSPathingSolution::CopyTo(Arg1* apDest)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x4a;
-	apDest->u88 = u88;
-	apDest->u8c = u8c;
-	apDest->uac = (unsigned char)uac;
-	apDest->uad = (unsigned char)uad;
-	BSTArray_CopyTo_BSVirtualPathingNode(&VirtualPathingNodes, &apDest->k8);
+	apDest->iFirstLoadedVirtualNodeIndex = iFirstLoadedVirtualNodeIndex;
+	apDest->iLastLoadedVirtualNodeIndex = iLastLoadedVirtualNodeIndex;
+	apDest->bIncompletePath = (unsigned char)bIncompletePath;
+	apDest->bRequestGoalUnused = (unsigned char)bRequestGoalUnused;
+	BSTArray_CopyTo_BSVirtualPathingNode(&VirtualPathingNodes, &apDest->VirtualPathingNodes);
 	BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(&CurrentPathingNodes, &apDest->k90);
 	etMemContextS = v0;
 }
@@ -1034,11 +1034,11 @@ struct ProcessedItem
 {
     uint64_t field00;
     uint64_t field08;
-    uint64_t field10;
-    uint64_t field18;
-    uint64_t field20;
+    uint64_t Location_pNavMesh;
+    uint64_t Location_pNavMeshes;
+    uint64_t Location_spCell;
     uint64_t field28;
-    uint64_t field30;
+    uint64_t spActionAtNode;
 };
 
 struct ItemContainer
@@ -1414,8 +1414,8 @@ static_assert(sizeof(BSPathingNode) == 0x48, "BSPathingNode must be 0x48");
 
 class SqrLengthFromVerticalSegmentFunctor {
 public:
-    NiPoint3 Point;
-    float fHeight;
+    NiPoint3 Top;
+    float Bottom_x;
 };
 
 class BSPathingSpline {
@@ -1618,75 +1618,75 @@ bool BSPathingSolution::FindPointOnPathImpl<SqrLengthFromVerticalSegmentFunctor>
 
 // @f4 0x1424a2870  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSPathingSolution {
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSPathingSolution(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSPathingSolution(BSTScatterTableKernel* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+inline void Fill(BSTScatterTableEntry* entry, BSTScatterTableEntry* next, const uint32_t* key, const uintptr_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableEntry* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSPathingSolution(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSPathingSolution(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(freeEntry, phead->next, aKey, aValue);
-                        phead->next = freeEntry;
+                        Fill(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->next = freeEntry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = freeEntry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -1723,11 +1723,11 @@ struct Item48 {
     uint8_t unk00[0x48];
 };
 
-struct Arg2 {
+struct BSTArray_BSPathingNode_BSScrapArrayAllocator {
     uint8_t unk00[0x08];
-    Item48* items;
+    Item48* pBuffer;
     uint8_t unk10[0x08];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct BSPathingStreamWrite {
@@ -1736,17 +1736,17 @@ struct BSPathingStreamWrite {
     virtual void vfn2() = 0;
     virtual void vfn3() = 0;
     virtual void vfn4(uint32_t n) = 0;
-    bool Write(Arg2* arVal);
+    bool Write(BSTArray_BSPathingNode_BSScrapArrayAllocator* arVal);
 };
 
 extern void BSPathingNode_Write(Item48* it, BSPathingStreamWrite* obj);
 
 // src: reasoned from disassembly
-bool BSPathingStreamWrite::Write(Arg2* arVal) {
-    uint32_t n = arVal->count;
+bool BSPathingStreamWrite::Write(BSTArray_BSPathingNode_BSScrapArrayAllocator* arVal) {
+    uint32_t n = arVal->iSize;
     vfn4(n);
     for (uint32_t i = 0; i < n; ++i) {
-        BSPathingNode_Write(&arVal->items[i], this);
+        BSPathingNode_Write(&arVal->pBuffer[i], this);
     }
     return true;
 }
@@ -1899,7 +1899,7 @@ extern const uint8_t AutoRegisterPathing_vftable_BSPathingSolution;
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -1926,7 +1926,7 @@ Factory* AutoRegisterPathing_ctor_BSPathingSolution(Factory* factory, uint32_t a
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingSolution()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_BSPathingSolution(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_BSPathingSolution(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingSolution(manager);
     }
     factory->vtable = &AutoRegisterPathing_vftable_BSPathingSolution;
@@ -1952,7 +1952,7 @@ namespace ns_BSScrapArray_BSPathingSolution_SmoothHeights_5_SmoothingData_ctor {
 // src: reasoned name (list constructor)
 
 struct PointerListB {
-    void* unk00;                      // 0x00
+    void* pScrapHeap;                      // 0x00
     BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
     BSTArrayBase base;                // 0x18 size
 };
@@ -1961,7 +1961,7 @@ void* BSTArrayBase_ctor(BSTArrayBase* base);
 
 PointerListB* BSScrapArray_BSPathingSolution_SmoothHeights_5_SmoothingData_ctor(PointerListB* self)
 {
-    self->unk00 = 0;
+    self->pScrapHeap = 0;
     self->allocator.data = 0;
     self->allocator.capacity = 0;
     BSTArrayBase_ctor(&self->base);
@@ -2009,17 +2009,17 @@ struct SmallArrayAllocator {
 };
 
 // Small array: the allocator with its 0x70-byte inline buffer, then the element count at +0x78.
-struct SmallPointerArray {
-    SmallArrayAllocator allocator;
+struct BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112 {
+    SmallArrayAllocator ExtendedBuffer;
     BSTArrayBase base;
 
-    SmallPointerArray* BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor();
+    BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112* BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor();
 };
 
 // Constructor: marks the inline buffer as the storage and constructs the element count.
-SmallPointerArray* SmallPointerArray::BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor()
+BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112* BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112::BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_ctor()
 {
-    allocator.capacity = 0x80000000;
+    ExtendedBuffer.capacity = 0x80000000;
     BSTArrayBase_ctor(&base);
     return this;
 }
@@ -2053,23 +2053,23 @@ TargetObject* BSTSmallArray_BSVirtualPathingNode_2_ctor(TargetObject* self) {
 
 // @f4 0x1424a2ec0
 namespace ns_BSScrapArray_BSPathingNode_dtor_BSPathingSolution {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_BSPathingNode_ptr {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_BSPathingNode_dtor_BSPathingSolution();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSPathingNode_ptr* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_BSPathingNode_dtor_BSPathingSolution()
+void BSScrapArray_BSPathingNode_ptr::BSScrapArray_BSPathingNode_dtor_BSPathingSolution()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -2080,9 +2080,9 @@ void AllocatorArray::BSScrapArray_BSPathingNode_dtor_BSPathingSolution()
 // @f4 0x1424a2ef0
 namespace ns_BSScrapArray_BSPathingSolution_SmoothHeights_5_SmoothingData_dtor {
 struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
@@ -2095,7 +2095,7 @@ void BSTArrayBase_dtor(ArrayCount* count);
 // Frees the array's block, empties it and destroys the count.
 void AllocatorArray::BSScrapArray_BSPathingSolution_SmoothHeights_5_SmoothingData_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -2105,23 +2105,23 @@ void AllocatorArray::BSScrapArray_BSPathingSolution_SmoothHeights_5_SmoothingDat
 
 // @f4 0x1424a2f20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_dtor_BSPathingSolution {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_BSPathingNode_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_BSPathingNode_BSScrapArrayAllocator_dtor_BSPathingSolution();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_BSPathingNode_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_BSPathingNode_BSScrapArrayAllocator_dtor_BSPathingSolution()
+void BSTArray_BSPathingNode_ptr_BSScrapArrayAllocator::BSTArray_BSPathingNode_BSScrapArrayAllocator_dtor_BSPathingSolution()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -2132,9 +2132,9 @@ void AllocatorArray::BSTArray_BSPathingNode_BSScrapArrayAllocator_dtor_BSPathing
 // @f4 0x1424a2f50  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_SmoothHeights {
 struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
@@ -2147,7 +2147,7 @@ void BSTArrayBase_dtor(ArrayCount* count);
 // Frees the array's block, empties it and destroys the count.
 void AllocatorArray::BSTArray_dtor_SmoothHeights()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -2167,7 +2167,7 @@ struct Elem {
     uint8_t bytes[56];
 };
 
-struct SmallArr {
+struct BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112 {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -2175,7 +2175,7 @@ struct SmallArr {
         void* buf;
         uint8_t inlineBuf[112];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     void* Data() { return local ? inlineBuf : buf; }
     void Clear();
@@ -2183,17 +2183,17 @@ struct SmallArr {
 
 // Destroys inline or heap elements in a small-buffer array, frees backing storage, and tears down the trailing member.
 // src: reasoned name
-void SmallArr::Clear() {
+void BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112::Clear() {
     if (Data()) {
-        uint32_t n = size;
+        uint32_t n = iSize;
         Elem* p = (Elem*)Data();
         for (uint32_t i = 0; i < n; ++i) {
             BSVirtualPathingNode_dtor(&p[i]);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
 }
 }   // namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_dtor
 
@@ -2208,30 +2208,30 @@ struct MovementMessage
 
 // The pathing location record being assigned.  src: symbol
 // (?FormatPathingLocation@@YAXAEBUPathingLocation@@PEADH@Z gives the type name)
-struct PathingLocation
+struct BSVirtualPathingNode
 {
     uint8_t m_auGap00[0x20];
     MovementMessage* m_pRef20;   // 0x20
     uint8_t m_auGap28[8];
-    MovementMessage* m_pRef30;   // 0x30
+    MovementMessage* spActionAtNode;   // 0x30
 };
 
 // Copies the record's common fields and its first reference member.
 // src: reasoned name
-extern "C" void BSPathingLocation_operator_assign(PathingLocation* self, const PathingLocation* other);
+extern "C" void BSPathingLocation_operator_assign(BSVirtualPathingNode* self, const BSVirtualPathingNode* other);
 
 // src: reasoned name — copy-assigns the pathing location's expired member.
-PathingLocation* BSVirtualPathingNode_operator_assign(PathingLocation* self, const PathingLocation* other)
+BSVirtualPathingNode* BSVirtualPathingNode_operator_assign(BSVirtualPathingNode* self, const BSVirtualPathingNode* other)
 {
     BSPathingLocation_operator_assign(self, other);
 
-    MovementMessage* pNew = other->m_pRef30;
-    MovementMessage* pOld = self->m_pRef30;
+    MovementMessage* pNew = other->spActionAtNode;
+    MovementMessage* pOld = self->spActionAtNode;
     if (pNew != pOld)
     {
         if (pNew != NULL)
             _InterlockedIncrement(&pNew->uiRefCount);
-        self->m_pRef30 = pNew;
+        self->spActionAtNode = pNew;
         if (pOld != NULL)
         {
             if (_InterlockedDecrement(&pOld->uiRefCount) == 0)
@@ -2491,7 +2491,7 @@ struct Elem {
     ~Elem() { BSVirtualPathingNode_dtor(this); }
 };
 
-struct SmallArr {
+struct BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112 {
     uint32_t cap : 31;
     uint32_t local : 1;
     uint32_t pad04;
@@ -2499,7 +2499,7 @@ struct SmallArr {
         void* heapPtr;
         uint8_t inlineBuf[0x70];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     Elem* Data() {
         return local ? (Elem*)inlineBuf : (Elem*)heapPtr;
@@ -2517,9 +2517,9 @@ struct SmallArr {
 
 // Destroys elements in inline-or-heap small array storage and optionally frees buffer.
 // src: reasoned name
-void SmallArr::ClearElements(bool abFreeMemory) {
+void BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112::ClearElements(bool abFreeMemory) {
     if (Data()) {
-        uint32_t n = size;
+        uint32_t n = iSize;
         Elem* p = Data();
         if (n) {
             DestroyItems(p, n);
@@ -2527,7 +2527,7 @@ void SmallArr::ClearElements(bool abFreeMemory) {
         if (abFreeMemory) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_Clear
@@ -2649,8 +2649,8 @@ namespace ns_BSTArray_DestructItems_BSVirtualPathingNode {
 struct ElementReference;
 struct ArrayElement
 {
-    uint8_t elementData[0x30];
-    ElementReference* reference;
+    uint8_t Location[0x30];
+    ElementReference* spActionAtNode;
 };
 
 void BSVirtualPathingNode_dtor(ArrayElement* element);
@@ -2721,14 +2721,14 @@ struct BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Ar
 {
     BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry* BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution();
 
-    BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry* data;     // 0x00
+    BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry* pBuffer;     // 0x00
     uint64_t             capacity; // 0x08
-    uint32_t             size;     // 0x10
+    uint32_t             iSize;     // 0x10
 };
 
 BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Entry* BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution_Array::BSTArray_BSPathingNode_BSTArrayHeapAllocator_GetLast_BSPathingSolution()
 {
-    return &data[size - 1];
+    return &pBuffer[iSize - 1];
 }
 
 // @f4 0x1424a3740  bspathfinding/BSPathingSolution.h:609
@@ -2737,18 +2737,18 @@ struct BSPathingNode {
     uint8_t data[72];
 };
 
-struct Array {
-    BSPathingNode* entries;
+struct BSTArray_BSPathingNode {
+    BSPathingNode* pBuffer;
     uint8_t pad8[0x8];
-    uint32_t count;
+    uint32_t iSize;
 
-    bool Empty() const { return count == 0; }
-    BSPathingNode* Last() { return &entries[count - 1]; }
+    bool Empty() const { return iSize == 0; }
+    BSPathingNode* Last() { return &pBuffer[iSize - 1]; }
 };
 
 struct BSPathingSolution {
     uint8_t pad0[0x90];
-    Array CurrentPathingNodes;
+    BSTArray_BSPathingNode CurrentPathingNodes;
     BSPathingNode* GetLastNode();
 };
 
@@ -2764,36 +2764,36 @@ BSPathingNode* BSPathingSolution::GetLastNode()
 // @f4 0x1424a3770  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathingSolution {
 // BSTScatterTableEntry<uint, IBSTCreator<BSPathingSolution>*>: one slot of the hash table.
-struct UintIBSTCreatorBSPathingSolutionEntry {
-    uint32_t key;
-    void* value;
-    UintIBSTCreatorBSPathingSolutionEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values IBSTCreator<BSPathingSolution>*: the counts of a hash table.
-struct UintIBSTCreatorBSPathingSolutionEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintIBSTCreatorBSPathingSolutionEntry* GetNewEntry(UintIBSTCreatorBSPathingSolutionEntry* entries);
+    BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintIBSTCreatorBSPathingSolutionEntry* UintIBSTCreatorBSPathingSolutionEntryKernel::GetNewEntry(UintIBSTCreatorBSPathingSolutionEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* apTable)
 {
-    UintIBSTCreatorBSPathingSolutionEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -2815,19 +2815,19 @@ struct BSPathingStreamRead {
     virtual void unk20(void* outCount);
 };
 
-struct Target {
-    uint64_t unk00;
-    void* items;
+struct BSTArray_BSPathingNode_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    void* pBuffer;
 };
 
 struct Item {
     uint8_t unk00[0x48];
 };
 
-void BSTArray_BSPathingNode_BSScrapArrayAllocator_SetSize(Target* target, uint32_t count);
+void BSTArray_BSPathingNode_BSScrapArrayAllocator_SetSize(BSTArray_BSPathingNode_BSScrapArrayAllocator* target, uint32_t count);
 void BSPathingNode_Read(Item* item, void* source);
 
-bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Read(BSPathingStreamRead* source, Target* arRetVal)
+bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Read(BSPathingStreamRead* source, BSTArray_BSPathingNode_BSScrapArrayAllocator* arRetVal)
 {
     uint32_t count;
     source->unk20(&count);
@@ -2835,7 +2835,7 @@ bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Read(BSP
 
     for (uint32_t i = 0; i < count; ++i)
     {
-        Item* items = (Item*)arRetVal->items;
+        Item* items = (Item*)arRetVal->pBuffer;
         BSPathingNode_Read(&items[i], source);
     }
 
@@ -2860,17 +2860,17 @@ struct BSPathingStreamRead {
     Vtable* vtable;
 };
 
-struct Container {
-    void* data;
+struct BSTArray_BSPathingNode {
+    void* pBuffer;
 };
 
-extern "C" bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Read(BSPathingStreamRead* self, Container* arRetVal)
+extern "C" bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Read(BSPathingStreamRead* self, BSTArray_BSPathingNode* arRetVal)
 {
     uint32_t isize;
     self->vtable->slot4(self, &isize);
     BSTArray_BSPathingNode_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
     for (uint32_t i = 0; i < isize; ++i) {
-        uint8_t* base = static_cast<uint8_t*>(arRetVal->data);
+        uint8_t* base = static_cast<uint8_t*>(arRetVal->pBuffer);
         BSPathingNode_Read(base + static_cast<uint64_t>(i) * 0x48, self);
     }
     return true;
@@ -3010,18 +3010,18 @@ struct Item {
     uint8_t unk00[0x48];
 };
 
-struct Arr {
-    Item* data;
-    uint32_t capacity;
+struct BSTArray_BSPathingNode {
+    Item* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
     BSTArrayBase base;
 };
 
-void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
+void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove(BSTArray_BSPathingNode* arr, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t size = arr->base.size;
     if (aiHowMany == size) {
-        if (arr->data) {
-            Item* it = arr->data;
+        if (arr->pBuffer) {
+            Item* it = arr->pBuffer;
             if (size) {
                 size_t i = size;
                 do {
@@ -3034,7 +3034,7 @@ void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiIn
         }
         return;
     }
-    Item* it = arr->data + aiIndex;
+    Item* it = arr->pBuffer + aiIndex;
     if (aiHowMany) {
         size_t i = aiHowMany;
         do {
@@ -3044,7 +3044,7 @@ void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiIn
         } while (i);
     }
     uint32_t moveCount = arr->base.size - aiIndex - aiHowMany;
-    arr->base.MoveItems(arr->data, aiIndex, aiIndex + aiHowMany, moveCount, sizeof(Item));
+    arr->base.MoveItems(arr->pBuffer, aiIndex, aiIndex + aiHowMany, moveCount, sizeof(Item));
     arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove
@@ -3052,34 +3052,34 @@ void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove(Arr* arr, uint32_t aiIn
 // @f4 0x1424a3c10  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSPathingSolution_2 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingSolution(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathingSolution(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSPathingSolution_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSPathingSolution_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPathingSolution(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -3091,7 +3091,7 @@ bool BSTScatterTableKernel_SetAt_BSPathingSolution_2(ScatterTable* table, Scatte
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -3314,11 +3314,11 @@ struct Item48 {
     uint8_t unk00[0x48];
 };
 
-struct Arg2 {
+struct BSTArray_BSPathingNode_BSScrapArrayAllocator {
     uint8_t unk00[0x08];
-    Item48* items;
+    Item48* pBuffer;
     uint8_t unk10[0x08];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct BSPathingStreamWrite {
@@ -3332,11 +3332,11 @@ struct BSPathingStreamWrite {
 extern void BSPathingNode_Write(Item48* it, BSPathingStreamWrite* obj);
 
 // src: reasoned from disassembly
-bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Write(BSPathingStreamWrite* arStream, Arg2* arVal) {
-    uint32_t n = arVal->count;
+bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSScrapArrayAllocator_Write(BSPathingStreamWrite* arStream, BSTArray_BSPathingNode_BSScrapArrayAllocator* arVal) {
+    uint32_t n = arVal->iSize;
     arStream->vfn4(n);
     for (uint32_t i = 0; i < n; ++i) {
-        BSPathingNode_Write(&arVal->items[i], arStream);
+        BSPathingNode_Write(&arVal->pBuffer[i], arStream);
     }
     return true;
 }
@@ -3362,20 +3362,20 @@ struct Record
 
 void BSPathingNode_Write(Record* record, BSPathingStreamWrite* stream);
 
-struct RecordArray
+struct BSTArray_BSPathingNode
 {
-    Record* items;   // 0x00
+    Record* pBuffer;   // 0x00
     uint8_t pad08[8];
-    uint32_t count;  // 0x10
+    uint32_t iSize;  // 0x10
 };
 
 // Writes the record count followed by every record.
-bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* arStream, RecordArray* arVal)
+bool BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* arStream, BSTArray_BSPathingNode* arVal)
 {
-    uint32_t isize = arVal->count;
+    uint32_t isize = arVal->iSize;
     arStream->DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i)
-        BSPathingNode_Write(&arVal->items[i], arStream);
+        BSPathingNode_Write(&arVal->pBuffer[i], arStream);
     return true;
 }
 }   // namespace ns_BSPathingStream_Trait_BSTArray_BSPathingNode_BSTArrayHeapAllocator_Write

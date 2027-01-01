@@ -161,7 +161,7 @@ struct WeightedModifier
 class __declspec(align(16)) MovementVector
 {
 public:
-    NiPoint3A Direction;    // 00
+    NiPoint3A EulerAngles;    // 00
     float fSpeed;           // 10
 };
 
@@ -280,19 +280,19 @@ struct BSPathingFaceTarget {
 
     BSPathingFaceTarget& operator=(const BSPathingFaceTarget& target)
     {
-        type = target.type;
-        angle = target.angle;
-        position = target.position;
-        angleTolerance = target.angleTolerance;
-        distanceTolerance = target.distanceTolerance;
+        eType = target.eType;
+        fAngle = target.fAngle;
+        Point = target.Point;
+        fAngleToleranceCCW = target.fAngleToleranceCCW;
+        fAngleToleranceCW = target.fAngleToleranceCW;
         return *this;
     }
 
-    unsigned int type;
-    NiPoint3 position;
-    float angle;
-    float angleTolerance;
-    float distanceTolerance;
+    unsigned int eType;
+    NiPoint3 Point;
+    float fAngle;
+    float fAngleToleranceCCW;
+    float fAngleToleranceCW;
 };
 
 struct MovementActorStateData {
@@ -333,7 +333,7 @@ void MovementAgentActorState::SetFaceTarget(const BSPathingFaceTarget& arNewFace
 // @f4 0x142b3ab10  bspathfinding/MovementAgentActorState.cpp:45
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const char* str);
 };
 
@@ -359,7 +359,7 @@ void BSTScatterTableBase_Rehash_MovementAgent(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 

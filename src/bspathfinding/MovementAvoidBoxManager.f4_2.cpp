@@ -209,7 +209,7 @@ public:
     const hknpBody& getBody(hknpBodyId aBodyId);
 
     uint8_t unknown000[0x20];
-    hknpBody* bodies;   // 0x20, the body manager's array
+    hknpBody* m_bodyManager_m_bodies_m_data;   // 0x20, the body manager's array
     uint8_t unknown028[0x150 - 0x28];
     hknpModifierManager* m_modifierManager;   // 0x150
     uint8_t unknown158[0x690 - 0x158];
@@ -332,7 +332,7 @@ struct hknpBodyId : public hkHandle<hkUint32, 0x7fffffff, struct hknpBodyIdBaseD
 inline const hknpBody& hknpWorld::getBody(hknpBodyId aBodyId)
 {
     hknpReadAccessScope scope(&m_threadSafetyCheck);
-    return bodies[static_cast<int>(aBodyId.value())];
+    return m_bodyManager_m_bodies_m_data[static_cast<int>(aBodyId.value())];
 }
 
 // src: PDB 1.10.155 (struct, member, the defaults)

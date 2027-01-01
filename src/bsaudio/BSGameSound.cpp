@@ -95,7 +95,7 @@ public:
     bool CategoryAttenOverride(const BSGameSound& sound, uint16_t& attenuation);
 
     char managerState[0x210];
-    float masterVolume;
+    float fMasterVolume;
 };
 
 extern "C" BSAudioManager* BSAudioManager_QInstance();
@@ -107,16 +107,16 @@ short AmplitudeToMillibels(float amplitude);
 class BSGameSound {
 public:
     bool Is3DSound() const {
-        bool is3D = static_cast<uint8_t>(soundFlags) & 1;
-        if (outputModel)
-            is3D = outputModel->DoGetAttenuatesWithDistance() && outputModel->DoGetUsesHRTF();
+        bool is3D = static_cast<uint8_t>(uiSoundTypeFlags) & 1;
+        if (pOutputModel)
+            is3D = pOutputModel->DoGetAttenuatesWithDistance() && pOutputModel->DoGetUsesHRTF();
         return is3D;
     }
 
     bool Is2DRadiusSound() const {
-        bool is2DRadius = static_cast<uint8_t>(soundFlags >> 2) & 1;
-        if (outputModel)
-            is2DRadius = outputModel->DoGetAttenuatesWithDistance() && outputModel->DoGetHasSpeakerBias();
+        bool is2DRadius = static_cast<uint8_t>(uiSoundTypeFlags >> 2) & 1;
+        if (pOutputModel)
+            is2DRadius = pOutputModel->DoGetAttenuatesWithDistance() && pOutputModel->DoGetHasSpeakerBias();
         return is2DRadius;
     }
 
@@ -125,34 +125,34 @@ protected:
 
 private:
     char soundState[0x70];
-    const BSISoundCategory* category;
-    const BSISoundOutputModel* outputModel;
+    const BSISoundCategory* pCategory;
+    const BSISoundOutputModel* pOutputModel;
     char playbackState[0x14];
-    uint32_t soundFlags;
+    uint32_t uiSoundTypeFlags;
     char volumeState[0xc];
-    float volume;
+    float fCurrentVolume;
     char envelopeState[0xc];
-    uint16_t staticAttenuation;
-    uint16_t fadeAttenuation;
-    uint16_t distanceAttenuation;
-    uint16_t modulationAttenuation;
+    uint16_t usStaticAttenuation;
+    uint16_t usSystemAttenuation;
+    uint16_t usDistanceAttenuation;
+    uint16_t usFaderAttenuation;
 };
 
 // src: PC_PDB_2019 0x141aeeb70
 short BSGameSound::CalcEffectiveVolumeMillibels() const {
-    float feffectiveVolume = BSAudioManager_QInstance()->masterVolume * volume;
+    float feffectiveVolume = BSAudioManager_QInstance()->fMasterVolume * fCurrentVolume;
     uint16_t uscategoryAtten = 0;
-    if (category) {
-        feffectiveVolume *= category->GetCategoryVolume();
+    if (pCategory) {
+        feffectiveVolume *= pCategory->GetCategoryVolume();
         if (!BSAudioManager_QInstance()->CategoryAttenOverride(*this, uscategoryAtten))
-            uscategoryAtten = category->GetCategoryAttenuation(BSISoundCategoryUtils::kEffectiveAttenuation);
+            uscategoryAtten = pCategory->GetCategoryAttenuation(BSISoundCategoryUtils::kEffectiveAttenuation);
     }
 
     int millibels = BSAudioUtil::AmplitudeToMillibels(feffectiveVolume);
-    const uint16_t uimodelAttenuation = !outputModel ? static_cast<uint16_t>(0) : outputModel->GetStaticAttenuation();
-    millibels -= fadeAttenuation + modulationAttenuation + staticAttenuation + uimodelAttenuation + uscategoryAtten;
+    const uint16_t uimodelAttenuation = !pOutputModel ? static_cast<uint16_t>(0) : pOutputModel->GetStaticAttenuation();
+    millibels -= usSystemAttenuation + usFaderAttenuation + usStaticAttenuation + uimodelAttenuation + uscategoryAtten;
     if (Is3DSound() || Is2DRadiusSound())
-        millibels -= distanceAttenuation;
+        millibels -= usDistanceAttenuation;
     if (millibels > 0)
         return 0;
     return static_cast<short>(millibels < -10000 ? -10000 : millibels);
@@ -298,11 +298,11 @@ struct BSGameSound
     uint8_t pad54[0x4];
     void* __restrict m58; // +0x58
     BSSoundMessage* QueuedMessages_pTail; // +0x60
-    void* __restrict m68; // +0x68
+    void* __restrict spSource; // +0x68
     BSISoundCategory* pCategory; // +0x70
     BSISoundOutputModel* pOutputModel; // +0x78
-    void* __restrict m80; // +0x80
-    void* __restrict m88; // +0x88
+    void* __restrict pEffectChain; // +0x80
+    void* __restrict uiLastPositionSetTime; // +0x88
     void* m90; // +0x90
     __int64 m98; // +0x98
     int uiAlternateID; // +0xa0
@@ -318,8 +318,8 @@ struct BSGameSound
 struct ID
 {
     int32_t m0; // +0x0
-    uint32_t m4; // +0x4
-    int m8; // +0x8
+    uint32_t uiExt; // +0x4
+    int uiDir; // +0x8
 };
 
 extern float NiPoint3_ZERO;
@@ -336,15 +336,15 @@ void* BSGameSound_ctor(BSGameSound* apArg1, ID* arFile)
     (&apArg1->vBeamEnd_y)[0] = NiPoint3_ZERO_y;
     (&apArg1->vBeamEnd_z)[0] = NiPoint3_ZERO_z;
     (&apArg1->File_uiFile)[0] = (&arFile->m0)[0];
-    (&apArg1->File_uiExt)[0] = (&arFile->m4)[0];
-    (&apArg1->File_uiDir)[0] = (&arFile->m8)[0];
+    (&apArg1->File_uiExt)[0] = (&arFile->uiExt)[0];
+    (&apArg1->File_uiDir)[0] = (&arFile->uiDir)[0];
     (&apArg1->m58)[0] = 0;
     (&apArg1->QueuedMessages_pTail)[0] = 0;
-    apArg1->m68 = 0;
+    apArg1->spSource = 0;
     (&apArg1->pCategory)[0] = 0;
     apArg1->pOutputModel = 0;
-    (&apArg1->m80)[0] = 0;
-    (&apArg1->m88)[0] = 0;
+    (&apArg1->pEffectChain)[0] = 0;
+    (&apArg1->uiLastPositionSetTime)[0] = 0;
     (&apArg1->m90)[0] = 0;
     (&apArg1->uiAlternateID)[0] = 0;
     (&apArg1->mb8)[0] = 0;
@@ -383,7 +383,7 @@ class SmartPointer
 public:
     ~SmartPointer() throw()
     {
-        T* ptr = m_ptr;
+        T* ptr = pPtr;
         if (ptr) {
             if (_InterlockedDecrement(&ptr->refCount) == 0) {
                 delete ptr;
@@ -393,9 +393,9 @@ public:
 
     SmartPointer& operator=(T* a_ptr) throw()
     {
-        T* old = m_ptr;
+        T* old = pPtr;
         if (old != a_ptr) {
-            m_ptr = a_ptr;
+            pPtr = a_ptr;
             if (old) {
                 if (_InterlockedDecrement(&old->refCount) == 0) {
                     delete old;
@@ -405,7 +405,7 @@ public:
         return *this;
     }
 
-    T* m_ptr;
+    T* pPtr;
 };
 
 // src: RTTI (BSTSmallArrayHeapAllocatorCore)
@@ -456,15 +456,15 @@ class BSGameSound
 public:
     virtual ~BSGameSound();
 
-    LocalBSTSmallArray<void*> unk08;               // 08
+    LocalBSTSmallArray<void*> MonitorsA;               // 08
     uint8_t unk30[0x28];                               // 30
-    SoundMessageList unk58;                   // 58
-    SmartPointer<BSAudioDataSrcBase> unk68;  // 68
+    SoundMessageList QueuedMessages;                   // 58
+    SmartPointer<BSAudioDataSrcBase> spSource;  // 68
 };
 
 BSGameSound::~BSGameSound()
 {
-    unk68 = 0;
+    spSource = 0;
 }
 }   // namespace ns_BSGameSound_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -531,7 +531,7 @@ public:
 
 struct ReadyOwner {
     char pad[0x78];
-    ReadyCheck* check;
+    ReadyCheck* pOutputModel;
     char pad80[0x94 - 0x80];
     uint8_t flags;
 };
@@ -540,8 +540,8 @@ struct ReadyOwner {
 bool BSGameSound_Is3DSound(ReadyOwner* owner)
 {
     bool bresult = (owner->flags & 1) != 0;
-    if (owner->check) {
-        bresult = owner->check->DoGetAttenuatesWithDistance() && owner->check->DoGetUsesHRTF();
+    if (owner->pOutputModel) {
+        bresult = owner->pOutputModel->DoGetAttenuatesWithDistance() && owner->pOutputModel->DoGetUsesHRTF();
     }
     return bresult;
 }
@@ -559,17 +559,17 @@ public:
 
 struct StateOwner {
     char header[0x78];
-    StateProvider* provider;
+    StateProvider* pOutputModel;
     char pad80[0x14];
-    uint32_t flags;
+    uint32_t uiSoundTypeFlags;
 };
 
 // src: reasoned name (asks the provider when present, otherwise reads flag bit 2)
 bool BSGameSound_Is2DRadiusSound(StateOwner* owner)
 {
-    bool result = (owner->flags >> 2) & 1;
-    if (owner->provider)
-        result = owner->provider->DoGetAttenuatesWithDistance() && owner->provider->DoGetHasSpeakerBias();
+    bool result = (owner->uiSoundTypeFlags >> 2) & 1;
+    if (owner->pOutputModel)
+        result = owner->pOutputModel->DoGetAttenuatesWithDistance() && owner->pOutputModel->DoGetHasSpeakerBias();
     return result;
 }
 
@@ -1523,11 +1523,11 @@ namespace ns_FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator {
 // src: reasoned name unknown; kept as the placeholder.
 // Binary search in a sorted key array: the index of the first key greater than *key, or -1 when there is none.
 
-struct SortedKeys
+struct BSTArray_unsigned_int
 {
-    uint32_t* keys;
+    uint32_t* pBuffer;
     void* unk08;
-    uint32_t count;
+    uint32_t iSize;
 
     static int Compare(const uint32_t& a, const uint32_t& b)
     {
@@ -1541,16 +1541,16 @@ struct SortedKeys
     int32_t FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(const uint32_t* key) const;
 };
 
-int32_t SortedKeys::FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(const uint32_t* arValue) const
+int32_t BSTArray_unsigned_int::FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(const uint32_t* arValue) const
 {
-    if (count != 0)
+    if (iSize != 0)
     {
         uint32_t lo = 0;
-        uint32_t hi = count - 1;
+        uint32_t hi = iSize - 1;
         while (lo != hi)
         {
             uint32_t mid = lo + (hi - lo) / 2;
-            if (Compare(*arValue, keys[mid]) < 0)
+            if (Compare(*arValue, pBuffer[mid]) < 0)
             {
                 if (mid <= lo)
                     break;
@@ -1561,9 +1561,9 @@ int32_t SortedKeys::FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocato
                 lo = mid + 1;
             }
         }
-        if (Compare(*arValue, keys[lo]) < 0)
+        if (Compare(*arValue, pBuffer[lo]) < 0)
             return lo;
-        if (lo == count - 1)
+        if (lo == iSize - 1)
             return -1;
         return lo + 1;
     }
@@ -1574,7 +1574,7 @@ int32_t SortedKeys::FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocato
 // @f4 0x141aefc20  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    RefObject* pPtr;
 
     RefPtr* BSTSmartPointer_operator_assign_BSGameSound(RefObject* other);
 };
@@ -1582,11 +1582,11 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSGameSound(RefObject* other)
 {
-    RefObject* old = object;
+    RefObject* old = pPtr;
     if (other != old) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        pPtr = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }
@@ -1696,14 +1696,14 @@ struct BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast_Array
 {
     uint32_t* BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast();
 
-    uint32_t* data;     // 0x00
+    uint32_t* pBuffer;     // 0x00
     uint64_t  capacity; // 0x08
     uint32_t  size;     // 0x10
 };
 
 uint32_t* BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast_Array::BSTArray_unsigned_int_BSTArrayHeapAllocator_GetLast()
 {
-    return &data[size - 1];
+    return &pBuffer[size - 1];
 }
 
 // @f4 0x141aefd20  bsaudio/BSISoundOutputModel.h:72
@@ -1782,12 +1782,12 @@ struct BSGameSound_PriorityTest_Object
     bool BSGameSound_PriorityTest(const BSGameSound_PriorityTest_Object* apToCompare) const;
 
     uint8_t unk00[0xbe];
-    uint8_t priority; // 0xbe
+    uint8_t ucPriority; // 0xbe
 };
 
 bool BSGameSound_PriorityTest_Object::BSGameSound_PriorityTest(const BSGameSound_PriorityTest_Object* apToCompare) const
 {
-    return priority < apToCompare->priority;
+    return ucPriority < apToCompare->ucPriority;
 }
 
 // @f4 0x141aefd90  bsaudio/BSGameSound.h:367
@@ -1799,12 +1799,12 @@ struct UnkObject {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint32_t unk38;
-    uint8_t unk3C;
+    uint32_t vBeamEnd_z;
+    unsigned char BackupPosition[0xc];
 };
 
 void* BSGameSound_QBackupPosition(UnkObject* self) {
-    return &self->unk3C;
+    return self->BackupPosition;
 }
 
 // @f4 0x141aefda0  bsaudio/BSGameSound.h:182

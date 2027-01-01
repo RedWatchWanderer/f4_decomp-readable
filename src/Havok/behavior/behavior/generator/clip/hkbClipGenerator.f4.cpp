@@ -42,7 +42,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -266,7 +266,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -586,7 +586,7 @@ public:
     const hkaMirroredSkeleton* getMirroredSkeleton() const;
 };
 
-struct hkbGeneratorOutputTrackHeader {
+struct hkbGeneratorOutput_TrackHeader {
     hkInt16 m_capacity;     // +0x00
     hkInt16 m_numData;      // +0x02
     hkInt16 m_dataOffset;   // +0x04
@@ -603,7 +603,7 @@ public:
         int m_masterHeader;
         int m_numTracks;
         int m_pad08[2];
-        hkbGeneratorOutputTrackHeader m_trackHeaders[1];
+        hkbGeneratorOutput_TrackHeader m_trackHeaders[1];
     };
     Tracks* m_tracks;
 
@@ -623,9 +623,9 @@ public:
 class hkbCharacter {
 public:
     unsigned char pad00[0x2a];
-    hkInt16 m_numPoseLocal;          // +0x2a
+    hkInt16 m_numTracksInLod;          // +0x2a
     unsigned char pad2c[0x04];
-    hkbGeneratorOutput* m_worldFromModelOutput; // +0x30
+    hkbGeneratorOutput* m_generatorOutput; // +0x30
     unsigned char pad38[0x40];
     const hkbCharacterSetup* m_setup; // +0x78
 };
@@ -695,8 +695,8 @@ void hkbClipGenerator::generate(const hkbContext& context, const hkbGeneratorOut
     }
 
     hkbCharacter* character = context.m_character;
-    if (character->m_numPoseLocal > -1) {
-        int lim = character->m_numPoseLocal;
+    if (character->m_numTracksInLod > -1) {
+        int lim = character->m_numTracksInLod;
         if (lim < maxNumBones) {
             maxNumBones = lim;
         }
@@ -711,7 +711,7 @@ void hkbClipGenerator::generate(const hkbContext& context, const hkbGeneratorOut
         *this,
         *binding,
         timeOffset,
-        context.m_character->m_worldFromModelOutput->getWorldFromModel(),
+        context.m_character->m_generatorOutput->getWorldFromModel(),
         mirroredSkeleton,
         setup->m_data->m_scale,
         skeleton,
@@ -1014,8 +1014,8 @@ public:
     hkStringPtr m_name;
     hkUint16 m_id;
     hkEnum<CloneState, hkInt8> m_cloneState;
-    hkUint8 m_nodeType;
-    hkbNodeInfo* m_cloneInfo;
+    hkUint8 m_type;
+    hkbNodeInfo* m_nodeInfo;
 };
 
 class hkbGenerator : public hkbNode
@@ -1057,7 +1057,7 @@ public:
     struct Trigger
     {
         float m_time;
-        hkbEventProperty m_event;
+        hkbEventProperty m_eventId;
     };
 
     hkRefPtr<hkaAnimationBinding> m_binding;
@@ -1113,7 +1113,7 @@ class hkbCharacter : public hkReferencedObject
     char m_characterSetup[0x70];
 
 public:
-    hkRefPtr<hkbBehaviorGraph> m_behavior;
+    hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
 };
 
 class hkbContext
@@ -1121,7 +1121,7 @@ class hkbContext
 public:
     __forceinline hkbBehaviorGraph* getRootBehavior() const
     {
-        return m_rootBehavior ? m_rootBehavior : m_character->m_behavior.val();
+        return m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph.val();
     }
     hkbBehaviorGraph* getBehavior() const { return m_behavior; }
 
@@ -1181,7 +1181,7 @@ void hkbClipGenerator::addTriggersFromBindingSet(const hkbContext& context,
             continue;
         }
 
-        const hkbEventProperty& eventProperty = trigger->m_event;
+        const hkbEventProperty& eventProperty = trigger->m_eventId;
         const int externalId = eventProperty.m_id;
         hkbEventPayload* const payload = eventProperty.m_payload.val();
         const hkbBehaviorGraph* behavior = context.getBehavior();
@@ -1413,31 +1413,31 @@ struct hkRefPtr_hkaAnimation
     uint64_t unk00;   // 00
 };
 
-struct hkArray_short_hkContainerHeapAllocator
+struct hkArray_short
 {
-    hkArray_short_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkArray_short_hkContainerHeapAllocator_30
 {
-    hkArray_short_hkContainerHeapAllocator_30() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_short_hkContainerHeapAllocator_30() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkArray_short_hkContainerHeapAllocator_40
 {
-    hkArray_short_hkContainerHeapAllocator_40() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_short_hkContainerHeapAllocator_40() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkEnum_enum_hkaAnimationBinding_BlendHint_signed_bf5a
@@ -1455,7 +1455,7 @@ public:
 
     hkStringPtr m_originalSkeletonName;   // 10
     hkRefPtr_hkaAnimation m_animation;   // 18 hkRefPtr<hkaAnimation>
-    hkArray_short_hkContainerHeapAllocator m_transformTrackToBoneIndices;   // 20 hkArray<short,hkContainerHeapAllocator>
+    hkArray_short m_transformTrackToBoneIndices;   // 20 hkArray<short,hkContainerHeapAllocator>
     hkArray_short_hkContainerHeapAllocator_30 m_floatTrackToFloatSlotIndices;   // 30 hkArray<short,hkContainerHeapAllocator>
     hkArray_short_hkContainerHeapAllocator_40 m_partitionIndices;   // 40 hkArray<short,hkContainerHeapAllocator>
     hkEnum_enum_hkaAnimationBinding_BlendHint_signed_bf5a m_blendHint;   // 50 hkEnum<enum hkaAnimationBinding::BlendHint,signed char>

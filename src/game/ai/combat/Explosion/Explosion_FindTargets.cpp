@@ -71,19 +71,19 @@ struct hknpThreadSafetyCheck {
 
 class hknpCollisionFilter;
 struct hknpClosestPointsQuery {
-    void* filter;
-    uint16_t u08;
-    uint32_t u0c;
-    uint64_t u10;
-    uint8_t u18;
-    void* shape;
-    float u28;   // Q14: a float field cleared with 0.0f; it keeps the 0.0f constant in a saved register
-    uint64_t u30;
+    void* m_filter;
+    uint16_t m_filterData_m_materialId;
+    uint32_t m_filterData_m_collisionFilterInfo;
+    uint64_t m_filterData_m_userData;
+    uint8_t m_levelOfDetail;
+    void* m_shape;
+    float m_maxDistance;   // Q14: a float field cleared with 0.0f; it keeps the 0.0f constant in a saved register
+    uint64_t m_body;
 };
 
 struct hknpCollisionResult {
-    __m128 a;
-    __m128 b;
+    __m128 m_position;
+    __m128 m_normal;
     uint32_t m_fraction;
     uint32_t c24;
     uint32_t m_queryBodyInfo_m_bodyId;
@@ -103,7 +103,7 @@ class hknpCollisionQueryCollector {
 public:
     virtual ~hknpCollisionQueryCollector();
     int m_hints;
-    __m128 aabb;
+    __m128 m_earlyOutThreshold;
 };
 
 class hknpAllHitsCollector : public hknpCollisionQueryCollector {
@@ -194,11 +194,11 @@ void hknpBSWorld_markForRead(hknpBSWorld* w) throw();
 void hknpBSWorld_unmarkForRead(hknpBSWorld* w) throw();
 void hknpBSWorld_unmarkForWrite(hknpBSWorld* w) throw();
 
-struct hknpBodyId { unsigned value; };
+struct hknpBodyId { unsigned m_value; };
 class bhkNPCollisionObject {
 public:
     char objectState[0x10];
-    NiAVObject* sceneObject;
+    NiAVObject* m_pkSceneObject;
     static bhkNPCollisionObject* Getbhk(const hknpBSWorld* world, const hknpBodyId& id);
     bool IsTrigger() const;
     bool IsBodyStaticOrKeyframed() const;
@@ -477,7 +477,7 @@ public:
     uint8_t pad30[0xb8 - 0x30];
     TESObjectCELL* pParentCell;
     uint8_t padc0[0xd0 - 0xc0];
-    NiPoint3A location;
+    NiPoint3A data_Location;
     uint8_t pade0[0x110 - 0xe0];
     static TESObjectREFR* FindReferenceFor3D(NiAVObject* apObj) throw();
 };
@@ -490,8 +490,8 @@ public:
 };
 
 struct SmartPtr {
-    TESObjectREFR* ptr;
-    SmartPtr() : ptr(0) {}
+    TESObjectREFR* m_pObject;
+    SmartPtr() : m_pObject(0) {}
 
 };
 bool ResolveHandle(const unsigned* handle, SmartPtr& out) throw();
@@ -505,13 +505,13 @@ class Explosion : public TESObjectREFR {
 public:
     hknpClosestUniqueBodyIdHitCollector collector;
     uint8_t pad53c[0x53c - 0x110 - sizeof(hknpClosestUniqueBodyIdHitCollector)];
-    float radius;
+    float fOuterRadius;
     uint8_t pad540[0x590 - 0x540];
     unsigned hExplodedRef;
     uint8_t pad594[0x5f8 - 0x594];
-    unsigned flags;
+    unsigned uiFlags;
     class ExplosionTarget { public:
-        uint32_t unk00;
+        uint32_t hRef;
         uint32_t bFlag0 : 1;
         uint32_t bFlag1 : 1;
         uint32_t bFlag2 : 1;
@@ -558,13 +558,13 @@ public:
 };
 
 struct FindTargetsVisitor {
-    Actor** ppactor;
-    hknpSphereShape** ppquerySphere;
-    hknpClosestPointsQuery* pquery;
-    hknpBSWorld** ppphysicsWorld;
-    hkTransformf* pqueryTransf;
-    Explosion* pexplosion;
-    Explosion::ExplosionTarget** pptargetEntry;
+    Actor** pactor;
+    hknpSphereShape** pquerySphere;
+    hknpClosestPointsQuery* query;
+    hknpBSWorld** pphysicsWorld;
+    hkTransformf* queryTransf;
+    Explosion* __this;
+    Explosion::ExplosionTarget** ptargetEntry;
 };
 void BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(NiAVObject* apNode, FindTargetsVisitor& arVisitor);
 
@@ -579,42 +579,42 @@ void Explosion::FindTargets()
     hknpSphereShape* pquerySphere;
     hkVector4f location;
 
-    Explosion::ExplosionTarget* pplayerEntry = AddTarget(pPlayer_2, false, true, (pPlayer_2->location - this->location).SqrLength());
+    Explosion::ExplosionTarget* pplayerEntry = AddTarget(pPlayer_2, false, true, (pPlayer_2->data_Location - this->data_Location).SqrLength());
 
     Actor* pownerActor;
     {
         SmartPtr spexp;
         ResolveHandle(&hExplodedRef, spexp);
         pownerActor = 0;
-        if (spexp.ptr)
+        if (spexp.m_pObject)
         {
-            if (spexp.ptr->formType == 0x41)
-                pownerActor = static_cast<Actor*>(spexp.ptr);
-            spexp.ptr->Release();
+            if (spexp.m_pObject->formType == 0x41)
+                pownerActor = static_cast<Actor*>(spexp.m_pObject);
+            spexp.m_pObject->Release();
         }
     }
 
     CollisionShapeObj* pcol = GetCollisionShape();
-    const NiPoint3A* ploc = pcol ? &pcol->location : &this->location;
+    const NiPoint3A* ploc = pcol ? &pcol->location : &this->data_Location;
     locationNi.x = ploc->x;
     locationNi.y = ploc->y;
     locationNi.z = ploc->z;
     location = locationNi.ToHk();
     collector.SetCenter(location);
 
-    hknpSphereShape* psphere = new (shapeBuffer) hknpSphereShape(hkVector4f::getZero(), fBS2HkScaleSC_Explosion * radius);
+    hknpSphereShape* psphere = new (shapeBuffer) hknpSphereShape(hkVector4f::getZero(), fBS2HkScaleSC_Explosion * fOuterRadius);
     psphere->setMemorySizeAndFlags(0);
     pquerySphere = psphere;
 
     // Q14: query fields are filled in this order to give the original store order
-    query.u08 = 0xffff;
-    query.u0c = 0;
-    query.u10 = 0;
-    query.filter = 0;
-    query.u18 = 0;
-    query.u28 = 0.0f;
-    query.shape = psphere;
-    query.u30 = 0;
+    query.m_filterData_m_materialId = 0xffff;
+    query.m_filterData_m_collisionFilterInfo = 0;
+    query.m_filterData_m_userData = 0;
+    query.m_filter = 0;
+    query.m_levelOfDetail = 0;
+    query.m_maxDistance = 0.0f;
+    query.m_shape = psphere;
+    query.m_body = 0;
 
     bhkWorld* phavokWorld = pParentCell ? pParentCell->GetHavokWorld() : 0;
     if (phavokWorld)
@@ -626,8 +626,8 @@ void Explosion::FindTargets()
 
     if (pphysicsWorld)
     {
-        query.u0c = 0x6002d;
-        query.filter = pphysicsWorld->getShape();
+        query.m_filterData_m_collisionFilterInfo = 0x6002d;
+        query.m_filter = pphysicsWorld->getShape();
         queryTransf.getTranslation() = location;
         {
             WorldReadLocker locker(pParentCell->GetHavokWorld());
@@ -641,9 +641,9 @@ void Explosion::FindTargets()
     {
         const hknpCollisionResult& hit = collector.getHits()[i];
         hknpBodyId bodyId;
-        bodyId.value = hit.m_hitBodyInfo_m_bodyId;
+        bodyId.m_value = hit.m_hitBodyInfo_m_bodyId;
         bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(pphysicsWorld, bodyId);
-        NiAVObject* pav = pcolObj ? pcolObj->sceneObject : 0;
+        NiAVObject* pav = pcolObj ? pcolObj->m_pkSceneObject : 0;
         TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(pav);
         if (pref)
         {
@@ -657,7 +657,7 @@ void Explosion::FindTargets()
                 if (pref != pPlayer_2 && pref != pownerActor)
                 {
                     NiPoint3A hitLocation(_mm_mul_ps(_mm_load_ps(reinterpret_cast<const float*>(&hit)), vHk2BSScaleSC_Explosion));
-                    ptargetEntry = AddTarget(pref, false, bbodyFlag, (hitLocation - this->location).SqrLength());
+                    ptargetEntry = AddTarget(pref, false, bbodyFlag, (hitLocation - this->data_Location).SqrLength());
                 }
                 else if (pref == TESObjectREFR_pPlayerRefr)
                     ptargetEntry = pplayerEntry;
@@ -673,6 +673,6 @@ void Explosion::FindTargets()
             pref->Release();
         }
     }
-    flags |= 2;
+    uiFlags |= 2;
 }
 

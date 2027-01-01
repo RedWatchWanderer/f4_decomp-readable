@@ -115,7 +115,7 @@ struct SkyShaderLoadData {
 // src: RTTI (.?AVBSSkyShaderProperty@@, a BSShaderProperty); the fields this function loads
 struct BSSkyShaderProperty {
     uint8_t unk00[0x98];
-    uint8_t name[8];        // 98 (a BSFixedString)
+    uint8_t TextureFilename[8];        // 98 (a BSFixedString)
     uint8_t unkA0[4];
     uint16_t usCloudLayer;    // A4
     uint8_t unkA6[2];
@@ -136,7 +136,7 @@ void LoadBinary(BSSkyShaderProperty* property, NiStream& kStream)
     SkyShaderLoadData mat;
     BSShaderMaterial_ctor(&mat);
     BSShaderProperty_LoadBinary_BSShaderMaterial(property, kStream, &mat);
-    NiStream_LoadCStringAsFixedString(kStream, property->name);
+    NiStream_LoadCStringAsFixedString(kStream, property->TextureFilename);
     SkyShaderLoadBinary(kStream, property->SkyObjectType);
     if (property->SkyObjectType == 3) {
         property->usCloudLayer = static_cast<uint16_t>(BSSkyShaderProperty_uiCurrentCloudLayer++);
@@ -185,9 +185,9 @@ struct NiStream {
 
 struct BSSkyShaderProperty {
     char unknown0[0x98];
-    const char* name;
+    const char* TextureFilename;
     char unknown1[8];
-    uint32_t propertyValue;
+    uint32_t SkyObjectType;
 
     void SaveBinary(NiStream& stream);
 };
@@ -199,9 +199,9 @@ void NiStream_SaveCString(NiStream* stream, const char* name);
 void BSSkyShaderProperty::SaveBinary(NiStream& kStream)
 {
     BSShaderProperty_SaveBinary(this, &kStream);
-    NiStream_SaveCString(&kStream, BSFixedString_QString(&name));
+    NiStream_SaveCString(&kStream, BSFixedString_QString(&TextureFilename));
     NiBinaryStream* output = kStream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(&propertyValue, sizeof(propertyValue));
+    output->m_uiAbsoluteCurrentPos += output->Write(&SkyObjectType, sizeof(SkyObjectType));
 }
 }   // namespace ns_BSSkyShaderProperty_SaveBinary
 
@@ -267,14 +267,14 @@ public:
     virtual ~NiRefObject() throw();
     virtual void DeleteThis() throw();
 
-    volatile long refCount;   // 0x08
+    volatile long m_uiRefCount;   // 0x08
 };
 
 inline void Release(NiRefObject* p) throw()
 {
     if (p)
     {
-        unsigned newRefCount = (unsigned)_InterlockedDecrement(&p->refCount);
+        unsigned newRefCount = (unsigned)_InterlockedDecrement(&p->m_uiRefCount);
         if (newRefCount == 0)
             p->DeleteThis();
     }
@@ -301,9 +301,9 @@ public:
     BSSkyShaderProperty();
     virtual ~BSSkyShaderProperty() throw();
 
-    uint32_t color[4];                         // 0x70
-    NiRefObject* textures[3];     // 0x80
-    FixedString name;             // 0x98
+    uint32_t VertexColor[4];                         // 0x70
+    NiRefObject* spTexture[3];     // 0x80
+    FixedString TextureFilename;             // 0x98
     uint32_t fBlendValue;
     uint16_t usCloudLayer;
     uint16_t pad_a6;
@@ -312,25 +312,25 @@ public:
 
 BSSkyShaderProperty::BSSkyShaderProperty()  // src: PC_PDB_2019 0x14287c260
 {
-    color[0] = 0; color[1] = 0; color[2] = 0; color[3] = 0;
-    NiRefObject** tex = textures;
+    VertexColor[0] = 0; VertexColor[1] = 0; VertexColor[2] = 0; VertexColor[3] = 0;
+    NiRefObject** tex = spTexture;
     tex[0] = 0;
     tex[1] = 0;
     tex[2] = 0;
-    BSFixedString_ctor(&name);
+    BSFixedString_ctor(&TextureFilename);
     fBlendValue = 0;
     SkyObjectType = 8;
     usCloudLayer = 0;
-    color[0] = NiColorA_WHITE;
-    color[1] = NiColorA_WHITE_g;
-    color[2] = NiColorA_WHITE_b;
-    color[3] = NiColorA_WHITE_a;
+    VertexColor[0] = NiColorA_WHITE;
+    VertexColor[1] = NiColorA_WHITE_g;
+    VertexColor[2] = NiColorA_WHITE_b;
+    VertexColor[3] = NiColorA_WHITE_a;
     for (int i = 0; i < 3; ++i)
     {
-        NiRefObject* p = textures[i];
+        NiRefObject* p = spTexture[i];
         if (p)
         {
-            textures[i] = 0;
+            spTexture[i] = 0;
             Release(p);
         }
     }
@@ -342,8 +342,8 @@ namespace ns_BSSkyShaderProperty_dtor {
 struct BSSkyShaderProperty;
 struct Object2;
 struct NiRefObject;
-struct Object4;
-struct Object5;
+struct BSFixedString;
+struct BSStringPool_Entry;
 
 struct BSSkyShaderProperty
 {
@@ -371,16 +371,16 @@ struct NiRefObject
     int m_uiRefCount;
 };
 
-struct Object4
+struct BSFixedString
 {
-    Object5* m0;
+    BSStringPool_Entry* pData;
 };
 
-struct Object5
+struct BSStringPool_Entry
 {
     virtual void vf0();
     virtual void DeleteThis();
-    int m_uiRefCount;
+    int uiFlags;
 };
 
 extern unsigned char BSSkyShaderProperty_vftable[];
@@ -411,16 +411,16 @@ void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
         cur = (Object2*)((uint8_t*)cur + 0x8);
         count = count - 1;
     } while (count != 0);
-    Object4* cur2 = (Object4*)((uint8_t*)apArg1 + 0x98);
+    BSFixedString* cur2 = (BSFixedString*)((uint8_t*)apArg1 + 0x98);
     BSFixedString_dtor(cur2);
     int count2 = 2;
     do
     {
-        Object4* value2 = (Object4*)((uint8_t*)cur2 - 0x8);
-        if (value2->m0 != 0)
+        BSFixedString* value2 = (BSFixedString*)((uint8_t*)cur2 - 0x8);
+        if (value2->pData != 0)
         {
-            Object5* ptr = value2->m0;
-            long refCount2 = _InterlockedDecrement((long*)&ptr->m_uiRefCount);
+            BSStringPool_Entry* ptr = value2->pData;
+            long refCount2 = _InterlockedDecrement((long*)&ptr->uiFlags);
             if (refCount2 == 0)
             {
                 ptr->DeleteThis();
@@ -451,14 +451,14 @@ public:
 
 struct SkyShaderProperty {
     char base[0x80];
-    SkyTexture* textures[3];
+    SkyTexture* spTexture[3];
 };
 
 int BSSkyShaderProperty_ForEachTexture(SkyShaderProperty* property, SkyTextureVisitor* arVisitor)
 {
     int ires;
     for (int i = 0; i < 3; ++i) {
-        ires = arVisitor->Visit(property->textures[i]);
+        ires = arVisitor->Visit(property->spTexture[i]);
         if (ires <= 0)
             break;
     }

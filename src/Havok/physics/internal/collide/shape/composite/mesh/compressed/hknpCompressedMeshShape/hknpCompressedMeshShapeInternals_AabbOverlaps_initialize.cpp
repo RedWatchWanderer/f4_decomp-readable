@@ -43,7 +43,7 @@ struct hkcdStaticMeshTreeBase : hkcdStaticTree::Tree<hkcdStaticTree::DynamicStor
 {
     struct CodecParameters
     {
-        hkVector4f m_offset;
+        hkVector4f m_origin;
         hkVector4f m_scale;
     };
 
@@ -90,7 +90,7 @@ struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
             hkVector4f invBitScales;
             invBitScales.load<4>(hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64);
             domain.getExtents(params.m_scale);
-            params.m_offset = domain.m_min;
+            params.m_origin = domain.m_min;
             params.m_scale.mul(invBitScales);
         }
 

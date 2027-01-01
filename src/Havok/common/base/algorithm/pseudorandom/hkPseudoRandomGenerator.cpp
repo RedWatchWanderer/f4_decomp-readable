@@ -233,7 +233,7 @@ namespace ns_hkPseudoRandomGenerator_getRandomVectorRange {
 class hkVector4f
 {
 public:
-    __m128 unknown000;
+    __m128 m_quad;
 };
 
 class hkPseudoRandomGenerator
@@ -247,7 +247,7 @@ void hkPseudoRandomGenerator::getRandomVectorRange(const hkVector4f &min, const 
 {
     hkVector4f t;
     getRandomVector01(t);
-    vecOut.unknown000 = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(max.unknown000, min.unknown000), t.unknown000), min.unknown000);
+    vecOut.m_quad = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(max.m_quad, min.m_quad), t.m_quad), min.m_quad);
 }
 }   // namespace ns_hkPseudoRandomGenerator_getRandomVectorRange
 

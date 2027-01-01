@@ -117,16 +117,16 @@ class BGSBodyPart
 {
 public:
     char cPad000[0x115];
-    unsigned char ucPartType;      // 0x115
-    unsigned char ucFlags;         // 0x116
-    unsigned char ucToHitChance;   // 0x117
+    unsigned char Data_cType;      // 0x115
+    unsigned char Data_cHealthPercent;         // 0x116
+    unsigned char Data_cToHitChance;   // 0x117
 };
 
 class BGSAimModel
 {
 public:
     char cPad000[0x24];
-    float fConeMinDegrees;   // 0x24
+    float AimModelData_fAimModelMaxConeDegrees;   // 0x24
 };
 
 // src: PC_PDB_2019 class TESObjectWEAP: its own InstanceData at 0x198.
@@ -145,7 +145,7 @@ public:
         char cPad090[0xd4 - 0x90];
         float fMaxRange;             // 0xd4
         char cPad0d8[0x137 - 0xd8];
-        signed char cType;           // 0x137
+        signed char eType;           // 0x137
     };
 
     char cPad000[0x198];
@@ -188,9 +188,9 @@ struct IsCrippleableLimb {};
 // src: PC_PDB_2019 lambda_057807cb1de61585380160c06cc4c0cd (the ForEachPart functor): counts the player's crippled limbs.
 struct lambda_057807cb1de61585380160c06cc4c0cd
 {
-    unsigned int& uiCrippledLimbs;
-    Actor* pPlayer;
-    const IsCrippleableLimb& kIsLimb;
+    unsigned int& uicount;
+    Actor* arActor;
+    const IsCrippleableLimb& arFunc;
 };
 
 extern Actor* pPlayer_2;   // the player
@@ -236,7 +236,7 @@ float CombatFormulas::GetVATSChanceToHit(TESObjectREFR& arTarget, BGSObjectInsta
 {
     float fVisibility = fVATSChancePartVisibilityMax.uValue.f > 0 ? Clamp(afPartPercentVisible / fVATSChancePartVisibilityMax.uValue.f, 0, 1) : 1;
     float fAccuracy = aWeapon.pObject ? CalcWeaponAccuracy(aWeapon, pPlayer_2) : 1;
-    float fBodyTerm = apTargetedLimb ? apTargetedLimb->ucToHitChance : fVATSChanceNonActorBodyTerm.uValue.f;
+    float fBodyTerm = apTargetedLimb ? apTargetedLimb->Data_cToHitChance : fVATSChanceNonActorBodyTerm.uValue.f;
     Actor* pPlayer = pPlayer_2;
     const ActorValueInfo* pPerception = ActorValue::QInstance().pPERCEPTION;
     float fPerception = pPlayer->kActorValues.GetActorValue(*pPerception);
@@ -265,7 +265,7 @@ float CombatFormulas::GetVATSChanceToHit(TESObjectREFR& arTarget, BGSObjectInsta
     BGSAimModel* paimModel = aWeapon.pObject ? aWeapon.GetAimModel() : 0;
     if (paimModel)
     {
-        float fCone = Clamp(paimModel->fConeMinDegrees / fVATSChanceConeDistanceMaxDegrees.uValue.f, 0, 1);
+        float fCone = Clamp(paimModel->AimModelData_fAimModelMaxConeDegrees / fVATSChanceConeDistanceMaxDegrees.uValue.f, 0, 1);
         float fConeDistance = (1 - fCone) * fVATSChanceConeDistanceMult.uValue.f + fVATSChanceConeDistanceOffset.uValue.f;
         if (fConeDistance > 0)
             fdistanceTerm += fVATSChanceConeDistanceBonus.uValue.f * Clamp(1 - fDistance / fConeDistance, 0, 1);
@@ -273,11 +273,11 @@ float CombatFormulas::GetVATSChanceToHit(TESObjectREFR& arTarget, BGSObjectInsta
     float fchanceToHit = (fVATSChancePerceptionMultiplier.uValue.f * fPerception + fVATSChanceWeaponBaseMultiplier.uValue.f * fAccuracy + fVATSChanceWeaponPerceptionOffset.uValue.f)
         * (fArmCondition * fVisibility) * (fVATSChanceBodyPartMultiplier.uValue.f * fBodyTerm + fVATSChanceBodyPartOffset.uValue.f)
         * (fVATSChanceDistanceMultiplier.uValue.f * fdistanceTerm + fVATSChanceDistanceOffset.uValue.f) + fVATSChanceOffset.uValue.f;
-    if (aWeapon.pObject && static_cast<unsigned int>(aWeapon.pObject->weaponData.cType + 1) > 7)
+    if (aWeapon.pObject && static_cast<unsigned int>(aWeapon.pObject->weaponData.eType + 1) > 7)
     {
         if (fVisibility > 0)
         {
-            if (apTargetedLimb && (apTargetedLimb->ucPartType == 1 || apTargetedLimb->ucPartType == 5))
+            if (apTargetedLimb && (apTargetedLimb->Data_cType == 1 || apTargetedLimb->Data_cType == 5))
                 BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(122), pPlayer_2, &aWeapon, &fchanceToHit);
             BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(123), pPlayer_2, &fchanceToHit);
         }

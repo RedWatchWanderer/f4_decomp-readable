@@ -560,11 +560,11 @@ void __cdecl atexit_UserEvents_QForceRelease_ForceReleaseStr();        // destro
 class InputEvent
 {
 public:
-    InputEvent() : eDevice(-1), iDeviceID(0), eEventType(7), pNext(0), uiTimeCode(-1), eHandled(0) {}
+    InputEvent() : eDevice(-1), _DeviceID(0), eEventType(7), pNext(0), uiTimeCode(-1), eHandled(0) {}
     virtual ~InputEvent() {}
 
     int eDevice;              // 0x08
-    int iDeviceID;            // 0x0c
+    int _DeviceID;            // 0x0c
     int eEventType;           // 0x10
     InputEvent* pNext;        // 0x18
     int uiTimeCode;           // 0x20
@@ -582,9 +582,9 @@ public:
 class ButtonEvent : public IDEvent
 {
 public:
-    ButtonEvent() : uiIDCode(-1), bDisabled(false), fValue(0.0f), fHeldDownSecs(0.0f) { eEventType = IET_BUTTON; }
+    ButtonEvent() : iIDCode(-1), bDisabled(false), fValue(0.0f), fHeldDownSecs(0.0f) { eEventType = IET_BUTTON; }
 
-    int uiIDCode;             // 0x30
+    int iIDCode;             // 0x30
     bool bDisabled;           // 0x34
     float fValue;             // 0x38
     float fHeldDownSecs;      // 0x3c
@@ -714,12 +714,12 @@ struct PlayerControls {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
     uint32_t unk1d4;
-    BSSpinLock lock;
+    BSSpinLock ActorArraySpinLock;
 };
 
 // Removes handle from the list under the lock.
 void PlayerControls::PlayerControls_UnregisterActor(const layout::BSPointerHandle_Actor* arHandle) {
-    BSAutoLock locker(&lock);
+    BSAutoLock locker(&ActorArraySpinLock);
     int32_t found = -1;
     uint32_t count = base.size;
     for (uint32_t i = 0; i < count; ++i) {
@@ -1501,8 +1501,8 @@ struct ToggleRunHandler : public PlayerInputHandler {
 };
 
 struct BSTSmartPointer {
-    void* pObject;
-    __forceinline BSTSmartPointer() : pObject(0) {}
+    void* pPtr;
+    __forceinline BSTSmartPointer() : pPtr(0) {}
 };
 
 struct ActivateHandler : public HeldStateHandler {
@@ -1735,10 +1735,10 @@ namespace ns_PlayerControls_lambda_3d28f62d_operator_call {
 // Raised when a tutorial message is shown.
 class TutorialEvent {
 public:
-    TutorialEvent(const BSFixedString& aText) : text(aText), target(0) {}
+    TutorialEvent(const BSFixedString& aText) : EventName(aText), pAssocMsg(0) {}
 
-    BSFixedString text;      // +0x00
-    uintptr_t target;        // +0x08
+    BSFixedString EventName;      // +0x00
+    uintptr_t pAssocMsg;        // +0x08
 };
 
 template <class T>
@@ -1787,11 +1787,11 @@ public:
 };
 
 // The pending power-attack delays of a weapon.
-struct PowerAttackDelayState {
+struct AttackBlockHandler {
     uint8_t unknown000[0x38];
-    int32_t initialized;                                            // +0x38
-    const SettingT<INISettingCollection>* initialDelay;             // +0x40
-    const SettingT<INISettingCollection>* subsequentDelay;          // +0x48
+    int32_t eCheckForPowerAttack;                                            // +0x38
+    const SettingT<INISettingCollection>* pInitialDelay;             // +0x40
+    const SettingT<INISettingCollection>* pSubsequentDelay;          // +0x48
 };
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -1803,15 +1803,15 @@ extern SettingT<INISettingCollection> fSubsequentPowerAttackDelay_G;
 
 // The handler that toggles iron sights and arms the power-attack delays.
 struct PlayerControlsActionHandler {
-    bool* pCondition;                        // +0x00
-    PowerAttackDelayState* pDelayState;      // +0x08
+    bool* bgunWeapon;                        // +0x00
+    AttackBlockHandler* __this;      // +0x08
 
     void operator()();
 };
 
 void PlayerControlsActionHandler::operator()()
 {
-    if (*pCondition) {
+    if (*bgunWeapon) {
         if (pPlayer_2->CanEnterIronSights()) {
             if (pPlayer_2->ChangeGunState(GUN_STATE_IRONSIGHTS)) {
                 BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorialEvents.Notify(TutorialEvent(BSFixedString("IronSightsEntered")));
@@ -1821,10 +1821,10 @@ void PlayerControlsActionHandler::operator()()
         BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DEFAULT_OBJECT_ATTACK, ActionInput::PRIORITY_NORMAL);
         const bool inIronSights = (pPlayer_2->flags >> 4) & 1;
         if (!inIronSights) {
-            if (!pDelayState->initialized) {
-                pDelayState->initialDelay = &fInitialPowerAttackDelay_G;
-                pDelayState->subsequentDelay = &fSubsequentPowerAttackDelay_G;
-                pDelayState->initialized = 1;
+            if (!__this->eCheckForPowerAttack) {
+                __this->pInitialDelay = &fInitialPowerAttackDelay_G;
+                __this->pSubsequentDelay = &fSubsequentPowerAttackDelay_G;
+                __this->eCheckForPowerAttack = 1;
             }
         }
     }
@@ -1841,7 +1841,7 @@ class TBO_InstanceData
 public:
 	virtual void FUN_dtr_TBO_InstanceData(int a_delete);  // vtable slot 0
 
-	volatile long refCount;  // 08
+	volatile long uiRefCount;  // 08
 };
 
 // src: PDB 1.10.155
@@ -1874,7 +1874,7 @@ inline BGSObjectInstance::BGSObjectInstance(const BGSObjectInstance& a_other)
 inline BGSObjectInstance::~BGSObjectInstance()
 {
 	TBO_InstanceData* data = spInstanceData;
-	if (data != nullptr && _InterlockedDecrement(&data->refCount) == 0)
+	if (data != nullptr && _InterlockedDecrement(&data->uiRefCount) == 0)
 		data->FUN_dtr_TBO_InstanceData(1);
 }
 
@@ -1887,8 +1887,8 @@ inline BGSObjectInstance& BGSObjectInstance::operator=(const BGSObjectInstance& 
 // src: PDB 1.10.155
 struct EquippedWeapon
 {
-	BGSObjectInstance item;  // 00
-	BGSEquipSlot* equipSlot;         // 10
+	BGSObjectInstance Item;  // 00
+	BGSEquipSlot* pEquipSlot;         // 10
 	void* data;              // 20
 };
 
@@ -1909,9 +1909,9 @@ struct ThrowWeaponCapture
 unsigned int PlayerControls_lambda_77ee99e2_operator_call(ThrowWeaponCapture* a_self, const EquippedWeapon& arEquippedWeapon)
 {
 	unsigned int result = 0;
-	unsigned char type = arEquippedWeapon.item.pObject->eType;
+	unsigned char type = arEquippedWeapon.Item.pObject->eType;
 	*a_self->thrownWeapon = (unsigned char)(type - 10) <= 1
-		? BGSObjectInstance(arEquippedWeapon.item)
+		? BGSObjectInstance(arEquippedWeapon.Item)
 		: BGSObjectInstance(nullptr, nullptr);
 	result = a_self->thrownWeapon->pObject == nullptr;
 	return result;
@@ -1931,14 +1931,14 @@ struct TBO_InstanceData
     long uiRefCount;
 };
 
-struct HandleGuard
+struct BGSObjectInstance
 {
-    void* object;
-    TBO_InstanceData* owner;
+    void* pObject;
+    TBO_InstanceData* spInstanceData;
 
-    ~HandleGuard()
+    ~BGSObjectInstance()
     {
-        TBO_InstanceData* held = owner;
+        TBO_InstanceData* held = spInstanceData;
         if (held && _InterlockedDecrement(&held->uiRefCount) == 0)
             held->unk00(1);
     }
@@ -1952,15 +1952,15 @@ struct BSFixedString
 struct Event
 {
     void* vtable;
-    int32_t field08;
-    int32_t field0c;
-    int32_t field10;
-    uint64_t field18;
-    uint32_t field20;
-    int32_t field24;
-    BSFixedString name;
-    int32_t field30;
-    uint8_t field34;
+    int32_t eDevice;
+    int32_t _DeviceID;
+    int32_t eEventType;
+    uint64_t pNext;
+    uint32_t uiTimeCode;
+    int32_t eHandled;
+    BSFixedString strUserEvent;
+    int32_t iIDCode;
+    uint8_t bDisabled;
     uint64_t field38;
 };
 
@@ -1990,7 +1990,7 @@ extern char IDEvent_vftable[];
 extern char ButtonEvent_vftable[];
 
 void AttackBlockHandler_UpdateAttackTimer(AttackBlockHandler* object);
-void Actor_GetEquippedItem(void* context, HandleGuard* handle, uint32_t mode);
+void Actor_GetEquippedItem(void* context, BGSObjectInstance* handle, uint32_t mode);
 bool Actor_GetGraphSprinting(void* context);
 uint16_t BGSEquipType_GetEquipTypeID(void* object);
 void BSFixedString_ctor_char(BSFixedString* string, const char* text);
@@ -2009,24 +2009,24 @@ void AttackBlockHandler_PerFrameUpdate(AttackBlockHandler* object)
     object->bRightAttackPrevFrame = 0;
     AttackBlockHandler_UpdateAttackTimer(object);
 
-    HandleGuard rightHandObject;
+    BGSObjectInstance rightHandObject;
     Actor_GetEquippedItem(pPlayer_2, &rightHandObject, BGSEquipIndex_DEFAULT);
 
     int invalidIndex = -1;
     if (object->bRightAttackQueued && 0.0f >= object->fAttackTimer)
     {
-        if (!Actor_GetGraphSprinting(pPlayer_2) || BGSEquipType_GetEquipTypeID(rightHandObject.object) != 9)
+        if (!Actor_GetGraphSprinting(pPlayer_2) || BGSEquipType_GetEquipTypeID(rightHandObject.pObject) != 9)
         {
             Event attackEvent;
             void* ideVtable = &IDEvent_vftable;
             uint64_t zero = 0;
             attackEvent.vtable = ideVtable;
-            attackEvent.field08 = invalidIndex;
-            attackEvent.field0c = static_cast<int32_t>(zero);
-            attackEvent.field10 = 7;
-            attackEvent.field18 = zero;
-            attackEvent.field20 = 0xFFFFFFFFu;
-            attackEvent.field24 = static_cast<int32_t>(zero);
+            attackEvent.eDevice = invalidIndex;
+            attackEvent._DeviceID = static_cast<int32_t>(zero);
+            attackEvent.eEventType = 7;
+            attackEvent.pNext = zero;
+            attackEvent.uiTimeCode = 0xFFFFFFFFu;
+            attackEvent.eHandled = static_cast<int32_t>(zero);
 
             uint32_t flags = BSFixedString_QEmptyString_local_static_guard;
             if ((flags & 1) == 0)
@@ -2035,21 +2035,21 @@ void AttackBlockHandler_PerFrameUpdate(AttackBlockHandler* object)
                 BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
                 atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
             }
-            BSFixedString_ctor_2(&attackEvent.name, &BSFixedString_QEmptyString_empty);
+            BSFixedString_ctor_2(&attackEvent.strUserEvent, &BSFixedString_QEmptyString_empty);
 
             void* buttonVtable = &ButtonEvent_vftable;
-            attackEvent.field30 = invalidIndex;
+            attackEvent.iIDCode = invalidIndex;
             attackEvent.vtable = buttonVtable;
-            attackEvent.field34 = static_cast<uint8_t>(zero);
+            attackEvent.bDisabled = static_cast<uint8_t>(zero);
             attackEvent.field38 = zero;
-            attackEvent.field10 = static_cast<int32_t>(zero);
+            attackEvent.eEventType = static_cast<int32_t>(zero);
 
             uint64_t eventId = UserEvents_QPrimaryAttack();
-            BSFixedString_operator_assign(&attackEvent.name, eventId);
+            BSFixedString_operator_assign(&attackEvent.strUserEvent, eventId);
             if (object->ShouldHandleEvent(&attackEvent))
                 AttackBlockHandler_DoRightAttack(object);
             object->bRightAttackQueued = 0;
-            BSFixedString_dtor(&attackEvent.name);
+            BSFixedString_dtor(&attackEvent.strUserEvent);
         }
     }
 
@@ -2063,7 +2063,7 @@ namespace ns_AttackBlockHandler_PerformDualAttackCheck {
 struct TBO_InstanceData
 {
     virtual void Destroy(uint32_t flags);
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct Item
@@ -2071,21 +2071,21 @@ struct Item
     void* handle;
 };
 
-struct Result
+struct BGSObjectInstance
 {
-    ~Result() throw()
+    ~BGSObjectInstance() throw()
     {
-        TBO_InstanceData* o = owner;
-        if (o && _InterlockedDecrement(&o->refCount) == 0)
+        TBO_InstanceData* o = spInstanceData;
+        if (o && _InterlockedDecrement(&o->uiRefCount) == 0)
             o->Destroy(1);
     }
-    Item* item;
-    TBO_InstanceData* owner;
+    Item* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 extern void* pPlayer_2;
 
-Item** Actor_GetEquippedItem(void* manager, Result* out, int flag);
+Item** Actor_GetEquippedItem(void* manager, BGSObjectInstance* out, int flag);
 int16_t BGSEquipType_GetEquipTypeID(Item* item);
 bool Actor_GetCanDualCast(void* manager);
 
@@ -2102,12 +2102,12 @@ bool AttackBlockHandler::AttackBlockHandler_PerformDualAttackCheck()
 {
     int a;
     {
-        Result first;
+        BGSObjectInstance first;
         a = BGSEquipType_GetEquipTypeID(*Actor_GetEquippedItem(pPlayer_2, &first, 1));
     }
     int b;
     {
-        Result second;
+        BGSObjectInstance second;
         b = BGSEquipType_GetEquipTypeID(*Actor_GetEquippedItem(pPlayer_2, &second, 0));
     }
     if (Actor_GetCanDualCast(pPlayer_2) || ((uint32_t)(a + 1) <= 7 && (uint32_t)(b + 1) <= 7) || uiDualAttackStartTime)

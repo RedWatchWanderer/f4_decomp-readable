@@ -91,13 +91,13 @@ uint32_t NiIntersector::GetIntersectionType() const
 // @f4 0x141bfbf20  gamebryo/corelibs/nicollision/NiIntersector.cpp:165
 struct Self {
     void* f000; void* f008; void* f010; void* f018;
-    float value;
+    float m_fContactTime;
 };
 
 // src: reasoned - float accessor at offset 0x20
 float NiIntersector_GetContactTime(Self* self)
 {
-    return self->value;
+    return self->m_fContactTime;
 }
 
 // @f4 0x141bfbf30  gamebryo/corelibs/nicollision/NiIntersector.cpp:170
@@ -108,12 +108,12 @@ struct NiIntersector {
     uint64_t unk10;
     uint64_t unk18;
     uint32_t m_fContactTime;
-    uint8_t unk24;
+    unsigned char m_kContactPoint[0xc];
     void* GetContactPoint();
 };
 
 void* NiIntersector::GetContactPoint() {
-    return &unk24;
+    return m_kContactPoint;
 }
 }   // namespace ns_NiIntersector_GetContactPoint
 
@@ -126,12 +126,12 @@ struct NiIntersector {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint8_t unk30;
+    unsigned char m_kContactNormal[0xc];
     void* GetContactNormal();
 };
 
 void* NiIntersector::GetContactNormal() {
-    return &unk30;
+    return m_kContactNormal;
 }
 }   // namespace ns_NiIntersector_GetContactNormal
 

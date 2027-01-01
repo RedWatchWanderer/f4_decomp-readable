@@ -107,7 +107,7 @@ struct hkbDetectCloseToGroundModifier
 struct Object2
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
     unsigned char m58; // +0x58
 };
@@ -128,7 +128,7 @@ void* hkbDetectCloseToGroundModifier_ctor(hkbDetectCloseToGroundModifier* apArg1
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m_enable = mod->m50;
+    apArg1->m_enable = mod->m_enable;
     apArg1->m0 = hkbDetectCloseToGroundModifier_vftable;
     Object3* sub = (Object3*)&apArg1->m58;
     sub->m0 = 0xffffffff;
@@ -265,10 +265,10 @@ void hkbDetectCloseToGroundModifier::update(const hkbContext& context, float tim
 struct Resolver
 {
     uint8_t unk00[0x10];
-    void* holder;
+    void* m_variableBindingSet;
     uint8_t unk18[0x5c];
-    int16_t boneIndexField;
-    int16_t animBoneIndexField;
+    int16_t m_boneIndex;
+    int16_t m_animBoneIndex;
 };
 
 
@@ -277,10 +277,10 @@ void hkStringPtr_operator_assign_char(void*,const char*);
 
 bool hkbDetectCloseToGroundModifier_isValid(Resolver* object, void* unused, void* target)
 {
-    void* holder = object->holder;
-    bool hasBone = object->boneIndexField >= 0
+    void* holder = object->m_variableBindingSet;
+    bool hasBone = object->m_boneIndex >= 0
         || (holder != 0 && hkbVariableBindingSet_findBindingByMemberPath(holder, "boneIndex") != 0);
-    bool hasAnimBone = object->animBoneIndexField >= 0
+    bool hasAnimBone = object->m_animBoneIndex >= 0
         || (holder != 0 && hkbVariableBindingSet_findBindingByMemberPath(holder, "animBoneIndex") != 0);
 
     if (!hasBone)
@@ -310,18 +310,18 @@ public:
     enum { worldFromModelTrack = 0, poseTrack = 2, invalidTrack = 0x10 };
     // The track headers start on a 16-byte boundary.
     struct __declspec(align(16)) TrackMasterHeader {
-        uint32_t numBytes;
-        int numTracks;
+        uint32_t m_numBytes;
+        int m_numTracks;
     };
     // Track field names describe their use.
     struct TrackHeader {
-        short capacity, numData, dataOffset, elementSizeBytes;
-        float onFraction;
-        hkUint8 flags, type;
+        short m_capacity, m_numData, m_dataOffset, m_elementSizeBytes;
+        float m_onFraction;
+        hkUint8 m_flags, m_type;
     };
     struct Tracks {
-        TrackMasterHeader masterHeader;
-        TrackHeader trackHeaders[1]; // variable length
+        TrackMasterHeader m_masterHeader;
+        TrackHeader m_trackHeaders[1]; // variable length
     };
     Tracks* m_tracks;
 };
@@ -431,8 +431,8 @@ public:
 void hkbDetectCloseToGroundModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
 {
     hkbSpatialQueryInterface* __restrict query = context.m_character->getSpatialQueryInterface();
-    if (!query || inOut.m_tracks->masterHeader.numTracks <= hkbGeneratorOutput::poseTrack ||
-        ((&inOut.m_tracks)[0]->trackHeaders[hkbGeneratorOutput::poseTrack].flags & hkbGeneratorOutput::invalidTrack))
+    if (!query || inOut.m_tracks->m_masterHeader.m_numTracks <= hkbGeneratorOutput::poseTrack ||
+        ((&inOut.m_tracks)[0]->m_trackHeaders[hkbGeneratorOutput::poseTrack].m_flags & hkbGeneratorOutput::invalidTrack))
         return;
 
     const hkaSkeleton* skeleton = context.m_character->m_setup->m_animationSkeleton;
@@ -456,7 +456,7 @@ void hkbDetectCloseToGroundModifier::modify(const hkbContext& context, hkbGenera
         hkQsTransformf boneMS;
         hkbLodUtils::transformLocalBoneToModelBone(m_animBoneIndex, inOut, skeleton, boneMS);
         const hkQsTransformf* worldFromModel = reinterpret_cast<const hkQsTransformf*>(
-            hkAddByteOffsetConst(inOut.m_tracks, inOut.m_tracks->trackHeaders[hkbGeneratorOutput::worldFromModelTrack].dataOffset));
+            hkAddByteOffsetConst(inOut.m_tracks, inOut.m_tracks->m_trackHeaders[hkbGeneratorOutput::worldFromModelTrack].m_dataOffset));
         fromWS.setTransformedPos(*worldFromModel, boneMS.getTranslation());
     }
     hkVector4f toWS = fromWS;

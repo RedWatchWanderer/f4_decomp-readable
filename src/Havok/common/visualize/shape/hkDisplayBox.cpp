@@ -30,34 +30,34 @@ union VtableSlot
 struct hkDisplayBox
 {
     VtableSlot vtbl;
-    uint32_t flags;
+    uint32_t m_memSizeAndRefCount;
     uint8_t unk0c[4];
-    uint64_t unk10;
+    uint64_t m_geometry;
     uint64_t unk18;
-    __m128 vec20;
-    __m128 vec30;
-    __m128 vec40;
-    __m128 vec50;
-    uint32_t kind;
+    __m128 m_transform_m_rotation_m_col0;
+    __m128 m_transform_m_rotation_m_col1;
+    __m128 m_transform_m_rotation_m_col2;
+    __m128 m_transform_m_translation;
+    uint32_t m_type;
     uint8_t unk64[0xc];
-    float extents[4];
+    float m_halfExtents[4];
 };
 
 hkDisplayBox* hkDisplayBox_ctor(hkDisplayBox* self, const float* halfExtents)
 {
-    self->flags = 0xffff0001u;
-    self->unk10 = 0;
-    self->kind = 2;
+    self->m_memSizeAndRefCount = 0xffff0001u;
+    self->m_geometry = 0;
+    self->m_type = 2;
     self->vtbl.base = &hkDisplayGeometry_vftable;
     void* derivedVtable = &hkDisplayBox_vftable;
-    self->vec20 = g_vectorfConstants_29_m128_f32_0;
-    self->vec30 = g_vectorfConstants_30_m128_f32_0;
-    (&self->vec40)[0] = g_vectorfConstants_31_m128_f32_0;
-    self->vec50 = _mm_setzero_ps();
+    self->m_transform_m_rotation_m_col0 = g_vectorfConstants_29_m128_f32_0;
+    self->m_transform_m_rotation_m_col1 = g_vectorfConstants_30_m128_f32_0;
+    (&self->m_transform_m_rotation_m_col2)[0] = g_vectorfConstants_31_m128_f32_0;
+    self->m_transform_m_translation = _mm_setzero_ps();
     self->vtbl.derived = derivedVtable;
     hkDisplayBox* result = self;
-    _mm_storeu_ps(self->extents, _mm_load_ps(halfExtents));
-    _mm_store_ps(self->extents, _mm_load_ps(halfExtents));
+    _mm_storeu_ps(self->m_halfExtents, _mm_load_ps(halfExtents));
+    _mm_store_ps(self->m_halfExtents, _mm_load_ps(halfExtents));
     return result;
 }
 }   // namespace ns_hkDisplayBox_ctor_hkVector4f
@@ -83,10 +83,10 @@ public:
     uint8_t pad0C[0x4];
     uint64_t m_geometry;   // 10
     uint8_t pad18[0x8];
-    __m128 unk20;   // 20
-    __m128 unk30;   // 30
-    __m128 unk40;   // 40
-    __m128 unk50;   // 50
+    __m128 m_transform_m_rotation_m_col0;   // 20
+    __m128 m_transform_m_rotation_m_col1;   // 30
+    __m128 m_transform_m_rotation_m_col2;   // 40
+    __m128 m_transform_m_translation;   // 50
     uint32_t m_type;   // 60
     uint8_t pad64[0xc];
     struct { __m128 unk00; } m_halfExtents;   // 70 hkVector4f
@@ -98,39 +98,39 @@ hkDisplayBox::hkDisplayBox()
     m_geometry = 0;
     m_type = HK_DISPLAY_BOX;
     ((void**)this)[0] = hkDisplayGeometry_vftable;
-    unk20 = g_vectorfConstants_29_m128_f32_0;
-    unk30 = g_vectorfConstants_30_m128_f32_0;
-    unk40 = g_vectorfConstants_31_m128_f32_0;
-    unk50 = _mm_setzero_ps();
+    m_transform_m_rotation_m_col0 = g_vectorfConstants_29_m128_f32_0;
+    m_transform_m_rotation_m_col1 = g_vectorfConstants_30_m128_f32_0;
+    m_transform_m_rotation_m_col2 = g_vectorfConstants_31_m128_f32_0;
+    m_transform_m_translation = _mm_setzero_ps();
     m_halfExtents.unk00 = _mm_setzero_ps();
     ((void**)this)[0] = hkDisplayBox_vftable;
 }
 
 // @f4 0x141aab320  Havok/common/visualize/shape/hkDisplayBox.cpp:25
 struct Matrix4 {
-    __m128 row0;
-    __m128 row1;
-    __m128 row2;
-    __m128 row3;
+    __m128 m_rotation_m_col0;
+    __m128 m_rotation_m_col1;
+    __m128 m_rotation_m_col2;
+    __m128 m_translation;
 };
 
 struct Target {
     uint8_t unk00[0x20];
-    __m128 field20;
-    __m128 field30;
-    __m128 field40;
-    __m128 field50;
+    __m128 m_transform_m_rotation_m_col0;
+    __m128 m_transform_m_rotation_m_col1;
+    __m128 m_transform_m_rotation_m_col2;
+    __m128 m_transform_m_translation;
     uint8_t unk60[0x10];
-    __m128 field70;
+    __m128 m_halfExtents;
 };
 
 void hkDisplayBox_setParameters(Target* target, const __m128* value, const Matrix4* matrix)
 {
-    target->field70 = *value;
-    target->field20 = matrix->row0;
-    target->field30 = matrix->row1;
-    target->field40 = matrix->row2;
-    target->field50 = matrix->row3;
+    target->m_halfExtents = *value;
+    target->m_transform_m_rotation_m_col0 = matrix->m_rotation_m_col0;
+    target->m_transform_m_rotation_m_col1 = matrix->m_rotation_m_col1;
+    target->m_transform_m_rotation_m_col2 = matrix->m_rotation_m_col2;
+    target->m_transform_m_translation = matrix->m_translation;
 }
 
 // @f4 0x141aab360  Havok/common/visualize/shape/hkDisplayBox.cpp:55

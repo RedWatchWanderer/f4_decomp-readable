@@ -97,7 +97,7 @@ public:
     static void operator delete(void*, void*) {}
 
     uintptr_t flags;
-    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> spType;
+    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pType;
 };
 
 namespace Internal {
@@ -195,8 +195,8 @@ namespace BSScript {
 namespace Internal {
 
 struct AttachedScriptEntry {
-    uint64_t key;
-    BSTSmallSharedArray<AttachedScript> value;
+    uint64_t Key;
+    BSTSmallSharedArray<AttachedScript> Value;
     AttachedScriptEntry* pNext;
 };
 
@@ -263,7 +263,7 @@ struct AttachedScriptsTable {
             if (entry) {
                 if (entry == pTerminator) {
                     unsigned crc;
-                    BSCRC32::GenerateCRC(crc, current->key, 0);
+                    BSCRC32::GenerateCRC(crc, current->Key, 0);
                     AttachedScriptEntry* previous = pTable + ((uiSize - 1) & crc);
                     if (previous != current) {
                         while (previous->pNext != current)
@@ -273,14 +273,14 @@ struct AttachedScriptsTable {
                     entry = current;
                     ++current;
                 } else {
-                    current->key = entry->key;
-                    current->value = entry->value;
+                    current->Key = entry->Key;
+                    current->Value = entry->Value;
                     current->pNext = entry->pNext;
                     if (entry < current)
                         ++current;
                 }
                 entry->pNext = 0;
-                entry->value.DestroySingle();
+                entry->Value.DestroySingle();
                 ++uiFree;
             }
             while (current < position.pEnd ? !current->pNext : false)
@@ -326,8 +326,8 @@ bool VirtualMachine::ProcessUnneededObjectCleanup(float aTimeBudget)
     while (!done) {
         BSTSmallSharedArray<AttachedScript> scriptList;
         if (currentObject.pCurr) {
-            handle = currentObject.pCurr->key;
-            scriptList.CopyFrom(currentObject.pCurr->value);
+            handle = currentObject.pCurr->Key;
+            scriptList.CopyFrom(currentObject.pCurr->Value);
         }
 
         if (rkHandlePolicy.ShouldAttemptToCleanHandle(handle)) {
@@ -338,7 +338,7 @@ bool VirtualMachine::ProcessUnneededObjectCleanup(float aTimeBudget)
                 Object* object = scripts[index].GetObject();
                 bool discard = object == 0;
                 if (!discard && !object->GetInUse(single)) {
-                    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> type(scripts[index].GetObject()->spType);
+                    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> type(scripts[index].GetObject()->pType);
                     unsigned scrap = 0;
                     if (GetTypeIDForScriptObject(type->name, scrap)) {
                         unbound = true;
@@ -357,7 +357,7 @@ bool VirtualMachine::ProcessUnneededObjectCleanup(float aTimeBudget)
                 currentObject = kAttachedScripts.Erase(currentObject);
             } else if (unbound) {
                 if (currentObject.pCurr)
-                    currentObject.pCurr->value.Assign(scriptList);
+                    currentObject.pCurr->Value.Assign(scriptList);
                 currentObject.Advance();
             } else {
                 currentObject.Advance();
@@ -376,7 +376,7 @@ bool VirtualMachine::ProcessUnneededObjectCleanup(float aTimeBudget)
 
     if (currentObject.pCurr != kAttachedScripts.End()) {
         if (currentObject.pCurr)
-            NextAttachedObjToClean = currentObject.pCurr->key;
+            NextAttachedObjToClean = currentObject.pCurr->Key;
     } else {
         NextAttachedObjToClean = rkHandlePolicy.EmptyHandle();
     }

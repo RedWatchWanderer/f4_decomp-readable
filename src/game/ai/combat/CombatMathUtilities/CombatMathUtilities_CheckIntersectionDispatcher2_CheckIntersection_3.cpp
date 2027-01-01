@@ -104,9 +104,9 @@ inline bool CheckIntersection(const Capsule &arShape1, const SweptShape<Sphere> 
 class __declspec(align(8)) Parallelogram {
 public:
   Parallelogram(const LineSegment &arSegment, const NiPoint3 &arTranslation)
-      : Segment(arSegment), Translation(arTranslation) {}
+      : Segment(arSegment), Vector(arTranslation) {}
   LineSegment Segment;
-  NiPoint3 Translation;
+  NiPoint3 Vector;
 };
 float CalculateDistanceSquared(const Parallelogram &arParallelogram, const LineSegment &arSegment);
 inline bool CheckIntersection(const SweptShape<Capsule> &arShape1, const Capsule &arShape2) {

@@ -65,7 +65,7 @@ struct lambda_364e9d120db458f83811d7eccd6fed47
     BGSConstructibleObject*& pobj;
     bool& hasArtObj;
     lambda_f900566ad1640050df7fcc79fa00cf16& arForEachFunc;
-    Workshop::WorkshopMenuNode* const& pThis;
+    Workshop::WorkshopMenuNode* const& __this;
     unsigned int& uiindex;
     unsigned short& uicolumn;
     bool& abVisible;
@@ -81,7 +81,7 @@ struct lambda_364e9d120db458f83811d7eccd6fed47
         : pobj(aPobj)
         , hasArtObj(aHasArtObj)
         , arForEachFunc(aForEachFunc)
-        , pThis(aThis)
+        , __this(aThis)
         , uiindex(aIndex)
         , uicolumn(aColumn)
         , abVisible(aVisible)
@@ -107,7 +107,7 @@ struct lambda_d1ab9ddcb7088005ab87464afe58528c
 {
     Workshop::WorkshopMenuNode*& pnode;
     lambda_f900566ad1640050df7fcc79fa00cf16& arForEachFunc;
-    Workshop::WorkshopMenuNode* const pThis;
+    Workshop::WorkshopMenuNode* const __this;
     unsigned int& uiindex;
     unsigned short& uicolumn;
     bool& abVisible;
@@ -133,15 +133,15 @@ BSContainer::ForEachResult lambda_d1ab9ddcb7088005ab87464afe58528c::operator()(T
                     bool hasArtObj = false;
                     BSTSingletonSDMBase_pinstanceS_TESDataHandler->ForEachFormOfType(
                         ARTO_ID,
-                        lambda_364e9d120db458f83811d7eccd6fed47(pobj, hasArtObj, arForEachFunc, pThis, uiindex, uicolumn, abVisible));
+                        lambda_364e9d120db458f83811d7eccd6fed47(pobj, hasArtObj, arForEachFunc, __this, uiindex, uicolumn, abVisible));
                     if (!hasArtObj)
                     {
                         WorkshopMenu_lambda_f900566a_operator_call(
                             arForEachFunc,
                             pItemForm,
-                            static_cast<Workshop::WorkshopMenuNode**>(pThis->ChildA.QBuffer())[uiindex]->uiRow,
+                            static_cast<Workshop::WorkshopMenuNode**>(__this->ChildA.QBuffer())[uiindex]->uiRow,
                             uicolumn++,
-                            static_cast<Workshop::WorkshopMenuNode**>(pThis->ChildA.QBuffer())[uiindex]->uiUniqueID,
+                            static_cast<Workshop::WorkshopMenuNode**>(__this->ChildA.QBuffer())[uiindex]->uiUniqueID,
                             abVisible);
                     }
                 }
@@ -153,9 +153,9 @@ BSContainer::ForEachResult lambda_d1ab9ddcb7088005ab87464afe58528c::operator()(T
                     WorkshopMenu_lambda_f900566a_operator_call(
                         arForEachFunc,
                         pItemForm,
-                        static_cast<Workshop::WorkshopMenuNode**>(pThis->ChildA.QBuffer())[uiindex]->uiRow,
+                        static_cast<Workshop::WorkshopMenuNode**>(__this->ChildA.QBuffer())[uiindex]->uiRow,
                         uicolumn++,
-                        static_cast<Workshop::WorkshopMenuNode**>(pThis->ChildA.QBuffer())[uiindex]->uiUniqueID,
+                        static_cast<Workshop::WorkshopMenuNode**>(__this->ChildA.QBuffer())[uiindex]->uiUniqueID,
                         abVisible);
                 }
 

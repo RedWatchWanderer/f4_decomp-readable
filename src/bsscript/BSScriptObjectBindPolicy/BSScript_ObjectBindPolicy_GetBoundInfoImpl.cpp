@@ -646,9 +646,9 @@ namespace BSScript
         {
         public:
             ConvertScriptMapToList(BSScrapArray<MergedBoundScript>& arList, bool abIncludeDeleted)
-                : pList(&arList), bIncludeDeleted(abIncludeDeleted) {}
+                : rkTargetList(&arList), bIncludeDeleted(abIncludeDeleted) {}
 
-            BSScrapArray<MergedBoundScript>* pList;
+            BSScrapArray<MergedBoundScript>* rkTargetList;
             bool bIncludeDeleted;
         };
     }

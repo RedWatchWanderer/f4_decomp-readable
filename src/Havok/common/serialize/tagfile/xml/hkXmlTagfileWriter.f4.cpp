@@ -82,23 +82,23 @@ namespace
             SeenObjects_dtor(this);
         }
 
-        void* m_handleElem;
-        int m_handleNumElems;
-        int m_handleHashMod;
-        void* m_pendingData;
-        int m_pendingSize;
-        int m_pendingCap;
-        hkTagfileWriter::AddDataObjectListener* m_userListener;
-        void* m_objectsData;
-        int m_objectsSize;
-        int m_objectsCap;
-        void* m_typesData;
-        int m_typesSize;
-        int m_typesCap;
-        void* m_nameMapElem;
-        int m_nameMapNumElems;
-        int m_nameMapHashMod;
-        bool m_nameMapOps;
+        void* m_objectIndexFromHandle_m_elem;
+        int m_objectIndexFromHandle_m_numElems;
+        int m_objectIndexFromHandle_m_hashMod;
+        void* m_objects_m_data;
+        int m_objects_m_size;
+        int m_objects_m_capacityAndFlags;
+        hkTagfileWriter::AddDataObjectListener* m_listener;
+        void* m_cachedObjects_m_data;
+        int m_cachedObjects_m_size;
+        int m_cachedObjects_m_capacityAndFlags;
+        void* m_classes_m_data;
+        int m_classes_m_size;
+        int m_classes_m_capacityAndFlags;
+        void* m_classIndexFromName_m_map_m_elem;
+        int m_classIndexFromName_m_map_m_numElems;
+        int m_classIndexFromName_m_map_m_hashMod;
+        bool m_classIndexFromName_m_map_m_ops;
     };
 
     struct Context
@@ -262,9 +262,9 @@ struct hkDataClass_MemberInfo {
     const char* m_name;
     const char* m_owner;
     hkTypeManager::Type* m_type;
-    const void* m_defaultVal;
+    const void* m_valuePtr;
 
-    hkDataClass_MemberInfo() : m_name(0), m_owner(0), m_type(0), m_defaultVal(0) {}
+    hkDataClass_MemberInfo() : m_name(0), m_owner(0), m_type(0), m_valuePtr(0) {}
 };
 
 
@@ -281,13 +281,13 @@ class TagfileCollector {
 public:
     hkUint8 m_pad0[0x38];
     hkArray<hkDataClass> m_classes; // +0x38
-    hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_classMap; // +0x48
+    hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_classIndexFromName; // +0x48
 
     void collectClass(const hkDataClass& klass);
 };
 
 void TagfileCollector::collectClass(const hkDataClass& k) {
-    if ((int)m_classMap.getWithDefault((hkUlong)k.m_impl->getName(), (hkUlong)-1) != -1) {
+    if ((int)m_classIndexFromName.getWithDefault((hkUlong)k.m_impl->getName(), (hkUlong)-1) != -1) {
         return;
     }
 
@@ -296,7 +296,7 @@ void TagfileCollector::collectClass(const hkDataClass& k) {
         collectClass(parent);
     }
 
-    m_classMap.insert((hkUlong)k.m_impl->getName(), (hkUlong)m_classes.getSize());
+    m_classIndexFromName.insert((hkUlong)k.m_impl->getName(), (hkUlong)m_classes.getSize());
     m_classes.pushBack(k);
 
     hkArray<hkDataClass_MemberInfo, hkContainerTempAllocator> minfos;
@@ -634,11 +634,11 @@ void XmlCollector::collect(const hkDataObject& obj) {
 // @f4 0x1417f3eb0  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:392
 namespace ns_Context_writeClass {
 struct Type {
-  int subType;
-  Type *parent;
+  int m_subType;
+  Type *m_parent;
   int tupleSize;
   bool isVector() const {
-    return parent->subType == 3 && (tupleSize == 4 || tupleSize == 8 ||
+    return m_parent->m_subType == 3 && (tupleSize == 4 || tupleSize == 8 ||
                                     tupleSize == 12 || tupleSize == 16);
   }
   int getTupleSize();
@@ -663,45 +663,45 @@ public:
     virtual Impl *getParent() const;
     virtual void getWorld() const;
     virtual int getNumDeclaredMembers() const;
-  } *impl;
+  } *m_impl;
   void getAllDeclaredMemberInfo(hkArrayBase<MemberInfo> &) const;
 };
 struct Context {
-  hkArray<char> text;
-  int spaces;
+  hkArray<char> m_indent;
+  int m_indentStep;
   void push();
   void pop() {
-    text[text.getSize() - spaces] = 0;
-    text.setSize(text.getSize() - spaces);
+    m_indent[m_indent.getSize() - m_indentStep] = 0;
+    m_indent.setSize(m_indent.getSize() - m_indentStep);
   }
 };
 void Context_writeClass(Context &indent, const hkDataClass &k,
                    hkOstream &os) {
-  k.impl->getVersion();
-  int version = k.impl->getVersion();
-  const char *name = k.impl->getName();
-  os.printf("%s<class name=\"%s\" version=\"%i\"", indent.text.begin(),
+  k.m_impl->getVersion();
+  int version = k.m_impl->getVersion();
+  const char *name = k.m_impl->getName();
+  os.printf("%s<class name=\"%s\" version=\"%i\"", indent.m_indent.begin(),
                 name, version);
-  if (k.impl->getParent())
-    os.printf(" parent=\"%s\"", k.impl->getParent()->getName());
+  if (k.m_impl->getParent())
+    os.printf(" parent=\"%s\"", k.m_impl->getParent()->getName());
   os.printf(">\n");
   indent.push();
   hkArray<MemberInfo, hkContainerTempAllocator> minfos;
-  minfos.setSize(k.impl->getNumDeclaredMembers());
+  minfos.setSize(k.m_impl->getNumDeclaredMembers());
   k.getAllDeclaredMemberInfo(minfos);
   for (int i = 0; i < minfos.getSize(); ++i) {
     const MemberInfo &member = minfos[i];
     Type *type = member.type;
     hkBool array = false;
     int count = 0;
-    if (type->subType == 8) {
+    if (type->m_subType == 8) {
       array = true;
-      type = type->parent;
-    } else if (type->subType == 9 && !type->isVector()) {
+      type = type->m_parent;
+    } else if (type->m_subType == 9 && !type->isVector()) {
       count = type->getTupleSize();
-      type = type->parent;
+      type = type->m_parent;
     }
-    const char *prefix = indent.text.begin();
+    const char *prefix = indent.m_indent.begin();
     const char *name = nameFromType(type);
     os.printf("%s<member name=\"%s\" type=\"%s\"", prefix, member.name,
                   name);
@@ -710,12 +710,12 @@ void Context_writeClass(Context &indent, const hkDataClass &k,
     if (count)
       os.printf(" count=\"%i\"", count);
     Type *terminal = type->findTerminal();
-    if (terminal->subType == 6)
+    if (terminal->m_subType == 6)
       os.printf(" class=\"%s\"", terminal->getTypeName());
     os.printf("/>\n");
   }
   indent.pop();
-  os.printf("%s</class>\n", indent.text.begin());
+  os.printf("%s</class>\n", indent.m_indent.begin());
 }
 }   // namespace ns_Context_writeClass
 
@@ -806,9 +806,9 @@ public:
 
     static hkContentPredicate* findPredicate(hkEnum<PredicateIdEnum, hkUint16> id);
 
-    hkEnum<PredicateIdEnum, hkUint16> uiUnknown00; // meaning unknown
+    hkEnum<PredicateIdEnum, hkUint16> m_id; // meaning unknown
 
-    const char* uiUnknown08; // meaning unknown
+    const char* m_predicateName; // meaning unknown
 };
 
 class hkTagfileWriter
@@ -890,7 +890,7 @@ void Context::writeFile(const hkDataObject& topObj, hkStreamWriter* stream)
     for (const hkEnum<hkContentPredicate::PredicateIdEnum, hkUint16>* it = uiUnknown78->uiUnknown08.begin();
          it != uiUnknown78->uiUnknown08.end(); ++it)
     {
-        os.printf("%s, ", hkContentPredicate::findPredicate(*it)->uiUnknown08);
+        os.printf("%s, ", hkContentPredicate::findPredicate(*it)->m_predicateName);
     }
     os.printf("-->\n");
 

@@ -363,9 +363,9 @@ public:
 class NiNode : public NiAVObject {
 public:
   char nodeData[0x128 - 0x30];
-  NiAVObject **children;
-  unsigned short capacity;
-  unsigned short used;
+  NiAVObject **m_kChildren_m_pBase;
+  unsigned short m_kChildren_m_usMaxSize;
+  unsigned short m_kChildren_m_usSize;
 };
 class TESObjectREFR : public TESForm {
   struct SceneMethods {
@@ -416,8 +416,8 @@ void BSSaveGameAVObject(BGSSaveGameBuffer *apSaveGameBuffer,
       NiNode *parent = first->m_pkParent;
       if (parent == root) {
         SceneName firstName(BSFixedString_QString(&first->m_kName));
-        for (unsigned i = 0; i < parent->used; ++i) {
-          NiAVObject *sibling = parent->children[i];
+        for (unsigned i = 0; i < parent->m_kChildren_m_usSize; ++i) {
+          NiAVObject *sibling = parent->m_kChildren_m_pBase[i];
           if (sibling && sibling != first &&
               sibling->m_kName.pData == firstName.pData) {
             first = 0;

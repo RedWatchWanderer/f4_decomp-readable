@@ -220,12 +220,12 @@ struct ProcessMap {
 
 class NiCloningProcess {
 public:
-  NiCloningProcess() : m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter), m_kScale(NiPoint3_UNIT_ALL) {}
+  NiCloningProcess() : m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter), Scale(NiPoint3_UNIT_ALL) {}
   CloneMap m_kCloneMap;
   ProcessMap m_kProcessMap;
   unsigned int m_eCopyType;
   char m_cAppendChar;
-  NiPoint3 m_kScale;
+  NiPoint3 Scale;
 };
 
 class BSShaderUtil {

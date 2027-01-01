@@ -462,9 +462,9 @@ struct SaveFile
 
 struct BGSSaveLoadFileEntry
 {
-    SaveFile* file;           // 0x00
+    SaveFile* pFileName;           // 0x00
     char pad08[0x60 - 8];
-    uint32_t id;                        // 0x60
+    uint32_t iDeviceID;                        // 0x60
 
     bool SaveGame();
 };
@@ -480,15 +480,15 @@ void BGSSaveLoadManager_DeleteSaveFile(BGSSaveLoadManager* manager, SaveFile* fi
 
 bool BGSSaveLoadFileEntry::SaveGame()
 {
-    if (BGSSaveLoadManager_IsSaveFileNameGenerated(file) || BGSSaveLoadManager_IsSaveFileNameAutosave(file) || BGSSaveLoadManager_IsSaveFileNameQuicksave(file) || BGSSaveLoadManager_IsSaveFileNameExitsave(file))
+    if (BGSSaveLoadManager_IsSaveFileNameGenerated(pFileName) || BGSSaveLoadManager_IsSaveFileNameAutosave(pFileName) || BGSSaveLoadManager_IsSaveFileNameQuicksave(pFileName) || BGSSaveLoadManager_IsSaveFileNameExitsave(pFileName))
     {
-        if (!BGSSaveLoadManager_SaveGame(pSaveLoadManager, 0, id, 0, true))
+        if (!BGSSaveLoadManager_SaveGame(pSaveLoadManager, 0, iDeviceID, 0, true))
             return false;
-        BGSSaveLoadManager_DeleteSaveFile(pSaveLoadManager, file, id, 0);
+        BGSSaveLoadManager_DeleteSaveFile(pSaveLoadManager, pFileName, iDeviceID, 0);
     }
     else
     {
-        if (!BGSSaveLoadManager_SaveGame(pSaveLoadManager, file, id, 0, true))
+        if (!BGSSaveLoadManager_SaveGame(pSaveLoadManager, pFileName, iDeviceID, 0, true))
             return false;
     }
     pSaveLoadManager->RemoveSaveGame(this);
@@ -535,8 +535,8 @@ void BGSSaveLoadFileEntry_DeleteGame(BGSSaveLoadFileEntry* self)
 
 // @f4 0x140cdaa00  game/savegame/BGSSaveLoadFile.cpp:355
 struct LazyObject {
-    void* source;
-    void* object;
+    void* pFileName;
+    void* pPlayerName;
 
     void BGSSaveLoadFileEntry_LoadData();
     void* BGSSaveLoadFileEntry_GetPlayerName();
@@ -545,10 +545,10 @@ struct LazyObject {
 // Returns the object, creating it first when it does not exist yet.
 void* LazyObject::BGSSaveLoadFileEntry_GetPlayerName()
 {
-    if (!object) {
+    if (!pPlayerName) {
         BGSSaveLoadFileEntry_LoadData();
     }
-    return object;
+    return pPlayerName;
 }
 
 // @f4 0x140cdaa30  game/savegame/BGSSaveLoadFile.cpp:393
@@ -588,43 +588,43 @@ namespace ns_BGSSaveLoadFileEntry_GetPlayTime {
 // A game object whose cached data pointer is created on first access.
 // src: reasoned from the lazy-init getter at 0x140cdaa60 and its initializer
 // at 0x140cdad80 (which allocates through the global allocator).
-struct CachedDataHolder {
+struct BGSSaveLoadFileEntry {
     char pad[0x20];
-    void* data;  // +0x20
+    void* pPlayTime;  // +0x20
 };
 
-void BGSSaveLoadFileEntry_LoadData(CachedDataHolder* self);
+void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* self);
 
 // Returns the cached data, creating it on first access.
-void* CachedDataHolder_GetData(CachedDataHolder* self)
+void* CachedDataHolder_GetData(BGSSaveLoadFileEntry* self)
 {
-    if (!self->data)
+    if (!self->pPlayTime)
         BGSSaveLoadFileEntry_LoadData(self);
-    return self->data;
+    return self->pPlayTime;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_GetPlayTime
 
 // @f4 0x140cdaa90  game/savegame/BGSSaveLoadFile.cpp:414
 struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pFileName;
+    uint64_t pPlayerName;
+    uint64_t pPlayerTitle;
+    uint64_t pLocation;
+    uint64_t pPlayTime;
+    uint64_t pRaceName;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint32_t unk60;
+    uint64_t FileTime;
+    uint64_t SaveTime;
+    uint32_t iDeviceID;
     uint16_t unk64;
-    uint8_t unk66;
+    uint8_t NeedsSync;
 };
 
 unsigned int BGSSaveLoadFileEntry_GetNeedsSync(UnkObject* self) {
-    return self->unk66;
+    return self->NeedsSync;
 }
 
 // @f4 0x140cdaaa0  game/savegame/BGSSaveLoadFile.cpp:204
@@ -781,19 +781,19 @@ void BGSSaveLoadFileEntry::CalculateFileTime()
 // An object holding a pair of 32-bit values at +0x58/+0x5C (its earlier fields are not known here).
 struct ValuePairHolder
 {
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
+	void* pFileName;
+	void* pPlayerName;
+	void* pPlayerTitle;
+	void* pLocation;
+	void* pPlayTime;
+	void* pRaceName;
 	void* unk30;
 	void* unk38;
 	void* unk40;
 	void* unk48;
 	void* unk50;
-	int m_first;   // 58
-	int m_second;  // 5C
+	int SaveTime_dwLowDateTime;   // 58
+	int SaveTime_dwHighDateTime;  // 5C
 
 	void BGSSaveLoadFileEntry_SetSaveTime(int auiLow, int auiHigh);
 };
@@ -801,8 +801,8 @@ struct ValuePairHolder
 // Sets both values of the pair.
 void ValuePairHolder::BGSSaveLoadFileEntry_SetSaveTime(int auiLow, int auiHigh)
 {
-	m_first = auiLow;
-	m_second = auiHigh;
+	SaveTime_dwLowDateTime = auiLow;
+	SaveTime_dwHighDateTime = auiHigh;
 }
 
 // @f4 0x140cdacc0  game/savegame/BGSSaveLoadFile.cpp:347
@@ -899,7 +899,7 @@ struct BGSSaveLoadFileEntry
 struct Result1
 {
 	char pad00[0x258];
-	unsigned int u258;
+	unsigned int eLoadResult;
 };
 
 extern unsigned __int64 pSaveLoadManager;
@@ -921,14 +921,14 @@ void BGSSaveLoadFileEntry::LoadData()
 	return;
 	}
 	Result1* instance = BSSaveDataSystemUtility_QInstance();
-	if (!instance->u258)
+	if (!instance->eLoadResult)
 	{
 	BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(this, pfile);
 	NeedsSync = 0;
 	}
 	else
 	{
-	unsigned int result = instance->u258;
+	unsigned int result = instance->eLoadResult;
 	if (result == BSSaveDataSystemUtility::RESULT_CANCEL)
 	{
 	NeedsSync = (unsigned char)result;

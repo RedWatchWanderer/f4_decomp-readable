@@ -211,7 +211,7 @@ public:
 
     unsigned char pad_00[8];
     BSTScatterTableBase<MapTraits> kMap;
-    BSReadWriteLock kLock;
+    BSReadWriteLock Lock;
 };
 
 // src: PC_PDB_2019 (0x14067ff10)
@@ -220,7 +220,7 @@ void BSFaceGenModelMap::SetAt(const char* apName, BSFaceGenModel* apModel)
     if (apName && *apName) {
         BSFixedString key(apName);
         if (!apModel) {
-            BSAutoWriteLock kLockGuard(kLock);
+            BSAutoWriteLock kLockGuard(Lock);
             kMap.RemoveAt(key);
         } else {
             Entry* pEntry = new Entry(apModel, GetTickCount64());
@@ -230,7 +230,7 @@ void BSFaceGenModelMap::SetAt(const char* apName, BSFaceGenModel* apModel)
                 pEntry->IncRefCount();
             }
             {
-                BSAutoWriteLock kLockGuard(kLock);
+                BSAutoWriteLock kLockGuard(Lock);
                 kMap.SetAt(key, spEntry);
             }
             if (pEntry) {
@@ -284,7 +284,7 @@ class BSTSmartPointer
 public:
     const BSTSmartPointer& operator=(const BSTSmartPointer& rhs);
 
-    T* pObject;
+    T* pPtr;
 };
 
 
@@ -468,16 +468,16 @@ struct BSTDefaultScatterTable;
 template <class K, class V, class Policy> class BSTHashMap {
 public:
   struct Entry {
-    K key;
-    V value;
-    Entry *next;
+    K Key;
+    V Value;
+    Entry *pNext;
     // A null link marks the bucket free before its reference is released.
     void clear() {
-      auto *old = value.get();
-      next = 0;
+      auto *old = Value.get();
+      pNext = 0;
       if (old)
-        value.~V();
-      key.~K();
+        Value.~V();
+      Key.~K();
     }
   };
   unsigned __int64 allocator;
@@ -486,7 +486,7 @@ public:
   void *allocation;
   Entry *entries;
 
-  static bool isEmpty(Entry *e, Entry *end) { return e < end && e->next == 0; }
+  static bool isEmpty(Entry *e, Entry *end) { return e < end && e->pNext == 0; }
   struct Iterator {
     Entry *current, *limit;
     ~Iterator() {}
@@ -537,30 +537,30 @@ void BSFaceGenModelMap::RemoveAllUnusedModels() {
   ModelTable::Iterator iter = {first.current, first.limit};
   while (iter != Map.end()) {
     if (iter.current)
-      model.set(iter.current->value.get());
+      model.set(iter.current->Value.get());
     if (model.get()->model->references == 1) {
       typedef ModelTable::Entry Bucket;
       Bucket *const &slot = iter.current;
       Bucket *next = slot;
       if (slot) {
-        Bucket *vacated = slot->next;
+        Bucket *vacated = slot->pNext;
         if (vacated) {
           if (vacated == Map.sentinel) {
             unsigned hash;
             BSCRC32_GenerateCRC_uint64(
-                hash, reinterpret_cast<unsigned __int64>(slot->key.data), 0);
+                hash, reinterpret_cast<unsigned __int64>(slot->Key.data), 0);
             Bucket *previous = Map.entries + (hash & (Map.capacity - 1));
             if (previous != slot) {
-              while (previous->next != slot)
-                previous = previous->next;
-              previous->next = Map.sentinel;
+              while (previous->pNext != slot)
+                previous = previous->pNext;
+              previous->pNext = Map.sentinel;
             }
             vacated = slot;
             ++next;
           } else {
-            BSFixedString_operator_assign(&slot->key, vacated->key);
-            slot->value = vacated->value;
-            slot->next = vacated->next;
+            BSFixedString_operator_assign(&slot->Key, vacated->Key);
+            slot->Value = vacated->Value;
+            slot->pNext = vacated->pNext;
             if (vacated < slot)
               ++next;
           }
@@ -654,16 +654,16 @@ struct BSTDefaultScatterTable;
 template <class K, class V, class Policy> class BSTHashMap {
 public:
   struct Entry {
-    K key;
-    V value;
-    Entry *next;
+    K Key;
+    V Value;
+    Entry *pNext;
     // A null link marks the bucket free before its reference is released.
     void clear() {
-      auto *old = value.get();
-      next = 0;
+      auto *old = Value.get();
+      pNext = 0;
       if (old)
-        value.~V();
-      key.~K();
+        Value.~V();
+      Key.~K();
     }
   };
   unsigned __int64 allocator;
@@ -672,7 +672,7 @@ public:
   void *allocation;
   Entry *entries;
 
-  static bool isEmpty(Entry *e, Entry *end) { return e < end && e->next == 0; }
+  static bool isEmpty(Entry *e, Entry *end) { return e < end && e->pNext == 0; }
   struct Iterator {
     Entry *current, *limit;
     ~Iterator() {}
@@ -728,7 +728,7 @@ void BSFaceGenModelMap::UnloadAllMeshData() {
   ModelTable::Iterator iter = {first.current, first.limit};
   while (iter != Map.end()) {
     if (iter.current)
-      model.set(iter.current->value.get());
+      model.set(iter.current->Value.get());
     if (model.get() && model.get()->model && (unsigned)model.get()->model->references > 1) {
       BSFaceGenModel_UnloadMeshData(model.get()->model);
       do {
@@ -739,24 +739,24 @@ void BSFaceGenModelMap::UnloadAllMeshData() {
       Bucket *const &slot = iter.current;
       Bucket *next = slot;
       if (slot) {
-        Bucket *vacated = slot->next;
+        Bucket *vacated = slot->pNext;
         if (vacated) {
           if (vacated == Map.sentinel) {
             unsigned hash;
             BSCRC32_GenerateCRC_uint64(
-                hash, reinterpret_cast<unsigned __int64>(slot->key.data), 0);
+                hash, reinterpret_cast<unsigned __int64>(slot->Key.data), 0);
             Bucket *previous = Map.entries + (hash & (Map.capacity - 1));
             if (previous != slot) {
-              while (previous->next != slot)
-                previous = previous->next;
-              previous->next = Map.sentinel;
+              while (previous->pNext != slot)
+                previous = previous->pNext;
+              previous->pNext = Map.sentinel;
             }
             vacated = slot;
             ++next;
           } else {
-            BSFixedString_operator_assign(&slot->key, vacated->key);
-            slot->value = vacated->value;
-            slot->next = vacated->next;
+            BSFixedString_operator_assign(&slot->Key, vacated->Key);
+            slot->Value = vacated->Value;
+            slot->pNext = vacated->pNext;
             if (vacated < slot)
               ++next;
           }
@@ -781,8 +781,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock
@@ -850,13 +850,13 @@ struct ScopedWriteLock {
 struct BSFaceGenModelMap {
     uint8_t unk00[0x8];
     uint8_t table[0x28];
-    uint8_t lock[0x8];
+    uint8_t Lock[0x8];
     bool SetAt(void* key, void* value);
 };
 
 bool BSFaceGenModelMap::SetAt(void* arKey, void* arValue)
 {
-    ScopedWriteLock scope(lock);
+    ScopedWriteLock scope(Lock);
     return BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap_2(table, arKey, arValue);
 }
 }   // namespace ns_BSFaceGenModelMap_SetAt_BSFixedString
@@ -892,13 +892,13 @@ struct NiPtr {
 
 };
 
-struct ScatterEntry {
-    BSFixedString key;
-    NiPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    BSFixedString Key;
+    NiPtr Value;
+    BSTScatterTableEntry* pNext;
 
-    __forceinline ~ScatterEntry() {
-        next = 0;
+    __forceinline ~BSTScatterTableEntry() {
+        pNext = 0;
     }
 };
 
@@ -907,36 +907,36 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred);
+    bool ConditionalRemoveAt(BSTScatterTableEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred);
 };
 
 // src: PC_PDB_2019 0x140680c10
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, AlwaysMatch* arFunctor) {
+bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->next) {
-            ScatterEntry* prev = 0;
+        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
+        if (cur->pNext) {
+            BSTScatterTableEntry* prev = 0;
             do {
-                if (cur->key.pData == arKey->pData) {
-                    ScatterEntry* next = cur->next;
+                if (cur->Key.pData == arKey->pData) {
+                    BSTScatterTableEntry* next = cur->pNext;
                     removed = true;
                     if (next == sentinel) {
                         if (prev) {
-                            prev->next = sentinel;
+                            prev->pNext = sentinel;
                         }
-                        cur->~ScatterEntry();
+                        cur->~BSTScatterTableEntry();
                     } else {
-                        cur->~ScatterEntry();
-                        memcpy_s(cur, sizeof(ScatterEntry), next, sizeof(ScatterEntry));
-                        next->next = 0;
+                        cur->~BSTScatterTableEntry();
+                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
+                        next->pNext = 0;
                     }
                     ++freeCount;
                 } else {
                     prev = cur;
-                    cur = cur->next;
+                    cur = cur->pNext;
                 }
             } while (!removed && cur != sentinel);
         }

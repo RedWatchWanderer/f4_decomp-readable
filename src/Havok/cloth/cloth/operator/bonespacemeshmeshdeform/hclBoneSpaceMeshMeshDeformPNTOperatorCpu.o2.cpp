@@ -84,9 +84,9 @@ public:
 
 // A heap block of items; the top bit of capacity marks storage that must not be freed.
 struct HeapArray {
-    void* items;            // 0x00
-    uint32_t size;          // 0x08
-    uint32_t capacity;      // 0x0c
+    void* m_data;            // 0x00
+    uint32_t m_size;          // 0x08
+    uint32_t m_capacityAndFlags;      // 0x0c
 };
 
 struct hclBoneSpaceMeshMeshDeformPNTOperator {
@@ -107,12 +107,12 @@ static inline hkMemoryAllocator* Allocator()
 
 static inline void Release(HeapArray* array, uint32_t stride)
 {
-    uint32_t capacity = array->capacity;
-    array->size = 0;
+    uint32_t capacity = array->m_capacityAndFlags;
+    array->m_size = 0;
     if ((int)capacity >= 0)
-        Allocator()->bufFree(array->items, (capacity & 0x3fffffff) * stride);
-    array->items = 0;
-    array->capacity = 0x80000000;
+        Allocator()->bufFree(array->m_data, (capacity & 0x3fffffff) * stride);
+    array->m_data = 0;
+    array->m_capacityAndFlags = 0x80000000;
 }
 
 void hclBoneSpaceMeshMeshDeformPNTOperator_dtor(hclBoneSpaceMeshMeshDeformPNTOperator* self)

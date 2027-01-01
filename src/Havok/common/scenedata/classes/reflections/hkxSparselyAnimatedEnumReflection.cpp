@@ -352,7 +352,7 @@ struct hkMemoryAllocator;
 struct Item
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* m_name; // +0x8
 };
 
 struct Object2
@@ -374,7 +374,7 @@ extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
 void* hkxEnum_Item_scalar_deleting_dtor(Item* apArg1, int apArg2)
 {
-    hkStringPtr_dtor(&apArg1->m8, apArg2);
+    hkStringPtr_dtor(&apArg1->m_name, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (apArg1 != 0)

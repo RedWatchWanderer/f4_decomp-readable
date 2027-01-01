@@ -145,8 +145,8 @@ public:
 	virtual void DetachChildAt(unsigned int auiIndex, NiPointer<NiAVObject>& arAVObject);// 3E
 
 	NiTObjectArray m_kChildren;   // 120 // src: reasoned
-	unsigned int m_uiDirtyState;  // 138
-	float m_fMeshLODFadeAmount;   // 13C
+	unsigned int DirtyState;  // 138
+	float fMeshLODFadeAmount;   // 13C
 
 	NiNode(unsigned int uiChildCount);  // 0x141b98920
 };

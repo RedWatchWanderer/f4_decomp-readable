@@ -174,13 +174,13 @@ class BGSBaseAlias {
 public:
     virtual ~BGSBaseAlias();
     BSFixedString name;   // +0x08
-    void* owner;          // +0x10
-    int id;               // +0x18
-    int flags;            // +0x1c
-    short state;          // +0x20
+    void* pOwningQuest;          // +0x10
+    int uiAliasID;               // +0x18
+    int uiFlags;            // +0x1c
+    short eFillType;          // +0x20
 
     BGSBaseAlias(void* o, int i)
-        : name((const char*)0), owner(o), id(i), flags(0), state(0)
+        : name((const char*)0), pOwningQuest(o), uiAliasID(i), uiFlags(0), eFillType(0)
     {
     }
 };

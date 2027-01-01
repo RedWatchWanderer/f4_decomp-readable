@@ -3235,16 +3235,16 @@ void BSFixedString_ctor_2(void* dst, const void* src);
 
 struct PairItem {
     const char* name;
-    uint64_t val;
-    uint64_t unk10;
+    uint64_t Value;
+    uint64_t pNext;
 
     PairItem* BSTScatterTableEntry_ctor_IBSTCreator_IHandlerFunctor_Actor(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
 PairItem* PairItem::BSTScatterTableEntry_ctor_IBSTCreator_IHandlerFunctor_Actor(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
     BSFixedString_ctor_2(&name, aKey);
-    val = aValue;
-    unk10 = apNext;
+    Value = aValue;
+    pNext = apNext;
     return this;
 }
 

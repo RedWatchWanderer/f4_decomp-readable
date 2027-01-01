@@ -324,10 +324,10 @@ struct CombatActorRef
 
 // An actor held for the length of a behaviour step: the smart pointer that keeps a resolved actor
 // alive, and the pointer to use (the resolved one, or the controller's cached one).
-struct CombatActorPtr
+struct CombatHandlePtr_Actor
 {
-    NiPointer<Actor> spActor;
-    Actor* pActor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 };
 
 // src: PC_PDB_2019 CombatProjectileAimController  (game/ai/combat/combataimcontroller.h)
@@ -421,7 +421,7 @@ void CombatBehaviorGrenadeFlushTarget::Enter()
         if (CombatBehaviorAccessors::GetCombatBlackboard()
                 ->GetValue<AITimeStamp>(LastGrenadeThrowTimeStampKey).ElapsedTime() >= fGroupThrowDelay)
         {
-            CombatActorPtr spattacker;
+            CombatHandlePtr_Actor spattacker;
             Actor* pHeldAttacker;
             Actor* pattacker;
             {
@@ -430,19 +430,19 @@ void CombatBehaviorGrenadeFlushTarget::Enter()
                 kAttacker.pActor = CombatBehaviorAccessors::GetCachedAttacker();
                 kAttacker.hActor = kAttacker.pActor ? BSUntypedPointerHandle_21_5_hNull : hController;
                 pHeldAttacker = 0;
-                spattacker.spActor.m_pObject = 0;
+                spattacker.spObject.m_pObject = 0;
                 pattacker = kAttacker.pActor;
                 if (kAttacker.hActor.iBits)
                 {
                     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-                        kAttacker.hActor, spattacker.spActor);
-                    pHeldAttacker = spattacker.spActor.m_pObject;
+                        kAttacker.hActor, spattacker.spObject);
+                    pHeldAttacker = spattacker.spObject.m_pObject;
                     pattacker = pHeldAttacker;
-                    spattacker.pActor = pattacker;
+                    spattacker.pObject = pattacker;
                 }
                 else
                 {
-                    spattacker.pActor = pattacker;
+                    spattacker.pObject = pattacker;
                 }
             }
 
@@ -469,17 +469,17 @@ struct ValueHolder { float value; };
 struct RadiusObj {
     void* unk00; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; float radius;
 };
-struct Target { ValueHolder* p00; Vec3* p08; RadiusObj** p10; void* p18; };
+struct Target { ValueHolder* fattackTime; Vec3* attackLocation; RadiusObj** pcontext; void* targetLocationArray; };
 void CombatUtilities_CalculateAnticipatedLocation(void* obj, float value, Vec3* out);
 void BSTArray_Add_NiPointer_NiPoint3(void* array, void* ctx, Vec3* out);
 int CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(Target* self, void* apTarget)
 {
     Vec3 anticipatedLocation;
-    CombatUtilities_CalculateAnticipatedLocation(apTarget, self->p00->value, &anticipatedLocation);
-    RadiusObj** holder = self->p10; float px=anticipatedLocation.x, py=anticipatedLocation.y, pz=anticipatedLocation.z;
-    RadiusObj* ro = *holder; float r = ro->radius; Vec3* center = self->p08;
+    CombatUtilities_CalculateAnticipatedLocation(apTarget, self->fattackTime->value, &anticipatedLocation);
+    RadiusObj** holder = self->pcontext; float px=anticipatedLocation.x, py=anticipatedLocation.y, pz=anticipatedLocation.z;
+    RadiusObj* ro = *holder; float r = ro->radius; Vec3* center = self->attackLocation;
     float dx=center->x-px, dy=center->y-py, dz=center->z-pz; float r2=r*r, d2=dx*dx+dy*dy+dz*dz;
-    if (d2 < r2) { Vec3 hit; hit.x=px; hit.y=py; hit.z=pz; BSTArray_Add_NiPointer_NiPoint3(self->p18, apTarget, &hit); }
+    if (d2 < r2) { Vec3 hit; hit.x=px; hit.y=py; hit.z=pz; BSTArray_Add_NiPointer_NiPoint3(self->targetLocationArray, apTarget, &hit); }
 
     return 1;
 }

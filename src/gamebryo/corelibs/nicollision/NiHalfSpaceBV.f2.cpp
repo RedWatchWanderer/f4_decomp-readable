@@ -13,13 +13,13 @@ struct PlaneComponents
     float x;
     float y;
     float z;
-    float distance;
+    float m_fConstant;
 };
 
 struct NormalizedPlaneStorage
 {
     void* vtable;
-    PlaneComponents plane;
+    PlaneComponents m_kPlane;
 };
 
 // src: reasoned name; normalizes a plane's normal and scales its distance by the same length.
@@ -28,7 +28,7 @@ void NormalizePlaneComponents(NormalizedPlaneStorage* output, const PlaneCompone
     float x = kPlane->x;
     float y = kPlane->y;
     float z = kPlane->z;
-    float fConstant = kPlane->distance;
+    float fConstant = kPlane->m_fConstant;
     float length = sqrtf(x * x + y * y + z * z);
     if (length > 0.000001f) {
         float reciprocal = 1.0f / length;
@@ -41,18 +41,18 @@ void NormalizePlaneComponents(NormalizedPlaneStorage* output, const PlaneCompone
         z = 0.0f;
         length = 0.0f;
     }
-    output->plane.x = x;
-    output->plane.y = y;
-    output->plane.z = z;
-    output->plane.distance = fConstant / length;
+    output->m_kPlane.x = x;
+    output->m_kPlane.y = y;
+    output->m_kPlane.z = z;
+    output->m_kPlane.m_fConstant = fConstant / length;
 }
 
 // @f4 0x141bee7e0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:48
 namespace ns_NiHalfSpaceBV_operator_eq {
 // src: modding community (NiPlane: normal and constant)
 struct NiPlane {
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 };
 
 // src: RTTI (.?AVNiHalfSpaceBV@@) and the modding community (Gamebryo NiBoundingVolume: Type() is slot 3, 5 is the
@@ -74,8 +74,8 @@ bool IsEqual(NiHalfSpaceBV* bv, NiHalfSpaceBV* kABV)
     if (kABV->Type() != 5) {
         return false;
     }
-    if (kABV->plane.normal.x != bv->plane.normal.x || kABV->plane.normal.y != bv->plane.normal.y ||
-        kABV->plane.normal.z != bv->plane.normal.z || kABV->plane.constant != bv->plane.constant) {
+    if (kABV->plane.m_kNormal.x != bv->plane.m_kNormal.x || kABV->plane.m_kNormal.y != bv->plane.m_kNormal.y ||
+        kABV->plane.m_kNormal.z != bv->plane.m_kNormal.z || kABV->plane.m_fConstant != bv->plane.m_fConstant) {
         return false;
     }
     return true;
@@ -575,13 +575,13 @@ bool NiHalfSpaceBV_HalfSpaceBoxFindIntersect(float fTime, const CollisionHalfSpa
 
 // @f4 0x141befda0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:637
 namespace ns_NiHalfSpaceBV_HalfSpaceHalfSpaceFindIntersect {
-struct CollisionVector
+struct NiPoint3
 {
     float x, y, z;
-    CollisionVector() {}
-    CollisionVector(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiPoint3() {}
+    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
 
-    CollisionVector& operator=(const CollisionVector& v)
+    NiPoint3& operator=(const NiPoint3& v)
     {
         x = v.x;
         y = v.y;
@@ -589,7 +589,7 @@ struct CollisionVector
         return *this;
     }
 
-    CollisionVector& operator+=(const CollisionVector& v)
+    NiPoint3& operator+=(const NiPoint3& v)
     {
         x += v.x;
         y += v.y;
@@ -597,7 +597,7 @@ struct CollisionVector
         return *this;
     }
 
-    CollisionVector& operator-=(const CollisionVector& v)
+    NiPoint3& operator-=(const NiPoint3& v)
     {
         x -= v.x;
         y -= v.y;
@@ -605,7 +605,7 @@ struct CollisionVector
         return *this;
     }
 
-    CollisionVector& operator*=(float s)
+    NiPoint3& operator*=(float s)
     {
         x *= s;
         y *= s;
@@ -613,15 +613,15 @@ struct CollisionVector
         return *this;
     }
 
-    CollisionVector operator*(float s) const
+    NiPoint3 operator*(float s) const
     {
-        CollisionVector scaled;
+        NiPoint3 scaled;
         scaled = *this;
         scaled *= s;
         return scaled;
     }
 
-    float Dot(const CollisionVector& v) const
+    float Dot(const NiPoint3& v) const
     {
         return x * v.x + y * v.y + z * v.z;
     }
@@ -629,9 +629,9 @@ struct CollisionVector
 
 struct CollisionPlane
 {
-    CollisionVector normal;
+    NiPoint3 normal;
     float constant;
-    float Distance(const CollisionVector& point) const { return normal.Dot(point) - constant; }
+    float Distance(const NiPoint3& point) const { return normal.Dot(point) - constant; }
 };
 
 struct CollisionVolume
@@ -646,10 +646,10 @@ struct CollisionHalfSpace : CollisionVolume
 
 // src: reasoned from the moving half-space intersection and contact equations
 bool FindHalfSpaceHalfSpaceContact(float fTime, const CollisionHalfSpace& kABV0,
-                                   const CollisionVector& kV0, const CollisionHalfSpace& kABV1,
-                                   const CollisionVector& kV1, float& fIntrTime,
-                                   CollisionVector& kIntrPt, bool bCalcNormals,
-                                   CollisionVector& kNormal0, CollisionVector& kNormal1)
+                                   const NiPoint3& kV0, const CollisionHalfSpace& kABV1,
+                                   const NiPoint3& kV1, float& fIntrTime,
+                                   NiPoint3& kIntrPt, bool bCalcNormals,
+                                   NiPoint3& kNormal0, NiPoint3& kNormal1)
 {
     const CollisionPlane& a = kABV0.plane;
     const CollisionPlane& b = kABV1.plane;
@@ -681,7 +681,7 @@ bool FindHalfSpaceHalfSpaceContact(float fTime, const CollisionHalfSpace& kABV0,
         }
         return true;
     }
-    CollisionVector kDeltaV;
+    NiPoint3 kDeltaV;
     kDeltaV = kV1;
     kDeltaV -= kV0;
     float fNdV = a.normal.Dot(kDeltaV);
@@ -701,13 +701,13 @@ bool FindHalfSpaceHalfSpaceContact(float fTime, const CollisionHalfSpace& kABV0,
 
 // @f4 0x141bf0150  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:745
 namespace ns_NiHalfSpaceBV_HalfSpaceTriFindIntersect {
-struct CollisionVector
+struct NiPoint3
 {
     float x, y, z;
-    CollisionVector() {}
-    CollisionVector(float a, float b, float c) : x(a), y(b), z(c) {}
+    NiPoint3() {}
+    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
 
-    CollisionVector& operator=(const CollisionVector& v)
+    NiPoint3& operator=(const NiPoint3& v)
     {
         x = v.x;
         y = v.y;
@@ -715,7 +715,7 @@ struct CollisionVector
         return *this;
     }
 
-    CollisionVector& operator+=(const CollisionVector& v)
+    NiPoint3& operator+=(const NiPoint3& v)
     {
         x += v.x;
         y += v.y;
@@ -723,7 +723,7 @@ struct CollisionVector
         return *this;
     }
 
-    CollisionVector& operator-=(const CollisionVector& v)
+    NiPoint3& operator-=(const NiPoint3& v)
     {
         x -= v.x;
         y -= v.y;
@@ -731,7 +731,7 @@ struct CollisionVector
         return *this;
     }
 
-    CollisionVector& operator*=(float s)
+    NiPoint3& operator*=(float s)
     {
         x *= s;
         y *= s;
@@ -739,7 +739,7 @@ struct CollisionVector
         return *this;
     }
 
-    float Dot(const CollisionVector& v) const
+    float Dot(const NiPoint3& v) const
     {
         return x * v.x + y * v.y + z * v.z;
     }
@@ -747,9 +747,9 @@ struct CollisionVector
 
 struct CollisionPlane
 {
-    CollisionVector normal;
+    NiPoint3 normal;
     float constant;
-    float Distance(const CollisionVector& point) const { return normal.Dot(point) - constant; }
+    float Distance(const NiPoint3& point) const { return normal.Dot(point) - constant; }
 };
 
 struct CollisionVolume
@@ -765,11 +765,11 @@ struct CollisionHalfSpace : CollisionVolume
 
 // src: reasoned from the half-space and moving triangle contact test
 bool FindHalfSpaceTriangleContact(float fTime, const CollisionHalfSpace& kABV0,
-                                  const CollisionVector& kV0, const CollisionVector& kVert0,
-                                  const CollisionVector& kVert1, const CollisionVector& kVert2,
-                                  const CollisionVector& kV1, float& fIntrTime,
-                                  CollisionVector& kIntrPt, bool bCalcNormals,
-                                  CollisionVector& kNormal0, CollisionVector& kNormal1)
+                                  const NiPoint3& kV0, const NiPoint3& kVert0,
+                                  const NiPoint3& kVert1, const NiPoint3& kVert2,
+                                  const NiPoint3& kV1, float& fIntrTime,
+                                  NiPoint3& kIntrPt, bool bCalcNormals,
+                                  NiPoint3& kNormal0, NiPoint3& kNormal1)
 {
     const CollisionPlane& plane = kABV0.plane;
     float fSignedDistance0 = plane.Distance(kVert0);
@@ -806,7 +806,7 @@ bool FindHalfSpaceTriangleContact(float fTime, const CollisionHalfSpace& kABV0,
         return true;
     }
 
-    CollisionVector kDeltaV;
+    NiPoint3 kDeltaV;
     kDeltaV = kV1;
     kDeltaV -= kV0;
     float fNdV = plane.normal.Dot(kDeltaV);

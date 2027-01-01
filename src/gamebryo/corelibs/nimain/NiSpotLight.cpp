@@ -345,7 +345,7 @@ public:
     NiSpotLight() throw();
     virtual ~NiSpotLight();
 
-    NiPoint3 vec190;  // 0x190
+    NiPoint3 m_kWorldDir;  // 0x190
     uint32_t m_fOuterSpotAngle;  // 0x19c
     uint32_t m_fInnerSpotAngle;  // 0x1a0
     float m_fSpotExponent;     // 0x1a4

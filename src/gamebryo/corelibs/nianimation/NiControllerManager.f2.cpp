@@ -15,7 +15,7 @@ struct NiControllerSequence {
     void* unk18;
     void* m_pkInterpArray;
     void* m_pkIDTagArray;
-    float weight;
+    float m_fSeqWeight;
 };
 
 // A map key: the address of a pooled string.
@@ -25,42 +25,42 @@ struct BSFixedString {
 
 // One slot of the map.
 struct Unknown_Entry {
-    const char* key;
-    NiControllerSequence* value;
-    Unknown_Entry* next;
+    const char* Key;
+    NiControllerSequence* Value;
+    Unknown_Entry* pNext;
 };
 
 // A hash map from pooled strings to nodes.  src: modding community (BSTScatterTable layout)
 struct Unknown_Map {
     void* unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t good;
-    Unknown_Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    Unknown_Entry* pTerminator;
     void* unk20;
-    Unknown_Entry* entries;
+    Unknown_Entry* pTable;
 
     bool Find(const BSFixedString& key, NiControllerSequence*& value)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key.pData, 0);
         Unknown_Entry* found = nullptr;
-        if (entries) {
-            Unknown_Entry* entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next) {
+        if (pTable) {
+            Unknown_Entry* entry = &pTable[hash & (uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key.pData) {
+                    if (entry->Key == key.pData) {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         bool result = found != nullptr;
         if (result) {
-            value = found->value;
+            value = found->Value;
         }
         return result;
     }
@@ -84,7 +84,7 @@ public:
     void* unk58;
     void* m_kActiveSequences_m_pBase;
     void* unk68;
-    Unknown_Map nodes;
+    Unknown_Map m_kStringMap;
 
     bool NiControllerManager_SetSumWeight(const BSFixedString& first, const BSFixedString& second, float weight);
 };
@@ -94,14 +94,14 @@ bool NiControllerManager::NiControllerManager_SetSumWeight(const BSFixedString& 
 {
     NiControllerSequence* firstNode;
     NiControllerSequence* secondNode;
-    if (nodes.Find(kSourceSequenceName, firstNode) && nodes.Find(kDestSequenceName, secondNode)) {
-        firstNode->weight = fWeight;
-        if (firstNode->weight < 0.0f) {
-            firstNode->weight = 0.0f;
+    if (m_kStringMap.Find(kSourceSequenceName, firstNode) && m_kStringMap.Find(kDestSequenceName, secondNode)) {
+        firstNode->m_fSeqWeight = fWeight;
+        if (firstNode->m_fSeqWeight < 0.0f) {
+            firstNode->m_fSeqWeight = 0.0f;
         }
-        secondNode->weight = 1.0f - fWeight;
-        if (secondNode->weight < 0.0f) {
-            secondNode->weight = 0.0f;
+        secondNode->m_fSeqWeight = 1.0f - fWeight;
+        if (secondNode->m_fSeqWeight < 0.0f) {
+            secondNode->m_fSeqWeight = 0.0f;
         }
         return true;
     }
@@ -136,8 +136,8 @@ struct NiBlendAccumTransformInterpolator
     float m_kAccumulatedTransformValue_m_kRotate_m_fY;  // 0x5c
     float m_kAccumulatedTransformValue_m_kRotate_m_fZ;  // 0x60
     float m_kAccumulatedTransformValue_m_fScale;  // 0x64
-    uint8_t m_auGap68[8];
-    volatile uint8_t m_uField70; // 0x70
+    uint8_t m_pkAccumArray[8];
+    volatile uint8_t m_bReset; // 0x70
     void SetAccumulatedTransform(const NiQuatTransform& source);
 };
 
@@ -164,7 +164,7 @@ void NiBlendAccumTransformInterpolator::SetAccumulatedTransform(const NiQuatTran
     if (kTransform.m_fScale != sentinel)
         m_kAccumulatedTransformValue_m_fScale = kTransform.m_fScale;
 
-    m_uField70 = 1;
+    m_bReset = 1;
 }
 
 // @f4 0x142af0790  gamebryo/corelibs/nimain/NiQuaternion.inl:220

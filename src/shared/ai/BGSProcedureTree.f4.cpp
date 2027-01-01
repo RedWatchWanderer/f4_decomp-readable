@@ -82,7 +82,7 @@ public:
     BSFixedString() { BSFixedString_ctor(this); }
     ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* m_pData;
+    const char* pData;
 };
 
 class IProcedureTreeExecState
@@ -117,7 +117,7 @@ public:
     const FactoryEntry* FindEntry(const BSFixedString& arKey) const
     {
         unsigned int uiHash;
-        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.m_pData, 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.pData, 0);
         const FactoryEntry* pEntry = 0;
         if (m_pTable)
         {
@@ -128,7 +128,7 @@ public:
                 {
                     do
                     {
-                        if (pEntry->key.m_pData == arKey.m_pData)
+                        if (pEntry->key.pData == arKey.pData)
                             return pEntry;
                         pEntry = pEntry->next;
                     }
@@ -203,13 +203,13 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class LocalBSFixedString
+class BSFixedString
 {
 public:
-    LocalBSFixedString() { BSFixedString_ctor(this); }
-    ~LocalBSFixedString() { BSFixedString_dtor(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
+    ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* m_pData;
+    const char* pData;
 };
 
 class IProcedureTreeExecState
@@ -233,7 +233,7 @@ struct LocalIBSTCreator
 
 struct FactoryEntry
 {
-    LocalBSFixedString key;
+    BSFixedString key;
     LocalIBSTCreator* value;
     FactoryEntry* next;
 };
@@ -241,10 +241,10 @@ struct FactoryEntry
 class LocalBSTFactoryManager
 {
 public:
-    const FactoryEntry* FindEntry(const LocalBSFixedString& arKey) const
+    const FactoryEntry* FindEntry(const BSFixedString& arKey) const
     {
         unsigned int uiHash;
-        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.m_pData, 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.pData, 0);
         const FactoryEntry* pEntry = 0;
         if (m_pTable)
         {
@@ -255,7 +255,7 @@ public:
                 {
                     do
                     {
-                        if (pEntry->key.m_pData == arKey.m_pData)
+                        if (pEntry->key.pData == arKey.pData)
                             return pEntry;
                         pEntry = pEntry->next;
                     }
@@ -295,7 +295,7 @@ struct ChildInfo
 void ChildInfo::BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iIndex, 4, 4);
-    LocalBSFixedString string;
+    BSFixedString string;
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
     IProcedureTreeExecState* pState = 0;
     const FactoryEntry* pEntry = BSTSingletonImplicit_QInstance_IProcedureTreeExecState().FindEntry(string);

@@ -35,10 +35,10 @@ namespace ns_BGSCameraPathManager_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -48,10 +48,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSCameraPathManager_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -101,18 +101,18 @@ public:
     uint16_t growBy;
 };
 
-class CameraPathCollection
+class BGSCameraPathManager
 {
 public:
-    CameraPathCollection();
+    BGSCameraPathManager();
 
-    NiFormArray forms;
-    NiTPrimitiveArray<BGSCameraPath*> paths;
-    void* current;
+    NiFormArray PathArray;
+    NiTPrimitiveArray<BGSCameraPath*> LoadedPathArray;
+    void* pEvaluatingActionRef;
 };
 
 // src: reasoned name (constructor of the holder of a NiFormArray and a camera path array)
-CameraPathCollection::CameraPathCollection() : current(0)
+BGSCameraPathManager::BGSCameraPathManager() : pEvaluatingActionRef(0)
 {
 }
 }   // namespace ns_BGSCameraPathManager_ctor
@@ -128,16 +128,16 @@ struct BGSCameraPathManager {
     void* PathArray_m_pBase;
     uint32_t PathArray_m_uiMaxSize;
     uint32_t PathArray_m_uiSize;
-    uint32_t unk18;
-    uint32_t unk1c;
+    uint32_t PathArray_m_uiESize;
+    uint32_t PathArray_m_uiGrowBy;
     void* vtable20;
-    void* unk28;
+    void* LoadedPathArray_m_pBase;
 };
 
 extern "C" void BGSCameraPathManager_dtor(BGSCameraPathManager* self)
 {
     self->vtable20 = &NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable;
-    NiFree_NiMemoryDefines(self->unk28);
+    NiFree_NiMemoryDefines(self->LoadedPathArray_m_pBase);
     void* ptr = self->PathArray_m_pBase;
     self->vtable = &NiTLargeArray_TESForm_NiTMallocInterface_TESForm_vftable;
     NiFree_NiMemoryDefines(ptr);
@@ -158,8 +158,8 @@ struct BGSCameraPathManager {
     int unk04;
     int unk08;
     int unk0C;
-    int unk10;
-    int unk14;
+    int PathArray_m_uiMaxSize;
+    int PathArray_m_uiSize;
     void CreateDefaultPath();
 };
 
@@ -203,7 +203,7 @@ void BGSCameraPathManager::CreateDefaultPath()
             ((SetPathFn)vt[0x208 / 8])(path, 0x16, true);
             CameraPathObj* singleton = BGSCameraPathManager_pDefaultPath;
             ((BGSCameraPath *)singleton)->SetFormEditorID("DefaultCameraPath");
-            NiFormArray_InsertFormAt(this, unk14, BGSCameraPathManager_pDefaultPath);
+            NiFormArray_InsertFormAt(this, PathArray_m_uiSize, BGSCameraPathManager_pDefaultPath);
         }
     }
 }
@@ -233,7 +233,7 @@ public:
     T* m_pBase;
     uint16_t m_usMaxSize;
     uint16_t m_usSize;
-    uint16_t m_usNumUsed;
+    uint16_t m_usESize;
     uint16_t m_usGrowBy;
 };
 
@@ -244,7 +244,7 @@ public:
 public:
     void* m_vtable;                                                             // 0x00
     NiTArray<BGSCameraPath*, NiTMallocInterface<BGSCameraPath*>> m_paths;       // 0x08
-    NiTArray<BGSCameraPath*, NiTMallocInterface<BGSCameraPath*>> m_loadedPaths; // 0x20
+    NiTArray<BGSCameraPath*, NiTMallocInterface<BGSCameraPath*>> LoadedPathArray; // 0x20
 };
 
 void BGSCameraPathManager::AddLoadedPath(BGSCameraPath* apPath)
@@ -252,18 +252,18 @@ void BGSCameraPathManager::AddLoadedPath(BGSCameraPath* apPath)
     if (!apPath)
         return;
 
-    NiTArray<BGSCameraPath*, NiTMallocInterface<BGSCameraPath*>>& paths = m_loadedPaths;
+    NiTArray<BGSCameraPath*, NiTMallocInterface<BGSCameraPath*>>& paths = LoadedPathArray;
     uint32_t uiIndex = paths.m_usSize;
     if (uiIndex >= paths.m_usMaxSize)
         paths.SetSize(uiIndex + paths.m_usGrowBy);
     if (uiIndex >= paths.m_usSize)
     {
         paths.m_usSize = static_cast<uint16_t>(uiIndex + 1);
-        ++paths.m_usNumUsed;
+        ++paths.m_usESize;
     }
     else if (!paths.m_pBase[uiIndex])
     {
-        ++paths.m_usNumUsed;
+        ++paths.m_usESize;
     }
     paths.m_pBase[uiIndex] = apPath;
 }
@@ -286,25 +286,25 @@ struct BGSCameraPath
 void TESForm_InitItem(BGSCameraPath* shot);
 bool BGSCameraPath_InitParents(BGSCameraPath* shot, bool linkNextShot);
 
-struct CameraShotArray
+struct NiTPrimitiveArray_BGSCameraPath_ptr
 {
     void* vtable;
-    BGSCameraPath** entries;
-    uint16_t capacity;
-    uint16_t length;
-    uint16_t count;
-    uint16_t growth;
+    BGSCameraPath** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 
     void ClearAt(uint32_t index)
     {
-        if (index >= length)
-            length = static_cast<uint16_t>(index + 1);
-        else if (entries[index])
-            count += static_cast<uint16_t>(-1);
-        entries[index] = 0;
+        if (index >= m_usSize)
+            m_usSize = static_cast<uint16_t>(index + 1);
+        else if (m_pBase[index])
+            m_usESize += static_cast<uint16_t>(-1);
+        m_pBase[index] = 0;
     }
 };
-void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(CameraShotArray* shots);
+void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(NiTPrimitiveArray_BGSCameraPath_ptr* shots);
 
 struct BGSCameraPathManager
 {
@@ -312,26 +312,26 @@ struct BGSCameraPathManager
     void* PathArray_m_pBase;
     void* shotData;
     void* sourceData;
-    CameraShotArray shots;
+    NiTPrimitiveArray_BGSCameraPath_ptr LoadedPathArray;
 
     void BGSCameraPathManager_InitLoadedPaths();
 };
 
 void BGSCameraPathManager::BGSCameraPathManager_InitLoadedPaths()
 {
-    const uint32_t isize = shots.length;
+    const uint32_t isize = LoadedPathArray.m_usSize;
     for (uint32_t index = 0; index < isize; ++index)
     {
-        BGSCameraPath* shot = shots.entries[index];
+        BGSCameraPath* shot = LoadedPathArray.m_pBase[index];
         if (shot && !shot->IsInitialized())
         {
             TESForm_InitItem(shot);
             if (!BGSCameraPath_InitParents(shot, false))
                 continue;
         }
-        shots.ClearAt(index);
+        LoadedPathArray.ClearAt(index);
     }
-    return NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(&shots);
+    return NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(&LoadedPathArray);
 }
 }   // namespace ns_BGSCameraPathManager_InitLoadedPaths
 
@@ -543,10 +543,10 @@ namespace ns_BGSCameraPathManager_lambda_aab047e1_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -556,10 +556,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSCameraPathManager_lambda_aab047e1_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -610,7 +610,7 @@ bool BGSCameraPathManager_lambda_ea9478a6_helper_func_cdecl(void* const& item)
 // @f4 0x1404a2510  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_ctor {
 // NiTArray<BGSCameraPath*, NiTMallocInterface<BGSCameraPath*>> (Gamebryo array of 8-byte BGSCameraPath* elements: base, max size, size, used size, grow-by).  src: RTTI
-struct NiTArray_BGSCameraPath {
+struct NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -625,7 +625,7 @@ extern const void* const NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTArray<BGSCameraPath*, NiTMallocInterface<BGSCameraPath*>>(maxSize, growBy)
-NiTArray_BGSCameraPath* ConstructNiTArray_BGSCameraPath(NiTArray_BGSCameraPath* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath* ConstructNiTArray_BGSCameraPath(NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -645,7 +645,7 @@ NiTArray_BGSCameraPath* ConstructNiTArray_BGSCameraPath(NiTArray_BGSCameraPath* 
 namespace ns_NiTPrimitiveArray_BGSCameraPath_ctor {
 // NiTPrimitiveArray<BGSCameraPath*>, a NiTArray<BGSCameraPath*, NiTMallocInterface<BGSCameraPath*>> (Gamebryo array of 8-byte elements: base, max size, size, used size,
 // grow-by).  src: RTTI
-struct NiTPrimitiveArray_BGSCameraPath {
+struct NiTPrimitiveArray_BGSCameraPath_ptr {
     const void* const* vtable;
     void** m_pBase;
     uint16_t m_usMaxSize;
@@ -661,7 +661,7 @@ extern const void* const NiTPrimitiveArray_BGSCameraPath_vftable[];
 void* NiMalloc_uint64(size_t bytes);
 
 // src: RTTI: constructor of NiTPrimitiveArray<BGSCameraPath*>(maxSize, growBy) (base constructor inlined)
-NiTPrimitiveArray_BGSCameraPath* ConstructNiTPrimitiveArray_BGSCameraPath(NiTPrimitiveArray_BGSCameraPath* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTPrimitiveArray_BGSCameraPath_ptr* ConstructNiTPrimitiveArray_BGSCameraPath(NiTPrimitiveArray_BGSCameraPath_ptr* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -734,24 +734,24 @@ void *NiTPrimitiveArray_BGSCameraPath_scalar_deleting_dtor(void *pThis, int a2)
 
 // @f4 0x1404a26e0  gamebryo/corelibs/nimain/NiTArray.inl:203
 namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Add {
-struct Object
+struct NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath
 {
     uint8_t unknown000[0x10];
-    uint16_t unknown010;
-    uint16_t unknown012;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
     uint8_t unknown014[0x2];
-    uint16_t unknown016;
+    uint16_t m_usGrowBy;
 };
 
-void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(Object* object, uint32_t count, uint16_t capacity);
-void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(Object* object, uint32_t count, void* source);
+void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath* object, uint32_t count, uint16_t capacity);
+void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath* object, uint32_t count, void* source);
 
-uint32_t NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Add(Object* object, void* element)
+uint32_t NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Add(NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath* object, void* element)
 {
-    uint32_t count = object->unknown012;
-    uint16_t capacity = object->unknown010;
+    uint32_t count = object->m_usSize;
+    uint16_t capacity = object->m_usMaxSize;
     if (count >= capacity)
-        NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(object, count + object->unknown016, capacity);
+        NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(object, count + object->m_usGrowBy, capacity);
     NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(object, count, element);
     return count;
 }
@@ -762,18 +762,18 @@ namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact {
 extern "C" void* NiMalloc_uint64(uint64_t size);
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
-struct Cls {
+struct NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath {
     uint8_t unk00[8];
-    void** data;
-    uint16_t unk10;
-    uint16_t unk12;
-    uint16_t unk14;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
 };
 
-extern "C" void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(Cls* self)
+extern "C" void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath* self)
 {
-    uint16_t ax = self->unk14;
-    uint16_t dx = self->unk12;
+    uint16_t ax = self->m_usESize;
+    uint16_t dx = self->m_usSize;
     if (ax == dx) {
         return;
     }
@@ -783,7 +783,7 @@ extern "C" void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(
         uint16_t j = di;
         if (di < dx) {
             do {
-                void** data2 = self->data;
+                void** data2 = self->m_pBase;
                 void* rdx = data2[i];
                 if (rdx != nullptr) {
                     if (data2[j] != rdx) {
@@ -792,25 +792,25 @@ extern "C" void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(
                     ++j;
                 }
                 ++i;
-            } while (i < self->unk12);
+            } while (i < self->m_usSize);
         }
     }
-    uint16_t ax2 = self->unk14;
-    void** pSaveBase = self->data;
-    self->unk12 = ax2;
-    self->unk10 = ax2;
+    uint16_t ax2 = self->m_usESize;
+    void** pSaveBase = self->m_pBase;
+    self->m_usSize = ax2;
+    self->m_usMaxSize = ax2;
     if (ax2 != 0) {
         void** rax = static_cast<void**>(NiMalloc_uint64(static_cast<uint64_t>(ax2) << 3));
-        self->data = rax;
-        if (di < self->unk12) {
+        self->m_pBase = rax;
+        if (di < self->m_usSize) {
             do {
                 uint16_t idx = di;
                 ++di;
-                self->data[idx] = pSaveBase[idx];
-            } while (di < self->unk12);
+                self->m_pBase[idx] = pSaveBase[idx];
+            } while (di < self->m_usSize);
         }
     } else {
-        self->data = nullptr;
+        self->m_pBase = nullptr;
     }
     NiFree_NiMemoryDefines(pSaveBase);
 }
@@ -819,13 +819,13 @@ extern "C" void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_Compact(
 // @f4 0x1404a2910  gamebryo/corelibs/nimain/NiTArray.inl:151
 namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt {
 // src: New Vegas Pointer-array NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt with occupied-entry count reference.
-struct PointerArray {
-    virtual ~PointerArray();
+struct NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath {
+    virtual ~NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath();
     char** m_pBase;
     unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
     void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(unsigned int uiIndex, char* const& element);
 };
-void PointerArray::NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(unsigned int uiIndex, char* const& element)
+void NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath::NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(unsigned int uiIndex, char* const& element)
     {
         if (uiIndex >= m_usSize)
         {
@@ -854,8 +854,8 @@ void PointerArray::NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt
 struct StringArray
 {
     virtual ~StringArray();
-    char** data;
-    unsigned short capacity, size, occupied, growth;
+    char** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
     void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(unsigned int capacity);
     void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(unsigned int index, char* const& element);
     unsigned int NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAtGrow(unsigned int uiIndex, char* const& element);
@@ -864,8 +864,8 @@ struct StringArray
 // src: New Vegas growable array reference.
 unsigned int StringArray::NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAtGrow(unsigned int uiIndex, char* const& element)
 {
-    if (uiIndex >= capacity)
-        NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(uiIndex + growth);
+    if (uiIndex >= m_usMaxSize)
+        NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(uiIndex + m_usGrowBy);
     NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetAt(uiIndex, element);
     return uiIndex;
 }
@@ -876,50 +876,50 @@ namespace ns_NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize {
 // block is reallocated, and the vacated slots of the new block are nulled.
 // count tracks the number of non-null entries in the array.
 
-struct PointerArray
+struct NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath
 {
     void* vtable;
-    void** data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t count;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
 };
 
 void* NiMalloc_uint64(size_t size);
 void NiFree_NiMemoryDefines(void* memory);
 
-void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(PointerArray* array, uint16_t uiMaxSize)
+void NiTArray_BGSCameraPath_NiTMallocInterface_BGSCameraPath_SetSize(NiTArray_BGSCameraPath_ptr_NiTMallocInterface_BGSCameraPath* array, uint16_t uiMaxSize)
 {
-    if (uiMaxSize == array->capacity)
+    if (uiMaxSize == array->m_usMaxSize)
         return;
 
-    if (uiMaxSize < array->size)
+    if (uiMaxSize < array->m_usSize)
     {
-        for (uint16_t i = uiMaxSize; i < array->size; ++i)
+        for (uint16_t i = uiMaxSize; i < array->m_usSize; ++i)
         {
-            if (array->data[i])
+            if (array->m_pBase[i])
             {
-                array->data[i] = 0;
-                --array->count;
+                array->m_pBase[i] = 0;
+                --array->m_usESize;
             }
         }
-        array->size = uiMaxSize;
+        array->m_usSize = uiMaxSize;
     }
 
-    void** pSaveBase = array->data;
-    array->capacity = uiMaxSize;
+    void** pSaveBase = array->m_pBase;
+    array->m_usMaxSize = uiMaxSize;
 
     if (uiMaxSize != 0)
     {
-        array->data = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
-        for (uint16_t i = 0; i < array->size; ++i)
-            array->data[i] = pSaveBase[i];
-        for (uint16_t j = array->size; j < array->capacity; ++j)
-            array->data[j] = 0;
+        array->m_pBase = static_cast<void**>(NiMalloc_uint64(static_cast<size_t>(uiMaxSize) * 8));
+        for (uint16_t i = 0; i < array->m_usSize; ++i)
+            array->m_pBase[i] = pSaveBase[i];
+        for (uint16_t j = array->m_usSize; j < array->m_usMaxSize; ++j)
+            array->m_pBase[j] = 0;
     }
     else
     {
-        array->data = 0;
+        array->m_pBase = 0;
     }
 
     NiFree_NiMemoryDefines(pSaveBase);

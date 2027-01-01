@@ -274,9 +274,9 @@ struct QuadTreeWalker
 {
     QuadTreeWalkerStackElement m_stack[48];
     int m_stackSize;
-    const hknpHeightFieldShape* m_shape;
+    const hknpHeightFieldShape* m_hfShape;
     QuadInfo m_quad;
-    const hknpHeightFieldShape* m_heightField;
+    const hknpHeightFieldShape* m_eval_m_obj;
     QuadInfo m_scratch;
     const QuadTreeWalkerStackElement& top() const { return m_stack[m_stackSize - 1]; }
     __forceinline const QuadTreeWalkerStackElement* next(const hkAabb& query, hkAabb* nmp)
@@ -285,12 +285,12 @@ struct QuadTreeWalker
         {
             if (top().m_level == 0)
             {
-                if (top().m_x >= m_shape->m_intSizeX || top().m_z >= m_shape->m_intSizeZ)
+                if (top().m_x >= m_hfShape->m_intSizeX || top().m_z >= m_hfShape->m_intSizeZ)
                 {
                     --m_stackSize;
                     continue;
                 }
-                m_heightField->getQuadInfoAt(top().m_x, top().m_z, &m_scratch.m_heights,
+                m_eval_m_obj->getQuadInfoAt(top().m_x, top().m_z, &m_scratch.m_heights,
                                              &m_scratch.m_shapeTag, &m_scratch.m_flip);
                 m_quad = m_scratch;
                 return &m_stack[--m_stackSize];
@@ -301,8 +301,8 @@ struct QuadTreeWalker
                 minY.setBroadcast<1>(top().m_aabb.m_min);
                 maxY.setBroadcast<1>(top().m_aabb.m_max);
                 int level = top().m_level - 1;
-                if (level >= m_shape->m_minMaxTreeCoarseness)
-                    m_shape->getMinMax4(level, top().m_x, top().m_z, &minY, &maxY);
+                if (level >= m_hfShape->m_minMaxTreeCoarseness)
+                    m_hfShape->getMinMax4(level, top().m_x, top().m_z, &minY, &maxY);
                 descendQuadTreeWithAabb<1>(m_stack, m_stackSize, top().m_aabb, minY, maxY, top().m_x,
                                            top().m_z, top().m_level - 1, query, nmp);
             }

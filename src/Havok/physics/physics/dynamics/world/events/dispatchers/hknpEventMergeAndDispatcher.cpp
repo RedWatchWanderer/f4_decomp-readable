@@ -184,7 +184,7 @@ void hkSignal2<const hknpEventHandlerInput&, const hknpEvent&>::fire(const hknpE
 
 struct hknpEventMergeAndDispatcher {
     struct Entry {
-        unsigned short m_next;
+        unsigned short m_nextEntry;
         unsigned short m_eventType;
         unsigned int m_reserved4;
         hkSignal2<const hknpEventHandlerInput&, const hknpEvent&> m_signal;
@@ -198,19 +198,19 @@ struct hknpEventMergeAndDispatcher {
     void* m_commandWriter;
     hknpSimulationThreadContext* m_simulationThreadContext;
     void* m_reserved30;
-    Entry* m_entries;
-    unsigned int m_entriesSize;
-    unsigned int m_entriesCap;
-    unsigned short* m_bodyHeads;
-    unsigned int m_bodyHeadsSize;
-    TriggerEventWithCount* m_pendingEventsData;
-    int m_pendingEventsSize;
-    int m_pendingEventsCap;
+    Entry* m_entryPool_m_data;
+    unsigned int m_entryPool_m_size;
+    unsigned int m_entryPool_m_capacityAndFlags;
+    unsigned short* m_bodyToEntryMap_m_data;
+    unsigned int m_bodyToEntryMap_m_size;
+    TriggerEventWithCount* m_triggerEvents_m_data;
+    int m_triggerEvents_m_size;
+    int m_triggerEvents_m_capacityAndFlags;
 };
 
 void hknpEventMergeAndDispatcher::flushRemainingEvents() {
-    for (int i = 0; i < m_pendingEventsSize; ++i) {
-        TriggerEventWithCount& cmd = m_pendingEventsData[i];
+    for (int i = 0; i < m_triggerEvents_m_size; ++i) {
+        TriggerEventWithCount& cmd = m_triggerEvents_m_data[i];
         int c = cmd.m_count;
         cmd.m_event_m_status = (c < 0) ? 1 : ((c == 0) ? 2 : 0);
 
@@ -221,48 +221,48 @@ void hknpEventMergeAndDispatcher::flushRemainingEvents() {
         input.m_simulationThreadContext = m_simulationThreadContext;
         input.m_bodyIndex = 0;
 
-        const hkCommand& command = m_pendingEventsData[i];
-        unsigned short idx = m_bodyHeads[0];
+        const hkCommand& command = m_triggerEvents_m_data[i];
+        unsigned short idx = m_bodyToEntryMap_m_data[0];
         while (idx != 0xffff) {
-            Entry& e = m_entries[idx];
+            Entry& e = m_entryPool_m_data[idx];
             if (command.m_type == e.m_eventType) {
                 e.m_signal.fire(input, command);
             }
-            idx = m_entries[idx].m_next;
+            idx = m_entryPool_m_data[idx].m_nextEntry;
         }
 
         unsigned short type = command.m_type;
         if (type < 10) {
             for (int j = 0; j < 2; ++j) {
                 int bodyId = static_cast<int>(command.m_bodyIds[j]);
-                if (static_cast<unsigned int>(bodyId) < m_bodyHeadsSize) {
+                if (static_cast<unsigned int>(bodyId) < m_bodyToEntryMap_m_size) {
                     input.m_bodyIndex = j;
-                    unsigned short bidx = m_bodyHeads[bodyId];
+                    unsigned short bidx = m_bodyToEntryMap_m_data[bodyId];
                     while (bidx != 0xffff) {
-                        Entry& e = m_entries[bidx];
+                        Entry& e = m_entryPool_m_data[bidx];
                         if (command.m_type == e.m_eventType) {
                             e.m_signal.fire(input, command);
                         }
-                        bidx = m_entries[bidx].m_next;
+                        bidx = m_entryPool_m_data[bidx].m_nextEntry;
                     }
                 }
             }
         } else if ((unsigned short)(type - 11) <= 8) {
             int bodyId = static_cast<int>(command.m_bodyIds[0]);
-            if (static_cast<unsigned int>(bodyId) < m_bodyHeadsSize) {
+            if (static_cast<unsigned int>(bodyId) < m_bodyToEntryMap_m_size) {
                 input.m_bodyIndex = 0;
-                unsigned short bidx = m_bodyHeads[bodyId];
+                unsigned short bidx = m_bodyToEntryMap_m_data[bodyId];
                 while (bidx != 0xffff) {
-                    Entry& e = m_entries[bidx];
+                    Entry& e = m_entryPool_m_data[bidx];
                     if (command.m_type == e.m_eventType) {
                         e.m_signal.fire(input, command);
                     }
-                    bidx = m_entries[bidx].m_next;
+                    bidx = m_entryPool_m_data[bidx].m_nextEntry;
                 }
             }
         }
     }
-    m_pendingEventsSize = 0;
+    m_triggerEvents_m_size = 0;
 }
 }   // namespace ns_hknpEventMergeAndDispatcher_flushRemainingEvents
 
@@ -418,24 +418,24 @@ struct TriggerEventWithCount
     uint32_t m_count;
 };
 
-struct EntryArray
+struct hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount
 {
-    TriggerEventWithCount* data;
-    int32_t size;
-    uint32_t capacityBits;
+    TriggerEventWithCount* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack(EntryArray* array, void* alloc, const TriggerEventWithCount* t)
+void hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack(hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount* array, void* alloc, const TriggerEventWithCount* t)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (IntArray*)array, 0x20);
 
-    TriggerEventWithCount* slot = array->data + array->size;
+    TriggerEventWithCount* slot = array->m_data + array->m_size;
     if (slot != 0)
         *slot = *t;
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hknpEventMergeAndDispatcher_TriggerEventWithCount_pushBack
 
@@ -493,25 +493,25 @@ struct TriggerEventWithCount
     uint32_t m_count;
 };
 
-struct EntryArray
+struct hkArray_hknpEventMergeAndDispatcher_TriggerEventWithCount
 {
-    TriggerEventWithCount* data;
-    int32_t size;
-    uint32_t capacityBits;
+    TriggerEventWithCount* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hkArray_pushBack_hknpEventMergeAndDispatcher(EntryArray* array, const TriggerEventWithCount* e)
+void hkArray_pushBack_hknpEventMergeAndDispatcher(hkArray_hknpEventMergeAndDispatcher_TriggerEventWithCount* array, const TriggerEventWithCount* e)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 0x20);
 
-    TriggerEventWithCount* slot = array->data + array->size;
+    TriggerEventWithCount* slot = array->m_data + array->m_size;
     if (slot != 0)
         *slot = *e;
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArray_pushBack_hknpEventMergeAndDispatcher

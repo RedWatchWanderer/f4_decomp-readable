@@ -41,9 +41,9 @@ struct ScopedLock {
 
 // One registered callback: two words of context and the function to call.
 struct Callback {
-    void* field_00;
+    void* pObjectPtr_pPointer;
     void* field_08;
-    void (*function)(Callback* callback, void* argument);
+    void (*pFunction)(Callback* callback, void* argument);
 };
 
 // An array of callbacks with room for 16 in place before it uses the heap.
@@ -64,23 +64,23 @@ struct CallbackArray {
     ~CallbackArray()
     {
         if (data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    Callback* data() { return allocator.local ? allocator.buffer : allocator.heap; }
+    Callback* data() { return ExtendedBuffer.local ? ExtendedBuffer.buffer : ExtendedBuffer.heap; }
 
-    Allocator allocator;
+    Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
 // One bucket entry of the key-to-list table.
 struct TableEntry {
-    uint32_t key;
-    void* value;
-    TableEntry* next;
+    uint32_t Key;
+    void* Value;
+    TableEntry* pNext;
 };
 
 // The result of a lookup: the entry and whether there was one.
@@ -96,7 +96,7 @@ struct CombatEventSource {
     TableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
     TableEntry* Map_pTable;
-    BSSpinLock lock;
+    BSSpinLock Lock;
     uint32_t uiRegisteredEvents;
     uint32_t uiModifiedCount;
 
@@ -105,13 +105,13 @@ struct CombatEventSource {
         TableEntry* result = NULL;
         if (Map_pTable) {
             TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
-            if (entry && entry->next) {
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) {
+                    if (entry->Key == key) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != Map_pTerminator);
             }
         }
@@ -133,7 +133,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 {
     bool called = false;
     if ((uiRegisteredEvents & (1 << CombatEventT_CombatPathStateChangeEvent_uiEventID)) > 0) {
-        ScopedLock guard(&lock);
+        ScopedLock guard(&Lock);
 
         uint32_t key = CombatEventT_CombatPathStateChangeEvent_uiEventID;
         uint32_t stamp = uiModifiedCount;
@@ -142,14 +142,14 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->value;
+            void* list = found.entry->Value;
             CallbackArray arrayCopy;
             BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
                 Callback* callback = &arrayCopy.data()[i];
                 if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatPathStateChangeEvent(this, callback)) {
-                    callback->function(callback, arEvent);
+                    callback->pFunction(callback, arEvent);
                     called = true;
                 }
             }

@@ -156,9 +156,9 @@ class BGSInventoryList
 {
 public:
     unsigned char pad_0000[0x58];
-    BSTArrayPrivate::BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> data;   // 0x58
+    BSTArrayPrivate::BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;   // 0x58
     unsigned char pad_0070[0x8];
-    BSReadWriteLock kRWLock;                    // 0x78
+    BSReadWriteLock RWLock;                    // 0x78
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -237,10 +237,10 @@ struct ObjectstoAcquire
 {
     ObjectRefHandle hRef;                 // 0x0
     TESBoundObject* pObject;                             // 0x8
-    int iCount;                                          // 0x10
-    int iMaxCount;                                       // 0x14
-    BSTSmartPointer<const ExtraDataList> spExtraList;    // 0x18
-    int iPriority;                                       // 0x20
+    int iamount;                                          // 0x10
+    int iWantValue;                                       // 0x14
+    BSTSmartPointer<const ExtraDataList> spExtra;    // 0x18
+    int eType;                                       // 0x20
     unsigned short usFlags;
     __forceinline ~ObjectstoAcquire() {}
 
@@ -257,12 +257,12 @@ public:
 // The search data passed as aiFilterData (field names are reasoned).
 struct AcquireFilterData
 {
-    TESObjectREFR* pAcquirer;                                   // 0x0
-    void* pSearch;                                              // 0x8
-    PACKAGE_OBJECT_TYPE eObjectType;                            // 0x10
-    TESForm* pTargetForm;                                       // 0x18
-    TESFaction* pFaction;                                       // 0x20
-    BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> Objects;  // 0x28
+    TESObjectREFR* pActor;                                   // 0x0
+    void* pProcess;                                              // 0x8
+    PACKAGE_OBJECT_TYPE eFormType;                            // 0x10
+    TESForm* pObjecttoAcquire;                                       // 0x18
+    TESFaction* pFactionToAcquire;                                       // 0x20
+    BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> resultsA;  // 0x28
 };
 
 namespace AIProcessPriv
@@ -270,10 +270,10 @@ namespace AIProcessPriv
     class AddIfHelper
     {
     public:
-        AddIfHelper(AcquireFilterData* apF, const ObjectRefHandle& arH) : pFilter(apF), hRef(arH) {}
+        AddIfHelper(AcquireFilterData* apF, const ObjectRefHandle& arH) : rResults(apF), hRef(arH) {}
         BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem);
 
-        AcquireFilterData* pFilter;
+        AcquireFilterData* rResults;
         ObjectRefHandle hRef;
     };
 
@@ -297,34 +297,34 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
     AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x6f), false, 0, 0);
     AcquireFilterData* pFilter = reinterpret_cast<AcquireFilterData*>(aiFilterData);
 
-    if (!apRef || apRef == pFilter->pAcquirer || apRef->IsDeleted() || apRef->IsTemporary() || apRef->IsDisabled())
+    if (!apRef || apRef == pFilter->pActor || apRef->IsDeleted() || apRef->IsTemporary() || apRef->IsDisabled())
         return false;
-    if (!pFilter->pAcquirer)
+    if (!pFilter->pActor)
         return true;
 
     TESBoundObject* prefbound = apRef->pObjectReference;
     ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(prefbound->cFormType);
     bool bMatches = false;
     bool bIsActor = (apRef->cFormType == ACHR_ID ? apRef : 0) != 0;
-    if (!pFilter->pSearch)
+    if (!pFilter->pProcess)
         return true;
     {
-        if (pFilter->eObjectType && TESPackage::FormMatchesPackageObjectType(prefbound, pFilter->eObjectType))
+        if (pFilter->eFormType && TESPackage::FormMatchesPackageObjectType(prefbound, pFilter->eFormType))
         {
             Actor* pActor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
-            if (pFilter->pFaction && pActor)
-                bMatches = pActor->IsInFaction(pFilter->pFaction);
+            if (pFilter->pFactionToAcquire && pActor)
+                bMatches = pActor->IsInFaction(pFilter->pFactionToAcquire);
             else
                 bMatches = true;
         }
-        else if (pFilter->pTargetForm)
+        else if (pFilter->pObjecttoAcquire)
         {
-            if (pFilter->pTargetForm == prefbound)
+            if (pFilter->pObjecttoAcquire == prefbound)
                 bMatches = true;
-            else if (bIsActor && reinterpret_cast<TESForm*>(apRef->spExtraList->GetLevCreaOriginalBase()) == pFilter->pTargetForm)
+            else if (bIsActor && reinterpret_cast<TESForm*>(apRef->spExtraList->GetLevCreaOriginalBase()) == pFilter->pObjecttoAcquire)
                 bMatches = true;
         }
-        else if (!pFilter->eObjectType)
+        else if (!pFilter->eFormType)
             bMatches = true;
     }
 
@@ -345,15 +345,15 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
         ObjectstoAcquire objectToAcquire;
         objectToAcquire.usFlags = 0;
         objectToAcquire.pObject = apRef->pObjectReference;
-        objectToAcquire.iMaxCount = 0x7fffffff;
+        objectToAcquire.iWantValue = 0x7fffffff;
         objectToAcquire.hRef = apRef->GetHandle();
-        objectToAcquire.iCount = apRef->spExtraList->GetCount();
-        objectToAcquire.iPriority = 1;
-        objectToAcquire.spExtraList = apRef->spExtraList;
-        pFilter->Objects.Add(objectToAcquire);
+        objectToAcquire.iamount = apRef->spExtraList->GetCount();
+        objectToAcquire.eType = 1;
+        objectToAcquire.spExtra = apRef->spExtraList;
+        pFilter->resultsA.Add(objectToAcquire);
     }
 
-    switch (pFilter->eObjectType)
+    switch (pFilter->eFormType)
     {
     case 0: case 2: case 3: case 6: case 7: case 8: case 9: case 11: case 12: case 13: case 14: case 15: case 16:
     case 17: case 19: case 20:
@@ -366,16 +366,16 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
         break;
     }
 
-    if (apRef->GetSpace() != pFilter->pAcquirer->GetSpace())
+    if (apRef->GetSpace() != pFilter->pActor->GetSpace())
         return false;
 
     AddIfHelper addIf(pFilter, BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(apRef));
     BGSInventoryList* pList = apRef->pInventoryList;
     if (pList)
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(pList->kRWLock);
-        BSTArrayPrivate::BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Iter pItem = pList->data.begin();
-        BSTArrayPrivate::BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Iter pEnd = pList->data.end();
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(pList->RWLock);
+        BSTArrayPrivate::BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Iter pItem = pList->DataA.begin();
+        BSTArrayPrivate::BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Iter pEnd = pList->DataA.end();
         for (; pItem != pEnd; ++pItem)
         {
             if (addIf(*pItem) != BSContainer::kContinue)

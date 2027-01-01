@@ -155,8 +155,8 @@ Result BSDFLightShaderSamplers_GetString(uint64_t auiIndex)
 // value (the value is empty for boolean flags).  src: reasoned name from the
 // keyword strings the builder emits.
 struct LightKeyword {
-    const char* keyword;
-    const char* value;
+    const char* Name;
+    const char* Definition;
 };
 
 extern unsigned char BSShaderManager_St_bDeferredRGBSpec;  // rgb specular keyword enabled
@@ -165,8 +165,8 @@ extern unsigned char BSShaderManager_St_bDeferredRGBSpec;  // rgb specular keywo
 inline void AddKeyword(LightKeyword* out, unsigned int& count, const char* keyword, const char* value)
 {
     LightKeyword& slot = out[count++];
-    slot.keyword = keyword;
-    slot.value = value;
+    slot.Name = keyword;
+    slot.Definition = value;
 }
 
 // Fills the caller's list with the shader keywords selected by a light's flag
@@ -256,8 +256,8 @@ LightKeyword* BuildLightKeywordList(unsigned int auiTechniqueID, LightKeyword* a
         AddKeyword(apMacros, uicurrentMacro, "DIRSPLITS", (auiTechniqueID & 0x08000000) ? "3" : "2");
     }
 
-    apMacros[uicurrentMacro].keyword = 0;
-    apMacros[uicurrentMacro].value = 0;
+    apMacros[uicurrentMacro].Name = 0;
+    apMacros[uicurrentMacro].Definition = 0;
     return apMacros;
 }
 

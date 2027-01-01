@@ -19,7 +19,7 @@ struct Obj
 {
     Vtbl* m_vtbl;
     char m_pad[0x328 - 8];
-    float m_range;
+    float fFallStartHeight;
 };
 
 struct Vtbl
@@ -33,7 +33,7 @@ extern "C" const float fHk2BSScaleSC_bhkCharacterController;
 
 float bhkCharacterController_GetFallDistance(Obj* self)
 {
-    if (0.0f == self->m_range)
+    if (0.0f == self->fFallStartHeight)
         return 0.0f;
 
     __m128 bounds;
@@ -43,7 +43,7 @@ float bhkCharacterController_GetFallDistance(Obj* self)
     v = _mm_or_ps(_mm_shuffle_ps(v, v, _MM_SHUFFLE(1, 0, 3, 2)), v);
     v = _mm_or_ps(_mm_shuffle_ps(v, v, _MM_SHUFFLE(2, 3, 0, 1)), v);
 
-    float fdistance = self->m_range - _mm_cvtss_f32(v) * fHk2BSScaleSC_bhkCharacterController;
+    float fdistance = self->fFallStartHeight - _mm_cvtss_f32(v) * fHk2BSScaleSC_bhkCharacterController;
 
     if (fdistance > 0.0f)
         return fdistance;
@@ -55,7 +55,7 @@ float bhkCharacterController_GetFallDistance(Obj* self)
 // The world bounding sphere of a scene graph object.
 struct NiBound
 {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
 };
 
@@ -63,7 +63,7 @@ class NiAVObject
 {
 public:
     char m_pad[0xb0];
-    NiBound worldBound;  // +0xb0
+    NiBound m_kWorldBound;  // +0xb0
 };
 
 // Holds the distance from a point to the edge of an object's bound.
@@ -73,7 +73,7 @@ public:
     void UpdateDistance(const NiPoint3& aReferencePoint, const NiAVObject* pobject);
 
     char m_pad[0x37c];
-    float distanceToBound;  // +0x37c
+    float fLODDistance;  // +0x37c
 };
 
 // src: reasoned name. Stores how far the point lies outside the object's world bound (0 when inside).
@@ -81,11 +81,11 @@ void BoundDistanceTracker::UpdateDistance(const NiPoint3& aReferencePoint, const
 {
     if (pobject)
     {
-        float dx = aReferencePoint.x - pobject->worldBound.center.x;
-        float dy = aReferencePoint.y - pobject->worldBound.center.y;
-        float dz = aReferencePoint.z - pobject->worldBound.center.z;
-        float distance = sqrtf(dx * dx + dy * dy + dz * dz) - pobject->worldBound.radius;
-        distanceToBound = distance > 0.0f ? distance : 0.0f;
+        float dx = aReferencePoint.x - pobject->m_kWorldBound.m_kCenter.x;
+        float dy = aReferencePoint.y - pobject->m_kWorldBound.m_kCenter.y;
+        float dz = aReferencePoint.z - pobject->m_kWorldBound.m_kCenter.z;
+        float distance = sqrtf(dx * dx + dy * dy + dz * dz) - pobject->m_kWorldBound.radius;
+        fLODDistance = distance > 0.0f ? distance : 0.0f;
     }
 }
 
@@ -109,13 +109,13 @@ extern float real_3d4ccccd;
 struct Object
 {
     uint8_t unknown000[0x30c];
-    float unknown30c;
-    float unknown310;
+    float fRotMod;
+    float fRotModTime;
 };
 
 float bhkCharacterController_ApplyRotationModifier(Object* object, float afOldRotation, float afDeltaTime)
 {
-    float remaining = object->unknown310;
+    float remaining = object->fRotModTime;
     if (remaining > 0.0f)
     {
         float step;
@@ -123,17 +123,17 @@ float bhkCharacterController_ApplyRotationModifier(Object* object, float afOldRo
             step = afDeltaTime;
         else
             step = remaining;
-        float position = object->unknown30c;
+        float position = object->fRotMod;
         remaining -= afDeltaTime;
         float frot = position * step + afOldRotation;
         position -= real_3d4ccccd;
-        object->unknown310 = remaining;
-        object->unknown30c = position;
+        object->fRotModTime = remaining;
+        object->fRotMod = position;
         return frot;
     }
     else
     {
-        object->unknown30c = 0.0f;
+        object->fRotMod = 0.0f;
         return afOldRotation;
     }
 }
@@ -148,20 +148,20 @@ struct CharacterControllerListener;
 struct CharacterController
 {
     bool bhkCharacterController_CalculatePitchAndRoll();
-    bool IsForced() const { return (flags >> 1) & 1; }
+    bool IsForced() const { return (iFlags >> 1) & 1; }
 
     char unk000[0x268];
-    CharacterControllerListener* listener;      // 268
+    CharacterControllerListener* pOrientationCtrl;      // 268
     char unk270[0x300 - 0x270];
-    uint32_t flags;                             // 300
+    uint32_t iFlags;                             // 300
     char unk304[0x314 - 0x304];
-    float timer;                                // 314
+    float fCalculatePitchTimer;                                // 314
     char unk318[0x334 - 0x318];
-    float velocityX;                            // 334
-    float velocityY;                            // 338
-    float speed;                                // 33c
+    float fPitchAngle;                            // 334
+    float fRollAngle;                            // 338
+    float fPitchMult;                                // 33c
     char unk340[0x43f - 0x340];
-    bool active;                                // 43f
+    bool bCalculatePitch;                                // 43f
 };
 
 struct CharacterControllerListener
@@ -179,10 +179,10 @@ struct CharacterControllerListener
 
 bool CharacterController::bhkCharacterController_CalculatePitchAndRoll()
 {
-    if ((timer > 0.0f && active) || IsForced()) {
-        if ((flags & 0x6000000) || velocityX != 0.0f || velocityY != 0.0f) {
-            speed = speed < 1.0f ? speed : 1.0f;
-            listener->CalculatePitchAndRollImpl(this);
+    if ((fCalculatePitchTimer > 0.0f && bCalculatePitch) || IsForced()) {
+        if ((iFlags & 0x6000000) || fPitchAngle != 0.0f || fRollAngle != 0.0f) {
+            fPitchMult = fPitchMult < 1.0f ? fPitchMult : 1.0f;
+            pOrientationCtrl->CalculatePitchAndRollImpl(this);
             return true;
         }
     }
@@ -407,11 +407,11 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& result, unsigned int value, unsigned int seed);
 }
 
-struct ScatterEntry
+struct BSTScatterTableEntry_unsigned_int_float
 {
-	unsigned int key;
-	float value;
-	ScatterEntry* next;
+	unsigned int Key;
+	float Value;
+	BSTScatterTableEntry_unsigned_int_float* pNext;
 };
 
 struct ScatterTable
@@ -419,39 +419,39 @@ struct ScatterTable
 	unsigned int reserved00;
 	unsigned int size;
 	unsigned long long reserved08;
-	ScatterEntry* pTerminator;
+	BSTScatterTableEntry_unsigned_int_float* pTerminator;
 	unsigned long long reserved18;
-	ScatterEntry* pTable;
+	BSTScatterTableEntry_unsigned_int_float* pTable;
 };
 
 static bool GetAtInner(ScatterTable& expirationTable, unsigned int bodyKey, float& outVal)
 {
 	unsigned int expirationHash;
 	BSCRC32::GenerateCRC(expirationHash, bodyKey, 0);
-	ScatterEntry* foundEntry = nullptr;
+	BSTScatterTableEntry_unsigned_int_float* foundEntry = nullptr;
 	if (expirationTable.pTable != nullptr)
 	{
-		ScatterEntry* entry = &expirationTable.pTable[expirationHash & (expirationTable.size - 1)];
-		if (entry != nullptr && entry->next != nullptr)
+		BSTScatterTableEntry_unsigned_int_float* entry = &expirationTable.pTable[expirationHash & (expirationTable.size - 1)];
+		if (entry != nullptr && entry->pNext != nullptr)
 		{
 			do
 			{
-				if (entry->key == bodyKey)
+				if (entry->Key == bodyKey)
 				{
 					foundEntry = entry;
 					break;
 				}
-				entry = entry->next;
+				entry = entry->pNext;
 			} while (entry != nullptr && entry != expirationTable.pTerminator);
 		}
 	}
 	const bool bFound = (foundEntry != nullptr);
 	if (bFound & bFound)
-		outVal = foundEntry->value;
+		outVal = foundEntry->Value;
 	return bFound;
 }
 
-struct NiPointerRef
+struct NiPointer_bhkNPCollisionObject
 {
 	bhkNPCollisionObject* m_pObject;
 };
@@ -539,14 +539,14 @@ public:
 	char reserved270[0x300 - 0x270];
 	unsigned int iFlags;
 	char reserved304[0x390 - 0x304];
-	NiPointerRef spSupportBody;
+	NiPointer_bhkNPCollisionObject spSupportBody;
 	float fBumpedForce;
 	char reserved39c[0x3b0 - 0x39c];
 	char reserved3b0[8];
 	ScatterTable BumpedBodyIdExpirationTable;
 };
 
-bool BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(void* table, ScatterEntry* entries, unsigned int hash, unsigned int* key, float* value, void* functor);
+bool BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(void* table, BSTScatterTableEntry_unsigned_int_float* entries, unsigned int hash, unsigned int* key, float* value, void* functor);
 void BSTScatterTableBase_Rehash_uint_float(void* table);
 
 // src: PC_PDB_2019 0x141d9c330

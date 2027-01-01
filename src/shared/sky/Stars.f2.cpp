@@ -28,18 +28,18 @@ public:
 template <class T> class NiPointer {
 public:
     NiPointer &operator=(const NiPointer &other) {
-        T *previous = p;
-        T *object = other.p;
+        T *previous = m_pObject;
+        T *object = other.m_pObject;
         if (previous != object) {
             if (object)
                 object->IncRefCount();
-            p = object;
+            m_pObject = object;
             if (previous)
                 previous->DecRefCount();
         }
         return *this;
     }
-    T *p;
+    T *m_pObject;
 };
 
 
@@ -108,31 +108,31 @@ public:
     virtual void OnVisible();
     virtual void AttachChild(NiAVObject *apChild, bool abFirstAvail);
     uint8_t pad[0x30 - 0x10];
-    NiMatrix3 kRotate;
+    NiMatrix3 m_kLocal_m_Rotate;
     uint8_t pad2[0x108 - 0x30 - sizeof(NiMatrix3)];
-    uint64_t uiFlags;
+    uint64_t m_uFlags;
     uint8_t pad3[0x128 - 0x110];
-    NiAVObject **ppChildren;
-    uint16_t usCapacity;
-    uint16_t usEndIndex;
-    bool IsHidden() const { return (uiFlags >> 5) & 1; }
+    NiAVObject **m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
+    bool IsHidden() const { return (m_uFlags >> 5) & 1; }
 };
 
 typedef NiAVObject NiNode;
 
 namespace BSResource {
 struct Entry {
-    unsigned a, b, c;
+    unsigned NameID_uiFile, NameID_uiExt, NameID_uiDir;
     volatile unsigned Ctrl;
     void *pStream;
     void *pNext;
     NiPointer<NiNode> Data;
 };
 }
-struct ModelHandle {
+struct BSResource_RHandleType {
     BSResource::Entry *pEntry;
 };
-extern ModelHandle hStars;
+extern BSResource_RHandleType hStars;
 extern void *BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void *self, void *apRhs);
 
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -158,10 +158,10 @@ struct NiPoint3 {
     }
 };
 
-struct StarColor {
+struct NiColor {
     float r, g, b;
 };
-extern StarColor NiColor_BLACK;
+extern NiColor NiColor_BLACK;
 extern const NiRTTI BSSkyShaderProperty_ms_RTTI;
 
 class BSSkyShaderProperty : public NiRefObject {
@@ -179,11 +179,11 @@ public:
     uint8_t pad[0x48];
     TESWeather* pCurrentWeather;
     uint8_t pad2[0xf0 - 0x50];
-    StarColor kColor;
+    NiColor kColor;
     uint8_t pad3[0x358 - 0xfc];
-    float fHour;
+    float fCurrentGameHour;
     uint8_t pad4[0x36c - 0x35c];
-    unsigned uiMode;
+    unsigned eMode;
 };
 
 class SkyObject {
@@ -212,21 +212,21 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         unsigned state = hStars.pEntry->Ctrl & 0x70000000;
         if (state == 0x30000000 || state == 0x40000000) {
             spStars = hStars.pEntry->Data;
-            if (spStars.p) {
-                spStars.p->uiFlags |= 2;
-                pRoot->AttachChild(spStars.p, true);
+            if (spStars.m_pObject) {
+                spStars.m_pObject->m_uFlags |= 2;
+                pRoot->AttachChild(spStars.m_pObject, true);
             } else if (pRoot) {
-                pRoot->uiFlags &= ~0x20ULL;
+                pRoot->m_uFlags &= ~0x20ULL;
             }
             BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&hStars, 0);
         }
         if (hStars.pEntry)
             return;
     }
-    float fhour = apSky->fHour;
+    float fhour = apSky->fCurrentGameHour;
     fAlpha = 0.0f;
     SkyObject::Update(apSky, afSecondsPassed);
-    if (apSky->uiMode - 2 > 1)
+    if (apSky->eMode - 2 > 1)
         return;
     if (!pRoot->IsHidden()) {
         pRoot->SetAppCulled(true);
@@ -248,9 +248,9 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
         fAlpha = 1.0f;
     if (fAlpha > 0.0f && !(NiColor_BLACK.r == apSky->kColor.r && NiColor_BLACK.g == apSky->kColor.g && NiColor_BLACK.b == apSky->kColor.b)) {
         pRoot->SetAppCulled(false);
-        unsigned count = spStars.p ? spStars.p->usEndIndex : 0;
+        unsigned count = spStars.m_pObject ? spStars.m_pObject->m_kChildren_m_usSize : 0;
         for (unsigned i = 0; i < count; i++) {
-            NiAVObject *pchild = spStars.p->ppChildren[i];
+            NiAVObject *pchild = spStars.m_pObject->m_kChildren_m_pBase[i];
             if (pchild) {
                 BSGeometry *pGeom = pchild->GetAsGeometry();
                 if (pGeom && pGeom->spShaderProperty && pGeom->spShaderProperty->GetRTTI() == &BSSkyShaderProperty_ms_RTTI && pGeom->spShaderProperty) {
@@ -262,14 +262,14 @@ void Stars::Update(Sky *apSky, float afSecondsPassed) {
                 }
             }
         }
-        float fCurrentHour = apSky->fHour;
+        float fCurrentHour = apSky->fCurrentGameHour;
         float fTime = fCurrentHour * 0.0416666679f + (float)BSTSingletonSDMBase_pinstanceS_Calendar->GetDaysPassed();
         float fRotateDays = fStarsRotateDays.uValue.f;
         float fAngle = fmodf(fTime, fRotateDays) * 6.2831855f / fRotateDays;
         NiPoint3 kAxis(fStarsRotateXAxis.uValue.f, fStarsRotateYAxis.uValue.f, fStarsRotateZAxis.uValue.f);
         kAxis.Unitize();
-        if (spStars.p)
-            spStars.p->kRotate.MakeRotation(fAngle, kAxis.x, kAxis.y, kAxis.z);
+        if (spStars.m_pObject)
+            spStars.m_pObject->m_kLocal_m_Rotate.MakeRotation(fAngle, kAxis.x, kAxis.y, kAxis.z);
     } else {
         pRoot->SetAppCulled(true);
     }

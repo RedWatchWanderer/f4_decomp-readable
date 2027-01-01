@@ -263,14 +263,14 @@ class BSSkyShaderProperty : public NiRefObject
 public:
     virtual const NiRTTI* GetRTTI() const;
 
-    void SetBlendColor(const NiColorA& arColor) { kBlendColor = arColor; }
+    void SetBlendColor(const NiColorA& arColor) { VertexColor = arColor; }
     void SetBaseTexture(NiTexture* apTexture) { spBaseTexture = apTexture; }
     void SetBlendTexture(NiTexture* apTexture) { spBlendTexture = apTexture; }
 
     unsigned char unk010[0x1C];
     int iLastRenderPassState;
     unsigned char unk030[0x40];
-    NiColorA kBlendColor;
+    NiColorA VertexColor;
     NiPointer<NiTexture> spBaseTexture;
     NiPointer<NiTexture> spBlendTexture;
     unsigned char unk090[0x10];

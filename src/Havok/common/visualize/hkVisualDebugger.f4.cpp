@@ -257,7 +257,7 @@ extern "C" hkUint64 hkStopwatch_getTicksPerSecond();
 class hkStopwatch {
 public:
     hkUint64 m_ticks_at_start;  // +0x00
-    hkUint64 m_running_total;   // +0x08
+    hkUint64 m_ticks_total;   // +0x08
     hkUint64 m_ticks_at_split;  // +0x10
     hkUint64 m_split_total;     // +0x18
     bool m_running_flag;        // +0x20
@@ -268,7 +268,7 @@ protected:
 
 public:
     inline hkUint64 getElapsedTicks() const {
-        hkUint64 t = m_running_total;
+        hkUint64 t = m_ticks_total;
         if (m_running_flag) {
             t += hkStopwatch_getTickCounter() - m_ticks_at_start;
         }
@@ -282,14 +282,14 @@ public:
     inline void stop() {
         hkUint64 now = hkStopwatch_getTickCounter();
         m_running_flag = false;
-        m_running_total += now - m_ticks_at_start;
+        m_ticks_total += now - m_ticks_at_start;
         m_split_total += now - m_ticks_at_split;
         ++m_num_timings;
     }
 
     inline void reset() {
         m_ticks_at_start = 0;
-        m_running_total = 0;
+        m_ticks_total = 0;
         m_ticks_at_split = 0;
         m_split_total = 0;
         m_num_timings = 0;
@@ -367,10 +367,10 @@ public:
     hkUint8 m_pad0[0x18];
     hkArray<hkVdbClient> m_clients;       // +0x20
     hkUint8 m_pad1[0x68];
-    bool m_useDefaultTimer;               // +0x98
+    bool m_amTimingFrame;               // +0x98
     hkStopwatch m_frameTimer;             // +0xa0
     hkUint8 m_pad2[0x08];
-    bool m_suppressTimerWarning;          // +0xd0
+    bool m_overrideFrameTimeIfZero;          // +0xd0
 
 protected:
     void writeStep(int clientIndex, float frameTimeMs);
@@ -381,12 +381,12 @@ public:
 
 void hkVisualDebugger::step(float frameTimeInMs) {
     float timeMs = 16.0f;
-    if (m_useDefaultTimer) {
+    if (m_amTimingFrame) {
         timeMs = m_frameTimer.getElapsedSeconds() * 1000.0f;
         m_frameTimer.stop();
     }
-    m_useDefaultTimer = true;
-    if (hkFabsF(frameTimeInMs) > 1.1920928955078125e-07f || !m_suppressTimerWarning) {
+    m_amTimingFrame = true;
+    if (hkFabsF(frameTimeInMs) > 1.1920928955078125e-07f || !m_overrideFrameTimeIfZero) {
         timeMs = frameTimeInMs;
     }
 
@@ -411,7 +411,7 @@ void hkVisualDebugger::step(float frameTimeInMs) {
         }
     }
 
-    if (m_useDefaultTimer) {
+    if (m_amTimingFrame) {
         m_frameTimer.reset();
         m_frameTimer.start();
     }
@@ -437,30 +437,30 @@ public:
     static unsigned __int64 getTicksPerSecond() { return hkStopwatch_getTickCounter(); }
 
     void stop() {
-        if (m_running) {
+        if (m_running_flag) {
             const unsigned __int64 now = getTicksPerSecond();
-            const unsigned __int64 totalDelta = now - m_startTicks;
-            const unsigned __int64 elapsedDelta = now - m_stopTicks;
-            m_running = false;
-            m_totalTicks += totalDelta;
-            m_elapsedTicks += elapsedDelta;
-            ++m_numFrames;
+            const unsigned __int64 totalDelta = now - m_ticks_at_start;
+            const unsigned __int64 elapsedDelta = now - m_ticks_at_split;
+            m_running_flag = false;
+            m_ticks_total += totalDelta;
+            m_split_total += elapsedDelta;
+            ++m_num_timings;
         }
     }
 
     void start() {
-        m_running = true;
+        m_running_flag = true;
         const unsigned __int64 now = getTicksPerSecond();
-        m_startTicks = now;
-        m_stopTicks = now;
+        m_ticks_at_start = now;
+        m_ticks_at_split = now;
     }
 
-    unsigned __int64 m_startTicks;    // +0x00
-    unsigned __int64 m_totalTicks;    // +0x08
-    unsigned __int64 m_stopTicks;     // +0x10
-    unsigned __int64 m_elapsedTicks;  // +0x18
-    bool m_running;                   // +0x20
-    int m_numFrames;                  // +0x24
+    unsigned __int64 m_ticks_at_start;    // +0x00
+    unsigned __int64 m_ticks_total;    // +0x08
+    unsigned __int64 m_ticks_at_split;     // +0x10
+    unsigned __int64 m_split_total;  // +0x18
+    bool m_running_flag;                   // +0x20
+    int m_num_timings;                  // +0x24
 };
 
 class hkSocket {
@@ -618,11 +618,11 @@ public:
     hkPodArray<hkVdbClient> m_clients;
     hkPodArray<hkProcessContext*> m_contexts;
     hkPodArray<hkVdbProcess> m_trackedObjects;
-    hkPodArray<void*> m_trackedObjectListeners;
-    hkPodArray<void*> m_processHandlers;
-    hkReferencedObject* m_trackNode;
+    hkPodArray<void*> m_trackCallbacks;
+    hkPodArray<void*> m_trackCallbackHandles;
+    hkReferencedObject* m_classReg;
     hkObjArray<hkStringPtr> m_defaultProcesses;
-    hkObjArray<hkStringPtr> m_overrideProcesses;
+    hkObjArray<hkStringPtr> m_requiredProcesses;
 };
 
 // src: PC_PDB_2019 0x1419c62b0
@@ -632,9 +632,9 @@ hkVisualDebugger::~hkVisualDebugger() {
         m_contexts.m_data[i]->setOwner(0);
     }
     m_defaultProcesses.clear();
-    m_overrideProcesses.clear();
-    if (m_trackNode) {
-        m_trackNode->removeReference();
+    m_requiredProcesses.clear();
+    if (m_classReg) {
+        m_classReg->removeReference();
     }
 }
 }   // namespace ns_hkVisualDebugger_dtor

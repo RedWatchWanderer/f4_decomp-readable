@@ -59,22 +59,22 @@ namespace UnlinkedTypes
 {
 struct InstructionOperand
 {
-    uint32_t kind;
-    uint32_t payload[2];
+    uint32_t kType;
+    uint32_t cValBuffer[2];
 
     void Destroy()
     {
-        if (kind == 1 || kind == 2 || kind == 8)
-            reinterpret_cast<BSFixedString*>(payload)->~BSFixedString();
+        if (kType == 1 || kType == 2 || kType == 8)
+            reinterpret_cast<BSFixedString*>(cValBuffer)->~BSFixedString();
     }
 };
 
 struct InstructionBlock
 {
-    InstructionBlock* previous;
-    InstructionBlock* next;
-    uint32_t count;
-    InstructionOperand* operands;
+    InstructionBlock* pPrev;
+    InstructionBlock* pNext;
+    uint32_t uiNumUsed;
+    InstructionOperand* pArgumentsA;
 };
 
 class InstructionStream
@@ -83,17 +83,17 @@ public:
     ~InstructionStream();
 
 private:
-    ScrapHeap* heap;
-    uint32_t instructionCount;
-    uint32_t argumentCount;
-    uint32_t localVariableBitCount;
-    uint32_t memberVariableBitCount;
-    MemoryManager::AutoScrapBuffer buffer;
-    ByteCode::PackedInstructionStream::InstructionInfo* baseInstruction;
-    ByteCode::PackedInstructionStream::InstructionInfo* currentInstruction;
-    InstructionBlock* firstBlock;
-    InstructionBlock* currentBlock;
-    InstructionBlock** tail;
+    ScrapHeap* pScrapHeap;
+    uint32_t uiNumInstructions;
+    uint32_t uiNumArguments;
+    uint32_t uiLocalVarBitCount;
+    uint32_t uiMemberVarBitCount;
+    MemoryManager::AutoScrapBuffer ScrapBuffer;
+    ByteCode::PackedInstructionStream::InstructionInfo* pBaseIntruction;
+    ByteCode::PackedInstructionStream::InstructionInfo* pCurrentInstruction;
+    InstructionBlock* pHead;
+    InstructionBlock* pCurrent;
+    InstructionBlock** ppTail;
 };
 
 // src: PC_PDB_2019 0x14278abd0
@@ -102,15 +102,15 @@ InstructionStream::~InstructionStream()
     AllocationContextScope scope;
     scope.Enter(21);
 
-    InstructionBlock* block = firstBlock;
+    InstructionBlock* block = pHead;
     if (block)
     {
         do
         {
-            InstructionBlock* next = block->next;
-            for (uint32_t index = 0; index < block->count; ++index)
-                block->operands[index].Destroy();
-            heap->Deallocate(block);
+            InstructionBlock* next = block->pNext;
+            for (uint32_t index = 0; index < block->uiNumUsed; ++index)
+                block->pArgumentsA[index].Destroy();
+            pScrapHeap->Deallocate(block);
             block = next;
         } while (block);
     }
@@ -882,8 +882,8 @@ public:
 
 template <class A, class B>
 struct BSTTuple {
-    A first;
-    B second;
+    A First;
+    B Second;
 };
 
 class VDescTable {
@@ -911,9 +911,9 @@ public:
         CreationParameters() : bStatic(false), uiUserFlags(0), sDocString(BSShaderDataEmptyPath()) {}
 
         BSFixedString sName;
-        BSFixedString sObjectName;
+        BSFixedString sObjName;
         BSFixedString sStateName;
-        TypeInfo kReturnType;
+        TypeInfo kRetType;
         VDescTable kDescTable;
         bool bStatic;
         uint32_t uiUserFlags;
@@ -930,17 +930,17 @@ public:
         CreationParameters();
 
         BSFixedString sName;
-        BSFixedString sObjectName;
+        BSFixedString sObjName;
         BSFixedString sStateName;
-        TypeInfo kReturnType;
+        TypeInfo kRetType;
         VDescTable kDescTable;
         bool bStatic;
         IFunction::FunctionType eFunctionType;
         uint32_t uiUserFlags;
         BSFixedString sDocString;
-        ByteCode::PackedInstructionStream kCode;
-        BSFixedString sSourceFileName;
-        BSScrapArray<unsigned int> LineNumbersA;
+        ByteCode::PackedInstructionStream kInstructions;
+        BSFixedString sSourceFilename;
+        BSScrapArray<unsigned int> kLineNumbers;
     };
     ScriptFunction(CreationParameters& arParams);
 
@@ -996,9 +996,9 @@ bool Function::ConvertFunction(const BSFixedString& aSourceFilename, const BSFix
             BSFixedString typeName;
             for (unsigned int i = 0; bResult && i < desc.usParamCount; ++i) {
                 Internal::BSTTuple<BSFixedString, TypeInfo>& rEntry = desc.pEntries[i];
-                rEntry.first = ArgumentNamesA[i];
+                rEntry.First = ArgumentNamesA[i];
                 typeName = ArgumentTypesA[i];
-                bResult = aConvertTypeFunctor(typeName, rEntry.second);
+                bResult = aConvertTypeFunctor(typeName, rEntry.Second);
             }
             if (bResult) {
                 if (eFunctionType != IFunction::kNormal) {
@@ -1011,9 +1011,9 @@ bool Function::ConvertFunction(const BSFixedString& aSourceFilename, const BSFix
                 } else {
                     Internal::NativeFunctionStub::CreationParameters kParams;
                     kParams.sName = aFunctionName;
-                    kParams.sObjectName = aObjectName;
+                    kParams.sObjName = aObjectName;
                     kParams.sStateName = aStateName;
-                    kParams.kReturnType = retType;
+                    kParams.kRetType = retType;
                     kParams.kDescTable.Adopt(desc);
                     kParams.bStatic = bStatic;
                     kParams.uiUserFlags = uiUserFlags;
@@ -1026,15 +1026,15 @@ bool Function::ConvertFunction(const BSFixedString& aSourceFilename, const BSFix
             BSFixedString typeName;
             for (unsigned int i = 0; bResult && i < desc.usParamCount; ++i) {
                 Internal::BSTTuple<BSFixedString, TypeInfo>& rEntry = desc.pEntries[i];
-                rEntry.first = ArgumentNamesA[i];
+                rEntry.First = ArgumentNamesA[i];
                 typeName = ArgumentTypesA[i];
-                bResult = aConvertTypeFunctor(typeName, rEntry.second);
+                bResult = aConvertTypeFunctor(typeName, rEntry.Second);
             }
             for (unsigned int i = 0; bResult && i < (unsigned int)(desc.usTotalEntries - desc.usParamCount); ++i) {
                 Internal::BSTTuple<BSFixedString, TypeInfo>& rEntry = desc.pEntries[desc.usParamCount + i];
-                rEntry.first = LocalNamesA[i];
+                rEntry.First = LocalNamesA[i];
                 typeName = LocalTypesA[i];
-                bResult = aConvertTypeFunctor(typeName, rEntry.second);
+                bResult = aConvertTypeFunctor(typeName, rEntry.Second);
             }
             if (bResult) {
                 {
@@ -1043,18 +1043,18 @@ bool Function::ConvertFunction(const BSFixedString& aSourceFilename, const BSFix
                 }
                 Internal::ScriptFunction::CreationParameters funcCreationParams;
                 funcCreationParams.sName = aFunctionName;
-                funcCreationParams.sObjectName = aObjectName;
+                funcCreationParams.sObjName = aObjectName;
                 funcCreationParams.sStateName = aStateName;
-                funcCreationParams.kReturnType = retType;
+                funcCreationParams.kRetType = retType;
                 funcCreationParams.kDescTable.Adopt(desc);
-                funcCreationParams.sSourceFileName = aSourceFilename;
+                funcCreationParams.sSourceFilename = aSourceFilename;
                 funcCreationParams.bStatic = bStatic;
                 funcCreationParams.eFunctionType = eFunctionType;
                 funcCreationParams.uiUserFlags = uiUserFlags;
                 funcCreationParams.sDocString = sDocString;
-                FunctionCode.BuildLinkedStreamAndClearSelf(funcCreationParams.kCode);
+                FunctionCode.BuildLinkedStreamAndClearSelf(funcCreationParams.kInstructions);
                 if (apLineNumbers)
-                    apLineNumbers->Swap(funcCreationParams.LineNumbersA);
+                    apLineNumbers->Swap(funcCreationParams.kLineNumbers);
                 aspFuncOut = new Internal::ScriptFunction(funcCreationParams);
             }
         }
@@ -1494,7 +1494,7 @@ struct StringArrayStorage
 };
 struct StringArray : StringArrayStorage
 {
-    unsigned size;
+    unsigned iSize;
 };
 bool BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(StringArray *, unsigned);
 extern __declspec(thread) unsigned etMemContextS;
@@ -1522,7 +1522,7 @@ void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *);
 void ScrapHeap_Deallocate(ScrapHeap *, void *);
 
-struct ScriptOperand
+struct BSScript_ByteCode_Argument
 {
     enum
     {
@@ -1530,15 +1530,15 @@ struct ScriptOperand
         String = 2,
         Struct = 8
     };
-    unsigned type;
-    uint32_t value[2];
+    unsigned kType;
+    uint32_t cValBuffer[2];
 };
-struct OperandPage
+struct BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem
 {
-    void *allocation;
-    OperandPage *next;
-    unsigned count;
-    ScriptOperand *data;
+    void *pPrev;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem *pNext;
+    unsigned uiNumUsed;
+    BSScript_ByteCode_Argument *pArgumentsA;
 };
 struct InstructionInfo
 {
@@ -1549,78 +1549,78 @@ void MemoryManager_AutoScrapBuffer_dtor(InstructionInfo **);
 
 struct InstructionStream
 {
-    ScrapHeap *heap;
-    unsigned count, used;
+    ScrapHeap *pScrapHeap;
+    unsigned uiNumInstructions, uiNumArguments;
     uint32_t state[2];
-    InstructionInfo *buffer;
-    InstructionInfo *first;
-    InstructionInfo *current;
+    InstructionInfo *ScrapBuffer;
+    InstructionInfo *pBaseIntruction;
+    InstructionInfo *pCurrentInstruction;
     struct PageChain
     {
-        OperandPage *first;
-        OperandPage *last;
+        BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem *pHead;
+        BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem *pCurrent;
     };
     PageChain chain;
-    OperandPage **tail;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem **ppTail;
 
     explicit InstructionStream(unsigned n)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-        count = n;
-        used = 0;
+        pScrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+        uiNumInstructions = n;
+        uiNumArguments = 0;
         state[0] = 0;
         state[1] = 0;
-        MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, sizeof(InstructionInfo) * n, 8);
-        first = buffer;
-        current = buffer;
-        chain.first = 0;
-        chain.last = 0;
-        tail = &chain.first;
+        MemoryManager_AutoScrapBuffer_ctor_uint64(&ScrapBuffer, sizeof(InstructionInfo) * n, 8);
+        pBaseIntruction = ScrapBuffer;
+        pCurrentInstruction = ScrapBuffer;
+        chain.pHead = 0;
+        chain.pCurrent = 0;
+        ppTail = &chain.pHead;
     }
     void Swap(InstructionStream &other)
     {
-        std::swap(heap, other.heap);
-        std::swap(count, other.count);
-        std::swap(used, other.used);
-        std::swap(buffer, other.buffer);
-        std::swap(first, other.first);
-        std::swap(current, other.current);
-        std::swap(chain.first, other.chain.first);
-        std::swap(chain.last, other.chain.last);
-        std::swap(tail, other.tail);
+        std::swap(pScrapHeap, other.pScrapHeap);
+        std::swap(uiNumInstructions, other.uiNumInstructions);
+        std::swap(uiNumArguments, other.uiNumArguments);
+        std::swap(ScrapBuffer, other.ScrapBuffer);
+        std::swap(pBaseIntruction, other.pBaseIntruction);
+        std::swap(pCurrentInstruction, other.pCurrentInstruction);
+        std::swap(chain.pHead, other.chain.pHead);
+        std::swap(chain.pCurrent, other.chain.pCurrent);
+        std::swap(ppTail, other.ppTail);
     }
     ~InstructionStream()
     {
         {
             ScriptMemoryScope scope;
-            for (OperandPage *page = chain.first; page;)
+            for (BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem *page = chain.pHead; page;)
             {
-                OperandPage *next = page->next;
-                for (unsigned i = 0; i < page->count; ++i)
+                BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem *next = page->pNext;
+                for (unsigned i = 0; i < page->uiNumUsed; ++i)
                 {
-                    ScriptOperand &op = page->data[i];
-                    if (op.type == ScriptOperand::Identifier || op.type == ScriptOperand::String ||
-                        op.type == ScriptOperand::Struct)
-                        BSFixedString_dtor(reinterpret_cast<BSFixedString *>(op.value));
+                    BSScript_ByteCode_Argument &op = page->pArgumentsA[i];
+                    if (op.kType == BSScript_ByteCode_Argument::Identifier || op.kType == BSScript_ByteCode_Argument::String ||
+                        op.kType == BSScript_ByteCode_Argument::Struct)
+                        BSFixedString_dtor(reinterpret_cast<BSFixedString *>(op.cValBuffer));
                 }
-                ScrapHeap_Deallocate(heap, page);
+                ScrapHeap_Deallocate(pScrapHeap, page);
                 page = next;
             }
         }
-        MemoryManager_AutoScrapBuffer_dtor(&buffer);
+        MemoryManager_AutoScrapBuffer_dtor(&ScrapBuffer);
     }
 };
 bool BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(InstructionStream *, StringTable *, Store *, unsigned char, unsigned char,
                    const BSFixedString *, Logger *);
 struct Function
 {
-    BSFixedString returnType, docString;
-    bool isNative, isGlobal;
-    unsigned metadata, userFlags;
-    StringArray paramNames, paramTypes, localNames, localTypes;
-    InstructionStream code;
+    BSFixedString sReturnType, sDocString;
+    bool bNative, bStatic;
+    unsigned eFunctionType, uiUserFlags;
+    StringArray ArgumentNamesA, ArgumentTypesA, LocalNamesA, LocalTypesA;
+    InstructionStream FunctionCode;
     bool ReadFromStorage(StringTable *table, Store *store, unsigned char major, unsigned char minor, bool loadDoc, const BSFixedString *script, Logger *logger);
 };
 
@@ -1637,7 +1637,7 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
     }
     else
     {
-        returnType = sretType;
+        sReturnType = sretType;
     }
     BSFixedString sdocString;
     if (ok)
@@ -1646,12 +1646,12 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
         if (!ok)
             BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function docstring from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
         else
-            docString = sdocString;
+            sDocString = sdocString;
     }
 
     unsigned userFlags = 0;
     if (!ok || aInput->ReadValue(userFlags))
-        this->userFlags = userFlags;
+        this->uiUserFlags = userFlags;
     else
     {
         BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function user-flags from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
@@ -1666,8 +1666,8 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
             ok = false;
         }
     }
-    isNative = (flags & 2) != 0;
-    isGlobal = (flags & 1) != 0;
+    bNative = (flags & 2) != 0;
+    bStatic = (flags & 1) != 0;
 
     unsigned short numParams = 0;
     if (ok)
@@ -1681,8 +1681,8 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
     unsigned paramCount = numParams;
     {
         ScriptMemoryScope scope;
-        BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&paramNames, paramCount);
-        BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&paramTypes, paramCount);
+        BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&ArgumentNamesA, paramCount);
+        BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&ArgumentTypesA, paramCount);
     }
     for (unsigned i = 0; ok && i < paramCount; ++i)
     {
@@ -1702,8 +1702,8 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
         if (ok)
         {
             ScriptMemoryScope scope;
-            paramNames.data[i] = name;
-            paramTypes.data[i] = type;
+            ArgumentNamesA.data[i] = name;
+            ArgumentTypesA.data[i] = type;
         }
     }
 
@@ -1718,8 +1718,8 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
         unsigned localCount = numLocals;
         {
             ScriptMemoryScope scope;
-            BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&localNames, localCount);
-            BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&localTypes, localCount);
+            BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&LocalNamesA, localCount);
+            BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&LocalTypesA, localCount);
         }
         for (unsigned i = 0; ok && i < localCount; ++i)
         {
@@ -1739,8 +1739,8 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
             if (ok)
             {
                 ScriptMemoryScope scope;
-                localNames.data[i] = name;
-                localTypes.data[i] = type;
+                LocalNamesA.data[i] = name;
+                LocalTypesA.data[i] = type;
             }
         }
 
@@ -1755,7 +1755,7 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
             InstructionStream builder(instructionCount);
             ok = BSScript_UnlinkedTypes_InstructionStream_ReadFromStorage(&builder, aStringTable, aInput, aucByteCodeMajorVersion, aucByteCodeMinorVersion, asFilename, arErrorLogger);
             if (ok)
-                builder.Swap(code);
+                builder.Swap(FunctionCode);
         }
     }
     return ok;
@@ -1777,19 +1777,19 @@ public:
 	BSFixedString* BSFixedString_ctor_3(BSFixedString* a_other);
 	BSFixedString* BSFixedString_operator_assign_2(BSFixedString* a_other);
 
-	const char* m_data;
+	const char* pData;
 };
 
 // An entry of three strings, two pointers and two 4-byte values.
 struct Property
 {
-	uint32_t      m_value00;  // 00
-	BSFixedString m_name08;   // 08
-	void*         m_ptr10;    // 10
-	void*         m_ptr18;    // 18
-	BSFixedString m_name20;   // 20
-	BSFixedString m_name28;   // 28
-	uint32_t      m_value30;  // 30
+	uint32_t      ePermissions;  // 00
+	BSFixedString sType;   // 08
+	void*         pGetFunction;    // 10
+	void*         pSetFunction;    // 18
+	BSFixedString sAutoVar;   // 20
+	BSFixedString sDocString;   // 28
+	uint32_t      uiUserFlags;  // 30
 
 	void BSScript_UnlinkedTypes_Property_Swap(Property* a_other);
 };
@@ -1797,28 +1797,28 @@ struct Property
 // Swaps two entries member by member; the strings are swapped by moves through a temporary.
 void Property::BSScript_UnlinkedTypes_Property_Swap(Property* arOther)
 {
-	std::swap(arOther->m_value00, m_value00);
+	std::swap(arOther->ePermissions, ePermissions);
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&arOther->m_name08);
-		arOther->m_name08.BSFixedString_operator_assign_2(&m_name08);
-		m_name08.BSFixedString_operator_assign_2(&temp);
+		temp.BSFixedString_ctor_3(&arOther->sType);
+		arOther->sType.BSFixedString_operator_assign_2(&sType);
+		sType.BSFixedString_operator_assign_2(&temp);
 	}
-	std::swap(arOther->m_ptr10, m_ptr10);
-	std::swap(arOther->m_ptr18, m_ptr18);
+	std::swap(arOther->pGetFunction, pGetFunction);
+	std::swap(arOther->pSetFunction, pSetFunction);
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&arOther->m_name20);
-		arOther->m_name20.BSFixedString_operator_assign_2(&m_name20);
-		m_name20.BSFixedString_operator_assign_2(&temp);
+		temp.BSFixedString_ctor_3(&arOther->sAutoVar);
+		arOther->sAutoVar.BSFixedString_operator_assign_2(&sAutoVar);
+		sAutoVar.BSFixedString_operator_assign_2(&temp);
 	}
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&arOther->m_name28);
-		arOther->m_name28.BSFixedString_operator_assign_2(&m_name28);
-		m_name28.BSFixedString_operator_assign_2(&temp);
+		temp.BSFixedString_ctor_3(&arOther->sDocString);
+		arOther->sDocString.BSFixedString_operator_assign_2(&sDocString);
+		sDocString.BSFixedString_operator_assign_2(&temp);
 	}
-	std::swap(arOther->m_value30, m_value30);
+	std::swap(arOther->uiUserFlags, uiUserFlags);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Property_Swap
 
@@ -1864,8 +1864,8 @@ struct ArgumentValue {
 };
 #pragma pack(pop)
 
-struct VariableValue {
-    BSFixedString sName;
+struct BSScript_UnlinkedTypes_ObjVariable {
+    BSFixedString sType;
     void* pExtra;
 };
 
@@ -1943,16 +1943,16 @@ void BSScript::UnlinkedTypes::Object::ClearClassInfo()
     *reinterpret_cast<BSFixedString*>(pSelf + 0xd0) = BSShaderDataEmptyPath();
     *reinterpret_cast<uint32_t*>(pSelf + 0xdc) = 0;
 
-    ScrapMap<ScrapEntry<VariableValue> >& variables = *reinterpret_cast<ScrapMap<ScrapEntry<VariableValue> >*>(pSelf + 0xe0);
+    ScrapMap<ScrapEntry<BSScript_UnlinkedTypes_ObjVariable> >& variables = *reinterpret_cast<ScrapMap<ScrapEntry<BSScript_UnlinkedTypes_ObjVariable> >*>(pSelf + 0xe0);
     if (variables.pData) {
         uint32_t n = variables.uiCount;
-        ScrapEntry<VariableValue>* e = variables.pData;
+        ScrapEntry<BSScript_UnlinkedTypes_ObjVariable>* e = variables.pData;
         for (; n; ) {
             --n;
             if (e->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_ObjVariable(e, &e->value);
                 e->pNext = 0;
-                e->value.sName.~BSFixedString();
+                e->value.sType.~BSFixedString();
                 e->key.~BSFixedString();
             }
             ++e;
@@ -2489,7 +2489,7 @@ class BSFixedString
 public:
     ~BSFixedString() throw();
 
-    const char* data;
+    const char* pData;
 };
 
 struct CachedErrorMessageBase;

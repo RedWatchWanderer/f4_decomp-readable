@@ -86,7 +86,7 @@ static inline unsigned Append(BSTArray<NiMatrix3, BSTArrayHeapAllocator> &array,
 extern unsigned BSTArray_NiMatrix3_BSTArrayHeapAllocator_Add(BSTArray<NiMatrix3, BSTArrayHeapAllocator> *, const NiMatrix3 &);
 class BaseTreeData {
 public:
-  long refCount;
+  long uiRefCount;
   BSTArray<BoneData, BSTArrayHeapAllocator> kBranchBoneData;
   BSTArray<NiMatrix3, BSTArrayHeapAllocator> kParentWorldBoneRotations;
   BaseTreeData(unsigned);
@@ -205,7 +205,7 @@ void BSTreeManager::AddSkinnedTree(BSTreeNode *apTreeNode) {
       bone.kWorldBoneDir.y = worldtrans.m_Rotate.m_pEntry[0].v.y;
       bone.kWorldBoneDir.z = worldtrans.m_Rotate.m_pEntry[0].v.z;
     }
-    _InterlockedIncrement(&base->refCount);
+    _InterlockedIncrement(&base->uiRefCount);
     OBJ_TREE &data = tree->Data;
     data.fTrunkAmplitude = data.fTrunkFlexibility * 0.1f * 0.4f;
     float flex = data.fBranchFlexibility * 0.1f;
@@ -219,7 +219,7 @@ void BSTreeManager::AddSkinnedTree(BSTreeNode *apTreeNode) {
     tree->pBaseData = base;
     data.fSideFrequency = freq * 0.8f;
   } else {
-    _InterlockedIncrement(&tree->pBaseData->refCount);
+    _InterlockedIncrement(&tree->pBaseData->uiRefCount);
   }
   if (bTreeAnimationsEnabled) {
     apTreeNode->fLeafAmplitudeRefr = tree->Data.fLeafAmplitude;

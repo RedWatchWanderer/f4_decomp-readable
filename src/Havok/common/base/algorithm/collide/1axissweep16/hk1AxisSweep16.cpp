@@ -189,11 +189,11 @@ struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
-    uint16_t m_keyHi;
+    uint16_t m_key1;
 };
 
 static __forceinline uint32_t getKey(const hkAabb16& a) {
-    return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_keyHi) << 16);
+    return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_key1) << 16);
 }
 static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
     uint32_t amin = *reinterpret_cast<const uint32_t*>(&a.m_min[1]);
@@ -752,11 +752,11 @@ struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
-    uint16_t m_keyHi;
+    uint16_t m_key1;
 };
 
 static __forceinline uint32_t getKey(const hkAabb16& a) {
-    return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_keyHi) << 16);
+    return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_key1) << 16);
 }
 static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
     uint32_t amin = *reinterpret_cast<const uint32_t*>(&a.m_min[1]);
@@ -995,11 +995,11 @@ struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
-    uint16_t m_keyHi;
+    uint16_t m_key1;
 };
 
 static __forceinline uint32_t getKey(const hkAabb16& a) {
-    return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_keyHi) << 16);
+    return static_cast<uint32_t>(a.m_key) | (static_cast<uint32_t>(a.m_key1) << 16);
 }
 static __forceinline uint64_t yzDisjoint(const hkAabb16& a, const hkAabb16& b) {
     uint32_t amin = *reinterpret_cast<const uint32_t*>(&a.m_min[1]);
@@ -1647,7 +1647,7 @@ public:
 
 // A block of 32-bit items with its item count and its capacity, whose top bit
 // says the block is not the array's to free.
-struct ItemArray {
+struct hkArray_hkRadixSort_SortData16 {
     enum { kNotOwned = 0x80000000 };
 
     // Requests room for count items; count comes back as the room really given.
@@ -1659,24 +1659,24 @@ struct ItemArray {
         return block;
     }
 
-    uint32_t* data;
-    int size;
-    int capacityAndFlags;
+    uint32_t* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 // Builds an array of count items in a block from the heap and returns it.
-ItemArray* hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_ctor(ItemArray* array, int n)
+hkArray_hkRadixSort_SortData16* hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_ctor(hkArray_hkRadixSort_SortData16* array, int n)
 {
-    array->data = 0;
-    array->size = 0;
-    array->capacityAndFlags = static_cast<int>(ItemArray::kNotOwned);
+    array->m_data = 0;
+    array->m_size = 0;
+    array->m_capacityAndFlags = static_cast<int>(hkArray_hkRadixSort_SortData16::kNotOwned);
     int size = n;
     uint32_t* block = n != 0
-        ? ItemArray::Allocate(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), n)
+        ? hkArray_hkRadixSort_SortData16::Allocate(*reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)), n)
         : 0;
-    array->size = size;
-    array->data = block;
-    array->capacityAndFlags = n != 0 ? n : static_cast<int>(ItemArray::kNotOwned);
+    array->m_size = size;
+    array->m_data = block;
+    array->m_capacityAndFlags = n != 0 ? n : static_cast<int>(hkArray_hkRadixSort_SortData16::kNotOwned);
     return array;
 }
 }   // namespace ns_hkArray_hkRadixSort_SortData16_hkContainerHeapAllocator_ctor
@@ -1699,7 +1699,7 @@ inline hkMemoryAllocator& getAllocator()
 }
 
 
-struct Array {
+struct hkArray_hkAabb16 {
     hkAabb16* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
@@ -1707,7 +1707,7 @@ struct Array {
 
 // src: PC_PDB_2019 0x1419e43f0 (hkArray<hkAabb16,hkContainerHeapAllocator>::hkArray<hkAabb16,hkContainerHeapAllocator>)
 // An array of n elements: a buffer from the container allocator (its capacity is what the allocator gave), or empty for 0.
-Array* hkArray_hkAabb16_hkContainerHeapAllocator_ctor(Array* array, int n)
+hkArray_hkAabb16* hkArray_hkAabb16_hkContainerHeapAllocator_ctor(hkArray_hkAabb16* array, int n)
 {
     array->m_data = 0;
     array->m_size = 0;
@@ -1747,7 +1747,7 @@ struct hkAabb24_16_24_WithKey {
     char bytes[0x20];
 };
 
-struct Array {
+struct hkArray_hkAabb24_16_24_WithKey {
     hkAabb24_16_24_WithKey* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
@@ -1755,7 +1755,7 @@ struct Array {
 
 // src: PC_PDB_2019 0x1419e4470 (hkArray<hkAabb24_16_24_WithKey,hkContainerHeapAllocator>::hkArray<hkAabb24_16_24_WithKey,hkContainerHeapAllocator>)
 // An array of n elements: a buffer from the container allocator (its capacity is what the allocator gave), or empty for 0.
-Array* hkArray_hkAabb24_16_24_WithKey_hkContainerHeapAllocator_ctor(Array* array, int n)
+hkArray_hkAabb24_16_24_WithKey* hkArray_hkAabb24_16_24_WithKey_hkContainerHeapAllocator_ctor(hkArray_hkAabb24_16_24_WithKey* array, int n)
 {
     array->m_data = 0;
     array->m_size = 0;
@@ -2390,7 +2390,7 @@ int collide(
 namespace ns_hk1AxisSweepT_unsigned_short_hkAabb16_collidePadding2_hk1AxisSweep16 {
 
 
-struct KeyPair16 {
+struct hk1AxisSweepT_unsigned_short_hkAabb16_KeyPair {
     unsigned short m_keyA;
     unsigned short m_keyB;
 };
@@ -2407,7 +2407,7 @@ static __forceinline unsigned long long yzDisjoint(const hkAabb16& a, const hkAa
 }
 
 template <bool FIRST>
-static __forceinline KeyPair16* emit(const hkAabb16& cur, const hkAabb16& q, KeyPair16* __restrict out, const KeyPair16* __restrict end, hkPadSpu<int>& numPairsSkipped)
+static __forceinline hk1AxisSweepT_unsigned_short_hkAabb16_KeyPair* emit(const hkAabb16& cur, const hkAabb16& q, hk1AxisSweepT_unsigned_short_hkAabb16_KeyPair* __restrict out, const hk1AxisSweepT_unsigned_short_hkAabb16_KeyPair* __restrict end, hkPadSpu<int>& numPairsSkipped)
 {
     if (out < end) {
         out->m_keyA = FIRST ? q.m_key : cur.m_key;
@@ -2419,7 +2419,7 @@ static __forceinline KeyPair16* emit(const hkAabb16& cur, const hkAabb16& q, Key
 }
 
 template <bool FIRST>
-static __forceinline KeyPair16* scanListPadding2(const hkAabb16& cur, const hkAabb16* __restrict p, KeyPair16* __restrict out, const KeyPair16* __restrict end, hkPadSpu<int>& numPairsSkipped)
+static __forceinline hk1AxisSweepT_unsigned_short_hkAabb16_KeyPair* scanListPadding2(const hkAabb16& cur, const hkAabb16* __restrict p, hk1AxisSweepT_unsigned_short_hkAabb16_KeyPair* __restrict out, const hk1AxisSweepT_unsigned_short_hkAabb16_KeyPair* __restrict end, hkPadSpu<int>& numPairsSkipped)
 {
     unsigned maxX = cur.m_max[0];
     if (p->m_min[0] <= maxX) {
@@ -2444,13 +2444,13 @@ static __forceinline void Help_1(int& numA, const hkAabb16*& pa)
     pa++;
 }
 
-int hk1AxisSweepT_unsigned_short_hkAabb16_collidePadding2(const hkAabb16* pa, int numA, const hkAabb16* pb, int numB, KeyPair16* __restrict pairsOut, int maxNumPairs, hkPadSpu<int>& numPairsSkipped)
+int hk1AxisSweepT_unsigned_short_hkAabb16_collidePadding2(const hkAabb16* pa, int numA, const hkAabb16* pb, int numB, hk1AxisSweepT_unsigned_short_hkAabb16_KeyPair* __restrict pairsOut, int maxNumPairs, hkPadSpu<int>& numPairsSkipped)
 {
-    KeyPair16* end = pairsOut + maxNumPairs;
+    hk1AxisSweepT_unsigned_short_hkAabb16_KeyPair* end = pairsOut + maxNumPairs;
 
     numPairsSkipped = 0;
 
-    KeyPair16* out = pairsOut;
+    hk1AxisSweepT_unsigned_short_hkAabb16_KeyPair* out = pairsOut;
     for (;;) {
         if (pb->m_min[0] < pa->m_min[0]) {
             out = scanListPadding2<true>(*pb, pa, out, end, numPairsSkipped);
@@ -2672,18 +2672,18 @@ template class hk1AxisSweepT<unsigned, hkAabb16>;
 
 // @f4 0x1419e5d50  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:229
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb16_collidePadding2_hk1AxisSweep16_2 {
-struct hkAabb {
+struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
-    uint16_t m_key2;
+    uint16_t m_key1;
 
     __forceinline uint16_t getMinX() const { return m_min[0]; }
     __forceinline uint16_t getMaxX() const { return m_max[0]; }
     __forceinline uint32_t getMinYZ() const { return *(const uint32_t*)&m_min[1]; }
     __forceinline uint32_t getMaxYZ() const { return *(const uint32_t*)&m_max[1]; }
-    __forceinline uint32_t getKey() const { return ((uint32_t)m_key2 << 16) | (uint32_t)m_key; }
-    __forceinline uintptr_t yzDisjoint(const hkAabb& other) const {
+    __forceinline uint32_t getKey() const { return ((uint32_t)m_key1 << 16) | (uint32_t)m_key; }
+    __forceinline uintptr_t yzDisjoint(const hkAabb16& other) const {
         uint32_t d0 = other.getMaxYZ() - getMinYZ();
         uint32_t d1 = getMaxYZ() - other.getMinYZ();
         return ((uintptr_t)d0 | (uintptr_t)d1) & 0x80008000u;
@@ -2693,8 +2693,8 @@ struct hkAabb {
 struct hkPadSpu { int32_t m_storage; };
 
 static __forceinline KeyPair* scanList(
-    const hkAabb& a,
-    const hkAabb* __restrict pb,
+    const hkAabb16& a,
+    const hkAabb16* __restrict pb,
     KeyPair* __restrict currentPair,
     const KeyPair* __restrict endPair,
     hkPadSpu& numPairsSkipped)
@@ -2731,11 +2731,11 @@ static __forceinline KeyPair* scanList(
 }
 
 struct hk1AxisSweepT {
-    static int32_t collide(const hkAabb* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
+    static int32_t collide(const hkAabb16* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
 };
 
 // src: PC_PDB_2019 0x1419e5d50
-int32_t hk1AxisSweepT::collide(const hkAabb* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
+int32_t hk1AxisSweepT::collide(const hkAabb16* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
     KeyPair* endPair = pairsOut + maxNumPairs;
     numPairsSkippedOut.m_storage = 0;
     KeyPair* currentPair = pairsOut;
@@ -2875,19 +2875,19 @@ int hk1AxisSweepT<unsigned int, hkAabb24_16_24_WithKey>::collidePadding2(const h
 
 // @f4 0x1419e6080  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:229
 namespace ns_hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_collidePadding2_hk1AxisSweep16_2 {
-struct hkAabb {
-    uint64_t m_min64;
-    uint64_t m_max64;
+struct hkAabb24_16_24_WithKey {
+    uint64_t m_min;
+    uint64_t m_max;
     uint32_t m_key;
     uint32_t m_unk14;
     uint64_t m_unk18;
 
-    __forceinline uint32_t getMinX() const { return ((const uint32_t*)&m_min64)[1]; }
-    __forceinline uint32_t getMaxX() const { return ((const uint32_t*)&m_max64)[1]; }
+    __forceinline uint32_t getMinX() const { return ((const uint32_t*)&m_min)[1]; }
+    __forceinline uint32_t getMaxX() const { return ((const uint32_t*)&m_max)[1]; }
     __forceinline uint32_t getKey() const { return m_key; }
-    __forceinline uint64_t yzDisjoint(const hkAabb& other) const {
-        uint64_t d0 = other.m_max64 - m_min64;
-        uint64_t d1 = m_max64 - other.m_min64;
+    __forceinline uint64_t yzDisjoint(const hkAabb24_16_24_WithKey& other) const {
+        uint64_t d0 = other.m_max - m_min;
+        uint64_t d1 = m_max - other.m_min;
         return (d0 | d1) & 0x0000008000800000ull;
     }
 };
@@ -2895,8 +2895,8 @@ struct hkAabb {
 struct hkPadSpu { int32_t m_storage; };
 
 static __forceinline KeyPair* scanList(
-    const hkAabb& a,
-    const hkAabb* __restrict pb,
+    const hkAabb24_16_24_WithKey& a,
+    const hkAabb24_16_24_WithKey* __restrict pb,
     KeyPair* __restrict currentPair,
     const KeyPair* __restrict endPair,
     hkPadSpu& numPairsSkipped)
@@ -2933,11 +2933,11 @@ static __forceinline KeyPair* scanList(
 }
 
 struct hk1AxisSweepT {
-    static int32_t collide(const hkAabb* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
+    static int32_t collide(const hkAabb24_16_24_WithKey* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
 };
 
 // src: PC_PDB_2019 0x1419e6080
-int32_t hk1AxisSweepT::collide(const hkAabb* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
+int32_t hk1AxisSweepT::collide(const hkAabb24_16_24_WithKey* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
     KeyPair* endPair = pairsOut + maxNumPairs;
     numPairsSkippedOut.m_storage = 0;
     KeyPair* currentPair = pairsOut;
@@ -3533,17 +3533,17 @@ struct hkAabb16
 struct SortData16
 {
     uint16_t m_key;
-    uint16_t m_index;
+    uint16_t m_userData;
 };
 
-struct ArraySortData16
+struct hkArray_hkRadixSort_SortData16
 {
     SortData16* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
 
-struct ArrayAabb16
+struct hkArray_hkAabb16
 {
     hkAabb16* m_data;
     int m_size;
@@ -3551,12 +3551,12 @@ struct ArrayAabb16
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hk1AxisSweepT_unsigned_short_hkAabb16_sortAabbs_hkArray(hkAabb16* aabbs, int size, ArraySortData16& sortBuffer, ArrayAabb16& tempAabbs);
+void hk1AxisSweepT_unsigned_short_hkAabb16_sortAabbs_hkArray(hkAabb16* aabbs, int size, hkArray_hkRadixSort_SortData16& sortBuffer, hkArray_hkAabb16& tempAabbs);
 
 void hkAabb16::hk1AxisSweepT_unsigned_short_hkAabb16_sortAabbs_hk1AxisSweep16(int size)
 {
-    ArraySortData16 sortBuffer;
-    ArrayAabb16 tempAabbs;
+    hkArray_hkRadixSort_SortData16 sortBuffer;
+    hkArray_hkAabb16 tempAabbs;
 
     hkAabb16* aabbData = 0;
     int reqBytes;
@@ -3685,17 +3685,17 @@ struct hkAabb16
 struct SortData16
 {
     uint16_t m_key;
-    uint16_t m_index;
+    uint16_t m_userData;
 };
 
-struct ArraySortData16
+struct hkArray_hkRadixSort_SortData16
 {
     SortData16* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
 
-struct ArrayAabb16
+struct hkArray_hkAabb16
 {
     hkAabb16* m_data;
     int m_size;
@@ -3703,12 +3703,12 @@ struct ArrayAabb16
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hk1AxisSweepT_unsigned_int_hkAabb16_sortAabbs_hkArray(hkAabb16* aabbs, int size, ArraySortData16& sortBuffer, ArrayAabb16& tempAabbs);
+void hk1AxisSweepT_unsigned_int_hkAabb16_sortAabbs_hkArray(hkAabb16* aabbs, int size, hkArray_hkRadixSort_SortData16& sortBuffer, hkArray_hkAabb16& tempAabbs);
 
 void hkAabb16::hk1AxisSweepT_unsigned_int_hkAabb16_sortAabbs_hk1AxisSweep16(int size)
 {
-    ArraySortData16 sortBuffer;
-    ArrayAabb16 tempAabbs;
+    hkArray_hkRadixSort_SortData16 sortBuffer;
+    hkArray_hkAabb16 tempAabbs;
 
     hkAabb16* aabbData = 0;
     int reqBytes;
@@ -3840,10 +3840,10 @@ struct hkAabb16
 struct SortData16
 {
     uint16_t m_key;
-    uint16_t m_index;
+    uint16_t m_userData;
 };
 
-struct ArraySortData16
+struct hkArray_hkRadixSort_SortData16
 {
     SortData16* m_data;
     int m_size;
@@ -3858,11 +3858,11 @@ struct ArrayAabb16
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_sortAabbs_hkArray(hkAabb16* aabbs, int size, ArraySortData16& sortBuffer, ArrayAabb16& tempAabbs);
+void hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_sortAabbs_hkArray(hkAabb16* aabbs, int size, hkArray_hkRadixSort_SortData16& sortBuffer, ArrayAabb16& tempAabbs);
 
 void hkAabb16::hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_sortAabbs_hk1AxisSweep16(int size)
 {
-    ArraySortData16 sortBuffer;
+    hkArray_hkRadixSort_SortData16 sortBuffer;
     ArrayAabb16 tempAabbs;
 
     hkAabb16* aabbData = 0;

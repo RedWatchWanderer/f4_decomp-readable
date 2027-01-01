@@ -624,7 +624,7 @@ namespace Scaleform
             unsigned char TextureCount;
             uint8_t unknown03e[0xa];
             MappedTextureBase* pMap;
-            uint8_t PSSetSamplers[0x8];
+            uint8_t pFormat[0x8];
         };
 
         namespace D3D1x

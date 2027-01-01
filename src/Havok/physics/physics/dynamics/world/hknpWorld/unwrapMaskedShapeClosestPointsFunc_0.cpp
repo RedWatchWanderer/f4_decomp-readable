@@ -215,7 +215,7 @@ public:
     template <class FUNC>
     struct DispatchTable
     {
-        FUNC m_dispatchFunctions[11][11];
+        FUNC m_dispatchTable[11][11];
     };
 
     int m_baseTypeMap[20];
@@ -226,7 +226,7 @@ public:
 class hknpMaskedShape : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_shape;
+    __declspec(align(16)) const hknpShape* m_coreShape;
     const void* m_maskOwner; // not read by these functions
     const hknpShapeKeyMask* m_mask;
 };
@@ -266,7 +266,7 @@ __forceinline void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatche
     }
 
     const int queryType = queryContext->m_dispatcher->m_baseTypeMap[query.m_shape->getType()];
-    dispatchTable.m_dispatchFunctions[queryType][queryContext->m_dispatcher->m_baseTypeMap[targetShape->getType()]](queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
+    dispatchTable.m_dispatchTable[queryType][queryContext->m_dispatcher->m_baseTypeMap[targetShape->getType()]](queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
 }
 
 template <int MASKED_SIDE>
@@ -289,7 +289,7 @@ void unwrapMaskedShapeClosestPointsFunc<0>(hknpCollisionQueryContext* queryConte
     hknpShapeQueryInfo updatedQueryShapeInfo(queryShapeInfo);
     hknpShapeQueryInfo updatedTargetShapeInfo(targetShapeInfo);
     updatedQueryShapeInfo.m_shapeKeyMask = maskedShape->m_mask;
-    updatedQuery.m_shape = maskedShape->m_shape;
+    updatedQuery.m_shape = maskedShape->m_coreShape;
 
     _dispatchClosestPointsQuery(queryContext->m_dispatcher->m_closestPointsDispatchTable, queryContext, updatedQuery,
                                 updatedQueryShapeInfo, targetShape, targetShapeFilterData, updatedTargetShapeInfo,

@@ -354,7 +354,7 @@ extern unsigned int AddUnique_BSPointerHandle_TESObjectREFR(BSTArray<RefHandle, 
 template <class T, class Alloc, unsigned int N> class BSTObjectArena : public Alloc {
 public:
     struct Page {
-        T Items[N];
+        T cBuffer[N];
         Page* pNext;
     };
     struct iterator {
@@ -364,60 +364,60 @@ public:
         void operator++()
         {
             ++pCur;
-            if (pCur >= pPage->Items + N) {
+            if (pCur >= pPage->cBuffer + N) {
                 pPage = pPage->pNext;
                 if (pPage)
-                    pCur = pPage->Items;
+                    pCur = pPage->cBuffer;
             }
         }
         T* pCur;
         Page* pPage;
     };
-    BSTObjectArena() : pHead(0), ppTailNext(&pHead), pTail(0), pFreePages(0), pEnd(0), pBegin(0), uiSize(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
     T* EndCursor() const
     {
-        T* pCursor = pEnd;
-        if (pTail && pCursor >= pTail->Items + N) {
-            Page* pNextPage = pTail->pNext;
+        T* pCursor = pCurrAddPos;
+        if (pCurr && pCursor >= pCurr->cBuffer + N) {
+            Page* pNextPage = pCurr->pNext;
             if (pNextPage)
-                pCursor = pNextPage->Items;
+                pCursor = pNextPage->cBuffer;
         }
         return pCursor;
     }
     iterator end() const { return iterator(EndCursor(), 0); }
-    iterator begin() const { return pBegin == pEnd ? iterator(EndCursor(), 0) : iterator(pHead ? pBegin : 0, pHead); }
+    iterator begin() const { return pCurrHeadPos == pCurrAddPos ? iterator(EndCursor(), 0) : iterator(pHead ? pCurrHeadPos : 0, pHead); }
     void Push(const T& arValue)
     {
-        if (!pTail || pEnd == pTail->Items + N) {
-            Page* pPage = pFreePages;
+        if (!pCurr || pCurrAddPos == pCurr->cBuffer + N) {
+            Page* pPage = pAvail;
             if (pPage)
-                pFreePages = pPage->pNext;
+                pAvail = pPage->pNext;
             else
                 pPage = static_cast<Page*>(this->Allocate(sizeof(Page)));
             if (pPage) {
                 pPage->pNext = 0;
-                *ppTailNext = pPage;
-                ppTailNext = &pPage->pNext;
-                pTail = pPage;
+                *ppTail = pPage;
+                ppTail = &pPage->pNext;
+                pCurr = pPage;
             } else {
-                pTail = 0;
+                pCurr = 0;
             }
-            pEnd = reinterpret_cast<T*>(pTail);
-            if (!pBegin)
-                pBegin = pEnd;
+            pCurrAddPos = reinterpret_cast<T*>(pCurr);
+            if (!pCurrHeadPos)
+                pCurrHeadPos = pCurrAddPos;
         }
-        T* pSlot = pEnd++;
-        ++uiSize;
+        T* pSlot = pCurrAddPos++;
+        ++Size;
         new (pSlot) T(arValue);
     }
     Page* pHead;
-    Page** ppTailNext;
-    Page* pTail;
-    Page* pFreePages;
-    T* pEnd;
-    T* pBegin;
-    unsigned int uiSize;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    unsigned int Size;
 };
 
 class QueuedPromoteQuestTask {

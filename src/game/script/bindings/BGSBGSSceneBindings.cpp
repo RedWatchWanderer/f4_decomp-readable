@@ -76,7 +76,7 @@ public:
     char pad08[0xf4 - 0x08];
     unsigned short usFlags;     // F4
     char padf6[0x2d0 - 0xf6];
-    QueuedPromoteQuestTask* pStartingEvent;       // 2D0
+    QueuedPromoteQuestTask* spPromoteTask;       // 2D0
 };
 
 // src: PC_PDB_2019 (class and member names, layout)
@@ -106,7 +106,7 @@ namespace GameScript {
         void mem_Scene_ForceStart(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, BGSScene* apSelf)
         {
             TESQuest* pQuest = apSelf->pParentQuest;
-            if (pQuest && pQuest->IsRunning() && !pQuest->IsStopping() && !pQuest->pStartingEvent)
+            if (pQuest && pQuest->IsRunning() && !pQuest->IsStopping() && !pQuest->spPromoteTask)
                 apSelf->ForceSceneStart();
             else
                 LogFormError(apSelf, "cannot force start scene because its parent quest was not running", apVM, auiStackID, BSScript::ErrorLogger::kError);
@@ -124,7 +124,7 @@ extern "C" void GameScript_LogFormError_TESForm(void* object, const char* messag
 
 // The state object the third argument may carry at +0xa8.
 // src: reasoned name
-struct SubState {
+struct TESQuest {
     char pad0[0xf4];
     // The flag byte is also observed from other threads, so the shared view is
     // volatile while the owning thread reads it plainly.
@@ -133,21 +133,21 @@ struct SubState {
         volatile uint8_t shared;  // +0xf4
     };
     char padf5[0x2d0 - 0xf5];
-    void* blocker;  // +0x2d0
+    void* spPromoteTask;  // +0x2d0
 };
 
 // The object the caller passes third.
 // src: reasoned name
-struct Owner {
+struct BGSScene {
     char pad0[0xa8];
-    SubState* state;  // +0xa8
+    TESQuest* pParentQuest;  // +0xa8
 };
 
 // Reports the action, or forwards it when the state says it may be combined.
 // src: reasoned name
-void ReportAction(void* apVM, uint32_t auiStackID, Owner* apSelf)
+void ReportAction(void* apVM, uint32_t auiStackID, BGSScene* apSelf)
 {
-    SubState* state = apSelf->state;
+    TESQuest* state = apSelf->pParentQuest;
     if (state == NULL)
         goto report;
     if ((state->flags & 1) == 0)
@@ -157,7 +157,7 @@ void ReportAction(void* apVM, uint32_t auiStackID, Owner* apSelf)
         if ((flags & 1) != 0)
             goto report;
     }
-    if (state->blocker != NULL)
+    if (state->spPromoteTask != NULL)
         goto report;
     BGSScene_SetSceneActive(apSelf, true);
     return;
@@ -168,21 +168,21 @@ report:
 
 // @f4 0x1413b5a40  game/script/bindings/BGSBGSSceneBindings.cpp:50
 namespace ns_GameScript_mem_Scene_Stop {
-struct Arg2;
+struct BGSScene;
 
-struct Arg2
+struct BGSScene
 {
 	char pad00[0x28];
-	unsigned int u28;
+	unsigned int m_uFlags;
 };
 
-unsigned __int64 BGSScene_EndAllSceneDialogue(Arg2*);
+unsigned __int64 BGSScene_EndAllSceneDialogue(BGSScene*);
 
-void GameScript_mem_Scene_Stop(void*, void*, Arg2* apSelf)
+void GameScript_mem_Scene_Stop(void*, void*, BGSScene* apSelf)
 {
 	unsigned __int64 endAllSceneDialogue = BGSScene_EndAllSceneDialogue(apSelf);
 	unsigned __int64 v0 = endAllSceneDialogue;
-	apSelf->u28 = apSelf->u28 | 0x100000;
+	apSelf->m_uFlags = apSelf->m_uFlags | 0x100000;
 }
 }   // namespace ns_GameScript_mem_Scene_Stop
 
@@ -261,10 +261,10 @@ struct TypeInfo
     }
 };
 
-struct ScriptParameter
+struct BSTTuple_BSFixedString_BSScript_TypeInfo
 {
-    const char* name;
-    TypeInfo type;
+    const char* First;
+    TypeInfo Second;
 };
 
 typedef void (*NativeCallback)();
@@ -278,7 +278,7 @@ struct NativeFunction
     const char* scriptClass;
     const char* stateName;
     TypeInfo returnType;
-    ScriptParameter* parameters;
+    BSTTuple_BSFixedString_BSScript_TypeInfo* parameters;
     uint16_t parameterCount;
     uint16_t parameterCapacity;
     uint32_t parameterFlags;
@@ -370,7 +370,7 @@ inline NativeFunction* ConstructFunction1(NativeFunction* function, const char* 
     AllocationContext context;
     context.Enter(0x12);
     function->returnType = TypeInfo(result);
-    function->parameters[0].type = TypeInfo(first);
+    function->parameters[0].Second = TypeInfo(first);
     context.Leave();
     return function;
 }
@@ -440,12 +440,12 @@ namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetO
 struct Record
 {
     unsigned char unknown[0xa8];
-    unsigned __int64 value;
+    unsigned __int64 pParentQuest;
 };
 
 unsigned __int64 GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest(void*, void*, const Record* apSelf)
 {
-    return apSelf->value;
+    return apSelf->pParentQuest;
 }
 }   // namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_GetOwningQuest_Scene_GetOwningQuest
 
@@ -459,15 +459,15 @@ void GameScript_BindBGSSceneToScript_mem_Scene_IsActionComplete_Scene_IsActionCo
 
 // @f4 0x1413b6000  game/script/bindings/BGSBGSSceneBindings.cpp:74
 namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying {
-struct Record
+struct BGSScene
 {
     unsigned char unknown[0x28];
-    unsigned value;
+    unsigned m_uFlags;
 };
 
-unsigned GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying(void*, void*, const Record* apSelf)
+unsigned GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying(void*, void*, const BGSScene* apSelf)
 {
-    return apSelf->value & 1;
+    return apSelf->m_uFlags & 1;
 }
 }   // namespace ns_GameScript_BindBGSSceneToScript_mem_Scene_IsPlaying_Scene_IsPlaying
 
@@ -683,18 +683,18 @@ struct IVirtualMachine
 
 void BSScript_ObjectBindPolicy_BindObject(void* a_mgr, void* a_owner, void* a_value);
 
-struct Owner
+struct BSTSmartPointer_BSScript_Object
 {
-	Object* holder;
+	Object* pPtr;
 	void BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* a_arg, IObjectHandlePolicy* a_target, IVirtualMachine* a_source);
 };
 
-void Owner::BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSTSmartPointer_BSScript_Object::BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
 	ObjectTypeInfo* obj = 0;
 	unsigned int id = 0;
-	if (holder->pType) {
-		obj = holder->pType;
+	if (pPtr->pType) {
+		obj = pPtr->pType;
 		_InterlockedIncrement((long*)&obj->uiRefCount);
 	}
 	if (arVM->GetTypeIDForScriptObject(&obj->unk10, &id)) {
@@ -808,7 +808,7 @@ struct ScopedTag {
 struct Function {
     void* vtable;
     char field_08[0x20];
-    TypeInfo returnType;
+    TypeInfo kRetType;
     char field_30[0x20];
     void* callback;
 };
@@ -821,7 +821,7 @@ Function* BSScript_NativeFunction0_BGSScene_bool_ctor(Function* object, void* as
     TypeInfo code;
     code.fields.type = 5;
     ScopedTag scope(5);
-    object->returnType = code;
+    object->kRetType = code;
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSScene_bool_ctor
@@ -849,16 +849,16 @@ union TypeInfo {
     TypeInfo& operator=(const TypeInfo& other) { uData = other.uData; return *this; }
 };
 
-struct SlotOwner {
-    uint64_t field_00;
-    TypeInfo type;
+struct BSTTuple_BSFixedString_BSScript_TypeInfo {
+    uint64_t First;
+    TypeInfo Second;
 };
 
 struct ScopeObject {
     void* vtable;
     uint8_t field_08[0x20];
-    TypeInfo field_28;
-    SlotOwner* field_30;
+    TypeInfo kRetType;
+    BSTTuple_BSFixedString_BSScript_TypeInfo* kDescTable_pEntries;
     uint8_t field_38[0x18];
     void* field_50;
 };
@@ -881,9 +881,9 @@ ScopeObject* BSScript_NativeFunction1_BGSScene_void_bool_ctor(ScopeObject* objec
     object->vtable = &BSScript_NativeFunction1_BGSScene_void_bool_vftable;
     object->field_50 = apStub;
     AllocationTagScope scope(0x12);
-    object->field_28 = TypeInfo(0);
-    SlotOwner* owner = object->field_30;
-    owner->type = TypeInfo(5);
+    object->kRetType = TypeInfo(0);
+    BSTTuple_BSFixedString_BSScript_TypeInfo* owner = object->kDescTable_pEntries;
+    owner->Second = TypeInfo(5);
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSScene_void_bool_ctor
@@ -918,7 +918,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -931,7 +931,7 @@ NativeFunction* BSScript_NativeFunction1_BGSScene_bool_unsigned_int_ctor(NativeF
 	apThis->vptr = BSScript_NativeFunction1_BGSScene_bool_unsigned_int_vftable;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(5);
+		apThis->kRetType = TypeInfo(5);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 	}
@@ -1111,10 +1111,10 @@ public:
 
     union D
     {
-        D() : complexTypeInfo(0) {}
+        D() : uData(0) {}
 
         uint32_t rawType;
-        void* complexTypeInfo;
+        void* uData;
     } data;
 };
 
@@ -1125,25 +1125,25 @@ void BSScript_Variable_Cleanup(Variable* variable);                          // 
 class Variable
 {
 public:
-    Variable() : varType(0) { value.p = 0; }
-    Variable(const Variable& source) : varType(0) { value.p = 0; BSScript_Variable_Assign(this, &source); }
+    Variable() : VarType(0) { uiValue.p = 0; }
+    Variable(const Variable& source) : VarType(0) { uiValue.p = 0; BSScript_Variable_Assign(this, &source); }
     ~Variable() { BSScript_Variable_Cleanup(this); }
 
     void Swap(Variable& other)
     {
-        TypeInfo type = varType;
-        varType = other.varType;
-        other.varType = type;
-        void* p = value.p;
-        value.p = other.value.p;
-        other.value.p = p;
+        TypeInfo type = VarType;
+        VarType = other.VarType;
+        other.VarType = type;
+        void* p = uiValue.p;
+        uiValue.p = other.uiValue.p;
+        other.uiValue.p = p;
     }
 
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         void* p;
-    } value;
+    } uiValue;
 };
 
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;   // guard bit of the empty value
@@ -1223,19 +1223,19 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct VariableCopy
+struct BSScript_Variable
 {
 	enum { kRawTypeBool = 5 };
 
 	// Builds a boolean variable.
-	explicit VariableCopy(int abValue)
+	explicit BSScript_Variable(int abValue)
 	{
 		uiValue = 0;
 		VarType = TypeInfo(kRawTypeBool);
 		SetBool(static_cast<uint8_t>(abValue));
 	}
 
-	~VariableCopy() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Stores a boolean when the variable has the boolean type.
 	void SetBool(uint8_t abValue)
@@ -1245,7 +1245,7 @@ struct VariableCopy
 	}
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	VariableCopy& operator=(VariableCopy&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
 		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
@@ -1265,13 +1265,13 @@ Actor* BSScript_TypeTraits_BGSScene_ExtractFromVariable(const LocalVariable& arV
 // Resolves the bound object, calls the native stub on it and stores the boolean result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_bool(LocalVariable& arSelf, bool (*apStub)(IVirtualMachine*, unsigned int, Actor*),
-	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, VariableCopy& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_BGSScene_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine*>(apVM));
 	bool bSuccess = false;
 	if (pSelf) {
 		bSuccess = true;
-		VariableCopy kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
+		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1317,75 +1317,75 @@ void* BSScript_TypeTraits_BGSScene_ExtractFromVariable(const void* akVar) {
 // @f4 0x1413b6f70  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BGSScene_TESQuest_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_BGSScene_TESQuest_ptr {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_BGSScene_TESQuest_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_BGSScene_TESQuest_HasStub(BSScript_NativeFunction0_BGSScene_TESQuest_ptr* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSScene_TESQuest_HasStub
 
 // @f4 0x1413b6f80  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BGSScene_void_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_BGSScene {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_BGSScene_void_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_BGSScene_void_HasStub(BSScript_NativeFunction0_BGSScene* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSScene_void_HasStub
 
 // @f4 0x1413b6f90  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_BGSScene_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction0_BGSScene_bool {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction0_BGSScene_bool_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction0_BGSScene_bool_HasStub(BSScript_NativeFunction0_BGSScene_bool* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction0_BGSScene_bool_HasStub
 
 // @f4 0x1413b6fa0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BGSScene_void_bool_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1_BGSScene_void_bool {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_BGSScene_void_bool_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction1_BGSScene_void_bool_HasStub(BSScript_NativeFunction1_BGSScene_void_bool* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSScene_void_bool_HasStub
 
 // @f4 0x1413b6fb0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_BGSScene_bool_unsigned_int_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1_BGSScene_bool_unsigned_int {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_BGSScene_bool_unsigned_int_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction1_BGSScene_bool_unsigned_int_HasStub(BSScript_NativeFunction1_BGSScene_bool_unsigned_int* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSScene_bool_unsigned_int_HasStub
 
@@ -1415,14 +1415,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -1436,15 +1436,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1460,8 +1460,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BGSScene, TESQuest*>::MarshallAndDispatch(
@@ -1482,14 +1482,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -1503,15 +1503,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1527,8 +1527,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_0(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_0(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BGSScene, void>::MarshallAndDispatch(
@@ -1549,14 +1549,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -1570,15 +1570,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1594,8 +1594,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_bool(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_bool(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<BGSScene, bool>::MarshallAndDispatch(
@@ -1613,13 +1613,13 @@ namespace BSScript {
 // A script value: its raw type, then the value.  src: modding community (CommonLibF4 BSScript::Variable layout)
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
         float f;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class IVirtualMachine;
@@ -1627,14 +1627,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 1 argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
@@ -1648,15 +1648,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1667,7 +1667,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->uiValue.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSScene, void, bool>::Callback callback, bool arg1,
@@ -1680,9 +1680,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 p1 = 0 < arStackFrame.size ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings(arSelf, callback, p1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.uiSize ? UnpackBool(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSScene, void, bool>::MarshallAndDispatch(
@@ -1702,7 +1702,7 @@ class Stack;
 
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
@@ -1710,20 +1710,20 @@ public:
         bool b;
         void* p;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class StackFrame {
 public:
-    Stack* parent;
-    void* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
+    Stack* rkParent;
+    void* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
     void* instructions;
     uint32_t instructionCount;
     uint32_t ip;
-    uint64_t extra;
-    uint32_t size;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 } // namespace BSScript
@@ -1736,7 +1736,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBi
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->uiValue.i < 0 ? 0 : v->uiValue.i) : 0;
 }
 
 namespace BSScript {
@@ -1748,7 +1748,7 @@ public:
     bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
     uint64_t vtable_placeholder[9];
-    void* callback;
+    void* pStub;
 };
 
 } // namespace BSScript
@@ -1761,9 +1761,9 @@ bool BSScript::NativeFunction1<BGSScene, bool, unsigned int>::MarshallAndDispatc
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t p1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings_2(arSelf, callback, p1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    uint32_t p1 = 0 < arStackFrame.uiSize ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : 0u;
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings_2(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_BGSScene_bool_unsigned_int_MarshallAndDispatch
 

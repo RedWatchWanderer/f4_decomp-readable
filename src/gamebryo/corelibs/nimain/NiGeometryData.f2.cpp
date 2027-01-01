@@ -204,26 +204,26 @@ bool NiGeometryData::IsEqual(NiObject* pkObject)
 // @f4 0x141bb03b0  gamebryo/corelibs/nimain/NiBound.inl:66
 // A four-float vector.  src: reasoned name
 struct Vec4 {
-    float m_fX, m_fY, m_fZ, m_fW;
+    float m_kCenter_x, m_kCenter_y, m_kCenter_z, m_fW;
 };
 
 // Tells whether the two vectors differ.  src: reasoned name
 bool NiBound_operator_ne(const Vec4* a, const Vec4* kBound)
 {
-    int nEqual = a->m_fX == kBound->m_fX && a->m_fY == kBound->m_fY &&
-                 a->m_fZ == kBound->m_fZ && a->m_fW == kBound->m_fW;
+    int nEqual = a->m_kCenter_x == kBound->m_kCenter_x && a->m_kCenter_y == kBound->m_kCenter_y &&
+                 a->m_kCenter_z == kBound->m_kCenter_z && a->m_fW == kBound->m_fW;
 
     return (uint8_t)nEqual == 0;
 }
 
 // @f4 0x141bb03f0  gamebryo/corelibs/nimain/NiColor.h:209
 namespace ns_NiColorA_operator_ne {
-struct Vector4 { float x; float y; float z; float w; };
-static __forceinline bool Equal4(const Vector4& a, const Vector4& b)
+struct NiColorA { float r; float g; float b; float a; };
+static __forceinline bool Equal4(const NiColorA& a, const NiColorA& b)
 {
-    return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w;
+    return a.r == b.r && a.g == b.g && a.b == b.b && a.a == b.a;
 }
-bool NiColorA_operator_ne(const Vector4* a, const Vector4* c)
+bool NiColorA_operator_ne(const NiColorA* a, const NiColorA* c)
 {
     return !Equal4(*a, *c);
 }

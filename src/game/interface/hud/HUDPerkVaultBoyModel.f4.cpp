@@ -662,8 +662,8 @@ public:
     // BSTValueEventSource<HUDPerkVaultBoySwfDisplayEvent>::ClearValue  // src: modding community (Buffout 4 PDB)
     void ClearValue();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // The global source of value requests for HUDPerkVaultBoySwfDisplayEvent, when it exists.  src: reasoned
@@ -925,7 +925,7 @@ public:
 };
 
 // The source of the perk Vault Boy's value.  src: PC_PDB_2019 (BSTValueEventSource<HUDPerkVaultBoySwfDisplayEvent>)
-class Unknown_ValueEventSource : public BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> > {
+class BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent : public BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> > {
 public:
     // ProcessEvent.  src: PC_PDB_2019 0x140a7fc80
     BSEventNotifyControl BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent(const BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >*);
@@ -936,7 +936,7 @@ public:
 
 // Sends the current value, or none, to the sink that asked for it.
 // src: PC_PDB_2019 0x140a7fc80
-BSEventNotifyControl Unknown_ValueEventSource::BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent(const BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >*)
+BSEventNotifyControl BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent::BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_ProcessEvent(const BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent> >*)
 {
     BSAutoLock<BSSpinLock> guard(DataLock);
     BSTEventSink<HUDPerkVaultBoySwfDisplayEvent>& rSink = arEvent.rValueEventSink;

@@ -11,7 +11,7 @@ struct ActionEventName : BSFixedString {
 };
 class TESIdleForm;
 
-class BGSEquipIndex { public: unsigned index; };
+class BGSEquipIndex { public: unsigned uiIndex; };
 class ActionInput {
 public:
   enum ACTIONPRIORITY { Immediate = 0, Queued = 1, Normal = 2 };
@@ -20,7 +20,7 @@ public:
       float f;
       unsigned u;
     };
-    Data(BGSEquipIndex index) : u(index.index) {}
+    Data(BGSEquipIndex index) : u(index.uiIndex) {}
     Data(float value) : f(value) {}
   };
 
@@ -113,7 +113,7 @@ inline const ActorCombatMethods &CombatMethods(Actor *actor) {
 }
 extern void Actor_SetAttackState(Actor *, BGSEquipIndex, int);
 struct lambda_7ef71a16ea91ad4a432ce65b65d322a3 {
-  Actor *actor;
+  Actor *__this;
   unsigned operator()(int aeAttackState, const WeaponInstance &arWeapon, BGSEquipIndex aEquipIndex) const;
 };
 // src: PC_PDB_2019 0x140e08330
@@ -124,7 +124,7 @@ unsigned lambda_7ef71a16ea91ad4a432ce65b65d322a3::operator()(int aeAttackState,
   case 10:
   case 15:
   case 16: {
-    TESActionData actionData(ActionInput::Normal, actor,
+    TESActionData actionData(ActionInput::Normal, __this,
         BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pObjectArray[40], 0, ActionInput::Data(aEquipIndex));
     actionData.DoIt();
     break;
@@ -141,13 +141,13 @@ unsigned lambda_7ef71a16ea91ad4a432ce65b65d322a3::operator()(int aeAttackState,
       action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pObjectArray[53];
       BSFixedString_operator_assign(&eventString, FixedStrings_strAttackStopEvent);
     }
-    TESActionData actionData(ActionInput::Queued, actor, action, 0, ActionInput::Data(0.0f));
+    TESActionData actionData(ActionInput::Queued, __this, action, 0, ActionInput::Data(0.0f));
     BSFixedString_operator_assign(&actionData.AnimEvent, eventString);
     actionData.DoIt();
   }
   }
-  Actor_SetAttackState(actor, aEquipIndex, ATTACK_STATE_NONE);
+  Actor_SetAttackState(__this, aEquipIndex, ATTACK_STATE_NONE);
   if ((unsigned)(aeAttackState - 8) <= 3)
-    CombatMethods(actor).UpdateAttack(actor, CombatMethods(actor).Get3D(actor, false), aEquipIndex);
+    CombatMethods(__this).UpdateAttack(__this, CombatMethods(__this).Get3D(__this, false), aEquipIndex);
   return 1;
 }

@@ -52,7 +52,7 @@ public:
 struct hknpEventMergeEntry { uint64_t a, b, c, d; };
 class __declspec(novtable) hknpEventMergeAndDispatcher : public hknpEventDispatcher {
 public:
-    hkArray<hknpEventMergeEntry> m_events;   // 58
+    hkArray<hknpEventMergeEntry> m_triggerEvents;   // 58
     static void operator delete(void* p, size_t nbytes) {
         hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
         hkMemoryRouter::getInstance().heap().blockFree(p, b->m_memSizeAndFlags == 0xffff ? static_cast<int>(nbytes) : b->m_memSizeAndFlags);

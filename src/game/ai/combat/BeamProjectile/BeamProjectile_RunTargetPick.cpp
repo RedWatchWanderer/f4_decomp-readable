@@ -77,16 +77,16 @@ class bhkCollisionQueryRequest
 {
 public:
     bhkCollisionQueryRequest(const hknpRayCastQuery& arQuery, unsigned char aucFlags);
-    ~bhkCollisionQueryRequest() { if (pOwner) pOwner->removeReference(); }
+    ~bhkCollisionQueryRequest() { if (spShape) spShape->removeReference(); }
     unsigned char pad_000[0x38];
-    hkReferencedObject* pOwner;
+    hkReferencedObject* spShape;
     unsigned char pad_040[0x10];
 };
 
 struct bhkCollisionQueryResultHandle
 {
-    bhkCollisionQueryResultHandle() : uiID((unsigned __int64)-1) {}
-    unsigned __int64 uiID;
+    bhkCollisionQueryResultHandle() : ullData((unsigned __int64)-1) {}
+    unsigned __int64 ullData;
 };
 
 namespace bhkCollisionQuery
@@ -110,9 +110,9 @@ public:
     unsigned char pad_170[0x38];
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hShooter;   // 0x1a8
     unsigned char pad_1ac[0x74];
-    float fConeSpread;         // 0x220
+    float fRange;         // 0x220
     unsigned char pad_224[0x30];
-    float fElapsed;            // 0x254
+    float fDistanceMoved;            // 0x254
     unsigned char pad_258[0x118];
 };
 
@@ -150,11 +150,11 @@ bool BeamProjectile::RunTargetPick()
     TESObjectCELL* pCell = pParentCell;
     if (pCell) {
         bhkWorld* pWorld = pCell->GetHavokWorld();
-        if (pWorld && hCastResult.uiID == (unsigned __int64)-1) {
+        if (pWorld && hCastResult.ullData == (unsigned __int64)-1) {
 
             if (GetProjectileBase()->GetFollowsShooter()) {
-                fConeSpread = GetProjectileBase()->data.fConeSpread;
-                fElapsed = 0;
+                fRange = GetProjectileBase()->data.fConeSpread;
+                fDistanceMoved = 0;
                 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hShooterCopy = hShooter;
                 NiPointer<TESObjectREFR> spshooter;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hShooterCopy, spshooter);

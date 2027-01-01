@@ -342,7 +342,7 @@ void hknpSolverUtil::calculateProjectedPointVelocities(const hkcdManifold4& mani
 namespace ns_hkAlgorithm_quickSort_unsigned_char_JacGridPrioritySorter_hknpSolverUtil {
 // The priority comparator the Jacobian grid sorter orders its entries with.
 struct JacGridPrioritySorter {
-    const void* m_pOwner;   // +0x00
+    const void* m_gridInfos;   // +0x00
 };
 
 void hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverUtil(unsigned char* pArr, int lb, int ub, JacGridPrioritySorter cmpLess);
@@ -362,11 +362,11 @@ namespace ns_hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_
 
 struct JacGridPrioritySorter
 {
-    const hknpCsJacGridSchedulerInfo* entries;
+    const hknpCsJacGridSchedulerInfo* m_gridInfos;
 
     bool operator()(unsigned char a, unsigned char b) const
     {
-        return entries[a].m_priority < entries[b].m_priority;
+        return m_gridInfos[a].m_priority < m_gridInfos[b].m_priority;
     }
 };
 

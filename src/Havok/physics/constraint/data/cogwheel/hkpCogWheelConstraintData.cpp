@@ -190,20 +190,20 @@ public:
     virtual hkBool isValid() const;
 private:
     char pad0[0x20];
-    hkRotationf m_rotA;
+    hkRotationf m_atoms_m_transforms_m_transformA_m_rotation;
     char padA[0x10];
-    hkRotationf m_rotB;
+    hkRotationf m_atoms_m_transforms_m_transformB_m_rotation;
     float pad1[5];
-    float m_limitA;
-    float m_limitB;
+    float m_atoms_m_cogWheels_m_cogWheelRadiusA;
+    float m_atoms_m_cogWheels_m_cogWheelRadiusB;
 };
 
 hkBool hkpCogWheelConstraintData::isValid() const
 {
-    bool ok = m_rotA.isOrthonormal(0.00001f)
-           && m_rotB.isOrthonormal(0.00001f)
-           && !hkMath::equal(0.0f, m_limitA, 1.192092896e-07F)
-           && !hkMath::equal(0.0f, m_limitB, 1.192092896e-07F);
+    bool ok = m_atoms_m_transforms_m_transformA_m_rotation.isOrthonormal(0.00001f)
+           && m_atoms_m_transforms_m_transformB_m_rotation.isOrthonormal(0.00001f)
+           && !hkMath::equal(0.0f, m_atoms_m_cogWheels_m_cogWheelRadiusA, 1.192092896e-07F)
+           && !hkMath::equal(0.0f, m_atoms_m_cogWheels_m_cogWheelRadiusB, 1.192092896e-07F);
     return hkBool(ok);
 }
 }   // namespace ns_hkpCogWheelConstraintData_isValid

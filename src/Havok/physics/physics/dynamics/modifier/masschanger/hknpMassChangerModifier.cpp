@@ -15,8 +15,8 @@ namespace ns_hknpMassChangerModifier_manifoldProcessCallback {
 
 struct hknpManifold {
     uint8_t unk00[0xe0];
-    __m128 m_massChangerScaleA; // +0xE0
-    __m128 m_massChangerScaleB; // +0xF0
+    __m128 m_invInertiaAndMassFactorA; // +0xE0
+    __m128 m_invInertiaAndMassFactorB; // +0xF0
 };
 
 
@@ -41,11 +41,11 @@ void hknpMassChangerModifier::manifoldProcessCallback(const hknpSimulationThread
     __m128 debrisScale = _mm_set1_ps(1.0f + ratio);
     __m128 heavyScale = _mm_set1_ps(1.0f - ratio);
     if (debrisA) {
-        manifold->m_massChangerScaleA = debrisScale;
-        manifold->m_massChangerScaleB = heavyScale;
+        manifold->m_invInertiaAndMassFactorA = debrisScale;
+        manifold->m_invInertiaAndMassFactorB = heavyScale;
     } else if (debrisB) {
-        manifold->m_massChangerScaleA = heavyScale;
-        manifold->m_massChangerScaleB = debrisScale;
+        manifold->m_invInertiaAndMassFactorA = heavyScale;
+        manifold->m_invInertiaAndMassFactorB = debrisScale;
     }
 }
 }   // namespace ns_hknpMassChangerModifier_manifoldProcessCallback

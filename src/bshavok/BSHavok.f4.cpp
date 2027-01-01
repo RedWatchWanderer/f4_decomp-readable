@@ -66,11 +66,11 @@ struct ThreadMapLock
 
 extern ThreadMapLock HavokThreadMemorySink_MapLock;
 
-class ThreadMemoryRouterPtr
+class BSTSmartPointer_bhkThreadMemoryRouter
 {
 public:
-    ThreadMemoryRouterPtr() : pPtr(0) {}
-    ~ThreadMemoryRouterPtr()
+    BSTSmartPointer_bhkThreadMemoryRouter() : pPtr(0) {}
+    ~BSTSmartPointer_bhkThreadMemoryRouter()
     {
         if (pPtr) {
             long count = _InterlockedDecrement((long*)pPtr);
@@ -84,23 +84,23 @@ public:
     void* pPtr;
 };
 
-struct ThreadMemoryRouterValue
+struct BSTTuple
 {
-    ThreadMemoryRouterPtr First;
+    BSTSmartPointer_bhkThreadMemoryRouter First;
     uint32_t Second;
 };
 
 struct ScatterEntry
 {
     const BSThread* key;
-    ThreadMemoryRouterValue value;
+    BSTTuple value;
     ScatterEntry* next;
 };
 
 
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(void*, void*, uint32_t, const BSThread* const*, ThreadMemoryRouterValue*, NoOpPreviousValueFunctor*);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(void*, void*, uint32_t, const BSThread* const*, BSTTuple*, NoOpPreviousValueFunctor*);
 
-static inline bool FindThreadValue(const BSThread* apThread, uint32_t crc, ThreadMemoryRouterPtr& outValue)
+static inline bool FindThreadValue(const BSThread* apThread, uint32_t crc, BSTSmartPointer_bhkThreadMemoryRouter& outValue)
 {
     ScatterEntry* foundEntry = 0;
     if (HavokThreadMemorySink_HavokThreadMemoryMap_pTable != 0) {
@@ -130,7 +130,7 @@ void BSHavok_SetHavokStackSize(const BSThread* apThread, uint32_t auiSize, uint3
 {
     ThreadContextScope context(0x32);
     {
-        ThreadMemoryRouterValue entry;
+        BSTTuple entry;
         HavokThreadMemorySink_MapLock.Lock();
         uint32_t crcs[2];
         const BSThread* thread = apThread;
@@ -283,44 +283,44 @@ extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long, void *
 
 // BSTSmartPointer<bhkThreadMemoryRouter, BSTSmartPointerIntrusiveRefCount>: the game's assignment
 // is out of line (BSTSmartPointer_operator_assign_BSHavok), the release is inline.
-struct RouterPtr {
-  bhkThreadMemoryRouter *p;
-  RouterPtr() : p(0) {}
+struct BSTSmartPointer_bhkThreadMemoryRouter {
+  bhkThreadMemoryRouter *pPtr;
+  BSTSmartPointer_bhkThreadMemoryRouter() : pPtr(0) {}
   void adopt(bhkThreadMemoryRouter *r) {
     if (r) {
       _InterlockedIncrement(reinterpret_cast<long *>(&r->uiRefCount));
-      p = r;
+      pPtr = r;
     }
   }
 };
 // The assignment receives the addresses of the two pointer fields.
-extern const RouterPtr &BSTSmartPointer_operator_assign_BSHavok(RouterPtr *, const RouterPtr *);
+extern const BSTSmartPointer_bhkThreadMemoryRouter &BSTSmartPointer_operator_assign_BSHavok(BSTSmartPointer_bhkThreadMemoryRouter *, const BSTSmartPointer_bhkThreadMemoryRouter *);
 // BSTTuple<BSTSmartPointer<bhkThreadMemoryRouter>, unsigned>
-struct RouterEntry {
-  RouterPtr router;
-  unsigned worker;
-  RouterEntry() : worker(0) {}
-  RouterEntry &operator=(const RouterEntry &rhs) {
+struct BSTTuple {
+  BSTSmartPointer_bhkThreadMemoryRouter First;
+  unsigned Second;
+  BSTTuple() : Second(0) {}
+  BSTTuple &operator=(const BSTTuple &rhs) {
     if (&rhs != this) {
-      BSTSmartPointer_operator_assign_BSHavok(&router, &rhs.router);
-      worker = rhs.worker;
+      BSTSmartPointer_operator_assign_BSHavok(&First, &rhs.First);
+      Second = rhs.Second;
     }
     return *this;
   }
 };
-struct Bucket {
-  const BSThread *key;
-  RouterEntry value;
-  Bucket *next;
+struct BSTScatterTableEntry {
+  const BSThread *Key;
+  BSTTuple Value;
+  BSTScatterTableEntry *pNext;
 };
 struct RouterTableStorage {
   unsigned state;
   unsigned maskCapacity;
   unsigned freeCount;
   unsigned lastFree;
-  Bucket *sentinel;
-  Bucket inlineBuckets[128];
-  Bucket *table;
+  BSTScatterTableEntry *sentinel;
+  BSTScatterTableEntry inlineBuckets[128];
+  BSTScatterTableEntry *table;
 };
 extern RouterTableStorage HavokThreadMemorySink_HavokThreadMemoryMap_at_8;
 namespace BSCRC32 {
@@ -328,20 +328,20 @@ void GenerateCRC(unsigned &, unsigned __int64, unsigned);
 }
 struct PreviousValue {};
 // The table calls receive the storage and its current bucket array separately.
-extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(RouterTableStorage *, Bucket *, unsigned, const BSThread *const &,
-                          const RouterEntry &, PreviousValue &);
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(RouterTableStorage *, BSTScatterTableEntry *, unsigned, const BSThread *const &,
+                          const BSTTuple &, PreviousValue &);
 extern void BSTScatterTableBase_Rehash_BSThread(void *);
 // BSTScatterTableKernel<...>::AlwaysMatchExtractValueFunctor: hands the removed value to the
 // caller's pointer.
 struct RemovedValue {
-  bhkThreadMemoryRouter *router;
-  unsigned worker;
-  RemovedValue() : router(0) {}
+  bhkThreadMemoryRouter *First;
+  unsigned Second;
+  RemovedValue() : First(0) {}
 };
 struct AlwaysMatchExtractValueFunctor {
-  RemovedValue *out;
+  RemovedValue *pValueStore;
 };
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_BSThread(RouterTableStorage *, Bucket *, unsigned, const BSThread *const &,
+extern bool BSTScatterTableKernel_ConditionalRemoveAt_BSThread(RouterTableStorage *, BSTScatterTableEntry *, unsigned, const BSThread *const &,
                           AlwaysMatchExtractValueFunctor &);
 // `anonymous namespace'::UpdateDebugColor and bhkVisualDebugger::AddThread
 extern void bhkVisualDebugger_RemoveThread();
@@ -385,7 +385,7 @@ struct RouterMap {
   static void remove(const BSThread *const &key, RemovedValue &removed) {
     const unsigned keyHash = BSThreadHash::compute(key);
     AlwaysMatchExtractValueFunctor extract;
-    extract.out = &removed;
+    extract.pValueStore = &removed;
     BSTScatterTableKernel_ConditionalRemoveAt_BSThread(&HavokThreadMemorySink_HavokThreadMemoryMap_at_8, HavokThreadMemorySink_HavokThreadMemoryMap_at_8.table, keyHash, key, extract);
   }
 };
@@ -398,7 +398,7 @@ struct ScopedContext {
 namespace BSThreadEvent {
 struct ThreadEvent {
   const BSThread *pThread;
-  unsigned eType; // 0: a thread started, 1: a thread ended
+  unsigned eInstance; // 0: a thread started, 1: a thread ended
 };
 } // namespace BSThreadEvent
 enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
@@ -413,42 +413,42 @@ BSEventNotifyControl
 HavokThreadMemorySink::ProcessEvent(const BSThreadEvent::ThreadEvent &aEvent,
                                     BSTEventSource<BSThreadEvent::ThreadEvent> *) {
   ScopedContext scope(50);
-  switch (aEvent.eType) {
+  switch (aEvent.eInstance) {
   case 1: {
     bhkVisualDebugger_RemoveThread();
     RemovedValue removed;
     acquire(HavokThreadMemorySink_MapLock);
     RouterMap::remove(aEvent.pThread, removed);
     release(HavokThreadMemorySink_MapLock);
-    bhkThreadMemoryRouter *released = removed.router;
+    bhkThreadMemoryRouter *released = removed.First;
     if (released && _InterlockedDecrement(reinterpret_cast<long *>(&released->uiRefCount)) == 0)
       released->destroy();
     break;
   }
   case 0: {
     _mm_setcsr(_mm_getcsr() | 0x8000);
-    RouterEntry entry;
+    BSTTuple entry;
     acquire(HavokThreadMemorySink_MapLock);
     unsigned hash = BSThreadHash::compute(aEvent.pThread);
-    Bucket *found = 0;
+    BSTScatterTableEntry *found = 0;
     if (HavokThreadMemorySink_HavokThreadMemoryMap_at_8.table) {
-      Bucket *b = HavokThreadMemorySink_HavokThreadMemoryMap_at_8.table + (hash & (HavokThreadMemorySink_HavokThreadMemoryMap_at_8.maskCapacity - 1));
-      if (b && b->next)
+      BSTScatterTableEntry *b = HavokThreadMemorySink_HavokThreadMemoryMap_at_8.table + (hash & (HavokThreadMemorySink_HavokThreadMemoryMap_at_8.maskCapacity - 1));
+      if (b && b->pNext)
         do {
-          if (b->key == aEvent.pThread) {
+          if (b->Key == aEvent.pThread) {
             found = b;
             break;
           }
-          b = b->next;
+          b = b->pNext;
         } while (b && b != HavokThreadMemorySink_HavokThreadMemoryMap_at_8.sentinel);
     }
     const bool hasValue = found != 0;
     if (hasValue)
-      entry = found->value;
+      entry = found->Value;
     if (!hasValue) {
       bhkThreadMemoryRouter *router =
           new bhkThreadMemoryRouter(HavokStackThreadNameSC, 0x5000, true, hkMemorySystem::kAll);
-      entry.router.adopt(router);
+      entry.First.adopt(router);
       const unsigned keyHash = BSThreadHash::compute(aEvent.pThread);
       PreviousValue previousValue;
       while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSThread_BSTTuple_BSHavok(&HavokThreadMemorySink_HavokThreadMemoryMap_at_8, HavokThreadMemorySink_HavokThreadMemoryMap_at_8.table, keyHash, aEvent.pThread, entry,
@@ -456,15 +456,15 @@ HavokThreadMemorySink::ProcessEvent(const BSThreadEvent::ThreadEvent &aEvent,
         BSTScatterTableBase_Rehash_BSThread(&HavokThreadMemorySink_HavokThreadMemoryMap_at_8);
     }
     release(HavokThreadMemorySink_MapLock);
-    bhkThreadMemoryRouter *router = entry.router.p;
+    bhkThreadMemoryRouter *router = entry.First.pPtr;
     router->Init();
-    if (entry.worker)
+    if (entry.Second)
       TlsSetValue(hkThreadNumber,
-                  reinterpret_cast<void *>(static_cast<__int64>(static_cast<int>(entry.worker))));
+                  reinterpret_cast<void *>(static_cast<__int64>(static_cast<int>(entry.Second))));
     bhkVisualDebugger::AddThread();
     // The decrement uses the pointer saved before Init. Destruction reads the entry again.
     if (router && _InterlockedDecrement(reinterpret_cast<long *>(&router->uiRefCount)) == 0)
-      entry.router.p->destroy();
+      entry.First.pPtr->destroy();
     break;
   }
   }

@@ -169,7 +169,7 @@ public:
 	void BSProceduralLightningController_CopyMembers(BSProceduralLightningController* a_dest, NiCloningProcess& a_cloning);
 
 	uint8_t   unk008[0x120];
-	NiObject* interpolators[9];  // 128
+	NiObject* InterpolatorA[9];  // 128
 	uint32_t  unk170;            // 170
 	uint16_t  GenParams_usNumBranchesVar;            // 174
 	uint16_t  pad176;            // 176
@@ -186,8 +186,8 @@ void BSProceduralLightningController::BSProceduralLightningController_CopyMember
 {
 	NiTimeController::CopyMembers(apDest, arCloning);
 	for (uint16_t i = 0; i < 9; ++i) {
-		if (interpolators[i])
-			apDest->SetInterpolator(static_cast<NiInterpolator*>(static_cast<void*>(interpolators[i]->CreateSharedClone(arCloning))), i);
+		if (InterpolatorA[i])
+			apDest->SetInterpolator(static_cast<NiInterpolator*>(static_cast<void*>(InterpolatorA[i]->CreateSharedClone(arCloning))), i);
 	}
 	apDest->unk170 = unk170;
 	apDest->GenParams_usNumBranchesVar = GenParams_usNumBranchesVar;
@@ -404,8 +404,8 @@ public:
     bool BSProceduralLightningController_RegisterStreamables(NiStream& stream);
 
     unsigned char unknown010[0x110];
-    NiObject* object120;
-    NiInterpolator* interpolators[9];
+    NiObject* spShaderProperty;
+    NiInterpolator* InterpolatorA[9];
 };
 
 bool BSProceduralLightningController::BSProceduralLightningController_RegisterStreamables(NiStream& arStream)
@@ -415,11 +415,11 @@ bool BSProceduralLightningController::BSProceduralLightningController_RegisterSt
     {
         for (uint32_t i = 0; i < 9; ++i)
         {
-            if (interpolators[i])
-                interpolators[i]->RegisterStreamables(arStream);
+            if (InterpolatorA[i])
+                InterpolatorA[i]->RegisterStreamables(arStream);
         }
-        if (object120)
-            object120->RegisterStreamables(arStream);
+        if (spShaderProperty)
+            spShaderProperty->RegisterStreamables(arStream);
     }
     return breturn;
 }
@@ -809,12 +809,12 @@ public:
     NiInterpolator* BSProceduralLightningController_GetInterpolator(uint16_t index) const;
 
     unsigned char unknown010[0x118];
-    NiInterpolator* interpolators[9];   // 128
+    NiInterpolator* InterpolatorA[9];   // 128
 };
 
 NiInterpolator* BSProceduralLightningController::BSProceduralLightningController_GetInterpolator(uint16_t usIndex) const
 {
-    return interpolators[usIndex];
+    return InterpolatorA[usIndex];
 }
 }   // namespace ns_BSProceduralLightningController_GetInterpolator
 
@@ -1151,7 +1151,7 @@ public:
     BSFixedString(const char* apString) throw();
     ~BSFixedString() throw();
 
-    const char* pString;
+    const char* pData;
 };
 
 // src: PC_PDB_2019 (BSTaskJobber, reduced)
@@ -1300,9 +1300,9 @@ public:
     NiInterpolator* interp1;
     NiInterpolator* interp2;
     uint8_t pad150[0x20];
-    uint16_t gen0;
-    uint16_t gen1;
-    uint16_t gen2;
+    uint16_t GenParams_usSubdivisions;
+    uint16_t GenParams_usNumBranches;
+    uint16_t GenParams_usNumBranchesVar;
 };
 
 // src: PC_PDB_2019 0x141cf62e0
@@ -1310,11 +1310,11 @@ void BSProceduralLightningController::UpdateGenerationParams(float afScaledTime)
 {
     float finterpolatorVal = 0.0f;
     if (interp0 && interp0->GetValue(afScaledTime, 0, finterpolatorVal))
-        gen0 = (uint16_t)(int64_t)finterpolatorVal;
+        GenParams_usSubdivisions = (uint16_t)(int64_t)finterpolatorVal;
     if (interp1 && interp1->GetValue(afScaledTime, 0, finterpolatorVal))
-        gen1 = (uint16_t)(int64_t)finterpolatorVal;
+        GenParams_usNumBranches = (uint16_t)(int64_t)finterpolatorVal;
     if (interp2 && interp2->GetValue(afScaledTime, 0, finterpolatorVal))
-        gen2 = (uint16_t)(int64_t)finterpolatorVal;
+        GenParams_usNumBranchesVar = (uint16_t)(int64_t)finterpolatorVal;
 }
 }   // namespace ns_BSProceduralLightningController_UpdateGenerationParams
 
@@ -1429,12 +1429,12 @@ struct NiObject
     virtual void* IsGeometry();
 };
 
-struct Group
+struct NiNode
 {
     char pad[0x128];
-    NiObject** items;
+    NiObject** m_kChildren_m_pBase;
     char pad2[2];
-    uint16_t count;
+    uint16_t m_kChildren_m_usSize;
 };
 
 struct NiObjectNET
@@ -1443,25 +1443,25 @@ struct NiObjectNET
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual Group* IsNode();
+    virtual NiNode* IsNode();
 };
 
 struct BSProceduralLightningController
 {
     char pad[0x38];
-    NiObjectNET* provider;
+    NiObjectNET* m_pkTarget;
 
     void* BSProceduralLightningController_GetPropertyHolder();
 };
 
 void* BSProceduralLightningController::BSProceduralLightningController_GetPropertyHolder()
 {
-    if (provider)
+    if (m_pkTarget)
     {
-        Group* ptargetNode = provider->IsNode();
-        if (ptargetNode && ptargetNode->count > 0)
+        NiNode* ptargetNode = m_pkTarget->IsNode();
+        if (ptargetNode && ptargetNode->m_kChildren_m_usSize > 0)
         {
-            NiObject* ppropObj = *ptargetNode->items;
+            NiObject* ppropObj = *ptargetNode->m_kChildren_m_pBase;
             if (ppropObj)
                 return ppropObj->IsGeometry();
         }
@@ -1480,11 +1480,11 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for the created object; its constructor is BSProceduralLightningTasklet_ctor.
-class Created_BSProceduralLightningTasklet_ctor
+class BSProceduralLightningTasklet
 {
 public:
-    Created_BSProceduralLightningTasklet_ctor(void* first, void* second) throw();
-    virtual ~Created_BSProceduralLightningTasklet_ctor();
+    BSProceduralLightningTasklet(void* first, void* second) throw();
+    virtual ~BSProceduralLightningTasklet();
 
     static void* operator new(size_t size)
     {
@@ -1494,15 +1494,15 @@ public:
     }
     static void operator delete(void* memory);
 
-    void IncRef() { _InterlockedIncrement(&refCount); }
-    void DecRef() { if (_InterlockedDecrement(&refCount) == 0) delete this; }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    void DecRef() { if (_InterlockedDecrement(&uiRefCount) == 0) delete this; }
 
     char pad08[0xbc - 0x8];
-    volatile long refCount;    // 0xBC
+    volatile long uiRefCount;    // 0xBC
     char padC0[0xd0 - 0xc0];
 };
 
-void BSTaskJobber_AttachTask(void* queue, Created_BSProceduralLightningTasklet_ctor* object);
+void BSTaskJobber_AttachTask(void* queue, BSProceduralLightningTasklet* object);
 
 template <class T>
 struct Ptr
@@ -1529,16 +1529,16 @@ struct BSProceduralLightningController
     char first[0x8];                     // 0x170
     char second[0x8];                    // 0x178
     char pad180[0x198 - 0x180];
-    Ptr<Created_BSProceduralLightningTasklet_ctor> created;      // 0x198
+    Ptr<BSProceduralLightningTasklet> pTasklet;      // 0x198
     void AddTasklet();
 };
 
 void BSProceduralLightningController::AddTasklet()
 {
-    if (!created)
+    if (!pTasklet)
     {
-        Created_BSProceduralLightningTasklet_ctor* ptaskletData = new Created_BSProceduralLightningTasklet_ctor(first, second);
-        created = ptaskletData;
+        BSProceduralLightningTasklet* ptaskletData = new BSProceduralLightningTasklet(first, second);
+        pTasklet = ptaskletData;
         ptaskletData->IncRef();
         BSTaskJobber_AttachTask(BSTSingletonSDMBase_pinstanceS_Jobber, ptaskletData);
     }
@@ -1547,28 +1547,28 @@ void BSProceduralLightningController::AddTasklet()
 
 // @f4 0x141cf65f0  bsmain/BSProceduralLightningController.cpp:474
 namespace ns_BSProceduralLightningController_SetTasklet {
-class BSTasklet
+class BSProceduralLightningTasklet
 {
 public:
-    virtual ~BSTasklet();
+    virtual ~BSProceduralLightningTasklet();
     char pad8[0xbc - 8];
-    volatile long iRefCount;
+    volatile long uiRefCount;
 
-    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
-    void DecRefCount() { if (_InterlockedDecrement(&iRefCount) == 0) delete this; }
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void DecRefCount() { if (_InterlockedDecrement(&uiRefCount) == 0) delete this; }
 };
 
 class BSProceduralLightningController
 {
 public:
-    void SetTasklet(BSTasklet* apTasklet);
+    void SetTasklet(BSProceduralLightningTasklet* apTasklet);
 
     char pad0[0x198];
-    BSTasklet* spTasklet;
+    BSProceduralLightningTasklet* spTasklet;
 };
 
 // src: PC_PDB_2019 0x141cf65f0
-void BSProceduralLightningController::SetTasklet(BSTasklet* apTasklet)
+void BSProceduralLightningController::SetTasklet(BSProceduralLightningTasklet* apTasklet)
 {
     if (apTasklet != spTasklet)
     {
@@ -1697,18 +1697,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists141CF67C0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSProceduralGeomEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists141CF67C0();
+    BSTEventSource_BSProceduralGeomEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists141CF67C0::LockedLists141CF67C0() : flag(false)
+BSTEventSource_BSProceduralGeomEvent::BSTEventSource_BSProceduralGeomEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSProceduralGeomEvent_ctor
@@ -1786,20 +1786,20 @@ public:
     Instance();
 
     uint32_t seed;
-    void* start;
-    void* end;
-    void* geometry;
-    void* shader;
-    void* effect;
-    NiPoint3 offset;
+    void* Resources_Verts;
+    void* Resources_TexCoords;
+    void* Resources_pTriIndices;
+    void* Resources_VertColors;
+    void* Resources_Normals;
+    NiPoint3 Resources_Bound_m_kCenter;
     uint32_t age;
-    bool alive;
+    bool Resources_bFreeResources;
     uint64_t unknown48;
-    BSTArray segments;
+    BSTArray Branches;
 };
 
 // src: modding community (Buffout 4 PDB)
-Instance::Instance() : seed(0), start(0), end(0), geometry(0), shader(0), effect(0), offset(NiPoint3_ZERO), age(0), alive(true)
+Instance::Instance() : seed(0), Resources_Verts(0), Resources_TexCoords(0), Resources_pTriIndices(0), Resources_VertColors(0), Resources_Normals(0), Resources_Bound_m_kCenter(NiPoint3_ZERO), age(0), Resources_bFreeResources(true)
 {
 }
 }
@@ -1893,20 +1893,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSProceduralGeomEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSProceduralGeomEvent_dtor(Object* object) {
+void BSTEventSource_BSProceduralGeomEvent_dtor(BSTEventSource_BSProceduralGeomEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1916,7 +1916,7 @@ void BSTEventSource_BSProceduralGeomEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1926,7 +1926,7 @@ void BSTEventSource_BSProceduralGeomEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -2006,21 +2006,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_BSDynamicTriShape {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2(RefCell42a* self, NiRefObject* apObject)
+NiPointer_BSDynamicTriShape* NiPointer_BSDynamicTriShape_operator_assign_BSProceduralLightningController_2(NiPointer_BSDynamicTriShape* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -2211,14 +2211,14 @@ void BSProceduralLightningTasklet::GetShape(BSDynamicTriShape** aspShape)
 namespace ns_BSProceduralLightningTasklet_IncRef {
 struct BSProceduralLightningTasklet {
     char unk00[0xbc];
-    volatile long refCount;  // bc
+    volatile long uiRefCount;  // bc
     long IncRef();
 };
 
 // src: reasoned; atomically increments the +0xbc count and returns the new value. Name unknown.
 long BSProceduralLightningTasklet::IncRef()
 {
-    return _InterlockedIncrement(&refCount);
+    return _InterlockedIncrement(&uiRefCount);
 }
 }   // namespace ns_BSProceduralLightningTasklet_IncRef
 
@@ -2463,59 +2463,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSProceduralGeomEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSProceduralGeomEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSProceduralGeomEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSProceduralGeomEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSProceduralGeomEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSProceduralGeomEvent::BSTEventSource_BSProceduralGeomEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSProceduralGeomEvent_Notify
 

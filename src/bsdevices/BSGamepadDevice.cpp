@@ -8,21 +8,21 @@
 
 // @f4 0x141b2e1e0  bsdevices/BSGamepadDevice.cpp:261
 namespace ns_ThumbstickDirectionHandler_ResetRepeat {
-struct Record
+struct ThumbstickDirectionHandler
 {
-    unsigned int current;
-    unsigned int initial;
+    unsigned int fRepeatTimer;
+    unsigned int fLongRepeatRate;
     unsigned __int64 field08;
-    unsigned int first;
-    unsigned int second;
+    unsigned int uiNumRepeats;
+    unsigned int fHeldTime;
 };
 
 // src: reasoned - restores the initial value and clears the final pair of fields.
-void ResetRecordValues(Record* record)
+void ResetRecordValues(ThumbstickDirectionHandler* record)
 {
-    record->current = record->initial;
-    record->first = 0;
-    record->second = 0;
+    record->fRepeatTimer = record->fLongRepeatRate;
+    record->uiNumRepeats = 0;
+    record->fHeldTime = 0;
 }
 }   // namespace ns_ThumbstickDirectionHandler_ResetRepeat
 
@@ -61,9 +61,9 @@ extern volatile float fThumbstickRepeatShort_uValue_str;
 extern volatile float fThumbstickRepeatLong_uValue_str;
 struct BSGamepadDevice {
     uint8_t pad0[0x70];
-    float f70, f74, f78;
+    float f70, LTDirectionHandler_fLongRepeatRate, LTDirectionHandler_fShortRepeatRate;
     uint8_t pad7c[0x10];
-    float f8c, f90, f94;
+    float f8c, RTDirectionHandler_fLongRepeatRate, RTDirectionHandler_fShortRepeatRate;
     void RestoreDirectionRepeatRates(bool b);
 };
 
@@ -173,14 +173,14 @@ struct Slot {
     void* field_10;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* field_18;
-    Slot* data;
+    Slot* pTable;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -190,11 +190,11 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSFixedStringCS_uint(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSFixedStringCS_uint(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
 {
-    Slot* slot = container->data;
+    Slot* slot = container->pTable;
     if (slot) {
-        uint32_t uisize = container->count;
+        uint32_t uisize = container->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
@@ -207,18 +207,18 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_uint(Container* container, vo
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            void* memory = container->data;
+            void* memory = container->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->count = 0;
-            container->data = 0;
+            container->uiSize = 0;
+            container->pTable = 0;
         }
     } else {
-        container->count = 0;
+        container->uiSize = 0;
     }
-    container->field_08 = container->count;
-    container->field_0c = container->count;
+    container->uiFree = container->uiSize;
+    container->uiLastFree = container->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_uint
 
@@ -677,23 +677,23 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSInputDevice {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_BSInputDevice(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSInputDevice
 
 // @f4 0x141b2efa0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QValue
 
@@ -701,23 +701,23 @@ void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QValue(UnkObj
 namespace ns_BSTScatterTableEntry_QValue_BSInputDevice {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSInputDevice(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSInputDevice
 
 // @f4 0x141b2efc0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_uint {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableEntry_QValue_BSFixedStringCS_uint(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_uint
 

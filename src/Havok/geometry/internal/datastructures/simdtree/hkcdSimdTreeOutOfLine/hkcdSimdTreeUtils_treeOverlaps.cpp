@@ -313,21 +313,21 @@ namespace hkcdSimdTreeUtils {
     }
 
     struct BufferedQuery {
-        hkUint32 m_buffers[2][256];
+        hkUint32 m_lanes[2][256];
         hkcdSimdTree::PairCollector* m_collector;
         int m_size;
         __forceinline BufferedQuery(hkcdSimdTree::PairCollector* collector) : m_collector(collector), m_size(0) {
-            m_buffers[0][255] = 0xcf213844u;
-            m_buffers[1][255] = 0xcf213844u;
+            m_lanes[0][255] = 0xcf213844u;
+            m_lanes[1][255] = 0xcf213844u;
         }
         __forceinline ~BufferedQuery() {
-            if (m_buffers[0][255] != 0xcf213844u) { HK_SIMDTREE_ERROR(0xca3f6c0f, "Stack overflow", 0x53); }
-            if (m_buffers[1][255] != 0xcf213844u) { HK_SIMDTREE_ERROR(0xca3f6c0f, "Stack overflow", 0x54); }
+            if (m_lanes[0][255] != 0xcf213844u) { HK_SIMDTREE_ERROR(0xca3f6c0f, "Stack overflow", 0x53); }
+            if (m_lanes[1][255] != 0xcf213844u) { HK_SIMDTREE_ERROR(0xca3f6c0f, "Stack overflow", 0x54); }
             flush();
         }
         __forceinline void flush() {
             if (m_size > 0) {
-                m_collector->addPairs(m_buffers[0], m_buffers[1], m_size);
+                m_collector->addPairs(m_lanes[0], m_lanes[1], m_size);
                 m_size = 0;
             }
         }
@@ -337,14 +337,14 @@ namespace hkcdSimdTreeUtils {
             }
         }
         __forceinline void processSimdTreeLeaves(const hkIntVector& idsA, const hkIntVector& idsB, int count) {
-            idsA.store<4, HK_IO_NATIVE_ALIGNED>(&m_buffers[0][m_size]);
-            idsB.store<4, HK_IO_NATIVE_ALIGNED>(&m_buffers[1][m_size]);
+            idsA.store<4, HK_IO_NATIVE_ALIGNED>(&m_lanes[0][m_size]);
+            idsB.store<4, HK_IO_NATIVE_ALIGNED>(&m_lanes[1][m_size]);
             m_size += count;
         }
         __forceinline void processSimdTreeLeaves(hkUint32 idA, const hkIntVector& idsB, int count) {
             hkIntVector idsA; idsA.setAll((int)idA);
-            idsA.store<4, HK_IO_NATIVE_ALIGNED>(&m_buffers[0][m_size]);
-            idsB.store<4, HK_IO_NATIVE_ALIGNED>(&m_buffers[1][m_size]);
+            idsA.store<4, HK_IO_NATIVE_ALIGNED>(&m_lanes[0][m_size]);
+            idsB.store<4, HK_IO_NATIVE_ALIGNED>(&m_lanes[1][m_size]);
             m_size += count;
         }
     };

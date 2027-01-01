@@ -17,7 +17,7 @@ struct Allocator
 	Allocator() {}
 	~Allocator() {}
 };
-struct Lambda { void* a; void* b; void* c; };
+struct Lambda { void* aTarget; void* aVM; void* abIngested; };
 struct FuncImpl
 {
 	void** vptr;

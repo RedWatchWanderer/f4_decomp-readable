@@ -407,7 +407,7 @@ private:
         }
 
         char m_dynamicState[0x38];
-        hkQueue<JobQueueEntry> m_jobQueues[20];
+        hkQueue<JobQueueEntry> m_jobQueue[20];
         char m_dynamicStateTail[8];
     };
 
@@ -423,19 +423,19 @@ private:
     DynamicData* m_data;
     char m_queueState[0x48];
     hkJobQueueHwSetup m_hwSetup;
-    bool m_ownsSemaphores;
-    hkSemaphore* m_semaphores[5];
+    bool m_queryRulesAreUpdated;
+    hkSemaphore* m_queueSemaphores[5];
     char m_queueStateAfterSemaphores[0x268];
-    JobTypeArray m_jobTypes;
+    JobTypeArray m_customJobSetup;
 };
 
 // src: PC_PDB_2019 0x1418ef120
 hkJobQueue::~hkJobQueue()
 {
     delete m_data;
-    if (m_ownsSemaphores) {
+    if (m_queryRulesAreUpdated) {
         for (int i = 0; i < 5; ++i)
-            delete m_semaphores[i];
+            delete m_queueSemaphores[i];
     }
 }
 }   // namespace ns_hkJobQueue_dtor

@@ -45,7 +45,7 @@ public:
 };
 class hclWorld : public hkReferencedObject {
 public:
-    struct Options { bool enableOnTheFlyNotifications; Options(); };
+    struct Options { bool m_onTheFlyNotifications; Options(); };
     hclWorld(const Options &options);
     char worldData[0xa0 - sizeof(hkReferencedObject)];
 };
@@ -99,7 +99,7 @@ bhkWorld::bhkWorld(const hknpWorldCinfo &arhknpWInfo)
     ++bhkWorld_iCount;
     MemoryContext context;
     hclWorld::Options options;
-    options.enableOnTheFlyNotifications = true;
+    options.m_onTheFlyNotifications = true;
     spClothWorld.setAndDontIncrementRefCount(new hclBSWorld(options));
     pClothStepBuffer = 0;
     iClothStepBufferSize = 0;

@@ -75,7 +75,7 @@ class BSFixedString {
 public:
     // src: PC_PDB_2019 (bound name)
     BSFixedString& operator=(const BSFixedString& other);
-    const char* data;
+    const char* pData;
 };
 
 // The names of the game's menus.  src: PC_PDB_2019 (namespace name)
@@ -454,20 +454,20 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 
 template <class T> struct NiPointer {
-    T *p;
-    NiPointer() : p(0) {}
-    NiPointer(T *o) : p(o) { if (p) p->IncRefCount(); }
-    NiPointer(const unsigned *ahHandle) : p(0) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ahHandle, *this); }
-    ~NiPointer() { if (p) p->DecRefCount(); }
+    T *m_pObject;
+    NiPointer() : m_pObject(0) {}
+    NiPointer(T *o) : m_pObject(o) { if (m_pObject) m_pObject->IncRefCount(); }
+    NiPointer(const unsigned *ahHandle) : m_pObject(0) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ahHandle, *this); }
+    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
     void Reset() {
-        T *old = p;
-        if (old) { p = 0; old->DecRefCount(); }
+        T *old = m_pObject;
+        if (old) { m_pObject = 0; old->DecRefCount(); }
     }
     NiPointer &operator=(const NiPointer &o) {
-        T *old = p;
-        if (old != o.p) {
-            if (o.p) o.p->IncRefCount();
-            p = o.p;
+        T *old = m_pObject;
+        if (old != o.m_pObject) {
+            if (o.m_pObject) o.m_pObject->IncRefCount();
+            m_pObject = o.m_pObject;
             if (old) old->DecRefCount();
         }
         return *this;
@@ -476,11 +476,11 @@ template <class T> struct NiPointer {
 
 struct NiPoint4 { float x, y, z, w; };
 struct NiMatrix3 {
-    NiPoint4 row[3];
+    NiPoint4 m_pEntry[3];
     NiMatrix3 &operator=(const NiMatrix3 &o) {
         for (int i = 0; i < 3; i++) {
-            float w = o.row[i].w, z = o.row[i].z, y = o.row[i].y, x = o.row[i].x;
-            row[i].x = x; row[i].y = y; row[i].z = z; row[i].w = w;
+            float w = o.m_pEntry[i].w, z = o.m_pEntry[i].z, y = o.m_pEntry[i].y, x = o.m_pEntry[i].x;
+            m_pEntry[i].x = x; m_pEntry[i].y = y; m_pEntry[i].z = z; m_pEntry[i].w = w;
         }
         return *this;
     }
@@ -563,7 +563,7 @@ void BookMenu::OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol
         if (!apBookREFR) {
             unsigned handle;
             NiPointer<TESObjectREFR> sporiginalRef(ExtraDataList_GetOriginalReferenceHandle(apExtraDataList, &handle));
-            apBookREFR = sporiginalRef.p;
+            apBookREFR = sporiginalRef.m_pObject;
         }
     }
     if (apBookREFR || usuniqueID) {
@@ -1331,10 +1331,10 @@ struct NiPoint4 {
   }
 };
 struct NiMatrix3 {
-    NiPoint4 row[3];
+    NiPoint4 m_pEntry[3];
     NiMatrix3 &operator=(const NiMatrix3 &o) {
         for (int i = 0; i < 3; i++) {
-            row[i] = o.row[i];
+            m_pEntry[i] = o.m_pEntry[i];
         }
         return *this;
     }
@@ -1357,28 +1357,28 @@ public:
 class NiAVObject : public NiObject {
 public:
     char objectNet[0x30-sizeof(NiObject)];
-    NiMatrix3 rotation;
-    NiPoint3 translation;
-    float scale;
+    NiMatrix3 m_kLocal_m_Rotate;
+    NiPoint3 m_kLocal_m_Translate;
+    float m_kLocal_m_fScale;
 };
 template <class T> struct NiPointer {
-    T *p;
-    NiPointer() : p(0) {}
-    ~NiPointer() { if (p) p->Release(); }
+    T *m_pObject;
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { if (m_pObject) m_pObject->Release(); }
     void Set(T *next) {
-        T *old = p;
+        T *old = m_pObject;
         if (old != next) {
             if (next) _InterlockedIncrement(&next->refCount);
-            p = next;
+            m_pObject = next;
             if (old) old->Release();
         }
     }
 };
-struct ModelArgs {
-    ModelArgs() throw()
-        : iLODFadeMult(0), uiLoadLevel(0), bPrepareAfterLoad(true), bFaceGenModel(false), bUseErrorMarker(true),
+struct BSModelDB_DBTraits_ArgsType {
+    BSModelDB_DBTraits_ArgsType() throw()
+        : eLODFadeMult(0), uiLoadLevel(0), bPrepareAfterLoad(true), bFaceGenModel(false), bUseErrorMarker(true),
           bPerformProcess(true), bCreateFadeNode(true), bLoadTextures(true) {}
-    int iLODFadeMult;
+    int eLODFadeMult;
     unsigned uiLoadLevel;
     unsigned char bPrepareAfterLoad : 1;
     unsigned char bFaceGenModel : 1;
@@ -1401,13 +1401,13 @@ struct TextureManager { char state[0x1b0]; unsigned loads; };
 extern TextureManager *ImageSpaceManager_pInstance;
 class NiUpdateData {
 public:
-    float time;
-    NiCamera* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+    float fTime;
+    NiCamera* pCamera;
+    unsigned Flags, RenderObjects, FadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 class SimpleAnimationGraphManagerHolder { char graphState[0x18]; };
-struct Rect { float left,top,right,bottom; };
+struct Rect { float m_left,m_right,m_top,m_bottom; };
 extern float fFPBookViewportX1,fFPBookViewportX2,fFPBookViewportY1,fFPBookViewportY2;
 extern float fBookMenuLightPosX_uValue_str,fBookMenuLightPosY_uValue_str,fBookMenuLightPosZ_uValue_str,fBookMenuLightDiffuseX_uValue_str,fBookMenuLightDiffuseY_uValue_str,fBookMenuLightDiffuseZ_uValue_str,fBookMenuLightSpecularX_uValue_str,fBookMenuLightDimmerVal_uValue_str;
 extern void NiTexture_SetAllowDegrade(bool aAllowDegrade);
@@ -1428,26 +1428,26 @@ extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *self, void * pdata,
 extern void Interface3D_Renderer_MainScreen_AddPointLight(void *self, NiPoint3 aTranslation, NiColor aDiffuse, float aRadius, float afDimmerVal);
 extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void *self, void * val, void * pobj);
 struct Value {
-    void *iface;
-    unsigned type;
+    void *pObjectInterface;
+    unsigned Type;
     union { double number; void *object; };
     void *DataAux;
-    Value(double n) : iface(0),type(5),number(n) {}
-    bool Invoke(const char *method, Value *values, unsigned count) const { return Scaleform_GFx_Value_ObjectInterface_Invoke(iface,object,0,method,values,count,(type & 0x8f)==10); }
-    bool IsManaged(unsigned bit) const { return ((type >> bit) & 1) != 0; }
+    Value(double n) : pObjectInterface(0),Type(5),number(n) {}
+    bool Invoke(const char *method, Value *values, unsigned count) const { return Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface,object,0,method,values,count,(Type & 0x8f)==10); }
+    bool IsManaged(unsigned bit) const { return ((Type >> bit) & 1) != 0; }
     ~Value() {
-        if (IsManaged(6)) { Scaleform_GFx_Value_ObjectInterface_ObjectRelease(iface,this,object); iface=0; }
-        type=0;
+        if (IsManaged(6)) { Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface,this,object); pObjectInterface=0; }
+        Type=0;
     }
 };
-struct Renderer { char settings[0x70]; unsigned enabledTargets; };
+struct Renderer { char settings[0x70]; unsigned eMenuBlend; };
 struct MenuTable { void *slots[18]; void (*SetRenderArea)(void *,Rect &); };
 class BookMenu {
     MenuTable *vt;
     char baseMenu[0x18];
-    Value menuObj;
-    void *movie;
-    BSFixedString name;
+    Value MenuObj;
+    void *pUIMovie;
+    BSFixedString CustomRendererName;
     char gameMenu[0xe0-0x50];
     SimpleAnimationGraphManagerHolder graphHolder;
     char textureState[0x118-0xf8];
@@ -1460,34 +1460,34 @@ protected:
 // src: PC_PDB_2019 0x141259250
 void BookMenu::LoadBook() {
     NiTexture_SetAllowDegrade(false);
-    ModelArgs dbArgs;
+    BSModelDB_DBTraits_ArgsType dbArgs;
     NiPointer<NiAVObject> spdbBook;
     InventoryArt *art = BookMenu_pBookObject ? BookMenu_pBookObject->art : 0;
     if (art)
         BSModelDB_Demand(art->model->GetPath(&art->model), &spdbBook, &dbArgs);
     else
         BSModelDB_Demand("Note01/Note01.nif", &spdbBook, &dbArgs);
-    spBookModel.Set(static_cast<NiAVObject *>(NiObject_Clone(spdbBook.p)));
-    if (spBookModel.p && BookMenu_pBookObject) {
-        SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(&graphHolder,*spBookModel.p,IO_TASK_PRIORITY_CRITICAL);
+    spBookModel.Set(static_cast<NiAVObject *>(NiObject_Clone(spdbBook.m_pObject)));
+    if (spBookModel.m_pObject && BookMenu_pBookObject) {
+        SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(&graphHolder,*spBookModel.m_pObject,IO_TASK_PRIORITY_CRITICAL);
         InventoryArt *currentArt = BookMenu_pBookObject->art;
-        if (currentArt) BGSModelMaterialSwap_Apply(spBookModel.p,currentArt->swap,FLT_MAX,FLT_MAX,0);
+        if (currentArt) BGSModelMaterialSwap_Apply(spBookModel.m_pObject,currentArt->swap,FLT_MAX,FLT_MAX,0);
     }
-    spBookModel.p->translation = BookMenu_BookLoc;
-    spBookModel.p->scale = BookMenu_fScale < 0.0f ? -BookMenu_fScale : BookMenu_fScale;
-    spBookModel.p->rotation = BookMenu_BookRot;
+    spBookModel.m_pObject->m_kLocal_m_Translate = BookMenu_BookLoc;
+    spBookModel.m_pObject->m_kLocal_m_fScale = BookMenu_fScale < 0.0f ? -BookMenu_fScale : BookMenu_fScale;
+    spBookModel.m_pObject->m_kLocal_m_Rotate = BookMenu_BookRot;
     NiUpdateData update;
-    NiAVObject_Update(spBookModel.p, update);
-    UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME(BSTSingletonSDMBase_pinstanceS_UI3DSceneManager,spBookModel.p,ILS_BOOK_MENU);
-    Renderer *prenderer = static_cast<Renderer *>(Interface3D_Renderer_Create(name,UIDP_BOOK,0.0f,false));
-    if (prenderer && spBookModel.p) {
+    NiAVObject_Update(spBookModel.m_pObject, update);
+    UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME(BSTSingletonSDMBase_pinstanceS_UI3DSceneManager,spBookModel.m_pObject,ILS_BOOK_MENU);
+    Renderer *prenderer = static_cast<Renderer *>(Interface3D_Renderer_Create(CustomRendererName,UIDP_BOOK,0.0f,false));
+    if (prenderer && spBookModel.m_pObject) {
         Interface3D_Renderer_Enable(prenderer,false);
         Interface3D_Renderer_MainScreen_SetBackgroundMode(prenderer,Interface3D::BG_LIVE);
-        Interface3D_Renderer_MainScreen_SetScreenAttached3D(prenderer,spBookModel.p);
+        Interface3D_Renderer_MainScreen_SetScreenAttached3D(prenderer,spBookModel.m_pObject);
         Interface3D_Renderer_Offscreen_SetRenderTargetSize(prenderer,Interface3D::OM_FULL_FRAME_TEXT);
         Interface3D_Renderer_Offscreen_SetDisplayMode(prenderer,Interface3D::SM_SCREEN_ATTACHED,"Base Page1",0);
         Interface3D_Renderer_Offscreen_SetPostEffect(prenderer,Interface3D::PE_NONE);
-        prenderer->enabledTargets=1;
+        prenderer->eMenuBlend=1;
         Rect renderArea = {fFPBookViewportX1,fFPBookViewportX2,fFPBookViewportY1,fFPBookViewportY2};
         if (!bSetBookOffsetOverride && BookMenu_pBookObject) {
             uiBookOffsetX=BookMenu_pBookObject->offsetX;
@@ -1496,7 +1496,7 @@ void BookMenu::LoadBook() {
         uiOffsetX=uiBookOffsetX;
         uiOffsetY=uiBookOffsetY;
         Value args[2] = {double(uiOffsetX),double(uiOffsetY)};
-        menuObj.Invoke("SetTextOffset",args,2);
+        MenuObj.Invoke("SetTextOffset",args,2);
         vt->SetRenderArea(this,renderArea);
         NiPoint3 location(fBookMenuLightPosX_uValue_str,fBookMenuLightPosY_uValue_str,fBookMenuLightPosZ_uValue_str);
         NiColor diffuse(fBookMenuLightDiffuseX_uValue_str,fBookMenuLightDiffuseY_uValue_str,fBookMenuLightDiffuseZ_uValue_str);

@@ -127,13 +127,13 @@ struct hkaSkeletonMapper : hkReferencedObject {
 };
 
 // Owned pointer that takes part in the reference count. // src: PDB 1.10.155
-struct hkRefPtr_hkaSkeletonMapper_const {
+struct hkRefPtr_hkaSkeletonMapper {
 	hkaSkeletonMapper* m_pntr;
 };
 
 // Havok growable array of hkRefPtr<hkaSkeletonMapper const>. // src: PDB 1.10.155
-struct hkArrayBase_hkRefPtr_hkaSkeletonMapper_const {
-	hkRefPtr_hkaSkeletonMapper_const* m_data;
+struct hkArrayBase_hkRefPtr_hkaSkeletonMapper {
+	hkRefPtr_hkaSkeletonMapper* m_data;
 	int m_size;
 	int m_capacityAndFlags;
 };
@@ -145,16 +145,16 @@ void __fastcall hkArrayUtil_reserveMore(hkMemoryAllocator* alloc, const void** p
 // Append a reference-counted pointer to the array, growing if necessary and
 // atomically incrementing the reference count. // src: PC_PDB_2019 0x1418b8970
 void __fastcall hkArrayBase_hkRefPtr_hkaSkeletonMapper_pushBack(
-	hkArrayBase_hkRefPtr_hkaSkeletonMapper_const* arArray,
+	hkArrayBase_hkRefPtr_hkaSkeletonMapper* arArray,
 	hkMemoryAllocator* alloc,
-	hkRefPtr_hkaSkeletonMapper_const const* t)
+	hkRefPtr_hkaSkeletonMapper const* t)
 {
 	if (arArray->m_size == (arArray->m_capacityAndFlags & 0x3fffffff))
 	{
 		hkArrayUtil_reserveMore(alloc, (const void**)&arArray->m_data, 8);
 	}
 
-	hkRefPtr_hkaSkeletonMapper_const* dest = &arArray->m_data[arArray->m_size];
+	hkRefPtr_hkaSkeletonMapper* dest = &arArray->m_data[arArray->m_size];
 	if (dest != nullptr)
 	{
 		hkaSkeletonMapper* p = t->m_pntr;

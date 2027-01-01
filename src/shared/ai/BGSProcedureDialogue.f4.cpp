@@ -130,7 +130,7 @@ protected:
     float fEventWaitTimer;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hInitiatingActor;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTargetActor;
-    char m_topic[8];
+    char TopicSelection[8];
     bool bCompleted;
     void ProcessLow(BGSProcessContext& arContext);
 };
@@ -198,7 +198,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    UnkList unk08;
+    UnkList Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

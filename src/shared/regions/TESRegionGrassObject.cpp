@@ -56,8 +56,8 @@ class TESRegionGrassObject
 public:
     virtual ~TESRegionGrassObject();
 
-    Form* grass;
-    Form* model;
+    Form* pObject;
+    Form* pParent;
 
     TESRegionGrassObject() {}
     TESRegionGrassObject* TESRegionGrassObject_ctor(const REGION_GRASS_OBJECT_FILE_DATA* data);
@@ -86,14 +86,14 @@ TESRegionGrassObject* TESRegionGrassObject::TESRegionGrassObject_ctor(const REGI
         grassForm = TESForm_GetFormByNumericID(apObjectData->iFormID);
         modelForm = TESForm_GetFormByNumericID(apObjectData->iParentFormID);
     }
-    grass = 0;
+    pObject = 0;
     if (grassForm && grassForm->formType == 0x27)
-        grass = grassForm;
+        pObject = grassForm;
     else
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->loader->GetCurrentFile(); // only the file lookup of the warning remains
-    model = 0;
-    if (grass && modelForm && modelForm->formType == 0x17)
-        model = modelForm;
+    pParent = 0;
+    if (pObject && modelForm && modelForm->formType == 0x17)
+        pParent = modelForm;
     return this;
 }
 }   // namespace ns_TESRegionGrassObject_ctor
@@ -112,8 +112,8 @@ public:
 
 struct GrassObject {
     void* vtable;
-    void* first;
-    void* second;
+    void* pObject;
+    void* pParent;
 };
 
 extern "C" {
@@ -135,8 +135,8 @@ void* TESRegionGrassObject_Copy(RegionSource* source, void* existing)
         void* second = source->GetParentTexture();
         void* first = source->GetObjectA();
         obj->vtable = TESRegionGrassObject_vftable;
-        obj->second = second;
-        obj->first = first;
+        obj->pParent = second;
+        obj->pObject = first;
         return obj;
     }
     return 0;
@@ -294,11 +294,11 @@ void TESRegionPoint_SetX(TESRegionPoint* value, float afX)
 // The object this setter writes: a float at +0x04.
 struct FloatValueAt04
 {
-    uint32_t unk00; // 00
-    float value;    // 04
+    uint32_t Point_x; // 00
+    float Point_y;    // 04
 };
 
 void TESRegionPoint_SetY(FloatValueAt04* object, float afY)
 {
-    object->value = afY;
+    object->Point_y = afY;
 }

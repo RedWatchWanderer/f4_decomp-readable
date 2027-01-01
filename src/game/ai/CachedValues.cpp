@@ -212,7 +212,7 @@ struct BSTArray {
 
 struct CachedValues {
     float values[5];
-    float lastValue;
+    float fCachedEyeLevel;
     uint64_t pad[3];
     BSTArray<CachedValueData, BSTArrayHeapAllocator> arrays[2];
 
@@ -230,7 +230,7 @@ void CachedValues::Revert()
     pad[2] = 0;
     pad[0] = 0;
     pad[1] = 0;
-    lastValue = -1.0f;
+    fCachedEyeLevel = -1.0f;
     CachedValues* self = this;
     if (self->arrays[0].allocator.data) {
         self->arrays[0].allocator.Deallocate();
@@ -252,17 +252,17 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t required
 
 struct BGSSaveGameBuffer {
     void* unknown00;
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 
     template<class T>
     void Write(T value) {
-        const uint32_t end = size + sizeof(value);
-        if (end > capacity)
+        const uint32_t end = iBufferPosition + sizeof(value);
+        if (end > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, end);
-        *reinterpret_cast<T*>(data + size) = value;
-        size = end;
+        *reinterpret_cast<T*>(Buffer + iBufferPosition) = value;
+        iBufferPosition = end;
     }
 };
 
@@ -278,10 +278,10 @@ void SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int(BGSSaveGameBuffer*,
 
 class CachedValues {
 public:
-    float radius, width, length, forwardLength;
-    float damagePerSecond, eyeLevel;
-    float walkSpeed, runSpeed, jogSpeed, fastWalkSpeed;
-    uint32_t booleanValues, flags;
+    float fCachedRadius, fCachedWidth, fCachedLength, fCachedForwardLength;
+    float fCachedDPS, fCachedEyeLevel;
+    float fCachedWalkSpeed, fCachedRunSpeed, fCachedJogSpeed, fCachedFastWalkSpeed;
+    uint32_t uiBooleanValues, iFlags;
     IndexedValues actorValueCache, permanentActorValueCache;
     void SaveGame(BGSSaveGameBuffer& buffer) const;
 };
@@ -291,18 +291,18 @@ static_assert(sizeof(CachedValues) == 0x60, "actor cache layout");
 // The two callbacks resolve the actor value associated with each cache entry.
 void CachedValues::SaveGame(BGSSaveGameBuffer& apSaveGameBuffer) const
 {
-    apSaveGameBuffer.Write(flags);
-    apSaveGameBuffer.Write(booleanValues);
-    apSaveGameBuffer.Write(radius);
-    apSaveGameBuffer.Write(width);
-    apSaveGameBuffer.Write(length);
-    apSaveGameBuffer.Write(forwardLength);
-    apSaveGameBuffer.Write(damagePerSecond);
-    apSaveGameBuffer.Write(eyeLevel);
-    apSaveGameBuffer.Write(walkSpeed);
-    apSaveGameBuffer.Write(runSpeed);
-    apSaveGameBuffer.Write(jogSpeed);
-    apSaveGameBuffer.Write(fastWalkSpeed);
+    apSaveGameBuffer.Write(iFlags);
+    apSaveGameBuffer.Write(uiBooleanValues);
+    apSaveGameBuffer.Write(fCachedRadius);
+    apSaveGameBuffer.Write(fCachedWidth);
+    apSaveGameBuffer.Write(fCachedLength);
+    apSaveGameBuffer.Write(fCachedForwardLength);
+    apSaveGameBuffer.Write(fCachedDPS);
+    apSaveGameBuffer.Write(fCachedEyeLevel);
+    apSaveGameBuffer.Write(fCachedWalkSpeed);
+    apSaveGameBuffer.Write(fCachedRunSpeed);
+    apSaveGameBuffer.Write(fCachedJogSpeed);
+    apSaveGameBuffer.Write(fCachedFastWalkSpeed);
     SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int(&apSaveGameBuffer, &actorValueCache, ActorValue_FromFullCacheIndex);
     SaveCachedActorValues_ActorValueInfo_cdecl_unsigned_int(&apSaveGameBuffer, &permanentActorValueCache, ActorValue_FromPermanentCacheIndex);
 }
@@ -310,21 +310,21 @@ void CachedValues::SaveGame(BGSSaveGameBuffer& apSaveGameBuffer) const
 
 // @f4 0x140e92220  game/ai/CachedValues.cpp:172
 namespace ns_CachedValues_LoadGame {
-struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(void*,bool);};struct Part{void* p0;void*p8;void*p10;};struct CachedValues{unsigned f0;unsigned f4;unsigned f8;unsigned fc;unsigned f10;unsigned f14;unsigned f18;unsigned f1c;unsigned f20;unsigned f24;unsigned f28;unsigned f2c;Part p30,p48;void CachedValues_LoadGame(BGSLoadFormBuffer*);};
-void CachedValues::CachedValues_LoadGame(BGSLoadFormBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f0,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f4,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f8,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fc,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f10,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f14,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f18,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);apLoadGameBuffer->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p30,true);apLoadGameBuffer->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p48,false);}
+struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(void*,bool);};struct Part{void* pBuffer;void*p8;void*p10;};struct CachedValues{unsigned fCachedRadius;unsigned fCachedWidth;unsigned fCachedLength;unsigned fCachedForwardLength;unsigned fCachedDPS;unsigned fCachedEyeLevel;unsigned fCachedWalkSpeed;unsigned fCachedRunSpeed;unsigned fCachedJogSpeed;unsigned fCachedFastWalkSpeed;unsigned uiBooleanValues;unsigned iFlags;Part p30,p48;void CachedValues_LoadGame(BGSLoadFormBuffer*);};
+void CachedValues::CachedValues_LoadGame(BGSLoadFormBuffer*apLoadGameBuffer){apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&iFlags,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&uiBooleanValues,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedRadius,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedWidth,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedLength,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedForwardLength,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedDPS,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedEyeLevel,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedWalkSpeed,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedRunSpeed,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedJogSpeed,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fCachedFastWalkSpeed,4,4);apLoadGameBuffer->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p30,true);apLoadGameBuffer->LoadCachedActorValues_BGSLoadFormBuffer_BSTArray(&p48,false);}
 }   // namespace ns_CachedValues_LoadGame
 
 // @f4 0x140e92380  game/ai/CachedValues.cpp:263
 struct CachedValues_SetActorValueDirty_Slot
 {
-    uint32_t unk00;
-    bool     dirty; // 0x04
+    uint32_t fValue;
+    bool     bDirty; // 0x04
 };
 
 struct CachedValues_SetActorValueDirty_Item
 {
     uint8_t unk000[0x17c];
-    int32_t slot; // 0x17c
+    int32_t iFullCacheIndex; // 0x17c
 };
 
 // Reasoned: marks the item's slot dirty (slots at 0x30) when it has one.
@@ -333,27 +333,27 @@ struct CachedValues_SetActorValueDirty_Table
     void CachedValues_SetActorValueDirty(const CachedValues_SetActorValueDirty_Item* item);
 
     uint8_t        unk00[0x30];
-    CachedValues_SetActorValueDirty_Slot* slots; // 0x30
+    CachedValues_SetActorValueDirty_Slot* pActorValueCache_pBuffer; // 0x30
 };
 
 void CachedValues_SetActorValueDirty_Table::CachedValues_SetActorValueDirty(const CachedValues_SetActorValueDirty_Item* item)
 {
-    int32_t slot = item->slot;
+    int32_t slot = item->iFullCacheIndex;
     if (slot >= 0)
-        slots[(uint32_t)slot].dirty = true;
+        pActorValueCache_pBuffer[(uint32_t)slot].bDirty = true;
 }
 
 // @f4 0x140e923a0  game/ai/CachedValues.cpp:297
 struct CachedValues_IsPermanentActorValueDirty_Slot
 {
-    uint32_t unk00;
-    bool     dirty; // 0x04
+    uint32_t fValue;
+    bool     bDirty; // 0x04
 };
 
 struct CachedValues_IsPermanentActorValueDirty_Item
 {
     uint8_t unk000[0x180];
-    int32_t slot; // 0x180
+    int32_t iPermanentCacheIndex; // 0x180
 };
 
 // Reasoned: whether the item's slot (slots at 0x48) is dirty (false without a slot).
@@ -362,28 +362,28 @@ struct CachedValues_IsPermanentActorValueDirty_Table
     bool CachedValues_IsPermanentActorValueDirty(const CachedValues_IsPermanentActorValueDirty_Item* item) const;
 
     uint8_t             unk00[0x48];
-    CachedValues_IsPermanentActorValueDirty_Slot* slots; // 0x48
+    CachedValues_IsPermanentActorValueDirty_Slot* pPermanentActorValueCache_pBuffer; // 0x48
 };
 
 bool CachedValues_IsPermanentActorValueDirty_Table::CachedValues_IsPermanentActorValueDirty(const CachedValues_IsPermanentActorValueDirty_Item* item) const
 {
-    int32_t slot = item->slot;
+    int32_t slot = item->iPermanentCacheIndex;
     if (slot >= 0)
-        return slots[(uint32_t)slot].dirty;
+        return pPermanentActorValueCache_pBuffer[(uint32_t)slot].bDirty;
     return false;
 }
 
 // @f4 0x140e923c0  game/ai/CachedValues.cpp:305
 struct CachedValues_SetPermanentActorValueDirty_Slot
 {
-    uint32_t unk00;
-    bool     dirty; // 0x04
+    uint32_t fValue;
+    bool     bDirty; // 0x04
 };
 
 struct CachedValues_SetPermanentActorValueDirty_Item
 {
     uint8_t unk000[0x180];
-    int32_t slot; // 0x180
+    int32_t iPermanentCacheIndex; // 0x180
 };
 
 // Reasoned: marks the item's slot dirty (slots at 0x48) when it has one.
@@ -392,43 +392,43 @@ struct CachedValues_SetPermanentActorValueDirty_Table
     void CachedValues_SetPermanentActorValueDirty(const CachedValues_SetPermanentActorValueDirty_Item* item);
 
     uint8_t        unk00[0x48];
-    CachedValues_SetPermanentActorValueDirty_Slot* slots; // 0x48
+    CachedValues_SetPermanentActorValueDirty_Slot* pPermanentActorValueCache_pBuffer; // 0x48
 };
 
 void CachedValues_SetPermanentActorValueDirty_Table::CachedValues_SetPermanentActorValueDirty(const CachedValues_SetPermanentActorValueDirty_Item* item)
 {
-    int32_t slot = item->slot;
+    int32_t slot = item->iPermanentCacheIndex;
     if (slot >= 0)
-        slots[(uint32_t)slot].dirty = true;
+        pPermanentActorValueCache_pBuffer[(uint32_t)slot].bDirty = true;
 }
 
 // @f4 0x140e923e0  game/ai/CachedValues.cpp:219
 // The indexed argument; only the signed index is read.  src: reasoned name
 struct LookupArg {
     uint8_t m_pad00[0x17c];
-    int32_t m_index17c;  // +0x17c
+    int32_t iFullCacheIndex;  // +0x17c
 };
 
 // One eight-byte slot of the value table.  src: reasoned name
 struct ValueSlot {
-    float m_value0;      // +0x00
+    float fValue;      // +0x00
     uint32_t m_unused4;  // +0x04
 };
 
 // The object holding the value table.  src: reasoned name
 struct ValueOwner {
     uint8_t m_pad00[0x30];
-    ValueSlot* m_slots30;  // +0x30
+    ValueSlot* pActorValueCache_pBuffer;  // +0x30
 };
 
 // src: reasoned name — returns the slot selected by the argument's index, or 0.
 float CachedValues_GetCachedActorValue(ValueOwner* self, LookupArg* arg)
 {
-    int32_t index = arg->m_index17c;
+    int32_t index = arg->iFullCacheIndex;
     if (index >= 0)
     {
         uint32_t slot = (uint32_t)index;
-        return self->m_slots30[slot].m_value0;
+        return self->pActorValueCache_pBuffer[slot].fValue;
     }
 
     return 0.0f;
@@ -440,13 +440,13 @@ namespace ns_CachedValues_GetCachedActorValue_float {
 class ActorValueInfo {
 public:
     uint8_t pad000[0x17C];
-    uint32_t cacheIndex;  // src: reasoned
+    uint32_t iFullCacheIndex;  // src: reasoned
 };
 
 // One cached value and whether it must be worked out again.  src: reasoned
-struct CachedValue {
-    float value;
-    bool dirty;
+struct CachedValueData {
+    float fValue;
+    bool bDirty;
 };
 
 // Actor values kept between frames.  src: modding community (Buffout 4 PDB)
@@ -455,15 +455,15 @@ public:
     bool GetCachedActorValue(ActorValueInfo& info, float& value);
 
     uint8_t pad00[0x30];
-    CachedValue* values;  // src: reasoned
+    CachedValueData* pActorValueCache_pBuffer;  // src: reasoned
 };
 
 // Gives the cached value; true when it is still good.  src: modding community (Buffout 4 PDB)
 bool CachedValues::GetCachedActorValue(ActorValueInfo& arInfo, float& arfValue)
 {
-    CachedValue& cached = values[arInfo.cacheIndex];
-    arfValue = cached.value;
-    return !cached.dirty;
+    CachedValueData& cached = pActorValueCache_pBuffer[arInfo.iFullCacheIndex];
+    arfValue = cached.fValue;
+    return !cached.bDirty;
 }
 }   // namespace ns_CachedValues_GetCachedActorValue_float
 
@@ -479,14 +479,14 @@ void CachedValues_SetCachedActorValue(char* self, const char* info, float val) {
 // @f4 0x140e92460  game/ai/CachedValues.cpp:274
 struct CachedValues_GetCachedPermanentActorValue_Slot
 {
-    float    value;
+    float    fValue;
     uint32_t unk04;
 };
 
 struct CachedValues_GetCachedPermanentActorValue_Item
 {
     uint8_t unk000[0x180];
-    int32_t slot; // 0x180
+    int32_t iPermanentCacheIndex; // 0x180
 };
 
 // Reasoned: the value of the item's slot (slots at 0x48), or 0.
@@ -495,14 +495,14 @@ struct CachedValues_GetCachedPermanentActorValue_Table
     float CachedValues_GetCachedPermanentActorValue(const CachedValues_GetCachedPermanentActorValue_Item* item) const;
 
     uint8_t             unk00[0x48];
-    CachedValues_GetCachedPermanentActorValue_Slot* slots; // 0x48
+    CachedValues_GetCachedPermanentActorValue_Slot* pPermanentActorValueCache_pBuffer; // 0x48
 };
 
 float CachedValues_GetCachedPermanentActorValue_Table::CachedValues_GetCachedPermanentActorValue(const CachedValues_GetCachedPermanentActorValue_Item* item) const
 {
-    int32_t slot = item->slot;
+    int32_t slot = item->iPermanentCacheIndex;
     if (slot >= 0)
-        return slots[(uint32_t)slot].value;
+        return pPermanentActorValueCache_pBuffer[(uint32_t)slot].fValue;
     return 0.0f;
 }
 
@@ -512,13 +512,13 @@ namespace ns_CachedValues_GetCachedPermanentActorValue_float {
 class ActorValueInfo {
 public:
     uint8_t pad000[0x180];
-    uint32_t cacheIndex;  // src: reasoned
+    uint32_t iPermanentCacheIndex;  // src: reasoned
 };
 
 // One cached value and whether it must be worked out again.  src: reasoned
-struct CachedValue {
-    float value;
-    bool dirty;
+struct CachedValueData {
+    float fValue;
+    bool bDirty;
 };
 
 // Actor values kept between frames.  src: modding community (Buffout 4 PDB)
@@ -527,15 +527,15 @@ public:
     bool GetCachedPermanentActorValue(ActorValueInfo& info, float& value);
 
     uint8_t pad00[0x48];
-    CachedValue* values;  // src: reasoned
+    CachedValueData* pPermanentActorValueCache_pBuffer;  // src: reasoned
 };
 
 // Gives the cached value; true when it is still good.  src: modding community (Buffout 4 PDB)
 bool CachedValues::GetCachedPermanentActorValue(ActorValueInfo& arInfo, float& arfValue)
 {
-    CachedValue& cached = values[arInfo.cacheIndex];
-    arfValue = cached.value;
-    return !cached.dirty;
+    CachedValueData& cached = pPermanentActorValueCache_pBuffer[arInfo.iPermanentCacheIndex];
+    arfValue = cached.fValue;
+    return !cached.bDirty;
 }
 }   // namespace ns_CachedValues_GetCachedPermanentActorValue_float
 
@@ -566,32 +566,32 @@ void CachedValues_SetCachedPermanentActorValue(int64_t self,int64_t arInfo,float
 // @f4 0x140e924e0  game/ai/CachedValues.cpp:327
 struct CachedValues_ClearCachedActorValues_Struct {
     uint64_t unk00[6];
-    uint64_t unk30;
+    uint64_t pActorValueCache_pBuffer;
     uint64_t unk38;
-    uint32_t unk40;
+    uint32_t pActorValueCache_iSize;
     uint32_t unk44;
-    uint64_t unk48;
+    uint64_t pPermanentActorValueCache_pBuffer;
     uint64_t unk50;
-    uint32_t unk58;
+    uint32_t pPermanentActorValueCache_iSize;
 };
 
 extern "C" void CachedValues_ClearCachedActorValues(CachedValues_ClearCachedActorValues_Struct* self)
 {
     uint32_t i = 0;
-    if (self->unk40 > 0) {
+    if (self->pActorValueCache_iSize > 0) {
         do {
-            uint8_t* p = reinterpret_cast<uint8_t*>(self->unk30);
+            uint8_t* p = reinterpret_cast<uint8_t*>(self->pActorValueCache_pBuffer);
             p[static_cast<uint64_t>(i) * 8 + 4] = 1;
             ++i;
-        } while (i < self->unk40);
+        } while (i < self->pActorValueCache_iSize);
     }
     uint32_t j = 0;
-    if (self->unk58 > 0) {
+    if (self->pPermanentActorValueCache_iSize > 0) {
         do {
-            uint8_t* p = reinterpret_cast<uint8_t*>(self->unk48);
+            uint8_t* p = reinterpret_cast<uint8_t*>(self->pPermanentActorValueCache_pBuffer);
             p[static_cast<uint64_t>(j) * 8 + 4] = 1;
             ++j;
-        } while (j < self->unk58);
+        } while (j < self->pPermanentActorValueCache_iSize);
     }
 }
 

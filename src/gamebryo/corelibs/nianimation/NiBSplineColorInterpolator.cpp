@@ -20,10 +20,10 @@ struct Arg1;
 struct NiBSplineColorInterpolator
 {
 	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
+	unsigned int m_kColorAValue_r;
+	unsigned int m_kColorAValue_g;
+	unsigned int m_kColorAValue_b;
+	unsigned int m_kColorAValue_a;
 	unsigned int m_kColorACPHandle;
     void CopyMembers(Arg1* apArg1);
 };
@@ -31,11 +31,11 @@ struct NiBSplineColorInterpolator
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
+	unsigned int m_kColorAValue_r;
+	unsigned int m_kColorAValue_g;
+	unsigned int m_kColorAValue_b;
+	unsigned int m_kColorAValue_a;
+	unsigned int m_kColorACPHandle;
 };
 
 void NiBSplineInterpolator_CopyMembers();
@@ -43,12 +43,12 @@ void NiBSplineInterpolator_CopyMembers();
 void NiBSplineColorInterpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBSplineInterpolator_CopyMembers();
-	pkDest->u30 = u30;
-	pkDest->u34 = u34;
-	pkDest->u38 = u38;
-	pkDest->u3c = u3c;
+	pkDest->m_kColorAValue_r = m_kColorAValue_r;
+	pkDest->m_kColorAValue_g = m_kColorAValue_g;
+	pkDest->m_kColorAValue_b = m_kColorAValue_b;
+	pkDest->m_kColorAValue_a = m_kColorAValue_a;
 	unsigned int u402 = m_kColorACPHandle;
-	pkDest->u40 = u402;
+	pkDest->m_kColorACPHandle = u402;
 }
 }   // namespace ns_NiBSplineColorInterpolator_CopyMembers
 
@@ -80,8 +80,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiBSplineInterpolator)
@@ -110,15 +110,15 @@ public:
     void NiBSplineColorInterpolator_LoadBinary(NiStream& stream);
 
     unsigned char unknown010[0x20];
-    NiColorA value;
-    uint32_t handle;
+    NiColorA m_kColorAValue;
+    uint32_t m_kColorACPHandle;
 };
 
 void NiBSplineColorInterpolator::NiBSplineColorInterpolator_LoadBinary(NiStream& kStream)
 {
     NiBSplineInterpolator::LoadBinary(kStream);
-    value.LoadBinary(kStream);
-    kStream.istr->Read(&handle, sizeof(handle));
+    m_kColorAValue.LoadBinary(kStream);
+    kStream.m_pkIstr->Read(&m_kColorACPHandle, sizeof(m_kColorACPHandle));
 }
 }   // namespace ns_NiBSplineColorInterpolator_LoadBinary
 
@@ -168,8 +168,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiBSplineInterpolator)
@@ -198,15 +198,15 @@ public:
     void NiBSplineColorInterpolator_SaveBinary(NiStream& stream);
 
     unsigned char unknown010[0x20];
-    NiColorA value;
-    uint32_t handle;
+    NiColorA m_kColorAValue;
+    uint32_t m_kColorACPHandle;
 };
 
 void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SaveBinary(NiStream& kStream)
 {
     NiBSplineInterpolator::SaveBinary(kStream);
-    value.SaveBinary(kStream);
-    kStream.ostr->Write(&handle, sizeof(handle));
+    m_kColorAValue.SaveBinary(kStream);
+    kStream.m_pkOstr->Write(&m_kColorACPHandle, sizeof(m_kColorACPHandle));
 }
 }   // namespace ns_NiBSplineColorInterpolator_SaveBinary
 
@@ -255,14 +255,14 @@ public:
 
 	virtual void Unk00();
 
-	NiColorA defaultValue;     // 30
-	uint32_t colorCPHandle;    // 40
+	NiColorA m_kColorAValue;     // 30
+	uint32_t m_kColorACPHandle;    // 40
 };
 
 NiBSplineColorInterpolator::NiBSplineColorInterpolator(const NiColorA& kPoseValue) :
 	NiBSplineInterpolator(0, 0),
-	defaultValue(kPoseValue),
-	colorCPHandle(0xFFFF)
+	m_kColorAValue(kPoseValue),
+	m_kColorACPHandle(0xFFFF)
 {
 }
 }   // namespace ns_NiBSplineColorInterpolator_ctor_NiColorA
@@ -283,15 +283,15 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 // Four 32-bit values copied as a block.
 struct NiColorA {
-    float left;
-    float right;
-    float top;
-    float bottom;
+    float r;
+    float g;
+    float b;
+    float a;
 };
 
 // Stand-in: a cached object at +0x20, a rectangle at +0x30 and an index at +0x40.
@@ -310,15 +310,15 @@ struct NiBSplineColorInterpolator {
 
 void NiBSplineColorInterpolator::NiBSplineColorInterpolator_SetPoseValue(const NiColorA& rkPoseValue)
 {
-    m_kColorAValue.left = rkPoseValue.left;
-    m_kColorAValue.right = rkPoseValue.right;
-    m_kColorAValue.top = rkPoseValue.top;
-    m_kColorAValue.bottom = rkPoseValue.bottom;
+    m_kColorAValue.r = rkPoseValue.r;
+    m_kColorAValue.g = rkPoseValue.g;
+    m_kColorAValue.b = rkPoseValue.b;
+    m_kColorAValue.a = rkPoseValue.a;
     NiRefObject* current = m_spData;
     if (current) {
         m_kColorACPHandle = 0xFFFF;
         m_spData = 0;
-        if (_InterlockedDecrement(&current->refCount) == 0)
+        if (_InterlockedDecrement(&current->m_uiRefCount) == 0)
             current->DeleteThis();
     }
 }
@@ -416,14 +416,14 @@ public:
     uint32_t GetControlHandle(uint16_t channel) const;
 
     unsigned char unknown008[0x38];
-    uint32_t handle;    // 040
+    uint32_t m_kColorACPHandle;    // 040
 };
 
 uint32_t NiBSplineColorInterpolator::GetControlHandle(uint16_t usChannel) const
 {
     if (usChannel != 0)
         return 0xFFFF;
-    return handle;
+    return m_kColorACPHandle;
 }
 }   // namespace ns_NiBSplineColorInterpolator_GetControlHandle
 
@@ -443,13 +443,13 @@ public:
     void SetControlHandle(uint32_t newHandle, uint16_t channel);
 
     unsigned char unknown008[0x38];
-    uint32_t handle;    // 040
+    uint32_t m_kColorACPHandle;    // 040
 };
 
 void NiBSplineColorInterpolator::SetControlHandle(uint32_t kControlHandle, uint16_t usChannel)
 {
     if (usChannel == 0)
-        handle = kControlHandle;
+        m_kColorACPHandle = kControlHandle;
 }
 }   // namespace ns_NiBSplineColorInterpolator_SetControlHandle
 
@@ -478,26 +478,26 @@ void NiBSplineColorInterpolator_dtor(void)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiBSplineData_operator_assign_NiBSplineColorInterpolator(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -553,7 +553,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -564,7 +564,7 @@ struct Object {
 
 void Object::NiPointer_NiBSplineData_Release(NiBSplineData* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }

@@ -13,10 +13,10 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
+struct ArrayStorage {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern void* hclConvexGeometryShape_vftable[];extern void* hkBaseObject_vftable[];
-struct hclConvexGeometryShape{void* vtable;unsigned long long unk08,unk10;ArrayStorage first,second,third;void hclConvexGeometryShape_dtor();};
-void hclConvexGeometryShape::hclConvexGeometryShape_dtor(){vtable=hclConvexGeometryShape_vftable;third.release(64);second.release(1);first.release(2);vtable=hkBaseObject_vftable;}
+struct hclConvexGeometryShape{void* vtable;unsigned long long unk08,unk10;ArrayStorage m_tetrahedraGrid,m_gridCells,m_tetrahedraEquations;void hclConvexGeometryShape_dtor();};
+void hclConvexGeometryShape::hclConvexGeometryShape_dtor(){vtable=hclConvexGeometryShape_vftable;m_tetrahedraEquations.release(64);m_gridCells.release(1);m_tetrahedraGrid.release(2);vtable=hkBaseObject_vftable;}
 }   // namespace ns_hclConvexGeometryShape_dtor
 
 // @f4 0x141f82a00  Havok/cloth/cloth/collide/shape/convexgeometry/hclConvexGeometryShape.cpp:446
@@ -46,9 +46,9 @@ struct Temp
 
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
-	uint64_t unk10;  // 10
-	uint64_t unk18;  // 18
-	uint64_t unk20;  // 20
+	uint64_t m_data;  // 10
+	uint64_t m_userData;  // 18
+	uint64_t m_userObject;  // 20
 	uint64_t unk28;  // 28
 };
 
@@ -67,14 +67,14 @@ namespace ns_hclConvexGeometryShape_createTransformedShape {
 class hclConvexGeometryShape;
 struct hkTransformf
 {
-    __m128 r0, r1, r2, r3;
+    __m128 m_rotation_m_col0, m_rotation_m_col1, m_rotation_m_col2, m_translation;
 };
 
 struct hclShapeBufferStorage
 {
     char pad[0x50];
-    char sub[0x40];     // 0x50
-    hkTransformf m;   // 0x90
+    char m_localFromWorld[0x40];     // 0x50
+    hkTransformf m_worldFromLocal;   // 0x90
 };
 
 void hkString_memCpy(hclShapeBufferStorage* out, void* src, uint32_t size) throw();
@@ -83,8 +83,8 @@ void hkTransformf_setInverse(void* dst, const hkTransformf* m) throw();
 hclShapeBufferStorage* hclConvexGeometryShape_createTransformedShape(void* src, const hkTransformf* transform, hclShapeBufferStorage* buffer)
 {
     hkString_memCpy(buffer, src, 0x120);
-    buffer->m = *transform;
-    hkTransformf_setInverse(buffer->sub, transform);
+    buffer->m_worldFromLocal = *transform;
+    hkTransformf_setInverse(buffer->m_localFromWorld, transform);
     return buffer;
 }
 }   // namespace ns_hclConvexGeometryShape_createTransformedShape

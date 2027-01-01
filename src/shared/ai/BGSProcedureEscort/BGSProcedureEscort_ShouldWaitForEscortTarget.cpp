@@ -122,12 +122,12 @@ class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *);
 class BSPathingSolution {
 public:
-    volatile long refCount;
+    volatile long uiRefCount;
     bool IsValid() const;
     float ComputeTotalPathLength() const;
-    __forceinline void IncRef() { _InterlockedIncrement(&refCount); }
+    __forceinline void IncRef() { _InterlockedIncrement(&uiRefCount); }
     __forceinline void DecRef() {
-        long count = _InterlockedDecrement(&refCount); if (!count) {
+        long count = _InterlockedDecrement(&uiRefCount); if (!count) {
             BSPathingSolution_dtor(this);
             MemoryManager::Instance().Deallocate(this, false);
         }
@@ -151,9 +151,9 @@ public:
     }
     bool TryPop(BSActorPathingMessage &);
     bool Push(const BSActorPathingMessage &);
-    void IncRef() { _InterlockedIncrement(&refs); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
     void DecRef() {
-        long count = _InterlockedDecrement(&refs);
+        long count = _InterlockedDecrement(&uiRefCount);
         if (count == 0)
             BSActorPathingMessageQueue_scalar_deleting_dtor(this, 1);
     }
@@ -169,9 +169,9 @@ public:
             lockCount = 0;
         }
     };
-    BSActorPathingMessageQueue() : refs(0), MessagesALock() {}
+    BSActorPathingMessageQueue() : uiRefCount(0), MessagesALock() {}
 
-    long refs;
+    long uiRefCount;
     Messages MessagesA;
     QueueLock MessagesALock;
 };

@@ -2259,13 +2259,13 @@ namespace Scaleform
             void GetRenderInterfaces(Interfaces* rifs)
             {
                 pRTCommandQueue->GetRenderInterfaces(rifs);
-                rifs->SetUnset(RenderInterfaces);
+                rifs->SetUnset(IDefaults);
             }
 
             char Pad10[0x140];
             ThreadCommandQueue* pRTCommandQueue;
             char Pad158[0x48];
-            Interfaces RenderInterfaces;
+            Interfaces IDefaults;
         };
 
         class SF_NOVTABLE DrawableImage : public Image, public ListNode<DrawableImage>
@@ -3802,7 +3802,7 @@ class DrawableImageContext
 {
 public:
     char pad[0x158];
-    Mutex KillListLock;   // +0x158
+    Mutex TreeRootKillListLock;   // +0x158
     ArrayDataBase<TreeRoot*, AllocatorLH<TreeRoot*, 2>, ArrayDefaultPolicy> TreeRootKillList; // +0x180
 
     void AddTreeRootToKillList(TreeRoot* proot);
@@ -3810,7 +3810,7 @@ public:
 
 void DrawableImageContext::AddTreeRootToKillList(TreeRoot* proot)
 {
-    Mutex::Locker lock(&KillListLock);
+    Mutex::Locker lock(&TreeRootKillListLock);
     TreeRootKillList.PushBack(proot);
 }
 
@@ -4514,7 +4514,7 @@ class DICommandQueue
 {
 public:
     char pad00[0x60];
-    Ptr<DrawableImage> pGPUModifiedHead;    // 0x60
+    Ptr<DrawableImage> pGPUModifiedImageList;    // 0x60
     char pad68[8];
     LockSafe QueueLock;                     // 0x70
 };
@@ -4522,14 +4522,14 @@ public:
 struct DIContextData
 {
     char pad00[0x93];
-    bool bGPUModified;                      // 0x93
+    bool DIChangesRequired;                      // 0x93
 };
 
 class DrawableImageContext
 {
 public:
     char pad00[0x148];
-    DIContextData* pData;                   // 0x148
+    DIContextData* pControlContext;                   // 0x148
 };
 
 class Image : public RefCountBase
@@ -4557,13 +4557,13 @@ public:
 void DrawableImage::addToGPUModifiedListRT()
 {
     LockSafe::Locker lock(&pQueue->QueueLock);
-    if (pContext && pContext->pData)
-        pContext->pData->bGPUModified = true;
+    if (pContext && pContext->pControlContext)
+        pContext->pControlContext->DIChangesRequired = true;
     if (!(DrawableImageState & 0x10))
     {
         DrawableImageState |= 0x10;
-        pGPUModifiedNext = pQueue->pGPUModifiedHead;
-        pQueue->pGPUModifiedHead = this;
+        pGPUModifiedNext = pQueue->pGPUModifiedImageList;
+        pQueue->pGPUModifiedImageList = this;
     }
 }
 }

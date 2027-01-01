@@ -79,14 +79,14 @@ extern "C" volatile long NiRefObject_ms_uiObjects;
 // The debris renderer.  src: RTTI (DebrisRenderer@NVFlex)
 struct DebrisRenderer {
     void* m_pVTable;        // +0x00
-    uint32_t m_uField08;    // +0x08
+    uint32_t m_uiRefCount;    // +0x08
     uint8_t m_pad00c[0x10];
     uint64_t m_uField1c;    // +0x1c
-    uint32_t m_uField24;    // +0x24
-    void* m_pField28;       // +0x28
+    uint32_t m_debrisNodes_uiLastFree;    // +0x24
+    void* m_debrisNodes_pTerminator;       // +0x28
     uint8_t m_pad030[8];
-    uint64_t m_uField38;    // +0x38
-    void* m_pField40;       // +0x40
+    uint64_t m_debrisNodes_pTable;    // +0x38
+    void* m_sim;       // +0x40
 };
 #pragma pack(pop)
 
@@ -95,18 +95,18 @@ DebrisRenderer* NVFlex_DebrisRenderer_ctor(DebrisRenderer* self, void* sim)
 {
     void** pVTable = &self->m_pVTable;
     *pVTable = NiRefObject_vftable;
-    self->m_uField08 = 0;
+    self->m_uiRefCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
 
     *pVTable = NVFlex_DebrisRenderer_vftable;
     self->m_uField1c = 0;
 
-    void** pField28 = &self->m_pField28;
+    void** pField28 = &self->m_debrisNodes_pTerminator;
     *pField28 = BSTScatterTableKernel_deadbeef_DebrisNode;
 
-    self->m_uField24 = 0;
-    self->m_uField38 = 0;
-    self->m_pField40 = sim;
+    self->m_debrisNodes_uiLastFree = 0;
+    self->m_debrisNodes_pTable = 0;
+    self->m_sim = sim;
     return self;
 }
 }   // namespace ns_NVFlex_DebrisRenderer_ctor
@@ -243,10 +243,10 @@ struct ObjectEvent
 {
     void* source;
     void* target;
-    void* eventData;
-    uint64_t eventId;
-    uint64_t eventFlags;
-    SceneObject* object;
+    void* m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    SceneObject* m_pkParent;
 };
 
 extern const RuntimeType NVFlex_DebrisNode_ms_RTTI;
@@ -254,7 +254,7 @@ void NVFlex_DebrisNode_DetachRigidBody(SceneObject* object, ObjectEvent* event);
 
 void NVFlex_DebrisRenderer_RemoveDebris(void*, ObjectEvent* node)
 {
-    SceneObject* parent = node->object;
+    SceneObject* parent = node->m_pkParent;
     if (parent)
     {
         for (const RuntimeType* type = parent->GetRTTI(); type; type = type->parent)
@@ -280,7 +280,7 @@ struct Arg2;
 
 struct Arg2
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_pObject;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
@@ -293,9 +293,9 @@ void DebrisRenderer_lambda_3633d308_operator_call(void*, void*, Arg2* debrisNode
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 	if (v0)
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v0, debrisNode->u0);
+	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v0, debrisNode->m_pObject);
 	}
-	TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, debrisNode->u0);
+	TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, debrisNode->m_pObject);
 }
 }   // namespace ns_DebrisRenderer_lambda_3633d308_operator_call
 
@@ -305,7 +305,7 @@ struct Arg1;
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_pObject;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
@@ -318,9 +318,9 @@ void DebrisRenderer_lambda_3633d308_helper_func_cdecl(void*, Arg1* debrisNode)
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 	if (v0)
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v0, debrisNode->u0);
+	BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(v0, debrisNode->m_pObject);
 	}
-	TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, debrisNode->u0);
+	TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, debrisNode->m_pObject);
 }
 }   // namespace ns_DebrisRenderer_lambda_3633d308_helper_func_cdecl
 
@@ -451,67 +451,67 @@ struct NiRefObject
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
-struct RefPtr
+struct NiPointer_NVFlex_DebrisNode
 {
-    NiRefObject* object;
+    NiRefObject* m_pObject;
 
-    RefPtr& operator=(NiRefObject* rhs)
+    NiPointer_NVFlex_DebrisNode& operator=(NiRefObject* rhs)
     {
-        NiRefObject* old = object;
+        NiRefObject* old = m_pObject;
         if (old != rhs)
         {
             if (rhs)
-                _InterlockedIncrement(&rhs->refCount);
-            object = rhs;
-            if (old && _InterlockedDecrement(&old->refCount) == 0)
+                _InterlockedIncrement(&rhs->m_uiRefCount);
+            m_pObject = rhs;
+            if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
                 old->DeleteThis();
         }
         return *this;
     }
 };
 
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    unsigned __int64 key;
-    NiRefObject* value;
-    HashEntry* next;
+    unsigned __int64 Key;
+    NiRefObject* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     unsigned int pad0;
-    unsigned int capacity;
+    unsigned int uiSize;
     unsigned __int64 free;
-    HashEntry* eol;
+    BSTScatterTableEntry* pTerminator;
 
-    bool Get(HashEntry* entries, unsigned int hash, const unsigned __int64* key, RefPtr& out);
+    bool Get(BSTScatterTableEntry* entries, unsigned int hash, const unsigned __int64* key, NiPointer_NVFlex_DebrisNode& out);
 };
 
-bool HashTable::Get(HashEntry* apTable, unsigned int auiHashValue, const unsigned __int64* aKey, RefPtr& aValue)
+bool BSTScatterTableKernel::Get(BSTScatterTableEntry* apTable, unsigned int auiHashValue, const unsigned __int64* aKey, NiPointer_NVFlex_DebrisNode& aValue)
 {
-    HashEntry* found = 0;
+    BSTScatterTableEntry* found = 0;
     if (apTable)
     {
-        HashEntry* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (entry && entry->next)
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (uiSize - 1)];
+        if (entry && entry->pNext)
         {
             do
             {
-                if (entry->key == *aKey)
+                if (entry->Key == *aKey)
                 {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != eol);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     bool result = found != 0;
     if (result)
-        aValue = found->value;
+        aValue = found->Value;
     return result;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer
@@ -528,61 +528,61 @@ class NiRefObject {
 public:
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
-struct Entry {
-    void* key;
-    NiRefObject* shared;
-    void* data;
+struct BSTScatterTableEntry {
+    void* Key;
+    NiRefObject* Value;
+    void* pNext;
 };
 
-typedef void (*EntryCallback)(Entry*, NiRefObject**);
+typedef void (*EntryCallback)(BSTScatterTableEntry*, NiRefObject**);
 
-class EntryTable {
+class BSTScatterTableBase {
 public:
     void BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCallback callback, bool freeMemory);
 
     uint32_t pad0;
-    uint32_t count;
-    uint32_t used;
-    uint32_t used2;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     char pad10[0x10];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
-void EntryTable::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode(EntryCallback aFunctor, bool abFreeMemory)
 {
-    Entry* pentry = entries;
+    BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = count;
+        uint32_t uisize = uiSize;
         if (uisize) {
             do {
                 --uisize;
-                if (pentry->data != 0) {
-                    aFunctor(pentry, &pentry->shared);
-                    NiRefObject* s = pentry->shared;
-                    pentry->data = 0;
-                    if (s && AtomicDecrement(&s->refCount) == 0)
+                if (pentry->pNext != 0) {
+                    aFunctor(pentry, &pentry->Value);
+                    NiRefObject* s = pentry->Value;
+                    pentry->pNext = 0;
+                    if (s && AtomicDecrement(&s->m_uiRefCount) == 0)
                         s->DeleteThis();
                 }
                 ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            Entry* block = entries;
+            BSTScatterTableEntry* block = pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(block, false);
-            count = 0;
-            entries = 0;
+            uiSize = 0;
+            pTable = 0;
         }
     } else {
-        count = 0;
+        uiSize = 0;
     }
-    uint32_t c = count;
-    used = c;
-    used2 = c;
+    uint32_t c = uiSize;
+    uiFree = c;
+    uiLastFree = c;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode
 
@@ -673,17 +673,17 @@ void BSTScatterTableBase_KillTable_lambda_3633d308(int64_t self,uint64_t aFuncto
 // @f4 0x140266da0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer {
 
-struct NiPtr {
-    NiRefObj* ptr;
+struct NiPointer_NVFlex_DebrisNode {
+    NiRefObj* m_pObject;
 
-    __forceinline NiPtr& operator=(const NiPtr& other) {
-        NiRefObj* old = ptr;
-        NiRefObj* p = other.ptr;
+    __forceinline NiPointer_NVFlex_DebrisNode& operator=(const NiPointer_NVFlex_DebrisNode& other) {
+        NiRefObj* old = m_pObject;
+        NiRefObj* p = other.m_pObject;
         if (old != p) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
             }
-            ptr = p;
+            m_pObject = p;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
                 old->DeleteThis();
             }
@@ -691,26 +691,26 @@ struct NiPtr {
         return *this;
     }
 
-    NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiRefObj* p = other.ptr;
+    NiPointer_NVFlex_DebrisNode(const NiPointer_NVFlex_DebrisNode& other) : m_pObject(other.m_pObject) {
+        NiRefObj* p = other.m_pObject;
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
-        ptr = p;
+        m_pObject = p;
     }
 };
 
-struct ScatterEntry {
-    uint64_t key;
-    NiPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Key;
+    NiPointer_NVFlex_DebrisNode Value;
+    BSTScatterTableEntry* pNext;
 
-    ScatterEntry(const uint64_t& newKey, const NiPtr& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    BSTScatterTableEntry(const uint64_t& newKey, const NiPointer_NVFlex_DebrisNode& newValue, BSTScatterTableEntry* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_DebrisNode(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_DebrisNode(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -718,47 +718,47 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const NiPtr* value);
+    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const NiPointer_NVFlex_DebrisNode* value);
 };
 
 // src: PC_PDB_2019 0x1402645c0
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPtr* aValue) {
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_NVFlex_DebrisNode* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DebrisNode(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DebrisNode(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -847,13 +847,13 @@ struct Entry
 };
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-struct Table
+struct BSTScatterTableBase
 {
     unsigned int m_unk00;
     unsigned int uiSize;
     unsigned int uiFree;
     unsigned int uiLastFree;
-    unsigned long long m_unk10;
+    unsigned long long pTerminator;
     unsigned long long m_unk18;
     Entry* pTable;
 };
@@ -865,7 +865,7 @@ void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
 void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-void BSTScatterTableBase_dtor_DebrisNode(Table* apThis)
+void BSTScatterTableBase_dtor_DebrisNode(BSTScatterTableBase* apThis)
 {
     if (apThis->pTable)
     {
@@ -929,26 +929,26 @@ OwnedRef** NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer(OwnedRef**
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NVFlex_DebrisNode_operator_assign_DebrisRenderer_2(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1152,39 +1152,39 @@ bool BSTHashMapBase_GetAt_TESObjectCELL(TableOwner* owner, void* const& aKey, vo
 
 // @f4 0x1402676b0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2 {
-struct Entry
+struct BSTScatterTableEntry
 {
-    uint64_t key;                     // 0x00
-    void* value;                      // 0x08
-    Entry* next;            // 0x10: null when the slot is empty
+    uint64_t Key;                     // 0x00
+    void* Value;                      // 0x08
+    BSTScatterTableEntry* pNext;            // 0x10: null when the slot is empty
 };
 
-struct Table
+struct BSTScatterTableKernel
 {
     uint32_t pad00;
-    uint32_t capacity;                // 0x04
+    uint32_t uiSize;                // 0x04
     char pad08[0x8];
-    Entry* sentinel;        // 0x10
+    BSTScatterTableEntry* pTerminator;        // 0x10
 };
 
 // Finds the entry for the key in the hashed bucket chain, or null.
-Entry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(Table* table, Entry* apTable, uint32_t aHashValue, const uint64_t* aKey)
+BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    Entry* result = 0;
+    BSTScatterTableEntry* result = 0;
     if (apTable)
     {
-        Entry* entry = &apTable[aHashValue & (table->capacity - 1)];
-        if (entry && entry->next)
+        BSTScatterTableEntry* entry = &apTable[aHashValue & (table->uiSize - 1)];
+        if (entry && entry->pNext)
         {
             do
             {
-                if (entry->key == *aKey)
+                if (entry->Key == *aKey)
                 {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != table->pTerminator);
         }
     }
     return result;
@@ -1226,36 +1226,36 @@ bool KeyedMap::BSTScatterTableBase_GetAtImpl_DebrisNode(const uint64_t& aKey, Ma
 // @f4 0x140267770  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_DebrisNode {
 // BSTScatterTableEntry<TESObjectCELL*, NiPointer<NVFlex::DebrisNode>>: one slot of the hash table.
-struct TESObjectCELLNiPointerNVFlex_DebrisNodeEntry {
-    void* key;
-    void* value;
-    TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* next;
+struct BSTScatterTableEntry {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys TESObjectCELL* and values NiPointer<NVFlex::DebrisNode>: the counts of a hash table.
-struct TESObjectCELLNiPointerNVFlex_DebrisNodeEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* BSTScatterTableKernel_GetNewEntry_DebrisNode(TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* entries);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_DebrisNode(BSTScatterTableEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* TESObjectCELLNiPointerNVFlex_DebrisNodeEntryKernel::BSTScatterTableKernel_GetNewEntry_DebrisNode(TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_DebrisNode(BSTScatterTableEntry* apTable)
 {
-    TESObjectCELLNiPointerNVFlex_DebrisNodeEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1305,24 +1305,24 @@ void* BSTScatterTableKernel_QTerminatorAddr_DebrisNode()
 // @f4 0x1402678a0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESObjectCELL {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_TESObjectCELL(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESObjectCELL
 
 // @f4 0x1402678b0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TESObjectCELL {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_TESObjectCELL(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TESObjectCELL
 

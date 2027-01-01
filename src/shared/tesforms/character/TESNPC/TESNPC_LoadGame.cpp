@@ -26,7 +26,7 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    TESFileArray* pSourceFiles;                 // 0x08
+    TESFileArray* SourceFiles;                 // 0x08
     uint32_t iFormFlags;                // 0x10
     uint32_t iFormID;                   // 0x14
     uint16_t sInGameFormFlags;          // 0x18
@@ -162,10 +162,10 @@ class BGSLoadFormData
 {
 public:
     unsigned char headerData[0x18];     // 0x00
-    uint32_t uiChangeFlags;             // 0x18
-    uint32_t uiOldChangeFlags;          // 0x1C
+    uint32_t iChangeFlags;             // 0x18
+    uint32_t iOldChangeFlags;          // 0x1C
     uint16_t usFlags;                   // 0x20
-    bool QChangeFlag(uint32_t auiBit) const { return (uiChangeFlags & (1u << auiBit)) != 0; }
+    bool QChangeFlag(uint32_t auiBit) const { return (iChangeFlags & (1u << auiBit)) != 0; }
     bool QFlag(uint32_t auiBit) const { return (usFlags & (1u << auiBit)) != 0; }
 };
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {};
@@ -273,8 +273,8 @@ namespace BGSCharacterMorph
     struct Transform
     {
         Transform(const NiPoint3& arInit)
-            : Position(arInit.x, arInit.y, arInit.z), Rotation(arInit.x, arInit.y, arInit.z), Scale(arInit.x, arInit.y, arInit.z) {}
-        NiPoint3 Position, Rotation, Scale;
+            : kPosition(arInit.x, arInit.y, arInit.z), kRotation(arInit.x, arInit.y, arInit.z), kScale(arInit.x, arInit.y, arInit.z) {}
+        NiPoint3 kPosition, kRotation, kScale;
     };
 }
 extern NiPoint3 NiPoint3_ZERO;
@@ -317,7 +317,7 @@ class BGSAttackDataForm : public BaseFormComponent
 {
 public:
     void SetAttackDataMap(BGSAttackDataMap* apMap);
-    BGSAttackDataMap* pAttackDataMap;   // 0x08
+    BGSAttackDataMap* spAttackDataMap;   // 0x08
 };
 class TESRaceForm : public BaseFormComponent
 {
@@ -325,21 +325,21 @@ public:
     virtual void SetFormRace(TESRace* apRace);
     TESRace* pFormRace;                 // 0x08
 };
-struct FaceRelatedData { const BGSCharacterTint::Template::Groups* pTintGroups; };
+struct FaceRelatedData { const BGSCharacterTint::Template::Groups* pTintingTemplate; };
 class TESRace : public TESForm
 {
 public:
     unsigned char raceData[0x78];
     BGSAttackDataForm AttackData;       // 0x98
     unsigned char raceData2[0xF8];
-    uint32_t uiFlags;                   // 0x1A0
+    uint32_t Data_iFlags;                   // 0x1A0
     unsigned char raceData3[0x4F4];
     FaceRelatedData* pFaceRelatedData[2];  // 0x698
     const BGSCharacterTint::Template::Groups* QTintGroups(int aeSex) const
     {
-        return pFaceRelatedData[aeSex] ? pFaceRelatedData[aeSex]->pTintGroups : 0;
+        return pFaceRelatedData[aeSex] ? pFaceRelatedData[aeSex]->pTintingTemplate : 0;
     }
-    bool QFlag(uint32_t auiBit) const { return (uiFlags & (1u << auiBit)) != 0; }
+    bool QFlag(uint32_t auiBit) const { return (Data_iFlags & (1u << auiBit)) != 0; }
 };
 class TESBoundObject : public TESForm { unsigned char boundData[0x48]; };
 struct TESActorBaseMiddle { unsigned char data[8]; };
@@ -627,8 +627,8 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             SetFormRace(pnewRace);
         else
         {
-            if (pFormRace && pFormRace->AttackData.pAttackDataMap == pAttackDataMap)
-                SetAttackDataMap(pnewRace->AttackData.pAttackDataMap);
+            if (pFormRace && pFormRace->AttackData.spAttackDataMap == spAttackDataMap)
+                SetAttackDataMap(pnewRace->AttackData.spAttackDataMap);
             pFormRace = pnewRace;
         }
     }
@@ -639,7 +639,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (ucreset)
         Reset3DForLoadedActors(ucreset);
 
-    if ((apLoadGameBuffer->uiChangeFlags & 0x1004800) || (apLoadGameBuffer->uiOldChangeFlags & 0x1004800))
+    if ((apLoadGameBuffer->iChangeFlags & 0x1004800) || (apLoadGameBuffer->iOldChangeFlags & 0x1004800))
     {
         BSTArray<TESForm*, BSTArrayHeapAllocator>& npcsA = BSTSingletonSDMBase_pinstanceS_TESDataHandler->NPCsA;
         for (auto it = npcsA.begin(), last = npcsA.end(); it != last; ++it)

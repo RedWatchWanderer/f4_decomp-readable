@@ -21,33 +21,33 @@
 
 // @f4 0x140348370  shared/tesforms/objects/TESObjectWEAP.cpp:2915
 namespace ns_TESObjectWEAP_RangedData_operator_eq {
-struct Cls {
-    uint64_t unk00;
-    float unk08;
-    float unk0c;
-    float unk10;
-    float unk14;
-    float unk18;
-    float unk1c;
-    float unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint8_t unk2c;
+struct TESObjectWEAP_RangedData {
+    uint64_t pOverrideProjectile;
+    float fFireSeconds;
+    float fFiringRumbleLeftMotorStrength;
+    float fFiringRumbleRightMotorStrength;
+    float fFiringRumbleDuration;
+    float fReloadSeconds;
+    float fBoltChargeSeconds;
+    float fSightedTransitionSeconds;
+    uint32_t fRumblePeriod;
+    uint32_t eRumblePattern;
+    uint8_t cNumProjectiles;
 };
 
-extern "C" bool TESObjectWEAP_RangedData_operator_eq(const Cls* self, const Cls* arCompare)
+extern "C" bool TESObjectWEAP_RangedData_operator_eq(const TESObjectWEAP_RangedData* self, const TESObjectWEAP_RangedData* arCompare)
 {
-    if (self->unk08 == arCompare->unk08 &&
-        self->unk0c == arCompare->unk0c &&
-        self->unk10 == arCompare->unk10 &&
-        self->unk14 == arCompare->unk14 &&
-        self->unk18 == arCompare->unk18 &&
-        self->unk1c == arCompare->unk1c &&
-        self->unk20 == arCompare->unk20 &&
-        self->unk2c == arCompare->unk2c &&
-        self->unk00 == arCompare->unk00 &&
-        self->unk28 == arCompare->unk28 &&
-        self->unk24 == arCompare->unk24)
+    if (self->fFireSeconds == arCompare->fFireSeconds &&
+        self->fFiringRumbleLeftMotorStrength == arCompare->fFiringRumbleLeftMotorStrength &&
+        self->fFiringRumbleRightMotorStrength == arCompare->fFiringRumbleRightMotorStrength &&
+        self->fFiringRumbleDuration == arCompare->fFiringRumbleDuration &&
+        self->fReloadSeconds == arCompare->fReloadSeconds &&
+        self->fBoltChargeSeconds == arCompare->fBoltChargeSeconds &&
+        self->fSightedTransitionSeconds == arCompare->fSightedTransitionSeconds &&
+        self->cNumProjectiles == arCompare->cNumProjectiles &&
+        self->pOverrideProjectile == arCompare->pOverrideProjectile &&
+        self->eRumblePattern == arCompare->eRumblePattern &&
+        self->fRumblePeriod == arCompare->fRumblePeriod)
     {
         return true;
     }
@@ -72,113 +72,113 @@ public:
         bool TESObjectWEAP_RangedData_operator_eq(const RangedData& rhs) const;
     };
     struct InstanceData : TBO_InstanceData {
-        BGSSoundDescriptorForm* attackSound;
-        BGSSoundDescriptorForm* attackSound2D;
-        BGSSoundDescriptorForm* attackLoop;
-        BGSSoundDescriptorForm* attackFailSound;
-        BGSSoundDescriptorForm* idleSound;
-        BGSSoundDescriptorForm* equipSound;
-        BGSSoundDescriptorForm* unEquipSound;
-        BGSSoundDescriptorForm* fastEquipSound;
-        BGSBlockBashData* blockBashData;
-        BGSImpactDataSet* impactDataSet;
-        TESLevItem* npcAddAmmoList;
-        TESAmmo* ammo;
-        BGSEquipSlot* equipSlot;
-        SpellItem* effect;
-        BGSKeywordForm* keywords;
-        BGSAimModel* aimModel;
-        BGSZoomData* zoomData;
-        RangedData* rangedData;
-        BSTArray<EnchantmentItem*>* enchantments;
-        BSTArray<BGSMaterialSwap*>* materialSwaps;
-        BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> >* damageTypes;
-        BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> >* actorValues;
-        float attackSeconds;
-        float reloadSpeed;
-        float speed;
-        float reach;
-        float minRange;
-        float maxRange;
-        float attackDelaySec;
-        float damageToWeaponMult;
-        float outOfRangeDamageMult;
-        float secondaryDamage;
-        float criticalChargeBonus;
-        float weight;
-        float soundLevelMult;
-        float attackActionPointCost;
-        float fullPowerSeconds;
-        float minPowerPerShot;
-        float colorRemappingIndex;
-        float criticalDamageMult;
-        int32_t staggerValue;
-        uint32_t value;
-        uint32_t flags;
-        int32_t soundLevel;
-        int32_t hitBehavior;
-        ActorValueInfo* skill;
-        ActorValueInfo* resistance;
-        uint16_t ammoCapacity;
-        uint16_t attackDamage;
-        uint16_t rank;
-        int8_t accuracyBonus;
-        uint8_t type;
+        BGSSoundDescriptorForm* pAttackSound;
+        BGSSoundDescriptorForm* pAttackSound2D;
+        BGSSoundDescriptorForm* pAttackLoop;
+        BGSSoundDescriptorForm* pAttackFailSound;
+        BGSSoundDescriptorForm* pIdleSound;
+        BGSSoundDescriptorForm* pEquipSound;
+        BGSSoundDescriptorForm* pUnEquipSound;
+        BGSSoundDescriptorForm* pFastEquipSound;
+        BGSBlockBashData* pBlockBashData;
+        BGSImpactDataSet* pImpactDataSet;
+        TESLevItem* pNPCAddAmmoList;
+        TESAmmo* pAmmo;
+        BGSEquipSlot* pEquipSlot;
+        SpellItem* pEffect;
+        BGSKeywordForm* pKeywords;
+        BGSAimModel* pAimModel;
+        BGSZoomData* pZoomData;
+        RangedData* pRangedData;
+        BSTArray<EnchantmentItem*>* pEnchantments;
+        BSTArray<BGSMaterialSwap*>* pMaterialSwapA;
+        BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> >* pDamageTypesA;
+        BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> >* pActorValuesA;
+        float fAttackSeconds;
+        float fReloadSpeed;
+        float fSpeed;
+        float fReach;
+        float fMinRange;
+        float fMaxRange;
+        float fAttackDelaySec;
+        float fDamageToWeaponMult;
+        float fOutOfRangeDamageMult;
+        float fSecondaryDamage;
+        float fCriticalChargeBonus;
+        float fWeight;
+        float fSoundLevelMult;
+        float fAttackActionPointCost;
+        float fFullPowerSeconds;
+        float fMinPowerPerShot;
+        float fColorRemappingIndex;
+        float fCriticalDamageMult;
+        int32_t eStaggerValue;
+        uint32_t uiValue;
+        uint32_t uiFlags;
+        int32_t eSoundLevel;
+        int32_t eHitBehavior;
+        ActorValueInfo* pSkill;
+        ActorValueInfo* pResistance;
+        uint16_t usAmmoCapacity;
+        uint16_t usAttackDamage;
+        uint16_t usRank;
+        int8_t cAccuracyBonus;
+        uint8_t eType;
         bool operator==(const InstanceData& rhs) const;
     };
 };
 
 // src: RTTI and modding community, TESObjectWEAP::InstanceData fields
 bool TESObjectWEAP::InstanceData::operator==(const InstanceData& arCompare) const {
-    return attackSound == arCompare.attackSound &&
-           attackSound2D == arCompare.attackSound2D &&
-           attackLoop == arCompare.attackLoop &&
-           attackFailSound == arCompare.attackFailSound &&
-           idleSound == arCompare.idleSound &&
-           equipSound == arCompare.equipSound &&
-           unEquipSound == arCompare.unEquipSound &&
-           fastEquipSound == arCompare.fastEquipSound &&
-           blockBashData == arCompare.blockBashData &&
-           impactDataSet == arCompare.impactDataSet &&
-           npcAddAmmoList == arCompare.npcAddAmmoList &&
-           ammo == arCompare.ammo &&
-           equipSlot == arCompare.equipSlot &&
-           effect == arCompare.effect &&
-           keywords == arCompare.keywords &&
-           aimModel == arCompare.aimModel &&
-           zoomData == arCompare.zoomData &&
-           attackSeconds == arCompare.attackSeconds &&
-           reloadSpeed == arCompare.reloadSpeed &&
-           speed == arCompare.speed &&
-           reach == arCompare.reach &&
-           minRange == arCompare.minRange &&
-           maxRange == arCompare.maxRange &&
-           attackDelaySec == arCompare.attackDelaySec &&
-           damageToWeaponMult == arCompare.damageToWeaponMult &&
-           outOfRangeDamageMult == arCompare.outOfRangeDamageMult &&
-           secondaryDamage == arCompare.secondaryDamage &&
-           criticalChargeBonus == arCompare.criticalChargeBonus &&
-           weight == arCompare.weight &&
-           soundLevelMult == arCompare.soundLevelMult &&
-           accuracyBonus == arCompare.accuracyBonus &&
-           attackActionPointCost == arCompare.attackActionPointCost &&
-           fullPowerSeconds == arCompare.fullPowerSeconds &&
-           minPowerPerShot == arCompare.minPowerPerShot &&
-           value == arCompare.value &&
-           flags == arCompare.flags &&
-           soundLevel == arCompare.soundLevel &&
-           hitBehavior == arCompare.hitBehavior &&
-           skill == arCompare.skill &&
-           resistance == arCompare.resistance &&
-           ammoCapacity == arCompare.ammoCapacity &&
-           criticalDamageMult == arCompare.criticalDamageMult &&
-           attackDamage == arCompare.attackDamage &&
-           rank == arCompare.rank &&
-           type == arCompare.type &&
-           staggerValue == arCompare.staggerValue &&
-           colorRemappingIndex == arCompare.colorRemappingIndex &&
-           ((!rangedData && !arCompare.rangedData) ||
-            (rangedData && arCompare.rangedData && rangedData->TESObjectWEAP_RangedData_operator_eq(*arCompare.rangedData)));
+    return pAttackSound == arCompare.pAttackSound &&
+           pAttackSound2D == arCompare.pAttackSound2D &&
+           pAttackLoop == arCompare.pAttackLoop &&
+           pAttackFailSound == arCompare.pAttackFailSound &&
+           pIdleSound == arCompare.pIdleSound &&
+           pEquipSound == arCompare.pEquipSound &&
+           pUnEquipSound == arCompare.pUnEquipSound &&
+           pFastEquipSound == arCompare.pFastEquipSound &&
+           pBlockBashData == arCompare.pBlockBashData &&
+           pImpactDataSet == arCompare.pImpactDataSet &&
+           pNPCAddAmmoList == arCompare.pNPCAddAmmoList &&
+           pAmmo == arCompare.pAmmo &&
+           pEquipSlot == arCompare.pEquipSlot &&
+           pEffect == arCompare.pEffect &&
+           pKeywords == arCompare.pKeywords &&
+           pAimModel == arCompare.pAimModel &&
+           pZoomData == arCompare.pZoomData &&
+           fAttackSeconds == arCompare.fAttackSeconds &&
+           fReloadSpeed == arCompare.fReloadSpeed &&
+           fSpeed == arCompare.fSpeed &&
+           fReach == arCompare.fReach &&
+           fMinRange == arCompare.fMinRange &&
+           fMaxRange == arCompare.fMaxRange &&
+           fAttackDelaySec == arCompare.fAttackDelaySec &&
+           fDamageToWeaponMult == arCompare.fDamageToWeaponMult &&
+           fOutOfRangeDamageMult == arCompare.fOutOfRangeDamageMult &&
+           fSecondaryDamage == arCompare.fSecondaryDamage &&
+           fCriticalChargeBonus == arCompare.fCriticalChargeBonus &&
+           fWeight == arCompare.fWeight &&
+           fSoundLevelMult == arCompare.fSoundLevelMult &&
+           cAccuracyBonus == arCompare.cAccuracyBonus &&
+           fAttackActionPointCost == arCompare.fAttackActionPointCost &&
+           fFullPowerSeconds == arCompare.fFullPowerSeconds &&
+           fMinPowerPerShot == arCompare.fMinPowerPerShot &&
+           uiValue == arCompare.uiValue &&
+           uiFlags == arCompare.uiFlags &&
+           eSoundLevel == arCompare.eSoundLevel &&
+           eHitBehavior == arCompare.eHitBehavior &&
+           pSkill == arCompare.pSkill &&
+           pResistance == arCompare.pResistance &&
+           usAmmoCapacity == arCompare.usAmmoCapacity &&
+           fCriticalDamageMult == arCompare.fCriticalDamageMult &&
+           usAttackDamage == arCompare.usAttackDamage &&
+           usRank == arCompare.usRank &&
+           eType == arCompare.eType &&
+           eStaggerValue == arCompare.eStaggerValue &&
+           fColorRemappingIndex == arCompare.fColorRemappingIndex &&
+           ((!pRangedData && !arCompare.pRangedData) ||
+            (pRangedData && arCompare.pRangedData && pRangedData->TESObjectWEAP_RangedData_operator_eq(*arCompare.pRangedData)));
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_operator_eq
 
@@ -318,10 +318,10 @@ public:
 
     char m_pad[0x20];
     float fFOVMult;                         // +0x20
-    int iOverlay;                           // +0x24
-    uint32_t uiImageSpaceModFormID;         // +0x28
-    float fCameraOffset[3];                 // +0x2c
-    TESImageSpaceModifier* pImageSpaceModifier;              // +0x38
+    int ZoomData_uiOverlay;                           // +0x24
+    uint32_t ZoomData_uiISModFormID;         // +0x28
+    float ZoomData_CameraOffset[3];                 // +0x2c
+    TESImageSpaceModifier* pISMod;              // +0x38
 };
 
 // src: PC_PDB_2019
@@ -402,24 +402,24 @@ enum WeaponFlagBit {
 };
 struct InstanceData {
   template <unsigned Bit> unsigned char bit() const {
-    return static_cast<unsigned char>(flags >> Bit) & 1;
+    return static_cast<unsigned char>(uiFlags >> Bit) & 1;
   }
   virtual void destroy();
   virtual void *GetKeywordData();
   char data[0x108];
-  unsigned flags;
+  unsigned uiFlags;
   char ammo[0x1c];
-  unsigned short capacity;
+  unsigned short usAmmoCapacity;
 };
 struct TESObjectWEAP {
   char form[0x2a8];
-  unsigned flags;
+  unsigned WeaponData_uiFlags;
   char ammunition[0x1c];
-  unsigned short capacity;
+  unsigned short WeaponData_usAmmoCapacity;
   char timing[5];
   signed char WeaponData_eType;
   template <unsigned Bit> unsigned char bit() const {
-    return static_cast<unsigned char>(flags >> Bit) & 1;
+    return static_cast<unsigned char>(WeaponData_uiFlags >> Bit) & 1;
   }
   template <unsigned Bit>
   unsigned char test(const InstanceData *instance) const {
@@ -437,8 +437,8 @@ struct Actor {
 };
 struct DataHandler;
 struct FindWeaponActor {
-  ActorBase **result;
-  TESObjectWEAP *weapon;
+  ActorBase **pnpc;
+  TESObjectWEAP *arWeapon;
 };
 extern DataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ActorBase *TESForm_GetFormByNumericID(unsigned);
@@ -450,7 +450,7 @@ extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool);
 extern Actor *Actor_ctor(void *, unsigned);
 extern void TESForm_SetTemporary(Actor *);
 struct AnimationTag {
-  const char *name;
+  const char *pData;
 };
 extern const AnimationTag *BSFixedString_QEmptyString();
 extern AnimationTag FixedStrings_strWeaponFire, FixedStrings_strReloadEnd;
@@ -497,7 +497,7 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
                               action == 114 ? BSFixedString_QEmptyString() : &FixedStrings_strWeaponFire)
               : -1.0f;
       reload = (arWeapon->WeaponData_eType == WEAPON_BOW || arWeapon->WeaponData_eType == WEAPON_GUN) &&
-                       (apInstanceData ? apInstanceData->capacity : arWeapon->capacity)
+                       (apInstanceData ? apInstanceData->usAmmoCapacity : arWeapon->WeaponData_usAmmoCapacity)
                    ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, DO_ACTION_RELOAD,
                                    "length of reload animation", &FixedStrings_strReloadEnd)
                    : -1.0f;
@@ -535,49 +535,49 @@ struct ContextSave_SetRangedData_lambda_2a93d11d_float
 	uint32_t old;
 };
 
-struct Settings_SetRangedData_lambda_2a93d11d_float
+struct TESObjectWEAP_RangedData
 {
-	Settings_SetRangedData_lambda_2a93d11d_float() :
-		unk00(0), unk08(0), unk0C(0.5f), unk10(1.0f), unk14(0.33f), unk18(0),
-		unk1C(0.0f), unk20(0.25f), unk24(0), unk28(0), unk2C(true)
+	TESObjectWEAP_RangedData() :
+		pOverrideProjectile(0), fFireSeconds(0), fFiringRumbleLeftMotorStrength(0.5f), fFiringRumbleRightMotorStrength(1.0f), fFiringRumbleDuration(0.33f), fReloadSeconds(0),
+		fBoltChargeSeconds(0.0f), fSightedTransitionSeconds(0.25f), fRumblePeriod(0), eRumblePattern(0), cNumProjectiles(true)
 	{}
 
-	void* unk00;
-	int unk08;
-	float unk0C;
-	float unk10;
-	float unk14;
-	int unk18;
-	float unk1C;
-	float unk20;
-	int unk24;
-	int unk28;
-	bool unk2C;
+	void* pOverrideProjectile;
+	int fFireSeconds;
+	float fFiringRumbleLeftMotorStrength;
+	float fFiringRumbleRightMotorStrength;
+	float fFiringRumbleDuration;
+	int fReloadSeconds;
+	float fBoltChargeSeconds;
+	float fSightedTransitionSeconds;
+	int fRumblePeriod;
+	int eRumblePattern;
+	bool cNumProjectiles;
 };
 
-struct Target_SetRangedData_lambda_2a93d11d_float
+struct TESObjectWEAP_InstanceData
 {
 	char pad00[0x98];
-	Settings_SetRangedData_lambda_2a93d11d_float* settings;
+	TESObjectWEAP_RangedData* pRangedData;
 };
 
 struct Handler_SetRangedData_lambda_2a93d11d_float
 {
-	void SetRangedData_lambda_2a93d11d_float(Target_SetRangedData_lambda_2a93d11d_float* a_target, float a_old, float a_new);
+	void SetRangedData_lambda_2a93d11d_float(TESObjectWEAP_InstanceData* a_target, float a_old, float a_new);
 };
 
-void Handler_SetRangedData_lambda_2a93d11d_float::SetRangedData_lambda_2a93d11d_float(Target_SetRangedData_lambda_2a93d11d_float* arData, float aDefaultValue, float aSetValue)
+void Handler_SetRangedData_lambda_2a93d11d_float::SetRangedData_lambda_2a93d11d_float(TESObjectWEAP_InstanceData* arData, float aDefaultValue, float aSetValue)
 {
-	if (aSetValue != aDefaultValue && !arData->settings) {
+	if (aSetValue != aDefaultValue && !arData->pRangedData) {
 		ContextSave_SetRangedData_lambda_2a93d11d_float save(0x62);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Settings_SetRangedData_lambda_2a93d11d_float), 0, false);
-		arData->settings = new (memory) Settings_SetRangedData_lambda_2a93d11d_float();
+		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESObjectWEAP_RangedData), 0, false);
+		arData->pRangedData = new (memory) TESObjectWEAP_RangedData();
 		save.Restore();
 	}
-	if (arData->settings)
-		arData->settings->unk1C = aSetValue;
+	if (arData->pRangedData)
+		arData->pRangedData->fBoltChargeSeconds = aSetValue;
 }
 }   // namespace ns_SetRangedData_lambda_2a93d11d_float
 
@@ -585,7 +585,7 @@ void Handler_SetRangedData_lambda_2a93d11d_float::SetRangedData_lambda_2a93d11d_
 namespace ns_SetRangedData_lambda_4275b6a0_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
-// context set to 0x62), then stores the new value into the block's unk10 field.
+// context set to 0x62), then stores the new value into the block's fFiringRumbleRightMotorStrength field.
 extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
@@ -601,49 +601,49 @@ struct ContextSave_SetRangedData_lambda_4275b6a0_float
 	uint32_t old;
 };
 
-struct Settings_SetRangedData_lambda_4275b6a0_float
+struct TESObjectWEAP_RangedData
 {
-	Settings_SetRangedData_lambda_4275b6a0_float() :
-		unk00(0), unk08(0), unk0C(0.5f), unk10(1.0f), unk14(0.33f), unk18(0),
-		unk1C(0.0f), unk20(0.25f), unk24(0), unk28(0), unk2C(true)
+	TESObjectWEAP_RangedData() :
+		pOverrideProjectile(0), fFireSeconds(0), fFiringRumbleLeftMotorStrength(0.5f), fFiringRumbleRightMotorStrength(1.0f), fFiringRumbleDuration(0.33f), fReloadSeconds(0),
+		fBoltChargeSeconds(0.0f), fSightedTransitionSeconds(0.25f), fRumblePeriod(0), eRumblePattern(0), cNumProjectiles(true)
 	{}
 
-	void* unk00;
-	int unk08;
-	float unk0C;
-	float unk10;
-	float unk14;
-	int unk18;
-	float unk1C;
-	float unk20;
-	int unk24;
-	int unk28;
-	bool unk2C;
+	void* pOverrideProjectile;
+	int fFireSeconds;
+	float fFiringRumbleLeftMotorStrength;
+	float fFiringRumbleRightMotorStrength;
+	float fFiringRumbleDuration;
+	int fReloadSeconds;
+	float fBoltChargeSeconds;
+	float fSightedTransitionSeconds;
+	int fRumblePeriod;
+	int eRumblePattern;
+	bool cNumProjectiles;
 };
 
-struct Target_SetRangedData_lambda_4275b6a0_float
+struct TESObjectWEAP_InstanceData
 {
 	char pad00[0x98];
-	Settings_SetRangedData_lambda_4275b6a0_float* settings;
+	TESObjectWEAP_RangedData* pRangedData;
 };
 
 struct Handler_SetRangedData_lambda_4275b6a0_float
 {
-	void SetRangedData_lambda_4275b6a0_float(Target_SetRangedData_lambda_4275b6a0_float* a_target, float a_old, float a_new);
+	void SetRangedData_lambda_4275b6a0_float(TESObjectWEAP_InstanceData* a_target, float a_old, float a_new);
 };
 
-void Handler_SetRangedData_lambda_4275b6a0_float::SetRangedData_lambda_4275b6a0_float(Target_SetRangedData_lambda_4275b6a0_float* arData, float aDefaultValue, float aSetValue)
+void Handler_SetRangedData_lambda_4275b6a0_float::SetRangedData_lambda_4275b6a0_float(TESObjectWEAP_InstanceData* arData, float aDefaultValue, float aSetValue)
 {
-	if (aSetValue != aDefaultValue && !arData->settings) {
+	if (aSetValue != aDefaultValue && !arData->pRangedData) {
 		ContextSave_SetRangedData_lambda_4275b6a0_float save(0x62);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Settings_SetRangedData_lambda_4275b6a0_float), 0, false);
-		arData->settings = new (memory) Settings_SetRangedData_lambda_4275b6a0_float();
+		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESObjectWEAP_RangedData), 0, false);
+		arData->pRangedData = new (memory) TESObjectWEAP_RangedData();
 		save.Restore();
 	}
-	if (arData->settings)
-		arData->settings->unk10 = aSetValue;
+	if (arData->pRangedData)
+		arData->pRangedData->fFiringRumbleRightMotorStrength = aSetValue;
 }
 }   // namespace ns_SetRangedData_lambda_4275b6a0_float
 
@@ -651,7 +651,7 @@ void Handler_SetRangedData_lambda_4275b6a0_float::SetRangedData_lambda_4275b6a0_
 namespace ns_SetRangedData_lambda_434967b2_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
-// context set to 0x62), then stores the new value into the block's unk0C field.
+// context set to 0x62), then stores the new value into the block's fFiringRumbleLeftMotorStrength field.
 extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
@@ -667,49 +667,49 @@ struct ContextSave_SetRangedData_lambda_434967b2_float
 	uint32_t old;
 };
 
-struct Settings_SetRangedData_lambda_434967b2_float
+struct TESObjectWEAP_RangedData
 {
-	Settings_SetRangedData_lambda_434967b2_float() :
-		unk00(0), unk08(0), unk0C(0.5f), unk10(1.0f), unk14(0.33f), unk18(0),
-		unk1C(0.0f), unk20(0.25f), unk24(0), unk28(0), unk2C(true)
+	TESObjectWEAP_RangedData() :
+		pOverrideProjectile(0), fFireSeconds(0), fFiringRumbleLeftMotorStrength(0.5f), fFiringRumbleRightMotorStrength(1.0f), fFiringRumbleDuration(0.33f), fReloadSeconds(0),
+		fBoltChargeSeconds(0.0f), fSightedTransitionSeconds(0.25f), fRumblePeriod(0), eRumblePattern(0), cNumProjectiles(true)
 	{}
 
-	void* unk00;
-	int unk08;
-	float unk0C;
-	float unk10;
-	float unk14;
-	int unk18;
-	float unk1C;
-	float unk20;
-	int unk24;
-	int unk28;
-	bool unk2C;
+	void* pOverrideProjectile;
+	int fFireSeconds;
+	float fFiringRumbleLeftMotorStrength;
+	float fFiringRumbleRightMotorStrength;
+	float fFiringRumbleDuration;
+	int fReloadSeconds;
+	float fBoltChargeSeconds;
+	float fSightedTransitionSeconds;
+	int fRumblePeriod;
+	int eRumblePattern;
+	bool cNumProjectiles;
 };
 
-struct Target_SetRangedData_lambda_434967b2_float
+struct TESObjectWEAP_InstanceData
 {
 	char pad00[0x98];
-	Settings_SetRangedData_lambda_434967b2_float* settings;
+	TESObjectWEAP_RangedData* pRangedData;
 };
 
 struct Handler_SetRangedData_lambda_434967b2_float
 {
-	void SetRangedData_lambda_434967b2_float(Target_SetRangedData_lambda_434967b2_float* a_target, float a_old, float a_new);
+	void SetRangedData_lambda_434967b2_float(TESObjectWEAP_InstanceData* a_target, float a_old, float a_new);
 };
 
-void Handler_SetRangedData_lambda_434967b2_float::SetRangedData_lambda_434967b2_float(Target_SetRangedData_lambda_434967b2_float* arData, float aDefaultValue, float aSetValue)
+void Handler_SetRangedData_lambda_434967b2_float::SetRangedData_lambda_434967b2_float(TESObjectWEAP_InstanceData* arData, float aDefaultValue, float aSetValue)
 {
-	if (aSetValue != aDefaultValue && !arData->settings) {
+	if (aSetValue != aDefaultValue && !arData->pRangedData) {
 		ContextSave_SetRangedData_lambda_434967b2_float save(0x62);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Settings_SetRangedData_lambda_434967b2_float), 0, false);
-		arData->settings = new (memory) Settings_SetRangedData_lambda_434967b2_float();
+		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESObjectWEAP_RangedData), 0, false);
+		arData->pRangedData = new (memory) TESObjectWEAP_RangedData();
 		save.Restore();
 	}
-	if (arData->settings)
-		arData->settings->unk0C = aSetValue;
+	if (arData->pRangedData)
+		arData->pRangedData->fFiringRumbleLeftMotorStrength = aSetValue;
 }
 }   // namespace ns_SetRangedData_lambda_434967b2_float
 
@@ -717,7 +717,7 @@ void Handler_SetRangedData_lambda_434967b2_float::SetRangedData_lambda_434967b2_
 namespace ns_SetRangedData_lambda_8727fdf5_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
-// context set to 0x62), then stores the new value into the block's unk20 field.
+// context set to 0x62), then stores the new value into the block's fSightedTransitionSeconds field.
 extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
@@ -733,49 +733,49 @@ struct ContextSave_SetRangedData_lambda_8727fdf5_float
 	uint32_t old;
 };
 
-struct Settings_SetRangedData_lambda_8727fdf5_float
+struct TESObjectWEAP_RangedData
 {
-	Settings_SetRangedData_lambda_8727fdf5_float() :
-		unk00(0), unk08(0), unk0C(0.5f), unk10(1.0f), unk14(0.33f), unk18(0),
-		unk1C(0.0f), unk20(0.25f), unk24(0), unk28(0), unk2C(true)
+	TESObjectWEAP_RangedData() :
+		pOverrideProjectile(0), fFireSeconds(0), fFiringRumbleLeftMotorStrength(0.5f), fFiringRumbleRightMotorStrength(1.0f), fFiringRumbleDuration(0.33f), fReloadSeconds(0),
+		fBoltChargeSeconds(0.0f), fSightedTransitionSeconds(0.25f), fRumblePeriod(0), eRumblePattern(0), cNumProjectiles(true)
 	{}
 
-	void* unk00;
-	int unk08;
-	float unk0C;
-	float unk10;
-	float unk14;
-	int unk18;
-	float unk1C;
-	float unk20;
-	int unk24;
-	int unk28;
-	bool unk2C;
+	void* pOverrideProjectile;
+	int fFireSeconds;
+	float fFiringRumbleLeftMotorStrength;
+	float fFiringRumbleRightMotorStrength;
+	float fFiringRumbleDuration;
+	int fReloadSeconds;
+	float fBoltChargeSeconds;
+	float fSightedTransitionSeconds;
+	int fRumblePeriod;
+	int eRumblePattern;
+	bool cNumProjectiles;
 };
 
-struct Target_SetRangedData_lambda_8727fdf5_float
+struct TESObjectWEAP_InstanceData
 {
 	char pad00[0x98];
-	Settings_SetRangedData_lambda_8727fdf5_float* settings;
+	TESObjectWEAP_RangedData* pRangedData;
 };
 
 struct Handler_SetRangedData_lambda_8727fdf5_float
 {
-	void SetRangedData_lambda_8727fdf5_float(Target_SetRangedData_lambda_8727fdf5_float* a_target, float a_old, float a_new);
+	void SetRangedData_lambda_8727fdf5_float(TESObjectWEAP_InstanceData* a_target, float a_old, float a_new);
 };
 
-void Handler_SetRangedData_lambda_8727fdf5_float::SetRangedData_lambda_8727fdf5_float(Target_SetRangedData_lambda_8727fdf5_float* arData, float aDefaultValue, float aSetValue)
+void Handler_SetRangedData_lambda_8727fdf5_float::SetRangedData_lambda_8727fdf5_float(TESObjectWEAP_InstanceData* arData, float aDefaultValue, float aSetValue)
 {
-	if (aSetValue != aDefaultValue && !arData->settings) {
+	if (aSetValue != aDefaultValue && !arData->pRangedData) {
 		ContextSave_SetRangedData_lambda_8727fdf5_float save(0x62);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Settings_SetRangedData_lambda_8727fdf5_float), 0, false);
-		arData->settings = new (memory) Settings_SetRangedData_lambda_8727fdf5_float();
+		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESObjectWEAP_RangedData), 0, false);
+		arData->pRangedData = new (memory) TESObjectWEAP_RangedData();
 		save.Restore();
 	}
-	if (arData->settings)
-		arData->settings->unk20 = aSetValue;
+	if (arData->pRangedData)
+		arData->pRangedData->fSightedTransitionSeconds = aSetValue;
 }
 }   // namespace ns_SetRangedData_lambda_8727fdf5_float
 
@@ -783,7 +783,7 @@ void Handler_SetRangedData_lambda_8727fdf5_float::SetRangedData_lambda_8727fdf5_
 namespace ns_SetRangedData_lambda_e6c73420_float {
 // When the new value differs from the old one, makes sure the target owns its
 // settings block at +0x98 (allocated on the game heap with the thread's memory
-// context set to 0x62), then stores the new value into the block's unk18 field.
+// context set to 0x62), then stores the new value into the block's fReloadSeconds field.
 extern __declspec(thread) uint32_t etMemContextS;
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
@@ -799,49 +799,49 @@ struct ContextSave_SetRangedData_lambda_e6c73420_float
 	uint32_t old;
 };
 
-struct Settings_SetRangedData_lambda_e6c73420_float
+struct TESObjectWEAP_RangedData
 {
-	Settings_SetRangedData_lambda_e6c73420_float() :
-		unk00(0), unk08(0), unk0C(0.5f), unk10(1.0f), unk14(0.33f), unk18(0.0f),
-		unk1C(0.0f), unk20(0.25f), unk24(0), unk28(0), unk2C(true)
+	TESObjectWEAP_RangedData() :
+		pOverrideProjectile(0), fFireSeconds(0), fFiringRumbleLeftMotorStrength(0.5f), fFiringRumbleRightMotorStrength(1.0f), fFiringRumbleDuration(0.33f), fReloadSeconds(0.0f),
+		fBoltChargeSeconds(0.0f), fSightedTransitionSeconds(0.25f), fRumblePeriod(0), eRumblePattern(0), cNumProjectiles(true)
 	{}
 
-	void* unk00;
-	int unk08;
-	float unk0C;
-	float unk10;
-	float unk14;
-	float unk18;
-	float unk1C;
-	float unk20;
-	int unk24;
-	int unk28;
-	bool unk2C;
+	void* pOverrideProjectile;
+	int fFireSeconds;
+	float fFiringRumbleLeftMotorStrength;
+	float fFiringRumbleRightMotorStrength;
+	float fFiringRumbleDuration;
+	float fReloadSeconds;
+	float fBoltChargeSeconds;
+	float fSightedTransitionSeconds;
+	int fRumblePeriod;
+	int eRumblePattern;
+	bool cNumProjectiles;
 };
 
-struct Target_SetRangedData_lambda_e6c73420_float
+struct TESObjectWEAP_InstanceData
 {
 	char pad00[0x98];
-	Settings_SetRangedData_lambda_e6c73420_float* settings;
+	TESObjectWEAP_RangedData* pRangedData;
 };
 
 struct Handler_SetRangedData_lambda_e6c73420_float
 {
-	void SetRangedData_lambda_e6c73420_float(Target_SetRangedData_lambda_e6c73420_float* a_target, float a_old, float a_new);
+	void SetRangedData_lambda_e6c73420_float(TESObjectWEAP_InstanceData* a_target, float a_old, float a_new);
 };
 
-void Handler_SetRangedData_lambda_e6c73420_float::SetRangedData_lambda_e6c73420_float(Target_SetRangedData_lambda_e6c73420_float* arData, float aDefaultValue, float aSetValue)
+void Handler_SetRangedData_lambda_e6c73420_float::SetRangedData_lambda_e6c73420_float(TESObjectWEAP_InstanceData* arData, float aDefaultValue, float aSetValue)
 {
-	if (aSetValue != aDefaultValue && !arData->settings) {
+	if (aSetValue != aDefaultValue && !arData->pRangedData) {
 		ContextSave_SetRangedData_lambda_e6c73420_float save(0x62);
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Settings_SetRangedData_lambda_e6c73420_float), 0, false);
-		arData->settings = new (memory) Settings_SetRangedData_lambda_e6c73420_float();
+		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESObjectWEAP_RangedData), 0, false);
+		arData->pRangedData = new (memory) TESObjectWEAP_RangedData();
 		save.Restore();
 	}
-	if (arData->settings)
-		arData->settings->unk18 = aSetValue;
+	if (arData->pRangedData)
+		arData->pRangedData->fReloadSeconds = aSetValue;
 }
 }   // namespace ns_SetRangedData_lambda_e6c73420_float
 

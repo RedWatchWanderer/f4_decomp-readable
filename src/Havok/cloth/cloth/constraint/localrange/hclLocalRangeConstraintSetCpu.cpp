@@ -116,12 +116,12 @@ class hclLocalRangeConstraintSet : public hclConstraintSet_dtor_
 public:
     virtual ~hclLocalRangeConstraintSet() throw();
 
-    hkArray<Range> ranges;    // 0x20
+    hkArray<Range> m_localConstraints;    // 0x20
 };
 
 hclLocalRangeConstraintSet::~hclLocalRangeConstraintSet() throw()
 {
-    ranges.clearAndDeallocate();
+    m_localConstraints.clearAndDeallocate();
 }
 }   // namespace ns_hclLocalRangeConstraintSet_dtor
 
@@ -201,13 +201,13 @@ struct hclBuffer {
     unsigned int m_currentShadowIndex;
 };
 
-struct hclVector4fArray {
+struct hkArray_hkVector4f {
     hkVector4f* m_data;
     int m_size;
     int m_capacityAndFlags;
 };
 
-struct hclBufferArray {
+struct hkArray_hclBuffer_ptr {
     hclBuffer** m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -217,14 +217,14 @@ struct hclBufferArray {
 class hclSimClothInstance {
 public:
     char m_pad0[0x18];
-    hclVector4fArray m_particlePositions;
-    hclVector4fArray m_particlePositionsPrevious;
+    hkArray_hkVector4f m_particlePositions;
+    hkArray_hkVector4f m_particlePositionsPrevious;
 };
 
 class hclClothInstance {
 public:
     char m_pad0[0x30];
-    hclBufferArray m_buffers;
+    hkArray_hclBuffer_ptr m_buffers;
 };
 
 void hclLocalRangeConstraintSet_applyCpu_P_hclFloatVectorAccessor_EmptyFunctor(const void* self, hkVector4f* positions, hkVector4f* previous, hclBuffer* buffer, hkVector4f stiffness);
@@ -1631,7 +1631,7 @@ struct hclBuffer
     hclBufferRange m_positions;
     hclBufferRange m_normals;
     void* m_unk60;
-    void* m_unk68;
+    void* m_biTangents_m_bufferStart;
     void* m_unk70;
     void* m_unk78;
     hkTransformf m_worldFromMesh;
@@ -1883,54 +1883,54 @@ namespace ns_executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocity
 extern hkVector4f g_vectorfConstants_2_m128_f32_0;
 extern hkVector4f g_vectorfConstants_35_m128_f32_0;
 
-struct LocalLC {
-    uint16_t index;
-    uint16_t stride;
-    float o0;
-    float o1;
-    float o2;
+struct hclLocalRangeConstraintSet_LocalConstraint {
+    uint16_t m_particleIndex;
+    uint16_t m_referenceVertex;
+    float m_maximumDistance;
+    float m_maxNormalDistance;
+    float m_minNormalDistance;
 };
 
-struct LocalRB {
+struct hclBuffer {
     uint8_t pad0[0x10];
-    const uint8_t* t1;
+    const uint8_t* m_positions_m_bufferStart;
     uint8_t pad18[4];
-    uint8_t i1;
+    uint8_t m_positions_m_stride;
     uint8_t pad1d[0x1b];
-    const uint8_t* t2;
+    const uint8_t* m_normals_m_bufferStart;
     uint8_t pad40[4];
-    uint8_t i2;
+    uint8_t m_normals_m_stride;
     uint8_t pad45[0x3b];
-    hkMatrix4f mat;
+    hkMatrix4f m_worldFromMesh;
 };
 
 // src: PC_PDB_2019 0x141f86fd0
-void executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocityFunctor(hkVector4f* particlePositions, hkVector4f* particlePositionsPrev, const LocalLC* localConstraint,
-                   const LocalRB* referenceBuffer, uint32_t indexOffset, const hkVector4f* constraintStiffness)
+void executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocityFunctor(hkVector4f* particlePositions, hkVector4f* particlePositionsPrev, const hclLocalRangeConstraintSet_LocalConstraint* localConstraint,
+                   const hclBuffer* referenceBuffer, uint32_t indexOffset, const hkVector4f* constraintStiffness)
 {
-    int stride = localConstraint->stride;
-    const float* s1 = (const float*)(referenceBuffer->t1 + (int)referenceBuffer->i1 * stride);
-    const float* s2 = (const float*)(referenceBuffer->t2 + (int)referenceBuffer->i2 * stride);
+    int stride = localConstraint->m_referenceVertex;
+    const float* s1 = (const float*)(referenceBuffer->m_positions_m_bufferStart + (int)referenceBuffer->m_positions_m_stride * stride);
+    const float* s2 = (const float*)(referenceBuffer->m_normals_m_bufferStart + (int)referenceBuffer->m_normals_m_stride * stride);
 
     hkVector4f n;
     n.m_quad = _mm_loadu_ps(s1);
     hkVector4f o0;
-    o0.setAll(localConstraint->o0);
+    o0.setAll(localConstraint->m_maximumDistance);
     hkVector4f o1;
-    o1.setAll(localConstraint->o1);
+    o1.setAll(localConstraint->m_maxNormalDistance);
     hkVector4f o2;
-    o2.setAll(localConstraint->o2);
+    o2.setAll(localConstraint->m_minNormalDistance);
     hkVector4f m;
     m.m_quad = _mm_loadu_ps(s2);
 
 
     hkVector4f xn;
-    xn.setAddMul(referenceBuffer->mat.getColumn<3>(), referenceBuffer->mat.getColumn<0>(), n.getComponent<0>());
-    const hkMatrix4f* matPtr = &referenceBuffer->mat;
+    xn.setAddMul(referenceBuffer->m_worldFromMesh.getColumn<3>(), referenceBuffer->m_worldFromMesh.getColumn<0>(), n.getComponent<0>());
+    const hkMatrix4f* matPtr = &referenceBuffer->m_worldFromMesh;
     xn.addMul(matPtr->getColumn<1>(), n.getComponent<1>());
-    xn.addMul(referenceBuffer->mat.getColumn<2>(), n.getComponent<2>());
+    xn.addMul(referenceBuffer->m_worldFromMesh.getColumn<2>(), n.getComponent<2>());
 
-    unsigned idx = localConstraint->index;
+    unsigned idx = localConstraint->m_particleIndex;
     hkVector4f pos;
     pos = particlePositions[idx];
     hkVector4f vel;
@@ -1938,8 +1938,8 @@ void executeLocalRangePNCylinder_hclFloatVectorAccessor_PreserveVelocityFunctor(
 
     hkVector4f xm;
     xm.setMul(matPtr->getColumn<1>(), m.getComponent<1>());
-    xm.addMul(referenceBuffer->mat.getColumn<0>(), m.getComponent<0>());
-    xm.addMul(referenceBuffer->mat.getColumn<2>(), m.getComponent<2>());
+    xm.addMul(referenceBuffer->m_worldFromMesh.getColumn<0>(), m.getComponent<0>());
+    xm.addMul(referenceBuffer->m_worldFromMesh.getColumn<2>(), m.getComponent<2>());
 
     hkVector4f dir;
     dir.setSub(pos, xn);
@@ -2132,7 +2132,7 @@ struct hclBuffer
     hclBufferRange m_positions;
     hclBufferRange m_normals;
     void* m_unk60;
-    void* m_unk68;
+    void* m_biTangents_m_bufferStart;
     void* m_unk70;
     void* m_unk78;
     hkTransformf m_worldFromMesh;
@@ -2259,18 +2259,18 @@ struct hclBuffer
 {
     void* m_owner;
     void* m_buffer;
-    const hkUint8* m_data;
+    const hkUint8* m_positions_m_bufferStart;
     hkUint32 m_numElements;
     hkUint8 m_stride;
     hkVector4f m_reserved[6];
-    hkMatrix4f m_transform;
+    hkMatrix4f m_worldFromMesh;
 
     // Q14: the reference vertex is read through an inlined member taking the vertex pointer; the pointer itself
     // is formed by the caller (see _executeLocalRangeP), which is what fixes the register of the loaded vertex.
     __forceinline void getPosition(const hkFloat32* referenceVertex, hkVector4f& referencePosition) const
     {
         hkVector4f vertex; vertex.load<4, HK_IO_NATIVE_ALIGNED>(referenceVertex);
-        m_transform.transformPosition(vertex, referencePosition);
+        m_worldFromMesh.transformPosition(vertex, referencePosition);
     }
 };
 
@@ -2301,7 +2301,7 @@ void _executeLocalRangeP<hclFloatVectorAccessor, NoOffsetCalc, hclConstraintSet:
 {
     hkSimdFloat32 maxDistance; maxDistance.setFromFloat(localConstraint.m_maximumDistance);
     hkUint16 referenceIndex = localConstraint.m_referenceVertex;
-    const hkFloat32* referenceVertex = reinterpret_cast<const hkFloat32*>(referenceBuffer.m_data + referenceIndex * referenceBuffer.m_stride);
+    const hkFloat32* referenceVertex = reinterpret_cast<const hkFloat32*>(referenceBuffer.m_positions_m_bufferStart + referenceIndex * referenceBuffer.m_stride);
     const hkUlong particleIndex = localConstraint.m_particleIndex;
     hkVector4f position; hkVector4f velocity;
     fetchLocalRange(localConstraint.m_particleIndex, particlePositions, localConstraint, referenceBuffer, particlePrevPositions, position);
@@ -2339,8 +2339,8 @@ public:
     struct LocalConstraint
     {
         uint16_t m_particleIndex;
-        uint16_t m_referenceVertexIndex;
-        float m_maxDistance;
+        uint16_t m_referenceVertex;
+        float m_maximumDistance;
     };
 };
 
@@ -2348,22 +2348,22 @@ public:
 class hclBuffer : public hkReferencedObject
 {
 public:
-    const char* m_positionData;
-    uint32_t m_unknown18;
-    uint8_t m_positionStride;
+    const char* m_positions_m_bufferStart;
+    uint32_t m_positions_m_numElements;
+    uint8_t m_positions_m_stride;
     uint64_t m_unknown20;
-    uint64_t m_unknown28;
+    uint64_t m_triangles_m_bufferStart;
     uint64_t m_unknown30;
-    uint64_t m_unknown38;
+    uint64_t m_normals_m_bufferStart;
     uint64_t m_unknown40;
     uint64_t m_unknown48;
-    uint64_t m_unknown50;
+    uint64_t m_tangents_m_bufferStart;
     uint64_t m_unknown58;
     uint64_t m_unknown60;
-    uint64_t m_unknown68;
+    uint64_t m_biTangents_m_bufferStart;
     uint64_t m_unknown70;
     uint64_t m_unknown78;
-    hkMatrix4f m_transform;
+    hkMatrix4f m_worldFromMesh;
 };
 
 template <class VectorAccessor, class IndexOffset, class VelocityFunctor>
@@ -2379,12 +2379,12 @@ void _executeLocalRangeP<hclFloatVectorAccessor, NoOffsetCalc, hclConstraintSet:
     const hclBuffer& referenceBuffer, const NoOffsetCalc& /*indexOffset*/,
     const hkSimdFloat32& constraintStiffness)
 {
-    const int referenceByteOffset = localConstraint.m_referenceVertexIndex * referenceBuffer.m_positionStride;
-    const hkSimdFloat32 maxDistance = hkSimdFloat32::fromFloat(localConstraint.m_maxDistance);
+    const int referenceByteOffset = localConstraint.m_referenceVertex * referenceBuffer.m_positions_m_stride;
+    const hkSimdFloat32 maxDistance = hkSimdFloat32::fromFloat(localConstraint.m_maximumDistance);
     hkVector4f referencePosition;
     referencePosition.load<4, HK_IO_NATIVE_ALIGNED>(
-        reinterpret_cast<const float*>(referenceBuffer.m_positionData + referenceByteOffset));
-    referenceBuffer.m_transform.transformPosition(referencePosition, referencePosition);
+        reinterpret_cast<const float*>(referenceBuffer.m_positions_m_bufferStart + referenceByteOffset));
+    referenceBuffer.m_worldFromMesh.transformPosition(referencePosition, referencePosition);
 
     const int particleIndex = localConstraint.m_particleIndex;
     hkVector4f separation;

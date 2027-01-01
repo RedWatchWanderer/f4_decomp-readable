@@ -185,36 +185,36 @@ public:
     virtual ~hclSimClothData();
 
     uint8_t unk10[0x20];
-    hkStringPtr name;                 // +0x30
-    HkArray<Vector16> array38;                    // +0x38
-    HkArray<uint16_t> array48;                    // +0x48
-    HkArray<uint16_t> array58;                    // +0x58
-    HkArray<uint8_t> array68;                     // +0x68
+    hkStringPtr m_name;                 // +0x30
+    HkArray<Vector16> m_particleDatas;                    // +0x38
+    HkArray<uint16_t> m_fixedParticles;                    // +0x48
+    HkArray<uint16_t> m_triangleIndices;                    // +0x58
+    HkArray<uint8_t> m_triangleFlips;                     // +0x68
     uint8_t unk78[0x10];
-    HkArray<uint32_t> array88;                    // +0x88
-    HkArray<Block64> array98;                     // +0x98
-    HkArray<hkReferencedObject*> objectsA8;       // +0xa8
-    HkArray<hkReferencedObject*> objectsB8;       // +0xb8
-    HkArray<hkReferencedObject*> objectsC8;       // +0xc8
-    HkArray<hkReferencedObject*> objectsD8;       // +0xd8
-    HkArray<hkReferencedObject*> objectsE8;       // +0xe8
-    HkArray<uint32_t> arrayF8;                    // +0xf8
-    HkArray<uint8_t> array108;                    // +0x108
-    HkArray<uint64_t> array118;                   // +0x118
+    HkArray<uint32_t> m_collidableTransformMap_m_transformIndices;                    // +0x88
+    HkArray<Block64> m_collidableTransformMap_m_offsets;                     // +0x98
+    HkArray<hkReferencedObject*> m_perInstanceCollidables;       // +0xa8
+    HkArray<hkReferencedObject*> m_staticConstraintSets;       // +0xb8
+    HkArray<hkReferencedObject*> m_antiPinchConstraintSets;       // +0xc8
+    HkArray<hkReferencedObject*> m_simClothPoses;       // +0xd8
+    HkArray<hkReferencedObject*> m_actions;       // +0xe8
+    HkArray<uint32_t> m_staticCollisionMasks;                    // +0xf8
+    HkArray<uint8_t> m_perParticlePinchDetectionEnabledFlags;                    // +0x108
+    HkArray<uint64_t> m_collidablePinchingDatas;                   // +0x118
 };
 
 hclSimClothData::~hclSimClothData()
 {
-    for (int i = 0; i < objectsB8.size; ++i)
-        RemoveReference(objectsB8.data[i]);
-    for (int i = 0; i < objectsD8.size; ++i)
-        RemoveReference(objectsD8.data[i]);
-    for (int i = 0; i < objectsA8.size; ++i)
-        RemoveReference(objectsA8.data[i]);
-    for (int i = 0; i < objectsE8.size; ++i)
-        RemoveReference(objectsE8.data[i]);
-    for (int i = 0; i < objectsC8.size; ++i)
-        RemoveReference(objectsC8.data[i]);
+    for (int i = 0; i < m_staticConstraintSets.size; ++i)
+        RemoveReference(m_staticConstraintSets.data[i]);
+    for (int i = 0; i < m_simClothPoses.size; ++i)
+        RemoveReference(m_simClothPoses.data[i]);
+    for (int i = 0; i < m_perInstanceCollidables.size; ++i)
+        RemoveReference(m_perInstanceCollidables.data[i]);
+    for (int i = 0; i < m_actions.size; ++i)
+        RemoveReference(m_actions.data[i]);
+    for (int i = 0; i < m_antiPinchConstraintSets.size; ++i)
+        RemoveReference(m_antiPinchConstraintSets.data[i]);
 }
 }   // namespace ns_hclSimClothData_dtor
 

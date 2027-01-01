@@ -100,7 +100,7 @@ public:
     void* hkbClipGeneratorInternalState_scalar_deleting_dtor(unsigned int auiFlags);
 
     uint8_t unk10[0x40 - 0x10];
-    hkArray<Element, hkContainerHeapAllocator> m_array;
+    hkArray<Element, hkContainerHeapAllocator> m_echos;
     uint8_t unk50[0x70 - 0x50];
 };
 

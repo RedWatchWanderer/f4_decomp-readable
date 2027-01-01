@@ -141,7 +141,7 @@ public:
     BGSKeywordForm Keywords;
     uint64_t padding140[5];
     uint32_t data_uiHealth;
-    uint8_t ucFlags;
+    uint8_t data_cFlags;
 };
 
 class BGSEntryPoint
@@ -358,9 +358,9 @@ public:
         NiPoint3A kNormal;
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hCollidee;
         uint32_t unk24;
-        NiPointer<bhkNPCollisionObject> spCollisionObject;
+        NiPointer<bhkNPCollisionObject> spColObj;
         uint64_t padding30[2];
-        NiNode* pClosestBone;
+        NiNode* spClosestBone;
         uint64_t padding48[3];
     };
 
@@ -374,10 +374,10 @@ protected:
 public:
     BSTArray<ImpactData, BSTArrayHeapAllocator> ImpactsA;
     uint64_t unk128;
-    NiTransform kFollowTransform;
+    NiTransform kFollowOffset;
     NiPointer<bhkNPCollisionObject> spCollisionObject;
     uint64_t spDroppedRefr_m_pObject;
-    NiPoint3 kVelocity;
+    NiPoint3 MovementDirection;
     uint32_t Velocity_x;
     uint64_t padding190[3];
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hShooter;
@@ -385,7 +385,7 @@ public:
     uint64_t padding1b0[19];
     TESAmmo* pAmmoSource;
     uint64_t padding250[2];
-    uint64_t uiProjectileFlags;
+    uint64_t uiFlags;
     uint64_t unk268;
 };
 
@@ -416,14 +416,14 @@ void MissileProjectile::ProcessStick()
     if (spprojectile3D && !IsEmpty(ImpactsA))
     {
         ImpactData& rimpact = Last(ImpactsA);
-        if (!rimpact.spCollisionObject)
+        if (!rimpact.spColObj)
         {
             if (!bWaitingToInitialize3D && !(rimpact.hCollidee == BSUntypedPointerHandle_21_5_hNull))
                 Kill();
         }
         else
         {
-            const hknpBody* pbody = rimpact.spCollisionObject->GetBody();
+            const hknpBody* pbody = rimpact.spColObj->GetBody();
             NiPointer<TESObjectREFR> spcollidee;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rimpact.hCollidee, spcollidee);
             TESObjectREFRVirtuals* pactor = 0;
@@ -438,7 +438,7 @@ void MissileProjectile::ProcessStick()
                 {
                     TESAmmo* pammo = pAmmoSource;
                     // Only playable ammunition is eligible for recovery.
-                    if (pammo && (static_cast<uint8_t>(~(pammo->ucFlags >> 1)) & 1))
+                    if (pammo && (static_cast<uint8_t>(~(pammo->data_cFlags >> 1)) & 1))
                     {
                         BGSKeywordForm& rform = pammo->Keywords;
                         BGSDefaultObjectManager& rdom = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
@@ -458,16 +458,16 @@ void MissileProjectile::ProcessStick()
                             }
                         }
                     }
-                    if (!rimpact.pClosestBone)
+                    if (!rimpact.spClosestBone)
                         rimpact.FindClosestBone();
-                    if (NiNode* pBone = rimpact.pClosestBone)
+                    if (NiNode* pBone = rimpact.spClosestBone)
                     {
                         // Express the impact point and projectile orientation in the bone frame.
                         NiTransform invWorldParentTransf;
                         invWorldParentTransf.m_fScale = 1.0f;
                         InvertTransform(pBone->m_kWorld, invWorldParentTransf);
                         NiTransform childWorldTransf;
-                        childWorldTransf.m_Translate = rimpact.kLocation + kVelocity * fCombatMissileStickDepth_uValue_str;
+                        childWorldTransf.m_Translate = rimpact.kLocation + MovementDirection * fCombatMissileStickDepth_uValue_str;
                         // The scene object and the new stack-local child transform have disjoint storage.
                         const NiTransform* __restrict projectileWorld = &spprojectile3D->m_kWorld;
                         childWorldTransf.m_Rotate = projectileWorld->m_Rotate;
@@ -475,7 +475,7 @@ void MissileProjectile::ProcessStick()
                         NiTransform childLocalTransf;
                         childLocalTransf = invWorldParentTransf * childWorldTransf;
                         Set3D(false, true);
-                        TaskQueueInterface_pInstance->QueueNodeAttach(spprojectile3D, rimpact.pClosestBone, true, false);
+                        TaskQueueInterface_pInstance->QueueNodeAttach(spprojectile3D, rimpact.spClosestBone, true, false);
                         spprojectile3D->m_kLocal.m_Translate = childLocalTransf.m_Translate;
                         spprojectile3D->m_kLocal.m_Rotate = childLocalTransf.m_Rotate;
                         spprojectile3D->m_kLocal.m_fScale = fabsf(childLocalTransf.m_fScale);
@@ -500,7 +500,7 @@ void MissileProjectile::ProcessStick()
                     MakeClutter(spCollisionObject);
                 }
                 if (!bNoImpactMove)
-                    TESObjectREFR_SetLocationOnReference(this, rimpact.kLocation + kVelocity * fCombatMissileStickDepth_uValue_str);
+                    TESObjectREFR_SetLocationOnReference(this, rimpact.kLocation + MovementDirection * fCombatMissileStickDepth_uValue_str);
                 Sync3DWithReference(false, false, 0);
                 WorldWriteLocker kLocker(spCollisionObject ? bhkNPCollisionObject_GetWorld(spCollisionObject) : 0);
                 if (pbody->uiFlags & 1)
@@ -510,15 +510,15 @@ void MissileProjectile::ProcessStick()
                 else
                 {
                     bhkWorld::SetMotion(spprojectile3D, hknpMotionPropertiesId::KEYFRAMED, false, false, true);
-                    uiProjectileFlags |= 0x80;
+                    uiFlags |= 0x80;
                     // A moving target needs the relative transform to carry the projectile with it.
-                    NiAVObject* ptarget = rimpact.spCollisionObject->pSceneObject;
+                    NiAVObject* ptarget = rimpact.spColObj->pSceneObject;
                     if (!bNoImpactMove && ptarget)
                     {
                         NiTransform targetInvert;
                         targetInvert.m_fScale = 1.0f;
                         InvertTransform(ptarget->m_kWorld, targetInvert);
-                        kFollowTransform = targetInvert * spprojectile3D->m_kWorld;
+                        kFollowOffset = targetInvert * spprojectile3D->m_kWorld;
                     }
                     unsigned int uiLayer = pbody->usLayer;
                     BSVisit_TraverseScenegraphNPCollision_lambda_818033a2(spprojectile3D, uiLayer);

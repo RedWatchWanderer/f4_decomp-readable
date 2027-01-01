@@ -537,8 +537,8 @@ namespace
 			hkDataObject callListenerAndCache(const hkDataObject& object);
 
 			hkAddDataObjectListener* m_listener;
-			hkMap<hkDataObject_Handle, int, HandleOps, hkContainerHeapAllocator> m_handleToIndex;
-			hkArray<hkDataObject*, hkContainerTempAllocator> m_objects;
+			hkMap<hkDataObject_Handle, int, HandleOps, hkContainerHeapAllocator> m_indexFromHandle;
+			hkArray<hkDataObject*, hkContainerTempAllocator> m_cachedObjects;
 		};
 
 		int writeClass(const hkDataClass& k);
@@ -563,12 +563,12 @@ namespace
 
 		void scanObjectTree(const hkDataWorld* world, const hkDataObject& topObj, unsigned int topIsStruct);
 
-		hkStringMap<int, hkContainerHeapAllocator> m_stringMap;
-		hkStringMap<int, hkContainerHeapAllocator> m_classMap;
-		hkInt32 m_nextRememberTag;
+		hkStringMap<int, hkContainerHeapAllocator> m_writtenStrings;
+		hkStringMap<int, hkContainerHeapAllocator> m_doneClasses;
+		hkInt32 m_currentRememberTag;
 		char unknown54[0x4];
-		hkMap<hkDataObject_Handle, int, HandleOps, hkContainerHeapAllocator> m_objectToDetail;
-		hkArray<hkUint8, hkContainerTempAllocator> m_flagBytes;
+		hkMap<hkDataObject_Handle, int, HandleOps, hkContainerHeapAllocator> m_detailIndexFromObject;
+		hkArray<hkUint8, hkContainerTempAllocator> m_bitfieldBuf;
 		hkArray<ObjectDetails, hkContainerTempAllocator> m_details;
 		ListenerCache m_listenerCache;
 	};
@@ -599,7 +599,7 @@ void Writer::scanObjectTree(const hkDataWorld* world, const hkDataObject& topObj
 		{
 			continue;
 		}
-		if (m_objectToDetail.getWithDefault(objToScan.getHandle(), -1) != -1)
+		if (m_detailIndexFromObject.getWithDefault(objToScan.getHandle(), -1) != -1)
 		{
 			continue;
 		}
@@ -620,13 +620,13 @@ void Writer::scanObjectTree(const hkDataWorld* world, const hkDataObject& topObj
 			memberFlags.memberInteresting(memIndex) = 1;
 		}
 
-		int objectDetailsIndex = m_objectToDetail.getSize();
-		m_objectToDetail.insert(objToScan.getHandle(), objectDetailsIndex);
+		int objectDetailsIndex = m_detailIndexFromObject.getSize();
+		m_detailIndexFromObject.insert(objToScan.getHandle(), objectDetailsIndex);
 		ObjectDetails& details = m_details.expandOne();
 		details.m_handle = objToScan.getHandle();
-		details.m_flagsOffset = m_flagBytes.getSize();
-		details.m_objectRememberTag = curTodo.m_mode ? -1 : m_nextRememberTag++;
-		hkUint8* bf = m_flagBytes.expandBy(memberFlags.getNumBytes());
+		details.m_flagsOffset = m_bitfieldBuf.getSize();
+		details.m_objectRememberTag = curTodo.m_mode ? -1 : m_currentRememberTag++;
+		hkUint8* bf = m_bitfieldBuf.expandBy(memberFlags.getNumBytes());
 		memberFlags.toBytes(bf);
 
 		Writer_scanObjectForPointers(this, objToScan, objsTodo, 0);
@@ -763,20 +763,20 @@ hkDataObject Writer::ListenerCache::callListenerAndCache(const hkDataObject& obj
 	if (m_listener && !object.isNull())
 	{
 		hkDataObject_Handle h = object.getHandle();
-		int index = m_handleToIndex.getWithDefault(h, -1);
+		int index = m_indexFromHandle.getWithDefault(h, -1);
 		if (index == -1)
 		{
 			hkDataObject newObject = m_listener->addDataObjectCallback(object);
 			if (newObject != object)
 			{
-				m_handleToIndex.insert(h, m_objects.getSize());
-				m_objects.expandOne() = new hkDataObject(newObject);
+				m_indexFromHandle.insert(h, m_cachedObjects.getSize());
+				m_cachedObjects.expandOne() = new hkDataObject(newObject);
 				return hkDataObject(newObject);
 			}
 		}
 		else
 		{
-			return hkDataObject(m_objects[index]->getImplementation());
+			return hkDataObject(m_cachedObjects[index]->getImplementation());
 		}
 	}
 	return hkDataObject(object);

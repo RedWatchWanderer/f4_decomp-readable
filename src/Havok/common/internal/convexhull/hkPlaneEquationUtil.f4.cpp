@@ -79,10 +79,10 @@ class hkPlaneEquationUtil {
         int m_planeA, m_planeB, m_planeC;
     };
     struct PlanePair {
-        int lower, upper;
+        int m_first, m_second;
         PlanePair() {}
-        PlanePair(int a, int b) : lower(a), upper(b) {}
-        bool operator==(const PlanePair &rhs) const { return lower == rhs.lower && upper == rhs.upper; }
+        PlanePair(int a, int b) : m_first(a), m_second(b) {}
+        bool operator==(const PlanePair &rhs) const { return m_first == rhs.m_first && m_second == rhs.m_second; }
     };
     static hkResult findPlanarIntersections(const hkVector4f &, const hkArray<hkVector4f> &, int, int,
                                             IntersectionPoint &, IntersectionPoint &);
@@ -109,13 +109,13 @@ hkResult hkPlaneEquationUtil::getStartingPoint(const hkArray<hkVector4f> &planeE
                         nearlyParallelPlaneLower = i;
                         nearlyParallelPlaneUpper = j;
                         best = dot;
-                        usedPlaneEquation.lower = i;
-                        usedPlaneEquation.upper = j;
+                        usedPlaneEquation.m_first = i;
+                        usedPlaneEquation.m_second = j;
                     }
                 }
             }
         }
-        if (usedPlaneEquation.lower == -1)
+        if (usedPlaneEquation.m_first == -1)
             return HK_FAILURE;
         usedPlaneEquations.pushBack(usedPlaneEquation);
         const hkVector4f &upperPlane = planeEquations[nearlyParallelPlaneUpper];

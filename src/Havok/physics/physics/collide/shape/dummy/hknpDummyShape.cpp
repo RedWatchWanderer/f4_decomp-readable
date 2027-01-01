@@ -119,16 +119,16 @@ void hknpShape_dtor(void* self);
 
 struct hknpDummyShape {
     uint8_t unknown00[0x50];
-    hknpShapeSignals tail;   // 0x50
+    hknpShapeSignals m_signals;   // 0x50
 };
 
 // Destroys the shape's tail and then its base.  src: reasoned name (RTTI: hknpDummyShape)
 void hknpDummyShape_dtor(hknpDummyShape* self)
 {
     *(void**)self = hknpDummyShape_vftable;
-    hkSignal0_fire_hknpCompoundShape_2(&self->tail.m_shapeDestroyed);
-    hkSignal_destroy(&self->tail.m_shapeDestroyed);
-    hkSignal_destroy(&self->tail.m_shapeMutated);
+    hkSignal0_fire_hknpCompoundShape_2(&self->m_signals.m_shapeDestroyed);
+    hkSignal_destroy(&self->m_signals.m_shapeDestroyed);
+    hkSignal_destroy(&self->m_signals.m_shapeMutated);
     hknpShape_dtor(self);
 }
 }   // namespace ns_hknpDummyShape_dtor
@@ -273,8 +273,8 @@ struct Word50Holder
     uint64_t unk00; // 000
     uint64_t unk08; // 008
     uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
+    uint64_t m_userData; // 018
+    uint64_t m_properties; // 020
     uint64_t unk28; // 028
     uint64_t unk30; // 030
     uint64_t unk38; // 038

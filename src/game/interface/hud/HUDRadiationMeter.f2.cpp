@@ -32,7 +32,7 @@ public:
     int  SPrintF(const char* apFormat, ...);
     bool Set(const char* apString, uint64_t auiMaxLen = 0);
 
-    T        cBuffer[N];     // +0x00
+    T        pMemberString[N];     // +0x00
     T*       pString;        // +0x10
     uint32_t uiLength;       // +0x18
 };

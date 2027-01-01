@@ -215,21 +215,21 @@ class NiNode;
 
 class NiUpdateData {
 public:
-    NiUpdateData(float afTime = 0.0f, uint64_t auiFlags = 0) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0) {}
+    NiUpdateData(float afTime = 0.0f, uint64_t auiFlags = 0) : fTime(afTime), pCamera(0), uiFlags(auiFlags), FadeNodeDepth(0) {}
 
     float fTime;                 // 0x0
     NiCamera* pCamera;           // 0x8
     uint64_t uiFlags;            // 0x10
-    uint32_t uiRenderObjects;    // 0x18
+    uint32_t FadeNodeDepth;    // 0x18
 };
 
 class NiAVObject : public NiRefObject {
 public:
     void Update(NiUpdateData& arData);
 
-    uint64_t uiUnk10;        // 0x10
-    uint64_t uiUnk18;        // 0x18
-    uint64_t uiUnk20;        // 0x20
+    uint64_t m_kName;        // 0x10
+    uint64_t m_spControllers;        // 0x18
+    uint64_t pExtra;        // 0x20
     NiNode* m_pkParent;      // 0x28
     NiTransform m_kLocal;    // 0x30
     NiTransform m_kWorld;    // 0x70
@@ -290,7 +290,7 @@ public:
     const NiPoint3A& GetPosition() const { return data.Location; }
     void DecRefCount() { kHandleRefObject.DecRefCount(); }
 
-    uint64_t uiUnk08;   // 0x8
+    uint64_t SourceFiles;   // 0x8
     uint64_t uiUnk10;   // 0x10
     uint64_t uiUnk18;   // 0x18
     BSHandleRefObject kHandleRefObject;   // 0x20 (the BSHandleRefObject base)
@@ -300,14 +300,14 @@ public:
     uint64_t uiUnk48;   // 0x48
     uint64_t uiUnk50;   // 0x50
     uint64_t uiUnk58;   // 0x58
-    uint64_t uiUnk60;   // 0x60
-    uint64_t uiUnk68;   // 0x68
+    uint64_t mLock;   // 0x60
+    uint64_t pSinksA_pBuffer;   // 0x68
     uint64_t uiUnk70;   // 0x70
     uint64_t uiUnk78;   // 0x78
-    uint64_t uiUnk80;   // 0x80
+    uint64_t pPendingRegistersA_pBuffer;   // 0x80
     uint64_t uiUnk88;   // 0x88
     uint64_t uiUnk90;   // 0x90
-    uint64_t uiUnk98;   // 0x98
+    uint64_t pPendingUnregistersA_pBuffer;   // 0x98
     uint64_t uiUnkA0;   // 0xa0
     uint64_t uiUnkA8;   // 0xa8
     uint64_t uiUnkB0;   // 0xb0
@@ -324,7 +324,7 @@ public:
     void Show1stPerson(bool abShow);
     void UpdateISM(unsigned short ausIndex, float afStrength);
 
-    uint64_t uiUnk08;   // 0x8
+    uint64_t SourceFiles;   // 0x8
     uint64_t uiUnk10;   // 0x10
     uint64_t uiUnk18;   // 0x18
     uint64_t uiUnk20;   // 0x20
@@ -335,30 +335,30 @@ public:
     uint64_t uiUnk48;   // 0x48
     uint64_t uiUnk50;   // 0x50
     uint64_t uiUnk58;   // 0x58
-    uint64_t uiUnk60;   // 0x60
-    uint64_t uiUnk68;   // 0x68
+    uint64_t mLock;   // 0x60
+    uint64_t pSinksA_pBuffer;   // 0x68
     uint64_t uiUnk70;   // 0x70
     uint64_t uiUnk78;   // 0x78
-    uint64_t uiUnk80;   // 0x80
+    uint64_t pPendingRegistersA_pBuffer;   // 0x80
     uint64_t uiUnk88;   // 0x88
     uint64_t uiUnk90;   // 0x90
-    uint64_t uiUnk98;   // 0x98
+    uint64_t pPendingUnregistersA_pBuffer;   // 0x98
     uint64_t uiUnkA0;   // 0xa0
     uint64_t uiUnkA8;   // 0xa8
     uint64_t uiUnkB0;   // 0xb0
-    uint64_t uiUnkB8;   // 0xb8
+    uint64_t pParentCell;   // 0xb8
     uint64_t uiUnkC0;   // 0xc0
     uint64_t uiUnkC8;   // 0xc8
     uint64_t uiUnkD0;   // 0xd0
     uint64_t uiUnkD8;   // 0xd8
-    uint64_t uiUnkE0;   // 0xe0
+    uint64_t data_pObjectReference;   // 0xe0
     uint64_t uiUnkE8;   // 0xe8
-    uint64_t uiUnkF0;   // 0xf0
-    uint64_t uiUnkF8;   // 0xf8
-    uint64_t uiUnk100;   // 0x100
+    uint64_t pLoadedData;   // 0xf0
+    uint64_t pInventoryList;   // 0xf8
+    uint64_t spExtraList;   // 0x100
     uint64_t uiUnk108;   // 0x108
     uint64_t uiUnk110;   // 0x110
-    uint64_t uiUnk118;   // 0x118
+    uint64_t pPostUpdateDispelList;   // 0x118
     uint64_t uiUnk120;   // 0x120
     ActorState kActorState;   // 0x128 (the ActorState base)
 };
@@ -405,12 +405,12 @@ public:
     virtual ~TESCamera();
     bool GetCameraRoot(NiPointer<NiNode>& arRoot);
 
-    float fRotationX;           // 0x8
-    float fRotationY;           // 0xc
+    float RotationInput_x;           // 0x8
+    float RotationInput_y;           // 0xc
     NiPoint3 kTranslation;      // 0x10
-    float fZoom;                // 0x1c
-    NiNode* pCameraRoot;        // 0x20
-    TESCameraState* pCurrentState;   // 0x28
+    float fZoomInput;                // 0x1c
+    NiNode* spCameraRoot;        // 0x20
+    TESCameraState* spCurrentState;   // 0x28
     bool bEnabled;              // 0x30
 };
 
@@ -458,24 +458,24 @@ public:
     uint64_t uiUnk138;   // 0x138
     uint64_t uiUnk140;   // 0x140
     uint64_t uiUnk148;   // 0x148
-    uint64_t uiUnk150;   // 0x150
-    uint64_t uiUnk158;   // 0x158
+    uint64_t spCameraShape;   // 0x150
+    uint64_t spPhysicsWorld;   // 0x158
     uint64_t uiUnk160;   // 0x160
     float fWorldFOV;               // 0x168
-    float fFirstPersonFOV;         // 0x16c
-    float fUnk170;                 // 0x170
-    float fUnk174;                 // 0x174
-    float fUnk178;                 // 0x178
+    float f1stPersonFOV;         // 0x16c
+    float fFOVAdjustCurrent;                 // 0x170
+    float fFOVAdjustTarget;                 // 0x174
+    float fFOVAdjustPerSec;                 // 0x178
     float fFOVAnimatorAdjust;      // 0x17c
     float fCollisionDistPercent;   // 0x180
-    float fUnk184;                 // 0x184
+    float fCurPlayerVisible;                 // 0x184
     uint64_t uiUnk188;   // 0x188
     uint64_t uiUnk190;   // 0x190
     uint64_t uiUnk198;   // 0x198
     uint64_t uiUnk1A0;   // 0x1a0
-    bool bUnk1A8;                  // 0x1a8
-    bool bUnk1A9;                  // 0x1a9
-    bool bFOVAdjusting;            // 0x1aa
+    bool bZeroOutPitch;                  // 0x1a8
+    bool bAdjustFOV;                  // 0x1a9
+    bool bTrailerCameraMode;            // 0x1aa
 };
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;   // PlayerCamera::pinstanceS
@@ -694,7 +694,7 @@ void ThirdPersonState::Update(BSTSmartPointer<TESCameraState>&)
     }
 
     const bool bInIronSights = pPlayer_2->kActorState.nGunState == 6 || pPlayer_2->kActorState.nGunState == 8;
-    if (bInIronSights != bIronSights && !PlayerCamera::GetSingleton()->bFOVAdjusting) {
+    if (bInIronSights != bIronSights && !PlayerCamera::GetSingleton()->bTrailerCameraMode) {
         bIronSights = bInIronSights;
         if (bInIronSights) {
             PlayerCamera* pcamera = PlayerCamera::GetSingleton();

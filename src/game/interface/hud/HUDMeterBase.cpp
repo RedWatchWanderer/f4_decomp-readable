@@ -24,17 +24,17 @@ public:
     GFxValue& Storage() throw() { return *this; }
 
 private:
-    GFxObjectInterface* interface;
-    uint32_t type;
-    bool IsManaged() const { return (type >> 6) & 1; }
-    void* object;
+    GFxObjectInterface* pObjectInterface;
+    uint32_t Type;
+    bool IsManaged() const { return (Type >> 6) & 1; }
+    void* mValue;
 };
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxObjectInterface*, GFxValue*, void*) throw();
 
 inline GFxValue::~GFxValue() throw() {
     if (IsManaged())
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(interface, this, object);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
 }
 
 GFxValue* BSGFxObject_GetMember(GFxValue*, GFxValue&, const char*) throw();
@@ -77,8 +77,8 @@ public:
     virtual void ProcessEvent();
 
 protected:
-    unsigned char effects[0x38];
-    DisplayChildren children;
+    unsigned char ShaderFX[0x38];
+    DisplayChildren ShaderFXObjectsA;
     void* effectOwner;
 };
 
@@ -108,26 +108,26 @@ public:
     virtual void ProcessEvent();
 
 private:
-    DisplayTarget label;
-    DisplayTarget meterBar;
-    DisplayTarget bracket;
-    DisplayTarget* optionalClip;
+    DisplayTarget DisplayText;
+    DisplayTarget BarMC;
+    DisplayTarget BracketMC;
+    DisplayTarget* OptionalBarMC;
     void* optionalState;
-    bool initialized;
+    bool CurrentLabelText_hasValue;
 };
 
 HUDMeterBase::HUDMeterBase(const GFxValue& parent, void* context, void* options) throw()
     : HUDComponentBase_ctor_(parent, context, options),
-      label(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "DisplayText_tf")),
-      meterBar(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "MeterBar_mc")),
-      bracket(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Bracket_mc"))
+      DisplayText(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "DisplayText_tf")),
+      BarMC(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "MeterBar_mc")),
+      BracketMC(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "Bracket_mc"))
 {
-    BSGFxObject_AcquireOptionalMember_BSGFxShaderFXTarget(&value, &optionalClip, "Optional_mc");
-    initialized = false;
-    children.Add(&label);
-    children.Add(&meterBar);
-    children.Add(&bracket);
-    DisplayTarget* clip = optionalClip;
+    BSGFxObject_AcquireOptionalMember_BSGFxShaderFXTarget(&value, &OptionalBarMC, "Optional_mc");
+    CurrentLabelText_hasValue = false;
+    children.Add(&DisplayText);
+    children.Add(&BarMC);
+    children.Add(&BracketMC);
+    DisplayTarget* clip = OptionalBarMC;
     if (clip)
         children.Add(clip);
 }
@@ -257,20 +257,20 @@ public:
     void HUDMeter_UpdateDisplayObject();
 
     char unk008[0x32c - 8];
-    uint8_t mode;  // 32c
+    uint8_t bForceVisible;  // 32c
 };
 
 // Applies the current mode, then finishes the update.
 void ModedObject::HUDMeter_UpdateDisplayObject()
 {
-    ApplyMode(mode);
+    ApplyMode(bForceVisible);
     HUDComponentBase_UpdateDisplayObject();
 }
 
 // @f4 0x140a4e730  game/interface/hud/HUDMeterBase.cpp:141
 struct CriticalMeterEvent {
     char unknown0[0x18];
-    const void* source;
+    const void* MessageType;
     char unknown1[0x1c];
     unsigned char state;
     char unknown2[3];
@@ -293,14 +293,14 @@ struct HUDCriticalMeter {
     virtual void SetState(unsigned char state);
 
     char unknown[0x320];
-    unsigned meterId;
+    unsigned eHUDMeterType;
 
     bool HUDMeter_ProcessHUDMessage(const CriticalMeterEvent& event);
 };
 
 bool HUDCriticalMeter::HUDMeter_ProcessHUDMessage(const CriticalMeterEvent& event)
 {
-    if (event.source != HUDCRC32_HDT_SET_FORCE_SHOW_METER || event.meterId != meterId) {
+    if (event.MessageType != HUDCRC32_HDT_SET_FORCE_SHOW_METER || event.meterId != eHUDMeterType) {
         return false;
     }
     SetState(event.state);
@@ -340,7 +340,7 @@ namespace ns_HUDMeterBase_lambda_8cb48fd3_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -352,11 +352,11 @@ bool HUDMeterBase_lambda_8cb48fd3_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -413,7 +413,7 @@ struct Base {
 };
 
 struct Ptr {
-    Base* p;
+    Base* _Myptr;
 
     // src: reasoned name
     Ptr* __fastcall MoveAssign(Ptr* rhs);
@@ -421,14 +421,14 @@ struct Ptr {
 
 Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     if (this != rhs) {
-        Base* np = rhs->p;
-        rhs->p = 0;
-        Base* cur = p;
+        Base* np = rhs->_Myptr;
+        rhs->_Myptr = 0;
+        Base* cur = _Myptr;
         if (np != cur) {
             if (cur) {
                 delete cur;
             }
-            p = np;
+            _Myptr = np;
         }
     }
     return this;
@@ -562,17 +562,17 @@ public:
 
 // src: reasoned name. A holder owning one object.
 struct ResetOwningHolder {
-    ResetOwnedObject* object;  // 00
+    ResetOwnedObject* _Myptr;  // 00
 };
 
 // src: reasoned name (an owning pointer's reset, one instance of the template, written out as a free function).
 // Deletes the old object and takes the new one unless they are the same.
 void std_unique_ptr_reset_BSGFxShaderFXTarget(ResetOwningHolder* holder, ResetOwnedObject* object)
 {
-    ResetOwnedObject* old = holder->object;
+    ResetOwnedObject* old = holder->_Myptr;
     if (object != old) {
         delete old;
-        holder->object = object;
+        holder->_Myptr = object;
     }
 }
 

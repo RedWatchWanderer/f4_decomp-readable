@@ -74,7 +74,7 @@ public:
     bool GetSmallFile() const;
 
     char pad00[0x70];
-    char cFileName[0x104];
+    char m_Filename[0x104];
 };
 
 namespace BSContainer {
@@ -226,7 +226,7 @@ void BGSStaticCollection::InitItemImpl()
         return;
     char cid[0x104];
     TESFile* pFile = GetFile(0);
-    const char* pFileName = pFile ? pFile->cFileName : "NONE";
+    const char* pFileName = pFile ? pFile->m_Filename : "NONE";
     uint32_t uiMask = pFile && pFile->GetSmallFile() ? 0xfff : 0xffffff;
     BSsprintf_char_uint64(cid, 0x104, "SCOL\\%s\\CM%08X.NIF", pFileName, uiFormID & uiMask);
     modelSwap.SetModel(cid);
@@ -361,15 +361,15 @@ namespace TESModelDB
     };
 }
 
-struct ModelEntry
+struct BSResource_Entry
 {
 
     unsigned char pad00[0x0c];
-    volatile unsigned int uiCtrl;            // 0x0c // src: PDB 1.10.155
+    volatile unsigned int Ctrl;            // 0x0c // src: PDB 1.10.155
 };
 
-bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(ModelEntry* apEntry);
-int BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(ModelEntry* apEntry);
+bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(BSResource_Entry* apEntry);
+int BSResource_EntryDBBaseUtil_RequestUserCreateAction_BSResourceEntryDB(BSResource_Entry* apEntry);
 int TES_GetLODMult(void* apObject);
 void BSResource_REntryCache_NoOpFunctor_NiNode();
 
@@ -378,8 +378,8 @@ struct ModelReleaseQueue
     struct Bucket
     {
         void* pField00;
-        void* pField08;
-        void* pField10;
+        void* pHead;
+        void* ppTail;
     };
 
     Bucket buckets[512];                     // 0x0000
@@ -395,13 +395,13 @@ struct ModelEntryDB
 
 extern ModelEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
-void BSResource_EntryQueue_Push_NiNode(ModelReleaseQueue::Bucket* apBucket, ModelEntry* apEntry);
+void BSResource_EntryQueue_Push_NiNode(ModelReleaseQueue::Bucket* apBucket, BSResource_Entry* apEntry);
 
-struct ModelHandle
+struct BSResource_RHandleType
 {
-    ModelHandle() : pEntry(nullptr) {}
+    BSResource_RHandleType() : pEntry(nullptr) {}
 
-    ModelEntry* pEntry;                      // 0x00
+    BSResource_Entry* pEntry;                      // 0x00
 };
 
 namespace
@@ -409,7 +409,7 @@ namespace
     class QueuedBGSStaticCollection : public TESModelDB::TESQueuedHandles
     {
     public:
-        ModelHandle hCollectionHandle;       // 0xd0
+        BSResource_RHandleType hCollectionHandle;       // 0xd0
     };
 }
 
@@ -437,15 +437,15 @@ public:
 };
 
 void TESModel_QueueChildData(BGSModelMaterialSwap* apModel, QueuedFile* apParent, unsigned int auiLevel);
-int TESModelDB_Request(BGSModelMaterialSwap* apModel, ModelHandle* ahCollection, QueuedFile* apParent, BSModelDB::DBTraits::ArgsType* apArgs);
+int TESModelDB_Request(BGSModelMaterialSwap* apModel, BSResource_RHandleType* ahCollection, QueuedFile* apParent, BSModelDB::DBTraits::ArgsType* apArgs);
 void BGSStaticCollection_GenerateNIFID(BGSStaticCollection* apCollection, ID* apID, bool abCombine);
-ModelEntry* BSResource_REntryCache_Acquire_NiNode_BSModelDB(void* apCache, ID* apID, void* apNoOpFunctor);
-void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool(TESModelDB::TESQueuedHandles* apCollection, ModelHandle* ahCollection, bool abLoaded, const BSFixedString& arString);
+BSResource_Entry* BSResource_REntryCache_Acquire_NiNode_BSModelDB(void* apCache, ID* apID, void* apNoOpFunctor);
+void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool(TESModelDB::TESQueuedHandles* apCollection, BSResource_RHandleType* ahCollection, bool abLoaded, const BSFixedString& arString);
 
 struct QueueFunctor
 {
-    void* pQueuedCollection;                 // 0x00
-    BSModelDB::DBTraits::ArgsType* pArgs;    // 0x08
+    void* queued;                 // 0x00
+    BSModelDB::DBTraits::ArgsType* args;    // 0x08
 };
 
 void* BSTScatterTableBase_ForEachImpl_lambda_6d69de54(void* apTable, QueueFunctor* apFunctor);
@@ -467,7 +467,7 @@ void BGSStaticCollection::QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile* ap
     args.bCreateFadeNode = 1;
     args.bLoadTextures = 1;
 
-    ModelHandle hcollection;
+    BSResource_RHandleType hcollection;
 
     if (!bUsePreCreatedSCOL_uValue_str || TESModelDB_Request(&modelSwap, &hcollection, apParent, &args) == BSResource::EC_NOT_EXIST)
     {
@@ -476,12 +476,12 @@ void BGSStaticCollection::QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile* ap
         id.uiDir = 0;
         BGSStaticCollection_GenerateNIFID(this, &id, bCombineStaticCollectionArtOnClone_uValue_str);
         int action = 8;
-        ModelEntry* pCachedEntry = BSResource_REntryCache_Acquire_NiNode_BSModelDB(&BSTSingletonSDMBase_pinstanceS_BSModelDB->eCache, &id, (void*)&BSResource_REntryCache_NoOpFunctor_NiNode);
+        BSResource_Entry* pCachedEntry = BSResource_REntryCache_Acquire_NiNode_BSModelDB(&BSTSingletonSDMBase_pinstanceS_BSModelDB->eCache, &id, (void*)&BSResource_REntryCache_NoOpFunctor_NiNode);
         if (pCachedEntry != nullptr)
         {
             if (hcollection.pEntry == pCachedEntry && hcollection.pEntry != nullptr)
             {
-                ModelEntry* pEntry = hcollection.pEntry;
+                BSResource_Entry* pEntry = hcollection.pEntry;
                 hcollection.pEntry = nullptr;
                 if (pEntry != nullptr)
                 {
@@ -499,7 +499,7 @@ void BGSStaticCollection::QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile* ap
         }
         if (pCachedEntry != hcollection.pEntry)
         {
-            ModelEntry* pOldEntry = hcollection.pEntry;
+            BSResource_Entry* pOldEntry = hcollection.pEntry;
             hcollection.pEntry = pCachedEntry;
             if (pOldEntry != nullptr)
             {
@@ -519,13 +519,13 @@ void BGSStaticCollection::QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile* ap
             QueuedBGSStaticCollection* pQueuedCollection = queuedCollection.operator->().pPtr;
             if (hcollection.pEntry != pQueuedCollection->hCollectionHandle.pEntry)
             {
-                ModelEntry* pQueuedEntry = pQueuedCollection->hCollectionHandle.pEntry;
+                BSResource_Entry* pQueuedEntry = pQueuedCollection->hCollectionHandle.pEntry;
                 pQueuedCollection->hCollectionHandle.pEntry = hcollection.pEntry;
                 hcollection.pEntry = pQueuedEntry;
             }
             QueueFunctor functor;
-            functor.pQueuedCollection = &queuedCollection;
-            functor.pArgs = &args;
+            functor.queued = &queuedCollection;
+            functor.args = &args;
             BSTScatterTableBase_ForEachImpl_lambda_6d69de54((unsigned char*)pDataMap + 8, &functor);
         }
     }
@@ -537,13 +537,13 @@ void BGSStaticCollection::QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile* ap
         bool bLoaded = false;
         if (hcollection.pEntry != nullptr)
         {
-            unsigned int state = hcollection.pEntry->uiCtrl & 0x70000000;
+            unsigned int state = hcollection.pEntry->Ctrl & 0x70000000;
             bLoaded = state == 0x10000000 || state == 0x20000000;
         }
         BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool(pHandles, &hcollection, bLoaded, BSFixedString());
     }
 
-    ModelEntry* pEntry = hcollection.pEntry;
+    BSResource_Entry* pEntry = hcollection.pEntry;
     if (pEntry != nullptr)
     {
         ModelEntryDB* pDB = BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -708,15 +708,15 @@ class BSFadeNode : public NiNode
 {
 public:
     uint64_t kLightData[5];   // 0x140 BSShaderPropertyLightData
-    void* kGeomArrayData;   // 0x168
-    uint32_t kGeomArrayCapacity;   // 0x170
+    void* kGeomArray_pBuffer;   // 0x168
+    uint32_t kGeomArray_iAllocSize;   // 0x170
     uint32_t kGeomArrayPad174;   // 0x174
-    uint32_t kGeomArraySize;   // 0x178
+    uint32_t kGeomArray_iSize;   // 0x178
     uint32_t kGeomArrayPad17c;   // 0x17c
-    void* MergedGeomBoundsData;   // 0x180
-    uint32_t MergedGeomBoundsCapacity;   // 0x188
+    void* MergedGeomBounds_pBuffer;   // 0x180
+    uint32_t MergedGeomBounds_iAllocSize;   // 0x188
     uint32_t MergedGeomBoundsPad18c;   // 0x18c
-    uint32_t MergedGeomBoundsSize;   // 0x190
+    uint32_t MergedGeomBounds_iSize;   // 0x190
     uint32_t MergedGeomBoundsPad194;   // 0x194
     float fNearDistSqr;   // 0x198
     float fFarDistSqr;   // 0x19c
@@ -796,7 +796,7 @@ class NiExtraDataContainer : public BSTArray<NiPointer<NiExtraData>, BSTArrayHea
 public:
     static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
-    ~NiExtraDataContainer() { BSAutoWriteLock kGuard(kLock); }
+    ~NiExtraDataContainer() { BSAutoWriteLock kGuard(Lock); }
 
 protected:
     NiExtraDataContainer(unsigned int auiSize);
@@ -806,13 +806,13 @@ protected:
 private:
     void CheckLargeSize() const;
 
-    BSReadWriteLock kLock;   // 0x18
+    BSReadWriteLock Lock;   // 0x18
 };
 
 // NiExtraDataContainer::GetOrCreate, instantiated in this file for the creating lambda
 NiExtraData* NiExtraDataContainer::GetOrCreate(const BSFixedString& arKey, const CreateBSXFlags& arFunc)
 {
-    BSAutoWriteLock kGuard(kLock);
+    BSAutoWriteLock kGuard(Lock);
     NiExtraData* pData;
     int iIndex = FindIndex(arKey);
     if (iIndex >= 0)
@@ -1008,13 +1008,13 @@ public:
         uint64_t unk58;
     };
 
-    BSMeshCombiner() : bCombined(false) {}
+    BSMeshCombiner() : bGenerateExtra(false) {}
 
     NiNode* DoCombine(const char* apName);
 
-    BSTArray<DescEntry, BSTArrayHeapAllocator> kDescA;   // 0x00
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> kObjectA;   // 0x18
-    bool bCombined;   // 0x30
+    BSTArray<DescEntry, BSTArrayHeapAllocator> entries;   // 0x00
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> markers;   // 0x18
+    bool bGenerateExtra;   // 0x30
 };
 
 
@@ -1125,7 +1125,7 @@ public:
     uint32_t uiSize;   // 0x0c
     uint32_t uiFree;   // 0x10
     uint32_t uiLastFree;   // 0x14
-    Entry* pSentinel;   // 0x18
+    Entry* pTerminator;   // 0x18
     uint64_t unk20;   // 0x20
     Entry* pTable;   // 0x28
 };
@@ -1302,7 +1302,7 @@ namespace BSResource {
     template <class TData, class TArgs>
     class Entry : public EntryBase {
     public:
-        TData data;
+        TData Data;
     };
 
     template <class TEntry, class TDB>
@@ -1349,7 +1349,7 @@ bool BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_fc72efbd(
             ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
             NiPointer<NiNode> spObject;
             arCreate(spObject);
-            arHandle.pEntry->data = spObject;
+            arHandle.pEntry->Data = spObject;
             BSResource::EntryDBBaseUtil::PostDemandEntryAction(arHandle.pEntry);
             bResult = true;
         }
@@ -1430,26 +1430,26 @@ public:
         public:
             HandleArray(uint32_t count);
             static void* operator new(size_t size) { return HeapAllocate(size); }
-            uint32_t refCount;
+            uint32_t uiRefCount;
             uint32_t unk04;
-            void* unk08[3];
+            void* HandleA[3];
         };
 
         RootFacade(uint32_t count);
         virtual ~RootFacade() {}
 
-        HandleArray* handles;
-        void* unk1c8;
+        HandleArray* spHandleA;
+        void* RootHandle;
     };
 };
 
 BGSStaticCollection::RootFacade::RootFacade(uint32_t auiHandleCount)
 {
     HandleArray* array = new HandleArray(auiHandleCount);
-    handles = array;
+    spHandleA = array;
     if (array)
-        _InterlockedIncrement((long*)&array->refCount);
-    unk1c8 = 0;
+        _InterlockedIncrement((long*)&array->uiRefCount);
+    RootHandle = 0;
 }
 }   // namespace ns_BGSStaticCollection_RootFacade_ctor_uint
 

@@ -16,9 +16,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
@@ -44,8 +44,8 @@ public:
     // src: symbol map (TESRegionObject::REGION_OBJECT_FILE_DATA)
     struct REGION_OBJECT_FILE_DATA
     {
-        uint32_t m_object;          // 00
-        int16_t m_parentIndex;      // 04
+        uint32_t iFormID;          // 00
+        int16_t sParentIndex;      // 04
         uint8_t pad06[0x34 - 0x06];
     };
 
@@ -56,7 +56,7 @@ public:
     TESRegionObject* TESRegionObject_ctor_REGION_OBJECT_FILE_DATA(TESRegionObject* parent, REGION_OBJECT_FILE_DATA* data);   // constructor
 
     uint8_t pad08[0x40 - 0x08];
-    TESRegionObjectList* m_children;    // 40
+    TESRegionObjectList* pChildren;    // 40
     uint8_t pad48[0x50 - 0x48];
 };
 
@@ -172,7 +172,7 @@ bool TESRegionDataObjects::LoadRegionDataObjects(TESFile* apFile)
 {
     if (!apFile || apFile->GetTESChunk() != CHUNK_RDOT)
         return false;
-    const uint32_t size = apFile->m_chunkSize;
+    const uint32_t size = apFile->m_actualChunkSize;
     const uint32_t count = size / (uint32_t)sizeof(TESRegionObject::REGION_OBJECT_FILE_DATA);
     const uint32_t remainder = size % (uint32_t)sizeof(TESRegionObject::REGION_OBJECT_FILE_DATA);
     if (!count)
@@ -187,8 +187,8 @@ bool TESRegionDataObjects::LoadRegionDataObjects(TESFile* apFile)
     memset(objects, 0, count * 4);
     for (uint32_t i = 0; i < count; ++i) {
         TESRegionObject* parent;
-        if (data[i].m_parentIndex >= 0) {
-            parent = objects[data[i].m_parentIndex];
+        if (data[i].sParentIndex >= 0) {
+            parent = objects[data[i].sParentIndex];
             if (!parent)
                 continue;
         } else {
@@ -199,7 +199,7 @@ bool TESRegionDataObjects::LoadRegionDataObjects(TESFile* apFile)
         objects[i] = object;
         if (object && object->GetObjectA()) {
             if (parent)
-                parent->m_children->Add(objects[i]);
+                parent->pChildren->Add(objects[i]);
             else {
                 TESRegionObjectList* list = GetObjectList();
                 list->Add(objects[i]);

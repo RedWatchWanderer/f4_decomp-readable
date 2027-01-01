@@ -53,8 +53,8 @@ struct hclSimClothData {
   };
   char particleData[184];
   struct ConstraintSets {
-    const hclConstraintSet **data;
-    int size, capacity;
+    const hclConstraintSet **m_data;
+    int m_size, m_capacityAndFlags;
   } m_staticConstraintSets;
 };
 class hclSimClothInstance {
@@ -62,12 +62,12 @@ public:
   char objectHeader[16];
   const hclSimClothData *m_simClothData;
   struct Positions {
-    const char *data;
-    int size, capacity;
+    const char *m_data;
+    int m_size, m_capacityAndFlags;
   } m_particlePositions;
   char particleState[152];
   char m_runtimeData[268];
-  int m_stiffnessModel;
+  int m_constraintStiffnessModelType;
   float m_slowMotionFactor, m_worldSteppingFactor;
   const hclSimClothData::OverridableSimulationInfo &getSimulationInfo() const;
 };
@@ -83,7 +83,7 @@ public:
   unsigned m_simClothIndex, m_subSteps;
   int m_numberOfSolveIterations;
   int *m_constraintExecution;
-  int m_numExecutions, m_capacity;
+  int m_constraintExecution_m_size, m_constraintExecution_m_capacityAndFlags;
   bool m_adaptConstraintStiffness;
   void _collideAndSolveTaskCpu(const hclClothInstance *, hclSimClothInstance *,
                                float) const;
@@ -96,13 +96,13 @@ void hclSimulateOperator::_solveTaskCpu(const hclClothInstance *clothInstance,
                                         float timeStep,
                                         unsigned subStepIndex) const {
   hkMonitorStream::getInstance().timer("TtSolve");
-  const char *pos = simClothInstance->m_particlePositions.data;
-  int count = simClothInstance->m_particlePositions.size / 8;
+  const char *pos = simClothInstance->m_particlePositions.m_data;
+  int count = simClothInstance->m_particlePositions.m_size / 8;
   for (int i = 0; i < count; ++i)
     _mm_prefetch(pos + i * 128, _MM_HINT_NTA);
   hclConstraintStiffnessModelUtil::Type model =
       static_cast<hclConstraintStiffnessModelUtil::Type>(
-          simClothInstance->m_stiffnessModel);
+          simClothInstance->m_constraintStiffnessModelType);
   float slow = simClothInstance->m_slowMotionFactor,
         stepping = simClothInstance->m_worldSteppingFactor;
   if (model == hclConstraintStiffnessModelUtil::Normal &&
@@ -115,8 +115,8 @@ void hclSimulateOperator::_solveTaskCpu(const hclClothInstance *clothInstance,
   const hclSimClothData::ConstraintSets &sets =
       simClothInstance->m_simClothData->m_staticConstraintSets;
   for (int iteration = 0; iteration < m_numberOfSolveIterations; ++iteration) {
-    for (int i = 0; i < sets.size; ++i) {
-      const hclConstraintSet *set = sets.data[i];
+    for (int i = 0; i < sets.m_size; ++i) {
+      const hclConstraintSet *set = sets.m_data[i];
       float stiffness = hclConstraintStiffnessModelUtil::getStiffness(
           set, model, subStepIndex, steps, slow, stepping);
       set->solve(simClothInstance, clothInstance, i, stiffness, adapt);
@@ -172,10 +172,10 @@ struct hclSimClothData {
     bool m_pinchDetectionEnabled;
   };
   char particleData[184];
-  const hclConstraintSet **m_constraintSets;
-  int m_numSets, m_capacity;
+  const hclConstraintSet **m_staticConstraintSets_m_data;
+  int m_staticConstraintSets_m_size, m_staticConstraintSets_m_capacityAndFlags;
   const hclConstraintSet **m_antiPinchConstraintSets;
-  int m_numAntiPinchSets;
+  int m_antiPinchConstraintSets_m_size;
 };
 class hclSimClothInstance {
 public:
@@ -183,18 +183,18 @@ public:
   const hclSimClothData *m_simClothData;
   char particleState[168];
   struct AntiPinchData {
-    int m_index;
+    int m_constraintSetIndex;
     hclAntiPinchConstraintInstanceData *m_data;
   };
   AntiPinchData *m_antiPinchConstraintInstanceDatas;
-  int m_numAntiPinchSets;
+  int m_antiPinchConstraintInstanceDatas_m_size;
   char runtimeData[256];
-  int m_stiffnessModel;
+  int m_constraintStiffnessModelType;
   float m_slowMotionFactor, m_worldSteppingFactor;
   const hclSimClothData::OverridableSimulationInfo &getSimulationInfo() const;
   hclAntiPinchConstraintInstanceData *antiPinchData(int index) const {
-    for (int i = 0; i < m_numAntiPinchSets; ++i)
-      if (m_antiPinchConstraintInstanceDatas[i].m_index == index)
+    for (int i = 0; i < m_antiPinchConstraintInstanceDatas_m_size; ++i)
+      if (m_antiPinchConstraintInstanceDatas[i].m_constraintSetIndex == index)
         return m_antiPinchConstraintInstanceDatas[i].m_data;
     return 0;
   }
@@ -211,7 +211,7 @@ public:
   unsigned m_simClothIndex, m_subSteps;
   int m_numberOfSolveIterations;
   int *m_constraintExecution;
-  int m_numExecutions, m_capacity;
+  int m_constraintExecution_m_size, m_constraintExecution_m_capacityAndFlags;
   bool m_adaptConstraintStiffness;
   void _collideAndSolveTaskCpu(const hclClothInstance *, hclSimClothInstance *,
                                float) const;
@@ -225,10 +225,10 @@ void hclSimulateOperator::_solveTaskOrderedCpu(
     unsigned subStepIndex) const {
   hkMonitorStream::getInstance().timer("TtSolve");
   const hclConstraintSet *const *const &constraints =
-      simClothInstance->m_simClothData->m_constraintSets;
+      simClothInstance->m_simClothData->m_staticConstraintSets_m_data;
   hclConstraintStiffnessModelUtil::Type model =
       static_cast<hclConstraintStiffnessModelUtil::Type>(
-          simClothInstance->m_stiffnessModel);
+          simClothInstance->m_constraintStiffnessModelType);
   float slow = simClothInstance->m_slowMotionFactor,
         stepping = simClothInstance->m_worldSteppingFactor;
   if (model == hclConstraintStiffnessModelUtil::Normal &&
@@ -239,7 +239,7 @@ void hclSimulateOperator::_solveTaskOrderedCpu(
     steps = m_subSteps;
   bool adapt = steps != 1 || slow != 1.f || stepping != 1.f;
   for (int iteration = 0; iteration < m_numberOfSolveIterations; ++iteration)
-    for (int i = 0; i < m_numExecutions; ++i) {
+    for (int i = 0; i < m_constraintExecution_m_size; ++i) {
       if (m_constraintExecution[i] == -1)
         _collideAndSolveTaskCpu(clothInstance, simClothInstance, timeStep);
       else {
@@ -251,7 +251,7 @@ void hclSimulateOperator::_solveTaskOrderedCpu(
       }
     }
   if (simClothInstance->getSimulationInfo().m_pinchDetectionEnabled)
-    for (int i = 0; i < simClothInstance->m_simClothData->m_numAntiPinchSets;
+    for (int i = 0; i < simClothInstance->m_simClothData->m_antiPinchConstraintSets_m_size;
          ++i)
       if (simClothInstance->m_simClothData->m_antiPinchConstraintSets[i]
               ->m_type == HCL_CONSTRAINTSET_ANTI_PINCH)

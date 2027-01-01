@@ -61,7 +61,7 @@ struct TableType
 };
 
 // Scaleform HashSetBase<Resource*, ResourcePtrHashFunc, ...>
-class Set
+class Scaleform_HashSetBase
 {
 public:
     int64_t Scaleform_HashSetBase_findIndexCore_Resource(Resource* const& key, uint64_t hashValue) const;     // findIndexCore
@@ -71,7 +71,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1421265f0
-Resource** Set::Scaleform_HashSetBase_Get_Resource(Resource* const& key)
+Resource** Scaleform_HashSetBase::Scaleform_HashSetBase_Get_Resource(Resource* const& key)
 {
     TableType* table = pTable;
     if (table)
@@ -425,10 +425,10 @@ extern void Scaleform_HashSetBase_setRawCapacity_Resource(void* self, void* pmem
 namespace Scaleform {
 
 struct Entry {
-    intptr_t NextInChain;
-    uint64_t Value;
-    Entry(const Entry& o) : NextInChain(o.NextInChain), Value(o.Value) {}
-    void SetValue(const uint64_t& key) { Value = key; }
+    intptr_t EntryCount;
+    uint64_t SizeMask;
+    Entry(const Entry& o) : EntryCount(o.EntryCount), SizeMask(o.SizeMask) {}
+    void SetValue(const uint64_t& key) { SizeMask = key; }
 };
 
 struct TableType {
@@ -453,29 +453,29 @@ void HashSetBase::add(void* pmemAddr, const uint64_t& key, size_t hashValue) {
     hashValue &= pTable->SizeMask;
     pTable->EntryCount++;
     Entry* pe = &E(hashValue);
-    if (pe->NextInChain == -2) {
-        pe->NextInChain = -1;
+    if (pe->EntryCount == -2) {
+        pe->EntryCount = -1;
         pe->SetValue(key);
     } else {
         size_t blankIndex = hashValue;
         do {
             blankIndex = (blankIndex + 1) & pTable->SizeMask;
-        } while (E(blankIndex).NextInChain != -2);
+        } while (E(blankIndex).EntryCount != -2);
         Entry* pblank = &E(blankIndex);
-        size_t naturalIndex = (((size_t)pe->Value >> 6) ^ (size_t)pe->Value) & pTable->SizeMask;
+        size_t naturalIndex = (((size_t)pe->SizeMask >> 6) ^ (size_t)pe->SizeMask) & pTable->SizeMask;
         if (naturalIndex == hashValue) {
             new (pblank) Entry(*pe);
             pe->SetValue(key);
-            pe->NextInChain = (intptr_t)blankIndex;
+            pe->EntryCount = (intptr_t)blankIndex;
         } else {
             Entry* pprev = &E(naturalIndex);
-            while (pprev->NextInChain != (intptr_t)hashValue) {
-                pprev = &E(pprev->NextInChain);
+            while (pprev->EntryCount != (intptr_t)hashValue) {
+                pprev = &E(pprev->EntryCount);
             }
             new (pblank) Entry(*pe);
-            pprev->NextInChain = (intptr_t)blankIndex;
+            pprev->EntryCount = (intptr_t)blankIndex;
             pe->SetValue(key);
-            pe->NextInChain = -1;
+            pe->EntryCount = -1;
         }
     }
 }
@@ -1041,7 +1041,7 @@ template __int64 Table::findIndexCore<Scaleform::GFx::ResourceKey>(
 // @f4 0x142127000  Scaleform/gfx/GFx_Resource.cpp:509
 namespace ns_Scaleform_GFx_ResourceFileInfo_ctor {
 struct ResourceFileInfo;
-struct Object2;
+struct Scaleform_GFx_ResourceFileInfo;
 
 struct ResourceFileInfo
 {
@@ -1054,25 +1054,25 @@ struct ResourceFileInfo
     unsigned char m20; // +0x20
 };
 
-struct Object2
+struct Scaleform_GFx_ResourceFileInfo
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int Format; // +0x10
     uint8_t pad14[0x4];
-    void* m18; // +0x18
+    void* pExporterInfo; // +0x18
     unsigned char m20; // +0x20
 };
 
 extern unsigned char Scaleform_GFx_ResourceFileInfo_vftable[];
 void Scaleform_String_ctor_SF_String(void*, void*);
 
-void* Scaleform_GFx_ResourceFileInfo_ctor(ResourceFileInfo* apArg1, Object2* src)
+void* Scaleform_GFx_ResourceFileInfo_ctor(ResourceFileInfo* apArg1, Scaleform_GFx_ResourceFileInfo* src)
 {
     apArg1->RefCount = 1;
     apArg1->m0 = Scaleform_GFx_ResourceFileInfo_vftable;
     Scaleform_String_ctor_SF_String(&apArg1->m20, &src->m20);
-    apArg1->Format = src->m10;
-    apArg1->pExporterInfo = src->m18;
+    apArg1->Format = src->Format;
+    apArg1->pExporterInfo = src->pExporterInfo;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceFileInfo_ctor
@@ -1110,12 +1110,12 @@ void* Scaleform_GFx_ResourceFileInfo_ctor_2(ResourceFileInfo* apArg1)
 namespace ns_Scaleform_GFx_ResourceKey_ctor {
 struct ResourceKey;
 struct KeyInterface;
-struct Object3;
+struct Scaleform_GFx_ResourceKey;
 
 struct ResourceKey
 {
-    KeyInterface* m0; // +0x0
-    void* m8; // +0x8
+    KeyInterface* pKeyInterface; // +0x0
+    void* hKeyData; // +0x8
 };
 
 struct KeyInterface
@@ -1124,21 +1124,21 @@ struct KeyInterface
     virtual void AddRef(void*);
 };
 
-struct Object3
+struct Scaleform_GFx_ResourceKey
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pKeyInterface; // +0x0
+    void* hKeyData; // +0x8
 };
 
 
-void* Scaleform_GFx_ResourceKey_ctor(Object3* apArg1, ResourceKey* src)
+void* Scaleform_GFx_ResourceKey_ctor(Scaleform_GFx_ResourceKey* apArg1, ResourceKey* src)
 {
-    if (src->m0 != 0)
+    if (src->pKeyInterface != 0)
     {
-        src->m0->AddRef(src->m8);
+        src->pKeyInterface->AddRef(src->hKeyData);
     }
-    apArg1->m0 = src->m0;
-    apArg1->m8 = src->m8;
+    apArg1->pKeyInterface = src->pKeyInterface;
+    apArg1->hKeyData = src->hKeyData;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceKey_ctor
@@ -1179,15 +1179,15 @@ struct ResourceKey;
 
 struct ResourceKey
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pKeyInterface; // +0x0
+    void* hKeyData; // +0x8
 };
 
 
 ResourceKey* Scaleform_GFx_ResourceKey_ctor_2(ResourceKey* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->pKeyInterface = 0;
+    apArg1->hKeyData = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceKey_ctor_2
@@ -1430,9 +1430,9 @@ struct Buffer
     Entry entries[1];
 };
 
-struct Object
+struct Scaleform_HashSet
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -1454,19 +1454,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSet_dtor_Resource(Object* object)
+void Scaleform_HashSet_dtor_Resource(Scaleform_HashSet* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->entries[i].unknown000 != -2)
-                object->buffer->entries[i].unknown000 = -2;
+            if (object->pTable->entries[i].unknown000 != -2)
+                object->pTable->entries[i].unknown000 = -2;
         }
-        if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
-        object->buffer = NULL;
+        if (object->pTable != NULL)
+            Scaleform_Memory_pGlobalHeap->Free(object->pTable);
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSet_dtor_Resource
@@ -1596,9 +1596,9 @@ struct Buffer
     Entry entries[1];
 };
 
-struct Object
+struct Scaleform_HashSetBase
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -1620,19 +1620,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_dtor_Resource(Object* object)
+void Scaleform_HashSetBase_dtor_Resource(Scaleform_HashSetBase* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->entries[i].unknown000 != -2)
-                object->buffer->entries[i].unknown000 = -2;
+            if (object->pTable->entries[i].unknown000 != -2)
+                object->pTable->entries[i].unknown000 = -2;
         }
-        if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
-        object->buffer = NULL;
+        if (object->pTable != NULL)
+            Scaleform_Memory_pGlobalHeap->Free(object->pTable);
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_Resource
@@ -1760,9 +1760,9 @@ struct Buffer
     Entry entries[1];
 };
 
-struct Object
+struct Scaleform_HashSetUncached
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -1784,19 +1784,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetUncached_dtor(Object* object)
+void Scaleform_HashSetUncached_dtor(Scaleform_HashSetUncached* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->entries[i].unknown000 != -2)
-                object->buffer->entries[i].unknown000 = -2;
+            if (object->pTable->entries[i].unknown000 != -2)
+                object->pTable->entries[i].unknown000 = -2;
         }
-        if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
-        object->buffer = NULL;
+        if (object->pTable != NULL)
+            Scaleform_Memory_pGlobalHeap->Free(object->pTable);
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSetUncached_dtor
@@ -1812,7 +1812,7 @@ struct RefCountedBlock
 struct ResourceFileInfo
 {
     uint8_t unk00[0x20];
-    uintptr_t block;
+    uintptr_t FileName;
 };
 
 struct MemoryHeap
@@ -1838,7 +1838,7 @@ void Scaleform_RefCountNTSImplCore_dtor(ResourceFileInfo* owner);
 
 void Scaleform_GFx_ResourceFileInfo_dtor(ResourceFileInfo* owner)
 {
-    RefCountedBlock* block = (RefCountedBlock*)(owner->block & 0xfffffffffffffffc);
+    RefCountedBlock* block = (RefCountedBlock*)(owner->FileName & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&block->refCount) == 0)
         Scaleform_Memory_pGlobalHeap->Free(block);
     Scaleform_RefCountNTSImplCore_dtor(owner);
@@ -1882,24 +1882,24 @@ struct Table
     TableEntry entries[1];
 };
 
-struct TableRef
+struct Scaleform_HashSetUncached
 {
-    Table* table;
+    Table* pTable;
 
     void Clear()
     {
-        if (table)
+        if (pTable)
         {
-            uint64_t last = table->lastIndex;
+            uint64_t last = pTable->lastIndex;
             for (uint64_t index = 0; index <= last; ++index)
             {
-                TableEntry* entries = table->entries;
+                TableEntry* entries = pTable->entries;
                 if (entries[index].key != -2)
                     entries[index].key = -2;
             }
-            if (table)
-                ((MemoryHeap*)(*&Scaleform_Memory_pGlobalHeap))->Free(table);
-            table = 0;
+            if (pTable)
+                ((MemoryHeap*)(*&Scaleform_Memory_pGlobalHeap))->Free(pTable);
+            pTable = 0;
         }
     }
 };
@@ -1908,8 +1908,8 @@ struct ResourceLib
 {
     const void* vtable;
     uint64_t unk08;
-    void* member10;
-    TableRef tableRef;
+    void* pWeakLib;
+    Scaleform_HashSetUncached PinSet;
 };
 
 extern const char Scaleform_GFx_ResourceLib_vftable;
@@ -1922,13 +1922,13 @@ void Scaleform_GFx_ResourceLib_dtor(ResourceLib* object)
 {
     object->vtable = &Scaleform_GFx_ResourceLib_vftable;
 
-    if (object->member10)
+    if (object->pWeakLib)
     {
-        Scaleform_GFx_ResourceWeakLib_UnpinAll(object->member10);
-        Scaleform_RefCountImpl_Release(object->member10);
+        Scaleform_GFx_ResourceWeakLib_UnpinAll(object->pWeakLib);
+        Scaleform_RefCountImpl_Release(object->pWeakLib);
     }
 
-    object->tableRef.Clear();
+    object->PinSet.Clear();
 
     Scaleform_RefCountImplCore_dtor(object);
 }
@@ -2256,16 +2256,16 @@ struct MemoryHeap {
     virtual void Release();
 };
 
-struct Holder {
-    MemoryHeap* ptr;
+struct Scaleform_Ptr_Scaleform_MemoryHeap {
+    MemoryHeap* pObject;
 };
 
-Holder* Scaleform_Ptr_Scaleform_MemoryHeap_operator_assign(Holder* holder, MemoryHeap* src)
+Scaleform_Ptr_Scaleform_MemoryHeap* Scaleform_Ptr_Scaleform_MemoryHeap_operator_assign(Scaleform_Ptr_Scaleform_MemoryHeap* holder, MemoryHeap* src)
 {
-    MemoryHeap* current = holder->ptr;
+    MemoryHeap* current = holder->pObject;
     if (current)
         current->Release();
-    holder->ptr = src;
+    holder->pObject = src;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_MemoryHeap_operator_assign
@@ -2274,13 +2274,13 @@ Holder* Scaleform_Ptr_Scaleform_MemoryHeap_operator_assign(Holder* holder, Memor
 namespace ns_Scaleform_GFx_ResourceKey_operator_assign {
 struct Object;
 struct KeyInterface;
-struct Object3;
+struct Scaleform_GFx_ResourceKey;
 struct Object4;
 
 struct Object
 {
-    KeyInterface* m0; // +0x0
-    void* m8; // +0x8
+    KeyInterface* pKeyInterface; // +0x0
+    void* hKeyData; // +0x8
 };
 
 struct KeyInterface
@@ -2289,10 +2289,10 @@ struct KeyInterface
     virtual void AddRef(void*);
 };
 
-struct Object3
+struct Scaleform_GFx_ResourceKey
 {
-    Object4* m0; // +0x0
-    void* m8; // +0x8
+    Object4* pKeyInterface; // +0x0
+    void* hKeyData; // +0x8
 };
 
 struct Object4
@@ -2303,35 +2303,35 @@ struct Object4
 };
 
 
-void* Scaleform_GFx_ResourceKey_operator_assign(Object3* apArg1, Object* src)
+void* Scaleform_GFx_ResourceKey_operator_assign(Scaleform_GFx_ResourceKey* apArg1, Object* src)
 {
-    if (src->m0 != 0)
+    if (src->pKeyInterface != 0)
     {
-        src->m0->AddRef(src->m8);
+        src->pKeyInterface->AddRef(src->hKeyData);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pKeyInterface != 0)
     {
-        apArg1->m0->Release(apArg1->m8);
+        apArg1->pKeyInterface->Release(apArg1->hKeyData);
     }
-    apArg1->m0 = (Object4*)src->m0;
-    apArg1->m8 = src->m8;
+    apArg1->pKeyInterface = (Object4*)src->pKeyInterface;
+    apArg1->hKeyData = src->hKeyData;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ResourceKey_operator_assign
 
 // @f4 0x142127aa0  Scaleform/gfx/GFx_Resource.h:825
 namespace ns_Scaleform_GFx_ResourceWeakLib_ResourceNode_operator_eq {
-struct Object;
+struct Scaleform_GFx_ResourceWeakLib_ResourceNode;
 struct Object2;
 struct Object3;
-struct Object4;
+struct Scaleform_GFx_ResourceKey;
 struct KeyInterface;
 struct Object6;
 struct Object7;
 
-struct Object
+struct Scaleform_GFx_ResourceWeakLib_ResourceNode
 {
-    int m0;
+    int Type;
     uint8_t pad4[0x4];
     Object2* m8;
 };
@@ -2351,9 +2351,9 @@ struct Object3
     void* m8;
 };
 
-struct Object4
+struct Scaleform_GFx_ResourceKey
 {
-    void* m0;
+    void* pKeyInterface;
 };
 
 struct KeyInterface
@@ -2389,14 +2389,14 @@ struct StackObj20
     void* m8;
 };
 
-bool Scaleform_GFx_ResourceWeakLib_ResourceNode_operator_eq(Object* node, Object4* k)
+bool Scaleform_GFx_ResourceWeakLib_ResourceNode_operator_eq(Scaleform_GFx_ResourceWeakLib_ResourceNode* node, Scaleform_GFx_ResourceKey* k)
 {
-    if (node->m0 == 0)
+    if (node->Type == 0)
     {
         StackObj20 tmp;
         Object3* r = node->m8->GetKey(&tmp);
         bool result;
-        if (r->m0 != 0 && k->m0 != 0)
+        if (r->m0 != 0 && k->pKeyInterface != 0)
             result = r->m0->KeyEquals(r->m8, k);
         else
             result = false;
@@ -2407,7 +2407,7 @@ bool Scaleform_GFx_ResourceWeakLib_ResourceNode_operator_eq(Object* node, Object
     else
     {
         Object7* res = node->m8->m28;
-        if (res != 0 && k->m0 != 0)
+        if (res != 0 && k->pKeyInterface != 0)
             return res->KeyEquals(node->m8->m30, k);
         return false;
     }
@@ -2416,21 +2416,21 @@ bool Scaleform_GFx_ResourceWeakLib_ResourceNode_operator_eq(Object* node, Object
 
 // @f4 0x142127ea0
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Resource_scalar_deleting_dtor {
-struct Object;
+struct Scaleform_Ptr_Scaleform_GFx_Resource;
 struct Resource;
 struct ResourceLibBase;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_GFx_Resource
 {
-    Resource* m0; // +0x0
+    Resource* pObject; // +0x0
 };
 
 struct Resource
 {
     virtual ~Resource();
-    int m8; // +0x8
+    int RefCount; // +0x8
     uint8_t padc[0x4];
-    ResourceLibBase* m10; // +0x10
+    ResourceLibBase* pLib; // +0x10
 };
 
 struct ResourceLibBase
@@ -2440,20 +2440,20 @@ struct ResourceLibBase
 };
 
 
-void operator_delete_BGSAIWorldLocation(Object*);
+void operator_delete_BGSAIWorldLocation(Scaleform_Ptr_Scaleform_GFx_Resource*);
 
-Object* Scaleform_Ptr_Scaleform_GFx_Resource_scalar_deleting_dtor(Object* apArg1, int apArg2)
+Scaleform_Ptr_Scaleform_GFx_Resource* Scaleform_Ptr_Scaleform_GFx_Resource_scalar_deleting_dtor(Scaleform_Ptr_Scaleform_GFx_Resource* apArg1, int apArg2)
 {
-    void* value2 = apArg1->m0;
-    if (apArg1->m0 != 0)
+    void* value2 = apArg1->pObject;
+    if (apArg1->pObject != 0)
     {
-        Resource* value = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        Resource* value = apArg1->pObject;
+        if (_InterlockedDecrement((long*)&apArg1->pObject->RefCount) == 0)
         {
-            if (value->m10 != 0)
+            if (value->pLib != 0)
             {
-                value->m10->RemoveResourceOnRelease(value);
-                value->m10 = 0;
+                value->pLib->RemoveResourceOnRelease(value);
+                value->pLib = 0;
             }
             delete value;
         }
@@ -2887,15 +2887,15 @@ bool Scaleform::GFx::Resource::AddRef_NotZero()
 namespace ns_Scaleform_HashSetBase_Begin_Resource {
 // src: reasoned
 struct Entry { int64_t NextInChain; int64_t data; };
-struct Table { int64_t EntryCount; int64_t SizeMask; };
+struct Scaleform_HashSetBase_TableType { int64_t EntryCount; int64_t SizeMask; };
 struct Iterator { void* pHash; int64_t Index; };
-struct HashSet { Table* pTable; Iterator Scaleform_HashSetBase_Begin_Resource(); };
-Iterator HashSet::Scaleform_HashSetBase_Begin_Resource()
+struct Scaleform_HashSetBase { Scaleform_HashSetBase_TableType* pTable; Iterator Scaleform_HashSetBase_Begin_Resource(); };
+Iterator Scaleform_HashSetBase::Scaleform_HashSetBase_Begin_Resource()
 {
     Iterator it;
-    HashSet* self = this;
+    Scaleform_HashSetBase* self = this;
     int64_t i = 0;
-    Table* t = self->pTable;
+    Scaleform_HashSetBase_TableType* t = self->pTable;
     if (!t) {
         it.pHash = 0;
         it.Index = i;
@@ -2919,15 +2919,15 @@ Iterator HashSet::Scaleform_HashSetBase_Begin_Resource()
 namespace ns_Scaleform_HashSetBase_Begin_ResourceWeakLib {
 // src: reasoned
 struct Entry { int64_t NextInChain; int64_t data[3]; };
-struct Table { int64_t EntryCount; int64_t SizeMask; };
+struct Scaleform_HashSetBase_TableType { int64_t EntryCount; int64_t SizeMask; };
 struct Iterator { void* pHash; int64_t Index; };
-struct HashSet { Table* pTable; Iterator Scaleform_HashSetBase_Begin_ResourceWeakLib(); };
-Iterator HashSet::Scaleform_HashSetBase_Begin_ResourceWeakLib()
+struct Scaleform_HashSetBase { Scaleform_HashSetBase_TableType* pTable; Iterator Scaleform_HashSetBase_Begin_ResourceWeakLib(); };
+Iterator Scaleform_HashSetBase::Scaleform_HashSetBase_Begin_ResourceWeakLib()
 {
     Iterator it;
-    HashSet* self = this;
+    Scaleform_HashSetBase* self = this;
     int64_t i = 0;
-    Table* t = self->pTable;
+    Scaleform_HashSetBase_TableType* t = self->pTable;
     if (!t) {
         it.pHash = 0;
         it.Index = i;
@@ -2951,15 +2951,15 @@ Iterator HashSet::Scaleform_HashSetBase_Begin_ResourceWeakLib()
 namespace ns_Scaleform_GFx_ResourceWeakLib_BindResourceKey {
 struct WL { CRITICAL_SECTION* p; };
 
-struct Pending { uint32_t state; uint32_t unk04; void* object; };
-struct SharedObject { uint64_t unk00; long refCount; };
-struct Entry { uint32_t state; uint32_t unk04; SharedObject* object; uint64_t unk10; uint64_t unk18; };
+struct Scaleform_GFx_ResourceWeakLib_ResourceNode { uint32_t Type; uint32_t unk04; void* object; };
+struct Scaleform_RefCountImpl { uint64_t unk00; long RefCount; };
+struct Entry { uint32_t state; uint32_t unk04; Scaleform_RefCountImpl* object; uint64_t unk10; uint64_t unk18; };
 struct Table { uint64_t unk00; uint64_t mask; uint64_t unk10; uint64_t unk18; Entry entries[1]; };
 struct KeyInterface { virtual uint64_t unk00()=0; virtual uint64_t AddRef()=0; virtual uint64_t Release()=0; virtual uint64_t GetKeyType()=0; virtual uint64_t GetHashCode(void* value)=0; };
-struct ResourceKey { KeyInterface* object; void* value; };
-struct BindHandle { uint32_t code; uint32_t unk04; void* object; };
+struct ResourceKey { KeyInterface* pKeyInterface; void* hKeyData; };
+struct BindHandle { uint32_t State; uint32_t unk04; void* object; };
 struct MemoryHeap { virtual void unk00()=0; virtual void unk08()=0; virtual void unk10()=0; virtual void unk18()=0; virtual void unk20()=0; virtual void unk28()=0; virtual void unk30()=0; virtual void unk38()=0; virtual void unk40()=0; virtual void unk48()=0; virtual void* allocate(uint32_t size, uint32_t flags)=0; };
-    struct ResourceWeakLib { uint64_t unk00; uint64_t unk08; uint64_t unk10; CRITICAL_SECTION section; Table* table;
+    struct ResourceWeakLib { uint64_t unk00; uint64_t unk08; uint64_t pStrongLib; CRITICAL_SECTION ResourceLock; Table* table;
     int BindResourceKey(BindHandle* out, ResourceKey* key);
 };
 struct WorkItem { void* unk00; };
@@ -2967,21 +2967,21 @@ struct WorkItem { void* unk00; };
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 int64_t Scaleform_HashSetBase_findIndexCore_ResourceWeakLib(Table** table, ResourceKey* key, uint64_t mask);
 void Scaleform_HashSetBase_RemoveAlt_ResourceWeakLib(Table** table, ResourceKey* key);
-SharedObject* Scaleform_GFx_ResourceLib_ResourceSlot_ctor(void* memory, ResourceWeakLib* cache, ResourceKey* key);
-void* Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(WorkItem* work, Pending* pending);
-void Scaleform_HashSetBase_add_ResourceWeakLib(Table** table, Table** tableAgain, Pending* pending, void* item);
-void Scaleform_RefCountImpl_AddRef(SharedObject* object);
+Scaleform_RefCountImpl* Scaleform_GFx_ResourceLib_ResourceSlot_ctor(void* memory, ResourceWeakLib* cache, ResourceKey* key);
+void* Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(WorkItem* work, Scaleform_GFx_ResourceWeakLib_ResourceNode* pending);
+void Scaleform_HashSetBase_add_ResourceWeakLib(Table** table, Table** tableAgain, Scaleform_GFx_ResourceWeakLib_ResourceNode* pending, void* item);
+void Scaleform_RefCountImpl_AddRef(Scaleform_RefCountImpl* object);
 
 int ResourceWeakLib::BindResourceKey(BindHandle* phandle, ResourceKey* k)
 {
-    WL _sec = { &section };
+    WL _sec = { &ResourceLock };
     EnterCriticalSection(_sec.p);
     Table** _res = &table;
     int status;
     if (*_res != 0)
     {
-        uint64_t hash = (uint64_t)(uintptr_t)k->object;
-        if (hash != 0) hash = ((KeyInterface*)(uintptr_t)hash)->GetHashCode(k->value);
+        uint64_t hash = (uint64_t)(uintptr_t)k->pKeyInterface;
+        if (hash != 0) hash = ((KeyInterface*)(uintptr_t)hash)->GetHashCode(k->hKeyData);
         int64_t index = Scaleform_HashSetBase_findIndexCore_ResourceWeakLib(_res, k, hash & (*_res)->mask);
         if (index >= 0)
         {
@@ -2990,28 +2990,28 @@ int ResourceWeakLib::BindResourceKey(BindHandle* phandle, ResourceKey* k)
             {
                 if (entry->state == 0)
                 {
-                    SharedObject* object = entry->object;
-                    long refs = object->refCount;
+                    Scaleform_RefCountImpl* object = entry->object;
+                    long refs = object->RefCount;
                     while (refs != 0)
                     {
-                        if (_InterlockedCompareExchange(&object->refCount, refs + 1, refs) == refs)
+                        if (_InterlockedCompareExchange(&object->RefCount, refs + 1, refs) == refs)
                         {
                             phandle->object = entry->object;
                             status = 1;
-                            phandle->code = status;
+                            phandle->State = status;
                             goto finish;
                         }
-                        refs = object->refCount;
+                        refs = object->RefCount;
                     }
                     Scaleform_HashSetBase_RemoveAlt_ResourceWeakLib(_res, k);
                 }
                 else
                 {
-                    SharedObject* object = entry->object;
-                    phandle->code = 2;
+                    Scaleform_RefCountImpl* object = entry->object;
+                    phandle->State = 2;
                     phandle->object = object;
                     Scaleform_RefCountImpl_AddRef(object);
-                    status = phandle->code;
+                    status = phandle->State;
                     goto finish;
                 }
             }
@@ -3021,19 +3021,19 @@ int ResourceWeakLib::BindResourceKey(BindHandle* phandle, ResourceKey* k)
     void* memory = Scaleform_Memory_pGlobalHeap->allocate(0x98, 0);
     if (memory != 0)
     {
-        SharedObject* created = Scaleform_GFx_ResourceLib_ResourceSlot_ctor(memory, this, k);
+        Scaleform_RefCountImpl* created = Scaleform_GFx_ResourceLib_ResourceSlot_ctor(memory, this, k);
         if (created != 0)
         {
-            Pending n;
+            Scaleform_GFx_ResourceWeakLib_ResourceNode n;
             WorkItem work;
             status = 1;
-            n.state = status;
+            n.Type = status;
             n.object = created;
             void* item = Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(&work, &n);
             Scaleform_HashSetBase_add_ResourceWeakLib(_res, _res, &n, item);
             status = 3;
             phandle->object = created;
-            phandle->code = status;
+            phandle->State = status;
             goto finish;
         }
     }
@@ -3060,9 +3060,9 @@ struct Buffer
     Entry entries[1];
 };
 
-struct Object
+struct Scaleform_HashSetBase
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -3084,19 +3084,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_Clear_Resource(Object* object)
+void Scaleform_HashSetBase_Clear_Resource(Scaleform_HashSetBase* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->entries[i].unknown000 != -2)
-                object->buffer->entries[i].unknown000 = -2;
+            if (object->pTable->entries[i].unknown000 != -2)
+                object->pTable->entries[i].unknown000 = -2;
         }
-        if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
-        object->buffer = NULL;
+        if (object->pTable != NULL)
+            Scaleform_Memory_pGlobalHeap->Free(object->pTable);
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_Resource
@@ -3346,17 +3346,17 @@ void ConstructorMov<Ptr<GFx::Resource>>::DestructArray(Ptr<GFx::Resource>* p, un
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pLib;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pResource;
+    uint64_t Key_pKeyInterface;
+    uint64_t Key_hKeyData;
+    uint64_t ErrorMessage;
 };
 
 uint64_t Scaleform_GFx_ResourceLib_ResourceSlot_GetError(UnkObject* obj)
 {
-    return (obj->unk38 & ~(uint64_t)3) + 0xc;
+    return (obj->ErrorMessage & ~(uint64_t)3) + 0xc;
 }
 
 // @f4 0x142128870  Scaleform/gfx/GFx_Resource.cpp:515
@@ -3523,7 +3523,7 @@ class ResourceWeakLib
 {
 public:
     uint8_t unk00[0x18];
-    SlotLock OwnerLock;                      // 0x18
+    SlotLock ResourceLock;                      // 0x18
 };
 
 class ResourceLib
@@ -3552,7 +3552,7 @@ public:
 
 bool Scaleform::GFx::ResourceLib::ResourceSlot::IsResolved() const
 {
-    SlotLock::Locker locker(&pLib->OwnerLock);
+    SlotLock::Locker locker(&pLib->ResourceLock);
     return State != Resolved_Unresolved;
 }
 }   // namespace ns_Scaleform_GFx_ResourceLib_ResourceSlot_IsResolved
@@ -3560,13 +3560,13 @@ bool Scaleform::GFx::ResourceLib::ResourceSlot::IsResolved() const
 // @f4 0x142128d60  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_Resource {
 class Resource;
-struct Ptr_Resource { Resource* pObject; };   // the members used here
-struct ArrayData { Ptr_Resource* Data; unsigned __int64 Size; char pad10[0x8]; };   // the members used here
+struct Scaleform_Ptr_Scaleform_GFx_Resource { Resource* pObject; };   // the members used here
+struct ArrayData { Scaleform_Ptr_Scaleform_GFx_Resource* Data; unsigned __int64 Size; char pad10[0x8]; };   // the members used here
 struct ArrayBase { ArrayData Data; };   // the members used here
 
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Resource(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayBase_PushBack_Resource(ArrayBase* self,Ptr_Resource* val)
+void Scaleform_ArrayBase_PushBack_Resource(ArrayBase* self,Scaleform_Ptr_Scaleform_GFx_Resource* val)
 {
   int *value1;
   int64_t *value2;
@@ -3587,12 +3587,12 @@ _InterlockedExchangeAdd((long *)(value1), 1);
 // @f4 0x142128dc0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Resource {
 class Resource;
-struct Ptr_Resource { Resource* pObject; };   // the members used here
-struct ArrayData { Ptr_Resource* Data; unsigned __int64 Size; };   // the members used here
+struct Scaleform_Ptr_Scaleform_GFx_Resource { Resource* pObject; };   // the members used here
+struct ArrayData { Scaleform_Ptr_Scaleform_GFx_Resource* Data; unsigned __int64 Size; };   // the members used here
 
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Resource(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_ArrayData_PushBack_Resource(ArrayData* self,Ptr_Resource* val)
+void Scaleform_ArrayData_PushBack_Resource(ArrayData* self,Scaleform_Ptr_Scaleform_GFx_Resource* val)
 {
   int *value1;
   int64_t *value2;
@@ -3896,12 +3896,12 @@ public:
         Resource* WaitForResolve();
         uint64_t unk00;
         uint64_t unk08;
-        uint64_t unk10;
+        uint64_t pLib;
         uint64_t unk18;
         Resource* volatile pResource;   // 20
-        uint64_t unk28;
-        uint64_t unk30;
-        uint64_t unk38;
+        uint64_t Key_pKeyInterface;
+        uint64_t Key_hKeyData;
+        uint64_t ErrorMessage;
         Event ResolveComplete; // 40
     };
 };

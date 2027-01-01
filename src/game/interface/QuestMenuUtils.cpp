@@ -41,12 +41,12 @@ void QuestMenuUtils_SetDisplayingMiscObjectives()
 // @f4 0x140c4b800  game/interface/QuestMenuUtils.cpp:32
 struct RaceData {
     uint8_t unk00[0xf7];
-    uint8_t type;
+    uint8_t data_ucQuestType;
 };
 
 struct BGSQuestObjective {
     void* strDisplayText;
-    RaceData* race;
+    RaceData* pOwnerQuest;
 };
 
 struct BGSInstancedQuestObjective {
@@ -61,7 +61,7 @@ struct BGSInstancedQuestObjective {
 bool BGSInstancedQuestObjective::QuestMenuUtils_IsValidForJournal() {
     uint32_t current = eInstanceState;
     if ((current == 1 || current == 3 || current == 5 || current == 7) && current != 7) {
-        if (pObjective->race->type == 6 && current - 2 <= 3) {
+        if (pObjective->pOwnerQuest->data_ucQuestType == 6 && current - 2 <= 3) {
             return false;
         }
         return true;
@@ -74,11 +74,11 @@ typedef int QUEST_TYPE;
 
 struct TESQuest {
     char pad_0000[0x50];
-    unsigned int instanceId;   // +0x50
+    unsigned int uiCurrentInstanceID;   // +0x50
     char pad_0054[0xf4 - 0x54];
-    unsigned short flags;      // +0xf4
-    bool IsEnabled() const { return (flags & 1) != 0; }
-    bool IsCompleted() const { return (flags >> 1) & 1; }
+    unsigned short data_usFlags;      // +0xf4
+    bool IsEnabled() const { return (data_usFlags & 1) != 0; }
+    bool IsCompleted() const { return (data_usFlags >> 1) & 1; }
 };
 
 bool TESQuest_GetActive(TESQuest* quest);                  // TESQuest::GetActive
@@ -90,7 +90,7 @@ TESQuest* PipboyQuestData_GetQuestFromInfo(unsigned int questId);        // Pipb
 void QuestMenuUtils::ToggleQuestActiveStatus(unsigned int auiQuestId, unsigned int auiInstanceId, QUEST_TYPE aeQuestType)
 {
     TESQuest* pquest = PipboyQuestData_GetQuestFromInfo(auiQuestId);
-    if (pquest && pquest->instanceId == auiInstanceId && pquest->IsEnabled() && !pquest->IsCompleted()) {
+    if (pquest && pquest->uiCurrentInstanceID == auiInstanceId && pquest->IsEnabled() && !pquest->IsCompleted()) {
         TESQuest_SetActive(pquest, !TESQuest_GetActive(pquest));
     }
 }

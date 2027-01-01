@@ -35,7 +35,7 @@ struct BGSSoundCategory {
     void* v00;              // +0x00 BGSSoundCategory vtable
     char pad1[0x18];        // Q4 debt (0x08-0x1f)
     void* v20;              // +0x20 (written twice: 2nd slot, then BaseFormComponent)
-    char member[8];         // +0x28 sub object (ctor placeholder)
+    char strFullName[8];         // +0x28 sub object (ctor placeholder)
     void* v30;              // +0x30 BSISoundCategory vtable
 };
 
@@ -44,7 +44,7 @@ void BGSSoundCategory_dtor(BGSSoundCategory* self)
     self->v00 = &BGSSoundCategory_vftable_TESForm;
     self->v20 = &BGSSoundCategory_vftable_TESFullName;
     self->v30 = &BSISoundCategory_vftable;
-    BSFixedStringCS_dtor(self->member);
+    BSFixedStringCS_dtor(self->strFullName);
     self->v20 = &BaseFormComponent_vftable;
     TESForm_dtor(self);
 }
@@ -86,9 +86,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -232,16 +232,16 @@ class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCate
 public:
     bool Load(TESFile* file);
 
-    BGSSoundCategory* m_parentCategory;     // 38
+    BGSSoundCategory* pParentCategory;     // 38
     TESGlobal* m_menuSlider;                // 40
     uint8_t pad48[0x54 - 0x48];
-    uint32_t m_cnam;                        // 54
+    uint32_t fFullyCompressedMult;                        // 54
     uint8_t pad58[0x5c - 0x58];
-    float m_minFrequencyMult;               // 5c
-    uint32_t m_flags;                       // 60
+    float fMinFrequencyMult;               // 5c
+    uint32_t uiAppFlags;                       // 60
     uint8_t pad64[0x72 - 0x64];
-    uint16_t m_staticVolumeMult;            // 72
-    uint16_t m_defaultMenuValue;            // 74
+    uint16_t usStaticMult;            // 72
+    uint16_t usDefaultMenuValue;            // 74
 };
 
 // src: RTTI (BGSSoundCategory vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -259,9 +259,9 @@ bool BGSSoundCategory::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -282,18 +282,18 @@ bool BGSSoundCategory::Load(TESFile* apFile)
             static_cast<TESFullName*>(this)->LoadFullNameChunk(apFile);
             break;
         case CHUNK_FNAM:
-            apFile->GetChunkData(&m_flags, 4);
+            apFile->GetChunkData(&uiAppFlags, 4);
             break;
         case CHUNK_CNAM:
-            apFile->GetChunkData(&m_cnam, 4);
+            apFile->GetChunkData(&fFullyCompressedMult, 4);
             break;
         case CHUNK_MNAM:
-            apFile->GetChunkData(&m_minFrequencyMult, 4);
+            apFile->GetChunkData(&fMinFrequencyMult, 4);
             break;
         case CHUNK_PNAM: {
             uint32_t formID = 0;
             apFile->GetChunkData(&formID, 4);
-            m_parentCategory = (BGSSoundCategory*)(uintptr_t)formID;
+            pParentCategory = (BGSSoundCategory*)(uintptr_t)formID;
             break;
         }
         case CHUNK_ONAM: {
@@ -305,14 +305,14 @@ bool BGSSoundCategory::Load(TESFile* apFile)
         case CHUNK_SNAM: {
             float ftmp = 0.0f;
             apFile->GetChunkData(&ftmp, 4);
-            m_staticVolumeMult = (uint16_t)(ftmp * 65535.0f);
+            usStaticMult = (uint16_t)(ftmp * 65535.0f);
             break;
         }
         case CHUNK_VNAM:
-            apFile->GetChunkData(&m_staticVolumeMult, 2);
+            apFile->GetChunkData(&usStaticMult, 2);
             break;
         case CHUNK_UNAM:
-            apFile->GetChunkData(&m_defaultMenuValue, 2);
+            apFile->GetChunkData(&usDefaultMenuValue, 2);
             break;
         case CHUNK_STCP:
             LoadSoundTagComponent(apFile);
@@ -343,11 +343,11 @@ public:
     void SetInitialized(bool abInit);
 
     bool IsInitialized() const {
-        return static_cast<uint8_t>(uiFormFlags >> 3) & 1;
+        return static_cast<uint8_t>(iFormFlags >> 3) & 1;
     }
 
     uint8_t pad08[0x08];
-    uint32_t uiFormFlags;
+    uint32_t iFormFlags;
     uint8_t pad14[0x0C];
 };
 
@@ -406,30 +406,30 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0x38];
-    BGSSoundCategory* parentCategory;
-    BGSSoundCategory* sliderCategory;
-    float volumeMult;
-    float snapshotMult;
-    float currCompressionMult;
-    float fullyCompressedMult;
-    float frequencyMult;
-    float minFrequencyMult;
-    uint32_t appFlags;
-    uint16_t attenuation[6];
-    uint16_t stateFlags;
-    uint16_t staticMult;
-    uint16_t defaultMenuValue;
+    BGSSoundCategory* pParentCategory;
+    BGSSoundCategory* pSliderCategory;
+    float fVolumeMult;
+    float fSnapshotMult;
+    float fCurrCompressionMult;
+    float fFullyCompressedMult;
+    float fFrequencyMult;
+    float fMinFrequencyMult;
+    uint32_t uiAppFlags;
+    uint16_t usAttenuation[6];
+    uint16_t usStateFlags;
+    uint16_t usStaticMult;
+    uint16_t usDefaultMenuValue;
 };
 
 void BGSSoundCategory::InitializeData()
 {
-    parentCategory = 0;
-    sliderCategory = 0;
-    fullyCompressedMult = 1.0f;
-    minFrequencyMult = 0.1f;
-    appFlags = 0;
-    staticMult = 0xFFFF;
-    defaultMenuValue = 0xFFFF;
+    pParentCategory = 0;
+    pSliderCategory = 0;
+    fFullyCompressedMult = 1.0f;
+    fMinFrequencyMult = 0.1f;
+    uiAppFlags = 0;
+    usStaticMult = 0xFFFF;
+    usDefaultMenuValue = 0xFFFF;
 }
 }   // namespace ns_BGSSoundCategory_InitializeData
 
@@ -468,11 +468,11 @@ bool BGSSoundCategory::Matches(const BSISoundCategory* apToCheck, bool abExclusi
 struct SoundCategoryLink
 {
     char pad0[0x38];
-    SoundCategoryLink* pNext;
+    SoundCategoryLink* pParentCategory; // here a list link: next
     char pad1[0x0c];
-    float fVolume;
+    float fSnapshotMult;
     char pad2[0x22];
-    unsigned short usValue;
+    unsigned short usStaticMult;
 };
 
 // Data reached through the snapshot pointer.
@@ -499,8 +499,8 @@ struct SoundCategory
 float SoundCategory::BGSSoundCategory_GetCategoryVolume() const
 {
     float volume = (float)usCategoryValue * 0.000015259022f * fVolumeScale;
-    for (SoundCategoryLink* pparentCat = pParents; pparentCat != nullptr; pparentCat = pparentCat->pNext)
-        volume *= (float)pparentCat->usValue * 0.000015259022f * pparentCat->fVolume;
+    for (SoundCategoryLink* pparentCat = pParents; pparentCat != nullptr; pparentCat = pparentCat->pParentCategory)
+        volume *= (float)pparentCat->usStaticMult * 0.000015259022f * pparentCat->fSnapshotMult;
 
     float base = pSnapshotData != nullptr ? pSnapshotData->fVolume : fDefaultVolume;
     return base * fFinalMultiplier * volume;
@@ -535,9 +535,9 @@ void BGSSoundCategory_SetCategoryVolume(uint64_t self, float afNewVolume)
 struct BGSSoundCategory_GetCategoryFrequency_Node
 {
     uint8_t             unk00[0x38];
-    BGSSoundCategory_GetCategoryFrequency_Node* parent; // 0x38
+    BGSSoundCategory_GetCategoryFrequency_Node* pParentCategory; // 0x38
     uint8_t             unk40[0x18];
-    float               scale;  // 0x58
+    float               fFrequencyMult;  // 0x58
 };
 
 // Reasoned: this scale (0x28) times the scales of all parents (from 0x08).
@@ -554,8 +554,8 @@ struct BGSSoundCategory_GetCategoryFrequency_Object
 float BGSSoundCategory_GetCategoryFrequency_Object::BGSSoundCategory_GetCategoryFrequency() const
 {
     float ffreq = scale;
-    for (const BGSSoundCategory_GetCategoryFrequency_Node* pparentCat = node; pparentCat; pparentCat = pparentCat->parent)
-        ffreq *= pparentCat->scale;
+    for (const BGSSoundCategory_GetCategoryFrequency_Node* pparentCat = node; pparentCat; pparentCat = pparentCat->pParentCategory)
+        ffreq *= pparentCat->fFrequencyMult;
     return ffreq;
 }
 
@@ -938,20 +938,20 @@ class AudioState
 {
 public:
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t strFullName;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    float unk48;
+    uint64_t pParentCategory;
+    uint64_t pSliderCategory;
+    float fVolumeMult;
 };
 
 void BGSSoundCategory_LoadVolumeFromSettings(AudioState* state, float value)
 {
-    state->unk48 = value;
+    state->fVolumeMult = value;
 }
 
 // @f4 0x1404bd910  shared/tesforms/gameplay/BGSSoundCategory.cpp:65
@@ -1130,18 +1130,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1404BDB20 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1404BDB20();
+    BSTEventSource();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1404BDB20::LockedLists1404BDB20() : flag(false)
+BSTEventSource::BSTEventSource() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ctor
@@ -1232,22 +1232,22 @@ struct BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray : BSTArr
 
 
 // BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
-struct BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSource {
-    BSSpinLock lock;
-    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray sinks;
-    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray pendingRegisters;
-    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource {
+    BSSpinLock mLock;
+    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray pSinksA;
+    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray pPendingRegistersA;
+    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSource::BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor()
+void BSTEventSource::BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor
 
@@ -1531,13 +1531,13 @@ ENUM_FORM_ID GetBGSSoundCategoryFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404be120  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSSoundCategory_134 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSSoundCategory_134_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSSoundCategory_134_GetFormName(ConcreteFormFactory_BGSSoundCategory_134* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategory_134_GetFormName
 
@@ -1553,13 +1553,13 @@ OBJECT_CATEGORY_TYPE GetBGSSoundCategoryFactoryObjectCategory(const IFormFactory
 
 // @f4 0x1404be140  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSSoundCategory_134_96_8 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectName(ConcreteObjectFormFactory_BGSSoundCategory_134_96_8* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectName
 
@@ -1683,59 +1683,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_Notify_BGSSoundCategoryUtils(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Notify_BGSSoundCategoryUtils(const UnknownEvent* arEvent)
+void BSTEventSource::BSTEventSource_Notify_BGSSoundCategoryUtils(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_Notify_BGSSoundCategoryUtils
 
@@ -1783,29 +1783,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_BGSSoundCategoryUtils(RegistrationLists* lists, void* pSink)
+void BSTEventSource_RegisterSink_BGSSoundCategoryUtils(BSTEventSource* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_RegisterSink_BGSSoundCategoryUtils
 
@@ -1839,27 +1839,27 @@ struct ListedObjectArray {
 };
 
 // A lock-guarded set of object lists.
-struct ObjectLists {
-    BSSpinLock lock;
-    ListedObjectArray activeObjects;
-    ListedObjectArray pendingObjects;
-    ListedObjectArray deferredObjects;
-    uint8_t deferring;
+struct BSTEventSource {
+    BSSpinLock mLock;
+    ListedObjectArray pSinksA;
+    ListedObjectArray pPendingRegistersA;
+    ListedObjectArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_BGSSoundCategoryUtils(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(ObjectLists* lists, ListedObject* pSink)
+void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(BSTEventSource* lists, ListedObject* pSink)
 {
     if (!pSink) {
         return;
     }
-    BSSpinLock_Lock(&lists->lock, NULL);
+    BSSpinLock_Lock(&lists->mLock, NULL);
 
     uint32_t index = 0xFFFFFFFF;
-    if (lists->deferring > 0) {
-        ListedObjectArray& deferred = lists->deferredObjects;
+    if (lists->cNotifying > 0) {
+        ListedObjectArray& deferred = lists->pPendingUnregistersA;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
@@ -1876,7 +1876,7 @@ void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(ObjectLists* lists, Lis
             }
         }
     } else {
-        ListedObjectArray& active = lists->activeObjects;
+        ListedObjectArray& active = lists->pSinksA;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
@@ -1887,7 +1887,7 @@ void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(ObjectLists* lists, Lis
         }
     }
 
-    ListedObjectArray& pending = lists->pendingObjects;
+    ListedObjectArray& pending = lists->pPendingRegistersA;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
         if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
@@ -1904,13 +1904,13 @@ void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(ObjectLists* lists, Lis
         --pending.base.size;
     }
 
-    uint32_t lockCount = lists->lock.lockCount;
+    uint32_t lockCount = lists->mLock.lockCount;
     if (lockCount - 1 == 0) {
-        lists->lock.owningThread = 0;
+        lists->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
     } else {
-        _InterlockedDecrement((long*)&lists->lock.lockCount);
+        _InterlockedDecrement((long*)&lists->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_BGSSoundCategoryUtils

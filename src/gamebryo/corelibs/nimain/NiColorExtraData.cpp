@@ -106,18 +106,18 @@ void Owner::NiColorExtraData_SaveBinary(Arg* kStream)
 // @f4 0x141bd1080  gamebryo/corelibs/nimain/NiColorExtraData.cpp:24
 namespace ns_NiColorExtraData_ctor_NiColorA {
 // A colour with four floating-point channels.  src: reasoned name
-struct NiColor {
-    float red;    // 0x00
-    float green;  // 0x04
-    float blue;   // 0x08
-    float alpha;  // 0x0c
+struct NiColorA {
+    float r;    // 0x00
+    float g;  // 0x04
+    float b;   // 0x08
+    float a;  // 0x0c
 };
 
 // The extra-data object carrying a colour.  src: RTTI
 struct NiColorExtraData {
     void* vtable;         // 0x00
     uint8_t pad08[0x10];  // 0x08
-    NiColor color;        // 0x18
+    NiColorA color;        // 0x18
 };
 
 // The derived vtable of the colour extra data.  src: RTTI
@@ -128,16 +128,16 @@ extern "C" void NiExtraData_ctor(void* self);
 
 // Builds the colour extra data from the source colour.
 // src: reasoned name
-NiColorExtraData* NiColorExtraData_Construct(NiColorExtraData* self, const NiColor* kColorA)
+NiColorExtraData* NiColorExtraData_Construct(NiColorExtraData* self, const NiColorA* kColorA)
 {
     NiExtraData_ctor(self);
     self->vtable = NiColorExtraData_vftable;
 
     memset(&self->color, 0, sizeof(self->color));
-    self->color.red = kColorA->red;
-    self->color.green = kColorA->green;
-    self->color.blue = kColorA->blue;
-    self->color.alpha = kColorA->alpha;
+    self->color.r = kColorA->r;
+    self->color.g = kColorA->g;
+    self->color.b = kColorA->b;
+    self->color.a = kColorA->a;
 
     return self;
 }
@@ -212,27 +212,27 @@ struct TargetStruct
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
+    uint32_t m_kColorA_r;
+    uint32_t m_kColorA_g;
+    uint32_t m_kColorA_b;
 };
 
 struct SourceStruct
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t r;
+    uint32_t g;
+    uint32_t b;
 };
 
 extern "C" void NiColorExtraData_SetValue_NiColor(TargetStruct* dest, SourceStruct* kColor)
 {
-    dest->unk18 = kColor->unk00;
-    dest->unk1c = kColor->unk04;
-    dest->unk20 = kColor->unk08;
+    dest->m_kColorA_r = kColor->r;
+    dest->m_kColorA_g = kColor->g;
+    dest->m_kColorA_b = kColor->b;
 }
 
 // @f4 0x141bd1190  gamebryo/corelibs/nimain/NiColorExtraData.cpp:64

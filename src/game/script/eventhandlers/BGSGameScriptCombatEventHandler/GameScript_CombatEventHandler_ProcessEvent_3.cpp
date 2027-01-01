@@ -314,17 +314,17 @@ namespace GameScript
 struct lambda_898abd2961a84fe7b4220d0b27c32717
 {
     lambda_898abd2961a84fe7b4220d0b27c32717(GameScript::CombatEventHandler* handler, TESObjectREFR& target, const BGSRadiationDamageEvent& event)
-        : handler(handler), target(target), event(event)
+        : __this(handler), rtarget(target), event(event)
     {
     }
 
     void operator()(const GameScript::RadiationRegistration& registrations) const
     {
-        registrations->HandleEvent(*handler->pVM, target, event.bIngested);
+        registrations->HandleEvent(*__this->pVM, rtarget, event.bIngested);
     }
 
-    GameScript::CombatEventHandler* handler;
-    TESObjectREFR& target;
+    GameScript::CombatEventHandler* __this;
+    TESObjectREFR& rtarget;
     const BGSRadiationDamageEvent& event;
 };
 
@@ -373,14 +373,14 @@ namespace GameScript
 
     public:
         DispatchAndClean(const BSScript::IObjectHandlePolicy& policy, Map& map, const lambda_898abd2961a84fe7b4220d0b27c32717& functor)
-            : handlePolicy(policy), registrations(map)
+            : HandlePolicy(policy), rMap(map)
         {
             SetCallback(functor, BSTThreadScrapSTLAllocator<void>());
         }
         ~DispatchAndClean()
         {
-            if (callback)
-                callback->DeleteThis(callback != reinterpret_cast<CallbackTarget<Registration>*>(&callbackStorage));
+            if (Functor_Functor__Impl)
+                Functor_Functor__Impl->DeleteThis(Functor_Functor__Impl != reinterpret_cast<CallbackTarget<Registration>*>(&Functor_Functor__Space));
         }
 
         BSContainer::ForEachResult operator()(const BGSRefAlias&);
@@ -390,9 +390,9 @@ namespace GameScript
         void SetCallback(const lambda_898abd2961a84fe7b4220d0b27c32717& functor, BSTThreadScrapSTLAllocator<void> allocator)
         {
             RadiationCallbackTarget* newTarget = 0;
-            if (sizeof(RadiationCallbackTarget) <= sizeof(callbackStorage))
+            if (sizeof(RadiationCallbackTarget) <= sizeof(Functor_Functor__Space))
             {
-                void* storage = &callbackStorage;
+                void* storage = &Functor_Functor__Space;
                 newTarget = ::new (storage) RadiationCallbackTarget(functor, BSTThreadScrapSTLAllocator<int>(allocator));
             }
             else
@@ -400,13 +400,13 @@ namespace GameScript
                 void* storage = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(sizeof(RadiationCallbackTarget), 8);
                 newTarget = ::new (storage) RadiationCallbackTarget(functor, BSTThreadScrapSTLAllocator<int>(allocator));
             }
-            callback = reinterpret_cast<CallbackTarget<Registration>*>(newTarget);
+            Functor_Functor__Impl = reinterpret_cast<CallbackTarget<Registration>*>(newTarget);
         }
 
-        const BSScript::IObjectHandlePolicy& handlePolicy;
-        Map& registrations;
-        std::aligned_storage<24, 8>::type callbackStorage;
-        CallbackTarget<Registration>* callback;
+        const BSScript::IObjectHandlePolicy& HandlePolicy;
+        Map& rMap;
+        std::aligned_storage<24, 8>::type Functor_Functor__Space;
+        CallbackTarget<Registration>* Functor_Functor__Impl;
     };
 
     // Runs the functor on the list stored under the key and drops the list once it is empty.

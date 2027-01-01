@@ -182,27 +182,27 @@ int SwapOneAndTwo(int aPlatform)
 
 // @f4 0x14259c010  bsplatform/BSBDKHelpers.cpp:236
 namespace ns_BSPlatform_GetBNetResult {
-struct ResultMapping {
-    uint64_t serviceCode;
-    uint32_t result;
+struct std_pair_bnet_BNetError_BSPlatform_BNetResult {
+    uint64_t first;
+    uint32_t second;
 };
 struct ResultMap;
-extern ResultMapping arrayBNetResultMapping_BSBDKHelpers[317];
+extern std_pair_bnet_BNetError_BSPlatform_BNetResult arrayBNetResultMapping_BSBDKHelpers[317];
 extern uint32_t S1_BSBDKHelpers;
 extern bool binit_BSBDKHelpers;
 extern ResultMap mapBNetResultMapping_BSBDKHelpers;
 
-ResultMapping* std_make_pair_bnet_BNetError_BSPlatform_BNetResult(ResultMapping*, const uint64_t&, const uint32_t&);
-ResultMapping* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(ResultMapping*, const ResultMapping*, int);
+std_pair_bnet_BNetError_BSPlatform_BNetResult* std_make_pair_bnet_BNetError_BSPlatform_BNetResult(std_pair_bnet_BNetError_BSPlatform_BNetResult*, const uint64_t&, const uint32_t&);
+std_pair_bnet_BNetError_BSPlatform_BNetResult* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(std_pair_bnet_BNetError_BSPlatform_BNetResult*, const std_pair_bnet_BNetError_BSPlatform_BNetResult*, int);
 void BSTStaticHashMap_ctor_bnet(ResultMap*);
 int atexit_atonexit(void (*)());
 void atexit_BSPlatform_GetBNetResult_mapBNetResultMapping();
 void BSTHashMapBase_SetAt_bnet(ResultMap*, const uint64_t*, const uint32_t*);
 void BSTHashMapBase_GetAt_bnet(ResultMap*, const uint64_t*, uint32_t*);
 
-static void InitializeMapping(ResultMapping& dest, uint64_t code, uint32_t value) {
-    dest.serviceCode = code;
-    dest.result = value;
+static void InitializeMapping(std_pair_bnet_BNetError_BSPlatform_BNetResult& dest, uint64_t code, uint32_t value) {
+    dest.first = code;
+    dest.second = value;
 }
 
 uint32_t BSPlatform_GetBNetResult(uint64_t aeErrorCode) {
@@ -359,7 +359,7 @@ uint32_t BSPlatform_GetBNetResult(uint64_t aeErrorCode) {
         InitializeMapping(arrayBNetResultMapping_BSBDKHelpers[146], 0x0007000000000048ull, 237); // UgcGetNotificationsUnauthorized
         InitializeMapping(arrayBNetResultMapping_BSBDKHelpers[147], 0x0007000000000049ull, 238); // UgcGetNotificationsNotFound
         InitializeMapping(arrayBNetResultMapping_BSBDKHelpers[148], 0x000700000000004aull, 239); // UgcReadNotificationBadRequest
-        ResultMapping entry = {0x000700000000004bull, 240};
+        std_pair_bnet_BNetError_BSPlatform_BNetResult entry = {0x000700000000004bull, 240};
         std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers[149], &entry, 0);
         uint64_t serviceValue;
         const auto constructMapping = [&](size_t index, uint64_t code, uint32_t result) {
@@ -543,8 +543,8 @@ uint32_t BSPlatform_GetBNetResult(uint64_t aeErrorCode) {
     if (!binit_BSBDKHelpers) {
         binit_BSBDKHelpers = true;
         for (size_t index = 0; index < 317; ++index) {
-            const ResultMapping &entry = arrayBNetResultMapping_BSBDKHelpers[index];
-            BSTHashMapBase_SetAt_bnet(&mapBNetResultMapping_BSBDKHelpers, &entry.serviceCode, &entry.result);
+            const std_pair_bnet_BNetError_BSPlatform_BNetResult &entry = arrayBNetResultMapping_BSBDKHelpers[index];
+            BSTHashMapBase_SetAt_bnet(&mapBNetResultMapping_BSBDKHelpers, &entry.first, &entry.second);
         }
     }
     eresult = BSPlatform::BNET_UNKNOWN_ERROR;
@@ -600,10 +600,10 @@ uint32_t MapExternalStatus(const void *source) {
 
 // @f4 0x14259f5a0  bsplatform/BSBDKHelpers.cpp:615
 namespace ns_BSPlatform_GetBNetResultString {
-struct ResultName { uint32_t code; const char* name; };
+struct std_pair_BSPlatform_BNetResult_char_ptr { uint32_t first; const char* second; };
 struct NameTable;
-typedef ResultName* (*NameConstructor)(ResultName*, const uint32_t&, const char*);
-extern ResultName arrayBNetResultMapping_BSBDKHelpers_2[324];
+typedef std_pair_BSPlatform_BNetResult_char_ptr* (*NameConstructor)(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+extern std_pair_BSPlatform_BNetResult_char_ptr arrayBNetResultMapping_BSBDKHelpers_2[324];
 extern uint32_t S2_BSBDKHelpers;
 extern bool binit_BSBDKHelpers_2;
 extern NameTable mapBNetResultMapping_BSBDKHelpers_2;
@@ -612,52 +612,52 @@ void atexit_BSPlatform_GetBNetResultString_mapBNetResultMapping();
 int atexit_atonexit(void (*)());
 void BSTHashMapBase_SetAt_char(NameTable*, const uint32_t*, const char* const*);
 void BSTHashMapBase_GetAt_BSPlatform_324(NameTable*, const uint32_t*, const char**);
-ResultName* std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(ResultName*, const ResultName*, int);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_32(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_30(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_21(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_31(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_28(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_41(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_25(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_23(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_55(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_48(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_40(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_54(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_26(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_45(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_39(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_36(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_44(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_46(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_29(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_50(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_38(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_65(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_47(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_37(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_33(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_34(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_43(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_35(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_42(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_27(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_24(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_49(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_20(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_13(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_15(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_16(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_22(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_19(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_61(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_14(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_10(ResultName*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(std_pair_BSPlatform_BNetResult_char_ptr*, const std_pair_BSPlatform_BNetResult_char_ptr*, int);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_32(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_30(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_21(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_31(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_28(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_41(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_25(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_23(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_55(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_48(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_40(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_54(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_26(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_45(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_39(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_36(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_44(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_46(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_29(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_50(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_38(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_65(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_47(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_37(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_33(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_34(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_43(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_35(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_42(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_27(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_24(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_49(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_20(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_13(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_15(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_16(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_22(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_19(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_61(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_14(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_10(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
 
-static void SetName(ResultName& entry, uint32_t code, const char* name) {
-    entry.code = code;
-    entry.name = name;
+static void SetName(std_pair_BSPlatform_BNetResult_char_ptr& entry, uint32_t code, const char* name) {
+    entry.first = code;
+    entry.second = name;
 }
 
 static const char* FindName(NameTable* table, const uint32_t& code, const char* fallback) {
@@ -825,7 +825,7 @@ const char* BSPlatform_GetBNetResultString(uint32_t aeResult) {
         SetName(arrayBNetResultMapping_BSBDKHelpers_2[153], 155, "BNET_USL_MAINTENANCE");
         SetName(arrayBNetResultMapping_BSBDKHelpers_2[154], 156, "BNET_USL_SERVICE_DISABLED");
         SetName(arrayBNetResultMapping_BSBDKHelpers_2[155], 157, "BNET_USL_PARAMETER_INVALID_OR_MISSING");
-        ResultName entry = {158, "BNET_USL_PROFANITY_OR_INVALID_HEADER_OR_PARAMETER"};
+        std_pair_BSPlatform_BNetResult_char_ptr entry = {158, "BNET_USL_PROFANITY_OR_INVALID_HEADER_OR_PARAMETER"};
         std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_2[156], &entry, 0);
         uint32_t ptext;
         const auto addName = [&](size_t index, uint32_t value, const char* text, NameConstructor construct) {
@@ -1008,8 +1008,8 @@ const char* BSPlatform_GetBNetResultString(uint32_t aeResult) {
     if (!binit_BSBDKHelpers_2) {
         binit_BSBDKHelpers_2 = true;
         for (size_t i = 0; i < 324; ++i) {
-            const ResultName& entry = arrayBNetResultMapping_BSBDKHelpers_2[i];
-            BSTHashMapBase_SetAt_char(&mapBNetResultMapping_BSBDKHelpers_2, &entry.code, &entry.name);
+            const std_pair_BSPlatform_BNetResult_char_ptr& entry = arrayBNetResultMapping_BSBDKHelpers_2[i];
+            BSTHashMapBase_SetAt_char(&mapBNetResultMapping_BSBDKHelpers_2, &entry.first, &entry.second);
         }
     }
     return FindName(&mapBNetResultMapping_BSBDKHelpers_2, aeResult, "");
@@ -1018,10 +1018,10 @@ const char* BSPlatform_GetBNetResultString(uint32_t aeResult) {
 
 // @f4 0x1425a2290  bsplatform/BSBDKHelpers.cpp:1025
 namespace ns_BSPlatform_GetBNetResultUserMessage {
-struct ResultName { uint32_t code; const char* name; };
+struct std_pair_BSPlatform_BNetResult_char_ptr { uint32_t first; const char* second; };
 struct NameTable;
-typedef ResultName* (*NameConstructor)(ResultName*, const uint32_t&, const char*);
-extern ResultName arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[324];
+typedef std_pair_BSPlatform_BNetResult_char_ptr* (*NameConstructor)(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+extern std_pair_BSPlatform_BNetResult_char_ptr arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[324];
 extern uint32_t S3_BSBDKHelpers;
 extern bool binit_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage;
 extern NameTable mapBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage;
@@ -1030,53 +1030,53 @@ void atexit_BSPlatform_GetBNetResultUserMessage_mapBNetResultMapping();
 int atexit_atonexit(void (*)());
 void BSTHashMapBase_SetAt_char(NameTable*, const uint32_t*, const char* const*);
 void BSTHashMapBase_GetAt_BSPlatform_324(NameTable*, const uint32_t*, const char**);
-ResultName* std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(ResultName*, const ResultName*, int);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_23(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_21(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_12(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_29(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_19(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_32(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_16(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_14(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_22(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_46(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_39(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_31(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_45(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_17(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_36(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_30(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_27(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_35(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_37(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_20(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_41(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_56(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_38(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_28(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_25(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_34(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_33(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_26(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_24(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_18(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_15(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_40(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_60(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_48(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_47(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_8(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_10(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_11(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_57(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_62(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_42(ResultName*, const uint32_t&, const char*);
-ResultName* std_make_pair_BSPlatform_BNetResult_char_5(ResultName*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(std_pair_BSPlatform_BNetResult_char_ptr*, const std_pair_BSPlatform_BNetResult_char_ptr*, int);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_23(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_21(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_12(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_29(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_19(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_32(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_16(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_14(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_22(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_46(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_39(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_31(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_45(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_17(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_36(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_30(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_27(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_35(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_37(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_20(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_41(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_56(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_38(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_28(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_25(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_34(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_33(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_26(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_24(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_18(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_15(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_40(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_60(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_48(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_47(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_8(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_10(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_11(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_57(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_62(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_42(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
+std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_5(std_pair_BSPlatform_BNetResult_char_ptr*, const uint32_t&, const char*);
 
-static void SetName(ResultName& entry, uint32_t code, const char* name) {
-    entry.code = code;
-    entry.name = name;
+static void SetName(std_pair_BSPlatform_BNetResult_char_ptr& entry, uint32_t code, const char* name) {
+    entry.first = code;
+    entry.second = name;
 }
 
 static const char* FindName(NameTable* table, const uint32_t& code, const char* fallback) {
@@ -1244,7 +1244,7 @@ const char* BSPlatform_GetBNetResultUserMessage(uint32_t aeResult) {
         SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[153], 155, "Maintenance in Progress");
         SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[154], 156, "Service Disabled");
         SetName(arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[155], 157, "Parameter Invalid or Missing");
-        ResultName entry = {158, "Profanity or Invalid Header or Parameter"};
+        std_pair_BSPlatform_BNetResult_char_ptr entry = {158, "Profanity or Invalid Header or Parameter"};
         std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(&arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[156], &entry, 0);
         uint32_t ptext;
         const auto addName = [&](size_t index, uint32_t value, const char* text, NameConstructor construct) {
@@ -1427,8 +1427,8 @@ const char* BSPlatform_GetBNetResultUserMessage(uint32_t aeResult) {
     if (!binit_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage) {
         binit_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage = true;
         for (size_t i = 0; i < 324; ++i) {
-            const ResultName& entry = arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[i];
-            BSTHashMapBase_SetAt_char(&mapBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage, &entry.code, &entry.name);
+            const std_pair_BSPlatform_BNetResult_char_ptr& entry = arrayBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage[i];
+            BSTHashMapBase_SetAt_char(&mapBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage, &entry.first, &entry.second);
         }
     }
     return FindName(&mapBNetResultMapping_BSBDKHelpers_BSPlatform_GetBNetResultUserMessage, aeResult, "");
@@ -1438,19 +1438,19 @@ const char* BSPlatform_GetBNetResultUserMessage(uint32_t aeResult) {
 // @f4 0x1425a4f60  VC/utility:182
 namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers {
 // A pointer and a 32-bit value.
-struct PointerAndValue
+struct std_pair_bnet_BNetError_BSPlatform_BNetResult
 {
-	void* m_pointer;       // 00
-	unsigned int m_value;  // 08
+	void* first;       // 00
+	unsigned int second;  // 08
 
-	PointerAndValue* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(const PointerAndValue& a_other);
+	std_pair_bnet_BNetError_BSPlatform_BNetResult* std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(const std_pair_bnet_BNetError_BSPlatform_BNetResult& a_other);
 };
 
 // Copies the other record into this one; returns this.
-PointerAndValue* PointerAndValue::std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(const PointerAndValue& _Right)
+std_pair_bnet_BNetError_BSPlatform_BNetResult* std_pair_bnet_BNetError_BSPlatform_BNetResult::std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers(const std_pair_bnet_BNetError_BSPlatform_BNetResult& _Right)
 {
-	m_pointer = _Right.m_pointer;
-	m_value = _Right.m_value;
+	first = _Right.first;
+	second = _Right.second;
 	return this;
 }
 }   // namespace ns_std_pair_bnet_BNetError_BSPlatform_BNetResult_ctor_BSBDKHelpers
@@ -2591,19 +2591,19 @@ CountedCell25a4* std_pair_BSPlatform_BNetResult_char_ctor_15(CountedCell25a4* se
 // @f4 0x1425a52e0  VC/utility:182
 namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers {
 // A 32-bit value and a pointer.
-struct ValueAndPointer
+struct std_pair_BSPlatform_BNetResult_char_ptr
 {
-	unsigned int m_value;  // 00
-	void* m_pointer;       // 08
+	unsigned int first;  // 00
+	void* second;       // 08
 
-	ValueAndPointer* std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(const ValueAndPointer& a_other);
+	std_pair_BSPlatform_BNetResult_char_ptr* std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(const std_pair_BSPlatform_BNetResult_char_ptr& a_other);
 };
 
 // Copies the other record into this one; returns this.
-ValueAndPointer* ValueAndPointer::std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(const ValueAndPointer& _Right)
+std_pair_BSPlatform_BNetResult_char_ptr* std_pair_BSPlatform_BNetResult_char_ptr::std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers(const std_pair_BSPlatform_BNetResult_char_ptr& _Right)
 {
-	m_value = _Right.m_value;
-	m_pointer = _Right.m_pointer;
+	first = _Right.first;
+	second = _Right.second;
 	return this;
 }
 }   // namespace ns_std_pair_BSPlatform_BNetResult_char_ctor_BSBDKHelpers
@@ -2663,82 +2663,82 @@ int BSCRC32_CRC_BSPlatform_BNetResult_BSIntToType(int* aData, int aInitialValue,
 
 // @f4 0x1425a5370  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers {
-struct TableEntry
+struct BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr
 {
-	uint32_t key;
-	void* value;
-	TableEntry* next;
+	uint32_t Key;
+	void* Value;
+	BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pNext;
 };
 
-struct TableHeader
+struct BSTScatterTableKernel
 {
 	uint32_t unk00;
-	uint32_t capacity;
+	uint32_t uiSize;
 	uint64_t unk08;
-	TableEntry* sentinel;
+	BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pTerminator;
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(BSTScatterTableKernel* table, BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
-	TableEntry* found = NULL;
+	BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* found = NULL;
 	if (apTable)
 	{
-		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-		if (entry && entry->next)
+		BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != table->sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != table->pTerminator);
 		}
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*aValue = found->value;
+		*aValue = found->Value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers
 
 // @f4 0x1425a53e0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers {
-struct TableEntry {
-    void* key;
-    uint32_t value;
-    TableEntry* next;
+struct BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult {
+    void* Key;
+    uint32_t Value;
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pNext;
 };
 
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t field_00;
-    uint32_t size;
+    uint32_t uiSize;
     uint64_t field_08;
-    TableEntry* end;
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pTerminator;
 };
 
 // Looks up a key in a chained table and copies the found value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(Table* table, TableEntry* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(BSTScatterTableKernel* table, BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
 {
-    TableEntry* found = 0;
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* found = 0;
     if (apTable) {
-        TableEntry* node = &apTable[(table->size - 1) & auiHashValue];
-        if (node && node->next) {
+        BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* node = &apTable[(table->uiSize - 1) & auiHashValue];
+        if (node && node->pNext) {
             do {
-                if (node->key == *aKey) {
+                if (node->Key == *aKey) {
                     found = node;
                     break;
                 }
-                node = node->next;
-            } while (node && node != table->end);
+                node = node->pNext;
+            } while (node && node != table->pTerminator);
         }
     }
     bool hit = found != 0;
     if (hit) {
-        *aValue = found->value;
+        *aValue = found->Value;
     }
     return hit;
 }
@@ -2806,16 +2806,16 @@ void BSTScatterTableBase_KillTable_BSPlatform_324(void* self, VisitFn fn, bool r
 
 // @f4 0x1425a5570  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers {
-struct ScatterEntry {
-    uint64_t key;
-    uint32_t value;
-    ScatterEntry* next;
-    ScatterEntry(const uint64_t& newKey, const uint32_t& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+struct BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult {
+    uint64_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pNext;
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(const uint64_t& newKey, const uint32_t& newValue, BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bnet(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* BSTScatterTableKernel_GetNewEntry_bnet(ScatterTable* table, BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -2823,45 +2823,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const uint32_t* value);
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* sentinel;
+    bool SetAt(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* entries, uint32_t hash, const uint64_t* key, const uint32_t* value);
 };
 
 // src: PC_PDB_2019 0x1425a5570
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bnet(this, entries);
+                BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* freeEntry = BSTScatterTableKernel_GetNewEntry_bnet(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult), entry, sizeof(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2874,17 +2874,17 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 
 // @f4 0x1425a56e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers {
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr {
+    uint32_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pNext;
 
-    ScatterEntry(const uint32_t& newKey, const uint64_t& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr(const uint32_t& newKey, const uint64_t& newValue, BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPlatform_324(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* BSTScatterTableKernel_GetNewEntry_BSPlatform_324(ScatterTable* table, BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -2892,47 +2892,47 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* sentinel;
 
     // src: reasoned name (insert key-value entry into scatter table without growing)
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
+    bool InsertEntry(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
+bool ScatterTable::InsertEntry(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPlatform_324(this, entries);
+                BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPlatform_324(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr), entry, sizeof(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2951,14 +2951,14 @@ unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_B
 void BSTScatterTableBase_Rehash_bnet(void* self);
 }
 
-struct EntryOwner
+struct BSTScatterTableBase
 {
     char pad_0[0x3018];
-    void* entryList_3018;
+    void* pTable;
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue, void* arPreviousValue)
+unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
     unsigned int index;
@@ -2966,11 +2966,11 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue,
 
     BSCRC32_GenerateCRC_uint64(&slot, *aKey, 0);
     index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->entryList_3018, index, aKey, aValue, arPreviousValue);
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_bnet(self);
-        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->entryList_3018, index, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(self, self->pTable, index, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
@@ -2984,14 +2984,14 @@ unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetR
 void BSTScatterTableBase_Rehash_BSPlatform_324(void* self);
 }
 
-struct EntryOwner
+struct BSTScatterTableBase
 {
     char pad_0[0x3018];
-    void* entryList_3018;
+    void* pTable;
 };
 
 // src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue, void* arPreviousValue)
+unsigned char ResolveEntryAndInvoke(BSTScatterTableBase* self, void** aKey, void* aValue, void* arPreviousValue)
 {
     unsigned int slot;
     unsigned int index;
@@ -2999,11 +2999,11 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** aKey, void* aValue,
 
     BSCRC32_GenerateCRC_2(&slot, *(unsigned int*)aKey, 0);
     index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->entryList_3018, index, aKey, aValue, arPreviousValue);
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->pTable, index, aKey, aValue, arPreviousValue);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSPlatform_324(self);
-        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->entryList_3018, index, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(self, self->pTable, index, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
@@ -3386,19 +3386,19 @@ CountedCell25a4* std_make_pair_BSPlatform_BNetResult_char_28(CountedCell25a4* se
 namespace ns_std_make_pair_BSPlatform_BNetResult_char_29 {
 // std_make_pair_BSPlatform_BNetResult_char_29: fills an (ID, pointer) pair and returns it.
 
-struct IDPointerPair
+struct std_pair_BSPlatform_BNetResult_char_ptr
 {
-    IDPointerPair* std_make_pair_BSPlatform_BNetResult_char_29(const unsigned int& a_id, void* a_pointer);
+    std_pair_BSPlatform_BNetResult_char_ptr* std_make_pair_BSPlatform_BNetResult_char_29(const unsigned int& a_id, void* a_pointer);
 
-    unsigned int id;
-    void* pointer;
+    unsigned int first;
+    void* second;
 };
 
-IDPointerPair* IDPointerPair::std_make_pair_BSPlatform_BNetResult_char_29(const unsigned int& _Val1, void* _Val2)
+std_pair_BSPlatform_BNetResult_char_ptr* std_pair_BSPlatform_BNetResult_char_ptr::std_make_pair_BSPlatform_BNetResult_char_29(const unsigned int& _Val1, void* _Val2)
 {
     unsigned int id = _Val1;
-    pointer = _Val2;
-    this->id = id;
+    second = _Val2;
+    this->first = id;
     return this;
 }
 }   // namespace ns_std_make_pair_BSPlatform_BNetResult_char_29
@@ -4179,23 +4179,23 @@ namespace ns_BSTHashMap_ctor_char {
 extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
 #pragma pack(push, 1)
-struct Target
+struct BSTHashMap
 {
     char         gap_000[12];
     uint64_t     field_00c;
-    uint32_t     field_014;
-    const void*  field_018;
+    uint32_t     uiLastFree;
+    const void*  pTerminator;
     char         gap_020[12288];
-    uint64_t     field_3020;
+    uint64_t     pTable;
 };
 #pragma pack(pop)
 
-Target* BSTHashMap_ctor_char(Target* self)
+BSTHashMap* BSTHashMap_ctor_char(BSTHashMap* self)
 {
     self->field_00c = 0;
-    self->field_014 = 0;
-    self->field_018 = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
-    self->field_3020 = 0;
+    self->uiLastFree = 0;
+    self->pTerminator = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
+    self->pTable = 0;
 
     return self;
 }
@@ -4220,25 +4220,25 @@ namespace ns_BSTHashMapBase_ctor_BSPlatform_324 {
 extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
 #pragma pack(push, 4)
-struct BSTHashMapBase_ctor_BSPlatform_324_Buffer {
+struct BSTHashMapBase {
     char unknown0[0xc];
     uint64_t first;
-    uint32_t second;
-    void* table;
+    uint32_t uiLastFree;
+    void* pTerminator;
     char unknown20[0x3000];
-    uint64_t last;
+    uint64_t pTable;
 
-    BSTHashMapBase_ctor_BSPlatform_324_Buffer* BSTHashMapBase_ctor_BSPlatform_324();
+    BSTHashMapBase* BSTHashMapBase_ctor_BSPlatform_324();
 };
 #pragma pack(pop)
 
 // Resets the buffer header: clears the counters and points the table at the shared empty table.
-BSTHashMapBase_ctor_BSPlatform_324_Buffer* BSTHashMapBase_ctor_BSPlatform_324_Buffer::BSTHashMapBase_ctor_BSPlatform_324()
+BSTHashMapBase* BSTHashMapBase::BSTHashMapBase_ctor_BSPlatform_324()
 {
     first = 0;
-    second = 0;
-    table = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
-    last = 0;
+    uiLastFree = 0;
+    pTerminator = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
+    pTable = 0;
     return this;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSPlatform_324
@@ -4263,24 +4263,24 @@ namespace ns_BSTScatterTable_ctor_char {
 
 extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
-struct LargeBlock
+struct BSTScatterTable
 {
     uint32_t    unknown_00;
-    uint32_t    unknown_04;
-    uint32_t    unknown_08;
-    uint32_t    unknown_0c;
-    const void* descriptor;
+    uint32_t    uiSize;
+    uint32_t    uiFree;
+    uint32_t    uiLastFree;
+    const void* pTerminator;
     char        unknown_18[0x3000];
-    uint64_t    unknown_3018;
+    uint64_t    pTable;
 };
 
-LargeBlock* BSTScatterTable_ctor_char(LargeBlock* block)
+BSTScatterTable* BSTScatterTable_ctor_char(BSTScatterTable* block)
 {
-    block->unknown_04 = 0;
-    block->unknown_08 = 0;
-    block->unknown_0c = 0;
-    block->descriptor = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
-    block->unknown_3018 = 0;
+    block->uiSize = 0;
+    block->uiFree = 0;
+    block->uiLastFree = 0;
+    block->pTerminator = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
+    block->pTable = 0;
 
     return block;
 }
@@ -4291,26 +4291,26 @@ namespace ns_BSTScatterTableBase_ctor_bnet {
 
 extern ScatterEntry BSTScatterTableKernel_deadbeef_bnet;
 
-struct FixedScatterTable
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    ScatterEntry* sentinel;
-    uint8_t storage[0x3000];
-    ScatterEntry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
+    uint8_t Buffer[0x3000];
+    ScatterEntry* pTable;
 
-    FixedScatterTable* BSTScatterTableBase_ctor_bnet();
+    BSTScatterTableBase* BSTScatterTableBase_ctor_bnet();
 };
 
-FixedScatterTable* FixedScatterTable::BSTScatterTableBase_ctor_bnet()
+BSTScatterTableBase* BSTScatterTableBase::BSTScatterTableBase_ctor_bnet()
 {
-    capacity = 0;
-    freeCount = 0;
-    lastFree = 0;
-    sentinel = &BSTScatterTableKernel_deadbeef_bnet;
-    entries = 0;
+    uiSize = 0;
+    uiFree = 0;
+    uiLastFree = 0;
+    pTerminator = &BSTScatterTableKernel_deadbeef_bnet;
+    pTable = 0;
     return this;
 }
 }   // namespace ns_BSTScatterTableBase_ctor_bnet
@@ -4319,24 +4319,24 @@ FixedScatterTable* FixedScatterTable::BSTScatterTableBase_ctor_bnet()
 namespace ns_BSTScatterTableBase_ctor_BSPlatform_324 {
 extern char BSTScatterTableKernel_deadbeef_BSPlatform_324;
 
-struct LargeBlock
+struct BSTScatterTableBase
 {
     uint32_t    unknown_00;
-    uint32_t    unknown_04;
-    uint32_t    unknown_08;
-    uint32_t    unknown_0c;
-    const void* descriptor;
+    uint32_t    uiSize;
+    uint32_t    uiFree;
+    uint32_t    uiLastFree;
+    const void* pTerminator;
     char        unknown_18[0x3000];
-    uint64_t    unknown_3018;
+    uint64_t    pTable;
 };
 
-LargeBlock* BSTScatterTableBase_ctor_BSPlatform_324(LargeBlock* block)
+BSTScatterTableBase* BSTScatterTableBase_ctor_BSPlatform_324(BSTScatterTableBase* block)
 {
-    block->unknown_04 = 0;
-    block->unknown_08 = 0;
-    block->unknown_0c = 0;
-    block->descriptor = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
-    block->unknown_3018 = 0;
+    block->uiSize = 0;
+    block->uiFree = 0;
+    block->uiLastFree = 0;
+    block->pTerminator = &BSTScatterTableKernel_deadbeef_BSPlatform_324;
+    block->pTable = 0;
 
     return block;
 }
@@ -4357,9 +4357,9 @@ void* BSTScatterTableDefaultHashPolicy_BSPlatform_BNetResult_ctor(void* value)
 
 // @f4 0x1425a6190  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_bnet {
-struct BSTScatterTableDefaultKVStorage_BNetError { unsigned __int64 Key; int Value; };   // the members used here
+struct BSTScatterTableDefaultKVStorage { unsigned __int64 Key; int Value; };   // the members used here
 
-extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(BSTScatterTableDefaultKVStorage_BNetError* dest, void* aKey, uint32_t* aValue)
+extern "C" void* BSTScatterTableDefaultKVStorage_ctor_bnet(BSTScatterTableDefaultKVStorage* dest, void* aKey, uint32_t* aValue)
 {
     dest->Key = *reinterpret_cast<uint64_t*>(aKey);
     dest->Value = *aValue;
@@ -4379,7 +4379,7 @@ uint8_t* CopyInputsToDwordAt0AndQwordAt8(uint8_t* fields, const uint32_t* aKey, 
 // @f4 0x1425a61b0  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_bnet {
 struct Arg2;
-struct Object;
+struct BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult;
 struct Arg3;
 
 struct Arg2
@@ -4387,12 +4387,12 @@ struct Arg2
 	unsigned __int64 u0;
 };
 
-struct Object
+struct BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult
 {
-	unsigned __int64 u0;
-	unsigned int u8;
+	unsigned __int64 Key;
+	unsigned int Value;
 	char pad0c[0x4];
-	unsigned __int64 u10;
+	unsigned __int64 pNext;
 };
 
 struct Arg3
@@ -4400,12 +4400,12 @@ struct Arg3
 	unsigned int u0;
 };
 
-Object* BSTScatterTableEntry_ctor_bnet(Object* apThis, unsigned __int64 apNext, Arg2* aKey, Arg3* aValue)
+BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* BSTScatterTableEntry_ctor_bnet(BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* apThis, unsigned __int64 apNext, Arg2* aKey, Arg3* aValue)
 {
-	apThis->u0 = aKey->u0;
+	apThis->Key = aKey->u0;
 	unsigned int v0 = aValue->u0;
-	apThis->u10 = apNext;
-	apThis->u8 = v0;
+	apThis->pNext = apNext;
+	apThis->Value = v0;
 	return apThis;
 }
 }   // namespace ns_BSTScatterTableEntry_ctor_bnet
@@ -4424,20 +4424,20 @@ uint8_t* InitializeThreeInputsAt0And10And8(uint8_t* fields, uintptr_t apNext, co
 namespace ns_BSTScatterTableKernel_ctor_bnet {
 extern char BSTScatterTableKernel_deadbeef_bnet;
 
-struct Thing
+struct BSTScatterTableKernel
 {
     uint32_t pad0;
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    char* ptr;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    char* pTerminator;
 };
 
-Thing* BSTScatterTableKernel_ctor_bnet(Thing* self)
+BSTScatterTableKernel* BSTScatterTableKernel_ctor_bnet(BSTScatterTableKernel* self)
 {
-    self->a = self->b = 0;
-    self->c = 0;
-    self->ptr = &BSTScatterTableKernel_deadbeef_bnet;
+    self->uiSize = self->uiFree = 0;
+    self->uiLastFree = 0;
+    self->pTerminator = &BSTScatterTableKernel_deadbeef_bnet;
     return self;
 }
 }   // namespace ns_BSTScatterTableKernel_ctor_bnet
@@ -4445,21 +4445,21 @@ Thing* BSTScatterTableKernel_ctor_bnet(Thing* self)
 // @f4 0x1425a6210  bscore/BSTScatterTable.h:726
 namespace ns_BSTScatterTableKernel_ctor_char {
 #pragma pack(push, 1)
-struct Object
+struct BSTScatterTableKernel
 {
 	char pad00[0x4];
 	unsigned __int64 u4;
-	unsigned int uc;
-	void** pVtable10;
+	unsigned int uiLastFree;
+	void** pTerminator;
 };
 #pragma pack(pop)
 extern void* BSTScatterTableKernel_deadbeef_BSPlatform_324[];
 
-Object* BSTScatterTableKernel_ctor_char(Object* apThis)
+BSTScatterTableKernel* BSTScatterTableKernel_ctor_char(BSTScatterTableKernel* apThis)
 {
 	apThis->u4 = 0;
-	apThis->uc = 0;
-	apThis->pVtable10 = BSTScatterTableKernel_deadbeef_BSPlatform_324;
+	apThis->uiLastFree = 0;
+	apThis->pTerminator = BSTScatterTableKernel_deadbeef_BSPlatform_324;
 	return apThis;
 }
 }   // namespace ns_BSTScatterTableKernel_ctor_char
@@ -4469,27 +4469,27 @@ namespace ns_BSTStaticHashMap_ctor_bnet {
 extern const char BSTScatterTableKernel_deadbeef_bnet[];
 
 // Reasoned: constructor; empty buffer with the default name.
-struct BSTStaticHashMap_ctor_bnet_Buffer
+struct BSTStaticHashMap_bnet_BNetError_BSPlatform_BNetResult_317
 {
-    BSTStaticHashMap_ctor_bnet_Buffer* BSTStaticHashMap_ctor_bnet();
+    BSTStaticHashMap_bnet_BNetError_BSPlatform_BNetResult_317* BSTStaticHashMap_ctor_bnet();
 
     uint8_t  unk00[0xc];
-    uint32_t    a;    // 0x0c
-    uint32_t    b;    // 0x10
-    uint32_t    c;    // 0x14
-    const char* name; // 0x18
+    uint32_t    uiSize;    // 0x0c
+    uint32_t    uiFree;    // 0x10
+    uint32_t    uiLastFree;    // 0x14
+    const char* pTerminator; // 0x18
     uint8_t unk20[0x3000];
-    void*       data; // 0x3020
+    void*       pTable; // 0x3020
 };
 
-BSTStaticHashMap_ctor_bnet_Buffer* BSTStaticHashMap_ctor_bnet_Buffer::BSTStaticHashMap_ctor_bnet()
+BSTStaticHashMap_bnet_BNetError_BSPlatform_BNetResult_317* BSTStaticHashMap_bnet_BNetError_BSPlatform_BNetResult_317::BSTStaticHashMap_ctor_bnet()
 {
 
-    a = 0;
-    name = BSTScatterTableKernel_deadbeef_bnet;
-    b = 0;
-    c = 0;
-    data = NULL;
+    uiSize = 0;
+    pTerminator = BSTScatterTableKernel_deadbeef_bnet;
+    uiFree = 0;
+    uiLastFree = 0;
+    pTable = NULL;
     return this;
 }
 }   // namespace ns_BSTStaticHashMap_ctor_bnet
@@ -4499,26 +4499,26 @@ namespace ns_BSTStaticHashMap_ctor_char {
 extern const char BSTScatterTableKernel_deadbeef_BSPlatform_324[];
 
 // Reasoned: constructor; empty buffer with the default name.
-struct BSTStaticHashMap_ctor_char_Buffer
+struct BSTStaticHashMap_BSPlatform_BNetResult_char_ptr_324
 {
-    BSTStaticHashMap_ctor_char_Buffer* BSTStaticHashMap_ctor_char();
+    BSTStaticHashMap_BSPlatform_BNetResult_char_ptr_324* BSTStaticHashMap_ctor_char();
 
     uint8_t  unk00[0xc];
-    uint32_t    a;    // 0x0c
-    uint32_t    b;    // 0x10
-    uint32_t    c;    // 0x14
-    const char* name; // 0x18
+    uint32_t    uiSize;    // 0x0c
+    uint32_t    uiFree;    // 0x10
+    uint32_t    uiLastFree;    // 0x14
+    const char* pTerminator; // 0x18
     uint8_t unk20[0x3000];
-    void*       data; // 0x3020
+    void*       pTable; // 0x3020
 };
 
-BSTStaticHashMap_ctor_char_Buffer* BSTStaticHashMap_ctor_char_Buffer::BSTStaticHashMap_ctor_char()
+BSTStaticHashMap_BSPlatform_BNetResult_char_ptr_324* BSTStaticHashMap_BSPlatform_BNetResult_char_ptr_324::BSTStaticHashMap_ctor_char()
 {
-    a = 0;
-    name = BSTScatterTableKernel_deadbeef_BSPlatform_324;
-    b = 0;
-    c = 0;
-    data = NULL;
+    uiSize = 0;
+    pTerminator = BSTScatterTableKernel_deadbeef_BSPlatform_324;
+    uiFree = 0;
+    uiLastFree = 0;
+    pTable = NULL;
     return this;
 }
 }   // namespace ns_BSTStaticHashMap_ctor_char
@@ -4528,26 +4528,26 @@ namespace ns_BSTStaticHashMapBase_ScatterTableType_ctor {
 extern const char BSTScatterTableKernel_deadbeef_bnet[];
 
 // Reasoned: constructor; empty buffer with the default name.
-struct BSTStaticHashMapBase_ScatterTableType_ctor_Buffer
+struct BSTStaticHashMapBase_ScatterTableType
 {
-    BSTStaticHashMapBase_ScatterTableType_ctor_Buffer* BSTStaticHashMapBase_ScatterTableType_ctor();
+    BSTStaticHashMapBase_ScatterTableType* BSTStaticHashMapBase_ScatterTableType_ctor();
 
     uint32_t unk00;
-    uint32_t    a;    // 0x04
-    uint32_t    b;    // 0x08
-    uint32_t    c;    // 0x0c
-    const char* name; // 0x10
+    uint32_t    uiSize;    // 0x04
+    uint32_t    uiFree;    // 0x08
+    uint32_t    uiLastFree;    // 0x0c
+    const char* pTerminator; // 0x10
     uint8_t unk18[0x3000];
-    void*       data; // 0x3018
+    void*       pTable; // 0x3018
 };
 
-BSTStaticHashMapBase_ScatterTableType_ctor_Buffer* BSTStaticHashMapBase_ScatterTableType_ctor_Buffer::BSTStaticHashMapBase_ScatterTableType_ctor()
+BSTStaticHashMapBase_ScatterTableType* BSTStaticHashMapBase_ScatterTableType::BSTStaticHashMapBase_ScatterTableType_ctor()
 {
-    a = 0;
-    name = BSTScatterTableKernel_deadbeef_bnet;
-    b = 0;
-    c = 0;
-    data = NULL;
+    uiSize = 0;
+    pTerminator = BSTScatterTableKernel_deadbeef_bnet;
+    uiFree = 0;
+    uiLastFree = 0;
+    pTable = NULL;
     return this;
 }
 }   // namespace ns_BSTStaticHashMapBase_ScatterTableType_ctor
@@ -4557,26 +4557,26 @@ namespace ns_BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ct
 extern const char BSTScatterTableKernel_deadbeef_BSPlatform_324[];
 
 // Reasoned: constructor; empty buffer with the default name.
-struct BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor_Buffer
+struct BSTStaticHashMapBase_ScatterTableType
 {
-    BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor_Buffer* BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor();
+    BSTStaticHashMapBase_ScatterTableType* BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor();
 
     uint32_t unk00;
-    uint32_t    a;    // 0x04
-    uint32_t    b;    // 0x08
-    uint32_t    c;    // 0x0c
-    const char* name; // 0x10
+    uint32_t    uiSize;    // 0x04
+    uint32_t    uiFree;    // 0x08
+    uint32_t    uiLastFree;    // 0x0c
+    const char* pTerminator; // 0x10
     uint8_t unk18[0x3000];
-    void*       data; // 0x3018
+    void*       pTable; // 0x3018
 };
 
-BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor_Buffer* BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor_Buffer::BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor()
+BSTStaticHashMapBase_ScatterTableType* BSTStaticHashMapBase_ScatterTableType::BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor()
 {
-    a = 0;
-    name = BSTScatterTableKernel_deadbeef_BSPlatform_324;
-    b = 0;
-    c = 0;
-    data = NULL;
+    uiSize = 0;
+    pTerminator = BSTScatterTableKernel_deadbeef_BSPlatform_324;
+    uiFree = 0;
+    uiLastFree = 0;
+    pTable = NULL;
     return this;
 }
 }   // namespace ns_BSTStaticHashMapBase_ScatterTableType_BSPlatform_BNetResult_char_ctor
@@ -4677,91 +4677,91 @@ void BSTScatterTable_dtor_char(void)
 
 // @f4 0x1425a6310  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_bnet {
-struct InlineScatterBucket {
+struct BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult {
     uintptr_t key;
     uintptr_t value;
-    InlineScatterBucket* next;
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pNext;
 };
 
-struct InlineScatterTable512 {
+struct BSTScatterTableBase {
     uint32_t unknown00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    InlineScatterBucket* chainEnd;
-    InlineScatterBucket localBuckets[512];
-    InlineScatterBucket* buckets;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pTerminator;
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult Buffer[512];
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_bnet(uintptr_t* key, uintptr_t* value);
 
 // src: reasoned name from destroying occupied buckets and resetting the inline scatter table.
-void ClearInlineScatterTable512(InlineScatterTable512* table)
+void ClearInlineScatterTable512(BSTScatterTableBase* table)
 {
-    InlineScatterBucket* bucket = table->buckets;
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* bucket = table->pTable;
     if (bucket) {
-        uint32_t remaining = table->capacity;
+        uint32_t remaining = table->uiSize;
         while (remaining != 0) {
             --remaining;
-            if (bucket->next) {
+            if (bucket->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_bnet(&bucket->key, &bucket->value);
-                bucket->next = nullptr;
+                bucket->pNext = nullptr;
             }
             ++bucket;
         }
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->buckets = nullptr;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = nullptr;
     } else {
-        table->capacity = 0;
-        table->freeCount = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
     }
-    table->nextFree = 0;
+    table->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_bnet
 
 // @f4 0x1425a63a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSPlatform_324 {
-struct InlineScatterBucket {
+struct BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr {
     uintptr_t key;
-    uintptr_t value;
-    InlineScatterBucket* next;
+    uintptr_t Value;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pNext;
 };
 
-struct InlineScatterTable512 {
+struct BSTScatterTableBase {
     uint32_t unknown00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    InlineScatterBucket* chainEnd;
-    InlineScatterBucket localBuckets[512];
-    InlineScatterBucket* buckets;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pTerminator;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr Buffer[512];
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BSPlatform_324(uintptr_t* key, uintptr_t* value);
 
 // src: reasoned name from destroying occupied buckets and resetting the inline scatter table.
-void ClearInlineScatterTable512(InlineScatterTable512* table)
+void ClearInlineScatterTable512(BSTScatterTableBase* table)
 {
-    InlineScatterBucket* bucket = table->buckets;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* bucket = table->pTable;
     if (bucket) {
-        uint32_t remaining = table->capacity;
+        uint32_t remaining = table->uiSize;
         while (remaining != 0) {
             --remaining;
-            if (bucket->next) {
-                BSTScatterTableKernel_NoOpFunctor_BSPlatform_324(&bucket->key, &bucket->value);
-                bucket->next = nullptr;
+            if (bucket->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_BSPlatform_324(&bucket->key, &bucket->Value);
+                bucket->pNext = nullptr;
             }
             ++bucket;
         }
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->buckets = nullptr;
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = nullptr;
     } else {
-        table->capacity = 0;
-        table->freeCount = 0;
+        table->uiSize = 0;
+        table->uiFree = 0;
     }
-    table->nextFree = 0;
+    table->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSPlatform_324
 
@@ -4787,7 +4787,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bnet(OwnedObject* object, uint32
 
 // @f4 0x1425a6540
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult {
-struct BSTScatterTableEntry_BNetResult { char pad00[0x10]; BSTScatterTableEntry_BNetResult* pNext; };   // the members used here
+struct BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr { char pad00[0x10]; BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pNext; };   // the members used here
 
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -4803,7 +4803,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult(BSTScatterTableEntry_BNetResult* self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSPlatform_BNetResult(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* self, uint32_t flags) {
     self->pNext = nullptr;
     if (flags & 1) {
         HeapFree(reinterpret_cast<void**>(self));
@@ -4850,19 +4850,19 @@ void BSTHashMapBase_GetAt_BSPlatform_324(Object* apArg1)
 
 // @f4 0x1425a6650  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -4871,7 +4871,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BN
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -4880,35 +4880,35 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_bnet_BN
 
 // @f4 0x1425a66b0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2 {
-struct TableEntry {
-    uint32_t key;
+struct BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr {
+    uint32_t Key;
     uint32_t pad04;
-    uint64_t value;
-    TableEntry* next;
+    uint64_t Value;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pNext;
 };
 
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pTerminator;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    TableEntry* res = 0;
+BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry && entry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->key == k) {
+                if (entry->Key == k) {
                     res = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -4919,28 +4919,28 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSPlatf
 namespace ns_BSTScatterTableBase_GetAtImpl_bnet {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct Entry { uint64_t key; uint32_t value; Entry* next; };
+struct BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult { uint64_t Key; uint32_t Value; BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pNext; };
 
-struct Table {
+struct BSTScatterTableBase {
     uint8_t pad0[0x4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pTerminator;
     uint8_t pad18[0x3000];
-    Entry* entries;
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* pTable;
 
-    __forceinline Entry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -4948,12 +4948,12 @@ struct Table {
 };
 
 // src: reasoned name (hash-table get: copies the mapped value out when the key is present)
-bool ScatterTableGet(Table* table, const uint64_t& aKey, uint32_t& aValue)
+bool ScatterTableGet(BSTScatterTableBase* table, const uint64_t& aKey, uint32_t& aValue)
 {
-    Entry* entry = table->find(aKey);
+    BSTScatterTableEntry_bnet_BNetError_BSPlatform_BNetResult* entry = table->find(aKey);
     bool found = entry != 0;
     if (found)
-        aValue = entry->value;
+        aValue = entry->Value;
     return found;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_bnet
@@ -4963,11 +4963,11 @@ namespace ns_BSTScatterTableBase_GetAtImpl_BSPlatform_324 {
 // One 0x18-byte slot of the table: the key, the value, and the chain link
 // (a slot is in use only while the link is set).  src: reasoned name
 // (the table's clear loop destroys the value of every slot with a set link)
-struct ScatterEntry {
-    uint32_t m_key;         // 0x00
+struct BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr {
+    uint32_t Key;         // 0x00
     uint32_t m_pad04;       // 0x04
-    void* m_pValue;         // 0x08
-    ScatterEntry* m_pNext;  // 0x10
+    void* Value;         // 0x08
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pNext;  // 0x10
 };
 
 // The scatter table: the slot count and the slot block.  src: reasoned name
@@ -4976,20 +4976,20 @@ struct ScatterTable {
     uint32_t m_size;          // 0x0000
     uint32_t m_count;         // 0x0004
     uint8_t m_pad08[0x08];    // 0x0008
-    ScatterEntry* m_pEnd;     // 0x0010
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* m_pEnd;     // 0x0010
     uint8_t m_pad18[0x3000];  // 0x0018
-    ScatterEntry* m_pSlots;   // 0x3018
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* m_pSlots;   // 0x3018
 };
 
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
 // Reports whether the slot was found and copies its value out.
 // src: reasoned name (the caller's results are read through the out pointer)
-static inline bool StoreValue(ScatterEntry* entry, void** out)
+static inline bool StoreValue(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entry, void** out)
 {
     bool found = entry != NULL;
     if (found)
-        *out = entry->m_pValue;
+        *out = entry->Value;
     return found;
 }
 
@@ -4999,19 +4999,19 @@ bool BSTScatterTableBase_GetAtImpl_BSPlatform_324(ScatterTable* self, uint32_t* 
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
 
-    ScatterEntry* found = NULL;
-    ScatterEntry* slot = self->m_pSlots;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* found = NULL;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* slot = self->m_pSlots;
     if (slot != NULL) {
         size_t index = (size_t)(self->m_count - 1) & (size_t)hash;
         slot = &slot[index];
-        if (slot != NULL && slot->m_pNext != NULL) {
+        if (slot != NULL && slot->pNext != NULL) {
             uint32_t wanted = *aKey;
             do {
-                if (slot->m_key == wanted) {
+                if (slot->Key == wanted) {
                     found = slot;
                     break;
                 }
-                slot = slot->m_pNext;
+                slot = slot->pNext;
             } while (slot != NULL && slot != self->m_pEnd);
         }
     }
@@ -5024,29 +5024,29 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_bnet {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_bnet(BSFixedStringIBSTCreatorIProcedureEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_bnet(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
+BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_bnet(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].next) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -5055,30 +5055,30 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntry
 // @f4 0x1425a68b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSPlatform_324 {
 // BSTScatterTableEntry: pNext at 0x10, 24 bytes total // src: PDB 1.10.155
-struct ScatterEntry
+struct BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr
 {
     void* key;             // 0x00
-    void* value;           // 0x08
-    ScatterEntry* pNext;   // 0x10
+    void* Value;           // 0x08
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pNext;   // 0x10
 };
 
 // BSTScatterTableKernel: gap0@0 (1 byte), uiSize@4, uiFree@8, uiLastFree@C, pTerminator@10 // src: PDB 1.10.155
-struct ScatterKernel
+struct BSTScatterTableKernel
 {
     char gap0;
     unsigned int uiSize;
     unsigned int uiFree;
     unsigned int uiLastFree;
-    ScatterEntry* pTerminator;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pTerminator;
 
-    ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPlatform_324(ScatterEntry* apTable);
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* BSTScatterTableKernel_GetNewEntry_BSPlatform_324(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* apTable);
 };
 
 // BSTScatterTableKernel<...>::GetNewEntry  // src: PDB 1.10.155
-ScatterEntry* ScatterKernel::BSTScatterTableKernel_GetNewEntry_BSPlatform_324(ScatterEntry* apTable)
+BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BSPlatform_324(BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* apTable)
 {
     unsigned int freeCount = uiFree;
-    ScatterEntry* presult = nullptr;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* presult = nullptr;
     if (freeCount != 0)
     {
         unsigned int mask = uiSize - 1;
@@ -5271,44 +5271,44 @@ void BSTScatterTableBase_Rehash_bnet(void* self)
 
 // @f4 0x1425a6ba0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSPlatform_324 {
-struct Entry
+struct BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr
 {
-    uint32_t key;                     // 0x00
+    uint32_t Key;                     // 0x00
     uint32_t pad04;
-    void* value;                      // 0x08
-    Entry* next;            // 0x10
+    void* Value;                      // 0x08
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pNext;            // 0x10
 };
 
-struct Table
+struct BSTScatterTableBase
 {
     uint32_t pad0000;
-    uint32_t capacity;                // 0x0004
-    uint32_t free;                    // 0x0008
-    uint32_t grow;                    // 0x000C
+    uint32_t uiSize;                // 0x0004
+    uint32_t uiFree;                    // 0x0008
+    uint32_t uiLastFree;                    // 0x000C
     char pad0010[0x8];
-    Entry storage[0x200];   // 0x0018
-    Entry* entries;         // 0x3018
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr Buffer[0x200];   // 0x0018
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* pTable;         // 0x3018
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(Table* table, Entry* entries, uint32_t hash, Entry* entry);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(BSTScatterTableBase* table, BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entries, uint32_t hash, BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entry);
 
 // Doubles the capacity (0x200 when empty) into the inline storage, clears it, and re-inserts the old entries.
-void BSTScatterTableBase_Rehash_BSPlatform_324(Table* table)
+void BSTScatterTableBase_Rehash_BSPlatform_324(BSTScatterTableBase* table)
 {
-    uint32_t oldCapacity = table->capacity;
-    Entry* old = table->entries;
+    uint32_t oldCapacity = table->uiSize;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* old = table->pTable;
     uint32_t capacity = oldCapacity ? oldCapacity * 2 : 0x200;
-    Entry* entries = table->storage;
-    table->capacity = capacity;
-    table->free = capacity;
-    table->entries = entries;
-    table->grow = capacity;
+    BSTScatterTableEntry_BSPlatform_BNetResult_char_ptr* entries = table->Buffer;
+    table->uiSize = capacity;
+    table->uiFree = capacity;
+    table->pTable = entries;
+    table->uiLastFree = capacity;
     if (entries && capacity)
     {
         for (uint32_t i = capacity; i; --i)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
@@ -5317,11 +5317,11 @@ void BSTScatterTableBase_Rehash_BSPlatform_324(Table* table)
         uint32_t count = oldCapacity;
         while (count--)
         {
-            if (old->next)
+            if (old->pNext)
             {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, old->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(table, table->entries, hash, old);
+                BSCRC32_GenerateCRC_2(&hash, old->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(table, table->pTable, hash, old);
             }
             ++old;
         }
@@ -5367,34 +5367,34 @@ void BSTHashMapBase_SetAt_char(Object* apArg1)
 
 // @f4 0x1425a6c70  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bnet(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bnet(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_bnet(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -5406,7 +5406,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpe
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -5418,34 +5418,34 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpe
 // @f4 0x1425a6dc0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPlatform_324(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPlatform_324(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSPlatform_324(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -5457,7 +5457,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSB
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -5476,14 +5476,14 @@ struct InsertHint {
 };
 
 // Scatter table keyed by pointer, with 512 inline entries before the entries pointer.
-struct PointerScatterTable {
+struct BSTScatterTableBase {
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    TableEntry* sentinel;
-    TableEntry storage[512];
-    TableEntry* entries;  // +0x3018
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    TableEntry* pTerminator;
+    TableEntry Buffer[512];
+    TableEntry* pTable;  // +0x3018
 
     bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(TableEntry* table, uint32_t hash, const uint64_t& key, const uint64_t& value, InsertHint& hint);
     void BSTScatterTableBase_Rehash_bnet();
@@ -5491,19 +5491,19 @@ struct PointerScatterTable {
 };
 
 // Inserts key/value, growing the table until the insert succeeds.
-void PointerScatterTable::BSTScatterTableBase_SetAtImpl_bnet(const uint64_t& aKey, const uint64_t& aValue) {
+void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_bnet(const uint64_t& aKey, const uint64_t& aValue) {
     uint32_t crc;
     BSCRC32_GenerateCRC_uint64(crc, aKey, 0);
     uint32_t hash = crc;
     InsertHint functor;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(entries, hash, aKey, aValue, functor))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers(pTable, hash, aKey, aValue, functor))
         BSTScatterTableBase_Rehash_bnet();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_bnet_BNetError_BSBDKHelpers_2
 
 // @f4 0x1425a6fa0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers_2 {
-struct Table
+struct BSTScatterTableBase
 {
     uint8_t pad0[0x3018];
     void* pTable;
@@ -5513,7 +5513,7 @@ void BSCRC32_GenerateCRC_2(void*, int, int);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPlatform_BNetResult_BSBDKHelpers(void*, void*, int, void*, void*, void*);
 void BSTScatterTableBase_Rehash_BSPlatform_324(void*);
 
-bool BSTScatterTableBase_SetAtImpl_BSPlatform_324(Table* apThis, int* aKey, void* aValue)
+bool BSTScatterTableBase_SetAtImpl_BSPlatform_324(BSTScatterTableBase* apThis, int* aKey, void* aValue)
 {
     NoOpPreviousValueFunctor functor;
     int hash;

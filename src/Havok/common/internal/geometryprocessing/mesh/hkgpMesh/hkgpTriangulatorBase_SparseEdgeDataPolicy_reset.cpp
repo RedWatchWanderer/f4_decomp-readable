@@ -33,7 +33,7 @@ namespace hkGeometryProcessing
             uint64_t m_free;
         };
 
-        Page* m_first;
+        Page* m_firstPool;
     };
 }
 
@@ -74,16 +74,16 @@ void hkgpTriangulatorBase::SparseEdgeDataPolicy<
         32,
         hkContainerHeapAllocator>::Page Page;
 
-    while (m_edgeDataAllocator.m_first)
+    while (m_edgeDataAllocator.m_firstPool)
     {
-        Page* p = m_edgeDataAllocator.m_first;
+        Page* p = m_edgeDataAllocator.m_firstPool;
         if (p->m_prev)
         {
             p->m_prev->m_next = p->m_next;
         }
         else
         {
-            m_edgeDataAllocator.m_first = p->m_next;
+            m_edgeDataAllocator.m_firstPool = p->m_next;
         }
         if (p->m_next)
         {

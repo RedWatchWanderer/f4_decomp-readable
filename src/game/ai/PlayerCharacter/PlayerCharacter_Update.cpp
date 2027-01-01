@@ -261,8 +261,8 @@ public:
     VPAD(36) VPAD(37) VPAD(38) VPAD(39) VPAD(40) VPAD(41) VPAD(42) VPAD(43) VPAD(44) VPAD(45) VPAD(46) VPAD(47)
     VPAD(48) VPAD(49) VPAD(50) VPAD(51) VPAD(52) VPAD(53) VPAD(54) VPAD(55) VPAD(56) VPAD(57)
     virtual void SetLinearVelocityImpl(const hkVector4f& arVelocity);   // slot 58 (+0x1d0)
-    unsigned int uiRefCount;
-    NiAVObject* p3D;   // +0x10
+    unsigned int m_uiRefCount;
+    NiAVObject* m_pkSceneObject;   // +0x10
 };
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;   // the zero vector of the Havok constant table
 
@@ -419,7 +419,7 @@ struct EquippedItemClosure {
     MuzzleFlashUpdateClosure* pFunctor;
 };
 struct lambda_65b6c220d309e753342ba8b46d6d2240 {
-    EquippedItemClosure* pFunctor;
+    EquippedItemClosure* arFunctor;
 };
 extern int AIProcess_ForEachEquippedItem_lambda_65b6c220(const AIProcess* self, unsigned char aeFormType, const lambda_65b6c220d309e753342ba8b46d6d2240& arFunctor);
 
@@ -568,7 +568,7 @@ void PlayerCharacter::Update(float afDelta) {
         if (pBumped) {
             Actor* pBumpedActor = 0;
             {
-                NiPointer<TESObjectREFR> spBumpedRef(TESObjectREFR_FindReferenceFor3D(pBumped->p3D));
+                NiPointer<TESObjectREFR> spBumpedRef(TESObjectREFR_FindReferenceFor3D(pBumped->m_pkSceneObject));
                 if (spBumpedRef)
                     pBumpedActor = spBumpedRef->cFormType == ACHR_ID ? static_cast<Actor*>(spBumpedRef.m_pObject) : 0;
             }

@@ -147,21 +147,21 @@ struct Table {
     Bucket buckets[1];
 };
 
-struct Hash {
-    Table* tab;
+struct Scaleform_HashSetBase {
+    Table* pTable;
 };
 
-void LocalFn(Hash* self, void* pmemAddr, unsigned long long* val, unsigned long long hashValue) {
-    Table* t = self->tab;
+void LocalFn(Scaleform_HashSetBase* self, void* pmemAddr, unsigned long long* val, unsigned long long hashValue) {
+    Table* t = self->pTable;
     if (!t) {
         Scaleform_HashSetBase_setRawCapacity_Thread(self, pmemAddr, 8);
     } else if (t->count * 5 > t->mask * 4 + 4) {
         Scaleform_HashSetBase_setRawCapacity_Thread(self, pmemAddr, t->mask * 2 + 2);
     }
-    t = self->tab;
+    t = self->pTable;
     hashValue &= t->mask;
-    self->tab->count++;
-    t = self->tab;
+    self->pTable->count++;
+    t = self->pTable;
     Bucket* b = &t->buckets[hashValue];
     unsigned long long next = b->next;
     unsigned long long v;
@@ -270,7 +270,7 @@ struct MutexImpl
     void* hMutexOrSemaphore;                                        // 0x00
     bool Recursive;                                                 // 0x08
     volatile unsigned int LockCount;                                // 0x0C
-    Mutex_AreadyLockedAcquireInterface AreadyLockedAcquireInterface; // 0x10
+    Mutex_AreadyLockedAcquireInterface AreadyLockedAcquire; // 0x10
 
     // Scaleform's heap allocation: the global heap's Alloc(size, 0); it hands out null when out of memory.
     void* operator new(size_t size)
@@ -282,7 +282,7 @@ struct MutexImpl
     MutexImpl(Mutex* pmutex, bool recursive)
     {
         Recursive = recursive;
-        AreadyLockedAcquireInterface.pMutex = pmutex;
+        AreadyLockedAcquire.pMutex = pmutex;
         LockCount = 0;
         if (Recursive)
             hMutexOrSemaphore = CreateMutexA(0, 0, 0);
@@ -356,16 +356,16 @@ struct Thread
     uint8_t* vptr;
     uint8_t unk08[0x10];
     void* unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    volatile uint32_t unk30;
-    volatile uint32_t unk34;
-    uint64_t unk38;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint32_t unk58;
+    uint64_t ThreadFunction;
+    uint64_t UserHandle;
+    volatile uint32_t ThreadFlags;
+    volatile uint32_t SuspendCount;
+    uint64_t StackSize;
+    uint32_t Processor;
+    uint32_t Priority;
+    uint64_t ThreadHandle;
+    uint64_t IdValue;
+    uint32_t ExitCode;
 };
 
 struct CreateParams
@@ -385,20 +385,20 @@ Thread* Scaleform_Thread_ctor_CreateParams(Thread* object, const CreateParams* p
     Scaleform_Waitable_ctor(object, true);
     object->vptr = Scaleform_Thread_vftable_Waitable;
     object->unk18 = Scaleform_Thread_vftable_AcquireInterface;
-    object->unk30;
-    object->unk30;
-    object->unk34;
-    object->unk34;
-    object->unk30 = 0;
-    object->unk48 = 0;
-    object->unk50 = 0;
-    object->unk58 = 0;
-    object->unk34 = 0;
-    object->unk38 = params->stackSize;
-    object->unk40 = params->processor;
-    object->unk44 = params->priority;
-    object->unk20 = params->threadFunction;
-    object->unk28 = params->userHandle;
+    object->ThreadFlags;
+    object->ThreadFlags;
+    object->SuspendCount;
+    object->SuspendCount;
+    object->ThreadFlags = 0;
+    object->ThreadHandle = 0;
+    object->IdValue = 0;
+    object->ExitCode = 0;
+    object->SuspendCount = 0;
+    object->StackSize = params->stackSize;
+    object->Processor = params->processor;
+    object->Priority = params->priority;
+    object->ThreadFunction = params->threadFunction;
+    object->UserHandle = params->userHandle;
     uint32_t flags = params->initialState;
     if (flags)
     {
@@ -420,18 +420,18 @@ struct Thread
 {
     const void* vtable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHandlers;
     const void* secondaryVtable;
-    uint64_t unk20;
-    uint64_t unk28;
-    volatile uint32_t flags;
-    volatile uint32_t suspendCount;
-    void* source;
-    int kind;
-    int priority;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint32_t unk58;
+    uint64_t ThreadFunction;
+    uint64_t UserHandle;
+    volatile uint32_t ThreadFlags;
+    volatile uint32_t SuspendCount;
+    void* StackSize;
+    int Processor;
+    int Priority;
+    uint64_t ThreadHandle;
+    uint64_t IdValue;
+    uint32_t ExitCode;
 };
 
 Thread* Scaleform_Thread_ctor_uint64(Thread* object, void* stackSize, int processor)
@@ -439,20 +439,20 @@ Thread* Scaleform_Thread_ctor_uint64(Thread* object, void* stackSize, int proces
     Scaleform_Waitable_ctor(object, true, processor);
     object->vtable = Scaleform_Thread_vftable_Waitable;
     object->secondaryVtable = Scaleform_Thread_vftable_AcquireInterface;
-    object->flags;
-    object->flags;
-    object->suspendCount;
-    object->suspendCount;
-    object->flags = 0;
-    object->unk48 = 0;
-    object->unk50 = 0;
-    (&object->unk58)[0] = 0;
-    object->suspendCount = 0;
-    object->unk20 = 0;
-    object->unk28 = 0;
-    object->source = stackSize;
-    object->kind = processor;
-    object->priority = 3;
+    object->ThreadFlags;
+    object->ThreadFlags;
+    object->SuspendCount;
+    object->SuspendCount;
+    object->ThreadFlags = 0;
+    object->ThreadHandle = 0;
+    object->IdValue = 0;
+    (&object->ExitCode)[0] = 0;
+    object->SuspendCount = 0;
+    object->ThreadFunction = 0;
+    object->UserHandle = 0;
+    object->StackSize = stackSize;
+    object->Processor = processor;
+    object->Priority = 3;
     return object;
 }
 }   // namespace ns_Scaleform_Thread_ctor_uint64_int
@@ -531,9 +531,9 @@ struct WaitConditionImpl;
 struct WaitConditionImpl
 {
     uint8_t pad0[0x28];
-    void* m28; // +0x28
-    void* m30; // +0x30
-    void* m38; // +0x38
+    void* pFreeEventList; // +0x28
+    void* pQueueHead; // +0x30
+    void* pQueueTail; // +0x38
 };
 
 void Scaleform_Lock_ctor(void*, int);
@@ -541,9 +541,9 @@ void Scaleform_Lock_ctor(void*, int);
 void* Scaleform_WaitConditionImpl_ctor(WaitConditionImpl* apArg1)
 {
     Scaleform_Lock_ctor(apArg1, 0);
-    apArg1->m28 = 0;
-    apArg1->m38 = 0;
-    apArg1->m30 = 0;
+    apArg1->pFreeEventList = 0;
+    apArg1->pQueueTail = 0;
+    apArg1->pQueueHead = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_WaitConditionImpl_ctor
@@ -616,9 +616,9 @@ struct Buffer
     Element elements[1];
 };
 
-struct Object
+struct Scaleform_HashSetBase
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -640,19 +640,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_dtor_Thread(Object* object)
+void Scaleform_HashSetBase_dtor_Thread(Scaleform_HashSetBase* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->elements[i].unknown000 != -2)
-                object->buffer->elements[i].unknown000 = -2;
+            if (object->pTable->elements[i].unknown000 != -2)
+                object->pTable->elements[i].unknown000 = -2;
         }
-        if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
-        object->buffer = NULL;
+        if (object->pTable != NULL)
+            Scaleform_Memory_pGlobalHeap->Free(object->pTable);
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_Thread
@@ -678,7 +678,7 @@ struct Scaleform__AcquireInterface
 
 struct MutexImpl
 {
-    void *hHandle;
+    void *hMutexOrSemaphore;
     char pad_8[8];
     void *pVtbl;
 };
@@ -716,7 +716,7 @@ void Scaleform__Mutex__dtor(Mutex *pThis) // src: PC_PDB_2019 0x14203ee80
     pThis->AcquireInterface.pVtbl = (void *)Scaleform_Mutex_vftable_AcquireInterface;
     if (pImpl != nullptr)
     {
-        CloseHandle(pImpl->hHandle);
+        CloseHandle(pImpl->hMutexOrSemaphore);
         pImpl->pVtbl = (void *)Scaleform_AcquireInterface_vftable;
         ((MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Free(pImpl);
     }
@@ -749,14 +749,14 @@ void Scaleform_Waitable_dtor(void* object);
 struct Thread {
     void* vftable;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHandlers;
     void* vftable18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t ThreadFunction;
+    uint64_t UserHandle;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t StackSize;
     uint64_t unk40;
-    HANDLE handle;
+    HANDLE ThreadHandle;
 };
 
 void Scaleform_Thread_dtor(Thread* object)
@@ -764,13 +764,13 @@ void Scaleform_Thread_dtor(Thread* object)
     object->vftable = &Scaleform_Thread_vftable_Waitable;
     object->vftable18 = &Scaleform_Thread_vftable_AcquireInterface;
 
-    HANDLE handle = object->handle;
+    HANDLE handle = object->ThreadHandle;
     if (handle != 0) {
         ((void (__stdcall*)(HANDLE))imp_CloseHandle)(handle);
-        object->handle = 0;
+        object->ThreadHandle = 0;
     }
 
-    object->handle = 0;
+    object->ThreadHandle = 0;
     object->vftable18 = &Scaleform_AcquireInterface_vftable;
     Scaleform_Waitable_dtor(object);
 }
@@ -783,7 +783,7 @@ struct Object;
 void Scaleform_WaitConditionImpl_dtor(Object* object);
 
 struct WaitCondition {
-    Object* object;
+    Object* pImpl;
 };
 
 struct MemoryHeap {
@@ -805,7 +805,7 @@ struct MemoryHeap {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_WaitCondition_dtor(WaitCondition* holder) {
-    Object* object = holder->object;
+    Object* object = holder->pImpl;
     if (object != 0) {
         Scaleform_WaitConditionImpl_dtor(object);
         Scaleform_Memory_pGlobalHeap->Free(object);
@@ -928,14 +928,14 @@ extern void* Scaleform_AcquireInterface_vftable;
 
 struct MutexImpl
 {
-    HANDLE handle;
+    HANDLE hMutexOrSemaphore;
     uint64_t unk08;
     void* vtable;
 };
 
 MutexImpl* Scaleform_MutexImpl_scalar_deleting_dtor(MutexImpl* self, int flags)
 {
-    CloseHandle(self->handle);
+    CloseHandle(self->hMutexOrSemaphore);
     self->vtable = &Scaleform_AcquireInterface_vftable;
 
     if (flags & 1)
@@ -982,7 +982,7 @@ struct Thread
     uint8_t pad8[0x10];
     void* m18; // +0x18
     uint8_t pad20[0x28];
-    void* m48; // +0x48
+    void* ThreadHandle; // +0x48
 };
 
 struct MemoryHeap
@@ -1013,12 +1013,12 @@ void* Scaleform_Thread_scalar_deleting_dtor(Thread* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Thread_vftable_Waitable;
     apArg1->m18 = Scaleform_Thread_vftable_AcquireInterface;
-    if (apArg1->m48 != 0)
+    if (apArg1->ThreadHandle != 0)
     {
-        CloseHandle(apArg1->m48, apArg2);
-        apArg1->m48 = 0;
+        CloseHandle(apArg1->ThreadHandle, apArg2);
+        apArg1->ThreadHandle = 0;
     }
-    apArg1->m48 = 0;
+    apArg1->ThreadHandle = 0;
     apArg1->m18 = Scaleform_AcquireInterface_vftable;
     Scaleform_Waitable_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -1122,29 +1122,29 @@ void Scaleform_Thread_CanAcquire(int64_t self)
 
 // @f4 0x14203f480  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_Thread {
-struct Data
+struct Scaleform_HashSetBase_TableType
 {
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t EntryCount;
+    uint64_t SizeMask;
 };
 
-struct Container
+struct Scaleform_HashSetBase
 {
-    Data* data;
+    Scaleform_HashSetBase_TableType* pTable;
 };
 
-void Scaleform_HashSetBase_setRawCapacity_Thread(Container* object, void* context, uint64_t size);
+void Scaleform_HashSetBase_setRawCapacity_Thread(Scaleform_HashSetBase* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_Thread(Container* object, void* pmemAddr)
+void Scaleform_HashSetBase_CheckExpand_Thread(Scaleform_HashSetBase* object, void* pmemAddr)
 {
-    Data* data = object->data;
+    Scaleform_HashSetBase_TableType* data = object->pTable;
     if (data == NULL)
     {
         Scaleform_HashSetBase_setRawCapacity_Thread(object, pmemAddr, 8);
         return;
     }
-    uint64_t capacity = data->capacity;
-    uint64_t count = data->count;
+    uint64_t capacity = data->SizeMask;
+    uint64_t count = data->EntryCount;
     if (count * 5 <= capacity * 4 + 4)
         return;
     Scaleform_HashSetBase_setRawCapacity_Thread(object, pmemAddr, capacity * 2 + 2);
@@ -1193,9 +1193,9 @@ struct Buffer
     Element elements[1];
 };
 
-struct Object
+struct Scaleform_HashSetBase
 {
-    Buffer* buffer;
+    Buffer* pTable;
 };
 
 struct MemoryHeap
@@ -1217,19 +1217,19 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashSetBase_Clear_Thread(Object* object)
+void Scaleform_HashSetBase_Clear_Thread(Scaleform_HashSetBase* object)
 {
-    if (object->buffer != NULL)
+    if (object->pTable != NULL)
     {
-        uint64_t count = object->buffer->count;
+        uint64_t count = object->pTable->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (object->buffer->elements[i].unknown000 != -2)
-                object->buffer->elements[i].unknown000 = -2;
+            if (object->pTable->elements[i].unknown000 != -2)
+                object->pTable->elements[i].unknown000 = -2;
         }
-        if (object->buffer != NULL)
-            Scaleform_Memory_pGlobalHeap->Free(object->buffer);
-        object->buffer = NULL;
+        if (object->pTable != NULL)
+            Scaleform_Memory_pGlobalHeap->Free(object->pTable);
+        object->pTable = NULL;
     }
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_Thread
@@ -1585,15 +1585,15 @@ struct Manager;
 
 struct EventPoolEntry
 {
-    HANDLE event;
-    EventPoolEntry* next;
-    uint64_t unk10;
+    HANDLE hEvent;
+    EventPoolEntry* pNext;
+    uint64_t pPrev;
 };
 
 struct WaitConditionImpl
 {
     uint8_t unk00[0x28];
-    EventPoolEntry* freeList;
+    EventPoolEntry* pFreeEventList;
     EventPoolEntry* GetNewEvent();
 };
 
@@ -1601,10 +1601,10 @@ extern Manager* Scaleform_Memory_pGlobalHeap;
 
 EventPoolEntry* WaitConditionImpl::GetNewEvent()
 {
-    EventPoolEntry* node = freeList;
+    EventPoolEntry* node = pFreeEventList;
     if (node != 0)
     {
-        freeList = node->next;
+        pFreeEventList = node->pNext;
         return node;
     }
 
@@ -1613,9 +1613,9 @@ EventPoolEntry* WaitConditionImpl::GetNewEvent()
     typedef void* (*AllocFn)(void*, size_t, int);
     node = (EventPoolEntry*)((AllocFn)vtable[10])(allocator, 0x18, 0);
 
-    node->next = 0;
-    node->unk10 = 0;
-    node->event = CreateEventA(0, 1, 0, 0);
+    node->pNext = 0;
+    node->pPrev = 0;
+    node->hEvent = CreateEventA(0, 1, 0, 0);
 
     return node;
 }
@@ -1653,7 +1653,7 @@ public:
     bool IsLockedByAnotherThread();
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHandlers;
     uint64_t unk18;
     MutexImpl* pImpl;   // 20
 };
@@ -1671,18 +1671,18 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(voi
 
 struct MutexImpl
 {
-	void* m_handle;                       // 00
-	bool m_recursive;                     // 08
-	volatile unsigned int m_lockCount;    // 0c
+	void* hMutexOrSemaphore;                       // 00
+	bool Recursive;                     // 08
+	volatile unsigned int LockCount;    // 0c
 };
 
 struct Mutex
 {
 	void* m_base00;              // 00
 	void* m_base08;              // 08
-	void* m_base10;              // 10
+	void* pHandlers;              // 10
 	void* m_base18;              // 18
-	MutexImpl* m_pImpl;      // 20
+	MutexImpl* pImpl;      // 20
 };
 
 void Scaleform_MutexImpl_Unlock(MutexImpl* a_this, Mutex* a_mutex);
@@ -1690,11 +1690,11 @@ void Scaleform_MutexImpl_Unlock(MutexImpl* a_this, Mutex* a_mutex);
 // src: PC_PDB_2019 0x14203fad0
 bool IsLockedByAnotherThread(MutexImpl* a_this, Mutex* pmutex)
 {
-	if (a_this->m_lockCount != 0)
+	if (a_this->LockCount != 0)
 	{
-		if (WaitForSingleObject(a_this->m_handle, 0) == 0)
+		if (WaitForSingleObject(a_this->hMutexOrSemaphore, 0) == 0)
 		{
-			++a_this->m_lockCount;
+			++a_this->LockCount;
 			Scaleform_MutexImpl_Unlock(a_this, pmutex);
 		}
 		else
@@ -1713,7 +1713,7 @@ class MutexImpl
 {
 public:
     uint8_t Header[0x0c];       // 0x00 the handle and the owning thread
-    volatile int Count;         // 0x0c how often the mutex is held
+    volatile int LockCount;         // 0x0c how often the mutex is held
 };
 
 // Something that can be waited on.
@@ -1748,7 +1748,7 @@ private:
 // src: PC_PDB_2019 0x14203fb20
 bool Scaleform::Mutex::IsSignaled() const
 {
-    return pImpl->Count == 0;
+    return pImpl->LockCount == 0;
 }
 }   // namespace ns_Scaleform_Mutex_IsSignaled
 
@@ -1791,12 +1791,12 @@ bool Scaleform::Thread::Scaleform_MutexImpl_IsSignaled() const
 namespace ns_Scaleform_Thread_IsSignaled {
 struct Thread {
     uint8_t unk00[0x30];
-    uint32_t flags;
+    uint32_t ThreadFlags;
 };
 
 uint32_t Scaleform_Thread_IsSignaled(Thread* obj)
 {
-    return (obj->flags >> 1) & 1;
+    return (obj->ThreadFlags >> 1) & 1;
 }
 }   // namespace ns_Scaleform_Thread_IsSignaled
 
@@ -1883,12 +1883,12 @@ namespace ns_Scaleform_WaitCondition_Notify {
 // used by the Scaleform thread primitives are declared by hand.
 struct CRITICAL_SECTION
 {
-    void*   DebugBody;
+    void*   cs_DebugInfo;
     long    LockCount;
     long    RecursionCount;
     void*   OwningThread;
-    void*   LockingThread;
-    void*   LockEvent;
+    void*   cs_LockSemaphore;
+    void*   cs_SpinCount;
 };
 
 extern "C"
@@ -2007,27 +2007,27 @@ void WaitCondition::Notify()
 namespace ns_Scaleform_WaitConditionImpl_Notify {
 struct WaitConditionImpl;
 struct EventPoolEntry;
-struct Object3;
+struct Scaleform_WaitConditionImpl_EventPoolEntry;
 struct Object4;
 
 struct WaitConditionImpl
 {
     int8_t pad0[0x30];
-    EventPoolEntry* m30; // +0x30
-    void* m38; // +0x38
+    EventPoolEntry* pQueueHead; // +0x30
+    void* pQueueTail; // +0x38
     void Scaleform_WaitConditionImpl_Notify();
 };
 
 struct EventPoolEntry
 {
     bool pad0[0x8u];
-    Object3* m8; // +0x8
+    Scaleform_WaitConditionImpl_EventPoolEntry* pNext; // +0x8
 };
 
-struct Object3
+struct Scaleform_WaitConditionImpl_EventPoolEntry
 {
     char pad0[0x10];
-    void* m10; // +0x10
+    void* pPrev; // +0x10
 };
 
 struct Object4
@@ -2042,18 +2042,18 @@ extern "C" __declspec(dllimport) void __stdcall SetEvent(void*);
 void WaitConditionImpl::Scaleform_WaitConditionImpl_Notify()
 {
     EnterCriticalSection(this);
-    EventPoolEntry* hoist0 = this->m30;
+    EventPoolEntry* hoist0 = this->pQueueHead;
     if (0 != hoist0)
     {
         Object4* value4;
-        if ((&hoist0->m8)[0] != 0) {
-            Object3* __restrict hoist1 = this->m30->m8;
-            this->m30 = (EventPoolEntry*)hoist1;
-            hoist1->m10 = 0;
+        if ((&hoist0->pNext)[0] != 0) {
+            Scaleform_WaitConditionImpl_EventPoolEntry* __restrict hoist1 = this->pQueueHead->pNext;
+            this->pQueueHead = (EventPoolEntry*)hoist1;
+            hoist1->pPrev = 0;
         } else {
-            this->m30 = 0;
-            this->m38 = 0;
-            value4 = (Object4*)(((&this->m30)[0]));
+            this->pQueueHead = 0;
+            this->pQueueTail = 0;
+            value4 = (Object4*)(((&this->pQueueHead)[0]));
         }
         value4 = (Object4*)(hoist0);
         auto t1 = value4->m0;
@@ -2419,16 +2419,16 @@ bool Thread::Resume() {
 struct CallbackHolder
 {
     uint8_t unk00[0x20];
-    void (*callback)(void* self, void* context);
-    void* context;
+    void (*ThreadFunction)(void* self, void* context);
+    void* UserHandle;
 };
 
 void Scaleform_Thread_Run(CallbackHolder* holder)
 {
-    void (*callback)(void*, void*) = holder->callback;
+    void (*callback)(void*, void*) = holder->ThreadFunction;
     if (callback == 0)
         return;
-    callback(holder, holder->context);
+    callback(holder, holder->UserHandle);
 }
 
 // @f4 0x14203fed0  Scaleform/kernel/sf_hash.h:163
@@ -2447,13 +2447,13 @@ struct ThreadHashOp;
 template <class Entry, class HashOp>
 class HashsetCachedEntry
 {
-    void* m_pEntry;                 // entry storage
-    unsigned __int64 m_CachedHash;  // cached hash of the entry
+    void* NextInChain;                 // entry storage
+    unsigned __int64 HashValue;  // cached hash of the entry
 
 public:
     void SetCachedHash(unsigned __int64 hashValue)
     {
-        m_CachedHash = hashValue;
+        HashValue = hashValue;
     }
 };
 } // namespace Scaleform
@@ -2924,7 +2924,7 @@ struct VTable {
 struct Mutex {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* pHandlers;
     VTable* vtable;
 };
 
@@ -2946,27 +2946,27 @@ void Scaleform_Mutex_AreadyLockedAcquireInterface_TryAcquireCommit(Mutex_AreadyL
 namespace ns_Scaleform_Mutex_TryLock {
 struct MutexImpl
 {
-    HANDLE handle;
+    HANDLE hMutexOrSemaphore;
     uint32_t unk08;
-    uint32_t count;
+    uint32_t LockCount;
 };
 
 struct Mutex
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHandlers;
     uint64_t unk18;
-    MutexImpl* lock;
+    MutexImpl* pImpl;
     bool TryLock();
 };
 
 bool Mutex::TryLock()
 {
-    MutexImpl* lock = this->lock;
-    if (WaitForSingleObject(lock->handle, 0) != WAIT_OBJECT_0)
+    MutexImpl* lock = this->pImpl;
+    if (WaitForSingleObject(lock->hMutexOrSemaphore, 0) != WAIT_OBJECT_0)
         return false;
-    ++lock->count;
+    ++lock->LockCount;
     return true;
 }
 }   // namespace ns_Scaleform_Mutex_TryLock
@@ -3000,7 +3000,7 @@ struct Mutex;
 struct Mutex
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* pImpl; // +0x20
     void Unlock();
 };
 
@@ -3008,7 +3008,7 @@ void Scaleform_MutexImpl_Unlock(void*, void*);
 
 void Mutex::Unlock()
 {
-    Scaleform_MutexImpl_Unlock(m20, this);
+    Scaleform_MutexImpl_Unlock(pImpl, this);
 }
 }   // namespace ns_Scaleform_Mutex_Unlock
 
@@ -3084,13 +3084,13 @@ public:
 class MutexImpl
 {
 public:
-    HANDLE            hHandle;     // a mutex when Recursive, else a semaphore
+    HANDLE            hMutexOrSemaphore;     // a mutex when Recursive, else a semaphore
     bool              Recursive;
     volatile unsigned LockCount;
 
     void DoLock()
     {
-        if (WaitForSingleObject(hHandle, INFINITE) != WAIT_OBJECT_0)
+        if (WaitForSingleObject(hMutexOrSemaphore, INFINITE) != WAIT_OBJECT_0)
             return;
         LockCount++;
     }
@@ -3183,11 +3183,11 @@ bool WaitConditionImpl::Wait(Mutex* pmutex, unsigned int delay)
     if (pimpl->Recursive)
     {
         for (unsigned i = 0; i < lockCount; i++)
-            ReleaseMutex(pmutex->pImpl->hHandle);
+            ReleaseMutex(pmutex->pImpl->hMutexOrSemaphore);
     }
     else
     {
-        ReleaseSemaphore(pmutex->pImpl->hHandle, 1, 0);
+        ReleaseSemaphore(pmutex->pImpl->hMutexOrSemaphore, 1, 0);
     }
     pmutex->CallWaitHandlers();
 
@@ -3303,12 +3303,12 @@ class Mutex;
 
 class MutexImpl {
 public:
-    void* hMutex;
+    void* hMutexOrSemaphore;
     bool Recursive;
     unsigned int LockCount;
 
     __forceinline void DoLock() {
-        if (WaitForSingleObject(hMutex, 0xFFFFFFFF) == 0) {
+        if (WaitForSingleObject(hMutexOrSemaphore, 0xFFFFFFFF) == 0) {
             LockCount++;
         }
     }

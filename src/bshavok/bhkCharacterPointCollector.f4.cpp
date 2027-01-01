@@ -226,9 +226,9 @@ public:
 class hknpBSWorld {
 public:
     uint8_t unk00[0x6d0];
-    bhkWorld* pBhkWorld;
+    bhkWorld* m_userData;
 
-    bhkWorld* GetBhkWorld() const { return pBhkWorld; }
+    bhkWorld* GetBhkWorld() const { return m_userData; }
 };
 
 class bhkNPCollisionObject {

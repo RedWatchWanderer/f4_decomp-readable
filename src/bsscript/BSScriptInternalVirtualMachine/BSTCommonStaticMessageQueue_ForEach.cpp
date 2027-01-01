@@ -18,8 +18,8 @@ namespace BSScript
         {
             bool WriteStack(BSStorage& arStorage, const IVMSaveLoadInterface& arInterface) const;
 
-            uint64_t uiUnknown00;   // meaning unknown
-            uint64_t uiUnknown08;   // meaning unknown
+            uint64_t pStack;   // meaning unknown
+            uint64_t pFuncCallQuery;   // meaning unknown
         };
     }
 }
@@ -126,12 +126,12 @@ namespace BSScript
             {
                 BSContainer::ForEachResult operator()(const SuspendedStack& arStack)
                 {
-                    bSuccess = bSuccess && arStack.WriteStack(rStorage, rInterface);
+                    bSuccess = bSuccess && arStack.WriteStack(rkStorage, kSaveLoadInterface);
                     return bSuccess ? BSContainer::kContinue : BSContainer::kStop;
                 }
 
-                BSStorage& rStorage;
-                const IVMSaveLoadInterface& rInterface;
+                BSStorage& rkStorage;
+                const IVMSaveLoadInterface& kSaveLoadInterface;
                 bool bSuccess;
             };
         }

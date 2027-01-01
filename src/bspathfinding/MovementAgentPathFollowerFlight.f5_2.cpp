@@ -208,7 +208,7 @@ struct StateMethods {
     void (*GetParameters)(IMovementState *,Ref<MovementParameters> &);
 };
 class IMovementState { public: StateMethods *methods; void GetParameters(Ref<MovementParameters> &p) throw() { methods->GetParameters(this,p); } float DenormalizeSpeed(float) const throw(); };
-struct BSPathingRequest { char requestData[0x100]; Ref<MovementParameters> spMovementParameters; };
+struct BSPathingRequest { char requestData[0x100]; Ref<MovementParameters> spDefaultParameters; };
 struct BSTSmartPointerIntrusiveRefCount {};
 template<class T,class Policy=BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer;
 class BSPathingLocation {
@@ -226,7 +226,7 @@ struct BSPathingSolution {
     void *base;
     unsigned capacity;
     union { BSVirtualPathingNode *heap; char local[112]; };
-    unsigned size;
+    unsigned VirtualPathingNodes_iSize;
     const BSVirtualPathingNode &operator[](unsigned index) const {
         return ((capacity & 0x80000000) ? reinterpret_cast<const BSVirtualPathingNode *>(local) : heap)[index];
     }
@@ -262,7 +262,7 @@ struct IMovementControllerRegisterInterface {
     virtual void base2();
     virtual IMovementMessageInterface *GetInterface(const void *);
 };
-struct MovementPlannerUpdateDataLargeDelta { float delta; };
+struct MovementPlannerUpdateDataLargeDelta { float fTimeDelta; };
 class MovementAgentPathFollowerFlight {
     char agentBase[16];
     IMovementState *pMovementState;
@@ -278,14 +278,14 @@ class MovementAgentPathFollowerFlight {
 };
 // src: PC_PDB_2019 0x1425419e0
 void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(const MovementPlannerUpdateDataLargeDelta &arUpdateData) {
-    if (!spRequest->spMovementParameters.ptr) {
+    if (!spRequest->spDefaultParameters.ptr) {
         Ref<MovementParameters> spmovementParameters;
         pMovementState->GetParameters(spmovementParameters);
-        spRequest->spMovementParameters=spmovementParameters;
+        spRequest->spDefaultParameters=spmovementParameters;
     }
     IMovementState *state=pMovementState;
-    float distance=state->DenormalizeSpeed(spRequest->spMovementParameters.ptr->GetMaxSpeed())*arUpdateData.delta;
-    if (distance>0 && uiCurPathNodeIndex<spPath->size-1) {
+    float distance=state->DenormalizeSpeed(spRequest->spDefaultParameters.ptr->GetMaxSpeed())*arUpdateData.fTimeDelta;
+    if (distance>0 && uiCurPathNodeIndex<spPath->VirtualPathingNodes_iSize-1) {
         NiPoint3 loc,eulerAngles;
         pMovementState->methods->GetPosition(pMovementState,loc);
         pMovementState->methods->GetRotation(pMovementState,eulerAngles);
@@ -299,7 +299,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(const Movement
                 loc=next;
                 ++uiCurPathNodeIndex;
                 distance-=length;
-                if(uiCurPathNodeIndex==spPath->size-1) {
+                if(uiCurPathNodeIndex==spPath->VirtualPathingNodes_iSize-1) {
                     State.ePathFollowerState=::MovementAgentPathFollowerFlight::PATH_FOLLOWER_STATE_PATH_COMPLETE;
                     break;
                 }

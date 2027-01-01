@@ -328,10 +328,10 @@ struct ScopedMemoryContext
 struct Instance
 {
     char pad00[0x38];
-    uint32_t count;             // 0x38
+    uint32_t BoneTransA_iSize;             // 0x38
     char pad3c[0xa0 - 0x3c];
-    void* first;                // 0xa0
-    void* second;               // 0xa8
+    void* pvBoneMatrices;                // 0xa0
+    void* pvPrevBoneMatrices;               // 0xa8
 };
 
 struct BSGeometry
@@ -346,13 +346,13 @@ void BSShader_SetupBoneMatrices(BSShader* unused, BSGeometry* arGeometry, void* 
 {
     ScopedMemoryContext memoryContext(0x18);
     Instance* b = arGeometry->spSkinInstance;
-    if (b && b->count != 0)
+    if (b && b->BoneTransA_iSize != 0)
     {
         BSGraphics_Utility_CalculateBoneMatrices(arGeometry);
-        void* second = b->second;
+        void* second = b->pvPrevBoneMatrices;
         if (apDest)
         {
-            memcpy_s(apDest, auiDestSize, b->first, auiDestSize);
+            memcpy_s(apDest, auiDestSize, b->pvBoneMatrices, auiDestSize);
             memcpy_s(apPreviousBonesDest, auiDestSize, second, auiDestSize);
         }
     }
@@ -569,7 +569,7 @@ void BSShader::ReloadShaders(BSIStream* apStream)
 namespace ns_BSShader_Load {
 struct KeyedObject
 {
-    uint32_t id;
+    uint32_t uiID;
 };
 
 // Entry that keys on the object's own id.
@@ -672,7 +672,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
             KeyedObject* obj = BSGraphics_Renderer_CreateVertexShaderFromStream(&BSGraphics_gRenderer, stream);
             if (obj) {
                 ScatterTable<ObjectEntry>* t = &mapA;
-                key = obj->id;
+                key = obj->uiID;
                 for (;;) {
                     ObjectEntry* entries = t->entries;
                     if (entries) {
@@ -687,7 +687,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
                         }
                         ObjectEntry* e = bucket;
                         do {
-                            if (e->value->id == key) {
+                            if (e->value->uiID == key) {
                                 e->value = obj;
                                 goto nextA;
                             }
@@ -695,7 +695,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
                         } while (e != t->sentinel);
                         ObjectEntry* freeEntry = FindFree(t, entries);
                         if (freeEntry) {
-                            ObjectEntry* home = &entries[bucket->value->id & (t->capacity - 1)];
+                            ObjectEntry* home = &entries[bucket->value->uiID & (t->capacity - 1)];
                             if (bucket == home) {
                                 ObjectEntry* chain = bucket->next;
                                 freeEntry->value = obj;
@@ -721,7 +721,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
             KeyedObject* obj = BSGraphics_Renderer_CreateHullShaderFromStream(&BSGraphics_gRenderer, stream);
             if (obj) {
                 ScatterTable<IdEntry>* t = &mapB;
-                key = obj->id;
+                key = obj->uiID;
                 for (;;) {
                     IdEntry* entries = t->entries;
                     if (entries) {
@@ -773,7 +773,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
             KeyedObject* obj = BSGraphics_Renderer_CreateDomainShaderFromStream(&BSGraphics_gRenderer, stream);
             if (obj) {
                 ScatterTable<IdEntry>* t = &mapC;
-                key = obj->id;
+                key = obj->uiID;
                 for (;;) {
                     IdEntry* entries = t->entries;
                     if (entries) {
@@ -825,7 +825,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
             KeyedObject* obj = BSGraphics_Renderer_CreatePixelShaderFromStream(&BSGraphics_gRenderer, stream);
             if (obj) {
                 ScatterTable<ObjectEntry>* t = &mapD;
-                key = obj->id;
+                key = obj->uiID;
                 for (;;) {
                     ObjectEntry* entries = t->entries;
                     if (entries) {
@@ -840,7 +840,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
                         }
                         ObjectEntry* e = bucket;
                         do {
-                            if (e->value->id == key) {
+                            if (e->value->uiID == key) {
                                 e->value = obj;
                                 goto nextD;
                             }
@@ -848,7 +848,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
                         } while (e != t->sentinel);
                         ObjectEntry* freeEntry = FindFree(t, entries);
                         if (freeEntry) {
-                            ObjectEntry* home = &entries[bucket->value->id & (t->capacity - 1)];
+                            ObjectEntry* home = &entries[bucket->value->uiID & (t->capacity - 1)];
                             if (bucket == home) {
                                 ObjectEntry* chain = bucket->next;
                                 freeEntry->value = obj;
@@ -874,7 +874,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
             KeyedObject* obj = BSGraphics_Renderer_CreateComputeShaderFromStream(&BSGraphics_gRenderer, stream);
             if (obj) {
                 ScatterTable<ObjectEntry>* t = &mapE;
-                key = obj->id;
+                key = obj->uiID;
                 for (;;) {
                     ObjectEntry* entries = t->entries;
                     if (entries) {
@@ -889,7 +889,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
                         }
                         ObjectEntry* e = bucket;
                         do {
-                            if (e->value->id == key) {
+                            if (e->value->uiID == key) {
                                 e->value = obj;
                                 goto nextE;
                             }
@@ -897,7 +897,7 @@ void BSShader::BSShader_Load(BSIStream* stream)
                         } while (e != t->sentinel);
                         ObjectEntry* freeEntry = FindFree(t, entries);
                         if (freeEntry) {
-                            ObjectEntry* home = &entries[bucket->value->id & (t->capacity - 1)];
+                            ObjectEntry* home = &entries[bucket->value->uiID & (t->capacity - 1)];
                             if (bucket == home) {
                                 ObjectEntry* chain = bucket->next;
                                 freeEntry->value = obj;
@@ -969,8 +969,8 @@ struct BSShader
 
 struct Object2
 {
-    void* m0;
-    void* m8;
+    void* Value;
+    void* pNext;
 };
 
 struct Object3
@@ -987,14 +987,14 @@ struct Object4
 
 struct Object5
 {
-    void* m0;
-    void* m8;
+    void* Value;
+    void* pNext;
 };
 
 struct Object6
 {
-    void* m0;
-    void* m8;
+    void* Value;
+    void* pNext;
 };
 
 extern "C" unsigned char BSGraphics_gRenderer[];
@@ -1016,10 +1016,10 @@ void BSShader::DeleteShaders()
             do
             {
                 value4--;
-                if (value2->m8 != 0)
+                if (value2->pNext != 0)
                 {
-                    BSGraphics_Renderer_DestroyShader_VertexShader(&BSGraphics_gRenderer, value2->m0);
-                    (&value2->m8)[0] = 0;
+                    BSGraphics_Renderer_DestroyShader_VertexShader(&BSGraphics_gRenderer, value2->Value);
+                    (&value2->pNext)[0] = 0;
                 }
                 value2 = (Object2*)((uint8_t*)value2 + 0x10);
             } while (value4 != 0);
@@ -1091,10 +1091,10 @@ void BSShader::DeleteShaders()
             do
             {
                 value13--;
-                if (value12->m8 != 0)
+                if (value12->pNext != 0)
                 {
-                    BSGraphics_Renderer_DestroyShader_PixelShader(&BSGraphics_gRenderer, value12->m0);
-                    (&value12->m8)[0] = 0;
+                    BSGraphics_Renderer_DestroyShader_PixelShader(&BSGraphics_gRenderer, value12->Value);
+                    (&value12->pNext)[0] = 0;
                 }
                 value12 = (Object5*)((uint8_t*)value12 + 0x10);
             } while (value13 != 0);
@@ -1116,10 +1116,10 @@ void BSShader::DeleteShaders()
             do
             {
                 value16--;
-                if (value15->m8 != 0)
+                if (value15->pNext != 0)
                 {
-                    BSGraphics_Renderer_DestroyShader_ComputeShader(&BSGraphics_gRenderer, value15->m0);
-                    (&value15->m8)[0] = 0;
+                    BSGraphics_Renderer_DestroyShader_ComputeShader(&BSGraphics_gRenderer, value15->Value);
+                    (&value15->pNext)[0] = 0;
                 }
                 value15 = (Object6*)((uint8_t*)value15 + 0x10);
             } while (value16 != 0);
@@ -1349,18 +1349,18 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
 
 // @f4 0x142891fb0  bsshader/BSShader.cpp:913
 namespace ns_BSShader_BeginTechniqueCS {
-struct HashEntry {
-    uint32_t* key;
-    HashEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct BSShader {
     uint8_t unk000[0xec];
     uint32_t ComputeShaderMap_uiSize;
     uint8_t unk0f0[0x08];
-    HashEntry* ComputeShaderMap_pTerminator;
+    BSTScatterTableEntry* ComputeShaderMap_pTerminator;
     uint8_t unk100[0x08];
-    HashEntry* ComputeShaderMap_pTable;
+    BSTScatterTableEntry* ComputeShaderMap_pTable;
     bool BeginTechniqueCS(uint32_t key);
 };
 
@@ -1368,22 +1368,22 @@ extern uint32_t* BSShader_pCurrentComputeShader;
 
 bool BSShader::BeginTechniqueCS(uint32_t auiCsID)
 {
-    HashEntry* found = 0;
+    BSTScatterTableEntry* found = 0;
     if (ComputeShaderMap_pTable != 0) {
-        HashEntry* entry = &ComputeShaderMap_pTable[(ComputeShaderMap_uiSize - 1) & auiCsID];
-        if (entry != 0 && entry->next != 0) {
+        BSTScatterTableEntry* entry = &ComputeShaderMap_pTable[(ComputeShaderMap_uiSize - 1) & auiCsID];
+        if (entry != 0 && entry->pNext != 0) {
             do {
-                if (*entry->key == auiCsID) {
+                if (*entry->Value == auiCsID) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry != 0 && entry != ComputeShaderMap_pTerminator);
         }
     }
     bool ok = found != 0;
     if (ok)
-        BSShader_pCurrentComputeShader = found->key;
+        BSShader_pCurrentComputeShader = found->Value;
     return ok;
 }
 }   // namespace ns_BSShader_BeginTechniqueCS
@@ -1708,48 +1708,48 @@ void BSContainer_ClearHashMap_VertexShader(__int64 aHashMap, unsigned char abFre
 
 // @f4 0x142892190  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_ComputeShader {
-struct HashEntry {
-    uint32_t* key;
-    HashEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t bucketCount;
-    uint32_t unk08;
-    uint32_t unk0c;
-    HashEntry* end;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
-bool BSTScatterTableKernel_GetAt_ComputeShader(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, uint32_t* aKey, uint32_t** aValue)
+bool BSTScatterTableKernel_GetAt_ComputeShader(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, uint32_t* aKey, uint32_t** aValue)
 {
-    HashEntry* found = 0;
+    BSTScatterTableEntry* found = 0;
     if (apTable != 0) {
-        HashEntry* entry = &apTable[(table->bucketCount - 1) & auiHashValue];
-        if (entry != 0 && entry->next != 0) {
+        BSTScatterTableEntry* entry = &apTable[(table->uiSize - 1) & auiHashValue];
+        if (entry != 0 && entry->pNext != 0) {
             uint32_t wanted = *aKey;
             do {
-                if (*entry->key == wanted) {
+                if (*entry->Value == wanted) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry != 0 && entry != table->end);
+                entry = entry->pNext;
+            } while (entry != 0 && entry != table->pTerminator);
         }
     }
     bool ok = found != 0;
     if (ok)
-        *aValue = found->key;
+        *aValue = found->Value;
     return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_ComputeShader
 
 // @f4 0x1428921f0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader {
-struct HashEntry {
-    uint32_t key;
-    void* value;
-    HashEntry* next;
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pNext;
 };
 
 struct HashTable {
@@ -1757,35 +1757,35 @@ struct HashTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t freeHint;
-    HashEntry* end;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* end;
 
-    void Find(HashEntry*& found, HashEntry* buckets, uint32_t hash, const uint32_t& key) const
+    void Find(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr*& found, BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* buckets, uint32_t hash, const uint32_t& key) const
     {
         found = nullptr;
         if (buckets) {
-            HashEntry* entry = buckets + (size_t(capacity - 1) & size_t(hash));
-            if (entry && entry->next) {
+            BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entry = buckets + (size_t(capacity - 1) & size_t(hash));
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) {
+                    if (entry->Key == key) {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != end);
             }
         }
     }
 
-    bool BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader(HashEntry* buckets, uint32_t hash, const uint32_t& key, void*& value) const;
+    bool BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* buckets, uint32_t hash, const uint32_t& key, void*& value) const;
 };
 
-bool HashTable::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader(HashEntry* apTable, uint32_t auiHashValue, const uint32_t& aKey, void*& aValue) const
+bool HashTable::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* apTable, uint32_t auiHashValue, const uint32_t& aKey, void*& aValue) const
 {
-    HashEntry* entry;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entry;
     Find(entry, apTable, auiHashValue, aKey);
     const bool found = entry != nullptr;
     if (found) {
-        aValue = entry->value;
+        aValue = entry->Value;
     }
     return found;
 }
@@ -1793,44 +1793,44 @@ bool HashTable::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGrap
 
 // @f4 0x142892260  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_2 {
-struct TableEntry
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr
 {
-	uint32_t key;
-	void* value;
-	TableEntry* next;
+	uint32_t Key;
+	void* Value;
+	BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* pNext;
 };
 
-struct TableHeader
+struct BSTScatterTableKernel
 {
 	uint32_t unk00;
-	uint32_t capacity;
+	uint32_t uiSize;
 	uint64_t unk08;
-	TableEntry* sentinel;
+	BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* pTerminator;
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_2(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_2(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
-	TableEntry* found = NULL;
+	BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* found = NULL;
 	if (apTable)
 	{
-		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-		if (entry && entry->next)
+		BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != table->sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != table->pTerminator);
 		}
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*aValue = found->value;
+		*aValue = found->Value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_2
@@ -1839,9 +1839,9 @@ bool BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShad
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSShader {
 
 // One chained hash-table slot.  src: reasoned name
-struct HashEntry {
-	uint32_t* key;              // 00
-	HashEntry* next;  // 08
+struct BSTScatterTableEntry {
+	uint32_t* Value;              // 00
+	BSTScatterTableEntry* pNext;  // 08
 };
 
 // The table: bucket array at 0x20.  src: reasoned name
@@ -1852,7 +1852,7 @@ struct HashTable {
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
 	int m_version;
-	HashEntry* buckets; // 20
+	BSTScatterTableEntry* buckets; // 20
 };
 
 typedef void (*EntryCallback)(uint32_t* value, uint32_t** key);
@@ -1866,16 +1866,16 @@ void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* block, int mode);
 // Runs the callback on every chained node, optionally frees the bucket array, and resets the counters.
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSShader(HashTable* table, EntryCallback aFunctor, bool abFreeMemory)
 {
-	HashEntry* entry = table->buckets;
+	BSTScatterTableEntry* entry = table->buckets;
 	if (entry != 0) {
 		uint32_t uisize = table->count;
 		while (uisize != 0) {
 			--uisize;
-			if (entry->next != 0) {
-				uint32_t* key = entry->key;
+			if (entry->pNext != 0) {
+				uint32_t* key = entry->Value;
 				uint32_t value = *key;
 				aFunctor(&value, &key);
-				entry->next = 0;
+				entry->pNext = 0;
 			}
 			++entry;
 		}
@@ -1977,9 +1977,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSShader {
 
 // One chained hash-table slot.  src: reasoned name
-struct HashEntry {
-	uint32_t* key;              // 00
-	HashEntry* next;  // 08
+struct BSTScatterTableEntry {
+	uint32_t* Value;              // 00
+	BSTScatterTableEntry* pNext;  // 08
 };
 
 // The table: bucket array at 0x20.  src: reasoned name
@@ -1990,7 +1990,7 @@ struct HashTable {
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
 	int m_version;
-	HashEntry* buckets; // 20
+	BSTScatterTableEntry* buckets; // 20
 };
 
 typedef void (*EntryCallback)(uint32_t* value, uint32_t** key);
@@ -2004,16 +2004,16 @@ void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* block, int mode);
 // Runs the callback on every chained node, optionally frees the bucket array, and resets the counters.
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSShader(HashTable* table, EntryCallback aFunctor, bool abFreeMemory)
 {
-	HashEntry* entry = table->buckets;
+	BSTScatterTableEntry* entry = table->buckets;
 	if (entry != 0) {
 		uint32_t uisize = table->count;
 		while (uisize != 0) {
 			--uisize;
-			if (entry->next != 0) {
-				uint32_t* key = entry->key;
+			if (entry->pNext != 0) {
+				uint32_t* key = entry->Value;
 				uint32_t value = *key;
 				aFunctor(&value, &key);
-				entry->next = 0;
+				entry->pNext = 0;
 			}
 			++entry;
 		}
@@ -2037,9 +2037,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSShader {
 
 // One chained hash-table slot.  src: reasoned name
-struct HashEntry {
-	uint32_t* key;              // 00
-	HashEntry* next;  // 08
+struct BSTScatterTableEntry {
+	uint32_t* Value;              // 00
+	BSTScatterTableEntry* pNext;  // 08
 };
 
 // The table: bucket array at 0x20.  src: reasoned name
@@ -2050,7 +2050,7 @@ struct HashTable {
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
 	int m_version;
-	HashEntry* buckets; // 20
+	BSTScatterTableEntry* buckets; // 20
 };
 
 typedef void (*EntryCallback)(uint32_t* value, uint32_t** key);
@@ -2064,16 +2064,16 @@ void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* block, int mode);
 // Runs the callback on every chained node, optionally frees the bucket array, and resets the counters.
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSShader(HashTable* table, EntryCallback aFunctor, bool abFreeMemory)
 {
-	HashEntry* entry = table->buckets;
+	BSTScatterTableEntry* entry = table->buckets;
 	if (entry != 0) {
 		uint32_t uisize = table->count;
 		while (uisize != 0) {
 			--uisize;
-			if (entry->next != 0) {
-				uint32_t* key = entry->key;
+			if (entry->pNext != 0) {
+				uint32_t* key = entry->Value;
 				uint32_t value = *key;
 				aFunctor(&value, &key);
-				entry->next = 0;
+				entry->pNext = 0;
 			}
 			++entry;
 		}
@@ -2100,17 +2100,17 @@ struct KeyPool;
 extern KeyPool BSGraphics_gRenderer;
 void BSGraphics_Renderer_DestroyShader_ComputeShader(KeyPool* pool, ResourceKey* key);
 
-struct ResourceEntry
+struct BSTScatterTableEntry
 {
-    ResourceKey* key;
-    void* occupancy;
+    ResourceKey* Value;
+    void* pNext;
 
     void Clear()
     {
-        if (occupancy)
+        if (pNext)
         {
-            BSGraphics_Renderer_DestroyShader_ComputeShader(&BSGraphics_gRenderer, key);
-            occupancy = 0;
+            BSGraphics_Renderer_DestroyShader_ComputeShader(&BSGraphics_gRenderer, Value);
+            pNext = 0;
         }
     }
 };
@@ -2123,7 +2123,7 @@ struct ResourceTable
     uint32_t nextFree;
     void* sentinel;
     void* allocator;
-    ResourceEntry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 struct MemoryManager;
@@ -2134,7 +2134,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSContainer(ResourceTable* table, void* aFunctor, bool abFreeMemory)
 {
-    ResourceEntry* entry = table->entries;
+    BSTScatterTableEntry* entry = table->entries;
     if (entry)
     {
         uint32_t uisize = table->capacity;
@@ -2151,7 +2151,7 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
         if (abFreeMemory)
         {
-            ResourceEntry* storage = table->entries;
+            BSTScatterTableEntry* storage = table->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
@@ -2173,10 +2173,10 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSContainer {
 
 // One chained hash-table slot.
-struct HashEntry {
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr {
 	void* key;                  // 00
-	void* value;                // 08
-	HashEntry* next;  // 10
+	void* Value;                // 08
+	BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pNext;  // 10
 };
 
 // The table: bucket array at 0x20.
@@ -2187,7 +2187,7 @@ struct HashTable {
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
 	int m_version;
-	HashEntry* buckets; // 20
+	BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* buckets; // 20
 };
 
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -2201,14 +2201,14 @@ void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* block, int mode);
 // Releases every node of the table, optionally frees its bucket array, and resets the counters.
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSContainer(HashTable* table, void* aFunctor, bool abFreeMemory)
 {
-	HashEntry* entry = table->buckets;
+	BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entry = table->buckets;
 	if (entry != 0) {
 		uint32_t uisize = table->count;
 		while (uisize != 0) {
 			--uisize;
-			if (entry->next != 0) {
-				BSGraphics_Renderer_DestroyShader_DomainShader(&BSGraphics_gRenderer, entry->value);
-				entry->next = 0;
+			if (entry->pNext != 0) {
+				BSGraphics_Renderer_DestroyShader_DomainShader(&BSGraphics_gRenderer, entry->Value);
+				entry->pNext = 0;
 			}
 			++entry;
 		}
@@ -2232,10 +2232,10 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer {
 
 // One chained hash-table slot.
-struct HashEntry {
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr {
 	void* key;                  // 00
-	void* value;                // 08
-	HashEntry* next;  // 10
+	void* Value;                // 08
+	BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* pNext;  // 10
 };
 
 // The table: bucket array at 0x20.
@@ -2246,7 +2246,7 @@ struct HashTable {
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
 	int m_version;
-	HashEntry* buckets; // 20
+	BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* buckets; // 20
 };
 
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -2260,14 +2260,14 @@ void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* block, int mode);
 // Releases every node of the table, optionally frees its bucket array, and resets the counters.
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSContainer(HashTable* table, void* aFunctor, bool abFreeMemory)
 {
-	HashEntry* entry = table->buckets;
+	BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* entry = table->buckets;
 	if (entry != 0) {
 		uint32_t uisize = table->count;
 		while (uisize != 0) {
 			--uisize;
-			if (entry->next != 0) {
-				BSGraphics_Renderer_DestroyShader_HullShader(&BSGraphics_gRenderer, entry->value);
-				entry->next = 0;
+			if (entry->pNext != 0) {
+				BSGraphics_Renderer_DestroyShader_HullShader(&BSGraphics_gRenderer, entry->Value);
+				entry->pNext = 0;
 			}
 			++entry;
 		}
@@ -2291,9 +2291,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer {
 
 // One chained hash-table slot.  src: reasoned name
-struct HashEntry {
-	void* key;                  // 00
-	HashEntry* next;  // 08
+struct BSTScatterTableEntry {
+	void* Value;                  // 00
+	BSTScatterTableEntry* pNext;  // 08
 };
 
 // The table: bucket array at 0x20.  src: reasoned name
@@ -2304,7 +2304,7 @@ struct HashTable {
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
 	int m_version;
-	HashEntry* buckets; // 20
+	BSTScatterTableEntry* buckets; // 20
 };
 
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -2318,14 +2318,14 @@ void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* block, int mode);
 // Releases every node of the table, optionally frees its bucket array, and resets the counters.
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSContainer(HashTable* table, void* aFunctor, bool abFreeMemory)
 {
-	HashEntry* entry = table->buckets;
+	BSTScatterTableEntry* entry = table->buckets;
 	if (entry != 0) {
 		uint32_t uisize = table->count;
 		while (uisize != 0) {
 			--uisize;
-			if (entry->next != 0) {
-				BSGraphics_Renderer_DestroyShader_PixelShader(&BSGraphics_gRenderer, entry->key);
-				entry->next = 0;
+			if (entry->pNext != 0) {
+				BSGraphics_Renderer_DestroyShader_PixelShader(&BSGraphics_gRenderer, entry->Value);
+				entry->pNext = 0;
 			}
 			++entry;
 		}
@@ -2349,9 +2349,9 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 namespace ns_BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer {
 
 // One chained hash-table slot.  src: reasoned name
-struct HashEntry {
-	void* key;                  // 00
-	HashEntry* next;  // 08
+struct BSTScatterTableEntry {
+	void* Value;                  // 00
+	BSTScatterTableEntry* pNext;  // 08
 };
 
 // The table: bucket array at 0x20.  src: reasoned name
@@ -2362,7 +2362,7 @@ struct HashTable {
 	uint32_t unk0C;     // 0C
 	void* end;          // 10
 	int m_version;
-	HashEntry* buckets; // 20
+	BSTScatterTableEntry* buckets; // 20
 };
 
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -2376,14 +2376,14 @@ void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* block, int mode);
 // Releases every node of the table, optionally frees its bucket array, and resets the counters.
 void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSContainer(HashTable* table, void* aFunctor, bool abFreeMemory)
 {
-	HashEntry* entry = table->buckets;
+	BSTScatterTableEntry* entry = table->buckets;
 	if (entry != 0) {
 		uint32_t uisize = table->count;
 		while (uisize != 0) {
 			--uisize;
-			if (entry->next != 0) {
-				BSGraphics_Renderer_DestroyShader_VertexShader(&BSGraphics_gRenderer, entry->key);
-				entry->next = 0;
+			if (entry->pNext != 0) {
+				BSGraphics_Renderer_DestroyShader_VertexShader(&BSGraphics_gRenderer, entry->Value);
+				entry->pNext = 0;
 			}
 			++entry;
 		}
@@ -2405,66 +2405,66 @@ void BSTScatterTableBase_KillTable_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x142892a50  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor {
-struct KeyObj {
-    uint32_t key;
+struct BSGraphics_ComputeShader {
+    uint32_t uiID;
 };
 
-struct ScatterEntry {
-    KeyObj* value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    BSGraphics_ComputeShader* Value;
+    BSTScatterTableEntry* pNext;
 
-    void Set(KeyObj* const& newValue, ScatterEntry* nextEntry) {
-        value = newValue;
-        next = nextEntry;
+    void Set(BSGraphics_ComputeShader* const& newValue, BSTScatterTableEntry* nextEntry) {
+        Value = newValue;
+        pNext = nextEntry;
     }
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ComputeShader(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_ComputeShader(ScatterTable* table, BSTScatterTableEntry* entries);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
     // src: reasoned name (insert intrusive-key object pointer into scatter table without growing)
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, KeyObj* const* value);
+    bool InsertEntry(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, BSGraphics_ComputeShader* const* value);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, KeyObj* const* aValue) {
+bool ScatterTable::InsertEntry(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, BSGraphics_ComputeShader* const* aValue) {
     bool result = false;
     if (apTable) {
-        ScatterEntry* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
             entry->Set(*aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->value->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Value->uiID == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ComputeShader(this, apTable);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ComputeShader(this, apTable);
                 if (freeEntry) {
-                    ScatterEntry* home = &apTable[entry->value->key & (capacity - 1)];
+                    BSTScatterTableEntry* home = &apTable[entry->Value->uiID & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*aValue, entry->next);
-                        entry->next = freeEntry;
+                        freeEntry->Set(*aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
                         entry->Set(*aValue, sentinel);
                     }
                     result = true;
@@ -2478,64 +2478,64 @@ bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, con
 
 // @f4 0x142892bc0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor {
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr {
+    uint32_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pNext;
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_DomainShader(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* BSTScatterTableKernel_GetNewEntry_DomainShader(ScatterTable* table, BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entries);
 
 struct ScatterTable {
     uint32_t headerFlags;
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* sentinel;
 
-    static void SetEntry(ScatterEntry* entry, const uint32_t* key, const uint64_t* value, ScatterEntry* next) {
-        entry->key = *key;
-        entry->value = *value;
-        entry->next = next;
+    static void SetEntry(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entry, const uint32_t* key, const uint64_t* value, BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* next) {
+        entry->Key = *key;
+        entry->Value = *value;
+        entry->pNext = next;
     }
 
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
+    bool InsertEntry(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
 };
 
 // src: reasoned name (BSTScatterTable::InsertEntry identity-hash 24B entry)
-bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
+bool ScatterTable::InsertEntry(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (apTable) {
-        ScatterEntry* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
+        BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entry = &apTable[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
             SetEntry(entry, aKey, aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DomainShader(this, apTable);
+                BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_DomainShader(this, apTable);
                 if (freeEntry) {
-                    ScatterEntry* home = &apTable[entry->key & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* home = &apTable[entry->Key & (capacity - 1)];
                     if (entry == home) {
-                        SetEntry(freeEntry, aKey, aValue, entry->next);
-                        entry->next = freeEntry;
+                        SetEntry(freeEntry, aKey, aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        ScatterEntry* prev = home;
-                        while (prev->next != entry) {
-                            prev = prev->next;
+                        BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* prev = home;
+                        while (prev->pNext != entry) {
+                            prev = prev->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        prev->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr), entry, sizeof(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr));
+                        prev->pNext = freeEntry;
                         SetEntry(entry, aKey, aValue, sentinel);
                     }
                     result = true;
@@ -2549,64 +2549,64 @@ bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, con
 
 // @f4 0x142892d30  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor {
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr {
+    uint32_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* pNext;
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_HullShader(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* BSTScatterTableKernel_GetNewEntry_HullShader(ScatterTable* table, BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* entries);
 
 struct ScatterTable {
     uint32_t headerFlags;
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* sentinel;
 
-    static void SetEntry(ScatterEntry* entry, const uint32_t* key, const uint64_t* value, ScatterEntry* next) {
-        entry->key = *key;
-        entry->value = *value;
-        entry->next = next;
+    static void SetEntry(BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* entry, const uint32_t* key, const uint64_t* value, BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* next) {
+        entry->Key = *key;
+        entry->Value = *value;
+        entry->pNext = next;
     }
 
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
+    bool InsertEntry(BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* entries, uint32_t hash, const uint32_t* key, const uint64_t* value);
 };
 
 // src: reasoned name (BSTScatterTable::InsertEntry identity-hash 24B entry)
-bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
+bool ScatterTable::InsertEntry(BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (apTable) {
-        ScatterEntry* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
+        BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* entry = &apTable[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
             SetEntry(entry, aKey, aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_HullShader(this, apTable);
+                BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_HullShader(this, apTable);
                 if (freeEntry) {
-                    ScatterEntry* home = &apTable[entry->key & (capacity - 1)];
+                    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* home = &apTable[entry->Key & (capacity - 1)];
                     if (entry == home) {
-                        SetEntry(freeEntry, aKey, aValue, entry->next);
-                        entry->next = freeEntry;
+                        SetEntry(freeEntry, aKey, aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        ScatterEntry* prev = home;
-                        while (prev->next != entry) {
-                            prev = prev->next;
+                        BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* prev = home;
+                        while (prev->pNext != entry) {
+                            prev = prev->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        prev->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr), entry, sizeof(BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr));
+                        prev->pNext = freeEntry;
                         SetEntry(entry, aKey, aValue, sentinel);
                     }
                     result = true;
@@ -2620,66 +2620,66 @@ bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, con
 
 // @f4 0x142892ea0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor {
-struct KeyObj {
-    uint32_t key;
+struct BSGraphics_PixelShader {
+    uint32_t uiID;
 };
 
-struct ScatterEntry {
-    KeyObj* value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    BSGraphics_PixelShader* Value;
+    BSTScatterTableEntry* pNext;
 
-    void Set(KeyObj* const& newValue, ScatterEntry* nextEntry) {
-        value = newValue;
-        next = nextEntry;
+    void Set(BSGraphics_PixelShader* const& newValue, BSTScatterTableEntry* nextEntry) {
+        Value = newValue;
+        pNext = nextEntry;
     }
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_PixelShader(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_PixelShader(ScatterTable* table, BSTScatterTableEntry* entries);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
     // src: reasoned name (insert intrusive-key object pointer into scatter table without growing)
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, KeyObj* const* value);
+    bool InsertEntry(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, BSGraphics_PixelShader* const* value);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, KeyObj* const* aValue) {
+bool ScatterTable::InsertEntry(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, BSGraphics_PixelShader* const* aValue) {
     bool result = false;
     if (apTable) {
-        ScatterEntry* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
             entry->Set(*aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->value->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Value->uiID == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PixelShader(this, apTable);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PixelShader(this, apTable);
                 if (freeEntry) {
-                    ScatterEntry* home = &apTable[entry->value->key & (capacity - 1)];
+                    BSTScatterTableEntry* home = &apTable[entry->Value->uiID & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*aValue, entry->next);
-                        entry->next = freeEntry;
+                        freeEntry->Set(*aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
                         entry->Set(*aValue, sentinel);
                     }
                     result = true;
@@ -2693,66 +2693,66 @@ bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, con
 
 // @f4 0x142893010  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor {
-struct KeyObj {
-    uint32_t key;
+struct BSGraphics_VertexShader {
+    uint32_t uiID;
 };
 
-struct ScatterEntry {
-    KeyObj* value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    BSGraphics_VertexShader* Value;
+    BSTScatterTableEntry* pNext;
 
-    void Set(KeyObj* const& newValue, ScatterEntry* nextEntry) {
-        value = newValue;
-        next = nextEntry;
+    void Set(BSGraphics_VertexShader* const& newValue, BSTScatterTableEntry* nextEntry) {
+        Value = newValue;
+        pNext = nextEntry;
     }
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_VertexShader(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_VertexShader(ScatterTable* table, BSTScatterTableEntry* entries);
 
 struct ScatterTable {
     uint32_t flagsOrReserved;
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
     // src: reasoned name (insert intrusive-key object pointer into scatter table without growing)
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const uint32_t* key, KeyObj* const* value);
+    bool InsertEntry(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, BSGraphics_VertexShader* const* value);
 };
 
-bool ScatterTable::InsertEntry(ScatterEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, KeyObj* const* aValue) {
+bool ScatterTable::InsertEntry(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, BSGraphics_VertexShader* const* aValue) {
     bool result = false;
     if (apTable) {
-        ScatterEntry* entry = &apTable[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
             entry->Set(*aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->value->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Value->uiID == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_VertexShader(this, apTable);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_VertexShader(this, apTable);
                 if (freeEntry) {
-                    ScatterEntry* home = &apTable[entry->value->key & (capacity - 1)];
+                    BSTScatterTableEntry* home = &apTable[entry->Value->uiID & (capacity - 1)];
                     if (entry == home) {
-                        freeEntry->Set(*aValue, entry->next);
-                        entry->next = freeEntry;
+                        freeEntry->Set(*aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
                         entry->Set(*aValue, sentinel);
                     }
                     result = true;
@@ -2773,35 +2773,35 @@ struct BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphi
     void BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSTScatterTableKernel(const uint32_t* key, void* value, void* extra);
 
     uint8_t unk00[0x20];
-    void*   entries; // 0x20
+    void*   pTable; // 0x20
 };
 
 void BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSTScatterTableKernel_Table::BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSTScatterTableKernel(const uint32_t* key, void* value, void* extra)
 {
     uint32_t uihash = *key;
-    while (!BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor(entries, uihash, key, value, extra))
+    while (!BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor(pTable, uihash, key, value, extra))
         BSTScatterTableBase_Rehash_ComputeShader();
 }
 
 // @f4 0x142893210  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSTScatterTableKernel {
-struct Table
+struct BSTScatterTableBase
 {
     uint8_t pad[0x20];
-    void* data;
+    void* pTable;
 };
 
-bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(Table* table, void* data, uint32_t hash, uint32_t* key, void* a, void* b);
-void BSTScatterTableBase_Rehash_DomainShader(Table* table);
+bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(BSTScatterTableBase* table, void* data, uint32_t hash, uint32_t* key, void* a, void* b);
+void BSTScatterTableBase_Rehash_DomainShader(BSTScatterTableBase* table);
 
-bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSTScatterTableKernel(Table* table, uint32_t* aKey, void* aValue, void* arPreviousValue)
+bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSTScatterTableKernel(BSTScatterTableBase* table, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     uint32_t uihash = *aKey;
-    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(table, table->data, uihash, aKey, aValue, arPreviousValue);
+    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(table, table->pTable, uihash, aKey, aValue, arPreviousValue);
     while (!bresult)
     {
         BSTScatterTableBase_Rehash_DomainShader(table);
-        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(table, table->data, uihash, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(table, table->pTable, uihash, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
@@ -2809,22 +2809,22 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x1428932a0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSTScatterTableKernel {
-struct SearchTable {
+struct BSTScatterTableBase {
     uint8_t unk_00[0x20];
-    void* entries;
+    void* pTable;
 };
 
-bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(SearchTable* table, void* entries, int key, const int* keyRef, void* first, void* second);
-void BSTScatterTableBase_Rehash_HullShader(SearchTable* table);
+bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(BSTScatterTableBase* table, void* entries, int key, const int* keyRef, void* first, void* second);
+void BSTScatterTableBase_Rehash_HullShader(BSTScatterTableBase* table);
 
 // BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSTScatterTableKernel: probes the table, refreshing it until the probe succeeds.
-bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSTScatterTableKernel(SearchTable* table, const int* aKey, void* aValue, void* arPreviousValue)
+bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSTScatterTableKernel(BSTScatterTableBase* table, const int* aKey, void* aValue, void* arPreviousValue)
 {
     int uihash = *aKey;
-    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
+    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(table, table->pTable, uihash, aKey, aValue, arPreviousValue);
     while (!bresult) {
         BSTScatterTableBase_Rehash_HullShader(table);
-        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(table, table->pTable, uihash, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
@@ -2832,22 +2832,22 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x142893330  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSTScatterTableKernel {
-struct SearchTable {
+struct BSTScatterTableBase {
     uint8_t unk_00[0x20];
-    void* entries;
+    void* pTable;
 };
 
-bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(SearchTable* table, void* entries, int key, const int* keyRef, void* first, void* second);
-void BSTScatterTableBase_Rehash_PixelShader(SearchTable* table);
+bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(BSTScatterTableBase* table, void* entries, int key, const int* keyRef, void* first, void* second);
+void BSTScatterTableBase_Rehash_PixelShader(BSTScatterTableBase* table);
 
 // BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSTScatterTableKernel: probes the table, refreshing it until the probe succeeds.
-bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSTScatterTableKernel(SearchTable* table, const int* aKey, void* aValue, void* arPreviousValue)
+bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSTScatterTableKernel(BSTScatterTableBase* table, const int* aKey, void* aValue, void* arPreviousValue)
 {
     int uihash = *aKey;
-    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
+    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(table, table->pTable, uihash, aKey, aValue, arPreviousValue);
     while (!bresult) {
         BSTScatterTableBase_Rehash_PixelShader(table);
-        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(table, table->pTable, uihash, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
@@ -2855,22 +2855,22 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x1428933c0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSTScatterTableKernel {
-struct SearchTable {
+struct BSTScatterTableBase {
     uint8_t unk_00[0x20];
-    void* entries;
+    void* pTable;
 };
 
-bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(SearchTable* table, void* entries, int key, const int* keyRef, void* first, void* second);
-void BSTScatterTableBase_Rehash_VertexShader(SearchTable* table);
+bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(BSTScatterTableBase* table, void* entries, int key, const int* keyRef, void* first, void* second);
+void BSTScatterTableBase_Rehash_VertexShader(BSTScatterTableBase* table);
 
 // BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSTScatterTableKernel: probes the table, refreshing it until the probe succeeds.
-bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSTScatterTableKernel(SearchTable* table, const int* aKey, void* aValue, void* arPreviousValue)
+bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSTScatterTableKernel(BSTScatterTableBase* table, const int* aKey, void* aValue, void* arPreviousValue)
 {
     int uihash = *aKey;
-    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
+    bool bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(table, table->pTable, uihash, aKey, aValue, arPreviousValue);
     while (!bresult) {
         BSTScatterTableBase_Rehash_VertexShader(table);
-        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(table, table->entries, uihash, aKey, aValue, arPreviousValue);
+        bresult = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(table, table->pTable, uihash, aKey, aValue, arPreviousValue);
     }
     return bresult;
 }
@@ -2884,13 +2884,13 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSTScatterTableBase {
     uint8_t unk00[4];
-    uint32_t count;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unk10[0x10];
-    void* ptr20;
+    void* pTable;
 };
 
 struct Node {
@@ -2898,11 +2898,11 @@ struct Node {
     void* unk08;
 };
 
-extern "C" void BSTScatterTableBase_dtor_ComputeShader(Cls* self)
+extern "C" void BSTScatterTableBase_dtor_ComputeShader(BSTScatterTableBase* self)
 {
-    Node* node = static_cast<Node*>(self->ptr20);
+    Node* node = static_cast<Node*>(self->pTable);
     if (node != nullptr) {
-        uint32_t count = self->count;
+        uint32_t count = self->uiSize;
         if (count != 0) {
             do {
                 --count;
@@ -2915,17 +2915,17 @@ extern "C" void BSTScatterTableBase_dtor_ComputeShader(Cls* self)
                 node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
             } while (count != 0);
         }
-        void* p20 = self->ptr20;
+        void* p20 = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p20, false);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 4) = 0;
-        self->ptr20 = nullptr;
-        self->unk0c = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 4) = 0;
-        self->unk0c = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_ComputeShader
@@ -3044,13 +3044,13 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct BSTScatterTableBase {
     uint8_t unk00[4];
-    uint32_t count;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unk10[0x10];
-    void* ptr20;
+    void* pTable;
 };
 
 struct Node {
@@ -3058,11 +3058,11 @@ struct Node {
     void* unk08;
 };
 
-extern "C" void BSTScatterTableBase_dtor_PixelShader(Cls* self)
+extern "C" void BSTScatterTableBase_dtor_PixelShader(BSTScatterTableBase* self)
 {
-    Node* node = static_cast<Node*>(self->ptr20);
+    Node* node = static_cast<Node*>(self->pTable);
     if (node != nullptr) {
-        uint32_t count = self->count;
+        uint32_t count = self->uiSize;
         if (count != 0) {
             do {
                 --count;
@@ -3075,17 +3075,17 @@ extern "C" void BSTScatterTableBase_dtor_PixelShader(Cls* self)
                 node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
             } while (count != 0);
         }
-        void* p20 = self->ptr20;
+        void* p20 = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p20, false);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 4) = 0;
-        self->ptr20 = nullptr;
-        self->unk0c = 0;
+        self->pTable = nullptr;
+        self->uiLastFree = 0;
     } else {
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 4) = 0;
-        self->unk0c = 0;
+        self->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_PixelShader
@@ -3109,55 +3109,55 @@ struct VertexShader
     uint32_t uiID;
 };
 
-struct Entry
+struct BSTScatterTableEntry
 {
-    VertexShader* key;     // 0x00
-    void* value;            // 0x08
+    VertexShader* Value;     // 0x00
+    void* pNext;            // 0x08
 };
 
 void BSTScatterTableKernel_NoOpFunctor_VertexShader(VertexShader* copy, VertexShader** source);
 
-struct Table
+struct BSTScatterTableBase
 {
     char pad00[4];
-    uint32_t count;         // 0x04
+    uint32_t uiSize;         // 0x04
     uint32_t pad08;
     uint32_t pad0c;
     char pad10[0x10];
-    Entry* entries;   // 0x20
+    BSTScatterTableEntry* pTable;   // 0x20
 
     void BSTScatterTableBase_dtor_VertexShader();
 };
 
-void Table::BSTScatterTableBase_dtor_VertexShader()
+void BSTScatterTableBase::BSTScatterTableBase_dtor_VertexShader()
 {
-    Entry* it = entries;
+    BSTScatterTableEntry* it = pTable;
     if (it)
     {
-        uint32_t n = count;
+        uint32_t n = uiSize;
         while (n)
         {
             --n;
-            if (it->value)
+            if (it->pNext)
             {
-                VertexShader* source = it->key;
+                VertexShader* source = it->Value;
                 VertexShader copy;
                 copy.uiID = source->uiID;
                 BSTScatterTableKernel_NoOpFunctor_VertexShader(&copy, &source);
-                it->value = 0;
+                it->pNext = 0;
             }
             ++it;
         }
-        Entry* block = entries;
+        BSTScatterTableEntry* block = pTable;
         Free(block);
-        count = 0;
+        uiSize = 0;
         pad08 = 0;
-        entries = 0;
+        pTable = 0;
         pad0c = 0;
     }
     else
     {
-        count = 0;
+        uiSize = 0;
         pad08 = 0;
         pad0c = 0;
     }
@@ -3257,18 +3257,18 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
-struct Object {
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr {
     void* vftable;  // 00
     char pad08[8];
-    void* link;     // 10
+    void* pNext;     // 10
 
-    Object* BSTScatterTableEntry_scalar_deleting_dtor_DomainShader(uint32_t flags);
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* BSTScatterTableEntry_scalar_deleting_dtor_DomainShader(uint32_t flags);
 };
 
 // Scalar deleting destructor: clear the link, then free the object when asked.
-Object* Object::BSTScatterTableEntry_scalar_deleting_dtor_DomainShader(uint32_t flags)
+BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr::BSTScatterTableEntry_scalar_deleting_dtor_DomainShader(uint32_t flags)
 {
-    link = NULL;
+    pNext = NULL;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3334,9 +3334,9 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PixelShader(void** self, uint32_
 // @f4 0x142894120
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_VertexShader {
 struct MemoryManager;
-struct ResourceLink {
-    void* owner;
-    void* resource;
+struct BSTScatterTableEntry {
+    void* Value;
+    void* pNext;
 };
 
 extern "C" {
@@ -3346,9 +3346,9 @@ extern "C" {
     void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 }
 
-ResourceLink* BSTScatterTableEntry_scalar_deleting_dtor_VertexShader(ResourceLink* link, unsigned flags)
+BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_VertexShader(BSTScatterTableEntry* link, unsigned flags)
 {
-    link->resource = 0;
+    link->pNext = 0;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3583,35 +3583,35 @@ void BSTScatterTableHeapAllocator_Deallocate_VertexShader(void*, void* apBlock)
 
 // @f4 0x142894700  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_3 {
-struct TableEntry {
-    uint32_t key;
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr {
+    uint32_t Key;
     uint32_t pad04;
-    uint64_t value;
-    TableEntry* next;
+    uint64_t Value;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pNext;
 };
 
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pTerminator;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_3(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_3(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_3(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    TableEntry* res = 0;
+BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_3(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry && entry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->key == k) {
+                if (entry->Key == k) {
                     res = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -3620,35 +3620,35 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits
 
 // @f4 0x142894760  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_4 {
-struct TableEntry {
-    uint32_t key;
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr {
+    uint32_t Key;
     uint32_t pad04;
-    uint64_t value;
-    TableEntry* next;
+    uint64_t Value;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* pNext;
 };
 
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* pTerminator;
 
-    TableEntry* BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_4(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_4(BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_4(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    TableEntry* res = 0;
+BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_4(BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
+    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry && entry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->key == k) {
+                if (entry->Key == k) {
                     res = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -3657,34 +3657,34 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSShaderTechniqueIDMap_Traits
 
 // @f4 0x1428948e0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_ComputeShader {
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint64_t value;     // 00
-    HashEntry* next;    // 08
+    uint64_t Value;     // 00
+    BSTScatterTableEntry* pNext;    // 08
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
+    uint32_t uiSize;    // 04
+    uint32_t uiFree;   // 08
+    uint32_t uiLastFree;  // 0C
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_ComputeShader(HashTable* table, HashEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_ComputeShader(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
 {
-    HashEntry* presult = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
+    BSTScatterTableEntry* presult = 0;
+    if (table->uiFree != 0) {
+        uint32_t mask = table->uiSize - 1;
         do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &apTable[table->freeOffset];
-            if (pentry->next == 0) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
+            if (pentry->pNext == 0) {
                 presult = pentry;
             }
         } while (presult == 0);
-        --table->freeCount;
+        --table->uiFree;
     }
     return presult;
 }
@@ -3693,36 +3693,36 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_ComputeShader(HashTable* table, Has
 // @f4 0x142894930  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_DomainShader {
 // BSTScatterTableEntry<uint, BSGraphics::DomainShader*>: one slot of the hash table.
-struct UintBSGraphics_DomainShaderEntry {
-    uint32_t key;
-    void* value;
-    UintBSGraphics_DomainShaderEntry* next;
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values BSGraphics::DomainShader*: the counts of a hash table.
-struct UintBSGraphics_DomainShaderEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintBSGraphics_DomainShaderEntry* GetNewEntry(UintBSGraphics_DomainShaderEntry* entries);
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* GetNewEntry(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBSGraphics_DomainShaderEntry* UintBSGraphics_DomainShaderEntryKernel::GetNewEntry(UintBSGraphics_DomainShaderEntry* apTable)
+BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* apTable)
 {
-    UintBSGraphics_DomainShaderEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -3731,36 +3731,36 @@ UintBSGraphics_DomainShaderEntry* UintBSGraphics_DomainShaderEntryKernel::GetNew
 // @f4 0x142894990  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_HullShader {
 // BSTScatterTableEntry<uint, BSGraphics::HullShader*>: one slot of the hash table.
-struct UintBSGraphics_HullShaderEntry {
-    uint32_t key;
-    void* value;
-    UintBSGraphics_HullShaderEntry* next;
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values BSGraphics::HullShader*: the counts of a hash table.
-struct UintBSGraphics_HullShaderEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    UintBSGraphics_HullShaderEntry* GetNewEntry(UintBSGraphics_HullShaderEntry* entries);
+    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* GetNewEntry(BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-UintBSGraphics_HullShaderEntry* UintBSGraphics_HullShaderEntryKernel::GetNewEntry(UintBSGraphics_HullShaderEntry* apTable)
+BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* apTable)
 {
-    UintBSGraphics_HullShaderEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -3768,16 +3768,16 @@ UintBSGraphics_HullShaderEntry* UintBSGraphics_HullShaderEntryKernel::GetNewEntr
 
 // @f4 0x1428949f0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_PixelShader {
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    void* value;
-    HashEntry* next;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 
-HashEntry* BSTScatterTableKernel_GetNewEntry_PixelShader(HashTable* table, HashEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_PixelShader(HashTable* table, BSTScatterTableEntry* apTable)
 {
-    HashEntry* presult = 0;
+    BSTScatterTableEntry* presult = 0;
     uint32_t freeCount = table->freeCount;
     if (freeCount)
     {
@@ -3788,8 +3788,8 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_PixelShader(HashTable* table, HashE
             const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* pentry = &apTable[index];
-            presult = pentry->next == 0 ? pentry : presult;
+            BSTScatterTableEntry* pentry = &apTable[index];
+            presult = pentry->pNext == 0 ? pentry : presult;
         }
         while (!presult);
         table->freeCount = freeCount - 1;
@@ -3800,34 +3800,34 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_PixelShader(HashTable* table, HashE
 
 // @f4 0x142894a40  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_VertexShader {
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint64_t value;     // 00
-    HashEntry* next;    // 08
+    uint64_t Value;     // 00
+    BSTScatterTableEntry* pNext;    // 08
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
+    uint32_t uiSize;    // 04
+    uint32_t uiFree;   // 08
+    uint32_t uiLastFree;  // 0C
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_VertexShader(HashTable* table, HashEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_VertexShader(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
 {
-    HashEntry* presult = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
+    BSTScatterTableEntry* presult = 0;
+    if (table->uiFree != 0) {
+        uint32_t mask = table->uiSize - 1;
         do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &apTable[table->freeOffset];
-            if (pentry->next == 0) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
+            if (pentry->pNext == 0) {
                 presult = pentry;
             }
         } while (presult == 0);
-        --table->freeCount;
+        --table->uiFree;
     }
     return presult;
 }
@@ -3836,13 +3836,13 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_VertexShader(HashTable* table, Hash
 // @f4 0x142894a90  bsgraphics/win32/BSGraphicsRenderer.inl:1491
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    int value;
+    int uiID;
 };
 
 // Reads the value through the second argument.
 int BSGraphics_Renderer_GetShaderID_ComputeShader(void*, Owner* apShader)
 {
-    return apShader->value;
+    return apShader->uiID;
 }
 
 // @f4 0x142894aa0  bsgraphics/win32/BSGraphicsRenderer.inl:1473
@@ -3912,18 +3912,18 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Tra
 // @f4 0x142894b60  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_5 {
 // Scatter table bookkeeping (BSTScatterTable layout).
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t pad;
-    uint32_t capacity;  // 0x04
+    uint32_t uiSize;  // 0x04
 
     ScatterEntry* BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_5(ScatterEntry* entries, uint32_t hash) const;
 };
 
 // The home slot of a hash.
-ScatterEntry* ScatterTable::BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_5(ScatterEntry* apTable, uint32_t auiHashValue) const
+ScatterEntry* BSTScatterTableKernel::BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_5(ScatterEntry* apTable, uint32_t auiHashValue) const
 {
-    return &apTable[auiHashValue & (capacity - 1)];
+    return &apTable[auiHashValue & (uiSize - 1)];
 }
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSShaderTechniqueIDMap_Traits_BSGraphics_BSShader_5
 
@@ -3994,25 +3994,25 @@ unsigned int BSTScatterTableKernel_HashToIndex_HullShader(unsigned int* ring, un
 // @f4 0x142894c10  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_ComputeShader {
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
-struct ScatterTableSlot16
+struct BSTScatterTableEntry
 {
-    void* value;
-    ScatterTableSlot16* next;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTableHeader
+struct BSTScatterTableKernel
 {
     unsigned int pad00;
-    unsigned int capacity;
+    unsigned int uiSize;
 };
 
 // src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
+void ScatterTable_ClearSlots(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
 {
     if (apTable)
     {
-        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
-            apTable->next = 0;
+        for (unsigned int uisize = table->uiSize; uisize != 0; --uisize, ++apTable)
+            apTable->pNext = 0;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_ComputeShader
@@ -4021,18 +4021,18 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 struct ArrayObject
 {
     int32_t unk0;
-    int32_t count;
+    int32_t uiSize;
 };
 
 void BSTScatterTableKernel_InitializeTable_DomainShader(ArrayObject* obj, void** apTable)
 {
     if (!apTable)
         return;
-    if (obj->count == 0)
+    if (obj->uiSize == 0)
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->count;
+    int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -4045,23 +4045,23 @@ namespace ns_BSTScatterTableKernel_InitializeTable_HullShader {
 // BSTScatterTableKernel_InitializeTable_HullShader: clears the pointer at +0x10 of each of the table's entries in the given block.
 // src: reasoned (name unknown)
 
-struct Entry {
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    void*    value;  // 10
+    uint64_t Value;  // 08
+    void*    pNext;  // 10
 };
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t unk00;  // 00
-    uint32_t count;  // 04
+    uint32_t uiSize;  // 04
 
-    void BSTScatterTableKernel_InitializeTable_HullShader(Entry* a_entries);
+    void BSTScatterTableKernel_InitializeTable_HullShader(BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* a_entries);
 };
 
-void Table::BSTScatterTableKernel_InitializeTable_HullShader(Entry* apTable)
+void BSTScatterTableKernel::BSTScatterTableKernel_InitializeTable_HullShader(BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* apTable)
 {
     if (apTable) {
-        for (uint32_t uisize = count; uisize; --uisize, ++apTable) {
-            apTable->value = 0;
+        for (uint32_t uisize = uiSize; uisize; --uisize, ++apTable) {
+            apTable->pNext = 0;
         }
     }
 }
@@ -4070,25 +4070,25 @@ void Table::BSTScatterTableKernel_InitializeTable_HullShader(Entry* apTable)
 // @f4 0x142894c70  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_PixelShader {
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
-struct ScatterTableSlot16
+struct BSTScatterTableEntry
 {
-    void* value;
-    ScatterTableSlot16* next;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTableHeader
+struct BSTScatterTableKernel
 {
     unsigned int pad00;
-    unsigned int capacity;
+    unsigned int uiSize;
 };
 
 // src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
+void ScatterTable_ClearSlots(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
 {
     if (apTable)
     {
-        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
-            apTable->next = 0;
+        for (unsigned int uisize = table->uiSize; uisize != 0; --uisize, ++apTable)
+            apTable->pNext = 0;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_PixelShader
@@ -4096,25 +4096,25 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 // @f4 0x142894c90  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_VertexShader {
 // One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
-struct ScatterTableSlot16
+struct BSTScatterTableEntry
 {
-    void* value;
-    ScatterTableSlot16* next;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTableHeader
+struct BSTScatterTableKernel
 {
     unsigned int pad00;
-    unsigned int capacity;
+    unsigned int uiSize;
 };
 
 // src: reasoned name (marks every slot of a scatter table's entry block free)
-void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTable)
+void ScatterTable_ClearSlots(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
 {
     if (apTable)
     {
-        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
-            apTable->next = 0;
+        for (unsigned int uisize = table->uiSize; uisize != 0; --uisize, ++apTable)
+            apTable->pNext = 0;
     }
 }
 }   // namespace ns_BSTScatterTableKernel_InitializeTable_VertexShader
@@ -4173,14 +4173,14 @@ void* BSTScatterTableDefaultKVStorage_unsigned_int_BSGraphics_HullShader_QKey(vo
 
 // @f4 0x142894d20  bscore/BSTScatterTable.h:77
 namespace ns_BSTScatterTableEntry_QKey_ComputeShader {
-struct Self {
-    int* ptr;
+struct BSTScatterTableEntry {
+    int* Value;
 };
 
 // src: reasoned - reads the dword behind the pointer field
-int BSTScatterTableEntry_QKey_ComputeShader(Self* self)
+int BSTScatterTableEntry_QKey_ComputeShader(BSTScatterTableEntry* self)
 {
-    return *self->ptr;
+    return *self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QKey_ComputeShader
 
@@ -4196,14 +4196,14 @@ void* BSTScatterTableEntry_QKey_HullShader(void* self) {
 
 // @f4 0x142894d50  bsshader/bsshadertechniqueidmap.h:64
 namespace ns_BSShaderTechniqueIDMap_StoragePolicy_QKey {
-struct Self {
-    int* ptr;
+struct BSShaderTechniqueIDMap_StoragePolicy {
+    int* Value;
 };
 
 // src: reasoned - reads the dword behind the pointer field
-int BSShaderTechniqueIDMap_StoragePolicy_QKey(Self* self)
+int BSShaderTechniqueIDMap_StoragePolicy_QKey(BSShaderTechniqueIDMap_StoragePolicy* self)
 {
-    return *self->ptr;
+    return *self->Value;
 }
 }   // namespace ns_BSShaderTechniqueIDMap_StoragePolicy_QKey
 
@@ -4282,11 +4282,11 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Ve
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_DomainShader {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_DomainShader(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_DomainShader
 
@@ -4294,22 +4294,22 @@ void* BSTScatterTableDefaultKVStorage_QValue_DomainShader(UnkObject* self) {
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_HullShader {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_HullShader(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_HullShader
 
 // @f4 0x142894dd0  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_ComputeShader {
-struct UnkObject {
-    void* unk00;
+struct BSTScatterTableEntry {
+    void* Value;
 };
 
-void* BSTScatterTableEntry_QValue_ComputeShader(UnkObject* self) {
-    return self->unk00;
+void* BSTScatterTableEntry_QValue_ComputeShader(BSTScatterTableEntry* self) {
+    return self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_ComputeShader
 
@@ -4317,11 +4317,11 @@ void* BSTScatterTableEntry_QValue_ComputeShader(UnkObject* self) {
 namespace ns_BSTScatterTableEntry_QValue_DomainShader {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_DomainShader(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_DomainShader
 
@@ -4329,22 +4329,22 @@ void* BSTScatterTableEntry_QValue_DomainShader(UnkObject* self) {
 namespace ns_BSTScatterTableEntry_QValue_HullShader {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_HullShader(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_HullShader
 
 // @f4 0x142894e00  bsshader/bsshadertechniqueidmap.h:66
 namespace ns_BSShaderTechniqueIDMap_StoragePolicy_QValue {
-struct UnkObject {
-    void* unk00;
+struct BSShaderTechniqueIDMap_StoragePolicy {
+    void* Value;
 };
 
-void* BSShaderTechniqueIDMap_StoragePolicy_QValue(UnkObject* self) {
-    return self->unk00;
+void* BSShaderTechniqueIDMap_StoragePolicy_QValue(BSShaderTechniqueIDMap_StoragePolicy* self) {
+    return self->Value;
 }
 }   // namespace ns_BSShaderTechniqueIDMap_StoragePolicy_QValue
 
@@ -4355,37 +4355,37 @@ extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
 
 // Private stand-ins (Q5 debt): intrusive hash chain cells.
 struct ComputeShader {
-    unsigned int hash;
+    unsigned int uiID;
 };
 
-struct MapBucket {
-    ComputeShader* entry;
-    MapBucket* next;
+struct BSTScatterTableEntry {
+    ComputeShader* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // Private stand-in (Q5 debt): hash table header with the bucket array.
-struct HashMap {
+struct BSTScatterTableBase {
     char pad0000[4];
-    unsigned int bucketCount;   // 0x04
-    unsigned int field8;        // 0x08
-    unsigned int growAt;        // 0x0C
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;        // 0x08
+    unsigned int uiLastFree;        // 0x0C
     char pad0010[0x10];
-    MapBucket* buckets;         // 0x20
+    BSTScatterTableEntry* pTable;         // 0x20
 };
 
 void  MemoryManager_UpdateInitState(void* lock, void* state);
 void* MemoryManager_Allocate(void* lock, unsigned long long size, void* a3, void* a4);
 void  MemoryManager_Deallocate(void* lock, void* data, unsigned int flags);
-void  BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_StoragePolicy(HashMap* self, MapBucket* table, unsigned int hash,
-                    MapBucket* bucket);
+void  BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_StoragePolicy(BSTScatterTableBase* self, BSTScatterTableEntry* table, unsigned int hash,
+                    BSTScatterTableEntry* bucket);
 
 // Doubles the bucket table (minimum 8 slots), taking it from the guarded
 // pool, clears the chain links, re-inserts the still-linked buckets of the
 // old table into the new one, then hands the old block back to the pool.
-void BSTScatterTableBase_Rehash_ComputeShader(HashMap* self)
+void BSTScatterTableBase_Rehash_ComputeShader(BSTScatterTableBase* self)
 {
-    unsigned int uioldsize = self->bucketCount;
-    MapBucket* poldTable = self->buckets;
+    unsigned int uioldsize = self->uiSize;
+    BSTScatterTableEntry* poldTable = self->pTable;
     unsigned int newCount;
     if (uioldsize != 0) {
         newCount = uioldsize + uioldsize;
@@ -4397,31 +4397,31 @@ void BSTScatterTableBase_Rehash_ComputeShader(HashMap* self)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
 
-    MapBucket* newTable = (MapBucket*)MemoryManager_Allocate(
+    BSTScatterTableEntry* newTable = (BSTScatterTableEntry*)MemoryManager_Allocate(
         &MemoryManager_Instance_cbuffer, static_cast<unsigned long long>(newCount) << 4, NULL,
         NULL);
 
-    self->bucketCount = newCount;
-    self->field8 = newCount;
-    self->buckets = newTable;
-    self->growAt = newCount;
+    self->uiSize = newCount;
+    self->uiFree = newCount;
+    self->pTable = newTable;
+    self->uiLastFree = newCount;
 
     if (newTable != NULL && newCount != 0) {
-        MapBucket* slot = newTable;
+        BSTScatterTableEntry* slot = newTable;
         do {
-            slot->next = NULL;
+            slot->pNext = NULL;
             ++slot;
             --newCount;
         } while (newCount != 0);
     }
 
     if (poldTable != NULL) {
-        MapBucket* pentry = poldTable;
+        BSTScatterTableEntry* pentry = poldTable;
         if (uioldsize != 0) {
             while (uioldsize != 0) {
                 --uioldsize;
-                if (pentry->next != NULL) {
-                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_StoragePolicy(self, self->buckets, pentry->entry->hash, pentry);
+                if (pentry->pNext != NULL) {
+                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_StoragePolicy(self, self->pTable, pentry->Value->uiID, pentry);
                 }
                 ++pentry;
             }
@@ -4447,12 +4447,12 @@ void MemoryManager_UpdateInitState(void* heap, void* initState);
 void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 
-struct Entry_BSTScatterTableBase_Rehash_DomainShader
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr
 {
-    unsigned int key;
+    unsigned int Key;
     unsigned int pad04;
-    void* value[1];
-    Entry_BSTScatterTableBase_Rehash_DomainShader* next;
+    void* Value[1];
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_DomainShader
@@ -4463,20 +4463,20 @@ struct Table_BSTScatterTableBase_Rehash_DomainShader
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_DomainShader* entries;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_BSTScatterTableDefaultKVStorage(Table_BSTScatterTableBase_Rehash_DomainShader* table, Entry_BSTScatterTableBase_Rehash_DomainShader* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_DomainShader* source);
+void BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_BSTScatterTableDefaultKVStorage(Table_BSTScatterTableBase_Rehash_DomainShader* table, BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entries, unsigned int hash, BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* source);
 
 void BSTScatterTableBase_Rehash_DomainShader(Table_BSTScatterTableBase_Rehash_DomainShader* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_DomainShader* poldTable = table->entries;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_DomainShader* entries = (Entry_BSTScatterTableBase_Rehash_DomainShader*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_DomainShader), 0, false);
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* entries = (BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -4486,20 +4486,20 @@ void BSTScatterTableBase_Rehash_DomainShader(Table_BSTScatterTableBase_Rehash_Do
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_DomainShader* pentry = poldTable;
+        BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
-                BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_BSTScatterTableDefaultKVStorage(table, table->entries, pentry->key, pentry);
+                BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_BSTScatterTableDefaultKVStorage(table, table->entries, pentry->Key, pentry);
             }
             ++pentry;
         }
@@ -4537,32 +4537,32 @@ inline void GameHeapFree(void* memory)
 }
 
 
-struct HashMap
+struct BSTScatterTableBase
 {
     uint32_t pad00;
-    uint32_t capacity;    // 0x04
-    uint32_t freeCount;   // 0x08
-    uint32_t freeOffset;  // 0x0c
+    uint32_t uiSize;    // 0x04
+    uint32_t uiFree;   // 0x08
+    uint32_t uiLastFree;  // 0x0c
     uint8_t pad10[0x10];
-    MapEntry* entries;    // 0x20
+    MapEntry* pTable;    // 0x20
 
     void BSTScatterTableBase_Rehash_HullShader();
 };
 
-void BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_BSTScatterTableDefaultKVStorage(HashMap* map, MapEntry* entries, uint32_t key, MapEntry* source);
+void BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_BSTScatterTableDefaultKVStorage(BSTScatterTableBase* map, MapEntry* entries, uint32_t key, MapEntry* source);
 
 // Doubles the table (eight slots to start) and re-inserts every used slot.
-void HashMap::BSTScatterTableBase_Rehash_HullShader()
+void BSTScatterTableBase::BSTScatterTableBase_Rehash_HullShader()
 {
-    uint32_t oldCapacity = capacity;
-    MapEntry* poldTable = entries;
+    uint32_t oldCapacity = uiSize;
+    MapEntry* poldTable = pTable;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
     MapEntry* newEntries = (MapEntry*)GameHeapAllocate(sizeof(MapEntry) * newCapacity);
-    capacity = newCapacity;
-    freeCount = newCapacity;
-    entries = newEntries;
-    freeOffset = newCapacity;
+    uiSize = newCapacity;
+    uiFree = newCapacity;
+    pTable = newEntries;
+    uiLastFree = newCapacity;
     if (newEntries)
     {
         for (uint32_t i = newCapacity; i != 0; --i)
@@ -4580,7 +4580,7 @@ void HashMap::BSTScatterTableBase_Rehash_HullShader()
         {
             --uioldsize;
             if (pentry->next)
-                BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_BSTScatterTableDefaultKVStorage(this, entries, pentry->key, pentry);
+                BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_BSTScatterTableDefaultKVStorage(this, pTable, pentry->key, pentry);
             ++pentry;
         }
         GameHeapFree(poldTable);
@@ -4598,34 +4598,34 @@ struct PixelShader {
     unsigned int uiID;
 };
 
-struct MapBucket {
-    PixelShader* entry;
-    MapBucket* next;
+struct BSTScatterTableEntry {
+    PixelShader* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // Private stand-in (Q5 debt): hash table header with the bucket array.
-struct HashMap {
+struct BSTScatterTableBase {
     char pad0000[4];
-    unsigned int bucketCount;   // 0x04
-    unsigned int field8;        // 0x08
-    unsigned int growAt;        // 0x0C
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;        // 0x08
+    unsigned int uiLastFree;        // 0x0C
     char pad0010[0x10];
-    MapBucket* buckets;         // 0x20
+    BSTScatterTableEntry* pTable;         // 0x20
 };
 
 void  MemoryManager_UpdateInitState(void* lock, void* state);
 void* MemoryManager_Allocate(void* lock, unsigned long long size, void* a3, void* a4);
 void  MemoryManager_Deallocate(void* lock, void* data, unsigned int flags);
-void  BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(HashMap* self, MapBucket* table, unsigned int hash,
-                    MapBucket* bucket);
+void  BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(BSTScatterTableBase* self, BSTScatterTableEntry* table, unsigned int hash,
+                    BSTScatterTableEntry* bucket);
 
 // Doubles the bucket table (minimum 8 slots), taking it from the guarded
 // pool, clears the chain links, re-inserts the still-linked buckets of the
 // old table into the new one, then hands the old block back to the pool.
-void BSTScatterTableBase_Rehash_PixelShader(HashMap* self)
+void BSTScatterTableBase_Rehash_PixelShader(BSTScatterTableBase* self)
 {
-    unsigned int uioldsize = self->bucketCount;
-    MapBucket* poldTable = self->buckets;
+    unsigned int uioldsize = self->uiSize;
+    BSTScatterTableEntry* poldTable = self->pTable;
     unsigned int newCount;
     if (uioldsize != 0) {
         newCount = uioldsize + uioldsize;
@@ -4637,31 +4637,31 @@ void BSTScatterTableBase_Rehash_PixelShader(HashMap* self)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
 
-    MapBucket* newTable = (MapBucket*)MemoryManager_Allocate(
+    BSTScatterTableEntry* newTable = (BSTScatterTableEntry*)MemoryManager_Allocate(
         &MemoryManager_Instance_cbuffer, static_cast<unsigned long long>(newCount) << 4, NULL,
         NULL);
 
-    self->bucketCount = newCount;
-    self->field8 = newCount;
-    self->buckets = newTable;
-    self->growAt = newCount;
+    self->uiSize = newCount;
+    self->uiFree = newCount;
+    self->pTable = newTable;
+    self->uiLastFree = newCount;
 
     if (newTable != NULL && newCount != 0) {
-        MapBucket* slot = newTable;
+        BSTScatterTableEntry* slot = newTable;
         do {
-            slot->next = NULL;
+            slot->pNext = NULL;
             ++slot;
             --newCount;
         } while (newCount != 0);
     }
 
     if (poldTable != NULL) {
-        MapBucket* pentry = poldTable;
+        BSTScatterTableEntry* pentry = poldTable;
         if (uioldsize != 0) {
             while (uioldsize != 0) {
                 --uioldsize;
-                if (pentry->next != NULL) {
-                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(self, self->buckets, pentry->entry->uiID, pentry);
+                if (pentry->pNext != NULL) {
+                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(self, self->pTable, pentry->Value->uiID, pentry);
                 }
                 ++pentry;
             }
@@ -4684,34 +4684,34 @@ struct VertexShader {
     unsigned int uiID;
 };
 
-struct MapBucket {
-    VertexShader* entry;
-    MapBucket* next;
+struct BSTScatterTableEntry {
+    VertexShader* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // Private stand-in (Q5 debt): hash table header with the bucket array.
-struct HashMap {
+struct BSTScatterTableBase {
     char pad0000[4];
-    unsigned int bucketCount;   // 0x04
-    unsigned int field8;        // 0x08
-    unsigned int growAt;        // 0x0C
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;        // 0x08
+    unsigned int uiLastFree;        // 0x0C
     char pad0010[0x10];
-    MapBucket* buckets;         // 0x20
+    BSTScatterTableEntry* pTable;         // 0x20
 };
 
 void  MemoryManager_UpdateInitState(void* lock, void* state);
 void* MemoryManager_Allocate(void* lock, unsigned long long size, void* a3, void* a4);
 void  MemoryManager_Deallocate(void* lock, void* data, unsigned int flags);
-void  BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(HashMap* self, MapBucket* table, unsigned int hash,
-                    MapBucket* bucket);
+void  BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(BSTScatterTableBase* self, BSTScatterTableEntry* table, unsigned int hash,
+                    BSTScatterTableEntry* bucket);
 
 // Doubles the bucket table (minimum 8 slots), taking it from the guarded
 // pool, clears the chain links, re-inserts the still-linked buckets of the
 // old table into the new one, then hands the old block back to the pool.
-void BSTScatterTableBase_Rehash_VertexShader(HashMap* self)
+void BSTScatterTableBase_Rehash_VertexShader(BSTScatterTableBase* self)
 {
-    unsigned int uioldsize = self->bucketCount;
-    MapBucket* poldTable = self->buckets;
+    unsigned int uioldsize = self->uiSize;
+    BSTScatterTableEntry* poldTable = self->pTable;
     unsigned int newCount;
     if (uioldsize != 0) {
         newCount = uioldsize + uioldsize;
@@ -4723,31 +4723,31 @@ void BSTScatterTableBase_Rehash_VertexShader(HashMap* self)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
 
-    MapBucket* newTable = (MapBucket*)MemoryManager_Allocate(
+    BSTScatterTableEntry* newTable = (BSTScatterTableEntry*)MemoryManager_Allocate(
         &MemoryManager_Instance_cbuffer, static_cast<unsigned long long>(newCount) << 4, NULL,
         NULL);
 
-    self->bucketCount = newCount;
-    self->field8 = newCount;
-    self->buckets = newTable;
-    self->growAt = newCount;
+    self->uiSize = newCount;
+    self->uiFree = newCount;
+    self->pTable = newTable;
+    self->uiLastFree = newCount;
 
     if (newTable != NULL && newCount != 0) {
-        MapBucket* slot = newTable;
+        BSTScatterTableEntry* slot = newTable;
         do {
-            slot->next = NULL;
+            slot->pNext = NULL;
             ++slot;
             --newCount;
         } while (newCount != 0);
     }
 
     if (poldTable != NULL) {
-        MapBucket* pentry = poldTable;
+        BSTScatterTableEntry* pentry = poldTable;
         if (uioldsize != 0) {
             while (uioldsize != 0) {
                 --uioldsize;
-                if (pentry->next != NULL) {
-                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(self, self->buckets, pentry->entry->uiID, pentry);
+                if (pentry->pNext != NULL) {
+                    BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(self, self->pTable, pentry->Value->uiID, pentry);
                 }
                 ++pentry;
             }
@@ -4864,49 +4864,49 @@ bool BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphi
 
 // @f4 0x1428954f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_BSTScatterTableDefaultKVStorage {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_DomainShader(HashTable* table);
+extern BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* BSTScatterTableKernel_GetNewEntry_DomainShader(BSTScatterTableKernel* table);
 
 // Inserts an entry into a chained scatter table using the supplied hash.
-bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_BSTScatterTableDefaultKVStorage(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_BSTScatterTableDefaultKVStorage(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* apTable, uint32_t auiHashValue, const BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* apEntry)
 {
     bool inserted = false;
     if (apTable) {
-        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
+        BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->pNext = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_DomainShader(table);
-            HashEntry* pcoll = &apTable[size_t(phead->key) & (table->capacity - 1)];
+            BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pentry = BSTScatterTableKernel_GetNewEntry_DomainShader(table);
+            BSTScatterTableEntry_unsigned_int_BSGraphics_DomainShader_ptr* pcoll = &apTable[size_t(phead->Key) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead)
+                    pcoll = pcoll->pNext;
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
+                pcoll->pNext = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->pNext = table->pTerminator;
             }
             inserted = true;
         }
@@ -4917,49 +4917,49 @@ bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_Domain
 
 // @f4 0x142895640  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_BSTScatterTableDefaultKVStorage {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_HullShader(HashTable* table);
+extern BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* BSTScatterTableKernel_GetNewEntry_HullShader(BSTScatterTableKernel* table);
 
 // Inserts an entry into a chained scatter table using the supplied hash.
-bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_BSTScatterTableDefaultKVStorage(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_BSTScatterTableDefaultKVStorage(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* apTable, uint32_t auiHashValue, const BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* apEntry)
 {
     bool inserted = false;
     if (apTable) {
-        HashEntry* phead = &apTable[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
+        BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* phead = &apTable[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->pNext = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_HullShader(table);
-            HashEntry* pcoll = &apTable[size_t(phead->key) & (table->capacity - 1)];
+            BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* pentry = BSTScatterTableKernel_GetNewEntry_HullShader(table);
+            BSTScatterTableEntry_unsigned_int_BSGraphics_HullShader_ptr* pcoll = &apTable[size_t(phead->Key) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead)
+                    pcoll = pcoll->pNext;
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
+                pcoll->pNext = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->pNext = table->pTerminator;
             }
             inserted = true;
         }
@@ -4975,68 +4975,68 @@ struct PixelShader
     uint32_t uiID;
 };
 
-struct Entry
+struct BSTScatterTableEntry
 {
-    PixelShader* key;
-    Entry* next;
+    PixelShader* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct Table
+struct BSTScatterTableKernel
 {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 
-    bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(Entry* entries, uint32_t hash, const Entry* value);
+    bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(BSTScatterTableEntry* entries, uint32_t hash, const BSTScatterTableEntry* value);
 };
 
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* dst, size_t dstSize, const void* src, size_t count);
 
-bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry)
+bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_StoragePolicy(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     if (apTable)
     {
-        uint32_t mask = capacity - 1;
-        Entry* phead = &apTable[auiHashValue & mask];
-        if (!phead->next)
+        uint32_t mask = uiSize - 1;
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & mask];
+        if (!phead->pNext)
         {
             memcpy_s(phead, 0x10, apEntry, 0x10);
-            phead->next = sentinel;
-            --freeCount;
+            phead->pNext = pTerminator;
+            --uiFree;
             return true;
         }
 
-        Entry* freeEntry = 0;
-        if (freeCount)
+        BSTScatterTableEntry* freeEntry = 0;
+        if (uiFree)
         {
             do
             {
-                freeIndex = (freeIndex - 1) & mask;
-                Entry* candidate = &apTable[freeIndex];
-                if (!candidate->next)
+                uiLastFree = (uiLastFree - 1) & mask;
+                BSTScatterTableEntry* candidate = &apTable[uiLastFree];
+                if (!candidate->pNext)
                     freeEntry = candidate;
             } while (!freeEntry);
-            --freeCount;
+            --uiFree;
         }
 
-        Entry* home = &apTable[phead->key->uiID & mask];
+        BSTScatterTableEntry* home = &apTable[phead->Value->uiID & mask];
         if (phead == home)
         {
             memcpy_s(freeEntry, 0x10, apEntry, 0x10);
-            freeEntry->next = phead->next;
-            phead->next = freeEntry;
+            freeEntry->pNext = phead->pNext;
+            phead->pNext = freeEntry;
             goto tail_p2;
         }
 
-        Entry* prev = home;
-        while (prev->next != phead)
-            prev = prev->next;
+        BSTScatterTableEntry* prev = home;
+        while (prev->pNext != phead)
+            prev = prev->pNext;
         memcpy_s(freeEntry, 0x10, phead, 0x10);
-        prev->next = freeEntry;
+        prev->pNext = freeEntry;
         memcpy_s(phead, 0x10, apEntry, 0x10);
-        phead->next = sentinel;
+        phead->pNext = pTerminator;
         tail_p2:
         return true;
     }
@@ -5051,68 +5051,68 @@ struct VertexShader
     uint32_t uiID;
 };
 
-struct Entry
+struct BSTScatterTableEntry
 {
-    VertexShader* key;
-    Entry* next;
+    VertexShader* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct Table
+struct BSTScatterTableKernel
 {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 
-    bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(Entry* entries, uint32_t hash, const Entry* value);
+    bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(BSTScatterTableEntry* entries, uint32_t hash, const BSTScatterTableEntry* value);
 };
 
 extern "C" __declspec(dllimport) int __stdcall memcpy_s(void* dst, size_t dstSize, const void* src, size_t count);
 
-bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(Entry* apTable, uint32_t auiHashValue, const Entry* apEntry)
+bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_StoragePolicy(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     if (apTable)
     {
-        uint32_t mask = capacity - 1;
-        Entry* phead = &apTable[auiHashValue & mask];
-        if (!phead->next)
+        uint32_t mask = uiSize - 1;
+        BSTScatterTableEntry* phead = &apTable[auiHashValue & mask];
+        if (!phead->pNext)
         {
             memcpy_s(phead, 0x10, apEntry, 0x10);
-            phead->next = sentinel;
-            --freeCount;
+            phead->pNext = pTerminator;
+            --uiFree;
             return true;
         }
 
-        Entry* freeEntry = 0;
-        if (freeCount)
+        BSTScatterTableEntry* freeEntry = 0;
+        if (uiFree)
         {
             do
             {
-                freeIndex = (freeIndex - 1) & mask;
-                Entry* candidate = &apTable[freeIndex];
-                if (!candidate->next)
+                uiLastFree = (uiLastFree - 1) & mask;
+                BSTScatterTableEntry* candidate = &apTable[uiLastFree];
+                if (!candidate->pNext)
                     freeEntry = candidate;
             } while (!freeEntry);
-            --freeCount;
+            --uiFree;
         }
 
-        Entry* home = &apTable[phead->key->uiID & mask];
+        BSTScatterTableEntry* home = &apTable[phead->Value->uiID & mask];
         if (phead == home)
         {
             memcpy_s(freeEntry, 0x10, apEntry, 0x10);
-            freeEntry->next = phead->next;
-            phead->next = freeEntry;
+            freeEntry->pNext = phead->pNext;
+            phead->pNext = freeEntry;
             goto tail_p2;
         }
 
-        Entry* prev = home;
-        while (prev->next != phead)
-            prev = prev->next;
+        BSTScatterTableEntry* prev = home;
+        while (prev->pNext != phead)
+            prev = prev->pNext;
         memcpy_s(freeEntry, 0x10, phead, 0x10);
-        prev->next = freeEntry;
+        prev->pNext = freeEntry;
         memcpy_s(phead, 0x10, apEntry, 0x10);
-        phead->next = sentinel;
+        phead->pNext = pTerminator;
         tail_p2:
         return true;
     }
@@ -5122,20 +5122,20 @@ bool Table::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics
 
 // @f4 0x142895ab0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSShader {
-struct Map {
+struct BSTScatterTableBase {
     char pad00[0x20];
-    void* entries;  // 20
+    void* pTable;  // 20
 };
-bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor(Map* map, void* entries, uint32_t hash, const uint32_t* key, void* value, void** result);
-void BSTScatterTableBase_Rehash_ComputeShader(Map* map);
+bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, void* value, void** result);
+void BSTScatterTableBase_Rehash_ComputeShader(BSTScatterTableBase* map);
 
 // Inserts the value under the key, growing the map (BSTScatterTableBase_Rehash_ComputeShader) until BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor succeeds.
-bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSShader(Map* map, const uint32_t* aKey, void* aValue)
+bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_ComputeShader_BSShader(BSTScatterTableBase* map, const uint32_t* aKey, void* aValue)
 {
     uint32_t hash = *aKey;
     void* result;
     bool inserted;
-    while (!(inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &result))) {
+    while (!(inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_ComputeShader_NoOpPreviousValueFunctor(map, map->pTable, hash, aKey, aValue, &result))) {
         BSTScatterTableBase_Rehash_ComputeShader(map);
     }
     return inserted;
@@ -5144,20 +5144,20 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x142895b40  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSShader {
-struct Map {
+struct BSTScatterTableBase {
     char pad00[0x20];
-    void* entries;  // 20
+    void* pTable;  // 20
 };
-bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(Map* map, void* entries, uint32_t hash, const uint32_t* key, void* value, void** result);
-void BSTScatterTableBase_Rehash_DomainShader(Map* map);
+bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, void* value, void** result);
+void BSTScatterTableBase_Rehash_DomainShader(BSTScatterTableBase* map);
 
 // Inserts the value under the key, growing the map (BSTScatterTableBase_Rehash_DomainShader) until BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor succeeds.
-bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSShader(Map* map, const uint32_t* aKey, void* aValue)
+bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_DomainShader_BSShader(BSTScatterTableBase* map, const uint32_t* aKey, void* aValue)
 {
     uint32_t hash = *aKey;
     void* result;
     bool inserted;
-    while (!(inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &result))) {
+    while (!(inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_DomainShader_NoOpPreviousValueFunctor(map, map->pTable, hash, aKey, aValue, &result))) {
         BSTScatterTableBase_Rehash_DomainShader(map);
     }
     return inserted;
@@ -5166,20 +5166,20 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x142895bd0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSShader {
-struct Map {
+struct BSTScatterTableBase {
     char pad00[0x20];
-    void* entries;  // 20
+    void* pTable;  // 20
 };
-bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(Map* map, void* entries, uint32_t hash, const uint32_t* key, void* value, void** result);
-void BSTScatterTableBase_Rehash_HullShader(Map* map);
+bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, void* value, void** result);
+void BSTScatterTableBase_Rehash_HullShader(BSTScatterTableBase* map);
 
 // Inserts the value under the key, growing the map (BSTScatterTableBase_Rehash_HullShader) until BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor succeeds.
-bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSShader(Map* map, const uint32_t* aKey, void* aValue)
+bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_HullShader_BSShader(BSTScatterTableBase* map, const uint32_t* aKey, void* aValue)
 {
     uint32_t hash = *aKey;
     void* result;
     bool inserted;
-    while (!(inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &result))) {
+    while (!(inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_HullShader_NoOpPreviousValueFunctor(map, map->pTable, hash, aKey, aValue, &result))) {
         BSTScatterTableBase_Rehash_HullShader(map);
     }
     return inserted;
@@ -5188,20 +5188,20 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x142895c60  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSShader {
-struct Map {
+struct BSTScatterTableBase {
     char pad00[0x20];
-    void* entries;  // 20
+    void* pTable;  // 20
 };
-bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(Map* map, void* entries, uint32_t hash, const uint32_t* key, void* value, void** result);
-void BSTScatterTableBase_Rehash_PixelShader(Map* map);
+bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, void* value, void** result);
+void BSTScatterTableBase_Rehash_PixelShader(BSTScatterTableBase* map);
 
 // Inserts the value under the key, growing the map (BSTScatterTableBase_Rehash_PixelShader) until BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor succeeds.
-bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSShader(Map* map, const uint32_t* aKey, void* aValue)
+bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_PixelShader_BSShader(BSTScatterTableBase* map, const uint32_t* aKey, void* aValue)
 {
     uint32_t hash = *aKey;
     void* result;
     bool inserted;
-    while (!(inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &result))) {
+    while (!(inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_PixelShader_NoOpPreviousValueFunctor(map, map->pTable, hash, aKey, aValue, &result))) {
         BSTScatterTableBase_Rehash_PixelShader(map);
     }
     return inserted;
@@ -5210,20 +5210,20 @@ bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics
 
 // @f4 0x142895cf0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSShader {
-struct Map {
+struct BSTScatterTableBase {
     char pad00[0x20];
-    void* entries;  // 20
+    void* pTable;  // 20
 };
-bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(Map* map, void* entries, uint32_t hash, const uint32_t* key, void* value, void** result);
-void BSTScatterTableBase_Rehash_VertexShader(Map* map);
+bool BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, void* value, void** result);
+void BSTScatterTableBase_Rehash_VertexShader(BSTScatterTableBase* map);
 
 // Inserts the value under the key, growing the map (BSTScatterTableBase_Rehash_VertexShader) until BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor succeeds.
-bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSShader(Map* map, const uint32_t* aKey, void* aValue)
+bool BSTScatterTableBase_SetAtImpl_BSShaderTechniqueIDMap_Traits_uint_BSGraphics_VertexShader_BSShader(BSTScatterTableBase* map, const uint32_t* aKey, void* aValue)
 {
     uint32_t hash = *aKey;
     void* result;
     bool inserted;
-    while (!(inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &result))) {
+    while (!(inserted = BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_Traits_BSGraphics_VertexShader_NoOpPreviousValueFunctor(map, map->pTable, hash, aKey, aValue, &result))) {
         BSTScatterTableBase_Rehash_VertexShader(map);
     }
     return inserted;

@@ -37,7 +37,7 @@ namespace ns_DualValueModifierEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -49,11 +49,11 @@ bool DualValueModifierEffect_lambda_4b841932_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -112,7 +112,7 @@ DualValueModifierEffect* DualValueModifierEffect_ctor(DualValueModifierEffect* s
 // @f4 0x140c5cac0  game/magic/DualValueModifierEffect.cpp:51
 namespace ns_DualValueModifierEffect_AdjustForPerks {
 struct DualValueModifierEffect;
-struct Localm18;
+struct BGSObjectInstance;
 struct Localm28;
 class TBO_InstanceData;
 class Type4_8;
@@ -125,21 +125,21 @@ struct Memberb0_Object
 struct DualValueModifierEffect
 {
 	char pad00[0x48];
-	unsigned __int64 u48;
+	unsigned __int64 pSpell;
 	char pad50[0x60];
 	Memberb0_Object kb0;
 };
 
-struct Localm18
+struct BGSObjectInstance
 {
 	char pad00[0x8];
-	Type4_8* p8;
+	Type4_8* spInstanceData;
 };
 
 struct Localm28
 {
 	char pad00[0x8];
-	TBO_InstanceData* p8;
+	TBO_InstanceData* spInstanceData;
 };
 
 class TBO_InstanceData
@@ -147,7 +147,7 @@ class TBO_InstanceData
 
 public:
 	virtual ~TBO_InstanceData();
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 class Type4_8
@@ -155,7 +155,7 @@ class Type4_8
 
 public:
 	virtual ~Type4_8();
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
@@ -166,7 +166,7 @@ void BGSEntryPoint_HandleEntryPoint(unsigned int, unsigned __int64, void*, void*
 void DualValueModifierEffect_AdjustForPerks(DualValueModifierEffect* apThis, unsigned __int64 apCaster, unsigned __int64 apTarget)
 {
 	Localm28 targetInstance;
-	Localm18 spellInstance;
+	BGSObjectInstance spellInstance;
 	unsigned __int64 v0;
 	if (apTarget)
 	{
@@ -180,21 +180,21 @@ void DualValueModifierEffect_AdjustForPerks(DualValueModifierEffect* apThis, uns
 	ActiveEffect_AdjustForPerks(apThis, apCaster, apTarget);
 	if (apCaster)
 	{
-	BGSObjectInstance_ctor_TESForm(&spellInstance, apThis->u48, 0);
+	BGSObjectInstance_ctor_TESForm(&spellInstance, apThis->pSpell, 0);
 	BGSObjectInstance_ctor_TESForm(&targetInstance, v0, 0);
 	BGSEntryPoint_HandleEntryPoint(0x1f, apCaster, &spellInstance, &targetInstance, &apThis->kb0);
-	TBO_InstanceData* v1 = targetInstance.p8;
+	TBO_InstanceData* v1 = targetInstance.spInstanceData;
 	if (v1)
 	{
-	if (!_InterlockedDecrement(&v1->u8))
+	if (!_InterlockedDecrement(&v1->uiRefCount))
 	{
 	delete v1;
 	}
 	}
-	Type4_8* v2 = spellInstance.p8;
+	Type4_8* v2 = spellInstance.spInstanceData;
 	if (v2)
 	{
-	if (!_InterlockedDecrement(&v2->u8))
+	if (!_InterlockedDecrement(&v2->uiRefCount))
 	{
 	delete v2;
 	}
@@ -221,17 +221,17 @@ public:
     template <class T>
     void Write(T value)
     {
-        uint32_t end = position + sizeof(T);
-        if (end > capacity)
+        uint32_t end = iBufferPosition + sizeof(T);
+        if (end > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(end);
-        *reinterpret_cast<T*>(data + position) = value;
-        position = end;
+        *reinterpret_cast<T*>(Buffer + iBufferPosition) = value;
+        iBufferPosition = end;
     }
 
     unsigned char unknown000[0x8];
-    char* data;          // 008
-    uint32_t capacity;   // 010
-    uint32_t position;   // 014
+    char* Buffer;          // 008
+    uint32_t iBufferSize;   // 010
+    uint32_t iBufferPosition;   // 014
 };
 
 // src: RTTI (ActiveEffect)
@@ -291,10 +291,10 @@ void DualValueModifierEffect_LoadGame(DualValueModifierEffect* apThis, unsigned 
 // @f4 0x140c5cd40  game/magic/DualValueModifierEffect.cpp:99
 struct Obj {
     char m_pad_0x0[0xa8];
-    void* m_value;
+    void* pSecondaryActorValue;
 };
 
-void* DualValueModifierEffect_GetAdditionalActorValue(Obj* self) { return self->m_value; }
+void* DualValueModifierEffect_GetAdditionalActorValue(Obj* self) { return self->pSecondaryActorValue; }
 
 // @f4 0x140c5cd50  game/magic/DualValueModifierEffect.cpp:105
 namespace ns_DualValueModifierEffect_GetSecondaryMagnitude {
@@ -303,7 +303,7 @@ class EffectSetting
 {
 public:
     uint8_t pad70[0x70];
-    uint32_t flags;
+    uint32_t data_iFlags;
 };
 
 class ActiveEffect
@@ -359,7 +359,7 @@ public:
 float DualValueModifierEffect::GetSecondaryMagnitude() const
 {
     const EffectSetting* setting = QEffectSetting();
-    uint32_t flags = setting->flags;
+    uint32_t flags = setting->data_iFlags;
     uint32_t shifted = flags >> 10;
     uint8_t bit = static_cast<uint8_t>(shifted);
     if (bit & 1)
@@ -376,33 +376,33 @@ struct DualValueModifierEffect {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t HitEffectController_pEffect;  // 18
     uint64_t unk20;  // 20
     uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t PersistentSound;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
+    uint64_t spSourceNode;  // 40
+    uint64_t pSpell;  // 48
+    uint64_t pEffect;  // 50
+    uint64_t pTarget;  // 58
+    uint64_t pSource;  // 60
+    uint64_t pHitEffects;  // 68
+    uint64_t pDisplacementSpell;  // 70
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
     uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
+    uint64_t pWhichActorValue;  // 98
     uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    float    value;  // B0
+    uint64_t pSecondaryActorValue;  // A8
+    float    fSecondaryAVWeight;  // B0
 
     float DualValueModifierEffect_GetSecondaryAVWeight();
 };
 
 float DualValueModifierEffect::DualValueModifierEffect_GetSecondaryAVWeight()
 {
-    return value;
+    return fSecondaryAVWeight;
 }
 }   // namespace ns_DualValueModifierEffect_GetSecondaryAVWeight
 
@@ -541,7 +541,7 @@ namespace ns_DualValueModifierEffect_lambda_ffbf0ad4_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -553,11 +553,11 @@ bool DualValueModifierEffect_lambda_ffbf0ad4_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -588,7 +588,7 @@ namespace ns_DualValueModifierEffect_lambda_84b7e148_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -600,11 +600,11 @@ bool DualValueModifierEffect_lambda_84b7e148_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

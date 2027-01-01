@@ -135,8 +135,8 @@ struct Object8;
 
 struct Object2
 {
-    void* m0;
-    unsigned int m8;
+    void* pObjectInterface;
+    unsigned int Type;
 };
 
 class BSGFxShaderFXTarget;
@@ -224,12 +224,12 @@ struct Object8
     unsigned char m738;
 };
 
-struct StackObj50
+struct NiRect_float
 {
-    float m0;
-    float m4;
-    float m8;
-    float mc;
+    float m_left;
+    float m_right;
+    float m_top;
+    float m_bottom;
 };
 
 struct StackObj60
@@ -284,8 +284,8 @@ void* BSScaleformManager_LoadMovie(void*, void*, void*, const char*, const char*
 
 void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
 {
-    StackObj50 PipboyRenderArea;
-    StackObj50 PipboyRenderAreaPowerArmor;
+    NiRect_float PipboyRenderArea;
+    NiRect_float PipboyRenderAreaPowerArmor;
     void* tmp5;
     GameMenuBase_ctor(apThis);
     apThis->m0 = PipboyMenu_vftable_SWFToCodeFunctionHandler;
@@ -338,14 +338,14 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     BSTEventSource_MenuOpenCloseEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m18, &apThis->me0);
     BSTEventSource_IdleInputEvent_RegisterSink(&BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher->m20, &apThis->me8);
     BSTSingletonSDMBase_pinstanceS_MenuCursor->m4c = fGamepadCursorSpeedPipboy_G_uValue_str;
-    PipboyRenderArea.m0 = 0.0375f;
-    PipboyRenderArea.m4 = 0.9625f;
-    PipboyRenderArea.m8 = 0.0f;
-    PipboyRenderArea.mc = 1.0f;
-    PipboyRenderAreaPowerArmor.m0 = 0.0f;
-    PipboyRenderAreaPowerArmor.m4 = 1.0f;
-    PipboyRenderAreaPowerArmor.m8 = 0.15f;
-    PipboyRenderAreaPowerArmor.mc = 0.85f;
+    PipboyRenderArea.m_left = 0.0375f;
+    PipboyRenderArea.m_right = 0.9625f;
+    PipboyRenderArea.m_top = 0.0f;
+    PipboyRenderArea.m_bottom = 1.0f;
+    PipboyRenderAreaPowerArmor.m_left = 0.0f;
+    PipboyRenderAreaPowerArmor.m_right = 1.0f;
+    PipboyRenderAreaPowerArmor.m_top = 0.15f;
+    PipboyRenderAreaPowerArmor.m_bottom = 0.85f;
     PipboyManager_AddMenuToPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, apThis, &PipboyRenderArea, &PipboyRenderAreaPowerArmor);
     PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &apThis->m240, PipboyDataManager::PLAYER_INFO);
     apThis->PerformFastTravelCheck = !TESObjectREFR_GetInterior(pPlayer_2) && PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6;
@@ -363,7 +363,7 @@ struct PipboyMenu;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct Scaleform_GFx_Value;
 
 struct PipboyMenu
 {
@@ -416,12 +416,12 @@ struct Object4
     unsigned char m40; // +0x40
 };
 
-struct Object5
+struct Scaleform_GFx_Value
 {
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
+    void* pObjectInterface; // +0x0
+    unsigned int Type; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* mValue; // +0x10
 };
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
@@ -448,7 +448,7 @@ void* PipboyStatsMenu_StopPerkSound(void*);
 void* PlayerCamera_SetAllowAutoVanityMode(void*, unsigned char);
 void* Inventory3DManager_ClearModel(void*);
 void* ControlMap_PopInputContext(void*, int);
-void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, Object5*, void*);
+void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, Scaleform_GFx_Value*, void*);
 void* MenuCursor_UnregisterCursor(void*);
 void* MenuCursor_RestoreDefaultGamepadCursorSpeed(void*);
 
@@ -496,13 +496,13 @@ void PipboyMenu_dtor(PipboyMenu* apThis)
     apThis->m148 = BSTEventSink_PipboyValueChangedEvent_vftable;
     apThis->m130 = BSTEventSink_PipboyValueChangedEvent_vftable;
     apThis->m110 = BSTEventSink_PipboyValueChangedEvent_vftable;
-    Object5* sub = (Object5*)&apThis->mf0;
-    if ((((uint8_t)(sub->m8 >> 6) & 1)) != 0)
+    Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->mf0;
+    if ((((uint8_t)(sub->Type >> 6) & 1)) != 0)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->m0, sub, sub->m10);
-        sub->m0 = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->pObjectInterface, sub, sub->mValue);
+        sub->pObjectInterface = 0;
     }
-    sub->m8 = 0;
+    sub->Type = 0;
     apThis->me8 = BSTEventSink_IdleInputEvent_vftable;
     apThis->me0 = BSTEventSink_MenuOpenCloseEvent_vftable;
     GameMenuBase_dtor(apThis);
@@ -704,12 +704,12 @@ struct Type;
 
 struct Local18
 {
-	void* p0;
+	void* aMarkerID;
 };
 
 struct Member738_Type
 {
-	char data[0x8];
+	char pBuffer[0x8];
 };
 
 struct Type
@@ -724,7 +724,7 @@ void BSTArray_ForEach_lambda_08aa2a5f(void*, void*);
 void PipboyMenu::RefreshMapMarkers(unsigned int auiArg1)
 {
 	Local18 kLocal18;
-	kLocal18.p0 = &auiArg1;
+	kLocal18.aMarkerID = &auiArg1;
 	BSTArray_ForEach_lambda_08aa2a5f(&pPlayer_2->k738, &kLocal18);
 }
 
@@ -934,7 +934,7 @@ public:
     {
         void* pObject;
         int IValue;
-    } Data;
+    } mValue;
     uintptr_t DataAux;
 
     Value() throw() : pObjectInterface(0), Type(VT_Undefined) {}
@@ -942,15 +942,15 @@ public:
     void SetInt(int value) throw()
     {
         if (IsManagedValue())
-            pObjectInterface->ObjectRelease(this, Data.pObject);
+            pObjectInterface->ObjectRelease(this, mValue.pObject);
         Type = VT_Int;
-        Data.IValue = value;
+        mValue.IValue = value;
     }
 
     ~Value() throw()
     {
         if (IsManagedValue())
-            pObjectInterface->ObjectRelease(this, Data.pObject);
+            pObjectInterface->ObjectRelease(this, mValue.pObject);
     }
 
     bool IsManagedValue() const throw()
@@ -965,7 +965,7 @@ public:
 
     bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount) const throw()
     {
-        return pObjectInterface->Invoke(Data.pObject, result, name, args, argCount,
+        return pObjectInterface->Invoke(mValue.pObject, result, name, args, argCount,
                                         IsDisplayObject());
     }
 };
@@ -1587,7 +1587,7 @@ public:
 // src: PC_PDB_2019 (class name)
 class PipboyStatsMenu : public PipboySubMenu {
 public:
-    uint64_t unk18;
+    uint64_t hPerkSound;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1635,7 +1635,7 @@ public:
     void ToggleRadioMode();
 
     // Set while the radio page shows the alternate mode.  src: reasoned name
-    bool radioModeActive;
+    bool bRadioModeOn;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1743,7 +1743,7 @@ public:
     uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkB8;
     uint64_t unkC0;
-    uint64_t unkC8;
+    uint64_t CachedQuadsLock;
     uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkD8;
     uint64_t unkE0;
@@ -1760,7 +1760,7 @@ public:
     PipboyWorkshopMenu workshopMenu;
     PipboyLogMenu logMenu;
     PipboyMapMenu mapMenu;
-    PipboyRadioMenu radioMenu;
+    PipboyRadioMenu RadioMenuObj;
 };
 
 // src: PC_PDB_2019 0x140b95b10
@@ -1788,10 +1788,10 @@ void PipboyMenu::OnLeavePage(uint32_t aPage)
         PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &mapMenu, PipboyDataManager::MAP);
         break;
     case 4:
-        if (radioMenu.radioModeActive) {
-            radioMenu.ToggleRadioMode();
+        if (RadioMenuObj.bRadioModeOn) {
+            RadioMenuObj.ToggleRadioMode();
         }
-        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &radioMenu, PipboyDataManager::RADIO);
+        PipboyDataManager_UnregisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &RadioMenuObj, PipboyDataManager::RADIO);
         break;
     }
 }
@@ -1967,7 +1967,7 @@ public:
     uint64_t unk0c8;  // +0x0c8
     uint64_t unk0d0;  // +0x0d0
     uint64_t unk0d8;  // +0x0d8
-    uint64_t unk0e0;  // +0x0e0
+    uint64_t _3DModelManager_PreviousInput;  // +0x0e0
     uint64_t _3DModelManager_spLoadTask_m_pObject;  // +0x0e8
     uint64_t _3DModelManager_pTempRef;  // +0x0f0
     uint64_t _3DModelManager_spOriginalExtra_pPtr;  // +0x0f8
@@ -2107,8 +2107,8 @@ extern SlotManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 struct Slot
 {
 	void* m_first;   // 00
-	void* m_second;  // 08
-	void* m_third;   // 10
+	void* rDataObj;  // 08
+	void* rMenuObj;   // 10
 };
 
 void PipboyDataManager_UnregisterSink(SlotManager* a_manager, Slot* a_slot, int a_index);
@@ -2116,11 +2116,11 @@ void PipboyDataManager_UnregisterSink(SlotManager* a_manager, Slot* a_slot, int 
 // An object with ten slots: indices 0 to 6 at +0x110 to +0x1c0, index 8 at +0x220 and 9 at +0x240.
 struct PipboyMenu
 {
-	uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;  // 000-03F
-	uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;  // 040-07F
-	uint64_t unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;  // 080-0BF
-	uint64_t unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;  // 0C0-0FF
-	uint64_t unk100, unk108;                                                  // 100-10F
+	uint64_t unk000, unk008, unk010, unk018, MenuObj_pObjectInterface, unk028, MenuObj_mValue, MenuObj_DataAux;  // 000-03F
+	uint64_t pUIMovie, CustomRendererName, MenuName, unk058, unk060, unk068, ShaderFXObjectsA_pBuffer, unk078;  // 040-07F
+	uint64_t unk080, pFilterHolder, pButtonHintBar_mc, CachedColorFXInfosA_pBuffer, unk0A0, unk0A8, CachedBackgroundFXInfosA_pBuffer, unk0B8;  // 080-0BF
+	uint64_t unk0C0, CachedQuadsLock, MenuHUDMode_AlignedBuffer, unk0D8, unk0E0, unk0E8, DataObj_pObjectInterface, unk0F8;  // 0C0-0FF
+	uint64_t DataObj_mValue, DataObj_DataAux;                                                  // 100-10F
 	Slot     StatsMenuObj;   // 110
 	uint64_t StatsMenuObj_hPerkSound;    // 128
 	Slot     SpecialMenuObj;   // 130
@@ -2130,7 +2130,7 @@ struct PipboyMenu
 	Slot     WorkshopMenuObj;   // 190
 	Slot     LogMenuObj;   // 1A8
 	Slot     MapMenuObj;   // 1C0
-	uint64_t unk1D8, unk1E0, unk1E8, unk1F0, unk1F8, unk200, unk208, unk210, unk218;  // 1D8-21F
+	uint64_t MapMenuObj_WorldMapTexture_spGamebryoTexture, unk1E0, MapMenuObj_WorldMapTexture_TexturePath, MapMenuObj_MapPageObj_pObjectInterface, unk1F8, MapMenuObj_MapPageObj_mValue, MapMenuObj_MapPageObj_DataAux, unk210, unk218;  // 1D8-21F
 	Slot     RadioMenuObj;   // 220
 	uint64_t unk238;    // 238
 	Slot     PlayerInfoMenuObj;   // 240
@@ -2189,10 +2189,10 @@ void PipboyMenu_SetShowingModalMessage(char* self, uint8_t abShow)
 
 // @f4 0x140b960f0  game/interface/menus/PipboyMenu.cpp:153
 namespace ns_ProcessTutorialEvent {
-struct PageEventEntry {
-    unsigned short key;
-    const char* eventName;
-    PageEventEntry* next;
+struct BSTScatterTableEntry_unsigned_short_char_ptr {
+    unsigned short Key;
+    const char* Value;
+    BSTScatterTableEntry_unsigned_short_char_ptr* pNext;
 };
 
 extern void BSCRC32_GenerateCRC_2(unsigned* hash, unsigned key, unsigned seed);
@@ -2204,11 +2204,11 @@ struct PageEventMap {
     unsigned capacity;
     unsigned freeCount;
     unsigned lastFree;
-    PageEventEntry* end;
+    BSTScatterTableEntry_unsigned_short_char_ptr* end;
     void* allocator;
-    PageEventEntry* entries;
+    BSTScatterTableEntry_unsigned_short_char_ptr* entries;
 
-    bool BSTScatterTableKernel_SetAt_ushort_char_NoOpPreviousValueFunctor(PageEventEntry*, unsigned, const unsigned short&, const char* const&, const OverwriteExisting&);
+    bool BSTScatterTableKernel_SetAt_ushort_char_NoOpPreviousValueFunctor(BSTScatterTableEntry_unsigned_short_char_ptr*, unsigned, const unsigned short&, const char* const&, const OverwriteExisting&);
     void BSTScatterTableBase_Rehash_ushort_char();
 
     unsigned size() const { return capacity - freeCount; }
@@ -2227,32 +2227,32 @@ struct PageEventMap {
     {
         unsigned hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        PageEventEntry* match = 0;
+        BSTScatterTableEntry_unsigned_short_char_ptr* match = 0;
         if (entries) {
-            PageEventEntry* entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next) {
+            BSTScatterTableEntry_unsigned_short_char_ptr* entry = &entries[hash & (capacity - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) {
+                    if (entry->Key == key) {
                         match = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != end);
             }
         }
         const bool found = match != 0;
         if (found)
-            result = match->eventName;
+            result = match->Value;
         return found;
     }
 };
 
 struct EventString {
-    const char* data;
+    const char* pData;
 };
-struct PageEvent {
-    EventString name;
-    void* sender;
+struct TutorialEvent {
+    EventString EventName;
+    void* pAssocMsg;
 };
 struct PageEventSource {};
 struct MenuManager {
@@ -2266,7 +2266,7 @@ extern MenuManager* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuf
 extern EventString* BSFixedString_ctor_char(EventString*, const char*);
 extern void BSFixedString_ctor_2(EventString*, const EventString*);
 extern void BSFixedString_dtor(EventString*);
-extern void BSTEventSource_TutorialEvent_Notify(PageEventSource*, const PageEvent*);
+extern void BSTEventSource_TutorialEvent_Notify(PageEventSource*, const TutorialEvent*);
 
 void ProcessTutorialEvent(unsigned auiPageLeft)
 {
@@ -2287,7 +2287,7 @@ void ProcessTutorialEvent(unsigned auiPageLeft)
     const char* eventName = 0;
     {
         EventString name;
-        PageEvent event;
+        TutorialEvent event;
         EventString* acquired;
         if (auiPageLeft < 5) {
             if (!PipboyTutorialEventMap_at_8.find(
@@ -2304,10 +2304,10 @@ void ProcessTutorialEvent(unsigned auiPageLeft)
                 return;
             acquired = BSFixedString_ctor_char(&name, eventName);
         }
-        BSFixedString_ctor_2(&event.name, acquired);
-        event.sender = 0;
+        BSFixedString_ctor_2(&event.EventName, acquired);
+        event.pAssocMsg = 0;
         BSTEventSource_TutorialEvent_Notify(&BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->pageEvents, &event);
-        BSFixedString_dtor(&event.name);
+        BSFixedString_dtor(&event.EventName);
         BSFixedString_dtor(&name);
     }
 }
@@ -2345,7 +2345,7 @@ struct NiRefObject;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    Object2* aMarkerID; // +0x0
 };
 
 struct Object2
@@ -2383,7 +2383,7 @@ int PipboyMenu_lambda_08aa2a5f_operator_call(Object* apArg1, void* aMapMarker)
         void* pdata = TESObjectREFR_GetMapMarkerData(spref);
         if (pdata != 0)
         {
-            TravelMarkerStateChange_NotifyOfChange(aMapMarker, pdata, apArg1->m0->m0, 0);
+            TravelMarkerStateChange_NotifyOfChange(aMapMarker, pdata, apArg1->aMarkerID->m0, 0);
         }
         NiRefObject* sub = (NiRefObject*)&value2->m20;
         long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);

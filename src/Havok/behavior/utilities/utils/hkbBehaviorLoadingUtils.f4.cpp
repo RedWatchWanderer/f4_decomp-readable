@@ -824,7 +824,7 @@ public:
 class hkbCharacterStringData : public hkReferencedObject {
 public:
   char m_pad[0x60 - sizeof(hkReferencedObject)];
-  hkArray<hkStringPtr> m_retargetingSkeletonMapperNames;
+  hkArray<hkStringPtr> m_retargetingSkeletonMapperFilenames;
 };
 
 class hkbCharacterData : public hkReferencedObject {
@@ -856,12 +856,12 @@ void hkbBehaviorLoadingUtils::loadRetargetingSkeletonMappers(hkbCharacterSetup *
     if (skeleton && setup->m_data) {
       hkbCharacterStringData *stringData = setup->m_data->m_stringData;
       if (stringData) {
-        const int numNames = stringData->m_retargetingSkeletonMapperNames.getSize();
+        const int numNames = stringData->m_retargetingSkeletonMapperFilenames.getSize();
         for (int i = 0; i < numNames; i++) {
           hkRootLevelContainer *container = static_cast<hkRootLevelContainer *>(assetLoader.loadAsset(
-              characterPath, stringData->m_retargetingSkeletonMapperNames[i].cString(), hkRootLevelContainerClass));
+              characterPath, stringData->m_retargetingSkeletonMapperFilenames[i].cString(), hkRootLevelContainerClass));
           if (container) {
-            loadedFiles.pushBack(stringData->m_retargetingSkeletonMapperNames[i]);
+            loadedFiles.pushBack(stringData->m_retargetingSkeletonMapperFilenames[i]);
             const hkaSkeletonMapper *mapper = static_cast<const hkaSkeletonMapper *>(
                 container->findObjectByType(hkClass_getName(&hkaSkeletonMapperClass), 0));
             while (mapper) {

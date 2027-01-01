@@ -194,7 +194,7 @@ public:
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&iRefCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             delete this;
     }
 
@@ -221,7 +221,7 @@ public:
     uint64_t unka8;
     uint64_t unkb0;
     uint32_t unkb8;
-    volatile long iRefCount;  // +0xbc
+    volatile long uiRefCount;  // +0xbc
 };
 
 namespace BSProceduralGeometry {
@@ -249,7 +249,7 @@ public:
 namespace Lightning {
 class Instance : public Geometry {
 public:
-    BSTArray<void*> Segments;  // +0x50
+    BSTArray<void*> Branches;  // +0x50
     uint64_t unk68;
 };
 

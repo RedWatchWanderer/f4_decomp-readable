@@ -231,17 +231,17 @@ namespace SplineUtils
     {
         BSContainer::ForEachResult operator()(RefrHandle ahRefr, unsigned int auiLinkType)
         {
-            if (ahRefr.iBits != hConnector.iBits)
+            if (ahRefr.iBits != hRef.iBits)
             {
-                hOtherEnd = ahRefr;
-                uiLinkType = auiLinkType;
+                hFoundRef = ahRefr;
+                FoundLinkType = auiLinkType;
             }
-            return hOtherEnd.iBits == BSUntypedPointerHandle_21_5_hNull.iBits ? BSContainer::Continue : BSContainer::Stop;
+            return hFoundRef.iBits == BSUntypedPointerHandle_21_5_hNull.iBits ? BSContainer::Continue : BSContainer::Stop;
         }
 
-        RefrHandle hConnector;
-        RefrHandle hOtherEnd;
-        unsigned int uiLinkType;
+        RefrHandle hRef;
+        RefrHandle hFoundRef;
+        unsigned int FoundLinkType;
     };
 
     template <class Func>
@@ -382,13 +382,13 @@ void SplineUtils::ForEachAttachedSpline<Func>(TESObjectREFR& arConnector, const 
             continue;
 
         FindOtherEndpointFunc wireEndFunc;
-        wireEndFunc.hConnector = arConnector.GetHandle();
-        wireEndFunc.hOtherEnd.iBits = BSUntypedPointerHandle_21_5_hNull.iBits;
-        wireEndFunc.uiLinkType = 0;
+        wireEndFunc.hRef = arConnector.GetHandle();
+        wireEndFunc.hFoundRef.iBits = BSUntypedPointerHandle_21_5_hNull.iBits;
+        wireEndFunc.FoundLinkType = 0;
         spwire->spExtraList.pPtr->ForEachPowerLink(wireEndFunc);
 
         RefrPtr spotherEnd;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(wireEndFunc.hOtherEnd, spotherEnd);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(wireEndFunc.hFoundRef, spotherEnd);
         if (spotherEnd)
         {
             AddUnique(Workshop_MovingStackedWiresA, spwire->GetHandle());

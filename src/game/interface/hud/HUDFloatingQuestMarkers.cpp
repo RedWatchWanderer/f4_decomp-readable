@@ -42,7 +42,7 @@ namespace ns_HUDFloatingQuestMarkers_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -54,11 +54,11 @@ bool HUDFloatingQuestMarkers_lambda_4b841932_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -320,13 +320,13 @@ public:
     void SetColor();
 
     uint8_t pad000[0xf8];  // src: reasoned (the markers start at +0xf8)
-    FXTargetArray markers;
+    FXTargetArray FloatingQuestMarkersA;
 };
 
 // Gives every marker the HUD color.
 void HUDFloatingQuestMarkers::SetColor()
 {
-    for (BSGFxShaderFXTarget* marker : markers) {
+    for (BSGFxShaderFXTarget* marker : FloatingQuestMarkersA) {
         marker->SetToHUDColor(marker->useAltColor);
     }
 }
@@ -383,13 +383,13 @@ void BSGFxDisplayObjectScopedUpdate_SetAlpha(DisplayObjectView* view, float alph
 // src: reasoned name. A display object with a fade counter at +0xd4.
 struct FadedDisplay {
     char unk000[0xd4];
-    uint32_t fadeTicks;  // D4
+    uint32_t CompassMarkerData_eMarkerIconType;  // D4
 };
 
 // src: reasoned name. Resets the fade and makes the display fully transparent through a temporary view.
 void HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerDataInvalid(FadedDisplay* display)
 {
-    display->fadeTicks = 0;
+    display->CompassMarkerData_eMarkerIconType = 0;
     DisplayObjectView view;
     BSGFxDisplayObjectScopedUpdate_ctor(&view, display);
     BSGFxDisplayObjectScopedUpdate_SetAlpha(&view, 0.0f);
@@ -794,23 +794,23 @@ void HUDFloatingQuestMarkers_QuestMarkerPtrArrayScrap::BSScrapArray_HUDFloatingQ
 
 // @f4 0x140a37cf0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_dtor_HUDFloatingQuestMarkers {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_HUDMarkerData_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_HUDMarkerData_BSScrapArrayAllocator_dtor_HUDFloatingQuestMarkers();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_HUDMarkerData_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_HUDMarkerData_BSScrapArrayAllocator_dtor_HUDFloatingQuestMarkers()
+void BSTArray_HUDMarkerData_ptr_BSScrapArrayAllocator::BSTArray_HUDMarkerData_BSScrapArrayAllocator_dtor_HUDFloatingQuestMarkers()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -820,23 +820,23 @@ void AllocatorArray::BSTArray_HUDMarkerData_BSScrapArrayAllocator_dtor_HUDFloati
 
 // @f4 0x140a37d20  bscore/BSTArray.inl:155
 namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_dtor()
+void BSTArray::BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -951,7 +951,7 @@ struct QuestMarker {
     uint64_t unkD0;  // D0
     uint64_t unkD8;  // D8
     uint64_t unkE0;  // E0
-    BSFixedStringCS part;  // E8
+    BSFixedStringCS MajorFrameLabel;  // E8
 
     void BSGFxShaderFXTarget_dtor();
     void HUDFloatingQuestMarkers_QuestMarker_dtor();
@@ -959,7 +959,7 @@ struct QuestMarker {
 
 void QuestMarker::HUDFloatingQuestMarkers_QuestMarker_dtor()
 {
-    part.BSFixedStringCS_dtor();
+    MajorFrameLabel.BSFixedStringCS_dtor();
     BSGFxShaderFXTarget_dtor();
 }
 }   // namespace ns_HUDFloatingQuestMarkers_QuestMarker_dtor
@@ -973,8 +973,8 @@ public:
 };
 
 // src: reasoned name (a unique-pointer holder: one owned object).
-struct OwnedObjectHolder {
-    QuestMarker* object;
+struct std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker {
+    QuestMarker* _Myptr;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -984,10 +984,10 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
-OwnedObjectHolder* std_unique_ptr_scalar_deleting_dtor_HUDFloatingQuestMarkers(OwnedObjectHolder* holder, uint32_t flags)
+std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker* std_unique_ptr_scalar_deleting_dtor_HUDFloatingQuestMarkers(std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker* holder, uint32_t flags)
 {
-    if (holder->object) {
-        delete holder->object;
+    if (holder->_Myptr) {
+        delete holder->_Myptr;
     }
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1009,7 +1009,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: RTTI (HUDFloatingQuestMarkers), seen only as the member destroyed at +0xf8.
 struct HUDFloatingQuestMarkers {
     char unk000[0xf8];
-    char member[8];  // f8
+    char FloatingQuestMarkersA_pBuffer[8];  // f8
 };
 
 void BSTArray_dtor_HUDFloatingQuestMarkers(void* member);  // the member's destructor
@@ -1019,7 +1019,7 @@ void HUDComponentBase_dtor(void* object);  // the base part (destructor of the b
 // +0xf8 and the base part (destructor of the base class), then returns the memory to the engine heap when bit 0 of flags is set.
 void* HUDFloatingQuestMarkers_scalar_deleting_dtor(HUDFloatingQuestMarkers* object, unsigned int flags)
 {
-    BSTArray_dtor_HUDFloatingQuestMarkers(object->member);
+    BSTArray_dtor_HUDFloatingQuestMarkers(object->FloatingQuestMarkersA_pBuffer);
     HUDComponentBase_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1041,7 +1041,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: RTTI (HUDFloatingQuestMarkers::QuestMarker), seen only as the member destroyed at +0xe8.
 struct QuestMarker {
     char unk000[0xe8];
-    char member[8];  // e8
+    char MajorFrameLabel[8];  // e8
 };
 
 void BSFixedStringCS_dtor(void* member);  // the member's destructor
@@ -1051,7 +1051,7 @@ void BSGFxShaderFXTarget_dtor(void* object);  // the base part (destructor of th
 // +0xe8 and the base part (destructor of the base class), then returns the memory to the engine heap when bit 0 of flags is set.
 void* HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor(QuestMarker* object, unsigned int flags)
 {
-    BSFixedStringCS_dtor(object->member);
+    BSFixedStringCS_dtor(object->MajorFrameLabel);
     BSGFxShaderFXTarget_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1258,14 +1258,14 @@ public:
 
 // src: reasoned name. An array of owning pointers whose block is at +0.
 struct OwnedSlotArray {
-    OwnedSlotObject** data;  // 00
+    OwnedSlotObject** pBuffer;  // 00
 };
 
 // src: reasoned name (one instance of a BSTArray template: destroys count items from the index on, here owning
 // pointers, so each one deletes its object).
 void BSTArray_DestructItems_HUDFloatingQuestMarkers(OwnedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    OwnedSlotObject** slot = array->data + aiStartIndex;
+    OwnedSlotObject** slot = array->pBuffer + aiStartIndex;
     if (aiCount) {
         uint64_t i = aiCount;
         do {

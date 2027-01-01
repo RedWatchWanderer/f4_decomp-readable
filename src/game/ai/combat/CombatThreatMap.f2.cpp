@@ -24,12 +24,12 @@ extern "C" float NiPoint3_ZERO_z;
 
 struct Cls {
     uint8_t unk00[0x2c];
-    float unk2c;
+    float ThreatAngle_z;
     uint8_t unk30[8];
-    float unk38;
+    float fLength;
     uint8_t unk3c[0x20];
-    float unk5c;
-    float unk60;
+    float CachedLinearVelocity_x;
+    float CachedLinearVelocity_y;
 };
 
 extern "C" void CombatThreat_GetThreatHeading(Cls* self, NiPoint3* arThreatHeading)
@@ -37,14 +37,14 @@ extern "C" void CombatThreat_GetThreatHeading(Cls* self, NiPoint3* arThreatHeadi
     arThreatHeading->x = NiPoint3_ZERO;
     arThreatHeading->y = NiPoint3_ZERO_y;
     arThreatHeading->z = NiPoint3_ZERO_z;
-    if (0.0f < self->unk38) {
-        float angle = self->unk2c;
+    if (0.0f < self->fLength) {
+        float angle = self->ThreatAngle_z;
         arThreatHeading->x = sinf_2(angle);
         arThreatHeading->y = cosf_2(angle);
         return;
     }
-    arThreatHeading->x = self->unk5c;
-    arThreatHeading->y = self->unk60;
+    arThreatHeading->x = self->CachedLinearVelocity_x;
+    arThreatHeading->y = self->CachedLinearVelocity_y;
     arThreatHeading->z = 0.0f;
     NiPoint3_Unitize(arThreatHeading);
 }
@@ -351,7 +351,7 @@ public:
     // Field names inferred from the allocator layout.
     ScrapHeap* pScrapHeap;
     void* pData;
-    unsigned int uiCapacity;
+    unsigned int uiAllocSize;
 };
 
 template <class T, class Allocator>

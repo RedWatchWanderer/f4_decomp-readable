@@ -227,13 +227,13 @@ public:
     class LoadTaskData : public RefCountVImpl
     {
     public:
-        void* pUpdateSync;
-        void* pResources;
-        void* pResourceLock;
+        void* TagMemAllocator_pCurrent;
+        void* TagMemAllocator_BytesLeft;
+        void* TagMemAllocator_pAllocations;
         void* pFrameData;
-        void* pBindData;
+        void* pPathAllocator;
         MemoryHeap* pHeap;
-        void* pHeader;
+        void* pImageHeap;
         StringLH FileURL;
     };
 
@@ -242,8 +242,8 @@ public:
     int RefCount;
     void* pLib;
     void* pKey;
-    void* pResourceReport;
-    void* pResourceBinding;
+    void* mResourceKey_pKeyInterface;
+    void* mResourceKey_hKeyData;
     void* pWeakLib;
     LoadTaskData* pData;
 };

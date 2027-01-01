@@ -158,19 +158,19 @@ public:
 private:
     uint8_t trackerState[0xa8];
     uint8_t typeDefinitions[0x20];
-    uint8_t criticalSection[0x28];
+    uint8_t m_criticalSection[0x28];
 };
 
 void hkDefaultMemoryTracker::clearTypeDefinitions()
 {
-    EnterCriticalSection(criticalSection);
+    EnterCriticalSection(m_criticalSection);
     {
         uint8_t emptyMap[32];
         hkCachedHashMap_ctor(emptyMap, hkStringMapOperations());
         hkCachedHashMap_swap(typeDefinitions, emptyMap);
         hkCachedHashMap_dtor(emptyMap);
     }
-    LeaveCriticalSection(criticalSection);
+    LeaveCriticalSection(m_criticalSection);
 }
 }   // namespace ns_hkDefaultMemoryTracker_clearTypeDefinitions
 
@@ -341,7 +341,7 @@ extern hkMemoryAllocator* hkDefaultMemoryTrackerAllocator_s_allocator;
 
 typedef hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> > hkPointerMapBase;
 
-struct Element { Element* next; };
+struct Element { Element* m_next; };
 
 class hkFreeList {
 public:
@@ -361,7 +361,7 @@ public:
         if (p)
         {
             --m_numFreeElements;
-            m_free = p->next;
+            m_free = p->m_next;
             return p;
         }
         char* top = m_top;
@@ -485,23 +485,23 @@ uint64_t * hkCachedHashMap_ctor(uint64_t *self)
 
 // @f4 0x141ac3dd0  Havok/common/base/container/pointermap/hkMap.h:215
 namespace ns_hkMap_ctor_hkDefaultMemoryTrackerAllocator {
-struct Object;
+struct hkMap;
 
-struct Object
+struct hkMap
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_elem; // +0x0
+    int m_numElems; // +0x8
+    unsigned int m_hashMod; // +0xc
 };
 
 extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
-void hkMapBase_reserve_uint64(Object*, void*, int);
+void hkMapBase_reserve_uint64(hkMap*, void*, int);
 
-void* hkMap_ctor_hkDefaultMemoryTrackerAllocator(Object* apArg1, int nelem)
+void* hkMap_ctor_hkDefaultMemoryTrackerAllocator(hkMap* apArg1, int nelem)
 {
-    apArg1->mc = 0xffffffff;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_hashMod = 0xffffffff;
+    apArg1->m_elem = 0;
+    apArg1->m_numElems = 0;
     if (nelem != 0)
     {
         hkMapBase_reserve_uint64(apArg1, hkDefaultMemoryTrackerAllocator_s_allocator, nelem);
@@ -523,11 +523,11 @@ void* hkStringMap_ctor_hkMemoryTracker(void* self) {
 
 // @f4 0x141ac3e70  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:45
 namespace ns_hkCachedHashMap_dtor {
-struct Item
+struct hkCachedHashMap
 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
+    void* m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
 struct Manager
@@ -537,12 +537,12 @@ struct Manager
 
 extern Manager* hkDefaultMemoryTrackerAllocator_s_allocator;
 
-void hkCachedHashMap_dtor(Item* item)
+void hkCachedHashMap_dtor(hkCachedHashMap* item)
 {
     Manager* manager = hkDefaultMemoryTrackerAllocator_s_allocator;
-    uint32_t count = item->unk0c + 1;
+    uint32_t count = item->m_hashMod + 1;
     uint32_t size = (count + count * 2) * 8;
-    ((hkMemoryAllocator *)manager)->blockFree((void *)item->unk00, size);
+    ((hkMemoryAllocator *)manager)->blockFree((void *)item->m_elem, size);
 }
 }   // namespace ns_hkCachedHashMap_dtor
 
@@ -958,7 +958,7 @@ class hkCachedHashMap
 public:
     struct Elem
     {
-        long long m_key;
+        long long hash;
         char m_pad[16];
     };
 
@@ -980,7 +980,7 @@ Dummy* hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAllocator>::
         Elem* elem = m_elem;
         do
         {
-            if (elem->m_key != -1)
+            if (elem->hash != -1)
             {
                 break;
             }
@@ -1073,12 +1073,12 @@ void hkStringMap_getNext(void)
 
 // @f4 0x141ac44f0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:225
 namespace ns_hkCachedHashMap_getOrInsert_hkDefaultMemoryTrackerAllocator {
-struct Object;
+struct hkBool;
 struct Object2;
 
-struct Object
+struct hkBool
 {
-    unsigned char m0;
+    unsigned char m_bool;
 };
 
 struct Object2
@@ -1087,7 +1087,7 @@ struct Object2
 };
 
 void* hkCachedHashMap_findKey(void*, uint64_t);
-Object* hkCachedHashMap_isValid(void*, void*, void*);
+hkBool* hkCachedHashMap_isValid(void*, void*, void*);
 uint64_t hkCachedHashMap_getValue(void*, void*);
 void hkCachedHashMap_insert(void*, uint64_t, uint64_t);
 
@@ -1095,8 +1095,8 @@ uint64_t hkCachedHashMap_getOrInsert_hkDefaultMemoryTrackerAllocator(void* apArg
 {
     void* tmp;
     void* result = hkCachedHashMap_findKey(apArg1, key);
-    Object* result2 = hkCachedHashMap_isValid(apArg1, &tmp, result);
-    if (result2->m0 != 0)
+    hkBool* result2 = hkCachedHashMap_isValid(apArg1, &tmp, result);
+    if (result2->m_bool != 0)
     {
         return hkCachedHashMap_getValue(apArg1, result);
     }
@@ -1383,24 +1383,24 @@ template hkBool hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAll
 
 // @f4 0x141ac4870  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:124
 namespace ns_hkCachedHashMap_isValid {
-struct Object;
-struct Object2;
+struct hkCachedHashMap;
+struct hkBool;
 
-struct Object
+struct hkCachedHashMap
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_hashMod; // +0xc
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkCachedHashMap_isValid(Object* apArg1, Object2* apArg2, int it)
+hkBool* hkCachedHashMap_isValid(hkCachedHashMap* apArg1, hkBool* apArg2, int it)
 {
-    apArg2->m0 = (it <= apArg1->mc);
+    apArg2->m_bool = (it <= apArg1->m_hashMod);
     return apArg2;
 }
 }   // namespace ns_hkCachedHashMap_isValid
@@ -1498,35 +1498,35 @@ template void hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAlloc
 
 // @f4 0x141ac4910  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:312
 namespace ns_hkCachedHashMap_remove_uint64 {
-struct Object;
-struct Object2;
+struct hkBool;
+struct hkResult;
 
-struct Object
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
-struct Object2
+struct hkResult
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 void* hkCachedHashMap_findKey(void*, void*, void*);
-Object* hkCachedHashMap_isValid(void*, void*, void*);
+hkBool* hkCachedHashMap_isValid(void*, void*, void*);
 void hkCachedHashMap_remove_Dummy(void*, void*);
 
-void* hkCachedHashMap_remove_uint64(void* apArg1, Object2* apArg2, void* key)
+void* hkCachedHashMap_remove_uint64(void* apArg1, hkResult* apArg2, void* key)
 {
     __int64 tmp;
     void* result = hkCachedHashMap_findKey(apArg1, key, key);
-    Object* result2 = hkCachedHashMap_isValid(apArg1, &tmp, result);
-    if (result2->m0 != 0)
+    hkBool* result2 = hkCachedHashMap_isValid(apArg1, &tmp, result);
+    if (result2->m_bool != 0)
     {
         hkCachedHashMap_remove_Dummy(apArg1, result);
-        apArg2->m0 = 0;
+        apArg2->m_enum = 0;
         return apArg2;
     }
-    apArg2->m0 = 1;
+    apArg2->m_enum = 1;
     return apArg2;
 }
 }   // namespace ns_hkCachedHashMap_remove_uint64
@@ -1749,26 +1749,26 @@ template void hkCachedHashMap<hkStringMapOperations, hkDefaultMemoryTrackerAlloc
 // @f4 0x141ac4c10  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:389
 namespace ns_hkCachedHashMap_swap {
 // src: PC_PDB_2019 0x141ac4c10
-struct MapPair
+struct hkCachedHashMap
 {
-    void* elem;
-    int numElems;
-    int hashMod;
+    void* m_elem;
+    int m_numElems;
+    int m_hashMod;
 };
 
-void hkCachedHashMap_swap(MapPair* self, MapPair* other)
+void hkCachedHashMap_swap(hkCachedHashMap* self, hkCachedHashMap* other)
 {
-    void* savedElem = self->elem;
-    long long savedNum = self->numElems;
-    long long savedMod = self->hashMod;
+    void* savedElem = self->m_elem;
+    long long savedNum = self->m_numElems;
+    long long savedMod = self->m_hashMod;
 
-    self->elem = other->elem;
-    self->numElems = other->numElems;
-    self->hashMod = other->hashMod;
+    self->m_elem = other->m_elem;
+    self->m_numElems = other->m_numElems;
+    self->m_hashMod = other->m_hashMod;
 
-    other->elem = savedElem;
-    other->numElems = static_cast<int>(savedNum);
-    other->hashMod = static_cast<int>(savedMod);
+    other->m_elem = savedElem;
+    other->m_numElems = static_cast<int>(savedNum);
+    other->m_hashMod = static_cast<int>(savedMod);
 }
 }   // namespace ns_hkCachedHashMap_swap
 

@@ -63,14 +63,14 @@ struct TESRegionDataMap;
 struct Arg1
 {
 	char pad00[0x10];
-	BGSLocalizedString k10;
+	BGSLocalizedString MapName;
 };
 
 struct TESRegionDataMap
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10_Object k10;
+	Member10_Object MapName;
 };
 
 extern void* TESRegionDataMap_vftable[];
@@ -81,7 +81,7 @@ TESRegionDataMap* TESRegionDataMap_ctor_2(TESRegionDataMap* apThis, Arg1* aData)
 {
 	TESRegionData_ctor_2();
 	apThis->pVtable = TESRegionDataMap_vftable;
-	BSFixedStringCS_ctor_2(&apThis->k10, &aData->k10);
+	BSFixedStringCS_ctor_2(&apThis->MapName, &aData->MapName);
 	return apThis;
 }
 }   // namespace ns_TESRegionDataMap_ctor_2
@@ -142,13 +142,13 @@ public:
     void TESRegionData_dtor();
 
     unsigned char pad08[0x8];
-    BGSLocalizedString mapName;
+    BGSLocalizedString MapName;
 };
 
 void TESRegionDataMap::TESRegionDataMap_dtor()
 {
     this->TESRegionDataMap::~TESRegionDataMap();
-    mapName.BSFixedStringCS_dtor();
+    MapName.BSFixedStringCS_dtor();
     TESRegionData_dtor();
 }
 }   // namespace ns_TESRegionDataMap_dtor
@@ -159,14 +159,14 @@ extern "C" void BGSLocalizedString_LoadChunk(void* self, void* ptr);
 
 struct Cls {
     uint8_t unk00[0x10];
-    uint8_t unk10;
+    void* MapName;
 };
 
 extern "C" bool TESRegionDataMap_LoadRegionDataMap(Cls* self, void* apFile)
 {
     if (apFile != nullptr) {
         if (TESFile_GetTESChunk(apFile) == RDMP_ID) {
-            BGSLocalizedString_LoadChunk(&self->unk10, apFile);
+            BGSLocalizedString_LoadChunk(&self->MapName, apFile);
             return true;
         }
     }

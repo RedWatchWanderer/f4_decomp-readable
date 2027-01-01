@@ -46,9 +46,9 @@ public:
     char m_padding[8];
     hclWorld* m_world;
     hclClothInstance* m_clothInstance;
-    void* m_buffer;
+    void* m_runtimeBuffer;
     char m_paddingBeforeTime[4];
-    float m_executionTime;
+    float m_stateTiming;
 };
 
 class hclOperatorDispatcher
@@ -73,7 +73,7 @@ public:
     char m_paddingBeforeOperators[0x30];
     const hclOperator** m_operators;
     char m_paddingBeforeSequences[8];
-    const hclClothState** m_operatorSequences;
+    const hclClothState** m_clothStateDatas_m_data;
 };
 
 class hclClothInstance
@@ -84,7 +84,7 @@ public:
 
     char m_padding[0x10];
     const hclClothData* m_clothData;
-    int m_operatorSequenceIndex;
+    int m_currentState;
 };
 
 // src: reasoned (per-thread Havok timer stream, read through TlsGetValue)
@@ -195,13 +195,13 @@ hkJobQueue::JobStatus hclFullClothJobCpu(hkJobQueue& jobQueue, hkJobQueue::JobQu
     hclFullClothJob& job = static_cast<hclFullClothJob&>(static_cast<hkJob&>(jobInOut));
     hclClothInstance* instance = job.m_executionData.m_clothInstance;
     const hclClothData* clothData = instance->m_clothData;
-    const int sequenceIndex = instance->m_operatorSequenceIndex;
-    const hclClothState* sequence = clothData->m_operatorSequences[sequenceIndex];
+    const int sequenceIndex = instance->m_currentState;
+    const hclClothState* sequence = clothData->m_clothStateDatas_m_data[sequenceIndex];
 
     if (job.m_executionData.m_world->_reusingBuffers())
     {
         void* buffer = job.m_executionData.m_world->_getNextAvailableBuffer();
-        job.m_executionData.m_buffer = buffer;
+        job.m_executionData.m_runtimeBuffer = buffer;
         if (!buffer)
         {
             return jobQueue.finishAddAndGetNextJob(static_cast<hkJobType>(jobInOut.m_jobType),
@@ -254,7 +254,7 @@ hkJobQueue::JobStatus hclFullClothJobCpu(hkJobQueue& jobQueue, hkJobQueue::JobQu
     }
 
     stopwatch.stop();
-    job.m_executionData.m_executionTime = stopwatch.getElapsedSeconds();
+    job.m_executionData.m_stateTiming = stopwatch.getElapsedSeconds();
     job.m_executionData.m_clothInstance->_postExecuteCloth(job.m_executionData);
 
     stream = static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance));

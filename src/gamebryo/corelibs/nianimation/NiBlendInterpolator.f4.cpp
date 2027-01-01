@@ -27,9 +27,9 @@ struct NiBinaryStream {
 
 struct NiStream {
     uint8_t unknown00[8];
-    uint32_t version;
+    uint32_t m_BSStreamHeader_uiVersion;
     uint8_t unknown0C[0x38c];
-    NiBinaryStream* input;
+    NiBinaryStream* m_pkIstr;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -39,13 +39,13 @@ void MemoryManager_UpdateInitState(MemoryManager*, int*);
 void NiInterpolator_LoadBinary(NiInterpolator* object, NiStream& stream);
 
 struct InterpArrayItem {
-    NiInterpolator* interpolator;
-    float weight, normalizedWeight;
-    uint8_t priority;
-    float easeSpinner, updateTime;
+    NiInterpolator* m_spInterpolator;
+    float m_fWeight, m_fNormalizedWeight;
+    uint8_t m_cPriority;
+    float m_fEaseSpinner, m_fUpdateTime;
 
-    InterpArrayItem() : interpolator(0), weight(0), normalizedWeight(0),
-        priority(0), easeSpinner(0), updateTime(-FLT_MAX) {}
+    InterpArrayItem() : m_spInterpolator(0), m_fWeight(0), m_fNormalizedWeight(0),
+        m_cPriority(0), m_fEaseSpinner(0), m_fUpdateTime(-FLT_MAX) {}
     ~InterpArrayItem();
     static void* operator new[](size_t bytes) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -57,11 +57,11 @@ void NiBlendInterpolator_InterpArrayItem_LoadBinary(InterpArrayItem*, NiStream&)
 NiInterpolator* NiStream_ResolveLinkID(NiStream*);
 
 struct NiBlendInterpolator : NiInterpolator {
-    uint8_t flags, arraySize, interpCount, singleIndex;
-    int8_t highPriority, nextHighPriority;
-    InterpArrayItem* items;
-    NiInterpolator* singleInterpolator;
-    float weightThreshold, singleTime, highWeightsSum, nextHighWeightsSum, highEaseSpinner;
+    uint8_t m_uFlags, m_ucArraySize, m_ucInterpCount, m_ucSingleIdx;
+    int8_t m_cHighPriority, m_cNextHighPriority;
+    InterpArrayItem* m_pkInterpArray;
+    NiInterpolator* m_pkSingleInterpolator;
+    float m_fWeightThreshold, m_fSingleTime, m_fHighSumOfWeights, m_fNextHighSumOfWeights, m_fHighEaseSpinner;
 
     void LoadBinary(NiStream& stream);
 };
@@ -70,23 +70,23 @@ struct NiBlendInterpolator : NiInterpolator {
 void NiBlendInterpolator::LoadBinary(NiStream& kStream)
 {
     NiInterpolator_LoadBinary(this, kStream);
-    kStream.input->Read(flags);
-    flags &= ~4;
-    kStream.input->Read(arraySize);
-    items = new InterpArrayItem[arraySize];
-    kStream.input->Read(weightThreshold);
-    if (!(flags & 1)) {
-        kStream.input->Read(interpCount);
-        kStream.input->Read(singleIndex);
-        kStream.input->Read(highPriority);
-        kStream.input->Read(nextHighPriority);
-        kStream.input->Read(singleTime);
-        kStream.input->Read(highWeightsSum);
-        kStream.input->Read(nextHighWeightsSum);
-        kStream.input->Read(highEaseSpinner);
-        for (uint8_t i = 0; i < arraySize; ++i)
-            NiBlendInterpolator_InterpArrayItem_LoadBinary(&items[i], kStream);
-        singleInterpolator = NiStream_ResolveLinkID(&kStream);
+    kStream.m_pkIstr->Read(m_uFlags);
+    m_uFlags &= ~4;
+    kStream.m_pkIstr->Read(m_ucArraySize);
+    m_pkInterpArray = new InterpArrayItem[m_ucArraySize];
+    kStream.m_pkIstr->Read(m_fWeightThreshold);
+    if (!(m_uFlags & 1)) {
+        kStream.m_pkIstr->Read(m_ucInterpCount);
+        kStream.m_pkIstr->Read(m_ucSingleIdx);
+        kStream.m_pkIstr->Read(m_cHighPriority);
+        kStream.m_pkIstr->Read(m_cNextHighPriority);
+        kStream.m_pkIstr->Read(m_fSingleTime);
+        kStream.m_pkIstr->Read(m_fHighSumOfWeights);
+        kStream.m_pkIstr->Read(m_fNextHighSumOfWeights);
+        kStream.m_pkIstr->Read(m_fHighEaseSpinner);
+        for (uint8_t i = 0; i < m_ucArraySize; ++i)
+            NiBlendInterpolator_InterpArrayItem_LoadBinary(&m_pkInterpArray[i], kStream);
+        m_pkSingleInterpolator = NiStream_ResolveLinkID(&kStream);
     }
 }
 }   // namespace ns_NiBlendInterpolator_LoadBinary

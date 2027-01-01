@@ -39,7 +39,7 @@ struct ID {
 };
 // Only the ID and control word of a model entry are accessed here.
 struct EntryBase {
-  ID id;
+  ID NameID;
   BSTAtomicValue<volatile long> Ctrl;
 };
 
@@ -50,8 +50,8 @@ using SDirectory2::Cursor;
 } // namespace BSResource
 namespace BSModelDB {
 struct NameContext {
-  char buffer[260];
-  const char *name;
+  char cBuff[260];
+  const char *pName;
   NameContext(const char *);
   ~NameContext();
 };
@@ -76,7 +76,7 @@ struct EntryQueue {
 };
 extern void BSResource_EntryQueue_Push_ModelDB(EntryQueue *, EntryBase *);
 extern EntryBase BSResource_REntryCache_deadbeef_ModelDB;
-struct Cache {
+struct BSResource_REntryCache {
   BSTAtomicValue<volatile long> Ctrl;
   EntryBase **ppTable;
   unsigned TableSize;
@@ -107,7 +107,7 @@ struct Cache {
         if (!result)
           result = slot;
         i = (i * 5 + 1) & mask;
-      } else if ((*slot)->id == id) {
+      } else if ((*slot)->NameID == id) {
         result = slot;
         left = 1;
       } else
@@ -121,7 +121,7 @@ struct Cache {
     EntryBase *e = 0;
     EntryBase **slot = findSlot(id);
     EntryBase *old = slot ? *slot : 0;
-    if (old && old != &BSResource_REntryCache_deadbeef_ModelDB && old->id == id) {
+    if (old && old != &BSResource_REntryCache_deadbeef_ModelDB && old->NameID == id) {
       old->Ctrl.increment();
       e = old;
       _mm_mfence();
@@ -133,7 +133,7 @@ struct Cache {
 // The request sees the database base, with the cache following its utility.
 struct EntryDBBase {
   char entryDB[0x80];
-  Cache cache;
+  BSResource_REntryCache cache;
 };
 struct EntryDB {
   char database[0x100];
@@ -219,7 +219,7 @@ struct HandleArray {
   }
 };
 extern unsigned BSTArray_Add_BGSCombinedCellGeometryDB(HandleArray *, HandleEntry &&);
-extern EntryBase *BSResource_REntryCache_Acquire_ModelDB_StorageType(Cache *, const ID &,
+extern EntryBase *BSResource_REntryCache_Acquire_ModelDB_StorageType(BSResource_REntryCache *, const ID &,
                                 void (&)(const EntryBase &));
 extern void BSResource_REntryCache_NoOpFunctor_ModelDB(const EntryBase &);
 
@@ -236,7 +236,7 @@ struct CursorInitializer {
   Reader &reader;
   explicit CursorInitializer(Reader &r) : reader(r) {}
 };
-extern EntryBase *BSResource_REntryCache_Acquire_lambda_34deed59(Cache *, const ID &, const CursorInitializer &);
+extern EntryBase *BSResource_REntryCache_Acquire_lambda_34deed59(BSResource_REntryCache *, const ID &, const CursorInitializer &);
 enum RequestAction { NoAction, QueueToStreamer };
 extern ErrorCode BSResource_EntryDBBaseUtil_RequestEntryAction(const EntryDBBase *, EntryBase *,
                                RequestAction &, unsigned);
@@ -317,7 +317,7 @@ ErrorCode QueuedHandles::AddRequest(const char *apNameText,
   if (!apNameText || !*apNameText)
     return NotFound;
   BSModelDB::NameContext ctx(apNameText);
-  ID id(ctx.name);
+  ID id(ctx.pName);
   Handle h;
   bool errorStream = false;
   ErrorCode result;
@@ -329,9 +329,9 @@ ErrorCode QueuedHandles::AddRequest(const char *apNameText,
     const size_t status = result;
     if (status == Success || result == Busy) {
       if (status != Success) {
-        addBusy(h, BSFixedString(ctx.name));
+        addBusy(h, BSFixedString(ctx.pName));
       } else {
-        addReady(h, BSFixedString(ctx.name));
+        addReady(h, BSFixedString(ctx.pName));
       }
       break;
     }

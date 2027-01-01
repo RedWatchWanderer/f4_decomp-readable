@@ -15,7 +15,7 @@ public:
     BSFixedString(const char* str);
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 namespace BSScript
@@ -38,10 +38,10 @@ namespace BSScript
     class Variable
     {
     public:
-        TypeInfo type;
-        uint64_t value;
+        TypeInfo VarType;
+        uint64_t uiValue;
 
-        Variable(TypeInfo t) : type(t), value(0) {}
+        Variable(TypeInfo t) : VarType(t), uiValue(0) {}
         ~Variable() { Cleanup(); }
 
         void FromString(const BSFixedString& str);
@@ -174,12 +174,12 @@ class EffectSetting
 {
 public:
     uint8_t unk00[0x80];
-    ActorValueInfo* associatedSkill; // 0x80
+    ActorValueInfo* data_pAssociatedSkill; // 0x80
 };
 
 bool GameScript_latentMem_MagicEffect_GetAssociatedSkill(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, EffectSetting* apSelf)
 {
-    const char* skillName = apSelf->associatedSkill ? apSelf->associatedSkill->GetFormEditorID() : "";
+    const char* skillName = apSelf->data_pAssociatedSkill ? apSelf->data_pAssociatedSkill->GetFormEditorID() : "";
     BSFixedString name(skillName);
     BSScript::Variable result(BSScript::TypeInfo(2));
     result.FromString(name);
@@ -225,12 +225,12 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : p(0) {}
-    ~BSTSmartPointer() { RefManager::Release(p); }
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer() { RefManager::Release(pPtr); }
 
-    T* get() const { return p; }
-    T* operator->() const { return p; }
-    T* p;
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 template <class T1, class T2>

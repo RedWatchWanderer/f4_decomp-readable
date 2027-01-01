@@ -434,8 +434,8 @@ namespace CombatMathUtilities {
 class Point {
 public:
     unsigned int shapeType;
-    NiPoint3 Position;
-    NiPoint3 Support(const NiPoint3&) const { return Position; }
+    NiPoint3 m_Point;
+    NiPoint3 Support(const NiPoint3&) const { return m_Point; }
 };
 template<class Shape> class SweptShape {
 public:
@@ -2384,8 +2384,8 @@ inline NiPoint3 CalculateSupport(const SweptShape<Point> &shape,
 class LineSegment {
 public:
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLength;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 class Cone : public Shape {
 public:
@@ -2393,7 +2393,7 @@ public:
   float fRadius1, fRadius2;
 };
 inline NiPoint3 CalculateSupport(const Cone &arCone, const NiPoint3 &arDirection) {
-  const NiPoint3 &axis = arCone.Segment.Direction;
+  const NiPoint3 &axis = arCone.Segment.Vector;
   NiPoint3 side = axis.Cross(arDirection).Cross(axis);
   side.Unitize();
   NiPoint3 bottom = arCone.Segment.Start + side * arCone.fRadius1;
@@ -2601,8 +2601,8 @@ inline NiPoint3 CalculateSupport(const SweptShape<Point> &shape,
 class HalfSpace : public Shape {
 public:
   // m_Plane (CombatMathUtilities::Plane: normal, constant) written out here: the bare name Plane is a shared Havok type.
-  NiPoint3 m_PlaneNormal;
-  float m_fPlaneConstant;
+  NiPoint3 m_Plane_Normal;
+  float m_Plane_fPosition;
   NiPoint3 Point;
 };
 inline float Sign(float afValue) {
@@ -2610,7 +2610,7 @@ inline float Sign(float afValue) {
 }
 inline NiPoint3 CalculateSupport(const HalfSpace &arHalfSpace, const NiPoint3 &arDirection) {
   NiPoint3 result = NiPoint3_ZERO;
-  const NiPoint3 &normal = arHalfSpace.m_PlaneNormal;
+  const NiPoint3 &normal = arHalfSpace.m_Plane_Normal;
   if (!(arDirection.dot(normal) >= 0.0f)) {
     result = arHalfSpace.Point + arDirection * (real_46200000 / sqrtf(arDirection.dot(arDirection)));
   } else {

@@ -151,7 +151,7 @@ struct Arg2 {
 
 struct Host {
     uint64_t unk00[10];
-    uint64_t unk50;
+    uint64_t m_kModifierName;
 };
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
@@ -164,7 +164,7 @@ bool NiPSysEmitterDeclinationVarCtlr_InterpTargetIsCorrectType(Host* self, Arg2*
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
-        if (item && item->unk10 == self->unk50) {
+        if (item && item->unk10 == self->m_kModifierName) {
             for (RTTI* r = item->GetRTTI(); r; r = r->base) {
                 if (r == (RTTI*)NiPSysEmitter_ms_RTTI) {
                     return true;
@@ -189,13 +189,13 @@ struct NiPSysEmitterDeclinationVarCtlr
     void NiPSysEmitterDeclinationVarCtlr_GetTargetFloatValue(uint32_t* value) const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* m_pkModifier; // 0x58
 };
 
 // Copies the inner object's value out.
 void NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *fValue = inner->value;
+    *fValue = m_pkModifier->value;
 }
 }   // namespace ns_NiPSysEmitterDeclinationVarCtlr_GetTargetFloatValue
 
@@ -206,9 +206,9 @@ namespace ns_NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue {
 struct Inner {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t m_kName;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t m_pkTarget;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
@@ -227,14 +227,14 @@ struct NiPSysEmitterDeclinationVarCtlr {
     uint64_t m_spNext;  // 40
     uint64_t m_spInterpolator;  // 48
     uint64_t m_kModifierName;  // 50
-    Inner* inner;  // 58
+    Inner* m_pkModifier;  // 58
 
     void NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue(float a_value);
 };
 
 void NiPSysEmitterDeclinationVarCtlr::NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = fValue;
+    m_pkModifier->value = fValue;
 }
 }   // namespace ns_NiPSysEmitterDeclinationVarCtlr_SetTargetFloatValue
 
@@ -295,14 +295,14 @@ const NiRTTI* NiPSysEmitterDeclinationVarCtlr::GetRTTI() const
 
 // @f4 0x141c709d0  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:51
 struct Self {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038;
-    float value;
+    void* f000; void* f008; void* m_kName; void* f018; void* m_pkTarget; void* f028; void* f030; void* f038;
+    float m_fDeclinationVar;
 };
 
 // src: reasoned - float accessor at offset 0x40
 void NiPSysEmitter_SetDeclinationVar(Self* self, float fDeclinationVar)
 {
-    self->value = fDeclinationVar;
+    self->m_fDeclinationVar = fDeclinationVar;
 }
 
 // @f4 0x142af3320  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:20

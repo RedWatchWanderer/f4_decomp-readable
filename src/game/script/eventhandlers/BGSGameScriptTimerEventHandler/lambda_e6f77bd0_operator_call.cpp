@@ -47,7 +47,7 @@ namespace Internal {
 class ScriptTimer
 {
 public:
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t time;
     uint32_t value;
     uint64_t handle;
@@ -58,7 +58,7 @@ using GameScript::Internal::ScriptTimer;
 
 inline void ReleaseTimer(ScriptTimer* timer)
 {
-    if (_InterlockedDecrement(&timer->refCount) == 0)
+    if (_InterlockedDecrement(&timer->uiRefCount) == 0)
         GameScript_Internal_ScriptTimer_scalar_deleting_dtor(timer, 1);
 }
 
@@ -73,7 +73,7 @@ struct ScriptTimerPtr
             ScriptTimer* old = ptr;
             ptr = timer;
             if (timer)
-                _InterlockedIncrement(&timer->refCount);
+                _InterlockedIncrement(&timer->uiRefCount);
             if (old)
                 ReleaseTimer(old);
         }
@@ -141,8 +141,8 @@ public:
 
 struct TimerLock
 {
-    uint32_t owningThread;
-    uint32_t lockCount;
+    uint32_t OwningThread;
+    uint32_t uiLockCount;
 };
 
 struct TimerEventHandler
@@ -156,8 +156,8 @@ struct TimerEventHandler
 static void lockTimers(TimerLock& lock)
 {
     unsigned thread = GetCurrentThreadId();
-    long* count = reinterpret_cast<long*>(&lock.lockCount);
-    if (lock.owningThread == thread) {
+    long* count = reinterpret_cast<long*>(&lock.uiLockCount);
+    if (lock.OwningThread == thread) {
         _InterlockedIncrement(count);
     } else {
         unsigned attempts = 0;
@@ -168,7 +168,7 @@ static void lockTimers(TimerLock& lock)
             } else
                 Sleep(1);
         }
-        lock.owningThread = thread;
+        lock.OwningThread = thread;
         _mm_mfence();
     }
 }
@@ -179,11 +179,11 @@ struct LockGuard
     explicit LockGuard(TimerLock& value) : mutex(&value) { lockTimers(*mutex); }
     ~LockGuard()
     {
-        long* count = reinterpret_cast<long*>(&mutex->lockCount);
+        long* count = reinterpret_cast<long*>(&mutex->uiLockCount);
         long previous = *count;
         long remaining = previous - 1;
         if (remaining == 0) {
-            mutex->owningThread = remaining;
+            mutex->OwningThread = remaining;
             _mm_mfence();
             _InterlockedCompareExchange(count, remaining, previous);
         } else {

@@ -22,29 +22,29 @@ public:
 class Value {
     enum ValueType { Undefined = 0, Managed = 0x40 };
 public:
-    explicit Value(ValueType valueType = Undefined) : objectInterface(nullptr), type(valueType) {}
+    explicit Value(ValueType valueType = Undefined) : pObjectInterface(nullptr), Type(valueType) {}
     ~Value() {
         if (IsManaged())
             ReleaseManagedValue();
     }
 
-    bool GotoAndPlay(unsigned int frame) { return objectInterface->GotoAndPlay(object, frame, false); }
+    bool GotoAndPlay(unsigned int frame) { return pObjectInterface->GotoAndPlay(mValue, frame, false); }
 
 private:
-    bool IsManaged() const { return (type & Managed) == Managed; }
+    bool IsManaged() const { return (Type & Managed) == Managed; }
     void ReleaseManagedValue() {
-        objectInterface->ObjectRelease(this, object);
-        objectInterface = nullptr;
+        pObjectInterface->ObjectRelease(this, mValue);
+        pObjectInterface = nullptr;
     }
     class ObjectInterface {
     public:
         void ObjectRelease(Value* value, void* object);
         bool GotoAndPlay(void* object, unsigned int frame, bool stop);
     };
-    ObjectInterface* objectInterface;
-    ValueType type;
-    void* object;
-    void* auxiliaryData;
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
+    void* mValue;
+    void* DataAux;
 };
 static_assert(sizeof(Value) == 0x20, "GFx value layout");
 }
@@ -71,8 +71,8 @@ public:
     virtual void* GetData();
     virtual const void* GetData() const;
 
-    BSFixedString menuName;
-    UI_MESSAGE_TYPE type;
+    BSFixedString Menu;
+    UI_MESSAGE_TYPE eType;
 };
 
 class BSUIMessageData : public UIMessage {
@@ -98,7 +98,7 @@ public:
 // src: PC_PDB_2019 0x1412b4ce0
 UI_MESSAGE_RESULTS TitleSequenceMenu::ProcessMessage(UIMessage& arMessage) {
     UI_MESSAGE_RESULTS result = kPassOn;
-    if (arMessage.type == kUpdate && arMessage.GetData()) {
+    if (arMessage.eType == kUpdate && arMessage.GetData()) {
         result = kHandled;
         Scaleform::GFx::Value anim;
         const BSUIMessageData& data = *static_cast<const BSUIMessageData*>(arMessage.GetData());

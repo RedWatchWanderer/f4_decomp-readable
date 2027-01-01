@@ -20,7 +20,7 @@ struct hknpBody {
     unsigned char pad0[0x40];
     unsigned char m_flags;
     unsigned char pad41[3];
-    unsigned int m_collisionControl;
+    unsigned int m_collisionFilterInfo;
     unsigned char pad48[0x90 - 0x48];
 };
 
@@ -48,7 +48,7 @@ class bhkNPCollisionObject {
 public:
     static bhkNPCollisionObject* Getbhk(const hknpBody& body);
     unsigned char pad0[0x10];
-    NiAVObject* m_sceneObject;
+    NiAVObject* m_pkSceneObject;
 };
 
 
@@ -62,7 +62,7 @@ public:
     unsigned char pad0[0x20];
     BSHandleRefObject m_handle;
     unsigned char pad30[0x100 - 0x30];
-    ExtraDataList* m_extraList;
+    ExtraDataList* spExtraList;
 
     void DecRefCount() { m_handle.DecRefCount(); }
 };
@@ -87,15 +87,15 @@ namespace FOIslandActivationListener {
 void FOIslandActivationListener::onBodyActivationEvent(const hknpEventHandlerInput& arInput, const hknpEvent& arEventIn) {
     const hknpBody& body = arInput.m_world->getBody(arEventIn.m_bodyId);
 
-    if ((body.m_collisionControl & 0x7f) == 0x1e || (body.m_flags & 0x10) != 0) {
+    if ((body.m_collisionFilterInfo & 0x7f) == 0x1e || (body.m_flags & 0x10) != 0) {
         return;
     }
 
     bhkNPCollisionObject* pcolObj = bhkNPCollisionObject_Getbhk_hknpBody(body);
-    TESObjectREFR* pRef = pcolObj ? TESObjectREFR_FindReferenceFor3D(pcolObj->m_sceneObject) : 0;
+    TESObjectREFR* pRef = pcolObj ? TESObjectREFR_FindReferenceFor3D(pcolObj->m_pkSceneObject) : 0;
     NiPointer<TESObjectREFR> spattach;
     if (pRef) {
-        ExtraDataList_GetAttachRef(pRef->m_extraList, spattach);
+        ExtraDataList_GetAttachRef(pRef->spExtraList, spattach);
         if (spattach) {
             pRef = spattach;
         }
@@ -293,11 +293,11 @@ class bhkNPCollisionObject
 public:
     static bhkNPCollisionObject* Getbhk(const hknpBody& body);
     void SetMotionType(hknpMotionPropertiesId::Preset preset) const;
-    NiAVObject* GetTarget() const { return target; }
+    NiAVObject* GetTarget() const { return m_pkSceneObject; }
 
 private:
     hkUint8 collisionObjectState[0x10];
-    NiAVObject* target;
+    NiAVObject* m_pkSceneObject;
 };
 
 
@@ -324,12 +324,12 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     static TESObjectREFR* FindReferenceFor3D(NiAVObject* object);
-    const ExtraDataList* GetExtraDataList() const { return extraDataList; }
+    const ExtraDataList* GetExtraDataList() const { return spExtraList; }
     Actor* AsActor();
 
 private:
     uint8_t referenceState[0x100 - sizeof(TESForm) - sizeof(BSHandleRefObject)];
-    ExtraDataList* extraDataList;
+    ExtraDataList* spExtraList;
 };
 
 class Actor : public TESObjectREFR {};
@@ -343,24 +343,24 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : pointer(nullptr) {}
-    explicit NiPointer(T* value) : pointer(value)
+    NiPointer() : m_pObject(nullptr) {}
+    explicit NiPointer(T* value) : m_pObject(value)
     {
-        if (pointer) {
-            pointer->IncRefCount();
+        if (m_pObject) {
+            m_pObject->IncRefCount();
         }
     }
     ~NiPointer()
     {
-        if (pointer) {
-            pointer->DecRefCount();
+        if (m_pObject) {
+            m_pObject->DecRefCount();
         }
     }
-    T* get() const { return pointer; }
-    T* operator->() const { return pointer; }
+    T* get() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
 
 private:
-    T* pointer;
+    T* m_pObject;
 };
 
 class ExtraDataList
@@ -470,11 +470,11 @@ class bhkNPCollisionObject
 {
 public:
     static bhkNPCollisionObject* Getbhk(const hknpBody& body);
-    NiAVObject* GetTarget() const { return target; }
+    NiAVObject* GetTarget() const { return m_pkSceneObject; }
 
 private:
     hkUint8 collisionObjectState[0x10];
-    NiAVObject* target;
+    NiAVObject* m_pkSceneObject;
 };
 
 
@@ -484,30 +484,30 @@ class TESObjectREFR
 public:
     static TESObjectREFR* FindReferenceFor3D(NiAVObject* object);
     BSHandleRefObject& GetHandleRefObject() { return handleRefObject; }
-    const ExtraDataList* GetExtraDataList() const { return extraDataList; }
+    const ExtraDataList* GetExtraDataList() const { return spExtraList; }
 
 private:
     hkUint8 formState[0x20];
     BSHandleRefObject handleRefObject;
     hkUint8 referenceState[0x100 - 0x20 - sizeof(BSHandleRefObject)];
-    ExtraDataList* extraDataList;
+    ExtraDataList* spExtraList;
 };
 
 template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : pointer(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
     ~NiPointer()
     {
-        if (pointer) {
-            pointer->GetHandleRefObject().DecRefCount();
+        if (m_pObject) {
+            m_pObject->GetHandleRefObject().DecRefCount();
         }
     }
-    T* get() const { return pointer; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* pointer;
+    T* m_pObject;
 };
 
 class ExtraDataList

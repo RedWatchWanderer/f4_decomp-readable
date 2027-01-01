@@ -28,10 +28,10 @@ struct UnkEntry
         MemoryManager_Instance_cbuffer.Deallocate(memory, false);
     }
 
-    long refCount;
+    long uiRefCount;
     uint32_t unk04;
-    BSFixedString name08;
-    BSFixedString name10;
+    BSFixedString ParentName;
+    BSFixedString Name;
 };
 
 class UnkEntryPtr
@@ -39,23 +39,23 @@ class UnkEntryPtr
 public:
     ~UnkEntryPtr()
     {
-        UnkEntry* entry = ptr;
-        if (entry && _InterlockedDecrement(&entry->refCount) == 0)
+        UnkEntry* entry = pPtr;
+        if (entry && _InterlockedDecrement(&entry->uiRefCount) == 0)
             delete entry;
     }
 
     UnkEntryPtr& operator=(UnkEntryPtr&& other)
     {
-        if (ptr != other.ptr)
+        if (pPtr != other.pPtr)
         {
-            UnkEntry* old = ptr;
-            ptr = other.ptr;
-            other.ptr = old;
+            UnkEntry* old = pPtr;
+            pPtr = other.pPtr;
+            other.pPtr = old;
         }
         return *this;
     }
 
-    UnkEntry* ptr;
+    UnkEntry* pPtr;
 };
 
 class UnkTable
@@ -75,10 +75,10 @@ struct UnkHolder
 {
     uint64_t unk000;
     uint64_t unk008;
-    uint64_t unk010;
-    uint64_t unk018;
-    uint64_t unk020;
-    uint64_t unk028;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk030;
     uint64_t unk038;
     uint64_t unk040;
@@ -105,14 +105,14 @@ struct UnkHolder
     uint64_t unk0e8;
     uint64_t unk0f0;
     uint64_t unk0f8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject;
+    uint64_t m_uFlags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
-    void** entries;
+    void** m_kChildren_m_pBase;
     uint32_t unk130;
-    uint16_t entryCount;
+    uint16_t m_kChildren_m_usESize;
 };
 
 class NiObject
@@ -132,7 +132,7 @@ void GetWeaponGripConnectParent(void* apWeaponBone, void* arWeapGripNameC, const
 {
     NiObject* object = BSUtilities_GetObjectByName(apWeaponBone, arWeapGripNameC, true, true);
     UnkHolder* pgripNode;
-    *arpGripObject = object && (pgripNode = object->IsNode()) != 0 && pgripNode->entryCount != 0 ? pgripNode->entries[0] : 0;
+    *arpGripObject = object && (pgripNode = object->IsNode()) != 0 && pgripNode->m_kChildren_m_usESize != 0 ? pgripNode->m_kChildren_m_pBase[0] : 0;
     if (*arpGripObject)
     {
         UnkTable* pconnectParentsC = NiObjectNET_GetExtraData(*arpGripObject, &BSConnectPoint_Parents_TagS);

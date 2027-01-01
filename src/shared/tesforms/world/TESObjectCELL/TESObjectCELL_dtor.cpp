@@ -38,7 +38,7 @@ public:
 };
 class ExtraDataList {
 public:
-  long refCount;
+  long uiRefCount;
   BSTArray<CellGrassData *> *GetGrassHandleArray(bool);
   void ClearGrassHandleArray();
   TESRegionList *GetRegionList();
@@ -65,7 +65,7 @@ public:
 class AutoWater {
 public:
   virtual ~AutoWater();
-  long refCount;
+  long uiRefCount;
 };
 struct WaterUpdateSet {
   void *allocator;
@@ -103,11 +103,11 @@ extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *);
 extern void BSTScatterTableBase_dtor_BGSWaterCollisionManager(void *);
 extern void ExtraDataList_dtor(ExtraDataList *);
 struct CellExtraListPtr {
-  ExtraDataList *ptr;
-  ExtraDataList *operator->() const { return ptr; }
+  ExtraDataList *pPtr;
+  ExtraDataList *operator->() const { return pPtr; }
   ~CellExtraListPtr() {
-    ExtraDataList *list = ptr;
-    if (list && !_InterlockedDecrement(&list->refCount)) {
+    ExtraDataList *list = pPtr;
+    if (list && !_InterlockedDecrement(&list->uiRefCount)) {
       ExtraDataList_dtor(list);
       MemoryManager::Instance().Deallocate(list, false);
     }
@@ -197,6 +197,6 @@ TESObjectCELL::~TESObjectCELL() {
   }
   BSTScatterTableBase_dtor_BGSWaterCollisionManager(WaterSet.table);
   AutoWater *water = spAutoWater;
-  if (water && !_InterlockedDecrement(&water->refCount))
+  if (water && !_InterlockedDecrement(&water->uiRefCount))
     delete water;
 }

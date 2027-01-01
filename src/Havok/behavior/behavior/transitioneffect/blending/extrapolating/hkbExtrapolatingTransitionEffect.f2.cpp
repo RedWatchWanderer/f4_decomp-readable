@@ -57,7 +57,7 @@ public:
     uint8_t m_blendPad[0x7E];
     float m_timeRemaining;
     float m_timeInTransition;
-    int8_t m_applySelfTransitionMode;
+    int8_t m_toGeneratorSelfTranstitionMode;
     uint8_t m_blendPad2[0x07];
 };
 
@@ -83,7 +83,7 @@ void hkbExtrapolatingTransitionEffect::getChildren(int flags, hkbNode::ChildrenI
 
     childrenInfo.m_childInfos.setSize(1);
     childrenInfo.m_childInfos[0].m_node = m_toGenerator;
-    childrenInfo.m_childInfos[0].m_syncToParent = (m_applySelfTransitionMode == 2);
+    childrenInfo.m_childInfos[0].m_syncToParent = (m_toGeneratorSelfTranstitionMode == 2);
 
     if (m_fromGenerator != m_toGenerator) {
         if (m_additivePose.getSize() == 0 && m_timeRemaining >= 0.0f) {
@@ -120,7 +120,7 @@ namespace ns_hkbExtrapolatingTransitionEffect_isSyncable {
 struct hkbGeneratorSyncInfo
 {
     char pad00[0x80];
-    float m_syncSpeed;      // 0x80
+    float m_duration;      // 0x80
 };
 
 // src: RTTI
@@ -172,7 +172,7 @@ public:
 static inline bool HasSyncSpeed(hkbNode* node, hkbBehaviorGraph& graph)
 {
     hkbGeneratorSyncInfo* info = (uint8_t)(node->m_type - 0x30) <= 0xf ? node->m_syncInfo : graph.getNodeClone(node)->m_syncInfo;
-    return info->m_syncSpeed != 0.0f;
+    return info->m_duration != 0.0f;
 }
 
 // src: PC_PDB_2019 0x141ed6bb0

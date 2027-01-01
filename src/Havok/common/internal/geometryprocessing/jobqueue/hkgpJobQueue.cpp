@@ -49,7 +49,7 @@ inline void* heapAlloc(int numBytes)
 
 struct Result
 {
-    int m_value;
+    int m_enum;
 };
 
 // src: PC_PDB_2019 hkThread
@@ -660,23 +660,23 @@ namespace ns_hkArrayBase_hkThread_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkThread_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkThread_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkThread_reserve(hkArrayBase_hkThread_ptr* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -686,7 +686,7 @@ LocalHashSlot* hkArrayBase_hkThread_reserve(LocalHashTable* table, LocalHashSlot
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }

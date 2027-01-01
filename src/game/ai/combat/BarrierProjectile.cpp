@@ -151,7 +151,7 @@ public:
 
     void**  vtable;        // 0x000
     uint8_t unk008[0x12];
-    uint8_t formType;      // 0x01A
+    uint8_t cFormType;      // 0x01A
     uint8_t unk01B[5];
     void**  vtable20;      // 0x020
     uint64_t unk028;
@@ -162,7 +162,7 @@ public:
     void**  vtable50;      // 0x050
     void**  vtable58;      // 0x058
     uint8_t unk060[0x210];
-    float   strength;      // 0x270
+    float   fWidth;      // 0x270
     uint32_t unk274;
     uint8_t collisionBlock[0x10]; // 0x278
     uint8_t collisionSize[0x10];  // 0x288
@@ -181,10 +181,10 @@ BarrierProjectile* BarrierProjectile::BarrierProjectile_ctor(void* arLaunchData,
     vtable48 = BarrierProjectile_vftable_IAnimationGraphManagerHolder;
     vtable50 = BarrierProjectile_vftable_IKeywordFormBase;
     vtable58 = BarrierProjectile_vftable_ActorValueOwner;
-    strength = (float)aiArea * fMagicUnitsPerFoot_uValue_str;
+    fWidth = (float)aiArea * fMagicUnitsPerFoot_uValue_str;
     BSTArrayHeapAllocator_ctor(collisionBlock);
     BSTArrayBase_ctor(collisionSize);
-    formType = 0x48;
+    cFormType = 0x48;
     TESObjectREFR_SetAngleOnReferenceX(0.0f);
     return this;
 }
@@ -222,14 +222,14 @@ struct HavokExtraData
 {
     void* vtable;
     uint64_t refCountAndName;
-    void* nextExtra;
+    void* m_kName;
     uint32_t flags;
 };
 
 struct LOADED_REF_DATA
 {
-    void* handleListHead;
-    NiAVObject* spData3D;
+    void* HandleList;
+    NiAVObject* m_spData3D;
     TESWaterForm* pCurrentWaterType;
     float fRelevantWaterHeight;
     float fCachedRadius;
@@ -247,7 +247,7 @@ extern "C" uint8_t BSXFlags_TagS[];
 
 struct TESObjectREFR
 {
-    uint64_t formField08;
+    uint64_t SourceFiles;
     uint64_t formField10;
     uint64_t formField18;
     uint64_t formField20;
@@ -258,14 +258,14 @@ struct TESObjectREFR
     uint64_t formField48;
     uint64_t formField50;
     uint64_t formField58;
-    uint64_t formField60;
-    uint64_t formField68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t formField70;
     uint64_t formField78;
-    uint64_t formField80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t formField88;
     uint64_t formField90;
-    uint64_t formField98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t formFieldA0;
     uint64_t formFieldA8;
     uint64_t formFieldB0;
@@ -274,7 +274,7 @@ struct TESObjectREFR
     uint64_t refFieldC8;
     uint64_t refFieldD0;
     uint64_t refFieldD8;
-    uint64_t refFieldE0;
+    uint64_t data_pObjectReference;
     uint64_t refFieldE8;
     LOADED_REF_DATA* pLoadedData;
 
@@ -521,7 +521,7 @@ public:
 struct OBJ_REFR
 {
     unsigned char unknown00[0x20];
-    TESBoundObject* objectReference;
+    TESBoundObject* pObjectReference;
 };
 
 // src: RTTI (Projectile)
@@ -545,7 +545,7 @@ public:
 
 void BarrierProjectile::BarrierProjectile_UpdateImpl(float delta)
 {
-    BGSProjectile* base = static_cast<BGSProjectile*>(data.objectReference);
+    BGSProjectile* base = static_cast<BGSProjectile*>(data.pObjectReference);
     if (!(base->data.lifetime > age))
         Projectile_Kill();
 }
@@ -567,7 +567,7 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t newCapac
 struct BarrierProjectile
 {
     uint8_t unk000[0x270];
-    float barrierValue;  // 0x270
+    float fWidth;  // 0x270
 
     void BarrierProjectile_SaveGame(BGSSaveFormBuffer* buffer);
 };
@@ -578,7 +578,7 @@ void Projectile_SaveGame(BarrierProjectile* projectile, BGSSaveFormBuffer* buffe
 void BarrierProjectile::BarrierProjectile_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     Projectile_SaveGame(this, apSaveGameBuffer);
-    float value = barrierValue;
+    float value = fWidth;
     uint32_t newSize = apSaveGameBuffer->iBufferPosition + sizeof(float);
     if (newSize > apSaveGameBuffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
@@ -615,13 +615,13 @@ class BarrierProjectile : public Projectile
 public:
     void BarrierProjectile_LoadGame(BGSLoadFormBuffer* buffer);
 
-    float width;
+    float fWidth;
 };
 
 void BarrierProjectile::BarrierProjectile_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Projectile::Projectile_LoadGame(apLoadGameBuffer);
-    apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&width, sizeof(width), sizeof(width));
+    apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fWidth, sizeof(fWidth), sizeof(fWidth));
 }
 }   // namespace ns_BarrierProjectile_LoadGame
 
@@ -666,13 +666,13 @@ class BarrierProjectile : public Projectile
 public:
     void BarrierProjectile_Revert(BGSLoadFormBuffer* buffer);
 
-    float width;
+    float fWidth;
 };
 
 void BarrierProjectile::BarrierProjectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Projectile::Projectile_Revert(apLoadGameBuffer);
-    width = 0.0f;
+    fWidth = 0.0f;
 }
 }   // namespace ns_BarrierProjectile_Revert
 
@@ -938,21 +938,21 @@ struct AutoTag_140fa3bf0 {
     ~AutoTag_140fa3bf0() { etMemContextS = prev; }
 };
 
-struct Handler_140fa3bf0 {
+struct NiObjectNET {
     uint64_t unk00[4];
-    SubMap_140fa3bf0* subMap;
+    SubMap_140fa3bf0* pExtra;
 
     void Dispatch(void* a2, void* a3);
 };
 
 // Lazily initializes the sub-map under a TLS memory context and dispatches to it.
 // src: reasoned name
-void Handler_140fa3bf0::Dispatch(void* arKey, void* arFunc) {
+void NiObjectNET::Dispatch(void* arKey, void* arFunc) {
     AutoTag_140fa3bf0 tag(0x3c);
-    if (!subMap) {
+    if (!pExtra) {
         void* mem = MemoryManager_Allocate(GetMemMgr_140fa3bf0(), sizeof(SubMap_140fa3bf0), 0, false);
         SubMap_140fa3bf0* created = mem ? NiExtraDataContainer_ctor(mem, 1) : NULL;
-        if (_InterlockedCompareExchange64((long long*)&subMap, (long long)created, 0) != 0 && created) {
+        if (_InterlockedCompareExchange64((long long*)&pExtra, (long long)created, 0) != 0 && created) {
             {
                 AutoWriteLock_140fa3bf0 guard(&created->lock);
             }
@@ -960,7 +960,7 @@ void Handler_140fa3bf0::Dispatch(void* arKey, void* arFunc) {
             MemoryManager_Deallocate(GetMemMgr_140fa3bf0(), created, false);
         }
     }
-    NiExtraDataContainer_GetOrCreate_lambda_5aabf553(subMap, arKey, arFunc);
+    NiExtraDataContainer_GetOrCreate_lambda_5aabf553(pExtra, arKey, arFunc);
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_5aabf553
 
@@ -1107,26 +1107,26 @@ struct Elem {
     uint64_t v0;
     uint64_t v1;
     uint64_t v2;
-    uint64_t v3;
+    uint64_t hImpactDecalQuery;
     uint64_t v4;
-    uint64_t v5;
-    uint64_t v6;
+    uint64_t spColObj;
+    uint64_t pMaterialType;
     uint64_t v7;
-    uint64_t v8;
+    uint64_t spClosestBone;
     uint64_t v9;
     uint64_t v10;
     uint64_t v11;
 };
-struct Arr {
-    Elem* data;
-    uint32_t cap;
+struct BSTArray_Projectile_ImpactData {
+    Elem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk14;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
-    Elem* p = arr->data;
+void BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Clear(BSTArray_Projectile_ImpactData* arr, bool abFreeMemory) {
+    Elem* p = arr->pBuffer;
     if (p) {
-        uint32_t n = arr->size;
+        uint32_t n = arr->iSize;
         if (n) {
             uint64_t cnt = n;
             do {
@@ -1138,7 +1138,7 @@ void BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Clear(Arr* arr, bool a
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
-        arr->size = 0;
+        arr->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Projectile_ImpactData_BSTArrayHeapAllocator_Clear

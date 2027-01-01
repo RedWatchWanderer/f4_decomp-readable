@@ -167,8 +167,8 @@ class NiAVObject : public NiRefObject
     NiTransform m_kPreviousWorld;
     NiCollisionObject* m_spCollisionObject;
     NiFlags m_uiFlags;
-    unsigned __int64 m_uiUserData;
-    float m_fFadeAmount;
+    unsigned __int64 uiUserData;
+    float fFadeAmount;
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
 
@@ -335,7 +335,7 @@ struct BGSBendableSpline : TESBoundObject
     struct SplineData
     {
         unsigned __int64 unk00, unk08;
-        unsigned int unk10;
+        unsigned int Color_b;
         float WindSensibility;
         float Flexibility;
     } Data;
@@ -344,7 +344,7 @@ struct BGSBendableSpline : TESBoundObject
 
 struct TESObjectLIGH : TESBoundObject
 {
-    unsigned __int64 unk68, unk70, unk78, unk80, unk88;
+    unsigned __int64 unk68, cModel, pTexturesA, pMaterialsA, pAddonsA;
     unsigned __int64 unk90;
     unsigned __int64 pSwapForm;
     unsigned __int64 unkA0;
@@ -609,11 +609,11 @@ struct TBO_InstanceData
     virtual void GetColorRemappingIndex();
     virtual void PostAttach3D(BSFadeNode *apNode, TESObjectREFR *apRef);
 
-    unsigned int m_uiRefCount;
-    void IncRefCount() { _InterlockedIncrement((long *)&m_uiRefCount); }
+    unsigned int uiRefCount;
+    void IncRefCount() { _InterlockedIncrement((long *)&uiRefCount); }
     void DecRefCount()
     {
-        if (_InterlockedDecrement((long *)&m_uiRefCount) == 0)
+        if (_InterlockedDecrement((long *)&uiRefCount) == 0)
             delete this;
     }
 };
@@ -1217,7 +1217,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                     if (pfadenode != nullptr)
                     {
                         BSFadeNode_CheckFadeRadius(pfadenode, Main_spWorldRoot->spCamera);
-                        pfadenode->m_uiUserData = (uint64)this;
+                        pfadenode->uiUserData = (uint64)this;
                         TESObjectREFR_CheckAnimsNeedTransformUpdates(this, pfadenode);
                     }
                 }

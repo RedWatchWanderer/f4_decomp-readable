@@ -135,10 +135,10 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 
@@ -163,12 +163,12 @@ private:
         BSFixedString name;
 
         void operator()(Renderer* renderer) const {
-            if (renderer->name == name)
+            if (renderer->strName == name)
                 result = renderer;
         }
     };
     unsigned char renderState[0x208];
-    BSFixedString name;
+    BSFixedString strName;
 };
 }
 
@@ -236,7 +236,7 @@ public:
     using NiRefObject::DeleteThis;
     static void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 16, true); }
     char pad010[0x60 - 0x10];
-    NiPoint3 m_kTranslate;
+    NiPoint3 m_kLocal_m_Translate;
     char pad06c[0x120 - 0x6c];
 };
 
@@ -263,12 +263,12 @@ namespace Interface3D {
 class Renderer {
 public:
     struct LightParams {
-        int type;
-        float spotFOV;
-        NiPoint3 lookAtPos;
-        NiPointer<NiAVObject> lookAtObject;
-        NiPointer<NiLight> light;
-        LightParams() : lookAtObject(0) {}
+        int Type;
+        float fSpotFOV;
+        NiPoint3 LookAtPos;
+        NiPointer<NiAVObject> spLookAtObject;
+        NiPointer<NiLight> spLight;
+        LightParams() : spLookAtObject(0) {}
     };
 
     char pad000[0x59];
@@ -288,17 +288,17 @@ void Interface3D::Renderer::MainScreen_AddSpotLight(NiPoint3 aTranslation, NiPoi
     NiLight *pLight = new NiPointLight;
     LightParams params;
     NiPoint3 kTranslate(aTranslation);
-    pLight->m_kTranslate.x = kTranslate.x;
-    pLight->m_kTranslate.y = kTranslate.y;
-    params.type = abCastShadows ? 1 : 0; // Q14: placed between the .y and .z stores to give the game's store order
-    pLight->m_kTranslate.z = kTranslate.z;
+    pLight->m_kLocal_m_Translate.x = kTranslate.x;
+    pLight->m_kLocal_m_Translate.y = kTranslate.y;
+    params.Type = abCastShadows ? 1 : 0; // Q14: placed between the .y and .z stores to give the game's store order
+    pLight->m_kLocal_m_Translate.z = kTranslate.z;
     pLight->m_kDiff = aDiffuse;
     pLight->m_kSpec = NiColor(aRadius, 0.0f, 0.0f);
     pLight->m_fDimmer = afDimmerVal;
-    params.light.Set(pLight);
-    params.spotFOV = aFOV;
-    params.lookAtPos = aLookAtPosition;
-    params.lookAtObject.Set(apLookAtObject);
+    params.spLight.Set(pLight);
+    params.fSpotFOV = aFOV;
+    params.LookAtPos = aLookAtPosition;
+    params.spLookAtObject.Set(apLookAtObject);
     MainLightsA.Add(params);
     NeedsLightSetup = true;
 }
@@ -410,12 +410,12 @@ public:
 };
 
 // The request handed to the queue at 0x1e0.
-struct Unknown_Request {
-    explicit Unknown_Request(int32_t newKind) { kind = newKind; }
-    ~Unknown_Request()
+struct Interface3D_Renderer_LightParams {
+    explicit Interface3D_Renderer_LightParams(int32_t newKind) { Type = newKind; }
+    ~Interface3D_Renderer_LightParams()
     {
-        if (unk20 && !_InterlockedDecrement(reinterpret_cast<long*>(&unk20->m_uiRefCount))) {
-            unk20->DeleteThis();
+        if (spLight && !_InterlockedDecrement(reinterpret_cast<long*>(&spLight->m_uiRefCount))) {
+            spLight->DeleteThis();
         }
     }
 
@@ -424,15 +424,15 @@ struct Unknown_Request {
         if (object) {
             _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
-        unk20 = object;
+        spLight = object;
     }
 
-    int32_t kind;
-    int32_t unk04;
+    int32_t Type;
+    int32_t fSpotFOV;
     uint64_t unk08;
     uint64_t unk10;
-    Unknown_Ref unk18;
-    NiRefObject* unk20;
+    Unknown_Ref spLookAtObject;
+    NiRefObject* spLight;
 };
 
 class LocalUnknown {
@@ -440,7 +440,7 @@ public:
     uint64_t unk00;
 };
 
-void BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(LocalUnknown* queue, Unknown_Request* request) throw();
+void BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(LocalUnknown* queue, Interface3D_Renderer_LightParams* request) throw();
 
 // The owner; the class is not identified yet.
 class Renderer {
@@ -449,29 +449,29 @@ public:
 
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t BackgroundFXInfosA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t CachedQuadsLock;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint16_t unk58;
-    bool unk5a;
+    bool NeedsLightSetupOffscreen;
     char unk5b;
-    int32_t unk5c;
+    int32_t bgmode;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
+    uint64_t spWorldAttachedElementRoot;
+    uint64_t spScreenAttachedElementRoot;
+    uint64_t spOffscreenElement;
+    uint64_t spDisplayGeometryA_pBuffer;
     uint64_t unk98;
     uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t pElementRequiringFullVieport;
+    uint64_t pHighlightedElement;
     uint64_t unkb8;
     uint64_t unkc0;
     uint64_t unkc8;
@@ -501,12 +501,12 @@ public:
     uint64_t unk188;
     uint64_t unk190;
     uint64_t unk198;
-    uint64_t unk1a0;
-    uint64_t unk1a8;
-    uint64_t unk1b0;
-    uint64_t unk1b8;
+    uint64_t spAccum;
+    uint64_t spCamera_PipboyAspect;
+    uint64_t spCamera_NativeAspect;
+    uint64_t spCamera_NativeAspect_LongRange;
     uint64_t unk1c0;
-    uint64_t unk1c8;
+    uint64_t MainLightsA_pBuffer;
     uint64_t unk1d0;
     uint64_t unk1d8;
 
@@ -523,14 +523,14 @@ void Renderer::Interface3D_Renderer_Offscreen_AddLight(const Unknown_Point& aTra
     }
     void* memory = MemoryManager_Instance_cbuffer.Allocate(0x190, 0x10, true);
     UnknownCopy* item = memory ? NiPointLight_ctor(memory) : nullptr;
-    Unknown_Request params(2);
+    Interface3D_Renderer_LightParams params(2);
     item->unk60 = Unknown_Point(aTranslation.x, aTranslation.y, aTranslation.z);
     item->unk12c = aDiffuse;
     item->unk138 = aSpecular;
     item->unk144 = afDimmerVal;
     params.SetObject(item);
     BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(&unk1e0, &params);
-    unk5a = true;
+    NeedsLightSetupOffscreen = true;
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_AddLight
 
@@ -607,11 +607,11 @@ extern const NiMatrix3 NiMatrix3_IDENTITY;
 
 class NiUpdateData {
 public:
-  float time;
-  NiCamera* camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+  float fTime;
+  NiCamera* pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
   NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+      : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
 class NiAVObject {
@@ -755,19 +755,19 @@ template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer(T* apObject) : pObject(apObject)
+    BSTSmartPointer(T* apObject) : pPtr(apObject)
     {
-        if (pObject)
-            _InterlockedIncrement(&pObject->iRefCount);
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->iRefCount);
     }
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement(&pOld->iRefCount) == 0)
             delete pOld;
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // src: PC_PDB_2019 (VatsEffectControl)
@@ -989,7 +989,7 @@ public:
 
     BSFixedString m_kName;
     NiTimeController* m_spControllers;
-    NiExtraDataContainer* m_pkExtra;
+    NiExtraDataContainer* pExtra;
 };
 
 class NiProperty : public NiObjectNET {
@@ -1033,10 +1033,10 @@ private:
     void SetupDisplay(BSGeometry* apGeometry);
 
 public:
-    void* unk000;
+    void* ColorFXInfosA_pBuffer;
     void* unk008;
     void* unk010;
-    void* unk018;
+    void* BackgroundFXInfosA_pBuffer;
     void* unk020;
     void* unk028;
     void* unk030;
@@ -1048,14 +1048,14 @@ public:
     void* unk060;
     void* unk068;
     void* unk070;
-    void* unk078;
-    void* unk080;
-    void* unk088;
-    void* unk090;
+    void* spWorldAttachedElementRoot;
+    void* spScreenAttachedElementRoot;
+    void* spOffscreenElement;
+    void* spDisplayGeometryA_pBuffer;
     void* unk098;
     void* unk0A0;
-    void* unk0A8;
-    void* unk0B0;
+    void* pElementRequiringFullVieport;
+    void* pHighlightedElement;
     void* unk0B8;
     void* unk0C0;
     void* unk0C8;
@@ -1085,15 +1085,15 @@ public:
     void* unk188;
     void* unk190;
     void* unk198;
-    void* unk1A0;
-    void* unk1A8;
-    void* unk1B0;
-    void* unk1B8;
+    void* spAccum;
+    void* spCamera_PipboyAspect;
+    void* spCamera_NativeAspect;
+    void* spCamera_NativeAspect_LongRange;
     void* unk1C0;
-    void* unk1C8;
+    void* MainLightsA_pBuffer;
     void* unk1D0;
     void* unk1D8;
-    void* unk1E0;
+    void* OffscreenLightsA_pBuffer;
     void* unk1E8;
     void* unk1F0;
     float fMenuDiffuseIntensity;
@@ -1191,9 +1191,9 @@ struct ImageEffects {
 class ImageSpaceManager {
 public:
     char pad00[0x18];
-    ImageEffects *pEffects;
+    ImageEffects *pEffectList_m_pBase;
     char pad20[0x68 - 0x20];
-    const ImageSpaceBaseData *pOverrideBaseData;
+    const ImageSpaceBaseData *pOverRideBaseData;
 };
 
 struct RenderState {
@@ -1238,7 +1238,7 @@ extern void BSGraphics_RenderTargetManager_ReleaseRenderTarget(RenderTargetManag
 extern void BSGraphics_RenderTargetManager_ReleaseDepthStencil(RenderTargetManager *self, int aDepthTarget);
 
 struct TraverseClosure {
-    Interface3D::Renderer *pThis;
+    Interface3D::Renderer *__this;
 };
 extern unsigned BSVisit_TraverseScenegraphGeometries_lambda_6c82a404(NiAVObject *apRoot, TraverseClosure &arVisitor);
 
@@ -1442,7 +1442,7 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
     case 2:
     case 3:
         if (spScreenAttachedElementRoot->IsFadeNode()) {
-            MenuEffect *pEffect = ImageSpaceManager_pInstance->pEffects->pMenuEffect;
+            MenuEffect *pEffect = ImageSpaceManager_pInstance->pEffectList_m_pBase->pMenuEffect;
             BSAutoReadLock lock(CachedQuadsLock);
             pEffect->pRenderer = this;
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, depth, BSGraphics::SRTM_NO_CLEAR, 0, false);
@@ -1475,7 +1475,7 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
     if (bOffscreen) {
         ImageSpaceManager *pimageSpaceManager = ImageSpaceManager_pInstance;
         ImageSpaceManager_PushEOFData(pimageSpaceManager);
-        const ImageSpaceBaseData *pOldData = pimageSpaceManager->pOverrideBaseData;
+        const ImageSpaceBaseData *pOldData = pimageSpaceManager->pOverRideBaseData;
         ImageSpaceManager_SetOverrideBaseData(pimageSpaceManager, &ImageSpaceManager_kInitBaseData);
         ImageSpaceManager_ResetToBaseData(pimageSpaceManager);
         CurrentRenderState().SetMode(2);
@@ -1509,31 +1509,31 @@ extern void BSReadWriteLock_LockForRead(BSReadWriteLock *);
 extern void BSReadWriteLock_UnlockRead(BSReadWriteLock *);
 class OldScreenEffectControl {
 public:
-  float uvOffsetX, uvOffsetY, burstAmount, brightness, vScanState, vScanRate;
-  float pulseIntensity, pulseRate, flickerMinDelay, flickerMaxDelay,
-      flickerMinDuration, flickerMaxDuration;
-  float flickerFrequency, flickerBrightness, vScanDelayMin, vScanDelayMax;
+  float UVOffset_x, UVOffset_y, fBurstAmount, fBrightness, fVScanState, fVScanRate;
+  float fPulseIntensity, fPulseRate, fFlickerMinDelay, fFlickerMaxDelay,
+      fFlickerMinDuration, fFlickerMaxDuration;
+  float fFlickerFrequency, fFlickerBrightness, fVScanDelayMin, fVScanDelayMax;
   void SetPulse(float first, float second) {
-    pulseIntensity = first;
-    pulseRate = second;
+    fPulseIntensity = first;
+    fPulseRate = second;
   }
   void SetFlicker(float first, float second) {
-    flickerFrequency = first;
-    flickerBrightness = second;
+    fFlickerFrequency = first;
+    fFlickerBrightness = second;
   }
   void SetFlickerDelay(float first, float second) {
-    flickerMinDelay = first;
-    flickerMaxDelay = second;
+    fFlickerMinDelay = first;
+    fFlickerMaxDelay = second;
   }
   void SetFlickerDuration(float first, float second) {
-    flickerMinDuration = first;
-    flickerMaxDuration = second;
+    fFlickerMinDuration = first;
+    fFlickerMaxDuration = second;
   }
   void SetVerticalScanDelay(float first, float second) {
-    vScanDelayMin = first;
-    vScanDelayMax = second;
+    fVScanDelayMin = first;
+    fVScanDelayMax = second;
   }
-  bool doScanlines;
+  bool bDoScanlines;
 };
 extern void OldScreenEffectControl_Update(OldScreenEffectControl *);
 namespace Interface3D {
@@ -1550,7 +1550,7 @@ struct ImageEffects {
 class ImageSpaceManager {
 public:
   char state[0x18];
-  ImageEffects *effects;
+  ImageEffects *pEffectList_m_pBase;
 };
 class ImageSpaceEffectParam;
 extern ImageSpaceManager *ImageSpaceManager_pInstance;
@@ -1623,16 +1623,16 @@ void Renderer::DrawPostFX() {
                              fPipboyFlickerDurationMax.uValue.f);
     pipfx.SetVerticalScanDelay(fPipboyVerticalScanDelayMin.uValue.f,
                                fPipboyVerticalScanDelayMax.uValue.f);
-    pipfx.vScanRate = fPipboyVerticalScanRate.uValue.f;
+    pipfx.fVScanRate = fPipboyVerticalScanRate.uValue.f;
     OldScreenEffectControl_Update(&pipfx);
     ImageSpaceEffectPipboyScreen_fScanlineFrequency =
-        pipfx.doScanlines ? fPipboyScanlineFrequency.uValue.f : 0.0f;
-    ImageSpaceEffectPipboyScreen_fBurstAmount = pipfx.burstAmount;
-    ImageSpaceEffectPipboyScreen_fVScanState = pipfx.vScanState;
-    ImageSpaceEffectPipboyScreen_fVHoldAmount = pipfx.uvOffsetY;
+        pipfx.bDoScanlines ? fPipboyScanlineFrequency.uValue.f : 0.0f;
+    ImageSpaceEffectPipboyScreen_fBurstAmount = pipfx.fBurstAmount;
+    ImageSpaceEffectPipboyScreen_fVScanState = pipfx.fVScanState;
+    ImageSpaceEffectPipboyScreen_fVHoldAmount = pipfx.UVOffset_y;
     BSShaderManager_St_fPipboyScreenDiffuseIntensityWA = fMenuDiffuseIntensityWA;
     BSShaderManager_St_fPipboyScreenEmitIntensityWA = fMenuEmitIntensityWA;
-    ImageSpaceEffectPipboyScreen_fBrightness = pipfx.brightness;
+    ImageSpaceEffectPipboyScreen_fBrightness = pipfx.fBrightness;
     int input, dest;
     dest = iCustomRenderTarget;
     if (dest == -1) {
@@ -1708,7 +1708,7 @@ void Renderer::DrawPostFX() {
                   dest, 0);
   } else if (postfx - 2u <= 1u) {
     int menuTarget = omsize == ::Interface3D::OM_PIPBOY ? 60 : 52;
-    MenuEffect *effect = ImageSpaceManager_pInstance->effects->menuEffect;
+    MenuEffect *effect = ImageSpaceManager_pInstance->pEffectList_m_pBase->menuEffect;
     ReadGuard guard(CachedQuadsLock);
     effect->renderer = this;
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, BSGraphics::SRTM_NO_CLEAR, 0, false);
@@ -1840,7 +1840,7 @@ public:
     virtual void DetachChild(NiAVObject *apChild);
 
     char pad08[0x98];
-    NiPoint3 worldTranslate;
+    NiPoint3 m_kWorld_m_Translate;
 };
 
 class NiCamera : public NiAVObject {
@@ -1851,11 +1851,11 @@ class ShadowSceneNode : public NiAVObject {
 
 class NiUpdateData {
 public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), pParent(0), uiFlags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), pParent(0), FadeNodeDepth(0) {}
     float fTime;
     NiCamera* pCamera;
     void *pParent;
-    unsigned uiFlags;
+    unsigned FadeNodeDepth;
 };
 
 class BSShaderAccumulator {
@@ -1874,11 +1874,11 @@ public:
     BSCullingProcess(NiVisibleArray *apVisibleSet);
     virtual ~BSCullingProcess();
 
-    bool bUseVirtualAppend;
-    NiVisibleArray *pVisibleSet;
-    NiCamera *pCamera;
+    bool m_bUseVirtualAppend;
+    NiVisibleArray *m_pkVisibleSet;
+    NiCamera *m_pkCamera;
     char pad020[0x158 - 0x20];
-    unsigned eCullMode;
+    unsigned kCullMode;
     char pad15c[0x1a0 - 0x15c];
 };
 
@@ -1945,9 +1945,9 @@ struct RenderTargetProperties {
 };
 
 struct RenderTargetManager {
-    RenderTargetProperties RenderTargetDataA[100];
+    RenderTargetProperties pRenderTargetDataA[100];
     char padc80[0xf88 - 0xc80];
-    float fWidthRatio;
+    float fDynamicWidthRatio;
 };
 
 
@@ -2083,11 +2083,11 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
     BSGraphics_State_SetCameraData(&BSGraphics_gState, apCamera, aCameraJitter, 0.0f, 1.0f);
 
     BSCullingProcess culler(0);
-    culler.eCullMode = BSGraphics::RASTER_STATE_CULL_MODE_NONE;
+    culler.kCullMode = BSGraphics::RASTER_STATE_CULL_MODE_NONE;
     BSCullingProcess_SetAccumulator(&culler, reinterpret_cast<NiAccumulator *>(spAccum.pObject));
-    culler.pCamera = apCamera;
+    culler.m_pkCamera = apCamera;
     spAccum->pActiveShadowSceneNode = apSSN;
-    spAccum->EyePosition = apCamera->worldTranslate;
+    spAccum->EyePosition = apCamera->m_kWorld_m_Translate;
     spAccum->eRenderMode = abUseForwardRenderer ? 0 : 0x18;
     spAccum->bRenderDecals = !abUseForwardRenderer;
 
@@ -2173,7 +2173,7 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
             BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 4, -1, BSGraphics::SRTM_NO_CLEAR);
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, BSGraphics::SRTM_CLEAR);
     } else {
-        unsigned uiWidth = static_cast<unsigned>(static_cast<float>(BSGraphics_gRenderTargetManager.RenderTargetDataA[static_cast<int>(auiTarget)].uiWidth) * BSGraphics_gRenderTargetManager.fWidthRatio);
+        unsigned uiWidth = static_cast<unsigned>(static_cast<float>(BSGraphics_gRenderTargetManager.pRenderTargetDataA[static_cast<int>(auiTarget)].uiWidth) * BSGraphics_gRenderTargetManager.fDynamicWidthRatio);
         BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, uiWidth == uPipboyTargetWidth_uValue_str ? 3 : 1, bClearDepthStencil ? BSGraphics::SRTM_INIT : 3, 0, false);
         if (apRoot == pElementRequiringFullVieport)
             BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(&BSGraphics_gRenderTargetManager);
@@ -2389,13 +2389,13 @@ class Renderer {
 private:
     void SetupDisplay(BSGeometry* apDisplay);
 
-    uint64_t unk00;
+    uint64_t ColorFXInfosA_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t BackgroundFXInfosA_pBuffer;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t CachedQuadsLock;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;

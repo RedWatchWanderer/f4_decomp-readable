@@ -81,18 +81,18 @@ CombatPtr* CombatPtr_ctor_CombatBehaviorThread(CombatPtr* record, const uint32_t
 // @f4 0x1409b3c20  game/ai/combat/CombatPtr.cpp:34
 // src: reasoned name. A position: a pointer to a base and an offset from it (-1 when the base itself is meant).
 struct BasedPosition {
-    char* const* base;  // 00
-    uint32_t offset;    // 08
+    char* const* pPointer;  // 00
+    uint32_t uiOffset;    // 08
 };
 
 // src: reasoned name. Resolves the position to an address.
 char* CombatPtr_GetObjectA(const BasedPosition* position)
 {
-    uint32_t offset = position->offset;
+    uint32_t offset = position->uiOffset;
     if (offset == 0xFFFFFFFF) {
-        return reinterpret_cast<char*>(const_cast<char**>(position->base));
+        return reinterpret_cast<char*>(const_cast<char**>(position->pPointer));
     }
-    return *position->base + offset;
+    return *position->pPointer + offset;
 }
 
 // @f4 0x1409b3c40  game/ai/combat/CombatPtr.cpp:42

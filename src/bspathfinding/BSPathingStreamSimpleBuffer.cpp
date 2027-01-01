@@ -70,12 +70,12 @@ class BSPathingStreamSimpleBufferRead;
 
 struct BSPathingStreamSimpleBufferRead {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasData(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
@@ -85,8 +85,8 @@ bool BSPathingStreamSimpleBufferRead_DoRead_bool(BSPathingStreamSimpleBufferRead
 {
     bool available = stream->HasData(sizeof(char));
     if (available) {
-        *arRetBool = *stream->cursor;
-        stream->cursor += sizeof(char);
+        *arRetBool = *stream->pPointer;
+        stream->pPointer += sizeof(char);
     }
     return available;
 }
@@ -98,12 +98,12 @@ class BSPathingStreamSimpleBufferRead;
 
 struct BSPathingStreamSimpleBufferRead {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasData(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
@@ -113,8 +113,8 @@ bool BSPathingStreamSimpleBufferRead_DoRead_char(BSPathingStreamSimpleBufferRead
 {
     bool available = stream->HasData(sizeof(unsigned char));
     if (available) {
-        *arRetChar = *stream->cursor;
-        stream->cursor += sizeof(unsigned char);
+        *arRetChar = *stream->pPointer;
+        stream->pPointer += sizeof(unsigned char);
     }
     return available;
 }
@@ -126,12 +126,12 @@ class BSPathingStreamSimpleBufferRead;
 
 struct BSPathingStreamSimpleBufferRead {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasData(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
@@ -141,8 +141,8 @@ bool BSPathingStreamSimpleBufferRead_DoRead_uchar(BSPathingStreamSimpleBufferRea
 {
     bool available = stream->HasData(sizeof(bool));
     if (available) {
-        *arRetByte = *reinterpret_cast<bool*>(stream->cursor);
-        stream->cursor += sizeof(bool);
+        *arRetByte = *reinterpret_cast<bool*>(stream->pPointer);
+        stream->pPointer += sizeof(bool);
     }
     return available;
 }
@@ -154,12 +154,12 @@ class BSPathingStreamSimpleBufferRead;
 
 struct BSPathingStreamSimpleBufferRead {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasData(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
@@ -169,8 +169,8 @@ bool BSPathingStreamSimpleBufferRead_DoRead_short(BSPathingStreamSimpleBufferRea
 {
     bool available = stream->HasData(sizeof(uint16_t));
     if (available) {
-        *arRetShort = *reinterpret_cast<uint16_t*>(stream->cursor);
-        stream->cursor += sizeof(uint16_t);
+        *arRetShort = *reinterpret_cast<uint16_t*>(stream->pPointer);
+        stream->pPointer += sizeof(uint16_t);
     }
     return available;
 }
@@ -182,12 +182,12 @@ class BSPathingStreamSimpleBufferRead;
 
 struct BSPathingStreamSimpleBufferRead {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasData(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
@@ -197,8 +197,8 @@ bool BSPathingStreamSimpleBufferRead_DoRead_ushort(BSPathingStreamSimpleBufferRe
 {
     bool available = stream->HasData(sizeof(int16_t));
     if (available) {
-        *arRetShort = *reinterpret_cast<int16_t*>(stream->cursor);
-        stream->cursor += sizeof(int16_t);
+        *arRetShort = *reinterpret_cast<int16_t*>(stream->pPointer);
+        stream->pPointer += sizeof(int16_t);
     }
     return available;
 }
@@ -210,12 +210,12 @@ class BSPathingStreamSimpleBufferRead;
 
 struct BSPathingStreamSimpleBufferRead {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasData(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
@@ -225,8 +225,8 @@ bool BSPathingStreamSimpleBufferRead_DoRead_int(BSPathingStreamSimpleBufferRead*
 {
     bool available = stream->HasData(sizeof(uint32_t));
     if (available) {
-        *arRetInt = *reinterpret_cast<uint32_t*>(stream->cursor);
-        stream->cursor += sizeof(uint32_t);
+        *arRetInt = *reinterpret_cast<uint32_t*>(stream->pPointer);
+        stream->pPointer += sizeof(uint32_t);
     }
     return available;
 }
@@ -238,12 +238,12 @@ class BSPathingStreamSimpleBufferRead;
 
 struct BSPathingStreamSimpleBufferRead {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasData(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
@@ -253,8 +253,8 @@ bool BSPathingStreamSimpleBufferRead_DoRead_uint(BSPathingStreamSimpleBufferRead
 {
     bool available = stream->HasData(sizeof(int32_t));
     if (available) {
-        *arRetInt = *reinterpret_cast<int32_t*>(stream->cursor);
-        stream->cursor += sizeof(int32_t);
+        *arRetInt = *reinterpret_cast<int32_t*>(stream->pPointer);
+        stream->pPointer += sizeof(int32_t);
     }
     return available;
 }
@@ -266,12 +266,12 @@ class BSPathingStreamSimpleBufferRead;
 
 struct BSPathingStreamSimpleBufferRead {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasData(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
@@ -281,8 +281,8 @@ bool BSPathingStreamSimpleBufferRead_DoRead_int64(BSPathingStreamSimpleBufferRea
 {
     bool available = stream->HasData(sizeof(uint64_t));
     if (available) {
-        *arRetInt = *reinterpret_cast<uint64_t*>(stream->cursor);
-        stream->cursor += sizeof(uint64_t);
+        *arRetInt = *reinterpret_cast<uint64_t*>(stream->pPointer);
+        stream->pPointer += sizeof(uint64_t);
     }
     return available;
 }
@@ -294,12 +294,12 @@ class BSPathingStreamSimpleBufferRead;
 
 struct BSPathingStreamSimpleBufferRead {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasData(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
@@ -309,8 +309,8 @@ bool BSPathingStreamSimpleBufferRead_DoRead_uint64(BSPathingStreamSimpleBufferRe
 {
     bool available = stream->HasData(sizeof(int64_t));
     if (available) {
-        *arRetUInt = *reinterpret_cast<int64_t*>(stream->cursor);
-        stream->cursor += sizeof(int64_t);
+        *arRetUInt = *reinterpret_cast<int64_t*>(stream->pPointer);
+        stream->pPointer += sizeof(int64_t);
     }
     return available;
 }
@@ -322,12 +322,12 @@ class BSPathingStreamSimpleBufferRead;
 
 struct BSPathingStreamSimpleBufferRead {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasData(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
@@ -337,8 +337,8 @@ bool BSPathingStreamSimpleBufferRead_DoRead_float(BSPathingStreamSimpleBufferRea
 {
     bool available = stream->HasData(sizeof(float));
     if (available) {
-        *arRetFloat = *reinterpret_cast<float*>(stream->cursor);
-        stream->cursor += sizeof(float);
+        *arRetFloat = *reinterpret_cast<float*>(stream->pPointer);
+        stream->pPointer += sizeof(float);
     }
     return available;
 }
@@ -350,12 +350,12 @@ class BSPathingStreamSimpleBufferRead;
 
 struct BSPathingStreamSimpleBufferRead {
     void* vtable;
-    char* begin;
-    char* cursor;
-    uint32_t size;
+    char* pBuffer;
+    char* pPointer;
+    uint32_t uiBufferSize;
     bool HasData(uint32_t count) const
     {
-        return cursor <= begin + size - count;
+        return pPointer <= pBuffer + uiBufferSize - count;
     }
 };
 
@@ -365,8 +365,8 @@ bool BSPathingStreamSimpleBufferRead_DoReadNumericID(BSPathingStreamSimpleBuffer
 {
     bool available = stream->HasData(sizeof(uint32_t));
     if (available) {
-        *arRetID = *reinterpret_cast<uint32_t*>(stream->cursor);
-        stream->cursor += sizeof(uint32_t);
+        *arRetID = *reinterpret_cast<uint32_t*>(stream->pPointer);
+        stream->pPointer += sizeof(uint32_t);
     }
     return available;
 }
@@ -400,7 +400,7 @@ void BSPathingStreamSimpleBufferRead_DoReadNumericID_bool(__int64 self)
 // @f4 0x1424f95e0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:214
 // src: modding community (BSFixedString: one pooled string)
 struct PathingStreamString {
-    const char* data;
+    const char* pData;
 };
 
 PathingStreamString* BSFixedString_ctor_char(PathingStreamString* string, const char* text);            // BSFixedString::BSFixedString(const char*)
@@ -410,13 +410,13 @@ void BSFixedString_dtor(PathingStreamString* string);                           
 // src: RTTI (.?AVBSPathingStreamSimpleBufferRead@@); fields from this function
 struct PathingStreamSimpleBufferReadView {
     void* vtable;
-    char* buffer;       // 08
-    char* cursor;       // 10
-    uint32_t size;      // 18
+    char* pBuffer;       // 08
+    char* pPointer;       // 10
+    uint32_t uiBufferSize;      // 18
 
     bool HasRoom(uint32_t bytes) const
     {
-        return cursor < buffer + size - bytes;
+        return pPointer < pBuffer + uiBufferSize - bytes;
     }
 };
 
@@ -426,14 +426,14 @@ bool BSPathingStreamSimpleBufferRead_DoRead_BSFixedString(PathingStreamSimpleBuf
 {
     bool ok = stream->HasRoom(4);
     if (ok) {
-        uint32_t length = *reinterpret_cast<uint32_t*>(stream->cursor);
-        stream->cursor += 4;
+        uint32_t length = *reinterpret_cast<uint32_t*>(stream->pPointer);
+        stream->pPointer += 4;
         ok = stream->HasRoom(length);
         if (ok) {
             PathingStreamString text;
-            BSFixedString_operator_assign_2(result, BSFixedString_ctor_char(&text, stream->cursor));
+            BSFixedString_operator_assign_2(result, BSFixedString_ctor_char(&text, stream->pPointer));
             BSFixedString_dtor(&text);
-            stream->cursor += length;
+            stream->pPointer += length;
         }
     }
     return ok;
@@ -696,20 +696,20 @@ bool BSPathingStreamSimpleBufferWrite_DoWrite_int64(BSPathingStreamSimpleBufferW
 struct ByteWriter
 {
     void* vtable;
-    uint8_t* buffer;
-    uint8_t* cursor;
-    uint32_t capacity;
+    uint8_t* pBuffer;
+    uint8_t* pPointer;
+    uint32_t uiBufferSize;
 
     bool BSPathingStreamSimpleBufferWrite_DoWrite_uint64(uint64_t aUInt);
 };
 
 bool ByteWriter::BSPathingStreamSimpleBufferWrite_DoWrite_uint64(uint64_t aUInt)
 {
-    bool fits = cursor <= buffer + (static_cast<size_t>(capacity) - sizeof(aUInt));
+    bool fits = pPointer <= pBuffer + (static_cast<size_t>(uiBufferSize) - sizeof(aUInt));
     if (fits)
     {
-        *reinterpret_cast<uint64_t*>(cursor) = aUInt;
-        cursor += sizeof(aUInt);
+        *reinterpret_cast<uint64_t*>(pPointer) = aUInt;
+        pPointer += sizeof(aUInt);
     }
     return fits;
 }
@@ -777,27 +777,27 @@ extern "C" void* imp_strcpy_s;
 
 struct Cls {
     uint8_t unk00[8];
-    uint64_t unk08;
-    char* __restrict unk10;
-    uint32_t unk18;
+    uint64_t pBuffer;
+    char* __restrict pPointer;
+    uint32_t uiBufferSize;
 };
 
 extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_BSFixedString(Cls* self, const char* arText)
 {
     int len = BSFixedString_QLength(arText);
     uint32_t uilength = static_cast<uint32_t>(len + 1);
-    uint64_t cap = self->unk18;
-    uint64_t r8 = cap + self->unk08;
-    char* cur = self->unk10;
+    uint64_t cap = self->uiBufferSize;
+    uint64_t r8 = cap + self->pBuffer;
+    char* cur = self->pPointer;
     r8 -= uilength;
     r8 -= 4;
     bool bret = cur < reinterpret_cast<char*>(r8);
     if (bret) {
         *reinterpret_cast<uint32_t*>(cur) = uilength;
-        self->unk10 += 4;
+        self->pPointer += 4;
         const char* src = BSFixedString_QString(arText);
-        reinterpret_cast<int(__cdecl*)(char*, size_t, const char*)>(imp_strcpy_s)(self->unk10, uilength, src);
-        self->unk10 += uilength;
+        reinterpret_cast<int(__cdecl*)(char*, size_t, const char*)>(imp_strcpy_s)(self->pPointer, uilength, src);
+        self->pPointer += uilength;
     }
     return bret;
 }

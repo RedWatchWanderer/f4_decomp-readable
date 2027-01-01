@@ -80,33 +80,33 @@ public:
 
 struct CombatController
 {
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
-    uint64_t unk040, unk048, unk050, unk058, unk060;
+    uint64_t unk000, unk008, unk010, Map_pTerminator, unk020, Map_pTable, Lock, unk038;
+    uint64_t pCombatGroup, pCombatState, pCombatInventory, pCombatBlackboard, pBehaviorController;
     BSPointerHandle<Actor> hAttacker;
     uint32_t hTarget_iBits;
-    uint64_t unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8;
-    uint64_t unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8;
-    uint64_t unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128;
-    uint64_t unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168;
+    uint64_t unk070, unk078, pCurrentCombatStyle, UpdateTimer, unk090, AimControllerArray_pBuffer, unk0a0, unk0a8;
+    uint64_t pActiveAimController, pCurrentAimController, ViewControllerArray_pBuffer, unk0c8, unk0d0, pActiveViewController, CombatAreaArray_pBuffer, unk0e8;
+    uint64_t unk0f0, pActiveCombatArea, TargetSelectorArray_pBuffer, unk108, unk110, spDefaultTargetSelector, pActiveTargetSelector, CombatObjectArray_pBuffer;
+    uint64_t unk130, unk138, unk140, unk148, unk150, BehaviorTreeMap_pTerminator, unk160, BehaviorTreeMap_pTable;
     uint64_t unk170;
-    Actor* pAttacker;
+    Actor* spCachedAttacker;
 };
 
 struct CombatBehaviorController
 {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, uiOwnerID, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60;
+    uint64_t unk00, unk08, unk10, ResourceMap_pTerminator, unk20, ResourceMap_pTable, ThreadArray_pBuffer, unk38;
+    uint64_t unk40, CurrentThreadStack_pBuffer, unk50, unk58, pDefaultThread;
     CombatController* pCombatController;
 };
 
 struct CombatBehaviorThread
 {
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
+    uint64_t Stack_pBuffer, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
     uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
     uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
     uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150;
+    uint64_t unk100, unk108, unk110, unk118, unk120, ContextPtr_pThread, unk130, pCurrentNode;
+    uint64_t pPreviousNode, unk148, unk150;
     CombatBehaviorController* pController;
 };
 
@@ -114,7 +114,7 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
 extern const BSFixedString FixedStrings_strArrowRelease;
 
-struct BGSEquipIndex { int32_t iIndex; };
+struct BGSEquipIndex { int32_t uiIndex; };
 
 class ActionInput
 {
@@ -122,7 +122,7 @@ public:
     struct Data
     {
         BGSEquipIndex EquipIndex;
-        Data(BGSEquipIndex aIdx) { EquipIndex.iIndex = aIdx.iIndex; }
+        Data(BGSEquipIndex aIdx) { EquipIndex.uiIndex = aIdx.uiIndex; }
     };
 };
 
@@ -142,16 +142,16 @@ public:
 class CombatProjectileAimController
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28;
+    uint64_t unk00, unk08, pCombatController, unk18, unk20, unk28;
     uint32_t uiOwnerID;
-    uint32_t uiFlags;
-    uint64_t unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70;
+    uint32_t Flags;
+    uint64_t UpdateTimer, pProjectile, unk48, unk50, unk58, unk60, unk68, unk70;
     uint64_t unk78, unk80, unk88, unk90, unk98, unkA0;
-    float fReleaseTime;
+    float fFireTime;
     uint32_t Range_fMinRange;
-    void SetBowDrawn() { uiFlags |= 0x100; }
-    float GetReleaseTime() const { return fReleaseTime; }
-    void SetReleaseTime(float f) { fReleaseTime = f; }
+    void SetBowDrawn() { Flags |= 0x100; }
+    float GetReleaseTime() const { return fFireTime; }
+    void SetReleaseTime(float f) { fFireTime = f; }
 };
 
 
@@ -199,7 +199,7 @@ void CombatBehaviorContextBow::BowDrawn()
         {
             CombatController* pCtrl = CombatBehaviorController_pCurrentThread->pController->pCombatController;
             BSPointerHandle<Actor> hAttacker = pCtrl->hAttacker;
-            Actor* pAttacker = pCtrl->pAttacker;
+            Actor* pAttacker = pCtrl->spCachedAttacker;
             CombatHandlePtr spattacker(pAttacker, pAttacker ? BSUntypedPointerHandle_21_5_hNull : hAttacker);
             CombatAnimation releaseAnim(spattacker, CombatAnimation::ANIM_BOW_RELEASE, ActionInput::Data(EquipIndex));
             float ftime = 0.0f;

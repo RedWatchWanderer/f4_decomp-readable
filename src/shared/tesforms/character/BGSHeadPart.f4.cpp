@@ -224,7 +224,7 @@ public:
   bool GetChunkData(char *);
   bool NextChunk();
   char pad0[0x2b8];
-  unsigned uiChunkSize;
+  unsigned m_actualChunkSize;
 };
 
 class TESModel {
@@ -333,7 +333,7 @@ public:
 };
 class TESCondition {
 public:
-  void *head;
+  void *pHead;
   void Load(TESFile *);
 };
 class BGSTextureSet;
@@ -430,9 +430,9 @@ bool BGSHeadPart::Load(TESFile *apFile) {
       break;
     case CHUNK_EDID: {
       MemoryContext context(0x62);
-      MemoryManager::AutoScrapBuffer scrap(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer scrap(apFile->m_actualChunkSize, 8);
       char *buffer = scrap.pPtr;
-      apFile->GetChunkData(buffer, apFile->uiChunkSize);
+      apFile->GetChunkData(buffer, apFile->m_actualChunkSize);
       SetFormEditorID(buffer);
       break;
     }

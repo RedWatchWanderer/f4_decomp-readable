@@ -127,11 +127,11 @@ public:
 private:
     struct Entry {
         int m_positionIndex;
-        int m_next;
+        int m_nextEntryIndex;
     };
 
     hkArray<hkVector4f> m_positions;
-    hkPointerMap<hkUint32, int> m_hashToEntry;
+    hkPointerMap<hkUint32, int> m_hashMap;
     hkArray<Entry> m_entries;
 };
 
@@ -143,33 +143,33 @@ int hkFindUniquePositionsUtil::addPosition(const hkVector4f& pos)
     const hkUint32 z = _mm_cvtsi128_si32(_mm_shuffle_epi32(bits, 0xaa));
     const hkUint32 x = _mm_cvtsi128_si32(bits);
     const hkUint32 hash = (((y << 16) | (y >> 16)) ^ _rotr(z, 3) ^ x) & ~1u;
-    const hkPointerMap<hkUint32, int>::Iterator key = m_hashToEntry.findKey(hash);
+    const hkPointerMap<hkUint32, int>::Iterator key = m_hashMap.findKey(hash);
     const int positionIndex = m_positions.getSize();
 
-    if (!m_hashToEntry.isValid(key)) {
+    if (!m_hashMap.isValid(key)) {
         m_positions.pushBack(pos);
         const int entryIndex = m_entries.getSize();
         Entry& appended = m_entries.expandOne();
         appended.m_positionIndex = positionIndex;
-        appended.m_next = -1;
-        m_hashToEntry.insert(hash, entryIndex);
+        appended.m_nextEntryIndex = -1;
+        m_hashMap.insert(hash, entryIndex);
     } else {
-        const int headIndex = m_hashToEntry.getValue(key);
+        const int headIndex = m_hashMap.getValue(key);
         const Entry* entry = &m_entries[headIndex];
         do {
             if (m_positions[entry->m_positionIndex].allExactlyEqual<3>(pos))
                 return entry->m_positionIndex;
-            if (entry->m_next < 0) {
+            if (entry->m_nextEntryIndex < 0) {
                 m_positions.pushBack(pos);
                 const int entryIndex = m_entries.getSize();
                 Entry& appended = m_entries.expandOne();
                 Entry& head = m_entries[headIndex];
                 appended.m_positionIndex = positionIndex;
-                appended.m_next = head.m_next;
-                head.m_next = entryIndex;
+                appended.m_nextEntryIndex = head.m_nextEntryIndex;
+                head.m_nextEntryIndex = entryIndex;
                 break;
             }
-            entry = &m_entries[entry->m_next];
+            entry = &m_entries[entry->m_nextEntryIndex];
         } while (true);
     }
     return positionIndex;
@@ -202,7 +202,7 @@ public:
     struct Pair
     {
         K key;
-        V value;
+        V val;
     };
 
     Dummy* findKey(K key) const;
@@ -233,7 +233,7 @@ public:
     struct Entry
     {
         int m_positionIndex;    // 0x00
-        int m_next;             // 0x04
+        int m_nextEntryIndex;             // 0x04
     };
 
     int findPosition(const hkVector4f& pos) const;
@@ -255,15 +255,15 @@ int hkFindUniquePositionsUtil::findPosition(const hkVector4f& pos) const
     const int index = (int)(size_t)m_hashMap.findKey(hash);
     if (index <= m_hashMap.m_hashMod)
     {
-        const Entry* entry = &m_entries.m_data[(int)m_hashMap.m_elem[index].value];
+        const Entry* entry = &m_entries.m_data[(int)m_hashMap.m_elem[index].val];
         for (;;)
         {
             const __m128 eq = _mm_cmpeq_ps(m_positions.m_data[entry->m_positionIndex].m_quad, pos.m_quad);
             if ((_mm_movemask_ps(eq) & 7) == 7)
                 return entry->m_positionIndex;
-            if (entry->m_next < 0)
+            if (entry->m_nextEntryIndex < 0)
                 break;
-            entry = &m_entries.m_data[entry->m_next];
+            entry = &m_entries.m_data[entry->m_nextEntryIndex];
         }
     }
     return -1;
@@ -339,21 +339,21 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 LocalHashSlot* hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -363,7 +363,7 @@ LocalHashSlot* hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve(LocalHashTabl
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -372,22 +372,22 @@ LocalHashSlot* hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve(LocalHashTabl
 namespace ns_hkArray_expandOne_hkFindUniquePositionsUtil {
 struct QwordArray;
 
-struct LocalQwordArray {
-    uint64_t* data;
-    int32_t size;
-    uint32_t flags;
+struct hkArray_hkFindUniquePositionsUtil_Entry {
+    uint64_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-uint64_t* hkArray_expandOne_hkFindUniquePositionsUtil(LocalQwordArray* array)
+uint64_t* hkArray_expandOne_hkFindUniquePositionsUtil(hkArray_hkFindUniquePositionsUtil_Entry* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 8);
 
-    uint64_t* slot = &array->data[array->size];
-    array->size++;
+    uint64_t* slot = &array->m_data[array->m_size];
+    array->m_size++;
     return slot;
 }
 }   // namespace ns_hkArray_expandOne_hkFindUniquePositionsUtil

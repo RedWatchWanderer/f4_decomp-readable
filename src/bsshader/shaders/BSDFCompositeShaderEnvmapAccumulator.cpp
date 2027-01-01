@@ -155,15 +155,15 @@ namespace BSGraphics
     };
 }
 
-struct UsedTextureEntry
+struct BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo
 {
-    BSGraphics::Texture* texture;
-    uint32_t refCount;
-    uint32_t creationFrame;
+    BSGraphics::Texture* pTexture;
+    uint32_t uiCreationFrame;
+    uint32_t uiLastUsed;
 };
 
 extern BSGraphics::Texture* BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
-extern UsedTextureEntry* BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
+extern BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo* BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
 extern uint32_t* BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;
 extern uint32_t BSDFCompositeShaderEnvmapAccumulator_firstTextureAddedCount;
 extern uint32_t BSDFCompositeShaderEnvmapAccumulator_currentTextureIdxValue;
@@ -202,8 +202,8 @@ unsigned int Texture::AssignUsedTexture(BSGraphics::Texture* apTexture)
             if (previous > guard)
             {
                 uint32_t index = BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd[0];
-                UsedTextureEntry* candidateEntry = &BSDFCompositeShaderEnvmapAccumulator_sliceInfo[index];
-                BSGraphics::Texture* curTexture = candidateEntry->texture;
+                BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo* candidateEntry = &BSDFCompositeShaderEnvmapAccumulator_sliceInfo[index];
+                BSGraphics::Texture* curTexture = candidateEntry->pTexture;
                 if (curTexture != 0)
                     bIsCompatible = BSGraphics::Renderer::CheckCompatibleWithArray(apTexture, curTexture);
                 else
@@ -223,13 +223,13 @@ unsigned int Texture::AssignUsedTexture(BSGraphics::Texture* apTexture)
             result = index;
             if (index != 0xff)
             {
-                UsedTextureEntry* cur = &BSDFCompositeShaderEnvmapAccumulator_sliceInfo[index];
-                cur->creationFrame = BSShaderManager_St_uiFrameCount;
-                if (cur->texture != apTexture || cur->refCount != apTexture->uiRefCount)
+                BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo* cur = &BSDFCompositeShaderEnvmapAccumulator_sliceInfo[index];
+                cur->uiLastUsed = BSShaderManager_St_uiFrameCount;
+                if (cur->pTexture != apTexture || cur->uiCreationFrame != apTexture->uiRefCount)
                 {
                     BSGraphics_gRenderer.IncRef(apTexture);
-                    cur->texture = apTexture;
-                    cur->refCount = apTexture->uiRefCount;
+                    cur->pTexture = apTexture;
+                    cur->uiCreationFrame = apTexture->uiRefCount;
                     unsigned int slot = static_cast<unsigned int>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&BSDFCompositeShaderEnvmapAccumulator_currentTextureIdxValue), static_cast<long>(guard)));
                     BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd[slot] = index;
                 }
@@ -323,10 +323,10 @@ TwoPointers* BSDFCompositeShaderEnvmapAccumulator_BSCubeMapSliceInfo_ctor(TwoPoi
 
 // @f4 0x14289cca0
 struct Obj {
-    int m_value;
+    int Value;
 };
 
-void BSTAtomicValue_unsigned_int_default_ctor_closure(Obj* self) { self->m_value = 0; }
+void BSTAtomicValue_unsigned_int_default_ctor_closure(Obj* self) { self->Value = 0; }
 
 // @f4 0x14289ccb0  bsgraphics/win32/BSGraphicsRenderer.inl:617
 struct CompareRecord {

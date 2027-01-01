@@ -42,15 +42,15 @@ float QInvalidStation();
 
 class PipboyManager {
 public:
-    uint64_t m000, m008, m010, m018, m020, m028, m030, m038;
-    uint64_t m040, m048, m050, m058, m060, m068, m070, m078;
+    uint64_t m000, m008, m010, m018, m020, m028, m030, spDebugModeGeom;
+    uint64_t m040, m048, m050, m058, m060, m068, _3DModelManager_LoadedModelsA_pBuffer, m078;
     uint64_t m080, m088, m090, m098, m0A0, m0A8, m0B0, m0B8;
-    uint64_t m0C0, m0C8, m0D0, m0D8, m0E0, m0E8, m0F0, m0F8;
-    uint64_t m100, m108, m110, m118, m120, m128, m130, m138;
-    uint64_t m140, m148, m150, m158, m160, m168, m170, m178;
-    uint64_t m180, m188, m190, m198, m1A0;
+    uint64_t m0C0, m0C8, m0D0, m0D8, _3DModelManager_PreviousInput, _3DModelManager_spLoadTask, _3DModelManager_pTempRef, _3DModelManager_spOriginalExtra;
+    uint64_t _3DModelManager_str3DRendererName, _3DModelManager_QueuedDisplayItem_pObject, _3DModelManager_QueuedDisplayItem_spStackData, m118, _3DModelManager_pItemBase, m128, m130, m138;
+    uint64_t m140, _3DModelManager_DisableRendererUsers_pTerminator, m150, _3DModelManager_DisableRendererUsers_pTable, m160, m168, m170, m178;
+    uint64_t pHolotapeToLoad, pTerminalToLoad, strMenuToOpen, strOpenAnimEvent, strCloseAnimEvent;
     uint32_t eLoweringReason;
-    PipboyRadioController radioController;
+    PipboyRadioController RadioController;
 };
 
 class BGSNote;
@@ -92,7 +92,7 @@ void PipboyRadioMenu::ToggleRadioMode()
     } else {
         BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kRadioModeOff, ActionInput::AP_TRY);
         if (RadioManager::QCurrentPlayerFreq() == RadioManager::QInvalidStation()) {
-            PipboyRadioController& controller = BSTSingletonSDMBase_pinstanceS_PipboyManager->radioController;
+            PipboyRadioController& controller = BSTSingletonSDMBase_pinstanceS_PipboyManager->RadioController;
             float offset = (BGSAudio_QPipboyRadioMaxFrequency() - BGSAudio_QPipboyRadioMinFrequency()) * 0.5f;
             float freq = BGSAudio_QPipboyRadioMinFrequency() + offset;
             controller.SetRadioStation(freq, false);

@@ -79,9 +79,9 @@ namespace ns_MainMenu_dtor {
 struct MenuResource;
 struct MenuResourceBinding
 {
-    MenuResource* resource;
+    MenuResource* spGamebryoTexture;
     void* resourceSource;
-    const char* resourceName;
+    const char* TexturePath;
 };
 
 struct MenuEventDispatcher;
@@ -204,7 +204,7 @@ public:
 // A movie being played.  src: reasoned (the state at +30)
 struct PlayingMovie {
     uint8_t pad00[0x30];
-    int state;                      // +30, 2 while it plays
+    int ePlayingState;                      // +30, 2 while it plays
 };
 
 // Plays Bink movies.  src: PC_PDB_2019 (class name); layout src: reasoned (the playing movie at +18)
@@ -214,7 +214,7 @@ public:
     bool PlayBackground(const Movie::PlaybackSettings& settings);
 
     uint8_t pad00[0x18];
-    PlayingMovie* currentMovie;     // +18
+    PlayingMovie* pCurrentMovie;     // +18
 };
 // The movie player.  src: reasoned
 extern MoviePlayer* pMoviePlayer;
@@ -356,7 +356,7 @@ void MainMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
         InvokeSetAllowSkip(true, bMainBinkShown);
     }
     if (bTEMPEnableMainMenuBink.uValue.b
-        && !(pMoviePlayer->currentMovie && pMoviePlayer->currentMovie->state == 2) && !bMainBinkShown) {
+        && !(pMoviePlayer->pCurrentMovie && pMoviePlayer->pCurrentMovie->ePlayingState == 2) && !bMainBinkShown) {
         Movie::PlaybackSettings settings;
         settings = Movie::PlaybackSettings::Create(("MainMenuLoop.bk2"), 0x30, 0, 1);
         settings.bLoop = 1;
@@ -536,10 +536,10 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
 
 // @f4 0x1412a1ea0  game/interface/menus/MainMenu.cpp:2571
 namespace ns_MainMenu_UpdateDLCList {
-struct MovieValue {
-    void* data;
-    uint32_t type;
-    bool NeedsRelease() const { return ((type >> 6) & 1) != 0; }
+struct Scaleform_GFx_Value {
+    void* pObjectInterface;
+    uint32_t Type;
+    bool NeedsRelease() const { return ((Type >> 6) & 1) != 0; }
 };
 
 struct MainMenu {
@@ -557,21 +557,21 @@ union ArgSlot {
     uint64_t wide[2];
 };
 
-void Scaleform_GFx_Value_ObjectInterface_Invoke(void* movie, void* object, void* unused, const char* name, MovieValue* result, uint64_t argc, bool isBool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* data, MovieValue* value, uint64_t arg);
+void Scaleform_GFx_Value_ObjectInterface_Invoke(void* movie, void* object, void* unused, const char* name, Scaleform_GFx_Value* result, uint64_t argc, bool isBool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* data, Scaleform_GFx_Value* value, uint64_t arg);
 
 // Calls the "updateDLCList" movie method with the given flag.
 void MainMenu::UpdateDLCList(bool aSelectedOnly)
 {
     ArgSlot arg;
     arg.flag = aSelectedOnly;
-    MovieValue result;
-    result.data = 0;
-    result.type = 2;
+    Scaleform_GFx_Value result;
+    result.pObjectInterface = 0;
+    result.Type = 2;
     bool isBool = (MenuObj_Type & 0x8f) == 10;
     Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj_pObjectInterface, MenuObj_mValue, 0, "updateDLCList", &result, 1, isBool);
     if (result.NeedsRelease()) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(result.data, &result, arg.raw);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(result.pObjectInterface, &result, arg.raw);
     }
 }
 }   // namespace ns_MainMenu_UpdateDLCList
@@ -668,7 +668,7 @@ void MainMenu::ContinueLastSavedGame()
 // @f4 0x1412a23e0  game/interface/menus/MainMenu.cpp:2265
 struct Form {
     uint8_t unk00[0x1a];
-    uint8_t type;                   // 0x1a
+    uint8_t cFormType;                   // 0x1a
 };
 
 struct Player {
@@ -701,7 +701,7 @@ void MainMenu::StartNewGame()
     uint32_t uimainQuestID = 0;
     sscanf_s(sCharGenQuest_G_uValue_str, "%x", &uimainQuestID);
     Form* form = TESForm_GetFormByNumericID(uimainQuestID);
-    if (form && form->type == 0x50) {
+    if (form && form->cFormType == 0x50) {
         uint8_t flag = 0;
         if (TESQuest_EnsureQuestStarted(form, &flag, true)) {
             Player* player = pPlayer_2;
@@ -1148,7 +1148,7 @@ public:
     char pad40[0x27a - 0x40];
     bool bAllowSkip;                 // +0x27a
     char pad27b[2];
-    bool bShowingEngagementPrompt;   // +0x27d
+    bool ShouldDebounceMainListPress;   // +0x27d
 private:
     void InvokeSetAllowSkip(bool abAllowSkip, bool abForce) throw();
     void ShowEngagementPrompt();
@@ -1157,7 +1157,7 @@ private:
 void MainMenu::ShowEngagementPrompt()
 {
     MemoryContextScope scope(0x44);
-    bShowingEngagementPrompt = true;
+    ShouldDebounceMainListPress = true;
     BSSystemUtility::QInstance().bShowingEngagementPrompt = false;
     nsMainMenu_MenuReadyForInput = false;
     MenuObj.Invoke("SetToSplashScreen");
@@ -1327,12 +1327,12 @@ namespace ns_LoginFunctions_PopulateEmail {
 // LoginFunctions::PopulateEmail(char const* apEmail)
 
 struct NameParts {
-    uint16_t length;
-    uint16_t flags;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
-struct ParsedName {
-    char* text;
+struct BSStringT_char_1 {
+    char* pString;
     union {
         uint32_t packed;
         NameParts parts;
@@ -1340,9 +1340,9 @@ struct ParsedName {
 };
 
 struct Value {
-    void* first;
-    uint32_t flags;
-    void* third;
+    void* pObjectInterface;
+    uint32_t Type;
+    void* mValue;
 };
 
 union ShiftedFlags {
@@ -1352,7 +1352,7 @@ union ShiftedFlags {
 
 struct ObjectInterface {
     uint64_t unk00;
-    void* handler;
+    void* pMovieRoot;
 };
 
 extern char* LoginFunctions_strDefaultEmail;
@@ -1364,7 +1364,7 @@ extern void* LoginFunctions_LoginObj_mValue_IValue;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-void BSStringT_char_1_DynamicMemoryManagementPol_Set(ParsedName* output, void const* input, bool flag);
+void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1* output, void const* input, bool flag);
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 void UIUtils_CreateManagedString(void* handler, Value* result, const char* name);
@@ -1374,18 +1374,18 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* first, Value* resul
 namespace LoginFunctions {
 void PopulateEmail(char const* apEmail)
 {
-    ParsedName parsed;
-    parsed.text = nullptr;
+    BSStringT_char_1 parsed;
+    parsed.pString = nullptr;
     parsed.packed = 0;
 
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&parsed, apEmail, false);
 
-    uint16_t first = parsed.parts.length;
+    uint16_t first = parsed.parts.sLen;
     char* previous = LoginFunctions_strDefaultEmail;
-    char* text = parsed.text;
+    char* text = parsed.pString;
     LoginFunctions_strDefaultEmail = text;
     LoginFunctions_strDefaultEmail_sLen = first;
-    uint16_t second = parsed.parts.flags;
+    uint16_t second = parsed.parts.sMaxLen;
     LoginFunctions_strDefaultEmail_sMaxLen = second;
 
     if (previous != nullptr)
@@ -1396,18 +1396,18 @@ void PopulateEmail(char const* apEmail)
     }
 
     Value tempVal;
-    tempVal.first = nullptr;
-    tempVal.flags = 0;
+    tempVal.pObjectInterface = nullptr;
+    tempVal.Type = 0;
 
-    UIUtils_CreateManagedString(LoginFunctions_LoginObj->handler, &tempVal,
+    UIUtils_CreateManagedString(LoginFunctions_LoginObj->pMovieRoot, &tempVal,
                   LoginFunctions_strDefaultEmail != nullptr ? LoginFunctions_strDefaultEmail : "");
 
     Scaleform_GFx_Value_ObjectInterface_SetMember(LoginFunctions_LoginObj, LoginFunctions_LoginObj_mValue_IValue, "DefaultEmail", &tempVal, (LoginFunctions_LoginObj_Type & 0x8f) == 0xa);
 
     ShiftedFlags shifted;
-    shifted.value = tempVal.flags >> 6;
+    shifted.value = tempVal.Type >> 6;
     if ((shifted.bytes[0] & 1) != 0)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(tempVal.first, &tempVal, tempVal.third);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(tempVal.pObjectInterface, &tempVal, tempVal.mValue);
 }
 }
 }   // namespace ns_LoginFunctions_PopulateEmail
@@ -1534,19 +1534,19 @@ struct AuthCallback
     AuthCallback* unk18;
 };
 
-struct LogArg
+struct Scaleform_GFx_Value
 {
-    void* unk00;
-    uint32_t unk08;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    void* unk10;
-    void* unk18;
+    void* mValue;
+    void* DataAux;
 };
 
 union Storage
 {
     AuthCallback callback;
-    LogArg args[2];
+    Scaleform_GFx_Value args[2];
 };
 
 class LoginFunctions
@@ -1577,29 +1577,29 @@ void LoginFunctions::SteamAuthLinkCallback(int)
     if (!LoginFunctions_bLoginNeedsLink)
         return;
 
-    LogArg* args = storage.args;
-    args[1].unk10 = "FAILED_TO_LINK_TO_STEAM";
-    args[1].unk18 = args[0].unk18;
+    Scaleform_GFx_Value* args = storage.args;
+    args[1].mValue = "FAILED_TO_LINK_TO_STEAM";
+    args[1].DataAux = args[0].DataAux;
     bool flag = (LoginFunctions_LoginObj_Type & 0x8f) == 0xa;
-    args[1].unk08 = 6;
-    args[0].unk00 = 0;
-    args[0].unk08 = 0;
-    args[1].unk00 = 0;
+    args[1].Type = 6;
+    args[0].pObjectInterface = 0;
+    args[0].Type = 0;
+    args[1].pObjectInterface = 0;
 
     Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_LoginObj, LoginFunctions_LoginObj_mValue_IValue, 0, "ShowLoginScreen", args, 2, flag);
 
-    LogArg* current = args + 2;
+    Scaleform_GFx_Value* current = args + 2;
     int count = 1;
     do
     {
-        uint32_t bits = current[-1].unk08;
+        uint32_t bits = current[-1].Type;
         --current;
         if ((uint8_t)(bits >> 6) & 1)
         {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(current->unk00, current, current->unk10);
-            current->unk00 = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(current->pObjectInterface, current, current->mValue);
+            current->pObjectInterface = 0;
         }
-        current->unk08 = 0;
+        current->Type = 0;
         --count;
     } while (count >= 0);
 }
@@ -1609,36 +1609,36 @@ void LoginFunctions::SteamAuthLinkCallback(int)
 namespace ns_LoginFunctions_MessageOfTheDayCallback {
 struct MovieContext;
 
-struct MovieObjectInterface {
+struct Scaleform_GFx_Value_ObjectInterface {
     const void* dispatch;
-    MovieContext* context;
+    MovieContext* pMovieRoot;
 };
 
-struct MovieValue {
-    MovieObjectInterface* interface;
-    uint32_t type;
-    void* data;
+struct Scaleform_GFx_Value {
+    Scaleform_GFx_Value_ObjectInterface* pObjectInterface;
+    uint32_t Type;
+    void* mValue;
 
-    MovieValue() : interface(nullptr), type(0) {}
+    Scaleform_GFx_Value() : pObjectInterface(nullptr), Type(0) {}
 };
 
-extern MovieValue LoginFunctions_ManagerObj;
+extern Scaleform_GFx_Value LoginFunctions_ManagerObj;
 
-void UIUtils_CreateManagedString(MovieContext*, MovieValue*);
-bool Scaleform_GFx_Value_ObjectInterface_Invoke(MovieObjectInterface*, void*, MovieValue*, const char*,
-                   const MovieValue*, size_t, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieObjectInterface*, MovieValue*, void*);
+void UIUtils_CreateManagedString(MovieContext*, Scaleform_GFx_Value*);
+bool Scaleform_GFx_Value_ObjectInterface_Invoke(Scaleform_GFx_Value_ObjectInterface*, void*, Scaleform_GFx_Value*, const char*,
+                   const Scaleform_GFx_Value*, size_t, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Scaleform_GFx_Value_ObjectInterface*, Scaleform_GFx_Value*, void*);
 
 void LoginFunctions_MessageOfTheDayCallback(int32_t aeResult)
 {
-    if (aeResult == BSPlatform::BNET_SUCCESS && ((LoginFunctions_ManagerObj.type & 0x8fu) - 8u) <= 3u) {
-        MovieValue arg;
-        UIUtils_CreateManagedString(LoginFunctions_ManagerObj.interface->context, &arg);
-        Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_ManagerObj.interface, LoginFunctions_ManagerObj.data, nullptr,
-                       "SetMotd", &arg, 1, (LoginFunctions_ManagerObj.type & 0x8f) == 10);
+    if (aeResult == BSPlatform::BNET_SUCCESS && ((LoginFunctions_ManagerObj.Type & 0x8fu) - 8u) <= 3u) {
+        Scaleform_GFx_Value arg;
+        UIUtils_CreateManagedString(LoginFunctions_ManagerObj.pObjectInterface->pMovieRoot, &arg);
+        Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_ManagerObj.pObjectInterface, LoginFunctions_ManagerObj.mValue, nullptr,
+                       "SetMotd", &arg, 1, (LoginFunctions_ManagerObj.Type & 0x8f) == 10);
 
-        if (static_cast<uint8_t>(arg.type >> 6) & 1) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(arg.interface, &arg, arg.data);
+        if (static_cast<uint8_t>(arg.Type >> 6) & 1) {
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(arg.pObjectInterface, &arg, arg.mValue);
         }
     }
 }
@@ -1651,20 +1651,20 @@ extern "C" void* std_Func_impl_vftable_Callable_fun_char;
 extern "C" void LoginFunctions_MessageOfTheDayCallback();
 extern "C" void BSPlatform_BSBethesdaPlatform_GetMOTDAsync(void* self, void* func);
 
-struct FuncImpl {
+struct std_function_void_BSPlatform_BNetResult_unsigned___int64_char {
     void* vtable;
     void* callable;
     uint64_t unk10;
-    void* self;
+    void* _Impl;
 };
 
 extern "C" void LoginFunctions_GetMessageOfTheDay()
 {
     void* self = BSTSingletonSDMBase_pinstanceS_BSPlatform;
-    FuncImpl impl;
+    std_function_void_BSPlatform_BNetResult_unsigned___int64_char impl;
     impl.vtable = &std_Func_impl_vftable_Callable_fun_char;
     impl.callable = &LoginFunctions_MessageOfTheDayCallback;
-    impl.self = &impl;
+    impl._Impl = &impl;
     BSPlatform_BSBethesdaPlatform_GetMOTDAsync(self, &impl);
 }
 }   // namespace ns_LoginFunctions_GetMessageOfTheDay
@@ -1898,17 +1898,17 @@ void* BSSystemUtility_QInstance();
 void LoginFunctions_SteamAuthLinkCallback();
 void BSSystemUtility_AuthenticateUser(void* object);
 
-struct Object
+struct BSSystemUtility
 {
     uint8_t unknown000[0xa8];
-    void* handler;
+    void* pUserAuthNotificationCallback;
 };
 
 void LoginFunctions_LinkAccount()
 {
-    Object* first = static_cast<Object*>(BSSystemUtility_QInstance());
-    first->handler = LoginFunctions_SteamAuthLinkCallback;
-    Object* second = static_cast<Object*>(BSSystemUtility_QInstance());
+    BSSystemUtility* first = static_cast<BSSystemUtility*>(BSSystemUtility_QInstance());
+    first->pUserAuthNotificationCallback = LoginFunctions_SteamAuthLinkCallback;
+    BSSystemUtility* second = static_cast<BSSystemUtility*>(BSSystemUtility_QInstance());
     BSSystemUtility_AuthenticateUser(second);
 }
 }   // namespace ns_LoginFunctions_LinkAccount
@@ -1927,10 +1927,10 @@ public:
         void ObjectRelease(Value* pValue, void* pData);
     };
 
-    ObjectInterface* m_pInterface;   // 0x00
-    unsigned int m_uiType;           // 0x08
+    ObjectInterface* pObjectInterface;   // 0x00
+    unsigned int Type;           // 0x08
     char m_pad00c[4];                // 0x0c
-    void* m_pData;                   // 0x10
+    void* mValue;                   // 0x10
 };
 }}
 
@@ -1952,16 +1952,16 @@ namespace LoginFunctions
         }
 
         Scaleform::GFx::Value usernameVal;
-        usernameVal.m_pInterface = NULL;
-        usernameVal.m_uiType = 6;
-        usernameVal.m_pData = sBNetDeveloperUsername_uValue_str;
+        usernameVal.pObjectInterface = NULL;
+        usernameVal.Type = 6;
+        usernameVal.mValue = sBNetDeveloperUsername_uValue_str;
 
         LoginFunctions_LoginObj->Invoke(LoginFunctions_LoginObj_mValue_IValue, NULL, "ShowLoginScreen", &usernameVal, 1,
                               (LoginFunctions_LoginObj_Type & 0x8f) == 0xa);
 
-        const bool bNeedsRelease = ((usernameVal.m_uiType >> 6) & 1) != 0;
+        const bool bNeedsRelease = ((usernameVal.Type >> 6) & 1) != 0;
         if (bNeedsRelease)
-            usernameVal.m_pInterface->ObjectRelease(&usernameVal, usernameVal.m_pData);
+            usernameVal.pObjectInterface->ObjectRelease(&usernameVal, usernameVal.mValue);
     }
 }
 }   // namespace ns_LoginFunctions_DoStandardLogin
@@ -2016,10 +2016,10 @@ extern "C" void LoginFunctions_LoginCallback(int aeResult)
 
 // @f4 0x1412a4130  game/interface/menus/MainMenu.cpp:1075
 namespace ns_LoginFunctions_LinkFirstPartyToBnet {
-struct Manager
+struct BSSystemUtility
 {
     char pad[0xa8];
-    void (*callback)();         // 0xa8
+    void (*pUserAuthNotificationCallback)();         // 0xa8
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSPlatform;
@@ -2027,8 +2027,8 @@ extern uint8_t LoginFunctions_bIsAccountLinked;
 
 void BSPlatform_BSBethesdaPlatform_Logout(void* object);
 void LoginFunctions_ShowSpinnerText(const char* text);
-Manager* BSSystemUtility_QInstance();
-void BSSystemUtility_AuthenticateUser(Manager* manager);
+BSSystemUtility* BSSystemUtility_QInstance();
+void BSSystemUtility_AuthenticateUser(BSSystemUtility* manager);
 void LoginFunctions_SteamAuthLoginCallback();
 void LoginFunctions_ReturnToLoginAfterFailure(int code);
 
@@ -2039,7 +2039,7 @@ void LoginFunctions_LinkFirstPartyToBnet(int aeResult)
         LoginFunctions_bIsAccountLinked = 1;
         BSPlatform_BSBethesdaPlatform_Logout(BSTSingletonSDMBase_pinstanceS_BSPlatform);
         LoginFunctions_ShowSpinnerText("$Logging you in...");
-        BSSystemUtility_QInstance()->callback = LoginFunctions_SteamAuthLoginCallback;
+        BSSystemUtility_QInstance()->pUserAuthNotificationCallback = LoginFunctions_SteamAuthLoginCallback;
         BSSystemUtility_AuthenticateUser(BSSystemUtility_QInstance());
     }
     else
@@ -2056,11 +2056,11 @@ struct MenuValueInterface
     bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* object, void* result, const char* method, const void* args, uint64_t count, bool isDisplayObject) throw();
 };
 
-struct StoredValue {
-    void* owner;
-    uint32_t type;
-    void* payload;
-    bool IsManaged() const { return ((type >> 6) & 1) == 1; }
+struct Scaleform_GFx_Value {
+    void* pObjectInterface;
+    uint32_t Type;
+    void* mValue;
+    bool IsManaged() const { return ((Type >> 6) & 1) == 1; }
 };
 
 struct UiManager;
@@ -2076,18 +2076,18 @@ extern UiManager* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(int menuId);
 void BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet(unsigned int a, unsigned int b, long long menuId, const void* bindings, const char* name);
 int BSPlatform_BSBethesdaPlatform_Logout(UiManager* manager);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* owner, StoredValue* value, const void* payload);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* owner, Scaleform_GFx_Value* value, const void* payload);
 
 void LoginFunctions_ReturnToLoginAfterFailure(int aResult)
 {
     const char* name = BSPlatform_BSBethesdaPlatform_GetBNetResultString(aResult);
     BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet(BSPlatform::Logger::MainMenu_AsyncRequestHandler, 0, aResult, "MainMenu.AsyncRequestHandler: Did not handle: %s", name);
     LoginFunctions_ManagerObj->Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_ManagerObj_mValue_IValue, 0, "BackToLogin", 0, 0, (LoginFunctions_ManagerObj_Type & 0x8f) == 10);
-    StoredValue errorString = {0, 6, const_cast<char*>(name)};
+    Scaleform_GFx_Value errorString = {0, 6, const_cast<char*>(name)};
     LoginFunctions_LoginObj->Scaleform_GFx_Value_ObjectInterface_Invoke(LoginFunctions_LoginObj_mValue_IValue, 0, "ShowLoginScreen_AfterFailure", &errorString, 1, (LoginFunctions_LoginObj_Type & 0x8f) == 10);
     BSPlatform_BSBethesdaPlatform_Logout(BSTSingletonSDMBase_pinstanceS_BSPlatform);
     if (errorString.IsManaged())
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(errorString.owner, &errorString, errorString.payload);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(errorString.pObjectInterface, &errorString, errorString.mValue);
 }
 }   // namespace ns_LoginFunctions_ReturnToLoginAfterFailure
 
@@ -2108,10 +2108,10 @@ void LoginFunctions_VirtualKeyboardDone(void* apArg1, void* apEnteredText)
 namespace ns_LoginFunctions_Update {
 struct MovieObjectInterface;
 
-struct MovieValue
+struct Scaleform_GFx_Value
 {
-    MovieObjectInterface* interface;
-    uint32_t type;
+    MovieObjectInterface* pObjectInterface;
+    uint32_t Type;
     union
     {
         const char* text;
@@ -2119,36 +2119,36 @@ struct MovieValue
         void* managedData;
     };
 
-    explicit MovieValue(const char* value) : interface(0), type(6), text(value) {}
-    explicit MovieValue(bool value) : interface(0), type(2), boolean(value) {}
+    explicit Scaleform_GFx_Value(const char* value) : pObjectInterface(0), Type(6), text(value) {}
+    explicit Scaleform_GFx_Value(bool value) : pObjectInterface(0), Type(2), boolean(value) {}
 
     void Release();
 };
 
-extern MovieValue LoginFunctions_ManagerObj;
-extern MovieValue LoginFunctions_LoginObj;
+extern Scaleform_GFx_Value LoginFunctions_ManagerObj;
+extern Scaleform_GFx_Value LoginFunctions_LoginObj;
 extern bool LoginFunctions_bUsingVirtualKeyboard;
 extern const char* LoginFunctions_strEnteredText;
 extern bool LoginFunctions_bUpdateCreationClubAvailability;
 extern bool LoginFunctions_bCreationClubAvailable;
 
-bool Scaleform_GFx_Value_ObjectInterface_Invoke(MovieObjectInterface* interface, void* object, MovieValue* result,
-                   const char* method, const MovieValue* arguments, size_t count,
+bool Scaleform_GFx_Value_ObjectInterface_Invoke(MovieObjectInterface* interface, void* object, Scaleform_GFx_Value* result,
+                   const char* method, const Scaleform_GFx_Value* arguments, size_t count,
                    bool displayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieObjectInterface* interface, MovieValue* value, void* data);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieObjectInterface* interface, Scaleform_GFx_Value* value, void* data);
 
-inline void MovieValue::Release()
+inline void Scaleform_GFx_Value::Release()
 {
-    if (static_cast<uint8_t>(type >> 6) & 1)
+    if (static_cast<uint8_t>(Type >> 6) & 1)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(interface, this, managedData);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, managedData);
     }
 }
 
-inline void Invoke(const MovieValue& receiver, const char* method, const MovieValue& argument)
+inline void Invoke(const Scaleform_GFx_Value& receiver, const char* method, const Scaleform_GFx_Value& argument)
 {
-    Scaleform_GFx_Value_ObjectInterface_Invoke(receiver.interface, receiver.managedData, 0, method, &argument, 1,
-                   (receiver.type & 0x8f) == 10);
+    Scaleform_GFx_Value_ObjectInterface_Invoke(receiver.pObjectInterface, receiver.managedData, 0, method, &argument, 1,
+                   (receiver.Type & 0x8f) == 10);
 }
 
 void LoginFunctions_Update()
@@ -2160,7 +2160,7 @@ void LoginFunctions_Update()
         {
             textBuffer = LoginFunctions_strEnteredText;
         }
-        MovieValue text(textBuffer);
+        Scaleform_GFx_Value text(textBuffer);
         Invoke(LoginFunctions_ManagerObj, "onVKBTextEntered", text);
         Invoke(LoginFunctions_LoginObj, "onVKBTextEntered", text);
         LoginFunctions_bUsingVirtualKeyboard = false;
@@ -2168,7 +2168,7 @@ void LoginFunctions_Update()
     }
     if (LoginFunctions_bUpdateCreationClubAvailability)
     {
-        MovieValue access(LoginFunctions_bCreationClubAvailable);
+        Scaleform_GFx_Value access(LoginFunctions_bCreationClubAvailable);
         Invoke(LoginFunctions_ManagerObj, "SetCreationClubAccess", access);
         LoginFunctions_bUpdateCreationClubAvailability = false;
         access.Release();
@@ -2213,8 +2213,8 @@ namespace ns_MainMenu_lambda_6d435926_ctor {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
 struct Tail {
-    uint64_t f10;
-    uint64_t f18;
+    uint64_t mValue;
+    uint64_t DataAux;
 };
 
 struct Obj {
@@ -2237,7 +2237,7 @@ Obj::Obj(const Obj& _AstrEmailAddress) {
     tail = _AstrEmailAddress.tail;
     if (_AstrEmailAddress.IsOwned()) {
         void* p = _AstrEmailAddress.ptr;
-        uint64_t a3 = tail.f10;
+        uint64_t a3 = tail.mValue;
         ptr = p;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
     }
@@ -2306,12 +2306,12 @@ void MainMenu_lambda_c9ce6a58_helper_func_cdecl(uint8_t aResult)
 
 // @f4 0x1412a4e10  game/interface/menus/MainMenu.cpp:1641
 namespace ns_MainMenu_lambda_c4414c9f_operator_call {
-struct Result1;
+struct IMessageBoxCallback;
 
-struct Result1
+struct IMessageBoxCallback
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int uiRefCount;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -2319,7 +2319,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern void* nsMainMenu_NoDurangoUserSignedInCallback_vftable[];
 void MemoryManager_UpdateInitState(void*, void*);
-void MessageMenuManager_CreateOKMessage(unsigned __int64, void*, void*, Result1*, unsigned int, unsigned char);
+void MessageMenuManager_CreateOKMessage(unsigned __int64, void*, void*, IMessageBoxCallback*, unsigned int, unsigned char);
 
 void MainMenu_lambda_c4414c9f_operator_call()
 {
@@ -2327,10 +2327,10 @@ void MainMenu_lambda_c4414c9f_operator_call()
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false));
+	IMessageBoxCallback* r1 = static_cast<IMessageBoxCallback*>(MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false));
 	if (r1)
 	{
-	r1->u8 = 0;
+	r1->uiRefCount = 0;
 	r1->pVtable = nsMainMenu_NoDurangoUserSignedInCallback_vftable;
 	}
 	MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", "$NoProfileSelected", r1, WARN_SAVELOAD, 0);
@@ -2448,7 +2448,7 @@ namespace ns_MainMenu_lambda_5e6c7bce_operator_call {
 struct Object
 {
     char pad00[0xC];
-    volatile uint32_t flags;        // 0x0C
+    volatile uint32_t Ctrl;        // 0x0C
 };
 
 struct Manager
@@ -2465,10 +2465,10 @@ bool MainMenu_lambda_5e6c7bce_operator_call(void* unused, Object** aHandle)
 {
     Object* obj = *aHandle;
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-uint32_t s = obj->flags & 0x70000000; if (s == 0x10000000 || s == 0x20000000)
+uint32_t s = obj->Ctrl & 0x70000000; if (s == 0x10000000 || s == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->queue, obj);
-        obj->flags;
+        obj->Ctrl;
     }
     return true;
 }
@@ -2479,7 +2479,7 @@ namespace ns_MainMenu_lambda_5e6c7bce_helper_func_cdecl {
 struct QueuedEntryState
 {
     char pad00[0xc];
-    volatile unsigned int flags;
+    volatile unsigned int Ctrl;
 };
 
 struct EntryQueueOwner
@@ -2496,10 +2496,10 @@ bool MainMenu_lambda_5e6c7bce_helper_func_cdecl(QueuedEntryState** aHandle)
 {
     EntryQueueOwner* owner = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     QueuedEntryState* entry = *aHandle;
-    unsigned int state = entry->flags & 0x70000000;
+    unsigned int state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(owner->queue, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -2563,8 +2563,8 @@ namespace ns_std_Callable_base_lambda_6d435926_0_ctor_MainMenu {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
 struct Tail {
-    uint64_t f10;
-    uint64_t f18;
+    uint64_t mValue;
+    uint64_t DataAux;
 };
 
 struct Obj {
@@ -2587,7 +2587,7 @@ Obj::Obj(const Obj& _Val) {
     tail = _Val.tail;
     if (_Val.IsOwned()) {
         void* p = _Val.ptr;
-        uint64_t a3 = tail.f10;
+        uint64_t a3 = tail.mValue;
         ptr = p;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
     }
@@ -2599,13 +2599,13 @@ namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_MainMenu_2 {
 extern "C" uint8_t std_Func_impl_vftable_lambda_6d435926;
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* boundObject, void* closure, void* extra);
 
-struct Closure
+struct Scaleform_GFx_Value
 {
-    void* boundObject;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    void* unk10;
-    void* unk18;
+    void* mValue;
+    void* DataAux;
 };
 
 struct Source
@@ -2620,24 +2620,24 @@ struct Source
 struct FunctionObject
 {
     void* vtable;
-    Closure closure;
+    Scaleform_GFx_Value closure;
 };
 
 FunctionObject* std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_MainMenu(FunctionObject* function, Source* _Val)
 {
-    Closure* closure = &function->closure;
+    Scaleform_GFx_Value* closure = &function->closure;
     function->vtable = &std_Func_impl_vftable_lambda_6d435926;
-    closure->boundObject = 0;
-    closure->flags = _Val->flags;
-    (&closure->unk10)[0] = _Val->unk10;
-    closure->unk18 = _Val->unk18;
+    closure->pObjectInterface = 0;
+    closure->Type = _Val->flags;
+    (&closure->mValue)[0] = _Val->unk10;
+    closure->DataAux = _Val->unk18;
 
     bool enabled = (_Val->flags >> 6) & 1;
     if (enabled)
     {
         void* obj = _Val->boundObject;
-        closure->boundObject = obj;
-        Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(obj, closure, closure->unk10);
+        closure->pObjectInterface = obj;
+        Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(obj, closure, closure->mValue);
     }
 
     return function;
@@ -2649,8 +2649,8 @@ namespace ns_std_Callable_base_lambda_6d435926_0_ctor_MainMenu_2 {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
 struct Tail {
-    uint64_t f10;
-    uint64_t f18;
+    uint64_t mValue;
+    uint64_t DataAux;
 };
 
 struct Obj {
@@ -2673,7 +2673,7 @@ Obj::Obj(const Obj& _Val) {
     tail = _Val.tail;
     if (_Val.IsOwned()) {
         void* p = _Val.ptr;
-        uint64_t a3 = tail.f10;
+        uint64_t a3 = tail.mValue;
         ptr = p;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
     }
@@ -2685,8 +2685,8 @@ namespace ns_std_Callable_obj_lambda_6d435926_0_ctor_MainMenu {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
 struct Tail {
-    uint64_t f10;
-    uint64_t f18;
+    uint64_t mValue;
+    uint64_t DataAux;
 };
 
 struct Obj {
@@ -2709,7 +2709,7 @@ Obj::Obj(const Obj& _Val) {
     tail = _Val.tail;
     if (_Val.IsOwned()) {
         void* p = _Val.ptr;
-        uint64_t a3 = tail.f10;
+        uint64_t a3 = tail.mValue;
         ptr = p;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
     }
@@ -2942,8 +2942,8 @@ extern "C" {
 }
 namespace std { __declspec(dllimport) __declspec(noreturn) void _Xbad_alloc(); }
 struct BindObj { void* f0; unsigned int f8; char pad[4]; void* f10; void* f18; };
-struct Callable { void* f0; unsigned int f8; char pad[4]; void* f10; void* f18; };
-struct FuncImpl { const void* vtbl; Callable callable; };
+struct Scaleform_GFx_Value { void* pObjectInterface; unsigned int Type; char pad[4]; void* mValue; void* DataAux; };
+struct FuncImpl { const void* vtbl; Scaleform_GFx_Value callable; };
 struct ImplRef { FuncImpl* p; };
 struct FuncClass { char pad[0x18]; FuncImpl* impl; };
 
@@ -2952,11 +2952,11 @@ void std_Func_class_Do_alloc_lambda_6d435926(FuncClass* self, BindObj* _Val) {
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ir.p = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
     if (!ir.p) std::_Xbad_alloc();
-    Callable* c = &ir.p->callable;
+    Scaleform_GFx_Value* c = &ir.p->callable;
     ir.p->vtbl = &std_Func_impl_vftable_lambda_6d435926;
-    Callable* d = &ir.p->callable; c = d; c->f0 = 0; c->f8 = _Val->f8; c->f10 = _Val->f10; c->f18 = _Val->f18;
+    Scaleform_GFx_Value* d = &ir.p->callable; c = d; c->pObjectInterface = 0; c->Type = _Val->f8; c->mValue = _Val->f10; c->DataAux = _Val->f18;
     unsigned int hi = _Val->f8 >> 6; bool b = (hi & 1) != 0;
-    if (b) { void* fn = _Val->f0; void* a3; c->f0 = fn; memcpy(&a3, (char*)c+0x10, 8); Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(fn, c, a3); }
+    if (b) { void* fn = _Val->f0; void* a3; c->pObjectInterface = fn; memcpy(&a3, (char*)c+0x10, 8); Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(fn, c, a3); }
     self->impl = ir.p;
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_6d435926
@@ -2966,18 +2966,18 @@ namespace ns_MainMenu_lambda_6d435926_ctor_2 {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
 struct Tail {
-    uint64_t f10;
-    uint64_t f18;
+    uint64_t mValue;
+    uint64_t DataAux;
 };
 
 struct Obj {
-    void* ptr;
-    uint32_t flags;
+    void* astrEmailAddress_pObjectInterface;
+    uint32_t astrEmailAddress_Type;
     uint32_t pad0c;
     Tail tail;
 
     bool IsOwned() const {
-        return (flags >> 6) & 1;
+        return (astrEmailAddress_Type >> 6) & 1;
     }
 
     // src: reasoned name
@@ -2985,13 +2985,13 @@ struct Obj {
 };
 
 Obj::Obj(const Obj& o) {
-    ptr = 0;
-    flags = o.flags;
+    astrEmailAddress_pObjectInterface = 0;
+    astrEmailAddress_Type = o.astrEmailAddress_Type;
     tail = o.tail;
     if (o.IsOwned()) {
-        void* p = o.ptr;
-        uint64_t a3 = tail.f10;
-        ptr = p;
+        void* p = o.astrEmailAddress_pObjectInterface;
+        uint64_t a3 = tail.mValue;
+        astrEmailAddress_pObjectInterface = p;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
     }
 }
@@ -3026,18 +3026,18 @@ namespace ns_std_Callable_obj_lambda_6d435926_0_ctor_Callable_obj_MainMenu {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
 struct Tail {
-    uint64_t f10;
-    uint64_t f18;
+    uint64_t mValue;
+    uint64_t DataAux;
 };
 
 struct Obj {
-    void* ptr;
-    uint32_t flags;
+    void* _Object_astrEmailAddress_pObjectInterface;
+    uint32_t _Object_astrEmailAddress_Type;
     uint32_t pad0c;
     Tail tail;
 
     bool IsOwned() const {
-        return (flags >> 6) & 1;
+        return (_Object_astrEmailAddress_Type >> 6) & 1;
     }
 
     // src: reasoned name
@@ -3045,13 +3045,13 @@ struct Obj {
 };
 
 Obj::Obj(const Obj& _Right) {
-    ptr = 0;
-    flags = _Right.flags;
+    _Object_astrEmailAddress_pObjectInterface = 0;
+    _Object_astrEmailAddress_Type = _Right._Object_astrEmailAddress_Type;
     tail = _Right.tail;
     if (_Right.IsOwned()) {
-        void* p = _Right.ptr;
-        uint64_t a3 = tail.f10;
-        ptr = p;
+        void* p = _Right._Object_astrEmailAddress_pObjectInterface;
+        uint64_t a3 = tail.mValue;
+        _Object_astrEmailAddress_pObjectInterface = p;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
     }
 }
@@ -3062,18 +3062,18 @@ namespace ns_std_Callable_obj_lambda_6d435926_0_ctor_Callable_obj_MainMenu_2 {
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
 struct Tail {
-    uint64_t f10;
-    uint64_t f18;
+    uint64_t mValue;
+    uint64_t DataAux;
 };
 
 struct Obj {
-    void* ptr;
-    uint32_t flags;
+    void* _Object_astrEmailAddress_pObjectInterface;
+    uint32_t _Object_astrEmailAddress_Type;
     uint32_t pad0c;
     Tail tail;
 
     bool IsOwned() const {
-        return (flags >> 6) & 1;
+        return (_Object_astrEmailAddress_Type >> 6) & 1;
     }
 
     // src: reasoned name
@@ -3081,13 +3081,13 @@ struct Obj {
 };
 
 Obj::Obj(const Obj& _Right) {
-    ptr = 0;
-    flags = _Right.flags;
+    _Object_astrEmailAddress_pObjectInterface = 0;
+    _Object_astrEmailAddress_Type = _Right._Object_astrEmailAddress_Type;
     tail = _Right.tail;
     if (_Right.IsOwned()) {
-        void* p = _Right.ptr;
-        uint64_t a3 = tail.f10;
-        ptr = p;
+        void* p = _Right._Object_astrEmailAddress_pObjectInterface;
+        uint64_t a3 = tail.mValue;
+        _Object_astrEmailAddress_pObjectInterface = p;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
     }
 }
@@ -3098,13 +3098,13 @@ namespace ns_std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_MainMenu_3 {
 extern "C" uint8_t std_Func_impl_vftable_lambda_6d435926;
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* boundObject, void* closure, void* extra);
 
-struct Closure
+struct Scaleform_GFx_Value
 {
-    void* boundObject;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    void* unk10;
-    void* unk18;
+    void* mValue;
+    void* DataAux;
 };
 
 struct Source
@@ -3119,24 +3119,24 @@ struct Source
 struct FunctionObject
 {
     void* vtable;
-    Closure closure;
+    Scaleform_GFx_Value closure;
 };
 
 FunctionObject* std_Func_impl_ctor_Callable_obj_Func_class_BSPlatform_MainMenu_2(FunctionObject* function, Source* _Val)
 {
-    Closure* closure = &function->closure;
+    Scaleform_GFx_Value* closure = &function->closure;
     function->vtable = &std_Func_impl_vftable_lambda_6d435926;
-    closure->boundObject = 0;
-    closure->flags = _Val->flags;
-    (&closure->unk10)[0] = _Val->unk10;
-    closure->unk18 = _Val->unk18;
+    closure->pObjectInterface = 0;
+    closure->Type = _Val->flags;
+    (&closure->mValue)[0] = _Val->unk10;
+    closure->DataAux = _Val->unk18;
 
     bool enabled = (_Val->flags >> 6) & 1;
     if (enabled)
     {
         void* obj = _Val->boundObject;
-        closure->boundObject = obj;
-        Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(obj, closure, closure->unk10);
+        closure->pObjectInterface = obj;
+        Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(obj, closure, closure->mValue);
     }
 
     return function;
@@ -3148,24 +3148,24 @@ namespace ns_MainMenu_lambda_6d435926_dtor {
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* ptr, void* self, void* arg);
 
 struct Scaleform_GFx_Value_SetUndefined_Struct {
-    void* unk00;
-    uint32_t unk08;
+    void* astrEmailAddress_pObjectInterface;
+    uint32_t astrEmailAddress_Type;
     uint32_t unk0c;
-    void* unk10;
+    void* astrEmailAddress_mValue;
 };
 
 extern "C" void MainMenu_lambda_6d435926_dtor(Scaleform_GFx_Value_SetUndefined_Struct* self)
 {
-    uint32_t bits = self->unk08;
+    uint32_t bits = self->astrEmailAddress_Type;
     uint8_t shifted = static_cast<uint8_t>(bits >> 6);
     if ((shifted & 1) != 0) {
-        void* ptr = self->unk00;
-        void* arg = self->unk10;
+        void* ptr = self->astrEmailAddress_pObjectInterface;
+        void* arg = self->astrEmailAddress_mValue;
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ptr, self, arg);
-        self->unk00 = nullptr;
-        self->unk08 = 0;
+        self->astrEmailAddress_pObjectInterface = nullptr;
+        self->astrEmailAddress_Type = 0;
     } else {
-        self->unk08 = 0;
+        self->astrEmailAddress_Type = 0;
     }
 }
 }   // namespace ns_MainMenu_lambda_6d435926_dtor
@@ -3175,24 +3175,24 @@ namespace ns_std_Callable_base_lambda_6d435926_0_dtor {
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* ptr, void* self, void* arg);
 
 struct Scaleform_GFx_Value_SetUndefined_Struct {
-    void* unk00;
-    uint32_t unk08;
+    void* _Object_astrEmailAddress_pObjectInterface;
+    uint32_t _Object_astrEmailAddress_Type;
     uint32_t unk0c;
-    void* unk10;
+    void* _Object_astrEmailAddress_mValue;
 };
 
 extern "C" void std_Callable_base_lambda_6d435926_0_dtor(Scaleform_GFx_Value_SetUndefined_Struct* self)
 {
-    uint32_t bits = self->unk08;
+    uint32_t bits = self->_Object_astrEmailAddress_Type;
     uint8_t shifted = static_cast<uint8_t>(bits >> 6);
     if ((shifted & 1) != 0) {
-        void* ptr = self->unk00;
-        void* arg = self->unk10;
+        void* ptr = self->_Object_astrEmailAddress_pObjectInterface;
+        void* arg = self->_Object_astrEmailAddress_mValue;
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ptr, self, arg);
-        self->unk00 = nullptr;
-        self->unk08 = 0;
+        self->_Object_astrEmailAddress_pObjectInterface = nullptr;
+        self->_Object_astrEmailAddress_Type = 0;
     } else {
-        self->unk08 = 0;
+        self->_Object_astrEmailAddress_Type = 0;
     }
 }
 }   // namespace ns_std_Callable_base_lambda_6d435926_0_dtor
@@ -3202,24 +3202,24 @@ namespace ns_std_Callable_obj_lambda_6d435926_0_dtor {
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* ptr, void* self, void* arg);
 
 struct Scaleform_GFx_Value_SetUndefined_Struct {
-    void* unk00;
-    uint32_t unk08;
+    void* _Object_astrEmailAddress_pObjectInterface;
+    uint32_t _Object_astrEmailAddress_Type;
     uint32_t unk0c;
-    void* unk10;
+    void* _Object_astrEmailAddress_mValue;
 };
 
 extern "C" void std_Callable_obj_lambda_6d435926_0_dtor(Scaleform_GFx_Value_SetUndefined_Struct* self)
 {
-    uint32_t bits = self->unk08;
+    uint32_t bits = self->_Object_astrEmailAddress_Type;
     uint8_t shifted = static_cast<uint8_t>(bits >> 6);
     if ((shifted & 1) != 0) {
-        void* ptr = self->unk00;
-        void* arg = self->unk10;
+        void* ptr = self->_Object_astrEmailAddress_pObjectInterface;
+        void* arg = self->_Object_astrEmailAddress_mValue;
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ptr, self, arg);
-        self->unk00 = nullptr;
-        self->unk08 = 0;
+        self->_Object_astrEmailAddress_pObjectInterface = nullptr;
+        self->_Object_astrEmailAddress_Type = 0;
     } else {
-        self->unk08 = 0;
+        self->_Object_astrEmailAddress_Type = 0;
     }
 }
 }   // namespace ns_std_Callable_obj_lambda_6d435926_0_dtor
@@ -3239,20 +3239,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_MainMenu(OwnerBlock239D* self)
+void std_Func_class_dtor_MainMenu(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_MainMenu
@@ -3263,7 +3263,7 @@ struct ObjectStub
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_dtor_BSExternalServerStatusInfo();
@@ -3271,16 +3271,16 @@ struct ObjectStub
 
 void ObjectStub::std_function_dtor_BSExternalServerStatusInfo()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 
@@ -3302,14 +3302,14 @@ struct nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Object
     void nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call(bool acButtonPressed);
 
     uint8_t             unk00[0x10];
-    nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Part* part; // 0x10
+    nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Part* pThisMenu; // 0x10
 };
 
 void nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Object::nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call(bool acButtonPressed)
 {
     if (!acButtonPressed)
     {
-        MainMenu_ShowLoading(part, NULL);
+        MainMenu_ShowLoading(pThisMenu, NULL);
         nsMainMenu_DLCChanged_ConfirmResetCallback_operator_call_Settings* settings = appMain;
         settings->a = true;
         settings->b = true;
@@ -4101,12 +4101,12 @@ struct Lambdac4414c9fFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdac4414c9fFuncImpl() {}
 
-    MemoryManagerAllocator allocator;
+    MemoryManagerAllocator _Callee;
 };
 
 void Lambdac4414c9fFuncImpl::_Delete_this(bool _Deallocate)
 {
-    MemoryManagerAllocator al = allocator;
+    MemoryManagerAllocator al = _Callee;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -4145,12 +4145,12 @@ struct Lambdac917cf2aFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdac917cf2aFuncImpl() {}
 
-    MemoryManagerAllocator allocator;
+    MemoryManagerAllocator _Callee;
 };
 
 void Lambdac917cf2aFuncImpl::_Delete_this(bool _Deallocate)
 {
-    MemoryManagerAllocator al = allocator;
+    MemoryManagerAllocator al = _Callee;
     al.destroy(this);
     if (_Deallocate)
         al.deallocate(this, 1);
@@ -4219,11 +4219,11 @@ float std_Func_impl_Do_call_lambda_c917cf2a(char* self, char* _V0, char* _V1, ch
 namespace ns_std_Func_impl_Get_Callable_fun_BSExternalServerStatusInfo {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    unsigned char _Callee[0x8];
 };
 
 void* std_Func_impl_Get_Callable_fun_BSExternalServerStatusInfo(UnkObject* self) {
-    return &self->unk08;
+    return self->_Callee;
 }
 }   // namespace ns_std_Func_impl_Get_Callable_fun_BSExternalServerStatusInfo
 
@@ -4280,11 +4280,11 @@ struct ObjectWithPointer18 {
   void *unk00;
   void *unk08;
   void *unk10;
-  void *pointer18;
+  void *_Impl;
 };
 
 bool std_Func_class_Local_BSExternalServerStatusInfo(ObjectWithPointer18 *object) {
-  return object->pointer18 == object;
+  return object->_Impl == object;
 }
 
 // @f4 0x1412a7340  VC/functional:239
@@ -4508,26 +4508,26 @@ public:
 };
 
 // A holder of an object pointer through which a value is acquired.  src: reasoned name
-class Holder {
+class std__Func_class {
 public:
     void* pad000[3];
-    Object* object;  // 0x18
+    Object* _Impl;  // 0x18
 };
 
 // Acquires the replacement of the holder's object, passing the requesting holder when the
 // object refers back to it.  src: reasoned name
-void std_Func_class_Reset_Func_class(Holder* self, Holder* _Right)
+void std_Func_class_Reset_Func_class(std__Func_class* self, std__Func_class* _Right)
 {
-    Object* object = _Right->object;
+    Object* object = _Right->_Impl;
     if (object == NULL) {
-        self->object = object;
+        self->_Impl = object;
         return;
     }
     if ((void*)object == _Right) {
-        self->object = (Object*)object->_Copy(self);
+        self->_Impl = (Object*)object->_Copy(self);
         return;
     }
-    self->object = (Object*)object->_Copy(NULL);
+    self->_Impl = (Object*)object->_Copy(NULL);
 }
 }   // namespace ns_std_Func_class_Reset_Func_class
 
@@ -4600,20 +4600,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_MainMenu(OwnerBlock239D* self)
+void std_Func_class_Tidy_MainMenu(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_MainMenu

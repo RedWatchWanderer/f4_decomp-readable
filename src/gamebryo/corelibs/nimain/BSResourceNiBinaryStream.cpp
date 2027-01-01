@@ -25,40 +25,40 @@ namespace BSResource
             uint32_t previous;
             do
             {
-                previous = flags;
-            } while (static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&flags), previous | mask, previous)) != previous);
+                previous = uiFlags;
+            } while (static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), previous | mask, previous)) != previous);
         }
 
         // Drops one reference (counted in the upper 20 bits); returns the remaining count bits.
         uint32_t DecRef()
         {
-            uint32_t current = flags;
+            uint32_t current = uiFlags;
             uint32_t expected;
             uint32_t desired;
             do
             {
                 expected = current;
                 desired = expected - 0x1000;
-                current = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&flags), desired, expected));
+                current = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), desired, expected));
             } while (current != expected);
             return desired & 0xfffff000;
         }
 
-        uint32_t totalSize;
-        uint32_t flags;
+        uint32_t uiTotalSize;
+        uint32_t uiFlags;
     };
 }
 
-struct StreamPointer
+struct BSTSmartPointer_BSResource_Stream
 {
-    BSResource::Stream* object;
+    BSResource::Stream* pPtr;
 
     void Reset()
     {
-        if (object)
+        if (pPtr)
         {
-            BSResource::Stream* old = object;
-            object = 0;
+            BSResource::Stream* old = pPtr;
+            pPtr = 0;
             if (old->DecRef() == 0)
                 delete old;
         }
@@ -66,18 +66,18 @@ struct StreamPointer
 };
 
 void NiBinaryStream_ctor(void* stream);
-uint32_t BSResource_GetOrCreateStream(const char* fileName, StreamPointer& stream, bool writable, BSResource::Location* location);
+uint32_t BSResource_GetOrCreateStream(const char* fileName, BSTSmartPointer_BSResource_Stream& stream, bool writable, BSResource::Location* location);
 extern const void* BSResourceNiBinaryStream_vftable[];
 
 class BSResourceNiBinaryStream
 {
 public:
     const void* const* vtable;
-    uint64_t absolutePosition;
-    StreamPointer stream;
-    void* buffer;
+    uint64_t m_uiAbsoluteCurrentPos;
+    BSTSmartPointer_BSResource_Stream spStream;
+    void* pBuffer;
     uint64_t uiStreamPos;
-    uint32_t lastError;
+    uint32_t eLastError;
 
     BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_char(const char* fileName, bool writable, BSResource::Location* location, bool fullReadHint);
 };
@@ -87,22 +87,22 @@ BSResourceNiBinaryStream* BSResourceNiBinaryStream::BSResourceNiBinaryStream_cto
 {
     NiBinaryStream_ctor(this);
     vtable = BSResourceNiBinaryStream_vftable;
-    StreamPointer* slot = &stream;
-    slot->object = 0;
-    buffer = 0;
+    BSTSmartPointer_BSResource_Stream* slot = &spStream;
+    slot->pPtr = 0;
+    pBuffer = 0;
     uiStreamPos = 0;
-    lastError = 0;
-    lastError = BSResource_GetOrCreateStream(apName, stream, abWriteable, apOptionalStart);
-    BSResource::Stream* opened = stream.object;
-    if (lastError == 0)
+    eLastError = 0;
+    eLastError = BSResource_GetOrCreateStream(apName, spStream, abWriteable, apOptionalStart);
+    BSResource::Stream* opened = spStream.pPtr;
+    if (eLastError == 0)
     {
         uint32_t mode = abFullReadHint ? 0xe : 0xa;
         opened->SetFlags(mode);
-        lastError = opened->DoOpen();
+        eLastError = opened->DoOpen();
     }
     else
     {
-        stream.Reset();
+        spStream.Reset();
     }
     return this;
 }
@@ -117,13 +117,13 @@ public:
 
     void* vtable;
     void* m_uiAbsoluteCurrentPos;
-    void* stream;
+    void* spStream;
 };
 
 // True while the stream has an open file behind it.  src: modding community (F4SE 0.6.23)
 bool BSResourceNiBinaryStream::IsValid()
 {
-    return stream != 0;
+    return spStream != 0;
 }
 }   // namespace ns_BSResourceNiBinaryStream_operator_cast_bool
 
@@ -155,8 +155,8 @@ public:
     virtual ErrorCode DoWrite(const void* buffer, uint64_t bytes, uint64_t& written) const;
     virtual ErrorCode DoSeek(int64_t offset, SeekMode whence, uint64_t& position) const;
 
-    uint32_t totalSize;
-    uint32_t flags;
+    uint32_t uiTotalSize;
+    uint32_t uiFlags;
 };
 
 // A binary stream over a resource file: the stream at 0x10, its read buffer at 0x18, the position at 0x20, the last error at 0x28.  src: modding community (CommonLibF4 BSResourceNiBinaryStream)
@@ -166,22 +166,22 @@ public:
 
     void* vtable;
     uint64_t m_uiAbsoluteCurrentPos;
-    Stream* stream;
-    void* buffer;
-    uint64_t streamPos;
-    ErrorCode lastError;
+    Stream* spStream;
+    void* pBuffer;
+    uint64_t uiStreamPos;
+    ErrorCode eLastError;
 };
 
 // Moves the position: within the buffer (clamped to a known size), else through the stream.  src: modding community (F4SE 0.6.23)
 void BSResourceNiBinaryStream::Seek(int64_t iNumBytes)
 {
-    if (buffer) {
-        streamPos += iNumBytes;
-        if (!(stream->flags & 1) && streamPos > stream->totalSize) {
-            streamPos = stream->totalSize;
+    if (pBuffer) {
+        uiStreamPos += iNumBytes;
+        if (!(spStream->uiFlags & 1) && uiStreamPos > spStream->uiTotalSize) {
+            uiStreamPos = spStream->uiTotalSize;
         }
     } else {
-        lastError = stream->DoSeek(iNumBytes, kCurrent, streamPos);
+        eLastError = spStream->DoSeek(iNumBytes, kCurrent, uiStreamPos);
     }
 }
 }   // namespace ns_BSResourceNiBinaryStream_Seek
@@ -189,14 +189,14 @@ void BSResourceNiBinaryStream::Seek(int64_t iNumBytes)
 // @f4 0x141b93b90  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:209
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t spStream;
+    uint64_t pBuffer;
+    void* uiStreamPos;
 };
 
 void* BSResourceNiBinaryStream_GetPosition(UnkObject* self) {
-    return self->unk20;
+    return self->uiStreamPos;
 }
 
 // @f4 0x141b93ba0  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:269
@@ -207,7 +207,7 @@ class Stream
 {
 public:
     char pad[8];
-    uint32_t size;      // 0x08
+    uint32_t uiTotalSize;      // 0x08
 };
 
 class BufferType
@@ -248,7 +248,7 @@ public:
 void BSResourceNiBinaryStream::BSResourceNiBinaryStream_GetBufferInfo(BufferInfo& aInfo)
 {
     aInfo.pvBuffer = 0;
-    aInfo.uiTotalSize = spStream ? spStream->size : 0;
+    aInfo.uiTotalSize = spStream ? spStream->uiTotalSize : 0;
     if (pBuffer)
     {
         eLastError = pBuffer->BSResource_StreamBuffer_LockAtRead(aInfo.pvBuffer, aInfo.uiBufferReadSize, uiStreamPos);
@@ -324,7 +324,7 @@ public:
     virtual uint32_t DoRead(void* buffer, uint64_t size, uint64_t* bytesRead);   // 0x30
 
     char pad08[4];
-    uint32_t flags;     // 0x0c
+    uint32_t uiFlags;     // 0x0c
 };
 
 uint32_t BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_ReadAt(void* stream, void* buffer, uint64_t position, uint64_t size, uint64_t* bytesRead) throw();
@@ -348,7 +348,7 @@ public:
 #endif
 
     char pad08[8];
-    Stream* source;   // 0x10
+    Stream* spStream;   // 0x10
     void* pBuffer;               // 0x18
     uint64_t uiStreamPos;          // 0x20
     uint32_t eLastError;            // 0x28
@@ -370,10 +370,10 @@ BSResourceNiBinaryStream::BSResourceNiBinaryStream_DoRead(void* apBuffer, uint64
     else
     {
         uint32_t result;
-        if (source->flags & 1)
+        if (spStream->uiFlags & 1)
             result = 8;
         else
-            result = source->DoRead(apBuffer, auiBytes, &uiread);
+            result = spStream->DoRead(apBuffer, auiBytes, &uiread);
         uiStreamPos += uiread;
         eLastError = result;
     }
@@ -464,29 +464,29 @@ struct Stream
     uint32_t pad0c;
 };
 
-struct Buffer
+struct BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits
 {
-    Stream* sink;       // 0x00
-    uint64_t begin;             // 0x08
-    uint64_t limit;             // 0x10
-    uint64_t end;               // 0x18
+    Stream* rStream;       // 0x00
+    uint64_t uiStartPosInStream;             // 0x08
+    uint64_t uiEndPosInStream;             // 0x10
+    uint64_t uiPosInStream;               // 0x18
     char pad20[8];
-    void* context;              // 0x28
-    uint32_t flags;             // 0x30
+    void* pBuffer;              // 0x28
+    uint32_t uiFlags;             // 0x30
 
     void BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_dtor();
 };
 
-void Buffer::BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_dtor()
+void BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits::BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_dtor()
 {
-    if (flags & 2)
+    if (uiFlags & 2)
     {
-        if (begin < end && end <= limit)
+        if (uiStartPosInStream < uiPosInStream && uiPosInStream <= uiEndPosInStream)
         {
-            Stream* s = sink;
+            Stream* s = rStream;
             uint64_t written = 0;
             if (s->pad0c & 1)
-                s->Write(context, end - begin, &written);
+                s->Write(pBuffer, uiPosInStream - uiStartPosInStream, &written);
         }
     }
 }
@@ -592,13 +592,13 @@ public:
     {
         if (flags & 2)
         {
-            uint64_t begin = cursor;
-            uint64_t end = limit;
-            if (begin < end && end <= capacity)
+            uint64_t begin = uiStartPosInStream;
+            uint64_t end = uiPosInStream;
+            if (begin < end && end <= uiEndPosInStream)
             {
                 void* result = 0;
-                if (device->uiFlags & 1)
-                    device->DoWrite(handle, end - begin, &result);
+                if (rStream->uiFlags & 1)
+                    rStream->DoWrite(pBuffer, end - begin, &result);
             }
         }
     }
@@ -612,12 +612,12 @@ public:
 
     void* BSResourceNiBinaryStream_BufferType_scalar_deleting_dtor(uint32_t deleteFlags);
 
-    Stream* device;   // 0x00
-    uint64_t cursor;            // 0x08
-    uint64_t capacity;          // 0x10
-    uint64_t limit;             // 0x18
+    Stream* rStream;   // 0x00
+    uint64_t uiStartPosInStream;            // 0x08
+    uint64_t uiEndPosInStream;          // 0x10
+    uint64_t uiPosInStream;             // 0x18
     uint64_t pad20;
-    void* handle;               // 0x28
+    void* pBuffer;               // 0x28
     uint32_t flags;             // 0x30
 };
 
@@ -648,10 +648,10 @@ public:
     virtual unsigned __int64 DoGetKey() const;
     virtual ErrorCode DoGetInfo(void* arInfo);
 
-    bool QWriteable() const { return (iFlags & 1) != 0; }
+    bool QWriteable() const { return (uiFlags & 1) != 0; }
 
     unsigned int uiTotalSize;     // 0x08
-    unsigned int iFlags;          // 0x0c
+    unsigned int uiFlags;          // 0x0c
 };
 
 class Stream : public StreamBase {
@@ -733,33 +733,33 @@ struct Stream_141b940d0
     virtual void S7();
     virtual int DoWrite(void* buffer, uint64_t size, uint64_t* written);
     uint32_t pad;
-    uint32_t caps;
+    uint32_t uiFlags;
 };
 
 struct Obj_141b940d0
 {
-    Stream_141b940d0* stream;   // 0x00
-    uint64_t lo;                // 0x08
-    uint64_t hi;                // 0x10
-    uint64_t cur;               // 0x18
+    Stream_141b940d0* rStream;   // 0x00
+    uint64_t uiStartPosInStream;                // 0x08
+    uint64_t uiEndPosInStream;                // 0x10
+    uint64_t uiPosInStream;               // 0x18
     uint64_t pad20;
     void* buffer;               // 0x28
-    uint32_t flags;             // 0x30
+    uint32_t uiFlags;             // 0x30
 
     int BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_Flush();
 };
 
 int Obj_141b940d0::BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTraits_Flush()
 {
-    if (flags & 2)
+    if (uiFlags & 2)
     {
-        if (lo >= cur || cur > hi)
+        if (uiStartPosInStream >= uiPosInStream || uiPosInStream > uiEndPosInStream)
             return BSResource::EC_NONE;
         void* buf = buffer;
-        Stream_141b940d0* s = stream;
+        Stream_141b940d0* s = rStream;
         uint64_t uiwrite = 0;
-        uint64_t size = cur - lo;
-        if (s->caps & 1)
+        uint64_t size = uiPosInStream - uiStartPosInStream;
+        if (s->uiFlags & 1)
             return s->DoWrite(buf, size, &uiwrite);
     }
     return BSResource::EC_UNSUPPORTED;

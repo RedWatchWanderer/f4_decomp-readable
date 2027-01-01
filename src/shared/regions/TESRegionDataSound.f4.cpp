@@ -37,12 +37,12 @@ public:
     TESRegionDataSound();
 
     ~TESRegionDataSound();
-    BGSMusicType* music;
-    BSTArray sounds;
+    BGSMusicType* pMusicType;
+    BSTArray SoundsA;
 };
 
 // src: modding community (Buffout 4 PDB)
-TESRegionDataSound::TESRegionDataSound() : music(0)
+TESRegionDataSound::TESRegionDataSound() : pMusicType(0)
 {
 }
 }   // namespace ns_TESRegionDataSound_ctor
@@ -445,17 +445,17 @@ struct TESRegionSound {
 class TESFile {
 public:
     unsigned char fileState[688];
-    unsigned short version;
+    unsigned short m_currentform_sFormVersion;
     unsigned char chunkState[6];
-    unsigned int chunkSize;
+    unsigned int m_actualChunkSize;
     bool GetChunkData(void*,unsigned int);
     template<class T>bool GetChunkDataStructArrayStream(T*,unsigned int);
 };
 // src: PC_PDB_2019 0x140290180
  template<>bool TESFile::GetChunkDataStructArrayStream<TESRegionSound>(TESRegionSound* apData,unsigned int auiCount) {
-    BSStreamer::Reader reader(chunkSize);
-    reader.version=version;
-    bool result=GetChunkData(reader.data,chunkSize);
+    BSStreamer::Reader reader(m_actualChunkSize);
+    reader.version=m_currentform_sFormVersion;
+    bool result=GetChunkData(reader.data,m_actualChunkSize);
     if(result) {
         for(unsigned int i=0;i<auiCount;++i)apData[i].Read(reader);
     }

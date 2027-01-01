@@ -375,9 +375,9 @@ extern __declspec(align(16)) const __m128 DirectX_g_XMMask3;    // xyz mask
 extern float fBS2HkScaleSC_CellHfCollision;                                 // world to physics scale
 extern float DEG_90_CellHfCollision;
 
-struct __declspec(align(16)) PhysicsPoint {
-    PhysicsPoint(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-    PhysicsPoint(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
+struct __declspec(align(16)) NiPoint3A {
+    NiPoint3A(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
+    NiPoint3A(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
     hkVector4f ToHavok() const
     {
         hkVector4f result;
@@ -475,7 +475,7 @@ bool CellHfCollision::Create(const CreateData& arData, hknpBSMaterialProperties*
         for (Index column = 0; column < 2; ++column) {
             hknpBodyCinfo& body = pcellData->m_bodyCinfos[index++];
             if (body.m_shape) {
-                PhysicsPoint pos(arData.Translation);
+                NiPoint3A pos(arData.Translation);
                 pos.x += x;
                 pos.y += y;
                 body.m_position = pos.ToHavok();
@@ -734,12 +734,12 @@ class CellHfCollision : public NiRefObject {
 public:
     struct CreateData {
         char unk00[0xc];
-        NiPoint3 origin;
-        float fSizeX;
-        float fSizeY;
+        NiPoint3 Translation;
+        float Width_x;
+        float Width_y;
         char unk20[0x24];
         float fFriction;
-        unsigned uiFilterInfo;
+        unsigned CollisionFilter;
     };
 
     void AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape> >& arspShapeA, const CreateData& arData);
@@ -754,7 +754,7 @@ void CellHfCollision::AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape>
     bhkPhysicsSystem* system = new bhkPhysicsSystem(*psystemData);
 
     hknpBodyCinfo bodyCInfo;
-    bodyCInfo.m_collisionFilterInfo = arData.uiFilterInfo;
+    bodyCInfo.m_collisionFilterInfo = arData.CollisionFilter;
     bodyCInfo.m_motionId = hknpMotionId::invalid();
 
     hknpMaterial mat;
@@ -780,11 +780,11 @@ void CellHfCollision::AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape>
     float y = 0.0f;
     unsigned index = 0;
     for (unsigned row = 0; row < 2; ++row) {
-        float x = -arData.fSizeX;
+        float x = -arData.Width_x;
         for (unsigned column = 0; column < 2; ++column) {
             hknpBodyCinfo& body = psystemData->m_bodyCinfos[index++];
             if (body.m_shape) {
-                NiPoint3A pos(arData.origin);
+                NiPoint3A pos(arData.Translation);
                 pos.x += x;
                 pos.y += y;
                 body.m_position = pos.ToHavok();
@@ -793,9 +793,9 @@ void CellHfCollision::AddCollisionObjForShape(BSTArray<hkRefPtr<const hknpShape>
                 body.m_orientation(2) = 0.0f;
                 body.m_orientation(3) = c;
             }
-            x += arData.fSizeX;
+            x += arData.Width_x;
         }
-        y += arData.fSizeY;
+        y += arData.Width_y;
     }
     psystemData->removeReference();
 }

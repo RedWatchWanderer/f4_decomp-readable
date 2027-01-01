@@ -200,7 +200,7 @@ struct hkPodArray {
 class hknpWorld : public hkReferencedObject {
 public:
     uint8_t unk10[0x580];
-    hkSignal m_signal;
+    hkSignal m_signals_m_postSolve;
 };
 
 class hknpCharacterProxyInternals {
@@ -228,13 +228,13 @@ public:
     hknpWorld* m_world;
     uint8_t unk40[0xc0];
     hkPodArray<hkReferencedObject*> m_listeners;
-    hkPodArray<hkBody12> m_bodies;
+    hkPodArray<hkBody12> m_overlappingTriggers;
 };
 
 // src: PC_PDB_2019 0x141a6c670
 hknpCharacterProxy::~hknpCharacterProxy() {
     if (m_world) {
-        m_world->m_signal.unsubscribeAll(this);
+        m_world->m_signals_m_postSolve.unsubscribeAll(this);
     }
     for (int i = 0; i < m_listeners.m_size; ++i) {
         m_listeners.m_data[i]->removeReference();

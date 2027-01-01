@@ -196,8 +196,8 @@ class CombatPathStateChangeEvent
 public:
     Actor* pAttacker;
     CombatPath* pPath;
-    CombatPath::STATE eOldState;
-    CombatPath::STATE eNewState;
+    CombatPath::STATE uiOldState;
+    CombatPath::STATE uiNewState;
 };
 
 // @f4-second-body 0x1411dc520

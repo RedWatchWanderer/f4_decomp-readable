@@ -353,7 +353,7 @@ struct OBJ_REFR
 {
     NiPoint3A Angle;                  // +00 guess
     NiPoint3A Location;               // +10 guess
-    uint64_t uiUnknown20;             // meaning unknown
+    uint64_t pObjectReference;             // meaning unknown
 };
 
 class TESObjectREFR : public TESForm,
@@ -453,14 +453,14 @@ class bhkWorld
 public:
     uint64_t uiUnknown00;   // meaning unknown
     uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
+    uint64_t spTaskQueue;   // meaning unknown
+    uint64_t StepListenerA_pBuffer;   // meaning unknown
     uint64_t uiUnknown20;   // meaning unknown
     uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
+    uint64_t spBehaviorInterface;   // meaning unknown
+    uint64_t CharProxyManagerLock;   // meaning unknown
+    uint64_t CharRigidBodyManagerLock;   // meaning unknown
+    uint64_t StepListenerALock;   // meaning unknown
     uint64_t uiUnknown50;   // meaning unknown
     uint64_t uiUnknown58;   // meaning unknown
     hknpBSWorld* spWorldNP;  // +60 hkRefPtr<hknpBSWorld>, read as its raw pointer
@@ -492,7 +492,7 @@ public:
 
 struct hknpBodyId
 {
-    uint32_t uiSerialAndIndex;   // name is a guess
+    uint32_t m_value;   // name is a guess
 };
 
 extern SettingT<GameSettingCollection> fGrenadeLinearDamping;
@@ -560,8 +560,8 @@ public:
     float fAlpha;                                      // +22C
     float fExplosionTimer;                             // +230
     float fBlinkTimer;                                 // +234
-    uint64_t WeaponSourceObject;                       // +238 BGSObjectInstanceT<TESObjectWEAP>, not used here
-    uint64_t WeaponSourceInstanceData;                 // +240 second half of WeaponSource, not used here
+    uint64_t WeaponSource_pObject;                       // +238 BGSObjectInstanceT<TESObjectWEAP>, not used here
+    uint64_t WeaponSource_spInstanceData;                 // +240 second half of WeaponSource, not used here
     uint64_t pAmmoSource;                              // +248 TESAmmo*, not used here
     unsigned int EquipIndex;                           // +250 BGSEquipIndex, not used here
     float fDistanceMoved;                              // +254

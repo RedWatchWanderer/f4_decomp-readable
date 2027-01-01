@@ -219,10 +219,10 @@ struct Actor;
 struct DisguiseEffect
 {
 	char pad00[0x48];
-	unsigned __int64 u48;
-	unsigned __int64 u50;
+	unsigned __int64 pSpell;
+	unsigned __int64 pEffect;
 	char pad58[0x40];
-	unsigned int u98;
+	unsigned int eState;
     void InitiateDetectionCheck();
 };
 
@@ -232,7 +232,7 @@ class Result2
 public:
 	virtual void V0();
 	virtual void DeleteThis();
-	volatile long u8;
+	volatile long m_uiRefCount;
 	char pad0c[0x24];
 	unsigned __int64 u30;
 };
@@ -267,7 +267,7 @@ void MagicTarget_Dispel_EffectItem(void*, unsigned __int64, unsigned __int64, un
 void DisguiseEffect::InitiateDetectionCheck()
 {
 	Local8 initiateDetection;
-	u98 = 0;
+	eState = 0;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -279,7 +279,7 @@ void DisguiseEffect::InitiateDetectionCheck()
 	Result2* r2 = DisguiseEffect_DetectionChecker_ctor(r1, this);
 	if (r2)
 	{
-	_InterlockedIncrement(&r2->u8);
+	_InterlockedIncrement(&r2->m_uiRefCount);
 	}
 	v0 = r2;
 	}
@@ -295,13 +295,13 @@ void DisguiseEffect::InitiateDetectionCheck()
 	Actor* assumedIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer_2);
 	if (assumedIdentity)
 	{
-	MagicTarget_Dispel_EffectItem(&assumedIdentity->k110, u50, u48, pPlayer_2, 0);
+	MagicTarget_Dispel_EffectItem(&assumedIdentity->k110, pEffect, pSpell, pPlayer_2, 0);
 	}
-	if (!u98)
+	if (!eState)
 	{
-	u98 = 1;
+	eState = 1;
 	}
-	if (!_InterlockedDecrement(&v0->u8))
+	if (!_InterlockedDecrement(&v0->m_uiRefCount))
 	{
 	v0->DeleteThis();
 	}
@@ -329,7 +329,7 @@ struct AutoTag {
 struct Effect {
     void* vtbl;
     uint8_t pad08[0x90];
-    uint32_t f98;
+    uint32_t eState;
 };
 
 // Allocates, constructs, and initializes an active effect instance under guarded TLS tag 0x5c.
@@ -342,7 +342,7 @@ void* CreateEffect(void* a, void* b, void* c) {
     Effect* peffect = reinterpret_cast<Effect*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa0, 0, false));
     if (peffect) {
         ActiveEffect_ctor(peffect, a, b, c);
-        peffect->f98 = 0;
+        peffect->eState = 0;
         peffect->vtbl = DisguiseEffect_vftable;
     } else {
         peffect = 0;
@@ -429,9 +429,9 @@ struct NiRefObject
 struct DisguiseEffect
 {
     uint8_t pad0[0x48];
-    MagicItem* m48; // +0x48
+    MagicItem* pSpell; // +0x48
     uint8_t pad50[0x48];
-    int m98; // +0x98
+    int eState; // +0x98
 };
 
 struct MagicItem
@@ -577,17 +577,17 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
     {
         if ((((uint8_t)(apThis->uiFlags >> 2) & 1)) != 0)
         {
-            if (apThis->pDisguiseEffect->m98 == 1)
+            if (apThis->pDisguiseEffect->eState == 1)
             {
                 ActiveEffect_Dispel(apThis->pDisguiseEffect, 0);
             }
-            apThis->pDisguiseEffect->m98 = 3;
+            apThis->pDisguiseEffect->eState = 3;
             void* value10 = pPlayer_2;
-            int result6 = apThis->pDisguiseEffect->m48->GetSpellType();
+            int result6 = apThis->pDisguiseEffect->pSpell->GetSpellType();
             PlayerCharacter_PlayMagicFailureSound(value10, result6);
             return;
         }
-        apThis->pDisguiseEffect->m98 = 2;
+        apThis->pDisguiseEffect->eState = 2;
     }
 }
 }   // namespace ns_DisguiseEffect_DetectionChecker_DetectionFinished
@@ -598,11 +598,11 @@ extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPoin
 extern "C" void Actor_AddDetectionListener(void* self, void* a, void* b, int c);
 extern "C" void* pPlayer_2;
 
-struct Cls {
-    void* unk00;
+struct DisguiseEffect_InitiatePlayerDetectionFunctor {
+    void* pListener;
 };
 
-extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call(Cls* self, void* ahActor)
+extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call(DisguiseEffect_InitiatePlayerDetectionFunctor* self, void* ahActor)
 {
     void* spactor = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, &spactor);
@@ -610,7 +610,7 @@ extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call(Cls*
     if (ptr != nullptr) {
         bool r = reinterpret_cast<Actor*>(ptr)->IsDead(false);
         if (!r) {
-            Actor_AddDetectionListener(ptr, pPlayer_2, self->unk00, DETECTION_PRIORITY_NORMAL);
+            Actor_AddDetectionListener(ptr, pPlayer_2, self->pListener, DETECTION_PRIORITY_NORMAL);
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -782,13 +782,13 @@ namespace ns_DisguiseEffect_lambda_2b534564_operator_call {
 struct Asset
 {
     void* vtable;
-    uint32_t resourceMetadata;
-    volatile uint32_t referenceState;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 struct AssetRegistry
 {
-    void* registryState;
+    void* pRootLocation;
 };
 
 struct AssetManager
@@ -805,12 +805,12 @@ bool DisguiseEffect_lambda_2b534564_operator_call(const void*, Asset* const& aHa
     Asset* asset = aHandle;
     AssetManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     const uint32_t kindMask = 0x70000000u;
-    const uint32_t kind = asset->referenceState & kindMask;
+    const uint32_t kind = asset->Ctrl & kindMask;
     // The first two reference states can be registered.
     if (kind == 0x10000000u || kind == 0x20000000u)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&manager->registry, asset);
-        (void)asset->referenceState;
+        (void)asset->Ctrl;
     }
     return true;
 }
@@ -875,10 +875,10 @@ public:
     DisguiseEffect();
     virtual ~DisguiseEffect();
 
-    uint32_t value;  // 98
+    uint32_t eState;  // 98
 };
 
-DisguiseEffect::DisguiseEffect() : value(0)
+DisguiseEffect::DisguiseEffect() : eState(0)
 {
 }
 
@@ -966,20 +966,20 @@ struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
-    unsigned int unk08;
+    unsigned int m_uiRefCount;
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    unsigned int unk18;
+    unsigned int KnowledgeArray_iAllocSize;
     unsigned int unk1c;
-    unsigned int unk20;
+    unsigned int KnowledgeArray_iSize;
     unsigned int unk24;
-    unsigned int unk28;
-    unsigned int unk2c;
+    unsigned int uiCount;
+    unsigned int uiFlags;
 };
 bool DetectionCollector_QFlag(const Record* record, unsigned int auiFlag)
 {
-    return (record->unk2c & auiFlag) != 0;
+    return (record->uiFlags & auiFlag) != 0;
 }
 
 // @f4 0x140c5bf60  gamebryo/corelibs/nimain/nismartpointer.h:82
@@ -992,7 +992,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -1003,7 +1003,7 @@ struct Object {
 
 void Object::NiPointer_DisguiseEffect_DetectionChecker_Release(DetectionChecker* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }

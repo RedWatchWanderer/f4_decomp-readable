@@ -217,7 +217,7 @@ class FontGlyphPacker
         unsigned TextureIdx;
         char pad[12];
         Render::Rect<float> Bounds;
-        float OriginX, OriginY;
+        float Origin_x, Origin_y;
     };
 
     char pad0[0x18];

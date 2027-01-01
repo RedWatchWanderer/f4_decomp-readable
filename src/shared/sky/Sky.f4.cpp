@@ -84,8 +84,8 @@ public:
     virtual ~BGSSaveGameBuffer();
 
     BGSSaveLoadBuffer Buffer;  // 0x08
-    uint32_t uiBufferSize;     // 0x10
-    uint32_t uiBufferPosition; // 0x14, the number of bytes written so far
+    uint32_t iBufferSize;     // 0x10
+    uint32_t iBufferPosition; // 0x14, the number of bytes written so far
 };
 
 class BGSLoadGameBuffer
@@ -97,8 +97,8 @@ public:
     void CopyBuffer(const char* apBuffer, uint32_t auiSize);
 
     BGSSaveLoadScrapBuffer Buffer; // 0x08
-    uint32_t uiBufferSize;         // 0x20
-    uint32_t uiBufferPosition;     // 0x24
+    uint32_t iBufferSize;         // 0x20
+    uint32_t iBufferPosition;     // 0x24
 };
 
 // A load buffer over a copy of saved bytes; the game gives it a vtable of its own.
@@ -261,7 +261,7 @@ void Sky::PerformWeatherStateOp(WeatherStateOperation aeOperation)
         SaveGame(&tempSaveBuffer);
         BGSSaveLoadBuffer saved = tempSaveBuffer.Buffer;
         holdBuffer.Free();
-        uint32_t uiSize = tempSaveBuffer.uiBufferPosition;
+        uint32_t uiSize = tempSaveBuffer.iBufferPosition;
         uibufferSize = uiSize;
         holdBuffer.pBuffer = static_cast<char*>(AllocateInContext(uiSize, 0x58));
         memcpy_s(holdBuffer.pBuffer, uiSize, saved.pBuffer, uiSize);
@@ -347,7 +347,7 @@ protected:
     NiObjectNET();
 
 public:
-    void *m_kName, *m_spControllers, *m_ppkExtra;
+    void *m_kName, *m_spControllers, *pExtra;
 };
 
 class NiNode : public NiObjectNET {
@@ -990,7 +990,7 @@ public:
     virtual const char* GetAsNormalFile(BSString& arName) const;   // slot 8 (+0x40)
     virtual const char* GetDefaultPath() const;              // slot 9 (+0x48)
 
-    BSFixedString textureName;   // 0x8
+    BSFixedString TextureName;   // 0x8
 };
 
 // src: modding community (TESModel: GetModel is its first new slot)
@@ -1119,11 +1119,11 @@ void Sky::HandleClimateChange()
             // Q14: the climate's sun texture taken after the string and the texture pointer are set up (taken first, it
             // holds the zero register's place and rotates rsi, r14 and r15)
             TESTexture* ptestexture = &pCurrentClimate->txSkyObjects[0];
-            if (ptestexture && ptestexture->textureName.QLength())
+            if (ptestexture && ptestexture->TextureName.QLength())
             {
                 NiPointer<NiTexture> spTex;
                 strfilename.Set(ptestexture->GetDefaultPath());
-                strfilename += ptestexture->textureName.QString();
+                strfilename += ptestexture->TextureName.QString();
                 BSShaderManager::GetTexture(strfilename, true, spTex, false, true, false);
                 // Q14: the texture in its own local, handed on to pTexture after SetTexture (as in the verified
                 // Sky::ReloadAllTextures; assigning pTexture first gives it the load's register and rotates three
@@ -1137,10 +1137,10 @@ void Sky::HandleClimateChange()
 
             pprop = pSun->spSunGlare->GetShaderProperty();
             ptestexture = &pCurrentClimate->txSkyObjects[1];
-            if (ptestexture && ptestexture->textureName.QLength())
+            if (ptestexture && ptestexture->TextureName.QLength())
             {
                 strfilename.Set(ptestexture->GetDefaultPath());
-                strfilename += ptestexture->textureName.QString();
+                strfilename += ptestexture->TextureName.QString();
                 NiPointer<NiTexture> spTex;
                 BSShaderManager::GetTexture(strfilename, true, spTex, false, true, false);
                 NiTexture* pNewTexture = spTex;   // Q14: as for the sun's base texture
@@ -1384,7 +1384,7 @@ public:
     virtual const char* GetAsNormalFile(BSString& arName) const;   // slot 8 (+0x40)
     virtual const char* GetDefaultPath() const;              // slot 9 (+0x48)
 
-    BSFixedString textureName;   // 0x8
+    BSFixedString TextureName;   // 0x8
 };
 
 // src: modding community (TESModel: GetModel is its first new slot)
@@ -1538,10 +1538,10 @@ void Sky::ReloadAllTextures()
         NiPointer<NiTexture> spTex;
         NiTexture* pTexture = spTex;
         TESTexture* pSkyTexture = &pCurrentClimate->txSkyObjects[0];
-        if (pSkyTexture && pSkyTexture->textureName.QLength())
+        if (pSkyTexture && pSkyTexture->TextureName.QLength())
         {
             strfilename.Set(pSkyTexture->GetDefaultPath());
-            strfilename += pSkyTexture->textureName.QString();
+            strfilename += pSkyTexture->TextureName.QString();
             BSShaderManager::GetTexture(strfilename, true, spTex, false, true, false);
             pTexture = spTex;
             if (pTexture)
@@ -1551,10 +1551,10 @@ void Sky::ReloadAllTextures()
 
         pProperty = pSun->spSunGlare->GetShaderProperty();
         pSkyTexture = &pCurrentClimate->txSkyObjects[1];
-        if (pSkyTexture && pSkyTexture->textureName.QLength())
+        if (pSkyTexture && pSkyTexture->TextureName.QLength())
         {
             strfilename.Set(pSkyTexture->GetDefaultPath());
-            strfilename += pSkyTexture->textureName.QString();
+            strfilename += pSkyTexture->TextureName.QString();
             NiPointer<NiTexture> spTex2;
             BSShaderManager::GetTexture(strfilename, true, spTex2, false, true, false);
             // Q14: the glare texture in its own local, handed on to pTexture after SetTexture (assigning pTexture
@@ -1945,11 +1945,11 @@ public:
     const void* const* keywordFormBaseVtable;
     const void* const* actorValueOwnerVtable;
     // BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-    BSSpinLock actorValueSourceLock;
-    Unknown_Array<void*> actorValueSinks;
-    Unknown_Array<void*> actorValuePendingRegisters;
-    Unknown_Array<void*> actorValuePendingUnregisters;
-    int8_t actorValueNotifying;
+    BSSpinLock mLock;
+    Unknown_Array<void*> pSinksA;
+    Unknown_Array<void*> pPendingRegistersA;
+    Unknown_Array<void*> pPendingUnregistersA;
+    int8_t cNotifying;
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
     LOADED_REF_DATA* pLoadedData;

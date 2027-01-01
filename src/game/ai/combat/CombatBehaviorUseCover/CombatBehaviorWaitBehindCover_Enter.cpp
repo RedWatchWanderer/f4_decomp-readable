@@ -49,17 +49,17 @@ public:
 	{
 		if (aProxy.hHandle.iBits)
 		{
-			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aProxy.hHandle, spPointer);
-			pPointer = spPointer;
+			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aProxy.hHandle, spObject);
+			pObject = spObject;
 		}
 		else
-			pPointer = aProxy.pPointer;
+			pObject = aProxy.pPointer;
 	}
-	operator T*() const { return pPointer; }
-	T* operator->() const { return pPointer; }
+	operator T*() const { return pObject; }
+	T* operator->() const { return pObject; }
 
-	NiPointer<T> spPointer;
-	T* pPointer;
+	NiPointer<T> spObject;
+	T* pObject;
 };
 
 class CombatController
@@ -97,9 +97,9 @@ struct CombatBehaviorStack
 	struct ObjectPtr
 	{
 		CombatBehaviorStack* pStack;
-		uint32_t uiIndex;
+		uint32_t uiPosition;
 
-		template <class T> T* Get() const { return pStack->GetData<T>(uiIndex); }
+		template <class T> T* Get() const { return pStack->GetData<T>(uiPosition); }
 	};
 };
 
@@ -137,7 +137,7 @@ public:
 	void StopAttackFromCover();
 	float CalcCoverWaitTime() const;
 
-	CombatCoverLocation* pCoverLocation;
+	CombatCoverLocation* spCoverLocation;
 	uint64_t spSuppressiveFireBehavior_m_pObject;
 	AITimer UpdateTimer;
 };
@@ -256,7 +256,7 @@ void CombatBehaviorWaitBehindCover::Enter()
 {
 	CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->GetTree()->GetController()->GetAttacker());
 	CombatBehaviorContextCover* pContext = CombatBehaviorController_pCurrentThread->GetCurrentObject().Get<CombatBehaviorContextCover>();   // Q14: the current cover context
-	if (pContext->pCoverLocation->QFlag(10) || !(AITimer_fTimer - pContext->UpdateTimer.fStartTime > 0.0f))
+	if (pContext->spCoverLocation->QFlag(10) || !(AITimer_fTimer - pContext->UpdateTimer.fStartTime > 0.0f))
 	{
 		if (spattacker->nGunState != 4)
 			CombatBehaviorController_pCurrentThread->Ascend();
@@ -276,16 +276,16 @@ void CombatBehaviorWaitBehindCover::Enter()
 		Actor* __restrict movementActor = pAttacker;
 		if (pAttacker->nStance < 2 || pAttacker->nStance > 5)
 		{
-			CombatCoverLocation* pCoverLocation = pContext->pCoverLocation;
+			CombatCoverLocation* pCoverLocation = pContext->spCoverLocation;
 			if (pCoverLocation->QHasAttackLocation())
 			{
 				aimLocation = pCoverLocation->GetAttackLocation();
 				aimLocation.z += reinterpret_cast<const ActorMovementView*>(pAttacker)->movementTable->DoGetLookingHeight(
 					&(*movementActor));
-				aimLocation -= pContext->pCoverLocation->GetDirection() * fCombatCoverWaitLookOffsetDistance_uValue_str;
+				aimLocation -= pContext->spCoverLocation->GetDirection() * fCombatCoverWaitLookOffsetDistance_uValue_str;
 				aimController = new CombatAimController(CombatBehaviorController_pCurrentThread->GetTree()->GetController(), (CombatAimController::PRIORITY)3);
 				aimController->SetAim(aimLocation);
-				NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(spPath, CombatPathUtilities::CreatePath(spattacker, pContext->pCoverLocation->GetLocation(), CombatPath_DEFAULT_RADIUS, CombatFlagsT<__int64>(2)));
+				NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(spPath, CombatPathUtilities::CreatePath(spattacker, pContext->spCoverLocation->GetLocation(), CombatPath_DEFAULT_RADIUS, CombatFlagsT<__int64>(2)));
 				spPath->Start();
 				// Refresh the cached actor only on the path that started movement.
 				pAttacker = spattacker;

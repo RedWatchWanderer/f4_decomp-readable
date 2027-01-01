@@ -27,7 +27,7 @@ class NiTexture : public NiRefObject {
 public:
     static NiTexture* CreateEmpty(const BSFixedString& name, bool, bool);
     unsigned char beforeRendererTexture[0x28];
-    BSGraphics::Texture* rendererTexture;
+    BSGraphics::Texture* pRendererTexture;
 };
 
 namespace BSGraphics {
@@ -97,7 +97,7 @@ __forceinline void upload(NiPointer<NiTexture>& slot, NiTexture* texture,
                           const MemoryManager::AutoScrapBuffer& buffer, unsigned int side)
 {
     using namespace BSGraphics;
-    texture->rendererTexture = gRenderer.CreateTextureFromBuffer(side, side,
+    texture->pRendererTexture = gRenderer.CreateTextureFromBuffer(side, side,
         static_cast<char*>(buffer.pPtr), false, false, UsageDefault, FormatRGBA8UNorm, false);
     assignTexture(slot, texture);
 }

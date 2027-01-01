@@ -43,22 +43,22 @@ struct BSPathingLockData : BSIntrusiveRefCounted {
 };
 struct BSPathSmootherRayCastParams {
     float fPreferredCostMultiplier;
-    BSPathingLockData *filter;
+    BSPathingLockData *spActorLockData;
     unsigned char ucTraversalFlags;
     bool IgnoreLocks;
 };
 struct EdgeFilterFunctor {
-    BSPathingLockData *filter;
+    BSPathingLockData *spActorLockData;
     unsigned char ucTraversalFlags;
     bool IgnoreLocks;
-    EdgeFilterFunctor(BSPathingLockData *lockData, unsigned char flags, bool ignoreLocks) : filter(lockData) {
-        if (filter)
-            _InterlockedIncrement(reinterpret_cast<long *>(&filter->uiRefCount));
+    EdgeFilterFunctor(BSPathingLockData *lockData, unsigned char flags, bool ignoreLocks) : spActorLockData(lockData) {
+        if (spActorLockData)
+            _InterlockedIncrement(reinterpret_cast<long *>(&spActorLockData->uiRefCount));
         ucTraversalFlags = flags;
         IgnoreLocks = ignoreLocks;
     }
     ~EdgeFilterFunctor() {
-        BSPathingLockData *p = filter;
+        BSPathingLockData *p = spActorLockData;
         if (p) {
             if (_InterlockedDecrement(reinterpret_cast<long *>(&p->uiRefCount)) == 0)
                 delete p;
@@ -89,7 +89,7 @@ class PathSmootherActorWidthCast {
         BSNavmeshRaycast ray(start, end);
         FindMatchingEdgeFunctorUseHandles match;
         const BSPathSmootherRayCastParams &params = SmoothingParams;
-        return ray.Cast(match, EdgeFilterFunctor(params.filter, params.ucTraversalFlags, params.IgnoreLocks),
+        return ray.Cast(match, EdgeFilterFunctor(params.spActorLockData, params.ucTraversalFlags, params.IgnoreLocks),
                         out);
     }
     bool TripleCheckSegmentAgainstNavMesh(const BSFastNavmeshEdgeLocation &arStartLocation,

@@ -11,15 +11,15 @@
 
 
 struct CreationString {
-  char *text;
-  unsigned short length, capacity;
-  const char *c_str() const { return text ? text : ""; }
+  char *pString;
+  unsigned short sLen, sMaxLen;
+  const char *c_str() const { return pString ? pString : ""; }
 };
 
 struct CategoryIterator {
-  CreationString *current;
+  CreationString *pCurrent;
   ~CategoryIterator() {}
-  CategoryIterator(const CategoryIterator &other) : current(other.current) {}
+  CategoryIterator(const CategoryIterator &other) : pCurrent(other.pCurrent) {}
 };
 class Categories : public BSTArray<CreationString, BSTArrayHeapAllocator> {
 public:
@@ -34,10 +34,10 @@ public:
       if (count) {
         size_t left = count;
         do {
-          char *text = s->text;
+          char *text = s->pString;
           if (text) {
             MemoryManager::Instance().Deallocate(text, false);
-            s->text = 0;
+            s->pString = 0;
           }
         } while (++s, --left);
       }
@@ -67,7 +67,7 @@ enum Platform : int;
 template <class T> class UniquePtr;
 class UgcCreationResult;
 struct OptionalBool {
-  bool value, present;
+  bool m_data, m_hasData;
 };
 class UgcCreationInfo {
 public:
@@ -75,11 +75,11 @@ public:
   ~UgcCreationInfo();
   void AddCategory(const char *);
   char descriptiveFields[0x1368];
-  bool hasProductName;
-  EditString<128> productName;
+  bool m_productNameSet;
+  EditString<128> m_productName;
   char requirements[0x1b9a - 0x1410];
-  OptionalBool isCreationClubContent, isBundle;
-  EditString<96> authorEmail;
+  OptionalBool m_cc_isCreationClubContent, m_isBundle;
+  EditString<96> m_cc_authorEmail;
 };
 } // namespace bnet
 extern void bnet_impl_detail_FixedString_Append_char_128(void *, const char *);
@@ -95,24 +95,24 @@ typedef std::function<void(BNetResult, uint64_t, const char *)> Completion;
 class BSCreation {
 public:
   char header[2];
-  bool isBundle;
-  CreationString title, description;
-  char publishingFields[0x10];
-  CreationString authorEmail;
+  bool bIsBundle;
+  CreationString sTitle, sDescription;
+  char sAuthorName[0x10];
+  CreationString sAuthorEmail;
   char contentMetadata[0x30];
-  int platform;
+  int Platform;
 };
 class BSBNetAccountManager {
 public:
   char accountData[16];
-  void *service;
-  void *GetService() const { return service; }
+  void *upUser_m_ptr;
+  void *GetService() const { return upUser_m_ptr; }
   bool IsLoggedIn(bool) const;
 };
 class BSBethesdaPlatform {
 public:
   char initializationData[10];
-  bool initialized;
+  bool bInitialized;
 };
 struct Operation;
 extern void bnet_impl_Observer_Release(Operation *);
@@ -218,41 +218,41 @@ extern Operation bnet_Ugc_Create(void *, const bnet::UgcCreationInfo &,
 uint64_t BSCreationClubManager::CreateCreationAsync(const BSCreation &arCreation,
                                                     Completion aCallback) {
   uint64_t uirequestId = uint64_t(-1);
-  if (pParent && pParent->initialized && pAccountManager &&
+  if (pParent && pParent->bInitialized && pAccountManager &&
       pAccountManager->IsLoggedIn(true)) {
     bnet::UgcCreationInfo ugcCreationInfo(
-        arCreation.title.c_str(), arCreation.description.c_str(),
-        bnet::Platform(BSPlatform_GetBDKPlatform(arCreation.platform)));
+        arCreation.sTitle.c_str(), arCreation.sDescription.c_str(),
+        bnet::Platform(BSPlatform_GetBDKPlatform(arCreation.Platform)));
     const char *currency = BSPlatform_GetProductName();
-    ugcCreationInfo.hasProductName = true;
-    ugcCreationInfo.productName.clear();
-    bnet_impl_detail_FixedString_Append_char_128(&ugcCreationInfo.productName, currency);
-    if (ugcCreationInfo.isCreationClubContent.present)
-      bnet_detail_Optional_bool_GetRefData_BSModsManager(&ugcCreationInfo.isCreationClubContent) = true;
+    ugcCreationInfo.m_productNameSet = true;
+    ugcCreationInfo.m_productName.clear();
+    bnet_impl_detail_FixedString_Append_char_128(&ugcCreationInfo.m_productName, currency);
+    if (ugcCreationInfo.m_cc_isCreationClubContent.m_hasData)
+      bnet_detail_Optional_bool_GetRefData_BSModsManager(&ugcCreationInfo.m_cc_isCreationClubContent) = true;
     else {
-      ugcCreationInfo.isCreationClubContent.value = true;
-      ugcCreationInfo.isCreationClubContent.present = true;
+      ugcCreationInfo.m_cc_isCreationClubContent.m_data = true;
+      ugcCreationInfo.m_cc_isCreationClubContent.m_hasData = true;
     }
-    const char *email = arCreation.authorEmail.c_str();
-    ugcCreationInfo.authorEmail.clear();
-    bnet_impl_detail_FixedString_Append_char_96(&ugcCreationInfo.authorEmail, email);
+    const char *email = arCreation.sAuthorEmail.c_str();
+    ugcCreationInfo.m_cc_authorEmail.clear();
+    bnet_impl_detail_FixedString_Append_char_96(&ugcCreationInfo.m_cc_authorEmail, email);
     Categories categories;
     BSPlatform_BSCreation_GetCategories(&arCreation, &categories);
     {
       CategoryIterator it = categories.BSTArray_begin_MainMenu_ModManager();
-      if (it.current != categories.BSTArray_end_MainMenu_ModManager().current) {
-        CreationString *cursor = it.current;
+      if (it.pCurrent != categories.BSTArray_end_MainMenu_ModManager().pCurrent) {
+        CreationString *cursor = it.pCurrent;
         do {
           ugcCreationInfo.AddCategory(cursor->c_str());
           ++cursor;
-        } while (cursor != categories.BSTArray_end_MainMenu_ModManager().current);
+        } while (cursor != categories.BSTArray_end_MainMenu_ModManager().pCurrent);
       }
     }
-    if (ugcCreationInfo.isBundle.present) {
-      ugcCreationInfo.isBundle.value = arCreation.isBundle;
+    if (ugcCreationInfo.m_isBundle.m_hasData) {
+      ugcCreationInfo.m_isBundle.m_data = arCreation.bIsBundle;
     } else {
-      ugcCreationInfo.isBundle.value = arCreation.isBundle;
-      ugcCreationInfo.isBundle.present = true;
+      ugcCreationInfo.m_isBundle.m_data = arCreation.bIsBundle;
+      ugcCreationInfo.m_isBundle.m_hasData = true;
     }
     Operation asyncProxy = bnet_Ugc_Create(pAccountManager->GetService(), ugcCreationInfo,
                                  CreationCallback(this));

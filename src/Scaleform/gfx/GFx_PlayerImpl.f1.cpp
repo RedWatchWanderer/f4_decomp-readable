@@ -1344,26 +1344,26 @@ public:
     UInt32                          Flags2;
     char                            Pad2f88[0x2fb0 - 0x2f88];
     List<DrawingContext>            DrawingContextList;
-    void*                           MovieDefKillListData;
-    UPInt                           MovieDefKillListSize;
+    void*                           MovieDefKillList_Data_Data;
+    UPInt                           MovieDefKillList_Data_Size;
     char                            Pad2fd0[0x2fe0 - 0x2fd0];
     Render::ContextImpl::Context    RenderContext;
     char                            PreviouslyCaptured;
     char                            Pad30f1[0x3128 - 0x30f1];
-    IndirectTransPair*              IndirectTransformPairsData;
-    UPInt                           IndirectTransformPairsSize;
+    IndirectTransPair*              IndirectTransformPairs_Data_Data;
+    UPInt                           IndirectTransformPairs_Data_Size;
 };
 
 
 void MovieImpl::Capture(bool onChangeOnly)
 {
-    if (!onChangeOnly || RenderContext.HasChanges() || MovieDefKillListSize != 0)
+    if (!onChangeOnly || RenderContext.HasChanges() || MovieDefKillList_Data_Size != 0)
     {
-        if (IndirectTransformPairsSize)
+        if (IndirectTransformPairs_Data_Size)
         {
-            for (UPInt i = 0, n = IndirectTransformPairsSize; i < n; ++i)
+            for (UPInt i = 0, n = IndirectTransformPairs_Data_Size; i < n; ++i)
             {
-                const IndirectTransPair& p = IndirectTransformPairsData[i];
+                const IndirectTransPair& p = IndirectTransformPairs_Data_Data[i];
 
                 TreeNode* node = p.Obj->GetRenderNode();
 
@@ -1548,7 +1548,7 @@ struct MovieImpl
     char pad00[0x10];
     StateBag stateBag;
     char pad18[0x2900];
-    unsigned __int64 startTickMs;
+    unsigned __int64 StartTickMs;
 };
 
 struct FormatterVtbl
@@ -1580,7 +1580,7 @@ unsigned __int64 Scaleform_GFx_MovieImpl_GetASTimerMs(MovieImpl* movie) // src: 
         Scaleform_RefCountImpl_Release(state.p);
         if ( state.p->mode == 0 )
         {
-            unsigned __int64 elapsed = Scaleform_Timer_GetTicks() / 1000 - movie->startTickMs;
+            unsigned __int64 elapsed = Scaleform_Timer_GetTicks() / 1000 - movie->StartTickMs;
             LongFormatter f;
             Scaleform_LongFormatter_ctor_uint64(&f, elapsed);
             Scaleform_LongFormatter_Convert(&f);
@@ -1604,7 +1604,7 @@ unsigned __int64 Scaleform_GFx_MovieImpl_GetASTimerMs(MovieImpl* movie) // src: 
         }
         return result;
     }
-    return Scaleform_Timer_GetTicks() / 1000 - movie->startTickMs;
+    return Scaleform_Timer_GetTicks() / 1000 - movie->StartTickMs;
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetASTimerMs
 
@@ -1914,10 +1914,10 @@ public:
 template <class T> class Matrix2x4 {
 public:
   void TransformByInverse(Point<T> *, const Point<T> &) const;
-  __m128 rows[2];
+  __m128 M[2];
   Matrix2x4() {
-    rows[0] = xmm_0000000000000000000000003f800000;
-    rows[1] = xmm_00000000000000003f80000000000000;
+    M[0] = xmm_0000000000000000000000003f800000;
+    M[1] = xmm_00000000000000003f80000000000000;
   }
 };
 } // namespace Render

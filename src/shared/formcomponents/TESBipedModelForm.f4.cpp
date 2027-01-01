@@ -24,7 +24,7 @@ class TESTexture : public BaseFormComponent
 {
 public:
     virtual ~TESTexture();
-    char data[0x10 - 8];
+    char TextureName[0x10 - 8];
 };
 
 

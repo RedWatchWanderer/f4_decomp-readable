@@ -58,14 +58,14 @@ public:
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -97,12 +97,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -113,15 +113,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, ActorHandle h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -159,8 +159,8 @@ extern void TaskQueueInterface_QueueActorSetPosition(TaskQueueInterface *self, c
 // src: PC_PDB_2019 0x14089d760
 void CombatController::ChangeProcessLevel(PROCESS_TYPE aeOldLevel,
                                           PROCESS_TYPE aeNewLevel) {
-  ActorRef spattacker(ActorSource(spCachedAttacker, hAttacker));
-  Actor *attacker = spattacker.actor;
+  CombatHandlePtr_Actor spattacker(ActorSource(spCachedAttacker, hAttacker));
+  Actor *attacker = spattacker.pObject;
   CombatState_ChangeProcessLevel(pCombatState, aeOldLevel, aeNewLevel);
   CombatGroup_ChangeMemberProcessLevel(pCombatGroup, attacker, aeOldLevel, aeNewLevel);
   if (aeOldLevel == PROCESS_HIGH || aeNewLevel == PROCESS_HIGH) {
@@ -168,8 +168,8 @@ void CombatController::ChangeProcessLevel(PROCESS_TYPE aeOldLevel,
     CombatController_StartBehaviorController(this);
     fLowMovementDelta = -1.0f;
   }
-  ActorRef sptarget(ActorSource(spCachedTarget, hTarget));
-  Actor *target = sptarget.actor;
+  CombatHandlePtr_Actor sptarget(ActorSource(spCachedTarget, hTarget));
+  Actor *target = sptarget.pObject;
   if (aeNewLevel == PROCESS_HIGH && target &&
       Actor_GetProcessLevel(target) == PROCESS_HIGH) {
     __m128 delta = _mm_sub_ps(target->position, attacker->position);
@@ -186,8 +186,8 @@ void CombatController::ChangeProcessLevel(PROCESS_TYPE aeOldLevel,
                     false);
     }
   }
-  sptarget.held.Set(0);
-  spattacker.held.Set(0);
+  sptarget.spObject.Set(0);
+  spattacker.spObject.Set(0);
 }
 }   // namespace ns_CombatController_ChangeProcessLevel
 
@@ -343,14 +343,14 @@ public:
     void BSPathingLocation_dtor();
     BSPathingLocation& operator=(const BSPathingLocation& rhs);
 
-    NiPoint3 location;
+    NiPoint3 Location;
     uint32_t pad0C;
     uint64_t pNavMesh;
     uint64_t pNavMeshes;
     uint64_t spCell_pPtr;
     uint16_t usTriangle;
     uint8_t uiFlags;
-    uint8_t flags; // +0x2b
+    uint8_t uiClientData; // +0x2b
     uint32_t pad2C;
 };
 
@@ -392,40 +392,40 @@ extern unsigned iCombatPathingStraightPathIntervalMaxCount_uValue_str;
 extern float fCombatPathingStraightPathIntervalDistance_uValue_str;
 template<class T> class CombatFlagsT {
 public:
-    T flags[1];
+    T Flags[1];
 };
 class CombatState;
 class CombatInventory;
 class CombatController {
 public:
     uint64_t eventSource[8];
-    CombatGroup* group;
-    CombatState* state;
-    CombatInventory* inventory;
-    CombatBlackboard* blackboard;
-    CombatBehaviorController* behavior;
-    ActorHandle attacker;
-    ActorHandle target;
+    CombatGroup* pCombatGroup;
+    CombatState* pCombatState;
+    CombatInventory* pCombatInventory;
+    CombatBlackboard* pCombatBlackboard;
+    CombatBehaviorController* pBehaviorController;
+    ActorHandle hAttacker;
+    ActorHandle hTarget;
     uint64_t combatStateAndControllers[17];
-    CombatArea* activeArea;
+    CombatArea* pActiveCombatArea;
     uint64_t targetSelectionAndCache[15];
-    Actor* cachedAttacker;
-    ActorHandle GetAttackerHandle() const { return attacker; }
+    Actor* spCachedAttacker;
+    ActorHandle GetAttackerHandle() const { return hAttacker; }
     bool CheckLocation(const NiPoint3&, float, CombatFlagsT<int>) const;
     bool CheckStraightPath(NiPoint3&, float, float, CombatFlagsT<int>) const;
 };
 bool CombatController::CheckStraightPath(NiPoint3& arLocation, float afSpeed, float afMinDistance, CombatFlagsT<int> aFlags) const {
-    CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(cachedAttacker, GetAttackerHandle()));
+    CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(spCachedAttacker, GetAttackerHandle()));
     bool success;
     const NiPoint3& start = spattacker->location;
-    if (activeArea && !activeArea->CheckStraightLine(start, arLocation)) {
+    if (pActiveCombatArea && !pActiveCombatArea->CheckStraightLine(start, arLocation)) {
         if (afMinDistance < 0 || SqrLength(start - arLocation) < afMinDistance * afMinDistance) {
             success = false;
             goto finished;
         }
     }
-    if ((static_cast<unsigned char>(unsigned(aFlags.flags[0]) >> 5) & 1) != 0) {
-        const CombatCluster* pcluster = group->GetMemberCluster(*spattacker);
+    if ((static_cast<unsigned char>(unsigned(aFlags.Flags[0]) >> 5) & 1) != 0) {
+        const CombatCluster* pcluster = pCombatGroup->GetMemberCluster(*spattacker);
         if (pcluster && !pcluster->CheckStraightLine(start, arLocation)) {
             if (afMinDistance < 0 || SqrLength(start - arLocation) < afMinDistance * afMinDistance) {
                 success = false;
@@ -434,10 +434,10 @@ bool CombatController::CheckStraightPath(NiPoint3& arLocation, float afSpeed, fl
         }
     }
     success = CombatUtilities::CheckStraightPath(spattacker, start, arLocation, afSpeed, afMinDistance);
-    if (success && aFlags.flags[0]) {
+    if (success && aFlags.Flags[0]) {
         NiPoint3 direction = arLocation - start;
         float length = UnitizeGetLengthCustom(direction);
-        const bool breverse = (aFlags.flags[0] & (int)0x80000000) != 0;
+        const bool breverse = (aFlags.Flags[0] & (int)0x80000000) != 0;
         if (!breverse && CheckLocation(arLocation, length / afSpeed, aFlags)) {
             success = true;
             goto finished;
@@ -497,19 +497,19 @@ public:
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
 
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -552,12 +552,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -569,22 +569,22 @@ struct ActorSource {
   ActorSource(Actor *ptr, const ActorHandle &h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
 
 class BSPathingLocation {
 public:
-  NiPoint3 point;
+  NiPoint3 Location;
   char alignment[4];
   BSNavmeshInfo* pNavMesh;
   void *pNavMeshes;
@@ -671,11 +671,11 @@ public:
 
   virtual unsigned GetBuilderType() const throw();
   char startState[0x50];
-  BSPathingLocation GoalLocation;
-  char goalRange[4];
+  BSPathingLocation Goal_Location;
+  char Goal_fZDelta[4];
   float fGoalRadius;
   char restrictions[0xba - 0x90];
-  unsigned short searchFlags;
+  unsigned short SearchParameters_uiFlags;
   char parameters[0x144 - 0xbc];
   union {
     unsigned flags;
@@ -683,7 +683,7 @@ public:
   };
   bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
   bool HasGoalFlag(unsigned bit) const {
-    return (GoalLocation.uiFlags & (1u << bit)) > 0u;
+    return (Goal_Location.uiFlags & (1u << bit)) > 0u;
   }
   void AddPreferredSearchArea(const CombatMathUtilities::GenericShape &,
                               unsigned short, bool) throw();
@@ -699,9 +699,9 @@ public:
 };
 class GenericShape {
 public:
-  __declspec(align(16)) unsigned char shape[0xa0];
+  __declspec(align(16)) unsigned char pBuffer[0xa0];
   GenericShape(const Box &box) throw() {
-    memcpy_s(shape, sizeof(shape), &box, sizeof(box));
+    memcpy_s(pBuffer, sizeof(pBuffer), &box, sizeof(box));
   }
 };
 } // namespace CombatMathUtilities
@@ -721,7 +721,7 @@ public:
 };
 struct TESCombatStyle {
   char general[0x44];
-  float avoidThreatChance;
+  float GeneralData_fAvoidThreatChance;
 };
 class CombatPathBuilderStandard {
 public:
@@ -738,7 +738,7 @@ extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern void BSPathingRequest_RemoveAvoidNodes(CombatPathingRequest *, int) throw();
 struct StaticAvoidNodeManager;
 struct AddStaticAvoidNode {
-  CombatPathingRequest **request;
+  CombatPathingRequest **apRequest;
 };
 extern StaticAvoidNodeManager *BSTSingletonSDMBase_pinstanceS_StaticAvoidNodeManager;
 extern int StaticAvoidNodeManager_ForEachAvoidNode_lambda_af896bd3(StaticAvoidNodeManager *,
@@ -764,14 +764,14 @@ public:
 bool CombatController::SetupPathingRequest(
     CombatPathingRequest *apRequest) const throw() {
   bool success = true;
-  ActorRef spattacker(
+  CombatHandlePtr_Actor spattacker(
       ActorSource(spCachedAttacker, ActorHandle(hAttacker.value)));
   if (pActiveCombatArea) {
     if (!apRequest->HasGoalFlag(1) && !apRequest->HasFlag(21) &&
-        !(apRequest->searchFlags & 1) &&
+        !(apRequest->SearchParameters_uiFlags & 1) &&
         apRequest->GetBuilderType() ==
             CombatPathBuilderStandard::GetClassType() &&
-        !pActiveCombatArea->CheckLocation(apRequest->GoalLocation,
+        !pActiveCombatArea->CheckLocation(apRequest->Goal_Location,
                                      apRequest->fGoalRadius)) {
       success = false;
       goto done;
@@ -782,19 +782,19 @@ bool CombatController::SetupPathingRequest(
     BSScrapArray<BSPathingStart> pathStartArray;
     if (!apRequest->HasFlag(22) &&
         CombatPathUtilities::CalculateAlternatePathStartLocations(
-            spattacker.actor, pathStartArray)) {
+            spattacker.pObject, pathStartArray)) {
       for (BSTArrayIterator<BSPathingStart> i(pathStartArray.beginPtr()),
            end(pathStartArray.endPtr());
            i != end; ++i)
         apRequest->AddAlternatePathStart(*i);
     }
-    if (pCurrentCombatStyle->avoidThreatChance > 0)
+    if (pCurrentCombatStyle->GeneralData_fAvoidThreatChance > 0)
       BSTSingletonSDMBase_pinstanceS_CombatThreatMap->SetupPathingRequest(apRequest);
     BSPathingRequest_RemoveAvoidNodes(apRequest, BSPathingAvoidNode::AVOID_NODE_SPHERE_OBSTACLE);
     AddStaticAvoidNode visitor = {&apRequest};
     StaticAvoidNodeManager_ForEachAvoidNode_lambda_af896bd3(BSTSingletonSDMBase_pinstanceS_StaticAvoidNodeManager, visitor);
     const CombatCluster *cluster =
-        pCombatGroup->GetMemberCluster(*spattacker.actor);
+        pCombatGroup->GetMemberCluster(*spattacker.pObject);
     if (cluster && !(apRequest->flagBytes[2] & 1)) {
       CombatMathUtilities::Box area;
       area.type = cluster->Box.type;
@@ -809,7 +809,7 @@ bool CombatController::SetupPathingRequest(
       area.HalfExtents.x += fCombatClusterPreferredAreaOffset_uValue_str;
       area.HalfExtents.y += fCombatClusterPreferredAreaOffset_uValue_str;
       area.HalfExtents.z += fCombatClusterPreferredAreaOffset_uValue_str;
-      area.AddPoint(spattacker.actor->location, fCombatClusterPreferredAreaOffset_uValue_str);
+      area.AddPoint(spattacker.pObject->location, fCombatClusterPreferredAreaOffset_uValue_str);
       CombatMathUtilities::GenericShape shape(area);
       apRequest->AddPreferredSearchArea(shape, CombatCluster::GetShapeID(),
                                         true);
@@ -860,18 +860,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -903,12 +903,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -919,15 +919,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, const ActorHandle &h) throw()
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) throw() {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -936,9 +936,9 @@ public:
   char aimState[0x18];
   NiPoint3 AimLocation;
   char aimData[0x34 - 0x24];
-  unsigned uiFlags;
-  float fLastUpdateTime;
-  bool GetFlag(unsigned bit) const { return ((uiFlags >> bit) & 1) != 0; }
+  unsigned Flags;
+  float UpdateTimer_fStartTime;
+  bool GetFlag(unsigned bit) const { return ((Flags >> bit) & 1) != 0; }
 };
 extern float AITimer_fTimer;
 extern float fCombatAngleTolerance_uValue_str;
@@ -965,17 +965,17 @@ void CombatController::UpdateAimLocation() {
   CombatAimController *pPrevious = pCurrentAimController;
   UpdateActiveAimController();
   if (pPrevious == pCurrentAimController &&
-      (!pCurrentAimController || AITimer_fTimer != pCurrentAimController->fLastUpdateTime))
+      (!pCurrentAimController || AITimer_fTimer != pCurrentAimController->UpdateTimer_fStartTime))
     return;
-  ActorRef spattacker(ActorSource(spCachedAttacker, ActorHandle(hAttacker)));
-  if (!spattacker.actor)
+  CombatHandlePtr_Actor spattacker(ActorSource(spCachedAttacker, ActorHandle(hAttacker)));
+  if (!spattacker.pObject)
     return;
   if (pCurrentAimController && !pCurrentAimController->GetFlag(4)) {
     float faimToleranceCCW = 0.0f;
     float faimToleranceCW = 0.0f;
     if (!pCurrentAimController->GetFlag(7) ||
-        !spattacker.actor->GetMaximumAimHeadingAngles(faimToleranceCCW, faimToleranceCW)) {
-      float fTolerance = spattacker.actor->pRace->fAimAngleTolerance;
+        !spattacker.pObject->GetMaximumAimHeadingAngles(faimToleranceCCW, faimToleranceCW)) {
+      float fTolerance = spattacker.pObject->pRace->fAimAngleTolerance;
       if (!(fTolerance > fCombatAngleTolerance_uValue_str))
         fTolerance = fCombatAngleTolerance_uValue_str;
       fTolerance *= DEG_TO_RAD_CombatController;
@@ -985,10 +985,10 @@ void CombatController::UpdateAimLocation() {
     float fAccelerationMult = fCombatPathingRotationAccelerationMult_uValue_str;
     float fRotationSpeed = fCombatPathingNormalizedRotationSpeed_uValue_str;
     CombatAimController *pAim = pCurrentAimController;
-    spattacker.actor->SetLookAtTarget(faimToleranceCCW, faimToleranceCW, pAim->AimLocation, fRotationSpeed,
-                                      spattacker.actor->GetNormalizedAngleAcceleration() * fAccelerationMult);
+    spattacker.pObject->SetLookAtTarget(faimToleranceCCW, faimToleranceCW, pAim->AimLocation, fRotationSpeed,
+                                      spattacker.pObject->GetNormalizedAngleAcceleration() * fAccelerationMult);
   } else {
-    spattacker.actor->ClearLookAtTarget();
+    spattacker.pObject->ClearLookAtTarget();
   }
 }
 }   // namespace ns_CombatController_UpdateAimLocation

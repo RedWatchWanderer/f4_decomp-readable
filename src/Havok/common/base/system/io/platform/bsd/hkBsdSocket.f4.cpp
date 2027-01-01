@@ -11,7 +11,7 @@ extern "C" {
     __declspec(dllimport) int __stdcall listen(unsigned long long s, int backlog);
 }
 
-struct hkSockAddrIn {
+struct sockaddr_in {
     short sin_family;
     unsigned short sin_port;
     unsigned int sin_addr;
@@ -46,7 +46,7 @@ hkResult hkBsdSocket::listenSocket(int port) {
         return HK_FAILURE;
     }
 
-    hkSockAddrIn local;
+    sockaddr_in local;
     local.sin_family = 2;
     local.sin_addr = 0;
     local.sin_port = htons((unsigned short)port);
@@ -95,7 +95,7 @@ struct timeval {
 };
 
 struct in_addr {
-    unsigned int s_addr;
+    unsigned int S_un;
 };
 
 struct sockaddr {

@@ -80,15 +80,15 @@ struct CombatDialogueTopicData
 
 
 // src: reasoned name (holds a write lock for its scope; no lock when given none)
-class BSAutoWriteLock
+class AutoCombatDialogueWriteLock
 {
 public:
-    explicit BSAutoWriteLock(BSReadWriteLock* apLock) : pLock(apLock)
+    explicit AutoCombatDialogueWriteLock(BSReadWriteLock* apLock) : pLock(apLock)
     {
         if (pLock)
             pLock->LockForWrite();
     }
-    ~BSAutoWriteLock()
+    ~AutoCombatDialogueWriteLock()
     {
         if (pLock)
             pLock->UnlockWrite();
@@ -265,10 +265,10 @@ bool CombatDialogueManager::StartDialogue(Actor* apSpeaker, TESObjectREFR* apTar
     }
 
     CombatController* pCombatController = apSpeaker->pCombatController;
-    BSAutoWriteLock groupLock(pCombatController != nullptr && pTopicData != nullptr
+    AutoCombatDialogueWriteLock groupLock(pCombatController != nullptr && pTopicData != nullptr
         && ((unsigned int)(pTopicData->eTimer - 2) <= 1 || (unsigned int)(pTopicData->eFailureTimer - 2) <= 1)
             ? &pCombatController->pCombatGroup->Lock : nullptr);
-    BSAutoWriteLock managerLock(pTopicData != nullptr && pTopicData->pGlobalTimeSetting != nullptr ? &Lock : nullptr);
+    AutoCombatDialogueWriteLock managerLock(pTopicData != nullptr && pTopicData->pGlobalTimeSetting != nullptr ? &Lock : nullptr);
 
     if (apDialogue != nullptr)
     {

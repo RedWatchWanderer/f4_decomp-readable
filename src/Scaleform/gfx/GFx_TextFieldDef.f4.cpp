@@ -1548,7 +1548,7 @@ class Allocator : public RefCountBaseNTS<Allocator, 74>
 public:
     Allocator(MemoryHeap* pheap)
         : RefCountBaseNTS<Allocator, 74>(Scaleform_Render_Text_Allocator_vftable), TextFormatStorageCap(100), ParagraphFormatStorageCap(100),
-          NewParagraphId(1), pHeap(pheap), DefaultTextFormat(pheap), EasyMode(true)
+          NewParagraphId(1), pHeap(pheap), EntryTextFormat(pheap), Flags(true)
     {
     }
 
@@ -1558,8 +1558,8 @@ public:
     unsigned ParagraphFormatStorageCap;  // +0x24
     unsigned NewParagraphId;        // +0x28
     MemoryHeap* pHeap;              // +0x30
-    TextFormat DefaultTextFormat;   // +0x38
-    bool EasyMode;                  // +0x88
+    TextFormat EntryTextFormat;   // +0x38
+    bool Flags;                  // +0x88
 };
 
 class StyledText : public RefCountBaseNTS<StyledText, 74>
@@ -1570,9 +1570,9 @@ public:
     void CopyStyledText(StyledText* pdest, UPInt startPos, UPInt endPos) const;
 
     Ptr<Allocator> pTextAllocator;  // +0x10
-    void* pParagraphsData;          // +0x18 ArrayLH<ParagraphPtrWrapper>
-    UPInt ParagraphsSize;           // +0x20
-    UPInt ParagraphsPolicy;         // +0x28
+    void* Paragraphs_Data_Data;          // +0x18 ArrayLH<ParagraphPtrWrapper>
+    UPInt Paragraphs_Data_Size;           // +0x20
+    UPInt Paragraphs_Data_Policy;         // +0x28
     void* pDefaultParagraphFormat;  // +0x30
     void* pDefaultTextFormat;       // +0x38
     unsigned char RTFlags;          // +0x40

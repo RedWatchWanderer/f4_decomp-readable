@@ -32,10 +32,10 @@ struct DecalData
     float Data_fDecalMaxWidth;
     float Data_fDecalMinHeight;
     float Data_fDecalMaxHeight;
-    float depth;
-    float shininess;
-    float parallaxScale;
-    uint8_t parallaxPasses;
+    float Data_fDepth;
+    float Data_fShininess;
+    float Data_fParallaxScale;
+    uint8_t Data_cParallaxPasses;
     uint8_t Data_cFlags;
     uint8_t unk1e;
     uint8_t unk1f;
@@ -47,8 +47,8 @@ struct DecalData
 class BGSTextureSet : public TESBoundObject
 {
 public:
-    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98; uint64_t unka0; uint64_t unka8; uint64_t unkb0; uint64_t unkb8; uint64_t unkc0; uint64_t unkc8; uint64_t pnpCollector; uint64_t eCollectorType; uint64_t unke0; uint64_t unke8; uint64_t unkf0; uint64_t unkf8;
-    DecalData* decalParameters;
+    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t ObjectTemplate_ItemA_pBuffer; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t PreviewTransform_pTransform; uint64_t SoundTagComponent; uint64_t unk68; uint64_t unk70; uint64_t cMaterialName; uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98; uint64_t unka0; uint64_t unka8; uint64_t unkb0; uint64_t unkb8; uint64_t unkc0; uint64_t unkc8; uint64_t pnpCollector; uint64_t eCollectorType; uint64_t unke0; uint64_t unke8; uint64_t unkf0; uint64_t unkf8;
+    DecalData* pDecalData;
 };
 
 class BGSProjectile : public TESBoundObject
@@ -63,7 +63,7 @@ class BGSPrimitive
 public:
     uint64_t unk00;
     uint32_t eType;
-    NiPoint3 bounds;
+    NiPoint3 Radii;
 };
 
 class ExtraDataList
@@ -122,7 +122,7 @@ public:
     TESBoundObject* GetObjectReference() const { return data.pObjectReference; }
     NiMatrix3& GetOrientation(NiMatrix3&) const;
 
-    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98; uint64_t unka0; uint64_t unka8; uint64_t unkb0;
+    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t mLock; uint64_t pSinksA_pBuffer; uint64_t unk70; uint64_t unk78; uint64_t pPendingRegistersA_pBuffer; uint64_t unk88; uint64_t unk90; uint64_t pPendingUnregistersA_pBuffer; uint64_t unka0; uint64_t unka8; uint64_t unkb0;
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
     LOADED_REF_DATA* pLoadedData;
@@ -138,15 +138,15 @@ public:
     ~bhkPickData();
     bool HasHit() const;
 
-    uint64_t npCastQuery_m_filter_m_storage; uint64_t unk8; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58;
-    __m128 hitPosition;
-    __m128 hitNormal;
-    uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98; uint64_t unka0; uint64_t unka8; uint64_t unkb0; uint64_t unkb8; uint64_t unkc0;
-    uint64_t layerMask;
+    uint64_t npCastQuery_m_filter_m_storage; uint64_t unk8; uint64_t npCastQuery_m_filterData_m_userData; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58;
+    __m128 npResult_m_position;
+    __m128 npResult_m_normal;
+    uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t npResult_m_queryBodyInfo_m_shapeUserData; uint64_t unka0; uint64_t unka8; uint64_t npResult_m_hitBodyInfo_m_shapeUserData; uint64_t unkb8; uint64_t spCastWorld;
+    uint64_t CustomCollideLayers;
     uint64_t pnpCollector;
     uint32_t eCollectorType;
-    bool collectAllHits;
-    bool allowDuplicateHits;
+    bool IncrementPickTime;
+    bool AllowFailedPicks;
 };
 
 class bhkWorld
@@ -161,7 +161,7 @@ public:
     BGSDecalGroup(bool, bool);
 
 private:
-    uint64_t unk0; uint64_t unk8; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30;
+    uint64_t unk0; uint64_t kDecalGroupA_pBuffer; uint64_t unk10; uint64_t unk18; uint64_t PendingDecalsA_pBuffer; uint64_t unk28; uint64_t unk30;
 };
 
 class DECAL_CREATION_DATA
@@ -169,44 +169,44 @@ class DECAL_CREATION_DATA
 public:
     DECAL_CREATION_DATA();
 
-    NiMatrix3 rotation;
-    NiPoint3A origin;
-    NiPoint3A direction;
-    NiPoint3A kSurfaceNormal;
+    NiMatrix3 kProjection;
+    NiPoint3A pOrigin;
+    NiPoint3A pDirection;
+    NiPoint3A pSurfaceNormal;
     TESObjectREFR* pObjRef;
-    NiPointer<NiRefObject> target;
+    NiPointer<NiRefObject> spAVObj;
     NiNode* pClone;
-    BGSTextureSet* textureSet;
+    BGSTextureSet* pTexSet;
     BGSTextureSet* pTexSet2;
     int iIndex;
-    float width;
-    float height;
-    float depth;
-    TESObjectCELL* cell;
-    float parallaxScale;
+    float fDecalWidth;
+    float fDecalHeight;
+    float fDecalDepth;
+    TESObjectCELL* pParentCell;
+    float fParallaxOcclusionScale;
     uint32_t unka4;
     NiNode* pSkinnedDecalNode;
-    float shininess;
-    float projectionScale;
+    float fSpecular;
+    float fDecalEpsilon;
     float fPlacementRadius;
     NiPoint3 color;
-    unsigned int uiBodyParts;
-    uint8_t subtexture;
-    bool projected;
-    bool parallax;
-    bool alphaTest;
-    bool alphaBlend;
-    bool noSubtextures;
-    uint8_t parallaxPasses;
+    unsigned int iBodyParts;
+    uint8_t cSubTex;
+    bool bPermanent;
+    bool bParallaxOcclusionShadows;
+    bool bAlphaTesting;
+    bool bAlphaBlending;
+    bool bMultiplicativeBlending;
+    uint8_t ucParallaxOcclusionMaxPasses;
     bool bModelSpace;
     bool bForceFade;
     bool bTwoSided;
     bool bPreprocessed;
     bool bManualSaveLoad;
     unsigned int uiSceneGraphIndex;
-    float fLifetime;
+    float fDecalLifetime;
     bool bDynamic;
-    bool allowOnDynamic;
+    bool bUseGbufferNormal;
 };
 
 class BGSDecalManager
@@ -268,7 +268,7 @@ void TESObjectREFR::ApplyDecal()
             : 0;
     if (ptexset)
     {
-        const DecalData* parameters = ptexset->decalParameters;
+        const DecalData* parameters = ptexset->pDecalData;
         if (parameters)
         {
             const BGSPrimitive* primitive = spExtraList.pPtr->GetPrimitive();
@@ -325,9 +325,9 @@ void TESObjectREFR::ApplyDecal()
 
             if (primitive)
             {
-                width = primitive->bounds.x * 2.0f;
-                height = primitive->bounds.z * 2.0f;
-                depth = primitive->bounds.y * 2.0f;
+                width = primitive->Radii.x * 2.0f;
+                height = primitive->Radii.z * 2.0f;
+                depth = primitive->Radii.y * 2.0f;
             }
             else if (pParentCell)
             {
@@ -342,19 +342,19 @@ void TESObjectREFR::ApplyDecal()
 
                     CFilter filter = { 0x60000 };
                     bhkPickData pd(filter, origin, direction, 1000.0f);
-                    pd.layerMask = customDecalLayerCollision_TESObjectREFR;
-                    pd.collectAllHits = false;
-                    pd.allowDuplicateHits = false;
+                    pd.CustomCollideLayers = customDecalLayerCollision_TESObjectREFR;
+                    pd.IncrementPickTime = false;
+                    pd.AllowFailedPicks = false;
                     world->PickObject(pd);
 
                     NiPoint3 hitPos;
                     NiPoint3 hitNorm;
                     if (pd.HasHit())
                     {
-                        hitPos.x = ExtractHavokComponent(pd.hitPosition, 0) * fHk2BSScaleSC_TESObjectREFR;
-                        hitPos.y = ExtractHavokComponent(pd.hitPosition, 1) * fHk2BSScaleSC_TESObjectREFR;
-                        hitPos.z = ExtractHavokComponent(pd.hitPosition, 2) * fHk2BSScaleSC_TESObjectREFR;
-                        __m128 vNorm = pd.hitNormal;
+                        hitPos.x = ExtractHavokComponent(pd.npResult_m_position, 0) * fHk2BSScaleSC_TESObjectREFR;
+                        hitPos.y = ExtractHavokComponent(pd.npResult_m_position, 1) * fHk2BSScaleSC_TESObjectREFR;
+                        hitPos.z = ExtractHavokComponent(pd.npResult_m_position, 2) * fHk2BSScaleSC_TESObjectREFR;
+                        __m128 vNorm = pd.npResult_m_normal;
                         hitNorm.x = ExtractHavokComponent(vNorm, 0);
                         hitNorm.y = ExtractHavokComponent(vNorm, 1);
                         hitNorm.z = ExtractHavokComponent(vNorm, 2);
@@ -363,7 +363,7 @@ void TESObjectREFR::ApplyDecal()
                         width = spExtraList.pPtr->GetProjectedDecalWidthScale() * randW;
                         float randH = BSRandom::Float(parameters->Data_fDecalMinHeight, parameters->Data_fDecalMaxHeight);
                         height = spExtraList.pPtr->GetProjectedDecalHeightScale() * randH;
-                        depth = parameters->depth;
+                        depth = parameters->Data_fDepth;
                         hit = true;
                     }
                     result_origin = hitPos;
@@ -381,27 +381,27 @@ void TESObjectREFR::ApplyDecal()
                 }
 
                 DECAL_CREATION_DATA decalData;
-                decalData.origin = result_origin;
-                decalData.direction = -result_dir;
-                decalData.projected = true;
-                decalData.cell = pParentCell;
-                decalData.target = 0;
+                decalData.pOrigin = result_origin;
+                decalData.pDirection = -result_dir;
+                decalData.bPermanent = true;
+                decalData.pParentCell = pParentCell;
+                decalData.spAVObj = 0;
 
-                decalData.rotation = rot;
-                decalData.width = width;
-                decalData.height = height;
-                decalData.depth = depth;
-                decalData.alphaBlend = (parameters->Data_cFlags & 2) != 0;
-                decalData.textureSet = ptexset;
-                decalData.subtexture = subtexture;
-                decalData.parallaxScale = parameters->parallaxScale;
-                decalData.alphaTest = (parameters->Data_cFlags & 4) != 0;
-                decalData.shininess = parameters->shininess;
-                decalData.projectionScale = 90.0f;
-                decalData.noSubtextures = (parameters->Data_cFlags & 0x10) != 0;
-                decalData.parallax = (parameters->Data_cFlags & 1) != 0;
-                decalData.parallaxPasses = parameters->parallaxPasses;
-                decalData.allowOnDynamic = (parameters->Data_cFlags & 0x20) == 0;
+                decalData.kProjection = rot;
+                decalData.fDecalWidth = width;
+                decalData.fDecalHeight = height;
+                decalData.fDecalDepth = depth;
+                decalData.bAlphaBlending = (parameters->Data_cFlags & 2) != 0;
+                decalData.pTexSet = ptexset;
+                decalData.cSubTex = subtexture;
+                decalData.fParallaxOcclusionScale = parameters->Data_fParallaxScale;
+                decalData.bAlphaTesting = (parameters->Data_cFlags & 4) != 0;
+                decalData.fSpecular = parameters->Data_fShininess;
+                decalData.fDecalEpsilon = 90.0f;
+                decalData.bMultiplicativeBlending = (parameters->Data_cFlags & 0x10) != 0;
+                decalData.bParallaxOcclusionShadows = (parameters->Data_cFlags & 1) != 0;
+                decalData.ucParallaxOcclusionMaxPasses = parameters->Data_cParallaxPasses;
+                decalData.bUseGbufferNormal = (parameters->Data_cFlags & 0x20) == 0;
                 decalData.color = NiPoint3(
                     static_cast<float>(parameters->red),
                     static_cast<float>(parameters->green),

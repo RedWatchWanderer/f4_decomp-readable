@@ -45,11 +45,11 @@ public:
 class NiUpdateData {
 public:
   NiUpdateData()
-      : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0),
-        uiFadeNodeDepth(0) {}
+      : fTime(0), pCamera(0), Flags(0), RenderObjects(0),
+        FadeNodeDepth(0) {}
   float fTime;
   NiCamera* pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
 };
 struct NiTransform {
   NiMatrix3 m_Rotate;
@@ -92,8 +92,8 @@ public:
   virtual void GetTranslation(NiPoint3 &arTranslation) const;
   char inputUser[8];
   unsigned uiRefCount;
-  TESCamera *pCamera;
-  unsigned uiId;
+  TESCamera *rCamera;
+  unsigned uiID;
 };
 
 class IronSightsState : public TESCameraState {
@@ -111,7 +111,7 @@ void IronSightsState::Update(
   NiQuaternion newRotation;
   GetRotation(newRotation);
   NiPointer<NiNode> spcameraRoot;
-  if (pCamera->GetCameraRoot(spcameraRoot)) {
+  if (rCamera->GetCameraRoot(spcameraRoot)) {
     NiMatrix3 rot;
     newRotation.ToRotation(rot);
     spcameraRoot->SetRotate(rot);

@@ -123,9 +123,9 @@ public:
 namespace AnimationSystemUtils {
     template <class Event>
     struct GetEventSourcePointersFunctor {
-        GetEventSourcePointersFunctor(BSScrapArray<BSTEventSource<Event>*>& sources, bool flag) : rSources(sources), bFlag(flag) {}
-        BSScrapArray<BSTEventSource<Event>*>& rSources;
-        bool bFlag;
+        GetEventSourcePointersFunctor(BSScrapArray<BSTEventSource<Event>*>& sources, bool flag) : rEventSourceA(sources), bSuccessful(flag) {}
+        BSScrapArray<BSTEventSource<Event>*>& rEventSourceA;
+        bool bSuccessful;
     };
 }
 

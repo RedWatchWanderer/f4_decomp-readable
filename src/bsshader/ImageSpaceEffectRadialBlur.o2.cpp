@@ -40,7 +40,7 @@ public:
 };
 
 // NiTArray<ImageSpaceEffectItem*> (Gamebryo array: base, max size, size, used size, grow-by).  src: reasoned (layout)
-struct ImageSpaceEffectItemArray {
+struct NiTPrimitiveArray_ImageSpaceEffectParam_ptr {
     void SetAt(uint16_t index, ImageSpaceEffectParam* element)
     {
         if (index >= m_usSize) {
@@ -63,10 +63,10 @@ struct ImageSpaceEffectItemArray {
 };
 
 // ImageSpaceEffectRadialBlur over its ImageSpaceEffect base.  src: RTTI
-struct ImageSpaceEffectRadialBlur_Object {
+struct ImageSpaceEffectRadialBlur {
     const void* const* vtable;
     uint8_t base[0x20];
-    ImageSpaceEffectItemArray items;
+    NiTPrimitiveArray_ImageSpaceEffectParam_ptr pEffectParamList;
 };
 
 // vtable of ImageSpaceEffectRadialBlur (src: RTTI)
@@ -75,12 +75,12 @@ extern const void* const ImageSpaceEffectRadialBlur_vftable[];
 void ImageSpaceEffect_dtor(void* effect);
 
 // src: RTTI (ImageSpaceEffectRadialBlur vtable): its destructor
-void DestroyImageSpaceEffectRadialBlur(ImageSpaceEffectRadialBlur_Object* effect)
+void DestroyImageSpaceEffectRadialBlur(ImageSpaceEffectRadialBlur* effect)
 {
     effect->vtable = ImageSpaceEffectRadialBlur_vftable;
-    if (ImageSpaceEffectParam* item = effect->items.m_pBase[0]) {
+    if (ImageSpaceEffectParam* item = effect->pEffectParamList.m_pBase[0]) {
         delete item;
-        effect->items.SetAt(0, nullptr);
+        effect->pEffectParamList.SetAt(0, nullptr);
     }
     ImageSpaceEffect_dtor(effect);
 }
@@ -107,10 +107,10 @@ struct ImageSpaceEffectRadialBlurView {
     void* vtable;
     void* unk08;
     void* unk10;
-    void* unk18;
+    void* pEffectList_m_pBase;
     void* unk20;
     void* unk28;
-    void** shaders;  // 30 the effect's shader list (first entry used)
+    void** pEffectParamList_m_pBase;  // 30 the effect's shader list (first entry used)
 };
 
 void ImageSpaceShaderParam_SetPixelConstant_2(void* shader, int index, float x, float y, float z, float w);  // sets a four-float shader constant
@@ -120,7 +120,7 @@ void ImageSpaceShaderParam_SetPixelConstant_2(void* shader, int index, float x, 
 bool ImageSpaceEffectRadialBlur_UpdateParams(ImageSpaceEffectRadialBlurView* effect, void* parameters)
 {
     RadialBlurParameters* blur = ImageSpaceManager_pInstance;
-    void* pparam = effect->shaders[0];
+    void* pparam = effect->pEffectParamList_m_pBase[0];
     float fdownstart = blur->constant1Z;
     float fcenterx = blur->constant1X;
     float fcentery = blur->constant1Y;

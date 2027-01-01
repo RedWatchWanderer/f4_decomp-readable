@@ -73,37 +73,37 @@ public:
 
     void InsertFreeBlock(Block* block) throw();
 
-    void* smallBlocks[6];       // 0x08
-    void* freeList;             // 0x38
-    Block* lastBlock;      // 0x40
-    char* baseAddress;          // 0x48
-    char* endAddress;           // 0x50
-    char* commitEnd;            // 0x58
-    size_t reserveSize;         // 0x60
-    size_t minCommit;           // 0x68
-    size_t totalAllocated;      // 0x70
+    void* pSmallBlockA[6];       // 0x08
+    void* pFreeList;             // 0x38
+    Block* pLastBlock;      // 0x40
+    char* pBaseAddress;          // 0x48
+    char* pEndAddress;           // 0x50
+    char* pCommitEnd;            // 0x58
+    size_t ReserveSize;         // 0x60
+    size_t MinCommit;           // 0x68
+    size_t TotalAllocated;      // 0x70
     uint64_t freeBlocks;        // 0x78
     uint64_t activeBlocks;      // 0x80
-    uint32_t keepPages;         // 0x88
+    uint32_t PMPBarrier;         // 0x88
 };
 
 ScrapHeap::ScrapHeap(size_t aReserveSize, size_t aMinCommit)
-    : freeList(0), lastBlock(0), baseAddress(0), endAddress(0), commitEnd(0),
-      totalAllocated(0), freeBlocks(0), activeBlocks(0), keepPages(0)
+    : pFreeList(0), pLastBlock(0), pBaseAddress(0), pEndAddress(0), pCommitEnd(0),
+      TotalAllocated(0), freeBlocks(0), activeBlocks(0), PMPBarrier(0)
 {
-    reserveSize = (aReserveSize + 0xffff) & 0xffffffffffff0000ULL;
+    ReserveSize = (aReserveSize + 0xffff) & 0xffffffffffff0000ULL;
     size_t commit = ((aMinCommit > 0x10000 ? aMinCommit : 0x10000) + 0xffff) & 0xffffffffffff0000ULL;
-    minCommit = reserveSize < commit ? reserveSize : commit;
-    memset(smallBlocks, 0, sizeof(smallBlocks));
-    baseAddress = (char*)VirtualAlloc(0, reserveSize, 0x2000, 4);
-    if (VirtualAlloc(baseAddress, minCommit, 0x1000, 4))
+    MinCommit = ReserveSize < commit ? ReserveSize : commit;
+    memset(pSmallBlockA, 0, sizeof(pSmallBlockA));
+    pBaseAddress = (char*)VirtualAlloc(0, ReserveSize, 0x2000, 4);
+    if (VirtualAlloc(pBaseAddress, MinCommit, 0x1000, 4))
     {
-        lastBlock = (Block*)baseAddress;
-        commitEnd = baseAddress + minCommit;
-        endAddress = baseAddress + aReserveSize;
-        lastBlock->SizeFlags = minCommit - 0x10;
-        lastBlock->pPrev = 0;
-        InsertFreeBlock(lastBlock);
+        pLastBlock = (Block*)pBaseAddress;
+        pCommitEnd = pBaseAddress + MinCommit;
+        pEndAddress = pBaseAddress + aReserveSize;
+        pLastBlock->SizeFlags = MinCommit - 0x10;
+        pLastBlock->pPrev = 0;
+        InsertFreeBlock(pLastBlock);
     }
 }
 }   // namespace ns_ScrapHeap_ctor
@@ -139,8 +139,8 @@ public:
         static const unsigned __int64 kInTree = 0x4000000000000000ui64;
         static const unsigned __int64 kSizeMask = 0x3FFFFFFFFFFFFFFFui64;
 
-        unsigned __int64 uiSizeAndFlags;
-        Block* pPrevBlock;
+        unsigned __int64 SizeFlags;
+        Block* pPrev;
     };
 
     struct FreeBlock : Block {
@@ -163,7 +163,7 @@ private:
 
     inline Block* GetNextBlock(Block* apBlock) const
     {
-        return apBlock == pLastBlock ? 0 : reinterpret_cast<Block*>(reinterpret_cast<char*>(apBlock + 1) + (apBlock->uiSizeAndFlags & Block::kSizeMask));
+        return apBlock == pLastBlock ? 0 : reinterpret_cast<Block*>(reinterpret_cast<char*>(apBlock + 1) + (apBlock->SizeFlags & Block::kSizeMask));
     }
 
     FreeBlock* pSmallBlockA[6];
@@ -193,7 +193,7 @@ namespace {
         unsigned __int64 uiPadding = pData - pStart;
         if (uiPadding)
             pData = reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(pStart + sizeof(ScrapHeap::FreeBlock)) + aAlignment - 1) & ~(aAlignment - 1));
-        if (pData + aSize <= reinterpret_cast<char*>(static_cast<ScrapHeap::Block*>(apBlock) + 1) + (apBlock->uiSizeAndFlags & ScrapHeap::Block::kSizeMask)) {
+        if (pData + aSize <= reinterpret_cast<char*>(static_cast<ScrapHeap::Block*>(apBlock) + 1) + (apBlock->SizeFlags & ScrapHeap::Block::kSizeMask)) {
             arpData = pData;
             return true;
         }
@@ -268,7 +268,7 @@ void* ScrapHeap::Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment)
         }
 
         if (!pBlock) {
-            if (!(pLastBlock->uiSizeAndFlags & Block::kAllocated) &&
+            if (!(pLastBlock->SizeFlags & Block::kAllocated) &&
                 GetCanService(static_cast<FreeBlock*>(pLastBlock), uiSize, uiAlign, pData))
                 pBlock = static_cast<FreeBlock*>(pLastBlock);
 
@@ -277,7 +277,7 @@ void* ScrapHeap::Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment)
                 FreeTreeNode* pBest = 0;
                 unsigned __int64 uiBestSize = ~0ui64;
                 while (pNode && uiBestSize != uiSize) {
-                    unsigned __int64 uiNodeSize = pNode->uiSizeAndFlags & Block::kSizeMask;
+                    unsigned __int64 uiNodeSize = pNode->SizeFlags & Block::kSizeMask;
                     if (uiSize <= uiNodeSize && uiNodeSize < uiBestSize) {
                         pBest = pNode;
                         uiBestSize = uiNodeSize;
@@ -295,7 +295,7 @@ void* ScrapHeap::Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment)
                         char* pCandidate;
                         if (GetCanService(pCurrent, uiSize, uiAlign, pCandidate)) {
                             unsigned __int64 uiCost = pCandidate - reinterpret_cast<char*>(static_cast<Block*>(pCurrent) + 1) +
-                                                      ((pCurrent->uiSizeAndFlags & Block::kInTree) != 0);
+                                                      ((pCurrent->SizeFlags & Block::kInTree) != 0);
                             if (uiCost < uiBestCost) {
                                 pBlock = pCurrent;
                                 pData = pCandidate;
@@ -310,17 +310,17 @@ void* ScrapHeap::Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment)
         }
 
         if (!pBlock) {
-            if (pLastBlock->uiSizeAndFlags & Block::kAllocated) {
+            if (pLastBlock->SizeFlags & Block::kAllocated) {
                 Block* pLast = pLastBlock;
-                char* pEnd = reinterpret_cast<char*>(pLast + 1) + (pLast->uiSizeAndFlags & Block::kSizeMask);
+                char* pEnd = reinterpret_cast<char*>(pLast + 1) + (pLast->SizeFlags & Block::kSizeMask);
                 char* pNewData = reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(pEnd + sizeof(Block)) + uiAlign - 1) & ~(uiAlign - 1));
                 if (static_cast<unsigned __int64>(pNewData - pEnd) > 0 && static_cast<unsigned __int64>(pNewData - pEnd) < sizeof(FreeBlock) + sizeof(Block))
                     pNewData = reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(pEnd + sizeof(FreeBlock) + sizeof(Block)) + uiAlign - 1) & ~(uiAlign - 1));
                 char* pNewEnd = reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(pNewData + uiSize) + 0xFFFF) & ~0xFFFFui64);
                 if (pNewEnd <= pEndAddress && VirtualAlloc(pCommitEnd, pNewEnd - pCommitEnd, 0x1000, 4)) {
-                    pBlock = reinterpret_cast<FreeBlock*>(reinterpret_cast<char*>(pLastBlock + 1) + (pLastBlock->uiSizeAndFlags & Block::kSizeMask));
-                    pBlock->uiSizeAndFlags = pNewEnd - reinterpret_cast<char*>(static_cast<Block*>(pBlock) + 1);
-                    pBlock->pPrevBlock = pLastBlock;
+                    pBlock = reinterpret_cast<FreeBlock*>(reinterpret_cast<char*>(pLastBlock + 1) + (pLastBlock->SizeFlags & Block::kSizeMask));
+                    pBlock->SizeFlags = pNewEnd - reinterpret_cast<char*>(static_cast<Block*>(pBlock) + 1);
+                    pBlock->pPrev = pLastBlock;
                     pLastBlock = pBlock;
                     pCommitEnd = pNewEnd;
                     pData = pNewData;
@@ -334,7 +334,7 @@ void* ScrapHeap::Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment)
                 if (pNewEnd <= pEndAddress && VirtualAlloc(pCommitEnd, pNewEnd - pCommitEnd, 0x1000, 4)) {
                     pBlock = static_cast<FreeBlock*>(pLastBlock);
                     RemoveFreeBlock(pBlock);
-                    pBlock->uiSizeAndFlags = pNewEnd - reinterpret_cast<char*>(static_cast<Block*>(pBlock) + 1);
+                    pBlock->SizeFlags = pNewEnd - reinterpret_cast<char*>(static_cast<Block*>(pBlock) + 1);
                     pCommitEnd = pNewEnd;
                     pData = pNewData;
                 }
@@ -356,33 +356,33 @@ void* ScrapHeap::Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment)
     } while (bRetry);
 
     if (pBlock) {
-        unsigned __int64 uiBlockSize = pBlock->uiSizeAndFlags & Block::kSizeMask;
+        unsigned __int64 uiBlockSize = pBlock->SizeFlags & Block::kSizeMask;
         Block* pAllocated = reinterpret_cast<Block*>(pData) - 1;
         if (pAllocated != pBlock) {
-            uiBlockSize = reinterpret_cast<char*>(static_cast<Block*>(pBlock) + 1) + (pBlock->uiSizeAndFlags & Block::kSizeMask) - pData;
-            pAllocated->pPrevBlock = pBlock;
-            pAllocated->uiSizeAndFlags = uiBlockSize;
-            pBlock->uiSizeAndFlags = reinterpret_cast<char*>(pAllocated) - reinterpret_cast<char*>(static_cast<Block*>(pBlock) + 1);
+            uiBlockSize = reinterpret_cast<char*>(static_cast<Block*>(pBlock) + 1) + (pBlock->SizeFlags & Block::kSizeMask) - pData;
+            pAllocated->pPrev = pBlock;
+            pAllocated->SizeFlags = uiBlockSize;
+            pBlock->SizeFlags = reinterpret_cast<char*>(pAllocated) - reinterpret_cast<char*>(static_cast<Block*>(pBlock) + 1);
             InsertFreeBlock(pBlock);
             if (pBlock == pLastBlock)
                 pLastBlock = pAllocated;
             else
-                GetNextBlock(pAllocated)->pPrevBlock = pAllocated;
+                GetNextBlock(pAllocated)->pPrev = pAllocated;
         }
 
         if (uiBlockSize - uiSize > sizeof(FreeBlock)) {
             FreeBlock* pRemainder = reinterpret_cast<FreeBlock*>(pData + uiSize);
-            pRemainder->uiSizeAndFlags = uiBlockSize - uiSize - sizeof(Block);
-            pRemainder->pPrevBlock = pAllocated;
+            pRemainder->SizeFlags = uiBlockSize - uiSize - sizeof(Block);
+            pRemainder->pPrev = pAllocated;
             InsertFreeBlock(pRemainder);
             if (pAllocated == pLastBlock)
                 pLastBlock = pRemainder;
             else
-                GetNextBlock(pRemainder)->pPrevBlock = pRemainder;
+                GetNextBlock(pRemainder)->pPrev = pRemainder;
             uiBlockSize = uiSize;
         }
 
-        pAllocated->uiSizeAndFlags = uiBlockSize | Block::kAllocated;
+        pAllocated->SizeFlags = uiBlockSize | Block::kAllocated;
         TotalAllocated += uiBlockSize;
         ++TotalAllocatedBlocks;
     } else {
@@ -532,11 +532,11 @@ struct UnknownRecord
     int unk6c;
     int unk70;
     int unk74;
-    int unk78;
+    int KeepPagesRequest;
 };
 void ScrapHeap_SetKeepPages(UnknownRecord* record)
 {
-    ++record->unk78;
+    ++record->KeepPagesRequest;
 }
 
 // @f4 0x141b14730  bscore/ScrapHeap.cpp:396
@@ -551,15 +551,15 @@ struct DeferredRegion
 	void* unk20;
 	void* unk28;
 	void* unk30;
-	void* unk38;
-	void* unk40;
-	void* unk48;
-	void* unk50;
-	void* unk58;
-	void* unk60;
-	void* unk68;
-	void* unk70;
-	int m_holdCount;  // 78
+	void* pFreeList;
+	void* pLastBlock;
+	void* pBaseAddress;
+	void* pEndAddress;
+	void* pCommitEnd;
+	void* ReserveSize;
+	void* MinCommit;
+	void* TotalAllocated;
+	int KeepPagesRequest;  // 78
 
 	void ScrapHeap_Clean();
 	void ScrapHeap_ClearKeepPages();
@@ -568,7 +568,7 @@ struct DeferredRegion
 // Drops one hold, then lets the region do the work that was held off (it checks the counter itself).
 void DeferredRegion::ScrapHeap_ClearKeepPages()
 {
-	--m_holdCount;
+	--KeepPagesRequest;
 	ScrapHeap_Clean();
 }
 
@@ -578,8 +578,8 @@ extern "C" __declspec(dllimport) int VirtualFree(void* address, size_t size, uin
 
 struct Block
 {
-    uint64_t size;              // 0x00 (top bit = in use)
-    Block* next;      // 0x08
+    uint64_t SizeFlags;              // 0x00 (top bit = in use)
+    Block* pPrev;      // 0x08
 };
 
 struct ScrapHeap
@@ -604,7 +604,7 @@ void ScrapHeap::ScrapHeap_Clean()
     if (KeepPagesRequest != 0)
         return;
     Block* pblock = pLastBlock;
-    if (pblock->size & 0x8000000000000000ULL)
+    if (pblock->SizeFlags & 0x8000000000000000ULL)
         return;
     uint64_t pdecommitStart = ((uint64_t)pblock + 0xffff) & 0xffffffffffff0000ULL;
     if (pdecommitStart >= pCommitEnd)
@@ -614,13 +614,13 @@ void ScrapHeap::ScrapHeap_Clean()
     uint64_t diff = pdecommitStart - (uint64_t)pblock;
     if (diff == 0)
     {
-        pLastBlock = pblock->next;
+        pLastBlock = pblock->pPrev;
         ScrapHeap_RemoveFreeBlock(pblock);
     }
     else if (diff >= 0x20)
     {
         ScrapHeap_RemoveFreeBlock(pblock);
-        pblock->size = diff - 0x10;
+        pblock->SizeFlags = diff - 0x10;
         ScrapHeap_InsertFreeBlock(pblock);
     }
     else
@@ -663,17 +663,17 @@ char*ScrapHeap::GetSuccessor(char* apBlock) const {
 namespace ns_ScrapHeap_InsertFreeBlock {
 struct FreeBlock
 {
-    uint64_t sizeAndFlags;  // 00
-    uint64_t unk08;         // 08
-    FreeBlock* prev;        // 10
-    FreeBlock* next;        // 18
+    uint64_t SizeFlags;  // 00
+    uint64_t pPrev;         // 08
+    FreeBlock* pLeft;        // 10
+    FreeBlock* pRight;        // 18
 
     void InsertBefore(FreeBlock* pos)
     {
-        next = pos;
-        prev = pos->prev;
-        pos->prev->next = this;
-        pos->prev = this;
+        pRight = pos;
+        pLeft = pos->pLeft;
+        pos->pLeft->pRight = this;
+        pos->pLeft = this;
     }
 };
 
@@ -687,8 +687,8 @@ void BSTIntrusiveRBTree_Insert_ScrapHeap(FreeBlockTree* tree, FreeBlock* block, 
 struct ScrapHeap
 {
     uint64_t unk00;           // 00
-    FreeBlock* smallBins[6];  // 08
-    FreeBlockTree largeTree;  // 38
+    FreeBlock* pSmallBlockA[6];  // 08
+    FreeBlockTree pFreeList;  // 38
     uint64_t pLastBlock;           // 40
     uint64_t pBaseAddress;           // 48
     uint64_t pEndAddress;           // 50
@@ -705,27 +705,27 @@ struct ScrapHeap
 
 void ScrapHeap::ScrapHeap_InsertFreeBlock(FreeBlock* apBlock)
 {
-    uint32_t bin = (uint32_t)((apBlock->sizeAndFlags + 7) >> 3) - 1;
+    uint32_t bin = (uint32_t)((apBlock->SizeFlags + 7) >> 3) - 1;
     if (bin < 6) {
-        FreeBlock** head = &smallBins[bin];
+        FreeBlock** head = &pSmallBlockA[bin];
         if (*head) {
-            apBlock->next = *head;
-            apBlock->prev = (*head)->prev;
-            (*head)->prev->next = apBlock;
-            (*head)->prev = apBlock;
+            apBlock->pRight = *head;
+            apBlock->pLeft = (*head)->pLeft;
+            (*head)->pLeft->pRight = apBlock;
+            (*head)->pLeft = apBlock;
         } else {
-            apBlock->next = apBlock;
-            apBlock->prev = apBlock;
+            apBlock->pRight = apBlock;
+            apBlock->pLeft = apBlock;
         }
         *head = apBlock;
         ++FreeSmallBlocks;
     } else {
         FreeBlock* pcurrent = 0;
-        BSTIntrusiveRBTree_Insert_ScrapHeap(&largeTree, apBlock, &pcurrent);
+        BSTIntrusiveRBTree_Insert_ScrapHeap(&pFreeList, apBlock, &pcurrent);
         if (pcurrent == apBlock) {
-            apBlock->next = apBlock;
-            apBlock->prev = apBlock;
-            apBlock->sizeAndFlags |= 0x4000000000000000ull;
+            apBlock->pRight = apBlock;
+            apBlock->pLeft = apBlock;
+            apBlock->SizeFlags |= 0x4000000000000000ull;
         } else {
             apBlock->InsertBefore(pcurrent);
         }
@@ -761,11 +761,11 @@ struct FreeBlock {
 
 struct ScrapHeap {
     uint8_t unk00[8];
-    FreeBlock* smallBins[6];
-    FreeBlock* largeRoot;
+    FreeBlock* pSmallBlockA[6];
+    FreeBlock* pFreeList;
     uint8_t unk40[0x3c];
-    uint32_t numFreeBlocks;
-    uint32_t numSmallBlocks;
+    uint32_t TotalFreeBlocks;
+    uint32_t FreeSmallBlocks;
 };
 
 void target(ScrapHeap* self, FreeBlock* apBlock) {
@@ -774,23 +774,23 @@ void target(ScrapHeap* self, FreeBlock* apBlock) {
     if (idx < 6) {
         FreeBlock* n = apBlock->next;
         if (n == apBlock) {
-            self->smallBins[idx] = 0;
+            self->pSmallBlockA[idx] = 0;
         } else {
-            if (self->smallBins[idx] == apBlock) {
-                self->smallBins[idx] = n;
+            if (self->pSmallBlockA[idx] == apBlock) {
+                self->pSmallBlockA[idx] = n;
             }
             n->prev = apBlock->prev;
             apBlock->prev->next = n;
         }
-        --self->numSmallBlocks;
-        --self->numFreeBlocks;
+        --self->FreeSmallBlocks;
+        --self->TotalFreeBlocks;
         return;
     }
 
     if (sz & 0x4000000000000000ULL) {
         FreeBlock* n = apBlock->next;
         if (n != apBlock) {
-            FreeBlock** rootPtr = &self->largeRoot;
+            FreeBlock** rootPtr = &self->pFreeList;
             n->parentAndColor = (apBlock->parentAndColor & 1) ? (n->parentAndColor | 1ULL) : (n->parentAndColor & ~1ULL);
             FreeBlock* p = apBlock->parent();
             n->setParent(p);
@@ -816,18 +816,18 @@ void target(ScrapHeap* self, FreeBlock* apBlock) {
             n->prev = apBlock->prev;
             apBlock->prev->next = n;
             apBlock->sizeAndFlags &= ~0x4000000000000000ULL;
-            --self->numFreeBlocks;
+            --self->TotalFreeBlocks;
             return;
         }
         UnlinkTaggedRBNode((TaggedRBNode*)apBlock);
         apBlock->sizeAndFlags &= ~0x4000000000000000ULL;
-        --self->numFreeBlocks;
+        --self->TotalFreeBlocks;
         return;
     }
 
     apBlock->next->prev = apBlock->prev;
     apBlock->prev->next = apBlock->next;
-    --self->numFreeBlocks;
+    --self->TotalFreeBlocks;
 }
 }   // namespace ns_ScrapHeap_RemoveFreeBlock
 
@@ -840,10 +840,10 @@ class ScrapHeap
 public:
     struct Block
     {
-        unsigned __int64 GetSize() const { return uiSizeFlags & 0x3FFFFFFFFFFFFFFFull; }
+        unsigned __int64 GetSize() const { return SizeFlags & 0x3FFFFFFFFFFFFFFFull; }
         char* GetData() { return reinterpret_cast<char*>(this + 1); }
 
-        unsigned __int64 uiSizeFlags;  // +0x00
+        unsigned __int64 SizeFlags;  // +0x00
         Block* pPrev;                  // +0x08
     };
 
@@ -906,97 +906,97 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt38(const uintptr_t* node) {
 
 // @f4 0x141b14c50  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight {
-struct TaggedRBNode {
-    TaggedRBNode** rootPtr;
-    uint64_t entryField0;
-    uint64_t entryField1;
-    uint64_t entryField2;
-    uint64_t entryField3;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    uintptr_t parentAndColor;
+struct ScrapHeap_FreeTreeNode {
+    ScrapHeap_FreeTreeNode** SizeFlags;
+    uint64_t pPrev;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    ScrapHeap_FreeTreeNode* pLeftNode;
+    ScrapHeap_FreeTreeNode* pRightNode;
+    uintptr_t ParentAndBlack;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    ScrapHeap_FreeTreeNode* GetParent() const {
+        return reinterpret_cast<ScrapHeap_FreeTreeNode*>(ParentAndBlack & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(ScrapHeap_FreeTreeNode* p) {
+        ParentAndBlack &= static_cast<uintptr_t>(1);
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsBlack() const {
-        return (parentAndColor & 1) != 0;
+        return (ParentAndBlack & 1) != 0;
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~ParentAndBlack & 1) != 0;
     }
     void SetBlack(bool b) {
         if (b) {
-            parentAndColor |= 1;
+            ParentAndBlack |= 1;
         } else {
-            parentAndColor &= ~static_cast<uintptr_t>(1);
+            ParentAndBlack &= ~static_cast<uintptr_t>(1);
         }
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = ParentAndBlack;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        ParentAndBlack = v;
     }
 };
 
-extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(TaggedRBNode*& root, TaggedRBNode* node);
-extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(TaggedRBNode*& root, TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(ScrapHeap_FreeTreeNode*& root, ScrapHeap_FreeTreeNode* node);
+extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(ScrapHeap_FreeTreeNode*& root, ScrapHeap_FreeTreeNode* node);
 
-static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
-    TaggedRBNode* y = node->right;
-    TaggedRBNode* p = node->GetParent();
-    TaggedRBNode* yl = y->left;
-    y->left = node;
+static inline void RotateInline(ScrapHeap_FreeTreeNode*& root, ScrapHeap_FreeTreeNode* node) {
+    ScrapHeap_FreeTreeNode* y = node->pRightNode;
+    ScrapHeap_FreeTreeNode* p = node->GetParent();
+    ScrapHeap_FreeTreeNode* yl = y->pLeftNode;
+    y->pLeftNode = node;
     node->SetParent(y);
-    node->right = yl;
+    node->pRightNode = yl;
     if (yl != 0) {
         yl->SetParent(node);
     }
     if (p == 0) {
         root = y;
-    } else if (p->left == node) {
-        p->left = y;
+    } else if (p->pLeftNode == node) {
+        p->pLeftNode = y;
     } else {
-        p->right = y;
+        p->pRightNode = y;
     }
     y->SetParent(p);
 }
 
 // src: reasoned name (intrusive red-black tree delete fixup, left case)
-bool FixupTaggedRBDeleteLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild, TaggedRBNode*& arpParent) {
-    TaggedRBNode* ptemp = arpParent->right;
+bool FixupTaggedRBDeleteLeft(ScrapHeap_FreeTreeNode*& arpTreeRoot, ScrapHeap_FreeTreeNode*& arpChild, ScrapHeap_FreeTreeNode*& arpParent) {
+    ScrapHeap_FreeTreeNode* ptemp = arpParent->pRightNode;
     if (ptemp->IsRed()) {
-        ptemp->parentAndColor |= 1;
-        arpParent->parentAndColor &= ~static_cast<uintptr_t>(1);
+        ptemp->ParentAndBlack |= 1;
+        arpParent->ParentAndBlack &= ~static_cast<uintptr_t>(1);
         RotateInline(arpTreeRoot, arpParent);
-        ptemp = arpParent->right;
+        ptemp = arpParent->pRightNode;
     }
-    TaggedRBNode* ptempChild0 = ptemp->left;
-    TaggedRBNode* wr = ptemp->right;
+    ScrapHeap_FreeTreeNode* ptempChild0 = ptemp->pLeftNode;
+    ScrapHeap_FreeTreeNode* wr = ptemp->pRightNode;
     bool done = false;
     if ((ptempChild0 == 0 || ptempChild0->IsBlack()) && (wr == 0 || wr->IsBlack())) {
-        ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
+        ptemp->ParentAndBlack &= ~static_cast<uintptr_t>(1);
         arpChild = arpParent;
         arpParent = arpParent->GetParent();
     } else {
         if (wr == 0 || wr->IsBlack()) {
-            ptempChild0->parentAndColor |= 1;
-            ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
+            ptempChild0->ParentAndBlack |= 1;
+            ptemp->ParentAndBlack &= ~static_cast<uintptr_t>(1);
             BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(arpTreeRoot, ptemp);
-            ptemp = arpParent->right;
+            ptemp = arpParent->pRightNode;
         }
         ptemp->SetBlackMasked(arpParent->IsBlack());
-        arpParent->parentAndColor |= 1;
-        if (ptemp->right != 0) {
-            ptemp->right->parentAndColor |= 1;
+        arpParent->ParentAndBlack |= 1;
+        if (ptemp->pRightNode != 0) {
+            ptemp->pRightNode->ParentAndBlack |= 1;
         }
         BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(arpTreeRoot, arpParent);
         done = true;
@@ -1007,97 +1007,97 @@ bool FixupTaggedRBDeleteLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild
 
 // @f4 0x141b14d90  bscore/bstintrusiverbtree.h:547
 namespace ns_BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft {
-struct TaggedRBNode {
-    TaggedRBNode** rootPtr;
-    uint64_t entryField0;
-    uint64_t entryField1;
-    uint64_t entryField2;
-    uint64_t entryField3;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    uintptr_t parentAndColor;
+struct ScrapHeap_FreeTreeNode {
+    ScrapHeap_FreeTreeNode** SizeFlags;
+    uint64_t pPrev;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    ScrapHeap_FreeTreeNode* pLeftNode;
+    ScrapHeap_FreeTreeNode* pRightNode;
+    uintptr_t ParentAndBlack;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    ScrapHeap_FreeTreeNode* GetParent() const {
+        return reinterpret_cast<ScrapHeap_FreeTreeNode*>(ParentAndBlack & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(ScrapHeap_FreeTreeNode* p) {
+        ParentAndBlack &= static_cast<uintptr_t>(1);
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsBlack() const {
-        return (parentAndColor & 1) != 0;
+        return (ParentAndBlack & 1) != 0;
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~ParentAndBlack & 1) != 0;
     }
     void SetBlack(bool b) {
         if (b) {
-            parentAndColor |= 1;
+            ParentAndBlack |= 1;
         } else {
-            parentAndColor &= ~static_cast<uintptr_t>(1);
+            ParentAndBlack &= ~static_cast<uintptr_t>(1);
         }
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = ParentAndBlack;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        ParentAndBlack = v;
     }
 };
 
-extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(TaggedRBNode*& root, TaggedRBNode* node);
-extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(TaggedRBNode*& root, TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(ScrapHeap_FreeTreeNode*& root, ScrapHeap_FreeTreeNode* node);
+extern void BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(ScrapHeap_FreeTreeNode*& root, ScrapHeap_FreeTreeNode* node);
 
-static inline void RotateInline(TaggedRBNode*& root, TaggedRBNode* node) {
-    TaggedRBNode* y = node->left;
-    TaggedRBNode* p = node->GetParent();
-    TaggedRBNode* yl = y->right;
-    y->right = node;
+static inline void RotateInline(ScrapHeap_FreeTreeNode*& root, ScrapHeap_FreeTreeNode* node) {
+    ScrapHeap_FreeTreeNode* y = node->pLeftNode;
+    ScrapHeap_FreeTreeNode* p = node->GetParent();
+    ScrapHeap_FreeTreeNode* yl = y->pRightNode;
+    y->pRightNode = node;
     node->SetParent(y);
-    node->left = yl;
+    node->pLeftNode = yl;
     if (yl != 0) {
         yl->SetParent(node);
     }
     if (p == 0) {
         root = y;
-    } else if (p->right == node) {
-        p->right = y;
+    } else if (p->pRightNode == node) {
+        p->pRightNode = y;
     } else {
-        p->left = y;
+        p->pLeftNode = y;
     }
     y->SetParent(p);
 }
 
 // src: reasoned name (intrusive red-black tree delete fixup, right case)
-bool FixupTaggedRBDeleteRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChild, TaggedRBNode*& arpParent) {
-    TaggedRBNode* ptemp = arpParent->left;
+bool FixupTaggedRBDeleteRight(ScrapHeap_FreeTreeNode*& arpTreeRoot, ScrapHeap_FreeTreeNode*& arpChild, ScrapHeap_FreeTreeNode*& arpParent) {
+    ScrapHeap_FreeTreeNode* ptemp = arpParent->pLeftNode;
     if (ptemp->IsRed()) {
-        ptemp->parentAndColor |= 1;
-        arpParent->parentAndColor &= ~static_cast<uintptr_t>(1);
+        ptemp->ParentAndBlack |= 1;
+        arpParent->ParentAndBlack &= ~static_cast<uintptr_t>(1);
         RotateInline(arpTreeRoot, arpParent);
-        ptemp = arpParent->left;
+        ptemp = arpParent->pLeftNode;
     }
-    TaggedRBNode* ptempChild0 = ptemp->right;
-    TaggedRBNode* wr = ptemp->left;
+    ScrapHeap_FreeTreeNode* ptempChild0 = ptemp->pRightNode;
+    ScrapHeap_FreeTreeNode* wr = ptemp->pLeftNode;
     bool done = false;
     if ((ptempChild0 == 0 || ptempChild0->IsBlack()) && (wr == 0 || wr->IsBlack())) {
-        ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
+        ptemp->ParentAndBlack &= ~static_cast<uintptr_t>(1);
         arpChild = arpParent;
         arpParent = arpParent->GetParent();
     } else {
         if (wr == 0 || wr->IsBlack()) {
-            ptempChild0->parentAndColor |= 1;
-            ptemp->parentAndColor &= ~static_cast<uintptr_t>(1);
+            ptempChild0->ParentAndBlack |= 1;
+            ptemp->ParentAndBlack &= ~static_cast<uintptr_t>(1);
             BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(arpTreeRoot, ptemp);
-            ptemp = arpParent->left;
+            ptemp = arpParent->pLeftNode;
         }
         ptemp->SetBlackMasked(arpParent->IsBlack());
-        arpParent->parentAndColor |= 1;
-        if (ptemp->left != 0) {
-            ptemp->left->parentAndColor |= 1;
+        arpParent->ParentAndBlack |= 1;
+        if (ptemp->pLeftNode != 0) {
+            ptemp->pLeftNode->ParentAndBlack |= 1;
         }
         BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(arpTreeRoot, arpParent);
         done = true;
@@ -1108,98 +1108,98 @@ bool FixupTaggedRBDeleteRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& arpChil
 
 // @f4 0x141b14ed0  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight {
-struct TaggedRBNode {
-    uint64_t entryField0;
-    uint64_t entryField1;
-    uint64_t entryField2;
-    uint64_t entryField3;
-    uint64_t entryField4;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    uintptr_t parentAndColor;
+struct ScrapHeap_FreeTreeNode {
+    uint64_t SizeFlags;
+    uint64_t pPrev;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    ScrapHeap_FreeTreeNode* pLeftNode;
+    ScrapHeap_FreeTreeNode* pRightNode;
+    uintptr_t ParentAndBlack;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    ScrapHeap_FreeTreeNode* GetParent() const {
+        return reinterpret_cast<ScrapHeap_FreeTreeNode*>(ParentAndBlack & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(ScrapHeap_FreeTreeNode* p) {
+        ParentAndBlack &= static_cast<uintptr_t>(1);
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~ParentAndBlack & 1) != 0;
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = ParentAndBlack;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        ParentAndBlack = v;
     }
 };
 
-static inline void RotateInner(TaggedRBNode*& root, TaggedRBNode* node) {
-    TaggedRBNode* y = node->right;
-    TaggedRBNode* p = node->GetParent();
-    TaggedRBNode* yl = y->left;
-    y->left = node;
+static inline void RotateInner(ScrapHeap_FreeTreeNode*& root, ScrapHeap_FreeTreeNode* node) {
+    ScrapHeap_FreeTreeNode* y = node->pRightNode;
+    ScrapHeap_FreeTreeNode* p = node->GetParent();
+    ScrapHeap_FreeTreeNode* yl = y->pLeftNode;
+    y->pLeftNode = node;
     node->SetParent(y);
-    node->right = yl;
+    node->pRightNode = yl;
     if (yl != 0) {
         yl->SetParent(node);
     }
     if (p == 0) {
         root = y;
-    } else if (p->left == node) {
-        p->left = y;
+    } else if (p->pLeftNode == node) {
+        p->pLeftNode = y;
     } else {
-        p->right = y;
+        p->pRightNode = y;
     }
     y->SetParent(p);
 }
 
-static inline void RotateOuter(TaggedRBNode*& root, TaggedRBNode* node) {
-    TaggedRBNode* y = node->left;
-    TaggedRBNode* p = node->GetParent();
-    TaggedRBNode* yr = y->right;
-    y->right = node;
+static inline void RotateOuter(ScrapHeap_FreeTreeNode*& root, ScrapHeap_FreeTreeNode* node) {
+    ScrapHeap_FreeTreeNode* y = node->pLeftNode;
+    ScrapHeap_FreeTreeNode* p = node->GetParent();
+    ScrapHeap_FreeTreeNode* yr = y->pRightNode;
+    y->pRightNode = node;
     node->SetParent(y);
-    node->left = yr;
+    node->pLeftNode = yr;
     if (yr != 0) {
         yr->SetParent(node);
     }
     if (p == 0) {
         root = y;
-    } else if (p->right == node) {
-        p->right = y;
+    } else if (p->pRightNode == node) {
+        p->pRightNode = y;
     } else {
-        p->left = y;
+        p->pLeftNode = y;
     }
     y->SetParent(p);
 }
 
 // src: reasoned name (intrusive red-black tree insert fixup, left case)
-bool FixupTaggedRBInsertLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& apNode, TaggedRBNode*& apParent, TaggedRBNode* apGrandparent) {
-    TaggedRBNode* uncle = apGrandparent->right;
+bool FixupTaggedRBInsertLeft(ScrapHeap_FreeTreeNode*& arpTreeRoot, ScrapHeap_FreeTreeNode*& apNode, ScrapHeap_FreeTreeNode*& apParent, ScrapHeap_FreeTreeNode* apGrandparent) {
+    ScrapHeap_FreeTreeNode* uncle = apGrandparent->pRightNode;
     if (uncle != 0 && uncle->IsRed()) {
-        apParent->parentAndColor |= 1;
-        uncle->parentAndColor |= 1;
+        apParent->ParentAndBlack |= 1;
+        uncle->ParentAndBlack |= 1;
         apParent = apGrandparent->GetParent();
         if (apParent == 0) {
             return true;
         }
         apNode = apGrandparent;
-        apGrandparent->parentAndColor &= ~static_cast<uintptr_t>(1);
-        return (apParent->parentAndColor & 1) ? true : false;
+        apGrandparent->ParentAndBlack &= ~static_cast<uintptr_t>(1);
+        return (apParent->ParentAndBlack & 1) ? true : false;
     } else {
-        if (apNode == apParent->right) {
+        if (apNode == apParent->pRightNode) {
             RotateInner(arpTreeRoot, apParent);
-            TaggedRBNode* tmp = apParent;
+            ScrapHeap_FreeTreeNode* tmp = apParent;
             apParent = apNode;
             apNode = tmp;
         }
-        apParent->parentAndColor |= 1;
+        apParent->ParentAndBlack |= 1;
         apGrandparent->SetBlackMasked(false);
         RotateOuter(arpTreeRoot, apGrandparent);
         return true;
@@ -1209,98 +1209,98 @@ bool FixupTaggedRBInsertLeft(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& apNode, 
 
 // @f4 0x141b15020  bscore/bstintrusiverbtree.h:491
 namespace ns_BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft {
-struct TaggedRBNode {
-    uint64_t entryField0;
-    uint64_t entryField1;
-    uint64_t entryField2;
-    uint64_t entryField3;
-    uint64_t entryField4;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    uintptr_t parentAndColor;
+struct ScrapHeap_FreeTreeNode {
+    uint64_t SizeFlags;
+    uint64_t pPrev;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    ScrapHeap_FreeTreeNode* pLeftNode;
+    ScrapHeap_FreeTreeNode* pRightNode;
+    uintptr_t ParentAndBlack;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    ScrapHeap_FreeTreeNode* GetParent() const {
+        return reinterpret_cast<ScrapHeap_FreeTreeNode*>(ParentAndBlack & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(ScrapHeap_FreeTreeNode* p) {
+        ParentAndBlack &= static_cast<uintptr_t>(1);
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~ParentAndBlack & 1) != 0;
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = ParentAndBlack;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        ParentAndBlack = v;
     }
 };
 
-static inline void RotateInner(TaggedRBNode*& root, TaggedRBNode* node) {
-    TaggedRBNode* y = node->left;
-    TaggedRBNode* p = node->GetParent();
-    TaggedRBNode* yl = y->right;
-    y->right = node;
+static inline void RotateInner(ScrapHeap_FreeTreeNode*& root, ScrapHeap_FreeTreeNode* node) {
+    ScrapHeap_FreeTreeNode* y = node->pLeftNode;
+    ScrapHeap_FreeTreeNode* p = node->GetParent();
+    ScrapHeap_FreeTreeNode* yl = y->pRightNode;
+    y->pRightNode = node;
     node->SetParent(y);
-    node->left = yl;
+    node->pLeftNode = yl;
     if (yl != 0) {
         yl->SetParent(node);
     }
     if (p == 0) {
         root = y;
-    } else if (p->right == node) {
-        p->right = y;
+    } else if (p->pRightNode == node) {
+        p->pRightNode = y;
     } else {
-        p->left = y;
+        p->pLeftNode = y;
     }
     y->SetParent(p);
 }
 
-static inline void RotateOuter(TaggedRBNode*& root, TaggedRBNode* node) {
-    TaggedRBNode* y = node->right;
-    TaggedRBNode* p = node->GetParent();
-    TaggedRBNode* yr = y->left;
-    y->left = node;
+static inline void RotateOuter(ScrapHeap_FreeTreeNode*& root, ScrapHeap_FreeTreeNode* node) {
+    ScrapHeap_FreeTreeNode* y = node->pRightNode;
+    ScrapHeap_FreeTreeNode* p = node->GetParent();
+    ScrapHeap_FreeTreeNode* yr = y->pLeftNode;
+    y->pLeftNode = node;
     node->SetParent(y);
-    node->right = yr;
+    node->pRightNode = yr;
     if (yr != 0) {
         yr->SetParent(node);
     }
     if (p == 0) {
         root = y;
-    } else if (p->left == node) {
-        p->left = y;
+    } else if (p->pLeftNode == node) {
+        p->pLeftNode = y;
     } else {
-        p->right = y;
+        p->pRightNode = y;
     }
     y->SetParent(p);
 }
 
 // src: reasoned name (intrusive red-black tree insert fixup, right case)
-bool FixupTaggedRBInsertRight(TaggedRBNode*& arpTreeRoot, TaggedRBNode*& apNode, TaggedRBNode*& apParent, TaggedRBNode* apGrandparent) {
-    TaggedRBNode* uncle = apGrandparent->left;
+bool FixupTaggedRBInsertRight(ScrapHeap_FreeTreeNode*& arpTreeRoot, ScrapHeap_FreeTreeNode*& apNode, ScrapHeap_FreeTreeNode*& apParent, ScrapHeap_FreeTreeNode* apGrandparent) {
+    ScrapHeap_FreeTreeNode* uncle = apGrandparent->pLeftNode;
     if (uncle != 0 && uncle->IsRed()) {
-        apParent->parentAndColor |= 1;
-        uncle->parentAndColor |= 1;
+        apParent->ParentAndBlack |= 1;
+        uncle->ParentAndBlack |= 1;
         apParent = apGrandparent->GetParent();
         if (apParent == 0) {
             return true;
         }
         apNode = apGrandparent;
-        apGrandparent->parentAndColor &= ~static_cast<uintptr_t>(1);
-        return (apParent->parentAndColor & 1) ? true : false;
+        apGrandparent->ParentAndBlack &= ~static_cast<uintptr_t>(1);
+        return (apParent->ParentAndBlack & 1) ? true : false;
     } else {
-        if (apNode == apParent->left) {
+        if (apNode == apParent->pLeftNode) {
             RotateInner(arpTreeRoot, apParent);
-            TaggedRBNode* tmp = apParent;
+            ScrapHeap_FreeTreeNode* tmp = apParent;
             apParent = apNode;
             apNode = tmp;
         }
-        apParent->parentAndColor |= 1;
+        apParent->ParentAndBlack |= 1;
         apGrandparent->SetBlackMasked(false);
         RotateOuter(arpTreeRoot, apGrandparent);
         return true;
@@ -1313,20 +1313,20 @@ namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNod
 // Left rotation of a red-black tree about a_node: the parent pointer shares its word with the colour bit (bit 0).
 struct TreeNode
 {
-	void* pChange;
-	void* RefCount;
-	void* pNative;
-	void* pRenderer;
-	void* pParent;
-	TreeNode* left;
-	TreeNode* right;
-	uintptr_t parentAndColor;
+	void* SizeFlags;
+	void* pPrev;
+	void* pLeft;
+	void* pRight;
+	void* ppRoot;
+	TreeNode* pLeftNode;
+	TreeNode* pRightNode;
+	uintptr_t ParentAndBlack;
 
-	TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~static_cast<uintptr_t>(1)); }
+	TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(ParentAndBlack & ~static_cast<uintptr_t>(1)); }
 	void SetParent(TreeNode* a_parent)
 	{
-		parentAndColor &= 1;
-		parentAndColor |= reinterpret_cast<uintptr_t>(a_parent);
+		ParentAndBlack &= 1;
+		ParentAndBlack |= reinterpret_cast<uintptr_t>(a_parent);
 	}
 };
 
@@ -1339,20 +1339,20 @@ struct FreeTreeNode
 
 void FreeTreeNode::BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(TreeNode* apNode)
 {
-	TreeNode* pivot = apNode->right;
+	TreeNode* pivot = apNode->pRightNode;
 	TreeNode* parent = apNode->GetParent();
-	TreeNode* inner = pivot->left;
-	pivot->left = apNode;
+	TreeNode* inner = pivot->pLeftNode;
+	pivot->pLeftNode = apNode;
 	apNode->SetParent(pivot);
-	apNode->right = inner;
+	apNode->pRightNode = inner;
 	if (inner)
 		inner->SetParent(apNode);
 	if (!parent)
 		SizeFlags = pivot;
-	else if (parent->left == apNode)
-		parent->left = pivot;
+	else if (parent->pLeftNode == apNode)
+		parent->pLeftNode = pivot;
 	else
-		parent->right = pivot;
+		parent->pRightNode = pivot;
 	pivot->SetParent(parent);
 }
 }   // namespace ns_BSTIntrusiveRBTree_Rotate_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight
@@ -1454,7 +1454,7 @@ public:
 
     void* ScrapHeap_scalar_deleting_dtor(uint32_t flags);
 
-    Region region;
+    Region pBaseAddress;
 };
 
 void* ScrapHeap::ScrapHeap_scalar_deleting_dtor(uint32_t flags)
@@ -1576,76 +1576,76 @@ void BSTIntrusiveRBTree_Insert_ScrapHeap(FreeTreeNode **arpTreeRoot, FreeTreeNod
 
 // @f4 0x141b15580  bscore/bstintrusiverbtree.h:204
 namespace ns_BSTIntrusiveRBTree_Remove_ScrapHeap {
-struct TaggedRBNode {
-    uint64_t entryField0;
-    uint64_t entryField1;
-    uint64_t entryField2;
-    uint64_t entryField3;
-    TaggedRBNode** rootPtr;
-    TaggedRBNode* left;
-    TaggedRBNode* right;
-    uintptr_t parentAndColor;
+struct ScrapHeap_FreeTreeNode {
+    uint64_t SizeFlags;
+    uint64_t pPrev;
+    uint64_t pLeft;
+    uint64_t pRight;
+    ScrapHeap_FreeTreeNode** ppRoot;
+    ScrapHeap_FreeTreeNode* pLeftNode;
+    ScrapHeap_FreeTreeNode* pRightNode;
+    uintptr_t ParentAndBlack;
 
-    TaggedRBNode* GetParent() const {
-        return reinterpret_cast<TaggedRBNode*>(parentAndColor & ~static_cast<uintptr_t>(1));
+    ScrapHeap_FreeTreeNode* GetParent() const {
+        return reinterpret_cast<ScrapHeap_FreeTreeNode*>(ParentAndBlack & ~static_cast<uintptr_t>(1));
     }
-    void SetParent(TaggedRBNode* p) {
-        parentAndColor &= static_cast<uintptr_t>(1);
-        parentAndColor |= reinterpret_cast<uintptr_t>(p);
+    void SetParent(ScrapHeap_FreeTreeNode* p) {
+        ParentAndBlack &= static_cast<uintptr_t>(1);
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(p);
     }
     bool IsBlack() const {
-        return (parentAndColor & 1) != 0;
+        return (ParentAndBlack & 1) != 0;
     }
     bool IsRed() const {
-        return (~parentAndColor & 1) != 0;
+        return (~ParentAndBlack & 1) != 0;
     }
     void SetBlack(bool b) {
         if (b) {
-            parentAndColor |= 1;
+            ParentAndBlack |= 1;
         } else {
-            parentAndColor &= ~static_cast<uintptr_t>(1);
+            ParentAndBlack &= ~static_cast<uintptr_t>(1);
         }
     }
     void SetBlackMasked(bool b) {
-        uintptr_t v = parentAndColor;
+        uintptr_t v = ParentAndBlack;
         if (b) {
             v |= 1;
         } else {
             v &= ~static_cast<uintptr_t>(1);
         }
-        parentAndColor = v;
+        ParentAndBlack = v;
     }
 };
 
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
-extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(TaggedRBNode** rootPtr, TaggedRBNode*& x, TaggedRBNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(ScrapHeap_FreeTreeNode** rootPtr, ScrapHeap_FreeTreeNode*& x, ScrapHeap_FreeTreeNode*& xParent);
+extern bool BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(ScrapHeap_FreeTreeNode** rootPtr, ScrapHeap_FreeTreeNode*& x, ScrapHeap_FreeTreeNode*& xParent);
 
 // src: reasoned name (intrusive red-black tree node unlink with bit-0 color tag)
-void UnlinkTaggedRBNode(TaggedRBNode* node) {
+void UnlinkTaggedRBNode(ScrapHeap_FreeTreeNode* node) {
     bool isBlack = node->IsBlack();
-    TaggedRBNode** rootPtr = node->rootPtr;
-    TaggedRBNode* x;
-    TaggedRBNode* pparent;
-    TaggedRBNode* y = node;
-    TaggedRBNode* cx;
-    TaggedRBNode* cp;
+    ScrapHeap_FreeTreeNode** rootPtr = node->ppRoot;
+    ScrapHeap_FreeTreeNode* x;
+    ScrapHeap_FreeTreeNode* pparent;
+    ScrapHeap_FreeTreeNode* y = node;
+    ScrapHeap_FreeTreeNode* cx;
+    ScrapHeap_FreeTreeNode* cp;
 
-    TaggedRBNode* left = node->left;
-    TaggedRBNode* right = 0;
+    ScrapHeap_FreeTreeNode* left = node->pLeftNode;
+    ScrapHeap_FreeTreeNode* right = 0;
     if (left == 0) {
-        cx = node->right;
+        cx = node->pRightNode;
         x = cx;
     } else {
-        right = node->right;
+        right = node->pRightNode;
         if (right == 0) {
             cx = left;
             x = cx;
         } else {
             y = right;
-            while (y->left != 0) {
-                y = y->left;
+            while (y->pLeftNode != 0) {
+                y = y->pLeftNode;
             }
-            cx = y->right;
+            cx = y->pRightNode;
             x = cx;
         }
     }
@@ -1657,17 +1657,17 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             cx->SetParent(cp);
         }
         if (cp != 0) {
-            if (node == cp->left) {
-                cp->left = cx;
+            if (node == cp->pLeftNode) {
+                cp->pLeftNode = cx;
             } else {
-                cp->right = cx;
+                cp->pRightNode = cx;
             }
         } else {
             *rootPtr = cx;
         }
     } else {
         left->SetParent(y);
-        y->left = left;
+        y->pLeftNode = left;
         if (right == y) {
             cp = y;
             pparent = cp;
@@ -1677,16 +1677,16 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
             if (cx != 0) {
                 cx->SetParent(cp);
             }
-            cp->left = cx;
-            y->right = right;
+            cp->pLeftNode = cx;
+            y->pRightNode = right;
             right->SetParent(y);
         }
-        TaggedRBNode* nodeParent = node->GetParent();
+        ScrapHeap_FreeTreeNode* nodeParent = node->GetParent();
         if (nodeParent != 0) {
-            if (node == nodeParent->left) {
-                nodeParent->left = y;
+            if (node == nodeParent->pLeftNode) {
+                nodeParent->pLeftNode = y;
             } else {
-                nodeParent->right = y;
+                nodeParent->pRightNode = y;
             }
         } else {
             *rootPtr = y;
@@ -1700,7 +1700,7 @@ void UnlinkTaggedRBNode(TaggedRBNode* node) {
     if (isBlack) {
         bool done = false;
         while (!done && cx != *rootPtr && (cx == 0 || cx->IsBlack())) {
-            if (cx == cp->left) {
+            if (cx == cp->pLeftNode) {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(rootPtr, x, pparent);
             } else {
                 done = BSTIntrusiveRBTree_RebalanceAfterRemove_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_RightLeft(rootPtr, x, pparent);

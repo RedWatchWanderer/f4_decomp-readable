@@ -207,7 +207,7 @@ namespace GFx {
 // The indentation level and text of a font manager dump.  Reasoned names.
 struct FontDumpBuffer
 {
-    int Level;              // 00
+    int Indent;              // 00
     StringBuffer Buffer;    // 08
 };
 
@@ -217,7 +217,7 @@ void AppendFontDumpLine(FontDumpBuffer* pdump, const char* line)
         return;
 
     String indent("   ");
-    for (int i = 0; i < pdump->Level; ++i)
+    for (int i = 0; i < pdump->Indent; ++i)
         pdump->Buffer.AppendString(indent.ToCStr(), indent.GetSize());
     pdump->Buffer.AppendString(line);
     pdump->Buffer.AppendString("\n");
@@ -307,7 +307,7 @@ struct FontOwner {
 class FontManager : public Render::Text::FontManagerBase {
 
   struct FontSet {
-    void *table;
+    void *pTable;
   } CreatedFonts;
 
 protected:

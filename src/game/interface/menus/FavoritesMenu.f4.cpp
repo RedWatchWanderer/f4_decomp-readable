@@ -616,7 +616,7 @@ public:
 
 namespace InventoryInterface {
 class Handle {
-    unsigned int id;
+    unsigned int uiID;
 
 public:
     explicit Handle(const unsigned int& id);
@@ -663,9 +663,9 @@ class FavoritesManager {
     };
 
     unsigned char FavoritesState[0x1b0];
-    QuickkeyAmmoArray QuickkeyAmmo;
+    QuickkeyAmmoArray WeaponLoadedAmmo_ExtendedBuffer;
     unsigned char QuickkeyState[0x2c8 - 0x1b0 - sizeof(QuickkeyAmmoArray)];
-    bool allowStimpak;
+    bool AllowStimpakUse;
 
     const PipboyObject* GetQuickkeyInvEntry(int index);
 
@@ -682,7 +682,7 @@ bool FavoritesManager::UseQuickkeyItem(int aQuickkeyIndex) {
         const unsigned int currentQuickkey = GetCurrentWeaponQuickkey();
         if (currentQuickkey <= kQuickkeyCount - 1) {
             const unsigned int ammo = pPlayer_2->GetCurrentAmmoCount(BGSEquipIndex_DEFAULT);
-            QuickkeyAmmo[currentQuickkey] = static_cast<int>(ammo);
+            WeaponLoadedAmmo_ExtendedBuffer[currentQuickkey] = static_cast<int>(ammo);
         }
 
         const unsigned int handleID = quickkeyEntry->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;
@@ -690,7 +690,7 @@ bool FavoritesManager::UseQuickkeyItem(int aQuickkeyIndex) {
         const unsigned int stackIndex = static_cast<const PipboyPrimitiveValue<unsigned int>*>((*stacks)[0])->Value;
         const TESBoundObject* object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
         const bool bstimpak = object == SuperStimpakObject_pForm || object == StimpakObject_pForm;
-        if (!allowStimpak) {
+        if (!AllowStimpakUse) {
             if (bstimpak)
                 goto done;
         } else if (bstimpak) {
@@ -700,9 +700,9 @@ bool FavoritesManager::UseQuickkeyItem(int aQuickkeyIndex) {
         if (object && object->formType == TESForm::kWeapon) {
             const TESObjectWEAP* weapon = static_cast<const TESObjectWEAP*>(object);
             if ((weapon->weaponType == TESObjectWEAP::kGun || weapon->weaponType == TESObjectWEAP::kLauncher) &&
-                QuickkeyAmmo[aQuickkeyIndex] >= 0) {
-                pPlayer_2->queuedWeaponAmmo = QuickkeyAmmo[aQuickkeyIndex];
-                QuickkeyAmmo[aQuickkeyIndex] = -1;
+                WeaponLoadedAmmo_ExtendedBuffer[aQuickkeyIndex] >= 0) {
+                pPlayer_2->queuedWeaponAmmo = WeaponLoadedAmmo_ExtendedBuffer[aQuickkeyIndex];
+                WeaponLoadedAmmo_ExtendedBuffer[aQuickkeyIndex] = -1;
             }
         }
         {
@@ -753,16 +753,16 @@ public:
 struct BSTSmartPointerGamebryoRefCount;
 template <class T, class Policy> class BSTSmartPointer {
 public:
-  BSTSmartPointer() : ptr(0) {}
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    T *p = ptr;
+    T *p = pPtr;
     if (p) {
       unsigned remaining = _InterlockedDecrement(&p->refCount);
       if (!remaining)
         delete p;
     }
   }
-  T *ptr;
+  T *pPtr;
 };
 
 template <class T> class BSAutoQueuedResourceCollection {
@@ -770,8 +770,8 @@ public:
   BSAutoQueuedResourceCollection(IO_TASK_PRIORITY aePriority, QueuedFile *apParent)
       : spCollection(), pParent(apParent), ePriority(aePriority) {}
   virtual ~BSAutoQueuedResourceCollection() {
-    if (spCollection.ptr)
-      spCollection.ptr->QueueMe();
+    if (spCollection.pPtr)
+      spCollection.pPtr->QueueMe();
   }
   BSTSmartPointer<T, BSTSmartPointerGamebryoRefCount> spCollection;
   QueuedFile *pParent;
@@ -800,7 +800,7 @@ public:
 class TESBoundObject {
 public:
   char formHeader[26];
-  unsigned char formType;
+  unsigned char cFormType;
   char formData[229];
   BGSPreloadable preloadable;
 };
@@ -867,7 +867,7 @@ void FavoritesManager::QueueBufferedGeometry(int aStoredSlot) {
     const PipboyArray *stackIDs = quickkeyEntry->GetMember<PipboyArray>(PipboyInventoryData_StackIDKeySC);
     unsigned stackID = static_cast<const PipboyPrimitiveValue<unsigned int> *>(stackIDs->Elements[0])->value;
     TESBoundObject *object = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->GetObjectA(handleID);
-    if (object && object->formType == 43) {
+    if (object && object->cFormType == 43) {
       TBO_InstanceData *instance = pPlayer_2->GetInventoryItemInstanceData(object, stackID);
       spBufferedFavGeometryA[aStoredSlot] = new QueuedFile(IO_TASK_PRIORITY_DEFAULT, 0, true);
       BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> queued(
@@ -1394,7 +1394,7 @@ public:
     static BGSInventoryItem& GetScratchItem();
 
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 };
 
 // src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
@@ -1439,8 +1439,8 @@ public:
 // The container lambda: visits the base container's objects through the scratch item.
 struct ContainerObjectVisitor
 {
-    BGSInventoryItem& rScratchItem;
-    lambda_917479537c31b15b443b66a1869088ef& rFunctor;
+    BGSInventoryItem& ritem;
+    lambda_917479537c31b15b443b66a1869088ef& arFunctor;
 };
 
 void TESContainer_ForEachContainerObject_lambda_11cf885d(TESContainer* apContainer, const ContainerObjectVisitor& arFunctor);   // TESContainer::ForEachContainerObject<lambda>
@@ -1565,7 +1565,7 @@ struct ModelPart {
 class TESBoundObject {
 public:
   char formHeader[26];
-  unsigned char type;
+  unsigned char cFormType;
   char formData[229];
   ModelPart model;
 };
@@ -1668,7 +1668,7 @@ void FavoritesManager::PreloadFavoritesGeometry() {
               entry->Get<PipboyArray>(PipboyInventoryData_StackIDKeySC)->Elements[0])
               ->value;
       TESBoundObject *object = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, handle);
-      if (object && object->type == 43) {
+      if (object && object->cFormType == 43) {
         TBO_InstanceData *instance =
             TESObjectREFR_GetInventoryItemInstanceData(pPlayer_2, object, stackID);
         spBufferedFavGeometryA[i].assign(
@@ -1830,8 +1830,8 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return ptr; }
-    T* ptr;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 // The events the player's input sends.  src: PC_PDB_2019 (namespace name)
@@ -1935,8 +1935,8 @@ struct FavoritesMenu
     unsigned char pad08[8];          // 0x08
     const void* vftableInputUser;    // 0x10
     unsigned char pad18[0xC8];       // 0x18
-    ClipArray favEntryClipTargets;   // 0xE0
-    bool previousMovementToDirectionalValue;  // 0x140
+    ClipArray FavEntryClipTargets;   // 0xE0
+    bool PreviousMovementToDirectionalValue;  // 0x140
 };
 
 // FavoritesMenu::~FavoritesMenu  // src: PDB 1.10.155
@@ -1957,7 +1957,7 @@ void FavoritesMenu_dtor(FavoritesMenu* apThis)
         }
     }
 
-    apThis->favEntryClipTargets.~ClipArray();
+    apThis->FavEntryClipTargets.~ClipArray();
 
     GameMenuBase_dtor(apThis);
 }
@@ -2514,7 +2514,7 @@ namespace ns_FavoritesMenu_lambda_eaef85d2_operator_call {
 void BSCRC32_GenerateCRC_uint64(unsigned &hash, unsigned __int64 data, unsigned seed);
 
 struct BSFixedStringCS {
-  const char *data;
+  const char *pData;
   BSFixedStringCS *BSFixedStringCS_ctor_2(const BSFixedStringCS &source);
   BSFixedStringCS *BSFixedStringCS_ctor_3(BSFixedStringCS &source);
   void BSFixedStringCS_dtor();
@@ -2669,11 +2669,11 @@ void PipboyInventoryMenu_UpdateConditionalDataEntry(const PipboyObject *source, 
 
 struct FavoritesMenu {
   char pad[0x40];
-  Scaleform::GFx::Movie *movie;
+  Scaleform::GFx::Movie *pUIMovie;
 };
 struct lambda_eaef85d283fa556c9c45e047921135dd {
-  FavoritesMenu *menu;
-  Value *array;
+  FavoritesMenu *__this;
+  Value *favInfoArray;
   int operator()(PipboyObject *pEntry) const;
 };
 
@@ -2686,7 +2686,7 @@ int lambda_eaef85d283fa556c9c45e047921135dd::operator()(
   int index = indexValue->value;
   if (index >= 0) {
   Value favFlashEntry;
-  Scaleform_GFx_Movie_CreateObject(menu->movie, &favFlashEntry, 0, 0, 0);
+  Scaleform_GFx_Movie_CreateObject(__this->pUIMovie, &favFlashEntry, 0, 0, 0);
   {
     BSFixedStringCS copy;
     copy.BSFixedStringCS_ctor_2(pEntry->Get<PipboyString>(PipboyInventoryData_TextKeySC)->value);
@@ -2718,7 +2718,7 @@ int lambda_eaef85d283fa556c9c45e047921135dd::operator()(
       }
     }
   }
-  array->SetElement(index, favFlashEntry);
+  favInfoArray->SetElement(index, favFlashEntry);
   }
   return 1;
 }
@@ -2737,8 +2737,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -2775,8 +2775,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_11cf885d(manager, &pair);
         }
     }

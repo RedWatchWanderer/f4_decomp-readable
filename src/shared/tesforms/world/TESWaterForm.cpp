@@ -188,38 +188,38 @@ void WaterShaderData::Initialize()
 
 // @f4 0x1404885d0  shared/tesforms/world/TESWaterForm.cpp:726
 struct WaterVisualData {
-    float depthAmount;
-    uint32_t shallowColor;
-    uint32_t deepColor;
-    float shallowColorRange;
-    float deepColorRange;
-    float shallowAlpha;
-    float deepAlpha;
-    float shallowAlphaRange;
-    float deepAlphaRange;
-    uint32_t underwaterColor;
-    float underwaterFogAmount;
-    float underwaterFogNear;
-    float underwaterFogFar;
-    float normalMagnitude;
-    float shallowNormalFalloff;
-    float deepNormalFalloff;
-    float reflectivity;
-    float fresnel;
-    float surfaceEffectFalloff;
-    float displacementForce;
-    float displacementVelocity;
-    float displacementFalloff;
-    float displacementDamping;
-    float displacementStartSize;
-    uint32_t reflectionColor;
-    float sunSpecularPower;
-    float sunSpecularMagnitude;
-    float sunSparklePower;
-    float sunSparkleMagnitude;
-    float interiorSpecularRadius;
-    float interiorSpecularBrightness;
-    float interiorSpecularPower;
+    float MaxDepth;
+    uint32_t ShallowWaterColor;
+    uint32_t DeepWaterColor;
+    float ShallowFogColorRange;
+    float DeepFogColorRange;
+    float ShallowAlpha;
+    float DeepAlpha;
+    float ShallowFogAlphaRange;
+    float DeepFogAlphaRange;
+    uint32_t UnderwaterFogColor;
+    float UnderwaterFogAmount;
+    float UnderwaterFogDistNear;
+    float UnderwaterFogDistFar;
+    float NormalMagnitude;
+    float NormalFalloffShallow;
+    float NormalFalloffDeep;
+    float ReflectionAmount;
+    float FresnelAmount;
+    float SurfaceEffectFalloff;
+    float DisplacementForce;
+    float DisplacementVelocity;
+    float DisplacementFalloff;
+    float DisplacementDampener;
+    float DisplacementSize;
+    uint32_t ReflectionWaterColor;
+    float SunSpecularPower;
+    float SunSpecularMagnitude;
+    float SunSparklePower;
+    float SunSparkleMagnitude;
+    float LightRadius;
+    float LightBrightness;
+    float Shininess;
     float layer1WindDirection;
     float layer2WindDirection;
     float layer3WindDirection;
@@ -235,61 +235,61 @@ struct WaterVisualData {
     float layer1NoiseFalloff;
     float layer2NoiseFalloff;
     float layer3NoiseFalloff;
-    float siltAmount;
-    uint32_t siltLightColor;
-    uint32_t siltDarkColor;
-    uint8_t screenSpaceReflections;
+    float SiltAmount;
+    uint32_t LightSiltColor;
+    uint32_t DarkSiltColor;
+    uint8_t SsrEnabled;
 };
 
 struct WaterRecordReader {
-    const uint8_t* buffer;
-    uint32_t size;
-    const uint8_t* cursor;
-    uint16_t formVersion;
+    const uint8_t* BufferA;
+    uint32_t uiSize;
+    const uint8_t* pLoc;
+    uint16_t usVersion;
 
     template <class T>
     void Read(T& value)
     {
         uint8_t* bytes = reinterpret_cast<uint8_t*>(&value);
         for (size_t index = 0; index < sizeof(value); ++index) {
-            bytes[index] = *cursor;
-            ++cursor;
+            bytes[index] = *pLoc;
+            ++pLoc;
         }
     }
 
     void Skip(size_t count)
     {
-        cursor += count;
+        pLoc += count;
     }
 
     bool HasData() const
     {
-        return static_cast<uint32_t>(cursor - buffer) < size;
+        return static_cast<uint32_t>(pLoc - BufferA) < uiSize;
     }
 };
 
 void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
 {
-    if (reader.formVersion < 120) {
+    if (reader.usVersion < 120) {
         reader.Skip(16);
-        reader.Read(water->sunSpecularPower);
-        reader.Read(water->reflectivity);
-        reader.Read(water->fresnel);
+        reader.Read(water->SunSpecularPower);
+        reader.Read(water->ReflectionAmount);
+        reader.Read(water->FresnelAmount);
         reader.Skip(12);
-        reader.Read(water->shallowColor);
-        reader.Read(water->deepColor);
-        reader.Read(water->reflectionColor);
+        reader.Read(water->ShallowWaterColor);
+        reader.Read(water->DeepWaterColor);
+        reader.Read(water->ReflectionWaterColor);
         // Skip the two-byte legacy header and its 22-byte payload.
-        const uint8_t* legacyCursor = reader.cursor;
+        const uint8_t* legacyCursor = reader.pLoc;
         for (size_t byte = 0; byte < sizeof(uint16_t); ++byte) {
-            reader.cursor = ++legacyCursor;
+            reader.pLoc = ++legacyCursor;
         }
-        reader.cursor = legacyCursor + 22;
-        reader.Read(water->displacementForce);
-        reader.Read(water->displacementVelocity);
-        reader.Read(water->displacementFalloff);
-        reader.Read(water->displacementDamping);
-        reader.Read(water->displacementStartSize);
+        reader.pLoc = legacyCursor + 22;
+        reader.Read(water->DisplacementForce);
+        reader.Read(water->DisplacementVelocity);
+        reader.Read(water->DisplacementFalloff);
+        reader.Read(water->DisplacementDampener);
+        reader.Read(water->DisplacementSize);
         reader.Read(water->layer1NoiseFalloff);
         reader.Read(water->layer1WindDirection);
         reader.Read(water->layer2WindDirection);
@@ -300,14 +300,14 @@ void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
         reader.Read(water->layer2NoiseFalloff);
         reader.Read(water->layer3NoiseFalloff);
         reader.Skip(8);
-        reader.Read(water->underwaterFogAmount);
-        reader.Read(water->underwaterFogNear);
-        reader.Read(water->underwaterFogFar);
+        reader.Read(water->UnderwaterFogAmount);
+        reader.Read(water->UnderwaterFogDistNear);
+        reader.Read(water->UnderwaterFogDistFar);
         reader.Skip(4);
-        reader.Read(water->interiorSpecularPower);
+        reader.Read(water->Shininess);
         reader.Skip(4);
-        reader.Read(water->interiorSpecularRadius);
-        reader.Read(water->interiorSpecularBrightness);
+        reader.Read(water->LightRadius);
+        reader.Read(water->LightBrightness);
         reader.Read(water->layer1UvScale);
         reader.Read(water->layer2UvScale);
         reader.Read(water->layer3UvScale);
@@ -315,45 +315,45 @@ void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
         reader.Read(water->layer2Amplitude);
         reader.Read(water->layer3Amplitude);
         reader.Skip(4);
-        reader.Read(water->sunSparkleMagnitude);
-        reader.Read(water->sunSpecularMagnitude);
+        reader.Read(water->SunSparkleMagnitude);
+        reader.Read(water->SunSpecularMagnitude);
         reader.Skip(16);
-        reader.Read(water->sunSparklePower);
+        reader.Read(water->SunSparklePower);
         return;
     }
 
-    reader.Read(water->depthAmount);
-    reader.Read(water->shallowColor);
-    reader.Read(water->deepColor);
-    reader.Read(water->shallowColorRange);
-    reader.Read(water->deepColorRange);
-    reader.Read(water->shallowAlpha);
-    reader.Read(water->deepAlpha);
-    reader.Read(water->shallowAlphaRange);
-    reader.Read(water->deepAlphaRange);
-    reader.Read(water->underwaterColor);
-    reader.Read(water->underwaterFogAmount);
-    reader.Read(water->underwaterFogNear);
-    reader.Read(water->underwaterFogFar);
-    reader.Read(water->normalMagnitude);
-    reader.Read(water->shallowNormalFalloff);
-    reader.Read(water->deepNormalFalloff);
-    reader.Read(water->reflectivity);
-    reader.Read(water->fresnel);
-    reader.Read(water->surfaceEffectFalloff);
-    reader.Read(water->displacementForce);
-    reader.Read(water->displacementVelocity);
-    reader.Read(water->displacementFalloff);
-    reader.Read(water->displacementDamping);
-    reader.Read(water->displacementStartSize);
-    reader.Read(water->reflectionColor);
-    reader.Read(water->sunSpecularPower);
-    reader.Read(water->sunSpecularMagnitude);
-    reader.Read(water->sunSparklePower);
-    reader.Read(water->sunSparkleMagnitude);
-    reader.Read(water->interiorSpecularRadius);
-    reader.Read(water->interiorSpecularBrightness);
-    reader.Read(water->interiorSpecularPower);
+    reader.Read(water->MaxDepth);
+    reader.Read(water->ShallowWaterColor);
+    reader.Read(water->DeepWaterColor);
+    reader.Read(water->ShallowFogColorRange);
+    reader.Read(water->DeepFogColorRange);
+    reader.Read(water->ShallowAlpha);
+    reader.Read(water->DeepAlpha);
+    reader.Read(water->ShallowFogAlphaRange);
+    reader.Read(water->DeepFogAlphaRange);
+    reader.Read(water->UnderwaterFogColor);
+    reader.Read(water->UnderwaterFogAmount);
+    reader.Read(water->UnderwaterFogDistNear);
+    reader.Read(water->UnderwaterFogDistFar);
+    reader.Read(water->NormalMagnitude);
+    reader.Read(water->NormalFalloffShallow);
+    reader.Read(water->NormalFalloffDeep);
+    reader.Read(water->ReflectionAmount);
+    reader.Read(water->FresnelAmount);
+    reader.Read(water->SurfaceEffectFalloff);
+    reader.Read(water->DisplacementForce);
+    reader.Read(water->DisplacementVelocity);
+    reader.Read(water->DisplacementFalloff);
+    reader.Read(water->DisplacementDampener);
+    reader.Read(water->DisplacementSize);
+    reader.Read(water->ReflectionWaterColor);
+    reader.Read(water->SunSpecularPower);
+    reader.Read(water->SunSpecularMagnitude);
+    reader.Read(water->SunSparklePower);
+    reader.Read(water->SunSparkleMagnitude);
+    reader.Read(water->LightRadius);
+    reader.Read(water->LightBrightness);
+    reader.Read(water->Shininess);
     reader.Read(water->layer1WindDirection);
     reader.Read(water->layer2WindDirection);
     reader.Read(water->layer3WindDirection);
@@ -371,11 +371,11 @@ void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
     reader.Read(water->layer3NoiseFalloff);
 
     if (reader.HasData()) {
-        reader.Read(water->siltAmount);
-        reader.Read(water->siltLightColor);
-        reader.Read(water->siltDarkColor);
+        reader.Read(water->SiltAmount);
+        reader.Read(water->LightSiltColor);
+        reader.Read(water->DarkSiltColor);
         if (reader.HasData())
-            reader.Read(water->screenSpaceReflections);
+            reader.Read(water->SsrEnabled);
     }
 }
 
@@ -569,22 +569,22 @@ struct Sub
     uint64_t unkf8;
     uint64_t unk100;
     uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
+    uint64_t pConsumeSpell;
+    uint64_t pContactSpell;
+    uint64_t spNoiseTexture0;
+    uint64_t spNoiseTexture1;
+    uint64_t spNoiseTexture2;
+    uint64_t pPlaceableAutoWater;
+    uint64_t pPlaceableLODWater;
+    uint64_t pWaterShaderMaterial;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t pImageSpace;
     uint32_t rawX;
-    uint32_t rawY;
-    uint32_t rawZ;
-    float posX;
-    float posY;
-    float posZ;
+    uint32_t kLinearVelocity_y;
+    uint32_t kLinearVelocity_z;
+    float kAngularVelocity_x;
+    float kAngularVelocity_y;
+    float kAngularVelocity_z;
 };
 
 struct TESWaterForm
@@ -622,13 +622,13 @@ void TESWaterForm_InitializeData(TESWaterForm* object)
     object->cAlpha = 0x4b; object->cFlags = 0x0;
     object->pWaterSound = 0;
     object->pMaterialType = 0;
-    object->Data.unk158 = 0;
-    object->Data.posX = NiPoint3_ZERO;
-    object->Data.posY = NiPoint3_ZERO_y;
-    object->Data.posZ = NiPoint3_ZERO_z;
-    (&object->Data.rawX)[0] = *(uint32_t*)&object->Data.posX;
-    object->Data.rawY = *(uint32_t*)&object->Data.posY;
-    object->Data.rawZ = *(uint32_t*)&object->Data.posZ;
+    object->Data.pImageSpace = 0;
+    object->Data.kAngularVelocity_x = NiPoint3_ZERO;
+    object->Data.kAngularVelocity_y = NiPoint3_ZERO_y;
+    object->Data.kAngularVelocity_z = NiPoint3_ZERO_z;
+    (&object->Data.rawX)[0] = *(uint32_t*)&object->Data.kAngularVelocity_x;
+    object->Data.kLinearVelocity_y = *(uint32_t*)&object->Data.kAngularVelocity_y;
+    object->Data.kLinearVelocity_z = *(uint32_t*)&object->Data.kAngularVelocity_z;
     WaterShaderData_Initialize(&object->Data);
     object->Data.unkd0 = 0;
     object->Data.unkd8 = 0;
@@ -643,37 +643,37 @@ class TESObjectCELL;
 class TESFile
 {
 public:
-    int32_t lastError;
-    TESFile* parent;
-    unsigned char threadFileMap[0x30];
-    void* pageCache;
-    BSFile* lockedFile;
-    BSFile* file;
-    void* formUserDataBits;
-    void* formVersionBits;
-    void* formIDBits;
-    char filename[260];
-    char directory[260];
-    char* buffer;
-    uint32_t bufferCapacity;
-    uint32_t firstCellOffset;
-    uint32_t currentCellOffset;
-    TESObjectCELL* currentCell;
-    uint32_t currentReferenceOffset;
-    uint32_t formType;
-    uint32_t formSize;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t versionControlRevision;
-    uint32_t chunkType;
-    uint32_t chunkSize;
+    int32_t m_lastError;
+    TESFile* pThreadSafeParent;
+    unsigned char ThreadSafeFileMap[0x30];
+    void* spPageCache;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
+    void* pFormUserDataBitArray;
+    void* pFormVersionBitArray;
+    void* pFormIDBitArray;
+    char m_Filename[260];
+    char m_Path[260];
+    char* m_pBuffer;
+    uint32_t m_uiBufferAllocSize;
+    uint32_t m_firstCellOffset;
+    uint32_t m_currCellOffset;
+    TESObjectCELL* m_pCurrCell;
+    uint32_t m_currRefOffset;
+    uint32_t m_currentform_form;
+    uint32_t m_currentform_length;
+    uint32_t m_currentform_flags;
+    uint32_t m_currentform_iFormID;
+    uint32_t m_currentform_iVersionControl;
+    uint16_t m_currentform_sFormVersion;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;
 };
 
-struct ScratchChunk
+struct MemoryManager_AutoScrapBuffer
 {
-    void* data;
+    void* pPtr;
 };
 
 struct ObjectForm
@@ -710,11 +710,11 @@ struct WaterShaderData
     float sunSpecular[2];
     float sunSparkle[2];
     float interiorSpecular[3];
-    float noiseWindDirections[3];
-    float noiseWindSpeeds[3];
-    float noiseAmplitudes[3];
-    float noiseScales[3];
-    float noiseFalloffs[3];
+    float NoiseWindDirectionA[3];
+    float NoiseWindSpeedA[3];
+    float AmplitudeA[3];
+    float UVScaleA[3];
+    float NoiseFalloff[3];
     float SiltAmount;
     uint32_t LightSiltColor;
     uint32_t DarkSiltColor;
@@ -742,13 +742,13 @@ struct TESWaterForm : ObjectForm, FullName
     uint64_t waterState58;
     uint64_t waterState60;
     TESTexture noiseTextures[3];
-    unsigned char opacity, flags;
+    unsigned char cAlpha, cFlags;
 
     uint64_t pMaterialType;
     uint64_t pWaterSound;
     WaterShaderData Data;
     uint64_t waterState178;
-    uint64_t variations[3];
+    uint64_t pWaterWeatherControl[3];
     uint64_t waterState198;
     uint64_t waterState1A0;
     uint64_t waterState1A8;
@@ -764,7 +764,7 @@ struct TESWaterForm : ObjectForm, FullName
     uint64_t pWaterShaderMaterial;
     uint64_t waterState200;
     uint64_t pImageSpace;
-    NiPoint3 linearVelocity, angularVelocity;
+    NiPoint3 kLinearVelocity, kAngularVelocity;
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -773,8 +773,8 @@ int32_t TESFile_GetTESChunk(TESFile*);
 bool TESFile_NextChunk(TESFile*);
 bool TESFile_GetChunkData_uint(TESFile*, void*, uint32_t);
 void TESForm_LoadVMData(TESWaterForm*, TESFile*);
-void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*, uint64_t, uint64_t);
-void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
+void MemoryManager_AutoScrapBuffer_ctor_uint64(MemoryManager_AutoScrapBuffer*, uint64_t, uint64_t);
+void MemoryManager_AutoScrapBuffer_dtor(MemoryManager_AutoScrapBuffer*);
 void BGSMod_Template_Items_Load(void*, TESFile*);
 void TESForm_LoadSoundTagComponent(TESWaterForm*, TESFile*);
 
@@ -843,10 +843,10 @@ bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
         case kEDID: {
             AllocationContext context;
             context.Enter(98);
-            ScratchChunk buffer;
-            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
-            char* name = static_cast<char*>(buffer.data);
-            TESFile_GetChunkData_uint(apFile, name, apFile->chunkSize);
+            MemoryManager_AutoScrapBuffer buffer;
+            MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
+            char* name = static_cast<char*>(buffer.pPtr);
+            TESFile_GetChunkData_uint(apFile, name, apFile->m_actualChunkSize);
             reinterpret_cast<SetEditorID>(ObjectForm::dispatch[59])(this, name);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
             context.Leave();
@@ -872,7 +872,7 @@ bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
             break;
         case kDATA:
         case kDNAM:
-            if (apFile->chunkSize > 2)
+            if (apFile->m_actualChunkSize > 2)
                 TESFile_GetChunkDataStructStream_WaterShaderData(apFile, &Data);
             break;
         case kNNAM:
@@ -892,24 +892,24 @@ bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
         case kNAM0: {
             NiPoint3 fread;
             TESFile_GetChunkData_uint(apFile, &fread, sizeof(fread));
-            linearVelocity.x = fread.x;
-            linearVelocity.y = fread.y;
-            linearVelocity.z = fread.z;
+            kLinearVelocity.x = fread.x;
+            kLinearVelocity.y = fread.y;
+            kLinearVelocity.z = fread.z;
             break;
         }
         case kNAM1: {
             NiPoint3 fread;
             TESFile_GetChunkData_uint(apFile, &fread, sizeof(fread));
-            angularVelocity.x = fread.x;
-            angularVelocity.y = fread.y;
-            angularVelocity.z = fread.z;
+            kAngularVelocity.x = fread.x;
+            kAngularVelocity.y = fread.y;
+            kAngularVelocity.z = fread.z;
             break;
         }
         case kANAM:
-            TESFile_GetChunkData_uint(apFile, &opacity, sizeof(opacity));
+            TESFile_GetChunkData_uint(apFile, &cAlpha, sizeof(cAlpha));
             break;
         case kFNAM:
-            TESFile_GetChunkData_uint(apFile, &flags, sizeof(flags));
+            TESFile_GetChunkData_uint(apFile, &cFlags, sizeof(cFlags));
             break;
         case kTNAM: {
             uint32_t formID = 0;
@@ -944,9 +944,9 @@ bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
         case kGNAM: {
             uint32_t uiidArrayA[3];
             TESFile_GetChunkData_uint(apFile, uiidArrayA, sizeof(uiidArrayA));
-            variations[0] = uiidArrayA[0];
-            variations[1] = uiidArrayA[1];
-            variations[2] = uiidArrayA[2];
+            pWaterWeatherControl[0] = uiidArrayA[0];
+            pWaterWeatherControl[1] = uiidArrayA[1];
+            pWaterWeatherControl[2] = uiidArrayA[2];
             break;
         }
         }
@@ -1001,11 +1001,11 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    TESFileArray* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadOrder;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 class SpellItem : public TESForm {};
@@ -1060,11 +1060,11 @@ struct WaterShaderData
     float sunSpecular[2];
     float sunSparkle[2];
     float interiorSpecular[3];
-    float noiseWindDirections[3];
-    float noiseWindSpeeds[3];
-    float noiseAmplitudes[3];
-    float noiseScales[3];
-    float noiseFalloffs[3];
+    float NoiseWindDirectionA[3];
+    float NoiseWindSpeedA[3];
+    float AmplitudeA[3];
+    float UVScaleA[3];
+    float NoiseFalloff[3];
     float SiltAmount;
     uint32_t LightSiltColor;
     uint32_t DarkSiltColor;
@@ -1112,7 +1112,7 @@ public:
 // Resolve serialized water-form references after the plugins have loaded.
 void TESWaterForm::TESWaterForm_InitItemImpl()
 {
-    const uint8_t linkStatus = static_cast<uint8_t>(flags >> 3);
+    const uint8_t linkStatus = static_cast<uint8_t>(iFormFlags >> 3);
     if (linkStatus & 1u)
         return;
 
@@ -1128,7 +1128,7 @@ void TESWaterForm::TESWaterForm_InitItemImpl()
     if (!imageSpace.form)
     {
         TESForm* pform = TESForm_GetFormByNumericID(0x167);
-        if (pform && pform->formType == 0x5c)
+        if (pform && pform->cFormType == 0x5c)
             imageSpace.form = static_cast<TESImageSpace*>(pform);
     }
 
@@ -1161,7 +1161,7 @@ void SetByteBitAt99Mask1(uint8_t* fields, bool enabled) {
 // An object with packed flags at +0x99.  src: reasoned name
 struct Flags {
     char unknown000[0x99];
-    uint8_t bits;
+    uint8_t cFlags;
 
     uint32_t TESWaterForm_GetSoundDirectional() const;
 };
@@ -1169,7 +1169,7 @@ struct Flags {
 // The 1-bit field at bit 2.
 uint32_t Flags::TESWaterForm_GetSoundDirectional() const
 {
-    return (bits >> 2) & 1;
+    return (cFlags >> 2) & 1;
 }
 
 // @f4 0x14048a720  shared/tesforms/world/TESWaterForm.cpp:469
@@ -1244,11 +1244,11 @@ public:
     void SetTextureName(const char* apTexture) {
         const uint32_t previousContext = etMemContextS;
         etMemContextS = 98;
-        strTextureName = apTexture;
+        TextureName = apTexture;
         etMemContextS = previousContext;
     }
 private:
-    BSFixedString strTextureName; // name is a guess
+    BSFixedString TextureName; // name is a guess
 };
 
 class TESWaterForm : public TESForm, public TESFullName {
@@ -1301,8 +1301,8 @@ void TESForm_SetTemporary(TESObjectACTI* data);
 struct TESObjectACTI
 {
     uint8_t pad000[0x138];
-    TESWaterForm* owner;  // 0x138
-    uint16_t flags;         // 0x140
+    TESWaterForm* pWaterForm;  // 0x138
+    uint16_t uiFlags;         // 0x140
     uint8_t pad142[6];
 
 };
@@ -1331,8 +1331,8 @@ TESObjectACTI* TESWaterForm::TESWaterForm_GetProceduralWater()
         TESObjectACTI* memory = (TESObjectACTI*)GameHeapAllocate(sizeof(TESObjectACTI));
         pPlaceableAutoWater = memory ? TESObjectACTI_ctor(memory) : 0;
         TESForm_SetTemporary(pPlaceableAutoWater);
-        pPlaceableAutoWater->flags |= 4;
-        pPlaceableAutoWater->owner = this;
+        pPlaceableAutoWater->uiFlags |= 4;
+        pPlaceableAutoWater->pWaterForm = this;
     }
     return pPlaceableAutoWater;
 }
@@ -1342,50 +1342,50 @@ TESObjectACTI* TESWaterForm::TESWaterForm_GetProceduralWater()
 namespace ns_TESWaterForm_UpdateWaterMaterial {
 struct WaterShaderData
 {
-    float specularPower;
-    uint32_t shallowColor;
-    uint32_t deepColor;
-    float depthBlendShallow;
-    float depthBlendDeep;
-    float reflectionFalloff;
-    float surfaceFalloff;
-    float surfaceRefraction;
-    float reflectionStrength;
-    uint32_t reflectionColor;
+    float MaxDepth;
+    uint32_t ShallowWaterColor;
+    uint32_t DeepWaterColor;
+    float ShallowFogColorRange;
+    float DeepFogColorRange;
+    float ShallowAlpha;
+    float DeepAlpha;
+    float ShallowFogAlphaRange;
+    float DeepFogAlphaRange;
+    uint32_t UnderwaterFogColor;
     uint8_t unusedDisplacementData[0xC];
-    float displacementVelocity;
-    float displacementFalloff;
-    float fresnelAmount;
-    float depthOffset;
-    float noiseFalloff;
-    float noiseScale;
+    float NormalMagnitude;
+    float NormalFalloffShallow;
+    float NormalFalloffDeep;
+    float ReflectionAmount;
+    float FresnelAmount;
+    float SurfaceEffectFalloff;
     uint8_t unusedNoiseData[0xC];
-    float noiseAmplitude;
+    float DisplacementDampener;
     uint8_t unusedShaderData[4];
-    uint32_t specularColor;
-    float specularAmount;
-    float deepColorScale;
-    float shallowColorScale;
-    float surfaceSpecularStrength;
+    uint32_t ReflectionWaterColor;
+    float SunSpecularPower;
+    float SunSpecularMagnitude;
+    float SunSparklePower;
+    float SunSparkleMagnitude;
     uint8_t unusedFogData[8];
-    float fogNearDistance;
+    float Shininess;
     uint8_t unusedLayerData[0x18];
-    float noiseUVScale[3];
-    float noiseLayerAmplitude[3];
+    float AmplitudeA[3];
+    float UVScaleA[3];
     float sparklePower;
     uint8_t unusedLightingData[8];
-    float underwaterColorScale;
-    uint32_t underwaterColor;
-    uint32_t underwaterFogColor;
-    uint8_t waterMode;
+    float SiltAmount;
+    uint32_t LightSiltColor;
+    uint32_t DarkSiltColor;
+    uint8_t SsrEnabled;
 };
 
 struct NiColorA
 {
-    float x, y, z, w;
+    float r, g, b, a;
 
     NiColorA(float aX, float aY, float aZ, float aW)
-        : x(aX), y(aY), z(aZ), w(aW)
+        : r(aX), g(aY), b(aZ), a(aW)
     {
     }
 
@@ -1399,10 +1399,10 @@ struct NiColorA
 
     NiColorA Linearize() const
     {
-        const float red = powf(x, 2.2f);
-        const float green = powf(y, 2.2f);
-        const float blue = powf(z, 2.2f);
-        return NiColorA(red, green, blue, w);
+        const float red = powf(r, 2.2f);
+        const float green = powf(g, 2.2f);
+        const float blue = powf(b, 2.2f);
+        return NiColorA(red, green, blue, a);
     }
 };
 
@@ -1435,22 +1435,22 @@ class BSWaterShaderMaterial
 {
 public:
     unsigned char baseMaterial[0x58];
-    NiColorA shallowColor;
-    NiColorA deepColor;
-    NiColorA specularColor;
-    NiColorA reflectionColor;
-    NiColorA underwaterColor;
-    NiColorA underwaterFogColor;
-    NiColorA surfaceParams;
-    NiColorA specularParams;
-    NiColorA displacementParams;
-    NiColorA reflectionParams;
-    NiColorA surfaceNoiseParams;
+    NiColorA kShallowColor;
+    NiColorA kDeepColor;
+    NiColorA kReflectionColor;
+    NiColorA kUnderwaterFogColor;
+    NiColorA kLightSiltColor;
+    NiColorA kDarkSiltColor;
+    NiColorA kVarAmounts;
+    NiColorA kWaterParams;
+    NiColorA kWaterParams2;
+    NiColorA kWaterParams3;
+    NiColorA kWaterParams4;
     unsigned char otherShaderParams[0x20];
-    NiColorA noiseLayerAmplitude;
-    NiColorA noiseLayerScale;
+    NiColorA kNormalsScale;
+    NiColorA kNormalsAmplitude;
     unsigned char otherLayerParams[0x1a];
-    uint8_t waterMode;
+    uint8_t bUseSSR;
 };
 
 class TESWaterForm
@@ -1460,40 +1460,40 @@ public:
 
 private:
     unsigned char baseForm[0x98];
-    uint8_t opacity;
+    uint8_t cAlpha;
     unsigned char otherFormParams[0x17];
-    WaterShaderData shader;
+    WaterShaderData Data;
 };
 
 // src: PC_PDB_2019 0x14048aad0
 void TESWaterForm::UpdateWaterMaterial(BSWaterShaderMaterial* apMaterial) const
 {
-    apMaterial->shallowColor = NiColorA::FromPacked(shader.shallowColor, shader.shallowColorScale).Linearize();
-    apMaterial->deepColor = NiColorA::FromPacked(shader.deepColor, shader.deepColorScale).Linearize();
-    apMaterial->specularColor = NiColorA::FromPacked(shader.specularColor, 0.0f).Linearize();
-    apMaterial->reflectionColor = NiColorA::FromPacked(shader.reflectionColor, 0.0f).Linearize();
-    apMaterial->underwaterColor =
-        NiColorA::FromPacked(shader.underwaterColor, shader.underwaterColorScale).Linearize();
-    apMaterial->underwaterFogColor = NiColorA::FromPacked(shader.underwaterFogColor, 0.0f).Linearize();
+    apMaterial->kShallowColor = NiColorA::FromPacked(Data.ShallowWaterColor, Data.SunSparklePower).Linearize();
+    apMaterial->kDeepColor = NiColorA::FromPacked(Data.DeepWaterColor, Data.SunSpecularMagnitude).Linearize();
+    apMaterial->kReflectionColor = NiColorA::FromPacked(Data.ReflectionWaterColor, 0.0f).Linearize();
+    apMaterial->kUnderwaterFogColor = NiColorA::FromPacked(Data.UnderwaterFogColor, 0.0f).Linearize();
+    apMaterial->kLightSiltColor =
+        NiColorA::FromPacked(Data.LightSiltColor, Data.SiltAmount).Linearize();
+    apMaterial->kDarkSiltColor = NiColorA::FromPacked(Data.DarkSiltColor, 0.0f).Linearize();
 
-    apMaterial->surfaceParams = NiColorA(shader.specularAmount, shader.depthOffset, opacity * 0.01f, 250.0f);
+    apMaterial->kVarAmounts = NiColorA(Data.SunSpecularPower, Data.ReflectionAmount, cAlpha * 0.01f, 250.0f);
 
-    const float specularPower = AtLeast(shader.specularPower, 1.0f);
-    const float surfaceSpecularStrength = shader.surfaceSpecularStrength;
-    const float sparklePower = Clamp(shader.sparklePower, 1.0f, 8191.0f);
-    apMaterial->specularParams = NiColorA(sparklePower, 0.5f, surfaceSpecularStrength, specularPower);
+    const float specularPower = AtLeast(Data.MaxDepth, 1.0f);
+    const float surfaceSpecularStrength = Data.SunSparkleMagnitude;
+    const float sparklePower = Clamp(Data.sparklePower, 1.0f, 8191.0f);
+    apMaterial->kWaterParams = NiColorA(sparklePower, 0.5f, surfaceSpecularStrength, specularPower);
 
-    apMaterial->displacementParams = NiColorA(shader.noiseScale, shader.displacementVelocity,
-                                               shader.displacementFalloff, shader.fresnelAmount);
-    apMaterial->reflectionParams = NiColorA(shader.surfaceRefraction, shader.reflectionStrength,
-                                             shader.reflectionFalloff, shader.surfaceFalloff);
-    apMaterial->surfaceNoiseParams = NiColorA(shader.depthBlendShallow, shader.depthBlendDeep,
-                                               shader.noiseFalloff, shader.fogNearDistance);
-    apMaterial->noiseLayerScale =
-        NiColorA(shader.noiseUVScale[0], shader.noiseUVScale[1], shader.noiseUVScale[2], shader.noiseAmplitude);
-    apMaterial->noiseLayerAmplitude =
-        NiColorA(shader.noiseLayerAmplitude[0], shader.noiseLayerAmplitude[1], shader.noiseLayerAmplitude[2], 0.0f);
-    apMaterial->waterMode = shader.waterMode;
+    apMaterial->kWaterParams2 = NiColorA(Data.SurfaceEffectFalloff, Data.NormalMagnitude,
+                                               Data.NormalFalloffShallow, Data.NormalFalloffDeep);
+    apMaterial->kWaterParams3 = NiColorA(Data.ShallowFogAlphaRange, Data.DeepFogAlphaRange,
+                                             Data.ShallowAlpha, Data.DeepAlpha);
+    apMaterial->kWaterParams4 = NiColorA(Data.ShallowFogColorRange, Data.DeepFogColorRange,
+                                               Data.FresnelAmount, Data.Shininess);
+    apMaterial->kNormalsAmplitude =
+        NiColorA(Data.AmplitudeA[0], Data.AmplitudeA[1], Data.AmplitudeA[2], Data.DisplacementDampener);
+    apMaterial->kNormalsScale =
+        NiColorA(Data.UVScaleA[0], Data.UVScaleA[1], Data.UVScaleA[2], 0.0f);
+    apMaterial->bUseSSR = Data.SsrEnabled;
 }
 }   // namespace ns_TESWaterForm_UpdateWaterMaterial
 
@@ -1749,10 +1749,10 @@ namespace ns_TESWaterForm_lambda_65b077ff_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1762,10 +1762,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESWaterForm_lambda_65b077ff_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1821,10 +1821,10 @@ namespace ns_TESWaterForm_lambda_42b07610_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1834,10 +1834,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESWaterForm_lambda_42b07610_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -2162,13 +2162,13 @@ ENUM_FORM_ID GetTESWaterFormFactoryFormID(const IFormFactory*)
 
 // @f4 0x14048b9c0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESWaterForm_87_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESWaterForm_87 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESWaterForm_87_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESWaterForm_87_GetFormName(ConcreteFormFactory_TESWaterForm_87* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESWaterForm_87_GetFormName
 
@@ -2186,13 +2186,13 @@ OBJECT_CATEGORY_TYPE GetTESWaterFormFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14048b9e0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESWaterForm_87_29_7 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectName(ConcreteObjectFormFactory_TESWaterForm_87_29_7* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectName
 

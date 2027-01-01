@@ -373,7 +373,7 @@ class hknpBody
 {
 public:
 	hkUint8 m_pad00[0x7c];
-	hkHalf m_radiusOfComPositionChange;
+	hkHalf m_radiusOfComCenteredBoundingSphere;
 };
 
 namespace hknpInternalMotionUtilFunctions
@@ -382,7 +382,7 @@ namespace hknpInternalMotionUtilFunctions
 	// The radius is a packed hkVector4 (radius, 0, 0, 0); it multiplies angVel as a hkSimdReal operand.
 	void calcMxAngDeltaU8(const hknpSolverInfo& solverInfo, const hkMxVector<1>& deltaAngle, const hknpBody** bodies, hkIntVector* angDeltaU8Out, hkVector4f* deltaDistOut)
 	{
-		hkVector4f radius; radius.load<1>(&bodies[0]->m_radiusOfComPositionChange);
+		hkVector4f radius; radius.load<1>(&bodies[0]->m_radiusOfComCenteredBoundingSphere);
 		hkMxReal<1> angVelSqrd; angVelSqrd.setDot<3>(deltaAngle, deltaAngle);
 		hkVector4f angVelSqrdMx; angVelSqrdMx.setZero(); angVelSqrd.storePacked(angVelSqrdMx);
 		angVelSqrdMx.add(hkVector4f::getConstant<HK_QUADREAL_EPS_SQRD>());
@@ -481,7 +481,7 @@ extern "C" __declspec(align(16)) const int32_t hkVector4fComparison_maskToCompar
 
 struct hknpMotion
 {
-    hkVector4f m_centerOfMass;
+    hkVector4f m_centerOfMassAndMassFactor;
     hkQuaternionf m_orientation;
 };
 
@@ -516,7 +516,7 @@ void hknpInternalMotionUtil::_integrateMotionTransform(
     dq.setW(one);
 
     const hkUint32 oriOffset = offsetof(hknpMotion, m_orientation);
-    const hkUint32 comOffset = offsetof(hknpMotion, m_centerOfMass);
+    const hkUint32 comOffset = offsetof(hknpMotion, m_centerOfMassAndMassFactor);
 
     hkMxQuaternion<N> orientation;
     orientation.gatherWithOffset<oriOffset>((const void**)motionsInOut);

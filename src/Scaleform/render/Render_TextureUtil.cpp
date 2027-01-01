@@ -180,7 +180,7 @@ struct Palette
 {
     int RefCount;       // 00
     UInt16 ColorCount;  // 04
-    bool HasAlpha;      // 06
+    bool HasAlphaFlag;      // 06
     Color Colors[1];    // 08
 };
 
@@ -227,7 +227,7 @@ struct Palette
 {
     int RefCount;       // 00
     UInt16 ColorCount;  // 04
-    bool HasAlpha;      // 06
+    bool HasAlphaFlag;      // 06
     Color Colors[1];    // 08
 };
 
@@ -274,7 +274,7 @@ struct Palette
 {
     int RefCount;       // 00
     UInt16 ColorCount;  // 04
-    bool HasAlpha;      // 06
+    bool HasAlphaFlag;      // 06
     Color Colors[1];    // 08
 };
 
@@ -320,7 +320,7 @@ struct Palette
 {
     int RefCount;       // 00
     UInt16 ColorCount;  // 04
-    bool HasAlpha;      // 06
+    bool HasAlphaFlag;      // 06
     Color Colors[1];    // 08
 };
 
@@ -366,7 +366,7 @@ struct Palette
 {
     int RefCount;       // 00
     UInt16 ColorCount;  // 04
-    bool HasAlpha;      // 06
+    bool HasAlphaFlag;      // 06
     Color Colors[1];    // 08
 };
 
@@ -376,7 +376,7 @@ void ConvertScanline_P8_A8(UByte* pd, const UByte* ps, UPInt size, Palette* colo
     for (UPInt i = 0; i < size; i++, pd += 1, ps++)
     {
         Color c = colorMap->Colors[*ps];
-        if (colorMap->HasAlpha)
+        if (colorMap->HasAlphaFlag)
             *pd = c.GetAlpha();
         else
             *pd = (UByte)(((unsigned)c.GetRed() + c.GetGreen() + c.GetBlue()) / 3);
@@ -497,7 +497,7 @@ void ConvertScanline_R8G8B8_B8G8R8A8(UByte* pd, const UByte* ps, UPInt size, Pal
 namespace ns_Scaleform_Render_ConvertImageData {
 namespace Scaleform { namespace Render {
 struct Palette;
-struct ImagePlane { uint32_t Width; uint32_t Height; uint64_t Pitch; uint64_t Unk10; uint8_t* Data; };
+struct ImagePlane { uint32_t Width; uint32_t Height; uint64_t Pitch; uint64_t DataSize; uint8_t* pData; };
 struct ImageData { uint32_t Format; uint32_t Use; uint8_t Flags; uint8_t LevelCount; uint16_t RawPlaneCount; uint8_t pad0E[2]; ImagePlane* pPlanes; void* pPalette; ImagePlane Plane0; };
 }}
 typedef void (*ConvertImageDataCallback)(unsigned char*, unsigned char const*, unsigned __int64, Scaleform::Render::Palette*, void*);
@@ -520,15 +520,15 @@ void ConvertImageData(ImageData& dest, ImageData& src, ConvertImageDataCallback 
     ImagePlane splane;
     ImagePlane dplane;
     do {
-        splane.Width=0; splane.Height=0; splane.Pitch=0; splane.Unk10=0; splane.Data=0;
-        dplane.Width=0; dplane.Height=0; dplane.Pitch=0; dplane.Unk10=0; dplane.Data=0;
+        splane.Width=0; splane.Height=0; splane.Pitch=0; splane.DataSize=0; splane.pData=0;
+        dplane.Width=0; dplane.Height=0; dplane.Pitch=0; dplane.DataSize=0; dplane.pData=0;
         Scaleform_Render_ImageData_GetPlane(&src, planeIndex, &splane);
         Scaleform_Render_ImageData_GetPlane(&dest, planeIndex, &dplane);
         Palette* palette = (Palette*)dest.pPalette;
         unsigned long long bpp = Scaleform_Render_ImageData_GetFormatBitsPerPixel(format, rem);
         uint64_t scanlines = Scaleform_Render_ImageData_GetFormatScanlineCount(format, splane.Height, rem);
-        uint8_t* sourceData = splane.Data;
-        uint8_t* destData = dplane.Data;
+        uint8_t* sourceData = splane.pData;
+        uint8_t* destData = dplane.pData;
         if (scanlines != 0)
         {
             do {
@@ -547,11 +547,11 @@ void ConvertImageData(ImageData& dest, ImageData& src, ConvertImageDataCallback 
 namespace ns_Scaleform_Render_ConvertImagePlane {
 struct ImagePlane
 {
-    uint32_t pixelBits;     // 0x00
-    uint32_t height;        // 0x04
-    size_t stride;          // 0x08
+    uint32_t Width;     // 0x00
+    uint32_t Height;        // 0x04
+    size_t Pitch;          // 0x08
     char pad10[8];
-    unsigned char* data;    // 0x18
+    unsigned char* pData;    // 0x18
 };
 
 uint32_t Scaleform_Render_ImageData_GetFormatBitsPerPixel(uint32_t x, uint32_t y);
@@ -563,14 +563,14 @@ void Scaleform_Render_ConvertImagePlane(ImagePlane* dplane, ImagePlane* splane, 
                    RowFunc copyScanline, void* pcolorMap, void* scanlineArg)
 {
     uint64_t width = Scaleform_Render_ImageData_GetFormatBitsPerPixel(format, formatPlaneIndex);
-    size_t rows = Scaleform_Render_ImageData_GetFormatScanlineCount(format, splane->height, formatPlaneIndex);
-    unsigned char* src = splane->data;
-    unsigned char* dst = dplane->data;
+    size_t rows = Scaleform_Render_ImageData_GetFormatScanlineCount(format, splane->Height, formatPlaneIndex);
+    unsigned char* src = splane->pData;
+    unsigned char* dst = dplane->pData;
     for (; rows != 0; --rows)
     {
-        copyScanline(dst, src, (splane->pixelBits * width) >> 3, pcolorMap, scanlineArg);
-        src += splane->stride;
-        dst += dplane->stride;
+        copyScanline(dst, src, (splane->Width * width) >> 3, pcolorMap, scanlineArg);
+        src += splane->Pitch;
+        dst += dplane->Pitch;
     }
 }
 }   // namespace ns_Scaleform_Render_ConvertImagePlane

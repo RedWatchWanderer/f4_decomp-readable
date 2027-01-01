@@ -71,12 +71,12 @@ public:
     NiPSysUpdateCtlr();
     virtual ~NiPSysUpdateCtlr();
 
-    uint32_t count;
-    uint32_t flags;
+    uint32_t m_fLoKeyTime;
+    uint32_t m_fHiKeyTime;
 };
 #pragma pack(pop)
 
-NiPSysUpdateCtlr::NiPSysUpdateCtlr() : count(0), flags(0) {
+NiPSysUpdateCtlr::NiPSysUpdateCtlr() : m_fLoKeyTime(0), m_fHiKeyTime(0) {
 }
 
 // @f4 0x141c678c0  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:77

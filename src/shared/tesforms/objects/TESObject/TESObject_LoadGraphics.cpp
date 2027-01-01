@@ -9,7 +9,7 @@
 struct BSMaterialObject
 {
     char pad[0x34];
-    int iSinglePassFlag;
+    int DirectionalData_biSinglePass;
 };
 struct BGSMaterialObject
 {
@@ -307,7 +307,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
             bHasMaterial = pHolder != 0;
             pMaterial = pHolder ? &pHolder->material : nullptr;
             fThreshold = pBaseMaterial->fThreshold;
-            if (bHasMaterial && pMaterial && pMaterial->iSinglePassFlag != 0)
+            if (bHasMaterial && pMaterial && pMaterial->DirectionalData_biSinglePass != 0)
                 bsinglepass = true;
         }
         if (apRef)

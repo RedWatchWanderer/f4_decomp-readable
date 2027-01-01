@@ -37,7 +37,7 @@ struct NiPoint3 {
   }
 };
 struct NiQuaternion {
-  float w, x, y, z;
+  float m_fW, m_fX, m_fY, m_fZ;
   void Slerp(float, const NiQuaternion &, const NiQuaternion &);
   void ToRotation(float (*)[4]) const;
 };
@@ -45,35 +45,35 @@ class SceneNode {
 public:
   virtual ~SceneNode();
   virtual void DeleteThis();
-  long refCount;
+  long m_uiRefCount;
   void DecRefCount() {
-    long remaining = _InterlockedDecrement(&refCount);
+    long remaining = _InterlockedDecrement(&m_uiRefCount);
     if (!remaining)
       DeleteThis();
   }
   char sceneState[0x30 - 12];
-  float rotation[3][4];
-  NiPoint3 translation;
+  float m_kLocal_m_Rotate[3][4];
+  NiPoint3 m_kLocal_m_Translate;
 };
 struct CameraRoot {
-  SceneNode *node;
-  CameraRoot() : node(0) {}
+  SceneNode *m_pObject;
+  CameraRoot() : m_pObject(0) {}
   ~CameraRoot() {
-    if (node)
-      node->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy> class BSTSmartPointer {
 public:
-  T *ptr;
+  T *pPtr;
   void operator=(const BSTSmartPointer &other) {
-    T *incoming = other.ptr;
-    if (incoming != ptr) {
-      T *old = ptr;
+    T *incoming = other.pPtr;
+    if (incoming != pPtr) {
+      T *old = pPtr;
       if (incoming)
         _InterlockedIncrement(&incoming->refCount);
-      ptr = incoming;
+      pPtr = incoming;
       if (old && !_InterlockedDecrement(&old->refCount))
         delete old;
     }
@@ -90,10 +90,10 @@ public:
 typedef BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>
     StatePtr;
 struct CameraUpdate {
-  float time;
-  void *controller, *request;
-  unsigned flags;
-  CameraUpdate() : time(0), controller(0), request(0), flags(0) {}
+  float fTime;
+  void *pCamera, *request;
+  unsigned FadeNodeDepth;
+  CameraUpdate() : fTime(0), pCamera(0), request(0), FadeNodeDepth(0) {}
 };
 extern unsigned __int64 appTimer_uiLastTime;
 bool TESCamera_GetCameraRoot(void *, CameraRoot &);
@@ -125,16 +125,16 @@ void TransitionState::Update(StatePtr &aspNextState) {
       rot = EndRotation;
     else
       rot.Slerp(fProgress, StartRotation, EndRotation);
-    rot.ToRotation(spcameraRoot.node->rotation);
+    rot.ToRotation(spcameraRoot.m_pObject->m_kLocal_m_Rotate);
     NiPoint3 delta = EndTranslation - StartTranslation;
     float length = delta.Normalize();
     float scale = length * fProgress;
     delta.x *= scale;
     delta.y *= scale;
     delta.z *= scale;
-    spcameraRoot.node->translation = StartTranslation + delta;
+    spcameraRoot.m_pObject->m_kLocal_m_Translate = StartTranslation + delta;
     CameraUpdate update;
-    ProcessForwardableRequest(spcameraRoot.node, &update);
+    ProcessForwardableRequest(spcameraRoot.m_pObject, &update);
     Translation = StartTranslation + delta;
   }
   if (1.0f == fProgress)

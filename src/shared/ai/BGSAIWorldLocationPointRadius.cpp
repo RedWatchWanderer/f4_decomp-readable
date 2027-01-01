@@ -147,7 +147,7 @@ public:
     float y;
     float z;
     char pad[0x14];
-    float radius;
+    float fRadius;
 };
 
 bool LocalBGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius_IsRefAt(Actor* ref)
@@ -155,10 +155,10 @@ bool LocalBGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius_IsRefAt(A
     bool result = false;
     if (IsValid()) {
         float dz = ref->z - z;
-        if (!((dz < 0.0f ? -dz : dz) > radius)) {
+        if (!((dz < 0.0f ? -dz : dz) > fRadius)) {
             float dx = ref->x - x;
             float dy = ref->y - y;
-            result = dx * dx + dy * dy <= radius * radius;
+            result = dx * dx + dy * dy <= fRadius * fRadius;
         }
     }
     return result;
@@ -196,13 +196,13 @@ namespace ns_BGSAIWorldLocationPointRadius_GetLocationCoord {
 struct BGSAIWorldLocationPointRadius
 {
     uint8_t unk00[0x8];
-    uint8_t value; // 0x08
+    unsigned char Point[0xc]; // 0x08
 };
 
 // Returns the address of the member at offset 0x8.
 uint8_t* BGSAIWorldLocationPointRadius_GetLocationCoord(BGSAIWorldLocationPointRadius* object)
 {
-    return &object->value;
+    return object->Point;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetLocationCoord
 
@@ -277,8 +277,8 @@ struct WorldLocationPosition {
   float z;
 };
 struct WorldLocationOutput {
-  WorldLocationPosition position;
-  void *space;
+  WorldLocationPosition Point;
+  void *pSpace;
 };
 struct PointRadiusLocation {
   void **vtable;
@@ -296,8 +296,8 @@ bool CopyPointRadiusLocation(const PointRadiusLocation *location,
     space = location->world;
   WorldLocationPosition position(location->position.x, location->position.y,
                                   location->position.z);
-  output->space = space;
-  output->position = position;
+  output->pSpace = space;
+  output->Point = position;
   return space != 0;
 }
 
@@ -324,7 +324,7 @@ namespace ns_BGSAIWorldLocationPointRadius_SetRadius {
 // BGSAIWorldLocationPointRadius_SetRadius: float setter at offset 0x28.
 // src: reasoned â€” movss setter shape.
 struct BGSAIWorldLocationPointRadius {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
+    void* f00; void* f08; void* f10; void* pParentCell; void* pWorldSpace;
     float fRadius;
 };
 void BGSAIWorldLocationPointRadius_SetRadius(BGSAIWorldLocationPointRadius* self, float afRadius) { self->fRadius = afRadius; }
@@ -810,7 +810,7 @@ namespace ns_BGSAIWorldLocationPointRadius_GetRadius {
 // BGSAIWorldLocationPointRadius_GetRadius: float getter at offset 0x28.
 // src: reasoned â€” movss getter shape.
 struct BGSAIWorldLocationPointRadius {
-    void* f00; void* f08; void* f10; void* f18; void* f20;
+    void* f00; void* f08; void* f10; void* pParentCell; void* pWorldSpace;
     float fRadius;
 };
 float BGSAIWorldLocationPointRadius_GetRadius(const BGSAIWorldLocationPointRadius* self) { return self->fRadius; }

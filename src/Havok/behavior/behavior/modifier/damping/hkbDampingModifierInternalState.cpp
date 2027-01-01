@@ -55,13 +55,13 @@ void* hkbDampingModifier_createInternalState()
 struct Source
 {
     uint8_t unknown000[0x6c];
-    uint32_t unknown06c;
+    uint32_t m_dampedValue;
     uint8_t unknown070[0x10];
-    __m128 unknown080;
-    __m128 unknown090;
-    __m128 unknown0a0;
-    uint32_t unknown0b0;
-    uint32_t unknown0b4;
+    __m128 m_dampedVector;
+    __m128 m_vecErrorSum;
+    __m128 m_vecPreviousError;
+    uint32_t m_errorSum;
+    uint32_t m_previousError;
 };
 
 struct Destination
@@ -77,12 +77,12 @@ struct Destination
 
 void hkbDampingModifier_getInternalState(const Source* source, Destination* destination)
 {
-    destination->unknown010 = source->unknown080;
-    destination->unknown020 = source->unknown090;
-    destination->unknown030 = source->unknown0a0;
-    destination->unknown040 = source->unknown06c;
-    destination->unknown044 = source->unknown0b0;
-    destination->unknown048 = source->unknown0b4;
+    destination->unknown010 = source->m_dampedVector;
+    destination->unknown020 = source->m_vecErrorSum;
+    destination->unknown030 = source->m_vecPreviousError;
+    destination->unknown040 = source->m_dampedValue;
+    destination->unknown044 = source->m_errorSum;
+    destination->unknown048 = source->m_previousError;
 }
 
 // @f4 0x141fcb140  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.cpp:33
@@ -100,26 +100,26 @@ struct SourceData
 struct DestData
 {
     uint8_t unk00[0x6c];
-    uint32_t value6c;
+    uint32_t m_dampedValue;
     uint8_t unk70[0x10];
-    uint8_t block80[0x10];
-    uint8_t block90[0x10];
-    uint8_t blockA0[0x10];
-    uint32_t valueB0;
-    uint32_t valueB4;
+    uint8_t m_dampedVector[0x10];
+    uint8_t m_vecErrorSum[0x10];
+    uint8_t m_vecPreviousError[0x10];
+    uint32_t m_errorSum;
+    uint32_t m_previousError;
 };
 
 void hkbDampingModifier_setInternalState(DestData* dest, const SourceData* src)
 {
     __m128 a = *(__m128*)src->block10;
-    *(__m128*)dest->block80 = a;
+    *(__m128*)dest->m_dampedVector = a;
     __m128 b = *(__m128*)src->block20;
-    *(__m128*)dest->block90 = b;
+    *(__m128*)dest->m_vecErrorSum = b;
     __m128 c = *(__m128*)src->block30;
-    *(__m128*)dest->blockA0 = c;
-    dest->value6c = src->value40;
-    dest->valueB0 = src->value44;
-    dest->valueB4 = src->value48;
+    *(__m128*)dest->m_vecPreviousError = c;
+    dest->m_dampedValue = src->value40;
+    dest->m_errorSum = src->value44;
+    dest->m_previousError = src->value48;
 }
 
 // @f4 0x141fcb180  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.h:26

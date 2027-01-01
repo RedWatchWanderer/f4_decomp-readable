@@ -12,14 +12,14 @@ namespace ns_hkVdbCommandWriter_flush {
 struct hkVdbCommandWriter
 {
     char pad00[0x28];
-    int unk28;
+    int m_writePos;
 };
 
 void hkVdbCommandWriter_writeCommand(hkVdbCommandWriter* self, uint8_t flag);
 
 void hkVdbCommandWriter_flush(hkVdbCommandWriter* self)
 {
-    if (self->unk28 != 0)
+    if (self->m_writePos != 0)
         hkVdbCommandWriter_writeCommand(self, 1);
 }
 }   // namespace ns_hkVdbCommandWriter_flush
@@ -45,9 +45,9 @@ void hkVdbCommandWriter_flush(Object*);
 struct hkVdbCommandWriter {
     const void* const* vtable;
     uint64_t unk08;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
+    void* m_buffer_m_data;
+    uint32_t m_buffer_m_size;
+    int32_t m_buffer_m_capacityAndFlags;
 };
 
 void hkVdbCommandWriter_dtor(hkVdbCommandWriter* writer)
@@ -55,29 +55,29 @@ void hkVdbCommandWriter_dtor(hkVdbCommandWriter* writer)
     writer->vtable = hkVdbCommandWriter_vftable;
     hkVdbCommandWriter_flush(reinterpret_cast<Object*>(writer));
 
-    int32_t count = writer->count;
-    writer->unk18 = 0;
+    int32_t count = writer->m_buffer_m_capacityAndFlags;
+    writer->m_buffer_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff);
         hkMemoryAllocator* allocator = &hkContainerDebugAllocator_s_alloc;
-        allocator->bufFree(writer->data, bytes);
+        allocator->bufFree(writer->m_buffer_m_data, bytes);
     }
-    writer->data = 0;
-    writer->count = static_cast<int32_t>(0x80000000u);
+    writer->m_buffer_m_data = 0;
+    writer->m_buffer_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     writer->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hkVdbCommandWriter_dtor
 
 // @f4 0x141a9e090  Havok/common/base/system/io/writer/vdbcommand/hkVdbCommandWriter.cpp:37
 namespace ns_hkVdbCommandWriter_isOk {
-struct Object;
+struct hkVdbCommandWriter;
 struct hkStreamWriter;
 
-struct Object
+struct hkVdbCommandWriter
 {
     uint8_t pad0[0x20];
-    hkStreamWriter* m20; // +0x20
+    hkStreamWriter* m_writer; // +0x20
 };
 
 struct hkStreamWriter
@@ -90,9 +90,9 @@ struct hkStreamWriter
 };
 
 
-void* hkVdbCommandWriter_isOk(Object* apArg1, void* apArg2)
+void* hkVdbCommandWriter_isOk(hkVdbCommandWriter* apArg1, void* apArg2)
 {
-    apArg1->m20->isOk(apArg2);
+    apArg1->m_writer->isOk(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkVdbCommandWriter_isOk
@@ -107,9 +107,9 @@ class hkVdbCommandWriter : public hkStreamWriter
 public:
     virtual int write(const void* buf, int nbytes);
     char* m_buffer;        // +0x10
-    int m_bufferSize;      // +0x18
-    int m_bufferCapacity;  // +0x1c
-    hkStreamWriter* m_owner;         // +0x20
+    int m_buffer_m_size;      // +0x18
+    int m_buffer_m_capacityAndFlags;  // +0x1c
+    hkStreamWriter* m_writer;         // +0x20
     int m_writePos;        // +0x28
 protected:
     void writeCommand(hkBool endOfCommand);
@@ -120,7 +120,7 @@ int hkVdbCommandWriter::write(const void* buf, int nbytes)
     int written = 0;
     while (written != nbytes)
     {
-        int n = min2(m_bufferSize - m_writePos, nbytes - written);
+        int n = min2(m_buffer_m_size - m_writePos, nbytes - written);
         if (n)
         {
             for (int i = 0; i < n; i++)

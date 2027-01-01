@@ -118,7 +118,7 @@ public:
 
     __forceinline PolygonId addPolygon(PlaneId supportPlaneId, hkUint32 materialId, int numBoundaryPlanes)
     {
-        const PolygonId id = m_polygons->alloc(supportPlaneId, materialId, numBoundaryPlanes);
+        const PolygonId id = m_polys->alloc(supportPlaneId, materialId, numBoundaryPlanes);
         Polygon& polygon = accessPolygon(id);
         for (int edge = 0; edge < numBoundaryPlanes; ++edge)
         {
@@ -129,14 +129,14 @@ public:
 
     __forceinline Polygon& accessPolygon(PolygonId id)
     {
-        return m_polygons->accessPolygon(id);
+        return m_polys->accessPolygon(id);
     }
 
     void computePolygonApproxVertices(const PolygonId& id);
 
 private:
     hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;
-    hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polygons;
+    hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polys;
 };
 
 template <typename Cell, typename CellId, typename Geometry>

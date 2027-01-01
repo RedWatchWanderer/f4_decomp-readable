@@ -71,34 +71,34 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pointer(nullptr) {}
+    BSTSmartPointer() : pPtr(nullptr) {}
     BSTSmartPointer& operator=(const BSTSmartPointer& other) {
-        T* next = other.pointer;
-        if (next != pointer) {
+        T* next = other.pPtr;
+        if (next != pPtr) {
             if (next)
                 _InterlockedIncrement(&next->refCount);
             Release();
-            pointer = next;
+            pPtr = next;
         }
         return *this;
     }
     ~BSTSmartPointer() { Release(); }
-    operator bool() const { return pointer != nullptr; }
-    T* operator->() const { return pointer; }
+    operator bool() const { return pPtr != nullptr; }
+    T* operator->() const { return pPtr; }
 
 private:
     void Release() {
-        if (pointer && _InterlockedDecrement(&pointer->refCount) == 0)
-            delete pointer;
+        if (pPtr && _InterlockedDecrement(&pPtr->refCount) == 0)
+            delete pPtr;
     }
 
-    T* pointer;
+    T* pPtr;
 };
 
 struct StageEntry {
-    unsigned int stage;
-    BSTSmartPointer<GameScript::WaitingOnQuestStageItemScripts> scripts;
-    StageEntry* next;
+    unsigned int Key;
+    BSTSmartPointer<GameScript::WaitingOnQuestStageItemScripts> Value;
+    StageEntry* pNext;
 };
 
 struct StageTableKernel {
@@ -108,13 +108,13 @@ struct StageTableKernel {
         const StageEntry* result = nullptr;
         if (table) {
             const StageEntry* entry = table + ((capacity - 1) & hash);
-            if (entry && entry->next) {
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->stage == stage) {
+                    if (entry->Key == stage) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != end);
             }
         }
@@ -126,7 +126,7 @@ struct StageTableKernel {
         const StageEntry* entry = FindEntry(table, hash, stage);
         const bool found = entry != nullptr;
         if (found)
-            scripts = entry->scripts;
+            scripts = entry->Value;
         return found;
     }
 
@@ -249,34 +249,34 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pointer(nullptr) {}
+    BSTSmartPointer() : pPtr(nullptr) {}
     BSTSmartPointer& operator=(const BSTSmartPointer& other) {
-        T* next = other.pointer;
-        if (next != pointer) {
+        T* next = other.pPtr;
+        if (next != pPtr) {
             if (next)
                 _InterlockedIncrement(&next->refCount);
             Release();
-            pointer = next;
+            pPtr = next;
         }
         return *this;
     }
     ~BSTSmartPointer() { Release(); }
-    operator bool() const { return pointer != nullptr; }
-    T* operator->() const { return pointer; }
+    operator bool() const { return pPtr != nullptr; }
+    T* operator->() const { return pPtr; }
 
 private:
     void Release() {
-        if (pointer && _InterlockedDecrement(&pointer->refCount) == 0)
-            delete pointer;
+        if (pPtr && _InterlockedDecrement(&pPtr->refCount) == 0)
+            delete pPtr;
     }
 
-    T* pointer;
+    T* pPtr;
 };
 
 struct StageEntry {
-    unsigned int stage;
-    BSTSmartPointer<GameScript::WaitingOnQuestStageItemScripts> scripts;
-    StageEntry* next;
+    unsigned int Key;
+    BSTSmartPointer<GameScript::WaitingOnQuestStageItemScripts> Value;
+    StageEntry* pNext;
 };
 
 struct StageTableKernel {
@@ -286,13 +286,13 @@ struct StageTableKernel {
         const StageEntry* result = nullptr;
         if (table) {
             const StageEntry* entry = table + ((capacity - 1) & hash);
-            if (entry && entry->next) {
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->stage == stage) {
+                    if (entry->Key == stage) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != end);
             }
         }
@@ -304,7 +304,7 @@ struct StageTableKernel {
         const StageEntry* entry = FindEntry(table, hash, stage);
         const bool found = entry != nullptr;
         if (found)
-            scripts = entry->scripts;
+            scripts = entry->Value;
         return found;
     }
 

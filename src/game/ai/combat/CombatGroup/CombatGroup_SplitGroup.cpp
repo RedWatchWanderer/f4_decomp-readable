@@ -38,10 +38,10 @@ public:
     void CopyTo(BSPathingLOSGridMap& arDest) const;
     virtual ~BSPathingLOSGridMap();
     void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void IncRef() { _InterlockedIncrement(&uiRefCount); }
-    void DecRef() { if (_InterlockedDecrement(&uiRefCount) == 0) delete this; }
+    void IncRef() { _InterlockedIncrement(&iRefCount); }
+    void DecRef() { if (_InterlockedDecrement(&iRefCount) == 0) delete this; }
     unsigned char pad_0008[0x78];
-    long uiRefCount;
+    long iRefCount;
     unsigned char pad_0084[4];
 };
 
@@ -49,20 +49,20 @@ struct BSPathingLOSGridMapSmartPtr
 {
     BSPathingLOSGridMapSmartPtr& operator=(BSPathingLOSGridMap* apNew)
     {
-        BSPathingLOSGridMap* pOld = pObject;
+        BSPathingLOSGridMap* pOld = pPtr;
         if (apNew != pOld) {
             if (apNew)
                 apNew->IncRef();
-            pObject = apNew;
+            pPtr = apNew;
             if (pOld)
                 pOld->DecRef();
         }
         return *this;
     }
-    BSPathingLOSGridMap* operator->() const { return pObject; }
-    BSPathingLOSGridMap& operator*() const { return *pObject; }
-    operator bool() const { return pObject != 0; }
-    BSPathingLOSGridMap* pObject;
+    BSPathingLOSGridMap* operator->() const { return pPtr; }
+    BSPathingLOSGridMap& operator*() const { return *pPtr; }
+    operator bool() const { return pPtr != 0; }
+    BSPathingLOSGridMap* pPtr;
 };
 
 struct CopyHandle {
@@ -95,7 +95,7 @@ class BSTObjectArena
 public:
     struct Chunk
     {
-        T items[N];
+        T cBuffer[N];
         Chunk* pNext;
     };
     struct Iterator
@@ -107,7 +107,7 @@ public:
         {
             Chunk* pOld = pChunk;
             ++pCur;
-            if (pCur >= pOld->items + N) {
+            if (pCur >= pOld->cBuffer + N) {
                 pChunk = pOld->pNext;
                 if (pChunk)
                     pCur = reinterpret_cast<T*>(pChunk);
@@ -116,9 +116,9 @@ public:
     };
     T* Normalize(T* apPos) const
     {
-        Chunk* pLast = pLastChunk;
+        Chunk* pLast = pCurr;
         if (pLast) {
-            if (apPos >= pLast->items + N) {
+            if (apPos >= pLast->cBuffer + N) {
                 if (pLast->pNext)
                     apPos = reinterpret_cast<T*>(pLast->pNext);
             }
@@ -127,17 +127,17 @@ public:
     }
     Iterator GetBegin() const
     {
-        return pBegin == pEnd ? Iterator(Normalize(pEnd), 0) : Iterator(pFirstChunk ? pBegin : 0, pFirstChunk);
+        return pCurrHeadPos == pCurrAddPos ? Iterator(Normalize(pCurrAddPos), 0) : Iterator(pHead ? pCurrHeadPos : 0, pHead);
     }
-    T* GetEnd() const { return Normalize(pEnd); }
+    T* GetEnd() const { return Normalize(pCurrAddPos); }
 
     unsigned char pad_0000[8];
-    Chunk* pFirstChunk;
+    Chunk* pHead;
     unsigned char pad_0010[8];
-    Chunk* pLastChunk;
+    Chunk* pCurr;
     unsigned char pad_0020[8];
-    T* pEnd;
-    T* pBegin;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
 };
 
 typedef BSTTuple<Actor*, CombatMember*> ActorMember;
@@ -236,7 +236,7 @@ struct WriteLockGuard
 };
 
 struct ClusterLambda { CombatGroup** ppGroup; };
-struct ClusterLambdaRef { ClusterLambda* pLambda; };
+struct ClusterLambdaRef { ClusterLambda* arFunctor; };
 
 // src: PC_PDB_2019 0x1410272f0
 CombatGroup* CombatGroup::SplitGroup(const MemberArena& arCombatMemberArena)

@@ -9,15 +9,15 @@
 // @f4 0x140296780  shared/regions/TESRegionPoint.cpp:21
 struct Record
 {
-    unsigned int first;
-    unsigned int second;
+    unsigned int Point_x;
+    unsigned int Point_y;
 };
 
 // src: reasoned - clears both record fields and returns the record.
 Record* ClearRecordFields(Record* record)
 {
-    record->first = 0;
-    record->second = 0;
+    record->Point_x = 0;
+    record->Point_y = 0;
     return record;
 }
 
@@ -125,12 +125,12 @@ uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aNP3) {
 // @f4 0x140296870  shared/regions/TESRegionPoint.cpp:116
 namespace ns_TESRegionPoint_operator_eq {
 
-struct V2 {
+struct TESRegionPoint {
     float x;
     float y;
 };
 
-bool TESRegionPoint_operator_eq(V2* a, V2* aRP)
+bool TESRegionPoint_operator_eq(TESRegionPoint* a, TESRegionPoint* aRP)
 {
     float bx = aRP->x;
     float ax = a->x;

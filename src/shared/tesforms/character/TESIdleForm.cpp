@@ -29,27 +29,27 @@ struct TESCondition
 
 struct BSFixedString
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct Member58
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct TESIdleForm
 {
 	void** pVtable;
 	char pad08[0x12];
-	volatile unsigned char u1a;
+	volatile unsigned char cFormType;
 	char pad1b[0x5];
 	TESCondition Conditions;
-	volatile unsigned __int64 u30;
+	volatile unsigned __int64 pChildIdles;
 	char pad38[0x10];
 	BSFixedString BehaviorGraphName;
 	BSFixedString AnimEventName;
 	Member58 AnimFileName;
-	volatile unsigned __int64 u60;
+	volatile unsigned __int64 cFormEditorID_pString;
 	volatile unsigned int u68;
 };
 void TESForm_ctor(TESIdleForm* apThis);
@@ -66,10 +66,10 @@ TESIdleForm* TESIdleForm_ctor(TESIdleForm* apThis)
 	BSFixedString_ctor(&apThis->BehaviorGraphName);
 	BSFixedString_ctor(&apThis->AnimEventName);
 	BSFixedString_ctor(&apThis->AnimFileName);
-	apThis->u60 = 0;
+	apThis->cFormEditorID_pString = 0;
 	apThis->u68 = 0;
-	apThis->u1a = 0x51;
-	apThis->u30 = 0;
+	apThis->cFormType = 0x51;
+	apThis->pChildIdles = 0;
 	TESIdleForm_InitializeData(apThis);
 	return apThis;
 }
@@ -208,7 +208,7 @@ struct TESIdleForm
     uint8_t pad49[0x7];
     unsigned char m50; // +0x50
     uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
+    void* AnimFileName; // +0x58
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -239,7 +239,7 @@ void TESIdleForm_InitializeData(TESIdleForm* apArg1)
     }
     BSFixedString_operator_assign(&apArg1->m50, BSFixedString_QEmptyString_empty);
     void* result7 = BSFixedString_ctor_char(&tmp, 0);
-    BSFixedString_operator_assign_2(&apArg1->m58, result7);
+    BSFixedString_operator_assign_2(&apArg1->AnimFileName, result7);
     BSFixedString_dtor(&tmp);
 }
 }   // namespace ns_TESIdleForm_InitializeData
@@ -251,17 +251,17 @@ namespace ns_TESIdleForm_ClearData {
 
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
 
-class LocalTESIdleForm;
+class TESIdleForm;
 
 struct IdleList;
-int NiFormArray_GetIndexForForm(IdleList* list, LocalTESIdleForm* idle);
+int NiFormArray_GetIndexForForm(IdleList* list, TESIdleForm* idle);
 
 struct IdleParent
 {
     void TESIdleForm_RemoveChildAtIndex(int index);
 
     char unk00[0x30];
-    IdleList* list;   // 30
+    IdleList* pChildIdles;   // 30
 };
 
 struct IdleMember
@@ -269,7 +269,7 @@ struct IdleMember
     void TESCondition_ClearAllConditionItems();
 };
 
-class LocalTESIdleForm
+class TESIdleForm
 {
 public:
     virtual void Unk00();
@@ -282,22 +282,22 @@ public:
     virtual void Unk07();
     virtual void Unk08();
 
-    bool IsFlagSet3() const { return (formFlags >> 3) & 1; }
+    bool IsFlagSet3() const { return (iFormFlags >> 3) & 1; }
 
     char unk08[0x10 - 0x08];
-    uint32_t formFlags;                // 10
+    uint32_t iFormFlags;                // 10
     char unk14[0x20 - 0x14];
     IdleMember member;        // 20
     char unk21[0x38 - 0x21];
-    IdleParent* parent;       // 38
+    IdleParent* pParentIdle;       // 38
 };
 
-void LocalTESIdleForm::Unk08()
+void TESIdleForm::Unk08()
 {
     if (TESDataHandler_bSaveLoad && IsFlagSet3()) {
-        IdleParent* p = parent;
-        if (p && p->list)
-            p->TESIdleForm_RemoveChildAtIndex(NiFormArray_GetIndexForForm(p->list, this));
+        IdleParent* p = pParentIdle;
+        if (p && p->pChildIdles)
+            p->TESIdleForm_RemoveChildAtIndex(NiFormArray_GetIndexForForm(p->pChildIdles, this));
     }
     member.TESCondition_ClearAllConditionItems();
 }
@@ -310,44 +310,44 @@ namespace ns_TESIdleForm_CreateDuplicateForm {
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, void* key, uint32_t seed);
 
-struct RemapEntry
+struct BSTScatterTableEntry_TESForm_ptr_TESForm_ptr
 {
-    void*       key;
-    void*       value;
-    RemapEntry* next;
+    void*       Key;
+    void*       Value;
+    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* pNext;
 };
 
-struct RemapMap
+struct BSTHashMap_TESForm_ptr_TESForm_ptr_BSTDefaultScatterTable
 {
     uint64_t    unk00;
     uint32_t    unk08;
-    uint32_t    capacity;        // +0x0c
-    uint32_t    freeCount;
-    uint32_t    freeCursor;
-    RemapEntry* chainEnd;        // +0x18
+    uint32_t    uiSize;        // +0x0c
+    uint32_t    uiFree;
+    uint32_t    uiLastFree;
+    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* pTerminator;        // +0x18
     uint64_t    unk20;
-    RemapEntry* entries;         // +0x28
+    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* pTable;         // +0x28
 
     bool Lookup(void* key, void*& value)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        RemapEntry* result = 0;
-        if (entries) {
-            RemapEntry* e = &entries[size_t(hash) & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* e = &pTable[size_t(hash) & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) {
+                    if (e->Key == key) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != chainEnd);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         bool ok = result != 0;
         if (ok)
-            value = result->value;
+            value = result->Value;
         return ok;
     }
 
@@ -359,7 +359,7 @@ public:
     virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
     virtual void InitComponent(); virtual void V05(); virtual void V06(); virtual void InitializeData();
     virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
-    virtual IdleChild* Duplicate(bool deep, RemapMap* map);   // +0x60
+    virtual IdleChild* Duplicate(bool deep, BSTHashMap_TESForm_ptr_TESForm_ptr_BSTDefaultScatterTable* map);   // +0x60
 };
 
 struct NiFormArray
@@ -395,12 +395,12 @@ public:
 class TESIdleForm : public TESForm
 {
 public:
-    TESIdleForm* CreateDuplicateForm(bool deep, RemapMap* map);
+    TESIdleForm* CreateDuplicateForm(bool deep, BSTHashMap_TESForm_ptr_TESForm_ptr_BSTDefaultScatterTable* map);
 
     uint64_t        unk08[5];
-    NiFormArray* children;    // +0x30
-    void*           parent;      // +0x38
-    void*           previous;    // +0x40
+    NiFormArray* pChildIdles;    // +0x30
+    void*           pParentIdle;      // +0x38
+    void*           pPrevIdle;    // +0x40
 };
 
 TESForm*        TESForm_CreateDuplicateForm(TESIdleForm* form);
@@ -408,26 +408,26 @@ void            NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(NiFormA
 NiFormArray* TESIdleForm_CreateChildArray(TESIdleForm* form);
 void            NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(NiFormArray* list, uint32_t count);
 
-TESIdleForm* TESIdleForm::CreateDuplicateForm(bool abCreateEditorID, RemapMap* apCopyMap)
+TESIdleForm* TESIdleForm::CreateDuplicateForm(bool abCreateEditorID, BSTHashMap_TESForm_ptr_TESForm_ptr_BSTDefaultScatterTable* apCopyMap)
 {
     TESIdleForm* pdupidle = dynamic_cast<TESIdleForm*>(TESForm_CreateDuplicateForm(this));
 
     void* pform;
-    if (!apCopyMap->Lookup(parent, pform) || !pform)
-        pform = parent;
-    pdupidle->parent = pform;
+    if (!apCopyMap->Lookup(pParentIdle, pform) || !pform)
+        pform = pParentIdle;
+    pdupidle->pParentIdle = pform;
 
-    if (!apCopyMap->Lookup(previous, pform) || !pform)
-        pform = previous;
-    pdupidle->previous = pform;
+    if (!apCopyMap->Lookup(pPrevIdle, pform) || !pform)
+        pform = pPrevIdle;
+    pdupidle->pPrevIdle = pform;
 
-    if (children) {
-        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(children);
-        uint32_t icount = children->m_uiSize;
+    if (pChildIdles) {
+        NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(pChildIdles);
+        uint32_t icount = pChildIdles->m_uiSize;
         NiFormArray* pduparray = TESIdleForm_CreateChildArray(pdupidle);
         NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(pduparray, icount);
         for (uint32_t i = 0; i < icount; ++i)
-            pduparray->SetAt(i, children->m_pBase[i]->Duplicate(abCreateEditorID, apCopyMap));
+            pduparray->SetAt(i, pChildIdles->m_pBase[i]->Duplicate(abCreateEditorID, apCopyMap));
     }
     return pdupidle;
 }
@@ -465,9 +465,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -585,7 +585,7 @@ public:
     BSFixedString& BSFixedString_operator_assign_2(BSFixedString& other);           // move assignment
     void BSFixedString_dtor();                                         // destructor
 
-    const char* m_data;
+    const char* pData;
 };
 
 class TESTexture
@@ -621,7 +621,7 @@ class TESCondition
 public:
     void Load(TESFile* file);
 
-    TESConditionItem* m_head;       // 00
+    TESConditionItem* pHead;       // 00
 };
 
 class TESIdleForm;
@@ -644,14 +644,14 @@ class TESIdleForm : public TESForm
 public:
     virtual bool Load(TESFile* file);
 
-    TESCondition m_conditions;          // 20 CTDA
+    TESCondition Conditions;          // 20 CTDA
     uint8_t m_data[6];                  // 28 DATA
     uint8_t pad2e[0x38 - 0x2e];
-    TESIdleForm* m_parent;              // 38 ANAM
-    TESIdleForm* m_previous;            // 40 ANAM
-    BSFixedString m_behaviorGraph;      // 48 DNAM
-    BSFixedString m_animEventName;      // 50 ENAM
-    BSFixedString m_animFileName;       // 58 GNAM
+    TESIdleForm* pParentIdle;              // 38 ANAM
+    TESIdleForm* pPrevIdle;            // 40 ANAM
+    BSFixedString BehaviorGraphName;      // 48 DNAM
+    BSFixedString AnimEventName;      // 50 ENAM
+    BSFixedString AnimFileName;       // 58 GNAM
 };
 
 // src: symbol map (TESIdleForm::Load)
@@ -669,9 +669,9 @@ bool TESIdleForm::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -684,14 +684,14 @@ bool TESIdleForm::Load(TESFile* apFile)
             LoadData(apFile, m_data, sizeof(m_data));
             break;
         case CHUNK_CTDA:
-            m_conditions.Load(apFile);
+            Conditions.Load(apFile);
             break;
         case CHUNK_ANAM: {
             IdleIDs ids;
             memset(&ids, 0, sizeof(ids));
             apFile->GetChunkData(&ids, sizeof(ids));
-            m_parent = (TESIdleForm*)(uintptr_t)ids.id.parent;
-            m_previous = (TESIdleForm*)(uintptr_t)ids.id.previous;
+            pParentIdle = (TESIdleForm*)(uintptr_t)ids.id.parent;
+            pPrevIdle = (TESIdleForm*)(uintptr_t)ids.id.previous;
             BSTSingletonSDMBase_pinstanceS_TESIdleManager->AddLoadedIdle(this);
             break;
         }
@@ -701,7 +701,7 @@ bool TESIdleForm::Load(TESFile* apFile)
             apFile->GetChunkData(buffer, sizeof(buffer));
             if (buffer[0]) {
                 BSFixedString name;
-                m_behaviorGraph.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
+                BehaviorGraphName.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
                 name.BSFixedString_dtor();
             }
             break;
@@ -712,7 +712,7 @@ bool TESIdleForm::Load(TESFile* apFile)
             apFile->GetChunkData(buffer, sizeof(buffer));
             if (buffer[0]) {
                 BSFixedString name;
-                m_animEventName.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
+                AnimEventName.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
                 name.BSFixedString_dtor();
             }
             break;
@@ -723,7 +723,7 @@ bool TESIdleForm::Load(TESFile* apFile)
             apFile->GetChunkData(buffer, sizeof(buffer));
             if (buffer[0]) {
                 BSFixedString name;
-                m_animFileName.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
+                AnimFileName.BSFixedString_operator_assign_2(*name.BSFixedString_ctor_char(buffer));
                 name.BSFixedString_dtor();
             }
             break;
@@ -785,7 +785,7 @@ public:
     virtual const char* Describe(char* buffer, uint32_t size);  // 26
 
     char unk08[0x08];        // 08
-    uint32_t flags;          // 10 (bit 3: deleted)
+    uint32_t iFormFlags;          // 10 (bit 3: deleted)
     char unk14[0x0C];        // 14
 };
 
@@ -800,8 +800,8 @@ void TESForm_SetInitialized(TESForm* form, bool unk);           // finishes init
 class TESIdleForm : public TESForm {
 public:
     char conditions[0x18];     // 20
-    TESIdleForm* parent;       // 38 (a form id until initialised)
-    TESIdleForm* previous;     // 40 (a form id until initialised)
+    TESIdleForm* pParentIdle;       // 38 (a form id until initialised)
+    TESIdleForm* pPrevIdle;     // 40 (a form id until initialised)
     char unk48[0x08];          // 48
 
     void InitItemImpl();
@@ -817,11 +817,11 @@ inline bool TESIdleBit(uint32_t flags, int bit)
 // id does not name an idle), refreshes the part at +0x48 and finishes initialising.
 void TESIdleForm::InitItemImpl()
 {
-    if (TESIdleBit(flags, 3)) {
+    if (TESIdleBit(iFormFlags, 3)) {
         return;
     }
     TESCondition_InitItem(conditions, this);
-    uint32_t itempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(parent));
+    uint32_t itempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pParentIdle));
     if (itempint) {
         TESForm_AddCompileIndex(&itempint, TESForm_GetFile(this, -1));
         TESIdleForm* idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(itempint));
@@ -829,9 +829,9 @@ void TESIdleForm::InitItemImpl()
             char tempstring[0x200];
             Describe(tempstring, sizeof(tempstring));
         }
-        parent = idle;
+        pParentIdle = idle;
     }
-    itempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(previous));
+    itempint = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pPrevIdle));
     if (itempint) {
         TESForm_AddCompileIndex(&itempint, TESForm_GetFile(this, -1));
         TESIdleForm* idle = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(itempint));
@@ -839,7 +839,7 @@ void TESIdleForm::InitItemImpl()
             char tempstring[0x200];
             Describe(tempstring, sizeof(tempstring));
         }
-        previous = idle;
+        pPrevIdle = idle;
         BSFixedString_QLength(unk48);
     }
     TESForm_SetInitialized(this, true);
@@ -1008,9 +1008,9 @@ public:
     int GetIndexForForm(TESForm* apForm);   // NiFormArray_GetIndexForForm
 
     void** vptr_;
-    void* data_;
+    void* m_pBase;
     unsigned char pad_[4];
-    int count_;           // +0x14
+    int m_uiSize;           // +0x14
 };
 
 extern "C" void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(void* array);
@@ -1041,23 +1041,23 @@ bool TESIdleForm::CheckParents(NiFormArray* apParentArray)
 
     if (pPrevIdle) {
         if (index != 0) {
-            TESForm** forms = (TESForm**)apParentArray->data_;
+            TESForm** forms = (TESForm**)apParentArray->m_pBase;
             if (forms[index - 1] == pPrevIdle)
                 goto afterPrev;
         }
         DebugName(this, tempstring, 0x200);
-        TESForm** forms = (TESForm**)apParentArray->data_;
+        TESForm** forms = (TESForm**)apParentArray->m_pBase;
         pPrevIdle = (TESIdleForm*)forms[index - 1];
         bretval = false;
     }
 afterPrev:
     if (pChildIdles) {
         NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(pChildIdles);
-        unsigned int uiCount = pChildIdles->count_; size_t n = 0; if (uiCount) n = uiCount;
+        unsigned int uiCount = pChildIdles->m_uiSize; size_t n = 0; if (uiCount) n = uiCount;
         if (uiCount) {
             int off = 0;
             do {
-                TESForm* form = *(TESForm**)((unsigned char*)pChildIdles->data_ + off);
+                TESForm* form = *(TESForm**)((unsigned char*)pChildIdles->m_pBase + off);
                 TESIdleForm* pidle = dynamic_cast<TESIdleForm*>(form);
                 if (pidle) {
                     if (!pidle->CheckParents(pChildIdles)) bretval = false;
@@ -1089,14 +1089,14 @@ struct TESIdleForm;
 struct EvaluationContext;
 struct ConditionList
 {
-    void* first;
+    void* Conditions;
     uint16_t conditionFlags;
-    uint8_t selectionFlags;
+    uint8_t data_cFlags;
 
     bool TESCondition_IsTrue_ConditionCheckParams(const EvaluationContext& context) const;
 
-    bool UsesSelection() const { return (selectionFlags & 8) ? true : false; }
-    bool IsContainerOnly() const { return (selectionFlags & 2) ? true : false; }
+    bool UsesSelection() const { return (data_cFlags & 8) ? true : false; }
+    bool IsContainerOnly() const { return (data_cFlags & 2) ? true : false; }
 };
 
 struct BSFixedString
@@ -1125,7 +1125,7 @@ struct SelectionIterator
     bool operator!=(const SelectionIterator& other) const { return entry != other.entry; }
 };
 
-struct SelectedNodes
+struct BSTSmallArray_IDLE_REPLAY_DELAY_1
 {
     uint32_t capacityAndFlags;
     union
@@ -1133,7 +1133,7 @@ struct SelectedNodes
         SelectedNode* allocated;
         SelectedNode inlineEntry;
     };
-    uint32_t count;
+    uint32_t iSize;
 
     const SelectedNode* Data() const
     {
@@ -1143,7 +1143,7 @@ struct SelectedNodes
     SelectionIterator Begin() const
     {
         const SelectedNode* address;
-        if (count == 0)
+        if (iSize == 0)
             address = 0;
         else
             address = Data();
@@ -1153,10 +1153,10 @@ struct SelectedNodes
     SelectionIterator End() const
     {
         const SelectedNode* address;
-        if (count == 0)
+        if (iSize == 0)
             address = 0;
         else
-            address = Data() + count;
+            address = Data() + iSize;
         return SelectionIterator(address);
     }
 
@@ -1176,11 +1176,11 @@ struct TESIdleForm
 
     bool IsDisabled() const { return (iFormFlags & (1u << 5)) ? true : false; }
 
-    TESIdleForm* TESIdleForm_GetChildIdleToPlay(const EvaluationContext& context, const SelectedNodes* selected);
-    TESIdleForm* TESIdleForm_GetIdleToPlay(const EvaluationContext& context, const SelectedNodes* selected);
+    TESIdleForm* TESIdleForm_GetChildIdleToPlay(const EvaluationContext& context, const BSTSmallArray_IDLE_REPLAY_DELAY_1* selected);
+    TESIdleForm* TESIdleForm_GetIdleToPlay(const EvaluationContext& context, const BSTSmallArray_IDLE_REPLAY_DELAY_1* selected);
 };
 
-TESIdleForm* TESIdleForm::TESIdleForm_GetIdleToPlay(const EvaluationContext& arParamData, const SelectedNodes* apReplayDelayA)
+TESIdleForm* TESIdleForm::TESIdleForm_GetIdleToPlay(const EvaluationContext& arParamData, const BSTSmallArray_IDLE_REPLAY_DELAY_1* apReplayDelayA)
 {
     TESIdleForm* result = 0;
     if (!IsDisabled() && conditions.TESCondition_IsTrue_ConditionCheckParams(arParamData))
@@ -1296,10 +1296,10 @@ bool TESIdleForm::CheckConditions(TESObjectREFR* apActionRef, TESObjectREFR* apT
 // @f4 0x1405a94c0  shared/tesforms/character/TESIdleForm.cpp:831
 struct Obj {
     char m_pad_0x0[0x30];
-    char* m_value;
+    char* pChildIdles;
 };
 
-int TESIdleForm_GetChildCount(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x14) : 0; }
+int TESIdleForm_GetChildCount(Obj* self) { return self->pChildIdles ? *(int*)(self->pChildIdles + 0x14) : 0; }
 
 // @f4 0x1405a94e0  shared/tesforms/character/TESIdleForm.cpp:843
 namespace ns_TESIdleForm_GetChildByIndex {
@@ -1551,12 +1551,12 @@ class NiFormArray {
 public:
     // src: PC_PDB_2019 (NiFormArray::GetFormAt)
     TESForm* GetFormAt(uint32_t index) const;
-    uint32_t GetSize() const { return size; }
+    uint32_t GetSize() const { return m_uiSize; }
 
     uint64_t unk00;
     uint64_t m_pBase;
     uint32_t m_uiMaxSize;
-    uint32_t size;
+    uint32_t m_uiSize;
 };
 
 class TESForm {
@@ -1623,10 +1623,10 @@ struct TESIdleForm {
 // An object kept in a slot table.
 struct A9820Object {
     char unk00[0x2A];             // 00
-    uint8_t flags;                // 2A (bit 0: filed in the manager's table)
+    uint8_t data_cFlags;                // 2A (bit 0: filed in the manager's table)
     char unk2B[0x0D];             // 2B
-    TESIdleForm* holder;          // 38
-    void* link;                   // 40
+    TESIdleForm* pParentIdle;          // 38
+    void* pPrevIdle;                   // 40
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESIdleManager;  // the object manager
@@ -1658,26 +1658,26 @@ __forceinline void A9820Remove(NiFormArray* table, uint32_t index)
 // (handing its link to whatever then sits in the slot); an object with neither is dropped by the manager.
 void TESIdleForm_DetachFromParent(A9820Object* object)
 {
-    if (object->flags & 1) {
+    if (object->data_cFlags & 1) {
         NiFormArray* table = TESIdleManager_GetLooseIdleArray(BSTSingletonSDMBase_pinstanceS_TESIdleManager, object);
         const uint32_t iindex = NiFormArray_GetIndexForForm(table, object);
         if (iindex != 0xFFFFFFFF) {
             A9820Remove(table, iindex);
         }
-        object->flags &= ~1;
+        object->data_cFlags &= ~1;
         return;
     }
-    TESIdleForm* holder = object->holder;
+    TESIdleForm* holder = object->pParentIdle;
     if (holder) {
         NiFormArray* table = holder->pChildIdles;
         const uint32_t iindex = NiFormArray_GetIndexForForm(table, object);
         if (iindex != 0xFFFFFFFF) {
             A9820Remove(table, iindex);
-            object->holder = NULL;
+            object->pParentIdle = NULL;
             A9820Object* pnextidle = table->m_pBase[iindex];
             if (pnextidle) {
-                pnextidle->link = object->link;
-                object->link = NULL;
+                pnextidle->pPrevIdle = object->pPrevIdle;
+                object->pPrevIdle = NULL;
             }
         }
     } else {
@@ -1701,8 +1701,8 @@ struct AutoScrapBuffer {
 template <typename T, int N, typename Policy>
 struct BSStringT {
 	char* pString;
-	unsigned short len;
-	unsigned short cap;
+	unsigned short sLen;
+	unsigned short sMaxLen;
 	bool Set(const char* str, size_t n) throw();
 };
 
@@ -2001,15 +2001,15 @@ struct TESIdleForm_GetFormEditorIDLength_Name
     size_t TESIdleForm_GetFormEditorIDLength() const;
 
     uint8_t     unk00[0x60];
-    const char* text;   // 0x60
-    uint16_t    length; // 0x68
+    const char* cFormEditorID_pString;   // 0x60
+    uint16_t    cFormEditorID_sLen; // 0x68
 };
 
 size_t TESIdleForm_GetFormEditorIDLength_Name::TESIdleForm_GetFormEditorIDLength() const
 {
-    if (length == 0xffff)
-        return strlen(text);
-    return length;
+    if (cFormEditorID_sLen == 0xffff)
+        return strlen(cFormEditorID_pString);
+    return cFormEditorID_sLen;
 }
 
 // @f4 0x1405a9e00  shared/formcomponents/TESForm.h:219
@@ -2031,11 +2031,11 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESIdleForm, kIDLE>*)
 // @f4 0x1405a9e10  shared/formcomponents/TESForm.h:215
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
 void* ConcreteFormFactory_TESIdleForm_81_GetFormName(UnkObject* self) {
-    return self->unk08;
+    return self->pName;
 }
 
 // @f4 0x1405a9e20  shared/tesforms/character/TESIdleForm.h:135
@@ -2119,15 +2119,15 @@ struct TESIdleForm_SetFlag_Object
     void TESIdleForm_SetFlag(uint8_t mask, bool on);
 
     uint8_t unk00[0x2a];
-    uint8_t flags; // 0x2a
+    uint8_t data_cFlags; // 0x2a
 };
 
 void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
 {
     if (on)
-        flags |= mask;
+        data_cFlags |= mask;
     else
-        flags &= ~mask;
+        data_cFlags &= ~mask;
 }
 
 // @f4 0x1405a9e70  shared/tesforms/character/TESIdleForm.h:137
@@ -2187,12 +2187,12 @@ struct BSTSmallString {
         const char* heapData;
         char inlineData[0x10];
     };
-    uint32_t length;
+    uint32_t iSize;
 };
 
 const char** BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_begin(BSTSmallString* self, const char** out)
 {
-    if (self->length == 0) {
+    if (self->iSize == 0) {
         *out = nullptr;
         return out;
     }
@@ -2211,12 +2211,12 @@ struct Cls {
     uint8_t unk04[4];
     void* data;
     uint8_t unk10[0x8];
-    uint32_t size;
+    uint32_t iSize;
 };
 
 extern "C" void** BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_end(Cls* self, void** result)
 {
-    uint32_t count = self->size;
+    uint32_t count = self->iSize;
     if (count == 0) {
         *result = nullptr;
         return result;

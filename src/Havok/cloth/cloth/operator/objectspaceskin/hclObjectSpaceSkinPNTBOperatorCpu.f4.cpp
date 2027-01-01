@@ -223,5 +223,5 @@ unsigned __int64 field3e8;
 unsigned __int64 field3f0;
 unsigned __int64 field3f8;
 };
-struct hclObjectSpaceSkinPNTBOperator:hclObjectSpaceSkinOperator_dtor_ {Array<Entry512> first;Array<Entry1024> second;virtual ~hclObjectSpaceSkinPNTBOperator();};
-hclObjectSpaceSkinPNTBOperator::~hclObjectSpaceSkinPNTBOperator(){second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);}
+struct hclObjectSpaceSkinPNTBOperator:hclObjectSpaceSkinOperator_dtor_ {Array<Entry512> m_localPNTBs;Array<Entry1024> m_localUnpackedPNTBs;virtual ~hclObjectSpaceSkinPNTBOperator();};
+hclObjectSpaceSkinPNTBOperator::~hclObjectSpaceSkinPNTBOperator(){m_localUnpackedPNTBs.Clear(hkContainerHeapAllocator_s_alloc);m_localPNTBs.Clear(hkContainerHeapAllocator_s_alloc);}

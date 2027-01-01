@@ -1272,17 +1272,17 @@ struct hkMonitorStream {
 struct hknpVehicleWheelCollide { struct CollisionDetectionWheelOutput; };
 struct hknpVehicleAerodynamics { struct AerodynamicsDragOutput; };
 struct hknpVehicleDriverInput {
-    struct FilteredDriverInputOutput { float acceleration, brake, steering; bool handbrake, reverse; };
+    struct FilteredDriverInputOutput { float m_acceleratorPedalInput, m_brakePedalInput, m_steeringWheelInput; bool m_handbrakeOn, m_tryingToReverse; };
 };
 struct hknpVehicleTransmission {
-    struct TransmissionOutput { float transmissionRPM, mainTransmittedTorque; float* m_wheelsTransmittedTorque;
-        signed char wheelCount; bool reversing; signed char gear; bool delayed; float clutchDelay; };
+    struct TransmissionOutput { float m_transmissionRPM, m_mainTransmittedTorque; float* m_wheelsTransmittedTorque;
+        signed char m_numWheelsTramsmittedTorque; bool m_isReversing; signed char m_currentGear; bool m_delayed; float m_clutchDelayCountdown; };
 };
 struct hknpVehicleBrake {
     struct WheelBreakingOutput {
         hkInplaceArray<float, 32> m_brakingTorque;
         hkInplaceArray<hkBool, 32> m_isFixed;
-        float wheelsTimeSinceMaxPedalInput;
+        float m_wheelsTimeSinceMaxPedalInput;
     };
 };
 struct hknpVehicleData {

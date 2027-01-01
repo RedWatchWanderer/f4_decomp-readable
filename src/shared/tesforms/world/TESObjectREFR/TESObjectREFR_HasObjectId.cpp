@@ -166,7 +166,7 @@ struct ForEachContainerObjectFindFormID
         BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& arStack) const
         {
             NiPointer<TESObjectREFR> spRefr(GetSmartPointer(arStack.spExtra->GetOriginalReferenceHandle()));
-            if (spRefr && spRefr->iFormID == rFind.uiFormID)
+            if (spRefr && spRefr->iFormID == rFind.uiSearchForID)
                 rFind.bFound = true;
             return rFind.bFound ? BSContainer::Stop : BSContainer::Continue;
         }
@@ -176,7 +176,7 @@ struct ForEachContainerObjectFindFormID
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
     {
-        if (arItem.pObject->iFormID == uiFormID)
+        if (arItem.pObject->iFormID == uiSearchForID)
             bFound = true;
         else if (!bSkipRefHandleCheck)
         {
@@ -186,7 +186,7 @@ struct ForEachContainerObjectFindFormID
         return bFound ? BSContainer::Stop : BSContainer::Continue;
     }
 
-    unsigned int uiFormID;
+    unsigned int uiSearchForID;
     bool bSkipRefHandleCheck;
     bool bFound;
 };
@@ -194,8 +194,8 @@ struct ForEachContainerObjectFindFormID
 // The container lambda: visits the base container's objects through the scratch item.
 struct ContainerObjectVisitor
 {
-    BGSInventoryItem& rScratchItem;
-    ForEachContainerObjectFindFormID& rFunctor;
+    BGSInventoryItem& ritem;
+    ForEachContainerObjectFindFormID& arFunctor;
 };
 
 void TESContainer_ForEachContainerObject_lambda_31b7cbe8(TESContainer* apContainer, const ContainerObjectVisitor& arFunctor);   // TESContainer::ForEachContainerObject<lambda>
@@ -211,7 +211,7 @@ bool TESObjectREFR::HasObjectId(unsigned int aId, bool abSkipRefHandleCheck) con
         BSAutoReadLock kLock(pList->rwLock);
         for (BSTArray<BGSInventoryItem>::const_iterator it = pList->data.begin(), itEnd = pList->data.end(); it != itEnd; ++it)
         {
-            if (it->pObject->iFormID == findFormID.uiFormID)
+            if (it->pObject->iFormID == findFormID.uiSearchForID)
                 findFormID.bFound = true;
             else if (!findFormID.bSkipRefHandleCheck)
             {

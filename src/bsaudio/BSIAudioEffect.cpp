@@ -291,12 +291,12 @@ public:
 class BSCounterStorage : public BSStorage
 {
 public:
-	BSCounterStorage() : flag(0), b(0), c(0) {}
+	BSCounterStorage() : UseStreamBuffer(0), uiBufferSize(0), uiCurrentPos(0) {}
 	virtual void v0();
 
-	uint8_t flag;       // 0x18
-	uint64_t b;         // 0x20
-	uint64_t c;         // 0x28
+	uint8_t UseStreamBuffer;       // 0x18
+	uint64_t uiBufferSize;         // 0x20
+	uint64_t uiCurrentPos;         // 0x28
 };
 
 class BSOverdriveParams
@@ -359,7 +359,7 @@ struct BSStorage {
 
 struct BSOverdriveParams {
     void* methods;
-    float gain, mix, output, drive;
+    float fInGain, fOutGain, fLowThresh, fHighThresh;
 };
 
 bool BSAudioEffects_BSOverdriveParams_Serialize(const BSOverdriveParams* effect, BSStorage& arBuffer) {
@@ -368,19 +368,19 @@ bool BSAudioEffects_BSOverdriveParams_Serialize(const BSOverdriveParams* effect,
         if (arBuffer.put(version)) goto failed;
     }
     {
-        float gain = effect->gain;
+        float gain = effect->fInGain;
         if (arBuffer.put(gain)) goto failed;
     }
     {
-        float mix = effect->mix;
+        float mix = effect->fOutGain;
         if (arBuffer.put(mix)) goto failed;
     }
     {
-        float drive = effect->drive;
+        float drive = effect->fHighThresh;
         if (arBuffer.put(drive)) goto failed;
     }
     {
-        float output = effect->output;
+        float output = effect->fLowThresh;
         if (arBuffer.put(output)) goto failed;
     }
     return true;
@@ -424,10 +424,10 @@ namespace BSAudioEffects
         virtual bool Deserialize(const BSStorage& aStorage);
 
     private:
-        float inputGain;
-        float drive;
-        float outputGain;
-        float mix;
+        float fInGain;
+        float fOutGain;
+        float fLowThresh;
+        float fHighThresh;
     };
 
     // src: PC_PDB_2019 0x141aebf40
@@ -438,10 +438,10 @@ namespace BSAudioEffects
         if (readVersion) {
             switch (uiversion) {
             case 1:
-                readVersion = arBuffer.Read(inputGain) == ::BSStorageDefs::NONE &&
-                    arBuffer.Read(drive) == ::BSStorageDefs::NONE &&
-                    arBuffer.Read(mix) == ::BSStorageDefs::NONE &&
-                    arBuffer.Read(outputGain) == ::BSStorageDefs::NONE &&
+                readVersion = arBuffer.Read(fInGain) == ::BSStorageDefs::NONE &&
+                    arBuffer.Read(fOutGain) == ::BSStorageDefs::NONE &&
+                    arBuffer.Read(fHighThresh) == ::BSStorageDefs::NONE &&
+                    arBuffer.Read(fLowThresh) == ::BSStorageDefs::NONE &&
                     arBuffer.GetPosition() == arBuffer.GetSize();
                 break;
             default:
@@ -685,12 +685,12 @@ public:
 class BSCounterStorage : public BSStorage
 {
 public:
-	BSCounterStorage() : flag(0), b(0), c(0) {}
+	BSCounterStorage() : UseStreamBuffer(0), uiBufferSize(0), uiCurrentPos(0) {}
 	virtual void v0();
 
-	uint8_t flag;       // 0x18
-	uint64_t b;         // 0x20
-	uint64_t c;         // 0x28
+	uint8_t UseStreamBuffer;       // 0x18
+	uint64_t uiBufferSize;         // 0x20
+	uint64_t uiCurrentPos;         // 0x28
 };
 
 class BSStateVariableFilterParams
@@ -731,9 +731,9 @@ namespace BSStorageDefs
 
     struct StreamBuffer
     {
-        void* unk00;
-        void* GetSize;
-        float* pvCurrent;
+        void* Capacity;
+        void* Buffer;
+        float* pHead;
     };
 }
 
@@ -769,8 +769,8 @@ __forceinline bool BSStorage::Put(T value)
             return false;
         }
         BSStorageDefs::StreamBuffer* buf = upStreamBuffer;
-        *(T*)buf->pvCurrent = value;
-        buf->pvCurrent += 1;
+        *(T*)buf->pHead = value;
+        buf->pHead += 1;
     } else {
         if (Write(sizeof(T), &value) != 0) {
             return false;
@@ -1177,14 +1177,14 @@ public:
   virtual int Read(unsigned __int64, unsigned char *) const = 0;
   virtual int Write(unsigned __int64, const unsigned char *) = 0;
   struct Buffer {
-    char *start;
+    char *Capacity;
     char *end;
-    char *cursor;
+    char *pHead;
   };
-  unsigned references;
+  unsigned uiRefCount;
   unsigned char streamFlags[4];
-  Buffer *buffer;
-  bool buffered;
+  Buffer *upStreamBuffer;
+  bool UseStreamBuffer;
 
 protected:
   BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64 aSize);
@@ -1192,12 +1192,12 @@ protected:
 public:
   template <class T> int WriteData(T &value) {
     int error;
-    if (buffered && buffer) {
+    if (UseStreamBuffer && upStreamBuffer) {
       error = PrepareStreamBuffer(sizeof(T));
       if (!error) {
-        Buffer *active = buffer;
-        *reinterpret_cast<T *>(active->cursor) = value;
-        active->cursor += sizeof(T);
+        Buffer *active = upStreamBuffer;
+        *reinterpret_cast<T *>(active->pHead) = value;
+        active->pHead += sizeof(T);
       }
     } else {
       error = Write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
@@ -1330,7 +1330,7 @@ public:
 class Visitor
 {
 public:
-    BSAudioEffectTypeVisitorBase* callback;
+    BSAudioEffectTypeVisitorBase* arVisitor;
 };
 
 class Item
@@ -1345,20 +1345,20 @@ class ItemArray
 public:
     uint32_t BSTArray_EffectIDData_BSTArrayHeapAllocator_ForEach_lambda_1a25823b(Visitor* visitor) const;
 
-    Item** items;
+    Item** pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 uint32_t ItemArray::BSTArray_EffectIDData_BSTArrayHeapAllocator_ForEach_lambda_1a25823b(Visitor* functor) const
 {
     uint32_t result = 1;
-    Item* const* begin = count == 0 ? 0 : items;
-    Item* const* end = count == 0 ? 0 : items + count;
+    Item* const* begin = iSize == 0 ? 0 : pBuffer;
+    Item* const* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (Item* const* element = begin; element != end; ++element)
     {
         Item* item = *element;
-        BSAudioEffectTypeVisitorBase* callback = functor->callback;
+        BSAudioEffectTypeVisitorBase* callback = functor->arVisitor;
         uint32_t value = item->value;
         result = callback->unknown000(item->data, value);
         if (result != 1)
@@ -1370,75 +1370,75 @@ uint32_t ItemArray::BSTArray_EffectIDData_BSTArrayHeapAllocator_ForEach_lambda_1
 
 // @f4 0x141aecc90  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSIAudioEffect {
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(BSTScatterTableKernel* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+inline void Fill(BSTScatterTableEntry* entry, BSTScatterTableEntry* next, const uint32_t* key, const uintptr_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableEntry* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSIAudioEffect(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSIAudioEffect(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(freeEntry, phead->next, aKey, aValue);
-                        phead->next = freeEntry;
+                        Fill(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->next = freeEntry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = freeEntry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -2714,17 +2714,17 @@ void BSTArray_EffectIDData_BSTArrayHeapAllocator_DestructItems()
 // @f4 0x141aedac0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, IBSTCreator<BSIAudioEffectParameters>*>: one slot of the hash table.
 struct UintIBSTCreatorBSIAudioEffectParametersEntry {
-    uint32_t key;
-    void* value;
-    UintIBSTCreatorBSIAudioEffectParametersEntry* next;
+    uint32_t Key;
+    void* Value;
+    UintIBSTCreatorBSIAudioEffectParametersEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values IBSTCreator<BSIAudioEffectParameters>*: the counts of a hash table.
 struct UintIBSTCreatorBSIAudioEffectParametersEntryKernel {
     uint32_t pad00;
     uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     UintIBSTCreatorBSIAudioEffectParametersEntry* GetNewEntry(UintIBSTCreatorBSIAudioEffectParametersEntry* apTable);
@@ -2734,15 +2734,15 @@ struct UintIBSTCreatorBSIAudioEffectParametersEntryKernel {
 UintIBSTCreatorBSIAudioEffectParametersEntry* UintIBSTCreatorBSIAudioEffectParametersEntryKernel::GetNewEntry(UintIBSTCreatorBSIAudioEffectParametersEntry* apTable)
 {
     UintIBSTCreatorBSIAudioEffectParametersEntry* presult = nullptr;
-    if (freeCount) {
+    if (uiFree) {
         uint32_t mask = capacity - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -2816,34 +2816,34 @@ void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(layout::BSTScatterTable
 // @f4 0x141aedc40  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSIAudioEffect_2 {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSIAudioEffect_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSIAudioEffect_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSIAudioEffectParameters(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -2855,7 +2855,7 @@ bool BSTScatterTableKernel_SetAt_BSIAudioEffect_2(ScatterTable* table, ScatterEn
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -2869,27 +2869,27 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreato
 // Retry helper: builds a key from a value, then asks the owner object to
 // accept the key, advancing it once per attempt until it is accepted.
 
-struct Unk {
+struct BSTScatterTableBase {
     uint8_t pad[0xd8];
-    void* field_d8;
+    void* pTable;
 };
 
 extern void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t value, uint32_t arg);
-extern bool BSTScatterTableKernel_SetAt_BSIAudioEffect(Unk* self, void* field, uint32_t key, uint32_t* value, void* extra,
+extern bool BSTScatterTableKernel_SetAt_BSIAudioEffect(BSTScatterTableBase* self, void* field, uint32_t key, uint32_t* value, void* extra,
                           void* result);
-extern void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(Unk* self);
+extern void BSTScatterTableBase_Rehash_BSIAudioEffectParameters(BSTScatterTableBase* self);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(Unk* self, uint32_t* aKey, void* aValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2(BSTScatterTableBase* self, uint32_t* aKey, void* aValue)
 {
     uint32_t key;
     uint8_t result;
 
     BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t id = key;
-    if (!BSTScatterTableKernel_SetAt_BSIAudioEffect(self, self->field_d8, id, aKey, aValue, &result)) {
+    if (!BSTScatterTableKernel_SetAt_BSIAudioEffect(self, self->pTable, id, aKey, aValue, &result)) {
         do {
             BSTScatterTableBase_Rehash_BSIAudioEffectParameters(self);
-        } while (!BSTScatterTableKernel_SetAt_BSIAudioEffect(self, self->field_d8, id, aKey, aValue, &result));
+        } while (!BSTScatterTableKernel_SetAt_BSIAudioEffect(self, self->pTable, id, aKey, aValue, &result));
     }
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_BSIAudioEffect_2
@@ -3063,9 +3063,9 @@ typedef BSTCreateFactoryManager<uint32_t, BSIAudioEffectParameters, 3> AudioEffe
 
 // src: reasoned from the key, factory pointer and linked entries
 struct AudioEffectFactoryEntry {
-    uint32_t key;
-    void* factory;
-    AudioEffectFactoryEntry* next;
+    uint32_t Key;
+    void* Value;
+    AudioEffectFactoryEntry* pNext;
 };
 
 struct AudioEffectFactoryTable {
@@ -3190,9 +3190,9 @@ typedef BSTCreateFactoryManager<uint32_t, BSIAudioEffectParameters, 3> AudioEffe
 
 // src: reasoned from the key, factory pointer and linked entries
 struct AudioEffectFactoryEntry {
-    uint32_t key;
-    void* factory;
-    AudioEffectFactoryEntry* next;
+    uint32_t Key;
+    void* Value;
+    AudioEffectFactoryEntry* pNext;
 };
 
 struct AudioEffectFactoryTable {
@@ -3315,9 +3315,9 @@ typedef BSTCreateFactoryManager<uint32_t, BSIAudioEffectParameters, 3> AudioEffe
 
 // src: reasoned from the key, factory pointer and linked entries
 struct AudioEffectFactoryEntry {
-    uint32_t key;
-    void* factory;
-    AudioEffectFactoryEntry* next;
+    uint32_t Key;
+    void* Value;
+    AudioEffectFactoryEntry* pNext;
 };
 
 struct AudioEffectFactoryTable {

@@ -167,12 +167,12 @@ namespace GameScript
 
 struct BGSGameScriptProfiler_lambda_be08c49b_operator_call_
 {
-    char** pslogLine;
-    GameScript::Internal::IProfileCallQuery** papQuery;
-    GameScript::Profiler* pThis;
-    const char** pasPrefix;
-    unsigned int* pauiStackID;
-    unsigned int* pauiFrameNumber;
+    char** slogLine;
+    GameScript::Internal::IProfileCallQuery** apQuery;
+    GameScript::Profiler* __this;
+    const char** asPrefix;
+    unsigned int* auiStackID;
+    unsigned int* auiFrameNumber;
 };
 void BGSGameScriptProfiler_lambda_be08c49b_operator_call(const BGSGameScriptProfiler_lambda_be08c49b_operator_call_* apLambda, BSLog* apLog);
 

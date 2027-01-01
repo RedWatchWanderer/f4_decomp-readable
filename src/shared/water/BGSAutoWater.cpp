@@ -37,8 +37,8 @@ typedef char* BoolType;
 
 struct Handle_BGSAutoWater_lambda_3763db3e_operator_call
 {
-    void* ptr;
-    operator BoolType() const { return ptr == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy; }
+    void* hHandle;
+    operator BoolType() const { return hHandle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy; }
 };
 
 struct Finder_BGSAutoWater_lambda_3763db3e_operator_call
@@ -212,7 +212,7 @@ int NiObject_Clone(Part* part);
 // An object with an optional part at +0x28.  src: reasoned name
 struct Owner {
     char unknown000[0x28];
-    Part* part;
+    Part* spDefaultCellWaterRipplesObject;
 
 #ifdef __clang__
     CloneResult BGSAutoWater_CloneWaterRipples()
@@ -225,8 +225,8 @@ struct Owner {
 // Hands the part on when there is one.
 CloneResult Owner::BGSAutoWater_CloneWaterRipples()
 {
-    if (part)
-        return NiObject_Clone(part);
+    if (spDefaultCellWaterRipplesObject)
+        return NiObject_Clone(spDefaultCellWaterRipplesObject);
     return 0;
 }
 
@@ -281,10 +281,10 @@ bool BGSAutoWater_lambda_be002b9e_operator_call(void* context, ManagedObject* co
 // @f4 0x1407d1f40  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_BGSAutoWater_lambda_be002b9e_helper_func_cdecl {
 struct RefTarget {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -294,10 +294,10 @@ bool BGSAutoWater_lambda_be002b9e_helper_func_cdecl(RefTarget** aHandle)
 {
     char* owner = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     RefTarget* target = *aHandle;
-    uint32_t kind = target->flags & 0x70000000;
+    uint32_t kind = target->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(owner + 0x100, target);
-        target->flags;
+        target->Ctrl;
     }
     return true;
 }
@@ -372,15 +372,15 @@ struct Element
 // The cursor/source container.  src: reasoned name
 struct Cursor
 {
-    Element* m_pAt0;      // 0x00
+    Element* pCurrent;      // 0x00
 };
 
 // The array container.  src: reasoned name
 struct ElementArray
 {
-    Element* m_pAt0;      // 0x00
+    Element* pBuffer;      // 0x00
     uint8_t m_auUnk008[8];// 0x08
-    uint32_t m_uiAt10;    // 0x10
+    uint32_t iSize;    // 0x10
 };
 
 // Moves the cursor to the erased element.  src: reasoned name
@@ -393,13 +393,13 @@ Cursor* ReverseRemoveAt_SubBound_BSTArrayHeapAllocator(Cursor* pCursor, ElementA
     BSTArray_SubBound_BSTArrayHeapAllocator_RemoveAt(pArray, pCursor, &pElement);
 
     Element* pLast;
-    if (pArray->m_uiAt10 == 0)
+    if (pArray->iSize == 0)
         pLast = NULL;
     else
-        pLast = pArray->m_pAt0 - 1;
+        pLast = pArray->pBuffer - 1;
 
-    if (pCursor->m_pAt0 != pLast)
-        pCursor->m_pAt0 = pCursor->m_pAt0 - 1;
+    if (pCursor->pCurrent != pLast)
+        pCursor->pCurrent = pCursor->pCurrent - 1;
 
     return pCursor;
 }
@@ -485,12 +485,12 @@ void Anonymous_namespace_SubBoundArray::BSTArray_SubBound_BSTArrayHeapAllocator_
 
 // @f4 0x1407d2360  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor {
-struct Elem { RefBase* obj; };
+struct NiPointer_BSMultiBoundAABB { RefBase* m_pObject; };
 
-struct ScrapArr {
-    Elem* data;
+struct BSTArray_NiPointer_BSMultiBoundAABB {
+    NiPointer_BSMultiBoundAABB* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -500,23 +500,23 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor() {
-    Elem* p = data;
+void BSTArray_NiPointer_BSMultiBoundAABB::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor() {
+    NiPointer_BSMultiBoundAABB* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor
@@ -567,10 +567,10 @@ void* NiPointer_BSMultiBoundAABB_scalar_deleting_dtor(void** self, uint32_t flag
 // @f4 0x1407d2580  bscore/BSTArray.inl:602
 namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Add {
 struct SubBound {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
-    uint32_t d;
+    uint32_t fXMin;
+    uint32_t fYMin;
+    uint32_t fXMax;
+    uint32_t fYMax;
 };
 
 struct Item16Array : BSTArrayHeapAllocator, BSTArrayBase {
@@ -714,32 +714,32 @@ void Anonymous_namespace_SubBoundArray::Clear(bool abFreeMemory)
 
 // @f4 0x1407d2890  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear {
-struct Elem8 {
-    RefBase* obj;
+struct NiPointer_BSMultiBoundAABB {
+    RefBase* m_pObject;
 };
 struct Elem16 {
     RefBase* obj;
     uint64_t unk08;
 };
 
-struct ScrapArr {
-    Elem8* data;
+struct BSTArray_NiPointer_BSMultiBoundAABB {
+    NiPointer_BSMultiBoundAABB* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    Elem8* p = data;
+void BSTArray_NiPointer_BSMultiBoundAABB::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
+    NiPointer_BSMultiBoundAABB* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
@@ -748,7 +748,7 @@ void ScrapArr::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear(b
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear
@@ -843,10 +843,10 @@ void BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_DestructItems(Ref
 namespace ns_BoundBuilder_GetMultiBounds {
 struct SubBound
 {
-    float centerX;
-    float centerY;
-    float centerZ;
-    float radius;
+    float fXMin;
+    float fYMin;
+    float fXMax;
+    float fYMax;
 };
 
 struct BSMultiBoundAABB
@@ -1030,11 +1030,11 @@ template <class T>
 class BSTArrayIterator
 {
 public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
+    BSTArrayIterator(T* item) : pCurrent(item) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
     ~BSTArrayIterator() {}
 
-    T* ptr;
+    T* pCurrent;
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
@@ -1062,7 +1062,7 @@ public:
         }
     }
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->data)); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

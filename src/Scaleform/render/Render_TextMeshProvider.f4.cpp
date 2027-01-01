@@ -76,7 +76,7 @@ struct TextMeshLayer {
     unsigned Count;                // 08
     MeshPtr pMesh;                 // 10
     Ptr<MeshKey> pMeshKey;         // 18
-    VertexDataPtr pData;           // 20
+    VertexDataPtr pShape;           // 20
     HMatrix M;                     // 28
     Ptr<TextFill> pFill;           // 30
     uint64_t pad38;
@@ -318,9 +318,9 @@ struct NTSObj {
 extern char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
 
 struct HMatrix {
-    void **pHeader;
-    HMatrix() : pHeader((void **)Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle) {}
-    ~HMatrix() { if (pHeader != (void **)Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle) Scaleform_Render_MatrixPoolImpl_DataHeader_Release(*pHeader); }
+    void **pHandle;
+    HMatrix() : pHandle((void **)Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle) {}
+    ~HMatrix() { if (pHandle != (void **)Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle) Scaleform_Render_MatrixPoolImpl_DataHeader_Release(*pHandle); }
     void assign(const HMatrix &o) { Scaleform_Render_MatrixPoolImpl_HMatrix_operator_assign(this, (void *)&o); }
 };
 
@@ -357,16 +357,16 @@ struct TextMeshEntry {
 };
 
 struct TextMeshLayer {
-    unsigned a;
-    unsigned b;
-    unsigned c;
-    void *pTex;
-    unsigned __int64 d;
-    unsigned __int64 e;
+    unsigned Type;
+    unsigned Start;
+    unsigned Count;
+    void *pMesh;
+    unsigned __int64 pMeshKey;
+    unsigned __int64 pShape;
     HMatrix M;
-    NTSObj *pObj;
-    float Alpha;
-    TextMeshLayer() : pTex(0), d(0), e(0), pObj(0) {}
+    NTSObj *pFill;
+    float SizeScale;
+    TextMeshLayer() : pMesh(0), pMeshKey(0), pShape(0), pFill(0) {}
     static void *operator new(unsigned __int64, void *p) { return p; }
     static void operator delete(void *, void *) {}
 };
@@ -469,16 +469,16 @@ void TextMeshProvider::sortEntries(TmpTextStorage &storage)
     for (unsigned __int64 j = 0; j < storage.Layers.Size; ++j) {
         const TmpTextLayer &s = storage.Layers[j];
         TextMeshLayer &d = Layers.Data[j];
-        d.a = s.a;
-        d.b = s.b;
-        d.c = s.c;
-        SetV(d.pTex, 0);
+        d.Type = s.a;
+        d.Start = s.b;
+        d.Count = s.c;
+        SetV(d.pMesh, 0);
         d.M.assign(HMatrix());
         NTSObj *p = s.pObj;
         if (p) ++p->RefCount;
-        if (d.pObj) Scaleform_RefCountNTSImpl_Release(d.pObj);
-        d.pObj = p;
-        d.Alpha = 1.0f;
+        if (d.pFill) Scaleform_RefCountNTSImpl_Release(d.pFill);
+        d.pFill = p;
+        d.SizeScale = 1.0f;
     }
 }
 

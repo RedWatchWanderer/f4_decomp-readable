@@ -56,8 +56,8 @@ public:
 class EffectSetting {
 public:
   char pad[0x78];
-  TESForm *damageType;
-  TESForm *QDamageType() const { return damageType; }
+  TESForm *data_pAssociatedForm;
+  TESForm *QDamageType() const { return data_pAssociatedForm; }
 };
 class MagicCaster {
 public:
@@ -206,7 +206,7 @@ public:
   virtual void AdjustForPerks(Actor *apCaster, MagicTarget *apTarget);
   EffectSetting *QEffectSetting() const;
   char pad[0x48 - 8];
-  TESForm *spell;
+  TESForm *pSpell;
   char pad2[0x80 - 0x50];
   float fMagnitude;
 };
@@ -227,7 +227,7 @@ void DamageEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
   TESForm *damageType = GetDamageType();
   if (damageType) {
     Actor *apTargetActor = apTarget ? apTarget->GetTargetAsActor() : 0;
-    BGSObjectInstance spellInstance(spell, 0);
+    BGSObjectInstance spellInstance(pSpell, 0);
     BGSObjectInstance targetInstance(apTargetActor ? (TESForm *)apTargetActor : 0, 0);
     BGSObjectInstance damageTypeInstance(damageType, 0);
     BGSObjectInstance casterInstance((TESForm *)apCaster, 0);
@@ -272,13 +272,13 @@ public:
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-struct GameData
+struct ActorValue
 {
 	uint8_t unk00[0xD8];
-	void*   unkD8;  // D8
+	void*   pHEALTH;  // D8
 };
 
-GameData* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 class __declspec(novtable) ActiveEffectBase
 {
@@ -311,7 +311,7 @@ public:
 DamageEffect* DamageEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
 	AllocContext context(0x5C);
-	DamageEffect* effect = new DamageEffect(apCaster, apSpell, apEffect, BSTSingletonImplicit_ActorValue_QInstance()->unkD8);
+	DamageEffect* effect = new DamageEffect(apCaster, apSpell, apEffect, BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH);
 	context.Restore();
 	return effect;
 }

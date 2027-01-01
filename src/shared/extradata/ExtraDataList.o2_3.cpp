@@ -90,24 +90,24 @@ struct BTreeNode
 
 struct BTreeSplit
 {
-    uint32_t key;
-    void* value;
+    uint32_t Entry;
+    void* pNode;
 };
 
 struct BTreeInsertResult
 {
-    bool* found;
-    int32_t added;
+    bool* rHandler;
+    int32_t uiUniqueKey;
 };
 
 class BTree
 {
 public:
-    void* unk00;
+    void* pScrapHeap;
     int32_t size;
-    int32_t allocated;
-    BTreeNode* root;
-    BTreeNode* freeList;
+    int32_t uiAllocatedSize;
+    BTreeNode* pRoot;
+    BTreeNode* pAvailNodes;
 
     BTreeNode* AllocateNode();
     bool BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* key, void* value);
@@ -119,48 +119,48 @@ extern bool BSTBTreePolicy_InsertEntry_ExtraDataList(BTree* tree, BTreeNode* nod
 
 inline BTreeNode* BTree::AllocateNode()
 {
-    BTreeNode* node = freeList;
+    BTreeNode* node = pAvailNodes;
     if (node)
     {
-        freeList = node->child;
+        pAvailNodes = node->child;
     }
     else
     {
         node = BSTObjectArenaScrapAlloc_Allocate(this, sizeof(BTreeNode));
-        allocated += 8;
+        uiAllocatedSize += 8;
     }
     return node;
 }
 
 bool BTree::BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* key, void* value)
 {
-    if (!root)
+    if (!pRoot)
     {
         BTreeNode* node = AllocateNode();
         node->count = 0;
-        root = node;
+        pRoot = node;
         node->child = nullptr;
     }
-    BTreeNode* oldRoot = root;
+    BTreeNode* oldRoot = pRoot;
     BTreeSplit promoted;
-    promoted.key = 0;
-    promoted.value = nullptr;
+    promoted.Entry = 0;
+    promoted.pNode = nullptr;
     int32_t split = 0;
     bool found;
     BTreeInsertResult result;
-    result.found = &found;
-    result.added = 1;
+    result.rHandler = &found;
+    result.uiUniqueKey = 1;
     bool inserted = BSTBTreePolicy_InsertEntry_ExtraDataList(this, oldRoot, &split, &promoted, key, value, &result, true);
     if (split)
     {
         BTreeNode* node = AllocateNode();
         node->count = 1;
         node->child = oldRoot;
-        node->key = promoted.key;
-        node->value = promoted.value;
-        root = node;
+        node->key = promoted.Entry;
+        node->value = promoted.pNode;
+        pRoot = node;
     }
-    size += result.added;
+    size += result.uiUniqueKey;
     return inserted;
 }
 
@@ -168,8 +168,8 @@ bool BTree::BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* key, void
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
 struct FormIdEntry
 {
-    uint32_t id;
-    FormIdEntry* next;
+    uint32_t Item;
+    FormIdEntry* pNext;
 };
 
 struct FormIdSet;
@@ -225,15 +225,15 @@ struct StatusRecord
     uint32_t unk1c;
     uint32_t unk20;
     uint32_t unk24;
-    uint32_t unk28;
+    uint32_t ActivateParentA_iSize;
     uint32_t unk2c;
-    uint32_t status;                 // 0x30
+    uint32_t uiEnableParentID;                 // 0x30
 };
 
 // Sets the record's status word.
 void ExtraMissingRefIDs_SetEnableParentID(StatusRecord* record, uint32_t auiID)
 {
-    record->status = auiID;
+    record->uiEnableParentID = auiID;
 }
 
 // @f4 0x1400b5e10  shared/extradata/ExtraDataObjects.h:4103
@@ -263,8 +263,8 @@ void BSExtraData::SetExtraType(bool acType) { cEtype = acType; }
 }   // namespace ns_BSExtraData_SetExtraType
 
 // @f4 0x1400b5e30  shared/extradata/ExtraDataObjects.h:3202
-struct Flags18 { char pad[0x18]; uint32_t flags; };
-void SetFlagMask(Flags18* s, uint32_t aeFlag, bool abValue) { if (abValue) s->flags |= aeFlag; else s->flags &= ~aeFlag; }
+struct Flags18 { char pad[0x18]; uint32_t uiFlags; };
+void SetFlagMask(Flags18* s, uint32_t aeFlag, bool abValue) { if (abValue) s->uiFlags |= aeFlag; else s->uiFlags &= ~aeFlag; }
 
 // @f4 0x1400b5e40  shared/extradata/ExtraDataList.h:749
 void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)
@@ -303,22 +303,22 @@ void BGSSaveFormBuffer::SetForm(TESForm* apForm) {
 
 // @f4 0x1400b5e80  bscore/bstbtree.h:188
 struct Src {
-    unsigned int a;          // 0
+    unsigned int Entry;          // 0
     unsigned int unk04;      // 4
-    unsigned long long b;    // 8
+    unsigned long long pNode;    // 8
 };
 
 struct Self {
-    unsigned int arrA[8];            // 0x0
+    unsigned int Entries[8];            // 0x0
     unsigned long long arrB[8];      // 0x20
 };
 
 void BSTBTreePolicy_Node_SetFromAccum_BSPointerHandle(Self* self, unsigned int index, Src* src)
 {
-    unsigned int* p = &self->arrA[index];
+    unsigned int* p = &self->Entries[index];
     if (p)
-        *p = src->a;
-    self->arrB[index + 1] = src->b;
+        *p = src->Entry;
+    self->arrB[index + 1] = src->pNode;
 }
 
 // @f4 0x1400b5ea0  shared/tesforms/world/TESObjectREFR.h:2100
@@ -331,19 +331,19 @@ void TESObjectREFR_SetHasAttachData(unsigned __int64 auiArg0, unsigned char abVa
 
 // @f4 0x1400b5eb0  shared/extradata/ExtraDataObjects.h:1157
 namespace ns_ExtraEnableStateParent_SetInverse {
-struct Record
+struct ExtraEnableStateParent
 {
-    unsigned __int64 field00, field08, field10;
-    unsigned char flags;
+    unsigned __int64 field00, pNext, field10;
+    unsigned char cFlags;
 };
 
 // src: reasoned - sets or clears flag bit zero according to the supplied Boolean.
-void SetFirstFlag(Record* record, bool abVal)
+void SetFirstFlag(ExtraEnableStateParent* record, bool abVal)
 {
     if (abVal)
-        record->flags |= 1;
+        record->cFlags |= 1;
     else
-        record->flags &= 0xfe;
+        record->cFlags &= 0xfe;
 }
 }   // namespace ns_ExtraEnableStateParent_SetInverse
 
@@ -460,7 +460,7 @@ void BGSLoadFormData::SetOldChangeFlags(int aiChangeFlags) { iOldChangeFlags = a
 // ExtraReferenceHandles_SetOrigReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraReferenceHandles {
-    void* f00; void* f08; void* f10;
+    void* f00; void* pNext; void* f10;
     int hOriginalRef;
     void SetOrigReference(layout::BSPointerHandle_TESObjectREFR* ahRef);
 };
@@ -481,37 +481,37 @@ void ExtraPatrolRefData::SetPatrolRefData(PatrolRefData* apPatrolRefData) {
 
 // @f4 0x1400b5f90  shared/extradata/ExtraDataObjects.h:1159
 namespace ns_ExtraEnableStateParent_SetPopIn {
-struct Record
+struct ExtraEnableStateParent
 {
-    unsigned __int64 field00, field08, field10;
-    unsigned char flags;
+    unsigned __int64 field00, pNext, field10;
+    unsigned char cFlags;
 };
 
 // src: reasoned - sets or clears flag bit one according to the supplied Boolean.
-void SetSecondFlag(Record* record, bool abVal)
+void SetSecondFlag(ExtraEnableStateParent* record, bool abVal)
 {
     if (abVal)
-        record->flags |= 2;
+        record->cFlags |= 2;
     else
-        record->flags &= 0xfd;
+        record->cFlags &= 0xfd;
 }
 }   // namespace ns_ExtraEnableStateParent_SetPopIn
 
 // @f4 0x1400b5fa0  shared/extradata/ExtraDataObjects.h:1161
 namespace ns_ExtraEnableStateParent_SetPopOut {
-struct Record
+struct ExtraEnableStateParent
 {
-    unsigned __int64 field00, field08, field10;
-    unsigned char flags;
+    unsigned __int64 field00, pNext, field10;
+    unsigned char cFlags;
 };
 
 // src: reasoned - sets or clears flag bit two according to the supplied Boolean.
-void SetThirdFlag(Record* record, bool abVal)
+void SetThirdFlag(ExtraEnableStateParent* record, bool abVal)
 {
     if (abVal)
-        record->flags |= 4;
+        record->cFlags |= 4;
     else
-        record->flags &= 0xfb;
+        record->cFlags &= 0xfb;
 }
 }   // namespace ns_ExtraEnableStateParent_SetPopOut
 
@@ -558,7 +558,7 @@ void BGSLoadFormData::SetReconstructedForm(bool abValue)
 // ExtraOriginalReference_SetReference: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraOriginalReference {
-    void* f00; void* f08; void* f10;
+    void* f00; void* pNext; void* f10;
     int hReference;
     void SetReference(layout::BSPointerHandle_TESObjectREFR* ahRef);
 };
@@ -759,17 +759,17 @@ bool BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 
 // @f4 0x1400b62c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetSize {
-struct ArrayEntry
+struct ExtraFollower_FollowerInfo
 {
-    uint32_t key;
-    uint32_t metadata;
+    uint32_t hActor;
+    uint32_t fIntendedFollowDistance;
 
-    ArrayEntry() : key(0) {}
+    ExtraFollower_FollowerInfo() : hActor(0) {}
 };
 
 struct EntryArray
 {
-    ArrayEntry* data;
+    ExtraFollower_FollowerInfo* data;
     uint32_t capacity;
     uint32_t allocationFlags;
     uint32_t count;
@@ -779,14 +779,14 @@ bool BSTArrayHeapAllocator_Allocate(EntryArray* array, uint32_t capacity, uint32
 bool BSTArrayHeapAllocator_Reallocate(EntryArray* array, uint32_t capacity, uint32_t count,
                    uint32_t firstIndex, uint32_t flags, uint32_t elementSize);
 
-inline void InitializeEntries(ArrayEntry* entry, uint32_t count)
+inline void InitializeEntries(ExtraFollower_FollowerInfo* entry, uint32_t count)
 {
     if (count)
     {
         size_t remaining = count;
         do
         {
-            new (entry) ArrayEntry;
+            new (entry) ExtraFollower_FollowerInfo;
             ++entry;
         } while (--remaining);
     }
@@ -807,9 +807,9 @@ bool BSTArray_ExtraFollower_FollowerInfo_BSTArrayHeapAllocator_SetSize(EntryArra
         if (aiNewSize > array->capacity)
         {
             if (!array->capacity)
-                resized = BSTArrayHeapAllocator_Allocate(array, aiNewSize, sizeof(ArrayEntry));
+                resized = BSTArrayHeapAllocator_Allocate(array, aiNewSize, sizeof(ExtraFollower_FollowerInfo));
             else
-                resized = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, array->count, 0, 0, sizeof(ArrayEntry));
+                resized = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, array->count, 0, 0, sizeof(ExtraFollower_FollowerInfo));
             if (resized)
                 InitializeEntries(array->data + array->count, aiNewSize - array->count);
         }
@@ -1250,7 +1250,7 @@ void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTable
 // ExtraHeadingTarget_SetTarget: copy int from source pointer into field at 0x18.
 // src: reasoned â€” load-then-store shape.
 struct ExtraHeadingTarget {
-    void* f00; void* f08; void* f10;
+    void* f00; void* pNext; void* f10;
     int hTarget;
     void SetTarget(layout::BSPointerHandle_TESObjectREFR* ahTarget);
 };
@@ -1309,9 +1309,9 @@ extern "C" void MagicCaster_StartCast(void* self);
 void MagicCaster_StartReadyImpl(void* self) { MagicCaster_StartCast(self); }
 
 // @f4 0x1400b6a00  bscore/BSTArray.h:346
-struct Swap18 { void* p; uint32_t a; uint32_t pad; uint32_t b; };
+struct Swap18 { void* pBuffer; uint32_t iAllocSize; uint32_t pad; uint32_t iSize; };
 template <class T> inline void Swap2(T& x, T& y) { T t = x; x = y; y = t; }
-void SwapEntryFields(Swap18* x, Swap18* other) { Swap2(other->b, x->b); Swap2(other->a, x->a); Swap2(other->p, x->p); }
+void SwapEntryFields(Swap18* x, Swap18* other) { Swap2(other->iSize, x->iSize); Swap2(other->iAllocSize, x->iAllocSize); Swap2(other->pBuffer, x->pBuffer); }
 
 // @f4 0x1400b6a30  shared/extradata/ExtraDataList.h:860
 namespace ns_ExtraDataList_UnlinkExtra {
@@ -1337,13 +1337,13 @@ struct PresenceBitfield  // src: reasoned
 class BSExtraData;
 struct BaseExtraList  // src: reasoned
 {
-	BSExtraData* head;
-	void* tail;
-	PresenceBitfield* presence;
+	BSExtraData* pHead;
+	void* ppTail;
+	PresenceBitfield* pFlags;
 
 	bool HasType( uint8_t type ) const
 	{
-		return presence && presence->HasType( type );
+		return pFlags && pFlags->HasType( type );
 	}
 };
 
@@ -1363,7 +1363,7 @@ struct ScopedReadLock  // src: reasoned
 struct ExtraDataList  // src: reasoned
 {
 	void* vftable;
-	BaseExtraList extraData;
+	BaseExtraList ExtraData;
 	uint64_t ExtraRWLock;
 
 	void* ExtraDataList_UnlinkExtra( uint8_t type );  // src: reasoned
@@ -1372,9 +1372,9 @@ struct ExtraDataList  // src: reasoned
 void* ExtraDataList::ExtraDataList_UnlinkExtra( uint8_t acType )
 {
 	ScopedReadLock guard( &ExtraRWLock );
-	if ( extraData.HasType( acType ) )
+	if ( ExtraData.HasType( acType ) )
 	{
-		return BaseExtraList_UnlinkExtra( &extraData, acType );
+		return BaseExtraList_UnlinkExtra( &ExtraData, acType );
 	}
 	return nullptr;
 }
@@ -1385,8 +1385,8 @@ struct IteratorOwner;
 
 struct EntryBlock
 {
-    void* entries[32];
-    void* continuation;
+    void* cBuffer[32];
+    void* pNext;
 };
 
 struct EntryIterator
@@ -1414,9 +1414,9 @@ struct IteratorOwner
 
 inline void* ResolvePosition(EntryBlock* block, void* position)
 {
-    if (block && position >= &block->continuation)
+    if (block && position >= &block->pNext)
     {
-        void* continuation = block->continuation;
+        void* continuation = block->pNext;
         if (continuation)
         {
             position = continuation;
@@ -1744,7 +1744,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 struct Shared {
-    long references;  // 00
+    long uiRefCount;  // 00
 };
 extern Shared* spanim_ExtraDataList;
 void BipedAnim_dtor(Shared* object);
@@ -1753,7 +1753,7 @@ void BipedAnim_dtor(Shared* object);
 void atexit_ExtraDataList_GetBiped_spanim()
 {
     Shared* object = spanim_ExtraDataList;
-    if (object && _InterlockedDecrement(&object->references) == 0) {
+    if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         BipedAnim_dtor(object);
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

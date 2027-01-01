@@ -189,19 +189,19 @@ float LerpByFactor(float value, float from, float factor);
 extern const float fCombatPerchAttackTimeMin_uValue_str;
 extern const float fCombatPerchAttackTimeMax_uValue_str;
 
-struct Settings
+struct TESCombatStyle
 {
     uint8_t unk00[0xd8];
-    float   unkD8; // 0xd8
+    float   FlightData_fPerchAttackTimeMult; // 0xd8
 };
 
-Settings* Actor_GetCombatStyle();
+TESCombatStyle* Actor_GetCombatStyle();
 float BSRandom_Float(float a, float b);
 
 float CombatAIFormulas_CalcPerchAttackTime()
 {
-    Settings* pcombatStyle = Actor_GetCombatStyle();
-    return BSRandom_Float(fCombatPerchAttackTimeMin_uValue_str, LerpByFactor(pcombatStyle->unkD8, fCombatPerchAttackTimeMin_uValue_str, fCombatPerchAttackTimeMax_uValue_str));
+    TESCombatStyle* pcombatStyle = Actor_GetCombatStyle();
+    return BSRandom_Float(fCombatPerchAttackTimeMin_uValue_str, LerpByFactor(pcombatStyle->FlightData_fPerchAttackTimeMult, fCombatPerchAttackTimeMin_uValue_str, fCombatPerchAttackTimeMax_uValue_str));
 }
 }   // namespace ns_CombatAIFormulas_CalcPerchAttackTime
 
@@ -275,7 +275,7 @@ namespace ns_CombatAIFormulas_Flight_lambda_5ca2b285_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -287,11 +287,11 @@ bool CombatAIFormulas_Flight_lambda_5ca2b285_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

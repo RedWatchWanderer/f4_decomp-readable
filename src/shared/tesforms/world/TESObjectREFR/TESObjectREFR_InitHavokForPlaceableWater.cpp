@@ -53,7 +53,7 @@ public:
 };
 class CFilter {
 public:
-  unsigned filter;
+  unsigned uiFilter;
 };
 class bhkNPCollisionObject {
 public:
@@ -92,7 +92,7 @@ class ActionArray;
 class Action {
 public:
   enum TYPE { NONE };
-  __m128 linear, angular;
+  __m128 Linear, Angular;
 };
 } // namespace BSCurrent
 using BSCurrent::Action;
@@ -234,12 +234,12 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
         } else {
           Action *paction = BSCurrent_ActionArray_GetFirstActionOfType(actions, Action::NONE, 0);
           if (paction) {
-            __m128 lastAngular = paction->angular;
+            __m128 lastAngular = paction->Angular;
             const __m128 zero = _mm_setzero_ps();
-            if (_mm_movemask_ps(_mm_cmpeq_ps(paction->linear, zero)) == 15)
-              BSCurrent_Velocities_SetVel(linear, paction->linear);
+            if (_mm_movemask_ps(_mm_cmpeq_ps(paction->Linear, zero)) == 15)
+              BSCurrent_Velocities_SetVel(linear, paction->Linear);
             if (_mm_movemask_ps(_mm_cmpeq_ps(lastAngular, zero)) == 15)
-              BSCurrent_Velocities_SetVel(angular, paction->angular);
+              BSCurrent_Velocities_SetVel(angular, paction->Angular);
           }
         }
       }
@@ -266,7 +266,7 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
       if (keywords->methods->HasKeyword(keywords, keyword, 0))
         bhkNPCollisionObject_SetMotionType(pcolObj, hknpMotionPropertiesId::PRESET_KEYFRAMED);
       CFilter bodyFilter = pcolObj->GetCollisionFilterInfo();
-      bodyFilter.filter = (bodyFilter.filter & 0xffffu) | 0x20000u;
+      bodyFilter.uiFilter = (bodyFilter.uiFilter & 0xffffu) | 0x20000u;
       pcolObj->methods->SetCollisionFilterInfo(pcolObj, bodyFilter);
       lock.release();
     }

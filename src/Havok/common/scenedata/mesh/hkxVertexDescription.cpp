@@ -22,16 +22,16 @@ struct hkxVertexDescription {
     unsigned short m_type;
     unsigned short m_usage;
     unsigned int m_byteStride;
-    unsigned char m_numValues;
+    unsigned char m_numElements;
     char pad[11];
     bool operator==(const ElementDecl& o) const {
       return m_type == o.m_type && m_usage == o.m_usage && m_byteOffset == o.m_byteOffset
-          && m_byteStride == o.m_byteStride && m_numValues == o.m_numValues;
+          && m_byteStride == o.m_byteStride && m_numElements == o.m_numElements;
     }
   };
   ElementDecl* m_data;
   int m_size;
-  int m_cap;
+  int m_decls_m_capacityAndFlags;
   bool operator==(const hkxVertexDescription& other) const;
 };
 bool hkxVertexDescription::operator==(const hkxVertexDescription& other) const
@@ -69,46 +69,46 @@ hkArrayBase_hkxVertexDescription_ElementDecl_ctor::hkArrayBase_hkxVertexDescript
 
 // @f4 0x141ac3300  Havok/common/base/types/hkBaseTypes.h:771
 namespace ns_hkEnum_hkxVertexDescription_DataType_unsigned_short_operator_ne {
-struct Object;
-struct Object2;
+struct hkEnum_hkxVertexDescription_DataType_unsigned_short;
+struct hkBool;
 
-struct Object
+struct hkEnum_hkxVertexDescription_DataType_unsigned_short
 {
-    unsigned short m0; // +0x0
+    unsigned short m_storage; // +0x0
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkEnum_hkxVertexDescription_DataType_unsigned_short_operator_ne(Object* apArg1, Object2* apArg2, unsigned short e)
+hkBool* hkEnum_hkxVertexDescription_DataType_unsigned_short_operator_ne(hkEnum_hkxVertexDescription_DataType_unsigned_short* apArg1, hkBool* apArg2, unsigned short e)
 {
-    apArg2->m0 = (apArg1->m0 != e);
+    apArg2->m_bool = (apArg1->m_storage != e);
     return apArg2;
 }
 }   // namespace ns_hkEnum_hkxVertexDescription_DataType_unsigned_short_operator_ne
 
 // @f4 0x141ac3310  Havok/common/base/types/hkBaseTypes.h:771
 namespace ns_hkEnum_hkxVertexDescription_DataUsage_unsigned_short_operator_ne {
-struct Object;
-struct Object2;
+struct hkEnum_hkxVertexDescription_DataUsage_unsigned_short;
+struct hkBool;
 
-struct Object
+struct hkEnum_hkxVertexDescription_DataUsage_unsigned_short
 {
-    unsigned short m0; // +0x0
+    unsigned short m_storage; // +0x0
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkEnum_hkxVertexDescription_DataUsage_unsigned_short_operator_ne(Object* apArg1, Object2* apArg2, unsigned short e)
+hkBool* hkEnum_hkxVertexDescription_DataUsage_unsigned_short_operator_ne(hkEnum_hkxVertexDescription_DataUsage_unsigned_short* apArg1, hkBool* apArg2, unsigned short e)
 {
-    apArg2->m0 = (apArg1->m0 != e);
+    apArg2->m_bool = (apArg1->m_storage != e);
     return apArg2;
 }
 }   // namespace ns_hkEnum_hkxVertexDescription_DataUsage_unsigned_short_operator_ne

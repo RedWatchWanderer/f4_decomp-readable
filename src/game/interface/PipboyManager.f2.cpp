@@ -245,7 +245,7 @@ struct LockGuard {
 
 struct Global8D0898 {
     uint64_t pad00[0x1e0 / 8];
-    uint32_t m1e0;
+    uint32_t uiMenuMode;
 };
 
 struct GlobalAA4388 {
@@ -257,34 +257,34 @@ struct GlobalEB28 {
 };
 
 struct MsgC20420 {
-    float f00;
+    float fTime;
     uint32_t pad04;
     uint64_t pad08;
     uint64_t m10;
-    uint32_t m18;
+    uint32_t FadeNodeDepth;
     uint32_t pad1c;
 };
 
 struct Target0C20420 {
     uint64_t pad00[5];
     uint32_t pad28;
-    float m2c;           // +0x2c
-    float m30;           // +0x30
+    float NewInput_x;           // +0x2c
+    float NewInput_y;           // +0x30
     uint32_t pad34;
     uint32_t pad38[(0x1ac - 0x38) / 4];
     uint8_t m1ac[0x18];  // +0x1ac
-    uint8_t m1c4;        // +0x1c4
+    uint8_t bPipboyExamineMode;        // +0x1c4
     uint8_t pad1c5;
     uint16_t pad1c6;
     uint64_t pad1c8;
-    uint8_t m1d0;        // +0x1d0
+    uint8_t bPipboyActive_OptionalValue_AlignedBuffer;        // +0x1d0
     uint8_t pad1d1;
     uint16_t pad1d2;
-    BSSpinLock lock1d4;  // +0x1d4
+    BSSpinLock bPipboyActive_DataLock;  // +0x1d4
     uint32_t pad1dc;
     uint8_t pad1e0;
-    uint8_t m1e1;        // +0x1e1
-    uint8_t m1e2;        // +0x1e2
+    uint8_t bAutoSaveOnClose;        // +0x1e1
+    uint8_t _PipboyMenuCloseQueued;        // +0x1e2
 };
 
 extern "C" {
@@ -312,27 +312,27 @@ extern "C" {
 void match(Target0C20420* self) {
     uint8_t flag;
     {
-        LockGuard guard(&self->lock1d4);
-        flag = self->m1d0;
+        LockGuard guard(&self->bPipboyActive_DataLock);
+        flag = self->bPipboyActive_OptionalValue_AlignedBuffer;
     }
     if (flag) {
-        if (!self->m1c4 || sqrtf(self->m2c * self->m2c + self->m30 * self->m30) == 0.0f) {
-            if (!self->m1c4) {
-                self->m2c = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
-                self->m30 = BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
+        if (!self->bPipboyExamineMode || sqrtf(self->NewInput_x * self->NewInput_x + self->NewInput_y * self->NewInput_y) == 0.0f) {
+            if (!self->bPipboyExamineMode) {
+                self->NewInput_x = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
+                self->NewInput_y = BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y;
             }
             PipboyManager_SmoothInput(self);
             PipboyManager_SetInputGraphVariables(self);
         }
         Global8D0898* g = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-        if (g->m1e0 > 0 && !UI_GetMenuOpen_BSFixedString(g, InterfaceStrings_QPauseMenu())) {
+        if (g->uiMenuMode > 0 && !UI_GetMenuOpen_BSFixedString(g, InterfaceStrings_QPauseMenu())) {
             typedef void (*VFn4F8)(GlobalAA4388*, float);
             ((VFn4F8)pPlayer_2->vtbl[0x4f8 / 8])(pPlayer_2, appTimer_fRealTimeDelta);
             MsgC20420 msg;
             msg.pad08 = 0;
             msg.m10 = 1;
-            msg.m18 = 0;
-            msg.f00 = fCellAppTime;
+            msg.FadeNodeDepth = 0;
+            msg.fTime = fCellAppTime;
             typedef void* (*VFn458)(GlobalAA4388*, uint8_t);
             void* pplayer3D = ((VFn458)pPlayer_2->vtbl[0x458 / 8])(pPlayer_2, 1);
             if (pplayer3D) {
@@ -342,27 +342,27 @@ void match(Target0C20420* self) {
             ((VFn18)BSTSingletonSDMBase_pinstanceS_PlayerCamera->vtbl[0x18 / 8])(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
         }
     } else {
-        if (self->m1e1) {
+        if (self->bAutoSaveOnClose) {
             BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, BGSSaveLoadManager::QUEUED_AUTO_SAVE);
             uiAutoSaveTime = appTimer_uiLastTime;
-            self->m1e1 = 0;
+            self->bAutoSaveOnClose = 0;
         }
     }
-    if (self->m1e2) {
+    if (self->_PipboyMenuCloseQueued) {
         BSUIMessageData_SendUIBoolMessage(InterfaceStrings_QPipboyMenu(), UIMT_HIDE, 1);
-        self->m1e2 = 0;
+        self->_PipboyMenuCloseQueued = 0;
     }
     PipboyRadioController_UpdateStationChase(self->m1ac);
 }
 
 // @f4 0x140c20fb0  game/interface/PipboyManager.cpp:974
 namespace ns_PipboyManager_SetInputGraphVariables {
-struct StickPoint {
+struct BSTPoint2_float_BSTPointDefaultOps_float {
   float x, y;
 
-  StickPoint(float horizontal, float vertical) : x(horizontal), y(vertical) {}
-  StickPoint(const StickPoint &p) : x(p.x), y(p.y) {}
-  StickPoint &operator*=(float factor) {
+  BSTPoint2_float_BSTPointDefaultOps_float(float horizontal, float vertical) : x(horizontal), y(vertical) {}
+  BSTPoint2_float_BSTPointDefaultOps_float(const BSTPoint2_float_BSTPointDefaultOps_float &p) : x(p.x), y(p.y) {}
+  BSTPoint2_float_BSTPointDefaultOps_float &operator*=(float factor) {
     x *= factor;
     y *= factor;
     return *this;
@@ -374,18 +374,18 @@ struct StickPoint {
   static float magnitude(float x, float y) { return sqrtf(x * x + y * y); }
 };
 
-inline StickPoint unitDirection(const StickPoint &p) {
+inline BSTPoint2_float_BSTPointDefaultOps_float unitDirection(const BSTPoint2_float_BSTPointDefaultOps_float &p) {
   const float &horizontal = p.x;
   const float &vertical = p.y;
-  StickPoint d(horizontal, vertical);
-  float scale = 1.0f / StickPoint::magnitude(horizontal, vertical);
+  BSTPoint2_float_BSTPointDefaultOps_float d(horizontal, vertical);
+  float scale = 1.0f / BSTPoint2_float_BSTPointDefaultOps_float::magnitude(horizontal, vertical);
   d *= scale;
   return d;
 }
 
 struct PipboyManager {
   char inputState[0x24];
-  StickPoint InputVector;
+  BSTPoint2_float_BSTPointDefaultOps_float InputVector;
     void SetInputGraphVariables();
 };
 
@@ -395,7 +395,7 @@ struct PlayerReference {
   AnimationGraphHolder graph;
 };
 struct ParameterName {
-  const char *value;
+  const char *pData;
 };
 extern PlayerReference *pPlayer_2;
 extern ParameterName strPipboyInputMagnitude, strPipboyInputX, strPipboyInputY, strPipboyInputXScaled,
@@ -405,8 +405,8 @@ void IAnimationGraphManagerHolder_SetGraphVariable_float(AnimationGraphHolder *,
 
 // Publishes the Pip-Boy input axes and heading to the player animation graph.
 void PipboyManager::SetInputGraphVariables() {
-  StickPoint &axis = InputVector;
-  if (StickPoint::magnitude(axis.x, axis.y) < 0.01 || _isnan(axis.x) ||
+  BSTPoint2_float_BSTPointDefaultOps_float &axis = InputVector;
+  if (BSTPoint2_float_BSTPointDefaultOps_float::magnitude(axis.x, axis.y) < 0.01 || _isnan(axis.x) ||
       _isnan(axis.y)) {
     axis.x = axis.y = 0.0f;
   } else {
@@ -425,10 +425,10 @@ void PipboyManager::SetInputGraphVariables() {
   IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strPipboyInputYScaled, fPipboyRotationInputScalar_uValue_str * axis.y);
 
   float angle;
-  if (StickPoint(axis.x, axis.y).length() == 0.0f) {
+  if (BSTPoint2_float_BSTPointDefaultOps_float(axis.x, axis.y).length() == 0.0f) {
     IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer_2->graph, strZeroToOneAngle, 0.0f);
   } else {
-    StickPoint direction = unitDirection(axis);
+    BSTPoint2_float_BSTPointDefaultOps_float direction = unitDirection(axis);
     angle =
         (atan2f(direction.x, direction.y) - -3.14159274f) * 0.159154937f + 0.5f;
     if (angle > 1.0f)

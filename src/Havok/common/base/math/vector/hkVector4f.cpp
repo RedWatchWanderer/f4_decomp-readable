@@ -15,9 +15,9 @@
 // @f4 0x1416540a0  Havok/common/base/math/vector/hkVector4f.cpp:12
 struct Matrix
 {
-    __m128 row0;
-    __m128 row1;
-    __m128 row2;
+    __m128 m_col0;
+    __m128 m_col1;
+    __m128 m_col2;
 };
 
 void hkVector4f_setRotatedDir_hkMatrix3f(__m128* output, const Matrix* matrix, const __m128* vector)
@@ -26,9 +26,9 @@ void hkVector4f_setRotatedDir_hkMatrix3f(__m128* output, const Matrix* matrix, c
     __m128 y = _mm_shuffle_ps(v, v, 0x55);
     __m128 x = _mm_shuffle_ps(v, v, 0);
     __m128 z = _mm_shuffle_ps(v, v, 0xaa);
-    y = _mm_mul_ps(y, matrix->row1);
-    x = _mm_mul_ps(x, matrix->row0);
-    z = _mm_mul_ps(z, matrix->row2);
+    y = _mm_mul_ps(y, matrix->m_col1);
+    x = _mm_mul_ps(x, matrix->m_col0);
+    z = _mm_mul_ps(z, matrix->m_col2);
     y = _mm_add_ps(y, x);
     y = _mm_add_ps(y, z);
     *output = y;

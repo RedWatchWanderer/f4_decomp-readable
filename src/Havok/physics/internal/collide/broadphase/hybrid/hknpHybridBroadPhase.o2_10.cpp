@@ -27,7 +27,7 @@ public:
   class NodeManager {
   public:
     hkArray<Node> m_nodes;
-    hkArray<Index> m_freeNodes;
+    hkArray<Index> m_freeList;
     Node *newNode(Index &newNodeIdx);
   } m_nodeManager;
   Index m_rootNodeIdx;
@@ -104,22 +104,22 @@ struct Record
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_shape;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint32_t unk68;
-    uint32_t unk6c;
+    uint32_t m_motionId;
+    uint32_t m_broadPhaseId;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
+    uint64_t m_motionToBodyRotation;
+    uint64_t m_userData;
 };
 
 void hknpHybridBroadPhaseUtils_removeFromLeaf(uint32_t* index, int mode, Record* records, void* context, uint32_t value);
 
 void hknpHybridBroadPhaseUtils_removeBody(void* tree, uint32_t idx, Record* bodies)
 {
-    uint32_t leafIndex = bodies[idx].unk6c & 0x1fffffff;
+    uint32_t leafIndex = bodies[idx].m_broadPhaseId & 0x1fffffff;
     hknpHybridBroadPhaseUtils_removeFromLeaf(&idx, 1, bodies, tree, leafIndex);
 }

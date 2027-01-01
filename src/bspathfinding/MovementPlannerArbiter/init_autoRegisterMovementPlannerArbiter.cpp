@@ -4,7 +4,7 @@
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString(const char* str);
 };
 
@@ -20,7 +20,7 @@ public:
 
 struct BSTScatterTable {
     uint8_t pad[0x318];
-    void* entries;
+    void* pTable;
 };
 
 struct BSTFactoryManager {
@@ -44,14 +44,14 @@ void BSTScatterTableBase_Rehash_MovementArbiter(BSTScatterTable* table);
 
 static inline uint32_t HashFixedString(const BSFixedString& str) {
     uint32_t crc;
-    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.pData), 0);
     return crc;
 }
 
 static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key, void* const& value) {
     uint32_t hash = HashFixedString(key);
     NoOpPreviousValueFunctor functor;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(table, table->entries, hash, key, value, functor)) {
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerArbiter(table, table->pTable, hash, key, value, functor)) {
         BSTScatterTableBase_Rehash_MovementArbiter(table);
     }
 }

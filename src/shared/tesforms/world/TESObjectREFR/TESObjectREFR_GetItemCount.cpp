@@ -136,8 +136,8 @@ TESContainer* TESForm_GetFormComponent_2(const TESBoundObject* apForm, unsigned 
 // the captures of the lambda TESObjectREFR::ForEachInventoryItem hands to TESContainer::ForEachContainerObject
 template<class Functor> struct ContainerObjectClosure   // src: reasoned (the lambda's capture block)
 {
-    BGSInventoryItem& rScratchItem;   // 0x0
-    const Functor& rFunctor;   // 0x8
+    BGSInventoryItem& ritem;   // 0x0
+    const Functor& arFunctor;   // 0x8
 };
 
 struct lambda_12f4dc6f0acd1375e8369e306765b120;
@@ -196,9 +196,9 @@ struct lambda_12f4dc6f0acd1375e8369e306765b120
 // The lambda that adds up the items of every form in a form list (its body is in ForEachInList's own copy).
 struct lambda_254f362c49dba66913343643f266571f
 {
-    unsigned int& ruiCount;   // 0x0
-    TESObjectREFR* pThis;   // 0x8
-    bool& rbCountComponents;   // 0x10
+    unsigned int& uicount;   // 0x0
+    TESObjectREFR* __this;   // 0x8
+    bool& abCountComponents;   // 0x10
 };
 
 // How many of an item (a keyword, a component, an object, a form list or a reference) the reference holds; with no

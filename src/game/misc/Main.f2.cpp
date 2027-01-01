@@ -14,20 +14,20 @@ public:
     void GetCursorConstraints(float& afLeft, float& afRight, float& afTop, float& afBottom);
 
     bool HasCursorConstraints() const {
-        return fConstraintLeft != 0.0f || fConstraintRight != 0.0f || fConstraintTop != 0.0f || fConstraintBottom != 0.0f;
+        return fLeftConstraintPct != 0.0f || fRightConstraintPct != 0.0f || fTopConstraintPct != 0.0f || fBottomConstraintPct != 0.0f;
     }
 
     uint8_t aUnknown[0x24];
-    int32_t iCursorX;
-    int32_t iCursorY;
+    int32_t iCursorPosX;
+    int32_t iCursorPosY;
     uint8_t aUnknown2[0x10];
-    float fConstraintLeft;
-    float fConstraintRight;
-    float fConstraintTop;
-    float fConstraintBottom;
-    uint32_t uiUnknown4C;
-    uint32_t uiShowCount;
-    bool bSetCursorPosition;
+    float fLeftConstraintPct;
+    float fRightConstraintPct;
+    float fTopConstraintPct;
+    float fBottomConstraintPct;
+    uint32_t fGamepadCursorSpeed;
+    uint32_t uiRegisteredCursors;
+    bool bForceOSCursorPos;
 };
 
 // The renderer's window data (only what this unit uses).
@@ -57,16 +57,16 @@ void Main::Run_WindowsMessageLoop() {
     memset(&msg, 0, sizeof(msg));
     HWND hgameWindow = appMain->hWnd;
     bool bshouldClipCursor = !BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && GetActiveWindow() == hgameWindow && !bBackgroundMouse_G_uValue_str &&
-                       (BSTSingletonSDMBase_pinstanceS_MenuCursor->uiShowCount <= 0 || BSTSingletonSDMBase_pinstanceS_MenuCursor->HasCursorConstraints());
+                       (BSTSingletonSDMBase_pinstanceS_MenuCursor->uiRegisteredCursors <= 0 || BSTSingletonSDMBase_pinstanceS_MenuCursor->HasCursorConstraints());
     RECT rcOldClip;
     if (!bBackgroundMouse_G_uValue_str) {
         MenuCursor* pCursor = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-        bool bSetPosition = pCursor->bSetCursorPosition;
-        pCursor->bSetCursorPosition = false;
+        bool bSetPosition = pCursor->bForceOSCursorPos;
+        pCursor->bForceOSCursorPos = false;
         if (bSetPosition) {
             POINT kPoint;
-            kPoint.x = BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorX;
-            kPoint.y = BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorY;
+            kPoint.x = BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosX;
+            kPoint.y = BSTSingletonSDMBase_pinstanceS_MenuCursor->iCursorPosY;
             ClientToScreen(hgameWindow, &kPoint);
             SetCursorPos(kPoint.x, kPoint.y);
         }
@@ -75,7 +75,7 @@ void Main::Run_WindowsMessageLoop() {
             RECT rcClip;
             GetWindowRect(hgameWindow, &rcClip);
             MenuCursor* pMenuCursor = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-            if (pMenuCursor->uiShowCount <= 0) {
+            if (pMenuCursor->uiRegisteredCursors <= 0) {
                 float fWidth = (float)BSGraphics_gState_uiScreenWidth;
                 rcClip.left += (int)(fWidth * 0.25f);
                 float fHeight = (float)BSGraphics_gState_uiScreenHeight;
@@ -119,9 +119,9 @@ struct NiColor {
   NiColor() : r(0), g(0), b(0) {}
 };
 struct NiTransform {
-  float rotation[3][4];
-  NiPoint3 translate;
-  float scale;
+  float m_Rotate[3][4];
+  NiPoint3 m_Translate;
+  float m_fScale;
 };
 struct NiAVObject {
   char sceneState[0x70];
@@ -133,11 +133,11 @@ struct Sun {
 };
 namespace NVGodrays {
 struct MediumSettings {
-  NiColor scattering, absorption, emission;
-  float anisotropy, density;
+  NiColor vScatterAir, vScatterFwd, vScatterBack;
+  float fScatterFwdPhase, fScatterBackPhase;
 };
 struct PostprocessSettings {
-  float intensity;
+  float fIntensity;
 };
 } // namespace NVGodrays
 struct Sky {
@@ -163,13 +163,13 @@ struct SceneGraph {
   char viewState[0x140];
   NiCamera *camera;
 };
-struct SunEffect {
+struct ImageSpaceEffectSunbeams {
   char state[8];
-  bool enabled;
+  bool bIsActive;
 };
 struct EffectList {
   char state[0x10];
-  SunEffect *sunEffect;
+  ImageSpaceEffectSunbeams *sunEffect;
 };
 struct Effects {
   char state[0x18];
@@ -198,11 +198,11 @@ void Main::OnIdle_UpdateSky() const {
   if ((bInMenuMode && !bInDialog) || bFreezeTime || !tes_2 ||
       !tes_2->pSky)
     return;
-  SunEffect *psunbeams = ImageSpaceManager_pInstance->effects->sunEffect;
+  ImageSpaceEffectSunbeams *psunbeams = ImageSpaceManager_pInstance->effects->sunEffect;
   if (ImageSpaceEffectSunbeams_bEnabled && !tes_2->pInteriorCell &&
       tes_2->pSky->pSun) {
     NiPoint3 sunpos =
-        tes_2->pSky->pSun->spSunGlareNode->m_kWorld.translate;
+        tes_2->pSky->pSun->spSunGlareNode->m_kWorld.m_Translate;
     NiPoint2 tpos;
     Main_spWorldRoot->camera->WorldPtToScreenPt(sunpos, tpos.x, tpos.y, 0.00001f);
     if (tpos.x >= 0 && tpos.x <= 1 && tpos.y >= 0 && tpos.y <= 1) {
@@ -213,7 +213,7 @@ void Main::OnIdle_UpdateSky() const {
       }
       ImageSpaceEffectSunbeams_SunPos = tpos;
       ImageSpaceEffectSunbeams_GlareColor = tes_2->pSky->SkyColor[15];
-      psunbeams->enabled = true;
+      psunbeams->bIsActive = true;
     } else {
       if (ImageSpaceEffectSunbeams_fIntensity > 0) {
         ImageSpaceEffectSunbeams_fIntensity -= 0.05f;
@@ -221,9 +221,9 @@ void Main::OnIdle_UpdateSky() const {
           ImageSpaceEffectSunbeams_fIntensity = 0;
       }
       if (ImageSpaceEffectSunbeams_fIntensity == 0)
-        psunbeams->enabled = false;
+        psunbeams->bIsActive = false;
       else
-        psunbeams->enabled = true;
+        psunbeams->bIsActive = true;
     }
   }
   tes_2->pSky->Update(Main_fFrameAnimTime);
@@ -308,21 +308,21 @@ unsigned ArrayPartitionRecursive(BSTArray<ActorEntry, BSTArrayHeapAllocator>& ar
 struct MenuCursor_HasCursorConstraints_Struct
 {
     uint8_t unk00[0x3c];
-    float field_3c;
-    float field_40;
-    float field_44;
-    float field_48;
+    float fLeftConstraintPct;
+    float fRightConstraintPct;
+    float fTopConstraintPct;
+    float fBottomConstraintPct;
 };
 
 extern "C" bool MenuCursor_HasCursorConstraints(MenuCursor_HasCursorConstraints_Struct* self)
 {
-    if (self->field_3c == 0.0f)
+    if (self->fLeftConstraintPct == 0.0f)
     {
-        if (self->field_40 == 0.0f)
+        if (self->fRightConstraintPct == 0.0f)
         {
-            if (self->field_44 == 0.0f)
+            if (self->fTopConstraintPct == 0.0f)
             {
-                if (self->field_48 == 0.0f)
+                if (self->fBottomConstraintPct == 0.0f)
                 {
                     return false;
                 }

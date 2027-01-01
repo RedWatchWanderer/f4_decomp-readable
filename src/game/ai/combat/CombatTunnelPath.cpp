@@ -213,10 +213,10 @@ typedef void (*release_t)(RefCounted*);
 
 extern "C" __declspec(noalias) void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
 
-struct SmartPtr
+struct CombatHandlePtr_Actor
 {
-    void* ptr; // +0x0
-    void* extra; // +0x8
+    void* spObject; // +0x0
+    void* pObject; // +0x8
 };
 
 void CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(void* __restrict ctrl, void* formal)
@@ -224,11 +224,11 @@ void CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(void* __res
     uint64_t spactorValue;
     {
         uint32_t handle;
-        SmartPtr spactor;
+        CombatHandlePtr_Actor spactor;
         handle = ((fields::CombatTunnelPathController *)ctrl)->hActor_iBits;
-        spactor.ptr = 0;
+        spactor.spObject = 0;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &spactor);
-        spactorValue = (uint64_t)spactor.ptr;
+        spactorValue = (uint64_t)spactor.spObject;
     }
     if (spactorValue != 0)
     {
@@ -433,7 +433,7 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
-    T* ptr;
+    T* pPtr;
 };
 
 // src: RTTI
@@ -575,7 +575,7 @@ extern LookupTable* tes_2;  // the table looked in
 // src: reasoned name. What the lookup finds: its flags word at +0x7c.
 struct FoundRecord7C {
     char unk00[0x7c];
-    uint32_t flags;  // 7C
+    uint32_t uiFlags;  // 7C
 };
 
 FoundRecord7C* TES_GetMaterial(LookupTable* table, void* key);  // finds the record for the key
@@ -583,7 +583,7 @@ FoundRecord7C* TES_GetMaterial(LookupTable* table, void* key);  // finds the rec
 // Whether flag bit 2 of the record is set.
 inline bool HasFlag2(FoundRecord7C* record)
 {
-    return (record->flags >> 2) & 1;
+    return (record->uiFlags >> 2) & 1;
 }
 
 // src: reasoned name. Whether the key's record exists and has flag bit 2.
@@ -1003,7 +1003,7 @@ public:
     }
 
     char* pBuffer;              // 00
-    uint32_t uiCapacity;        // 08
+    uint32_t uiBufferSize;        // 08
     uint32_t uiSize;            // 0c
 };
 
@@ -1261,7 +1261,7 @@ public:
     }
 
     char* pBuffer;              // 00
-    uint32_t uiCapacity;        // 08
+    uint32_t uiBufferSize;        // 08
     uint32_t uiSize;            // 0c
 };
 
@@ -1303,8 +1303,8 @@ extern float AITimer_fTimer;  // the current game time, in seconds
 
 // src: reasoned name. A value stamped with the time it was taken.
 struct TimedValue {
-    float time;   // 00
-    float value;  // 04
+    float fStartTime;   // 00
+    float fTargetTime;  // 04
 };
 
 void CombatBlackboard_Set_AITimer(void* owner, void* key, const TimedValue* entry);  // records the entry
@@ -1313,8 +1313,8 @@ void CombatBlackboard_Set_AITimer(void* owner, void* key, const TimedValue* entr
 void CombatBlackboard_Set_AITimer_float(void* owner, void* arKey, const float* arData)
 {
     TimedValue entry;
-    entry.time = AITimer_fTimer;
-    entry.value = *arData;
+    entry.fStartTime = AITimer_fTimer;
+    entry.fTargetTime = *arData;
     CombatBlackboard_Set_AITimer(owner, arKey, &entry);
 }
 
@@ -1322,7 +1322,7 @@ void CombatBlackboard_Set_AITimer_float(void* owner, void* arKey, const float* a
 namespace ns_AutoRegisterCombatObject_CombatTunnelPathController_ctor {
 struct Manager {
     char field_0000[0x3018];
-    void* table;
+    void* pTable;
 };
 
 struct Holder {
@@ -1357,7 +1357,7 @@ Registrant* AutoRegisterCombatObject_CombatTunnelPathController_ctor(Registrant*
     Manager* manager = &BSTSingletonImplicit_QInstance_CombatObjectBase()->manager;
     BSCRC32_GenerateCRC_2(&handle, id, 0);
     id = handle;
-    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->table, id, &key, &target, &extra)) {
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(manager, manager->pTable, id, &key, &target, &extra)) {
         BSTScatterTableBase_Rehash_CombatObjectBase_512(manager);
     }
     object->vtable = &AutoRegisterCombatObject_CombatTunnelPathController_vftable;
@@ -1550,7 +1550,7 @@ struct NiRefObject
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    long referenceCount;
+    long m_uiRefCount;
 };
 
 struct CombatPathController : NiRefObject
@@ -1563,7 +1563,7 @@ void CombatObjectBase_dtor(NiRefObject* owner);
 void CombatPathController_dtor(CombatPathController* owner)
 {
     NiRefObject* object = owner->spNextController;
-    if (object && !_InterlockedDecrement(&object->referenceCount))
+    if (object && !_InterlockedDecrement(&object->m_uiRefCount))
     {
         object->DeleteThis();
     }
@@ -2171,26 +2171,26 @@ void* CombatPathStartedEvent_QPath(MemberOwner8* owner)
 // src: reasoned name. An object with a uint32_t field at +0x420.
 struct FieldHolder_u32_420 {
     char unk00[0x420];
-    uint32_t field;  // 420
+    uint32_t eSupportLayer;  // 420
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 uint32_t bhkCharacterController_QSupportLayer(const FieldHolder_u32_420* holder)
 {
-    return holder->field;
+    return holder->eSupportLayer;
 }
 
 // @f4 0x1409bbc50  bshavok/bhkCharacterController.h:719
 // src: reasoned name. An object with a uint32_t field at +0x41c.
 struct FieldHolder_u32_41c {
     char unk00[0x41c];
-    uint32_t field;  // 41c
+    uint32_t eSupportMaterial;  // 41c
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 uint32_t bhkCharacterController_QSupportMaterial(const FieldHolder_u32_41c* holder)
 {
-    return holder->field;
+    return holder->eSupportMaterial;
 }
 
 // @f4 0x1409bbc60  game/ai/combat/CombatBlackboard.inl:479
@@ -2208,16 +2208,16 @@ public:
     void CombatPathingRequest_SetFlag(uint32_t mask, bool set);
 
     char unk000[0x144];
-    uint32_t flags;  // 144
+    uint32_t Flags;  // 144
 };
 
 // Sets or clears the given flags.
 void FlaggedObject144::CombatPathingRequest_SetFlag(uint32_t mask, bool set)
 {
     if (set) {
-        flags |= mask;
+        Flags |= mask;
     } else {
-        flags &= ~mask;
+        Flags &= ~mask;
     }
 }
 
@@ -2245,14 +2245,14 @@ void CombatTunnelPathController::CombatTunnelPathController_SetFlag(int aFlags, 
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x144];
-    uint32_t flags;  // 144
+    uint32_t Flags;  // 144
 };
 
 // src: reasoned name. Stores the 2-bit value in the top bits of the flags.
 void CombatPathingRequest_SetSearchType(Record* record, uint32_t value)
 {
-    record->flags &= 0x3FFFFFFF;
-    record->flags |= value << 30;
+    record->Flags &= 0x3FFFFFFF;
+    record->Flags |= value << 30;
 }
 
 // @f4 0x1409bbcc0  game/ai/combat/CombatPath.h:661

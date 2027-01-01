@@ -60,12 +60,12 @@ public:
 class NiMatrix3
 {
 public:
-    NiPoint4 entry[3];
+    NiPoint4 m_pEntry[3];
     NiMatrix3& operator=(const NiMatrix3& arOther)
     {
-        entry[0] = arOther.entry[0];
-        entry[1] = arOther.entry[1];
-        entry[2] = arOther.entry[2];
+        m_pEntry[0] = arOther.m_pEntry[0];
+        m_pEntry[1] = arOther.m_pEntry[1];
+        m_pEntry[2] = arOther.m_pEntry[2];
         return *this;
     }
 };
@@ -94,10 +94,10 @@ class NiQuaternion
 public:
     void ToRotation(NiMatrix3& arMatrix) const;
 
-    float w;
-    float x;
-    float y;
-    float z;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 
@@ -175,9 +175,9 @@ public:
     }
 
     uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
+    uint64_t m_kName;   // meaning unknown
+    uint64_t m_spControllers;   // meaning unknown
+    uint64_t pExtra;   // meaning unknown
     NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
@@ -211,7 +211,7 @@ public:
 
     // NiTObjectArray<NiPointer<NiAVObject> > m_kChildren (24 bytes), not used here.
     uint64_t uiUnknown120;   // meaning unknown
-    uint64_t uiUnknown128;   // meaning unknown
+    uint64_t m_kChildren_m_pBase;   // meaning unknown
     uint64_t uiUnknown130;   // meaning unknown
     unsigned int DirtyState;
     float fMeshLODFadeAmount;
@@ -297,7 +297,7 @@ namespace ns_BSConnectPoint_Parents_CreateObject {
 class BSFixedString {
 public:
     BSFixedString(const char*);
-    const char* data;
+    const char* pData;
 };
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern char MemoryManager_Instance_cbuffer[];
@@ -552,7 +552,7 @@ public:
 class NiNode : public NiAVObject {
 public:
   char nodeData[0x134 - sizeof(NiAVObject)];
-  unsigned short m_usChildCount;
+  unsigned short m_kChildren_m_usESize;
 };
 extern BSFixedString BSConnectPoint_Parents_TagS;
 
@@ -593,43 +593,43 @@ public:
 extern bool bhkUtilFunctions_RecalcPhysicsSystem_BSScrapArray_NiAVObject(const BoneArray &arArray) throw();
 
 struct BSFlattenedBoneRef {
-  NiAVObject *pObject;
-  int iIndex;
+  NiAVObject *spBaseObj;
+  int iBone;
 };
-struct KillEntry {
-  NiAVObject *key;
-  BSFlattenedBoneRef value;
-  KillEntry *next;
+struct BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef {
+  NiAVObject *Key;
+  BSFlattenedBoneRef Value;
+  BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef *pNext;
 };
-struct KillMap {
+struct BSTStaticHashMap_NiPointer_NiAVObject_BSFlattenedBoneRef_256 {
   char header[0xc];
-  unsigned capacity;
+  unsigned uiSize;
   char storage[0x2020 - 0x10];
-  KillEntry *entries;
+  BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef *pTable;
   struct iterator {
-    KillEntry *cur, *end;
-    iterator(KillEntry *c, KillEntry *e) : cur(c), end(e) {}
-    KillEntry &operator*() const { return *cur; }
-    bool AtEmpty() const { return cur < end && !cur->next; }
+    BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef *cur, *end;
+    iterator(BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef *c, BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef *e) : cur(c), end(e) {}
+    BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef &operator*() const { return *cur; }
+    bool AtEmpty() const { return cur < end && !cur->pNext; }
     void operator++() {
       do
         ++cur;
-      while (cur < end && !cur->next);
+      while (cur < end && !cur->pNext);
     }
     bool operator!=(const iterator &rhs) const { return cur != rhs.cur; }
   };
   iterator begin() const {
     iterator it(0, 0);
-    if (entries) {
-      it.end = entries + capacity;
-      it.cur = entries;
+    if (pTable) {
+      it.end = pTable + uiSize;
+      it.cur = pTable;
       while (it.AtEmpty())
         ++it.cur;
     }
     return it;
   }
   iterator end() const {
-    KillEntry *last = entries ? entries + capacity : 0;
+    BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef *last = pTable ? pTable + uiSize : 0;
     return iterator(last, last);
   }
 };
@@ -642,8 +642,8 @@ struct KillBoneFunctor {
   BoneArray &physicsBoneA;
 };
 struct CollectBoneFunctor {
-  KillBoneFunctor *pOuter;
-  NiNode **ppTarget;
+  KillBoneFunctor *__this;
+  NiNode **pdestNode;
   BoneArray &physicsBoneA;
 };
 extern void NiNode_ForEachChild_lambda_c6a322de(NiAVObject *apRoot, const CollectBoneFunctor &arFunctor) throw();
@@ -651,7 +651,7 @@ extern void NiNode_ForEachChild_lambda_c6a322de(NiAVObject *apRoot, const Collec
 namespace BSConnectPoint {
 class SkinAttach {
 public:
-  KillMap kKillMap;
+  BSTStaticHashMap_NiPointer_NiAVObject_BSFlattenedBoneRef_256 kKillMap;
   void *spOriginData;
   NiNode *KillOldBones(NiNode *apSource, bool &arbKeptAnyBones);
 };
@@ -662,12 +662,12 @@ NiNode *SkinAttach::KillOldBones(NiNode *apSource, bool &arbKeptAnyBones) {
   arbKeptAnyBones = true;
   {
     KillBoneFunctor kill = {this, physicsBoneA};
-    for (KillEntry &entry : kKillMap) {
-      NiAVObject *pOld = entry.key;
+    for (BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef &entry : kKillMap) {
+      NiAVObject *pOld = entry.Key;
       if (pOld) {
         NiNode *pOldNode = pOld->IsNode();
-        if (pOldNode && entry.value.iIndex < 0) {
-          NiNode *pNewNode = entry.value.pObject->IsNode();
+        if (pOldNode && entry.Value.iBone < 0) {
+          NiNode *pNewNode = entry.Value.spBaseObj->IsNode();
           if (pNewNode) {
             CollectBoneFunctor collect = {&kill, &pNewNode, kill.physicsBoneA};
             NiNode_ForEachChild_lambda_c6a322de(pOldNode, collect);
@@ -679,7 +679,7 @@ NiNode *SkinAttach::KillOldBones(NiNode *apSource, bool &arbKeptAnyBones) {
       }
     }
   }
-  if (!apSource->m_usChildCount && !apSource->GetExtraData(BSConnectPoint_Parents_TagS)) {
+  if (!apSource->m_kChildren_m_usESize && !apSource->GetExtraData(BSConnectPoint_Parents_TagS)) {
     NiNode *pParent = apSource->m_pkParent;
     pParent->DetachChild(apSource);
     apSource = pParent;

@@ -22,8 +22,8 @@ public:
 class NiColorA
 {
 public:
-    float m_fR; float m_fG; float m_fB; float m_fAlpha;
-    NiColorA() : m_fR(0.0f), m_fG(0.0f), m_fB(0.0f), m_fAlpha(0.0f) {}
+    float r; float g; float b; float a;
+    NiColorA() : r(0.0f), g(0.0f), b(0.0f), a(0.0f) {}
 };
 
 class NiColorKey : public NiAnimationKey

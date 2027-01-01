@@ -20,8 +20,8 @@ struct hkpWrappedConstraintData
     void* m0; // +0x0
     unsigned int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* m_userData; // +0x10
+    void* m_constraintData; // +0x18
 };
 
 extern unsigned char hkpWrappedConstraintData_vftable[];
@@ -44,13 +44,13 @@ static inline void HkAddReference(void* p)
 void* hkpWrappedConstraintData_ctor_hkpConstraintData(hkpWrappedConstraintData* apArg1, hkpConstraintData* wrappedConstraintData)
 {
     apArg1->m8 = 0xffff0001;
-    apArg1->m10 = 0;
+    apArg1->m_userData = 0;
     apArg1->m0 = hkpWrappedConstraintData_vftable;
     if (wrappedConstraintData != 0)
     {
         HkAddReference(wrappedConstraintData);
     }
-    apArg1->m18 = wrappedConstraintData;
+    apArg1->m_constraintData = wrappedConstraintData;
     return apArg1;
 }
 }   // namespace ns_hkpWrappedConstraintData_ctor_hkpConstraintData
@@ -97,13 +97,13 @@ class hkpWrappedConstraintData {
 public:
     void* unk00;
     void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_userData;
+    void* m_constraintData;
     void* hkpWrappedConstraintData_accessWrappedConstraintData();
 };
 
 void* hkpWrappedConstraintData::hkpWrappedConstraintData_accessWrappedConstraintData() {
-    return unk18;
+    return m_constraintData;
 }
 }   // namespace ns_hkpWrappedConstraintData_accessWrappedConstraintData
 
@@ -132,7 +132,7 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    Object2* m_constraintData; // +0x18
 };
 
 struct Object2
@@ -149,7 +149,7 @@ struct Object2
 
 void* hkpWrappedConstraintData_isValid(Object* apArg1, void* apArg2)
 {
-    apArg1->m18->isValid(apArg2);
+    apArg1->m_constraintData->isValid(apArg2);
     return apArg2;
 }
 
@@ -384,19 +384,19 @@ struct hkRefObj {
     }
 };
 
-struct Wrapper {
+struct hkpWrappedConstraintData {
     void* vftable;
     uint16_t m_refCount;
     uint16_t m_memSizeAndFlags;
     uint32_t f_0c;
-    uint64_t f_pre0;
-    const hkRefObj* m_nameReg;
+    uint64_t m_userData;
+    const hkRefObj* m_constraintData;
 
     void* hkpWrappedConstraintData_scalar_deleting_dtor(uint32_t flags) {
-        if (m_nameReg) {
-            m_nameReg->removeReference();
+        if (m_constraintData) {
+            m_constraintData->removeReference();
         }
-        m_nameReg = nullptr;
+        m_constraintData = nullptr;
         vftable = &hkBaseObject_vftable;
         if (flags & 1) {
             int sz = (m_memSizeAndFlags == 0xFFFF) ? 32 : m_memSizeAndFlags;
@@ -407,7 +407,7 @@ struct Wrapper {
     }
 };
 
-void* call(Wrapper* w, uint32_t flags) {
+void* call(hkpWrappedConstraintData* w, uint32_t flags) {
     return w->hkpWrappedConstraintData_scalar_deleting_dtor(flags);
 }
 }   // namespace ns_hkpWrappedConstraintData_scalar_deleting_dtor

@@ -53,7 +53,7 @@ struct NiPoint4 {
 
 class __declspec(align(16)) NiMatrix3 {
 public:
-    NiPoint4 entry[3];
+    NiPoint4 m_pEntry[3];
 };
 
 class BSUtilities {
@@ -64,7 +64,7 @@ public:
 // src: PC_PDB_2019 0x141c93b60
 void BSUtilities::GetRotationZToVector(const NiPoint3A& apVector, NiMatrix3& arResult) {
     const NiPoint4 &input = reinterpret_cast<const NiPoint4&>(apVector);
-    NiPoint4 *axes = arResult.entry;
+    NiPoint4 *axes = arResult.m_pEntry;
     NiPoint4 T[2];
     NiPoint4 &normal = T[0];
     NiPoint4 &tangent = T[1];

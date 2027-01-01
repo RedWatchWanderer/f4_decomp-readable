@@ -20,8 +20,8 @@ struct NiBinaryExtraData;
 struct Arg1
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
-	unsigned int u20;
+	unsigned __int64 m_pcBinaryData;
+	unsigned int m_uiSize;
 };
 
 struct NiBinaryExtraData
@@ -43,14 +43,14 @@ void NiBinaryExtraData::CopyMembers(Arg1* pDest)
 	if (u202)
 	{
 	unsigned __int64 uint = NiMalloc_uint64(u202);
-	pDest->u18 = uint;
+	pDest->m_pcBinaryData = uint;
 	memcpy_s((void*)uint, m_uiSize, (const void*)m_pcBinaryData, m_uiSize);
 	unsigned int u203 = m_uiSize;
-	pDest->u20 = u203;
+	pDest->m_uiSize = u203;
 	return;
 	}
-	pDest->u18 = 0;
-	pDest->u20 = 0;
+	pDest->m_pcBinaryData = 0;
+	pDest->m_uiSize = 0;
 }
 }   // namespace ns_NiBinaryExtraData_CopyMembers
 
@@ -134,38 +134,38 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiBinaryExtraData@@, a NiExtraData); fields from this function, names from the modding community
 struct BinaryExtraDataStreamView {
     void* vtable;
     void* unk08;
-    void* unk10;
-    char* binaryData;   // 18
-    uint32_t size;      // 20
+    void* m_kName;
+    char* m_pcBinaryData;   // 18
+    uint32_t m_uiSize;      // 20
 };
 
 void NiExtraData_SaveBinary(BinaryExtraDataStreamView* data, PairStream& stream);  // NiExtraData::SaveBinary
@@ -175,10 +175,10 @@ void NiExtraData_SaveBinary(BinaryExtraDataStreamView* data, PairStream& stream)
 void SaveBinary(BinaryExtraDataStreamView* data, PairStream& kStream)
 {
     NiExtraData_SaveBinary(data, kStream);
-    PairSaveBinary(kStream, data->size);
-    if (data->size) {
-        PairBinaryStream* output = kStream.output;
-        output->bytesDone += output->DoWrite(data->binaryData, data->size);
+    PairSaveBinary(kStream, data->m_uiSize);
+    if (data->m_uiSize) {
+        PairBinaryStream* output = kStream.m_pkOstr;
+        output->m_uiAbsoluteCurrentPos += output->DoWrite(data->m_pcBinaryData, data->m_uiSize);
     }
 }
 
@@ -188,9 +188,9 @@ extern "C" int memcmp_2(const void* lhs, const void* rhs, size_t count);
 struct NiBinaryExtraData_IsEqual_Struct {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    const void* data;
-    uint32_t size;
+    uint64_t m_kName;
+    const void* m_pcBinaryData;
+    uint32_t m_uiSize;
 };
 
 extern "C" bool NiBinaryExtraData_IsEqual(NiBinaryExtraData_IsEqual_Struct* self, NiBinaryExtraData_IsEqual_Struct* pObject)
@@ -198,11 +198,11 @@ extern "C" bool NiBinaryExtraData_IsEqual(NiBinaryExtraData_IsEqual_Struct* self
     if (pObject == nullptr) {
         return false;
     }
-    uint32_t size = self->size;
-    if (size != pObject->size) {
+    uint32_t size = self->m_uiSize;
+    if (size != pObject->m_uiSize) {
         return false;
     }
-    return memcmp_2(self->data, pObject->data, size) == 0;
+    return memcmp_2(self->m_pcBinaryData, pObject->m_pcBinaryData, size) == 0;
 }
 
 // @f4 0x141bd0150  gamebryo/corelibs/nimain/NiBinaryExtraData.inl:18

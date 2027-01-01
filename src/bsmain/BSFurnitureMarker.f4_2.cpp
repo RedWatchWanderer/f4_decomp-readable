@@ -112,7 +112,7 @@ class BSFurnitureMarkerNode : public NiExtraData
 public:
     void CopyMembers(BSFurnitureMarkerNode* apDest, NiCloningProcess& arCloning);
 
-    MarkerArray<BSFurnitureMarker> kMarkers;   // 0x18
+    MarkerArray<BSFurnitureMarker> MarkersA;   // 0x18
 };
 
 // Copies the extra data and appends this node's markers to the clone's.
@@ -120,11 +120,11 @@ public:
 void BSFurnitureMarkerNode::CopyMembers(BSFurnitureMarkerNode* apDest, NiCloningProcess& arCloning)
 {
     NiExtraData::CopyMembers(apDest, arCloning);
-    const uint32_t uiCount = kMarkers.size;
-    MarkerArray<BSFurnitureMarker>& rDestMarkers = apDest->kMarkers;
+    const uint32_t uiCount = MarkersA.size;
+    MarkerArray<BSFurnitureMarker>& rDestMarkers = apDest->MarkersA;
     rDestMarkers.Reserve(rDestMarkers.size + uiCount);
     for (uint32_t i = 0; i < uiCount; ++i)
-        rDestMarkers.Add(kMarkers[i]);
+        rDestMarkers.Add(MarkersA[i]);
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")

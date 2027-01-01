@@ -264,9 +264,9 @@ class MemoryHeap // src: PDB 1.10.155
 {
 public:
     void* vtable;                       // 0x00
-    char criticalSection[0x28];         // 0x08
+    char CriticalSectionO[0x28];         // 0x08
     const char* pName;                  // 0x30
-    unsigned __int64 minFreeBlockSize;  // 0x38
+    unsigned __int64 MinFreeBlockSize;  // 0x38
     unsigned int iPageSize;             // 0x40
 
     size_t CleanExtraPages(char* apMem, unsigned __int64 aiCurrentSize, unsigned __int64 aiFreeBytes);
@@ -407,7 +407,7 @@ public:
     unsigned __int64 bUnknown : 1;
     unsigned __int64 bFree : 1;
     unsigned __int64 bUnknown2 : 1;
-    HeapBlock* pPrev;               // 08
+    HeapBlock* pPrevious;               // 08
 };
 
 // src: PC_PDB_2019 (AbstractHeap, reduced)
@@ -448,7 +448,7 @@ bool UnitTestMemoryHeap::TestMergeFreeBlocks(void* apFirstBlock, void* apSecondB
         psecondBlock = HeapBlock::FromMemory(apFirstBlock);
     }
 
-    if (pfirstBlock->GetNext() == psecondBlock && psecondBlock->pPrev == pfirstBlock)
+    if (pfirstBlock->GetNext() == psecondBlock && psecondBlock->pPrevious == pfirstBlock)
     {
         unsigned __int64 uimergedSize = pfirstBlock->GetSize() + HeapBlock::HEADER_SIZE
             + ((psecondBlock->GetSize() + HeapBlock::ALIGNMENT - 1) & ~static_cast<unsigned __int64>(HeapBlock::ALIGNMENT - 1));
@@ -588,25 +588,25 @@ extern "C" UnitTestMemoryHeap* UnitTestMemoryHeap_scalar_deleting_dtor(UnitTestM
 // src: reasoned layout: a block base at +0x80 and its size at +0x48
 struct Heap_141b1a9c0 {
     char unk00[0x48];
-    unsigned long long size;  // 48
+    unsigned long long MemHeapSize;  // 48
     char unk50[0x30];
-    char* base;               // 80
+    char* pMemHeap;               // 80
 };
 
 // src: reasoned; true when the address lies inside the block. Name unknown.
 bool AbstractHeap_PointerInHeap(const Heap_141b1a9c0* heap, const char* address)
 {
-    return address >= heap->base && address < heap->base + heap->size;
+    return address >= heap->pMemHeap && address < heap->pMemHeap + heap->MemHeapSize;
 }
 
 // @f4 0x141b1a9e0  bscore/HeapBlocks.h:95
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t uiMemSize;
+    void* pPrevious;
 };
 
 void* HeapBlock_Prev(UnkObject* self) {
-    return self->unk08;
+    return self->pPrevious;
 }
 
 // @f4 0x141b1a9f0  bscore/HeapBlocks.h:123

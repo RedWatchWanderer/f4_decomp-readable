@@ -124,18 +124,18 @@ class NiTransformInterpolator : public NiKeyBasedInterpolator
 public:
     __forceinline __declspec(nothrow) NiTransformInterpolator() : NiKeyBasedInterpolator()
     {
-        m_afRotation[0] = NiQuatTransform_INVALID_TRANSLATE;
-        m_afRotation[1] = NiQuatTransform_INVALID_TRANSLATE_y;
-        m_afRotation[2] = NiQuatTransform_INVALID_TRANSLATE_z;
-        m_uiRotationW = NiQuatTransform_INVALID_ROTATE;
+        m_kTransformValue_m_kTranslate[0] = NiQuatTransform_INVALID_TRANSLATE;
+        m_kTransformValue_m_kTranslate[1] = NiQuatTransform_INVALID_TRANSLATE_y;
+        m_kTransformValue_m_kTranslate[2] = NiQuatTransform_INVALID_TRANSLATE_z;
+        m_kTransformValue_m_kRotate_m_fW = NiQuatTransform_INVALID_ROTATE;
         m_auiTranslate[0] = NiQuatTransform_INVALID_ROTATE_m_fX;
         m_auiTranslate[1] = NiQuatTransform_INVALID_ROTATE_m_fY;
         m_auiTranslate[2] = NiQuatTransform_INVALID_ROTATE_m_fZ;
         m_spData = nullptr;
         m_uiIndices = 0;
         m_usLastScaleIdx = 0;
-        m_bPose = 0;
-        *reinterpret_cast<unsigned int*>(&m_afRotation[0]) = 0xff7fffff;
+        bPose = 0;
+        *reinterpret_cast<unsigned int*>(&m_kTransformValue_m_kTranslate[0]) = 0xff7fffff;
         *&m_auiTranslate[0] = 0xff7fffff;
         *reinterpret_cast<unsigned int*>(&m_fScale) = 0xff7fffff;
     }
@@ -143,14 +143,14 @@ public:
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
 
 private:
-    float m_afRotation[3];
-    unsigned int m_uiRotationW;
+    float m_kTransformValue_m_kTranslate[3];
+    unsigned int m_kTransformValue_m_kRotate_m_fW;
     unsigned int m_auiTranslate[3];
     float m_fScale;
     NiTransformData* m_spData;
     unsigned int m_uiIndices;
     unsigned short m_usLastScaleIdx;
-    unsigned char m_bPose;
+    unsigned char bPose;
 };
 
 static_assert(sizeof(NiTransformInterpolator) == 72, "layout");
@@ -259,15 +259,15 @@ public:
     bool NiTransformInterpolator_RegisterStreamables(NiStream& stream);
 
     unsigned char unknown010[0x28];
-    NiTransformData* data;
+    NiTransformData* m_spData;
 };
 
 bool NiTransformInterpolator::NiTransformInterpolator_RegisterStreamables(NiStream& kStream)
 {
     if (!NiKeyBasedInterpolator::NiKeyBasedInterpolator_RegisterStreamables(kStream))
         return false;
-    if (data)
-        data->RegisterStreamables(kStream);
+    if (m_spData)
+        m_spData->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiTransformInterpolator_RegisterStreamables
@@ -313,15 +313,15 @@ public:
     void NiTransformInterpolator_SaveBinary(NiStream& stream);
 
     unsigned char unknown010[0x8];
-    NiQuatTransform transform;
-    NiTransformData* data;
+    NiQuatTransform m_kTransformValue;
+    NiTransformData* m_spData;
 };
 
 void NiTransformInterpolator::NiTransformInterpolator_SaveBinary(NiStream& kStream)
 {
     NiKeyBasedInterpolator::NiKeyBasedInterpolator_SaveBinary(kStream);
-    transform.NiQuatTransform_SaveBinary(kStream);
-    kStream.SaveLinkID(data);
+    m_kTransformValue.NiQuatTransform_SaveBinary(kStream);
+    kStream.SaveLinkID(m_spData);
 }
 }   // namespace ns_NiTransformInterpolator_SaveBinary
 
@@ -376,8 +376,8 @@ struct TransformInterpolatorEqualView {
     void* vtable;
     void* unk08;
     void* unk10;
-    TransformInterpValue transformValue;  // 18
-    TransformInterpData* data;            // 38
+    TransformInterpValue m_kTransformValue;  // 18
+    TransformInterpData* m_spData;            // 38
 };
 
 bool NiKeyBasedInterpolator_IsEqual(TransformInterpolatorEqualView* interpolator, TransformInterpolatorEqualView* other);  // NiKeyBasedInterpolator::IsEqual
@@ -389,13 +389,13 @@ bool IsEqual(TransformInterpolatorEqualView* interpolator, TransformInterpolator
     if (!NiKeyBasedInterpolator_IsEqual(interpolator, other)) {
         return false;
     }
-    if (NiQuatTransform_operator_ne(&interpolator->transformValue, &other->transformValue)) {
+    if (NiQuatTransform_operator_ne(&interpolator->m_kTransformValue, &other->m_kTransformValue)) {
         return false;
     }
-    if ((interpolator->data && !other->data) || (!interpolator->data && other->data)) {
+    if ((interpolator->m_spData && !other->m_spData) || (!interpolator->m_spData && other->m_spData)) {
         return false;
     }
-    if (interpolator->data && !interpolator->data->IsEqual(other->data)) {
+    if (interpolator->m_spData && !interpolator->m_spData->IsEqual(other->m_spData)) {
         return false;
     }
     return true;
@@ -429,18 +429,18 @@ struct NiQuatTransform
 {
     NiQuatTransform() throw()
     {
-        tx = NiQuatTransform_INVALID_TRANSLATE;
-        ty = NiQuatTransform_INVALID_TRANSLATE_y;
-        tz = NiQuatTransform_INVALID_TRANSLATE_z;
-        qw = NiQuatTransform_INVALID_ROTATE;
-        qx = NiQuatTransform_INVALID_ROTATE_m_fX;
-        qy = NiQuatTransform_INVALID_ROTATE_m_fY;
-        qz = NiQuatTransform_INVALID_ROTATE_m_fZ;
-        scale = NiQuatTransform_INVALID_SCALE;
+        m_kTranslate_x = NiQuatTransform_INVALID_TRANSLATE;
+        m_kTranslate_y = NiQuatTransform_INVALID_TRANSLATE_y;
+        m_kTranslate_z = NiQuatTransform_INVALID_TRANSLATE_z;
+        m_kRotate_m_fW = NiQuatTransform_INVALID_ROTATE;
+        m_kRotate_m_fX = NiQuatTransform_INVALID_ROTATE_m_fX;
+        m_kRotate_m_fY = NiQuatTransform_INVALID_ROTATE_m_fY;
+        m_kRotate_m_fZ = NiQuatTransform_INVALID_ROTATE_m_fZ;
+        m_fScale = NiQuatTransform_INVALID_SCALE;
     }
-    float tx, ty, tz;
-    uint32_t qw, qx, qy, qz;
-    float scale;
+    float m_kTranslate_x, m_kTranslate_y, m_kTranslate_z;
+    uint32_t m_kRotate_m_fW, m_kRotate_m_fX, m_kRotate_m_fY, m_kRotate_m_fZ;
+    float m_fScale;
 };
 
 // src: RTTI (vtable ??_7NiTransformInterpolator@@6B@)
@@ -450,8 +450,8 @@ public:
     NiTransformInterpolator(NiTransformData* d) throw();
     virtual void DeleteThis();
 
-    NiQuatTransform value;   // 0x18
-    NiTransformData* data;         // 0x38
+    NiQuatTransform m_kTransformValue;   // 0x18
+    NiTransformData* m_spData;         // 0x38
     uint32_t f40;
     uint16_t m_usLastScaleIdx;
     uint8_t bPose;
@@ -459,15 +459,15 @@ public:
 
 NiTransformInterpolator::NiTransformInterpolator(NiTransformData* pkData) throw()
 {
-    data = pkData;
+    m_spData = pkData;
     if (pkData)
         _InterlockedIncrement(&pkData->m_uiRefCount);
-    value.tx = -3.402823466e+38f;
-    *(float*)&value.qx = -3.402823466e+38f;
+    m_kTransformValue.m_kTranslate_x = -3.402823466e+38f;
+    *(float*)&m_kTransformValue.m_kRotate_m_fX = -3.402823466e+38f;
     f40 = 0;
     m_usLastScaleIdx = 0;
     bPose = 0;
-    value.scale = -3.402823466e+38f;
+    m_kTransformValue.m_fScale = -3.402823466e+38f;
 }
 }   // namespace ns_NiTransformInterpolator_ctor_NiTransformData
 
@@ -496,14 +496,14 @@ struct NiTransformInterpolator
 
 struct Arg1
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
+	unsigned int m_kTranslate_x;
+	unsigned int m_kTranslate_y;
+	unsigned int m_kTranslate_z;
+	unsigned int m_kRotate_m_fW;
+	unsigned int m_kRotate_m_fX;
+	unsigned int m_kRotate_m_fY;
+	unsigned int m_kRotate_m_fZ;
+	unsigned int m_fScale;
 };
 
 extern void* NiTransformInterpolator_vftable[];
@@ -513,14 +513,14 @@ NiTransformInterpolator* NiTransformInterpolator_ctor_NiQuatTransform(NiTransfor
 {
 	NiKeyBasedInterpolator_ctor();
 	apThis->pVtable = NiTransformInterpolator_vftable;
-	apThis->m_kTransformValue_m_kTranslate_x = kPoseValue->u0;
-	apThis->m_kTransformValue_m_kTranslate_y = kPoseValue->u4;
-	apThis->m_kTransformValue_m_kTranslate_z = kPoseValue->u8;
-	apThis->m_kTransformValue_m_kRotate_m_fW = kPoseValue->uc;
-	apThis->m_kTransformValue_m_kRotate_m_fX = kPoseValue->u10;
-	apThis->m_kTransformValue_m_kRotate_m_fY = kPoseValue->u14;
-	apThis->m_kTransformValue_m_kRotate_m_fZ = kPoseValue->u18;
-	unsigned int u1c2 = kPoseValue->u1c;
+	apThis->m_kTransformValue_m_kTranslate_x = kPoseValue->m_kTranslate_x;
+	apThis->m_kTransformValue_m_kTranslate_y = kPoseValue->m_kTranslate_y;
+	apThis->m_kTransformValue_m_kTranslate_z = kPoseValue->m_kTranslate_z;
+	apThis->m_kTransformValue_m_kRotate_m_fW = kPoseValue->m_kRotate_m_fW;
+	apThis->m_kTransformValue_m_kRotate_m_fX = kPoseValue->m_kRotate_m_fX;
+	apThis->m_kTransformValue_m_kRotate_m_fY = kPoseValue->m_kRotate_m_fY;
+	apThis->m_kTransformValue_m_kRotate_m_fZ = kPoseValue->m_kRotate_m_fZ;
+	unsigned int u1c2 = kPoseValue->m_fScale;
 	apThis->m_kTransformValue_m_fScale = u1c2;
 	apThis->m_spData = 0;
 	apThis->u40 = 0;
@@ -559,20 +559,20 @@ namespace ns_NiTransformInterpolator_GetKeyCount {
 class NiTransformData : public NiObject
 {
 public:
-    uint16_t numRotationKeys;
-    uint16_t numTranslationKeys;
-    uint16_t numScaleKeys;
+    uint16_t m_usNumRotKeys;
+    uint16_t m_usNumPosKeys;
+    uint16_t m_usNumScaleKeys;
     unsigned char unknown016[0x2];
-    uint32_t rotationType;
-    uint32_t translationType;
-    uint32_t scaleType;
-    uint8_t rotationKeySize;
-    uint8_t translationKeySize;
-    uint8_t scaleKeySize;
+    uint32_t m_eRotType;
+    uint32_t m_ePosType;
+    uint32_t m_eScaleType;
+    uint8_t m_ucRotSize;
+    uint8_t m_ucPosSize;
+    uint8_t m_ucScaleSize;
     unsigned char unknown027[0x1];
-    NiRotKey* rotationKeys;
-    NiPosKey* translationKeys;
-    NiFloatKey* scaleKeys;
+    NiRotKey* m_pkRotKeys;
+    NiPosKey* m_pkPosKeys;
+    NiFloatKey* m_pkScaleKeys;
 };
 
 // src: RTTI (NiTransformInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -582,24 +582,24 @@ public:
     uint32_t GetKeyCount(uint16_t channel) const;
 
     unsigned char unknown010[0x28];
-    NiTransformData* data;
+    NiTransformData* m_spData;
 };
 
 uint32_t NiTransformInterpolator::GetKeyCount(uint16_t usChannel) const
 {
     if (usChannel == 0)
     {
-        if (data)
-            return data->numTranslationKeys;
+        if (m_spData)
+            return m_spData->m_usNumPosKeys;
     }
     else if (usChannel == 1)
     {
-        if (data)
-            return data->numRotationKeys;
+        if (m_spData)
+            return m_spData->m_usNumRotKeys;
     }
-    else if (usChannel == 2 && data)
+    else if (usChannel == 2 && m_spData)
     {
-        return data->numScaleKeys;
+        return m_spData->m_usNumScaleKeys;
     }
     return 0;
 }
@@ -618,20 +618,20 @@ namespace ns_NiTransformInterpolator_GetKeyType {
 class NiTransformData : public NiObject
 {
 public:
-    uint16_t numRotationKeys;
-    uint16_t numTranslationKeys;
-    uint16_t numScaleKeys;
+    uint16_t m_usNumRotKeys;
+    uint16_t m_usNumPosKeys;
+    uint16_t m_usNumScaleKeys;
     unsigned char unknown016[0x2];
-    uint32_t rotationType;
-    uint32_t translationType;
-    uint32_t scaleType;
-    uint8_t rotationKeySize;
-    uint8_t translationKeySize;
-    uint8_t scaleKeySize;
+    uint32_t m_eRotType;
+    uint32_t m_ePosType;
+    uint32_t m_eScaleType;
+    uint8_t m_ucRotSize;
+    uint8_t m_ucPosSize;
+    uint8_t m_ucScaleSize;
     unsigned char unknown027[0x1];
-    NiRotKey* rotationKeys;
-    NiPosKey* translationKeys;
-    NiFloatKey* scaleKeys;
+    NiRotKey* m_pkRotKeys;
+    NiPosKey* m_pkPosKeys;
+    NiFloatKey* m_pkScaleKeys;
 };
 
 // src: RTTI (NiTransformInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -641,24 +641,24 @@ public:
     uint32_t GetKeyType(uint16_t channel) const;
 
     unsigned char unknown010[0x28];
-    NiTransformData* data;
+    NiTransformData* m_spData;
 };
 
 uint32_t NiTransformInterpolator::GetKeyType(uint16_t usChannel) const
 {
     if (usChannel == 0)
     {
-        if (data)
-            return data->translationType;
+        if (m_spData)
+            return m_spData->m_ePosType;
     }
     else if (usChannel == 1)
     {
-        if (data)
-            return data->rotationType;
+        if (m_spData)
+            return m_spData->m_eRotType;
     }
-    else if (usChannel == 2 && data)
+    else if (usChannel == 2 && m_spData)
     {
-        return data->scaleType;
+        return m_spData->m_eScaleType;
     }
     return NiAnimationKey::NOINTERP;
 }
@@ -701,20 +701,20 @@ namespace ns_NiTransformInterpolator_GetKeyArray {
 class NiTransformData : public NiObject
 {
 public:
-    uint16_t numRotationKeys;
-    uint16_t numTranslationKeys;
-    uint16_t numScaleKeys;
+    uint16_t m_usNumRotKeys;
+    uint16_t m_usNumPosKeys;
+    uint16_t m_usNumScaleKeys;
     unsigned char unknown016[0x2];
-    uint32_t rotationType;
-    uint32_t translationType;
-    uint32_t scaleType;
-    uint8_t rotationKeySize;
-    uint8_t translationKeySize;
-    uint8_t scaleKeySize;
+    uint32_t m_eRotType;
+    uint32_t m_ePosType;
+    uint32_t m_eScaleType;
+    uint8_t m_ucRotSize;
+    uint8_t m_ucPosSize;
+    uint8_t m_ucScaleSize;
     unsigned char unknown027[0x1];
-    NiRotKey* rotationKeys;
-    NiPosKey* translationKeys;
-    NiFloatKey* scaleKeys;
+    NiRotKey* m_pkRotKeys;
+    NiPosKey* m_pkPosKeys;
+    NiFloatKey* m_pkScaleKeys;
 };
 
 // src: RTTI (NiTransformInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -724,24 +724,24 @@ public:
     void* GetKeyArray(uint16_t channel) const;
 
     unsigned char unknown010[0x28];
-    NiTransformData* data;
+    NiTransformData* m_spData;
 };
 
 void* NiTransformInterpolator::GetKeyArray(uint16_t usChannel) const
 {
     if (usChannel == 0)
     {
-        if (data)
-            return data->translationKeys;
+        if (m_spData)
+            return m_spData->m_pkPosKeys;
     }
     else if (usChannel == 1)
     {
-        if (data)
-            return data->rotationKeys;
+        if (m_spData)
+            return m_spData->m_pkRotKeys;
     }
-    else if (usChannel == 2 && data)
+    else if (usChannel == 2 && m_spData)
     {
-        return data->scaleKeys;
+        return m_spData->m_pkScaleKeys;
     }
     return NULL;
 }
@@ -760,20 +760,20 @@ namespace ns_NiTransformInterpolator_GetKeyStride {
 class NiTransformData : public NiObject
 {
 public:
-    uint16_t numRotationKeys;
-    uint16_t numTranslationKeys;
-    uint16_t numScaleKeys;
+    uint16_t m_usNumRotKeys;
+    uint16_t m_usNumPosKeys;
+    uint16_t m_usNumScaleKeys;
     unsigned char unknown016[0x2];
-    uint32_t rotationType;
-    uint32_t translationType;
-    uint32_t scaleType;
-    uint8_t rotationKeySize;
-    uint8_t translationKeySize;
-    uint8_t scaleKeySize;
+    uint32_t m_eRotType;
+    uint32_t m_ePosType;
+    uint32_t m_eScaleType;
+    uint8_t m_ucRotSize;
+    uint8_t m_ucPosSize;
+    uint8_t m_ucScaleSize;
     unsigned char unknown027[0x1];
-    NiRotKey* rotationKeys;
-    NiPosKey* translationKeys;
-    NiFloatKey* scaleKeys;
+    NiRotKey* m_pkRotKeys;
+    NiPosKey* m_pkPosKeys;
+    NiFloatKey* m_pkScaleKeys;
 };
 
 // src: RTTI (NiTransformInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -783,24 +783,24 @@ public:
     uint8_t GetKeyStride(uint16_t channel) const;
 
     unsigned char unknown010[0x28];
-    NiTransformData* data;
+    NiTransformData* m_spData;
 };
 
 uint8_t NiTransformInterpolator::GetKeyStride(uint16_t usChannel) const
 {
     if (usChannel == 0)
     {
-        if (data)
-            return data->translationKeySize;
+        if (m_spData)
+            return m_spData->m_ucPosSize;
     }
     else if (usChannel == 1)
     {
-        if (data)
-            return data->rotationKeySize;
+        if (m_spData)
+            return m_spData->m_ucRotSize;
     }
-    else if (usChannel == 2 && data)
+    else if (usChannel == 2 && m_spData)
     {
-        return data->scaleKeySize;
+        return m_spData->m_ucScaleSize;
     }
     return 0;
 }
@@ -823,13 +823,13 @@ public:
     void GuaranteeTimeRange(float start, float end);
 
     unsigned char unknown010[0x28];
-    NiTransformData* data;   // 038
+    NiTransformData* m_spData;   // 038
 };
 
 void NiTransformInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTime)
 {
-    if (data)
-        NiTransformData_GuaranteeKeysAtStartAndEnd(data, fStartTime, fEndTime);
+    if (m_spData)
+        NiTransformData_GuaranteeKeysAtStartAndEnd(m_spData, fStartTime, fEndTime);
 }
 }   // namespace ns_NiTransformInterpolator_GuaranteeTimeRange
 
@@ -894,26 +894,26 @@ OwnedRef** NiPointer_NiTransformData_operator_assign_NiTransformInterpolator(Own
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiTransformData_operator_assign_NiTransformInterpolator_2(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1051,7 +1051,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -1062,7 +1062,7 @@ struct Object {
 
 void Object::NiPointer_NiTransformData_Release(NiTransformData* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }
@@ -1073,7 +1073,7 @@ struct RefCountedObject {
     virtual void unk00();
     virtual void DeleteThis();
 
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct HolderWithRef {
@@ -1084,8 +1084,8 @@ struct HolderWithRef {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    RefCountedObject* object;
-    uint16_t flags;
+    RefCountedObject* m_spData;
+    uint16_t m_usLastTransIdx;
     uint8_t unk42;
     uint8_t unk43;
     uint8_t unk44;
@@ -1094,17 +1094,17 @@ struct HolderWithRef {
 
 void NiTransformInterpolator_SetTransformData(HolderWithRef* holder, RefCountedObject* pkData)
 {
-    RefCountedObject* previous = holder->object;
+    RefCountedObject* previous = holder->m_spData;
     if (previous != pkData)
     {
         if (pkData != 0)
-            _InterlockedIncrement(&pkData->refCount);
-        holder->object = pkData;
-        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+            _InterlockedIncrement(&pkData->m_uiRefCount);
+        holder->m_spData = pkData;
+        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->DeleteThis();
     }
     *reinterpret_cast<uint32_t*>(&holder->unk42) = 0;
-    holder->flags = 0;
+    holder->m_usLastTransIdx = 0;
 }
 
 // @f4 0x141c21020  gamebryo/corelibs/nianimation/NiTransformInterpolator.h:104

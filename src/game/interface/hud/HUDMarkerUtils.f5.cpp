@@ -32,8 +32,8 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
 struct SmartPtr;
 bool ResolveHandle(const unsigned int*, SmartPtr&);
 struct SmartPtr {
-    TESObjectREFR* ptr;
-    SmartPtr(const unsigned int& handle) : ptr(0) { ResolveHandle(&handle, *this); }
+    TESObjectREFR* m_pObject;
+    SmartPtr(const unsigned int& handle) : m_pObject(0) { ResolveHandle(&handle, *this); }
     ~SmartPtr();
 };
 bool ResolveHandle(const unsigned int*, SmartPtr&);
@@ -43,8 +43,8 @@ struct NiRefObject {
     unsigned int m_uiRefCount;
 };
 inline SmartPtr::~SmartPtr() {
-    if (ptr) {
-        NiRefObject* handle = reinterpret_cast<NiRefObject*>(reinterpret_cast<char*>(ptr) + 0x20);
+    if (m_pObject) {
+        NiRefObject* handle = reinterpret_cast<NiRefObject*>(reinterpret_cast<char*>(m_pObject) + 0x20);
         if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&handle->m_uiRefCount), -1) - 1) & 0x3ff) == 0) handle->DeleteThis();
     }
 }
@@ -62,10 +62,10 @@ int CompassLocationComparator::operator()(unsigned int auiIndex1, unsigned int a
     SmartPtr sploc1(rMarkers.data[auiIndex1]);
     SmartPtr sploc2(rMarkers.data[auiIndex2]);
 
-    if (sploc1.ptr) {
-        if (sploc2.ptr) {
-            float first = (Position(sploc1.ptr) - NiPoint3A(PlayerLocation)).SqrLength();
-            float second = (Position(sploc2.ptr) - NiPoint3A(PlayerLocation)).SqrLength();
+    if (sploc1.m_pObject) {
+        if (sploc2.m_pObject) {
+            float first = (Position(sploc1.m_pObject) - NiPoint3A(PlayerLocation)).SqrLength();
+            float second = (Position(sploc2.m_pObject) - NiPoint3A(PlayerLocation)).SqrLength();
             if (first > second)
                 result = 1;
             else if (first == second)

@@ -44,23 +44,23 @@ struct TESForm
 struct TESModel
 {
     ModelVTable* vtable;
-    const char* path;
-    void* textureSwaps;
-    void* materialSwaps;
-    void* modelData;
+    const char* cModel;
+    void* pTexturesA;
+    void* pMaterialsA;
+    void* pAddonsA;
     uint32_t flags;
 };
 
 struct ArrayStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 void BSTArrayHeapAllocator_ctor(ArrayStorage* storage);
 void BSTArrayBase_ctor(uint32_t* size);
 
-struct MaterialArray
+struct BSTArray_BGSMaterialObject_FILE_DATA
 {
     ArrayStorage storage;
     uint32_t size;
@@ -75,8 +75,8 @@ struct MaterialArray
 struct BSMaterialObject
 {
     MaterialVTable* vtable;
-    float materialParameters[12];
-    MaterialArray materials;
+    float DirectionalData[12];
+    BSTArray_BGSMaterialObject_FILE_DATA PropertyA;
 };
 
 void TESForm_ctor(TESForm* form);
@@ -88,7 +88,7 @@ struct BGSMaterialObject
     TESForm form;
     TESModel model;
     BSMaterialObject material;
-    MaterialArray overrides;
+    BSTArray_BGSMaterialObject_FILE_DATA FileDataA;
 
     BGSMaterialObject* BGSMaterialObject_ctor();
 };
@@ -101,7 +101,7 @@ BGSMaterialObject* BGSMaterialObject::BGSMaterialObject_ctor()
     form.vtable = &BGSMaterialObject_vftable_TESForm;
     model.vtable = &BGSMaterialObject_vftable_TESModel;
     material.vtable = &BGSMaterialObject_vftable_BSMaterialObject;
-    overrides.Initialize();
+    FileDataA.Initialize();
     form.type = 0x82;
     return this;
 }
@@ -458,13 +458,13 @@ public:
     ConcreteFormFactory(void* owner);
     virtual TESForm_ctor_* Create();
 
-    void* owner;   // 0x08
+    void* pName;   // 0x08
 };
 
 template <>
 ConcreteFormFactory<BGSMaterialObject, 0x82>::ConcreteFormFactory(void* owner)
 {
-    this->owner = owner;
+    this->pName = owner;
     IFormFactory_RegisterFormFactory(0x82, this);
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialObject_130_ctor
@@ -545,28 +545,28 @@ struct BufferEntry
 
 struct BufferArrayStorage
 {
-    BufferEntry* entries;
-    uint32_t capacity;
+    BufferEntry* pBuffer;
+    uint32_t iAllocSize;
 };
 
-struct BufferArray
+struct BSTArray_BGSMaterialObject_FILE_DATA
 {
     BufferArrayStorage storage;
-    uint32_t count;
+    uint32_t iSize;
 };
 
 void BSTArrayHeapAllocator_Deallocate(BufferArrayStorage* storage);
 void BSTArrayBase_dtor(uint32_t* count);
 void BSTArrayHeapAllocator_dtor(BufferArrayStorage* storage);
 
-void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor(BufferArray* array)
+void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor(BSTArray_BGSMaterialObject_FILE_DATA* array)
 {
-    BufferEntry* entry = array->storage.entries;
+    BufferEntry* entry = array->storage.pBuffer;
     if (entry)
     {
-        if (array->count)
+        if (array->iSize)
         {
-            size_t remaining = array->count;
+            size_t remaining = array->iSize;
             do
             {
                 entry->Release();
@@ -574,21 +574,21 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor(BufferArray
             } while (--remaining);
         }
         BSTArrayHeapAllocator_Deallocate(&array->storage);
-        array->count = 0;
+        array->iSize = 0;
     }
-    BSTArrayBase_dtor(&array->count);
+    BSTArrayBase_dtor(&array->iSize);
     return BSTArrayHeapAllocator_dtor(&array->storage);
 }
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1404b25a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_dtor {
-struct Elem { RefBase* obj; };
+struct NiPointer_NiProperty { RefBase* m_pObject; };
 
-struct ScrapArr {
-    Elem* data;
+struct BSTArray_NiPointer_NiProperty {
+    NiPointer_NiProperty* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -598,23 +598,23 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_dtor() {
-    Elem* p = data;
+void BSTArray_NiPointer_NiProperty::BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_dtor() {
+    NiPointer_NiProperty* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_dtor
@@ -720,11 +720,11 @@ class TESForm
 {
 public:
     void* m_vtable;               // +0x00
-    uint64_t m_sourceFiles;       // +0x08
-    uint32_t m_iFormFlags;        // +0x10
-    uint32_t m_iFormID;           // +0x14
-    uint16_t m_sInGameFormFlags;  // +0x18
-    uint8_t m_cFormType;          // +0x1A
+    uint64_t SourceFiles;       // +0x08
+    uint32_t iFormFlags;        // +0x10
+    uint32_t iFormID;           // +0x14
+    uint16_t sInGameFormFlags;  // +0x18
+    uint8_t cFormType;          // +0x1A
     uint8_t m_unk1B;              // +0x1B
     uint32_t m_unk1C;             // +0x1C
 };
@@ -747,7 +747,7 @@ struct LocalPropertyFreeFunc
 
 int LocalPropertyFreeFunc::BGSMaterialObject_PropertyFreeFunc_operator_call(TESForm* apForm)
 {
-    if (apForm && apForm->m_cFormType == 0x82)
+    if (apForm && apForm->cFormType == 0x82)
     {
         LocalBGSMaterialObject* pObject = static_cast<LocalBGSMaterialObject*>(apForm);
         pObject->m_properties.clear();
@@ -964,7 +964,7 @@ struct NiPointer_NiProperty {
 };
 
 // BSTArray<NiPointer<NiProperty>,BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct PropArray
+struct BSTArray_NiPointer_NiProperty
 {
     NiPointer_NiProperty* pBuffer; // +0x00
     uint32_t iAllocSize;           // +0x08
@@ -976,7 +976,7 @@ struct PropArray
 struct HeapAllocatorFunctor
 {
     const void* vftable;
-    PropArray* owner;
+    BSTArray_NiPointer_NiProperty* owner;
 };
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::`vftable'  // src: PDB 1.10.155
@@ -986,7 +986,7 @@ extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftabl
 uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, HeapAllocatorFunctor* functor, uint32_t allocSize, uint32_t itemSize);
 
 // BSTArray<NiPointer<NiProperty>,BSTArrayHeapAllocator>::Add  // src: PDB 1.10.155
-uint32_t __fastcall BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add(PropArray* array, const NiPointer_NiProperty* aValue)
+uint32_t __fastcall BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add(BSTArray_NiPointer_NiProperty* array, const NiPointer_NiProperty* aValue)
 {
     HeapAllocatorFunctor functor;
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1048,7 +1048,7 @@ uint32_t NiPointerNiPropertyArray::AddUninitialized()
 
 // @f4 0x1404b2b80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear {
-struct BSTArray_FILE_DATA { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_BGSMaterialObject_FILE_DATA { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
 
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1056,7 +1056,7 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(BSTArray_FILE_DATA* self,char abFreeMemory)
+void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(BSTArray_BGSMaterialObject_FILE_DATA* self,char abFreeMemory)
 
 {
   uint64_t value1;
@@ -1142,23 +1142,23 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 
-struct Slot16
+struct BGSMaterialObject_FILE_DATA
 {
-    void* unk00;
+    void* pBuffer;
     void* unk08;
 };
 
-struct SlotArrayOwner
+struct BSTArray_BGSMaterialObject_FILE_DATA
 {
-    Slot16* slots;
+    BGSMaterialObject_FILE_DATA* pBuffer;
 };
 
-void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems(SlotArrayOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems(BSTArray_BGSMaterialObject_FILE_DATA* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot16* ploc = &owner->slots[aiStartIndex];
+    BGSMaterialObject_FILE_DATA* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        void* block = ploc->unk00;
+        void* block = ploc->pBuffer;
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1202,13 +1202,13 @@ ENUM_FORM_ID GetBGSMaterialObjectFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404b2dd0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSMaterialObject_130 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSMaterialObject_130_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSMaterialObject_130_GetFormName(ConcreteFormFactory_BGSMaterialObject_130* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialObject_130_GetFormName
 
@@ -1349,13 +1349,13 @@ OBJECT_CATEGORY_TYPE GetBGSMaterialObjectFactoryObjectCategory(const IFormFactor
 
 // @f4 0x1404b2e00  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSMaterialObject_130_85_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectName(ConcreteObjectFormFactory_BGSMaterialObject_130_85_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectName
 

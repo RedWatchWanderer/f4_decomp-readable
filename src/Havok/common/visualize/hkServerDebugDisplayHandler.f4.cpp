@@ -18,7 +18,7 @@ public:
 
     hkCriticalSection(int spinCount = 0);
 
-    char m_criticalSection[0x28];
+    char m_section[0x28];
 };
 
 class hkProcess {
@@ -148,9 +148,9 @@ public:
 class hkServerDebugDisplayHandler : public hkReferencedObject, public hkProcess, public hkDebugDisplayHandler {
 public:
     struct UnbuiltGeometryInfo {
-        uint64_t m_id;
-        hkReferencedObject* m_geometry;
-        hkReferencedObject* m_displayGeometry;
+        uint64_t m_hash;
+        hkReferencedObject* m_source;
+        hkReferencedObject* m_builder;
     };
 
     virtual ~hkServerDebugDisplayHandler();
@@ -169,12 +169,12 @@ public:
 hkServerDebugDisplayHandler::~hkServerDebugDisplayHandler() {
     delete m_outstreamLock;
     for (int i = 0, n = m_geometriesAwaitingRequests.m_size; i < n; ++i) {
-        m_geometriesAwaitingRequests.m_data[i].m_displayGeometry->removeReference();
-        m_geometriesAwaitingRequests.m_data[i].m_geometry->removeReference();
+        m_geometriesAwaitingRequests.m_data[i].m_builder->removeReference();
+        m_geometriesAwaitingRequests.m_data[i].m_source->removeReference();
     }
     for (int i = 0, n = m_geometriesAwaitingDeparture.m_size; i < n; ++i) {
-        m_geometriesAwaitingDeparture.m_data[i].m_displayGeometry->removeReference();
-        m_geometriesAwaitingDeparture.m_data[i].m_geometry->removeReference();
+        m_geometriesAwaitingDeparture.m_data[i].m_builder->removeReference();
+        m_geometriesAwaitingDeparture.m_data[i].m_source->removeReference();
     }
     if (m_continueData) {
         m_continueData->removeReference();
@@ -304,7 +304,7 @@ public:
 class hkServerDebugDisplayHandler {
 public:
     hkUint8 m_pad[0x88];
-    int m_maxGeomsPerPacket;
+    int m_simpleShapesPerPart;
 
 protected:
     hkResult addGeometryPart(const hkArrayBase<hkDisplayGeometry*>& geoms, const hkTransformf& transform, unsigned long long id, int tag, unsigned long long shapeIdHint, hkBool isLastPart);
@@ -326,7 +326,7 @@ hkResult hkServerDebugDisplayHandler::addGeometryFromBuilder(
     hkArray<hkDisplayGeometry*> displayGeometries;
     hkBool done;
     do {
-        int numSimpleShapes = m_maxGeomsPerPacket;
+        int numSimpleShapes = m_simpleShapesPerPart;
         done = builder->buildPartialDisplayGeometries(source, numSimpleShapes, continueData, displayGeometries);
         for (int i = displayGeometries.getSize() - 1; i >= 0; --i) {
             hkDisplayGeometryEx* g = (hkDisplayGeometryEx*)displayGeometries[i];

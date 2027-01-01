@@ -18,14 +18,14 @@ struct Object;
 struct Object
 {
 	char pad00[0x8];
-	Member8_Object k8;
+	Member8_Object Buffer;
 };
 
 void Scaleform_Render_FileHeaderReaderImpl_ctor(Object*, unsigned __int64, unsigned __int64, unsigned __int64, void*, unsigned char);
 
 Object* Scaleform_Render_FileHeaderReader_8_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
 {
-	Scaleform_Render_FileHeaderReaderImpl_ctor(apThis, auiArg1, auiArg2, auiArg3, &apThis->k8, 8);
+	Scaleform_Render_FileHeaderReaderImpl_ctor(apThis, auiArg1, auiArg2, auiArg3, &apThis->Buffer, 8);
 	return apThis;
 }
 
@@ -62,10 +62,10 @@ struct MemoryFile
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     char pad11[7u];
-    void* __restrict m18; // +0x18
+    void* __restrict FileData; // +0x18
     int FileSize; // +0x20
     int FileIndex; // +0x24
-    unsigned char m28; // +0x28
+    unsigned char Valid; // +0x28
 };
 
 struct String
@@ -88,10 +88,10 @@ void* Scaleform_MemoryFile_ctor_String(MemoryFile* apArg1, String* apArg2, void*
     (&apArg1->m0)[0] = Scaleform_MemoryFile_vftable;
     (&apArg1->RefCount)[0] = 1;
     Scaleform_String_ctor_SF_String(&apArg1->m10, apArg2, apArg3, apArg4);
-    (&apArg1->m18)[0] = apArg3;
+    (&apArg1->FileData)[0] = apArg3;
     (&apArg1->FileSize)[0] = apArg4;
     (&apArg1->FileIndex)[0] = 0;
-    apArg1->m28 = (((((Object3*)(0xfffffffffffffffc & ((unsigned __int64)(apArg2->pData))))->m0 & 0x7fffffffffffffff) != 0 && apArg3) && 0 < apArg4 ? 1 : 0);
+    apArg1->Valid = (((((Object3*)(0xfffffffffffffffc & ((unsigned __int64)(apArg2->pData))))->m0 & 0x7fffffffffffffff) != 0 && apArg3) && 0 < apArg4 ? 1 : 0);
     return apArg1;
 }
 
@@ -452,7 +452,7 @@ struct MemoryHeap {
 struct PNGFileImageSource {
     void* vtable;
     uint8_t CreateArena[0x40 - 0x08];
-    Input* owned;
+    Input* pOriginalInput;
 
     PNGFileImageSource* Scaleform_Render_PNG_PNGFileImageSource_scalar_deleting_dtor(uint32_t flags);
 };
@@ -464,8 +464,8 @@ void Scaleform_Render_FileImageSource_dtor(PNGFileImageSource* self);
 PNGFileImageSource* PNGFileImageSource::Scaleform_Render_PNG_PNGFileImageSource_scalar_deleting_dtor(uint32_t flags)
 {
     vtable = &Scaleform_Render_PNG_PNGFileImageSource_vftable;
-    if (owned) {
-        delete owned;
+    if (pOriginalInput) {
+        delete pOriginalInput;
     }
     Scaleform_Render_FileImageSource_dtor(this);
     if (flags & 1) {

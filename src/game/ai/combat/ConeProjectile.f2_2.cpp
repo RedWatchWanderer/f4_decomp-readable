@@ -171,14 +171,14 @@ class TESForm {
 public:
     virtual ~TESForm();
     char pad08[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
     char pad1b[5];
 };
 
 class Actor;
 class TESObjectREFR : public TESForm {
 public:
-    __forceinline Actor *AsActor() { return formType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
+    __forceinline Actor *AsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor *>(this) : 0; }
     char pad20[0xe0 - 0x20];
     TESForm *pObjectReference;
 };
@@ -188,7 +188,7 @@ class Actor : public TESObjectREFR {
 class BGSMaterialType {
 public:
     char pad00[0x68];
-    unsigned materialID;
+    unsigned uiMaterialID;
 };
 
 class BGSProjectile {
@@ -234,12 +234,12 @@ public:
 class Projectile {
 public:
     struct ImpactCreation {
-        NiPoint3A location, normal;
-        TESObjectREFR *collidee;
-        CFilter filter;
-        hknpBodyId hitBodyId;
-        unsigned shapeKey;
-        bool processed, backface, raycast;
+        NiPoint3A ContactPoint, ContactNormal;
+        TESObjectREFR *pCollidee;
+        CFilter CollisionFilter;
+        hknpBodyId CollisionBodyId;
+        unsigned iCollisionShapeKey;
+        bool bSpellCast, bBackface, bTrigger;
     };
     struct ImpactData {
         char pad00[0x58];
@@ -256,7 +256,7 @@ public:
     char pad008[0xb0];
     TESObjectCELL *pParentCell;
     char pad0c0[0x110 - 0xc0];
-    BSTArray<ImpactData> Impacts;
+    BSTArray<ImpactData> ImpactsA;
     char pad128[0x270 - 0x128];
 
 protected:
@@ -401,9 +401,9 @@ bool ConeProjectile::HandleHits(const hknpAllHitsCollector &arCollector, const N
             unsigned uiImpact = AddImpact(impactCData);
             Actor *pActor = pActorRef->AsActor();
             if (uiImpact != 0xffffffff && pActor && ConeProjectile_CheckLOS(this, pActorRef, pWorld, hitPos)) {
-                Impacts[uiImpact].bSpellCast = true;
+                ImpactsA[uiImpact].bSpellCast = true;
                 BGSMaterialType *pmat = Projectile_GetMaterialAtImpact_hknpCollisionResult(this, pActor, hitPos, arCollector.getHits()[i], 0, BGSBodyPartDefs::LIMB_NONE);
-                Projectile_HandleSpellCollision(this, pActor, hitPos, normal, eLayer, pmat ? pmat->materialID : 0);
+                Projectile_HandleSpellCollision(this, pActor, hitPos, normal, eLayer, pmat ? pmat->uiMaterialID : 0);
             }
         }
     }

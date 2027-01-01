@@ -513,8 +513,8 @@ struct hkpSetLocalTransformsConstraintAtom : hkpConstraintAtom {
 
 struct hkpSetupStabilizationAtom : hkpConstraintAtom {
     hkBool m_enabled;
-    hkReal m_maxLinearImpulse;
-    hkReal m_maxAngularImpulse;
+    hkReal m_maxLinImpulse;
+    hkReal m_maxAngImpulse;
     hkReal m_maxAngle;
 };
 

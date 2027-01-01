@@ -38,16 +38,16 @@ struct hknpBody
 
 struct hknpMotion
 {
-    hkVector4f m_centerOfMass;
+    hkVector4f m_centerOfMassAndMassFactor;
     unsigned char pad10[0x10];
-    hkHalf m_inverseInertiaAndMass[4];
+    hkHalf m_inverseInertia[4];
     hknpBodyId m_firstAttachedBodyId;
     unsigned char pad2C[0x54];
 
     hkSimdFloat32 getMass() const
     {
         hkVector4f inverseInertiaAndMass;
-        inverseInertiaAndMass.load<4, HK_IO_NATIVE_ALIGNED>(m_inverseInertiaAndMass);
+        inverseInertiaAndMass.load<4, HK_IO_NATIVE_ALIGNED>(m_inverseInertia);
         const hkSimdFloat32 invMass = inverseInertiaAndMass.getComponent<3>();
         hkSimdFloat32 mass;
         mass.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(invMass);
@@ -106,7 +106,7 @@ int lambda_b4a1bce699ae2103dfbf5a0517b8dc94::operator()(bhkNPCollisionObject* ap
         if (rmotion.m_firstAttachedBodyId.m_value == body.m_id.m_value) {
             const hkSimdFloat32 mass = rmotion.getMass();
             const hkReal fMass = mass.getReal();
-            const hkVector4f center = rmotion.m_centerOfMass;
+            const hkVector4f center = rmotion.m_centerOfMassAndMassFactor;
             const hkReal fTotal = fMass + totalMass;
             totalMass = fTotal;
             hkReal fFraction = 0.0f;
@@ -224,7 +224,7 @@ Str_BSFixedString_dtor* BSFixedString_ctor_char(Str_BSFixedString_dtor* self, co
 class Str_BSFixedString_dtor
 {
 public:
-    const char* data;
+    const char* pData;
 };
 
 void BSFixedString_dtor(Str_BSFixedString_dtor* self) throw();

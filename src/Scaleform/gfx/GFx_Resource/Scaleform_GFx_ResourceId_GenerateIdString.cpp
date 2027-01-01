@@ -59,7 +59,7 @@ public:
     unsigned char Flags24;          // 24
     unsigned char Flags25;          // 25
     bool BigLetters : 1;            // 26 bit 0
-    char* pValueStr;                // 28
+    char* ValueStr;                // 28
     unsigned int Base : 5;          // 30
     UPInt Value;                    // 38
     char Buff[29];                  // 40, filled from the end (5c)

@@ -65,8 +65,8 @@ private:
     NiPoint3 quadratic;
     NiPoint3 linear;
     NiPoint3 origin;
-    NiPoint3 displacement;
-    float gradeScale;
+    NiPoint3 SplineDelta;
+    float fOneOverDeltaSqrXYLength;
 };
 
 extern const float BSPathingSpline_fCoarseParameterEpsilonMultiplierSC; // Tolerance scale when the endpoints bracket the distance.
@@ -98,7 +98,7 @@ bool BSPathingSpline::FindPointOnSpline<BSPathingSpline::SqrLengthFromPointFunct
         const float minDistance = afDistance - afEpsilon;
         const float fgoalDistPlusEpsSqr = maxDistance * maxDistance;
         const float fgoalDistMinusEpsSqr = minDistance * minDistance;
-        const float finvLowerBoundLength = 1.0f / displacement.Length();
+        const float finvLowerBoundLength = 1.0f / SplineDelta.Length();
 
         float lower;
         float fcurrentMaxParam;
@@ -174,7 +174,7 @@ bool BSPathingSpline::FindPointOnSpline<BSPathingSpline::SqrLengthFromPointFunct
             arReturnPoint = point;
         } else if (abForward) {
             arfReturnParameter = 1.0f;
-            arReturnPoint = origin + displacement;
+            arReturnPoint = origin + SplineDelta;
         } else {
             arfReturnParameter = 0.0f;
             arReturnPoint = origin;
@@ -219,7 +219,7 @@ extern float fFindMaxSpeedMinParamIncrementPercentSC_uValue_str;    // fFindMaxS
 extern const float real_3dcccccd;
 namespace {
 struct FindMinimumTurnRadiusFunctor {
-  float fMinimumRadius;
+  float fOutRadius;
 };
 }
 
@@ -269,7 +269,7 @@ template <>
 void BSPathingSolution::IterateOverPathTangentAndAcceleration<FindMinimumTurnRadiusFunctor>(
     FindMinimumTurnRadiusFunctor &arFunctor, float parameter, float distance) {
   const BSPathingSolution &path = *this;
-  float &minimumRadius = arFunctor.fMinimumRadius;
+  float &minimumRadius = arFunctor.fOutRadius;
   float maxStep = 1.0f / iFindMaxSpeedMinIterationCountSC_uValue_str;
   float minStep = fFindMaxSpeedMinParamIncrementPercentSC_uValue_str * maxStep;
   float step = 1.0f / iFindMaxSpeedMinIterationCountSC_uValue_str;

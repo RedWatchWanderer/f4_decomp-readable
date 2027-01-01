@@ -64,14 +64,14 @@ public:
 	ErrorCode ReadAt(void* apDest, unsigned __int64 auiSize, unsigned __int64 auiOffset, unsigned __int64& arRead) const
 	{
 		ErrorCode eError = DoReadAt(apDest, auiSize, auiOffset, arRead);
-		uiState = (uiState & 0x80000000) | eError;
+		uiFlags = (uiFlags & 0x80000000) | eError;
 		return eError;
 	}
 
 private:
 	ErrorCode DoReadAt(void* apDest, unsigned __int64 auiSize, unsigned __int64 auiOffset, unsigned __int64& arRead) const;
 
-	mutable unsigned int uiState; // the last error in the low 31 bits, a flag in bit 31
+	mutable unsigned int uiFlags; // the last error in the low 31 bits, a flag in bit 31
 	void* hFile;
 };
 
@@ -814,13 +814,13 @@ void BSBTreeFile_PageInfoTable_RemoveFromTable(PageInfoTable* self, PageInfo* ap
 // A small record whose first field is a 32-bit value.
 struct Record
 {
-    unsigned int value;
+    unsigned int uiPageSize;
 };
 
 // src: reasoned name (assigns the value and returns the record).
 Record* BSBTreeFile_MemoryPager_ctor(Record* self, unsigned int unused, unsigned int value)
 {
-    self->value = value;
+    self->uiPageSize = value;
     return self;
 }
 

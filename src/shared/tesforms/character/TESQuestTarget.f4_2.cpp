@@ -59,11 +59,11 @@ public:
 
     void* head;
     TESCondition condition;
-    BSTArray<REF_DATA*, BSTArrayHeapAllocator> refs;
+    BSTArray<REF_DATA*, BSTArrayHeapAllocator> TargetA;
 };
 
 TESQuestTarget::~TESQuestTarget() {
     BSContainer::ArrayElementDeleter<TESQuestTarget::REF_DATA> deleter;
-    this->refs.ForEach(deleter);
-    this->refs.clear();
+    this->TargetA.ForEach(deleter);
+    this->TargetA.clear();
 }

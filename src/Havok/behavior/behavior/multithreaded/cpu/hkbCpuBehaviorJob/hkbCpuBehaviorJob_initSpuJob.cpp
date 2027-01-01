@@ -65,13 +65,13 @@ public:
     struct MirroredInfo
     {
         unsigned char m_jobSubType[0x28];
-        int unknown028;
+        int m_bonePairMap_m_size;
     };
 
     unsigned char m_jobSubType[0x40];
-    hkVector4f unknown040;
-    hkVector4f unknown050;
-    hkVector4f unknown060;
+    hkVector4f m_modelUpMS;
+    hkVector4f m_modelForwardMS;
+    hkVector4f m_modelRightMS;
     unsigned char unknown070[0x48];
     MirroredInfo* m_mirroredSkeletonInfo_m_pntr;
     unsigned char unknown0c0[0x20];
@@ -377,13 +377,13 @@ void hkbCpuBehaviorJob::initSpuJob(hkbBehaviorGraph::GenerateWorkingData& data, 
     const hkbCharacterData* characterData = data.m_context.m_character->m_setup->getData();
     job->m_characterInfo = static_cast<hkbGenerateNodesJob::CharacterInfo*>(hkMemoryRouter::easyAlloc(memoryRouter->temp(), sizeof(hkbGenerateNodesJob::CharacterInfo)));
 
-    job->m_characterInfo->m_modelUpMS = characterData->unknown040;
-    job->m_characterInfo->m_modelForwardMS = characterData->unknown050;
-    job->m_characterInfo->m_modelRightMS = characterData->unknown060;
+    job->m_characterInfo->m_modelUpMS = characterData->m_modelUpMS;
+    job->m_characterInfo->m_modelForwardMS = characterData->m_modelForwardMS;
+    job->m_characterInfo->m_modelRightMS = characterData->m_modelRightMS;
     job->m_characterInfo->m_worldUpWS = data.m_context.m_character->m_projectData->unknown010;
     job->m_characterInfo->m_scale = characterData->m_scale;
     job->m_characterInfo->m_animationSkeleton = const_cast<hkaSkeleton*>(data.m_context.m_character->m_setup->m_animationSkeleton.val());
-    if (characterData->m_mirroredSkeletonInfo_m_pntr && characterData->m_mirroredSkeletonInfo_m_pntr->unknown028 > 0)
+    if (characterData->m_mirroredSkeletonInfo_m_pntr && characterData->m_mirroredSkeletonInfo_m_pntr->m_bonePairMap_m_size > 0)
         job->m_characterInfo->m_mirroredSkeleton = const_cast<hkaMirroredSkeleton*>(data.m_context.m_character->m_setup->getMirroredSkeleton());
     else
         job->m_characterInfo->m_mirroredSkeleton = HK_NULL;

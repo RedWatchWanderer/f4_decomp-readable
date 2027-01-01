@@ -31,21 +31,21 @@ class TESGlobal;
 // src: PC_PDB_2019 callee signature and reasoned layout of a script reference.
 struct SCRIPT_REFERENCED_OBJECT
 {
-    char editorID[16];
-    TESForm* form;
-    unsigned int variableIndex;
+    char cEditorID[16];
+    TESForm* pForm;
+    unsigned int uiVariableID;
 };
 
 // src: Reasoned name for the script header and its bytecode length.
 struct SCRIPT_HEADER
 {
     unsigned int variableCount;
-    unsigned int referenceCount;
-    unsigned int dataLength;
-    unsigned int lastID;
-    bool isQuestScript;
-    bool isMagicEffectScript;
-    bool isCompiled;
+    unsigned int refObjectCount;
+    unsigned int dataSize;
+    unsigned int m_uiLastID;
+    bool bIsQuestScript;
+    bool bIsMagicEffectScript;
+    bool bIsCompiled;
 };
 
 // src: PC_PDB_2019 base and callee signature. The bytecode fields follow the script header.
@@ -54,8 +54,8 @@ class Script : public TESForm
 public:
     SCRIPT_REFERENCED_OBJECT* GetReferencedObject(unsigned int index, ScriptLocals* locals);
 
-    SCRIPT_HEADER header;
-    char* text;
+    SCRIPT_HEADER m_header;
+    char* m_text;
     const char* data;
 };
 
@@ -100,16 +100,16 @@ struct SCRIPT_FUNCTION
     typedef bool (*Execute)(const SCRIPT_PARAMETER*, const char*, TESObjectREFR*, TESObjectREFR*,
                             Script*, ScriptLocals*, float&, unsigned int&);
 
-    const char* name;
-    const char* shortName;
-    unsigned int opcode;
-    const char* helpText;
-    bool needsParent;
-    unsigned short parameterCount;
-    const SCRIPT_PARAMETER* parameters;
-    Execute execute;
-    void (*parse)();
-    void (*evaluate)();
+    const char* pFunctionName;
+    const char* pShortName;
+    unsigned int eOutput;
+    const char* pHelpString;
+    bool bReferenceFunction;
+    unsigned short sParamCount;
+    const SCRIPT_PARAMETER* pParameters;
+    Execute pExecuteFunction;
+    void (*pCompileFunction)();
+    void (*pConditionFunction)();
     unsigned int flags;
 };
 
@@ -171,7 +171,7 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
     TESObjectREFR* target = nullptr;
     int linesToSkip = 0;
 
-    while (offset < apScript->header.dataLength)
+    while (offset < apScript->m_header.dataSize)
     {
         m_global = nullptr;
         const char* data = apScript->data;
@@ -189,8 +189,8 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
                 SCRIPT_REFERENCED_OBJECT* reference = apScript->GetReferencedObject(referenceIndex, m_currentVars);
                 if (reference)
                 {
-                    localReference = reference->variableIndex > 0;
-                    TESForm* form = reference->form;
+                    localReference = reference->uiVariableID > 0;
+                    TESForm* form = reference->pForm;
                     if (form)
                         target = dynamic_cast<TESObjectREFR*>(form);
                 }
@@ -203,10 +203,10 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
             {
                 SCRIPT_FUNCTION* function = ScriptCompiler::GetFunctionDef(opcode);
                 if (function)
-                    ScriptError(apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", function->name, apScript->GetFormEditorID());
+                    ScriptError(apScript, "Unknown reference object for function '%s'.  Execution of script '%s' stopped.", function->pFunctionName, apScript->GetFormEditorID());
                 else
                     ScriptError(apScript, "Unknown reference object.  Execution of script '%s' stopped.", apScript->GetFormEditorID());
-                apScript->header.dataLength = 0;
+                apScript->m_header.dataSize = 0;
                 break;
             }
         }
@@ -238,14 +238,14 @@ bool ScriptRunner::InitActionList(Script* apScript, TESObjectREFR* apOwnerObject
 
                 const int bodyLength = *reinterpret_cast<const int*>(data + argumentOffset);
                 argumentOffset += sizeof(int);
-                SCRIPT_FUNCTION::Execute execute = scriptBlocks[block].execute;
-                if (scriptBlocks[block].needsParent && !target)
+                SCRIPT_FUNCTION::Execute execute = scriptBlocks[block].pExecuteFunction;
+                if (scriptBlocks[block].bReferenceFunction && !target)
                     break;
                 if (!execute)
                     break;
 
                 float result;
-                if (execute(scriptBlocks[block].parameters, data, executionTarget, m_currentContainer, apScript,
+                if (execute(scriptBlocks[block].pParameters, data, executionTarget, m_currentContainer, apScript,
                             m_currentVars, result, argumentOffset))
                 {
                     lineLength += bodyLength;
@@ -293,7 +293,7 @@ struct SCRIPT_REFERENCED_OBJECT
 {
 	unsigned char _pad00[0x10];
 	TESForm* pForm;
-	unsigned int m_uiFormID;
+	unsigned int uiVariableID;
 };
 
 
@@ -317,7 +317,7 @@ public:
 	virtual const char* GetFormEditorID();
 
 	unsigned char _pad08[8];
-	unsigned int uiFormFlags;
+	unsigned int iFormFlags;
 };
 
 class Script : public TESForm
@@ -383,7 +383,7 @@ bool ScriptRunner::GetNextLine(
 				apScript->GetReferencedObject(static_cast<unsigned int>(iRefIndex), m_currentVars);
 			if (pScriptRefObj)
 			{
-				unsigned int uiFormID = pScriptRefObj->m_uiFormID;
+				unsigned int uiFormID = pScriptRefObj->uiVariableID;
 				TESForm* pForm = pScriptRefObj->pForm;
 				bIsRefVar = uiFormID > 0;
 				if (pForm)
@@ -500,11 +500,11 @@ public:
     virtual void fn1c8();
     virtual void* GetFormEditorID();
     uint8_t unk08[0x38];
-    uint8_t* pData;
+    uint8_t* m_data;
 };
 
 struct SCRIPT_REFERENCED_OBJECT {
-    void* vtbl;
+    void* cEditorID_pString;
     uint8_t unk08[0x8];
     TESForm* pForm;
     int32_t uiVariableID;
@@ -529,18 +529,18 @@ void ScriptRunner_ScriptError_Script_char(ScriptRunner*, Script*, const char*, c
 bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, unsigned int& auiDataOffset, int& aiLineSize, TESObjectREFR** appRefObject)
 {
     aiLineSize = 0;
-    aeNextExp = (SCRIPT_OUTPUT)*(const int16_t*)(apScript->pData + auiDataOffset);
+    aeNextExp = (SCRIPT_OUTPUT)*(const int16_t*)(apScript->m_data + auiDataOffset);
     auiDataOffset += 2;
 
     if (aeNextExp == SCRIPT_OUTPUT_REF) {
-        int32_t id = *(const int16_t*)(apScript->pData + auiDataOffset);
+        int32_t id = *(const int16_t*)(apScript->m_data + auiDataOffset);
         auiDataOffset += 2;
         SCRIPT_REFERENCED_OBJECT* pScriptRefObj;
         pScriptRefObj = Script_GetReferencedObject(apScript, id, m_currentVars);
         if (pScriptRefObj != 0)
             if (pScriptRefObj->pForm != 0)
                 *appRefObject = dynamic_cast<TESObjectREFR*>(pScriptRefObj->pForm);
-        aeNextExp = (SCRIPT_OUTPUT)*(const int16_t*)(apScript->pData + auiDataOffset);
+        aeNextExp = (SCRIPT_OUTPUT)*(const int16_t*)(apScript->m_data + auiDataOffset);
         auiDataOffset += 2;
 
         if (*appRefObject == 0 && (pScriptRefObj == 0 || pScriptRefObj->uiVariableID == 0)) {
@@ -555,7 +555,7 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
         *appRefObject = 0;
     }
 
-    aiLineSize = *(const int16_t*)(apScript->pData + auiDataOffset);
+    aiLineSize = *(const int16_t*)(apScript->m_data + auiDataOffset);
     auiDataOffset += 2;
     return true;
 }
@@ -695,7 +695,7 @@ struct ScriptRunner {
 };
 // src: New Vegas ScriptRunManager::Run and Fallout 4 script execution callers.
 struct ScriptRunManager {
-  ScriptRunner *cached, *current;
+  ScriptRunner *m_pScriptRunner, *pCurrentRunner;
   bool Run(Script *script, TESObjectREFR *owner, ScriptLocals *locals,
            TESObjectREFR *container, bool partial, bool effectStart,
            bool effectFinish, float secondsElapsed);
@@ -706,19 +706,19 @@ bool ScriptRunManager::Run(Script *apScript, TESObjectREFR *apOwnerObject,
                            float afSecondsElapsed) {
   bool bStopObjectScriptExecution;
   if (_InterlockedIncrement(&irunningscripts) == 1) {
-    if (!cached)
-      cached = new ScriptRunner;
-    current = cached;
-    bStopObjectScriptExecution = current->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
+    if (!m_pScriptRunner)
+      m_pScriptRunner = new ScriptRunner;
+    pCurrentRunner = m_pScriptRunner;
+    bStopObjectScriptExecution = pCurrentRunner->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
                                     abScriptEffectStart, abScriptEffectFinish, afSecondsElapsed);
-    current = 0;
+    pCurrentRunner = 0;
   } else {
     ScriptRunner *next = new ScriptRunner;
-    ScriptRunner *poldcurrent = current;
-    current = next;
+    ScriptRunner *poldcurrent = pCurrentRunner;
+    pCurrentRunner = next;
     bStopObjectScriptExecution = next->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
                                  abScriptEffectStart, abScriptEffectFinish, afSecondsElapsed);
-    current = poldcurrent;
+    pCurrentRunner = poldcurrent;
     delete next;
   }
   _InterlockedDecrement(&irunningscripts);
@@ -824,7 +824,7 @@ public:
     uint64_t m_currentObject;
     uint64_t m_currentVars;
     uint64_t m_global;
-    Script* active;
+    Script* m_scriptRunning;
     uint32_t m_error;
     uint32_t m_expError;
     uint32_t m_ifNested;
@@ -841,7 +841,7 @@ public:
         m_currentObject = 0;
         m_currentVars = 0;
         m_global = 0;
-        active = nullptr;
+        m_scriptRunning = nullptr;
         m_bScriptErrorFound = 0;
     }
 
@@ -860,7 +860,7 @@ void ScriptRunManager_Endian(ScriptRunner** runnerPtr, Script* apScript) {
         *runnerPtr = new ScriptRunner();
     }
     ScriptRunner* runner = *runnerPtr;
-    if (runner->active) {
+    if (runner->m_scriptRunning) {
         ScriptRunner* tmp = new ScriptRunner();
         tmp->Endian(apScript);
         delete tmp;
@@ -970,10 +970,10 @@ namespace ns_TESScriptRunManager_lambda_c4b33950_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -983,10 +983,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESScriptRunManager_lambda_c4b33950_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }

@@ -91,17 +91,17 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0x20];
-    uint32_t flags;
+    uint32_t uiFlags;
     unsigned char unknown024[0x4];
-    TESQuest* quest;
-    TESTopic* startingTopic;
+    TESQuest* pQuest;
+    TESTopic* pStartingTopic;
 };
 
 void BGSDialogueBranch::InitializeData()
 {
-    flags = 1;
-    quest = 0;
-    startingTopic = 0;
+    uiFlags = 1;
+    pQuest = 0;
+    pStartingTopic = 0;
 }
 }   // namespace ns_BGSDialogueBranch_InitializeData
 
@@ -155,9 +155,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -258,7 +258,7 @@ public:
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
     uint8_t pad08[0x14 - 0x08];
-    uint32_t m_formID;      // 14
+    uint32_t iFormID;      // 14
     uint8_t pad18[0x20 - 0x18];
 };
 
@@ -302,10 +302,10 @@ class BGSDialogueBranch : public TESForm
 public:
     bool Load(TESFile* file);
 
-    uint32_t m_flags;           // 20
-    TESQuest* m_quest;          // 28
-    TESTopic* m_startingTopic;  // 30
-    uint32_t m_type;            // 38
+    uint32_t uiFlags;           // 20
+    TESQuest* pQuest;          // 28
+    TESTopic* pStartingTopic;  // 30
+    uint32_t eType;            // 38
 };
 
 // src: RTTI (BGSDialogueBranch vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -322,9 +322,9 @@ bool BGSDialogueBranch::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -342,29 +342,29 @@ bool BGSDialogueBranch::Load(TESFile* apFile)
             break;
         }
         case CHUNK_DNAM:
-            apFile->GetChunkData(&m_flags, 4);
+            apFile->GetChunkData(&uiFlags, 4);
             break;
         case CHUNK_QNAM: {
             uint32_t iid;
             apFile->GetChunkData(&iid, 4);
-            m_quest = (TESQuest*)(uintptr_t)iid;
-            iid = (uint32_t)(uintptr_t)m_quest;
+            pQuest = (TESQuest*)(uintptr_t)iid;
+            iid = (uint32_t)(uintptr_t)pQuest;
             if (iid) {
                 AddCompileIndex(iid, GetFile(-1));
-                m_quest = dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(iid));
+                pQuest = dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(iid));
             }
             break;
         }
         case CHUNK_SNAM: {
             uint32_t iid = 0;
             apFile->GetChunkData(&iid, 4);
-            m_startingTopic = (TESTopic*)(uintptr_t)iid;
+            pStartingTopic = (TESTopic*)(uintptr_t)iid;
             break;
         }
         case CHUNK_TNAM: {
             uint32_t type = 0;
             apFile->GetChunkData(&type, 4);
-            m_type = type;
+            eType = type;
             break;
         }
         case CHUNK_STCP:
@@ -397,9 +397,9 @@ public:
 
 // src: RTTI — BGSDialogueBranch, virtual function slot 22.
 struct BGSDialogueBranch : TESForm {
-    uint32_t flags;
+    uint32_t iFormFlags;
     uint8_t unk14[0x1c];
-    uint64_t formOrIndex;
+    uint64_t pStartingTopic;
 };
 
 void* TESForm_GetFormByNumericID(uint32_t a);
@@ -407,19 +407,19 @@ void TESForm_SetInitialized(BGSDialogueBranch* a, bool b);
 
 void BGSDialogueBranch_InitItemImpl(BGSDialogueBranch* self)
 {
-    if (((uint8_t)(self->flags >> 3) & 1) != 0)
+    if (((uint8_t)(self->iFormFlags >> 3) & 1) != 0)
         return;
 
-    uint32_t tempID = (uint32_t)self->formOrIndex;
+    uint32_t tempID = (uint32_t)self->pStartingTopic;
     TESFile* file = self->GetFile(-1);
     TESForm::AddCompileIndex(tempID, file);
-    self->formOrIndex = 0;
+    self->pStartingTopic = 0;
     void* ptest = TESForm_GetFormByNumericID(tempID);
     if (ptest && ((uint8_t*)ptest)[0x1a] == 0x4e) {
-        self->formOrIndex = (uint64_t)ptest;
+        self->pStartingTopic = (uint64_t)ptest;
         TESForm_SetInitialized(self, true);
     } else {
-        self->formOrIndex = 0;
+        self->pStartingTopic = 0;
         TESForm_SetInitialized(self, true);
     }
 }
@@ -438,13 +438,13 @@ struct TESQuest {
 class TESFileArray;
 struct BGSDialogueBranch {
     const void* dispatch;
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formId;
-    uint16_t fileIndex;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     Quest* quest;
-    TESQuest* startingTopic;
+    TESQuest* pQuest;
 
     void SetAltered(bool enabled);
 };
@@ -453,12 +453,12 @@ void TESForm_SetAltered(BGSDialogueBranch* branch, bool enabled);
 
 void BGSDialogueBranch::SetAltered(bool abVal)
 {
-    const uint32_t flags = formFlags;
+    const uint32_t flags = iFormFlags;
     const bool isTemporary = (flags >> 14) & 1;
     if (!isTemporary && abVal) {
         const bool initialized = (flags >> 3) & 1;
-        if (initialized && startingTopic) {
-            TESQuest* powner = startingTopic;
+        if (initialized && pQuest) {
+            TESQuest* powner = pQuest;
             const size_t stateSetterSlot = 41;
             reinterpret_cast<TopicStateSetter>(powner->dispatch[stateSetterSlot])(powner, true);
         }
@@ -590,10 +590,10 @@ struct FORM
     uint32_t form;             // 00
     uint32_t length;           // 04
     uint32_t flags;            // 08
-    uint32_t formID;           // 0C
-    uint32_t versionControl;   // 10
-    uint16_t formVersion;      // 14
-    uint16_t vcVersion;        // 16
+    uint32_t iFormID;           // 0C
+    uint32_t iVersionControl;   // 10
+    uint16_t sFormVersion;      // 14
+    uint16_t sVCVersion;        // 16
 };
 
 // FORM_GROUP (CommonLibF4 TESFile.h names the type only); its fields are named by their offset.
@@ -636,7 +636,7 @@ public:
     void CreateGroupData(FORM* header, FORM_GROUP* group);   // CreateGroupData
 
     unsigned char unknown020[0x8];
-    TESQuest* quest;   // 028
+    TESQuest* pQuest;   // 028
 };
 
 void BGSDialogueBranch::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup)
@@ -646,14 +646,14 @@ void BGSDialogueBranch::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apPare
         apOutGroupFORM->form = 0;
         if (apParentGroup)
         {
-            TESQuest* powner = quest;
+            TESQuest* powner = pQuest;
             if (powner && apParentGroup->GroupData_iFormID == 0 && apParentGroup->GroupData_flags == formEnumString_0_iFormString[0x50].recordCode)
             {
                 apOutGroupFORM->form = formEnumString_0_iFormString[2].recordCode;
-                apOutGroupFORM->formID = 10;
+                apOutGroupFORM->iFormID = 10;
                 apOutGroupFORM->flags = powner->formID;
                 apOutGroupFORM->length = 0;
-                apOutGroupFORM->versionControl = 0;
+                apOutGroupFORM->iVersionControl = 0;
             }
         }
     }
@@ -676,7 +676,7 @@ public:
     bool HasEntryWithIndex(uint32_t index);
 
     uint8_t unk00[0x28];
-    void* source; // 28
+    void* pQuest; // 28
 };
 
 IndexedEntryArray* TESQuest_GetTopicArray(void* source, void* filter, IndexedEntryOwner* owner);
@@ -685,7 +685,7 @@ IndexedEntryArray* TESQuest_GetTopicArray(void* source, void* filter, IndexedEnt
 bool IndexedEntryOwner::HasEntryWithIndex(uint32_t index)
 {
     bool found = false;
-    IndexedEntryArray* entries = TESQuest_GetTopicArray(source, 0, this);
+    IndexedEntryArray* entries = TESQuest_GetTopicArray(pQuest, 0, this);
     if (entries) {
         for (uint32_t i = 0; !found; ++i) {
             if (i >= entries->base.size)
@@ -935,17 +935,17 @@ public:
 
     virtual ~BGSDialogueBranch() throw()
     {
-        if (child)
-            TESQuest_RemoveBranch(child, id, this);
+        if (pQuest)
+            TESQuest_RemoveBranch(pQuest, eType, this);
         Base_TESForm_dtor* b = this;
         b->InitializeData();
     }
 
     void* BGSDialogueBranch_scalar_deleting_dtor(uint32_t flags);
 
-    TESQuest* child;        // 0x28
+    TESQuest* pQuest;        // 0x28
     char pad30[0x8];
-    uint32_t id;        // 0x38
+    uint32_t eType;        // 0x38
 };
 
 void* BGSDialogueBranch::BGSDialogueBranch_scalar_deleting_dtor(uint32_t flags)
@@ -965,7 +965,7 @@ struct Result1
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
 	unsigned int u20;
 	char pad24[0x4];
@@ -990,7 +990,7 @@ Result1* ConcreteFormFactory_BGSDialogueBranch_119_Create()
 	if (r1)
 	{
 	TESForm_ctor(r1);
-	r1->u1a = 0x77;
+	r1->cFormType = 0x77;
 	r1->pVtable = BGSDialogueBranch_vftable;
 	r1->u20 = 1;
 	r1->u38 = 0;
@@ -1021,10 +1021,10 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSDialogueBranch, kDLBR>*)
 // @f4 0x140560bc0  shared/formcomponents/TESForm.h:215
 struct ObjectWithPointer8 {
   void *unk00;
-  void *pointer8;
+  void *pName;
 };
 
-void *ConcreteFormFactory_BGSDialogueBranch_119_GetFormName(ObjectWithPointer8 *object) { return object->pointer8; }
+void *ConcreteFormFactory_BGSDialogueBranch_119_GetFormName(ObjectWithPointer8 *object) { return object->pName; }
 
 // @f4 0x140560bd0  shared/tesforms/character/BGSDialogueBranch.h:103
 namespace ns_BGSDialogueBranch_QQuest {
@@ -1048,11 +1048,11 @@ TESQuest* BGSDialogueBranch::QQuest() {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[56];
-    int value;
+    int eType;
 };
 
 // Reads the value through argument 1.
-int BGSDialogueBranch_QType(Owner* p) { return p->value; }
+int BGSDialogueBranch_QType(Owner* p) { return p->eType; }
 
 // @f4 0x1429d2d00  shared/tesforms/character/BGSDialogueBranch.cpp:23
 extern unsigned char sDialogBranchFactory[];

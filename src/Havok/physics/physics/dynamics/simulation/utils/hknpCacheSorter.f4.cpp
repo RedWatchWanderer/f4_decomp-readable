@@ -144,8 +144,8 @@ public:
 
         __forceinline const void* advanceAndAccessNext(int numBytes)
         {
-            m_numElementsToRead--;
-            if (m_numElementsToRead > 0)
+            m_numElementsToReadInThisBlock--;
+            if (m_numElementsToReadInThisBlock > 0)
             {
                 const void* data = hkAddByteOffsetConst(m_currentByteLocation, numBytes);
                 m_currentByteLocation = data;
@@ -160,8 +160,8 @@ public:
     public:
         const Block* m_currentBlock;
         const void* m_currentByteLocation;
-        int m_currentBlockIndex;
-        int m_numElementsToRead;
+        int m_numElementsToReadInOtherBlocks;
+        int m_numElementsToReadInThisBlock;
     };
 };
 
@@ -233,14 +233,14 @@ public:
         hknpCollisionCacheStream* childCacheStream, hknpBodyId bodyIdA, hknpBodyId bodyIdB,
         hknpCollisionCacheDestructReason::Enum reason);
 
-    __forceinline int getSizeInBytes() const { return m_sizeInQuads << 4; }
+    __forceinline int getSizeInBytes() const { return m_sizeDiv16 << 4; }
 
     hknpBodyIdPair m_bodyIds;
     hkUint8 m_type;
-    hkUint8 m_sizeInQuads;
-    hkUint16 m_unk0a;
-    hkUint16 m_unk0c;
-    hkUint16 m_manifoldFlags;
+    hkUint8 m_sizeDiv16;
+    hkUint16 m_scratch;
+    hkUint16 m_linearTim;
+    hkUint16 m_qualityFlagsOrTriggerFlags;
 };
 
 class hknpCollisionCacheStream : public hkBlockStreamBase::Stream
@@ -465,9 +465,9 @@ void hknpCollisionCacheSorter::sortCaches(const hknpSimulationThreadContext& thr
                     cacheWriter.advance(numBytes);
 
                     if (world->getSimulationType() == 0 && cache->m_type == ::hknpCollisionCacheType::GSK &&
-                        cache->m_sizeInQuads > 2)
+                        cache->m_sizeDiv16 > 2)
                     {
-                        if (newCache->m_jacobian && (newCache->m_manifoldFlags & 0x400))
+                        if (newCache->m_jacobian && (newCache->m_qualityFlagsOrTriggerFlags & 0x400))
                         {
                             reinterpret_cast<hknpManifoldJacobianLink*>(newCache->m_jacobian + newCache->m_jacobianOffset)->m_cache = newCache;
                         }
@@ -519,7 +519,7 @@ namespace hkBlockStreamBase {
 class Writer;
 class Stream {
 public:
-  char state[8];
+  char m_allocator[8];
   int m_numTotalElements;
 };
 class Range {
@@ -554,13 +554,13 @@ public:
 namespace hkBlockStreamBase {
 class Writer {
 public:
-  Stream *m_stream;
-  void *m_block;
+  Stream *m_blockStream;
+  void *m_currentBlock;
   int m_currentByteLocation, m_currentBlockNumElems;
-  hkThreadLocalBlockStreamAllocator *m_allocator;
+  hkThreadLocalBlockStreamAllocator *m_tlAllocator;
   hkBool m_finalized;
   int m_accessSize;
-  Writer() : m_stream(0) {}
+  Writer() : m_blockStream(0) {}
   void setToEndOfStream(hkThreadLocalBlockStreamAllocator *, Stream *);
 
 protected:
@@ -576,11 +576,11 @@ public:
   }
 };
 inline void Range::setStartPoint(const Writer &writer) {
-  m_startBlock = writer.m_block;
+  m_startBlock = writer.m_currentBlock;
   m_startByteLocation = (unsigned short)writer.m_currentByteLocation;
   m_startBlockNumElements = (unsigned short)writer.m_currentBlockNumElems;
   m_numElements =
-      -(writer.m_stream->m_numTotalElements + writer.m_currentBlockNumElems);
+      -(writer.m_blockStream->m_numTotalElements + writer.m_currentBlockNumElems);
 }
 } // namespace hkBlockStreamBase
 class hknpCollisionCacheStream : public hkBlockStreamBase::Stream {};
@@ -771,10 +771,10 @@ class Reader
 public:
     void setToStartOfStream(const Stream* stream);
 
-    const Block* uiUnknown00;  // meaning unknown
-    const char* uiUnknown08;   // meaning unknown
-    int uiUnknown10;           // meaning unknown
-    int uiUnknown14;           // meaning unknown
+    const Block* m_currentBlock;  // meaning unknown
+    const char* m_currentByteLocation;   // meaning unknown
+    int m_numElementsToReadInOtherBlocks;           // meaning unknown
+    int m_numElementsToReadInThisBlock;           // meaning unknown
 };
 }
 

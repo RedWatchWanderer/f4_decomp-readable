@@ -94,16 +94,16 @@ void *getVtablehkbFootIkControlsModifier()
 namespace ns_hkbFootIkControlsModifier_Leg_dtor {
 // src: PC_PDB_2019 0x141de3c40
 
-struct hkbClipTrigger {
+struct hkbFootIkControlsModifier_Leg {
     uint8_t unk00[0x18];
-    hkRefObj* m_pntr;
+    hkRefObj* m_ungroundedEvent_m_payload;
 };
 
-void target(hkbClipTrigger* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
+void target(hkbFootIkControlsModifier_Leg* self) {
+    if (self->m_ungroundedEvent_m_payload) {
+        self->m_ungroundedEvent_m_payload->removeReference();
     }
-    self->m_pntr = nullptr;
+    self->m_ungroundedEvent_m_payload = nullptr;
 }
 }   // namespace ns_hkbFootIkControlsModifier_Leg_dtor
 

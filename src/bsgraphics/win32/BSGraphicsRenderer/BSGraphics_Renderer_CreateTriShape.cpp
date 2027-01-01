@@ -26,26 +26,26 @@ namespace BSGraphics {
 
     class VertexBuffer {
     public:
-        uint64_t unk00;
+        uint64_t pBuffer;
         void* pData;
-        uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
-        uint64_t unk28;
-        uint32_t unk30;
-        uint32_t uiSize;
+        uint64_t pNext;
+        uint64_t pShaderResource;
+        uint64_t pUnorderedAccess;
+        uint64_t pRequestEventToWait;
+        uint32_t uiMaxDataSize;
+        uint32_t uiDataSize;
     };
 
     class IndexBuffer {
     public:
-        uint64_t unk00;
+        uint64_t pBuffer;
         void* pData;
-        uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
-        uint64_t unk28;
-        uint32_t unk30;
-        uint32_t uiSize;
+        uint64_t pNext;
+        uint64_t pShaderResource;
+        uint64_t pUnorderedAccess;
+        uint64_t pRequestEventToWait;
+        uint32_t uiMaxDataSize;
+        uint32_t uiDataSize;
     };
 
     class TriShape {
@@ -71,9 +71,9 @@ class BSD3DResourceCreator {
 public:
     struct BufferCreationRequest {
         uint64_t unk00;
-        uint32_t eType;
-        uint32_t uiSize;
-        uint8_t ucFlag;
+        uint32_t TypeToCreate;
+        uint32_t DataSize;
+        uint8_t bBypassHeap;
     };
     BSGraphics::Buffer* AddBufferToCreate(const BufferCreationRequest& request, const void* data);
 };
@@ -86,8 +86,8 @@ namespace BSGraphics {
     public:
         bool bSkipNextPresent;
         void* ResetRenderTargets;
-        uint64_t unk10;
-        BSD3DResourceCreator* pResourceCreator;
+        uint64_t Data_pShadowState;
+        BSD3DResourceCreator* Data_D3DResourceCreator;
         VertexBuffer* CreateVertexBuffer(uint32_t& size, void* data, uint32_t stride, uint64_t desc);
         TriShape* CreateTriShape(const BSScrapArray<TriShape*>& apTriShapes);
     };
@@ -116,10 +116,10 @@ BSGraphics::VertexBuffer* BSGraphics::Renderer::CreateVertexBuffer(uint32_t& rui
         pOtherDest += uiOtherStride;
     }
     BSD3DResourceCreator::BufferCreationRequest kRequest;
-    kRequest.eType = 0;
-    kRequest.uiSize = uiOtherSize;
-    kRequest.ucFlag = BSD3DResourceCreator_bCreateBypassHeap;
-    VertexBuffer* pBuffer = (VertexBuffer*)pResourceCreator->AddBufferToCreate(kRequest, pOther);
+    kRequest.TypeToCreate = 0;
+    kRequest.DataSize = uiOtherSize;
+    kRequest.bBypassHeap = BSD3DResourceCreator_bCreateBypassHeap;
+    VertexBuffer* pBuffer = (VertexBuffer*)Data_D3DResourceCreator->AddBufferToCreate(kRequest, pOther);
     ruiSize = uiPositionSize;
     memcpy_s(apData, uiPositionSize, pPositions, uiPositionSize);
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pOther);
@@ -154,10 +154,10 @@ BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(const BSScrapArray<Tr
         bool bPad = bAddColors && !(uiDesc & uiColorFlags);
         VertexBuffer* pVB = pShape->pVB;
         IndexBuffer* pIB = pShape->pIB;
-        uint32_t uiNumVerts = pVB->uiSize / uiStride;
+        uint32_t uiNumVerts = pVB->uiDataSize / uiStride;
         // Q14: the per-shape size as its own local, added after the index size, keeps the index-buffer load early
-        uint32_t uiShapeSize = pVB->uiSize + uiNumVerts * sizeof(float) + (bPad ? uiNumVerts * sizeof(uint32_t) : 0);
-        uiTotalIBSize += pIB->uiSize;
+        uint32_t uiShapeSize = pVB->uiDataSize + uiNumVerts * sizeof(float) + (bPad ? uiNumVerts * sizeof(uint32_t) : 0);
+        uiTotalIBSize += pIB->uiDataSize;
         uitotalVBSize += uiShapeSize;
     }
 
@@ -170,7 +170,7 @@ BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(const BSScrapArray<Tr
         uint64_t uiDesc = pShape->uiVertexDesc;
         uint32_t uiStride = (uint32_t)((uiDesc << 2) & 0x3c);
         bool bPad = bAddColors && !(uiDesc & uiColorFlags);
-        uint32_t uiNumVerts = pShape->pVB->uiSize / uiStride;
+        uint32_t uiNumVerts = pShape->pVB->uiDataSize / uiStride;
         uint8_t* pSrc = (uint8_t*)pShape->pVB->pData;
         for (uint32_t j = 0; j < uiNumVerts; ++j) {
             memcpy_s(pDest, uiVBSize, pSrc, uiStride);
@@ -192,12 +192,12 @@ BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(const BSScrapArray<Tr
     for (uint32_t i = 0; i < uiCount; ++i) {
         TriShape* pShape = apTriShapes[i];
         uint32_t uiStride = (uint32_t)((pShape->uiVertexDesc << 2) & 0x3c);
-        uint32_t uiShapeIndices = pShape->pIB->uiSize >> 1;
+        uint32_t uiShapeIndices = pShape->pIB->uiDataSize >> 1;
         uint16_t* pSrc = (uint16_t*)pShape->pIB->pData;
         for (uint32_t j = 0; j < uiShapeIndices; ++j)
             *pIndexDest++ = *pSrc++ + uiBaseVertex;
         uiNumIndices += uiShapeIndices;
-        uiBaseVertex += pShape->pVB->uiSize / uiStride;
+        uiBaseVertex += pShape->pVB->uiDataSize / uiStride;
     }
 
     uint64_t uiDesc = apTriShapes[0]->uiVertexDesc;
@@ -214,10 +214,10 @@ BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(const BSScrapArray<Tr
     pResult->pVB = CreateVertexBuffer(uitotalVBSize, pVertices, uiNewVertexSize, uiNewDesc);
 
     BSD3DResourceCreator::BufferCreationRequest kRequest;
-    kRequest.eType = 1;
-    kRequest.uiSize = uiNumIndices * 4;
-    kRequest.ucFlag = BSD3DResourceCreator_bCreateBypassHeap;
-    pResult->pIB = (IndexBuffer*)pResourceCreator->AddBufferToCreate(kRequest, pIndices);
+    kRequest.TypeToCreate = 1;
+    kRequest.DataSize = uiNumIndices * 4;
+    kRequest.bBypassHeap = BSD3DResourceCreator_bCreateBypassHeap;
+    pResult->pIB = (IndexBuffer*)Data_D3DResourceCreator->AddBufferToCreate(kRequest, pIndices);
     pResult->uiVertexDesc = uiNewDesc;
     pResult->uiRefCount = 1;
 

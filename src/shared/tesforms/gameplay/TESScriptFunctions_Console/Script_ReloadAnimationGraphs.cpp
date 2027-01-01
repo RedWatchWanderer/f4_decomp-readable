@@ -169,9 +169,9 @@ extern bool IAnimationGraphManagerHolder_LoadAnimationGraphManager(IAnimationGra
 extern bool ExtraDataList_RemoveSavedAnimation(ExtraDataList*);
 extern bool BGSAnimationSystemUtils_InitializeActorInstant(Actor&, bool);
 struct SaveGraphs {
-    BGSSaveFormBuffer& buffer;
-    BSScrapArray<QueuedReference*>& tasks;
-    BSScrapArray<NiPointer<Actor> >& actors;
+    BGSSaveFormBuffer& saveFormBuffer;
+    BSScrapArray<QueuedReference*>& loadingTaskA;
+    BSScrapArray<NiPointer<Actor> >& actorsToEnsureStayA;
 };
 extern int TESScriptFunctions_Console_lambda_b72aea2c_operator_call(SaveGraphs*, const ActorHandle&);
 struct AnimationDatabase {

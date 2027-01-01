@@ -55,7 +55,7 @@ namespace ns_BGSLoadGameSubBuffer_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -67,11 +67,11 @@ bool BGSLoadGameSubBuffer_lambda_4b841932_operator_call(void* context, Entry** a
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -237,7 +237,7 @@ class BGSSaveGameBuffer
 public:
     virtual ~BGSSaveGameBuffer();
     char state[0x20];
-    void* form;
+    void* pForm;
 };
 
 struct Target { };
@@ -334,7 +334,7 @@ void BGSLoadGameSubBuffer::BGSLoadGameSubBuffer_SaveAnimation(TESForm* apForm)
         uint32_t id = apForm->iFormID;
         bool extra = BGSSaveLoadManager_GetMinorVersion(pSaveLoadManager);
         BGSSaveFormBuffer_SetHeader(buffer, id, 0x10000000, flag, extra);
-        buffer->form = apForm;
+        buffer->pForm = apForm;
         TESObjectREFR_SaveAnimation(target, buffer);
         BGSLoadGameSubBuffer_CopyBuffer(this, buffer);
         buffer->BGSSaveGameBuffer::~BGSSaveGameBuffer();
@@ -675,39 +675,39 @@ protected:
 
 class BGSLoadGameSubBuffer {
 public:
-    char* buffer;
+    char* Buffer;
 };
 
-struct QueuedSubBufferEntry {
-    TESForm* form;
-    BGSLoadGameSubBuffer subBuffer;
-    QueuedSubBufferEntry* next;
+struct BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer {
+    TESForm* Key;
+    BGSLoadGameSubBuffer Value;
+    BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* pNext;
 };
 
-struct QueuedSubBufferTable {
-    void Remove(QueuedSubBufferEntry* entry, QueuedSubBufferEntry* previous, BGSLoadGameSubBuffer& buffer) {
-        QueuedSubBufferEntry* next = entry->next;
-        buffer = entry->subBuffer;
-        if (next == end) {
+struct BSTHashMap {
+    void Remove(BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* entry, BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* previous, BGSLoadGameSubBuffer& buffer) {
+        BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* next = entry->pNext;
+        buffer = entry->Value;
+        if (next == pTerminator) {
             if (previous)
-                previous->next = end;
-            entry->next = nullptr;
+                previous->pNext = pTerminator;
+            entry->pNext = nullptr;
         } else {
-            entry->next = nullptr;
+            entry->pNext = nullptr;
             memcpy_s(entry, sizeof(*entry), next, sizeof(*next));
-            next->next = nullptr;
+            next->pNext = nullptr;
         }
-        ++freeCount;
+        ++uiFree;
     }
 
     unsigned long long reservedBase;
     unsigned int reserved;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    QueuedSubBufferEntry* end;
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* pTerminator;
     unsigned long long reservedAllocator;
-    QueuedSubBufferEntry* entries;
+    BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* pTable;
 };
 
 class BGSSaveLoadQueuedSubBufferMap {
@@ -715,33 +715,33 @@ public:
     void ClearQueuedSubBuffer(TESForm* apForm);
 
 private:
-    QueuedSubBufferTable queuedSubBuffers[3];
+    BSTHashMap QueuedSubBuffers[3];
 };
 
 // src: PC_PDB_2019 0x140d07d30
 void BGSSaveLoadQueuedSubBufferMap::ClearQueuedSubBuffer(TESForm* apForm) {
-    for (size_t index = 0; index < sizeof(queuedSubBuffers) / sizeof(queuedSubBuffers[0]); ++index) {
-        QueuedSubBufferTable& table = queuedSubBuffers[index];
+    for (size_t index = 0; index < sizeof(QueuedSubBuffers) / sizeof(QueuedSubBuffers[0]); ++index) {
+        BSTHashMap& table = QueuedSubBuffers[index];
         const unsigned int hash = BSCRC32::HashForm(apForm);
-        QueuedSubBufferEntry* entries = table.entries;
+        BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* entries = table.pTable;
         if (!entries)
             continue;
 
-        QueuedSubBufferEntry* entry = entries + ((table.capacity - 1) & hash);
-        if (!entry->next)
+        BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* entry = entries + ((table.uiSize - 1) & hash);
+        if (!entry->pNext)
             continue;
 
-        QueuedSubBufferEntry* previous = nullptr;
+        BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* previous = nullptr;
         do {
-            if (entry->form == apForm) {
+            if (entry->Key == apForm) {
                 BGSLoadGameSubBuffer buffer;
                 table.Remove(entry, previous, buffer);
-                MemoryManager::GetSingleton().Deallocate(buffer.buffer, false);
+                MemoryManager::GetSingleton().Deallocate(buffer.Buffer, false);
                 break;
             }
             previous = entry;
-            entry = entry->next;
-        } while (entry != table.end);
+            entry = entry->pNext;
+        } while (entry != table.pTerminator);
     }
 }
 }   // namespace ns_BGSSaveLoadQueuedSubBufferMap_ClearQueuedSubBuffer
@@ -874,7 +874,7 @@ namespace ns_BGSLoadGameSubBuffer_lambda_2c846b4e_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -886,11 +886,11 @@ bool BGSLoadGameSubBuffer_lambda_2c846b4e_operator_call(void* context, Entry** a
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -975,21 +975,21 @@ uint32_t BGSLoadGameSubBuffer_lambda_6dcb0e41_operator_call(Functor* self, Form*
 // @f4 0x140d082b0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLoadGameSubBuffer {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterTableEntry* pTerminator;
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, uint64_t** arFunctor)
+bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, uint64_t** arFunctor)
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        ScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
         if (entry->next) {
             ScatterTableEntry* previous = 0;
             do {
@@ -997,21 +997,21 @@ bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32
                     removed = true;
                     **arFunctor = entry->value;
                     ScatterTableEntry* next = entry->next;
-                    if (next == table->sentinel) {
+                    if (next == table->pTerminator) {
                         if (previous)
-                            previous->next = table->sentinel;
+                            previous->next = table->pTerminator;
                         entry->next = 0;
                     } else {
                         entry->next = 0;
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
                         next->next = 0;
                     }
-                    ++table->free;
+                    ++table->uiFree;
                 } else {
                     previous = entry;
                     entry = entry->next;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && entry != table->pTerminator);
         }
     }
     return removed;
@@ -1188,24 +1188,24 @@ template void BSTScatterTableBase<QueuedTraits>::KillTable<QueuedSubBufferClearF
 // @f4 0x140d08540  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor {
 // One chained hash-map slot.  src: reasoned name
-struct MapEntry
+struct BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer
 {
-    void* key;                      // 0x00
-    uint64_t value;                 // 0x08
-    MapEntry* next;       // 0x10
+    void* Key;                      // 0x00
+    uint64_t Value;                 // 0x08
+    BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* pNext;       // 0x10
 };
 
 // src: reasoned name
-struct HashMap
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t count;                 // 0x04
-    uint32_t unk08;                 // 0x08
-    uint32_t unk0c;                 // 0x0c
+    uint32_t uiSize;                 // 0x04
+    uint32_t uiFree;                 // 0x08
+    uint32_t uiLastFree;                 // 0x0c
     uint32_t unk10;
     uint32_t unk14;
     uint64_t unk18;
-    MapEntry* buckets;    // 0x20
+    BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* pTable;    // 0x20
 };
 
 // The object that receives each entry.  src: reasoned name
@@ -1219,34 +1219,34 @@ void MemoryManager_UpdateInitState(void* global, int* flag);
 void MemoryManager_Deallocate(void* global, void* block, bool mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
-void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor(HashMap* map, EntryOwner* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor(BSTScatterTableBase* map, EntryOwner* aFunctor, bool abFreeMemory)
 {
-    MapEntry* entry = map->buckets;
+    BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->count;
+        uint32_t uisize = map->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->next != 0) {
-                    QueuedSubBufferLoadFunctor_operator_call(aFunctor, entry->key, entry->value);
-                    entry->next = 0;
+                if (entry->pNext != 0) {
+                    QueuedSubBufferLoadFunctor_operator_call(aFunctor, entry->Key, entry->Value);
+                    entry->pNext = 0;
                 }
                 ++entry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            entry = map->buckets;
+            entry = map->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, false);
-            map->count = 0;
-            map->buckets = 0;
+            map->uiSize = 0;
+            map->pTable = 0;
         }
     } else {
-        map->count = 0;
+        map->uiSize = 0;
     }
-    map->unk08 = map->count;
-    map->unk0c = map->count;
+    map->uiFree = map->uiSize;
+    map->uiLastFree = map->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor
 
@@ -1520,7 +1520,7 @@ loadBuffer:
 
 // @f4 0x140d08c30
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLoadGameSubBuffer {
-struct BSTScatterTableEntry_TESForm { char pad00[0x10]; BSTScatterTableEntry_TESForm* pNext; };   // the members used here
+struct BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer { char pad00[0x10]; BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* pNext; };   // the members used here
 
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -1536,7 +1536,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLoadGameSubBuffer(BSTScatterTableEntry_TESForm* self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLoadGameSubBuffer(BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* self, uint32_t flags) {
     self->pNext = nullptr;
     if (flags & 1) {
         HeapFree(reinterpret_cast<void**>(self));
@@ -1588,29 +1588,29 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(BSFixedStringIBSTCreatorIProcedureEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
+BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].next) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1655,24 +1655,24 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BG
 // @f4 0x140d08e40  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESForm_BGSLoadGameSubBuffer_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_TESForm_BGSLoadGameSubBuffer_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESForm_BGSLoadGameSubBuffer_QValue
 
 // @f4 0x140d08e50  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSLoadGameSubBuffer {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BGSLoadGameSubBuffer(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSLoadGameSubBuffer
 
@@ -1808,17 +1808,17 @@ namespace ns_BSTScatterTableKernel_RemoveAt_BGSLoadGameSubBuffer {
 struct Arg;
 
 // An 8-byte value passed by copy.  src: reasoned name
-struct Value {
-    void* data;
+struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
+    void* pValueStore;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSLoadGameSubBuffer(Arg* a, Arg* b, Arg* c, Arg* d, Value* value);
+void BSTScatterTableKernel_ConditionalRemoveAt_BGSLoadGameSubBuffer(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
 
 // Forwards the call, passing the fifth argument wrapped in a value by address.
 void BSTScatterTableKernel_RemoveAt_BGSLoadGameSubBuffer(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
 {
-    Value functor;
-    functor.data = aValue;
+    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
+    functor.pValueStore = aValue;
     BSTScatterTableKernel_ConditionalRemoveAt_BGSLoadGameSubBuffer(a, apTable, auiHashValue, aKey, &functor);
 }
 }   // namespace ns_BSTScatterTableKernel_RemoveAt_BGSLoadGameSubBuffer
@@ -1866,34 +1866,34 @@ void BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer(layout::BGSSaveGame
 
 // @f4 0x140d09090  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSLoadGameSubBuffer(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -1905,7 +1905,7 @@ bool BSTScatterTableKernel_SetAt_TESForm_BGSLoadGameSubBuffer_BSTScatterTableHea
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }

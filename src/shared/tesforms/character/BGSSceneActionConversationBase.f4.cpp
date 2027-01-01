@@ -174,7 +174,7 @@ public:
     uint64_t AVStorage_ModifiersA_pBuffer;                    // 350
     uint64_t unk358;                    // 358
     uint64_t unk360;                    // 360
-    uint64_t unk368;                    // 368
+    uint64_t AVStorage_AVLock;                    // 368
     uint64_t pExclusiveBranch;                    // 370
     uint32_t eCriticalStage;                            // 378
     BSPointerHandle<TESObjectREFR> hDialogueItemTarget; // 37c

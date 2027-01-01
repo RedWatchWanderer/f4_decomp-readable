@@ -17,8 +17,8 @@ public:
 
     void* unk08;
     void* unk10;
-    float value;         // 18
-    NiFloatData* floatData;  // 20
+    float m_fFloatValue;         // 18
+    NiFloatData* m_spFloatData;  // 20
 };
 
 bool NiKeyBasedInterpolator_IsEqual(NiFloatInterpolator* interpolator, NiFloatInterpolator* other);  // NiKeyBasedInterpolator::IsEqual
@@ -30,13 +30,13 @@ bool IsEqual(NiFloatInterpolator* interpolator, NiFloatInterpolator* pkObject)
     if (!NiKeyBasedInterpolator_IsEqual(interpolator, pkObject)) {
         return false;
     }
-    if (interpolator->value != pkObject->value) {
+    if (interpolator->m_fFloatValue != pkObject->m_fFloatValue) {
         return false;
     }
-    if ((interpolator->floatData && !pkObject->floatData) || (!interpolator->floatData && pkObject->floatData)) {
+    if ((interpolator->m_spFloatData && !pkObject->m_spFloatData) || (!interpolator->m_spFloatData && pkObject->m_spFloatData)) {
         return false;
     }
-    if (interpolator->floatData && !interpolator->floatData->IsEqual(pkObject->floatData)) {
+    if (interpolator->m_spFloatData && !interpolator->m_spFloatData->IsEqual(pkObject->m_spFloatData)) {
         return false;
     }
     return true;
@@ -213,7 +213,7 @@ struct NiFloatData
 {
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long refCount;     // 0x08
+    volatile long m_uiRefCount;     // 0x08
     char pad0c[4];
     uint32_t m_uiNumKeys;             // 0x10
     char pad14[4];
@@ -222,14 +222,14 @@ struct NiFloatData
     uint8_t m_ucKeySize;            // 0x24
 };
 
-struct DataPtr
+struct NiPointer_NiFloatData
 {
-    NiFloatData* p;
+    NiFloatData* m_pObject;
     void Reset()
     {
-        NiFloatData* old = p;
-        p = 0;
-        if (old && AtomicDecrement(&old->refCount) == 0)
+        NiFloatData* old = m_pObject;
+        m_pObject = 0;
+        if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
 };
@@ -239,12 +239,12 @@ struct NiFloatInterpolator
     char pad00[0x18];
     float m_fFloatValue;                // 0x18
     char pad1c[4];
-    DataPtr m_spFloatData;     // 0x20
+    NiPointer_NiFloatData m_spFloatData;     // 0x20
 };
 
 void NiFloatInterpolator_Collapse(NiFloatInterpolator* self)
 {
-    NiFloatData* data = self->m_spFloatData.p;
+    NiFloatData* data = self->m_spFloatData.m_pObject;
     if (!data)
         return;
     uint32_t uiNumKeys = data->m_uiNumKeys;

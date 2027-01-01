@@ -92,9 +92,9 @@ namespace ns_hkDisplaySerializeIStream_readTriangle {
 class hkDisplaySerializeIStream;
 struct Triangle
 {
-    int x;
-    int y;
-    int z;
+    int m_a;
+    int m_b;
+    int m_c;
 };
 void hkIArchive_readArrayGeneric(void*,void**,int,int);
 
@@ -103,13 +103,13 @@ void hkDisplaySerializeIStream_readTriangle(hkDisplaySerializeIStream* stream, T
     int value;
 
     hkIArchive_readArrayGeneric(stream, (void**)&value, 4, 1);
-    out->x = value;
+    out->m_a = value;
 
     hkIArchive_readArrayGeneric(stream, (void**)&value, 4, 1);
-    out->y = value;
+    out->m_b = value;
 
     hkIArchive_readArrayGeneric(stream, (void**)&value, 4, 1);
-    out->z = value;
+    out->m_c = value;
 }
 }   // namespace ns_hkDisplaySerializeIStream_readTriangle
 

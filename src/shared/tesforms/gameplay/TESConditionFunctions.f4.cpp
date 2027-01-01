@@ -81,7 +81,7 @@ public:
     IKeywordFormBase keywordFormBase;       // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -94,7 +94,7 @@ public:
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 30-byte block: a 16-byte rotation, a 16-byte position
     // and the base object)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     NiPoint3 angle;                         // c0
     float unkcc;                            // cc
     NiPoint3 location;                      // d0
@@ -415,7 +415,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;
 
 struct ConditionCheckParams
 {
-    TESObjectREFR* actionRef;
+    TESObjectREFR* pActionRef;
 };
 
 class Script
@@ -428,8 +428,8 @@ public:
 bool Script::GetWeaponAnimTypeConditionFunction(ConditionCheckParams& arData, void*, void*, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    if (arData.actionRef) {
-        Actor* actor = arData.actionRef->AsActor();
+    if (arData.pActionRef) {
+        Actor* actor = arData.pActionRef->AsActor();
         if (actor && actor->GetCurrentProcess()) {
             TESObjectWEAP* weapon =
                 actor->GetCurrentWeapon(actor->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(nullptr, nullptr)))
@@ -511,7 +511,7 @@ public:
     uint64_t unk98;                         // 98
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
-    NiBound kWorldBound;                    // b0
+    NiBound m_kWorldBound;                    // b0
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
@@ -809,7 +809,7 @@ bool Script::GetVATSTargetHeightConditionFunction(ConditionCheckParams& arData, 
                 fHeight = pActor->CalculateLOSLocation(eLocation).z;
             } else if (ptarget3d) {
                 // Otherwise the centre of the bound of its 3D, or its position when it has no 3D.
-                fHeight = ptarget3d->kWorldBound.m_kCenter.z;
+                fHeight = ptarget3d->m_kWorldBound.m_kCenter.z;
             } else {
                 fHeight = sptarget->location.z;
             }
@@ -873,7 +873,7 @@ struct CoversSlotFunctor
 
 struct CoversSlotVisitor
 {
-    CoversSlotFunctor* pFunctor;
+    CoversSlotFunctor* arFunctor;
 };
 
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d6a1dcb5(void* apItems, CoversSlotVisitor& arVisitor);
@@ -933,27 +933,27 @@ public:
     Actor* AsActor() { return cFormType == ACHR_ID ? (Actor*)this : 0; }
 
     char pad30[0xe0 - 0x30];
-    TESFurniture* pBaseObject;
+    TESFurniture* data_pObjectReference;
 
-    TESFurniture* GetFurniture() const { return pBaseObject; }
+    TESFurniture* GetFurniture() const { return data_pObjectReference; }
 };
 
 // NiPointer<TESObjectREFR> as the shared symbol map names it
-struct SmartPtr
+struct NiPointer_TESObjectREFR
 {
-    SmartPtr() : pObject(0) {}
-    SmartPtr(SmartPtr&& rhs) : pObject(rhs.pObject) { rhs.pObject = 0; }
-    ~SmartPtr()
+    NiPointer_TESObjectREFR() : m_pObject(0) {}
+    NiPointer_TESObjectREFR(NiPointer_TESObjectREFR&& rhs) : m_pObject(rhs.m_pObject) { rhs.m_pObject = 0; }
+    ~NiPointer_TESObjectREFR()
     {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    TESObjectREFR* pObject;
+    TESObjectREFR* m_pObject;
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer
-bool ResolveHandle(const unsigned int* phandle, SmartPtr& rptr);
+bool ResolveHandle(const unsigned int* phandle, NiPointer_TESObjectREFR& rptr);
 
 // the invalid handle value
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -964,9 +964,9 @@ struct ObjectRefHandle
     ObjectRefHandle(unsigned int auiHandle) : uiHandle(auiHandle) {}
     ObjectRefHandle(const ObjectRefHandle& rhs) : uiHandle(rhs.uiHandle) {}
 
-    SmartPtr get() const
+    NiPointer_TESObjectREFR get() const
     {
-        SmartPtr spResult;
+        NiPointer_TESObjectREFR spResult;
         ResolveHandle(&uiHandle, spResult);
         return spResult;
     }
@@ -996,7 +996,7 @@ class BSFurnitureMarker
 {
 public:
     char pad00[0x1c];
-    unsigned int uiEntryTypes;
+    unsigned int AllowedAnimations;
 };
 
 class TESFurniture
@@ -1007,15 +1007,15 @@ public:
 
 struct ConditionCheckParams
 {
-    TESObjectREFR* pSubject;
+    TESObjectREFR* pActionRef;
 };
 
 // the furniture reference, held while its marker is read
 struct FurnitureRef
 {
-    FurnitureRef(SmartPtr&& arspRef) : spRef(static_cast<SmartPtr&&>(arspRef)) {}
+    FurnitureRef(NiPointer_TESObjectREFR&& arspRef) : spRef(static_cast<NiPointer_TESObjectREFR&&>(arspRef)) {}
 
-    SmartPtr spRef;
+    NiPointer_TESObjectREFR spRef;
 };
 
 namespace Script
@@ -1028,20 +1028,20 @@ bool Script::IsFurnitureEntryTypeConditionFunction(ConditionCheckParams& arData,
 {
     // the result is cleared as a 32-bit integer zero (as in the game's other condition functions)
     *(uint32_t*)&afReturnValue = 0;
-    TESObjectREFR* pRef = arData.pSubject;
+    TESObjectREFR* pRef = arData.pActionRef;
     Actor* pActor = pRef ? pRef->AsActor() : 0;
     AIProcess* pcurrentProcess = pActor ? pActor->GetProcess() : 0;
     const unsigned int currentMarker = pcurrentProcess ? AIProcess_GetFurnitureMarkerID(pcurrentProcess) : (unsigned int)-1;
     ObjectRefHandle hFurniture = pcurrentProcess ? pcurrentProcess->GetCurrentFurniture() : ObjectRefHandle();
     FurnitureRef kFurniture(hFurniture.get());
-    TESObjectREFR* pFurnitureRef = kFurniture.spRef.pObject;
+    TESObjectREFR* pFurnitureRef = kFurniture.spRef.m_pObject;
     TESFurniture* pFurniture = (pFurnitureRef && pFurnitureRef->IsFurniture()) ? pFurnitureRef->GetFurniture() : 0;
     if (pFurniture)
     {
         const BSFurnitureMarker* pmarker = pFurniture->GetMarker(currentMarker);
         if (pmarker)
         {
-            afReturnValue = (pmarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
+            afReturnValue = (pmarker->AllowedAnimations & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
             if (Script_m_bSystemOutput)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsFurnitureEntryType >> %0.2f", afReturnValue);
         }
@@ -1075,27 +1075,27 @@ public:
     Actor* AsActor() { return cFormType == ACHR_ID ? (Actor*)this : 0; }
 
     char pad30[0xe0 - 0x30];
-    TESFurniture* pBaseObject;
+    TESFurniture* data_pObjectReference;
 
-    TESFurniture* GetFurniture() const { return pBaseObject; }
+    TESFurniture* GetFurniture() const { return data_pObjectReference; }
 };
 
 // NiPointer<TESObjectREFR> as the shared symbol map names it
-struct SmartPtr
+struct NiPointer_TESObjectREFR
 {
-    SmartPtr() : pObject(0) {}
-    SmartPtr(SmartPtr&& rhs) : pObject(rhs.pObject) { rhs.pObject = 0; }
-    ~SmartPtr()
+    NiPointer_TESObjectREFR() : m_pObject(0) {}
+    NiPointer_TESObjectREFR(NiPointer_TESObjectREFR&& rhs) : m_pObject(rhs.m_pObject) { rhs.m_pObject = 0; }
+    ~NiPointer_TESObjectREFR()
     {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    TESObjectREFR* pObject;
+    TESObjectREFR* m_pObject;
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer
-bool ResolveHandle(const unsigned int* phandle, SmartPtr& rptr);
+bool ResolveHandle(const unsigned int* phandle, NiPointer_TESObjectREFR& rptr);
 
 // the invalid handle value
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
@@ -1106,9 +1106,9 @@ struct ObjectRefHandle
     ObjectRefHandle(unsigned int auiHandle) : uiHandle(auiHandle) {}
     ObjectRefHandle(const ObjectRefHandle& rhs) : uiHandle(rhs.uiHandle) {}
 
-    SmartPtr get() const
+    NiPointer_TESObjectREFR get() const
     {
-        SmartPtr spResult;
+        NiPointer_TESObjectREFR spResult;
         ResolveHandle(&uiHandle, spResult);
         return spResult;
     }
@@ -1138,7 +1138,7 @@ class BSFurnitureMarker
 {
 public:
     char pad00[0x1c];
-    unsigned int uiEntryTypes;
+    unsigned int AllowedAnimations;
 };
 
 class TESFurniture
@@ -1149,15 +1149,15 @@ public:
 
 struct ConditionCheckParams
 {
-    TESObjectREFR* pSubject;
+    TESObjectREFR* pActionRef;
 };
 
 // the furniture reference, held while its marker is read
 struct FurnitureRef
 {
-    FurnitureRef(SmartPtr&& arspRef) : spRef(static_cast<SmartPtr&&>(arspRef)) {}
+    FurnitureRef(NiPointer_TESObjectREFR&& arspRef) : spRef(static_cast<NiPointer_TESObjectREFR&&>(arspRef)) {}
 
-    SmartPtr spRef;
+    NiPointer_TESObjectREFR spRef;
 };
 
 namespace Script
@@ -1170,20 +1170,20 @@ bool Script::IsFurnitureExitTypeConditionFunction(ConditionCheckParams& arData, 
 {
     // the result is cleared as a 32-bit integer zero (as in the game's other condition functions)
     *(uint32_t*)&afReturnValue = 0;
-    TESObjectREFR* pRef = arData.pSubject;
+    TESObjectREFR* pRef = arData.pActionRef;
     Actor* pActor = pRef ? pRef->AsActor() : 0;
     AIProcess* pcurrentProcess = pActor ? pActor->GetProcess() : 0;
     const unsigned int currentMarker = pcurrentProcess ? AIProcess_GetOccupiedFurnitureMarkerID(pcurrentProcess) : (unsigned int)-1;
     ObjectRefHandle hFurniture = pcurrentProcess ? pcurrentProcess->GetCurrentFurniture() : ObjectRefHandle();
     FurnitureRef kFurniture(hFurniture.get());
-    TESObjectREFR* pFurnitureRef = kFurniture.spRef.pObject;
+    TESObjectREFR* pFurnitureRef = kFurniture.spRef.m_pObject;
     TESFurniture* pFurniture = (pFurnitureRef && pFurnitureRef->IsFurniture()) ? pFurnitureRef->GetFurniture() : 0;
     if (pFurniture)
     {
         const BSFurnitureMarker* pmarker = pFurniture->GetMarker(currentMarker);
         if (pmarker)
         {
-            afReturnValue = (pmarker->uiEntryTypes & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
+            afReturnValue = (pmarker->AllowedAnimations & (unsigned int)(uintptr_t)apParam1) > 0 ? 1.0f : 0.0f;
             if (Script_m_bSystemOutput)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("IsFurnitureEntryType >> %0.2f", afReturnValue);
         }
@@ -1240,7 +1240,7 @@ struct EquippedItem
     TESForm* pObject;                                       // 0x00
     BSTSmartPointer<TBO_InstanceData> spInstanceData;    // 0x08
     BGSEquipSlot* pEquipSlot;                                    // 0x10
-    unsigned int uiEquipIndex;                           // 0x18
+    unsigned int EquipIndex;                           // 0x18
     NiPointer<EquippedItemData> spData;                   // 0x20
 };
 
@@ -1296,7 +1296,7 @@ struct ConditionCheckParams
 // src: reasoned (the closure holds the array the items are collected into)
 struct EquippedItemVisitor
 {
-    BSTArray<EquippedItem, BSScrapArrayAllocator>* apItems;
+    BSTArray<EquippedItem, BSScrapArrayAllocator>* arEquippedItemArray;
 };
 
 // AIProcess::ForEachEquippedItem<...>: visits every equipped item of the process.  src: PC_PDB_2019
@@ -1544,18 +1544,18 @@ struct CombatTarget {
   char targetData[0xcc];
 };
 
-struct CombatTargetArray {
-  CombatTarget *data;
-  unsigned capacity;
+struct BSTArray_CombatTarget {
+  CombatTarget *pBuffer;
+  unsigned iAllocSize;
   unsigned pad;
-  unsigned size;
+  unsigned iSize;
 };
 
 class CombatGroup {
 public:
   unsigned int uiGroupID;
   unsigned int uiGroupNum;
-  CombatTargetArray TargetArray;
+  BSTArray_CombatTarget TargetArray;
 };
 
 struct ConditionCheckParams {
@@ -1584,8 +1584,8 @@ bool Script::GetCombatTargetHasKeywordConditionFunction(ConditionCheckParams &ar
     if (pActor && apParam1) {
       CombatGroup *pGroup = pActor->GetCombatGroup();
       if (pGroup) {
-        for (unsigned int i = 0; i < pGroup->TargetArray.size; ++i) {
-          ActorHandle hTarget = pGroup->TargetArray.data[i].hActor;
+        for (unsigned int i = 0; i < pGroup->TargetArray.iSize; ++i) {
+          ActorHandle hTarget = pGroup->TargetArray.pBuffer[i].hActor;
           NiPointer<Actor> sptarget;
           ActorManager::GetSmartPointer(hTarget, sptarget);
           if (sptarget && sptarget->HasKeyword(static_cast<const BGSKeyword *>(apParam1), 0)) {
@@ -1628,29 +1628,29 @@ class Actor : public TESObjectREFR
 };
 
 // NiPointer<TESObjectREFR> as the shared symbol map names it
-struct SmartPtr
+struct NiPointer_TESObjectREFR
 {
-    SmartPtr() : pObject(0) {}
+    NiPointer_TESObjectREFR() : m_pObject(0) {}
     // the move constructor (VC11 rvalue references)
-    ~SmartPtr()
+    ~NiPointer_TESObjectREFR()
     {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
 
-    SmartPtr(SmartPtr&& rhs) : pObject(rhs.pObject) { rhs.pObject = 0; }
+    NiPointer_TESObjectREFR(NiPointer_TESObjectREFR&& rhs) : m_pObject(rhs.m_pObject) { rhs.m_pObject = 0; }
 
-    TESObjectREFR* pObject;
+    TESObjectREFR* m_pObject;
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer
-bool ResolveHandle(const unsigned int* phandle, SmartPtr& rptr);
+bool ResolveHandle(const unsigned int* phandle, NiPointer_TESObjectREFR& rptr);
 
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    SmartPtr get() const
+    NiPointer_TESObjectREFR get() const
     {
-        SmartPtr ptr;
+        NiPointer_TESObjectREFR ptr;
         ResolveHandle(&uiHandle, ptr);
         return ptr;
     }
@@ -1662,9 +1662,9 @@ struct ObjectRefHandle
 // then asks for the actor, then moves the resolved pointer into place (arguments are evaluated right to left)
 struct DistanceQuery
 {
-    DistanceQuery(Actor* apActor, SmartPtr&& arspTarget) : spTarget(static_cast<SmartPtr&&>(arspTarget)), pActor(apActor) {}
+    DistanceQuery(Actor* apActor, NiPointer_TESObjectREFR&& arspTarget) : spTarget(static_cast<NiPointer_TESObjectREFR&&>(arspTarget)), pActor(apActor) {}
 
-    SmartPtr spTarget;
+    NiPointer_TESObjectREFR spTarget;
     Actor* pActor;
 };
 
@@ -1674,7 +1674,7 @@ public:
     Actor* GetActorDoingPlayerCommand();
 
     char pad30[0x6c4 - 0x30];
-    ObjectRefHandle hCommandLocation;
+    BSPointerHandle_TESObjectREFR hCommandWaitMarker;
 };
 
 extern PlayerCharacter* pPlayer_2;
@@ -1690,10 +1690,10 @@ bool Script::GetCommandLocationDistanceConditionFunction(ConditionCheckParams& a
 {
     // the result is cleared as a 32-bit integer zero (as in the game's other condition functions)
     *(uint32_t*)&afResult = 0;
-    ObjectRefHandle hLocation = pPlayer_2->hCommandLocation;
+    BSPointerHandle_TESObjectREFR hLocation = pPlayer_2->hCommandWaitMarker;
     DistanceQuery kQuery(pPlayer_2->GetActorDoingPlayerCommand(), hLocation.get());
-    if (kQuery.spTarget.pObject)
-        afResult = kQuery.pActor->GetDistanceFromReference(kQuery.spTarget.pObject, false, false);
+    if (kQuery.spTarget.m_pObject)
+        afResult = kQuery.pActor->GetDistanceFromReference(kQuery.spTarget.m_pObject, false, false);
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("CommandLocationDistance: %0.f", afResult);
     return true;
@@ -1855,7 +1855,7 @@ namespace BSScript
     {
     public:
         void* pad00;                                  // 00
-        BSTSmartPointer<ObjectTypeInfo> spType;       // 08
+        BSTSmartPointer<ObjectTypeInfo> pType;       // 08
     };
 
     // src: PC_PDB_2019 (BSScript::IVirtualMachine, slots 0-38)
@@ -1923,7 +1923,7 @@ BSContainer::ForEachResult lambda_f95be250e8271d8ad375030edbfb2dd7::operator()(B
 {
     if (apObj)
     {
-        BSTSmartPointer<BSScript::ObjectTypeInfo> pobjType = apObj->spType;
+        BSTSmartPointer<BSScript::ObjectTypeInfo> pobjType = apObj->pType;
         if (pobjType->HasUserFlag(sUserFlagConditional_TESConditionFunctions, true))
         {
             bfound = FindAndConvertPapyrusVariableValue(hobjHandle, pobjType, *pVarName, *pvm, afReturnValue);
@@ -1938,15 +1938,15 @@ BSContainer::ForEachResult lambda_f95be250e8271d8ad375030edbfb2dd7::operator()(B
 namespace ns_AIProcess_ForEachEquippedItem_lambda_1d513bb3 {
 struct Flagged {
     uint8_t unk00[0x1a];
-    uint8_t kind;              // +0x1a
+    uint8_t cFormType;              // +0x1a
     uint8_t unk1b[0x2cf - 0x1b];
     int8_t level;              // +0x2cf
 
     int32_t GetLevel() const { return level; }
 };
 
-struct Entry {
-    Flagged* owner;  // +0x00
+struct EquippedItem {
+    Flagged* Item_pObject;  // +0x00
     uint8_t unk08[0x20];
 };
 
@@ -1966,38 +1966,38 @@ public:
     T* ptr;
 };
 
-struct EntryArray {
-    Iter<Entry> begin()
+struct BSTArray_EquippedItem {
+    Iter<EquippedItem> begin()
     {
-        Entry* first = 0;
-        if (size) {
-            first = data;
+        EquippedItem* first = 0;
+        if (iSize) {
+            first = pBuffer;
         }
-        return Iter<Entry>(first);
+        return Iter<EquippedItem>(first);
     }
-    Iter<Entry> end()
+    Iter<EquippedItem> end()
     {
-        Entry* last;
-        if (!size) {
+        EquippedItem* last;
+        if (!iSize) {
             last = 0;
         } else {
-            last = data + size;
+            last = pBuffer + iSize;
         }
-        return Iter<Entry>(last);
+        return Iter<EquippedItem>(last);
     }
 
-    Entry* data;
-    uint32_t capacity;
+    EquippedItem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;             // +0x10
+    uint32_t iSize;             // +0x10
 };
 
 struct Functor {
-    uint32_t operator()(Entry& a_entry) const
+    uint32_t operator()(EquippedItem& a_entry) const
     {
         float*& out = *value;
         float v;
-        switch (a_entry.owner->GetLevel()) {
+        switch (a_entry.Item_pObject->GetLevel()) {
         case 5:
         case 6:
         case 7:
@@ -2016,7 +2016,7 @@ struct Functor {
 class AIProcess {
 public:
     BSSpinLock* GetEquippedItemArrayLock();
-    EntryArray* GetEquippedItemArray();
+    BSTArray_EquippedItem* GetEquippedItemArray();
     uint32_t ForEachEquippedItem(uint8_t a_kind, const Functor& a_functor);
 };
 
@@ -2026,12 +2026,12 @@ public:
 uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType, const Functor& arFunctor)
 {
     BSAutoLock<BSSpinLock> guard(GetEquippedItemArrayLock());
-    EntryArray* entries = GetEquippedItemArray();
+    BSTArray_EquippedItem* entries = GetEquippedItemArray();
     uint32_t result;
     if (entries) {
         result = 1;
-        for (Entry& entry : *entries) {
-            if (entry.owner->kind == aeFormType) {
+        for (EquippedItem& entry : *entries) {
+            if (entry.Item_pObject->cFormType == aeFormType) {
                 result = arFunctor(entry);
             } else {
                 result = 1;
@@ -2059,8 +2059,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -2097,8 +2097,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_e89c6a3b(manager, &pair);
         }
     }
@@ -2115,18 +2115,18 @@ struct BSReadLockPolicy {
 class ExtraDataList {
 public:
     bool HasType(unsigned char aeType) const {
-        BSAutoLock<BSReadWriteLock, BSReadLockPolicy> locker(m_lock);
-        return m_extra.HasExtra(aeType);
+        BSAutoLock<BSReadWriteLock, BSReadLockPolicy> locker(ExtraRWLock);
+        return ExtraData.HasExtra(aeType);
     }
     uint64_t unk00;
-    BaseExtraList m_extra;              // 08
-    mutable BSReadWriteLock m_lock;     // 20
+    BaseExtraList ExtraData;              // 08
+    mutable BSReadWriteLock ExtraRWLock;     // 20
 };
 class Actor {
 public:
     virtual ~Actor();
     bool IsBeingRidden() const;
-    bool IsMountable() const { return ((uiBoolFlags >> 1) & 1) != 0; }
+    bool IsMountable() const { return ((uiFlags >> 1) & 1) != 0; }
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
@@ -2158,7 +2158,7 @@ public:
     uint64_t unke8;
     uint64_t pLoadedData;
     uint64_t pInventoryList;
-    ExtraDataList* extraList;   // 100
+    ExtraDataList* spExtraList;   // 100
     uint64_t unk108;
     uint64_t unk110;
     uint64_t pPostUpdateDispelList;
@@ -2235,7 +2235,7 @@ public:
     uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
-    uint64_t unk368;
+    uint64_t AVStorage_AVLock;
     uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
@@ -2262,13 +2262,13 @@ public:
     uint64_t spBiped_pPtr;
     uint64_t unk430;
     uint32_t PerkArrayLock_uiLock;
-    uint32_t uiBoolFlags;      // 43c
+    uint32_t uiFlags;      // 43c
 };
 
 // src: PC_PDB_2019 0x1404de3d0
 bool Actor::IsBeingRidden() const {
     if (IsMountable()) {
-        if (extraList->HasType(0xa9))
+        if (spExtraList->HasType(0xa9))
             return true;
     }
     return false;

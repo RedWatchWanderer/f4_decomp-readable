@@ -7,7 +7,7 @@ template <class ContainerType>
 class PathDataDecoder {
 public:
     unsigned ReadEdge(unsigned pos, int* data) const;
-    const ContainerType* pData;
+    const ContainerType* Data;
 };
 template <class ContainerType>
 class GlyphPathIterator {

@@ -117,7 +117,7 @@ private:
 // Reads pathing data from a buffer filled from a master file.  src: PC_PDB_2019 (vtable)
 class PathingStreamMasterFileRead : public BSPathingStreamRead {
 public:
-    PathingStreamMasterFileRead(void* buffer, TESFile* file) : buffer(buffer), file(file) {}
+    PathingStreamMasterFileRead(void* buffer, TESFile* file) : pPointer(buffer), pFile(file) {}
 
 private:
     // src: PC_PDB_2019 0x14077c1f0
@@ -125,8 +125,8 @@ private:
     // src: PC_PDB_2019 0x14077c200
     virtual bool DoRead(BSFixedString& value);
 
-    void* buffer;
-    TESFile* file;
+    void* pPointer;
+    TESFile* pFile;
 };
 
 // The record chunk types.  src: PC_PDB_2019 (CHUNK_ID; the enumerator name is reasoned)
@@ -230,7 +230,7 @@ public:
     uint64_t unk2A0;
     uint64_t unk2A8;
     uint64_t unk2B0;
-    uint32_t actualChunkSize;
+    uint32_t m_actualChunkSize;
 };
 
 // A form record.  src: PC_PDB_2019
@@ -341,7 +341,7 @@ void BGSNavmeshableObject::LoadEmbeddedNavmesh(TESFile* file)
 {
     if (file && file->GetTESChunk() == NVNM_ID) {
         BSTSmartPointer<NavMesh> navmesh(new (MemoryManager::Instance().Allocate(sizeof(NavMesh), 0, false)) NavMesh);
-        uint32_t uisize = file->actualChunkSize;
+        uint32_t uisize = file->m_actualChunkSize;
         MemoryManager::AutoScrapBuffer buffer(uisize, 8);
         void* data = buffer.GetPtr();
         file->GetChunkData(data, uisize);

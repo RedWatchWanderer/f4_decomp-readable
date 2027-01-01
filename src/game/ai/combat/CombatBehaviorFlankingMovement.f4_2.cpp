@@ -105,15 +105,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, ActorHandle h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -121,7 +121,7 @@ class Actor;
 class CombatGroup {
 public:
   char groupState[0x30];
-  unsigned int uiMemberCount;
+  unsigned int MemberArray_iSize;
 };
 extern Actor *CombatGroup_FindMemberEngagingActor(const CombatGroup *self, Actor *apTarget,
                             Actor *apIgnoreMember) throw();
@@ -171,13 +171,13 @@ bool CombatBehaviorContextFlankingMovement::CheckShouldDistract() const {
   bool distract = false;
   CombatController *c = CurrentController();
   CombatGroup *group = c->pCombatGroup;
-  if (group->uiMemberCount > 1) {
-    ActorRef spattacker(ActorSource(c->spCachedAttacker, c->hAttacker));
+  if (group->MemberArray_iSize > 1) {
+    CombatHandlePtr_Actor spattacker(ActorSource(c->spCachedAttacker, c->hAttacker));
     c = CurrentController();
-    ActorRef sptarget(ActorSource(c->spCachedTarget, c->hTarget));
-    if (CombatUtilities::IsActorFightingTarget(sptarget.actor, spattacker.actor) &&
-        CombatGroup_FindMemberEngagingActor(group, sptarget.actor, spattacker.actor))
-      distract = CombatAIFormulas::CalcDistractChance(spattacker.actor, sptarget.actor) >=
+    CombatHandlePtr_Actor sptarget(ActorSource(c->spCachedTarget, c->hTarget));
+    if (CombatUtilities::IsActorFightingTarget(sptarget.pObject, spattacker.pObject) &&
+        CombatGroup_FindMemberEngagingActor(group, sptarget.pObject, spattacker.pObject))
+      distract = CombatAIFormulas::CalcDistractChance(spattacker.pObject, sptarget.pObject) >=
                  BSRandom::Float0To1();
   }
   return distract;

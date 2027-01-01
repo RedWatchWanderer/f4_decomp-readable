@@ -36,7 +36,7 @@ namespace ns_GenericMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -48,11 +48,11 @@ bool GenericMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -243,7 +243,7 @@ extern "C" void* GenericMenu_spPickRef;
 
 struct Cls {
     uint8_t unk00[0xe0];
-    void* unk_e0;
+    void* pCompiler;
 };
 
 extern "C" void GenericMenu_ExecuteCommand(Cls* self, void* arg)
@@ -254,7 +254,7 @@ extern "C" void GenericMenu_ExecuteCommand(Cls* self, void* arg)
     Script_SetText(buf, arg);
     void* rax = GenericMenu_pScopeQuest;
     void* r9 = GenericMenu_spPickRef;
-    void* rdx = self->unk_e0;
+    void* rdx = self->pCompiler;
     *reinterpret_cast<void**>(buf + 0x58) = rax;
     Script_CompileAndRun(buf, rdx, SYSTEM_WINDOW_COMPILER, r9);
     Script_dtor(buf);
@@ -356,7 +356,7 @@ namespace ns_GenericMenu_lambda_656d89e1_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -368,11 +368,11 @@ bool GenericMenu_lambda_656d89e1_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

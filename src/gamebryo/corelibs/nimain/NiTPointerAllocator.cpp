@@ -100,9 +100,9 @@ struct SmallBlockUserPoolBase
 // BSNonReentrantSpinLock: one 32-bit lock word.
 struct BSNonReentrantSpinLock
 {
-	uint32_t m_lock;              // 00
+	uint32_t uiLock;              // 00
 
-	BSNonReentrantSpinLock& operator=(uint32_t a_value) { m_lock = a_value; return *this; }
+	BSNonReentrantSpinLock& operator=(uint32_t a_value) { uiLock = a_value; return *this; }
 };
 
 void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool, void* a_owner, uint32_t a_elementSize, uint32_t a_flags);
@@ -110,7 +110,7 @@ void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(SmallBlockUserPoolBase* a_pool,
 // TLockingUserPool<0x18, BSPointerAllocatorPageAllocator (anonymous namespace), BSNonReentrantSpinLock>: the pool with its lock.
 struct LockingUserPool_141bb7540 : SmallBlockUserPoolBase
 {
-	BSNonReentrantSpinLock m_lock;  // 38
+	BSNonReentrantSpinLock MyLock;  // 38
 
 	LockingUserPool_141bb7540* BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_BSPointerAllocatorPageAllocator(void* a_owner, uint32_t a_flags);
 };
@@ -120,7 +120,7 @@ LockingUserPool_141bb7540* LockingUserPool_141bb7540::BSSmallBlockAllocatorUtil_
 {
 	BSSmallBlockAllocatorUtil_UserPoolBase_ctor(this, apOwner, 0x18, aInitialReserve);
 	m_vtable = &BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_BSPointerAllocatorPageAllocator;
-	m_lock = 0;
+	MyLock = 0;
 	return this;
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_ctor_BSPointerAllocatorPageAllocator
@@ -223,10 +223,10 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 
 struct SpinGuardedQueue {
     void* vtable;
-    char pending[0x20];
-    void* activeList;
+    char MyPool[0x20];
+    void* pOwner;
     char pad30[0x8];
-    long lock;
+    long MyLock;
 };
 
 void BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate(SpinGuardedQueue* queue, void* item) throw();
@@ -259,34 +259,34 @@ struct SpinGuard {
 // src: reasoned name (adds the item under the queue's lock, to the active list when there is one)
 void AddQueuedItem(SpinGuardedQueue* queue, void* apPtr)
 {
-    long* lock = &queue->lock;
+    long* lock = &queue->MyLock;
     SpinGuard guard(lock);
-    if (queue->activeList)
+    if (queue->pOwner)
         BSSmallBlockAllocatorUtil_UserPoolBase_BaseDeallocate(queue, apPtr);
     else
-        BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocator(lock, apPtr, queue->pending);
+        BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalDealloc_BSPointerAllocatorPageAllocator(lock, apPtr, queue->MyPool);
 }
 }   // namespace ns_BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_BSPointerAllocatorPageAllocator
 
 // @f4 0x141bb7750  bscore/BSSmallBlockAllocator.h:128
 namespace ns_BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator {
-struct Entry
+struct BSSmallBlockAllocatorUtil_BlockPage
 {
     uint8_t unknown000[0x1a];
-    uint16_t unknown01a;
+    uint16_t FreeElem;
 };
 
 struct Object
 {
-    Entry* unknown000;
-    Entry* unknown008;
-    uint32_t unknown010;
+    BSSmallBlockAllocatorUtil_BlockPage* pPageList;
+    BSSmallBlockAllocatorUtil_BlockPage* pCurrAlloc;
+    uint32_t TotalFreeBlocks;
 };
 
 struct Buffer
 {
     uint8_t unknown000[0x1fe0];
-    Entry unknown1fe0;
+    BSSmallBlockAllocatorUtil_BlockPage unknown1fe0;
 };
 
 Buffer* NiMalloc_uint64(uint32_t size);
@@ -295,12 +295,12 @@ int BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(void* object, void* target);
 
 int BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSPointerAllocatorPageAllocator(Object* object, Object* arPool)
 {
-    Entry* pallocPage;
-    if (arPool->unknown010 != 0)
+    BSSmallBlockAllocatorUtil_BlockPage* pallocPage;
+    if (arPool->TotalFreeBlocks != 0)
     {
-        pallocPage = arPool->unknown008;
-        if (pallocPage == nullptr || pallocPage->unknown01a == 0)
-            pallocPage = arPool->unknown000;
+        pallocPage = arPool->pCurrAlloc;
+        if (pallocPage == nullptr || pallocPage->FreeElem == 0)
+            pallocPage = arPool->pPageList;
     }
     else
     {
@@ -325,8 +325,8 @@ namespace BSSmallBlockAllocatorUtil {
 struct BlockPage
 {
     char* QBlockStartAddressExternal();
-    BlockPage* pPrev;
-    BlockPage* pNext; // +0x08
+    BlockPage* pLeft;
+    BlockPage* pRight; // +0x08
 };
 
 struct Pool
@@ -368,7 +368,7 @@ bool BSSmallBlockAllocatorUtil::ExternalAllocHelper<BSPointerAllocatorPageAlloca
                 }
                 return true;
             }
-            pcurrPage = pcurrPage->pNext;
+            pcurrPage = pcurrPage->pRight;
         } while (pcurrPage != pstartPage);
         return false;
     }

@@ -464,7 +464,7 @@ namespace Scaleform
                 unsigned __int64 FirstOwnSlotNum;
                 const Slots* Parent;
                 ArrayLH<Pair, 332> VArray;
-                SetTableType* pSetTable;
+                SetTableType* Set;
             };
 
             class Traits : public GASRefCountBase, public Slots
@@ -513,7 +513,7 @@ namespace Scaleform
                 VM& GetVM() const { return GetTraits().GetVM(); }
 
                 SPtr<Traits> pTraits;
-                DynAttrsTableType* pDynAttrsTable;
+                DynAttrsTableType* DynAttrs;
                 UserDataHolder* pUserDataHolder;
             };
 
@@ -2211,7 +2211,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -2219,7 +2219,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -2369,7 +2369,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -2377,7 +2377,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -2524,7 +2524,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -2532,7 +2532,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -3047,7 +3047,7 @@ namespace Scaleform
                 unsigned __int64 FirstOwnSlotNum;
                 const Slots* Parent;
                 ArrayLH<Pair, 332> VArray;
-                SetTableType* pSetTable;
+                SetTableType* Set;
             };
 
             class Traits : public GASRefCountBase, public Slots
@@ -3096,7 +3096,7 @@ namespace Scaleform
                 VM& GetVM() const { return GetTraits().GetVM(); }
 
                 SPtr<Traits> pTraits;
-                DynAttrsTableType* pDynAttrsTable;
+                DynAttrsTableType* DynAttrs;
                 UserDataHolder* pUserDataHolder;
             };
 
@@ -3235,7 +3235,7 @@ public:
     };
     uint32_t Pad04;
     void* Bonus;
-    uint64_t Data[2];
+    uint64_t value[2];
 
     Value() : Flags(0), Bonus(0) {}
     explicit Value(const ASString& v);
@@ -3277,10 +3277,10 @@ public:
 class VM {
 public:
     uint8_t pad00[0x10];
-    StringManagerHolder* pStringManagerHolder;
+    StringManagerHolder* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *pStringManagerHolder->pStringManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -3444,7 +3444,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -3452,7 +3452,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -3606,7 +3606,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -3614,7 +3614,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -3770,7 +3770,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -3778,7 +3778,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -3924,7 +3924,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -3932,7 +3932,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -4085,7 +4085,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -4093,7 +4093,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -4249,10 +4249,10 @@ private:
 
 struct EventStringMgrRef {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 
     __forceinline ASString CreateConstString(const char* pstr) {
-        return ASString(pManager->CreateConstStringNode(pstr, strlen(pstr), 0));
+        return ASString(pStringManager->CreateConstStringNode(pstr, strlen(pstr), 0));
     }
 };
 
@@ -4416,7 +4416,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -4424,7 +4424,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -4580,7 +4580,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -4588,7 +4588,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -4737,7 +4737,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -4745,7 +4745,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -4893,7 +4893,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -4901,7 +4901,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -5050,7 +5050,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -5058,7 +5058,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -5206,7 +5206,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -5214,7 +5214,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 
@@ -5393,7 +5393,7 @@ private:
 
 struct StringManager {
     uint8_t pad00[0x208];
-    ASStringManager* pManager;
+    ASStringManager* pStringManager;
 };
 
 struct LocalVM {
@@ -5401,7 +5401,7 @@ struct LocalVM {
     StringManager* StringManagerRef;
 
     ASStringManager& GetStringManager() const {
-        return *StringManagerRef->pManager;
+        return *StringManagerRef->pStringManager;
     }
 };
 

@@ -362,7 +362,7 @@ public:
   float m_duration, m_localTime, m_playbackSpeed;
   hkInt8 m_numSyncPoints;
   hkBool m_isCyclic, m_isMirrored, m_isAdditive;
-  char m_syncPointsOfInterval[0x10];
+  char m_activeInterval_m_syncPoints[0x10];
   float m_fraction;
   float m_nativePlaybackSpeed;
 };
@@ -488,14 +488,14 @@ float hkbRadialSelectorGenerator_computeFractionOfInterval(float value, float lo
 
 struct GeneratorInfo {
     void* m_generator;
-    float angle;
-    uint32_t unk0c;
+    float m_angle;
+    uint32_t m_radialSpeed;
 };
 
 struct GeneratorPair {
-    GeneratorInfo children[2];
-    float lower;
-    float upper;
+    GeneratorInfo m_generators[2];
+    float m_minAngle;
+    float m_maxAngle;
 };
 
 struct hkbRadialSelectorGenerator {
@@ -516,13 +516,13 @@ struct hkbRadialSelectorGenerator {
     uint64_t unk70;
     uint64_t m_syncInfo;
     uint64_t unk80;
-    GeneratorPair* entries;
-    int32_t count;
+    GeneratorPair* m_generatorPairs_m_data;
+    int32_t m_generatorPairs_m_size;
     uint32_t m_generatorPairs_m_capacityAndFlags;
-    float value;
+    float m_angle;
     uint32_t m_radius;
-    int32_t bestA;
-    int32_t bestB;
+    int32_t m_currentGeneratorPairIndex;
+    int32_t m_currentEndpointIndex;
     void chooseBestPair();
 };
 
@@ -540,21 +540,21 @@ static inline __m128 MinVec(float left, float right)
 
 void hkbRadialSelectorGenerator::chooseBestPair()
 {
-    int64_t count = this->count;
+    int64_t count = this->m_generatorPairs_m_size;
     int32_t chosen = 0;
     int64_t i = 0;
-    bestA = -1;
-    bestB = -1;
+    m_currentGeneratorPairIndex = -1;
+    m_currentEndpointIndex = -1;
 
     if (count > 0) {
-        GeneratorPair* entry = entries;
+        GeneratorPair* entry = m_generatorPairs_m_data;
         const float one = 1.0f;
         const float zero = 0.0f;
         for (; i < count; ++i) {
-            if (entry->children[1].m_generator != 0) {
-                float fraction = hkbRadialSelectorGenerator_computeFractionOfInterval(value, entry->lower, entry->upper);
+            if (entry->m_generators[1].m_generator != 0) {
+                float fraction = hkbRadialSelectorGenerator_computeFractionOfInterval(m_angle, entry->m_minAngle, entry->m_maxAngle);
                 if (fraction >= zero && !(fraction > one)) {
-                    bestA = chosen;
+                    m_currentGeneratorPairIndex = chosen;
                     return;
                 }
             }
@@ -566,16 +566,16 @@ void hkbRadialSelectorGenerator::chooseBestPair()
     float best = 4.0f;
     uint32_t outer = 0;
     if (count > 0) {
-        GeneratorPair* entry = entries;
+        GeneratorPair* entry = m_generatorPairs_m_data;
         const float twoPi = 6.2831855f;
         int64_t remaining = count;
         do {
             int32_t inner = 0;
-            GeneratorInfo* child = &entry->children[0];
+            GeneratorInfo* child = &entry->m_generators[0];
             for (; inner < 2; ++inner, ++child) {
                 if (child->m_generator == 0)
                     continue;
-                float diff = value - child->angle;
+                float diff = m_angle - child->m_angle;
                 float absDiff = Abs(diff);
                 float wrapped = twoPi - absDiff;
                 __m128 distanceVec = MinVec(absDiff, wrapped);
@@ -583,8 +583,8 @@ void hkbRadialSelectorGenerator::chooseBestPair()
                 if (distance >= best)
                     continue;
                 best = distance;
-                bestA = outer;
-                bestB = inner;
+                m_currentGeneratorPairIndex = outer;
+                m_currentEndpointIndex = inner;
             }
             ++outer;
             ++entry;
@@ -606,7 +606,7 @@ struct hkbNode
 {
     void* vtable;
     unsigned char rest[0x3b];
-    unsigned char flags;
+    unsigned char m_type;
     unsigned char tail[0x0c];
 };
 
@@ -634,7 +634,7 @@ hkbRadialSelectorGenerator::hkbRadialSelectorGenerator(hkFinishLoadedObjectFlag 
     hkbGeneratorPartitionInfo_ctor(&partitionInfo);
     base.vtable = hkbRadialSelectorGenerator_vftable;
     if (flag.m_finishing != 0)
-        base.flags = 0xe;
+        base.m_type = 0xe;
 }
 }   // namespace ns_hkbRadialSelectorGenerator_ctor_hkFinishLoadedObjectFlag
 
@@ -717,22 +717,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
+	char* m_cur;
 	char m_pad2[8];
-	void* m_pBlockStart;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -747,12 +747,12 @@ template <typename T>
 class hkLocalBuffer
 {
 public:
-	T* m_pData;
-	int m_iSize;
+	T* m_data;
+	int m_size;
 
 	~hkLocalBuffer()
 	{
-		hkLifoAllocator::free(m_pData, m_iSize * (int)sizeof(T));
+		hkLifoAllocator::free(m_data, m_size * (int)sizeof(T));
 	}
 };
 
@@ -863,22 +863,22 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x141f544a0  Havok/common/base/container/array/hkarray.inl:169
 
 struct Buffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 void hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* allocator)
 {
-    buffer->field08 = 0;
-    int32_t count = buffer->count;
+    buffer->m_size = 0;
+    int32_t count = buffer->m_capacityAndFlags;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    int32_t* countSlot = &buffer->count;
-    void** dataSlot = &buffer->data;
+    int32_t* countSlot = &buffer->m_capacityAndFlags;
+    void** dataSlot = &buffer->m_data;
     *countSlot = static_cast<int32_t>(0x80000000u);
     *dataSlot = 0;
 }

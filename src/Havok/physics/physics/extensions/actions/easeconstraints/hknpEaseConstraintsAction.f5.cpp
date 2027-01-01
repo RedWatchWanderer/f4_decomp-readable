@@ -29,7 +29,7 @@ public:
 };
 class hknpBody {
 public:
-  char transform[64];
+  char m_transform[64];
   unsigned m_flags;
   char motionAndShape[76];
 };

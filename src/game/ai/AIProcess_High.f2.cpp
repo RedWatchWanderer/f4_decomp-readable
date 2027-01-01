@@ -44,30 +44,30 @@
 struct Node
 {
     uint8_t unknown000[0x378];
-    float unknown378;
+    float fPackageEvalTimer;
     uint8_t unknown37c[4];
-    float unknown380;
+    float fProcedureEvalTimer;
 };
 
 struct Container
 {
     uint8_t unknown000[0x10];
-    Node* node;
+    Node* pHigh;
 };
 
 void AIProcess_DelayPackAndProcEval(Container* object, float value)
 {
-    Node* node = object->node;
+    Node* node = object->pHigh;
     if (node != NULL)
     {
-        float fpackEvalTimer = node->unknown378;
-        float fprocEvalTimer = node->unknown380;
+        float fpackEvalTimer = node->fPackageEvalTimer;
+        float fprocEvalTimer = node->fProcedureEvalTimer;
         if (fpackEvalTimer <= value)
             fpackEvalTimer = value;
-        object->node->unknown378 = fpackEvalTimer;
+        object->pHigh->fPackageEvalTimer = fpackEvalTimer;
         if (fprocEvalTimer <= value)
             fprocEvalTimer = value;
-        object->node->unknown380 = fprocEvalTimer;
+        object->pHigh->fProcedureEvalTimer = fprocEvalTimer;
     }
 }
 
@@ -306,8 +306,8 @@ private:
     bool DoesFadeProhibitAction() const
     {
         bool prohibited = false;
-        if (middleHigh) {
-            switch (middleHigh->fadeState) {
+        if (pHigh) {
+            switch (pHigh->fadeState) {
             case kTeleportFadeIn:
             case kTeleportFadeOut:
             case kFadeAndDisable:
@@ -320,21 +320,21 @@ private:
     }
 
     uint8_t processPrefix[0x10];
-    MiddleHighProcessData* middleHigh;
+    MiddleHighProcessData* pHigh;
 };
 
 // src: PC_PDB_2019 0x140e44cd0
 bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
 {
-    if (middleHigh) {
-        if (middleHigh->fadeState == kNoFade) {
-            if (middleHigh->fadeAlpha >= 1.0f) {
-                if (middleHigh->renderedAlpha != 1.0f) {
+    if (pHigh) {
+        if (pHigh->fadeState == kNoFade) {
+            if (pHigh->fadeAlpha >= 1.0f) {
+                if (pHigh->renderedAlpha != 1.0f) {
                     apActor->virtualFunctions->UpdateAlpha(apActor);
                 }
                 return false;
             }
-            middleHigh->fadeAlpha = 1.0f;
+            pHigh->fadeAlpha = 1.0f;
             apActor->virtualFunctions->UpdateAlpha(apActor);
             return false;
         }
@@ -345,67 +345,67 @@ bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
         } else if (apActor == pPlayer_2) {
             alphaStep = appTimer_fDelta / fPlayerTeleportFadeSeconds.uValue.f;
         } else if (HasOptionalByteAt8Offset4A1(reinterpret_cast<const unsigned char* const*>(this)) &&
-                   middleHigh->fadeState == kFadeAndDelete) {
+                   pHigh->fadeState == kFadeAndDelete) {
             alphaStep = appTimer_fDelta / fSummonedCreatureFadeOutSeconds.uValue.f;
         } else {
             alphaStep = appTimer_fDelta / fActorTeleportFadeSeconds.uValue.f;
         }
 
-        const FADE_STATE fadeState = middleHigh->fadeState;
+        const FADE_STATE fadeState = pHigh->fadeState;
         if (fadeState == kFadeIn || fadeState == kTeleportFadeIn) {
-            middleHigh->fadeAlpha += alphaStep;
-            if (middleHigh->fadeAlpha > 1.0f) {
-                middleHigh->fadeAlpha = 1.0f;
-                middleHigh->fadeState = kNoFade;
+            pHigh->fadeAlpha += alphaStep;
+            if (pHigh->fadeAlpha > 1.0f) {
+                pHigh->fadeAlpha = 1.0f;
+                pHigh->fadeState = kNoFade;
             }
         } else if (fadeState == kFadeOut) {
-            if (middleHigh->fadeAlpha > 0.0f) {
-                middleHigh->fadeAlpha -= alphaStep;
-                if (middleHigh->fadeAlpha < 0.0f) {
-                    middleHigh->fadeAlpha = 0.0f;
-                    middleHigh->fadeActivateRef = nullptr;
+            if (pHigh->fadeAlpha > 0.0f) {
+                pHigh->fadeAlpha -= alphaStep;
+                if (pHigh->fadeAlpha < 0.0f) {
+                    pHigh->fadeAlpha = 0.0f;
+                    pHigh->fadeActivateRef = nullptr;
                 }
             }
         } else if (fadeState == kTeleportFadeOut) {
             if (apActor == pPlayer_2) {
-                middleHigh->fadeAlpha = 1.0f;
-                TESObjectREFR* ptempref = middleHigh->fadeActivateRef;
-                middleHigh->fadeActivateRef = nullptr;
+                pHigh->fadeAlpha = 1.0f;
+                TESObjectREFR* ptempref = pHigh->fadeActivateRef;
+                pHigh->fadeActivateRef = nullptr;
                 if (ptempref) {
                     ptempref->ActivateRef(apActor, nullptr, 1, false, false, false);
                 }
-                middleHigh->fadeState = kNoFade;
+                pHigh->fadeState = kNoFade;
                 return true;
             }
-            middleHigh->fadeAlpha -= alphaStep;
-            if (middleHigh->fadeAlpha < 0.0f) {
-                middleHigh->fadeAlpha = 0.0f;
-                TESObjectREFR* ptempref = middleHigh->fadeActivateRef;
-                middleHigh->fadeActivateRef = nullptr;
+            pHigh->fadeAlpha -= alphaStep;
+            if (pHigh->fadeAlpha < 0.0f) {
+                pHigh->fadeAlpha = 0.0f;
+                TESObjectREFR* ptempref = pHigh->fadeActivateRef;
+                pHigh->fadeActivateRef = nullptr;
                 if (ptempref) {
-                    middleHigh->activationTimestamp = BSUntypedPointerHandle_21_5_hNull;
+                    pHigh->activationTimestamp = BSUntypedPointerHandle_21_5_hNull;
                     apActor->ClearMovementBlockedPackage();
                     ptempref->ActivateRef(apActor, nullptr, 1, false, false, false);
                 }
                 if (apActor != pPlayer_2 && apActor->GetDesiredProcessLevel() != kHighProcess) {
-                    if (middleHigh) {
-                        middleHigh->fadeState = kNoFade;
+                    if (pHigh) {
+                        pHigh->fadeState = kNoFade;
                     }
                     return true;
                 }
-                if (middleHigh && middleHigh->fadeState != kFadeAndDisable &&
-                    middleHigh->fadeState != kFadeAndDelete) {
-                    middleHigh->fadeState = kTeleportFadeIn;
-                    middleHigh->fadeActivateRef = nullptr;
-                    if (middleHigh->fadeAlpha >= 1.0f) {
-                        middleHigh->fadeAlpha = 0.0f;
+                if (pHigh && pHigh->fadeState != kFadeAndDisable &&
+                    pHigh->fadeState != kFadeAndDelete) {
+                    pHigh->fadeState = kTeleportFadeIn;
+                    pHigh->fadeActivateRef = nullptr;
+                    if (pHigh->fadeAlpha >= 1.0f) {
+                        pHigh->fadeAlpha = 0.0f;
                     }
                 }
             }
         } else if (fadeState == kFadeAndDelete) {
-            middleHigh->fadeAlpha -= alphaStep;
-            if (middleHigh->fadeAlpha < 0.0f && apActor->virtualFunctions->Get3D(apActor)) {
-                middleHigh->fadeAlpha = 0.0f;
+            pHigh->fadeAlpha -= alphaStep;
+            if (pHigh->fadeAlpha < 0.0f && apActor->virtualFunctions->Get3D(apActor)) {
+                pHigh->fadeAlpha = 0.0f;
                 apActor->virtualFunctions->Set3D(apActor, nullptr, true);
                 apActor->virtualFunctions->SetDelete(apActor, true);
                 if (TESObjectREFR_GetRefPersists(apActor)) {
@@ -413,9 +413,9 @@ bool AIProcess::FadeUpdate(Actor* apActor, float afFadeDuration)
                 }
             }
         } else if (fadeState == kFadeAndDisable) {
-            middleHigh->fadeAlpha -= alphaStep;
-            if (middleHigh->fadeAlpha < 0.0f) {
-                middleHigh->fadeAlpha = 0.0f;
+            pHigh->fadeAlpha -= alphaStep;
+            if (pHigh->fadeAlpha < 0.0f) {
+                pHigh->fadeAlpha = 0.0f;
                 Script::AddPendingDisabledReference(apActor, false);
             }
         }
@@ -567,7 +567,7 @@ class HighProcessData {
 public:
     uint64_t NonMorphChannelsInstance_pInstanceData;
     uint64_t GunState_CollisionRequest_ullData;
-    uint64_t unk10;
+    uint64_t GunState_UpdateTimer;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -580,7 +580,7 @@ public:
     float fHealthRegenDelay;           // +0x5c
     float fConditionRegenDelay;        // +0x60
     float fStaminaRegenDelay;          // +0x64
-    float fActionPointsRegenDelay;     // +0x68
+    float fAPRegenDelay;     // +0x68
     float fRadsRegenDelay;             // +0x6c
 };
 
@@ -621,9 +621,9 @@ void AIProcess::SetRegenDelay(const ActorValueInfo& arInfo, float afValue)
             pHigh->fStaminaRegenDelay = afValue < fMax ? afValue : fMax;
         }
     } else if (&arInfo == ActorValue::QInstance().ActionPoints) {
-        if (afValue == 0.0f || afValue > pHigh->fActionPointsRegenDelay) {
+        if (afValue == 0.0f || afValue > pHigh->fAPRegenDelay) {
             float fMax = fActionPointsRegenDelayMax.uValue.f;
-            pHigh->fActionPointsRegenDelay = afValue < fMax ? afValue : fMax;
+            pHigh->fAPRegenDelay = afValue < fMax ? afValue : fMax;
         }
     } else if (&arInfo == ActorValue::QInstance().Rads) {
         if (afValue == 0.0f || afValue > pHigh->fRadsRegenDelay) {
@@ -647,19 +647,19 @@ struct MotionStep {
   float length() const { return sqrtf(x * x + y * y + z * z); }
 };
 struct MotionSample {
-  MotionStep previous, current;
-  float rotationX, heading, headingOffset;
+  MotionStep DesiredWorldDelta, ActualWorldDelta;
+  float fPreviousSpeed, fPreviousDirection, fCurrentHeading;
 };
 struct MotionOutput {
-  float speed, heading;
+  float fSpeed, fDirection;
 };
 struct MotionHistory {
   char state[0x170];
-  float stableTime;
+  float fMotionFeedbackTimer;
 };
 struct MotionTracker {
   char state[0x10];
-  MotionHistory *history;
+  MotionHistory *pHigh;
 };
 
 // Minimum speed change and angle change are motion feedback settings.
@@ -671,16 +671,16 @@ extern float NiPoint3_GetUnclampedZAngleFromVector(const MotionStep &);
 bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, const MotionSample &sample, float dt,
                    MotionOutput &out) {
   bool success;
-  if (tracker->history && dt > 0.0f) {
+  if (tracker->pHigh && dt > 0.0f) {
     success = true;
     float invTime = 1.0f / dt;
-    float fspeed = sqrtf(sample.current.x * sample.current.x +
-                        sample.current.y * sample.current.y) *
+    float fspeed = sqrtf(sample.ActualWorldDelta.x * sample.ActualWorldDelta.x +
+                        sample.ActualWorldDelta.y * sample.ActualWorldDelta.y) *
                   invTime;
-    if (sample.current.x != 0.0f || sample.current.y != 0.0f) {
+    if (sample.ActualWorldDelta.x != 0.0f || sample.ActualWorldDelta.y != 0.0f) {
 
       float turn =
-          NiPoint3_GetZAngleFromVector(sample.current) - sample.headingOffset - sample.heading;
+          NiPoint3_GetZAngleFromVector(sample.ActualWorldDelta) - sample.fCurrentHeading - sample.fPreviousDirection;
       {
         const float pi = 3.1415927f;
         const float lower = -3.14159265358979323846f;
@@ -690,14 +690,14 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
         else if (turn < lower)
           turn = fmodf(turn - lower, period) + pi;
       }
-      MotionStep difference = sample.current - sample.previous;
+      MotionStep difference = sample.ActualWorldDelta - sample.DesiredWorldDelta;
       difference.x *= invTime;
       difference.y *= invTime;
       float fdiffAngle = 0.0f;
-      if (sample.current.planarSquared() > 0.1f * 0.1f &&
-          sample.previous.planarSquared() > 0.1f * 0.1f) {
-        float current = NiPoint3_GetUnclampedZAngleFromVector(sample.current);
-        fdiffAngle = current - NiPoint3_GetUnclampedZAngleFromVector(sample.previous);
+      if (sample.ActualWorldDelta.planarSquared() > 0.1f * 0.1f &&
+          sample.DesiredWorldDelta.planarSquared() > 0.1f * 0.1f) {
+        float current = NiPoint3_GetUnclampedZAngleFromVector(sample.ActualWorldDelta);
+        fdiffAngle = current - NiPoint3_GetUnclampedZAngleFromVector(sample.DesiredWorldDelta);
         {
           const float pi = real_40490fdb;
           const float lower = -3.14159265358979323846f;
@@ -711,14 +711,14 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
       difference.y *= difference.y;
       difference.x *= difference.x;
       float speedDeltaSquared = difference.y + difference.x;
-      tracker->history->stableTime += dt;
+      tracker->pHigh->fMotionFeedbackTimer += dt;
       const float minimumSpeedDelta = fMotionFeedbackMinSpeedDelta_uValue_str;
       const float minimumSpeedDeltaSquared =
           minimumSpeedDelta * minimumSpeedDelta;
       if (speedDeltaSquared > minimumSpeedDeltaSquared ||
           fabsf(fdiffAngle) > DEG_TO_RAD_AIProcess_High * fMotionFeedbackMinAngleDelta_uValue_str)
-        tracker->history->stableTime = 0.0f;
-      if (tracker->history->stableTime < fMotionFeedbackMinTime_uValue_str) {
+        tracker->pHigh->fMotionFeedbackTimer = 0.0f;
+      if (tracker->pHigh->fMotionFeedbackTimer < fMotionFeedbackMinTime_uValue_str) {
         if (fspeed < fMotionFeedbackMinSpeed_uValue_str) {
           fspeed = 0.0f;
           turn = 0.0f;
@@ -730,16 +730,16 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(MotionTracker *tracker, co
           else if (turn < lower)
             turn = lower;
         }
-        out.speed = fspeed;
-        out.heading = turn + sample.heading;
+        out.fSpeed = fspeed;
+        out.fDirection = turn + sample.fPreviousDirection;
       } else {
-        out.speed = sample.previous.length() * invTime;
-        if (out.speed > fMotionFeedbackMinSpeed_uValue_str) {
-          float fzAngle = NiPoint3_GetZAngleFromVector(sample.previous);
+        out.fSpeed = sample.DesiredWorldDelta.length() * invTime;
+        if (out.fSpeed > fMotionFeedbackMinSpeed_uValue_str) {
+          float fzAngle = NiPoint3_GetZAngleFromVector(sample.DesiredWorldDelta);
           if (fzAngle != FLT_MAX)
-            out.heading = fzAngle - sample.headingOffset;
+            out.fDirection = fzAngle - sample.fCurrentHeading;
         } else {
-          out.heading = sample.heading;
+          out.fDirection = sample.fPreviousDirection;
         }
       }
     }
@@ -983,7 +983,7 @@ extern "C" void BSRandom_Float(float min, float max);
 struct Cls {
     uint8_t unk00[0x58];
     uint8_t unk58[0x3c0];
-    void* unk_418;
+    void* pRace;
 };
 
 struct Race {
@@ -1005,14 +1005,14 @@ extern "C" void CalcRandomIdleChatterTime(Cls* self)
     __m128 zero = _mm_setzero_ps();
 
     if (xmm7 == reinterpret_cast<Race*>(rdi)->unk_184) {
-        float v = TESRace_GetChatterMinValue(self->unk_418);
+        float v = TESRace_GetChatterMinValue(self->pRace);
         if (v != _mm_cvtss_f32(zero)) {
             xmm7 = v;
         }
     }
 
     if (fmax == reinterpret_cast<Race*>(maxInfo)->unk_184) {
-        float v = TESRace_GetChatterMaxValue(self->unk_418);
+        float v = TESRace_GetChatterMaxValue(self->pRace);
         if (v != _mm_cvtss_f32(zero)) {
             fmax = v;
         }
@@ -1031,7 +1031,7 @@ class Actor;
 class AITimeStamp
 {
 public:
-    float fTime;
+    float fTimeStamp;
 };
 
 class AIProcess
@@ -1346,7 +1346,7 @@ namespace
             }
         }
         else if (apTarget->pCurrentProcess
-            && AITimer_fTimer - apTarget->pCurrentProcess->GetDeathTimeStamp().fTime < 5.0f
+            && AITimer_fTimer - apTarget->pCurrentProcess->GetDeathTimeStamp().fTimeStamp < 5.0f
             && apTarget->hMyKiller)
         {
             if (apOwner->GetShouldHelp(apTarget))
@@ -1397,10 +1397,10 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    TESFileArray* pSourceFiles;               // +08
+    TESFileArray* SourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
-    unsigned short usInGameFormFlags; // +18
+    unsigned short sInGameFormFlags; // +18
     unsigned char cFormType;          // +1A
 };
 
@@ -1484,7 +1484,7 @@ public:
     OBJ_REFR data;                       // +C0
     LOADED_REF_DATA* pLoadedData;        // +F0
     BGSInventoryList* pInventoryList;    // +F8
-    ExtraDataList* pExtraList;           // +100 guess: a smart pointer in the original
+    ExtraDataList* spExtraList;           // +100 guess: a smart pointer in the original
     unsigned short usRefScale;           // +108
     unsigned char eModelState;           // +10A
     bool bPredestroyed;                  // +10B
@@ -1816,8 +1816,8 @@ class lambda_53ba5a99b26e1012ca675fe7277392a1
 {
 public:
     Actor** ppTarget;     // 0x00
-    float* pfRadius;      // 0x08
-    bool* pbDetected;     // 0x10
+    float* fdistance;      // 0x08
+    bool* bviolated;     // 0x10
 
     bool operator()(Projectile* const& aspProjectile) const;
 };
@@ -1840,27 +1840,27 @@ bool lambda_53ba5a99b26e1012ca675fe7277392a1::operator()(Projectile* const& aspP
             fDistSq += fDelta * fDelta;
         }
 
-        if (fDistSq < (*pfRadius) * (*pfRadius))
+        if (fDistSq < (*fdistance) * (*fdistance))
         {
             Actor_ForceDetectEvent(*ppTarget, *pPlayer_2, DETECTION_TYPE_SOUND, projectileLocation);
-            *pbDetected = true;
+            *bviolated = true;
         }
     }
-    return !*pbDetected;
+    return !*bviolated;
 }
 
 // @f4 0x140e668d0  bscore/bstarrayalg.h:197
 namespace ns_Find_AnimationStateAdjustment {
 namespace AnimationSpeedInformationTypes {
     struct AnimationStateAdjustment {
-        const char* state;
-        union { float speed; unsigned index; } adjustment;
-        bool useSpeed;
-        bool relative;
+        const char* AdjustmentName;
+        union { float speed; unsigned index; } AdjustmentVariable;
+        bool bUseFloat;
+        bool bIsVariable;
 
         bool operator==(const AnimationStateAdjustment& rhs) const {
-            return state == rhs.state && relative == rhs.relative && useSpeed == rhs.useSpeed &&
-                (useSpeed ? adjustment.speed == rhs.adjustment.speed : adjustment.index == rhs.adjustment.index);
+            return AdjustmentName == rhs.AdjustmentName && bIsVariable == rhs.bIsVariable && bUseFloat == rhs.bUseFloat &&
+                (bUseFloat ? AdjustmentVariable.speed == rhs.AdjustmentVariable.speed : AdjustmentVariable.index == rhs.AdjustmentVariable.index);
         }
     };
 }

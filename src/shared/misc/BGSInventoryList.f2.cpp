@@ -36,32 +36,32 @@ public:
     struct Stack
     {
         uint8_t header[0x10];
-        Stack* pNextStack;
-        void* pExtra;
-        int iCount;
+        Stack* spNextStack;
+        void* spExtra;
+        int uiCount;
     };
 
     unsigned int RemoveFromStack(unsigned int auiStackID, unsigned int auiNumberToRemove, bool abManualMerge,
                                  ObjectRefHandle ahOwner);
 
-    bool IsEmpty() const { return !pStackData->pNextStack && !pStackData->iCount; }
+    bool IsEmpty() const { return !spStackData->spNextStack && !spStackData->uiCount; }
 
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 };
 
-struct BGSInventoryItemArray
+struct BSTArray_BGSInventoryItem
 {
     BGSInventoryItem& operator[](unsigned int auiIndex)
     {
-        BGSInventoryItem* items = data;
+        BGSInventoryItem* items = pBuffer;
         return items[auiIndex];
     }
 
-    BGSInventoryItem* data;
-    uint32_t capacity;
+    BGSInventoryItem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 class BGSInventoryList
@@ -81,7 +81,7 @@ protected:
     }
 
     uint8_t eventSource[0x58];
-    BGSInventoryItemArray DataA;
+    BSTArray_BGSInventoryItem DataA;
     float fCachedWeight;
     ObjectRefHandle hOwner;
 };
@@ -90,7 +90,7 @@ unsigned int BGSInventoryList::RemoveFromItem(TESBoundObject* apTargetObj, unsig
                                               unsigned int auiNumberToRemove, bool abManualMerge)
 {
     unsigned int uiRemoved = 0;
-    for (unsigned int i = 0; i < DataA.size; ++i)
+    for (unsigned int i = 0; i < DataA.iSize; ++i)
     {
         if (DataA[i].pObject == apTargetObj)
         {
@@ -125,7 +125,7 @@ struct BSAutoReadLock {
 
 struct InventoryWeightFunctor {
     uint64_t vtable;
-    float weight;
+    float fWeight;
 };
 
 struct BGSInventoryList {
@@ -145,7 +145,7 @@ float LocalFn(const BGSInventoryList* self, InventoryWeightFunctor& arFunc) {
             BSAutoReadLock guard(const_cast<BSReadWriteLock*>(&self->RWLock));
             BSTArray_ForEach_InventoryWeightFunctor(&self->DataA, &arFunc);
         }
-        const_cast<BGSInventoryList*>(self)->fCachedWeight = arFunc.weight;
+        const_cast<BGSInventoryList*>(self)->fCachedWeight = arFunc.fWeight;
     }
     return self->fCachedWeight;
 }

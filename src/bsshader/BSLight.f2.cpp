@@ -51,7 +51,7 @@ namespace ns_BSLight_TestFrustumCull {
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 struct NiBound {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
 };
 // Both point operands need 16-byte alignment for packed loads.
@@ -77,52 +77,52 @@ struct NiAVObject : NiRefObject {
     virtual NiAVObject *IsSwitchNode();
     virtual BSFadeNode *IsFadeNode();
     char namedObject[0x28 - 0x10];
-    NiAVObject *parent;
-    char localTransform[0x70 - 0x30];
-    NiTransform world;
-    NiBound bound;
+    NiAVObject *m_pkParent;
+    char m_kLocal[0x70 - 0x30];
+    NiTransform m_kWorld;
+    NiBound m_kWorldBound;
     char previousWorld[0x108 - 0xc0];
-    unsigned __int64 flags;
-    bool hasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+    unsigned __int64 m_uFlags;
+    bool hasFlag(unsigned bit) const { return ((m_uFlags >> bit) & 1) != 0; }
 };
 class BSFadeNode : public NiAVObject {
   public:
     struct FadeUpdateData;
     void OnVisibleFrameOnly();
     bool UpdateFadeAmount(float afMaxAlpha, const FadeUpdateData &arData);
-    char fadeState[0x118 - 0x110];
-    float maxAlpha;
+    char uiUserData[0x118 - 0x110];
+    float fFadeAmount;
     char geometryData[0x1a0 - 0x11c];
-    float currentFade;
+    float fCurrentFade;
 };
 struct NiLight : NiAVObject {
     char lightData[0x12c - 0x110];
     NiPoint3 color;
-    float radius;
+    float m_kSpec_r;
 };
 struct NiCamera : NiAVObject {
     char projection[0x194 - 0x110];
-    float lodAdjust;
+    float m_fLODAdjust;
 };
 struct NiPlane {
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
     float distance(const NiPoint3 &p) const {
-        NiPoint3 n = normal;
-        return n.Dot(p) - constant;
+        NiPoint3 n = m_kNormal;
+        return n.Dot(p) - m_fConstant;
     }
 };
 class NiCullingProcess {
   public:
     char cullingState[0x18];
-    NiCamera *camera;
-    char frustum[0x3c - 0x20];
-    NiPlane planes[6];
-    unsigned activePlanes;
+    NiCamera *m_pkCamera;
+    char m_kFrustum[0x3c - 0x20];
+    NiPlane m_kPlanes_m_akCullingPlanes[6];
+    unsigned m_kPlanes_m_uiActivePlanes;
 };
 struct BSGeometry : NiAVObject {
     char objectState[0x120 - 0x110];
-    NiBound localBound;
+    NiBound kModelBound;
 };
 struct ShapeRef {
     BSGeometry *object;
@@ -156,8 +156,8 @@ class BSLight : public NiRefObject {
 };
 extern NiPoint3 NiColor_BLACK;
 struct BSFadeNode::FadeUpdateData {
-    NiPoint3 position;
-    float distanceScale;
+    NiPoint3 Pos;
+    float fFadeAdjust;
 };
 
 // src: PC_PDB_2019 0x14285acb0
@@ -172,33 +172,33 @@ unsigned BSLight::TestFrustumCull(NiCullingProcess &arCuller) {
         CreateConeGeometry();
     NiBound bound;
     if (kShape == Cone) {
-        bound = spGeometry->localBound;
-        bound.center = TransformPoint(spLight->world, bound.center);
+        bound = spGeometry->kModelBound;
+        bound.m_kCenter = TransformPoint(spLight->m_kWorld, bound.m_kCenter);
     } else {
-        bound.center = spLight->world.m_Translate;
-        bound.radius = spLight->radius;
+        bound.m_kCenter = spLight->m_kWorld.m_Translate;
+        bound.radius = spLight->m_kSpec_r;
     }
-    spLight->bound = bound;
+    spLight->m_kWorldBound = bound;
     NiLight *pnilight = spLight;
-    if ((spLight->flags & 1) || bOccluded || (spLight->color == NiColor_BLACK && !bAmbientLight))
+    if ((spLight->m_uFlags & 1) || bOccluded || (spLight->color == NiColor_BLACK && !bAmbientLight))
         culled = 255;
     for (unsigned i = 0; i < 6 && culled != 255; ++i) {
-        const NiPlane &p = arCuller.planes[i];
-        if ((arCuller.activePlanes & (1u << i)) && p.distance(bound.center) <= -bound.radius)
+        const NiPlane &p = arCuller.m_kPlanes_m_akCullingPlanes[i];
+        if ((arCuller.m_kPlanes_m_uiActivePlanes & (1u << i)) && p.distance(bound.m_kCenter) <= -bound.radius)
             culled = 255;
     }
     float fade = fLODDimmer;
     if (culled != 255)
         fade = 1.0f;
-    if (pnilight && pnilight->parent && pnilight->parent->hasFlag(14)) {
-        BSFadeNode *node = pnilight->parent->IsFadeNode();
+    if (pnilight && pnilight->m_pkParent && pnilight->m_pkParent->hasFlag(14)) {
+        BSFadeNode *node = pnilight->m_pkParent->IsFadeNode();
         if (node) {
             if (culled != 255)
                 node->OnVisibleFrameOnly();
-            BSFadeNode::FadeUpdateData udData = {arCuller.camera->world.m_Translate,
-                                                 arCuller.camera->lodAdjust};
-            node->UpdateFadeAmount(node->maxAlpha, udData);
-            fade = node->currentFade;
+            BSFadeNode::FadeUpdateData udData = {arCuller.m_pkCamera->m_kWorld.m_Translate,
+                                                 arCuller.m_pkCamera->m_fLODAdjust};
+            node->UpdateFadeAmount(node->fFadeAmount, udData);
+            fade = node->fCurrentFade;
         }
     }
     fLODDimmer = fade;
@@ -326,8 +326,8 @@ static inline __m128 Normalize3(__m128 v) {
 class NiLight {
   public:
     char scene[112];
-    NiMatrix3 rotation;
-    NiPoint3 translation;
+    NiMatrix3 m_kWorld_m_Rotate;
+    NiPoint3 m_kWorld_m_Translate;
     char transformState[92];
     unsigned flags;
     char sceneFlags[32];
@@ -371,9 +371,9 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
     float radius = light->m_kSpec.r;
     fLuminance = 1.0f;
     if (bPointLight) {
-        float dx = apPoint.x - light->translation.x;
-        float dy = apPoint.y - light->translation.y;
-        float dz = apPoint.z - light->translation.z;
+        float dx = apPoint.x - light->m_kWorld_m_Translate.x;
+        float dy = apPoint.y - light->m_kWorld_m_Translate.y;
+        float dz = apPoint.z - light->m_kWorld_m_Translate.z;
         float squared = dx * dx;
         squared += dy * dy;
         squared += dz * dz;
@@ -415,9 +415,9 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
                 if (x < -hx || x > hx || y < -hy || y > hy || z < -hz || z > hz)
                     fLuminance = 0;
             } else if (kShape == ::BSLight::BSL_SHAPE_CONE) {
-                __declspec(align(16)) NiPoint3A kvect(apPoint - light->translation);
+                __declspec(align(16)) NiPoint3A kvect(apPoint - light->m_kWorld_m_Translate);
                 float cosine = _mm_cvtss_f32(Dot3(Normalize3(_mm_load_ps(&kvect.x)),
-                                                  _mm_load_ps(light->rotation.m_pEntry[0].m_pt)));
+                                                  _mm_load_ps(light->m_kWorld_m_Rotate.m_pEntry[0].m_pt)));
                 float angle = cosine < 0.0f ? 0.0f : cosine;
                 float cone = ((1.0f - angle) / (1.0f - fSpotParam[1]) - 1.0f) * -1.0f;
                 float positive = cone > 0.0f ? cone : 0.0f;
@@ -427,9 +427,9 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
                 weight = powf(input < 0.0f ? 0.0f : input, fSpotParam[0]);
                 fLuminance *= weight > 1.0f ? 1.0f : weight;
             } else if (kShape == ::BSLight::BSL_SHAPE_HEMISPHERE) {
-                __declspec(align(16)) NiPoint3A kvect(apPoint - light->translation);
+                __declspec(align(16)) NiPoint3A kvect(apPoint - light->m_kWorld_m_Translate);
                 if (_mm_cvtss_f32(Dot3(Normalize3(_mm_load_ps(&kvect.x)),
-                                       _mm_load_ps(light->rotation.m_pEntry[0].m_pt))) < 0.0f)
+                                       _mm_load_ps(light->m_kWorld_m_Rotate.m_pEntry[0].m_pt))) < 0.0f)
                     fLuminance = 0;
             }
         }
@@ -448,9 +448,9 @@ namespace ns_BSLight_GetLuminanceToBound {
 
 struct NiLight {
     char pad0[0xa0];
-    NiPoint3 kWorldTranslate;
+    NiPoint3 m_kWorld_m_Translate;
     char pad1[0x138 - 0xa0 - sizeof(NiPoint3)];
-    float fRange;
+    float m_kSpec_r;
 };
 
 class BSLight {
@@ -467,14 +467,14 @@ public:
 // src: PC_PDB_2019 0x14285c300
 float BSLight::GetLuminanceToBound(NiBound* apBound)
 {
-    float dx = spLight->kWorldTranslate.x - apBound->m_kCenter.x;
-    float dy = spLight->kWorldTranslate.y - apBound->m_kCenter.y;
-    float dz = spLight->kWorldTranslate.z - apBound->m_kCenter.z;
+    float dx = spLight->m_kWorld_m_Translate.x - apBound->m_kCenter.x;
+    float dy = spLight->m_kWorld_m_Translate.y - apBound->m_kCenter.y;
+    float dz = spLight->m_kWorld_m_Translate.z - apBound->m_kCenter.z;
     float distSq = dx * dx;
     distSq = distSq + dy * dy;
     distSq = distSq + dz * dz;
     float dist = sqrtf(distSq);
-    fLuminance = (dist - apBound->m_fRadius) / spLight->fRange;
+    fLuminance = (dist - apBound->m_fRadius) / spLight->m_kSpec_r;
     return fLuminance;
 }
 }   // namespace ns_BSLight_GetLuminanceToBound
@@ -489,9 +489,9 @@ class NiLight
 {
 public:
     char m_unknown00[0xa0];
-    NiPoint3 m_kTranslate;   // 0xa0
+    NiPoint3 m_kWorld_m_Translate;   // 0xa0
     char m_unknown0ac[0x8c];
-    float m_fLuminance;      // 0x138
+    float m_kSpec_r;      // 0x138
 };
 
 class BSLight
@@ -505,12 +505,12 @@ public:
 
 float BSLight::CalculateLuminanceToBound(NiBound const* apBound) const
 {
-    NiPoint3 ktemp = spLight->m_kTranslate;
+    NiPoint3 ktemp = spLight->m_kWorld_m_Translate;
     ktemp -= apBound->m_kCenter;
 
     float fDist = ktemp.Length();
 
-    return (fDist - apBound->m_fRadius) / spLight->m_fLuminance;
+    return (fDist - apBound->m_fRadius) / spLight->m_kSpec_r;
 }
 }   // namespace ns_BSLight_CalculateLuminanceToBound
 
@@ -651,8 +651,8 @@ struct NiTransform {
 };
 class NiFrustum {
 public:
-  float left, right, top, bottom, nearClip, farClip;
-  bool orthographic;
+  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
+  bool m_bOrtho;
   void NiFrustum_ctor(bool);
   NiFrustum() { NiFrustum_ctor(false); }
 };
@@ -722,10 +722,10 @@ void BSLight::UpdateGoboProjection() {
       SetFrustumFOV(angle, angle, spCamera.ptr, 1.0f, 256.0f);
     } else {
       NiFrustum kfrustum;
-      kfrustum.orthographic = true;
-      kfrustum.left = -1; kfrustum.right = 1;
-      kfrustum.bottom = -1; kfrustum.top = 1;
-      kfrustum.nearClip = 0; kfrustum.farClip = 1;
+      kfrustum.m_bOrtho = true;
+      kfrustum.m_fLeft = -1; kfrustum.m_fRight = 1;
+      kfrustum.m_fBottom = -1; kfrustum.m_fTop = 1;
+      kfrustum.m_fNear = 0; kfrustum.m_fFar = 1;
       spCamera->SetViewFrustum(kfrustum);
     }
   }

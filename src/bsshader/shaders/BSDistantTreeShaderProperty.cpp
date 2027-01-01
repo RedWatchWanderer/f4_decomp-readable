@@ -220,9 +220,9 @@ extern const void* BSDistantTreeShaderProperty_vftable;
 struct BSDistantTreeShaderProperty
 {
 	const void* m_vtable;  // 00
-	uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;  // 08-3F
-	uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70;  // 40-77
-	NiPointer<NiRefObject> m_object78;  // 78
+	uint64_t unk08, m_kName, m_spControllers, pExtra, unk28, ulFlags, kRenderPassList;  // 08-3F
+	uint64_t kDebugRenderPassList, pFadeNode, pEffectData, pMaterial, unk60, unk68, unk70;  // 40-77
+	NiPointer<NiRefObject> spTexture;  // 78
 
 	void* BSDistantTreeShaderProperty_dtor();
 	void* BSShaderProperty_dtor();
@@ -233,12 +233,12 @@ struct BSDistantTreeShaderProperty
 void* BSDistantTreeShaderProperty::BSDistantTreeShaderProperty_dtor()
 {
 	m_vtable = &BSDistantTreeShaderProperty_vftable;
-	NiRefObject* old = m_object78.m_object;
+	NiRefObject* old = spTexture.m_object;
 	if (old) {
-		m_object78.m_object = 0;
+		spTexture.m_object = 0;
 		old->DecRefCount();
 	}
-	m_object78.Release();
+	spTexture.Release();
 	return BSShaderProperty_dtor();
 }
 }   // namespace ns_BSDistantTreeShaderProperty_dtor
@@ -278,7 +278,7 @@ extern void* BSDistantTreeShader_pInstance;
 struct BSDistantTreeShaderProperty {
     const void* const* vtable;
     uint8_t unk08[0x30];
-    RenderPassArray renderPasses;  // 38
+    RenderPassArray kRenderPassList;  // 38
 
     RenderPassArray* BSShaderProperty_GetSilhouetteRenderPass(void* geometry);
     RenderPassArray* GetRenderPasses(void* geometry, uint32_t renderMode);
@@ -291,9 +291,9 @@ RenderPassArray* BSDistantTreeShaderProperty::GetRenderPasses(void* apGeom, uint
         return 0;
     if (auiRenderMode - 22 <= 1)
         return BSShaderProperty_GetSilhouetteRenderPass(apGeom);
-    if (renderPasses.pPassList == 0)
-        renderPasses.BSShaderProperty_RenderPassArray_Add(BSDistantTreeShader_pInstance, this, apGeom, 0, false, 0, 0, 0, 0)->eAccumulationHint = 8;
-    return &renderPasses;
+    if (kRenderPassList.pPassList == 0)
+        kRenderPassList.BSShaderProperty_RenderPassArray_Add(BSDistantTreeShader_pInstance, this, apGeom, 0, false, 0, 0, 0, 0)->eAccumulationHint = 8;
+    return &kRenderPassList;
 }
 }   // namespace ns_BSDistantTreeShaderProperty_GetRenderPasses
 
@@ -311,21 +311,21 @@ class BSDistantTreeShaderProperty {
 public:
     void* GetRenderDepthPass(BSGeometry* param);
 
-    void* unk00; void* unk08; void* unk10; void* unk18;
-    NiExtraDataContainer* pExtra; void* unk28; void* unk30; void* unk38;
-    BSRenderPass* kDebugRenderPassList_pPassList; void* unk48; void* unk50; void* unk58;
+    void* unk00; void* unk08; void* m_kName; void* m_spControllers;
+    NiExtraDataContainer* pExtra; void* unk28; void* ulFlags; void* kRenderPassList;
+    BSRenderPass* kDebugRenderPassList_pPassList; void* pFadeNode; void* pEffectData; void* pMaterial;
     void* unk60; void* unk68; void* unk70; void* unk78;
-    void* property;
+    void* pDepthRenderPass;
 };
 
 void* BSDistantTreeShaderProperty::GetRenderDepthPass(BSGeometry* apGeom)
 {
-    if (property == nullptr)
+    if (pDepthRenderPass == nullptr)
     {
         void* object = BSRenderPass_operator_new(0x58);
-        property = object ? BSRenderPass_ctor_BSShader(object, BSDistantTreeShader_pInstance, this, apGeom, 1, false, nullptr) : object;
+        pDepthRenderPass = object ? BSRenderPass_ctor_BSShader(object, BSDistantTreeShader_pInstance, this, apGeom, 1, false, nullptr) : object;
     }
-    return property;
+    return pDepthRenderPass;
 }
 }   // namespace ns_BSDistantTreeShaderProperty_GetRenderDepthPass
 
@@ -341,12 +341,12 @@ public:
 
 struct BSDistantTreeShaderProperty {
     char reserved[0x78];
-    TextureResource* textures[1];
+    TextureResource* spTexture[1];
 };
 
 void BSDistantTreeShaderProperty_ForEachTexture(BSDistantTreeShaderProperty* property, ForEachVisitor* arVisitor) {
     for (int index = 0; index < 1; ++index) {
-        if (arVisitor->Visit(property->textures[index]) <= 0) {
+        if (arVisitor->Visit(property->spTexture[index]) <= 0) {
             break;
         }
     }
@@ -450,13 +450,13 @@ struct Object
     void* BSDistantTreeShaderProperty_GetTexture(uint32_t auiIndex) const;
 
     uint8_t unk00[0x78];
-    void* items[1]; // 0x78
+    void* spTexture[1]; // 0x78
 };
 
 // Returns the item at the index.
 void* Object::BSDistantTreeShaderProperty_GetTexture(uint32_t auiIndex) const
 {
-    return items[auiIndex];
+    return spTexture[auiIndex];
 }
 
 // @f4 0x142889370  bsshader/BSShaderManager.h:644

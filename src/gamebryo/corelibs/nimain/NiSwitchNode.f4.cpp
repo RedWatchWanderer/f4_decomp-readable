@@ -10,9 +10,9 @@ extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
-struct Array{char fields[0x12];unsigned short count;void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(unsigned short);};
-struct NiSwitchNode{char fields[0x140];unsigned short flags;unsigned value;char rest[8];Array children;char tail[0xc];NiSwitchNode();static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}void NiNode_CopyMembers(NiSwitchNode*,void*);NiSwitchNode* NiSwitchNode_CreateClone(void*);};
-NiSwitchNode* NiSwitchNode::NiSwitchNode_CreateClone(void* kCloning){Context context(0x3b);NiSwitchNode* pkObject=new NiSwitchNode;pkObject->children.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(children.count);NiNode_CopyMembers(pkObject,kCloning);pkObject->flags=flags;pkObject->value=value;return pkObject;}
+struct NiTPrimitiveArray_unsigned_int{char fields[0x12];unsigned short m_usSize;void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(unsigned short);};
+struct NiSwitchNode{char fields[0x140];unsigned short m_uFlags;unsigned m_iIndex;char rest[8];NiTPrimitiveArray_unsigned_int children;char tail[0xc];NiSwitchNode();static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}void NiNode_CopyMembers(NiSwitchNode*,void*);NiSwitchNode* NiSwitchNode_CreateClone(void*);};
+NiSwitchNode* NiSwitchNode::NiSwitchNode_CreateClone(void* kCloning){Context context(0x3b);NiSwitchNode* pkObject=new NiSwitchNode;pkObject->children.NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(children.m_usSize);NiNode_CopyMembers(pkObject,kCloning);pkObject->m_uFlags=m_uFlags;pkObject->m_iIndex=m_iIndex;return pkObject;}
 }   // namespace ns_NiSwitchNode_CreateClone
 
 // @f4 0x141ba74e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:395
@@ -86,11 +86,11 @@ public:
 template <class T> class NiPointer
 {
 public:
-    T* object;
+    T* m_pObject;
 
     ~NiPointer()
     {
-        T* current = object;
+        T* current = m_pObject;
         if (current != 0)
         {
             long remainingReferences = _InterlockedDecrement(&current->refCount);
@@ -100,14 +100,14 @@ public:
     }
     NiPointer& operator=(const NiPointer& other)
     {
-        T* previous = object;
-        T* incoming = other.object;
+        T* previous = m_pObject;
+        T* incoming = other.m_pObject;
         if (previous != incoming)
         {
             T* assigned = incoming;
             if (incoming != 0)
                 _InterlockedIncrement(&incoming->refCount);
-            object = assigned;
+            m_pObject = assigned;
             if (previous != 0)
             {
                 if (_InterlockedDecrement(&previous->refCount) == 0)
@@ -125,21 +125,21 @@ public:
 
 private:
     unsigned char inheritedSceneData[0x120];
-    NiAVObject** children;
-    unsigned short childCapacity;
-    unsigned short childCount;
-    unsigned short childrenInUse;
-    unsigned short childGrowth;
+    NiAVObject** m_kChildren_m_pBase;
+    unsigned short m_kChildren_m_usMaxSize;
+    unsigned short m_kChildren_m_usSize;
+    unsigned short m_kChildren_m_usESize;
+    unsigned short m_kChildren_m_usGrowBy;
     uint64_t childManagement;
-    uint16_t flags;
-    int activeIndex;
-    float savedTime;
-    unsigned int revision;
+    uint16_t m_uFlags;
+    int m_iIndex;
+    float m_fSavedTime;
+    unsigned int m_uiRevID;
     void* revisionArrayType;
-    unsigned int* childRevIds;         // src: PDB 1.10.155 m_kChildRevID
-    unsigned short revCapacity;
-    unsigned short revCount;
-    unsigned short revUsed;
+    unsigned int* m_kChildRevID_m_pBase;         // src: PDB 1.10.155 m_kChildRevID
+    unsigned short m_kChildRevID_m_usMaxSize;
+    unsigned short m_kChildRevID_m_usSize;
+    unsigned short m_kChildRevID_m_usESize;
 };
 
 void NiNode_DetachChild_NiPointer(NiSwitchNode* node, NiAVObject* child, NiPointer<NiAVObject>* result);
@@ -148,38 +148,38 @@ void NiNode_DetachChild_NiPointer(NiSwitchNode* node, NiAVObject* child, NiPoint
 void NiSwitchNode::DetachChild(NiAVObject* child, NiPointer<NiAVObject>& result)
 {
     NiPointer<NiAVObject> spObject;
-    revision = 1;
-    unsigned int count = childCount;
+    m_uiRevID = 1;
+    unsigned int count = m_kChildren_m_usSize;
     unsigned int i = 0;
     if (count != 0)
     {
-        NiAVObject** entries = children;
+        NiAVObject** entries = m_kChildren_m_pBase;
         do
         {
             if (child == entries[i])
             {
-                if (i < revCount)
+                if (i < m_kChildRevID_m_usSize)
                 {
-                    unsigned int oldRev = childRevIds[i];
-                    childRevIds[i] = 0;
+                    unsigned int oldRev = m_kChildRevID_m_pBase[i];
+                    m_kChildRevID_m_pBase[i] = 0;
                     if (oldRev != 0)
-                        --revUsed;
-                    const unsigned int last = static_cast<unsigned short>(revCount - 1);
+                        --m_kChildRevID_m_usESize;
+                    const unsigned int last = static_cast<unsigned short>(m_kChildRevID_m_usSize - 1);
                     if (i == last)
-                        revCount = last;
+                        m_kChildRevID_m_usSize = last;
                 }
                 break;
             }
         } while (++i < count);
     }
-    spObject.object = 0;
+    spObject.m_pObject = 0;
     NiNode_DetachChild_NiPointer(this, child, &spObject);
 
-    const unsigned int active = static_cast<unsigned int>(activeIndex);
+    const unsigned int active = static_cast<unsigned int>(m_iIndex);
     if (static_cast<int>(active) > -1)
     {
-        if (static_cast<int>(active) >= childCount || children[active] == 0)
-            activeIndex = -1;
+        if (static_cast<int>(active) >= m_kChildren_m_usSize || m_kChildren_m_pBase[active] == 0)
+            m_iIndex = -1;
     }
 
     result = spObject;

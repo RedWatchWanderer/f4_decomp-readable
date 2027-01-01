@@ -59,12 +59,12 @@ public:
     virtual ~TESRegionDataWeather();
     TESRegionDataWeather(const TESRegionDataWeather& source) throw() : RegionData(source)
     {
-        TESWeatherList_ctor(&weather);
-        TESWeatherList_CopyComponent(&weather, source.weather, 0);
+        TESWeatherList_ctor(&weatherList);
+        TESWeatherList_CopyComponent(&weatherList, source.weatherList, 0);
     }
 
     TESRegionDataWeather* TESRegionDataWeather_ctor_2(const TESRegionDataWeather& source);
-    TESWeatherList weather;
+    TESWeatherList weatherList;
 };
 
 TESRegionDataWeather* TESRegionDataWeather::TESRegionDataWeather_ctor_2(const TESRegionDataWeather& aData)
@@ -214,13 +214,13 @@ extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataWeather_Blend(TESRegion
 // @f4 0x140290c70  shared/regions/TESRegionDataWeather.cpp:155
 struct S {
     char pad00[0x10];
-    uint64_t a10;
-    uint64_t a18;
+    uint64_t weatherList_m_item;
+    uint64_t weatherList_m_pkNext;
 };
 
 bool TESRegionDataWeather_Validate(S* self)
 {
-    int empty = (self->a18 == 0) && (self->a10 == 0);
+    int empty = (self->weatherList_m_pkNext == 0) && (self->weatherList_m_item == 0);
     return !((unsigned char)empty);
 }
 

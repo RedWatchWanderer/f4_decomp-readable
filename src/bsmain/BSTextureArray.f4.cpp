@@ -114,11 +114,11 @@ enum ErrorCode { Success };
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy> class BSTSmartPointer {
 public:
-  T *pObject;
-  BSTSmartPointer() : pObject(0) {}
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    if (pObject)
-      pObject->Release();
+    if (pPtr)
+      pPtr->Release();
   }
 };
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>
@@ -130,7 +130,7 @@ class BSResourceNiBinaryStream {
 public:
   BSResourceNiBinaryStream(const StreamPtr &, bool, bool);
   virtual ~BSResourceNiBinaryStream();
-  unsigned __int64 readOffset;
+  unsigned __int64 m_uiAbsoluteCurrentPos;
   StreamPtr spStream;
   void *pBuffer;
   unsigned __int64 uiStreamPos;
@@ -150,7 +150,7 @@ struct TextureHeader {
 class Texture {
 public:
   char resourceData[40];
-  TextureHeader header;
+  TextureHeader Header;
 };
 class Renderer {
 public:
@@ -204,10 +204,10 @@ struct ChunkDesc {
   unsigned uiPadding;
 };
 template <class H> struct NativeDesc : TextureDescHeader {
-  H header;
-  ChunkDesc chunks[4];
-  TextureName name;
-  NativeDesc() : TextureDescHeader(0), header() {
+  H Info;
+  ChunkDesc ChunkA[4];
+  TextureName StreamName;
+  NativeDesc() : TextureDescHeader(0), Info() {
     usChunkOffset = sizeof(TextureDescHeader) + sizeof(H);
   }
 };
@@ -271,22 +271,22 @@ unsigned BSTextureArray::StaticTexture::StartLoadSlices(LoadDesc *apToLoadA, uns
       if (!arToLoad.bSuccess) {
         BSTextureStreamer::Desc desc;
         if (BSTextureStreamer::GetDesc(arToLoad.ID, desc)) {
-          BSGraphics::Renderer::SetSRGB(desc.header, m_bIsSRGB);
+          BSGraphics::Renderer::SetSRGB(desc.Info, m_bIsSRGB);
           if (!pRendererTexture) {
             BSGraphics::Texture *array =
                 uiMipCount != ~0u ? BSGraphics_gRenderer.CreateTextureArrayEmpty(
-                                        desc.header, uiSliceCount, uiMipCount)
+                                        desc.Info, uiSliceCount, uiMipCount)
                                   : BSGraphics_gRenderer.CreateTextureArrayEmpty(
-                                        desc.header, uiSliceCount);
+                                        desc.Info, uiSliceCount);
             if (array)
               pRendererTexture = array;
           }
           if (pRendererTexture &&
-              desc.header.uiHeight == pRendererTexture->header.uiHeight &&
-              desc.header.uiWidth == pRendererTexture->header.uiWidth &&
-              desc.header.uiFormat == pRendererTexture->header.uiFormat &&
-              desc.header.uiFlags == pRendererTexture->header.uiFlags &&
-              desc.header.uiMipCount >= pRendererTexture->header.uiMipCount &&
+              desc.Info.uiHeight == pRendererTexture->Header.uiHeight &&
+              desc.Info.uiWidth == pRendererTexture->Header.uiWidth &&
+              desc.Info.uiFormat == pRendererTexture->Header.uiFormat &&
+              desc.Info.uiFlags == pRendererTexture->Header.uiFlags &&
+              desc.Info.uiMipCount >= pRendererTexture->Header.uiMipCount &&
               BSTextureStreamer::RequestLoadForArraySlice(
                   this, desc, arToLoad.uiIndex, arToLoad.uiPriority,
                   &uiStreamLoadedCount))
@@ -331,11 +331,11 @@ enum ErrorCode { Success };
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy> class BSTSmartPointer {
 public:
-  T *pObject;
-  BSTSmartPointer() : pObject(0) {}
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    if (pObject)
-      pObject->Release();
+    if (pPtr)
+      pPtr->Release();
   }
 };
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>
@@ -347,7 +347,7 @@ class BSResourceNiBinaryStream {
 public:
   BSResourceNiBinaryStream(const StreamPtr &, bool, bool);
   virtual ~BSResourceNiBinaryStream();
-  unsigned __int64 readOffset;
+  unsigned __int64 m_uiAbsoluteCurrentPos;
   StreamPtr spStream;
   void *pBuffer;
   unsigned __int64 uiStreamPos;
@@ -367,7 +367,7 @@ struct TextureHeader {
 class Texture {
 public:
   char resourceData[40];
-  TextureHeader header;
+  TextureHeader Header;
 };
 class Renderer {
 public:
@@ -420,10 +420,10 @@ struct ChunkDesc {
   unsigned uiPadding;
 };
 template <class H> struct NativeDesc : TextureDescHeader {
-  H header;
-  ChunkDesc chunks[4];
-  TextureName name;
-  NativeDesc() : TextureDescHeader(0), header() {
+  H Info;
+  ChunkDesc ChunkA[4];
+  TextureName StreamName;
+  NativeDesc() : TextureDescHeader(0), Info() {
     usChunkOffset = sizeof(TextureDescHeader) + sizeof(H);
   }
 };
@@ -480,22 +480,22 @@ bool BSTextureArray::StaticTexture::LoadSliceFromDesc(LoadDesc &arToLoad) {
   if (!arToLoad.bSuccess) {
     BSTextureStreamer::Desc desc;
     if (BSTextureStreamer::GetDesc(arToLoad.ID, desc)) {
-      BSGraphics::Renderer::SetSRGB(desc.header, m_bIsSRGB);
+      BSGraphics::Renderer::SetSRGB(desc.Info, m_bIsSRGB);
       if (!pRendererTexture) {
         BSGraphics::Texture *array =
             uiMipCount != ~0u ? BSGraphics_gRenderer.CreateTextureArrayEmpty(
-                                    desc.header, uiSliceCount, uiMipCount)
+                                    desc.Info, uiSliceCount, uiMipCount)
                               : BSGraphics_gRenderer.CreateTextureArrayEmpty(
-                                    desc.header, uiSliceCount);
+                                    desc.Info, uiSliceCount);
         if (array)
           pRendererTexture = array;
       }
       if (pRendererTexture &&
-          desc.header.uiHeight == pRendererTexture->header.uiHeight &&
-          desc.header.uiWidth == pRendererTexture->header.uiWidth &&
-          desc.header.uiFormat == pRendererTexture->header.uiFormat &&
-          desc.header.uiFlags == pRendererTexture->header.uiFlags &&
-          desc.header.uiMipCount >= pRendererTexture->header.uiMipCount &&
+          desc.Info.uiHeight == pRendererTexture->Header.uiHeight &&
+          desc.Info.uiWidth == pRendererTexture->Header.uiWidth &&
+          desc.Info.uiFormat == pRendererTexture->Header.uiFormat &&
+          desc.Info.uiFlags == pRendererTexture->Header.uiFlags &&
+          desc.Info.uiMipCount >= pRendererTexture->Header.uiMipCount &&
           BSTextureStreamer::RequestLoadForArraySlice(
               this, desc, arToLoad.uiIndex, arToLoad.uiPriority,
               &uiStreamLoadedCount))
@@ -837,11 +837,11 @@ struct ScopedLock
 
 struct KeyCopy
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t arID_uiFile;
+    uint32_t arID_uiExt;
+    uint32_t arID_uiDir;
     uint32_t unk0c;
-    void* owner;
+    void* __this;
 };
 
 struct MasterTexture
@@ -855,10 +855,10 @@ int BSTextureArray_MasterTexture_AddDataFromTexture(MasterTexture* self, layout:
     ScopedLock lock(&self->Lock);
 
     KeyCopy keyCopy;
-    keyCopy.unk00 = arID->uiFile;
-    keyCopy.unk04 = arID->uiExt;
-    keyCopy.unk08 = arID->uiDir;
-    keyCopy.owner = self;
+    keyCopy.arID_uiFile = arID->uiFile;
+    keyCopy.arID_uiExt = arID->uiExt;
+    keyCopy.arID_uiDir = arID->uiDir;
+    keyCopy.__this = self;
 
     return BSTextureArray_MasterTexture_AddDataFromTexture_lambda_465e89f1(self, arID, &keyCopy);
 }
@@ -915,16 +915,16 @@ public:
 struct MasterTextureDB
 {
     char pad00[0xf0];
-    PtrArray list;    // 0xf0
-    BSSpinLock lock;            // 0x108
+    PtrArray PendingMappingsA;    // 0xf0
+    BSSpinLock Lock;            // 0x108
 
     void BSTextureArray_MasterTextureDB_AddToPendingMappings(void* value);
 };
 
 void MasterTextureDB::BSTextureArray_MasterTextureDB_AddToPendingMappings(void* apTexture)
 {
-    BSAutoLock guard(&lock);
-    list.Add(apTexture);
+    BSAutoLock guard(&Lock);
+    PendingMappingsA.Add(apTexture);
 }
 }   // namespace ns_BSTextureArray_MasterTextureDB_AddToPendingMappings
 
@@ -1017,7 +1017,7 @@ class MasterTextureDB {
 public:
     struct Entry {
         Info Key;
-        MasterTexture *pMaster;
+        MasterTexture *pValue;
     };
     typedef BSBTreeFile::BPTree<PagerType, BSBTreeFile::PGFSEDL<Entry, Info, 2048>, 7> TreeType;
     MasterTexture *Create(const Info &arInfo, unsigned auiRequiredSlices);
@@ -1041,8 +1041,8 @@ MasterTexture *MasterTextureDB::Create(const Info &arInfo, unsigned auiRequiredS
     MasterTexture *pMaster = new MasterTexture(arInfo, auiRequiredSlices);
     bool bFound = Tr.CursorGoto(Cursor, arInfo) && Tr.CursorGetAt(Cursor, LocalEntry);
     if (bFound)
-        pMaster->pNext = LocalEntry.pMaster;
-    LocalEntry.pMaster = pMaster;
+        pMaster->pNext = LocalEntry.pValue;
+    LocalEntry.pValue = pMaster;
     LocalEntry.Key = arInfo;
     Entry scratch;
     Tr.CursorInsertAt(Cursor, LocalEntry, scratch, bFound);
@@ -1062,28 +1062,28 @@ extern bool BSBTreeFile_BPTree_CursorNext_BSTextureArray(const void* tree, void*
 namespace BSTextureArray {
 
 struct Info {
-    uint32_t field0;
-    uint32_t field4;
-    uint32_t field8;
-    uint32_t fieldC;
+    uint32_t uiWidth;
+    uint32_t uiHeight;
+    uint32_t uiFormat;
+    uint32_t uiUserKey;
 
     Info() {
-        fieldC = 0;
-        field8 = 0;
-        field4 = 0;
-        field0 = 0;
+        uiUserKey = 0;
+        uiFormat = 0;
+        uiHeight = 0;
+        uiWidth = 0;
     }
 };
 
 struct MasterTexture {
     uint8_t pad[0x19c];
-    uint32_t count;
+    uint32_t uiUsedSlices;
 };
 
 struct MasterTextureDB {
     struct Entry {
-        Info info;
-        MasterTexture* master;
+        Info Key;
+        MasterTexture* pValue;
     };
 
     uint64_t pad0;
@@ -1104,15 +1104,15 @@ void MasterTextureDB::DumpContents() {
     Info start;
     BSAutoLock<BSSpinLock> lock(Lock);
     BSBTreeFile_BPTree_CursorGoto_MasterTextureDB(Tr, Cursor, &start);
-    const Info& info = LocalEntry.info;
+    const Info& info = LocalEntry.Key;
     while (BSBTreeFile_BPTree_CursorNext_BSTextureArray(Tr, Cursor, &LocalEntry)) {
         BSprintf(
             "Texture Array: %u, %u, %u, %u, %u\n",
-            info.field0,
-            info.field4,
-            info.field8,
-            info.fieldC,
-            LocalEntry.master->count);
+            info.uiWidth,
+            info.uiHeight,
+            info.uiFormat,
+            info.uiUserKey,
+            LocalEntry.pValue->uiUsedSlices);
     }
 }
 
@@ -1138,7 +1138,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 namespace BSTextureArray {
 struct Info {
-    uint32_t a, b, c, d;
+    uint32_t uiWidth, uiHeight, uiFormat, uiUserKey;
 };
 
 class MasterTexture {
@@ -1173,28 +1173,28 @@ namespace BSTextureArray {
 class MasterTextureDB {
 public:
     struct Entry {
-        Info info;
-        MasterTexture* tex;
+        Info Key;
+        MasterTexture* pValue;
     };
 
     typedef BSBTreeFile::BPTree<PagerType, BSBTreeFile::PGFSEDL<Entry, Info, 2048>, 7> TreeType;
 
     uint64_t m00;
     TreeType::Cursor cursor;
-    Entry entry;
+    Entry LocalEntry;
     uint64_t mB0;
     TreeType tree;
     uint64_t mB9_pad[9];
-    BSSpinLock lock;
-    uint32_t count;
+    BSSpinLock Lock;
+    uint32_t uiTotalTextures;
 
     MasterTexture* GetOrCreate(const Info& info, uint32_t flags);
 };
 
 MasterTexture* MasterTextureDB::GetOrCreate(const Info& arInfo, uint32_t uiSliceCount) {
-    BSAutoLock<BSSpinLock> guard(lock);
-    if (tree.CursorGoto(cursor, arInfo) && tree.CursorGetAt(cursor, entry)) {
-        return entry.tex;
+    BSAutoLock<BSSpinLock> guard(Lock);
+    if (tree.CursorGoto(cursor, arInfo) && tree.CursorGetAt(cursor, LocalEntry)) {
+        return LocalEntry.pValue;
     }
     MasterTexture* tex;
     if (uiSliceCount != 0) {
@@ -1207,10 +1207,10 @@ MasterTexture* MasterTextureDB::GetOrCreate(const Info& arInfo, uint32_t uiSlice
         tex = mem ? new (mem) MasterTexture(arInfo) : 0;
     }
     Entry toinsert;
-    toinsert.info = arInfo;
-    toinsert.tex = tex;
-    tree.CursorInsertAt(cursor, toinsert, entry, false);
-    ++count;
+    toinsert.Key = arInfo;
+    toinsert.pValue = tex;
+    tree.CursorInsertAt(cursor, toinsert, LocalEntry, false);
+    ++uiTotalTextures;
     return tex;
 }
 }
@@ -1241,12 +1241,12 @@ struct ScopedWriteLock
 struct MasterTexture
 {
     char unk00[0x190];
-    void* lock;
+    void* Lock;
 };
 
 uint32_t BSTextureArray_MasterTexture_GetVirtualTextureIndex(MasterTexture* self, void* arID)
 {
-    ScopedWriteLock guard(&self->lock);
+    ScopedWriteLock guard(&self->Lock);
     return BSTextureArray_MasterTexture_GetVirtualIndex(self, arID, 1);
 }
 }   // namespace ns_BSTextureArray_MasterTexture_GetVirtualTextureIndex
@@ -1308,7 +1308,7 @@ private:
     void DeallocateEntry(PhysicalEntry* apEntry);
 
     uint8_t pad008[0x128 - 0x8];
-    VirtualToPhysicalEntry* pVirtualToPhysicalA;   // 0x128: VirtualToPhysicalA's buffer
+    VirtualToPhysicalEntry* VirtualToPhysicalA_pBuffer;   // 0x128: VirtualToPhysicalA's buffer
     uint8_t pad130[0x180 - 0x130];
     PhysicalEntry* pLRU;                           // 0x180
     MasterTexture* pNext;                          // 0x188
@@ -1325,8 +1325,8 @@ void MasterTexture::ReleaseVirtualIndexes(const uint32_t* apIndexArray, uint32_t
         if (uiIndex == 0xffffffff)
             continue;
 
-        PhysicalEntry* pEntry = pVirtualToPhysicalA[uiIndex].pEntry;
-        const uint32_t uiRefCount = --pVirtualToPhysicalA[uiIndex].uiRefCount;
+        PhysicalEntry* pEntry = VirtualToPhysicalA_pBuffer[uiIndex].pEntry;
+        const uint32_t uiRefCount = --VirtualToPhysicalA_pBuffer[uiIndex].uiRefCount;
         if (pEntry)
         {
             if (pEntry->uiPinCount == 0)
@@ -1370,9 +1370,9 @@ void MasterTexture::ReleaseVirtualIndexes(const uint32_t* apIndexArray, uint32_t
                 }
             }
         }
-        else if (pVirtualToPhysicalA[uiIndex].uiRefCount == 0)
+        else if (VirtualToPhysicalA_pBuffer[uiIndex].uiRefCount == 0)
         {
-            pVirtualToPhysicalA[uiIndex].uiPriority = 0x7fffffff;
+            VirtualToPhysicalA_pBuffer[uiIndex].uiPriority = 0x7fffffff;
             RecycleVirtual(uiIndex);
         }
     }

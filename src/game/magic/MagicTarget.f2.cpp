@@ -51,7 +51,7 @@ public:
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refs;
+  long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -60,7 +60,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
     TBO_InstanceData *ptr = spInstanceData;
-    if (ptr && !_InterlockedDecrement(&ptr->refs))
+    if (ptr && !_InterlockedDecrement(&ptr->uiRefCount))
       delete ptr;
   }
 };

@@ -41,7 +41,7 @@ enum SaveLoadMessageType { SaveAttempted = 3, SavingDisallowed = 6 };
 
 class SaveLoadMessageTypeEvent {
 public:
-    SaveLoadMessageType value;
+    SaveLoadMessageType OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 

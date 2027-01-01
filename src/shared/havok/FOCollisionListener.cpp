@@ -103,10 +103,10 @@ namespace ns_FOCollisionListener_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -116,10 +116,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool FOCollisionListener_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -157,7 +157,7 @@ public:
 
     virtual void update() {}
 
-    DamageStandIn damage;
+    DamageStandIn DamageImpactA;
 };
 
 FOCollisionListener::FOCollisionListener() : SingletonStandIn(this) {}
@@ -202,7 +202,7 @@ class ActorValueInfo;
 struct NiAVObjectBase : NiRefObject { NiAVObjectBase* m_pkParent; };
 
 struct ActorCause {
-    uint32_t actorHandle;
+    uint32_t hActor;
     void DecRefCount() throw();
 };
 
@@ -335,59 +335,59 @@ extern uint32_t hPlayer_2;
 extern PlayerCharacter* pPlayer_2;
 
 struct ObjectDamageImpactData {
-    NiAVObjectBase* spObject;
+    NiAVObjectBase* spBody;
     float fDamage;
-    ActorCause* pCause;
+    ActorCause* spCause;
 };
 
-struct DamageArray {
-    ObjectDamageImpactData* data;
-    uint32_t capacity;
+struct BSTArray_FOCollisionListener_ObjectDamageImpactData {
+    ObjectDamageImpactData* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct FOCollisionListener {
     void DealObjectDamage() throw();
     char pad[0x10];
-    DamageArray DamageImpactA;
+    BSTArray_FOCollisionListener_ObjectDamageImpactData DamageImpactA;
 };
 
 // src: PC_PDB_2019 0x1406311d0
 void FOCollisionListener::DealObjectDamage() throw()
 {
     ObjectDamageImpactData* first;
-    if (!DamageImpactA.size) first = 0; else first = DamageImpactA.data;
+    if (!DamageImpactA.iSize) first = 0; else first = DamageImpactA.pBuffer;
     ObjectDamageImpactData* last;
-    if (!DamageImpactA.size) last = 0; else last = DamageImpactA.data + DamageImpactA.size;
+    if (!DamageImpactA.iSize) last = 0; else last = DamageImpactA.pBuffer + DamageImpactA.iSize;
     for (ObjectDamageImpactData* it = first; it != last; ++it) {
-        if (it->spObject && !(0.0f >= it->fDamage) && it->spObject->m_pkParent) {
-            TESObjectREFR* found = TESObjectREFR::FindReferenceFor3D((NiAVObject*)it->spObject->m_pkParent);
+        if (it->spBody && !(0.0f >= it->fDamage) && it->spBody->m_pkParent) {
+            TESObjectREFR* found = TESObjectREFR::FindReferenceFor3D((NiAVObject*)it->spBody->m_pkParent);
             if (found) {
                 TESObjectREFRPtr refr(found);
-                refr.p->SetActorCause(it->pCause);
+                refr.p->SetActorCause(it->spCause);
                 TaskQueueInterface_pInstance->QueueUpdateDestructibleObject(refr.p, it->fDamage, 0, false);
                 if (((uint8_t)(refr.p->flags >> 23) & 1)) {
-                    if (it->pCause && it->pCause->actorHandle == hPlayer_2)
+                    if (it->spCause && it->spCause->hActor == hPlayer_2)
                         pPlayer_2->AddPlayerAction(PLAYER_ACTION_DESTROY_OBJECT, refr.p);
                 }
             }
         }
     }
-    if (DamageImpactA.data) {
-        uint32_t count = DamageImpactA.size;
+    if (DamageImpactA.pBuffer) {
+        uint32_t count = DamageImpactA.iSize;
         if (count) {
-            ObjectDamageImpactData* p = DamageImpactA.data;
+            ObjectDamageImpactData* p = DamageImpactA.pBuffer;
             uint64_t n = count;
             do {
-                if (p->pCause) p->pCause->DecRefCount();
-                NiAVObjectBase* obj = p->spObject;
+                if (p->spCause) p->spCause->DecRefCount();
+                NiAVObjectBase* obj = p->spBody;
                 if (obj) obj->DecRefCount();
                 ++p;
                 --n;
             } while (n);
         }
-        DamageImpactA.size = 0;
+        DamageImpactA.iSize = 0;
     }
 }
 }   // namespace ns_FOCollisionListener_DealObjectDamage
@@ -819,10 +819,10 @@ namespace ns_FOCollisionListener_lambda_c60bbe2b_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -832,10 +832,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool FOCollisionListener_lambda_c60bbe2b_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -875,15 +875,15 @@ Obj* BSTArray_ctor_FOCollisionListener(Obj* self)
 
 // @f4 0x1406319d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_FOCollisionListener {
-struct Object;
+struct BSTArray_FOCollisionListener_ObjectDamageImpactData;
 struct Object2;
 struct NiRefObject;
 
-struct Object
+struct BSTArray_FOCollisionListener_ObjectDamageImpactData
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object2
@@ -903,19 +903,19 @@ struct NiRefObject
 
 void ActorCause_DecRefCount(void*);
 void BSTArrayBase_dtor(void*);
-void BSTArrayHeapAllocator_Deallocate(Object*);
-void BSTArrayHeapAllocator_dtor(Object*);
+void BSTArrayHeapAllocator_Deallocate(BSTArray_FOCollisionListener_ObjectDamageImpactData*);
+void BSTArrayHeapAllocator_dtor(BSTArray_FOCollisionListener_ObjectDamageImpactData*);
 
-void BSTArray_dtor_FOCollisionListener(Object* apArg1)
+void BSTArray_dtor_FOCollisionListener(BSTArray_FOCollisionListener_ObjectDamageImpactData* apArg1)
 {
-    Object2* value10 = (Object2*)apArg1->m0;
-    if (apArg1->m0 != 0)
+    Object2* value10 = (Object2*)apArg1->pBuffer;
+    if (apArg1->pBuffer != 0)
     {
-        Object2* value8 = (Object2*)apArg1->m0;
-        if (apArg1->m10 != 0)
+        Object2* value8 = (Object2*)apArg1->pBuffer;
+        if (apArg1->iSize != 0)
         {
-            void* value = apArg1->m0;
-            int value2 = apArg1->m10;
+            void* value = apArg1->pBuffer;
+            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
             unsigned __int64 cur2 = (unsigned int)value2;
             do
@@ -939,10 +939,10 @@ void BSTArray_dtor_FOCollisionListener(Object* apArg1)
             value8 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(apArg1);
-        apArg1->m10 = 0;
+        apArg1->iSize = 0;
         value10 = value8;
     }
-    BSTArrayBase_dtor(&apArg1->m10);
+    BSTArrayBase_dtor(&apArg1->iSize);
     BSTArrayHeapAllocator_dtor(apArg1);
 }
 }   // namespace ns_BSTArray_dtor_FOCollisionListener
@@ -954,26 +954,26 @@ void BSTArray_dtor_FOCollisionListener(Object* apArg1)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_bhkNPCollisionObject_operator_assign_FOCollisionListener(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -1154,37 +1154,37 @@ public:
 	virtual void Unk00();
 	virtual void DeleteThis();
 
-	long refCount;  // 08
+	long m_uiRefCount;  // 08
 };
 
 void ActorCause_DecRefCount(void* a_handle);  // releases a handle
 
-struct PairedElement
+struct FOCollisionListener_ObjectDamageImpactData
 {
 	void Destroy()
 	{
-		if (handle)
-			ActorCause_DecRefCount(handle);
-		NiRefObject* held = object;
-		if (held && _InterlockedDecrement(&held->refCount) == 0)
+		if (spCause)
+			ActorCause_DecRefCount(spCause);
+		NiRefObject* held = spBody;
+		if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0)
 			held->DeleteThis();
 	}
 
-	NiRefObject* object;  // 00
+	NiRefObject* spBody;  // 00
 	uint64_t unk08;       // 08
-	void* handle;         // 10
+	void* spCause;         // 10
 };
 
-struct PairedElementArray
+struct BSTArray_FOCollisionListener_ObjectDamageImpactData
 {
 	void BSTArray_DestructItems_FOCollisionListener(uint32_t a_index, uint32_t a_count);
 
-	PairedElement* data;  // 00
+	FOCollisionListener_ObjectDamageImpactData* pBuffer;  // 00
 };
 
-void PairedElementArray::BSTArray_DestructItems_FOCollisionListener(uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_FOCollisionListener_ObjectDamageImpactData::BSTArray_DestructItems_FOCollisionListener(uint32_t aiStartIndex, uint32_t aiCount)
 {
-	PairedElement* element = &data[aiStartIndex];
+	FOCollisionListener_ObjectDamageImpactData* element = &pBuffer[aiStartIndex];
 	for (uint32_t i = 0; i < aiCount; ++i) {
 		element->Destroy();
 		++element;

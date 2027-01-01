@@ -7,8 +7,8 @@ class hkClassMemberAccessor {
 public:
   hkClassMemberAccessor(void *, const hkClassMember *);
   const hkClassMember &getClassMember() const;
-  void *data;
-  const hkClassMember *member;
+  void *m_address;
+  const hkClassMember *m_member;
 };
 extern void *hkClassMemberAccessor_getAddress(const hkClassMemberAccessor *);
 struct NativeArray {
@@ -41,12 +41,12 @@ class hkDataArrayNative : public hkDataArrayImpl {
 public:
   hkDataWorldNative *m_world;
   void *m_address;
-  int m_size, m_stride;
-  hkClassMember::Type m_type, m_subType;
+  int m_size, m_elementStride;
+  hkClassMember::Type m_nativeType, m_nativeSubType;
   const hkClass *m_class;
-  void *m_itemType;
-  int m_tupleSize;
-  NativeArray *m_array;
+  void *m_dataType;
+  int m_tupleCount;
+  NativeArray *m_arrayObject;
   static void *operator new(size_t n) {
     return hkMemoryRouter::getInstance().heap().blockAlloc(int(n));
   }
@@ -55,9 +55,9 @@ public:
                     hkClassMember::Type subType, const hkClass *c,
                     int tupleCount, NativeArray *array)
       : m_world(world), m_address(address), m_size(arraySize),
-        m_stride(elementStride), m_type(type), m_subType(subType), m_class(c),
-        m_tupleSize(tupleCount), m_array(array) {
-    m_itemType = world->vtable->getTypeFromMemberType(world, type, subType, c,
+        m_elementStride(elementStride), m_nativeType(type), m_nativeSubType(subType), m_class(c),
+        m_tupleCount(tupleCount), m_arrayObject(array) {
+    m_dataType = world->vtable->getTypeFromMemberType(world, type, subType, c,
                                                       tupleCount);
   }
   virtual ~hkDataArrayNative();

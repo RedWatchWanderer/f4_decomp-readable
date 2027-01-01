@@ -15,13 +15,13 @@ extern "C" {
 }
 
 struct TargetObject {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
+    uint64_t m_item;
+    uint64_t m_pkNext;
 };
 
 TargetObject* TESWeatherList_ctor(TargetObject* self) {
-    self->unk_field_1 = 0;
-    self->unk_field_2 = 0;
+    self->m_item = 0;
+    self->m_pkNext = 0;
 
     TESWeatherList_FlushList(self);
 
@@ -45,7 +45,7 @@ uint32_t BSRandom_UnsignedInt_uint(uint32_t count) throw();
 struct TESGlobal
 {
     char pad00[0x30];
-    float value;                // 0x30
+    float fValue;                // 0x30
 };
 
 class TESWeather;
@@ -66,7 +66,7 @@ struct WeatherEntry
     uint32_t GetWeightOf() const
     {
         if (pChanceVar)
-            return (uint32_t)(int64_t)pChanceVar->value;
+            return (uint32_t)(int64_t)pChanceVar->fValue;
         return uiChance;
     }
 };
@@ -172,19 +172,19 @@ TESWeather* TESWeatherList::GetWeatherOfType(unsigned int auiFlagNum)
 namespace ns_TESWeatherList_UsesWeather {
 struct TESGlobal {
     uint8_t unk00[0x30];
-    float value;
+    float fValue;
 };
 
 class TESWeather;
 struct WeatherEntry {
     __forceinline uint32_t GetValue() const {
-        return owner ? static_cast<uint32_t>(owner->value) : value;
+        return pChanceVar ? static_cast<uint32_t>(pChanceVar->fValue) : uiChance;
     }
 
     TESWeather* pWeather;
-    uint32_t value;
+    uint32_t uiChance;
     uint32_t pad0c;
-    TESGlobal* owner;
+    TESGlobal* pChanceVar;
 };
 
 struct TESWeatherList {
@@ -212,7 +212,7 @@ namespace ns_TESWeatherList_LoadWeatherListChunk {
 class TESFile {
 public:
   char fileState[0x2b8];
-  unsigned uiChunkSize;
+  unsigned m_actualChunkSize;
 };
 class TESGlobal : public TESForm {};
 class MemoryManager;
@@ -249,9 +249,9 @@ struct WeatherListNode : BSSimpleList<WeatherEntry *> {
     m_pkNext = 0;
   }
 };
-struct tmpWeatherEntry {
-  unsigned weatherID, chance, globalID;
-  tmpWeatherEntry() : weatherID(0), chance(0), globalID(0) {}
+struct TmpWeatherEntry {
+  unsigned uiNumericID, uiChance, uiGlobalID;
+  TmpWeatherEntry() : uiNumericID(0), uiChance(0), uiGlobalID(0) {}
 };
 class TESWeatherList;
 extern void TESWeatherList_FlushList(TESWeatherList *self);
@@ -270,14 +270,14 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
   if (!apFile || !apWeatherList || !pForm)
     return;
   unsigned count =
-      static_cast<unsigned>(apFile->uiChunkSize / sizeof(tmpWeatherEntry));
+      static_cast<unsigned>(apFile->m_actualChunkSize / sizeof(TmpWeatherEntry));
   if (count) {
     TESWeatherList_FlushList(apWeatherList);
-    tmpWeatherEntry *tmpArray = new tmpWeatherEntry[count];
-    TESFile_GetChunkData_uint(apFile, tmpArray, count * sizeof(tmpWeatherEntry));
+    TmpWeatherEntry *tmpArray = new TmpWeatherEntry[count];
+    TESFile_GetChunkData_uint(apFile, tmpArray, count * sizeof(TmpWeatherEntry));
     for (unsigned i = 0; i < count; ++i) {
       TESWeather *weather = reinterpret_cast<TESWeather *>(
-          static_cast<uintptr_t>(tmpArray[i].weatherID));
+          static_cast<uintptr_t>(tmpArray[i].uiNumericID));
       unsigned uitempint =
           static_cast<unsigned>(reinterpret_cast<uintptr_t>(weather));
       if (uitempint) {
@@ -286,7 +286,7 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
       }
       if (weather) {
         TESGlobal *global = reinterpret_cast<TESGlobal *>(
-            static_cast<uintptr_t>(tmpArray[i].globalID));
+            static_cast<uintptr_t>(tmpArray[i].uiGlobalID));
         uitempint = static_cast<unsigned>(reinterpret_cast<uintptr_t>(global));
         if (uitempint) {
           TESForm_AddCompileIndex(uitempint, TESForm_GetFile(pForm, -1));
@@ -310,7 +310,7 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
           }
         }
         apWeatherList->m_item->pWeather = weather;
-        apWeatherList->m_item->uiChance = tmpArray[i].chance;
+        apWeatherList->m_item->uiChance = tmpArray[i].uiChance;
         apWeatherList->m_item->pChanceVar = global;
       }
     }
@@ -380,48 +380,48 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // BSSimpleList<T*> node: the item and the next node.
-struct ListNode {
-    explicit ListNode(void* const& value)
+struct BSSimpleList_WeatherEntry_ptr {
+    explicit BSSimpleList_WeatherEntry_ptr(void* const& value)
     {
         void* copy = value;
-        next = NULL;
-        item = copy;
+        m_pkNext = NULL;
+        m_item = copy;
     }
 
-    void* item;               // 00
-    ListNode* next;  // 08
+    void* m_item;               // 00
+    BSSimpleList_WeatherEntry_ptr* m_pkNext;  // 08
 
-    void BSSimpleList_WeatherEntry_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
+    void BSSimpleList_WeatherEntry_AddTail(void* const& value, BSSimpleList_WeatherEntry_ptr* (*createNode)(void* value, void* context), void* context);
 };
 
 // BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_WeatherEntry_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
+void BSSimpleList_WeatherEntry_ptr::BSSimpleList_WeatherEntry_AddTail(void* const& item, BSSimpleList_WeatherEntry_ptr* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)
     {
         return;
     }
-    ListNode* pkCur = this;
-    while (pkCur->next != NULL)
+    BSSimpleList_WeatherEntry_ptr* pkCur = this;
+    while (pkCur->m_pkNext != NULL)
     {
-        pkCur = pkCur->next;
+        pkCur = pkCur->m_pkNext;
     }
-    if (pkCur->item != NULL)
+    if (pkCur->m_item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(item, apArg);
+            pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
+        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_WeatherEntry_ptr), 0, false);
+        pkCur->m_pkNext = memory ? new (memory) BSSimpleList_WeatherEntry_ptr(item) : NULL;
         return;
     }
-    pkCur->item = item;
+    pkCur->m_item = item;
 }
 }   // namespace ns_BSSimpleList_WeatherEntry_AddTail
 
@@ -589,11 +589,11 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
 
 // @f4 0x1404900d0  shared/tesforms/world/TESWeatherList.h:109
 
-struct WeatherEntry { unsigned char unknown[8]; unsigned key; };
+struct WeatherEntry { unsigned char unknown[8]; unsigned uiChance; };
 
 int TESWeatherList::SortCompare(WeatherEntry* left, WeatherEntry* right)
 {
-    if (left->key > right->key) return -1;
-    return left->key < right->key;
+    if (left->uiChance > right->uiChance) return -1;
+    return left->uiChance < right->uiChance;
 }
 

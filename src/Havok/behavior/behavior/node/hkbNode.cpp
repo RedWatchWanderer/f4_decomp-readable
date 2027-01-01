@@ -238,7 +238,7 @@ public:
         const char* m_memberPath;
         const void* m_memberClass;
         int m_offsetInObjectPlusOne;
-        int m_arrayIndexPlusOne;
+        int m_offsetInArrayPlusOne;
         int m_rootVariableIndex;
         int m_variableIndex;
         signed char m_bitIndex;
@@ -291,7 +291,7 @@ namespace ns_hkbNode_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1418bb890 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-class hkFinishLoadedObjectFlag { public: int unk00; };
+class hkFinishLoadedObjectFlag { public: int m_finishing; };
 
 extern char hkbNode_vftable[];
 
@@ -323,7 +323,7 @@ hkbNode::hkbNode(hkFinishLoadedObjectFlag flag)
     m_cachedBindables_m_size = 0;
     ((void**)this)[0] = hkbNode_vftable;
     hkStringPtr_ctor_hkFinishLoadedObjectFlag(&m_name, flag);
-    if (flag.unk00) {
+    if (flag.m_finishing) {
         *(uint8_t*)((uint8_t*)this + 0x43) = 0;
     }
 }

@@ -14,7 +14,7 @@
 // @f4 0x14283a430  bsshader/BSShaderDismembermentData.cpp:29
 namespace ns_BSDismember_BSShaderDismembermentExtraData_ctor_Blade {
 struct BSShaderDismembermentExtraData;
-struct Object2;
+struct BSTArray_BSDismember_Blade;
 
 struct BSShaderDismembermentExtraData
 {
@@ -25,10 +25,10 @@ struct BSShaderDismembermentExtraData
     unsigned char bSeveredLimb; // +0x30
 };
 
-struct Object2
+struct BSTArray_BSDismember_Blade
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int iAllocSize; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
 };
@@ -47,7 +47,7 @@ int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 void* BSTArrayHeapAllocator_ctor(void*);
 void* NiExtraData_ctor(void*, void*);
 void* NiExtraData_SetName(void*, void*);
-void* BSTArray_ConstructItems_Blade(Object2*, int, int, void*);
+void* BSTArray_ConstructItems_Blade(BSTArray_BSDismember_Blade*, int, int, void*);
 
 void* BSDismember_BSShaderDismembermentExtraData_ctor_Blade(BSShaderDismembermentExtraData* apArg1, void* arHitData)
 {
@@ -55,11 +55,11 @@ void* BSDismember_BSShaderDismembermentExtraData_ctor_Blade(BSShaderDismembermen
     NiExtraData_ctor(apArg1, arHitData);
     apArg1->m0 = BSDismember_BSShaderDismembermentExtraData_vftable;
     BSTArrayHeapAllocator_ctor(&apArg1->m18);
-    Object2* sub = (Object2*)&apArg1->m18;
+    BSTArray_BSDismember_Blade* sub = (BSTArray_BSDismember_Blade*)&apArg1->m18;
     BSTArrayBase_ctor(&sub->m10);
     apArg1->bSeveredLimb = 0;
     NiExtraData_SetName(apArg1, BSDismember_BSShaderDismembermentExtraData_sTag);
-    int value6 = sub->m8;
+    int value6 = sub->iAllocSize;
     tmp.m8 = sub;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     int result5 = BSTArrayBase_AddUninitialized(&sub->m10, &tmp, value6, 0xe0);
@@ -90,24 +90,24 @@ void BSTArrayBase_dtor(uint32_t* count);
 void BSTArrayHeapAllocator_dtor(PartitionStorage* storage);
 void NiExtraData_dtor(ExtraData* data);
 
-struct PartitionArray
+struct BSTArray_BSDismember_Blade
 {
     PartitionStorage storage;
-    uint32_t count;
+    uint32_t iSize;
 
     void Clear()
     {
         if (storage.entries)
         {
             BSTArrayHeapAllocator_Deallocate(&storage);
-            count = 0;
+            iSize = 0;
         }
     }
 
     void Release()
     {
         Clear();
-        BSTArrayBase_dtor(&count);
+        BSTArrayBase_dtor(&iSize);
         BSTArrayHeapAllocator_dtor(&storage);
     }
 };
@@ -121,7 +121,7 @@ struct ExtraData
 
 struct BSShaderDismembermentExtraData : ExtraData
 {
-    PartitionArray partitions;
+    BSTArray_BSDismember_Blade kHitData;
 
     void BSDismember_BSShaderDismembermentExtraData_dtor();
 };
@@ -129,8 +129,8 @@ struct BSShaderDismembermentExtraData : ExtraData
 void BSShaderDismembermentExtraData::BSDismember_BSShaderDismembermentExtraData_dtor()
 {
     dispatch = BSDismember_BSShaderDismembermentExtraData_vftable;
-    partitions.Clear();
-    partitions.Release();
+    kHitData.Clear();
+    kHitData.Release();
     NiExtraData_dtor(this);
 }
 }   // namespace ns_BSDismember_BSShaderDismembermentExtraData_dtor
@@ -176,21 +176,21 @@ void BSShaderDismembermentExtraData::AddHitData(const Blade* arHitData)
 // @f4 0x14283a5c0  bsshader/BSShaderDismembermentData.cpp:45
 namespace ns_BSDismember_BSShaderDismembermentExtraData_ChangeHitBone {
 class NiNode;
-struct Entry {
+struct BSDismember_Blade {
     char pad00[0xc0];
-    void* value;  // C0
+    void* pHitBone;  // C0
     char padc8[0x18];
 };
 struct BSShaderDismembermentExtraData {
     char pad00[0x18];
-    Entry* kHitData_pBuffer;  // 18
+    BSDismember_Blade* kHitData_pBuffer;  // 18
     void ChangeHitBone(uint32_t index, NiNode* value);
 };
 
 // Stores the value in entry index (0xe0 bytes each) at +0xc0.
 void BSShaderDismembermentExtraData::ChangeHitBone(uint32_t auiIndex, NiNode* apBone)
 {
-    kHitData_pBuffer[auiIndex].value = apBone;
+    kHitData_pBuffer[auiIndex].pHitBone = apBone;
 }
 }   // namespace ns_BSDismember_BSShaderDismembermentExtraData_ChangeHitBone
 

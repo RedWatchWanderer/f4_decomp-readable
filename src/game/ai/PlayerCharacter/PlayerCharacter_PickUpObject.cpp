@@ -18,7 +18,7 @@ class TESBoundObject : public TESObject {};
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
-    long refCount;
+    long uiRefCount;
 };
 class WeaponInstanceData : public TBO_InstanceData {
 public:
@@ -46,7 +46,7 @@ public:
     BGSObjectInstance(TESForm *, TBO_InstanceData *);
     ~BGSObjectInstance() {
         TBO_InstanceData *old = spInstanceData;
-        if (old && !_InterlockedDecrement(&old->refCount))
+        if (old && !_InterlockedDecrement(&old->uiRefCount))
             delete old;
     }
     TESForm *pObject;
@@ -159,7 +159,7 @@ public:
 enum AQUIRE_TYPE { kSteal = 1, kPickup = 4 };
 namespace ItemSteal {
 struct Event {
-    int count;
+    int uiNumStolen;
 };
 } // namespace ItemSteal
 class BGSLocation;

@@ -52,7 +52,7 @@ public:
 class BGSLocation {
 public:
     char locationData[0x70];
-    Handle worldMarkerHandle;
+    Handle hWorldLocMarker;
 };
 
 class IAITarget {
@@ -66,15 +66,15 @@ public:
 class BGSPackageDataLocation : public IAITarget, public IPackageData {};
 
 struct AITargetContext {
-    TESObjectREFR* ref;
-    TESQuest* quest;
+    TESObjectREFR* rUser;
+    TESQuest* pQuest;
 };
 
 struct AIWorldLocationContext {
     // Location queries need the extended virtual interface of the context reference.
-    EditorReference* ref;
-    BGSPackageDataList* packageData;
-    TESQuest* quest;
+    EditorReference* rUser;
+    BGSPackageDataList* rPackageData;
+    TESQuest* pQuest;
 };
 
 
@@ -163,13 +163,13 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
     }
     case PLT_LINKEDREF: {
         BGSKeyword* keyword = eLocType == PLT_LINKEDREF ? (BGSKeyword*)pLocForm : 0;
-        NiPointer<TESObjectREFR> spref(TESObjectREFR_GetLinkedRef(arContext.ref, keyword));
+        NiPointer<TESObjectREFR> spref(TESObjectREFR_GetLinkedRef(arContext.rUser, keyword));
         if (spref)
             result = AllocateRef(spref);
         break;
     }
     case PLT_CURRLOC: {
-        TESObjectREFR* ref = arContext.ref;
+        TESObjectREFR* ref = arContext.rUser;
         Actor* actor = ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
         if (actor)
             Actor_RememberPackageStartLocation(actor);
@@ -184,7 +184,7 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
         NiPoint3 point = NiPoint3_ZERO;
         NiPoint3 angle = NiPoint3_ZERO;
         TESForm* pform = 0;
-        if (arContext.ref->GetEditorLocation(point, angle, pform, 0) && pform) {
+        if (arContext.rUser->GetEditorLocation(point, angle, pform, 0) && pform) {
             TESObjectCELL* cell = 0;
             TESWorldSpace* ws = 0;
             if (pform->cFormType == 0x3f)
@@ -204,12 +204,12 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
     case PLT_REF_ALIAS:
     case PLT_LOC_ALIAS:
     case PLT_REF_COLLECTION: {
-        TESQuest* quest = arContext.quest;
+        TESQuest* quest = arContext.pQuest;
         if (quest) {
             if (eLocType == PLT_LOC_ALIAS) {
                 BGSLocation* ploc = quest->GetAliasedLoc(uiAliasID);
                 if (ploc)
-                    AllocateFromHandle(result, Handle(ploc->worldMarkerHandle));
+                    AllocateFromHandle(result, Handle(ploc->hWorldLocMarker));
             } else if (eLocType == PLT_REF_ALIAS) {
                 AllocateFromHandle(result, quest->GetAliasedRef(uiAliasID));
             } else if (eLocType == PLT_REF_COLLECTION) {
@@ -217,26 +217,26 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
             }
             if (result)
                 break;
-            NiPointer<TESObjectREFR> sprefSelf(arContext.ref);
+            NiPointer<TESObjectREFR> sprefSelf(arContext.rUser);
             result = BGSAIWorldLocationRefRadius_Allocate(sprefSelf, (float)GetRadius());
         } else {
-            NiPointer<TESObjectREFR> sprefSelf(arContext.ref);
+            NiPointer<TESObjectREFR> sprefSelf(arContext.rUser);
             result = BGSAIWorldLocationRefRadius_Allocate(sprefSelf, (float)GetRadius());
         }
         break;
     }
     case PLT_PACK_DATA_TARGET: {
         // The package lookup returns the secondary interface, one pointer past the holder.
-        IPackageData* pdata = BGSPackageDataList_GetByUID(arContext.packageData, uiPackDataUID);
+        IPackageData* pdata = BGSPackageDataList_GetByUID(arContext.rPackageData, uiPackDataUID);
         BGSPackageDataLocation* pform = pdata ? static_cast<BGSPackageDataLocation*>(pdata) : 0;
         AITargetContext targContext;
-        targContext.ref = arContext.ref;
-        targContext.quest = arContext.quest;
+        targContext.rUser = arContext.rUser;
+        targContext.pQuest = arContext.pQuest;
         AllocateFromHandleNoPrimitive(result, pform->GetRefHandle(&targContext));
         break;
     }
     case PLT_SELF: {
-        NiPointer<TESObjectREFR> sprefSelf(arContext.ref);
+        NiPointer<TESObjectREFR> sprefSelf(arContext.rUser);
         result = BGSAIWorldLocationRefRadius_Allocate(sprefSelf, (float)GetRadius());
         break;
     }
@@ -244,7 +244,7 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
         NiPoint3 point = NiPoint3_ZERO;
         NiPoint3 angle = NiPoint3_ZERO;
         TESForm* pform = 0;
-        if (arContext.ref->GetEditorLocation(point, angle, pform, 0) && pform) {
+        if (arContext.rUser->GetEditorLocation(point, angle, pform, 0) && pform) {
             if (pform->cFormType == 0x3f) {
                 result = BGSAIWorldLocationInteriorCell_Allocate((TESObjectCELL*)pform);
             } else {
@@ -688,7 +688,7 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID();
     char pad08[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
     char pad1b[5];
 };
 
@@ -697,7 +697,7 @@ class TESObjectCELL : public TESForm {};
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char pad30[0xb8 - 0x30];
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
 };
 
 class TESQuest : public TESForm {};
@@ -720,15 +720,15 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 struct SmartPtr;
 bool ResolveHandle(const unsigned*, SmartPtr&);
 struct SmartPtr {
-    TESObjectREFR* p;
-    __forceinline SmartPtr(const unsigned* ahHandle) : p(0) { ResolveHandle(ahHandle, *this); }
-    ~SmartPtr() { if (p) p->DecRefCount(); }
+    TESObjectREFR* m_pObject;
+    __forceinline SmartPtr(const unsigned* ahHandle) : m_pObject(0) { ResolveHandle(ahHandle, *this); }
+    ~SmartPtr() { if (m_pObject) m_pObject->DecRefCount(); }
     void Set(TESObjectREFR* value) {
-        TESObjectREFR* old = p;
+        TESObjectREFR* old = m_pObject;
         if (old != value) {
             if (value)
                 value->IncRefCount();
-            p = value;
+            m_pObject = value;
             if (old)
                 old->DecRefCount();
         }
@@ -742,11 +742,11 @@ bool ResolveHandle(const unsigned* ahHandle, SmartPtr& out)
         unsigned age = *ahHandle & 0x3e00000;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         out.Set(static_cast<TESObjectREFR*>(entry.object));
-        if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (out.p->refCount >> 11) != index)
+        if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (out.m_pObject->refCount >> 11) != index)
             out.Set(0);
     } else
         out.Set(0);
-    return out.p != 0;
+    return out.m_pObject != 0;
 }
 
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString* self, const char* apString, unsigned __int64 auiMaxLen);
@@ -762,12 +762,12 @@ class BGSBaseAlias {
 public:
     char pad00[8];
     BSFixedString* NamePtr() { return reinterpret_cast<BSFixedString*>(pad00 + 8); }
-    char name[8];
+    char AliasName[8];
 };
 class TESCustomPackageData {
 public:
     char pad00[8];
-    char dataList[8];
+    char Data_pDataA[8];
 };
 
 class PackageLocation : public IAIWorldLocationHandle {
@@ -804,11 +804,11 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
         if (eLocType == PLT_REFERENCE)
             hRef = iRefHandle;
         SmartPtr spref(&hRef);
-        TESObjectCELL* cell = spref.p ? spref.p->parentCell : 0;
+        TESObjectCELL* cell = spref.m_pObject ? spref.m_pObject->pParentCell : 0;
         const char* refName = "(none)";
         const char* cellName = cell ? cell->GetFormEditorID() : refName;
-        if (spref.p)
-            refName = spref.p->GetFormEditorID();
+        if (spref.m_pObject)
+            refName = spref.m_pObject->GetFormEditorID();
         FormatBSString(&aString, "'%s' in '%s' radius %u", refName, cellName, GetRadius());
         break;
     }
@@ -845,7 +845,7 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
     case PLT_LOC_ALIAS:
     case PLT_REF_COLLECTION: {
         const char* aliasName = "<error! non-quest pkg>";
-        if (pparentForm && pparentForm->formType == 0x52) {
+        if (pparentForm && pparentForm->cFormType == 0x52) {
             TESQuest* quest = static_cast<TESPackage*>(pparentForm)->pQuest;
             if (quest) {
                 BGSBaseAlias* palias = TESQuest_GetAlias_uint(quest, uiAliasID);
@@ -862,10 +862,10 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&aString, PackageInterruptLocation_Names[(int)iRefHandle], 0);
     case PLT_PACK_DATA_TARGET: {
         const char* targetName = "<Target>";
-        if (pparentForm && pparentForm->formType == 0x52) {
+        if (pparentForm && pparentForm->cFormType == 0x52) {
             TESCustomPackageData* custom = TESPackage_GetCustomPackageData(static_cast<TESPackage*>(pparentForm));
             if (custom) {
-                const char* name = TESCustomPackageData_GetName(custom, BGSPackageDataList_GetByUID(reinterpret_cast<BGSPackageDataList*>(custom->dataList), uiPackDataUID));
+                const char* name = TESCustomPackageData_GetName(custom, BGSPackageDataList_GetByUID(reinterpret_cast<BGSPackageDataList*>(custom->Data_pDataA), uiPackDataUID));
                 targetName = name ? name : "<NONE>";
             }
         }

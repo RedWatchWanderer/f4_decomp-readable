@@ -232,13 +232,13 @@ public:
         void* second;
         bool set;
     };
-    Pending pending;        // +0B0
-    HUDModes hudModes;      // +0C8
-    float fadePerSecond;    // +0E8
-    uint32_t valueEC;       // +0EC
-    bool flagF0;            // +0F0
-    bool flagF1;            // +0F1
-    bool flagF2;            // +0F2
+    Pending FadeOutTimer;        // +0B0
+    HUDModes ValidHUDModes;      // +0C8
+    float fFadePerSecond;    // +0E8
+    uint32_t eFadeState;       // +0EC
+    bool bFlashElementsRegistered;            // +0F0
+    bool bWidgetDisplayEnabled;            // +0F1
+    bool DisplayWarningColor;            // +0F2
 };
 
 // The HUD modes of each HUD part.  src: PC_PDB_2019 (namespace name)
@@ -255,12 +255,12 @@ const HUDModeInitParams& nsHUDModes_QQuestUpdateModesA();
 HUDComponentBase::HUDComponentBase(const Scaleform::GFx::Value& arFlashObject, const char* apMemberName, const HUDModeInitParams& arInitParams)
     : BSGFxShaderFXTarget(arFlashObject, apMemberName),
 
-      hudModes(arInitParams),
-      fadePerSecond(fDefaultFadePerSecond.uValue.f),
-      valueEC(0),
-      flagF0(true),
-      flagF1(false),
-      flagF2(false)
+      ValidHUDModes(arInitParams),
+      fFadePerSecond(fDefaultFadePerSecond.uValue.f),
+      eFadeState(0),
+      bFlashElementsRegistered(true),
+      bWidgetDisplayEnabled(false),
+      DisplayWarningColor(false)
 {
 }
 }   // namespace ns_HUDComponentBase_ctor

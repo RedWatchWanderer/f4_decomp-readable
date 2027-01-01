@@ -14,22 +14,22 @@ struct NiRefObject
 
 template <class T> struct Ptr
 {
-    T* p;
-    Ptr() : p(0) {}
+    T* m_pObject;
+    Ptr() : m_pObject(0) {}
     void Reset()
     {
-        T* old = p;
+        T* old = m_pObject;
         if (old)
         {
-            p = 0;
+            m_pObject = 0;
             if (AtomicDecrement(&old->refCount) == 0) old->DeleteThis();
         }
     }
-    explicit Ptr(T* o) : p(o) { if (p) _InterlockedIncrement((long*)&p->refCount); }
+    explicit Ptr(T* o) : m_pObject(o) { if (m_pObject) _InterlockedIncrement((long*)&m_pObject->refCount); }
     Ptr& operator=(T* o)
     {
-        T* old = p;
-        p = o;
+        T* old = m_pObject;
+        m_pObject = o;
         if (o) _InterlockedIncrement((long*)&o->refCount);
         if (old && AtomicDecrement(&old->refCount) == 0) old->DeleteThis();
         return *this;
@@ -48,13 +48,13 @@ struct NiGeometry : NiAVObject_ctor_
 {
     Ptr<NiRefObject> spA;   // 0x120
     Ptr<NiRefObject> spB;   // 0x128
-    Ptr<NiRefObject> spData; // 0x130
+    Ptr<NiRefObject> m_spModelData; // 0x130
     NiSkinInstance* m_spSkinInstance_m_pObject;
     void* pRendererData;
     NiGeometry(NiRefObject* data);
 };
 
-NiGeometry::NiGeometry(NiRefObject* pkModelData) : spData(pkModelData), m_spSkinInstance_m_pObject(0), pRendererData(0)
+NiGeometry::NiGeometry(NiRefObject* pkModelData) : m_spModelData(pkModelData), m_spSkinInstance_m_pObject(0), pRendererData(0)
 {
     spB.Reset();
     spA.Reset();

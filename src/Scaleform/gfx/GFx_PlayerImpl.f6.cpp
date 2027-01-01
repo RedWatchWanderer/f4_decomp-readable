@@ -1380,11 +1380,11 @@ public:
     bool HasChanges() const { return Scaleform_Render_ContextImpl_Context_HasChanges(); }
     bool Capture();
 private:
-    UInt64 unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
-    UInt64 unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
-    UInt64 unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;
+    UInt64 pHeap, CreateThreadId, Table_pContext, Table_pHeap, unk020, unk028, unk030, unk038;
+    UInt64 Table_FreeNodes_Root_pNative, Table_FreeNodes_Root_pRenderer, Table_FreeNodes_Root_pParent, unk058, unk060, Table_pActiveSnapshot, pCaptureLock, unk078;
+    UInt64 unk080, pRenderer, unk090, pShutdownEvent, unk0A0, unk0A8, RenderNode_pContext, unk0B8;
     UInt64 unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;
-    UInt64 unk100, unk108;
+    UInt64 unk100, FinalizedFrameId;
 };
 
 }
@@ -1501,11 +1501,11 @@ public:
 
 class BindTaskData {
 public:
-    UInt64   unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    UInt64   unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    UInt64   unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
-    UInt64   unkC0, unkC8, unkD0, unkD8, unkE0, unkE8;
-    UInt32   unkF0;
+    UInt64   unk00, unk08, pHeap, pDataDef, pDefImpl_Unsafe, unk28, ResourceBinding_pHeap, unk38;
+    UInt64   ResourceBinding_pResources, ResourceBinding_ResourceLock_cs_DebugInfo, unk50, ResourceBinding_ResourceLock_cs_OwningThread, ResourceBinding_ResourceLock_cs_LockSemaphore, ResourceBinding_ResourceLock_cs_SpinCount, unk70, unk78;
+    UInt64   ImportSourceMovies_Data_Data, ImportSourceMovies_Data_Size, ImportSourceMovies_Data_Policy, ImportSourceLock_cs_DebugInfo, unkA0, ImportSourceLock_cs_OwningThread, ImportSourceLock_cs_LockSemaphore, ImportSourceLock_cs_SpinCount;
+    UInt64   ResourceImports_Data_Data, ResourceImports_Data_Size, ResourceImports_Data_Policy, BoundShapeMeshProviders, unkE0, pBindUpdate;
+    UInt32   BindingFrame;
     // Q14: volatile. Not in the kit; from the library's public source as I recall it (the loader thread
     // updates this count). The bytes show the field re-read through pDefImpl on every loop pass.
     volatile UInt32 BytesLoaded;
@@ -1523,7 +1523,7 @@ public:
     virtual void f07();
     virtual void f08();
     virtual float GetFrameRate() const;
-    UInt64            unk08, unk10, unk18, unk20, unk28, unk30;
+    UInt64            unk08, pLib, unk18, pStateBag, pLoaderImpl, pBindStates;
     BindTaskData*     pBindData;
     UInt32 GetBytesLoaded() const { return pBindData->BytesLoaded; }
     void AddRef();
@@ -1553,8 +1553,8 @@ public:
     TreeNode* GetRenderNode() const;
     const IndirectTransformDataType* GetIndirectTransformData() const { return pIndXFormData; }
 private:
-    UInt64                     unk00, unk08, unk10, unk18, unk20, unk28;
-    UInt64                     unk30, unk38, unk40, unk48, unk50, unk58;
+    UInt64                     unk00, unk08, pWeakProxy, unk18, pASRoot, unk28;
+    UInt64                     unk30, unk38, unk40, pRenNode, pGeomData, pPerspectiveData;
     IndirectTransformDataType* pIndXFormData;
 };
 
@@ -1720,10 +1720,10 @@ class DrawingContextBase { public: virtual ~DrawingContextBase(); int RefCount; 
 class DrawingContext : public DrawingContextBase, public ListNode<DrawingContext>
 {
 public:
-    UInt64   unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    UInt64   unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
+    UInt64   pTreeContainer, RenContext, ImgCreator, Shapes, unk40, mFillStyle_pFill, unk50, unk58;
+    UInt64   unk60, mLineStyle_pFill, mLineStyle_pDashes, unk78, unk80, unk88, unk90, unk98;
     UInt64   unkA0, unkA8, unkB0, unkB8, unkC0;
-    UInt32   unkC8;
+    UInt32   StY;
     UInt8    States;
     enum { State_Dirty = 0x80 };
     bool    IsDirty() const { return (States & State_Dirty) != 0; }
@@ -1753,7 +1753,7 @@ struct InputEventsQueue
         UInt64 unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
     };
     QueueEntry Queue[100];
-    UInt64     unk1F40, unk1F48, unk1F50, unk1F58;
+    UInt64     StartPos, UsedEntries, LastMousePos, unk1F58;
 };
 
 struct MouseState
@@ -1950,13 +1950,13 @@ public:
     UInt32                          Flags2;
     IMECandidateListStyle*          pIMECandidateListStyle;
     LoadQueueEntryMT*               pLoadQueueMTHead;
-    void*                           RegisteredFontsData;
-    UPInt                           RegisteredFontsSize;
-    UPInt                           RegisteredFontsCapacity;
+    void*                           RegisteredFonts_Data_Data;
+    UPInt                           RegisteredFonts_Data_Size;
+    UPInt                           RegisteredFonts_Data_Policy;
     List<DrawingContext>            DrawingContextList;
-    void*                           MovieDefKillListData;
-    UPInt                           MovieDefKillListSize;
-    UPInt                           MovieDefKillListCapacity;
+    void*                           MovieDefKillList_Data_Data;
+    UPInt                           MovieDefKillList_Data_Size;
+    UPInt                           MovieDefKillList_Data_Policy;
     Ptr<ASMovieRootBase>            pSavedASMovieRoot;
     Render::ContextImpl::Context    RenderContext;
     char                            PreviouslyCaptured;
@@ -1968,9 +1968,9 @@ public:
     Ptr<InteractiveObject>          GestureTopMostChar;
     UInt32                          DeviceOrientation;
     UInt32                          unk3124;
-    IndirectTransPair*              IndirectTransformPairsData;
-    UPInt                           IndirectTransformPairsSize;
-    UPInt                           IndirectTransformPairsCapacity;
+    IndirectTransPair*              IndirectTransformPairs_Data_Data;
+    UPInt                           IndirectTransformPairs_Data_Size;
+    UPInt                           IndirectTransformPairs_Data_Policy;
 };
 
 
@@ -2025,13 +2025,13 @@ inline void MovieImpl::ResetTabableArrays()
 // @f4-second-body 0x1420fdad0
 void MovieImpl::Capture(bool onChangeOnly)
 {
-    if (!onChangeOnly || RenderContext.HasChanges() || MovieDefKillListSize != 0)
+    if (!onChangeOnly || RenderContext.HasChanges() || MovieDefKillList_Data_Size != 0)
     {
-        if (IndirectTransformPairsSize)
+        if (IndirectTransformPairs_Data_Size)
         {
-            for (UPInt i = 0, n = IndirectTransformPairsSize; i < n; ++i)
+            for (UPInt i = 0, n = IndirectTransformPairs_Data_Size; i < n; ++i)
             {
-                const IndirectTransPair& p = IndirectTransformPairsData[i];
+                const IndirectTransPair& p = IndirectTransformPairs_Data_Data[i];
 
                 TreeNode* node = p.Obj->GetRenderNode();
 
@@ -3445,7 +3445,7 @@ struct MovieRoot {
 
 class MovieImpl {
     char reserved0[0x18];
-    MovieRoot* pRoot;
+    MovieRoot* pASMovieRoot;
     char reserved1[0x28c0 - 0x20];
 public:
     unsigned long InstanceNameCount;
@@ -3467,7 +3467,7 @@ ASString MovieImpl::CreateNewInstanceName()
         format.FormatD1<unsigned long>(InstanceNameCount);
         format.FinishFormatD();
     }
-    ASStringManager* manager = pRoot->pTable->GetManager(pRoot);
+    ASStringManager* manager = pASMovieRoot->pTable->GetManager(pASMovieRoot);
     return ASString(manager->CreateStringNode(pbuffer));
 }
 
@@ -3507,7 +3507,7 @@ class Value {
     ValueType GetType() const { return ValueType(Type & 0x8f); }
     bool IsManaged() const { return (Type & 64) != 0; }
     union { bool BValue; int IValue; unsigned UIValue; double NValue;
-            const char* StringValue; const char** ManagedString; const wchar_t* WString; } Data;
+            const char* StringValue; const char** ManagedString; const wchar_t* WString; } mValue;
 public:
     String ToString() const;
 };
@@ -3517,12 +3517,12 @@ String Value::ToString() const {
     switch (GetType()) {
     case Scaleform::GFx::Value::VT_Undefined: result = String("undefined"); break;
     case Scaleform::GFx::Value::VT_Null: result = String("null"); break;
-    case Scaleform::GFx::Value::VT_Boolean: result = String(Data.BValue ? "true" : "false"); break;
-    case Scaleform::GFx::Value::VT_Number: { char buf[64]; result = String(NumberUtil::ToString(Data.NValue,buf,sizeof(buf),10)); break; }
-    case Scaleform::GFx::Value::VT_Int: { char buf[32]; SFsprintf(buf,sizeof(buf),"%d",Data.IValue); result = String(buf); break; }
-    case Scaleform::GFx::Value::VT_UInt: { char buf[32]; SFsprintf(buf,sizeof(buf),"%u",Data.UIValue); result = String(buf); break; }
-    case Scaleform::GFx::Value::VT_String: result = String(IsManaged() ? *Data.ManagedString : Data.StringValue); break;
-    case ::Scaleform::GFx::Value::VT_StringW: result = String(Data.WString); break;
+    case Scaleform::GFx::Value::VT_Boolean: result = String(mValue.BValue ? "true" : "false"); break;
+    case Scaleform::GFx::Value::VT_Number: { char buf[64]; result = String(NumberUtil::ToString(mValue.NValue,buf,sizeof(buf),10)); break; }
+    case Scaleform::GFx::Value::VT_Int: { char buf[32]; SFsprintf(buf,sizeof(buf),"%d",mValue.IValue); result = String(buf); break; }
+    case Scaleform::GFx::Value::VT_UInt: { char buf[32]; SFsprintf(buf,sizeof(buf),"%u",mValue.UIValue); result = String(buf); break; }
+    case Scaleform::GFx::Value::VT_String: result = String(IsManaged() ? *mValue.ManagedString : mValue.StringValue); break;
+    case ::Scaleform::GFx::Value::VT_StringW: result = String(mValue.WString); break;
     case Scaleform::GFx::Value::VT_Object: case Scaleform::GFx::Value::VT_Array: case Scaleform::GFx::Value::VT_DisplayObject: case Scaleform::GFx::Value::VT_Closure: pObjectInterface->ToString(&result,*this); break;
     default: result = "<bad type>"; break;
     }

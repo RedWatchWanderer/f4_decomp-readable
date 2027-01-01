@@ -162,15 +162,15 @@ struct BGSInventoryItemIterator {
 class BGSInventoryList {
 public:
   char eventSource[0x58];
-  BGSInventoryItem *pData;
+  BGSInventoryItem *DataA_pBuffer;
   size_t uiCapacity;
-  unsigned int uiSize;
+  unsigned int DataA_iSize;
   unsigned int pad6c;
   float fCachedWeight;
   unsigned int hOwner;
   BSReadWriteLock RWLock;
-  __forceinline BGSInventoryItem *begin() { return uiSize == 0 ? 0 : pData; }
-  __forceinline BGSInventoryItem *end() { return uiSize == 0 ? 0 : pData + uiSize; }
+  __forceinline BGSInventoryItem *begin() { return DataA_iSize == 0 ? 0 : DataA_pBuffer; }
+  __forceinline BGSInventoryItem *end() { return DataA_iSize == 0 ? 0 : DataA_pBuffer + DataA_iSize; }
 };
 
 enum BIPED_OBJECT {};
@@ -187,16 +187,16 @@ public:
   char pad20[0x58];
   HeadPartArray ExtraParts;
   char pad90[0xe0];
-  BSFixedString FormEditorID;
+  BSFixedString cFormEditorID;
 };
 namespace HeadPart {
 void HideShowHair(NiAVObject *apObj, unsigned int auiObjectNumber, bool abHide);
 class HideHeadPartFunctor {
 public:
   HideHeadPartFunctor(NiAVObject *apFaceNode, unsigned int auiObjectNumber, bool abHide)
-      : pFaceNode(apFaceNode), uiObjectNumber(auiObjectNumber), bHide(abHide) {}
+      : pNode(apFaceNode), uiObjectNumber(auiObjectNumber), bHide(abHide) {}
   BSContainer::ForEachResult operator()(BGSHeadPart *apPart) const;
-  NiAVObject *pFaceNode;
+  NiAVObject *pNode;
   unsigned int uiObjectNumber;
   bool bHide;
 };
@@ -210,7 +210,7 @@ public:
   static void HideShowMeatcap(NiAVObject *apObj, unsigned int aiShowIndex, unsigned int aiShowSubindex,
                               bool abDisableOthers, bool abRecurse);
   char pad0[0x120];
-  unsigned char cMeatcapIndex;
+  unsigned char Data_cGeometrySegmentIndex;
 };
 class BGSBodyPartData {
 public:
@@ -265,7 +265,7 @@ extern ExtraDismemberedLimbs *ExtraDataList_GetDismembermentExtra(ExtraDataList 
 extern TESContainer *TESForm_GetFormComponent_2(TESForm *self, unsigned int auiComponentType);
 
 struct LOADED_REF_DATA {
-  void *pHandleList;
+  void *HandleList;
   NiPointer<NiAVObject> m_spData3D;
 };
 
@@ -274,8 +274,8 @@ extern __declspec(thread) NiAVObject *TESObjectREFR_pBackgroundLoading3D;
 extern BSFixedString FixedStrings_strRaceHeadSkinned;
 
 template <class Functor> struct ContainerObjectFunctor {
-  BGSInventoryItem *pScratchItem;
-  Functor *pFunctor;
+  BGSInventoryItem *ritem;
+  Functor *arFunctor;
 };
 struct FilledSlotsVisitor {
   FilledSlotsVisitor() : uiFilledSlots(0) {}
@@ -406,7 +406,7 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
   if (!pHair)
     pHair = pRace->GetDefaultHeadPart(pNPC->GetSex(), BGSHeadPart::kHair);
   if (pHair) {
-    NiAVObject *pHairObject = BSUtilities::GetObjectByName(pFaceGeometry, pHair->FormEditorID, true, true);
+    NiAVObject *pHairObject = BSUtilities::GetObjectByName(pFaceGeometry, pHair->cFormEditorID, true, true);
     unsigned int uiHairObject = pRace->Data.eHairObject;
     bool bhideHair = (uiFilledSlots & BipedObjectMask(static_cast<BIPED_OBJECT>(uiHairObject))) != 0;
     HeadPart::HideShowHair(pHairObject, uiHairObject, bhideHair);
@@ -422,7 +422,7 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
   if (!pFacialHair)
     pFacialHair = pRace->GetDefaultHeadPart(pNPC->GetSex(), BGSHeadPart::kFacialHair);
   if (pFacialHair) {
-    NiAVObject *pFacialHairObject = BSUtilities::GetObjectByName(pFaceGeometry, pFacialHair->FormEditorID, true, true);
+    NiAVObject *pFacialHairObject = BSUtilities::GetObjectByName(pFaceGeometry, pFacialHair->cFormEditorID, true, true);
     unsigned int uiBeardObject = pRace->Data.eBeardObject;
     bool bhideBeard = (uiFilledSlots & BipedObjectMask(static_cast<BIPED_OBJECT>(uiBeardObject))) != 0;
     HeadPart::HideShowHair(pFacialHairObject, uiBeardObject, bhideBeard);
@@ -431,10 +431,10 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
   }
   BGSHeadPart *pHeadRear = pNPC->GetHeadPart(BGSHeadPart::kHeadRear);
   if (pHeadRear) {
-    NiAVObject *pHeadRearObject = BSUtilities::GetObjectByName(p3D, pHeadRear->FormEditorID, true, true);
+    NiAVObject *pHeadRearObject = BSUtilities::GetObjectByName(p3D, pHeadRear->cFormEditorID, true, true);
     BGSBodyPartData *pBodyPartData = pNPC->pFormRace->GetBodyPartData();
     BGSBodyPart *pHeadPart = pBodyPartData ? pBodyPartData->GetBodyPart(BGSBodyPartDefs::kHead) : 0;
     if (pHeadRearObject && pHeadPart)
-      BGSBodyPart::HideShowMeatcap(pHeadRearObject, pHeadPart->cMeatcapIndex, 0, true, false);
+      BGSBodyPart::HideShowMeatcap(pHeadRearObject, pHeadPart->Data_cGeometrySegmentIndex, 0, true, false);
   }
 }

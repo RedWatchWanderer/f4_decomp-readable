@@ -49,10 +49,10 @@ public:
 class BSBNetAccountManager {
     void CreateQuickAccountSyncCallback(BNetResult aeRes, uint64_t auiReqId, BNetResult* apOutRes);
 public:
-    BSBethesdaPlatform* pPlatform;
+    BSBethesdaPlatform* pParent;
     void* pPad08;
-    void* pSession;
-    void (*pfnSessionCleanup)(void*);
+    void* upUser_m_ptr;
+    void (*upUser_m_deleter)(void*);
 
     bool IsLoggedIn(bool abCheck) const;
     uint64_t CreateQuickAccountAsync(const BSBNetAccountInfo& arInfo, Fn_t aCb);
@@ -63,13 +63,13 @@ public:
 // src: PC_PDB_2019 0x1425b3660
 BNetResult BSBNetAccountManager::CreateQuickAccount(const BSBNetAccountInfo& arAccountInfo) {
     BNetResult eresult = static_cast<BNetResult>(4);
-    if (pfnSessionCleanup) {
-        pfnSessionCleanup(pSession);
+    if (upUser_m_deleter) {
+        upUser_m_deleter(upUser_m_ptr);
     }
-    pSession = 0;
-    if (pPlatform && pPlatform->bInitialized) {
+    upUser_m_ptr = 0;
+    if (pParent && pParent->bInitialized) {
         uint64_t uirequestId = CreateQuickAccountAsync(arAccountInfo, std::bind(&BSBNetAccountManager::CreateQuickAccountSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(6);

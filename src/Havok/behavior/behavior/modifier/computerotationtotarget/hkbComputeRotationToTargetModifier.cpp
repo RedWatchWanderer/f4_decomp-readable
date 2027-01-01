@@ -42,7 +42,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -142,27 +142,27 @@ struct hkbComputeRotationToTargetModifier
     uint8_t pad8[0x48];
     unsigned char m_enable_m_bool; // +0x50
     uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
-    __m128 mb0; // +0xb0
+    __m128 m_rotationOut; // +0x60
+    __m128 m_targetPosition; // +0x70
+    __m128 m_currentPosition; // +0x80
+    __m128 m_currentRotation; // +0x90
+    __m128 m_localAxisOfRotation; // +0xa0
+    __m128 m_localFacingDirection; // +0xb0
     unsigned char m_resultIsDelta_m_bool; // +0xc0
 };
 
 struct Object2
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
-    __m128 mb0; // +0xb0
-    unsigned char mc0; // +0xc0
+    __m128 m_rotationOut; // +0x60
+    __m128 m_targetPosition; // +0x70
+    __m128 m_currentPosition; // +0x80
+    __m128 m_currentRotation; // +0x90
+    __m128 m_localAxisOfRotation; // +0xa0
+    __m128 m_localFacingDirection; // +0xb0
+    unsigned char m_resultIsDelta; // +0xc0
 };
 
 
@@ -174,15 +174,15 @@ void* hkbComputeRotationToTargetModifier_ctor(hkbComputeRotationToTargetModifier
 {
     hkbNode_ctor(apThis, mod);
     apThis->m0 = hkbModifier_vftable;
-    apThis->m_enable_m_bool = mod->m50;
+    apThis->m_enable_m_bool = mod->m_enable;
     apThis->m0 = hkbComputeRotationToTargetModifier_vftable;
-    apThis->m60 = mod->m60;
-    apThis->m70 = mod->m70;
-    apThis->m80 = mod->m80;
-    apThis->m90 = mod->m90;
-    apThis->ma0 = mod->ma0;
-    apThis->mb0 = mod->mb0;
-    apThis->m_resultIsDelta_m_bool = mod->mc0;
+    apThis->m_rotationOut = mod->m_rotationOut;
+    apThis->m_targetPosition = mod->m_targetPosition;
+    apThis->m_currentPosition = mod->m_currentPosition;
+    apThis->m_currentRotation = mod->m_currentRotation;
+    apThis->m_localAxisOfRotation = mod->m_localAxisOfRotation;
+    apThis->m_localFacingDirection = mod->m_localFacingDirection;
+    apThis->m_resultIsDelta_m_bool = mod->m_resultIsDelta;
     return apThis;
 }
 }   // namespace ns_hkbComputeRotationToTargetModifier_ctor_2

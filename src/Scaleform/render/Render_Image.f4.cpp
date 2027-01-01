@@ -493,8 +493,8 @@ namespace Scaleform {
 template <class C>
 class AtomicPtr {
 public:
-    C* Exchange_NoSync(C* p) { return (C*)_InterlockedExchangePointer((void**)&pObject, p); }
-    C* pObject;
+    C* Exchange_NoSync(C* p) { return (C*)_InterlockedExchangePointer((void**)&Value, p); }
+    C* Value;
 };
 
 template <class C>
@@ -962,13 +962,13 @@ public:
             texture->Slot8();
             texture->Scaleform_RefCountImpl_Release();
         }
-        if (pData)
-            Scaleform_Memory_pGlobalHeap->Free(pData);
+        if (pInverseMatrix)
+            Scaleform_Memory_pGlobalHeap->Free(pInverseMatrix);
     }
 
     Texture* pTexture;      // 0x10
     uint64_t pad18;
-    void* pData;            // 0x20
+    void* pInverseMatrix;            // 0x20
 };
 
 class TextureImage : public Image
@@ -2310,8 +2310,8 @@ namespace Scaleform
 
             Ptr<TextureManagerLocks> pManagerLocks;  // +0x20
             ImageBase* pImage;                       // +0x28
-            uint32_t ImgWidth;                       // +0x30
-            uint32_t ImgHeight;                      // +0x34
+            uint32_t ImgSize_Width;                       // +0x30
+            uint32_t ImgSize_Height;                      // +0x34
             CreateState State;                       // +0x38
             uint8_t MipLevels;                       // +0x3c
             uint8_t TextureCount;                    // +0x3d
@@ -2456,8 +2456,8 @@ public:
     Texture* pNext;
     Ptr<TextureManagerLocks> pManagerLocks;
     ImageBase* pImage;
-    unsigned long ImgSizeWidth;
-    unsigned long ImgSizeHeight;
+    unsigned long ImgSize_Width;
+    unsigned long ImgSize_Height;
     CreateState State;
     unsigned char MipLevels;
     unsigned char TextureCount;
@@ -2627,7 +2627,7 @@ namespace Scaleform
         void Unlock();
 
         void*       m_ownerThread;   // 0x00
-        int         m_lockCount;     // 0x08
+        int         RefCount;     // 0x08
         int         m_unused;        // 0x0c
 
         class Locker
@@ -2735,7 +2735,7 @@ namespace Scaleform { namespace Render {
         char                ImageUpdates[0x18];                 // 0x50
         char                TextureFormats[0x18];               // 0x68
         char                Textures[0x10];                     // 0x80
-        ListNode            DepthStencilInitQueueRoot;          // 0x90
+        ListNode            TextureInitQueue;          // 0x90
         DepthStencilSurface* DepthStencilInitQueueLast;         // 0xa0
         char                UnusedTail[0x08];                   // 0xa8
     };
@@ -2758,7 +2758,7 @@ namespace Scaleform { namespace Render {
         {
             // Append the surface to the depth-stencil init queue.
             pdss->Node.pPrev = (ListNode*)DepthStencilInitQueueLast;
-            pdss->Node.pNext = &DepthStencilInitQueueRoot;
+            pdss->Node.pNext = &TextureInitQueue;
             DepthStencilInitQueueLast->Node.pNext = (ListNode*)pdss;
             DepthStencilInitQueueLast = pdss;
 

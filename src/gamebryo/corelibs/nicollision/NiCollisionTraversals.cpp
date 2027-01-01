@@ -264,7 +264,7 @@ struct Node {
     virtual void* IsGeometry() = 0;   // vtable +0x40
 
     char   pad1[0x100 - 8];
-    void*  field_100;
+    void*  m_spCollisionObject;
     char   pad2[0x20];
     Node** arr;
     char   pad3[2];
@@ -277,7 +277,7 @@ void NiCollisionTraversals_CreateWorldVertices(Node* pkObj)
         return;
 
     Node*  p = pkObj;
-    void*  f = p->field_100;
+    void*  f = p->m_spCollisionObject;
     unsigned int i = 0;
 
     if (f) {
@@ -321,7 +321,7 @@ struct Node
     virtual Node* IsNode();
 
     char pad[0x100 - 8];
-    void* extra;
+    void* m_spCollisionObject;
     char pad2[0x128 - 0x108];
     Node** children;
     char pad3[0x132 - 0x130];
@@ -332,8 +332,8 @@ void NiCollisionTraversals_UpdateWorldVertices(Node* pkObj)
 {
     if (!pkObj)
         return;
-    if (pkObj->extra)
-        NiCollisionData_UpdateWorldVertices(pkObj->extra);
+    if (pkObj->m_spCollisionObject)
+        NiCollisionData_UpdateWorldVertices(pkObj->m_spCollisionObject);
     if (pkObj->IsNode())
     {
         for (uint32_t uiI = 0; uiI < pkObj->count; ++uiI)
@@ -350,37 +350,37 @@ void NiCollisionTraversals_UpdateWorldVertices(Node* pkObj)
 namespace ns_NiCollisionTraversals_DestroyWorldVertices {
 // src: FNV bhkRigidBody traversal; target direct property operation.
 struct Property{void NiCollisionData_DestroyWorldVertices();};
-struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* IsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
-void NiCollisionTraversals_DestroyWorldVertices(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldVertices();if(pkObj->IsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI)if(pkObj->children[uiI])NiCollisionTraversals_DestroyWorldVertices(pkObj->children[uiI]);}}
+struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* IsNode();void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
+void NiCollisionTraversals_DestroyWorldVertices(Scene* pkObj){if(!pkObj)return;if(pkObj->m_spCollisionObject)pkObj->m_spCollisionObject->NiCollisionData_DestroyWorldVertices();if(pkObj->IsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI)if(pkObj->children[uiI])NiCollisionTraversals_DestroyWorldVertices(pkObj->children[uiI]);}}
 }   // namespace ns_NiCollisionTraversals_DestroyWorldVertices
 
 // @f4 0x141bdc760  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:337
 namespace ns_NiCollisionTraversals_UpdateWorldNormals {
-struct Property{void NiCollisionData_UpdateWorldNormals();};struct Object{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void* IsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Object** children;unsigned short capacity,count;};void NiCollisionTraversals_UpdateWorldNormals(Object* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_UpdateWorldNormals();if(pkObj->IsNode()){for(unsigned i=0;i<pkObj->count;++i){Object* child=pkObj->children[i];if(child)NiCollisionTraversals_UpdateWorldNormals(child);}}}
+struct Property{void NiCollisionData_UpdateWorldNormals();};struct Object{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void* IsNode();void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;Object** children;unsigned short capacity,count;};void NiCollisionTraversals_UpdateWorldNormals(Object* pkObj){if(!pkObj)return;if(pkObj->m_spCollisionObject)pkObj->m_spCollisionObject->NiCollisionData_UpdateWorldNormals();if(pkObj->IsNode()){for(unsigned i=0;i<pkObj->count;++i){Object* child=pkObj->children[i];if(child)NiCollisionTraversals_UpdateWorldNormals(child);}}}
 }   // namespace ns_NiCollisionTraversals_UpdateWorldNormals
 
 // @f4 0x141bdc7e0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:362
 namespace ns_NiCollisionTraversals_DestroyWorldNormals {
 // src: FNV bhkRigidBody traversal; target direct property operation.
 struct Property{void NiCollisionData_DestroyWorldNormals();};
-struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* IsNode();void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* property;void* field108;void* field110;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
-void NiCollisionTraversals_DestroyWorldNormals(Scene* pkObj){if(!pkObj)return;if(pkObj->property)pkObj->property->NiCollisionData_DestroyWorldNormals();if(pkObj->IsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI)if(pkObj->children[uiI])NiCollisionTraversals_DestroyWorldNormals(pkObj->children[uiI]);}}
+struct Scene{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual Scene* IsNode();void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;Scene** children;unsigned short capacity,count;};
+void NiCollisionTraversals_DestroyWorldNormals(Scene* pkObj){if(!pkObj)return;if(pkObj->m_spCollisionObject)pkObj->m_spCollisionObject->NiCollisionData_DestroyWorldNormals();if(pkObj->IsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI)if(pkObj->children[uiI])NiCollisionTraversals_DestroyWorldNormals(pkObj->children[uiI]);}}
 }   // namespace ns_NiCollisionTraversals_DestroyWorldNormals
 
 // @f4 0x141bdc860  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1240
 namespace ns_NiCollisionTraversals_UpdateWorldData {
-struct Params {
-    float f;
+struct NiUpdateData {
+    float fTime;
     uint8_t pad4[0x4];
-    uint64_t a;
+    uint64_t pCamera;
     uint64_t b;
-    uint32_t c;
+    uint32_t FadeNodeDepth;
 };
 
 struct Target {
     void* vt;
     uint8_t pad8[0xf8];
-    void* helper;
+    void* m_spCollisionObject;
     uint8_t pad108[0x20];
     Target** items;
     uint8_t pad130[0x2];
@@ -391,15 +391,15 @@ void NiCollisionTraversals_UpdateWorldData(Target* pkRoot)
 {
     if (!pkRoot)
         return;
-    void* hp = pkRoot->helper;
+    void* hp = pkRoot->m_spCollisionObject;
     uint32_t i = 0;
     if (hp) {
-        Params UpdateData;
-        UpdateData.f = 0.0f;
-        UpdateData.a = 0;
+        NiUpdateData UpdateData;
+        UpdateData.fTime = 0.0f;
+        UpdateData.pCamera = 0;
         UpdateData.b = 0;
-        UpdateData.c = 0;
-        typedef void (*Fn)(void*, Params*);
+        UpdateData.FadeNodeDepth = 0;
+        typedef void (*Fn)(void*, NiUpdateData*);
         (*(Fn*)(*(uint8_t**)hp + 0x148))(hp, &UpdateData);
     }
     void* r = ((NiAVObject *)pkRoot)->IsNode();
@@ -457,24 +457,24 @@ public:
 	virtual NiAVObject* IsNode();
 
 	unsigned char unk_0008[0x100 - 0x08];
-	NiCollisionData* m_pkCollisionData;   // 0x100
+	NiCollisionData* m_spCollisionObject;   // 0x100
 };
 
 inline NiCollisionData* NiGetCollisionData(NiAVObject* pkObj)
 {
-	return pkObj->m_pkCollisionData;
+	return pkObj->m_spCollisionObject;
 }
 
 class NiNode : public NiAVObject
 {
 public:
-	unsigned int GetArrayCount() const { return m_uiChildrenCount; }
-	NiAVObject* GetAt(unsigned int uiIdx) const { return m_pChildren[uiIdx]; }
+	unsigned int GetArrayCount() const { return m_kChildren_m_usSize; }
+	NiAVObject* GetAt(unsigned int uiIdx) const { return m_kChildren_m_pBase[uiIdx]; }
 
 	unsigned char unk_0108[0x128 - 0x108];
-	NiAVObject** m_pChildren;             // 0x128
+	NiAVObject** m_kChildren_m_pBase;             // 0x128
 	unsigned short m_kChildren_m_usMaxSize;
-	unsigned short m_uiChildrenCount;     // 0x132
+	unsigned short m_kChildren_m_usSize;     // 0x132
 };
 
 namespace NiCollisionGroup
@@ -679,7 +679,7 @@ struct NiAVObject
 struct Record
 {
     char pad00[0x10];
-    NiAVObject* body;       // 0x10
+    NiAVObject* m_pkObject;       // 0x10
 };
 
 void NiCollisionTraversals_TestPropagateCollisions(float t, Record* a, Record* b, bool* out);
@@ -689,8 +689,8 @@ void NiCollisionTraversals_TestCollisionDataAndCollisions(float t, Record* a, Re
 bool NiCollisionTraversals_TestCollisions(float fDeltaTime, Record* kRecord0, Record* kRecord1)
 {
     bool bCollision = false;
-    Shape* shapeA = kRecord0->body->m_spCollisionObject;
-    Shape* shapeB = kRecord1->body->m_spCollisionObject;
+    Shape* shapeA = kRecord0->m_pkObject->m_spCollisionObject;
+    Shape* shapeB = kRecord1->m_pkObject->m_spCollisionObject;
     if (shapeA && shapeB)
     {
         int typeA = shapeA->type;
@@ -716,17 +716,17 @@ bool NiCollisionTraversals_TestCollisions(float fDeltaTime, Record* kRecord0, Re
 
 // @f4 0x141bdce80  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:404
 namespace ns_NiCollisionTraversals_TestCollisions_bool {
-struct Object;
+struct NiCollisionGroup_Record;
 struct NiAVObject;
 struct Node;
 struct Item;
 struct Record;
 struct Element;
 
-struct Object
+struct NiCollisionGroup_Record
 {
     uint8_t unknown000[0x10];
-    NiAVObject* unknown010;
+    NiAVObject* m_pkObject;
 };
 
 struct NiAVObject
@@ -738,13 +738,13 @@ struct NiAVObject
 struct Node
 {
     uint8_t unknown000[0x10];
-    Item* unknown010;
+    Item* m_pkObject;
 };
 
 struct Item
 {
     uint8_t unknown000[0x100];
-    Element* unknown100;
+    Element* m_spCollisionObject;
 };
 
 struct Record
@@ -759,24 +759,24 @@ struct Element
     int unknown034;
 };
 
-int NiCollisionTraversals_TestPropagateCollisions(float, Object*, Node*, uint8_t*);  // NiCollisionTraversals::TestPropagateCollisions (src: PDB 1.10.155)
-int NiCollisionTraversals_TestHandleCollisions(float, Object*, Node*, uint8_t*);  // NiCollisionTraversals::TestHandleCollisions (src: PDB 1.10.155)
-int NiCollisionTraversals_TestCollisionDataAndCollisions(float, Object*, Node*, uint8_t*);  // NiCollisionTraversals::TestCollisionDataAndCollisions (src: PDB 1.10.155)
+int NiCollisionTraversals_TestPropagateCollisions(float, NiCollisionGroup_Record*, Node*, uint8_t*);  // NiCollisionTraversals::TestPropagateCollisions (src: PDB 1.10.155)
+int NiCollisionTraversals_TestHandleCollisions(float, NiCollisionGroup_Record*, Node*, uint8_t*);  // NiCollisionTraversals::TestHandleCollisions (src: PDB 1.10.155)
+int NiCollisionTraversals_TestCollisionDataAndCollisions(float, NiCollisionGroup_Record*, Node*, uint8_t*);  // NiCollisionTraversals::TestCollisionDataAndCollisions (src: PDB 1.10.155)
 
 namespace NiCollisionTraversals {
-    int TestCollisions(float, Object*, Node*, uint8_t*);
+    int TestCollisions(float, NiCollisionGroup_Record*, Node*, uint8_t*);
 }
 
 // src: PDB 1.10.155 (function name, parameter names)
-int NiCollisionTraversals::TestCollisions(float fDeltaTime, Object* kRecord0, Node* kRecord1, uint8_t* bCollision)
+int NiCollisionTraversals::TestCollisions(float fDeltaTime, NiCollisionGroup_Record* kRecord0, Node* kRecord1, uint8_t* bCollision)
 {
     int eCollisionMode2;
     Record* pkCD1;
     Element* pkCD2;
     int count;
 
-    pkCD1 = kRecord0->unknown010->m_spCollisionObject;
-    pkCD2 = kRecord1->unknown010->unknown100;
+    pkCD1 = kRecord0->m_pkObject->m_spCollisionObject;
+    pkCD2 = kRecord1->m_pkObject->m_spCollisionObject;
     if (pkCD1 == 0 || pkCD2 == 0)
     {
         count = NiCollisionTraversals_TestCollisionDataAndCollisions(fDeltaTime, kRecord0, kRecord1, bCollision);
@@ -811,7 +811,7 @@ namespace ns_NiCollisionTraversals_TestCollisionsForRecord0 {
 class NiAVObject;
 
 // src: PC_PDB_2019 (NiTObjectArray<NiPointer<NiAVObject> >, reduced)
-class NiAVObjectArray
+class NiTObjectArray_NiPointer_NiAVObject
 {
 public:
     NiAVObject* GetAt(unsigned int uiIndex) const { return m_pBase[uiIndex]; }
@@ -831,7 +831,7 @@ public:
     NiAVObject* GetAt(unsigned int uiIndex) const { return m_kChildren.GetAt(uiIndex); }
 
     char m_cAVObject[0x120];        // 000 NiAVObject
-    NiAVObjectArray m_kChildren;    // 120
+    NiTObjectArray_NiPointer_NiAVObject m_kChildren;    // 120
 };
 
 // src: PC_PDB_2019 (NiCollisionGroup)
@@ -939,12 +939,12 @@ public:
         Record(NiAVObject* root, NiAVObject* object, int depth, int maxDepth)
             : m_pkRoot(root), m_pkObject(object), m_iDepth(depth), m_iMaxDepth(maxDepth)
         {
-            m_bPropagated = false;
-            m_ePropagation = ALWAYS;
+            m_bLocked = false;
+            m_eIntersectCache = ALWAYS;
         }
 
-        bool m_bPropagated;
-        Propagation m_ePropagation;
+        bool m_bLocked;
+        Propagation m_eIntersectCache;
         NiAVObject* m_pkRoot;
         NiAVObject* m_pkObject;
         int m_iDepth;
@@ -982,8 +982,8 @@ public:
     public:
         enum Propagation { ON_SUCCESS, ON_FAILURE, ALWAYS, NEVER };
 
-        bool m_bPropagated;
-        Propagation m_ePropagation;
+        bool m_bLocked;
+        Propagation m_eIntersectCache;
         NiAVObject* m_pkRoot;
         NiAVObject* m_pkObject;
         int m_iDepth;
@@ -1392,7 +1392,7 @@ namespace ns_NiCollisionTraversals_FindCollisions {
 // src: PC_PDB_2019 0x141bdd440
 
 extern const NiPoint3 NiPoint3_ZERO;
-class NiCollisionData { public: char collisionState[0x34]; int mode; };
+class NiCollisionData { public: char collisionState[0x34]; int m_eCollisionMode; };
 class NiAVObject { public: char sceneState[0x100]; NiCollisionData* collision; };
 class NiCollisionGroup {
 public:
@@ -1406,16 +1406,16 @@ public:
     };
     class Intersect {
     public:
-        NiAVObject* root0;
-        NiAVObject* root1;
-        NiAVObject* object0;
-        NiAVObject* object1;
-        float time;
-        NiPoint3 point, normal0, normal1;
-        void* triangle0;
-        void* triangle1;
-        Intersect() : root0(0),root1(0),object0(0),object1(0),
-            point(NiPoint3_ZERO),normal0(NiPoint3_ZERO),normal1(NiPoint3_ZERO),triangle0(0),triangle1(0) { time = 0.0f; }
+        NiAVObject* pkRoot0;
+        NiAVObject* pkRoot1;
+        NiAVObject* pkObj0;
+        NiAVObject* pkObj1;
+        float fTime;
+        NiPoint3 kPoint, kNormal0, kNormal1;
+        void* appkTri1;
+        void* appkTri2;
+        Intersect() : pkRoot0(0),pkRoot1(0),pkObj0(0),pkObj1(0),
+            kPoint(NiPoint3_ZERO),kNormal0(NiPoint3_ZERO),kNormal1(NiPoint3_ZERO),appkTri1(0),appkTri2(0) { fTime = 0.0f; }
     };
 };
 namespace NiCollisionTraversals {
@@ -1427,8 +1427,8 @@ int FindCollisions(float fDeltaTime,Record& kRecord0,Record& kRecord1) {
     NiCollisionData* pkCD1 = kRecord0.object->collision;
     NiCollisionData* pkCD2 = kRecord1.object->collision;
     if (!pkCD1 || !pkCD2) return FindCollisionDataAndCollisions(fDeltaTime,kRecord0,kRecord1);
-    int eCollisionMode1 = pkCD1->mode;
-    int eCollisionMode2 = pkCD2->mode;
+    int eCollisionMode1 = pkCD1->m_eCollisionMode;
+    int eCollisionMode2 = pkCD2->m_eCollisionMode;
     bool bCollision = false;
     if (eCollisionMode1 == 3 || eCollisionMode2 == 3) {
         bCollision = true;
@@ -1453,10 +1453,10 @@ struct NiPointer
 struct NiTObjectArray
 {
     void* pad00;
-    NiPointer* ppObjects;
-    uint16_t uMaxSize;
-    uint16_t uSize;
-    uint16_t uElementSize;
+    NiPointer* m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
     uint8_t pad16[10];
 };
 
@@ -1492,14 +1492,14 @@ namespace NiCollisionTraversals
 // src: PC_PDB_2019 0x141bdd5a0
 int NiCollisionTraversals::FindCollisionsForRecord0(NiNode* pkNode, float fDeltaTime, NiCollisionGroup::Record& kRecord0, NiCollisionGroup::Record& kRecord1)
 {
-    uint32_t uiTotalCnt = pkNode->m_kChildren.uSize;
+    uint32_t uiTotalCnt = pkNode->m_kChildren.m_usSize;
     uint32_t uiCnt = 0;
     if (uiTotalCnt != 0)
     {
         size_t offset = 0;
         do
         {
-            NiAVObject* pkChild = *(NiAVObject**)((uint8_t*)pkNode->m_kChildren.ppObjects + offset);
+            NiAVObject* pkChild = *(NiAVObject**)((uint8_t*)pkNode->m_kChildren.m_pBase + offset);
             if (pkChild != nullptr)
             {
                 NiCollisionGroup::Record kNewRecord0;
@@ -2027,23 +2027,23 @@ namespace NiCollisionTraversals
 
 // @f4 0x141bdde90  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1496
 namespace ns_NiCollisionTraversals_Find_NIBOUNDvsNIBOUND {
-struct Arg1;
+struct NiAVObject;
 struct Arg2;
-struct Arg4;
+struct NiCollisionGroup_Intersect;
 struct Arg5;
 struct Type4_100;
 struct Type5_100;
 
-struct Arg1
+struct NiAVObject
 {
 	char pad00[0x100];
-	Type5_100* p100;
+	Type5_100* m_spCollisionObject;
 };
 
 struct Arg2
 {
 	char pad00[0x100];
-	Type4_100* p100;
+	Type4_100* m_spCollisionObject;
 };
 
 struct Member20_Arg4
@@ -2066,12 +2066,12 @@ struct Member3c_Arg4
 	char data[0x8];
 };
 
-struct Arg4
+struct NiCollisionGroup_Intersect
 {
 	char pad00[0x20];
-	Member20_Arg4 k20;
-	Member24_Arg4 k24;
-	Member30_Arg4 k30;
+	Member20_Arg4 fTime;
+	Member24_Arg4 kPoint;
+	Member30_Arg4 kNormal0;
 	Member3c_Arg4 k3c;
 };
 
@@ -2092,14 +2092,14 @@ struct Type5_100
 	unsigned int u30;
 };
 
-unsigned char NiCollisionUtils_BoundingVolumeFindIntersect(void*, Arg1*, Arg2*, void*, void*, unsigned char, void*, void*);
-unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, Arg4*, unsigned int, unsigned int);
+unsigned char NiCollisionUtils_BoundingVolumeFindIntersect(void*, NiAVObject*, Arg2*, void*, void*, unsigned char, void*, void*);
+unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, NiCollisionGroup_Intersect*, unsigned int, unsigned int);
 
-unsigned int NiCollisionTraversals_Find_NIBOUNDvsNIBOUND(void*, Arg1* pkObj1, Arg2* pkObj2, bool bCalcNormals, Arg4* kIntr, Arg5* bCollision)
+unsigned int NiCollisionTraversals_Find_NIBOUNDvsNIBOUND(void*, NiAVObject* pkObj1, Arg2* pkObj2, bool bCalcNormals, NiCollisionGroup_Intersect* kIntr, Arg5* bCollision)
 {
-	Type5_100* p1002 = pkObj1->p100;
-	Type4_100* p1003 = pkObj2->p100;
-	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->k30, pkObj1, pkObj2, &kIntr->k20, &kIntr->k24, (unsigned char)((unsigned char)bCalcNormals), &kIntr->k30, &kIntr->k3c);
+	Type5_100* p1002 = pkObj1->m_spCollisionObject;
+	Type4_100* p1003 = pkObj2->m_spCollisionObject;
+	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)((unsigned char)bCalcNormals), &kIntr->kNormal0, &kIntr->k3c);
 	if ((unsigned char)k3c2)
 	{
 	bCollision->u0 = 1;
@@ -2406,7 +2406,7 @@ struct NiAVObject
 struct Entry
 {
     uint8_t unknown000[0x100];
-    Item* unknown100;
+    Item* m_spCollisionObject;
 };
 
 struct Node
@@ -2437,7 +2437,7 @@ int NiCollisionTraversals::Find_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, E
     int value;
 
     pkCD1 = pkObj1->m_spCollisionObject_m_pObject;
-    pkCD2 = pkObj2->unknown100;
+    pkCD2 = pkObj2->m_spCollisionObject;
     if (pkCD1->unknown060 == 0)
     {
         NiCollisionData_CreateWorldVertices(pkCD1);
@@ -2455,23 +2455,23 @@ int NiCollisionTraversals::Find_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, E
 
 // @f4 0x141bde2d0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1626
 namespace ns_NiCollisionTraversals_Find_ABVvsABV {
-struct Arg1;
+struct NiAVObject;
 struct Arg2;
-struct Arg4;
+struct NiCollisionGroup_Intersect;
 struct Arg5;
 struct Type4_100;
 struct Type5_100;
 
-struct Arg1
+struct NiAVObject
 {
 	char pad00[0x100];
-	Type5_100* p100;
+	Type5_100* m_spCollisionObject;
 };
 
 struct Arg2
 {
 	char pad00[0x100];
-	Type4_100* p100;
+	Type4_100* m_spCollisionObject;
 };
 
 struct Member20_Arg4
@@ -2494,12 +2494,12 @@ struct Member3c_Arg4
 	char data[0x8];
 };
 
-struct Arg4
+struct NiCollisionGroup_Intersect
 {
 	char pad00[0x20];
-	Member20_Arg4 k20;
-	Member24_Arg4 k24;
-	Member30_Arg4 k30;
+	Member20_Arg4 fTime;
+	Member24_Arg4 kPoint;
+	Member30_Arg4 kNormal0;
 	Member3c_Arg4 k3c;
 };
 
@@ -2520,14 +2520,14 @@ struct Type5_100
 	unsigned int u30;
 };
 
-unsigned char NiCollisionUtils_BoundingVolumeFindIntersect(void*, Arg1*, Arg2*, void*, void*, unsigned char, void*, void*);
-unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, Arg4*, unsigned int, unsigned int);
+unsigned char NiCollisionUtils_BoundingVolumeFindIntersect(void*, NiAVObject*, Arg2*, void*, void*, unsigned char, void*, void*);
+unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, NiCollisionGroup_Intersect*, unsigned int, unsigned int);
 
-unsigned int NiCollisionTraversals_Find_ABVvsABV(void*, Arg1* pkObj1, Arg2* pkObj2, bool bCalcNormals, Arg4* kIntr, Arg5* bCollision)
+unsigned int NiCollisionTraversals_Find_ABVvsABV(void*, NiAVObject* pkObj1, Arg2* pkObj2, bool bCalcNormals, NiCollisionGroup_Intersect* kIntr, Arg5* bCollision)
 {
-	Type5_100* p1002 = pkObj1->p100;
-	Type4_100* p1003 = pkObj2->p100;
-	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->k30, pkObj1, pkObj2, &kIntr->k20, &kIntr->k24, (unsigned char)((unsigned char)bCalcNormals), &kIntr->k30, &kIntr->k3c);
+	Type5_100* p1002 = pkObj1->m_spCollisionObject;
+	Type4_100* p1003 = pkObj2->m_spCollisionObject;
+	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)((unsigned char)bCalcNormals), &kIntr->kNormal0, &kIntr->k3c);
 	if ((unsigned char)k3c2)
 	{
 	bCollision->u0 = 1;
@@ -2669,9 +2669,9 @@ namespace ns_NiCollisionTraversals_Test_OBBvsABV {
 // The collision object reached through each source.  src: reasoned name
 struct CollisionObject { uint8_t m_pad00[0x60]; void* m_field60; };
 // A collision source: its object pointer sits at +0x100.  src: reasoned name
-struct CollisionSource { uint8_t m_pad00[0x100]; CollisionObject* m_object; };
+struct NiAVObject { uint8_t m_pad00[0x100]; CollisionObject* m_spCollisionObject; };
 // The per-source transform parameters.  src: reasoned name
-struct TransformParams { uint8_t m_pad00[0x10]; void* m_field10; uint32_t m_field18; uint32_t m_field1c; };
+struct NiCollisionGroup_Record { uint8_t m_pad00[0x10]; void* m_pkObject; uint32_t m_iMaxDepth; uint32_t m_iBinSize; };
 // The extra argument used by the general intersection routine.  src: reasoned name
 struct ExtraParams { uint8_t m_pad00[0x10]; };
 
@@ -2685,30 +2685,30 @@ extern "C" bool NiCollisionData_TestOBBCollisions(CollisionObject* first, float 
                               void* secondData, uint32_t firstExtra,
                               uint32_t secondExtra);
 // Runs the general intersection test.  src: traced callee
-extern "C" bool NiCollisionUtils_TriToBndVolTestIntersect(float distance, CollisionSource* first,
-                              CollisionSource* second, ExtraParams* extra);
+extern "C" bool NiCollisionUtils_TriToBndVolTestIntersect(float distance, NiAVObject* first,
+                              NiAVObject* second, ExtraParams* extra);
 
 // Tests two collision sources against each other, using the quick path when
 // both objects have their bounding data.  src: reasoned name
-int TestIntersection(float fDeltaTime, CollisionSource* pkObj1,
-                      CollisionSource* pkObj2, TransformParams* kRecord0,
-                      TransformParams* kRecord1, ExtraParams* bCollision)
+int TestIntersection(float fDeltaTime, NiAVObject* pkObj1,
+                      NiAVObject* pkObj2, NiCollisionGroup_Record* kRecord0,
+                      NiCollisionGroup_Record* kRecord1, ExtraParams* bCollision)
 {
-    CollisionObject* pkCD1 = pkObj1->m_object;
-    CollisionObject* pkCD2 = pkObj2->m_object;
+    CollisionObject* pkCD1 = pkObj1->m_spCollisionObject;
+    CollisionObject* pkCD2 = pkObj2->m_spCollisionObject;
 
     if (pkCD1->m_field60 == 0 || pkCD2->m_field60 == 0)
         return NiCollisionUtils_TriToBndVolTestIntersect(fDeltaTime, pkObj1, pkObj2, bCollision);
 
     NiCollisionData_UpdateWorldVertices(pkCD1);
     NiCollisionData_UpdateWorldVertices(pkCD2);
-    NiCollisionData_CreateOBB(pkCD1, kRecord0->m_field1c);
-    NiCollisionData_CreateOBB(pkCD2, kRecord1->m_field1c);
+    NiCollisionData_CreateOBB(pkCD1, kRecord0->m_iBinSize);
+    NiCollisionData_CreateOBB(pkCD2, kRecord1->m_iBinSize);
 
-    void* firstData = kRecord0->m_field10;
-    void* secondData = kRecord1->m_field10;
-    uint32_t firstExtra = kRecord0->m_field18;
-    uint32_t secondExtra = kRecord1->m_field18;
+    void* firstData = kRecord0->m_pkObject;
+    void* secondData = kRecord1->m_pkObject;
+    uint32_t firstExtra = kRecord0->m_iMaxDepth;
+    uint32_t secondExtra = kRecord1->m_iMaxDepth;
     return NiCollisionData_TestOBBCollisions(pkCD1, fDeltaTime, pkCD2, firstData, secondData,
                          firstExtra, secondExtra);
 }
@@ -2724,7 +2724,7 @@ struct Type3_100;
 struct NiAVObject
 {
 	char pad00[0x100];
-	Type1_100* p100;
+	Type1_100* m_spCollisionObject;
 };
 
 struct Type1_100
@@ -2736,7 +2736,7 @@ struct Type1_100
 struct Arg2
 {
 	char pad00[0x100];
-	Type3_100* p100;
+	Type3_100* m_spCollisionObject;
 };
 
 struct Type3_100
@@ -2751,9 +2751,9 @@ void NiCollisionUtils_TriTriTestIntersect(float, NiAVObject*, Arg2*, unsigned __
 
 void NiCollisionTraversals_Test_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, Arg2* pkObj2, unsigned __int64 bCollision)
 {
-	Type1_100* pkCD1 = pkObj1->p100;
-	Type3_100* pkCD2 = pkObj2->p100;
-	if (!pkObj1->p100->u60)
+	Type1_100* pkCD1 = pkObj1->m_spCollisionObject;
+	Type3_100* pkCD2 = pkObj2->m_spCollisionObject;
+	if (!pkObj1->m_spCollisionObject->u60)
 	{
 	NiCollisionData_CreateWorldVertices(pkCD1);
 	}
@@ -2796,7 +2796,7 @@ struct Entry
 struct Node
 {
     uint8_t unknown000[0x100];
-    Item* unknown100;
+    Item* m_spCollisionObject;
 };
 
 struct Item
@@ -2822,7 +2822,7 @@ int NiCollisionTraversals::Test_ABVvsABV(float fDeltaTime, NiAVObject* pkObj1, N
     if (bResult)
     {
         *bCollision = 1;
-        value = NiCollisionData_TestCollisionProcessing(pkObj1->m_spCollisionObject_m_pObject, pkObj1->m_spCollisionObject_m_pObject->unknown030, pkObj2->unknown100->unknown030);
+        value = NiCollisionData_TestCollisionProcessing(pkObj1->m_spCollisionObject_m_pObject, pkObj1->m_spCollisionObject_m_pObject->unknown030, pkObj2->m_spCollisionObject->unknown030);
         if (value == 1)
         {
             return 1;
@@ -3076,13 +3076,13 @@ struct IFindIntersections
 {
     virtual ~IFindIntersections();
     virtual bool TestApplies(const Key* key);
-    long references;
+    long uiRefCount;
 };
-struct EntryArray
+struct BSTArray
 {
-    IFindIntersections** data;
+    IFindIntersections** pBuffer;
     uint64_t capacity;
-    uint32_t count;
+    uint32_t iSize;
 };
 struct FindApplicableTest
 {
@@ -3095,9 +3095,9 @@ struct FindApplicableTest
         if (entry != previous)
         {
             if (entry)
-                _InterlockedIncrement(&entry->references);
+                _InterlockedIncrement(&entry->uiRefCount);
             pApplicableTest = entry;
-            if (previous && _InterlockedDecrement(&previous->references) == 0)
+            if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
                 delete previous;
         }
     }
@@ -3124,10 +3124,10 @@ struct EntryIterator
     bool operator!=(const EntryIterator& end) const { return position != end.position; }
 };
 
-uint32_t BSTArray_ForEach_NiCollisionTraversals(const EntryArray* entries, FindApplicableTest* functor)
+uint32_t BSTArray_ForEach_NiCollisionTraversals(const BSTArray* entries, FindApplicableTest* functor)
 {
-    EntryIterator current(entries->count == 0 ? 0 : entries->data);
-    EntryIterator end(entries->count == 0 ? 0 : entries->data + entries->count);
+    EntryIterator current(entries->iSize == 0 ? 0 : entries->pBuffer);
+    EntryIterator end(entries->iSize == 0 ? 0 : entries->pBuffer + entries->iSize);
     uint32_t result = 1;
     for (; current != end; ++current)
     {
@@ -3143,23 +3143,23 @@ uint32_t BSTArray_ForEach_NiCollisionTraversals(const EntryArray* entries, FindA
 // @f4 0x141bdebb0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor {
 // Private type for IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor (shared headers do not define it yet — Q5 debt).
-struct PointerArray {
-    void** items;              // 0x000
+struct BSTArray {
+    void** pBuffer;              // 0x000
     char pad0008[8];
-    unsigned int count;        // 0x010
+    unsigned int iSize;        // 0x010
 };
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue)
+bool IsInArray_BSTSmartPointer_NiCollisionTraversals_IFindIntersections_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTArray* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < arArray->count; ++i) {
+    for (unsigned int i = 0; i < arArray->iSize; ++i) {
         if (found != -1) {
             break;
         }
-        if (arArray->items[i] == *arValue) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = i;
         }
     }
@@ -3422,29 +3422,29 @@ namespace ns_BSTSmartPointer_operator_assign_NiCollisionTraversals {
 // A reference-counted object; slot 0 is its deleting destructor.
 struct IFindIntersections {
     virtual ~IFindIntersections();
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
-struct SmartPointer {
-    IFindIntersections* object;
+struct BSTSmartPointer_NiCollisionTraversals_IFindIntersections {
+    IFindIntersections* pPtr;
 
-    SmartPointer* BSTSmartPointer_operator_assign_NiCollisionTraversals(const SmartPointer& other);
+    BSTSmartPointer_NiCollisionTraversals_IFindIntersections* BSTSmartPointer_operator_assign_NiCollisionTraversals(const BSTSmartPointer_NiCollisionTraversals_IFindIntersections& other);
 };
 
 // operator=: take a reference to the other pointer's object and release the old one.
-SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NiCollisionTraversals(const SmartPointer& aRhs)
+BSTSmartPointer_NiCollisionTraversals_IFindIntersections* BSTSmartPointer_NiCollisionTraversals_IFindIntersections::BSTSmartPointer_operator_assign_NiCollisionTraversals(const BSTSmartPointer_NiCollisionTraversals_IFindIntersections& aRhs)
 {
-    IFindIntersections* newObject = aRhs.object;
-    IFindIntersections* oldObject = object;
+    IFindIntersections* newObject = aRhs.pPtr;
+    IFindIntersections* oldObject = pPtr;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
-        object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        pPtr = newObject;
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             delete oldObject;
         }
@@ -3460,31 +3460,31 @@ struct IFindIntersections
     virtual ~IFindIntersections();
     virtual bool Accepts(const void* criteria);
 
-    long references;
+    long uiRefCount;
 };
 
 struct CandidateSearch
 {
-    const void* criteria;
-    IFindIntersections* selected;
+    const void* pNode;
+    IFindIntersections* pApplicableTest;
 
     uint32_t NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call(IFindIntersections* const& entry);
 };
 
 uint32_t CandidateSearch::NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call(IFindIntersections* const& arTest)
 {
-    if (arTest->Accepts(criteria))
+    if (arTest->Accepts(pNode))
     {
         IFindIntersections* next = arTest;
-        IFindIntersections* previous = selected;
+        IFindIntersections* previous = pApplicableTest;
         if (next != previous)
         {
             if (next)
             {
-                _InterlockedIncrement(&next->references);
+                _InterlockedIncrement(&next->uiRefCount);
             }
-            selected = next;
-            if (previous && _InterlockedDecrement(&previous->references) == 0)
+            pApplicableTest = next;
+            if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
             {
                 delete previous;
             }
@@ -3556,7 +3556,7 @@ void* ScalarDeletingDestructor(NiCollisionTraversals::IFindIntersections* object
 namespace ns_BSTArray_Add_NiCollisionTraversals {
 struct Counted {
     uint64_t field_00;
-    uint32_t refCount;
+    uint32_t uiRefCount;
 };
 
 struct CountedArray {
@@ -3572,7 +3572,7 @@ uint32_t BSTArray_Add_NiCollisionTraversals(CountedArray* array, Counted** aValu
         if (slot) {
             *slot = *aValue;
             if (*aValue) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&(*aValue)->refCount));
+                _InterlockedIncrement(reinterpret_cast<long*>(&(*aValue)->uiRefCount));
             }
         }
     }
@@ -3582,24 +3582,24 @@ uint32_t BSTArray_Add_NiCollisionTraversals(CountedArray* array, Counted** aValu
 
 // @f4 0x141bdf280  gamebryo/corelibs/nimain/NiTArray.inl:203
 namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_Add {
-struct Object
+struct NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record
 {
     uint8_t unknown000[0x10];
-    uint16_t unknown010;
-    uint16_t unknown012;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
     uint8_t unknown014[0x2];
-    uint16_t unknown016;
+    uint16_t m_usGrowBy;
 };
 
-void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(Object* object, uint32_t count, uint16_t capacity);
-void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(Object* object, uint32_t count, void* source);
+void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record* object, uint32_t count, uint16_t capacity);
+void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record* object, uint32_t count, void* source);
 
-uint32_t NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_Add(Object* object, void* element)
+uint32_t NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_Add(NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record* object, void* element)
 {
-    uint32_t count = object->unknown012;
-    uint16_t capacity = object->unknown010;
+    uint32_t count = object->m_usSize;
+    uint16_t capacity = object->m_usMaxSize;
     if (count >= capacity)
-        NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(object, count + object->unknown016, capacity);
+        NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(object, count + object->m_usGrowBy, capacity);
     NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(object, count, element);
     return count;
 }
@@ -3833,14 +3833,14 @@ public:
     }
 };
 
-struct RefObjectPtrArray
+struct BSTArray
 {
-    NiRefObject** data;  // 00
+    NiRefObject** pBuffer;  // 00
 };
 
-void BSTArray_DestructItems_NiCollisionTraversals(RefObjectPtrArray* a_array, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_DestructItems_NiCollisionTraversals(BSTArray* a_array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    NiRefObject** iter = a_array->data + aiStartIndex;
+    NiRefObject** iter = a_array->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
         NiRefObject* object = iter[i];
         if (object) {
@@ -3868,27 +3868,27 @@ void BSTSmartPointerNiCollisionTraversals_IFindIntersectionsBSTSmartPointerIntru
 
 // @f4 0x141bdf6a0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_NiCollisionTraversals {
-struct Ref {
+struct NiCollisionTraversals_IFindIntersections {
     void* vtbl;
-    volatile long refCount;
+    volatile long uiRefCount;
     void Delete(int d) {
         typedef void (__fastcall *Fn)(void*, int);
         (*(Fn**)this)[0](this, d);
     }
 };
 
-struct Ptr {
-    Ref* p;
-    ~Ptr() {
-        Ref* r = p;
-        if (r && _InterlockedDecrement(&r->refCount) == 0) {
+struct BSTSmartPointer_NiCollisionTraversals_IFindIntersections {
+    NiCollisionTraversals_IFindIntersections* pPtr;
+    ~BSTSmartPointer_NiCollisionTraversals_IFindIntersections() {
+        NiCollisionTraversals_IFindIntersections* r = pPtr;
+        if (r && _InterlockedDecrement(&r->uiRefCount) == 0) {
             r->Delete(1);
         }
     }
 };
 
 struct Arr {
-    Ptr* data;
+    BSTSmartPointer_NiCollisionTraversals_IFindIntersections* data;
     uint32_t pad08;
     uint32_t cap;
     uint32_t size;
@@ -3903,11 +3903,11 @@ void __fastcall Arr::RemoveRange(uint32_t aiIndex, uint32_t aiHowMany) {
     if (tail < aiHowMany) {
         moveCnt = tail;
     }
-    Ptr* p = &data[aiIndex];
+    BSTSmartPointer_NiCollisionTraversals_IFindIntersections* p = &data[aiIndex];
     if (aiHowMany) {
         uint64_t i = aiHowMany;
         do {
-            p->~Ptr();
+            p->~BSTSmartPointer_NiCollisionTraversals_IFindIntersections();
             ++p;
             --i;
         } while (i);
@@ -3945,22 +3945,22 @@ void InstalledIntersectionTests::RemoveIntersectionTest(layout::BSTSmartPointer_
 
 // @f4 0x141bdf7c0  gamebryo/corelibs/nimain/NiTArray.inl:189
 namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAtGrow {
-struct Object
+struct NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record
 {
     uint8_t unknown000[0x10];
-    uint16_t count;
+    uint16_t m_usMaxSize;
     uint8_t unknown012[0x4];
-    uint16_t offset;
+    uint16_t m_usGrowBy;
 };
 
-void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(Object* object, uint32_t index);
-void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(Object* object, uint32_t index, void* context);
+void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record* object, uint32_t index);
+void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record* object, uint32_t index, void* context);
 
-uint32_t NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAtGrow(Object* object, uint32_t uiIndex, void* element)
+uint32_t NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAtGrow(NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record* object, uint32_t uiIndex, void* element)
 {
-    if (uiIndex >= object->count)
+    if (uiIndex >= object->m_usMaxSize)
     {
-        NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(object, object->offset + uiIndex);
+        NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(object, object->m_usGrowBy + uiIndex);
     }
     NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(object, uiIndex, element);
     return uiIndex;
@@ -3970,8 +3970,8 @@ uint32_t NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAtGrow(Ob
 // @f4 0x141bdf860  gamebryo/corelibs/nimain/NiTArray.inl:77
 namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize {
 void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned int bytes);void NiBSScrapAdapter_DeallocateFromScrap(void* pointer);
-struct Array{virtual void slot0();char** m_pBase;unsigned short m_usMaxSize,m_usSize,m_usESize,m_usGrowBy;static char** Alloc(unsigned int count){return static_cast<char**>(NiBSScrapAdapter_AllocateFromBSScrap(count*sizeof(char*)));} static void Free(char** pointer){NiBSScrapAdapter_DeallocateFromScrap(pointer);} void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(unsigned short uiMaxSize);};
-    void Array::NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(unsigned short uiMaxSize)
+struct NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record{virtual void slot0();char** m_pBase;unsigned short m_usMaxSize,m_usSize,m_usESize,m_usGrowBy;static char** Alloc(unsigned int count){return static_cast<char**>(NiBSScrapAdapter_AllocateFromBSScrap(count*sizeof(char*)));} static void Free(char** pointer){NiBSScrapAdapter_DeallocateFromScrap(pointer);} void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(unsigned short uiMaxSize);};
+    void NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record::NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetSize(unsigned short uiMaxSize)
 
     {
 
@@ -4056,18 +4056,18 @@ struct BSTSmartPointerIntrusiveRefCount
 struct FindApplicableTest
 {
 	NiNode* pNode;
-	BSTSmartPointer<IFindIntersections, BSTSmartPointerIntrusiveRefCount> applicableTest;
+	BSTSmartPointer<IFindIntersections, BSTSmartPointerIntrusiveRefCount> pApplicableTest;
 };
 
 class IFindIntersections
 {
 public:
-	volatile long refCount; // BSIntrusiveRefCounted
+	volatile long uiRefCount; // BSIntrusiveRefCounted
 	virtual void dtr_IFindIntersections(unsigned int flags) = 0; // vtable slot 0
 
 	void Release()
 	{
-		if (_InterlockedDecrement(&refCount) == 0)
+		if (_InterlockedDecrement(&uiRefCount) == 0)
 			dtr_IFindIntersections(1);
 	}
 };
@@ -4088,23 +4088,23 @@ bool InstalledIntersectionTests::TestApplies(NiNode* pkNode,
 {
 	FindApplicableTest test;
 	test.pNode = pkNode;
-	test.applicableTest.pPtr = nullptr;
+	test.pApplicableTest.pPtr = nullptr;
 	BSTArray_ForEach_NiCollisionTraversals(this, &test);
 
-	if (test.applicableTest.pPtr != nullptr)
+	if (test.pApplicableTest.pPtr != nullptr)
 	{
 		IFindIntersections* pPrevious = arTestWhichWillApply.pPtr;
-		if (test.applicableTest.pPtr != pPrevious)
+		if (test.pApplicableTest.pPtr != pPrevious)
 		{
-			_InterlockedIncrement(&test.applicableTest.pPtr->refCount);
-			arTestWhichWillApply.pPtr = test.applicableTest.pPtr;
+			_InterlockedIncrement(&test.pApplicableTest.pPtr->uiRefCount);
+			arTestWhichWillApply.pPtr = test.pApplicableTest.pPtr;
 			if (pPrevious != nullptr)
 				pPrevious->Release();
 		}
 	}
-	bool bApplies = (test.applicableTest.pPtr != nullptr);
-	if (test.applicableTest.pPtr != nullptr && _InterlockedDecrement(&test.applicableTest.pPtr->refCount) == 0)
-		test.applicableTest.pPtr->dtr_IFindIntersections(1);
+	bool bApplies = (test.pApplicableTest.pPtr != nullptr);
+	if (test.pApplicableTest.pPtr != nullptr && _InterlockedDecrement(&test.pApplicableTest.pPtr->uiRefCount) == 0)
+		test.pApplicableTest.pPtr->dtr_IFindIntersections(1);
 	return bApplies;
 }
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_TestApplies

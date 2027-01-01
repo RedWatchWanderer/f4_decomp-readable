@@ -86,9 +86,9 @@ public:
     void GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -195,19 +195,19 @@ class ActorValueInfo : public TESForm
 {
 };
 
-struct OldDamageTypeData
+struct OLD_Data
 {
-    uint32_t m_actorValueIndex;
-    uint64_t m_spell;
+    uint32_t eResistance;
+    uint64_t pSpell;
 };
 
 struct Data
 {
-    ActorValueInfo* m_resistValue;  // form ID until InitItem
-    uint64_t m_spell;
+    ActorValueInfo* pResistance;  // form ID until InitItem
+    uint64_t pSpell;
 };
 
-void TESFile_GetChunkDataStructStream_OLD_Data(TESFile* file, OldDamageTypeData* data);     // reads a DNAM from before form version 78
+void TESFile_GetChunkDataStructStream_OLD_Data(TESFile* file, OLD_Data* data);     // reads a DNAM from before form version 78
 void TESFile_GetChunkDataStructStream_BGSDamageType_Data(TESFile* file, Data* data);        // reads a DNAM
 ActorValueInfo* ActorValue_RemapActorValueIndex(uint32_t index);                  // actor value by its old index
 
@@ -233,9 +233,9 @@ bool BGSDamageType::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -253,14 +253,14 @@ bool BGSDamageType::Load(TESFile* apFile)
             break;
         }
         case CHUNK_DNAM:
-            if (apFile->m_formVersion < 0x4e) {
-                OldDamageTypeData koldData;
-                koldData.m_actorValueIndex = 0;
-                koldData.m_spell = 0;
+            if (apFile->m_currentform_sFormVersion < 0x4e) {
+                OLD_Data koldData;
+                koldData.eResistance = 0;
+                koldData.pSpell = 0;
                 TESFile_GetChunkDataStructStream_OLD_Data(apFile, &koldData);
-                ActorValueInfo* resist = ActorValue_RemapActorValueIndex(koldData.m_actorValueIndex);
-                m_data.m_resistValue = (ActorValueInfo*)(uintptr_t)(resist ? resist->m_formID : 0);
-                m_data.m_spell = koldData.m_spell;
+                ActorValueInfo* resist = ActorValue_RemapActorValueIndex(koldData.eResistance);
+                m_data.pResistance = (ActorValueInfo*)(uintptr_t)(resist ? resist->m_formID : 0);
+                m_data.pSpell = koldData.pSpell;
             } else {
                 TESFile_GetChunkDataStructStream_BGSDamageType_Data(apFile, &m_data);
             }
@@ -283,10 +283,10 @@ bool BGSDamageType::Load(TESFile* apFile)
 // @f4 0x1402d1170  shared/tesforms/gameplay/BGSDamageType.cpp:73
 namespace ns_BGSDamageType_InitItemImpl {
 // src: PC_PDB_2019 0x1402d1170
-class TESForm{public:virtual~TESForm();unsigned field8,fieldc,flags,field14;void*field18;bool IsDeleted()const{return(flags>>3)&1;}void*TESForm_GetFile(int);void SetInitialized(bool);};
+class TESForm{public:virtual~TESForm();unsigned field8,fieldc,iFormFlags,iFormID;void*field18;bool IsDeleted()const{return(iFormFlags>>3)&1;}void*TESForm_GetFile(int);void SetInitialized(bool);};
 class MagicItem:public TESForm{};class ActorValueInfo:public TESForm{};void TESForm_AddCompileIndex(unsigned&,void*);TESForm*TESForm_GetFormByNumericID(unsigned);
-class BGSDamageType:public TESForm{public:struct Data{ActorValueInfo*actorValue;MagicItem*spell;}kData;virtual void InitItemImpl();};
-void BGSDamageType::InitItemImpl(){if(IsDeleted())return;unsigned uitempID=0;if(kData.spell){uitempID=(unsigned)(uintptr_t)kData.spell;if(uitempID){TESForm_AddCompileIndex(uitempID,TESForm_GetFile(-1));kData.spell=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(uitempID));}}if(kData.actorValue){uitempID=(unsigned)(uintptr_t)kData.actorValue;if(uitempID){TESForm_AddCompileIndex(uitempID,TESForm_GetFile(-1));kData.actorValue=dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(uitempID));}}SetInitialized(true);}
+class BGSDamageType:public TESForm{public:struct Data{ActorValueInfo*pResistance;MagicItem*pSpell;}kData;virtual void InitItemImpl();};
+void BGSDamageType::InitItemImpl(){if(IsDeleted())return;unsigned uitempID=0;if(kData.pSpell){uitempID=(unsigned)(uintptr_t)kData.pSpell;if(uitempID){TESForm_AddCompileIndex(uitempID,TESForm_GetFile(-1));kData.pSpell=dynamic_cast<MagicItem*>(TESForm_GetFormByNumericID(uitempID));}}if(kData.pResistance){uitempID=(unsigned)(uintptr_t)kData.pResistance;if(uitempID){TESForm_AddCompileIndex(uitempID,TESForm_GetFile(-1));kData.pResistance=dynamic_cast<ActorValueInfo*>(TESForm_GetFormByNumericID(uitempID));}}SetInitialized(true);}
 }   // namespace ns_BGSDamageType_InitItemImpl
 
 // @f4 0x1402d1300  bsmain/BSQueuedResourceCollection.h:216
@@ -388,28 +388,28 @@ bool BGSDamageType_lambda_4c6833d9_helper_func_cdecl(ManagedObject* const& aHand
 namespace ns_TESFile_GetChunkDataStructStream_BGSDamageType_Data {
 struct PluginFile;
 
-struct ScratchBuffer
+struct BSStreamer_ScrapStreamer
 {
-    uint8_t* data;
-    uint32_t size;
+    uint8_t* BufferA;
+    uint32_t uiSize;
 };
 
 struct SubrecordHeader
 {
-    uint16_t recordTag;
-    uint32_t compressionFlags;
-    uint32_t size;
+    uint16_t m_currentform_sFormVersion;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;
 };
 
 struct SubrecordReader
 {
-    const uint8_t* cursor;
-    uint16_t recordTag;
+    const uint8_t* pLoc;
+    uint16_t usVersion;
 
     void ReadByte(uint8_t& destination)
     {
-        uint8_t byte = *cursor;
-        ++cursor;
+        uint8_t byte = *pLoc;
+        ++pLoc;
         destination = byte;
     }
 
@@ -430,7 +430,7 @@ struct Data
 };
 struct BufferedSubrecord
 {
-    ScratchBuffer storage;
+    BSStreamer_ScrapStreamer storage;
     SubrecordReader reader;
 };
 
@@ -443,12 +443,12 @@ bool TESFile_GetChunkDataStructStream_BGSDamageType_Data(PluginFile* file, Data*
     const SubrecordHeader& subrecord = *reinterpret_cast<const SubrecordHeader*>(
         reinterpret_cast<const uint8_t*>(file) + 0x2b0);
     BufferedSubrecord buffer;
-    buffer.storage.size = subrecord.size;
+    buffer.storage.uiSize = subrecord.m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer);
 
-    buffer.reader.cursor = buffer.storage.data;
-    buffer.reader.recordTag = subrecord.recordTag;
-    bool loaded = TESFile_GetChunkData_uint(file, buffer.storage.data, buffer.storage.size);
+    buffer.reader.pLoc = buffer.storage.BufferA;
+    buffer.reader.usVersion = subrecord.m_currentform_sFormVersion;
+    bool loaded = TESFile_GetChunkData_uint(file, buffer.storage.BufferA, buffer.storage.uiSize);
     if (loaded)
     {
         int32_t base = 0;
@@ -686,7 +686,7 @@ struct Result1
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
 	unsigned __int64 u20;
 	unsigned __int64 u28;
@@ -708,7 +708,7 @@ Result1* ConcreteFormFactory_BGSDamageType_12_Create()
 	if (r1)
 	{
 	TESForm_ctor(r1);
-	r1->u1a = 0xc;
+	r1->cFormType = 0xc;
 	r1->pVtable = BGSDamageType_vftable;
 	r1->u20 = 0;
 	r1->u28 = 0;
@@ -732,13 +732,13 @@ ENUM_FORM_ID GetBGSDamageTypeFactoryFormID(const IFormFactory*)
 
 // @f4 0x1402d1a90  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSDamageType_12_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSDamageType_12 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSDamageType_12_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSDamageType_12_GetFormName(ConcreteFormFactory_BGSDamageType_12* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSDamageType_12_GetFormName
 
@@ -754,13 +754,13 @@ OBJECT_CATEGORY_TYPE GetBGSDamageTypeFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1402d1ab0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSDamageType_12_118_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectName(ConcreteObjectFormFactory_BGSDamageType_12_118_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectName
 

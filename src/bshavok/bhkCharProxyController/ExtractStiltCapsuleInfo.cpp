@@ -10,9 +10,9 @@ public:
     char pad00[0x14];
     float m_convexRadius;                   // 0x14
     char pad18[0x32 - 0x18];
-    unsigned short m_vertexOffset;          // 0x32
+    unsigned short m_vertices_m_offset;          // 0x32
 
-    const hkVector4f& getVertex() const { return *(const hkVector4f*)((const char*)this + 0x30 + m_vertexOffset); }
+    const hkVector4f& getVertex() const { return *(const hkVector4f*)((const char*)this + 0x30 + m_vertices_m_offset); }
 };
 
 namespace {

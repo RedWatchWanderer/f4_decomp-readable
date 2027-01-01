@@ -178,9 +178,9 @@ public:
     float m_unknown8C;
     float m_unknown90;
     float m_unknown94;
-    float m_unknown98;
-    float m_unknown9C;
-    float m_unknownA0;
+    float m_friction_m_maxFrictionForce;
+    float m_friction_m_torque;
+    float m_friction_m_radius;
         float m_frictionImpulse[2];
         float m_slipImpulse[2];
     };

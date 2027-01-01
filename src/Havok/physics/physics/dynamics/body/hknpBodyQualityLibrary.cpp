@@ -16,16 +16,16 @@ namespace ns_hknpBodyQualityLibraryCinfo_ctor {
 
 struct hkBool
 {
-    hkBool() : unk00(0) {}
+    hkBool() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 struct hkBool_05
 {
-    hkBool_05() : unk00((uint8_t)0x1) {}
+    hkBool_05() : m_bool((uint8_t)0x1) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 struct hkBool_06
@@ -64,7 +64,7 @@ struct hknpBodyQualityLibrary
     uint8_t padc[0x4];
     void* m_qualityModifiedSignal; // +0x10
     uint8_t pad18[0x8];
-    unsigned char m20; // +0x20
+    unsigned char m_qualities[0x200]; // +0x20
 };
 
 extern unsigned char hknpBodyQualityLibrary_vftable[];
@@ -75,7 +75,7 @@ hknpBodyQualityLibrary* hknpBodyQualityLibrary_ctor(hknpBodyQualityLibrary* apAr
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hknpBodyQualityLibrary_vftable;
     apArg1->m_qualityModifiedSignal = 0;
-    void* cur = &apArg1->m20;
+    void* cur = apArg1->m_qualities;
     int cur2 = 0x1f;
     do
     {

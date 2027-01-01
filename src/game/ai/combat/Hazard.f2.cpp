@@ -22,12 +22,12 @@ public:
 };
 class NiMatrix3 {
 public:
-  float entry[3][4];
+  float m_pEntry[3][4];
 };
 struct BGSHazardData {
   char settings[20];
-  unsigned flags;
-  bool IsFlagSet(unsigned bit) const { return (flags >> bit) & 1; }
+  unsigned uiFlags;
+  bool IsFlagSet(unsigned bit) const { return (uiFlags >> bit) & 1; }
 };
 class BGSHazard {
 public:
@@ -110,18 +110,18 @@ Hazard *Hazard::Spawn(const SpawnData &arSpawnData) throw() {
                   arSpawnData.ImpactNormal.UnitCross(arSpawnData.ForwardVector);
               NiPoint3 newForwardVec =
                   LeftVec.UnitCross(arSpawnData.ImpactNormal);
-              rotation.entry[0][1] = -LeftVec.y;
-              rotation.entry[0][2] = -LeftVec.z;
-              rotation.entry[0][0] = -LeftVec.x;
-              rotation.entry[0][3] = 0;
-              rotation.entry[1][0] = newForwardVec.x;
-              rotation.entry[1][1] = newForwardVec.y;
-              rotation.entry[1][2] = newForwardVec.z;
-              rotation.entry[1][3] = 0;
-              rotation.entry[2][0] = nx;
-              rotation.entry[2][1] = arSpawnData.ImpactNormal.y;
-              rotation.entry[2][2] = arSpawnData.ImpactNormal.z;
-              rotation.entry[2][3] = 0;
+              rotation.m_pEntry[0][1] = -LeftVec.y;
+              rotation.m_pEntry[0][2] = -LeftVec.z;
+              rotation.m_pEntry[0][0] = -LeftVec.x;
+              rotation.m_pEntry[0][3] = 0;
+              rotation.m_pEntry[1][0] = newForwardVec.x;
+              rotation.m_pEntry[1][1] = newForwardVec.y;
+              rotation.m_pEntry[1][2] = newForwardVec.z;
+              rotation.m_pEntry[1][3] = 0;
+              rotation.m_pEntry[2][0] = nx;
+              rotation.m_pEntry[2][1] = arSpawnData.ImpactNormal.y;
+              rotation.m_pEntry[2][2] = arSpawnData.ImpactNormal.z;
+              rotation.m_pEntry[2][3] = 0;
             }
             result->SetOrientation(rotation);
           }
@@ -154,11 +154,11 @@ struct Object;
 struct Object
 {
 	char pad00[0x14];
-	unsigned int u14;
+	unsigned int iFormID;
 	char pad18[0x108];
-	float f120;
+	float fLifetime;
 	char pad124[0x24];
-	unsigned int u148;
+	unsigned int uiFlags;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -168,15 +168,15 @@ void TaskQueueInterface_QueueKillHazard(unsigned __int64, Object*);
 
 void Hazard_HandleExpiredReference(Object* apThis)
 {
-	unsigned char u142 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->u14);
+	unsigned char u142 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->iFormID);
 	if ((unsigned char)u142)
 	{
-	if (0.0f <= apThis->f120)
+	if (0.0f <= apThis->fLifetime)
 	{
-	unsigned int u1482 = apThis->u148;
+	unsigned int u1482 = apThis->uiFlags;
 	if (!((unsigned char)(u1482 >> 3) & 1))
 	{
-	apThis->u148 = u1482 | 8;
+	apThis->uiFlags = u1482 | 8;
 	TaskQueueInterface_QueueKillHazard(TaskQueueInterface_pInstance, apThis);
 	return;
 	}

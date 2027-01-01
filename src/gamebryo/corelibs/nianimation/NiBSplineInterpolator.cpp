@@ -21,7 +21,7 @@ namespace ns_NiBSplineInterpolator_CopyMembers {
 struct NiBSplineInterpolator;
 struct Object2;
 struct NiRefObject;
-struct Object5;
+struct NiObject;
 struct NiBSplineBasisData;
 
 struct NiBSplineInterpolator
@@ -37,10 +37,10 @@ struct NiBSplineInterpolator
 struct Object2
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
-    int m1c; // +0x1c
-    NiRefObject* m20; // +0x20
-    NiBSplineBasisData* m28; // +0x28
+    int m_fStartTime; // +0x18
+    int m_fEndTime; // +0x1c
+    NiRefObject* m_spData; // +0x20
+    NiBSplineBasisData* m_spBasisData; // +0x28
 };
 
 
@@ -51,10 +51,10 @@ struct NiRefObject
     int m_uiRefCount; // +0x8
 };
 
-struct Object5
+struct NiObject
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct NiBSplineBasisData
@@ -65,27 +65,27 @@ struct NiBSplineBasisData
 };
 
 
-Object5* NiObject_CreateSharedClone(void*, void*);
+NiObject* NiObject_CreateSharedClone(void*, void*);
 void* NiInterpolator_CopyMembers(void*, void*, void*);
 
 void NiBSplineInterpolator::CopyMembers(Object2* pkDest, void* kCloning)
 {
     NiInterpolator_CopyMembers(this, pkDest, kCloning);
-    pkDest->m1c = m_fEndTime;
-    (&pkDest->m18)[0] = m_fStartTime;
-    if (pkDest->m20 != (void*)m_spData_m_pObject)
+    pkDest->m_fEndTime = m_fEndTime;
+    (&pkDest->m_fStartTime)[0] = m_fStartTime;
+    if (pkDest->m_spData != (void*)m_spData_m_pObject)
     {
         void* value4 = m_spData_m_pObject;
-        NiRefObject* value5 = pkDest->m20;
+        NiRefObject* value5 = pkDest->m_spData;
         if (m_spData_m_pObject != 0)
         {
             void* value2 = m_spData_m_pObject;
-            void* value3 = pkDest->m20;
+            void* value3 = pkDest->m_spData;
             _InterlockedIncrement((long*)&m_spData_m_pObject->m_uiRefCount);
             value4 = value2;
             value5 = (NiRefObject*)value3;
         }
-        pkDest->m20 = (NiRefObject*)value4;
+        pkDest->m_spData = (NiRefObject*)value4;
         if (value5 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value5->m_uiRefCount);
@@ -97,17 +97,17 @@ void NiBSplineInterpolator::CopyMembers(Object2* pkDest, void* kCloning)
     }
     if (m_spBasisData != 0)
     {
-        Object5* result3 = (Object5*)(NiObject_CreateSharedClone(m_spBasisData, kCloning));
-        if (pkDest->m28 != (void*)result3)
+        NiObject* result3 = (NiObject*)(NiObject_CreateSharedClone(m_spBasisData, kCloning));
+        if (pkDest->m_spBasisData != (void*)result3)
         {
-            NiBSplineBasisData* value9 = pkDest->m28;
+            NiBSplineBasisData* value9 = pkDest->m_spBasisData;
             if (result3 != 0)
             {
-                void* value8 = pkDest->m28;
-                _InterlockedIncrement((long*)&result3->m8);
+                void* value8 = pkDest->m_spBasisData;
+                _InterlockedIncrement((long*)&result3->m_uiRefCount);
                 value9 = (NiBSplineBasisData*)value8;
             }
-            pkDest->m28 = (NiBSplineBasisData*)result3;
+            pkDest->m_spBasisData = (NiBSplineBasisData*)result3;
             if (value9 != 0)
             {
                 if (_InterlockedDecrement((long*)&value9->m_uiRefCount) == 0)
@@ -308,7 +308,7 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: Gamebryo (NiStream: slot 11 saves an object's link ID; its input stream at +0x398, output stream at +0x3A0)
@@ -320,25 +320,25 @@ public:
     virtual void SaveLinkID(const void* object);   // slot 11
 
     uint8_t unk008[0x390];
-    SplineBinaryStream* input;    // 398
-    SplineBinaryStream* output;   // 3A0
+    SplineBinaryStream* m_pkIstr;    // 398
+    SplineBinaryStream* m_pkOstr;   // 3A0
 };
 
 // src: modding community (NiStreamSaveBinary, inlined)
 template <class T>
 inline void SplineSaveBinary(SplineStream& stream, const T& value)
 {
-    SplineBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    SplineBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiBSplineInterpolator@@); the fields this function streams
 struct NiBSplineInterpolatorStreamView {
     uint8_t unk00[0x18];
-    float startTime;      // 18
-    float endTime;        // 1C
-    void* splineData;     // 20
-    void* basisData;      // 28
+    float m_fStartTime;      // 18
+    float m_fEndTime;        // 1C
+    void* m_spData;     // 20
+    void* m_spBasisData;      // 28
 };
 
 void NiInterpolator_SaveBinary(NiBSplineInterpolatorStreamView* interpolator, SplineStream& stream);  // NiInterpolator::SaveBinary
@@ -348,10 +348,10 @@ void NiInterpolator_SaveBinary(NiBSplineInterpolatorStreamView* interpolator, Sp
 void SaveBinary(NiBSplineInterpolatorStreamView* interpolator, SplineStream& stream)
 {
     NiInterpolator_SaveBinary(interpolator, stream);
-    SplineSaveBinary(stream, interpolator->startTime);
-    SplineSaveBinary(stream, interpolator->endTime);
-    stream.SaveLinkID(interpolator->splineData);
-    stream.SaveLinkID(interpolator->basisData);
+    SplineSaveBinary(stream, interpolator->m_fStartTime);
+    SplineSaveBinary(stream, interpolator->m_fEndTime);
+    stream.SaveLinkID(interpolator->m_spData);
+    stream.SaveLinkID(interpolator->m_spBasisData);
 }
 
 // @f4 0x141c55c40  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:30
@@ -543,13 +543,13 @@ void NiBSplineInterpolator_Collapse(NiBSplineColorInterpolator*)
 // @f4 0x141c55dd0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:57
 struct Self {
     long long unk00, unk08, unk10, unk18;
-    long long value;
+    long long m_spData;
 };
 
 // src: reasoned - trivial 8-byte field getter at offset 0x20
 long long NiBSplineInterpolator_GetData(Self* self)
 {
-    return self->value;
+    return self->m_spData;
 }
 
 // @f4 0x141c55de0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:63
@@ -597,22 +597,22 @@ struct Object {
 struct NiBSplineInterpolator {
     void* vtable;
     char unk08[0x10];
-    float minValue;
-    float maxValue;
-    Object* first;
-    Object* second;
+    float m_fStartTime;
+    float m_fEndTime;
+    Object* m_spData;
+    Object* m_spBasisData;
 };
 
 NiBSplineInterpolator* NiBSplineInterpolator_ctor(NiBSplineInterpolator* self, Object* pkData, Object* pkBasisData)
 {
     NiInterpolator_ctor(self);
     self->vtable = &NiBSplineInterpolator_vftable;
-    self->minValue = 3.402823466e+38f;
-    self->maxValue = -3.402823466e+38f;
-    self->first = pkData;
+    self->m_fStartTime = 3.402823466e+38f;
+    self->m_fEndTime = -3.402823466e+38f;
+    self->m_spData = pkData;
     if (pkData)
         _InterlockedIncrement(&pkData->refCount);
-    self->second = pkBasisData;
+    self->m_spBasisData = pkBasisData;
     if (pkBasisData)
         _InterlockedIncrement(&pkBasisData->refCount);
     return self;
@@ -654,21 +654,21 @@ void NiBSplineInterpolator_GetActiveTimeRangeImpl(const NiBSplineInterpolator* a
 struct RefObject
 {
     void* m_vtable;
-    long m_refCount;
+    long m_uiRefCount;
 };
 
 RefObject** NiPointer_NiBSplineBasisData_ctor(RefObject** slot, RefObject* apObject)
 {
     *slot = apObject;
     if (apObject)
-        _InterlockedIncrement(&apObject->m_refCount);
+        _InterlockedIncrement(&apObject->m_uiRefCount);
     return slot;
 }
 
 // @f4 0x141c55f50  gamebryo/corelibs/nimain/nismartpointer.h:106
-struct RefObj { void* vt; volatile long refCount; };
-struct RefCountedPtr { RefObj* p; RefCountedPtr(RefObj* apObject); };
-RefCountedPtr::RefCountedPtr(RefObj* apObject) : p(apObject) { if (p) _InterlockedIncrement(&p->refCount); }
+struct RefObj { void* vt; volatile long m_uiRefCount; };
+struct RefCountedPtr { RefObj* m_pObject; RefCountedPtr(RefObj* apObject); };
+RefCountedPtr::RefCountedPtr(RefObj* apObject) : m_pObject(apObject) { if (m_pObject) _InterlockedIncrement(&m_pObject->m_uiRefCount); }
 
 // @f4 0x141c55f70  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_NiBSplineBasisData_dtor {
@@ -711,26 +711,26 @@ void NiPointer_NiBSplineData_dtor(NiRefObject** apObject)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -851,7 +851,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -862,7 +862,7 @@ struct Object {
 
 void Object::NiPointer_NiBSplineBasisData_Release(NiBSplineBasisData* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }

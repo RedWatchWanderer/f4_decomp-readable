@@ -63,17 +63,17 @@ struct hknpShapeKey
 
 struct hknpBodyId
 {
-    __forceinline bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-    __forceinline int value() const { return (int)m_serialAndIndex; }
+    __forceinline bool isValid() const { return m_value != 0x7fffffff; }
+    __forceinline int value() const { return (int)m_value; }
 
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 struct hknpMotionId
 {
-    __forceinline int value() const { return (int)m_serialAndIndex; }
+    __forceinline int value() const { return (int)m_value; }
 
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 class hknpBody
@@ -108,7 +108,7 @@ public:
     hkUint8 m_pad0[0x10];
     hknpBody* m_bodies;
     hkUint8 m_pad18[0x60];
-    hkUint8* m_bodyMotionPropertiesIds;
+    hkUint8* m_bodyIdToCellIndexMap_m_data;
 };
 
 class hknpMotionManager
@@ -138,11 +138,11 @@ public:
                 hknpBody& attached = bodyManager->m_bodies[id.value()];
                 if (attached.m_flags.anyIsSet(8))
                 {
-                    bodyManager->m_bodyMotionPropertiesIds[id.value()] = motionPropertiesId;
+                    bodyManager->m_bodyIdToCellIndexMap_m_data[id.value()] = motionPropertiesId;
                 }
                 attached.m_flags.orWith(0x1000);
                 id = attached.m_nextAttachedBodyId;
-            } while (id.m_serialAndIndex != firstId.m_serialAndIndex);
+            } while (id.m_value != firstId.m_value);
         }
     }
 
@@ -271,8 +271,8 @@ struct hknpStreamContactSolverTypes
     struct JacModHdr;
     struct JacModMfoldData
     {
-        unsigned int m_bodyKeyA;
-        unsigned int m_bodyKeyB;
+        unsigned int m_shapeKeyA;
+        unsigned int m_shapeKeyB;
     };
 };
 
@@ -301,33 +301,33 @@ struct hknpContactSolverEvent : public hknpBodyCommand
 {
     __forceinline const hknpMxContactJacobian& getMx() const
     {
-        return static_cast<const hknpMxContactJacobian*>(m_jacobian)[m_jacobianIndex];
+        return static_cast<const hknpMxContactJacobian*>(m_contactJacobian)[m_manifoldIndex];
     }
     __forceinline const hknpStreamContactJacobian* getStream() const
     {
-        return static_cast<const hknpStreamContactJacobian*>(m_jacobian);
+        return static_cast<const hknpStreamContactJacobian*>(m_contactJacobian);
     }
     __forceinline hknpShapeKey getShapeKeyA() const
     {
-        if (m_jacobianType == 1)
+        if (m_contactSolverType == 1)
         {
             return getMx().m_shapeKeyA;
         }
         return hknpStreamContactJacobianUtil::getJacModMfoldData(
-            hknpStreamContactJacobianUtil::getJacModHdr(getStream()))->m_bodyKeyA;
+            hknpStreamContactJacobianUtil::getJacModHdr(getStream()))->m_shapeKeyA;
     }
     __forceinline hknpShapeKey getShapeKeyB() const
     {
-        if (m_jacobianType == 1)
+        if (m_contactSolverType == 1)
         {
             return getMx().m_shapeKeyB;
         }
         return hknpStreamContactJacobianUtil::getJacModMfoldData(
-            hknpStreamContactJacobianUtil::getJacModHdr(getStream()))->m_bodyKeyB;
+            hknpStreamContactJacobianUtil::getJacModHdr(getStream()))->m_shapeKeyB;
     }
     __forceinline hkUint8* getManifold() const
     {
-        if (m_jacobianType == 1)
+        if (m_contactSolverType == 1)
         {
             return getMx().m_manifold;
         }
@@ -337,9 +337,9 @@ struct hknpContactSolverEvent : public hknpBodyCommand
     hkSimdFloat32 calculateToi(hknpWorld* world, const hkSimdFloat32& maxExtraPenetration) const;
 
     hknpBodyId m_bodyIdB;
-    void* m_jacobian;
-    hkUint8 m_jacobianIndex;
-    hkUint8 m_jacobianType;
+    void* m_contactJacobian;
+    hkUint8 m_manifoldIndex;
+    hkUint8 m_contactSolverType;
 };
 
 enum hknpManifoldStatus
@@ -397,7 +397,7 @@ struct hknpAddJacobianCommand : public hknpBodyCommand
 struct hknpSolverData
 {
     hkUint8 m_pad0[0x140];
-    hkUint8* m_streams;
+    hkUint8* m_threadData_m_data;
 };
 
 class hknpSimulationThreadContext
@@ -422,7 +422,7 @@ public:
 
     hknpWorld* m_world;
     hknpSolverData* m_solverData;
-    hknpSimulationThreadContext* m_threadContext;
+    hknpSimulationThreadContext* m_simulationThreadContext;
 };
 
 // src: PC_PDB_2019 0x141772a50
@@ -440,9 +440,9 @@ void hknpInternalCommandProcessor::exec(const hkCommand& command)
     case 4:
     {
         const hknpAddJacobianCommand& add = static_cast<const hknpAddJacobianCommand&>(command);
-        hkBlockStreamBase::Stream* stream = reinterpret_cast<hkBlockStreamBase::Stream*>(m_solverData->m_streams + 0x300);
+        hkBlockStreamBase::Stream* stream = reinterpret_cast<hkBlockStreamBase::Stream*>(m_solverData->m_threadData_m_data + 0x300);
         hknpJacobianWriter writer;
-        writer.setToEndOfStream(m_threadContext->m_tempAllocator, stream);
+        writer.setToEndOfStream(m_simulationThreadContext->m_tempAllocator, stream);
         if (add.m_jacobian.getNumPoints() != 0)
         {
             hknpConstraintJacobian& head = (*add.m_jacobians)[add.m_index];

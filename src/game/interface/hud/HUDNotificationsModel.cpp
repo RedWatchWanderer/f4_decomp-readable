@@ -148,7 +148,7 @@ public:
     explicit HUDModes(const HUDModeInitParams& params) throw();
 
 private:
-    BSTArray<HUDModeType> modes;
+    BSTArray<HUDModeType> ValidHUDModesA;
     const HUDModeInitParams* initParams;
 };
 
@@ -589,10 +589,10 @@ struct HUDNotificationsModel {
     void* unk0C8;
     void* TutorialText_DataLock;
     BSTValueEventSource<HUDObjectiveDisplayEvent> events;
-    uint8_t flagA;
+    uint8_t CanShowNextObjective_EventDataStruct_OptionalValue_AlignedBuffer;
     uint8_t CanShowNextObjective_EventDataStruct_OptionalValue_hasValue;
     uint16_t unk16A;
-    BSSpinLock lock;
+    BSSpinLock CanShowNextObjective_DataLock;
     uint32_t unk174;
     uint32_t unk178;
     uint32_t unk17C;
@@ -615,10 +615,10 @@ struct HUDNotificationsModel {
 void HUDNotificationsModel::UpdateObjectivesVignette()
 {
     if (NotificationsA_pBuffer->state != 0) {
-        LockGuard guard(&lock);
+        LockGuard guard(&CanShowNextObjective_DataLock);
         bool pending = false;
         if (CanShowNextObjective_EventDataStruct_OptionalValue_hasValue != 0)
-            pending = flagA == 1;
+            pending = CanShowNextObjective_EventDataStruct_OptionalValue_AlignedBuffer == 1;
         guard.Release();
         if (pending) {
             events.SetValue(*NotificationsA_pBuffer->data);
@@ -690,7 +690,7 @@ bool XPChangeData_operator_eq(const void* key, const ExperienceModelData* value)
 // src: reasoned name. An object with a key at +0x230 and a has-key flag at +0x240.
 struct HUDNotificationsModel {
     char unk000[0x230];
-    char key[0x10];   // 230
+    char CurrentSyncedXP_AlignedBuffer[0x10];   // 230
     bool CurrentSyncedXP_hasValue;      // 240
     bool CanDisplayXPChange(const ExperienceModelData& value);
 };
@@ -698,7 +698,7 @@ struct HUDNotificationsModel {
 // src: reasoned name. True when the value is not required, or the matcher has a key equal to it.
 bool HUDNotificationsModel::CanDisplayXPChange(const ExperienceModelData& arData)
 {
-    return !arData.ChangeData_SyncedXP || (CurrentSyncedXP_hasValue && XPChangeData_operator_eq(key, &arData));
+    return !arData.ChangeData_SyncedXP || (CurrentSyncedXP_hasValue && XPChangeData_operator_eq(CurrentSyncedXP_AlignedBuffer, &arData));
 }
 }   // namespace ns_HUDNotificationsModel_CanDisplayXPChange
 
@@ -707,61 +707,61 @@ namespace ns_HUDNotificationsModel_OnExperienceRollupComplete {
 struct XPChangeData {
     XPChangeData(unsigned level, float previousExperience, float experienceDelta, bool syncWithNotification);
 
-    unsigned level;
-    float previousExperience;
-    float experienceDelta;
-    bool syncWithNotification;
+    unsigned PlayerLevel;
+    float InitialExperiencePoints;
+    float ExperiencePointsAdded;
+    bool SyncedXP;
 };
 
 struct ExperienceModelData {
     explicit ExperienceModelData(const XPChangeData& change);
 
-    XPChangeData change;
-    float currentExperience;
-    float levelExperience;
-    float nextLevelExperience;
-    float levelExperienceDelta;
-    float previousProgress;
-    float currentProgress;
+    XPChangeData ChangeData;
+    float FinalExperiencePoints;
+    float CurrentLevelThreshhold;
+    float NextLevelThresshold;
+    float PointsInThisLevel;
+    float InitialLevelProgress;
+    float FinalLevelProgress;
 };
 
 template <class T, class Allocator, unsigned PageSize> class BSTObjectArena : public Allocator {
     struct Page {
-        T items[PageSize];
-        Page* next;
+        T cBuffer[PageSize];
+        Page* pNext;
     };
 
-    Page* head;
-    Page** tailLink;
-    Page* tail;
-    Page* freePages;
-    T* write;
-    T* read;
-    uint32_t count;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
 public:
-    T& Front() { return *read; }
-    uint32_t size() const { return count; }
+    T& Front() { return *pCurrHeadPos; }
+    uint32_t size() const { return Size; }
 
     void PopFront()
     {
-        ++read;
-        if (read >= head->items + PageSize) {
-            Page* next = head->next;
-            if (head == tail) {
-                tailLink = &head;
-                write = nullptr;
-                read = nullptr;
-                tail = nullptr;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= pHead->cBuffer + PageSize) {
+            Page* next = pHead->pNext;
+            if (pHead == pCurr) {
+                ppTail = &pHead;
+                pCurrAddPos = nullptr;
+                pCurrHeadPos = nullptr;
+                pCurr = nullptr;
             } else {
-                read = next->items;
+                pCurrHeadPos = next->cBuffer;
             }
-            head->next = freePages;
-            Page* page = head;
-            head = next;
-            freePages = page;
+            pHead->pNext = pAvail;
+            Page* page = pHead;
+            pHead = next;
+            pAvail = page;
         }
-        --count;
+        --Size;
     }
 };
 
@@ -800,7 +800,7 @@ struct ExperienceMeterDisplayData {
 template <class Event> class BSTValueEventSource {
 public:
     virtual ~BSTValueEventSource();
-    BSTOptional<ExperienceMeterDisplayData> current;
+    BSTOptional<ExperienceMeterDisplayData> OptionalValue;
 };
 
 class HUDNotificationsModel {
@@ -809,33 +809,33 @@ class HUDNotificationsModel {
     void OnNextExperienceDisplayed(bool merged);
 
     unsigned char notificationState[0x1d0];
-    BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32> experienceQueue;
-    BSSpinLock experienceQueueLock;
+    BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32> ExperienceUpdatesA;
+    BSSpinLock ExperienceArenaLock;
     BSTValueEventSource<ExperienceMeterDisplayEvent> experienceMeterDisplay;
-    BSSpinLock experienceDisplayLock;
-    BSTOptional<XPChangeData> syncedExperience;
+    BSSpinLock ExperienceDisplayData_DataLock;
+    BSTOptional<XPChangeData> CurrentSyncedXP;
     BSTOptional<NotificationTimer> experienceDisplayTimer;
 };
 
 // src: PC_PDB_2019 0x140a66ab0
 void HUDNotificationsModel::OnExperienceRollupComplete()
 {
-    const ExperienceModelData oldFrontCopy = experienceQueue.Front();
-    experienceQueue.PopFront();
-    const XPChangeData& change = oldFrontCopy.change;
-    if (!experienceQueue.size()) {
-        const unsigned delay = !(experienceMeterDisplay.current.value.progress < 1.0f)
+    const ExperienceModelData oldFrontCopy = ExperienceUpdatesA.Front();
+    ExperienceUpdatesA.PopFront();
+    const XPChangeData& change = oldFrontCopy.ChangeData;
+    if (!ExperienceUpdatesA.size()) {
+        const unsigned delay = !(experienceMeterDisplay.OptionalValue.value.progress < 1.0f)
                                    ? uXPLevelUpDelay.uValue.u
                                    : uXPNormalDelay.uValue.u;
         experienceDisplayTimer.Emplace(delay);
     } else {
-        ExperienceModelData& rNewFront = experienceQueue.Front();
-        if (experienceMeterDisplay.current.value.progress < 1.0f &&
-            change.level == rNewFront.change.level) {
-            if (!change.syncWithNotification && CanDisplayXPChange(rNewFront)) {
-                rNewFront.change.previousExperience = change.previousExperience;
-                rNewFront.previousProgress = oldFrontCopy.previousProgress;
-                rNewFront.change.experienceDelta += change.experienceDelta;
+        ExperienceModelData& rNewFront = ExperienceUpdatesA.Front();
+        if (experienceMeterDisplay.OptionalValue.value.progress < 1.0f &&
+            change.PlayerLevel == rNewFront.ChangeData.PlayerLevel) {
+            if (!change.SyncedXP && CanDisplayXPChange(rNewFront)) {
+                rNewFront.ChangeData.InitialExperiencePoints = change.InitialExperiencePoints;
+                rNewFront.InitialLevelProgress = oldFrontCopy.InitialLevelProgress;
+                rNewFront.ChangeData.ExperiencePointsAdded += change.ExperiencePointsAdded;
                 OnNextExperienceDisplayed(true);
                 return;
             }
@@ -929,37 +929,37 @@ extern "C" bool HUDNotificationsModel_IsShowingXP(void* self);
 extern "C" bool XPChangeData_operator_eq(void* self, void* a);
 
 struct Lock {
-    uint32_t owningThread;
-    volatile long lockCount;
+    uint32_t OwningThread;
+    volatile long uiLockCount;
 };
 
-struct Cls {
+struct HUDNotificationsModel {
     uint8_t unk00[0x1f8];
-    void* unk_1f8;
-    uint32_t unk200;
+    void* ExperienceUpdatesA_pCurrHeadPos;
+    uint32_t ExperienceUpdatesA_Size;
     uint8_t unk204[4];
-    Lock lock208;
+    Lock ExperienceArenaLock;
 };
 
-extern "C" bool HUDNotificationsModel_IsExperienceMeterReadyToShowSyncedXP(Cls* self, void* arXPChangeData)
+extern "C" bool HUDNotificationsModel_IsExperienceMeterReadyToShowSyncedXP(HUDNotificationsModel* self, void* arXPChangeData)
 {
-    Lock* lock = &self->lock208;
+    Lock* lock = &self->ExperienceArenaLock;
     BSSpinLock_Lock(reinterpret_cast<BSSpinLock*>(lock), 0);
     bool result;
-    if (!HUDNotificationsModel_IsShowingXP(self) && self->unk200 != 0 && XPChangeData_operator_eq(self->unk_1f8, arXPChangeData)) {
+    if (!HUDNotificationsModel_IsShowingXP(self) && self->ExperienceUpdatesA_Size != 0 && XPChangeData_operator_eq(self->ExperienceUpdatesA_pCurrHeadPos, arXPChangeData)) {
         result = true;
     } else {
         result = false;
     }
     if (lock != nullptr) {
-        long old = lock->lockCount;
+        long old = lock->uiLockCount;
         long val = old - 1;
         if (val == 0) {
-            lock->owningThread = static_cast<uint32_t>(val);
+            lock->OwningThread = static_cast<uint32_t>(val);
             _mm_mfence();
-            _InterlockedCompareExchange(&lock->lockCount, val, old);
+            _InterlockedCompareExchange(&lock->uiLockCount, val, old);
         } else {
-            _InterlockedDecrement(&lock->lockCount);
+            _InterlockedDecrement(&lock->uiLockCount);
         }
     }
     return result;
@@ -1055,24 +1055,24 @@ public:
 };
 
 // src: reasoned name. An object with a flag byte at +0x110 kept under its spin lock at +0x118.
-struct LockedFlagOwner_118_110 {
+struct HUDNotificationsModel {
     char unk000[0x110];
-    bool flag;  // 110
+    bool CurrentQuestVaultBoy_OptionalValue_hasValue;  // 110
     char unk111[0x7];
-    BSSpinLock lock;  // 118
+    BSSpinLock CurrentQuestVaultBoy_DataLock;  // 118
 };
 
 // src: reasoned name. A functor holding the object.
 struct LockedFlagReader_118_110 {
-    LockedFlagOwner_118_110* owner;  // 00
+    HUDNotificationsModel* __this;  // 00
 };
 
 // src: reasoned name (one instance of a functor template). Reads the owner's flag under its lock.
 bool HUDNotificationsModel_lambda_f313a7d9_operator_call(LockedFlagReader_118_110* reader)
 {
-    LockedFlagOwner_118_110* owner = reader->owner;
-    BSAutoSpinLock locker(&owner->lock);
-    return owner->flag;
+    HUDNotificationsModel* owner = reader->__this;
+    BSAutoSpinLock locker(&owner->CurrentQuestVaultBoy_DataLock);
+    return owner->CurrentQuestVaultBoy_OptionalValue_hasValue;
 }
 }   // namespace ns_HUDNotificationsModel_lambda_f313a7d9_operator_call
 
@@ -1100,7 +1100,7 @@ struct HUDNotificationsModel {
 
 // The predicate's capture: the notifications model.  src: PDB 1.10.155
 struct QuestNotificationPredicate {
-    HUDNotificationsModel* model;
+    HUDNotificationsModel* __this;
 
     // True when any queued notification is a quest notification.  src: PDB 1.10.155
     char operator()() const;
@@ -1108,7 +1108,7 @@ struct QuestNotificationPredicate {
 
 char QuestNotificationPredicate::operator()() const
 {
-    const NotificationArray* const queue = &model->notifications;
+    const NotificationArray* const queue = &__this->notifications;
     const NotificationEntry* end = nullptr;
     const NotificationEntry* iter = nullptr;
 
@@ -1130,21 +1130,21 @@ namespace ns_HUDNotificationsModel_lambda_7adbdffe_operator_call {
 // addr: 0x140a67230
 // src: public symbol name, PC_PDB_2019 0x140a67230
 struct Item { char pad[0x30]; char sub[0x40]; };
-struct Arr {
-    char pad[0x98]; Item* data; char pad2[0x8]; unsigned int count;
+struct HUDNotificationsModel {
+    char pad[0x98]; Item* NotificationsA_pBuffer; char pad2[0x8]; unsigned int NotificationsA_iSize;
     bool AnyMatch() const;
 };
-struct Ref { Arr* p; };
+struct Ref { HUDNotificationsModel* __this; };
 bool nsHUDNotifications_IsQuestNotification(void* p);
-bool Arr::AnyMatch() const {
-    Item* it = count == 0 ? 0 : data;
-    Item* last = count == 0 ? 0 : data + count;
+bool HUDNotificationsModel::AnyMatch() const {
+    Item* it = NotificationsA_iSize == 0 ? 0 : NotificationsA_pBuffer;
+    Item* last = NotificationsA_iSize == 0 ? 0 : NotificationsA_pBuffer + NotificationsA_iSize;
     for (; it != last; ++it) {
         if (nsHUDNotifications_IsQuestNotification(it->sub)) return true;
     }
     return false;
 }
-bool HUDNotificationsModel_lambda_7adbdffe_operator_call(Ref** self) { return (*self)->p->AnyMatch(); }
+bool HUDNotificationsModel_lambda_7adbdffe_operator_call(Ref** self) { return (*self)->__this->AnyMatch(); }
 }   // namespace ns_HUDNotificationsModel_lambda_7adbdffe_operator_call
 
 // @f4 0x140a67320  game/interface/hud/HUDNotificationsModel.cpp:153
@@ -1174,28 +1174,28 @@ public:
 };
 
 // src: reasoned name. An object with a flag at +0x181 and a state byte at +0x180 under its spin lock at +0x184.
-struct LockedStateOwner_184_181_180 {
+struct HUDNotificationsModel {
     char unk000[0x180];
-    uint8_t state;  // 180
-    bool flag;  // 181
+    uint8_t HasHUDMessages_EventDataStruct_OptionalValue_AlignedBuffer;  // 180
+    bool HasHUDMessages_EventDataStruct_OptionalValue_hasValue;  // 181
     char unk182[0x2];
-    BSSpinLock lock;  // 184
+    BSSpinLock HasHUDMessages_DataLock;  // 184
 };
 
 // src: reasoned name. A functor holding the object.
 struct LockedStateReader_184_181_180 {
-    LockedStateOwner_184_181_180* owner;  // 00
+    HUDNotificationsModel* __this;  // 00
 };
 
 // src: reasoned name (one instance of a functor template). Under the owner's lock, whether the flag is set and the
 // state is 1.
 bool HUDNotificationsModel_lambda_a798ac73_operator_call(LockedStateReader_184_181_180* reader)
 {
-    LockedStateOwner_184_181_180* owner = reader->owner;
-    BSAutoSpinLock locker(&owner->lock);
+    HUDNotificationsModel* owner = reader->__this;
+    BSAutoSpinLock locker(&owner->HasHUDMessages_DataLock);
     bool result = false;
-    if (owner->flag) {
-        result = owner->state == 1;
+    if (owner->HasHUDMessages_EventDataStruct_OptionalValue_hasValue) {
+        result = owner->HasHUDMessages_EventDataStruct_OptionalValue_AlignedBuffer == 1;
     }
     return result;
 }
@@ -1228,28 +1228,28 @@ public:
 };
 
 // src: reasoned name. An object with a flag at +0x199 and a state byte at +0x198 under its spin lock at +0x19c.
-struct LockedStateOwner_19c_199_198 {
+struct HUDNotificationsModel {
     char unk000[0x198];
-    uint8_t state;  // 198
-    bool flag;  // 199
+    uint8_t ShowingFeaturedItemVaultBoy_EventDataStruct_OptionalValue_AlignedBuffer;  // 198
+    bool ShowingFeaturedItemVaultBoy_EventDataStruct_OptionalValue_hasValue;  // 199
     char unk19A[0x2];
-    BSSpinLock lock;  // 19C
+    BSSpinLock ShowingFeaturedItemVaultBoy_DataLock;  // 19C
 };
 
 // src: reasoned name. A functor holding the object.
 struct LockedStateReader_19c_199_198 {
-    LockedStateOwner_19c_199_198* owner;  // 00
+    HUDNotificationsModel* __this;  // 00
 };
 
 // src: reasoned name (one instance of a functor template). Under the owner's lock, whether the flag is set and the
 // state is 1.
 bool HUDNotificationsModel_lambda_1beeb77a_operator_call(LockedStateReader_19c_199_198* reader)
 {
-    LockedStateOwner_19c_199_198* owner = reader->owner;
-    BSAutoSpinLock locker(&owner->lock);
+    HUDNotificationsModel* owner = reader->__this;
+    BSAutoSpinLock locker(&owner->ShowingFeaturedItemVaultBoy_DataLock);
     bool result = false;
-    if (owner->flag) {
-        result = owner->state == 1;
+    if (owner->ShowingFeaturedItemVaultBoy_EventDataStruct_OptionalValue_hasValue) {
+        result = owner->ShowingFeaturedItemVaultBoy_EventDataStruct_OptionalValue_AlignedBuffer == 1;
     }
     return result;
 }
@@ -1259,7 +1259,7 @@ bool HUDNotificationsModel_lambda_1beeb77a_operator_call(LockedStateReader_19c_1
 namespace ns_HUDNotificationsModel_lambda_00dd95b4_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct HUDNotificationsModel;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -1270,78 +1270,78 @@ struct Object10;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object4* m8; // +0x8
-    Object5* m10; // +0x10
-    Object7* m18; // +0x18
-    Object8* m20; // +0x20
-    Object10* m28; // +0x28
+    Object2* isValidTutorialHUDMode; // +0x0
+    Object4* showingFeaturedItemVaultBoy; // +0x8
+    Object5* isValidQuestUpdateMode; // +0x10
+    Object7* currentlyShowingQuestVaultBoy; // +0x18
+    Object8* isValidMessageMode; // +0x20
+    Object10* hasHUDMessages; // +0x28
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    Object3* m8; // +0x8
+    HUDNotificationsModel* Functor; // +0x8
 };
 
-struct Object3
+struct HUDNotificationsModel
 {
     uint8_t pad0[0x74];
-    unsigned char m74; // +0x74
+    unsigned char TutorialTextModes_bCanBeVisible; // +0x74
 };
 
 struct Object4
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    void* Functor; // +0x8
 };
 
 struct Object5
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    Object6* m8; // +0x8
+    Object6* Functor; // +0x8
 };
 
 struct Object6
 {
     uint8_t pad0[0x34];
-    unsigned char m34; // +0x34
+    unsigned char QuestUpdateModes_bCanBeVisible; // +0x34
 };
 
 struct Object7
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    void* Functor; // +0x8
 };
 
 struct Object8
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    Object9* m8; // +0x8
+    Object9* Functor; // +0x8
 };
 
 struct Object9
 {
     uint8_t pad0[0x94];
-    unsigned char m94; // +0x94
+    unsigned char MessagesModes_bCanBeVisible; // +0x94
 };
 
 struct Object10
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    void* Functor; // +0x8
 };
 
 unsigned char HUDNotificationsModel_lambda_f313a7d9_operator_call(void*, void*);
@@ -1350,80 +1350,80 @@ unsigned char HUDNotificationsModel_lambda_1beeb77a_operator_call(void*);
 
 bool HUDNotificationsModel_lambda_00dd95b4_operator_call(Object* apArg1)
 {
-    Object2* value4 = apArg1->m0;
-    if (value4->m1 == 0)
+    Object2* value4 = apArg1->isValidTutorialHUDMode;
+    if (value4->hasValue == 0)
     {
         Object2* value = value4;
-        (&value4->m0)[0] = value4->m8->m74;
-        value->m1 = 1;
+        (&value4->AlignedBuffer)[0] = value4->Functor->TutorialTextModes_bCanBeVisible;
+        value->hasValue = 1;
         value4 = value;
     }
-    if (value4->m0 != 0)
+    if (value4->AlignedBuffer != 0)
     {
-        Object4* value6 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        Object4* value6 = apArg1->showingFeaturedItemVaultBoy;
+        if (apArg1->showingFeaturedItemVaultBoy->hasValue == 0)
         {
-            Object4* value5 = apArg1->m8;
-            value5->m0 = HUDNotificationsModel_lambda_1beeb77a_operator_call(&apArg1->m8->m8);
-            if (value5->m1 == 0)
+            Object4* value5 = apArg1->showingFeaturedItemVaultBoy;
+            value5->AlignedBuffer = HUDNotificationsModel_lambda_1beeb77a_operator_call(&apArg1->showingFeaturedItemVaultBoy->Functor);
+            if (value5->hasValue == 0)
             {
-                value5->m1 = 1;
+                value5->hasValue = 1;
             }
             value6 = value5;
         }
-        if (value6->m0 == 0)
+        if (value6->AlignedBuffer == 0)
         {
-            Object5* value10 = apArg1->m10;
-            if (apArg1->m10->m1 == 0)
+            Object5* value10 = apArg1->isValidQuestUpdateMode;
+            if (apArg1->isValidQuestUpdateMode->hasValue == 0)
             {
-                Object5* value7 = apArg1->m10;
-                apArg1->m10->m0 = apArg1->m10->m8->m34;
-                value7->m1 = 1;
+                Object5* value7 = apArg1->isValidQuestUpdateMode;
+                apArg1->isValidQuestUpdateMode->AlignedBuffer = apArg1->isValidQuestUpdateMode->Functor->QuestUpdateModes_bCanBeVisible;
+                value7->hasValue = 1;
                 value10 = value7;
             }
             void* value13 = value6;
-            if (value10->m0 != 0)
+            if (value10->AlignedBuffer != 0)
             {
-                Object7* value12 = apArg1->m18;
-                if (apArg1->m18->m1 == 0)
+                Object7* value12 = apArg1->currentlyShowingQuestVaultBoy;
+                if (apArg1->currentlyShowingQuestVaultBoy->hasValue == 0)
                 {
-                    Object7* value11 = apArg1->m18;
-                    value11->m0 = HUDNotificationsModel_lambda_f313a7d9_operator_call(&apArg1->m18->m8, value10);
-                    if (value11->m1 == 0)
+                    Object7* value11 = apArg1->currentlyShowingQuestVaultBoy;
+                    value11->AlignedBuffer = HUDNotificationsModel_lambda_f313a7d9_operator_call(&apArg1->currentlyShowingQuestVaultBoy->Functor, value10);
+                    if (value11->hasValue == 0)
                     {
-                        value11->m1 = 1;
+                        value11->hasValue = 1;
                     }
                     value12 = value11;
                 }
-                if (value12->m0 != 0)
+                if (value12->AlignedBuffer != 0)
                 {
                     return false;
                 }
                 value13 = value12;
             }
-            Object8* value17 = apArg1->m20;
-            if (apArg1->m20->m1 == 0)
+            Object8* value17 = apArg1->isValidMessageMode;
+            if (apArg1->isValidMessageMode->hasValue == 0)
             {
-                Object8* value14 = apArg1->m20;
-                apArg1->m20->m0 = apArg1->m20->m8->m94;
-                value14->m1 = 1;
+                Object8* value14 = apArg1->isValidMessageMode;
+                apArg1->isValidMessageMode->AlignedBuffer = apArg1->isValidMessageMode->Functor->MessagesModes_bCanBeVisible;
+                value14->hasValue = 1;
                 value17 = value14;
             }
             void* value20 = value13;
-            if (value17->m0 != 0)
+            if (value17->AlignedBuffer != 0)
             {
-                Object10* value19 = apArg1->m28;
-                if (apArg1->m28->m1 == 0)
+                Object10* value19 = apArg1->hasHUDMessages;
+                if (apArg1->hasHUDMessages->hasValue == 0)
                 {
-                    Object10* value18 = apArg1->m28;
-                    value18->m0 = HUDNotificationsModel_lambda_a798ac73_operator_call(&apArg1->m28->m8, value17);
-                    if (value18->m1 == 0)
+                    Object10* value18 = apArg1->hasHUDMessages;
+                    value18->AlignedBuffer = HUDNotificationsModel_lambda_a798ac73_operator_call(&apArg1->hasHUDMessages->Functor, value17);
+                    if (value18->hasValue == 0)
                     {
-                        value18->m1 = 1;
+                        value18->hasValue = 1;
                     }
                     value19 = value18;
                 }
-                if (value19->m0 != 0)
+                if (value19->AlignedBuffer != 0)
                 {
                     return false;
                 }
@@ -1440,12 +1440,12 @@ bool HUDNotificationsModel_lambda_00dd95b4_operator_call(Object* apArg1)
 namespace ns_HUDNotificationsModel_lambda_ac7b54ec_operator_call {
 // src: reasoned name. An object whose first field is its name text.
 struct NamedText {
-    const char* name;  // 00
+    const char* nextHelpMessage;  // 00
 };
 
 // src: modding community (BSFixedString: one pooled string handle).
 struct PooledName {
-    void* handle;  // 00
+    void* pData;  // 00
 };
 
 void BSFixedString_ctor_2(PooledName* string, const char* text);  // BSFixedString's constructor from text
@@ -1453,7 +1453,7 @@ void BSFixedString_ctor_2(PooledName* string, const char* text);  // BSFixedStri
 // src: reasoned name. Makes a BSFixedString of the object's name in the result and returns it.
 PooledName* HUDNotificationsModel_lambda_ac7b54ec_operator_call(const NamedText* object, PooledName* result)
 {
-    BSFixedString_ctor_2(result, object->name);
+    BSFixedString_ctor_2(result, object->nextHelpMessage);
     return result;
 }
 }   // namespace ns_HUDNotificationsModel_lambda_ac7b54ec_operator_call
@@ -1485,24 +1485,24 @@ public:
 };
 
 // src: reasoned name. An object with a flag byte at +0xc8 kept under its spin lock at +0xd0.
-struct LockedFlagOwner_d0_c8 {
+struct HUDNotificationsModel {
     char unk000[0xc8];
-    bool flag;  // C8
+    bool TutorialText_OptionalValue_hasValue;  // C8
     char unk0C9[0x7];
-    BSSpinLock lock;  // D0
+    BSSpinLock TutorialText_DataLock;  // D0
 };
 
 // src: reasoned name. A functor holding the object.
 struct LockedFlagReader_d0_c8 {
-    LockedFlagOwner_d0_c8* owner;  // 00
+    HUDNotificationsModel* __this;  // 00
 };
 
 // src: reasoned name (one instance of a functor template). Reads the owner's flag under its lock.
 bool HUDNotificationsModel_lambda_f9bdea5a_operator_call(LockedFlagReader_d0_c8* reader)
 {
-    LockedFlagOwner_d0_c8* owner = reader->owner;
-    BSAutoSpinLock locker(&owner->lock);
-    return owner->flag;
+    HUDNotificationsModel* owner = reader->__this;
+    BSAutoSpinLock locker(&owner->TutorialText_DataLock);
+    return owner->TutorialText_OptionalValue_hasValue;
 }
 }   // namespace ns_HUDNotificationsModel_lambda_f9bdea5a_operator_call
 
@@ -1534,10 +1534,10 @@ struct Cached
     bool known;
 };
 
-struct CountOwner
+struct HUDNotificationsModel
 {
     uint8_t unknown000[0xa8];
-    uint32_t count;
+    uint32_t NotificationsA_iSize;
 };
 
 struct CachedCount : Cached<uint32_t>
@@ -1545,11 +1545,11 @@ struct CachedCount : Cached<uint32_t>
     uint32_t Get()
     {
         if (!known)
-            Emplace(owner->count);
+            Emplace(Functor->NotificationsA_iSize);
         return value;
     }
 
-    CountOwner* owner;
+    HUDNotificationsModel* Functor;
 };
 
 struct CachedFlag : Cached<bool>
@@ -1557,11 +1557,11 @@ struct CachedFlag : Cached<bool>
     bool Get()
     {
         if (!known)
-            Assign(source->Get() > 0);
+            Assign(Functor->Get() > 0);
         return value;
     }
 
-    CachedCount* source;
+    CachedCount* Functor;
 };
 
 struct TargetPart
@@ -1571,44 +1571,44 @@ struct TargetPart
 
 bool nsHUDNotifications_IsQuestNotification(TargetPart* part);
 
-struct PartOwner
+struct nsHUDTypes_NotificationInfo
 {
     uint8_t unknown000[0x30];
-    TargetPart part;
+    TargetPart MessageType;
 };
 
 struct TargetHolder
 {
     uint8_t unknown000[0x98];
-    PartOwner* owner;
+    nsHUDTypes_NotificationInfo* NotificationsA_pBuffer;
 };
 
 struct FlagTest
 {
     bool HUDNotificationsModel_lambda_e1192457_operator_call();
 
-    CachedFlag* flag;
-    TargetHolder* target;
+    CachedFlag* hasNotifications;
+    TargetHolder* __this;
 };
 
 bool FlagTest::HUDNotificationsModel_lambda_e1192457_operator_call()
 {
-    return flag->Get() && nsHUDNotifications_IsQuestNotification(&target->owner->part);
+    return hasNotifications->Get() && nsHUDNotifications_IsQuestNotification(&__this->NotificationsA_pBuffer->MessageType);
 }
 }   // namespace ns_HUDNotificationsModel_lambda_e1192457_operator_call
 
 // @f4 0x140a67760  game/interface/hud/HUDNotificationsModel.cpp:185
 namespace ns_HUDNotificationsModel_lambda_5a4d9b69_operator_call {
 // HUDNotificationsModel data used by the cached notification count.  // src: PDB 1.10.155
-struct NotificationModel
+struct HUDNotificationsModel
 {
-    unsigned __int64 unk00, unk08, unk10, unk18;
-    unsigned __int64 unk20, unk28, unk30, unk38;
-    unsigned __int64 unk40, unk48, unk50, unk58;
-    unsigned __int64 unk60, unk68, unk70, unk78;
-    unsigned __int64 unk80, unk88, unk90, unk98;
+    unsigned __int64 unk00, unk08, unk10, QuestUpdateModes_ValidHUDModesA_pBuffer;
+    unsigned __int64 unk20, unk28, unk30, ExperienceMeterModes_ValidHUDModesA_pBuffer;
+    unsigned __int64 unk40, unk48, unk50, TutorialTextModes_ValidHUDModesA_pBuffer;
+    unsigned __int64 unk60, unk68, unk70, MessagesModes_ValidHUDModesA_pBuffer;
+    unsigned __int64 unk80, unk88, unk90, NotificationsA_pBuffer;
     unsigned __int64 unkA0;
-    unsigned int notificationCount; // +0xa8
+    unsigned int NotificationsA_iSize; // +0xa8
 };
 
 // The cached flag is published after its value, so a reader that sees the
@@ -1622,30 +1622,30 @@ union ValueFlag
 // BSTOptional<unsigned int> with the lambda that computes the count.  // src: PDB 1.10.155
 struct NotificationCountCache
 {
-    unsigned int count;            // AlignedBuffer._Val, +0
-    ValueFlag flag;                // hasValue, +4
-    NotificationModel* model;      // Functor.__this, +8
+    unsigned int AlignedBuffer;            // AlignedBuffer._Val, +0
+    ValueFlag hasValue;                // hasValue, +4
+    HUDNotificationsModel* Functor;      // Functor.__this, +8
 };
 
 // BSTOptional<bool> with the lambda that consumes the count.  // src: PDB 1.10.155
 struct HasNotificationsCache
 {
-    bool hasNotifications;         // AlignedBuffer._Val, +0
+    bool AlignedBuffer;         // AlignedBuffer._Val, +0
     bool hasValue;                 // +1
-    NotificationCountCache* countCache; // Functor.numNotifications, +8
+    NotificationCountCache* Functor; // Functor.numNotifications, +8
 };
 
 struct NotificationOwner // HUDNotificationsModel  // src: PDB 1.10.155
 {
     char pad[0x98];
-    const char* objectiveName; // +0x98
+    const char* NotificationsA_pBuffer; // +0x98
 };
 
 // capture object of <lambda_5a4d9b6998c55d50b8bbb597146f5757>  // src: PDB 1.10.155
 struct NotificationLambda
 {
     HasNotificationsCache* hasNotifications;
-    NotificationOwner* owner; // __this
+    NotificationOwner* __this; // __this
 };
 
 bool nsHUDNotifications_IsObjectiveNotification(const char* name); // nsHUDNotifications::IsObjectiveNotification  // src: PDB 1.10.155
@@ -1656,18 +1656,18 @@ bool HUDNotificationsModel_lambda_5a4d9b69_operator_call(NotificationLambda* ctx
     HasNotificationsCache* state = ctx->hasNotifications;
     if (state->hasValue == 0)
     {
-        NotificationCountCache* cache = state->countCache;
-        if (cache->flag.hasValue == 0)
+        NotificationCountCache* cache = state->Functor;
+        if (cache->hasValue.hasValue == 0)
         {
-            cache->count = cache->model->notificationCount;
-            cache->flag.published = true;
+            cache->AlignedBuffer = cache->Functor->NotificationsA_iSize;
+            cache->hasValue.published = true;
         }
         bool wasUnchecked = state->hasValue == 0;
-        state->hasNotifications = cache->count > 0;
+        state->AlignedBuffer = cache->AlignedBuffer > 0;
         if (wasUnchecked)
             state->hasValue = true;
     }
-    return state->hasNotifications && nsHUDNotifications_IsObjectiveNotification(ctx->owner->objectiveName + 0x30);
+    return state->AlignedBuffer && nsHUDNotifications_IsObjectiveNotification(ctx->__this->NotificationsA_pBuffer + 0x30);
 }
 }   // namespace ns_HUDNotificationsModel_lambda_5a4d9b69_operator_call
 
@@ -1699,10 +1699,10 @@ struct Cached
     bool known;
 };
 
-struct CountOwner
+struct HUDNotificationsModel
 {
     uint8_t unknown000[0xa8];
-    uint32_t count;
+    uint32_t NotificationsA_iSize;
 };
 
 struct CachedCount : Cached<uint32_t>
@@ -1710,11 +1710,11 @@ struct CachedCount : Cached<uint32_t>
     uint32_t Get()
     {
         if (!known)
-            Emplace(owner->count);
+            Emplace(Functor->NotificationsA_iSize);
         return value;
     }
 
-    CountOwner* owner;
+    HUDNotificationsModel* Functor;
 };
 
 struct CachedFlag : Cached<bool>
@@ -1722,11 +1722,11 @@ struct CachedFlag : Cached<bool>
     bool Get()
     {
         if (!known)
-            Assign(source->Get() > 0);
+            Assign(Functor->Get() > 0);
         return value;
     }
 
-    CachedCount* source;
+    CachedCount* Functor;
 };
 
 struct TargetPart
@@ -1736,29 +1736,29 @@ struct TargetPart
 
 bool nsHUDNotifications_IsLocationDiscoveredNotification(TargetPart* part);
 
-struct PartOwner
+struct nsHUDTypes_NotificationInfo
 {
     uint8_t unknown000[0x30];
-    TargetPart part;
+    TargetPart MessageType;
 };
 
 struct TargetHolder
 {
     uint8_t unknown000[0x98];
-    PartOwner* owner;
+    nsHUDTypes_NotificationInfo* NotificationsA_pBuffer;
 };
 
 struct FlagTest
 {
     bool HUDNotificationsModel_lambda_b38698cc_operator_call();
 
-    CachedFlag* flag;
-    TargetHolder* target;
+    CachedFlag* hasNotifications;
+    TargetHolder* __this;
 };
 
 bool FlagTest::HUDNotificationsModel_lambda_b38698cc_operator_call()
 {
-    return flag->Get() && nsHUDNotifications_IsLocationDiscoveredNotification(&target->owner->part);
+    return hasNotifications->Get() && nsHUDNotifications_IsLocationDiscoveredNotification(&__this->NotificationsA_pBuffer->MessageType);
 }
 }   // namespace ns_HUDNotificationsModel_lambda_b38698cc_operator_call
 
@@ -1770,21 +1770,21 @@ struct Type2_8;
 
 struct Object
 {
-	Type1_0* p0;
-	Type2_8* p8;
+	Type1_0* showingTutorial;
+	Type2_8* showingQuestVignette;
 };
 
 struct Member8_Type1_0
 {
-	char data[0x8];
+	char __this[0x8];
 };
 
 struct Type1_0
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
-	Member8_Type1_0 k8;
+	Member8_Type1_0 Functor;
 };
 
 struct Member8_Type2_8
@@ -1794,8 +1794,8 @@ struct Member8_Type2_8
 
 struct Type2_8
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type2_8 k8;
 };
@@ -1805,29 +1805,29 @@ unsigned char HUDNotificationsModel_lambda_e1192457_operator_call(void*);
 
 unsigned char HUDNotificationsModel_lambda_8228188a_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->p0;
-	if (!v0->u1)
+	Type1_0* v0 = apThis->showingTutorial;
+	if (!v0->hasValue)
 	{
-	unsigned char r0 = HUDNotificationsModel_lambda_f9bdea5a_operator_call(&v0->k8);
-	v0->u0 = (unsigned char)r0;
-	if (!v0->u1)
+	unsigned char r0 = HUDNotificationsModel_lambda_f9bdea5a_operator_call(&v0->Functor);
+	v0->AlignedBuffer = (unsigned char)r0;
+	if (!v0->hasValue)
 	{
-	v0->u1 = 1;
+	v0->hasValue = 1;
 	}
 	}
-	if (v0->u0)
+	if (v0->AlignedBuffer)
 	{
-	Type2_8* v1 = apThis->p8;
-	if (!v1->u1)
+	Type2_8* v1 = apThis->showingQuestVignette;
+	if (!v1->hasValue)
 	{
-	unsigned char r1 = HUDNotificationsModel_lambda_e1192457_operator_call(&apThis->p8->k8);
-	v1->u0 = (unsigned char)r1;
-	if (!v1->u1)
+	unsigned char r1 = HUDNotificationsModel_lambda_e1192457_operator_call(&apThis->showingQuestVignette->k8);
+	v1->AlignedBuffer = (unsigned char)r1;
+	if (!v1->hasValue)
 	{
-	v1->u1 = 1;
+	v1->hasValue = 1;
 	}
 	}
-	if (v1->u0)
+	if (v1->AlignedBuffer)
 	{
 	return 1;
 	}
@@ -1841,7 +1841,7 @@ namespace ns_HUDNotificationsModel_lambda_3d999aff_operator_call {
 struct Object;
 struct Object2;
 struct Object3;
-struct Object4;
+struct HUDNotificationsModel;
 struct Object5;
 struct Object6;
 struct Object7;
@@ -1850,117 +1850,117 @@ struct Object9;
 
 struct Object
 {
-    Object2* m0;
-    Object5* m8;
-    Object7* m10;
-    Object9* m18;
+    Object2* hasNotifications;
+    Object5* postDisplayCooldown;
+    Object7* isValidQuestUpdateMode;
+    Object9* tutorialBlockingQuestNotification;
 };
 
 struct Object2
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad2[0x6];
-    Object3* m8;
+    Object3* Functor;
 };
 
 struct Object3
 {
-    unsigned int m0;
-    unsigned char m4;
+    unsigned int AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad5[0x3];
-    Object4* m8;
+    HUDNotificationsModel* Functor;
 };
 
-struct Object4
+struct HUDNotificationsModel
 {
     uint8_t pad0[0xa8];
-    int ma8;
+    int NotificationsA_iSize;
 };
 
 struct Object5
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad2[0x6];
-    Object6* m8;
+    Object6* Functor;
 };
 
 struct Object6
 {
     uint8_t pad0[0x1bc];
-    unsigned char m1bc;
+    unsigned char PostDisplayCooldownTimer_IsActive;
 };
 
 struct Object7
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad2[0x6];
-    Object8* m8;
+    Object8* Functor;
 };
 
 struct Object8
 {
     uint8_t pad0[0x34];
-    unsigned char m34;
+    unsigned char QuestUpdateModes_bCanBeVisible;
 };
 
 struct Object9
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad2[0x6];
-    unsigned char m8;
+    unsigned char Functor[0x10];
 };
 
 unsigned char HUDNotificationsModel_lambda_8228188a_operator_call(void*);
 
 bool HUDNotificationsModel_lambda_3d999aff_operator_call(Object* apArg1)
 {
-    Object2* p0 = apArg1->m0;
-    if (p0->m1 == 0)
+    Object2* p0 = apArg1->hasNotifications;
+    if (p0->hasValue == 0)
     {
-        Object3* p08 = p0->m8;
-        if (p08->m4 == 0)
+        Object3* p08 = p0->Functor;
+        if (p08->hasValue == 0)
         {
-            (&p08->m0)[0] = p08->m8->ma8;
-            p08->m4 = 1;
+            (&p08->AlignedBuffer)[0] = p08->Functor->NotificationsA_iSize;
+            p08->hasValue = 1;
         }
-        p0->m0 = (p08->m0 > 0);
-        if (p0->m1 == 0)
+        p0->AlignedBuffer = (p08->AlignedBuffer > 0);
+        if (p0->hasValue == 0)
         {
-            p0->m1 = 1;
+            p0->hasValue = 1;
         }
     }
-    if (p0->m0 != 0)
+    if (p0->AlignedBuffer != 0)
     {
-        Object5* p8 = apArg1->m8;
-        if (p8->m1 == 0)
+        Object5* p8 = apArg1->postDisplayCooldown;
+        if (p8->hasValue == 0)
         {
-            (&p8->m0)[0] = p8->m8->m1bc;
-            p8->m1 = 1;
+            (&p8->AlignedBuffer)[0] = p8->Functor->PostDisplayCooldownTimer_IsActive;
+            p8->hasValue = 1;
         }
-        if (p8->m0 == 0)
+        if (p8->AlignedBuffer == 0)
         {
-            Object7* p10 = apArg1->m10;
-            if (p10->m1 == 0)
+            Object7* p10 = apArg1->isValidQuestUpdateMode;
+            if (p10->hasValue == 0)
             {
-                (&p10->m0)[0] = p10->m8->m34;
-                p10->m1 = 1;
+                (&p10->AlignedBuffer)[0] = p10->Functor->QuestUpdateModes_bCanBeVisible;
+                p10->hasValue = 1;
             }
-            if (p10->m0 != 0)
+            if (p10->AlignedBuffer != 0)
             {
-                Object9* p18 = apArg1->m18;
-                if (p18->m1 == 0)
+                Object9* p18 = apArg1->tutorialBlockingQuestNotification;
+                if (p18->hasValue == 0)
                 {
-                    p18->m0 = HUDNotificationsModel_lambda_8228188a_operator_call(&p18->m8);
-                    if (p18->m1 == 0)
+                    p18->AlignedBuffer = HUDNotificationsModel_lambda_8228188a_operator_call(p18->Functor);
+                    if (p18->hasValue == 0)
                     {
-                        p18->m1 = 1;
+                        p18->hasValue = 1;
                     }
                 }
-                if (p18->m0 == 0)
+                if (p18->AlignedBuffer == 0)
                 {
                     return true;
                 }
@@ -1974,7 +1974,7 @@ bool HUDNotificationsModel_lambda_3d999aff_operator_call(Object* apArg1)
 // @f4 0x140a67a20  game/interface/hud/HUDNotificationsModel.cpp:206
 namespace ns_HUDNotificationsModel_lambda_7e4df549_operator_call {
 struct Object;
-struct Object2;
+struct HUDNotificationsModel;
 struct Object3;
 struct Object4;
 struct Object5;
@@ -1982,46 +1982,46 @@ struct Object6;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object3* m8; // +0x8
-    Object4* m10; // +0x10
-    Object5* m18; // +0x18
+    HUDNotificationsModel* __this; // +0x0
+    Object3* showingTutorial; // +0x8
+    Object4* hasHUDMessages; // +0x10
+    Object5* isValidMessageMode; // +0x18
 };
 
-struct Object2
+struct HUDNotificationsModel
 {
     uint8_t pad0[0xa8];
-    int ma8; // +0xa8
+    int NotificationsA_iSize; // +0xa8
 };
 
 struct Object3
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    void* Functor; // +0x8
 };
 
 struct Object4
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    void* Functor; // +0x8
 };
 
 struct Object5
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    Object6* m8; // +0x8
+    Object6* Functor; // +0x8
 };
 
 struct Object6
 {
     uint8_t pad0[0x94];
-    unsigned char m94; // +0x94
+    unsigned char MessagesModes_bCanBeVisible; // +0x94
 };
 
 unsigned char HUDNotificationsModel_IsShowingXP(void*);
@@ -2030,47 +2030,47 @@ unsigned char HUDNotificationsModel_lambda_f9bdea5a_operator_call(void*);
 
 bool HUDNotificationsModel_lambda_7e4df549_operator_call(Object* apArg1)
 {
-    unsigned char result = HUDNotificationsModel_IsShowingXP(apArg1->m0);
-    if (result == 0 && apArg1->m0->ma8 == 0)
+    unsigned char result = HUDNotificationsModel_IsShowingXP(apArg1->__this);
+    if (result == 0 && apArg1->__this->NotificationsA_iSize == 0)
     {
-        Object3* value4 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        Object3* value4 = apArg1->showingTutorial;
+        if (apArg1->showingTutorial->hasValue == 0)
         {
-            Object3* value2 = apArg1->m8;
-            unsigned char result2 = HUDNotificationsModel_lambda_f9bdea5a_operator_call(&apArg1->m8->m8);
-            value2->m0 = result2;
-            if (value2->m1 == 0)
+            Object3* value2 = apArg1->showingTutorial;
+            unsigned char result2 = HUDNotificationsModel_lambda_f9bdea5a_operator_call(&apArg1->showingTutorial->Functor);
+            value2->AlignedBuffer = result2;
+            if (value2->hasValue == 0)
             {
-                value2->m1 = 1;
+                value2->hasValue = 1;
             }
             value4 = value2;
         }
         void* value12 = value4;
-        if (value4->m0 == 0)
+        if (value4->AlignedBuffer == 0)
         {
-            Object4* value7 = apArg1->m10;
-            if (apArg1->m10->m1 == 0)
+            Object4* value7 = apArg1->hasHUDMessages;
+            if (apArg1->hasHUDMessages->hasValue == 0)
             {
-                Object4* value5 = apArg1->m10;
-                unsigned char result3 = HUDNotificationsModel_lambda_a798ac73_operator_call(&apArg1->m10->m8);
-                value5->m0 = result3;
-                if (value5->m1 == 0)
+                Object4* value5 = apArg1->hasHUDMessages;
+                unsigned char result3 = HUDNotificationsModel_lambda_a798ac73_operator_call(&apArg1->hasHUDMessages->Functor);
+                value5->AlignedBuffer = result3;
+                if (value5->hasValue == 0)
                 {
-                    value5->m1 = 1;
+                    value5->hasValue = 1;
                 }
                 value7 = value5;
             }
-            if (value7->m0 == 0)
+            if (value7->AlignedBuffer == 0)
             {
-                Object5* value11 = apArg1->m18;
-                if (apArg1->m18->m1 == 0)
+                Object5* value11 = apArg1->isValidMessageMode;
+                if (apArg1->isValidMessageMode->hasValue == 0)
                 {
-                    Object5* value8 = apArg1->m18;
-                    apArg1->m18->m0 = apArg1->m18->m8->m94;
-                    value8->m1 = 1;
+                    Object5* value8 = apArg1->isValidMessageMode;
+                    apArg1->isValidMessageMode->AlignedBuffer = apArg1->isValidMessageMode->Functor->MessagesModes_bCanBeVisible;
+                    value8->hasValue = 1;
                     value11 = value8;
                 }
-                if (value11->m0 != 0)
+                if (value11->AlignedBuffer != 0)
                 {
                     return true;
                 }
@@ -2121,7 +2121,7 @@ struct NotificationInfo {
 
 // Capture of HUDNotificationsModel::ProcessEvent's notification lambda.  src: PDB 1.10.155
 struct NotificationCapture {
-    void* model;                        // +0x00  HUDNotificationsModel
+    void* __this;                        // +0x00  HUDNotificationsModel
     const HUDNotificationEvent* arEvent; // +0x08
     bool* addToExisting;                 // +0x10
 };
@@ -2240,27 +2240,27 @@ bool HUDNotificationsModel_lambda_58f7649e_helper_func_cdecl(void* aHandle) {
 namespace ns_BSTObjectArena_Add_ExperienceModelData {
 // Arena-backed entry list.  src: reasoned from BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve (bump allocator,
 // count at +0x30) and ExperienceModelData_ctor (fills a 0x28-byte entry).
-struct EntryArena {
-    void* block00;
-    void* block08;
-    void* block10;
-    void* block18;
-    void* block20;
-    void* block28;
-    uint32_t count;
+struct BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32 {
+    void* pHead;
+    void* ppTail;
+    void* pCurr;
+    void* pAvail;
+    void* pCurrAddPos;
+    void* pCurrHeadPos;
+    uint32_t Size;
 };
 
 struct EntryData;
 
-void* BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve(EntryArena* arena);
+void* BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve(BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32* arena);
 void ExperienceModelData_ctor(void* entry, const EntryData* data);
 
-int BSTObjectArena_Add_ExperienceModelData(EntryArena* arena, const EntryData* aP0)
+int BSTObjectArena_Add_ExperienceModelData(BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32* arena, const EntryData* aP0)
 {
     void* entry = BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Reserve(arena);
     if (entry)
         ExperienceModelData_ctor(entry, aP0);
-    return arena->count - 1;
+    return arena->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_ExperienceModelData
 
@@ -2293,7 +2293,7 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
-class Obj
+class BSTValueEventSource_HUDTutorialTextEvent
 {
 public:
     bool ConditionalClearValue_BSTValueEventSource_HUDTutorialTextEvent(uint32_t useLock);
@@ -2301,18 +2301,18 @@ public:
 
     void* vtable;           // 0x00
     char pad08[8];
-    uint8_t ready;          // 0x10
+    uint8_t OptionalValue_hasValue;          // 0x10
     char pad11[7];
-    BSSpinLock lock;        // 0x18
+    BSSpinLock DataLock;        // 0x18
 };
 
-bool Obj::ConditionalClearValue_BSTValueEventSource_HUDTutorialTextEvent(uint32_t aeCondition)
+bool BSTValueEventSource_HUDTutorialTextEvent::ConditionalClearValue_BSTValueEventSource_HUDTutorialTextEvent(uint32_t aeCondition)
 {
     if (aeCondition) {
         uint8_t isReady;
         {
-            BSAutoLock guard(&lock);
-            isReady = ready;
+            BSAutoLock guard(&DataLock);
+            isReady = OptionalValue_hasValue;
         }
         if (!isReady)
             return false;
@@ -2330,12 +2330,12 @@ extern void BSFixedString_dtor(BSFixedString*) throw();
 extern void BSFixedStringCS_dtor(BSFixedStringCS*) throw();
 
 class BSFixedString {
-    const void* entry;
+    const void* pData;
 public:
     ~BSFixedString() { BSFixedString_dtor(this); }
 };
 class BSFixedStringCS {
-    const void* entry;
+    const void* pData;
 public:
     ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
 };
@@ -2400,17 +2400,17 @@ int32_t Find_HUDNotificationEvent_ArrayEqualFunctor(BSTPointerArray* arArray, vo
 
 // @f4 0x140a68640  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDNotificationEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HUDNotificationEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HUDNotificationEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HUDNotificationEvent(BSTArray_BSTEventSink_HUDNotificationEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2438,17 +2438,17 @@ int32_t Find_BSTValueRequestEvent_CanDisplayNextHUDObjective_ArrayEqualFunctor(B
 
 // @f4 0x140a686e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDObjective {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDObjective(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDObjective(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2476,17 +2476,17 @@ int32_t Find_BSTValueRequestEvent_HUDNotificationDisplayEvent_ArrayEqualFunctor(
 
 // @f4 0x140a68780  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDNotificationDisplayEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2514,17 +2514,17 @@ int32_t Find_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ArrayEqualFunctor(BST
 
 // @f4 0x140a68820  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDObjectiveDisplayEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2552,17 +2552,17 @@ int32_t Find_BSTValueRequestEvent_HUDTutorialTextEvent_ArrayEqualFunctor(BSTPoin
 
 // @f4 0x140a688c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDTutorialTextEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2590,17 +2590,17 @@ int32_t Find_BSTValueRequestEvent_ShowingExperienceEvent_ArrayEqualFunctor(BSTPo
 
 // @f4 0x140a68960  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingExperienceEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2628,17 +2628,17 @@ int32_t Find_CanDisplayNextHUDObjective_ArrayEqualFunctor(BSTPointerArray* arArr
 
 // @f4 0x140a68a00  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CanDisplayNextHUDObjective {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_CanDisplayNextHUDObjective__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_CanDisplayNextHUDObjective(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_CanDisplayNextHUDObjective(BSTArray_BSTEventSink_CanDisplayNextHUDObjective__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2666,17 +2666,17 @@ int32_t Find_HUDExperienceUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray
 
 // @f4 0x140a68aa0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDExperienceUpdateEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HUDExperienceUpdateEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HUDExperienceUpdateEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HUDExperienceUpdateEvent(BSTArray_BSTEventSink_HUDExperienceUpdateEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2704,17 +2704,17 @@ int32_t Find_HUDNotificationDisplayEvent_ArrayEqualFunctor(BSTPointerArray* arAr
 
 // @f4 0x140a68b40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDNotificationDisplayEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HUDNotificationDisplayEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HUDNotificationDisplayEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HUDNotificationDisplayEvent(BSTArray_BSTEventSink_HUDNotificationDisplayEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2779,17 +2779,17 @@ int32_t Find_HUDTutorialTextEvent_ArrayEqualFunctor(BSTPointerArray* arArray, vo
 
 // @f4 0x140a68c80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDTutorialTextEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HUDTutorialTextEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HUDTutorialTextEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HUDTutorialTextEvent(BSTArray_BSTEventSink_HUDTutorialTextEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2817,17 +2817,17 @@ int32_t Find_ShowingExperienceEvent_ArrayEqualFunctor(BSTPointerArray* arArray, 
 
 // @f4 0x140a68d20  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ShowingExperienceEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_ShowingExperienceEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_ShowingExperienceEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_ShowingExperienceEvent(BSTArray_BSTEventSink_ShowingExperienceEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2854,47 +2854,47 @@ struct Info
     unsigned char pad40[0x30];
 };
 
-struct Array
+struct BSTArray_nsHUDTypes_NotificationInfo
 {
-    Info* data;
-    unsigned int cap;
+    Info* pBuffer;
+    unsigned int iAllocSize;
     unsigned int pad;
-    unsigned int size;
+    unsigned int iSize;
 };
 
 struct HUDNotificationEvent
 {
     unsigned char pad00[0x10];
-    unsigned long long handle;
+    unsigned long long pQuest;
 };
 
 struct Functor
 {
-    void* field00;
-    HUDNotificationEvent* event;
-    bool* found;
+    void* __this;
+    HUDNotificationEvent* arEvent;
+    bool* addToExisting;
 };
 
 Event* HUDNotificationEvent_ctor_HUDNotificationsModel(Event* apDest, const void* apSrc);
 void BSTArray_Add_ObjectiveData(void* apArray, Event* apItem);
 
-int BSTArray_ForEachReverse_nsHUDTypes(Array* apThis, Functor& arFunctor)
+int BSTArray_ForEachReverse_nsHUDTypes(BSTArray_nsHUDTypes_NotificationInfo* apThis, Functor& arFunctor)
 {
     int result = 1;
-    for (int i = (int)apThis->size - 1; i >= 0; --i)
+    for (int i = (int)apThis->iSize - 1; i >= 0; --i)
     {
         if (result != 1)
         {
             break;
         }
-        Info& info = apThis->data[i];
-        if (info.handle == arFunctor.event->handle)
+        Info& info = apThis->pBuffer[i];
+        if (info.handle == arFunctor.arEvent->pQuest)
         {
             Event copy;
-            BSTArray_Add_ObjectiveData(info.events, HUDNotificationEvent_ctor_HUDNotificationsModel(&copy, arFunctor.event));
-            *arFunctor.found = true;
+            BSTArray_Add_ObjectiveData(info.events, HUDNotificationEvent_ctor_HUDNotificationsModel(&copy, arFunctor.arEvent));
+            *arFunctor.addToExisting = true;
         }
-        result = (*arFunctor.found == false);
+        result = (*arFunctor.addToExisting == false);
     }
     return result;
 }
@@ -3645,18 +3645,18 @@ bool IsInArray_HUDObjectiveDisplayEvent_ArrayEqualFunctor(PointerArray* arArray,
 // @f4 0x140a699b0  bscore/bstarrayalg.h:310
 struct SearchArray
 {
-    void** entries;
+    void** pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 bool IsInArray_BSTEventSink_HUDObjectiveDisplayEvent(SearchArray* array, SearchValue* target)
 {
-    uint32_t count = array->count;
+    uint32_t count = array->iSize;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
-        if (array->entries[i] == target->value)
+        if (array->pBuffer[i] == target->value)
             found = (int)i;
     }
     return found != -1;
@@ -3796,8 +3796,8 @@ struct Event;
 
 struct EventSource
 {
-    uint32_t lockOwner;
-    uint32_t lockDepth;
+    uint32_t mLock_OwningThread;
+    uint32_t mLock_uiLockCount;
 };
 
 struct EventRegistry
@@ -4238,17 +4238,17 @@ void* BSTCachedCalculation_lambda_09310c68_ctor(void* rcx, void* aFunctor)
 // src: reasoned name. A value with a cleared byte at +0x4 and a pointer at +0x8.
 struct FlaggedPointer_4_8 {
     char unk00[0x4];
-    bool flag;      // 4
+    bool hasValue;      // 4
     char unk5[0x3];
-    void* pointer;  // 8
+    void* Functor;  // 8
 };
 
 // src: reasoned name (one instance of a constructor, written out as a free function). Clears the flag, takes the
 // pointer the handle holds and returns the value.
 FlaggedPointer_4_8* BSTCachedCalculation_lambda_13219fb9_ctor(FlaggedPointer_4_8* value, void* const* aFunctor)
 {
-    value->flag = false;
-    value->pointer = *aFunctor;
+    value->hasValue = false;
+    value->Functor = *aFunctor;
     return value;
 }
 
@@ -4294,29 +4294,29 @@ void* BSTCachedCalculation_lambda_1beeb77a_ctor(void* rcx, void* aFunctor)
 namespace ns_BSTCachedCalculation_lambda_3d999aff_ctor {
 // src: reasoned name. A 32-byte value of four pointer-sized fields.
 struct FourWordValue {
-    void* word0;
-    void* word1;
-    void* word2;
-    void* word3;
+    void* hasNotifications;
+    void* postDisplayCooldown;
+    void* isValidQuestUpdateMode;
+    void* tutorialBlockingQuestNotification;
 };
 
 // src: reasoned name. A value with a cleared byte at +1 and the four words at +8.
 struct FlaggedFourWords {
-    uint8_t unk00;       // 00
-    bool flag;           // 01
+    uint8_t AlignedBuffer;       // 00
+    bool hasValue;           // 01
     char unk02[6];       // 02
-    FourWordValue value; // 08
+    FourWordValue Functor; // 08
 };
 
 // src: reasoned name (one instance of a constructor, written out as a free function). Clears the flag, copies the
 // four words field by field and returns the value.
 FlaggedFourWords* BSTCachedCalculation_lambda_3d999aff_ctor(FlaggedFourWords* value, const FourWordValue* aFunctor)
 {
-    value->flag = false;
-    value->value.word0 = aFunctor->word0;
-    value->value.word1 = aFunctor->word1;
-    value->value.word2 = aFunctor->word2;
-    value->value.word3 = aFunctor->word3;
+    value->hasValue = false;
+    value->Functor.hasNotifications = aFunctor->hasNotifications;
+    value->Functor.postDisplayCooldown = aFunctor->postDisplayCooldown;
+    value->Functor.isValidQuestUpdateMode = aFunctor->isValidQuestUpdateMode;
+    value->Functor.tutorialBlockingQuestNotification = aFunctor->tutorialBlockingQuestNotification;
     return value;
 }
 }   // namespace ns_BSTCachedCalculation_lambda_3d999aff_ctor
@@ -4344,29 +4344,29 @@ void* BSTCachedCalculation_lambda_41098087_ctor(void* rcx, void* aFunctor)
 namespace ns_BSTCachedCalculation_lambda_5a4d9b69_ctor {
 struct TargetStruct
 {
-    uint8_t unk00;
-    uint8_t unk01;
+    uint8_t AlignedBuffer;
+    uint8_t hasValue;
     uint8_t unk02;
     uint8_t unk03;
     uint8_t unk04;
     uint8_t unk05;
     uint8_t unk06;
     uint8_t unk07;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Functor_hasNotifications;
+    uint64_t Functor___this;
 };
 
 struct SourceStruct
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t hasNotifications;
+    uint64_t __this;
 };
 
 extern "C" TargetStruct* BSTCachedCalculation_lambda_5a4d9b69_ctor(TargetStruct* self, SourceStruct* aFunctor)
 {
-    self->unk01 = 0;
-    self->unk08 = aFunctor->unk00;
-    self->unk10 = aFunctor->unk08;
+    self->hasValue = 0;
+    self->Functor_hasNotifications = aFunctor->hasNotifications;
+    self->Functor___this = aFunctor->__this;
 
     return self;
 }
@@ -4395,29 +4395,29 @@ void* BSTCachedCalculation_lambda_7adbdffe_ctor(void* rcx, void* aFunctor)
 namespace ns_BSTCachedCalculation_lambda_7e4df549_ctor {
 // src: reasoned name. A 32-byte value of four pointer-sized fields.
 struct FourWordValue {
-    void* word0;
-    void* word1;
-    void* word2;
-    void* word3;
+    void* __this;
+    void* showingTutorial;
+    void* hasHUDMessages;
+    void* isValidMessageMode;
 };
 
 // src: reasoned name. A value with a cleared byte at +1 and the four words at +8.
 struct FlaggedFourWords {
-    uint8_t unk00;       // 00
-    bool flag;           // 01
+    uint8_t AlignedBuffer;       // 00
+    bool hasValue;           // 01
     char unk02[6];       // 02
-    FourWordValue value; // 08
+    FourWordValue Functor; // 08
 };
 
 // src: reasoned name (one instance of a constructor, written out as a free function). Clears the flag, copies the
 // four words field by field and returns the value.
 FlaggedFourWords* BSTCachedCalculation_lambda_7e4df549_ctor(FlaggedFourWords* value, const FourWordValue* aFunctor)
 {
-    value->flag = false;
-    value->value.word0 = aFunctor->word0;
-    value->value.word1 = aFunctor->word1;
-    value->value.word2 = aFunctor->word2;
-    value->value.word3 = aFunctor->word3;
+    value->hasValue = false;
+    value->Functor.__this = aFunctor->__this;
+    value->Functor.showingTutorial = aFunctor->showingTutorial;
+    value->Functor.hasHUDMessages = aFunctor->hasHUDMessages;
+    value->Functor.isValidMessageMode = aFunctor->isValidMessageMode;
     return value;
 }
 }   // namespace ns_BSTCachedCalculation_lambda_7e4df549_ctor
@@ -4426,29 +4426,29 @@ FlaggedFourWords* BSTCachedCalculation_lambda_7e4df549_ctor(FlaggedFourWords* va
 namespace ns_BSTCachedCalculation_lambda_8228188a_ctor {
 struct TargetStruct
 {
-    uint8_t unk00;
-    uint8_t unk01;
+    uint8_t AlignedBuffer;
+    uint8_t hasValue;
     uint8_t unk02;
     uint8_t unk03;
     uint8_t unk04;
     uint8_t unk05;
     uint8_t unk06;
     uint8_t unk07;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Functor_showingTutorial;
+    uint64_t Functor_showingQuestVignette;
 };
 
 struct SourceStruct
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t showingTutorial;
+    uint64_t showingQuestVignette;
 };
 
 extern "C" TargetStruct* BSTCachedCalculation_lambda_8228188a_ctor(TargetStruct* self, SourceStruct* aFunctor)
 {
-    self->unk01 = 0;
-    self->unk08 = aFunctor->unk00;
-    self->unk10 = aFunctor->unk08;
+    self->hasValue = 0;
+    self->Functor_showingTutorial = aFunctor->showingTutorial;
+    self->Functor_showingQuestVignette = aFunctor->showingQuestVignette;
 
     return self;
 }
@@ -4496,17 +4496,17 @@ void* BSTCachedCalculation_lambda_a798ac73_ctor(void* rcx, void* aFunctor)
 // src: reasoned name. A value with a cleared byte at +0x8 and a pointer at +0x10.
 struct FlaggedPointer_8_10 {
     char unk00[0x8];
-    bool flag;      // 8
+    bool hasValue;      // 8
     char unk9[0x7];
-    void* pointer;  // 10
+    void* Functor;  // 10
 };
 
 // src: reasoned name (one instance of a constructor, written out as a free function). Clears the flag, takes the
 // pointer the handle holds and returns the value.
 FlaggedPointer_8_10* BSTCachedCalculation_lambda_ac7b54ec_ctor(FlaggedPointer_8_10* value, void* const* aFunctor)
 {
-    value->flag = false;
-    value->pointer = *aFunctor;
+    value->hasValue = false;
+    value->Functor = *aFunctor;
     return value;
 }
 
@@ -4514,29 +4514,29 @@ FlaggedPointer_8_10* BSTCachedCalculation_lambda_ac7b54ec_ctor(FlaggedPointer_8_
 namespace ns_BSTCachedCalculation_lambda_b38698cc_ctor {
 struct TargetStruct
 {
-    uint8_t unk00;
-    uint8_t unk01;
+    uint8_t AlignedBuffer;
+    uint8_t hasValue;
     uint8_t unk02;
     uint8_t unk03;
     uint8_t unk04;
     uint8_t unk05;
     uint8_t unk06;
     uint8_t unk07;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Functor_hasNotifications;
+    uint64_t Functor___this;
 };
 
 struct SourceStruct
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t hasNotifications;
+    uint64_t __this;
 };
 
 extern "C" TargetStruct* BSTCachedCalculation_lambda_b38698cc_ctor(TargetStruct* self, SourceStruct* aFunctor)
 {
-    self->unk01 = 0;
-    self->unk08 = aFunctor->unk00;
-    self->unk10 = aFunctor->unk08;
+    self->hasValue = 0;
+    self->Functor_hasNotifications = aFunctor->hasNotifications;
+    self->Functor___this = aFunctor->__this;
 
     return self;
 }
@@ -4605,14 +4605,14 @@ struct BindingContext;
 
 struct BindingPayload
 {
-    Binding* binding;
-    BindingContext* context;
+    Binding* hasNotifications;
+    BindingContext* __this;
 };
 
 struct PendingBinding
 {
-    bool enabled;
-    bool complete;
+    bool AlignedBuffer;
+    bool hasValue;
     BindingPayload payload;
 
     PendingBinding* BSTCachedCalculation_lambda_e1192457_ctor(const BindingPayload& aFunctor);
@@ -4620,9 +4620,9 @@ struct PendingBinding
 
 PendingBinding* PendingBinding::BSTCachedCalculation_lambda_e1192457_ctor(const BindingPayload& aFunctor)
 {
-    complete = false;
-    payload.binding = aFunctor.binding;
-    payload.context = aFunctor.context;
+    hasValue = false;
+    payload.hasNotifications = aFunctor.hasNotifications;
+    payload.__this = aFunctor.__this;
     return this;
 }
 
@@ -4784,18 +4784,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A6A6E0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HUDNotificationEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A6A6E0();
+    BSTEventSource_HUDNotificationEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A6A6E0::LockedLists140A6A6E0() : flag(false)
+BSTEventSource_HUDNotificationEvent::BSTEventSource_HUDNotificationEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDNotificationEvent_ctor
@@ -4827,18 +4827,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A6A750 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A6A750();
+    BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A6A750::LockedLists140A6A750() : flag(false)
+BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective::BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_ctor
@@ -4870,18 +4870,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A6A7C0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A6A7C0();
+    BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A6A7C0::LockedLists140A6A7C0() : flag(false)
+BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent::BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_ctor
@@ -4913,18 +4913,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A6A830 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A6A830();
+    BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A6A830::LockedLists140A6A830() : flag(false)
+BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent::BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent_ctor
@@ -4961,25 +4961,25 @@ struct BSSpinLock {
     };
 };
 
-struct Object {
-    Object* BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_ctor();
+struct BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent {
+    BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent* BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_ctor();
 
-    BSSpinLock  lock;    // 00
-    Array first;   // 08
-    Array second;  // 20
-    Array third;   // 38
-    bool            flag;    // 50
+    BSSpinLock  mLock;    // 00
+    Array pSinksA;   // 08
+    Array pPendingRegistersA;  // 20
+    Array pPendingUnregistersA;   // 38
+    bool            cNotifying;    // 50
 };
 
-Object* Object::BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_ctor()
+BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent* BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent::BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_ctor()
 {
-    lock.owningThread = 0;
-    lock.lockCount = 0;
-    lock.state;  // read back once
-    first.Array::Array();
-    second.Array::Array();
-    third.Array::Array();
-    flag = false;
+    mLock.owningThread = 0;
+    mLock.lockCount = 0;
+    mLock.state;  // read back once
+    pSinksA.Array::Array();
+    pPendingRegistersA.Array::Array();
+    pPendingUnregistersA.Array::Array();
+    cNotifying = false;
     return this;
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_ctor
@@ -5011,18 +5011,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A6A910 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A6A910();
+    BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A6A910::LockedLists140A6A910() : flag(false)
+BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent::BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_ctor
@@ -5051,41 +5051,41 @@ struct BSSpinLock
 
 struct ListenerStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-struct ListenerArray
+struct BSTArray_BSTEventSink_CanDisplayNextHUDObjective__ptr
 {
     ListenerStorage storage;
     uint32_t count;
 };
 
-struct EventSource
+struct BSTEventSource_CanDisplayNextHUDObjective
 {
-    BSSpinLock lock;
-    ListenerArray listeners;
-    ListenerArray pendingAdds;
-    ListenerArray pendingRemoves;
-    bool dispatching;
+    BSSpinLock mLock;
+    BSTArray_BSTEventSink_CanDisplayNextHUDObjective__ptr pSinksA;
+    BSTArray_BSTEventSink_CanDisplayNextHUDObjective__ptr pPendingRegistersA;
+    BSTArray_BSTEventSink_CanDisplayNextHUDObjective__ptr pPendingUnregistersA;
+    bool cNotifying;
 };
 
 void BSTArrayHeapAllocator_ctor(ListenerStorage* storage);
 void BSTArrayBase_ctor(uint32_t* count);
 
-inline void InitializeListeners(ListenerArray& listeners)
+inline void InitializeListeners(BSTArray_BSTEventSink_CanDisplayNextHUDObjective__ptr& listeners)
 {
     BSTArrayHeapAllocator_ctor(&listeners.storage);
     BSTArrayBase_ctor(&listeners.count);
 }
 
-EventSource* BSTEventSource_CanDisplayNextHUDObjective_ctor(EventSource* source)
+BSTEventSource_CanDisplayNextHUDObjective* BSTEventSource_CanDisplayNextHUDObjective_ctor(BSTEventSource_CanDisplayNextHUDObjective* source)
 {
-    source->lock.Reset();
-    InitializeListeners(source->listeners);
-    InitializeListeners(source->pendingAdds);
-    InitializeListeners(source->pendingRemoves);
-    source->dispatching = false;
+    source->mLock.Reset();
+    InitializeListeners(source->pSinksA);
+    InitializeListeners(source->pPendingRegistersA);
+    InitializeListeners(source->pPendingUnregistersA);
+    source->cNotifying = false;
     return source;
 }
 }   // namespace ns_BSTEventSource_CanDisplayNextHUDObjective_ctor
@@ -5117,18 +5117,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A6A9F0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HUDExperienceUpdateEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A6A9F0();
+    BSTEventSource_HUDExperienceUpdateEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A6A9F0::LockedLists140A6A9F0() : flag(false)
+BSTEventSource_HUDExperienceUpdateEvent::BSTEventSource_HUDExperienceUpdateEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDExperienceUpdateEvent_ctor
@@ -5160,18 +5160,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A6AA60 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HUDNotificationDisplayEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A6AA60();
+    BSTEventSource_HUDNotificationDisplayEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A6AA60::LockedLists140A6AA60() : flag(false)
+BSTEventSource_HUDNotificationDisplayEvent::BSTEventSource_HUDNotificationDisplayEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDNotificationDisplayEvent_ctor
@@ -5247,18 +5247,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A6AB40 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HUDTutorialTextEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A6AB40();
+    BSTEventSource_HUDTutorialTextEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A6AB40::LockedLists140A6AB40() : flag(false)
+BSTEventSource_HUDTutorialTextEvent::BSTEventSource_HUDTutorialTextEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDTutorialTextEvent_ctor
@@ -5290,18 +5290,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A6ABB0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_ShowingExperienceEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A6ABB0();
+    BSTEventSource_ShowingExperienceEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A6ABB0::LockedLists140A6ABB0() : flag(false)
+BSTEventSource_ShowingExperienceEvent::BSTEventSource_ShowingExperienceEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ShowingExperienceEvent_ctor
@@ -5454,7 +5454,7 @@ public:
 template <class T>
 class BSTValueRequestEvent {
 public:
-    void* sink;
+    void* rValueEventSink;
 };
 
 // Event sink interface.  src: RTTI
@@ -5481,8 +5481,8 @@ public:
     BSTValueEventSink();
     virtual int ProcessEvent(const T& event, void* source);
 
-    BSTValueState<T> state;
-    ValueLock lock;
+    BSTValueState<T> EventDataStruct;
+    ValueLock DataLock;
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDObjective;
@@ -5507,7 +5507,7 @@ BSTValueEventSink<CanDisplayNextHUDObjective>::BSTValueEventSink()
     BSTEventSource_CanDisplayNextHUDObjective_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<CanDisplayNextHUDObjective> request;
-    request.sink = this;
+    request.rValueEventSink = this;
     GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDObjective;
     if (!requestHolder) {
         requestHolder = BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDObjective(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CanDisplayNextHUDObjective, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -5533,11 +5533,11 @@ public:
 // words as plain fields and declares no constructor; in the engine both words are
 // volatile, so construction clears them with two stores and returns the cleared value.
 // src: reasoned from the constructor's code, which every value event source shares.
-struct BSSpinLockInit
+struct BSSpinLock
 {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    BSSpinLockInit() : owningThread(0), lockCount(0) {}
+    volatile uint32_t OwningThread;
+    volatile uint32_t uiLockCount;
+    BSSpinLock() : OwningThread(0), uiLockCount(0) {}
 };
 
 // The source's has-value flag, cleared when the source is constructed.
@@ -5558,9 +5558,9 @@ public:
 
     BSTValueEventSource();
 
-    T value;              // 0x08
+    T OptionalValue_AlignedBuffer;              // 0x08
     ValueFlag hasValue;   // 0x14
-    BSSpinLockInit lock;  // 0x18
+    BSSpinLock DataLock;  // 0x18
 };
 
 // The static buffer and the pointer of the global event source this source registers
@@ -5576,7 +5576,7 @@ extern void BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent(void*
 // Clears the flag and the lock, registers the source with the global experience meter
 // event source (creating that source on first use), then publishes the current value.
 template <class T>
-BSTValueEventSource<T>::BSTValueEventSource() : lock()
+BSTValueEventSource<T>::BSTValueEventSource() : DataLock()
 {
     void* source = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;
     if (!source)
@@ -5614,7 +5614,7 @@ struct EventSink {
 
 struct EventSource : EventSink, PadBase {
     uint8_t pad_mid[0x7];
-    LockFields lock;
+    LockFields DataLock;
     EventSource();
 };
 
@@ -5653,7 +5653,7 @@ struct EventSink {
 
 struct EventSource : EventSink, PadBase {
     uint8_t pad_mid[0x7];
-    LockFields lock;
+    LockFields DataLock;
     EventSource();
 };
 
@@ -5691,10 +5691,10 @@ extern "C" void BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_Regi
 extern "C" void BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent(void* self);
 
 // The value event source.  src: RTTI name
-struct HUDQuestVaultBoySwfNameSource {
+struct BSTValueEventSource_HUDQuestVaultBoySwfName {
     void* vtable;         // 0x00
     uint8_t pad08[8];     // 0x08
-    volatile uint8_t field10;  // 0x10
+    volatile uint8_t OptionalValue_hasValue;  // 0x10
     uint8_t pad11[7];     // 0x11
     union {
         struct {
@@ -5707,10 +5707,10 @@ struct HUDQuestVaultBoySwfNameSource {
 
 // Constructs the event source and registers it with the dispatcher.
 // src: reasoned name
-HUDQuestVaultBoySwfNameSource* BSTValueEventSource_HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfNameSource* self)
+BSTValueEventSource_HUDQuestVaultBoySwfName* BSTValueEventSource_HUDQuestVaultBoySwfName_ctor(BSTValueEventSource_HUDQuestVaultBoySwfName* self)
 {
     self->vtable = BSTValueEventSource_HUDQuestVaultBoySwfName_vftable;
-    self->field10 = 0;
+    self->OptionalValue_hasValue = 0;
     self->field18 = 0;
     self->field1c = 0;
     (void)self->qword18;
@@ -5748,7 +5748,7 @@ struct EventSink {
 
 struct EventSource : EventSink, PadBase {
     uint8_t pad_mid[0x7];
-    LockFields lock;
+    LockFields DataLock;
     EventSource();
 };
 
@@ -5787,7 +5787,7 @@ struct EventSink {
 
 struct EventSource : EventSink, PadBase {
     uint8_t pad_mid[0x2];
-    LockFields lock;
+    LockFields DataLock;
     EventSource();
 };
 
@@ -5828,7 +5828,7 @@ struct BSFixedStringCS {
 
 struct HUDNotificationDisplayData {
     uint64_t PrefixText;  // 00
-    BSFixedStringCS part;  // 08
+    BSFixedStringCS MessageText;  // 08
 
     void BSFixedStringCS_ctor();
     HUDNotificationDisplayData* HUDNotificationDisplayData_ctor_HUDNotificationsModel_2();
@@ -5837,7 +5837,7 @@ struct HUDNotificationDisplayData {
 HUDNotificationDisplayData* HUDNotificationDisplayData::HUDNotificationDisplayData_ctor_HUDNotificationsModel_2()
 {
     BSFixedStringCS_ctor();
-    part.BSFixedStringCS_ctor();
+    MessageText.BSFixedStringCS_ctor();
     return this;
 }
 }   // namespace ns_HUDNotificationDisplayData_ctor_HUDNotificationsModel_2
@@ -5869,7 +5869,7 @@ struct Key;
 
 struct HUDNotificationEvent
 {
-    BSFixedString name;
+    BSFixedString MessageType;
     uint64_t MessageTitle;
     uint64_t pQuest;
     uint64_t pObjective;
@@ -5892,7 +5892,7 @@ HUDNotificationEvent* HUDNotificationEvent_ctor_HUDNotificationsModel(HUDNotific
     uint8_t* out = (uint8_t*)dest;
     const uint8_t* in = (const uint8_t*)&src;
 
-    BSFixedString_ctor_2((Entry*)&dest->name, (Key*)&src.name);
+    BSFixedString_ctor_2((Entry*)&dest->MessageType, (Key*)&src.MessageType);
 
     uint64_t* dstTail = (uint64_t*)(out + 8);
     uint64_t* srcTail = (uint64_t*)(in + 8);
@@ -5947,7 +5947,7 @@ extern "C" BSTOptional_nsHUDTypes_ObjectiveData_ctor_HUDNotificationsModel_Struc
 namespace ns_HUDQuestVaultBoySwfName_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x8.
 struct HUDQuestVaultBoySwfName {
-    char value[0x8];  // 00
+    char OptionalValue_AlignedBuffer[0x8];  // 00
     bool OptionalValue_hasValue;       // 8
 };
 
@@ -5967,7 +5967,7 @@ HUDQuestVaultBoySwfName* HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfName* o
 namespace ns_HUDTutorialTextEvent_ctor {
 // src: reasoned name. An optional value constructed in place, with its flag at +0x8.
 struct HUDTutorialTextEvent {
-    char value[0x8];  // 00
+    char OptionalValue_AlignedBuffer[0x8];  // 00
     bool OptionalValue_hasValue;       // 8
 };
 
@@ -6389,7 +6389,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_HUDNotificationEvent
 {
     void *unk00;
     ArrayStub first;
@@ -6411,7 +6411,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_HUDNotificationEvent_dtor()
+void BSTEventSource_HUDNotificationEvent::BSTEventSource_HUDNotificationEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6430,7 +6430,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective
 {
     void *unk00;
     ArrayStub first;
@@ -6452,7 +6452,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_dtor()
+void BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective::BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6471,7 +6471,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent
 {
     void *unk00;
     ArrayStub first;
@@ -6493,7 +6493,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_dtor()
+void BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent::BSTEventSource_BSTValueRequestEvent_HUDNotificationDisplayEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6512,7 +6512,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent
 {
     void *unk00;
     ArrayStub first;
@@ -6534,7 +6534,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent_dtor()
+void BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent::BSTEventSource_BSTValueRequestEvent_HUDObjectiveDisplayEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6553,7 +6553,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent
 {
     void *unk00;
     ArrayStub first;
@@ -6575,7 +6575,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_dtor()
+void BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent::BSTEventSource_BSTValueRequestEvent_HUDTutorialTextEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6594,7 +6594,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent
 {
     void *unk00;
     ArrayStub first;
@@ -6616,7 +6616,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_dtor()
+void BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent::BSTEventSource_BSTValueRequestEvent_ShowingExperienceEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6635,7 +6635,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_CanDisplayNextHUDObjective
 {
     void *unk00;
     ArrayStub first;
@@ -6657,7 +6657,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_CanDisplayNextHUDObjective_dtor()
+void BSTEventSource_CanDisplayNextHUDObjective::BSTEventSource_CanDisplayNextHUDObjective_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6676,7 +6676,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_HUDExperienceUpdateEvent
 {
     void *unk00;
     ArrayStub first;
@@ -6698,7 +6698,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_HUDExperienceUpdateEvent_dtor()
+void BSTEventSource_HUDExperienceUpdateEvent::BSTEventSource_HUDExperienceUpdateEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6717,7 +6717,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_HUDNotificationDisplayEvent
 {
     void *unk00;
     ArrayStub first;
@@ -6739,7 +6739,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_HUDNotificationDisplayEvent_dtor()
+void BSTEventSource_HUDNotificationDisplayEvent::BSTEventSource_HUDNotificationDisplayEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6758,7 +6758,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_HUDObjectiveDisplayEvent
 {
     void *unk00;
     ArrayStub first;
@@ -6780,7 +6780,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_HUDObjectiveDisplayEvent_dtor()
+void BSTEventSource_HUDObjectiveDisplayEvent::BSTEventSource_HUDObjectiveDisplayEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6799,7 +6799,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_HUDTutorialTextEvent
 {
     void *unk00;
     ArrayStub first;
@@ -6821,7 +6821,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_HUDTutorialTextEvent_dtor()
+void BSTEventSource_HUDTutorialTextEvent::BSTEventSource_HUDTutorialTextEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6840,7 +6840,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_ShowingExperienceEvent
 {
     void *unk00;
     ArrayStub first;
@@ -6862,7 +6862,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_ShowingExperienceEvent_dtor()
+void BSTEventSource_ShowingExperienceEvent::BSTEventSource_ShowingExperienceEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -6882,71 +6882,71 @@ struct QueueEntry
 };
 
 // Entries live in fixed blocks of 32, chained through 'next'.
-struct QueueBlock
+struct BSTObjectArena_Page
 {
-    QueueEntry entries[32];
-    QueueBlock* next;
+    QueueEntry cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
 // src: reasoned name (FIFO of fixed-size blocks; Clear pops every entry,
 // then frees the remaining used and spare blocks)
-class BlockQueue
+class BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32
 {
 public:
     void Clear();
 
 private:
-    void ReleaseHead(QueueBlock* block, QueueBlock* next)
+    void ReleaseHead(BSTObjectArena_Page* block, BSTObjectArena_Page* next)
     {
-        if (block == tail)
+        if (block == pCurr)
         {
-            writePos = 0;
-            readPos = 0;
-            tailLink = &head;
-            tail = 0;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         }
         else
         {
-            readPos = next->entries;
+            pCurrHeadPos = next->cBuffer;
         }
         BSTObjectArenaHeapAlloc_Deallocate(this, block);
-        head = next;
+        pHead = next;
     }
 
-    QueueBlock* head;        // 00
-    QueueBlock** tailLink;   // 08
-    QueueBlock* tail;        // 10
-    QueueBlock* spareBlocks; // 18
-    QueueEntry* writePos;    // 20
-    QueueEntry* readPos;     // 28
-    uint32_t count;          // 30
+    BSTObjectArena_Page* pHead;        // 00
+    BSTObjectArena_Page** ppTail;   // 08
+    BSTObjectArena_Page* pCurr;        // 10
+    BSTObjectArena_Page* pAvail; // 18
+    QueueEntry* pCurrAddPos;    // 20
+    QueueEntry* pCurrHeadPos;     // 28
+    uint32_t Size;          // 30
 };
 
-void BlockQueue::Clear()
+void BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32::Clear()
 {
-    while (count)
+    while (Size)
     {
-        QueueBlock* block = head;
-        ++readPos;
-        if (readPos >= block->entries + 32)
+        BSTObjectArena_Page* block = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= block->cBuffer + 32)
         {
-            ReleaseHead(block, block->next);
+            ReleaseHead(block, block->pNext);
         }
-        --count;
+        --Size;
     }
-    while (head)
+    while (pHead)
     {
-        ReleaseHead(head, head->next);
+        ReleaseHead(pHead, pHead->pNext);
     }
-    tail = 0;
-    writePos = 0;
-    readPos = 0;
-    tailLink = &head;
-    while (spareBlocks)
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
+    while (pAvail)
     {
-        QueueBlock* next = spareBlocks->next;
-        BSTObjectArenaHeapAlloc_Deallocate(this, spareBlocks);
-        spareBlocks = next;
+        BSTObjectArena_Page* next = pAvail->pNext;
+        BSTObjectArenaHeapAlloc_Deallocate(this, pAvail);
+        pAvail = next;
     }
 }
 }   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_dtor
@@ -7043,7 +7043,7 @@ namespace ns_BSTValueEventSink_CanDisplayNextHUDObjective_dtor {
 // BSTValueEventSink<CanDisplayNextHUDObjective>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_CanDisplayNextHUDObjective {
     const void* const* vtable;
-    bool value;
+    bool EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -7174,14 +7174,14 @@ public:
 
 // The value event source: the vtable, the name string and the "name set" flag.
 // src: RTTI (BSTValueEventSource<HUDQuestVaultBoySwfName>)
-struct ValueEventSource {
+struct BSTValueEventSource_HUDQuestVaultBoySwfName {
     void* m_pVtable;      // +0x00
     void* m_pName8;       // +0x08
-    uint8_t m_uc10;       // +0x10
+    uint8_t OptionalValue_hasValue;       // +0x10
 };
 
 // Destroys the event source.  src: RTTI
-void BSTValueEventSource_HUDQuestVaultBoySwfName_dtor(ValueEventSource* self)
+void BSTValueEventSource_HUDQuestVaultBoySwfName_dtor(BSTValueEventSource_HUDQuestVaultBoySwfName* self)
 {
     BSFixedString* pName = (BSFixedString*)&self->m_pName8;
 
@@ -7192,10 +7192,10 @@ void BSTValueEventSource_HUDQuestVaultBoySwfName_dtor(ValueEventSource* self)
 
     BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValue(self);
 
-    if (self->m_uc10 != 0)
+    if (self->OptionalValue_hasValue != 0)
     {
         pName->~BSFixedString();
-        self->m_uc10 = 0;
+        self->OptionalValue_hasValue = 0;
     }
 
     self->m_pVtable = BSTEventSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName_vftable;
@@ -7260,7 +7260,7 @@ public:
 
     void ClearValue() throw();
 
-    BSTOptional<T> optionalValue;   // 08
+    BSTOptional<T> OptionalValue;   // 08
 };
 
 template BSTValueEventSource<HUDTutorialTextEvent>::~BSTValueEventSource();
@@ -7309,9 +7309,9 @@ public:
     ~BSTValueEventSource();
     uint32_t ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event>>* source);
 
-    OptionalSourceValue<Event> value;  // 08
+    OptionalSourceValue<Event> OptionalValue;  // 08
     char pad0A[2];                     // 0A
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<ShowingExperienceEvent>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingExperienceEvent;  // where requests come from
@@ -7327,8 +7327,8 @@ __forceinline BSTValueEventSource<ShowingExperienceEvent>::~BSTValueEventSource(
         BSTEventSource_UnregisterSink_ShowingExperienceEvent(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingExperienceEvent->eventSource, this);
     }
     {
-        BSAutoSpinLock locker(&lock);
-        value.Reset();
+        BSAutoSpinLock locker(&DataLock);
+        OptionalValue.Reset();
         BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent(this);
     }
 }
@@ -7362,23 +7362,23 @@ struct BSSpinLock
     uint8_t unk00[8];
 };
 
-struct Manager;
+struct BSTGlobalEvent_EventSource_HUDNotificationEvent;
 
-extern Manager* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent; // the singleton
+extern BSTGlobalEvent_EventSource_HUDNotificationEvent* BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent; // the singleton
 
 // The singleton that sinks the KillSDM event.
-struct Manager : BSTEventSink<BSTGlobalEvent::KillSDMEvent>
+struct BSTGlobalEvent_EventSource_HUDNotificationEvent : BSTEventSink<BSTGlobalEvent::KillSDMEvent>
 {
     void BSTGlobalEvent_EventSource_HUDNotificationEvent_dtor();
 
     uint64_t         unk08;
-    BSSpinLock member; // 0x10
+    BSSpinLock mLock; // 0x10
 };
 
 // Destructor: destroys the member, runs the sink destructor and clears the singleton.
-void Manager::BSTGlobalEvent_EventSource_HUDNotificationEvent_dtor()
+void BSTGlobalEvent_EventSource_HUDNotificationEvent::BSTGlobalEvent_EventSource_HUDNotificationEvent_dtor()
 {
-    member.BSTEventSource_HUDNotificationEvent_dtor();
+    mLock.BSTEventSource_HUDNotificationEvent_dtor();
     this->BSTEventSink<BSTGlobalEvent::KillSDMEvent>::~BSTEventSink();
     BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent = NULL;
 }
@@ -7720,21 +7720,21 @@ NiObject* HUDNotificationDisplayData_operator_assign(NiObject* object1, NiObject
 // @f4 0x140a6db70
 namespace ns_nsHUDTypes_ObjectiveData_operator_assign {
 // src: reasoned name. A string followed by two bytes.
-struct StringWithTwoBytes {
-    void* string;   // 00
-    uint8_t first;  // 08
-    uint8_t second; // 09
+struct nsHUDTypes_ObjectiveData {
+    void* strObjectiveName;   // 00
+    uint8_t bCompleted;  // 08
+    uint8_t OrWithPrevious; // 09
 };
 
 void BSFixedStringCS_operator_assign(void* string, const void* other);  // copies the string
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies the string and
 // both bytes and returns the copy.
-StringWithTwoBytes* nsHUDTypes_ObjectiveData_operator_assign(StringWithTwoBytes* value, const StringWithTwoBytes* other)
+nsHUDTypes_ObjectiveData* nsHUDTypes_ObjectiveData_operator_assign(nsHUDTypes_ObjectiveData* value, const nsHUDTypes_ObjectiveData* other)
 {
-    BSFixedStringCS_operator_assign(&value->string, &other->string);
-    value->first = other->first;
-    value->second = other->second;
+    BSFixedStringCS_operator_assign(&value->strObjectiveName, &other->strObjectiveName);
+    value->bCompleted = other->bCompleted;
+    value->OrWithPrevious = other->OrWithPrevious;
     return value;
 }
 }   // namespace ns_nsHUDTypes_ObjectiveData_operator_assign
@@ -7768,7 +7768,7 @@ CachedValue* BSTCachedCalculation_lambda_00dd95b4_operator_call(CachedValue* obj
 // @f4 0x140a6df50  bscore/bstcachedcalculation.h:54
 // _lambda_1beeb77a8f08ad88852ac5bdc70d1e9a_: computes the value (its type has no name in C++).
 struct Calculation1beeb77a8f08ad88852ac5bdc70d1e9a {
-    void* owner;  // the captured object
+    void* __this;  // the captured object
 
     // _lambda_1beeb77a8f08ad88852ac5bdc70d1e9a_::operator()  // src: modding community (Buffout 4 PDB)
     bool HUDNotificationsModel_lambda_1beeb77a_operator_call();
@@ -7776,8 +7776,8 @@ struct Calculation1beeb77a8f08ad88852ac5bdc70d1e9a {
 
 // BSTCachedCalculation<_lambda_1beeb77a8f08ad88852ac5bdc70d1e9a_>: a value computed on first use.
 struct CachedCalculation1beeb77a8f08ad88852ac5bdc70d1e9a {
-    bool value;
-    bool cached;
+    bool AlignedBuffer;
+    bool hasValue;
     Calculation1beeb77a8f08ad88852ac5bdc70d1e9a calculation;
 
     // BSTCachedCalculation::operator()  // src: modding community (Buffout 4 PDB)
@@ -7787,13 +7787,13 @@ struct CachedCalculation1beeb77a8f08ad88852ac5bdc70d1e9a {
 // Computes the value the first time and returns it.
 bool& CachedCalculation1beeb77a8f08ad88852ac5bdc70d1e9a::BSTCachedCalculation_lambda_1beeb77a_operator_call()
 {
-    if (!cached) {
-        value = calculation.HUDNotificationsModel_lambda_1beeb77a_operator_call();
-        if (!cached) {
-            cached = true;
+    if (!hasValue) {
+        AlignedBuffer = calculation.HUDNotificationsModel_lambda_1beeb77a_operator_call();
+        if (!hasValue) {
+            hasValue = true;
         }
     }
-    return value;
+    return AlignedBuffer;
 }
 
 // @f4 0x140a6df90  bscore/bstcachedcalculation.h:54
@@ -7807,9 +7807,9 @@ struct Calculation3d999affbd9235e74a929e678753b667 {
 
 // BSTCachedCalculation<_lambda_3d999affbd9235e74a929e678753b667_>: a value computed on first use.
 struct CachedCalculation3d999affbd9235e74a929e678753b667 {
-    bool value;
-    bool cached;
-    Calculation3d999affbd9235e74a929e678753b667 calculation;
+    bool AlignedBuffer;
+    bool hasValue;
+    Calculation3d999affbd9235e74a929e678753b667 Functor_hasNotifications;
 
     // BSTCachedCalculation::operator()  // src: modding community (Buffout 4 PDB)
     bool& BSTCachedCalculation_lambda_3d999aff_operator_call();
@@ -7818,13 +7818,13 @@ struct CachedCalculation3d999affbd9235e74a929e678753b667 {
 // Computes the value the first time and returns it.
 bool& CachedCalculation3d999affbd9235e74a929e678753b667::BSTCachedCalculation_lambda_3d999aff_operator_call()
 {
-    if (!cached) {
-        value = calculation.HUDNotificationsModel_lambda_3d999aff_operator_call();
-        if (!cached) {
-            cached = true;
+    if (!hasValue) {
+        AlignedBuffer = Functor_hasNotifications.HUDNotificationsModel_lambda_3d999aff_operator_call();
+        if (!hasValue) {
+            hasValue = true;
         }
     }
-    return value;
+    return AlignedBuffer;
 }
 
 // @f4 0x140a6dff0  bscore/bstcachedcalculation.h:54
@@ -7862,9 +7862,9 @@ struct Calculation8228188a208cfa56238c454f2b1538a0 {
 
 // BSTCachedCalculation<_lambda_8228188a208cfa56238c454f2b1538a0_>: a value computed on first use.
 struct CachedCalculation8228188a208cfa56238c454f2b1538a0 {
-    bool value;
-    bool cached;
-    Calculation8228188a208cfa56238c454f2b1538a0 calculation;
+    bool AlignedBuffer;
+    bool hasValue;
+    Calculation8228188a208cfa56238c454f2b1538a0 Functor_showingTutorial;
 
     // BSTCachedCalculation::operator()  // src: modding community (Buffout 4 PDB)
     bool& BSTCachedCalculation_lambda_8228188a_operator_call();
@@ -7873,19 +7873,19 @@ struct CachedCalculation8228188a208cfa56238c454f2b1538a0 {
 // Computes the value the first time and returns it.
 bool& CachedCalculation8228188a208cfa56238c454f2b1538a0::BSTCachedCalculation_lambda_8228188a_operator_call()
 {
-    if (!cached) {
-        value = calculation.HUDNotificationsModel_lambda_8228188a_operator_call();
-        if (!cached) {
-            cached = true;
+    if (!hasValue) {
+        AlignedBuffer = Functor_showingTutorial.HUDNotificationsModel_lambda_8228188a_operator_call();
+        if (!hasValue) {
+            hasValue = true;
         }
     }
-    return value;
+    return AlignedBuffer;
 }
 
 // @f4 0x140a6e0b0  bscore/bstcachedcalculation.h:54
 // _lambda_a798ac73dd199e8f73b89c7c69881aa7_: computes the value (its type has no name in C++).
 struct Calculationa798ac73dd199e8f73b89c7c69881aa7 {
-    void* owner;  // the captured object
+    void* __this;  // the captured object
 
     // _lambda_a798ac73dd199e8f73b89c7c69881aa7_::operator()  // src: modding community (Buffout 4 PDB)
     bool HUDNotificationsModel_lambda_a798ac73_operator_call();
@@ -7893,8 +7893,8 @@ struct Calculationa798ac73dd199e8f73b89c7c69881aa7 {
 
 // BSTCachedCalculation<_lambda_a798ac73dd199e8f73b89c7c69881aa7_>: a value computed on first use.
 struct CachedCalculationa798ac73dd199e8f73b89c7c69881aa7 {
-    bool value;
-    bool cached;
+    bool AlignedBuffer;
+    bool hasValue;
     Calculationa798ac73dd199e8f73b89c7c69881aa7 calculation;
 
     // BSTCachedCalculation::operator()  // src: modding community (Buffout 4 PDB)
@@ -7904,13 +7904,13 @@ struct CachedCalculationa798ac73dd199e8f73b89c7c69881aa7 {
 // Computes the value the first time and returns it.
 bool& CachedCalculationa798ac73dd199e8f73b89c7c69881aa7::BSTCachedCalculation_lambda_a798ac73_operator_call()
 {
-    if (!cached) {
-        value = calculation.HUDNotificationsModel_lambda_a798ac73_operator_call();
-        if (!cached) {
-            cached = true;
+    if (!hasValue) {
+        AlignedBuffer = calculation.HUDNotificationsModel_lambda_a798ac73_operator_call();
+        if (!hasValue) {
+            hasValue = true;
         }
     }
-    return value;
+    return AlignedBuffer;
 }
 
 // @f4 0x140a6e0f0  bscore/bstcachedcalculation.h:54
@@ -7961,9 +7961,9 @@ struct Calculatione1192457b1dfb72cbbede24aeed85ccc {
 
 // BSTCachedCalculation<_lambda_e1192457b1dfb72cbbede24aeed85ccc_>: a value computed on first use.
 struct CachedCalculatione1192457b1dfb72cbbede24aeed85ccc {
-    bool value;
-    bool cached;
-    Calculatione1192457b1dfb72cbbede24aeed85ccc calculation;
+    bool AlignedBuffer;
+    bool hasValue;
+    Calculatione1192457b1dfb72cbbede24aeed85ccc Functor_hasNotifications;
 
     // BSTCachedCalculation::operator()  // src: modding community (Buffout 4 PDB)
     bool& BSTCachedCalculation_lambda_e1192457_operator_call();
@@ -7972,19 +7972,19 @@ struct CachedCalculatione1192457b1dfb72cbbede24aeed85ccc {
 // Computes the value the first time and returns it.
 bool& CachedCalculatione1192457b1dfb72cbbede24aeed85ccc::BSTCachedCalculation_lambda_e1192457_operator_call()
 {
-    if (!cached) {
-        value = calculation.HUDNotificationsModel_lambda_e1192457_operator_call();
-        if (!cached) {
-            cached = true;
+    if (!hasValue) {
+        AlignedBuffer = Functor_hasNotifications.HUDNotificationsModel_lambda_e1192457_operator_call();
+        if (!hasValue) {
+            hasValue = true;
         }
     }
-    return value;
+    return AlignedBuffer;
 }
 
 // @f4 0x140a6e1f0  bscore/bstcachedcalculation.h:54
 // _lambda_f313a7d94a8e69c7603a027283ca3c4a_: computes the value (its type has no name in C++).
 struct Calculationf313a7d94a8e69c7603a027283ca3c4a {
-    void* owner;  // the captured object
+    void* __this;  // the captured object
 
     // _lambda_f313a7d94a8e69c7603a027283ca3c4a_::operator()  // src: modding community (Buffout 4 PDB)
     bool HUDNotificationsModel_lambda_f313a7d9_operator_call();
@@ -7992,8 +7992,8 @@ struct Calculationf313a7d94a8e69c7603a027283ca3c4a {
 
 // BSTCachedCalculation<_lambda_f313a7d94a8e69c7603a027283ca3c4a_>: a value computed on first use.
 struct CachedCalculationf313a7d94a8e69c7603a027283ca3c4a {
-    bool value;
-    bool cached;
+    bool AlignedBuffer;
+    bool hasValue;
     Calculationf313a7d94a8e69c7603a027283ca3c4a calculation;
 
     // BSTCachedCalculation::operator()  // src: modding community (Buffout 4 PDB)
@@ -8003,19 +8003,19 @@ struct CachedCalculationf313a7d94a8e69c7603a027283ca3c4a {
 // Computes the value the first time and returns it.
 bool& CachedCalculationf313a7d94a8e69c7603a027283ca3c4a::BSTCachedCalculation_lambda_f313a7d9_operator_call()
 {
-    if (!cached) {
-        value = calculation.HUDNotificationsModel_lambda_f313a7d9_operator_call();
-        if (!cached) {
-            cached = true;
+    if (!hasValue) {
+        AlignedBuffer = calculation.HUDNotificationsModel_lambda_f313a7d9_operator_call();
+        if (!hasValue) {
+            hasValue = true;
         }
     }
-    return value;
+    return AlignedBuffer;
 }
 
 // @f4 0x140a6e230  bscore/bstcachedcalculation.h:54
 // _lambda_f9bdea5afe0439879a1da2862c6abb1f_: computes the value (its type has no name in C++).
 struct Calculationf9bdea5afe0439879a1da2862c6abb1f {
-    void* owner;  // the captured object
+    void* __this;  // the captured object
 
     // _lambda_f9bdea5afe0439879a1da2862c6abb1f_::operator()  // src: modding community (Buffout 4 PDB)
     bool HUDNotificationsModel_lambda_f9bdea5a_operator_call();
@@ -8023,8 +8023,8 @@ struct Calculationf9bdea5afe0439879a1da2862c6abb1f {
 
 // BSTCachedCalculation<_lambda_f9bdea5afe0439879a1da2862c6abb1f_>: a value computed on first use.
 struct CachedCalculationf9bdea5afe0439879a1da2862c6abb1f {
-    bool value;
-    bool cached;
+    bool AlignedBuffer;
+    bool hasValue;
     Calculationf9bdea5afe0439879a1da2862c6abb1f calculation;
 
     // BSTCachedCalculation::operator()  // src: modding community (Buffout 4 PDB)
@@ -8034,13 +8034,13 @@ struct CachedCalculationf9bdea5afe0439879a1da2862c6abb1f {
 // Computes the value the first time and returns it.
 bool& CachedCalculationf9bdea5afe0439879a1da2862c6abb1f::BSTCachedCalculation_lambda_f9bdea5a_operator_call()
 {
-    if (!cached) {
-        value = calculation.HUDNotificationsModel_lambda_f9bdea5a_operator_call();
-        if (!cached) {
-            cached = true;
+    if (!hasValue) {
+        AlignedBuffer = calculation.HUDNotificationsModel_lambda_f9bdea5a_operator_call();
+        if (!hasValue) {
+            hasValue = true;
         }
     }
-    return value;
+    return AlignedBuffer;
 }
 
 // @f4 0x140a6e280
@@ -9422,10 +9422,10 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Opt_a6f8c0 {
+struct HUDNotificationDisplayEvent {
     uint64_t s1;
     uint64_t s2;
-    uint8_t has;
+    uint8_t OptionalValue_hasValue;
     uint8_t unk11[7];
 };
 
@@ -9434,13 +9434,13 @@ struct Mgr_a6f8c0 {
     uint8_t sub10[8];
 };
 
-struct Obj_a6f8c0 {
+struct BSTValueEventSource_HUDNotificationDisplayEvent {
     uint8_t unk00[8];
     uint64_t s1;
     uint64_t s2;
-    uint8_t has;
+    uint8_t OptionalValue_hasValue;
     uint8_t unk19[7];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 extern Mgr_a6f8c0* BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent;
@@ -9450,36 +9450,36 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpS
 extern "C" void __fastcall BSFixedStringCS_ctor_2(uint64_t* dst, uint64_t* src);
 extern "C" void __fastcall BSFixedStringCS_dtor(uint64_t* s);
 extern "C" Mgr_a6f8c0* __fastcall BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_ctor(void* p1, void* p2);
-extern "C" void __fastcall BSTEventSource_HUDNotificationDisplayEvent_Notify(void* sub, Opt_a6f8c0* opt);
+extern "C" void __fastcall BSTEventSource_HUDNotificationDisplayEvent_Notify(void* sub, HUDNotificationDisplayEvent* opt);
 
-void __fastcall LocalTarget(Obj_a6f8c0* self) {
-    LockGuard guard(&self->lock);
-    if (self->has) {
-        Opt_a6f8c0 opt;
-        opt.has = 0;
+void __fastcall LocalTarget(BSTValueEventSource_HUDNotificationDisplayEvent* self) {
+    LockGuard guard(&self->DataLock);
+    if (self->OptionalValue_hasValue) {
+        HUDNotificationDisplayEvent opt;
+        opt.OptionalValue_hasValue = 0;
         BSFixedStringCS_ctor_2(&opt.s1, &self->s1);
         BSFixedStringCS_ctor_2(&opt.s2, &self->s2);
-        opt.has = 1;
+        opt.OptionalValue_hasValue = 1;
         Mgr_a6f8c0* mgr = BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent;
         if (!mgr) {
             mgr = BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDNotificationDisplayEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
             BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent = mgr;
         }
         BSTEventSource_HUDNotificationDisplayEvent_Notify(mgr->sub10, &opt);
-        if (opt.has) {
+        if (opt.OptionalValue_hasValue) {
             BSFixedStringCS_dtor(&opt.s2);
             BSFixedStringCS_dtor(&opt.s1);
         }
     } else {
-        Opt_a6f8c0 opt2;
-        opt2.has = 0;
+        HUDNotificationDisplayEvent opt2;
+        opt2.OptionalValue_hasValue = 0;
         Mgr_a6f8c0* mgr = BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent;
         if (!mgr) {
             mgr = BSTGlobalEvent_EventSource_HUDNotificationDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDNotificationDisplayEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
             BSTSingletonSDMBase_pinstanceS_EventSource_HUDNotificationDisplayEvent = mgr;
         }
         BSTEventSource_HUDNotificationDisplayEvent_Notify(mgr->sub10, &opt2);
-        if (opt2.has) {
+        if (opt2.OptionalValue_hasValue) {
             BSFixedStringCS_dtor(&opt2.s2);
             BSFixedStringCS_dtor(&opt2.s1);
         }
@@ -9495,12 +9495,12 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Opt_a6f9f0 {
+struct HUDObjectiveDisplayEvent {
     uint64_t str;
     uint8_t b0;
     uint8_t b1;
     uint8_t unk0a[6];
-    uint8_t has;
+    uint8_t OptionalValue_hasValue;
     uint8_t unk11[7];
 };
 
@@ -9509,15 +9509,15 @@ struct Mgr_a6f9f0 {
     uint8_t sub10[8];
 };
 
-struct Obj_a6f9f0 {
+struct BSTValueEventSource_HUDObjectiveDisplayEvent {
     uint8_t unk00[8];
     uint64_t str;
     uint8_t b0;
     uint8_t b1;
     uint8_t unk12[6];
-    uint8_t has;
+    uint8_t OptionalValue_hasValue;
     uint8_t unk19[7];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 extern Mgr_a6f9f0* BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent;
@@ -9527,15 +9527,15 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpS
 extern "C" void __fastcall BSFixedStringCS_ctor_2(uint64_t* dst, uint64_t* src);
 extern "C" void __fastcall BSFixedStringCS_dtor(uint64_t* s);
 extern "C" Mgr_a6f9f0* __fastcall BSTGlobalEvent_EventSource_HUDObjectiveDisplayEvent_ctor(void* p1, void* p2);
-extern "C" void __fastcall BSTEventSource_HUDObjectiveDisplayEvent_Notify(void* sub, Opt_a6f9f0* opt);
+extern "C" void __fastcall BSTEventSource_HUDObjectiveDisplayEvent_Notify(void* sub, HUDObjectiveDisplayEvent* opt);
 
-void __fastcall LocalTarget(Obj_a6f9f0* self) {
-    LockGuard guard(&self->lock);
-    if (self->has) {
-        Opt_a6f9f0 opt;
-        opt.has = 0;
+void __fastcall LocalTarget(BSTValueEventSource_HUDObjectiveDisplayEvent* self) {
+    LockGuard guard(&self->DataLock);
+    if (self->OptionalValue_hasValue) {
+        HUDObjectiveDisplayEvent opt;
+        opt.OptionalValue_hasValue = 0;
         BSFixedStringCS_ctor_2(&opt.str, &self->str);
-        opt.has = 1;
+        opt.OptionalValue_hasValue = 1;
         opt.b0 = self->b0;
         opt.b1 = self->b1;
         Mgr_a6f9f0* mgr = BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent;
@@ -9544,19 +9544,19 @@ void __fastcall LocalTarget(Obj_a6f9f0* self) {
             BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent = mgr;
         }
         BSTEventSource_HUDObjectiveDisplayEvent_Notify(mgr->sub10, &opt);
-        if (opt.has) {
+        if (opt.OptionalValue_hasValue) {
             BSFixedStringCS_dtor(&opt.str);
         }
     } else {
-        Opt_a6f9f0 opt2;
-        opt2.has = 0;
+        HUDObjectiveDisplayEvent opt2;
+        opt2.OptionalValue_hasValue = 0;
         Mgr_a6f9f0* mgr = BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent;
         if (!mgr) {
             mgr = BSTGlobalEvent_EventSource_HUDObjectiveDisplayEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDObjectiveDisplayEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
             BSTSingletonSDMBase_pinstanceS_EventSource_HUDObjectiveDisplayEvent = mgr;
         }
         BSTEventSource_HUDObjectiveDisplayEvent_Notify(mgr->sub10, &opt2);
-        if (opt2.has) {
+        if (opt2.OptionalValue_hasValue) {
             BSFixedStringCS_dtor(&opt2.str);
         }
     }
@@ -9581,7 +9581,7 @@ struct Entry {
 
 // Inner object of the manager that queues entries.
 struct Sink {
-    uint32_t Type;
+    uint32_t mLock_OwningThread;
 };
 
 // Queues work entries; the sink sits at +0x10.
@@ -9594,15 +9594,15 @@ struct Manager {
 };
 
 // The object this function runs on.
-struct Owner {
+struct BSTValueEventSource_HUDQuestVaultBoySwfName {
     uint32_t unk00;
     uint32_t unk04;
-    Key key;
-    bool enabled;
+    Key OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
     uint8_t unk11;
     uint16_t unk12;
     uint32_t unk14;
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t mode);
@@ -9616,14 +9616,14 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpS
 extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName;
 
 // Queues one work entry built from the owner's key, then releases the lock.
-void BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent(Owner* self)
+void BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent(BSTValueEventSource_HUDQuestVaultBoySwfName* self)
 {
-    BSSpinLock* held = &self->lock;
+    BSSpinLock* held = &self->DataLock;
     BSSpinLock_Lock(held, 0);
 
-    if (self->enabled) {
+    if (self->OptionalValue_hasValue) {
         Entry entry;
-        BSFixedString_ctor_2(&entry, &self->key);
+        BSFixedString_ctor_2(&entry, &self->OptionalValue_AlignedBuffer);
         entry.valid = true;
         Manager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName;
         if (manager == 0) {
@@ -9675,18 +9675,18 @@ struct RequestKey
 };
 
 // Work request built on the stack and handed to the manager.
-struct Request
+struct HUDTutorialTextEvent
 {
-    Request() : valid(false) {}
+    HUDTutorialTextEvent() : OptionalValue_hasValue(false) {}
 
     void* unk00;   // 00
-    bool valid;    // 08
+    bool OptionalValue_hasValue;    // 08
 };
 
 // Inner object of the manager that receives the requests.
 struct TaskSink
 {
-    uint32_t unk00;
+    uint32_t mLock_OwningThread;
 };
 
 struct TaskManager
@@ -9702,7 +9702,7 @@ struct TaskManager
 struct BSSpinLock
 {
     uint32_t OwningThread;       // 00
-    volatile long count;  // 04
+    volatile long uiLockCount;  // 04
 };
 
 // The object the entry point works on.
@@ -9722,7 +9722,7 @@ void BSSpinLock_Lock(Blocker* blocker, int mode);
 void BSFixedString_ctor_2(Entry* entry, Key* key);
 void BSFixedString_dtor(Entry* entry);
 TaskManager* BSTGlobalEvent_EventSource_HUDTutorialTextEvent_ctor(void* type, void* context);
-void BSTEventSource_HUDTutorialTextEvent_Notify(void* target, Request* request);
+void BSTEventSource_HUDTutorialTextEvent_Notify(void* target, HUDTutorialTextEvent* request);
 
 extern char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDTutorialTextEvent;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -9735,38 +9735,38 @@ void BSTValueEventSource_HUDTutorialTextEvent_BroadcastEvent(Publisher* self)
     BSSpinLock_Lock((Blocker*)blocker, 0);
 
     if (self->enabled) {
-        Request request;
+        HUDTutorialTextEvent request;
         BSFixedString_ctor_2((Entry*)&request, (Key*)&self->key);
-        request.valid = true;
+        request.OptionalValue_hasValue = true;
         TaskManager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;
         if (manager == 0) {
             manager = BSTGlobalEvent_EventSource_HUDTutorialTextEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDTutorialTextEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
             BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent = manager;
         }
         BSTEventSource_HUDTutorialTextEvent_Notify(&manager->sink, &request);
-        if (request.valid)
+        if (request.OptionalValue_hasValue)
             BSFixedString_dtor((Entry*)&request);
     } else {
-        Request request;
+        HUDTutorialTextEvent request;
         TaskManager* manager = BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent;
         if (manager == 0) {
             manager = BSTGlobalEvent_EventSource_HUDTutorialTextEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDTutorialTextEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
             BSTSingletonSDMBase_pinstanceS_EventSource_HUDTutorialTextEvent = manager;
         }
         BSTEventSource_HUDTutorialTextEvent_Notify(&manager->sink, &request);
-        if (request.valid)
+        if (request.OptionalValue_hasValue)
             BSFixedString_dtor((Entry*)&request);
     }
 
     if (blocker != 0) {
-        long expected = blocker->count;
+        long expected = blocker->uiLockCount;
         long next = expected - 1;
         if (next == 0) {
             blocker->OwningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange(&blocker->count, next, expected);
+            _InterlockedCompareExchange(&blocker->uiLockCount, next, expected);
         } else {
-            _InterlockedDecrement(&blocker->count);
+            _InterlockedDecrement(&blocker->uiLockCount);
         }
     }
 }
@@ -9774,8 +9774,8 @@ void BSTValueEventSource_HUDTutorialTextEvent_BroadcastEvent(Publisher* self)
 
 // @f4 0x140a6fd00  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent {
-struct Request {
-    uint8_t value;
+struct ShowingExperienceEvent {
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
 };
 
@@ -9788,12 +9788,12 @@ struct Manager {
     Registry registry;
 };
 
-struct LockedObject {
+struct BSTValueEventSource_ShowingExperienceEvent {
     char field_00[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_0a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent;
@@ -9802,7 +9802,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_ShowingExperienceEvent_ctor(void* table, char* name);
-void BSTEventSource_ShowingExperienceEvent_Notify(Registry* registry, Request* request);
+void BSTEventSource_ShowingExperienceEvent_Notify(Registry* registry, ShowingExperienceEvent* request);
 
 inline void Release(BSSpinLock* lock)
 {
@@ -9812,19 +9812,19 @@ inline void Release(BSSpinLock* lock)
 }
 
 // Sends a request carrying the object's value, if it has one, to the shared manager while holding the lock.
-void BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent(LockedObject* object)
+void BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent(BSTValueEventSource_ShowingExperienceEvent* object)
 {
-    BSSpinLock* lock = &object->lock;
+    BSSpinLock* lock = &object->DataLock;
     BSSpinLock_Lock(lock, 0);
     if (object->hasValue) {
-        Request request;
-        request.value = object->value;
+        ShowingExperienceEvent request;
+        request.OptionalValue_AlignedBuffer = object->OptionalValue_AlignedBuffer;
         request.hasValue = 1;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent = BSTGlobalEvent_EventSource_ShowingExperienceEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingExperienceEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_ShowingExperienceEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent->registry, &request);
     } else {
-        Request request;
+        ShowingExperienceEvent request;
         request.hasValue = 0;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_ShowingExperienceEvent = BSTGlobalEvent_EventSource_ShowingExperienceEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingExperienceEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -10088,31 +10088,31 @@ namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Clear {
 extern "C" void nsHUDTypes_NotificationInfo_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
 struct Elem {
-    uint64_t v0;
-    uint64_t v1;
-    uint64_t v2;
-    uint64_t v3;
+    uint64_t Title;
+    uint64_t Prefix;
+    uint64_t strSoundName;
+    uint64_t ObjectivesA_pBuffer;
     uint64_t v4;
     uint64_t v5;
-    uint64_t v6;
-    uint64_t v7;
-    uint64_t v8;
-    uint64_t v9;
+    uint64_t MessageType;
+    uint64_t pQuest;
+    uint64_t WaitTime_StartTime;
+    uint64_t WaitTime_EndTime;
     uint64_t v10;
     uint64_t v11;
     uint64_t v12;
     uint64_t v13;
 };
-struct Arr {
-    Elem* data;
-    uint32_t cap;
+struct BSTArray_nsHUDTypes_NotificationInfo {
+    Elem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk14;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
-    Elem* p = arr->data;
+void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Clear(BSTArray_nsHUDTypes_NotificationInfo* arr, bool abFreeMemory) {
+    Elem* p = arr->pBuffer;
     if (p) {
-        uint32_t n = arr->size;
+        uint32_t n = arr->iSize;
         if (n) {
             uint64_t cnt = n;
             do {
@@ -10124,7 +10124,7 @@ void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Clear(Arr* arr, 
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
-        arr->size = 0;
+        arr->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Clear
@@ -10137,16 +10137,16 @@ struct Elem {
     uint64_t v0;
     uint64_t v1;
 };
-struct Arr {
-    Elem* data;
-    uint32_t cap;
+struct BSTArray_nsHUDTypes_ObjectiveData {
+    Elem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk14;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Clear(Arr* arr, bool abFreeMemory) {
-    Elem* p = arr->data;
+void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Clear(BSTArray_nsHUDTypes_ObjectiveData* arr, bool abFreeMemory) {
+    Elem* p = arr->pBuffer;
     if (p) {
-        uint32_t n = arr->size;
+        uint32_t n = arr->iSize;
         if (n) {
             uint64_t cnt = n;
             do {
@@ -10158,7 +10158,7 @@ void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Clear(Arr* arr, boo
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate(arr);
         }
-        arr->size = 0;
+        arr->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Clear
@@ -10169,65 +10169,65 @@ struct QueueElem {
     uint64_t payload[5];
 };
 
-struct QueuePage {
-    QueueElem items[32];
-    QueuePage* next;
+struct BSTObjectArena_Page {
+    QueueElem cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct PagedQueue {
-    QueuePage* headPage;
-    QueuePage** tailNextPtr;
-    QueuePage* tailPage;
-    QueuePage* freePages;
-    QueueElem* writePtr;
-    QueueElem* readPtr;
-    uint32_t count;
+struct BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32 {
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    QueueElem* pCurrAddPos;
+    QueueElem* pCurrHeadPos;
+    uint32_t Size;
 
     void ReleaseHeadPage(bool freeMem);
 };
 
-extern void BSTObjectArenaHeapAlloc_Deallocate(PagedQueue* queue, QueuePage* page);
+extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32* queue, BSTObjectArena_Page* page);
 
-inline void PagedQueue::ReleaseHeadPage(bool freeMem) {
-    QueuePage* next = headPage->next;
-    if (headPage == tailPage) {
-        writePtr = 0;
-        readPtr = 0;
-        tailNextPtr = &headPage;
-        tailPage = 0;
+inline void BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32::ReleaseHeadPage(bool freeMem) {
+    BSTObjectArena_Page* next = pHead->pNext;
+    if (pHead == pCurr) {
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        ppTail = &pHead;
+        pCurr = 0;
     } else {
-        readPtr = next->items;
+        pCurrHeadPos = next->cBuffer;
     }
     if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, headPage);
+        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
     } else {
-        headPage->next = freePages;
-        freePages = headPage;
+        pHead->pNext = pAvail;
+        pAvail = pHead;
     }
-    headPage = next;
+    pHead = next;
 }
 
 // src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(PagedQueue* q, bool abFreeMemory) {
-    while (q->count != 0) {
-        ++q->readPtr;
-        if (q->readPtr >= q->headPage->items + 32) {
+void ClearPagedQueue(BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32* q, bool abFreeMemory) {
+    while (q->Size != 0) {
+        ++q->pCurrHeadPos;
+        if (q->pCurrHeadPos >= q->pHead->cBuffer + 32) {
             q->ReleaseHeadPage(abFreeMemory);
         }
-        --q->count;
+        --q->Size;
     }
-    while (q->headPage != 0) {
+    while (q->pHead != 0) {
         q->ReleaseHeadPage(abFreeMemory);
     }
-    q->tailPage = 0;
-    q->writePtr = 0;
-    q->readPtr = 0;
-    q->tailNextPtr = &q->headPage;
+    q->pCurr = 0;
+    q->pCurrAddPos = 0;
+    q->pCurrHeadPos = 0;
+    q->ppTail = &q->pHead;
     if (abFreeMemory) {
-        while (q->freePages != 0) {
-            QueuePage* next = q->freePages->next;
-            BSTObjectArenaHeapAlloc_Deallocate(q, q->freePages);
-            q->freePages = next;
+        while (q->pAvail != 0) {
+            BSTObjectArena_Page* next = q->pAvail->pNext;
+            BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
+            q->pAvail = next;
         }
     }
 }
@@ -10242,50 +10242,50 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32 {
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
+void PopFrontPage(BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32* q, bool abFreeMemory)
 {
     unsigned char take = abFreeMemory;
-    q->curItem += 1;
-    Page* cur = q->head;
-    Item* pageEnd = cur->items + 32;
-    if (q->curItem < pageEnd) {
-        q->count -= 1;
+    q->pCurrHeadPos += 1;
+    Page* cur = q->pHead;
+    Item* pageEnd = cur->cBuffer + 32;
+    if (q->pCurrHeadPos < pageEnd) {
+        q->Size -= 1;
         return;
     }
-    Page* next = cur->next;
-    if (cur == q->tail) {
-        q->tailNext = &q->head;
-        q->headPtr = 0;
-        q->curItem = 0;
-        q->tail = 0;
+    Page* next = cur->pNext;
+    if (cur == q->pCurr) {
+        q->ppTail = &q->pHead;
+        q->pCurrAddPos = 0;
+        q->pCurrHeadPos = 0;
+        q->pCurr = 0;
     } else {
-        q->curItem = next->items;
+        q->pCurrHeadPos = next->cBuffer;
     }
     if (take) {
         BSTObjectArenaHeapAlloc_Deallocate(q, cur);
-        q->head = next;
+        q->pHead = next;
     } else {
-        cur->next = q->freeList;
-        Page* oldHead = q->head;
-        q->head = next;
-        q->freeList = oldHead;
+        cur->pNext = q->pAvail;
+        Page* oldHead = q->pHead;
+        q->pHead = next;
+        q->pAvail = oldHead;
     }
-    q->count -= 1;
+    q->Size -= 1;
 }
 }   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_ClearFront
 
@@ -10351,23 +10351,23 @@ public:
 
 // src: reasoned name. A BSTValueEventSource<Event> seen as its fields: a 0xc-byte held value, its flag at
 // +0x14 and the lock at +0x18.
-struct ValueSourceFieldsF14L18 {
+struct BSTValueEventSource_ExperienceMeterDisplayEvent {
     void* vtable;            // 00
-    char value[0xc];        // 08
-    bool present;            // 14
+    char OptionalValue_AlignedBuffer[0xc];        // 08
+    bool OptionalValue_hasValue;            // 14
     char pad15[0x3];     // 15
-    BSSpinLock lock;         // 18
+    BSSpinLock DataLock;         // 18
 };
 
-void BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent(ValueSourceFieldsF14L18* source) throw();  // sends the (now empty) value to the sinks
+void BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent(BSTValueEventSource_ExperienceMeterDisplayEvent* source) throw();  // sends the (now empty) value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, forgets the held value and tells the sinks.
-void BSTValueEventSource_ExperienceMeterDisplayEvent_ClearValue(ValueSourceFieldsF14L18* source)
+void BSTValueEventSource_ExperienceMeterDisplayEvent_ClearValue(BSTValueEventSource_ExperienceMeterDisplayEvent* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->present = false;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent(source);
 }
@@ -10413,30 +10413,30 @@ template <class T>
 struct OptionalKeptValue {
     void Reset()
     {
-        if (present) {
-            reinterpret_cast<T*>(storage)->~T();
-            present = false;
+        if (hasValue) {
+            reinterpret_cast<T*>(AlignedBuffer)->~T();
+            hasValue = false;
         }
     }
 
-    char storage[sizeof(T)];
-    bool present;
+    char AlignedBuffer[sizeof(T)];
+    bool hasValue;
 };
 
 // src: reasoned name. An object keeping an optional value at +8 (flag at +0x18) under its spin lock at +0x20.
-struct LockedValueSource_20_18 {
+struct BSTValueEventSource_HUDObjectiveDisplayEvent {
     char unk000[0x8];
     OptionalKeptValue<KeptSourceValue_10> value;  // 8
     char unk019[0x7];
-    BSSpinLock lock;  // 20
+    BSSpinLock DataLock;  // 20
 };
 
-void BSTValueEventSource_HUDObjectiveDisplayEvent_BroadcastEvent(LockedValueSource_20_18* source) throw();  // tells the sinks
+void BSTValueEventSource_HUDObjectiveDisplayEvent_BroadcastEvent(BSTValueEventSource_HUDObjectiveDisplayEvent* source) throw();  // tells the sinks
 
 // src: reasoned name (one instance of a template). Under the lock, destroys the value when present, then tells the sinks.
-void BSTValueEventSource_HUDObjectiveDisplayEvent_ClearValue(LockedValueSource_20_18* source)
+void BSTValueEventSource_HUDObjectiveDisplayEvent_ClearValue(BSTValueEventSource_HUDObjectiveDisplayEvent* source)
 {
-    BSAutoSpinLock locker(&source->lock);
+    BSAutoSpinLock locker(&source->DataLock);
     source->value.Reset();
     BSTValueEventSource_HUDObjectiveDisplayEvent_BroadcastEvent(source);
 }
@@ -10482,30 +10482,30 @@ template <class T>
 struct OptionalKeptValue {
     void Reset()
     {
-        if (present) {
-            reinterpret_cast<T*>(storage)->~T();
-            present = false;
+        if (hasValue) {
+            reinterpret_cast<T*>(AlignedBuffer)->~T();
+            hasValue = false;
         }
     }
 
-    char storage[sizeof(T)];
-    bool present;
+    char AlignedBuffer[sizeof(T)];
+    bool hasValue;
 };
 
 // src: reasoned name. An object keeping an optional value at +8 (flag at +0x10) under its spin lock at +0x18.
-struct LockedValueSource_18_10 {
+struct BSTValueEventSource_HUDQuestVaultBoySwfName {
     char unk000[0x8];
     OptionalKeptValue<KeptSourceValue_8> value;  // 8
     char unk011[0x7];
-    BSSpinLock lock;  // 18
+    BSSpinLock DataLock;  // 18
 };
 
-void BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent(LockedValueSource_18_10* source) throw();  // tells the sinks
+void BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent(BSTValueEventSource_HUDQuestVaultBoySwfName* source) throw();  // tells the sinks
 
 // src: reasoned name (one instance of a template). Under the lock, destroys the value when present, then tells the sinks.
-void BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValue(LockedValueSource_18_10* source)
+void BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValue(BSTValueEventSource_HUDQuestVaultBoySwfName* source)
 {
-    BSAutoSpinLock locker(&source->lock);
+    BSAutoSpinLock locker(&source->DataLock);
     source->value.Reset();
     BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent(source);
 }
@@ -10551,30 +10551,30 @@ template <class T>
 struct OptionalKeptValue {
     void Reset()
     {
-        if (present) {
-            reinterpret_cast<T*>(storage)->~T();
-            present = false;
+        if (hasValue) {
+            reinterpret_cast<T*>(AlignedBuffer)->~T();
+            hasValue = false;
         }
     }
 
-    char storage[sizeof(T)];
-    bool present;
+    char AlignedBuffer[sizeof(T)];
+    bool hasValue;
 };
 
 // src: reasoned name. An object keeping an optional value at +8 (flag at +0x10) under its spin lock at +0x18.
-struct LockedValueSource_18_10 {
+struct BSTValueEventSource_HUDTutorialTextEvent {
     char unk000[0x8];
     OptionalKeptValue<KeptSourceValue_8> value;  // 8
     char unk011[0x7];
-    BSSpinLock lock;  // 18
+    BSSpinLock DataLock;  // 18
 };
 
-void BSTValueEventSource_HUDTutorialTextEvent_BroadcastEvent(LockedValueSource_18_10* source) throw();  // tells the sinks
+void BSTValueEventSource_HUDTutorialTextEvent_BroadcastEvent(BSTValueEventSource_HUDTutorialTextEvent* source) throw();  // tells the sinks
 
 // src: reasoned name (one instance of a template). Under the lock, destroys the value when present, then tells the sinks.
-void BSTValueEventSource_HUDTutorialTextEvent_ClearValue(LockedValueSource_18_10* source)
+void BSTValueEventSource_HUDTutorialTextEvent_ClearValue(BSTValueEventSource_HUDTutorialTextEvent* source)
 {
-    BSAutoSpinLock locker(&source->lock);
+    BSAutoSpinLock locker(&source->DataLock);
     source->value.Reset();
     BSTValueEventSource_HUDTutorialTextEvent_BroadcastEvent(source);
 }
@@ -10608,23 +10608,23 @@ public:
 
 // src: reasoned name. A BSTValueEventSource<Event> seen as its fields: a 0x1-byte held value, its flag at
 // +0x9 and the lock at +0xc.
-struct ValueSourceFieldsF9LC {
+struct BSTValueEventSource_ShowingExperienceEvent {
     void* vtable;            // 00
-    char value[0x1];        // 08
-    bool present;            // 9
+    char OptionalValue_AlignedBuffer[0x1];        // 08
+    bool OptionalValue_hasValue;            // 9
     char pada[0x2];     // a
-    BSSpinLock lock;         // c
+    BSSpinLock DataLock;         // c
 };
 
-void BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent(ValueSourceFieldsF9LC* source) throw();  // sends the (now empty) value to the sinks
+void BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent(BSTValueEventSource_ShowingExperienceEvent* source) throw();  // sends the (now empty) value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, forgets the held value and tells the sinks.
-void BSTValueEventSource_ShowingExperienceEvent_ClearValue(ValueSourceFieldsF9LC* source)
+void BSTValueEventSource_ShowingExperienceEvent_ClearValue(BSTValueEventSource_ShowingExperienceEvent* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->present = false;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_ShowingExperienceEvent_BroadcastEvent(source);
 }
@@ -10657,22 +10657,22 @@ public:
 };
 
 // src: reasoned name. An object with a pending flag at +0x14 kept under its spin lock at +0x18.
-struct LockedPendingOwner_18_14 {
+struct BSTValueEventSource_ExperienceMeterDisplayEvent {
     char unk000[0x14];
-    bool pending;  // 14
+    bool OptionalValue_hasValue;  // 14
     char unk015[0x3];
-    BSSpinLock lock;  // 18
+    BSSpinLock DataLock;  // 18
 };
 
-void BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent(LockedPendingOwner_18_14* owner) throw();  // handles the pending work
+void BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent(BSTValueEventSource_ExperienceMeterDisplayEvent* owner) throw();  // handles the pending work
 
 // src: reasoned name (one instance of a template). Under the object's lock, clears the pending flag and handles the
 // work when it was set.
-void BSTValueEventSource_ExperienceMeterDisplayEvent_ClearValueIfHasValue(LockedPendingOwner_18_14* owner)
+void BSTValueEventSource_ExperienceMeterDisplayEvent_ClearValueIfHasValue(BSTValueEventSource_ExperienceMeterDisplayEvent* owner)
 {
-    BSAutoSpinLock locker(&owner->lock);
-    if (owner->pending) {
-        owner->pending = false;
+    BSAutoSpinLock locker(&owner->DataLock);
+    if (owner->OptionalValue_hasValue) {
+        owner->OptionalValue_hasValue = false;
         BSTValueEventSource_ExperienceMeterDisplayEvent_BroadcastEvent(owner);
     }
 }
@@ -10718,31 +10718,31 @@ template <class T>
 struct OptionalKeptValue {
     void Reset()
     {
-        if (present) {
-            reinterpret_cast<T*>(storage)->~T();
-            present = false;
+        if (hasValue) {
+            reinterpret_cast<T*>(AlignedBuffer)->~T();
+            hasValue = false;
         }
     }
 
-    char storage[sizeof(T)];
-    bool present;
+    char AlignedBuffer[sizeof(T)];
+    bool hasValue;
 };
 
 // src: reasoned name. An object keeping an optional value at +8 (flag at +0x18) under its spin lock at +0x20.
-struct LockedValueSource_20_18 {
+struct BSTValueEventSource_HUDObjectiveDisplayEvent {
     char unk000[0x8];
     OptionalKeptValue<KeptSourceValue_10> value;  // 8
     char unk019[0x7];
-    BSSpinLock lock;  // 20
+    BSSpinLock DataLock;  // 20
 };
 
-void BSTValueEventSource_HUDObjectiveDisplayEvent_BroadcastEvent(LockedValueSource_20_18* source) throw();  // tells the sinks
+void BSTValueEventSource_HUDObjectiveDisplayEvent_BroadcastEvent(BSTValueEventSource_HUDObjectiveDisplayEvent* source) throw();  // tells the sinks
 
 // src: reasoned name (one instance of a template). Under the lock, destroys the value and, when there was one, tells the sinks.
-void BSTValueEventSource_HUDObjectiveDisplayEvent_ClearValueIfHasValue(LockedValueSource_20_18* source)
+void BSTValueEventSource_HUDObjectiveDisplayEvent_ClearValueIfHasValue(BSTValueEventSource_HUDObjectiveDisplayEvent* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->value.present) {
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->value.hasValue) {
         source->value.Reset();
         BSTValueEventSource_HUDObjectiveDisplayEvent_BroadcastEvent(source);
     }
@@ -10789,31 +10789,31 @@ template <class T>
 struct OptionalKeptValue {
     void Reset()
     {
-        if (present) {
-            reinterpret_cast<T*>(storage)->~T();
-            present = false;
+        if (hasValue) {
+            reinterpret_cast<T*>(AlignedBuffer)->~T();
+            hasValue = false;
         }
     }
 
-    char storage[sizeof(T)];
-    bool present;
+    char AlignedBuffer[sizeof(T)];
+    bool hasValue;
 };
 
 // src: reasoned name. An object keeping an optional value at +8 (flag at +0x10) under its spin lock at +0x18.
-struct LockedValueSource_18_10 {
+struct BSTValueEventSource_HUDQuestVaultBoySwfName {
     char unk000[0x8];
     OptionalKeptValue<KeptSourceValue_8> value;  // 8
     char unk011[0x7];
-    BSSpinLock lock;  // 18
+    BSSpinLock DataLock;  // 18
 };
 
-void BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent(LockedValueSource_18_10* source) throw();  // tells the sinks
+void BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent(BSTValueEventSource_HUDQuestVaultBoySwfName* source) throw();  // tells the sinks
 
 // src: reasoned name (one instance of a template). Under the lock, destroys the value and, when there was one, tells the sinks.
-void BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValueIfHasValue(LockedValueSource_18_10* source)
+void BSTValueEventSource_HUDQuestVaultBoySwfName_ClearValueIfHasValue(BSTValueEventSource_HUDQuestVaultBoySwfName* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->value.present) {
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->value.hasValue) {
         source->value.Reset();
         BSTValueEventSource_HUDQuestVaultBoySwfName_BroadcastEvent(source);
     }
@@ -10879,13 +10879,13 @@ struct Optional
         void CopyFrom(const Value& other)
         {
             BSFixedStringCS_ctor_2((Optional*)this, (const Optional*)&other);
-            a = other.a;
-            b = other.b;
+            bCompleted = other.bCompleted;
+            OrWithPrevious = other.OrWithPrevious;
         }
 
         uint8_t unk00[8];
-        uint8_t a; // 0x08
-        uint8_t b; // 0x09
+        uint8_t bCompleted; // 0x08
+        uint8_t OrWithPrevious; // 0x09
     } value;
     uint8_t unk0A[6];
     bool    engaged; // 0x10
@@ -10912,14 +10912,14 @@ struct Element70 {
 };
 
 // src: reasoned name. An array of elements.
-struct Element70Array {
-    Element70* data;  // 00
+struct BSTArray_nsHUDTypes_NotificationInfo {
+    Element70* pBuffer;  // 00
 };
 
 // src: reasoned name (one instance of an array template). Destroys count elements from the index.
-void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_DestructItems(Element70Array* array, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_DestructItems(BSTArray_nsHUDTypes_NotificationInfo* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element70* ploc = array->data + aiStartIndex;
+    Element70* ploc = array->pBuffer + aiStartIndex;
     if (aiCount) {
         uint64_t left = aiCount;
         do {
@@ -10936,18 +10936,18 @@ void BSFixedStringCS_dtor(void* entry);
 
 struct Entry
 {
-    void* unk00;
+    void* strObjectiveName;
     void* unk08;
 };
 
-struct Owner
+struct BSTArray_nsHUDTypes_ObjectiveData
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
-void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_DestructItems(BSTArray_nsHUDTypes_ObjectiveData* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Entry* ploc = &owner->entries[aiStartIndex];
+    Entry* ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         BSFixedStringCS_dtor(ploc);
@@ -10964,41 +10964,41 @@ struct PooledStringValue {
 };
 
 // src: reasoned name. An optional value made of two BSFixedStrings, and whether there is one.
-struct OptionalPooledStringPair10 {
+struct BSTOptional_HUDNotificationDisplayData {
     PooledStringValue first;   // 00
     PooledStringValue second;  // 08
-    bool present;              // 10
+    bool hasValue;              // 10
 };
 
 void BSFixedStringCS_dtor(PooledStringValue* string);  // BSFixedString's destructor
 
 // src: reasoned name (one instance of an optional's destructor, written out as a free function). Releases both
 // strings (last first) and marks the optional empty.
-void BSTOptional_HUDNotificationDisplayData_DestructValue(OptionalPooledStringPair10* optional)
+void BSTOptional_HUDNotificationDisplayData_DestructValue(BSTOptional_HUDNotificationDisplayData* optional)
 {
     BSFixedStringCS_dtor(&optional->second);
     BSFixedStringCS_dtor(&optional->first);
-    optional->present = false;
+    optional->hasValue = false;
 }
 }   // namespace ns_BSTOptional_HUDNotificationDisplayData_DestructValue
 
 // @f4 0x140a70ab0  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_DestructValue {
 // An object with a byte flag at +0x10.  src: reasoned name
-struct Object {
+struct BSTOptional_nsHUDTypes_ObjectiveData {
     char unknown000[0x10];
-    uint8_t flag;
+    uint8_t hasValue;
 
     void BSTOptional_nsHUDTypes_ObjectiveData_DestructValue();
 };
 
-void BSFixedStringCS_dtor(Object* object);
+void BSFixedStringCS_dtor(BSTOptional_nsHUDTypes_ObjectiveData* object);
 
 // Runs the shared step, then sets the flag to 0.
-void Object::BSTOptional_nsHUDTypes_ObjectiveData_DestructValue()
+void BSTOptional_nsHUDTypes_ObjectiveData::BSTOptional_nsHUDTypes_ObjectiveData_DestructValue()
 {
     BSFixedStringCS_dtor(this);
-    flag = 0;
+    hasValue = 0;
 }
 }   // namespace ns_BSTOptional_nsHUDTypes_ObjectiveData_DestructValue
 
@@ -11033,10 +11033,10 @@ public:
 template <class Event>
 struct ValueEventSinkFields {
     void* vtable;                      // 00
-    OptionalEventValue<Event> value;   // 08
-    bool changed;                      // 0A
+    OptionalEventValue<Event> EventDataStruct_OptionalValue;   // 08
+    bool EventDataStruct_EventReceived;                      // 0A
     char pad0B;                        // 0B
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a one-byte event; which event this
@@ -11044,10 +11044,10 @@ struct ValueEventSinkFields {
 // one, checked under the sink's lock.
 bool BSTValueEventSink_CanDisplayNextHUDObjective_HasValueAndValueIs(ValueEventSinkFields<uint8_t>* sink, const uint8_t* arVal)
 {
-    BSAutoSpinLock locker(&sink->lock);
+    BSAutoSpinLock locker(&sink->DataLock);
     bool same = false;
-    if (sink->value.present) {
-        same = sink->value.value == *arVal;
+    if (sink->EventDataStruct_OptionalValue.present) {
+        same = sink->EventDataStruct_OptionalValue.value == *arVal;
     }
     return same;
 }
@@ -12003,59 +12003,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective::BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDObjective_Notify
 
@@ -12145,59 +12145,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ExperienceMeterDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ExperienceMeterDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ExperienceMeterDisplayEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ExperienceMeterDisplayEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ExperienceMeterDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ExperienceMeterDisplayEvent::BSTEventSource_ExperienceMeterDisplayEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_Notify
 
@@ -12287,59 +12287,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_HUDNotificationDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDNotificationDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_HUDNotificationDisplayEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_HUDNotificationDisplayEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDNotificationDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDNotificationDisplayEvent::BSTEventSource_HUDNotificationDisplayEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_HUDNotificationDisplayEvent_Notify
 
@@ -12429,58 +12429,58 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_HUDObjectiveDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDObjectiveDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_HUDObjectiveDisplayEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_HUDObjectiveDisplayEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HUDObjectiveDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDObjectiveDisplayEvent::BSTEventSource_HUDObjectiveDisplayEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_HUDObjectiveDisplayEvent_Notify

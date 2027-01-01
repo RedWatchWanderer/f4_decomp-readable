@@ -187,19 +187,19 @@ struct ImageSpaceManager {
     ImageSpaceEffect** pEffectList_m_pBase;
 };
 struct PassArray {
-    ShaderPass** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ShaderPass** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 
     void SetAt(unsigned short index, ShaderPass* pass) {
-        if (index >= size) {
-            size = index + 1;
-            if (pass) ++occupied;
+        if (index >= m_usSize) {
+            m_usSize = index + 1;
+            if (pass) ++m_usESize;
         } else if (pass) {
-            if (!entries[index]) ++occupied;
-        } else if (entries[index]) {
-            --occupied;
+            if (!m_pBase[index]) ++m_usESize;
+        } else if (m_pBase[index]) {
+            --m_usESize;
         }
-        entries[index] = pass;
+        m_pBase[index] = pass;
     }
 };
 struct RenderTargets {
@@ -278,7 +278,7 @@ void ImageSpaceEffectBokehDepthOfField_IsActive(void)
 // @f4 0x142875c90  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_bool_NiTMallocInterface_bool_ctor {
 // NiTArray<bool, NiTMallocInterface<bool>> (Gamebryo array: base, max size, size, used size, grow-by).  src: RTTI
-struct NiTArray_bool {
+struct NiTArray_bool_NiTMallocInterface_bool {
     const void* const* vtable;
     bool* m_pBase;
     uint16_t m_usMaxSize;
@@ -293,7 +293,7 @@ extern const void* const NiTArray_bool_NiTMallocInterface_bool_vftable[];
 void* NiMalloc_uint64(size_t count);
 
 // src: RTTI: constructor of NiTArray<bool, NiTMallocInterface<bool>>(maxSize, growBy)
-NiTArray_bool* ConstructNiTArray_bool(NiTArray_bool* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
+NiTArray_bool_NiTMallocInterface_bool* ConstructNiTArray_bool(NiTArray_bool_NiTMallocInterface_bool* array, uint16_t uiMaxSize, uint16_t uiGrowBy)
 {
     array->vtable = NiTArray_bool_NiTMallocInterface_bool_vftable;
     array->m_usMaxSize = uiMaxSize;
@@ -311,10 +311,10 @@ NiTArray_bool* ConstructNiTArray_bool(NiTArray_bool* array, uint16_t uiMaxSize, 
 
 // @f4 0x142875ce0  gamebryo/corelibs/nimain/NiTArray.inl:471
 namespace ns_NiTPrimitiveArray_bool_ctor {
-struct NiTArray_bool { const void* const* vtable; void** m_pBase; uint16_t m_usMaxSize; uint16_t m_usSize; uint16_t m_usESize; uint16_t m_usGrowBy; };
+struct NiTPrimitiveArray_bool { const void* const* vtable; void** m_pBase; uint16_t m_usMaxSize; uint16_t m_usSize; uint16_t m_usESize; uint16_t m_usGrowBy; };
 extern const void* const NiTArray_bool_NiTMallocInterface_bool_vftable[]; extern const void* const NiTPrimitiveArray_bool_vftable[];
 void* NiMalloc_uint64(size_t count);
-NiTArray_bool* ConstructNiTPrimitiveArray_bool(NiTArray_bool* a, uint16_t uiMaxSize, uint16_t uiGrowBy) { a->vtable = NiTArray_bool_NiTMallocInterface_bool_vftable; a->m_usMaxSize = uiMaxSize; a->m_usGrowBy = uiGrowBy; a->m_usSize = 0; a->m_usESize = 0; if (uiMaxSize) a->m_pBase = (void**)NiMalloc_uint64(uiMaxSize); else a->m_pBase = nullptr; a->vtable = NiTPrimitiveArray_bool_vftable; return a; }
+NiTPrimitiveArray_bool* ConstructNiTPrimitiveArray_bool(NiTPrimitiveArray_bool* a, uint16_t uiMaxSize, uint16_t uiGrowBy) { a->vtable = NiTArray_bool_NiTMallocInterface_bool_vftable; a->m_usMaxSize = uiMaxSize; a->m_usGrowBy = uiGrowBy; a->m_usSize = 0; a->m_usESize = 0; if (uiMaxSize) a->m_pBase = (void**)NiMalloc_uint64(uiMaxSize); else a->m_pBase = nullptr; a->vtable = NiTPrimitiveArray_bool_vftable; return a; }
 }   // namespace ns_NiTPrimitiveArray_bool_ctor
 
 // @f4 0x142875d40
@@ -374,10 +374,10 @@ public:
     ImageSpaceEffectOption();
     virtual ~ImageSpaceEffectOption();
 
-    NiTPrimitiveArray<bool> options;    // 0xb0
+    NiTPrimitiveArray<bool> pEffectOn;    // 0xb0
 };
 
-ImageSpaceEffectOption::ImageSpaceEffectOption() : options(0, 1)
+ImageSpaceEffectOption::ImageSpaceEffectOption() : pEffectOn(0, 1)
 {
 }
 }   // namespace ns_ImageSpaceEffectOption_ctor
@@ -403,9 +403,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_bool_NiTMallocInterface_bool_vftable;
 
-struct ArrayObject {
+struct NiTArray_bool_NiTMallocInterface_bool {
     void* vtable;
-    void* items;
+    void* m_pBase;
 };
 
 void NiFree_NiMemoryDefines(void* memory);
@@ -413,10 +413,10 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
-void* NiTArray_bool_NiTMallocInterface_bool_scalar_deleting_dtor(ArrayObject* self, uint32_t flags)
+void* NiTArray_bool_NiTMallocInterface_bool_scalar_deleting_dtor(NiTArray_bool_NiTMallocInterface_bool* self, uint32_t flags)
 {
     self->vtable = &NiTArray_bool_NiTMallocInterface_bool_vftable;
-    NiFree_NiMemoryDefines(self->items);
+    NiFree_NiMemoryDefines(self->m_pBase);
 
     if ((flags & 1) != 0)
     {
@@ -439,9 +439,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_bool_NiTMallocInterface_bool_vftable;
 
-struct ArrayObject {
+struct NiTPrimitiveArray_bool {
     void* vtable;
-    void* items;
+    void* m_pBase;
 };
 
 void NiFree_NiMemoryDefines(void* memory);
@@ -449,10 +449,10 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
-void* NiTPrimitiveArray_bool_scalar_deleting_dtor(ArrayObject* self, uint32_t flags)
+void* NiTPrimitiveArray_bool_scalar_deleting_dtor(NiTPrimitiveArray_bool* self, uint32_t flags)
 {
     self->vtable = &NiTArray_bool_NiTMallocInterface_bool_vftable;
-    NiFree_NiMemoryDefines(self->items);
+    NiFree_NiMemoryDefines(self->m_pBase);
 
     if ((flags & 1) != 0)
     {
@@ -539,42 +539,42 @@ public:
 
     void NiTArray_bool_NiTMallocInterface_bool_SetSize(uint16_t uiMaxSize)
     {
-        if (uiMaxSize == maxSize)
+        if (uiMaxSize == m_usMaxSize)
             return;
-        if (uiMaxSize < size)
+        if (uiMaxSize < m_usSize)
         {
-            for (uint16_t i = uiMaxSize; i < size; i++)
+            for (uint16_t i = uiMaxSize; i < m_usSize; i++)
             {
-                if (base[i] != T(0))
+                if (m_pBase[i] != T(0))
                 {
-                    base[i] = T(0);
-                    --usedSize;
+                    m_pBase[i] = T(0);
+                    --m_usESize;
                 }
             }
-            size = uiMaxSize;
+            m_usSize = uiMaxSize;
         }
-        T* pSaveBase = base;
-        maxSize = uiMaxSize;
-        if (maxSize > 0)
+        T* pSaveBase = m_pBase;
+        m_usMaxSize = uiMaxSize;
+        if (m_usMaxSize > 0)
         {
-            base = (T*)NiMalloc_uint64(maxSize * sizeof(T));
-            for (uint16_t i = 0; i < size; i++)
-                base[i] = pSaveBase[i];
-            for (uint16_t i = size; i < maxSize; i++)
-                base[i] = T(0);
+            m_pBase = (T*)NiMalloc_uint64(m_usMaxSize * sizeof(T));
+            for (uint16_t i = 0; i < m_usSize; i++)
+                m_pBase[i] = pSaveBase[i];
+            for (uint16_t i = m_usSize; i < m_usMaxSize; i++)
+                m_pBase[i] = T(0);
         }
         else
         {
-            base = 0;
+            m_pBase = 0;
         }
         NiFree(pSaveBase);
     }
 
-    T* base;            // 0x08
-    uint16_t maxSize;   // 0x10
-    uint16_t size;      // 0x12
-    uint16_t usedSize;  // 0x14
-    uint16_t growBy;    // 0x16
+    T* m_pBase;            // 0x08
+    uint16_t m_usMaxSize;   // 0x10
+    uint16_t m_usSize;      // 0x12
+    uint16_t m_usESize;  // 0x14
+    uint16_t m_usGrowBy;    // 0x16
 };
 
 // src: RTTI (class name)

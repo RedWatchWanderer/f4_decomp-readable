@@ -108,7 +108,7 @@ public:
     uint64_t pLoadQueuedPriorityStartedCallback;
     uint64_t pPauseCallback;
     uint64_t pResumeCallback;
-    uint32_t uiIOThreadID;
+    uint32_t iIOManagerThreadID;
 };
 
 class BGSLargeRefData {
@@ -135,22 +135,22 @@ public:
     }
 
     uint64_t CellField20;
-    uint64_t CellField28;
-    uint64_t CellField30;
-    uint64_t CellField38;
+    uint64_t strFullName;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint8_t cCellFlags;
     uint8_t CellPad41;
-    uint16_t CellPad42;
+    uint16_t sCellGameFlags;
     uint32_t CellField44;
     Block64 CellChunk1;
     Block64 CellChunk2;
     TESWorldSpace* pWorldSpace;
-    uint64_t CellFieldD0;
-    uint64_t CellFieldD8;
-    uint64_t CellFieldE0;
-    uint32_t CellFieldE8;
-    uint16_t CellFieldEC;
-    uint16_t sLoadedCount;
+    uint64_t pLoadedData;
+    uint64_t pLightingTemplate;
+    uint64_t hVisibilityData;
+    uint32_t RootVisibilityCellID;
+    uint16_t usVisCalcDate;
+    uint16_t usPreCombineDate;
 };
 
 class TESWorldSpace : public TESForm {
@@ -163,9 +163,9 @@ public:
     TESObjectCELL* GetSkyCell();
 
     uint64_t WSField20;
-    uint64_t WSField28;
+    uint64_t strFullName;
     uint64_t WSField30;
-    uint64_t WSField38;
+    uint64_t TextureName;
     Block64 WSChunk1;
     Block64 WSChunk2;
     Block64 WSChunk3;
@@ -174,9 +174,9 @@ public:
     Block64 WSChunk6;
     Block64 WSChunk7;
     Block64 WSChunk8;
-    uint64_t WSField240;
+    uint64_t CanopyShadowTexture_TextureName;
     uint64_t WSField248;
-    uint64_t WSField250;
+    uint64_t WaterEnvMap_TextureName;
     BGSLargeRefData LargeRefData;
 };
 
@@ -197,7 +197,7 @@ TESObjectCELL* TESWorldSpace::LoadCell(int aiInX, int aiInY) {
     if (pCell != NULL &&
         TESForm_GetFile(pCell, -1) != NULL &&
         !TESForm_GetFile(pCell, -1)->GetMaster() &&
-        pCell->sLoadedCount == 0) {
+        pCell->usPreCombineDate == 0) {
         bClearPreCalc = true;
     } else {
         bClearPreCalc = false;
@@ -205,7 +205,7 @@ TESObjectCELL* TESWorldSpace::LoadCell(int aiInX, int aiInY) {
 
     bool bPausedIO;
     IOManager* pIOManager = pIOManager_2;
-    if (GetCurrentThreadId() != pIOManager->uiIOThreadID) {
+    if (GetCurrentThreadId() != pIOManager->iIOManagerThreadID) {
         pIOManager->Pause();
         bPausedIO = true;
     } else {

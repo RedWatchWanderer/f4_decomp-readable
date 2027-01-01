@@ -225,12 +225,12 @@ public:
 class CombatController
 {
 public:
-    CombatTargetPtrProxy GetAttacker() const { return CombatTargetPtrProxy(pCachedAttacker, hAttacker); }
+    CombatTargetPtrProxy GetAttacker() const { return CombatTargetPtrProxy(spCachedAttacker, hAttacker); }
 
     char cControllerData[0x68];
     BSPointerHandle<Actor> hAttacker;       // 0x68
     char cControllerData2[0x178 - 0x6c];
-    Actor* pCachedAttacker;                 // 0x178
+    Actor* spCachedAttacker;                 // 0x178
 };
 
 // src: PC_PDB_2019 (the behavior tree's current context; its controller at 0x68)
@@ -295,7 +295,7 @@ void CombatBehaviorContextUsePotion::SaveGame(unsigned __int64 apSaveGameBuffer)
 // The object whose +0x20 slot receives the cast form.  src: reasoned name
 struct Owner {
     char pad00[0x20];
-    void* item;          // +0x20
+    void* pPotion;          // +0x20
 };
 
 // RTTI descriptors for the cast.  src: RTTI
@@ -318,7 +318,7 @@ void CombatBehaviorContextUsePotion_LoadGame(Owner* self, void* apLoadGameBuffer
     void* form = TESForm_GetFormByNumericID(id);
     void* item = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, AlchemyItem_RTTI_Type_Descriptor, 0);
 
-    self->item = item;
+    self->pPotion = item;
 }
 
 // @f4 0x1411d7590  game/ai/combat/CombatBehaviorUsePotion.cpp:112
@@ -331,7 +331,7 @@ struct CombatBehaviorStackFrame {
 
 // The stack of a behaviour thread: a byte buffer for the contexts and the frames, kept inline while they fit.
 struct CombatBehaviorStack {
-    char* buffer;
+    char* Stack_pBuffer;
     uint64_t bufferSize;
     uint32_t frameCapacity;
     uint32_t frameCount;
@@ -349,12 +349,12 @@ struct CombatBehaviorThread {
     void Ascend();
 
     char unknown000[0x128];
-    CombatBehaviorStack* stack;
-    uint32_t frameIndex;
+    CombatBehaviorStack* ContextPtr_pThread;
+    uint32_t ContextPtr_uiStackIndex;
 
     void* GetContext()
     {
-        return stack->buffer + stack->GetFrames()[frameIndex].contextOffset;
+        return ContextPtr_pThread->Stack_pBuffer + ContextPtr_pThread->GetFrames()[ContextPtr_uiStackIndex].contextOffset;
     }
 };
 
@@ -666,11 +666,11 @@ bool CombatBehaviorUsePotion_lambda_e5d12aeb_operator_call(void* context, Manage
 
 // @f4 0x1411d7da0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_CombatBehaviorUsePotion_lambda_e5d12aeb_helper_func_cdecl {
-struct FormRecord
+struct BSResource_Entry
 {
     void* dispatch;
-    uint32_t formId;
-    volatile uint32_t stateFlags;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 struct FormUpdates;
@@ -683,27 +683,27 @@ struct FormRegistry
         return reinterpret_cast<FormUpdates*>(this + 1);
     }
 };
-struct FormEvent
+struct BSResource_RHandleType
 {
-    FormRecord* form;
+    BSResource_Entry* pEntry;
 };
 
 extern FormRegistry* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(FormUpdates* updates, FormRecord* form);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(FormUpdates* updates, BSResource_Entry* form);
 
-inline void ProcessFormState(FormRecord* form, FormRegistry* registry)
+inline void ProcessFormState(BSResource_Entry* form, FormRegistry* registry)
 {
-    const uint32_t state = form->stateFlags & 0x70000000u;
+    const uint32_t state = form->Ctrl & 0x70000000u;
     if (state == 0x10000000u || state == 0x20000000u)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(registry->GetUpdates(), form);
-        (void)form->stateFlags;
+        (void)form->Ctrl;
     }
 }
 
-bool CombatBehaviorUsePotion_lambda_e5d12aeb_helper_func_cdecl(const FormEvent& aHandle)
+bool CombatBehaviorUsePotion_lambda_e5d12aeb_helper_func_cdecl(const BSResource_RHandleType& aHandle)
 {
-    ProcessFormState(aHandle.form, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
+    ProcessFormState(aHandle.pEntry, BSTSingletonSDMBase_pinstanceS_BShkbHkxDB);
     return true;
 }
 }   // namespace ns_CombatBehaviorUsePotion_lambda_e5d12aeb_helper_func_cdecl
@@ -922,28 +922,28 @@ Placement CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorContex
 // @f4 0x1411d8120  game/ai/combat/CombatBehaviorStack.inl:74
 namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUsePotion {
 // A growable buffer with its used size at +0x0c.  src: reasoned name
-struct Buffer {
+struct CombatBehaviorStack {
     char unknown000[0xc];
-    uint32_t size;
+    uint32_t uiSize;
 };
 
 // Where a reserved field lives.  src: reasoned name
-struct Cursor {
-    Buffer* buffer;
-    uint32_t offset;
+struct CombatBehaviorStack_ObjectPtr {
+    CombatBehaviorStack* pStack;
+    uint32_t uiPosition;
 };
 
-void CombatBehaviorStack_CheckBuffer(Buffer* buffer, uint32_t size);
+void CombatBehaviorStack_CheckBuffer(CombatBehaviorStack* buffer, uint32_t size);
 
 // Reserves four bytes at the end and returns where they are.
-Cursor* CombatBehaviorStack_Allocate_CombatBehaviorUsePotion(Buffer* buffer, Cursor* out)
+CombatBehaviorStack_ObjectPtr* CombatBehaviorStack_Allocate_CombatBehaviorUsePotion(CombatBehaviorStack* buffer, CombatBehaviorStack_ObjectPtr* out)
 {
-    uint32_t newSize = buffer->size + 4;
+    uint32_t newSize = buffer->uiSize + 4;
     CombatBehaviorStack_CheckBuffer(buffer, newSize);
-    uint32_t offset = buffer->size;
-    out->buffer = buffer;
-    out->offset = offset;
-    buffer->size = newSize;
+    uint32_t offset = buffer->uiSize;
+    out->pStack = buffer;
+    out->uiPosition = offset;
+    buffer->uiSize = newSize;
     return out;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUsePotion
@@ -1004,10 +1004,10 @@ public:
     }
     static void operator delete(void* block);
 
-    const char* name;              // 08 (BSFixedString)
-    CombatBehaviorTreeNode* parent; // 10
-    void* children;                 // 18
-    uint32_t childCount;            // 20
+    const char* Name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* pParent; // 10
+    void* pChildArray;                 // 18
+    uint32_t uiChildCount;            // 20
 };
 
 // src: RTTI
@@ -1046,20 +1046,20 @@ struct CombatBehaviorStack
     void Deallocate();
 };
 
-struct AllocationInfo
+struct CombatStaticBlackboardMemberArray
 {
     uint8_t unknown000[0x18];
-    uint32_t blockSize;
+    uint32_t uiMemberSize;
 };
 
-const AllocationInfo* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
+const CombatStaticBlackboardMemberArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
 
 void CombatBehaviorContextMagic_dtor(uint64_t destination);
 
 void CombatBehaviorStack::Deallocate()
 {
-    const AllocationInfo* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
-    uint32_t block = (info->blockSize + 3) & 0xfffffffc;
+    const CombatStaticBlackboardMemberArray* info = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
+    uint32_t block = (info->uiMemberSize + 3) & 0xfffffffc;
     block += 0x28;
     uint64_t destination = pBuffer + (uiSize - block);
     CombatBehaviorContextMagic_dtor(destination);
@@ -1070,21 +1070,21 @@ void CombatBehaviorStack::Deallocate()
 
 // @f4 0x1411d8320  game/ai/combat/CombatBehaviorStack.h:97
 namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextUsePotion {
-struct UnkStruct {
-    uint64_t unk00;
+struct CombatStaticBlackboardMemberArray {
+    uint64_t MemberArray_pBuffer;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t MemberArray_iSize;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t uiMemberSize;
     uint32_t unk1c;
 };
 
-extern "C" UnkStruct* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
+extern "C" CombatStaticBlackboardMemberArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
 
 extern "C" uint32_t CombatBehaviorStack_GetObjectSize_CombatBehaviorContextUsePotion()
 {
-    UnkStruct* ptr = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
-    uint32_t val = ptr->unk18;
+    CombatStaticBlackboardMemberArray* ptr = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
+    uint32_t val = ptr->uiMemberSize;
     val += 3;
     val &= 0xfffffffc;
     val += 0x28;
@@ -1094,21 +1094,21 @@ extern "C" uint32_t CombatBehaviorStack_GetObjectSize_CombatBehaviorContextUsePo
 
 // @f4 0x1411d8340  game/ai/combat/CombatBehaviorStack.h:50
 namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextUsePotion {
-struct UnkStruct {
-    uint64_t unk00;
+struct CombatStaticBlackboardMemberArray {
+    uint64_t MemberArray_pBuffer;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t MemberArray_iSize;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t uiMemberSize;
     uint32_t unk1c;
 };
 
-extern "C" UnkStruct* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
+extern "C" CombatStaticBlackboardMemberArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
 
 extern "C" uint32_t CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextUsePotion()
 {
-    UnkStruct* ptr = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
-    uint32_t val = ptr->unk18;
+    CombatStaticBlackboardMemberArray* ptr = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
+    uint32_t val = ptr->uiMemberSize;
     val += 3;
     val &= 0xfffffffc;
     val += 0x28;
@@ -1394,54 +1394,54 @@ struct EntryKey {
 };
 
 // A chain node: the owning object and its key.  src: reasoned name
-struct ChainNode {
-    void* owner;     // 0x00
+struct CombatBehaviorThread_ObjectPtr {
+    void* pThread;     // 0x00
     EntryKey key;    // 0x08
 };
 
 // The insertion slot returned by the lookup step.  src: reasoned name
 struct Insertion {
-    void* table;     // 0x00
+    void* pStack;     // 0x00
     EntryKey key;    // 0x08
 };
 
 // The growable table that owns the chain.  src: reasoned name
-struct ChainTable {
+struct CombatBehaviorThread {
     void* data;                    // 0x000
     unsigned char unknown08[4];    // 0x008
-    uint32_t size;                 // 0x00c
+    uint32_t Stack_uiSize;                 // 0x00c
     unsigned char unknown10[0x108];// 0x010
-    uint32_t field118;             // 0x118
+    uint32_t StackFrameArray_iSize;             // 0x118
     unsigned char unknown11c[0x0c];// 0x11c
-    ChainNode node;                // 0x128
+    CombatBehaviorThread_ObjectPtr ContextPtr;                // 0x128
     unsigned char unknown138[0x10];// 0x138
-    uint32_t field148;             // 0x148
+    uint32_t eStatus;             // 0x148
 };
 
-extern "C" void CombatBehaviorStack_Allocate_CombatBehaviorContextUsePotion(ChainTable* table, Insertion* insertion, const void* key);
-extern "C" void CombatBehaviorStack_CheckBuffer(ChainTable* table, uint32_t size);
-extern "C" void CombatBehaviorThread_Descend_uint(ChainTable* table, uint32_t value);
+extern "C" void CombatBehaviorStack_Allocate_CombatBehaviorContextUsePotion(CombatBehaviorThread* table, Insertion* insertion, const void* key);
+extern "C" void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* table, uint32_t size);
+extern "C" void CombatBehaviorThread_Descend_uint(CombatBehaviorThread* table, uint32_t value);
 
 // Appends the table's current chain node to its storage and restarts the chain.
 // src: reasoned name
-void AppendChainNode(const void* key, ChainTable* apThread)
+void AppendChainNode(const void* key, CombatBehaviorThread* apThread)
 {
     Insertion pcontextPtr;
     CombatBehaviorStack_Allocate_CombatBehaviorContextUsePotion(apThread, &pcontextPtr, (const char*)key + 0x28);
-    uint32_t newSize = apThread->size + 0x10;
+    uint32_t newSize = apThread->Stack_uiSize + 0x10;
     CombatBehaviorStack_CheckBuffer(apThread, newSize);
-    uint32_t* pSize = &apThread->size;
+    uint32_t* pSize = &apThread->Stack_uiSize;
     uint32_t oldSize = *pSize;
     *pSize = newSize;
     void** pp = &apThread->data;
     char* slot = (char*)*pp;
-    ChainNode* out = (ChainNode*)(slot + oldSize);
-    out->owner = apThread->node.owner;
-    out->key = apThread->node.key;
-    apThread->node.owner = apThread;
-    pcontextPtr.key.index = apThread->field118 - 1;
-    apThread->node.key = pcontextPtr.key;
-    if (apThread->field148 != 1)
+    CombatBehaviorThread_ObjectPtr* out = (CombatBehaviorThread_ObjectPtr*)(slot + oldSize);
+    out->pThread = apThread->ContextPtr.pThread;
+    out->key = apThread->ContextPtr.key;
+    apThread->ContextPtr.pThread = apThread;
+    pcontextPtr.key.index = apThread->StackFrameArray_iSize - 1;
+    apThread->ContextPtr.key = pcontextPtr.key;
+    if (apThread->eStatus != 1)
         CombatBehaviorThread_Descend_uint(apThread, 0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextUsePotion
@@ -1459,8 +1459,8 @@ struct Index
 struct ObjectPtr
 {
     ObjectPtr() {}
-    ObjectPtr(void* o, uint32_t i) : owner(o), index(i) {}
-    void* owner;
+    ObjectPtr(void* o, uint32_t i) : pThread(o), index(i) {}
+    void* pThread;
     Index index;
 };
 
@@ -1508,15 +1508,15 @@ void CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextUsePo
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit {
 
 // Type information of a behavior context.
-struct BehaviorContextType
+struct CombatStaticBlackboardMemberArray
 {
     uint8_t pad00[0x18];
-    uint32_t size;  // 0x18
+    uint32_t uiMemberSize;  // 0x18
 };
 
 struct UsePotionContext;
 
-BehaviorContextType* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
+CombatStaticBlackboardMemberArray* BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
 void CombatBehaviorContextMagic_dtor(UsePotionContext* context);
 
 // Behavior tree execution stack: frames live at base + offset, growing upwards.
@@ -1524,7 +1524,7 @@ struct CombatBehaviorThread
 {
     uint8_t* Stack_pBuffer;
     uint32_t Stack_uiBufferSize;
-    volatile uint32_t top;  // 0x0c
+    volatile uint32_t Stack_uiSize;  // 0x0c
     uint8_t pad10[0x118];
     ObjectPtr ContextPtr;  // 0x128
 
@@ -1532,18 +1532,18 @@ struct CombatBehaviorThread
     template <class T>
     T Pop()
     {
-        uint32_t offset = top;
+        uint32_t offset = Stack_uiSize;
         offset += (uint32_t)-(int32_t)sizeof(T);
         T* slot = (T*)(Stack_pBuffer + offset);
         T value = *slot;
-        top = offset;
+        Stack_uiSize = offset;
         return value;
     }
 
     // Drops size bytes (rounded up to four) from the top.
     void Discard(uint32_t size)
     {
-        top -= (size + 3) & ~3u;
+        Stack_uiSize -= (size + 3) & ~3u;
     }
 };
 
@@ -1561,8 +1561,8 @@ struct CreateUsePotionContextNode
 void CreateUsePotionContextNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextUsePotion_Exit(CombatBehaviorThread* apThread)
 {
     ObjectPtr saved = apThread->Pop<ObjectPtr>();
-    uint32_t size = ((BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic()->size + 3) & ~3u) + 0x28;
-    CombatBehaviorContextMagic_dtor((UsePotionContext*)(apThread->Stack_pBuffer + (apThread->top - size)));
+    uint32_t size = ((BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic()->uiMemberSize + 3) & ~3u) + 0x28;
+    CombatBehaviorContextMagic_dtor((UsePotionContext*)(apThread->Stack_pBuffer + (apThread->Stack_uiSize - size)));
     apThread->Discard(size);
     apThread->ContextPtr = saved;
 }
@@ -1599,7 +1599,7 @@ struct OffsetTableEntry {
 // src: reasoned layout from this function: the table (a base, flags with 0x80000000 = entries stored in place at
 // +0x18, else a pointer to them there)
 struct OffsetTable {
-    uint8_t* base;              // 00
+    uint8_t* Stack_pBuffer;              // 00
     uint64_t unk08;             // 08
     uint32_t flags;             // 10
     uint32_t unk14;             // 14
@@ -1609,18 +1609,18 @@ struct OffsetTable {
 // src: reasoned layout from this function: the owner (the table at +0x128, the index at +0x130)
 struct OffsetTableOwner {
     uint8_t unk000[0x128];
-    OffsetTable* table;   // 128
+    OffsetTable* ContextPtr_pThread;   // 128
     uint64_t index;       // 130
 };
 
 // src: the function's name is not known. Returns the table's base plus the offset of the owner's entry.
 uint8_t* CombatBehaviorContext_CombatBehaviorContextUsePotion_GetClass(OffsetTableOwner* owner)
 {
-    OffsetTable* table = owner->table;
+    OffsetTable* table = owner->ContextPtr_pThread;
     uint64_t index = owner->index;
     OffsetTableEntry* entries = (table->flags & 0x80000000) ? reinterpret_cast<OffsetTableEntry*>(&table->entries)
                                                             : table->entries;
-    return table->base + entries[static_cast<uint32_t>(index)].offset;
+    return table->Stack_pBuffer + entries[static_cast<uint32_t>(index)].offset;
 }
 
 // @f4 0x1411d89e0  game/ai/combat/CombatBehaviorTreeNode.h:92

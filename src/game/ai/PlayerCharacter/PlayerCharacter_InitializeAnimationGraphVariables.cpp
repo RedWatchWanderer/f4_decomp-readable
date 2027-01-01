@@ -8,7 +8,7 @@ public:
     const char* QString() const;
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 bool operator==(const BSFixedString&, const char*);
@@ -29,11 +29,11 @@ class BShkbAnimationGraph {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
-    T* get() const { return pointer; }
-    T* operator->() const { return pointer; }
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 
 private:
-    T* pointer;
+    T* pPtr;
 };
 
 typedef BSTSmartPointer<BShkbAnimationGraph> GraphPtr;

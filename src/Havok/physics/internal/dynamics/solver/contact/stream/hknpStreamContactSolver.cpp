@@ -58,7 +58,7 @@ struct hknpStreamContactJacobianUtil_getJacModInertiaFactor_Object
 {
     void* hknpStreamContactJacobianUtil_getJacModInertiaFactor();
 
-    uint32_t unk00;
+    uint32_t m_bodyFlags;
     uint8_t  flags; // 0x04
 };
 
@@ -73,8 +73,8 @@ void* hknpStreamContactJacobianUtil_getJacModInertiaFactor_Object::hknpStreamCon
 namespace ns_hknpStreamContactJacobianUtil_getJacModMfoldData {
 namespace hknpStreamContactSolverTypes {
 struct __declspec(align(16)) JacModHdr {
-    hkUint32 m_enabledModifiers;
-    unsigned char m_modifierFlags;
+    hkUint32 m_bodyFlags;
+    unsigned char m_modTypes;
 };
 static_assert(sizeof(JacModHdr) == 16, "Jacobian modifier header stride");
 
@@ -91,7 +91,7 @@ public:
 hknpStreamContactSolverTypes::JacModMfoldData* hknpStreamContactJacobianUtil::getJacModMfoldData(
     const hknpStreamContactSolverTypes::JacModHdr* jmh)
 {
-    const unsigned char flags = jmh->m_modifierFlags;
+    const unsigned char flags = jmh->m_modTypes;
     const hk_size_t blockSize = sizeof(hknpStreamContactSolverTypes::JacModHdr);
     const int headerBytes = flags ? static_cast<int>(blockSize) : 0;
     const int surfaceVelocityBytes = static_cast<int>(hkUlong(flags) << 3) & static_cast<int>(blockSize);
@@ -192,17 +192,17 @@ struct State {
     unsigned char bit2 : 1;
     unsigned char dirty : 1;
     unsigned char unk01[5];
-    unsigned char marker;     // 06
+    unsigned char m_clipImpulseFraction;     // 06
     unsigned char unk07[0x11];
-    float value;              // 18
+    float m_clipMaxImpulse;              // 18
 };
 
 // src: reasoned; stores the value, clears bit 3 and sets the marker byte to 0xff. Name unknown.
 void hknpStreamContactJacobianUtil_setMaxImpulse(State* jh, float impulse)
 {
     jh->dirty = 0;
-    jh->value = impulse;
-    jh->marker = 0xff;
+    jh->m_clipMaxImpulse = impulse;
+    jh->m_clipImpulseFraction = 0xff;
 }
 
 // @f4 0x1416b2c40  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactJacobianUtil.h:436
@@ -1848,7 +1848,7 @@ public:
   void *m_blockStream;
   struct Block {
     char header[32];
-    char data[4064];
+    char m_data[4064];
   } *m_currentBlock;
   int m_currentByteLocation, m_currentBlockNumElems;
   void *m_tlAllocator;
@@ -1861,7 +1861,7 @@ protected:
 public:
   void *reserve(int bytes) {
     return m_currentByteLocation + bytes <= 4064
-               ? m_currentBlock->data + m_currentByteLocation
+               ? m_currentBlock->m_data + m_currentByteLocation
                : allocateAndAccessNewBlock();
   }
 };
@@ -1965,7 +1965,7 @@ namespace ns_hknpStreamContactSolver_copyCrossGridJacobians {
 namespace hkBlockStreamBase {
 struct Block {
   char header[32];
-  char data[4064];
+  char m_data[4064];
 };
 class Writer;
 class Range {
@@ -1985,7 +1985,7 @@ public:
 class Writer {
 public:
   struct Stream {
-    void *allocator;
+    void *m_allocator;
     int m_numTotalElements;
   };
   Stream *m_blockStream;
@@ -2001,7 +2001,7 @@ protected:
 public:
   void *reserve(int bytes) {
     return m_currentByteLocation + bytes <= 4064
-               ? m_currentBlock->data + m_currentByteLocation
+               ? m_currentBlock->m_data + m_currentByteLocation
                : allocateAndAccessNewBlock();
   }
 };
@@ -2173,7 +2173,7 @@ namespace ns_hknpStreamContactSolver_allocateTemps {
 namespace hkBlockStreamBase {
     class Stream {
     public:
-        uint64_t unk00;
+        uint64_t m_allocator;
         int32_t m_numTotalElements;
     };
 
@@ -2186,8 +2186,8 @@ namespace hkBlockStreamBase {
         Stream* m_blockStream;
         Block* m_currentBlock;
         int32_t m_currentByteLocation;
-        int32_t m_currentBlockNum;
-        uint64_t unk18;
+        int32_t m_currentBlockNumElems;
+        uint64_t m_tlAllocator;
         uint64_t unk20;
     };
 
@@ -2197,17 +2197,17 @@ namespace hkBlockStreamBase {
         void setStartPoint(const Writer* __restrict writer) {
             Block* blk = writer->m_currentBlock;
             uint16_t byteLoc = static_cast<uint16_t>(writer->m_currentByteLocation);
-            uint16_t blockIdx = static_cast<uint16_t>(writer->m_currentBlockNum);
-            int32_t num = -(writer->m_blockStream->m_numTotalElements + writer->m_currentBlockNum);
+            uint16_t blockIdx = static_cast<uint16_t>(writer->m_currentBlockNumElems);
+            int32_t num = -(writer->m_blockStream->m_numTotalElements + writer->m_currentBlockNumElems);
             m_startBlock = blk;
             m_startByteLocation = byteLoc;
-            m_startBlockIndex = blockIdx;
+            m_startBlockNumElements = blockIdx;
             m_numElements = num;
         }
 
         Block* m_startBlock;
         uint16_t m_startByteLocation;
-        uint16_t m_startBlockIndex;
+        uint16_t m_startBlockNumElements;
         int32_t m_numElements;
     };
 
@@ -2232,15 +2232,15 @@ public:
 
 class hknpCsContactJacRange : public hknpCsJacRange {
 public:
-    hkBlockStreamBase::Range m_tempRange;
-    int32_t m_numTempBytes;
-    int32_t m_maxElemSize;
+    hkBlockStreamBase::Range m_tempsRange;
+    int32_t m_solveStateInfo_totalBytes;
+    int32_t m_solveStateInfo_maxNumPoints;
 };
 
 namespace StreamContactSolver {
     inline void allocateTemps(hknpCsContactJacRange* jacRange, hknpCsUint8Writer* writer) {
-        int32_t elemSize = jacRange->m_maxElemSize * 4 + 4;
-        int32_t totalSize = jacRange->m_numTempBytes + writer->m_currentByteLocation;
+        int32_t elemSize = jacRange->m_solveStateInfo_maxNumPoints * 4 + 4;
+        int32_t totalSize = jacRange->m_solveStateInfo_totalBytes + writer->m_currentByteLocation;
         int32_t extra = 0;
         int32_t numBlocks = totalSize / 4064;
         while (numBlocks > 0) {
@@ -2248,9 +2248,9 @@ namespace StreamContactSolver {
             extra += numBlocks * elemSize;
             numBlocks = totalSize / 4064;
         }
-        jacRange->m_tempRange.setStartPoint(writer);
-        writer->batchReserveAndAdvance((jacRange->m_numTempBytes + extra) / 4, 4);
-        jacRange->m_tempRange.setEndPoint(writer);
+        jacRange->m_tempsRange.setStartPoint(writer);
+        writer->batchReserveAndAdvance((jacRange->m_solveStateInfo_totalBytes + extra) / 4, 4);
+        jacRange->m_tempsRange.setEndPoint(writer);
     }
 }
 
@@ -12638,15 +12638,15 @@ void StreamContactSolver::SolveStateHdr::write<1>(hknpManifoldCollisionCache* ca
 
 // @f4 0x1416d1470  Havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolverhelper.h:130
 namespace ns_StreamContactSolver_WriterHelper_1_ctor {
-struct Object;
+struct StreamContactSolver_WriterHelper_1;
 struct hknpCsContactJacWriter;
 struct Block;
 
-struct Object
+struct StreamContactSolver_WriterHelper_1
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* m_writer; // +0x0
+    void* m_address; // +0x8
+    int m_fullSize; // +0x10
 };
 
 struct hknpCsContactJacWriter
@@ -12664,16 +12664,16 @@ struct Block
 
 void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(hknpCsContactJacWriter*, hknpCsContactJacWriter*, void*, int);
 
-void* StreamContactSolver_WriterHelper_1_ctor(Object* apArg1, hknpCsContactJacWriter* writer_, void* runtimePathContiguous_, int fullSizeBytes_)
+void* StreamContactSolver_WriterHelper_1_ctor(StreamContactSolver_WriterHelper_1* apArg1, hknpCsContactJacWriter* writer_, void* runtimePathContiguous_, int fullSizeBytes_)
 {
-    apArg1->m0 = writer_;
-    apArg1->m10 = fullSizeBytes_;
+    apArg1->m_writer = writer_;
+    apArg1->m_fullSize = fullSizeBytes_;
     if (((int)(writer_->m_currentByteLocation + fullSizeBytes_)) <= 0xfe0)
     {
-        apArg1->m8 = ((uint8_t*)&writer_->m_currentBlock->m20 + (__int64)writer_->m_currentByteLocation);
+        apArg1->m_address = ((uint8_t*)&writer_->m_currentBlock->m20 + (__int64)writer_->m_currentByteLocation);
         return apArg1;
     }
-    apArg1->m8 = (hkBlockStreamBase_Writer_allocateAndAccessNewBlock(writer_, writer_, runtimePathContiguous_, fullSizeBytes_));
+    apArg1->m_address = (hkBlockStreamBase_Writer_allocateAndAccessNewBlock(writer_, writer_, runtimePathContiguous_, fullSizeBytes_));
     return apArg1;
 }
 }   // namespace ns_StreamContactSolver_WriterHelper_1_ctor
@@ -12748,7 +12748,7 @@ struct __declspec(align(16)) hknpContactSolverEvent : hknpBinaryBodyEvent
 
     const hknpContactJacobian* m_contactJacobian;
     hkUint8 m_manifoldIndex;
-    hkEnum<JacobianType, hkUint8> m_jacobianType;
+    hkEnum<JacobianType, hkUint8> m_contactSolverType;
 };
 
 // src: PC_PDB_2019 0x1416d15c0
@@ -12757,7 +12757,7 @@ hknpContactSolverEvent::hknpContactSolverEvent(
     : hknpBinaryBodyEvent(subType, sizeInBytes, idA, idB),
       m_contactJacobian(nullptr),
       m_manifoldIndex(0),
-      m_jacobianType(JACOBIAN_TYPE_INVALID)
+      m_contactSolverType(JACOBIAN_TYPE_INVALID)
 {
 }
 
@@ -12937,13 +12937,13 @@ struct hknpContactSolverEvent : public hknpBinaryBodyEvent
         : hknpBinaryBodyEvent(subType, sizeInBytes, idA, idB)
     {
         m_contactJacobian = 0;
-        unk18 = 0;
-        unk19 = 2;
+        m_manifoldIndex = 0;
+        m_contactSolverType = 2;
     }
 
     void*   m_contactJacobian;
-    hkUint8 unk18;
-    hkUint8 unk19;
+    hkUint8 m_manifoldIndex;
+    hkUint8 m_contactSolverType;
 };
 
 struct hknpMotionWeldTOICommand : public hknpContactSolverEvent
@@ -13046,64 +13046,64 @@ void ContactSolverTypeEnum::hkEnum_hknpContactSolverType_Enum_unsigned_char_oper
 
 // @f4 0x1416d1710
 namespace ns_hknpStreamContactJacobian_operator_assign {
-struct Big { char bytes[8]; int a[6]; __m128 v; int b; short s1, s2; unsigned long long q; };
-void* Copy(Big* dst, const Big* src) {
+struct hknpStreamContactJacobian { char bytes[8]; int a[6]; __m128 m_normal; int b; short s1, m_padding2; unsigned long long m_manifoldCache; };
+void* Copy(hknpStreamContactJacobian* dst, const hknpStreamContactJacobian* src) {
 
     for (int i = 0; i < 8; ++i) ((unsigned char*)dst)[i] = ((const unsigned char*)src)[i];
     for (int i = 0; i < 6; ++i) dst->a[i] = src->a[i];
-    dst->v = src->v;
+    dst->m_normal = src->m_normal;
     dst->b = src->b;
     dst->s1 = src->s1;
-    dst->s2 = src->s2;
-    dst->q = src->q;
+    dst->m_padding2 = src->m_padding2;
+    dst->m_manifoldCache = src->m_manifoldCache;
     return dst;
 }
 }   // namespace ns_hknpStreamContactJacobian_operator_assign
 
 // @f4 0x1416d17a0  Havok/common/base/types/hkBaseTypes.h:767
 namespace ns_hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq {
-struct Object;
-struct Object2;
+struct hkEnum_hknpManifoldBase_ManifoldType_unsigned_char;
+struct hkBool;
 
-struct Object
+struct hkEnum_hknpManifoldBase_ManifoldType_unsigned_char
 {
-    unsigned char m0; // +0x0
+    unsigned char m_storage; // +0x0
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq(Object* apArg1, Object2* apArg2, unsigned char e)
+hkBool* hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq(hkEnum_hknpManifoldBase_ManifoldType_unsigned_char* apArg1, hkBool* apArg2, unsigned char e)
 {
-    apArg2->m0 = (apArg1->m0 == e);
+    apArg2->m_bool = (apArg1->m_storage == e);
     return apArg2;
 }
 }   // namespace ns_hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq
 
 // @f4 0x1416d17b0  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkBlockStreamBase_Range_operator_index {
-struct PointerArray {
-    void** data;
+struct hkArrayBase_hkBlockStreamBase_Range_ptr {
+    void** m_data;
 };
 
-void** hkArrayBase_hkBlockStreamBase_Range_operator_index(const PointerArray* array, int i)
+void** hkArrayBase_hkBlockStreamBase_Range_operator_index(const hkArrayBase_hkBlockStreamBase_Range_ptr* array, int i)
 {
-    return array->data + i;
+    return array->m_data + i;
 }
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Range_operator_index
 
 // @f4 0x1416d17c0  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver {
-struct PointerArray {
-    void** data;
+struct hkArrayBase_hknpCsContactJacRange_ptr {
+    void** m_data;
 };
 
-void** hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver(const PointerArray* array, int i)
+void** hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver(const hkArrayBase_hknpCsContactJacRange_ptr* array, int i)
 {
-    return array->data + i;
+    return array->m_data + i;
 }
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver
 
@@ -13132,15 +13132,15 @@ hknpCsContactJacRange& hkArrayBase_hknpCsContactJacRange_operator_index_hknpStre
 // @f4 0x1416d17e0  Havok/common/base/types/hkBaseTypes.h:759
 namespace ns_hkEnum_operator_enum_hknpManifoldBase_ManifoldType {
 // src: PC_PDB_2019 0x1416d17e0  hkPadSpu<hknpModifierManager*>::operator->
-struct hkPadSpu
+struct hkEnum_hknpManifoldBase_ManifoldType_unsigned_char
 {
-    uint8_t value;            // 0x00
+    uint8_t m_storage;            // 0x00
     unsigned int operator->() const;
 };
 
-unsigned int hkPadSpu::operator->() const
+unsigned int hkEnum_hknpManifoldBase_ManifoldType_unsigned_char::operator->() const
 {
-    return value;
+    return m_storage;
 }
 }   // namespace ns_hkEnum_operator_enum_hknpManifoldBase_ManifoldType
 
@@ -13149,13 +13149,13 @@ namespace ns_hkPadSpu_hknpModifierManager_operator_cast_hknpModifierManager {
 // src: PC_PDB_2019 0x1416d17f0  hkPadSpu<hknpModifierManager*>::operator hknpModifierManager*
 struct hkPadSpu
 {
-    void* ptr;                // 0x00
+    void* m_storage;                // 0x00
     void* getPtr() const;
 };
 
 void* hkPadSpu::getPtr() const
 {
-    return ptr;
+    return m_storage;
 }
 }   // namespace ns_hkPadSpu_hknpModifierManager_operator_cast_hknpModifierManager
 
@@ -13164,13 +13164,13 @@ namespace ns_hkPadSpu_hknpModifierManager_operator_arrow {
 // src: PC_PDB_2019 0x1416d1800  hkPadSpu<hknpModifierManager*>::operator->
 struct hkPadSpu
 {
-    void* ptr;                // 0x00
+    void* m_storage;                // 0x00
     void* hkPadSpu_hknpModifierManager_operator_arrow() const;
 };
 
 void* hkPadSpu::hkPadSpu_hknpModifierManager_operator_arrow() const
 {
-    return ptr;
+    return m_storage;
 }
 }   // namespace ns_hkPadSpu_hknpModifierManager_operator_arrow
 
@@ -13188,12 +13188,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *hkBlockStream_Modifier_access();
 
-    void *form;
+    void *m_currentByteLocation;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::hkBlockStream_Modifier_access()
 {
-    return form;
+    return m_currentByteLocation;
 }
 }   // namespace ns_hkBlockStream_Modifier_access
 
@@ -13211,12 +13211,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *hkBlockStreamBase_Modifier_access();
 
-    void *form;
+    void *m_currentByteLocation;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::hkBlockStreamBase_Modifier_access()
 {
-    return form;
+    return m_currentByteLocation;
 }
 }   // namespace ns_hkBlockStreamBase_Modifier_access
 
@@ -13234,12 +13234,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *hkBlockStreamBase_Reader_access();
 
-    void *form;
+    void *m_currentByteLocation;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::hkBlockStreamBase_Reader_access()
 {
-    return form;
+    return m_currentByteLocation;
 }
 }   // namespace ns_hkBlockStreamBase_Reader_access
 
@@ -13285,9 +13285,9 @@ namespace hkBlockStreamBase
 	{
 	public:
 		char m_pad0[8];
-		const char* m_pData;
+		const char* m_currentByteLocation;
 		char m_pad10[4];
-		int m_iCount;
+		int m_numElementsToReadInThisBlock;
 
 		const void* Advance(int numBytes);
 
@@ -13299,10 +13299,10 @@ namespace hkBlockStreamBase
 // src: PC_PDB_2019 0x1416d1860
 const void* hkBlockStreamBase::Reader::Advance(int thisElemSize)
 {
-	if (--m_iCount > 0)
+	if (--m_numElementsToReadInThisBlock > 0)
 	{
-		const char* pNew = m_pData + thisElemSize;
-		m_pData = pNew;
+		const char* pNew = m_currentByteLocation + thisElemSize;
+		m_currentByteLocation = pNew;
 		return pNew;
 	}
 	return advanceToNewBlock();
@@ -13360,7 +13360,7 @@ public:
         void* m_currentBlock;
         int m_currentByteLocation;
         int m_currentBlockNumElems;
-        void* unk18;
+        void* m_tlAllocator;
         void* unk20;
 
         void batchReserveAndAdvance(int numElements, int elementSize);
@@ -13369,7 +13369,7 @@ public:
     class Range {
     public:
         void* m_startBlock;
-        uint16_t m_startByteOffset;
+        uint16_t m_startByteLocation;
         uint16_t m_startBlockNumElements;
         int m_numElements;
 
@@ -13380,7 +13380,7 @@ public:
             uint16_t blockNumElems = static_cast<uint16_t>(writer->m_currentBlockNumElems);
             int numElements = -(writer->m_blockStream->m_numTotalElements + writer->m_currentBlockNumElems);
             m_startBlock = block;
-            m_startByteOffset = byteOffset;
+            m_startByteLocation = byteOffset;
             m_startBlockNumElements = blockNumElems;
             m_numElements = numElements;
         }
@@ -13400,8 +13400,8 @@ public:
 
 class hknpCsContactJacRange : public hknpCsJacAndTempsRange {
 public:
-    int m_numTempBytes;
-    int m_numManifolds;
+    int m_solveStateInfo_totalBytes;
+    int m_solveStateInfo_maxNumPoints;
     uint64_t unk48;
 };
 
@@ -13414,8 +13414,8 @@ namespace StreamContactSolver {
 // src: PC_PDB_2019 0x1416d18a0
 void StreamContactSolver::allocateTemps(hknpCsContactJacRange* jacRange, hknpCsUint8Writer* writer)
 {
-    int stateSizeBytes = jacRange->m_numManifolds * 4 + 4;
-    int bytes = writer->m_currentByteLocation + jacRange->m_numTempBytes;
+    int stateSizeBytes = jacRange->m_solveStateInfo_maxNumPoints * 4 + 4;
+    int bytes = writer->m_currentByteLocation + jacRange->m_solveStateInfo_totalBytes;
     int extraBytes = 0;
     int numBlocks = bytes / 0xfe0;
     while (numBlocks > 0) {
@@ -13425,7 +13425,7 @@ void StreamContactSolver::allocateTemps(hknpCsContactJacRange* jacRange, hknpCsU
     }
     hkBlockStreamBase::Range* range = &jacRange->m_tempsRange;
     range->setStartPoint(writer);
-    writer->batchReserveAndAdvance((jacRange->m_numTempBytes + extraBytes) / 4, 4);
+    writer->batchReserveAndAdvance((jacRange->m_solveStateInfo_totalBytes + extraBytes) / 4, 4);
     range->setEndPoint(writer);
 }
 }   // namespace ns_StreamContactSolver_allocateTemps
@@ -13481,7 +13481,7 @@ public:
 
 	struct ModifierEntry
 	{
-		hkUint32 m_enabledFunctions;
+		hkUint32 m_enablingFlags;
 		hknpModifier* m_modifier;
 	};
 
@@ -13527,7 +13527,7 @@ void StreamContactSolver::firePostBuildModifiers(const hknpSimulationThreadConte
 		do
 		{
 			const hknpModifierManager::ModifierEntry& entry = modifiersPerFunction.m_entries[uniqueIterator];
-			if (entry.m_enabledFunctions & bodyFlags)
+			if (entry.m_enablingFlags & bodyFlags)
 			{
 				entry.m_modifier->postContactJacobianSetup(*tc, si, bodyA, bodyB, cache, manifold, jh, 0);
 			}
@@ -13622,7 +13622,7 @@ public:
 
     struct ModifierEntry
     {
-        hkUint32 m_enabledFunctions;
+        hkUint32 m_enablingFlags;
         hknpModifier* m_modifier;
     };
 
@@ -13636,7 +13636,7 @@ public:
         {
             const char* member = reinterpret_cast<const char*>(m_modifier);
             const ModifierEntry* entry = reinterpret_cast<const ModifierEntry*>(member - offsetof(ModifierEntry, m_modifier));
-            return entry->m_enabledFunctions;
+            return entry->m_enablingFlags;
         }
 
         __forceinline hknpModifier* operator->() const { return *m_modifier; }
@@ -13653,14 +13653,14 @@ public:
 
     struct ModifierEntries
     {
-        hkUint32 m_allEnabledFlags;
+        hkUint32 m_allEnablingFlags;
         int m_numModifiers;
         ModifierEntry m_entries[8];
     };
 
     __forceinline bool isFunctionRegistered(FunctionType function, hkUint32 flags) const
     {
-        return (getModifierEntries(function).m_allEnabledFlags & flags) != 0;
+        return (getModifierEntries(function).m_allEnablingFlags & flags) != 0;
     }
 
     __forceinline const ModifierEntries& getModifierEntries(FunctionType function) const
@@ -14299,7 +14299,7 @@ struct hknpManifoldCollisionCache
     char pad0c[0x15 - 0x0c];
     uint8_t m_flags;                // 0x15
     char pad16[2];
-    uint32_t m_count;               // 0x18
+    uint32_t m_propertyOffsets;               // 0x18
     char pad1c[0x3b - 0x1c];
     uint8_t m_numContactPoints;     // 0x3b
     char pad3c[4];
@@ -14323,7 +14323,7 @@ struct ConstraintState
 static inline float* getImpulsesApplied(hknpManifoldCollisionCache& cache)
 {
     int jacSize = 1 - (cache.m_flags & 1);
-    int a = (((cache.m_count & 0xf) * 4 + 15) & ~15) * jacSize;
+    int a = (((cache.m_propertyOffsets & 0xf) * 4 + 15) & ~15) * jacSize;
     int b = (cache.m_b + (cache.m_flags & 1) * 4) * 16;
     return (float*)((char*)&cache + (a + b));
 }
@@ -14407,39 +14407,39 @@ public:
 };
 class hknpManifoldCollisionCache;
 struct hknpStreamContactJacobian {
-  unsigned char flags, solverFlags, numContactPoints, frictionType,
-      modifierFlags;
-  unsigned char bodyFlags, surfaceFlags, quality;
-  unsigned bodyA, bodyB, motionA, motionB;
-  float friction;
-  unsigned material;
-  __m128 normal;
+  unsigned char m_type, m_flags, m_numPoints, m_frictionType,
+      m_modTypes;
+  unsigned char m_manifoldType, m_clipImpulseFraction, m_padding0;
+  unsigned m_bodyA, m_bodyB, m_solverVelIdA, m_solverVelIdB;
+  float m_clipMaxImpulse;
+  unsigned m_padding1;
+  __m128 m_normal;
   unsigned manifoldId;
-  unsigned short indexA, indexB;
-  const hknpManifoldCollisionCache* cache;
+  unsigned short indexA, m_padding2;
+  const hknpManifoldCollisionCache* m_manifoldCache;
   void copyFrom(const hknpStreamContactJacobian &s) {
-    flags = s.flags;
-    solverFlags = s.solverFlags;
-    numContactPoints = s.numContactPoints;
-    frictionType = s.frictionType;
-    modifierFlags = s.modifierFlags;
-    bodyFlags = s.bodyFlags;
-    surfaceFlags = s.surfaceFlags;
-    quality = s.quality;
-    bodyA = s.bodyA;
-    bodyB = s.bodyB;
-    motionA = s.motionA;
-    motionB = s.motionB;
-    friction = s.friction;
-    material = s.material;
-    normal = s.normal;
+    m_type = s.m_type;
+    m_flags = s.m_flags;
+    m_numPoints = s.m_numPoints;
+    m_frictionType = s.m_frictionType;
+    m_modTypes = s.m_modTypes;
+    m_manifoldType = s.m_manifoldType;
+    m_clipImpulseFraction = s.m_clipImpulseFraction;
+    m_padding0 = s.m_padding0;
+    m_bodyA = s.m_bodyA;
+    m_bodyB = s.m_bodyB;
+    m_solverVelIdA = s.m_solverVelIdA;
+    m_solverVelIdB = s.m_solverVelIdB;
+    m_clipMaxImpulse = s.m_clipMaxImpulse;
+    m_padding1 = s.m_padding1;
+    m_normal = s.m_normal;
     manifoldId = s.manifoldId;
     indexA = s.indexA;
-    indexB = s.indexB;
-    cache = s.cache;
+    m_padding2 = s.m_padding2;
+    m_manifoldCache = s.m_manifoldCache;
   }
   int sizeoOfJacModData() const {
-    unsigned char f = modifierFlags;
+    unsigned char f = m_modTypes;
     if (!f)
       return 0;
     const int firstVectorBytes = int((size_t(f) << 4) & 16);
@@ -14453,26 +14453,26 @@ struct Stats;
 // src: PC_PDB_2019 0x1416d6360
 void skipContact(hknpCsUint8Reader &reader,
                  const hknpStreamContactJacobian *header, Stats &) {
-  const bool pathContig = !(header->flags & 2);
+  const bool pathContig = !(header->m_type & 2);
   hknpStreamContactJacobian hdr_;
   if (!pathContig) {
     hdr_.copyFrom(*header);
     reader.advanceAndAccessNext(sizeof(hdr_));
   }
   const hknpStreamContactJacobian *jh = pathContig ? header : &hdr_;
-  for (int i = 0; i < header->numContactPoints; ++i)
+  for (int i = 0; i < header->m_numPoints; ++i)
     if (!pathContig)
       reader.advanceAndAccessNext(32);
-  if (jh->frictionType && !pathContig)
+  if (jh->m_frictionType && !pathContig)
     reader.advanceAndAccessNext(144);
   if (!pathContig) {
-    if (jh->modifierFlags)
+    if (jh->m_modTypes)
       reader.advanceAndAccessNext(jh->sizeoOfJacModData());
   } else {
     int sizeoOfJacModData = 0;
-    int frictionSize = StreamContactSolver_sizeoOfJacFriction_frictionDataSize[jh->frictionType];
+    int frictionSize = StreamContactSolver_sizeoOfJacFriction_frictionDataSize[jh->m_frictionType];
     sizeoOfJacModData = jh->sizeoOfJacModData();
-    reader.advanceAndAccessNext((jh->numContactPoints + 2) * 32 + frictionSize +
+    reader.advanceAndAccessNext((jh->m_numPoints + 2) * 32 + frictionSize +
                    sizeoOfJacModData);
   }
 }

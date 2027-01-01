@@ -509,13 +509,13 @@ void* Scaleform_HashNode_ctor_String_NoCaseHashFunctor(Object2* apArg1, Object* 
 
 // @f4 0x1422e8360  Scaleform/kernel/sf_hash.h:1148
 namespace ns_Scaleform_HashNode_ctor_String_NoCaseHashFunctor_NodeRef {
-struct Object;
+struct Scaleform_HashNode_NodeRef;
 struct Object2;
 
-struct Object
+struct Scaleform_HashNode_NodeRef
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pFirst; // +0x0
+    void* pSecond; // +0x8
 };
 
 struct Object2
@@ -526,10 +526,10 @@ struct Object2
 
 void Scaleform_String_ctor_SF_String(void*, void*);
 
-void* Scaleform_HashNode_ctor_String_NoCaseHashFunctor_NodeRef(Object2* apArg1, Object* src)
+void* Scaleform_HashNode_ctor_String_NoCaseHashFunctor_NodeRef(Object2* apArg1, Scaleform_HashNode_NodeRef* src)
 {
-    Scaleform_String_ctor_SF_String(apArg1, src->m0);
-    Scaleform_String_ctor_SF_String(&apArg1->m8, src->m8);
+    Scaleform_String_ctor_SF_String(apArg1, src->pFirst);
+    Scaleform_String_ctor_SF_String(&apArg1->m8, src->pSecond);
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashNode_ctor_String_NoCaseHashFunctor_NodeRef
@@ -727,7 +727,7 @@ struct Child {
 
 struct DefaultFontLibNameState {
     void* vptr;
-    volatile uint32_t refCount;
+    volatile uint32_t RefCount;
     uint32_t unk0c;
     uint32_t SType;
     uint32_t unk14;
@@ -739,7 +739,7 @@ void Scaleform_StringLH_ctor_SF_String(Child* child);
 DefaultFontLibNameState* Scaleform_GFx_DefaultFontLibNameState_ctor(DefaultFontLibNameState* self)
 {
     self->vptr = &Scaleform_RefCountImplCore_vftable;
-    self->refCount = 1;
+    self->RefCount = 1;
     self->SType = 0x15;
     self->vptr = &Scaleform_GFx_DefaultFontLibNameState_vftable;
     Scaleform_StringLH_ctor_SF_String(&self->Name);
@@ -758,18 +758,18 @@ extern "C" void Scaleform_String_ctor_SF_String_2(StringStub* self);
 
 struct FontLibStub
 {
-    uint64_t data;
-    uint64_t sizeAndCapacity;
-    uint64_t spare;
-    StringStub file;
+    uint64_t FontMovies_Data_Data;
+    uint64_t FontMovies_Data_Size;
+    uint64_t FontMovies_Data_Policy;
+    StringStub FileToSubstitute;
 };
 
 FontLibStub* Scaleform_GFx_FontLibImpl_ctor(FontLibStub* self)
 {
-    self->data = 0;
-    self->sizeAndCapacity = 0;
-    self->spare = 0;
-    Scaleform_String_ctor_SF_String_2(&self->file);
+    self->FontMovies_Data_Data = 0;
+    self->FontMovies_Data_Size = 0;
+    self->FontMovies_Data_Policy = 0;
+    Scaleform_String_ctor_SF_String_2(&self->FileToSubstitute);
     return self;
 }
 
@@ -796,17 +796,17 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct FontMapNode
 {
-    void* entry;
-    void* hashLink;
+    void* First;
+    void* Second;
 };
 
 void Scaleform_HashNode_dtor_String(FontMapNode* object)
 {
-    void* hashLink = object->hashLink;
+    void* hashLink = object->Second;
     uintptr_t alignedBits = (uintptr_t)hashLink & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(alignedBits + 8)) == 0)
         Scaleform_Memory_pGlobalHeap->Free((void*)alignedBits);
-    void* entry = object->entry;
+    void* entry = object->First;
     uintptr_t entryBits = (uintptr_t)entry & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(entryBits + 8)) == 0)
         Scaleform_Memory_pGlobalHeap->Free((void*)entryBits);
@@ -920,7 +920,7 @@ struct FontLib
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* pImpl; // +0x18
 };
 
 struct MemoryHeap
@@ -948,7 +948,7 @@ void Scaleform_GFx_FontLibImpl_dtor(void*);
 
 void Scaleform_GFx_FontLib_dtor(FontLib* apArg1)
 {
-    void* value = apArg1->m18;
+    void* value = apArg1->pImpl;
     apArg1->m0 = Scaleform_GFx_FontLib_vftable;
     if (value != 0)
     {
@@ -1040,16 +1040,16 @@ void Scaleform_GFx_Resource_Release(void* ptr);
 
 struct FontResult
 {
-    void* first;
-    void* second;
+    void* pMovieDef;
+    void* pFontResource;
 };
 
 void Scaleform_GFx_FontLib_FontResult_dtor(FontResult* self)
 {
-    if (self->first)
-        Scaleform_GFx_Resource_Release(self->first);
-    if (self->second)
-        Scaleform_GFx_Resource_Release(self->second);
+    if (self->pMovieDef)
+        Scaleform_GFx_Resource_Release(self->pMovieDef);
+    if (self->pFontResource)
+        Scaleform_GFx_Resource_Release(self->pFontResource);
 }
 }   // namespace ns_Scaleform_GFx_FontLib_FontResult_dtor
 
@@ -1082,13 +1082,13 @@ void* Scaleform_HashNode_operator_assign_String_NoCaseHashFunctor(Object2* apArg
 
 // @f4 0x1422e88c0  Scaleform/kernel/sf_hash.h:1149
 namespace ns_Scaleform_HashNode_operator_assign_String_NoCaseHashFunctor_NodeRef {
-struct Object;
+struct Scaleform_HashNode_NodeRef;
 struct Object2;
 
-struct Object
+struct Scaleform_HashNode_NodeRef
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pFirst; // +0x0
+    void* pSecond; // +0x8
 };
 
 struct Object2
@@ -1099,10 +1099,10 @@ struct Object2
 
 void Scaleform_String_operator_assign_SF_String(void*, void*);
 
-void Scaleform_HashNode_operator_assign_String_NoCaseHashFunctor_NodeRef(Object2* apArg1, Object* src)
+void Scaleform_HashNode_operator_assign_String_NoCaseHashFunctor_NodeRef(Object2* apArg1, Scaleform_HashNode_NodeRef* src)
 {
-    Scaleform_String_operator_assign_SF_String(apArg1, src->m0);
-    Scaleform_String_operator_assign_SF_String(&apArg1->m8, src->m8);
+    Scaleform_String_operator_assign_SF_String(apArg1, src->pFirst);
+    Scaleform_String_operator_assign_SF_String(&apArg1->m8, src->pSecond);
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_String_NoCaseHashFunctor_NodeRef
 
@@ -1326,12 +1326,12 @@ struct FontLib
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    void* child;
+    void* pImpl;
 };
 
 FontLib* Scaleform_GFx_FontLib_scalar_deleting_dtor(FontLib* state, int flags)
 {
-    void* child = state->child;
+    void* child = state->pImpl;
     state->vtable = &Scaleform_GFx_FontLib_vftable;
     if (child != 0)
     {
@@ -1425,29 +1425,29 @@ void Scaleform_GFx_FontLib_AddFontsFrom(int64_t self,int64_t md,bool pin)
 
 // @f4 0x1422e8bf0  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_String_NoCaseHashFunctor_AllocatorGH {
-struct Data
+struct Scaleform_HashSetBase_TableType
 {
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t EntryCount;
+    uint64_t SizeMask;
 };
 
-struct Container
+struct Scaleform_HashSetBase
 {
-    Data* data;
+    Scaleform_HashSetBase_TableType* pTable;
 };
 
-void Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(Container* object, void* context, uint64_t size);
+void Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(Scaleform_HashSetBase* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_String_NoCaseHashFunctor_AllocatorGH(Container* object, void* pmemAddr)
+void Scaleform_HashSetBase_CheckExpand_String_NoCaseHashFunctor_AllocatorGH(Scaleform_HashSetBase* object, void* pmemAddr)
 {
-    Data* data = object->data;
+    Scaleform_HashSetBase_TableType* data = object->pTable;
     if (data == NULL)
     {
         Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(object, pmemAddr, 8);
         return;
     }
-    uint64_t capacity = data->capacity;
-    uint64_t count = data->count;
+    uint64_t capacity = data->SizeMask;
+    uint64_t count = data->EntryCount;
     if (count * 5 <= capacity * 4 + 4)
         return;
     Scaleform_HashSetBase_setRawCapacity_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(object, pmemAddr, capacity * 2 + 2);
@@ -1538,29 +1538,29 @@ struct MemoryHeap
     virtual void Free(void* refCounted);
 };
 
-struct Entry
+struct Scaleform_HashsetCachedNodeEntry
 {
-    uint64_t unknown000;
+    uint64_t NextInChain;
     uint8_t unknown008[0x8];
-    void* unknown010;
-    void* unknown018;
+    void* Value_First;
+    void* Value_Second;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_HashsetCachedNodeEntry_Clear_String_NoCaseHashFunctor(Entry* object)
+void Scaleform_HashsetCachedNodeEntry_Clear_String_NoCaseHashFunctor(Scaleform_HashsetCachedNodeEntry* object)
 {
-    void* node = object->unknown018;
+    void* node = object->Value_Second;
     uintptr_t nodeBits = (uintptr_t)node & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(nodeBits + 8)) == 0)
         Scaleform_Memory_pGlobalHeap->Free((void*)nodeBits);
 
-    void* otherNode = object->unknown010;
+    void* otherNode = object->Value_First;
     uintptr_t otherBits = (uintptr_t)otherNode & ~(uintptr_t)3;
     if (_InterlockedDecrement((long*)(otherBits + 8)) == 0)
         Scaleform_Memory_pGlobalHeap->Free((void*)otherBits);
 
-    object->unknown000 = (uint64_t)-2;
+    object->NextInChain = (uint64_t)-2;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_String_NoCaseHashFunctor
 
@@ -1568,19 +1568,19 @@ void Scaleform_HashsetCachedNodeEntry_Clear_String_NoCaseHashFunctor(Entry* obje
 namespace ns_Scaleform_ConstructorMov_Construct_Ptr_MovieDataDef {
 void Scaleform_GFx_Resource_AddRef(void* value);
 
-struct ReferenceHolder
+struct Scaleform_Ptr_Scaleform_GFx_MovieDataDef
 {
-    void* unknown000;
+    void* pObject;
 };
 
-void Scaleform_ConstructorMov_Construct_Ptr_MovieDataDef(ReferenceHolder* p, ReferenceHolder* source)
+void Scaleform_ConstructorMov_Construct_Ptr_MovieDataDef(Scaleform_Ptr_Scaleform_GFx_MovieDataDef* p, Scaleform_Ptr_Scaleform_GFx_MovieDataDef* source)
 {
     if (p == NULL)
         return;
-    void* value = source->unknown000;
+    void* value = source->pObject;
     if (value != NULL)
         Scaleform_GFx_Resource_AddRef(value);
-    p->unknown000 = source->unknown000;
+    p->pObject = source->pObject;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Construct_Ptr_MovieDataDef
 
@@ -1610,31 +1610,31 @@ void* StateBag::GetDefaultFontLibName()
 
 // @f4 0x1422e94e0  Scaleform/gfx/GFx_FontLib.cpp:242
 namespace ns_Scaleform_GFx_FontLib_LoadFonts {
-struct ChainNode {
+struct Scaleform_GFx_FontDataUseNode {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pFontData;
     uint64_t unk10;
-    ChainNode* next;
+    Scaleform_GFx_FontDataUseNode* pNext;
 };
 
-struct Middle {
+struct Scaleform_GFx_MovieDataDef_LoadTaskData {
     uint8_t pad[0x120];
-    ChainNode* head;
+    Scaleform_GFx_FontDataUseNode* BindData_pFonts;
 };
 
-struct Element {
+struct Scaleform_GFx_MovieDataDef {
     uint8_t pad[0x40];
-    Middle* middle;
+    Scaleform_GFx_MovieDataDef_LoadTaskData* pData;
 };
 
 struct FontLibImpl {
-    Element** FontMovies_Data_Data;
+    Scaleform_GFx_MovieDataDef** FontMovies_Data_Data;
     uint64_t FontMovies_Data_Size;
 };
 
 struct FontLib {
     uint8_t pad[0x18];
-    FontLibImpl* array;
+    FontLibImpl* pImpl;
     void LoadFonts(void* context);
 };
 
@@ -1643,18 +1643,18 @@ void Scaleform_HashSetBase_Set_GFx_FontLib(void* context, void* contextAgain, vo
 
 void FontLib::LoadFonts(void* fonts)
 {
-    if (array == 0)
+    if (pImpl == 0)
         return;
 
-    for (uint32_t i = 0; i < array->FontMovies_Data_Size; ++i)
+    for (uint32_t i = 0; i < pImpl->FontMovies_Data_Size; ++i)
     {
-        Element* element = array->FontMovies_Data_Data[i];
-        Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForLoadFinish(element->middle);
-        ChainNode* node = element->middle->head;
+        Scaleform_GFx_MovieDataDef* element = pImpl->FontMovies_Data_Data[i];
+        Scaleform_GFx_MovieDataDef_LoadTaskData_WaitForLoadFinish(element->pData);
+        Scaleform_GFx_FontDataUseNode* node = element->pData->BindData_pFonts;
         while (node != 0)
         {
-            Scaleform_HashSetBase_Set_GFx_FontLib(fonts, fonts, &node->unk08);
-            node = node->next;
+            Scaleform_HashSetBase_Set_GFx_FontLib(fonts, fonts, &node->pFontData);
+            node = node->pNext;
         }
     }
 }
@@ -1662,19 +1662,19 @@ void FontLib::LoadFonts(void* fonts)
 
 // @f4 0x1422e9590  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_Ptr_MovieDataDef {
-struct Object
+struct Scaleform_ArrayBase
 {
-    void** items;
-    uint64_t count;
+    void** Data_Data;
+    uint64_t Data_Size;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(Object* object, Object* target, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(Scaleform_ArrayBase* object, Scaleform_ArrayBase* target, uint64_t count);
 void Scaleform_GFx_Resource_AddRef(void* source);
 
-void Scaleform_ArrayBase_PushBack_Ptr_MovieDataDef(Object* object, void* const& val)
+void Scaleform_ArrayBase_PushBack_Ptr_MovieDataDef(Scaleform_ArrayBase* object, void* const& val)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(object, object, object->count + 1);
-    void** last = &object->items[object->count - 1];
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(object, object, object->Data_Size + 1);
+    void** last = &object->Data_Data[object->Data_Size - 1];
     if (last != NULL)
     {
         if (val != NULL)
@@ -1686,19 +1686,19 @@ void Scaleform_ArrayBase_PushBack_Ptr_MovieDataDef(Object* object, void* const& 
 
 // @f4 0x1422e95f0  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_Ptr_MovieDataDef {
-struct Object
+struct Scaleform_ArrayData
 {
-    void** items;
-    uint64_t count;
+    void** Data;
+    uint64_t Size;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(Object* object, Object* target, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(Scaleform_ArrayData* object, Scaleform_ArrayData* target, uint64_t count);
 void Scaleform_GFx_Resource_AddRef(void* source);
 
-void Scaleform_ArrayData_PushBack_MovieDataDef(Object* object, void* const& val)
+void Scaleform_ArrayData_PushBack_MovieDataDef(Scaleform_ArrayData* object, void* const& val)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(object, object, object->count + 1);
-    void** last = &object->items[object->count - 1];
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(object, object, object->Size + 1);
+    void** last = &object->Data[object->Size - 1];
     if (last != NULL)
     {
         if (val != NULL)
@@ -1896,8 +1896,8 @@ template void ArrayDataBase<Ptr<GFx::MovieDataDef>, AllocatorGH<Ptr<GFx::MovieDa
 // @f4 0x1422e97a0  Scaleform/kernel/sf_hash.h:1295
 struct StackObj20
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pFirst; // +0x0
+    void* pSecond; // +0x8
 };
 
 void Scaleform_HashSetBase_Set_String_AllocatorGH(void*, void*, void*);
@@ -1905,8 +1905,8 @@ void Scaleform_HashSetBase_Set_String_AllocatorGH(void*, void*, void*);
 void Scaleform_Hash_Set_String(void* apArg1, void* apArg2, void* apArg3)
 {
     StackObj20 tmp;
-    tmp.m8 = apArg3;
-    tmp.m0 = apArg2;
+    tmp.pSecond = apArg3;
+    tmp.pFirst = apArg2;
     Scaleform_HashSetBase_Set_String_AllocatorGH(apArg1, apArg1, &tmp);
 }
 

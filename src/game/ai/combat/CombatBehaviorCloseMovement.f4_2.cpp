@@ -35,18 +35,18 @@ public:
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -78,12 +78,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -94,27 +94,27 @@ struct ActorSource {
   ActorSource(Actor *ptr, ActorHandle h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
 class CombatInventory {
 public:
   char inventoryState[0x1b0];
-  float reach;
+  float fMaxRange;
 };
 class CombatState {
 public:
   char trackingState[0x22];
-  bool melee;
+  bool bTargetKnown;
 };
 class CombatBehaviorController;
 class TaskQueueInterface;
@@ -136,7 +136,7 @@ public:
 };
 class CombatRange {
 public:
-  float min, max;
+  float fMinRange, fMaxRange;
 };
 class CombatTargetLocation;
 class CombatBehaviorController {
@@ -178,21 +178,21 @@ extern float CombatUtilities_CalculateDistanceSquared_NiPoint3(class TESObjectRE
 bool CombatBehaviorContextCloseMovement::CheckOutOfRange() const {
   bool outside = true;
   CombatController *c = CurrentController();
-  ActorRef spattacker(ActorSource(c->spCachedAttacker, c->hAttacker));
+  CombatHandlePtr_Actor spattacker(ActorSource(c->spCachedAttacker, c->hAttacker));
   c = CurrentController();
-  ActorRef sptarget(ActorSource(c->spCachedTarget, c->hTarget));
+  CombatHandlePtr_Actor sptarget(ActorSource(c->spCachedTarget, c->hTarget));
   CombatState *pcombatState = CurrentController()->pCombatState;
-  Actor *attacker = spattacker.actor, *target = sptarget.actor;
+  Actor *attacker = spattacker.pObject, *target = sptarget.pObject;
   CombatRange advanceRanges = {0, 0};
   CombatAIFormulas_CalcAdvanceRanges(attacker, target, advanceRanges);
-  float range = pcombatState->melee ? advanceRanges.min +
-                                   CurrentController()->pCombatInventory->reach
+  float range = pcombatState->bTargetKnown ? advanceRanges.fMinRange +
+                                   CurrentController()->pCombatInventory->fMaxRange
                              : fCombatAcquireTargetRange_uValue_str;
   if (spTargetLocation && !(CombatUtilities_CalculateDistanceSquared_TESObjectREFR(attacker, target) >= range * range) &&
       CombatTargetLocation_CheckAngle(spTargetLocation, target->location, attacker->location,
                     1.0f))
     outside = false;
-  else if (pcombatState->melee)
+  else if (pcombatState->bTargetKnown)
     outside = CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(attacker, target, fCombatAnticipateTime_uValue_str) > range * range;
   else {
     NiPoint3 lastKnownLocation;

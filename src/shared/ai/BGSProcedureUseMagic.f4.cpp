@@ -47,9 +47,9 @@ class BGSEquipSlot
 {
 public:
     uint8_t unk00[0x20];
-    BGSEquipSlot** items;
+    BGSEquipSlot** ParentSlotA_pBuffer;
     uint8_t unk28[8];
-    uint32_t count;
+    uint32_t ParentSlotA_iSize;
 };
 
 class BGSEquipType
@@ -74,8 +74,8 @@ public:
     virtual void E023();
     virtual void SetDrawn(bool drawn);
     uint8_t unk08[0x20];
-    MagicItem* pending;
-    int32_t kind;
+    MagicItem* pCurrentSpell;
+    int32_t eState;
 };
 
 class MagicItem
@@ -155,8 +155,8 @@ struct ActorState
 
 struct InventoryEntry
 {
-    void* object;
-    void* extra;
+    void* pObject;
+    void* spStackData;
 };
 
 struct EntryIterator
@@ -174,7 +174,7 @@ struct BGSInventoryList
     uint8_t unk60[8];
     uint32_t DataA_iSize;
     uint8_t unk6c[0xc];
-    uint8_t lock[8];
+    uint8_t RWLock[8];
 };
 
 class AIProcess;
@@ -236,10 +236,10 @@ struct ProcedureParam
     };
 };
 
-struct TargetPair
+struct AITargetContext
 {
-    Actor* pActor;
-    void* source;
+    Actor* rUser;
+    void* pQuest;
 };
 
 class PickerBase
@@ -252,7 +252,7 @@ class Picker : public PickerBase, public ProcedureParam
 {
 public:
     virtual void P001(); virtual void P002(); virtual void P003();
-    virtual uint32_t* Pick(uint32_t* out, TargetPair* pair);
+    virtual uint32_t* Pick(uint32_t* out, AITargetContext* pair);
     virtual void P005(); virtual void P006(); virtual void P007();
     virtual bool HasMore();
     virtual void Advance();
@@ -310,11 +310,11 @@ protected:
     void ProcessHigh(BGSProcessContext& arContext) const;
 };
 
-struct ItemQuery
+struct GetObjectbyPackObjTypeFunctor
 {
-    int32_t kind;
-    MagicItem* result;
-    int32_t count;
+    int32_t ePackObjType;
+    MagicItem* pFoundObj;
+    int32_t uiCount;
 };
 
 struct ActionValue
@@ -323,21 +323,21 @@ struct ActionValue
     virtual AttackAction* Create();
 };
 
-struct ActionEntry
+struct BSTScatterTableEntry
 {
-    void* key;
-    ActionValue* value;
-    ActionEntry* next;
+    void* Key;
+    ActionValue* Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct ActionTable
+struct BSTFactoryManager
 {
     uint8_t unk00[0xc];
-    uint32_t capacity;
+    uint32_t Factories_uiSize;
     uint8_t spTargetRef_m_pObject[8];
-    ActionEntry* sentinel;
+    BSTScatterTableEntry* Factories_pTerminator;
     uint8_t unk20[0x1800];
-    ActionEntry* entries;
+    BSTScatterTableEntry* Factories_pTable;
 };
 
 struct HashKey
@@ -388,21 +388,21 @@ struct RefPtr
 
 struct InventoryVisitor
 {
-    void* filter;
-    ItemQuery* query;
+    void* ritem;
+    GetObjectbyPackObjTypeFunctor* arFunctor;
 };
 
 struct CoverVisit
 {
-    Actor* pActor;
-    NiPointer<TESObjectREFR>* target;
-    float* distance;
-    UseMagicExecState* pExecState;
+    Actor* ractor;
+    NiPointer<TESObjectREFR>* sptarget;
+    float* fdistSquaredToTarget;
+    UseMagicExecState* rexecState;
 };
 
 struct CoverVisitRef
 {
-    CoverVisit* visit;
+    CoverVisit* arFunctor;
 };
 
 
@@ -433,12 +433,12 @@ public:
 class BGSActionData : public ActionInput, public ActionOutput
 {
 public:
-    BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, const Data& aData) : ActionInput(aePriority, apSource, apAction, apTarget, aData), ActionOutput(), result(0), uiSequenceIndex(0), uiFlags(0)
+    BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, const Data& aData) : ActionInput(aePriority, apSource, apAction, apTarget, aData), ActionOutput(), iResult(0), uiSequenceIndex(0), uiFlags(0)
     {
         unk40 = _mm_setzero_si128();
     }
     virtual ~BGSActionData() {}
-    uint32_t result;
+    uint32_t iResult;
     uint8_t unk3c[4];
     __m128i unk40;
     uint32_t uiSequenceIndex;
@@ -482,14 +482,14 @@ ProcedureParam* BGSProcedureBase_ParameterArray_GetParam_2(const void* settings,
 int PackageTarget_GetTargType(void* picker);
 MagicItem* PackageTarget_GetTargObject(void* picker);
 int PackageTarget_GetTargObjectType(void* picker);
-uint32_t* PackageTarget_GetRef(void* picker, uint32_t* out, TargetPair* pair);
+uint32_t* PackageTarget_GetRef(void* picker, uint32_t* out, AITargetContext* pair);
 // Q14: mark handle lookup as noalias so cached object loads survive the call as in the game
 __declspec(noalias) void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t* handle, NiPointer<TESObjectREFR>& out);
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* handle, NiPointer<TESObjectREFR>& out);
 int TESPackage_GetObjectTypeFromForm(MagicItem* item);
 uint32_t* TESObjectREFR_GetHandle(Actor* pActor, uint32_t* out);
 void AIProcess_SetTarget(AIProcess* pProcess, Actor* pActor, uint32_t* handle);
-ActionTable* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
+BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 void BSCRC32_GenerateCRC_uint64(HashKey* key, void* name, int flags);
 void BGSProcedureTravelExecState_Init(AttackAction* action, IAIWorldLocation* location);
 void BGSProcedureTravelExecState_Process(AttackAction* action, BGSProcessContext* ctx, int flags);
@@ -501,7 +501,7 @@ struct BSReadLockGuard {
     BSReadLockGuard(void* p) : pLock(p) { BSReadWriteLock_LockForRead(pLock); }
     ~BSReadLockGuard() { if (pLock) BSReadWriteLock_UnlockRead(pLock); }
 };
-int GetObjectbyPackObjTypeFunctor_operator_call(ItemQuery* query, InventoryEntry* entry);
+int GetObjectbyPackObjTypeFunctor_operator_call(GetObjectbyPackObjTypeFunctor* query, InventoryEntry* entry);
 void* TESObjectREFR_HasContainer(Actor* pActor);
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_53eb7f7a(void* inventory, InventoryVisitor* visitor);
@@ -552,7 +552,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
     uint32_t handle4;
     InventoryVisitor visitor;
     RefPtr spmagicItemRef;
-    TargetPair targetContext;
+    AITargetContext targetContext;
     if (pExecState->phase != 4 && pExecState->state != 0)
         AIProcess_SetPickNewIdle(pproc, false);
     AIProcess_SetDetectAlert(pproc, true);
@@ -595,8 +595,8 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     pExecState->itemKind = PackageTarget_GetTargObjectType(picker);
                     goto picked;
                 default: {
-                    targetContext.source = arContext.rParams.source;
-                    targetContext.pActor = pActor;
+                    targetContext.pQuest = arContext.rParams.source;
+                    targetContext.rUser = pActor;
                     uint32_t* h = PackageTarget_GetRef(picker, &handle1, &targetContext);
                     NiPointer<TESObjectREFR> spRef;
                     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(h, spRef);
@@ -627,9 +627,9 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
         NiPointer<TESObjectREFR> spTargetRef;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&pExecState->targetHandle, spTargetRef);
         if (!spTargetRef) {
-            TargetPair targContext;
-            targContext.source = arContext.rParams.source;
-            targContext.pActor = pActor;
+            AITargetContext targContext;
+            targContext.pQuest = arContext.rParams.source;
+            targContext.rUser = pActor;
             Picker* picker = static_cast<Picker*>(BGSProcedureBase_ParameterArray_GetParam_2(&parameters, 2, key));
             pExecState->level = *TESObjectREFR_GetHandle(pActor, &handle2);
             pExecState->targetHandle = *picker->Pick(&handle4, &targContext);
@@ -655,21 +655,21 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
         } else {
             if (!pExecState->action) {
                 AttackAction* actionData = 0;
-                ActionTable* table = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
+                BSTFactoryManager* table = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
                 HashKey hashKey;
                 BSCRC32_GenerateCRC_uint64(&hashKey, BGSTypedItem_TypeName_BGSProcedureTravelExecState, 0);
-                if (table->entries) {
-                    ActionEntry* entry = &table->entries[(table->capacity - 1) & hashKey.hash];
-                    if (entry && entry->next) {
+                if (table->Factories_pTable) {
+                    BSTScatterTableEntry* entry = &table->Factories_pTable[(table->Factories_uiSize - 1) & hashKey.hash];
+                    if (entry && entry->pNext) {
                         // Q14: keep explicit found temporary so loop-exit null check matches the game
-                        ActionEntry* found = 0;
+                        BSTScatterTableEntry* found = 0;
                         do {
-                            if (entry->key == BGSTypedItem_TypeName_BGSProcedureTravelExecState) { found = entry; break; }
-                            entry = entry->next;
-                        } while (entry && entry != table->sentinel);
+                            if (entry->Key == BGSTypedItem_TypeName_BGSProcedureTravelExecState) { found = entry; break; }
+                            entry = entry->pNext;
+                        } while (entry && entry != table->Factories_pTerminator);
                         entry = found;
-                        if (entry && entry->value)
-                            actionData = entry->value->Create();
+                        if (entry && entry->Value)
+                            actionData = entry->Value->Create();
                     }
                 }
                 pExecState->action = actionData;
@@ -692,13 +692,13 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
         if (!pExecState->item) {
             int kind = pExecState->itemKind;
             if ((uint32_t)(kind - 0x15) > 3) { bCanFallback = 0; } else {
-                ItemQuery findObj;
-                findObj.kind = kind;
-                findObj.result = 0;
-                findObj.count = 0;
+                GetObjectbyPackObjTypeFunctor findObj;
+                findObj.ePackObjType = kind;
+                findObj.pFoundObj = 0;
+                findObj.uiCount = 0;
                 BGSInventoryList* inventory = pActor->inventory;
                 if (inventory) {
-                    BSReadLockGuard guard(inventory->lock);
+                    BSReadLockGuard guard(inventory->RWLock);
                     EntryIterator it(inventory->DataA_iSize == 0 ? 0 : inventory->DataA_pBuffer);
                     EntryIterator end(inventory->DataA_iSize == 0 ? 0 : inventory->DataA_pBuffer + inventory->DataA_iSize);
                     for (; it != end; ++it) {
@@ -708,12 +708,12 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 } else {
                     void* container = TESObjectREFR_HasContainer(pActor);
                     if (container) {
-                        visitor.filter = BGSInventoryItem_GetScratchItem();
-                        visitor.query = &findObj;
+                        visitor.ritem = BGSInventoryItem_GetScratchItem();
+                        visitor.arFunctor = &findObj;
                         TESContainer_ForEachContainerObject_lambda_53eb7f7a(container, &visitor);
                     }
                 }
-                MagicItem* found = findObj.result;
+                MagicItem* found = findObj.pFoundObj;
                 if (found && found->IsUsable()) {
                     pExecState->item = found;
                 } else {
@@ -741,7 +741,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     pCaster = pActor->GetMagicCaster(pRightSlot);
                 } else {
                     pSpell = static_cast<SpellItem*>(pExecState->item);
-                    if (bDualCast && (!unarmed || pSpell->holder.GetList(0)->count <= 1)) {
+                    if (bDualCast && (!unarmed || pSpell->holder.GetList(0)->ParentSlotA_iSize <= 1)) {
                         bDualCast = false;
                     }
                     if (pSpell->holder.GetList(0) == pLeftSlot) {
@@ -784,8 +784,8 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                                 ok = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(pActor, pSpell, 0);
                             } else {
                                 BGSEquipSlot* list = pSpell->holder.GetList(0);
-                                for (uint32_t i = 0; i < list->count; ++i) {
-                                    BGSEquipSlot* s = list->items[i];
+                                for (uint32_t i = 0; i < list->ParentSlotA_iSize; ++i) {
+                                    BGSEquipSlot* s = list->ParentSlotA_pBuffer[i];
                                     if (!BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(pActor, pSpell, s))
                                         ok = false;
                                 }
@@ -832,13 +832,13 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 float fdistSquaredToTarget = TESObjectREFR_GetDistanceSqFromReference(pActor, spTargetRef, 0, 0, true);
                 uint8_t* lock = pLoadedReferenceCollection + 0xe0;
                 CoverVisit visit;
-                visit.pActor = pActor;
-                visit.target = &spTargetRef;
-                visit.distance = &fdistSquaredToTarget;
-                visit.pExecState = pExecState;
+                visit.ractor = pActor;
+                visit.sptarget = &spTargetRef;
+                visit.fdistSquaredToTarget = &fdistSquaredToTarget;
+                visit.rexecState = pExecState;
                 BSReadLockGuard guard(lock);
                 CoverVisitRef visitRef;
-                visitRef.visit = &visit;
+                visitRef.arFunctor = &visit;
                 BSTScatterTableBase_ForEachImpl_lambda_fcf1201d(lock + 0x10, &visitRef);
             }
 
@@ -874,7 +874,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 pExecState->failure = 0;
                 break;
             case 3: {
-                int state = pCaster->kind;
+                int state = pCaster->eState;
                 if (state == 6 || (uint32_t)(state - 1) <= 3) {
                     pExecState->timer = pExecState->timer - arContext.rParams.delta;
                     pCaster->Refresh();
@@ -900,7 +900,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 pCaster->InterruptCast(false); pExecState->phase = 1; break;
             }
             case 6: {
-                int state = pCaster->kind;
+                int state = pCaster->eState;
                 if (state != 3 && state != 4 && state != 6) {
                     pCaster->InterruptCast(false);
                     pExecState->phase = 1;
@@ -918,7 +918,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 pExecState->timer = pExecState->timer - arContext.rParams.delta;
                 if (pExecState->timer > 0.0f)
                     break;
-                if (pCaster->pending)
+                if (pCaster->pCurrentSpell)
                     break;
                 pExecState->phase = 2;
                 break;
@@ -980,7 +980,7 @@ struct NiPointer {
 };
 
 struct Closure {
-    void* pOwner;
+    void* arFunctor;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& ahRef, TESObjectREFR*& aspOut);
@@ -992,7 +992,7 @@ int BGSProcedureUseMagic_lambda_fcf1201d_operator_call(Closure* apThis, int, con
     NiPointer<TESObjectREFR> spref;
     spref.m_pObject = raw;
     if (spref.m_pObject) {
-        return BGSProcedureUseMagic_lambda_3dd6173c_operator_call(apThis->pOwner, spref.m_pObject);
+        return BGSProcedureUseMagic_lambda_3dd6173c_operator_call(apThis->arFunctor, spref.m_pObject);
     }
     return BSContainer::Continue;
 }
@@ -1171,8 +1171,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -1209,8 +1209,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_53eb7f7a(manager, &pair);
         }
     }
@@ -1260,7 +1260,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

@@ -50,10 +50,10 @@ template <class T, int N, template <class, int> class Policy>
 class BSStringT : public Policy<T, N>
 {
 public:
-    BSStringT() : data(0), size(0), capacity(0) {}
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSStringT()
     {
-        T* p = data;
+        T* p = pString;
         if (p) {
             MemoryManager::Instance().Deallocate(p, false);
         }
@@ -62,11 +62,11 @@ public:
     // src: PC_PDB_2019 0x140044040 (this instantiation)
     bool Set(const T* text, uint64_t maxLength);
 
-    operator const T*() const { return data ? data : ""; }
+    operator const T*() const { return pString ? pString : ""; }
 
-    T* data;            // 00
-    uint16_t size;      // 08
-    uint16_t capacity;  // 0A
+    T* pString;            // 00
+    uint16_t sLen;      // 08
+    uint16_t sMaxLen;  // 0A
 };
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
@@ -83,7 +83,7 @@ public:
     // src: PC_PDB_2019 0x141b41e60
     ~BSFixedString();
 
-    void* pString;
+    void* pData;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -97,11 +97,11 @@ public:
 
     BSFixedStringCS& operator=(const char* text)
     {
-        AssignStringHandle(&pString, text);
+        AssignStringHandle(&pData, text);
         return *this;
     }
 
-    void* pString;
+    void* pData;
 };
 
 
@@ -135,11 +135,11 @@ class BSTOptional
 public:
     BSTOptional(const T& other) : hasValue(false)
     {
-        new (&storage) T(other);
+        new (&AlignedBuffer) T(other);
         hasValue = true;
     }
 
-    typename std::aligned_storage<sizeof(T), std::alignment_of<T>::value>::type storage;
+    typename std::aligned_storage<sizeof(T), std::alignment_of<T>::value>::type AlignedBuffer;
     bool hasValue;
 };
 
@@ -171,7 +171,7 @@ HUDNotificationEvent::HUDNotificationEvent(TESQuest& arQuest, const XPChangeData
     const char* questName = pQuest->GetFullName();
     BSString tempTitleString;
     tempTitleString.Set(questName, 0);
-    SuppressNotification = !tempTitleString.data || !tempTitleString.data[0];
+    SuppressNotification = !tempTitleString.pString || !tempTitleString.pString[0];
     if (!SuppressNotification) {
         BGSQuestInstanceText::ParseString(tempTitleString, pQuest, pQuest->uiCurrentInstanceID);
         MessageTitle = tempTitleString;

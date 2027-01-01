@@ -170,14 +170,14 @@ public:
 typedef BGSObjectInstanceT<TESObjectWEAP> WeaponInstance;
 struct QueuedBipedFilter {
 	Obj const* vtable;
-	U32 part;
+	U32 FilteredBipedPart;
 };
 struct QueuedUpdateData {
-	float time;
-	Obj context;
-	U32 flags;
-	U32 state;
-	U32 index;
+	float fTime;
+	Obj pCamera;
+	U32 Flags;
+	U32 RenderObjects;
+	U32 FadeNodeDepth;
 };
 
 // src: PC_PDB_2019. The comment behind a FUN_ declaration is the PDB name at that address.
@@ -467,8 +467,8 @@ namespace InventoryInterface {
 	class Handle {
 	public:
 		Handle(ObjectRefHandle, TESBoundObject*);
-		Handle(const Handle& arHandle) : iID(arHandle.iID) {}
-		U32 iID;
+		Handle(const Handle& arHandle) : uiID(arHandle.uiID) {}
+		U32 uiID;
 	};
 }
 void BGSInventoryItemEvent_NotifyOfItemStackUpdated(ObjectRefHandle&, InventoryInterface::Handle);
@@ -479,8 +479,8 @@ extern U8 g_vectorfConstants_2_m128_f32_0[], BSLightingShaderProperty_ms_RTTI[],
 extern U32 BSUntypedPointerHandle_21_5_hNull;
 
 struct WorldVisitor {
-	Obj world;
-	bool processed;
+	Obj pWorld;
+	bool bSuccess;
 };
 
 extern Obj BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, BSTSingletonSDMBase_pinstanceS_PlayerControls, BSTSingletonSDMBase_pinstanceS_PipboyManager, BSTSingletonSDMBase_pinstanceS_VATS, BSTSingletonSDMBase_pinstanceS_AnimationObjects, BSTSingletonSDMBase_pinstanceS_ConsoleLog, BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -492,12 +492,12 @@ inline void dropActive(Obj effect) {
 	if (effect && !_InterlockedDecrement(&field<long>(effect,8))) vcall<0, void>(effect,1u);
 }
 struct QuickReleaseArgs {
-	Obj item;
-	Obj target;
+	Obj pSpell;
+	Obj pTarget;
 	Obj data;
-	Obj source;
-	U32 value;
-	U8 flag;
+	Obj pSuccessCallback;
+	U32 SuccessCallbackPayload;
+	U8 LoadCast;
 };
 
 inline void decRef(Obj o) {
@@ -790,7 +790,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 			if (world) {
 				QueuedBipedFilter filterBipedPart = {FilterBipedPartOnAdd_vftable, arTask.pTaskDataA[4].uiData};
 				bhkWorld_AddObjects(world, object, true, true, arTask.pTaskDataA[3].uiData, false,
-							  filterBipedPart.part == 0x20 ? 0 : &filterBipedPart);
+							  filterBipedPart.FilteredBipedPart == 0x20 ? 0 : &filterBipedPart);
 			}
 			decNi(object);
 			if (supplied)
@@ -1143,12 +1143,12 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 				ObjectRefHandle htargetRef(arTask.pTaskDataA[3].uiData);
 				ObjectRefPtr sptargetRef(htargetRef);
 				QuickReleaseArgs params;
-				params.item = arTask.pTaskDataA[2].pData;
-				params.target = sptargetRef;
+				params.pSpell = arTask.pTaskDataA[2].pData;
+				params.pTarget = sptargetRef;
 				params.data = arTask.pTaskDataA[4].pData;
-				params.flag = arTask.pTaskDataA[5].bData;
-				params.source = arTask.pTaskDataA[6].pData;
-				params.value = arTask.pTaskDataA[7].uiData;
+				params.LoadCast = arTask.pTaskDataA[5].bData;
+				params.pSuccessCallback = arTask.pTaskDataA[6].pData;
+				params.SuccessCallbackPayload = arTask.pTaskDataA[7].uiData;
 				MagicCaster_ProcessQuickRelease(caster,&params);
 			}
 		}

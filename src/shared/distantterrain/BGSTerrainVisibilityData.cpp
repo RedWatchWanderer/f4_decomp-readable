@@ -119,24 +119,24 @@ public:
         ObjectsUnloaded = 0x20, ObjectsAttached = 0x80, ObjectsMapOnly = 0x100
     };
 
-    BGSTerrainManager* manager;
-    TerrainHandle terrain;
-    ObjectHandle objects;
+    BGSTerrainManager* pManager;
+    TerrainHandle ChunkHandle;
+    ObjectHandle BlockHandle;
     TreeHandle trees;
-    TerrainHandle mapTerrain;
-    ObjectHandle mapObjects;
-    BGSTerrainNode* children;
-    BGSTerrainNode* parent;
-    unsigned int state;
-    unsigned int visibilityIndex;
-    short cellX;
-    short cellY;
+    TerrainHandle MapChunkHandle;
+    ObjectHandle MapBlockHandle;
+    BGSTerrainNode* pChildren;
+    BGSTerrainNode* pParent;
+    unsigned int uiNodeState;
+    unsigned int uiNodeNumber;
+    short sBaseCellX;
+    short sBaseCellY;
     float fFade;
 
     BGSTerrainNode* GetChild(unsigned int index) const {
-        return children ? &children[index] : 0;
+        return pChildren ? &pChildren[index] : 0;
     }
-    bool HasState(NodeState flag) const { return (state & flag) != 0; }
+    bool HasState(NodeState flag) const { return (uiNodeState & flag) != 0; }
 };
 
 
@@ -145,10 +145,10 @@ template <class Allocator> class BSBitField : private Allocator {
         unsigned int localWord;
         unsigned int* words;
     };
-    unsigned int wordCount;
+    unsigned int uiArraySize;
     unsigned int GetWord(unsigned int index) const {
-        if (index < wordCount) {
-            if (wordCount == 1)
+        if (index < uiArraySize) {
+            if (uiArraySize == 1)
                 return localWord;
             return words[index];
         }
@@ -163,15 +163,15 @@ public:
 };
 
 class BGSTerrainVisibilityData {
-    BSBitField<BSBitFieldHeapAllocator>* visibleNodes;
+    BSBitField<BSBitFieldHeapAllocator>* pVisData;
 public:
     bool QVisible(BGSTerrainNode* node) const;
 };
 
 // src: PC_PDB_2019 0x1407cb2f0
 bool BGSTerrainVisibilityData::QVisible(BGSTerrainNode* apNode) const {
-    if (visibleNodes)
-        return visibleNodes->Test(apNode->visibilityIndex);
+    if (pVisData)
+        return pVisData->Test(apNode->uiNodeNumber);
     return true;
 }
 }   // namespace ns_BGSTerrainVisibilityData_QVisible
@@ -180,12 +180,12 @@ bool BGSTerrainVisibilityData::QVisible(BGSTerrainNode* apNode) const {
 namespace ns_BGSTerrainVisibilityData_SetVisible {
 class BGSTerrainNode;
 struct BSBitField {
-    uint64_t unk00;
+    uint64_t pBuffer;
     union {
         uint32_t uiSingle;
         uint32_t* puiData;
     };
-    uint32_t uiSize;
+    uint32_t uiArraySize;
 };
 
 class BGSTerrainVisibilityData {
@@ -201,9 +201,9 @@ void BGSTerrainVisibilityData::BGSTerrainVisibilityData_SetVisible(BGSTerrainNod
         uint32_t nodeID = *(uint32_t*)((char*)apNode + 0x44);
         uint32_t index = nodeID >> 5;
         uint32_t bit = nodeID & 0x1f;
-        if (index < vis->uiSize) {
+        if (index < vis->uiArraySize) {
             uint32_t* bits;
-            if (vis->uiSize == 1) {
+            if (vis->uiArraySize == 1) {
                 bits = &vis->uiSingle;
             } else {
                 bits = &vis->puiData[index];
@@ -259,27 +259,27 @@ bool BGSTerrainVisibilityData_lambda_a57482d8_helper_func_cdecl(void* const& ite
 
 // @f4 0x1407cb620  bscore/bsbitfield.h:121
 namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData {
-struct ArrayCopy {
-    void* unk00;
+struct BSBitField_BSBitFieldHeapAllocator {
+    void* pBuffer;
     union {
         void* data;
         uint32_t inlineValue;
     };
-    uint32_t count;
+    uint32_t uiArraySize;
 };
 
-void BSBitFieldHeapAllocator_Allocate(ArrayCopy* array, uint32_t count);
+void BSBitFieldHeapAllocator_Allocate(BSBitField_BSBitFieldHeapAllocator* array, uint32_t count);
 
-ArrayCopy* BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(ArrayCopy* dest, const ArrayCopy* aOther)
+BSBitField_BSBitFieldHeapAllocator* BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(BSBitField_BSBitFieldHeapAllocator* dest, const BSBitField_BSBitFieldHeapAllocator* aOther)
 {
-    dest->unk00 = 0;
+    dest->pBuffer = 0;
     dest->data = 0;
-    uint32_t count = aOther->count;
-    dest->count = count;
+    uint32_t count = aOther->uiArraySize;
+    dest->uiArraySize = count;
     if (count > 1) {
         BSBitFieldHeapAllocator_Allocate(dest, count);
-        void* buffer = dest->unk00;
-        uint32_t byteCount = dest->count * 4;
+        void* buffer = dest->pBuffer;
+        uint32_t byteCount = dest->uiArraySize * 4;
         dest->data = buffer;
         memcpy_s(buffer, byteCount, aOther->data, byteCount);
         return dest;
@@ -310,31 +310,31 @@ uint64_t BSBitField_BSBitFieldHeapAllocator_ctor_uint(uint64_t self, uint64_t au
 
 // @f4 0x1407cb6e0  bscore/bsbitfield.h:129
 namespace ns_BSBitField_BSBitFieldHeapAllocator_dtor {
-struct Object;
+struct BSBitField_BSBitFieldHeapAllocator;
 
-struct Object
+struct BSBitField_BSBitFieldHeapAllocator
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pBuffer;
+	unsigned __int64 Data;
+	unsigned int uiArraySize;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSBitField_BSBitFieldHeapAllocator_dtor(Object* apThis)
+void BSBitField_BSBitFieldHeapAllocator_dtor(BSBitField_BSBitFieldHeapAllocator* apThis)
 {
-	if (apThis->u10 > 1)
+	if (apThis->uiArraySize > 1)
 	{
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pBuffer;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	apThis->pBuffer = 0;
+	apThis->Data = 0;
 	}
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_dtor
@@ -346,22 +346,22 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
 
-struct Holder {
-    void* data;
-    void* unk08;
-    uint32_t count;
+struct BSBitField_BSBitFieldHeapAllocator {
+    void* pBuffer;
+    void* Data;
+    uint32_t uiArraySize;
 };
 
-Holder* BSBitField_BSBitFieldHeapAllocator_scalar_deleting_dtor(Holder* holder, uint32_t flags)
+BSBitField_BSBitFieldHeapAllocator* BSBitField_BSBitFieldHeapAllocator_scalar_deleting_dtor(BSBitField_BSBitFieldHeapAllocator* holder, uint32_t flags)
 {
-    if (holder->count > 1)
+    if (holder->uiArraySize > 1)
     {
-        void* data = holder->data;
+        void* data = holder->pBuffer;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(data, false);
-        holder->data = 0;
-        holder->unk08 = 0;
+        holder->pBuffer = 0;
+        holder->Data = 0;
     }
     if ((uint8_t)flags & 1)
     {
@@ -390,7 +390,7 @@ union BitFieldData {
 
 template <class Allocator>
 class BSBitField : public Allocator {
-    BitFieldData data;
+    BitFieldData Data;
     uint32_t uiArraySize;
 
     void CopyArray(const BSBitField& arOther);
@@ -403,10 +403,10 @@ void BSBitField<BSBitFieldHeapAllocator>::CopyArray(const BSBitField& arOther) {
         Allocate(count);
         void* const dest = block;
         const uint32_t byteCount = uiArraySize * 4;
-        data.block = dest;
-        memcpy_s(dest, byteCount, arOther.data.block, byteCount);
+        Data.block = dest;
+        memcpy_s(dest, byteCount, arOther.Data.block, byteCount);
     } else {
-        data.bits[0] = arOther.data.bits[0];
+        Data.bits[0] = arOther.Data.bits[0];
     }
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_CopyArray
@@ -433,31 +433,31 @@ void BSBitFieldHeapAllocator_Deallocate(BSBitFieldHeapAllocator* apArg1)
 
 // @f4 0x1407cb9c0  bscore/bsbitfield.h:158
 namespace ns_BSBitField_BSBitFieldHeapAllocator_DestroyArray {
-struct Object;
+struct BSBitField_BSBitFieldHeapAllocator;
 
-struct Object
+struct BSBitField_BSBitFieldHeapAllocator
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pBuffer;
+	unsigned __int64 Data;
+	unsigned int uiArraySize;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSBitField_BSBitFieldHeapAllocator_DestroyArray(Object* apThis)
+void BSBitField_BSBitFieldHeapAllocator_DestroyArray(BSBitField_BSBitFieldHeapAllocator* apThis)
 {
-	if (apThis->u10 > 1)
+	if (apThis->uiArraySize > 1)
 	{
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->pBuffer;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
-	apThis->u0 = 0;
-	apThis->u8 = 0;
+	apThis->pBuffer = 0;
+	apThis->Data = 0;
 	}
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_DestroyArray

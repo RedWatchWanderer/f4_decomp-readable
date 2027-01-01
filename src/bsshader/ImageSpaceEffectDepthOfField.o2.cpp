@@ -19,17 +19,17 @@ struct ImageSpaceEffectDepthOfField
 {
     void* m0;
     uint8_t pad8[0x28];
-    Object2* m30;
+    Object2* pEffectParamList_m_pBase;
     uint8_t pad38[0x2];
-    unsigned short m3a;
-    unsigned short m3c;
+    unsigned short pEffectParamList_m_usSize;
+    unsigned short pEffectParamList_m_usESize;
     uint8_t pad3e[0x72];
     void* mb0;
     void* pEffectOn_m_pBase;
     uint8_t padc0[0x8];
     unsigned char mc8;
     uint8_t padc9[0x9f];
-    unsigned char m168;
+    unsigned char UseFog;
 };
 
 struct Object2
@@ -69,87 +69,87 @@ void ImageSpaceEffect_dtor(void*);
 void ImageSpaceEffectDepthOfField_dtor(ImageSpaceEffectDepthOfField* apArg1)
 {
     apArg1->m0 = ImageSpaceEffectDepthOfField_vftable;
-    if (apArg1->m30->m10 != 0)
+    if (apArg1->pEffectParamList_m_pBase->m10 != 0)
     {
-        apArg1->m30->m10->vf0(1);
-        if (((unsigned short)(1 + 1)) >= apArg1->m3a)
+        apArg1->pEffectParamList_m_pBase->m10->vf0(1);
+        if (((unsigned short)(1 + 1)) >= apArg1->pEffectParamList_m_usSize)
         {
-            apArg1->m3a = 1 + 2;
+            apArg1->pEffectParamList_m_usSize = 1 + 2;
         }
         else
         {
-            if (apArg1->m30->m10 != 0)
+            if (apArg1->pEffectParamList_m_pBase->m10 != 0)
             {
-                apArg1->m3c += 0xffff;
+                apArg1->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        apArg1->m30->m10 = 0;
+        apArg1->pEffectParamList_m_pBase->m10 = 0;
     }
-    if (apArg1->m30->m8 != 0)
+    if (apArg1->pEffectParamList_m_pBase->m8 != 0)
     {
-        apArg1->m30->m8->vf0(1);
-        if (1 >= apArg1->m3a)
+        apArg1->pEffectParamList_m_pBase->m8->vf0(1);
+        if (1 >= apArg1->pEffectParamList_m_usSize)
         {
-            apArg1->m3a = 1 + 1;
+            apArg1->pEffectParamList_m_usSize = 1 + 1;
         }
         else
         {
-            if (apArg1->m30->m8 != 0)
+            if (apArg1->pEffectParamList_m_pBase->m8 != 0)
             {
-                apArg1->m3c += 0xffff;
+                apArg1->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        apArg1->m30->m8 = 0;
+        apArg1->pEffectParamList_m_pBase->m8 = 0;
     }
-    if (apArg1->m30->m0 != 0)
+    if (apArg1->pEffectParamList_m_pBase->m0 != 0)
     {
-        apArg1->m30->m0->vf0(1);
-        if (0 >= apArg1->m3a)
+        apArg1->pEffectParamList_m_pBase->m0->vf0(1);
+        if (0 >= apArg1->pEffectParamList_m_usSize)
         {
-            apArg1->m3a = 1;
+            apArg1->pEffectParamList_m_usSize = 1;
         }
         else
         {
-            if (apArg1->m30->m0 != 0)
+            if (apArg1->pEffectParamList_m_pBase->m0 != 0)
             {
-                apArg1->m3c += 0xffff;
+                apArg1->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        apArg1->m30->m0 = 0;
+        apArg1->pEffectParamList_m_pBase->m0 = 0;
     }
-    if (apArg1->m30->m0 != 0)
+    if (apArg1->pEffectParamList_m_pBase->m0 != 0)
     {
-        apArg1->m30->m0->vf0(1);
-        if (0 >= apArg1->m3a)
+        apArg1->pEffectParamList_m_pBase->m0->vf0(1);
+        if (0 >= apArg1->pEffectParamList_m_usSize)
         {
-            apArg1->m3a = 1;
+            apArg1->pEffectParamList_m_usSize = 1;
         }
         else
         {
-            if (apArg1->m30->m0 != 0)
+            if (apArg1->pEffectParamList_m_pBase->m0 != 0)
             {
-                apArg1->m3c += 0xffff;
+                apArg1->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        apArg1->m30->m0 = 0;
+        apArg1->pEffectParamList_m_pBase->m0 = 0;
     }
-    if (apArg1->m30->m18 != 0)
+    if (apArg1->pEffectParamList_m_pBase->m18 != 0)
     {
-        apArg1->m30->m18->vf0(1);
-        if (((unsigned short)(1 + 2)) >= apArg1->m3a)
+        apArg1->pEffectParamList_m_pBase->m18->vf0(1);
+        if (((unsigned short)(1 + 2)) >= apArg1->pEffectParamList_m_usSize)
         {
-            apArg1->m3a = 4;
+            apArg1->pEffectParamList_m_usSize = 4;
         }
         else
         {
-            if (apArg1->m30->m18 != 0)
+            if (apArg1->pEffectParamList_m_pBase->m18 != 0)
             {
-                apArg1->m3c += 0xffff;
+                apArg1->pEffectParamList_m_usESize += 0xffff;
             }
         }
-        apArg1->m30->m18 = 0;
+        apArg1->pEffectParamList_m_pBase->m18 = 0;
     }
-    void* cur = &apArg1->m168;
+    void* cur = &apArg1->UseFog;
     int cur2 = 1 + 1;
     do
     {
@@ -195,7 +195,7 @@ struct ImageEffect {
     void* textureAllocator;
     EffectList<Texture> textures;
     char additionalTargets[0x60];
-    PassMode* mode;
+    PassMode* pEffectOn_m_pBase;
 };
 struct Camera { char frustum[0x170]; float nearPlane, farPlane; };
 struct FocusOverride {
@@ -246,12 +246,12 @@ bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageS
     const float fnosky = (settings & 4) > 0 ? 1.0f : 0.0f;
     const float fmindistance = fdepth - frange;
     const float fmaxdistance = frange + fdepth;
-    Buffer* pparam = effect->mode->masked ? effect->passes.entries[4] : effect->passes.entries[2];
+    Buffer* pparam = effect->pEffectOn_m_pBase->masked ? effect->passes.entries[4] : effect->passes.entries[2];
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, fdepth - fmindistance, fmaxdistance - fdepth, fdepth, fRenderDepthMaxDepth_uValue_str);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, fstrength, fblurfront, fblurback, fnosky);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 2, -100000000.0f, nearPlane, ffar_near, ffarnear);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 3, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicWidthRatio, 1.0f / BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
-    if (effect->mode->masked) {
+    if (effect->pEffectOn_m_pBase->masked) {
         const Color uwfogcolor = {
             BSWaterShaderProperty_WaterColorMult.r * BSWaterShader_kUnderwaterFogColor.r, BSWaterShaderProperty_WaterColorMult.g * BSWaterShader_kUnderwaterFogColor.g,
             BSWaterShaderProperty_WaterColorMult.b * BSWaterShader_kUnderwaterFogColor.b, BSWaterShaderProperty_WaterColorMult.a * BSWaterShader_kUnderwaterFogColor.a
@@ -276,7 +276,7 @@ bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageS
     for (uint32_t i = 0; i < stage->shaders.size; ++i)
         stage->shaders.entries[i]->enabled = false;
     Stage* composite;
-    if (effect->mode->masked)
+    if (effect->pEffectOn_m_pBase->masked)
         composite = emode == ImageSpaceEffectDepthOfField_DepthOfFieldMode::DOF_BACK ? ImageSpaceManager_pInstance->effects[95] : ImageSpaceManager_pInstance->effects[87];
     else
         composite = emode == ImageSpaceEffectDepthOfField_DepthOfFieldMode::DOF_BACK ? ImageSpaceManager_pInstance->effects[94] : ImageSpaceManager_pInstance->effects[86];

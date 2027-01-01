@@ -26,30 +26,30 @@ extern NiPoint3 NiPoint3_INFINITY_POINT3;
 
 class MovementVector {
 public:
-  __declspec(align(16)) NiPoint3A Angle;
+  __declspec(align(16)) NiPoint3A EulerAngles;
   float fSpeed;
-  MovementVector() : Angle(NiPoint3::ZERO), fSpeed(0.0f) {}
-  MovementVector(const NiPoint3 &arAngle, float afSpeed) : Angle(arAngle), fSpeed(afSpeed) {}
-  MovementVector(const MovementVector &arRhs) { Angle = arRhs.Angle; fSpeed = arRhs.fSpeed; }
+  MovementVector() : EulerAngles(NiPoint3::ZERO), fSpeed(0.0f) {}
+  MovementVector(const NiPoint3 &arAngle, float afSpeed) : EulerAngles(arAngle), fSpeed(afSpeed) {}
+  MovementVector(const MovementVector &arRhs) { EulerAngles = arRhs.EulerAngles; fSpeed = arRhs.fSpeed; }
   void Set(const NiPoint3 &arAngle, float afSpeed) {
-    Angle = arAngle;
+    EulerAngles = arAngle;
     fSpeed = afSpeed;
   }
 };
 
 template <class T> class BSTSmartPointer {
 public:
-  T *ptr;
-  BSTSmartPointer() : ptr(0) {}
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    T *old = ptr;
+    T *old = pPtr;
     if (old && !old->DecRef())
       delete old;
   }
   void Reset() {
-    T *old = ptr;
+    T *old = pPtr;
     if (old) {
-      ptr = 0;
+      pPtr = 0;
       if (!old->DecRef())
         delete old;
     }
@@ -63,23 +63,23 @@ template <class T> struct WeightedModifier {
 };
 
 struct MovementHandlerUpdateDataSmallDelta {
-  char updateData[0x40];
-  char updateDataTail[0x40];
+  char MovingSphereObstacles[0x40];
+  char PolygonObstacles[0x40];
   MovementVector Translation;
   NiPoint3 Angle;
-  bool bHasPosition;
-  float fPositionX, fPositionY;
-  bool bPositionFlag;
-  bool bHasHeading;
-  float fHeadingA, fHeadingB;
-  unsigned uiTime;
-  float fAcceleration;
-  float fDeceleration;
+  bool bValidGoalData;
+  float fPredictedGoalPathingDistance, fPredictedGoalSpeedAtGoal;
+  bool bPredictedGoalSoftGoalRadius;
+  bool bValidActionData;
+  float fDistanceUntilAction, fRequestedSpeedAtAction;
+  unsigned fTimeDelta;
+  float fMaxAcceleration;
+  float fMaxDeceleration;
   NiPoint3 MaxRotationSpeed;
   float fAngleAcceleration;
 };
 struct MovementPlannerUpdateDataSmallDelta {
-  unsigned uiTime;
+  unsigned fTimeDelta;
 };
 
 struct __declspec(align(16)) MovementPlannerAgentReturnDataSmallDelta {
@@ -95,7 +95,7 @@ struct __declspec(align(16)) MovementPlannerAgentReturnDataSmallDelta {
   bool bHasHeading;
   MovementPlannerAgentReturnDataSmallDelta(MovementHandlerUpdateDataSmallDelta &arData) {
     pUpdateData = &arData;
-    pUpdateDataTail = arData.updateDataTail;
+    pUpdateDataTail = arData.PolygonObstacles;
     fPositionX = 0;
     fPositionY = 0;
     fHeadingA = 0;
@@ -111,7 +111,7 @@ void ComputeDirectionFromEulerAngles(const NiPoint3 &aAngles, NiPoint3 &arOutDir
 }
 static inline void GetVector(const MovementVector &v, NiPoint3 &direction) {
   if (v.fSpeed > 0.0f) {
-    MovementUtils::ComputeDirectionFromEulerAngles(v.Angle, direction);
+    MovementUtils::ComputeDirectionFromEulerAngles(v.EulerAngles, direction);
     direction.x *= v.fSpeed;
     direction.y *= v.fSpeed;
     direction.z *= v.fSpeed;
@@ -259,8 +259,8 @@ static inline void ComputeEulerAngles(const NiPoint3 &arDirection, NiPoint3 &arA
 
 class MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerSetArbitration {
   struct StateData {
-    unsigned uiFlags;
-    bool bInitialized;
+    unsigned fTimeSinceLastUnblockedTranslation;
+    bool bArbitrateResults;
   } State;
   unsigned MyID;
   BSTArray<IMovementPlannerAgent *, BSTArrayHeapAllocator> pAgentsA;
@@ -294,8 +294,8 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
         vec *= returnData[i].Translation.fWeight;
       }
     }
-    arRetUpdateData.uiTime = arUpdateData.uiTime;
-    if (State.bInitialized) {
+    arRetUpdateData.fTimeDelta = arUpdateData.fTimeDelta;
+    if (State.bArbitrateResults) {
       BSTSmartPointer<IMovementParameters> spparameters;
       VisitReturnData<BSTSmartPointer<IMovementParameters> > parametersVisitor(VisitReturnData_vftable_BSTSmartPointer, returnData, 0x40);
       if (spParametersArbitrationScheme &&
@@ -311,13 +311,13 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
         Queries(pMovementState).GetEulerAngles(pMovementState, arRetUpdateData.Angle);
       if (noTranslation)
         normalizedTranslation.Set(arRetUpdateData.Angle, 0.0f);
-      arRetUpdateData.Translation.Set(normalizedTranslation.Angle, IMovementState_DenormalizeSpeed(pMovementState, normalizedTranslation.fSpeed));
+      arRetUpdateData.Translation.Set(normalizedTranslation.EulerAngles, IMovementState_DenormalizeSpeed(pMovementState, normalizedTranslation.fSpeed));
       ComputeAccelerationDeceleration(*pMovementState,
-                    spparameters.ptr ? *spparameters.ptr : *Queries(pMovementState).GetDefaultParameters(pMovementState),
-                    arRetUpdateData.Translation, arRetUpdateData.fAcceleration,
-                    arRetUpdateData.fDeceleration, arRetUpdateData.fAngleAcceleration);
+                    spparameters.pPtr ? *spparameters.pPtr : *Queries(pMovementState).GetDefaultParameters(pMovementState),
+                    arRetUpdateData.Translation, arRetUpdateData.fMaxAcceleration,
+                    arRetUpdateData.fMaxDeceleration, arRetUpdateData.fAngleAcceleration);
       ComputeRotationSpeed(*pMovementState,
-                    spparameters.ptr ? *spparameters.ptr : *Queries(pMovementState).GetDefaultParameters(pMovementState),
+                    spparameters.pPtr ? *spparameters.pPtr : *Queries(pMovementState).GetDefaultParameters(pMovementState),
                     arRetUpdateData.Translation, arRetUpdateData.MaxRotationSpeed);
       if (Queries(pMovementState).IsPathFollowing(pMovementState)) {
         MovementVector pathVector = arRetUpdateData.Translation;
@@ -325,23 +325,23 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
           IMovementQueryPathFollowing *pqueryPath = pRegisterInterface->GetInterface(IMovementQueryPathFollowing_TypeString);
           NiPoint3A pathTangent;
           if (pqueryPath && pqueryPath->GetPathTangent(pathTangent))
-            ComputeEulerAngles(pathTangent, pathVector.Angle);
+            ComputeEulerAngles(pathTangent, pathVector.EulerAngles);
         }
         ModifyTranslationForObstacles(arRetUpdateData, pathVector);
       }
       if (arRetUpdateData.Angle == NiPoint3_INFINITY_POINT3)
-        arRetUpdateData.Angle = arRetUpdateData.Translation.Angle;
+        arRetUpdateData.Angle = arRetUpdateData.Translation.EulerAngles;
       for (unsigned i = 0; i < count; ++i) {
         if (returnData[i].bHasPosition) {
-          arRetUpdateData.bHasPosition = returnData[i].bHasPosition;
-          arRetUpdateData.fPositionX = returnData[i].fPositionX;
-          arRetUpdateData.fPositionY = returnData[i].fPositionY;
-          arRetUpdateData.bPositionFlag = returnData[i].bPositionFlag;
+          arRetUpdateData.bValidGoalData = returnData[i].bHasPosition;
+          arRetUpdateData.fPredictedGoalPathingDistance = returnData[i].fPositionX;
+          arRetUpdateData.fPredictedGoalSpeedAtGoal = returnData[i].fPositionY;
+          arRetUpdateData.bPredictedGoalSoftGoalRadius = returnData[i].bPositionFlag;
         }
         if (returnData[i].bHasHeading) {
-          arRetUpdateData.bHasHeading = returnData[i].bHasHeading;
-          arRetUpdateData.fHeadingA = returnData[i].fHeadingA;
-          arRetUpdateData.fHeadingB = returnData[i].fHeadingB;
+          arRetUpdateData.bValidActionData = returnData[i].bHasHeading;
+          arRetUpdateData.fDistanceUntilAction = returnData[i].fHeadingA;
+          arRetUpdateData.fRequestedSpeedAtAction = returnData[i].fHeadingB;
         }
       }
       angleVisitor.vtable = WeightedModifierVisitor_NiPoint3_vftable;
@@ -356,18 +356,18 @@ void MovementPlannerArbiter::UpdateSmallDelta(const MovementPlannerUpdateDataSma
       arRetUpdateData.Angle.z = vec.z;
       const auto *accelerationParams = Queries(pMovementState).GetDefaultParameters(pMovementState);
       ComputeAccelerationDeceleration(*pMovementState, *accelerationParams,
-                    arRetUpdateData.Translation, arRetUpdateData.fAcceleration,
-                    arRetUpdateData.fDeceleration, arRetUpdateData.fAngleAcceleration);
+                    arRetUpdateData.Translation, arRetUpdateData.fMaxAcceleration,
+                    arRetUpdateData.fMaxDeceleration, arRetUpdateData.fAngleAcceleration);
       const auto *rotationParams = Queries(pMovementState).GetDefaultParameters(pMovementState);
       ComputeRotationSpeed(*pMovementState, *rotationParams,
                     arRetUpdateData.Translation, arRetUpdateData.MaxRotationSpeed);
-      State.bInitialized = true;
+      State.bArbitrateResults = true;
     }
   } else {
-    arRetUpdateData.uiTime = arUpdateData.uiTime;
+    arRetUpdateData.fTimeDelta = arUpdateData.fTimeDelta;
     NiPoint3 direction;
     IMovementState_GetDirectionVector(pMovementState, direction, true);
-    NiPoint3 &eulerAngles = arRetUpdateData.Translation.Angle;
+    NiPoint3 &eulerAngles = arRetUpdateData.Translation.EulerAngles;
     eulerAngles.x = -atan2f(direction.z, sqrtf(direction.y * direction.y + direction.x * direction.x));
     eulerAngles.y = 0.0f;
     const float heading = atan2f_2(direction.x, direction.y);

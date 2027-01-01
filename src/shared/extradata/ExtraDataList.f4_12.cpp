@@ -47,7 +47,7 @@ enum EXTRA_DATA_TYPE {
 class BSExtraData {
 public:
     BSExtraData() : pNext(nullptr) {}
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -55,7 +55,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 class TESRegion;
@@ -136,7 +136,7 @@ enum EXTRA_DATA_TYPE {
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -144,7 +144,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
@@ -153,10 +153,10 @@ BSExtraData* ExtraDataList_GetExtraData(class ExtraDataList* apList, uint8_t aeT
 
 // Reasoned layout.
 struct NAVMESH_PORTAL {
-    NAVMESH_PORTAL(const NAVMESH_PORTAL& arData) : pNavMesh(arData.pNavMesh), usTriangle(arData.usTriangle) {}
+    NAVMESH_PORTAL(const NAVMESH_PORTAL& arData) : pNavMesh(arData.pNavMesh), iTriIndex(arData.iTriIndex) {}
 
     NavMesh* pNavMesh;    // 00
-    uint16_t usTriangle;  // 08
+    uint16_t iTriIndex;  // 08
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.

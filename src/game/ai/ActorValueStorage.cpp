@@ -195,8 +195,8 @@ public:
     BSReadWriteLock();
 
 private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 
@@ -211,13 +211,13 @@ public:
     ActorValueStorage();
 
 private:
-    BSTArray<ActorValueEntry<float> > baseValues;
-    BSTArray<ActorValueEntry<Modifiers> > modifiers;
-    BSReadWriteLock lock;
+    BSTArray<ActorValueEntry<float> > BaseValuesA;
+    BSTArray<ActorValueEntry<Modifiers> > ModifiersA;
+    BSReadWriteLock AVLock;
 };
 
 // src: PC_PDB_2019 0x140e25a20
-ActorValueStorage::ActorValueStorage() : lock(BSReadWriteLock()) {}
+ActorValueStorage::ActorValueStorage() : AVLock(BSReadWriteLock()) {}
 }   // namespace ns_ActorValueStorage_ctor
 
 // @f4 0x140e25a70  game/ai/ActorValueStorage.cpp:154
@@ -284,7 +284,7 @@ struct ModArr : BSTArrayHeapAllocator, BSTArrayBase {};
 class ActorValueInfo {
 public:
     char pad[0x14];
-    uint32_t formID;
+    uint32_t iFormID;
     char pad2[0x184 - 0x18];
     float fDefaultValue;
 };
@@ -301,7 +301,7 @@ float ActorValueStorage::GetBaseActorValue(const ActorValueInfo& arInfo) const
     BSAutoReadLock lock(AVLock);
     float result = arInfo.fDefaultValue;
     for (auto& t : BaseValuesA) {
-        if (t.key == arInfo.formID) { result = t.value; break; }
+        if (t.key == arInfo.iFormID) { result = t.value; break; }
     }
     return result;
 }
@@ -355,30 +355,30 @@ struct BaseValueIter
     BaseValue* operator->() const { return p; }
 };
 
-struct BaseValueArray
+struct BSTArray_BSTTuple_unsigned_int_float
 {
-    BaseValue* data;
-    unsigned int capacity;
+    BaseValue* pBuffer;
+    unsigned int iAllocSize;
     unsigned int pad;
-    unsigned int size;
+    unsigned int iSize;
 
     BaseValueIter begin()
     {
         BaseValueIter r;
-        if (size) r.p = data;
+        if (iSize) r.p = pBuffer;
         return r;
     }
     BaseValueIter end()
     {
         BaseValueIter r;
-        if (size) r.p = data + size;
+        if (iSize) r.p = pBuffer + iSize;
         return r;
     }
 };
 
 struct ActorValueStorage
 {
-    BaseValueArray baseValues;
+    BSTArray_BSTTuple_unsigned_int_float BaseValuesA;
     char pad[0x30 - 0x18];
     BSReadWriteLock AVLock;
 
@@ -389,8 +389,8 @@ bool ActorValueStorage::ActorValueStorage_GetBaseValueAt(const ActorValueInfo& a
 {
     BSAutoReadLock guard(AVLock);
     bool found = false;
-    BaseValueIter it = baseValues.begin();
-    BaseValueIter end = baseValues.end();
+    BaseValueIter it = BaseValuesA.begin();
+    BaseValueIter end = BaseValuesA.end();
     for (; it != end; ++it)
     {
         if (it->key == arInfo.formID)
@@ -421,31 +421,31 @@ struct ReadLockGuard {
 };
 
 
-struct ModifierEntry {
-    uint32_t avCode;
-    Modifiers modifiers;
+struct BSTTuple_unsigned_int_Modifiers {
+    uint32_t First;
+    Modifiers Second;
 };
 
-struct ModifierArray {
-    ModifierEntry* entries;
-    uint32_t capacity;
+struct BSTArray_BSTTuple_unsigned_int_Modifiers {
+    BSTTuple_unsigned_int_Modifiers* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad24;
-    uint32_t count;
+    uint32_t iSize;
     uint8_t pad2C[4];
 
-    inline ModifierEntry* Begin() const { return !count ? 0 : entries; }
-    inline ModifierEntry* End() const { return !count ? 0 : entries + count; }
+    inline BSTTuple_unsigned_int_Modifiers* Begin() const { return !iSize ? 0 : pBuffer; }
+    inline BSTTuple_unsigned_int_Modifiers* End() const { return !iSize ? 0 : pBuffer + iSize; }
 };
 
 struct ActorValueInfo {
     uint8_t pad00[0x14];
-    uint32_t avCode;
+    uint32_t iFormID;
 };
 
 class ActorValueStorage {
 public:
     uint8_t pad00[0x18];
-    ModifierArray ModifiersA;
+    BSTArray_BSTTuple_unsigned_int_Modifiers ModifiersA;
     BSReadWriteLock AVLock;
 
     Modifiers const* GetModifiers(ActorValueInfo const& arInfo) const;
@@ -455,11 +455,11 @@ public:
 Modifiers const* ActorValueStorage::GetModifiers(ActorValueInfo const& arInfo) const
 {
     ReadLockGuard guard(const_cast<BSReadWriteLock*>(&AVLock));
-    ModifierEntry* it = ModifiersA.Begin();
-    ModifierEntry* end = ModifiersA.End();
+    BSTTuple_unsigned_int_Modifiers* it = ModifiersA.Begin();
+    BSTTuple_unsigned_int_Modifiers* end = ModifiersA.End();
     for (; it != end; ++it) {
-        if (it->avCode == arInfo.avCode)
-            return &it->modifiers;
+        if (it->First == arInfo.iFormID)
+            return &it->Second;
     }
     return 0;
 }
@@ -514,9 +514,9 @@ private:
 class TESFileArray;
 struct TESForm {
     void* unk00;
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
 };
 
 // src: reasoned name (a record keyed by form ID)
@@ -596,19 +596,19 @@ public:
 
 private:
     FormEntryArray BaseValuesA;
-    FormEntryArray entries;
-    BSReadWriteLock lock;
+    FormEntryArray ModifiersA;
+    BSReadWriteLock AVLock;
 };
 
 // src: reasoned behavior (erase every entry with the form's ID)
 void ActorValueStorage::ActorValueStorage_DeleteModifiers(const TESForm* arInfo)
 {
-    WriteLockGuard guard(&lock);
+    WriteLockGuard guard(&AVLock);
     ScopedMemoryContext memoryGuard(101);
     uint32_t remaining;
-    for (FormEntryArray::Iterator entry(entries.begin(remaining)); entries.hasNext(&entry, remaining);) {
-        if (entry->formID == arInfo->formID) {
-            entry.entry = entries.erase(entry.entry, remaining);
+    for (FormEntryArray::Iterator entry(ModifiersA.begin(remaining)); ModifiersA.hasNext(&entry, remaining);) {
+        if (entry->formID == arInfo->iFormID) {
+            entry.entry = ModifiersA.erase(entry.entry, remaining);
         } else {
             ++entry;
         }
@@ -630,10 +630,10 @@ extern "C" void LoadActorValueData_Modifiers(void* context, void* array);
 // The object the write session touches.  src: reasoned name
 struct ActorValueStorage
 {
-    uint8_t m_auGap00[0x18];
+    uint8_t BaseValuesA[0x18];
     uint64_t ModifiersA_pBuffer;       // 0x18
     uint8_t m_auGap20[0x10];
-    BSReadWriteLock m_kLock;   // 0x30
+    BSReadWriteLock AVLock;   // 0x30
     void LoadGame(BGSLoadFormBuffer* context);
 };
 
@@ -669,7 +669,7 @@ struct WriteLockGuard
 void ActorValueStorage::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ThreadFlagGuard flag(0x65);
-    WriteLockGuard lock(&m_kLock);
+    WriteLockGuard lock(&AVLock);
 
     LoadActorValueData_float(apLoadGameBuffer, this);
     LoadActorValueData_Modifiers(apLoadGameBuffer, &ModifiersA_pBuffer);
@@ -700,29 +700,29 @@ struct LockRef {
     BSReadWriteLock* lock;
 };
 
-class SomeClass {
+class ActorValueStorage {
 public:
     // src: reasoned name - copies both arrays under the write lock.
-    void CopyArraysLocked(const SomeClass& other);
+    void CopyArraysLocked(const ActorValueStorage& other);
 
 private:
     // First array (elements of eight bytes).
-    void* array1Data;             // +0x00
-    uint32_t array1Capacity;      // +0x08
+    void* BaseValuesA_pBuffer;             // +0x00
+    uint32_t BaseValuesA_iAllocSize;      // +0x08
     uint32_t array1Size;          // +0x0c
-    uint32_t array1Unused10;      // +0x10
+    uint32_t BaseValuesA_iSize;      // +0x10
     uint32_t array1Unused14;      // +0x14
     // Second array (elements of sixteen bytes).
     void* array2Data;             // +0x18
-    uint32_t array2Capacity;      // +0x20
+    uint32_t ModifiersA_iAllocSize;      // +0x20
     uint32_t array2Size;          // +0x24
-    uint32_t array2Unused28;      // +0x28
+    uint32_t ModifiersA_iSize;      // +0x28
     uint32_t array2Unused2c;      // +0x2c
-    BSReadWriteLock lock;         // +0x30
+    BSReadWriteLock AVLock;         // +0x30
 };
 
-void SomeClass::CopyArraysLocked(const SomeClass& arSource) {
-    LockRef guard = {&this->lock};
+void ActorValueStorage::CopyArraysLocked(const ActorValueStorage& arSource) {
+    LockRef guard = {&this->AVLock};
     BSReadWriteLock_LockForWrite(guard.lock);
     ActorValueStorage_ClearData(this);
     BSTArray_CopyTo_uint_float(&arSource, this);
@@ -780,9 +780,9 @@ struct EntryStorage
     uint32_t capacity;
 };
 
-struct EntryArray : EntryStorage
+struct BSTArray_BSTTuple_unsigned_int_float : EntryStorage
 {
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct ArrayAllocator
@@ -795,14 +795,14 @@ extern const AllocatorOperations BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_
 bool BSTArrayBase_SetAllocSize(uint32_t* size, ArrayAllocator* allocator, uint32_t capacity,
                    uint32_t required, uint32_t elementSize);
 
-void AllocateSufficient_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator(EntryArray* arArray, uint32_t auiNumToAdd)
+void AllocateSufficient_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator(BSTArray_BSTTuple_unsigned_int_float* arArray, uint32_t auiNumToAdd)
 {
-    const uint32_t required = arArray->size + auiNumToAdd;
+    const uint32_t required = arArray->iSize + auiNumToAdd;
     const uint32_t capacity = arArray->capacity;
     if (required > capacity)
     {
         ArrayAllocator allocator = { &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, arArray };
-        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, capacity, required, sizeof(ArrayEntry*));
+        BSTArrayBase_SetAllocSize(&arArray->iSize, &allocator, capacity, required, sizeof(ArrayEntry*));
     }
 }
 }   // namespace ns_AllocateSufficient_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator
@@ -1154,16 +1154,16 @@ void BSTTupleUintModifiersArray::BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArr
 // @f4 0x140e275d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Add {
 // BSTTuple<uint,Modifiers>
-struct BSTTupleUintModifiers {
-    BSTTupleUintModifiers(const BSTTupleUintModifiers& other)
+struct BSTTuple_unsigned_int_Modifiers {
+    BSTTuple_unsigned_int_Modifiers(const BSTTuple_unsigned_int_Modifiers& other)
     {
-        value0 = other.value0;
+        First = other.First;
         value1 = other.value1;
         value2 = other.value2;
         value3 = other.value3;
     }
 
-    uint32_t value0;
+    uint32_t First;
     uint32_t value1;
     uint32_t value2;
     uint32_t value3;
@@ -1171,17 +1171,17 @@ struct BSTTupleUintModifiers {
 
 // BSTArray<BSTTuple<uint,Modifiers>, BSTArrayHeapAllocator>
 struct BSTTupleUintModifiersArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTupleUintModifiers& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const BSTTuple_unsigned_int_Modifiers& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUintModifiersArray::Add(const BSTTupleUintModifiers& aValue)
+uint32_t BSTTupleUintModifiersArray::Add(const BSTTuple_unsigned_int_Modifiers& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintModifiers));
+    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_unsigned_int_Modifiers));
     if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTupleUintModifiers*>(data)[iindex]) BSTTupleUintModifiers(aValue);
+        new (&static_cast<BSTTuple_unsigned_int_Modifiers*>(data)[iindex]) BSTTuple_unsigned_int_Modifiers(aValue);
     }
     return iindex;
 }
@@ -1295,18 +1295,18 @@ void BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator_Remove(Array
 
 // @f4 0x140e278a0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveAt {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_BSTTuple_unsigned_int_float {
+    BSTArrayIterator_BSTTuple_unsigned_int_float(void** p) : pCurrent(p) {}
+    BSTArrayIterator_BSTTuple_unsigned_int_float(const BSTArrayIterator_BSTTuple_unsigned_int_float& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_BSTTuple_unsigned_int_float() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveAt(Iterator pos);
+    BSTArrayIterator_BSTTuple_unsigned_int_float BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_BSTTuple_unsigned_int_float pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_BSTTuple_unsigned_int_float it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     void Clear()
@@ -1330,14 +1330,14 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
+BSTArrayIterator_BSTTuple_unsigned_int_float PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_BSTTuple_unsigned_int_float aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_BSTTuple_unsigned_int_float(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_BSTTuple_unsigned_int_float(Data() + index);
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveAt
 
@@ -1389,25 +1389,25 @@ BSTArrayIterator* BSTArray_BSTTuple_unsigned_int_Modifiers_BSTArrayHeapAllocator
 
 // @f4 0x140e279e0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_BSTTuple_unsigned_int_float {
+    BSTArrayIterator_BSTTuple_unsigned_int_float(void** p) : pCurrent(p) {}
+    BSTArrayIterator_BSTTuple_unsigned_int_float(const BSTArrayIterator_BSTTuple_unsigned_int_float& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_BSTTuple_unsigned_int_float() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
+    BSTArrayIterator_BSTTuple_unsigned_int_float BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_BSTTuple_unsigned_int_float pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_BSTTuple_unsigned_int_float it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
+BSTArrayIterator_BSTTuple_unsigned_int_float PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_BSTTuple_unsigned_int_float aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
@@ -1417,9 +1417,9 @@ Iterator PointerArray::BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocato
     }
     base.MoveItems(allocator.data, index, base.size - moved, moved, sizeof(void*));
     if (--base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_BSTTuple_unsigned_int_float(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_BSTTuple_unsigned_int_float(Data() + index);
 }
 }   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
@@ -1430,21 +1430,21 @@ typedef BSTTuple<unsigned, Modifiers> ModifierEntry;
 
 template<class T> class BSTArrayIterator {
 public:
-    T* current;
+    T* pCurrent;
     template<class A> BSTArrayIterator(A& a, unsigned i) {
         if (a.size == 0)
-            current = 0;
+            pCurrent = 0;
         else
-            current = a.GetData() + i;
+            pCurrent = a.GetData() + i;
     }
-    BSTArrayIterator(const BSTArrayIterator& other) : current(other.current) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
 };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T* GetData() { return static_cast<T*>(this->data); }
     unsigned IndexOf(BSTArrayIterator<T> it) {
-        return static_cast<unsigned>(it.current - GetData());
+        return static_cast<unsigned>(it.pCurrent - GetData());
     }
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aWhere);
 };

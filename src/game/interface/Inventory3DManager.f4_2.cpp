@@ -10,26 +10,26 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // A counted pointer.  src: modding community (NiPointer)
 struct RefPtr {
     RefPtr(const RefPtr& other) {
-        NiRefObject* held = other.object;
+        NiRefObject* held = other.m_pObject;
         if (held) {
-            _InterlockedIncrement(&held->refCount);
+            _InterlockedIncrement(&held->m_uiRefCount);
         }
-        object = held;
+        m_pObject = held;
     }
     ~RefPtr() {
-        NiRefObject* held = object;
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+        NiRefObject* held = m_pObject;
+        if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0) {
             held->DeleteThis();
         }
     }
 
-    NiRefObject* object;
+    NiRefObject* m_pObject;
 };
 
 struct EffectArray;

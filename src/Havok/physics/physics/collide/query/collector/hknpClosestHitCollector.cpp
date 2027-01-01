@@ -17,14 +17,14 @@ union ExtentValue
 
 struct BlockPair
 {
-    __m128 first;
-    __m128 second;
+    __m128 m_position;
+    __m128 m_normal;
 };
 
 struct hknpCollisionResult
 {
     BlockPair blocks;
-    ExtentValue extent;
+    ExtentValue m_fraction;
     uint32_t unk24;
     uint32_t m_queryBodyInfo_m_bodyId;
     uint16_t m_queryBodyInfo_m_shapeMaterialId;
@@ -44,9 +44,9 @@ struct hknpClosestHitCollector
 {
     uint64_t unk00;
     uint64_t unk08;
-    __m128 broadcast;
+    __m128 m_earlyOutThreshold;
     BlockPair blocks;
-    ExtentValue extent;
+    ExtentValue m_hit_m_fraction;
     uint32_t unk44;
     uint32_t m_hit_m_queryBodyInfo_m_bodyId;
     uint16_t m_hit_m_queryBodyInfo_m_shapeMaterialId;
@@ -65,10 +65,10 @@ struct hknpClosestHitCollector
 
 void hknpClosestHitCollector_addHit(hknpClosestHitCollector* dest, const hknpCollisionResult& hit)
 {
-    if (dest->extent.value > hit.extent.value)
+    if (dest->m_hit_m_fraction.value > hit.m_fraction.value)
     {
         dest->blocks = hit.blocks;
-        dest->extent.bits = hit.extent.bits;
+        dest->m_hit_m_fraction.bits = hit.m_fraction.bits;
         dest->m_hit_m_queryBodyInfo_m_bodyId = hit.m_queryBodyInfo_m_bodyId;
         dest->m_hit_m_queryBodyInfo_m_shapeMaterialId = hit.m_queryBodyInfo_m_shapeMaterialId;
         dest->m_hit_m_queryBodyInfo_m_shapeKey = hit.m_queryBodyInfo_m_shapeKey;
@@ -82,7 +82,7 @@ void hknpClosestHitCollector_addHit(hknpClosestHitCollector* dest, const hknpCol
         dest->m_hit_m_queryType = hit.m_queryType;
         dest->m_hit_m_hitResult = hit.m_hitResult;
         (&dest->m_hasHit)[0] = 1;
-        dest->broadcast = _mm_set1_ps(hit.extent.value);
+        dest->m_earlyOutThreshold = _mm_set1_ps(hit.m_fraction.value);
     }
 }
 

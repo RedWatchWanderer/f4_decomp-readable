@@ -44,10 +44,10 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* operator->() const { return ptr; }
-    T& operator*() const { return *ptr; }
+    T* operator->() const { return pPtr; }
+    T& operator*() const { return *pPtr; }
 private:
-    T* ptr;
+    T* pPtr;
 };
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -103,58 +103,58 @@ template <class Key, class Value, class Entry, class Allocator, int NodeSize, un
 class BSTBTreePolicy : private Allocator {
     enum { EntriesPerNode = (NodeSize - 2 * sizeof(void*) - sizeof(uint32_t)) / (sizeof(Entry) + sizeof(void*)) };
     struct Node {
-        Entry entries[EntriesPerNode];
-        Node* children[EntriesPerNode + 1];
+        Entry Entries[EntriesPerNode];
+        Node* pNodes[EntriesPerNode + 1];
         unsigned int uiUsedEntries;
-        void SetLeftEntryNode(unsigned int idx, Node* n) { children[idx] = n; }
+        void SetLeftEntryNode(unsigned int idx, Node* n) { pNodes[idx] = n; }
     };
     struct EntryAccum {
         Entry entry;
-        Node* right;
-        EntryAccum() : right(0) {}
+        Node* pNode;
+        EntryAccum() : pNode(0) {}
     };
     struct NoOpFunctor {};
     template <class Functor>
     struct PreviousValueInvokedDetect {
-        void* previous;
-        int32_t added;
+        void* rHandler;
+        int32_t uiUniqueKey;
     };
 public:
-    BSTBTreePolicy() : size(0), capacity(EntriesPerNode), root(0), freeList(0) {
+    BSTBTreePolicy() : Map_uiActiveEntry(0), Map_uiAllocatedSize(EntriesPerNode), Map_pRoot(0), Map_pAvailNodes(0) {
         Node* node = static_cast<Node*>(Allocator::Allocate(NodeSize));
         node->uiUsedEntries = 0;
-        node->children[0] = 0;
-        root = node;
+        node->pNodes[0] = 0;
+        Map_pRoot = node;
     }
     ~BSTBTreePolicy();
     __forceinline bool Contains(const Key& key) const {
-        for (const Node* node = root; node; ) {
+        for (const Node* node = Map_pRoot; node; ) {
             const unsigned int count = node->uiUsedEntries;
             uint32_t first = 0;
             uint32_t last = count;
             for (; first < last;) {
                 const uint32_t middle = (first + last) / 2;
                 const char* keyText = key.QString();
-                if (keyText <= node->entries[middle].key.QString())
+                if (keyText <= node->Entries[middle].key.QString())
                     last = middle;
                 else
                     first = middle + 1;
             }
             if (last < count)
-                if (node->entries[last].key == key)
+                if (node->Entries[last].key == key)
                     return true;
-            node = node->children[last];
+            node = node->pNodes[last];
         }
         return false;
     }
     // Q14: This insertion wrapper is inlined at the four call sites.
     __forceinline void Insert(const Key& key, const Value& value) {
-        if (!root) {
-            root = AllocateNode();
-            root->SetLeftEntryNode(0, 0);
+        if (!Map_pRoot) {
+            Map_pRoot = AllocateNode();
+            Map_pRoot->SetLeftEntryNode(0, 0);
         }
         EntryAccum split;
-        Node* oldRoot = root;
+        Node* oldRoot = Map_pRoot;
         unsigned int promoted = 0;
         NoOpFunctor noOp;
         PreviousValueInvokedDetect<NoOpFunctor> result = { &noOp, 1 };
@@ -163,31 +163,31 @@ public:
             Node* node = AllocateNode();
             node->uiUsedEntries = 1;
             node->SetLeftEntryNode(0, oldRoot);
-            ::new (node->entries) Entry(split.entry);
-            node->children[1] = split.right;
-            root = node;
+            ::new (node->Entries) Entry(split.entry);
+            node->pNodes[1] = split.pNode;
+            Map_pRoot = node;
         }
-        size += result.added;
+        Map_uiActiveEntry += result.uiUniqueKey;
     }
 private:
     template <class PreviousValue>
     bool InsertEntry(Node*, unsigned int&, EntryAccum&, const Key&, const Value&, PreviousValue&, bool);
     Node* AllocateNode() {
-        Node* node = freeList;
+        Node* node = Map_pAvailNodes;
         if (node)
-            freeList = node->children[0];
+            Map_pAvailNodes = node->pNodes[0];
         else {
             node = static_cast<Node*>(Allocator::Allocate(NodeSize));
-            capacity += EntriesPerNode;
+            Map_uiAllocatedSize += EntriesPerNode;
         }
-        node->children[0] = 0;
+        node->pNodes[0] = 0;
         node->uiUsedEntries = 0;
         return node;
     }
-    int32_t size;
-    uint32_t capacity;
-    Node* root;
-    Node* freeList;
+    int32_t Map_uiActiveEntry;
+    uint32_t Map_uiAllocatedSize;
+    Node* Map_pRoot;
+    Node* Map_pAvailNodes;
 };
 template <class T>
 class BSTScrapSet {
@@ -229,8 +229,8 @@ public:
 private:
     struct StringEntry;
     BSScrapArray<StringEntry>* pEntries;
-    void* pStringPages;
-    uint32_t stringIndexSize;
+    void* spEntries;
+    uint32_t IndexSize;
 };
 }
 class ErrorLogger {
@@ -252,34 +252,34 @@ private:
 namespace UnlinkedTypes {
 struct FunctionDebugInfo {
     enum Type { kNormal, kGetter, kSetter, kTotal };
-    FunctionDebugInfo() : eType(kNormal) {}
+    FunctionDebugInfo() : eFunctionType(kNormal) {}
     void Swap(FunctionDebugInfo& other);
-    Type eType;
+    Type eFunctionType;
     BSFixedString sObjectName;
     BSFixedString sStateName;
     BSFixedString sFunctionName;
-    BSScrapArray<uint32_t> InstructionLines;
+    BSScrapArray<uint32_t> InstructionLineNumberA;
 };
 struct PropertyGroupInfo {
     PropertyGroupInfo() : uiUserFlags(0) {}
     void Swap(PropertyGroupInfo& other);
-    BSFixedString sObjectName;
+    BSFixedString sObjName;
     BSFixedString sGroupName;
     BSFixedString sDocString;
     uint32_t uiUserFlags;
-    BSTArray<BSFixedString, BSScrapArrayAllocator> Properties;
+    BSTArray<BSFixedString, BSScrapArrayAllocator> PropertyNamesA;
 };
 struct StructOrderInfo {
     void Swap(StructOrderInfo& other);
-    BSFixedString sObjectName;
+    BSFixedString sObjName;
     BSFixedString sStructName;
-    BSScrapArray<BSFixedString> Variables;
+    BSScrapArray<BSFixedString> VarNamesA;
 };
 struct DebugInfo {
     int64_t SourceModificationTime;
-    BSScrapArray<FunctionDebugInfo*> Functions;
-    BSScrapArray<PropertyGroupInfo*> PropertyGroups;
-    BSScrapArray<StructOrderInfo*> StructOrders;
+    BSScrapArray<FunctionDebugInfo*> FunctionDebugInfoA;
+    BSScrapArray<PropertyGroupInfo*> PropertyGroupInfoA;
+    BSScrapArray<StructOrderInfo*> StructOrderInfoA;
 };
 struct Object {
     BSFixedString sSourceFilename;
@@ -380,7 +380,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
     arUnlinkedClass.bHasDebugInfo = present && (ucLoadFlags & kLoadDebugInfo);
     DebugInfo& debug = arUnlinkedClass.ObjDebugInfo;
     debug.SourceModificationTime = 0;
-    debug.Functions.Clear();
+    debug.FunctionDebugInfoA.Clear();
     if (success && present) {
       {
           int64_t timestamp;
@@ -404,7 +404,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
           }
       }
       if (ucLoadFlags & kLoadDebugInfo)
-          debug.Functions.Reserve(functionCount);
+          debug.FunctionDebugInfoA.Reserve(functionCount);
       for (unsigned int i = 0; success && i < functionCount; ++i) {
           FunctionDebugInfo newFunc;
           if (ucLoadFlags & kLoadDebugInfo) {
@@ -433,7 +433,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
           if (success) {
               success = pScriptStore->Read(byte) == NONE && byte < FunctionDebugInfo::kTotal;
               if (success)
-                  newFunc.eType = static_cast<FunctionDebugInfo::Type>(byte);
+                  newFunc.eFunctionType = static_cast<FunctionDebugInfo::Type>(byte);
               else
                   rErrorHandler.PostError("Error reading debug function type from store.",
                                           pScriptStore->GetName(), ErrorLogger::kFatal);
@@ -450,7 +450,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
           }
           const uint8_t keep = (ucLoadFlags & kLoadDebugInfo) && newFunc.sObjectName == asObjectName;
           if (keep)
-              newFunc.InstructionLines.ResizeUninitialized(instructionCount);
+              newFunc.InstructionLineNumberA.ResizeUninitialized(instructionCount);
           for (unsigned int i = 0; success && i < instructionCount; i += 1) {
               uint16_t lineNumber = 0;
               uint16_t line;
@@ -462,12 +462,12 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                   success = false;
               }
               if (keep)
-                  newFunc.InstructionLines[i] = lineNumber;
+                  newFunc.InstructionLineNumberA[i] = lineNumber;
           }
           if (keep) {
               FunctionDebugInfo* entry = AllocateDebugRecord<FunctionDebugInfo>();
               entry->Swap(newFunc);
-              debug.Functions.PushBack(entry);
+              debug.FunctionDebugInfoA.PushBack(entry);
           }
       }
       if (success && !VersionOlderThan(3, 4)) {
@@ -482,11 +482,11 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
           BSTScrapSet<BSFixedString> alreadyGroupedProperties;
           BSTScrapSet<BSFixedString> alreadyDefinedGroups;
           if (ucLoadFlags & kLoadDebugInfo)
-              debug.PropertyGroups.Reserve(groupCount);
+              debug.PropertyGroupInfoA.Reserve(groupCount);
           for (uint32_t i = 0; success && i < groupCount; ++i) {
               PropertyGroupInfo newGroupInfo;
               if (ucLoadFlags & kLoadDebugInfo) {
-                  if (!StringTable.ReadString(*pScriptStore, newGroupInfo.sObjectName)) {
+                  if (!StringTable.ReadString(*pScriptStore, newGroupInfo.sObjName)) {
                       rErrorHandler.PostLiteral("Error reading property group object name from store.",
                                                 pScriptStore->GetName(), ErrorLogger::kFatal);
                       success = false;
@@ -529,9 +529,9 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                       success = false;
                   }
               }
-              const bool keep = (ucLoadFlags & kLoadDebugInfo) && newGroupInfo.sObjectName == asObjectName;
+              const bool keep = (ucLoadFlags & kLoadDebugInfo) && newGroupInfo.sObjName == asObjectName;
               if (keep)
-                  newGroupInfo.Properties.Reserve(propertyCount);
+                  newGroupInfo.PropertyNamesA.Reserve(propertyCount);
               for (uint32_t i = 0; success && i < propertyCount; ++i) {
                   if (keep) {
                       BSFixedString spropertyName;
@@ -542,7 +542,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                       } else if (alreadyGroupedProperties.Contains(spropertyName)) {
                           rErrorHandler.PostWarning(DuplicateMember<PropertyGroupInfo>(spropertyName, newGroupInfo), pScriptStore->GetName());
                       } else {
-                          newGroupInfo.Properties.PushBack(spropertyName);
+                          newGroupInfo.PropertyNamesA.PushBack(spropertyName);
                           alreadyGroupedProperties.Insert(spropertyName);
                       }
                   } else if (!StringTable.SkipString(*pScriptStore)) {
@@ -558,7 +558,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                       alreadyDefinedGroups.Insert(newGroupInfo.sGroupName);
                       PropertyGroupInfo* entry = AllocateDebugRecord<PropertyGroupInfo>();
                       entry->Swap(newGroupInfo);
-                      debug.PropertyGroups.PushBack(entry);
+                      debug.PropertyGroupInfoA.PushBack(entry);
                   }
               }
           }
@@ -572,11 +572,11 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
           }
           BSTScrapSet<BSFixedString> alreadyDefinedStructs;
           if (ucLoadFlags & kLoadDebugInfo)
-              debug.StructOrders.Reserve(structCount);
+              debug.StructOrderInfoA.Reserve(structCount);
           for (uint32_t i = 0; success && i < structCount; ++i) {
               StructOrderInfo newStructOrderInfo;
               if (ucLoadFlags & kLoadDebugInfo) {
-                  if (!StringTable.ReadString(*pScriptStore, newStructOrderInfo.sObjectName)) {
+                  if (!StringTable.ReadString(*pScriptStore, newStructOrderInfo.sObjName)) {
                       rErrorHandler.PostLiteral("Error reading struct order object name from store.",
                                                 pScriptStore->GetName(), ErrorLogger::kFatal);
                       success = false;
@@ -600,10 +600,10 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                       success = false;
                   }
               }
-              const uint8_t keep = (ucLoadFlags & kLoadDebugInfo) && newStructOrderInfo.sObjectName == asObjectName;
+              const uint8_t keep = (ucLoadFlags & kLoadDebugInfo) && newStructOrderInfo.sObjName == asObjectName;
               BSTScrapSet<BSFixedString> alreadyOrderedVars;
               if (keep)
-                  newStructOrderInfo.Variables.Reserve(variableCount);
+                  newStructOrderInfo.VarNamesA.Reserve(variableCount);
               for (uint32_t i = 0; success && i < variableCount; ++i) {
                   if (keep) {
                       BSFixedString svarName;
@@ -614,7 +614,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                       } else if (alreadyOrderedVars.Contains(svarName)) {
                           BSScript_ErrorLogger_PostError_lambda_73eb13ee(rErrorHandler, DuplicateMember<StructOrderInfo>(svarName, newStructOrderInfo), pScriptStore->GetName(), ErrorLogger::kWarning);
                       } else {
-                          newStructOrderInfo.Variables.PushBack(svarName);
+                          newStructOrderInfo.VarNamesA.PushBack(svarName);
                           alreadyOrderedVars.Insert(svarName);
                       }
                   } else if (!StringTable.SkipString(*pScriptStore)) {
@@ -630,7 +630,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                       alreadyDefinedStructs.Insert(newStructOrderInfo.sStructName);
                       StructOrderInfo* entry = AllocateDebugRecord<StructOrderInfo>();
                       entry->Swap(newStructOrderInfo);
-                      debug.StructOrders.PushBack(entry);
+                      debug.StructOrderInfoA.PushBack(entry);
                   }
               }
           }

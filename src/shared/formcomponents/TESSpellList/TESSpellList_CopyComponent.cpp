@@ -17,11 +17,11 @@ inline SpellMemory& spellMemory() {
     return MemoryManager_Instance_cbuffer;
 }
 struct SpellData {
-    SpellItem** spells;
-    TESLevSpell** leveled;
-    TESShout** shouts;
-    unsigned count, leveledCount, shoutCount;
-    SpellData() : spells(0), leveled(0), shouts(0), count(0), leveledCount(0), shoutCount(0) {}
+    SpellItem** pSpellsA;
+    TESLevSpell** pLevSpellsA;
+    TESShout** pShoutsA;
+    unsigned uiNumSpells, uiNumLevSpells, uiNumShouts;
+    SpellData() : pSpellsA(0), pLevSpellsA(0), pShoutsA(0), uiNumSpells(0), uiNumLevSpells(0), uiNumShouts(0) {}
     static void* operator new(size_t size) {
         return spellMemory().MemoryManager_Allocate(size, 0, false);
     }
@@ -33,7 +33,7 @@ inline void* operator new[](size_t size, SpellAllocation) {
 
 class TESSpellList : public BaseFormComponent {
 public:
-    SpellData* data;
+    SpellData* pSpellData;
     void CopyComponent(BaseFormComponent* source);
 };
 extern void TESSpellList_FreeSpellList(TESSpellList*);
@@ -47,52 +47,52 @@ inline void* operator new[](size_t bytes, FormAllocation) {
 void TESSpellList::CopyComponent(BaseFormComponent* apCopyFC) {
     TESSpellList* pCopy = dynamic_cast<TESSpellList*>(apCopyFC);
     if (pCopy) {
-        if (pCopy->data) {
-            if (!data)
-                data = new SpellData();
-            if (pCopy->data->count != data->count) {
-                operator_delete_array(data->spells);
-                data->spells = 0;
+        if (pCopy->pSpellData) {
+            if (!pSpellData)
+                pSpellData = new SpellData();
+            if (pCopy->pSpellData->uiNumSpells != pSpellData->uiNumSpells) {
+                operator_delete_array(pSpellData->pSpellsA);
+                pSpellData->pSpellsA = 0;
             }
-            if (pCopy->data->count) {
-                if (pCopy->data->count != data->count) {
-                    data->spells = new (formArray) SpellItem*[pCopy->data->count];
-                    data->count = pCopy->data->count;
+            if (pCopy->pSpellData->uiNumSpells) {
+                if (pCopy->pSpellData->uiNumSpells != pSpellData->uiNumSpells) {
+                    pSpellData->pSpellsA = new (formArray) SpellItem*[pCopy->pSpellData->uiNumSpells];
+                    pSpellData->uiNumSpells = pCopy->pSpellData->uiNumSpells;
                 }
-                for (unsigned i = 0; i < pCopy->data->count; ++i)
-                    data->spells[i] = pCopy->data->spells[i];
+                for (unsigned i = 0; i < pCopy->pSpellData->uiNumSpells; ++i)
+                    pSpellData->pSpellsA[i] = pCopy->pSpellData->pSpellsA[i];
             } else {
-                data->count = 0;
+                pSpellData->uiNumSpells = 0;
             }
-            if (pCopy->data->leveledCount != data->leveledCount) {
-                void* old = data->leveled;
+            if (pCopy->pSpellData->uiNumLevSpells != pSpellData->uiNumLevSpells) {
+                void* old = pSpellData->pLevSpellsA;
                 spellMemory().MemoryManager_Deallocate(old, false);
-                data->leveled = 0;
+                pSpellData->pLevSpellsA = 0;
             }
-            if (pCopy->data->leveledCount) {
-                if (pCopy->data->leveledCount != data->leveledCount) {
-                    data->leveled = new (spellArray) TESLevSpell*[pCopy->data->leveledCount];
-                    data->leveledCount = pCopy->data->leveledCount;
+            if (pCopy->pSpellData->uiNumLevSpells) {
+                if (pCopy->pSpellData->uiNumLevSpells != pSpellData->uiNumLevSpells) {
+                    pSpellData->pLevSpellsA = new (spellArray) TESLevSpell*[pCopy->pSpellData->uiNumLevSpells];
+                    pSpellData->uiNumLevSpells = pCopy->pSpellData->uiNumLevSpells;
                 }
-                for (unsigned i = 0; i < pCopy->data->leveledCount; ++i)
-                    data->leveled[i] = pCopy->data->leveled[i];
+                for (unsigned i = 0; i < pCopy->pSpellData->uiNumLevSpells; ++i)
+                    pSpellData->pLevSpellsA[i] = pCopy->pSpellData->pLevSpellsA[i];
             } else {
-                data->leveledCount = 0;
+                pSpellData->uiNumLevSpells = 0;
             }
-            if (pCopy->data->shoutCount != data->shoutCount) {
-                void* old = data->shouts;
+            if (pCopy->pSpellData->uiNumShouts != pSpellData->uiNumShouts) {
+                void* old = pSpellData->pShoutsA;
                 spellMemory().MemoryManager_Deallocate(old, false);
-                data->shouts = 0;
+                pSpellData->pShoutsA = 0;
             }
-            if (pCopy->data->shoutCount) {
-                if (pCopy->data->shoutCount != data->shoutCount) {
-                    data->shouts = new (spellArray) TESShout*[pCopy->data->shoutCount];
-                    data->shoutCount = pCopy->data->shoutCount;
+            if (pCopy->pSpellData->uiNumShouts) {
+                if (pCopy->pSpellData->uiNumShouts != pSpellData->uiNumShouts) {
+                    pSpellData->pShoutsA = new (spellArray) TESShout*[pCopy->pSpellData->uiNumShouts];
+                    pSpellData->uiNumShouts = pCopy->pSpellData->uiNumShouts;
                 }
-                for (unsigned i = 0; i < pCopy->data->shoutCount; ++i)
-                    data->shouts[i] = pCopy->data->shouts[i];
+                for (unsigned i = 0; i < pCopy->pSpellData->uiNumShouts; ++i)
+                    pSpellData->pShoutsA[i] = pCopy->pSpellData->pShoutsA[i];
             } else {
-                data->shoutCount = 0;
+                pSpellData->uiNumShouts = 0;
             }
         } else {
             TESSpellList_FreeSpellList(this);

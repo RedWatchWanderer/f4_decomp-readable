@@ -18,13 +18,13 @@ void ImageSpaceTexture_dtor(ImageSpaceTexture*);
 class NiTexture;
 class ImageSpaceTexture {
 public:
-    bool forceAniso;
-    NiTexture* texture;
-    int32_t renderTarget, depthBuffer, stencilBuffer;
-    uint32_t filterMode, clampMode;
-    bool acquiredTarget;
-    ImageSpaceTexture() : forceAniso(false), texture(0), renderTarget(-1), depthBuffer(-1),
-        stencilBuffer(-1), filterMode(0), clampMode(0), acquiredTarget(false) {}
+    bool bForceAniso;
+    NiTexture* pTexture;
+    int32_t iRenderTarget, iDepthBuffer, iStencilBuffer;
+    uint32_t iFilterMode, iClampMode;
+    bool AcquiredTarget;
+    ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1),
+        iStencilBuffer(-1), iFilterMode(0), iClampMode(0), AcquiredTarget(false) {}
     ~ImageSpaceTexture() { ImageSpaceTexture_dtor(this); }
 };
 
@@ -49,16 +49,16 @@ public:
     virtual bool IsActive();
     virtual bool UpdateParams(ImageSpaceEffectParam*);
 
-    bool isActive, paramsChanged;
-    EffectArray<ImageSpaceEffect*> effectList;
-    EffectArray<ImageSpaceEffectParam*> effectParamList;
-    EffectArray<ImageSpaceTexture*> textures;
-    EffectArray<ImageSpaceTexture*> vsTextures;
-    EffectArray<void*> effectInputs;
-    EffectArray<int32_t*> effectOutput;
-    bool isComputeShader;
-    uint32_t nbOutput;
-    bool useDynamicResolution;
+    bool bIsActive, bParamsChanged;
+    EffectArray<ImageSpaceEffect*> pEffectList;
+    EffectArray<ImageSpaceEffectParam*> pEffectParamList;
+    EffectArray<ImageSpaceTexture*> pTextures;
+    EffectArray<ImageSpaceTexture*> pVSTextures;
+    EffectArray<void*> pEffectInputs;
+    EffectArray<int32_t*> pEffectOutput;
+    bool bIsComputeShader;
+    uint32_t iNbOutput;
+    bool bUseDynamicResolution;
 };
 
 struct NiColorA {
@@ -75,15 +75,15 @@ class ImageSpaceEffectParam { public: virtual ~ImageSpaceEffectParam(); };
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
     uint32_t iFiltermode;
-    bool clearTarget;
-    NiColorA clearColor;
+    bool bClear;
+    NiColorA fClearColor;
 };
 class ImageSpaceEffectVLSLight : public ImageSpaceEffect {
 public:
     virtual void Render(BSTriShape* geometry, ImageSpaceEffectParam* param);
     uint8_t unknownB0[0x10];
     NiPoint4 lightConstants[16];
-    NiPoint4 compositeConstants;
+    NiPoint4 LightColor;
 };
 
 struct RenderState {
@@ -118,7 +118,7 @@ static inline void SetBlendMode(uint32_t mode)
 void ImageSpaceEffectVLSLight::Render(BSTriShape* apGeometry, ImageSpaceEffectParam*)
 {
     ImageSpaceTexture psrc, pdst, pdst2, depthtex;
-    ImageSpaceShaderParam* pparam = static_cast<ImageSpaceShaderParam*>(effectParamList.data[7]);
+    ImageSpaceShaderParam* pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.data[7]);
     ImageSpaceShaderParam_SetPixelConstant(pparam, 0, lightConstants[0]);
     ImageSpaceShaderParam_SetPixelConstant(pparam, 1, lightConstants[1]);
     ImageSpaceShaderParam_SetPixelConstant(pparam, 2, lightConstants[2]);
@@ -135,25 +135,25 @@ void ImageSpaceEffectVLSLight::Render(BSTriShape* apGeometry, ImageSpaceEffectPa
     ImageSpaceShaderParam_SetPixelConstant(pparam, 13, lightConstants[13]);
     ImageSpaceShaderParam_SetPixelConstant(pparam, 14, lightConstants[14]);
     ImageSpaceShaderParam_SetPixelConstant(pparam, 15, lightConstants[15]);
-    pparam->clearColor.Set(0);
-    pparam->clearTarget = true;
+    pparam->fClearColor.Set(0);
+    pparam->bClear = true;
     ImageSpaceTexture_SetTextureDepthBuffer(&depthtex, 1);
     ImageSpaceTexture_SetTextureDepthBuffer(&psrc, BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager));
-    ImageSpaceEffect* peffect = effectList.data[7];
+    ImageSpaceEffect* peffect = pEffectList.data[7];
     ImageSpaceEffect_SetTexture(peffect, 0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetTexture(peffect, 2, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetTexture(peffect, 3, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     peffect->Render(apGeometry, pparam);
     SetBlendMode(2);
-    pparam = static_cast<ImageSpaceShaderParam*>(effectParamList.data[8]);
-    ImageSpaceShaderParam_SetPixelConstant(pparam, 2, compositeConstants);
-    pparam->clearTarget = ImageSpaceEffectVLSLight_bNewFrame;
+    pparam = static_cast<ImageSpaceShaderParam*>(pEffectParamList.data[8]);
+    ImageSpaceShaderParam_SetPixelConstant(pparam, 2, LightColor);
+    pparam->bClear = ImageSpaceEffectVLSLight_bNewFrame;
     ImageSpaceEffectVLSLight_bNewFrame = false;
-    peffect = effectList.data[8];
+    peffect = pEffectList.data[8];
     ImageSpaceEffect_SetTexture(peffect, 0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetTexture(peffect, 1, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetTexture(peffect, 3, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    peffect->Render(apGeometry, effectParamList.data[8]);
+    peffect->Render(apGeometry, pEffectParamList.data[8]);
     SetBlendMode(0);
 }
 
@@ -186,20 +186,20 @@ class NiTexture;
 class ImageSpaceTexture {
 public:
     ImageSpaceTexture()
-        : bIsRenderTarget(false), pTexture(nullptr), iRenderTarget(-1), iDepthTarget(-1), iStencilTarget(-1), iFilterMode(0),
-          iClampMode(0), bCopied(false)
+        : bForceAniso(false), pTexture(nullptr), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1), iFilterMode(0),
+          iClampMode(0), AcquiredTarget(false)
     {
     }
     static void* operator new(size_t size);
 
-    bool bIsRenderTarget;
+    bool bForceAniso;
     NiTexture* pTexture;
     int iRenderTarget;
-    int iDepthTarget;
-    int iStencilTarget;
+    int iDepthBuffer;
+    int iStencilBuffer;
     int iFilterMode;
     int iClampMode;
-    bool bCopied;
+    bool AcquiredTarget;
 };
 
 // ImageSpaceTexture::SetClampMode and another texture setter (bound in the shared symbol map)
@@ -338,22 +338,22 @@ class NiTexture;
 class ImageSpaceTexture {
 public:
     ImageSpaceTexture()
-        : bIsRenderTarget(false), pTexture(nullptr), iRenderTarget(-1), iDepthTarget(-1), iStencilTarget(-1), iFilterMode(0),
-          iClampMode(0), bCopied(false)
+        : bForceAniso(false), pTexture(nullptr), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1), iFilterMode(0),
+          iClampMode(0), AcquiredTarget(false)
     {
     }
     ~ImageSpaceTexture();
 
     void SetTextureDepthBuffer(int aiTarget);
 
-    bool bIsRenderTarget;
+    bool bForceAniso;
     NiTexture* pTexture;
     int iRenderTarget;
-    int iDepthTarget;
-    int iStencilTarget;
+    int iDepthBuffer;
+    int iStencilBuffer;
     int iFilterMode;
     int iClampMode;
-    bool bCopied;
+    bool AcquiredTarget;
 };
 
 // An ImageSpaceTexture target setter (bound in the shared symbol map)
@@ -375,8 +375,8 @@ public:
     void SetTexture(int aiIndex, ImageSpaceTexture* apTexture, BSGraphics::TextureFilterMode aeFilter);
 
     uint8_t unk08[0x10 - 0x08];
-    NiTPrimitiveArray<ImageSpaceEffect*> kEffects;
-    NiTPrimitiveArray<ImageSpaceShaderParam*> kEffectParams;
+    NiTPrimitiveArray<ImageSpaceEffect*> pEffectList;
+    NiTPrimitiveArray<ImageSpaceShaderParam*> pEffectParamList;
     uint8_t unk40[0xb0 - 0x40];
 };
 
@@ -391,7 +391,7 @@ void ImageSpaceEffectVLS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
 {
     BSGraphics::SetDepthStencilDepthMode(5);
 
-    ImageSpaceEffect* peffect = kEffects.m_pBase[0];
+    ImageSpaceEffect* peffect = pEffectList.m_pBase[0];
     ImageSpaceTexture psrc;
     ImageSpaceTexture pdst;
     ImageSpaceTexture depthtex;
@@ -400,7 +400,7 @@ void ImageSpaceEffectVLS::Render(BSTriShape* apGeometry, ImageSpaceEffectParam* 
     peffect->SetTexture(0, &pdst, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     peffect->SetTexture(1, &psrc, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     peffect->SetTexture(2, &depthtex, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    peffect->Render(apGeometry, kEffectParams.m_pBase[0]);
+    peffect->Render(apGeometry, pEffectParamList.m_pBase[0]);
 
     BSGraphics::SetDepthStencilDepthMode(0);
 }

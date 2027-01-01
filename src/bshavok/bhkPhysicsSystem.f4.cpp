@@ -614,7 +614,7 @@ public:
     uint8_t aSystemHeader[0x18];
     hknpWorld* getWorld() const { return m_world; }
     hknpWorld* m_world;
-    uint8_t aSystemMid[0x10];
+    uint8_t m_bodyIds[0x10];
     hkArray<hknpConstraintId, hkContainerHeapAllocator> m_constraints;
 };
 
@@ -894,7 +894,7 @@ class hknpPhysicsSystemData;
 class hknpRagdoll : public hkReferencedObject
 {
 public:
-    hknpPhysicsSystemData* pUnknown10;
+    hknpPhysicsSystemData* m_data;
     hknpWorld* m_world;  // 18 (private view)
 };
 
@@ -902,13 +902,13 @@ class hkbnpRagdollInterface : public hkReferencedObject
 {
 public:
     hkbnpRagdollInterface(hkbnpPhysicsInterface* physicsInterface, hknpRagdoll* ragdoll);
-    hkbnpPhysicsInterface* pUnknown10;
-    hknpRagdoll* pUnknown18;
-    void* pUnknown20;
+    hkbnpPhysicsInterface* m_physicsInterface;
+    hknpRagdoll* m_ragdoll;
+    void* m_scaledObjects_m_data;
     void* pUnknown28;
-    void* pUnknown30;
+    void* m_rigidBodyHandles_m_data;
     void* pUnknown38;
-    void* pUnknown40;
+    void* m_disabledRigidBodies_m_storage_m_words_m_data;
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
@@ -1164,13 +1164,13 @@ class bhkRagdollSystem
 public:
     void* pUnknown00;
     void* pUnknown08;
-    hknpPhysicsSystemData* pUnknown10;
-    hknpRagdoll* pRagdoll;  // 18
+    hknpPhysicsSystemData* spSystemData;
+    hknpRagdoll* spSystemInstance;  // 18
     bhkWorld* GetWorld() const
     {
         bhkWorld* world = 0;
-        if (pRagdoll && pRagdoll->m_world)
-            world = pRagdoll->m_world->pOwner;
+        if (spSystemInstance && spSystemInstance->m_world)
+            world = spSystemInstance->m_world->pOwner;
         return world;
     }
     hkbnpRagdollInterface* CreateRagdollInterface() const;
@@ -1180,8 +1180,8 @@ public:
 hkbnpRagdollInterface* bhkRagdollSystem::CreateRagdollInterface() const
 {
     hkbnpRagdollInterface* ragdollInterface = 0;
-    if (pRagdoll)
-        ragdollInterface = new hkbnpRagdollInterface(GetWorld()->pPhysicsInterface, pRagdoll);
+    if (spSystemInstance)
+        ragdollInterface = new hkbnpRagdollInterface(GetWorld()->pPhysicsInterface, spSystemInstance);
     return ragdollInterface;
 }
 }   // namespace ns_bhkRagdollSystem_CreateRagdollInterface

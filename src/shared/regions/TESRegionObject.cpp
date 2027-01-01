@@ -113,53 +113,53 @@ struct Arg1;
 struct TESRegionObject
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned char u14;
-	unsigned char u15;
-	unsigned char u16;
-	unsigned char u17;
-	unsigned short u18;
-	unsigned short u1a;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned short u30;
-	unsigned short u32;
-	unsigned short u34;
+	unsigned __int64 pForm;
+	unsigned int Data_fDensity;
+	unsigned char Data_cCluster;
+	unsigned char Data_cMinSlopeDegrees;
+	unsigned char Data_cMaxSlopeDegrees;
+	unsigned char Data_cObjectFlags;
+	unsigned short Data_sParentRadius;
+	unsigned short Data_sGenerateNearRadius;
+	unsigned int Data_fMinimumZ;
+	unsigned int Data_fMaximumZ;
+	unsigned int Data_fSinkBase;
+	unsigned int Data_fSinkVariance;
+	unsigned int Data_fScaleVariance;
+	unsigned short Data_sXAngleVariance;
+	unsigned short Data_sYAngleVariance;
+	unsigned short Data_sZAngleVariance;
 	char pad36[0x2];
-	unsigned int u38;
+	unsigned int Data_dVertexColor;
 	char pad3c[0x4];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
+	unsigned __int64 pChildren;
+	unsigned __int64 pParent;
 };
 
 struct Arg1
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
-	unsigned int u10;
-	unsigned char u14;
-	unsigned char u15;
-	unsigned char u16;
-	unsigned char u17;
-	unsigned short u18;
-	unsigned short u1a;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned short u30;
-	unsigned short u32;
-	unsigned short u34;
+	unsigned __int64 pForm;
+	unsigned int Data_fDensity;
+	unsigned char Data_cCluster;
+	unsigned char Data_cMinSlopeDegrees;
+	unsigned char Data_cMaxSlopeDegrees;
+	unsigned char Data_cObjectFlags;
+	unsigned short Data_sParentRadius;
+	unsigned short Data_sGenerateNearRadius;
+	unsigned int Data_fMinimumZ;
+	unsigned int Data_fMaximumZ;
+	unsigned int Data_fSinkBase;
+	unsigned int Data_fSinkVariance;
+	unsigned int Data_fScaleVariance;
+	unsigned short Data_sXAngleVariance;
+	unsigned short Data_sYAngleVariance;
+	unsigned short Data_sZAngleVariance;
 	char pad36[0x2];
-	unsigned int u38;
+	unsigned int Data_dVertexColor;
 	char pad3c[0x4];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
+	unsigned __int64 pChildren;
+	unsigned __int64 pParent;
 };
 
 extern void* TESRegionObject_vftable[];
@@ -168,27 +168,27 @@ unsigned __int64 TESRegionObjectList_Copy(unsigned __int64, unsigned int);
 TESRegionObject* TESRegionObject_ctor(TESRegionObject* apThis, Arg1* aObject)
 {
 	apThis->pVtable = TESRegionObject_vftable;
-	apThis->u8 = aObject->u8;
-	apThis->u10 = aObject->u10;
-	apThis->u14 = (unsigned char)aObject->u14;
-	apThis->u15 = (unsigned char)aObject->u15;
-	apThis->u16 = (unsigned char)aObject->u16;
-	apThis->u18 = (unsigned short)aObject->u18;
-	apThis->u1a = (unsigned short)aObject->u1a;
-	apThis->u1c = aObject->u1c;
-	apThis->u20 = aObject->u20;
-	apThis->u24 = aObject->u24;
-	apThis->u28 = aObject->u28;
-	apThis->u2c = aObject->u2c;
-	apThis->u17 = (unsigned char)aObject->u17;
-	apThis->u38 = aObject->u38;
-	apThis->u30 = (unsigned short)aObject->u30;
-	apThis->u32 = (unsigned short)aObject->u32;
-	apThis->u34 = (unsigned short)aObject->u34;
-	unsigned short u342 = aObject->u34;
-	unsigned __int64 copy = TESRegionObjectList_Copy(aObject->u40, 0);
-	apThis->u40 = copy;
-	apThis->u48 = aObject->u48;
+	apThis->pForm = aObject->pForm;
+	apThis->Data_fDensity = aObject->Data_fDensity;
+	apThis->Data_cCluster = (unsigned char)aObject->Data_cCluster;
+	apThis->Data_cMinSlopeDegrees = (unsigned char)aObject->Data_cMinSlopeDegrees;
+	apThis->Data_cMaxSlopeDegrees = (unsigned char)aObject->Data_cMaxSlopeDegrees;
+	apThis->Data_sParentRadius = (unsigned short)aObject->Data_sParentRadius;
+	apThis->Data_sGenerateNearRadius = (unsigned short)aObject->Data_sGenerateNearRadius;
+	apThis->Data_fMinimumZ = aObject->Data_fMinimumZ;
+	apThis->Data_fMaximumZ = aObject->Data_fMaximumZ;
+	apThis->Data_fSinkBase = aObject->Data_fSinkBase;
+	apThis->Data_fSinkVariance = aObject->Data_fSinkVariance;
+	apThis->Data_fScaleVariance = aObject->Data_fScaleVariance;
+	apThis->Data_cObjectFlags = (unsigned char)aObject->Data_cObjectFlags;
+	apThis->Data_dVertexColor = aObject->Data_dVertexColor;
+	apThis->Data_sXAngleVariance = (unsigned short)aObject->Data_sXAngleVariance;
+	apThis->Data_sYAngleVariance = (unsigned short)aObject->Data_sYAngleVariance;
+	apThis->Data_sZAngleVariance = (unsigned short)aObject->Data_sZAngleVariance;
+	unsigned short u342 = aObject->Data_sZAngleVariance;
+	unsigned __int64 copy = TESRegionObjectList_Copy(aObject->pChildren, 0);
+	apThis->pChildren = copy;
+	apThis->pParent = aObject->pParent;
 	return apThis;
 }
 }   // namespace ns_TESRegionObject_ctor
@@ -255,8 +255,8 @@ public:
     virtual ~TESRegionObjectList();
 
     BSSimpleList<TESRegionObject*> m_list; // 0x08
-    bool m_bCopyObjects;                   // 0x18
-    uint32_t m_uiUnk1C;                    // 0x1C
+    bool bOwnsTESRegionObjectMemory;                   // 0x18
+    uint32_t iCount;                    // 0x1C
 };
 
 class TESRegionObject : public TESRegionObjectBase
@@ -328,33 +328,33 @@ bool TESRegionObject::SetMinSlopeDegrees(unsigned char acMinSlopeDegrees)
 namespace ns_TESRegionObject_SetMaxSlopeDegrees {
 struct TESRegionObject;
 
-struct RangeLink
+struct BSSimpleList_TESRegionObject_ptr
 {
-    TESRegionObject* child;
-    RangeLink* next;
+    TESRegionObject* m_item;
+    BSSimpleList_TESRegionObject_ptr* m_pkNext;
 };
 
 struct TESRegionObjectList
 {
     void* owner;
-    RangeLink first;
+    BSSimpleList_TESRegionObject_ptr first;
 };
 
 struct TESRegionObject
 {
     const void* vtable;
-    void* owner;
-    uint32_t flags;
-    uint8_t value;
-    uint8_t lowerLimit;
-    uint8_t upperLimit;
+    void* pForm;
+    uint32_t Data_fDensity;
+    uint8_t Data_cCluster;
+    uint8_t Data_cMinSlopeDegrees;
+    uint8_t Data_cMaxSlopeDegrees;
     void* payload;
     void* metadata;
     TESRegionObject* previous;
     TESRegionObject* next;
     void* context;
-    TESRegionObjectList* children;
-    TESRegionObject* parent;
+    TESRegionObjectList* pChildren;
+    TESRegionObject* pParent;
     bool SetMaxSlopeDegrees(uint8_t upperLimit);
 };
 
@@ -362,33 +362,33 @@ void TESRegionObject_ConstrainData(TESRegionObject* node);
 
 bool TESRegionObject::SetMaxSlopeDegrees(uint8_t acMaxSlopeDegrees)
 {
-    const TESRegionObject* parent = this->parent;
+    const TESRegionObject* parent = this->pParent;
     if (parent)
     {
-        acMaxSlopeDegrees = parent->upperLimit < acMaxSlopeDegrees ? parent->upperLimit : acMaxSlopeDegrees;
+        acMaxSlopeDegrees = parent->Data_cMaxSlopeDegrees < acMaxSlopeDegrees ? parent->Data_cMaxSlopeDegrees : acMaxSlopeDegrees;
     }
-    if (acMaxSlopeDegrees > 90 || acMaxSlopeDegrees < lowerLimit || acMaxSlopeDegrees == this->upperLimit)
+    if (acMaxSlopeDegrees > 90 || acMaxSlopeDegrees < Data_cMinSlopeDegrees || acMaxSlopeDegrees == this->Data_cMaxSlopeDegrees)
     {
         return false;
     }
 
-    this->upperLimit = acMaxSlopeDegrees;
-    RangeLink* link = children ? &children->first : nullptr;
+    this->Data_cMaxSlopeDegrees = acMaxSlopeDegrees;
+    BSSimpleList_TESRegionObject_ptr* link = pChildren ? &pChildren->first : nullptr;
     if (parent)
     {
-        if (lowerLimit < parent->lowerLimit)
+        if (Data_cMinSlopeDegrees < parent->Data_cMinSlopeDegrees)
         {
-            lowerLimit = parent->lowerLimit;
+            Data_cMinSlopeDegrees = parent->Data_cMinSlopeDegrees;
         }
-        if (this->upperLimit > parent->upperLimit)
+        if (this->Data_cMaxSlopeDegrees > parent->Data_cMaxSlopeDegrees)
         {
-            this->upperLimit = parent->upperLimit;
+            this->Data_cMaxSlopeDegrees = parent->Data_cMaxSlopeDegrees;
         }
     }
-    while (link && link->child)
+    while (link && link->m_item)
     {
-        TESRegionObject_ConstrainData(link->child);
-        link = link->next;
+        TESRegionObject_ConstrainData(link->m_item);
+        link = link->m_pkNext;
     }
     return true;
 }
@@ -439,37 +439,37 @@ struct Unk295140Node {
 
 struct TESRegionObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint8_t unk14;
-    uint8_t unk15;
-    uint8_t unk16;
-    uint8_t unk17;
+    uint64_t pForm;
+    uint32_t Data_fDensity;
+    uint8_t Data_cCluster;
+    uint8_t Data_cMinSlopeDegrees;
+    uint8_t Data_cMaxSlopeDegrees;
+    uint8_t Data_cObjectFlags;
     uint32_t unk18;
-    uint32_t unk1C;
+    uint32_t Data_fMinimumZ;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    void* unk40;
-    TESRegionObject* unk48;
+    void* pChildren;
+    TESRegionObject* pParent;
     void ConstrainData();
 };
 
 void TESRegionObject::ConstrainData()
 {
-    Unk295140Node* node = (Unk295140Node*)unk40;
+    Unk295140Node* node = (Unk295140Node*)pChildren;
     if (node) {
         node = (Unk295140Node*)((char*)node + 8);
     }
 
-    TESRegionObject* source = unk48;
+    TESRegionObject* source = pParent;
     if (source) {
-        if (unk15 < source->unk15) {
-            unk15 = source->unk15;
+        if (Data_cMinSlopeDegrees < source->Data_cMinSlopeDegrees) {
+            Data_cMinSlopeDegrees = source->Data_cMinSlopeDegrees;
         }
-        if (unk16 > source->unk16) {
-            unk16 = source->unk16;
+        if (Data_cMaxSlopeDegrees > source->Data_cMaxSlopeDegrees) {
+            Data_cMaxSlopeDegrees = source->Data_cMaxSlopeDegrees;
         }
     }
 
@@ -492,7 +492,7 @@ namespace ns_TESRegionObject_ValidObject {
 class TESModel : public BaseFormComponent
 {
 public:
-    BSFixedString path;     // 0x08
+    BSFixedString cModel;     // 0x08
     char pad10[0x30 - 0x10];
 };
 
@@ -544,7 +544,7 @@ TESRegionObject::REGION_OBJECT_VALID TESRegionObject::ValidObject(TESForm* apFor
             if (apForm->cFormType != SOUN_ID)
                 return NO_MODEL;
         } else if (apForm->cFormType != SOUN_ID) {
-            if (!pmodel->path.QLength())
+            if (!pmodel->cModel.QLength())
                 return EMPTY_MODEL;
         }
     }
@@ -692,15 +692,15 @@ void* BSSimpleList_TESRegionObject_GetItem(void* object)
 // @f4 0x140295960  shared/regions/TESRegionObject.h:186
 struct ByteField {
     void* unk00;      // 0x00
-    void* unk08;      // 0x08
-    uint32_t unk10;   // 0x10
+    void* pForm;      // 0x08
+    uint32_t Data_fDensity;   // 0x10
     uint16_t unk14;   // 0x14
-    uint8_t byte16;   // 0x16
+    uint8_t Data_cMaxSlopeDegrees;   // 0x16
 };
 
 uint8_t TESRegionObject_GetMaxSlopeDegrees(ByteField* self)
 {
-    return self->byte16;
+    return self->Data_cMaxSlopeDegrees;
 }
 
 // @f4 0x140295970  shared/regions/TESRegionObject.h:196
@@ -743,25 +743,25 @@ uint32_t TESRegionObject::GetMinSlopeDegrees() const
 struct FloatValueAt1C
 {
     uint64_t unk00; // 00
-    uint64_t unk08; // 08
+    uint64_t pForm; // 08
     uint64_t unk10; // 10
     uint32_t unk18; // 18
-    float value;    // 1c
+    float Data_fMinimumZ;    // 1c
 };
 
 float TESRegionObject_GetMinimumZ(FloatValueAt1C* object)
 {
-    return object->value;
+    return object->Data_fMinimumZ;
 }
 
 // @f4 0x1402959a0  bscore/BSSimpleList.inl:86
 struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t m_item;
+    void* m_pkNext;
 };
 
 void* BSSimpleList_TESRegionObject_GetNext(UnkObject* self) {
-    return self->unk08;
+    return self->m_pkNext;
 }
 
 // @f4 0x1402959b0  shared/regions/TESRegionObject.h:176
@@ -817,16 +817,16 @@ float TESRegionObject::GetSink()
 struct FloatValueAt28
 {
     uint64_t unk00; // 00
-    uint64_t unk08; // 08
+    uint64_t pForm; // 08
     uint64_t unk10; // 10
     uint64_t unk18; // 18
     uint64_t unk20; // 20
-    float value;    // 28
+    float Data_fSinkVariance;    // 28
 };
 
 float TESRegionObject_GetSinkVariance(FloatValueAt28* object)
 {
-    return object->value;
+    return object->Data_fSinkVariance;
 }
 
 // @f4 0x1402959f0  shared/regions/TESRegionObject.h:200
@@ -875,11 +875,11 @@ void TESRegionObject::SetColorFalloff(uint32_t aiIn)
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[23];
-    bool value;
+    bool Data_cObjectFlags;
 };
 
 // Stores the incoming value into the object's field.
-void TESRegionObject_SetFlags(Owner* p, bool acFlags) { p->value = acFlags; }
+void TESRegionObject_SetFlags(Owner* p, bool acFlags) { p->Data_cObjectFlags = acFlags; }
 
 // @f4 0x140295a40  shared/regions/TESRegionObject.h:179
 namespace ns_TESRegionObject_SetParent {

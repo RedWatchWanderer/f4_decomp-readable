@@ -145,14 +145,14 @@ namespace Scaleform
 
             void* unk000;
             void* unk008;
-            void* unk010;
-            void* unk018;
-            void* unk020;
-            void* unk028;
-            void* unk030;
-            void* unk038;
-            void* unk040;
-            void* unk048;
+            void* StringSet;
+            void* pHeap;
+            void* pFreeStringNodes;
+            void* pStringNodePages;
+            void* pFreeTextBuffers;
+            void* pTextBufferPages;
+            void* EmptyStringNode_pData;
+            void* EmptyStringNode_pManager;
             void* unk050;
             void* unk058;
             void* unk060;
@@ -203,20 +203,20 @@ namespace Scaleform
             AvmDisplayObjBase* GetAvmObjImpl() const { return (AvmDisplayObjBase*)((UInt8*)this + (UPInt)AvmObjOffset * 4); }
 
             void* unk008;
-            void* unk010;
+            void* pWeakProxy;
             void* unk018;
-            void* unk020;
+            void* pASRoot;
             void* unk028;
             void* unk030;
             void* unk038;
             void* unk040;
-            void* unk048;
-            void* unk050;
-            void* unk058;
-            void* unk060;
-            UInt16 unk068;
+            void* pRenNode;
+            void* pGeomData;
+            void* pPerspectiveData;
+            void* pIndXFormData;
+            UInt16 ClipDepth;
             UInt16 Flags;
-            UInt8 unk06c;
+            UInt8 BlendMode;
             UInt8 AvmObjOffset;
         };
 
@@ -334,14 +334,14 @@ namespace Scaleform
                 void* unk010;
                 void* unk018;
                 void* unk020;
-                void* unk028;
-                void* unk030;
-                void* unk038;
-                void* unk040;
-                void* unk048;
-                void* unk050;
-                void* unk058;
-                void* unk060;
+                void* FirstOwnSlotNum;
+                void* Parent;
+                void* VArray_Data_Data;
+                void* VArray_Data_Size;
+                void* VArray_Data_Policy;
+                void* Set;
+                void* FirstOwnSlotInd;
+                void* FixedValueSlotNumber;
                 void* unk068;
                 UInt8 Flags;
                 UInt32 unk074;
@@ -363,8 +363,8 @@ namespace Scaleform
                 class QName : public Object
                 {
                 public:
-                    void* unk030;
-                    void* unk038;
+                    void* DynAttrs;
+                    void* pUserDataHolder;
                     ASString LocalName;
                     GASRefCountBase* Ns;
                 };
@@ -374,12 +374,12 @@ namespace Scaleform
                 class DisplayObject : public Object
                 {
                 public:
-                    void* unk030;
-                    void* unk038;
-                    void* unk040;
-                    void* unk048;
+                    void* DynAttrs;
+                    void* pUserDataHolder;
+                    void* VMRef;
+                    void* pImpl_pObject;
                     void* unk050;
-                    void* unk058;
+                    void* pLoaderInfo;
                     GFx::DisplayObject* pDispObj;
                 };
             } }
@@ -690,11 +690,11 @@ namespace Scaleform
                 ASStringManager* GetStringManager() const { return pStringManager; }
                 VM* GetAVM() const { return pAVM; }
 
-                unsigned __int64 unk030, unk038, unk040;
+                unsigned __int64 unk030, unk038, MemContext;
                 VM* pAVM;
-                unsigned __int64 unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8;
+                unsigned __int64 unk050, unk058, ExternalIntfRetVal_Bonus, unk068, unk070, unk078, pInvokeAliases, unk088, unk090, unk098, unk0a0, unk0a8;
                 unsigned __int64 unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108;
-                unsigned __int64 unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168;
+                unsigned __int64 unk110, unk118, unk120, unk128, unk130, ActionQueue_pFreeEntry, unk140, ActionQueue_pHeap, mEventChains, pStage, unk160, unk168;
                 unsigned __int64 unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8;
                 unsigned __int64 unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228;
                 unsigned __int64 unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288;

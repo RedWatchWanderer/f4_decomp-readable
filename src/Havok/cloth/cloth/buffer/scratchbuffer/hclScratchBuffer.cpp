@@ -188,13 +188,13 @@ public: // members
     virtual ~hclScratchBuffer();
 
     char data[0x108];
-    hkReferencedObject* m_buffer; // 110
+    hkReferencedObject* m_definition; // 110
 };
 
 // src: RTTI hclScratchBuffer
 hclScratchBuffer::~hclScratchBuffer()
 {
-    m_buffer->removeReference();
+    m_definition->removeReference();
     hclBuffer_dtor(this);
 }
 }   // namespace ns_hclScratchBuffer_dtor
@@ -234,18 +234,18 @@ class hclBuffer : public hkReferencedObject
 {
     struct Channel
     {
-        hkVector4f* m_data;
+        hkVector4f* m_bufferStart;
         char m_channelMetadata[0x10];
     };
 
 protected:
     Channel m_positions;
-    char m_triangleData[0x10];
+    char m_triangles[0x10];
     Channel m_normals;
     Channel m_tangents;
     Channel m_biTangents;
-    hkMatrix4f m_objectToWorld;
-    hkMatrix4f m_worldToObject;
+    hkMatrix4f m_worldFromMesh;
+    hkMatrix4f m_meshFromWorld;
 
 public:
     virtual void* _prepareRuntimeBuffers(void* buffer);
@@ -264,19 +264,19 @@ public:
 void* hclScratchBuffer::_prepareRuntimeBuffers(void* buffer)
 {
     const int channelBytes = (m_definition->m_numVertices * sizeof(hkVector4f) + 127) & ~127u;
-    m_positions.m_data = static_cast<hkVector4f*>(buffer);
+    m_positions.m_bufferStart = static_cast<hkVector4f*>(buffer);
     buffer = static_cast<char*>(buffer) + channelBytes;
 
     if (m_definition->m_storeNormals)
     {
-        m_normals.m_data = static_cast<hkVector4f*>(buffer);
+        m_normals.m_bufferStart = static_cast<hkVector4f*>(buffer);
         buffer = static_cast<char*>(buffer) + channelBytes;
     }
     if (m_definition->m_storeTangentsAndBiTangents)
     {
-        m_tangents.m_data = static_cast<hkVector4f*>(buffer);
+        m_tangents.m_bufferStart = static_cast<hkVector4f*>(buffer);
         buffer = static_cast<char*>(buffer) + channelBytes;
-        m_biTangents.m_data = static_cast<hkVector4f*>(buffer);
+        m_biTangents.m_bufferStart = static_cast<hkVector4f*>(buffer);
         return static_cast<char*>(buffer) + channelBytes;
     }
     return buffer;

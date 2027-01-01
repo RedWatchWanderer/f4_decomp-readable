@@ -37,8 +37,8 @@ struct DebrisInstanceGroup
 {
     void* m0; // +0x0
     uint8_t pad8[0x178];
-    NiRefObject* m180; // +0x180
-    BSGeometry* m188; // +0x188
+    NiRefObject* m_visibleInstances; // +0x180
+    BSGeometry* m_geometry; // +0x188
     unsigned char m190; // +0x190
 };
 
@@ -67,20 +67,20 @@ void NVFlex_DebrisInstanceGroup_dtor(DebrisInstanceGroup* apArg1)
     apArg1->m0 = NVFlex_DebrisInstanceGroup_vftable;
     NVFlex_DebrisInstanceGroup_RemoveAll(apArg1);
     BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor(&apArg1->m190);
-    BSGeometry* hoist0 = apArg1->m188;
+    BSGeometry* hoist0 = apArg1->m_geometry;
     if (hoist0 != 0)
     {
         BSGeometry* value3 = hoist0;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m188->m_uiRefCount);
+        long count0 = _InterlockedDecrement((long*)&apArg1->m_geometry->m_uiRefCount);
         if (count0 == 0)
         {
             value3->DeleteThis();
         }
     }
-    if (apArg1->m180 != 0)
+    if (apArg1->m_visibleInstances != 0)
     {
-        NiRefObject* value5 = apArg1->m180;
-        if (_InterlockedDecrement((long*)&apArg1->m180->m_uiRefCount) == 0)
+        NiRefObject* value5 = apArg1->m_visibleInstances;
+        if (_InterlockedDecrement((long*)&apArg1->m_visibleInstances->m_uiRefCount) == 0)
         {
             value5->DeleteThis();
         }
@@ -152,9 +152,9 @@ struct Functor {
 
 struct DebrisInstanceNode {
     uint8_t m_o0[8];
-    long m_o8;
+    long m_uiRefCount;
     uint8_t m_oC[0x148 - 0xC];
-    BSGeometry* m_o148;
+    BSGeometry* m_geom;
 };
 
 struct Array {
@@ -181,11 +181,11 @@ void DebrisInstanceGroup::Add(DebrisInstanceNode* instance) {
         if (elem) {
             *elem = instance;
             if (instance) {
-                _InterlockedIncrement(&instance->m_o8);
+                _InterlockedIncrement(&instance->m_uiRefCount);
             }
         }
     }
-    instance->m_o148->m_uFlags |= 0x800000000ULL;
+    instance->m_geom->m_uFlags |= 0x800000000ULL;
 }
 }   // namespace ns_NVFlex_DebrisInstanceGroup_Add
 
@@ -222,14 +222,14 @@ class DebrisInstanceNode;
 struct DebrisRenderData_x
 {
     char pad[0x108];
-    unsigned __int64 uiFlags; // 0x108
+    unsigned __int64 m_uFlags; // 0x108
 };
 
 class DebrisInstanceNode
 {
 public:
     char pad[0x148];
-    DebrisRenderData_x* pRenderData; // 0x148
+    DebrisRenderData_x* m_geom; // 0x148
 };
 
 class DebrisInstanceGroup
@@ -237,16 +237,16 @@ class DebrisInstanceGroup
 public:
     void Remove(DebrisInstanceNode* instance);
     char pad[0x190];
-    BSTArray<NiPointer<DebrisInstanceNode>, BSTArrayHeapAllocator> kInstances; // 0x190
+    BSTArray<NiPointer<DebrisInstanceNode>, BSTArrayHeapAllocator> m_instanceNodes; // 0x190
 };
 
 void DebrisInstanceGroup::Remove(DebrisInstanceNode* instance)
 {
-    unsigned int uiIndex = kInstances.Find(instance);
+    unsigned int uiIndex = m_instanceNodes.Find(instance);
     if (uiIndex != (unsigned int)-1)
     {
-        kInstances.RemoveFast(uiIndex, 1);
-        instance->pRenderData->uiFlags &= ~((unsigned __int64)1 << 35);
+        m_instanceNodes.RemoveFast(uiIndex, 1);
+        instance->m_geom->m_uFlags &= ~((unsigned __int64)1 << 35);
     }
 }
 
@@ -376,10 +376,10 @@ struct Impl
     Callable callable;
 };
 
-struct FnObj
+struct std_function_BSShaderProperty_RenderPassArray_void
 {
     uint8_t pad0[0x18];
-    Impl* impl;
+    Impl* _Impl;
 };
 
 static inline Impl* AllocateImpl()
@@ -395,9 +395,9 @@ static inline Impl* AllocateImpl()
 void NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(void* self, unsigned int auiRenderMode, void* apAccumulator)
 {
     Callable c(self, auiRenderMode, &apAccumulator);
-    FnObj fn;
+    std_function_BSShaderProperty_RenderPassArray_void fn;
     Impl* p = AllocateImpl();
-    fn.impl = p;
+    fn._Impl = p;
     p->vftable = std_Func_impl_vftable_lambda_8e243b3f;
     (&p->callable)[0] = c;
     NVFlex_DebrisInstanceGroup_GetRenderPasses_function(self, &fn);
@@ -435,10 +435,10 @@ struct Impl
     Callable callable;
 };
 
-struct FnObj
+struct std_function_BSShaderProperty_RenderPassArray_void
 {
     uint8_t pad0[0x18];
-    Impl* impl;
+    Impl* _Impl;
 };
 
 static inline Impl* AllocateImpl()
@@ -454,9 +454,9 @@ static inline Impl* AllocateImpl()
 void NVFlex_DebrisInstanceGroup_GetRenderPasses_ShadowMapOrMask(void* self, unsigned int auiRenderMode, void* apAccumulator)
 {
     Callable c(self, auiRenderMode, &apAccumulator);
-    FnObj fn;
+    std_function_BSShaderProperty_RenderPassArray_void fn;
     Impl* p = AllocateImpl();
-    fn.impl = p;
+    fn._Impl = p;
     p->vftable = std_Func_impl_vftable_lambda_cc5f5a55;
     (&p->callable)[0] = c;
     NVFlex_DebrisInstanceGroup_GetRenderPasses_function(self, &fn);
@@ -471,7 +471,7 @@ extern "C" volatile long NiRefObject_ms_uiObjects;
 
 struct DebrisInstanceData {
     void* vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
     uint32_t unk0c;
 };
 
@@ -497,7 +497,7 @@ extern "C" void NVFlex_DebrisInstanceGroupPass_dtor(DebrisInstanceGroupPass* sel
 // @f4 0x142835b50  bsshader/DebrisInstanceGroup.cpp:286
 namespace ns_NVFlex_DebrisInstanceGroupPass_Render_BSShaderAccumulator {
 struct DebrisInstanceGroupPass;
-struct Localm28;
+struct std_function_void_unsigned_int;
 
 struct DebrisInstanceGroupPass
 {
@@ -507,12 +507,12 @@ struct DebrisInstanceGroupPass
 };
 
 
-struct Localm28
+struct std_function_void_unsigned_int
 {
 	void** pVtable;
 	void* p8;
 	char pad10[0x8];
-	void* p18;
+	void* _Impl;
 };
 
 extern void* std_Func_impl_vftable_lambda_2e935399[];
@@ -520,12 +520,12 @@ void NVFlex_DebrisInstanceGroupPass_Render_function(DebrisInstanceGroupPass*, vo
 
 void DebrisInstanceGroupPass::Render(unsigned __int64 apAccumulator, unsigned int aeAccumHint)
 {
-	Localm28 kLocalm28;
+	std_function_void_unsigned_int kLocalm28;
 	if (m_renderPass->eAccumulationHint == (unsigned int)aeAccumHint)
 	{
 	kLocalm28.pVtable = std_Func_impl_vftable_lambda_2e935399;
 	kLocalm28.p8 = &apAccumulator;
-	kLocalm28.p18 = &kLocalm28;
+	kLocalm28._Impl = &kLocalm28;
 	NVFlex_DebrisInstanceGroupPass_Render_function(this, &kLocalm28);
 	}
 }
@@ -558,21 +558,21 @@ struct Element {
     uint8_t data[0x90];
 };
 
-struct ElementArray {
-    Element* entries;
-    uint32_t capacity;
+struct BSTArray {
+    Element* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-struct Target {
+struct NVFlex_DebrisInstanceGroupPass {
     uint8_t unk00[0x10];
-    void* sink;
+    void* m_renderPass;
 };
 
 struct Uploader {
-    std::function<void(uint32_t)>* callback;
-    Target* target;
+    std::function<void(uint32_t)>* batch;
+    NVFlex_DebrisInstanceGroupPass* __this;
 };
 
 extern uint8_t BSGraphics_gRenderer[];
@@ -581,19 +581,19 @@ void BSGraphics_Renderer_SetInstanceTransformConstants(void* buffer, const void*
 void BSBatchRenderer_RenderPassInstanceGroup(void* sink, uint32_t count);
 
 // Sends the elements in batches of up to 455 through the shared buffer, reporting each batch.
-void DebrisInstanceGroup_lambda_0f372fe2_operator_call(Uploader* uploader, ElementArray* instances)
+void DebrisInstanceGroup_lambda_0f372fe2_operator_call(Uploader* uploader, BSTArray* instances)
 {
     uint32_t startInstance = 0;
-    uint32_t left = instances->size;
+    uint32_t left = instances->iSize;
     while (left) {
         uint32_t count = 0x1c7;
         if (left < count)
             count = left;
-        BSGraphics_Renderer_SetInstanceTransformConstants(BSGraphics_gRenderer, &instances->entries[startInstance], count * sizeof(Element));
-        (*uploader->callback)(count);
-        BSBatchRenderer_RenderPassInstanceGroup(uploader->target->sink, count);
+        BSGraphics_Renderer_SetInstanceTransformConstants(BSGraphics_gRenderer, &instances->pBuffer[startInstance], count * sizeof(Element));
+        (*uploader->batch)(count);
+        BSBatchRenderer_RenderPassInstanceGroup(uploader->__this->m_renderPass, count);
         startInstance += count;
-        left = instances->size - startInstance;
+        left = instances->iSize - startInstance;
     }
 }
 }   // namespace ns_DebrisInstanceGroup_lambda_0f372fe2_operator_call
@@ -699,19 +699,19 @@ struct DebrisDataLambda0f372fe2FuncImpl
 };
 
 // std::function<void (const BSTArray<NVFlex::DebrisData, ...>&)>
-struct DebrisDataArrayFunction
+struct std_function
 {
-    DebrisDataArrayFunction(DebrisDataLambda0f372fe2&& func);
+    std_function(DebrisDataLambda0f372fe2&& func);
 
-    void* space[3];                            // small-object storage
-    DebrisDataLambda0f372fe2FuncImpl* impl;    // 18
+    void* _Space[3];                            // small-object storage
+    DebrisDataLambda0f372fe2FuncImpl* _Impl;    // 18
 };
 
-DebrisDataArrayFunction::DebrisDataArrayFunction(DebrisDataLambda0f372fe2&& _Func)
+std_function::std_function(DebrisDataLambda0f372fe2&& _Func)
 {
     GameAllocator<DebrisDataLambda0f372fe2FuncImpl> al;
     DebrisDataLambda0f372fe2FuncImpl* ptr = al.allocate(1);
-    impl = ::new (ptr) DebrisDataLambda0f372fe2FuncImpl(_Func);
+    _Impl = ::new (ptr) DebrisDataLambda0f372fe2FuncImpl(_Func);
 }
 }   // namespace ns_std_function_ctor_lambda_0f372fe2
 
@@ -795,9 +795,9 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t align
 
 struct RenderPassCapture
 {
-    void* shaderProperty;
-    void* renderContext;
-    void* renderPasses;
+    void* __this;
+    void* auiRenderMode;
+    void* apAccumulator;
 };
 
 struct RenderPassCallable
@@ -807,15 +807,15 @@ struct RenderPassCallable
     void* allocatorState;
 };
 
-struct RenderPassFunction
+struct std_function_BSShaderProperty_RenderPassArray_void
 {
-    uint64_t inlineStorage[3];
-    RenderPassCallable* callable;
+    uint64_t _Space[3];
+    RenderPassCallable* _Impl;
 
-    RenderPassFunction* std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_cc5f5a55(const RenderPassCapture& capture);
+    std_function_BSShaderProperty_RenderPassArray_void* std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_cc5f5a55(const RenderPassCapture& capture);
 };
 
-RenderPassFunction* RenderPassFunction::std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_cc5f5a55(const RenderPassCapture& _Func)
+std_function_BSShaderProperty_RenderPassArray_void* std_function_BSShaderProperty_RenderPassArray_void::std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_cc5f5a55(const RenderPassCapture& _Func)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -827,7 +827,7 @@ RenderPassFunction* RenderPassFunction::std_function_BSShaderProperty_RenderPass
 
     implementation->vtable = std_Func_impl_vftable_lambda_cc5f5a55;
     implementation->capture = _Func;
-    callable = implementation;
+    _Impl = implementation;
     return this;
 }
 }   // namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_ctor_lambda_cc5f5a55
@@ -836,14 +836,14 @@ RenderPassFunction* RenderPassFunction::std_function_BSShaderProperty_RenderPass
 namespace ns_BSTArray_Add_DebrisInstanceNode {
 struct DebrisInstanceNode {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
     RefPointer(DebrisInstanceNode* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
     DebrisInstanceNode* object;
@@ -929,16 +929,16 @@ int32_t ItemArray::Find_NiPointer_NVFlex_DebrisInstanceNode_ArrayEqualFunctor(It
 struct Entry;
 struct EntryArray
 {
-    Entry** entries;
+    Entry** pBuffer;
     size_t capacity;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray(const EntryArray* array, Entry* const& entry)
 {
     int32_t result = -1;
     uint32_t index = 0;
-    if (array->size)
+    if (array->iSize)
     {
         size_t byteOffset = 0;
         do
@@ -946,12 +946,12 @@ int32_t Find_NiPointer_NVFlex_DebrisInstanceNode_BSTArray(const EntryArray* arra
             if (result != -1)
                 break;
             Entry* const* current = reinterpret_cast<Entry* const*>(
-                reinterpret_cast<const uint8_t*>(array->entries) + byteOffset);
+                reinterpret_cast<const uint8_t*>(array->pBuffer) + byteOffset);
             if (*current == entry)
                 result = index;
             ++index;
             byteOffset += sizeof(*current);
-        } while (index < array->size);
+        } while (index < array->iSize);
     }
     return result;
 }
@@ -1426,12 +1426,12 @@ void* BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_ctor(vo
 
 // @f4 0x142838020  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor {
-struct Elem { RefBase* obj; };
+struct NiPointer_NVFlex_DebrisInstanceNode { RefBase* m_pObject; };
 
-struct ScrapArr {
-    Elem* data;
+struct BSTArray_NiPointer_NVFlex_DebrisInstanceNode {
+    NiPointer_NVFlex_DebrisInstanceNode* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -1441,23 +1441,23 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor() {
-    Elem* p = data;
+void BSTArray_NiPointer_NVFlex_DebrisInstanceNode::BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor() {
+    NiPointer_NVFlex_DebrisInstanceNode* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_dtor
@@ -1477,20 +1477,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSShaderProperty(OwnerBlock239D* self)
+void std_Func_class_dtor_BSShaderProperty(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSShaderProperty
@@ -1510,20 +1510,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(OwnerBlock239D* self)
+void std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
@@ -1543,20 +1543,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2(OwnerBlock239D* self)
+void std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
@@ -1576,20 +1576,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_uint(OwnerBlock239D* self)
+void std_Func_class_dtor_uint(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_uint
@@ -1609,165 +1609,165 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_DebrisInstanceNode(OwnerBlock239D* self)
+void std_Func_class_dtor_DebrisInstanceNode(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_DebrisInstanceNode
 
 // @f4 0x142838290  VC/functional:637
 namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor {
-struct ObjectStub
+struct std_function_BSShaderProperty_RenderPassArray_void
 {
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor();
 };
 
-void ObjectStub::std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor()
+void std_function_BSShaderProperty_RenderPassArray_void::std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 }   // namespace ns_std_function_BSShaderProperty_RenderPassArray_cdecl_void_dtor
 
 // @f4 0x1428382e0  VC/functional:637
 namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
-struct ObjectStub
+struct std_function
 {
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup();
 };
 
-void ObjectStub::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup()
+void std_function::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 }   // namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
 
 // @f4 0x142838330  VC/functional:637
 namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
-struct ObjectStub
+struct std_function
 {
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2();
 };
 
-void ObjectStub::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2()
+void std_function::std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 }   // namespace ns_std_function_dtor_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x142838380  VC/functional:637
 namespace ns_std_function_void_cdecl_unsigned_int_dtor {
-struct ObjectStub
+struct std_function_void_unsigned_int
 {
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_void_cdecl_unsigned_int_dtor();
 };
 
-void ObjectStub::std_function_void_cdecl_unsigned_int_dtor()
+void std_function_void_unsigned_int::std_function_void_cdecl_unsigned_int_dtor()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 }   // namespace ns_std_function_void_cdecl_unsigned_int_dtor
 
 // @f4 0x1428383d0  VC/functional:637
 namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor {
-struct ObjectStub
+struct std_function_bool_NVFlex_DebrisInstanceNode
 {
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor();
 };
 
-void ObjectStub::std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor()
+void std_function_bool_NVFlex_DebrisInstanceNode::std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 }   // namespace ns_std_function_bool_cdecl_NVFlex_DebrisInstanceNode_dtor
@@ -1793,23 +1793,23 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGro
 struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer {
-    NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* object;
+    NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* m_pObject;
 };
 
 // Smart pointer assignment: takes a reference on the new object, then releases the previous one.
 NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2(NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointer* pointer, NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* apObject)
 {
-    NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* ptmp = pointer->object;
+    NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_RefObject* ptmp = pointer->m_pObject;
     if (ptmp != apObject) {
         if (apObject) {
-            _InterlockedIncrement(&apObject->refCount);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        pointer->object = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0) {
+        pointer->m_pObject = apObject;
+        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
             ptmp->DeleteThis();
         }
     }
@@ -1823,26 +1823,26 @@ NiPointer_NVFlex_DebrisInstanceData_operator_assign_DebrisInstanceGroup_2_Pointe
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NVFlex_DebrisInstanceGroupPass_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -2340,7 +2340,7 @@ struct DebrisInstanceData
 {
     virtual void vf0();
     virtual void* vf1(int);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -2358,7 +2358,7 @@ void* NVFlex_DebrisInstanceGroupPass_scalar_deleting_dtor(DebrisInstanceGroupPas
     if (apArg1->m_visibleInstances != 0)
     {
         DebrisInstanceData* value = apArg1->m_visibleInstances;
-        if (_InterlockedDecrement((long*)&apArg1->m_visibleInstances->m8) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->m_visibleInstances->m_uiRefCount) == 0)
         {
             value->vf1(apArg2);
         }
@@ -2428,32 +2428,32 @@ uint32_t NiPointerNVFlex_DebrisInstanceNodeArray::AddUninitialized()
 
 // @f4 0x142838c90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_Clear {
-struct Elem8 {
-    RefBase* obj;
+struct NiPointer_NVFlex_DebrisInstanceNode {
+    RefBase* m_pObject;
 };
 struct Elem16 {
     RefBase* obj;
     uint64_t unk08;
 };
 
-struct ScrapArr {
-    Elem8* data;
+struct BSTArray_NiPointer_NVFlex_DebrisInstanceNode {
+    NiPointer_NVFlex_DebrisInstanceNode* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_Clear(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    Elem8* p = data;
+void BSTArray_NiPointer_NVFlex_DebrisInstanceNode::BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
+    NiPointer_NVFlex_DebrisInstanceNode* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
@@ -2462,7 +2462,7 @@ void ScrapArr::BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocato
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_NiPointer_NVFlex_DebrisInstanceNode_BSTArrayHeapAllocator_Clear
@@ -2601,8 +2601,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_batch;
+	void* _Callee__Object___this;
 
 	FuncImpl* std_Func_impl_Copy_lambda_0f372fe2(FuncImpl* dest);
 };
@@ -2620,8 +2620,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_0f372fe2(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_0f372fe2;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_batch = this->_Callee__Object_batch;
+	_Where->_Callee__Object___this = this->_Callee__Object___this;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_0f372fe2
@@ -2678,8 +2678,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object___this;
+	void* _Callee__Object_isVisible;
 
 	FuncImpl* std_Func_impl_Copy_lambda_2f6d6b02(FuncImpl* dest);
 };
@@ -2697,8 +2697,8 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_2f6d6b02(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_2f6d6b02;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object___this = this->_Callee__Object___this;
+	_Where->_Callee__Object_isVisible = this->_Callee__Object_isVisible;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_2f6d6b02
@@ -3231,11 +3231,11 @@ public:
 
 struct Lambda0130c5f5
 {
-    BSCullingProcess* visitor;
+    BSCullingProcess* _Object;
 
     bool operator()(NVFlex::DebrisInstanceNode& node) const
     {
-        return visitor->Visit(node.data->key);
+        return _Object->Visit(node.data->key);
     }
 };
 
@@ -3247,12 +3247,12 @@ struct Lambda0130c5f5FuncImpl
     virtual const void* _Target_type() const;
     virtual void _Delete_this(bool deallocate);
 
-    Lambda0130c5f5 callee;
+    Lambda0130c5f5 _Callee;
 };
 
 bool Lambda0130c5f5FuncImpl::_Do_call(NVFlex::DebrisInstanceNode& _V0)
 {
-    return callee(_V0);
+    return _Callee(_V0);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_0130c5f5
 
@@ -3363,14 +3363,14 @@ inline void* GetGeometry(PassOwner* owner) {
 // The captures of the callback: the owner, the technique and the material.
 struct PassCallback {
     void* vtable;
-    PassOwner* owner;
-    uint32_t* technique;
-    void** material;
+    PassOwner* _Callee__Object___this;
+    uint32_t* _Callee__Object_auiRenderMode;
+    void** _Callee__Object_apAccumulator;
 };
 
 // Runs the callback: asks the owner's renderer for the passes of its geometry.
 RenderPassArray* std_Func_impl_Do_call_BSShaderProperty(PassCallback* callback) {
-    return GetSource(callback->owner)->GetPasses(GetGeometry(callback->owner), *callback->technique, *callback->material);
+    return GetSource(callback->_Callee__Object___this)->GetPasses(GetGeometry(callback->_Callee__Object___this), *callback->_Callee__Object_auiRenderMode, *callback->_Callee__Object_apAccumulator);
 }
 
 // @f4 0x142839640  VC/functional:239
@@ -3381,14 +3381,14 @@ struct DebrisInstanceNode {
 };
 struct Object {
     char pad00[8];
-    void* target;  // 08
+    void* _Callee;  // 08
 };
 void BSCuller_TestSingle(void* target, void* value);
 
 // Calls BSCuller_TestSingle with the target at +8 and the source's value at +0x148.
 void std_Func_impl_Do_call_DebrisInstanceNode(Object* object, DebrisInstanceNode* _V0)
 {
-    BSCuller_TestSingle(object->target, _V0->m_geom);
+    BSCuller_TestSingle(object->_Callee, _V0->m_geom);
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_caa16e10
 
@@ -3576,86 +3576,86 @@ void* std_Func_impl_Get_lambda_fc0b1edd(UnkObject* self) {
 
 // @f4 0x142839810  VC/functional:514
 namespace ns_std_Func_class_Local_BSShaderProperty {
-class NiPointer {
+class std__Func_class {
 public:
     bool std_Func_class_Local_BSShaderProperty();
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_BSShaderProperty()
+bool std__Func_class::std_Func_class_Local_BSShaderProperty()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 }   // namespace ns_std_Func_class_Local_BSShaderProperty
 
 // @f4 0x142839820  VC/functional:515
 namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup {
-class NiPointer {
+class std__Func_class {
 public:
     bool std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup();
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup()
+bool std__Func_class::std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 }   // namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
 
 // @f4 0x142839830  VC/functional:515
 namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2 {
-class NiPointer {
+class std__Func_class {
 public:
     bool std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2();
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2()
+bool std__Func_class::std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 }   // namespace ns_std_Func_class_Local_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
 
 // @f4 0x142839840  VC/functional:515
 namespace ns_std_Func_class_Local_uint {
-class NiPointer {
+class std__Func_class {
 public:
     bool std_Func_class_Local_uint();
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_uint()
+bool std__Func_class::std_Func_class_Local_uint()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 }   // namespace ns_std_Func_class_Local_uint
 
 // @f4 0x142839850  VC/functional:515
 namespace ns_std_Func_class_Local_DebrisInstanceNode {
-class NiPointer {
+class std__Func_class {
 public:
     bool IsNull();
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
-bool NiPointer::IsNull()
+bool std__Func_class::IsNull()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 }   // namespace ns_std_Func_class_Local_DebrisInstanceNode
 
@@ -3705,8 +3705,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object_batch;
+	void* _Callee__Object___this;
 
 	FuncImpl* std_Func_impl_Move_lambda_0f372fe2(FuncImpl* dest);
 };
@@ -3724,8 +3724,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_0f372fe2(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_0f372fe2;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_batch = this->_Callee__Object_batch;
+	_Where->_Callee__Object___this = this->_Callee__Object___this;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_0f372fe2
@@ -3783,8 +3783,8 @@ namespace std
 struct FuncImpl
 {
 	void* vftable;
-	void* field08;
-	void* field10;
+	void* _Callee__Object___this;
+	void* _Callee__Object_isVisible;
 
 	FuncImpl* std_Func_impl_Move_lambda_2f6d6b02(FuncImpl* dest);
 };
@@ -3802,8 +3802,8 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_2f6d6b02(FuncImpl* _Where)
 	}
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_2f6d6b02;
-	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object___this = this->_Callee__Object___this;
+	_Where->_Callee__Object_isVisible = this->_Callee__Object_isVisible;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_2f6d6b02
@@ -4044,20 +4044,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSShaderProperty(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSShaderProperty(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSShaderProperty
@@ -4077,20 +4077,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup
@@ -4110,20 +4110,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSTArray_NVFlex_DebrisData_DebrisInstanceGroup_2
@@ -4143,20 +4143,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_uint(OwnerBlock239D* self)
+void std_Func_class_Tidy_uint(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_uint
@@ -4176,20 +4176,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_DebrisInstanceNode(OwnerBlock239D* self)
+void std_Func_class_Tidy_DebrisInstanceNode(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(static_cast<const void*>(block) != self);
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_DebrisInstanceNode
@@ -4237,8 +4237,8 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t _Callee__Object_batch;  // 08
+    uint64_t _Callee__Object___this;  // 10
     uint64_t unk18;  // 18
 };
 
@@ -4311,8 +4311,8 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t _Callee__Object___this;  // 08
+    uint64_t _Callee__Object_isVisible;  // 10
     uint64_t unk18;  // 18
 };
 
@@ -4354,9 +4354,9 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t _Callee__Object___this;  // 08
+    uint64_t _Callee__Object_auiRenderMode;  // 10
+    uint64_t _Callee__Object_apAccumulator;  // 18
     uint64_t unk20;  // 20
 };
 
@@ -4393,7 +4393,7 @@ struct Allocator;
 struct RenderPassCapture
 {
     void* shaderProperty;
-    void* renderContext;
+    void* _Callee;
     void* renderPasses;
 };
 
@@ -4438,9 +4438,9 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t _Callee__Object___this;  // 08
+    uint64_t _Callee__Object_auiRenderMode;  // 10
+    uint64_t _Callee__Object_apAccumulator;  // 18
     uint64_t unk20;  // 20
 };
 

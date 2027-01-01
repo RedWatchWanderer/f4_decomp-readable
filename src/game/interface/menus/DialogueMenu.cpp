@@ -55,10 +55,10 @@ class Value {
 public:
   void *pObjectInterface;
   unsigned Type;
-  void *object;
-  unsigned __int64 dataAux;
+  void *mValue;
+  unsigned __int64 DataAux;
   bool Invoke(const char *name, const Value *args = 0, size_t n = 0) {
-    return Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, object, 0, name,
+    return Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, mValue, 0, name,
                          const_cast<Value *>(args), n, (Type & 0x8f) == 10);
   }
 };
@@ -117,9 +117,9 @@ public:
   char state[0x38];
   BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent();
 };
-struct BSInputEnableLayerPtr {
-  BSInputEnableLayer *ptr;
-  BSInputEnableLayerPtr() : ptr(0) {}
+struct BSTSmartPointer_BSInputEnableLayer {
+  BSInputEnableLayer *pPtr;
+  BSTSmartPointer_BSInputEnableLayer() : pPtr(0) {}
 };
 
 extern BSScaleformManager *BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
@@ -148,7 +148,7 @@ public:
   OwnedPtr<BSGFxShaderFXTarget> SpeechChallengeAnimObj;
   BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent CurrentPerkVB;
   BSTValueEventSource<ShowingDialogueSpeechChallengeAnim> ShowingSpeechChallenge;
-  BSInputEnableLayerPtr spInputLayer;
+  BSTSmartPointer_BSInputEnableLayer spInputLayer;
   int CurrentContext;
   bool IsLookingAtPlayer;
   bool AreButtonsShown;
@@ -260,16 +260,16 @@ public:
 };
 template <class T> class BSTSmartPointer {
 public:
-  T *ptr;
+  T *pPtr;
   ~BSTSmartPointer() throw() {
-    T *p = ptr;
+    T *p = pPtr;
     if (p && !p->DecRef())
       delete p;
   }
   BSTSmartPointer &operator=(T *p) throw() {
-    T *old = ptr;
+    T *old = pPtr;
     if (old != p) {
-      ptr = p;
+      pPtr = p;
       if (old && !old->DecRef())
         delete old;
     }
@@ -385,8 +385,8 @@ public:
 // The engine's shared string.  src: PC_PDB_2019 (class name)
 class BSFixedString {
 public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
 // The names of the game's menus and UI events.  src: PC_PDB_2019 (namespace name)
@@ -520,7 +520,7 @@ UI_MESSAGE_RESULTS DialogueMenu::ProcessMessage(UIMessage& arMessage)
             menuObj.Invoke("HideButtonHelp");
             AreButtonsShown = false;
             UpdateInputContext();
-        } else if (data->eventName.data == *GetDialogueInDialogueCameraString()) {
+        } else if (data->eventName.pData == *GetDialogueInDialogueCameraString()) {
             UpdateInputContext();
         }
     }
@@ -593,10 +593,10 @@ public:
     enum HandledState { kUnhandled, kHandled };
 
     unsigned char inputEventData[0x24];
-    mutable HandledState handled;
+    mutable HandledState eHandled;
     unsigned char idEventData[0x10];
-    int x;
-    int y;
+    int iCursorPosX;
+    int iCursorPosY;
 };
 
 class BSWFToCodeFunctionHandler {
@@ -640,7 +640,7 @@ void DialogueMenu::HandleEvent(const CursorMoveEvent* apEvent) {
         const unsigned int screenWidth = BSGraphics_gState_uiScreenWidth;
         const float divider = fDialogueScreenDivider.uValue.f;
         const int fixedScreenBorderX = static_cast<int>(screenWidth * divider);
-        const int x = apEvent->x;
+        const int x = apEvent->iCursorPosX;
         float horizontal;
         if (x <= fixedScreenBorderX)
             horizontal = static_cast<float>(fixedScreenBorderX - x) / static_cast<float>(fixedScreenBorderX) * -1.0f;
@@ -653,7 +653,7 @@ void DialogueMenu::HandleEvent(const CursorMoveEvent* apEvent) {
         const unsigned int screenHeight = BSGraphics_gState_uiScreenHeight;
         const int fixedScreenTopBorderY = static_cast<int>(screenHeight * divider);
         const int fixedScreenLowBorderY = static_cast<int>(screenHeight * fDialogueScreenBottomDivider.uValue.f);
-        const int inputY = apEvent->y;
+        const int inputY = apEvent->iCursorPosY;
         float vertical = 0.0f;
         if (inputY <= fixedScreenTopBorderY)
             vertical = static_cast<float>(fixedScreenTopBorderY - inputY) / static_cast<float>(fixedScreenTopBorderY);
@@ -665,7 +665,7 @@ void DialogueMenu::HandleEvent(const CursorMoveEvent* apEvent) {
     } else {
         BSTSingletonSDMBase_pinstanceS_PlayerControls->SetCameraAutoRotation(0.0f, 0.0f);
     }
-    apEvent->handled = CursorMoveEvent::kHandled;
+    apEvent->eHandled = CursorMoveEvent::kHandled;
 }
 }   // namespace ns_DialogueMenu_HandleEvent_CursorMoveEvent
 
@@ -735,7 +735,7 @@ public:
     BSTOptional(const BSTOptional& other) : hasValue(false)
     {
         if (other.hasValue) {
-            new (storage.buffer) T(*other);
+            new (AlignedBuffer.buffer) T(*other);
             hasValue = true;
         }
     }
@@ -746,13 +746,13 @@ public:
         }
     }
     bool HasValue() const { return hasValue; }
-    T& operator*() { return *reinterpret_cast<T*>(storage.buffer); }
-    const T& operator*() const { return *reinterpret_cast<const T*>(storage.buffer); }
+    T& operator*() { return *reinterpret_cast<T*>(AlignedBuffer.buffer); }
+    const T& operator*() const { return *reinterpret_cast<const T*>(AlignedBuffer.buffer); }
 
     union {
         char buffer[sizeof(T)];
         uint64_t align;
-    } storage;
+    } AlignedBuffer;
     bool hasValue;
 };
 
@@ -763,20 +763,20 @@ public:
     virtual ~BSTValueEventSink();
     // The latest value and whether it arrived since the last look.  src: reasoned
     struct ValueData {
-        BSTOptional<T> value;         // +00
-        bool changed;                 // +20
+        BSTOptional<T> OptionalValue;         // +00
+        bool EventReceived;                 // +20
     };
     // Takes the latest value and clears its arrival.  src: reasoned
     ValueData TakeData()
     {
-        BSAutoLock<BSSpinLock> locker(dataLock);
-        ValueData result(data);
-        data.changed = false;
+        BSAutoLock<BSSpinLock> locker(DataLock);
+        ValueData result(EventDataStruct);
+        EventDataStruct.EventReceived = false;
         return result;
     }
 
-    ValueData data;                   // +08
-    BSSpinLock dataLock;              // +30
+    ValueData EventDataStruct;                   // +08
+    BSSpinLock DataLock;              // +30
 };
 
 // Whether the dialogue menu shows the speech challenge animation.  src: PC_PDB_2019 (class name)
@@ -848,8 +848,8 @@ void DialogueMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 {
     IMenu::AdvanceMovie(afTimeDelta, auiTime);
     BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent>::ValueData vaultBoyAnim = CurrentPerkVB.TakeData();
-    if (vaultBoyAnim.changed && vaultBoyAnim.value.HasValue()) {
-        HUDPerkVaultBoySwfDisplayEvent vbDisplayData = *vaultBoyAnim.value;
+    if (vaultBoyAnim.EventReceived && vaultBoyAnim.OptionalValue.HasValue()) {
+        HUDPerkVaultBoySwfDisplayEvent vbDisplayData = *vaultBoyAnim.OptionalValue;
         if (vbDisplayData.playSpeechChallengeAnim) {
             menuObj.Invoke("PlaySpeechChallengeAnim");
             UIUtils::PlayMenuSound("UISpeechChallengePass");
@@ -876,14 +876,14 @@ template <class T>
 class BSTOptional
 {
 public:
-	BSTOptional(const T& a_value) : m_hasValue(false)
+	BSTOptional(const T& a_value) : hasValue(false)
 	{
-		new (m_storage) T(a_value);
-		m_hasValue = true;
+		new (AlignedBuffer) T(a_value);
+		hasValue = true;
 	}
 
-	char m_storage[sizeof(T)];
-	bool m_hasValue;
+	char AlignedBuffer[sizeof(T)];
+	bool hasValue;
 };
 
 class BSReadWriteLock
@@ -931,13 +931,13 @@ public:
 	BSTValueEventSource(const T& a_value);
 	virtual ~BSTValueEventSource();
 
-	BSTOptional<T> m_value;
+	BSTOptional<T> OptionalValue;
 	BSReadWriteLock m_lock;
 };
 
 template <>
 BSTValueEventSource<ShowingDialogueSpeechChallengeAnim>::BSTValueEventSource(const ShowingDialogueSpeechChallengeAnim& a_value) :
-	m_value(a_value)
+	OptionalValue(a_value)
 {
 	BSTEventSource_RegisterSink_ShowingDialogueSpeechChallengeAnim(&GetRequestSource()->m_sinks, this);
 	BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(this);
@@ -950,15 +950,15 @@ namespace ns_BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ClearValue {
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct Owner {
+struct BSTValueEventSource_ShowingDialogueSpeechChallengeAnim {
     uint64_t unk00;
-    uint8_t unk08;
-    bool pending;
+    uint8_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
     uint16_t unk0A;
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
-void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(Owner* self);
+void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(BSTValueEventSource_ShowingDialogueSpeechChallengeAnim* self);
 
 struct Locker {
     Locker(BSSpinLock* lock) : lock(lock) { BSSpinLock_Lock(lock, 0); }
@@ -979,11 +979,11 @@ struct Locker {
     BSSpinLock* lock;
 };
 
-void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ClearValue(Owner* self)
+void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ClearValue(BSTValueEventSource_ShowingDialogueSpeechChallengeAnim* self)
 {
-    Locker locker(&self->lock);
-    if (self->pending) {
-        self->pending = false;
+    Locker locker(&self->DataLock);
+    if (self->OptionalValue_hasValue) {
+        self->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(self);
 }
@@ -1123,17 +1123,17 @@ int BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_ProcessEvent(ValueSou
 
 // @f4 0x14126d030  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_SetValueIfDifferent_ShowingDialogueSpeechChallengeAnim {
-struct LockedValue
+struct BSTValueEventSource_ShowingDialogueSpeechChallengeAnim
 {
     char field_0[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
-void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(LockedValue* object);
+void BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(BSTValueEventSource_ShowingDialogueSpeechChallengeAnim* object);
 
 struct SpinLockGuard
 {
@@ -1151,19 +1151,19 @@ struct SpinLockGuard
     }
 };
 
-inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValue)
+inline bool Matches(const BSTValueEventSource_ShowingDialogueSpeechChallengeAnim* object, uint8_t hasValue, uint8_t newValue)
 {
-    return hasValue != 0 && object->value == newValue ? 1 : 0;
+    return hasValue != 0 && object->OptionalValue_AlignedBuffer == newValue ? 1 : 0;
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_SetValueIfDifferent_ShowingDialogueSpeechChallengeAnim(LockedValue* object, const uint8_t* arValue)
+bool BSTValueEventSource_SetValueIfDifferent_ShowingDialogueSpeechChallengeAnim(BSTValueEventSource_ShowingDialogueSpeechChallengeAnim* object, const uint8_t* arValue)
 {
-    SpinLockGuard guard(&object->lock);
+    SpinLockGuard guard(&object->DataLock);
     uint8_t hadValue = object->hasValue;
     bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *arValue;
+        object->OptionalValue_AlignedBuffer = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ShowingDialogueSpeechChallengeAnim_BroadcastEvent(object);

@@ -49,7 +49,7 @@ namespace ns_getVtablehkbAssetBundle {
 class hkFinishLoadedObjectFlag
 {
 public:
-    int m_flag;
+    int m_finishing;
 };
 
 struct Target
@@ -147,28 +147,28 @@ extern "C" void hkStringPtr_dtor(void* str);
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
 // src: Havok SDK
-struct StringPtr { void* data; };
+struct StringPtr { void* m_stringAndFlag; };
 struct Bundle {
     uint8_t pad[8];
-    StringPtr* strings;
-    int32_t count;
-    uint32_t capacity;
+    StringPtr* m_assetNames_m_data;
+    int32_t m_assetNames_m_size;
+    uint32_t m_assetNames_m_capacityAndFlags;
     ~Bundle();
 };
 
 Bundle::~Bundle() {
 
-    StringPtr* arr = strings;
-    for (int32_t i = count - 1; i >= 0; --i) hkStringPtr_dtor(&arr[i]);
-    uint32_t cap = capacity;
-    count = 0;
+    StringPtr* arr = m_assetNames_m_data;
+    for (int32_t i = m_assetNames_m_size - 1; i >= 0; --i) hkStringPtr_dtor(&arr[i]);
+    uint32_t cap = m_assetNames_m_capacityAndFlags;
+    m_assetNames_m_size = 0;
     if ((int32_t)cap >= 0) {
         void* mgr = hkContainerHeapAllocator_s_alloc;
         uint32_t bytes = (cap & 0x3fffffff) * 8;
-        ((hkMemoryAllocator *)mgr)->bufFree((void *)strings, bytes);
+        ((hkMemoryAllocator *)mgr)->bufFree((void *)m_assetNames_m_data, bytes);
     }
-    strings = nullptr;
-    capacity = 0x80000000;
+    m_assetNames_m_data = nullptr;
+    m_assetNames_m_capacityAndFlags = 0x80000000;
     hkStringPtr_dtor(this);
 }
 

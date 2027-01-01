@@ -19,7 +19,7 @@
 
 // @f4 0x141d80350  bshavok/bhkNPCollisionObject.cpp:774
 namespace ns_bhkNPCollisionObject_SetTransform {
-struct hknpBodyId { hknpBodyId() : value(0x7fffffff) {} uint32_t value; };
+struct hknpBodyId { hknpBodyId() : m_value(0x7fffffff) {} uint32_t m_value; };
 struct hknpActivationBehavior { enum Enum { KEEP_ACTIVATION = 0, ACTIVATE = 1 }; };
 
 class hknpBSWorld
@@ -82,7 +82,7 @@ public:
 class hknpMotion
 {
 public:
-    hkVector4f m_centerOfMass;
+    hkVector4f m_centerOfMassAndMassFactor;
     hkQuaternionf m_orientation;
     hkHalf m_inverseInertia[4];
     hknpBodyId m_firstAttachedBodyId;
@@ -360,30 +360,30 @@ public:
     virtual bool SetCollisionFilterInfo(CFilter filter);
     hknpBodyId GetBodyId() const
     {
-        return system ? system->GetBodyId(bodyIndex) : hknpBodyId();
+        return spSystem ? spSystem->GetBodyId(uiSystemBodyIdx) : hknpBodyId();
     }
 private:
-    NiPointer<bhkPhysicsSystem> system;
-    unsigned int bodyIndex;
+    NiPointer<bhkPhysicsSystem> spSystem;
+    unsigned int uiSystemBodyIdx;
 };
 
 // src: PC_PDB_2019 0x141d80740
 bool bhkNPCollisionObject::SetCollisionFilterInfo(CFilter auiFilterInfo)
 {
     const hknpBodyId bodyId = GetBodyId();
-    if (!bodyId.isValid() || !system->getWorld())
+    if (!bodyId.isValid() || !spSystem->getWorld())
         return false;
-    system->accessWorld()->setBodyCollisionFilterInfo(bodyId, auiFilterInfo.uiFilter, hknpWorld::REBUILD_COLLISION_CACHES);
+    spSystem->accessWorld()->setBodyCollisionFilterInfo(bodyId, auiFilterInfo.uiFilter, hknpWorld::REBUILD_COLLISION_CACHES);
     return true;
 }
 }   // namespace ns_bhkNPCollisionObject_SetCollisionFilterInfo
 
 // @f4 0x141d80870  bshavok/bhkNPCollisionObject.cpp:871
 namespace ns_bhkNPCollisionObject_IsTrigger {
-struct Item
+struct hknpBody
 {
     char pad00[0x70];
-    uint16_t index;             // 0x70
+    uint16_t m_materialId;             // 0x70
 };
 
 struct Row
@@ -393,24 +393,24 @@ struct Row
     char pad11[0x3f];
 };
 
-struct Table
+struct hknpMaterialLibrary
 {
     char pad00[0x28];
-    Row* rows;        // 0x28
+    Row* m_entries_m_elements_m_data;        // 0x28
 };
 
-struct Context
+struct hknpBSWorld
 {
     char pad00[0x5c8];
-    Table* table;     // 0x5c8
+    hknpMaterialLibrary* m_materialLibrary;     // 0x5c8
     char pad5d0[0xc0];
     char lock[1];               // 0x690
 };
 
-struct Info
+struct hknpBodyCinfo
 {
     char pad00[0x12];
-    uint16_t id;                // 0x12
+    uint16_t m_materialId;                // 0x12
 };
 
 class bhkPhysicsSystem;
@@ -420,16 +420,16 @@ public:
     bool bhkNPCollisionObject_IsTrigger();
 
     char pad00[0x20];
-    bhkPhysicsSystem* source;               // 0x20
-    uint32_t key;               // 0x28
+    bhkPhysicsSystem* spSystem;               // 0x20
+    uint32_t uiSystemBodyIdx;               // 0x28
 };
 
-Context* bhkPhysicsSystem_getWorld(void* source) throw();
-Info* bhkPhysicsSystem_GetBodyCinfo(void* source, uint32_t key) throw();
+hknpBSWorld* bhkPhysicsSystem_getWorld(void* source) throw();
+hknpBodyCinfo* bhkPhysicsSystem_GetBodyCinfo(void* source, uint32_t key) throw();
 Row* bhkPhysicsSystem_GetMaterialCinfo(void* source, uint32_t id) throw();
 void hknpThreadSafetyCheck_acquireReadAccess(void* lock) throw();
 void hknpThreadSafetyCheck_releaseReadAccess(void* lock) throw();
-Item* bhkNPCollisionObject_GetBody(bhkNPCollisionObject* owner) throw();
+hknpBody* bhkNPCollisionObject_GetBody(bhkNPCollisionObject* owner) throw();
 
 struct AutoLock
 {
@@ -440,20 +440,20 @@ struct AutoLock
 bool bhkNPCollisionObject::bhkNPCollisionObject_IsTrigger()
 {
     bool bisTrigger;
-    if (bhkPhysicsSystem_getWorld(source))
+    if (bhkPhysicsSystem_getWorld(spSystem))
     {
-        Context* context = bhkPhysicsSystem_getWorld(source);
-        Table* table;
+        hknpBSWorld* context = bhkPhysicsSystem_getWorld(spSystem);
+        hknpMaterialLibrary* table;
         {
             AutoLock guard(context->lock);
-            table = context->table;
+            table = context->m_materialLibrary;
         }
-        bisTrigger = table->rows[bhkNPCollisionObject_GetBody(this)->index].flag != 0;
+        bisTrigger = table->m_entries_m_elements_m_data[bhkNPCollisionObject_GetBody(this)->m_materialId].flag != 0;
     }
     else
     {
-        Info* bodyCInfo = bhkPhysicsSystem_GetBodyCinfo(source, key);
-        bisTrigger = bhkPhysicsSystem_GetMaterialCinfo(source, bodyCInfo->id)->flag != 0;
+        hknpBodyCinfo* bodyCInfo = bhkPhysicsSystem_GetBodyCinfo(spSystem, uiSystemBodyIdx);
+        bisTrigger = bhkPhysicsSystem_GetMaterialCinfo(spSystem, bodyCInfo->m_materialId)->flag != 0;
     }
     return bisTrigger;
 }
@@ -461,32 +461,32 @@ bool bhkNPCollisionObject::bhkNPCollisionObject_IsTrigger()
 
 // @f4 0x141d80920  bshavok/bhkNPCollisionObject.cpp:884
 namespace ns_bhkNPCollisionObject_IsBodyConstrainedToWorld {
-struct IdEntry {
+struct hknpConstraintCinfo {
     char pad00[8];
-    uint32_t id;
-    uint32_t refCount;
+    uint32_t m_bodyA;
+    uint32_t m_bodyB;
 };
 
 struct IdEntryList;
 
 uint32_t bhkPhysicsSystem_GetNumConstraintCinfo(IdEntryList* list);
-IdEntry* bhkPhysicsSystem_GetConstraintCinfo(IdEntryList* list, uint32_t index);
+hknpConstraintCinfo* bhkPhysicsSystem_GetConstraintCinfo(IdEntryList* list, uint32_t index);
 
-struct IdEntryOwner {
+struct bhkNPCollisionObject {
     char pad00[0x20];
-    IdEntryList* entries;
-    uint32_t id;
+    IdEntryList* spSystem;
+    uint32_t uiSystemBodyIdx;
 };
 
 // src: reasoned name (true when the list holds an entry with this owner's id and no references)
-bool IdEntryOwner_HasFreeEntry(IdEntryOwner* owner)
+bool IdEntryOwner_HasFreeEntry(bhkNPCollisionObject* owner)
 {
     bool bconstrainedToWorld = false;
-    if (owner->entries) {
-        uint32_t uinumConstraint = bhkPhysicsSystem_GetNumConstraintCinfo(owner->entries);
+    if (owner->spSystem) {
+        uint32_t uinumConstraint = bhkPhysicsSystem_GetNumConstraintCinfo(owner->spSystem);
         for (uint32_t ui = 0; ui < uinumConstraint && !bconstrainedToWorld; ++ui) {
-            IdEntry* constraintCinfo = bhkPhysicsSystem_GetConstraintCinfo(owner->entries, ui);
-            if (constraintCinfo->refCount == 0 && constraintCinfo->id == owner->id) {
+            hknpConstraintCinfo* constraintCinfo = bhkPhysicsSystem_GetConstraintCinfo(owner->spSystem, ui);
+            if (constraintCinfo->m_bodyB == 0 && constraintCinfo->m_bodyA == owner->uiSystemBodyIdx) {
                 bconstrainedToWorld = true;
             }
         }
@@ -512,10 +512,10 @@ struct bhkNPCollisionObject {
     bool IsBodyConstrained();
 };
 
-struct Entry {
-    void** obj;
-    uint32_t a;
-    uint32_t b;
+struct hknpConstraintCinfo {
+    void** m_constraintData;
+    uint32_t m_bodyA;
+    uint32_t m_bodyB;
 };
 
 bool bhkNPCollisionObject::IsBodyConstrained()
@@ -528,11 +528,11 @@ bool bhkNPCollisionObject::IsBodyConstrained()
         {
             do
             {
-                Entry* constraintCinfo = (Entry*)bhkPhysicsSystem_GetConstraintCinfo(spSystem, ui);
+                hknpConstraintCinfo* constraintCinfo = (hknpConstraintCinfo*)bhkPhysicsSystem_GetConstraintCinfo(spSystem, ui);
                 uint32_t k = uiSystemBodyIdx;
-                if (constraintCinfo->a == k || constraintCinfo->b == k)
+                if (constraintCinfo->m_bodyA == k || constraintCinfo->m_bodyB == k)
                 {
-                    if (((hkpConstraintData *)constraintCinfo->obj)->getType() != 11)
+                    if (((hkpConstraintData *)constraintCinfo->m_constraintData)->getType() != 11)
                         return true;
                 }
                 ui++;
@@ -550,33 +550,33 @@ struct EntryContainer;
 
 // One entry of the container; the value compared below sits at +0x08.
 // src: reasoned name
-struct ContainerEntry {
+struct hknpConstraintCinfo {
     char pad00[8];
-    uint32_t value;  // +0x08
+    uint32_t m_bodyA;  // +0x08
 };
 
 // The object holding the container and the value it looks for.  src: reasoned name
-struct EntryHolder {
+struct bhkNPCollisionObject {
     char pad00[0x20];
-    EntryContainer* container;  // +0x20
-    uint32_t wanted;            // +0x28
+    EntryContainer* spSystem;  // +0x20
+    uint32_t uiSystemBodyIdx;            // +0x28
 };
 
 extern "C" uint32_t bhkPhysicsSystem_GetNumConstraintCinfo(EntryContainer* container);
-extern "C" ContainerEntry* bhkPhysicsSystem_GetConstraintCinfo(EntryContainer* container, uint32_t index);
+extern "C" hknpConstraintCinfo* bhkPhysicsSystem_GetConstraintCinfo(EntryContainer* container, uint32_t index);
 
 // Tells whether the container holds an entry whose value matches the holder's.
 // src: reasoned name
-bool HasWantedEntry(EntryHolder* self)
+bool HasWantedEntry(bhkNPCollisionObject* self)
 {
     bool bconstrainedToChild = false;
 
-    if (self->container != NULL) {
-        uint32_t uinumConstraint = bhkPhysicsSystem_GetNumConstraintCinfo(self->container);
+    if (self->spSystem != NULL) {
+        uint32_t uinumConstraint = bhkPhysicsSystem_GetNumConstraintCinfo(self->spSystem);
 
         for (uint32_t ui = 0; ui < uinumConstraint && !bconstrainedToChild; ++ui) {
-            ContainerEntry* constraintCinfo = bhkPhysicsSystem_GetConstraintCinfo(self->container, ui);
-            if (constraintCinfo->value == self->wanted)
+            hknpConstraintCinfo* constraintCinfo = bhkPhysicsSystem_GetConstraintCinfo(self->spSystem, ui);
+            if (constraintCinfo->m_bodyA == self->uiSystemBodyIdx)
                 bconstrainedToChild = true;
         }
     }
@@ -591,7 +591,7 @@ class hknpBSWorld;
 
 struct hknpBodyId
 {
-    int m_serialAndIndex;
+    int m_value;
 };
 
 class hknpBody
@@ -632,8 +632,8 @@ bool bhkNPCollisionObject::IsCompoundBody() const
         if (spSystem->getWorld() && GetBody())
         {
             const hknpBody* pbody = GetBody();
-            compoundBody = pbody->m_nextAttachedBodyId.m_serialAndIndex != pbody->m_id.m_serialAndIndex
-                && pbody->m_nextAttachedBodyId.m_serialAndIndex != 0x7fffffff;
+            compoundBody = pbody->m_nextAttachedBodyId.m_value != pbody->m_id.m_value
+                && pbody->m_nextAttachedBodyId.m_value != 0x7fffffff;
         }
         else
         {
@@ -657,15 +657,15 @@ bool bhkNPCollisionObject::IsCompoundBody() const
 namespace ns_bhkNPCollisionObject_IsBodyFirstAttachedToMotion {
 struct hknpBodyId
 {
-    hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
-    explicit hknpBodyId(uint32_t aVal) : m_serialAndIndex(aVal) {}
+    hknpBodyId() : m_value(0x7fffffff) {}
+    explicit hknpBodyId(uint32_t aVal) : m_value(aVal) {}
 
     bool operator==(const hknpBodyId& aOther) const
     {
-        return m_serialAndIndex == aOther.m_serialAndIndex;
+        return m_value == aOther.m_value;
     }
 
-    uint32_t m_serialAndIndex;
+    uint32_t m_value;
 };
 
 
@@ -770,8 +770,8 @@ struct Block64
 
 struct hknpBodyId
 {
-    hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
-    int m_serialAndIndex;
+    hknpBodyId() : m_value(0x7fffffff) {}
+    int m_value;
 };
 
 class hknpThreadSafetyCheck
@@ -793,15 +793,15 @@ struct hknpBody
     unsigned long long unk38;
     unsigned int m_flags;
     unsigned int m_collisionFilterInfo;
-    unsigned long long unk48;
+    unsigned long long m_shape;
     unsigned long long unk50;
     unsigned long long unk58;
     unsigned long long unk60;
     unsigned long long unk68;
     unsigned long long unk70;
     unsigned long long unk78;
-    unsigned long long unk80;
-    unsigned long long unk88;
+    unsigned long long m_motionToBodyRotation;
+    unsigned long long m_userData;
 };
 
 class hknpWorld
@@ -854,7 +854,7 @@ public:
     const hknpBody& getBody(hknpBodyId aBodyId) const
     {
         ReadGuard g(&m_threadSafetyCheck);
-        return m_bodies[aBodyId.m_serialAndIndex];
+        return m_bodies[aBodyId.m_value];
     }
 };
 
@@ -881,7 +881,7 @@ public:
 
     unsigned long long unk00;
     unsigned long long unk08;
-    unsigned long long unk10;
+    unsigned long long m_pkSceneObject;
     unsigned long long unk18;
     bhkPhysicsSystem* spSystem;
     unsigned int uiSystemBodyIdx;
@@ -984,8 +984,8 @@ struct Block64
 
 struct hknpBodyId
 {
-    hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
-    int m_serialAndIndex;
+    hknpBodyId() : m_value(0x7fffffff) {}
+    int m_value;
 };
 
 class hknpThreadSafetyCheck
@@ -1007,15 +1007,15 @@ struct hknpBody
     unsigned long long unk38;
     unsigned int m_flags;
     unsigned int m_collisionFilterInfo;
-    unsigned long long unk48;
+    unsigned long long m_shape;
     unsigned long long unk50;
     unsigned long long unk58;
     unsigned long long unk60;
     unsigned long long unk68;
     unsigned long long unk70;
     unsigned long long unk78;
-    unsigned long long unk80;
-    unsigned long long unk88;
+    unsigned long long m_motionToBodyRotation;
+    unsigned long long m_userData;
 };
 
 class hknpWorld
@@ -1068,7 +1068,7 @@ public:
     const hknpBody& getBody(hknpBodyId aBodyId) const
     {
         ReadGuard g(&m_threadSafetyCheck);
-        return m_bodies[aBodyId.m_serialAndIndex];
+        return m_bodies[aBodyId.m_value];
     }
 };
 
@@ -1095,7 +1095,7 @@ public:
 
     unsigned long long unk00;
     unsigned long long unk08;
-    unsigned long long unk10;
+    unsigned long long m_pkSceneObject;
     unsigned long long unk18;
     bhkPhysicsSystem* spSystem;
     unsigned int uiSystemBodyIdx;
@@ -1199,8 +1199,8 @@ struct Block64
 
 struct hknpBodyId
 {
-    hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
-    int m_serialAndIndex;
+    hknpBodyId() : m_value(0x7fffffff) {}
+    int m_value;
 };
 
 class hknpThreadSafetyCheck
@@ -1261,7 +1261,7 @@ public:
     const hknpBody& getBody(hknpBodyId aBodyId) const
     {
         ReadGuard g(&m_threadSafetyCheck);
-        return m_bodies[aBodyId.m_serialAndIndex];
+        return m_bodies[aBodyId.m_value];
     }
 };
 
@@ -1288,7 +1288,7 @@ public:
 
     unsigned long long unk00;
     unsigned long long unk08;
-    unsigned long long unk10;
+    unsigned long long m_pkSceneObject;
     unsigned long long unk18;
     bhkPhysicsSystem* spSystem;
     unsigned int uiSystemBodyIdx;
@@ -1317,8 +1317,8 @@ struct Block64
 
 struct hknpBodyId
 {
-    hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
-    int m_serialAndIndex;
+    hknpBodyId() : m_value(0x7fffffff) {}
+    int m_value;
 };
 
 class hknpThreadSafetyCheck
@@ -1340,15 +1340,15 @@ struct hknpBody
     unsigned long long unk38;
     unsigned int m_flags;
     unsigned int m_collisionFilterInfo;
-    unsigned long long unk48;
+    unsigned long long m_shape;
     unsigned long long unk50;
     unsigned long long unk58;
     unsigned long long unk60;
     unsigned long long unk68;
     unsigned long long unk70;
     unsigned long long unk78;
-    unsigned long long unk80;
-    unsigned long long unk88;
+    unsigned long long m_motionToBodyRotation;
+    unsigned long long m_userData;
 };
 
 class hknpWorld
@@ -1401,7 +1401,7 @@ public:
     const hknpBody& getBody(hknpBodyId aBodyId) const
     {
         ReadGuard g(&m_threadSafetyCheck);
-        return m_bodies[aBodyId.m_serialAndIndex];
+        return m_bodies[aBodyId.m_value];
     }
 };
 
@@ -1428,7 +1428,7 @@ public:
 
     unsigned long long unk00;
     unsigned long long unk08;
-    unsigned long long unk10;
+    unsigned long long m_pkSceneObject;
     unsigned long long unk18;
     bhkPhysicsSystem* spSystem;
     unsigned int uiSystemBodyIdx;
@@ -1475,32 +1475,32 @@ void BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObjectUnlinked(void*,
 // @f4 0x141d830e0  bscore/BSTScatterTable.h:236
 struct HashEntry
 {
-    uint64_t value;     // 00
-    HashEntry* next;    // 08
+    uint64_t Item;     // 00
+    HashEntry* pNext;    // 08
 };
 
 struct HashTable
 {
     uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
+    uint32_t uiSize;    // 04
+    uint32_t uiFree;   // 08
+    uint32_t uiLastFree;  // 0C
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
 HashEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(HashTable* table, HashEntry* apTable)
 {
     HashEntry* presult = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
+    if (table->uiFree != 0) {
+        uint32_t mask = table->uiSize - 1;
         do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &apTable[table->freeOffset];
-            if (pentry->next == 0) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            HashEntry* pentry = &apTable[table->uiLastFree];
+            if (pentry->pNext == 0) {
                 presult = pentry;
             }
         } while (presult == 0);
-        --table->freeCount;
+        --table->uiFree;
     }
     return presult;
 }
@@ -1509,18 +1509,18 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObjectUnlinked(HashTa
 namespace ns_BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked {
 // BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct Entry {
-    uint64_t unk00;  // 00
-    void*    value;  // 08
+struct BSTScatterTableEntry {
+    uint64_t Item;  // 00
+    void*    pNext;  // 08
 };
 
 // An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty(const Entry* a_it, const Entry* a_end)
+static bool IsEmpty(const BSTScatterTableEntry* a_it, const BSTScatterTableEntry* a_end)
 {
-    return a_it < a_end && a_it->value == 0;
+    return a_it < a_end && a_it->pNext == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked(Entry* apStart, Entry* apEnd)
+BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_bhkNPCollisionObjectUnlinked(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
 {
     while (IsEmpty(apStart, apEnd)) {
         ++apStart;
@@ -1599,9 +1599,9 @@ void NiCollisionObject_Initialize(bhkNPCollisionObjectBase*)
 // @f4 0x141d831f0  bscore/BSTScatterTable.h:701
 namespace ns_BSTScatterTableKernel_InitializeTable_bhkNPCollisionObjectUnlinked {
 // Stand-in for the owner object; only the entry count is named.
-struct EntryCountOwner {
+struct BSTScatterTableKernel {
     uint32_t field_0;
-    uint32_t count;
+    uint32_t uiSize;
 };
 
 // One 16-byte entry of the holder's array; only the key is written here.
@@ -1616,9 +1616,9 @@ struct EntryHolder {
     KeyedEntry first;
 };
 // Clears the key of each of the owner's count entries in the holder's array.
-void BSTScatterTableKernel_InitializeTable_NiPointer(EntryCountOwner* owner, EntryHolder* apTable) {
+void BSTScatterTableKernel_InitializeTable_NiPointer(BSTScatterTableKernel* owner, EntryHolder* apTable) {
     if (apTable != 0) {
-        uint32_t uisize = owner->count;
+        uint32_t uisize = owner->uiSize;
         if (uisize != 0) {
             for (KeyedEntry* entry = &apTable->first; uisize != 0; ++entry) {
                 entry->key = 0;
@@ -1725,21 +1725,21 @@ void* BSTSetKeyValuePolicy_QKey_bhkNPCollisionObjectUnlinked(void* value)
 // @f4 0x141d83270  bscore/bstset.h:91
 struct Obj {
     char m_pad_0x0[0xc];
-    int m_a;
-    int m_b;
+    int uiSize;
+    int uiFree;
 };
-int BSTSetBase_QSize_NiPointer(Obj* self) { return self->m_a - self->m_b; }
+int BSTSetBase_QSize_NiPointer(Obj* self) { return self->uiSize - self->uiFree; }
 
 // @f4 0x141d83280  bscore/BSTScatterTable.h:1243
 struct Record
 {
     unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
+    unsigned int uiSize;
+    unsigned int uiFree;
 };
 unsigned int BSTScatterTableBase_QSizeImpl_bhkNPCollisionObjectUnlinked(const Record* record)
 {
-    return record->unk04 - record->unk08;
+    return record->uiSize - record->uiFree;
 }
 
 // @f4 0x141d83290  bscore/BSTScatterTable.h:163
@@ -1784,10 +1784,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked
+struct BSTScatterTableEntry
 {
-    unsigned __int64 key;
-    Entry_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* next;
+    unsigned __int64 Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked
@@ -1798,20 +1798,20 @@ struct Table_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* entries;
+    BSTScatterTableEntry* entries;
 };
 
-void BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(Table_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* table, Entry_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* source);
+void BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(Table_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
 
 void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(Table_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* poldTable = table->entries;
+    BSTScatterTableEntry* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* entries = (Entry_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -1821,21 +1821,21 @@ void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(Table_BSTScatterTab
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked* pentry = poldTable;
+        BSTScatterTableEntry* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->Item, 0);
                 BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -1899,88 +1899,88 @@ inline uint32_t CalculateCRC(uint64_t data)
 
 struct Entry;
 
-class ScatterTable
+class BSTScatterTableBase
 {
 public:
     void BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked(const uint64_t* key);
     void BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(Entry* entries, uint32_t hash, const uint64_t* key, bool* removed);
 
     char pad00[0x20];
-    Entry* entries;   // 0x20
+    Entry* pTable;   // 0x20
 };
 
 // Looks the key up (removing it) via BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked.
-void ScatterTable::BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked(const uint64_t* aKey)
+void BSTScatterTableBase::BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked(const uint64_t* aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(hash, *aKey, 0);
     bool removed;
-    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(entries, hash, aKey, &removed);
+    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(pTable, hash, aKey, &removed);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_bhkNPCollisionObjectUnlinked
 
 // @f4 0x141d834b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2 {
-struct SetEntry
+struct BSTScatterTableEntry
 {
-    uint64_t key;
-    SetEntry* next;
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
-struct SetTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    SetEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
+inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry* entries)
 {
-    SetEntry* result = 0;
-    if (table->freeCount) {
+    BSTScatterTableEntry* result = 0;
+    if (table->uiFree) {
         do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
+            BSTScatterTableEntry* entry = &entries[table->uiLastFree];
+            if (!entry->pNext) {
                 result = entry;
             }
         } while (!result);
-        --table->freeCount;
+        --table->uiFree;
     }
     return result;
 }
 
 // Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_bhkNPCollisionObject_2(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
 {
     if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
+    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+    if (!phead->pNext) {
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
+        phead->pNext = table->pTerminator;
+        --table->uiFree;
         return true;
     }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
+    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
     uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Item, 0);
+    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
     if (phead == pcoll) {
         memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
+        freeEntry->pNext = phead->pNext;
+        phead->pNext = freeEntry;
     } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
+        while (pcoll->pNext != phead) {
+            pcoll = pcoll->pNext;
         }
         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
+        pcoll->pNext = freeEntry;
         memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
+        phead->pNext = table->pTerminator;
     }
     return true;
     }

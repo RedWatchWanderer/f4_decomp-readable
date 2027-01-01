@@ -136,11 +136,11 @@ struct WriteLock {
     }
 };
 struct QueueEntry {
-    Handle key;
-    QueuedPointer value;
-    QueueEntry *next;
+    Handle Key;
+    QueuedPointer Value;
+    QueueEntry *pNext;
     QueueEntry(QueueEntry *chain, const Handle &aKey, const QueuedPointer &aValue)
-        : key(aKey), value(aValue), next(chain) {}
+        : Key(aKey), Value(aValue), pNext(chain) {}
 };
 struct QueueTable {
     unsigned flags, capacity, freeCount, lastFree;
@@ -153,13 +153,13 @@ struct QueueTable {
         QueueEntry *match = 0;
         if (entries) {
             QueueEntry *entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next) {
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key.iBits == key.iBits) {
+                    if (entry->Key.iBits == key.iBits) {
                         match = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != sentinel);
             }
         }
@@ -169,7 +169,7 @@ struct QueueTable {
         QueueEntry *entry = Find(key);
         bool found = entry != 0;
         if (found)
-            value = entry->value;
+            value = entry->Value;
         return found;
     }
     __forceinline void SetAt(const Handle &key, const QueuedPointer &value) {
@@ -191,34 +191,34 @@ bool BSTScatterTableKernel_SetAt_ModelLoader(QueueTable *self, QueueEntry *apTab
     if (apTable) {
 
         QueueEntry *target = &apTable[auiHashValue & (self->capacity - 1)];
-        if (!target->next) {
+        if (!target->pNext) {
             new (target) QueueEntry(self->sentinel, aKey, aValue);
             --self->freeCount;
             inserted = true;
         } else {
             QueueEntry *entry = target;
             do {
-                if (entry->key.iBits == aKey.iBits) {
-                    entry->value = aValue;
+                if (entry->Key.iBits == aKey.iBits) {
+                    entry->Value = aValue;
                     inserted = true;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry != self->sentinel);
             if (!inserted) {
                 QueueEntry *fresh = BSTScatterTableKernel_GetNewEntry_QueuedReference(self, apTable);
                 if (fresh) {
                     unsigned hash;
-                    BSCRC32_GenerateCRC_2(hash, target->key.iBits, 0);
+                    BSCRC32_GenerateCRC_2(hash, target->Key.iBits, 0);
                     QueueEntry *home = &apTable[hash & (self->capacity - 1)];
                     if (target == home) {
-                        new (fresh) QueueEntry(target->next, aKey, aValue);
-                        target->next = fresh;
+                        new (fresh) QueueEntry(target->pNext, aKey, aValue);
+                        target->pNext = fresh;
                     } else {
-                        while (home->next != target)
-                            home = home->next;
+                        while (home->pNext != target)
+                            home = home->pNext;
                         memcpy_s(fresh, sizeof(*fresh), target, sizeof(*target));
-                        home->next = fresh;
+                        home->pNext = fresh;
                         new (target) QueueEntry(self->sentinel, aKey, aValue);
                     }
                     inserted = true;

@@ -45,7 +45,7 @@ public:
     hkCriticalSection(int spinCount) throw();
     static void* operator new(size_t nbytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)nbytes); }
     static void operator delete(void*) {}
-    char data[0x28];
+    char m_section[0x28];
 };
 
 
@@ -121,11 +121,11 @@ struct hkReferencedObject {
 };
 
 struct hkbAttachmentManager {
-    void** data;
-    uint32_t size;
-    uint32_t capacity;
-    hkReferencedObject* token;
-    CRITICAL_SECTION* criticalSection;
+    void** m_attachments_m_data;
+    uint32_t m_attachments_m_size;
+    uint32_t m_attachments_m_capacityAndFlags;
+    hkReferencedObject* m_physicsInterface;
+    CRITICAL_SECTION* m_criticalSection;
 
     ~hkbAttachmentManager();
 };
@@ -133,18 +133,18 @@ struct hkbAttachmentManager {
 // src: PC_PDB_2019 0x1418c6930
 hkbAttachmentManager::~hkbAttachmentManager()
 {
-    for (int index = (int)size - 1; index >= 0; --index) {
-        hkbAttachmentManager_detach(this, 0, data[index] != 0);
+    for (int index = (int)m_attachments_m_size - 1; index >= 0; --index) {
+        hkbAttachmentManager_detach(this, 0, m_attachments_m_data[index] != 0);
     }
 
-    CRITICAL_SECTION* critical = criticalSection;
+    CRITICAL_SECTION* critical = m_criticalSection;
     if (critical != 0) {
         DeleteCriticalSection(critical);
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         tls->allocator->Free(critical, 0x28);
     }
 
-    hkReferencedObject* tok = token;
+    hkReferencedObject* tok = m_physicsInterface;
     if (tok != 0) {
         if (tok->state.parts.flag != 0) {
             long current;
@@ -157,14 +157,14 @@ hkbAttachmentManager::~hkbAttachmentManager()
                 tok->deleteThisReferencedObject();
         }
     }
-    (&token)[0] = 0;
+    (&m_physicsInterface)[0] = 0;
 
-    int cap = (int)capacity;
-    (&size)[0] = 0;
+    int cap = (int)m_attachments_m_capacityAndFlags;
+    (&m_attachments_m_size)[0] = 0;
     if (cap >= 0)
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (cap & 0x3fffffff) * 8);
-    data = 0;
-    capacity = 0x80000000;
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_attachments_m_data, (cap & 0x3fffffff) * 8);
+    m_attachments_m_data = 0;
+    m_attachments_m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkbAttachmentManager_dtor
 
@@ -253,8 +253,8 @@ struct hkbAttachmentSetup
 struct hkbAttachmentInstance
 {
     hkbAttachmentSetup* m_setup;
-    char m_handles[0x60];
-    float m_timeElapsed;
+    char m_targets[0x60];
+    float m_timeAttached;
 };
 
 struct hkCriticalSection;
@@ -282,7 +282,7 @@ void hkbAttachmentManager::update(float timestep, hkbSceneCharacters& sceneChara
 
         if (!fixup)
         {
-            attachment->m_timeElapsed += timestep;
+            attachment->m_timeAttached += timestep;
         }
 
         switch (attachment->m_setup->m_attachmentType)
@@ -788,7 +788,7 @@ public:
 class hkbAttachmentManager {
 public:
     void removeConstraint(hkbAttachmentInstance* attachment);
-    uint64_t m_unk00, m_unk08;
+    uint64_t m_attachments_m_data, m_unk08;
     hkbPhysicsInterface* m_physicsInterface;   // 10
 };
 

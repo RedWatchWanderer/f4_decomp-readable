@@ -70,14 +70,14 @@ struct BGSDualCastData
 {
 	void** pVtable;
 	char pad08[0x12];
-	volatile unsigned char u1a;
+	volatile unsigned char cFormType;
 	char pad1b[0x4d];
-	volatile unsigned __int64 u68;
-	volatile unsigned __int64 u70;
-	volatile unsigned __int64 u78;
-	volatile unsigned __int64 u80;
-	volatile unsigned __int64 u88;
-	volatile unsigned int u90;
+	volatile unsigned __int64 Data_pProjectile;
+	volatile unsigned __int64 Data_pExplosion;
+	volatile unsigned __int64 Data_pEffectShader;
+	volatile unsigned __int64 Data_pHitEffectArt;
+	volatile unsigned __int64 Data_pImpactDataSet;
+	volatile unsigned int Data_uiFlags;
 };
 extern void* BGSDualCastData_vftable[];
 void TESBoundObject_ctor(BGSDualCastData* apThis);
@@ -86,13 +86,13 @@ BGSDualCastData* BGSDualCastData_ctor(BGSDualCastData* apThis)
 {
 	TESBoundObject_ctor(apThis);
 	apThis->pVtable = BGSDualCastData_vftable;
-	apThis->u68 = 0;
-	apThis->u70 = 0;
-	apThis->u78 = 0;
-	apThis->u80 = 0;
-	apThis->u88 = 0;
-	apThis->u90 = 0;
-	apThis->u1a = 0x85;
+	apThis->Data_pProjectile = 0;
+	apThis->Data_pExplosion = 0;
+	apThis->Data_pEffectShader = 0;
+	apThis->Data_pHitEffectArt = 0;
+	apThis->Data_pImpactDataSet = 0;
+	apThis->Data_uiFlags = 0;
+	apThis->cFormType = 0x85;
 	return apThis;
 }
 }   // namespace ns_BGSDualCastData_ctor
@@ -152,9 +152,9 @@ public:
     template <class T> bool GetChunkDataStructStream(T& data);
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -292,9 +292,9 @@ bool BGSDualCastData::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -715,12 +715,12 @@ class ConcreteFormFactory {
 public:
     ConcreteFormFactory(const char* name);
     virtual ~ConcreteFormFactory();
-    const char* name;
+    const char* pName;
 };
 
 // src: RTTI for ConcreteFormFactory<BGSDualCastData, 133>; registers the named form factory.
 template <>
-ConcreteFormFactory<BGSDualCastData, 133>::ConcreteFormFactory(const char* name) : name(name)
+ConcreteFormFactory<BGSDualCastData, 133>::ConcreteFormFactory(const char* name) : pName(name)
 {
     IFormFactory_RegisterFormFactory(133, this);
 }
@@ -767,7 +767,7 @@ class ConcreteFormFactory {
 public:
     ConcreteFormFactory(const char* name);
     virtual ~ConcreteFormFactory();
-    const char* name;
+    const char* pName;
 };
 
 // src: RTTI for ConcreteFormFactory<BGSDualCastData, 133>; unregisters the form factory.
@@ -983,13 +983,13 @@ namespace ns_ConcreteFormFactory_BGSDualCastData_133_GetFormName {
 struct Object
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pName; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
 uint64_t ConcreteFormFactory_BGSDualCastData_133_GetFormName(const Object* object)
 {
-    return object->value;
+    return object->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSDualCastData_133_GetFormName
 
@@ -1008,13 +1008,13 @@ namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectName {
 struct Object
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pName; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
 uint64_t ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectName(const Object* object)
 {
-    return object->value;
+    return object->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectName
 

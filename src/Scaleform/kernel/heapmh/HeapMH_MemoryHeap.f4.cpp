@@ -1403,7 +1403,7 @@ namespace ns_Scaleform_MemoryHeapMH_GetTotalFootprint {
 // Scaleform::MemoryHeapMH::GetTotalFootprint
 // ?GetTotalFootprint@MemoryHeapMH@Scaleform@@UEBA_KXZ
 namespace Scaleform {
-struct AllocEngineMH { char m_pad[0x230]; unsigned __int64 m_debugFootprint; };
+struct AllocEngineMH { char m_pad[0x230]; unsigned __int64 Footprint; };
 template<class T> struct ListNode { T* pPrev; T* pNext; };
 class MemoryHeap : public ListNode<MemoryHeap> {
 public:
@@ -1426,7 +1426,7 @@ public:
 };
 class MemoryHeapMH : public MemoryHeap {
 public:
-    AllocEngineMH* m_pEngine;
+    AllocEngineMH* pEngine;
     virtual unsigned __int64 GetTotalFootprint() const;
 };
 
@@ -1438,7 +1438,7 @@ struct LockGuard {
 unsigned __int64 MemoryHeapMH::GetTotalFootprint() const {
     LockGuard guard(&m_lock);
     unsigned __int64 total = 0;
-    if (!(m_flags & 0x1000)) total = m_pEngine->m_debugFootprint;
+    if (!(m_flags & 0x1000)) total = pEngine->Footprint;
     MemoryHeap* child = m_root.pNext;
     ListNode<MemoryHeap>* rp = (ListNode<MemoryHeap>*)&m_root;
     while (child != (MemoryHeap*)rp) { total += child->GetFootprint(); child = child->pNext; }
@@ -1450,11 +1450,11 @@ unsigned __int64 MemoryHeapMH::GetTotalFootprint() const {
 // @f4 0x142039f50  Scaleform/kernel/heapmh/HeapMH_MemoryHeap.cpp:216
 namespace ns_Scaleform_MemoryHeapMH_GetTotalUsedSpace {
 struct Lock {
-  void *debugInfo;
-  long lockCount, recursionCount;
-  void *owningThread;
-  void *semaphore;
-  unsigned __int64 spinCount;
+  void *cs_DebugInfo;
+  long cs_LockCount, cs_RecursionCount;
+  void *cs_OwningThread;
+  void *cs_LockSemaphore;
+  unsigned __int64 cs_SpinCount;
 };
 extern "C" __declspec(dllimport) void __stdcall
 EnterCriticalSection(Lock *);
@@ -1471,7 +1471,7 @@ struct Guard {
 
 struct AllocEngineMH {
   char pad[0x238];
-  unsigned __int64 baseSize;
+  unsigned __int64 UsedSpace;
 };
 
 struct Child {
@@ -1513,23 +1513,23 @@ struct Link {
 
 struct MemoryHeapMH {
   char pad00[0x38];
-  unsigned flags;
+  unsigned Info_Desc_Flags;
   char pad3c[0x88 - 0x3c];
-  Link list;
-  Lock lock;
+  Link ChildHeaps;
+  Lock HeapLock;
   char pad_c8[0xc8 - 0x98 - sizeof(Lock)];
-  AllocEngineMH *owner;
+  AllocEngineMH *pEngine;
 
   unsigned __int64 Scaleform_MemoryHeapMH_GetTotalUsedSpace();
 };
 
 unsigned __int64 MemoryHeapMH::Scaleform_MemoryHeapMH_GetTotalUsedSpace() {
-  Guard guard(lock);
+  Guard guard(HeapLock);
   unsigned __int64 total = 0;
-  if (!(flags & 0x1000))
-    total = owner->baseSize;
-  MemoryHeap *it = list.first;
-  Link *l = &list;
+  if (!(Info_Desc_Flags & 0x1000))
+    total = pEngine->UsedSpace;
+  MemoryHeap *it = ChildHeaps.first;
+  Link *l = &ChildHeaps;
   while (it != (l ? (MemoryHeap *)((char *)l - 8) : 0)) {
     total += it->GetTotalUsedSpace();
     it = it->next;

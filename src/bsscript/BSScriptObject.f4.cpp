@@ -23,7 +23,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* text);
     ~BSFixedString();
-    void* data;
+    void* pData;
 };
 
 struct CachedString_BSFixedString_ctor {
@@ -62,9 +62,9 @@ typedef BSScript::Internal::CachedErrorMessageImpl<char*> ErrorText;
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 struct StreamBuffer {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t* cur;                           // +0x10
+    uint64_t Capacity;
+    uint64_t Buffer;
+    uint8_t* pHead;                           // +0x10
 };
 
 class BSStorage;
@@ -80,13 +80,13 @@ public:
     virtual void Read();
     virtual int WriteBytes(uint32_t size, const void* data);
 
-    bool CanBuffer() const { return UseStreamBuffer && buffer; }
+    bool CanBuffer() const { return UseStreamBuffer && upStreamBuffer; }
     template <class T>
     void Put(const T& value)
     {
-        StreamBuffer* out = buffer;
-        *(T*)out->cur = value;
-        out->cur += sizeof(T);
+        StreamBuffer* out = upStreamBuffer;
+        *(T*)out->pHead = value;
+        out->pHead += sizeof(T);
     }
     template <class T>
     bool Write(const T& value)
@@ -100,7 +100,7 @@ public:
         return WriteBytes(sizeof(T), &value) == 0;
     }
     uint64_t unk08;
-    StreamBuffer* buffer;                     // +0x10
+    StreamBuffer* upStreamBuffer;                     // +0x10
     bool UseStreamBuffer;                          // +0x18
 };
 
@@ -268,7 +268,7 @@ class BSStorage {
 public:
     struct StreamBuffer {
         char pad00[0x10];
-        char* pPos;
+        char* pHead;
     };
 
     virtual ~BSStorage();
@@ -286,8 +286,8 @@ public:
             if (eResult != BSStorageDefs::kSuccess)
                 return eResult;
             StreamBuffer* pBuffer = upStreamBuffer;
-            *reinterpret_cast<T*>(pBuffer->pPos) = aValue;
-            pBuffer->pPos += sizeof(T);
+            *reinterpret_cast<T*>(pBuffer->pHead) = aValue;
+            pBuffer->pHead += sizeof(T);
             return BSStorageDefs::kSuccess;
         }
         return Write(sizeof(T), reinterpret_cast<const char*>(&aValue));

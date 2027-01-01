@@ -225,30 +225,30 @@ template <class Key, class Value, class Pair, class Allocator, int PageSize, int
   public:
     bool SetAtImpl(const Key &arKey, const Value &arValue);
     struct Page {
-        Pair entries[84];
-        Page *children[85];
-        unsigned count;
+        Pair Entries[84];
+        Page *pNodes[85];
+        unsigned uiUsedEntries;
     };
     unsigned uiActiveEntry, uiAllocatedSize;
-    Page *root, *pAvailNodes;
+    Page *pRoot, *pAvailNodes;
 
     // Q14: Key passed by value to Find (by reference to SetAtImpl) and page->count cached in const unsigned count
     bool Find(Key k, Value &out) const {
-        for (Page *page = root; page;) {
-            const unsigned count = page->count;
+        for (Page *page = pRoot; page;) {
+            const unsigned count = page->uiUsedEntries;
             unsigned low = 0, high = count;
             while (low < high) {
                 unsigned mid = (low + high) / 2;
-                if (k <= page->entries[mid].key)
+                if (k <= page->Entries[mid].key)
                     high = mid;
                 else
                     low = mid + 1;
             }
-            if (high < count && page->entries[high].key == k) {
-                out = page->entries[high].value;
+            if (high < count && page->Entries[high].key == k) {
+                out = page->Entries[high].value;
                 return true;
             }
-            page = page->children[high];
+            page = page->pNodes[high];
         }
         return false;
     }

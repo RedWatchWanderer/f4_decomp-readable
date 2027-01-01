@@ -24,12 +24,12 @@ private:
 class hkbGeneratorOutput {
 public:
   struct OutputSetup {
-    int m_numPoseLocal;
-    int m_a, m_b, m_c, m_d;
+    int m_numBones;
+    int m_numRagdollBones, m_numAttributes, m_numHands, m_numFloatSlots;
     int m_numTracks;
-    hkArray<int> m_extra;
-    int m_e;
-    OutputSetup() throw() : m_numPoseLocal(0), m_a(0), m_b(0), m_c(0), m_d(0), m_numTracks(0), m_e(0) {}
+    hkArray<int> m_enabledTracks_m_storage_m_words;
+    int m_enabledTracks_m_storage_m_numBits;
+    OutputSetup() throw() : m_numBones(0), m_numRagdollBones(0), m_numAttributes(0), m_numHands(0), m_numFloatSlots(0), m_numTracks(0), m_enabledTracks_m_storage_m_numBits(0) {}
   };
   struct TrackHeader {
     hkInt16 m_capacity, m_numData, m_dataOffset, m_elementSizeBytes;
@@ -56,7 +56,7 @@ public:
 };
 
 struct hkaSkeletonX { char pad[0x18]; const short *m_parentIndices; };
-struct hkbCharacterSetup { char pad[0x20]; hkaSkeletonX *m_skeleton; };
+struct hkbCharacterSetup { char pad[0x20]; hkaSkeletonX *m_animationSkeleton; };
 
 extern void hkbBehaviorGraph_generate_bool(hkbBehaviorGraph *self, class hkbContext const &context, class hkbGeneratorOutput &output, bool setCharacterPose, float timeOffset, bool doUpdateActiveNodesFirst) throw();
 extern void hkaSkeletonUtils_transformLocalBoneToModelBone(int boneIndex, short const *parentIndices, class hkQsTransformf const *poseLocal, class hkQsTransformf &boneModelOut) throw();
@@ -90,7 +90,7 @@ void hkbPosePredictionUtils::predictWorldFromModelWithBone(const hkbCharacter &c
     numTracks = 3;
   hkbContext tmpContext(const_cast<hkbCharacter *>(&character), 0, 0);
   hkbGeneratorOutput::OutputSetup setup;
-  setup.m_numPoseLocal = numPoseLocal;
+  setup.m_numBones = numPoseLocal;
   setup.m_numTracks = numTracks;
   hkbGeneratorOutput output(setup);
   hkbBehaviorGraph_generate_bool(character.m_behaviorGraph, tmpContext, output, false, timeOffset, false);
@@ -98,7 +98,7 @@ void hkbPosePredictionUtils::predictWorldFromModelWithBone(const hkbCharacter &c
       reinterpret_cast<const char *>(output.m_tracks) + output.m_tracks->m_trackHeaders[0].m_dataOffset);
   if (modelFromBone) {
     if (boneIndex >= 0 && output.hasTrack(2)) {
-      hkaSkeletonUtils_transformLocalBoneToModelBone(boneIndex, character.m_setup->m_skeleton->m_parentIndices,
+      hkaSkeletonUtils_transformLocalBoneToModelBone(boneIndex, character.m_setup->m_animationSkeleton->m_parentIndices,
                     reinterpret_cast<const hkQsTransformf *>(reinterpret_cast<const char *>(output.m_tracks) +
                                                              output.m_tracks->m_trackHeaders[2].m_dataOffset),
                     *modelFromBone);

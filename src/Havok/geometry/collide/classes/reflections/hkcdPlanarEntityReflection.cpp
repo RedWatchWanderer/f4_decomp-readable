@@ -14,11 +14,11 @@
 // @f4 0x141de9430  Havok/geometry/collide/classes/reflections/hkcdPlanarEntityReflection.cpp:70
 namespace ns_finishLoadedObjecthkcdPlanarEntity {
 class hkcdPlanarGeometryDebugger;
-struct DebuggerPtr
+struct hkRefPtr_hkcdPlanarEntityDebugger
 {
-    explicit DebuggerPtr(hkcdPlanarGeometryDebugger* debugger) : m_debugger(debugger) {}
+    explicit hkRefPtr_hkcdPlanarEntityDebugger(hkcdPlanarGeometryDebugger* debugger) : m_pntr(debugger) {}
 
-    hkcdPlanarGeometryDebugger* m_debugger;
+    hkcdPlanarGeometryDebugger* m_pntr;
 };
 class hkcdPlanarEntity : public hkReferencedObject
 {
@@ -26,7 +26,7 @@ public:
     explicit hkcdPlanarEntity(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_debugger(0) {}
     virtual ~hkcdPlanarEntity();
 
-    DebuggerPtr m_debugger;     // 0x10
+    hkRefPtr_hkcdPlanarEntityDebugger m_debugger;     // 0x10
 };
 
 // src: STRING "!hkcdPlanarEntity" (type registry entry: runs the constructor for an object that was loaded from a file)
@@ -67,17 +67,17 @@ void* getVtablehkcdPlanarEntity()
 
 // @f4 0x141de9470  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hkcdPlanarEntityDebugger_ctor {
-struct Object;
+struct hkRefPtr_hkcdPlanarEntityDebugger;
 
-struct Object
+struct hkRefPtr_hkcdPlanarEntityDebugger
 {
-    void* m0; // +0x0
+    void* m_pntr; // +0x0
 };
 
 
-Object* hkRefPtr_hkcdPlanarEntityDebugger_ctor(Object* apArg1)
+hkRefPtr_hkcdPlanarEntityDebugger* hkRefPtr_hkcdPlanarEntityDebugger_ctor(hkRefPtr_hkcdPlanarEntityDebugger* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_pntr = 0;
     return apArg1;
 }
 }   // namespace ns_hkRefPtr_hkcdPlanarEntityDebugger_ctor
@@ -258,18 +258,18 @@ struct hkRefObj {
     }
 };
 
-struct Wrapper {
+struct hkcdPlanarEntity {
     void* vftable;
     uint16_t m_refCount;
     uint16_t m_memSizeAndFlags;
     uint32_t f_0c;
-    const hkRefObj* m_nameReg;
+    const hkRefObj* m_debugger;
 
     void* hkcdPlanarEntity_scalar_deleting_dtor(uint32_t flags) {
-        if (m_nameReg) {
-            m_nameReg->removeReference();
+        if (m_debugger) {
+            m_debugger->removeReference();
         }
-        m_nameReg = nullptr;
+        m_debugger = nullptr;
         vftable = &hkBaseObject_vftable;
         if (flags & 1) {
             int sz = (m_memSizeAndFlags == 0xFFFF) ? 24 : m_memSizeAndFlags;
@@ -280,7 +280,7 @@ struct Wrapper {
     }
 };
 
-void* call(Wrapper* w, uint32_t flags) {
+void* call(hkcdPlanarEntity* w, uint32_t flags) {
     return w->hkcdPlanarEntity_scalar_deleting_dtor(flags);
 }
 }   // namespace ns_hkcdPlanarEntity_scalar_deleting_dtor

@@ -247,8 +247,8 @@ struct StringNodeRef {
   }
 };
 struct DisplayObjectMember {
-  StringNodeRef name;
-  Scaleform::GFx::Value value;
+  StringNodeRef Key;
+  Scaleform::GFx::Value mValue;
 };
 
 class BSGFxObject : public Scaleform::GFx::Value {
@@ -262,11 +262,11 @@ class BSGFxDisplayObject : public BSGFxObject {
 public:
   // Layout from the listing (0x110 bytes; strings at +0xe0 and +0xe8, member array at +0xf8, count at +0x100).
   struct DisplayObjectInit {
-    __declspec(align(16)) char InitDisplayInfo[224];
+    __declspec(align(16)) char initDisplayInfo[224];
     BSFixedStringCS symbolName, instanceName;
     int depth;
     DisplayObjectMember *data;
-    size_t size, capacity;
+    size_t size, initArgs_Data_Policy;
     DisplayObjectInit(const char *);
     __forceinline ~DisplayObjectInit() {
       DisplayObjectMember *member = data + size - 1;
@@ -289,7 +289,7 @@ public:
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
   char ShaderFX[56];
-  BSTArray<BSGFxShaderFXTarget *> ShaderFXObjects;
+  BSTArray<BSGFxShaderFXTarget *> ShaderFXObjectsA;
   unsigned colors[2];
 };
 
@@ -404,9 +404,9 @@ void HUDCompassBase::ProcessCompassMarkerFunctor() {
       ++uiOtherCount;
   }
   while (QuestMarkersA.size < uiQuestCount)
-    ShaderFXObjects.Add(&QuestMarkerHolder_mc.AddChild(QuestMarkersA, DisplayObjectInit("CompassMarkerWidget")));
+    ShaderFXObjectsA.Add(&QuestMarkerHolder_mc.AddChild(QuestMarkersA, DisplayObjectInit("CompassMarkerWidget")));
   while (OtherMarkersA.size < uiOtherCount)
-    ShaderFXObjects.Add(&OtherMarkerHolder_mc.AddChild(OtherMarkersA, DisplayObjectInit("CompassMarkerWidget")));
+    ShaderFXObjectsA.Add(&OtherMarkerHolder_mc.AddChild(OtherMarkersA, DisplayObjectInit("CompassMarkerWidget")));
 
   MarkerPool questMarkerPoolA(QuestMarkersA.size);
   for (std::unique_ptr<HUDCompassMarker> &rspMarker : QuestMarkersA)

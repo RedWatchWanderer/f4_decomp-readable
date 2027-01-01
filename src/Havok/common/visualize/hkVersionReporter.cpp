@@ -51,23 +51,23 @@ public:
 struct hkDisplaySerializeIStream : hkIArchive {};
 
 // Character array with an inline buffer; the high bit of m_capacity marks it.
-struct HkCharArray {
+struct hkInplaceArray_char_4096 {
     char* m_data;
     int m_size;
-    int m_capacity;
-    char m_inline[0x1000];
+    int m_capacityAndFlags;
+    char m_storage[0x1000];
 };
 
-inline void initArray(HkCharArray& array) {
-    array.m_data = array.m_inline;
+inline void initArray(hkInplaceArray_char_4096& array) {
+    array.m_data = array.m_storage;
     array.m_size = 0;
-    array.m_capacity = 0x80001000;
+    array.m_capacityAndFlags = 0x80001000;
 }
 
-inline void releaseArray(HkCharArray& array) {
+inline void releaseArray(hkInplaceArray_char_4096& array) {
     array.m_size = 0;
-    if (array.m_capacity >= 0) {
-        reinterpret_cast<hkMemoryAllocator&>(hkContainerHeapAllocator_s_alloc).bufFree(array.m_data, array.m_capacity & 0x3fffffff);
+    if (array.m_capacityAndFlags >= 0) {
+        reinterpret_cast<hkMemoryAllocator&>(hkContainerHeapAllocator_s_alloc).bufFree(array.m_data, array.m_capacityAndFlags & 0x3fffffff);
     }
 }
 
@@ -80,7 +80,7 @@ extern "C" intptr_t hkVersionReporter_receiveVersionInformation_hkDisplaySeriali
     hkStringPtr& compilerString)
 {
     char pad[16] = {};
-    HkCharArray buffer;
+    hkInplaceArray_char_4096 buffer;
     int scratch;
 
     chunkStream.readArrayGeneric(&scratch, 4, 1);
@@ -108,7 +108,7 @@ extern "C" intptr_t hkVersionReporter_receiveVersionInformation_hkDisplaySeriali
         chunkStream.readArrayGeneric(&scratch, 2, 1);
         const int compilerLength = static_cast<unsigned short>(scratch);
         const int compilerUsed = compilerLength + 1;
-        const int capacity = buffer.m_capacity & 0x3fffffff;
+        const int capacity = buffer.m_capacityAndFlags & 0x3fffffff;
         if (capacity < compilerUsed) {
             const int doubled = capacity + capacity;
             const int reserveCount = compilerUsed < doubled ? doubled : compilerUsed;

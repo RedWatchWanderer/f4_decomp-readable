@@ -98,11 +98,11 @@ class ExtraAnimGraphPreload : public BSExtraData {
 class ExtraDataList {
   public:
     void *refState;
-    BaseExtraList kExtraData;
-    BSReadWriteLock kExtraRWLock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
     void AddExtra(BSExtraData *extra) {
-        BSAutoLock<BSReadWriteLock, WritePolicy> guard(kExtraRWLock);
-        kExtraData.AddExtra(extra);
+        BSAutoLock<BSReadWriteLock, WritePolicy> guard(ExtraRWLock);
+        ExtraData.AddExtra(extra);
     }
 };
 template <class T> struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -122,7 +122,7 @@ class TESObjectARMO : public TESForm {
 class TESRace : public TESForm {
   public:
     char raceData[0x60 - sizeof(TESForm)];
-    TESObjectARMO *pSkin;
+    TESObjectARMO *pFormSkin;
 };
 class BGSInventoryItem {
   public:
@@ -152,17 +152,17 @@ class Actor : public TESObjectREFR {
 };
 extern Actor *TESObjectREFR_pPlayerRefr;
 struct QueueAddonsFunctor {
-    ModelQueue &queuedModel;
-    SEX sex;
-    bool player;
-    QueueAddonsFunctor(ModelQueue &q, SEX s, bool p) : queuedModel(q), sex(s), player(p) {}
+    ModelQueue &rQueuedModel;
+    SEX eSex;
+    bool bPlayer;
+    QueueAddonsFunctor(ModelQueue &q, SEX s, bool p) : rQueuedModel(q), eSex(s), bPlayer(p) {}
 };
 struct InventoryVisitor {
     QueueAddonsFunctor &queue;
 };
 struct ContainerVisitor {
-    BGSInventoryItem &item;
-    InventoryVisitor &visitor;
+    BGSInventoryItem &ritem;
+    InventoryVisitor &arFunctor;
 };
 extern void UnloadPowerArmorPreloadData(Actor &) throw();
 extern int QueueAddonsFunctor_operator_call(QueueAddonsFunctor *, const TESObjectARMO::ArmorAddon &) throw();
@@ -177,7 +177,7 @@ void PreloadSwitchFromPowerArmor(Actor &arWearer, TESObjectREFR &arArmorFurnitur
     preload->spQueuedFile = new QueuedFile(Immediate, 0, true);
     ModelQueue queuedModel(Immediate, preload->spQueuedFile.ptr);
     QueueAddonsFunctor queueAddonsFunctor(queuedModel, arWearer.GetSex(), &arWearer == TESObjectREFR_pPlayerRefr);
-    if (TESObjectARMO *skin = arWearer.pRace->pSkin) {
+    if (TESObjectARMO *skin = arWearer.pRace->pFormSkin) {
         ItemArray<TESObjectARMO::ArmorAddon> *addons = &skin->ModelArray;
         if (addons) {
             for (auto it = addons->begin(), end = addons->end(); it != end; ++it)

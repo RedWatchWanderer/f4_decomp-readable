@@ -9,13 +9,13 @@
 
 // @f4 0x1413edca0  game/script/bindings/BGSTESFloraBindings.cpp:20
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 41 as "Flora".  src: STRING "Flora"
 void GameScript_BindTESFloraTypeToScript(Holder* holder)
 {
-    holder->sink->Report(41, "Flora");
+    holder->pPtr->Report(41, "Flora");
 }
 
 // @f4 0x142ada720  bsscript/bsscriptconstants.h:46

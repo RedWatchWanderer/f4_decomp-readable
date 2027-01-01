@@ -56,31 +56,31 @@ bool HolderStub::Expression_lambda_3763db3e_operator_call(layout::HandleListHead
 // @f4 0x1404c49e0  shared/tesforms/gameplay/expression.cpp:183
 struct IntField
 {
-    int value;
+    int m_ExpressionError;
 };
 
 // Stores a new value in the field this object starts with.
 void CExpression_SetError(IntField* self, int value)
 {
-    self->value = value;
+    self->m_ExpressionError = value;
 }
 
 // @f4 0x1404c49f0  shared/tesforms/gameplay/expression.cpp:167
 struct Object
 {
-	volatile unsigned int u0;
+	volatile unsigned int m_ExpressionError;
 	char pad04[0x500];
-	volatile unsigned int u504;
+	volatile unsigned int m_charStack_top;
 	char pad508[0x100];
-	volatile unsigned int u608;
+	volatile unsigned int m_operandStack_top;
 };
 
 
 Object* CExpression_ctor(Object* apThis)
 {
-	apThis->u504 = 0xffffffff;
-	apThis->u608 = 0xffffffff;
-	apThis->u0 = 0;
+	apThis->m_charStack_top = 0xffffffff;
+	apThis->m_operandStack_top = 0xffffffff;
+	apThis->m_ExpressionError = 0;
 	return apThis;
 }
 
@@ -534,10 +534,10 @@ namespace ns_Expression_lambda_28ce16ee_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -547,10 +547,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool Expression_lambda_28ce16ee_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }

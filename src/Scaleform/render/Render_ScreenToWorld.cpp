@@ -23,30 +23,30 @@ struct MatrixRow
 
 struct Matrix3x4
 {
-    MatrixRow rows[3];
+    MatrixRow M[3];
 };
 
 struct Matrix4x4
 {
-    MatrixRow rows[4];
+    MatrixRow M[4];
 
     Matrix4x4* Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld(const Matrix3x4& source);
 };
 
 Matrix4x4* Matrix4x4::Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld(const Matrix3x4& m)
 {
-    rows[0].CopyFrom(m.rows[0]);
-    rows[1].CopyFrom(m.rows[1]);
-    rows[2].x = m.rows[2].x;
-    rows[2].y = m.rows[2].y;
-    rows[2].z = m.rows[2].z;
+    M[0].CopyFrom(m.M[0]);
+    M[1].CopyFrom(m.M[1]);
+    M[2].x = m.M[2].x;
+    M[2].y = m.M[2].y;
+    M[2].z = m.M[2].z;
     uint32_t translationZ;
-    memcpy(&translationZ, &m.rows[2].w, sizeof(translationZ));
-    rows[3].w = 1.0f;
-    memcpy(&rows[2].w, &translationZ, sizeof(translationZ));
-    rows[3].x = 0.0f;
-    rows[3].y = 0.0f;
-    rows[3].z = 0.0f;
+    memcpy(&translationZ, &m.M[2].w, sizeof(translationZ));
+    M[3].w = 1.0f;
+    memcpy(&M[2].w, &translationZ, sizeof(translationZ));
+    M[3].x = 0.0f;
+    M[3].y = 0.0f;
+    M[3].z = 0.0f;
     return this;
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Matrix3x4_Render_ScreenToWorld
@@ -56,7 +56,7 @@ namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld {
 // src: reasoned name; a constructor filling a row-major 4x4 float matrix from 16 values, returning this.
 struct Matrix4x4
 {
-    float m[4][4];
+    float M[4][4];
 
     Matrix4x4(float m00, float m01, float m02, float m03,
               float m10, float m11, float m12, float m13,
@@ -69,10 +69,10 @@ Matrix4x4::Matrix4x4(float v1, float v2, float v3, float v4,
                      float v9, float v10, float v11, float v12,
                      float v13, float v14, float v15, float v16)
 {
-    m[0][0] = v1; m[0][1] = v2; m[0][2] = v3; m[0][3] = v4;
-    m[1][0] = v5; m[1][1] = v6; m[1][2] = v7; m[1][3] = v8;
-    m[2][0] = v9; m[2][1] = v10; m[2][2] = v11; m[2][3] = v12;
-    m[3][0] = v13; m[3][1] = v14; m[3][2] = v15; m[3][3] = v16;
+    M[0][0] = v1; M[0][1] = v2; M[0][2] = v3; M[0][3] = v4;
+    M[1][0] = v5; M[1][1] = v6; M[1][2] = v7; M[1][3] = v8;
+    M[2][0] = v9; M[2][1] = v10; M[2][2] = v11; M[2][3] = v12;
+    M[3][0] = v13; M[3][1] = v14; M[3][2] = v15; M[3][3] = v16;
 }
 }   // namespace ns_Scaleform_Render_Matrix4x4_float_ctor_Render_ScreenToWorld
 
@@ -269,15 +269,15 @@ struct Arg1;
 
 struct Localm18
 {
-	float f0;
-	float f4;
+	float x;
+	float y;
 	char pad08[0x8];
 };
 
 struct Arg1
 {
-	float f0;
-	float f4;
+	float x;
+	float y;
 };
 
 void Scaleform_Render_ScreenToWorld_GetWorldPoint_Point3(unsigned __int64, void*);
@@ -286,10 +286,10 @@ void Scaleform_Render_ScreenToWorld_GetWorldPoint_Point(unsigned __int64 auiArg0
 {
 	Localm18 kLocalm18;
 	Scaleform_Render_ScreenToWorld_GetWorldPoint_Point3(auiArg0, &kLocalm18);
-	float v0 = kLocalm18.f0;
-	float v1 = kLocalm18.f4;
-	apArg1->f0 = v0;
-	apArg1->f4 = v1;
+	float v0 = kLocalm18.x;
+	float v1 = kLocalm18.y;
+	apArg1->x = v0;
+	apArg1->y = v1;
 }
 
 // @f4 0x14239d500  Scaleform/render/Render_Matrix4x4.h:337

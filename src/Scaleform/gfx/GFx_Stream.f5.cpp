@@ -29,7 +29,7 @@ struct Stream
     uint8_t unk59[7];
     uint8_t* pBuffer;
     uint32_t BufferSize;
-    uint8_t inlineBuffer[0x200];
+    uint8_t BuiltinBuffer[0x200];
     bool PopulateBuffer(int32_t requested);
 };
 
@@ -85,9 +85,9 @@ bool Stream::PopulateBuffer(int32_t size)
     }
     else
     {
-        stream->pBuffer = stream->inlineBuffer;
+        stream->pBuffer = stream->BuiltinBuffer;
         stream->BufferSize = 0x200;
-        memset(stream->inlineBuffer, 0, 0x200);
+        memset(stream->BuiltinBuffer, 0, 0x200);
         stream->Pos = 0;
         stream->DataSize = stream->BufferSize;
         stream->FilePos += stream->BufferSize;

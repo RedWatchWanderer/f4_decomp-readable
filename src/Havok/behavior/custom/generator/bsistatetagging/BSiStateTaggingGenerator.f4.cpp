@@ -25,12 +25,12 @@ class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 public:
     hkbGenerator(hkbNodeType type) : hkbNode(type) {
-        taggedSlot = 0;
+        m_syncInfo = 0;
         flags |= 1;
     }
 
-    hkbGeneratorPartitionInfo partitionInfo;  // 0x50
-    hkbGeneratorSyncInfo* taggedSlot;                          // 0x78
+    hkbGeneratorPartitionInfo m_partitionInfo;  // 0x50
+    hkbGeneratorSyncInfo* m_syncInfo;                          // 0x78
 };
 
 // src: PDB 1.10.155
@@ -39,12 +39,12 @@ public:
     BSiStateTaggingGenerator();
 
     unsigned char reserved[0x10];  // 0x80
-    hkbGenerator* stateA;                  // 0x90
+    hkbGenerator* m_pDefaultGenerator;                  // 0x90
     void* stateB;                  // 0x98
 };
 
 BSiStateTaggingGenerator::BSiStateTaggingGenerator()
     : hkbGenerator(HKB_NODE_TYPE_STATE_TAG) {
-    stateA = 0;
+    m_pDefaultGenerator = 0;
     stateB = 0;
 }

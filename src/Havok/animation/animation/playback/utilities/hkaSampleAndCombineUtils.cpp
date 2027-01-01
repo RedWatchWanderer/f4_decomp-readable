@@ -243,14 +243,14 @@ public:
     };
 
     static __forceinline hkMonitorStream& getInstance() { return *hkMonitorStream__m_instance.getData(); }
-    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinusReserve; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
     __forceinline char* getEnd() { return m_end; }
     __forceinline void setEnd(char* ptr) { m_end = ptr; }
 
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusReserve;
+    char* m_capacityMinus16;
     hkBool m_isBufferAllocatedOnTheHeap;
 };
 
@@ -570,13 +570,13 @@ namespace ns_hkArrayBase_float_begin {
 // src: PC_PDB_2019 0x141889c00  hkArrayBase<float>::begin
 struct hkArrayBase
 {
-    float* data;              // 0x00
+    float* m_data;              // 0x00
     const float* begin() const;
 };
 
 const float* hkArrayBase::begin() const
 {
-    return data;
+    return m_data;
 }
 }   // namespace ns_hkArrayBase_float_begin
 

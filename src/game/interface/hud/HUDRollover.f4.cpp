@@ -164,7 +164,7 @@ public:
     void EnableShadedBackground(BackgroundColorTypes type, float alpha);
 
     uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;  // +90
     uint8_t padA8[0x8];
 };
 
@@ -271,8 +271,8 @@ HUDRollover::HUDRollover(const Scaleform::GFx::Value& arFlashObject, const char*
       SecondaryButton(*GetChildElement(this, GFxValue(), "PlayHolotapeButton"))
 {
     BSGFxShaderFXTarget& nameText = RolloverName_tf;
-    shaderFXObjects.Add(&nameText);
-    shaderFXObjects.Add(&ButtonHintbar_mc);
+    ShaderFXObjectsA.Add(&nameText);
+    ShaderFXObjectsA.Add(&ButtonHintbar_mc);
     {
         BSGFxDisplayObjectScopedUpdate update(nameText);
         update.SetVisible(false);
@@ -389,15 +389,15 @@ private:
     void RefreshRolloverIconsFromMappings();
 
     unsigned char displayState[0x510 - sizeof(HUDComponentBase)];
-    BSTValueEventSink<HUDRolloverStateEvent> rolloverEvent;
-    BSTValueEventSink<HUDRolloverIsCrime> crimeEvent;
-    BSTValueEventSink<ControlsRemappedEvent> remapEvent;
+    BSTValueEventSink<HUDRolloverStateEvent> CurrentRolloverState;
+    BSTValueEventSink<HUDRolloverIsCrime> RolloverIsCrime;
+    BSTValueEventSink<ControlsRemappedEvent> ControllerRemappedEvent;
 };
 
 // src: PC_PDB_2019 0x140ab1820
 void HUDRollover::UpdateDisplayObject()
 {
-    const auto currentRollover = rolloverEvent.CopyEventData(kClearPending);
+    const auto currentRollover = CurrentRolloverState.CopyEventData(kClearPending);
     if (currentRollover.pending) {
         if (currentRollover.value.HasValue())
             ShowRollover(currentRollover.value.Get());
@@ -405,11 +405,11 @@ void HUDRollover::UpdateDisplayObject()
             HideRollover();
     }
 
-    const auto currentCrime = crimeEvent.CopyEventData(kClearPending);
+    const auto currentCrime = RolloverIsCrime.CopyEventData(kClearPending);
     if (currentCrime.pending && currentCrime.value.HasValue())
         SetDisplayWarningColor(currentCrime.value.Get());
 
-    const auto remap = remapEvent.CopyEventData(kClearPending);
+    const auto remap = ControllerRemappedEvent.CopyEventData(kClearPending);
     if (remap.pending)
         RefreshRolloverIconsFromMappings();
 
@@ -785,8 +785,8 @@ public:
 
     ~BSTValueEventSink();
 
-    BSTEventValueData eventData;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // Stops listening to the global source; the held value goes with the object.  src: modding community (Buffout 4 PDB)

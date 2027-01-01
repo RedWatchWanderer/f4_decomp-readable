@@ -76,7 +76,7 @@ public:
     virtual ~TESTexture();
     virtual uint32_t GetFormComponentType() const;
     virtual void InitializeDataComponent();
-    void* textureName;
+    void* TextureName;
 };
 // A shared, case-insensitive string.  src: PC_PDB_2019 (class name)
 class BSFixedString {
@@ -195,7 +195,7 @@ class BSFixedString
 public:
 	BSFixedString& operator=(const char* apString);
 
-	const char* pString;
+	const char* pData;
 };
 
 
@@ -277,7 +277,7 @@ public:
     // src: PC_PDB_2019 0x141b41e60
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 
@@ -555,7 +555,7 @@ public:
     // src: PC_PDB_2019 0x1404c43e0
     BSShaderTextureSet() {}
 
-    BSFixedString textures[BSShaderProperty::kTotal];  // src: reasoned name
+    BSFixedString pTextureNames[BSShaderProperty::kTotal];  // src: reasoned name
 };
 
 // src: PC_PDB_2019 (class name)
@@ -699,31 +699,31 @@ public:
   char taskState[7];
   unsigned char priority;
   char queueLinks[0x20];
-  long refCount;
-  void IncRefCount() { _InterlockedIncrement(&refCount); }
+  long iRefCount;
+  void IncRefCount() { _InterlockedIncrement(&iRefCount); }
   void DecRefCount() {
-    unsigned remaining = _InterlockedDecrement(&refCount);
+    unsigned remaining = _InterlockedDecrement(&iRefCount);
     if (!remaining)
       delete this;
   }
 };
 template <class T> struct BSTSmartPointer {
-  T *ptr;
-  explicit BSTSmartPointer(T *value = 0) : ptr(value) {
+  T *pPtr;
+  explicit BSTSmartPointer(T *value = 0) : pPtr(value) {
     if (value)
       value->IncRefCount();
   }
   ~BSTSmartPointer() {
-    T *old = ptr;
+    T *old = pPtr;
     if (old)
       old->DecRefCount();
   }
   void Set(T *value) {
-    if (value != ptr) {
-      T *old = ptr;
+    if (value != pPtr) {
+      T *old = pPtr;
       if (value)
         value->IncRefCount();
-      ptr = value;
+      pPtr = value;
       if (old)
         old->DecRefCount();
     }
@@ -760,13 +760,13 @@ public:
   BSAutoQueuedResourceCollection(IO_TASK_PRIORITY priority, QueuedFile *parent)
       : pParent(parent), ePriority(priority) {}
   virtual ~BSAutoQueuedResourceCollection() {
-    if (spCollection.ptr)
-      QueuedFile_QueueMe(spCollection.ptr);
+    if (spCollection.pPtr)
+      QueuedFile_QueueMe(spCollection.pPtr);
   }
   T *operator->() {
-    if (!spCollection.ptr)
+    if (!spCollection.pPtr)
       spCollection.Set(new T(ePriority, pParent));
-    return spCollection.ptr;
+    return spCollection.pPtr;
   }
 };
 
@@ -777,7 +777,7 @@ struct MemoryContext {
     ~MemoryContext() { etMemContextS = previous; }
 };
 namespace BSResource { struct ID { unsigned uiFile, uiExt, uiDir; }; }
-struct TESTexture { void *vtable; BSFixedString filename; };
+struct TESTexture { void *vtable; BSFixedString TextureName; };
 extern const char *BSFixedString_QString(const BSFixedString *);
 extern BSTSmartPointer<BSTextureDB::QueuedHandles> const &BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(void *);
 extern void BSTextureDB_QueuedHandles_AddRequest_BSResource(void *, const BSResource::ID &, bool, bool, unsigned, bool, bool, bool);
@@ -803,13 +803,13 @@ void BGSTextureSet::QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile *apP
             unsigned level = ModelLoader_uiTextureLoadLevel;
             BSTextureDB_QueuedHandles_AddRequest_BSResource(queuedTextures.operator->(), TextureFileIDA[i], false, i == 4, level, false, srgb, true);
         } else {
-            const char *pfilename = BSFixedString_QString(&TexturesA[i].filename);
+            const char *pfilename = BSFixedString_QString(&TexturesA[i].TextureName);
             if (pfilename && *pfilename) {
                 char path[260];
                 strcpy_s(path, sizeof(path), "Data\\Textures\\");
                 strcat_s(path, sizeof(path), pfilename);
                 unsigned level = ModelLoader_uiTextureLoadLevel;
-                BSTextureDB_QueuedHandles_AddRequest_char(BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&queuedTextures).ptr, path, true, i == 4, level, false, srgb, true);
+                BSTextureDB_QueuedHandles_AddRequest_char(BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&queuedTextures).pPtr, path, true, i == 4, level, false, srgb, true);
             }
         }
     }

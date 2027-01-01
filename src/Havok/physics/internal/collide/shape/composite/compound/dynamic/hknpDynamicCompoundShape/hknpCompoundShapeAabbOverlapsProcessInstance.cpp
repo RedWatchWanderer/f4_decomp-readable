@@ -272,7 +272,7 @@ struct Tree
 
 struct hknpCompoundShapeAabbOverlapsProcessInstanceData
 {
-    hkAabb m_aabb;
+    hkAabb m_transformedAabb;
     hknpCollisionQueryContext* m_queryContext;
     const hknpAabbQuery* m_query;
     const hknpShapeQueryInfo* m_queryShapeInfo;
@@ -332,16 +332,16 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
         {
             hkTransformf invTransform;
             instanceValue.getFullTransformInverse(invTransform);
-            hkAabbUtil::calcAabb(invTransform, output->m_aabb, hkSimdFloat32::getConstant<HK_QUADREAL_0>(), subQuery.m_aabb);
+            hkAabbUtil::calcAabb(invTransform, output->m_transformedAabb, hkSimdFloat32::getConstant<HK_QUADREAL_0>(), subQuery.m_aabb);
         }
         else if (instanceValue.getFlags() & hknpShapeInstance::HAS_ROTATION)
         {
-            hkAabbUtil::transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_aabb, subQuery.m_aabb);
+            hkAabbUtil::transformAabbIntoLocalSpace(instanceValue.getTransform(), output->m_transformedAabb, subQuery.m_aabb);
         }
         else
         {
-            subQuery.m_aabb.m_min.setSub(output->m_aabb.m_min, instanceValue.getTransform().getTranslation());
-            subQuery.m_aabb.m_max.setSub(output->m_aabb.m_max, instanceValue.getTransform().getTranslation());
+            subQuery.m_aabb.m_min.setSub(output->m_transformedAabb.m_min, instanceValue.getTransform().getTranslation());
+            subQuery.m_aabb.m_max.setSub(output->m_transformedAabb.m_max, instanceValue.getTransform().getTranslation());
         }
 
         hknpShapeQueryInfo targetChildShapeInfo(*output->m_targetShapeInfo);
@@ -371,7 +371,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             {
                 nmpRadius.mul(instanceValue.m_scale.horizontalMin<3>());
             }
-            nmp = output->m_aabb;
+            nmp = output->m_transformedAabb;
             nmp.expandBy(nmpRadius);
         }
         nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);

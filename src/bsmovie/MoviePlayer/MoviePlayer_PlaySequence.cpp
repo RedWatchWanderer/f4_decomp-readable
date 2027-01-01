@@ -25,7 +25,7 @@ struct MovieMemoryContext {
     MovieMemoryContext() : previous(etMemContextS) { etMemContextS = 70; }
     ~MovieMemoryContext() { etMemContextS = previous; }
 };
-struct BSSemaphore { void* handle; };
+struct BSSemaphore { void* hSemaphore; };
 class MoviePlayer {
 public:
     virtual ~MoviePlayer();
@@ -99,7 +99,7 @@ void MoviePlayer::PlaySequence(char* apString) throw()
         hSequenceThreadHandle = 0;
     unsigned long currentThread = GetCurrentThreadId();
     if (currentThread != GetMainThreadID() && !bBinkOpenSignaled) {
-        ReleaseSemaphore(OpenBinkSema.handle, 1, 0);
+        ReleaseSemaphore(OpenBinkSema.hSemaphore, 1, 0);
         bBinkOpenSignaled = true;
     }
     UnlockRenderer();

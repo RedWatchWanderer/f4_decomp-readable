@@ -26,14 +26,14 @@ public:
     long m_uiRefCount;
 };
 
-class NiPointerRoot
+class NiPointer_NiAVObject
 {
     NiAVObject* m_pObject;
 
 public:
-    NiPointerRoot() : m_pObject(nullptr) {}
+    NiPointer_NiAVObject() : m_pObject(nullptr) {}
 
-    NiPointerRoot& operator=(decltype(nullptr))
+    NiPointer_NiAVObject& operator=(decltype(nullptr))
     {
         NiAVObject* previous = m_pObject;
         if (previous != nullptr)
@@ -87,7 +87,7 @@ class NiPick
     bool m_bFrontOnly;
     bool m_bObserveAppCullFlag;
     unsigned char m_pad0[6];
-    NiPointerRoot m_spRoot;
+    NiPointer_NiAVObject m_spRoot;
     Results m_pickResults;
     void* m_pLastAddedRecord;
     bool m_bReturnTexture;
@@ -127,7 +127,7 @@ extern "C" void NiPick_Results_dtor(void* self);
 
 struct NiAVObject {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct NiPick {
@@ -140,7 +140,7 @@ extern "C" void NiPick_dtor(NiPick* self)
     NiPick_Results_dtor(reinterpret_cast<uint8_t*>(self) + 0x20);
     NiAVObject* p = self->m_spRoot;
     if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
+        if (_InterlockedDecrement(&p->m_uiRefCount) == 0) {
             typedef void (*ReleaseFn)(NiAVObject*);
             ReleaseFn fn = reinterpret_cast<ReleaseFn>(p->vtable[1]);
             fn(p);
@@ -247,28 +247,28 @@ public:
     bool m_bFrontOnly;                  // 10
     bool m_bObserveAppCullFlag;         // 11
     NiPointer<NiAVObject> m_spRoot;     // 18
-    Results m_kPickResults;             // 20
+    Results m_pickResults;             // 20
 };
 
 bool NiPick::PickObjects(const NiPoint3& kOrigin, const NiPoint3& kDir, bool bAppend)
 {
     if (!bAppend)
     {
-        m_kPickResults.ClearArray(false);
+        m_pickResults.ClearArray(false);
     }
 
     bool bRet = NiCollisionTraversals::FindIntersections(kOrigin, kDir, *this, m_spRoot);
-    if (bRet && m_kPickResults.GetSize() > 0)
+    if (bRet && m_pickResults.GetSize() > 0)
     {
-        if (m_eSortType != NO_SORT && m_eIntersectType != BOUND_INTERSECT && m_kPickResults.GetSize() > 1)
+        if (m_eSortType != NO_SORT && m_eIntersectType != BOUND_INTERSECT && m_pickResults.GetSize() > 1)
         {
             if (m_ePickType == FIND_ALL)
             {
-                m_kPickResults.SortResults();
+                m_pickResults.SortResults();
             }
             else
             {
-                m_kPickResults.FindClosest();
+                m_pickResults.FindClosest();
             }
         }
         return true;
@@ -356,13 +356,13 @@ void NiPick::Results::SortResults()
 
 // @f4 0x141bdbb90  gamebryo/corelibs/nimain/NiTArray.inl:19
 namespace ns_NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_ctor {
-struct NiPickRecordArray {
+struct NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record {
     const void* const* vtable;
-    void** data;
-    uint16_t capacity;
-    uint16_t firstFreeEntry;
-    uint16_t effectiveSize;
-    uint16_t growBy;
+    void** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 };
 
 extern const void* const NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_vftable[];
@@ -370,20 +370,20 @@ extern const void* const NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Rec
 extern "C" void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned int bytes);
 
 // src: PC_PDB_2019 0x141bdbb90
-NiPickRecordArray* NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_ctor(NiPickRecordArray* array, unsigned int uiMaxSize, unsigned int uiGrowBy)
+NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record* NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_ctor(NiTArray_NiPick_Record_ptr_NiTScrapHeapInterface_NiPick_Record* array, unsigned int uiMaxSize, unsigned int uiGrowBy)
 {
-    array->capacity = static_cast<uint16_t>(uiMaxSize);
+    array->m_usMaxSize = static_cast<uint16_t>(uiMaxSize);
     array->vtable = NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_vftable;
     uint32_t zero = 0;
-    array->growBy = static_cast<uint16_t>(uiGrowBy);
-    array->firstFreeEntry = static_cast<uint16_t>(zero);
-    array->effectiveSize = static_cast<uint16_t>(zero);
+    array->m_usGrowBy = static_cast<uint16_t>(uiGrowBy);
+    array->m_usSize = static_cast<uint16_t>(zero);
+    array->m_usESize = static_cast<uint16_t>(zero);
     if (static_cast<uint16_t>(uiMaxSize)) {
         unsigned int count = static_cast<uint16_t>(uiMaxSize);
         unsigned int bytes = count + count + count + count + count + count + count + count;
-        array->data = static_cast<void**>(NiBSScrapAdapter_AllocateFromBSScrap(bytes));
+        array->m_pBase = static_cast<void**>(NiBSScrapAdapter_AllocateFromBSScrap(bytes));
     } else {
-        array->data = reinterpret_cast<void**>(zero);
+        array->m_pBase = reinterpret_cast<void**>(zero);
     }
     return array;
 }
@@ -460,32 +460,32 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 // Two reference-counted pointers, at +0 and +0x30; NiPick_Record_dtor releases both, the one at +0x30 first.
 struct Record
 {
-	NiPointer<NiRefObject> m_first;   // 00
+	NiPointer<NiRefObject> m_spObject;   // 00
 	void* m_unk08;                    // 08
 	void* m_unk10;                    // 10
 	void* m_unk18;                    // 18
 	void* m_unk20;                    // 20
 	void* m_unk28;                    // 28
-	NiPointer<NiRefObject> m_second;  // 30
+	NiPointer<NiRefObject> m_spProxyParent;  // 30
 
 	void NiPick_Record_dtor();
 };
 
 void Record::NiPick_Record_dtor()
 {
-	m_second.Release();
-	m_first.Release();
+	m_spProxyParent.Release();
+	m_spObject.Release();
 }
 }   // namespace ns_NiPick_Record_dtor
 
@@ -693,12 +693,12 @@ struct NiRefObject
 {
     virtual void vf0();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct Record
 {
-    NiRefObject* first;
+    NiRefObject* m_spObject;
 };
 
 struct NiPick
@@ -719,11 +719,11 @@ void NiPick::Results::ClearArray(bool release)
     {
         Record* record = (*(Record***)(this + 8))[i];
 
-        NiRefObject* first = record->first;
+        NiRefObject* first = record->m_spObject;
         if (first)
         {
-            record->first = 0;
-            long count0 = _InterlockedDecrement(&first->refCount);
+            record->m_spObject = 0;
+            long count0 = _InterlockedDecrement(&first->m_uiRefCount);
             if (count0 == 0)
                 first->DeleteThis();
         }
@@ -732,7 +732,7 @@ void NiPick::Results::ClearArray(bool release)
         if (second)
         {
             *(NiRefObject**)((uint8_t*)record + 0x30) = 0;
-            if (_InterlockedDecrement(&second->refCount) == 0)
+            if (_InterlockedDecrement(&second->m_uiRefCount) == 0)
                 second->DeleteThis();
         }
 
@@ -741,14 +741,14 @@ void NiPick::Results::ClearArray(bool release)
         second = *(NiRefObject**)((uint8_t*)record + 0x30);
         if (second)
         {
-            if (_InterlockedDecrement(&second->refCount) == 0)
+            if (_InterlockedDecrement(&second->m_uiRefCount) == 0)
                 second->DeleteThis();
         }
 
-        first = record->first;
+        first = record->m_spObject;
         if (first)
         {
-            if (_InterlockedDecrement(&first->refCount) == 0)
+            if (_InterlockedDecrement(&first->m_uiRefCount) == 0)
                 first->DeleteThis();
         }
 
@@ -779,19 +779,19 @@ public:
 };
 
 struct ObservedLayout1 {
-    uint64_t field0;
+    uint64_t m_spObject;
     uint8_t unknown8[40];
-    uint64_t field30;
+    uint64_t m_spProxyParent;
 };
 
 void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t pObject)
 {
-    const uint64_t value131 = typed1->field0;
+    const uint64_t value131 = typed1->m_spObject;
     if (!(value131 == pObject)) {
         if (!(pObject == 0)) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pObject)->value);
         }
-        typed1->field0 = pObject;
+        typed1->m_spObject = pObject;
         if (!(value131 == 0)) {
             const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
             if (!(atomicValue381 != 0)) {
@@ -800,9 +800,9 @@ void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t pObject)
             }
         }
     }
-    const uint64_t value501 = typed1->field30;
+    const uint64_t value501 = typed1->m_spProxyParent;
     if (!(value501 == 0)) {
-        typed1->field30 = 0;
+        typed1->m_spProxyParent = 0;
         const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
         if (!(atomicValue671 != 0)) {
             const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value501);
@@ -813,5 +813,5 @@ void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t pObject)
 
 // @f4 0x141bdc1c0  gamebryo/corelibs/nimain/NiTArray.inl:151
 // src: FNV sparse NiTArray SetAt reference; concrete template identity unknown.
-struct Array{void* vptr;void** data;unsigned short capacity,size,occupied,growth;void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(unsigned,void* const&);};
-void Array::NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(unsigned uiIndex,void* const& element){if(uiIndex>=size){size=(unsigned short)(uiIndex+1);if(element)++occupied;}else if(element){if(!data[uiIndex])++occupied;}else if(data[uiIndex])--occupied;data[uiIndex]=element;}
+struct Array{void* vptr;void** m_pBase;unsigned short m_usMaxSize,m_usSize,m_usESize,m_usGrowBy;void NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(unsigned,void* const&);};
+void Array::NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_SetAt(unsigned uiIndex,void* const& element){if(uiIndex>=m_usSize){m_usSize=(unsigned short)(uiIndex+1);if(element)++m_usESize;}else if(element){if(!m_pBase[uiIndex])++m_usESize;}else if(m_pBase[uiIndex])--m_usESize;m_pBase[uiIndex]=element;}

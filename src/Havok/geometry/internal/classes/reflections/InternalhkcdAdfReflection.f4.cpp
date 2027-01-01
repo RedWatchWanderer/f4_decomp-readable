@@ -47,7 +47,7 @@ struct hkcdAdf {
     hkAabb m_domain;                                        // 10
     hkVector4f m_origin;                                    // 30
     hkVector4f m_scale;                                     // 40
-    uint64_t m_resolution;                                  // 50
+    uint64_t m_range;                                  // 50
     hkArray<uint32_t, hkContainerHeapAllocator> m_nodes;    // 58
     hkArray<uint16_t, hkContainerHeapAllocator> m_voxels;   // 68
 };

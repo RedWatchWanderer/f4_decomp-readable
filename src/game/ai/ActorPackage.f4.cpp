@@ -45,9 +45,9 @@ public:
 
 struct ActorPackage
 {
-    BSSpinLock lock;            // 0x00
+    BSSpinLock PackageLock;            // 0x00
     char pad08[8];
-    ActorPackageData* child;     // 0x10
+    ActorPackageData* pData;     // 0x10
 
     void ActorPackage_dtor();
 };
@@ -55,15 +55,15 @@ struct ActorPackage
 void ActorPackage::ActorPackage_dtor()
 {
     {
-        BSAutoLock guard(&lock);
-        ActorPackageData* old = child;
+        BSAutoLock guard(&PackageLock);
+        ActorPackageData* old = pData;
         if (old)
         {
-            child = 0;
+            pData = 0;
             delete old;
         }
     }
-    if (child)
-        child->ClearProcedureExecState();
+    if (pData)
+        pData->ClearProcedureExecState();
 }
 }   // namespace ns_ActorPackage_dtor

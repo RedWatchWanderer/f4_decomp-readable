@@ -50,7 +50,7 @@ public:
 
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    uint64_t uiUnknown08;   // meaning unknown
+    uint64_t SourceFiles;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
     uint64_t uiUnknown18;   // meaning unknown
 };

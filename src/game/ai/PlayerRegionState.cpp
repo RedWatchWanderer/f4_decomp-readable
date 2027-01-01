@@ -35,7 +35,7 @@ namespace ns_PlayerRegionState_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -47,11 +47,11 @@ bool PlayerRegionState_lambda_4b841932_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -129,13 +129,13 @@ public:
     char unk00[0x18];
     Data entries;  // 18
     char unk30[0x38];
-    BSReadWriteLock lock;     // 68
+    BSReadWriteLock MyDataLock;     // 68
 };
 
 // Visits every entry while holding the read lock.
 void PlayerRegionState::PlayerRegionState_GetRegionSoundsCopy(TableVisitor& arOutSounds)
 {
-    BSAutoReadLock locker(&lock);
+    BSAutoReadLock locker(&MyDataLock);
     entries.BSTArray_CopyTo_TESRegionSound(arOutSounds);
 }
 }   // namespace ns_PlayerRegionState_GetRegionSoundsCopy
@@ -160,7 +160,7 @@ extern "C" {
 }
 
 struct PendingItem {
-    void* item;
+    void* pEntry;
 };
 
 struct Source {
@@ -169,7 +169,7 @@ struct Source {
 
 bool PlayerRegionState_lambda_5475a809_operator_call(Source* self, PendingItem* pending)
 {
-    void* item = pending->item;
+    void* item = pending->pEntry;
     uint32_t id = self->id;
     if (!item) return false;
     BSResource_Streamer_RescheduleEntry_BSAnimationDBData(&((char*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB)[0x200], item, id);
@@ -226,8 +226,8 @@ namespace ns_PlayerRegionState_lambda_917d5d84_helper_func_cdecl {
 struct Asset
 {
     void* vtable;
-    uint32_t referenceCount;
-    volatile uint32_t flags;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 struct AssetRegistry;
@@ -242,11 +242,11 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(AssetRegistry** registry, 
 
 inline void NotifyChangedAsset(Asset* asset, AssetManager* manager)
 {
-    const uint32_t kind = asset->flags & 0x70000000u;
+    const uint32_t kind = asset->Ctrl & 0x70000000u;
     if (kind == 0x10000000u || kind == 0x20000000u)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&manager->registry, asset);
-        (void)asset->flags;
+        (void)asset->Ctrl;
     }
 }
 
@@ -403,10 +403,10 @@ struct TESRegion {
 extern "C" bool TESRegionPointList_IsInsideRegion(TESRegionPointList* pointList, const void* testPoint);
 
 // The array of regions to test. src: PDB 1.10.155
-struct RegionArray {
-    TESRegion** data;  // +0x00
+struct BSTArray_TESRegion_ptr {
+    TESRegion** pBuffer;  // +0x00
     char pad08[8];     // +0x08
-    uint32_t size;     // +0x10
+    uint32_t iSize;     // +0x10
 };
 
 // BSTArrayConstIterator<TESRegion*>  src: PDB 1.10.155
@@ -420,23 +420,23 @@ struct RegionIterator {
 
 // `anonymous namespace'::RegionSetIntersectTester  src: PDB 1.10.155
 struct RegionSetIntersectTester {
-    const void* testPoint;  // +0x00
+    const void* rTestPoint;  // +0x00
     bool bInsideARegion;    // +0x08
 };
 
 // BSTArray<TESRegion*,BSTArrayHeapAllocator>::ForEach<RegionSetIntersectTester>  // src: PC_PDB_2019 0x140f027d0
-BSContainer::ForEachResult BSTArray_ForEach_TESRegion(RegionArray* array, RegionSetIntersectTester* functor)
+BSContainer::ForEachResult BSTArray_ForEach_TESRegion(BSTArray_TESRegion_ptr* array, RegionSetIntersectTester* functor)
 {
     RegionIterator it;
     TESRegion** end;
-    if (array->size == 0)
+    if (array->iSize == 0)
         it.p = nullptr;
     else
-        it.p = array->data;
-    if (array->size == 0)
+        it.p = array->pBuffer;
+    if (array->iSize == 0)
         end = nullptr;
     else
-        end = array->data + array->size;
+        end = array->pBuffer + array->iSize;
     if (it.p != end)
     {
         BSContainer::ForEachResult result;
@@ -453,7 +453,7 @@ BSContainer::ForEachResult BSTArray_ForEach_TESRegion(RegionArray* array, Region
                             break;
                         if (entry->next == nullptr && entry->pointList == nullptr)
                             break;
-                        functor->bInsideARegion = TESRegionPointList_IsInsideRegion(entry->pointList, functor->testPoint);
+                        functor->bInsideARegion = TESRegionPointList_IsInsideRegion(entry->pointList, functor->rTestPoint);
                         entry = entry->next;
                     } while (!functor->bInsideARegion);
                 }

@@ -153,29 +153,29 @@ public:
     void operator()(BSFixedString& arMessage) const;
 
 private:
-    const char* pPrefix;
-    uint64_t uiUnused;
-    BSScript::IVirtualMachine& arVM;
-    const GameScript::Internal::DistanceEventData& arData;
+    const char* apLinePrefix;
+    uint64_t aScriptName;
+    BSScript::IVirtualMachine& aVM;
+    const GameScript::Internal::DistanceEventData& __this;
 };
 
 // src: PC_PDB_2019 0x14147bd80
 void lambda_47fb9cba502debe7eadb015ef20a4823::operator()(BSFixedString& arMessage) const
 {
     char buffer[1024];
-    arData.spObject.pPtr->CastToString(buffer, 1024, false);
+    __this.spObject.pPtr->CastToString(buffer, 1024, false);
 
-    BSScript::IObjectHandlePolicy& rPolicy = arVM.GetObjectHandlePolicy();
+    BSScript::IObjectHandlePolicy& rPolicy = aVM.GetObjectHandlePolicy();
     BSFixedString objString1;
     BSFixedString objString2;
-    rPolicy.ConvertHandleToString(arData.uiObjectA, objString1);
-    rPolicy.ConvertHandleToString(arData.uiObjectB, objString2);
+    rPolicy.ConvertHandleToString(__this.uiObjectA, objString1);
+    rPolicy.ConvertHandleToString(__this.uiObjectB, objString2);
 
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> objectName;
-    const float fDistance = sqrtf(arData.fDistanceSquared);
+    const float fDistance = sqrtf(__this.fDistanceSquared);
     const char* pObjectB = objString2.QString();
     const char* pObjectA = objString1.QString();
-    objectName.SPrintF("%s%s registered for distance event between %s and %s at distance: %s %f units", pPrefix, buffer, pObjectA, pObjectB,
-                        arData.iType == 0 ? "less than" : "greater than", fDistance);
+    objectName.SPrintF("%s%s registered for distance event between %s and %s at distance: %s %f units", apLinePrefix, buffer, pObjectA, pObjectB,
+                        __this.iType == 0 ? "less than" : "greater than", fDistance);
     arMessage = objectName.QString();
 }

@@ -15,17 +15,17 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
     float dot(const NiPoint3& p) const { return x*p.x + y*p.y + z*p.z; }
 };
 struct NiMatrix3 {
-    NiPoint3A rows[3];
+    NiPoint3A m_pEntry[3];
     NiPoint3 rotate(const NiPoint3& v) const {
         NiPoint3 r = {
-            v.x*rows[0].x + v.y*rows[1].x + v.z*rows[2].x,
-            v.x*rows[0].y + v.y*rows[1].y + v.z*rows[2].y,
-            v.x*rows[0].z + v.y*rows[1].z + v.z*rows[2].z
+            v.x*m_pEntry[0].x + v.y*m_pEntry[1].x + v.z*m_pEntry[2].x,
+            v.x*m_pEntry[0].y + v.y*m_pEntry[1].y + v.z*m_pEntry[2].y,
+            v.x*m_pEntry[0].z + v.y*m_pEntry[1].z + v.z*m_pEntry[2].z
         };
         return r;
     }
 };
-struct Actor { char referenceData[0xd0]; NiPoint3A position; };
+struct Actor { char referenceData[0xd0]; NiPoint3A data_Location; };
 struct ActorTargetFinder {
     char state[0x10];
     NiPoint3 origin;
@@ -47,7 +47,7 @@ static float clamp(float const& value, float const& low, float const& high) {
 void PlayerMagnetismUtil_ActorTargetFinder_CalculateMagnetism(const ActorTargetFinder& test, float& arfFalloffMult, const NiPoint3& arRotationDelta, Actor* apActor, float afMagnetismFalloffBorder) {
     arfFalloffMult = 1.0f;
     if (apActor && test.bIsValid) {
-        NiPoint3A delta = apActor->position - NiPoint3A(test.origin);
+        NiPoint3A delta = apActor->data_Location - NiPoint3A(test.origin);
         float distance = sqrtf(delta.dot(delta));
         if (distance > fMagnetismFalloffBorderMaxRange_uValue_str) distance = fMagnetismFalloffBorderMaxRange_uValue_str;
         else if (distance < fMagnetismFalloffBorderMinRange_uValue_str) distance = fMagnetismFalloffBorderMinRange_uValue_str;

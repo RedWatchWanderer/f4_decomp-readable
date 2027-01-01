@@ -108,8 +108,8 @@ bool AccumulatingValueModifierEffect_lambda_4b841932_operator_call(void* context
 // src: reasoned layout from these functions: the save buffer (data at +8, capacity at +0x10, size at +0x14)
 struct AccumulatingEffectSaveBuffer {
     void* vtable;
-    char* data;         // 08
-    uint32_t capacity;  // 10
+    char* Buffer;         // 08
+    uint32_t iBufferSize;  // 10
     uint32_t size;      // 14
 };
 
@@ -120,19 +120,19 @@ template <class T>
 inline void AccumulatingEffectWrite(AccumulatingEffectSaveBuffer* buffer, T value)
 {
     uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
+    if (size > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, size);
     }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
+    *reinterpret_cast<T*>(buffer->Buffer + buffer->size) = value;
     buffer->size = size;
 }
 
 // src: RTTI (.?AVAccumulatingValueModifierEffect@@, a ValueModifierEffect); fields from this function
 struct AccumulatingEffectSaveView {
     uint8_t unk00[0xa8];
-    float unkA8;  // A8
-    float unkAC;  // AC
-    float unkB0;  // B0
+    float fAccumulatedMagnitude;  // A8
+    float fMaximumMagnitude;  // AC
+    float fHoldTimer;  // B0
 };
 
 void ActiveEffect_SaveGame(AccumulatingEffectSaveView* effect, AccumulatingEffectSaveBuffer* buffer);  // ActiveEffect's save
@@ -142,9 +142,9 @@ void ActiveEffect_SaveGame(AccumulatingEffectSaveView* effect, AccumulatingEffec
 void AccumulatingValueModifierEffect_SaveGame(AccumulatingEffectSaveView* effect, AccumulatingEffectSaveBuffer* apSaveGameBuffer)
 {
     ActiveEffect_SaveGame(effect, apSaveGameBuffer);
-    AccumulatingEffectWrite(apSaveGameBuffer, effect->unkA8);
-    AccumulatingEffectWrite(apSaveGameBuffer, effect->unkAC);
-    AccumulatingEffectWrite(apSaveGameBuffer, effect->unkB0);
+    AccumulatingEffectWrite(apSaveGameBuffer, effect->fAccumulatedMagnitude);
+    AccumulatingEffectWrite(apSaveGameBuffer, effect->fMaximumMagnitude);
+    AccumulatingEffectWrite(apSaveGameBuffer, effect->fHoldTimer);
 }
 
 // @f4 0x140c4d300  game/magic/AccumulatingValueModifierEffect.cpp:83
@@ -156,27 +156,27 @@ struct AccumulatingValueModifierEffectView {
     void* vtable;
     void* unk008;
     void* unk010;
-    void* unk018;
+    void* HitEffectController_pEffect;
     void* unk020;
     void* unk028;
     void* unk030;
     void* unk038;
-    void* unk040;
-    void* unk048;
-    void* unk050;
-    void* unk058;
-    void* unk060;
-    void* unk068;
-    void* unk070;
+    void* spSourceNode;
+    void* pSpell;
+    void* pEffect;
+    void* pTarget;
+    void* pSource;
+    void* pHitEffects;
+    void* pDisplacementSpell;
     void* unk078;
     void* unk080;
     void* unk088;
     void* unk090;
-    void* unk098;
+    void* pWhichActorValue;
     void* unk0A0;
-    float unkA8;  // A8
-    float unkAC;  // AC
-    float unkB0;  // B0
+    float fAccumulatedMagnitude;  // A8
+    float fMaximumMagnitude;  // AC
+    float fHoldTimer;  // B0
 };
 
 void ActiveEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* buffer);  // the base effect's save
@@ -186,9 +186,9 @@ void ActiveEffect_LoadGame(AccumulatingValueModifierEffectView* effect, Accumula
 void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* apLoadGameBuffer)
 {
     ActiveEffect_LoadGame(effect, apLoadGameBuffer);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &effect->unkA8, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &effect->unkAC, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &effect->unkB0, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &effect->fAccumulatedMagnitude, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &effect->fMaximumMagnitude, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &effect->fHoldTimer, 4, 4);
 }
 
 // @f4 0x140c4d370  game/magic/AccumulatingValueModifierEffect.cpp:294
@@ -217,7 +217,7 @@ public:
 class EffectSetting {
 public:
     char pad[0xd0];
-    int eType;
+    int data_eArchetype;
 };
 
 class ActiveEffect {
@@ -258,7 +258,7 @@ protected:
     char pad0[0x50];
     MagicTarget* pTarget;
     char pad1[0x38];
-    ActorValueInfo* pActorValue;
+    ActorValueInfo* pWhichActorValue;
 };
 
 extern "C" void Actor_SetMaxWardPower(Actor* actor, float max);
@@ -274,7 +274,7 @@ void AccumulatingValueModifierEffect::Start()
     if (this->pTarget) {
         Actor* ptargetActor = this->pTarget->GetTargetAsActor();
         if (ptargetActor) {
-            if (this->pActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pValue) {
+            if (this->pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pValue) {
                 float fMax = -1.0f;
                 ActiveEffectList* pList = this->pTarget->GetActiveEffectList();
                 if (pList) {
@@ -284,7 +284,7 @@ void AccumulatingValueModifierEffect::Start()
                     ActiveEffect** last = pList->end();
                     if (first != last) {
                         for (; first != last; ++first) {
-                            if (*first && (*first)->QEffectSetting()->eType == 0x20) {
+                            if (*first && (*first)->QEffectSetting()->data_eArchetype == 0x20) {
                                 ActiveEffect* pEffect = *first;
                                 if (pEffect->pActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pValue) {
                                     float fLast = pEffect->fMagnitude;
@@ -415,13 +415,13 @@ public:
     Actor* GetTargetAsActor();
 };
 
-struct PlayerSingletonData
+struct ActorValue
 {
     uint8_t unk000[0x270];
-    ActorValueInfo* trackedValue;  // 270
+    ActorValueInfo* pWARD_POWER;  // 270
 };
 
-PlayerSingletonData* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 class AccumulatingValueModifierEffect
 {
@@ -465,35 +465,35 @@ public:
     void ModifyOnUpdate(float delta);
 
     uint8_t unk08[0x50];
-    MagicTarget* target;  // 58
+    MagicTarget* pTarget;  // 58
     uint8_t unk60[0x38];
-    ActorValueInfo* actorValue;  // 98
+    ActorValueInfo* pWhichActorValue;  // 98
     uint8_t unkA0[0x8];
-    float accumulated;   // A8
-    float maximum;       // AC
-    float delayTimer;    // B0
+    float fAccumulatedMagnitude;   // A8
+    float fMaximumMagnitude;       // AC
+    float fHoldTimer;    // B0
 };
 
 void AccumulatingValueModifierEffect::ModifyOnUpdate(float afSecondsElapsed)
 {
-    if (delayTimer > 0.0f) {
-        delayTimer -= afSecondsElapsed;
+    if (fHoldTimer > 0.0f) {
+        fHoldTimer -= afSecondsElapsed;
         return;
     }
-    if (!target)
+    if (!pTarget)
         return;
-    Actor* ptargetActor = target->GetTargetAsActor();
+    Actor* ptargetActor = pTarget->GetTargetAsActor();
     if (!ptargetActor)
         return;
     float fdelta = ActiveEffect_GetMagnitude() * afSecondsElapsed;
-    float fmaxMagnitude = maximum;
-    if (actorValue == BSTSingletonImplicit_ActorValue_QInstance()->trackedValue && ptargetActor->GetMaxWardPower() > 0.0f)
+    float fmaxMagnitude = fMaximumMagnitude;
+    if (pWhichActorValue == BSTSingletonImplicit_ActorValue_QInstance()->pWARD_POWER && ptargetActor->GetMaxWardPower() > 0.0f)
         fmaxMagnitude = ptargetActor->GetMaxWardPower();
-    float current = ptargetActor->valueOwner.GetActorValue(*actorValue);
+    float current = ptargetActor->valueOwner.GetActorValue(*pWhichActorValue);
     if (current + fdelta > fmaxMagnitude)
         fdelta = fmaxMagnitude - current;
     ModifyActorValue(ptargetActor, fdelta, 0);
-    accumulated += fdelta;
+    fAccumulatedMagnitude += fdelta;
 }
 }   // namespace ns_AccumulatingValueModifierEffect_ModifyOnUpdate
 
@@ -613,7 +613,7 @@ namespace ns_AccumulatingValueModifierEffect_lambda_64ec4c27_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -625,11 +625,11 @@ bool AccumulatingValueModifierEffect_lambda_64ec4c27_operator_call(void* context
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -660,7 +660,7 @@ namespace ns_AccumulatingValueModifierEffect_lambda_8bec9e97_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -672,11 +672,11 @@ bool AccumulatingValueModifierEffect_lambda_8bec9e97_operator_call(void* context
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -749,10 +749,10 @@ template <class T, class RefCount>
 class BSTSmartPointer
 {
 public:
-    T* get() const { return pObject; }
-    T* operator->() const { return pObject; }
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -921,9 +921,9 @@ void TESObjectREFR::ActiveEffectList_ForEach_FinishActiveEffectVisitor()
 // @f4 0x140c4de20  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_FindMaxMagnitudeVisitor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -936,19 +936,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_FindMaxMagnitudeVisitor(Node* node, Arg* arg);
+void BSTArray_ForEach_FindMaxMagnitudeVisitor(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_FindMaxMagnitudeVisitor(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FindMaxMagnitudeVisitor
@@ -956,9 +956,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c4de60  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_FinishActiveEffectVisitor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -971,19 +971,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_FinishActiveEffectVisitor(Node* node, Arg* arg);
+void BSTArray_ForEach_FinishActiveEffectVisitor(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_FinishActiveEffectVisitor(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_FinishActiveEffectVisitor
@@ -1025,10 +1025,10 @@ uint32_t FindMaxMagnitudeVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 
 // @f4 0x140c4dfb0  game/magic/AccumulatingValueModifierEffect.cpp:166
 namespace ns_FinishActiveEffectVisitor_operator_call {
-struct Info
+struct EffectSetting
 {
     char pad00[0xd0];
-    uint32_t kind;
+    uint32_t data_eArchetype;
 };
 
 struct Node
@@ -1037,7 +1037,7 @@ struct Node
     uint64_t value;
 };
 
-Info* ActiveEffect_QEffectSetting(Node* node);
+EffectSetting* ActiveEffect_QEffectSetting(Node* node);
 
 struct Ref
 {
@@ -1052,8 +1052,8 @@ int Ref::FinishActiveEffectVisitor_operator_call(Ref* arspEffect)
     int result = 1;
     if (arspEffect->node && node && arspEffect->node != node)
     {
-        uint32_t kind = ActiveEffect_QEffectSetting(arspEffect->node)->kind;
-        if (kind == ActiveEffect_QEffectSetting(node)->kind)
+        uint32_t kind = ActiveEffect_QEffectSetting(arspEffect->node)->data_eArchetype;
+        if (kind == ActiveEffect_QEffectSetting(node)->data_eArchetype)
         {
             bool same = node->value == arspEffect->node->value;
             matched = same;

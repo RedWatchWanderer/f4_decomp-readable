@@ -19,10 +19,10 @@ class TESBoundObject;
 class MagicItem;
 class BGSObjectInstance {
 public:
-  TESBoundObject *object;
-  TBO_InstanceData *data;
+  TESBoundObject *pObject;
+  TBO_InstanceData *spInstanceData;
   ~BGSObjectInstance() {
-    TBO_InstanceData *instance = data;
+    TBO_InstanceData *instance = spInstanceData;
     if (instance && !instance->DecRef())
       delete instance;
   }
@@ -69,8 +69,8 @@ public:
 class EffectSetting {
 public:
   char effectData[0x70];
-  unsigned flags;
-  bool Recovers() const { return ((flags >> 1) & 1) != 0; }
+  unsigned data_iFlags;
+  bool Recovers() const { return ((data_iFlags >> 1) & 1) != 0; }
 };
 class ActiveEffect {
 public:
@@ -80,7 +80,7 @@ public:
   char targetState[0x0c];
   MagicItem *pSpell;
   EffectItem *pEffect;
-  MagicTarget* target;
+  MagicTarget* pTarget;
   TESBoundObject *pSource;
   char castingData[0x28];
   int eCastingSource;
@@ -164,7 +164,7 @@ void ValueModifierEffect::ModifyActorValue(
         {
           BGSObjectInstance equipped;
           used = AIProcess_GetEquippedItem(spcasterActor->pCurrentProcess, &equipped,
-              Actor_GetMagicEquipSlot(spcasterActor, eCastingSource))->object;
+              Actor_GetMagicEquipSlot(spcasterActor, eCastingSource))->pObject;
         }
         if (used == pSource)
           Actor_HandleKillBlowRecharge(spcasterActor, apActor, pSource, pSpell,

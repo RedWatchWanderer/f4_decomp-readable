@@ -48,27 +48,27 @@ public:
     unsigned *words;
     unsigned local;
   };
-  unsigned size;
-  explicit BSBitField(unsigned bits) : words(0), size((bits + 31) >> 5) {
-    if (size > 1) {
-      this->Allocate(size);
+  unsigned uiArraySize;
+  explicit BSBitField(unsigned bits) : words(0), uiArraySize((bits + 31) >> 5) {
+    if (uiArraySize > 1) {
+      this->Allocate(uiArraySize);
       words = this->data;
     }
-    if (size > 1)
-      memset(words, 0, sizeof(unsigned) * size);
+    if (uiArraySize > 1)
+      memset(words, 0, sizeof(unsigned) * uiArraySize);
     else
       local = 0;
   }
   ~BSBitField() {
-    if (size > 1) {
+    if (uiArraySize > 1) {
       void *p = this->data;
       MemoryManager::Instance().Deallocate(p, false);
     }
   }
   void Set(unsigned bit) {
     unsigned word = bit >> 5, shift = bit & 31;
-    if (word < size)
-      (size == 1 ? local : words[word]) |= 1u << shift;
+    if (word < uiArraySize)
+      (uiArraySize == 1 ? local : words[word]) |= 1u << shift;
   }
 };
 
@@ -95,7 +95,7 @@ struct LightVisitor {
   float *value;
 };
 struct LightVisitArgs {
-  LightVisitor *visitor;
+  LightVisitor *arFunctor;
 };
 // The visitor receives the address of the running total through the argument block.
 extern void AIProcess_ForEachEquippedItem_lambda_813b97e1(const AIProcess *, unsigned char,

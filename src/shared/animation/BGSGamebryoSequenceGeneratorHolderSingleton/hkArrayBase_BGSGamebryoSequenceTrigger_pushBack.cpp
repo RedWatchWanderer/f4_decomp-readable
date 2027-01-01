@@ -14,9 +14,9 @@ struct BGSGamebryoSequenceTrigger
 
 struct LocalArray
 {
-    BGSGamebryoSequenceTrigger* data;       // 0x00
-    int size;                   // 0x08
-    uint32_t capacityAndFlags;  // 0x0c
+    BGSGamebryoSequenceTrigger* m_data;       // 0x00
+    int m_size;                   // 0x08
+    uint32_t m_capacityAndFlags;  // 0x0c
 
     void hkArrayBase_BGSGamebryoSequenceTrigger_pushBack(void* allocator, const BGSGamebryoSequenceTrigger* value);
 };
@@ -24,8 +24,8 @@ struct LocalArray
 
 void LocalArray::hkArrayBase_BGSGamebryoSequenceTrigger_pushBack(void* alloc, const BGSGamebryoSequenceTrigger* t)
 {
-    if (size == (int)(capacityAndFlags & 0x3fffffff))
+    if (m_size == (int)(m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, this, 24);
-    new ((PlacementTag*)&data[size]) BGSGamebryoSequenceTrigger(t);
-    ++size;
+    new ((PlacementTag*)&m_data[m_size]) BGSGamebryoSequenceTrigger(t);
+    ++m_size;
 }

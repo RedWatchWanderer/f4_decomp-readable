@@ -21,7 +21,7 @@ public:
 class PlayerCamera {
 public:
   char state[0x168];
-  float fov;
+  float fWorldFOV;
   void ResetFOVToDefaults();
   bool InFirstPerson() const { return QCameraEquals(0); }
 
@@ -97,9 +97,9 @@ bool Script::SetINISettingFunction(const SCRIPT_PARAMETER *apParameters,
           setting->pKey == BSSceneGraph_fDefault1stPersonFOV.pKey) {
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->ResetFOVToDefaults();
         if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->InFirstPerson())
-          BSTSingletonSDMBase_pinstanceS_PlayerCamera->fov = BSSceneGraph_fDefault1stPersonFOV.uValue.f;
+          BSTSingletonSDMBase_pinstanceS_PlayerCamera->fWorldFOV = BSSceneGraph_fDefault1stPersonFOV.uValue.f;
         else
-          BSTSingletonSDMBase_pinstanceS_PlayerCamera->fov = BSSceneGraph_fDefaultWorldFOV.uValue.f;
+          BSTSingletonSDMBase_pinstanceS_PlayerCamera->fWorldFOV = BSSceneGraph_fDefaultWorldFOV.uValue.f;
       }
       break;
     case Setting::kString:

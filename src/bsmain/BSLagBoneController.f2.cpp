@@ -36,13 +36,13 @@ struct AllocationContext
 struct PhysicsConstraintState
 {
     uint8_t constraintData[0x28];
-    float previousLimit;
+    float m_fLastTime;
     uint8_t solverData[0x1c];
-    float orientation[4];
-    float pivot[3];
-    float lowerLimit;
-    float upperLimit;
-    float limitStrength;
+    float LocalRotation[4];
+    float LocalPosition[3];
+    float fLinVelocity;
+    float fRotVelocity;
+    float fMaxDistance;
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -56,22 +56,22 @@ void BSLagBoneController_CopyMembers(PhysicsConstraintState* source, PhysicsCons
     allocationContext.Enter(0x74);
     NiTimeController_CopyMembers(source, clone, context);
 
-    clone->lowerLimit = source->lowerLimit;
-    float upperLimit = source->upperLimit;
+    clone->fLinVelocity = source->fLinVelocity;
+    float upperLimit = source->fRotVelocity;
     if (!(upperLimit < 1.57f))
     {
         upperLimit = 1.57f;
     }
-    clone->upperLimit = upperLimit;
-    clone->limitStrength = source->limitStrength;
-    clone->pivot[0] = source->pivot[0];
-    clone->pivot[1] = source->pivot[1];
-    clone->pivot[2] = source->pivot[2];
-    clone->orientation[0] = source->orientation[0];
-    clone->orientation[1] = source->orientation[1];
-    clone->orientation[2] = source->orientation[2];
-    clone->orientation[3] = source->orientation[3];
-    source->previousLimit = -FLT_MAX;
+    clone->fRotVelocity = upperLimit;
+    clone->fMaxDistance = source->fMaxDistance;
+    clone->LocalPosition[0] = source->LocalPosition[0];
+    clone->LocalPosition[1] = source->LocalPosition[1];
+    clone->LocalPosition[2] = source->LocalPosition[2];
+    clone->LocalRotation[0] = source->LocalRotation[0];
+    clone->LocalRotation[1] = source->LocalRotation[1];
+    clone->LocalRotation[2] = source->LocalRotation[2];
+    clone->LocalRotation[3] = source->LocalRotation[3];
+    source->m_fLastTime = -FLT_MAX;
 
     allocationContext.Leave();
 }
@@ -181,13 +181,13 @@ public:
 
 class NiQuaternion {
 public:
-    float w,x,y,z;
+    float m_fW,m_fX,m_fY,m_fZ;
     void FromRotation(const NiMatrix3&);
     void ToRotation(NiMatrix3&) const;
     void Slerp(float,const NiQuaternion&,const NiQuaternion&);
     void Normalize() {
-        float inv = 1.0f / sqrtf(w*w+x*x+y*y+z*z);
-        w *= inv; x *= inv; y *= inv; z *= inv;
+        float inv = 1.0f / sqrtf(m_fW*m_fW+m_fX*m_fX+m_fY*m_fY+m_fZ*m_fZ);
+        m_fW *= inv; m_fX *= inv; m_fY *= inv; m_fZ *= inv;
     }
 };
 class NiNode;
@@ -224,7 +224,7 @@ public:
     float m_fLastTime;            // 0x28
     float m_fWeightedLastTime;    // 0x2c
     float m_fScaledTime;          // 0x30
-    NiAVObject* m_pTarget;        // 0x38
+    NiAVObject* m_pkTarget;        // 0x38
     NiTimeController* m_spNext;   // 0x40
 };
 
@@ -279,7 +279,7 @@ void BSLagBoneController::Update(NiUpdateData& arUpdateData)
     float fDelta = fTime - fLastTime;
     if (fDelta > 0.0f)
     {
-        NiAVObject* pTarget = m_pTarget;
+        NiAVObject* pTarget = m_pkTarget;
         if (pTarget && pTarget->m_pkParent)
         {
             NiTransform parentWorldT = pTarget->m_pkParent->m_kWorld;

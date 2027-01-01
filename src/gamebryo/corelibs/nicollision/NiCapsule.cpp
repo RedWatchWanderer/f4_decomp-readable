@@ -12,7 +12,7 @@ struct FloatData
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    float value;
+    float m_fRadius;
 
     bool NiCapsule_operator_eq(const FloatData* other) const;
 };
@@ -20,14 +20,14 @@ struct FloatData
 // Equal when the base data is equal and the values are equal.
 bool FloatData::NiCapsule_operator_eq(const FloatData* kCapsule) const
 {
-    if (NiSegment_operator_eq(this, kCapsule) && value == kCapsule->value)
+    if (NiSegment_operator_eq(this, kCapsule) && m_fRadius == kCapsule->m_fRadius)
         return true;
     return false;
 }
 
 // @f4 0x141bfe360  gamebryo/corelibs/nicollision/NiCapsule.cpp:28
 class NiSegment {
-    float origin[3], direction[3];
+    float m_kOrigin[3], m_kDirection[3];
 public:
     bool operator==(const NiSegment&) const;
 };

@@ -12,7 +12,7 @@
 struct BGSInstancedQuestObjective_ctor_Form
 {
     uint8_t unk00[0x1f];
-    int8_t  level; // 0x1f
+    int8_t  cState; // 0x1f
 };
 
 // Reasoned: a reference to a form with a count, caching the form's level.
@@ -20,30 +20,30 @@ struct BGSInstancedQuestObjective_ctor_Entry
 {
     BGSInstancedQuestObjective_ctor_Entry* BGSInstancedQuestObjective_ctor(BGSInstancedQuestObjective_ctor_Form* form, uint32_t count);
 
-    BGSInstancedQuestObjective_ctor_Form* form;  // 0x00
-    uint32_t            count; // 0x08
-    int32_t             level; // 0x0c
+    BGSInstancedQuestObjective_ctor_Form* pObjective;  // 0x00
+    uint32_t            uiInstanceID; // 0x08
+    int32_t             eInstanceState; // 0x0c
 };
 
 BGSInstancedQuestObjective_ctor_Entry* BGSInstancedQuestObjective_ctor_Entry::BGSInstancedQuestObjective_ctor(BGSInstancedQuestObjective_ctor_Form* apObj, uint32_t auiInstanceID)
 {
-    form = apObj;
-    count = auiInstanceID;
-    level = apObj->level;
+    pObjective = apObj;
+    uiInstanceID = auiInstanceID;
+    eInstanceState = apObj->cState;
     return this;
 }
 
 // @f4 0x140568480  shared/tesforms/character/BGSInstancedQuestObjective.cpp:32
 struct Value
 {
-    uint64_t component1;
-    uint32_t component2;
+    uint64_t pObjective;
+    uint32_t uiInstanceID;
 };
 
 bool BGSInstancedQuestObjective_operator_eq(const Value& left, const Value& arOtherObj)
 {
-    return (left.component1 == arOtherObj.component1)
-        && (left.component2 == arOtherObj.component2);
+    return (left.pObjective == arOtherObj.pObjective)
+        && (left.uiInstanceID == arOtherObj.uiInstanceID);
 }
 
 // @f4 0x1405684a0  shared/tesforms/character/BGSInstancedQuestObjective.cpp:39
@@ -51,10 +51,10 @@ bool BGSInstancedQuestObjective_operator_eq(const Value& left, const Value& arOt
 struct BGSInstancedQuestObjective_operator_ne_Pair
 {
     bool BGSInstancedQuestObjective_operator_ne(const BGSInstancedQuestObjective_operator_ne_Pair& other) const;
-    bool operator==(const BGSInstancedQuestObjective_operator_ne_Pair& other) const { return a == other.a && b == other.b; }
+    bool operator==(const BGSInstancedQuestObjective_operator_ne_Pair& other) const { return pObjective == other.pObjective && uiInstanceID == other.uiInstanceID; }
 
-    uint64_t a;
-    uint32_t b;
+    uint64_t pObjective;
+    uint32_t uiInstanceID;
 };
 
 bool BGSInstancedQuestObjective_operator_ne_Pair::BGSInstancedQuestObjective_operator_ne(const BGSInstancedQuestObjective_operator_ne_Pair& arOtherObj) const
@@ -65,18 +65,18 @@ bool BGSInstancedQuestObjective_operator_ne_Pair::BGSInstancedQuestObjective_ope
 // @f4 0x1405684d0  shared/tesforms/character/BGSInstancedQuestObjective.cpp:46
 struct Inner579 {
     char unk00[0x1f];
-    signed char val1f;
+    signed char cState;
 };
 
 struct Outer579 {
-    Inner579* ptr00;
+    Inner579* pObjective;
     char unk08[4];
-    int field0c;
+    int eInstanceState;
 };
 
 void BGSInstancedQuestObjective_RefreshState(Outer579* p)
 {
-    p->field0c = p->ptr00->val1f;
+    p->eInstanceState = p->pObjective->cState;
 }
 
 // @f4 0x1405684f0  shared/tesforms/character/BGSInstancedQuestObjective.cpp:53

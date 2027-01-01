@@ -8,7 +8,7 @@ class TESRegionData { public:
     bool bOverride,bIgnore; unsigned char cPriority;
     bool SetPriority(unsigned char);
 };
-class BSFixedStringCS { const char* data; public: BSFixedStringCS& operator=(const BSFixedStringCS&); };
+class BSFixedStringCS { const char* pData; public: BSFixedStringCS& operator=(const BSFixedStringCS&); };
 class TESRegionDataMap : public TESRegionData {
     BSFixedStringCS MapName;
 public: virtual void BlendInto(const TESRegionData*,unsigned);

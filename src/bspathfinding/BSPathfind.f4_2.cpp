@@ -173,13 +173,13 @@ public:
 
 template <class T>
 struct NavmeshPointer {
-    T* object;
+    T* pPtr;
 
-    NavmeshPointer() : object(0) {}
+    NavmeshPointer() : pPtr(0) {}
 
     ~NavmeshPointer() {
-        if (object) {
-            Release(object);
+        if (pPtr) {
+            Release(pPtr);
         }
     }
 
@@ -204,22 +204,22 @@ bool BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation* location);         
 const BSNavmeshInfo* BSNavmesh_QNavmeshInfo(BSNavmesh* navmesh);
 
 // A point on one triangle of a navmesh.
-struct NavmeshTriangleLocation {
-    BSNavmesh* navmesh;    // 00
-    uint16_t triangle;     // 08
+struct BSFastNavmeshEdgeLocation {
+    BSNavmesh* pNavMesh;    // 00
+    uint16_t usTriangle;     // 08
     uint16_t padding0a;
     uint32_t padding0c;
-    int32_t edge;          // 10
+    int32_t iEdgeIndex;          // 10
     uint32_t padding14;
-    NiPoint3 position;     // 18
+    NiPoint3 Location;     // 18
     uint32_t padding24;
 };
 
 class BSScrapArrayAllocator {
 public:
-    ScrapHeap* scrapHeap;       // 00
-    void* data;            // 08
-    uint32_t capacity;     // 10
+    ScrapHeap* pScrapHeap;       // 00
+    void* pBuffer;            // 08
+    uint32_t uiAllocSize;     // 10
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* base);                                                              // BSTArrayBase::BSTArrayBase
@@ -232,16 +232,16 @@ struct NavmeshKeepArray {
     BSTArrayBase base;                // 18
 
     NavmeshKeepArray() {
-        allocator.scrapHeap = 0;
-        allocator.data = 0;
-        allocator.capacity = 0;
+        allocator.pScrapHeap = 0;
+        allocator.pBuffer = 0;
+        allocator.uiAllocSize = 0;
         BSTArrayBase_ctor(&base);
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
         BSTArrayBase_InitialReserve(&base, functor, 32, sizeof(NavmeshPointer<BSNavmesh>));
     }
 
     ~NavmeshKeepArray() {
-        NavmeshPointer<BSNavmesh>* items = static_cast<NavmeshPointer<BSNavmesh>*>(allocator.data);
+        NavmeshPointer<BSNavmesh>* items = static_cast<NavmeshPointer<BSNavmesh>*>(allocator.pBuffer);
         if (items) {
             uint32_t size = base.size;
             for (uint32_t index = 0; index < size; ++index) {
@@ -260,19 +260,19 @@ class CheckLineOfSightFilter;
 }
 
 struct RayCast {
-    NavmeshTriangleLocation* start;   // 00
-    const NiPoint3* goal;             // 08
+    BSFastNavmeshEdgeLocation* rStartLocation;   // 00
+    const NiPoint3* rGoalLocation;             // 08
 };
 
 struct TraverseAdapter {
-    NavmeshKeepArray* keepMeshes;     // 00
+    NavmeshKeepArray* rKeepMeshes;     // 00
 };
 
 struct FindMatchingEdgeFunctor {
-    BSPathing::CheckLineOfSightFilter* filter;  // 00
+    BSPathing::CheckLineOfSightFilter* pFilter;  // 00
 };
 
-bool BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorKeepSmartPointers_CheckLineOfSightFilterAdapter(RayCast* ray, TraverseAdapter* adapter, FindMatchingEdgeFunctor* functor, NavmeshTriangleLocation* end);
+bool BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorKeepSmartPointers_CheckLineOfSightFilterAdapter(RayCast* ray, TraverseAdapter* adapter, FindMatchingEdgeFunctor* functor, BSFastNavmeshEdgeLocation* end);
 
 class BSPathingSystem {
 public:
@@ -292,20 +292,20 @@ bool BSPathingSystem::BSPathing_CheckLineOfSight_NiPoint3(BSPathingLocation& aSt
         NavmeshPointer<BSNavmesh> spmesh;
         uint16_t ustri = 0xffff;
         if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&aStartLocation, spmesh, ustri)) {
-            NavmeshTriangleLocation startLoc;
-            startLoc.navmesh = spmesh.object;
-            startLoc.triangle = ustri;
-            startLoc.edge = -1;
-            startLoc.position = aStartLocation.Location;
+            BSFastNavmeshEdgeLocation startLoc;
+            startLoc.pNavMesh = spmesh.pPtr;
+            startLoc.usTriangle = ustri;
+            startLoc.iEdgeIndex = -1;
+            startLoc.Location = aStartLocation.Location;
             RayCast rayCast = { &startLoc, &aGoalLocation };
             NavmeshKeepArray keepMeshes;
             TraverseAdapter findMatchingEdgeFunctor = { &keepMeshes };
             FindMatchingEdgeFunctor traverseAdapter = { apFilter };
-            NavmeshTriangleLocation hitLoc;
+            BSFastNavmeshEdgeLocation hitLoc;
             bres = BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorKeepSmartPointers_CheckLineOfSightFilterAdapter(&rayCast, &findMatchingEdgeFunctor, &traverseAdapter, &hitLoc);
             if (apReturnIntersectionLocation) {
                 BSPathingLocation endLoc;
-                BSPathingLocation_operator_assign(apReturnIntersectionLocation, BSPathingLocation_ctor_ushort(&endLoc, hitLoc.position, BSNavmesh_QNavmeshInfo(hitLoc.navmesh), hitLoc.triangle));
+                BSPathingLocation_operator_assign(apReturnIntersectionLocation, BSPathingLocation_ctor_ushort(&endLoc, hitLoc.Location, BSNavmesh_QNavmeshInfo(hitLoc.pNavMesh), hitLoc.usTriangle));
                 BSPathingLocation_dtor(&endLoc);
             }
         }

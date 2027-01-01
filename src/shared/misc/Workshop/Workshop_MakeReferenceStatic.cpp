@@ -109,23 +109,23 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
 
   void ReleaseHeld() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   ~NiPointer() { ReleaseHeld(); }
-  T *operator->() const { return ptr; }
-  T &operator*() const { return *ptr; }
-  operator T *() const { return ptr; }
+  T *operator->() const { return m_pObject; }
+  T &operator*() const { return *m_pObject; }
+  operator T *() const { return m_pObject; }
   NiPointer &operator=(T *apObject) {
-    T *pold = ptr;
+    T *pold = m_pObject;
     if (pold != apObject) {
       if (apObject)
         _InterlockedIncrement(&apObject->refCount);
-      ptr = apObject;
+      m_pObject = apObject;
       if (pold)
         pold->Release();
     }
@@ -153,7 +153,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
+        (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
             iIndex) {
       aHandle.value = 0;
       spSmartPointerOut = 0;
@@ -161,7 +161,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 
 template <class T> struct HeapArray : BSTArrayHeapAllocator, BSTArrayBase {};

@@ -354,13 +354,13 @@ public:
 
     uint32_t GetFormID() const { return iFormID; }
     bool GetFormFlag4() const { return (iFormFlags >> 4) & 1; }
-    int GetFormType() const { return formType; }
+    int GetFormType() const { return cFormType; }
 
     char pad08[0x8];
     uint32_t iFormFlags;
     uint32_t iFormID;
     char pad18[2];
-    uint8_t formType;
+    uint8_t cFormType;
     char pad1b[5];
 };
 
@@ -507,11 +507,11 @@ struct BGSActorCellEvent
 {
     enum CellFlag { kEnter = 0, kLeave = 1 };
 
-    BGSActorCellEvent(BSPointerHandle<Actor> ahActor, uint32_t auiCellID, CellFlag aeFlags) : hActor(ahActor), uiCellID(auiCellID), eFlags(aeFlags) {}
+    BGSActorCellEvent(BSPointerHandle<Actor> ahActor, uint32_t auiCellID, CellFlag aeFlags) : hActor(ahActor), uiCellID(auiCellID), eType(aeFlags) {}
 
     BSPointerHandle<Actor> hActor;
     uint32_t uiCellID;
-    CellFlag eFlags;
+    CellFlag eType;
 };
 
 template <class Event>
@@ -548,9 +548,9 @@ public:
     void RefreshMapMarkerArray();
 
     char pad520[0x700 - 0x520];
-    float fLastKnownGoodX;
-    float fLastKnownGoodY;
-    float fLastKnownGoodZ;
+    float LastKnownGoodPosition_x;
+    float LastKnownGoodPosition_y;
+    float LastKnownGoodPosition_z;
     char pad70c[0xa38 - 0x70c];
     NiPointer<NiAVObject> spAutoAimDebugSphere;
     char pada40[0xc20 - 0xa40];
@@ -562,7 +562,7 @@ public:
 
     float GetSquaredDistanceToLastKnownGood() const
     {
-        Vec3 v = Vec3(fPosX, fPosY, fPosZ) - Vec3(fLastKnownGoodX, fLastKnownGoodY, fLastKnownGoodZ);
+        Vec3 v = Vec3(fPosX, fPosY, fPosZ) - Vec3(LastKnownGoodPosition_x, LastKnownGoodPosition_y, LastKnownGoodPosition_z);
         return v.x * v.x + v.y * v.y + v.z * v.z;
 
     }
@@ -904,7 +904,7 @@ class NiAVObject
 public:
     void Update(NiUpdateData& arData);
 
-    uint64_t uiUnknown00, uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20;   // NiObjectNET part (meaning unknown)
+    uint64_t uiUnknown00, uiUnknown08, m_kName, m_spControllers, pExtra;   // NiObjectNET part (meaning unknown)
     NiNode* m_pkParent;   // +0x28
     NiTransform m_kLocal;   // +0x30
 };
@@ -1002,19 +1002,19 @@ public:
     AIProcess* pCurrentProcess;   // +0x300
     ActorMover* pActorMover;   // +0x308
     BGSKeyword* pSpeakingAnimArchType;   // +0x310
-    uint64_t uiUnknown318;
+    uint64_t spMovementController;
     TESPackage* pInitialPackage;   // +0x320
     CombatController* pCombatController;   // +0x328
     TESFaction* pVendorFaction;   // +0x330
-    uint64_t uiUnknown338;
+    uint64_t AVStorage_BaseValuesA_pBuffer;
     uint64_t uiUnknown340;
     uint64_t uiUnknown348;
-    uint64_t uiUnknown350;
+    uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t uiUnknown358;
     uint64_t uiUnknown360;
-    uint64_t uiUnknown368;
+    uint64_t AVStorage_AVLock;
     BGSDialogueBranch* pExclusiveBranch;   // +0x370
-    uint32_t uiUnknown378;
+    uint32_t eCriticalStage;
     BSPointerHandle<TESObjectREFR> hDialogueItemTarget;   // +0x37C
     BSPointerHandle<Actor> hCurrentCombatTarget;   // +0x380
     BSPointerHandle<Actor> hMyKiller;   // +0x384
@@ -1037,9 +1037,9 @@ public:
     TESForm* pSelectedPower;   // +0x410
     TESRace* pRace;   // +0x418
     Perks* pPerks;   // +0x420
-    uint64_t uiUnknown428;
+    uint64_t spBiped;
     uint64_t uiUnknown430;
-    uint32_t uiUnknown438;
+    uint32_t PerkArrayLock_uiLock;
     unsigned int uiFlags;   // +0x43C
     unsigned int uiMoreFlags;   // +0x440
     Modifiers HealthModifiers;   // +0x444
@@ -1091,28 +1091,28 @@ struct PlayerCoverData
 struct PLAYER_TARGET_LOC
 {
     PLAYER_TARGET_LOC()
-        : pWorldSpace(0), pInteriorCell(0), uiUnknown10(0), uiUnknown30(0), uiUnknown38(0), uiUnknown40(0),
-          hUnknown48(BSUntypedPointerHandle_21_5_hNull), hUnknown4C(BSUntypedPointerHandle_21_5_hNull), uiUnknown50(0),
-          bUnknown54(true), bUnknown55(true), bUnknown56(false), bUnknown57(false), bUnknown58(true)
+        : pWorldSpace(0), pInterior(0), pTransitionTel(0), pWalkThroughDoor(0), pfnArrivalFunc(0), iArrivalFuncData(0),
+          hFurnitureRef(BSUntypedPointerHandle_21_5_hNull), hFastTravelMarker(BSUntypedPointerHandle_21_5_hNull), fFastTravelDist(0),
+          bResetWeather(true), bAllowAutoSave(true), bPreventLoadMenu(false), bSkyTransition(false), bIsValid(true)
     {
     }
 
     TESWorldSpace* pWorldSpace;   // +0x00
-    TESObjectCELL* pInteriorCell;   // +0x08
-    uint64_t uiUnknown10;   // meaning unknown
-    NiPoint3 location;   // +0x18
-    NiPoint3 angle;   // +0x24
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    BSPointerHandle<TESObjectREFR> hUnknown48;   // meaning unknown
-    BSPointerHandle<TESObjectREFR> hUnknown4C;   // meaning unknown
-    uint32_t uiUnknown50;   // meaning unknown
-    bool bUnknown54;   // meaning unknown
-    bool bUnknown55;   // meaning unknown
-    bool bUnknown56;   // meaning unknown
-    bool bUnknown57;   // meaning unknown
-    bool bUnknown58;   // meaning unknown
+    TESObjectCELL* pInterior;   // +0x08
+    uint64_t pTransitionTel;   // meaning unknown
+    NiPoint3 Location;   // +0x18
+    NiPoint3 Angle;   // +0x24
+    uint64_t pWalkThroughDoor;   // meaning unknown
+    uint64_t pfnArrivalFunc;   // meaning unknown
+    uint64_t iArrivalFuncData;   // meaning unknown
+    BSPointerHandle<TESObjectREFR> hFurnitureRef;   // meaning unknown
+    BSPointerHandle<TESObjectREFR> hFastTravelMarker;   // meaning unknown
+    uint32_t fFastTravelDist;   // meaning unknown
+    bool bResetWeather;   // meaning unknown
+    bool bAllowAutoSave;   // meaning unknown
+    bool bPreventLoadMenu;   // meaning unknown
+    bool bSkyTransition;   // meaning unknown
+    bool bIsValid;   // meaning unknown
 };
 enum PLAYER_ACTION {};
 enum DEFAULT_OBJECT {};
@@ -1179,13 +1179,13 @@ public:
     NiPoint3 BulletAutoAim;   // +0x720
     NiPoint3 CachedVelocity;   // +0x72C
     BSTArray<BSPointerHandle<TESObjectREFR> > CurrentMapMarkers;   // +0x738
-    uint64_t uiUnknown750;
+    uint64_t VelocityArray_pBuffer;
     uint64_t uiUnknown758;
     uint64_t uiUnknown760;
     BSTArray<BSPointerHandle<Projectile> > RunesCast;   // +0x768
     BSTArray<TESImageSpaceModifier*> pAnimationImageSpaceModifierA;   // +0x780
     BSTArray<ImageSpaceModifierInstanceForm*> pAnimationImageSpaceInstanceA;   // +0x798
-    uint64_t uiUnknown7B0;
+    uint64_t PlayerLights_pBuffer;
     uint64_t uiUnknown7B8;
     uint64_t uiUnknown7C0;
     BSSimpleList<TESQuestStageItem*> listQuestLog;   // +0x7C8
@@ -1237,7 +1237,7 @@ public:
     PLAYER_ACTION eMostRecentAction;   // +0xB18
     BSPointerHandle<Actor> hActorDoingPlayerCommand;   // +0xB1C
     BSTValueEventSource<PlayerCommandTypeEvent> PlayerCurrentCommandType;   // +0xB20
-    uint64_t uiUnknownB38;
+    uint64_t GrabSpringA_pBuffer;
     uint64_t uiUnknownB40;
     uint64_t uiUnknownB48;
     NiPoint3 GrabUserRotation;   // +0xB50
@@ -1246,7 +1246,7 @@ public:
     float fGrabDistance;   // +0xB64
     unsigned int uiSecondsToSleepPerUpdate;   // +0xB68
     unsigned int uiSleepSeconds;   // +0xB6C
-    uint64_t uiUnknownB70;
+    uint64_t sp1stPersonBipedAnim;
     NiPointer<NiNode> sp1stPerson3D;   // +0xB78
     NiAVObject* p1stPersonTorso;   // +0xB80
     NiAVObject* p1stPersonEye;   // +0xB88
@@ -1304,39 +1304,39 @@ public:
     DEFAULT_OBJECT aeAnimationObjectAction;   // +0xCE4
     GrabbingType eGrabType;   // +0xCE8
     BSPointerHandle<Actor> hAssumedIdentity;   // +0xCEC
-    bool bIsAMurderer;   // +0xCF0 (name reasoned: SetIsAMurderer sets it)
-    uint8_t ucUnknownCF1;
+    bool cMurder;   // +0xCF0 (name reasoned: SetIsAMurderer sets it)
+    uint8_t _PerkCount;
     uint16_t usUnknownCF2;
     uint32_t uiUnknownCF4;
-    uint64_t uiUnknownCF8;
-    uint64_t uiUnknownD00;
-    uint64_t uiUnknownD08;
-    uint64_t uiUnknownD10;
-    uint64_t uiUnknownD18;
-    uint64_t uiUnknownD20;
-    uint64_t uiUnknownD28;
-    uint64_t uiUnknownD30;
+    uint64_t pResistArrestCrime;
+    uint64_t pTintingData;
+    uint64_t pComplexion;
+    uint64_t pCharGenRace;
+    uint64_t pCurrentAlchemyEffect;
+    uint64_t pCurrentTemperingInventoryItem;
+    uint64_t pCommandTarget;
+    uint64_t pWalkThroughDoor;
     uint64_t uiUnknownD38;
-    uint64_t uiUnknownD40;
+    uint64_t pStimpakTarget;
     float fVATSCriticalCharge;   // +0xD48 (name reasoned: SetVATSCriticalCharge stores it)
     unsigned int uiVATSCriticalCount;   // +0xD4C (name reasoned: SetVATSCriticalCount stores it)
     uint64_t uiUnknownD50;
     uint64_t uiUnknownD58;
     uint64_t uiUnknownD60;
     uint64_t uiUnknownD68;
-    uint64_t uiUnknownD70;
+    uint64_t pAllowDialogueCameraScene;
     uint64_t uiUnknownD78;
-    uint64_t uiUnknownD80;
+    uint64_t pWeaponAmmoRef;
     uint64_t uiUnknownD88;
     BSPointerHandle<TESObjectREFR> hLastUsedPowerArmor;   // +0xD90 (name reasoned: SetLastUsedPowerArmor and RemoveLastUsedPowerArmor store it)
     uint32_t uiUnknownD94;
-    uint64_t uiUnknownD98;
-    uint64_t uiUnknownDA0;
-    uint64_t uiUnknownDA8;
-    uint64_t uiUnknownDB0;
+    uint64_t pLastUsedPowerArmorMarkerPath;
+    uint64_t pLastUsedThrownWeapon;
+    uint64_t hPowerArmorInteriorSoundHandle;
+    uint64_t LockedTerminalsA_pBuffer;
     uint64_t uiUnknownDB8;
     uint64_t uiUnknownDC0;
-    uint64_t uiUnknownDC8;
+    uint64_t BoneMapping1stTo3rdA_pBuffer;
     uint64_t uiUnknownDD0;
     uint64_t uiUnknownDD8;
     uint64_t uiUnknownDE0;
@@ -1368,12 +1368,12 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool abPositionPlayer)
         }
 
         PLAYER_TARGET_LOC loc;
-        loc.location = LastKnownGoodPosition;
-        loc.angle = data.angle;
+        loc.Location = LastKnownGoodPosition;
+        loc.Angle = data.angle;
         if (pWorld)
             loc.pWorldSpace = pWorld;
         else if (pCell && pCell->IsInterior())
-            loc.pInteriorCell = pCell;
+            loc.pInterior = pCell;
         kQueuedTargetLoc = loc;
         return;
     }
@@ -1622,14 +1622,14 @@ public:
     void ForEachAnimationGraph(Functor& arFunctor);
 
     uint64_t vtable;                    // 00 BSTEventSink<BSAnimationGraphEvent>
-    uint32_t refCount;                  // 08 BSIntrusiveRefCounted
+    uint32_t uiRefCount;                  // 08 BSIntrusiveRefCounted
     uint32_t pad0C;
     uint8_t spBoundChannelA[0x18];      // 10
     uint8_t spBumpedChannelA[0x18];     // 28
     uint32_t spGraphCapacity;           // 40 BSTSmallArray: high bit set = local storage
     uint32_t pad44;
     BShkbAnimationGraph* spGraphData;   // 48 heap pointer, or the local element
-    uint32_t spGraphSize;               // 50
+    uint32_t spGraphA_iSize;               // 50
     uint32_t pad54;
     uint8_t spSubManagersA[0x18];       // 58
     uint8_t EventQueueA[0x18];          // 70
@@ -1646,7 +1646,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(Functor& arFunctor)
     MemoryContextScope context(0x73);
     BSAutoLock<BSSpinLock> locker(slUpdateLock);
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t i = 0; i < spGraphSize && result == BSContainer::kContinue; ++i) {
+    for (uint32_t i = 0; i < spGraphA_iSize && result == BSContainer::kContinue; ++i) {
         BShkbAnimationGraph* const* graphs = (spGraphCapacity & 0x80000000) ? &spGraphData : (BShkbAnimationGraph* const*)spGraphData;
         result = arFunctor(graphs[i]);
     }
@@ -1672,42 +1672,42 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct SmallArr_eceb50 {
+struct BSTSmallArray {
     uint32_t capacity;
     uint32_t unk04;
     union {
         void** ptr;
         void* inlineBuf[1];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     void** Data() { return (capacity & 0x80000000) ? inlineBuf : ptr; }
 };
 
-struct Fn_eceb50 {
-    void* outArr;
-    uint8_t added;
+struct AnimationSystemUtils_GetEventSourcePointersFunctor {
+    void* rEventSourceA;
+    uint8_t bSuccessful;
 };
 
-struct Obj {
+struct BSAnimationGraphManager {
     uint8_t unk00[0x40];
-    SmallArr_eceb50 arr40;
+    BSTSmallArray spGraphA;
     uint8_t unk54[0x70];
-    BSSpinLock lock_c8;
+    BSSpinLock slUpdateLock;
 
-    void TargetFunc(Fn_eceb50* fn);
+    void TargetFunc(AnimationSystemUtils_GetEventSourcePointersFunctor* fn);
 };
 
 extern "C" uint32_t BSTArray_Add_BSTransformDeltaEvent(void* arr, void* graph);
 
-void Obj::TargetFunc(Fn_eceb50* arFunctor) {
+void BSAnimationGraphManager::TargetFunc(AnimationSystemUtils_GetEventSourcePointersFunctor* arFunctor) {
     MemTagGuard tag(0x73);
-    LockGuard guard(&lock_c8);
-    for (uint32_t i = 0; i < arr40.size; ++i) {
-        void* graph = arr40.Data()[i];
+    LockGuard guard(&slUpdateLock);
+    for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
+        void* graph = spGraphA.Data()[i];
         if (graph) {
-            BSTArray_Add_BSTransformDeltaEvent(arFunctor->outArr, graph);
-            arFunctor->added = 1;
+            BSTArray_Add_BSTransformDeltaEvent(arFunctor->rEventSourceA, graph);
+            arFunctor->bSuccessful = 1;
         }
     }
 }

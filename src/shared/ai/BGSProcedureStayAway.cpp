@@ -100,16 +100,16 @@ class BGSProcedureStayAway;
 extern "C" int Actor_GetProcessLevel(void*);
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
-struct Actor { char pad[0x300]; void* p300; };
-struct BGSProcessParams { Actor* p0; };
-struct BGSProcessContext { BGSProcessParams* p0; void* p8; };
+struct Actor { char pad[0x300]; void* pCurrentProcess; };
+struct BGSProcessParams { Actor* rProcessingActor; };
+struct BGSProcessContext { BGSProcessParams* rParams; void* rExecState; };
 void BGSProcedureStayAway_Process(void* self, BGSProcessContext* arContext)
 {
-    Actor* ractor = arContext->p0->p0;
-    if (!ractor->p300) return;
+    Actor* ractor = arContext->rParams->rProcessingActor;
+    if (!ractor->pCurrentProcess) return;
     if (Actor_GetProcessLevel(ractor)) return;
-    if (!arContext->p0->p0->p300) return;
-    void* p8 = arContext->p8;
+    if (!arContext->rParams->rProcessingActor->pCurrentProcess) return;
+    void* p8 = arContext->rExecState;
     BGSProcedureStayAway_UpdateExecState(self, arContext);
     BGSProcedureStayAwayExecState_ProcessHigh(p8, arContext);
 }
@@ -153,7 +153,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -204,7 +204,7 @@ void RegisterProcedureStayAwayFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -258,11 +258,11 @@ public:
 };
 template <class T> class BSTArrayIterator {
 public:
-  T *current;
+  T *pCurrent;
 };
 template <class T> class BSTArrayConstIterator {
 public:
-  const T *current;
+  const T *pCurrent;
 };
 class ObjectListIterInterface {
 public:
@@ -311,9 +311,9 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *package;
-  BGSProcedureStayAwayExecState *state;
-  BGSPackageDataList &Data() const { return *package->PackageData; }
+  BGSProcessParams *rParams;
+  BGSProcedureStayAwayExecState *rExecState;
+  BGSPackageDataList &Data() const { return *rParams->PackageData; }
 };
 class BGSProcedureBase {
 public:
@@ -346,20 +346,20 @@ protected:
 
 // src: PC_PDB_2019 0x140027860
 void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
-  BGSProcedureStayAwayExecState *pState = arContext.state;
-  Actor &rProcessingActor = *arContext.package->rProcessingActor;
-  BGSPackageDataList &ppackData = *arContext.package->PackageData;
+  BGSProcedureStayAwayExecState *pState = arContext.rExecState;
+  Actor &rProcessingActor = *arContext.rParams->rProcessingActor;
+  BGSPackageDataList &ppackData = *arContext.rParams->PackageData;
   if (pState->uiAvoidedCount == 0) {
     TargetData *pTarget =
         static_cast<TargetData *>(Parameters.GetParam(0, ppackData));
     if (pTarget) {
-      TargetContext targContext(rProcessingActor, arContext.package->package);
+      TargetContext targContext(rProcessingActor, arContext.rParams->package);
       ObjectListIterInterface *pList = pTarget->GetObjectList();
       if (pList) {
         BSTArrayIterator<ObjectListItem> iter = pList->Begin();
         BSTArrayConstIterator<ObjectListItem> end = pList->End();
-        for (; iter.current != end.current; ++iter.current)
-          pState->AddAvoidedRef(iter.current->GetTarget(targContext));
+        for (; iter.pCurrent != end.pCurrent; ++iter.pCurrent)
+          pState->AddAvoidedRef(iter.pCurrent->GetTarget(targContext));
       } else {
         pState->AddAvoidedRef(pTarget->GetTarget(targContext));
       }
@@ -383,13 +383,13 @@ namespace ns_BGSProcedureStayAway_ProcessHigh {
 class BGSProcedureStayAway;
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
-struct Actor { char pad[0x300]; void* p300; };
-struct BGSProcessParams { Actor* p0; };
-struct BGSProcessContext { BGSProcessParams* p0; void* p8; };
+struct Actor { char pad[0x300]; void* pCurrentProcess; };
+struct BGSProcessParams { Actor* rProcessingActor; };
+struct BGSProcessContext { BGSProcessParams* rParams; void* rExecState; };
 void BGSProcedureStayAway_ProcessHigh(void* self, BGSProcessContext* arContext)
 {
-    if (!arContext->p0->p0->p300) return;
-    void* rexecState = arContext->p8;
+    if (!arContext->rParams->rProcessingActor->pCurrentProcess) return;
+    void* rexecState = arContext->rExecState;
     BGSProcedureStayAway_UpdateExecState(self, arContext);
     BGSProcedureStayAwayExecState_ProcessHigh(rexecState, arContext);
 }
@@ -408,11 +408,11 @@ void FUN_0(BSTArrayHeapAllocator* allocators)
 // @f4 0x140027cf0  shared/ai/BGSProcedureStayAway.cpp:389
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(void*);
 extern "C" void Actor_EndInterruptPackage(void*, int);
-struct S { char pad[0x300]; void* p300; };
+struct S { char pad[0x300]; void* pCurrentProcess; };
 void BGSProcedureStayAwayExecState_CleanUp(void* self, S** pp)
 {
     S* ractor = *pp;
-    void* pproc = ractor->p300;
+    void* pproc = ractor->pCurrentProcess;
     if (!pproc) return;
     TESPackage* ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
     if (ppack->ePROCEDURE_TYPE != 50) return;
@@ -446,7 +446,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
 struct ObjectRefHandle
 {
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
@@ -532,20 +532,20 @@ class PathingRequest : public BSPathingRequest
 template <class T>
 struct BSTSmartPointer
 {
-    BSTSmartPointer(const BSTSmartPointer& other) : m_pointer(other.m_pointer)
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr)
     {
-        if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->m_refCount);
     }
 
     template <class U>
-    BSTSmartPointer(const BSTSmartPointer<U>& other) : m_pointer(other.m_pointer)
+    BSTSmartPointer(const BSTSmartPointer<U>& other) : pPtr(other.pPtr)
     {
-        if (m_pointer)
-            _InterlockedIncrement(&m_pointer->m_refCount);
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->m_refCount);
     }
 
-    T* m_pointer;
+    T* pPtr;
 };
 
 // src: RTTI (BSPathingStreamWrite)
@@ -630,7 +630,7 @@ void BGSProcedureStayAwayExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer
     stream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
     BSTSmartPointer<BSPathingRequest> sprequest(spRequest);
     stream.Stream().DoWritePathingRequest(sprequest);
-    BSPathingRequest* request = sprequest.m_pointer;
+    BSPathingRequest* request = sprequest.pPtr;
     if (request && _InterlockedDecrement(&request->m_refCount) == 0)
         delete request;
     stream.PathingStreamSaveGame_dtor();
@@ -761,23 +761,23 @@ typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTS
 template <class T>
 struct BSTSmartPointer
 {
-    BSTSmartPointer() : m_pointer(0) {}
+    BSTSmartPointer() : pPtr(0) {}
 
     BSTSmartPointer& operator=(const BSTSmartPointer& other)
     {
-        T* pointer = other.m_pointer;
-        T* old = m_pointer;
+        T* pointer = other.pPtr;
+        T* old = pPtr;
         if (pointer != old) {
             if (pointer)
                 _InterlockedIncrement(&pointer->m_refCount);
-            m_pointer = pointer;
+            pPtr = pointer;
             if (old && _InterlockedDecrement(&old->m_refCount) == 0)
                 delete old;
         }
         return *this;
     }
 
-    T* m_pointer;
+    T* pPtr;
 };
 
 // src: RTTI (BSPathingStreamRead)
@@ -913,7 +913,7 @@ struct IDArray : BSTArrayHeapAllocator, BSTArrayBase
 struct BGSProcedureStayAwayExecState
 {
     uint8_t pad00[0x20];
-    IDArray ids;  // 0x20
+    IDArray AvoidRefsA;  // 0x20
 
     void BGSProcedureStayAwayExecState_RemoveAvoidedRef(const uint32_t& id);
 };
@@ -921,9 +921,9 @@ struct BGSProcedureStayAwayExecState
 // Removes the first occurrence of the ID, filling its slot from the end of the array.
 void BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_RemoveAvoidedRef(const uint32_t& ahRef)
 {
-    uint32_t index = ids.Find(ahRef);
-    if (index < ids.size)
-        ids.RemoveFast(index, 1);
+    uint32_t index = AvoidRefsA.Find(ahRef);
+    if (index < AvoidRefsA.size)
+        AvoidRefsA.RemoveFast(index, 1);
 }
 }   // namespace ns_BGSProcedureStayAwayExecState_RemoveAvoidedRef
 
@@ -969,10 +969,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -980,45 +980,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -1261,21 +1261,21 @@ uint32_t FormIdArray::Find_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_
 
 // @f4 0x140028e40  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BGSProcedureStayAway {
-struct IntArray {
-    int* data;
+struct BSTArray {
+    int* pBuffer;
     char pad[8];
-    int count;
+    int iSize;
 };
 
-bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BGSProcedureStayAway(IntArray* arArray, int* arValue)
+bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BGSProcedureStayAway(BSTArray* arArray, int* arValue)
 {
-    unsigned int count = (unsigned int)arArray->count;
+    unsigned int count = (unsigned int)arArray->iSize;
     int found = -1;
     unsigned int i = 0;
     if (count != 0) {
         do {
             if (found != -1) break;
-            if (arArray->data[i] == *arValue) found = (int)i;
+            if (arArray->pBuffer[i] == *arValue) found = (int)i;
             i++;
         } while (i < count);
     }
@@ -1285,21 +1285,21 @@ bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_ArrayEq
 
 // @f4 0x140028ea0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BGSProcedureStayAway {
-struct IntArray {
-    int* data;
+struct BSTArray {
+    int* pBuffer;
     char pad[8];
-    int count;
+    int iSize;
 };
 
-bool IsInArray_BGSProcedureStayAway(IntArray* arArray, layout::BSPointerHandle_TESObjectREFR* arValue)
+bool IsInArray_BGSProcedureStayAway(BSTArray* arArray, layout::BSPointerHandle_TESObjectREFR* arValue)
 {
-    unsigned int count = (unsigned int)arArray->count;
+    unsigned int count = (unsigned int)arArray->iSize;
     int found = -1;
     unsigned int i = 0;
     if (count != 0) {
         do {
             if (found != -1) break;
-            if (arArray->data[i] == static_cast<int>(arValue->iBits)) found = (int)i;
+            if (arArray->pBuffer[i] == static_cast<int>(arValue->iBits)) found = (int)i;
             i++;
         } while (i < count);
     }
@@ -1441,13 +1441,13 @@ namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
 
-struct LocalS { char pad[0x10]; char pad2[8]; int field18; };
+struct BSTArrayRefCounted_BSPathingAvoidNode { char pad[0x10]; char pad2[8]; int m_uiRefCount; };
 
-LocalS* BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_ctor(LocalS* self)
+BSTArrayRefCounted_BSPathingAvoidNode* BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_ctor(BSTArrayRefCounted_BSPathingAvoidNode* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor((char*)self + 0x10);
-    self->field18 = 0;
+    self->m_uiRefCount = 0;
     return self;
 }
 }   // namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_ctor
@@ -1505,12 +1505,12 @@ BGSProcedureStayAway::BGSProcedureStayAway() {}
 namespace ns_BSPathingAvoidNodeArray_ctor {
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
 extern "C" void BSTArrayBase_ctor(void*);
-struct BSPathingAvoidNodeArray { char pad[0x18]; uint32_t f18; };
+struct BSPathingAvoidNodeArray { char pad[0x18]; uint32_t m_uiRefCount; };
 void* BSPathingAvoidNodeArray_ctor(BSPathingAvoidNodeArray* self)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor((char*)self + 0x10);
-    self->f18 = 0;
+    self->m_uiRefCount = 0;
     return self;
 }
 }   // namespace ns_BSPathingAvoidNodeArray_ctor
@@ -1567,40 +1567,40 @@ void BSPathingAvoidNodeArray::BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_
 
 // @f4 0x140029310  bsmain/bstarrayptr.h:62
 namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor {
-struct ArrayStorage
+struct BSTArrayRefCounted_BSPathingAvoidNode
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-struct ArrayLength
+struct BSTArrayBase
 {
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct Array
 {
-    ArrayStorage storage;
-    ArrayLength length;
+    BSTArrayRefCounted_BSPathingAvoidNode storage;
+    BSTArrayBase length;
 
     void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor();
 };
 
-void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
-void BSTArrayBase_dtor(ArrayLength* length);
-void BSTArrayHeapAllocator_dtor(ArrayStorage* storage);
+void BSTArrayHeapAllocator_Deallocate(BSTArrayRefCounted_BSPathingAvoidNode* storage);
+void BSTArrayBase_dtor(BSTArrayBase* length);
+void BSTArrayHeapAllocator_dtor(BSTArrayRefCounted_BSPathingAvoidNode* storage);
 
 void Array::BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor()
 {
-    if (storage.entries)
+    if (storage.pBuffer)
     {
         BSTArrayHeapAllocator_Deallocate(&storage);
-        length.count = 0;
+        length.iSize = 0;
     }
-    if (storage.entries)
+    if (storage.pBuffer)
     {
         BSTArrayHeapAllocator_Deallocate(&storage);
-        length.count = 0;
+        length.iSize = 0;
     }
     BSTArrayBase_dtor(&length);
     return BSTArrayHeapAllocator_dtor(&storage);
@@ -2062,35 +2062,35 @@ uint8_t StayAwayProcedure::BGSProcedureTyped_GetParamRequired_kProcedureStayAway
 // @f4 0x1400299e0  shared/ai/Package.h:458
 struct C {
     long long unk00;
-    long long unk08;
+    long long SourceFiles;
     long long unk10;
     long long unk18;
     long long unk20;
     long long unk28;
-    long long unk30;
-    long long unk38;
-    long long unk40;
-    long long unk48;
+    long long pPackData;
+    long long pPackLoc;
+    long long pPackTarg;
+    long long pIdleCollection;
     long long unk50;
     long long unk58;
-    long long unk60;
-    long long unk68;
-    long long unk70;
-    long long unk78;
+    long long packConditions;
+    long long pCombatStyle;
+    long long pOwnerQuest;
+    long long OnBegin_pIdle;
     long long unk80;
     long long unk88;
-    long long unk90;
+    long long OnEnd_pIdle;
     long long unk98;
     long long unka0;
-    long long unka8;
+    long long OnChange_pIdle;
     long long unkb0;
     long long unkb8;
-    unsigned int unkc0;
+    unsigned int ePROCEDURE_TYPE;
 };
 
 unsigned int TESPackage_GetProcedureType(C* self)
 {
-    return self->unkc0;
+    return self->ePROCEDURE_TYPE;
 }
 
 // @f4 0x1400299f0  shared/ai/IPackageData.h:143

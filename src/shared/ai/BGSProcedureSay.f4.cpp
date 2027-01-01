@@ -82,9 +82,9 @@ class BSHandleRefObject {
 public:
   virtual ~BSHandleRefObject();
   virtual void DeleteThis();
-  long refCount;
+  long m_uiRefCount;
   void DecRefCount() {
-    long count = _InterlockedDecrement(&refCount);
+    long count = _InterlockedDecrement(&m_uiRefCount);
     if ((count & 0x3ff) == 0)
       DeleteThis();
   }
@@ -93,11 +93,11 @@ class TESObjectREFR {
 public:
   RefOps *ops;
   char formData[0x12];
-  unsigned char formType;
+  unsigned char cFormType;
   char formTail[5];
   BSHandleRefObject handleRef;
   char referenceData[0xd0];
-  ExtraDataList *extraList;
+  ExtraDataList *spExtraList;
 };
 class Actor : public TESObjectREFR {
 public:
@@ -110,15 +110,15 @@ public:
   void SetDialogueItemTarget(RefHandle target) { hDialogueItemTarget = target; }
   ActorHandle GetActorHandle();
   ActorHandle GetHandle() {
-    if (!(handleRef.refCount & 0x3ff))
+    if (!(handleRef.m_uiRefCount & 0x3ff))
       return ActorHandle();
     return BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(this);
   }
 };
 struct TargetContext {
-  TargetContext(Actor *speaker, void *owner) : actor(speaker), package(owner) {}
-  Actor *actor;
-  void *package;
+  TargetContext(Actor *speaker, void *owner) : rUser(speaker), pQuest(owner) {}
+  Actor *rUser;
+  void *pQuest;
 };
 class IAITarget {
 public:
@@ -139,7 +139,7 @@ class BGSPackageDataTopic : public IPackageData {};
 class TESQuest;
 class DialogueItem {
 public:
-  char responses[0x18];
+  char lResponses[0x18];
   TESTopicInfo *pInfo;
   TESTopic *pTopic;
   TESQuest* pQuest;
@@ -166,11 +166,11 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->handleRef.DecRefCount();
+    if (m_pObject)
+      m_pObject->handleRef.DecRefCount();
   }
 };
 class BGSProcedureBase {
@@ -202,7 +202,7 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
     return;
   BGSProcedureSayExecState &rexecState = arContext.rExecState;
   if (rexecState.started) {
-    if (!ExtraDataList_GetExtraSayToTopic(actor->extraList) && !ExtraDataList_GetExtraSayToTopicDialogueItem(actor->extraList))
+    if (!ExtraDataList_GetExtraSayToTopic(actor->spExtraList) && !ExtraDataList_GetExtraSayToTopicDialogueItem(actor->spExtraList))
       BGSProcessContext_SetNodeSucceeded(&arContext);
   } else {
     BGSPackageDataTopic *data =
@@ -218,17 +218,17 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
     Actor *targetActor;
     if (targetData) {
       BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(targetData->GetTarget(targContext), &resolved);
-      sptarget.ptr = resolved;
+      sptarget.m_pObject = resolved;
     }
-    if (sptarget.ptr)
-      targetActor = sptarget.ptr->formType == 0x41
-                        ? static_cast<Actor *>(sptarget.ptr)
+    if (sptarget.m_pObject)
+      targetActor = sptarget.m_pObject->cFormType == 0x41
+                        ? static_cast<Actor *>(sptarget.m_pObject)
                         : 0;
     else
       targetActor = 0;
     bool bdispositionFailure;
     TESTopicInfo *ptopicInfo =
-        BGSPackageDataTopic_GetTopicInfo(data, actor, sptarget.ptr, bdispositionFailure);
+        BGSPackageDataTopic_GetTopicInfo(data, actor, sptarget.m_pObject, bdispositionFailure);
     if (!ptopicInfo)
       return;
     TESTopic *topic = ptopicInfo->pParentTopic;
@@ -248,8 +248,8 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
           targetActor->SetDialogueItemTarget(actor->GetHandle());
         }
         AIProcess_ClearScriptHeadTrackTarget(pproc, actor);
-        if (sptarget.ptr)
-          AIProcess_SetActionHeadTrackTarget(pproc, actor, sptarget.ptr);
+        if (sptarget.m_pObject)
+          AIProcess_SetActionHeadTrackTarget(pproc, actor, sptarget.m_pObject);
       }
       if (!PlayerCharacter_IsSleepingorResting(pPlayer_2) && Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH &&
           !(Actor_GetEssential(actor, true) &&
@@ -259,7 +259,7 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
         AIProcess_ProcessGreet_TESTopic(pproc, actor, topic, ptopicInfo, forceSub, false, true, true);
       } else {
         DialogueItem voice;
-        if (TESTopic_InitDialogueItem(topic, voice, actor, sptarget.ptr, ptopicInfo, 0, 0)) {
+        if (TESTopic_InitDialogueItem(topic, voice, actor, sptarget.m_pObject, ptopicInfo, 0, 0)) {
           DialogueItem_FirstResponse(&voice);
           DialogueItem_RunResult(&voice, TIRS_BEGIN, false);
           DialogueItem_RunResult(&voice, TIRS_END, false);
@@ -315,7 +315,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

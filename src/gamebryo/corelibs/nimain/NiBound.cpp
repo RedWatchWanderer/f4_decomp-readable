@@ -38,7 +38,7 @@ struct NiPoint3 {
 
 extern const NiPoint3 NiPoint3_ZERO;
 struct NiBound {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
     void ComputeFromData(int count, const NiPoint3* points);
 };
@@ -47,7 +47,7 @@ struct NiBound {
 void NiBound::ComputeFromData(int iQuantity, const NiPoint3* pkData)
 {
     if (iQuantity <= 0) {
-        center = NiPoint3_ZERO;
+        m_kCenter = NiPoint3_ZERO;
         radius = 0.0f;
         return;
     }
@@ -61,10 +61,10 @@ void NiBound::ComputeFromData(int iQuantity, const NiPoint3* pkData)
         if (kMax.y < pkData[i].y) kMax.y = pkData[i].y;
         if (kMax.z < pkData[i].z) kMax.z = pkData[i].z;
     }
-    center = (kMax + kMin) * 0.5f;
+    m_kCenter = (kMax + kMin) * 0.5f;
     float maxSquared = 0.0f;
     for (int i = 0; i < iQuantity; ++i) {
-        const float fLengthSqr = pkData[i].DistanceSquared(center);
+        const float fLengthSqr = pkData[i].DistanceSquared(m_kCenter);
         if (fLengthSqr > maxSquared)
             maxSquared = fLengthSqr;
     }
@@ -250,7 +250,7 @@ struct NiPoint3 {
 };
 
 struct NiBound {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
 };
 extern float NiPoint3_Unitize(NiPoint3*);
@@ -263,8 +263,8 @@ bool FindMovingSphereContact(float fTime, const NiBound& kB0, const NiPoint3& kV
     NiPoint3 velocity = kV1;
     velocity -= kV0;
     float speedSquared = velocity.dot(velocity);
-    NiPoint3 kDeltaC = kB1.center;
-    kDeltaC -= kB0.center;
+    NiPoint3 kDeltaC = kB1.m_kCenter;
+    kDeltaC -= kB0.m_kCenter;
     float distanceSquared = kDeltaC.dot(kDeltaC);
     float radii = kB1.radius + kB0.radius;
     float fRadiusSumSqr = radii * radii;
@@ -278,8 +278,8 @@ bool FindMovingSphereContact(float fTime, const NiBound& kB0, const NiPoint3& kV
                 if (fDiscr >= 0.0f) {
                     if (separation <= 0.0f) {
                         fIntrTime = 0.0f;
-                        kIntrPt = kB1.center;
-                        kIntrPt += kB0.center;
+                        kIntrPt = kB1.m_kCenter;
+                        kIntrPt += kB0.m_kCenter;
                         kIntrPt *= 0.5f;
                         if (bCalcNormals) {
                             kNormal0 = NiPoint3(kDeltaC);
@@ -301,7 +301,7 @@ bool FindMovingSphereContact(float fTime, const NiBound& kB0, const NiPoint3& kV
                         kIntrPt = kCenDiff;
                         kIntrPt *= kB0.radius / radii;
                         kIntrPt += scratch;
-                        kIntrPt += kB0.center;
+                        kIntrPt += kB0.m_kCenter;
                         if (bCalcNormals) {
                             kNormal0 = kCenDiff;
                             NiPoint3_Unitize(&kNormal0);
@@ -317,8 +317,8 @@ bool FindMovingSphereContact(float fTime, const NiBound& kB0, const NiPoint3& kV
     }
     if (distanceSquared <= fRadiusSumSqr) {
         fIntrTime = 0.0f;
-        kIntrPt = kB1.center;
-        kIntrPt += kB0.center;
+        kIntrPt = kB1.m_kCenter;
+        kIntrPt += kB0.m_kCenter;
         kIntrPt *= 0.5f;
         if (bCalcNormals) {
             kNormal0 = kDeltaC;

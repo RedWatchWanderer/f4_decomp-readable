@@ -141,28 +141,28 @@ hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>& hkCachedHashMa
 // @f4 0x1417c8a70  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:379
 struct Element
 {
-    uint64_t field;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t hash;
+    uint64_t key;
+    uint64_t value;
 };
 
 struct Owner
 {
-    Element* elements;
-    uint32_t usedCount;
-    int maxCount;
+    Element* m_elem;
+    uint32_t m_numElems;
+    int m_hashMod;
 };
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_clear(Owner* owner)
 {
     int index = 0;
-    if (owner->maxCount + 1 > 0) {
+    if (owner->m_hashMod + 1 > 0) {
         do {
-            owner->elements[index].field = 0xffffffffffffffffULL;
+            owner->m_elem[index].hash = 0xffffffffffffffffULL;
             ++index;
-        } while (index < owner->maxCount + 1);
+        } while (index < owner->m_hashMod + 1);
     }
-    owner->usedCount = 0;
+    owner->m_numElems = 0;
 }
 
 // @f4 0x1417c8ab0  Havok/common/base/container/stringmap/hkstringmap.h:16
@@ -377,7 +377,7 @@ class hkCachedHashMap
 public:
     struct Elem
     {
-        intptr_t m_key;
+        intptr_t hash;
         int m_value;
         int m_hash;
         int m_next;
@@ -403,7 +403,7 @@ Dummy* hkCachedHashMap<T_OP, T_ALLOC>::getIterator() const
         const Elem* elem = m_elem;
         while (i <= numSlots)
         {
-            if (elem->m_key != -1)
+            if (elem->hash != -1)
                 break;
             ++i;
             ++index;
@@ -429,14 +429,14 @@ class hkCachedHashMap
 public:
     struct Elem
     {
-        Elem* m_next;
-        unsigned __int64 m_key;
-        unsigned __int64 m_value;
+        Elem* hash;
+        unsigned __int64 key;
+        unsigned __int64 value;
     };
 
     unsigned __int64 getKey(Dummy* it) const
     {
-        return m_elem[(int)it].m_key;
+        return m_elem[(int)it].key;
     }
 
 private:
@@ -488,12 +488,12 @@ Dummy* hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>::getNext
 
 // @f4 0x1417c8db0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:225
 namespace ns_hkCachedHashMap_getOrInsert_hkContainerHeapAllocator {
-struct Object;
+struct hkBool;
 struct Object2;
 
-struct Object
+struct hkBool
 {
-    unsigned char m0;
+    unsigned char m_bool;
 };
 
 struct Object2
@@ -502,7 +502,7 @@ struct Object2
 };
 
 void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(void*, uint64_t);
-Object* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, void*);
+hkBool* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, void*);
 uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(void*, void*);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, uint64_t, uint64_t);
 
@@ -510,8 +510,8 @@ uint64_t hkCachedHashMap_getOrInsert_hkContainerHeapAllocator(void* apArg1, uint
 {
     void* tmp;
     void* result = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(apArg1, key);
-    Object* result2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, &tmp, result);
-    if (result2->m0 != 0)
+    hkBool* result2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, &tmp, result);
+    if (result2->m_bool != 0)
     {
         return hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(apArg1, result);
     }
@@ -533,14 +533,14 @@ class hkCachedHashMap
 public:
     struct Elem
     {
-        Elem* m_next;
-        unsigned __int64 m_key;
-        unsigned __int64 m_value;
+        Elem* hash;
+        unsigned __int64 key;
+        unsigned __int64 value;
     };
 
     unsigned __int64 getValue(Dummy* it) const
     {
-        return m_elem[(int)it].m_value;
+        return m_elem[(int)it].value;
     }
 
 private:
@@ -697,7 +697,7 @@ public:
     struct Elem {
         unsigned long long hash;
         const char* key;
-        unsigned long long val;
+        unsigned long long value;
     };
 
     Elem* m_elem;
@@ -729,24 +729,24 @@ hkBool hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>::isOk() 
 
 // @f4 0x1417c90b0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:124
 namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid {
-struct Object;
-struct Object2;
+struct hkCachedHashMap_hkStringMapOperations;
+struct hkBool;
 
-struct Object
+struct hkCachedHashMap_hkStringMapOperations
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_hashMod; // +0xc
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(Object* apArg1, Object2* apArg2, int it)
+hkBool* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(hkCachedHashMap_hkStringMapOperations* apArg1, hkBool* apArg2, int it)
 {
-    apArg2->m0 = (it <= apArg1->mc);
+    apArg2->m_bool = (it <= apArg1->m_hashMod);
     return apArg2;
 }
 }   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid
@@ -834,35 +834,35 @@ template void hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>::
 
 // @f4 0x1417c9130  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:312
 namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64 {
-struct Object;
-struct Object2;
+struct hkBool;
+struct hkResult;
 
-struct Object
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
-struct Object2
+struct hkResult
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(void*, void*, void*);
-Object* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, void*);
+hkBool* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, void*);
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_Dummy(void*, void*);
 
-void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(void* apArg1, Object2* apArg2, void* key)
+void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64(void* apArg1, hkResult* apArg2, void* key)
 {
     __int64 tmp;
     void* result = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(apArg1, key, key);
-    Object* result2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, &tmp, result);
-    if (result2->m0 != 0)
+    hkBool* result2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, &tmp, result);
+    if (result2->m_bool != 0)
     {
         hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_Dummy(apArg1, result);
-        apArg2->m0 = 0;
+        apArg2->m_enum = 0;
         return apArg2;
     }
-    apArg2->m0 = 1;
+    apArg2->m_enum = 1;
     return apArg2;
 }
 }   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_remove_uint64
@@ -956,7 +956,7 @@ template void hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>::
 struct Table
 {
     char unk00[0xc];
-    int count;
+    int m_hashMod;
 };
 
 void hkCachedHashMap_resizeTable(void* table, int capacity);
@@ -968,7 +968,7 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_reserve(Tabl
     while (capacity < needed)
         capacity += capacity;
 
-    if (capacity > table->count + 1)
+    if (capacity > table->m_hashMod + 1)
         return hkCachedHashMap_resizeTable(table, capacity);
 }
 
@@ -1070,7 +1070,7 @@ namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_setV
 struct Dummy;
 
 
-struct hkCachedHashMapElem
+struct hkCachedHashMap_hkStringMapOperations_Elem
 {
     uint8_t unknown000[0x10];
     uint64_t value;
@@ -1078,7 +1078,7 @@ struct hkCachedHashMapElem
 
 struct hkCachedHashMap
 {
-    hkCachedHashMapElem* m_elem;
+    hkCachedHashMap_hkStringMapOperations_Elem* m_elem;
     int m_numElems;
     int m_hashMod;
     hkStringMapOperations m_ops;
@@ -1093,25 +1093,25 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_setValue(hkC
 
 // @f4 0x1417c93e0  Havok/common/base/container/stringmap/hkCachedHashMap.cxx:389
 namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_swap {
-struct Object
+struct hkCachedHashMap_hkStringMapOperations
 {
-    void* ptr;
-    int32_t a;
-    int32_t b;
+    void* m_elem;
+    int32_t m_numElems;
+    int32_t m_hashMod;
 };
 
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_swap(Object* left, Object* other)
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_swap(hkCachedHashMap_hkStringMapOperations* left, hkCachedHashMap_hkStringMapOperations* other)
 {
-    void* leftPtr = left->ptr;
-    int64_t leftA = left->a;
-    int64_t leftB = left->b;
+    void* leftPtr = left->m_elem;
+    int64_t leftA = left->m_numElems;
+    int64_t leftB = left->m_hashMod;
 
-    left->ptr = other->ptr;
-    left->a = other->a;
-    left->b = other->b;
+    left->m_elem = other->m_elem;
+    left->m_numElems = other->m_numElems;
+    left->m_hashMod = other->m_hashMod;
 
-    other->ptr = leftPtr;
-    other->a = (int32_t)leftA;
-    other->b = (int32_t)leftB;
+    other->m_elem = leftPtr;
+    other->m_numElems = (int32_t)leftA;
+    other->m_hashMod = (int32_t)leftB;
 }
 }   // namespace ns_hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_swap

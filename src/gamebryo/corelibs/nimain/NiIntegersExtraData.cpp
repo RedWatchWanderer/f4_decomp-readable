@@ -389,8 +389,8 @@ namespace ns_NiStreamLoadBinary_int_uint {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -410,32 +410,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Reads count values from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamLoadBinary<int>(NiStream& kStream, int* pValue, uint32_t uiNumEls)
 {
-    NiBinaryStreamLoad(*kStream.input, pValue, uiNumEls);
+    NiBinaryStreamLoad(*kStream.m_pkIstr, pValue, uiNumEls);
 }
 }   // namespace ns_NiStreamLoadBinary_int_uint
 
@@ -445,8 +445,8 @@ namespace ns_NiStreamSaveBinary_int_uint {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -466,38 +466,38 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Writes count values to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamSaveBinary<int>(NiStream& arStream, int* apValue, uint32_t auiNumEls)
 {
-    NiBinaryStreamSave(*arStream.output, apValue, auiNumEls);
+    NiBinaryStreamSave(*arStream.m_pkOstr, apValue, auiNumEls);
 }
 }   // namespace ns_NiStreamSaveBinary_int_uint
 
 // @f4 0x141bc4940  gamebryo/corelibs/nimain/NiIntegersExtraData.inl:18
 namespace ns_NiIntegersExtraData_ctor {
-extern void* NiIntegersExtraData_vftable[];struct NiIntegersExtraData{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();NiIntegersExtraData* NiIntegersExtraData_ctor();};NiIntegersExtraData* NiIntegersExtraData::NiIntegersExtraData_ctor(){NiExtraData_ctor();vtable=NiIntegersExtraData_vftable;data=0;count=0;return this;}
+extern void* NiIntegersExtraData_vftable[];struct NiIntegersExtraData{void* vtable;void* field8;void* m_kName;unsigned m_uiSize;void* m_piValue;void NiExtraData_ctor();NiIntegersExtraData* NiIntegersExtraData_ctor();};NiIntegersExtraData* NiIntegersExtraData::NiIntegersExtraData_ctor(){NiExtraData_ctor();vtable=NiIntegersExtraData_vftable;m_piValue=0;m_uiSize=0;return this;}
 }   // namespace ns_NiIntegersExtraData_ctor
 
 // @f4 0x141bc4970  gamebryo/corelibs/nimain/NiIntegersExtraData.inl:24

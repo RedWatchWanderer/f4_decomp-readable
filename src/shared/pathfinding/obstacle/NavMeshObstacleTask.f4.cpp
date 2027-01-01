@@ -71,16 +71,16 @@ public:
     virtual void Process();
 
 private:
-    BSNavmeshInfo* pNavmeshInfo;
-    BSTSmartPointer<BSNavmesh> spOldNavmesh;
-    BSTSmartPointer<BSNavmesh> spNewNavmesh;
-    BSTArray<ObstacleTaskNavMeshOperation> operations;
+    BSNavmeshInfo* pInfo;
+    BSTSmartPointer<BSNavmesh> spSrcMesh;
+    BSTSmartPointer<BSNavmesh> spNewNavMesh;
+    BSTArray<ObstacleTaskNavMeshOperation> Operations;
 };
 
 // src: PC_PDB_2019 0x140766650
 ObstacleTaskData::ObstacleTaskData(BSNavmeshInfo* apNavMesh)
 {
-    pNavmeshInfo = apNavMesh;
+    pInfo = apNavMesh;
 }
 }   // namespace ns_ObstacleTaskData_ctor
 
@@ -140,31 +140,31 @@ struct BSTSmartPointerIntrusiveRefCount
 template <class T, class RefCount>
 class BSTSmartPointer
 {
-    T* object;
+    T* pPtr;
 
 public:
-    BSTSmartPointer() : object(0) {}
+    BSTSmartPointer() : pPtr(0) {}
 
-    BSTSmartPointer(const BSTSmartPointer& rhs) : object(rhs.object)
+    BSTSmartPointer(const BSTSmartPointer& rhs) : pPtr(rhs.pPtr)
     {
-        if (object)
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
+        if (pPtr)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
 
     ~BSTSmartPointer()
     {
-        RefCount::Release(object);
+        RefCount::Release(pPtr);
     }
 
     BSTSmartPointer& operator=(const BSTSmartPointer& rhs)
     {
-        if (object != rhs.object)
+        if (pPtr != rhs.pPtr)
         {
-            T* incoming = rhs.object;
+            T* incoming = rhs.pPtr;
             if (incoming)
                 _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-            RefCount::Release(object);
-            object = incoming;
+            RefCount::Release(pPtr);
+            pPtr = incoming;
         }
         return *this;
     }
@@ -428,7 +428,7 @@ struct ObstacleTaskNavMeshOperation {
     NiPointer<BSNavmeshObstacleData> spObstacle;
     int eType;
     int eResult;
-    uint64_t uiUnknown10;
+    uint64_t spNavMesh;
 };
 
 template <class T>
@@ -553,8 +553,8 @@ public:
     volatile long uiRefCount;
     // Offsets recovered from the pathing-cell getter and ForceSetFormID.
     unsigned char unknown00c[0x1e0 - 0xc];
-    BSTSmartPointer<BSPathingCell> pathingCell;
-    BSNavmeshInfo* meshInfo;
+    BSTSmartPointer<BSPathingCell> spParentCell;
+    BSNavmeshInfo* pNavmeshInfo;
 };
 
 TESFile* TESForm_GetFile(const TESForm*, int); // TESForm::GetFile
@@ -574,7 +574,7 @@ public:
 class BSNavmeshInfo {
 public:
     void SetNavMesh(BSNavmesh* apMesh);
-    unsigned int uiID;
+    unsigned int NavMeshID;
 };
 
 
@@ -616,7 +616,7 @@ bool ObstacleTaskData::ReplaceNavMesh()
 
         BSNavmesh* pSrcMesh = spSrcMesh.get();
         if (bResult) {
-            unsigned int uiFormID = pInfo->uiID;
+            unsigned int uiFormID = pInfo->NavMeshID;
             TESObjectCELL* pparentCell = static_cast<PathingCell*>(pSrcMesh->QParentCell().pPtr)->GetCell();
             if (pparentCell) {
                 NavMesh* replacement = static_cast<NavMesh*>(pNewMesh);

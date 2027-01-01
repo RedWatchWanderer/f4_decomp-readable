@@ -15,23 +15,23 @@
 namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_hkArrayBase {
 struct hknpRagdollKeyFrameArray
 {
-    void* data;
-    int size;
-    int capacityAndFlags;
-    void Init() { data = 0; size = 0; capacityAndFlags = 0x80000000; }
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    void Init() { m_data = 0; m_size = 0; m_capacityAndFlags = 0x80000000; }
 };
 
 struct hknpRagdollKeyFrameHierarchyController
 {
     const void* vtable;
     char base08[0x38];
-    hknpRagdollKeyFrameArray bones;
+    hknpRagdollKeyFrameArray m_controlDatas;
     char pad50[0x18];
-    void* rootTarget;
-    void* rootSource;
+    void* m_ragdollControl_m_boneIndexToDataIndexMap;
+    void* m_ragdollControl_m_boneWeights;
     char pad78[0x48];
-    hknpRagdollKeyFrameArray targets;
-    hknpRagdollKeyFrameArray outputs;
+    hknpRagdollKeyFrameArray m_buffer;
+    hknpRagdollKeyFrameArray m_latestOutput;
 };
 
 extern const void* const hknpRagdollKeyFrameHierarchyController_vftable;
@@ -44,11 +44,11 @@ hknpRagdollKeyFrameHierarchyController* ConstructRagdollKeyFrameHierarchyControl
 {
     hknpRagdollController_ctor(controller, ragdoll, true);
     controller->vtable = &hknpRagdollKeyFrameHierarchyController_vftable;
-    controller->bones.Init();
-    controller->rootTarget = 0;
-    controller->rootSource = 0;
-    controller->targets.Init();
-    controller->outputs.Init();
+    controller->m_controlDatas.Init();
+    controller->m_ragdollControl_m_boneIndexToDataIndexMap = 0;
+    controller->m_ragdollControl_m_boneWeights = 0;
+    controller->m_buffer.Init();
+    controller->m_latestOutput.Init();
     hknpRagdollKeyFrameHierarchyController_init(controller, ragdoll, world, true);
     hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase(controller, datas, controlDataIndices);
     return controller;
@@ -69,7 +69,7 @@ struct Container {
     uint8_t unk00[0x10];
     Inner* inner;
     uint8_t unk18[0xb8];
-    int32_t* results;
+    int32_t* m_latestOutput_m_data;
 };
 
 static inline int32_t findIndex(Inner* inner, int32_t* Inner::*valuesField, int64_t count, int32_t target)
@@ -100,7 +100,7 @@ int32_t* hknpRagdollKeyFrameHierarchyController_getOutput(Container* container, 
         result = -1;
     else
         result = findIndex(inner, &Inner::secondValues, inner->secondCount, first);
-    return &container->results[result];
+    return &container->m_latestOutput_m_data[result];
 }
 
 // @f4 0x141a768f0  Havok/animation/physicsbridge/ragdoll/controller/keyframehierarchy/hknpRagdollKeyFrameHierarchyController.cpp:85
@@ -127,9 +127,9 @@ struct ControlData {
 
 struct RagdollControl {
     hknpRagdoll* m_ragdoll;
-    hknpWorld* m_world;
+    hknpWorld* m_rwWorld;
     float m_deltaTime;
-    const int* m_controlDataIndices;
+    const int* m_boneIndexToDataIndexMap;
     const float* m_boneWeights;
 };
 }
@@ -149,7 +149,7 @@ void hknpRagdollKeyFrameHierarchyController::updateControlData(
 {
     m_controlDatas.clear();
     m_controlDatas._pushBack(hkContainerHeapAllocator_s_alloc, data);
-    m_ragdollControl.m_controlDataIndices = nullptr;
+    m_ragdollControl.m_boneIndexToDataIndexMap = nullptr;
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData
 
@@ -180,9 +180,9 @@ struct ControlData
 struct RagdollControl
 {
     hknpRagdoll* m_ragdoll;
-    hknpWorld* m_world;
+    hknpWorld* m_rwWorld;
     float m_deltaTime;
-    const int* m_controlDataIndices;
+    const int* m_boneIndexToDataIndexMap;
     const float* m_boneWeights;
 };
 }
@@ -195,7 +195,7 @@ public:
                            const int* controlDataIndices);
 
 private:
-    hkArray<hknpRagdollKeyFrameHierarchyUtility::ControlData> m_controlData;
+    hkArray<hknpRagdollKeyFrameHierarchyUtility::ControlData> m_controlDatas;
     hknpRagdollKeyFrameHierarchyUtility::RagdollControl m_ragdollControl;
 };
 
@@ -204,9 +204,9 @@ void hknpRagdollKeyFrameHierarchyController::updateControlData(
     const hkArrayBase<const hknpRagdollKeyFrameHierarchyUtility::ControlData>& datas,
     const int* controlDataIndices)
 {
-    m_controlData.clear();
-    m_controlData._append(hkContainerHeapAllocator_s_alloc, datas.begin(), datas.getSize());
-    m_ragdollControl.m_controlDataIndices = controlDataIndices;
+    m_controlDatas.clear();
+    m_controlDatas._append(hkContainerHeapAllocator_s_alloc, datas.begin(), datas.getSize());
+    m_ragdollControl.m_boneIndexToDataIndexMap = controlDataIndices;
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_updateControlData_hkArrayBase
 
@@ -237,7 +237,7 @@ public:
 
     char pad40[0x10];
     const hknpRagdoll* m_ragdoll;           // 0x50
-    hknpWorld* m_world;                     // 0x58
+    hknpWorld* m_ragdollControl_m_rwWorld;                     // 0x58
     char pad60[0xc0 - 0x60];
     hknpRagdollKeyFrameHierarchyUtility::WorkElem* m_buffer;    // 0xc0
 };
@@ -248,7 +248,7 @@ void hknpRagdollKeyFrameHierarchyController::reinitialize(int boneIndex)
     int bodyIndex = m_ragdoll->m_boneToBodyMap[boneIndex];
     hknpBodyId bodyId = (bodyIndex != -1) ? m_ragdoll->m_bodyIds[bodyIndex] : hknpBodyId::invalid();
     if (bodyId.isValid())
-        hknpRagdollKeyFrameHierarchyUtility::initialize(m_world, bodyId, m_buffer[boneIndex]);
+        hknpRagdollKeyFrameHierarchyUtility::initialize(m_ragdollControl_m_rwWorld, bodyId, m_buffer[boneIndex]);
 }
 }   // namespace ns_hknpRagdollKeyFrameHierarchyController_reinitialize
 
@@ -266,17 +266,17 @@ struct hknpRagdollKeyFrameHierarchyController
     char m_pad0[0x40 - 8];
     void* m_controlDatas_m_data;
     int m_controlDatas_m_size;
-    volatile int m_i4c;
+    volatile int m_controlDatas_m_capacityAndFlags;
     char m_pad1[0x68 - 0x50];
     void* m_ragdollControl_m_boneIndexToDataIndexMap;
     void* m_ragdollControl_m_boneWeights;
     char m_pad2[0xc0 - 0x78];
     void* m_buffer_m_data;
     int m_buffer_m_size;
-    volatile int m_icc;
+    volatile int m_buffer_m_capacityAndFlags;
     void* m_latestOutput_m_data;
     int m_latestOutput_m_size;
-    volatile int m_idc;
+    volatile int m_latestOutput_m_capacityAndFlags;
 };
 
 void hknpRagdollController_ctor(void* self, void* arg, bool flag);
@@ -287,15 +287,15 @@ hknpRagdollKeyFrameHierarchyController* hknpRagdollKeyFrameHierarchyController_c
     hknpRagdollController_ctor(self, ragdoll, initializeBuffers);
 
     self->m_vtbl = hknpRagdollKeyFrameHierarchyController_vftable;
-    self->m_i4c = 0x80000000;
+    self->m_controlDatas_m_capacityAndFlags = 0x80000000;
     self->m_controlDatas_m_data = 0;
     self->m_controlDatas_m_size = 0;
     self->m_ragdollControl_m_boneIndexToDataIndexMap = 0;
     self->m_ragdollControl_m_boneWeights = 0;
     self->m_buffer_m_data = 0;
     self->m_buffer_m_size = 0;
-    self->m_icc = 0x80000000;
-    self->m_idc = 0x80000000;
+    self->m_buffer_m_capacityAndFlags = 0x80000000;
+    self->m_latestOutput_m_capacityAndFlags = 0x80000000;
     self->m_latestOutput_m_data = 0;
     self->m_latestOutput_m_size = 0;
 
@@ -404,8 +404,8 @@ public:
     uint64_t m_controlDatas_m_data;                                                  // src: reasoned name
     uint64_t unk48;                                                  // src: reasoned name
     hknpRagdollKeyFrameHierarchyUtility::RagdollControl m_control;   // src: reasoned name
-    hkArray<hknpRagdollKeyFrameHierarchyUtility::WorkElem> m_workElems; // src: reasoned name
-    hkArray<int> m_boneStates;                                       // src: reasoned name
+    hkArray<hknpRagdollKeyFrameHierarchyUtility::WorkElem> m_buffer; // src: reasoned name
+    hkArray<int> m_latestOutput;                                       // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x141a76b90
@@ -415,14 +415,14 @@ void hknpRagdollKeyFrameHierarchyController::init(hknpRagdoll* ragdoll, hknpWorl
     m_control.m_world = world;
     if (initializeBuffers)
     {
-        m_workElems.setSize(m_ragdoll->m_skeleton->m_bones.getSize());
-        m_control.m_workElems = m_workElems.begin();
-        hknpRagdollKeyFrameHierarchyUtility::initialize(m_control, m_workElems.begin());
+        m_buffer.setSize(m_ragdoll->m_skeleton->m_bones.getSize());
+        m_control.m_workElems = m_buffer.begin();
+        hknpRagdollKeyFrameHierarchyUtility::initialize(m_control, m_buffer.begin());
 
-        m_boneStates.setSize(m_ragdoll->m_skeleton->m_bones.getSize());
-        for (int i = 0; i < m_boneStates.getSize(); i++)
+        m_latestOutput.setSize(m_ragdoll->m_skeleton->m_bones.getSize());
+        for (int i = 0; i < m_latestOutput.getSize(); i++)
         {
-            m_boneStates[i] = 0;
+            m_latestOutput[i] = 0;
         }
     }
 }
@@ -462,38 +462,38 @@ struct LocalEntryArray;
 
 struct Object
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
+    uint32_t m_hierarchyGain;
+    uint32_t m_velocityDamping;
+    uint32_t m_accelerationGain;
+    uint32_t m_velocityGain;
+    uint32_t m_positionGain;
+    uint32_t m_positionMaxLinearVelocity;
+    uint32_t m_positionMaxAngularVelocity;
+    uint32_t m_snapGain;
+    uint32_t m_snapMaxLinearVelocity;
+    uint32_t m_snapMaxAngularVelocity;
+    uint32_t m_snapMaxLinearDistance;
+    uint32_t m_snapMaxAngularDistance;
 };
 
 struct EntryArray
 {
-    Object* data;
-    int32_t size;
-    uint32_t capacityBits;
+    Object* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,LocalEntryArray*,int32_t);
 
 void hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_pushBack(EntryArray* array, void* lock, const Object* entry)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(lock, (LocalEntryArray*)array, 0x30);
 
-    Object* slot = array->data + array->size;
+    Object* slot = array->m_data + array->m_size;
     if (slot != 0)
         *slot = *entry;
 
-    ++array->size;
+    ++array->m_size;
 }
 
 // @f4 0x141a770d0  Havok/common/base/container/array/hkarray.inl:76
@@ -501,15 +501,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_Output_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;

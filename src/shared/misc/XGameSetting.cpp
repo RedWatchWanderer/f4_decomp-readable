@@ -175,7 +175,7 @@ struct Local8;
 struct Object
 {
 	char pad00[0x128];
-	unsigned __int64 u128;
+	unsigned __int64 Settings_pRoot;
 };
 
 struct Local8
@@ -188,7 +188,7 @@ unsigned char BSTBTreePolicy_Search_Setting(unsigned __int64, unsigned __int64, 
 unsigned char SettingCollectionMap_Setting_Get(Object* apThis, unsigned __int64 arID, unsigned __int64 arpGS)
 {
 	Local8 kLocal8;
-	unsigned __int64 u1282 = apThis->u128;
+	unsigned __int64 u1282 = apThis->Settings_pRoot;
 	kLocal8.u0 = arpGS;
 	if (u1282)
 	{

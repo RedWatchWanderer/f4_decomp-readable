@@ -31,12 +31,12 @@ public:
     NiParticleSystem* m_pkTarget;
     void* unk28;
     NiAVObject* pEmitter;
-    NiPoint3 value38;   // 38
-    NiPoint3 value44;   // 44
-    float value50;      // 50
-    float value54;      // 54
-    float value58;      // 58
-    float value5C;      // 5C
+    NiPoint3 PreviousPosition;   // 38
+    NiPoint3 CurrentVelocity;   // 44
+    float fPreviousUpdateTime;      // 50
+    float fChanceToInherit;      // 54
+    float fVelocityMultiplier;      // 58
+    float fVelocityVariation;      // 5C
 };
 
 bool NiPSysModifier_IsEqual(BSPSysInheritVelocityModifier* modifier, BSPSysInheritVelocityModifier* other);  // NiPSysModifier::IsEqual
@@ -47,12 +47,12 @@ bool IsEqual(BSPSysInheritVelocityModifier* modifier, BSPSysInheritVelocityModif
 {
     bool bequal = NiPSysModifier_IsEqual(modifier, apObject);
     if (bequal) {
-        bequal &= SamePoint(modifier->value38, apObject->value38);
-        bequal &= SamePoint(modifier->value44, apObject->value44);
-        bequal &= modifier->value50 == apObject->value50;
-        bequal &= modifier->value54 == apObject->value54;
-        bequal &= modifier->value58 == apObject->value58;
-        bequal &= modifier->value5C == apObject->value5C;
+        bequal &= SamePoint(modifier->PreviousPosition, apObject->PreviousPosition);
+        bequal &= SamePoint(modifier->CurrentVelocity, apObject->CurrentVelocity);
+        bequal &= modifier->fPreviousUpdateTime == apObject->fPreviousUpdateTime;
+        bequal &= modifier->fChanceToInherit == apObject->fChanceToInherit;
+        bequal &= modifier->fVelocityMultiplier == apObject->fVelocityMultiplier;
+        bequal &= modifier->fVelocityVariation == apObject->fVelocityVariation;
     }
     return bequal;
 }

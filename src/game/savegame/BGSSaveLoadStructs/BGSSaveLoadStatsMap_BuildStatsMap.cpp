@@ -38,10 +38,10 @@ public:
 class BGSFormChanges {
 public:
     BGSFormChanges() {
-        ChangeFlags.iFlags = 0;
+        iChangeFlags.iFlags = 0;
         UnloadedFormBuffer.pBuffer = 0;
     }
-    BGSChangeFlags ChangeFlags;
+    BGSChangeFlags iChangeFlags;
     BGSUnloadedFormBuffer UnloadedFormBuffer;
 };
 
@@ -589,14 +589,14 @@ inline void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* apForm, const BGSFormC
     pSaveLoadGame->LoadForm(apForm);
     pSaveLoadGame->InitForms(false);
     BGSSaveFormBuffer saveFormBuffer;
-    BGSChangeFlags changeFlags = arChanges.ChangeFlags;
+    BGSChangeFlags changeFlags = arChanges.iChangeFlags;
     saveFormBuffer.iBufferPosition = 0;
     saveFormBuffer.SetHeader(GetFormID(apForm), changeFlags, GetFormType(apForm), pSaveLoadManager->GetMinorVersion());
     saveFormBuffer.pForm = apForm;
     BGSSaveLoadInitialData::SaveInitialData(&saveFormBuffer, apForm, changeFlags);
     apForm->SaveGame(&saveFormBuffer);
     unsigned int uiCompressedSize = GetCompressedSize(saveFormBuffer);
-    AddForm(GetFormID(apForm), apForm, GetFormType(apForm), arChanges.ChangeFlags, saveFormBuffer.GetBufferSize(), uiCompressedSize,
+    AddForm(GetFormID(apForm), apForm, GetFormType(apForm), arChanges.iChangeFlags, saveFormBuffer.GetBufferSize(), uiCompressedSize,
             saveFormBuffer.GetOverhead(), 0, saveFormBuffer.cVersion, true);
     if (pRef) {
         pRef->IncRefCount();
@@ -648,7 +648,7 @@ void BGSSaveLoadStatsMap::BuildStatsMap() {
             if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID)) {
                 ReferenceInitialData refData;
                 INITIAL_DATA_TYPE einitialDataType = BGSSaveLoadInitialData::GetInitialDataType(
-                    iFormID, GetSavedFormType(changes.UnloadedFormBuffer.pBuffer), changes.ChangeFlags);
+                    iFormID, GetSavedFormType(changes.UnloadedFormBuffer.pBuffer), changes.iChangeFlags);
                 BGSSaveLoadInitialData::LoadInitialDataStruct(changes.UnloadedFormBuffer, einitialDataType, &refData);
                 TESForm* pForm = BGSSaveLoadInitialData::CreateReference(iFormID, &refData, 0);
                 if (pForm)

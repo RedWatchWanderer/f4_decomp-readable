@@ -51,7 +51,7 @@ public:
         Node* getNode(unsigned int nodeIdx) { return &m_nodes[nodeIdx]; }
 
         hkArray<Node, hkContainerHeapAllocator> m_nodes;
-        hkArray<unsigned int, hkContainerHeapAllocator> m_freeNodeIdx;
+        hkArray<unsigned int, hkContainerHeapAllocator> m_freeList;
     };
 
     // Q14: These calls precede or follow the lifetime of the temporary index array.

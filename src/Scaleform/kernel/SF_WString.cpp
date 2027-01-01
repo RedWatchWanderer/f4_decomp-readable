@@ -38,15 +38,15 @@ struct Vtable {
 };
 
 struct WStringBuffer {
-    void* field00;
-    uint64_t unk08;
-    void* field10;
+    void* pText;
+    uint64_t Length;
+    void* Reserved_pBuffer;
 };
 
 void Scaleform_WStringBuffer_dtor(WStringBuffer* self)
 {
-    void* value = self->field00;
-    if (value == self->field10 || value == 0)
+    void* value = self->pText;
+    if (value == self->Reserved_pBuffer || value == 0)
         return;
 
     void* global = Scaleform_Memory_pGlobalHeap;
@@ -97,18 +97,18 @@ layout::WStringBuffer* Scaleform_WStringBuffer_operator_assign_String(layout::WS
 
 // @f4 0x1422f6ac0  Scaleform/kernel/SF_WString.cpp:80
 namespace ns_Scaleform_WStringBuffer_operator_assign_char {
-struct Object;
+struct Scaleform_WStringBuffer;
 
-struct Object
+struct Scaleform_WStringBuffer
 {
-    void* m0; // +0x0
+    void* pText; // +0x0
 };
 
 void Scaleform_UTF8Util_DecodeString(void*, void*, __int64);
 void* Scaleform_UTF8Util_GetLength(void*, __int64);
 unsigned char Scaleform_WStringBuffer_Resize(void*, void*);
 
-void* Scaleform_WStringBuffer_operator_assign_char(Object* apArg1, void* putf8str)
+void* Scaleform_WStringBuffer_operator_assign_char(Scaleform_WStringBuffer* apArg1, void* putf8str)
 {
     void* result = Scaleform_UTF8Util_GetLength(putf8str, -1);
     unsigned char result2 = Scaleform_WStringBuffer_Resize(apArg1, result);
@@ -116,7 +116,7 @@ void* Scaleform_WStringBuffer_operator_assign_char(Object* apArg1, void* putf8st
     {
         if (result != 0)
         {
-            Scaleform_UTF8Util_DecodeString(apArg1->m0, putf8str, -1);
+            Scaleform_UTF8Util_DecodeString(apArg1->pText, putf8str, -1);
         }
     }
     return apArg1;
@@ -128,9 +128,9 @@ namespace ns_Scaleform_WStringBuffer_operator_assign_wchar_t {
 uint64_t Scaleform_SFwcslen(const uint16_t* str);
 bool Scaleform_WStringBuffer_Resize(void* string, uint64_t length);
 
-struct String
+struct Scaleform_WStringBuffer
 {
-    uint16_t* data;
+    uint16_t* pText;
 };
 
 static inline uint64_t CountChars(const uint16_t* str)
@@ -144,7 +144,7 @@ static inline uint64_t CountChars(const uint16_t* str)
     return length;
 }
 
-String* Scaleform_WStringBuffer_operator_assign_wchar_t(String* string, const uint16_t* pstr)
+Scaleform_WStringBuffer* Scaleform_WStringBuffer_operator_assign_wchar_t(Scaleform_WStringBuffer* string, const uint16_t* pstr)
 {
     uint64_t length = CountChars(pstr);
 
@@ -152,7 +152,7 @@ String* Scaleform_WStringBuffer_operator_assign_wchar_t(String* string, const ui
         length = Scaleform_SFwcslen(pstr);
 
     if (Scaleform_WStringBuffer_Resize(string, length) && length != 0)
-        memcpy(string->data, pstr, length * 2 + 2);
+        memcpy(string->pText, pstr, length * 2 + 2);
 
     return string;
 }

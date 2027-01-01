@@ -10,13 +10,13 @@
 
 // @f4 0x1413f7b50  game/script/bindings/BGSTESObjectBOOKBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 30 as "Book".  src: STRING "Book"
 void GameScript_BindTESObjectBOOKTypeToScript(Holder* holder)
 {
-    holder->sink->Report(30, "Book");
+    holder->pPtr->Report(30, "Book");
 }
 
 // @f4 0x142adb5e0  bsscript/bsscriptconstants.h:46

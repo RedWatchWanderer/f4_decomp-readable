@@ -61,8 +61,8 @@ public:
 typedef BSTArray<TESObjectREFR*, BSScrapArrayAllocator> TeleportDoorArray;
 
 struct RandomTeleportDoorVisitor {
-    TESForm* destination;
-    TeleportDoorArray* matches;
+    TESForm* pTargetSpace;
+    TeleportDoorArray* DoorA;
 };
 
 // src: reasoned name; visits cell references with the destination and result array.
@@ -81,7 +81,7 @@ public:
 
 private:
     uint8_t precedingReferenceLock[0xb8];
-    BSSpinLock referenceLock;
+    BSSpinLock kSpinLock;
 };
 
 // src: PC_PDB_2019 0x1403b8680
@@ -102,7 +102,7 @@ TESObjectREFR* TESObjectCELL::PickRandomTeleportDoorInSpace(TESForm* apDoorSpace
         TESObjectCELL_CellRefLockEnter(cell);
         RandomTeleportDoorVisitor func = {apTargetSpace, &doorA};
         TESObjectCELL_ForEachReference_PickRandomTeleportDoorInSpaceFunctor(cell, func);
-        cell->referenceLock.Unlock();
+        cell->kSpinLock.Unlock();
         if (doorA.GetSize()) {
             choice = doorA[BSRandom::Int(0, doorA.GetSize())];
         }
@@ -166,11 +166,11 @@ public:
 
 
 // BSTSmartPointer<ExtraDataList>.  src: PC_PDB_2019
-class Unknown_ExtraListPtr {
+class BSTSmartPointer_ExtraDataList {
 public:
-    ExtraDataList* operator->() const { return pObject; }
+    ExtraDataList* operator->() const { return pPtr; }
 
-    ExtraDataList* pObject;
+    ExtraDataList* pPtr;
 };
 
 class Actor;
@@ -295,7 +295,7 @@ public:
     void* unke8;
     LOADED_REF_DATA* pLoadedData;
     BGSInventoryList* pInventoryList;
-    Unknown_ExtraListPtr spExtraList;
+    BSTSmartPointer_ExtraDataList spExtraList;
 };
 
 // src: PC_PDB_2019 Actor

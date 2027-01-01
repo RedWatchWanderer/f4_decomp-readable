@@ -29,8 +29,8 @@ typedef NiPoint3 Point;
 struct hknpBSWorld;
 class bhkWorld {
   public:
-    uint64_t unk0, unk8, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    hknpBSWorld* world;
+    uint64_t unk0, unk8, spTaskQueue, StepListenerA_pBuffer, unk20, unk28, spBehaviorInterface, CharProxyManagerLock, CharRigidBodyManagerLock, StepListenerALock, unk50, unk58;
+    hknpBSWorld* spWorldNP;
 };
 
 // Q14: Use the shared handle storage directly and construct Handle at each conversion.
@@ -294,13 +294,13 @@ struct ActorState : ActorStateBase {
 
 // TESRace, read at +0x1ac
 struct Race {
-    uint64_t unk0, unk8, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
+    uint64_t unk0, SourceFiles, unk10, unk18, unk20, strFullName, unk30, unk38, unk40, unk48, pSpellData, unk58;
+    uint64_t pFormSkin, unk68, unk70, unk78, unk80, pKeywordsA, unk90, unk98, spAttackDataMap, unka8, pProperties, unkb8;
     uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118;
     uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1a0;
-    uint32_t unk1a8;
-    unsigned unk1ac;
+    uint64_t Data_fHeight, unk188, unk190, unk198, unk1a0;
+    uint32_t Data_fDecelerate;
+    unsigned Data_eRaceSize;
 };
 struct Reference : Actor {
     uint64_t sourceFiles;
@@ -381,10 +381,10 @@ inline Reference* ActorCast(Reference* ref) {
 typedef TBO_InstanceData Instance;
 // Q14: the instance release written as the owning object's destructor
 struct ObjectInstance {
-    void* base;
-    Instance* data;
+    void* pObject;
+    Instance* spInstanceData;
     ~ObjectInstance() {
-        Instance* instanceData = data;
+        Instance* instanceData = spInstanceData;
         if (instanceData && !instanceData->DecRef())
             delete instanceData;
     }
@@ -397,10 +397,10 @@ struct BodyOwner {
 struct hknpShape;
 struct CFilter {
     CFilter() {}
-    CFilter(unsigned aeLayer, unsigned aiGroup, unsigned aePart) { filter = aeLayer | (aiGroup << 16) | (aePart << 8); }
-    unsigned GetCollisionGroup() const { return filter >> 16; }
-    int GetCollisionLayer() const { return filter & 127; }
-    unsigned filter;
+    CFilter(unsigned aeLayer, unsigned aiGroup, unsigned aePart) { uiFilter = aeLayer | (aiGroup << 16) | (aePart << 8); }
+    unsigned GetCollisionGroup() const { return uiFilter >> 16; }
+    int GetCollisionLayer() const { return uiFilter & 127; }
+    unsigned uiFilter;
 };
 struct hknpBodyId {
     bool isValid() const { return value != 0x7fffffff; }
@@ -435,25 +435,25 @@ class BodyReadAccess {
     uintptr_t& lock;
 };
 struct hknpBSWorld {
-    uint64_t unk0, unk8, unk10, unk18;
+    uint64_t unk0, unk8, m_bodyManager_m_world, m_bodyManager_m_motionManager;
     hknpBody* m_bodyManager_m_bodies_m_data;
-    uint64_t unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80;
-    uint64_t unk88, unk90, unk98, unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8, unke0;
-    uint64_t unke8, unkf0, unkf8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140;
-    uint64_t unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0;
-    uint64_t unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200;
-    uint64_t unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260;
+    uint64_t unk28, unk30, m_bodyManager_m_previousAabbs_m_data, unk40, m_bodyManager_m_bodyNames_m_data, unk50, m_bodyManager_m_propertyMap_m_elem, unk60, unk68, unk70, m_bodyManager_m_activeBodyIds_m_data, unk80;
+    uint64_t m_bodyManager_m_bodyIdToCellIndexMap_m_data, unk90, m_bodyManager_m_scheduledBodyChanges_m_data, unka0, m_bodyManager_m_scheduledBodyChangeIndices_m_data, unkb0, m_bodyManager_m_bodiesToAddAsActive_m_data, unkc0, m_bodyManager_m_bodiesToAddAsInactive_m_data, unkd0, m_motionManager_m_bodyManager, m_motionManager_m_motions_m_data;
+    uint64_t unke8, unkf0, unkf8, unk100, m_motionManager_m_activeMotionGrid_m_data, unk110, unk118, m_constraintManager_m_world, m_constraintManager_m_constraintBuffer, unk130, unk138, unk140;
+    uint64_t unk148, m_modifierManager, m_persistentStreamAllocator, m_stepLocalStreamAllocator, m_simulation, m_spaceSplitter, m_broadPhase, unk180, unk188, unk190, unk198, unk1a0;
+    uint64_t unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, m_collisionCacheManager, m_collisionDispatcher, m_collisionQueryDispatcher;
+    uint64_t unk208, m_lastFrameContactData_m_allocator, unk218, m_lastFrameContactData_m_blockStreamPpu, unk228, m_lastFrameContactData_m_blocks_m_data, unk238, unk240, unk248, unk250, unk258, unk260;
     uint64_t unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0;
-    uint64_t unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308, unk310, unk318, unk320;
+    uint64_t unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308, unk310, m_contactSolver, m_constraintAtomSolver;
     uint64_t unk328, unk330, unk338, unk340, unk348, unk350, unk358, unk360, unk368, unk370, unk378, unk380;
     uint64_t unk388, unk390, unk398, unk3a0, unk3a8, unk3b0, unk3b8, unk3c0, unk3c8, unk3d0, unk3d8, unk3e0;
     uint64_t unk3e8, unk3f0, unk3f8, unk400, unk408, unk410, unk418, unk420, unk428, unk430, unk438, unk440;
-    uint64_t unk448, unk450, unk458, unk460, unk468, unk470, unk478, unk480, unk488, unk490, unk498, unk4a0;
-    uint64_t unk4a8, unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8, unk4e0, unk4e8, unk4f0, unk4f8, unk500;
-    uint64_t unk508, unk510, unk518, unk520, unk528, unk530, unk538, unk540, unk548, unk550, unk558, unk560;
-    uint64_t unk568, unk570, unk578, unk580, unk588, unk590, unk598, unk5a0, unk5a8, unk5b0, unk5b8, unk5c0;
-    uint64_t unk5c8, unk5d0, unk5d8, unk5e0, unk5e8, unk5f0, unk5f8, unk600, unk608, unk610, unk618, unk620;
-    uint64_t unk628, unk630, unk638, unk640, unk648, unk650, unk658, unk660, unk668, unk670, unk678, unk680;
+    uint64_t unk448, unk450, unk458, unk460, unk468, unk470, m_solverVelocities_m_data, unk480, m_solverSumVelocities_m_data, unk490, unk498, m_deactivationManager;
+    uint64_t unk4a8, m_signals_m_worldDestroyed, m_signals_m_worldShifted, m_signals_m_bodyBufferFull, m_signals_m_bodyBufferChanged, m_signals_m_bodyCreated, m_signals_m_bodyAdded, m_signals_m_bodyRemoved, m_signals_m_bodyDestroyed, m_signals_m_motionBufferFull, m_signals_m_motionBufferChanged, m_signals_m_motionCreated;
+    uint64_t m_signals_m_motionDestroyed, m_signals_m_staticBodyMoved, m_signals_m_bodySwitchStaticDynamic, m_signals_m_bodyAttached, m_signals_m_bodyDetached, m_signals_m_bodyShapeChanged, m_signals_m_bodyChanged, m_signals_m_constraintBufferFull, m_signals_m_constraintBufferChanged, m_signals_m_constraintCreated, m_signals_m_constraintDestroyed, m_signals_m_constraintEnabled;
+    uint64_t m_signals_m_constraintDisabled, m_signals_m_immediateConstraintAdded, m_signals_m_preCollide, m_signals_m_postCollide, m_signals_m_preSolve, m_signals_m_postSolve, m_commandDispatcher, m_traceDispatcher, m_userData, unk5b0, unk5b8, m_defaultModifierSet;
+    uint64_t m_materialLibrary, m_motionPropertiesLibrary, m_qualityLibrary, m_dirtyMaterials_m_storage_m_words_m_data, unk5e8, unk5f0, m_dirtyQualities_m_storage_m_words_m_data, unk600, unk608, m_shapeManager_m_mutableShapeInfos_m_data, unk618, m_shapeManager_m_freeMutableShapeInfos_m_data;
+    uint64_t unk628, unk630, m_shapeTagCodec, m_nullShapeTagCodec, m_eventDispatcher, m_internalPhysicsCommandDispatcher, unk658, m_postCollideTask, m_postSolveTask, unk670, m_simulationContext, m_actionManager;
     uint64_t unk688;
     uintptr_t bodyLock;
     __forceinline hknpBody& GetBody(hknpBodyId id) {
@@ -468,9 +468,9 @@ inline Node* GetBodyNode(const hknpBody* body) {
 struct CameraState {
     virtual ~CameraState();
     void* unk08;
-    long refs;
+    long uiRefCount;
     uint32_t unk14;
-    void* camera;
+    void* rCamera;
     unsigned id;
     uint32_t unk24;
     uint64_t unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80;
@@ -480,49 +480,49 @@ struct CameraState {
 };
 class CameraStatePtr {
   public:
-    CameraStatePtr(CameraState* p = 0) : ptr(p) {
-        if (ptr)
-            _InterlockedIncrement(&ptr->refs);
+    CameraStatePtr(CameraState* p = 0) : pPtr(p) {
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->uiRefCount);
     }
-    CameraStatePtr(const CameraStatePtr& other) : ptr(other.ptr) {
-        CameraState* p = other.ptr;
+    CameraStatePtr(const CameraStatePtr& other) : pPtr(other.pPtr) {
+        CameraState* p = other.pPtr;
         if (p)
-            _InterlockedIncrement(&p->refs);
+            _InterlockedIncrement(&p->uiRefCount);
     }
     ~CameraStatePtr() {
-        CameraState* p = ptr;
-        if (p && !_InterlockedDecrement(&p->refs))
+        CameraState* p = pPtr;
+        if (p && !_InterlockedDecrement(&p->uiRefCount))
             delete p;
     }
 
-    CameraState* get() const { return ptr; }
-    operator bool() const { return ptr != 0; }
-    CameraState* operator->() const { return ptr; }
+    CameraState* get() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
+    CameraState* operator->() const { return pPtr; }
 
   private:
-    CameraState* ptr;
+    CameraState* pPtr;
 };
 // PlayerCamera (TESCamera): the current state at +0x28 and fCollisionDistPercent at +0x180
 struct Camera {
     uint64_t unk00;
     void* rotationInput;
     uint64_t unk10;
-    uint32_t unk18;
-    float zoomInput;
-    void* cameraRoot;
+    uint32_t TranslationInput_z;
+    float fZoomInput;
+    void* spCameraRoot;
     CameraStatePtr state;
-    bool enabled;
+    bool bEnabled;
     uint32_t unk34;
     uint64_t unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;
     uint64_t unk98, unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0;
-    uint64_t unkf8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150;
-    uint64_t unk158, unk160, unk168, unk170, unk178;
-    float collisionDistPercent;
+    uint64_t unkf8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, spCameraShape;
+    uint64_t spPhysicsWorld, unk160, unk168, unk170, unk178;
+    float fCollisionDistPercent;
 };
 // NiAVObject of the camera's player node: local translation at +0x60
 struct CameraNode {
-    uint64_t unk0, unk8, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    NiPoint3 localTranslate;
+    uint64_t unk0, unk8, m_kName, m_spControllers, pExtra, m_pkParent, unk30, unk38, unk40, unk48, unk50, unk58;
+    NiPoint3 m_kLocal_m_Translate;
 };
 struct CameraTarget {
     uint64_t unk0, unk8;
@@ -539,10 +539,10 @@ struct FocusManager {
     unsigned current;
 };
 struct PickResult {
-    ReferenceHandle target, actor, grab, locked;
-    Node* hitNode;
-    Node* root;
-    unsigned collisionInfo;
+    ReferenceHandle hActivatePickRef, hMagnetismRef, hTelekinesisPickRef, hDialoguePickRef;
+    Node* pAVObject;
+    Node* pShapeCastAVObject;
+    unsigned uiCollisionGroup;
 };
 struct PublishedResult {
     PickResult CurrentVCData;
@@ -558,10 +558,10 @@ class ViewCaster {
     void UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, const NiPoint3& arDirection,
                        unsigned int aCollisionGroup);
 
-    uint64_t unk0, unk8, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
+    uint64_t unk0, unk8, unk10, unk18, unk20, unk28, unk30, unk38, unk40, ViewCasterEvent_DataLock;
     NiPoint3 collisionPoint;
-    bool updated;
-    BSReadWriteLock lock;
+    bool PickContactPoint_hasValue;
+    BSReadWriteLock ViewCasterLock;
     uint64_t unk68;
     struct Sphere* sphere;
 };
@@ -573,8 +573,8 @@ struct Sphere {
     void SetConvexRadius(float afRadius) { radius = afRadius; }
 };
 struct CellManager {
-    uint64_t unk0, unk8, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
-    void* interior;
+    uint64_t unk0, unk8, pGridDistantA, pGridCellA, pObjRoot, pLODLandRoot, pObjLODWaterRoot, pObjLight, pObjFog, unk48, unk50;
+    void* pInteriorCell;
 };
 extern Reference* pPlayer_2;
 extern Camera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -617,12 +617,12 @@ struct hknpCollisionResult : HitData {
         queryBody.id.value = 0x7fffffff;
         queryBody.shapeKey = ~0u;
         queryBody.material = 0xffff;
-        queryBody.filter.filter = 0;
+        queryBody.filter.uiFilter = 0;
         queryBody.userData = 0;
         body.id.value = 0x7fffffff;
         body.shapeKey = ~0u;
         body.material = 0xffff;
-        body.filter.filter = 0;
+        body.filter.uiFilter = 0;
         body.userData = 0;
     }
 };
@@ -652,18 +652,18 @@ class hknpAllHitsCollector : public hkBaseObject {
 };
 typedef hkReferencedObject HavokRef;
 struct Query {
-    uintptr_t userData;
-    unsigned short material;
-    unsigned filter;
-    void* shape;
-    unsigned char flags;
-    __m128 start, direction, inverse;
-    unsigned rayFlags;
+    uintptr_t npCastQuery_m_filter;
+    unsigned short npCastQuery_m_filterData_m_materialId;
+    unsigned npCastQuery_m_filterData_m_collisionFilterInfo;
+    void* npCastQuery_m_filterData_m_userData;
+    unsigned char npCastQuery_m_levelOfDetail;
+    __m128 npCastQuery_m_ray_m_origin, npCastQuery_m_ray_m_direction, npCastQuery_m_ray_m_invDirection;
+    unsigned npCastQuery_m_flags;
     HitData closest;
-    HavokRef* retained;
-    uint64_t layers;
-    hknpAllHitsCollector* collector;
-    unsigned mode;
+    HavokRef* spCastWorld;
+    uint64_t CustomCollideLayers;
+    hknpAllHitsCollector* pnpCollector;
+    unsigned eCollectorType;
     bool IncrementPickTime, AllowFailedPicks, bPickFailed;
     ~Query();
 };
@@ -679,10 +679,10 @@ class hknpBSCustomCollisionFilter : public hkReferencedObject {
 };
 
 struct FilterData {
-    __forceinline FilterData() : material(0xffff), layer(0), userData(0) {}
-    uint16_t material;
-    unsigned layer;
-    uintptr_t userData;
+    __forceinline FilterData() : m_materialId(0xffff), m_collisionFilterInfo(0), m_userData(0) {}
+    uint16_t m_materialId;
+    unsigned m_collisionFilterInfo;
+    uintptr_t m_userData;
 };
 struct CollisionQuery {
     // Q14: the filter is cleared in the body, after the filter data's constructor
@@ -735,11 +735,11 @@ class hknpClosestHitCollector {
     bool found;
 };
 struct Ray : CollisionQuery {
-    __forceinline Ray(const hkVector4f& start, const hkVector4f& end) : rayFlags(0) {
-        SetRayEndPoints(ray, start, end);
+    __forceinline Ray(const hkVector4f& start, const hkVector4f& end) : m_flags(0) {
+        SetRayEndPoints(m_ray, start, end);
     }
-    hkcdRay ray;
-    unsigned rayFlags;
+    hkcdRay m_ray;
+    unsigned m_flags;
 };
 struct QuerySpace {
     __forceinline explicit QuerySpace(HavokRef* aTriangle)
@@ -831,17 +831,17 @@ struct QueryTriangle {
 void hknpInplaceTriangleShape_ctor(QueryTriangle*, float);
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ReferenceHandle*, Reference*);
 struct ProcessInfo {
-    uint64_t unk0, unk8, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
+    uint64_t unk0, unk8, m_pkSceneObject, unk18, spSystem, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
     uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118;
     uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;
-    uint64_t unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
-    uint64_t unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298;
-    uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;
+    uint64_t unk1e0, unk1e8, unk1f0, unk1f8, CollisionBound_m_kName, unk208, unk210, unk218, unk220, unk228, BumperCollisionBound_m_kName, unk238;
+    uint64_t unk240, unk248, unk250, unk258, unk260, pOrientationCtrl, unk270, unk278, unk280, unk288, unk290, unk298;
+    uint64_t unk2a0, unk2a8, unk2b0, Context_m_stateManager, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;
     uint64_t unk300, unk308, unk310, unk318, unk320, unk328, unk330, unk338, unk340, unk348, unk350, unk358;
     uint64_t unk360, unk368, unk370, unk378;
-    int state;
+    int eSize;
 };
 ProcessInfo* Actor_GetCharController(Reference*);
 void bhkPickData_ctor_hkVector4f(Query*, CFilter, const hkVector4f&, const hkVector4f&);
@@ -882,13 +882,13 @@ struct Handle : ReferenceHandle {
 };
 static_assert(sizeof(hknpBody) == 0x90, "Body stride");
 static_assert(sizeof(hknpCollisionResult) == 0x60, "Collision result stride");
-static_assert(offsetof(Query, collector) == 0xd0, "Query collector");
+static_assert(offsetof(Query, pnpCollector) == 0xd0, "Query collector");
 static_assert(offsetof(Reference, activationRange) == 0xcd4, "Activation distance");
 static_assert(offsetof(CameraState, zoom) == 0xec, "Camera zoom");
 static_assert(sizeof(ViewCaster) == 0x78, "ViewCaster size");
 static_assert(offsetof(ViewCaster, sphere) == 0x70, "ViewCaster shape offset");
-static_assert(offsetof(ViewCaster, lock) == 0x60, "ViewCaster publication lock");
-static_assert(offsetof(bhkWorld, world) == 0x60, "Physics world reference");
+static_assert(offsetof(ViewCaster, ViewCasterLock) == 0x60, "ViewCaster publication lock");
+static_assert(offsetof(bhkWorld, spWorldNP) == 0x60, "Physics world reference");
 struct ReferencePointer {
     explicit ReferencePointer(Reference* apObject) : ptr(apObject) {}
     ~ReferencePointer() {
@@ -945,7 +945,7 @@ class bhkWorldLock {
     };
     bhkWorldLock(bhkWorld* apWorld, LockType aeType) : eType(aeType) {
         if (!bhkAutoWorldMark_UseEmptyMarks) {
-            pWorld = apWorld->world;
+            pWorld = apWorld->spWorldNP;
             if (pWorld) {
                 if (eType == kRead)
                     hknpBSWorld_markForRead(pWorld);
@@ -990,7 +990,7 @@ struct MemoryContext {
 
 // Q14: Keep the grid lookup in a local and copy it only when set.
 inline void* CellAt(CellManager* tes, Point* point) {
-    void* cell = tes->interior;
+    void* cell = tes->pInteriorCell;
     if (!cell) {
         void* found = TESWorldSpace_GetCellFromWorldCoord(TES_GetWorldSpace(tes), point);
         if (found)
@@ -1011,25 +1011,25 @@ static __forceinline __m128 RefineInverseLength(const hkSimdFloat32& square, con
 }
 // Q14: Scope the notification and write guard together in the inline publisher.
 static __forceinline void Publish(ViewCaster* self, const PickResult& nextViewCasterData, const NiPoint3& hitPoint) {
-    WriteLockGuard guard(self->lock);
+    WriteLockGuard guard(self->ViewCasterLock);
     PublishedResult notification;
     BSTValueEventSource_ViewCasterUpdateEvent_SetValueIfDifferent(self, ViewCasterUpdateData_ctor(&notification, &nextViewCasterData));
     // Q14: Assign the optional value in each arm as in matched 0x14033b860.
-    if (self->updated)
+    if (self->PickContactPoint_hasValue)
         self->collisionPoint = hitPoint;
     else {
         self->collisionPoint = hitPoint;
-        self->updated = true;
+        self->PickContactPoint_hasValue = true;
     }
 }
 // Q14: Keep the dialogue handle and its second lookup in the inline dialogue check.
 static __forceinline void CheckDialogue(PickResult& nextViewCasterData, const NiPointer<Reference>& spfarRef) {
-    if (nextViewCasterData.locked == BSUntypedPointerHandle_21_5_hNull && spfarRef) {
+    if (nextViewCasterData.hDialoguePickRef == BSUntypedPointerHandle_21_5_hNull && spfarRef) {
         ReferenceHandle handle;
         ReferenceHandle* value = TESObjectREFR_GetHandle(spfarRef, &handle);
         if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->IsTarget(*value)) {
             ReferenceHandle copy;
-            nextViewCasterData.locked = *TESObjectREFR_GetHandle(spfarRef, &copy);
+            nextViewCasterData.hDialoguePickRef = *TESObjectREFR_GetHandle(spfarRef, &copy);
         }
     }
 }
@@ -1042,7 +1042,7 @@ static __forceinline Reference* WorkshopPick() {
 // Q14: Scope the read lock to the inline shape cast.
 static __forceinline void CastShape(bhkWorld* apWorld, ShapeCast& query, hknpAllHitsCollector& hitCollector) {
     bhkWorldLock worldLock(apWorld, bhkWorldLock::kRead);
-    hknpWorld_castShape(apWorld->world, &query, &g_vectorfConstants_29_m128_f32_0, &hitCollector, 0);
+    hknpWorld_castShape(apWorld->spWorldNP, &query, &g_vectorfConstants_29_m128_f32_0, &hitCollector, 0);
 }
 // Q14: Construct triangle, query space, filter and shape info inside the inline ray cast.
 static __forceinline void CastAgainstShape(hknpShape* shape, hknpBody* body, Ray& shapeRayQuery,
@@ -1054,7 +1054,7 @@ static __forceinline void CastAgainstShape(hknpShape* shape, hknpBody* body, Ray
     ShapeInfo info;
     info.shapeToWorld = &body->transform;
     hkSimdFloat32 rayLength;
-    RayLength(rayLength, shapeRayQuery.ray.m_direction);
+    RayLength(rayLength, shapeRayQuery.m_ray.m_direction);
     collector.threshold = _mm_min_ps(collector.threshold, rayLength.m_real);
     shape->methods->CastRay(shape, &space, &shapeRayQuery, &filterData, &info, &collector);
 }
@@ -1093,7 +1093,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                 CameraState* state = CameraStatePtr(BSTSingletonSDMBase_pinstanceS_PlayerCamera->state).get();
                 float heightAdjustment = 0;
                 if (PlayerCamera_GetCameraNode(BSTSingletonSDMBase_pinstanceS_PlayerCamera)) {
-                    NiPoint3 cameraPosition = PlayerCamera_GetCameraNode(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->localTranslate;
+                    NiPoint3 cameraPosition = PlayerCamera_GetCameraNode(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->m_kLocal_m_Translate;
                     cameraPosition.z -= pPlayer_2->cameraHeight;
 
                     heightAdjustment = cameraPosition.x - cameraPosition.y +
@@ -1105,10 +1105,10 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                 if (!bApplyCameraNodeAnimations_G_uValue_str) {
                     float zoomDist = (fVanityModeMaxDist_G_uValue_str - fVanityModeMinDist_G_uValue_str) * state->zoom + fVanityModeMinDist_G_uValue_str;
                     zoomDist -= heightAdjustment;
-                    cameraOffset = (zoomDist + heightAdjustment) * camera->collisionDistPercent;
+                    cameraOffset = (zoomDist + heightAdjustment) * camera->fCollisionDistPercent;
                 } else {
                     float zoomDist = (fVanityModeMaxDist_G_uValue_str - fVanityModeMinDist_G_uValue_str) * state->zoom + fVanityModeMinDist_G_uValue_str;
-                    cameraOffset = (zoomDist + heightAdjustment) * camera->collisionDistPercent;
+                    cameraOffset = (zoomDist + heightAdjustment) * camera->fCollisionDistPercent;
                 }
                 range += cameraOffset;
             }
@@ -1132,7 +1132,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
             hknpBSCustomCollisionFilter customFilter;
             customFilter.group = castFilter;
             customFilter.layerMask = 0x37c0eef7eULL;
-            query.filterData.layer = hknpBSCustomCollisionFilter_QueryFilterValueSC;
+            query.filterData.m_collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
             query.filter = &customFilter;
             CastShape(apWorld, query, hitCollector);
         }
@@ -1157,7 +1157,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                 // Q14: Cache the group and world pointer separately.
                 const unsigned group = filterInfo.GetCollisionGroup();
                 bool blockingGroup = group == 1 || group == 7;
-                hknpBSWorld* worldNP = apWorld->world;
+                hknpBSWorld* worldNP = apWorld->spWorldNP;
                 hknpBody* body = &worldNP->GetBody(hit.body.id);
                 Node* node = GetBodyNode(body);
                 if (node) {
@@ -1212,14 +1212,14 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                         // Q14: Count the ray after transforming both endpoints and cache the body layer after character lookup.
                         ++bodyRays;
                         Ray shapeRayQuery(fromInShapeSpace, toInShapeSpace);
-                        shapeRayQuery.filterData.layer = castFilter.filter;
+                        shapeRayQuery.filterData.m_collisionFilterInfo = castFilter.uiFilter;
                         hknpClosestHitCollector collector;
                         hknpBSWorld* readLock = 0;
                         unsigned readMode = 2;
                         void* character = bhkNPCollisionObject_Getbhk_hknpBody(body);
                         const unsigned bodyLayer = body->filter & 127;
                         if (bodyLayer == 8 && character && bhkNPCollisionObject_IsTrigger(character) && !bhkAutoWorldMark_UseEmptyMarks) {
-                            hknpBSWorld* world = apWorld->world;
+                            hknpBSWorld* world = apWorld->spWorldNP;
                             if (world) {
                                 hknpBSWorld_markForRead(world);
                                 readLock = world;
@@ -1238,7 +1238,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                         if (collector.found) {
                             // Q14: Name the fraction and direction for both fraction calculations.
                             const float fraction = collector.hit.fraction;
-                            const hkVector4f& direction = shapeRayQuery.ray.m_direction;
+                            const hkVector4f& direction = shapeRayQuery.m_ray.m_direction;
                             if (HitFraction(fraction, direction) < nearestFraction || replace) {
                                 nearestFraction = HitFraction(fraction, direction);
                                 nearest = current;
@@ -1264,7 +1264,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                     }
                 }
                 if (actor && bodyId.isValid())
-                    nextViewCasterData.actor = Handle(actor);
+                    nextViewCasterData.hMagnetismRef = Handle(actor);
                 bool selectable = true;
                 switch (filterInfo.GetCollisionLayer()) {
                     case 1:
@@ -1279,7 +1279,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                     case 30:
                         if (actor) {
                             ProcessInfo* process = Actor_GetCharController(actor);
-                            if (process && process->state == 1) {
+                            if (process && process->eSize == 1) {
                                 const unsigned state = actor->state.GetLifeState();
                                 if (state == 3 || state == 7)
                                     selectable = false;
@@ -1319,9 +1319,9 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                             Query pd;
                             bhkPickData_ctor_hkVector4f(&pd, castFilter, hkfrom, hit.position);
                             hknpAllHitsCollector hresult;
-                            pd.collector = &hresult;
-                            pd.mode = 0;
-                            pd.layers = 0x37c0eef7eULL;
+                            pd.pnpCollector = &hresult;
+                            pd.eCollectorType = 0;
+                            pd.CustomCollideLayers = 0x37c0eef7eULL;
                             bhkWorld_PickObject(apWorld, &pd);
                             if (!pd.bPickFailed) {
                                 bool found = false;
@@ -1365,8 +1365,8 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
         if (nearest) {
             if (ViewCaster_IsActivatable(this, nearest)) {
                 distance = nearestFraction;
-                nextViewCasterData.hitNode = hitNode;
-                nextViewCasterData.root = root;
+                nextViewCasterData.pAVObject = hitNode;
+                nextViewCasterData.pShapeCastAVObject = root;
                 target = nearest;
             } else
                 rejectedTarget = true;
@@ -1377,15 +1377,15 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
             if (ViewCaster_IsActivatable(this, secondary)) {
                 distance = alternateDistance;
                 target = secondary;
-                nextViewCasterData.hitNode = hitNode;
-                nextViewCasterData.root = root;
+                nextViewCasterData.pAVObject = hitNode;
+                nextViewCasterData.pShapeCastAVObject = root;
             } else
                 rejectedTarget = true;
         }
         if (!target && (blocked || rejectedTarget)) {
             distance = nearestFraction;
-            nextViewCasterData.hitNode = hitNode;
-            nextViewCasterData.root = root;
+            nextViewCasterData.pAVObject = hitNode;
+            nextViewCasterData.pShapeCastAVObject = root;
         }
         NiPointer<Reference> spfarRef;
         PlayerCharacter_GetAutoAimActor(pPlayer_2, &spfarRef);
@@ -1401,20 +1401,20 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
             if (behindGlass && (!actor || actor->IsDead(true) || (pPlayer_2->state.weaponFlags & 0x3800) == 0x800))
                 target = 0;
             else if (!actor && distance - cameraOffset <= pPlayer_2->activationRange && MagicUtilities_IsValidTelekinesisRef(target))
-                nextViewCasterData.grab = targetHandle;
+                nextViewCasterData.hTelekinesisPickRef = targetHandle;
             else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->IsTarget(targetHandle))
-                nextViewCasterData.locked = targetHandle;
+                nextViewCasterData.hDialoguePickRef = targetHandle;
             float maxReach = (PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) || (actor && Actor_GetCanDoFavor(actor, false))) ? fCommandRequestPickDistance_uValue_str
                                                                                                       : fActivatePickLength_G_uValue_str;
             if (distance - cameraOffset > maxReach &&
-                !(actor && actor->race && actor->race->unk1ac == 3 && distance - cameraOffset <= fLargeActivatePickLength_G_uValue_str))
+                !(actor && actor->race && actor->race->Data_eRaceSize == 3 && distance - cameraOffset <= fLargeActivatePickLength_G_uValue_str))
                 target = 0;
         }
         CheckDialogue(nextViewCasterData, spfarRef);
         if (Workshop_QEnabled()) {
             target = WorkshopPick();
         }
-        nextViewCasterData.target = Handle(target);
+        nextViewCasterData.hActivatePickRef = Handle(target);
         if (target) {
             unsigned type = target->base->formType;
             switch (type) {
@@ -1426,11 +1426,11 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                 case 55:
                     break;
                 default:
-                    nextViewCasterData.actor = nextViewCasterData.target;
+                    nextViewCasterData.hMagnetismRef = nextViewCasterData.hActivatePickRef;
                     break;
             }
         } else if (blocked || rejectedTarget)
-            nextViewCasterData.actor = nextViewCasterData.target;
+            nextViewCasterData.hMagnetismRef = nextViewCasterData.hActivatePickRef;
         hitPoint = arOrigin + arDirection * distance;
         if (!target && !TESObjectREFR_GetInterior(pPlayer_2) && !PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) &&
             !pPlayer_2->HasUnk43cTopBit()) {
@@ -1446,15 +1446,15 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                 if (TESObjectCELL_GetWaterHeight(cell, &pickpoint, &fwaterheight, &hwaterref) && fwaterheight > pickpoint.z) {
                     ReferencePointer spwaterRef(LookupWaterHandle(&hwaterref));
                     if (ViewCaster_IsActivatable(this, spwaterRef))
-                        nextViewCasterData.target = hwaterref;
+                        nextViewCasterData.hActivatePickRef = hwaterref;
                 }
             }
         }
     }
     if (Actor_IsOnMount(pPlayer_2)) {
         Instance* spinteraction = 0;
-        if (TESObjectREFR_GetInteraction(pPlayer_2, &spinteraction) && RefrInteraction_IsInteractionTarget_BSPointerHandle(spinteraction, &nextViewCasterData.actor))
-            nextViewCasterData.actor = BSUntypedPointerHandle_21_5_hNull;
+        if (TESObjectREFR_GetInteraction(pPlayer_2, &spinteraction) && RefrInteraction_IsInteractionTarget_BSPointerHandle(spinteraction, &nextViewCasterData.hMagnetismRef))
+            nextViewCasterData.hMagnetismRef = BSUntypedPointerHandle_21_5_hNull;
         Instance* p = spinteraction;
         if (p && !p->DecRef())
             delete p;

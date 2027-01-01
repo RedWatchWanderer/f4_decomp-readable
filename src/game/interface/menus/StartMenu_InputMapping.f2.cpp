@@ -82,13 +82,13 @@ class BSFixedString {
 public:
   BSFixedString(const char *apString) throw();
   ~BSFixedString() throw();
-  const char *pString;
+  const char *pData;
 };
 
 class InputEvent {
 public:
   void *vtable;
-  int eDeviceType;
+  int eDevice;
   int pad0c;
   int eEventType;
   int pad14;
@@ -109,10 +109,10 @@ extern bool ControlMap_RemapButton(ControlMap *self, BSFixedString const &aEvent
 
 class ControlsRemappedEvent {
 public:
-  ControlsRemappedEvent(bool abValue) : bValue(abValue), bEngaged(true) {}
-  ~ControlsRemappedEvent() throw() { bEngaged = false; }
-  bool bValue;
-  bool bEngaged;
+  ControlsRemappedEvent(bool abValue) : OptionalValue_AlignedBuffer(abValue), OptionalValue_hasValue(true) {}
+  ~ControlsRemappedEvent() throw() { OptionalValue_hasValue = false; }
+  bool OptionalValue_AlignedBuffer;
+  bool OptionalValue_hasValue;
 };
 
 class BSTEventSource_ControlsRemappedEvent;
@@ -157,12 +157,12 @@ void RemapHandler::PerformInputProcessing(const InputEvent *apQueueHead) {
   while (spMoviePtr && pEvent) {
     if (pEvent->eEventType == IET_BUTTON) {
       const ButtonEvent *pButton = static_cast<const ButtonEvent *>(pEvent);
-      if (((BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && pButton->eDeviceType == ID_GAMEPAD) ||
-           (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && (unsigned int)pButton->eDeviceType <= ID_MOUSE)) &&
+      if (((BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && pButton->eDevice == ID_GAMEPAD) ||
+           (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && (unsigned int)pButton->eDevice <= ID_MOUSE)) &&
           pButton->fValue == 0.0f && pButton->fHeldDownSecs >= 0.0f) {
         BSFixedString remapEventName(strRemapEventName);
         bool bRemapped = false;
-        if (ControlMap_RemapButton(BSTSingletonSDMBase_pinstanceS_ControlMap, remapEventName, pButton->eDeviceType, pButton->iIDCode)) {
+        if (ControlMap_RemapButton(BSTSingletonSDMBase_pinstanceS_ControlMap, remapEventName, pButton->eDevice, pButton->iIDCode)) {
           bRemapped = true;
           EntryList.RemoveElements(0, -1);
           DoSendInputMappings(*spMoviePtr, EntryList);

@@ -115,17 +115,17 @@ public:
   CombatBehaviorTreeNode();
   virtual ~CombatBehaviorTreeNode();
 
-  FixedString name;
-  CombatBehaviorTreeNode *parent;
-  CombatBehaviorTreeNode **children;
-  uint32_t count;
+  FixedString Name;
+  CombatBehaviorTreeNode *pParent;
+  CombatBehaviorTreeNode **pChildArray;
+  uint32_t uiChildCount;
 };
 
 CombatBehaviorTreeNode::CombatBehaviorTreeNode() {
-  BSFixedString_ctor(&name);
-  parent = 0;
-  children = 0;
-  count = 0;
+  BSFixedString_ctor(&Name);
+  pParent = 0;
+  pChildArray = 0;
+  uiChildCount = 0;
 }
 }   // namespace ns_CombatBehaviorTreeNode_ctor
 
@@ -137,23 +137,23 @@ extern "C" void BSFixedString_dtor(void* self);
 struct CombatBehaviorTreeNode {
     void* vtable;
     uint8_t unk08[0x10];
-    void** items;
-    uint32_t count;
+    void** pChildArray;
+    uint32_t uiChildCount;
 };
 
 extern "C" void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNode* self)
 {
     self->vtable = &CombatBehaviorTreeNode_vftable;
     uint32_t i = 0;
-    if (self->count > 0) {
+    if (self->uiChildCount > 0) {
         do {
-            void* item = self->items[i];
+            void* item = self->pChildArray[i];
             if (item != nullptr) {
                 void** vt = *reinterpret_cast<void***>(item);
                 reinterpret_cast<void(*)(void*, int)>(vt[0])(item, 1);
             }
             ++i;
-        } while (i < self->count);
+        } while (i < self->uiChildCount);
     }
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 8);
 }
@@ -163,11 +163,11 @@ extern "C" void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNode* self)
 namespace ns_CombatBehaviorTreeNode_GetName {
 struct CombatBehaviorTreeNode {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Name;
 };
 
 void* CombatBehaviorTreeNode_GetName(CombatBehaviorTreeNode* self) {
-    return &self->unk08;
+    return &self->Name;
 }
 }   // namespace ns_CombatBehaviorTreeNode_GetName
 
@@ -193,19 +193,19 @@ uint64_t CombatBehaviorTreeNode_GetDisplayName(uint64_t self)
 // @f4 0x1410cbb40  game/ai/combat/CombatBehaviorTreeNode.cpp:86
 struct CombatBehaviorTreeNode_FindChild_Struct {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t* unk18;
-    uint32_t unk20;
+    uint64_t Name;
+    uint64_t pParent;
+    uint64_t* pChildArray;
+    uint32_t uiChildCount;
     uint32_t unk24;
 };
 
 extern "C" void* CombatBehaviorTreeNode_FindChild(CombatBehaviorTreeNode_FindChild_Struct* self, layout::BSFixedString* arID)
 {
-    uint32_t count = self->unk20;
+    uint32_t count = self->uiChildCount;
     uint32_t index = 0;
     if (count != 0) {
-        uint64_t* items = self->unk18;
+        uint64_t* items = self->pChildArray;
         layout::BSStringPool_Entry* key = arID->pData;
         uint64_t* item = items;
         do {
@@ -225,17 +225,17 @@ extern "C" void* CombatBehaviorTreeNode_FindChild(CombatBehaviorTreeNode_FindChi
 // @f4 0x1410cbb80  game/ai/combat/CombatBehaviorTreeNode.cpp:95
 struct Cls {
     uint8_t unk00[0x18];
-    void** unk18;
-    uint32_t unk20;
+    void** pChildArray;
+    uint32_t uiChildCount;
 };
 
 extern "C" int CombatBehaviorTreeNode_FindChildIndex(Cls* self, BSFixedString* arID)
 {
-    uint32_t count = self->unk20;
+    uint32_t count = self->uiChildCount;
     uint32_t i = 0;
     if (count != 0) {
         void* k = arID->pData;
-        void** p = self->unk18;
+        void** p = self->pChildArray;
         do {
             void* entry = *p;
             if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 8) == k) {
@@ -344,14 +344,14 @@ struct CombatBehaviorTreeWrapperNode {
     uint64_t pParent;  // 10
     uint64_t pChildArray;  // 18
     uint64_t unk20;  // 20
-    CombatBehaviorTreeNode* inner;  // 28
+    CombatBehaviorTreeNode* pNode;  // 28
 
     void CombatBehaviorTreeWrapperNode_GetName();
 };
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_GetName()
 {
-    inner->GetName();
+    pNode->GetName();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_GetName
 
@@ -670,22 +670,22 @@ void CombatBehaviorTreeRootNode_SaveGame()
 namespace ns_CombatBehaviorTreeRootNode_LoadGame {
 extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
 
-struct CombatBehaviorTreeRootNode_LoadGame_Struct {
-    uint8_t* data;
-    uint32_t unk08;
-    uint32_t offset;
+struct CombatBehaviorThread {
+    uint8_t* Stack_pBuffer;
+    uint32_t Stack_uiBufferSize;
+    uint32_t Stack_uiSize;
     uint8_t unk10[0x130];
-    uint64_t value;
+    uint64_t pPreviousNode;
 };
 
-extern "C" void CombatBehaviorTreeRootNode_LoadGame(CombatBehaviorTreeRootNode_LoadGame_Struct* self, CombatBehaviorTreeRootNode_LoadGame_Struct* apThread)
+extern "C" void CombatBehaviorTreeRootNode_LoadGame(CombatBehaviorThread* self, CombatBehaviorThread* apThread)
 {
-    uint32_t newOffset = apThread->offset + 8;
-    uint64_t value = apThread->value;
+    uint32_t newOffset = apThread->Stack_uiSize + 8;
+    uint64_t value = apThread->pPreviousNode;
     CombatBehaviorStack_CheckBuffer(apThread, newOffset);
-    uint32_t oldOffset = apThread->offset;
-    apThread->offset = newOffset;
-    uint64_t* slot = reinterpret_cast<uint64_t*>(apThread->data + oldOffset);
+    uint32_t oldOffset = apThread->Stack_uiSize;
+    apThread->Stack_uiSize = newOffset;
+    uint64_t* slot = reinterpret_cast<uint64_t*>(apThread->Stack_pBuffer + oldOffset);
     std::atomic_signal_fence(std::memory_order_seq_cst);
     *slot = value;
 }
@@ -776,7 +776,7 @@ public:
     virtual bool Validate(const CombatBehaviorTreeNode* argument);   // slot 8
 
     char unk08[0x28 - 0x08];
-    char treeName[8];   // 28
+    char LinkName[8];   // 28
 };
 
 bool CombatBehaviorTreeLinkNode::Validate(const CombatBehaviorTreeNode* apNode)
@@ -784,7 +784,7 @@ bool CombatBehaviorTreeLinkNode::Validate(const CombatBehaviorTreeNode* apNode)
     bool valid = true;
     if (apNode->uiChildCount != 0)
         valid = false;
-    if (!CombatBehaviorTreeManager_FindTree(BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance(), treeName))
+    if (!CombatBehaviorTreeManager_FindTree(BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance(), LinkName))
         valid = false;
     return valid;
 }
@@ -864,7 +864,7 @@ namespace ns_CombatBehaviorTreeNode_lambda_96a1ecbf_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -876,11 +876,11 @@ bool CombatBehaviorTreeNode_lambda_96a1ecbf_operator_call(void* context, Entry**
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -917,18 +917,18 @@ public:
     void CheckBuffer(uint32_t size);
     void StoreData(const NodePtr* data);
 
-    void* m_buffer;
-    uint32_t m_capacity;
-    uint32_t m_size;
+    void* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 };
 
 void CombatBehaviorStack::StoreData(const NodePtr* arData)
 {
-    uint32_t newSize = m_size + sizeof(NodePtr);
+    uint32_t newSize = uiSize + sizeof(NodePtr);
     CheckBuffer(newSize);
-    uint32_t pos = m_size;
-    m_size = newSize;
-    NodePtr* __restrict dest = (NodePtr*)((char*)m_buffer + pos);
+    uint32_t pos = uiSize;
+    uiSize = newSize;
+    NodePtr* __restrict dest = (NodePtr*)((char*)pBuffer + pos);
     *dest = *arData;
 }
 }   // namespace ns_CombatBehaviorStack_StoreData_CombatBehaviorTreeNode

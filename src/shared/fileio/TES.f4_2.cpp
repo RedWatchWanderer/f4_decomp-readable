@@ -54,19 +54,19 @@ struct QueuedFile {
     }
 };
 
-struct SharedPtr_TES_dtor {
-    QueuedFile* ptr;
-    ~SharedPtr_TES_dtor()
+struct NiPointer_QueuedFile {
+    QueuedFile* m_pObject;
+    ~NiPointer_QueuedFile()
     {
-        QueuedFile* p = ptr;
+        QueuedFile* p = m_pObject;
         if (p)
             p->DecRef();
     }
     void Reset()
     {
-        QueuedFile* p = ptr;
+        QueuedFile* p = m_pObject;
         if (p) {
-            ptr = 0;
+            m_pObject = 0;
             p->DecRef();
         }
     }
@@ -74,13 +74,13 @@ struct SharedPtr_TES_dtor {
 
 
 struct NiPtr_TES_dtor {
-    NiRefObject* ptr;
-    NiPtr_TES_dtor() : ptr(0) {}
+    NiRefObject* m_pObject;
+    NiPtr_TES_dtor() : m_pObject(0) {}
     NiPtr_TES_dtor& operator=(const NiPtr_TES_dtor& other)
     {
-        if (ptr != other.ptr) {
-            NiRefObject* old = ptr;
-            ptr = other.ptr;
+        if (m_pObject != other.m_pObject) {
+            NiRefObject* old = m_pObject;
+            m_pObject = other.m_pObject;
             if (old)
                 old->DecRefCount();
         }
@@ -88,30 +88,30 @@ struct NiPtr_TES_dtor {
     }
     ~NiPtr_TES_dtor()
     {
-        NiRefObject* p = ptr;
+        NiRefObject* p = m_pObject;
         if (p)
             p->DecRefCount();
     }
     void Reset()
     {
-        NiRefObject* p = ptr;
+        NiRefObject* p = m_pObject;
         if (p) {
-            ptr = 0;
+            m_pObject = 0;
             p->DecRefCount();
         }
     }
 };
 
-struct List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor {
-    ~List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor();
-    NiPtr_TES_dtor item;
-    List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* next;
+struct BSSimpleList_NiPointer_ImageSpaceModifierInstance {
+    ~BSSimpleList_NiPointer_ImageSpaceModifierInstance();
+    NiPtr_TES_dtor m_item;
+    BSSimpleList_NiPointer_ImageSpaceModifierInstance* m_pkNext;
 };
 
-static inline void FreeNode(List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor*& node)
+static inline void FreeNode(BSSimpleList_NiPointer_ImageSpaceModifierInstance*& node)
 {
     if (node) {
-        node->~List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor();
+        node->~BSSimpleList_NiPointer_ImageSpaceModifierInstance();
         HeapFree(node);
     }
 }
@@ -176,7 +176,7 @@ public:
     void* pTACCallbackData;                 // 088
     TESRegion* pTACRegionFilter;                 // 090
     Sky* pSky;                             // 098
-    List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor listActiveImageSpaceModifiers;   // 0A0
+    BSSimpleList_NiPointer_ImageSpaceModifierInstance listActiveImageSpaceModifiers;   // 0A0
     uint32_t iTotalToLoad;                  // 0B0
     uint32_t iLoaded;                       // 0B4
     uint64_t CellCaptureStartTime;          // 0B8
@@ -195,10 +195,10 @@ public:
     float fCell_delta_y;                    // 0D0
     TESWorldSpace* pWorldSpace;                      // 0D8
     Array_TES_dtor DeadCount;          // 0E0
-    SharedPtr_TES_dtor spPreloadedAddonNodes;      // 0F8
+    NiPointer_QueuedFile spPreloadedAddonNodes;      // 0F8
     NiPtr_TES_dtor BloodDecalPreload1;             // 100
-    SharedPtr_TES_dtor spPreloadedForms;           // 108
-    SharedPtr_TES_dtor spPreloadedDefaultModels;   // 110
+    NiPointer_QueuedFile spPreloadedForms;           // 108
+    NiPointer_QueuedFile spPreloadedDefaultModels;   // 110
     void* pParticleCacheHead;               // 118
     uint32_t iPlaceableWaterCount;          // 120
     NavMeshInfoMap* pNavMeshInfoMap;                  // 128
@@ -370,15 +370,15 @@ TES::~TES()
     }
     HeapFree(pInteriorBuffer);
     HeapFree(pExteriorBuffer);
-    List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* head = &listActiveImageSpaceModifiers;
-    while (head->next) {
-        List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* next = head->next->next;
-        head->next->next = 0;
-        List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor* node = head->next;
+    BSSimpleList_NiPointer_ImageSpaceModifierInstance* head = &listActiveImageSpaceModifiers;
+    while (head->m_pkNext) {
+        BSSimpleList_NiPointer_ImageSpaceModifierInstance* next = head->m_pkNext->m_pkNext;
+        head->m_pkNext->m_pkNext = 0;
+        BSSimpleList_NiPointer_ImageSpaceModifierInstance* node = head->m_pkNext;
         FreeNode(node);
-        head->next = next;
+        head->m_pkNext = next;
     }
-    head->item.Reset();
+    head->m_item.Reset();
     TESNPC_ClearThreadLocalStorage();
     BSResource_UnregisterArchiveStreamOpenedEventSink(this);
     outer.Restore();

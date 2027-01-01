@@ -159,9 +159,9 @@ namespace PowerUtils
 {
     struct TraverseConnectionsOptions
     {
-        unsigned int uiExcludedFormID;
-        bool bFollowWires;
-        bool bFollowAll;
+        unsigned int IgnoreNode;
+        bool WiredOnly;
+        bool InputsOnly;
     };
 
     class PowerGrid
@@ -217,8 +217,8 @@ void PowerUtils::PowerGrid::TraverseConnections(TESObjectREFR* apStart, const Tr
     if (ContainsNode(apStart))
     {
         BSScrapArray<unsigned int> visitedA;
-        if (arOptions.uiExcludedFormID)
-            visitedA.Add<const unsigned int&>(arOptions.uiExcludedFormID);
+        if (arOptions.IgnoreNode)
+            visitedA.Add<const unsigned int&>(arOptions.IgnoreNode);
         PowerUtils_PowerGrid_TraverseConnectionsRecursive_lambda_7cd65340(this, apStart->GetFormID(), arOptions, visitedA, arFunctor);
     }
 }
@@ -309,9 +309,9 @@ void TerminalUtils::EstablishTerminalLinks(TESObjectREFR& arReference)
                 {
                     bool bconnected = false;
                     PowerUtils::TraverseConnectionsOptions options;
-                    options.uiExcludedFormID = 0;
-                    options.bFollowWires = true;
-                    options.bFollowAll = false;
+                    options.IgnoreNode = 0;
+                    options.WiredOnly = true;
+                    options.InputsOnly = false;
                     plinkGrid->TraverseConnections(plink, options, FindNodeLambda(bconnected, pterminal));
                     if (bconnected)
                     {

@@ -160,7 +160,7 @@ struct RecordReader;
 struct AliasRecord
 {
     uint8_t aliasState[0x48];
-    uint8_t limit;
+    uint8_t ucMaxInitialCount;
 
     bool BGSRefCollectionAlias_Load(RecordReader* reader);
 };
@@ -180,7 +180,7 @@ bool AliasRecord::BGSRefCollectionAlias_Load(RecordReader* reader)
         goto finished;
     if (TESFile_GetTESChunk(reader) != 'IMLA')
         goto invalidTag;
-    TESFile_GetChunkData_uint(reader, &limit, sizeof(limit));
+    TESFile_GetChunkData_uint(reader, &ucMaxInitialCount, sizeof(ucMaxInitialCount));
     advanced = TESFile_NextChunk(reader);
     if (!advanced)
         goto finished;
@@ -196,11 +196,11 @@ finished:
 // @f4 0x1402ac0e0  shared/tesforms/character/BGSRefCollectionAlias.cpp:106
 namespace ns_BGSRefCollectionAlias_lambda_d437f942_operator_call {
 // The scrap-heap array: heap, data, capacity and the element count.
-struct ScrapArray
+struct BSScrapArray
 {
-    void* heap;              // 0x00
-    void* data;              // 0x08
-    uint32_t capacity;       // 0x10
+    void* pScrapHeap;              // 0x00
+    void* pBuffer;              // 0x08
+    uint32_t uiAllocSize;       // 0x10
     uint32_t pad14;          // 0x14
     BSTArrayBase base;       // 0x18
 };
@@ -208,7 +208,7 @@ struct ScrapArray
 // The object that owns the array.
 struct Holder
 {
-    ScrapArray* array;       // 0x00
+    BSScrapArray* addrefA;       // 0x00
 };
 
 // The allocator functor passed to AddUninitialized.
@@ -224,8 +224,8 @@ extern "C" uint32_t BSTArrayBase_AddUninitialized(void* self, void* functor, uin
 // Appends a copy of the value and returns whether it worked.
 extern "C" uint32_t BGSRefCollectionAlias_lambda_d437f942_operator_call(Holder* self, layout::BSPointerHandle_TESObjectREFR* ahRef)
 {
-    ScrapArray* array = self->array;
-    uint32_t capacity = array->capacity;
+    BSScrapArray* array = self->addrefA;
+    uint32_t capacity = array->uiAllocSize;
 
     Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -234,7 +234,7 @@ extern "C" uint32_t BGSRefCollectionAlias_lambda_d437f942_operator_call(Holder* 
     uint32_t index = BSTArrayBase_AddUninitialized(&array->base, &functor, capacity, 4);
     if (index != 0xffffffff)
     {
-        uint32_t* slot = &((uint32_t*)array->data)[index];
+        uint32_t* slot = &((uint32_t*)array->pBuffer)[index];
         if (slot != 0)
             *slot = ahRef->iBits;
     }
@@ -526,15 +526,15 @@ public:
 };
 
 // A BSTSmallArray<BSPointerHandle<TESObjectREFR>, 4>.  src: PC_PDB_2019 0x1402ac600
-class Unknown_Array {
+class BSTArray {
 public:
     const Unknown_Handle* Data() const
     {
         const void* items;
-        if (allocator.capacity & 0x80000000) {
-            items = &allocator.heapData;
+        if (ExtendedBuffer.capacity & 0x80000000) {
+            items = &ExtendedBuffer.heapData;
         } else {
-            items = allocator.heapData;
+            items = ExtendedBuffer.heapData;
         }
         return static_cast<const Unknown_Handle*>(items);
     }
@@ -562,11 +562,11 @@ public:
     // Visits every handle with the copying lambda.  src: PC_PDB_2019 0x1402ac600
     BSContainer::ForEachResult BSTArray_ForEach_lambda_d437f942(const Unknown_Lambda& functor) const;
 
-    Unknown_Allocator allocator;
+    Unknown_Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
-BSContainer::ForEachResult Unknown_Array::BSTArray_ForEach_lambda_d437f942(const Unknown_Lambda& functor) const
+BSContainer::ForEachResult BSTArray::BSTArray_ForEach_lambda_d437f942(const Unknown_Lambda& functor) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
     for (const Unknown_Handle& item : *this) {
@@ -809,10 +809,10 @@ void* BGSRefCollectionAlias::BGSRefCollectionAlias_scalar_deleting_dtor(unsigned
 }   // namespace ns_BGSRefCollectionAlias_scalar_deleting_dtor
 
 // @f4 0x1402ac930  shared/tesforms/character/BGSRefAlias.h:211
-struct S { char pad[0x20]; uint16_t type; char pad2[6]; void* ptr; };
+struct S { char pad[0x20]; uint16_t eFillType; char pad2[6]; void* FillData_iData1; };
 void BGSRefAlias_ClearExternalQuest(S* self)
 {
-    if (self->type == 5) self->ptr = 0;
+    if (self->eFillType == 5) self->FillData_iData1 = 0;
 }
 
 // @f4 0x1402ac950  bscore/BSTArray.inl:1486
@@ -873,24 +873,24 @@ void MoveHeapArrayItemsOfSize4(uint8_t* array, uint32_t aiDestIndex, uint32_t ai
 // @f4 0x1402aca30  shared/tesforms/character/BGSRefAlias.h:207
 struct Obj {
     char m_pad_0x0[0x20];
-    unsigned short m_type;
+    unsigned short eFillType;
     char m_pad_0x22[0x6];
-    void* m_value;
+    void* FillData_iData1;
 };
 
-void* BGSRefAlias_QExternalQuest(Obj* self) { return self->m_type == 5 ? self->m_value : 0; }
+void* BGSRefAlias_QExternalQuest(Obj* self) { return self->eFillType == 5 ? self->FillData_iData1 : 0; }
 
 // @f4 0x1402aca40  shared/tesforms/character/BGSBaseAlias.h:75
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t AliasName;
+    uint64_t pOwningQuest;
     uint64_t unk18;
-    uint16_t unk20;
+    uint16_t eFillType;
 };
 
 unsigned int BGSBaseAlias_QFillType(UnkObject* self) {
-    return self->unk20;
+    return self->eFillType;
 }
 
 // @f4 0x1402aca50  shared/tesforms/character/BGSRefAlias.h:435
@@ -931,8 +931,8 @@ class IntArray
 {
 public:
     uint64_t pad00;
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad14;
     BSTArrayBase base;
 
@@ -943,11 +943,11 @@ void IntArray::BSTArray_Remove_BSPointerHandle_TESObjectREFR_BSUntypedPointerHan
 {
     if (count == base.size)
     {
-        if (data)
+        if (pBuffer)
             base.size = 0;
         return;
     }
-    base.MoveItems(data, index, index + count, base.size - index - count, 4);
+    base.MoveItems(pBuffer, index, index + count, base.size - index - count, 4);
     base.size -= count;
 }
 

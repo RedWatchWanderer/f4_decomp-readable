@@ -18,7 +18,7 @@ public:
     unsigned int QLength() const throw();
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 
@@ -42,8 +42,8 @@ extern "C" void TESScriptFunctions_Console_lambda_e4ea931f_operator_call(ListHea
 // src: completion state shared between the visitor and the empty-result path
 struct ListOutput
 {
-    bool* printedHeader;
-    ListHeader* printHeader;
+    bool* bheaderPrinted;
+    ListHeader* aPrintHeader;
 };
 
 class IVirtualMachine;
@@ -110,7 +110,7 @@ public:
 // src: virtual machine smart pointer layout
 struct ScriptMachinePtr
 {
-    IVirtualMachine* machine;
+    IVirtualMachine* pPtr;
 };
 
 extern const ScriptVisitorVTable std_Func_impl_vftable_lambda_2d6b8ee0;  // src: RTTI for the bound-script visitor
@@ -201,7 +201,7 @@ void PrintPapyrusValues_lambda_e4ea931f(uint64_t ahObj, const ScriptMachinePtr& 
     hasScriptFilter = sscriptMatch.QLength() != 0;
     bool hasMemberFilter = svarMatch.QLength() != 0;
     ListOutput printHeaderWrapper;
-    printHeaderWrapper.printHeader = &printHeader;
+    printHeaderWrapper.aPrintHeader = &printHeader;
     foundMatch = false;
     union
     {
@@ -209,22 +209,22 @@ void PrintPapyrusValues_lambda_e4ea931f(uint64_t ahObj, const ScriptMachinePtr& 
         bool printedHeader;
     };
     printedHeader = false;
-    printHeaderWrapper.printedHeader = &printedHeader;
+    printHeaderWrapper.bheaderPrinted = &printedHeader;
 
     {
         const ScriptVisitCaptures captures = {&hasScriptFilter, &sscriptMatch, &foundMatch, &machine, &svarMatch, &printHeaderWrapper};
         void* memory = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(sizeof(ScriptVisitorImpl), 8);
         ScriptVisitor visitor(memory ? ScriptVisitorImpl::Bind(memory, captures) : nullptr);
-        machine.machine->ForEachBoundObject(ahObj, visitor);
+        machine.pPtr->ForEachBoundObject(ahObj, visitor);
         visitor.Reset();
     }
 
     if (!foundMatch)
     {
-        if (!*printHeaderWrapper.printedHeader)
+        if (!*printHeaderWrapper.bheaderPrinted)
         {
-            *printHeaderWrapper.printedHeader = true;
-            TESScriptFunctions_Console_lambda_e4ea931f_operator_call(printHeaderWrapper.printHeader);
+            *printHeaderWrapper.bheaderPrinted = true;
+            TESScriptFunctions_Console_lambda_e4ea931f_operator_call(printHeaderWrapper.aPrintHeader);
         }
         const char* message =
             (hasScriptFilter || hasMemberFilter) ? "No matches found" : "No papyrus scripts attached";

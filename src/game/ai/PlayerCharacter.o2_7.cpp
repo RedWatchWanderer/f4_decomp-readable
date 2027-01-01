@@ -121,12 +121,12 @@ struct Object;
 struct Arg1
 {
 	char pad00[0x10];
-	unsigned __int64 u10;
+	unsigned __int64 pEquipSlot;
 };
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 __this;
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -135,10 +135,10 @@ void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, Arg1*, 
 
 unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Arg1* arEquippedItem)
 {
-	unsigned char u102 = TESObjectREFR_CanUnequipObject(apThis->u0, arEquippedItem, arEquippedItem->u10);
+	unsigned char u102 = TESObjectREFR_CanUnequipObject(apThis->__this, arEquippedItem, arEquippedItem->pEquipSlot);
 	if ((unsigned char)u102)
 	{
-	ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apThis->u0, arEquippedItem, 1, arEquippedItem->u10, 0xffffffff, 1, 0, 1, 0, 0);
+	ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apThis->__this, arEquippedItem, 1, arEquippedItem->pEquipSlot, 0xffffffff, 1, 0, 1, 0, 0);
 	}
 	return BSContainer::Continue;
 }
@@ -199,43 +199,43 @@ namespace ns_PlayerCharacter_lambda_b978f028_operator_call {
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* a, void* b, void* c);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
-struct Buf {
+struct BGSSaveGameBuffer {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 struct Holder {
-    Buf* buf;
+    BGSSaveGameBuffer* buf;
 };
 
-struct Pair {
-    uint32_t first;
-    uint32_t second;
+struct StolenItemValueStruct {
+    uint32_t iStolenItemValueNoCrime;
+    uint32_t iStolenItemValueCrime;
 };
 
-extern "C" uint32_t PlayerCharacter_lambda_b978f028_operator_call(Holder** self, void** pfaction, Pair* stolenvalueData)
+extern "C" uint32_t PlayerCharacter_lambda_b978f028_operator_call(Holder** self, void** pfaction, StolenItemValueStruct* stolenvalueData)
 {
     BGSSaveGameBuffer_SaveFormID_TESForm((*self)->buf, *pfaction, nullptr);
-    Buf* buf = (*self)->buf;
-    uint32_t first2 = stolenvalueData->first;
-    uint32_t newSize = buf->size + 4;
-    if (newSize > buf->capacity) {
+    BGSSaveGameBuffer* buf = (*self)->buf;
+    uint32_t first2 = stolenvalueData->iStolenItemValueNoCrime;
+    uint32_t newSize = buf->iBufferPosition + 4;
+    if (newSize > buf->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buf, newSize);
     }
-    uint32_t off = buf->size;
-    *reinterpret_cast<uint32_t*>(buf->data + off) = first2;
-    buf->size = newSize;
-    Buf* buf2 = (*self)->buf;
-    uint32_t second2 = stolenvalueData->second;
-    uint32_t newSize2 = buf2->size + 4;
-    if (newSize2 > buf2->capacity) {
+    uint32_t off = buf->iBufferPosition;
+    *reinterpret_cast<uint32_t*>(buf->Buffer + off) = first2;
+    buf->iBufferPosition = newSize;
+    BGSSaveGameBuffer* buf2 = (*self)->buf;
+    uint32_t second2 = stolenvalueData->iStolenItemValueCrime;
+    uint32_t newSize2 = buf2->iBufferPosition + 4;
+    if (newSize2 > buf2->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buf2, newSize2);
     }
-    uint32_t off2 = buf2->size;
-    *reinterpret_cast<uint32_t*>(buf2->data + off2) = second2;
-    buf2->size = newSize2;
+    uint32_t off2 = buf2->iBufferPosition;
+    *reinterpret_cast<uint32_t*>(buf2->Buffer + off2) = second2;
+    buf2->iBufferPosition = newSize2;
     return true;
 }
 }   // namespace ns_PlayerCharacter_lambda_b978f028_operator_call
@@ -245,7 +245,7 @@ namespace ns_PlayerCharacter_lambda_5584a889_operator_call {
 // BGSSaveGameBuffer has vtable at +0x0, then fields at +0x8, +0x10, +0x14
 struct BGSSaveGameBuffer {
     void*       _vtable;        // +0x00
-    void*       pBuffer;        // +0x08
+    void*       Buffer;        // +0x08
     uint32_t    iBufferSize;    // +0x10
     uint32_t    iBufferPosition;// +0x14
 };
@@ -263,7 +263,7 @@ int64_t PlayerCharacter_lambda_5584a889_operator_call(BGSSaveGameBuffer*** buffe
             BGSSaveGameBuffer_ExpandBuffer(saveBuffer, newPos);
         }
         ++ownerfactionData;
-        *(int16_t*)((uint8_t*)saveBuffer->pBuffer + saveBuffer->iBufferPosition) = val;
+        *(int16_t*)((uint8_t*)saveBuffer->Buffer + saveBuffer->iBufferPosition) = val;
         saveBuffer->iBufferPosition = newPos;
     }
     return BSContainer::Continue;
@@ -277,38 +277,38 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Buf {
     uint8_t unk00[8];
-    void* data;
-    uint32_t unk10;
-    uint32_t unk14;
+    void* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 struct Cls {
-    Buf** unk00;
+    Buf** apSaveGameBuffer;
 };
 
 extern "C" int PlayerCharacter_lambda_093ec977_operator_call(Cls* self, uint32_t* uiinfoID, SayOnceTimeStampStruct* sayoncetimestampData)
 {
     uint32_t edx = *uiinfoID;
-    Buf* buf = *self->unk00;
+    Buf* buf = *self->apSaveGameBuffer;
     BGSSaveGameBuffer_SaveFormID(buf, edx, 0);
 
-    Buf* buf2 = *self->unk00;
+    Buf* buf2 = *self->apSaveGameBuffer;
     uint32_t ebp = sayoncetimestampData->uiDate;
-    uint32_t edi = buf2->unk14 + 4;
-    if (edi > buf2->unk10) {
+    uint32_t edi = buf2->iBufferPosition + 4;
+    if (edi > buf2->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buf2, edi);
     }
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(buf2->data) + buf2->unk14) = ebp;
-    buf2->unk14 = edi;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(buf2->Buffer) + buf2->iBufferPosition) = ebp;
+    buf2->iBufferPosition = edi;
 
-    Buf* buf3 = *self->unk00;
+    Buf* buf3 = *self->apSaveGameBuffer;
     float xmm6 = sayoncetimestampData->fHour;
-    uint32_t edi2 = buf3->unk14 + 4;
-    if (edi2 > buf3->unk10) {
+    uint32_t edi2 = buf3->iBufferPosition + 4;
+    if (edi2 > buf3->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buf3, edi2);
     }
-    *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(buf3->data) + buf3->unk14) = xmm6;
-    buf3->unk14 = edi2;
+    *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(buf3->Buffer) + buf3->iBufferPosition) = xmm6;
+    buf3->iBufferPosition = edi2;
 
     return BSContainer::Continue;
 }
@@ -316,48 +316,48 @@ extern "C" int PlayerCharacter_lambda_093ec977_operator_call(Cls* self, uint32_t
 
 // @f4 0x140ec65c0  game/ai/PlayerCharacter.cpp:8574
 namespace ns_PlayerCharacter_lambda_4ea82291_operator_call {
-class ByteWriter
+class BGSSaveGameBuffer
 {
 public:
     char pad00[8];
-    uint8_t* data;              // 0x08
-    uint32_t capacity;          // 0x10
-    uint32_t size;              // 0x14
+    uint8_t* Buffer;              // 0x08
+    uint32_t iBufferSize;          // 0x10
+    uint32_t iBufferPosition;              // 0x14
 };
 
 struct Saver
 {
-    ByteWriter* writer;
+    BGSSaveGameBuffer* writer;
 };
 
-struct Entry
+struct SayOnceTimeStampStruct
 {
-    uint32_t id;
-    float value;
+    uint32_t uiDate;
+    float fHour;
 };
 
-void BGSSaveGameBuffer_SaveFormID(ByteWriter* writer, uint32_t key, uint32_t flag);
-void BGSSaveGameBuffer_ExpandBuffer(ByteWriter* writer, uint32_t newCapacity);
+void BGSSaveGameBuffer_SaveFormID(BGSSaveGameBuffer* writer, uint32_t key, uint32_t flag);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* writer, uint32_t newCapacity);
 
-int PlayerCharacter_lambda_4ea82291_operator_call(Saver** self, const uint32_t* uiinfoID, const Entry* sayoncetimestampData)
+int PlayerCharacter_lambda_4ea82291_operator_call(Saver** self, const uint32_t* uiinfoID, const SayOnceTimeStampStruct* sayoncetimestampData)
 {
     BGSSaveGameBuffer_SaveFormID((*self)->writer, *uiinfoID, 0);
 
-    ByteWriter* writer = (*self)->writer;
-    uint32_t id = sayoncetimestampData->id;
-    uint32_t newSize = writer->size + 4;
-    if (newSize > writer->capacity)
+    BGSSaveGameBuffer* writer = (*self)->writer;
+    uint32_t id = sayoncetimestampData->uiDate;
+    uint32_t newSize = writer->iBufferPosition + 4;
+    if (newSize > writer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(uint32_t*)&writer->data[writer->size] = id;
-    writer->size = newSize;
+    *(uint32_t*)&writer->Buffer[writer->iBufferPosition] = id;
+    writer->iBufferPosition = newSize;
 
     writer = (*self)->writer;
-    float value = sayoncetimestampData->value;
-    newSize = writer->size + 4;
-    if (newSize > writer->capacity)
+    float value = sayoncetimestampData->fHour;
+    newSize = writer->iBufferPosition + 4;
+    if (newSize > writer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(float*)&writer->data[writer->size] = value;
-    writer->size = newSize;
+    *(float*)&writer->Buffer[writer->iBufferPosition] = value;
+    writer->iBufferPosition = newSize;
     return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_4ea82291_operator_call
@@ -371,24 +371,24 @@ struct Reference
     HandleRefObject handleRef;   // 0x20
 };
 
-class ByteWriter
+class BGSSaveGameBuffer
 {
 public:
     char pad00[8];
-    uint8_t* data;              // 0x08
-    uint32_t capacity;          // 0x10
-    uint32_t size;              // 0x14
+    uint8_t* Buffer;              // 0x08
+    uint32_t iBufferSize;          // 0x10
+    uint32_t iBufferPosition;              // 0x14
 };
 
 struct Saver
 {
-    ByteWriter* writer;
+    BGSSaveGameBuffer* writer;
 };
 
-struct Entry
+struct BSTTuple
 {
-    uint32_t handle;
-    float value;
+    uint32_t First;
+    float Second;
 };
 
 struct ReferenceHolder
@@ -397,13 +397,13 @@ struct ReferenceHolder
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* handle, Reference** reference);
-void BGSSaveGameBuffer_SaveFormID_TESForm(ByteWriter* writer, Reference* reference, uint32_t flag);
-void BGSSaveGameBuffer_ExpandBuffer(ByteWriter* writer, uint32_t newCapacity);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* writer, Reference* reference, uint32_t flag);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* writer, uint32_t newCapacity);
 
-int PlayerCharacter_lambda_9c36b870_operator_call(Saver** self, const Entry* entry)
+int PlayerCharacter_lambda_9c36b870_operator_call(Saver** self, const BSTTuple* entry)
 {
-    uint32_t handle = entry->handle;
-    ByteWriter* first = (*self)->writer;
+    uint32_t handle = entry->First;
+    BGSSaveGameBuffer* first = (*self)->writer;
     Reference* found = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &found);
     ReferenceHolder holder;
@@ -415,13 +415,13 @@ int PlayerCharacter_lambda_9c36b870_operator_call(Saver** self, const Entry* ent
         if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
             ref->DeleteThis();
     }
-    ByteWriter* writer = (*self)->writer;
-    float value = entry->value;
-    uint32_t newSize = writer->size + 4;
-    if (newSize > writer->capacity)
+    BGSSaveGameBuffer* writer = (*self)->writer;
+    float value = entry->Second;
+    uint32_t newSize = writer->iBufferPosition + 4;
+    if (newSize > writer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(writer, newSize);
-    *(float*)&writer->data[writer->size] = value;
-    writer->size = newSize;
+    *(float*)&writer->Buffer[writer->iBufferPosition] = value;
+    writer->iBufferPosition = newSize;
     return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_9c36b870_operator_call
@@ -454,7 +454,7 @@ uint32_t PlayerCharacter_lambda_f7a89a05_helper_func_cdecl(NegatedResultSource* 
 
 struct hknpBodyId
 {
-    uint32_t m_serialAndIndex;
+    uint32_t m_value;
 };
 
 struct ReadAccessGuard
@@ -481,7 +481,7 @@ public:
     const hknpBody& getBody(hknpBodyId bodyId) const
     {
         ReadAccessGuard guard(const_cast<hknpThreadSafetyCheck&>(m_threadSafetyCheck));
-        return m_bodies[(int)bodyId.m_serialAndIndex];
+        return m_bodies[(int)bodyId.m_value];
     }
 
     char pad00[0x20];
@@ -517,8 +517,8 @@ public:
 // Captures of the PlayerCharacter.cpp spring-action lambda (by reference).
 struct Lambda
 {
-    hknpBSWorld*& pWorld;
-    const hkVector4f& velocityChange;
+    hknpBSWorld*& pphysicsWorld;
+    const hkVector4f& throwLinVel;
 
     int PlayerCharacter_lambda_4d534566_operator_call(hknpSpringAction* const& arSpringAction) const;
 };
@@ -526,11 +526,11 @@ struct Lambda
 // src: PC_PDB_2019 0x140ec67e0 (<lambda_4d5345662a5b0e5d5dff408d36a7a15d>::operator())
 int Lambda::PlayerCharacter_lambda_4d534566_operator_call(hknpSpringAction* const& arSpringAction) const
 {
-    const hknpBody& body = pWorld->getBody(arSpringAction->m_bodyIdA);
+    const hknpBody& body = pphysicsWorld->getBody(arSpringAction->m_bodyIdA);
     TESHavokUtilities::SetPlayerGrabThrownObject(bhkNPCollisionObject::Getbhk(body));
     hkVector4f newLinVel;
-    newLinVel.setAdd(velocityChange, pWorld->getBodyLinearVelocity(body.m_id));
-    pWorld->setBodyLinearVelocity(body.m_id, newLinVel);
+    newLinVel.setAdd(throwLinVel, pphysicsWorld->getBodyLinearVelocity(body.m_id));
+    pphysicsWorld->setBodyLinearVelocity(body.m_id, newLinVel);
     return 1;
 }
 
@@ -538,18 +538,18 @@ int Lambda::PlayerCharacter_lambda_4d534566_operator_call(hknpSpringAction* cons
 extern "C" float bhkNPCollisionObject_GetMass(void* self);
 
 struct Obj {
-    void** unk00;
-    float* unk08;
+    void** pbody;
+    float* fheaviestMass;
 };
 
 extern "C" int PlayerCharacter_lambda_505fc073_operator_call(Obj* self, void* apColObj)
 {
     if (apColObj != nullptr) {
         float fmass = bhkNPCollisionObject_GetMass(apColObj);
-        float* p = self->unk08;
+        float* p = self->fheaviestMass;
         if (fmass > *p) {
             *p = fmass;
-            *self->unk00 = apColObj;
+            *self->pbody = apColObj;
         }
     }
     return 0;
@@ -620,58 +620,58 @@ void FireConcussionIMod()
 
 // @f4 0x140ec6b00  game/ai/PlayerCharacter.cpp:13557
 namespace ns_PlayerCharacter_lambda_e76a39da_operator_call {
-struct Object;
-struct Object2;
+struct MuzzleFlash;
+struct NiLight;
 struct Object3;
-struct Object4;
+struct NiPoint3;
 
-struct Object
+struct MuzzleFlash
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    NiLight* spLight; // +0x20
 };
 
-struct Object2
+struct NiLight
 {
     virtual void vf0();
     virtual void DeleteThis();
     int m_uiRefCount; // +0x8
     uint8_t padc[0x94];
-    float ma0; // +0xa0
-    float ma4; // +0xa4
-    float ma8; // +0xa8
+    float m_kWorld_m_Translate_x; // +0xa0
+    float m_kWorld_m_Translate_y; // +0xa4
+    float m_kWorld_m_Translate_z; // +0xa8
 };
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    NiPoint3* arAdjustPos; // +0x0
 };
 
-struct Object4
+struct NiPoint3
 {
-    float m0; // +0x0
-    float m4; // +0x4
-    float m8; // +0x8
+    float x; // +0x0
+    float y; // +0x4
+    float z; // +0x8
 };
 
-int PlayerCharacter_lambda_e76a39da_operator_call(Object3* apArg1, Object* apMuzzleFlash)
+int PlayerCharacter_lambda_e76a39da_operator_call(Object3* apArg1, MuzzleFlash* apMuzzleFlash)
 {
-    Object2* splight = apMuzzleFlash->m20;
+    NiLight* splight = apMuzzleFlash->spLight;
     if (splight)
     {
         _InterlockedIncrement((long*)&splight->m_uiRefCount);
-        float f0 = splight->ma0;
-        float f1 = splight->ma4;
-        float f2 = splight->ma8;
+        float f0 = splight->m_kWorld_m_Translate_x;
+        float f1 = splight->m_kWorld_m_Translate_y;
+        float f2 = splight->m_kWorld_m_Translate_z;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        Object4* p = apArg1->m0;
-        float d0 = f0 - p->m0;
+        NiPoint3* p = apArg1->arAdjustPos;
+        float d0 = f0 - p->x;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        float d1 = f1 - p->m4;
-        float d2 = f2 - p->m8;
-        splight->ma0 = d0;
-        splight->ma4 = d1;
-        splight->ma8 = d2;
+        float d1 = f1 - p->y;
+        float d2 = f2 - p->z;
+        splight->m_kWorld_m_Translate_x = d0;
+        splight->m_kWorld_m_Translate_y = d1;
+        splight->m_kWorld_m_Translate_z = d2;
         if (_InterlockedDecrement((long*)&splight->m_uiRefCount) == 0)
         {
             splight->DeleteThis();
@@ -705,23 +705,23 @@ struct State {
 
 // The owner: a pointer to the state.  src: reasoned name
 struct Owner {
-    State* m_state00;  // +0x00
+    State* __this;  // +0x00
 };
 
 // The argument passed by the caller.  src: reasoned name
 struct Argument {
     uint8_t m_pad00[0x14];
-    uint32_t m_field14;        // +0x14
+    uint32_t iFormID;        // +0x14
     uint8_t m_pad18[0xee - 0x18];
-    uint16_t m_wordEE;         // +0xee
+    uint16_t usPreCombineDate;         // +0xee
 };
 
 // src: reasoned name — updates and returns the state's third flag.
 bool PlayerCharacter_lambda_50357a28_operator_call(Owner* owner, Argument* argument)
 {
-    owner->m_state00->m_bit3 = (argument->m_wordEE == 0)
+    owner->__this->m_bit3 = (argument->usPreCombineDate == 0)
         || (TESObjectCELL_HasAttachedCombinedObjects(argument)
-            && BSPrecomputedVisibility_MultiCellVisibilityData_IsCellVisibilityActive(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, argument->m_field14));
+            && BSPrecomputedVisibility_MultiCellVisibilityData_IsCellVisibilityActive(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, argument->iFormID));
 
-    return owner->m_state00->m_bit3 != 0;
+    return owner->__this->m_bit3 != 0;
 }

@@ -229,7 +229,7 @@ class DialogueItem;
 struct ExtraSayToTopicInfo : BSExtraData
 {
     TESTopic* pTopic;               // 18 src: reasoned name
-    DialogueItem* pTopicInfo;           // 20 src: reasoned name
+    DialogueItem* pItem;           // 20 src: reasoned name
 };
 
 // The extra data of type 0x32 (active effects).  src: reasoned name (layout from the code)
@@ -300,9 +300,9 @@ struct ExtraLinkedRef;
 // The closure of the linked-ref ForEach lambda.  src: reasoned name
 struct LinkedRefFixup
 {
-    TESObjectREFR** ppRef;
-    ExtraLinkedRef* pExtra;
-    bool* pChanged;
+    TESObjectREFR** arFunc;
+    ExtraLinkedRef* __this;
+    bool* abWarn;
 };
 
 // The closure of the linked-ref-children ConditionalRemove lambda (captures nothing).  src: reasoned name
@@ -363,7 +363,7 @@ void ExtraDataList::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         if (pSay) {
             Actor* pActor = AsActor(pref);
             if (pActor)
-                Actor::SayToCallBack((void*)(uintptr_t)pref->iFormID, pSay->pTopic && pSay->pTopicInfo);
+                Actor::SayToCallBack((void*)(uintptr_t)pref->iFormID, pSay->pTopic && pSay->pItem);
         }
     }
     if (pref) {

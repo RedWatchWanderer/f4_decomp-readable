@@ -144,10 +144,10 @@ struct ShadowMapData {
 };
 
 // src: reasoned layout. One geometry entry of the light's list (32 bytes).
-struct ShadowGeometryEntry {
+struct BSFadeNode_FlattenedGeometryData {
     void* unk00;
     void* unk08;
-    NiAVObject* object;  // 10
+    NiAVObject* spGeometry;  // 10
     uint8_t flags;       // 18
     uint8_t unk19;
     uint16_t unk1A;
@@ -205,7 +205,7 @@ struct BSFadeNode {
     void* kLightData_lLightList_pBuffer;
     void* unk158;
     void* unk160;
-    ShadowGeometryEntry* kGeomArray_pBuffer;  // 168
+    BSFadeNode_FlattenedGeometryData* kGeomArray_pBuffer;  // 168
     void* unk170;
     uint32_t kGeomArray_iSize;           // 178
 };
@@ -272,7 +272,7 @@ public:
     void* unk180;
     BSLensFlareRenderData* pLensFlare;
     void* unk190;
-    ShadowMapData* culling;  // 198
+    ShadowMapData* lShadowMapData_pBuffer;  // 198
     void* unk1A0;
     void* unk1A8;
     void* unk1B0;
@@ -286,7 +286,7 @@ public:
     void* unk1F0;
     void* unk1F8;
     void* unk200;
-    BSFadeNode* geometry;   // 208
+    BSFadeNode* pFocusObject;   // 208
 };
 
 void BSShadowLight_AccumulateShadowMap(BSShadowFrustumLight* light, ShadowMapData* culling, void* argument);  // the base light's pass
@@ -295,18 +295,18 @@ void BSShadowLight_AccumulateShadowMap(BSShadowFrustumLight* light, ShadowMapDat
 // flagged as skipped to the accumulator; without one, runs the base light's pass.
 void AccumulateShadowGeometry(BSShadowFrustumLight* light, BSCullingGroup* apFullCuller)
 {
-    BSFadeNode* geometry = light->geometry;
+    BSFadeNode* geometry = light->pFocusObject;
     if (geometry) {
-        BSShaderAccumulator* accumulator = light->culling->spAccumulator;
-        ShadowGeometryEntry* it = geometry->kGeomArray_iSize == 0 ? 0 : geometry->kGeomArray_pBuffer;
-        ShadowGeometryEntry* end = geometry->kGeomArray_iSize == 0 ? 0 : geometry->kGeomArray_pBuffer + geometry->kGeomArray_iSize;
+        BSShaderAccumulator* accumulator = light->lShadowMapData_pBuffer->spAccumulator;
+        BSFadeNode_FlattenedGeometryData* it = geometry->kGeomArray_iSize == 0 ? 0 : geometry->kGeomArray_pBuffer;
+        BSFadeNode_FlattenedGeometryData* end = geometry->kGeomArray_iSize == 0 ? 0 : geometry->kGeomArray_pBuffer + geometry->kGeomArray_iSize;
         for (; it != end; ++it) {
             if (!(it->flags & 1)) {
-                accumulator->RegisterObject(it->object);
+                accumulator->RegisterObject(it->spGeometry);
             }
         }
     } else {
-        BSShadowLight_AccumulateShadowMap(light, light->culling, apFullCuller);
+        BSShadowLight_AccumulateShadowMap(light, light->lShadowMapData_pBuffer, apFullCuller);
     }
 }
 }   // namespace ns_BSShadowFrustumLight_Accumulate
@@ -354,10 +354,10 @@ public:
     NiMatrix3& operator=(const NiMatrix3& m)  // src: PC_PDB_2019 0x140042ab0
     {
         for (int i = 0; i < 3; i++)
-            entry[i] = m.entry[i];
+            m_pEntry[i] = m.m_pEntry[i];
         return *this;
     }
-    NiPoint4 entry[3];
+    NiPoint4 m_pEntry[3];
 };
 
 
@@ -365,11 +365,11 @@ public:
 class NiUpdateData
 {
 public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), pOwner(0), uiFlags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), pOwner(0), FadeNodeDepth(0) {}
     float fTime;
     NiCamera* pCamera;
     void* pOwner;
-    unsigned int uiFlags;
+    unsigned int FadeNodeDepth;
 };
 
 // src: PC_PDB_2019 0x141ba3be0
@@ -403,7 +403,7 @@ public:
 struct ShadowMapData
 {
     char pad00[0x40];
-    NiCamera* pCamera;
+    NiCamera* spCamera;
 };
 
 // src: PC_PDB_2019 0x14285bc60
@@ -440,7 +440,7 @@ public:
 void BSShadowFrustumLight::SetLight(NiLight* apLight)
 {
     BSLight::SetLight(apLight);
-    NiCamera* pCamera = pShadowMapData->pCamera;
+    NiCamera* pCamera = pShadowMapData->spCamera;
     NiFrustum kfrustum = pCamera->m_kViewFrustum;
     kfrustum.m_fFar = apLight->m_fRadius;
     kfrustum.m_fNear = fNearClip;
@@ -504,15 +504,15 @@ public:
 };
 struct Item {
     char pad00[0x10];
-    void* value;     // 10
-    uint32_t flags;  // 18
+    void* spGeometry;     // 10
+    uint32_t uiFlags;  // 18
 };
 
 // Hands the item's value to slot 45 of the target unless bit 0 of its flags is set; answers true.
 bool BSShadowFrustumLight_lambda_3c24d8d7_operator_call(Target*** holder, Item* item)
 {
-    if (!(item->flags & 1)) {
-        (**holder)->Handle(item->value);
+    if (!(item->uiFlags & 1)) {
+        (**holder)->Handle(item->spGeometry);
     }
     return true;
 }

@@ -93,13 +93,13 @@ public:
 
 protected:
     const hkbnpPhysicsInterface* m_physicsInterface;   // 10
-    hknpCharacterSurfaceInfo m_surfaceInfo;            // 20
+    hknpCharacterSurfaceInfo m_groundInfo;            // 20
 };
 
 hkbnpCharacterController::hkbnpCharacterController(const hkbnpPhysicsInterface& physicsInterface)
     : m_physicsInterface(&physicsInterface)
 {
-    m_surfaceInfo.m_surfaceNormal.setAll(5.0f);
+    m_groundInfo.m_surfaceNormal.setAll(5.0f);
 }
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 

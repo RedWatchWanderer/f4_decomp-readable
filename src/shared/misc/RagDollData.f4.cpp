@@ -54,8 +54,8 @@ public:
 
     void* unk00;
     void* unk08;
-    void* unk10[3];
-    void* unk28[3];
+    void* spBoundChannelA[3];
+    void* spBumpedChannelA[3];
     GraphSmallArray spGraphA;
     void* unk58[13];
     uint32_t unkC0;
@@ -84,7 +84,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils::HasRagdo
 
 // @f4 0x1401e4550  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor {
-struct Element { void* item; };
+struct Element { void* pPtr; };
 
 struct ElementList {
     uint32_t capacityFlags;
@@ -98,7 +98,7 @@ struct BSAnimationGraphManager {
     char field_00[0x40];
     ElementList spGraphA;
     char field_58[0x70];
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
     void ForEachAnimationGraph(void* context);
 };
 
@@ -130,7 +130,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&lock);
+        AutoLock guard(&slUpdateLock);
         uint32_t result = 1;
         for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
             result = RagdollSystemUtils_InitRagdollFunctor_operator_call(arFunctor, &spGraphA.begin()[index]);
@@ -140,7 +140,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 
 // @f4 0x1401e4680  bsanimation/BSAnimationGraphManager.h:157
 namespace ns_BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor {
-struct Element { void* item; };
+struct Element { void* pPtr; };
 
 struct ElementList {
     uint32_t capacityFlags;
@@ -154,7 +154,7 @@ struct BSAnimationGraphManager {
     char field_00[0x40];
     ElementList spGraphA;
     char field_58[0x70];
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
     void ForEachAnimationGraph(void* context);
 };
 
@@ -186,7 +186,7 @@ void BSAnimationGraphManager::ForEachAnimationGraph(void* arFunctor)
 {
     TagScope tag(0x73);
     {
-        AutoLock guard(&lock);
+        AutoLock guard(&slUpdateLock);
         uint32_t result = 1;
         for (uint32_t index = 0; index < spGraphA.base.size && result == 1; ++index)
             result = AnimationSystemUtils_SyncFromTargetFunctor_operator_call(arFunctor, &spGraphA.begin()[index]);

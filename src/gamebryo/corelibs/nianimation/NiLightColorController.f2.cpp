@@ -10,7 +10,7 @@
 struct Color {float r,g,b; void Clamp(){if(r<0)r=0;else if(r>1)r=1;if(g<0)g=0;else if(g>1)g=1;if(b<0)b=0;else if(b>1)b=1;}};
 extern const float NiInterpController_INVALID_TIME;
 extern const Color NiColor_BLACK;
-struct Material {char fields[0x120];Color a,b;};
+struct Material {char fields[0x120];Color m_kAmb,m_kDiff;};
 struct NiObject {
 virtual void slot0();
 virtual void DeleteThis();
@@ -93,18 +93,18 @@ virtual void ResolveDependencies();
 virtual void SetUpDependencies();
 virtual bool AlwaysUpdate() const;
 };
-struct NiUpdateData {float time;};
-struct NiLightColorController {virtual void slot0();int references,padC;unsigned short flags,pad12;float frequency,phase,lo,hi,start,last,weight,time;int pad34;NiObject* target;void* next;NiInterpolator* interp;unsigned short channel;
+struct NiUpdateData {float fTime;};
+struct NiLightColorController {virtual void slot0();int m_uiRefCount,padC;unsigned short flags,pad12;float m_fFrequency,m_fPhase,m_fLoKeyTime,m_fHiKeyTime,m_fStartTime,m_fLastTime,m_fWeightedLastTime,m_fScaledTime;int pad34;NiObject* m_pkTarget;void* m_spNext;NiInterpolator* m_spInterpolator;unsigned short channel;
  bool GetManagerControlled() const {return (bool)((flags>>5)&1);}
  bool NiTimeController_DontDoUpdate(float);
  void NiLightColorController_Update(NiUpdateData&);
 };
 void NiLightColorController::NiLightColorController_Update(NiUpdateData& UpdateData){
- if(GetManagerControlled())time=NiInterpController_INVALID_TIME;
- else if(NiTimeController_DontDoUpdate(UpdateData.time)&&(!interp||!interp->AlwaysUpdate()))return;
- if(interp){Color kValue;if(interp->Update(time,target,kValue)){
+ if(GetManagerControlled())m_fScaledTime=NiInterpController_INVALID_TIME;
+ else if(NiTimeController_DontDoUpdate(UpdateData.fTime)&&(!m_spInterpolator||!m_spInterpolator->AlwaysUpdate()))return;
+ if(m_spInterpolator){Color kValue;if(m_spInterpolator->Update(m_fScaledTime,m_pkTarget,kValue)){
  Color color; color.r=kValue.r;color.g=kValue.g;color.b=kValue.b;color.Clamp();
- if(target){Material* pLight=target->IsLight();if(channel&1){pLight->a=color;pLight->b=NiColor_BLACK;}else{pLight->a=NiColor_BLACK;pLight->b=color;}}
+ if(m_pkTarget){Material* pLight=m_pkTarget->IsLight();if(channel&1){pLight->m_kAmb=color;pLight->m_kDiff=NiColor_BLACK;}else{pLight->m_kAmb=NiColor_BLACK;pLight->m_kDiff=color;}}
  }}
 }
 

@@ -112,10 +112,10 @@ namespace ns_MovementParametersFixed_ctor_BSPointerHandle {
 
 struct MovementLimits
 {
-    float speed;
-    float acceleration;
-    float turnSpeed;
-    float tolerance;
+    float fMaxSpeed;
+    float fAcceleration;
+    float fDeceleration;
+    float fAngleAcceleration;
 };
 
 struct MovementParameters
@@ -126,9 +126,9 @@ struct MovementParameters
 
 struct MovementParametersFixed : MovementParameters
 {
-    NiPoint3 destination;
+    NiPoint3 MaxRotationSpeedMult;
     MovementLimits limits;
-    uint32_t movementFlags;
+    uint32_t hActor;
 };
 
 extern const void* const MovementParametersFixed_vftable[];
@@ -139,12 +139,12 @@ MovementParametersFixed* MovementParametersFixed_ctor_BSPointerHandle(MovementPa
 {
     parameters->references = 0;
     parameters->vtable = MovementParametersFixed_vftable;
-    parameters->destination = arMaxRotationSpeedMultC;
-    parameters->limits.speed = afMaxSpeedC;
-    parameters->limits.acceleration = afAccelerationC;
-    parameters->limits.turnSpeed = afDecelerationC;
-    parameters->limits.tolerance = afAngleAccelerationC;
-    parameters->movementFlags = ahActor;
+    parameters->MaxRotationSpeedMult = arMaxRotationSpeedMultC;
+    parameters->limits.fMaxSpeed = afMaxSpeedC;
+    parameters->limits.fAcceleration = afAccelerationC;
+    parameters->limits.fDeceleration = afDecelerationC;
+    parameters->limits.fAngleAcceleration = afAngleAccelerationC;
+    parameters->hActor = ahActor;
     return parameters;
 }
 }   // namespace ns_MovementParametersFixed_ctor_BSPointerHandle
@@ -371,7 +371,7 @@ namespace ns_MovementParametersFixed_lambda_6ddd36ca_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -383,11 +383,11 @@ bool MovementParametersFixed_lambda_6ddd36ca_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

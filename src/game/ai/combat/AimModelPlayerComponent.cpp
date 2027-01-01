@@ -55,7 +55,7 @@ namespace ns_AimModelPlayerComponent_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -67,11 +67,11 @@ bool AimModelPlayerComponent_lambda_4b841932_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -116,7 +116,7 @@ public:
 
     AimModelPlayerComponent(void* owner);
 
-    void* owner;              // 0x008, the actor that owns this component
+    void* rAimModel;              // 0x008, the actor that owns this component
     ActorTargetCollector aimModel;    // 0x010
     uint64_t unk90;           // 0x090
     uint64_t unk98;           // 0x098
@@ -124,23 +124,23 @@ public:
     uint64_t unkA8;           // 0x0a8
     uint64_t unkB0;           // 0x0b0
     uint64_t unkB8;           // 0x0b8
-    uint64_t unkC0;           // 0x0c0
-    uint64_t unkC8;           // 0x0c8
+    uint64_t TargetCollector_ZProjUnit;           // 0x0c0
+    uint64_t TargetCollector_ZProjPerp;           // 0x0c8
     uint64_t unkD0;           // 0x0d0
     uint64_t unkD8;           // 0x0d8
-    Actor* target;             // 0x0e0, the actor aimed at, released when tracking ends
-    NiPoint2 aimOffset;      // 0x0e8, accumulated aim drift
-    float aimTime;            // 0x0f0, how long the current target has been tracked
-    bool tracking;            // 0x0f4
+    Actor* spSnapTarget;             // 0x0e0, the actor aimed at, released when tracking ends
+    NiPoint2 SnapAimAdjustRad;      // 0x0e8, accumulated aim drift
+    float fSnapTimer;            // 0x0f0, how long the current target has been tracked
+    bool bPrevInIronSights;            // 0x0f4
 };
 
-AimModelPlayerComponent::AimModelPlayerComponent(void* owner) : owner(owner)
+AimModelPlayerComponent::AimModelPlayerComponent(void* owner) : rAimModel(owner)
 {
     AimModelPlayerComponent_ActorTargetCollector_ctor(&aimModel);
-    target = 0;
-    aimOffset = NiPoint2_ZERO;
-    aimTime = 0.0f;
-    tracking = false;
+    spSnapTarget = 0;
+    SnapAimAdjustRad = NiPoint2_ZERO;
+    fSnapTimer = 0.0f;
+    bPrevInIronSights = false;
 }
 }   // namespace ns_AimModelPlayerComponent_ctor
 
@@ -167,14 +167,14 @@ void AimModelPlayerComponent_ApplyAimAdjust(AimModelPlayerComponent* state, Poin
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x10];
-    float value;  // 10
+    float fAimDeviation;  // 10
 };
 
 // src: reasoned name. Compares the two records by their float at +0x10 (1, -1 or 0).
 int32_t AimModelPlayerComponent_ActorTargetDistComparator(const Record* arTarget1, const Record* arTarget2)
 {
-    float a = arTarget1->value;
-    float b = arTarget2->value;
+    float a = arTarget1->fAimDeviation;
+    float b = arTarget2->fAimDeviation;
     int32_t idistComparator = 0;
     if (b > a) {
         idistComparator = -1;
@@ -800,19 +800,19 @@ struct InlineStorage {
 void BSTSmallArrayHeapAllocatorCore_Deallocate(InlineStorage* storage);
 void BSTArrayBase_dtor(uint32_t* size);
 
-struct TrackedArray {
-    InlineStorage storage;
-    uint32_t count;
+struct BSTArray {
+    InlineStorage ExtendedBuffer;
+    uint32_t iSize;
 
     void BSTArray_dtor_AimModelPlayerComponent();
 };
 
-void TrackedArray::BSTArray_dtor_AimModelPlayerComponent()
+void BSTArray::BSTArray_dtor_AimModelPlayerComponent()
 {
-    if (storage.Data())
+    if (ExtendedBuffer.Data())
     {
-        const uint32_t size = count;
-        TrackedEntry* entry = storage.Data();
+        const uint32_t size = iSize;
+        TrackedEntry* entry = ExtendedBuffer.Data();
         if (size)
         {
             size_t remaining = size;
@@ -822,10 +822,10 @@ void TrackedArray::BSTArray_dtor_AimModelPlayerComponent()
                 ++entry;
             } while (--remaining);
         }
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&storage);
-        count = 0;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
+        iSize = 0;
     }
-    return BSTArrayBase_dtor(&count);
+    return BSTArrayBase_dtor(&iSize);
 }
 }   // namespace ns_BSTArray_dtor_AimModelPlayerComponent
 
@@ -837,7 +837,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
@@ -862,7 +862,7 @@ void AimModelPlayerComponent_dtor(AimModelPlayerComponent* object)
 {
     if (object->spSnapTarget) {
         NiRefObject* ref = &object->spSnapTarget->handleRef;
-        if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
             ref->DeleteThis();
         }
     }
@@ -915,12 +915,12 @@ struct Actor {
 };
 
 struct ActorTarget {
-    Actor* ptr;
+    Actor* spActor;
 };
 
 extern "C" ActorTarget* AimModelPlayerComponent_ActorTarget_scalar_deleting_dtor(ActorTarget* self, int flags)
 {
-    Actor* obj = self->ptr;
+    Actor* obj = self->spActor;
     if (obj != nullptr) {
         Actor* base = reinterpret_cast<Actor*>(
             reinterpret_cast<uint8_t*>(obj) + 0x20);
@@ -1003,13 +1003,13 @@ void* AimModelPlayerComponent_scalar_deleting_dtor(AimModelPlayerComponent* apAr
 
 // @f4 0x140845aa0  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate {
-struct Obj {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96 {
     char m_pad_0x0[0x8];
-    void* m_value;
+    void* pAllocator;
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 96); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 96); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Allocate
 
 // @f4 0x140845ab0  bscore/BSTSmallArray.inl:36
@@ -1026,15 +1026,15 @@ void BSTSmallArrayHeapAllocator_96_Allocate(void* apArg1, void* auiMinNewSize, v
 namespace ns_BSTArray_Clear_AimModelPlayerComponent {
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 
-struct Cls {
+struct BSTArray {
     uint32_t flags;
     uint32_t unk04;
     void* data;
     uint8_t unk10[0x58];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-extern "C" void BSTArray_Clear_AimModelPlayerComponent(Cls* self, uint8_t abFreeMemory)
+extern "C" void BSTArray_Clear_AimModelPlayerComponent(BSTArray* self, uint8_t abFreeMemory)
 {
     uint32_t eax = self->flags >> 0x1f;
     void** rbx = &self->data;
@@ -1047,7 +1047,7 @@ extern "C" void BSTArray_Clear_AimModelPlayerComponent(Cls* self, uint8_t abFree
     if (rcx == nullptr) {
         return;
     }
-    uint32_t ecx = self->count;
+    uint32_t ecx = self->iSize;
     if (eax == 0) {
         rbx = static_cast<void**>(*rbx);
     }
@@ -1071,7 +1071,7 @@ extern "C" void BSTArray_Clear_AimModelPlayerComponent(Cls* self, uint8_t abFree
     if (abFreeMemory != 0) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(self);
     }
-    self->count = 0;
+    self->iSize = 0;
 }
 }   // namespace ns_BSTArray_Clear_AimModelPlayerComponent
 
@@ -1082,15 +1082,15 @@ class ForwardTarget;
 void* BSTSmallArrayHeapAllocatorCore_Deallocate(ForwardTarget* target);  // the forwarded call
 
 // src: reasoned name. An owner holding the target pointer at +0x8.
-struct ForwardOwner8 {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96 {
     char unk00[0x8];
-    ForwardTarget* target;  // 8
+    ForwardTarget* pAllocator;  // 8
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate(ForwardOwner8* owner)
+void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96* owner)
 {
-    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->target);
+    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate
 
@@ -1196,29 +1196,29 @@ public:
 struct Actor
 {
     char pad00[0x28];
-    volatile long refCount;     // 0x28
+    volatile long m_uiRefCount;     // 0x28
 };
 
 struct ActorTarget
 {
     ActorTarget(const ActorTarget& other)
     {
-        shared = other.shared;
-        Actor* p = other.shared;
+        spActor = other.spActor;
+        Actor* p = other.spActor;
         if (p)
-            _InterlockedIncrement(&p->refCount);
-        shared = p;
-        second = other.second;
-        third = other.third;
-        flagA = other.flagA;
-        flagB = other.flagB;
+            _InterlockedIncrement(&p->m_uiRefCount);
+        spActor = p;
+        hCollisionQuery = other.hCollisionQuery;
+        fAimDeviation = other.fAimDeviation;
+        bOcclusionChecked = other.bOcclusionChecked;
+        bOccluded = other.bOccluded;
     }
 
-    Actor* shared;   // 0x00
-    void* second;               // 0x08
-    uint32_t third;             // 0x10
-    uint8_t flagA;              // 0x14
-    uint8_t flagB;              // 0x15
+    Actor* spActor;   // 0x00
+    void* hCollisionQuery;               // 0x08
+    uint32_t fAimDeviation;             // 0x10
+    uint8_t bOcclusionChecked;              // 0x14
+    uint8_t bOccluded;              // 0x15
 };
 
 struct ElementArray : public BSTSmallArrayHeapAllocator<0x60>
@@ -1290,15 +1290,15 @@ void BSTSmallArrayHeapAllocatorCore_Reallocate(BlockStore* store, void* first, v
                    uint32_t elementSize);
 
 // src: reasoned name. An owner holding the block store at +8.
-struct BlockStoreOwner {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96 {
     void* unk00;        // 00
-    BlockStore* store;  // 08
+    BlockStore* pAllocator;  // 08
 };
 
 // src: reasoned name (one instance of a typed wrapper). Forwards to the store with 0x60-byte elements.
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate(BlockStoreOwner* owner, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96* owner, void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize)
 {
-    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->store, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x60);
+    BSTSmallArrayHeapAllocatorCore_Reallocate(owner->pAllocator, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x60);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Reallocate
 
@@ -1319,12 +1319,12 @@ void BSTSmallArrayHeapAllocator_96_Reallocate(BlockStore* store, void* auiMinNew
 
 // @f4 0x140845e60  bscore/BSTArray.inl:1173
 namespace ns_BSTArray_RemoveLast_AimModelPlayerComponent {
-struct Cls {
+struct BSTArray {
     uint32_t flags;
     uint8_t unk04[0x4];
     void* data;
     uint8_t unk10[0x58];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct Ref {
@@ -1332,9 +1332,9 @@ struct Ref {
     volatile long refCount;
 };
 
-extern "C" void BSTArray_RemoveLast_AimModelPlayerComponent(Cls* self)
+extern "C" void BSTArray_RemoveLast_AimModelPlayerComponent(BSTArray* self)
 {
-    uint32_t idx = self->count - 1;
+    uint32_t idx = self->iSize - 1;
     void** table;
     if (self->flags & 0x80000000U) {
         table = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8);
@@ -1351,7 +1351,7 @@ extern "C" void BSTArray_RemoveLast_AimModelPlayerComponent(Cls* self)
             reinterpret_cast<void(*)(Ref*)>(vt[1])(obj);
         }
     }
-    --self->count;
+    --self->iSize;
 }
 }   // namespace ns_BSTArray_RemoveLast_AimModelPlayerComponent
 

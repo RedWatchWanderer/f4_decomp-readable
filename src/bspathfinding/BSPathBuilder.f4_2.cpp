@@ -108,11 +108,11 @@ public:
 
     bool GetNavMeshInfos(BSScrapArray<const BSNavmeshInfo*>& meshInfos) const;
 
-    NiPoint3 position;
-    const BSNavmeshInfo* navMeshInfo;
-    void* navMeshInfos;
-    BSPathingCell* cell;
-    unsigned short triangleIndex;
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    void* pNavMeshes;
+    BSPathingCell* spCell;
+    unsigned short usTriangle;
     unsigned short flags;
 };
 
@@ -124,9 +124,9 @@ public:
 struct BSNavmeshVertex : NiPoint3 {};
 
 struct BSNavmeshTriangle {
-    unsigned short vertexIndices[3];
-    unsigned short adjacentTriangleIndices[3];
-    uint32_t flags;
+    unsigned short Vertices[3];
+    unsigned short Triangles[3];
+    uint32_t fHeight;
     uint64_t extra;
 };
 
@@ -142,19 +142,19 @@ public:
     BSNavmeshEdgeVertices GetEdgeVertices(unsigned short triangleIndex, int edgeIndex);
 
     NiPoint3 GetTriangleCenter(unsigned short triangleIndex) const {
-        const BSNavmeshTriangle& triangle = triangles[triangleIndex];
-        NiPoint3 center = vertices[triangle.vertexIndices[0]];
-        center += vertices[triangle.vertexIndices[1]];
-        center += vertices[triangle.vertexIndices[2]];
+        const BSNavmeshTriangle& triangle = Triangles_pBuffer[triangleIndex];
+        NiPoint3 center = Vertices_pBuffer[triangle.Vertices[0]];
+        center += Vertices_pBuffer[triangle.Vertices[1]];
+        center += Vertices_pBuffer[triangle.Vertices[2]];
         center *= 0.333333f;
         return center;
     }
 
 private:
     char base[0x10];
-    BSNavmeshVertex* vertices;
+    BSNavmeshVertex* Vertices_pBuffer;
     char vertexArrayState[0x10];
-    BSNavmeshTriangle* triangles;
+    BSNavmeshTriangle* Triangles_pBuffer;
 };
 
 class BSNavmeshMath {
@@ -178,7 +178,7 @@ public:
     IPathBuilderTracker& GetPathBuilderTracker() const;
 
     char requestState[0x8c];
-    float openEdgeSearchRadius;
+    float Goal_fGoalRadius;
 };
 
 class BSPathBuilder {
@@ -186,11 +186,11 @@ private:
     bool FindClosestOpenEdge(BSPathingLocation location, BSPathingLocation& result, bool searchBelow);
 
     IPathBuilderTracker& GetPathBuilderTracker() const {
-        return request ? request->GetPathBuilderTracker() : BSTSingletonImplicit<NullPathBuilderTracker>::QInstance();
+        return spRequest ? spRequest->GetPathBuilderTracker() : BSTSingletonImplicit<NullPathBuilderTracker>::QInstance();
     }
 
     char builderState[0x38];
-    BSPathingRequest* request;
+    BSPathingRequest* spRequest;
 };
 
 // src: PC_PDB_2019 0x1425266f0
@@ -210,7 +210,7 @@ bool BSPathBuilder::FindClosestOpenEdge(BSPathingLocation aStartLocation, BSPath
         unsigned short usTriIndex;
         int iedge;
         if (!infos[meshIndex]->GetNavMesh(pmesh) ||
-            !pmesh->FindClosestOpenEdgeForLocation(aStartLocation.position, request->openEdgeSearchRadius,
+            !pmesh->FindClosestOpenEdgeForLocation(aStartLocation.Location, spRequest->Goal_fGoalRadius,
                                                   &usTriIndex, &iedge, abStart)) {
             continue;
         }
@@ -218,11 +218,11 @@ bool BSPathBuilder::FindClosestOpenEdge(BSPathingLocation aStartLocation, BSPath
         const BSNavmeshEdgeVertices verts = pmesh->GetEdgeVertices(usTriIndex, iedge);
         const NiPoint3 center = pmesh->GetTriangleCenter(usTriIndex);
         NiPoint3 loc = center;
-        if (BSNavmeshMath::Find2DIntersection(aStartLocation.position, center, *verts.first, *verts.second, &loc)) {
+        if (BSNavmeshMath::Find2DIntersection(aStartLocation.Location, center, *verts.first, *verts.second, &loc)) {
             loc += (center - loc) * 0.1f;
         }
 
-        const float distanceSquared = (loc - aStartLocation.position).SqrLength();
+        const float distanceSquared = (loc - aStartLocation.Location).SqrLength();
         if (distanceSquared >= closestDistanceSquared) {
             continue;
         }
@@ -283,10 +283,10 @@ public:
   };
   virtual ~BSNavmesh();
   virtual unsigned QNavmeshID() const;
-  long refCount;
-  const Vertex *pVertices;
+  long uiRefCount;
+  const Vertex *Vertices_pBuffer;
   char pad18[16];
-  const Triangle *pTriangles;
+  const Triangle *Triangles_pBuffer;
 };
 struct BSFastNavmeshTriHandle {
   BSNavmesh *mesh;
@@ -307,7 +307,7 @@ extern void BSTArray_dtor_BSNavmesh_256(void *self);
 class BSPathingLockData {
 public:
   virtual ~BSPathingLockData();
-  long refCount;
+  long uiRefCount;
 };
 
 class BSTSmallArrayHeapAllocatorCore {
@@ -338,7 +338,7 @@ struct NavmeshSearchDoorFilter {
   bool IgnoreLocks;
   ~NavmeshSearchDoorFilter() {
     BSPathingLockData *p = spActorLockData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
 };
@@ -420,21 +420,21 @@ public:
 };
 class BSPathingLocation {
 public:
-  NiPoint3 point;
+  NiPoint3 Location;
   char locationData[36];
 };
-struct OptionalStart {
-  BSPathingLocation location;
+struct BSPathingStart {
+  BSPathingLocation Location;
   float costs[2];
 };
 class BSPathingRequest {
 public:
   char request[0xdc];
-  unsigned char traversal;
+  unsigned char ActorAttributes_ucTraversalFlags;
   char goalData[0x120 - 0xdd];
-  OptionalStart *starts;
+  BSPathingStart *OptionalStartArray_pBuffer;
   size_t capacity;
-  unsigned count;
+  unsigned OptionalStartArray_iSize;
 };
 struct FindTriangleForLocationFilter {
   void *vtable;
@@ -488,9 +488,9 @@ bool BSPathBuilder::RunNavMeshSearch(
     const BSScrapArray<const BSNavmeshInfo *> &arDetailedPathInfos) {
   BSFastNavmeshTriLocation startNode, goalNode;
   if (BSPathingLocation_GetNavMeshAndTriangle(&aStartLocation, startNode.mesh, startNode.triangle)) {
-    startNode.position.Copy(aStartLocation.point);
+    startNode.position.Copy(aStartLocation.Location);
     if (BSPathingLocation_GetNavMeshAndTriangle(&aGoalLocation, goalNode.mesh, goalNode.triangle)) {
-      goalNode.position.Copy(aGoalLocation.point);
+      goalNode.position.Copy(aGoalLocation.Location);
       tracker()->Message("Running A* search");
       IPathBuilderTracker *startTracker = tracker();
       IPathBuilderTracker_Message(startTracker, "Start triangle: 0x%08x, %u",
@@ -501,18 +501,18 @@ bool BSPathBuilder::RunNavMeshSearch(
       BSNavmeshSearchFilters standardFilters(*spRequest, arDetailedPathInfos,
                                              arBadNodes);
       BSNavmeshSearch navmeshSearch;
-      BSScrapArray<BSFastNavmeshTriLocation> optionalStarts(spRequest->count);
-      FindTriangleForLocationTraversableFilter filter(spRequest->traversal, 0,
+      BSScrapArray<BSFastNavmeshTriLocation> optionalStarts(spRequest->OptionalStartArray_iSize);
+      FindTriangleForLocationTraversableFilter filter(spRequest->ActorAttributes_ucTraversalFlags, 0,
                                                       64.0f);
-      for (unsigned i = 0; i < spRequest->count; ++i) {
-        if (BSPathingLocation_ForceResolveNavMeshInfo(&spRequest->starts[i].location, filter) &&
-            BSPathingLocation_HasNavMeshData(&spRequest->starts[i].location)) {
+      for (unsigned i = 0; i < spRequest->OptionalStartArray_iSize; ++i) {
+        if (BSPathingLocation_ForceResolveNavMeshInfo(&spRequest->OptionalStartArray_pBuffer[i].Location, filter) &&
+            BSPathingLocation_HasNavMeshData(&spRequest->OptionalStartArray_pBuffer[i].Location)) {
           optionalStarts.append();
-          BSPathingLocation_GetNavMeshAndTriangle(&spRequest->starts[i].location,
+          BSPathingLocation_GetNavMeshAndTriangle(&spRequest->OptionalStartArray_pBuffer[i].Location,
                         optionalStarts.back().mesh,
                         optionalStarts.back().triangle);
           optionalStarts.back().position.Copy(
-              spRequest->starts[i].location.point);
+              spRequest->OptionalStartArray_pBuffer[i].Location.Location);
         }
       }
       bool success = BSNavmeshSearch_BuildNodePath(&navmeshSearch, startNode, goalNode, aNodes,

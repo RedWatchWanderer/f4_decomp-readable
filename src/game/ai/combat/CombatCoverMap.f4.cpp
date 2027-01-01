@@ -30,7 +30,7 @@ namespace ns_CombatCoverReservation_ReserveCover_CombatCoverLocation {
 class Actor;
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
-  unsigned uiHandle;
+  unsigned iBits;
 };
 template <class T, class Handle> class BSPointerHandle {
 public:
@@ -87,9 +87,9 @@ extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEn
 template <class T, class Manager>
 inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-  if (aHandle.hHandle.uiHandle) {
-    unsigned uiIndex = aHandle.hHandle.uiHandle & 0x1fffff;
-    unsigned uiAge = aHandle.hHandle.uiHandle & 0x3e00000;
+  if (aHandle.hHandle.iBits) {
+    unsigned uiIndex = aHandle.hHandle.iBits & 0x1fffff;
+    unsigned uiAge = aHandle.hHandle.iBits & 0x3e00000;
     BSHandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
     spSmartPointerOut.Set(static_cast<T *>(rEntry.pPointer));
     if (!(rEntry.uiEntryData & 0x4000000) || (rEntry.uiEntryData & 0x3e00000) != uiAge ||
@@ -100,14 +100,14 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   return spSmartPointerOut.m_pObject != 0;
 }
 
-struct ActorPtr {
-  NiPointer<Actor> spActor;
-  Actor *pActor;
-  explicit ActorPtr(ActorHandle ahActor) {
-    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spActor);
-    pActor = spActor;
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(ActorHandle ahActor) {
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spObject);
+    pObject = spObject;
   }
-  operator Actor *() const { return pActor; }
+  operator Actor *() const { return pObject; }
 };
 extern float fCombatCoverReservationRadius_uValue_str;
 static const float fReservationEpsilon = 0.0001f;
@@ -133,14 +133,14 @@ public:
 };
 class CombatCoverEdgeSegment {
 public:
-  int eType;
+  int eCoverType;
   short sIndex;
-  short sFlags;
-  float fStart[2];
+  short Flags;
+  float fOffsetArray[2];
   float fMinOffset;
   float fMaxOffset;
   bool IsFlagSet(int iBit) const {
-    return ((static_cast<unsigned int>(sFlags) >> iBit) & 1) != 0;
+    return ((static_cast<unsigned int>(Flags) >> iBit) & 1) != 0;
   }
 };
 class CombatObject {
@@ -198,11 +198,11 @@ public:
 // src: PC_PDB_2019 0x141004670
 bool CombatCoverReservation::ReserveCover(CombatCoverLocation *apCoverLocation) {
   bool bReserved = false;
-  ActorPtr spactor(apCoverLocation->hActor);
+  CombatHandlePtr_Actor spactor(apCoverLocation->hActor);
   if (spactor) {
     float fwidth;
     if (apCoverLocation->CoverEdgeSegment.IsFlagSet(2)) {
-      fwidth = apCoverLocation->CoverEdgeSegment.fStart[1] - apCoverLocation->CoverEdgeSegment.fStart[0];
+      fwidth = apCoverLocation->CoverEdgeSegment.fOffsetArray[1] - apCoverLocation->CoverEdgeSegment.fOffsetArray[0];
     } else {
       float fLength = Actor_GetForwardLength(spactor) * 2.0f;
       float fDiameter = Actor_GetWidth(spactor);
@@ -461,7 +461,7 @@ public:
 
 class CombatCoverEdge {
 public:
-    unsigned int GetID() const { return uiID; }
+    unsigned int GetID() const { return uiCoverKey; }
 
     uint64_t hEdge_pNavMeshInfo;
     uint64_t unk08;
@@ -473,7 +473,7 @@ public:
     uint64_t unk38;
     uint64_t unk40;
     uint32_t fLength;
-    unsigned int uiID;
+    unsigned int uiCoverKey;
     uint64_t unk50;
 };
 
@@ -953,7 +953,7 @@ public:
 
 class CombatCoverEdge {
 public:
-    unsigned int GetID() const { return uiID; }
+    unsigned int GetID() const { return uiCoverKey; }
 
     uint64_t hEdge_pNavMeshInfo;
     uint64_t unk08;
@@ -965,7 +965,7 @@ public:
     uint64_t unk38;
     uint64_t unk40;
     uint32_t fLength;
-    unsigned int uiID;
+    unsigned int uiCoverKey;
     uint64_t unk50;
 };
 
@@ -1077,7 +1077,7 @@ public:
                         break;
                     }
                     pEntry = pEntry->pNext;
-                } while (pEntry && pEntry != pSentinel);
+                } while (pEntry && pEntry != pTerminator);
             }
         }
         return pFound;
@@ -1086,7 +1086,7 @@ public:
     bool GetAt(Key aKey, Value& arValue) const {
         uint32_t uiHash;
         BSCRC32::GenerateCRC(uiHash, aKey, 0);
-        const Entry* pEntry = GetAt(pEntries, uiHash, aKey);
+        const Entry* pEntry = GetAt(pTable, uiHash, aKey);
         bool bFound = (pEntry != 0);
         if (bFound) {
             arValue = pEntry->value;
@@ -1097,11 +1097,11 @@ public:
     uint64_t unk00;
     uint32_t unk08;
     uint32_t uiSize;
-    uint32_t uiFreeCount;
-    uint32_t uiFreeOffset;
-    const Entry* pSentinel;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const Entry* pTerminator;
     uint64_t unk20;
-    const Entry* pEntries;
+    const Entry* pTable;
 };
 
 class CombatCoverMap {
@@ -1140,14 +1140,14 @@ namespace BSCRC32 {
 
 
 // src: PC_PDB_2019 BSTScatterTableEntry<unsigned int,CombatCoverReservation *,BSTScatterTableDefaultKVStorage>
-struct CoverMapEntry {
+struct BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr {
     uint32_t Key;
     CombatCoverReservation* Value;
-    CoverMapEntry* pNext;
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pNext;
 };
 
 // An entry before the end whose chain link is null is a free slot.
-static bool IsEmptySlot(const CoverMapEntry* entry, const CoverMapEntry* end)
+static bool IsEmptySlot(const BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entry, const BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* end)
 {
     return entry < end && !entry->pNext;
 }
@@ -1155,7 +1155,7 @@ static bool IsEmptySlot(const CoverMapEntry* entry, const CoverMapEntry* end)
 struct CoverMapTable;
 
 // BSTScatterTableKernel<...CombatCoverReservation *...>::SetAt<NoOpPreviousValueFunctor>  src: PC_PDB_2019 0x1410063d0
-bool BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(CoverMapTable* table, CoverMapEntry* entries, uint32_t hash, const uint32_t& key,
+bool BSTScatterTableKernel_SetAt_CombatCoverReservation_NoOpPreviousValueFunctor(CoverMapTable* table, BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entries, uint32_t hash, const uint32_t& key,
                    CombatCoverReservation* const& value, NoOpPreviousValueFunctor& functor);
 // BSTScatterTableBase<...CombatCoverReservation *...>::Rehash  src: PC_PDB_2019 0x141007800
 void BSTScatterTableBase_Rehash_CombatCoverReservation(CoverMapTable* table);
@@ -1181,9 +1181,9 @@ struct CoverMapTable {
     uint32_t uiSize;                      // +0x04
     uint32_t uiFree;                      // +0x08
     uint32_t uiLastFree;                  // +0x0c
-    CoverMapEntry* pTerminator;           // +0x10
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pTerminator;           // +0x10
     uint64_t pad18;
-    CoverMapEntry* pTable;                // +0x20
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* pTable;                // +0x20
 };
 
 // BSScrapArray<CombatCoverReservation *>
@@ -1239,8 +1239,8 @@ void CombatCoverMap::ValidateCoverEdges()
     CoverMapTable* coverMap = &CoverMap;
 
     // Walk the cover map; reservations whose edge changed are taken out and re-inserted under their new key below.
-    CoverMapEntry* entry = 0;
-    CoverMapEntry* tableEnd = 0;
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* entry = 0;
+    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* tableEnd = 0;
     if (coverMap->pTable) {
         tableEnd = coverMap->pTable + coverMap->uiSize;
         entry = coverMap->pTable;
@@ -1256,14 +1256,14 @@ void CombatCoverMap::ValidateCoverEdges()
             updatedReservationArray.Add(reservation);
             // Remove the entry at the walk position (the table's inline erase).
             if (entry) {
-                CoverMapEntry* next = entry->pNext;
+                BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* next = entry->pNext;
                 if (next) {
-                    CoverMapEntry* freed;
+                    BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* freed;
                     if (next == coverMap->pTerminator) {
                         // last in its chain: unlink it from the chain that starts at its home bucket
                         uint32_t hash;
                         BSCRC32::GenerateCRC(hash, entry->Key, 0);
-                        CoverMapEntry* prev = &coverMap->pTable[hash & (coverMap->uiSize - 1)];
+                        BSTScatterTableEntry_unsigned_int_CombatCoverReservation_ptr* prev = &coverMap->pTable[hash & (coverMap->uiSize - 1)];
                         if (prev != entry) {
                             while (prev->pNext != entry)
                                 prev = prev->pNext;

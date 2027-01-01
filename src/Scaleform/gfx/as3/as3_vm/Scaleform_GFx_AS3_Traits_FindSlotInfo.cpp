@@ -88,14 +88,14 @@ namespace Scaleform
                     const NamespaceInfo& GetNamespace(SPInt ind) const
                     {
                         if (ind == 0)
-                            return AnyNamespace;
-                        return const_namespace[ind];
+                            return any_namespace;
+                        return ConstNamespace[ind];
                     }
 
                     void* unk00[11];
-                    ConstArray<NamespaceInfo> const_namespace;
+                    ConstArray<NamespaceInfo> ConstNamespace;
                     void* unk70[6];
-                    NamespaceInfo AnyNamespace;
+                    NamespaceInfo any_namespace;
                 };
 
                 class File
@@ -181,8 +181,8 @@ namespace Scaleform
                 UPInt FirstOwnSlotNum;
                 const Slots* Parent;
                 Entry* VArray;
-                UPInt VArraySize;
-                UPInt VArrayPolicy;
+                UPInt VArray_Data_Size;
+                UPInt VArray_Data_Policy;
                 void* Set;
             };
 

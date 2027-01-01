@@ -53,9 +53,9 @@ XMMATRIX XMMatrixMultiplyTranspose(const XMMATRIX& M1, const XMMATRIX& M2)
 
 namespace BSGraphics {
 struct Texture {
-  void *resourceView;
+  void *pSRView;
   char surfaceData[0x3c - 8];
-  unsigned char minLOD;
+  unsigned char uiMinLOD;
 };
 struct DeviceContext;
 struct MappedResource {
@@ -173,13 +173,13 @@ static inline float *vertexConstant(ConstantGroup &group, unsigned index) {
 }
 static inline void bindTexture(unsigned stage, NiTexture *source) {
   Texture *texture = source ? source->pRendererTexture : 0;
-  void *view = texture ? texture->resourceView : 0;
+  void *view = texture ? texture->pSRView : 0;
   ContextState &state = currentState();
   if (state.textures[stage] != view) {
     state.uiTextureDirty |= 1u << stage;
     state.textures[stage] = view;
-    if (texture && state.minLOD[stage] != texture->minLOD) {
-      state.minLOD[stage] = texture->minLOD;
+    if (texture && state.minLOD[stage] != texture->uiMinLOD) {
+      state.minLOD[stage] = texture->uiMinLOD;
       state.uiSamplerDirty |= 1u << stage;
     }
   }

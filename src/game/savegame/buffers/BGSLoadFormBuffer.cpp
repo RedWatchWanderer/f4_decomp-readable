@@ -22,12 +22,12 @@
 struct ClearedRecord
 {
     void* first;
-    uint32_t count;   // 0x08
+    uint32_t uiUncompressedSize;   // 0x08
     uint32_t pad0c;
     void* second;     // 0x10
     void* third;      // 0x18
     uint16_t flags;   // 0x20
-    bool enabled;     // 0x22
+    bool FormInfo;     // 0x22
 
     ClearedRecord* BGSLoadFormData_ctor();
 };
@@ -36,11 +36,11 @@ struct ClearedRecord
 ClearedRecord* ClearedRecord::BGSLoadFormData_ctor()
 {
     first = 0;
-    count = 0;
+    uiUncompressedSize = 0;
     second = 0;
     third = 0;
     flags = 0;
-    enabled = false;
+    FormInfo = false;
     return this;
 }
 
@@ -135,12 +135,12 @@ struct BGSLoadFormData_SkipData_Object
     void BGSLoadFormData_SkipData(void* target, int32_t reference) const;
 
     uint32_t unk00;
-    int32_t  value; // 0x04
+    int32_t  uiDataSize; // 0x04
 };
 
 void BGSLoadFormData_SkipData_Object::BGSLoadFormData_SkipData(void* target, int32_t reference) const
 {
-    int32_t delta = value - reference;
+    int32_t delta = uiDataSize - reference;
     if (delta)
         BGSSaveLoadFile_SeekCurrent(target, delta);
 }
@@ -237,7 +237,7 @@ public:
     virtual TESForm* IsReference();
 
     unsigned char unk08[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 
 class BGSLoadFormData {
@@ -272,28 +272,28 @@ Actor* BGSLoadFormData::GetActor()
     if (!f) {
         return 0;
     }
-    return (f->formType == 0x41) ? reinterpret_cast<Actor*>(f) : 0;
+    return (f->cFormType == 0x41) ? reinterpret_cast<Actor*>(f) : 0;
 }
 }   // namespace ns_BGSLoadFormData_GetActor
 
 // @f4 0x140d06520  game/savegame/buffers/BGSLoadFormBuffer.cpp:111
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Buffer_pBuffer;
+    uint64_t Buffer_pScrapHeap;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pForm;
     uint64_t unk40;
-    uint16_t unk48;
-    uint8_t unk4A;
-    uint8_t unk4B;
+    uint16_t usFlags;
+    uint8_t FormInfo;
+    uint8_t cVersion;
 };
 
 unsigned int BGSLoadFormBuffer_GetVersion(UnkObject* self) {
-    return self->unk4B;
+    return self->cVersion;
 }
 
 // @f4 0x140d066e0  bsmain/BSQueuedResourceCollection.h:216
@@ -325,7 +325,7 @@ namespace ns_BGSLoadFormBuffer_lambda_3a6d578b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -337,11 +337,11 @@ bool BGSLoadFormBuffer_lambda_3a6d578b_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

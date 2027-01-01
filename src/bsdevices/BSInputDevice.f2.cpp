@@ -21,14 +21,14 @@ protected:
 
 private:
     struct InputButton {
-        const void* name;
-        float heldDownSecs;
+        const void* strName;
+        float fHeldDownSecs;
     };
 
     struct ButtonEntry {
-        unsigned int key;
-        InputButton* value;
-        ButtonEntry* next;
+        unsigned int Key;
+        InputButton* Value;
+        ButtonEntry* pNext;
     };
 
     bool FindButton(int button, InputButton*& result) const
@@ -37,33 +37,33 @@ private:
         BSCRC32::GenerateCRC(hash, button, 0);
 
         ButtonEntry* entry = 0;
-        if (entries) {
-            ButtonEntry* bucket = entries + (hash & (capacity - 1));
-            if (bucket && bucket->next) {
+        if (DeviceButtons_pTable) {
+            ButtonEntry* bucket = DeviceButtons_pTable + (hash & (DeviceButtons_uiSize - 1));
+            if (bucket && bucket->pNext) {
                 do {
-                    if (bucket->key == static_cast<unsigned int>(button)) {
+                    if (bucket->Key == static_cast<unsigned int>(button)) {
                         entry = bucket;
                         break;
                     }
-                    bucket = bucket->next;
-                } while (bucket && bucket != endEntry);
+                    bucket = bucket->pNext;
+                } while (bucket && bucket != DeviceButtons_pTerminator);
             }
         }
         const bool found = entry != 0;
         if (found) {
-            result = entry->value;
+            result = entry->Value;
         }
         return found;
     }
 
-    INPUT_DEVICE device;
-    int deviceIndex;
+    INPUT_DEVICE eDeviceType;
+    int _DeviceID;
     char buttonMapState[0xc];
-    unsigned int capacity;
+    unsigned int DeviceButtons_uiSize;
     char buttonMapCounts[8];
-    ButtonEntry* endEntry;
+    ButtonEntry* DeviceButtons_pTerminator;
     char buttonMapAllocator[8];
-    ButtonEntry* entries;
+    ButtonEntry* DeviceButtons_pTable;
 };
 
 // src: PC_PDB_2019 0x141b30200
@@ -74,13 +74,13 @@ void BSInputDevice::CreateButtonEvent(int aiButtonID, float afDelta, float afPre
         InputButton* pbutton;
         if (FindButton(aiButtonID, pbutton) && afPrevValue != 0.0f) {
             if (afCurrValue != 0.0f) {
-                heldDownSecs = afDelta + pbutton->heldDownSecs;
-                pbutton->heldDownSecs = heldDownSecs;
+                heldDownSecs = afDelta + pbutton->fHeldDownSecs;
+                pbutton->fHeldDownSecs = heldDownSecs;
             } else {
-                heldDownSecs = pbutton->heldDownSecs;
-                pbutton->heldDownSecs = 0.0f;
+                heldDownSecs = pbutton->fHeldDownSecs;
+                pbutton->fHeldDownSecs = 0.0f;
             }
         }
-        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddButtonEvent(device, deviceIndex, aiButtonID, afCurrValue, heldDownSecs);
+        BSTSingletonSDMBase_pinstanceS_BSInputEventQueue->AddButtonEvent(eDeviceType, _DeviceID, aiButtonID, afCurrValue, heldDownSecs);
     }
 }

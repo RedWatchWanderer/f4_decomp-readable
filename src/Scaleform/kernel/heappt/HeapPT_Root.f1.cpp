@@ -35,7 +35,7 @@ public:
     const unsigned char* vftable;
     void* pGranulator;
     unsigned __int64 SysDirectThreshold;
-    unsigned __int64 field_18;
+    unsigned __int64 MaxHeapGranularity;
     unsigned __int64 MinAlign;
     unsigned __int64 MaxAlign;
     unsigned __int64 SysDirectFootprint;
@@ -108,7 +108,7 @@ public:
 namespace HeapPT {
 
 struct Granulator {
-    SysAllocPaged* alloc;
+    SysAllocPaged* pSysAlloc;
 };
 
 extern "C" Granulator* Scaleform_HeapPT_Granulator_ctor(void* place, SysAllocPaged* sysAlloc,
@@ -148,7 +148,7 @@ void SysAllocGranulator::Init(SysAllocPaged* sysAlloc)
     pGranulator = g;
     K2Info i;
     memset(&i, 0, sizeof(i));
-    g->alloc->GetGranularity(&i);
+    g->pSysAlloc->GetGranularity(&i);
     SysDirectThreshold = i.sysDirect;
     MaxAlign = i.maxAlign;
     MaxHeapGranularity = i.maxGran;

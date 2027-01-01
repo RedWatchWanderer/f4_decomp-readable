@@ -91,7 +91,7 @@ namespace ns_MovementPlannerAgentWarp_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -103,11 +103,11 @@ bool MovementPlannerAgentWarp_lambda_4b841932_operator_call(void* context, Entry
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -237,7 +237,7 @@ class TESForm
 {
 public:
     unsigned char pad00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
@@ -269,7 +269,7 @@ void MovementPlannerAgentWarp::Init()
 {
     TESForm* pactorForm = TESForm_GetFormByNumericID(agent->DoGetNumericID());
     if (pactorForm) {
-        Actor* found = pactorForm->formType == 0x41 ? reinterpret_cast<Actor*>(pactorForm) : 0;
+        Actor* found = pactorForm->cFormType == 0x41 ? reinterpret_cast<Actor*>(pactorForm) : 0;
         actor = found;
         cannotMove = !Actor_CanWarpOnPathFailure(found);
     }
@@ -355,7 +355,7 @@ extern unsigned int PathingRequestStopMoving_GetClassType(void);
 
 
 // BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>  // src: PDB 1.10.155
-struct PathingRequestPtr
+struct BSTSmartPointer_BSPathingRequest
 {
     BSPathingRequest* pPtr; // 0x00
 };
@@ -370,7 +370,7 @@ public:
     BSSpinLock Lock;                 // 0x98
 
     // OnNewPath  // src: PDB 1.10.155
-    void OnNewPath(const PathingRequestPtr* aspRequest);
+    void OnNewPath(const BSTSmartPointer_BSPathingRequest* aspRequest);
 };
 
 // Holds the warp agent's spin lock for the duration of the call.
@@ -381,7 +381,7 @@ struct LockHolder
 };
 
 // MovementPlannerAgentWarp::OnNewPath  // src: PDB 1.10.155
-void MovementPlannerAgentWarp::OnNewPath(const PathingRequestPtr* aspRequest)
+void MovementPlannerAgentWarp::OnNewPath(const BSTSmartPointer_BSPathingRequest* aspRequest)
 {
     LockHolder holder(this);
     BSSpinLock_Lock(holder.lock, nullptr);
@@ -436,8 +436,8 @@ public:
 };
 
 // src: reasoned layout from this function: the event, its source first
-struct WarpEvent {
-    BSPathingRequest* source;
+struct BSTSmartPointer_BSPathingRequest {
+    BSPathingRequest* pPtr;
 };
 
 uint32_t PathingRequestStopMoving_GetClassType();  // the kind this agent waits for
@@ -464,12 +464,12 @@ struct WarpLockHolder {
 
 // src: RTTI (slot 3 of MovementPlannerAgentWarp's vtable); the function's name is not known. Under the lock at
 // +0x98, calls slot 6 when the event's source kind differs from PathingRequestStopMoving_GetClassType's.
-void MovementPlannerAgentWarp_OnPathComplete(MovementPlannerAgentWarp* agent, WarpEvent* aspRequest)
+void MovementPlannerAgentWarp_OnPathComplete(MovementPlannerAgentWarp* agent, BSTSmartPointer_BSPathingRequest* aspRequest)
 {
     WarpLockHolder holder;
     holder.lock = &agent->lock;
     BSSpinLock_Lock(holder.lock, 0);
-    if (aspRequest->source->GetType() != PathingRequestStopMoving_GetClassType()) {
+    if (aspRequest->pPtr->GetType() != PathingRequestStopMoving_GetClassType()) {
         agent->ResetStateToIdle();
     }
     ReleaseWarpLock(holder.lock);
@@ -503,7 +503,7 @@ public:
 // src: reasoned layout from this function: the warp target, its ID at +0x14
 struct WarpTarget {
     uint8_t unk00[0x14];
-    uint32_t id;   // 14
+    uint32_t iFormID;   // 14
 };
 
 // src: RTTI (.?AVMovementPlannerAgentWarp@@); fields from this function
@@ -511,12 +511,12 @@ struct MovementPlannerAgentWarpView {
     uint8_t unk00[0x28];
     uint8_t unk28[0x30];    // 28 (a saved location)
     uint8_t unk58[0x30];    // 58 (a saved location)
-    float unk88;            // 88
+    float fWarpTimer;            // 88
     uint32_t unk8C;
-    WarpTarget* target;     // 90
+    WarpTarget* pActor;     // 90
     uint8_t unk98[0x18];
-    uint32_t unkB0;         // B0
-    uint32_t unkB4;         // B4
+    uint32_t eState;         // B0
+    uint32_t uiPathFailureCount;         // B4
 };
 
 void BSPathingLocation_Write(void* location, WarpSaveStream* stream);  // saves a location
@@ -527,10 +527,10 @@ void MovementPlannerAgentWarp_SaveGame(MovementPlannerAgentWarpView* agent, Warp
 {
     BSPathingLocation_Write(agent->unk28, arStream);
     BSPathingLocation_Write(agent->unk58, arStream);
-    arStream->WriteFloat(agent->unk88);
-    arStream->WriteID(agent->target ? agent->target->id : 0);
-    arStream->WriteUInt32(agent->unkB0);
-    arStream->WriteUInt32(agent->unkB4);
+    arStream->WriteFloat(agent->fWarpTimer);
+    arStream->WriteID(agent->pActor ? agent->pActor->iFormID : 0);
+    arStream->WriteUInt32(agent->eState);
+    arStream->WriteUInt32(agent->uiPathFailureCount);
 }
 
 // @f4 0x140f3dc20  game/ai/movement/MovementPlannerAgentWarp.cpp:634
@@ -563,11 +563,11 @@ struct BSPathingStreamRead
 struct Form
 {
     void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t id;
-    uint16_t loadState;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 Form* TESForm_GetFormByNumericID(uint32_t id);
@@ -604,7 +604,7 @@ void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathin
     uint32_t myID;
     buffer.ReadFormId(myID);
     Form* pactorForm = TESForm_GetFormByNumericID(myID);
-    state->FieldAt<Form*>(0x90) = pactorForm ? (pactorForm->type == 0x41 ? pactorForm : 0) : 0;
+    state->FieldAt<Form*>(0x90) = pactorForm ? (pactorForm->cFormType == 0x41 ? pactorForm : 0) : 0;
 
     uint32_t mode;
     buffer.ReadWord(mode);
@@ -919,9 +919,9 @@ struct Object
 
 struct NiPoint3
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
+	unsigned int x;
+	unsigned int y;
+	unsigned int z;
 };
 
 struct Elem2_0
@@ -946,9 +946,9 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
-	v2->u0 = aP0->u0;
-	v2->u4 = aP0->u4;
-	v2->u8 = aP0->u8;
+	v2->u0 = aP0->x;
+	v2->u4 = aP0->y;
+	v2->u8 = aP0->z;
 	v2->f18 = aP1;
 	v2->f1c = aP2;
 	v2->u20 = (unsigned int)aP3;
@@ -1560,7 +1560,7 @@ struct NodeArray
 class BSPathingSolution
 {
 public:
-    unsigned int refCount;
+    unsigned int uiRefCount;
     NodeArray VirtualPathingNodes;
     int iFirstLoadedVirtualNodeIndex;
     int iLastLoadedVirtualNodeIndex;
@@ -1591,19 +1591,19 @@ struct Holder {
         char inlineData[0x7c];
         Elem* external;
     };
-    uint32_t index;
+    uint32_t iLastLoadedVirtualNodeIndex;
 
     Elem* Current()
     {
         Elem* result = 0;
-        if ((int32_t)index >= 0) {
+        if ((int32_t)iLastLoadedVirtualNodeIndex >= 0) {
             Elem* base;
             if (isLocal) {
                 base = (Elem*)inlineData;
             } else {
                 base = external;
             }
-            result = &base[index];
+            result = &base[iLastLoadedVirtualNodeIndex];
         }
         return result;
     }

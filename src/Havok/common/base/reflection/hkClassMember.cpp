@@ -14,15 +14,15 @@
 // @f4 0x1417c4720  Havok/common/base/reflection/hkClassMember.cpp:346
 struct Record
 {
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned char unk18;
-    unsigned char value;
+    unsigned __int64 m_name;
+    unsigned __int64 m_class;
+    unsigned __int64 m_enum;
+    unsigned char m_type;
+    unsigned char m_subtype;
 };
 unsigned char hkClassMember_getArrayType(const Record* record)
 {
-    return record->value;
+    return record->m_subtype;
 }
 
 // @f4 0x1417c4c40  Havok/common/base/reflection/hkClassMember.cpp:356
@@ -110,12 +110,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *hkClassMember_getStructClass();
 
-    void *form;
+    void *m_class;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::hkClassMember_getStructClass()
 {
-    return form;
+    return m_class;
 }
 }   // namespace ns_hkClassMember_getStructClass
 
@@ -133,12 +133,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *hkClassMember_getClass();
 
-    void *form;
+    void *m_class;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::hkClassMember_getClass()
 {
-    return form;
+    return m_class;
 }
 }   // namespace ns_hkClassMember_getClass
 
@@ -204,15 +204,15 @@ struct FlagPair
     uint8_t unk15;
     uint8_t unk16;
     uint8_t unk17;
-    uint8_t first;
-    uint8_t second;
+    uint8_t m_type;
+    uint8_t m_subtype;
 };
 
 void hkVariantDataUtil_getInt(uint8_t first, uint8_t second, void* arg);
 
 void hkClassMember_getEnumValue(FlagPair* self, void* arg)
 {
-    hkVariantDataUtil_getInt(self->first, self->second, arg);
+    hkVariantDataUtil_getInt(self->m_type, self->m_subtype, arg);
 }
 
 // @f4 0x1417c4d20  Havok/common/base/reflection/hkClassMember.cpp:412
@@ -227,11 +227,11 @@ void hkClassMember_setEnumValue(int64_t self,uint64_t memberAddress,int value)
 // @f4 0x1417c4d40  Havok/common/base/reflection/hkClassMember.cpp:417
 struct Holder
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_name;
+    uint64_t m_class;
+    uint64_t m_enum;
     uint64_t unk18;
-    void* target;
+    void* m_attributes;
 };
 
 #ifdef __clang__
@@ -241,14 +241,14 @@ const void* hkClassMember_getAttribute(Holder*, const char*)
     __asm__("?hkClassMember_getAttribute@@YAHPEAUHolder@@@Z");
 const void* hkClassMember_getAttribute(Holder* holder, const char* name)
 {
-    return holder->target ? hkCustomAttributes_getAttribute(holder->target, name) : nullptr;
+    return holder->m_attributes ? hkCustomAttributes_getAttribute(holder->m_attributes, name) : nullptr;
 }
 #else
 int hkCustomAttributes_getAttribute(void* target);
 
 int hkClassMember_getAttribute(Holder* holder)
 {
-    void* target = holder->target;
+    void* target = holder->m_attributes;
     if (target != 0)
         return hkCustomAttributes_getAttribute(target);
     return 0;
@@ -323,12 +323,12 @@ enum Type : int {
 }
 
 // src: PC_PDB_2019 0x1417c5220
-struct hkEnumByte {
+struct hkEnum_hkClassMember_Type_unsigned_char {
     unsigned char m_storage;
 };
 
 // hkEnum<hkClassMember::Type, unsigned char>::hkEnum(hkClassMember::Type e)
-hkEnumByte* hkEnum_hkClassMember_Type_unsigned_char_ctor(hkEnumByte* self, hkClassMember::Type e) {
+hkEnum_hkClassMember_Type_unsigned_char* hkEnum_hkClassMember_Type_unsigned_char_ctor(hkEnum_hkClassMember_Type_unsigned_char* self, hkClassMember::Type e) {
     self->m_storage = static_cast<unsigned char>(e);
     return self;
 }
@@ -338,12 +338,12 @@ hkEnumByte* hkEnum_hkClassMember_Type_unsigned_char_ctor(hkEnumByte* self, hkCla
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct Flags {
-    uint16_t unknown000;
+    uint16_t m_storage;
 };
 
 bool hkFlags_hkClassMember_FlagValues_unsigned_short_allAreSet(const Flags* object, uint16_t mask)
 {
-    return (object->unknown000 & mask) == mask;
+    return (object->m_storage & mask) == mask;
 }
 
 // @f4 0x1417c5240  Havok/common/base/types/hkBaseTypes.h:806

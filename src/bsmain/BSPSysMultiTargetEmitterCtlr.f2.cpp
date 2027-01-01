@@ -119,7 +119,7 @@ public:
     uint64_t unk160;
     uint64_t unk168;
     uint64_t unk170;
-    uint16_t usNumEmitters;
+    uint16_t usActiveEmitterObjCount;
 };
 
 class NiFloatInterpolator {
@@ -224,7 +224,7 @@ protected:
 };
 
 void BSPSysMultiTargetEmitterCtlr::Update(NiUpdateData& UpdateData) {
-    if (pMasterParticleSystem->usNumEmitters == 0) {
+    if (pMasterParticleSystem->usActiveEmitterObjCount == 0) {
         fLastTime = UpdateData.fTime;
         return;
     }

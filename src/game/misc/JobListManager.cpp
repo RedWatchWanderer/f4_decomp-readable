@@ -49,7 +49,7 @@ namespace ns_JobListManager_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -61,11 +61,11 @@ bool JobListManager_lambda_4b841932_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1299,7 +1299,7 @@ extern "C" void JobListManager_MemCleanup_HkxDB()
 namespace ns_JobListManager_MemCleanup_Material {
 // The wrapper carrying the base pointer.  src: reasoned name
 struct BaseRef {
-    void* m_pBase;   // +0x00
+    void* __this;   // +0x00
 };
 
 // The global manager object.  src: data in the executable
@@ -1316,7 +1316,7 @@ void JobListManager_MemCleanup_Material(void* unused)
     char* pBase = (char*)BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x100;
 
     BaseRef ref;
-    ref.m_pBase = pBase;
+    ref.__this = pBase;
 
     BSResource_EntryBucketQueue_Process_lambda_8478b32b(pBase + 0x100600, &ref);
 }
@@ -1477,12 +1477,12 @@ struct ThreadAllocContext {
 };
 
 struct WindUpdateData {
-    float directionX;
-    float directionY;
-    float directionZ;
-    float speed;
-    float turbulence;
-    WindUpdateData() : directionX(0.0f), directionY(0.0f), directionZ(0.0f), speed(0.0f), turbulence(0.0f) {}
+    float fWindDirectionX;
+    float fWindDirectionY;
+    float fWindMinSpeed;
+    float fWindMaxSpeed;
+    float fWindFrequency;
+    WindUpdateData() : fWindDirectionX(0.0f), fWindDirectionY(0.0f), fWindMinSpeed(0.0f), fWindMaxSpeed(0.0f), fWindFrequency(0.0f) {}
 };
 
 namespace BSClothUtils {
@@ -1513,10 +1513,10 @@ public:
 
 class TESObjectREFR {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
-    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0;
-    TESObjectCELL* parentCell;
+    uint64_t unk00, SourceFiles, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk40, unk48, unk50, unk58, mLock, pSinksA_pBuffer, unk70, unk78;
+    uint64_t pPendingRegistersA_pBuffer, unk88, unk90, pPendingUnregistersA_pBuffer, unkA0, unkA8, unkB0;
+    TESObjectCELL* pParentCell;
     bool GetInterior() const;
 };
 
@@ -1540,7 +1540,7 @@ void BuildClothJobs(BSJobs::JobList* apJobList) {
     ThreadAllocContext allocContext;
     allocContext.Enter(0x3a);
 
-    TESObjectCELL* pCell = pPlayer_2->parentCell;
+    TESObjectCELL* pCell = pPlayer_2->pParentCell;
     if (pCell) {
         bhkWorld* pworld = pCell->GetHavokWorld();
         if (pworld) {
@@ -1574,7 +1574,7 @@ namespace ns_JobListManager_lambda_d43844b9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_TRI;
@@ -1586,11 +1586,11 @@ bool JobListManager_lambda_d43844b9_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_TRI;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1730,42 +1730,42 @@ void BSTArray_ConstructItems_JobListManager(BSTArrayHeapAllocator* block, uint32
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_8478b32b {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t field_00[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
-struct QueueSlot {
-    long lock;
-    QueueNode* head;
-    QueueNode** tail;
+struct BSResource_EntryQueue {
+    long Lock;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
-struct SlotRing {
-    QueueSlot slots[32];
-    long cursor;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[32];
+    long uiStep;
 };
 
 struct NodeSink {
-    void* target;
+    void* __this;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(void* target, QueueNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(void* target, BSResource_Entry* node, uint32_t index);
 
 // Takes the next slot of a ring, pops one node under that slot's lock and hands it on; repeats while nodes remain.
-void BSResource_EntryBucketQueue_Process_lambda_8478b32b(SlotRing* ring, NodeSink* aFunctor)
+void BSResource_EntryBucketQueue_Process_lambda_8478b32b(BSResource_EntryBucketQueue* ring, NodeSink* aFunctor)
 {
     long oldValue;
     do {
-        oldValue = ring->cursor;
-    } while (_InterlockedCompareExchange(&ring->cursor, (oldValue + 1) & 0x1f, oldValue) != oldValue);
+        oldValue = ring->uiStep;
+    } while (_InterlockedCompareExchange(&ring->uiStep, (oldValue + 1) & 0x1f, oldValue) != oldValue);
 
     uint32_t index = oldValue;
-    QueueSlot* slot = &ring->slots[index];
-    QueueNode* node = 0;
+    BSResource_EntryQueue* slot = &ring->Buckets[index];
+    BSResource_Entry* node = 0;
     for (;;) {
         unsigned int spins = 0;
-        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&slot->Lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -1774,23 +1774,23 @@ void BSResource_EntryBucketQueue_Process_lambda_8478b32b(SlotRing* ring, NodeSin
             }
         }
         _mm_mfence();
-        QueueNode* first = slot->head;
+        BSResource_Entry* first = slot->pHead;
         bool found;
         if (first) {
             node = first;
-            slot->head = first->next;
-            first->next = 0;
+            slot->pHead = first->pNext;
+            first->pNext = 0;
             found = true;
-            if (!slot->head)
-                slot->tail = &slot->head;
+            if (!slot->pHead)
+                slot->ppTail = &slot->pHead;
         } else {
             found = false;
         }
         _mm_mfence();
-        _InterlockedExchange(&slot->lock, 0);
+        _InterlockedExchange(&slot->Lock, 0);
         if (!found)
             break;
-        BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(aFunctor->target, node, index);
+        BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB(aFunctor->__this, node, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_8478b32b
@@ -1892,7 +1892,7 @@ void JobListManager_ManagerJLPtrArray::BSTArray_JobListManager_ManagerJL_BSTArra
 // @f4 0x140cbf760  VC/Memory:1398
 namespace ns_std_unique_ptr_dtor_JobListManager {
 struct ManagerJL { char pad00[0x8]; BSEventFlag JobsDone; };   // the members used here
-struct unique_ptr_ManagerJL { ManagerJL* _Myptr; };   // the members used here
+struct std_unique_ptr_JobListManager_ManagerJL { ManagerJL* _Myptr; };   // the members used here
 
 void BSJobs_JobList_dtor(char*);
 void MemoryManager_UpdateInitState(char*, uint32_t*);
@@ -1902,7 +1902,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void std_unique_ptr_dtor_JobListManager(unique_ptr_ManagerJL* self)
+void std_unique_ptr_dtor_JobListManager(std_unique_ptr_JobListManager_ManagerJL* self)
 {
     ManagerJL* value1 = self->_Myptr;
     if (value1 != 0) {
@@ -2374,29 +2374,29 @@ void BSResource_EntryDBBase_FlushReleaseQueue_BSMaterialDB(char* p)
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_FlushReleases_bool {
 extern "C" void BSResource_EntryBucketQueue_Process_lambda_8478b32b(void* target, void** pptr);
 
-struct Inner {
+struct BSResource_EntryDBBase {
     uint8_t arr[0x100600];
-    uint64_t target;
+    unsigned char ReleaseQueue[0x308];
 };
 
 struct Obj {
     uint8_t pad00[0x100];
-    Inner inner;
+    BSResource_EntryDBBase inner;
 };
 
 // Flushes either all staged chunks or a single chunk from the inner buffer to the target sink.
 // src: reasoned name
 void FlushRange(Obj* self, bool abFullQueue) {
     if (abFullQueue) {
-        Inner* p = &self->inner;
+        BSResource_EntryDBBase* p = &self->inner;
         void* ptr = p->arr;
         for (int i = 0; i < 0x20; ++i) {
-            BSResource_EntryBucketQueue_Process_lambda_8478b32b(&p->target, &ptr);
+            BSResource_EntryBucketQueue_Process_lambda_8478b32b(p->ReleaseQueue, &ptr);
         }
     } else {
-        Inner* p = &self->inner;
+        BSResource_EntryDBBase* p = &self->inner;
         void* ptr = p->arr;
-        BSResource_EntryBucketQueue_Process_lambda_8478b32b(&p->target, &ptr);
+        BSResource_EntryBucketQueue_Process_lambda_8478b32b(p->ReleaseQueue, &ptr);
     }
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_FlushReleases_bool
@@ -2476,23 +2476,23 @@ void JobListManager_ServingThreadSDMBase::KillSDM()
 namespace ns_BSResource_EntryQueue_Pop_BSShaderData {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-struct QueueNode {
+struct BSResource_Entry {
     uint8_t pad[0x18];
-    QueueNode* next;
+    BSResource_Entry* pNext;
 };
 
-struct LockedQueue {
-    long lock;
+struct BSResource_EntryQueue {
+    long Lock;
     uint32_t pad_04;
-    QueueNode* head;
-    QueueNode** tail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
 // Pops the head of a lock-protected queue into *out; returns whether one was taken.
-bool BSResource_EntryQueue_Pop_BSShaderData(LockedQueue* queue, QueueNode** arpEntry)
+bool BSResource_EntryQueue_Pop_BSShaderData(BSResource_EntryQueue* queue, BSResource_Entry** arpEntry)
 {
     unsigned int spins = 0;
-    while (_InterlockedCompareExchange(&queue->lock, 1, 0) != 0) {
+    while (_InterlockedCompareExchange(&queue->Lock, 1, 0) != 0) {
         if (spins < 10000) {
             ++spins;
             Sleep(0);
@@ -2502,19 +2502,19 @@ bool BSResource_EntryQueue_Pop_BSShaderData(LockedQueue* queue, QueueNode** arpE
     }
     _mm_mfence();
     bool popped;
-    QueueNode* pentry = queue->head;
+    BSResource_Entry* pentry = queue->pHead;
     if (pentry) {
         *arpEntry = pentry;
-        queue->head = pentry->next;
-        pentry->next = 0;
+        queue->pHead = pentry->pNext;
+        pentry->pNext = 0;
         popped = true;
-        if (queue->head == 0)
-            queue->tail = &queue->head;
+        if (queue->pHead == 0)
+            queue->ppTail = &queue->pHead;
     } else {
         popped = false;
     }
     _mm_mfence();
-    _InterlockedExchange(&queue->lock, 0);
+    _InterlockedExchange(&queue->Lock, 0);
     return popped;
 }
 }   // namespace ns_BSResource_EntryQueue_Pop_BSShaderData
@@ -2536,16 +2536,16 @@ void __fastcall BSResource_EntryQueue_Push_BSShaderData(void* queue, void* entry
 namespace BSResource {
 
 struct VolInt {
-    volatile long v;
-    explicit VolInt(long x) : v(x) {}
+    volatile long Value;
+    explicit VolInt(long x) : Value(x) {}
 };
 
 struct Entry {
-    uint32_t uiHash;
+    uint32_t NameID_uiFile;
     uint32_t pad04[2];
-    VolInt uiState;
+    VolInt Ctrl;
     uint8_t pad10[0x10];
-    uint8_t kData[8];
+    uint8_t Data[8];
 };
 
 struct Queue {
@@ -2554,14 +2554,14 @@ struct Queue {
 
 struct EntryDBBase {
     uint8_t pad00[0x80];
-    VolInt kLock;
+    VolInt ECache_Ctrl;
     uint32_t pad84;
     Entry** ppTable;
-    uint32_t uiCapacity;
-    uint32_t uiTombstones;
-    uint32_t uiCount;
+    uint32_t ECache_TableSize;
+    uint32_t ECache_TombstoneCount;
+    uint32_t ECache_Active;
     uint8_t pad9c[0x100564];
-    Queue aQueues[0x20];
+    Queue ReleaseQueue_Buckets[0x20];
 
     void ReleaseEntry(Entry* apEntry, uint32_t auiSlot);
 };
@@ -2572,16 +2572,16 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
     VolInt desired((long)0x80000000);
     VolInt expected(0);
     uint32_t res = 1;
-    if (_InterlockedCompareExchange(&kLock.v, desired.v, expected.v) == 0) {
+    if (_InterlockedCompareExchange(&ECache_Ctrl.Value, desired.Value, expected.Value) == 0) {
         _mm_mfence();
         res = 2;
-        if (BSMaterialDB_DBTraits_IsReleasable(apEntry, apEntry->kData)) {
+        if (BSMaterialDB_DBTraits_IsReleasable(apEntry, apEntry->Data)) {
             VolInt des2((long)0x70000000);
             VolInt exp2((long)0x40000000);
-            if (_InterlockedCompareExchange(&apEntry->uiState.v, des2.v, exp2.v) == 0x40000000) {
-                uint32_t cap = uiCapacity;
+            if (_InterlockedCompareExchange(&apEntry->Ctrl.Value, des2.Value, exp2.Value) == 0x40000000) {
+                uint32_t cap = ECache_TableSize;
                 uint32_t mask = cap - 1;
-                uint32_t idx = apEntry->uiHash & mask;
+                uint32_t idx = apEntry->NameID_uiFile & mask;
                 Entry** table = ppTable;
                 res = 3;
                 uint32_t rem = cap;
@@ -2589,8 +2589,8 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
                     Entry* cur = table[idx];
                     if (cur == apEntry) {
                         table[idx] = reinterpret_cast<Entry*>(&BSResource_REntryCache_deadbeef_BSShaderData);
-                        ++uiTombstones;
-                        --uiCount;
+                        ++ECache_TombstoneCount;
+                        --ECache_Active;
                         res = 0;
                         break;
                     }
@@ -2604,11 +2604,11 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         }
         _mm_mfence();
         VolInt zero(0);
-        _InterlockedExchange(&kLock.v, zero.v);
+        _InterlockedExchange(&ECache_Ctrl.Value, zero.Value);
     }
 
     if (res == 0 || res == 3) {
-        BSMaterialDB_DBTraits_Destroy(apEntry->kData);
+        BSMaterialDB_DBTraits_Destroy(apEntry->Data);
         if (apEntry) {
             BSResource_EntryBase_dtor(apEntry);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2617,7 +2617,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
         }
     } else {
-        BSResource_EntryQueue_Push_BSShaderData(&aQueues[(auiStep - 1) & 0x1f], apEntry);
+        BSResource_EntryQueue_Push_BSShaderData(&ReleaseQueue_Buckets[(auiStep - 1) & 0x1f], apEntry);
     }
 }
 
@@ -2677,7 +2677,7 @@ struct ServingThread
     uint8_t       unk68[4];
     bool          bShutDown;   // 0x6c
     bool          bProcessing;
-    volatile bool running;    // 0x6e
+    volatile bool bRunning;    // 0x6e
 };
 
 void ServingThread::JobListManager_ServingThread_Stop()
@@ -2685,7 +2685,7 @@ void ServingThread::JobListManager_ServingThread_Stop()
     WaitForSingleObjectEx(WorkDone, 0xffffffff, 0);
     bShutDown = true;
     SetEvent(NewWork);
-    while (running)
+    while (bRunning)
     {
         Sleep(0);
     }
@@ -2720,12 +2720,12 @@ struct ServingThread
     };
 
     std::aligned_storage<0x58, 8>::type workerState;
-    HANDLE workReady;
-    HANDLE workComplete;
-    Command command;
-    volatile bool stopRequested;
+    HANDLE NewWork;
+    HANDLE WorkDone;
+    Command eState;
+    volatile bool bShutDown;
     bool bProcessing;
-    volatile bool running;
+    volatile bool bRunning;
 };
 
 void BSSystemFileStreamer_SetThreadEventFlag(HANDLE* threadEvent);
@@ -2740,12 +2740,12 @@ DWORD JobListManager_ServingThread_ThreadProc(ServingThread* worker)
     BSSystemFileStreamer_SetThreadEventFlag(&threadEvent);
     BSGraphics_Renderer_SetContext(&BSGraphics_gRenderer, 0);
 
-    worker->running = true;
-    while (!worker->stopRequested)
+    worker->bRunning = true;
+    while (!worker->bShutDown)
     {
-        WaitForSingleObjectEx(worker->workReady, infiniteWait, 0);
-        ResetEvent(worker->workComplete);
-        switch (worker->command)
+        WaitForSingleObjectEx(worker->NewWork, infiniteWait, 0);
+        ResetEvent(worker->WorkDone);
+        switch (worker->eState)
         {
         case ServingThread::ProcessQueued:
             JobListManager_ServingThread_RunJobLists(worker);
@@ -2754,10 +2754,10 @@ DWORD JobListManager_ServingThread_ThreadProc(ServingThread* worker)
             JobListManager_ServingThread_DisplayLoadingScreen(worker);
             break;
         }
-        SetEvent(worker->workComplete);
+        SetEvent(worker->WorkDone);
     }
     BSSystemFileStreamer_WaitInactive(infiniteWait);
-    worker->running = false;
+    worker->bRunning = false;
     CloseHandle(threadEvent);
     return 0;
 }

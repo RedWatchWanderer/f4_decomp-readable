@@ -11,26 +11,26 @@ struct Object;
 struct Object
 {
 	char pad00[0x10];
-	float f10;
+	float fStrength;
 	char pad14[0x4];
-	unsigned __int64 u18;
-	float f20;
+	unsigned __int64 spTarget;
+	float fAge;
 	char pad24[0x4];
-	unsigned __int64 u28;
+	unsigned __int64 pImageSpaceMod;
 	char pad30[0x8];
-	float f38;
+	float fLastStrength;
 };
 
 void TESImageSpaceModifier_Apply(unsigned __int64, float, float, unsigned __int64);
 
 void ImageSpaceModifierInstanceForm_Apply(Object* apThis)
 {
-	if (apThis->f10 > 0.0f || 0.0f < apThis->f38)
+	if (apThis->fStrength > 0.0f || 0.0f < apThis->fLastStrength)
 	{
-	unsigned __int64 u282 = apThis->u28;
+	unsigned __int64 u282 = apThis->pImageSpaceMod;
 	if (u282)
 	{
-	TESImageSpaceModifier_Apply(u282, apThis->f20, apThis->f10, apThis->u18);
+	TESImageSpaceModifier_Apply(u282, apThis->fAge, apThis->fStrength, apThis->spTarget);
 	return;
 	}
 	}
@@ -224,7 +224,7 @@ extern void ImageSpaceManager_ApplyModData(UpdateManager* manager, UpdateState* 
 struct ImageSpaceModifierInstanceRB {
     uint8_t trackerState[0x10];
     float fStrength;
-    NiAVObject* object;
+    NiAVObject* spTarget;
     uint8_t updateContext[0x10];
     uint8_t updateState[0x2c];
     NiPoint2 position;
@@ -234,9 +234,9 @@ struct ImageSpaceModifierInstanceRB {
 
 void ImageSpaceModifierInstanceRB::ImageSpaceModifierInstanceRB_Apply() {
     if (0.0f < fStrength) {
-        if (object) {
+        if (spTarget) {
             NiPoint2 kparams;
-            ImageSpaceManager_GetRadialBlurCenterFromWorldBound(object->PositionData(), &kparams);
+            ImageSpaceManager_GetRadialBlurCenterFromWorldBound(spTarget->PositionData(), &kparams);
             position.x = kparams.x;
             position.y = kparams.y;
         }

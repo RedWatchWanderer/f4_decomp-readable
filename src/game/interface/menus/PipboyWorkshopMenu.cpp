@@ -33,7 +33,7 @@ namespace ns_PipboyWorkshopMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -45,11 +45,11 @@ bool PipboyWorkshopMenu_lambda_4b841932_operator_call(void* context, Entry** aHa
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -76,10 +76,10 @@ struct ObjectInterface {
     void* pMovieRoot;
 };
 
-struct MovieValue {
-    void* objectInterface;
-    uint32_t type;
-    const char* string;
+struct Scaleform_GFx_Value {
+    void* pObjectInterface;
+    uint32_t Type;
+    const char* mValue;
 };
 
 struct Value {
@@ -91,7 +91,7 @@ struct Value {
 
 struct PipboyWorkshopMenu {
     uint64_t unk00;
-    Value* menu;
+    Value* rDataObj;
 };
 
 struct PipboyArray {
@@ -108,24 +108,24 @@ extern uint8_t PipboyWorkshopMenu_ScaleformRootObjKeySC;
 extern Manager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 const char* BSFixedStringCS_QString(void* data);
-void Scaleform_GFx_Value_ObjectInterface_GetMember(void* movie, void* root, const char* name, MovieValue* value, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_GetMember(void* movie, void* root, const char* name, Scaleform_GFx_Value* value, bool isDisplayObject);
 void Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* objectInterface, const char* data, int a, int b);
 uint32_t PipboyArray_GetSize(PipboyArray* object);
 void PipboyWorkshopMenu_lambda_8ab4c576_operator_call(void** array, void* entry);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, MovieValue* value, const char* data);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, Scaleform_GFx_Value* value, const char* data);
 
 void PipboyWorkshopMenu_UpdateData(PipboyWorkshopMenu* closure)
 {
-    MovieValue workshopEntryList;
-    workshopEntryList.objectInterface = 0;
-    workshopEntryList.type = 0;
+    Scaleform_GFx_Value workshopEntryList;
+    workshopEntryList.pObjectInterface = 0;
+    workshopEntryList.Type = 0;
 
     const char* name = BSFixedStringCS_QString(&PipboyWorkshopMenu_ScaleformRootObjKeySC);
 
-    Scaleform_GFx_Value_ObjectInterface_GetMember(closure->menu->pObjectInterface, closure->menu->mValue, name, &workshopEntryList, (closure->menu->Type & 0x8F) == 0xA);
+    Scaleform_GFx_Value_ObjectInterface_GetMember(closure->rDataObj->pObjectInterface, closure->rDataObj->mValue, name, &workshopEntryList, (closure->rDataObj->Type & 0x8F) == 0xA);
 
-    void* field08 = closure->menu->pObjectInterface->pMovieRoot;
-    Scaleform_GFx_Value_ObjectInterface_RemoveElements(workshopEntryList.objectInterface, workshopEntryList.string, 0, -1);
+    void* field08 = closure->rDataObj->pObjectInterface->pMovieRoot;
+    Scaleform_GFx_Value_ObjectInterface_RemoveElements(workshopEntryList.pObjectInterface, workshopEntryList.mValue, 0, -1);
 
     Manager* manager = BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
     PipboyArray* values = manager->values;
@@ -140,8 +140,8 @@ void PipboyWorkshopMenu_UpdateData(PipboyWorkshopMenu* closure)
         count = PipboyArray_GetSize(manager->values);
     }
 
-    if ((uint8_t)(workshopEntryList.type >> 6) & 1)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(workshopEntryList.objectInterface, &workshopEntryList, workshopEntryList.string);
+    if ((uint8_t)(workshopEntryList.Type >> 6) & 1)
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(workshopEntryList.pObjectInterface, &workshopEntryList, workshopEntryList.mValue);
 }
 }   // namespace ns_PipboyWorkshopMenu_UpdateData
 
@@ -205,7 +205,7 @@ namespace ns_PipboyWorkshopMenu_lambda_551ad6aa_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -217,11 +217,11 @@ bool PipboyWorkshopMenu_lambda_551ad6aa_operator_call(void* context, Entry** aHa
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -253,29 +253,29 @@ namespace ns_PipboyWorkshopData_ForEachWorkshopEntry_lambda_8ab4c576 {
 // the given target; the count is re-read each step. Real names unknown.
 
 // src: symbol map (ReadValue28 is bound; it reads the item count)
-struct ObjectWithValue28
+struct PipboyArray
 {
     char unk00[0x18];
-    void** items;   // 18
+    void** Elements_pBuffer;   // 18
 };
 
-unsigned int ReadValue28(const ObjectWithValue28* object);
+unsigned int ReadValue28(const PipboyArray* object);
 
 struct Target;
 void PipboyWorkshopMenu_lambda_8ab4c576_operator_call(Target* target, void* item);
 
-struct Owner
+struct PipboyWorkshopData
 {
     void ForEachItem(Target* target);
 
     char unk00[0xa8];
-    ObjectWithValue28* list;   // a8
+    PipboyArray* rWorkshopArray;   // a8
 };
 
-void Owner::ForEachItem(Target* arFunc)
+void PipboyWorkshopData::ForEachItem(Target* arFunc)
 {
-    for (unsigned int i = 0; i < ReadValue28(list); ++i)
-        PipboyWorkshopMenu_lambda_8ab4c576_operator_call(arFunc, list->items[i]);
+    for (unsigned int i = 0; i < ReadValue28(rWorkshopArray); ++i)
+        PipboyWorkshopMenu_lambda_8ab4c576_operator_call(arFunc, rWorkshopArray->Elements_pBuffer[i]);
 }
 }   // namespace ns_PipboyWorkshopData_ForEachWorkshopEntry_lambda_8ab4c576
 

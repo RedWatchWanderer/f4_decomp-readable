@@ -33,16 +33,16 @@ struct hkbSyncVariableSetup
     void setCurrentBehavior(hkbBehaviorGraph& behavior);
     void setCharacterSetup(const hkbCharacterSetup& setup);
 
-    hkbVariableValueSet* m_rootVariableValueSet;
-    hkbVariableValueSet* m_characterPropertyValueSet;
+    hkbVariableValueSet* m_variableValues;
+    hkbVariableValueSet* m_characterPropertyValues;
     const int* m_variableIdMap;
     const int* m_characterPropertyIdMap;
     const hkbVariableInfo* m_variableInfos;
     const hkbVariableInfo* m_characterPropertyInfos;
     const hkbVariableInfo* m_rootVariableInfos;
-    int m_numVariables;
-    int m_numCharacterProperties;
-    int m_numRootVariables;
+    int m_numVariableInfos;
+    int m_numCharacterPropertyInfos;
+    int m_numMinMaxVariableValues;
 };
 
 class hkbBindable : public hkReferencedObject
@@ -58,7 +58,7 @@ class hkbNode;
 struct hkbNodeInfo
 {
     hkbNode* m_nodeTemplate;
-    hkbBindable* m_node;
+    hkbBindable* m_nodeClone;
     hkbBehaviorGraph* m_behavior;
 };
 
@@ -133,7 +133,7 @@ void hkbBehaviorGraph::copyVariablesToMembersRoot(const hkbContext& context, boo
         const int numActiveNodes = m_activeNodes->getSize();
         for (int i = 0; i < numActiveNodes; ++i) {
             const hkbNodeInfo& info = *(*m_activeNodes)[i];
-            hkbBindable* node = info.m_node;
+            hkbBindable* node = info.m_nodeClone;
             context.m_behavior = info.m_behavior;
             if (info.m_behavior != currentBehavior) {
                 currentBehavior = info.m_behavior;
@@ -164,9 +164,9 @@ class hkbNode;
 
 struct hkbNodeInfo
 {
-    hkbNode* node;
+    hkbNode* m_nodeTemplate;
     char pad08[0x32];
-    uint8_t flag;
+    uint8_t m_numParents;
 };
 
 struct hkbNode
@@ -183,29 +183,29 @@ public:
 
 private:
     char pad00[0x128];
-    hkbNode** m_nodes;
-    int m_numNodes;
+    hkbNode** m_recentlyCreatedClones_m_data;
+    int m_recentlyCreatedClones_m_size;
 };
 
 // src: PC_PDB_2019 0x141741b50
 void hkbBehaviorGraph::cleanupOrphanedNodes()
 {
-    int count = m_numNodes;
+    int count = m_recentlyCreatedClones_m_size;
     int index = 0;
     if (count > 0)
     {
         do
         {
-            hkbNodeInfo* info = m_nodes[index]->m_nodeInfo;
-            if (info->flag == 0)
-                deleteNodeClone(info->node);
+            hkbNodeInfo* info = m_recentlyCreatedClones_m_data[index]->m_nodeInfo;
+            if (info->m_numParents == 0)
+                deleteNodeClone(info->m_nodeTemplate);
             ++index;
         } while (index < count);
-        m_numNodes = 0;
+        m_recentlyCreatedClones_m_size = 0;
     }
     else
     {
-        m_numNodes = index;
+        m_recentlyCreatedClones_m_size = index;
     }
 }
 }   // namespace ns_hkbBehaviorGraph_cleanupOrphanedNodes
@@ -213,7 +213,7 @@ void hkbBehaviorGraph::cleanupOrphanedNodes()
 // @f4 0x141741bd0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:498
 namespace ns_hkbBehaviorGraph_deleteOnDeactivate {
 struct hkbBehaviorGraph;
-struct Object2;
+struct hkArray_hkbNodeInfo_ptr;
 struct hkMemoryAllocator;
 struct Object4;
 struct Object5;
@@ -221,15 +221,15 @@ struct Object5;
 struct hkbBehaviorGraph
 {
     uint8_t pad0[0xe0];
-    Object2* m_activeNodes; // +0xe0
+    hkArray_hkbNodeInfo_ptr* m_activeNodes; // +0xe0
     void deleteOnDeactivate();
 };
 
-struct Object2
+struct hkArray_hkbNodeInfo_ptr
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct hkMemoryAllocator
@@ -265,15 +265,15 @@ void hkbBehaviorGraph::deleteOnDeactivate()
     void* value7 = m_activeNodes;
     if (m_activeNodes != 0)
     {
-        Object2* value2 = m_activeNodes;
-        int value3 = m_activeNodes->mc;
-        m_activeNodes->m8 = 0;
+        hkArray_hkbNodeInfo_ptr* value2 = m_activeNodes;
+        int value3 = m_activeNodes->m_capacityAndFlags;
+        m_activeNodes->m_size = 0;
         if (value3 >= 0)
         {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value2->m0, (value3 & 0x3fffffff) * 8);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value2->m_data, (value3 & 0x3fffffff) * 8);
         }
-        value2->m0 = 0;
-        value2->mc = 0x80000000;
+        value2->m_data = 0;
+        value2->m_capacityAndFlags = 0x80000000;
         Object4* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result3->m58->blockFree(value2, 0x10);
         value7 = value2;
@@ -341,9 +341,9 @@ class hkbBehaviorGraph : public hkReferencedObject
     hkRefPtr<hkbSymbolIdMap> m_variableIdMap;
     hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;
     unsigned char m_unrecoveredRuntimeFields[0x68];
-    hkArray<int> m_cachedVariableIdMap;
-    hkArray<int> m_cachedCharacterPropertyIdMap;
-    hkArray<int> m_cachedAttributeIdMap;
+    hkArray<int> m_internalToRootVariableIdMap;
+    hkArray<int> m_internalToCharacterCharacterPropertyIdMap;
+    hkArray<int> m_internalToRootAttributeIdMap;
 
     void initCachedIdMaps(hkbCharacter& character, hkbBehaviorGraph& rootBehavior);
 };
@@ -357,32 +357,32 @@ void hkbBehaviorGraph::initCachedIdMaps(hkbCharacter& character, hkbBehaviorGrap
 
     const int numVariables = m_data->m_variableInfos.getSize();
     if (numVariables != 0) {
-        m_cachedVariableIdMap.reserveExactly((numVariables + 3) & ~3);
-        m_cachedVariableIdMap.setSize(numVariables);
+        m_internalToRootVariableIdMap.reserveExactly((numVariables + 3) & ~3);
+        m_internalToRootVariableIdMap.setSize(numVariables);
         for (int id = 0; id < numVariables; ++id) {
             const int mappedId = hkbSymbolIdMap::convertId(m_variableIdMap, id, rootBehaviorGraph.m_variableIdMap);
-            m_cachedVariableIdMap[id] = mappedId;
+            m_internalToRootVariableIdMap[id] = mappedId;
         }
     }
 
     const int numCharacterProperties = m_data->m_characterPropertyInfos.getSize();
     if (numCharacterProperties != 0) {
-        m_cachedCharacterPropertyIdMap.reserveExactly((numCharacterProperties + 3) & ~3);
-        m_cachedCharacterPropertyIdMap.setSize(numCharacterProperties);
+        m_internalToCharacterCharacterPropertyIdMap.reserveExactly((numCharacterProperties + 3) & ~3);
+        m_internalToCharacterCharacterPropertyIdMap.setSize(numCharacterProperties);
         for (int id = 0; id < numCharacterProperties; ++id) {
             const int mappedId =
                 hkbSymbolIdMap::convertId(m_characterPropertyIdMap, id, character.m_setup->getCharacterPropertyIdMap());
-            m_cachedCharacterPropertyIdMap[id] = mappedId;
+            m_internalToCharacterCharacterPropertyIdMap[id] = mappedId;
         }
     }
 
     const int numAttributes = m_data->m_attributeDefaults.getSize();
     if (numAttributes != 0) {
-        m_cachedAttributeIdMap.reserveExactly((numAttributes + 3) & ~3);
-        m_cachedAttributeIdMap.setSize(numAttributes);
+        m_internalToRootAttributeIdMap.reserveExactly((numAttributes + 3) & ~3);
+        m_internalToRootAttributeIdMap.setSize(numAttributes);
         for (int id = 0; id < numAttributes; ++id) {
             const int mappedId = hkbSymbolIdMap::convertId(m_attributeIdMap, id, rootBehaviorGraph.m_attributeIdMap);
-            m_cachedAttributeIdMap[id] = mappedId;
+            m_internalToRootAttributeIdMap[id] = mappedId;
         }
     }
 }
@@ -781,34 +781,34 @@ template<class T> struct Array {
 struct hkbNode;
 struct hkbBehaviorGraph;
 struct ErrorString {
-    const char* text;
+    const char* m_stringAndFlag;
     void hkStringPtr_ctor();
     void hkStringPtr_dtor();
 };
 struct Child { hkbNode* nodeTemplate; hkbNode* clone; void* edge; };
 struct hkbNodeInfo {
-    hkbNode* nodeTemplate;
+    hkbNode* m_nodeTemplate;
     char activationData[0x20];
-    Array<Child> children;
-    short activeIndex;
+    Array<Child> m_activeChildren;
+    short m_index;
     unsigned char m_numParents;
 };
 struct hkbSyncVariableSetup { void hkbSyncVariableSetup_setCurrentBehavior(hkbBehaviorGraph*); };
-struct hkbCharacter { char state[0x80]; hkbBehaviorGraph* behavior; };
+struct hkbCharacter { char state[0x80]; hkbBehaviorGraph* m_behaviorGraph; };
 class hkbEventQueue;
 class hkbSharedEventQueue;
 class hkbGeneratorOutputListener;
 struct hkbContext {
-    hkbCharacter* character;
-    hkbBehaviorGraph* rootBehavior;
-    hkbBehaviorGraph* currentBehavior;
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
+    hkbBehaviorGraph* m_behavior;
     void* m_nodeToIndexMap;
     hkbEventQueue* m_eventQueue;
     hkbSharedEventQueue* m_sharedEventQueue;
     hkbGeneratorOutputListener* m_generatorOutputListener;
-    hkbSyncVariableSetup* setup;
-    void SetBehavior(hkbBehaviorGraph* graph) { currentBehavior = graph; setup->hkbSyncVariableSetup_setCurrentBehavior(graph); }
-    hkbBehaviorGraph* GetRoot() const { return rootBehavior ? rootBehavior : character->behavior; }
+    hkbSyncVariableSetup* m_syncVariableSetup;
+    void SetBehavior(hkbBehaviorGraph* graph) { m_behavior = graph; m_syncVariableSetup->hkbSyncVariableSetup_setCurrentBehavior(graph); }
+    hkbBehaviorGraph* GetRoot() const { return m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph; }
 };
 struct hkbNode {
     virtual void Reserved0();
@@ -830,9 +830,9 @@ struct hkbNode {
     uint64_t m_userData;
     const char* m_name;
     uint16_t m_id;
-    uint8_t cloneState, type;
+    uint8_t m_cloneState, m_type;
     hkbNodeInfo* m_nodeInfo;
-    bool IsState() const { return (uint8_t)(type - 0x30) <= 0xf; }
+    bool IsState() const { return (uint8_t)(m_type - 0x30) <= 0xf; }
     void Release() {
         if (memFlags) {
             long previous, replacement;
@@ -844,7 +844,7 @@ struct hkbNode {
         }
     }
 };
-struct Result { int value; Result(const Result& other) : value(other.value) {} };
+struct Result { int m_enum; Result(const Result& other) : m_enum(other.m_enum) {} };
 struct Map { Result hkMapBase_remove_uint64_hkMapOperations(hkbNode*); };
 class hkPseudoRandomGenerator;
 class hkbBehaviorGraphData;
@@ -853,9 +853,9 @@ class hkbVariableValueSet;
 class hkbNodePartitionInfo;
 struct hkbBehaviorGraph : hkbNode {
     char generatorData[0x40];
-    Array<uint16_t> uniqueIds;
+    Array<uint16_t> m_uniqueIdPool;
     Map* m_idToStateMachineTemplateMap;
-    Array<int> mirroredExternalIdMap;
+    Array<int> m_mirroredExternalIdMap;
     hkPseudoRandomGenerator* m_pseudoRandomGenerator;
     hkbNode* m_rootGenerator;
     hkbBehaviorGraphData* m_data;
@@ -870,17 +870,17 @@ struct hkbBehaviorGraph : hkbNode {
     hkbVariableValueSet* m_variableValueSet;
     Map* m_nodeTemplateToCloneMap;
     Map* m_stateListenerTemplateToCloneMap;
-    Array<hkbNode*> recentlyCreated;
+    Array<hkbNode*> m_recentlyCreatedClones;
     hkbNodePartitionInfo* m_nodePartitionInfo;
     int m_numIntermediateOutputs;
-    Array<short> intermediateOutputSizes;
-    Array<void*> jobs;
-    Array<void*> partitionMemory;
-    Array<int> rootVariableIds;
-    Array<int> rootCharacterPropertyIds;
-    Array<int> rootAttributeIds;
+    Array<short> m_intermediateOutputSizes;
+    Array<void*> m_jobs;
+    Array<void*> m_allPartitionMemory;
+    Array<int> m_internalToRootVariableIdMap;
+    Array<int> m_internalToCharacterCharacterPropertyIdMap;
+    Array<int> m_internalToRootAttributeIdMap;
     uint16_t m_nextUniqueId;
-    bool isActive, isLinked, updateActiveNodes, updateActiveNodesForEnable;
+    bool m_isActive, m_isLinked, m_updateActiveNodes, m_updateActiveNodesForEnable;
     bool m_checkNodeValidity;
     void hkbBehaviorGraph_removeNodeReference(hkbContext& context, hkbNode* node);
 };
@@ -889,28 +889,28 @@ void hkbBehaviorGraph::hkbBehaviorGraph_removeNodeReference(hkbContext& context,
     if (--info->m_numParents) return;
     ErrorString errorString;
     errorString.hkStringPtr_ctor();
-    if (!m_checkNodeValidity || nodeClone->isValid(context.character, errorString)) {
-        hkbBehaviorGraph* previousBehavior = context.currentBehavior;
-        if (nodeClone->type == 1) context.SetBehavior(static_cast<hkbBehaviorGraph*>(nodeClone));
-        for (int i = 0, count = info->children.size; i < count; ++i)
-            hkbBehaviorGraph_removeNodeReference(context, info->children.data[i].clone);
+    if (!m_checkNodeValidity || nodeClone->isValid(context.m_character, errorString)) {
+        hkbBehaviorGraph* previousBehavior = context.m_behavior;
+        if (nodeClone->m_type == 1) context.SetBehavior(static_cast<hkbBehaviorGraph*>(nodeClone));
+        for (int i = 0, count = info->m_activeChildren.size; i < count; ++i)
+            hkbBehaviorGraph_removeNodeReference(context, info->m_activeChildren.data[i].clone);
         context.SetBehavior(previousBehavior);
-        int synchronized = nodeClone->copyVariablesToMembers(context.setup, context.GetRoot(), false);
+        int synchronized = nodeClone->copyVariablesToMembers(context.m_syncVariableSetup, context.GetRoot(), false);
         nodeClone->deactivate(context);
-        if (synchronized) nodeClone->copyVariablesToMembers(context.setup, context.GetRoot(), true);
+        if (synchronized) nodeClone->copyVariablesToMembers(context.m_syncVariableSetup, context.GetRoot(), true);
     }
-    if (info->activeIndex >= 0) m_activeNodes->data[info->activeIndex] = 0;
+    if (info->m_index >= 0) m_activeNodes->data[info->m_index] = 0;
     if (nodeClone->IsState()) {
         uint16_t id = nodeClone->m_id;
-        uniqueIds.Append(id);
+        m_uniqueIdPool.Append(id);
     }
     if (m_nodeTemplateToCloneMap) {
-        m_nodeTemplateToCloneMap->hkMapBase_remove_uint64_hkMapOperations(info->nodeTemplate);
-        int index = recentlyCreated.Find(nodeClone);
-        if (index != -1) recentlyCreated.RemoveAt(index);
+        m_nodeTemplateToCloneMap->hkMapBase_remove_uint64_hkMapOperations(info->m_nodeTemplate);
+        int index = m_recentlyCreatedClones.Find(nodeClone);
+        if (index != -1) m_recentlyCreatedClones.RemoveAt(index);
         hkbNodeInfo* old = nodeClone->m_nodeInfo;
         if (old) {
-            old->children.ClearAndDeallocate(hkContainerHeapAllocator_s_alloc);
+            old->m_activeChildren.ClearAndDeallocate(hkContainerHeapAllocator_s_alloc);
             Router* router = static_cast<Router*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
             router->heap->blockFree(old, 0x40);
         }
@@ -919,7 +919,7 @@ void hkbBehaviorGraph::hkbBehaviorGraph_removeNodeReference(hkbContext& context,
     } else {
         hkbNodeInfo* old = nodeClone->m_nodeInfo;
         if (old) {
-            old->children.ClearAndDeallocate(hkContainerHeapAllocator_s_alloc);
+            old->m_activeChildren.ClearAndDeallocate(hkContainerHeapAllocator_s_alloc);
             Router* router = static_cast<Router*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
             router->heap->blockFree(old, 0x40);
         }

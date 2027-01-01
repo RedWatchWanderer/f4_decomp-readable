@@ -71,7 +71,7 @@ struct __declspec(align(16)) PackedVector {
     }
 };
 
-struct RotationRows {
+struct NiMatrix3 {
     struct __declspec(align(16)) Row {
         float cells[4];
         operator __m128() const { return _mm_load_ps(cells); }
@@ -80,41 +80,41 @@ struct RotationRows {
             return *this;
         }
     };
-    Row row[3];
+    Row m_pEntry[3];
 
-    RotationRows transpose() const {
+    NiMatrix3 transpose() const {
         const __m128 fourth = _mm_load_ps(DirectX_g_XMIdentityR3);
-        PackedVector lowXY = _mm_shuffle_ps(row[0], row[1], 0x44);
-        PackedVector highXY = _mm_shuffle_ps(row[0], row[1], 0xee);
-        PackedVector lowZW = _mm_shuffle_ps(row[2], fourth, 0x44);
-        PackedVector highZW = _mm_shuffle_ps(row[2], fourth, 0xee);
-        RotationRows result;
-        result.row[0] = _mm_shuffle_ps(lowXY, lowZW, 0x88);
-        result.row[1] = _mm_shuffle_ps(lowXY, lowZW, 0xdd);
-        result.row[2] = _mm_shuffle_ps(highXY, highZW, 0x88);
+        PackedVector lowXY = _mm_shuffle_ps(m_pEntry[0], m_pEntry[1], 0x44);
+        PackedVector highXY = _mm_shuffle_ps(m_pEntry[0], m_pEntry[1], 0xee);
+        PackedVector lowZW = _mm_shuffle_ps(m_pEntry[2], fourth, 0x44);
+        PackedVector highZW = _mm_shuffle_ps(m_pEntry[2], fourth, 0xee);
+        NiMatrix3 result;
+        result.m_pEntry[0] = _mm_shuffle_ps(lowXY, lowZW, 0x88);
+        result.m_pEntry[1] = _mm_shuffle_ps(lowXY, lowZW, 0xdd);
+        result.m_pEntry[2] = _mm_shuffle_ps(highXY, highZW, 0x88);
         return result;
     }
 
     PackedVector rotate(__m128 v) const {
-        RotationRows weighted;
-        weighted.row[1] = _mm_mul_ps(row[1], _mm_shuffle_ps(v, v, 0x55));
-        weighted.row[0] = _mm_mul_ps(row[0], _mm_shuffle_ps(v, v, 0));
-        weighted.row[2] = _mm_mul_ps(row[2], _mm_shuffle_ps(v, v, 0xaa));
+        NiMatrix3 weighted;
+        weighted.m_pEntry[1] = _mm_mul_ps(m_pEntry[1], _mm_shuffle_ps(v, v, 0x55));
+        weighted.m_pEntry[0] = _mm_mul_ps(m_pEntry[0], _mm_shuffle_ps(v, v, 0));
+        weighted.m_pEntry[2] = _mm_mul_ps(m_pEntry[2], _mm_shuffle_ps(v, v, 0xaa));
         return _mm_add_ps(
-            _mm_add_ps(static_cast<__m128>(weighted.row[0]), static_cast<__m128>(weighted.row[1])),
-            static_cast<__m128>(weighted.row[2]));
+            _mm_add_ps(static_cast<__m128>(weighted.m_pEntry[0]), static_cast<__m128>(weighted.m_pEntry[1])),
+            static_cast<__m128>(weighted.m_pEntry[2]));
     }
 
     __m128 rotateRow(__m128 v) const {
-        PackedVector x = _mm_mul_ps(static_cast<__m128>(row[0]), _mm_shuffle_ps(v, v, 0));
-        __m128 y = _mm_mul_ps(static_cast<__m128>(row[1]), _mm_shuffle_ps(v, v, 0x55));
-        __m128 z = _mm_mul_ps(static_cast<__m128>(row[2]), _mm_shuffle_ps(v, v, 0xaa));
+        PackedVector x = _mm_mul_ps(static_cast<__m128>(m_pEntry[0]), _mm_shuffle_ps(v, v, 0));
+        __m128 y = _mm_mul_ps(static_cast<__m128>(m_pEntry[1]), _mm_shuffle_ps(v, v, 0x55));
+        __m128 z = _mm_mul_ps(static_cast<__m128>(m_pEntry[2]), _mm_shuffle_ps(v, v, 0xaa));
         return _mm_add_ps(_mm_add_ps(x, y), z);
     }
 };
 
 struct AffineMatrix {
-    RotationRows rotation;
+    NiMatrix3 rotation;
     __m128 origin;
     __m128 vector() const { return origin; }
     void setVector(__m128 v) { origin = v; }
@@ -133,20 +133,20 @@ struct AffineMatrix {
 };
 
 struct PackedTransform {
-    RotationRows rotation;
+    NiMatrix3 rotation;
     // Translation and scale share one aligned vector.
     NiPoint3 translation;
-    float scale;
+    float m_fScale;
 
     __m128 vector() const { return _mm_load_ps(&translation.x); }
     void setVector(__m128 v) { _mm_store_ps(&translation.x, v); }
 
-    PackedTransform() : scale(1.0f) {}
+    PackedTransform() : m_fScale(1.0f) {}
 
-    explicit PackedTransform(const NiTransform &src) : scale(1.0f) {
-        rotation.row[0] = _mm_load_ps(src.m_Rotate.m_pEntry[0].m_pt);
-        rotation.row[1] = _mm_load_ps(src.m_Rotate.m_pEntry[1].m_pt);
-        rotation.row[2] = _mm_load_ps(src.m_Rotate.m_pEntry[2].m_pt);
+    explicit PackedTransform(const NiTransform &src) : m_fScale(1.0f) {
+        rotation.m_pEntry[0] = _mm_load_ps(src.m_Rotate.m_pEntry[0].m_pt);
+        rotation.m_pEntry[1] = _mm_load_ps(src.m_Rotate.m_pEntry[1].m_pt);
+        rotation.m_pEntry[2] = _mm_load_ps(src.m_Rotate.m_pEntry[2].m_pt);
         setVector(_mm_load_ps(&src.m_Translate.x));
     }
     AffineMatrix load() const {
@@ -162,16 +162,16 @@ struct PackedTransform {
     void Invert(PackedTransform &result) const { result.store(load().inverse()); }
     AffineMatrix compose(const PackedTransform &rhs) const {
         AffineMatrix result;
-        result.rotation.row[0] = rotation.rotate(static_cast<__m128>(rhs.rotation.row[0]));
-        result.rotation.row[1] = rotation.rotateRow(static_cast<__m128>(rhs.rotation.row[1]));
-        result.rotation.row[2] = rotation.rotate(static_cast<__m128>(rhs.rotation.row[2]));
-        const RotationRows::Row &third = rotation.row[2];
-        RotationRows::Row z;
+        result.rotation.m_pEntry[0] = rotation.rotate(static_cast<__m128>(rhs.rotation.m_pEntry[0]));
+        result.rotation.m_pEntry[1] = rotation.rotateRow(static_cast<__m128>(rhs.rotation.m_pEntry[1]));
+        result.rotation.m_pEntry[2] = rotation.rotate(static_cast<__m128>(rhs.rotation.m_pEntry[2]));
+        const NiMatrix3::Row &third = rotation.m_pEntry[2];
+        NiMatrix3::Row z;
         z = _mm_shuffle_ps(rhs.vector(), rhs.vector(), 0xaa);
         PackedVector y = _mm_mul_ps(_mm_shuffle_ps(rhs.vector(), rhs.vector(), 0x55),
-                                    static_cast<__m128>(rotation.row[1]));
+                                    static_cast<__m128>(rotation.m_pEntry[1]));
         PackedVector x = _mm_mul_ps(_mm_shuffle_ps(rhs.vector(), rhs.vector(), 0),
-                                    static_cast<__m128>(rotation.row[0]));
+                                    static_cast<__m128>(rotation.m_pEntry[0]));
         x += y;
         z = _mm_mul_ps(_mm_load_ps(z.cells), _mm_load_ps(third.cells));
         __m128 rotated = _mm_add_ps(x, z);
@@ -201,7 +201,7 @@ public:
 class NiPSysData {
 public:
     unsigned char geometryState[0x14];
-    unsigned short m_usActiveCount;
+    unsigned short m_usActive;
     unsigned char particleState[0x7a];
     struct Particle {
         NiPoint3 m_kVelocity;
@@ -234,7 +234,7 @@ bool NiPSysBombModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
     const NiPoint3 kLocalAxis = m_kBombAxis;
     NiPoint3 kBombAxis = kLocalAxis;
     NiPoint3 kBombPos = NiPoint3::ZERO;
-    if (pkData->m_usActiveCount && m_pkBombObj) {
+    if (pkData->m_usActive && m_pkBombObj) {
         PackedTransform kBombWorld(m_pkBombObj->m_kWorld);
         PackedTransform kPSys(m_pkTarget->m_kWorld);
         PackedTransform kInvPSys;
@@ -242,19 +242,19 @@ bool NiPSysBombModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
         PackedTransform kBombToPSys = kInvPSys * kBombWorld;
         kBombPos = kBombToPSys.translation;
 
-        const RotationRows &rotation = kBombToPSys.rotation;
+        const NiMatrix3 &rotation = kBombToPSys.rotation;
         const float &axisY = kLocalAxis.y;
         const float &axisZ = kLocalAxis.z;
         kBombAxis = NiPoint3(
-            kBombAxis.x * rotation.row[0].cells[0] + axisY * rotation.row[1].cells[0] + axisZ * rotation.row[2].cells[0],
-            kBombAxis.x * rotation.row[0].cells[1] + axisY * rotation.row[1].cells[1] + axisZ * rotation.row[2].cells[1],
-            kBombAxis.x * rotation.row[0].cells[2] + axisY * rotation.row[1].cells[2] + axisZ * rotation.row[2].cells[2]);
+            kBombAxis.x * rotation.m_pEntry[0].cells[0] + axisY * rotation.m_pEntry[1].cells[0] + axisZ * rotation.m_pEntry[2].cells[0],
+            kBombAxis.x * rotation.m_pEntry[0].cells[1] + axisY * rotation.m_pEntry[1].cells[1] + axisZ * rotation.m_pEntry[2].cells[1],
+            kBombAxis.x * rotation.m_pEntry[0].cells[2] + axisY * rotation.m_pEntry[1].cells[2] + axisZ * rotation.m_pEntry[2].cells[2]);
         kBombAxis.Unitize();
     }
 
     const float fAxisX = kBombAxis.x;
     const float fAxisY = kBombAxis.y;
-    for (unsigned short i = 0; i < pkData->m_usActiveCount; ++i) {
+    for (unsigned short i = 0; i < pkData->m_usActive; ++i) {
         NiPSysData::Particle &kParticle = pkData->m_pkParticleInfo[i];
         if (fTime > kParticle.m_fLastUpdate) {
             float fDelta = fTime - kParticle.m_fLastUpdate;

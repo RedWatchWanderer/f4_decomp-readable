@@ -36,8 +36,8 @@ public:
                                   ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
 
 private:
-    SCRIPT_HEADER header;
-    char* pText;
+    SCRIPT_HEADER m_header;
+    char* m_text;
 };
 
 // src: PC_PDB_2019 0x140f42bc0
@@ -77,7 +77,7 @@ bool Script::SetInputLerpGraph(const SCRIPT_PARAMETER* apParameters, const char*
     char pcgraphPointsA[512];
     float finputVal;
     int graph = PlayerControls::ThirdPersonMovement;
-    const char commandPrefix = apScript->pText[0];
+    const char commandPrefix = apScript->m_text[0];
     if (commandPrefix != '3')
     {
         // Q14: The first-person and looking graph indices are consecutive.

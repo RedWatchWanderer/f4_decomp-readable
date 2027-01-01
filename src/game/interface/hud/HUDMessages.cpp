@@ -215,43 +215,43 @@ template <class T> struct BSTOptional {
   }
 };
 template <class T> struct EventData {
-  BSTOptional<T> optionalValue;
-  bool eventReceived;
+  BSTOptional<T> OptionalValue;
+  bool EventReceived;
 };
-struct StringSink {
+struct BSTValueEventSink_HUDQuestVaultBoySwfName {
   void *vtable;
-  EventData<HUDString> data;
-  BSSpinLock lock;
+  EventData<HUDString> EventDataStruct;
+  BSSpinLock DataLock;
 };
-struct OptionalBool {
-  bool value, hasValue;
-  bool operator==(bool other) const { return hasValue && value == other; }
+struct BSTOptional_bool {
+  bool AlignedBuffer, hasValue;
+  bool operator==(bool other) const { return hasValue && AlignedBuffer == other; }
   void operator=(bool other) {
     if (hasValue)
-      value = other;
+      AlignedBuffer = other;
     else {
-      new (&value) bool(other);
+      new (&AlignedBuffer) bool(other);
       hasValue = true;
     }
   }
 };
-struct BoolSink {
+struct BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent {
   void *vtable;
-  OptionalBool optional;
-  bool eventReceived;
-  BSSpinLock lock;
+  BSTOptional_bool EventDataStruct_OptionalValue;
+  bool EventDataStruct_EventReceived;
+  BSSpinLock DataLock;
   __forceinline bool Is(bool expected) throw() {
-    BSAutoLock<BSSpinLock> guard(lock);
+    BSAutoLock<BSSpinLock> guard(DataLock);
     bool matches = false;
-    if (optional.hasValue)
-      matches = optional.value == expected;
+    if (EventDataStruct_OptionalValue.hasValue)
+      matches = EventDataStruct_OptionalValue.AlignedBuffer == expected;
     return matches;
   }
 };
 template <class E> class BSTValueEventSource {
 public:
   void *vtable;
-  OptionalBool optional;
+  BSTOptional_bool optional;
   BSSpinLock lock;
   void BroadcastEvent() throw();
   __forceinline void SetValue(bool value) throw() {
@@ -299,9 +299,9 @@ class HUDMessages : public HUDComponentBase {
   BSGFxObject MessageArray;
   BSTValueEventSource<HasHUDMessagesEvent> HasHUDMessages;
   BSTValueEventSource<CanDisplayNextHUDMessage> CanShowNextMessage;
-  StringSink QuestVaultBoySwfName;
+  BSTValueEventSink_HUDQuestVaultBoySwfName QuestVaultBoySwfName;
   char NextMessageData[0x38];
-  BoolSink ShowingFeaturedItemVaultBoy;
+  BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent ShowingFeaturedItemVaultBoy;
   void AddQueuedMessage() throw();
   virtual void UpdateDisplayObject() throw();
 };
@@ -309,13 +309,13 @@ class HUDMessages : public HUDComponentBase {
 void HUDMessages::UpdateDisplayObject() throw() {
   bool quest;
   {
-    BSSpinLock *dataLock = &QuestVaultBoySwfName.lock;
+    BSSpinLock *dataLock = &QuestVaultBoySwfName.DataLock;
     dataLock->Lock();
-    EventData<HUDString> copy(QuestVaultBoySwfName.data);
-    QuestVaultBoySwfName.data.eventReceived = false;
+    EventData<HUDString> copy(QuestVaultBoySwfName.EventDataStruct);
+    QuestVaultBoySwfName.EventDataStruct.EventReceived = false;
     if (dataLock)
       dataLock->Unlock();
-    quest = copy.optionalValue.hasValue;
+    quest = copy.OptionalValue.hasValue;
   }
   bool featured = ShowingFeaturedItemVaultBoy.Is(true);
   if (!quest && !featured && CanDisplay()) {
@@ -447,17 +447,17 @@ int32_t Find_ClearHUDMessagesEvent_ArrayEqualFunctor(BSTPointerArray* arArray, v
 
 // @f4 0x140a3e860  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ClearHUDMessagesEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_ClearHUDMessagesEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_ClearHUDMessagesEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_ClearHUDMessagesEvent(BSTArray_BSTEventSink_ClearHUDMessagesEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -526,17 +526,17 @@ int32_t Find_BSTValueRequestEvent_HUDMessageDisplayDataEvent_ArrayEqualFunctor(B
 
 // @f4 0x140a3e9a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDMessageDisplayDataEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDMessageDisplayDataEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDMessageDisplayDataEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -564,17 +564,17 @@ int32_t Find_BSTValueRequestEvent_HUDQuestVaultBoySwfName_ArrayEqualFunctor(BSTP
 
 // @f4 0x140a3ea40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HUDQuestVaultBoySwfName(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -602,17 +602,17 @@ int32_t Find_BSTValueRequestEvent_HasHUDMessagesEvent_ArrayEqualFunctor(BSTPoint
 
 // @f4 0x140a3eae0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_HasHUDMessagesEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_HasHUDMessagesEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_HasHUDMessagesEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -640,17 +640,17 @@ int32_t Find_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent_ArrayEqualFun
 
 // @f4 0x140a3eb80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -678,17 +678,17 @@ int32_t Find_CanDisplayNextHUDMessage_ArrayEqualFunctor(BSTPointerArray* arArray
 
 // @f4 0x140a3ec20  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CanDisplayNextHUDMessage {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_CanDisplayNextHUDMessage__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_CanDisplayNextHUDMessage(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_CanDisplayNextHUDMessage(BSTArray_BSTEventSink_CanDisplayNextHUDMessage__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -716,17 +716,17 @@ int32_t Find_HUDMessageDisplayDataEvent_ArrayEqualFunctor(BSTPointerArray* arArr
 
 // @f4 0x140a3ecc0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HUDMessageDisplayDataEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HUDMessageDisplayDataEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HUDMessageDisplayDataEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HUDMessageDisplayDataEvent(BSTArray_BSTEventSink_HUDMessageDisplayDataEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -795,17 +795,17 @@ int32_t Find_HasHUDMessagesEvent_ArrayEqualFunctor(BSTPointerArray* arArray, voi
 
 // @f4 0x140a3ee00  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HasHUDMessagesEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HasHUDMessagesEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HasHUDMessagesEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HasHUDMessagesEvent(BSTArray_BSTEventSink_HasHUDMessagesEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -833,17 +833,17 @@ int32_t Find_ShowingFeaturedItemVaultBoyEvent_ArrayEqualFunctor(BSTPointerArray*
 
 // @f4 0x140a3eea0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ShowingFeaturedItemVaultBoyEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_ShowingFeaturedItemVaultBoyEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_ShowingFeaturedItemVaultBoyEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_ShowingFeaturedItemVaultBoyEvent(BSTArray_BSTEventSink_ShowingFeaturedItemVaultBoyEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1983,8 +1983,8 @@ struct EventSink;
 
 struct EventSource
 {
-    uint32_t lockOwner;
-    uint32_t lockDepth;
+    uint32_t mLock_OwningThread;
+    uint32_t mLock_uiLockCount;
 };
 
 struct EventRegistry
@@ -2201,18 +2201,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A40240 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_ClearHUDMessagesEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A40240();
+    BSTEventSource_ClearHUDMessagesEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A40240::LockedLists140A40240() : flag(false)
+BSTEventSource_ClearHUDMessagesEvent::BSTEventSource_ClearHUDMessagesEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ClearHUDMessagesEvent_ctor
@@ -2244,18 +2244,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A402B0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A402B0();
+    BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A402B0::LockedLists140A402B0() : flag(false)
+BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage::BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage_ctor
@@ -2273,18 +2273,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent::BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent_ctor
@@ -2316,18 +2316,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A40390 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A40390();
+    BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A40390::LockedLists140A40390() : flag(false)
+BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName::BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_ctor
@@ -2345,18 +2345,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent::BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent_ctor
@@ -2388,18 +2388,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A40470 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A40470();
+    BSTEventSource();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A40470::LockedLists140A40470() : flag(false)
+BSTEventSource::BSTEventSource() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ctor_ShowingFeaturedItemVaultBoyEvent
@@ -2431,18 +2431,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A404E0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_CanDisplayNextHUDMessage {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A404E0();
+    BSTEventSource_CanDisplayNextHUDMessage();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A404E0::LockedLists140A404E0() : flag(false)
+BSTEventSource_CanDisplayNextHUDMessage::BSTEventSource_CanDisplayNextHUDMessage() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_CanDisplayNextHUDMessage_ctor
@@ -2474,18 +2474,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A40550 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HUDMessageDisplayDataEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A40550();
+    BSTEventSource_HUDMessageDisplayDataEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A40550::LockedLists140A40550() : flag(false)
+BSTEventSource_HUDMessageDisplayDataEvent::BSTEventSource_HUDMessageDisplayDataEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDMessageDisplayDataEvent_ctor
@@ -2503,18 +2503,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_HUDQuestVaultBoySwfName {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_HUDQuestVaultBoySwfName();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_HUDQuestVaultBoySwfName::BSTEventSource_HUDQuestVaultBoySwfName() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDQuestVaultBoySwfName_ctor
@@ -2546,18 +2546,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A40630 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_HasHUDMessagesEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A40630();
+    BSTEventSource_HasHUDMessagesEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A40630::LockedLists140A40630() : flag(false)
+BSTEventSource_HasHUDMessagesEvent::BSTEventSource_HasHUDMessagesEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HasHUDMessagesEvent_ctor
@@ -2589,18 +2589,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A406A0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_ShowingFeaturedItemVaultBoyEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A406A0();
+    BSTEventSource_ShowingFeaturedItemVaultBoyEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A406A0::LockedLists140A406A0() : flag(false)
+BSTEventSource_ShowingFeaturedItemVaultBoyEvent::BSTEventSource_ShowingFeaturedItemVaultBoyEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ShowingFeaturedItemVaultBoyEvent_ctor
@@ -2645,12 +2645,12 @@ public: // members
     BSTValueEventSink_HUDMessageDisplayDataEvent();
 
     SinkVtableSlot vtable;
-    uint8_t value[24];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[24];
     SinkFlag hasValue;
     uint8_t pad21[7];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad29[7];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -2701,12 +2701,12 @@ public: // members
     BSTValueEventSink_HUDQuestVaultBoySwfName();
 
     SinkVtableSlot vtable;
-    uint8_t value[8];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[8];
     SinkFlag hasValue;
     uint8_t pad11[7];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad19[7];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -2752,7 +2752,7 @@ public:
 template <class T>
 class BSTValueRequestEvent {
 public:
-    void* sink;
+    void* rValueEventSink;
 };
 
 // Event sink interface.  src: RTTI
@@ -2779,8 +2779,8 @@ public:
     BSTValueEventSink();
     virtual int ProcessEvent(const T& event, void* source);
 
-    BSTValueState<T> state;
-    ValueLock lock;
+    BSTValueState<T> EventDataStruct;
+    ValueLock DataLock;
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent;
@@ -2805,7 +2805,7 @@ BSTValueEventSink<ShowingFeaturedItemVaultBoyEvent>::BSTValueEventSink()
     BSTEventSource_ShowingFeaturedItemVaultBoyEvent_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent> request;
-    request.sink = this;
+    request.rValueEventSink = this;
     GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent;
     if (!requestHolder) {
         requestHolder = BSTGlobalEvent_EventSource_ctor_ShowingFeaturedItemVaultBoyEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -2821,11 +2821,11 @@ namespace ns_BSTValueEventSource_CanDisplayNextHUDMessage_ctor {
 // The spin lock's inline construction clears both state words with two stores
 // and leaves the cleared value in the result register.  src: RTTI (vtable of
 // the enclosing event source; every value event source shares this lock).
-struct BSSpinLockInit
+struct BSSpinLock
 {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-    BSSpinLockInit() : owningThread(0), lockCount(0) {}
+    volatile uint32_t OwningThread;
+    volatile uint32_t uiLockCount;
+    BSSpinLock() : OwningThread(0), uiLockCount(0) {}
 };
 
 // The "has a value" flag, cleared when the source is constructed.
@@ -2846,9 +2846,9 @@ public:
 
     BSTValueEventSource();
 
-    T value;              // 0x08
+    T OptionalValue_AlignedBuffer;              // 0x08
     ValueFlag hasValue;   // 0x09
-    BSSpinLockInit lock;  // 0x0c
+    BSSpinLock DataLock;  // 0x0c
 };
 
 // The global source this source registers itself with and its lazy pointer.
@@ -2863,7 +2863,7 @@ extern void BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent(void* so
 // Clears the flag and the lock, registers the source with the global event
 // source (creating that source on first use), then publishes the value.
 template <class T>
-BSTValueEventSource<T>::BSTValueEventSource() : lock()
+BSTValueEventSource<T>::BSTValueEventSource() : DataLock()
 {
     void* source = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage;
     if (!source)
@@ -3243,7 +3243,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_ClearHUDMessagesEvent
 {
     void *unk00;
     ArrayStub first;
@@ -3265,7 +3265,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_ClearHUDMessagesEvent_dtor()
+void BSTEventSource_ClearHUDMessagesEvent::BSTEventSource_ClearHUDMessagesEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -3284,7 +3284,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage
 {
     void *unk00;
     ArrayStub first;
@@ -3306,7 +3306,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage_dtor()
+void BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage::BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -3325,7 +3325,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent
 {
     void *unk00;
     ArrayStub first;
@@ -3347,7 +3347,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent_dtor()
+void BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent::BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -3366,7 +3366,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName
 {
     void *unk00;
     ArrayStub first;
@@ -3388,7 +3388,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_dtor()
+void BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName::BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -3407,7 +3407,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent
 {
     void *unk00;
     ArrayStub first;
@@ -3429,7 +3429,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent_dtor()
+void BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent::BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -3448,7 +3448,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource
 {
     void *unk00;
     ArrayStub first;
@@ -3470,7 +3470,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_dtor_ShowingFeaturedItemVaultBoyEvent()
+void BSTEventSource::BSTEventSource_dtor_ShowingFeaturedItemVaultBoyEvent()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -3489,7 +3489,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_CanDisplayNextHUDMessage
 {
     void *unk00;
     ArrayStub first;
@@ -3511,7 +3511,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_CanDisplayNextHUDMessage_dtor()
+void BSTEventSource_CanDisplayNextHUDMessage::BSTEventSource_CanDisplayNextHUDMessage_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -3530,7 +3530,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_HUDMessageDisplayDataEvent
 {
     void *unk00;
     ArrayStub first;
@@ -3552,7 +3552,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_HUDMessageDisplayDataEvent_dtor()
+void BSTEventSource_HUDMessageDisplayDataEvent::BSTEventSource_HUDMessageDisplayDataEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -3571,7 +3571,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_HUDQuestVaultBoySwfName
 {
     void *unk00;
     ArrayStub first;
@@ -3593,7 +3593,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_HUDQuestVaultBoySwfName_dtor()
+void BSTEventSource_HUDQuestVaultBoySwfName::BSTEventSource_HUDQuestVaultBoySwfName_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -3612,7 +3612,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_HasHUDMessagesEvent
 {
     void *unk00;
     ArrayStub first;
@@ -3634,7 +3634,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_HasHUDMessagesEvent_dtor()
+void BSTEventSource_HasHUDMessagesEvent::BSTEventSource_HasHUDMessagesEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -3653,7 +3653,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_ShowingFeaturedItemVaultBoyEvent
 {
     void *unk00;
     ArrayStub first;
@@ -3675,7 +3675,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_ShowingFeaturedItemVaultBoyEvent_dtor()
+void BSTEventSource_ShowingFeaturedItemVaultBoyEvent::BSTEventSource_ShowingFeaturedItemVaultBoyEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -3688,21 +3688,21 @@ namespace ns_BSTOptional_ShowHUDMessageEvent_dtor {
 void BSFixedString_dtor(void* string);  // BSFixedString's destructor (releases the handle)
 
 // src: reasoned name. An optional pair of BSFixedStrings: the strings, then the flag at +0x18.
-struct OptionalStringPairF18 {
+struct BSTOptional_ShowHUDMessageEvent {
     void* first;           // 00 (a BSFixedString)
     void* second;          // 08 (a BSFixedString)
     char unk10[0x8];
-    bool present;          // 18
+    bool hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Releases both strings (second first) and
 // clears the flag.
-void BSTOptional_ShowHUDMessageEvent_dtor(OptionalStringPairF18* optional)
+void BSTOptional_ShowHUDMessageEvent_dtor(BSTOptional_ShowHUDMessageEvent* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         BSFixedString_dtor(&optional->second);
         BSFixedString_dtor(&optional->first);
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTOptional_ShowHUDMessageEvent_dtor
@@ -3780,7 +3780,7 @@ public:
     virtual ~BSTValueEventSink() throw() { UnregisterValueSink(this); }
     virtual int ProcessEvent(const Event* event, void* source) { return 0; }
 
-    Optional value;
+    Optional EventDataStruct_OptionalValue;
 };
 
 template class BSTValueEventSink<HUDMessageDisplayDataEvent>;
@@ -3805,7 +3805,7 @@ public:
     ~BSTValueEventSink();
     uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source);
 
-    Event value;    // 08
+    Event EventDataStruct_OptionalValue_AlignedBuffer;    // 08
     bool hasValue;  // 09
 };
 
@@ -3838,7 +3838,7 @@ struct KeptValueRelease_HUDQuestVaultBoySwfName {
 template <>
 inline BSTValueEventSink<HUDQuestVaultBoySwfName>::~BSTValueEventSink()
 {
-    KeptValueRelease_HUDQuestVaultBoySwfName release = { &value, &hasValue };
+    KeptValueRelease_HUDQuestVaultBoySwfName release = { &EventDataStruct_OptionalValue_AlignedBuffer, &hasValue };
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName) {
         BSTEventSource_HUDQuestVaultBoySwfName_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName->eventSource, this);
     }
@@ -3856,7 +3856,7 @@ namespace ns_BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent_dtor {
 // BSTValueEventSink<ShowingFeaturedItemVaultBoyEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent {
     const void* const* vtable;
-    bool value;
+    bool EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -3926,9 +3926,9 @@ public:
     ~BSTValueEventSource();
     uint32_t ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event>>* source);
 
-    OptionalSourceValue<Event> value;  // 08
+    OptionalSourceValue<Event> OptionalValue;  // 08
     char pad0A[2];                     // 0A
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<CanDisplayNextHUDMessage>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage;  // where requests come from
@@ -3944,8 +3944,8 @@ __forceinline BSTValueEventSource<CanDisplayNextHUDMessage>::~BSTValueEventSourc
         BSTEventSource_UnregisterSink_CanDisplayNextHUDMessage(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage->eventSource, this);
     }
     {
-        BSAutoSpinLock locker(&lock);
-        value.Reset();
+        BSAutoSpinLock locker(&DataLock);
+        OptionalValue.Reset();
         BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent(this);
     }
 }
@@ -4000,9 +4000,9 @@ public:
     ~BSTValueEventSource();
     uint32_t ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event>>* source);
 
-    OptionalSourceValue<Event> value;  // 08
+    OptionalSourceValue<Event> OptionalValue;  // 08
     char pad0A[2];                     // 0A
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 extern BSTValueEventSourceSingleton<BSTValueRequestEvent<HasHUDMessagesEvent>>* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent;  // where requests come from
@@ -4018,8 +4018,8 @@ __forceinline BSTValueEventSource<HasHUDMessagesEvent>::~BSTValueEventSource()
         BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent->eventSource, this);
     }
     {
-        BSAutoSpinLock locker(&lock);
-        value.Reset();
+        BSAutoSpinLock locker(&DataLock);
+        OptionalValue.Reset();
         BSTValueEventSource_HasHUDMessagesEvent_BroadcastEvent(this);
     }
 }
@@ -4193,7 +4193,7 @@ struct BSSpinLock
     uint32_t uiLockCount;
 };
 
-struct EventRegistry
+struct BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent
 {
     ShutdownListener listener;
     BSSpinLock source;
@@ -4202,11 +4202,11 @@ struct EventRegistry
 };
 
 extern const EventSinkDispatch BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
-extern EventRegistry* BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;
+extern BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent* BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;
 
 void BSTEventSource_HUDMessageDisplayDataEvent_dtor(BSSpinLock* source);
 
-void EventRegistry::BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_dtor()
+void BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent::BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_dtor()
 {
     BSTEventSource_HUDMessageDisplayDataEvent_dtor(&source);
     listener.dispatch = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
@@ -4295,21 +4295,21 @@ namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDMessageDisplayDataEvent
 void BSFixedString_dtor(void* string);  // BSFixedString's destructor (releases the handle)
 
 // src: reasoned name. An optional pair of BSFixedStrings: the strings, then the flag at +0x18.
-struct OptionalStringPairF18 {
+struct BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData {
     void* first;           // 00 (a BSFixedString)
     void* second;          // 08 (a BSFixedString)
     char unk10[0x8];
-    bool present;          // 18
+    bool OptionalValue_hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Releases both strings (second first) and
 // clears the flag.
-void BSTValueEventSink_BSTEventValueData_dtor_HUDMessageDisplayDataEvent(OptionalStringPairF18* optional)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDMessageDisplayDataEvent(BSTValueEventSink_HUDMessageDisplayDataEvent_BSTEventValueData* optional)
 {
-    if (optional->present) {
+    if (optional->OptionalValue_hasValue) {
         BSFixedString_dtor(&optional->second);
         BSFixedString_dtor(&optional->first);
-        optional->present = false;
+        optional->OptionalValue_hasValue = false;
     }
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDMessageDisplayDataEvent
@@ -4420,25 +4420,25 @@ extern "C" Cls* BSTOptional_BSFixedString_operator_assign(Cls* self, Cls* arRHS)
 // @f4 0x140a42c50
 namespace ns_ShowHUDMessageEvent_operator_assign {
 // src: reasoned name. Two strings followed by three bytes.
-struct TwoNamesThreeBytes {
-    void* first;     // 00  string
-    void* second;    // 08  string
-    uint8_t flag0;   // 10
-    uint8_t flag1;   // 11
-    uint8_t flag2;   // 12
+struct ShowHUDMessageEvent {
+    void* MessageText;     // 00  string
+    void* SoundName;    // 08  string
+    uint8_t CanBeThrottled;   // 10
+    uint8_t IsWarningMessage;   // 11
+    uint8_t IsRadioMessage;   // 12
 };
 
 void BSFixedString_operator_assign(void* string, const void* other);  // copies one string
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies both strings and
 // the three bytes; returns the copy.
-TwoNamesThreeBytes* ShowHUDMessageEvent_operator_assign(TwoNamesThreeBytes* record, const TwoNamesThreeBytes* other)
+ShowHUDMessageEvent* ShowHUDMessageEvent_operator_assign(ShowHUDMessageEvent* record, const ShowHUDMessageEvent* other)
 {
-    BSFixedString_operator_assign(&record->first, &other->first);
-    BSFixedString_operator_assign(&record->second, &other->second);
-    record->flag0 = other->flag0;
-    record->flag1 = other->flag1;
-    record->flag2 = other->flag2;
+    BSFixedString_operator_assign(&record->MessageText, &other->MessageText);
+    BSFixedString_operator_assign(&record->SoundName, &other->SoundName);
+    record->CanBeThrottled = other->CanBeThrottled;
+    record->IsWarningMessage = other->IsWarningMessage;
+    record->IsRadioMessage = other->IsRadioMessage;
     return record;
 }
 }   // namespace ns_ShowHUDMessageEvent_operator_assign
@@ -5093,8 +5093,8 @@ public:
 };
 
 // src: reasoned name (a unique-pointer holder: one owned object).
-struct OwnedObjectHolder {
-    BSGFxFunctionBase* object;
+struct std_unique_ptr_BSGFxFunctionBase {
+    BSGFxFunctionBase* _Myptr;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -5104,10 +5104,10 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
-OwnedObjectHolder* std_unique_ptr_scalar_deleting_dtor_BSGFxFunctionBase(OwnedObjectHolder* holder, uint32_t flags)
+std_unique_ptr_BSGFxFunctionBase* std_unique_ptr_scalar_deleting_dtor_BSGFxFunctionBase(std_unique_ptr_BSGFxFunctionBase* holder, uint32_t flags)
 {
-    if (holder->object) {
-        delete holder->object;
+    if (holder->_Myptr) {
+        delete holder->_Myptr;
     }
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5645,8 +5645,8 @@ uint32_t BSTEventSinkShowingFeaturedItemVaultBoyEventPtrArray::AddUninitialized(
 
 // @f4 0x140a44160  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_HasHUDMessagesEvent_BroadcastEvent {
-struct Request {
-    uint8_t value;
+struct HasHUDMessagesEvent {
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
 };
 
@@ -5659,12 +5659,12 @@ struct Manager {
     Registry registry;
 };
 
-struct LockedObject {
+struct BSTValueEventSource_HasHUDMessagesEvent {
     char field_00[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_0a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent;
@@ -5673,7 +5673,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(void* table, char* name);
-void BSTEventSource_HasHUDMessagesEvent_Notify(Registry* registry, Request* request);
+void BSTEventSource_HasHUDMessagesEvent_Notify(Registry* registry, HasHUDMessagesEvent* request);
 
 inline void Release(BSSpinLock* lock)
 {
@@ -5683,19 +5683,19 @@ inline void Release(BSSpinLock* lock)
 }
 
 // Sends a request carrying the object's value, if it has one, to the shared manager while holding the lock.
-void BSTValueEventSource_HasHUDMessagesEvent_BroadcastEvent(LockedObject* object)
+void BSTValueEventSource_HasHUDMessagesEvent_BroadcastEvent(BSTValueEventSource_HasHUDMessagesEvent* object)
 {
-    BSSpinLock* lock = &object->lock;
+    BSSpinLock* lock = &object->DataLock;
     BSSpinLock_Lock(lock, 0);
     if (object->hasValue) {
-        Request request;
-        request.value = object->value;
+        HasHUDMessagesEvent request;
+        request.OptionalValue_AlignedBuffer = object->OptionalValue_AlignedBuffer;
         request.hasValue = 1;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent = BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HasHUDMessagesEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_HasHUDMessagesEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent->registry, &request);
     } else {
-        Request request;
+        HasHUDMessagesEvent request;
         request.hasValue = 0;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent = BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HasHUDMessagesEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -5973,21 +5973,21 @@ namespace ns_BSTOptional_ShowHUDMessageEvent_ClearValue {
 void BSFixedString_dtor(void* string);  // BSFixedString's destructor (releases the handle)
 
 // src: reasoned name. An optional pair of BSFixedStrings: the strings, then the flag at +0x18.
-struct OptionalStringPairF18 {
+struct BSTOptional_ShowHUDMessageEvent {
     void* first;           // 00 (a BSFixedString)
     void* second;          // 08 (a BSFixedString)
     char unk10[0x8];
-    bool present;          // 18
+    bool hasValue;          // 18
 };
 
 // src: reasoned name (one instance of an optional reset template). Releases both strings (second first) and
 // clears the flag.
-void BSTOptional_ShowHUDMessageEvent_ClearValue(OptionalStringPairF18* optional)
+void BSTOptional_ShowHUDMessageEvent_ClearValue(BSTOptional_ShowHUDMessageEvent* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         BSFixedString_dtor(&optional->second);
         BSFixedString_dtor(&optional->first);
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTOptional_ShowHUDMessageEvent_ClearValue
@@ -6014,25 +6014,25 @@ void BSTOptional_BSFixedString_ClearValue(NiAVObject* apArg1)
 // @f4 0x140a44510  bscore/BSTValueEvent.h:392
 namespace ns_BSTValueEventSource_CanDisplayNextHUDMessage_ClearValue {
 
-struct StateEventSource
+struct BSTValueEventSource_CanDisplayNextHUDMessage
 {
     void* eventSourceVtable;
-    uint8_t eventValue;
-    bool hasEventValue;
-    BSSpinLock eventLock;
+    uint8_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
+    BSSpinLock DataLock;
 
     void BSTValueEventSource_CanDisplayNextHUDMessage_ClearValue();
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
-void BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent(StateEventSource* source);
+void BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent(BSTValueEventSource_CanDisplayNextHUDMessage* source);
 
-void StateEventSource::BSTValueEventSource_CanDisplayNextHUDMessage_ClearValue()
+void BSTValueEventSource_CanDisplayNextHUDMessage::BSTValueEventSource_CanDisplayNextHUDMessage_ClearValue()
 {
-    BSSpinLock* lock = &eventLock;
+    BSSpinLock* lock = &DataLock;
     BSSpinLock_Lock(lock, 0);
-    if (hasEventValue)
-        hasEventValue = false;
+    if (OptionalValue_hasValue)
+        OptionalValue_hasValue = false;
     BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent(this);
     if (lock)
         lock->Unlock();
@@ -6067,23 +6067,23 @@ public:
 
 // src: reasoned name. A BSTValueEventSource<Event> seen as its fields: a 0x1-byte held value, its flag at
 // +0x9 and the lock at +0xc.
-struct ValueSourceFieldsF9LC {
+struct BSTValueEventSource_HasHUDMessagesEvent {
     void* vtable;            // 00
-    char value[0x1];        // 08
-    bool present;            // 9
+    char OptionalValue_AlignedBuffer[0x1];        // 08
+    bool OptionalValue_hasValue;            // 9
     char pada[0x2];     // a
-    BSSpinLock lock;         // c
+    BSSpinLock DataLock;         // c
 };
 
-void BSTValueEventSource_HasHUDMessagesEvent_BroadcastEvent(ValueSourceFieldsF9LC* source) throw();  // sends the (now empty) value to the sinks
+void BSTValueEventSource_HasHUDMessagesEvent_BroadcastEvent(BSTValueEventSource_HasHUDMessagesEvent* source) throw();  // sends the (now empty) value to the sinks
 
 // src: reasoned name (one instance of the BSTValueEventSource<Event> template; which event is not recorded where
 // it can be read). Under the lock, forgets the held value and tells the sinks.
-void BSTValueEventSource_HasHUDMessagesEvent_ClearValue(ValueSourceFieldsF9LC* source)
+void BSTValueEventSource_HasHUDMessagesEvent_ClearValue(BSTValueEventSource_HasHUDMessagesEvent* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->present) {
-        source->present = false;
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->OptionalValue_hasValue) {
+        source->OptionalValue_hasValue = false;
     }
     BSTValueEventSource_HasHUDMessagesEvent_BroadcastEvent(source);
 }
@@ -6119,14 +6119,14 @@ public:
 
 // src: reasoned name. An array of owning pointers whose block is at +0.
 struct OwnedSlotArray {
-    OwnedSlotObject** data;  // 00
+    OwnedSlotObject** pBuffer;  // 00
 };
 
 // src: reasoned name (one instance of a BSTArray template: destroys count items from the index on, here owning
 // pointers, so each one deletes its object).
 void BSTArray_DestructItems_BSGFxFunctionBase(OwnedSlotArray* array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    OwnedSlotObject** slot = array->data + aiStartIndex;
+    OwnedSlotObject** slot = array->pBuffer + aiStartIndex;
     if (aiCount) {
         uint64_t i = aiCount;
         do {
@@ -6146,40 +6146,40 @@ public:
     const char* data;
 };
 
-struct FixedStringPairSlot {
+struct BSTOptional_ShowHUDMessageEvent {
     BSFixedString first;   // 00
     BSFixedString second;  // 08
     uint64_t extra;        // 10
-    bool engaged;          // 18
+    bool hasValue;          // 18
 };
 
 // src: reasoned; no references found, so the placeholder name stays.
 // Destroys the two strings in place and marks the slot empty.
-void BSTOptional_ShowHUDMessageEvent_DestructValue(FixedStringPairSlot* slot)
+void BSTOptional_ShowHUDMessageEvent_DestructValue(BSTOptional_ShowHUDMessageEvent* slot)
 {
     slot->second.~BSFixedString();
     slot->first.~BSFixedString();
-    slot->engaged = false;
+    slot->hasValue = false;
 }
 }   // namespace ns_BSTOptional_ShowHUDMessageEvent_DestructValue
 
 // @f4 0x140a449f0  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_BSFixedString_DestructValue {
 // An object with a byte flag at +0x8.  src: reasoned name
-struct Object {
+struct BSTOptional_BSFixedString {
     char unknown000[0x8];
-    uint8_t flag;
+    uint8_t hasValue;
 
     void BSTOptional_BSFixedString_DestructValue();
 };
 
-void BSFixedString_dtor(Object* object);
+void BSFixedString_dtor(BSTOptional_BSFixedString* object);
 
 // Runs the shared step, then sets the flag to 0.
-void Object::BSTOptional_BSFixedString_DestructValue()
+void BSTOptional_BSFixedString::BSTOptional_BSFixedString_DestructValue()
 {
     BSFixedString_dtor(this);
-    flag = 0;
+    hasValue = 0;
 }
 }   // namespace ns_BSTOptional_BSFixedString_DestructValue
 
@@ -6214,10 +6214,10 @@ public:
 template <class Event>
 struct ValueEventSinkFields {
     void* vtable;                      // 00
-    OptionalEventValue<Event> value;   // 08
-    bool changed;                      // 0A
+    OptionalEventValue<Event> EventDataStruct_OptionalValue;   // 08
+    bool EventDataStruct_EventReceived;                      // 0A
     char pad0B;                        // 0B
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template for a one-byte event; which event this
@@ -6225,10 +6225,10 @@ struct ValueEventSinkFields {
 // one, checked under the sink's lock.
 bool BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent_HasValueAndValueIs(ValueEventSinkFields<uint8_t>* sink, const uint8_t* arVal)
 {
-    BSAutoSpinLock locker(&sink->lock);
+    BSAutoSpinLock locker(&sink->DataLock);
     bool same = false;
-    if (sink->value.present) {
-        same = sink->value.value == *arVal;
+    if (sink->EventDataStruct_OptionalValue.present) {
+        same = sink->EventDataStruct_OptionalValue.value == *arVal;
     }
     return same;
 }
@@ -7059,59 +7059,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent::BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent_Notify
 
@@ -7201,59 +7201,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName::BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_Notify
 
@@ -7343,59 +7343,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_Notify_ShowingFeaturedItemVaultBoyEvent(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Notify_ShowingFeaturedItemVaultBoyEvent(const UnknownEvent* arEvent)
+void BSTEventSource::BSTEventSource_Notify_ShowingFeaturedItemVaultBoyEvent(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_Notify_ShowingFeaturedItemVaultBoyEvent
 
@@ -7485,59 +7485,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_CanDisplayNextHUDMessage;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CanDisplayNextHUDMessage* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_CanDisplayNextHUDMessage {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_CanDisplayNextHUDMessage_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_CanDisplayNextHUDMessage_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CanDisplayNextHUDMessage::BSTEventSource_CanDisplayNextHUDMessage_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_CanDisplayNextHUDMessage_Notify
 
@@ -7627,59 +7627,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_HasHUDMessagesEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HasHUDMessagesEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_HasHUDMessagesEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_HasHUDMessagesEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_HasHUDMessagesEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HasHUDMessagesEvent::BSTEventSource_HasHUDMessagesEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_HasHUDMessagesEvent_Notify
 
@@ -7690,8 +7690,8 @@ extern "C" void BSTOptional_ShowHUDMessageEvent_SetValue(void* self, void* other
 extern "C" void BSFixedString_dtor(void* self);
 
 struct Lock {
-    uint32_t owningThread;
-    volatile long lockCount;
+    uint32_t OwningThread;
+    volatile long uiLockCount;
 };
 
 struct Cls {
@@ -7720,14 +7720,14 @@ extern "C" void BSTValueEventSink_HUDMessageDisplayDataEvent_OnEventReceived(Cls
     }
     self->unk28 = 1;
     if (lock != nullptr) {
-        long count = lock->lockCount;
+        long count = lock->uiLockCount;
         long next = count - 1;
         if (next == 0) {
-            lock->owningThread = static_cast<uint32_t>(next);
+            lock->OwningThread = static_cast<uint32_t>(next);
             _mm_mfence();
-            _InterlockedCompareExchange(&lock->lockCount, next, count);
+            _InterlockedCompareExchange(&lock->uiLockCount, next, count);
         } else {
-            _InterlockedDecrement(&lock->lockCount);
+            _InterlockedDecrement(&lock->uiLockCount);
         }
     }
 }
@@ -7767,12 +7767,12 @@ struct OptionalOneString {
 };
 
 // src: reasoned name. A value-event sink holding one optional string, seen as its fields.
-struct OneStringSinkFields {
+struct BSTValueEventSink_HUDQuestVaultBoySwfName {
     void* vtable;             // 00
-    OptionalOneString value;  // 08
-    bool changed;             // 18
+    OptionalOneString EventDataStruct_OptionalValue;  // 08
+    bool EventDataStruct_EventReceived;             // 18
     char pad19[7];            // 19
-    BSSpinLock lock;          // 20
+    BSSpinLock DataLock;          // 20
 };
 
 void BSFixedString_operator_assign(void* string, const void* other) throw();  // the string's assignment
@@ -7782,10 +7782,10 @@ void BSFixedString_dtor(void* string) throw();                     // the string
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template; which event is not recorded where it
 // can be read). Under the lock, takes the value sent (or forgets the held one when the event has none) and marks
 // it changed.
-void BSTValueEventSink_HUDQuestVaultBoySwfName_OnEventReceived(OneStringSinkFields* sink, const OptionalOneString* arRHS)
+void BSTValueEventSink_HUDQuestVaultBoySwfName_OnEventReceived(BSTValueEventSink_HUDQuestVaultBoySwfName* sink, const OptionalOneString* arRHS)
 {
-    BSAutoSpinLock locker(&sink->lock);
-    OptionalOneString* held = &sink->value;
+    BSAutoSpinLock locker(&sink->DataLock);
+    OptionalOneString* held = &sink->EventDataStruct_OptionalValue;
     if (arRHS != held) {
         if (arRHS->present) {
             if (held->present) {
@@ -7799,7 +7799,7 @@ void BSTValueEventSink_HUDQuestVaultBoySwfName_OnEventReceived(OneStringSinkFiel
             held->present = false;
         }
     }
-    sink->changed = true;
+    sink->EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_HUDQuestVaultBoySwfName_OnEventReceived
 
@@ -7834,10 +7834,10 @@ public:
 template <class Event>
 struct ValueEventSinkFields {
     void* vtable;                      // 00
-    OptionalEventValue<Event> value;   // 08
-    bool changed;                      // 0A
+    OptionalEventValue<Event> EventDataStruct_OptionalValue;   // 08
+    bool EventDataStruct_EventReceived;                      // 0A
     char pad0B;                        // 0B
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 // src: RTTI (ShowingFeaturedItemVaultBoyEvent): the event; its value is one byte.
@@ -7850,9 +7850,9 @@ public:
 // sent and marks it changed, under the sink's lock.
 void BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent_OnEventReceived(ValueEventSinkFields<ShowingFeaturedItemVaultBoyEvent>* sink, const OptionalEventValue<ShowingFeaturedItemVaultBoyEvent>* arRHS)
 {
-    BSAutoSpinLock locker(&sink->lock);
-    sink->value = *arRHS;
-    sink->changed = true;
+    BSAutoSpinLock locker(&sink->DataLock);
+    sink->EventDataStruct_OptionalValue = *arRHS;
+    sink->EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent_OnEventReceived
 
@@ -8728,22 +8728,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_ClearHUDMessagesEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_ClearHUDMessagesEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_ClearHUDMessagesEvent_RegisterSink(BSTEventSource_ClearHUDMessagesEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -8773,19 +8773,19 @@ void BSTEventSource_ClearHUDMessagesEvent_RegisterSink(EventSinkLists* source, v
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_ClearHUDMessagesEvent_RegisterSink
@@ -8818,22 +8818,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_RegisterSink_CanDisplayNextHUDMessage(EventSinkLists* source, void* pSink)
+void BSTEventSource_RegisterSink_CanDisplayNextHUDMessage(BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -8863,19 +8863,19 @@ void BSTEventSource_RegisterSink_CanDisplayNextHUDMessage(EventSinkLists* source
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_RegisterSink_CanDisplayNextHUDMessage
@@ -8908,22 +8908,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent_RegisterSink(BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -8953,19 +8953,19 @@ void BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent_RegisterSink(EventS
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent_RegisterSink
@@ -8998,22 +8998,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_HUDMessageDisplayDataEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_HUDMessageDisplayDataEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_HUDMessageDisplayDataEvent_RegisterSink(BSTEventSource_HUDMessageDisplayDataEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -9043,19 +9043,19 @@ void BSTEventSource_HUDMessageDisplayDataEvent_RegisterSink(EventSinkLists* sour
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_HUDMessageDisplayDataEvent_RegisterSink
@@ -9088,22 +9088,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_HUDQuestVaultBoySwfName
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_HUDQuestVaultBoySwfName_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_HUDQuestVaultBoySwfName_RegisterSink(BSTEventSource_HUDQuestVaultBoySwfName* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -9133,10 +9133,10 @@ void BSTEventSource_HUDQuestVaultBoySwfName_RegisterSink(EventSinkLists* source,
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_HUDQuestVaultBoySwfName_RegisterSink
 
@@ -9168,22 +9168,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_ShowingFeaturedItemVaultBoyEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_ShowingFeaturedItemVaultBoyEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_ShowingFeaturedItemVaultBoyEvent_RegisterSink(BSTEventSource_ShowingFeaturedItemVaultBoyEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -9213,10 +9213,10 @@ void BSTEventSource_ShowingFeaturedItemVaultBoyEvent_RegisterSink(EventSinkLists
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ShowingFeaturedItemVaultBoyEvent_RegisterSink
 
@@ -9415,16 +9415,16 @@ inline void ConstructCopy(ShowHUDMessageEvent* self, const ShowHUDMessageEvent* 
 }
 
 // src: reasoned name. An optional value with its flag at +0x18.
-struct Optional_SetValue_s0_s8_110_111_112 {
+struct BSTOptional_ShowHUDMessageEvent {
     ShowHUDMessageEvent value;  // 00
-    bool present;  // 18
+    bool hasValue;  // 18
 };
 
 // src: reasoned name (one instance of an optional template, written out). Assigns the value member by member when
 // one is held; otherwise constructs it member by member and marks it held.
-void BSTOptional_ShowHUDMessageEvent_SetValue(Optional_SetValue_s0_s8_110_111_112* optional, const ShowHUDMessageEvent* arValue)
+void BSTOptional_ShowHUDMessageEvent_SetValue(BSTOptional_ShowHUDMessageEvent* optional, const ShowHUDMessageEvent* arValue)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         BSFixedString_operator_assign(&optional->value.MessageText, &arValue->MessageText);
         BSFixedString_operator_assign(&optional->value.SoundName, &arValue->SoundName);
         optional->value.CanBeThrottled = arValue->CanBeThrottled;
@@ -9432,7 +9432,7 @@ void BSTOptional_ShowHUDMessageEvent_SetValue(Optional_SetValue_s0_s8_110_111_11
         optional->value.IsRadioMessage = arValue->IsRadioMessage;
     } else {
         ConstructCopy(&optional->value, arValue);
-        optional->present = true;
+        optional->hasValue = true;
     }
 }
 }   // namespace ns_BSTOptional_ShowHUDMessageEvent_SetValue
@@ -9468,27 +9468,27 @@ typedef volatile long vlong;
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, int kind);
 extern "C" void BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent(void* obj);
 
-struct CachedByteOwner
+struct BSTValueEventSource_CanDisplayNextHUDMessage
 {
     char       unk00[8];
-    uint8_t    value;
-    bool       flag;
+    uint8_t    OptionalValue_AlignedBuffer;
+    bool       OptionalValue_hasValue;
     char       pad[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
-bool BSTValueEventSource_CanDisplayNextHUDMessage_SetValueIfDifferent(CachedByteOwner* self, const uint8_t* arValue)
+bool BSTValueEventSource_CanDisplayNextHUDMessage_SetValueIfDifferent(BSTValueEventSource_CanDisplayNextHUDMessage* self, const uint8_t* arValue)
 {
-    BSSpinLock* lock = &self->lock;
+    BSSpinLock* lock = &self->DataLock;
     BSSpinLock_Lock(lock, 0);
 
-    int same = self->flag && self->value == *arValue;
+    int same = self->OptionalValue_hasValue && self->OptionalValue_AlignedBuffer == *arValue;
     bool changed = !(unsigned char)same;
     if (changed)
     {
-        self->value = *arValue;
-        if (!self->flag)
-            self->flag = true;
+        self->OptionalValue_AlignedBuffer = *arValue;
+        if (!self->OptionalValue_hasValue)
+            self->OptionalValue_hasValue = true;
         BSTValueEventSource_CanDisplayNextHUDMessage_BroadcastEvent(self);
     }
 
@@ -9576,11 +9576,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -9590,25 +9590,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_ClearHUDMessagesEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_ClearHUDMessagesEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_ClearHUDMessagesEvent_UnregisterSink
 
@@ -9677,11 +9677,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -9691,25 +9691,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_CanDisplayNextHUDMessage(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_CanDisplayNextHUDMessage(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_UnregisterSink_CanDisplayNextHUDMessage
 
@@ -9778,11 +9778,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -9792,25 +9792,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_HasHUDMessagesEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_HasHUDMessagesEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent_UnregisterSink
 
@@ -9825,27 +9825,27 @@ struct ListedObjectArray {
 };
 
 // A lock-guarded set of object lists.
-struct ObjectLists {
-    BSSpinLock lock;
-    ListedObjectArray activeObjects;
-    ListedObjectArray pendingObjects;
-    ListedObjectArray deferredObjects;
-    uint8_t deferring;
+struct BSTEventSource_HUDMessageDisplayDataEvent {
+    BSSpinLock mLock;
+    ListedObjectArray pSinksA;
+    ListedObjectArray pPendingRegistersA;
+    ListedObjectArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_BSTEventSink_HUDMessageDisplayDataEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_HUDMessageDisplayDataEvent_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
+void BSTEventSource_HUDMessageDisplayDataEvent_UnregisterSink(BSTEventSource_HUDMessageDisplayDataEvent* lists, ListedObject* pSink)
 {
     if (!pSink) {
         return;
     }
-    BSSpinLock_Lock(&lists->lock, NULL);
+    BSSpinLock_Lock(&lists->mLock, NULL);
 
     uint32_t index = 0xFFFFFFFF;
-    if (lists->deferring > 0) {
-        ListedObjectArray& deferred = lists->deferredObjects;
+    if (lists->cNotifying > 0) {
+        ListedObjectArray& deferred = lists->pPendingUnregistersA;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
@@ -9862,7 +9862,7 @@ void BSTEventSource_HUDMessageDisplayDataEvent_UnregisterSink(ObjectLists* lists
             }
         }
     } else {
-        ListedObjectArray& active = lists->activeObjects;
+        ListedObjectArray& active = lists->pSinksA;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
@@ -9873,7 +9873,7 @@ void BSTEventSource_HUDMessageDisplayDataEvent_UnregisterSink(ObjectLists* lists
         }
     }
 
-    ListedObjectArray& pending = lists->pendingObjects;
+    ListedObjectArray& pending = lists->pPendingRegistersA;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
         if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
@@ -9890,13 +9890,13 @@ void BSTEventSource_HUDMessageDisplayDataEvent_UnregisterSink(ObjectLists* lists
         --pending.base.size;
     }
 
-    uint32_t lockCount = lists->lock.lockCount;
+    uint32_t lockCount = lists->mLock.lockCount;
     if (lockCount - 1 == 0) {
-        lists->lock.owningThread = 0;
+        lists->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
     } else {
-        _InterlockedDecrement((long*)&lists->lock.lockCount);
+        _InterlockedDecrement((long*)&lists->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_HUDMessageDisplayDataEvent_UnregisterSink
@@ -9966,11 +9966,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -9980,25 +9980,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_HUDQuestVaultBoySwfName(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_HUDQuestVaultBoySwfName(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_HUDQuestVaultBoySwfName_UnregisterSink
 
@@ -10067,11 +10067,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -10081,25 +10081,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_ShowingFeaturedItemVaultBoyEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_ShowingFeaturedItemVaultBoyEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_ShowingFeaturedItemVaultBoyEvent_UnregisterSink
 

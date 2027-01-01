@@ -340,13 +340,13 @@ ENUM_FORM_ID GetBGSTransformFactoryFormID(const IFormFactory*)
 struct Object
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pName; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
 uint64_t ConcreteFormFactory_BGSTransform_7_GetFormName(const Object* object)
 {
-    return object->value;
+    return object->pName;
 }
 
 // @f4 0x1402e11a0  shared/formcomponents/TESForm.h:235
@@ -364,11 +364,11 @@ OBJECT_CATEGORY_TYPE GetBGSTransformFactoryObjectCategory(const IFormFactory*)
 // @f4 0x1402e11b0  shared/formcomponents/TESForm.h:233
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
 void* ConcreteObjectFormFactory_BGSTransform_7_112_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+    return self->pName;
 }
 
 // @f4 0x1402e11c0  shared/formcomponents/TESForm.h:234

@@ -37,10 +37,10 @@ namespace Movement
         {
             for (int i = 0; i < 7; ++i)
                 for (int j = 0; j < 4; ++j)
-                    fSpeeds[i][j] = 0.0f;
+                    Speeds[i][j] = 0.0f;
         }
 
-        float fSpeeds[7][4];   // name is a guess
+        float Speeds[7][4];   // name is a guess
     };
 }
 
@@ -126,7 +126,7 @@ class MovementAgent
 public:
     virtual ~MovementAgent();
 
-    unsigned int uiUnknown08;          // meaning unknown
+    unsigned int uiRefCount;          // meaning unknown
     IMovementState* pMovementState;    // 0x10
 };
 
@@ -169,7 +169,7 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(MovementHandlerAgentUpdateD
 
         Movement::MaxSpeeds maxSpeeds;
         pMovementState->DoGetCurrentMaxSpeeds(maxSpeeds);
-        float fmaxSpeedC = maxSpeeds.fSpeeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
+        float fmaxSpeedC = maxSpeeds.Speeds[Movement::MaxSpeeds::DIRECTION_FORWARD][Movement::MaxSpeeds::SPEED_RUN];
         float fGain = pMovementState->DoGetFlightAngleGain();
         fGain = MovementUtils::CalcTimeDeltaAdjustedGain(fGain, arUpdateData.rUpdateData.fTimeDelta);
         float fSpeedScale = pMovementState->GetMovementSpeed();

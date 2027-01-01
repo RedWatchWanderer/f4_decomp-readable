@@ -25,7 +25,7 @@ public:
     virtual ~hkbNode();
 
     char unk08[0x30 - 0x08];
-    uint64_t flags;   // 30
+    uint64_t m_userData;   // 30
     char unk38[0x50 - 0x38];
 };
 
@@ -69,7 +69,7 @@ public:
 
 BSDistTriggerModifier::BSDistTriggerModifier() : hkbModifier(0x6b), distances(0)
 {
-    flags |= 1;
+    m_userData |= 1;
 }
 }   // namespace ns_BSDistTriggerModifier_ctor
 

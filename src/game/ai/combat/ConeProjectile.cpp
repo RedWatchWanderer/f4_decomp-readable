@@ -140,7 +140,7 @@ public:
     uint64_t unk278;
     uint8_t pad280[0x10];
     uint64_t spCollisionShape_m_pntr;
-    ArrWrap arr298;
+    ArrWrap Collisions;
 };
 
 ConeProjectile::ConeProjectile()
@@ -148,7 +148,7 @@ ConeProjectile::ConeProjectile()
     , unk270(0)
     , unk278(0)
     , spCollisionShape_m_pntr(0)
-    , arr298()
+    , Collisions()
 {
     formType = 0x47;
 }
@@ -271,7 +271,7 @@ struct ConeProjectile
 
 struct Object2
 {
-    void* m0;
+    void* pBuffer;
     uint8_t pad8[0x8];
     int m10;
 };
@@ -321,11 +321,11 @@ void ConeProjectile_dtor(ConeProjectile* apArg1)
     (&apArg1->m58)[0] = ConeProjectile_vftable_ActorValueOwner;
     TESObjectREFR_Predestroy(apArg1);
     Object2* sub = (Object2*)&apArg1->m298;
-    if (sub->m0 != 0)
+    if (sub->pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);
         (&sub->m10)[0] = 0;
-        if (sub->m0 != 0)
+        if (sub->pBuffer != 0)
         {
             BSTArrayHeapAllocator_Deallocate(sub);
             (&sub->m10)[0] = 0;
@@ -509,11 +509,11 @@ void BGSLoadGameBuffer_LoadDataEndian(ConeProjectileLoadBuffer* buffer, void* da
 // src: RTTI (.?AVConeProjectile@@, a Projectile); fields from this function
 struct ConeProjectileLoadView {
     uint8_t unk000[0x270];
-    uint32_t unk270;      // 270
-    uint32_t unk274;      // 274
-    uint32_t unk278;      // 278
-    uint32_t unk27C;      // 27C
-    float unk280[3];      // 280 (three floats read as one 12-byte block of 4-byte elements)
+    uint32_t eImpactResult;      // 270
+    uint32_t fEnvironmentTimer;      // 274
+    uint32_t fConeAngleTangent;      // 278
+    uint32_t fInitialCollisionSphereRadius;      // 27C
+    float Origin[3];      // 280 (three floats read as one 12-byte block of 4-byte elements)
 };
 
 void Projectile_LoadGame(ConeProjectileLoadView* projectile, ConeProjectileLoadBuffer* buffer);  // the base projectile's load
@@ -523,11 +523,11 @@ void Projectile_LoadGame(ConeProjectileLoadView* projectile, ConeProjectileLoadB
 void ConeProjectile_LoadGame(ConeProjectileLoadView* projectile, ConeProjectileLoadBuffer* buffer)
 {
     Projectile_LoadGame(projectile, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->unk270, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->unk278, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->unk27C, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->unk274, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, projectile->unk280, sizeof(projectile->unk280), 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->eImpactResult, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->fConeAngleTangent, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->fInitialCollisionSphereRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->fEnvironmentTimer, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, projectile->Origin, sizeof(projectile->Origin), 4);
 }
 
 // @f4 0x140fa7eb0  game/ai/combat/ConeProjectile.cpp:615
@@ -976,21 +976,21 @@ struct ConeProjectile {
     uint32_t fInitialCollisionSphereRadius;
 };
 
-struct LocalCls {
+struct BGSProjectile {
     uint8_t unk00[0x120];
-    float f120;
-    uint32_t u124;
+    float Data_fConeSpread;
+    uint32_t Data_fCollisionRadius;
 };
 
 extern "C" void ConeProjectile_InitializeCollisionRadiusData(ConeProjectile* self)
 {
-    LocalCls* pprojectileBase = static_cast<LocalCls*>(Projectile_GetProjectileBase(self));
+    BGSProjectile* pprojectileBase = static_cast<BGSProjectile*>(Projectile_GetProjectileBase(self));
     float v = 0.0f;
-    if (pprojectileBase->f120 > 0.0f) {
-        v = tanf_2(pprojectileBase->f120 * DEG_TO_RAD_ConeProjectile);
+    if (pprojectileBase->Data_fConeSpread > 0.0f) {
+        v = tanf_2(pprojectileBase->Data_fConeSpread * DEG_TO_RAD_ConeProjectile);
     }
     self->fConeAngleTangent = v;
-    self->fInitialCollisionSphereRadius = pprojectileBase->u124;
+    self->fInitialCollisionSphereRadius = pprojectileBase->Data_fCollisionRadius;
 }
 }   // namespace ns_ConeProjectile_InitializeCollisionRadiusData
 

@@ -62,7 +62,7 @@ class TESCondition;
 class BGSEntryPointPerkEntry : public BGSPerkEntry
 {
 public:
-    BGSEntryPointPerkEntry() : unk18(0), pConditionsArray(0), pParent(0)
+    BGSEntryPointPerkEntry() : pFunctionData(0), pConditionsArray(0), pParent(0)
     {
         unk10 = 0;
         Data_cNumConditions = 0;
@@ -70,7 +70,7 @@ public:
 
     uint16_t unk10;  // 0x10
     uint8_t Data_cNumConditions;   // 0x12
-    BGSEntryPointFunctionData* unk18;     // 0x18
+    BGSEntryPointFunctionData* pFunctionData;     // 0x18
     TESCondition* pConditionsArray;     // 0x20
     BGSPerk* pParent;     // 0x28
 };

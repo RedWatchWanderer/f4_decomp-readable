@@ -79,5 +79,5 @@ unsigned __int64 fielde8;
 unsigned __int64 fieldf0;
 unsigned __int64 fieldf8;
 };
-struct hclObjectSpaceSkinPOperator:hclObjectSpaceSkinOperator_dtor_ {Array<Entry128> first;Array<Entry256> second;virtual ~hclObjectSpaceSkinPOperator();};
-hclObjectSpaceSkinPOperator::~hclObjectSpaceSkinPOperator(){second.Clear(hkContainerHeapAllocator_s_alloc);first.Clear(hkContainerHeapAllocator_s_alloc);}
+struct hclObjectSpaceSkinPOperator:hclObjectSpaceSkinOperator_dtor_ {Array<Entry128> m_localPs;Array<Entry256> m_localUnpackedPs;virtual ~hclObjectSpaceSkinPOperator();};
+hclObjectSpaceSkinPOperator::~hclObjectSpaceSkinPOperator(){m_localUnpackedPs.Clear(hkContainerHeapAllocator_s_alloc);m_localPs.Clear(hkContainerHeapAllocator_s_alloc);}

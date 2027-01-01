@@ -25,12 +25,12 @@ public:
     void SetLocationName(const char* value);
 
     uint8_t pad00[0x8];
-    BGSLocalizedString bGSLocalizedString;
+    BGSLocalizedString LocationName_strFullName;
 };
 
 // Forwards to the bGSLocalizedString in memory context 98.  src: modding community (Buffout 4 PDB)
 void MapMarkerData::SetLocationName(const char* apName)
 {
     MemoryContextScope context(98);
-    bGSLocalizedString.SetString(apName);
+    LocationName_strFullName.SetString(apName);
 }

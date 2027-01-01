@@ -78,7 +78,7 @@ namespace ns_ActorUtils_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -90,11 +90,11 @@ bool ActorUtils_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -236,29 +236,29 @@ uint8_t ActorUtils_IsRobot(layout::TESObjectREFR* arActor)
 
 // @f4 0x140ca54b0  game/misc/ActorUtils.cpp:102
 namespace ns_ActorUtils_HasStimpaks {
-struct TrackedForm;
+struct TESForm;
 
 // Virtual table of the tracked form; only the slot used here is named.
 struct TrackedFormVtbl {
     void* earlierSlots[46];
-    bool (*IsActive)(TrackedForm* form); // 170
+    bool (*IsActive)(TESForm* form); // 170
 };
 
 // The globally tracked form.
-struct TrackedForm {
+struct TESForm {
     TrackedFormVtbl* vtable; // 00
     uint8_t unk08[0xc];               // 08
-    uint32_t formID;                  // 14
+    uint32_t iFormID;                  // 14
 };
 
-extern TrackedForm* StimpakObject_pForm;
+extern TESForm* StimpakObject_pForm;
 bool TESObjectREFR_HasObjectId(void* owner, uint32_t formID, void* extra);
 
 // src: reasoned name (the tracked form is active and known to the owner)
 bool IsTrackedFormActiveForOwner(void* arActor)
 {
-    TrackedForm* pstimpak = StimpakObject_pForm;
-    if (pstimpak && pstimpak->vtable->IsActive(pstimpak) && TESObjectREFR_HasObjectId(arActor, pstimpak->formID, 0)) {
+    TESForm* pstimpak = StimpakObject_pForm;
+    if (pstimpak && pstimpak->vtable->IsActive(pstimpak) && TESObjectREFR_HasObjectId(arActor, pstimpak->iFormID, 0)) {
         return true;
     }
     return false;
@@ -1061,16 +1061,16 @@ extern "C" void BSTArray_BGSKeyword_BSTArrayHeapAllocator_ForEach_lambda_006c069
 extern "C" uint8_t BGSKeyword_pTypedKeywordsA;
 
 struct Cls {
-    void* ptr;
-    void* out;
+    void* arActor;
+    void* preturnKeyword;
 };
 
 extern "C" void* ActorUtils_GetKeywordForType(void* arActor, int aeType)
 {
     void* result = nullptr;
     Cls local;
-    local.ptr = arActor;
-    local.out = &result;
+    local.arActor = arActor;
+    local.preturnKeyword = &result;
     if (aeType < BGSKeyword::TYPE_COUNT) {
         uint8_t* table = &BGSKeyword_pTypedKeywordsA + static_cast<int64_t>(aeType) * 0x18;
         BSTArray_BGSKeyword_BSTArrayHeapAllocator_ForEach_lambda_006c0694(table, &local);
@@ -1123,11 +1123,11 @@ class ActorKeywordForm : public ActorBelowKeywords, public KeywordFormInterface 
 
 struct FindOwnedKeyword {
     Actor *pActor;
-    BGSKeyword **ppFound;
+    BGSKeyword **preturnKeyword;
     BSContainer::ForEachResult operator()(BGSKeyword *apKeyword) const
     {
         if (apKeyword && apKeyword->GetFormEditorID() && reinterpret_cast<ActorKeywordForm *>(pActor)->HasKeyword(apKeyword, nullptr)) {
-            *ppFound = apKeyword;
+            *preturnKeyword = apKeyword;
             return BSContainer::Stop;
         }
         return BSContainer::Continue;
@@ -1266,11 +1266,11 @@ extern BSTArray<BGSKeyword *, BSTArrayHeapAllocator> BGSKeyword_pTypedKeywordsA_
 
 struct FindOwnedKeyword {
     Actor *pActor;
-    BGSKeyword **ppFound;
+    BGSKeyword **preturnKeyword;
     BSContainer::ForEachResult operator()(BGSKeyword *apKeyword) const
     {
         if (apKeyword && apKeyword->GetFormEditorID() && pActor->HasKeyword(apKeyword, 0)) {
-            *ppFound = apKeyword;
+            *preturnKeyword = apKeyword;
             return BSContainer::Stop;
         }
         return BSContainer::Continue;
@@ -1330,7 +1330,7 @@ bool ActorUtils::ChangeAnimFlavor(Actor &arActor, const BGSKeyword *apKeyword)
 namespace ns_ActorUtils_CanAlterActorValue {
 struct ActorValueInfo;
 struct Actor;
-struct Object3;
+struct ActorValue;
 
 struct ActorValueInfo
 {
@@ -1535,15 +1535,15 @@ struct Actor
     virtual unsigned char IsDead(unsigned char);
 };
 
-struct Object3
+struct ActorValue
 {
     uint8_t pad0[0x128];
-    void* m128; // +0x128
+    void* pLEFT_MOBILITY_CONDITION; // +0x128
     uint8_t pad130[0xd8];
-    void* m208; // +0x208
+    void* pRIGHT_MOBILITY_CONDITION; // +0x208
 };
 
-Object3* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 unsigned char ActorUtils_IsConditionDismembered(void*, void*);
 
 bool ActorUtils_CanAlterActorValue(Actor& arActor, ActorValueInfo* arInfo)
@@ -1552,11 +1552,11 @@ bool ActorUtils_CanAlterActorValue(Actor& arActor, ActorValueInfo* arInfo)
     {
         if (arActor.IsDead(1) == 0)
         {
-            if (arInfo != BSTSingletonImplicit_ActorValue_QInstance()->m128 && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->m208)
+            if (arInfo != BSTSingletonImplicit_ActorValue_QInstance()->pLEFT_MOBILITY_CONDITION && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->pRIGHT_MOBILITY_CONDITION)
             {
                 return ((ActorUtils_IsConditionDismembered(&arActor, arInfo)) == 0);
             }
-            if ((ActorUtils_IsConditionDismembered(&arActor, BSTSingletonImplicit_ActorValue_QInstance()->m128)) != 0 || (ActorUtils_IsConditionDismembered(&arActor, BSTSingletonImplicit_ActorValue_QInstance()->m208)) != 0)
+            if ((ActorUtils_IsConditionDismembered(&arActor, BSTSingletonImplicit_ActorValue_QInstance()->pLEFT_MOBILITY_CONDITION)) != 0 || (ActorUtils_IsConditionDismembered(&arActor, BSTSingletonImplicit_ActorValue_QInstance()->pRIGHT_MOBILITY_CONDITION)) != 0)
             {
                 return false;
             }
@@ -1579,7 +1579,7 @@ struct Actor
 struct Limb
 {
     uint8_t unk00[0x24];
-    uint8_t limb;
+    uint8_t cLimb;
 };
 
 struct ExtraDismemberedLimbs
@@ -1621,7 +1621,7 @@ bool ActorUtils_IsConditionDismembered(Actor* arActor, const void* arCondition)
                 for (uint32_t i = 0; i < pdismemberedLimbs->DismemberedLimbs_iSize && !found; ++i)
                 {
                     Limb* limb = pdismemberedLimbs->DismemberedLimbs_pBuffer[i];
-                    Match* match = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, limb->limb);
+                    Match* match = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, limb->cLimb);
                     found = match != 0 && match->bound == arCondition;
                 }
             }
@@ -1782,13 +1782,13 @@ namespace ns_ActorUtils_FixupCollisionForLandedFlyingActor {
 
 extern __m128 vHk2BSScaleSC_ActorUtils;
 
-struct MoveFlags
+struct bhkCharacterController_CheckGoodType
 {
-    unsigned char a;
-    unsigned char b;
-    unsigned char c;
-    unsigned char d;
-    unsigned char e;
+    unsigned char bCheckDangerous;
+    unsigned char bCheckActors;
+    unsigned char bCheckGround;
+    unsigned char bCheckEnvironment;
+    unsigned char bUseHitToleranceCheck;
 };
 
 struct MoveController
@@ -1802,7 +1802,7 @@ public:
     bool ActorUtils_FixupCollisionForLandedFlyingActor();
     bool Actor_DoesFly();
     Actor* Actor_GetCharController();
-    bool bhkCharacterController_CheckGoodPos(__m128* a_position, MoveFlags* a_flags, int a_unk);
+    bool bhkCharacterController_CheckGoodPos(__m128* a_position, bhkCharacterController_CheckGoodType* a_flags, int a_unk);
 
     virtual void Unk_00();
     virtual void GetFormComponentType();
@@ -1868,12 +1868,12 @@ bool Actor::ActorUtils_FixupCollisionForLandedFlyingActor()
     if (Actor_DoesFly()) {
         Actor* actor = Actor_GetCharController();
         if (actor && actor->controller.hknpCharacterContext_getState() == hknpCharacterState::HK_CHARACTER_ON_GROUND) {
-            MoveFlags checkParam;
-            checkParam.a = 0;
-            checkParam.b = 0;
-            checkParam.c = 1;
-            checkParam.d = 1;
-            checkParam.e = 0;
+            bhkCharacterController_CheckGoodType checkParam;
+            checkParam.bCheckDangerous = 0;
+            checkParam.bCheckActors = 0;
+            checkParam.bCheckGround = 1;
+            checkParam.bCheckEnvironment = 1;
+            checkParam.bUseHitToleranceCheck = 0;
             __m128 position;
             actor->GetPositionImpl(&position, true);
             __m128 controllerPos = _mm_mul_ps(vHk2BSScaleSC_ActorUtils, position);
@@ -2064,17 +2064,17 @@ public:
     virtual void SetBaseActorValue(void* target, float amount);
 };
 
-struct Source
+struct BGSDamageType
 {
     char pad00[0x20];
-    void* target; // +0x20
+    void* kData_pResistance; // +0x20
 
     void* QTarget() const;
 };
 
-inline void* Source::QTarget() const
+inline void* BGSDamageType::QTarget() const
 {
-    return target;
+    return kData_pResistance;
 }
 
 struct Manager
@@ -2085,17 +2085,17 @@ struct Manager
 
 struct Owner
 {
-    Manager* manager; // +0x0
+    Manager* arActor; // +0x0
 
-    int operator()(Source* apDamageType, int aiValue);
+    int operator()(BGSDamageType* apDamageType, int aiValue);
 };
 
 // src: PC_PDB_2019 0x140ca7560
-int Owner::operator()(Source* apDamageType, int aiValue)
+int Owner::operator()(BGSDamageType* apDamageType, int aiValue)
 {
     void* target = apDamageType ? apDamageType->QTarget() : NULL;
     if (target && aiValue)
-        manager->handler.SetBaseActorValue(target, (float)aiValue);
+        arActor->handler.SetBaseActorValue(target, (float)aiValue);
     return true;
 }
 }   // namespace ns_ActorUtils_lambda_5dbedc48_operator_call
@@ -2121,16 +2121,16 @@ extern "C" void ActorEquipManager_UnequipSlot(void* a, void* b, void* c, bool d,
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 struct Cls {
-    void* unk00;
-    void* unk08;
+    void* arCondition;
+    void* arActor;
 };
 
 extern "C" uint32_t ActorUtils_lambda_f91bca49_operator_call(Cls* self, void* arEquippedItem)
 {
     void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arEquippedItem) + 0x10);
-    void* rdx = self->unk00;
+    void* rdx = self->arCondition;
     if (BGSEquipSlot_ConditionRequired(rdi, rdx)) {
-        ActorEquipManager_UnequipSlot(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, self->unk08, rdi, true, false);
+        ActorEquipManager_UnequipSlot(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, self->arActor, rdi, true, false);
         return 0;
     }
     return 1;
@@ -2139,7 +2139,7 @@ extern "C" uint32_t ActorUtils_lambda_f91bca49_operator_call(Cls* self, void* ar
 
 // @f4 0x140ca7670  game/misc/ActorUtils.cpp:680
 namespace ns_ActorUtils_lambda_1d0727b0_operator_call {
-struct Resolver;
+struct TESObjectWEAP_InstanceData;
 
 struct Node
 {
@@ -2230,94 +2230,94 @@ struct Node
     virtual void unk2a0();
     virtual void unk2a8();
     virtual void unk2b0();
-    virtual Resolver* unk2b8();
+    virtual TESObjectWEAP_InstanceData* unk2b8();
 
     uint8_t unk08Bytes[0x12];
-    uint8_t kind;
+    uint8_t cFormType;
 };
 
-struct Context
+struct BGSInventoryItem
 {
-    Node* node;
+    Node* pObject;
 };
 
 struct Source
 {
-    void* unk00;
+    void* arActor;
 };
 
-struct Info
+struct BGSInventoryItem_GetEquippedStackFunctor
 {
-    void* unk00;
+    void* pFoundStack;
     union {
         uint16_t unk08;
         void* unk08Ptr;
     };
-    Node* unk10;
-    void* unk18;
+    Node* pObject;
+    void* pEquipSlot;
 };
 
-struct Resolver
+struct TESObjectWEAP_InstanceData
 {
     uint64_t unk00[7];
-    void* unk38;
+    void* pEquipSound;
     uint64_t unk40[0xf];
-    void* unkB8;
+    void* pActorValuesA;
 };
 
-void BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor(Context* context, Info* info);
-Resolver* BGSInventoryItem_GetInstanceData(Context* context, uint16_t index);
-void BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(Info* info, void* target);
-void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(Info* info, void* target);
+void BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor(BGSInventoryItem* context, BGSInventoryItem_GetEquippedStackFunctor* info);
+TESObjectWEAP_InstanceData* BGSInventoryItem_GetInstanceData(BGSInventoryItem* context, uint16_t index);
+void BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(BGSInventoryItem_GetEquippedStackFunctor* info, void* target);
+void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(BGSInventoryItem_GetEquippedStackFunctor* info, void* target);
 
-int ActorUtils_lambda_1d0727b0_operator_call(Source* source, Context* context)
+int ActorUtils_lambda_1d0727b0_operator_call(Source* source, BGSInventoryItem* context)
 {
-    Node* pobj = context->node;
+    Node* pobj = context->pObject;
     if (pobj == 0)
         return 1;
 
-    Info func;
+    BGSInventoryItem_GetEquippedStackFunctor func;
     bool flag;
 
-    uint8_t kind = pobj->kind;
+    uint8_t kind = pobj->cFormType;
     if (kind == 0x1d)
     {
-        func.unk00 = 0;
+        func.pFoundStack = 0;
         func.unk08 = 0;
-        func.unk10 = pobj;
-        func.unk18 = 0;
+        func.pObject = pobj;
+        func.pEquipSlot = 0;
         BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor(context, &func);
 
-        Resolver* __restrict pinstanceData = BGSInventoryItem_GetInstanceData(context, func.unk08);
+        TESObjectWEAP_InstanceData* __restrict pinstanceData = BGSInventoryItem_GetInstanceData(context, func.unk08);
         if (pinstanceData == 0)
             pinstanceData = pobj->unk2b8();
 
         flag = true;
         if (pinstanceData != 0)
         {
-            func.unk00 = source->unk00;
+            func.pFoundStack = source->arActor;
             func.unk08Ptr = &flag;
-            BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(&func, pinstanceData->unk38);
+            BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(&func, pinstanceData->pEquipSound);
         }
     }
     else if (kind == 0x2b)
     {
-        func.unk00 = 0;
+        func.pFoundStack = 0;
         func.unk08 = 0;
-        func.unk10 = pobj;
-        func.unk18 = 0;
+        func.pObject = pobj;
+        func.pEquipSlot = 0;
         BGSInventoryItem_ForEachStack_BGSInventoryItem_GetEquippedStackFunctor(context, &func);
 
-        Resolver* __restrict pinstanceData = BGSInventoryItem_GetInstanceData(context, func.unk08);
+        TESObjectWEAP_InstanceData* __restrict pinstanceData = BGSInventoryItem_GetInstanceData(context, func.unk08);
         if (pinstanceData == 0)
             pinstanceData = pobj->unk2b8();
 
         flag = true;
         if (pinstanceData != 0)
         {
-            func.unk00 = source->unk00;
+            func.pFoundStack = source->arActor;
             func.unk08Ptr = &flag;
-            BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(&func, pinstanceData->unkB8);
+            BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(&func, pinstanceData->pActorValuesA);
         }
     }
 
@@ -2498,27 +2498,27 @@ struct ActorUtils_lambda_a2a3701d_operator_call_Inner {
 };
 
 struct ActorUtils_lambda_a2a3701d_operator_call_Outer {
-    ActorUtils_lambda_a2a3701d_operator_call_Inner* inner;
-    uint8_t* flag;
+    ActorUtils_lambda_a2a3701d_operator_call_Inner* arActor;
+    uint8_t* abEquip;
 };
 
-struct ActorUtils_lambda_a2a3701d_operator_call_Target {
+struct TESForm {
     uint8_t unk00[0x1a];
-    uint8_t type;
+    uint8_t cFormType;
 };
 
-typedef void (*ActorUtils_lambda_a2a3701d_operator_call_VFunc)(void*, int, ActorUtils_lambda_a2a3701d_operator_call_Target*, float);
+typedef void (*ActorUtils_lambda_a2a3701d_operator_call_VFunc)(void*, int, TESForm*, float);
 
-extern "C" int32_t ActorUtils_lambda_a2a3701d_operator_call(ActorUtils_lambda_a2a3701d_operator_call_Outer* self, ActorUtils_lambda_a2a3701d_operator_call_Target* apForm, uint32_t auiValue)
+extern "C" int32_t ActorUtils_lambda_a2a3701d_operator_call(ActorUtils_lambda_a2a3701d_operator_call_Outer* self, TESForm* apForm, uint32_t auiValue)
 {
-    if (apForm != nullptr && apForm->type == 0x62 && auiValue != 0) {
+    if (apForm != nullptr && apForm->cFormType == 0x62 && auiValue != 0) {
         float scale;
-        if (*self->flag != 0) {
+        if (*self->abEquip != 0) {
             scale = 1.0f;
         } else {
             scale = -1.0f;
         }
-        ActorUtils_lambda_a2a3701d_operator_call_Inner* inner = self->inner;
+        ActorUtils_lambda_a2a3701d_operator_call_Inner* inner = self->arActor;
         void** vtable = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(inner) + 0x58);
         ActorUtils_lambda_a2a3701d_operator_call_VFunc func = reinterpret_cast<ActorUtils_lambda_a2a3701d_operator_call_VFunc>(vtable[6]);
         float value = static_cast<float>(static_cast<int64_t>(auiValue)) * scale;
@@ -2536,27 +2536,27 @@ struct ActorUtils_lambda_a2a3701d_operator_call_Inner {
 };
 
 struct ActorUtils_lambda_a2a3701d_operator_call_Outer {
-    ActorUtils_lambda_a2a3701d_operator_call_Inner* inner;
-    uint8_t* flag;
+    ActorUtils_lambda_a2a3701d_operator_call_Inner* arActor;
+    uint8_t* abEquip;
 };
 
-struct ActorUtils_lambda_a2a3701d_operator_call_Target {
+struct TESForm {
     uint8_t unk00[0x1a];
-    uint8_t type;
+    uint8_t cFormType;
 };
 
-typedef void (*ActorUtils_lambda_a2a3701d_operator_call_VFunc)(void*, int, ActorUtils_lambda_a2a3701d_operator_call_Target*, float);
+typedef void (*ActorUtils_lambda_a2a3701d_operator_call_VFunc)(void*, int, TESForm*, float);
 
-extern "C" int32_t ActorUtils_lambda_acc8e3ff_operator_call(ActorUtils_lambda_a2a3701d_operator_call_Outer* self, ActorUtils_lambda_a2a3701d_operator_call_Target* apForm, uint32_t auiValue)
+extern "C" int32_t ActorUtils_lambda_acc8e3ff_operator_call(ActorUtils_lambda_a2a3701d_operator_call_Outer* self, TESForm* apForm, uint32_t auiValue)
 {
-    if (apForm != nullptr && apForm->type == 0x62 && auiValue != 0) {
+    if (apForm != nullptr && apForm->cFormType == 0x62 && auiValue != 0) {
         float scale;
-        if (*self->flag != 0) {
+        if (*self->abEquip != 0) {
             scale = 1.0f;
         } else {
             scale = -1.0f;
         }
-        ActorUtils_lambda_a2a3701d_operator_call_Inner* inner = self->inner;
+        ActorUtils_lambda_a2a3701d_operator_call_Inner* inner = self->arActor;
         void** vtable = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(inner) + 0x58);
         ActorUtils_lambda_a2a3701d_operator_call_VFunc func = reinterpret_cast<ActorUtils_lambda_a2a3701d_operator_call_VFunc>(vtable[6]);
         float value = static_cast<float>(static_cast<int64_t>(auiValue)) * scale;
@@ -2894,12 +2894,12 @@ BSContainer::ForEachResult BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::ForEach
 namespace ns_BSTObjectArena_ForEach_ActorValueInfo {
 struct lambda_27bc849b { Actor* arActor; };   // the members used here
 
-struct Cls {
+struct BSTObjectArena {
     uint8_t unk00[8];
-    uint8_t* unk08;
+    uint8_t* pHead;
     uint8_t unk10[0x20];
-    uint8_t* unk30;
-    uint32_t unk38;
+    uint8_t* pCurrHeadPos;
+    uint32_t Size;
 };
 
 struct Item {
@@ -2907,11 +2907,11 @@ struct Item {
     uint32_t unk08;
 };
 
-extern "C" int BSTObjectArena_ForEach_ActorValueInfo(Cls* self, lambda_27bc849b* aFunctor)
+extern "C" int BSTObjectArena_ForEach_ActorValueInfo(BSTObjectArena* self, lambda_27bc849b* aFunctor)
 {
-    uint8_t* rbx = self->unk08;
-    uint32_t uinumObj = self->unk38;
-    Item* rdi = reinterpret_cast<Item*>(self->unk30);
+    uint8_t* rbx = self->pHead;
+    uint32_t uinumObj = self->Size;
+    Item* rdi = reinterpret_cast<Item*>(self->pCurrHeadPos);
     uint8_t* rbp = rbx + 0x200;
     lambda_27bc849b* r14 = aFunctor;
     if (uinumObj != 0) {
@@ -2939,8 +2939,8 @@ extern "C" int BSTObjectArena_ForEach_ActorValueInfo(Cls* self, lambda_27bc849b*
 // @f4 0x140ca8420  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ba723688 {
 struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
+    uint64_t pObject;
+    uint64_t spStackData;
 };
 
 struct ElementList {
@@ -2989,7 +2989,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_lambda_ba723688(void* argument);
 };
@@ -2999,7 +2999,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ba723688(voi
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ba723688 on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_ba723688(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_ba723688(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_ba723688
@@ -3007,8 +3007,8 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_ba723688(void* arFunctor)
 // @f4 0x140ca8500  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bfa7a2eb {
 struct Element {
-    uint64_t field_00;
-    uint64_t field_08;
+    uint64_t pObject;
+    uint64_t spStackData;
 };
 
 struct ElementList {
@@ -3057,7 +3057,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_lambda_bfa7a2eb(void* argument);
 };
@@ -3067,7 +3067,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bfa7a2eb(voi
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bfa7a2eb on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_bfa7a2eb(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bfa7a2eb(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_bfa7a2eb
@@ -3102,19 +3102,19 @@ class TESBoundObject {
 public:
     ItemVTable* vt;
     char pad[0x12];
-    unsigned char type;
+    unsigned char cFormType;
 };
 
 class BGSInventoryItem {
 public:
-    TESBoundObject* object;
-    void* stackData;
+    TESBoundObject* pObject;
+    void* spStackData;
     TBO_InstanceData* GetInstanceData(unsigned int) const;
 };
 
 class Functor {
 public:
-    void* target;
+    void* arFunctor;
 };
 
 template <class T, class Allocator>
@@ -3130,9 +3130,9 @@ BSContainer::ForEachResult BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEa
     BGSInventoryItem* last = self->end();
     for (; it != last; ++it) {
         if (HasIndexedStackActivity(it, 0)) {
-            TESBoundObject* obj = it->object;
-            void* target = functor.target;
-            if (obj && obj->type == 0x1d) {
+            TESBoundObject* obj = it->pObject;
+            void* target = functor.arFunctor;
+            if (obj && obj->cFormType == 0x1d) {
                 TBO_InstanceData* data = it->GetInstanceData(0);
                 if (!data) {
                     data = (obj->vt)->getInst(obj);
@@ -3162,7 +3162,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_lambda_b7a29f16(void* argument);
 };
@@ -3172,7 +3172,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16(voi
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16 on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_b7a29f16(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_b7a29f16
@@ -3210,21 +3210,21 @@ struct ItemArray {
 
 struct BGSEquipSlot {
     void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
+    ItemArray ParentSlotA;
+    uint32_t uiFlags;
     uint32_t field_3c;
-    Key* key;
+    Key* pConditionActorValue;
 
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
+    bool IsNotFlagged() const { return ((~(uiFlags >> 1)) & 1) != 0; }
 };
 
 // Checks each child recursively until one returns something other than 1.
 uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(BGSEquipSlot* list, void* arCheckSlotFunctor, Key** arFunctor)
 {
-    if (list->entries.base.size != 0) {
+    if (list->ParentSlotA.base.size != 0) {
         if (list->IsNotFlagged()) {
             uint32_t result = 1;
-            for (BGSEquipSlot* item : list->entries) {
+            for (BGSEquipSlot* item : list->ParentSlotA) {
                 result = BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(item, arCheckSlotFunctor, arFunctor);
                 if (result != 1)
                     break;
@@ -3233,7 +3233,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(BGSEquipSl
         }
         return 1;
     }
-    return list->key != *reinterpret_cast<Key**>(*arFunctor);
+    return list->pConditionActorValue != *reinterpret_cast<Key**>(*arFunctor);
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef
 
@@ -3305,11 +3305,11 @@ namespace
         void operator()(const BGSDamageType* apDamageType, unsigned int auiValue)
         {
             if (apDamageType->cFormType == 0xc)   // a damage type
-                fResistance += auiValue;
+                fTotalResistance += auiValue;
         }
 
-        void* pUnknown00;
-        float fResistance;   // 0x08
+        void* pCondition;
+        float fTotalResistance;   // 0x08
     };
 }
 
@@ -3381,27 +3381,27 @@ struct ReadLockGuard {
 
 // 16-byte entry.  src: reasoned layout
 struct LocalEntry {
-    void* first;
-    void* second;
+    void* pObject;
+    void* spStackData;
 };
 
 // Entry list: array data at +0x58, count at +0x68, lock at +0x78.  src: reasoned layout
-struct EntryList {
+struct BGSInventoryList {
     uint8_t unk00[0x58];
-    LocalEntry* entries;
-    uint32_t capacity;
+    LocalEntry* DataA_pBuffer;
+    uint32_t DataA_iAllocSize;
     uint32_t pad64;
-    uint32_t count;
+    uint32_t DataA_iSize;
     uint8_t unk6C[0xc];
-    EntryLock lock;
+    EntryLock RWLock;
 
-    inline LocalEntry* Begin() { return !count ? 0 : entries; }
-    inline LocalEntry* End() { return !count ? 0 : entries + count; }
+    inline LocalEntry* Begin() { return !DataA_iSize ? 0 : DataA_pBuffer; }
+    inline LocalEntry* End() { return !DataA_iSize ? 0 : DataA_pBuffer + DataA_iSize; }
 };
 
-struct EntryOwner {
+struct TESObjectREFR {
     uint8_t unk00[0xf8];
-    EntryList* list;
+    BGSInventoryList* pInventoryList;
 };
 
 struct EntryVisitor;
@@ -3410,12 +3410,12 @@ bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
 uint32_t DamageResistanceCollector_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
+void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
 {
-    EntryList* list = owner->list;
+    BGSInventoryList* list = owner->pInventoryList;
     if (!list)
         return;
-    ReadLockGuard guard(&list->lock);
+    ReadLockGuard guard(&list->RWLock);
     struct { LocalEntry* p; } it;
     it.p = list->Begin();
     LocalEntry* end = list->End();
@@ -3475,27 +3475,27 @@ struct ReadLockGuard {
 
 // 16-byte entry.  src: reasoned layout
 struct LocalEntry {
-    void* first;
-    void* second;
+    void* pObject;
+    void* spStackData;
 };
 
 // Entry list: array data at +0x58, count at +0x68, lock at +0x78.  src: reasoned layout
-struct EntryList {
+struct BGSInventoryList {
     uint8_t unk00[0x58];
-    LocalEntry* entries;
-    uint32_t capacity;
+    LocalEntry* DataA_pBuffer;
+    uint32_t DataA_iAllocSize;
     uint32_t pad64;
-    uint32_t count;
+    uint32_t DataA_iSize;
     uint8_t unk6C[0xc];
-    EntryLock lock;
+    EntryLock RWLock;
 
-    inline LocalEntry* Begin() { return !count ? 0 : entries; }
-    inline LocalEntry* End() { return !count ? 0 : entries + count; }
+    inline LocalEntry* Begin() { return !DataA_iSize ? 0 : DataA_pBuffer; }
+    inline LocalEntry* End() { return !DataA_iSize ? 0 : DataA_pBuffer + DataA_iSize; }
 };
 
-struct EntryOwner {
+struct TESObjectREFR {
     uint8_t unk00[0xf8];
-    EntryList* list;
+    BGSInventoryList* pInventoryList;
 };
 
 struct EntryVisitor;
@@ -3504,12 +3504,12 @@ bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
 uint32_t ActorUtils_lambda_1d0727b0_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
+void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
 {
-    EntryList* list = owner->list;
+    BGSInventoryList* list = owner->pInventoryList;
     if (!list)
         return;
-    ReadLockGuard guard(&list->lock);
+    ReadLockGuard guard(&list->RWLock);
     struct { LocalEntry* p; } it;
     it.p = list->Begin();
     LocalEntry* end = list->End();
@@ -3562,27 +3562,27 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 // @f4 0x140ca8d60  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_ResistanceCollection {
 extern "C" int ResistanceCollection_operator_call_TESForm(void* self, void* a, uint32_t b);
-struct Pair {
-    void* first;
-    uint32_t second;
+struct BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal {
+    void* First;
+    uint32_t Second;
 };
-struct Arr {
-    Pair* data;
-    uint32_t cap;
+struct BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal {
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BGSTypedFormValuePair_ForEachPair_ResistanceCollection(void* arFunc, Arr* apPairs) {
+void BGSTypedFormValuePair_ForEachPair_ResistanceCollection(void* arFunc, BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* apPairs) {
     if (!apPairs) return;
-    Pair* end = 0;
-    Pair* begin = 0;
-    uint32_t n = apPairs->size;
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* end = 0;
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* begin = 0;
+    uint32_t n = apPairs->iSize;
     if (n) {
-        begin = apPairs->data;
+        begin = apPairs->pBuffer;
         end = begin + n;
     }
-    for (Pair* it = begin; it != end; ++it) {
-        if (!ResistanceCollection_operator_call_TESForm(arFunc, it->first, it->second)) break;
+    for (BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* it = begin; it != end; ++it) {
+        if (!ResistanceCollection_operator_call_TESForm(arFunc, it->First, it->Second)) break;
     }
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_ResistanceCollection
@@ -3625,12 +3625,12 @@ struct SharedVal
 template <class T> class PairArray
 {
 public:
-    T* begin() const { return size == 0 ? NULL : (T*)data; }
-    T* end() const { return size == 0 ? NULL : (T*)data + size; }
-    void* data;
-    unsigned int capacity;
+    T* begin() const { return iSize == 0 ? NULL : (T*)pBuffer; }
+    T* end() const { return iSize == 0 ? NULL : (T*)pBuffer + iSize; }
+    void* pBuffer;
+    unsigned int iAllocSize;
     unsigned int pad0c;
-    unsigned int size;
+    unsigned int iSize;
 };
 
 
@@ -3662,30 +3662,30 @@ void BGSTypedFormValuePair_ForEachPair_lambda_a2a3701d(const Lambda& arFunc, con
 // @f4 0x140ca8e90  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff {
 // src: PC_PDB_2019 0x140ca8e90
-struct PairVal { void* form; uint32_t value; };
-template <class T, class Alloc> struct BSTArray { T* data; uint64_t _pad; uint32_t size; };
-struct Lambda { void* p0; void* p8; };
+struct BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal { void* First; uint32_t Second; };
+template <class T, class Alloc> struct BSTArray { T* pBuffer; uint64_t _pad; uint32_t iSize; };
+struct Lambda { void* arActor; void* abEquip; };
 struct FormHeader { char _pad[0x1a]; unsigned char formType; };
-struct Range { PairVal* it; PairVal* end; };
+struct Range { BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* it; BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* end; };
 
 // The target's indirect call takes four arguments: this(+0x58), 1, the form
 // pointer, and the scaled value -- form lands in r8 and the float in xmm3.
-void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(Lambda const& arFunc, BSTArray<PairVal, BSTArrayHeapAllocator> const* apPairs)
+void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(Lambda const& arFunc, BSTArray<BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal, BSTArrayHeapAllocator> const* apPairs)
 {
     if (!apPairs) return;
     Range r; r.end = 0; r.it = r.end;
-    if (apPairs->size) { r.it = apPairs->data; r.end = r.it + apPairs->size; }
-    PairVal* it = r.it; PairVal* end = r.end;
+    if (apPairs->iSize) { r.it = apPairs->pBuffer; r.end = r.it + apPairs->iSize; }
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* it = r.it; BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* end = r.end;
     if (it != end) {
         float f0 = 1.0f; float f1 = -1.0f;
         do {
-            void* form = it->form;
-            uint32_t value = it->value;
+            void* form = it->First;
+            uint32_t value = it->Second;
             if (form && ((FormHeader*)form)->formType == 0x62 && value)
             {
-                bool flag = *(unsigned char*)arFunc.p8 != 0;
+                bool flag = *(unsigned char*)arFunc.abEquip != 0;
                 float factor = flag ? f0 : f1;
-                void* obj = arFunc.p0;
+                void* obj = arFunc.arActor;
                 float scaled = (float)value * factor;
                 ((ActorValueOwner *)((char*)obj + 0x58))->ModActorValue((ACTOR_VALUE_MODIFIER)1, *(const ActorValueInfo *)form, scaled);
             }
@@ -3710,36 +3710,36 @@ void BGSEquipSlot_ForEachRequiredBaseSlot_lambda_821a44ef(void* a, void* arFunct
 
 // @f4 0x140ca8fc0  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils {
-struct Entry {
-    uint64_t key;
-    uint32_t value;
+struct BSTScatterTableEntry_BGSDamageType_ptr_int {
+    uint64_t Key;
+    uint32_t Value;
     uint32_t pad;
-    Entry* next;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* pNext;
 };
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     void* pad8;
-    Entry* sentinel;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* pTerminator;
 };
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils(Table* t, Entry* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    Entry* found = 0;
+bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils(BSTScatterTableKernel* t, BSTScatterTableEntry_BGSDamageType_ptr_int* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
+    BSTScatterTableEntry_BGSDamageType_ptr_int* found = 0;
     if (apTable) {
-        Entry* e = &apTable[auiHashValue & (t->cap - 1)];
-        if (e && e->next) {
+        BSTScatterTableEntry_BGSDamageType_ptr_int* e = &apTable[auiHashValue & (t->uiSize - 1)];
+        if (e && e->pNext) {
             uint64_t k = *aKey;
             do {
-                if (e->key == k) {
+                if (e->Key == k) {
                     found = e;
                     break;
                 }
-                e = e->next;
-            } while (e && e != t->sentinel);
+                e = e->pNext;
+            } while (e && e != t->pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->value;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -3756,24 +3756,24 @@ typedef void (*EntryDestroy)(void* a_key, void* a_value);
 
 void ScrapHeap_Deallocate(void* a_allocator, TableEntry* a_entries);
 
-struct ClearableTable
+struct BSTScatterTableBase
 {
     void BSTScatterTableBase_KillTable_BGSDamageType(EntryDestroy a_destroy, bool a_release);
 
     unsigned int unk00;
-    unsigned int capacity;
-    unsigned int free;
-    unsigned int good;
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
     unsigned char pad10[0x8];
-    void* allocator;
-    TableEntry* entries;
+    void* pThreadScrapHeap;
+    TableEntry* pTable;
 };
 
-void ClearableTable::BSTScatterTableBase_KillTable_BGSDamageType(EntryDestroy aFunctor, bool abFreeMemory)
+void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSDamageType(EntryDestroy aFunctor, bool abFreeMemory)
 {
-    TableEntry* pentry = entries;
+    TableEntry* pentry = pTable;
     if (pentry) {
-        unsigned int uisize = capacity;
+        unsigned int uisize = uiSize;
         while (uisize) {
             --uisize;
             if (pentry->next) {
@@ -3783,15 +3783,15 @@ void ClearableTable::BSTScatterTableBase_KillTable_BGSDamageType(EntryDestroy aF
             ++pentry;
         }
         if (abFreeMemory) {
-            ScrapHeap_Deallocate(allocator, entries);
-            capacity = 0;
-            entries = 0;
+            ScrapHeap_Deallocate(pThreadScrapHeap, pTable);
+            uiSize = 0;
+            pTable = 0;
         }
     } else {
-        capacity = 0;
+        uiSize = 0;
     }
-    free = capacity;
-    good = capacity;
+    uiFree = uiSize;
+    uiLastFree = uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSDamageType
 
@@ -3824,8 +3824,8 @@ struct InstanceData
 
 struct Ctx
 {
-    void*    m_pA1;
-    uint8_t* m_pA3;
+    void*    arActor;
+    uint8_t* abEquip;
 };
 
 extern "C" void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(void* ctx, void* arg);
@@ -3835,83 +3835,83 @@ void ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData(void* arAc
     if (!apInstanceData)
         return;
     Ctx ctx;
-    ctx.m_pA1 = arActor;
-    ctx.m_pA3 = &abEquip;
+    ctx.arActor = arActor;
+    ctx.abEquip = &abEquip;
     BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(&ctx, apInstanceData->pActorValuesA);
 }
 }   // namespace ns_ActorUtils_ModifyActorValueProperties_TESObjectWEAP_InstanceData
 
 // @f4 0x140ca9150  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry_BGSDamageType_ptr_int
 {
-    uint64_t key;
-    uint32_t value;
-    HashEntry* next;
+    uint64_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSDamageType(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_BGSDamageType_ptr_int* BSTScatterTableKernel_GetNewEntry_BGSDamageType(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSDamageType_ptr_int* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
+inline void Construct(BSTScatterTableEntry_BGSDamageType_ptr_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_BGSDamageType_ptr_int* next)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
+inline BSTScatterTableEntry_BGSDamageType_ptr_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSDamageType_ptr_int* start, const uint64_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSDamageType_ptr_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Construct(phead, aKey, aValue, table->chainEnd);
-            --table->freeCount;
+        BSTScatterTableEntry_BGSDamageType_ptr_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Construct(phead, aKey, aValue, table->pTerminator);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_BGSDamageType_ptr_int* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSDamageType(table, entries);
+                BSTScatterTableEntry_BGSDamageType_ptr_int* pentry = BSTScatterTableKernel_GetNewEntry_BGSDamageType(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_BGSDamageType_ptr_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Construct(pentry, aKey, aValue, phead->next);
-                        phead->next = pentry;
+                        Construct(pentry, aKey, aValue, phead->pNext);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Construct(phead, aKey, aValue, table->chainEnd);
+                        home->pNext = pentry;
+                        Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
                 }
@@ -3949,25 +3949,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
-struct Entry {
+struct BSTDefaultScrapScatterTable_BGSDamageType_ptr_int {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
-Entry* BSTDefaultScrapScatterTable_BGSDamageType_int_ctor(Entry* entry)
+BSTDefaultScrapScatterTable_BGSDamageType_ptr_int* BSTDefaultScrapScatterTable_BGSDamageType_int_ctor(BSTDefaultScrapScatterTable_BGSDamageType_ptr_int* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_BGSDamageType;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_BGSDamageType;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -4044,25 +4044,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
-struct Entry {
+struct BSTScatterTableBase {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
-Entry* BSTScatterTableBase_ctor_BGSDamageType(Entry* entry)
+BSTScatterTableBase* BSTScatterTableBase_ctor_BGSDamageType(BSTScatterTableBase* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_BGSDamageType;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_BGSDamageType;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -4141,65 +4141,65 @@ namespace ns_BSTObjectArena_dtor_ActorValueInfo {
 typedef uint64_t ArenaSlot[2];
 
 // One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
+struct BSTObjectArena_Page
 {
-    ArenaSlot slots[32];
-    ArenaPage* next;
+    ArenaSlot cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct ObjectArena
+struct BSTObjectArena
 {
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    ArenaSlot* writePos;        // 28
-    ArenaSlot* readPos;         // 30
-    uint32_t count;         // 38
+    void* pScrapHeap;
+    BSTObjectArena_Page* pHead;        // 08: oldest block
+    BSTObjectArena_Page** ppTail;   // 10
+    BSTObjectArena_Page* pCurr;     // 18: block being filled
+    BSTObjectArena_Page* pAvail;   // 20
+    ArenaSlot* pCurrAddPos;        // 28
+    ArenaSlot* pCurrHeadPos;         // 30
+    uint32_t Size;         // 38
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
+void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* arena);
 
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
+inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next)
 {
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
+    if (page == arena->pCurr) {
+        arena->pCurrAddPos = 0;
+        arena->pCurrHeadPos = 0;
+        arena->ppTail = &arena->pHead;
+        arena->pCurr = 0;
     } else {
-        arena->readPos = next->slots;
+        arena->pCurrHeadPos = next->cBuffer;
     }
     BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
+    arena->pHead = next;
 }
 
 // Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_ActorValueInfo(ObjectArena* arena)
+void BSTObjectArena_dtor_ActorValueInfo(BSTObjectArena* arena)
 {
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
+    while (arena->Size) {
+        BSTObjectArena_Page* page = arena->pHead;
+        ++arena->pCurrHeadPos;
+        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
+            BSTObjectArena_Page* next = page->pNext;
             ReleaseHead(arena, page, next);
         }
-        --arena->count;
+        --arena->Size;
     }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
+    while (arena->pHead) {
+        BSTObjectArena_Page* next = arena->pHead->pNext;
+        ReleaseHead(arena, arena->pHead, next);
     }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
+    arena->pCurr = 0;
+    arena->pCurrAddPos = 0;
+    arena->pCurrHeadPos = 0;
+    arena->ppTail = &arena->pHead;
+    while (arena->pAvail) {
+        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
+        arena->pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(arena);
 }
@@ -4213,25 +4213,25 @@ struct Entry {
     void* field_10;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
-    void* allocator;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
+    void* pThreadScrapHeap;
+    Entry* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BGSDamageType(void* entry, void* field);
 void ScrapHeap_Deallocate(void* allocator, void* memory);
 
 // Generic: releases the entries of a table and its storage, then clears the table.
-void BSTScatterTableBase_dtor_BGSDamageType(Table* table)
+void BSTScatterTableBase_dtor_BGSDamageType(BSTScatterTableBase* table)
 {
-    Entry* entry = table->entries;
+    Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->count;
+        uint32_t remaining = table->uiSize;
         if (remaining != 0) {
             do {
                 --remaining;
@@ -4242,16 +4242,16 @@ void BSTScatterTableBase_dtor_BGSDamageType(Table* table)
                 ++entry;
             } while (remaining != 0);
         }
-        ScrapHeap_Deallocate(table->allocator, table->entries);
-        table->count = 0;
-        table->field_08 = 0;
-        table->entries = 0;
-        table->field_0c = 0;
+        ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = 0;
+        table->uiLastFree = 0;
         return;
     }
-    table->count = 0;
-    table->field_08 = 0;
-    table->field_0c = 0;
+    table->uiSize = 0;
+    table->uiFree = 0;
+    table->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BGSDamageType
 
@@ -4262,13 +4262,13 @@ extern "C" void* BGSInventoryItem_GetInstanceData(void* self, int a);
 extern "C" void TESObjectARMO_InstanceData_ForEachDamageType_DamageResistanceCollector(void* self, void* a);
 
 struct Cls {
-    void* unk00;
-    float unk08;
+    void* pCondition;
+    float fTotalResistance;
 };
 
 struct Sub {
     uint8_t unk00[0x1a];
-    uint8_t unk1a;
+    uint8_t cFormType;
     uint8_t unk1b[0x2a4 - 0x1b];
     uint16_t unk2a4;
 };
@@ -4281,8 +4281,8 @@ struct Inner {
 extern "C" int DamageResistanceCollector_operator_call(Cls* self, BGSInventoryItem* arEquippedItem)
 {
     Sub* pobj = reinterpret_cast<Sub*>(arEquippedItem->pObject);
-    if (pobj != nullptr && pobj->unk1a == 0x1d) {
-        if (TESObjectARMO_Protects(pobj, self->unk00, 0)) {
+    if (pobj != nullptr && pobj->cFormType == 0x1d) {
+        if (TESObjectARMO_Protects(pobj, self->pCondition, 0)) {
             Inner* inner = static_cast<Inner*>(BGSInventoryItem_GetInstanceData(arEquippedItem, 0));
             uint16_t v;
             if (inner != nullptr) {
@@ -4291,8 +4291,8 @@ extern "C" int DamageResistanceCollector_operator_call(Cls* self, BGSInventoryIt
                 v = pobj->unk2a4;
             }
             float f = static_cast<float>(static_cast<int>(v));
-            f = f + self->unk08;
-            self->unk08 = f;
+            f = f + self->fTotalResistance;
+            self->fTotalResistance = f;
             if (inner != nullptr) {
                 TESObjectARMO_InstanceData_ForEachDamageType_DamageResistanceCollector(inner, self);
             }
@@ -4318,11 +4318,11 @@ struct ArmorDispatch
 struct Armor
 {
     const ArmorDispatch* dispatch;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t registrationState;
-    uint8_t formType;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 struct ArmorInstance
@@ -4331,18 +4331,18 @@ struct ArmorInstance
     ArmorData* armorData;
 };
 
-struct InventoryEntry
+struct BGSInventoryItem
 {
-    Armor* form;
+    Armor* pObject;
 };
 
-ArmorInstance* BGSInventoryItem_GetInstanceData(const InventoryEntry* entry, uint32_t stackIndex);
+ArmorInstance* BGSInventoryItem_GetInstanceData(const BGSInventoryItem* entry, uint32_t stackIndex);
 void BGSTypedFormValuePair_ForEachPair_ResistanceCollection(ArmorVisitor* visitor, ArmorData* armorData);
 
-uint32_t ResistanceCollection_operator_call_BGSInventoryItem(ArmorVisitor* visitor, const InventoryEntry* arEquippedItem)
+uint32_t ResistanceCollection_operator_call_BGSInventoryItem(ArmorVisitor* visitor, const BGSInventoryItem* arEquippedItem)
 {
-    Armor* pobj = arEquippedItem->form;
-    if (pobj && pobj->formType == 0x1d)
+    Armor* pobj = arEquippedItem->pObject;
+    if (pobj && pobj->cFormType == 0x1d)
     {
         ArmorInstance* pinstanceData = BGSInventoryItem_GetInstanceData(arEquippedItem, 0);
         if (!pinstanceData)
@@ -4364,11 +4364,11 @@ enum ForEachResult { kStop = 0, kContinue = 1 };
 
 
 // src: reasoned layout from the scatter table lookup and PC_PDB_2019 SetAt signature.
-struct ScatterEntry
+struct BSTScatterTableEntry_BGSDamageType_ptr_int
 {
-    BGSDamageType const* key;
-    int value;
-    ScatterEntry* next;
+    BGSDamageType const* Key;
+    int Value;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* pNext;
 };
 
 struct ScatterTable
@@ -4377,36 +4377,36 @@ struct ScatterTable
     unsigned int capacity;
     unsigned int freeCount;
     unsigned int freeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* sentinel;
     ScrapHeap* scrapHeap;
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* entries;
 
     struct NoOpPreviousValueFunctor {};
 
-    ScatterEntry const* GetAt(ScatterEntry const* buffer, unsigned int hash, void const* key) const;
+    BSTScatterTableEntry_BGSDamageType_ptr_int const* GetAt(BSTScatterTableEntry_BGSDamageType_ptr_int const* buffer, unsigned int hash, void const* key) const;
     void SetAt(unsigned int hash, BGSDamageType const* const& key, int const& value);
 };
 
 // src: PC_PDB_2019 scatter table lookup and insertion names.
-inline ScatterEntry const* ScatterTable::GetAt(ScatterEntry const* buffer, unsigned int hash, void const* key) const
+inline BSTScatterTableEntry_BGSDamageType_ptr_int const* ScatterTable::GetAt(BSTScatterTableEntry_BGSDamageType_ptr_int const* buffer, unsigned int hash, void const* key) const
 {
     if (!buffer)
         return nullptr;
 
     const size_t index = static_cast<size_t>(capacity - 1) & static_cast<size_t>(hash);
-    ScatterEntry const* entry = &buffer[index];
+    BSTScatterTableEntry_BGSDamageType_ptr_int const* entry = &buffer[index];
     // Q14: Keep the lookup result separate from the chain cursor.
-    ScatterEntry const* found = nullptr;
-    if (entry && entry->next)
+    BSTScatterTableEntry_BGSDamageType_ptr_int const* found = nullptr;
+    if (entry && entry->pNext)
     {
         do
         {
-            if (entry->key == key)
+            if (entry->Key == key)
             {
                 found = entry;
                 break;
             }
-            entry = entry->next;
+            entry = entry->pNext;
         } while (entry && entry != sentinel);
     }
     return found;
@@ -4431,7 +4431,7 @@ namespace BSCRC32
 {
 void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
 }
-bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(ScatterTable* table, ScatterEntry* entries, unsigned int hash,
+bool BSTScatterTableKernel_SetAt_BGSDamageType_int_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(ScatterTable* table, BSTScatterTableEntry_BGSDamageType_ptr_int* entries, unsigned int hash,
                    BGSDamageType const* const& key, int const& value,
                    ScatterTable::NoOpPreviousValueFunctor& previousValue);
 void BSTScatterTableBase_Rehash_BGSDamageType(ScatterTable* table);
@@ -4465,9 +4465,9 @@ BSContainer::ForEachResult ResistanceCollection::operator()(TESForm const* apFor
             unsigned int hash;
             BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(apForm), 0);
 
-            ScatterEntry const* found = table->GetAt(table->entries, hash, apForm);
+            BSTScatterTableEntry_BGSDamageType_ptr_int const* found = table->GetAt(table->entries, hash, apForm);
             if (found)
-                resistance = found->value;
+                resistance = found->Value;
         }
 
         const int value = resistance + static_cast<int>(auiValue);
@@ -4509,70 +4509,70 @@ namespace ns_BSTObjectArena_Clear_ActorValueInfo {
 typedef uint64_t ArenaSlot[2];
 
 // One block of the arena: 32 slots, then the link to the next block.
-struct ArenaPage
+struct BSTObjectArena_Page
 {
-    ArenaSlot slots[32];
-    ArenaPage* next;
+    ArenaSlot cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct ObjectArena
+struct BSTObjectArena
 {
-    void* unknown00;
-    ArenaPage* head;        // 08: oldest block
-    ArenaPage** tailLink;   // 10
-    ArenaPage* current;     // 18: block being filled
-    ArenaPage* freePages;   // 20
-    ArenaSlot* writePos;        // 28
-    ArenaSlot* readPos;         // 30
-    uint32_t count;         // 38
+    void* pScrapHeap;
+    BSTObjectArena_Page* pHead;        // 08: oldest block
+    BSTObjectArena_Page** ppTail;   // 10
+    BSTObjectArena_Page* pCurr;     // 18: block being filled
+    BSTObjectArena_Page* pAvail;   // 20
+    ArenaSlot* pCurrAddPos;        // 28
+    ArenaSlot* pCurrHeadPos;         // 30
+    uint32_t Size;         // 38
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
 
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
+inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next, bool release)
 {
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
+    if (page == arena->pCurr) {
+        arena->pCurrAddPos = 0;
+        arena->pCurrHeadPos = 0;
+        arena->ppTail = &arena->pHead;
+        arena->pCurr = 0;
     } else {
-        arena->readPos = next->slots;
+        arena->pCurrHeadPos = next->cBuffer;
     }
     if (release) {
         BSTObjectArenaScrapAlloc_Deallocate(arena, page);
     } else {
-        page->next = arena->freePages;
-        arena->freePages = arena->head;
+        page->pNext = arena->pAvail;
+        arena->pAvail = arena->pHead;
     }
-    arena->head = next;
+    arena->pHead = next;
 }
 
 // Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_ActorValueInfo(ObjectArena* arena, bool abFreeMemory)
+void BSTObjectArena_Clear_ActorValueInfo(BSTObjectArena* arena, bool abFreeMemory)
 {
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
+    while (arena->Size) {
+        BSTObjectArena_Page* page = arena->pHead;
+        ++arena->pCurrHeadPos;
+        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
+            BSTObjectArena_Page* next = page->pNext;
             ReleaseHead(arena, page, next, abFreeMemory);
         }
-        --arena->count;
+        --arena->Size;
     }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, abFreeMemory);
+    while (arena->pHead) {
+        BSTObjectArena_Page* next = arena->pHead->pNext;
+        ReleaseHead(arena, arena->pHead, next, abFreeMemory);
     }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
+    arena->pCurr = 0;
+    arena->pCurrAddPos = 0;
+    arena->pCurrHeadPos = 0;
+    arena->ppTail = &arena->pHead;
     if (abFreeMemory) {
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
+    while (arena->pAvail) {
+        BSTObjectArena_Page* next = arena->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
+        arena->pAvail = next;
     }
     }
 }
@@ -4602,20 +4602,20 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     void ClearFront(bool freePage);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Drops the front item (it needs no destructor); past the end of the first page, removes that page (RemoveHeadPage,
@@ -4623,29 +4623,29 @@ public:
 template <>
 void BSTObjectArena<BSTTupleActorValueInfoFloatItem, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool abFreeMemory)
 {
-    ++front;
-    Page* page = head;
-    Page** link = &page->next;
-    if (front >= reinterpret_cast<BSTTupleActorValueInfoFloatItem*>(link)) {
+    ++pCurrHeadPos;
+    Page* page = pHead;
+    Page** link = &page->pNext;
+    if (pCurrHeadPos >= reinterpret_cast<BSTTupleActorValueInfoFloatItem*>(link)) {
         Page* next = *link;
-        if (page == last) {
-            tail = &head;
-            back = 0;
-            front = 0;
-            last = 0;
+        if (page == pCurr) {
+            ppTail = &pHead;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            pCurr = 0;
         } else {
-            front = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(page);
-            head = next;
+            pHead = next;
         } else {
-            *link = freePages;
-            freePages = head;
-            head = next;
+            *link = pAvail;
+            pAvail = pHead;
+            pHead = next;
         }
     }
-    --size;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_ActorValueInfo
 
@@ -4661,7 +4661,7 @@ public:
     bool ConditionRequired(const ActorValueInfo* apActorValue) const;
 
     uint8_t pad00[0x20];
-    BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator> kParentSlots;   // 0x20
+    BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator> ParentSlotA;   // 0x20
     uint32_t uiFlags;                                              // 0x38
     const ActorValueInfo* pConditionActorValue;                    // 0x40
 };
@@ -4674,9 +4674,9 @@ struct CheckSlotFunctor {
 struct ConditionSlotFunctor {
     BSContainer::ForEachResult operator()(const BGSEquipSlot* apSlot) const
     {
-        return apSlot->pConditionActorValue != rpActorValue ? BSContainer::kContinue : BSContainer::kStop;
+        return apSlot->pConditionActorValue != apCondition ? BSContainer::kContinue : BSContainer::kStop;
     }
-    const ActorValueInfo* const& rpActorValue;
+    const ActorValueInfo* const& apCondition;
 };
 
 // The out-of-line instance of BGSEquipSlot::ForEachBaseSlot for these two functors.
@@ -4698,11 +4698,11 @@ inline BSContainer::ForEachResult ForEachParent(const BSTArray<BGSEquipSlot*, BS
 
 inline BSContainer::ForEachResult ForEachBaseSlot(const BGSEquipSlot* apSlot, const CheckSlotFunctor& arCheck, const ConditionSlotFunctor& arVisit)
 {
-    if (apSlot->kParentSlots.size != 0) {
+    if (apSlot->ParentSlotA.size != 0) {
         if (!arCheck(apSlot)) {
             return BSContainer::kContinue;
         }
-        return ForEachParent(apSlot->kParentSlots, arCheck, arVisit);
+        return ForEachParent(apSlot->ParentSlotA, arCheck, arVisit);
     }
     return arVisit(apSlot);
 }
@@ -4728,15 +4728,15 @@ struct Slot
     void* unk20;
 };
 
-struct SlotTable
+struct BSTArray_EquippedItem_BSScrapArrayAllocator
 {
-    void* unk00;
-    Slot* slots;
+    void* pScrapHeap;
+    Slot* pBuffer;
 };
 
-void BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems(SlotTable* table, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems(BSTArray_EquippedItem_BSScrapArrayAllocator* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot* slot = table->slots + aiStartIndex;
+    Slot* slot = table->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (slot != 0)
@@ -4753,19 +4753,19 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_ConstructDefaultItems(SlotTable
 
 // @f4 0x140caa180  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDamageType_int_ActorUtils_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -4774,7 +4774,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDama
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -4982,17 +4982,17 @@ void ActorUtils_ArmorRatingVisitorBase_PostProcess(ActorUtils::ArmorRatingVisito
 // @f4 0x140caa4e0  bscore/BSTArray.inl:367
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_QAllocSize {
 // The object this getter reads.
-struct UnkObject {
+struct BSTArray_EquippedItem_BSScrapArrayAllocator {
     int32_t unk00;  // +0x00
     int32_t unk04;  // +0x04
     int32_t unk08;  // +0x08
     int32_t unk0c;  // +0x0c
-    int32_t unk10;  // +0x10
+    int32_t uiAllocSize;  // +0x10
 };
 
-int32_t BSTArray_EquippedItem_BSScrapArrayAllocator_QAllocSize(UnkObject *object)
+int32_t BSTArray_EquippedItem_BSScrapArrayAllocator_QAllocSize(BSTArray_EquippedItem_BSScrapArrayAllocator *object)
 {
-    return object->unk10;
+    return object->uiAllocSize;
 }
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_QAllocSize
 
@@ -5002,14 +5002,14 @@ class NiAVObject {
 public:
     bool BSTObjectArena_QEmpty_ActorValueInfo();
 
-    void* vtable;
+    void* pScrapHeap;
     uint8_t pad8[0x30];
-    uint32_t flags;
+    uint32_t Size;
 };
 
 bool NiAVObject::BSTObjectArena_QEmpty_ActorValueInfo()
 {
-    return flags == 0;
+    return Size == 0;
 }
 }   // namespace ns_BSTObjectArena_QEmpty_ActorValueInfo
 
@@ -5026,62 +5026,62 @@ uint64_t ReadSharedQwordSlot418() {
 // @f4 0x140caa590  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSDamageType {
 // Element of the hashed array (0x18 bytes).
-struct Node {
-    void* key;
+struct BSTScatterTableEntry_BGSDamageType_ptr_int {
+    void* Key;
     void* f08;
-    void* f10;
+    void* pNext;
 };
 
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTScatterTableBase {
 public:
     uint32_t unk00;         // +0x00
-    uint32_t f04;           // +0x04 count
-    uint32_t f08;           // +0x08
-    uint32_t f0c;           // +0x0c
+    uint32_t uiSize;           // +0x04 count
+    uint32_t uiFree;           // +0x08
+    uint32_t uiLastFree;           // +0x0c
     uint32_t unk10;         // +0x10
     uint32_t unk14;         // +0x14
-    void* f18;              // +0x18 allocator context
-    Node* f20;     // +0x20 data
+    void* pThreadScrapHeap;              // +0x18 allocator context
+    BSTScatterTableEntry_BGSDamageType_ptr_int* pTable;     // +0x20 data
 
     void BSTScatterTableBase_Rehash_BGSDamageType();
 };
 
 extern void* ScrapHeap_Allocate(void*, uint64_t, int);
 extern void BSCRC32_GenerateCRC_uint64(int*, void*, int);
-extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType(Cls*, Node*, int, Node*);
+extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType(BSTScatterTableBase*, BSTScatterTableEntry_BGSDamageType_ptr_int*, int, BSTScatterTableEntry_BGSDamageType_ptr_int*);
 extern void ScrapHeap_Deallocate(void*, void*);
 
-void Cls::BSTScatterTableBase_Rehash_BGSDamageType()
+void BSTScatterTableBase::BSTScatterTableBase_Rehash_BGSDamageType()
 {
-    uint32_t count = f04;
-    Node* old = f20;
+    uint32_t count = uiSize;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* old = pTable;
     uint32_t cap = count ? count * 2 : 8;
-    Node* data = (Node*)ScrapHeap_Allocate(f18, (uint64_t)cap * sizeof(Node), 16);
-    f04 = cap;
-    f08 = cap;
-    f20 = data;
-    f0c = cap;
+    BSTScatterTableEntry_BGSDamageType_ptr_int* data = (BSTScatterTableEntry_BGSDamageType_ptr_int*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(BSTScatterTableEntry_BGSDamageType_ptr_int), 16);
+    uiSize = cap;
+    uiFree = cap;
+    pTable = data;
+    uiLastFree = cap;
     if (data) {
-        Node* q = data;
+        BSTScatterTableEntry_BGSDamageType_ptr_int* q = data;
         for (uint32_t i = cap; i != 0; --i) {
-            q->f10 = 0;
+            q->pNext = 0;
             ++q;
         }
     }
     if (old) {
-        Node* p = old;
+        BSTScatterTableEntry_BGSDamageType_ptr_int* p = old;
         uint32_t i = count;
         while (i != 0) {
             --i;
-            if (p->f10) {
+            if (p->pNext) {
                 int h;
-                BSCRC32_GenerateCRC_uint64(&h, p->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType(this, f20, h, p);
+                BSCRC32_GenerateCRC_uint64(&h, p->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamageType(this, pTable, h, p);
             }
             ++p;
         }
-        ScrapHeap_Deallocate(f18, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, old);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSDamageType
@@ -5094,45 +5094,45 @@ struct Node
     Node* unknown200;
 };
 
-struct Object
+struct BSTObjectArena
 {
     uint8_t unknown000[0x08];
-    Node* unknown008;
-    Node** unknown010;
-    Node* unknown018;
-    Node* unknown020;
-    void* unknown028;
-    Node* unknown030;
+    Node* pHead;
+    Node** ppTail;
+    Node* pCurr;
+    Node* pAvail;
+    void* pCurrAddPos;
+    Node* pCurrHeadPos;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(Object* object, Node* node);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* object, Node* node);
 
-void BSTObjectArena_RemoveHeadPage_ActorValueInfo(Object* object, bool abFreeMemory)
+void BSTObjectArena_RemoveHeadPage_ActorValueInfo(BSTObjectArena* object, bool abFreeMemory)
 {
-    Node* node = object->unknown008;
+    Node* node = object->pHead;
     Node* next = node->unknown200;
-    if (node == object->unknown018)
+    if (node == object->pCurr)
     {
-        object->unknown010 = &object->unknown008;
-        object->unknown028 = NULL;
-        object->unknown030 = NULL;
-        object->unknown018 = NULL;
+        object->ppTail = &object->pHead;
+        object->pCurrAddPos = NULL;
+        object->pCurrHeadPos = NULL;
+        object->pCurr = NULL;
     }
     else
     {
-        object->unknown030 = next;
+        object->pCurrHeadPos = next;
     }
     if (abFreeMemory)
     {
         BSTObjectArenaScrapAlloc_Deallocate(object, node);
-        object->unknown008 = next;
+        object->pHead = next;
     }
     else
     {
-        node->unknown200 = object->unknown020;
-        Node* previousHead = object->unknown008;
-        object->unknown008 = next;
-        object->unknown020 = previousHead;
+        node->unknown200 = object->pAvail;
+        Node* previousHead = object->pHead;
+        object->pHead = next;
+        object->pAvail = previousHead;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ActorValueInfo
@@ -5140,43 +5140,43 @@ void BSTObjectArena_RemoveHeadPage_ActorValueInfo(Object* object, bool abFreeMem
 // @f4 0x140caa6e0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_ActorValueInfo {
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct Block {
-    char data[0x200];
-    Block* next;
+struct BSTObjectArena_Page {
+    char cBuffer[0x200];
+    BSTObjectArena_Page* pNext;
 };
-struct Queue {
-    uint64_t u0;
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    uint32_t Size;
 };
-void* BSTObjectArena_Reserve_ActorValueInfo(Queue* q) {
-    Block* t = q->tail;
-    if (!t || q->cur == (char*)t + 0x200) {
-        Block* blk = q->freeList;
+void* BSTObjectArena_Reserve_ActorValueInfo(BSTObjectArena* q) {
+    BSTObjectArena_Page* t = q->pCurr;
+    if (!t || q->pCurrAddPos == (char*)t + 0x200) {
+        BSTObjectArena_Page* blk = q->pAvail;
         if (blk) {
-            q->freeList = blk->next;
+            q->pAvail = blk->pNext;
         } else {
-            blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
+            blk = (BSTObjectArena_Page*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
         }
         if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
+            blk->pNext = 0;
+            *q->ppTail = blk;
+            q->ppTail = &blk->pNext;
         }
-        q->tail = blk;
-        q->cur = (char*)blk;
-        if (!q->first) {
-            q->first = (char*)blk;
+        q->pCurr = blk;
+        q->pCurrAddPos = (char*)blk;
+        if (!q->pCurrHeadPos) {
+            q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->cur;
-    q->count++;
-    q->cur += 0x10;
+    void* slot = q->pCurrAddPos;
+    q->Size++;
+    q->pCurrAddPos += 0x10;
     return slot;
 }
 }   // namespace ns_BSTObjectArena_Reserve_ActorValueInfo
@@ -5208,9 +5208,9 @@ class BSTScatterTable {
 public:
     // src: modding community
     struct Entry {
-        uint64_t key;
+        uint64_t Key;
         uint64_t value;
-        Entry* next;
+        Entry* pNext;
     };
 
     uint32_t tableFlags;
@@ -5234,27 +5234,27 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BGSDamag
     bool result = false;
     if (entries) {
         Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
+        if (!phead->pNext) {
             memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->next = sentinel;
+            phead->pNext = sentinel;
             --freeCount;
         } else {
             Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSDamageType(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
             Entry* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead) {
+                    pcoll = pcoll->pNext;
                 }
                 memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->next = pentry;
+                pcoll->pNext = pentry;
                 memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->next = sentinel;
+                phead->pNext = sentinel;
             }
         }
         result = true;
@@ -5436,19 +5436,19 @@ bool ArmorRatingVisitorBase::ShouldProcess() const
 // @f4 0x140caab00  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin {
 // Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct Owner {
-    void* unk00;       // +0x00
+struct BSTArray_BGSKeyword_ptr {
+    void* pBuffer;       // +0x00
     void* unk08;       // +0x08
-    uint32_t f10;      // +0x10
+    uint32_t iSize;      // +0x10
 };
 
-void* BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin(Owner* self, void** dst)
+void* BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin(BSTArray_BGSKeyword_ptr* self, void** dst)
 {
-    if (self->f10 == 0) {
+    if (self->iSize == 0) {
         *dst = 0;
         return dst;
     }
-    *dst = self->unk00;
+    *dst = self->pBuffer;
     return dst;
 }
 }   // namespace ns_BSTArray_BGSKeyword_BSTArrayHeapAllocator_begin
@@ -5492,21 +5492,21 @@ extern "C" uint64_t* BSTArray_BGSKeyword_BSTArrayHeapAllocator_end(SourceStruct*
 
 // @f4 0x140caab70  bscore/BSTArray.inl:308
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_end {
-struct SourceStruct {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
+struct BSTArray_EquippedItem_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t iSize;
 };
 
-extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk18;
+extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_end(BSTArray_EquippedItem_BSScrapArrayAllocator* self, uint64_t* dest) {
+    uint32_t count = self->iSize;
 
     if (count == 0) {
         *dest = 0;
     } else {
-        uint64_t base = self->unk08;
+        uint64_t base = self->pBuffer;
         uint64_t multiplier = static_cast<uint64_t>(count) * 5;
         *dest = base + (multiplier << 3);
     }

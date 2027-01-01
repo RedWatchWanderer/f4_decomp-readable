@@ -21,16 +21,16 @@ ObjectSlot* Scaleform_Ptr_Scaleform_AmpMovieObjectDesc_ctor(ObjectSlot* destinat
 
 // @f4 0x142208760  Scaleform/gfx/GFx_DisplayObjContainer.cpp:33
 namespace ns_Scaleform_GFx_DisplayObjContainer_ctor {
-struct Base;
+struct Scaleform_GFx_InteractiveObject;
 struct Member;
 
 // A 4-byte handle with a user copy, so it is passed by address.  src: reasoned name
-struct Handle {
-    uint32_t value;
-    Handle(const Handle& other) : value(other.value) {}
+struct Scaleform_GFx_ResourceId {
+    uint32_t Id;
+    Scaleform_GFx_ResourceId(const Scaleform_GFx_ResourceId& other) : Id(other.Id) {}
 };
 
-void Scaleform_GFx_InteractiveObject_ctor(Base* base, void* a, void* b, void* c, Handle handle) throw();
+void Scaleform_GFx_InteractiveObject_ctor(Scaleform_GFx_InteractiveObject* base, void* a, void* b, void* c, Scaleform_GFx_ResourceId handle) throw();
 void Scaleform_GFx_DisplayList_ctor(Member* member) throw();
 
 // src: reasoned name
@@ -38,19 +38,19 @@ extern void* Scaleform_GFx_DisplayObjContainer_vftable_RefCountBaseWeakSupport[]
 extern void* Scaleform_GFx_DisplayObjContainer_vftable_LogBase[];
 
 // src: reasoned name
-struct Base {
+struct Scaleform_GFx_InteractiveObject {
     void** vtable;
     char unknown008[0x10];
     void** vtable2;
     char unknown020[0x4a];
-    uint16_t flags;
+    uint16_t Flags;
     char unknown06c[0xd8 - 0x6c];
-    Base(void* a, void* b, void* c, Handle handle) { Scaleform_GFx_InteractiveObject_ctor(this, a, b, c, handle); }
+    Scaleform_GFx_InteractiveObject(void* a, void* b, void* c, Scaleform_GFx_ResourceId handle) { Scaleform_GFx_InteractiveObject_ctor(this, a, b, c, handle); }
 };
 
 // src: reasoned name
-struct Head : Base {
-    Head(void* a, void* b, void* c, const Handle& handle) : Base(a, b, c, handle)
+struct Head : Scaleform_GFx_InteractiveObject {
+    Head(void* a, void* b, void* c, const Scaleform_GFx_ResourceId& handle) : Scaleform_GFx_InteractiveObject(a, b, c, handle)
     {
         vtable = Scaleform_GFx_DisplayObjContainer_vftable_RefCountBaseWeakSupport;
         vtable2 = Scaleform_GFx_DisplayObjContainer_vftable_LogBase;
@@ -64,17 +64,17 @@ struct Member {
 };
 
 // src: reasoned name
-struct Object : Head {
-    Member member;
-    void* unknown108;
+struct Scaleform_GFx_DisplayObjContainer : Head {
+    Member mDisplayList;
+    void* pRootNode;
 
-    Object(void* a, void* b, void* c, const Handle& handle);
+    Scaleform_GFx_DisplayObjContainer(void* a, void* b, void* c, const Scaleform_GFx_ResourceId& handle);
 };
 
-Object::Object(void* pbindingDefImpl, void* pasRoot, void* pparent, const Handle& id)
-    : Head(pbindingDefImpl, pasRoot, pparent, id), unknown108(0)
+Scaleform_GFx_DisplayObjContainer::Scaleform_GFx_DisplayObjContainer(void* pbindingDefImpl, void* pasRoot, void* pparent, const Scaleform_GFx_ResourceId& id)
+    : Head(pbindingDefImpl, pasRoot, pparent, id), pRootNode(0)
 {
-    flags |= 0x200;
+    Flags |= 0x200;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_ctor
 
@@ -87,7 +87,7 @@ struct MemoryHeap;
 struct DisplayList
 {
     uint8_t pad0[0x18];
-    DepthToIndexContainer* m18; // +0x18
+    DepthToIndexContainer* DepthToIndexMap; // +0x18
 };
 
 struct DepthToIndexContainer
@@ -117,11 +117,11 @@ void Scaleform_ArrayDataBase_dtor_DisplayEntry(DisplayList*);
 
 void Scaleform_GFx_DisplayList_dtor(DisplayList* apArg1)
 {
-    void* value2 = apArg1->m18;
-    if (apArg1->m18 != 0)
+    void* value2 = apArg1->DepthToIndexMap;
+    if (apArg1->DepthToIndexMap != 0)
     {
-        void* value = apArg1->m18;
-        Scaleform_Memory_pGlobalHeap->Free(apArg1->m18->Array_Data_Data);
+        void* value = apArg1->DepthToIndexMap;
+        Scaleform_Memory_pGlobalHeap->Free(apArg1->DepthToIndexMap->Array_Data_Data);
         Scaleform_Memory_pGlobalHeap->Free(value);
         value2 = value;
     }
@@ -290,7 +290,7 @@ public:
 template <class T, int SID, class Policy>
 class Array : public ArrayDataBase<T, AllocatorGH<T, SID>, Policy> {
 public:
-    T*       pData;
+    T*       Data_Data;
     uint64_t Size;
     uint64_t Capacity;
 };
@@ -319,7 +319,7 @@ namespace GFx {
 class DisplayObjectBase;
 
 struct DisplayListEntry {
-    DisplayObjectBase* pObject;
+    DisplayObjectBase* pCharacter;
     uint64_t           Unused08;
 };
 
@@ -393,12 +393,12 @@ public:
     uint8_t  UnusedData08[0x24];
     int32_t  Depth;
     uint8_t  UnusedData30[0x38];
-    uint16_t Mask;
+    uint16_t ClipDepth;
 };
 
 class DisplayList {
 public:
-    DisplayListEntry* pEntry;
+    DisplayListEntry* DisplayObjectArray_Data_Data;
     uint64_t          Size;
     uint64_t          Capacity;
     uint8_t           Unused18[0x18];
@@ -431,8 +431,8 @@ void Scaleform::GFx::DisplayObjContainer::CalcDisplayListHitTestMaskArray(
 
     do
     {
-        DisplayObjectBase* m = mDisplayList.pEntry[i].pObject;
-        if (m->Mask > 0)
+        DisplayObjectBase* m = mDisplayList.DisplayObjectArray_Data_Data[i].pCharacter;
+        if (m->ClipDepth > 0)
         {
             if (!phitTest->Size)
             {
@@ -440,7 +440,7 @@ void Scaleform::GFx::DisplayObjContainer::CalcDisplayListHitTestMaskArray(
                     phitTest->Reserve(phitTest, n + (n >> 2));
                 uint64_t* psz = &phitTest->Size;
                 *psz = n;
-                memset(phitTest->pData, 1, *psz);
+                memset(phitTest->Data_Data, 1, *psz);
             }
             Render::Matrix2x4<float>  mtx;
             Render::Matrix2x4<float>* __restrict pmat = m->GetMatrix();
@@ -456,17 +456,17 @@ void Scaleform::GFx::DisplayObjContainer::CalcDisplayListHitTestMaskArray(
             Render::Point<float> ptLocal;
             mtx.TransformByInverse(&ptLocal, pt);
 
-            unsigned char* phitData = phitTest->pData;
+            unsigned char* phitData = phitTest->Data_Data;
             unsigned char* pslot = phitData + i;
             *pslot = m->HitTest(&ptLocal, true);
 
             uint64_t j;
             for (j = i + 1; j < n; ++j)
             {
-                DisplayObjectBase* p = mDisplayList.pEntry[j].pObject;
-                if (p && p->Depth > (int)m->Mask)
+                DisplayObjectBase* p = mDisplayList.DisplayObjectArray_Data_Data[j].pCharacter;
+                if (p && p->Depth > (int)m->ClipDepth)
                     break;
-                phitTest->pData[j] = phitTest->pData[i];
+                phitTest->Data_Data[j] = phitTest->Data_Data[i];
             }
             i = j - 1;
         }
@@ -479,19 +479,19 @@ void Scaleform::GFx::DisplayObjContainer::CalcDisplayListHitTestMaskArray(
 namespace ns_Scaleform_ConstructorMov_Construct_AmpMovieObjectDesc {
 void Scaleform_RefCountImpl_AddRef(void* value);
 
-struct ReferenceHolder
+struct Scaleform_Ptr_Scaleform_AmpMovieObjectDesc
 {
-    void* unknown000;
+    void* pObject;
 };
 
-void Scaleform_ConstructorMov_Construct_AmpMovieObjectDesc(ReferenceHolder* p, ReferenceHolder* source)
+void Scaleform_ConstructorMov_Construct_AmpMovieObjectDesc(Scaleform_Ptr_Scaleform_AmpMovieObjectDesc* p, Scaleform_Ptr_Scaleform_AmpMovieObjectDesc* source)
 {
     if (p == NULL)
         return;
-    void* value = source->unknown000;
+    void* value = source->pObject;
     if (value != NULL)
         Scaleform_RefCountImpl_AddRef(value);
-    p->unknown000 = source->unknown000;
+    p->pObject = source->pObject;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Construct_AmpMovieObjectDesc
 
@@ -955,7 +955,7 @@ struct DisplayObjContainer
 {
     uint32_t slots[1];
     uint8_t unknown004[0x69];
-    uint8_t tabIndex;
+    uint8_t AvmObjOffset;
 };
 
 }}
@@ -963,7 +963,7 @@ struct DisplayObjContainer
 void Scaleform_GFx_DisplayObjContainer_FillTabableArray(Scaleform::GFx::DisplayObjContainer* object,
                    Scaleform::GFx::InteractiveObject::FillTabableParams* params)
 {
-    uint8_t count = object->tabIndex;
+    uint8_t count = object->AvmObjOffset;
     if (count == 0)
         return;
     Scaleform::GFx::InteractiveObject* parent =
@@ -1071,14 +1071,14 @@ public:
 
 private:
     unsigned char m_state[0x65];
-    unsigned char m_dispatchSlot;
+    unsigned char AvmObjOffset;
 };
 }
 }
 
 Scaleform::GFx::AvmDisplayObjContainerBase* Scaleform::GFx::DisplayObjContainer::GetAvmDispContainer()
 {
-    DisplayObjContainer* target = (DisplayObjContainer*)((char*)this + 4 * (size_t)m_dispatchSlot);
+    DisplayObjContainer* target = (DisplayObjContainer*)((char*)this + 4 * (size_t)AvmObjOffset);
     return target->GetAvmDispContainer();
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetAvmDispContainer
@@ -1107,16 +1107,16 @@ uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self)
 struct Table
 {
     uint8_t unk00[0xd8];
-    void** items;
-    uint64_t count;
+    void** mDisplayList_DisplayObjectArray_Data_Data;
+    uint64_t mDisplayList_DisplayObjectArray_Data_Size;
 };
 
 void* Scaleform_GFx_DisplayObjContainer_GetChildAt(const Table* table, uint32_t index)
 {
     uint64_t i = index;
-    if (i >= table->count)
+    if (i >= table->mDisplayList_DisplayObjectArray_Data_Size)
         return 0;
-    return table->items[i * 2];
+    return table->mDisplayList_DisplayObjectArray_Data_Data[i * 2];
 }
 
 // @f4 0x1422092b0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:721
@@ -1241,38 +1241,38 @@ struct Holder
 {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* pWeakProxy;
     void* unk18;
-    void* unk20;
+    void* pASRoot;
     void* unk28;
     void* unk30;
     void* unk38;
     void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
+    void* pRenNode;
+    void* pGeomData;
+    void* pPerspectiveData;
+    void* pIndXFormData;
     void* unk68;
-    void* unk70;
+    void* pNameHandle;
     void* unk78;
-    void* unk80;
+    void* pScrollRect;
     void* unk88;
-    void* unk90;
-    void* unk98;
+    void* pPlayNext;
+    void* pPlayPrev;
     void* unkA0;
-    void* unkA8;
-    void* unkB0;
+    void* pPlayPrevOpt;
+    void* pDefImpl;
     void* unkB8;
     void* unkC0;
-    void* unkC8;
-    void* unkD0;
-    void* unkD8;
-    void* unkE0;
-    void* unkE8;
-    void* unkF0;
-    void* unkF8;
+    void* pDisplayCallback;
+    void* DisplayCallbackUserPtr;
+    void* mDisplayList_DisplayObjectArray_Data_Data;
+    void* mDisplayList_DisplayObjectArray_Data_Size;
+    void* mDisplayList_DisplayObjectArray_Data_Policy;
+    void* mDisplayList_DepthToIndexMap;
+    void* mDisplayList_pCachedChar;
     void* unk100;
-    void* primary;
+    void* pRootNode;
     void* unk110;
     void* unk118;
     void* unk120;
@@ -1755,14 +1755,14 @@ struct Holder
 
 void* Scaleform_GFx_DisplayObjContainer_GetFontManager(Holder* holder)
 {
-    Object* primary = (Object*)holder->primary;
+    Object* primary = (Object*)holder->pRootNode;
     if (primary != 0)
         return (primary)->unk38;
 
     void* dispatch = holder->unk38;
     if (dispatch == 0)
     {
-        Intermediate* intermediate = (Intermediate*)holder->unk20;
+        Intermediate* intermediate = (Intermediate*)holder->pASRoot;
         Holder* next = (Holder*)intermediate->unk10;
         Intermediate* target = (Intermediate*)next->unk78;
         return target->unk38;
@@ -1797,9 +1797,9 @@ public:
 
 class DisplayEntry {
 public:
-    DisplayObjectBase* pObject;
+    DisplayObjectBase* pCharacter;
     uint64_t unk08;
-    DisplayObjectBase* GetDisplayObject() const { return pObject; }
+    DisplayObjectBase* GetDisplayObject() const { return pCharacter; }
 };
 
 class DisplayList {
@@ -1811,7 +1811,7 @@ public:
 
 class DisplayObjectBase {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20;
+    uint64_t unk00, unk08, pWeakProxy, unk18, pASRoot;
     ResourceId Id;
     ResourceId GetId() const { return Id; }
 };
@@ -1903,7 +1903,7 @@ public:
 
 struct DisplayEntry
 {
-    DisplayObject* pObject;
+    DisplayObject* pCharacter;
     void* pad;
 };
 
@@ -1913,26 +1913,26 @@ public:
     virtual bool Has3D();
 
     char pad[0x48 - 8];
-    NodeEntry* pNode;           // 0x48
+    NodeEntry* pRenNode;           // 0x48
     char pad50[0xd8 - 0x50];
-    DisplayEntry* pEntries;     // 0xd8
-    unsigned __int64 Count;     // 0xe0
+    DisplayEntry* mDisplayList_DisplayObjectArray_Data_Data;     // 0xd8
+    unsigned __int64 mDisplayList_DisplayObjectArray_Data_Size;     // 0xe0
 };
 
 // src: PC_PDB_2019 0x142209cc0
 bool DisplayObjContainer::Has3D()
 {
-    if (pNode)
+    if (pRenNode)
     {
-        NodePage* page = (NodePage*)((unsigned __int64)pNode & ~0xfffULL);
-        unsigned index = (unsigned)(pNode - page->Entries);
+        NodePage* page = (NodePage*)((unsigned __int64)pRenNode & ~0xfffULL);
+        unsigned index = (unsigned)(pRenNode - page->Entries);
         if (page->pTable[(unsigned __int64)index + 5]->Is3D())
             return true;
     }
-    unsigned __int64 count = Count;
+    unsigned __int64 count = mDisplayList_DisplayObjectArray_Data_Size;
     for (unsigned __int64 i = 0; i < count; ++i)
     {
-        DisplayObject* child = pEntries[i].pObject;
+        DisplayObject* child = mDisplayList_DisplayObjectArray_Data_Data[i].pCharacter;
         if (child && child->Has3D())
             return true;
     }
@@ -2062,12 +2062,12 @@ public:
 
 struct MovieLink {
     char pad00[0x50];
-    MovieNode* pMovie;                // 0x50
+    MovieNode* pMainMovie;                // 0x50
 };
 
 struct MovieOwner {
     char pad00[0x10];
-    MovieLink* pLink;                 // 0x10
+    MovieLink* pMovieImpl;                 // 0x10
 };
 
 class InteractiveObject {
@@ -2179,11 +2179,11 @@ public:
     void AddToOptimizedPlayList();
 
     char pad08[0x18];
-    MovieOwner* pOwner;               // 0x20
+    MovieOwner* pASRoot;               // 0x20
     char pad28[0xb8 - 0x28];
     uint32_t Flags;                             // 0xb8
     char padbc[2];
-    uint16_t LastIndex;                         // 0xbe
+    uint16_t FocusGroupMask;                         // 0xbe
 
     bool GetFlagA() const { return (Flags >> 21) & 1; }
     bool GetFlagB() const { return (Flags >> 22) & 1; }
@@ -2205,7 +2205,7 @@ void DisplayObjContainer::OnInsertionAsLevel(int level)
     }
     else if (level > 0)
     {
-        MovieNode* movie = pOwner->pLink->pMovie;
+        MovieNode* movie = pASRoot->pMovieImpl->pMainMovie;
         if (movie)
         {
             if (movie->IsFocusRectEnabled())
@@ -2230,7 +2230,7 @@ void DisplayObjContainer::OnInsertionAsLevel(int level)
         AddToOptimizedPlayList();
         break;
     }
-    LastIndex = 0xffff;
+    FocusGroupMask = 0xffff;
 }
 
 }}
@@ -3015,7 +3015,7 @@ struct DisplayObjContainer {
     virtual void unk2f8();
     virtual bool OnKeyEvent(void* arg1, void* arg2);
 
-    long refCount;
+    long RefCount;
     char unk0C[0xCC];
     char subD8[0x228];
 };
@@ -3023,7 +3023,7 @@ struct DisplayObjContainer {
 void Scaleform_GFx_DisplayObjContainer_PropagateKeyEvent(DisplayObjContainer* self, void* id, void* pkeyMask)
 {
     if (self)
-        ++self->refCount;
+        ++self->RefCount;
 
     if (self->GetVisible())
     {
@@ -3053,7 +3053,7 @@ struct MovieImpl
 struct ASMovieRootBase
 {
     uint8_t unk00[0x10];
-    MovieImpl* sub;
+    MovieImpl* pMovieImpl;
 };
 
 struct Result
@@ -3142,11 +3142,11 @@ struct DisplayObjContainer
     virtual void unk1d0();
     virtual bool GetVisible();
 
-    int32_t counter;
+    int32_t RefCount;
     uint8_t unk0c[0x14];
-    ASMovieRootBase* subHolder;
+    ASMovieRootBase* pASRoot;
     uint8_t fill28[0x45];
-    uint8_t stateIndex;
+    uint8_t AvmObjOffset;
     uint8_t unk6e[0x6a];
     uint8_t contextD8[1];
 };
@@ -3158,11 +3158,11 @@ void* Scaleform_RefCountNTSImpl_Release(DisplayObjContainer* object);
 void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer* object, EventId* id)
 {
     if (object)
-        ++object->counter;
+        ++object->RefCount;
 
     if (id->Id == 8)
     {
-        MovieImpl* sub = object->subHolder->sub;
+        MovieImpl* sub = object->pASRoot->pMovieImpl;
         if (sub->MouseCursorCount > 0u)
             Scaleform_GFx_InteractiveObject_DoMouseDrag(object, static_cast<int>(id->ControllerIndex), sub);
     }
@@ -3171,7 +3171,7 @@ void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer*
     {
         Scaleform_GFx_DisplayList_PropagateMouseEvent(object->contextD8, id);
 
-        uint8_t index = object->stateIndex;
+        uint8_t index = object->AvmObjOffset;
         if (index)
         {
             uint32_t* slots = reinterpret_cast<uint32_t*>(object);
@@ -3187,19 +3187,19 @@ void* Scaleform_GFx_DisplayObjContainer_PropagateMouseEvent(DisplayObjContainer*
 
 // @f4 0x14220a5a0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_AmpMovieObjectDesc {
-struct Object
+struct Scaleform_ArrayBase
 {
-    void** items;
-    uint64_t count;
+    void** Data_Data;
+    uint64_t Data_Size;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(Object* object, Object* target, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(Scaleform_ArrayBase* object, Scaleform_ArrayBase* target, uint64_t count);
 void Scaleform_RefCountImpl_AddRef(void* source);
 
-void Scaleform_ArrayBase_PushBack_AmpMovieObjectDesc(Object* object, void* const& val)
+void Scaleform_ArrayBase_PushBack_AmpMovieObjectDesc(Scaleform_ArrayBase* object, void* const& val)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(object, object, object->count + 1);
-    void** last = &object->items[object->count - 1];
+    Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(object, object, object->Data_Size + 1);
+    void** last = &object->Data_Data[object->Data_Size - 1];
     if (last != NULL)
     {
         if (val != NULL)
@@ -3211,19 +3211,19 @@ void Scaleform_ArrayBase_PushBack_AmpMovieObjectDesc(Object* object, void* const
 
 // @f4 0x14220a600  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_AmpMovieObjectDesc {
-struct Object
+struct Scaleform_ArrayData
 {
-    void** items;
-    uint64_t count;
+    void** Data;
+    uint64_t Size;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(Object* object, Object* target, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(Scaleform_ArrayData* object, Scaleform_ArrayData* target, uint64_t count);
 void Scaleform_RefCountImpl_AddRef(void* source);
 
-void Scaleform_ArrayData_PushBack_AmpMovieObjectDesc(Object* object, void* const& val)
+void Scaleform_ArrayData_PushBack_AmpMovieObjectDesc(Scaleform_ArrayData* object, void* const& val)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(object, object, object->count + 1);
-    void** last = &object->items[object->count - 1];
+    Scaleform_ArrayDataBase_ResizeNoConstruct_AmpMovieObjectDesc(object, object, object->Size + 1);
+    void** last = &object->Data[object->Size - 1];
     if (last != NULL)
     {
         if (val != NULL)
@@ -3237,17 +3237,17 @@ void Scaleform_ArrayData_PushBack_AmpMovieObjectDesc(Object* object, void* const
 namespace ns_Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 
-struct Object;
+struct Scaleform_GFx_ResourceId;
 struct DisplayObjContainer;
 
-struct Object
+struct Scaleform_GFx_ResourceId
 {
-    int m0; // +0x0
+    int Id; // +0x0
 };
 
 struct DisplayObjContainer
 {
-    void RemoveDisplayObject(int depth, Object* id);
+    void RemoveDisplayObject(int depth, Scaleform_GFx_ResourceId* id);
     uint8_t pad0[0xd8];
     unsigned char md8; // +0xd8
 };
@@ -3256,11 +3256,11 @@ void Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(void*);
 void Scaleform_GFx_DisplayList_RemoveDisplayObject_int(void*, void*, int, void*);
 
 // src: PC_PDB_2019 0x14220a6a0
-void DisplayObjContainer::RemoveDisplayObject(int depth, Object* id)
+void DisplayObjContainer::RemoveDisplayObject(int depth, Scaleform_GFx_ResourceId* id)
 {
     {
         int tmp;
-        tmp = id->m0;
+        tmp = id->Id;
         Scaleform_GFx_DisplayList_RemoveDisplayObject_int(&this->md8, this, depth, &tmp);
     }
     Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(this);
@@ -3738,32 +3738,32 @@ public:
         Flags |= (flags & 0xFu) << 16;
     }
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pWeakProxy;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pASRoot;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pRenNode;
+    uint64_t pGeomData;
+    uint64_t pPerspectiveData;
+    uint64_t pIndXFormData;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pNameHandle;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pScrollRect;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPlayNext;
+    uint64_t pPlayPrev;
     uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t pPlayPrevOpt;
+    uint64_t pDefImpl;
     uint32_t Flags;   // b8
     uint32_t unkbc;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
+    uint64_t pDisplayCallback;
+    uint64_t DisplayCallbackUserPtr;
 };
 class DisplayObjContainer : public InteractiveObject {
 public:
@@ -3807,21 +3807,21 @@ public:
 struct ItemArray
 {
     uint8_t unk000[0xd8];
-    Item** items;
-    uint64_t count;
+    Item** mDisplayList_DisplayObjectArray_Data_Data;
+    uint64_t mDisplayList_DisplayObjectArray_Data_Size;
 };
 
 void Scaleform_GFx_DisplayObjContainer_UpdateViewAndPerspective(ItemArray* self)
 {
     Scaleform_GFx_DisplayObjectBase_UpdateViewAndPerspective(self);
 
-    uint64_t count = self->count;
+    uint64_t count = self->mDisplayList_DisplayObjectArray_Data_Size;
     if (count != 0)
     {
         uint64_t offset = 0;
         do
         {
-            Item* item = *(Item**)((uint8_t*)self->items + offset);
+            Item* item = *(Item**)((uint8_t*)self->mDisplayList_DisplayObjectArray_Data_Data + offset);
             if (item != 0)
                 item->unk60();
             offset += 0x10;

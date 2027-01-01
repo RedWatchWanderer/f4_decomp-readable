@@ -182,8 +182,8 @@ public:
         uint32_t u;
         const char* s;
     };
-    Value value;       // 08
-    const char* name;  // 10
+    Value uValue;       // 08
+    const char* pKey;  // 10
 };
 
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;   // the player camera
@@ -226,9 +226,9 @@ bool Cmd_SetCameraFOV_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     BSShaderManager_SetFOV(world);
     *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x168) = world;
     *reinterpret_cast<float*>(reinterpret_cast<char*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera) + 0x16C) = world;
-    BSSceneGraph_fDefaultWorldFOV.value.f = world;
+    BSSceneGraph_fDefaultWorldFOV.uValue.f = world;
     SettingHandlerMap_SettingUpdated(&BSSceneGraph_fDefaultWorldFOV);
-    BSSceneGraph_fDefault1stPersonFOV.value.f = firstPerson;
+    BSSceneGraph_fDefault1stPersonFOV.uValue.f = firstPerson;
     SettingHandlerMap_SettingUpdated(&BSSceneGraph_fDefault1stPersonFOV);
     return true;
 }
@@ -241,7 +241,7 @@ class Actor;
 class BSFaceGenNiNode {
 public:
   char nodeData[0x17c];
-  unsigned short flags;
+  unsigned short usFlags;
 };
 struct FaceMethods {
   void *baseMethods[0x82];
@@ -251,13 +251,13 @@ class TESObjectREFR {
 public:
   FaceMethods *methods;
   char formData[0x12];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 class TESBoundObject;
 class Actor : public TESObjectREFR {
 public:
   char referenceData[0xe0 - 0x20];
-  TESBoundObject* baseObject;
+  TESBoundObject* data_pObjectReference;
   char actorData[0x300 - 0xe8];
   AIProcess *currentProcess;
   char processState[0x440 - 0x308];
@@ -267,7 +267,7 @@ class QueuedFile {
 public:
   virtual ~QueuedFile();
   char state[0x28];
-  long refCount;
+  long iRefCount;
 };
 struct FaceSettings {
   char settings[0x34f0];
@@ -313,7 +313,7 @@ bool Script::ModifyFaceGen(const SCRIPT_PARAMETER *apParameters,
   if (!ref)
     ref = pPlayer_2;
   Actor *actor = 0;
-  if (ref->formType == 65)
+  if (ref->cFormType == 65)
     actor = static_cast<Actor *>(ref);
   if (!input[0]) {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,
@@ -323,7 +323,7 @@ bool Script::ModifyFaceGen(const SCRIPT_PARAMETER *apParameters,
         actor->currentProcess ? AIProcess_GetFaceAnimationData(actor->currentProcess, *actor)
                               : 0;
     BSFaceGenNiNode *node = actor->methods->GetFaceNode(actor);
-    void *base = actor->baseObject;
+    void *base = actor->data_pObjectReference;
     if (animation) {
       if (!_stricmp(input, "reset")) {
         BSFaceGenAnimationData_ResetCurrentMorphs(animation, 1.0f);
@@ -331,7 +331,7 @@ bool Script::ModifyFaceGen(const SCRIPT_PARAMETER *apParameters,
       } else if (!_stricmp(input, "coord")) {
         switch (type) {
         case -1:
-          node->flags &= ~0x81;
+          node->usFlags &= ~0x81;
           break;
         case 0: {
           QueuedFile *file = 0;
@@ -340,15 +340,15 @@ bool Script::ModifyFaceGen(const SCRIPT_PARAMETER *apParameters,
             file = Script_ModifyFaceGen_ReplaceHeadTask_ctor(memory, base, *TESObjectREFR_GetHandle(actor, &handle),
                                  (actor->flags & 32) != 0);
             if (file)
-              _InterlockedIncrement(&file->refCount);
+              _InterlockedIncrement(&file->iRefCount);
           }
           QueuedFile_QueueMe(file);
-          if (file && !_InterlockedDecrement(&file->refCount))
+          if (file && !_InterlockedDecrement(&file->iRefCount))
             delete file;
           break;
         }
         case 1:
-          node->flags |= 0x81;
+          node->usFlags |= 0x81;
           break;
         }
       } else if (!_stricmp(input, "swap")) {

@@ -211,9 +211,9 @@ public:
 class TESObjectCELL : public TESForm {
 public:
     bool GetHasLockList() const;
-    bool IsInterior() const { return (cellFlags & 1) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
     char pad20[0x20];
-    unsigned short cellFlags;
+    unsigned short sCellFlags;
     char pad42[0x86];
     TESWorldSpace *pWorldSpace;
 };
@@ -229,7 +229,7 @@ class MapMarkerData {
 public:
     void SetLocationName(char *apName);
     char pad00[0x10];
-    unsigned char flags;
+    unsigned char cFlags;
 };
 
 
@@ -516,7 +516,7 @@ void TESObjectREFR::InitItemImpl() {
     TESForm_SetInitialized(this, true);
     if (data.pObjectReference == pMapMarker) {
         MapMarkerData *pMarker = GetMapMarkerData();
-        if (pMarker && (pMarker->flags & 8)) {
+        if (pMarker && (pMarker->cFlags & 8)) {
             BGSLocation *pLocation = GetCurrentLocation();
             if (pLocation)
                 pMarker->SetLocationName(pLocation->GetFullName());
@@ -650,15 +650,15 @@ public:
 
 struct ContainerObject
 {
-    int iCount;                     // 00
+    int i_count;                     // 00
     TESBoundObject* pObj;           // 08
-    ContainerItemExtra* pItemData;  // 10
+    ContainerItemExtra* pItemExtra;  // 10
 };
 
 class TESContainer : public BaseFormComponent
 {
 public:
-    ContainerObject** pContainerObjectA;   // 08
+    ContainerObject** pContainerObjectsA;   // 08
     uint32_t uiNumContainerObjects;        // 10
 };
 
@@ -693,7 +693,7 @@ public:
 class TESLevItem : public TESForm
 {
 public:
-    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060;
+    uint64_t unk020, unk028, unk030, ObjectTemplate_ItemA_pBuffer, unk040, unk048, unk050, PreviewTransform_pTransform, SoundTagComponent;
     TESLeveledList LeveledList;   // 68
 };
 
@@ -747,10 +747,10 @@ public:
 class BGSInventoryList
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
+    uint64_t mLock, pSinksA_pBuffer, unk10, unk18, pPendingRegistersA_pBuffer, unk28, unk30, pPendingUnregistersA_pBuffer, unk40, unk48, unk50;
     BSTArray<BGSInventoryItem> DataA;   // 58
     uint64_t unk70;
-    BSReadWriteLock DataLock;           // 78
+    BSReadWriteLock RWLock;           // 78
 };
 
 // Q14: the read lock held for a scope
@@ -771,7 +771,7 @@ class lambda_f5aeb87ce47e6d80026f2fe45e791488
 {
 public:
     unsigned short& icalclevel;
-    TESObjectREFR* pThis;
+    TESObjectREFR* __this;
 
     void operator()(TESLevItem* apLevItem) const;
 };
@@ -804,12 +804,12 @@ public:
     class FindLeveledItemObjectFunctor
     {
     public:
-        explicit FindLeveledItemObjectFunctor(uint32_t auiFormID) : uiFormID(auiFormID), pObject(0), pStack(0), uiStackIndex(0xffffffff), uiCount(0) {}
+        explicit FindLeveledItemObjectFunctor(uint32_t auiFormID) : iLevItemFormID(auiFormID), pFoundObj(0), pCurrentItem(0), uiStackID(0xffffffff), uiCount(0) {}
 
-        uint32_t uiFormID;          // 00
-        TESBoundObject* pObject;    // 08
-        void* pStack;               // 10
-        uint32_t uiStackIndex;      // 18
+        uint32_t iLevItemFormID;          // 00
+        TESBoundObject* pFoundObj;    // 08
+        void* pCurrentItem;               // 10
+        uint32_t uiStackID;      // 18
         uint32_t uiCount;           // 1c
     };
 
@@ -824,8 +824,8 @@ public:
     unsigned short GetCalcLevel(bool abAdjustLevel) const;
     void AddObjectsAsLeveledItem(const BSScrapArray<CALCED_OBJECT>& arCalcedA, int aiLevItemID, BGSOutfit* apOutfit);
 
-    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
-    uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0;
+    uint64_t unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, mLock, pSinksA_pBuffer, unk070, unk078;
+    uint64_t pPendingRegistersA_pBuffer, unk088, unk090, pPendingUnregistersA_pBuffer, unk0a0, unk0a8, unk0b0;
     class TESObjectCELL* pParentCell;    // b8
     OBJ_REFR data;                       // c0
     LOADED_REF_DATA* pLoadedData;                   // f0
@@ -836,8 +836,8 @@ public:
 class lambda_d0eca7524bd4f51b826874015cd14ae7
 {
 public:
-    BGSInventoryItem& rScratch;
-    TESObjectREFR::FindLeveledItemObjectFunctor& findIt;
+    BGSInventoryItem& ritem;
+    TESObjectREFR::FindLeveledItemObjectFunctor& arFunctor;
 };
 
 template <>
@@ -890,7 +890,7 @@ void TESObjectREFR::InitLeveledItems()
     if (pContainer)
     {
         uiCount = pContainer->uiNumContainerObjects;
-        ppObjects = pContainer->pContainerObjectA;
+        ppObjects = pContainer->pContainerObjectsA;
     }
     else
         ppObjects = 0;
@@ -913,7 +913,7 @@ void TESObjectREFR::InitLeveledItems()
             BGSInventoryList* pInventory = pInventoryList;
             if (pInventory)
             {
-                BSAutoReadLock locker(pInventory->DataLock);
+                BSAutoReadLock locker(pInventory->RWLock);
                 pInventory->DataA.ForEach(findIt);
             }
             else
@@ -925,14 +925,14 @@ void TESObjectREFR::InitLeveledItems()
                     TESContainer_ForEachContainerObject_lambda_d0eca752(pBaseContainer, find);
                 }
             }
-            if (!findIt.pObject)
+            if (!findIt.pFoundObj)
             {
                 BSScrapArray<CALCED_OBJECT> calcobjA(16);
-                static_cast<TESLevItem*>(pObj)->LeveledList.CalculateCurrentFormList(icalclevel, (unsigned short)abs(pEntry->iCount), calcobjA, DEFAULT, true, 0, 0);
-                if (pEntry->pItemData && pEntry->pItemData->fHealthPerc != 1.0f)
+                static_cast<TESLevItem*>(pObj)->LeveledList.CalculateCurrentFormList(icalclevel, (unsigned short)abs(pEntry->i_count), calcobjA, DEFAULT, true, 0, 0);
+                if (pEntry->pItemExtra && pEntry->pItemExtra->fHealthPerc != 1.0f)
                 {
                     for (uint32_t j = 0; j < calcobjA.size; ++j)
-                        calcobjA[i].ItemExtra.AdjustHealthPercent(pEntry->pItemData->fHealthPerc);
+                        calcobjA[i].ItemExtra.AdjustHealthPercent(pEntry->pItemExtra->fHealthPerc);
                 }
                 AddObjectsAsLeveledItem(calcobjA, pObj->GetFormID(), 0);
             }
@@ -998,10 +998,10 @@ public:
 template <class T> class BSTSmartPointer
 {
 public:
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 
@@ -1576,8 +1576,8 @@ class bhkNPCollisionObject : public EngineAllocated
         void (*CreateInstance)(bhkNPCollisionObject*, bhkWorld*);
         void (*SetWorld)(bhkNPCollisionObject*, bhkWorld*);
     }* methods;
-    long refCount;
-    NiAVObject* sceneObject;
+    long m_uiRefCount;
+    NiAVObject* m_pkSceneObject;
     char collisionState[0x30 - 0x18];
 };
 
@@ -1597,7 +1597,7 @@ struct hknpBSWorld : hknpWorld
 struct bhkWorld
 {
     char state[0x60];
-    hknpBSWorld* world;
+    hknpBSWorld* spWorldNP;
 };
 class NiExtraData : public EngineAllocated
 {
@@ -1619,10 +1619,10 @@ struct NiAVObject : NiObjectNET
 };
 struct NiUpdateData
 {
-    float time;
-    NiCamera* camera;
-    unsigned flags, renderObjects, fadeNodeDepth;
-    NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+    float fTime;
+    NiCamera* pCamera;
+    unsigned Flags, RenderObjects, FadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
 struct BGSPrimitive
@@ -1639,7 +1639,7 @@ struct BGSPrimitive
 };
 struct CollisionData
 {
-    unsigned layer;
+    unsigned eLayer;
 };
 class hknpConvexShape : public hknpShape
 {
@@ -1700,7 +1700,7 @@ struct WorldLock
     {
         if (!bhkAutoWorldMark_UseEmptyMarks)
         {
-            world = owner->world;
+            world = owner->spWorldNP;
             if (world)
                 hknpBSWorld_markForWrite(world);
         }
@@ -1763,7 +1763,7 @@ void InitHavokForPrimitiveTrigger(TESObjectREFR* self)
     CollisionData* collision = ExtraDataList_GetCollisionData(self->spExtraList.pPtr);
     hknpPhysicsSystemData* systemData = new hknpPhysicsSystemData;
     hknpBodyCinfo& body = systemData->m_bodyCinfos.expandOne();
-    body.m_collisionFilterInfo = (collision ? collision->layer : 22) | 0x50000;
+    body.m_collisionFilterInfo = (collision ? collision->eLayer : 22) | 0x50000;
     body.m_motionId = hknpMotionId::invalid();
     body.m_shape = shape;
     body.m_flags.orWith(TRIGGER_BODY_FLAG);
@@ -1791,7 +1791,7 @@ void InitHavokForPrimitiveTrigger(TESObjectREFR* self)
     object->methods->SetSceneObject(object, GetMethods(self)->Get3D(self));
     object->methods->SetWorld(object, world);
     WorldLock lock(world);
-    hknpBSWorld* physicsWorld = world->world;
+    hknpBSWorld* physicsWorld = world->spWorldNP;
     hknpEventSignal& event = hknpWorld_getEventSignal_hknpBodyId(physicsWorld, hknpEventType::TRIGGER, object->GetBodyId());
     if (!hkSignal2_hasSubscription(&event, 0, ActiveTriggers::ContactEvent))
         hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(&event, ActiveTriggers::ContactEvent, "TrapListener");
@@ -1934,9 +1934,9 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    T* operator->() const { return m_pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* m_pObject;               // 00
+    T* pPtr;               // 00
 };
 
 // src: PC_PDB_2019 (the closure of a lambda in Shared/TESForms/World/TESObjectREFR.cpp; it captures nothing)

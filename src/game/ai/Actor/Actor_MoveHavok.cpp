@@ -950,8 +950,8 @@ public:
 class NiAVObject : public NiObjectNET
 {
 public:
-    uint64_t m_kName_pData;
-    uint64_t m_spControllers_m_pObject;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
     uint64_t pExtra;
     uint64_t m_pkParent;
     uint64_t unk030;
@@ -1026,8 +1026,8 @@ enum COL_LAYER
 class bhkWorld
 {
 public:
-    hknpBSWorld* GetWorld() const { return pWorld; }
-    hclBSWorld* GetClothWorld() const { return pClothWorld; }
+    hknpBSWorld* GetWorld() const { return spWorldNP; }
+    hclBSWorld* GetClothWorld() const { return spClothWorld; }
 
     static bool SetMotion(NiAVObject* apObject, hknpMotionPropertiesId::Preset aePreset, bool abRecurse, bool abForce, bool abActivate);
     static bool UpdatePosition(NiAVObject* apObject, bool abRecurse, bool abForce);
@@ -1039,12 +1039,12 @@ public:
     uint64_t unk020;
     uint64_t unk028;
     uint64_t spBehaviorInterface_m_pntr;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
+    uint64_t CharProxyManagerLock;
+    uint64_t CharRigidBodyManagerLock;
+    uint64_t StepListenerALock;
     uint64_t unk050;
     uint64_t unk058;
-    hknpBSWorld* pWorld;   // 60
+    hknpBSWorld* spWorldNP;   // 60
     uint64_t unk068;
     uint64_t CharProxyManager_pDeferredReleaseColObjs;
     uint64_t CharProxyManager_ProxyControllersA_pBuffer;
@@ -1073,7 +1073,7 @@ public:
     uint64_t CharRigidBodyManager_DeferredCommandsA_pBuffer;
     uint64_t unk138;
     uint64_t unk140;
-    hclBSWorld* pClothWorld;   // 148
+    hclBSWorld* spClothWorld;   // 148
 };
 
 class TESObjectCELL
@@ -1291,22 +1291,22 @@ namespace RagdollSystemUtils
 {
     struct SetPhysicsWorldFunctor
     {
-        SetPhysicsWorldFunctor(bhkWorld* apWorld) : unk00(apWorld), unk08(false) {}
-        bhkWorld* unk00;
-        bool unk08;
+        SetPhysicsWorldFunctor(bhkWorld* apWorld) : pWorld(apWorld), bSuccess(false) {}
+        bhkWorld* pWorld;
+        bool bSuccess;
     };
 
     struct RagdollInstanceCreated
     {
-        RagdollInstanceCreated() : unk00(0), unk08(false) {}
-        void* unk00;
-        bool unk08;
+        RagdollInstanceCreated() : pWorld(0), bSuccess(false) {}
+        void* pWorld;
+        bool bSuccess;
     };
 
     struct RemoveAttachmentsFromWorldFunctor
     {
-        RemoveAttachmentsFromWorldFunctor() : unk00(false) {}
-        bool unk00;
+        RemoveAttachmentsFromWorldFunctor() : bSuccess(false) {}
+        bool bSuccess;
     };
 }
 
@@ -1349,24 +1349,24 @@ namespace BSVisit
 
 struct ClothWorldVisitor
 {
-    hclBSWorld* pClothWorld;
+    hclBSWorld* pnewClothWorld;
 };
 
 struct CollisionGroupVisitor
 {
-    bhkWorld* pWorld;
-    unsigned int uiGroup;
+    bhkWorld* pw;
+    unsigned int uicollisionGroup;
 };
 
 struct KeyframedVisitor
 {
-    bhkWorld* pWorld;
+    bhkWorld* pw;
 };
 
 struct RagdollVisitor
 {
-    bhkWorld* pWorld;
-    bool bFlag;
+    bhkWorld* pw;
+    bool weapCulled;
 };
 
 BSVisit::BSVisitControl BSVisit_TraverseScenegraphAVObjects_lambda_ff58aef5(NiAVObject* apObject, ClothWorldVisitor& arVisitor);   // TraverseScenegraphAVObjects
@@ -1473,7 +1473,7 @@ void Actor::MoveHavok(bool abForceRec)
             {
                 BSClothExtraData* pclothData = static_cast<BSClothExtraData*>(pobject->GetExtraData(BSClothExtraData_ExtraDataStr));
                 if (pclothData)
-                    pclothData->SetWorld(visitor.pClothWorld);
+                    pclothData->SetWorld(visitor.pnewClothWorld);
                 BSVisit::BSVisitControl econtrol = BSVisit::BSVISIT_CONTINUE;
                 NiNode* pnode = pobject->IsNode();
                 if (pnode)

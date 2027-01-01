@@ -67,7 +67,7 @@ struct NiMatrix3 {
 extern NiMatrix3 NiMatrix3_IDENTITY;
 struct Actor {
     char state[0xc8];
-    float heading, pitch;
+    float data_Angle_z, pitch;
     NiPoint3 data_Location;
 };
 float SummonCreatureEffect_computeDesirability(Actor* summoner, const NiPoint3& aLocation) {
@@ -79,7 +79,7 @@ float SummonCreatureEffect_computeDesirability(Actor* summoner, const NiPoint3& 
     else if (distance < 500.0f) weight = (500.0f - distance) * 0.004f;
     else weight = 0.0f;
     NiMatrix3 worldToCasterBody = NiMatrix3_IDENTITY;
-    worldToCasterBody.set(Rotation4::aroundZ(-summoner->heading));
+    worldToCasterBody.set(Rotation4::aroundZ(-summoner->data_Angle_z));
     worldToCasterBody.inverse();
     NiPoint3 direction = worldToCasterBody.transposeMultiply(delta);
     direction.normalize();

@@ -11,9 +11,9 @@
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_18_Vector3D {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct Value;
-struct LocalVM;
+struct Scaleform_GFx_AS3_VM;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
-extern void Scaleform_GFx_AS3_Impl_CoerceInternal(LocalVM* vm, const void* ti, Value* dst, const Value* src);
+extern void Scaleform_GFx_AS3_Impl_CoerceInternal(Scaleform_GFx_AS3_VM* vm, const void* ti, Value* dst, const Value* src);
 extern uint8_t Scaleform_GFx_AS3_fl_geom_Vector3DTI[];
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* val);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* val);
@@ -33,14 +33,14 @@ struct LocalVU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     LocalVU value;
-    __forceinline Value() : flags(0), bonus(0) {}
-    __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
+    __forceinline Value() : Flags(0), Bonus(0) {}
+    __forceinline bool IsWeakRef() const { return (Flags & 0x200u) == 0x200u; }
     __forceinline ~Value() {
-        if ((int)(flags & 0x1Fu) > 9) {
+        if ((int)(Flags & 0x1Fu) > 9) {
             if (IsWeakRef()) {
                 Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
             } else {
@@ -50,9 +50,9 @@ struct Value {
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xA8];
-    bool handleException;
+    bool HandleException;
 };
 
 struct BaseA { uint64_t a; };
@@ -63,14 +63,14 @@ typedef void (Target::*MethodPtr)(Value&, double, void*, void*);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_18_Vector3D;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
-    __forceinline UnboxBase(LocalVM& v, Value& res) : vm(&v), result(&res) {}
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res) : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     double a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &cr, a1);
@@ -80,9 +80,9 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     void* a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, void* d2)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1, void* d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
-        if (!v.handleException && argc > 1) {
+        if (!v.HandleException && argc > 1) {
             Value tmp;
             Scaleform_GFx_AS3_Impl_CoerceInternal(&v, Scaleform_GFx_AS3_fl_geom_Vector3DTI, &tmp, &argv[1]);
             a2 = tmp.value.vptr.p1;
@@ -92,9 +92,9 @@ struct UnboxArgV2 : UnboxArgV1 {
 struct UnboxArgV3 : UnboxArgV2 {
     void* a3;
 
-    __forceinline UnboxArgV3(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, void* d2, void* d3)
+    __forceinline UnboxArgV3(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1, void* d2, void* d3)
         : UnboxArgV2(v, res, argc, argv, d1, d2), a3(d3) {
-        if (!v.handleException && argc > 2) {
+        if (!v.HandleException && argc > 2) {
             Value tmp;
             Scaleform_GFx_AS3_Impl_CoerceInternal(&v, Scaleform_GFx_AS3_fl_geom_Vector3DTI, &tmp, &argv[2]);
             a3 = tmp.value.vptr.p1;
@@ -105,14 +105,14 @@ struct UnboxArgV3 : UnboxArgV2 {
 struct ThunkInfo {};
 
 struct ThunkFunc3 {
-    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1423bd350
-void ThunkFunc3::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkFunc3::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     UnboxArgV3 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), 0, 0);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_18_Vector3D)(*args.result, args.a1, args.a2, args.a3);
     }
 }
@@ -162,33 +162,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr(const Scaleform_GFx_AS3_SPtr& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -197,19 +197,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr& a) {
+        Scaleform_GFx_AS3_SPtr tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -217,7 +217,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -228,8 +228,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_12_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_12
@@ -245,20 +245,20 @@ extern char Scaleform_GFx_AS3_fl_geom_Vector3DTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_13_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -271,7 +271,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_13(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -279,7 +279,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_13(void* unused, Subject* vm, Va
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &result, argv);
         value = result.value;
     }
@@ -298,8 +298,8 @@ namespace GFx
 
 struct ASStringNode
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pData;
+    uint64_t pManager;
     uint64_t unk10;
     int32_t RefCount;
 
@@ -513,7 +513,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -522,8 +522,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -565,7 +565,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -591,18 +591,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -732,33 +732,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr(const Scaleform_GFx_AS3_SPtr& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -767,19 +767,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr& a) {
+        Scaleform_GFx_AS3_SPtr tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -787,7 +787,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -798,8 +798,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_22_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_22
@@ -817,10 +817,10 @@ struct TypeInfo;
 class VM
 {
 public:
-    bool IsException() const { return exceptionRaised; }
+    bool IsException() const { return HandleException; }
 
     unsigned char unk000[0xa8];
-    bool exceptionRaised;
+    bool HandleException;
 };
 
 class CheckResult
@@ -1144,20 +1144,20 @@ extern char Scaleform_GFx_AS3_fl_geom_PointTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_9_Point_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -1170,7 +1170,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_9_Point(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -1178,7 +1178,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_9_Point(void* unused, Subject* vm, Value*
     int64_t base = obj->value_VNumber;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, argv);
         value = result.value;
     }
@@ -1199,20 +1199,20 @@ extern char Scaleform_GFx_AS3_fl_geom_Vector3DTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_16_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -1225,7 +1225,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_16(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -1233,7 +1233,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_16(void* unused, Subject* vm, Va
     int64_t base = obj->value_VNumber;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &result, argv);
         value = result.value;
     }
@@ -1247,10 +1247,10 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_16(void* unused, Subject* vm, Va
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Vector3D_17 {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct Value;
-struct LocalVM;
+struct Scaleform_GFx_AS3_VM;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
 extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(const Value* val);
-extern void Scaleform_GFx_AS3_Impl_CoerceInternal(LocalVM* vm, const void* ti, Value* dst, const Value* src);
+extern void Scaleform_GFx_AS3_Impl_CoerceInternal(Scaleform_GFx_AS3_VM* vm, const void* ti, Value* dst, const Value* src);
 extern uint8_t Scaleform_GFx_AS3_fl_geom_Vector3DTI[];
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* val);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* val);
@@ -1271,14 +1271,14 @@ __forceinline VU(bool v) : vbool(v) {}
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     VU value;
-    __forceinline Value() : flags(0), bonus(0) {}
-    __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
+    __forceinline Value() : Flags(0), Bonus(0) {}
+    __forceinline bool IsWeakRef() const { return (Flags & 0x200u) == 0x200u; }
     __forceinline ~Value() {
-        if ((int)(flags & 0x1Fu) > 9) {
+        if ((int)(Flags & 0x1Fu) > 9) {
             if (IsWeakRef()) {
                 Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
             } else {
@@ -1287,14 +1287,14 @@ struct Value {
         }
     }
     __forceinline void AssignUnsafe(bool v) {
-        flags = (flags & ~0x1Fu) | 1u;
+        Flags = (Flags & ~0x1Fu) | 1u;
         value = VU(v);
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xA8];
-    bool handleException;
+    bool HandleException;
 };
 
 struct BaseA { uint64_t a; };
@@ -1305,14 +1305,14 @@ typedef void (Vector3D::*MethodPtr)(bool&, void*, double, bool);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17;
 
 struct UnboxBase {
-    LocalVM* vm; Value* result; bool r;
-    __forceinline UnboxBase(LocalVM& v, Value& res) : vm(&v), result(&res), r(false) {}
-    __forceinline ~UnboxBase() { if (!vm->handleException) { result->AssignUnsafe(r); } }
+    Scaleform_GFx_AS3_VM* vm; Value* result; bool r;
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res) : vm(&v), result(&res), r(false) {}
+    __forceinline ~UnboxBase() { if (!vm->HandleException) { result->AssignUnsafe(r); } }
 };
 struct UnboxArgV1 : UnboxBase {
     void* a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, void* d1)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, void* d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             Value tmp;
@@ -1324,9 +1324,9 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     double a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, void* d1, double d2)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, void* d1, double d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
-        if (!v.handleException && argc > 1) {
+        if (!v.HandleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &cr, a2);
         }
     }
@@ -1334,9 +1334,9 @@ struct UnboxArgV2 : UnboxArgV1 {
 struct UnboxArgV3 : UnboxArgV2 {
     bool a3;
 
-    __forceinline UnboxArgV3(LocalVM& v, Value& res, uint32_t argc, const Value* argv, void* d1, double d2, bool d3)
+    __forceinline UnboxArgV3(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, void* d1, double d2, bool d3)
         : UnboxArgV2(v, res, argc, argv, d1, d2), a3(d3) {
-        if (!v.handleException && argc > 2) {
+        if (!v.HandleException && argc > 2) {
             a3 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv[2]);
         }
     }
@@ -1344,14 +1344,14 @@ struct UnboxArgV3 : UnboxArgV2 {
 
 
 struct ThunkInfo {
-    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1423be490
-void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Vector3D* obj = (Vector3D*)_this.value.vptr.p1;
     UnboxArgV3 args(vm, result, argc, argv, 0, Scaleform_GFx_NumberUtil_NaN(), false);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_Vector3D_17)(args.r, args.a1, args.a2, args.a3);
     }
 }
@@ -1368,20 +1368,20 @@ extern char Scaleform_GFx_AS3_fl_geom_PointTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_13_Point_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -1394,7 +1394,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_13_Point(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -1402,7 +1402,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_13_Point(void* unused, Subject* vm, Value
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, argv);
         value = result.value;
     }
@@ -1577,7 +1577,7 @@ struct ThunkInfo { uint64_t qUnused; };
 
 class CheckResult {
 public:
-    bool bResult;
+    bool Result;
 };
 
 template <int Stat>
@@ -1628,7 +1628,7 @@ class Value {
 public:
     uint32_t Flags;
     uint32_t Reserved;
-    uint64_t qFields;
+    uint64_t Bonus;
     void* pObj;
     uint64_t qExtra;
 
@@ -1645,9 +1645,9 @@ public:
 class VM {
 public:
     uint64_t qState[21];
-    uint8_t bException;
+    uint8_t HandleException;
 
-    bool IsException() const { return bException != 0; }
+    bool IsException() const { return HandleException != 0; }
 };
 
 namespace Instances {
@@ -1941,7 +1941,7 @@ extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value* val, RefObj* obj)
 
 struct RefObj {
     uint8_t unk00[0x20];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct SPtr {
@@ -1949,22 +1949,22 @@ struct SPtr {
 
     __forceinline SPtr(RefObj* p = 0) : pObject(p) {
         if (pObject) {
-            ++pObject->refCount;
-            pObject->refCount &= 0x8FBFFFFFu;
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8FBFFFFFu;
         }
     }
     __forceinline SPtr(const SPtr& o) : pObject(o.pObject) {
         if (pObject) {
-            ++pObject->refCount;
-            pObject->refCount &= 0x8FBFFFFFu;
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8FBFFFFFu;
         }
     }
     __forceinline ~SPtr() {
         if (pObject && !(((uintptr_t)pObject) & 1u)) {
             RefObj* p = pObject;
-            uint32_t rc = p->refCount;
+            uint32_t rc = p->RefCount;
             if (rc & 0x3FFFFFu) {
-                p->refCount = rc - 1;
+                p->RefCount = rc - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
@@ -1986,9 +1986,9 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     VU value;
     __forceinline void AssignUnsafe(const SPtr& v) {
         SPtr tmp(v);
@@ -1996,9 +1996,9 @@ struct Value {
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xA8];
-    bool handleException;
+    bool HandleException;
 };
 
 struct BaseA { uint64_t a; };
@@ -2009,14 +2009,14 @@ typedef void (Point::*MethodPtr)(SPtr&, double, double);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
     SPtr r;
 
-    __forceinline UnboxBase(LocalVM& v, Value& res)
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res)
         : vm(&v), result(&res), r(0) {}
     __forceinline ~UnboxBase() {
-        if (!vm->handleException) {
+        if (!vm->HandleException) {
             result->AssignUnsafe(r);
         }
     }
@@ -2024,7 +2024,7 @@ struct UnboxBase {
 struct UnboxArgV1 : UnboxBase {
     double a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &cr, a1);
@@ -2034,9 +2034,9 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     double a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
-        if (!v.handleException && argc > 1) {
+        if (!v.HandleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &cr, a2);
         }
     }
@@ -2044,14 +2044,14 @@ struct UnboxArgV2 : UnboxArgV1 {
 
 
 struct ThunkInfo {
-    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1423bed30
-void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Point* obj = (Point*)_this.value.vptr.p1;
     UnboxArgV2 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN());
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Point_2)(args.r, args.a1, args.a2);
     }
 }
@@ -2101,33 +2101,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr(const Scaleform_GFx_AS3_SPtr& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -2136,19 +2136,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr& a) {
+        Scaleform_GFx_AS3_SPtr tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -2156,7 +2156,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -2167,8 +2167,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_22_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_22
@@ -2190,7 +2190,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -2199,8 +2199,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -2242,7 +2242,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -2268,18 +2268,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -2389,7 +2389,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -2398,8 +2398,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -2441,7 +2441,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -2467,18 +2467,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -2575,20 +2575,20 @@ extern char Scaleform_GFx_AS3_fl_geom_ColorTransformTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_ColorTransform_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -2601,7 +2601,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_ColorTransform(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -2609,7 +2609,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_ColorTransform(void* unused, Su
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_ColorTransformTI, &result, argv);
         value = result.value;
     }
@@ -2663,33 +2663,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr(const Scaleform_GFx_AS3_SPtr& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -2698,19 +2698,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr& a) {
+        Scaleform_GFx_AS3_SPtr tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -2718,7 +2718,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -2729,8 +2729,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_RectangleTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_21_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_21
@@ -2746,20 +2746,20 @@ extern char Scaleform_GFx_AS3_fl_geom_PointTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_Point_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -2772,7 +2772,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_Point(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -2780,7 +2780,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_Point(void* unused,
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, argv);
         value = result.value;
     }
@@ -2809,7 +2809,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -2818,8 +2818,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -2861,7 +2861,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -2887,18 +2887,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -2995,20 +2995,20 @@ extern char Scaleform_GFx_AS3_fl_geom_MatrixTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_Matrix_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -3021,7 +3021,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -3029,7 +3029,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix(void* unused, Subject* v
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_MatrixTI, &result, argv);
         value = result.value;
     }
@@ -3050,20 +3050,20 @@ extern char Scaleform_GFx_AS3_fl_geom_MatrixTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_1_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -3076,7 +3076,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_geom_Matrix(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -3084,7 +3084,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_geom_Matrix(void* unused, Subject* vm,
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_MatrixTI, &result, argv);
         value = result.value;
     }
@@ -3105,20 +3105,20 @@ extern char Scaleform_GFx_AS3_fl_geom_PointTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_25_Point_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -3131,7 +3131,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_25_Point(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -3139,7 +3139,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_25_Point(void* unused, Subject* vm, Value
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, argv);
         value = result.value;
     }
@@ -3160,20 +3160,20 @@ extern char Scaleform_GFx_AS3_fl_geom_Matrix3DTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_7_Matrix3D_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -3186,7 +3186,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix3D(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -3194,7 +3194,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_Matrix3D(void* unused, Subject*
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Matrix3DTI, &result, argv);
         value = result.value;
     }
@@ -3215,20 +3215,20 @@ extern char Scaleform_GFx_AS3_fl_geom_Vector3DTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_2_Vector3D_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -3241,7 +3241,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector3D(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -3249,7 +3249,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector3D(void* unused, Subject* 
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &result, argv);
         value = result.value;
     }
@@ -3270,20 +3270,20 @@ extern char Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_PerspectiveProjection_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -3296,7 +3296,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_PerspectiveProjection(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -3304,7 +3304,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_PerspectiveProjection(void* unu
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI, &result, argv);
         value = result.value;
     }
@@ -3358,33 +3358,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr(const Scaleform_GFx_AS3_SPtr& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -3393,19 +3393,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr& a) {
+        Scaleform_GFx_AS3_SPtr tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -3413,7 +3413,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -3424,8 +3424,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_RectangleTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_28_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_28
@@ -3474,33 +3474,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -3509,19 +3509,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& a) {
+        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -3529,7 +3529,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -3540,8 +3540,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_4_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_4
@@ -3557,20 +3557,20 @@ extern char Scaleform_GFx_AS3_fl_vec_Vector_doubleTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_Vector_double_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -3583,7 +3583,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector_double(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -3591,7 +3591,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_Vector_double(void* unused, Subj
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_vec_Vector_doubleTI, &result, argv);
         value = result.value;
     }
@@ -3762,20 +3762,20 @@ extern char Scaleform_GFx_AS3_fl_geom_Matrix3DTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_5_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -3788,7 +3788,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_5(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -3796,7 +3796,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_5(void* unused, Subject* vm, Val
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Matrix3DTI, &result, argv);
         value = result.value;
     }
@@ -3850,33 +3850,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr(const Scaleform_GFx_AS3_SPtr& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -3885,19 +3885,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr& a) {
+        Scaleform_GFx_AS3_SPtr tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -3905,7 +3905,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -3916,8 +3916,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_display_DisplayObjectTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Transform_11_Matrix3D_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Transform_11_Matrix3D
@@ -4076,9 +4076,9 @@ void ThunkFunc2<Classes::fl_geom::Vector3D, 1, double, Instances::fl_geom::Vecto
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_6_Vector3D {
 extern double Scaleform_GFx_NumberUtil_NaN();
 struct Value;
-struct LocalVM;
+struct Scaleform_GFx_AS3_VM;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
-extern void Scaleform_GFx_AS3_Impl_CoerceInternal(LocalVM* vm, const void* ti, Value* dst, const Value* src);
+extern void Scaleform_GFx_AS3_Impl_CoerceInternal(Scaleform_GFx_AS3_VM* vm, const void* ti, Value* dst, const Value* src);
 extern uint8_t Scaleform_GFx_AS3_fl_geom_Vector3DTI[];
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* val);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* val);
@@ -4098,14 +4098,14 @@ struct LocalVU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     LocalVU value;
-    __forceinline Value() : flags(0), bonus(0) {}
-    __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
+    __forceinline Value() : Flags(0), Bonus(0) {}
+    __forceinline bool IsWeakRef() const { return (Flags & 0x200u) == 0x200u; }
     __forceinline ~Value() {
-        if ((int)(flags & 0x1Fu) > 9) {
+        if ((int)(Flags & 0x1Fu) > 9) {
             if (IsWeakRef()) {
                 Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
             } else {
@@ -4115,9 +4115,9 @@ struct Value {
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xA8];
-    bool handleException;
+    bool HandleException;
 };
 
 struct BaseA { uint64_t a; };
@@ -4128,14 +4128,14 @@ typedef void (Target::*MethodPtr)(Value&, double, void*, void*);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_6_Vector3D;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
-    __forceinline UnboxBase(LocalVM& v, Value& res) : vm(&v), result(&res) {}
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res) : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     double a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &cr, a1);
@@ -4145,9 +4145,9 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     void* a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, void* d2)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1, void* d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
-        if (!v.handleException && argc > 1) {
+        if (!v.HandleException && argc > 1) {
             Value tmp;
             Scaleform_GFx_AS3_Impl_CoerceInternal(&v, Scaleform_GFx_AS3_fl_geom_Vector3DTI, &tmp, &argv[1]);
             a2 = tmp.value.vptr.p1;
@@ -4157,9 +4157,9 @@ struct UnboxArgV2 : UnboxArgV1 {
 struct UnboxArgV3 : UnboxArgV2 {
     void* a3;
 
-    __forceinline UnboxArgV3(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, void* d2, void* d3)
+    __forceinline UnboxArgV3(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1, void* d2, void* d3)
         : UnboxArgV2(v, res, argc, argv, d1, d2), a3(d3) {
-        if (!v.handleException && argc > 2) {
+        if (!v.HandleException && argc > 2) {
             Value tmp;
             Scaleform_GFx_AS3_Impl_CoerceInternal(&v, Scaleform_GFx_AS3_fl_geom_Vector3DTI, &tmp, &argv[2]);
             a3 = tmp.value.vptr.p1;
@@ -4170,14 +4170,14 @@ struct UnboxArgV3 : UnboxArgV2 {
 struct ThunkInfo {};
 
 struct ThunkFunc3 {
-    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1423c1660
-void ThunkFunc3::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkFunc3::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Target* obj = (Target*)_this.value.vptr.p1;
     UnboxArgV3 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), 0, 0);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_6_Vector3D)(*args.result, args.a1, args.a2, args.a3);
     }
 }
@@ -4227,33 +4227,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -4262,19 +4262,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& a) {
+        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -4282,7 +4282,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -4293,8 +4293,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_10_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_10
@@ -4395,12 +4395,12 @@ struct StringManagerWrapper {
 class VM {
 public:
     uint8_t pad00[0x10];
-    StringManagerWrapper* pStringManagerRef; // 10
+    StringManagerWrapper* StringManagerRef; // 10
     uint8_t pad18[0x90];
     bool HandleException;                    // A8
 
     ASStringManager& GetStringManager() const {
-        return *pStringManagerRef->pStringManager;
+        return *StringManagerRef->pStringManager;
     }
     bool IsException() const { return HandleException; }
 };
@@ -4533,33 +4533,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr(const Scaleform_GFx_AS3_SPtr& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -4568,19 +4568,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr& a) {
+        Scaleform_GFx_AS3_SPtr tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -4588,7 +4588,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -4599,8 +4599,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_11_Vector3D_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_11_Vector3D
@@ -4616,20 +4616,20 @@ extern char Scaleform_GFx_AS3_fl_geom_ColorTransformTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_2_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -4642,7 +4642,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_2(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -4650,7 +4650,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_2(void* unused, Subject* v
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_ColorTransformTI, &result, argv);
         value = result.value;
     }
@@ -4704,33 +4704,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -4739,19 +4739,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& a) {
+        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -4759,7 +4759,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -4770,8 +4770,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Point_SPtr_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_SPtr
@@ -4820,7 +4820,7 @@ public:
         kUndefined = 0
     };
 
-    Value() : Flags(0), pBonus(0) {}
+    Value() : Flags(0), Bonus(0) {}
     ~Value()
     {
         if (IsRefCounted())
@@ -4847,7 +4847,7 @@ private:
 public:
     uint32_t Flags;
     uint32_t pad04;
-    void* pBonus;
+    void* Bonus;
     Object* pObj;
     void* pV2;
 };
@@ -4994,7 +4994,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -5003,8 +5003,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -5046,7 +5046,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -5072,18 +5072,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -5180,20 +5180,20 @@ extern char Scaleform_GFx_AS3_fl_geom_Matrix3DTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix3D_17_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -5206,7 +5206,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_17(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -5214,7 +5214,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix3D_17(void* unused, Subject* vm, Va
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Matrix3DTI, &result, argv);
         value = result.value;
     }
@@ -5268,33 +5268,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr(const Scaleform_GFx_AS3_SPtr& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -5303,19 +5303,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr& a) {
+        Scaleform_GFx_AS3_SPtr tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -5323,7 +5323,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -5334,8 +5334,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_Vector3DTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_10_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_10
@@ -5351,20 +5351,20 @@ extern char Scaleform_GFx_AS3_fl_geom_PointTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_3_Point_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -5377,7 +5377,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_Point(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -5385,7 +5385,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_Point(void* unused, Subject* vm
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &result, argv);
         value = result.value;
     }
@@ -5439,33 +5439,33 @@ struct Arr {
     uint64_t f08;
     uint64_t f10;
     uint64_t f18;
-    uint32_t flags;
+    uint32_t RefCount;
 };
 
-struct ArrPtr {
-    Arr* ptr;
-    ArrPtr() : ptr(0) {}
-    ~ArrPtr() {
-        Arr* p = ptr;
+struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point {
+    Arr* pObject;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point() : pObject(0) {}
+    ~Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point() {
+        Arr* p = pObject;
         if (p && !((uintptr_t)p & 1)) {
-            uint32_t f = p->flags;
+            uint32_t f = p->RefCount;
             if (f & 0x3fffff) {
-                p->flags = f - 1;
+                p->RefCount = f - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
     }
-    ArrPtr(const ArrPtr& o) : ptr(o.ptr) {
-        if (ptr) {
-            ++ptr->flags;
-            ptr->flags &= 0x8fbfffff;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& o) : pObject(o.pObject) {
+        if (pObject) {
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8fbfffff;
         }
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t pad[0xa8];
-    uint8_t flag;
+    uint8_t HandleException;
 };
 
 struct Handler {
@@ -5474,19 +5474,19 @@ struct Handler {
 };
 
 struct Stack {
-    void Set(const ArrPtr& a) {
-        ArrPtr tmp(a);
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.ptr);
+    void Set(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& a) {
+        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point tmp(a);
+        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(this, tmp.pObject);
     }
 };
 
 struct Ctx {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Stack* stack;
-    ArrPtr res;
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point res;
     void* val;
     ~Ctx() {
-        if (!vm->flag) {
+        if (!vm->HandleException) {
             stack->Set(res);
         }
     }
@@ -5494,7 +5494,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -5505,8 +5505,8 @@ void InvokeScriptArrayMethod(void* self, LocalVM* vm, Handler* handler, Stack* r
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_geom_PointTI, &v, argv);
         args.val = v.val10;
     }
-    if (!vm->flag) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6_at_8, &args.res.ptr, args.val);
+    if (!vm->HandleException) {
+        Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6(obj + Scaleform_GFx_AS3_ThunkFunc1_Method_Point_6_at_8, &args.res.pObject, args.val);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_6
@@ -5533,7 +5533,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -5542,8 +5542,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -5575,18 +5575,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -5725,7 +5725,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -5734,8 +5734,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -5767,18 +5767,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -5909,15 +5909,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -5926,8 +5926,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -5961,18 +5961,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -6117,7 +6117,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -6126,8 +6126,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -6159,18 +6159,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -6309,7 +6309,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -6318,8 +6318,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -6351,18 +6351,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -6506,7 +6506,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -6515,8 +6515,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -6548,18 +6548,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -6703,7 +6703,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -6712,8 +6712,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -6745,18 +6745,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -6895,7 +6895,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -6904,8 +6904,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -6937,18 +6937,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -7087,7 +7087,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -7096,8 +7096,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -7129,18 +7129,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -7271,15 +7271,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -7288,8 +7288,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -7323,18 +7323,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -7953,7 +7953,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_decompose_AS3_Obj_Geom
 // A garbage-collected object.  src: modding community (Scaleform GFx AS3 RefCountBaseGC)
 struct ASStringNode {
     uint8_t unk00[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
@@ -7961,14 +7961,14 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 // A value holding a counted reference.
 struct Error {
     ~Error() {
-        ASStringNode* held = object;
-        if (--held->refCount == 0) {
+        ASStringNode* held = Message;
+        if (--held->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
         }
     }
 
     uint64_t kind;
-    ASStringNode* object;
+    ASStringNode* Message;
 };
 
 struct ResultPointer {
@@ -8366,19 +8366,19 @@ void Vector3D::equals(bool& result, const Vector3D* toCompare, bool allFour) {
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy {
 struct ASStringNode {
     uint8_t unk00[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 };
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
 struct Error {
     __forceinline ~Error() {
-        ASStringNode* o = object;
-        if (--o->refCount == 0) {
+        ASStringNode* o = Message;
+        if (--o->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(o);
         }
     }
     uint64_t unk00;
-    ASStringNode* object;
+    ASStringNode* Message;
 };
 
 struct World;
@@ -8387,14 +8387,14 @@ void Scaleform_GFx_AS3_VM_ThrowTypeError(World* world, const Error& ref);
 
 struct Traits {
     uint8_t unk00[0x80];
-    World* world;
+    World* pVM;
 };
 
 struct Vector3D {
     void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy(void* unused, const Vector3D* other);
 
     uint8_t unk00[0x28];
-    Traits* owner;
+    Traits* pTraits;
     uint8_t unk30[0x10];
     double x;
     double y;
@@ -8404,7 +8404,7 @@ struct Vector3D {
 // Adds other's offset, or resets through the world when there is none.
 void Vector3D::Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_incrementBy(void* result, const Vector3D* v) {
     if (!v) {
-        World* world = owner->world;
+        World* world = pTraits->pVM;
         Scaleform_GFx_AS3_VM_ThrowTypeError(world, Scaleform_GFx_AS3_VM_Error_ctor(0x3f1, world));
     } else {
         x = v->x + x;
@@ -9618,29 +9618,29 @@ struct Rectangle {
 
 // A script value: the type tag, a pointer word and the numeric payload.
 // src: reasoned name
-struct GFxValue;
+struct Scaleform_GFx_AS3_Value;
 
-extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(GFxValue* value);
-extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(GFxValue* value);
+extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* value);
+extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* value);
 
-struct GFxValue {
-    int32_t m_type;         // 0x00
+struct Scaleform_GFx_AS3_Value {
+    int32_t Flags;         // 0x00
     uint32_t m_pad4;        // 0x04
-    uint64_t m_field8;      // 0x08
+    uint64_t Bonus;      // 0x08
     double m_number;        // 0x10
     uint64_t m_pad18;       // 0x18
 
     void SetNumber(double value)
     {
-        m_type = 4;
-        m_field8 = 0;
+        Flags = 4;
+        Bonus = 0;
         m_number = value;
     }
 
-    ~GFxValue() throw()
+    ~Scaleform_GFx_AS3_Value() throw()
     {
-        if ((m_type & 0x1f) > 9) {
-            unsigned char managed = (unsigned char)((unsigned int)m_type >> 9);
+        if ((Flags & 0x1f) > 9) {
+            unsigned char managed = (unsigned char)((unsigned int)Flags >> 9);
             if (managed & 1)
                 Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
             else
@@ -9652,13 +9652,13 @@ struct GFxValue {
 // The script method name.  src: STRING "flash.geom.Point"
 
 extern "C" void Scaleform_GFx_AS3_VM_constructBuiltinObject(void* object, void* out, void* argument, const char* name,
-                              int count, GFxValue* values);
+                              int count, Scaleform_GFx_AS3_Value* values);
 
 // Looks the point up on the script object and leaves the result in the caller's
 // out value.  src: reasoned name
 void Rectangle::topLeftGet(void* result)
 {
-    GFxValue args[2];
+    Scaleform_GFx_AS3_Value args[2];
     args[0].SetNumber(x);
     args[1].SetNumber(y);
 

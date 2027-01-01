@@ -34,7 +34,7 @@ public:
     hknpSolverId m_solverId;
     hkUint8 properties[0xe];
     hkUint8 m_cellIndex;
-    hkUint8 properties1;
+    hkUint8 m_spaceSplitterWeight;
     hkVector4f m_linearVelocity, m_angularVelocity;
     hkVector4f m_previousStepLinearVelocity, m_previousStepAngularVelocity;
 

@@ -12,5 +12,5 @@ struct BaseMember {void* field0;void hkStringPtr_dtor();};
 struct hclOperator:hkBaseObject {void* field8;BaseMember member;void* field18;virtual ~hclOperator(){member.hkStringPtr_dtor();}};
 struct Entry {unsigned __int64 field0,field8,field10,field18,field20,field28,field30,field38;};
 struct Member {void* field0;void hclObjectSpaceDeformer_dtor();};
-struct hclObjectSpaceSkinOperator:hclOperator {Array<Entry> entries;Array<unsigned short> indices;void* field40;Member member48;virtual ~hclObjectSpaceSkinOperator();};
-hclObjectSpaceSkinOperator::~hclObjectSpaceSkinOperator(){member48.hclObjectSpaceDeformer_dtor();indices.Clear(hkContainerHeapAllocator_s_alloc);entries.Clear(hkContainerHeapAllocator_s_alloc);}
+struct hclObjectSpaceSkinOperator:hclOperator {Array<Entry> m_boneFromSkinMeshTransforms;Array<unsigned short> m_transformSubset;void* field40;Member m_objectSpaceDeformer_m_fourBlendEntries_m_data;virtual ~hclObjectSpaceSkinOperator();};
+hclObjectSpaceSkinOperator::~hclObjectSpaceSkinOperator(){m_objectSpaceDeformer_m_fourBlendEntries_m_data.hclObjectSpaceDeformer_dtor();m_transformSubset.Clear(hkContainerHeapAllocator_s_alloc);m_boneFromSkinMeshTransforms.Clear(hkContainerHeapAllocator_s_alloc);}

@@ -38,8 +38,8 @@ namespace hkcdGsk
 
     struct RayCastOutput
     {
-        hkVector4f m_normal;
-        hkSimdFloat32 m_fraction;
+        hkVector4f m_normalOut;
+        hkSimdFloat32 m_fractionInOut;
     };
 
     bool rayCast(const hkFourTransposedPointsf* points, int numVertices, const RayCastInput& input,
@@ -62,5 +62,5 @@ bool hkcdGsk::rayCast(const hkFourTransposedPointsf* fours, int numUnTransposed,
     hkLocalArray<hkcdVertex> vertices((numUnTransposed + 3) & ~3);
     hkFourTransposedPointsf::getOriginalVertices(fours, numUnTransposed, vertices.begin());
     const hkcdGsk_Vector4Shape shape = { vertices.begin(), numUnTransposed };
-    return hkcdGskBase::castRay(&shape, input, output.m_fraction, output.m_normal);
+    return hkcdGskBase::castRay(&shape, input, output.m_fractionInOut, output.m_normalOut);
 }

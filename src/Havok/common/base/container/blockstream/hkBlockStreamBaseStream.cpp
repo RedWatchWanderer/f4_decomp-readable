@@ -28,11 +28,11 @@ struct hkThreadLocalBlockStreamAllocator
 
 struct Stream
 {
-    void* m0;
-    int m8;
+    void* m_allocator;
+    int m_numTotalElements;
     uint8_t padc[0xc];
-    unsigned char m18;
-    unsigned char m19;
+    unsigned char m_partiallyFreed;
+    unsigned char m_zeroNewBlocks;
     void initBlockStream(hkThreadLocalBlockStreamAllocator* apArg2, bool apArg3);
 };
 
@@ -41,10 +41,10 @@ void hkBlockStreamBase_Stream_blockAlloc(Stream*, hkThreadLocalBlockStreamAlloca
 void Stream::initBlockStream(hkThreadLocalBlockStreamAllocator* tlAllocator, bool zeroNewBlocks)
 {
     void* value = tlAllocator->m_blockStreamAllocator;
-    m8 = 0;
-    m0 = value;
-    (&m18)[0] = 0;
-    m19 = zeroNewBlocks;
+    m_numTotalElements = 0;
+    m_allocator = value;
+    (&m_partiallyFreed)[0] = 0;
+    m_zeroNewBlocks = zeroNewBlocks;
     hkBlockStreamBase_Stream_blockAlloc(this, tlAllocator, zeroNewBlocks);
 }
 }   // namespace ns_hkBlockStreamBase_Stream_initBlockStream
@@ -90,29 +90,29 @@ public:
     char pad0c[0x18 - 0x0c];
     bool m_partiallyFreed;              // 0x18
     char pad19[0x20 - 0x19];
-    Block** m_blocksData;               // 0x20
-    int m_blocksSize;                   // 0x28
+    Block** m_blocks_m_data;               // 0x20
+    int m_blocks_m_size;                   // 0x28
 };
 
 // src: PC_PDB_2019 0x14175db30
 void hkBlockStreamBase::Stream::clear(hkThreadLocalBlockStreamAllocator* tlAllocator)
 {
-    int numBlocks = m_blocksSize;
+    int numBlocks = m_blocks_m_size;
     if (m_partiallyFreed)
     {
-        Block** src = m_blocksData;
-        Block** dst = m_blocksData;
+        Block** src = m_blocks_m_data;
+        Block** dst = m_blocks_m_data;
         for (int i = 0; i < numBlocks; i++, src++)
         {
             if (*src)
                 *dst++ = *src;
         }
         m_partiallyFreed = false;
-        numBlocks = (int)(dst - m_blocksData);
+        numBlocks = (int)(dst - m_blocks_m_data);
     }
     if (numBlocks != 0)
-        tlAllocator->blockFreeBatch(m_blocksData, numBlocks);
-    m_blocksSize = 0;
+        tlAllocator->blockFreeBatch(m_blocks_m_data, numBlocks);
+    m_blocks_m_size = 0;
     m_numTotalElements = 0;
 }
 }   // namespace ns_hkBlockStreamBase_Stream_clear
@@ -140,7 +140,7 @@ struct Stream
     int m_numTotalElements;
     uint8_t padc[0x14];
     void** m_blocks;
-    int m_blocksSize;
+    int m_blocks_m_size;
 
     void append(void* __restrict tlAllocator, Stream* inStream);
 };
@@ -149,20 +149,20 @@ void Stream::append(void* __restrict tlAllocator, Stream* inStream)
 {
     if (inStream->m_numTotalElements == 0)
     {
-        if (m_blocksSize == 0)
+        if (m_blocks_m_size == 0)
             hkBlockStreamBase_Stream_blockAlloc(this, tlAllocator);
 
         hkBlockStreamBase_Stream_clear(inStream, tlAllocator);
         return;
     }
 
-    int blockIndex = m_blocksSize;
+    int blockIndex = m_blocks_m_size;
     if (blockIndex != 0)
     {
         if (m_numTotalElements == 0)
         {
             hkThreadLocalBlockStreamAllocator_blockFree(tlAllocator, m_blocks[0], inStream);
-            m_blocksSize = 0;
+            m_blocks_m_size = 0;
         }
         else
         {
@@ -170,11 +170,11 @@ void Stream::append(void* __restrict tlAllocator, Stream* inStream)
         }
     }
 
-    int oldSize = m_blocksSize;
-    hkArrayBase_hkBlockStreamBase_Block_insertAt(&m_blocks, hkContainerHeapAllocator_s_alloc, oldSize, inStream->m_blocks, inStream->m_blocksSize);
-    inStream->m_blocksSize = 0;
+    int oldSize = m_blocks_m_size;
+    hkArrayBase_hkBlockStreamBase_Block_insertAt(&m_blocks, hkContainerHeapAllocator_s_alloc, oldSize, inStream->m_blocks, inStream->m_blocks_m_size);
+    inStream->m_blocks_m_size = 0;
 
-    for (int i = oldSize; i < m_blocksSize; ++i)
+    for (int i = oldSize; i < m_blocks_m_size; ++i)
         ((StreamBlock*)m_blocks[i])->m_index = i;
 
     int numElements = inStream->m_numTotalElements;
@@ -258,7 +258,7 @@ struct hkBlockStreamBase
     struct Block
     {
         int m_unused;
-        int m_numElements;      // 0x04
+        int m_blockIndexInStream;      // 0x04
     };
 
     class Range
@@ -285,7 +285,7 @@ struct hkBlockStreamBase
 // src: PC_PDB_2019 0x14175dd50
 void hkBlockStreamBase::Stream::freeAllBlocksBeforeRange(hkThreadLocalBlockStreamAllocator* __restrict tlAllocator, const Range* range)
 {
-    for (int i = 0; i < range->m_startBlock->m_numElements; ++i)
+    for (int i = 0; i < range->m_startBlock->m_blockIndexInStream; ++i)
         freeBlockWithIndex(tlAllocator, m_blocks[i], i);
     fixupConsumedBlocks(tlAllocator);
 }
@@ -463,25 +463,25 @@ template void hkArrayUtil::constructWithCopy<hkBlockStreamBase::Block*>(hkBlockS
 
 // @f4 0x14175e130  Havok/common/base/container/array/hkarray.inl:13
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream {
-struct PointerArray {
-    void** data;
+struct hkArrayBase_hkBlockStreamBase_Block_ptr {
+    void** m_data;
 };
 
-void** hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream(const PointerArray* array, int i)
+void** hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream(const hkArrayBase_hkBlockStreamBase_Block_ptr* array, int i)
 {
-    return array->data + i;
+    return array->m_data + i;
 }
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream
 
 // @f4 0x14175e140  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream_2 {
-struct PointerArray {
-    void** data;
+struct hkArrayBase_hkBlockStreamBase_Block_ptr {
+    void** m_data;
 };
 
-void** hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream_2(const PointerArray* array, int i)
+void** hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream_2(const hkArrayBase_hkBlockStreamBase_Block_ptr* array, int i)
 {
-    return array->data + i;
+    return array->m_data + i;
 }
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Block_operator_index_hkBlockStreamBaseStream_2
 
@@ -490,13 +490,13 @@ namespace ns_hkPadSpu_hkBlockStreamAllocator_operator_cast_hkBlockStreamAllocato
 // src: PC_PDB_2019 0x14175e150  hkPadSpu<hkBlockStreamAllocator*>::operator hkBlockStreamAllocator*
 struct hkPadSpu
 {
-    void* ptr;                // 0x00
+    void* m_storage;                // 0x00
     void* hkPadSpu_hkBlockStreamAllocator_operator_cast_hkBlockStreamAllocator() const;
 };
 
 void* hkPadSpu::hkPadSpu_hkBlockStreamAllocator_operator_cast_hkBlockStreamAllocator() const
 {
-    return ptr;
+    return m_storage;
 }
 }   // namespace ns_hkPadSpu_hkBlockStreamAllocator_operator_cast_hkBlockStreamAllocator
 
@@ -574,24 +574,24 @@ template void hkArrayBase<hkBlockStreamBase::Block*>::_pushBack(hkMemoryAllocato
 
 // @f4 0x14175e1d0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkBlockStreamBase_Block_reserve {
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkBlockStreamBase_Block_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hkBlockStreamBase_Block_ptr* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hkBlockStreamBase_Block_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkBlockStreamBase_Block_reserve(hkArrayBase_hkBlockStreamBase_Block_ptr* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -601,7 +601,7 @@ LocalHashSlot* hkArrayBase_hkBlockStreamBase_Block_reserve(LocalHashTable* table
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -797,19 +797,19 @@ namespace ns_hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArray_hkBlockStreamBase_Block_ptr
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_reserve(HashTable* table, HashSlot* slot, int size)
+HashSlot* hkArray_hkBlockStreamBase_Block_hkContainerHeapAllocator_reserve(hkArray_hkBlockStreamBase_Block_ptr* table, HashSlot* slot, int size)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < size)
     {
         const int doubled = count * 2;

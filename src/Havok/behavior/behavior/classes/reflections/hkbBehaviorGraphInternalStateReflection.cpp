@@ -91,7 +91,7 @@ public:
 private:
     char m_pad[0x10];
     hkStringPtr m_name;
-    char m_rest[8];
+    char m_internalState[8];
 };
 
 const void* getVtablehkbNodeInternalStateInfo()

@@ -195,11 +195,11 @@ struct Record
     int unk04;
     int unk08;
     int unk0c;
-    int unk10;
-    int unk14;
+    int iFormFlags;
+    int iFormID;
     int unk18;
     int unk1c;
-    int unk20;
+    int PackData_iPackFlags;
     int unk24;
     int unk28;
     int unk2c;
@@ -213,7 +213,7 @@ struct Record
     int unk4c;
     int unk50;
     int unk54;
-    int unk58;
+    int packSched_PSData_iDuration;
     int unk5c;
     int unk60;
     int unk64;
@@ -223,30 +223,30 @@ struct Record
     int unk74;
     int unk78;
     int unk7c;
-    int unk80;
-    int unk84;
+    int OnBegin_eType;
+    int OnBegin_TopicSubtypeUnion_eMode;
     int unk88;
     int unk8c;
     int unk90;
     int unk94;
-    int unk98;
-    int unk9c;
+    int OnEnd_eType;
+    int OnEnd_TopicSubtypeUnion_eMode;
     int unka0;
     int unka4;
     int unka8;
     int unkac;
-    int unkb0;
-    int unkb4;
+    int OnChange_eType;
+    int OnChange_TopicSubtypeUnion_eMode;
     int unkb8;
     int unkbc;
-    int unkc0;
-    int unkc4;
-    int unkc8;
-    int unkcc;
+    int ePROCEDURE_TYPE;
+    int uiRefCount;
+    int fwarningtimer;
+    int iwarning;
 };
 void TrespassPackage_ModWarning(Record* record, int value)
 {
-    record->unkcc += value;
+    record->iwarning += value;
 }
 
 // @f4 0x140f5be50  game/ai/custompackages/TrespassPackage.cpp:96
@@ -256,66 +256,66 @@ extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* data, uin
 
 struct Src {
     uint8_t unk00[0xc8];
-    float f_c8;
-    uint32_t u_cc;
-    void* p_d0;
-    uint32_t u_d8;
-    uint32_t u_dc;
-    uint32_t u_e0;
+    float fwarningtimer;
+    uint32_t iwarning;
+    void* pOwner;
+    uint32_t iCrimeNumber;
+    uint32_t iwarninglevel;
+    uint32_t iNumberActors;
 };
 
 struct Dst {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" void TrespassPackage_SaveGame(Src* src, Dst* dst)
 {
     TESPackage_SaveGame(src);
 
-    uint32_t idx = dst->size + 4;
-    float f = src->f_c8;
-    if (idx > dst->capacity) {
+    uint32_t idx = dst->iBufferPosition + 4;
+    float f = src->fwarningtimer;
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
+    *reinterpret_cast<float*>(dst->Buffer + dst->iBufferPosition) = f;
+    dst->iBufferPosition = idx;
 
-    uint32_t u_cc2 = src->u_cc;
+    uint32_t u_cc2 = src->iwarning;
     idx += 4;
-    if (idx > dst->capacity) {
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u_cc2;
-    dst->size = idx;
+    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u_cc2;
+    dst->iBufferPosition = idx;
 
-    uint32_t u_d82 = src->u_d8;
+    uint32_t u_d82 = src->iCrimeNumber;
     idx += 4;
-    if (idx > dst->capacity) {
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u_d82;
-    dst->size = idx;
+    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u_d82;
+    dst->iBufferPosition = idx;
 
-    uint32_t u_dc2 = src->u_dc;
+    uint32_t u_dc2 = src->iwarninglevel;
     idx += 4;
-    if (idx > dst->capacity) {
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u_dc2;
-    dst->size = idx;
+    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u_dc2;
+    dst->iBufferPosition = idx;
 
-    uint32_t u_e02 = src->u_e0;
+    uint32_t u_e02 = src->iNumberActors;
     idx += 4;
-    if (idx > dst->capacity) {
+    if (idx > dst->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(dst, idx);
     }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = u_e02;
-    dst->size = idx;
+    *reinterpret_cast<uint32_t*>(dst->Buffer + dst->iBufferPosition) = u_e02;
+    dst->iBufferPosition = idx;
 
-    BGSSaveGameBuffer_SaveFormID_TESForm(dst, src->p_d0, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(dst, src->pOwner, 0);
 }
 
 // @f4 0x140f5bf70  game/ai/custompackages/TrespassPackage.cpp:111
@@ -327,12 +327,12 @@ void* TESForm_GetFormByNumericID(uint32_t formID);                              
 // src: RTTI (.?AVTrespassPackage@@, a TESPackage); fields from this function
 struct TrespassPackageLoadView {
     uint8_t unk00[0xc8];
-    uint32_t unkC8;   // C8
-    uint32_t unkCC;   // CC
-    void* unkD0;      // D0 (a form, saved as its ID)
-    uint32_t unkD8;   // D8
-    uint32_t unkDC;   // DC
-    uint32_t unkE0;   // E0
+    uint32_t fwarningtimer;   // C8
+    uint32_t iwarning;   // CC
+    void* pOwner;      // D0 (a form, saved as its ID)
+    uint32_t iCrimeNumber;   // D8
+    uint32_t iwarninglevel;   // DC
+    uint32_t iNumberActors;   // E0
 };
 
 void TESPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageLoadBuffer* buffer);  // TESPackage's load
@@ -342,14 +342,14 @@ void TESPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageLoadBu
 void TrespassPackage_LoadGame(TrespassPackageLoadView* package, TrespassPackageLoadBuffer* buffer)
 {
     TESPackage_LoadGame(package, buffer);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->unkC8, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->unkCC, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->unkD8, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->unkDC, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->unkE0, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->fwarningtimer, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->iwarning, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->iCrimeNumber, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->iwarninglevel, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &package->iNumberActors, 4, 4);
     uint32_t formID = 0;
     BGSLoadGameBuffer_LoadFormID(buffer, &formID);
-    package->unkD0 = TESForm_GetFormByNumericID(formID);
+    package->pOwner = TESForm_GetFormByNumericID(formID);
 }
 
 // @f4 0x140f5c050  game/ai/AIProcess.h:1380
@@ -581,16 +581,16 @@ int Find_Trespass_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
 
 // @f4 0x140f5c4f0  bscore/bstarrayalg.h:220
 struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
 int32_t Find_BSTEventSink_Trespass_Event(PointerArray* array, void* const& item)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < array->size && index == -1; ++i) {
-        if (array->elements[i] == item) {
+    for (uint32_t i = 0; i < array->iSize && index == -1; ++i) {
+        if (array->pBuffer[i] == item) {
             index = i;
         }
     }
@@ -687,18 +687,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140F5C640 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_Trespass_Event {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140F5C640();
+    BSTEventSource_Trespass_Event();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140F5C640::LockedLists140F5C640() : flag(false)
+BSTEventSource_Trespass_Event::BSTEventSource_Trespass_Event() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_Trespass_Event_ctor
@@ -735,20 +735,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_Trespass_Event {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_Trespass_Event_dtor(Object* object) {
+void BSTEventSource_Trespass_Event_dtor(BSTEventSource_Trespass_Event* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -758,7 +758,7 @@ void BSTEventSource_Trespass_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -768,7 +768,7 @@ void BSTEventSource_Trespass_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1006,59 +1006,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_Trespass_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_Trespass_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_Trespass_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_Trespass_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_Trespass_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_Trespass_Event::BSTEventSource_Trespass_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_Trespass_Event_Notify
 
@@ -1128,11 +1128,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void RegisterSink(BSTEventSink* sink);
@@ -1143,24 +1143,24 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_Trespass_Event_RegisterSink
 
@@ -1192,27 +1192,27 @@ struct ListedObjectArray {
 };
 
 // A lock-guarded set of object lists.
-struct ObjectLists {
-    BSSpinLock lock;
-    ListedObjectArray activeObjects;
-    ListedObjectArray pendingObjects;
-    ListedObjectArray deferredObjects;
-    uint8_t deferring;
+struct BSTEventSource_Trespass_Event {
+    BSSpinLock mLock;
+    ListedObjectArray pSinksA;
+    ListedObjectArray pPendingRegistersA;
+    ListedObjectArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_BSTEventSink_Trespass_Event_BSTArrayHeapAllocator_RemoveFast(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_Trespass_Event_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
+void BSTEventSource_Trespass_Event_UnregisterSink(BSTEventSource_Trespass_Event* lists, ListedObject* pSink)
 {
     if (!pSink) {
         return;
     }
-    BSSpinLock_Lock(&lists->lock, NULL);
+    BSSpinLock_Lock(&lists->mLock, NULL);
 
     uint32_t index = 0xFFFFFFFF;
-    if (lists->deferring > 0) {
-        ListedObjectArray& deferred = lists->deferredObjects;
+    if (lists->cNotifying > 0) {
+        ListedObjectArray& deferred = lists->pPendingUnregistersA;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
@@ -1229,7 +1229,7 @@ void BSTEventSource_Trespass_Event_UnregisterSink(ObjectLists* lists, ListedObje
             }
         }
     } else {
-        ListedObjectArray& active = lists->activeObjects;
+        ListedObjectArray& active = lists->pSinksA;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
@@ -1240,7 +1240,7 @@ void BSTEventSource_Trespass_Event_UnregisterSink(ObjectLists* lists, ListedObje
         }
     }
 
-    ListedObjectArray& pending = lists->pendingObjects;
+    ListedObjectArray& pending = lists->pPendingRegistersA;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
         if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
@@ -1257,13 +1257,13 @@ void BSTEventSource_Trespass_Event_UnregisterSink(ObjectLists* lists, ListedObje
         --pending.base.size;
     }
 
-    uint32_t lockCount = lists->lock.lockCount;
+    uint32_t lockCount = lists->mLock.lockCount;
     if (lockCount - 1 == 0) {
-        lists->lock.owningThread = 0;
+        lists->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
     } else {
-        _InterlockedDecrement((long*)&lists->lock.lockCount);
+        _InterlockedDecrement((long*)&lists->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_Trespass_Event_UnregisterSink

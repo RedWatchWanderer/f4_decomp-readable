@@ -14,15 +14,15 @@ public:
     hclTransformSetDefinition();
     virtual void UnknownVirtual();
 
-    int32_t flags;
-    uint64_t name;
+    int32_t m_memSizeAndRefCount;
+    uint64_t m_name;
     void* link;
 };
 
 hclTransformSetDefinition::hclTransformSetDefinition()
 {
-    flags = -65535;
-    hkStringPtr_ctor_char(&name, "Unnamed");
+    m_memSizeAndRefCount = -65535;
+    hkStringPtr_ctor_char(&m_name, "Unnamed");
     memset(&link, 0, sizeof(link));
 }
 
@@ -55,20 +55,20 @@ struct hclTransformSetDefinition
     virtual hkBool checkTransformSetValidity(const hclTransformSet* input);
 
     char pad08[0x14];
-    int32_t numTransforms;              // 0x1c
+    int32_t m_numTransforms;              // 0x1c
 };
 
 hkBool hclTransformSetDefinition::checkTransformSetValidity(const hclTransformSet* transformSet)
 {
     int32_t actual = transformSet->m_transforms_m_size;
     hkBool result = true;
-    if (actual != numTransforms)
+    if (actual != m_numTransforms)
     {
         char assertBuf[0x200];
         hkOstream ostr;
         hkErrStream_ctor(&ostr, assertBuf, 0x200);
         hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(hkOstream_operator_shl_uint(hkOstream_operator_shl_char_2(&ostr, "Invalid number of transforms ("), actual),
-                                    "). Expected "), numTransforms), " transforms.");
+                                    "). Expected "), m_numTransforms), " transforms.");
         hkError_messageWarning(0xc1014116, assertBuf, "TransformSet\\hclTransformSetDefinition.cpp", 0x1e);
         hkErrStream_dtor(&ostr);
         result = false;

@@ -26,10 +26,10 @@ class BSTArray {
 public:
     void Clear(bool a_freeMemory);
 
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 namespace GameScript { namespace Internal {
@@ -37,8 +37,8 @@ class BroadcastEventManager {
 public:
     void DropAllRunningData();
 
-    BSSpinLock lock;
-    BSTArray<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> objects;   // +0x08
+    BSSpinLock EventLock;
+    BSTArray<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> WantsEvents;   // +0x08
 };
 } }
 
@@ -55,8 +55,8 @@ struct MemoryContextScope {
 void GameScript::Internal::BroadcastEventManager::DropAllRunningData()
 {
     MemoryContextScope context(0x12);
-    BSAutoLock<BSSpinLock> guard(lock);
-    objects.Clear(true);
+    BSAutoLock<BSSpinLock> guard(EventLock);
+    WantsEvents.Clear(true);
 }
 }   // namespace ns_GameScript_Internal_BroadcastEventManager_DropAllRunningData
 
@@ -252,18 +252,18 @@ public:
     unsigned int Find(const T& arItem) const
     {
         unsigned int uiIndex = 0xFFFFFFFF;
-        for (unsigned int i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i)
+        for (unsigned int i = 0; i < iSize && uiIndex == 0xFFFFFFFF; ++i)
         {
-            if (pData[i] == arItem)
+            if (pBuffer[i] == arItem)
                 uiIndex = i;
         }
         return uiIndex;
     }
     unsigned int BSTArray_Add_BGSGameScriptBroadcastEventMgr(const T& arItem); // Add, BSTArray<BSTSmartPointer<BSScript::Object>,BSTArrayHeapAllocator>::Add
-    T* pData;
-    unsigned int uiCapacity;
+    T* pBuffer;
+    unsigned int iAllocSize;
     unsigned int pad0c;
-    unsigned int uiSize;
+    unsigned int iSize;
 };
 
 namespace GameScript { namespace Internal {
@@ -272,16 +272,16 @@ class BroadcastEventManager
 {
 public:
     void Register(const BSTSmartPointer<BSScript::Object>& apObject);
-    BSSpinLock kLock;                                              // +0x00
-    ObjectArray<BSTSmartPointer<BSScript::Object> > kObjects; // +0x08
+    BSSpinLock EventLock;                                              // +0x00
+    ObjectArray<BSTSmartPointer<BSScript::Object> > WantsEvents; // +0x08
 };
 
 void BroadcastEventManager::Register(const BSTSmartPointer<BSScript::Object>& apObject)
 {
     MemoryContextScope kContext(0x12);
-    BSAutoLock<BSSpinLock> kLocker(kLock);
-    if (kObjects.Find(apObject) == 0xFFFFFFFF)
-        kObjects.BSTArray_Add_BGSGameScriptBroadcastEventMgr(apObject);
+    BSAutoLock<BSSpinLock> kLocker(EventLock);
+    if (WantsEvents.Find(apObject) == 0xFFFFFFFF)
+        WantsEvents.BSTArray_Add_BGSGameScriptBroadcastEventMgr(apObject);
 }
 
 } }
@@ -424,10 +424,10 @@ namespace Internal {
 class BroadcastEventManager {
 public:
     struct BroadcastFunctor {
-        BSScript::IVirtualMachine* pVM;
-        const BSFixedString* pEventName;
-        const BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)>* pArgs;
-        const BSTSmartPointer<BSScript::IStackCallbackFunctor>* pCallback;
+        BSScript::IVirtualMachine* arVM;
+        const BSFixedString* aEventName;
+        const BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)>* aArguments;
+        const BSTSmartPointer<BSScript::IStackCallbackFunctor>* aspCallback;
     };
 
     void Broadcast(BSScript::IVirtualMachine& arVM, const BSFixedString& aEventName,
@@ -530,10 +530,10 @@ public:
 
 struct Context
 {
-    IVirtualMachine* handler;     // 0x00
-    void* a;                        // 0x08
-    void* b;                        // 0x10
-    void* c;                        // 0x18
+    IVirtualMachine* arVM;     // 0x00
+    void* aEventName;                        // 0x08
+    void* aArguments;                        // 0x10
+    void* aspCallback;                        // 0x18
 };
 
 struct List
@@ -553,7 +553,7 @@ int List::BSTArray_ForEach_lambda_0f4e478a(Context* functor)
     for (Element* it = begin(), *last = end(); it != last; ++it)
     {
         ScopedMemoryContext scope(0x12);
-        functor->handler->DispatchMethodCall(it, functor->a, functor->b, functor->c);
+        functor->arVM->DispatchMethodCall(it, functor->aEventName, functor->aArguments, functor->aspCallback);
     }
     return BSContainer::Continue;
 }

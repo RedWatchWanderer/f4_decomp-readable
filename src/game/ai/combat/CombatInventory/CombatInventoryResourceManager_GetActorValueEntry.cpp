@@ -45,11 +45,11 @@ class TBO_InstanceData
 public:
     virtual void DeleteThis(unsigned int auiFlags);
 
-    long iRefCount;
+    long uiRefCount;
 
     void DecRef()
     {
-        if (_InterlockedDecrement(&iRefCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             DeleteThis(1);
     }
 };
@@ -60,17 +60,17 @@ public:
     BGSObjectInstance(const BGSObjectInstance& arOther);
     ~BGSObjectInstance()
     {
-        if (pInstanceData)
-            pInstanceData->DecRef();
+        if (spInstanceData)
+            spInstanceData->DecRef();
     }
 
     bool operator==(const BGSObjectInstance& arOther) const
     {
-        return pObject == arOther.pObject && pInstanceData == arOther.pInstanceData;
+        return pObject == arOther.pObject && spInstanceData == arOther.spInstanceData;
     }
 
     TESForm* pObject;                  // 0x0
-    TBO_InstanceData* pInstanceData;   // 0x8
+    TBO_InstanceData* spInstanceData;   // 0x8
 };
 
 class CombatInventoryItem

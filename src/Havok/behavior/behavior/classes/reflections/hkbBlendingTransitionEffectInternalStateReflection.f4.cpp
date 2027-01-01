@@ -101,7 +101,7 @@ public:
     void* hkbBlendingTransitionEffectInternalState_scalar_deleting_dtor(unsigned int auiFlags);
 
     uint8_t unk10[0x70 - 0x10];
-    hkArray<Element, hkContainerHeapAllocator> m_array;
+    hkArray<Element, hkContainerHeapAllocator> m_characterPoseAtBeginningOfTransition;
     uint8_t unk80[0x90 - 0x80];
 };
 

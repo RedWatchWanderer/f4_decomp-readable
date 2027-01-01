@@ -35,7 +35,7 @@ public:
 class TESObjectREFR {
 public:
   char formAndReferenceData[0xb8];
-  TESObjectCELL *parentCell;
+  TESObjectCELL *pParentCell;
 };
 class __declspec(align(16)) NiPoint3A {
 public:
@@ -74,8 +74,8 @@ bool Script::PlayImpactEffectFunction(
                       pnodeString, &pickDir.x, &pickDir.y, &pickDir.z,
                       &fpickLength, &uiapplyNodeRotation,
                       &uiuseNodeLocalRotation)) {
-    if (apRefObject && apRefObject->parentCell &&
-        apRefObject->parentCell->GetHavokWorld()) {
+    if (apRefObject && apRefObject->pParentCell &&
+        apRefObject->pParentCell->GetHavokWorld()) {
       NiPoint3A dir = {pickDir.x, pickDir.y, pickDir.z};
       const bool applyRotation = uiapplyNodeRotation != 0;
       const bool localRotation = uiuseNodeLocalRotation != 0;

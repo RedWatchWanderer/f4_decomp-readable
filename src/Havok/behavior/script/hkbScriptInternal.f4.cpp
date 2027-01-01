@@ -18,7 +18,7 @@ class Debugger;
 struct HksGlobal
 {
     char pad[0x498];
-    class DebugInstance* m_debugInstance;   // 0x498
+    class DebugInstance* m_debugger;   // 0x498
 };
 
 class DebugInstance
@@ -60,7 +60,7 @@ void Debugger::Register(lua_State* s)
 {
     void* mem = Allocate(0, 0, sizeof(DebugInstance));
     DebugInstance* instance = mem ? new (mem) DebugInstance(this, s) : 0;
-    s->m_global->m_debugInstance = instance;
+    s->m_global->m_debugger = instance;
     instance->m_next = m_head;
     m_head = instance;
     instance->OnRegister(s);
@@ -102,8 +102,8 @@ class CallStack
     };
 
     // src: reasoned names for the bounds and current frame of the call stack
-    ActivationRecord* m_base;
-    ActivationRecord* m_limit;
+    ActivationRecord* m_records;
+    ActivationRecord* m_lastrecord;
     ActivationRecord* m_current;
 
 public:
@@ -111,7 +111,7 @@ public:
 
     int getLevel() const // src: PC_PDB_2019
     {
-        return static_cast<int>(m_current - m_base);
+        return static_cast<int>(m_current - m_records);
     }
 };
 }
@@ -1114,47 +1114,47 @@ struct InlineBuffer16
 
 struct ExpDescription
 {
-  uint32_t kind;
+  uint32_t m_kind;
   uint32_t pad04;
   uint32_t info;
   uint8_t pad0c[0x2c];
   uint64_t unk38;
-  InlineBuffer16 buf;
-  uint32_t type;
+  InlineBuffer16 m_structLookupChain;
+  uint32_t m_inferredType;
   uint32_t pad64;
-  uint64_t typeInfo;
+  uint64_t m_inferredProto;
 
-  ExpDescription() : kind(0), unk38(0xffffffffffffffffULL)
+  ExpDescription() : m_kind(0), unk38(0xffffffffffffffffULL)
   {
-    typeInfo = 0;
-    type = 0xffffffff;
+    m_inferredProto = 0;
+    m_inferredType = 0xffffffff;
     info = 0;
   }
 
   ExpDescription(uint32_t k, uint32_t i, uint32_t t, uint64_t ti)
-    : kind(k), unk38(0xffffffffffffffffULL)
+    : m_kind(k), unk38(0xffffffffffffffffULL)
   {
-    type = t;
-    typeInfo = ti;
+    m_inferredType = t;
+    m_inferredProto = ti;
     info = i;
   }
 };
 
 struct ConstructorState
 {
-  ExpDescription exp;
-  ExpDescription *topExp;
+  ExpDescription m_lastListItem;
+  ExpDescription *m_tableExp;
   uint64_t unk78;
   uint32_t m_pendingArrayStores;
   uint8_t pad84[0x4c];
-  InlineBuffer16 buf;
+  InlineBuffer16 m_recordKey_m_structLookupChain;
   uint8_t padf0[0x10];
-  uint32_t pc;
+  uint32_t m_newtableInstruction;
   uint32_t pad104;
   uint64_t m_structProto;
 
   ConstructorState(ExpDescription *top, uint32_t codePc)
-    : topExp(top), unk78(0), m_pendingArrayStores(0), pc(codePc), m_structProto(0) {}
+    : m_tableExp(top), unk78(0), m_pendingArrayStores(0), m_newtableInstruction(codePc), m_structProto(0) {}
 };
 
 struct StructProto
@@ -1166,12 +1166,12 @@ struct StructProto
 struct CodeGenerator
 {
   uint8_t pad00[0x28];
-  int32_t flag28;
+  int32_t m_settings_m_emitStructCode;
   uint8_t pad2c[0x24];
   uint8_t ctorStates[0x470];
-  ConstructorState *currentCtor;
+  ConstructorState *m_tableConstructors_m_bufferCurrentPlace;
   uint8_t pad4c8[0x8e50];
-  StructProto *structType;
+  StructProto *m_mkStructProto;
 };
 
 extern ExpDescription *hkbInternal_hks_CodeGenerator_getTopExp(CodeGenerator *);
@@ -1185,19 +1185,19 @@ inline void operator delete(void *, void *) {}
 
 void hkbInternal_hks_CodeGenerator_onConstructorStart(CodeGenerator *self)
 {
-  if (self->flag28 != 0 && self->structType != 0) {
+  if (self->m_settings_m_emitStructCode != 0 && self->m_mkStructProto != 0) {
     uint32_t pc = hkbInternal_hks_CodeGenerator_appendCodeABC(self, hkbInternal::hks::HKS_OPCODE_NEWSTRUCT, 0, 0, 0);
-    hkbInternal_hks_CodeGenerator_appendCodeABx(self, hkbInternal::hks::HKS_OPCODE_DATA, 0, self->structType->m_protoIndex);
+    hkbInternal_hks_CodeGenerator_appendCodeABx(self, hkbInternal::hks::HKS_OPCODE_DATA, 0, self->m_mkStructProto->m_protoIndex);
     ConstructorState *state = hkbInternal_hks_HksDynamicVector_increment_ConstructorState(self->ctorStates);
     if (state != 0) {
       new (state) ConstructorState(hkbInternal_hks_CodeGenerator_getTopExp(self), pc);
     }
-    self->currentCtor->m_structProto = (uint64_t)self->structType;
+    self->m_tableConstructors_m_bufferCurrentPlace->m_structProto = (uint64_t)self->m_mkStructProto;
     ExpDescription *top = hkbInternal_hks_CodeGenerator_getTopExp(self);
     if (top != 0) {
-      new (top) ExpDescription(0xc, pc, 0xc, (uint64_t)self->structType);
+      new (top) ExpDescription(0xc, pc, 0xc, (uint64_t)self->m_mkStructProto);
     }
-    self->structType = 0;
+    self->m_mkStructProto = 0;
   }
   else {
     uint32_t pc = hkbInternal_hks_CodeGenerator_appendCodeABC(self, hkbInternal::hks::HKS_OPCODE_NEWTABLE, 0, 0, 0);
@@ -1459,23 +1459,23 @@ public:
     {
     public:
         explicit ExpDescription(unsigned int idx) throw()
-            : kind(4), trueExit(-1), falseExit(-1), structLookupChain()
+            : m_kind(4), m_trueExitsJumpList(-1), m_falseExitsJumpList(-1), m_structLookupChain()
         {
-            inferredProto = 0;
-            inferredType = 4;
+            m_inferredProto = 0;
+            m_inferredType = 4;
             dataIndex = idx;
         }
 
-        int kind;                       // 0x00
+        int m_kind;                       // 0x00
         int pad04;
         unsigned int dataIndex;         // 0x08
         char pad0c[0x38 - 0x0c];
-        int trueExit;                   // 0x38
-        int falseExit;                  // 0x3c
-        HksStaticVector<unsigned char, 16> structLookupChain;   // 0x40
-        int inferredType;               // 0x60
+        int m_trueExitsJumpList;                   // 0x38
+        int m_falseExitsJumpList;                  // 0x3c
+        HksStaticVector<unsigned char, 16> m_structLookupChain;   // 0x40
+        int m_inferredType;               // 0x60
         int pad64;
-        void* inferredProto;            // 0x68
+        void* m_inferredProto;            // 0x68
     };
 
 protected:
@@ -1678,11 +1678,11 @@ inline void PushObject(lua_State *state, const HksObject &object)
 class LuaAutoBlock
 {
 public:
-    LuaAutoBlock(lua_State *state) : m_state(state), m_stackTop(hksi_lua_gettop(state)) {}
-    ~LuaAutoBlock() { hksi_lua_settop(m_state, m_stackTop); }
+    LuaAutoBlock(lua_State *state) : m_state(state), m_top(hksi_lua_gettop(state)) {}
+    ~LuaAutoBlock() { hksi_lua_settop(m_state, m_top); }
 
     lua_State *m_state;
-    int m_stackTop;
+    int m_top;
 };
 
 // src: PC_PDB_2019 0x141a43840
@@ -2539,19 +2539,19 @@ struct KeyValue {
 struct CNode {
     CNode* m_pNext;
     unsigned char m_pad[0x08];
-    KeyValue m_item;
+    KeyValue m_element;
 };
 
 } // namespace LuaPlus
 } // namespace hkbInternal
 
-struct hkbInternal_LuaPlus_SimpleList_hkbInternal_LuaPlus_KeyValue_dtor {
+struct hkbInternal_LuaPlus_SimpleList_hkbInternal_LuaPlus_KeyValue {
     hkbInternal::LuaPlus::CNode* m_pHead;
     hkbInternal::LuaPlus::CNode* m_pTail;
-    ~hkbInternal_LuaPlus_SimpleList_hkbInternal_LuaPlus_KeyValue_dtor();
+    ~hkbInternal_LuaPlus_SimpleList_hkbInternal_LuaPlus_KeyValue();
 };
 
-hkbInternal_LuaPlus_SimpleList_hkbInternal_LuaPlus_KeyValue_dtor::~hkbInternal_LuaPlus_SimpleList_hkbInternal_LuaPlus_KeyValue_dtor()
+hkbInternal_LuaPlus_SimpleList_hkbInternal_LuaPlus_KeyValue::~hkbInternal_LuaPlus_SimpleList_hkbInternal_LuaPlus_KeyValue()
 {
     while (m_pHead) {
         hkbInternal::LuaPlus::CNode* node = m_pHead;
@@ -2644,14 +2644,14 @@ namespace hkbInternal {
         class SimpleList {
         public:
             struct CNode {
-                CNode(const T& data) : m_data(data) {}
+                CNode(const T& data) : m_element(data) {}
 
                 static void* operator new(size_t size) { return AllocateDefaultAlignedBytes(size); }
                 static void operator delete(void* p) { DeallocateDefaultAlignedBytes(p); }
 
                 CNode* m_pNext;  // 00
                 CNode* m_pPrev;  // 08
-                T m_data;        // 10
+                T m_element;        // 10
             };
 
             void AddTail(T& element);

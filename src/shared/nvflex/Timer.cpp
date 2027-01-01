@@ -431,7 +431,7 @@ struct compCharStar
     unsigned char m0;
 };
 
-struct Object
+struct std_pair_char__ptr_char__ptr
 {
     const char** first;
     const char** second;
@@ -440,14 +440,14 @@ struct Object
 void std_Insertion_sort1_char_NVFlex_printTimerInfo_6_compCharStar_char(const char**, const char**, compCharStar, const char***);
 void std_Make_heap_char_int64_char_NVFlex_printTimerInfo_6_compCharStar(const char**, const char**, compCharStar, __int64*, const char***);
 void std_Sort_heap_char_NVFlex_printTimerInfo_6_compCharStar(const char**, const char**, compCharStar);
-Object std_Unguarded_partition_char_NVFlex_printTimerInfo_6_compCharStar(const char**, const char**, compCharStar);
+std_pair_char__ptr_char__ptr std_Unguarded_partition_char_NVFlex_printTimerInfo_6_compCharStar(const char**, const char**, compCharStar);
 
 void std_Sort_char_int64_NVFlex_printTimerInfo_6_compCharStar(const char** _First, const char** _Last, __int64 _Ideal, compCharStar _Pred)
 {
     __int64 _Count = _Last - _First;
     for (; 32 < _Count && 0 < _Ideal; _Count = _Last - _First)
     {
-        Object _Mid = std_Unguarded_partition_char_NVFlex_printTimerInfo_6_compCharStar(_First, _Last, _Pred);
+        std_pair_char__ptr_char__ptr _Mid = std_Unguarded_partition_char_NVFlex_printTimerInfo_6_compCharStar(_First, _Last, _Pred);
         _Ideal /= 2;
         _Ideal += _Ideal / 2;
 
@@ -633,19 +633,19 @@ List* List::std_List_buy_ctor()
 
 // @f4 0x140272860  VC/xtree:1071
 namespace ns_std_Tree_ctor_char_double {
-struct Object
+struct std__Tree_alloc
 {
-    void* unknown000;
-    void* unknown008;
+    void* _Myhead;
+    void* _Mysize;
 };
 
-void* std_Tree_alloc_Buyheadnode_char_double(Object* object);
+void* std_Tree_alloc_Buyheadnode_char_double(std__Tree_alloc* object);
 
-Object* std_Tree_ctor_char_double(Object* object)
+std__Tree_alloc* std_Tree_ctor_char_double(std__Tree_alloc* object)
 {
-    object->unknown000 = nullptr;
-    object->unknown008 = nullptr;
-    object->unknown000 = std_Tree_alloc_Buyheadnode_char_double(object);
+    object->_Myhead = nullptr;
+    object->_Mysize = nullptr;
+    object->_Myhead = std_Tree_alloc_Buyheadnode_char_double(object);
     return object;
 }
 }   // namespace ns_std_Tree_ctor_char_double
@@ -761,43 +761,43 @@ void MemoryManager_UpdateInitState(void* cbuffer, unsigned* initFence);         
 void* MemoryManager_Allocate(void* cbuffer, size_t size, unsigned int align, bool zeroed); // MemoryManager::Allocate        // src: PDB 1.10.155
 
 // One list node holding a pair of doubles.  // src: PDB 1.10.155
-struct ListNode
+struct std__List_node_std_pair_double_double_void_ptr
 {
-    ListNode* next;
-    ListNode* prev;
+    std__List_node_std_pair_double_double_void_ptr* _Next;
+    std__List_node_std_pair_double_double_void_ptr* _Prev;
     double first;
     double second;
 };
 
 // The list object: head node plus element count.  // src: PDB 1.10.155
-struct DoubleList
+struct std_list_std_pair_double_double
 {
-    ListNode* head;
-    unsigned __int64 size;
+    std__List_node_std_pair_double_double_void_ptr* _Myhead;
+    unsigned __int64 _Mysize;
 };
 
 // Builds an empty list: allocates the head node from the memory manager and
 // points its links at itself.  // src: PDB 1.10.155
-DoubleList* std_list_ctor(DoubleList* self)
+std_list_std_pair_double_double* std_list_ctor(std_list_std_pair_double_double* self)
 {
-    self->head = nullptr;
-    self->size = 0;
+    self->_Myhead = nullptr;
+    self->_Mysize = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    ListNode* node = (ListNode*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
+    std__List_node_std_pair_double_double_void_ptr* node = (std__List_node_std_pair_double_double_void_ptr*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(std__List_node_std_pair_double_double_void_ptr), 0, false);
     if (node == nullptr)
     {
         std::_Xbad_alloc();
         __debugbreak();
     }
 
-    node->next = node;
-    ListNode** link = &node->prev;
+    node->_Next = node;
+    std__List_node_std_pair_double_double_void_ptr** link = &node->_Prev;
     if (link != nullptr)
         *link = node;
-    self->head = node;
+    self->_Myhead = node;
     return self;
 }
 }   // namespace ns_std_list_ctor
@@ -805,11 +805,11 @@ DoubleList* std_list_ctor(DoubleList* self)
 // @f4 0x140272b20  VC/map:92
 namespace ns_std_map_ctor_char_double {
 struct _Tree_node;
-struct map_char { _Tree_node* _Myhead; unsigned __int64 _Mysize; };   // the members used here
+struct std_map_char_ptr_double_std_less_char { _Tree_node* _Myhead; unsigned __int64 _Mysize; };   // the members used here
 
 void* std_Tree_alloc_Buyheadnode_char_double(void*);
 
-void* std_map_ctor_char_double(map_char* apArg1)
+void* std_map_ctor_char_double(std_map_char_ptr_double_std_less_char* apArg1)
 {
     apArg1->_Myhead = nullptr;
     apArg1->_Mysize = 0;
@@ -822,11 +822,11 @@ void* std_map_ctor_char_double(map_char* apArg1)
 // @f4 0x140272b50  VC/map:92
 namespace ns_std_map_ctor_long {
 struct _Tree_node;
-struct map_char { _Tree_node* _Myhead; unsigned __int64 _Mysize; };   // the members used here
+struct std_map_char_ptr_std_pair_long_double_std_less_char { _Tree_node* _Myhead; unsigned __int64 _Mysize; };   // the members used here
 
 void* std_Tree_alloc_Buyheadnode_long(void*);
 
-void* std_map_ctor_long(map_char* apArg1)
+void* std_map_ctor_long(std_map_char_ptr_std_pair_long_double_std_less_char* apArg1)
 {
     apArg1->_Myhead = nullptr;
     apArg1->_Mysize = 0;
@@ -890,21 +890,21 @@ struct ListNode {
     ListNode* next;
 };
 
-struct ListIter {
-    ListNode* ptr;
-    ListIter(ListNode* p) : ptr(p) {}
+struct std__Tree_iterator {
+    ListNode* _Ptr;
+    std__Tree_iterator(ListNode* p) : _Ptr(p) {}
 };
 
-struct ListHead {
-    ListNode* first;
-    ListIter std_Tree_erase_Tmap_traits_char_double_Timer(ListNode* firstNode, ListNode* lastNode);
+struct std__Tree {
+    ListNode* _Myhead;
+    std__Tree_iterator std_Tree_erase_Tmap_traits_char_double_Timer(ListNode* firstNode, ListNode* lastNode);
 };
 
-void* std_Tree_dtor_char_double(ListHead* head)
+void* std_Tree_dtor_char_double(std__Tree* head)
 {
-    ListNode* node = head->first;
+    ListNode* node = head->_Myhead;
     head->std_Tree_erase_Tmap_traits_char_double_Timer(node->next, node);
-    node = head->first;
+    node = head->_Myhead;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -925,21 +925,21 @@ struct ListNode {
     ListNode* next;
 };
 
-struct ListIter {
-    ListNode* ptr;
-    ListIter(ListNode* p) : ptr(p) {}
+struct std__Tree_iterator {
+    ListNode* _Ptr;
+    std__Tree_iterator(ListNode* p) : _Ptr(p) {}
 };
 
-struct ListHead {
-    ListNode* first;
-    ListIter std_Tree_erase_Tmap_traits_char_pair_Timer(ListNode* firstNode, ListNode* lastNode);
+struct std__Tree {
+    ListNode* _Myhead;
+    std__Tree_iterator std_Tree_erase_Tmap_traits_char_pair_Timer(ListNode* firstNode, ListNode* lastNode);
 };
 
-void* std_Tree_dtor_long(ListHead* head)
+void* std_Tree_dtor_long(std__Tree* head)
 {
-    ListNode* node = head->first;
+    ListNode* node = head->_Myhead;
     head->std_Tree_erase_Tmap_traits_char_pair_Timer(node->next, node);
-    node = head->first;
+    node = head->_Myhead;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1091,19 +1091,19 @@ inline void ReleaseListNode(ListNode* node)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
 }
 
-struct LinkedList
+struct std_list_std_pair_double_double
 {
-    ListNode* sentinel;
-    size_t count;
+    ListNode* _Myhead;
+    size_t _Mysize;
 
     void std_list_clear();
     void std_list_dtor();
 };
 
-void LinkedList::std_list_dtor()
+void std_list_std_pair_double_double::std_list_dtor()
 {
     std_list_clear();
-    ReleaseListNode(sentinel);
+    ReleaseListNode(_Myhead);
 }
 }   // namespace ns_std_list_dtor
 
@@ -1123,21 +1123,21 @@ struct Node
 };
 
 // The owner being destroyed.  src: reasoned name
-struct Owner
+struct std_map_char_ptr_double_std_less_char
 {
-    Node* m_pField00;  // 0x00
+    Node* _Myhead;  // 0x00
 };
 
 // src: reasoned name — finishes the operation and frees the node.
-void std_map_dtor_char_double(Owner* self)
+void std_map_dtor_char_double(std_map_char_ptr_double_std_less_char* self)
 {
-    Node* node = self->m_pField00;
+    Node* node = self->_Myhead;
     {
         void* value;
         std_Tree_erase_Tmap_traits_char_double_Timer(self, &value, node->m_pField00, node);
     }
 
-    Node* object = self->m_pField00;
+    Node* object = self->_Myhead;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
@@ -1156,21 +1156,21 @@ struct ListNode {
     ListNode* next;
 };
 
-struct ListIter {
-    ListNode* ptr;
-    ListIter(ListNode* p) : ptr(p) {}
+struct std__Tree_iterator {
+    ListNode* _Ptr;
+    std__Tree_iterator(ListNode* p) : _Ptr(p) {}
 };
 
-struct ListHead {
-    ListNode* first;
-    ListIter std_Tree_erase_Tmap_traits_char_pair_Timer(ListNode* firstNode, ListNode* lastNode);
+struct std_map_char_ptr_std_pair_long_double_std_less_char {
+    ListNode* _Myhead;
+    std__Tree_iterator std_Tree_erase_Tmap_traits_char_pair_Timer(ListNode* firstNode, ListNode* lastNode);
 };
 
-void* std_map_dtor_long(ListHead* head)
+void* std_map_dtor_long(std_map_char_ptr_std_pair_long_double_std_less_char* head)
 {
-    ListNode* node = head->first;
+    ListNode* node = head->_Myhead;
     head->std_Tree_erase_Tmap_traits_char_pair_Timer(node->next, node);
-    node = head->first;
+    node = head->_Myhead;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1181,10 +1181,10 @@ void* std_map_dtor_long(ListHead* head)
 
 // @f4 0x140272f70  VC/vector:899
 namespace ns_std_vector_char_std_allocator_char_dtor_Timer {
-struct Self {
-    void* p0;
-    void* p8;
-    void* p10;
+struct std_vector_char_ptr {
+    void* _Myfirst;
+    void* _Mylast;
+    void* _Myend;
 };
 
 struct Cache;
@@ -1196,17 +1196,17 @@ void MemoryManager_UpdateInitState(Cache* cache, int* state);
 void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 
 // Releases the held entry through the cache, then clears the slot.
-void std_vector_char_std_allocator_char_dtor_Timer(Self* self)
+void std_vector_char_std_allocator_char_dtor_Timer(std_vector_char_ptr* self)
 {
-    if (self->p0) {
-        ((void (*)(Self*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
-        void* entry = self->p0;
+    if (self->_Myfirst) {
+        ((void (*)(std_vector_char_ptr*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
+        void* entry = self->_Myfirst;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, 0);
-        self->p0 = 0;
-        self->p8 = 0;
-        self->p10 = 0;
+        self->_Myfirst = 0;
+        self->_Mylast = 0;
+        self->_Myend = 0;
     }
 }
 }   // namespace ns_std_vector_char_std_allocator_char_dtor_Timer
@@ -1257,13 +1257,13 @@ Node* std_Tree_alloc_Buyheadnode_long()
 namespace ns_std_Tree_Erase_char_double {
 struct OrderedTree;
 
-struct TreeNode
+struct std__Tree_node_std_pair_char_double_void_ptr
 {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    uint8_t color;
-    bool isSentinel;
+    std__Tree_node_std_pair_char_double_void_ptr* _Left;
+    std__Tree_node_std_pair_char_double_void_ptr* _Parent;
+    std__Tree_node_std_pair_char_double_void_ptr* _Right;
+    uint8_t _Color;
+    bool _Isnil;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1272,7 +1272,7 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-inline void FreeTreeNode(TreeNode* node)
+inline void FreeTreeNode(std__Tree_node_std_pair_char_double_void_ptr* node)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -1281,12 +1281,12 @@ inline void FreeTreeNode(TreeNode* node)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
 }
 
-void std_Tree_Erase_char_double(OrderedTree* tree, TreeNode* _Rootnode)
+void std_Tree_Erase_char_double(OrderedTree* tree, std__Tree_node_std_pair_char_double_void_ptr* _Rootnode)
 {
-    for (TreeNode* node = _Rootnode; !node->isSentinel; _Rootnode = node)
+    for (std__Tree_node_std_pair_char_double_void_ptr* node = _Rootnode; !node->_Isnil; _Rootnode = node)
     {
-        std_Tree_Erase_char_double(tree, node->right);
-        node = node->left;
+        std_Tree_Erase_char_double(tree, node->_Right);
+        node = node->_Left;
         FreeTreeNode(_Rootnode);
     }
 }
@@ -1300,27 +1300,27 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
-struct TreeNode
+struct std__Tree_node_std_pair_char_std_pair_long_double_void_ptr
 {
-    TreeNode* left;     // 0x00
-    TreeNode* parent;   // 0x08
-    TreeNode* right;    // 0x10
-    char color;                   // 0x18
-    char isNil;                   // 0x19
+    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Left;     // 0x00
+    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Parent;   // 0x08
+    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Right;    // 0x10
+    char _Color;                   // 0x18
+    char _Isnil;                   // 0x19
 };
 
 struct Tree
 {
-    void std_Tree_Erase_long(TreeNode* root);
+    void std_Tree_Erase_long(std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* root);
 };
 
 // Frees the subtree rooted at root (right subtrees recursively, then walking left).
-void Tree::std_Tree_Erase_long(TreeNode* _Rootnode)
+void Tree::std_Tree_Erase_long(std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Rootnode)
 {
-    for (TreeNode* node = _Rootnode; !node->isNil; _Rootnode = node)
+    for (std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node = _Rootnode; !node->_Isnil; _Rootnode = node)
     {
-        std_Tree_Erase_long(node->right);
-        node = node->left;
+        std_Tree_Erase_long(node->_Right);
+        node = node->_Left;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Rootnode, false);
@@ -1413,9 +1413,9 @@ namespace std {
     protected:
         void _Reallocate(unsigned __int64 count);
     public:
-        char* first_;
-        char* last_;
-        char* end_;
+        char* _Myfirst;
+        char* _Mylast;
+        char* _Myend;
     };
 }
 
@@ -1435,11 +1435,11 @@ void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigne
             std::_Xbad_alloc();
     }
 
-    size_t oldBytes = (size_t)(last_ - first_);
-    memmove(fresh, first_, oldBytes & ~(size_t)7);
+    size_t oldBytes = (size_t)(_Mylast - _Myfirst);
+    memmove(fresh, _Myfirst, oldBytes & ~(size_t)7);
 
-    char* oldFirst = first_;
-    ptrdiff_t oldCount = (last_ - first_) >> 3;
+    char* oldFirst = _Myfirst;
+    ptrdiff_t oldCount = (_Mylast - _Myfirst) >> 3;
     if (oldFirst) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1447,9 +1447,9 @@ void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigne
     }
 
     _Orphan_all();
-    end_ = reinterpret_cast<char*>(fresh + _Count);
-    first_ = reinterpret_cast<char*>(fresh);
-    last_ = reinterpret_cast<char*>(fresh + oldCount);
+    _Myend = reinterpret_cast<char*>(fresh + _Count);
+    _Myfirst = reinterpret_cast<char*>(fresh);
+    _Mylast = reinterpret_cast<char*>(fresh + oldCount);
 }
 }   // namespace ns_std_vector_char_std_allocator_char_Reallocate_Timer
 
@@ -1457,14 +1457,14 @@ void std::vector<char const*, std::allocator<char const*> >::_Reallocate(unsigne
 namespace ns_std_vector_char_std_allocator_char_Reserve_Timer {
 // The engine's vector of eight-byte elements: first, last and end.
 // src: reasoned STL vector layout
-struct OctetVector {
-    void** first;   // +0x00
-    void** last;    // +0x08
-    void** end;     // +0x10
+struct std_vector_char_ptr {
+    void** _Myfirst;   // +0x00
+    void** _Mylast;    // +0x08
+    void** _Myend;     // +0x10
 
-    size_t unusedCapacity() const { return (size_t)(end - last); }
-    size_t size() const { return (size_t)(last - first); }
-    size_t capacity() const { return (size_t)(end - first); }
+    size_t unusedCapacity() const { return (size_t)(_Myend - _Mylast); }
+    size_t size() const { return (size_t)(_Mylast - _Myfirst); }
+    size_t capacity() const { return (size_t)(_Myend - _Myfirst); }
     size_t maxSize() const { return 0x1fffffffffffffff; }
 
     // Grows by half or at least to the requested count.
@@ -1478,7 +1478,7 @@ struct OctetVector {
     }
 };
 
-void std_vector_char_std_allocator_char_Reallocate_Timer(OctetVector* self, size_t capacity);
+void std_vector_char_std_allocator_char_Reallocate_Timer(std_vector_char_ptr* self, size_t capacity);
 
 namespace std {
 __declspec(dllimport, noreturn) void __cdecl _Xlength_error(const char*);
@@ -1488,7 +1488,7 @@ __declspec(dllimport, noreturn) void __cdecl _Xlength_error(const char*);
 
 // Makes room for the given number of extra elements, reallocating when the
 // vector has to grow.  src: reasoned STL member
-void std_vector_char_std_allocator_char_Reserve_Timer(OctetVector* self, size_t _Count)
+void std_vector_char_std_allocator_char_Reserve_Timer(std_vector_char_ptr* self, size_t _Count)
 {
     if (self->unusedCapacity() < _Count) {
         if (self->maxSize() - self->size() < _Count)
@@ -1501,18 +1501,18 @@ void std_vector_char_std_allocator_char_Reserve_Timer(OctetVector* self, size_t 
 
 // @f4 0x1402737b0  VC/xtree:2215
 namespace ns_std_Tree_Tidy_char_double {
-struct TreeContainer;
+struct std__Tree;
 struct TreeNode;
 
 // A node position in the tree.  src: reasoned name
 struct TreeIterator
 {
-    TreeNode* m_pNode;  // 0x00
+    TreeNode* _Ptr;  // 0x00
 };
 
 // Erases the node range [first, last) and stores the following position in
 // result.  src: reasoned name
-extern "C" TreeIterator* std_Tree_erase_Tmap_traits_char_double_Timer(TreeContainer* self, TreeIterator* result,
+extern "C" TreeIterator* std_Tree_erase_Tmap_traits_char_double_Timer(std__Tree* self, TreeIterator* result,
                                        TreeNode* first, TreeNode* last);
 
 // One red-black tree node.  src: reasoned name
@@ -1523,16 +1523,16 @@ struct TreeNode
 };
 
 // The tree, whose header node anchors the node chain.  src: reasoned name
-struct TreeContainer
+struct std__Tree
 {
-    TreeNode* m_pHead;  // 0x00
+    TreeNode* _Myhead;  // 0x00
 };
 
 // src: reasoned name — erases every node in the tree.
-void std_Tree_Tidy_char_double(TreeContainer* self)
+void std_Tree_Tidy_char_double(std__Tree* self)
 {
     TreeIterator next;
-    TreeNode* head = self->m_pHead;
+    TreeNode* head = self->_Myhead;
     std_Tree_erase_Tmap_traits_char_double_Timer(self, &next, head->m_pLeft, head);
 }
 }   // namespace ns_std_Tree_Tidy_char_double
@@ -1545,14 +1545,14 @@ struct ListNode {
 };
 
 // Stand-in for the owner object; its first member is the list head.
-struct ListOwner {
-    ListNode* head;   // +0x00
+struct std__Tree {
+    ListNode* _Myhead;   // +0x00
 };
 
-void std_Tree_erase_Tmap_traits_char_pair_Timer(ListOwner* owner, ListNode** result, ListNode* node, ListNode* head);
+void std_Tree_erase_Tmap_traits_char_pair_Timer(std__Tree* owner, ListNode** result, ListNode* node, ListNode* head);
 
-void std_Tree_Tidy_long(ListOwner* owner) {
-    ListNode* head = owner->head;
+void std_Tree_Tidy_long(std__Tree* owner) {
+    ListNode* head = owner->_Myhead;
     ListNode* node = head->link;
     ListNode* result;
     std_Tree_erase_Tmap_traits_char_pair_Timer(owner, &result, node, head);
@@ -1568,26 +1568,26 @@ extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Container {
-    void* data;
-    void* unk08;
-    void* unk10;
+struct std_vector_char_ptr {
+    void* _Myfirst;
+    void* _Mylast;
+    void* _Myend;
 };
 
-extern "C" void std_vector_char_std_allocator_char_Tidy_Timer(Container* self)
+extern "C" void std_vector_char_std_allocator_char_Tidy_Timer(std_vector_char_ptr* self)
 {
-    if (self->data == nullptr) {
+    if (self->_Myfirst == nullptr) {
         return;
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
-    void* ptr = self->data;
+    void* ptr = self->_Myfirst;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
-    self->data = nullptr;
-    self->unk08 = nullptr;
-    self->unk10 = nullptr;
+    self->_Myfirst = nullptr;
+    self->_Mylast = nullptr;
+    self->_Myend = nullptr;
 }
 }   // namespace ns_std_vector_char_std_allocator_char_Tidy_Timer
 
@@ -1682,22 +1682,22 @@ Item* Allocator::std_allocator_char_allocate_Timer(size_t _Count)
 namespace ns_std_Tree_clear_char_double {
 extern "C" void std_Tree_Erase_char_double(void* self, void* node);
 
-struct List {
-    void* head;
-    uint64_t count;
+struct std__Tree {
+    void* _Myhead;
+    uint64_t _Mysize;
 };
 
-extern "C" void std_Tree_clear_char_double(List* self)
+extern "C" void std_Tree_clear_char_double(std__Tree* self)
 {
-    void* node = self->head;
+    void* node = self->_Myhead;
     std_Tree_Erase_char_double(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8));
-    void* head = self->head;
+    void* head = self->_Myhead;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 8) = head;
-    head = self->head;
+    head = self->_Myhead;
     *reinterpret_cast<void**>(head) = head;
-    head = self->head;
+    head = self->_Myhead;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 0x10) = head;
-    self->count = 0;
+    self->_Mysize = 0;
 }
 }   // namespace ns_std_Tree_clear_char_double
 
@@ -1705,22 +1705,22 @@ extern "C" void std_Tree_clear_char_double(List* self)
 namespace ns_std_Tree_clear_long {
 extern "C" void std_Tree_Erase_long(void* self, void* node);
 
-struct List {
-    void* head;
-    uint64_t count;
+struct std__Tree {
+    void* _Myhead;
+    uint64_t _Mysize;
 };
 
-extern "C" void std_Tree_clear_long(List* self)
+extern "C" void std_Tree_clear_long(std__Tree* self)
 {
-    void* node = self->head;
+    void* node = self->_Myhead;
     std_Tree_Erase_long(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8));
-    void* head = self->head;
+    void* head = self->_Myhead;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 8) = head;
-    head = self->head;
+    head = self->_Myhead;
     *reinterpret_cast<void**>(head) = head;
-    head = self->head;
+    head = self->_Myhead;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 0x10) = head;
-    self->count = 0;
+    self->_Mysize = 0;
 }
 }   // namespace ns_std_Tree_clear_long
 
@@ -1799,21 +1799,21 @@ void std_allocator_char_deallocate_Timer(void*, void* _Ptr)
 
 // @f4 0x140273b50  VC/xtree:1508
 namespace ns_std_Tree_erase_Tmap_traits_char_double_Timer {
-struct TreeNode
+struct std__Tree_node_std_pair_char_double_void_ptr
 {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    char color;
-    char isNil;
+    std__Tree_node_std_pair_char_double_void_ptr* _Left;
+    std__Tree_node_std_pair_char_double_void_ptr* _Parent;
+    std__Tree_node_std_pair_char_double_void_ptr* _Right;
+    char _Color;
+    char _Isnil;
 };
 
 struct TreeIterator
 {
-    TreeNode* node;
+    std__Tree_node_std_pair_char_double_void_ptr* node;
 
     TreeIterator() : node(0) {}
-    TreeIterator(TreeNode* value) : node(value) {}
+    TreeIterator(std__Tree_node_std_pair_char_double_void_ptr* value) : node(value) {}
 
     bool operator==(const TreeIterator& other) const
     {
@@ -1827,26 +1827,26 @@ struct TreeIterator
 
     TreeIterator& operator++()
     {
-        if (node->isNil)
+        if (node->_Isnil)
             return *this;
-        if (!node->right->isNil)
+        if (!node->_Right->_Isnil)
         {
-            node = leftmost(node->right);
+            node = leftmost(node->_Right);
         }
         else
         {
-            TreeNode* parent;
-            while (!(parent = node->parent)->isNil && node == parent->right)
+            std__Tree_node_std_pair_char_double_void_ptr* parent;
+            while (!(parent = node->_Parent)->_Isnil && node == parent->_Right)
                 node = parent;
             node = parent;
         }
         return *this;
     }
 
-    static TreeNode* leftmost(TreeNode* start)
+    static std__Tree_node_std_pair_char_double_void_ptr* leftmost(std__Tree_node_std_pair_char_double_void_ptr* start)
     {
-        while (!start->left->isNil)
-            start = start->left;
+        while (!start->_Left->_Isnil)
+            start = start->_Left;
         return start;
     }
     TreeIterator operator++(int)
@@ -1857,27 +1857,27 @@ struct TreeIterator
     }
 };
 
-struct Tree
+struct std__Tree
 {
-    TreeNode* head;
-    size_t count;
+    std__Tree_node_std_pair_char_double_void_ptr* _Myhead;
+    size_t _Mysize;
 
-    void std_Tree_Erase_char_double(TreeNode* node);
+    void std_Tree_Erase_char_double(std__Tree_node_std_pair_char_double_void_ptr* node);
     TreeIterator std_Tree_erase_Tmap_traits_char_double_Timer_2(TreeIterator position);
     TreeIterator std_Tree_erase_Tmap_traits_char_double_Timer(TreeIterator first, TreeIterator last);
 };
 
 // Erases the range [first, last) of a tree and returns the iterator after it.
-TreeIterator Tree::std_Tree_erase_Tmap_traits_char_double_Timer(TreeIterator _First, TreeIterator _Last)
+TreeIterator std__Tree::std_Tree_erase_Tmap_traits_char_double_Timer(TreeIterator _First, TreeIterator _Last)
 {
-    if (_First.node == head->left && _Last.node == head)
+    if (_First.node == _Myhead->_Left && _Last.node == _Myhead)
     {
-        std_Tree_Erase_char_double(head->parent);
-        head->parent = head;
-        head->left = head;
-        head->right = head;
-        count = 0;
-        return TreeIterator(head->left);
+        std_Tree_Erase_char_double(_Myhead->_Parent);
+        _Myhead->_Parent = _Myhead;
+        _Myhead->_Left = _Myhead;
+        _Myhead->_Right = _Myhead;
+        _Mysize = 0;
+        return TreeIterator(_Myhead->_Left);
     }
     while (_First != _Last)
         std_Tree_erase_Tmap_traits_char_double_Timer_2(_First++);
@@ -1891,11 +1891,11 @@ namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(co
 extern int MemoryManager_Instance_uiinitFence;
 struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 extern Allocator MemoryManager_Instance_cbuffer;
-struct EraseNode{EraseNode* _Left;EraseNode* _Parent;EraseNode* _Right;char _Color;char _Isnil;};
+struct std__Tree_node_std_pair_char_double_void_ptr{std__Tree_node_std_pair_char_double_void_ptr* _Left;std__Tree_node_std_pair_char_double_void_ptr* _Parent;std__Tree_node_std_pair_char_double_void_ptr* _Right;char _Color;char _Isnil;};
 template<class T> void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
-struct EraseTree{
- typedef EraseNode* _Nodeptr;
- EraseNode* _Myhead;size_t _Mysize;
+struct std__Tree{
+ typedef std__Tree_node_std_pair_char_double_void_ptr* _Nodeptr;
+ std__Tree_node_std_pair_char_double_void_ptr* _Myhead;size_t _Mysize;
  enum {_Red,_Black};
     static char& _Color(_Nodeptr _Pnode)
     {
@@ -1944,16 +1944,16 @@ struct EraseTree{
 
  struct const_iterator {
   _Nodeptr _Ptr;
-  const_iterator():_Ptr(0){} const_iterator(_Nodeptr p,const EraseTree*):_Ptr(p){}
+  const_iterator():_Ptr(0){} const_iterator(_Nodeptr p,const std__Tree*):_Ptr(p){}
   _Nodeptr _Mynode()const{return _Ptr;}
   void Increment(){if(!_Isnil(_Right(_Ptr)))_Ptr=_Min(_Right(_Ptr));else{_Nodeptr p;while(!_Isnil(p=_Parent(_Ptr))&&_Ptr==_Right(p))_Ptr=p;_Ptr=p;}}
  };
- struct iterator:const_iterator{iterator(_Nodeptr p,const EraseTree* t):const_iterator(p,t){}};
+ struct iterator:const_iterator{iterator(_Nodeptr p,const std__Tree* t):const_iterator(p,t){}};
  iterator _Make_iter(const_iterator p)const{return iterator(p._Ptr,this);}
  void std_Tree_Lrotate_char_double(_Nodeptr);void std_Tree_Rrotate_char_double(_Nodeptr);
  iterator std_Tree_erase_Tmap_traits_char_double_Timer_2(const_iterator);
 };
-EraseTree::iterator EraseTree::std_Tree_erase_Tmap_traits_char_double_Timer_2(const_iterator _Where)
+std__Tree::iterator std__Tree::std_Tree_erase_Tmap_traits_char_double_Timer_2(const_iterator _Where)
 
 {  // erase element at _Where
 
@@ -2113,21 +2113,21 @@ EraseTree::iterator EraseTree::std_Tree_erase_Tmap_traits_char_double_Timer_2(co
 
 // @f4 0x140273fc0  VC/xtree:1508
 namespace ns_std_Tree_erase_Tmap_traits_char_pair_Timer {
-struct TreeNode
+struct std__Tree_node_std_pair_char_std_pair_long_double_void_ptr
 {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    char color;
-    char isNil;
+    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Left;
+    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Parent;
+    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Right;
+    char _Color;
+    char _Isnil;
 };
 
 struct TreeIterator
 {
-    TreeNode* node;
+    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node;
 
     TreeIterator() : node(0) {}
-    TreeIterator(TreeNode* value) : node(value) {}
+    TreeIterator(std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* value) : node(value) {}
 
     bool operator==(const TreeIterator& other) const
     {
@@ -2141,26 +2141,26 @@ struct TreeIterator
 
     TreeIterator& operator++()
     {
-        if (node->isNil)
+        if (node->_Isnil)
             return *this;
-        if (!node->right->isNil)
+        if (!node->_Right->_Isnil)
         {
-            node = leftmost(node->right);
+            node = leftmost(node->_Right);
         }
         else
         {
-            TreeNode* parent;
-            while (!(parent = node->parent)->isNil && node == parent->right)
+            std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* parent;
+            while (!(parent = node->_Parent)->_Isnil && node == parent->_Right)
                 node = parent;
             node = parent;
         }
         return *this;
     }
 
-    static TreeNode* leftmost(TreeNode* start)
+    static std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* leftmost(std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* start)
     {
-        while (!start->left->isNil)
-            start = start->left;
+        while (!start->_Left->_Isnil)
+            start = start->_Left;
         return start;
     }
     TreeIterator operator++(int)
@@ -2171,27 +2171,27 @@ struct TreeIterator
     }
 };
 
-struct Tree
+struct std__Tree
 {
-    TreeNode* head;
-    size_t count;
+    std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Myhead;
+    size_t _Mysize;
 
-    void std_Tree_Erase_long(TreeNode* node);
+    void std_Tree_Erase_long(std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* node);
     TreeIterator erase(TreeIterator position);
     TreeIterator std_Tree_erase_Tmap_traits_char_pair_Timer(TreeIterator first, TreeIterator last);
 };
 
 // Erases the range [first, last) of a tree and returns the iterator after it.
-TreeIterator Tree::std_Tree_erase_Tmap_traits_char_pair_Timer(TreeIterator _First, TreeIterator _Last)
+TreeIterator std__Tree::std_Tree_erase_Tmap_traits_char_pair_Timer(TreeIterator _First, TreeIterator _Last)
 {
-    if (_First.node == head->left && _Last.node == head)
+    if (_First.node == _Myhead->_Left && _Last.node == _Myhead)
     {
-        std_Tree_Erase_long(head->parent);
-        head->parent = head;
-        head->left = head;
-        head->right = head;
-        count = 0;
-        return TreeIterator(head->left);
+        std_Tree_Erase_long(_Myhead->_Parent);
+        _Myhead->_Parent = _Myhead;
+        _Myhead->_Left = _Myhead;
+        _Myhead->_Right = _Myhead;
+        _Mysize = 0;
+        return TreeIterator(_Myhead->_Left);
     }
     while (_First != _Last)
         erase(_First++);
@@ -2205,11 +2205,11 @@ namespace ns_std_Tree_erase_Tmap_traits_char_pair_Timer_2 {
 extern void (*std_Alloc_destroy_Fn_data)(void*);
 inline void FreeTreeMemory(void* p){if(std_Alloc_destroy_Fn_data)std_Alloc_destroy_Fn_data(p);else free(p);}
 struct String {union {wchar_t buffer[8];wchar_t* pointer;};size_t size,capacity;};
-struct EraseNode {EraseNode *_Left,*_Parent,*_Right;char _Color,_Isnil;unsigned short field1a;unsigned int field1c;};
+struct std__Tree_node_std_pair_char_std_pair_long_double_void_ptr {std__Tree_node_std_pair_char_std_pair_long_double_void_ptr *_Left,*_Parent,*_Right;char _Color,_Isnil;unsigned short field1a;unsigned int field1c;};
 template<class T> inline void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*,int*);
-struct EraseTree {typedef EraseNode* _Nodeptr;EraseNode* _Myhead;size_t _Mysize;
+struct std__Tree {typedef std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Nodeptr;std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Myhead;size_t _Mysize;
     enum
     {
         _Red,
@@ -2259,13 +2259,13 @@ struct EraseTree {typedef EraseNode* _Nodeptr;EraseNode* _Myhead;size_t _Mysize;
     {
         return _Right(_Myhead);
     }
-struct const_iterator {_Nodeptr _Ptr;_Nodeptr _Mynode()const{return _Ptr;} void Increment(){if(!_Isnil(_Right(_Ptr)))_Ptr=_Min(_Right(_Ptr));else{EraseNode* p;while(!_Isnil(p=_Parent(_Ptr))&&_Ptr==_Right(p))_Ptr=p;_Ptr=p;}}};
+struct const_iterator {_Nodeptr _Ptr;_Nodeptr _Mynode()const{return _Ptr;} void Increment(){if(!_Isnil(_Right(_Ptr)))_Ptr=_Min(_Right(_Ptr));else{std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* p;while(!_Isnil(p=_Parent(_Ptr))&&_Ptr==_Right(p))_Ptr=p;_Ptr=p;}}};
 struct iterator {_Nodeptr _Ptr;iterator(_Nodeptr p):_Ptr(p){}};
 iterator _Make_iter(const_iterator where)const {return iterator(where._Ptr);}
 void std_Tree_Lrotate_long(_Nodeptr);void std_Tree_Rrotate_long(_Nodeptr);
 iterator std_Tree_erase_Tmap_traits_char_pair_Timer_2(const_iterator);
 };
-EraseTree::iterator EraseTree::std_Tree_erase_Tmap_traits_char_pair_Timer_2(const_iterator _Where)
+std__Tree::iterator std__Tree::std_Tree_erase_Tmap_traits_char_pair_Timer_2(const_iterator _Where)
 {  // erase element at _Where
 
     if (_Isnil(_Where._Mynode()))
@@ -2540,32 +2540,32 @@ EraseTree::iterator EraseTree::std_Tree_erase_Tmap_traits_char_pair_Timer_2(cons
 
 // @f4 0x140274470  VC/vector:1184
 namespace ns_std_vector_char_std_allocator_char_push_back_Timer {
-struct PointerVector {
-    void** first;
-    void** last;
-    void** end;
+struct std_vector_char_ptr {
+    void** _Myfirst;
+    void** _Mylast;
+    void** _Myend;
 };
 
-void std_vector_char_std_allocator_char_Reserve_Timer(PointerVector* vector, size_t count);
+void std_vector_char_std_allocator_char_Reserve_Timer(std_vector_char_ptr* vector, size_t count);
 
 // Appends a copy of an element, handling a source that lies inside the vector.
-void std_vector_char_std_allocator_char_push_back_Timer(PointerVector* vector, void** _Val)
+void std_vector_char_std_allocator_char_push_back_Timer(std_vector_char_ptr* vector, void** _Val)
 {
-    if (_Val < vector->last && vector->first <= _Val) {
-        size_t index = _Val - vector->first;
-        if (vector->last == vector->end)
+    if (_Val < vector->_Mylast && vector->_Myfirst <= _Val) {
+        size_t index = _Val - vector->_Myfirst;
+        if (vector->_Mylast == vector->_Myend)
             std_vector_char_std_allocator_char_Reserve_Timer(vector, 1);
-        void** slot = vector->last;
+        void** slot = vector->_Mylast;
         if (slot)
-            *slot = vector->first[index];
+            *slot = vector->_Myfirst[index];
     } else {
-        if (vector->last == vector->end)
+        if (vector->_Mylast == vector->_Myend)
             std_vector_char_std_allocator_char_Reserve_Timer(vector, 1);
-        void** slot = vector->last;
+        void** slot = vector->_Mylast;
         if (slot)
             *slot = *_Val;
     }
-    ++vector->last;
+    ++vector->_Mylast;
 }
 }   // namespace ns_std_vector_char_std_allocator_char_push_back_Timer
 

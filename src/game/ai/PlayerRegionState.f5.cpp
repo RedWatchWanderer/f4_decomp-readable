@@ -40,10 +40,10 @@ class TESRegion;
 class TESObjectCELL {
   public:
     char formState[0x40];
-    unsigned short flags;
+    unsigned short sCellFlags;
     char cellData[0x86];
     TESWorldSpace *worldSpace;
-    bool IsInterior() const { return (flags & 1) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
     __forceinline TESWorldSpace *GetWorldSpace() const { return IsInterior() ? 0 : worldSpace; }
     void GetWorldXandY(float &, float &) const;
     TESRegionList *GetRegionList(bool);
@@ -82,12 +82,12 @@ template <class T> class RegionArray : public BSTArrayHeapAllocator, public BSTA
 class BGSMusicType {
   public:
     char musicData[0x2c];
-    unsigned char priority;
+    unsigned char ucPriority;
 };
 class TESRegionData {
   public:
     virtual ~TESRegionData();
-    unsigned char overrideData, flags, priority;
+    unsigned char bOverride, bIgnore, cPriority;
 };
 class TESRegionDataSound : public TESRegionData {
   public:
@@ -103,15 +103,15 @@ typedef BSSimpleList<TESRegionPointList *> BoundList;
 class TESRegion {
   public:
     char formHeader[16];
-    unsigned flags;
+    unsigned iFormFlags;
     char formFields[12];
     TESRegionDataList *pDataList;
     BoundList *pPointLists;
     TESWorldSpace *pWorldSpace;
     TESWeather* pCurrentWeather;
     float EmittanceColor[3], LODDistanceModifier, OcclusionAccuracy;
-    bool IsDeleted() const { return ((flags >> 5) & 1) != 0; }
-    bool IsBorder() const { return ((flags >> 6) & 1) != 0; }
+    bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
+    bool IsBorder() const { return ((iFormFlags >> 6) & 1) != 0; }
 };
 class PlayerRegionState {
   public:
@@ -166,9 +166,9 @@ void PlayerRegionState::DetermineRegionStateFromLocation(TESObjectCELL &arCell, 
                 continue;
             TESRegionDataSound *sound = static_cast<TESRegionDataSound *>(region->pDataList->Find(kSound));
             if (sound) {
-                if (sound->overrideData &&
+                if (sound->bOverride &&
                     (!overridingSound ||
-                     (overridingSound != sound && overridingSound->priority < sound->priority))) {
+                     (overridingSound != sound && overridingSound->cPriority < sound->cPriority))) {
                     arTargetData.RegionSoundsA.Clear();
                     overridingSound = sound;
                     if (sound->pMusicType)
@@ -180,7 +180,7 @@ void PlayerRegionState::DetermineRegionStateFromLocation(TESObjectCELL &arCell, 
                         arTargetData.RegionSoundsA.Add(entrySound);
                     BGSMusicType *music = sound->pMusicType;
                     if (music && (!arTargetData.pLastKnownRegionMusic ||
-                                  music->priority < arTargetData.pLastKnownRegionMusic->priority))
+                                  music->ucPriority < arTargetData.pLastKnownRegionMusic->ucPriority))
                         arTargetData.pLastKnownRegionMusic = music;
                 }
             }
@@ -194,9 +194,9 @@ void PlayerRegionState::DetermineRegionStateFromLocation(TESObjectCELL &arCell, 
             TESRegion *old = arTargetData.pLastKnownWeatherRegion;
             if (old) {
                 TESRegionData *oldWeather = old->pDataList->Find(kWeather);
-                if (weather && (!oldWeather || (weather->overrideData && !oldWeather->overrideData) ||
-                                (weather->overrideData == oldWeather->overrideData &&
-                                 weather->priority > oldWeather->priority)))
+                if (weather && (!oldWeather || (weather->bOverride && !oldWeather->bOverride) ||
+                                (weather->bOverride == oldWeather->bOverride &&
+                                 weather->cPriority > oldWeather->cPriority)))
                     arTargetData.pLastKnownWeatherRegion = region;
             } else if (weather)
                 arTargetData.pLastKnownWeatherRegion = region;

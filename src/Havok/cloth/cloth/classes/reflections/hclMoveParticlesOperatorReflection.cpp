@@ -111,7 +111,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // src: Havok 2014.1.0 SDK
 // The array header of hkArray: element storage, element count, and capacity with flag bits.
-struct hkArrayBase {
+struct hkArray_hclMoveParticlesOperator_VertexParticlePair {
     void* m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -122,7 +122,7 @@ const int CAPACITY_MASK = 0x3FFFFFFF;
 const int DONT_DEALLOCATE_FLAG = (int)0x80000000;
 
 // Empties the array, frees its storage unless the array does not own it, then leaves it with no storage.
-void hkArray_dtor_hclMoveParticlesOperator(hkArrayBase* array)
+void hkArray_dtor_hclMoveParticlesOperator(hkArray_hclMoveParticlesOperator_VertexParticlePair* array)
 {
     int capacityAndFlags = array->m_capacityAndFlags;
     array->m_size = 0;
@@ -234,7 +234,7 @@ struct hkReferencedObject
 // src: PDB 1.10.155 hkMemoryRouter
 struct hkMemoryRouter
 {
-    unsigned char stack[0x50];
+    unsigned char m_stack[0x50];
     hkMemoryAllocator* m_temp;
     hkMemoryAllocator* m_heap;
 };
@@ -276,39 +276,39 @@ struct Allocator {
     virtual void bufFree(void*, int);
 };
 struct Array {
-    Element* data;
-    int count;
-    int capacity;
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_clearAndDeallocate_hclMoveParticlesOperator(Allocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
 void Array::hkArrayBase_clearAndDeallocate_hclMoveParticlesOperator(Allocator& allocator) {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        allocator.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 
 // @f4 0x141dfce20  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclMoveParticlesOperator {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclMoveParticlesOperator_VertexParticlePair {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclMoveParticlesOperator(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_clearAndDeallocate_hclMoveParticlesOperator(hkArray_hclMoveParticlesOperator_VertexParticlePair* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 4);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 4);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclMoveParticlesOperator
 

@@ -94,7 +94,7 @@ public:
     struct SoundPlaybackCharacteristics
     {
         uint64_t uiReserved;   // +0x30
-        uint8_t aData[6];      // +0x38
+        uint8_t Data[6];      // +0x38
     };
 
     virtual void Load(TESFile* apFile);
@@ -160,7 +160,7 @@ void BGSStandardSoundDef::Load(TESFile* apFile)
             break;
 
         case 0x4D414E42: // BNAM
-            apFile->GetChunkData(Playback.aData, sizeof(Playback.aData));
+            apFile->GetChunkData(Playback.Data, sizeof(Playback.Data));
             break;
 
         case 0x4D414E4F: // ONAM

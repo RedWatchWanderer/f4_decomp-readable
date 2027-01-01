@@ -33,11 +33,11 @@ private:
 class BSTriShape : public BSGeometry
 {
 public:
-    unsigned short GetVertexCount() const { return vertexCount; }
+    unsigned short GetVertexCount() const { return VertexCount; }
 
 private:
     unsigned char triangleData[0xC];
-    unsigned short vertexCount;
+    unsigned short VertexCount;
 };
 
 class BSDynamicTriShape : public BSTriShape
@@ -61,10 +61,10 @@ public:
         AutoScrapBuffer(size_t size, size_t alignment);
         ~AutoScrapBuffer();
 
-        void* GetBuffer() const { return buffer; }
+        void* GetBuffer() const { return pPtr; }
 
     private:
-        void* buffer;
+        void* pPtr;
     };
 
     static MemoryManager& Instance()
@@ -90,8 +90,8 @@ public:
         ~Accessor();
 
     private:
-        CompactingStore* store;
-        void* buffer;
+        CompactingStore* pStoreBlock;
+        void* pAddress;
     };
 };
 
@@ -103,8 +103,8 @@ public:
 
 struct FffTriMorphS
 {
-    unsigned char nameData[8];
-    unsigned char type;
+    unsigned char label[8];
+    unsigned char cType;
 };
 
 
@@ -163,7 +163,7 @@ void ApplyMorphs(unsigned int auiNumMorphs, FffTriMorphS** apMorphs, WrinkleWeig
         FffTriMorphS* morph = apMorphs[i];
         WrinkleWeightData* wrinkle = apWrinkles ? apWrinkles[i] : nullptr;
         const float weight = apModifiers[i];
-        if (morph->type == 0)
+        if (morph->cType == 0)
         {
             ApplyDifferentialMorph_FffTriDiffMorphS_float(morph, weight, positions, apGeom->GetVertexCount());
             if (wrinkle && hasEyeData && BSFaceGenManager_bApplyWrinkles_uValue_str)
@@ -206,8 +206,8 @@ public:
         Accessor();
         ~Accessor();
     private:
-        CompactingStore* store;
-        void* data;
+        CompactingStore* pStoreBlock;
+        void* pAddress;
     };
 };
 class BSFaceGenBaseMorphExtraData : public NiExtraData {
@@ -217,8 +217,8 @@ public:
     unsigned int vertexCount;
 };
 struct FffTriMorphS {
-    char name[8];
-    unsigned char format;
+    char label[8];
+    unsigned char cType;
 };
 struct SparseTriMorph : FffTriMorphS {
     char morphData[0x27];
@@ -246,10 +246,10 @@ void ApplyMorphsToBase(unsigned int auiNumMorphs, FffTriMorphS** apMorphs, float
     for (unsigned int i = 0; i < auiNumMorphs; ++i) {
         FffTriMorphS* morph = *apMorphs;
         float fmodifier = *apModifiers;
-        if (morph->format == 0 && fmodifier >= -1.0f && !(fmodifier > 1.0f) &&
+        if (morph->cType == 0 && fmodifier >= -1.0f && !(fmodifier > 1.0f) &&
             vertexCount >= static_cast<SparseTriMorph*>(morph)->requiredVertexCount) {
             ApplyDifferentialMorph_FffTriDiffMorphS_float(static_cast<SparseTriMorph*>(morph), fmodifier, pbaseVerts, vertexCount);
-        } else if (morph->format == 1) {
+        } else if (morph->cType == 1) {
             DenseTriMorph* dense = static_cast<DenseTriMorph*>(morph);
             ApplyStatisticalMorphToBase(dense, fmodifier, pbaseVerts, vertexCount < dense->vertexCount ? vertexCount : dense->vertexCount);
         }

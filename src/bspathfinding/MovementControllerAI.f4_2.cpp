@@ -62,10 +62,10 @@ private:
 };
 
 struct MovementHandlerUpdateDataLargeDelta {
-    explicit MovementHandlerUpdateDataLargeDelta(float delta) : time(delta), x(0.0f), y(0.0f), z(0.0f) {}
+    explicit MovementHandlerUpdateDataLargeDelta(float delta) : fTimeDelta(delta), fMaxAcceleration(0.0f), fMaxDeceleration(0.0f), fMaxRotationSpeed(0.0f) {}
 
-    float time;
-    float x, y, z;
+    float fTimeDelta;
+    float fMaxAcceleration, fMaxDeceleration, fMaxRotationSpeed;
 };
 
 struct MovementHandlerOutputDataLargeDelta {
@@ -74,15 +74,15 @@ struct MovementHandlerOutputDataLargeDelta {
 
 struct MovementUpdateDataLargeDelta {
     explicit MovementUpdateDataLargeDelta(float delta)
-        : deltaTime(delta), stepCount(1), stepDeltaTime(delta), movement(delta)
+        : PathManagerUpdateData_fTimeDelta(delta), PathManagerUpdateData_eUpdateType(1), PlannerUpdateData(delta), HandlerUpdateData(delta)
     {
     }
 
-    float deltaTime;
-    uint32_t stepCount;
-    float stepDeltaTime;
-    MovementHandlerUpdateDataLargeDelta movement;
-    MovementHandlerOutputDataLargeDelta output;
+    float PathManagerUpdateData_fTimeDelta;
+    uint32_t PathManagerUpdateData_eUpdateType;
+    float PlannerUpdateData;
+    MovementHandlerUpdateDataLargeDelta HandlerUpdateData;
+    MovementHandlerOutputDataLargeDelta HandlerOutputData;
 };
 
 struct MovementUpdateDataSmallDelta;
@@ -138,17 +138,17 @@ private:
         uintptr_t pointerAndActive;
     };
 
-    uint32_t refCount;
-    BSTSmallArray<ActiveArbiterSmartPtr, 2> arbiters;
+    uint32_t uiRefCount;
+    BSTSmallArray<ActiveArbiterSmartPtr, 2> spArbitersA;
 };
 
 // src: PC_PDB_2019 0x1424ec720
 void MovementControllerAI::UpdateLargeDelta(float afTime, MovementHandlerOutputDataLargeDelta& aRetData)
 {
     MovementUpdateDataLargeDelta updateData(afTime);
-    for (uint32_t index = 0; index < arbiters.GetSize(); ++index) {
-        if (arbiters[index].IsActive())
-            arbiters[index]->UpdateLargeDelta(updateData);
+    for (uint32_t index = 0; index < spArbitersA.GetSize(); ++index) {
+        if (spArbitersA[index].IsActive())
+            spArbitersA[index]->UpdateLargeDelta(updateData);
     }
-    updateData.output.events.Swap(aRetData.events);
+    updateData.HandlerOutputData.events.Swap(aRetData.events);
 }

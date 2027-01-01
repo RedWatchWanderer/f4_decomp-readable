@@ -15,13 +15,13 @@
 struct CallbackHolder
 {
     uint64_t unk00;
-    void (*callback)(void* arg);
+    void (*m_sendFunc)(void* arg);
 };
 
 void hkRemoteObjectClientSideListener_sendObject(CallbackHolder* holder, void* arg)
 {
-    if (holder->callback != 0)
-        holder->callback(arg);
+    if (holder->m_sendFunc != 0)
+        holder->m_sendFunc(arg);
 }
 
 // @f4 0x141a8f010  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:27
@@ -47,7 +47,7 @@ struct hkArray
 {
     void* volatile m_data;
     uint32_t volatile m_size;
-    uint32_t volatile m_capacity;
+    uint32_t volatile m_capacityAndFlags;
 };
 
 struct hkRemoteObjectProcess : hkReferencedObject, hkProcess
@@ -63,7 +63,7 @@ hkRemoteObjectProcess* hkRemoteObjectProcess::hkRemoteObjectProcess_ctor()
     m_deleteOnRemove = (uint8_t)1;
     m_referencedObjectVftable = hkRemoteObjectProcess_vftable_hkReferencedObject;
     m_processVftable = hkRemoteObjectProcess_vftable_hkProcess;
-    m_listeners.m_capacity = 0x80000000u;
+    m_listeners.m_capacityAndFlags = 0x80000000u;
     m_listeners.m_data = 0;
     m_listeners.m_size = 0;
     return this;
@@ -128,11 +128,11 @@ extern char hkContainerHeapAllocator_s_alloc;
 extern void hkArrayUtil_reserveMore(void*, void*, int);
 
 // A Havok array of pointers: data, size, and the capacity with its flag bits.
-struct Array
+struct hkArray_hkRemoteObjectServerSideListener_ptr
 {
     void* m_data;
     int m_size;
-    int m_capacity;
+    int m_capacityAndFlags;
 };
 
 // The listener owner: its listener array at +0x40.
@@ -150,15 +150,15 @@ struct hkRemoteObjectProcess
     hkDisplaySerializeOStream* m_outStream;
     hkDebugDisplayHandler* m_displayHandler;
     hkProcessHandler* m_processHandler;
-    Array m_listeners;  // 40
+    hkArray_hkRemoteObjectServerSideListener_ptr m_listeners;  // 40
     void addListener(hkRemoteObjectServerSideListener* listener);
 };
 
 // Appends a listener pointer to the owner's array, growing it by one step first when it is full.
 void hkRemoteObjectProcess::addListener(hkRemoteObjectServerSideListener* listener)
 {
-    Array& a = m_listeners;
-    int n = a.m_capacity & 0x3fffffff;
+    hkArray_hkRemoteObjectServerSideListener_ptr& a = m_listeners;
+    int n = a.m_capacityAndFlags & 0x3fffffff;
     if (a.m_size == n)
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &a, 8);
     ((void**)a.m_data)[a.m_size] = listener;
@@ -522,14 +522,14 @@ namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_getSize {
 // src: PC_PDB_2019 0x141a8f7c0  int hkArrayBase<hkRemoteObjectServerSideListener*>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_getSize
 

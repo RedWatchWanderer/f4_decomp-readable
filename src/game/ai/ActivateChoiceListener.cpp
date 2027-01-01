@@ -228,22 +228,22 @@ bool ActivateChoiceListener_lambda_dda30439_helper_func_cdecl(ManagedObject* con
 // src: reasoned name (BSStringT<char, -1, DynamicMemoryManagementPol> layout). A string whose 16-bit length at
 // +8 is 0xFFFF when it is too long to store and has to be counted.
 struct CountedString16 {
-    char* data;          // 00
-    uint16_t length;     // 08
-    uint16_t capacity;   // 0A
+    char* pString;          // 00
+    uint16_t sLen;     // 08
+    uint16_t sMaxLen;   // 0A
     uint32_t pad0C;      // 0C
 };
 
 // The string's length (counted when it does not fit the 16-bit field).
 inline uint32_t LengthOf(const CountedString16* string)
 {
-    return string->length == 0xFFFF ? static_cast<uint32_t>(strlen(string->data)) : string->length;
+    return string->sLen == 0xFFFF ? static_cast<uint32_t>(strlen(string->pString)) : string->sLen;
 }
 
 // The text, or an empty string when nothing is allocated.
 inline const char* TextOf(const CountedString16* string)
 {
-    return string->data ? string->data : "";
+    return string->pString ? string->pString : "";
 }
 
 // src: reasoned name (BSStringT::rfind for one character). The index of the last occurrence of the character,
@@ -262,7 +262,7 @@ size_t BSStrrchr_char_1_DynamicMemoryManagementPol(const CountedString16* arStri
 // @f4 0x140833100  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
 struct RefPtr {
-    RefObject* object;
+    RefObject* pPtr;
 
     RefPtr* BSTSmartPointer_operator_assign_ActivateChoiceListener(RefObject* other);
 };
@@ -270,11 +270,11 @@ struct RefPtr {
 // Takes a reference to the new object and releases the old one.
 RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActivateChoiceListener(RefObject* other)
 {
-    RefObject* old = object;
+    RefObject* old = pPtr;
     if (other != old) {
         if (other)
             _InterlockedIncrement(&other->refCount);
-        object = other;
+        pPtr = other;
         if (old && _InterlockedDecrement(&old->refCount) == 0)
             delete old;
     }
@@ -288,7 +288,7 @@ struct Object
     uint8_t unknown004[0x4];
     void* pointer;
     uint8_t unknown010[0x18];
-    uint32_t value;
+    uint32_t iSize;
 };
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(Object* object);
@@ -302,7 +302,7 @@ void BSTArray_Clear_BGSEntryPointFunctionDataActivateChoice(Object* object, bool
         {
             BSTSmallArrayHeapAllocatorCore_Deallocate(object);
         }
-        object->value = 0;
+        object->iSize = 0;
     }
 }
 

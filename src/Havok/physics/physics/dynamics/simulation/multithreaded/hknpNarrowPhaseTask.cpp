@@ -152,10 +152,10 @@ struct __declspec(align(16)) BlockStream { char streamState[32]; InlineBlocks bl
 };
 struct hknpNarrowPhaseTask {
     struct ThreadOutput {
-        BlockStream cacheStream, childCacheStream, inactiveCacheStream, inactiveChildCacheStream;
-        BlockStream crossGridCacheStream, crossGridChildCacheStream, crossGridJacobianStream;
-        bool initialized;
-        ThreadOutput() : initialized(false) {}
+        BlockStream m_cacheStream, m_childCacheStream, m_inactiveCacheStream, m_inactiveChildCacheStream;
+        BlockStream m_crossGridCacheStream, m_crossGridChildCacheStream, m_crossGridJacobianStream;
+        bool m_isInitialized;
+        ThreadOutput() : m_isInitialized(false) {}
     };
 };
 namespace hkTrait { template<int> struct TraitBool {}; }
@@ -278,17 +278,17 @@ namespace ns_hknpNarrowPhaseTask_ThreadOutput_ctor {
 struct Stream
 {
     uint8_t pad0[0x20];
-    void* allocator;
-    uint32_t count;
-    uint32_t capacity;
+    void* m_blocks_m_data;
+    uint32_t m_blocks_m_size;
+    uint32_t m_blocks_m_capacityAndFlags;
     uint8_t pad30[0x10];
-    uint8_t inplace[0xc0];
+    uint8_t m_blocks_m_storage[0xc0];
 
     void init()
     {
-        count = 0;
-        capacity = 0x80000018;
-        allocator = inplace;
+        m_blocks_m_size = 0;
+        m_blocks_m_capacityAndFlags = 0x80000018;
+        m_blocks_m_data = m_blocks_m_storage;
     }
 };
 
@@ -388,7 +388,7 @@ public:
         Block* m_currentBlock;       // +0x08
         int m_currentByteLocation;   // +0x10
         int m_currentBlockNumElems;  // +0x14
-        void* m_finalizedOrAccess;   // +0x18
+        void* m_tlAllocator;   // +0x18
         void* unk20;                 // +0x20
     };
 };
@@ -440,23 +440,23 @@ namespace ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve(hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -466,7 +466,7 @@ LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_reserve(Loca
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -477,23 +477,23 @@ namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hknpNarrowPhaseTask_ThreadOutput
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve(hkArrayBase_hknpNarrowPhaseTask_ThreadOutput* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -503,7 +503,7 @@ LocalHashSlot* hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_reserve(LocalHashTab
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -522,7 +522,7 @@ struct ThreadOutput
     ~ThreadOutput() { hknpNarrowPhaseTask_ThreadOutput_dtor(this); }
 };
 
-struct ArrayBase
+struct hkArrayBase_hknpNarrowPhaseTask_ThreadOutput
 {
     ThreadOutput* m_data;
     int m_size;
@@ -547,7 +547,7 @@ static inline void construct(ThreadOutput* t, int n)
     }
 }
 
-void ArrayBase::hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_setSize(hkMemoryAllocator& alloc, int n)
+void hkArrayBase_hknpNarrowPhaseTask_ThreadOutput::hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_setSize(hkMemoryAllocator& alloc, int n)
 {
     int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < n)
@@ -704,16 +704,16 @@ namespace ns_hknpSimulationThreadContext_endCommandsManual {
 struct hkBlockStreamBase {
 	struct Block;
 	struct Stream {
-		uint64_t vtable;
-		int numTotalElements;
+		uint64_t m_allocator;
+		int m_numTotalElements;
 	};
 	class Writer {
 	public:
-		Stream* stream;
-		Block* currentBlock;
+		Stream* m_blockStream;
+		Block* m_currentBlock;
 		uint16_t currentByteLocation;
 		uint16_t pad1;
-		int currentBlockNumElements;
+		int m_currentBlockNumElems;
 	};
 	struct __declspec(align(16)) Range {
 		void setEndPoint(const Writer* __restrict writer);
@@ -749,9 +749,9 @@ void hknpSimulationThreadContext::endCommandsManual(hkBlockStreamBase::LinkedRan
 	*rangeOut = range;
 	const hkBlockStreamBase::Writer& w = m_commandWriter->writer;
 	uint16_t byteLocation = w.currentByteLocation;
-	uint16_t blockNumElements = w.currentBlockNumElements;
-	int numElements = -(w.stream->numTotalElements + w.currentBlockNumElements);
-	range.block = w.currentBlock;
+	uint16_t blockNumElements = w.m_currentBlockNumElems;
+	int numElements = -(w.m_blockStream->m_numTotalElements + w.m_currentBlockNumElems);
+	range.block = w.m_currentBlock;
 	range.startByteOffset = byteLocation;
 	range.startBlockNumElements = blockNumElements;
 	range.numElements = numElements;
@@ -1129,8 +1129,8 @@ public:
 class hknpNarrowPhaseTask {
 public:
     struct ExistingPairsSubTask {
-        hkBlockStreamBase::Range m_range;
-        int m_cost;
+        hkBlockStreamBase::Range m_crossGridJacobianRange;
+        int m_relativeCost;
         uint8_t m_linkIndex;
         uint8_t m_cellIndex;
     };
@@ -1178,7 +1178,7 @@ void hknpNarrowPhaseTask::processExistingPairsSubTask(
     hknpCsContactJacRange fixedJacobianRangeOut;
     fixedJacobianRangeOut.setStartPoint(&writers.m_fixedJacobianWriter);
 
-    subTask->m_range.setStartPointForCollide(&writers.m_crossGridJacobianWriter);
+    subTask->m_crossGridJacobianRange.setStartPointForCollide(&writers.m_crossGridJacobianWriter);
 
     hknpCollisionCacheConsumer cacheConsumer;
     cacheConsumer.setToRange(
@@ -1246,7 +1246,7 @@ void hknpNarrowPhaseTask::processExistingPairsSubTask(
 
     movingJacobianRangeOut.setEndPoint(&writers.m_movingJacobianWriter);
     fixedJacobianRangeOut.setEndPoint(&writers.m_fixedJacobianWriter);
-    subTask->m_range.setEndPoint(&writers.m_crossGridJacobianWriter);
+    subTask->m_crossGridJacobianRange.setEndPoint(&writers.m_crossGridJacobianWriter);
 
     if (movingJacobianRangeOut.m_numElements != 0) {
         addRange(writers.m_movingJacobianWriter, solverData->m_jacMovingGrid[linkIndex], movingJacobianRangeOut);

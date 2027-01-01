@@ -71,9 +71,9 @@ class ObjectTypeInfo : public IComplexType {
 public:
     enum ParentTraversalOrder { kParentsFirst, kNoParents, kParentsLast };
     struct VariableInfo {
-        BSFixedString sName;
+        BSFixedString name;
         TypeInfo type;
-        bool bConst;
+        bool isConst;
     };
     const VariableInfo* QVariables() const {
         return reinterpret_cast<const VariableInfo*>(static_cast<const uint64_t*>(pData) + uiUserFlagCount);
@@ -127,7 +127,7 @@ ForEachResult ObjectTypeInfo::ForEachVariable(
                 else
                     userFlags = flags.Read32();
             }
-            result = arFunctor(var->sName, var->type, userFlags, var->bConst);
+            result = arFunctor(var->name, var->type, userFlags, var->isConst);
         }
         if (aeTraverseParents == kParentsLast && pParentTypeInfo && result == kContinue)
             result = pParentTypeInfo->ForEachVariable(arFunctor, aeTraverseParents);

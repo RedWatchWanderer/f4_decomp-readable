@@ -19,10 +19,10 @@ struct Allocator
 };
 struct Lambda
 {
-	void* f0;
-	void* f8;
-	void* f10;
-	void* f18;
+	void* apObj1;
+	void* __this;
+	void* apObj2;
+	void* afDistance;
 };
 struct FuncImpl
 {

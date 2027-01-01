@@ -101,7 +101,7 @@ public:
     void* hknpTyremarksWheel_scalar_deleting_dtor(unsigned int auiFlags);
 
     uint8_t unk10[0x18 - 0x10];
-    hkArray<Element_18, hkContainerHeapAllocator> m_array18;
+    hkArray<Element_18, hkContainerHeapAllocator> m_tyremarkPoints;
 };
 
 // The compiler-generated scalar deleting destructor, written out under the placeholder name.

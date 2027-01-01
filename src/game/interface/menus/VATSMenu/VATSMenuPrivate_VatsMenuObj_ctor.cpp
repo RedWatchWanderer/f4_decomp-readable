@@ -215,8 +215,8 @@ public:
     VATSCommand();
 };
 struct CommandPtr {
-    VATSCommand *pCommand;
-    CommandPtr(VATSCommand *p = 0) : pCommand(p) {
+    VATSCommand *pPtr;
+    CommandPtr(VATSCommand *p = 0) : pPtr(p) {
         if (p) _InterlockedIncrement(&p->uiRefCount);
     }
 };

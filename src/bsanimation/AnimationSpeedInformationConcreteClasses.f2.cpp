@@ -22,7 +22,7 @@ namespace ns_IndividualClipAnimationSpeedContour_GetGraphSpeedForRequestedSpeedA
 namespace AnimationSpeedInformationTypes {
 enum GraphSpeedInputResponse { kNone = 0, kExact = 1, kAdjusted = 2 };
 struct RequestedSpeed {
-  float fSpeed;
+  float fRequestedSpeed;
 };
 struct GraphSpeedInput {
   GraphSpeedInput(float afSpeed) throw();
@@ -74,10 +74,10 @@ IndividualClipAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionI
     return AnimationSpeedInformationTypes::kNone;
   arGraphSpeedInput = AnimationSpeedInformationTypes::GraphSpeedInput(fSpeed);
   if (PlaybackSpeedVariable.QLength()) {
-    float fRatio = (arRequestedSpeed.fSpeed - fSpeed) / fSpeed;
+    float fRatio = (arRequestedSpeed.fRequestedSpeed - fSpeed) / fSpeed;
     float fMaxAdjustment = fMaxSpeedAdjustmentPercentS_uValue_str;
     if (fabsf(fRatio) < fMaxAdjustment) {
-      arGraphSpeedInput = AnimationSpeedInformationTypes::GraphSpeedInput(arRequestedSpeed.fSpeed);
+      arGraphSpeedInput = AnimationSpeedInformationTypes::GraphSpeedInput(arRequestedSpeed.fRequestedSpeed);
       arStateAdjustementToMakeA.Add<const BSFixedString &, float>(PlaybackSpeedVariable, fRatio + 1.0f);
       return AnimationSpeedInformationTypes::kExact;
     }
@@ -87,7 +87,7 @@ IndividualClipAnimationSpeedContour::GetGraphSpeedForRequestedSpeedAndDirectionI
         PlaybackSpeedVariable, fRatio < 1.0f ? 1.0f - fMaxAdjustment : fMaxAdjustment + 1.0f);
     return AnimationSpeedInformationTypes::kAdjusted;
   }
-  if (fabsf(arRequestedSpeed.fSpeed - fSpeed) < FLT_EPSILON) {
+  if (fabsf(arRequestedSpeed.fRequestedSpeed - fSpeed) < FLT_EPSILON) {
     arGraphSpeedInput = AnimationSpeedInformationTypes::GraphSpeedInput(fSpeed);
     return AnimationSpeedInformationTypes::kExact;
   }
@@ -101,7 +101,7 @@ namespace AnimationSpeedInformationTypes
 {
 struct RequestedSpeed
 {
-    float speed;
+    float fRequestedSpeed;
     RequestedSpeed(float speed);
 };
 }
@@ -284,8 +284,8 @@ template <class T> struct ContourSamples : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct SpeedPoint {
-  float value, key;
-  int compare(float a) const { return a > key ? 1 : (a < key ? -1 : 0); }
+  float value, y;
+  int compare(float a) const { return a > y ? 1 : (a < y ? -1 : 0); }
 };
 struct DirectionCurve {
   ContourSamples<SpeedPoint> points;
@@ -331,10 +331,10 @@ int SpeedSampledAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirection
       const SpeedPoint &next = points.at(pointIndex);
       const SpeedPoint &rspeedLowerBoundC =
           pointIndex ? points.at(pointIndex - 1) : NiPoint2_ZERO;
-      float fgroundSpeedDifferenceC = next.key - rspeedLowerBoundC.key;
+      float fgroundSpeedDifferenceC = next.y - rspeedLowerBoundC.y;
       float fpercentToUpper = 1.0f;
       if (fabsf(fgroundSpeedDifferenceC) > FLT_EPSILON)
-        fpercentToUpper = (next.key - arRequestedSpeed) / fgroundSpeedDifferenceC;
+        fpercentToUpper = (next.y - arRequestedSpeed) / fgroundSpeedDifferenceC;
       SpeedValue result;
       arGraphSpeedInput = *AnimationSpeedInformationTypes_GraphSpeedInput_ctor_float(&result, rspeedLowerBoundC.value * fpercentToUpper +
                                         next.value * (1.0f - fpercentToUpper));
@@ -504,12 +504,12 @@ public:
         float fDirection;
     };
 
-    BSTArray<DirectionSampleData, BSTArrayHeapAllocator> DirectionSamplesA;
-    uint32_t uiUnknown18;
-    float fUnknown1C;
-    float fUnknown20;
-    float fUnknown24;
-    float fUnknown28;
+    BSTArray<DirectionSampleData, BSTArrayHeapAllocator> DirSampleA;
+    uint32_t iState;
+    float fDirectionMin;
+    float fDirectionMax;
+    float fInputSpeedMin;
+    float fInputSpeedMax;
 };
 
 typedef BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> RequestedSpeedArray;
@@ -535,8 +535,8 @@ bool SpeedSampledAnimationSpeedContour::CreateDirectionalMinAndMaxArraysImpl(Req
     const float fAngleRange = 6.2831855f;
 
     bool result = false;
-    BSTArrayIterator<BSSpeedSampleStateData::DirectionSampleData> it = Begin(StoredSpeedData.DirectionSamplesA);
-    BSTArrayIterator<BSSpeedSampleStateData::DirectionSampleData> end = End(StoredSpeedData.DirectionSamplesA);
+    BSTArrayIterator<BSSpeedSampleStateData::DirectionSampleData> it = Begin(StoredSpeedData.DirSampleA);
+    BSTArrayIterator<BSSpeedSampleStateData::DirectionSampleData> end = End(StoredSpeedData.DirSampleA);
     for (; it != end; ++it)
     {
         if (it->SpeedSamplesA.size == 0)

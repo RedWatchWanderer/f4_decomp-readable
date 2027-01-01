@@ -173,17 +173,17 @@ struct TESObjectREFR // src: PDB 1.10.155
     BSHandleRefObject handleRef; // +0x20
 };
 
-struct NiPointerRef // src: PDB 1.10.155
+struct NiPointer_TESObjectREFR // src: PDB 1.10.155
 {
-    TESObjectREFR* object; // +0
+    TESObjectREFR* m_pObject; // +0
 };
 
 class BGSAction;
 struct ActionInput // src: PDB 1.10.155
 {
     void* vftable;            // +0x00
-    NiPointerRef spRef;       // +0x08
-    NiPointerRef spTargetRef; // +0x10
+    NiPointer_TESObjectREFR spRef;       // +0x08
+    NiPointer_TESObjectREFR spTargetRef; // +0x10
     BGSAction* pAction;            // +0x18
     int ePriority;            // +0x20
 
@@ -193,13 +193,13 @@ struct ActionInput // src: PDB 1.10.155
 
 void ActionInput::CopyTo(ActionInput& arDest)
 {
-    TESObjectREFR* newRef = this->spRef.object;
-    TESObjectREFR* oldRef = arDest.spRef.object;
+    TESObjectREFR* newRef = this->spRef.m_pObject;
+    TESObjectREFR* oldRef = arDest.spRef.m_pObject;
     if (oldRef != newRef)
     {
         if (newRef)
             _InterlockedIncrement(&newRef->handleRef.m_uiRefCount);
-        arDest.spRef.object = newRef;
+        arDest.spRef.m_pObject = newRef;
         if (oldRef)
         {
             BSHandleRefObject* handle = &oldRef->handleRef;
@@ -208,13 +208,13 @@ void ActionInput::CopyTo(ActionInput& arDest)
         }
     }
 
-    TESObjectREFR* newTarget = this->spTargetRef.object;
-    TESObjectREFR* oldTarget = arDest.spTargetRef.object;
+    TESObjectREFR* newTarget = this->spTargetRef.m_pObject;
+    TESObjectREFR* oldTarget = arDest.spTargetRef.m_pObject;
     if (oldTarget != newTarget)
     {
         if (newTarget)
             _InterlockedIncrement(&newTarget->handleRef.m_uiRefCount);
-        arDest.spTargetRef.object = newTarget;
+        arDest.spTargetRef.m_pObject = newTarget;
         if (oldTarget)
         {
             BSHandleRefObject* handle = &oldTarget->handleRef;

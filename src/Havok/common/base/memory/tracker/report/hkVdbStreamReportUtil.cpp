@@ -28,16 +28,16 @@ struct Context {
     int32_t index;
 };
 
-struct StringRange {
-    char* begin;
-    char* end;
+struct hkSubString {
+    char* m_start;
+    char* m_end;
 };
 
 
 int hkString_lastIndexOf(char* buffer, uint8_t radix, void** values, int64_t index);
 void* hkOstream_operator_shl_char_2(void* builder, const char* text);
 void* hkOstream_operator_shl_uint64(void* builder, void* item);
-void* operator_shl(void* builder, const StringRange* range);
+void* operator_shl(void* builder, const hkSubString* range);
 
 void writeStackTrace(char* text, Context* context)
 {
@@ -47,9 +47,9 @@ void writeStackTrace(char* text, Context* context)
 
     int length = hkString_lastIndexOf(text, 10, values, index);
 
-    StringRange subText;
-    subText.begin = text;
-    subText.end = text + length;
+    hkSubString subText;
+    subText.m_start = text;
+    subText.m_end = text + length;
 
     void* builder = hkOstream_operator_shl_char_2(context->builder, "Location( loc=");
     builder = hkOstream_operator_shl_uint64(builder, item);

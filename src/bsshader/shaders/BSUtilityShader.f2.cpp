@@ -915,10 +915,10 @@ extern unsigned BSMergeInstancedTriShape_GetStartIndex(const BSMergeInstancedTri
 extern void *BSShader_BuildCommandBuffer(BSShader *, void *);
 struct NiAlphaProperty {
   char object[0x18];
-  NiTimeController* controller;
-  char state[8];
-  unsigned short flags;
-  unsigned char threshold;
+  NiTimeController* m_spControllers;
+  char pExtra[8];
+  unsigned short m_uFlags;
+  unsigned char m_ucAlphaTestRef;
 };
 struct NiTexture {
   char state[0x38];
@@ -940,7 +940,7 @@ struct BSEffectShaderData {
 };
 struct BSLightingShaderProperty {
   char object[0x18];
-  NiTimeController* controller;
+  NiTimeController* m_spControllers;
   char property[0x10];
   unsigned __int64 flags;
   char state[0x18];
@@ -953,36 +953,36 @@ struct BSGeometry {
     BSMergeInstancedTriShape *(*AsMergeInstancedTriShape)(BSGeometry *);
   } *methods;
   char object[0x68];
-  NiTransform world;
+  NiTransform m_kWorld;
   char state[0x88];
   BSLightingShaderProperty *property;
-  void *skin, *renderer;
-  unsigned __int64 vertexDesc;
-  unsigned char type;
+  void *spSkinInstance, *pRendererData;
+  unsigned __int64 uiVertexDesc;
+  unsigned char ucType;
 };
 struct BSMergeInstancedTriShape {
   char object[0x148];
   struct GeometryData {
     void *state, *vertices, *indices;
-  } *data;
+  } *pRendererData;
   char state[0x20];
-  void *indirectArgs, *instanceData;
+  void *pShapeDataBuffer, *pLookupTableBuffer;
   enum { kConstantCount = 8, kVectorSize = 4 };
-  unsigned instanceConstants[kConstantCount];
+  unsigned pVertexShaderConstants[kConstantCount];
 };
 class BSRenderPass {
 public:
   char state[0x18];
-  BSGeometry *geometry;
+  BSGeometry *pGeometry;
   char passState[0x28];
-  unsigned technique;
-  unsigned char group, flags, lod;
+  unsigned uiPassEnum;
+  unsigned char eAccumulationHint, ucExtraParam, ucLODMode;
 };
 namespace BSGraphics {
 struct VertexShader {
   unsigned id;
   char state[0x64];
-  unsigned char offsets[32];
+  unsigned char ConstantTable[32];
 };
 struct PixelShader {
   unsigned id;
@@ -1052,14 +1052,14 @@ using BSGraphics::CommandBufferShaderResource;
 using BSGraphics::CommandBufferTexture;
 
 struct BuildCommandBufferParam {
-  BSGeometry *geometry;
-  unsigned vertexCount, pixelCount, textureCount, resourceCount, lod;
-  float *vertexData, *pixelData;
-  CommandBufferTexture *textures;
-  CommandBufferShaderResource *resources;
-  VertexShader *shader;
-  unsigned alphaMode, depthStencilMode, rasterMode, stencilRef, worldOffset, previousOffset;
-  unsigned instanceCount, flags;
+  BSGeometry *pGeom;
+  unsigned uiVRegCount, uiPRegCount, uiTexCount, SRCount, MeshLodLevels;
+  float *pVConstantData, *pPConstantData;
+  CommandBufferTexture *pTexData;
+  CommandBufferShaderResource *pShaderResourceData;
+  VertexShader *pVShader;
+  unsigned eBlendMode, eWriteMode, eCullMode, uiLandConstantOffset, uiTreeAnimConstantOffset, uiWindParamsConstantOffset;
+  unsigned eStencilMode, uiStencilRef;
 };
 static __forceinline void ExtendVertex(unsigned &count, unsigned index, unsigned offset) {
   unsigned end = BSUtilityShaderVertexConstants_GetSize(index) + (offset >> 2);
@@ -1070,14 +1070,14 @@ static __forceinline void ExtendVertex(unsigned &count, unsigned index, unsigned
 void *BSUtilityShader::CreateCommandBuffer(BSRenderPass *apCurrentPass) {
   if (bfail)
     return 0;
-  BSGeometry *geometry = apCurrentPass->geometry;
+  BSGeometry *geometry = apCurrentPass->pGeometry;
   BSLightingShaderProperty *property = geometry->property;
   BSLightingShaderMaterialBase *material = property->material;
   NiAlphaProperty *alpha = BSRenderPass_GetAlphaProperty(apCurrentPass);
-  if ((geometry->type < 3 || geometry->type > 5) && geometry->type != 8)
+  if ((geometry->ucType < 3 || geometry->ucType > 5) && geometry->ucType != 8)
     return 0;
-  unsigned id = apCurrentPass->technique;
-  if (apCurrentPass->group == 10 || property->controller || (alpha && alpha->controller) ||
+  unsigned id = apCurrentPass->uiPassEnum;
+  if (apCurrentPass->eAccumulationHint == 10 || property->m_spControllers || (alpha && alpha->m_spControllers) ||
       (id & (1u << 9)))
     return 0;
   if (id & (1u << 28))
@@ -1105,14 +1105,14 @@ void *BSUtilityShader::CreateCommandBuffer(BSRenderPass *apCurrentPass) {
   }
   BSEffectShaderData *effect = property->effect;
   if (!(id & 4)) {
-    const __m128 *world = reinterpret_cast<const __m128 *>(&geometry->world);
+    const __m128 *world = reinterpret_cast<const __m128 *>(&geometry->m_kWorld);
     __m128 t = world[3];
     __m128 s = _mm_shuffle_ps(world[3], world[3], 255);
     t = _mm_castsi128_ps(_mm_or_si128(_mm_castps_si128(_mm_and_ps(t, DirectX_g_XMMask3)), DirectX_g_XMIdentityR3));
     __m128 x = _mm_mul_ps(world[0], s);
     __m128 y = _mm_mul_ps(world[1], s);
     __m128 z = _mm_mul_ps(world[2], s);
-    unsigned offset = pvshader->offsets[0];
+    unsigned offset = pvshader->ConstantTable[0];
     float *dest = pvconstants + offset;
     ExtendVertex(vertexCount, 0, offset);
     __m128 out[4];
@@ -1136,47 +1136,47 @@ void *BSUtilityShader::CreateCommandBuffer(BSRenderPass *apCurrentPass) {
       return 0;
   }
   unsigned worldOffset = ~0u;
-  if (pvshader->offsets[6] != 255) {
-    unsigned offset = pvshader->offsets[6];
+  if (pvshader->ConstantTable[6] != 255) {
+    unsigned offset = pvshader->ConstantTable[6];
     ExtendVertex(vertexCount, 6, offset);
     worldOffset = 4 * offset;
   }
   unsigned previousOffset = ~0u;
-  if (pvshader->offsets[11] != 255) {
-    unsigned offset = pvshader->offsets[11];
+  if (pvshader->ConstantTable[11] != 255) {
+    unsigned offset = pvshader->ConstantTable[11];
     ExtendVertex(vertexCount, 11, offset);
     previousOffset = 4 * offset;
-    ExtendVertex(vertexCount, 12, pvshader->offsets[12]);
+    ExtendVertex(vertexCount, 12, pvshader->ConstantTable[12]);
   }
   BSMergeInstancedTriShape *shape = geometry->methods->AsMergeInstancedTriShape(geometry);
   if (shape) {
     const unsigned count = BSMergeInstancedTriShape::kConstantCount;
     const unsigned width = BSMergeInstancedTriShape::kVectorSize;
-    BSMergeInstancedTriShape::GeometryData *data = shape->data;
+    BSMergeInstancedTriShape::GeometryData *data = shape->pRendererData;
     BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_VertexBuffer(BSGraphics_gRenderer, 5, data->vertices, &srbuf[0]);
     BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_IndexBuffer(BSGraphics_gRenderer, 6, data->indices, &srbuf[1]);
-    BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_ByteBuffer(BSGraphics_gRenderer, 7, shape->instanceData, &srbuf[2]);
-    BSGraphics_Renderer_BuildVSStructuredBufferSRCommandBuffer(BSGraphics_gRenderer, 8, shape->indirectArgs, &srbuf[3]);
+    BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_ByteBuffer(BSGraphics_gRenderer, 7, shape->pLookupTableBuffer, &srbuf[2]);
+    BSGraphics_Renderer_BuildVSStructuredBufferSRCommandBuffer(BSGraphics_gRenderer, 8, shape->pShapeDataBuffer, &srbuf[3]);
     resourceCount = 4;
-    if (pvshader->offsets[8] != 255) {
-      unsigned offset = pvshader->offsets[8];
+    if (pvshader->ConstantTable[8] != 255) {
+      unsigned offset = pvshader->ConstantTable[8];
       unsigned *dest = reinterpret_cast<unsigned *>(pvconstants + offset);
       ExtendVertex(vertexCount, 8, offset);
-      const unsigned *src = shape->instanceConstants;
+      const unsigned *src = shape->pVertexShaderConstants;
       for (unsigned i = 0; i < count && i < width; ++i)
         dest[i] = src[i];
     }
-    if (pvshader->offsets[9] != 255) {
-      unsigned offset = pvshader->offsets[9];
+    if (pvshader->ConstantTable[9] != 255) {
+      unsigned offset = pvshader->ConstantTable[9];
       unsigned *dest = reinterpret_cast<unsigned *>(pvconstants + offset);
       ExtendVertex(vertexCount, 9, offset);
-      const unsigned *src = shape->instanceConstants;
+      const unsigned *src = shape->pVertexShaderConstants;
       for (unsigned i = width; i < count && i < 2 * width; ++i)
         dest[i - width] = src[i];
-      dest[2] = BSMergeInstancedTriShape_GetStartIndex(shape, apCurrentPass->lod);
+      dest[2] = BSMergeInstancedTriShape_GetStartIndex(shape, apCurrentPass->ucLODMode);
     }
   }
-  if ((alpha && (alpha->flags & 1)) || (id & 128)) {
+  if ((alpha && (alpha->m_uFlags & 1)) || (id & 128)) {
     unsigned offset = ppshader->offsets[0];
     float *dest = ppconstants + offset;
     unsigned end = BSUtilityShaderPixelConstants_GetSize(0, 0) + (offset >> 2);
@@ -1184,11 +1184,11 @@ void *BSUtilityShader::CreateCommandBuffer(BSRenderPass *apCurrentPass) {
       pixelCount = end;
     if (effect)
       *dest = effect->ucAlphaTestRef * 0.003921569f;
-    else if (alpha->flags & 1)
+    else if (alpha->m_uFlags & 1)
       *dest = 254.0f / 255;
     else {
-      *dest = alpha->threshold * 0.003921569f + 0.00392152928f;
-      if (alpha->threshold == 4)
+      *dest = alpha->m_ucAlphaTestRef * 0.003921569f + 0.00392152928f;
+      if (alpha->m_ucAlphaTestRef == 4)
         *dest += 0.003921569f;
     }
   }
@@ -1199,25 +1199,25 @@ void *BSUtilityShader::CreateCommandBuffer(BSRenderPass *apCurrentPass) {
   unsigned rasterMode = 1;
   if ((property->flags & (1ULL << 36)) > 0)
     rasterMode = 0;
-  param.depthStencilMode = depthStencilMode;
-  param.geometry = geometry;
-  param.pixelData = ppconstants;
-  param.textures = texbuf;
-  param.alphaMode = 0;
-  param.resources = srbuf;
-  param.instanceCount = 0;
-  param.flags = 0;
-  param.rasterMode = rasterMode;
-  param.vertexData = pvconstants;
-  param.shader = pvshader;
-  param.worldOffset = worldOffset;
-  param.previousOffset = previousOffset;
-  param.stencilRef = ~0u;
-  param.textureCount = textureCount;
-  param.pixelCount = pixelCount;
-  param.resourceCount = resourceCount;
-  param.vertexCount = vertexCount;
-  param.lod = apCurrentPass->lod;
+  param.eWriteMode = depthStencilMode;
+  param.pGeom = geometry;
+  param.pPConstantData = ppconstants;
+  param.pTexData = texbuf;
+  param.eBlendMode = 0;
+  param.pShaderResourceData = srbuf;
+  param.eStencilMode = 0;
+  param.uiStencilRef = 0;
+  param.eCullMode = rasterMode;
+  param.pVConstantData = pvconstants;
+  param.pVShader = pvshader;
+  param.uiTreeAnimConstantOffset = worldOffset;
+  param.uiWindParamsConstantOffset = previousOffset;
+  param.uiLandConstantOffset = ~0u;
+  param.uiTexCount = textureCount;
+  param.uiPRegCount = pixelCount;
+  param.SRCount = resourceCount;
+  param.uiVRegCount = vertexCount;
+  param.MeshLodLevels = apCurrentPass->ucLODMode;
   return BSShader_BuildCommandBuffer(this, &param);
 }
 }   // namespace ns_BSUtilityShader_CreateCommandBuffer

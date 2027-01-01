@@ -146,13 +146,13 @@ template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc
     T values[N];
     Page *next;
   };
-  Page *head, **next, *tail, *free;
-  T *endValue, *firstValue;
-  unsigned size;
+  Page *pHead, **next, *tail, *pAvail;
+  T *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
 
 public:
   ~BSTObjectArena();
-  BSTObjectArena() : head(0), next(&head), tail(0), free(0), endValue(0), firstValue(0), size(0) {}
+  BSTObjectArena() : pHead(0), next(&pHead), tail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
   struct Iterator {
     T *value;
     Page *page;
@@ -167,19 +167,19 @@ public:
     }
   };
   Iterator end() const {
-    T *v = endValue;
+    T *v = pCurrAddPos;
     if (tail && v >= tail->values + N && tail->next)
       v = tail->next->values;
     return Iterator(v, 0);
   }
   Iterator begin() const {
-    return firstValue == endValue ? end() : Iterator(head ? firstValue : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
   __forceinline void append(const T &value) {
-    if (!tail || endValue == tail->values + N) {
-      Page *page = free;
+    if (!tail || pCurrAddPos == tail->values + N) {
+      Page *page = pAvail;
       if (page)
-        free = page->next;
+        pAvail = page->next;
       else
         page = static_cast<Page *>(Allocate(sizeof(Page)));
       if (page) {
@@ -190,12 +190,12 @@ public:
       } else {
         tail = 0;
       }
-      endValue = reinterpret_cast<T *>(tail);
-      if (!firstValue)
-        firstValue = endValue;
+      pCurrAddPos = reinterpret_cast<T *>(tail);
+      if (!pCurrHeadPos)
+        pCurrHeadPos = pCurrAddPos;
     }
-    T *slot = endValue++;
-    ++size;
+    T *slot = pCurrAddPos++;
+    ++Size;
     new (slot) T(value);
   }
 };
@@ -261,8 +261,8 @@ static inline void Add(PromotedArray *array, const RefHandle &value) {
 class BGSSaveLoadGame {
 public:
   char saveData[0x360];
-  unsigned flags;
-  bool IsLoading() const { return ((flags >> 1) & 1) != 0; }
+  unsigned iGlobalFlags;
+  bool IsLoading() const { return ((iGlobalFlags >> 1) & 1) != 0; }
 };
 extern BGSSaveLoadGame *pSaveLoadGame;
 extern bool TESDataHandler_IsFormIDCreated(TESDataHandler *, unsigned);

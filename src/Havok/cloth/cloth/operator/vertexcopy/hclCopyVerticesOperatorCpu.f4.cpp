@@ -14,7 +14,7 @@ public:
     void addTimerCommand(const char* name)
     {
         TimerCommand* command = m_end;
-        if (command < m_capacityEnd) {
+        if (command < m_capacityMinus16) {
             command->name = name;
             command->time = static_cast<unsigned int>(__rdtsc());
             m_end = command + 1;
@@ -30,7 +30,7 @@ private:
     TimerCommand* m_start;
     TimerCommand* m_end;
     TimerCommand* m_capacity;
-    TimerCommand* m_capacityEnd;
+    TimerCommand* m_capacityMinus16;
 };
 
 class CopyVerticesTimer {
@@ -44,7 +44,7 @@ private:
 class hclBuffer {
 public:
     struct VertexChannel {
-        void* data;
+        void* m_bufferStart;
         char beforeFlags[8];
         unsigned char flags;
         char afterFlags[23];
@@ -74,7 +74,7 @@ private:
 hkResult hclCopyVerticesOperator::executeCpu(const hclBuffer& meshIn, const hclBuffer& meshOut) const
 {
     CopyVerticesTimer timer;
-    if (m_copyNormals && meshIn.normals.data && meshOut.normals.data) {
+    if (m_copyNormals && meshIn.normals.m_bufferStart && meshOut.normals.m_bufferStart) {
         if (meshIn.positions.isSimd() && meshIn.normals.isSimd() && meshOut.positions.isSimd() && meshOut.normals.isSimd())
             return _execute_simd_PN(meshIn, meshOut);
         return _execute_float_PN(meshIn, meshOut);

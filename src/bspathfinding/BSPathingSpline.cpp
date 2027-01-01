@@ -19,7 +19,7 @@ public:
     class SqrLengthFromPointFunctor
     {
     public:
-        NiPoint3* m_point;
+        NiPoint3* rPoint;
     };
 
     void Interpolate(float f, NiPoint3& out);
@@ -40,7 +40,7 @@ bool BSPathingSpline::FindPointOnSpline(float afStartParameter, float afDistance
 
     Interpolate(afStartParameter, startLocation);
 
-    functor.m_point = &startLocation;
+    functor.rPoint = &startLocation;
 
     return FindPointOnSpline<SqrLengthFromPointFunctor>(functor, afStartParameter,
         afDistance, abForward, arfReturnParameter, arReturnPoint, afEpsilon);

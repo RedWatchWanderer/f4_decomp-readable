@@ -88,7 +88,7 @@ public:
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
     uint32_t unk1C;
 };
 
@@ -104,7 +104,7 @@ public:
 struct REFR_LOCK {
     uint64_t unk00;
     uint64_t pKey;
-    uint8_t flags;
+    uint8_t cFlags;
 };
 
 struct OBJ_REFR {
@@ -132,7 +132,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -379,9 +379,9 @@ const char* UIUtils::GetHUDTextForCommandOnTarget(COMMAND_TYPE aeCommandType, TE
                     if (InteractionUtils::GetAllAvailableEntryPoints(*commandedActor, *race, commandedActor->GetAnimationSex(),
                             commandedActor == TESObjectREFR_pPlayerRefr, false, *apTarget, markersA)
                         && !pfurn->CanSleepOn()) {
-                        if (apTarget->data.pObjectReference->formType == FORM_TERMINAL) {
+                        if (apTarget->data.pObjectReference->cFormType == FORM_TERMINAL) {
                             REFR_LOCK* plock = apTarget->GetLock();
-                            if (plock && (plock->flags & 1) && !apTarget->IsAnOwner(commandedActor, true, true))
+                            if (plock && (plock->cFlags & 1) && !apTarget->IsAnOwner(commandedActor, true, true))
                                 text = sUnlock.uValue.str;
                             else
                                 text = sUse.uValue.str;
@@ -395,11 +395,11 @@ const char* UIUtils::GetHUDTextForCommandOnTarget(COMMAND_TYPE aeCommandType, TE
                     text = sHUDCommandInspect.uValue.str;
                 }
             } else {
-                Actor* targetActor = apTarget->formType == FORM_ACTOR ? static_cast<Actor*>(apTarget) : 0;
-                if (!targetActor && apTarget->data.pObjectReference->formType == FORM_DOOR && !apTarget->GetTeleport()) {
+                Actor* targetActor = apTarget->cFormType == FORM_ACTOR ? static_cast<Actor*>(apTarget) : 0;
+                if (!targetActor && apTarget->data.pObjectReference->cFormType == FORM_DOOR && !apTarget->GetTeleport()) {
                     BGSOpenCloseForm::OPEN_STATE openState = BGSOpenCloseForm::GetOpenState(apTarget);
                     REFR_LOCK* plock = apTarget->GetLock();
-                    if (plock && (plock->flags & 1) && commandedActor && !apTarget->IsAnOwner(commandedActor, true, true))
+                    if (plock && (plock->cFlags & 1) && commandedActor && !apTarget->IsAnOwner(commandedActor, true, true))
                         text = sUnlock.uValue.str;
                     else
                         text = openState == BGSOpenCloseForm::OPEN_STATE_OPEN ? sClose.uValue.str : sOpen.uValue.str;
@@ -453,10 +453,10 @@ public:
     public:
         AutoScrapBuffer(size_t size, size_t alignment);
         ~AutoScrapBuffer();
-        char* GetBuffer() const { return buffer; }
+        char* GetBuffer() const { return pPtr; }
 
     private:
-        char* buffer;
+        char* pPtr;
     };
 };
 
@@ -725,7 +725,7 @@ public:
     BGSLocation* FindLocationWithKeyword(const BGSKeyword* apKeyword);
 };
 
-template <int N> class BGSTypedKeywordValue { public: unsigned short usIndex; };
+template <int N> class BGSTypedKeywordValue { public: unsigned short KeywordIndex; };
 template <int N> class BGSTypedKeywordValueArray { public: BGSTypedKeywordValue<N>* pArray; uint32_t uiSize; };
 class BGSAttachParentArray : public BaseFormComponent, public BGSTypedKeywordValueArray<2> {};
 
@@ -734,7 +734,7 @@ class BGSInventoryItem
 public:
     class Stack;
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 };
 
 namespace Workshop {
@@ -757,7 +757,7 @@ struct ShowSlotFunctor
     ShowSlotFunctor(const BGSInventoryItem& arItem, const BSScrapArray<NiPointer<TESObjectREFR> >& arContainers, bool& arShow) : rItem(arItem), rContainers(arContainers), rShow(arShow) {}
     bool operator()(BGSKeyword* apKeyword)
     {
-        rShow = UIUtils::ShouldShowModSlot(apKeyword, &rItem, rItem.pStackData, rContainers);
+        rShow = UIUtils::ShouldShowModSlot(apKeyword, &rItem, rItem.spStackData, rContainers);
         return !rShow;
     }
     const BGSInventoryItem& rItem;
@@ -788,7 +788,7 @@ bool HasNullMods(TESObjectREFR* apWorkbenchRef, TESObjectREFR* apInventoryRef, c
     }
     if (apArray) {
         for (uint32_t i = 0; i < apArray->uiSize; ++i) {
-            if (!kFunctor(BGSKeyword::GetTypedKeywordByIndex((BGSKeyword::KeywordType)::BGSKeyword::AttachPoint, apArray->pArray[i].usIndex))) break;
+            if (!kFunctor(BGSKeyword::GetTypedKeywordByIndex((BGSKeyword::KeywordType)::BGSKeyword::AttachPoint, apArray->pArray[i].KeywordIndex))) break;
         }
     }
     return shouldShowASlot;
@@ -859,7 +859,7 @@ public:
     static BGSInventoryItem& GetScratchItem();
 
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 };
 
 // src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
@@ -901,8 +901,8 @@ public:
 // The container lambda: visits the base container's objects through the scratch item.
 struct ContainerObjectVisitor
 {
-    BGSInventoryItem& rScratchItem;
-    lambda_e897b7032234fdf5e4fb1febde4e09fb& rFunctor;
+    BGSInventoryItem& ritem;
+    lambda_e897b7032234fdf5e4fb1febde4e09fb& arFunctor;
 };
 
 void TESContainer_ForEachContainerObject_lambda_30b8e011(TESContainer* apContainer, const ContainerObjectVisitor& arFunctor);   // TESContainer::ForEachContainerObject<lambda>
@@ -914,8 +914,8 @@ public:
     BSContainer::ForEachResult operator()(const NiPointer<TESObjectREFR>& arspContainerRef) const;
 
     const TESForm*& rpForm;
-    bool& rbFound;
-    unsigned int& ruiCount;
+    bool& bretVal;
+    unsigned int& apKeyword;
 };
 
 // src: PC_PDB_2019 0x1412c2580
@@ -924,7 +924,7 @@ BSContainer::ForEachResult lambda_c394edef636492ad4e134fcda96816b5::operator()(c
     if (arspContainerRef)
     {
         TESObjectREFR* pRef = arspContainerRef;
-        lambda_e897b7032234fdf5e4fb1febde4e09fb func = { rpForm, rbFound, ruiCount };
+        lambda_e897b7032234fdf5e4fb1febde4e09fb func = { rpForm, bretVal, apKeyword };
         BGSInventoryList* pList = pRef->pInventoryList;
         if (pList)
         {
@@ -945,7 +945,7 @@ BSContainer::ForEachResult lambda_c394edef636492ad4e134fcda96816b5::operator()(c
             }
         }
     }
-    return rbFound ? BSContainer::Stop : BSContainer::Continue;
+    return bretVal ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_UIUtils_lambda_c394edef_operator_call
 
@@ -962,8 +962,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -1000,8 +1000,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_b99633af(manager, &pair);
         }
     }
@@ -1021,8 +1021,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -1059,8 +1059,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_486639bd(manager, &pair);
         }
     }
@@ -1405,10 +1405,10 @@ bool IsRobot(const TESObjectREFR& arRef);
 }
 
 // NiPointer<Actor>.
-class Unknown_ActorPtr {
+class NiPointer_Actor {
 public:
-    Unknown_ActorPtr() : m_pObject(nullptr) {}
-    Unknown_ActorPtr(const Unknown_ActorPtr& arPtr) : m_pObject(arPtr.m_pObject)
+    NiPointer_Actor() : m_pObject(nullptr) {}
+    NiPointer_Actor(const NiPointer_Actor& arPtr) : m_pObject(arPtr.m_pObject)
     {
         TESObjectREFR* pObject = arPtr.m_pObject;
         if (pObject) {
@@ -1416,14 +1416,14 @@ public:
         }
         m_pObject = pObject;
     }
-    ~Unknown_ActorPtr()
+    ~NiPointer_Actor()
     {
         if (m_pObject) {
             m_pObject->handleObject.DecRefCount();
         }
     }
 
-    Unknown_ActorPtr& operator=(const Unknown_ActorPtr& arPtr)
+    NiPointer_Actor& operator=(const NiPointer_Actor& arPtr)
     {
         if (m_pObject != arPtr.m_pObject) {
             TESObjectREFR* pOld = m_pObject;
@@ -1445,16 +1445,16 @@ public:
 
 // BSPointerHandle<Actor>.
 struct Unknown_Handle {
-    uint32_t iHandle;
+    uint32_t iBits;
 };
 
 // BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer.  src: f4decomp_symbols.json 0x140023870
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const Unknown_Handle& arHandle, Unknown_ActorPtr& arPtr);
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const Unknown_Handle& arHandle, NiPointer_Actor& arPtr);
 
 // The actor a handle refers to, if any.
-inline Unknown_ActorPtr Unknown_GetActor(const Unknown_Handle& arHandle)
+inline NiPointer_Actor Unknown_GetActor(const Unknown_Handle& arHandle)
 {
-    Unknown_ActorPtr spActor;
+    NiPointer_Actor spActor;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(arHandle, spActor);
     return spActor;
 }
@@ -1487,17 +1487,17 @@ extern SettingT<GameSettingCollection> sCancel;
 // A BSTArray<NiPointer<Actor>>.
 class Unknown_BotArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    void Add(const Unknown_ActorPtr& arBot)
+    void Add(const NiPointer_Actor& arBot)
     {
         Unknown_HeapFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_ActorPtr));
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(NiPointer_Actor));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
-            Unknown_ActorPtr* slot = static_cast<Unknown_ActorPtr*>(data) + index;
+            NiPointer_Actor* slot = static_cast<NiPointer_Actor*>(data) + index;
             if (slot) {
-                new (slot) Unknown_ActorPtr(arBot);
+                new (slot) NiPointer_Actor(arBot);
             }
         }
     }
@@ -1522,7 +1522,7 @@ public:
 void RobotSelectionCallback::BuildBotList(Unknown_StringArray& ButtonA)
 {
     BGSKeyword* pKeyword = ModdableBotKeyword_pForm;
-    Unknown_ActorPtr spActor;
+    NiPointer_Actor spActor;
     for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorCount; ++i) {
         spActor = Unknown_GetActor(BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles[i]);
         if (spActor.m_pObject && !spActor->IsDead(false) && ActorUtils::IsRobot(*spActor.m_pObject) && pKeyword

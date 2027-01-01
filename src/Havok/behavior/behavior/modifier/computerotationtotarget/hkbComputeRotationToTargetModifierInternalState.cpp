@@ -33,7 +33,7 @@ hkbComputeRotationToTargetModifierInternalState* hkbComputeRotationToTargetModif
 struct Source
 {
     uint8_t unk00[0x60];
-    __m128 value;
+    __m128 m_rotationOut;
 };
 
 struct Dest
@@ -44,7 +44,7 @@ struct Dest
 
 void hkbComputeRotationToTargetModifier_getInternalState(Source* src, Dest* dst)
 {
-    dst->value = src->value;
+    dst->value = src->m_rotationOut;
 }
 
 // @f4 0x141fcabb0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.cpp:28
@@ -80,14 +80,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbComputeRotationToTargetModifierInternalState_vftable[];
 
 Object* hkbComputeRotationToTargetModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbComputeRotationToTargetModifierInternalState_vftable;
     return apArg1;
 }

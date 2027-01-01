@@ -19,16 +19,16 @@ void hkMapBase_hkDataObject_Handle_int_HandleOps_reserve(void* self, const char*
 
 struct State
 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
+    void* m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
 State* hkMap_hkDataObject_Handle_int_HandleOps_hkContainerHeapAllocator_ctor_hkXmlTagfileWriter(State* self, uint32_t nelem)
 {
-    self->unk0C = 0xffffffff;
-    self->unk00 = 0;
-    self->unk08 = 0;
+    self->m_hashMod = 0xffffffff;
+    self->m_elem = 0;
+    self->m_numElems = 0;
 
     if (nelem != 0)
         hkMapBase_hkDataObject_Handle_int_HandleOps_reserve(self, &hkContainerHeapAllocator_s_alloc, nelem);

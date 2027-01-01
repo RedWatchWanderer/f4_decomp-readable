@@ -153,17 +153,17 @@ void hkLocalFrame::getDescendants(hkArrayBase<const hkLocalFrame*>& descendants,
 struct SourceData {
     uint8_t unknown000[0x10];
     __m128 unknown010;
-    __m128 unknown020;
-    __m128 unknown030;
-    __m128 unknown040;
+    __m128 m_transform_m_rotation_m_col1;
+    __m128 m_transform_m_rotation_m_col2;
+    __m128 m_transform_m_translation;
 };
 
 void hkSimpleLocalFrame_getLocalTransform(SourceData* source, __m128* destination)
 {
     destination[0] = source->unknown010;
-    destination[1] = source->unknown020;
-    destination[2] = source->unknown030;
-    destination[3] = source->unknown040;
+    destination[1] = source->m_transform_m_rotation_m_col1;
+    destination[2] = source->m_transform_m_rotation_m_col2;
+    destination[3] = source->m_transform_m_translation;
 }
 
 // @f4 0x14198b8d0  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:103
@@ -262,13 +262,13 @@ void hkSimpleLocalFrame::getNearbyFrames(hkVector4f const & target, float maxDis
 struct hkSimpleLocalFrame_getNumChildFrames
 {
     uint8_t pad0[0x58];   // 0x00
-    int value;                // 0x58
+    int m_children_m_size;                // 0x58
     int get() const;
 };
 
 int hkSimpleLocalFrame_getNumChildFrames::get() const
 {
-    return value;
+    return m_children_m_size;
 }
 
 // @f4 0x14198ba20  Havok/common/base/types/geometry/localframe/hkLocalFrame.cpp:160
@@ -460,12 +460,12 @@ __int64 hkSimpleLocalFrame_getGroup(const hkSimpleLocalFrame* p)
 // @f4 0x14198bc50  Havok/common/base/types/geometry/localframe/hkLocalFrame.h:157
 struct UnkObject {
     uint8_t unk00[0x70];
-    uint64_t unk70;
+    uint64_t m_name;
 };
 
 uint64_t hkSimpleLocalFrame_getName(UnkObject* obj)
 {
-    return obj->unk70 & ~1ull;
+    return obj->m_name & ~1ull;
 }
 
 // @f4 0x14198bc60  Havok/common/base/types/geometry/localframe/hkLocalFrame.h:160

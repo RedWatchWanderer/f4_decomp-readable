@@ -21,8 +21,8 @@ struct MovingObstacle {
     bool VelocityObstacle_ObstacleMovingSphere_CheckVelocity(const NiPoint3&, const NiPoint3&, float&, float&) const;
 };
 struct ObstaclePage {
-    MovingObstacle obstacles[32];
-    ObstaclePage* next;
+    MovingObstacle cBuffer[32];
+    ObstaclePage* pNext;
 };
 struct ObstacleIterator {
     const MovingObstacle* item;
@@ -30,28 +30,28 @@ struct ObstacleIterator {
     ObstacleIterator(const MovingObstacle* p, const ObstaclePage* b) : item(p), page(b) {}
     void advance() {
         ++item;
-        if (item >= page->obstacles + 32) {
-            page = page->next;
-            if (page) item = page->obstacles;
+        if (item >= page->cBuffer + 32) {
+            page = page->pNext;
+            if (page) item = page->cBuffer;
         }
     }
 };
 struct ObstacleList {
-    void* allocator;
-    ObstaclePage* firstPage;
-    ObstaclePage** tailLink;
-    ObstaclePage* lastPage;
-    ObstaclePage* sparePages;
-    MovingObstacle* finish;
-    MovingObstacle* first;
+    void* pScrapHeap;
+    ObstaclePage* pHead;
+    ObstaclePage** ppTail;
+    ObstaclePage* pCurr;
+    ObstaclePage* pAvail;
+    MovingObstacle* pCurrAddPos;
+    MovingObstacle* pCurrHeadPos;
 
     ObstacleIterator end() const {
-        const MovingObstacle* p = finish;
-        if (lastPage && p >= lastPage->obstacles + 32 && lastPage->next) p = lastPage->next->obstacles;
+        const MovingObstacle* p = pCurrAddPos;
+        if (pCurr && p >= pCurr->cBuffer + 32 && pCurr->pNext) p = pCurr->pNext->cBuffer;
         return ObstacleIterator(p, 0);
     }
     ObstacleIterator begin() const {
-        return first == finish ? end() : ObstacleIterator(firstPage ? first : 0, firstPage);
+        return pCurrHeadPos == pCurrAddPos ? end() : ObstacleIterator(pHead ? pCurrHeadPos : 0, pHead);
     }
 };
 extern float fMinMoveSpeedSqrS_MovementPlannerArbiter;

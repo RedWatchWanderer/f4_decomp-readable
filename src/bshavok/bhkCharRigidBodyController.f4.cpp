@@ -120,11 +120,11 @@ public:
     virtual const hkTransformf& GetTransform() const;     // slot 66 (+0x210)
 
     hkUint8 pad008[0x1a0 - 0x8];
-    hkVector4f kCenterOffset;                    // 1A0
+    hkVector4f RotCenter;                    // 1A0
     hkUint8 pad1b0[0x460 - 0x1b0];
     bhkCharacterRigidBody CharRigidBody;         // 460
 };
-static_assert(offsetof(bhkCharRigidBodyController, kCenterOffset) == 0x1a0, "controller center");
+static_assert(offsetof(bhkCharRigidBodyController, RotCenter) == 0x1a0, "controller center");
 static_assert(offsetof(bhkCharRigidBodyController, CharRigidBody.pCharacterRigidBody) == 0x470, "controller body");
 
 // src: PC_PDB_2019 0x141dcb240
@@ -137,7 +137,7 @@ void bhkCharRigidBodyController::GetPositionImpl(hkVector4f& arPos, bool abApply
         hkTransformf curRbTransf;
         curRbTransf = GetTransform();
         if (abApplyCenterOffset)
-            cntr.setRotatedDir(curRbTransf.getRotation(), kCenterOffset);
+            cntr.setRotatedDir(curRbTransf.getRotation(), RotCenter);
         arPos.setSub(curRbTransf.getTranslation(), cntr);
     }
     else
@@ -162,7 +162,7 @@ class bhkWorld;
 class hknpBSWorld {
 public:
     char worldState[0x6d0];
-    bhkWorld* pOwner;
+    bhkWorld* m_userData;
 };
 class bhkWorld {
 public:
@@ -208,7 +208,7 @@ public:
 class bhkCharacterRigidBody {
 public:
     char pad0[0x10];
-    hknpCharacterRigidBody* m_character;
+    hknpCharacterRigidBody* spCharRigidObject;
     char pad1[0x20 - 0x18];
 };
 
@@ -270,7 +270,7 @@ void bhkCharRigidBodyController::RotateImpl(const hkTransformf& arTransf, bool a
             diffR.getAxis(nav);
             nav.mul(hkSimdFloat32(angle / fDelta));
         }
-        CharRigidBody.m_character->setAngularVelocity(nav);
+        CharRigidBody.spCharRigidObject->setAngularVelocity(nav);
     } else {
         SetTransform(arTransf);
     }
@@ -432,7 +432,7 @@ public:
     uint64_t vftable;
     uint64_t refCountAndSize;
     uint64_t rigidBodyPtr;
-    uint64_t listenerPtr;
+    uint64_t m_shape;
     hknpWorld* m_world;
 
     void setListener(hknpCharacterRigidBodyListener* apListener);
@@ -493,17 +493,17 @@ class bhkWorld
 public:
     uint64_t vftable;
     uint64_t refCount;
-    uint64_t worldHeader0;
-    uint64_t worldHeader1;
+    uint64_t spTaskQueue;
+    uint64_t StepListenerA_pBuffer;
     uint64_t worldHeader2;
     uint64_t worldHeader3;
-    uint64_t worldHeader4;
-    uint64_t worldHeader5;
-    uint64_t worldHeader6;
-    uint64_t worldHeader7;
+    uint64_t spBehaviorInterface;
+    uint64_t CharProxyManagerLock;
+    uint64_t CharRigidBodyManagerLock;
+    uint64_t StepListenerALock;
     uint64_t worldHeader8;
     uint64_t worldHeader9;
-    hknpWorld* pHknpWorld;
+    hknpWorld* spWorldNP;
 
     bool UnregisterCharacterForNextUpdate(bhkCharacterController& arController);
 };
@@ -543,7 +543,7 @@ bhkCharRigidBodyController::~bhkCharRigidBodyController()
     if (pBhkWorld)
     {
         pBody->setListener(0);
-        hknpWorld* pWorld = pBhkWorld->pHknpWorld;
+        hknpWorld* pWorld = pBhkWorld->spWorldNP;
         if (pWorld)
         {
             WorldReadLock lock;

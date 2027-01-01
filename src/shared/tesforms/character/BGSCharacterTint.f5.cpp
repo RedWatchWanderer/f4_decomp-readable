@@ -117,14 +117,14 @@ namespace BGSCharacterTint
             void RemoveNullColorValues();
 
             char cData08[0x28];
-            BSTArray<ColorValue> ColorValues;   // 0x30
+            BSTArray<ColorValue> ColorValuesA;   // 0x30
         };
 
         // Drops the color values whose value is zero.
         // src: PC_PDB_2019 0x1402a6570
         void Palette::RemoveNullColorValues()
         {
-            ColorValues.ConditionalRemove([](const ColorValue& arValue, bool& rbRemove) -> BSContainer::ForEachResult
+            ColorValuesA.ConditionalRemove([](const ColorValue& arValue, bool& rbRemove) -> BSContainer::ForEachResult
             {
                 if (arValue.fValue == 0.0f)
                     rbRemove = true;

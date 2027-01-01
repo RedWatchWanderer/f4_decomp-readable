@@ -114,14 +114,14 @@ namespace ns_NiDirectionalLight_UpdateWorldData {
 
 struct NiMatrix3
 {
-    float entry[3][4];
+    float m_pEntry[3][4];
 };
 
 struct NiTransform
 {
-    NiMatrix3 rotate;     // 00
-    NiPoint3 translate;   // 30
-    float scale;          // 3C
+    NiMatrix3 m_Rotate;     // 00
+    NiPoint3 m_Translate;   // 30
+    float m_fScale;          // 3C
 };
 
 // src: RTTI (NiAVObject); world after CommonLibF4 NiAVObject.h
@@ -142,15 +142,15 @@ public:
     void UpdateWorldData(NiUpdateData* data);   // NiDirectionalLight's UpdateWorldData
 
     unsigned char unknown0B0[0xC0];
-    NiPoint3 unknown170;   // 170
+    NiPoint3 m_kWorldDir;   // 170
 };
 
 void NiDirectionalLight::UpdateWorldData(NiUpdateData* apData)
 {
     NiAVObject::UpdateWorldData(apData);
-    unknown170.x = world.rotate.entry[0][0];
-    unknown170.y = world.rotate.entry[0][1];
-    unknown170.z = world.rotate.entry[0][2];
+    m_kWorldDir.x = world.m_Rotate.m_pEntry[0][0];
+    m_kWorldDir.y = world.m_Rotate.m_pEntry[0][1];
+    m_kWorldDir.z = world.m_Rotate.m_pEntry[0][2];
 }
 }   // namespace ns_NiDirectionalLight_UpdateWorldData
 

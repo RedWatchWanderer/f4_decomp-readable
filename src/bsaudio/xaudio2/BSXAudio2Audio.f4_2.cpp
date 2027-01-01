@@ -18,8 +18,8 @@ struct MonitorAPO {
   } *methods;
   char state[40];
   __int64 accumulated;
-  unsigned samples;
-  float decay;
+  unsigned fPeakDecayScalar;
+  float fPeakDecayHalflife;
 };
 struct Voice {
   struct Methods {
@@ -29,20 +29,20 @@ struct Voice {
   } *methods;
 };
 struct Monitor {
-  MonitorAPO *effect;
-  Voice *voice;
+  MonitorAPO *pDSP;
+  Voice *pSubmixVoice;
 };
 struct EffectDescriptor {
-  MonitorAPO *effect;
-  int enabled;
-  unsigned channels;
+  MonitorAPO *pEffect;
+  int InitialState;
+  unsigned OutputChannels;
 };
 struct EffectChain {
-  unsigned count;
+  unsigned EffectCount;
   // The audio API places the descriptor pointer immediately after the count.
-  unsigned char effectDescriptors[sizeof(EffectDescriptor *)];
-  EffectChain(unsigned n, EffectDescriptor *descriptors) : count(n) {
-    memcpy(effectDescriptors, &descriptors, sizeof(descriptors));
+  unsigned char pEffectDescriptors[sizeof(EffectDescriptor *)];
+  EffectChain(unsigned n, EffectDescriptor *descriptors) : EffectCount(n) {
+    memcpy(pEffectDescriptors, &descriptors, sizeof(descriptors));
   }
 };
 struct Engine {
@@ -114,8 +114,8 @@ extern MonitorArray InactiveMonitorsA, ActiveMonitorsA;
 class BSXAudio2Audio {
 public:
   virtual unsigned CreateMonitor(float afDecayHalflife);
-  char format[8];
-  unsigned channels;
+  char pListener[8];
+  unsigned uiOutputChannels;
   unsigned speakerMask;
   unsigned char X3DInstance[20];
 };
@@ -128,10 +128,10 @@ unsigned BSXAudio2Audio::CreateMonitor(float afDecayHalflife) {
   Monitor newMonitor;
   if (InactiveMonitorsA.base.size) {
     newMonitor = InactiveMonitorsA.data()[0];
-    MonitorAPO *monitor = newMonitor.effect;
+    MonitorAPO *monitor = newMonitor.pDSP;
     monitor->accumulated = 0;
-    monitor->samples = 0;
-    monitor->decay = afDecayHalflife > 0.001f ? afDecayHalflife : 0.001f;
+    monitor->fPeakDecayScalar = 0;
+    monitor->fPeakDecayHalflife = afDecayHalflife > 0.001f ? afDecayHalflife : 0.001f;
     const unsigned size = InactiveMonitorsA.base.size;
     unsigned last = size - 1;
     unsigned move = last < 1 ? last : 1;
@@ -143,23 +143,23 @@ unsigned BSXAudio2Audio::CreateMonitor(float afDecayHalflife) {
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *storage = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MonitorAPO), 0, false);
-    newMonitor.effect = storage ? MonitorAPO_ctor(storage, afDecayHalflife) : 0;
-    EffectDescriptor effectsA = {newMonitor.effect, 1, 1};
+    newMonitor.pDSP = storage ? MonitorAPO_ctor(storage, afDecayHalflife) : 0;
+    EffectDescriptor effectsA = {newMonitor.pDSP, 1, 1};
     EffectChain effectChain(1, &effectsA);
     Engine *engine = spMainGraph->engine;
-    if (engine->methods->createSubmixVoice(engine, &newMonitor.voice, 1, 48000,
+    if (engine->methods->createSubmixVoice(engine, &newMonitor.pSubmixVoice, 1, 48000,
                                            0, ~0u, 0, &effectChain) < 0) {
-      if (newMonitor.effect)
-        newMonitor.effect->methods->destroy(newMonitor.effect, 1);
+      if (newMonitor.pDSP)
+        newMonitor.pDSP->methods->destroy(newMonitor.pDSP, 1);
       created = false;
     }
   }
   if (created) {
-    ScrapFloats outputMatrix(channels);
-    newMonitor.voice->methods->setOutputMatrix(newMonitor.voice, 0, 1, channels,
+    ScrapFloats outputMatrix(uiOutputChannels);
+    newMonitor.pSubmixVoice->methods->setOutputMatrix(newMonitor.pSubmixVoice, 0, 1, uiOutputChannels,
                                                outputMatrix.data, 0);
     for (unsigned i = 0; i < ActiveMonitorsA.base.size && index == ~0u; ++i) {
-      if (!ActiveMonitorsA.data()[i].effect) {
+      if (!ActiveMonitorsA.data()[i].pDSP) {
         ActiveMonitorsA.data()[i] = newMonitor;
         index = i;
       }

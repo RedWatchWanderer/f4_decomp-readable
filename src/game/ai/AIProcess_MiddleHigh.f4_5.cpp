@@ -960,7 +960,7 @@ public:
 // src: PDB 1.10.155 (struct hknpBodyId: the member, the size 0x4)
 struct hknpBodyId
 {
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 // src: PDB 1.10.155 (hknpMaterialId is a handle over unsigned short, the size 0x2)
@@ -1000,12 +1000,12 @@ struct hknpCollisionResult
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e38f;
-        m_queryBodyInfo.m_bodyId.m_serialAndIndex = 0x7fffffff;
+        m_queryBodyInfo.m_bodyId.m_value = 0x7fffffff;
         m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_queryBodyInfo.m_shapeMaterialId = 0xffff;
         m_queryBodyInfo.m_shapeCollisionFilterInfo = 0;
         m_queryBodyInfo.m_shapeUserData = 0;
-        m_hitBodyInfo.m_bodyId.m_serialAndIndex = 0x7fffffff;
+        m_hitBodyInfo.m_bodyId.m_value = 0x7fffffff;
         m_hitBodyInfo.m_shapeKey = 0xffffffff;
         m_hitBodyInfo.m_shapeMaterialId = 0xffff;
         m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;

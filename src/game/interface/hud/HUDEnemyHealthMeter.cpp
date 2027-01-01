@@ -436,18 +436,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent::BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_ctor
@@ -465,18 +465,18 @@ struct EventSinkArray {
 };
 
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class LocalBSTEventSource {
+class BSTEventSource_HUDEnemyHealthDisplayEvent {
 public:
-    LocalBSTEventSource();
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    BSTEventSource_HUDEnemyHealthDisplayEvent();
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 // src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-LocalBSTEventSource::LocalBSTEventSource() : notifying(false)
+BSTEventSource_HUDEnemyHealthDisplayEvent::BSTEventSource_HUDEnemyHealthDisplayEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_HUDEnemyHealthDisplayEvent_ctor
@@ -498,12 +498,12 @@ public: // members
     BSTValueEventSink_HUDEnemyHealthDisplayEvent();
 
     SinkVtableSlot vtable;
-    uint8_t value[24];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[24];
     SinkFlag hasValue;
     uint8_t pad21[7];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad29[7];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -721,7 +721,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
 {
     void *unk00;
     ArrayStub first;
@@ -743,7 +743,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_dtor()
+void BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent::BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -762,7 +762,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_HUDEnemyHealthDisplayEvent
 {
     void *unk00;
     ArrayStub first;
@@ -784,7 +784,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_HUDEnemyHealthDisplayEvent_dtor()
+void BSTEventSource_HUDEnemyHealthDisplayEvent::BSTEventSource_HUDEnemyHealthDisplayEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -830,7 +830,7 @@ public:
     ~BSTValueEventSink();
     uint32_t ProcessEvent(const Event& event, BSTEventSource<Event>* source);
 
-    Event value;    // 08
+    Event EventDataStruct_OptionalValue_AlignedBuffer;    // 08
     bool hasValue;  // 09
 };
 
@@ -864,7 +864,7 @@ struct KeptValueRelease_HUDEnemyHealthDisplayEvent {
 template <>
 inline BSTValueEventSink<HUDEnemyHealthDisplayEvent>::~BSTValueEventSink()
 {
-    KeptValueRelease_HUDEnemyHealthDisplayEvent release = { &value, &hasValue };
+    KeptValueRelease_HUDEnemyHealthDisplayEvent release = { &EventDataStruct_OptionalValue_AlignedBuffer, &hasValue };
     if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent) {
         BSTEventSource_HUDEnemyHealthDisplayEvent_UnregisterSink(reinterpret_cast<BSTValueEventSourceSingleton<HUDEnemyHealthDisplayEvent>*>(BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent)->eventSource, this);
     }
@@ -1073,27 +1073,27 @@ AssignedOptional18* BSTOptional_HUDEnemyHealthDisplayData_operator_assign(Assign
 // @f4 0x140a2cc60
 namespace ns_HUDEnemyHealthDisplayData_operator_assign {
 // src: reasoned name. A string followed by plain fields.
-struct NamedRecord44_3B {
-    void* name;      // 00  string
-    uint32_t first;  // 08
-    uint32_t second; // 0C
-    uint8_t flag0;   // 10
-    uint8_t flag1;   // 11
-    uint8_t flag2;   // 12
+struct HUDEnemyHealthDisplayData {
+    void* TargetName;      // 00  string
+    uint32_t EnemyHealth;  // 08
+    uint32_t BackgroundHealth; // 0C
+    uint8_t UseHUDWarningColor;   // 10
+    uint8_t ShowLegendaryIcon;   // 11
+    uint8_t ShowSkullIcon;   // 12
 };
 
 void BSFixedString_operator_assign(void* string, const void* other);  // copies the string
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies the string with
 // 0x141b41ed0 and the plain fields one by one; returns the copy.
-NamedRecord44_3B* HUDEnemyHealthDisplayData_operator_assign(NamedRecord44_3B* record, const NamedRecord44_3B* other)
+HUDEnemyHealthDisplayData* HUDEnemyHealthDisplayData_operator_assign(HUDEnemyHealthDisplayData* record, const HUDEnemyHealthDisplayData* other)
 {
-    BSFixedString_operator_assign(&record->name, &other->name);
-    record->first = other->first;
-    record->second = other->second;
-    record->flag0 = other->flag0;
-    record->flag1 = other->flag1;
-    record->flag2 = other->flag2;
+    BSFixedString_operator_assign(&record->TargetName, &other->TargetName);
+    record->EnemyHealth = other->EnemyHealth;
+    record->BackgroundHealth = other->BackgroundHealth;
+    record->UseHUDWarningColor = other->UseHUDWarningColor;
+    record->ShowLegendaryIcon = other->ShowLegendaryIcon;
+    record->ShowSkullIcon = other->ShowSkullIcon;
     return record;
 }
 }   // namespace ns_HUDEnemyHealthDisplayData_operator_assign
@@ -1399,7 +1399,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& rhs) throw();
 
-    void* handle;                    // 0x00
+    void* pData;                    // 0x00
 };
 
 // A copyable record with a fixed string and a few tags.  src: reasoned name
@@ -1433,22 +1433,22 @@ void BSTOptional_HUDEnemyHealthDisplayData_Create(Record* dest, const Record* ar
 
 // @f4 0x140a2d310  bscore/BSTOptional.h:368
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_DestructValue {
-struct CachedName
+struct BSTOptional_HUDEnemyHealthDisplayData
 {
     const char* name;
     const void* owner;
     uint64_t state;
-    bool valid;
+    bool hasValue;
 
     void BSTOptional_HUDEnemyHealthDisplayData_DestructValue();
 };
 
 void BSFixedString_dtor(const char** name);
 
-void CachedName::BSTOptional_HUDEnemyHealthDisplayData_DestructValue()
+void BSTOptional_HUDEnemyHealthDisplayData::BSTOptional_HUDEnemyHealthDisplayData_DestructValue()
 {
     BSFixedString_dtor(&name);
-    valid = false;
+    hasValue = false;
 }
 }   // namespace ns_BSTOptional_HUDEnemyHealthDisplayData_DestructValue
 
@@ -1674,59 +1674,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent::BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify
 
@@ -1764,12 +1764,12 @@ struct OptionalStringValue18 {
 };
 
 // src: reasoned name. A value-event sink holding such a value, seen as its fields.
-struct StringValueSinkFields {
+struct BSTValueEventSink_HUDEnemyHealthDisplayEvent {
     void* vtable;                 // 00
-    OptionalStringValue18 value;  // 08
-    bool changed;                 // 28
+    OptionalStringValue18 EventDataStruct_OptionalValue;  // 08
+    bool EventDataStruct_EventReceived;                 // 28
     char pad29[7];                // 29
-    BSSpinLock lock;              // 30
+    BSSpinLock DataLock;              // 30
 };
 
 void BSTOptional_HUDEnemyHealthDisplayData_SetValue(OptionalStringValue18* value, const OptionalStringValue18* other) throw();  // assigns a held value
@@ -1778,10 +1778,10 @@ void BSFixedString_dtor(void* string) throw();  // BSFixedString's destructor (r
 // src: reasoned name (one instance of the BSTValueEventSink<Event> template; which event is not recorded where it
 // can be read). Under the lock, takes the value sent (or forgets the held one when the event has none) and marks
 // it changed.
-void BSTValueEventSink_HUDEnemyHealthDisplayEvent_OnEventReceived(StringValueSinkFields* sink, const OptionalStringValue18* arRHS)
+void BSTValueEventSink_HUDEnemyHealthDisplayEvent_OnEventReceived(BSTValueEventSink_HUDEnemyHealthDisplayEvent* sink, const OptionalStringValue18* arRHS)
 {
-    BSAutoSpinLock locker(&sink->lock);
-    OptionalStringValue18* held = &sink->value;
+    BSAutoSpinLock locker(&sink->DataLock);
+    OptionalStringValue18* held = &sink->EventDataStruct_OptionalValue;
     if (arRHS != held) {
         if (arRHS->present) {
             BSTOptional_HUDEnemyHealthDisplayData_SetValue(held, arRHS);
@@ -1790,7 +1790,7 @@ void BSTValueEventSink_HUDEnemyHealthDisplayEvent_OnEventReceived(StringValueSin
             held->present = false;
         }
     }
-    sink->changed = true;
+    sink->EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_HUDEnemyHealthDisplayEvent_OnEventReceived
 
@@ -1904,22 +1904,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_HUDEnemyHealthDisplayEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink(BSTEventSource_HUDEnemyHealthDisplayEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -1949,19 +1949,19 @@ void BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink(EventSinkLists* sour
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_HUDEnemyHealthDisplayEvent_RegisterSink
@@ -2017,16 +2017,16 @@ inline void ConstructCopy(HUDEnemyHealthDisplayData* self, const HUDEnemyHealthD
 }
 
 // src: reasoned name. An optional value with its flag at +0x18.
-struct Optional_SetValue_s0_48_4c_110_111_112 {
+struct BSTOptional_HUDEnemyHealthDisplayData {
     HUDEnemyHealthDisplayData value;  // 00
-    bool present;  // 18
+    bool hasValue;  // 18
 };
 
 // src: reasoned name (one instance of an optional template, written out). Assigns the value member by member when
 // one is held; otherwise constructs it member by member and marks it held.
-void BSTOptional_HUDEnemyHealthDisplayData_SetValue(Optional_SetValue_s0_48_4c_110_111_112* optional, const HUDEnemyHealthDisplayData* arValue)
+void BSTOptional_HUDEnemyHealthDisplayData_SetValue(BSTOptional_HUDEnemyHealthDisplayData* optional, const HUDEnemyHealthDisplayData* arValue)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         BSFixedString_operator_assign(&optional->value.TargetName, &arValue->TargetName);
         optional->value.EnemyHealth = arValue->EnemyHealth;
         optional->value.BackgroundHealth = arValue->BackgroundHealth;
@@ -2035,7 +2035,7 @@ void BSTOptional_HUDEnemyHealthDisplayData_SetValue(Optional_SetValue_s0_48_4c_1
         optional->value.ShowSkullIcon = arValue->ShowSkullIcon;
     } else {
         ConstructCopy(&optional->value, arValue);
-        optional->present = true;
+        optional->hasValue = true;
     }
 }
 }   // namespace ns_BSTOptional_HUDEnemyHealthDisplayData_SetValue
@@ -2112,11 +2112,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -2126,25 +2126,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_HUDEnemyHealthDisplayEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_HUDEnemyHealthDisplayEvent_UnregisterSink
 

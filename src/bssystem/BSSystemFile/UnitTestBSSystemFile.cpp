@@ -20,7 +20,7 @@ public:
 
     // Cross-thread async completion state polled in BSSystemFileAsyncFunctor::Wait (0x141b47dc0).
     volatile uint32_t uiState;
-    uint32_t uiRequestingThread;
+    uint32_t RequestingThread;
     uint64_t Data[4];
 };
 

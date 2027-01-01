@@ -56,7 +56,7 @@ namespace ns_PackageLocation_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -68,11 +68,11 @@ bool PackageLocation_lambda_4b841932_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -341,15 +341,15 @@ void PackageLocation::SetRadius(uint32_t aiRad)
 namespace ns_PackageLocation_GetLocReference {
 struct RefObject {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct TESObjectREFR {
     uint8_t base[32];
     RefObject refObject;
 };
-struct PointerHandle { uint32_t handle; };
-struct NiPointerRef { TESObjectREFR* ptr; };
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const PointerHandle* aHandle, NiPointerRef* aOut);
+struct PointerHandle { uint32_t iBits; };
+struct BSPointerHandleSmartPointer { TESObjectREFR* m_pObject; };
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const PointerHandle* aHandle, BSPointerHandleSmartPointer* aOut);
 
 struct PackageLocation {
     uint8_t base[8];
@@ -365,9 +365,9 @@ TESObjectREFR* PackageLocation::GetLocReference() const
     TESObjectREFR* p = nullptr;
     if (eLocType == PLT_REFERENCE) {
         PointerHandle handle = { iRefHandle };
-        NiPointerRef spref = { nullptr };
+        BSPointerHandleSmartPointer spref = { nullptr };
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &spref);
-        p = spref.ptr;
+        p = spref.m_pObject;
         if (p) {
             RefObject* ro = &p->refObject;
             ((BSHandleRefObject *)ro)->DecRefCount();
@@ -488,42 +488,42 @@ uint32_t PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* a
 
 // @f4 0x1407268b0  shared/ai/PackageLocation.cpp:1024
 namespace ns_PackageLocation_SetLocCell {
-struct Record
+struct PackageLocation
 {
     unsigned __int64 field00;
-    bool enabled;
+    bool eLocType;
     unsigned char field09;
     unsigned short field0a;
-    unsigned int field0c;
+    unsigned int iRad;
     unsigned __int64 field10;
     void* object;
 };
 
 // src: reasoned - enables the record and assigns its object pointer.
-void EnableRecordWithObject(Record* record, void* apCell)
+void EnableRecordWithObject(PackageLocation* record, void* apCell)
 {
-    record->enabled = true;
+    record->eLocType = true;
     record->object = apCell;
 }
 }   // namespace ns_PackageLocation_SetLocCell
 
 // @f4 0x1407268c0  shared/ai/PackageLocation.cpp:1081
 namespace ns_PackageLocation_SetLocObject {
-struct Record
+struct PackageLocation
 {
     unsigned __int64 field00;
-    unsigned char kind;
+    unsigned char eLocType;
     unsigned char field09;
     unsigned short field0a;
-    unsigned int field0c;
+    unsigned int iRad;
     unsigned __int64 field10;
     void* object;
 };
 
 // src: reasoned - assigns the record's kind tag and object pointer.
-void SetRecordKindFour(Record* record, void* apObj)
+void SetRecordKindFour(PackageLocation* record, void* apObj)
 {
-    record->kind = 4;
+    record->eLocType = 4;
     record->object = apObj;
 }
 }   // namespace ns_PackageLocation_SetLocObject
@@ -536,8 +536,8 @@ struct KindValue
     uint32_t unk00;
     uint32_t unk04;
     int8_t   unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t iRad;
+    uint32_t uiRefCollectionIndex;
     uint32_t unk14;
     uint32_t unk18;
 
@@ -629,9 +629,9 @@ void PackageLocation::SetLocAlias(unsigned int auiAliasID) {
 struct St {
   int unk00;
   int unk04;
-  unsigned char unk08;
-  int unk0c;
-  int unk10;
+  unsigned char eLocType;
+  int iRad;
+  int uiRefCollectionIndex;
   int unk14;
   int unk18;
 };
@@ -640,7 +640,7 @@ struct St {
 // two-argument state tag and stores the second argument, so it stays a
 // placeholder (Q9).
 void PackageLocation_SetInterruptLoc(St* a, int aeLoc) {
-  a->unk08 = 0xa;
+  a->eLocType = 0xa;
   a->unk18 = aeLoc;
 }
 
@@ -649,7 +649,7 @@ void PackageLocation_SetInterruptLoc(St* a, int aeLoc) {
 struct TaggedByteValue
 {
     uint64_t header;    // +0x00
-    uint8_t  type;      // +0x08
+    uint8_t  eLocType;      // +0x08
     uint8_t  pad09[7];
     uint64_t reserved;  // +0x10
     uint8_t  value;     // +0x18
@@ -657,7 +657,7 @@ struct TaggedByteValue
 
 void PackageLocation_SetPackageTargetUID(TaggedByteValue* record, uint8_t auID)
 {
-    record->type = 11;
+    record->eLocType = 11;
     record->value = auID;
 }
 
@@ -1098,11 +1098,11 @@ public:
         kPackage = 0x52
     };
 
-    TESFile** sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    FormType formType;
+    TESFile** SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    FormType cFormType;
 };
 
 class TESObjectCELL : public TESForm // src: RTTI
@@ -1135,8 +1135,8 @@ public:
     void ResolveLocationForms(TESForm* owner);
 
 private:
-    Type type;
-    uint32_t radius;
+    Type eLocType;
+    uint32_t iRad;
     uint64_t locationFlags;
     union
     {
@@ -1154,7 +1154,7 @@ extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 // src: reasoned name from resolving serialized location form IDs
 void PackageLocation::ResolveLocationForms(TESForm* apOwner)
 {
-    const uint8_t locationType = static_cast<uint8_t>(type);
+    const uint8_t locationType = static_cast<uint8_t>(eLocType);
     if (locationType == kObjectType || locationType == kReferenceAlias ||
         locationType == kLocationAlias || locationType == 11 ||
         locationType == 13 || locationType == 14)
@@ -1163,7 +1163,7 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
     uint32_t tempint = location.formID;
     TESForm::AddCompileIndex(tempint, apOwner->GetFile(-1));
 
-    switch (type)
+    switch (eLocType)
     {
         case kNearReference:
         {
@@ -1172,14 +1172,14 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
             {
                 ObjectRefHandle handle;
                 const ObjectRefHandle& referenceHandle = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(handle, pRef);
-                type = kNearReference;
+                eLocType = kNearReference;
                 location.reference = referenceHandle;
             }
             else
             {
                 apOwner->GetFormEditorIDLength();
                 const ObjectRefHandle invalidReference = BSUntypedPointerHandle_21_5_hNull;
-                type = kNearReference;
+                eLocType = kNearReference;
                 location.reference = invalidReference;
             }
             return;
@@ -1189,13 +1189,13 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
             TESObjectCELL* pCell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(tempint));
             if (pCell)
             {
-                type = kInCell;
+                eLocType = kInCell;
                 location.form = pCell;
             }
             else
             {
                 apOwner->GetFormEditorIDLength();
-                type = kInCell;
+                eLocType = kInCell;
                 location.form = nullptr;
             }
             return;
@@ -1205,13 +1205,13 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
             TESForm* pobj = TESForm_GetFormByNumericID(tempint);
             if (pobj)
             {
-                type = kObjectID;
+                eLocType = kObjectID;
                 location.form = pobj;
             }
             else
             {
                 apOwner->GetFormEditorIDLength();
-                type = kObjectID;
+                eLocType = kObjectID;
                 location.form = nullptr;
             }
             return;
@@ -1228,7 +1228,7 @@ void PackageLocation::ResolveLocationForms(TESForm* apOwner)
             }
             return;
         case kPackageData:
-            if (apOwner->formType == TESForm::kPackage)
+            if (apOwner->cFormType == TESForm::kPackage)
                 TESPackage_QInterruptOverrideType(apOwner);
             return;
     }
@@ -1477,7 +1477,7 @@ public:
 
 private:
     char unknown00[0x08];
-    PACK_LOC_TYPE locationType;
+    PACK_LOC_TYPE eLocType;
     char unknown09[0x0F];
     TESObjectCELL* cell;
 };
@@ -1485,7 +1485,7 @@ private:
 // src: PC_PDB_2019 0x1407270d0
 TESObjectCELL* PackageLocation::GetAsInteriorCell(Actor& arActor) const {
     TESObjectCELL* result = 0;
-    switch (locationType) {
+    switch (eLocType) {
     case kInCell:
         if (cell) {
             result = (cell->cellFlags & TESObjectCELL::kInterior) != 0 ? cell : 0;
@@ -1754,12 +1754,12 @@ TESObjectREFR* PackageLocation::GetRunningPackageLocReference(Actor* apActor)
 namespace ns_PackageLocation_IsRefAtLocationTrigger {
 struct TESForm {
     uint8_t unk00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct Actor {
     uint8_t unk00[0xe0];
-    TESForm* baseForm;
+    TESForm* data_pObjectReference;
 };
 
 struct Arg;
@@ -1779,7 +1779,7 @@ bool PackageLocation::PackageLocation_IsRefAtLocationTrigger(Arg* apPackOwner, T
     if (!actor) {
         return false;
     }
-    if (actor->baseForm->formType != 0x1b) {
+    if (actor->data_pObjectReference->cFormType != 0x1b) {
         return false;
     }
     if (TESTrapListener_GetListener(actor)) {
@@ -1795,18 +1795,18 @@ bool PackageLocation::PackageLocation_IsRefAtLocationTrigger(Arg* apPackOwner, T
 // A save-game buffer: its bytes at +0x08, capacity at +0x10 and used size at +0x14.
 struct TargetSaveBuffer {
     void* unk00;        // 00
-    uint8_t* data;      // 08
-    uint32_t capacity;  // 10
-    uint32_t size;      // 14
+    uint8_t* Buffer;      // 08
+    uint32_t iBufferSize;  // 10
+    uint32_t iBufferPosition;      // 14
 };
 
 // A packed target: its kind at +0x08, a value at +0x0C, a second value at +0x10 and the kind's data at +0x18.
 struct SavedTarget {
     char unk00[0x08];       // 00
-    int8_t kind;            // 08
+    int8_t eLocType;            // 08
     char unk09[0x03];       // 09
-    uint32_t value;         // 0C
-    uint32_t extra;         // 10
+    uint32_t iRad;         // 0C
+    uint32_t uiRefCollectionIndex;         // 10
     char unk14[0x04];       // 14
     union {
         uint32_t number;    // kinds 0, 5, 8, 9, 10, 14
@@ -1824,12 +1824,12 @@ void BGSSaveGameBuffer_SaveDataEndian(TargetSaveBuffer* buffer, const void* data
 template <class T>
 __forceinline void TargetSaveWrite(TargetSaveBuffer* buffer, T value)
 {
-    const uint32_t size = buffer->size + sizeof(T);
-    if (size > buffer->capacity) {
+    const uint32_t size = buffer->iBufferPosition + sizeof(T);
+    if (size > buffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, size);
     }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
-    buffer->size = size;
+    *reinterpret_cast<T*>(buffer->Buffer + buffer->iBufferPosition) = value;
+    buffer->iBufferPosition = size;
 }
 
 // src: reasoned name (saves a packed target; the real name is not known yet).
@@ -1837,9 +1837,9 @@ __forceinline void TargetSaveWrite(TargetSaveBuffer* buffer, T value)
 // (kinds 5, 10), a number (kinds 8, 9), a number and the second value (kind 14) or a byte (kind 11).
 void PackageLocation_SaveGame(SavedTarget* target, TargetSaveBuffer* buffer)
 {
-    TargetSaveWrite(buffer, static_cast<uint8_t>(target->kind));
-    TargetSaveWrite(buffer, target->value);
-    switch (target->kind) {
+    TargetSaveWrite(buffer, static_cast<uint8_t>(target->eLocType));
+    TargetSaveWrite(buffer, target->iRad);
+    switch (target->eLocType) {
     case 0: {
         uint32_t handle = target->number;
         BGSSaveGameBuffer_SaveFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(buffer, &handle, 0);
@@ -1862,7 +1862,7 @@ void PackageLocation_SaveGame(SavedTarget* target, TargetSaveBuffer* buffer)
         break;
     case 14:
         TargetSaveWrite(buffer, target->number);
-        TargetSaveWrite(buffer, target->extra);
+        TargetSaveWrite(buffer, target->uiRefCollectionIndex);
         break;
     case 11:
         TargetSaveWrite(buffer, target->byte);
@@ -1931,7 +1931,7 @@ public:
     virtual void* GetReference();  // 51
 
     char unk08[0x12];        // 08
-    uint8_t formType;        // 1A
+    uint8_t cFormType;        // 1A
 };
 
 // A typed value loaded from a save: its type at +0x08, a value at +0x0C and its payload at +0x10/+0x18.
@@ -2151,7 +2151,7 @@ namespace ns_PackageLocation_lambda_33c21ba5_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -2163,11 +2163,11 @@ bool PackageLocation_lambda_33c21ba5_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -2257,17 +2257,17 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 struct IAIWorldLocationHandle {
     void* vtable;
-    uint8_t unk08;
+    uint8_t eLocType;
     uint8_t unk_field_1[3];
-    uint32_t unk0c;
+    uint32_t iRad;
     uint32_t pad10;
     uint64_t unk18;
 };
 
 extern "C" IAIWorldLocationHandle* PackageLocation_scalar_deleting_dtor(IAIWorldLocationHandle* self, uint32_t flags)
 {
-    self->unk08 = 0xFF;
-    self->unk0c = 0;
+    self->eLocType = 0xFF;
+    self->iRad = 0;
     self->unk18 = 0;
     self->vtable = &IAIWorldLocationHandle_vftable;
     if (flags & 1) {
@@ -2424,7 +2424,7 @@ struct GlobalObject
 {
 	void BSFixedString_ctor();
 
-	uint64_t unk00;  // 00
+	uint64_t pData;  // 00
 };
 
 extern GlobalObject BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName;

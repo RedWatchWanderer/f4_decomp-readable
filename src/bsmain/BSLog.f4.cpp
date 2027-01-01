@@ -41,7 +41,7 @@ public:
     BSFixedString();
     BSFixedString(const char* apString);
     ~BSFixedString();
-    const char* pString;
+    const char* pData;
 };
 
 // a list entry (named as in the shared symbol map)
@@ -72,36 +72,36 @@ public:
     static void MakeLogPath(const char* apPath, BSFixedString& arLogPath);
     void CycleLog();
 
-    BSFixedString kName;
-    BSFixedString kLogPath;
-    bool bUnk10;
-    unsigned int uiUnk14;
-    InitializedSpinLock kLock;      // +0x18
+    BSFixedString sLogName;
+    BSFixedString sLogPath;
+    bool bAddTimestamps;
+    unsigned int uiLogsToKeep;
+    InitializedSpinLock kBufferLock;      // +0x18
     char* pBuffer;                  // +0x20
-    unsigned int uiBufferSize;      // +0x28
-    char* pBufferPos;               // +0x30
-    void* pUnk38;
+    unsigned int uiBufferSizeC;      // +0x28
+    char* pWritePos;               // +0x30
+    void* pReadPos;
     unsigned short usUnk40;
-    Entry kEntry;         // +0x48
+    Entry kLog;         // +0x48
 };
 
 // src: PC_PDB_2019 0x141cf37f0
 BSLog::BSLog(const char* asLogName, const char* asLogSubdir, bool abAddTimestamps, unsigned int auiLogsToKeep, unsigned int auiBufferSize) :
-    kName(asLogName),
-    bUnk10(abAddTimestamps),
-    uiUnk14(auiLogsToKeep ? auiLogsToKeep : 1),
+    sLogName(asLogName),
+    bAddTimestamps(abAddTimestamps),
+    uiLogsToKeep(auiLogsToKeep ? auiLogsToKeep : 1),
     pBuffer(0),
-    uiBufferSize(auiBufferSize),
-    pBufferPos(0),
-    pUnk38(0),
+    uiBufferSizeC(auiBufferSize),
+    pWritePos(0),
+    pReadPos(0),
     usUnk40(0)
 {
     if (auiBufferSize)
     {
         pBuffer = static_cast<char*>(GetMemoryManager().Allocate(auiBufferSize, 0, false));
-        pBufferPos = pBuffer;
+        pWritePos = pBuffer;
     }
-    MakeLogPath(asLogSubdir, kLogPath);
+    MakeLogPath(asLogSubdir, sLogPath);
     CycleLog();
     if (pBuffer)
         BSTSingletonImplicit_LogWriteThread_QInstance()->LogWriteThread_AddLog(this);
@@ -112,7 +112,7 @@ BSLog::BSLog(const char* asLogName, const char* asLogSubdir, bool abAddTimestamp
 namespace ns_BSLog_CycleLog {
 class BSFixedString {
 public:
-    void *entry;
+    void *pData;
     BSFixedString();
     ~BSFixedString();
     const char *QString() const;
@@ -347,14 +347,14 @@ struct Arr {
 
 struct LogWriteThread {
     uint8_t unk0[0x5c];
-    BSSpinLock lock;
+    BSSpinLock kArrayLock;
     uint32_t unk64;
     Arr kLogs;
     void AddLog(BSLog* item);
 };
 
 void LogWriteThread::AddLog(BSLog* apLog) {
-    LockGuard guard(&lock);
+    LockGuard guard(&kArrayLock);
     Arr* arr = &kLogs;
     uint32_t n = arr->base.size;
     int found = -1;

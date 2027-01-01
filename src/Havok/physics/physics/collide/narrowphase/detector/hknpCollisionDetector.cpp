@@ -17,42 +17,42 @@ void hkBlockStreamBase_Range_setEndPoint(void*, const void*);
 
 struct StreamObj {
     uint64_t pad0;
-    int32_t numElements;
+    int32_t m_numTotalElements;
 };
 
 struct WriterObj {
-    StreamObj* stream;
-    char* curBlock;
-    int32_t curByteLocation;
-    int32_t curElementCount;
+    StreamObj* m_blockStream;
+    char* m_currentBlock;
+    int32_t m_currentByteLocation;
+    int32_t m_currentBlockNumElems;
 };
 
 struct ConsumerObj {
-    void* stream;
-    const char* curElem;
+    void* m_currentBlock;
+    const char* m_currentByteLocation;
     uint32_t pad10;
-    int32_t numRemaining;
+    int32_t m_numElementsToReadInThisBlock;
     uint8_t pad18[0x18];
 };
 
 struct RangeObj {
-    char* startBlock;
-    uint16_t startByte;
-    uint16_t startElem;
-    int32_t numElements;
+    char* m_startBlock;
+    uint16_t m_startByteLocation;
+    uint16_t m_startBlockNumElements;
+    int32_t m_numElements;
 };
 
 struct TaskObj {
     uint8_t pad0[0x15];
-    uint8_t flag15;
-    uint16_t val16;
+    uint8_t m_contactCacheAngularTim;
+    uint16_t m_contactCacheLinearTim;
     uint8_t pad18[8];
     RangeObj range;
 };
 
 struct WorldObj {
     uint8_t pad0[0x278];
-    void* blockAlloc;
+    void* m_heapAllocator;
 };
 
 struct ElemHeader {
@@ -69,25 +69,25 @@ struct ElemHeader {
 
 extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJacobianPointers(void* self, WorldObj* world, TaskObj* task, void* inStream, void* outStream, WriterObj* writer) {
     ConsumerObj consumer;
-    hkBlockStreamBase_Consumer_setToRange(&consumer, world->blockAlloc, inStream, outStream, &task->range);
+    hkBlockStreamBase_Consumer_setToRange(&consumer, world->m_heapAllocator, inStream, outStream, &task->range);
 
     RangeObj* r = &task->range;
-    StreamObj* st = writer->stream;
-    uint16_t startByte = (uint16_t)writer->curByteLocation;
-    uint16_t startElem = (uint16_t)writer->curElementCount;
-    int32_t negCount = -(st->numElements + writer->curElementCount);
-    char* startBlock = writer->curBlock;
-    r->startBlock = startBlock;
-    r->startByte = startByte;
-    r->startElem = startElem;
-    r->numElements = negCount;
+    StreamObj* st = writer->m_blockStream;
+    uint16_t startByte = (uint16_t)writer->m_currentByteLocation;
+    uint16_t startElem = (uint16_t)writer->m_currentBlockNumElems;
+    int32_t negCount = -(st->m_numTotalElements + writer->m_currentBlockNumElems);
+    char* startBlock = writer->m_currentBlock;
+    r->m_startBlock = startBlock;
+    r->m_startByteLocation = startByte;
+    r->m_startBlockNumElements = startElem;
+    r->m_numElements = negCount;
 
-    const ElemHeader* elem = (const ElemHeader*)consumer.curElem;
+    const ElemHeader* elem = (const ElemHeader*)consumer.m_currentByteLocation;
     while (elem) {
         int32_t byteSize = (int32_t)elem->sizeIn16 << 4;
         ElemHeader* dst;
-        if (writer->curByteLocation + byteSize <= 0xfe0) {
-            dst = (ElemHeader*)(writer->curBlock + 0x20 + writer->curByteLocation);
+        if (writer->m_currentByteLocation + byteSize <= 0xfe0) {
+            dst = (ElemHeader*)(writer->m_currentBlock + 0x20 + writer->m_currentByteLocation);
         } else {
             dst = (ElemHeader*)hkBlockStreamBase_Writer_allocateAndAccessNewBlock(writer);
         }
@@ -107,13 +107,13 @@ extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJaco
             dst->f18 = 0;
         }
 
-        writer->curByteLocation += (int32_t)elem->sizeIn16 << 4;
-        writer->curElementCount++;
-        int32_t rem = consumer.numRemaining - 1;
-        const char* nextElem = consumer.curElem + ((int32_t)elem->sizeIn16 << 4);
-        consumer.numRemaining = rem;
+        writer->m_currentByteLocation += (int32_t)elem->sizeIn16 << 4;
+        writer->m_currentBlockNumElems++;
+        int32_t rem = consumer.m_numElementsToReadInThisBlock - 1;
+        const char* nextElem = consumer.m_currentByteLocation + ((int32_t)elem->sizeIn16 << 4);
+        consumer.m_numElementsToReadInThisBlock = rem;
         if (rem > 0) {
-            consumer.curElem = nextElem;
+            consumer.m_currentByteLocation = nextElem;
             elem = (const ElemHeader*)nextElem;
         } else {
             elem = (const ElemHeader*)hkBlockStreamBase_Consumer_freeAndAdvanceToNewBlock(&consumer);
@@ -121,8 +121,8 @@ extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJaco
     }
 
     hkBlockStreamBase_Range_setEndPoint(r, writer);
-    task->val16 = 0;
-    task->flag15 = 0;
+    task->m_contactCacheLinearTim = 0;
+    task->m_contactCacheAngularTim = 0;
 }
 
 // @f4 0x14176bc40  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionDetector.cpp:70
@@ -275,10 +275,10 @@ struct hknpCollisionCacheRange : public hkBlockStreamBase::Range
 
 struct hknpCollisionCacheWriter
 {
-    void* m_curBlock;           // +0x00
-    uint64_t m_startOfRange;    // +0x08
-    int32_t m_blockOffset;      // +0x10
-    uint32_t m_numEntries;      // +0x14
+    void* m_blockStream;           // +0x00
+    uint64_t m_currentBlock;    // +0x08
+    int32_t m_currentByteLocation;      // +0x10
+    uint32_t m_currentBlockNumElems;      // +0x14
     uint8_t pad18[0x18];
 };
 
@@ -303,12 +303,12 @@ void hknpCompositeCollisionDetector::moveChildCachesWithoutConsuming(hknpSimulat
     childReader.setToRange(&compositeCdCache->m_childCacheRange);
 
     hknpCollisionCacheRange* range = &compositeCdCache->m_childCacheRange;
-    int32_t blockSize = *(int32_t*)((uint8_t*)childCdCacheWriter->m_curBlock + 8);
-    uint16_t startBlock = *(uint16_t*)&childCdCacheWriter->m_blockOffset;
-    uint16_t endBlock = *(uint16_t*)&childCdCacheWriter->m_numEntries;
-    uint64_t writerData = childCdCacheWriter->m_startOfRange;
+    int32_t blockSize = *(int32_t*)((uint8_t*)childCdCacheWriter->m_blockStream + 8);
+    uint16_t startBlock = *(uint16_t*)&childCdCacheWriter->m_currentByteLocation;
+    uint16_t endBlock = *(uint16_t*)&childCdCacheWriter->m_currentBlockNumElems;
+    uint64_t writerData = childCdCacheWriter->m_currentBlock;
     const uint8_t* cursor = *(const uint8_t**)((uint8_t*)&childReader + 8);
-    blockSize += childCdCacheWriter->m_numEntries;
+    blockSize += childCdCacheWriter->m_currentBlockNumElems;
 
     *(uint64_t*)range = writerData;
     *(uint16_t*)((uint8_t*)range + 8) = startBlock;
@@ -320,13 +320,13 @@ void hknpCompositeCollisionDetector::moveChildCachesWithoutConsuming(hknpSimulat
         do
         {
             uint32_t cacheSize = (uint32_t)cursor[9] << 4;
-            int64_t offset = childCdCacheWriter->m_blockOffset;
+            int64_t offset = childCdCacheWriter->m_currentByteLocation;
             const uint8_t* nextCache = cursor + 9;
 
             uint8_t* destination;
             if ((int32_t)(offset + (int64_t)cacheSize) <= 0xfe0)
             {
-                uint8_t* rangeStart = (uint8_t*)childCdCacheWriter->m_startOfRange;
+                uint8_t* rangeStart = (uint8_t*)childCdCacheWriter->m_currentBlock;
                 destination = rangeStart + offset + 0x20;
             }
             else
@@ -344,8 +344,8 @@ void hknpCompositeCollisionDetector::moveChildCachesWithoutConsuming(hknpSimulat
             cursor = (const uint8_t*)src;
 
             int32_t remaining = *(int32_t*)((uint8_t*)&childReader + 0x14) - 1;
-            childCdCacheWriter->m_blockOffset += cacheSize;
-            ++childCdCacheWriter->m_numEntries;
+            childCdCacheWriter->m_currentByteLocation += cacheSize;
+            ++childCdCacheWriter->m_currentBlockNumElems;
             uint32_t advance = nextCache[0] << 4;
             *(int32_t*)((uint8_t*)&childReader + 0x14) = remaining;
 
@@ -377,19 +377,19 @@ class Stream;
 class Range;
 
 struct Consumer {
-    uint64_t unk00;
-    const uint8_t* cur;
-    uint32_t unk10;
-    int32_t numLeft;
+    uint64_t m_currentBlock;
+    const uint8_t* m_currentByteLocation;
+    uint32_t m_numElementsToReadInOtherBlocks;
+    int32_t m_numElementsToReadInThisBlock;
     uint8_t unk18[0x18];
 
     void setToRange(hkThreadLocalBlockStreamAllocator* alloc, Stream* s1, Stream* s2, const Range* range);
 
     const uint8_t* advance(int32_t stride) {
-        int32_t rem = --numLeft;
-        const uint8_t* next = cur + stride;
+        int32_t rem = --m_numElementsToReadInThisBlock;
+        const uint8_t* next = m_currentByteLocation + stride;
         if (rem > 0) {
-            cur = next;
+            m_currentByteLocation = next;
             return next;
         }
         return (const uint8_t*)freeAndAdvanceToNewBlock();
@@ -400,15 +400,15 @@ protected:
 };
 } // namespace hkBlockStreamBase
 
-struct Out_176b {
+struct hknpCdBodyBase {
     uint8_t unk00[0x28];
-    uint32_t f28;
+    uint32_t m_shapeKey;
 };
 
 struct hknpCollisionDetector {
     virtual void v0();
     virtual void collide();
-    virtual void destructCollisionCache(void* ctx, void* arg2, const void* p, uint64_t z1, uint64_t z2, Out_176b* o1, Out_176b* o2, int arg8);
+    virtual void destructCollisionCache(void* ctx, void* arg2, const void* p, uint64_t z1, uint64_t z2, hknpCdBodyBase* o1, hknpCdBodyBase* o2, int arg8);
 };
 
 struct Table30_176b {
@@ -416,27 +416,27 @@ struct Table30_176b {
     hknpCollisionDetector* handlers[16];
 };
 
-struct Context_176b {
+struct hknpSimulationThreadContext {
     uint8_t unk00[0x30];
-    Table30_176b* f30;
+    Table30_176b* m_modifierManager;
     uint8_t unk38[0x240];
-    hkThreadLocalBlockStreamAllocator* alloc;
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator;
 };
 
-void target(void* unused, Context_176b* tl, void* sharedData, uint8_t* cacheToDestruct,
+void target(void* unused, hknpSimulationThreadContext* tl, void* sharedData, uint8_t* cacheToDestruct,
                       hkBlockStreamBase::Stream* childCdCacheStream, hkBlockStreamBase::Stream* childCdCacheStreamPpu,
-                      Out_176b* cdBodyA, Out_176b* cdBodyB, int reason) {
+                      hknpCdBodyBase* cdBodyA, hknpCdBodyBase* cdBodyB, int reason) {
     hkBlockStreamBase::Consumer cvxReader;
-    cvxReader.setToRange(tl->alloc, childCdCacheStream, childCdCacheStreamPpu, (const hkBlockStreamBase::Range*)(cacheToDestruct + 0x20));
-    const uint8_t* p = cvxReader.cur;
+    cvxReader.setToRange(tl->m_heapAllocator, childCdCacheStream, childCdCacheStreamPpu, (const hkBlockStreamBase::Range*)(cacheToDestruct + 0x20));
+    const uint8_t* p = cvxReader.m_currentByteLocation;
     while (p != 0) {
         uint8_t kind = p[8];
         if (kind == 1) {
-            cdBodyB->f28 = *(const uint32_t*)p;
+            cdBodyB->m_shapeKey = *(const uint32_t*)p;
         } else if (kind == 2) {
-            cdBodyA->f28 = *(const uint32_t*)p;
+            cdBodyA->m_shapeKey = *(const uint32_t*)p;
         }
-        tl->f30->handlers[kind]->destructCollisionCache(tl, sharedData, p, 0, 0, cdBodyA, cdBodyB, reason);
+        tl->m_modifierManager->handlers[kind]->destructCollisionCache(tl, sharedData, p, 0, 0, cdBodyA, cdBodyB, reason);
         p = cvxReader.advance(p[9] << 4);
     }
 }
@@ -473,8 +473,8 @@ void hknpShapeKeyArrayCacheCdDetector::destructCollisionCache(
 
 // @f4 0x14176c010  Havok/physics/physics/collide/narrowphase/detector/hknpcollisioncacheutils.h:48
 namespace ns_hknpCollisionCacheUtils_getLeafShapeKeys {
-struct hkEnum_Enum { unsigned char m_storage; };   // the members used here
-struct hknpCollisionCache { layout::hknpBodyId m_bodyA; char pad04[0x4]; hkEnum_Enum m_type; };   // the members used here
+struct hkEnum_hknpCollisionCacheType_Enum_unsigned_char { unsigned char m_storage; };   // the members used here
+struct hknpCollisionCache { layout::hknpBodyId m_bodyA; char pad04[0x4]; hkEnum_hknpCollisionCacheType_Enum_unsigned_char m_type; };   // the members used here
 
 void hknpCollisionCacheUtils_getLeafShapeKeys(hknpCollisionCache* cache,uint32_t *shapeKeyA,uint32_t *shapeKeyB)
 {
@@ -588,9 +588,9 @@ class Reader
 {
 public:
     uint8_t     m_pad000[0x08];  // 0x00
-    const char* m_current;       // 0x08
+    const char* m_currentByteLocation;       // 0x08
     uint8_t     m_pad010[0x04];  // 0x10
-    int         m_counter;       // 0x14
+    int         m_numElementsToReadInThisBlock;       // 0x14
 public:
     const void* advanceAndAccessNext(const hknpCollisionCache* pData);
 };
@@ -599,10 +599,10 @@ const void* hkBlockStreamBase_Reader_advanceToNewBlock(void* pThis);
 
 const void* Reader::advanceAndAccessNext(const hknpCollisionCache* data)
 {
-    if (--m_counter > 0)
+    if (--m_numElementsToReadInThisBlock > 0)
     {
-        const char* pNew = m_current + (data->m_sizeDiv16 << 4);
-        m_current = pNew;
+        const char* pNew = m_currentByteLocation + (data->m_sizeDiv16 << 4);
+        m_currentByteLocation = pNew;
         return pNew;
     }
     return hkBlockStreamBase_Reader_advanceToNewBlock(this);
@@ -623,9 +623,9 @@ class Consumer
 {
 public:
     uint8_t unknown000[8];
-    void const* block;
+    void const* m_currentByteLocation;
     uint8_t unknown010[4];
-    int32_t count;
+    int32_t m_numElementsToReadInThisBlock;
 
 protected:
     void const* freeAndAdvanceToNewBlock();
@@ -635,12 +635,12 @@ protected:
 
 void const* hkBlockStream_Consumer_consumeAndAccessNext_int(hkBlockStreamBase::Consumer* consumer, uint32_t thisElemSize)
 {
-    int32_t remaining = consumer->count - 1;
-    void const* next = (void const*)((uintptr_t)consumer->block + (uint64_t)(int64_t)(int32_t)thisElemSize);
-    consumer->count = remaining;
+    int32_t remaining = consumer->m_numElementsToReadInThisBlock - 1;
+    void const* next = (void const*)((uintptr_t)consumer->m_currentByteLocation + (uint64_t)(int64_t)(int32_t)thisElemSize);
+    consumer->m_numElementsToReadInThisBlock = remaining;
     if (remaining > 0)
     {
-        consumer->block = next;
+        consumer->m_currentByteLocation = next;
         return next;
     }
     return consumer->freeAndAdvanceToNewBlock();
@@ -665,21 +665,21 @@ public:
     private:
         int unk00;                                    // 0x00
         int unk04;                                    // 0x04
-        hknpCollisionCache const* m_current;          // 0x08
-        int unk10;                                    // 0x10
-        int m_count;                                  // 0x14
+        hknpCollisionCache const* m_currentByteLocation;          // 0x08
+        int m_numElementsToReadInOtherBlocks;                                    // 0x10
+        int m_numElementsToReadInThisBlock;                                  // 0x14
     };
 };
 
 hknpCollisionCache const* hkBlockStreamBase::Consumer::consumeAndAccessNext(hknpCollisionCache const* data)
 {
-    int remaining = m_count - 1;
+    int remaining = m_numElementsToReadInThisBlock - 1;
     int size = data->m_sizeDiv16 << 4;
-    hknpCollisionCache const* next = reinterpret_cast<hknpCollisionCache const*>(reinterpret_cast<char const*>(m_current) + size);
-    m_count = remaining;
+    hknpCollisionCache const* next = reinterpret_cast<hknpCollisionCache const*>(reinterpret_cast<char const*>(m_currentByteLocation) + size);
+    m_numElementsToReadInThisBlock = remaining;
     if (remaining > 0)
     {
-        m_current = next;
+        m_currentByteLocation = next;
         return next;
     }
     return static_cast<hknpCollisionCache const*>(freeAndAdvanceToNewBlock());
@@ -700,9 +700,9 @@ class Consumer
 {
 public:
     uint8_t unknown000[8];
-    void const* block;
+    void const* m_currentByteLocation;
     uint8_t unknown010[4];
-    int32_t count;
+    int32_t m_numElementsToReadInThisBlock;
 
 protected:
     void const* freeAndAdvanceToNewBlock();
@@ -712,12 +712,12 @@ protected:
 
 void const* hkBlockStreamBase_Consumer_consumeAndAccessNext(hkBlockStreamBase::Consumer* consumer, uint32_t thisElemSize)
 {
-    int32_t remaining = consumer->count - 1;
-    void const* next = (void const*)((uintptr_t)consumer->block + (uint64_t)(int64_t)(int32_t)thisElemSize);
-    consumer->count = remaining;
+    int32_t remaining = consumer->m_numElementsToReadInThisBlock - 1;
+    void const* next = (void const*)((uintptr_t)consumer->m_currentByteLocation + (uint64_t)(int64_t)(int32_t)thisElemSize);
+    consumer->m_numElementsToReadInThisBlock = remaining;
     if (remaining > 0)
     {
-        consumer->block = next;
+        consumer->m_currentByteLocation = next;
         return next;
     }
     return consumer->freeAndAdvanceToNewBlock();
@@ -750,10 +750,10 @@ struct hkBlockStreamBase
         void* allocateAndAccessNewBlock();
 
     public:
-        void* vtbl_unused;
+        void* m_blockStream;
         Block* m_currentBlock;      // 0x08
         int m_currentByteLocation;  // 0x10
-        int m_numElementsWritten;   // 0x14
+        int m_currentBlockNumElems;   // 0x14
     };
 };
 
@@ -789,7 +789,7 @@ hknpCollisionCache* hkBlockStream<hknpCollisionCache>::Writer::write16(const hkn
     }
 
     m_currentByteLocation += numBytes;
-    m_numElementsWritten++;
+    m_currentBlockNumElems++;
     return (hknpCollisionCache*)dest;
 }
 }   // namespace ns_hkBlockStream_Writer_write16_hknpCollisionCache
@@ -803,9 +803,9 @@ public:
     hknpCollisionCache* write16(const hknpCollisionCache* src, int size);
 
     char m_pad8[8];
-    char* m_buffer;
-    int m_offset;
-    int m_blocks;
+    char* m_currentBlock;
+    int m_currentByteLocation;
+    int m_currentBlockNumElems;
 };
 
 extern "C" void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Writer* writer);
@@ -813,10 +813,10 @@ extern "C" void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(Writer* writ
 // src: PC_PDB_2019 0x14176c1e0
 hknpCollisionCache* Writer::write16(const hknpCollisionCache* data, int numBytes)
 {
-    int offset = m_offset;
+    int offset = m_currentByteLocation;
     char* dest;
     if (offset + numBytes <= 0xfe0)
-        dest = m_buffer + 0x20 + offset;
+        dest = m_currentBlock + 0x20 + offset;
     else
         dest = (char*)hkBlockStreamBase_Writer_allocateAndAccessNewBlock(this);
 
@@ -829,8 +829,8 @@ hknpCollisionCache* Writer::write16(const hknpCollisionCache* data, int numBytes
         *d++ = *s++;
     } while (--i > 0);
 
-    m_offset += numBytes;
-    ++m_blocks;
+    m_currentByteLocation += numBytes;
+    ++m_currentBlockNumElems;
     return (hknpCollisionCache*)dest;
 }
 }   // namespace ns_hkBlockStream_Writer_write16_hknpCollisionCache_int

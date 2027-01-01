@@ -49,15 +49,15 @@ void BSSoundCategoryHandle::BSSoundCategoryHandle_Pause(bool abExclusive, uint16
 
 // @f4 0x141aee160  bsaudio/BSSoundCategoryHandle.cpp:47
 namespace ns_BSSoundCategoryHandle_Unpause {
-struct Holder {
-    void* obj;
+struct BSSoundCategoryHandle {
+    void* pCategory;
 };
 
 extern void* BSAudioManager_QInstance();
 extern void BSAudioManager_CategoryFade(void* mgr, void* obj, uint32_t flag, uint16_t zero, uint16_t val);
 
-void send_holder_14(Holder* h, bool abExclusive, uint16_t ausFadeOverMS) {
-    void* obj = h->obj;
+void send_holder_14(BSSoundCategoryHandle* h, bool abExclusive, uint16_t ausFadeOverMS) {
+    void* obj = h->pCategory;
     if (obj) {
         uint32_t flag = abExclusive ? 1 : 4;
         BSAudioManager_CategoryFade(BSAudioManager_QInstance(), obj, flag, 0, ausFadeOverMS);
@@ -91,15 +91,15 @@ void BSSoundCategoryHandle::BSSoundCategoryHandle_Mute(bool abExclusive, uint16_
 
 // @f4 0x141aee240  bsaudio/BSSoundCategoryHandle.cpp:78
 namespace ns_BSSoundCategoryHandle_Unmute {
-struct Holder {
-    void* obj;
+struct BSSoundCategoryHandle {
+    void* pCategory;
 };
 
 extern void* BSAudioManager_QInstance();
 extern void BSAudioManager_CategoryFade(void* mgr, void* obj, uint32_t flag, uint16_t zero, uint16_t val);
 
-void send_holder(Holder* h, bool abExclusive, uint16_t ausFadeOverMS) {
-    void* obj = h->obj;
+void send_holder(BSSoundCategoryHandle* h, bool abExclusive, uint16_t ausFadeOverMS) {
+    void* obj = h->pCategory;
     if (obj) {
         uint32_t flag = abExclusive ? 2 : 5;
         BSAudioManager_CategoryFade(BSAudioManager_QInstance(), obj, flag, 0, ausFadeOverMS);

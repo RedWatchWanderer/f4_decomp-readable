@@ -178,21 +178,21 @@ namespace ns_NiPSysModifierActiveCtlr_InterpTargetIsCorrectType {
 struct NiPSysModifier {
     void* unk00;
     void* unk08;
-    const char* name;  // 10
+    const char* m_kName;  // 10
 };
 
 // src: modding community (Gamebryo NiTPointerList node: next, previous, element)
-struct ModifierListNode {
-    ModifierListNode* next;     // 00
-    ModifierListNode* previous; // 08
-    NiPSysModifier* element;    // 10
+struct NiTListItem_NiPointer_NiPSysModifier {
+    NiTListItem_NiPointer_NiPSysModifier* m_pkNext;     // 00
+    NiTListItem_NiPointer_NiPSysModifier* m_pkPrev; // 08
+    NiPSysModifier* m_element;    // 10
 };
 
 // src: modding community (Gamebryo NiTPointerList::GetNext: the element at the position, then step to the next node)
-inline NiPSysModifier* const& GetNext(ModifierListNode*& position)
+inline NiPSysModifier* const& GetNext(NiTListItem_NiPointer_NiPSysModifier*& position)
 {
-    NiPSysModifier* const& element = position->element;
-    position = position->next;
+    NiPSysModifier* const& element = position->m_element;
+    position = position->m_pkNext;
     return element;
 }
 
@@ -245,7 +245,7 @@ struct NiParticleSystem {
     void* unk158;
     NiParticlesData* m_spModelData_m_pObject;
     void* unk168;
-    ModifierListNode* modifiers;  // 170
+    NiTListItem_NiPointer_NiPSysModifier* m_kModifierList_m_pkHead;  // 170
 };
 
 // src: RTTI (.?AVNiPSysModifierActiveCtlr@@); fields from this function
@@ -262,7 +262,7 @@ public:
     NiObjectNET* m_pkTarget;
     NiTimeController* m_spNext_m_pObject;
     NiInterpolator* m_spInterpolator_m_pObject;
-    const char* modifierName;  // 50
+    const char* m_kModifierName;  // 50
 };
 
 bool NiPSysModifierCtlr_InterpTargetIsCorrectType(NiPSysModifierActiveCtlr* controller, NiParticleSystem* target);  // the base type check
@@ -274,10 +274,10 @@ bool TargetIsRequiredType(NiPSysModifierActiveCtlr* controller, NiParticleSystem
     if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, pkTarget)) {
         return false;
     }
-    ModifierListNode* node = pkTarget->modifiers;
+    NiTListItem_NiPointer_NiPSysModifier* node = pkTarget->m_kModifierList_m_pkHead;
     while (node) {
         NiPSysModifier* modifier = GetNext(node);
-        if (modifier && modifier->name == controller->modifierName) {
+        if (modifier && modifier->m_kName == controller->m_kModifierName) {
             return true;
         }
     }
@@ -296,7 +296,7 @@ class NiPSysModifier : public NiObject
 {
 public:
     unsigned char unknown010[0x18];
-    bool active;   // 028
+    bool m_bActive;   // 028
 };
 
 // src: RTTI (NiPSysModifierCtlr; bases NiSingleInterpController, NiInterpController, NiTimeController); the modifier
@@ -317,7 +317,7 @@ public:
 
 void NiPSysModifierActiveCtlr::GetTargetBoolValue(bool& bValue) const
 {
-    bValue = modifier->active;
+    bValue = modifier->m_bActive;
 }
 
 // @f4 0x141c750d0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:55
@@ -379,12 +379,12 @@ public:
     void SetTargetBoolValue(bool value);
 
     char pad[0x58];
-    NiPSysModifier* target;     // 0x58
+    NiPSysModifier* m_pkModifier;     // 0x58
 };
 
 void NiPSysModifierActiveCtlr::SetTargetBoolValue(bool bValue)
 {
-    NiPSysModifier* t = target;
+    NiPSysModifier* t = m_pkModifier;
     if (t->m_bActive != bValue) {
         t->SetActive(bValue);
     }

@@ -27,12 +27,12 @@ private:
 
 class ButtonEvent : public InputEvent {
 public:
-    bool IsUp() const { return value == 0.0f && heldDownSecs >= 0.0f; }
+    bool IsUp() const { return fValue == 0.0f && fHeldDownSecs >= 0.0f; }
 
 private:
     unsigned char idState[0x10];
-    float value;
-    float heldDownSecs;
+    float fValue;
+    float fHeldDownSecs;
 };
 
 namespace UserEvents {

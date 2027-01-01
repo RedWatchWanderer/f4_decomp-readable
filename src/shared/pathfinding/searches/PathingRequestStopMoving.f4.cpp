@@ -23,7 +23,7 @@ class BSPathingAvoidNodeArray;
 
 struct BSPathingRequest {
     const void* vtable;
-    unsigned refCount;
+    unsigned uiRefCount;
     unsigned __int64 Start[7];
     BSPathingGoal Goal;
     struct {

@@ -64,28 +64,28 @@ static inline __m128 TransformRow(const __m128 &kRow, const __m128 &kA, const __
 
 class NiQuatTransform {
 public:
-    NiPoint3 translation;
-    NiQuaternion rotation;
-    float scale;
+    NiPoint3 m_kTranslate;
+    NiQuaternion m_kRotate;
+    float m_fScale;
 
     void MakeInvalid() {
-        translation.x = -3.402823466e+38F;
-        rotation.x = -3.402823466e+38F;
-        scale = -3.402823466e+38F;
+        m_kTranslate.x = -3.402823466e+38F;
+        m_kRotate.x = -3.402823466e+38F;
+        m_fScale = -3.402823466e+38F;
     }
     bool IsInvalid() const {
-        return scale == -3.402823466e+38F && rotation.x == -3.402823466e+38F &&
-               translation.x == -3.402823466e+38F;
+        return m_fScale == -3.402823466e+38F && m_kRotate.x == -3.402823466e+38F &&
+               m_kTranslate.x == -3.402823466e+38F;
     }
     NiQuatTransform &operator=(const NiQuatTransform &kRhs) {
-        translation.x = kRhs.translation.x;
-        translation.y = kRhs.translation.y;
-        translation.z = kRhs.translation.z;
-        rotation.w = kRhs.rotation.w;
-        rotation.x = kRhs.rotation.x;
-        rotation.y = kRhs.rotation.y;
-        rotation.z = kRhs.rotation.z;
-        scale = kRhs.scale;
+        m_kTranslate.x = kRhs.m_kTranslate.x;
+        m_kTranslate.y = kRhs.m_kTranslate.y;
+        m_kTranslate.z = kRhs.m_kTranslate.z;
+        m_kRotate.w = kRhs.m_kRotate.w;
+        m_kRotate.x = kRhs.m_kRotate.x;
+        m_kRotate.y = kRhs.m_kRotate.y;
+        m_kRotate.z = kRhs.m_kRotate.z;
+        m_fScale = kRhs.m_fScale;
         return *this;
     }
 };
@@ -192,7 +192,7 @@ bool NiLookAtInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, NiQu
             m_kTransformValue.MakeInvalid();
             return false;
         }
-        m_kTransformValue.translation = kLocalTranslate;
+        m_kTransformValue.m_kTranslate = kLocalTranslate;
     } else {
         kLocalTranslate = pkTarget->m_kLocal.m_Translate;
     }
@@ -287,14 +287,14 @@ bool NiLookAtInterpolator::Update(float fTime, NiObjectNET *pkInterpTarget, NiQu
 
     NiQuaternion kQuatValue;
     kQuatValue.FromRotation(kRot);
-    m_kTransformValue.rotation = kQuatValue;
+    m_kTransformValue.m_kRotate = kQuatValue;
     if (m_aspInterpolators[2]) {
         float fScale;
         if (!m_aspInterpolators[2]->UpdateFloat(fTime, pkInterpTarget, fScale)) {
             m_kTransformValue.MakeInvalid();
             return false;
         }
-        m_kTransformValue.scale = fScale;
+        m_kTransformValue.m_fScale = fScale;
     }
     if (m_kTransformValue.IsInvalid()) {
         kValue.MakeInvalid();
@@ -331,7 +331,7 @@ struct NiLookAtInterpolator {
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    NiInterpolator* bounds[3];
+    NiInterpolator* m_aspInterpolators[3];
 };
 
 static inline float MinValue(float first, float second)
@@ -346,7 +346,7 @@ void NiLookAtInterpolator_GetActiveTimeRangeImpl(NiLookAtInterpolator* owner, fl
     *minimum = 3.402823466e38f;
     *maximum = -3.402823466e38f;
 
-    NiInterpolator** current = owner->bounds;
+    NiInterpolator** current = owner->m_aspInterpolators;
     NiInterpolator** end = current + 3;
 
     while (current != end) {

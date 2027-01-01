@@ -10,7 +10,7 @@ public:
     BSFixedString(const BSFixedString& arString);
     ~BSFixedString();
 
-    const char* pString;
+    const char* pData;
 };
 
 namespace BSScript
@@ -185,9 +185,9 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    T& operator*() const { return *pObject; }
+    T& operator*() const { return *pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class GameVM
@@ -196,7 +196,7 @@ public:
     void DumpEventRegistrationsToLog(uint64_t aObject, const BSFixedString& aScriptName);
 
     char pad000[0xB0];
-    BSTSmartPointer<BSScript::IVirtualMachine> impl;  // B0
+    BSTSmartPointer<BSScript::IVirtualMachine> pImpl;  // B0
     void* pSaveLoadInterface;                         // B8
     BSScript::IVMDebugInterface* pDebugInterface;     // C0
     char pad0C8[0x130 - 0xC8];
@@ -213,7 +213,7 @@ void GameVM::DumpEventRegistrationsToLog(uint64_t aObject, const BSFixedString& 
         kLogger.PostCachedError(EventRegistrationsMessage(EventRegistrationsMessageFunctor(aObject, aScriptName, this)), BSScript::ErrorLogger::kInfo);
         pDebugInterface->DumpEventRelayInformationToLog("\t", aObject, aScriptName);
         BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
-        BSTSingletonSDMBase_pinstanceS_CombatEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, *impl);
+        BSTSingletonSDMBase_pinstanceS_CombatEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, *pImpl);
         BSTSingletonSDMBase_pinstanceS_CustomEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
         BSTSingletonSDMBase_pinstanceS_DistanceEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);
         BSTSingletonSDMBase_pinstanceS_InventoryEventHandler->DumpEventInformationToLog("\t", aObject, aScriptName, kLogger);

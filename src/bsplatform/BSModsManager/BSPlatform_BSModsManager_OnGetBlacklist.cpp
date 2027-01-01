@@ -172,7 +172,7 @@ public:
 
 private:
     // src: reasoned layout from the operation proxy constructor and SetName.
-    unsigned __int64 operationProxy;
+    unsigned __int64 asyncProxy_m_observer_m_observable;
     char requestName[48];
 };
 

@@ -61,9 +61,9 @@ L_kill:
 // @f4 0x140d20ac0  game/ai/combat/ChainExplosion.cpp:160
 namespace ns_ChainExplosion_ProcessTarget {
 
-struct NiPointerActor
+struct BSPointerHandleSmartPointer
 {
-    Actor* object;
+    Actor* m_pObject;
 };
 
 struct BSHandleRefObject
@@ -74,7 +74,7 @@ struct BSHandleRefObject
     uint32_t refCount;
 };
 
-extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t* handle, NiPointerActor* out);
+extern "C" bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t* handle, BSPointerHandleSmartPointer* out);
 extern "C" bool ChainExplosion_FindNextTarget(void* obj);
 extern "C" void ChainExplosion_LaunchProjectile(void* obj);
 
@@ -96,12 +96,12 @@ public:
 bool ChainExplosion::ProcessTarget(float afDelta)
 {
     uint32_t handle = hCurrentTarget;
-    NiPointerActor sptarget;
+    BSPointerHandleSmartPointer sptarget;
     bool result = false;
-    sptarget.object = 0;
+    sptarget.m_pObject = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &sptarget);
 
-    struct { Actor* actor; } target = { sptarget.object };
+    struct { Actor* actor; } target = { sptarget.m_pObject };
 
     if (target.actor != 0)
     {
@@ -374,14 +374,14 @@ public:
     bool GetGhost() const;
     bool CanAttackActor(Actor* apTarget);
     float GetHeight() const;
-    bool IsCommandedActor() const { return ((unsigned char)(uiActorFlags >> 26) & 1) != 0; }
+    bool IsCommandedActor() const { return ((unsigned char)(m_uFlags >> 26) & 1) != 0; }
 
     char pad08[0x20];
-    unsigned int uiRefCountAndHandleBits;       // 0x28 (BSHandleRefObject)
+    unsigned int m_uiRefCount;       // 0x28 (BSHandleRefObject)
     char pad2C[0xa4];
     NiPoint3 Location;                          // 0xd0
     char padDC[0x1f4];
-    unsigned int uiActorFlags;                  // 0x2d0
+    unsigned int m_uFlags;                  // 0x2d0
 };
 
 // the player
@@ -448,7 +448,7 @@ namespace {
             origin.z += direction.z;
         }
         BSPointerHandle<Actor> hactor;
-        if (apActor && !(apActor->uiRefCountAndHandleBits & 0x3FF)) {
+        if (apActor && !(apActor->m_uiRefCount & 0x3FF)) {
             hactor.uiHandle = BSUntypedPointerHandle_21_5_hNull.uiHandle;
         } else {
             BSPointerHandle<Actor> hnew = BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apActor);

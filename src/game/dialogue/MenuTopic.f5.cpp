@@ -111,7 +111,7 @@ extern bool AIProcess_SetupSpecialIdle(AIProcess *self, Actor &arActor, int aeDe
 class DialogueResponse {
 public:
   char pad[0x20];
-  TESIdleForm* pSound;
+  TESIdleForm* pSpeakerIdle;
 };
 
 class PlayerCharacter : public DialogueMethods<Actor> {
@@ -131,21 +131,21 @@ extern void BGSScene_SetPlayerWalkAway(BGSScene *self, bool abFlag);
 class BGSScene {
 public:
   char pad00[0x28];
-  unsigned sceneFlags;
+  unsigned m_uFlags;
   char pad2c[0xb0 - 0x2c];
-  BGSScene *pParent;
-  unsigned flags;
+  BGSScene *pTemplateScene;
+  unsigned uiFlags;
   __forceinline bool IsPlayerDialogue() const {
-    if (pParent)
-      return BGSScene_QPlayerDialogueScene(pParent);
-    return (flags >> 5) & 1;
+    if (pTemplateScene)
+      return BGSScene_QPlayerDialogueScene(pTemplateScene);
+    return (uiFlags >> 5) & 1;
   }
   __forceinline bool IsInterruptible() const {
-    if (pParent)
-      return (pParent->flags >> 6) & 1;
-    return (flags >> 6) & 1;
+    if (pTemplateScene)
+      return (pTemplateScene->uiFlags >> 6) & 1;
+    return (uiFlags >> 6) & 1;
   }
-  bool TestFlag(unsigned bit) const { return (sceneFlags >> bit) & 1; }
+  bool TestFlag(unsigned bit) const { return (m_uFlags >> bit) & 1; }
 };
 
 inline PlayerCharacter *PlayerCharacter::GetSingleton() { return pPlayer_2; }
@@ -174,9 +174,9 @@ extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
 class PipboyManager {
 public:
   char pad[0x1a8];
-  unsigned uiState;
+  unsigned eLoweringReason;
   char pad1ac[0x1c6 - 0x1ac];
-  bool bTransitionIn, bTransitionOut;
+  bool bPipboyOpening, bPipboyClosing;
 };
 extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern bool PipboyManager_QPipboyActive(const PipboyManager *self);
@@ -300,8 +300,8 @@ void MenuTopicManager::UpdateSpeaker() {
       }
     }
     if (spspeaker &&
-        !((!bMenuOpen || PipboyManager_QPipboyActive(BSTSingletonSDMBase_pinstanceS_PipboyManager) || BSTSingletonSDMBase_pinstanceS_PipboyManager->bTransitionIn ||
-           BSTSingletonSDMBase_pinstanceS_PipboyManager->bTransitionOut || BSTSingletonSDMBase_pinstanceS_PipboyManager->uiState != 0) &&
+        !((!bMenuOpen || PipboyManager_QPipboyActive(BSTSingletonSDMBase_pinstanceS_PipboyManager) || BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyOpening ||
+           BSTSingletonSDMBase_pinstanceS_PipboyManager->bPipboyClosing || BSTSingletonSDMBase_pinstanceS_PipboyManager->eLoweringReason != 0) &&
           spspeaker->AsActor())) {
       bool boveractor = false;
       bool bknockedout = false;
@@ -309,7 +309,7 @@ void MenuTopicManager::UpdateSpeaker() {
       if (bNeedEnterDialogueAction && pactor) {
         bknockedout = bDialogueUseFrustrumCheckNotPick_uValue_str && (pactor->nVisFlags & 1);
         DialogueItem *pitem = AIProcess_GetGreetingInfo(pactor->pCurrentProcess);
-        if (!pitem || !DialogueItem_GetCurrentResponse(pitem) || !DialogueItem_GetCurrentResponse(pitem)->pSound ||
+        if (!pitem || !DialogueItem_GetCurrentResponse(pitem) || !DialogueItem_GetCurrentResponse(pitem)->pSpeakerIdle ||
             AIProcess_GetPickNewIdle(pactor->pCurrentProcess)) {
           if (!AIProcess_GetSkipVoiceEndIdleStop(pactor->pCurrentProcess))
             AIProcess_SetPickNewIdle(pactor->pCurrentProcess, true);
@@ -348,7 +348,7 @@ void MenuTopicManager::UpdateSpeaker() {
         }
       } else if (pscene && !PlayerCharacter::GetSingleton()->GetCurrentScene() && boveractor &&
                  pscene->IsInterruptible() && pscene->TestFlag(2) && !pscene->TestFlag(6)) {
-        pscene->sceneFlags &= ~4u;
+        pscene->m_uFlags &= ~4u;
         PlayerCharacter::GetSingleton()->SetCurrentScene(reinterpret_cast< ::BGSScene *>(pscene));
         bShowhelpbutton = true;
         bNeedEnterDialogueAction = true;

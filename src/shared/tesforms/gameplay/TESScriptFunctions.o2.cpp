@@ -96,7 +96,7 @@ namespace ns_Script_IsActorsAIOff {
 class TESObjectREFR;
 extern char Actor_RTTI_Type_Descriptor,TESObjectREFR_RTTI_Type_Descriptor;extern __declspec(thread) bool Script_m_bSystemOutput;
 void* RTDynamicCast(void*,int,const void*,const void*,int);
-struct Actor{unsigned long long unk000; unsigned long long unk008; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088; unsigned long long unk090; unsigned long long unk098; unsigned long long unk0a0; unsigned long long unk0a8; unsigned long long unk0b0; unsigned long long unk0b8; unsigned long long unk0c0; unsigned long long unk0c8; unsigned long long unk0d0; unsigned long long unk0d8; unsigned long long unk0e0; unsigned long long unk0e8; unsigned long long unk0f0; unsigned long long unk0f8; unsigned long long unk100; unsigned long long unk108; unsigned long long unk110; unsigned long long unk118; unsigned long long unk120; unsigned long long unk128; unsigned long long unk130; unsigned long long unk138; unsigned long long unk140; unsigned long long unk148; unsigned long long unk150; unsigned long long unk158; unsigned long long unk160; unsigned long long unk168; unsigned long long unk170; unsigned long long unk178; unsigned long long unk180; unsigned long long unk188; unsigned long long unk190; unsigned long long unk198; unsigned long long unk1a0; unsigned long long unk1a8; unsigned long long unk1b0; unsigned long long unk1b8; unsigned long long unk1c0; unsigned long long unk1c8; unsigned long long unk1d0; unsigned long long unk1d8; unsigned long long unk1e0; unsigned long long unk1e8; unsigned long long unk1f0; unsigned long long unk1f8; unsigned long long unk200; unsigned long long unk208; unsigned long long unk210; unsigned long long unk218; unsigned long long unk220; unsigned long long unk228; unsigned long long unk230; unsigned long long unk238; unsigned long long unk240; unsigned long long unk248; unsigned long long unk250; unsigned long long unk258; unsigned long long unk260; unsigned long long unk268; unsigned long long unk270; unsigned long long unk278; unsigned long long unk280; unsigned long long unk288; unsigned long long unk290; unsigned long long unk298; unsigned long long unk2a0; unsigned long long unk2a8; unsigned long long unk2b0; unsigned long long unk2b8; unsigned long long unk2c0; unsigned long long unk2c8;unsigned flags;bool Disabled()const{return (flags>>1)&1;}const char* TESObjectREFR_GetBaseFullName();};
+struct Actor{unsigned long long unk000; unsigned long long SourceFiles; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long mLock; unsigned long long pSinksA_pBuffer; unsigned long long unk070; unsigned long long unk078; unsigned long long pPendingRegistersA_pBuffer; unsigned long long unk088; unsigned long long unk090; unsigned long long pPendingUnregistersA_pBuffer; unsigned long long unk0a0; unsigned long long unk0a8; unsigned long long unk0b0; unsigned long long pParentCell; unsigned long long unk0c0; unsigned long long unk0c8; unsigned long long unk0d0; unsigned long long unk0d8; unsigned long long data_pObjectReference; unsigned long long unk0e8; unsigned long long pLoadedData; unsigned long long pInventoryList; unsigned long long spExtraList; unsigned long long unk108; unsigned long long unk110; unsigned long long unk118; unsigned long long unk120; unsigned long long unk128; unsigned long long unk130; unsigned long long unk138; unsigned long long unk140; unsigned long long unk148; unsigned long long unk150; unsigned long long unk158; unsigned long long unk160; unsigned long long unk168; unsigned long long unk170; unsigned long long unk178; unsigned long long unk180; unsigned long long unk188; unsigned long long unk190; unsigned long long unk198; unsigned long long unk1a0; unsigned long long unk1a8; unsigned long long unk1b0; unsigned long long unk1b8; unsigned long long unk1c0; unsigned long long unk1c8; unsigned long long unk1d0; unsigned long long unk1d8; unsigned long long unk1e0; unsigned long long unk1e8; unsigned long long unk1f0; unsigned long long unk1f8; unsigned long long unk200; unsigned long long unk208; unsigned long long unk210; unsigned long long unk218; unsigned long long unk220; unsigned long long unk228; unsigned long long unk230; unsigned long long unk238; unsigned long long unk240; unsigned long long unk248; unsigned long long unk250; unsigned long long unk258; unsigned long long unk260; unsigned long long unk268; unsigned long long unk270; unsigned long long unk278; unsigned long long unk280; unsigned long long unk288; unsigned long long unk290; unsigned long long unk298; unsigned long long unk2a0; unsigned long long unk2a8; unsigned long long unk2b0; unsigned long long unk2b8; unsigned long long unk2c0; unsigned long long unk2c8;unsigned flags;bool Disabled()const{return (flags>>1)&1;}const char* TESObjectREFR_GetBaseFullName();};
 struct Console{void ConsoleLog_PrintLine(const char*,...);};extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 bool Script_IsActorsAIOff(void*,const char*,TESObjectREFR* apRefObject,void*,void*,void*,float& afReturnValue,unsigned&){
  Actor* actor=(Actor*)RTDynamicCast(apRefObject,0,&TESObjectREFR_RTTI_Type_Descriptor,&Actor_RTTI_Type_Descriptor,0);
@@ -269,7 +269,7 @@ public:
     void InitDefaultWorn(bool a1, bool a2);   // refreshes the 3D after a base change
 
     uint8_t pad08[0xf8 - 0x08];
-    BGSInventoryList* m_levelCache;      // f8
+    BGSInventoryList* pInventoryList;      // f8
 };
 
 // stand-in: Actor
@@ -321,8 +321,8 @@ bool Cmd_SetLevel_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCo
                 data->SetFlagBit(0x80, true, true);
             }
             pactor->RemoveAllObjectsWorn();
-            if (pactor->m_levelCache)
-                pactor->m_levelCache->BGSInventoryList_RemoveDefaultLeveledItems();
+            if (pactor->pInventoryList)
+                pactor->pInventoryList->BGSInventoryList_RemoveDefaultLeveledItems();
             pactor->InitLeveledItems();
             pactor->InitDefaultWorn(true, true);
             pactor->Actor_InitValues();
@@ -475,9 +475,9 @@ namespace ns_Script_SetNoRumorsFunction {
 // stand-in: the base object of an actor (only the flags word is used here)
 struct TESNPC {
     uint8_t pad00[0x70];
-    bool GetNoRumors() const { return (m_actorBaseFlags >> 13) & 1; }
+    bool GetNoRumors() const { return (actorData_iActorBaseFlags >> 13) & 1; }
 
-    uint32_t m_actorBaseFlags;          // 70 (bit 13: no rumors)
+    uint32_t actorData_iActorBaseFlags;          // 70 (bit 13: no rumors)
 };
 
 // stand-in: TESObjectREFR (polymorphic, RTTI name used by dynamic_cast)
@@ -499,7 +499,7 @@ public:
     virtual void AddChange(uint32_t changeFlags);   // 68
 
     uint8_t pad08[0x100 - 0x08];
-    ExtraDataList* m_extraList;         // 100
+    ExtraDataList* spExtraList;         // 100
 };
 
 // stand-in: Actor
@@ -527,9 +527,9 @@ bool Cmd_SetNoRumors_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
         if (ibool)
             noRumors = true;
         if (noRumors == pactor->GetActorBase()->GetNoRumors())
-            RemoveNoRumorsExtraData(pactor->m_extraList);
+            RemoveNoRumorsExtraData(pactor->spExtraList);
         else
-            ExtraDataList_SetNoRumors(pactor->m_extraList, noRumors);
+            ExtraDataList_SetNoRumors(pactor->spExtraList, noRumors);
         pactor->AddChange(0x80000000);
     }
     return true;
@@ -1008,7 +1008,7 @@ public:
     const char* TESObjectREFR_GetBaseFullName();        // the reference's display name
 
     uint8_t pad00[0xe0];
-    TESObject* m_baseObject;            // e0
+    TESObject* data_pObjectReference;            // e0
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -1025,8 +1025,8 @@ bool Cmd_SetItemValue_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     int32_t iCount = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iCount))
         return false;
-    if (apRefObject && apRefObject->m_baseObject) {
-        TESValueForm* pvalue = dynamic_cast<TESValueForm*>(apRefObject->m_baseObject);
+    if (apRefObject && apRefObject->data_pObjectReference) {
+        TESValueForm* pvalue = dynamic_cast<TESValueForm*>(apRefObject->data_pObjectReference);
         if (pvalue) {
             pvalue->SetFormValue(iCount);
             if (Script_m_bSystemOutput) {
@@ -1062,8 +1062,8 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern PlayerCharacter* pPlayer_2;  // the player
 
 // A heap-allocated text buffer.
-struct ShowQuestObjectivesString {
-    char* data;      // 00
+struct BSStringT_char_1 {
+    char* pString;      // 00
     uint32_t sizes;  // 08
 };
 
@@ -1120,20 +1120,20 @@ struct ShowQuestObjectivesPrinter {
 };
 
 void BSTArray_BGSQuestObjective_BSTArrayHeapAllocator_ForEach_lambda_93f22c74(void* objectives, ShowQuestObjectivesPrinter* printer);                 // prints a quest's objectives
-void BGSInstancedQuestObjective_GetDisplayText(BGSInstancedQuestObjective* entry, ShowQuestObjectivesString* text);       // an entry's display text
-void BSStringT_char_1_DynamicMemoryManagementPol_Set(ShowQuestObjectivesString* text, const char* source, uint32_t unk);    // sets the text
-void BGSQuestInstanceText_ParseString(ShowQuestObjectivesString* text, TESQuest* quest, uint32_t instance);   // fills in alias names
+void BGSInstancedQuestObjective_GetDisplayText(BGSInstancedQuestObjective* entry, BSStringT_char_1* text);       // an entry's display text
+void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1* text, const char* source, uint32_t unk);    // sets the text
+void BGSQuestInstanceText_ParseString(BSStringT_char_1* text, TESQuest* quest, uint32_t instance);   // fills in alias names
 
 // Frees a text buffer's heap block, if it has one.
-inline void ShowQuestObjectivesFree(ShowQuestObjectivesString& text)
+inline void ShowQuestObjectivesFree(BSStringT_char_1& text)
 {
-    char* block = text.data;
+    char* block = text.pString;
     if (block) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(block, false);
-        text.data = NULL;
+        text.pString = NULL;
     }
 }
 
@@ -1169,8 +1169,8 @@ bool Cmd_ShowQuestObjectives_Execute(const SCRIPT_PARAMETER* apParameters, const
             reinterpret_cast<ShowQuestObjectivesArray*>(reinterpret_cast<char*>(pPlayer_2) + 0x7D8);
         TESQuest* lastQuest = NULL;
         for (BGSInstancedQuestObjective* it = ObjectivesBegin(objectives), *end = ObjectivesEnd(objectives); it != end; ++it) {
-            ShowQuestObjectivesString displayText;
-            displayText.data = NULL;
+            BSStringT_char_1 displayText;
+            displayText.pString = NULL;
             displayText.sizes = 0;
             BGSInstancedQuestObjective_GetDisplayText(it, &displayText);
             if (it->pObjective->pOwnerQuest != lastQuest || (lastQuest && it->uiInstanceID != QuestInstanceOf(lastQuest))) {
@@ -1180,12 +1180,12 @@ bool Cmd_ShowQuestObjectives_Execute(const SCRIPT_PARAMETER* apParameters, const
                 lastQuest = it->pObjective->pOwnerQuest;
                 if (lastQuest) {
                     const char* fullName = QuestObjectivesNameOf(lastQuest)->GetFullName();
-                    ShowQuestObjectivesString questTitle;
-                    questTitle.data = NULL;
+                    BSStringT_char_1 questTitle;
+                    questTitle.pString = NULL;
                     questTitle.sizes = 0;
                     BSStringT_char_1_DynamicMemoryManagementPol_Set(&questTitle, fullName, 0);
                     BGSQuestInstanceText_ParseString(&questTitle, lastQuest, it->uiInstanceID);
-                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("== %s ==", questTitle.data ? questTitle.data : "");
+                    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("== %s ==", questTitle.pString ? questTitle.pString : "");
                     BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("( Instance: %u )", it->uiInstanceID);
                     ShowQuestObjectivesFree(questTitle);
                 }
@@ -1200,7 +1200,7 @@ bool Cmd_ShowQuestObjectives_Execute(const SCRIPT_PARAMETER* apParameters, const
                 state = it->eInstanceState == QOS_DISPLAYED || it->eInstanceState == QOS_FAILED_DISPLAYED ? "DISPLAYED" : "DORMANT";
                 break;
             }
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", it->pObjective->usIndex, displayText.data ? displayText.data : "", state);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", it->pObjective->usIndex, displayText.pString ? displayText.pString : "", state);
             ShowQuestObjectivesFree(displayText);
         }
     }
@@ -1997,10 +1997,10 @@ class TESObjectREFR {
 public:
     virtual ~TESObjectREFR();
 
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -2077,10 +2077,10 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type and the position are used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
     uint8_t pad1b[0xd0 - 0x1b];
     NiPoint3 m_position;                // d0
 };
@@ -2142,20 +2142,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_IsLimbGoneConditionFunction(void* found, void* extra, void* context);
@@ -3336,17 +3336,17 @@ public:
     void SetState(int32_t state);  // sets the objective state
 
     uint8_t pad00[0x1f];
-    uint8_t m_state;                    // 1f
+    uint8_t cState;                    // 1f
 };
 
 // stand-in: TESQuest
 class TESQuest {
 public:
     BGSQuestObjective* TESQuest_GetObjective(uint32_t index);   // the objective with this index
-    bool IsCompleted() const { return (m_flags >> 1) & 1; }
+    bool IsCompleted() const { return (data_usFlags >> 1) & 1; }
 
     uint8_t pad00[0xf4];
-    uint16_t m_flags;                   // f4
+    uint16_t data_usFlags;                   // f4
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -3365,7 +3365,7 @@ bool Cmd_SetObjectiveCompleted_Execute(const SCRIPT_PARAMETER* apParameters, con
     if (pquest) {
         BGSQuestObjective* pobjective = pquest->TESQuest_GetObjective(iindex);
         if (pobjective && !pquest->IsCompleted()) {
-            const uint8_t state = pobjective->m_state;
+            const uint8_t state = pobjective->cState;
             if (ival) {
                 if (!BGSQuestObjective::IsCompletedState(state))
                     pobjective->SetState(BGSQuestObjective::IsDisplayedState(state) ? QOS_COMPLETED_DISPLAYED : QOS_COMPLETED);
@@ -3387,22 +3387,22 @@ class TESObjectREFR;
 
 // stand-in: BGSQuestObjective (only the state is used here)
 struct BGSQuestObjective {
-    bool IsDisplayed() const { return m_state == 1 || m_state == 3 || m_state == 5; }
-    bool IsCompleted() const { return m_state >= 2 && m_state <= 5; }
+    bool IsDisplayed() const { return cState == 1 || cState == 3 || cState == 5; }
+    bool IsCompleted() const { return cState >= 2 && cState <= 5; }
     void SetState(uint32_t state);    // changes the objective state
 
     uint8_t pad00[0x1f];
-    uint8_t m_state;                    // 1f
+    uint8_t cState;                    // 1f
 };
 
 // stand-in: TESQuest
 class TESQuest {
 public:
     BGSQuestObjective* TESQuest_GetObjective(int32_t index);   // the objective with this index, or null
-    bool IsStopping() const { return (m_flagsF4 >> 1) & 1; }
+    bool IsStopping() const { return (data_usFlags >> 1) & 1; }
 
     uint8_t pad00[0xf4];
-    uint16_t m_flagsF4;                 // f4
+    uint16_t data_usFlags;                 // f4
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -3467,7 +3467,7 @@ public:
 
     BSFixedString DisplayText;
     TESQuest* pOwnerQuest;
-    void* Targets;
+    void* pTargetsA;
     uint32_t uiFlags;
     uint16_t usIndex;
     uint8_t bInitialized;
@@ -3478,9 +3478,9 @@ public:
 
 struct QUEST_DATA {
     float fQuestDelayTime;
-    uint16_t flags;
-    int8_t cPriority;
-    uint8_t cType;
+    uint16_t usFlags;
+    int8_t ucPriority;
+    uint8_t ucQuestType;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -3500,7 +3500,7 @@ struct QuestMapBlock {
 class TESQuest : public BGSStoryManagerTreeForm {
 public:
     BGSQuestObjective* GetObjective(unsigned int auiIndex);
-    bool IsCompleted() const { return ((data.flags >> 1) & 1) != 0; }
+    bool IsCompleted() const { return ((data.usFlags >> 1) & 1) != 0; }
 
     TESFullName fullName;
     BSTArray<BGSQuestInstanceText*> InstanceDataA;
@@ -3561,11 +3561,11 @@ class Script;
 
 // stand-in: BGSQuestObjective (only the state is used here)
 struct BGSQuestObjective {
-    bool IsDisplayed() const { return m_state == 1 || m_state == 3 || m_state == 5; }
-    bool IsFailed() const { return m_state == 4 || m_state == 5; }
+    bool IsDisplayed() const { return cState == 1 || cState == 3 || cState == 5; }
+    bool IsFailed() const { return cState == 4 || cState == 5; }
 
     uint8_t pad00[0x1f];
-    uint8_t m_state;                    // 1f
+    uint8_t cState;                    // 1f
 };
 
 // stand-in: TESQuest
@@ -3612,13 +3612,13 @@ struct ScriptLog;
 
 struct Objective
 {
-    const char* text;
-    Quest* quest;
-    void* targets;
-    uint32_t index;
-    uint16_t flags;
-    uint8_t targetCount;
-    uint8_t state;
+    const char* strDisplayText;
+    Quest* pOwnerQuest;
+    void* pTargetsA;
+    uint32_t uiNumTargets;
+    uint16_t usIndex;
+    uint8_t bInitialized;
+    uint8_t cState;
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -3642,7 +3642,7 @@ bool Script_GetObjectiveCompletedFunction(const ScriptParameters* apParameters, 
         Objective* pobjective = TESQuest_GetObjective(pquest, iindex);
         if (pobjective)
         {
-            const float completed = pobjective->state >= 2 && pobjective->state <= 3 ? 1.0f : 0.0f;
+            const float completed = pobjective->cState >= 2 && pobjective->cState <= 3 ? 1.0f : 0.0f;
             *afReturnValue = completed;
             if (Script_m_bSystemOutput)
                 ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetObjectiveCompleted >> %0.2f", completed);
@@ -3658,11 +3658,11 @@ class Script;
 
 // stand-in: BGSQuestObjective (only the state is used here)
 struct BGSQuestObjective {
-    bool IsDisplayed() const { return m_state == 1 || m_state == 3 || m_state == 5; }
-    bool IsFailed() const { return m_state == 4 || m_state == 5; }
+    bool IsDisplayed() const { return cState == 1 || cState == 3 || cState == 5; }
+    bool IsFailed() const { return cState == 4 || cState == 5; }
 
     uint8_t pad00[0x1f];
-    uint8_t m_state;                    // 1f
+    uint8_t cState;                    // 1f
 };
 
 // stand-in: TESQuest
@@ -4061,11 +4061,11 @@ class Script;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -4356,7 +4356,7 @@ struct Local18
 struct Arg2
 {
 	char pad00[0x1a];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x2b5];
 	unsigned int u2d0;
 };
@@ -4371,7 +4371,7 @@ unsigned char Script_OpenActorContainerFunction(unsigned __int64 apParameters, u
 	Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apArg2, apContainer, apScript, apScriptLocals, &kLocal18);
 	if (apArg2)
 	{
-	if ((apArg2->u1a == 0x41 ? apArg2 : 0))
+	if ((apArg2->cFormType == 0x41 ? apArg2 : 0))
 	{
 	if (((unsigned char)(apArg2->u2d0 >> 0x1a) & 1) || kLocal18.u0)
 	{
@@ -4637,68 +4637,68 @@ bool Script_GetIsAlignmentFunction(void* apParameters, void* apCompiledParams, v
 
 // @f4 0x140507d70  shared/tesforms/gameplay/TESScriptFunctions.cpp:15845
 namespace ns_Script_ResetQuestFunction {
-struct CheckedObject
+struct TESQuest
 {
 	void TESQuest_ResetQuest();
 
 	uint64_t unk00;
-	uint64_t unk08;
+	uint64_t SourceFiles;
 	uint64_t unk10;
 	uint64_t unk18;
 	uint64_t unk20;
 	uint64_t unk28;
-	uint64_t unk30;
-	uint64_t unk38;
+	uint64_t strFullName;
+	uint64_t InstanceDataA_pBuffer;
 	uint64_t unk40;
 	uint64_t unk48;
 	uint64_t unk50;
-	uint64_t unk58;
+	uint64_t FileOffsetA_pBuffer;
 	uint64_t unk60;
 	uint64_t unk68;
-	uint64_t unk70;
+	uint64_t pAliasesA_pBuffer;
 	uint64_t unk78;
 	uint64_t unk80;
 	uint64_t unk88;
 	uint64_t unk90;
 	uint64_t unk98;
-	uint64_t unkA0;
+	uint64_t pAliasedLocMap_pTerminator;
 	uint64_t unkA8;
-	uint64_t unkB0;
-	uint64_t unkB8;
+	uint64_t pAliasedLocMap_pTable;
+	uint64_t hAliasedHandlesA_pBuffer;
 	uint64_t unkC0;
 	uint64_t unkC8;
-	uint64_t unkD0;
-	uint64_t unkD8;
-	uint64_t unkE0;
-	uint64_t unkE8;
-	uint32_t unkF0;
-	uint16_t flags;
+	uint64_t AliasAccessLock;
+	uint64_t pNonDormantLocation;
+	uint64_t pQuestCompleteXPGlobal;
+	uint64_t cSWFFile;
+	uint32_t data_fQuestDelayTime;
+	uint16_t data_usFlags;
 };
 
 struct StateManager
 {
-	void BGSStoryTeller_BeginStartUpQuest(CheckedObject* a_object);
-	void BGSStoryTeller_BeginShutDownQuest(CheckedObject* a_object);
+	void BGSStoryTeller_BeginStartUpQuest(TESQuest* a_object);
+	void BGSStoryTeller_BeginShutDownQuest(TESQuest* a_object);
 };
 
 extern StateManager* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 bool Script_ParseParameters(void* a_paramInfo, void* a_scriptData, void* a_opcodeOffset, void* a_thisObj,
-                   void* a_containingObj, void* a_scriptObj, void* a_locals, CheckedObject** a_object);
+                   void* a_containingObj, void* a_scriptObj, void* a_locals, TESQuest** a_object);
 
 // Parses an object parameter, refreshes it, and notifies the state manager when its current and wanted flags differ.
 // src: reasoned
 bool ExecuteSyncObjectStateCommand(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer,
                                    void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
 {
-	CheckedObject* pquest = 0;
+	TESQuest* pquest = 0;
 	if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
 	                   &pquest))
 		return false;
 	if (pquest) {
 		pquest->TESQuest_ResetQuest();
-		bool wanted = (pquest->flags & 0x10) != 0;
-		bool current = (pquest->flags & 1) != 0;
+		bool wanted = (pquest->data_usFlags & 0x10) != 0;
+		bool current = (pquest->data_usFlags & 1) != 0;
 		if (current != wanted) {
 			if (wanted)
 				BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->BGSStoryTeller_BeginStartUpQuest(pquest);
@@ -4727,7 +4727,7 @@ public:
     virtual void AddChange(uint32_t changeFlags);   // 68
 
     uint8_t pad08[0xf0 - 0x08];
-    float m_questDelay;                 // f0
+    float data_fQuestDelayTime;                 // f0
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -4742,7 +4742,7 @@ bool Cmd_SetQuestDelay_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pquest, &fval))
         return false;
     if (pquest) {
-        pquest->m_questDelay = fval;
+        pquest->data_fQuestDelayTime = fval;
         pquest->AddChange(4);
     }
     return true;
@@ -4964,18 +4964,18 @@ struct SCRIPT_PARAMETER;
 // A link record reached through an actor's 0xe0 pointer.
 struct LinkTarget {
     uint64_t unk000; // 0x0
-    uint64_t unk008; // 0x8
+    uint64_t SourceFiles; // 0x8
     uint64_t unk010; // 0x10
     uint64_t unk018; // 0x18
     uint64_t unk020; // 0x20
     uint64_t unk028; // 0x28
     uint64_t unk030; // 0x30
-    uint64_t unk038; // 0x38
+    uint64_t ObjectTemplate_ItemA_pBuffer; // 0x38
     uint64_t unk040; // 0x40
     uint64_t unk048; // 0x48
     uint64_t unk050; // 0x50
-    uint64_t unk058; // 0x58
-    uint64_t unk060; // 0x60
+    uint64_t PreviewTransform_pTransform; // 0x58
+    uint64_t SoundTagComponent; // 0x60
     uint64_t unk068; // 0x68
     uint64_t unk070; // 0x70
     uint64_t unk078; // 0x78
@@ -5105,20 +5105,20 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
-    void*    source;
-    uint64_t state08;
-    uint64_t state10;
-    uint64_t state18;
-    uint64_t state20;
-    uint64_t state28;
-    uint64_t state30;
+    void*    pActionRef;
+    uint64_t pTargetRef;
+    uint64_t pScopeQuest;
+    uint64_t pScopeEvent;
+    uint64_t pScopeActor;
+    uint64_t pRunningPackageData;
+    uint64_t pObjectTemplateItem;
     uint64_t state38;
     uint64_t state40;
     uint64_t state48;
     uint64_t state50;
     uint64_t state58;
-    uint32_t state60;
-    bool     state64;
+    uint32_t uiExtraFormCount;
+    bool     bOutDispFailure;
 
     RequestBlock* ConditionCheckParams_ctor_TESObjectREFR(void* source);
     bool Script_GetConcussedConditionFunction(void* found, void* extra, void* context);
@@ -6024,10 +6024,10 @@ public:
     virtual void InitiateVampireFeedPackage();
     virtual void InitiateCannibalPackage(Actor* cannibal);    // 720 starts a cannibal action on the reference
 
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad08[0x1a - 0x08];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -6755,10 +6755,10 @@ class TESActorBaseData {
 public:
   bool GetUsesLeveledTemplate(unsigned int aCheckFlags) const throw();
   void SetFactionRank(TESFaction *apFaction, char acRank) throw();
-  bool GetUnique() const { return ((uiFlags >> 5) & 1) != 0; }
+  bool GetUnique() const { return ((actorData_iActorBaseFlags >> 5) & 1) != 0; }
 
   void *vtable;
-  unsigned int uiFlags;
+  unsigned int actorData_iActorBaseFlags;
   char pad[0x44];
   FactionRanks FactionsA;
 };
@@ -6797,7 +6797,7 @@ public:
 class TESObjectREFR : public TESForm {
 public:
   char pad2[0x100 - 0x20];
-  ExtraDataList *pExtraList;
+  ExtraDataList *spExtraList;
 };
 class Actor : public TESObjectREFR {
 public:
@@ -6832,10 +6832,10 @@ bool Script::RemoveFromAllFactionsFunction(const SCRIPT_PARAMETER *apParameters,
           pnpc->actorData.SetFactionRank(pFaction, -1);
       } else {
         ExtraFactionChanges *pChanges =
-            static_cast<ExtraFactionChanges *>(GetFactionChangesExtraData(pActor->pExtraList));
+            static_cast<ExtraFactionChanges *>(GetFactionChangesExtraData(pActor->spExtraList));
         if (!pChanges) {
-          pActor->pExtraList->AddFactionChangesExtra();
-          pChanges = static_cast<ExtraFactionChanges *>(GetFactionChangesExtraData(pActor->pExtraList));
+          pActor->spExtraList->AddFactionChangesExtra();
+          pChanges = static_cast<ExtraFactionChanges *>(GetFactionChangesExtraData(pActor->spExtraList));
         }
         pChanges->ExpelFromAllFactions(pActor->GetActorBase());
       }
@@ -6865,10 +6865,10 @@ class Script;
 class ScriptLocals;
 struct SCRIPT_PARAMETER;
 // src: F03 script command ABI; target base-form type0x20 flag8 update.
-struct BaseFormView{void* field0;void* field8;void* field10;unsigned short field18;unsigned char formType,field1b;unsigned field1c;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;unsigned char flags;};
-struct TESObjectREFR{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;BaseFormView* base;};
+struct BaseFormView{void* field0;void* SourceFiles;void* field10;unsigned short sInGameFormFlags;unsigned char cFormType,field1b;unsigned field1c;void* field20;void* field28;void* field30;void* ObjectTemplate_ItemA_pBuffer;void* field40;void* field48;void* field50;void* PreviewTransform_pTransform;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;unsigned char flags;};
+struct TESObjectREFR{void* field0;void* SourceFiles;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* pSinksA_pBuffer;void* field70;void* field78;void* pPendingRegistersA_pBuffer;void* field88;void* field90;void* pPendingUnregistersA_pBuffer;void* fielda0;void* fielda8;void* fieldb0;void* pParentCell;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;BaseFormView* data_pObjectReference;};
 extern bool Script_ParseParameters(void*,void*,unsigned*,TESObjectREFR*,void*,void*,void*,...);extern void* pPlayer_2;void PlayerCharacter_CheckForQuestTargetUpdate(void*,void*);
-bool Script_SetMinimalUseFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){unsigned iflag=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&iflag))return false;if(apRefObject){BaseFormView* form=apRefObject->base;if(form && form->formType==0x20){if(iflag)form->flags|=8;else form->flags&=~8;PlayerCharacter_CheckForQuestTargetUpdate(pPlayer_2,pPlayer_2);}}return true;}
+bool Script_SetMinimalUseFunction(void* apParameters,void* apCompiledParams,TESObjectREFR* apRefObject,void* apContainer,void* apScript,void* apScriptLocals,double* afReturnValue,unsigned* auiOffset){unsigned iflag=0;if(!Script_ParseParameters(apParameters,apCompiledParams,auiOffset,apRefObject,apContainer,apScript,apScriptLocals,&iflag))return false;if(apRefObject){BaseFormView* form=apRefObject->data_pObjectReference;if(form && form->cFormType==0x20){if(iflag)form->flags|=8;else form->flags&=~8;PlayerCharacter_CheckForQuestTargetUpdate(pPlayer_2,pPlayer_2);}}return true;}
 }   // namespace ns_Script_SetMinimalUseFunction
 
 // @f4 0x140509d80  shared/tesforms/gameplay/TESScriptFunctions.cpp:17169
@@ -7320,13 +7320,13 @@ class TESObjectREFR;
 class QueuedPromoteQuestTask;
 class TESQuest {
 public:
-    bool IsRunning() const { return (m_flags & 1) != 0; }
-    bool IsStopping() const { return ((m_flags >> 7) & 1) != 0; }
+    bool IsRunning() const { return (data_usFlags & 1) != 0; }
+    bool IsStopping() const { return ((data_usFlags >> 7) & 1) != 0; }
 
     uint8_t pad000[0xf4];
-    uint16_t m_flags;                   // 0f4
+    uint16_t data_usFlags;                   // 0f4
     uint8_t pad0f6[0x2d0 - 0xf6];
-    QueuedPromoteQuestTask* m_pendingStart;               // 2d0
+    QueuedPromoteQuestTask* spPromoteTask;               // 2d0
 };
 
 // stand-in: BGSScene
@@ -7336,9 +7336,9 @@ public:
     void SetSceneActive(bool start);     // starts or stops the scene
 
     uint8_t pad00[0xa8];
-    TESQuest* m_parentQuest;            // a8
+    TESQuest* pParentQuest;            // a8
     uint8_t padb0[0xd0 - 0xb0];
-    uint32_t m_startPhase;              // d0
+    uint32_t iStartPhase;              // d0
 };
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
@@ -7352,11 +7352,11 @@ bool Cmd_StartScene_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
     uint32_t iphase = 0;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pscene, &iphase)) {
         if (pscene) {
-            TESQuest* quest = pscene->m_parentQuest;
-            if (quest && quest->IsRunning() && !quest->IsStopping() && !quest->m_pendingStart) {
+            TESQuest* quest = pscene->pParentQuest;
+            if (quest && quest->IsRunning() && !quest->IsStopping() && !quest->spPromoteTask) {
                 pscene->ResetAllSceneActions();
                 pscene->SetSceneActive(true);
-                pscene->m_startPhase = iphase;
+                pscene->iStartPhase = iphase;
             }
         }
         return true;
@@ -7993,26 +7993,26 @@ class TESObjectREFR;
 
 // stand-in: BGSBaseAlias (only the flags are used here)
 struct BGSBaseAlias {
-    bool IsOptional() const { return (m_flags >> 1) & 1; }
+    bool IsOptional() const { return (uiFlags >> 1) & 1; }
 
     uint8_t pad00[0x1c];
-    uint32_t m_flags;                   // 1c
+    uint32_t uiFlags;                   // 1c
 };
 
 // stand-in: TESQuest
 class QueuedPromoteQuestTask;
 class TESQuest {
 public:
-    bool IsRunning() const { return (m_flags & 1) != 0; }
-    bool IsStopping() const { return (m_flags >> 7) & 1; }
+    bool IsRunning() const { return (data_usFlags & 1) != 0; }
+    bool IsStopping() const { return (data_usFlags >> 7) & 1; }
 
     BGSBaseAlias* GetRefAlias(int32_t aliasID);   // the alias with this ID
     void ClearRefAlias(BGSBaseAlias* alias);        // clears what the alias holds
 
     uint8_t pad00[0xf4];
-    uint16_t m_flags;                   // f4
+    uint16_t data_usFlags;                   // f4
     uint8_t pad0f6[0x2d0 - 0xf6];
-    QueuedPromoteQuestTask* m_startupEvent;               // 2d0 (set while the quest is still starting up)
+    QueuedPromoteQuestTask* spPromoteTask;               // 2d0 (set while the quest is still starting up)
 };
 
 extern __declspec(thread) TESQuest* Script_pScopeQuest;  // the quest whose script runs on this thread
@@ -8027,7 +8027,7 @@ bool Cmd_EmptyRefAlias_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     int32_t uialiasID = -1;
     if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uialiasID)) {
         TESQuest* pquest = Script_pScopeQuest;
-        if (pquest && pquest->IsRunning() && !pquest->IsStopping() && !pquest->m_startupEvent) {
+        if (pquest && pquest->IsRunning() && !pquest->IsStopping() && !pquest->spPromoteTask) {
             BGSBaseAlias* alias = pquest->GetRefAlias(uialiasID);
             if (alias->IsOptional())
                 pquest->ClearRefAlias(alias);
@@ -8158,23 +8158,23 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);  // parses the command's parameters
 
 // stand-in: ObjectRefHandle (a handle to a reference)
-struct ObjectRefHandle {
-    ObjectRefHandle() : m_handle(0) {}
-    ObjectRefHandle(const ObjectRefHandle& other) : m_handle(other.m_handle) {}
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 
-    uint32_t m_handle;                  // 00
+    uint32_t iBits;                  // 00
 };
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
 public:
-    ObjectRefHandle GetHandle();    // the reference's handle
+    BSPointerHandle_TESObjectREFR GetHandle();    // the reference's handle
 };
 
 // stand-in: PlayerCharacter
 class PlayerCharacter : public TESObjectREFR {
 public:
-    void QueueFastTravel(const ObjectRefHandle& marker, bool arg2);  // fast travels to a map marker
+    void QueueFastTravel(const BSPointerHandle_TESObjectREFR& marker, bool arg2);  // fast travels to a map marker
 };
 
 extern PlayerCharacter* pPlayer_2;              // the player
@@ -9051,10 +9051,10 @@ namespace ns_Script_PayFineFunction {
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -9155,10 +9155,10 @@ namespace ns_Script_GoToJailFunction {
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -9628,10 +9628,10 @@ class MagicItem;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: Actor
@@ -9766,7 +9766,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -9861,7 +9861,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -9978,7 +9978,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -10191,10 +10191,10 @@ namespace ns_Script_GetBribeAmountFunction {
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 
@@ -10312,11 +10312,11 @@ class TESObjectREFR
 public:
     Actor* AsActor()
     {
-        return formType == 0x41 ? reinterpret_cast<Actor*>(this) : 0;
+        return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0;
     }
 
     unsigned char pad00[0x1a];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 
 class Actor : public TESObjectREFR
@@ -10362,26 +10362,26 @@ class Actor;
 // stand-in: TESObjectREFR (only the form type is used here)
 class TESObjectREFR {
 public:
-    Actor* AsActor() { return m_formType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
 
     uint8_t pad00[0x1a];
-    uint8_t m_formType;                 // 1a
+    uint8_t cFormType;                 // 1a
 };
 
 // stand-in: ObjectRefHandle (a handle to a reference)
-struct ObjectRefHandle {
-    ObjectRefHandle() {}
-    ObjectRefHandle(const ObjectRefHandle& other) : m_handle(other.m_handle) {}
-    bool operator==(const ObjectRefHandle& other) const { return m_handle == other.m_handle; }
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR() {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
+    bool operator==(const BSPointerHandle_TESObjectREFR& other) const { return iBits == other.iBits; }
 
-    ObjectRefHandle* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(TESObjectREFR* ref);   // makes the handle of a reference
+    BSPointerHandle_TESObjectREFR* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(TESObjectREFR* ref);   // makes the handle of a reference
 
-    uint32_t m_handle;                  // 00
+    uint32_t iBits;                  // 00
 };
 
 // stand-in: the movement controller of an actor
 struct ActorMover {
-    void ExtraDataList_SetHorse(const ObjectRefHandle& horse);   // sets the horse the actor rides
+    void ExtraDataList_SetHorse(const BSPointerHandle_TESObjectREFR& horse);   // sets the horse the actor rides
 };
 
 // stand-in: Actor
@@ -10406,7 +10406,7 @@ bool Cmd_SetHorseActor_Execute(const SCRIPT_PARAMETER* apParameters, const char*
             Actor* horseActor = phorse->AsActor();
             if (horseActor) {
                 ActorMover* mover = pact->m_mover;
-                ObjectRefHandle handle;
+                BSPointerHandle_TESObjectREFR handle;
                 mover->ExtraDataList_SetHorse(*handle.BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(phorse));
                 return true;
             }
@@ -10862,7 +10862,7 @@ class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
 
-    volatile long refCount;  // 08
+    volatile long uiRefCount;  // 08
 };
 
 // An object together with its instance data, holding a reference on the data.
@@ -10870,14 +10870,14 @@ class BGSObjectInstance {
 public:
     BGSObjectInstance* BGSObjectInstance_ctor_TESForm(TESForm* object, TBO_InstanceData* instanceData);  // constructor
 
-    TESForm* object;                  // 00
-    TBO_InstanceData* instanceData;   // 08
+    TESForm* pObject;                  // 00
+    TBO_InstanceData* spInstanceData;   // 08
 };
 
 // Drops one reference on instance data, deleting it with the last one.
 inline void ReleaseInstanceData(TBO_InstanceData* instanceData)
 {
-    if (instanceData && _InterlockedDecrement(&instanceData->refCount) == 0) {
+    if (instanceData && _InterlockedDecrement(&instanceData->uiRefCount) == 0) {
         delete instanceData;
     }
 }
@@ -10912,7 +10912,7 @@ bool Cmd_SendStealAlarm_Execute(const SCRIPT_PARAMETER* apParameters, const char
         if (Script_m_bSystemOutput) {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("steal alarm sent ");
         }
-        ReleaseInstanceData(objInstance.instanceData);
+        ReleaseInstanceData(objInstance.spInstanceData);
     }
     return parsed;
 }
@@ -11097,7 +11097,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -11855,7 +11855,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -13693,7 +13693,7 @@ struct Localm88;
 
 struct Member10_Localm88
 {
-	char data[0x8];
+	char pActionRef[0x8];
 };
 
 struct Localm88
@@ -14054,7 +14054,7 @@ struct Arg {
     uint64_t unk08;
     uint16_t unk10;
     uint8_t unk12[0x12];
-    uint16_t unk24;
+    uint16_t usFlags;
 };
 
 extern "C" int TESScriptFunctions_lambda_1262c53e_operator_call(void* self, Arg* arg)
@@ -14070,7 +14070,7 @@ extern "C" int TESScriptFunctions_lambda_1262c53e_operator_call(void* self, Arg*
     local.unk08 = reinterpret_cast<uint64_t>(arg);
     local.unk00 = a;
     local.unk10 = b;
-    flags = arg->unk24 & 7;
+    flags = arg->usFlags & 7;
     BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_37e87303(&flags, &local);
     return 1;
 }
@@ -14082,19 +14082,19 @@ struct TBO_InstanceData {
     uint32_t uiRefCount;
 };
 
-struct Param {
-    uint32_t value;
+struct BGSInventoryEquipSlotIndex {
+    uint32_t uiSlotIndex;
 };
 
 struct TESForm;
-struct Handle;
-TESForm* BGSEquipType_GetEquipSlot_uint(const Handle* h, uint32_t idx) throw();
+struct BGSObjectInstance;
+TESForm* BGSEquipType_GetEquipSlot_uint(const BGSObjectInstance* h, uint32_t idx) throw();
 
-struct Handle {
-    void* data;
-    TBO_InstanceData* ref;
-    ~Handle() throw() {
-        TBO_InstanceData* p = ref;
+struct BGSObjectInstance {
+    void* pObject;
+    TBO_InstanceData* spInstanceData;
+    ~BGSObjectInstance() throw() {
+        TBO_InstanceData* p = spInstanceData;
         if (p) {
             if (_InterlockedDecrement((long*)&p->uiRefCount) == 0) {
                 p->Release(1);
@@ -14103,20 +14103,20 @@ struct Handle {
     }
 };
 
-struct SubB {
+struct BGSInventoryItem_Stack {
     void* pad0;
     void* pad8;
     void* pad10;
-    void* item;
+    void* spExtra;
 };
 
-struct SubA {
-    void* ptr;
+struct BGSInventoryItem {
+    void* pObject;
 };
 
 struct Context {
-    SubA* a;
-    SubB* b;
+    BGSInventoryItem* a;
+    BGSInventoryItem_Stack* b;
     char* buf;
 };
 
@@ -14183,13 +14183,13 @@ struct TESForm {
 };
 
 void* ExtraDataList_GetInstanceData(void*) throw();
-Handle BGSObjectInstance_ctor_TESForm(void* a, void* b) throw();
+BGSObjectInstance BGSObjectInstance_ctor_TESForm(void* a, void* b) throw();
 
-int TESScriptFunctions_lambda_37e87303_operator_call(Context* ctx, Param aSlotIndex)
+int TESScriptFunctions_lambda_37e87303_operator_call(Context* ctx, BGSInventoryEquipSlotIndex aSlotIndex)
 {
-    void* item = ctx->b->item;
-    void* ptr = ctx->a->ptr;
-    TESForm* form = BGSEquipType_GetEquipSlot_uint(&BGSObjectInstance_ctor_TESForm(ptr, ExtraDataList_GetInstanceData(item)), aSlotIndex.value);
+    void* item = ctx->b->spExtra;
+    void* ptr = ctx->a->pObject;
+    TESForm* form = BGSEquipType_GetEquipSlot_uint(&BGSObjectInstance_ctor_TESForm(ptr, ExtraDataList_GetInstanceData(item)), aSlotIndex.uiSlotIndex);
     if (form) {
         strcat_s(ctx->buf, 0x104, " - Worn: ");
         strcat_s(ctx->buf, 0x104, form->GetFormEditorID());
@@ -14209,13 +14209,13 @@ struct TESQuest;
 // src: PDB 1.10.155
 struct BSStringT
 {
-    char* m_data;
-    uint16_t m_dataLen;
-    uint16_t m_bufLen;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     const char* Get() const
     {
-        return m_data ? m_data : "";
+        return pString ? pString : "";
     }
 };
 
@@ -14297,7 +14297,7 @@ namespace BSContainer
 // Havok hknpBodyId.
 struct hknpBodyId
 {
-    int m_serialAndIndex;
+    int m_value;
 };
 
 // Havok hknpMotionId.
@@ -14366,7 +14366,7 @@ inline const hknpBody& GetBody(hknpWorld* apWorld, hknpBodyId aBodyId)
     const hknpBody* pBody;
     {
         hknpReadLock kLock(apWorld->m_threadSafetyCheck);
-        pBody = &apWorld->m_bodies[aBodyId.m_serialAndIndex];
+        pBody = &apWorld->m_bodies[aBodyId.m_value];
     }
     return *pBody;
 }
@@ -14394,9 +14394,9 @@ inline void ToHavokVector(const NiPoint3& arPoint, NiPoint4& arOut)
 // The closure of an impulse applied to each collision object: direction, force and world.
 struct ApplyImpulseClosure
 {
-    NiPoint3 kDirection;   // 0x00
-    float fForce;          // 0x0c
-    hknpWorld* pWorld;     // 0x10
+    NiPoint3 impulseAxis;   // 0x00
+    float fimpulseMag;          // 0x0c
+    hknpWorld* pphysicsWorld;     // 0x10
 };
 
 // A lambda in TESScriptFunctions.cpp, applied to each collision object of a reference: pushes the body with a
@@ -14404,16 +14404,16 @@ struct ApplyImpulseClosure
 // src: PC_PDB_2019 0x1405132c0
 BSContainer::ForEachResult TESScriptFunctions_lambda_059e7a10_operator_call(ApplyImpulseClosure* apThis, bhkNPCollisionObject* apColObj)
 {
-    const hknpBody& rBody = GetBody(apThis->pWorld, apColObj->GetBodyId());
-    const hknpMotion& rMotion = GetMotion(apThis->pWorld, rBody.m_motionId);
+    const hknpBody& rBody = GetBody(apThis->pphysicsWorld, apColObj->GetBodyId());
+    const hknpMotion& rMotion = GetMotion(apThis->pphysicsWorld, rBody.m_motionId);
     hkVector4f kInverseInertia;
     kInverseInertia.load<4>(rMotion.m_inverseInertia);
     hkSimdFloat32 kMass;
     kMass.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(kInverseInertia.getComponent<3>());
-    float fscaleImpulse = TESHavokUtilities::ScaleGameplayImpulseForce(apThis->fForce, rBody.m_collisionFilterInfo, kMass.m_real.m128_f32[0], false);
+    float fscaleImpulse = TESHavokUtilities::ScaleGameplayImpulseForce(apThis->fimpulseMag, rBody.m_collisionFilterInfo, kMass.m_real.m128_f32[0], false);
     NiPoint4 hkimpulse;
-    ToHavokVector(fscaleImpulse * apThis->kDirection, hkimpulse);
-    hknpBSWorld_applyBodyLinearImpulse(apThis->pWorld, rBody.m_id, hkimpulse);
+    ToHavokVector(fscaleImpulse * apThis->impulseAxis, hkimpulse);
+    hknpBSWorld_applyBodyLinearImpulse(apThis->pphysicsWorld, rBody.m_id, hkimpulse);
     return BSContainer::FOR_EACH_CONTINUE;
 }
 }   // namespace ns_TESScriptFunctions_lambda_059e7a10_operator_call
@@ -14430,13 +14430,13 @@ class BGSQuestObjective {
 public:
     const char* BGSLocalizedString_QString() const;  // the display text, without a leading "<ID=...>" tag
 
-    bool IsCompleted() const { return state == 2 || state == 3; }
-    bool IsDisplayed() const { return state == 1 || state == 5; }
+    bool IsCompleted() const { return cState == 2 || cState == 3; }
+    bool IsDisplayed() const { return cState == 1 || cState == 5; }
 
     char unk00[0x1c];
-    uint16_t index;  // 1c
+    uint16_t usIndex;  // 1c
     uint8_t bInitialized;   // 1e
-    uint8_t state;   // 1f  1 displayed, 2/3 completed, 5 displayed after failing
+    uint8_t cState;   // 1f  1 displayed, 2/3 completed, 5 displayed after failing
 };
 
 // src: reasoned name. A visitor that lists a quest's objectives on the console.
@@ -14454,7 +14454,7 @@ uint32_t PrintObjectiveVisitor::TESScriptFunctions_lambda_93f22c74_operator_call
     } else {
         stateName = apObj->IsDisplayed() ? "DISPLAYED" : "DORMANT";
     }
-    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", apObj->index, apObj->BGSLocalizedString_QString(), stateName);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", apObj->usIndex, apObj->BGSLocalizedString_QString(), stateName);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_lambda_93f22c74_operator_call
@@ -14469,13 +14469,13 @@ class BGSQuestObjective {
 public:
     const char* BGSLocalizedString_QString() const;  // the display text, without a leading "<ID=...>" tag
 
-    bool IsCompleted() const { return state == 2 || state == 3; }
-    bool IsDisplayed() const { return state == 1 || state == 5; }
+    bool IsCompleted() const { return cState == 2 || cState == 3; }
+    bool IsDisplayed() const { return cState == 1 || cState == 5; }
 
     char unk00[0x1c];
-    uint16_t index;  // 1c
+    uint16_t usIndex;  // 1c
     uint8_t bInitialized;   // 1e
-    uint8_t state;   // 1f  1 displayed, 2/3 completed, 5 displayed after failing
+    uint8_t cState;   // 1f  1 displayed, 2/3 completed, 5 displayed after failing
 };
 
 // src: reasoned name. Lists one quest objective on the console, as the visitor at 0x140513400 does.
@@ -14488,7 +14488,7 @@ uint32_t TESScriptFunctions_lambda_93f22c74_helper_func_cdecl(BGSQuestObjective*
         stateName = apObj->IsDisplayed() ? "DISPLAYED" : "DORMANT";
     }
     const char* text = apObj->BGSLocalizedString_QString();
-    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", apObj->index, text, stateName);
+    BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u %s %s", apObj->usIndex, text, stateName);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESScriptFunctions_lambda_93f22c74_helper_func_cdecl
@@ -14571,10 +14571,10 @@ namespace ns_TESScriptFunctions_lambda_cf48acf0_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -14584,10 +14584,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESScriptFunctions_lambda_cf48acf0_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -14645,10 +14645,10 @@ namespace ns_TESScriptFunctions_lambda_8926eb78_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -14658,10 +14658,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESScriptFunctions_lambda_8926eb78_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }

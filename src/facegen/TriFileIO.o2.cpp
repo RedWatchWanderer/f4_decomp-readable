@@ -72,7 +72,7 @@ void BSTArrayBase_ctor(void* base);
 // Interned name handle.
 struct MorphName {
     MorphName() { BSFixedString_ctor(this); }
-    void* entry;
+    void* pData;
 };
 
 // Heap block of a morph's vertex array.
@@ -103,9 +103,9 @@ struct MorphHead {
 struct FffTriDiffMorphS : MorphHead {
     FffTriDiffMorphS() { state = 0; }
 
-    MorphVertexArray vertices;
-    float scale;
-    uint32_t vertexCount;
+    MorphVertexArray vtxDelta;
+    float fScale;
+    uint32_t uiVertCount;
     void* vertexIndices;
 };
 

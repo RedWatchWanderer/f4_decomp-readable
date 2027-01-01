@@ -51,7 +51,7 @@ public:
 
     uint64_t reserved;
     SegmentBoneNames segmentBones;
-    SegmentBaseBone baseBone;
+    SegmentBaseBone BaseBoneName;
 };
 
 class BSGeometrySegmentData : public NiRefObject
@@ -84,9 +84,9 @@ public:
     };
 
     unsigned char pad00[0x38];
-    BSGeometrySegmentFlagData parts;
+    BSGeometrySegmentFlagData Parts;
     unsigned char pad70[0x30];
-    bool partiallyLit;
+    bool bPartiallyLit;
 };
 
 template <class T, class Allocator>
@@ -99,9 +99,9 @@ public:
 
 struct SegmentLightingVisitor
 {
-    VatsEffectTarget* target;
-    BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator>* savedStates;
-    uint32_t* drawCount;
+    VatsEffectTarget* arTarget;
+    BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator>* rsegmentStates;
+    uint32_t* uidrawCount;
 
     int VatsEffectControl_lambda_8cc7e57c_operator_call(const NiPointer<BSGeometrySegmentData>& aspSegment) const;
 };
@@ -109,16 +109,16 @@ struct SegmentLightingVisitor
 // src: PC_PDB_2019 0x1401ea3c0
 int SegmentLightingVisitor::VatsEffectControl_lambda_8cc7e57c_operator_call(const NiPointer<BSGeometrySegmentData>& aspSegment) const
 {
-    if (target->partiallyLit)
+    if (arTarget->bPartiallyLit)
     {
-        const uint32_t stateIndex = savedStates->Add();
-        (*savedStates)[stateIndex].segment = aspSegment;
-        (*savedStates)[stateIndex].flags.SetAllSegmentBoneNames(BSGeometrySegmentFlagData_SegmentBoneDefaultC);
-        aspSegment->StoreSegmentState((*savedStates)[stateIndex].flags);
+        const uint32_t stateIndex = rsegmentStates->Add();
+        (*rsegmentStates)[stateIndex].segment = aspSegment;
+        (*rsegmentStates)[stateIndex].flags.SetAllSegmentBoneNames(BSGeometrySegmentFlagData_SegmentBoneDefaultC);
+        aspSegment->StoreSegmentState((*rsegmentStates)[stateIndex].flags);
 
-        const VatsEffectTarget* effectTarget = target;
+        const VatsEffectTarget* effectTarget = arTarget;
         BSGeometrySegmentFlagData newMask;
-        newMask = effectTarget->parts;
+        newMask = effectTarget->Parts;
 
         const uint32_t segmentCount = aspSegment->GetSegmentCount();
         for (uint32_t segment = 0; segment < segmentCount; ++segment)
@@ -149,6 +149,6 @@ int SegmentLightingVisitor::VatsEffectControl_lambda_8cc7e57c_operator_call(cons
         newMask.ApplyTo(*aspSegment);
     }
 
-    *drawCount += aspSegment->GetDrawCount();
+    *uidrawCount += aspSegment->GetDrawCount();
     return BSContainer::Continue;
 }

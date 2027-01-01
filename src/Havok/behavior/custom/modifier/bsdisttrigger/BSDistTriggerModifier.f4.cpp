@@ -62,8 +62,8 @@ struct hkRefPtr {
 };
 
 struct hkbEventProperty {
-    int32_t id;          // +0x00
-    hkRefPtr payload;    // +0x08
+    int32_t m_id;          // +0x00
+    hkRefPtr m_payload;    // +0x08
 };
 
 class hkbNode_ctor_ {
@@ -88,27 +88,27 @@ public:
     virtual ~BSDistTriggerModifier();
 
     uint8_t unk58[0x8];
-    __m128 targetPosition;           // +0x60
-    float distance;                  // +0x70
-    float distanceTrigger;           // +0x74
-    hkbEventProperty triggerEvent;   // +0x78
+    __m128 m_targetPosition;           // +0x60
+    float m_distance;                  // +0x70
+    float m_distanceTrigger;           // +0x74
+    hkbEventProperty m_triggerEvent;   // +0x78
 };
 
 BSDistTriggerModifier::BSDistTriggerModifier(const BSDistTriggerModifier& mod)
     : hkbModifier(mod)
 {
-    targetPosition = mod.targetPosition;
-    distance = mod.distance;
-    distanceTrigger = mod.distanceTrigger;
-    triggerEvent.id = mod.triggerEvent.id;
-    triggerEvent.payload.pntr = 0;
+    m_targetPosition = mod.m_targetPosition;
+    m_distance = mod.m_distance;
+    m_distanceTrigger = mod.m_distanceTrigger;
+    m_triggerEvent.m_id = mod.m_triggerEvent.m_id;
+    m_triggerEvent.m_payload.pntr = 0;
     {
-        hkReferencedObject* e = mod.triggerEvent.payload.pntr;
+        hkReferencedObject* e = mod.m_triggerEvent.m_payload.pntr;
         if (e)
             AddReference(e);
-        if (triggerEvent.payload.pntr)
-            RemoveReference(triggerEvent.payload.pntr);
-        triggerEvent.payload.pntr = e;
+        if (m_triggerEvent.m_payload.pntr)
+            RemoveReference(m_triggerEvent.m_payload.pntr);
+        m_triggerEvent.m_payload.pntr = e;
     }
     flags.Or(1);
 }

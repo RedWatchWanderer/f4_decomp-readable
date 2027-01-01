@@ -35,12 +35,12 @@ void NiAdditionalGeometryData_RegisterStreamables(void)
 // @f4 0x141bd8fb0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:975
 namespace ns_NiAdditionalGeometryData_SaveBinary {
 // src: PC_PDB_2019 0x141bd8fb0
-class NiBinaryStream{public:virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual size_t Write(const void*,unsigned);size_t written;};
-class NiStream{public:void*f0;void*f8;void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;void*f110;void*f118;void*f120;void*f128;void*f130;void*f138;void*f140;void*f148;void*f150;void*f158;void*f160;void*f168;void*f170;void*f178;void*f180;void*f188;void*f190;void*f198;void*f1a0;void*f1a8;void*f1b0;void*f1b8;void*f1c0;void*f1c8;void*f1d0;void*f1d8;void*f1e0;void*f1e8;void*f1f0;void*f1f8;void*f200;void*f208;void*f210;void*f218;void*f220;void*f228;void*f230;void*f238;void*f240;void*f248;void*f250;void*f258;void*f260;void*f268;void*f270;void*f278;void*f280;void*f288;void*f290;void*f298;void*f2a0;void*f2a8;void*f2b0;void*f2b8;void*f2c0;void*f2c8;void*f2d0;void*f2d8;void*f2e0;void*f2e8;void*f2f0;void*f2f8;void*f300;void*f308;void*f310;void*f318;void*f320;void*f328;void*f330;void*f338;void*f340;void*f348;void*f350;void*f358;void*f360;void*f368;void*f370;void*f378;void*f380;void*f388;void*f390;void*f398; NiBinaryStream*writer;};
-inline void WriteBytes(NiStream&stream,const void*data,unsigned n){NiBinaryStream*writer=stream.writer;writer->written+=writer->Write(data,n);}
+class NiBinaryStream{public:virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual size_t Write(const void*,unsigned);size_t m_uiAbsoluteCurrentPos;};
+class NiStream{public:void*f0;void*f8;void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;void*f110;void*f118;void*f120;void*f128;void*f130;void*f138;void*f140;void*f148;void*f150;void*f158;void*f160;void*f168;void*f170;void*f178;void*f180;void*f188;void*f190;void*f198;void*f1a0;void*f1a8;void*f1b0;void*f1b8;void*f1c0;void*f1c8;void*f1d0;void*f1d8;void*f1e0;void*f1e8;void*f1f0;void*f1f8;void*f200;void*f208;void*f210;void*f218;void*f220;void*f228;void*f230;void*f238;void*f240;void*f248;void*f250;void*f258;void*f260;void*f268;void*f270;void*f278;void*f280;void*f288;void*f290;void*f298;void*f2a0;void*f2a8;void*f2b0;void*f2b8;void*f2c0;void*f2c8;void*f2d0;void*f2d8;void*f2e0;void*f2e8;void*f2f0;void*f2f8;void*f300;void*f308;void*m_pkSearchPath;void*f318;void*m_kObjects_m_pBase;void*f328;void*f330;void*f338;void*m_kObjectSizes_m_pBase;void*f348;void*f350;void*f358;void*m_kTopObjects_m_pBase;void*f368;void*f370;void*f378;void*m_kFixedStrings_m_pBase;void*f388;void*f390;void*m_pkIstr; NiBinaryStream*m_pkOstr;};
+inline void WriteBytes(NiStream&stream,const void*data,unsigned n){NiBinaryStream*writer=stream.m_pkOstr;writer->m_uiAbsoluteCurrentPos+=writer->Write(data,n);}
 class NiObject{public:virtual void SaveBinary(NiStream&);void*f8;};
-class NiAdditionalGeometryData:public NiObject{public:class NiAGDDataStream{public:unsigned field0,field4,field8;void SaveBinary(NiStream&);};class NiAGDDataBlock{public:unsigned field0,field4;void*data;void*field10;void SaveBinary(NiStream&,NiAGDDataStream*,unsigned,unsigned short);};unsigned m_uiRevID;unsigned short m_usVertexCount;unsigned char m_uiDataStreamCount;bool bIsBSPackedAGD;NiAGDDataStream*m_pkDataStreamEntries;NiAGDDataBlock DataBlock;virtual void SaveBinary(NiStream&);};
-void NiAdditionalGeometryData::SaveBinary(NiStream&kStream){NiObject::SaveBinary(kStream);WriteBytes(kStream,&m_usVertexCount,2);unsigned uivalue=m_uiDataStreamCount;WriteBytes(kStream,&uivalue,4);for(unsigned ui=0;ui<m_uiDataStreamCount;++ui)m_pkDataStreamEntries[ui].SaveBinary(kStream);uivalue=1;WriteBytes(kStream,&uivalue,4);bool bValid=DataBlock.data!=0;WriteBytes(kStream,&bValid,1);if(bValid)DataBlock.SaveBinary(kStream,m_pkDataStreamEntries,m_uiDataStreamCount,m_usVertexCount);}
+class NiAdditionalGeometryData:public NiObject{public:class NiAGDDataStream{public:unsigned field0,m_uiTotalSize,m_uiBlockOffset;void SaveBinary(NiStream&);};class NiAGDDataBlock{public:unsigned m_uiDataBlockSize,field4;void*m_pucDataBlock;void*field10;void SaveBinary(NiStream&,NiAGDDataStream*,unsigned,unsigned short);};unsigned m_uiRevID;unsigned short m_usVertexCount;unsigned char m_uiDataStreamCount;bool bIsBSPackedAGD;NiAGDDataStream*m_pkDataStreamEntries;NiAGDDataBlock DataBlock;virtual void SaveBinary(NiStream&);};
+void NiAdditionalGeometryData::SaveBinary(NiStream&kStream){NiObject::SaveBinary(kStream);WriteBytes(kStream,&m_usVertexCount,2);unsigned uivalue=m_uiDataStreamCount;WriteBytes(kStream,&uivalue,4);for(unsigned ui=0;ui<m_uiDataStreamCount;++ui)m_pkDataStreamEntries[ui].SaveBinary(kStream);uivalue=1;WriteBytes(kStream,&uivalue,4);bool bValid=DataBlock.m_pucDataBlock!=0;WriteBytes(kStream,&bValid,1);if(bValid)DataBlock.SaveBinary(kStream,m_pkDataStreamEntries,m_uiDataStreamCount,m_usVertexCount);}
 }   // namespace ns_NiAdditionalGeometryData_SaveBinary
 
 // @f4 0x141bd90d0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:996
@@ -52,19 +52,19 @@ namespace ns_NiAdditionalGeometryData_IsEqual {
 // One entry of the additional-geometry stream table, 12 bytes.
 struct NiAGDDataStream
 {
-    uint8_t m_ucUnknown00;                   // 0x00
-    uint8_t m_ucUnknown01;                   // 0x01
-    uint8_t m_ucUnknown02;                   // 0x02
-    uint8_t m_ucUnknown03;                   // 0x03
-    uint32_t m_uiUnknown04;                  // 0x04
-    uint32_t m_uiUnknown08;                  // 0x08
+    uint8_t m_uFlags;                   // 0x00
+    uint8_t m_uiType;                   // 0x01
+    uint8_t m_uiUnitSize;                   // 0x02
+    uint8_t m_uiStride;                   // 0x03
+    uint32_t m_uiTotalSize;                  // 0x04
+    uint32_t m_uiBlockOffset;                  // 0x08
 };
 
 // The bytes the additional geometry carries, with their size.
 struct NiAGDDataBlock
 {
-    uint32_t m_uiSize;                       // 0x00
-    void* m_pvData;                          // 0x08
+    uint32_t m_uiDataBlockSize;                       // 0x00
+    void* m_pucDataBlock;                          // 0x08
 };
 
 class NiAdditionalGeometryData : public NiObject
@@ -95,18 +95,18 @@ bool NiAdditionalGeometryData::IsEqual(NiObject* pkObject)
             const NiAGDDataStream* pkTheirs = &pOther->m_pkDataStreamEntries[ui];
             const NiAGDDataStream* pkMine = &m_pkDataStreamEntries[ui];
 
-            if (pkMine->m_ucUnknown01 != pkTheirs->m_ucUnknown01 ||
-                pkMine->m_ucUnknown02 != pkTheirs->m_ucUnknown02 ||
-                pkMine->m_uiUnknown04 != pkTheirs->m_uiUnknown04 ||
-                pkMine->m_ucUnknown03 != pkTheirs->m_ucUnknown03 ||
-                pkMine->m_uiUnknown08 != pkTheirs->m_uiUnknown08 ||
-                pkMine->m_ucUnknown00 != pkTheirs->m_ucUnknown00)
+            if (pkMine->m_uiType != pkTheirs->m_uiType ||
+                pkMine->m_uiUnitSize != pkTheirs->m_uiUnitSize ||
+                pkMine->m_uiTotalSize != pkTheirs->m_uiTotalSize ||
+                pkMine->m_uiStride != pkTheirs->m_uiStride ||
+                pkMine->m_uiBlockOffset != pkTheirs->m_uiBlockOffset ||
+                pkMine->m_uFlags != pkTheirs->m_uFlags)
                 return false;
         }
 
         // The data block: a different size, or different bytes, ends the comparison with true.
-        if (DataBlock.m_uiSize != pOther->DataBlock.m_uiSize ||
-            memcmp(DataBlock.m_pvData, pOther->DataBlock.m_pvData, DataBlock.m_uiSize) != 0)
+        if (DataBlock.m_uiDataBlockSize != pOther->DataBlock.m_uiDataBlockSize ||
+            memcmp(DataBlock.m_pucDataBlock, pOther->DataBlock.m_pucDataBlock, DataBlock.m_uiDataBlockSize) != 0)
             return true;
         return false;
     }
@@ -144,31 +144,31 @@ class NiAdditionalGeometryData : public NiObject
 public:
     struct NiAGDDataStream
     {
-        unsigned char b0;
-        unsigned char b1;
-        unsigned char b2;
-        unsigned char b3;
-        unsigned int d4;
-        unsigned int d8;
+        unsigned char m_uFlags;
+        unsigned char m_uiType;
+        unsigned char m_uiUnitSize;
+        unsigned char m_uiStride;
+        unsigned int m_uiTotalSize;
+        unsigned int m_uiBlockOffset;
     };
 
     struct NiAGDDataBlock
     {
-        unsigned int m_uiSize;
-        unsigned char* m_pucData;
-        bool m_bOwned;
-        unsigned char m_ucA;
-        unsigned char m_ucB;
+        unsigned int m_uiDataBlockSize;
+        unsigned char* m_pucDataBlock;
+        bool m_bOwnData;
+        unsigned char m_bBSHeap;
+        unsigned char m_bIsTempData;
 
         void Free()
         {
-            if (m_pucData && m_bOwned)
-                NiFree(m_pucData);
-            m_pucData = 0;
-            m_uiSize = 0;
-            m_ucA = 0;
-            m_ucB = 0;
-            m_bOwned = false;
+            if (m_pucDataBlock && m_bOwnData)
+                NiFree(m_pucDataBlock);
+            m_pucDataBlock = 0;
+            m_uiDataBlockSize = 0;
+            m_bBSHeap = 0;
+            m_bIsTempData = 0;
+            m_bOwnData = false;
         }
     };
 
@@ -179,11 +179,11 @@ public:
         if (i < m_uiDataStreamCount && m_pkDataStreamEntries)
         {
             NiAGDDataStream& s = m_pkDataStreamEntries[i];
-            s.b1 = 0;
-            s.b2 = 0;
-            s.d4 = 0;
-            s.d8 = 0;
-            s.b3 = 0;
+            s.m_uiType = 0;
+            s.m_uiUnitSize = 0;
+            s.m_uiTotalSize = 0;
+            s.m_uiBlockOffset = 0;
+            s.m_uiStride = 0;
         }
     }
 
@@ -273,31 +273,31 @@ class NiAdditionalGeometryData : public NiObject
 public:
     struct NiAGDDataStream
     {
-        unsigned char b0;
-        unsigned char b1;
-        unsigned char b2;
-        unsigned char b3;
-        unsigned int d4;
-        unsigned int d8;
+        unsigned char m_uFlags;
+        unsigned char m_uiType;
+        unsigned char m_uiUnitSize;
+        unsigned char m_uiStride;
+        unsigned int m_uiTotalSize;
+        unsigned int m_uiBlockOffset;
     };
 
     struct NiAGDDataBlock
     {
-        unsigned int m_uiSize;
-        unsigned char* m_pucData;
-        bool m_bOwned;
-        unsigned char m_ucA;
-        unsigned char m_ucB;
+        unsigned int m_uiDataBlockSize;
+        unsigned char* m_pucDataBlock;
+        bool m_bOwnData;
+        unsigned char m_bBSHeap;
+        unsigned char m_bIsTempData;
 
         void Free()
         {
-            if (m_pucData && m_bOwned)
-                NiFree(m_pucData);
-            m_pucData = 0;
-            m_uiSize = 0;
-            m_ucA = 0;
-            m_ucB = 0;
-            m_bOwned = false;
+            if (m_pucDataBlock && m_bOwnData)
+                NiFree(m_pucDataBlock);
+            m_pucDataBlock = 0;
+            m_uiDataBlockSize = 0;
+            m_bBSHeap = 0;
+            m_bIsTempData = 0;
+            m_bOwnData = false;
         }
     };
 
@@ -309,11 +309,11 @@ public:
         if (i < m_uiDataStreamCount && m_pkDataStreamEntries)
         {
             NiAGDDataStream& s = m_pkDataStreamEntries[i];
-            s.b1 = 0;
-            s.b2 = 0;
-            s.d4 = 0;
-            s.d8 = 0;
-            s.b3 = 0;
+            s.m_uiType = 0;
+            s.m_uiUnitSize = 0;
+            s.m_uiTotalSize = 0;
+            s.m_uiBlockOffset = 0;
+            s.m_uiStride = 0;
         }
     }
 
@@ -449,12 +449,12 @@ uint64_t NiAdditionalGeometryData_NiAGDDataStream_LoadBinary(NiAGDDataStream* se
 // @f4 0x141bd9920  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:183
 namespace ns_NiAdditionalGeometryData_NiAGDDataStream_SaveBinary {
 struct NiAGDDataStream {
-    uint8_t unk00;
-    uint8_t unk01;
-    uint8_t unk02;
-    uint8_t unk03;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint8_t m_uFlags;
+    uint8_t m_uiType;
+    uint8_t m_uiUnitSize;
+    uint8_t m_uiStride;
+    uint32_t m_uiTotalSize;
+    uint32_t m_uiBlockOffset;
 };
 
 struct NiBinaryStream {
@@ -474,13 +474,13 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStr
     void** vtbl;
     uint64_t n;
 
-    tmp = self->unk01;
+    tmp = self->m_uiType;
     w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
-    tmp = self->unk02;
+    tmp = self->m_uiUnitSize;
     w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
@@ -488,10 +488,10 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStr
 
     w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
-    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &self->unk04, 4);
+    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &self->m_uiTotalSize, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
-    tmp = self->unk03;
+    tmp = self->m_uiStride;
     w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
@@ -505,7 +505,7 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStr
 
     w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
-    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &self->unk08, 4);
+    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &self->m_uiBlockOffset, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
     w = kStream.m_pkOstr;
@@ -590,13 +590,13 @@ public:
 class NiStream {
 public:
     char pad0[0x398];
-    NiBinaryStream* reader;     // +0x398: the byte source the loader reads through
+    NiBinaryStream* m_pkIstr;     // +0x398: the byte source the loader reads through
 };
 
 
 // Reads n bytes into data and accounts for them on the stream.
 inline void ReadBytes(NiStream& stream, void* data, size_t n) {
-    NiBinaryStream* reader = stream.reader;
+    NiBinaryStream* reader = stream.m_pkIstr;
     reader->m_uiAbsoluteCurrentPos += reader->Read(data, n);
 }
 
@@ -605,9 +605,9 @@ public:
     // A single-byte set of flags, so the flag byte has its own initialisation.
     class NiTFlagsU8 {
     public:
-        unsigned char m_uFlags;
-        NiTFlagsU8() : m_uFlags(0) {}
-        void SetFlags(unsigned char flags) { m_uFlags = flags; }
+        unsigned char Flags;
+        NiTFlagsU8() : Flags(0) {}
+        void SetFlags(unsigned char flags) { Flags = flags; }
     };
 
     // One geometry stream: how it is read, its size, and where it lands in the block.
@@ -674,7 +674,7 @@ void NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary(NiStream& kStream,
 
         // This block's bytes start at its offset inside the packed data.
         unsigned char* pvBlockStart = m_pucDataBlock + auiBlockOffsets[um];
-        NiBinaryStream* reader = kStream.reader;
+        NiBinaryStream* reader = kStream.m_pkIstr;
 
         // The components describe one vertex each, so their total gives the stride.
         size_t uiTotalSize = 0;
@@ -727,11 +727,11 @@ public:
     public:
         void FillInByteSizeArray(unsigned int* puiArray, unsigned int& uiIndex, unsigned int uiMaxSize);
 
-        unsigned char m_ucType;
-        unsigned char m_ucUnitSize;
-        unsigned char m_ucFlags;
-        unsigned char m_ucStride;
-        unsigned int m_uiBlockIndex;
+        unsigned char m_uFlags;
+        unsigned char m_uiType;
+        unsigned char m_uiUnitSize;
+        unsigned char m_uiStride;
+        unsigned int m_uiTotalSize;
         unsigned int m_uiBlockOffset;
     };
 
@@ -791,7 +791,7 @@ void NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary(NiStream& kStream,
         for (unsigned int ul = 1; ul < uiEndIdx; ul++)
         {
             if (apkStreamArray[ul]->m_uiBlockOffset >
-                pkLastStreamStart->m_ucStride * usVertexCount + pkLastStreamStart->m_uiBlockOffset)
+                pkLastStreamStart->m_uiStride * usVertexCount + pkLastStreamStart->m_uiBlockOffset)
             {
                 auiBlockOffsetIndices[uiNumBlocks] = ul;
                 auiBlockOffsets[uiNumBlocks] = apkStreamArray[ul]->m_uiBlockOffset;
@@ -833,42 +833,42 @@ void NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary(NiStream& kStream,
 
 // @f4 0x141bda090  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:554
 struct SizedData {
-  uint32_t size;
-  const void *data;
+  uint32_t m_uiDataBlockSize;
+  const void *m_pucDataBlock;
 };
 
 // src: reasoned name: compares byte buffers with 32-bit lengths.
 bool EqualSizedData(const SizedData *left, const SizedData *pkOther) {
-  if (left->size != pkOther->size) {
+  if (left->m_uiDataBlockSize != pkOther->m_uiDataBlockSize) {
     return false;
   }
-  return memcmp(left->data, pkOther->data, left->size) == 0;
+  return memcmp(left->m_pucDataBlock, pkOther->m_pucDataBlock, left->m_uiDataBlockSize) == 0;
 }
 
 // @f4 0x141bda0e0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:602
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 
 struct NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer_Struct {
-    uint32_t unk00;
+    uint32_t m_uiDataBlockSize;
     uint32_t unk04;
-    void* unk08;
-    uint8_t unk10;
-    uint8_t unk11;
-    uint8_t unk12;
+    void* m_pucDataBlock;
+    uint8_t m_bOwnData;
+    uint8_t m_bBSHeap;
+    uint8_t m_bIsTempData;
     uint8_t unk13;
 };
 
 extern "C" void NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer(NiAdditionalGeometryData_NiAGDDataBlock_FreeBuffer_Struct* self)
 {
-    void* ptr = self->unk08;
-    if (ptr != nullptr && self->unk10 != 0) {
+    void* ptr = self->m_pucDataBlock;
+    if (ptr != nullptr && self->m_bOwnData != 0) {
         NiFree_NiMemoryDefines(ptr);
     }
-    self->unk08 = nullptr;
-    self->unk00 = 0;
-    self->unk11 = 0;
-    self->unk12 = 0;
-    self->unk10 = 0;
+    self->m_pucDataBlock = nullptr;
+    self->m_uiDataBlockSize = 0;
+    self->m_bBSHeap = 0;
+    self->m_bIsTempData = 0;
+    self->m_bOwnData = 0;
 }
 
 // @f4 0x141bda130  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -924,17 +924,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x398];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkIstr;
 
     void NiStreamLoadBinary(void* buffer);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary(void* value)
+void NiStream::NiStreamLoadBinary(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary
@@ -954,17 +954,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x3a0];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkOstr;
 
     void NiStreamSaveBinary(void* buffer);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary(void* value)
+void NiStream::NiStreamSaveBinary(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary
@@ -975,12 +975,12 @@ struct Object
 	void** pVtable;
 	char pad08[0x8];
 	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned int u20;
+	unsigned __int64 m_pkDataStreamEntries;
+	unsigned int DataBlock_m_uiDataBlockSize;
 	char pad24[0x4];
-	unsigned __int64 u28;
+	unsigned __int64 DataBlock_m_pucDataBlock;
 	unsigned short u30;
-	unsigned char u32;
+	unsigned char DataBlock_m_bIsTempData;
 };
 extern void* NiAdditionalGeometryData_vftable[];
 void NiObject_ctor(Object* apThis);
@@ -989,12 +989,12 @@ Object* NiAdditionalGeometryData_ctor(Object* apThis)
 {
 	NiObject_ctor(apThis);
 	apThis->pVtable = NiAdditionalGeometryData_vftable;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
+	apThis->DataBlock_m_uiDataBlockSize = 0;
+	apThis->DataBlock_m_pucDataBlock = 0;
 	apThis->u30 = 0;
-	apThis->u32 = 0;
+	apThis->DataBlock_m_bIsTempData = 0;
 	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->m_pkDataStreamEntries = 0;
 	return apThis;
 }
 
@@ -1051,13 +1051,13 @@ struct UnknownRecord
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0c;
-    int unk10;
+    int m_uiRevID;
 };
 void NiAdditionalGeometryData_IncRevisionID(UnknownRecord* record)
 {
-    ++record->unk10;
+    ++record->m_uiRevID;
 }
 
 // @f4 0x141bda390  gamebryo/corelibs/nisystem/nibinaryloadsave.h:50
@@ -1070,7 +1070,7 @@ struct Processor
     virtual void unk20() = 0;
     virtual uint64_t DoRead(void* arg, uint64_t total) = 0;
 
-    uint64_t accumulated;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_NiAdditionalGeometryData(Processor* is, void* apvValue, uint32_t auiNumEls, uint32_t* apuiComponentSizes, uint32_t auiNumComponents)
@@ -1079,7 +1079,7 @@ void NiBinaryStreamLoad_NiAdditionalGeometryData(Processor* is, void* apvValue, 
     for (uint64_t uiComp = 0; uiComp < auiNumComponents; ++uiComp)
         uiSize += apuiComponentSizes[uiComp];
 
-    is->accumulated += is->DoRead(apvValue, uiSize * auiNumEls);
+    is->m_uiAbsoluteCurrentPos += is->DoRead(apvValue, uiSize * auiNumEls);
 }
 
 // @f4 0x141bda430  gamebryo/corelibs/nisystem/nibinaryloadsave.h:106

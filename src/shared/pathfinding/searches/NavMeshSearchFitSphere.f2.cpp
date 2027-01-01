@@ -3,12 +3,12 @@
 
 // @f4 0x140788260  bspathfinding/astarsearch.h:521
 struct Node {
-    float f00;
-    float f04;
+    float fCost;
+    float fHeuristic;
     uint8_t pad08[0x30];
-    Node* parent;
-    Node** prev;
-    Node* next;
+    Node* pParentAStarNode;
+    Node** ppPrevNode;
+    Node* pNextNode;
 };
 
 struct SmallArray {
@@ -18,14 +18,14 @@ struct SmallArray {
         Node** heapData;
         Node* inlineData[3];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     Node** Data() {
         return (capacityFlags & 0x80000000u) ? inlineData : heapData;
     }
     void Clear() {
         if (Data()) {
-            size = 0;
+            iSize = 0;
         }
     }
 };
@@ -37,11 +37,11 @@ struct SearchCtx {
 
     uint8_t pad08[0x60];
     uint8_t bucketState68[8];
-    Node* buckets[20];
-    Node* bestNode;
-    Node* curNode;
+    Node* SearchQueue_Buckets[20];
+    Node* pBestNodeSoFar;
+    Node* pLastSearchedNode;
     uint8_t pad120[0x18];
-    SmallArray arr;
+    SmallArray ConnectedNodes;
 
     bool AdvanceSearch();
 };
@@ -51,57 +51,57 @@ extern "C" void AStarQueue_BSFastNavmeshTriLocation_void_AddNode(void* ctx, Node
 // Advances one search step over neighbors and selects the next open node.
 // src: reasoned name
 bool SearchCtx::AdvanceSearch() {
-    if (IsGoal(curNode)) {
-        bestNode = curNode;
-        curNode = 0;
+    if (IsGoal(pLastSearchedNode)) {
+        pBestNodeSoFar = pLastSearchedNode;
+        pLastSearchedNode = 0;
         return true;
     }
-    arr.Clear();
-    GetNeighbors(curNode, &arr);
-    for (uint32_t i = 0; i < arr.size; ++i) {
-        Node* n = arr.Data()[i];
-        float f0 = n->f00;
-        float f1 = n->f04;
-        if (n->prev) {
-            *n->prev = n->next;
+    ConnectedNodes.Clear();
+    GetNeighbors(pLastSearchedNode, &ConnectedNodes);
+    for (uint32_t i = 0; i < ConnectedNodes.iSize; ++i) {
+        Node* n = ConnectedNodes.Data()[i];
+        float f0 = n->fCost;
+        float f1 = n->fHeuristic;
+        if (n->ppPrevNode) {
+            *n->ppPrevNode = n->pNextNode;
         }
-        if (n->next) {
-            n->next->prev = n->prev;
+        if (n->pNextNode) {
+            n->pNextNode->ppPrevNode = n->ppPrevNode;
         }
-        n->prev = 0;
-        n->next = 0;
-        Node* cur = curNode;
-        if (cur->f00 > f0) {
-            n->f00 = cur->f00;
+        n->ppPrevNode = 0;
+        n->pNextNode = 0;
+        Node* cur = pLastSearchedNode;
+        if (cur->fCost > f0) {
+            n->fCost = cur->fCost;
         }
-        cur = curNode;
-        if (cur->parent == n) {
-            curNode = 0;
+        cur = pLastSearchedNode;
+        if (cur->pParentAStarNode == n) {
+            pLastSearchedNode = 0;
             break;
         }
-        n->parent = cur;
+        n->pParentAStarNode = cur;
         AStarQueue_BSFastNavmeshTriLocation_void_AddNode(bucketState68, n);
-        if (f1 < bestNode->f04) {
-            bestNode = n;
+        if (f1 < pBestNodeSoFar->fHeuristic) {
+            pBestNodeSoFar = n;
         }
     }
     Node* next = 0;
     uint32_t i = 0;
-    Node** b = buckets;
+    Node** b = SearchQueue_Buckets;
     for (; i < 20; ++i, ++b) {
         if (*b) {
             next = *b;
-            if (next->next) {
-                next->next->prev = b;
-                *b = (*b)->next;
+            if (next->pNextNode) {
+                next->pNextNode->ppPrevNode = b;
+                *b = (*b)->pNextNode;
             } else {
                 *b = 0;
             }
-            next->prev = 0;
-            next->next = 0;
+            next->ppPrevNode = 0;
+            next->pNextNode = 0;
             break;
         }
     }
-    curNode = next;
+    pLastSearchedNode = next;
     return false;
 }

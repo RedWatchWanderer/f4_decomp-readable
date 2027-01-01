@@ -1877,8 +1877,8 @@ int RegisterExitDestructor_Workshop_WorkshopReferenceEventSink()
 // @f4 0x1429bc480  shared/misc/Workshop.cpp:11518
 namespace ns_init_Workshop_ppAssignmentCategoryActorValueFormsA {
 struct Entry { char unknown000[0x38]; };
-struct Globals { char unknown000[0x358]; void* first; char unknown360[8]; void* second; };
-Globals* BSTSingletonImplicit_ActorValue_QInstance();
+struct ActorValue { char unknown000[0x358]; void* pRESOURCE_FOOD; char unknown360[8]; void* pRESOURCE_SAFETY; };
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 struct Table { void* first; void* second; Entry* entries[9]; };
 extern Table Workshop_ppAssignmentCategoryActorValueFormsA_1;
 extern Entry Workshop_WorkshopResourceProvisionerAVObject[8];
@@ -1886,8 +1886,8 @@ extern Entry Workshop_WorkshopResourceProvisionerAVObject[8];
 // src: PC_PDB_2019 0x1429bc480
 void init_Workshop_ppAssignmentCategoryActorValueFormsA()
 {
-    Workshop_ppAssignmentCategoryActorValueFormsA_1.first = BSTSingletonImplicit_ActorValue_QInstance()->first;
-    Workshop_ppAssignmentCategoryActorValueFormsA_1.second = BSTSingletonImplicit_ActorValue_QInstance()->second;
+    Workshop_ppAssignmentCategoryActorValueFormsA_1.first = BSTSingletonImplicit_ActorValue_QInstance()->pRESOURCE_FOOD;
+    Workshop_ppAssignmentCategoryActorValueFormsA_1.second = BSTSingletonImplicit_ActorValue_QInstance()->pRESOURCE_SAFETY;
     for (int32_t i = 0; i < 8; ++i)
         Workshop_ppAssignmentCategoryActorValueFormsA_1.entries[i] = &Workshop_WorkshopResourceProvisionerAVObject[i];
     memset(&Workshop_ppAssignmentCategoryActorValueFormsA_1.entries[8], 0, sizeof(Entry*));

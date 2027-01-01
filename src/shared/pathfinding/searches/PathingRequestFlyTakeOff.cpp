@@ -240,9 +240,9 @@ struct PathRequestCreator
 
 struct FactoryEntry
 {
-    uint32_t typeId;
-    PathRequestCreator* creator;
-    FactoryEntry* next;
+    uint32_t Key;
+    PathRequestCreator* Value;
+    FactoryEntry* pNext;
 };
 
 struct FactoryTable

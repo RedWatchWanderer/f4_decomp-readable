@@ -35,9 +35,9 @@ public:
     {
     public:
         Block* m_startBlock;
-        unsigned short m_startByteOffset;
-        unsigned short m_startBlockCount;
-        int m_count;
+        unsigned short m_startByteLocation;
+        unsigned short m_startBlockNumElements;
+        int m_numElements;
     };
 
     class Reader
@@ -47,20 +47,20 @@ public:
 
         const void* advance(int size)
         {
-            if (--m_remaining > 0)
+            if (--m_numElementsToReadInThisBlock > 0)
             {
                 const unsigned char* next = reinterpret_cast<const unsigned char*>(
-                    static_cast<ptrdiff_t>(size) + reinterpret_cast<ptrdiff_t>(m_current));
-                m_current = next;
+                    static_cast<ptrdiff_t>(size) + reinterpret_cast<ptrdiff_t>(m_currentByteLocation));
+                m_currentByteLocation = next;
                 return next;
             }
             return advanceToNewBlock();
         }
 
-        const Block* m_block;
-        const unsigned char* m_current;
-        int m_remainingInRange;
-        int m_remaining;
+        const Block* m_currentBlock;
+        const unsigned char* m_currentByteLocation;
+        int m_numElementsToReadInOtherBlocks;
+        int m_numElementsToReadInThisBlock;
 
     protected:
         const void* advanceToNewBlock();
@@ -69,21 +69,21 @@ public:
     class Writer
     {
     public:
-        Writer() : m_stream(0) {}
+        Writer() : m_blockStream(0) {}
         void setToEndOfStream(hkThreadLocalBlockStreamAllocator* allocator, Stream* stream);
         void finalize();
 
         void* reserve(int size)
         {
-            if (m_offset + size <= sizeofData)
-                return m_block->m_data + m_offset;
+            if (m_currentByteLocation + size <= sizeofData)
+                return m_currentBlock->m_data + m_currentByteLocation;
             return allocateAndAccessNewBlock();
         }
 
         void advance(int size)
         {
-            m_offset += size;
-            ++m_count;
+            m_currentByteLocation += size;
+            ++m_currentBlockNumElems;
         }
 
     protected:
@@ -91,11 +91,11 @@ public:
 
     private:
         enum { sizeofData = 4064 };
-        Stream* m_stream;
-        Block* m_block;
-        int m_offset;
-        int m_count;
-        hkThreadLocalBlockStreamAllocator* m_allocator;
+        Stream* m_blockStream;
+        Block* m_currentBlock;
+        int m_currentByteLocation;
+        int m_currentBlockNumElems;
+        hkThreadLocalBlockStreamAllocator* m_tlAllocator;
     };
 };
 
@@ -106,7 +106,7 @@ class hknpSimulationThreadContext
 {
 public:
     unsigned char m_context[0x278];
-    hkThreadLocalBlockStreamAllocator* m_blockAllocator;
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator;
 };
 
 template <class T>
@@ -147,16 +147,16 @@ void hknpCollisionCacheSorter::mergeCacheRanges(const hknpSimulationThreadContex
     hknpGrid<hkBlockStreamBase::Range>& bodyPairGridIn, hknpCollisionCacheStream& streamOut)
 {
     hkBlockStreamBase::Writer writer;
-    writer.setToEndOfStream(tl.m_blockAllocator, &streamOut);
+    writer.setToEndOfStream(tl.m_heapAllocator, &streamOut);
     for (int i = 0; i < bodyPairGridIn.m_size; ++i)
     {
         const hkBlockStreamBase::Range& range = bodyPairGridIn.m_entries[i];
-        if (range.m_count == 0)
+        if (range.m_numElements == 0)
             continue;
 
         hkBlockStreamBase::Reader reader;
         reader.setToRange(&range);
-        const CollisionCacheHeader* cache = reinterpret_cast<const CollisionCacheHeader*>(reader.m_current);
+        const CollisionCacheHeader* cache = reinterpret_cast<const CollisionCacheHeader*>(reader.m_currentByteLocation);
         while (cache)
         {
             const int size = cache->m_sizeInQuads << 4;
@@ -255,24 +255,24 @@ public:
     class Writer
     {
     public:
-        Writer() : m_stream(0) {}
+        Writer() : m_blockStream(0) {}
 
         void setToEndOfStream(hkThreadLocalBlockStreamAllocator* allocator, Stream* stream);
         void finalize();
 
         void advanceToNewBlock()
         {
-            if (m_currentByteOffset != 0) {
-                m_currentByteOffset = BLOCK_DATA_SIZE;
+            if (m_currentByteLocation != 0) {
+                m_currentByteLocation = BLOCK_DATA_SIZE;
                 allocateAndAccessNewBlock();
             }
         }
 
-        Stream* m_stream;
+        Stream* m_blockStream;
         Block* m_currentBlock;
-        int m_currentByteOffset;
-        int m_currentBlockNumElements;
-        hkThreadLocalBlockStreamAllocator* m_allocator;
+        int m_currentByteLocation;
+        int m_currentBlockNumElems;
+        hkThreadLocalBlockStreamAllocator* m_tlAllocator;
         Block* m_previousBlock;
 
     protected:
@@ -287,14 +287,14 @@ public:
     public:
         void setStartPoint(const Writer* __restrict writer)
         {
-            int totalElements = writer->m_stream->m_numTotalElements;
-            const hkUint16 byteLocation = static_cast<hkUint16>(writer->m_currentByteOffset);
-            const hkUint16 elementIndex = static_cast<hkUint16>(writer->m_currentBlockNumElements);
+            int totalElements = writer->m_blockStream->m_numTotalElements;
+            const hkUint16 byteLocation = static_cast<hkUint16>(writer->m_currentByteLocation);
+            const hkUint16 elementIndex = static_cast<hkUint16>(writer->m_currentBlockNumElems);
             Block* block = writer->m_currentBlock;
-            const int startCount = -totalElements - writer->m_currentBlockNumElements;
+            const int startCount = -totalElements - writer->m_currentBlockNumElems;
             m_startBlock = block;
             m_startByteLocation = byteLocation;
-            m_startBlockElementIndex = elementIndex;
+            m_startBlockNumElements = elementIndex;
             m_numElements = startCount;
         }
 
@@ -314,7 +314,7 @@ public:
 
         Block* m_startBlock;
         hkUint16 m_startByteLocation;
-        hkUint16 m_startBlockElementIndex;
+        hkUint16 m_startBlockNumElements;
         int m_numElements;
     };
 };
@@ -333,15 +333,15 @@ struct hknpBodyIdPair;
 class hknpDeactivatedIsland
 {
 public:
-    hknpCollisionCacheRange::Range m_collisionCaches;
-    hknpCollisionCacheRange::Range m_childCollisionCaches;
+    hknpCollisionCacheRange::Range m_inactiveCaches;
+    hknpCollisionCacheRange::Range m_inactiveChildCaches;
     hkArray<hkUint32> m_bodyIds;
-    hkArray<hkUint32> m_activationInfo;
-    hkArray<hknpBodyIdPair> m_deletedCachePairs;
+    hkArray<hkUint32> m_activationListeners;
+    hkArray<hknpBodyIdPair> m_bodyPairsWithoutCache;
     hkUint16 m_islandId;
-    hkUint16 m_unknown052;
+    hkUint16 m_nextConnectedIslandId;
     hkUint32 m_unknown054;
-    hkBool m_useExclusiveCacheBlocks;
+    hkBool m_useExclusiveCacheRanges;
 };
 
 class hknpWorld
@@ -349,52 +349,52 @@ class hknpWorld
 public:
     hkUint64 m_unknown000;
     hkUint64 m_unknown008;
-    hkUint64 m_unknown010;
-    hkUint64 m_unknown018;
-    hkUint64 m_unknown020;
+    hkUint64 m_bodyManager_m_world;
+    hkUint64 m_bodyManager_m_motionManager;
+    hkUint64 m_bodyManager_m_bodies_m_data;
     hkUint64 m_unknown028;
     hkUint64 m_unknown030;
-    hkUint64 m_unknown038;
+    hkUint64 m_bodyManager_m_previousAabbs_m_data;
     hkUint64 m_unknown040;
-    hkUint64 m_unknown048;
+    hkUint64 m_bodyManager_m_bodyNames_m_data;
     hkUint64 m_unknown050;
-    hkUint64 m_unknown058;
+    hkUint64 m_bodyManager_m_propertyMap_m_elem;
     hkUint64 m_unknown060;
     hkUint64 m_unknown068;
     hkUint64 m_unknown070;
-    hkUint64 m_unknown078;
+    hkUint64 m_bodyManager_m_activeBodyIds_m_data;
     hkUint64 m_unknown080;
-    hkUint64 m_unknown088;
+    hkUint64 m_bodyManager_m_bodyIdToCellIndexMap_m_data;
     hkUint64 m_unknown090;
-    hkUint64 m_unknown098;
+    hkUint64 m_bodyManager_m_scheduledBodyChanges_m_data;
     hkUint64 m_unknown0a0;
-    hkUint64 m_unknown0a8;
+    hkUint64 m_bodyManager_m_scheduledBodyChangeIndices_m_data;
     hkUint64 m_unknown0b0;
-    hkUint64 m_unknown0b8;
+    hkUint64 m_bodyManager_m_bodiesToAddAsActive_m_data;
     hkUint64 m_unknown0c0;
-    hkUint64 m_unknown0c8;
+    hkUint64 m_bodyManager_m_bodiesToAddAsInactive_m_data;
     hkUint64 m_unknown0d0;
-    hkUint64 m_unknown0d8;
-    hkUint64 m_unknown0e0;
+    hkUint64 m_motionManager_m_bodyManager;
+    hkUint64 m_motionManager_m_motions_m_data;
     hkUint64 m_unknown0e8;
     hkUint64 m_unknown0f0;
     hkUint64 m_unknown0f8;
     hkUint64 m_unknown100;
-    hkUint64 m_unknown108;
+    hkUint64 m_motionManager_m_activeMotionGrid_m_data;
     hkUint64 m_unknown110;
     hkUint64 m_unknown118;
-    hkUint64 m_unknown120;
-    hkUint64 m_unknown128;
+    hkUint64 m_constraintManager_m_world;
+    hkUint64 m_constraintManager_m_constraintBuffer;
     hkUint64 m_unknown130;
     hkUint64 m_unknown138;
     hkUint64 m_unknown140;
     hkUint64 m_unknown148;
-    hkUint64 m_unknown150;
-    hkUint64 m_unknown158;
-    hkUint64 m_unknown160;
-    hkUint64 m_unknown168;
-    hkUint64 m_unknown170;
-    hkUint64 m_unknown178;
+    hkUint64 m_modifierManager;
+    hkUint64 m_persistentStreamAllocator;
+    hkUint64 m_stepLocalStreamAllocator;
+    hkUint64 m_simulation;
+    hkUint64 m_spaceSplitter;
+    hkUint64 m_broadPhase;
     hkUint64 m_unknown180;
     hkUint64 m_unknown188;
     hkUint64 m_unknown190;
@@ -409,15 +409,15 @@ public:
     hkUint64 m_unknown1d8;
     hkUint64 m_unknown1e0;
     hkUint64 m_unknown1e8;
-    hkUint64 m_unknown1f0;
-    hkUint64 m_unknown1f8;
-    hkUint64 m_unknown200;
+    hkUint64 m_collisionCacheManager;
+    hkUint64 m_collisionDispatcher;
+    hkUint64 m_collisionQueryDispatcher;
     hkUint64 m_unknown208;
-    hkUint64 m_unknown210;
+    hkUint64 m_lastFrameContactData_m_allocator;
     hkUint64 m_unknown218;
-    hkUint64 m_unknown220;
+    hkUint64 m_lastFrameContactData_m_blockStreamPpu;
     hkUint64 m_unknown228;
-    hkUint64 m_unknown230;
+    hkUint64 m_lastFrameContactData_m_blocks_m_data;
     hkUint64 m_unknown238;
     hkUint64 m_unknown240;
     hkUint64 m_unknown248;
@@ -446,8 +446,8 @@ public:
     hkUint64 m_unknown300;
     hkUint64 m_unknown308;
     hkUint64 m_unknown310;
-    hkUint64 m_unknown318;
-    hkUint64 m_unknown320;
+    hkUint64 m_contactSolver;
+    hkUint64 m_constraintAtomSolver;
     hkUint64 m_unknown328;
     hkUint64 m_unknown330;
     hkUint64 m_unknown338;
@@ -490,12 +490,12 @@ public:
     hkUint64 m_unknown460;
     hkUint64 m_unknown468;
     hkUint64 m_unknown470;
-    hkUint64 m_unknown478;
+    hkUint64 m_solverVelocities_m_data;
     hkUint64 m_unknown480;
-    hkUint64 m_unknown488;
+    hkUint64 m_solverSumVelocities_m_data;
     hkUint64 m_unknown490;
     hkUint64 m_unknown498;
-    hkUint64 m_unknown4a0;
+    hkUint64 m_deactivationManager;
     hkBool m_deleteCachesOnDeactivation;
 };
 
@@ -503,13 +503,13 @@ class hknpSimulationThreadContext
 {
 public:
     hknpWorld* m_world;
-    hkUint64 m_unknown008;
+    hkUint64 m_qualities;
     hkUint64 m_unknown010;
-    hkUint64 m_unknown018;
+    hkUint64 m_materials;
     hkUint64 m_unknown020;
-    hkUint64 m_unknown028;
-    hkUint64 m_unknown030;
-    hkUint64 m_unknown038;
+    hkUint64 m_motionProperties;
+    hkUint64 m_modifierManager;
+    hkUint64 m_shapeTagCodec;
     hkUint64 m_unknown040;
     hkUint64 m_unknown048;
     hkUint64 m_unknown050;
@@ -574,13 +574,13 @@ public:
     hkUint64 m_unknown228;
     hkUint64 m_unknown230;
     hkUint64 m_unknown238;
-    hkUint64 m_unknown240;
-    hkUint64 m_unknown248;
-    hkUint64 m_unknown250;
-    hkUint64 m_unknown258;
-    hkUint64 m_unknown260;
+    hkUint64 m_deactivationData;
+    hkUint64 m_solverStepInfo;
+    hkUint64 m_deactivationStepInfo;
+    hkUint64 m_cellIdxToGlobalSolverId;
+    hkUint64 m_spaceSplitterData;
     hkUint64 m_unknown268;
-    hkUint64 m_unknown270;
+    hkUint64 m_tempAllocator;
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
 };
 
@@ -651,27 +651,27 @@ void hknpCacheSorter_sortAndCopyDeactivatedCaches(const hknpSimulationThreadCont
             continue;
         }
 
-        if (island->m_useExclusiveCacheBlocks) {
-            island->m_collisionCaches.setStartPointExclusive(&writer);
-            island->m_childCollisionCaches.setStartPointExclusive(&childWriter);
+        if (island->m_useExclusiveCacheRanges) {
+            island->m_inactiveCaches.setStartPointExclusive(&writer);
+            island->m_inactiveChildCaches.setStartPointExclusive(&childWriter);
         } else {
-            island->m_collisionCaches.setStartPoint(&writer);
-            island->m_childCollisionCaches.setStartPoint(&childWriter);
+            island->m_inactiveCaches.setStartPoint(&writer);
+            island->m_inactiveChildCaches.setStartPoint(&childWriter);
         }
 
         while (cacheIndex < numCaches && cacheInfos[cacheIndex].m_islandId == island->m_islandId) {
             hknpDeactivationManager::deactivateCaches(tl, sharedData, static_cast<bool>(tl.m_world->m_deleteCachesOnDeactivation),
                                                       cacheInfos[cacheIndex].m_cache, mergedChildCacheStreamIn,
-                                                      writer, childWriter, island->m_deletedCachePairs);
+                                                      writer, childWriter, island->m_bodyPairsWithoutCache);
             ++cacheIndex;
         }
 
-        if (island->m_useExclusiveCacheBlocks) {
-            island->m_collisionCaches.setEndPointExclusive(&writer);
-            island->m_childCollisionCaches.setEndPointExclusive(&childWriter);
+        if (island->m_useExclusiveCacheRanges) {
+            island->m_inactiveCaches.setEndPointExclusive(&writer);
+            island->m_inactiveChildCaches.setEndPointExclusive(&childWriter);
         } else {
-            island->m_collisionCaches.setEndPoint(&writer);
-            island->m_childCollisionCaches.setEndPoint(&childWriter);
+            island->m_inactiveCaches.setEndPoint(&writer);
+            island->m_inactiveChildCaches.setEndPoint(&childWriter);
         }
     }
 
@@ -868,32 +868,32 @@ namespace ns_hkDeallocateStack_CacheInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
 // The thread's scrap heap: a stack of blocks; the newest block can be handed back by moving the top down.
-struct ScrapHeap8ee310
+struct hkLifoAllocator
 {
 	void*  unk00;    // 00
-	void*  unk08;    // 08
-	int    m_limit;  // 10: largest block served from the stack
+	void*  m_impl;    // 08
+	int    m_slabSize;  // 10: largest block served from the stack
 	int    unk14;    // 14
-	char*  m_top;    // 18: end of the newest block
-	void*  unk20;    // 20
-	void*  m_floor;  // 28
+	char*  m_cur;    // 18: end of the newest block
+	void*  m_end;    // 20
+	void*  m_firstNonLifoEnd;  // 28
 };
 
 // The TLS slot that holds the thread's scrap heap.
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 // The scrap heap's general free (block and its 16-byte aligned size).
-void hkLifoAllocator_slowBlockFree(ScrapHeap8ee310* a_heap, void* a_block, int a_size);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* a_heap, void* a_block, int a_size);
 
 // Frees a scrap block of a_count 24-byte elements: when it is the newest block on the thread's scrap stack, the top
 // just moves back down to it; otherwise the heap's general free takes it.
 void hkDeallocateStack_CacheInfo(void* ptr, int n)
 {
 	int size = (n * 24 + 0x7f) & ~0x7f;
-	ScrapHeap8ee310* heap = static_cast<ScrapHeap8ee310*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+	hkLifoAllocator* heap = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 	int aligned = (size + 0xf) & ~0xf;
-	if (size <= heap->m_limit && static_cast<char*>(ptr) + aligned == heap->m_top && heap->m_floor != ptr) {
-		heap->m_top = static_cast<char*>(ptr);
+	if (size <= heap->m_slabSize && static_cast<char*>(ptr) + aligned == heap->m_cur && heap->m_firstNonLifoEnd != ptr) {
+		heap->m_cur = static_cast<char*>(ptr);
 		return;
 	}
 	hkLifoAllocator_slowBlockFree(heap, ptr, aligned);
@@ -1015,23 +1015,23 @@ namespace ns_hkAlgorithm_quickSortRecursive_CacheInfo_hkAlgorithm_less_CacheInfo
 struct CacheInfo
 {
     int m_linkIndex;
-    unsigned int m_bodyAValue;
-    unsigned int m_bodyBValue;
+    unsigned int m_bodyPair_m_bodyA;
+    unsigned int m_bodyPair_m_bodyB;
     const void* m_data;
 
     CacheInfo() {}
 
     CacheInfo(const CacheInfo& o)
-        : m_linkIndex(o.m_linkIndex), m_bodyAValue(o.m_bodyAValue),
-          m_bodyBValue(o.m_bodyBValue), m_data(o.m_data)
+        : m_linkIndex(o.m_linkIndex), m_bodyPair_m_bodyA(o.m_bodyPair_m_bodyA),
+          m_bodyPair_m_bodyB(o.m_bodyPair_m_bodyB), m_data(o.m_data)
     {
     }
 
     CacheInfo& operator=(const CacheInfo& o)
     {
         m_linkIndex = o.m_linkIndex;
-        m_bodyAValue = o.m_bodyAValue;
-        m_bodyBValue = o.m_bodyBValue;
+        m_bodyPair_m_bodyA = o.m_bodyPair_m_bodyA;
+        m_bodyPair_m_bodyB = o.m_bodyPair_m_bodyB;
         m_data = o.m_data;
         return *this;
     }
@@ -1044,7 +1044,7 @@ struct CacheInfoLess
     {
         if (a.m_linkIndex != b.m_linkIndex)
             return a.m_linkIndex < b.m_linkIndex;
-        return *(const unsigned long long*)&a.m_bodyAValue < *(const unsigned long long*)&b.m_bodyAValue;
+        return *(const unsigned long long*)&a.m_bodyPair_m_bodyA < *(const unsigned long long*)&b.m_bodyPair_m_bodyA;
     }
 };
 
@@ -1127,7 +1127,7 @@ protected:
     void* allocateFromNewSlab(int nbytes);
 
 public:
-    void* m_data;      // +0x08
+    void* m_impl;      // +0x08
     int m_slabSize;    // +0x10
     void* m_cur;       // +0x18
     void* m_end;       // +0x20
@@ -1217,11 +1217,11 @@ public:
     void* allocate(int byteCount)
     {
         int rounded = (byteCount + 0x7f) & ~0x7f;
-        char* block = m_current;
+        char* block = m_cur;
         char* next = block + rounded;
-        if (rounded <= m_slabSize && next <= m_slabEnd)
+        if (rounded <= m_slabSize && next <= m_end)
         {
-            m_current = next;
+            m_cur = next;
             return block;
         }
         return allocateFromNewSlab(rounded);
@@ -1234,8 +1234,8 @@ private:
     unsigned char m_reserved[0x10];
     int m_slabSize;
     unsigned char m_reserved2[4];
-    char* m_current;
-    char* m_slabEnd;
+    char* m_cur;
+    char* m_end;
 };
 
 template<class T>
@@ -1405,20 +1405,20 @@ template class LocalHkLocalArray<Element>;
 // @f4 0x1418ee9c0  Havok/common/base/container/localarray/hklocalbuffer.h:76
 namespace ns_hkLocalBuffer_CacheInfo_dtor {
 // Thread-local heap state used by the scrap-allocation fast path.
-struct ScrapHeapTls {
+struct hkLifoAllocator {
     uint64_t unk00;
-    uint64_t unk08;
-    int capacity;          // 0x10: largest scrap block this heap can serve
+    uint64_t m_impl;
+    int m_slabSize;          // 0x10: largest scrap block this heap can serve
     int unk14;
-    char* cacheEnd;        // 0x18: end of the last cached allocation
-    uint64_t unk20;
-    char* currentBlock;    // 0x28: block currently owned by this heap
+    char* m_cur;        // 0x18: end of the last cached allocation
+    uint64_t m_end;
+    char* m_firstNonLifoEnd;    // 0x28: block currently owned by this heap
 };
 
 // A scrap request: the buffer to place and its element count.
 struct ScrapRequest {
-    char* data;            // 0x00
-    int count;             // 0x08
+    char* m_data;            // 0x00
+    int m_size;             // 0x08
 };
 
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1427,27 +1427,27 @@ extern "C" void hkLifoAllocator_slowBlockFree(void* tls, char* data, int aligned
 
 void hkLocalBuffer_CacheInfo_dtor(ScrapRequest* request)
 {
-    int count = request->count;
-    char* data = request->data;
+    int count = request->m_size;
+    char* data = request->m_data;
     uint32_t tlsIndex = hkMemoryRouter_s_memoryRouter;
 
     // Round the 24-byte-per-element request up to a 128-byte block.
     int rounded = ((count + count + count) * 8 + 127) & ~127;
 
-    ScrapHeapTls* tls = (ScrapHeapTls*)TlsGetValue(tlsIndex);
+    hkLifoAllocator* tls = (hkLifoAllocator*)TlsGetValue(tlsIndex);
     int aligned = (rounded + 15) & ~15;
 
     // Reuse the cached block when it still ends exactly at this buffer and
     // the buffer is not already the heap's current block; otherwise grow.
-    if (rounded > tls->capacity ||
-        data + aligned != tls->cacheEnd ||
-        tls->currentBlock == data)
+    if (rounded > tls->m_slabSize ||
+        data + aligned != tls->m_cur ||
+        tls->m_firstNonLifoEnd == data)
     {
         hkLifoAllocator_slowBlockFree(tls, data, aligned);
     }
     else
     {
-        tls->cacheEnd = data;
+        tls->m_cur = data;
     }
 }
 }   // namespace ns_hkLocalBuffer_CacheInfo_dtor

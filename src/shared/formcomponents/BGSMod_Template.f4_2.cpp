@@ -28,7 +28,7 @@ namespace BGSMod { namespace Template {
 class Items : public BaseFormComponent {
 public:
     virtual ~Items();
-    ModItemArray items;
+    ModItemArray ItemA;
 };
 }}
 extern void BGSMod_Template_Items_ClearDataComponent(BGSMod::Template::Items* items);

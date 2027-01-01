@@ -52,16 +52,16 @@ public:
     {
         void* m_pData0;         // 0x00
         void* m_pData1;         // 0x08
-        NiPoint3A m_kPoint0;    // 0x10
-        NiPoint3A m_kPoint1;    // 0x20
-        NiPoint3A m_kPoint2;    // 0x30
-        int m_iState;           // 0x40
-        bool m_bFlag;           // 0x44
+        NiPoint3A TweenedRotationDelta;    // 0x10
+        NiPoint3A TweenedDelta;    // 0x20
+        NiPoint3A LastFrameMomentumVectorRotationVelocity;    // 0x30
+        int eState;           // 0x40
+        bool bLastFrameNonAnimatedNoSpeedRotateTowardsDesired;           // 0x44
 
         void ClearState()
         {
-            m_iState = 0;
-            m_bFlag = false;
+            eState = 0;
+            bLastFrameNonAnimatedNoSpeedRotateTowardsDesired = false;
         }
     };
 
@@ -78,17 +78,17 @@ MovementHandlerAgentStandard::MovementHandlerAgentStandard()
     State.m_pData0 = 0;
     State.m_pData1 = 0;
 
-    State.m_kPoint0.x = NiPoint3_ZERO.x;
-    State.m_kPoint0.y = NiPoint3_ZERO.y;
-    State.m_kPoint0.z = NiPoint3_ZERO.z;
+    State.TweenedRotationDelta.x = NiPoint3_ZERO.x;
+    State.TweenedRotationDelta.y = NiPoint3_ZERO.y;
+    State.TweenedRotationDelta.z = NiPoint3_ZERO.z;
 
-    State.m_kPoint1.x = NiPoint3_ZERO.x;
-    State.m_kPoint1.y = NiPoint3_ZERO.y;
-    State.m_kPoint1.z = NiPoint3_ZERO.z;
+    State.TweenedDelta.x = NiPoint3_ZERO.x;
+    State.TweenedDelta.y = NiPoint3_ZERO.y;
+    State.TweenedDelta.z = NiPoint3_ZERO.z;
 
-    State.m_kPoint2.x = NiPoint3_ZERO.x;
-    State.m_kPoint2.y = NiPoint3_ZERO.y;
-    State.m_kPoint2.z = NiPoint3_ZERO.z;
+    State.LastFrameMomentumVectorRotationVelocity.x = NiPoint3_ZERO.x;
+    State.LastFrameMomentumVectorRotationVelocity.y = NiPoint3_ZERO.y;
+    State.LastFrameMomentumVectorRotationVelocity.z = NiPoint3_ZERO.z;
 
     State.ClearState();
     pRegisterInterface = 0;
@@ -248,10 +248,10 @@ void MovementHandlerAgentStandard_GetTweenerAgentType(const MovementHandlerAgent
 namespace ns_MovementHandlerAgentStandard_RegisterWithController {
 struct MovementHandlerAgentStandard {
     char m_pad_0x0[0x80];
-    void* m_value;
+    void* pRegisterInterface;
 };
 
-void MovementHandlerAgentStandard_RegisterWithController(MovementHandlerAgentStandard* self, void* arRegisterInterface) { self->m_value = arRegisterInterface; }
+void MovementHandlerAgentStandard_RegisterWithController(MovementHandlerAgentStandard* self, void* arRegisterInterface) { self->pRegisterInterface = arRegisterInterface; }
 }   // namespace ns_MovementHandlerAgentStandard_RegisterWithController
 
 // @f4 0x142551540  bspathfinding/MovementHandlerAgentStandard.cpp:159
@@ -344,7 +344,7 @@ class MovementHandlerAgentStandard
 public:
     const void* const* vtable;
     void* unk08;
-    IMovementState* controller;
+    IMovementState* pMovementState;
     void* unk18;
     void* unk20;
     void* unk28;
@@ -356,10 +356,10 @@ public:
     void* unk58;
     void* unk60;
     void* unk68;
-    int state;
-    bool unk74;
+    int State_eState;
+    bool State_bLastFrameNonAnimatedNoSpeedRotateTowardsDesired;
     void* unk78;
-    IMovementControllerRegisterInterface* provider;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 
     void Init(BSPathingStreamRead& source);
 };
@@ -368,24 +368,24 @@ void MovementHandlerAgentStandard::Init(BSPathingStreamRead& arInitStream)
 {
     bool bmotionDriven = true;
     arInitStream.DoRead(&bmotionDriven);
-    if (state == 2 || state == 3) {
+    if (State_eState == 2 || State_eState == 3) {
         IMovementSelectIdle* pselectIdle;
-        if (provider && (pselectIdle = provider->GetInterface(&IMovementSelectIdle_TypeString)) != 0) {
-            if (state == 3 && !pselectIdle->IsReady())
-                state = 2;
-            if (state == 2 && bmotionDriven)
+        if (pRegisterInterface && (pselectIdle = pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString)) != 0) {
+            if (State_eState == 3 && !pselectIdle->IsReady())
+                State_eState = 2;
+            if (State_eState == 2 && bmotionDriven)
                 pselectIdle->Activate();
         } else {
-            state = 0;
+            State_eState = 0;
         }
-    } else if (state == 8 && bmotionDriven) {
-        state = 0;
-    } else if (state == 5) {
-        state = 4;
+    } else if (State_eState == 8 && bmotionDriven) {
+        State_eState = 0;
+    } else if (State_eState == 5) {
+        State_eState = 4;
     }
-    unk74 = false;
-    if (controller->DoGetMovementSpeed() >= 5.0f)
-        controller->DoGetRotationSpeed(&unk60);
+    State_bLastFrameNonAnimatedNoSpeedRotateTowardsDesired = false;
+    if (pMovementState->DoGetMovementSpeed() >= 5.0f)
+        pMovementState->DoGetRotationSpeed(&unk60);
 }
 }   // namespace ns_MovementHandlerAgentStandard_Init
 
@@ -435,20 +435,20 @@ public:
 struct MovementHandlerAgentStandard {
     uint8_t unk00[0x30];
     uint8_t unk30[0x10];   // 30
-    float unk40;           // 40
-    float unk44;           // 44
-    float unk48;           // 48
+    float State_TweenedRotationDelta_x;           // 40
+    float State_TweenedRotationDelta_y;           // 44
+    float State_TweenedRotationDelta_z;           // 48
     uint8_t unk4C[4];
-    float unk50;           // 50
-    float unk54;           // 54
-    float unk58;           // 58
+    float State_TweenedDelta_x;           // 50
+    float State_TweenedDelta_y;           // 54
+    float State_TweenedDelta_z;           // 58
     uint8_t unk5C[4];
-    float unk60;           // 60
-    float unk64;           // 64
-    float unk68;           // 68
+    float State_LastFrameMomentumVectorRotationVelocity_x;           // 60
+    float State_LastFrameMomentumVectorRotationVelocity_y;           // 64
+    float State_LastFrameMomentumVectorRotationVelocity_z;           // 68
     uint8_t unk6C[4];
-    uint32_t unk70;        // 70
-    bool unk74;            // 74
+    uint32_t State_eState;        // 70
+    bool State_bLastFrameNonAnimatedNoSpeedRotateTowardsDesired;            // 74
 };
 
 void MovementLargeDelta_IdleSelectionData_SaveGame(void* value, BSPathingStreamWrite* stream);   // saves the member at +0x30
@@ -458,17 +458,17 @@ void MovementLargeDelta_IdleSelectionData_SaveGame(void* value, BSPathingStreamW
 void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, BSPathingStreamWrite* arStream)
 {
     MovementLargeDelta_IdleSelectionData_SaveGame(agent->unk30, arStream);
-    arStream->WriteFloat(agent->unk40);
-    arStream->WriteFloat(agent->unk44);
-    arStream->WriteFloat(agent->unk48);
-    arStream->WriteFloat(agent->unk50);
-    arStream->WriteFloat(agent->unk54);
-    arStream->WriteFloat(agent->unk58);
-    arStream->WriteUInt32(agent->unk70);
-    arStream->WriteFloat(agent->unk60);
-    arStream->WriteFloat(agent->unk64);
-    arStream->WriteFloat(agent->unk68);
-    arStream->WriteBool(agent->unk74);
+    arStream->WriteFloat(agent->State_TweenedRotationDelta_x);
+    arStream->WriteFloat(agent->State_TweenedRotationDelta_y);
+    arStream->WriteFloat(agent->State_TweenedRotationDelta_z);
+    arStream->WriteFloat(agent->State_TweenedDelta_x);
+    arStream->WriteFloat(agent->State_TweenedDelta_y);
+    arStream->WriteFloat(agent->State_TweenedDelta_z);
+    arStream->WriteUInt32(agent->State_eState);
+    arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_x);
+    arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_y);
+    arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_z);
+    arStream->WriteBool(agent->State_bLastFrameNonAnimatedNoSpeedRotateTowardsDesired);
 }
 }   // namespace ns_MovementHandlerAgentStandard_SaveGame
 

@@ -62,10 +62,10 @@ public:
     UIBlurManager();
 
     uint64_t pBlurEffect;
-    uint32_t blurCount;
+    uint32_t uiBlurCount;
 };
 
-UIBlurManager::UIBlurManager() : blurCount(0)
+UIBlurManager::UIBlurManager() : uiBlurCount(0)
 {
     DefaultObjectsReadyEvent_RegisterSink(this);
     BSTEventSource_BlurEvent_RegisterSink(&GetBlurEventSource()->sinks, this);

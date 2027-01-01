@@ -138,19 +138,19 @@ struct Object
     void              ValueModifierEffect_Start(); // refreshes the state
 
     uint8_t             unk00[0x58];
-    Provider* provider; // 0x58
+    Provider* pTarget; // 0x58
     uint8_t             unk60[0x20];
-    float               scale;    // 0x80
+    float               fMagnitude;    // 0x80
 };
 
 // Resets the scale, refreshes, and returns the provider's target.
 Target* Object::NightEyeEffect_Start()
 {
-    scale = 1.0f;
+    fMagnitude = 1.0f;
     ValueModifierEffect_Start();
-    if (provider->GetTargetStatsObject())
+    if (pTarget->GetTargetStatsObject())
     {
-        return provider->GetTargetStatsObject();
+        return pTarget->GetTargetStatsObject();
     }
     return NULL;
 }
@@ -199,7 +199,7 @@ namespace ns_NightEyeEffect_lambda_2f33a1c0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -211,11 +211,11 @@ bool NightEyeEffect_lambda_2f33a1c0_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

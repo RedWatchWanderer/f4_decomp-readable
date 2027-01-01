@@ -61,16 +61,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int HorseCameraState_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -94,8 +94,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t HorseCameraState_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -103,7 +103,7 @@ struct Callback {
 uint32_t Callback::HorseCameraState_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -132,9 +132,9 @@ public:
     HorseCameraState(TESCamera* aCamera, unsigned int a3);
     virtual void Slot00();
 
-    volatile unsigned int m_138;    // 0x138
-    volatile unsigned int m_13c;    // 0x13c
-    volatile unsigned char m_b140;  // 0x140
+    volatile unsigned int hMount;    // 0x138
+    volatile unsigned int fLastHorseHeading;    // 0x13c
+    volatile unsigned char bAtMaxHorseAngle;  // 0x140
 };
 
 // Initialises the horse camera state.
@@ -142,9 +142,9 @@ public:
 HorseCameraState::HorseCameraState(TESCamera* arCamera, unsigned int auiID)
     : ThirdPersonState(arCamera, auiID)
 {
-    m_138 = BSUntypedPointerHandle_21_5_hNull;
-    m_13c = 0;
-    m_b140 = 0;
+    hMount = BSUntypedPointerHandle_21_5_hNull;
+    fLastHorseHeading = 0;
+    bAtMaxHorseAngle = 0;
 }
 }   // namespace ns_HorseCameraState_ctor
 
@@ -166,8 +166,8 @@ struct HorseReference {
 };
 
 // src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
-struct HorseReferencePointer {
-    HorseReference* object;
+struct NiPointer_Actor {
+    HorseReference* m_pObject;
 
 };
 
@@ -182,7 +182,7 @@ inline void ReleaseHorse(HorseReference* horse) throw()
     }
 }
 
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, HorseReferencePointer& reference) throw();  // looks the handle up (modding community: LookupREFRByHandle)
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, NiPointer_Actor& reference) throw();  // looks the handle up (modding community: LookupREFRByHandle)
 
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class CameraTargetHandleRefObject {
@@ -415,10 +415,10 @@ void ThirdPersonState_Begin(HorseCameraState* state) throw();  // ThirdPersonSta
 void HorseCameraState_Begin(HorseCameraState* state)
 {
     ThirdPersonState_Begin(state);
-    HorseReferencePointer pointer;
-    pointer.object = 0;
+    NiPointer_Actor pointer;
+    pointer.m_pObject = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(state->hMount, pointer);
-    HorseReference* horse = pointer.object;
+    HorseReference* horse = pointer.m_pObject;
     state->fLastHorseHeading = horse ? reinterpret_cast<Actor*>(horse)->GetHeading() : 0.0f;
     ReleaseHorse(horse);
 }
@@ -428,7 +428,7 @@ void HorseCameraState_Begin(HorseCameraState* state)
 // An object with a byte flag at +0x140.  src: reasoned name
 struct Object {
     char unknown000[0x140];
-    uint8_t flag;
+    uint8_t bAtMaxHorseAngle;
 
     void HorseCameraState_End();
 };
@@ -439,7 +439,7 @@ void ThirdPersonState_End(Object* object);
 void Object::HorseCameraState_End()
 {
     ThirdPersonState_End(this);
-    flag = 0;
+    bAtMaxHorseAngle = 0;
 }
 
 // @f4 0x1412477c0  game/ai/camera/HorseCameraState.cpp:100
@@ -511,7 +511,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
@@ -521,8 +521,8 @@ struct HorseReference {
 };
 
 // src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
-struct HorseReferencePointer {
-    HorseReference* object;
+struct NiPointer_Actor {
+    HorseReference* m_pObject;
 
 };
 
@@ -531,7 +531,7 @@ inline void ReleaseHorse(HorseReference* horse) throw()
 {
     if (horse) {
         NiRefObject* ref = &horse->handleRef;
-        if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
             ref->DeleteThis();
         }
     }
@@ -539,7 +539,7 @@ inline void ReleaseHorse(HorseReference* horse) throw()
 
 class PlayerCamera;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;  // the player camera (modding community: PlayerCamera singleton)
-bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, HorseReferencePointer& reference) throw();  // looks the handle up (modding community: LookupREFRByHandle)
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t& handle, NiPointer_Actor& reference) throw();  // looks the handle up (modding community: LookupREFRByHandle)
 void PlayerCamera_SetCameraTarget(PlayerCamera* camera, HorseReference* horse) throw();             // sets the camera's horse
 
 // src: RTTI (.?AVHorseCameraState@@, a ThirdPersonState); fields from this function
@@ -561,10 +561,10 @@ void HorseCameraState_LoadGame(HorseCameraState* state, HorseCameraStateLoadBuff
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->bAtMaxHorseAngle, 1, 1);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &state->hMount);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &state->fLastHorseHeading, 4, 4);
-    HorseReferencePointer pointer;
-    pointer.object = 0;
+    NiPointer_Actor pointer;
+    pointer.m_pObject = 0;
     bool found = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(state->hMount, pointer);
-    HorseReference* horse = pointer.object;
+    HorseReference* horse = pointer.m_pObject;
     if (found) {
         PlayerCamera_SetCameraTarget(BSTSingletonSDMBase_pinstanceS_PlayerCamera, horse);
     }
@@ -576,9 +576,9 @@ void HorseCameraState_LoadGame(HorseCameraState* state, HorseCameraStateLoadBuff
 namespace ns_HorseCameraState_Revert {
 // Stand-in for the horse camera state; only the fields this function touches are named.
 // src: modding community (CommonLibF4) - BSUntypedPointerHandle: a 32-bit handle assigned from its raw value
-struct BSUntypedPointerHandle {
-    uint32_t value;
-    BSUntypedPointerHandle& operator=(uint32_t handle) { value = handle; return *this; }
+struct BSPointerHandle_Actor {
+    uint32_t iBits;
+    BSPointerHandle_Actor& operator=(uint32_t handle) { iBits = handle; return *this; }
 };
 
 struct HorseCameraState {
@@ -606,7 +606,7 @@ struct HorseCameraState {
     uint64_t field_a8;
     uint64_t field_b0;
     uint64_t field_b8;
-    uint64_t field_c0;
+    uint64_t FreeRotation;
     uint64_t AnimatedBoneName_pData;
     uint64_t p3rdPersonCameraObj;
     uint64_t p3rdPersonFOVControl;
@@ -615,13 +615,13 @@ struct HorseCameraState {
     uint64_t field_f0;
     uint64_t field_f8;
     uint64_t field_100;
-    uint64_t field_108;
+    uint64_t _StartTogglePOVFreeRot;
     uint64_t field_110;
     uint64_t field_118;
     uint64_t field_120;
     uint64_t field_128;
     uint64_t field_130;
-    BSUntypedPointerHandle target;
+    BSPointerHandle_Actor hMount;
     uint32_t fLastHorseHeading;
     uint8_t bAtMaxHorseAngle;
 };
@@ -635,7 +635,7 @@ void ThirdPersonState_Revert(HorseCameraState* state);
 void HorseCameraState_Revert(HorseCameraState* state) {
     ThirdPersonState_Revert(state);
     state->bAtMaxHorseAngle = 0;
-    state->target = BSUntypedPointerHandle_21_5_hNull;
+    state->hMount = BSUntypedPointerHandle_21_5_hNull;
     state->fLastHorseHeading = 0;
 }
 }   // namespace ns_HorseCameraState_Revert
@@ -910,7 +910,7 @@ namespace ns_HorseCameraState_lambda_8e34e2b4_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -922,11 +922,11 @@ bool HorseCameraState_lambda_8e34e2b4_operator_call(void* context, Entry** aHand
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -960,7 +960,7 @@ extern "C" void* BSInputEventUser_vftable;
 
 struct NiAVObject {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct ThirdPersonState {
@@ -976,7 +976,7 @@ extern "C" void HorseCameraState_dtor(ThirdPersonState* self)
     self->vtable = &ThirdPersonState_vftable;
     NiAVObject* ref = self->spAnimatedBone_m_pObject;
     if (ref != nullptr) {
-        if (_InterlockedDecrement(&ref->refCount) == 0) {
+        if (_InterlockedDecrement(&ref->m_uiRefCount) == 0) {
             reinterpret_cast<void(*)(NiAVObject*)>(ref->vtable[1])(ref);
         }
     }
@@ -1015,7 +1015,7 @@ public:
 // Interned engine string.
 struct BSFixedString
 {
-    const char* data;
+    const char* pData;
 
     ~BSFixedString() { BSFixedString_dtor(this); }
     static void BSFixedString_dtor(BSFixedString* string) throw();
@@ -1298,8 +1298,8 @@ namespace ns_atexit_fHorseMaxAngleBeforeTurn_G {
 struct INISetting
 {
     const void* dispatch;
-    uint64_t value;
-    const char* name;
+    uint64_t uValue;
+    const char* pKey;
 };
 
 struct INISettingCollection;

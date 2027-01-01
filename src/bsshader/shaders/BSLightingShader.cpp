@@ -203,14 +203,14 @@ struct ShaderLayout {
 };
 
 struct ConstantGroup {
-    void* buffer;
-    float* data;
+    void* pBuffer;
+    float* pData;
 };
 
 struct Texture {
-    void* view;
+    void* pSRView;
     uint8_t unk08[0x34];
-    uint8_t samplerMode;
+    uint8_t uiMinLOD;
 };
 
 struct TextureHolder {
@@ -288,8 +288,8 @@ struct RenderState {
         if (textures[slot] != view) {
             textures[slot] = view;
             texturesDirty |= 1u << slot;
-            if (texture && samplerModes[slot] != texture->samplerMode) {
-                samplerModes[slot] = texture->samplerMode;
+            if (texture && samplerModes[slot] != texture->uiMinLOD) {
+                samplerModes[slot] = texture->uiMinLOD;
                 samplersDirty |= 1u << slot;
             }
         }
@@ -369,7 +369,7 @@ uint32_t BSLightingShader_SetupTechnique(BSLightingShader* pass, uint32_t auiCur
         case 19: {
             for (uint32_t slot = 0; slot < 16; ++slot) {
                 Texture* t = BSGraphics_gState_pDefaultHeightMap_m_pObject ? BSGraphics_gState_pDefaultHeightMap_m_pObject->texture : 0;
-                void* view = t ? t->view : 0;
+                void* view = t ? t->pSRView : 0;
                 WITH_STATE(SetTexture(slot, t, view))
                 WITH_STATE(SetAddressModeB(slot, 3))
                 WITH_STATE(SetFilterModeB(slot, 3))
@@ -389,23 +389,23 @@ uint32_t BSLightingShader_SetupTechnique(BSLightingShader* pass, uint32_t auiCur
         if ((technique & 0xa0) && kind != 12) {
             BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 12, BSShaderManager_St_uiPipboyScreenTarget, 0);
             uint8_t slot = BSShader_pCurrentPixelShader->extraSlot;
-            float* target = slot != 0xff ? pixelGroup->data + slot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+            float* target = slot != 0xff ? pixelGroup->pData + slot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
             memcpy_s(target, 16, BSShaderManager_St_MenuScreenBlendParams_r, 16);
         }
         BSGraphics_CheckCurrentThread();
-        if (pperTechniqueVS->buffer)
-            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, pperTechniqueVS->buffer, 0);
-        if (pixelGroup->buffer)
-            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, pixelGroup->buffer, 0);
+        if (pperTechniqueVS->pBuffer)
+            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, pperTechniqueVS->pBuffer, 0);
+        if (pixelGroup->pBuffer)
+            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, pixelGroup->pBuffer, 0);
         BSGraphics_CheckCurrentThread();
         RenderState& state = *(BSGraphics_pCurContext ? &BSGraphics_pCurContext->state : &BSGraphics_pDefaultContext->state);
-        if (pperTechniqueVS->buffer != state.vertexBuffers[0]) {
+        if (pperTechniqueVS->pBuffer != state.vertexBuffers[0]) {
             BSGraphics_pContext->ops->vertexBuffer(BSGraphics_pContext, 0, 1, pperTechniqueVS);
-            state.vertexBuffers[0] = pperTechniqueVS->buffer;
+            state.vertexBuffers[0] = pperTechniqueVS->pBuffer;
         }
-        if (pixelGroup->buffer != state.pixelBuffers[0]) {
+        if (pixelGroup->pBuffer != state.pixelBuffers[0]) {
             BSGraphics_pContext->ops->pixelBuffer(BSGraphics_pContext, 0, 1, pixelGroup);
-            state.pixelBuffers[0] = pixelGroup->buffer;
+            state.pixelBuffers[0] = pixelGroup->pBuffer;
         }
     }
     WITH_STATE(SetRasterMode(2))
@@ -528,11 +528,11 @@ struct ShaderBufferLayout {
 
 struct ConstantGroup {
     GpuBuffer* pBuffer;
-    float* constants;
+    float* pData;
 
     float* GetParameter(uint8_t index, float* fallback)
     {
-        return index != UINT8_MAX ? constants + index : fallback;
+        return index != UINT8_MAX ? pData + index : fallback;
     }
 };
 
@@ -578,8 +578,8 @@ extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
 struct BSShaderMaterial {
     const void* methods;              // 00
     uint32_t uiRefCount;                // 08
-    NiPoint2 texCoordOffset[2];         // 0c
-    NiPoint2 texCoordScale[2];          // 1c
+    NiPoint2 kTexCoordOffset[2];         // 0c
+    NiPoint2 kTexCoordScale[2];          // 1c
 
     BSShaderMaterial* GetLinkedMaterial()
     {
@@ -620,7 +620,7 @@ static inline void MapSlot(ConstantGroup* slot)
     if (slot->pBuffer) {
         MappedBuffer mapped;
         BSGraphics_pContext->Map(slot->pBuffer, 0, 4, 0, &mapped);
-        slot->constants = static_cast<float*>(mapped.data);
+        slot->pData = static_cast<float*>(mapped.data);
     }
 }
 
@@ -766,10 +766,10 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* apMaterial)
     }
 
     float* texCoords = vertex->GetParameter(BSShader_pCurrentVertexShader->GetParameterIndex(0x15), BSGraphics_Renderer_GetShaderConstantPointer_tmp);
-    texCoords[0] = apMaterial->texCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
-    texCoords[1] = apMaterial->texCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
-    texCoords[2] = apMaterial->texCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
-    texCoords[3] = apMaterial->texCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
+    texCoords[0] = apMaterial->kTexCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
+    texCoords[1] = apMaterial->kTexCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
+    texCoords[2] = apMaterial->kTexCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].x;
+    texCoords[3] = apMaterial->kTexCoordScale[BSShaderManager_St_uiTextureTransformCurrentBuffer].y;
     BSLightingShader_MaterialSetupConstantSpecular(pixel, apMaterial);
 
     float* specular = pixel->GetParameter(BSShader_pCurrentPixelShader->GetParameterIndex(0x1b), BSGraphics_Renderer_GetShaderConstantPointer_tmp_2);
@@ -1170,7 +1170,7 @@ public:
 
 class NiMatrix3 {
 public:
-    __m128 row[3];
+    __m128 m_pEntry[3];
 };
 
 class NiTransform {
@@ -1227,12 +1227,12 @@ void BSLightingShader::GeometrySetupConstantWorld(BSGraphics::ConstantGroup* apP
     CameraData* state = GetCameraData();
     __m128 s = _mm_shuffle_ps(world, world, 0xff);
     __m128 t = _mm_sub_ps(world, state->cameraPos);
-    __m128 r0 = _mm_mul_ps(aWorld.m_Rotate.row[0], s);
-    __m128 r2 = _mm_mul_ps(aWorld.m_Rotate.row[2], s);
+    __m128 r0 = _mm_mul_ps(aWorld.m_Rotate.m_pEntry[0], s);
+    __m128 r2 = _mm_mul_ps(aWorld.m_Rotate.m_pEntry[2], s);
     t = _mm_shuffle_ps(t, t, 0x27);
     t = _mm_move_ss(t, DirectX::g_XMOne.v);
     t = _mm_shuffle_ps(t, t, 0x27);
-    __m128 r1 = _mm_mul_ps(aWorld.m_Rotate.row[1], s);
+    __m128 r1 = _mm_mul_ps(aWorld.m_Rotate.m_pEntry[1], s);
     __m128 rows[4];
     rows[0] = r0;
     rows[1] = r1;
@@ -1395,13 +1395,13 @@ struct LightConstant {
     float w;
 };
 struct XMMATRIX {
-    __m128 rows[4];
+    __m128 r[4];
     __m128 project(const LightVector &p) const {
         __m128 v = _mm_movelh_ps(_mm_unpacklo_ps(_mm_load_ss(&p.x), _mm_load_ss(&p.y)), _mm_load_ss(&p.z));
-        __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0), rows[0]);
-        __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), rows[1]);
-        __m128 z = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), rows[2]);
-        __m128 h = _mm_add_ps(_mm_add_ps(_mm_add_ps(z, rows[3]), y), x);
+        __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0), r[0]);
+        __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), r[1]);
+        __m128 z = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), r[2]);
+        __m128 h = _mm_add_ps(_mm_add_ps(_mm_add_ps(z, r[3]), y), x);
         return _mm_div_ps(h, _mm_shuffle_ps(h, h, 0xff));
     }
     static void store(LightVector &out, __m128 h) {
@@ -1412,16 +1412,16 @@ struct XMMATRIX {
 };
 struct NiLight {
     char sceneData[0xa0];
-    LightVector position;
+    LightVector m_kWorld_m_Translate;
     char lightState[0x12c - 0xac];
-    LightVector color;
-    float radius, properties[2], intensity;
+    LightVector m_kDiff;
+    float m_kSpec_r, properties[2], m_fDimmer;
 };
 struct BSLight {
     char sceneState[0x10];
     float fLODDimmer;
     char lightState[0xb8 - 0x14];
-    NiLight *shape;
+    NiLight *spLight;
 };
 struct BSRenderPass {
     char passData[0x30];
@@ -1434,10 +1434,10 @@ struct LightSlotLayout {
 extern LightSlotLayout *BSShader_pCurrentPixelShader;
 extern LightConstant BSGraphics_Renderer_GetShaderConstantPointer_tmp_2[];
 struct ConstantGroup {
-    void *buffer;
-    float *data;
+    void *pBuffer;
+    float *pData;
     LightConstant *slot(unsigned char offset) const {
-        return offset != 255 ? reinterpret_cast<LightConstant *>(data + offset) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+        return offset != 255 ? reinterpret_cast<LightConstant *>(pData + offset) : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
     }
 };
 struct LightShaderManager;
@@ -1453,21 +1453,21 @@ void BSLightingShader_GeometrySetupConstantPointLights(ConstantGroup *apPerGeome
     ppointlightcolor[0].w = float(aiNumPointLights);
     for (int i = 0; i < limit; ++i) {
         const BSLight *light = apPass->ppSceneLights[i + 1];
-        const NiLight *shape = light->shape;
-        LightVector linear = {powf(shape->color.x, 2.2f), powf(shape->color.y, 2.2f),
-                              powf(shape->color.z, 2.2f)};
-        const float intensity = shape->intensity * light->fLODDimmer;
+        const NiLight *shape = light->spLight;
+        LightVector linear = {powf(shape->m_kDiff.x, 2.2f), powf(shape->m_kDiff.y, 2.2f),
+                              powf(shape->m_kDiff.z, 2.2f)};
+        const float intensity = shape->m_fDimmer * light->fLODDimmer;
         linear.x *= intensity;
         linear.y *= intensity;
         linear.z *= intensity;
         ppointlightcolor[i].xyz.x = linear.x;
         ppointlightcolor[i].xyz.y = linear.y;
         ppointlightcolor[i].xyz.z = linear.z;
-        LightVector pos = shape->position - BSShaderManager_St_ForwardLightOffset_x;
+        LightVector pos = shape->m_kWorld_m_Translate - BSShaderManager_St_ForwardLightOffset_x;
         if (aeSpace == 1) {
             __m128 projected = aInvworld.project(pos);
             XMMATRIX::store(ppointlightpos[i].xyz, projected);
-            ppointlightpos[i].w = shape->radius / afWorldScale;
+            ppointlightpos[i].w = shape->m_kSpec_r / afWorldScale;
         } else {
             const LightVector &eye = BSGraphics_Renderer_QPosAdjust(&BSGraphics_gRenderer);
             pos.x -= eye.x;
@@ -1476,7 +1476,7 @@ void BSLightingShader_GeometrySetupConstantPointLights(ConstantGroup *apPerGeome
             ppointlightpos[i].xyz.x = pos.x;
             ppointlightpos[i].xyz.y = pos.y;
             ppointlightpos[i].xyz.z = pos.z;
-            ppointlightpos[i].w = shape->radius;
+            ppointlightpos[i].w = shape->m_kSpec_r;
         }
     }
 }
@@ -1529,7 +1529,7 @@ public:
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30;
     NiColor kSpecularColor;
     uint32_t unk44;
-    uint64_t unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80;
+    uint64_t spDiffuseTexture, spNormalTexture, spRimSoftLightingTexture, spSmoothnessSpecMaskTexture, spLookupTexture, unk70, spTextureSet, unk80;
     float fSmoothness;
     float fSpecularColorScale;
 };
@@ -1771,12 +1771,12 @@ public:
     float* GetPixelConstant(PixelShader::Constant index) const
     {
         const unsigned char offset = BSShader_pCurrentPixelShader->projectedUVOffsets[index];
-        return offset != 0xff ? data + offset : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+        return offset != 0xff ? pData + offset : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
     }
 
 private:
-    ID3D11Buffer* buffer;
-    float* data;
+    ID3D11Buffer* pBuffer;
+    float* pData;
 };
 }
 
@@ -1793,7 +1793,7 @@ class BSLightingShaderProperty {
 
     unsigned char propertyState[0x70];
     NiPoint4 projectedUVParams;
-    NiColorA projectedUVColor;
+    NiColorA kProjectedUVColor;
 };
 
 class BSLightingShader {
@@ -1821,7 +1821,7 @@ void BSLightingShader::GeometrySetupConstantProjectedUVData(BSGraphics::Constant
         color[1] = apTriShape->projectedUVColorParameters[0];
     } else {
         NiColorA kcolorA;
-        kcolorA.SetLinear(apProperty->projectedUVColor);
+        kcolorA.SetLinear(apProperty->kProjectedUVColor);
         color[0] = kcolorA.r;
         color[1] = kcolorA.g;
         color[2] = kcolorA.b;
@@ -1913,7 +1913,7 @@ void ConstantGroup::BSLightingShader_MaterialSetupVertexConstant_NiColorA(uint32
 namespace ns_BSLightingShader_MaterialSetupTexture {
 struct Texture {
     char pad00[0x3c];
-    uint8_t slot;               // 0x3c
+    uint8_t uiMinLOD;               // 0x3c
 };
 
 struct NiTexture {
@@ -1951,9 +1951,9 @@ void BSLightingShader_MaterialSetupTexture(uint32_t auiSampler, NiTexture* apTex
         {
             s.pointers[auiSampler] = pointer;
             s.dirtyA |= 1 << auiSampler;
-            if (source && s.slots[auiSampler] != source->slot)
+            if (source && s.slots[auiSampler] != source->uiMinLOD)
             {
-                s.slots[auiSampler] = source->slot;
+                s.slots[auiSampler] = source->uiMinLOD;
                 s.dirtyB |= 1 << auiSampler;
             }
         }

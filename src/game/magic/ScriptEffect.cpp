@@ -408,10 +408,10 @@ namespace ns_ScriptEffect_lambda_36ed6259_operator_call {
 struct ResourceEntry
 {
     const void* operations;
-    uint32_t references;
-    volatile uint32_t flags;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
-struct ResourceRegistry { void* entries; };
+struct ResourceRegistry { void* pRootLocation; };
 struct ResourceSystem
 {
     uint8_t managerState[0x100];
@@ -425,11 +425,11 @@ bool ScriptEffect_lambda_36ed6259_operator_call(ResourceVisitor*, ResourceEntry*
 {
     ResourceEntry* entry = *aHandle;
     ResourceSystem* system = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    const uint32_t state = entry->flags & 0x70000000;
+    const uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&system->registry, entry);
-        static_cast<void>(entry->flags);
+        static_cast<void>(entry->Ctrl);
     }
     return true;
 }
@@ -530,21 +530,21 @@ public:
     uint32_t FindExplosionFunctor_operator_call(uint32_t* value);
 };
 
-class ValueArray
+class BSTArray_BSPointerHandle_Explosion_BSUntypedPointerHandle_21_5
 {
 public:
     uint32_t BSTArray_ForEach_Explosion(FindExplosionFunctor* visitor);
 
-    uint32_t* data;
+    uint32_t* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_Explosion(FindExplosionFunctor* functor)
+uint32_t BSTArray_BSPointerHandle_Explosion_BSUntypedPointerHandle_21_5::BSTArray_ForEach_Explosion(FindExplosionFunctor* functor)
 {
     uint32_t result = 1;
-    uint32_t* begin = count == 0 ? 0 : data;
-    uint32_t* end = count == 0 ? 0 : data + count;
+    uint32_t* begin = iSize == 0 ? 0 : pBuffer;
+    uint32_t* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
@@ -597,12 +597,12 @@ extern "C" {
     void BSPointerHandleManagerInterface_Explosion_HandleManager_GetSmartPointer(void* param1, void* param2);
 }
 
-struct TargetObject {
-    void* unk_field_0;
+struct BSPointerHandleSmartPointer {
+    void* m_pObject;
 };
 
-TargetObject* BSPointerHandleSmartPointer_ctor_Explosion(TargetObject* self, void* ahHandle) {
-    self->unk_field_0 = nullptr;
+BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_ctor_Explosion(BSPointerHandleSmartPointer* self, void* ahHandle) {
+    self->m_pObject = nullptr;
     BSPointerHandleManagerInterface_Explosion_HandleManager_GetSmartPointer(ahHandle, self);
     return self;
 }
@@ -700,20 +700,20 @@ struct RefObject
     NiRefObject counted;
 };
 
-struct RefPtr
+struct NiPointer_Explosion
 {
-    RefObject* object;
+    RefObject* m_pObject;
 };
 
-RefPtr& NiPointer_Explosion_operator_assign_ScriptEffect(RefPtr* self, RefPtr* arPtr)
+NiPointer_Explosion& NiPointer_Explosion_operator_assign_ScriptEffect(NiPointer_Explosion* self, NiPointer_Explosion* arPtr)
 {
-    RefObject* next = arPtr->object;
-    RefObject* previous = self->object;
+    RefObject* next = arPtr->m_pObject;
+    RefObject* previous = self->m_pObject;
     if (previous != next)
     {
         if (next != NULL)
             _InterlockedIncrement(&next->counted.m_uiRefCount);
-        self->object = next;
+        self->m_pObject = next;
         if (previous != NULL)
         {
             NiRefObject* oldCounted = &previous->counted;
@@ -752,20 +752,20 @@ struct NiRefObject {
 struct RefObject : FirstBase, NiRefObject {
 };
 
-struct PtrHolder {
-    RefObject* ptr;
+struct NiPointer_Explosion {
+    RefObject* m_pObject;
 
-    PtrHolder* NiPointer_Explosion_operator_assign_ScriptEffect_2(RefObject* rhs);
+    NiPointer_Explosion* NiPointer_Explosion_operator_assign_ScriptEffect_2(RefObject* rhs);
 };
 
-PtrHolder* PtrHolder::NiPointer_Explosion_operator_assign_ScriptEffect_2(RefObject* apObject)
+NiPointer_Explosion* NiPointer_Explosion::NiPointer_Explosion_operator_assign_ScriptEffect_2(RefObject* apObject)
 {
-    RefObject* prev = this->ptr;
+    RefObject* prev = this->m_pObject;
     if (prev != apObject) {
         if (apObject != 0) {
             _InterlockedIncrement(&apObject->refCount);
         }
-        this->ptr = apObject;
+        this->m_pObject = apObject;
         if (prev != 0) {
             prev->ReleaseReference();
         }

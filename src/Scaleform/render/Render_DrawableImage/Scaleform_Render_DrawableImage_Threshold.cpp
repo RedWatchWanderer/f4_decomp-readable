@@ -51,7 +51,7 @@ struct DrawableImage : public RefCounted {
     int32_t Width;
     int32_t Height;
     uint8_t pad44[0x0c];
-    uint8_t* pCmdQueue;
+    uint8_t* pQueue;
     uint8_t pad58[0x58];
     DrawableImageContext* pContext;
 
@@ -61,13 +61,13 @@ struct DrawableImage : public RefCounted {
             pContext->pControlContext->DIChangesRequired = 1;
         }
         if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, this)) {
-            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pCmdQueue, sizeof(C), pCmdQueue + 0x70);
+            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pQueue, sizeof(C), pQueue + 0x70);
             if (mem) {
                 new (mem) C(cmd);
             }
             typedef uint8_t (__fastcall *GetCapsFn)(const void*);
             if ((((GetCapsFn)cmd.vtable[3])(&cmd) & 0x10) != 0) {
-                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pCmdQueue);
+                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
             }
         }
     }

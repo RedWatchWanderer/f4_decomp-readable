@@ -231,7 +231,7 @@ public:
 
     void GetTransform(NiTransform& arTransform) const;
 
-    unsigned long long unk08;
+    unsigned long long SourceFiles;
     unsigned long long unk10;
     unsigned long long unk18;
     unsigned long long unk20;
@@ -242,14 +242,14 @@ public:
     unsigned long long unk48;
     unsigned long long unk50;
     unsigned long long unk58;
-    unsigned long long unk60;
-    unsigned long long unk68;
+    unsigned long long mLock;
+    unsigned long long pSinksA_pBuffer;
     unsigned long long unk70;
     unsigned long long unk78;
-    unsigned long long unk80;
+    unsigned long long pPendingRegistersA_pBuffer;
     unsigned long long unk88;
     unsigned long long unk90;
-    unsigned long long unk98;
+    unsigned long long pPendingUnregistersA_pBuffer;
     unsigned long long unkA0;
     unsigned long long unkA8;
     unsigned long long unkB0;

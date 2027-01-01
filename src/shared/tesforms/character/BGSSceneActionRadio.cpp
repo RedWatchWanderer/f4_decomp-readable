@@ -154,7 +154,7 @@ class BGSScene : public TESForm
 {
 public:
     uint8_t pad20[0xa8 - 0x20];
-    TESQuest* m_parentQuest;    // a8
+    TESQuest* pParentQuest;    // a8
 };
 
 class TESTopic : public TESForm
@@ -163,7 +163,7 @@ public:
     void TESTopic_SetSceneforTopic(BGSScene* scene);                          // registers the scene with the topic
 
     uint8_t pad20[0x40 - 0x20];
-    TESQuest* m_ownerQuest;     // 40
+    TESQuest* pOwnerQuest;     // 40
 };
 
 
@@ -199,10 +199,10 @@ class BGSSceneActionRadio : public BGSSceneAction
 public:
     virtual void InitItem(BGSScene* scene);                       // slot 2
 
-    TESTopic* m_topic;                      // 20 DATA
-    BGSSoundDescriptorForm* m_sound;        // 28 HTID
-    BGSSoundOutput* m_soundOutput;          // 30 DMAX
-    BGSKeyword* m_keyword;                  // 38 VENC
+    TESTopic* pTopic;                      // 20 DATA
+    BGSSoundDescriptorForm* pSound;        // 28 HTID
+    BGSSoundOutput* pOutputModel;          // 30 DMAX
+    BGSKeyword* pSubtypeKeyword;                  // 38 VENC
 };
 
 // src: RTTI (vtable slot 2 of BGSSceneActionRadio)
@@ -213,13 +213,13 @@ void BGSSceneActionRadio::InitItem(BGSScene* apParentScene)
     uint32_t uioutputModelID;
     uint32_t uisubtypeKeywordID;
     BGSSceneAction_InitItem(apParentScene);
-    if (FixupForm(m_topic, apParentScene, topicID) && m_topic) {
-        m_topic->m_ownerQuest = apParentScene->m_parentQuest;
-        m_topic->TESTopic_SetSceneforTopic(apParentScene);
+    if (FixupForm(pTopic, apParentScene, topicID) && pTopic) {
+        pTopic->pOwnerQuest = apParentScene->pParentQuest;
+        pTopic->TESTopic_SetSceneforTopic(apParentScene);
     }
-    FixupForm(m_sound, apParentScene, descriptorID);
-    FixupForm(m_soundOutput, apParentScene, uioutputModelID);
-    FixupForm(m_keyword, apParentScene, uisubtypeKeywordID);
+    FixupForm(pSound, apParentScene, descriptorID);
+    FixupForm(pOutputModel, apParentScene, uioutputModelID);
+    FixupForm(pSubtypeKeyword, apParentScene, uisubtypeKeywordID);
 }
 }   // namespace ns_BGSSceneActionRadio_InitItem
 
@@ -247,20 +247,20 @@ class BGSSceneActionRadio : public BGSSceneAction {
 public:
     void BGSSceneActionRadio_Copy(const BGSSceneActionRadio& source);
 
-    TESTopic* topic;
-    BGSSoundDescriptorForm* sound;
-    BGSSoundOutput* outputModel;
-    BGSKeyword* subtypeKeyword;
+    TESTopic* pTopic;
+    BGSSoundDescriptorForm* pSound;
+    BGSSoundOutput* pOutputModel;
+    BGSKeyword* pSubtypeKeyword;
 };
 
 // RTTI: BGSSceneActionRadio, slot 5 (Copy).
 void BGSSceneActionRadio::BGSSceneActionRadio_Copy(const BGSSceneActionRadio& apCopy)
 {
     BGSSceneAction::BGSSceneAction_Copy(apCopy);
-    topic = apCopy.topic;
-    sound = apCopy.sound;
-    outputModel = apCopy.outputModel;
-    subtypeKeyword = apCopy.subtypeKeyword;
+    pTopic = apCopy.pTopic;
+    pSound = apCopy.pSound;
+    pOutputModel = apCopy.pOutputModel;
+    pSubtypeKeyword = apCopy.pSubtypeKeyword;
 }
 }   // namespace ns_BGSSceneActionRadio_Copy
 
@@ -321,21 +321,21 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
   explicit NiPointer(ObjectHandle &h) throw();
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (value != old) {
       if (value)
         value->IncRefCount();
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->release();
     }
   }
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->release();
+    if (m_pObject)
+      m_pObject->release();
   }
 };
 
@@ -355,15 +355,15 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index)
+          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 
-template <class T> NiPointer<T>::NiPointer(ObjectHandle &h) throw() : ptr(0) {
+template <class T> NiPointer<T>::NiPointer(ObjectHandle &h) throw() : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
 class BGSSceneAction {
@@ -457,7 +457,7 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
     fFailTimer = 0.0f;
     ObjectHandle hquestRef = apParentScene->pParentQuest->GetAliasedRef(iActorID);
     NiPointer<TESObjectREFR> spref(hquestRef);
-    TESObjectREFR* ref = spref.ptr;
+    TESObjectREFR* ref = spref.m_pObject;
     bool listening = hquestRef.value == hPlayer_2 || (ref && RadioManager_GetIsAnyoneListening(*ref));
     if (listening) apParentScene->uiFlags |= 128;
     else apParentScene->uiFlags &= ~128u;
@@ -589,16 +589,16 @@ public:
     template <class T>
     void Write(T value)
     {
-        const uint32_t size = m_size + sizeof(T);
-        if (size > m_capacity)
+        const uint32_t size = iBufferPosition + sizeof(T);
+        if (size > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(size);
-        *(T*)(m_buffer + m_size) = value;
-        m_size = size;
+        *(T*)(Buffer + iBufferPosition) = value;
+        iBufferPosition = size;
     }
 
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 
 class BGSSceneAction
@@ -618,21 +618,21 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer* buffer);             // slot 12
 
     uint8_t pad20[0x40 - 0x20];
-    BGSSoundDescriptorForm* m_sound;    // 40
-    float m_volume;                     // 48
-    uint32_t m_soundID;                 // 4c
-    bool m_playing;                     // 50
-    TESTopic* m_currentTopic;           // 58
+    BGSSoundDescriptorForm* pTopicSound;    // 40
+    float fSoundDuration;                     // 48
+    uint32_t uiSoundID;                 // 4c
+    bool bSoundDone;                     // 50
+    TESTopic* pCurrentTopic;           // 58
 };
 
 // src: reasoned name (vtable slot 12 of BGSSceneActionRadio: writes the running radio state to the save game)
 void BGSSceneActionRadio::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
-    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_TESForm((const TESForm*)m_sound, 0);
-    apSaveGameBuffer->Write(m_volume);
-    apSaveGameBuffer->Write(m_playing);
-    apSaveGameBuffer->Write(m_soundID);
-    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_TESForm((const TESForm*)m_currentTopic, 0);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_TESForm((const TESForm*)pTopicSound, 0);
+    apSaveGameBuffer->Write(fSoundDuration);
+    apSaveGameBuffer->Write(bSoundDone);
+    apSaveGameBuffer->Write(uiSoundID);
+    apSaveGameBuffer->BGSSaveGameBuffer_SaveFormID_TESForm((const TESForm*)pCurrentTopic, 0);
     BGSSceneAction_SaveGame(apSaveGameBuffer);
 }
 }   // namespace ns_BGSSceneActionRadio_SaveGame
@@ -840,8 +840,8 @@ namespace ns_BGSSceneActionRadio_lambda_1b512eef_operator_call {
 class TESForm;
 class FormEntryArray;
 
-struct FormEntry1402c80b0 {
-    TESForm* form;
+struct EquippedItem {
+    TESForm* Item_pObject;
 };
 
 struct FormTypeCollector1402c80b0 {
@@ -849,13 +849,13 @@ struct FormTypeCollector1402c80b0 {
     FormEntryArray** output;
 };
 
-uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry1402c80b0* entry);
+uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const EquippedItem* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_1402c80b0(FormTypeCollector1402c80b0* collector, const FormEntry1402c80b0& arEquippedItem)
+int CollectMatchingFormType_1402c80b0(FormTypeCollector1402c80b0* collector, const EquippedItem& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.Item_pObject)[0x1a];
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }

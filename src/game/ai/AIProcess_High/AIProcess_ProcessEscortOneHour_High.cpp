@@ -295,8 +295,8 @@ public:
     // TESObjectREFR::HasContainer (src: PDB 1.10.155): the shared map has no name at this address
     TESContainer* HasContainer() const;
 
-    uint64_t unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090,
-        unk098, unk0a0, unk0a8, unk0b0;
+    uint64_t unk030, unk038, unk040, unk048, unk050, unk058, mLock, pSinksA_pBuffer, unk070, unk078, pPendingRegistersA_pBuffer, unk088, unk090,
+        pPendingUnregistersA_pBuffer, unk0a0, unk0a8, unk0b0;
     TESObjectCELL* pParentCell;   // 0xb8
     OBJ_REFR data;                // 0xc0
     LOADED_REF_DATA* pLoadedData;            // 0xf0
@@ -344,11 +344,11 @@ public:
     // Actor::IsPathingComplete (src: PDB 1.10.155): the shared map has no name at this address
     bool IsPathingComplete() const;
 
-    uint64_t unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170,
+    uint64_t unk110, pPostUpdateDispelList, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170,
         unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0,
         unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250,
         unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0,
-        unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;
+        unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, pEditorLocForm, pEditorLocation;
     AIProcess* pCurrentProcess;   // 0x300
 };
 
@@ -365,7 +365,7 @@ class PlayerCharacter : public Actor
 class TESObjectCELL : public TESForm
 {
 public:
-    uint64_t unk020, unk028, unk030, unk038;
+    uint64_t unk020, strFullName, GrassCreateLock, GrassTaskLock;
     unsigned short sCellFlags;   // 0x40
 };
 
@@ -490,7 +490,7 @@ public:
 // src: PDB 1.10.155 (the member at its offset)
 struct HighProcessData
 {
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308, unk310, unk318, unk320, unk328, unk330, unk338, unk340, unk348, unk350, unk358, unk360, unk368, unk370, unk378, unk380, unk388, unk390, unk398, unk3a0, unk3a8, unk3b0, unk3b8, unk3c0, unk3c8, unk3d0, unk3d8, unk3e0, unk3e8, unk3f0, unk3f8, unk400, unk408, unk410, unk418, unk420, unk428, unk430, unk438, unk440, unk448, unk450, unk458, unk460, unk468, unk470, unk478, unk480, unk488, unk490, unk498, unk4a0, unk4a8, unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8, unk4e0, unk4e8, unk4f0, unk4f8, unk500, unk508, unk510, unk518, unk520, unk528, unk530, unk538, unk540, unk548, unk550, unk558, unk560, unk568, unk570;
+    uint64_t NonMorphChannelsInstance, GunState_CollisionRequest, GunState_UpdateTimer, unk018, unk020, unk028, unk030, unk038, unk040, pCurrentShout, unk050, unk058, unk060, unk068, pSandBoxLocation, LastSpokenToArray_pBuffer, unk080, unk088, unk090, unk098, unk0a0, unk0a8, AnimSequencer_ActionsM_pTerminator, unk0b8, AnimSequencer_ActionsM_pTable, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, PathingIdleSelectionEnums_FromState, PathingIdleSelectionEnums_ToState, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, MyReanimateData_pReanimateSpell, unk190, unk198, CurrentMovementType_TypeName, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, pTeleportFadeRef, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, CachedPathingLocation_pNavMesh, CachedPathingLocation_pNavMeshes, CachedPathingLocation_spCell, unk2a0, pCachedPathingLocationNavmesh, CachedPathingLocationLock, unk2b8, unk2c0, unk2c8, pAvoidAreas, unk2d8, strVoiceSubtitle, KnowledgeArray_pBuffer, unk2f0, unk2f8, KnowledgeLock, QueueofGreetingsArray_pBuffer, unk310, unk318, spAttackData, unk328, unk330, pOutputModel, unk340, unk348, unk350, unk358, unk360, unk368, unk370, unk378, unk380, unk388, pNode, unk398, unk3a0, unk3a8, unk3b0, unk3b8, unk3c0, unk3c8, unk3d0, unk3d8, unk3e0, unk3e8, unk3f0, unk3f8, pLastGreeting, pNextGreeting, pIdleToPlay, pTalkIdle, LoadingDynamicIdleFilename, unk428, pCommandPackage, pGreetTopic, unk440, hFaceGenGeomHandle, unk450, pLastCrippleValue, unk460, spHealthBarNode, unk470, unk478, pLeveledSpellList, unk488, unk490, unk498, hLipSynchAnim, unk4a8, unk4b0, pActorsGeneratedDetectionEvent, spDetectionListener, UpdateDetectionTimer, spRequest, unk4d8, unk4e0, unk4e8, QueuedAdjustmentA_pBuffer, unk4f8, unk500, LastQueuedAdjustmentA_pBuffer, unk510, unk518, unk520, unk528, unk530, unk538, unk540, unk548, pCrimeToReactTo, unk558, pRetrieveTarget, unk568, unk570;
     bool bActivateAnim;   // 0x578
 };
 

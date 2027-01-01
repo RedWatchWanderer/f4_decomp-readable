@@ -121,7 +121,7 @@ struct Object;
 
 struct Member50_Object
 {
-	char data[0xf0];
+	char m_buffer[0xf0];
 };
 
 struct Member140_Object
@@ -137,28 +137,28 @@ struct Member2e0_Object
 struct Object
 {
 	char pad00[0x50];
-	Member50_Object k50;
+	Member50_Object m_triangleShapePrototype0;
 	Member140_Object k140;
-	void* p2c0;
-	unsigned int u2c8;
-	unsigned int u2cc;
+	void* m_commandBlockStream_m_blocks_m_data;
+	unsigned int m_commandBlockStream_m_blocks_m_size;
+	unsigned int m_commandBlockStream_m_blocks_m_capacityAndFlags;
 	char pad2d0[0x10];
 	Member2e0_Object k2e0;
-	unsigned int u3bc;
-	unsigned __int64 u3c0;
+	unsigned int m_currentGridEntryRange_m_numElements;
+	unsigned __int64 m_currentGridEntryRange_m_next;
 };
 
 void hknpInplaceTriangleShape_ctor(void*, float);
 
 Object* hknpSimulationThreadContext_ctor(Object* apThis)
 {
-	hknpInplaceTriangleShape_ctor(&apThis->k50, 0.01f);
+	hknpInplaceTriangleShape_ctor(&apThis->m_triangleShapePrototype0, 0.01f);
 	hknpInplaceTriangleShape_ctor(&apThis->k140, 0.01f);
-	apThis->u2cc = 0x80000018;
-	apThis->p2c0 = &apThis->k2e0;
-	apThis->u2c8 = 0;
-	apThis->u3bc = 0;
-	apThis->u3c0 = 0;
+	apThis->m_commandBlockStream_m_blocks_m_capacityAndFlags = 0x80000018;
+	apThis->m_commandBlockStream_m_blocks_m_data = &apThis->k2e0;
+	apThis->m_commandBlockStream_m_blocks_m_size = 0;
+	apThis->m_currentGridEntryRange_m_numElements = 0;
+	apThis->m_currentGridEntryRange_m_next = 0;
 	return apThis;
 }
 
@@ -175,10 +175,10 @@ struct hknpSimulationThreadContext
     char pad00[0x270];
     hkThreadLocalBlockStreamAllocator* m_tempAllocator;             // 0x270
     char pad278[0x28];
-    char block2a0[8];           // 0x2a0
+    char m_commandBlockStream_m_allocator[8];           // 0x2a0
     uint32_t m_commandBlockStream_m_numTotalElements;          // 0x2a8
     char pad2ac[0xf4];
-    hkBlockStreamCommandWriter* child;     // 0x3a0
+    hkBlockStreamCommandWriter* m_commandWriter;     // 0x3a0
 
     void hknpSimulationThreadContext_appendCommands(void* arg);
 };
@@ -188,10 +188,10 @@ void hkBlockStreamBase_Stream_append(void* arg, void* field270, void* block);
 
 void hknpSimulationThreadContext::hknpSimulationThreadContext_appendCommands(void* externalCommandStream)
 {
-    if (child)
-        hkBlockStreamBase_Writer_finalize(child->sub);
+    if (m_commandWriter)
+        hkBlockStreamBase_Writer_finalize(m_commandWriter->sub);
     if (m_commandBlockStream_m_numTotalElements)
-        hkBlockStreamBase_Stream_append(externalCommandStream, m_tempAllocator, block2a0);
+        hkBlockStreamBase_Stream_append(externalCommandStream, m_tempAllocator, m_commandBlockStream_m_allocator);
 }
 }   // namespace ns_hknpSimulationThreadContext_appendCommands
 
@@ -283,8 +283,8 @@ struct hknpSimulationThreadContext {
     hkThreadLocalBlockStreamAllocator* m_tempAllocator;
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
-    char listHead[0x18];
-    char subobject[0x100];
+    char m_jacInjectors[0x18];
+    char m_commandBlockStream[0x100];
     hkBlockStreamCommandWriter* m_commandWriter;
     void shutdownThreadContext(hkThreadLocalBlockStreamAllocator* tempAllocator, hkThreadLocalBlockStreamAllocator* heapAllocator);
 };
@@ -301,7 +301,7 @@ void hknpSimulationThreadContext::shutdownThreadContext(hkThreadLocalBlockStream
 {
     delete m_commandWriter;
     m_commandWriter = nullptr;
-    hkBlockStreamBase_Stream_clear(subobject, heapAllocator);
+    hkBlockStreamBase_Stream_clear(m_commandBlockStream, heapAllocator);
 
     if (m_tempAllocator != m_heapAllocator && m_tempAllocator)
         releaseItem(m_tempAllocator);
@@ -311,7 +311,7 @@ void hknpSimulationThreadContext::shutdownThreadContext(hkThreadLocalBlockStream
     m_tempAllocator = nullptr;
     m_heapAllocator = nullptr;
     m_jacobianAllocator = nullptr;
-    m_modifierManager->iface->unregister(&listHead, 3);
+    m_modifierManager->iface->unregister(&m_jacInjectors, 3);
 }
 }   // namespace ns_hknpSimulationThreadContext_shutdownThreadContext
 
@@ -364,13 +364,13 @@ public:
             const int numElements = -(stream->m_numTotalElements + it->m_currentBlockNumElems);
             Block* block = it->m_currentBlock;
             m_startBlock = block;
-            m_startByteOffset = byteOffset;
+            m_startByteLocation = byteOffset;
             m_startBlockNumElements = blockNumElements;
             m_numElements = numElements;
         }
 
         Block* m_startBlock;                // 00
-        hkUint16 m_startByteOffset;         // 08
+        hkUint16 m_startByteLocation;         // 08
         hkUint16 m_startBlockNumElements;   // 0a
         int m_numElements;                  // 0c
     };

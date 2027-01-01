@@ -119,10 +119,10 @@ public:
 // The escort search's callback data: the object to look for, the escort, and its flag.
 struct EscortContext
 {
-    EscortContext(Actor* apActor, bool abSkipExistingFollowers) : pActor(apActor), bSkipExistingFollowers(abSkipExistingFollowers) {}
+    EscortContext(Actor* apActor, bool abSkipExistingFollowers) : pRequester(apActor), bSkipExistingFollowers(abSkipExistingFollowers) {}
 
-    TESBoundObject* pTargetObject;   // 00
-    Actor* pActor;                   // 08
+    TESBoundObject* pObject;   // 00
+    Actor* pRequester;                   // 08
     bool bSkipExistingFollowers;     // 10
 };
 
@@ -173,7 +173,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* apActor, bool abSkip
             if (pPackTarg->GetTargObject() && pPackTarg->GetTargObject()->IsBoundObject())
             {
                 pTargetObject = reinterpret_cast<TESBoundObject*>(pPackTarg->GetTargObject());
-                escortContext.pTargetObject = pTargetObject;
+                escortContext.pObject = pTargetObject;
             }
             if (pPlayer && pTargetObject == pPlayer->data.pObjectReference)
             {

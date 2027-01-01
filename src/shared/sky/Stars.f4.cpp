@@ -48,7 +48,7 @@ namespace BSResource
     {
     public:
         unsigned char pad00[0x18];
-        T Result;
+        T pNext;
     };
 
     template <class EntryT>

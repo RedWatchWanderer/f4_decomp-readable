@@ -92,8 +92,8 @@ public:
 };
 namespace RagdollSystemUtils {
 struct HasRagdollFunctor {
-  HasRagdollFunctor() : bHasRagdoll(false) {}
-  bool bHasRagdoll;
+  HasRagdollFunctor() : bSuccess(false) {}
+  bool bSuccess;
 };
 }
 extern void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(BSAnimationGraphManager *self, RagdollSystemUtils::HasRagdollFunctor &arFunctor);
@@ -277,7 +277,7 @@ BSEventNotifyControl ActorTransformSink::ProcessEvent(const BSTransformDeltaEven
   RagdollSystemUtils::HasRagdollFunctor hasRagdollFunc;
   ForEachAnimationGraph(hasRagdollFunc);
   bool bsupportedDeathAnim = false;
-  if (Actor_ShouldBeRagdolled(AsActor()) && hasRagdollFunc.bHasRagdoll && GetAnimationGraphManagerImpl(spanimGraphMgr) &&
+  if (Actor_ShouldBeRagdolled(AsActor()) && hasRagdollFunc.bSuccess && GetAnimationGraphManagerImpl(spanimGraphMgr) &&
       !(GetGraphVariableImpl(0x21, bsupportedDeathAnim) && bsupportedDeathAnim)) {
     NiTransform curTransf;
     curTransf.m_fScale = 1.0f;

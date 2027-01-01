@@ -226,19 +226,19 @@ namespace ns_std_uniform_real_float_operator_call {
 uint32_t std_mersenne_twister_operator_call(void* source);
 
 // A float range.
-struct Range
+struct std_uniform_real_float
 {
     float std_uniform_real_float_operator_call(void* source) const;
 
-    float min; // 0x00
-    float max; // 0x04
+    float _Par__Min; // 0x00
+    float _Par__Max; // 0x04
 };
 
 // Interpolates across the range by the source's value scaled by real_2f800000.
-float Range::std_uniform_real_float_operator_call(void* _Eng) const
+float std_uniform_real_float::std_uniform_real_float_operator_call(void* _Eng) const
 {
     float t = (float)std_mersenne_twister_operator_call(_Eng) * 2.3283064e-10f;
-    return (max - min) * t + min;
+    return (_Par__Max - _Par__Min) * t + _Par__Min;
 }
 }   // namespace ns_std_uniform_real_float_operator_call
 
@@ -247,18 +247,18 @@ namespace ns_std_uniform_real_Eval {
 struct RandomSampler;
 struct RandomState;
 
-struct FloatRange {
-    float minimum;
-    float maximum;
+struct std_uniform_real_float_param_type {
+    float _Min;
+    float _Max;
 };
 
 uint32_t std_mersenne_twister_operator_call(RandomState* state);
 
-float std_uniform_real_Eval(RandomSampler*, RandomState* _Eng, const FloatRange* _Par0)
+float std_uniform_real_Eval(RandomSampler*, RandomState* _Eng, const std_uniform_real_float_param_type* _Par0)
 {
     const uint32_t draw = std_mersenne_twister_operator_call(_Eng);
     const float fraction = static_cast<float>(draw) * (1.0f / 4294967296.0f);
-    return (_Par0->maximum - _Par0->minimum) * fraction + _Par0->minimum;
+    return (_Par0->_Max - _Par0->_Min) * fraction + _Par0->_Min;
 }
 }   // namespace ns_std_uniform_real_Eval
 
@@ -285,7 +285,7 @@ namespace ns_std_mersenne_twister_operator_call {
 // Returns the next value of the engine's 32-bit Mersenne Twister (the standard mt19937 parameters): refills the
 // history when it is used up, then tempers the next history word.
 
-struct RandomMT
+struct std_mersenne_twister
 {
 	enum
 	{
@@ -299,25 +299,25 @@ struct RandomMT
 	void RefillUpper()
 	{
 		for (int32_t i = kN; i < 2 * kN; ++i) {
-			uint32_t mixed = (history[i - kN] & 0x80000000) | (history[i - kN + 1] & 0x7FFFFFFF);
-			history[i] = (mixed >> 1) ^ (mixed & 1 ? 0x9908B0DF : 0) ^ history[i - kN + kM];
+			uint32_t mixed = (_Ax[i - kN] & 0x80000000) | (_Ax[i - kN + 1] & 0x7FFFFFFF);
+			_Ax[i] = (mixed >> 1) ^ (mixed & 1 ? 0x9908B0DF : 0) ^ _Ax[i - kN + kM];
 		}
 	}
 
-	uint32_t index;               // 0000
-	uint32_t history[2 * kN];     // 0004
-	uint32_t temperMask;          // 1384
+	uint32_t _Idx;               // 0000
+	uint32_t _Ax[2 * kN];     // 0004
+	uint32_t _Dxval;          // 1384
 };
 
-uint32_t RandomMT::std_mersenne_twister_operator_call()
+uint32_t std_mersenne_twister::std_mersenne_twister_operator_call()
 {
-	if (index == kN)
+	if (_Idx == kN)
 		RefillUpper();
-	else if (2 * kN <= index)
+	else if (2 * kN <= _Idx)
 		std_mersenne_twister_Refill_lower();
 
-	uint32_t result = history[index++];
-	result ^= (result >> 11) & temperMask;
+	uint32_t result = _Ax[_Idx++];
+	result ^= (result >> 11) & _Dxval;
 	result ^= (result << 7) & 0x9D2C5680;
 	result ^= (result << 15) & 0xEFC60000;
 	result ^= result >> 18;
@@ -327,28 +327,28 @@ uint32_t RandomMT::std_mersenne_twister_operator_call()
 
 // @f4 0x141b13460  VC/xutility:3489
 namespace ns_std_Rng_from_urng_Get_all_bits {
-struct Context
+struct std__Rng_from_urng
 {
-    void* unknown000;
-    uint64_t unknown008;
-    uint32_t unknown010;
+    void* _Ref;
+    uint64_t _Bits;
+    uint32_t _Bmask;
 };
 
 uint32_t std_mersenne_twister_operator_call(void* object);
 
-uint32_t std_Rng_from_urng_Get_all_bits(Context* context)
+uint32_t std_Rng_from_urng_Get_all_bits(std__Rng_from_urng* context)
 {
     uint32_t result = 0;
     uint64_t position = 0;
     do
     {
-        result <<= context->unknown008;
+        result <<= context->_Bits;
         uint32_t value;
         do
         {
-            value = std_mersenne_twister_operator_call(context->unknown000);
-        } while (value > context->unknown010);
-        position += context->unknown008;
+            value = std_mersenne_twister_operator_call(context->_Ref);
+        } while (value > context->_Bmask);
+        position += context->_Bits;
         result |= value;
     } while (position < 0x20);
     return result;
@@ -363,17 +363,17 @@ uint32_t std_Rng_from_urng_Get_all_bits(Context* context)
 
 struct RngFromUrng
 {
-    std::mt19937* m_ref;     // 0x00
-    unsigned __int64 m_bits; // 0x08
-    unsigned int m_bmask;    // 0x10
+    std::mt19937* _Ref;     // 0x00
+    unsigned __int64 _Bits; // 0x08
+    unsigned int _Bmask;    // 0x10
 };
 
 unsigned int std_Rng_from_urng_Get_bits(RngFromUrng* self)
 {
     for (;;)
     {
-        unsigned int value = (*self->m_ref)() - (std::mt19937::min)();
-        if (value <= self->m_bmask)
+        unsigned int value = (*self->_Ref)() - (std::mt19937::min)();
+        if (value <= self->_Bmask)
             return value;
     }
 }
@@ -393,14 +393,14 @@ int std_mersenne_twister_engine_min()
 
 // @f4 0x141b13700  VC/Random:1335
 namespace ns_std_mersenne_twister_seed {
-struct DataBlock
+struct std_mersenne_twister
 {
-    uint32_t count;
+    uint32_t _Idx;
     uint32_t seed;
     uint32_t values[0x26f];
 };
 
-void std_mersenne_twister_seed(DataBlock* block, uint32_t _X0, uint32_t _Fx)
+void std_mersenne_twister_seed(std_mersenne_twister* block, uint32_t _X0, uint32_t _Fx)
 {
     block->seed = _X0;
     uint32_t offset = 1;
@@ -412,13 +412,13 @@ void std_mersenne_twister_seed(DataBlock* block, uint32_t _X0, uint32_t _Fx)
         *current = _X0;
         ++current;
     }
-    block->count = 0x270;
+    block->_Idx = 0x270;
 }
 }   // namespace ns_std_mersenne_twister_seed
 
 // @f4 0x141b13750  VC/Random:1558
 struct std_mersenne_twister_engine_seed_Struct {
-    uint32_t unk00;
+    uint32_t _Idx;
     uint32_t unk04;
     uint32_t state[0x270];
 };
@@ -438,7 +438,7 @@ extern "C" void std_mersenne_twister_engine_seed(std_mersenne_twister_engine_see
         *p = value;
         ++p;
     } while (--n);
-    self->unk00 = 0x270;
+    self->_Idx = 0x270;
 }
 
 // @f4 0x142aecd40  bscore/BSRandom.cpp:32

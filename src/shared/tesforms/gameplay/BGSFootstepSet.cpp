@@ -111,10 +111,10 @@ struct Object2 {
 
 struct Object {
     const void* const* vtable;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
-    uint16_t unk18;
-    uint8_t kind;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
     Object2 arrays[5];
 };
 
@@ -131,7 +131,7 @@ void BGSFootstepSet_InitializeData()
         BSTArrayBase_ctor(&item->base);
         ++item;
     }
-    object.kind = 0x73;
+    object.cFormType = 0x73;
     Object2* tail = object.arrays + 5;
     for (int i = count; i >= 0; --i)
     {
@@ -269,8 +269,8 @@ class Unknown_Array;
 
 // The captures of the lambda: the array the resolved footsteps go to and the form whose file the ids come from.
 struct Unknown_Lambda {
-    Unknown_Array* pTarget;
-    TESForm* pOwner;
+    Unknown_Array* initArray;
+    TESForm* __this;
 };
 
 // A BSTArray of footsteps on the heap allocator.  src: PC_PDB_2019 BSTArray<BGSFootstep*,BSTArrayHeapAllocator>
@@ -322,7 +322,7 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_BGSFootstep_BSTArrayHeapAlloc
     BSContainer::ForEachResult result = BSContainer::kContinue;
     for (BGSFootstep** it = begin(), **last = end(); it != last && result == BSContainer::kContinue; ++it) {
         BGSFootstep* pFootstep = *it;
-        TESForm* pOwner = functor.pOwner;
+        TESForm* pOwner = functor.__this;
         uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pFootstep));
         if (formID && pOwner) {
             TESForm::AddCompileIndex(formID, pOwner->GetFile(-1));
@@ -331,7 +331,7 @@ BSContainer::ForEachResult Unknown_Array::BSTArray_BGSFootstep_BSTArrayHeapAlloc
                 continue;
             }
         }
-        functor.pTarget->Add(pFootstep);
+        functor.initArray->Add(pFootstep);
         result = BSContainer::kContinue;
     }
     return result;
@@ -759,13 +759,13 @@ ENUM_FORM_ID GetBGSFootstepSetFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404ab660  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSFootstepSet_115 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSFootstepSet_115_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSFootstepSet_115_GetFormName(ConcreteFormFactory_BGSFootstepSet_115* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstepSet_115_GetFormName
 
@@ -783,13 +783,13 @@ OBJECT_CATEGORY_TYPE GetBGSFootstepSetFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1404ab680  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSFootstepSet_115_74_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectName(ConcreteObjectFormFactory_BGSFootstepSet_115_74_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectName
 

@@ -15,12 +15,12 @@ extern "C" void BSUDPSocket_SetOptions(void* self);
 extern "C" void BSUDPSocket_Bind(void* self);
 
 struct BSUDPSocket {
-    uintptr_t sock;
+    uintptr_t Socket;
 };
 
 extern "C" BSUDPSocket* BSUDPSocket_ctor(BSUDPSocket* self)
 {
-    self->sock = socket(2, 2, 17);
+    self->Socket = socket(2, 2, 17);
     BSUDPSocket_SetOptions(self);
     BSUDPSocket_Bind(self);
     return self;
@@ -61,7 +61,7 @@ extern "C" __declspec(dllimport) int __stdcall sendto(uintptr_t s, const char* b
 struct Result
 {
     Result() {}
-    int32_t value;
+    int32_t PlatformCode;
 };
 
 void BSSocketError_FromPlatformCode(Result* result, int sent); // build from sendto's return
@@ -70,13 +70,13 @@ struct BSUDPSocket
 {
     Result BSUDPSocket_Send(const char* buffer, int length, const void* address); // send to
 
-    uintptr_t socket; // 0x00
+    uintptr_t Socket; // 0x00
 };
 
 Result BSUDPSocket::BSUDPSocket_Send(const char* message, int messageLength, const void* clientAddr)
 {
     Result result;
-    BSSocketError_FromPlatformCode(&result, sendto(socket, message, messageLength, 0, clientAddr, 16));
+    BSSocketError_FromPlatformCode(&result, sendto(Socket, message, messageLength, 0, clientAddr, 16));
     return result;
 }
 }   // namespace ns_BSUDPSocket_Send
@@ -88,12 +88,12 @@ extern "C" void BSUDPSocket_Bind(void* self);
 extern "C" __declspec(dllimport) uintptr_t __stdcall socket(int af, int type, int protocol);
 
 struct BSUDPSocket {
-    uintptr_t handle;
+    uintptr_t Socket;
 };
 
 extern "C" void BSUDPSocket_Initialize(BSUDPSocket* self)
 {
-    self->handle = socket(2, 2, 17);
+    self->Socket = socket(2, 2, 17);
     BSUDPSocket_SetOptions(self);
     BSUDPSocket_Bind(self);
 }
@@ -152,11 +152,11 @@ namespace ns_BSUDPSocket_Bind {
 struct sockaddr; // opaque here; only its pointer crosses the interface
 
 struct BSUDPSocket {
-    unsigned __int64 socket; // 0x00: the handle to bind
+    unsigned __int64 Socket; // 0x00: the handle to bind
     void BSUDPSocket_Bind();
 };
 
-struct ADDRINFOW {               // stand-in for the Windows SDK type (Q5 debt)
+struct addrinfoW {               // stand-in for the Windows SDK type (Q5 debt)
     int ai_flags;                // 0x00: AI_PASSIVE
     int ai_family;               // 0x04: AF_INET
     int ai_socktype;             // 0x08: SOCK_DGRAM
@@ -164,12 +164,12 @@ struct ADDRINFOW {               // stand-in for the Windows SDK type (Q5 debt)
     unsigned __int64 ai_addrlen; // 0x10: length of the resolved address
     wchar_t* ai_canonname;       // 0x18
     sockaddr* ai_addr;           // 0x20
-    ADDRINFOW* ai_next;          // 0x28
+    addrinfoW* ai_next;          // 0x28
 };
 
 extern "C" {
-    __declspec(dllimport) int __cdecl GetAddrInfoW(const wchar_t* node, const wchar_t* service, const ADDRINFOW* hints, ADDRINFOW** result);
-    __declspec(dllimport) void __cdecl FreeAddrInfoW(ADDRINFOW* info);
+    __declspec(dllimport) int __cdecl GetAddrInfoW(const wchar_t* node, const wchar_t* service, const addrinfoW* hints, addrinfoW** result);
+    __declspec(dllimport) void __cdecl FreeAddrInfoW(addrinfoW* info);
     __declspec(dllimport) int __cdecl bind(unsigned __int64 s, const sockaddr* name, int namelen);
     __declspec(dllimport) int __cdecl _itow_s(int value, wchar_t* str, unsigned __int64 sizeInCharacters, int radix);
 }
@@ -177,8 +177,8 @@ extern "C" {
 void BSUDPSocket::BSUDPSocket_Bind()
 {
     wchar_t portA[10];
-    ADDRINFOW hints;
-    ADDRINFOW* paddr;
+    addrinfoW hints;
+    addrinfoW* paddr;
     memset(&hints, 0, sizeof(hints));
     hints.ai_family = 2;      // AF_INET
     hints.ai_socktype = 2;    // SOCK_DGRAM
@@ -186,7 +186,7 @@ void BSUDPSocket::BSUDPSocket_Bind()
     hints.ai_flags = 1;       // AI_PASSIVE
     _itow_s(28000, portA, 10, 10);
     GetAddrInfoW(nullptr, portA, &hints, &paddr);
-    bind(socket, paddr->ai_addr, static_cast<int>(paddr->ai_addrlen));
+    bind(Socket, paddr->ai_addr, static_cast<int>(paddr->ai_addrlen));
     FreeAddrInfoW(paddr);
 }
 }   // namespace ns_BSUDPSocket_Bind

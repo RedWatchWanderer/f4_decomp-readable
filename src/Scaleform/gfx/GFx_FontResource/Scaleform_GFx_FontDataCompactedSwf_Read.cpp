@@ -540,7 +540,7 @@ public:
 };
 
 struct LoadStatesInner { char pad[0x40]; FontCompactorParams* pFontCompactorParams; };
-struct LoadStates { char pad[0x10]; LoadStatesInner* pInner; };
+struct LoadStates { char pad[0x10]; LoadStatesInner* pBindStates; };
 
 class LoadProcess
 {
@@ -610,8 +610,8 @@ void FontDataCompactedSwf::Read(LoadProcess* p, const TagInfo& tagInfo)
 
     if ((tagInfo.TagType == Tag_DefineFont2) || (tagInfo.TagType == Tag_DefineFont3))
     {
-        unsigned nominalSize = p->GetLoadStates()->pInner->pFontCompactorParams->GetNominalSize();
-        bool mergeContours = p->GetLoadStates()->pInner->pFontCompactorParams->NeedMergeContours();
+        unsigned nominalSize = p->GetLoadStates()->pBindStates->pFontCompactorParams->GetNominalSize();
+        bool mergeContours = p->GetLoadStates()->pBindStates->pFontCompactorParams->NeedMergeContours();
         FontCompactor compactor(Container);
 
         if (tagInfo.TagType == Tag_DefineFont2)

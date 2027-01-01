@@ -32,10 +32,10 @@ public:
     uint32_t m_fNextHighSumOfWeights;
     uint32_t m_fHighEaseSpinner;
     uint32_t unk44;
-    float value48;  // 48
-    float value4C;  // 4C
-    float value50;  // 50
-    float value54;  // 54
+    float m_kQuaternionValue_m_fW;  // 48
+    float m_kQuaternionValue_m_fX;  // 4C
+    float m_kQuaternionValue_m_fY;  // 50
+    float m_kQuaternionValue_m_fZ;  // 54
 };
 
 bool NiBlendInterpolator_IsEqual(NiBlendQuaternionInterpolator* object, NiBlendQuaternionInterpolator* other);  // the base class's IsEqual
@@ -47,10 +47,10 @@ bool IsEqual(NiBlendQuaternionInterpolator* object, NiBlendQuaternionInterpolato
     if (!NiBlendInterpolator_IsEqual(object, pkObject)) {
         return false;
     }
-    if (object->value48 != pkObject->value48 ||
-        object->value4C != pkObject->value4C ||
-        object->value50 != pkObject->value50 ||
-        object->value54 != pkObject->value54) {
+    if (object->m_kQuaternionValue_m_fW != pkObject->m_kQuaternionValue_m_fW ||
+        object->m_kQuaternionValue_m_fX != pkObject->m_kQuaternionValue_m_fX ||
+        object->m_kQuaternionValue_m_fY != pkObject->m_kQuaternionValue_m_fY ||
+        object->m_kQuaternionValue_m_fZ != pkObject->m_kQuaternionValue_m_fZ) {
         return false;
     }
     return true;
@@ -121,11 +121,11 @@ struct NiBlendQuaternionInterpolator
     uint8_t                   unk00[0x18];
     uint8_t                   m_uFlags;        // 0x18, bit 0: use the fixed time
     uint8_t                   unk19[0xF];
-    NiInterpolator* interpolator; // 0x28
+    NiInterpolator* m_pkSingleInterpolator; // 0x28
     uint8_t                   unk30[4];
     float                     m_fSingleTime;    // 0x34
     uint8_t                   unk38[0x10];
-    NiQuaternion              cached;       // 0x48
+    NiQuaternion              m_kQuaternionValue;       // 0x48
 };
 
 // Evaluates the rotation at the time; falls back to identity (and returns false) when the time is invalid or the
@@ -137,16 +137,16 @@ bool NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_StoreSingleVal
     if (fTime == NiBlendInterpolator_INVALID_TIME)
     {
         *kValue = NiInterpolator_INVALID_QUATERNION;
-        cached = *kValue;
+        m_kQuaternionValue = *kValue;
         return false;
     }
-    if (!interpolator->Update(fTime, pkInterpTarget, &cached))
+    if (!m_pkSingleInterpolator->Update(fTime, pkInterpTarget, &m_kQuaternionValue))
     {
         *kValue = NiInterpolator_INVALID_QUATERNION;
-        cached = *kValue;
+        m_kQuaternionValue = *kValue;
         return false;
     }
-    *kValue = cached;
+    *kValue = m_kQuaternionValue;
     return true;
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_StoreSingleValue

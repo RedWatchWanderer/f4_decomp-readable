@@ -135,7 +135,7 @@ struct ScrapStreamer
 struct SpellData
 {
     uint64_t pSpell;
-    uint8_t properties[4];
+    uint8_t fThreshold[4];
     void LoadFrom(ScrapStreamer* reader);
 };
 
@@ -145,13 +145,13 @@ void SpellData::LoadFrom(ScrapStreamer* arStreamer)
     if (arStreamer->usVersion >= 130)
     {
         arStreamer->ReadId(uispellFormID);
-        arStreamer->ReadProperties(properties);
+        arStreamer->ReadProperties(fThreshold);
     }
     else
     {
         arStreamer->ReadId(uispellFormID);
         arStreamer->pLoc += 4;
-        arStreamer->ReadProperties(properties);
+        arStreamer->ReadProperties(fThreshold);
     }
     pSpell = uispellFormID;
 }
@@ -194,7 +194,7 @@ struct WeatherArrayStorage
 
 struct WeatherArrayCount
 {
-    uint32_t count;
+    uint32_t iSize;
 };
 
 
@@ -209,15 +209,15 @@ struct TESWeather
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
     void* formData;
-    TESTexture1024 cloudTextures[32];
+    TESTexture1024 cloudTexture[32];
     uint8_t cloudSpeeds[2][32];
-    uint32_t cloudColors[32][8];
-    float cloudAlphas[32][8];
+    uint32_t uiCloudColorData[32][8];
+    float fCloudAlpha[32][8];
     uint32_t uiCloudLayerDisabledBits;
     float fogSettings[23];
     uint32_t weatherColors[16][8];
     uint32_t imageSpaceColors[3][8];
-    float cloudScales[32];
+    float FogColorScales[32];
     WeatherArrayStorage firstArray;
     WeatherArrayStorage secondArray;
     void* soundList_m_item;
@@ -227,7 +227,7 @@ struct TESWeather
     uint32_t effectFlags;
     uint32_t uiNumCloudLayers;
     void* colorModifiers[16];
-    BGSDirectionalAmbientLightingColors ambientColors[8];
+    BGSDirectionalAmbientLightingColors DirectionalAmbientLightingColors[8];
     TESModel Aurora;
 
     TESWeather* TESWeather_ctor();
@@ -245,7 +245,7 @@ TESWeather* TESWeather::TESWeather_ctor()
 {
     TESForm_ctor(this);
     this->vtable = TESWeather_vftable;
-    char* component = reinterpret_cast<char*>(cloudTextures);
+    char* component = reinterpret_cast<char*>(cloudTexture);
     int remaining = 31;
     do
     {
@@ -262,7 +262,7 @@ TESWeather* TESWeather::TESWeather_ctor()
     this->soundList_m_pkNext = 0;
     BSTArrayHeapAllocator_ctor(&this->SkyStaticsA);
     BSTArrayBase_ctor(&this->effectCount);
-    component = reinterpret_cast<char*>(ambientColors);
+    component = reinterpret_cast<char*>(DirectionalAmbientLightingColors);
     remaining = 7;
     do
     {
@@ -293,8 +293,8 @@ struct TESTexture1024 {
 };
 
 // The small array bookkeeping block that follows the heap allocator.
-struct WeatherArrayBase {
-    uint32_t size;
+struct BSTArrayBase {
+    uint32_t iSize;
 };
 
 class TESWeather {
@@ -304,11 +304,11 @@ public:
     virtual void unimplementedVirtual();  // src: RTTI (TESWeather vtable)
 
     char beforeSkyStatics[0x20];                    // 0x008
-    TESTexture1024 skyStatics[32];                  // 0x028
+    TESTexture1024 cloudTexture[32];                  // 0x028
     char beforeSubobjects[0xdc8 - 0x228];           // 0x228
-    char subobjectdc8[0x10];                        // 0xdc8
+    char soundList[0x10];                        // 0xdc8
     BSTArrayHeapAllocator allocator;                // 0xdd8
-    WeatherArrayBase arrayBase;                     // 0xde8
+    BSTArrayBase arrayBase;                     // 0xde8
     char beforeFieldF78[0xf78 - 0xdec];             // 0xdec
     char fieldF78[0x10];                            // 0xf78
 };
@@ -319,14 +319,14 @@ TESWeather::~TESWeather() {
 
     if (this->allocator.data != 0) {
         this->allocator.Deallocate();
-        this->arrayBase.size = 0;
+        this->arrayBase.iSize = 0;
     }
 
     BSTArrayBase_dtor(&this->arrayBase);
     BSTArrayHeapAllocator_dtor(&this->allocator);
-    BSSimpleList_TESWeather_WeatherSound_dtor(&this->subobjectdc8);
+    BSSimpleList_TESWeather_WeatherSound_dtor(&this->soundList);
 
-    char* entry = &this->skyStatics[0].storage[0] + 0x200;
+    char* entry = &this->cloudTexture[0].storage[0] + 0x200;
     for (int i = 31; i >= 0; --i) {
         entry -= 0x10;
         TESTexture_dtor(entry);
@@ -344,7 +344,7 @@ public:
 
     uint8_t unknown000[0x268];
     uint32_t values[0x2E2];
-    uint32_t count;
+    uint32_t uiNumCloudLayers;
 };
 
 uint32_t TESWeather_GetCloudColor_Class::TESWeather_GetCloudColor(uint32_t index, int32_t kind) const
@@ -357,7 +357,7 @@ uint32_t TESWeather_GetCloudColor_Class::TESWeather_GetCloudColor(uint32_t index
     else
         result = kind == 0 ? 0x5b4b46 : 0x6c5953;
 
-    uint32_t total = count;
+    uint32_t total = uiNumCloudLayers;
     if (total != 0)
     {
         if (index >= total)
@@ -376,12 +376,12 @@ struct TESWeather_SetCloudColor_Table
     uint8_t  unk000[0x268];
     uint32_t values[1][8]; // 0x268
     uint8_t  pad[0xdf0 - 0x268 - 0x20];
-    uint32_t rows;         // 0xdf0
+    uint32_t uiNumCloudLayers;         // 0xdf0
 };
 
 void TESWeather_SetCloudColor_Table::TESWeather_SetCloudColor(uint32_t row, int32_t column, uint32_t value)
 {
-    if (row < rows)
+    if (row < uiNumCloudLayers)
         values[row][column] = value;
 }
 
@@ -420,11 +420,11 @@ public:
   virtual ~TESForm();
   TESFile *GetFile(int);
   static void AddCompileIndex(unsigned &, TESFile *);
-  const TESFileArray* sourceFiles;
-  unsigned flags, formID;
-  unsigned short changeFlags;
-  unsigned char formType;
-  bool initialized() const { return ((flags >> 3) & 1) != 0; }
+  const TESFileArray* SourceFiles;
+  unsigned iFormFlags, iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
+  bool initialized() const { return ((iFormFlags >> 3) & 1) != 0; }
   void reportMissing() const {
     struct Methods {
       void *operations[0x39];
@@ -442,12 +442,12 @@ struct SpellData {
   void *conditions;
 };
 struct WeatherSound {
-  BGSSoundDescriptorForm *sound;
-  unsigned kind;
+  BGSSoundDescriptorForm *pSoundForm;
+  unsigned eType;
 };
 struct WeatherSoundList {
-  WeatherSound *entry;
-  WeatherSoundList *next;
+  WeatherSound *m_item;
+  WeatherSoundList *m_pkNext;
 };
 struct WeatherFormArray : BSTArrayHeapAllocator, BSTArrayBase {
   TESForm **entries() const { return static_cast<TESForm **>(data); }
@@ -479,17 +479,17 @@ class TESWeather : public TESForm {
 public:
   virtual void InitItemImpl();
   char weatherData[0xda8 - sizeof(TESForm)];
-  SpellData statusEffects[2];
+  SpellData WeatherSpellData[2];
   WeatherSoundList sounds;
-  WeatherFormArray skyStatics;
+  WeatherFormArray SkyStaticsA;
   void *weatherSounds;
-  TESImageSpace *imageSpace[8];
-  BGSGodRays *godRays[8];
+  TESImageSpace *pImageSpace[8];
+  BGSGodRays *pGodRaysA[8];
   char skyData[0xfa8 - 0xe78];
-  BGSLensFlare *lensFlare;
+  BGSLensFlare *pSunGlareLensFlare;
   void *model;
-  BGSShaderParticleGeometryData *precipitation;
-  BGSReferenceEffect *referenceEffect;
+  BGSShaderParticleGeometryData *pPrecipitationData;
+  BGSReferenceEffect *pReferenceEffect;
 };
 struct FormVisitor {
   TESWeather *owner;
@@ -520,24 +520,24 @@ void TESWeather::InitItemImpl() {
     return;
   for (unsigned i = 0; i < 8; ++i) {
     unsigned tempint;
-    link(this->imageSpace[i], this, tempint, true, false);
-    link(this->godRays[i], this, tempint, true, true);
+    link(this->pImageSpace[i], this, tempint, true, false);
+    link(this->pGodRaysA[i], this, tempint, true, true);
   }
-  unsigned tempint = storedID(this->precipitation);
+  unsigned tempint = storedID(this->pPrecipitationData);
   if (tempint) {
     TESForm::AddCompileIndex(tempint, this->GetFile(-1));
     TESForm *pform = TESForm_GetFormByNumericID(tempint);
     BGSShaderParticleGeometryData *data =
-        pform && pform->formType == 0x3b
+        pform && pform->cFormType == 0x3b
             ? static_cast<BGSShaderParticleGeometryData *>(TESForm_GetFormByNumericID(tempint))
             : 0;
     if (!data)
       this->reportMissing();
-    this->precipitation = data;
+    this->pPrecipitationData = data;
   }
-  link(this->referenceEffect, this, tempint, true, true);
-  BSTArray_ForEach_SkyStaticFunctors(&this->skyStatics, FormVisitor(this));
-  WeatherFormArray &arr = this->skyStatics;
+  link(this->pReferenceEffect, this, tempint, true, true);
+  BSTArray_ForEach_SkyStaticFunctors(&this->SkyStaticsA, FormVisitor(this));
+  WeatherFormArray &arr = this->SkyStaticsA;
   unsigned count = arr.size;
   TESForm **p = arr.begin();
   while (p != arr.limit(count)) {
@@ -546,11 +546,11 @@ void TESWeather::InitItemImpl() {
     else
       ++p;
   }
-  link(this->lensFlare, this, tempint, true, true);
-  for (WeatherSoundList *p = &this->sounds; p && p->entry; p = p->next)
-    link(p->entry->sound, this, tempint, false, true);
+  link(this->pSunGlareLensFlare, this, tempint, true, true);
+  for (WeatherSoundList *p = &this->sounds; p && p->m_item; p = p->m_pkNext)
+    link(p->m_item->pSoundForm, this, tempint, false, true);
   for (unsigned i = 0; i < 2; ++i)
-    link(this->statusEffects[i].pSpell, this, tempint, false, true);
+    link(this->WeatherSpellData[i].pSpell, this, tempint, false, true);
   TESForm_SetInitialized(this, true);
 }
 }   // namespace ns_TESWeather_InitItemImpl
@@ -575,67 +575,67 @@ struct WeatherFog {
 enum WeatherColor { waterMultiplier = 14, sunGlare, moonGlare };
 
 struct TESWeather : TESForm {
-    unsigned spellContext;
+    unsigned eContext;
     struct CloudTexture { void* type; const char* path; };
     CloudTexture cloudTexture[32];
-    signed char cloudLayerSpeedY[32], cloudLayerSpeedX[32];
-    unsigned cloudColorData[32][8];
-    float cloudAlpha[32][8];
-    unsigned cloudLayerDisabledBits;
-    unsigned char weatherData[20];
-    WeatherFog fog;
-    unsigned colorData[19][8];
-    float fogColorScales[4][8];
-    unsigned char weatherSpellData[0x20], soundList[0x10], skyStatics[0x18];
-    unsigned numCloudLayers;
-    TESImageSpace* imageSpace[8];
-    BGSGodRays* godRays[8];
-    unsigned char directionalAmbientLightingColors[8][0x20];
-    unsigned char auroraModel[0x30];
-    BGSLensFlare* sunGlareLensFlare;
-    float volatilityMult, visibilityMult;
-    BGSShaderParticleGeometryData* precipitationData;
-    BGSReferenceEffect* referenceEffect;
+    signed char ucCloudLayerSpeedY[32], ucCloudLayerSpeedX[32];
+    unsigned uiCloudColorData[32][8];
+    float fCloudAlpha[32][8];
+    unsigned uiCloudLayerDisabledBits;
+    unsigned char ucWeatherData[20];
+    WeatherFog fFogData;
+    unsigned uiColorData[19][8];
+    float FogColorScales[4][8];
+    unsigned char WeatherSpellData[0x20], soundList[0x10], SkyStaticsA[0x18];
+    unsigned uiNumCloudLayers;
+    TESImageSpace* pImageSpace[8];
+    BGSGodRays* pGodRaysA[8];
+    unsigned char DirectionalAmbientLightingColors[8][0x20];
+    unsigned char Aurora[0x30];
+    BGSLensFlare* pSunGlareLensFlare;
+    float fVolatilityMult, fVisibilityMult;
+    BGSShaderParticleGeometryData* pPrecipitationData;
+    BGSReferenceEffect* pReferenceEffect;
 
     void InitializeData() override;
 };
 
 // src: RTTI TESWeather and the modding community TESForm virtual layout
 void TESWeather::InitializeData() {
-    numCloudLayers = 3;
-    memset(colorData, 0, sizeof(colorData));
-    memset(weatherData, 0, sizeof(weatherData));
-    std::fill_n(reinterpret_cast<unsigned char*>(&fog), sizeof(fog), static_cast<unsigned char>(0));
-    fog.dayPower = 1.0f;
-    fog.nightPower = 1.0f;
-    fog.dayMax = 1.0f;
-    fog.nightMax = 1.0f;
-    fog.dayHeightRange = 10000.0f;
-    fog.nightHeightRange = 10000.0f;
-    fog.dayDensityScale = 1.0f;
-    fog.nightDensityScale = 1.0f;
-    memset(cloudLayerSpeedY, 127, sizeof(cloudLayerSpeedY));
-    memset(cloudLayerSpeedX, 127, sizeof(cloudLayerSpeedX));
-    memset(cloudColorData, 0, sizeof(cloudColorData));
+    uiNumCloudLayers = 3;
+    memset(uiColorData, 0, sizeof(uiColorData));
+    memset(ucWeatherData, 0, sizeof(ucWeatherData));
+    std::fill_n(reinterpret_cast<unsigned char*>(&fFogData), sizeof(fFogData), static_cast<unsigned char>(0));
+    fFogData.dayPower = 1.0f;
+    fFogData.nightPower = 1.0f;
+    fFogData.dayMax = 1.0f;
+    fFogData.nightMax = 1.0f;
+    fFogData.dayHeightRange = 10000.0f;
+    fFogData.nightHeightRange = 10000.0f;
+    fFogData.dayDensityScale = 1.0f;
+    fFogData.nightDensityScale = 1.0f;
+    memset(ucCloudLayerSpeedY, 127, sizeof(ucCloudLayerSpeedY));
+    memset(ucCloudLayerSpeedX, 127, sizeof(ucCloudLayerSpeedX));
+    memset(uiCloudColorData, 0, sizeof(uiCloudColorData));
     for (unsigned layer = 0; layer < 32; ++layer)
         for (unsigned time = 0; time < 8; ++time)
-            cloudAlpha[layer][time] = 1.0f;
-    memset(imageSpace, 0, sizeof(imageSpace));
-    memset(godRays, 0, sizeof(godRays));
-    precipitationData = 0;
-    referenceEffect = 0;
-    cloudLayerDisabledBits = 0;
+            fCloudAlpha[layer][time] = 1.0f;
+    memset(pImageSpace, 0, sizeof(pImageSpace));
+    memset(pGodRaysA, 0, sizeof(pGodRaysA));
+    pPrecipitationData = 0;
+    pReferenceEffect = 0;
+    uiCloudLayerDisabledBits = 0;
     for (unsigned time = 0; time < 8; ++time) {
-        colorData[waterMultiplier][time] = 0x00ffffff;
-        colorData[moonGlare][time] = 0x00ffffff;
-        colorData[sunGlare][time] = 0x00ffffff;
+        uiColorData[waterMultiplier][time] = 0x00ffffff;
+        uiColorData[moonGlare][time] = 0x00ffffff;
+        uiColorData[sunGlare][time] = 0x00ffffff;
     }
     for (unsigned channel = 0; channel < 4; ++channel)
         for (unsigned time = 0; time < 8; ++time)
-            fogColorScales[channel][time] = 1.0f;
-    sunGlareLensFlare = 0;
-    volatilityMult = 1.0f;
-    visibilityMult = 1.0f;
+            FogColorScales[channel][time] = 1.0f;
+    pSunGlareLensFlare = 0;
+    fVolatilityMult = 1.0f;
+    fVisibilityMult = 1.0f;
 }
 }   // namespace ns_TESWeather_InitializeData
 
@@ -686,7 +686,7 @@ public:
     TESTexture1024 cloudTexture[32];
     uint8_t unk228[0xdc8 - 0x228];
     WeatherSoundList soundList;
-    StaticArray skyStatics;
+    StaticArray SkyStaticsA;
     uint8_t unkDF0[0xf78 - 0xdf0];
     TESModel aurora;
 };
@@ -696,7 +696,7 @@ void TESWeather::ClearData()
 {
     TESForm::ClearData();
     soundList.FlushList();
-    skyStatics.Clear();
+    SkyStaticsA.Clear();
     aurora.ClearDataComponent();
     for (int i = 0; i < 32; i++) {
         cloudTexture[i].ClearDataComponent();
@@ -715,7 +715,7 @@ struct FormHeader {
     unsigned char type;
 };
 
-struct TESTexture1024 { void* vtable; FixedString name; };
+struct TESTexture1024 { void* vtable; FixedString TextureName; };
 struct SpellData { void* spell; float threshold; };
 struct WeatherSoundList { void* sound; void* next; };
 struct StaticStorage { void** data; unsigned capacity; };
@@ -729,28 +729,28 @@ enum WeatherProperty {
 };
 struct TESWeather {
     FormHeader form;
-    unsigned spellContext;
+    unsigned eContext;
     TESTexture1024 cloudTexture[32];
-    unsigned char cloudLayerSpeedY[32];
-    unsigned char cloudLayerSpeedX[32];
-    unsigned cloudColor[32][8];
-    float cloudAlpha[32][8];
-    unsigned disabledClouds;
-    unsigned char weatherData[20];
-    float fog[18];
-    unsigned color[19][8];
-    float fogColorScales[4][8];
-    SpellData weatherSpells[2];
-    WeatherSoundList sounds;
-    SkyStatics skyStatics;
-    unsigned numCloudLayers;
-    void* imageSpace[8];
-    void* godRays[8];
-    BGSDirectionalAmbientLightingColors ambient[8];
-    TESModel aurora;
-    BGSLensFlare* lensFlare;
-    float volatility;
-    float visibility;
+    unsigned char ucCloudLayerSpeedY[32];
+    unsigned char ucCloudLayerSpeedX[32];
+    unsigned uiCloudColorData[32][8];
+    float fCloudAlpha[32][8];
+    unsigned uiCloudLayerDisabledBits;
+    unsigned char ucWeatherData[20];
+    float fFogData[18];
+    unsigned uiColorData[19][8];
+    float FogColorScales[4][8];
+    SpellData WeatherSpellData[2];
+    WeatherSoundList soundList;
+    SkyStatics SkyStaticsA;
+    unsigned uiNumCloudLayers;
+    void* pImageSpace[8];
+    void* pGodRaysA[8];
+    BGSDirectionalAmbientLightingColors DirectionalAmbientLightingColors[8];
+    TESModel Aurora;
+    BGSLensFlare* pSunGlareLensFlare;
+    float fVolatilityMult;
+    float fVisibilityMult;
     void MakeDefault();
 };
 
@@ -759,104 +759,104 @@ extern FixedString& BSFixedString_operator_shl(FixedString* name, const char* va
 
 void TESWeather::MakeDefault()
 {
-    numCloudLayers = 3;
+    uiNumCloudLayers = 3;
     unsigned previousContext = etMemContextS;
     etMemContextS = 0x62;
-    BSFixedString_operator_shl(&cloudTexture[0].name, "Sky\\WastelandCloudCloudyUpper01.dds");
+    BSFixedString_operator_shl(&cloudTexture[0].TextureName, "Sky\\WastelandCloudCloudyUpper01.dds");
     etMemContextS = 0x62;
-    BSFixedString_operator_shl(&cloudTexture[1].name, "Sky\\WastelandCloudHorizon01.dds");
+    BSFixedString_operator_shl(&cloudTexture[1].TextureName, "Sky\\WastelandCloudHorizon01.dds");
     etMemContextS = 0x62;
-    BSFixedString_operator_shl(&cloudTexture[2].name, "Sky\\WastelandCloudCloudyLower01.dds");
+    BSFixedString_operator_shl(&cloudTexture[2].TextureName, "Sky\\WastelandCloudCloudyLower01.dds");
     etMemContextS = previousContext;
 
-    cloudLayerSpeedY[0] = 51;
-    cloudLayerSpeedX[0] = 51;
-    cloudColor[0][sunrise] = 0x5B4B46;
-    cloudColor[0][day] = 0x9B9B9B;
-    cloudColor[0][sunset] = 0x6C5953;
-    cloudColor[0][night] = 0x1C140F;
-    cloudColor[0][earlySunrise] = 0x3B2F2A;
-    cloudColor[0][lateSunrise] = 0x7B7370;
-    cloudColor[0][earlySunset] = 0x837A77;
-    cloudColor[0][lateSunset] = 0x443631;
-    weatherData[windSpeed] = 51;
-    weatherData[transition] = 255;
-    weatherData[sunGlare] = 255;
-    weatherData[sunDamage] = 255;
-    weatherData[beginPrecip] = 0;
-    weatherData[endPrecip] = 255;
-    weatherData[beginThunder] = 0;
-    weatherData[endThunder] = 255;
-    weatherData[thunderFrequency] = 50;
-    weatherData[weatherFlags] = 0;
-    weatherData[windDirection] = 0;
-    weatherData[windRange] = 0;
-    weatherData[windTurbulence] = 51;
+    ucCloudLayerSpeedY[0] = 51;
+    ucCloudLayerSpeedX[0] = 51;
+    uiCloudColorData[0][sunrise] = 0x5B4B46;
+    uiCloudColorData[0][day] = 0x9B9B9B;
+    uiCloudColorData[0][sunset] = 0x6C5953;
+    uiCloudColorData[0][night] = 0x1C140F;
+    uiCloudColorData[0][earlySunrise] = 0x3B2F2A;
+    uiCloudColorData[0][lateSunrise] = 0x7B7370;
+    uiCloudColorData[0][earlySunset] = 0x837A77;
+    uiCloudColorData[0][lateSunset] = 0x443631;
+    ucWeatherData[windSpeed] = 51;
+    ucWeatherData[transition] = 255;
+    ucWeatherData[sunGlare] = 255;
+    ucWeatherData[sunDamage] = 255;
+    ucWeatherData[beginPrecip] = 0;
+    ucWeatherData[endPrecip] = 255;
+    ucWeatherData[beginThunder] = 0;
+    ucWeatherData[endThunder] = 255;
+    ucWeatherData[thunderFrequency] = 50;
+    ucWeatherData[weatherFlags] = 0;
+    ucWeatherData[windDirection] = 0;
+    ucWeatherData[windRange] = 0;
+    ucWeatherData[windTurbulence] = 51;
 
-    fog[0] = fog[2] = 27852.8f;
-    fog[1] = fog[3] = 163840.0f;
-    fog[8] = fog[10] = 0.0f;
-    fog[9] = fog[11] = 10000.0f;
-    fog[14] = fog[16] = 0.0f;
-    fog[15] = fog[17] = 10000.0f;
-    fog[4] = fog[5] = 1.0f;
-    fog[6] = fog[7] = 1.0f;
-    fog[12] = fog[13] = 1.0f;
+    fFogData[0] = fFogData[2] = 27852.8f;
+    fFogData[1] = fFogData[3] = 163840.0f;
+    fFogData[8] = fFogData[10] = 0.0f;
+    fFogData[9] = fFogData[11] = 10000.0f;
+    fFogData[14] = fFogData[16] = 0.0f;
+    fFogData[15] = fFogData[17] = 10000.0f;
+    fFogData[4] = fFogData[5] = 1.0f;
+    fFogData[6] = fFogData[7] = 1.0f;
+    fFogData[12] = fFogData[13] = 1.0f;
 
-    color[7][sunrise] = 0x846C66;
-    color[0][sunrise] = 0x846C66;
-    color[7][day] = 0x71533E;
-    color[0][day] = 0x71533E;
-    color[7][sunset] = 0x846D66;
-    color[0][sunset] = 0x846D66;
-    color[7][night] = 0x100A05;
-    color[0][night] = 0x100A05;
-    color[8][sunrise] = 0x5F6DB6;
-    color[1][sunrise] = 0x5F6DB6;
-    color[12][sunrise] = 0x5F6DB6;
-    color[17][sunrise] = 0x5F6DB6;
-    color[18][sunrise] = 0x5F6DB6;
-    color[8][day] = 0xD19A83;
-    color[1][day] = 0xD19A83;
-    color[12][day] = 0xD19A83;
-    color[17][day] = 0xD19A83;
-    color[18][day] = 0xD19A83;
-    color[8][sunset] = 0x5782A8;
-    color[1][sunset] = 0x5782A8;
-    color[12][sunset] = 0x5782A8;
-    color[17][sunset] = 0x5782A8;
-    color[18][sunset] = 0x5782A8;
-    color[8][night] = 0x261B0F;
-    color[1][night] = 0x261B0F;
-    color[12][night] = 0x261B0F;
-    color[17][night] = 0x261B0F;
-    color[18][night] = 0x261B0F;
-    color[3][sunrise] = 0x252212;
-    color[3][day] = 0x857065;
-    color[3][sunset] = 0x35221A;
-    color[3][night] = 0x281C15;
-    color[4][sunrise] = 0x79A5FF;
-    color[4][day] = 0xCAEDFF;
-    color[4][sunset] = 0x499AE2;
-    color[4][night] = 0x764D34;
-    color[5][sunrise] = 0x779FF2;
-    color[5][day] = 0xBED9DE;
-    color[5][sunset] = 0x9DBDFF;
-    color[5][night] = 0x000000;
-    color[14][sunrise] = 0xFFFFFF;
-    color[14][day] = 0xFFFFFF;
-    color[14][sunset] = 0xFFFFFF;
-    color[14][night] = 0xFFFFFF;
-    color[16][sunrise] = 0xFFFFFF;
-    color[16][day] = 0xFFFFFF;
-    color[16][sunset] = 0xFFFFFF;
-    color[16][night] = 0xFFFFFF;
-    color[15][sunrise] = 0xFFFFFF;
-    color[15][day] = 0xFFFFFF;
-    color[15][sunset] = 0xFFFFFF;
-    color[15][night] = 0xFFFFFF;
-    volatility = 1.0f;
-    visibility = 1.0f;
+    uiColorData[7][sunrise] = 0x846C66;
+    uiColorData[0][sunrise] = 0x846C66;
+    uiColorData[7][day] = 0x71533E;
+    uiColorData[0][day] = 0x71533E;
+    uiColorData[7][sunset] = 0x846D66;
+    uiColorData[0][sunset] = 0x846D66;
+    uiColorData[7][night] = 0x100A05;
+    uiColorData[0][night] = 0x100A05;
+    uiColorData[8][sunrise] = 0x5F6DB6;
+    uiColorData[1][sunrise] = 0x5F6DB6;
+    uiColorData[12][sunrise] = 0x5F6DB6;
+    uiColorData[17][sunrise] = 0x5F6DB6;
+    uiColorData[18][sunrise] = 0x5F6DB6;
+    uiColorData[8][day] = 0xD19A83;
+    uiColorData[1][day] = 0xD19A83;
+    uiColorData[12][day] = 0xD19A83;
+    uiColorData[17][day] = 0xD19A83;
+    uiColorData[18][day] = 0xD19A83;
+    uiColorData[8][sunset] = 0x5782A8;
+    uiColorData[1][sunset] = 0x5782A8;
+    uiColorData[12][sunset] = 0x5782A8;
+    uiColorData[17][sunset] = 0x5782A8;
+    uiColorData[18][sunset] = 0x5782A8;
+    uiColorData[8][night] = 0x261B0F;
+    uiColorData[1][night] = 0x261B0F;
+    uiColorData[12][night] = 0x261B0F;
+    uiColorData[17][night] = 0x261B0F;
+    uiColorData[18][night] = 0x261B0F;
+    uiColorData[3][sunrise] = 0x252212;
+    uiColorData[3][day] = 0x857065;
+    uiColorData[3][sunset] = 0x35221A;
+    uiColorData[3][night] = 0x281C15;
+    uiColorData[4][sunrise] = 0x79A5FF;
+    uiColorData[4][day] = 0xCAEDFF;
+    uiColorData[4][sunset] = 0x499AE2;
+    uiColorData[4][night] = 0x764D34;
+    uiColorData[5][sunrise] = 0x779FF2;
+    uiColorData[5][day] = 0xBED9DE;
+    uiColorData[5][sunset] = 0x9DBDFF;
+    uiColorData[5][night] = 0x000000;
+    uiColorData[14][sunrise] = 0xFFFFFF;
+    uiColorData[14][day] = 0xFFFFFF;
+    uiColorData[14][sunset] = 0xFFFFFF;
+    uiColorData[14][night] = 0xFFFFFF;
+    uiColorData[16][sunrise] = 0xFFFFFF;
+    uiColorData[16][day] = 0xFFFFFF;
+    uiColorData[16][sunset] = 0xFFFFFF;
+    uiColorData[16][night] = 0xFFFFFF;
+    uiColorData[15][sunrise] = 0xFFFFFF;
+    uiColorData[15][day] = 0xFFFFFF;
+    uiColorData[15][sunset] = 0xFFFFFF;
+    uiColorData[15][night] = 0xFFFFFF;
+    fVolatilityMult = 1.0f;
+    fVisibilityMult = 1.0f;
 }
 }   // namespace ns_TESWeather_MakeDefault
 
@@ -938,10 +938,10 @@ namespace ns_TESWeather_lambda_217fefff_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -951,10 +951,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESWeather_lambda_217fefff_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -965,8 +965,8 @@ namespace ns_TESWeather_lambda_217fefff_helper_func_cdecl {
 struct Record
 {
     void* vtable;
-    uint32_t references;
-    volatile uint32_t state;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 struct RecordQueue;
@@ -986,11 +986,11 @@ bool TESWeather_lambda_217fefff_helper_func_cdecl(Record* const& aHandle)
 {
     RecordManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Record* record = aHandle;
-    const uint32_t state = record->state & 0x70000000;
+    const uint32_t state = record->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&manager->DeferredQueue(), record);
-        (void)record->state;
+        (void)record->Ctrl;
     }
     return true;
 }
@@ -1184,13 +1184,13 @@ struct TESFile
     int GetChunkDataStructArrayStream(void* apArg2, int apArg3);
 };
 
-struct StackObj20
+struct BSStreamer_ScrapStreamer
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* BufferA; // +0x0
+    int uiSize; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned short m18; // +0x18
+    void* pLoc; // +0x10
+    unsigned short usVersion; // +0x18
 };
 
 unsigned char TESFile_GetChunkData_uint(TESFile*, void*, int);
@@ -1200,14 +1200,14 @@ void* BSStreamer_ScrapAllocator_Free(void*);
 
 int TESFile::GetChunkDataStructArrayStream(void* apData, int auiCount)
 {
-    StackObj20 streamer;
-    streamer.m8 = m_actualChunkSize;
+    BSStreamer_ScrapStreamer streamer;
+    streamer.uiSize = m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&streamer, apData, auiCount);
     int value2 = m_currentform_sFormVersion;
     int value3 = m_actualChunkSize;
-    streamer.m10 = streamer.m0;
-    streamer.m18 = value2;
-    unsigned char result2 = TESFile_GetChunkData_uint(this, streamer.m0, value3);
+    streamer.pLoc = streamer.BufferA;
+    streamer.usVersion = value2;
+    unsigned char result2 = TESFile_GetChunkData_uint(this, streamer.BufferA, value3);
     void* value8 = apData;
     if (result2 != 0 && auiCount != 0)
     {
@@ -1349,10 +1349,10 @@ struct BSFixedString
 
 struct ImageSpaceLUTData
 {
-    BSFixedString names[4];
-    uint32_t ints[4];
-    void* a[4];
-    void* b[4];
+    BSFixedString pFilenameA[4];
+    uint32_t fWeightA[4];
+    void* spTextureA[4];
+    void* pTextureA[4];
 
     ImageSpaceLUTData() throw();
 };
@@ -1363,17 +1363,17 @@ BSFixedString::BSFixedString() throw() { BSFixedString_ctor(this); }
 
 ImageSpaceLUTData* ImageSpaceLUTData_ctor(ImageSpaceLUTData* self)
 {
-    BSFixedString* n = self->names;
+    BSFixedString* n = self->pFilenameA;
     int i = 3;
     do { BSFixedString_ctor(n); ++n; } while (--i >= 0);
-    self->a[0] = 0;
-    self->a[1] = 0;
-    self->a[2] = 0;
-    self->a[3] = 0;
+    self->spTextureA[0] = 0;
+    self->spTextureA[1] = 0;
+    self->spTextureA[2] = 0;
+    self->spTextureA[3] = 0;
     for (int i = 0; i < 4; ++i)
     {
-        self->ints[i] = 0;
-        self->b[i] = 0;
+        self->fWeightA[i] = 0;
+        self->pTextureA[i] = 0;
     }
     return self;
 }
@@ -1488,8 +1488,8 @@ struct FormObj {
     FormVtbl* vtbl;
 };
 
-struct FormHolder {
-    FormObj* form;
+struct SkyStaticFunctors_InitSkyStaticFunctor {
+    FormObj* pOwner;
 };
 
 union FormSlot {
@@ -1502,17 +1502,17 @@ void TESForm_AddCompileIndex(uint32_t* formId, void* file);
 void* TESForm_GetFormByNumericID(uint32_t formId);
 void TESObjectSTAT_SetIsSkyObject(void* object, uint8_t flag);
 
-int SkyStaticFunctors_InitSkyStaticFunctor_operator_call(FormHolder* holder, FormSlot* apSkyStatic)
+int SkyStaticFunctors_InitSkyStaticFunctor_operator_call(SkyStaticFunctors_InitSkyStaticFunctor* holder, FormSlot* apSkyStatic)
 {
     uint32_t formId = apSkyStatic->formId;
-    FormObj* form = holder->form;
+    FormObj* form = holder->pOwner;
     if (formId != 0 && form != 0) {
         void* file = TESForm_GetFile(form, -1);
         TESForm_AddCompileIndex(&formId, file);
         void* rec = TESForm_GetFormByNumericID(formId);
         apSkyStatic->object = __RTDynamicCast(rec, 0, TESForm_RTTI_Type_Descriptor, TESObjectSTAT_RTTI_Type_Descriptor, 0);
         if (apSkyStatic->object == 0) {
-            holder->form->vtbl->slot1c8(holder->form);
+            holder->pOwner->vtbl->slot1c8(holder->pOwner);
             return BSContainer::Continue;
         }
     }
@@ -1532,7 +1532,7 @@ extern void BSSimpleList_TESWeather_WeatherSound_RemoveAll(void*, int, int);
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
-    void* vtbl;             // +0x00 (unused here; shape-compatible)
+    void* m_item;             // +0x00 (unused here; shape-compatible)
 
     Cls* BSSimpleList_TESWeather_WeatherSound_scalar_deleting_dtor(int flags);
 };
@@ -1704,48 +1704,48 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // BSSimpleList<T*> node: the item and the next node.
-struct ListNode {
-    explicit ListNode(void* const& value)
+struct BSSimpleList_TESWeather_WeatherSound_ptr {
+    explicit BSSimpleList_TESWeather_WeatherSound_ptr(void* const& value)
     {
         void* copy = value;
-        next = NULL;
-        item = copy;
+        m_pkNext = NULL;
+        m_item = copy;
     }
 
-    void* item;               // 00
-    ListNode* next;  // 08
+    void* m_item;               // 00
+    BSSimpleList_TESWeather_WeatherSound_ptr* m_pkNext;  // 08
 
-    void BSSimpleList_TESWeather_WeatherSound_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
+    void BSSimpleList_TESWeather_WeatherSound_AddTail(void* const& value, BSSimpleList_TESWeather_WeatherSound_ptr* (*createNode)(void* value, void* context), void* context);
 };
 
 // BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESWeather_WeatherSound_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
+void BSSimpleList_TESWeather_WeatherSound_ptr::BSSimpleList_TESWeather_WeatherSound_AddTail(void* const& item, BSSimpleList_TESWeather_WeatherSound_ptr* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)
     {
         return;
     }
-    ListNode* pkCur = this;
-    while (pkCur->next != NULL)
+    BSSimpleList_TESWeather_WeatherSound_ptr* pkCur = this;
+    while (pkCur->m_pkNext != NULL)
     {
-        pkCur = pkCur->next;
+        pkCur = pkCur->m_pkNext;
     }
-    if (pkCur->item != NULL)
+    if (pkCur->m_item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(item, apArg);
+            pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
+        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESWeather_WeatherSound_ptr), 0, false);
+        pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESWeather_WeatherSound_ptr(item) : NULL;
         return;
     }
-    pkCur->item = item;
+    pkCur->m_item = item;
 }
 }   // namespace ns_BSSimpleList_TESWeather_WeatherSound_AddTail
 
@@ -1841,13 +1841,13 @@ ENUM_FORM_ID GetTESWeatherFactoryFormID(const IFormFactory*)
 
 // @f4 0x14048f0a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESWeather_57_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESWeather_57 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESWeather_57_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESWeather_57_GetFormName(ConcreteFormFactory_TESWeather_57* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESWeather_57_GetFormName
 
@@ -1873,13 +1873,13 @@ unsigned int TESTexture1024_GetMaxAllowedSize(const TESTexture1024*)
 
 // @f4 0x14048f0e0  bscore/BSSimpleList.inl:86
 namespace ns_BSSimpleList_TESWeather_WeatherSound_GetNext {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+struct BSSimpleList_TESWeather_WeatherSound_ptr {
+    uint64_t m_item;
+    void* m_pkNext;
 };
 
-void* BSSimpleList_TESWeather_WeatherSound_GetNext(UnkObject* self) {
-    return self->unk08;
+void* BSSimpleList_TESWeather_WeatherSound_GetNext(BSSimpleList_TESWeather_WeatherSound_ptr* self) {
+    return self->m_pkNext;
 }
 }   // namespace ns_BSSimpleList_TESWeather_WeatherSound_GetNext
 
@@ -1897,13 +1897,13 @@ OBJECT_CATEGORY_TYPE GetTESWeatherFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14048f100  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESWeather_57_55_7_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESWeather_57_55_7 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESWeather_57_55_7_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESWeather_57_55_7_GetObjectName(ConcreteObjectFormFactory_TESWeather_57_55_7* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESWeather_57_55_7_GetObjectName
 
@@ -1962,27 +1962,27 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-struct ListNode
+struct BSSimpleList_TESWeather_WeatherSound_ptr
 {
-    typedef void (*NodeDisposer)(ListNode* node, void* context);
+    typedef void (*NodeDisposer)(BSSimpleList_TESWeather_WeatherSound_ptr* node, void* context);
 
-    void* value;
-    ListNode* next;
+    void* m_item;
+    BSSimpleList_TESWeather_WeatherSound_ptr* m_pkNext;
 
     void BSSimpleList_TESWeather_WeatherSound_RemoveAll(NodeDisposer dispose, void* context);
 };
 
-void ListNode::BSSimpleList_TESWeather_WeatherSound_RemoveAll(NodeDisposer apDeallocateFn, void* apArg)
+void BSSimpleList_TESWeather_WeatherSound_ptr::BSSimpleList_TESWeather_WeatherSound_RemoveAll(NodeDisposer apDeallocateFn, void* apArg)
 {
-    while (next)
+    while (m_pkNext)
     {
-        ListNode* pkSave = next->next;
-        next->next = 0;
+        BSSimpleList_TESWeather_WeatherSound_ptr* pkSave = m_pkNext->m_pkNext;
+        m_pkNext->m_pkNext = 0;
         if (apDeallocateFn)
-            apDeallocateFn(next, apArg);
+            apDeallocateFn(m_pkNext, apArg);
         else
         {
-            ListNode* detached = next;
+            BSSimpleList_TESWeather_WeatherSound_ptr* detached = m_pkNext;
             if (detached)
             {
                 detached->BSSimpleList_TESWeather_WeatherSound_RemoveAll(0, 0);
@@ -1991,9 +1991,9 @@ void ListNode::BSSimpleList_TESWeather_WeatherSound_RemoveAll(NodeDisposer apDea
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, detached, false);
             }
         }
-        next = pkSave;
+        m_pkNext = pkSave;
     }
-    value = 0;
+    m_item = 0;
 }
 }   // namespace ns_BSSimpleList_TESWeather_WeatherSound_RemoveAll
 
@@ -2147,7 +2147,7 @@ public:
 
 struct FixedStringHandle
 {
-    uint64_t unk00;
+    uint64_t pData;
 };
 
 void BSFixedString_dtor(FixedStringHandle* str);

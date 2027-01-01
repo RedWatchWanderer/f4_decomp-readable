@@ -405,7 +405,7 @@ public:
     };
 
     char m_pad00[0x40];                     // 0x00..0x3f (base + m_setup)
-    hkVector4f m_groundNormalMS;            // 0x40 (Setup member)
+    hkVector4f m_setup_m_worldUpDirectionWS;            // 0x40 (Setup member)
     char m_pad50[0x50];                     // 0x50..0x9f
     hkVector4f m_previousGroundNormalWS;    // 0xa0
     float m_previousVerticalDisplacement;   // 0xb0
@@ -447,7 +447,7 @@ void hkaFootPlacementIkSolver::setFootNotPlanted(hkVector4f const& worldUpMS,
     target = _mm_add_ps(target, footCurrentMS.m_translation.m_quad);
     footTargetPosMS.m_quad = target;
 
-    __m128 scaled = _mm_mul_ps(m_groundNormalMS.m_quad, footCurrentPosWS.m_quad);
+    __m128 scaled = _mm_mul_ps(m_setup_m_worldUpDirectionWS.m_quad, footCurrentPosWS.m_quad);
     __m128 y = _mm_shuffle_ps(scaled, scaled, 0x55);
     __m128 x = _mm_shuffle_ps(scaled, scaled, 0x00);
     __m128 z = _mm_shuffle_ps(scaled, scaled, 0xaa);
@@ -481,9 +481,9 @@ struct hkQuaternionf
 
 struct hkBool
 {
-    hkBool() : value(0) {}
-    hkBool(bool abValue) : value(abValue ? 1 : 0) {}
-    uint8_t value;
+    hkBool() : m_bool(0) {}
+    hkBool(bool abValue) : m_bool(abValue ? 1 : 0) {}
+    uint8_t m_bool;
 };
 
 struct Setup

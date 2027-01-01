@@ -118,25 +118,25 @@ public:
 class BGSInventoryList {
 public:
     uint8_t pad00[0x58];
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> data;  // +58
+    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;  // +58
     uint8_t pad70[8];
-    BSReadWriteLock rwLock;                                  // +78
+    BSReadWriteLock RWLock;                                  // +78
 };
 
 // Collects the keys in an inventory.  src: PC_PDB_2019 (class name); layout src: reasoned
 class GatherKeysFunctor {
 public:
-    GatherKeysFunctor() : kKeys(2), bFound(false) {}
-    BSScrapArray<TESKey*> kKeys;     // +00
-    TESForm* pKeyType;               // +20
-    bool bFound;                     // +28
+    GatherKeysFunctor() : AllKeysA(2), bHasLockpick(false) {}
+    BSScrapArray<TESKey*> AllKeysA;     // +00
+    TESForm* pLockpick;               // +20
+    bool bHasLockpick;                     // +28
 };
 
 // The lambda that hands each object of a base container to the functor, written as a class named after its type
 // (lambda types cannot be named).  src: PC_PDB_2019 (class name)
 struct _lambda_2172e9858ef6486668f2dbb48b30a270_ {
-    BGSInventoryItem& scratchItem;
-    GatherKeysFunctor& functor;
+    BGSInventoryItem& ritem;
+    GatherKeysFunctor& arFunctor;
 };
 
 // The objects of a base form.  src: PC_PDB_2019 (class name)
@@ -202,11 +202,11 @@ ActorLockData::ActorLockData(Actor* apActor) : pActorBase(apActor->GetActorBase(
     bIsAlarmed = apActor->IsAlarmed();
     bIsGuard = ((apActor->m_uFlags >> 30) & 1) != 0;
     GatherKeysFunctor gatherKeys;
-    gatherKeys.pKeyType = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObject40;
+    gatherKeys.pLockpick = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObject40;
     BGSInventoryList* pInventory = apActor->inventoryList;
     if (pInventory) {
-        BSAutoReadLock kLock(&pInventory->rwLock);
-        pInventory->data.ForEach(gatherKeys);
+        BSAutoReadLock kLock(&pInventory->RWLock);
+        pInventory->DataA.ForEach(gatherKeys);
     } else {
         TESContainer* pContainer = apActor->HasContainer();
         if (pContainer) {
@@ -214,22 +214,22 @@ ActorLockData::ActorLockData(Actor* apActor) : pActorBase(apActor->GetActorBase(
             pContainer->ForEachContainerObject(kLambda);
         }
     }
-    switch (gatherKeys.kKeys.size) {
+    switch (gatherKeys.AllKeysA.size) {
     case 0:
         break;
     case 1:
-        pKey1 = gatherKeys.kKeys[0];
+        pKey1 = gatherKeys.AllKeysA[0];
         break;
     case 2:
-        pKey2 = gatherKeys.kKeys[1];
-        pKey1 = gatherKeys.kKeys[0];
+        pKey2 = gatherKeys.AllKeysA[1];
+        pKey1 = gatherKeys.AllKeysA[0];
         break;
     default:
-        cOtherKeyCount = uint8_t(gatherKeys.kKeys.size - 2);
+        cOtherKeyCount = uint8_t(gatherKeys.AllKeysA.size - 2);
         pOtherKeysA = new TESKey*[cOtherKeyCount];
-        memcpy_s(pOtherKeysA, cOtherKeyCount * sizeof(TESKey*), &gatherKeys.kKeys[2], cOtherKeyCount * sizeof(TESKey*));
-        pKey2 = gatherKeys.kKeys[1];
-        pKey1 = gatherKeys.kKeys[0];
+        memcpy_s(pOtherKeysA, cOtherKeyCount * sizeof(TESKey*), &gatherKeys.AllKeysA[2], cOtherKeyCount * sizeof(TESKey*));
+        pKey2 = gatherKeys.AllKeysA[1];
+        pKey1 = gatherKeys.AllKeysA[0];
         break;
     }
 }

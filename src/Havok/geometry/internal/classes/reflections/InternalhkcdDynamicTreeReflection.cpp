@@ -842,20 +842,20 @@ struct TlsBlock {
     TlsAlloc* alloc58;
 };
 
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
+struct hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16 {
+    void* m_nodes_m_data;
+    uint32_t m_nodes_m_size;
+    uint32_t m_nodes_m_capacityAndFlags;
 };
 
-hkArr* target(hkArr* self, uint32_t flags) {
-    uint32_t cap = self->capAndFlags;
-    self->size = 0;
+hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16* target(hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16* self, uint32_t flags) {
+    uint32_t cap = self->m_nodes_m_capacityAndFlags;
+    self->m_nodes_m_size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->m_nodes_m_data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
-    self->data = nullptr;
-    self->capAndFlags = 0x80000000u;
+    self->m_nodes_m_data = nullptr;
+    self->m_nodes_m_capacityAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         tls->alloc58->Free(self, 0x28);
@@ -866,16 +866,16 @@ hkArr* target(hkArr* self, uint32_t flags) {
 
 // @f4 0x141a5f360
 namespace ns_hkcdDynamicTree_Tree_scalar_deleting_dtor_DynamicStorage32 {
-struct Object;
+struct hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32;
 struct hkMemoryAllocator;
 struct Object3;
 struct Object4;
 
-struct Object
+struct hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_nodes_m_data; // +0x0
+    int m_nodes_m_size; // +0x8
+    int m_nodes_m_capacityAndFlags; // +0xc
 };
 
 struct hkMemoryAllocator
@@ -897,23 +897,23 @@ struct Object4
 {
     virtual void vf0();
     virtual void blockAlloc();
-    virtual void* blockFree(Object*, int);
+    virtual void* blockFree(hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
-Object* hkcdDynamicTree_Tree_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32* hkcdDynamicTree_Tree_scalar_deleting_dtor(hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32* apArg1, int apArg2)
 {
-    int value = apArg1->mc;
-    apArg1->m8 = 0;
+    int value = apArg1->m_nodes_m_capacityAndFlags;
+    apArg1->m_nodes_m_size = 0;
     if (value >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m0, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_nodes_m_data, ((value & 0x3fffffff) + (value & 0x3fffffff) * 2) * 0x10);
     }
-    apArg1->m0 = 0;
-    apArg1->mc = 0x80000000;
+    apArg1->m_nodes_m_data = 0;
+    apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -949,20 +949,20 @@ struct TlsBlock {
     TlsAlloc* alloc58;
 };
 
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
+struct hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorageInt16 {
+    void* m_nodes_m_data;
+    uint32_t m_nodes_m_size;
+    uint32_t m_nodes_m_capacityAndFlags;
 };
 
-hkArr* target(hkArr* self, uint32_t flags) {
-    uint32_t cap = self->capAndFlags;
-    self->size = 0;
+hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorageInt16* target(hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorageInt16* self, uint32_t flags) {
+    uint32_t cap = self->m_nodes_m_capacityAndFlags;
+    self->m_nodes_m_size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->m_nodes_m_data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
-    self->data = nullptr;
-    self->capAndFlags = 0x80000000u;
+    self->m_nodes_m_data = nullptr;
+    self->m_nodes_m_capacityAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         tls->alloc58->Free(self, 0x28);
@@ -997,20 +997,20 @@ struct TlsBlock {
     TlsAlloc* alloc58;
 };
 
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
+struct hkcdDynamicTree_DefaultTree32Storage {
+    void* m_nodes_m_data;
+    uint32_t m_nodes_m_size;
+    uint32_t m_nodes_m_capacityAndFlags;
 };
 
-hkArr* target(hkArr* self, uint32_t flags) {
-    uint32_t cap = self->capAndFlags;
-    self->size = 0;
+hkcdDynamicTree_DefaultTree32Storage* target(hkcdDynamicTree_DefaultTree32Storage* self, uint32_t flags) {
+    uint32_t cap = self->m_nodes_m_capacityAndFlags;
+    self->m_nodes_m_size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->m_nodes_m_data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
-    self->data = nullptr;
-    self->capAndFlags = 0x80000000u;
+    self->m_nodes_m_data = nullptr;
+    self->m_nodes_m_capacityAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         tls->alloc58->Free(self, 0x28);
@@ -1055,7 +1055,7 @@ public:
     char m_pad[0x30];
 };
 
-class ElementArray {
+class hkArray_hkcdDynamicTree_CodecRawUint {
 public:
     CodecRawUint* m_data;
     int m_size;
@@ -1064,7 +1064,7 @@ public:
     void ClearAndDeallocate();
 };
 
-inline void ElementArray::ClearAndDeallocate() {
+inline void hkArray_hkcdDynamicTree_CodecRawUint::ClearAndDeallocate() {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
@@ -1077,7 +1077,7 @@ inline void ElementArray::ClearAndDeallocate() {
 
 class DefaultTree48Storage {
 public:
-    ElementArray m_nodes;
+    hkArray_hkcdDynamicTree_CodecRawUint m_nodes;
     char m_rest[0x18];
 };
 
@@ -1117,20 +1117,20 @@ struct TlsBlock {
     TlsAlloc* alloc58;
 };
 
-struct hkArr {
-    void* data;
-    uint32_t size;
-    uint32_t capAndFlags;
+struct hkcdDynamicTree_DefaultTreeInt16Storage {
+    void* m_nodes_m_data;
+    uint32_t m_nodes_m_size;
+    uint32_t m_nodes_m_capacityAndFlags;
 };
 
-hkArr* target(hkArr* self, uint32_t flags) {
-    uint32_t cap = self->capAndFlags;
-    self->size = 0;
+hkcdDynamicTree_DefaultTreeInt16Storage* target(hkcdDynamicTree_DefaultTreeInt16Storage* self, uint32_t flags) {
+    uint32_t cap = self->m_nodes_m_capacityAndFlags;
+    self->m_nodes_m_size = 0;
     if ((cap & 0x80000000u) == 0) {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(self->m_nodes_m_data, static_cast<uint32_t>((cap & 0x3fffffffu) * static_cast<size_t>(32)));
     }
-    self->data = nullptr;
-    self->capAndFlags = 0x80000000u;
+    self->m_nodes_m_data = nullptr;
+    self->m_nodes_m_capacityAndFlags = 0x80000000u;
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         tls->alloc58->Free(self, 0x28);

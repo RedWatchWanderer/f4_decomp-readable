@@ -498,8 +498,8 @@ struct AnimatedRefEntry {
 
 struct LOADED_CELL_DATA {
     unsigned char pad000[0xf0];
-    BSTArray<AnimatedRefEntry> AnimatedRefs;                  // 0xf0
-    BSTArray<BSPointerHandle<TESObjectREFR> > AnimatedRefHandles;   // 0x108
+    BSTArray<AnimatedRefEntry> AnimatedRefA;                  // 0xf0
+    BSTArray<BSPointerHandle<TESObjectREFR> > FlickeringLightA;   // 0x108
 };
 
 bool RemoveFirstEqual_TESObjectCELL_Reference(BSTArray<BSPointerHandle<TESObjectREFR> >& arArray, const BSPointerHandle<TESObjectREFR>& arItem);
@@ -520,7 +520,7 @@ void TESObjectCELL::RemoveAnimatedRef(BSPointerHandle<TESObjectREFR> ahRef, TESO
     if (pLoadedData) {
         if (abCheckQueue)
             QueueAnimatedRefOperation(&arRef, false);
-        BSTArray<AnimatedRefEntry>& kArray = pLoadedData->AnimatedRefs;
+        BSTArray<AnimatedRefEntry>& kArray = pLoadedData->AnimatedRefA;
         BSPointerHandle<TESObjectREFR> hRef(ahRef);
         uint32_t uiIndex = 0xFFFFFFFF;
         uint32_t uiSize = kArray.GetSize();
@@ -530,7 +530,7 @@ void TESObjectCELL::RemoveAnimatedRef(BSPointerHandle<TESObjectREFR> ahRef, TESO
         }
         if (uiIndex != 0xFFFFFFFF)
             kArray.RemoveAt(uiIndex);
-        bool bRemoved = RemoveFirstEqual_TESObjectCELL_Reference(pLoadedData->AnimatedRefHandles, ahRef);
+        bool bRemoved = RemoveFirstEqual_TESObjectCELL_Reference(pLoadedData->FlickeringLightA, ahRef);
         bRemoved |= uiIndex != 0xFFFFFFFF;
         if (bRemoved)
             KillRefVelocities(arRef);
@@ -732,43 +732,43 @@ public:
 };
 
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
-class ObjectRefHandle {
+class BSPointerHandle_TESObjectREFR {
 public:
-    ObjectRefHandle(const ObjectRefHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& arHandle) : iBits(arHandle.iBits) {}
 
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 // BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer (returns the reference with a count taken) and
 // BSTArray<ObjectRefHandle>::Add (bound in the shared symbol map)
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ObjectRefHandle& arHandle, TESObjectREFR*& arpRef);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle_TESObjectREFR& arHandle, TESObjectREFR*& arpRef);
 struct ObjectRefHandleArray;
-unsigned int BSTArray_Add_BGSProcedureStayAway(ObjectRefHandleArray* apArray, const ObjectRefHandle& arHandle);
+unsigned int BSTArray_Add_BGSProcedureStayAway(ObjectRefHandleArray* apArray, const BSPointerHandle_TESObjectREFR& arHandle);
 
 // The cell's loaded data.  Reasoned layout.
 struct LOADED_CELL_DATA {
     uint8_t unk000[0x108];
-    uint8_t FlickeringLights[0x18];   // BSTArray<ObjectRefHandle>
+    uint8_t FlickeringLightA[0x18];   // BSTArray<ObjectRefHandle>
 };
 
 // src: PC_PDB_2019 (class name and member)
 class TESObjectCELL {
 public:
-    void AddFlickeringLight(ObjectRefHandle ahRef);
+    void AddFlickeringLight(BSPointerHandle_TESObjectREFR ahRef);
 
     uint8_t unk000[0xd0];
     LOADED_CELL_DATA* pCellData;
 };
 
 // src: PC_PDB_2019 0x1403e19d0
-void TESObjectCELL::AddFlickeringLight(ObjectRefHandle ahRef)
+void TESObjectCELL::AddFlickeringLight(BSPointerHandle_TESObjectREFR ahRef)
 {
     ScopedMemoryContext context(103);
     TESObjectREFR* spref = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, spref);
     NiPointer<TESObjectREFR> spRef(spref, NiPointer<TESObjectREFR>::Adopt());
     if (pCellData && spRef && spRef->Get3D() && spRef->Get3D()->IsNode()) {
-        BSTArray_Add_BGSProcedureStayAway(reinterpret_cast<ObjectRefHandleArray*>(pCellData->FlickeringLights), ahRef);
+        BSTArray_Add_BGSProcedureStayAway(reinterpret_cast<ObjectRefHandleArray*>(pCellData->FlickeringLightA), ahRef);
     }
 }
 }   // namespace ns_TESObjectCELL_AddFlickeringLight
@@ -1108,10 +1108,10 @@ struct TESObjectREFR {
     char formState[24];
     BSHandleRefObject handleRef;
 };
-struct ReferenceOwner {
-    TESObjectREFR *ref;
-    explicit ReferenceOwner(TESObjectREFR *p) : ref(p) {}
-    ~ReferenceOwner() { if (ref) ref->handleRef.DecRefCount(); }
+struct BSPointerHandleSmartPointer {
+    TESObjectREFR *m_pObject;
+    explicit BSPointerHandleSmartPointer(TESObjectREFR *p) : m_pObject(p) {}
+    ~BSPointerHandleSmartPointer() { if (m_pObject) m_pObject->handleRef.DecRefCount(); }
 };
 template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 public:
@@ -1158,9 +1158,9 @@ void TESObjectCELL::AddActivatingRef(RefHandle ahRef)
     }
     TESObjectREFR *resolved = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&ahRef, &resolved);
-    ReferenceOwner spref(resolved);
-    if (spref.ref)
-        spref.ref->vtable->AddChange(spref.ref, 0x04000000);
+    BSPointerHandleSmartPointer spref(resolved);
+    if (spref.m_pObject)
+        spref.m_pObject->vtable->AddChange(spref.m_pObject, 0x04000000);
     if (last) {
         BSSimpleList_AddTail(last, &ahRef, 0, 0);
     } else {
@@ -1441,12 +1441,12 @@ public:
 template <class T, class Base>
 class BSPointerHandle {
 public:
-    BSPointerHandle(const BSPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
-    BSPointerHandle& operator=(const BSPointerHandle& aRhs) { uiHandle = aRhs.uiHandle; return *this; }
-    bool IsNull() const { return uiHandle == 0; }
-    operator bool() const { return uiHandle != 0; }
+    BSPointerHandle(const BSPointerHandle& aRhs) : iBits(aRhs.iBits) {}
+    BSPointerHandle& operator=(const BSPointerHandle& aRhs) { iBits = aRhs.iBits; return *this; }
+    bool IsNull() const { return iBits == 0; }
+    operator bool() const { return iBits != 0; }
 
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 template <int A, int B>
@@ -1488,9 +1488,9 @@ public:
 
 struct LOADED_CELL_DATA {
     unsigned char unknown0[0x180];
-    BSReadWriteLock WaterLock;                       // 0x180
+    BSReadWriteLock kWaterLock;                       // 0x180
     unsigned char unknown188[0x1a8 - 0x188];
-    BSSimpleListT<ObjectRefHandle> WaterRefList;     // 0x1a8
+    BSSimpleListT<ObjectRefHandle> WaterRefs;     // 0x1a8
 };
 
 class TESObjectCELL {
@@ -1505,8 +1505,8 @@ void TESObjectCELL::AddWaterRef(ObjectRefHandle ahRef)
 {
     MemoryContextScope Context(0x67);
     if (pLoadedData) {
-        BSAutoWriteLock Lock(&pLoadedData->WaterLock);
-        pLoadedData->WaterRefList.AddHeadIfValid(ahRef);
+        BSAutoWriteLock Lock(&pLoadedData->kWaterLock);
+        pLoadedData->WaterRefs.AddHeadIfValid(ahRef);
     }
 }
 }   // namespace ns_TESObjectCELL_AddWaterRef
@@ -1674,58 +1674,58 @@ public:
     struct Entry {
         Key first;
         Value second;
-        Entry* next;
+        Entry* pNext;
     };
 
     class iterator {
     public:
-        Entry* m_entry;
-        Entry* m_end;
+        Entry* pCurr;
+        Entry* pEnd;
 
         iterator(Entry* a_entry, Entry* a_end)
-            : m_entry(a_entry), m_end(a_end) {
+            : pCurr(a_entry), pEnd(a_end) {
         }
 
         static void Advance(Entry*& a_entry, Entry* a_end) {
             do {
                 ++a_entry;
-            } while (a_entry < a_end && !a_entry->next);
+            } while (a_entry < a_end && !a_entry->pNext);
         }
 
         iterator& operator++() {
-            Advance(m_entry, m_end);
+            Advance(pCurr, pEnd);
             return *this;
         }
 
         bool operator!=(const iterator& a_rhs) const {
-            return m_entry != a_rhs.m_entry;
+            return pCurr != a_rhs.pCurr;
         }
 
         Value GetValue() const {
             Value result;
-            if (m_entry) {
-                result = m_entry->second;
+            if (pCurr) {
+                result = pCurr->second;
             }
             return result;
         }
     };
 
     unsigned char pad00[0x0C];
-    unsigned int m_size;
+    unsigned int uiSize;
     unsigned char pad10[0x18];
-    Entry* m_entries;
+    Entry* pTable;
 
     static bool IsEmpty(const Entry* a_cur, const Entry* a_end) {
-        return a_cur < a_end && !a_cur->next;
+        return a_cur < a_end && !a_cur->pNext;
     }
 
     iterator begin() {
-        Entry* entries = m_entries;
+        Entry* entries = pTable;
         Entry* cur = 0;
         Entry* last = 0;
         if (entries) {
             cur = entries;
-            last = entries + m_size;
+            last = entries + uiSize;
             while (IsEmpty(cur, last)) {
                 ++cur;
             }
@@ -1734,15 +1734,15 @@ public:
     }
 
     iterator end() {
-        Entry* entries = m_entries;
-        Entry* last = entries ? entries + m_size : 0;
+        Entry* entries = pTable;
+        Entry* last = entries ? entries + uiSize : 0;
         return iterator(last, last);
     }
 };
 
 struct LOADED_CELL_DATA {
     unsigned char pad00[0x60];
-    BSTHashMap<unsigned __int64, NiPointer<BSMultiBoundNode> > kMultiBoundMap;
+    BSTHashMap<unsigned __int64, NiPointer<BSMultiBoundNode> > MultiboundRefMap;
 };
 
 class TESObjectCELL {
@@ -1773,9 +1773,9 @@ void TESObjectCELL::AttachMultiBoundNodes() {
     }
 
     BSTHashMap<unsigned __int64, NiPointer<BSMultiBoundNode> >::iterator iter =
-        pData->kMultiBoundMap.begin();
+        pData->MultiboundRefMap.begin();
     BSTHashMap<unsigned __int64, NiPointer<BSMultiBoundNode> >::iterator end =
-        pData->kMultiBoundMap.end();
+        pData->MultiboundRefMap.end();
     while (iter != end) {
         NiPointer<BSMultiBoundNode> spNode = iter.GetValue();
         ++iter;
@@ -2579,10 +2579,10 @@ public:
 
 class NiNode : public Handler {
 public:
-    bool IsFlagged() const { return ((flags >> 47) & 1) != 0; }
+    bool IsFlagged() const { return ((m_uFlags >> 47) & 1) != 0; }
 
     uint8_t unk000[0x108];
-    uint64_t flags;       // +0x108
+    uint64_t m_uFlags;       // +0x108
 };
 
 struct Unused {};
@@ -2596,7 +2596,7 @@ void LockChildAccess(NiNode& arNode)
 {
     BSAutoLock<BSSpinLock> guard(ChildLockLock);
     if (!arNode.IsFlagged()) {
-        arNode.flags |= 0x800000000000ull;
+        arNode.m_uFlags |= 0x800000000000ull;
         Unused out;
         arNode.Dispatch(&NodeChildLockTag, &out);
     }
@@ -2659,7 +2659,7 @@ class QueuedCellAttachManager
 {
 public:
 	char pad00[0x50];
-	BSNonReentrantSpinLock Lock;   // 0x50
+	BSNonReentrantSpinLock DataLock;   // 0x50
 public:
     void QueueAttach(const NiPointer<NiNode>& apParentNode, TESObjectREFR& aChildRef, bool aRunMultiboundTest);
 };
@@ -2672,7 +2672,7 @@ void QueuedCellAttachManager_QueueAttachImpl(QueuedCellAttachManager* apThis, co
 // `anonymous namespace'::QueuedCellAttachManager::QueueAttach(NiPointer<NiNode> const&, TESObjectREFR&, bool)
 void QueuedCellAttachManager::QueueAttach(const NiPointer<NiNode>& apParentNode, TESObjectREFR& aChildRef, bool aRunMultiboundTest)
 {
-	BSAutoLock<BSNonReentrantSpinLock> kLocker(Lock);
+	BSAutoLock<BSNonReentrantSpinLock> kLocker(DataLock);
 	NiPointer<QueuedCellAttach> spprevParentDummy;
 	QueuedCellAttachManager_UnqueueAttachImpl(this, aChildRef, spprevParentDummy);
 	QueuedCellAttachManager_QueueAttachImpl(this, apParentNode, aChildRef, aRunMultiboundTest);
@@ -2689,28 +2689,28 @@ struct NiRefObject {
     long m_uiRefCount;
 };
 
-class SmartPtr {
+class NiPointer_NiNode {
 public:
-    SmartPtr() : p(0) {}
-    ~SmartPtr()
+    NiPointer_NiNode() : m_pObject(0) {}
+    ~NiPointer_NiNode()
     {
-        if (p != 0)
+        if (m_pObject != 0)
         {
-            long n = _InterlockedDecrement(&p->m_uiRefCount);
+            long n = _InterlockedDecrement(&m_pObject->m_uiRefCount);
             if (n == 0)
             {
-                p->DeleteThis();
+                m_pObject->DeleteThis();
             }
         }
     }
-    NiRefObject* p;
+    NiRefObject* m_pObject;
 };
 
-void QueuedCellAttachManager_UnqueueAttachImpl(void* apManager, void* apChildRef, SmartPtr* apOut);
+void QueuedCellAttachManager_UnqueueAttachImpl(void* apManager, void* apChildRef, NiPointer_NiNode* apOut);
 
 void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* apManager, void* aChildRef)
 {
-    SmartPtr spoldParentDummy;
+    NiPointer_NiNode spoldParentDummy;
     long* pLock = (long*)((uint8_t*)apManager + 0x50);
     unsigned int spins = 0;
     if (_InterlockedCompareExchange(pLock, 1, 0) != 0)
@@ -2760,7 +2760,7 @@ public:
     bool SetVelocity(const hkVector4f& arLinear, const hkVector4f& arAngular);
 
     uint8_t objectData[0x18];
-    uint16_t usFlags;
+    uint16_t m_uFlags;
 };
 
 // The zero vector.
@@ -2817,17 +2817,17 @@ enum BSEventNotifyControl { kContinue, kStop };
 struct StopKeyframedBody {
     BSEventNotifyControl TESObjectCELL_Reference_lambda_35d78784_operator_call(bhkNPCollisionObject* apObject) const;
 
-    bhkWorldLock* pLock;
-    hknpBSWorld* pLockedWorld;
+    bhkWorldLock* writeMark;
+    hknpBSWorld* pphysicsWorld;
 };
 
 // src: PC_PDB_2019 0x1403e4d60 (lambda in TESObjectCELL_Reference.cpp)
 BSEventNotifyControl StopKeyframedBody::TESObjectCELL_Reference_lambda_35d78784_operator_call(bhkNPCollisionObject* apObject) const
 {
     if (apObject && apObject->IsBodyStaticOrKeyframed() && !apObject->IsBodyStatic()) {
-        if (pLockedWorld != apObject->GetWorld())
-            *pLock = bhkWorldLock(apObject->GetWorld());
-        apObject->usFlags |= 0x40;
+        if (pphysicsWorld != apObject->GetWorld())
+            *writeMark = bhkWorldLock(apObject->GetWorld());
+        apObject->m_uFlags |= 0x40;
         apObject->SetVelocity(g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_2_m128_f32_0);
     }
     return kContinue;
@@ -2921,7 +2921,7 @@ struct NiExtraDataContainer
     uint32_t unk0C;
     uint32_t ExtraA_iSize;
     uint32_t unk14;
-    BSReadWriteLock lock;
+    BSReadWriteLock Lock;
     void* GetOrCreate(void* key, void* data);
 };
 
@@ -2932,7 +2932,7 @@ void* TESObjectCELL_Reference_lambda_0655501c_operator_call(void* data);
 
 void* NiExtraDataContainer::GetOrCreate(void* arKey, void* arFunc)
 {
-    BSAutoWriteLock guard(&lock);
+    BSAutoWriteLock guard(&Lock);
     void* entry;
     int index = NiExtraDataContainer_FindIndex(this, arKey);
     if (index >= 0)

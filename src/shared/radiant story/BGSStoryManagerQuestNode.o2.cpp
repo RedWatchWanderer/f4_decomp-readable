@@ -37,7 +37,7 @@ struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase
 struct BGSStoryManagerQuestNode
 {
     uint8_t unk00[0x48];
-    EntryArray entries;
+    EntryArray Children;
 
     void BGSStoryManagerQuestNode_AddChild(Entry* entry, int position);
 };
@@ -47,12 +47,12 @@ void BGSStoryManagerQuestNode::BGSStoryManagerQuestNode_AddChild(Entry* apChild,
 {
     if (apChild)
     {
-        if (entries.Find(apChild) == 0xFFFFFFFF)
+        if (Children.Find(apChild) == 0xFFFFFFFF)
         {
             if (aiAtIndex == -1)
-                entries.PushBack(apChild);
+                Children.PushBack(apChild);
             else
-                entries.BSTArray_TESQuest_BSTArrayHeapAllocator_Insert(aiAtIndex, apChild);
+                Children.BSTArray_TESQuest_BSTArrayHeapAllocator_Insert(aiAtIndex, apChild);
         }
     }
 }

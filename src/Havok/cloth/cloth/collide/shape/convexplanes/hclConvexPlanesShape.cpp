@@ -22,9 +22,9 @@ public:
     virtual void bufFree(void* block, uint32_t byteCount);
 };
 
-struct Source {
-    __m128* data;
-    int32_t count;
+struct hkArray_hkVector4f {
+    __m128* m_data;
+    int32_t m_size;
 };
 
 struct Plane4 {
@@ -65,7 +65,7 @@ struct hclConvexPlanesShape {
     Plane4 m_geomCentroid;
 };
 
-hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkArray(hclConvexPlanesShape* object, Source* planeEquations, const __m128* aabb, const __m128* centroid)
+hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkArray(hclConvexPlanesShape* object, hkArray_hkVector4f* planeEquations, const __m128* aabb, const __m128* centroid)
 {
     object->m_memSizeAndRefCount = 0xffff0001;
     object->m_type = HCL_SHAPE_TYPE_CONVEX_PLANES;
@@ -80,19 +80,19 @@ hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkArray(hclConvexPlanesShape* ob
 
     hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
     uint32_t cap = (uint32_t)object->m_planeEquations_m_capacityAndFlags & 0x3fffffff;
-    if ((int32_t)cap < planeEquations->count)
+    if ((int32_t)cap < planeEquations->m_size)
     {
         if (object->m_planeEquations_m_capacityAndFlags >= 0)
             allocator->bufFree(object->m_planeEquations_m_data, cap * 16);
-        int32_t byteCount = planeEquations->count * 16;
+        int32_t byteCount = planeEquations->m_size * 16;
         object->m_planeEquations_m_data = static_cast<__m128*>(allocator->bufAlloc(byteCount));
         object->m_planeEquations_m_capacityAndFlags = byteCount / 16;
     }
 
-    int32_t count = planeEquations->count;
+    int32_t count = planeEquations->m_size;
     __m128* destination = object->m_planeEquations_m_data;
     object->m_planeEquations_m_size = count;
-    __m128* origin = planeEquations->data;
+    __m128* origin = planeEquations->m_data;
     for (int i = 0; i < count; ++i)
         destination[i] = origin[i];
 
@@ -143,7 +143,7 @@ public:
     virtual ~hclConvexPlanesShape() throw() {}
 
     char pad08[0x10];
-    PlaneArray planes;
+    PlaneArray m_planeEquations;
 };
 
 void hclConvexPlanesShape_dtor(hclConvexPlanesShape* shape)
@@ -162,10 +162,10 @@ struct Node
 {
     uint8_t unk00[0x30];
     uint8_t unk30[0x40];
-    Transform unk70;
-    Transform unk80;
-    Transform unk90;
-    Transform unkA0;
+    Transform m_worldFromLocal_m_rotation_m_col0;
+    Transform m_worldFromLocal_m_rotation_m_col1;
+    Transform m_worldFromLocal_m_rotation_m_col2;
+    Transform m_worldFromLocal_m_translation;
 };
 
 void hkString_memCpy(Node* self, void* arg, uint32_t size);
@@ -174,7 +174,7 @@ void hkTransformf_setInverse(void* target, const void* source);
 Node* hclConvexPlanesShape_createTransformedShape(void* self, const Transform* source, Node* node)
 {
     hkString_memCpy(node, self, 0xe0);
-    __m128* dst = (__m128*)&node->unk70;
+    __m128* dst = (__m128*)&node->m_worldFromLocal_m_rotation_m_col0;
     const __m128* src = (const __m128*)source;
     dst[0] = src[0];
     dst[1] = src[1];

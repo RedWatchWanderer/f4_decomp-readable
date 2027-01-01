@@ -11,20 +11,20 @@ void* hknpTriangleShape_createEmptyTriangleShape(float value);
 
 struct FunctionState
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-    void* unk18;
-    uint32_t unk20;
+    uint64_t m_dispatcher;
+    uint64_t m_shapeTagCodec;
+    void* m_queryTriangle;
+    void* m_targetTriangle;
+    uint32_t m_externallyAllocatedTriangles;
 };
 
 FunctionState* hknpCollisionQueryContext_ctor(FunctionState* self)
 {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk20 = 0;
-    self->unk10 = hknpTriangleShape_createEmptyTriangleShape(0.0f);
-    self->unk18 = hknpTriangleShape_createEmptyTriangleShape(0.0f);
+    self->m_dispatcher = 0;
+    self->m_shapeTagCodec = 0;
+    self->m_externallyAllocatedTriangles = 0;
+    self->m_queryTriangle = hknpTriangleShape_createEmptyTriangleShape(0.0f);
+    self->m_targetTriangle = hknpTriangleShape_createEmptyTriangleShape(0.0f);
     return self;
 }
 
@@ -65,14 +65,14 @@ class hknpCollisionQueryContext {
 public:
     void initializeFromWorld(hknpWorld* world);
 
-    hknpCollisionQueryDispatcherBase* m_queryDispatcher;  // 00
+    hknpCollisionQueryDispatcherBase* m_dispatcher;  // 00
     hknpShapeTagCodec* m_shapeTagCodec;                   // 08
 };
 
 void hknpCollisionQueryContext::initializeFromWorld(hknpWorld* world)
 {
     m_shapeTagCodec = world->getShapeTagCodec();
-    m_queryDispatcher = world->m_collisionQueryDispatcher;
+    m_dispatcher = world->m_collisionQueryDispatcher;
 }
 }   // namespace ns_hknpCollisionQueryContext_initializeFromWorld
 

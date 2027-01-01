@@ -180,7 +180,7 @@ struct Object
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 unsigned char hkRotationf_isOrthonormal(void*, float);
@@ -191,11 +191,11 @@ void* hkpPointToPlaneConstraintData_isValid(Object* apArg1, Object2* apArg2)
     {
         if ((hkRotationf_isOrthonormal(&apArg1->m70, 1e-05f)) != 0)
         {
-            apArg2->m0 = 1;
+            apArg2->m_bool = 1;
             return apArg2;
         }
     }
-    apArg2->m0 = 0;
+    apArg2->m_bool = 0;
     return apArg2;
 }
 

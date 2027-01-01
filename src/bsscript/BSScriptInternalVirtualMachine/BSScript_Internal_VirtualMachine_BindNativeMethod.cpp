@@ -327,7 +327,7 @@ public:
     ErrorLogger& rkErrorLogger;
     uint64_t unk0088[7];
     BSSpinLock kTypeInfoLock;
-    uint64_t unk00c8[20];
+    uint64_t kLinker[20];
     BSTHashMap<BSFixedString, ObjectTypeInfoPtr> kObjectTypeMap;
 };
 }

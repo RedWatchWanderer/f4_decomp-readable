@@ -10,8 +10,8 @@ class ExtraLinkedRef;
 
 struct RemoveLinkedReference
 {
-    ExtraLinkedRef* pLinkedRef;
-    TESForm** ppOwner;
+    ExtraLinkedRef* __this;
+    TESForm** apOwner;
 };
 
 RemoveLinkedReference* ExtraDataObjects_lambda_72dbd5e1_ctor(RemoveLinkedReference* apThis, ExtraLinkedRef* apLinkedRef, TESForm** appOwner);
@@ -53,15 +53,15 @@ struct RemoveLinkedReference
 {
     RemoveLinkedReference* ExtraDataObjects_lambda_72dbd5e1_ctor(ExtraLinkedRef* apLinkedRef, TESForm** appOwner);
 
-    ExtraLinkedRef* pLinkedRef;
-    TESForm** ppOwner;
+    ExtraLinkedRef* __this;
+    TESForm** apOwner;
 };
 
 // src: reasoned name unknown; kept as the placeholder.
 RemoveLinkedReference* RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_ctor(ExtraLinkedRef* _This, TESForm** _ApOwner)
 {
-    pLinkedRef = _This;
-    ppOwner = _ApOwner;
+    __this = _This;
+    apOwner = _ApOwner;
     return this;
 }
 }   // namespace ns_ExtraDataObjects_lambda_72dbd5e1_ctor
@@ -89,7 +89,7 @@ public:
         bool IsTransient() const;
 
         void* pKeyword;
-        TESObjectREFR* pRef;
+        TESObjectREFR* pREFR;
     };
 
     uint8_t unk00[0x38];
@@ -101,7 +101,7 @@ struct RemoveLinkedReference
 {
     uint32_t ExtraDataObjects_lambda_72dbd5e1_operator_call(ExtraLinkedRef::LinkedRef& arRef, bool& abRemove);
 
-    ExtraLinkedRef* pLinkedRef;
+    ExtraLinkedRef* __this;
     TESForm** ppOwner;
 };
 
@@ -109,8 +109,8 @@ struct RemoveLinkedReference
 uint32_t RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_operator_call(ExtraLinkedRef::LinkedRef& iter, bool& abRemove)
 {
     uint32_t uirefID = 0;
-    TESObjectREFR* pref = iter.pRef;
-    bool binit = !pLinkedRef->bTransientRefs && !iter.IsTransient();
+    TESObjectREFR* pref = iter.pREFR;
+    bool binit = !__this->bTransientRefs && !iter.IsTransient();
     if (binit)
     {
         if (!TESForm::InitItemT<TESObjectREFR>(pref, uirefID, *ppOwner))
@@ -123,7 +123,7 @@ uint32_t RemoveLinkedReference::ExtraDataObjects_lambda_72dbd5e1_operator_call(E
         pref = (TESObjectREFR*)(uintptr_t)uirefID;
     }
     if (pref)
-        iter.pRef = pref;
+        iter.pREFR = pref;
     else
         abRemove = true;
     return BSContainer::Continue;

@@ -155,19 +155,19 @@ class hkbGenerator { public: virtual ~hkbGenerator(); char pad[0x80]; };
 class hkbManualSelectorGenerator : public hkbGenerator {
 public:
     virtual bool isValid(const hkbCharacter* character, hkStringPtr& errorString) const;
-    hkbGenerator** m_generators_data;
-    int m_generators_size;
-    int m_generators_cap;
+    hkbGenerator** m_generators_m_data;
+    int m_generators_m_size;
+    int m_generators_m_capacityAndFlags;
     short m_selectedGeneratorIndex;
 };
 bool hkbManualSelectorGenerator::isValid(const hkbCharacter* character, hkStringPtr& errorString) const {
-    int n = m_generators_size;
+    int n = m_generators_m_size;
     if (n == 0) {
         errorString = "You must have at least one child generator.";
         return false;
     }
     for (int i = 0; i < n; ++i) {
-        if (m_generators_data[i] == 0) {
+        if (m_generators_m_data[i] == 0) {
             errorString = "At least one of the child generators is null.";
             return false;
         }
@@ -667,28 +667,28 @@ struct hkbManualSelectorGenerator
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
-    uint64_t unk88;
-    uint32_t count;
-    uint32_t unk94;
-    uint16_t word;
+    uint64_t m_generators_m_data;
+    uint32_t m_generators_m_size;
+    uint32_t m_generators_m_capacityAndFlags;
+    uint16_t m_selectedGeneratorIndex;
     uint16_t unk9a;
     uint32_t unk9c;
-    void* target;
+    void* m_indexSelector;
     void getSelectedGeneratorIndex(void* context);
 };
 
@@ -696,7 +696,7 @@ void hkbCustomIdSelector_computeId_short(void* target, void* arg2, void* owner, 
 
 void hkbManualSelectorGenerator::getSelectedGeneratorIndex(void* context)
 {
-    hkbCustomIdSelector_computeId_short(target, context, this, -1, word, count - 1);
+    hkbCustomIdSelector_computeId_short(m_indexSelector, context, this, -1, m_selectedGeneratorIndex, m_generators_m_size - 1);
 }
 }   // namespace ns_hkbManualSelectorGenerator_getSelectedGeneratorIndex
 
@@ -711,7 +711,7 @@ struct hkbNode
 {
     void* vtable;
     unsigned char rest[0x3b];
-    unsigned char flags;
+    unsigned char m_type;
     unsigned char tail[0x0c];
 };
 
@@ -739,7 +739,7 @@ hkbManualSelectorGenerator::hkbManualSelectorGenerator(hkFinishLoadedObjectFlag 
     hkbGeneratorPartitionInfo_ctor(&partitionInfo);
     base.vtable = hkbManualSelectorGenerator_vftable;
     if (flag.m_finishing != 0)
-        base.flags = 5;
+        base.m_type = 5;
 }
 
 // @f4 0x141eedfb0  Havok/common/base/memory/allocator/hkMemoryAllocator.h:187

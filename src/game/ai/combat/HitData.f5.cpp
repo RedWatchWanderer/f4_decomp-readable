@@ -163,23 +163,23 @@ class VATSCommand : public BSIntrusiveRefCounted
 public:
     virtual ~VATSCommand();
 
-    unsigned int unk_000c, kNormal_x, kNormal_y, unk_0018;
-    unsigned int unk_001c, kVelocity_x, kVelocity_y, unk_0028;
-    unsigned int unk_002c, unk_0030, unk_0034, unk_0038;
-    unsigned int unk_003c, unk_0040, unk_0044, unk_0048;
+    unsigned int eLimb, kNormal_x, kNormal_y, unk_0018;
+    unsigned int unk_001c, hitData_ImpactData_kLocation_x, hitData_ImpactData_kLocation_y, hitData_ImpactData_kLocation_z;
+    unsigned int unk_002c, hitData_ImpactData_kNormal_x, hitData_ImpactData_kNormal_y, hitData_ImpactData_kNormal_z;
+    unsigned int unk_003c, hitData_ImpactData_kVelocity_x, hitData_ImpactData_kVelocity_y, hitData_ImpactData_kVelocity_z;
     unsigned int unk_004c, unk_0050, unk_0054, unk_0058;
-    unsigned int unk_005c, unk_0060, unk_0064, unk_0068;
+    unsigned int unk_005c, hitData_hAggressor, hitData_hTarget, hitData_hSourceRef;
     unsigned int unk_006c, unk_0070, unk_0074, unk_0078;
     unsigned int unk_007c, unk_0080, unk_0084, unk_0088;
     unsigned int unk_008c, unk_0090, unk_0094, unk_0098;
     unsigned int unk_009c, unk_00a0, unk_00a4, unk_00a8;
-    unsigned int unk_00ac, unk_00b0, unk_00b4, unk_00b8;
-    unsigned int unk_00bc, unk_00c0, unk_00c4, unk_00c8;
-    unsigned int unk_00cc, unk_00d0, unk_00d4, unk_00d8;
-    unsigned int unk_00dc, unk_00e0, unk_00e4, unk_00e8;
-    unsigned int unk_00ec, unk_00f0, unk_00f4, unk_00f8;
-    unsigned int unk_00fc, unk_0100, unk_0104, unk_0108;
-    unsigned int unk_010c, unk_0110, unk_0114, unk_0118;
+    unsigned int unk_00ac, hitData_fHealthDamage, hitData_fTotalDamage, hitData_fPhysicalDamage;
+    unsigned int hitData_fTargetedLimbDamage, hitData_fPercentBlocked, hitData_fResistedPhysicalDamage, hitData_fResistedTypedDamage;
+    unsigned int hitData_eStagger, hitData_fSneakAttackBonus, hitData_fBonusHealthDamageMult, hitData_fPushBack;
+    unsigned int hitData_fReflectedDamage, hitData_fCriticalDamageMult, hitData_uiFlags, hitData_EquipIndex;
+    unsigned int hitData_uiMaterial, hitData_eDamageLimb, unk_00f4, unk_00f8;
+    unsigned int unk_00fc, unk_0100, unk_0104, fActionPointCost;
+    unsigned int fMinActionTime, fActionExecuteDelay, fFakeShotFrequency, fDamageMult;
     unsigned int uiLoadedAmmoCount;   // 0x11c
     unsigned char ucFireShots;        // 0x120
 };
@@ -217,17 +217,17 @@ public:
         unsigned int unk_0090, unk_0094, unk_0098, unk_009c;
         unsigned int unk_00a0, unk_00a4, unk_00a8, unk_00ac;
         unsigned int unk_00b0, unk_00b4, unk_00b8, unk_00bc;
-        unsigned int unk_00c0, unk_00c4, unk_00c8, unk_00cc;
-        unsigned int unk_00d0, unk_00d4, unk_00d8, unk_00dc;
-        unsigned int unk_00e0, unk_00e4, unk_00e8, unk_00ec;
-        unsigned int unk_00f0, unk_00f4, unk_00f8, unk_00fc;
-        unsigned int unk_0100, unk_0104, unk_0108, unk_010c;
+        unsigned int fAttackSeconds, fReloadSpeed, fSpeed, fReach;
+        unsigned int fMinRange, fMaxRange, fAttackDelaySec, fDamageToWeaponMult;
+        unsigned int fOutOfRangeDamageMult, fSecondaryDamage, fCriticalChargeBonus, fWeight;
+        unsigned int fSoundLevelMult, fAttackActionPointCost, fFullPowerSeconds, fMinPowerPerShot;
+        unsigned int fColorRemappingIndex, fCriticalDamageMult, eStaggerValue, uiValue;
         unsigned int uiFlags;           // 0x110
-        unsigned int unk_0114, unk_0118, unk_011c, unk_0120;
+        unsigned int eSoundLevel, eHitBehavior, unk_011c, unk_0120;
         unsigned int unk_0124, unk_0128, unk_012c, unk_0130;
         unsigned char unk_0134;
         unsigned char unk_0135;
-        unsigned char unk_0136;
+        unsigned char cAccuracyBonus;
         char eType;                     // 0x137
     };
 
@@ -247,18 +247,18 @@ public:
     virtual TBO_InstanceData* CreateInstanceData(const TBO_InstanceData* apInstanceData);   // 0x2b0, src: reasoned
     virtual TBO_InstanceData* GetInstanceData() const;                                     // 0x2b8, src: reasoned
 
-    unsigned __int64 kVelocity_x, unk_0028, unk_0030, unk_0038;
-    unsigned __int64 unk_0040, unk_0048, unk_0050, unk_0058;
-    unsigned __int64 unk_0060, unk_0068, unk_0070, unk_0078;
-    unsigned __int64 unk_0080, unk_0088, unk_0090, unk_0098;
-    unsigned __int64 unk_00a0, unk_00a8, unk_00b0, unk_00b8;
-    unsigned __int64 unk_00c0, unk_00c8, unk_00d0, unk_00d8;
-    unsigned __int64 unk_00e0, unk_00e8, unk_00f0, unk_00f8;
-    unsigned __int64 unk_0100, unk_0108, unk_0110, unk_0118;
-    unsigned __int64 unk_0120, unk_0128, unk_0130, unk_0138;
-    unsigned __int64 unk_0140, unk_0148, unk_0150, unk_0158;
-    unsigned __int64 unk_0160, unk_0168, unk_0170, unk_0178;
-    unsigned __int64 unk_0180, unk_0188, unk_0190;
+    unsigned __int64 kVelocity_x, unk_0028, unk_0030, ObjectTemplate_ItemA_pBuffer;
+    unsigned __int64 unk_0040, unk_0048, unk_0050, PreviewTransform_pTransform;
+    unsigned __int64 SoundTagComponent, unk_0068, strFullName, unk_0078;
+    unsigned __int64 cModel, pTexturesA, pMaterialsA, pAddonsA;
+    unsigned __int64 unk_00a0, pSwapForm, unk_00b0, unk_00b8;
+    unsigned __int64 TextureName, unk_00c8, pFormEnchanting, unk_00d8;
+    unsigned __int64 unk_00e0, pData, unk_00f0, pEquipSlot;
+    unsigned __int64 unk_0100, unk_0108, unk_0110, Icon_TextureName;
+    unsigned __int64 unk_0120, pPickupSound, pPutdownSound, unk_0138;
+    unsigned __int64 pBlockBashImpactDataSet, pAltBlockMaterialType, unk_0150, unk_0158;
+    unsigned __int64 pKeywordsA, unk_0168, unk_0170, unk_0178;
+    unsigned __int64 unk_0180, unk_0188, pInstanceNamingRules;
     InstanceData WeaponData;             // 0x198
     TESObjectWEAP* p1stPersonModel;      // 0x2a8
     TESObjectWEAP* pTemplate;            // 0x2b0
@@ -934,7 +934,7 @@ public:
     NiTransform m_kWorld;   // 0x70
     struct NiBoundStandin
     {
-        NiPoint3 m_center;
+        NiPoint3 m_kCenter;
         float m_fRadius;
     };
     NiBoundStandin m_kWorldBound;   // 0xb0
@@ -1017,24 +1017,24 @@ public:
     struct PART_DATA
     {
         uint64_t NodeName_pData;   // 0x0
-        uint64_t TargetName_pData;   // 0x8
-        uint64_t HitReactionVariablePrefix_pData;   // 0x10
+        uint64_t pExplosionGenericDebris;   // 0x8
+        uint64_t pExplosion;   // 0x10
         uint64_t RuntimeHitReactionData_ChainStart_pData;   // 0x18
-        uint64_t RuntimeHitReactionData_ChainEnd_pData;   // 0x20
-        uint64_t RuntimeHitReactionData_VariableX_pData;   // 0x28
+        uint64_t pDismemberGenericDebris;   // 0x20
+        uint64_t pDismemberExplosion;   // 0x28
         uint64_t RuntimeHitReactionData_VariableY_pData;   // 0x30
-        uint64_t RuntimeHitReactionData_VariableZ_pData;   // 0x38
-        uint64_t PartName_StringData_pData;   // 0x40
+        uint64_t pOnCrippleGenericDebris;   // 0x38
+        uint64_t pOnCrippleExplosion;   // 0x40
         uint64_t GoreObjectName_pData;   // 0x48
         uint64_t unk50;   // 0x50
         uint64_t ExplosionSpecialDebris_cModel_pData;   // 0x58
         uint64_t ExplosionSpecialDebris_pTexturesA;   // 0x60
-        uint64_t ExplosionSpecialDebris_pMaterialsA;   // 0x68
-        uint64_t ExplosionSpecialDebris_pAddonsA;   // 0x70
-        uint64_t unk78;   // 0x78
-        uint64_t unk80;   // 0x80
-        uint64_t unk88;   // 0x88
-        uint32_t unk90;   // 0x90
+        uint64_t pDismemberImpactDataSet;   // 0x68
+        uint64_t pExplosionImpactDataSet;   // 0x70
+        uint64_t pOnCrippleImpactDataSet;   // 0x78
+        uint64_t pActorValue;   // 0x80
+        uint64_t pArtObject;   // 0x88
+        uint32_t fExplosionSpecialDebrisScale;   // 0x90
         unsigned char cFlags;   // 0x94
         unsigned char cType;   // 0x95
         unsigned char cHealthPercent;   // 0x96
@@ -1042,21 +1042,21 @@ public:
         uint64_t unk98;   // 0x98
         uint64_t unka0;   // 0xa0
     };
-    uint64_t unk00;   // 0x0
-    uint64_t unk08;   // 0x8
-    uint64_t unk10;   // 0x10
-    uint64_t unk18;   // 0x18
-    uint64_t unk20;   // 0x20
-    uint64_t unk28;   // 0x28
-    uint64_t unk30;   // 0x30
-    uint64_t unk38;   // 0x38
-    uint64_t unk40;   // 0x40
-    uint64_t unk48;   // 0x48
+    uint64_t NodeName;   // 0x0
+    uint64_t TargetName;   // 0x8
+    uint64_t HitReactionVariablePrefix;   // 0x10
+    uint64_t RuntimeHitReactionData_ChainStart;   // 0x18
+    uint64_t RuntimeHitReactionData_ChainEnd;   // 0x20
+    uint64_t RuntimeHitReactionData_VariableX;   // 0x28
+    uint64_t RuntimeHitReactionData_VariableY;   // 0x30
+    uint64_t RuntimeHitReactionData_VariableZ;   // 0x38
+    uint64_t PartName;   // 0x40
+    uint64_t GoreObjectName;   // 0x48
     uint64_t unk50;   // 0x50
-    uint64_t unk58;   // 0x58
-    uint64_t unk60;   // 0x60
-    uint64_t unk68;   // 0x68
-    uint64_t unk70;   // 0x70
+    uint64_t ExplosionSpecialDebris_cModel;   // 0x58
+    uint64_t ExplosionSpecialDebris_pTexturesA;   // 0x60
+    uint64_t ExplosionSpecialDebris_pMaterialsA;   // 0x68
+    uint64_t ExplosionSpecialDebris_pAddonsA;   // 0x70
     uint64_t unk78;   // 0x78
     PART_DATA Data;   // 0x80
     uint64_t pDismemberBlood;   // 0x128
@@ -1124,7 +1124,7 @@ public:
     BGSObjectInstance(TESForm *pObject, TBO_InstanceData *pInstanceData);
     ~BGSObjectInstance()
     {
-        TBO_InstanceData *pData = pInstanceData; // Q14: the smart pointer's release, policy form on a local copy
+        TBO_InstanceData *pData = spInstanceData; // Q14: the smart pointer's release, policy form on a local copy
         if (pData)
             ReleaseInstanceData(pData);
     }
@@ -1134,7 +1134,7 @@ public:
             delete apData;
     }
     TESForm *pObject;   // 0x0
-    TBO_InstanceData *pInstanceData;   // 0x8
+    TBO_InstanceData *spInstanceData;   // 0x8
 };
 
 
@@ -1160,14 +1160,14 @@ public:
     {
     public:
         NiPoint3 kLocation;   // 0x0
-        uint32_t unk0c;   // 0xc
+        uint32_t kNormal_x;   // 0xc
         uint64_t unk10;   // 0x10
-        uint64_t unk18;   // 0x18
+        uint64_t hImpactDecalQuery;   // 0x18
         uint64_t unk20;   // 0x20
         NiPointer<bhkNPCollisionObject> spColObj;   // 0x28
-        uint64_t unk30;   // 0x30
-        BGSBodyPartDefs::LIMB_ENUM eLimb;   // 0x38
-        uint32_t unk3c;   // 0x3c
+        uint64_t pMaterialType;   // 0x30
+        BGSBodyPartDefs::LIMB_ENUM eDamageLimb;   // 0x38
+        uint32_t eCollisionLayer;   // 0x3c
     };
     ImpactData *GetImpactData(TESObjectREFR *pTarget);
     static NiAVObject *PickSceneGraph(NiAVObject *pObject, const NiPoint3 &origin, const NiPoint3 &direction, float &fPickLength, bool abThirdPerson);
@@ -1191,8 +1191,8 @@ public:
     uint64_t spLight_m_pObject;   // 0x198
     uint64_t spActorCause_m_pObject;   // 0x1a0
     uint64_t unk1a8;   // 0x1a8
-    uint64_t unk1b0;   // 0x1b0
-    uint64_t unk1b8;   // 0x1b8
+    uint64_t hSndHandle;   // 0x1b0
+    uint64_t hSndCountdown;   // 0x1b8
     uint64_t pExplosion;   // 0x1c0
     uint64_t pSpell;   // 0x1c8
     uint64_t unk1d0;   // 0x1d0
@@ -1391,7 +1391,7 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
         {
             BGSBodyPartDefs::LIMB_ENUM eLimb = apProjectile->eTargetLimb;
             if (eLimb == BGSBodyPartDefs::kLimb_Invalid)
-                eLimb = pImpactData->eLimb;
+                eLimb = pImpactData->eDamageLimb;
             eDamageLimb = eLimb;
             if (pbodyPartData)
                 pPart = pbodyPartData->GetBodyPart(eLimb);
@@ -1442,14 +1442,14 @@ void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x14
             if (pTarget3D && pAggressor3D)
             {
                 NiPoint3 aggressorPos;
-                aggressorPos.x = pAggressor3D->m_kWorldBound.m_center.x;
-                aggressorPos.y = pAggressor3D->m_kWorldBound.m_center.y;
-                aggressorPos.z = pAggressor3D->m_kWorldBound.m_center.z;
+                aggressorPos.x = pAggressor3D->m_kWorldBound.m_kCenter.x;
+                aggressorPos.y = pAggressor3D->m_kWorldBound.m_kCenter.y;
+                aggressorPos.z = pAggressor3D->m_kWorldBound.m_kCenter.z;
                 bool bLocationSet = false;
                 NiPoint3 targetPos;
-                targetPos.x = pTarget3D->m_kWorldBound.m_center.x;
-                targetPos.y = pTarget3D->m_kWorldBound.m_center.y;
-                targetPos.z = pTarget3D->m_kWorldBound.m_center.z;
+                targetPos.x = pTarget3D->m_kWorldBound.m_kCenter.x;
+                targetPos.y = pTarget3D->m_kWorldBound.m_kCenter.y;
+                targetPos.z = pTarget3D->m_kWorldBound.m_kCenter.z;
                 NiAVObject *pPicked = 0;
                 if (bPlayerAggressor)
                 {

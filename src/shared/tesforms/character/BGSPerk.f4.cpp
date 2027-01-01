@@ -112,11 +112,11 @@ public:
     virtual ~BGSPerk();
     // The perk's values.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct PerkData {
-        uint8_t ucTrait;
-        uint8_t ucLevel;
-        uint8_t ucNumRanks;
-        uint8_t ucPlayable;
-        uint8_t ucHidden;
+        uint8_t bTrait;
+        uint8_t cLevel;
+        uint8_t cNumRanks;
+        uint8_t bPlayable;
+        uint8_t bHidden;
     } Data;
     TESCondition PerkConditions;
     PerkArray PerkEntries;
@@ -128,11 +128,11 @@ public:
 BGSPerk::BGSPerk()
 {
     formType = 0x5f;
-    Data.ucTrait = 0;
-    Data.ucLevel = 0;
-    Data.ucNumRanks = 1;
-    Data.ucPlayable = 1;
-    Data.ucHidden = 0;
+    Data.bTrait = 0;
+    Data.cLevel = 0;
+    Data.cNumRanks = 1;
+    Data.bPlayable = 1;
+    Data.bHidden = 0;
     pNextPerk = 0;
     pSound = 0;
 }

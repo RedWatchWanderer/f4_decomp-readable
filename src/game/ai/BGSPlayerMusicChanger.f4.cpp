@@ -29,11 +29,11 @@ public:
     // src: f4decomp_symbols.json (TESForm::GetFormByNumericID)
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 // A music type form.  src: PC_PDB_2019 BGSMusicType (bases TESForm, BSIMusicType at 0x20)
@@ -211,7 +211,7 @@ BSEventNotifyControl BGSPlayerMusicChanger::ProcessEvent(const BGSActorCellEvent
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aEvt.hActor, spactor);
     if (aEvt.eType == BGSActorCellEvent::CELL_EVENT_TYPE_0 && pPlayer && pPlayer == spactor) {
         TESForm* pcellForm = TESForm::GetFormByNumericID(aEvt.uiCellID);
-        if (pcellForm && pcellForm->formType == 0x3f) {
+        if (pcellForm && pcellForm->cFormType == 0x3f) {
             BGSMusicType* pMusic = static_cast<TESObjectCELL*>(pcellForm)->GetMusicType();
             if (pMusic != pLastCellMusic) {
                 if (pLastCellMusic) {

@@ -24,8 +24,8 @@ struct ShapeInterface {
 
 // A vertex list.  src: reasoned name
 struct Shape {
-    const void* vertices;
-    int32_t count;
+    const void* m_vertices;
+    int32_t m_numVertices;
 };
 
 // src: reasoned name
@@ -36,7 +36,7 @@ struct Result {
 // src: reasoned name
 struct LinearCastOutput {
     char unknown000[0x10];
-    char normal[0x10];
+    char m_normalOut[0x10];
 };
 
 void hkcdGskImpl_hkcdGsk_Vector4ShapeInterface_linearCast_hkcdGsk_Cache(Result* result, ShapeInterface* shape, Shape* a, Shape* b, void* transform,
@@ -50,17 +50,17 @@ void hkcdGsk_linearCast(const hkcdVertex* vertsShape, int32_t numVertsShape, con
     Shape shapeA = { vertsShape, numVertsShape };
     Shape shapeB = { vertsCast, numVertsCast };
     Result gsk;
-    hkcdGskImpl_hkcdGsk_Vector4ShapeInterface_linearCast_hkcdGsk_Cache(&gsk, &shape, &shapeA, &shapeB, input, cache, output, output->normal);
+    hkcdGskImpl_hkcdGsk_Vector4ShapeInterface_linearCast_hkcdGsk_Cache(&gsk, &shape, &shapeA, &shapeB, input, cache, output, output->m_normalOut);
 }
 }   // namespace ns_hkcdGsk_linearCast
 
 // @f4 0x14150e650  Havok/geometry/internal/algorithms/gsk/hkcdGsk.cpp:110
 namespace ns_hkcdGsk_rayCast_hkcdVertex {
 class hkcdVertex;
-struct StackObj20
+struct hkcdGsk_Vector4Shape
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* m_vertices; // +0x0
+    int m_numVertices; // +0x8
 };
 
 struct RayCastOutput;
@@ -75,9 +75,9 @@ void hkcdGskBase_castRay_hkcdGsk_Vector4Shape(void*, void*, void*, RayCastOutput
 
 void hkcdGsk_rayCast(void* verts, int numVerts, void* input, RayCastOutput* output)
 {
-    StackObj20 shape;
-    shape.m0 = verts;
-    shape.m8 = numVerts;
+    hkcdGsk_Vector4Shape shape;
+    shape.m_vertices = verts;
+    shape.m_numVertices = numVerts;
     hkcdGskBase_castRay_hkcdGsk_Vector4Shape(&shape, input, &output->m10, output);
 }
 }   // namespace ns_hkcdGsk_rayCast_hkcdVertex
@@ -180,8 +180,8 @@ public:
     template <typename SHAPE>
     struct RayCastShapeInterface {
         virtual void getSupportingVertices(const void*, const hkVector4f&, const hkVector4f&, const hkTransformf&, unsigned int*, hkcdVertex*, void*, void*) const;
-        int m_x;
-        unsigned char m_y;
+        int m_vertexIds;
+        unsigned char m_dimAb;
     };
 
     template <typename SHAPE>
@@ -206,8 +206,8 @@ bool hkcdGskBase::castRay(const SHAPE* shape, const hkcdGsk::RayCastInput& input
     typedef RayCastShapeInterface<SHAPE> Interface;
     hkcdGskImpl<Interface> gsk;
     Interface shapeInterface;
-    shapeInterface.m_x = 0;
-    shapeInterface.m_y = 0x41;
+    shapeInterface.m_vertexIds = 0;
+    shapeInterface.m_dimAb = 0x41;
 
     bool hit = gsk.linearCast<Interface>(&shapeInterface, shape, 0, input, &shapeInterface, fractionInOut, normalOut);
     return hit && (_mm_ucomineq_ss(fractionInOut.m_real, _mm_setzero_ps()) != 0);
@@ -228,10 +228,10 @@ class hkLifoAllocator
 {
 public:
     char m_pad0[0x10];
-    int m_stackCapacity;       // +0x10
+    int m_slabSize;       // +0x10
     char m_pad14[4];
-    char* m_stackPointer;      // +0x18
-    char* m_stackEnd;          // +0x20
+    char* m_cur;      // +0x18
+    char* m_end;          // +0x20
 };
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int size);
@@ -263,11 +263,11 @@ hkLocalArray<T>::hkLocalArray(int capacity)
         hkLifoAllocator* alloc = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int bytes = capacity * sizeof(T);
         int aligned = (bytes + 0x7f) & ~0x7f;
-        char* top = alloc->m_stackPointer;
+        char* top = alloc->m_cur;
         char* newTop = top + aligned;
-        if (aligned <= alloc->m_stackCapacity && newTop <= alloc->m_stackEnd)
+        if (aligned <= alloc->m_slabSize && newTop <= alloc->m_end)
         {
-            alloc->m_stackPointer = newTop;
+            alloc->m_cur = newTop;
         }
         else
         {
@@ -301,26 +301,26 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // A heap array: its block, the number of elements in use, and the capacity
 // with the top bit set when the array does not own the block.
-struct Object2
+struct hkArray_hkcdVertex
 {
-    hkcdVertex* data;
-    int size;
-    int capacityAndFlags;
+    hkcdVertex* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 // Empties the array and returns its block to the heap when the array owns it.
-void hkArray_hkcdVertex_hkContainerHeapAllocator_dtor(Object2* array)
+void hkArray_hkcdVertex_hkContainerHeapAllocator_dtor(hkArray_hkcdVertex* array)
 {
-    int capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         int bytes = (capacityAndFlags & 0x3fffffff) * (int)sizeof(hkcdVertex);
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = (int)0x80000000;
+    array->m_data = 0;
+    array->m_capacityAndFlags = (int)0x80000000;
 }
 }   // namespace ns_hkArray_hkcdVertex_hkContainerHeapAllocator_dtor
 
@@ -352,11 +352,11 @@ protected:
     void *m_cur; char pad2[8];
     void *m_firstNonLifoEnd;
 };
-struct hkLocalArrayStub {
+struct hkLocalArray_hkcdVertex {
     char *m_data; int m_size; int m_capacityAndFlags; char *m_localMemory; int m_initialCapacity;
-    ~hkLocalArrayStub();
+    ~hkLocalArray_hkcdVertex();
 };
-hkLocalArrayStub::~hkLocalArrayStub()
+hkLocalArray_hkcdVertex::~hkLocalArray_hkcdVertex()
 {
     if (m_localMemory == m_data) m_size = 0;
     int numBytes = (m_initialCapacity * (1 << 4) + 127) & ~127;

@@ -298,12 +298,12 @@ public:
     KeyType Type;
 };
 class SortKey {
-    const SortKeyInterface* pInterface;
-    void* pData;
+    const SortKeyInterface* pImpl;
+    void* Data;
 
 public:
-    ~SortKey() { pInterface->Release(pData); }
-    bool IsImage() const { return pInterface->Type == SortKeyInterface::Key_Image; }
+    ~SortKey() { pImpl->Release(Data); }
+    bool IsImage() const { return pImpl->Type == SortKeyInterface::Key_Image; }
 };
 
 class Renderer2DImpl;
@@ -323,11 +323,11 @@ class TreeCacheNode {
 protected:
     const void* vftable;
     char unidentifiedNodeState[0x20];
-    Renderer2DImpl* pRenderer;
+    Renderer2DImpl* pRenderer2D;
     char unidentifiedCachedState[0x60];
 
 public:
-    Renderer2DImpl* GetRenderer() const { return pRenderer; }
+    Renderer2DImpl* GetRenderer() const { return pRenderer2D; }
 };
 class TreeCacheMeshBase : public TreeCacheNode {
     char unidentifiedMeshState[0x28];
@@ -347,14 +347,14 @@ public:
 
 class TreeCacheShapeLayer : public TreeCacheShapeLayerBase {
     Ptr<MeshKey> pMeshKey;
-    Ptr<Image> pImage;
-    bool ImageKey;
+    Ptr<Image> pGradient;
+    bool ComplexShape;
     unsigned Layer;
 
 public:
     TreeCacheShapeLayer(TreeShape* shape, const SortKey& key, unsigned layer,
                         Renderer2DImpl* renderer, unsigned flags)
-        : TreeCacheShapeLayerBase(shape, key, renderer, flags), ImageKey(key.IsImage()), Layer(layer)
+        : TreeCacheShapeLayerBase(shape, key, renderer, flags), ComplexShape(key.IsImage()), Layer(layer)
     {}
     void* operator new(size_t size, const TreeCacheNode* parent, unsigned statId)
     {
@@ -381,7 +381,7 @@ TreeCacheNode* TreeCacheShapeLayer::Create(TreeCacheNode* pparent, ShapeMeshProv
     SortKey key = CreateSortKey(pparent, provider, drawLayer, flags, &gradient, morphRatio);
     TreeCacheShapeLayer* cache = new (pparent, 0x47) TreeCacheShapeLayer(shapeNode, key, drawLayer, pparent->GetRenderer(), flags);
     if (cache)
-        cache->pImage = gradient;
+        cache->pGradient = gradient;
     return cache;
 }
 }
@@ -426,7 +426,7 @@ class FillData {
     };
     PrimitiveFillType PrimFill;
     ImageFillMode FillMode;
-    const VertexFormat* pFormat;
+    const VertexFormat* pVFormat;
 
 public:
     explicit FillData(FillType type);
@@ -673,10 +673,10 @@ public:
 
 class BundleEntry {
 public:
-    void* pPrev;          // 0x00
-    void* pNext;          // 0x08
-    uint16_t Index;       // 0x10
-    uint16_t Chain;       // 0x12
+    void* pNextPattern;          // 0x00
+    void* pChain;          // 0x08
+    uint16_t ChainHeight;       // 0x10
+    uint16_t IndexHint;       // 0x12
     uint32_t pad14;       // 0x14
     SortKey Key;          // 0x18
     Ptr<Bundle> pBundle;  // 0x28
@@ -692,7 +692,7 @@ public:
 
     void clearBundlePtr() {
         pBundle = 0;
-        Chain = 0;
+        IndexHint = 0;
     }
 };
 

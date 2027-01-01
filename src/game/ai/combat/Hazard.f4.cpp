@@ -120,33 +120,33 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer(T* apObject = 0) : pObject(apObject)
+    NiPointer(T* apObject = 0) : m_pObject(apObject)
     {
-        if (pObject)
-            pObject->IncRefCount();
+        if (m_pObject)
+            m_pObject->IncRefCount();
     }
     ~NiPointer()
     {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject)
     {
-        if (pObject != apObject)
+        if (m_pObject != apObject)
         {
-            T* pOld = pObject;
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            pObject = apObject;
+            m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
         }
         return *this;
     }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
 
-    T* pObject;
+    T* m_pObject;
 };
 
 
@@ -421,7 +421,7 @@ extern Actor *TESObjectREFR_pPlayerRefr;
 
 class Hazard : public TESObjectREFR {
 public:
-  char hazardState[8];
+  char hHazardDBHandle[8];
   unsigned int uiSourceActor;
   float fAge;
   char hazardData[0x130 - 0x120];
@@ -487,15 +487,15 @@ public:
 template <class T, int Bits1 = 21, int Bits2 = 5>
 class BSPointerHandle {
 public:
-    BSPointerHandle() : handle(0) {}
-    uint32_t handle;
+    BSPointerHandle() : iBits(0) {}
+    uint32_t iBits;
 };
 
 struct BSSoundHandle {
-    BSSoundHandle() : uiSoundID(0xffffffff), bAssumeSuccess(false), bState(false) {}
-    uint32_t uiSoundID;
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(false) {}
+    uint32_t iSoundID;
     bool bAssumeSuccess;
-    bool bState;
+    bool eState;
 };
 
 namespace BSModelDB {
@@ -605,7 +605,7 @@ Hazard::Hazard(BGSHazard* apHazard, TESObjectCELL* apCell, NiPoint3 const& arLoc
     formType = 0x49;
     TESObjectREFR::SetObjectReference(reinterpret_cast<TESBoundObject*>(apHazard));
     SetLocationOnReference(arLocation);
-    hOwnerActor.handle = apActorCause ? apActorCause->hActor.handle : BSUntypedPointerHandle_21_5_hNull;
+    hOwnerActor.iBits = apActorCause ? apActorCause->hActor.iBits : BSUntypedPointerHandle_21_5_hNull;
     TESObjectREFR::SetActorCause(apActorCause);
     if (apCell) {
         apCell->AddReference(this, false);
@@ -937,12 +937,12 @@ public:
     virtual void DeleteThis();
 
     void DecRef() {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
             DeleteThis();
         }
     }
 
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 class TESObjectREFR {
@@ -953,45 +953,45 @@ public:
     BSHandleRefObject handleRef;
 };
 
-struct RefHolder {
-    RefHolder() : object(0) {}
-    ~RefHolder() {
-        if (object) {
-            object->handleRef.DecRef();
+struct NiPointer_Actor {
+    NiPointer_Actor() : m_pObject(0) {}
+    ~NiPointer_Actor() {
+        if (m_pObject) {
+            m_pObject->handleRef.DecRef();
         }
     }
 
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
-void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t* handle, RefHolder* result);
+void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t* handle, NiPointer_Actor* result);
 
 extern float fBSUnitsPerFoot_uValue_str;
 
-struct ProjectileSource {
+struct Hazard {
     uint8_t unk000[0x118];
-    uint32_t targetHandle;
+    uint32_t hOwnerActor;
     uint8_t unk11c[0xc];
-    float range;
+    float fRadius;
 };
 
-struct RangeCheck {
-    RangeCheck(ProjectileSource* source);
+struct FindTargetsHighProcessVisitor {
+    FindTargetsHighProcessVisitor(Hazard* source);
 
-    TESObjectREFR* target;
-    ProjectileSource* source;
-    float range;
-    float rangeSquared;
+    TESObjectREFR* pSourceActor;
+    Hazard* pHazard;
+    float fRadius;
+    float fRadiusSquared;
 };
 
-RangeCheck::RangeCheck(ProjectileSource* owner) : target(0), source(owner), rangeSquared(0.0f) {
+FindTargetsHighProcessVisitor::FindTargetsHighProcessVisitor(Hazard* owner) : pSourceActor(0), pHazard(owner), fRadiusSquared(0.0f) {
     if (owner) {
-        range = fBSUnitsPerFoot_uValue_str * owner->range;
-        rangeSquared = range * range;
-        uint32_t handle = owner->targetHandle;
-        RefHolder found;
+        fRadius = fBSUnitsPerFoot_uValue_str * owner->fRadius;
+        fRadiusSquared = fRadius * fRadius;
+        uint32_t handle = owner->hOwnerActor;
+        NiPointer_Actor found;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &found);
-        target = found.object;
+        pSourceActor = found.m_pObject;
     }
 }
 }   // namespace ns_FindTargetsHighProcessVisitor_ctor

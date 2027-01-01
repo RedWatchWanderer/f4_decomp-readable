@@ -214,8 +214,8 @@ char const* BSWaterShaderSamplers_GetString(unsigned int auiIndex)
 
 // @f4 0x1428dff70  bsshader/shaders/BSWaterShaderCommon.cpp:176
 struct ShaderMacro {
-    const char* name;
-    const char* definition;
+    const char* Name;
+    const char* Definition;
 };
 
 extern const char* pnumSpecularLights[];
@@ -225,100 +225,100 @@ ShaderMacro* BSWaterShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apMac
     unsigned uicurrentMacro = 0;
     {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "WATER";
-        macro.definition = "";
+        macro.Name = "WATER";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x1) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "VC";
-        macro.definition = "";
+        macro.Name = "VC";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x2) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "NORMAL_TEXCOORD";
-        macro.definition = "";
+        macro.Name = "NORMAL_TEXCOORD";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x4) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "REFLECTIONS";
-        macro.definition = "";
+        macro.Name = "REFLECTIONS";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x8) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "REFRACTIONS";
-        macro.definition = "";
+        macro.Name = "REFRACTIONS";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x10) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "DEPTH";
-        macro.definition = "";
+        macro.Name = "DEPTH";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x40) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "WADING";
-        macro.definition = "";
+        macro.Name = "WADING";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x20) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "INTERIOR";
-        macro.definition = "";
+        macro.Name = "INTERIOR";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x80) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "VERTEX_ALPHA_DEPTH";
-        macro.definition = "";
+        macro.Name = "VERTEX_ALPHA_DEPTH";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x100) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "CUBEMAP";
-        macro.definition = "";
+        macro.Name = "CUBEMAP";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x200) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "SSLR";
-        macro.definition = "";
+        macro.Name = "SSLR";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x400) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "CLIP_VOLUME";
-        macro.definition = "";
+        macro.Name = "CLIP_VOLUME";
+        macro.Definition = "";
     }
     if (auiTechniqueID & 0x1000) {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "UNDERWATER";
-        macro.definition = "";
+        macro.Name = "UNDERWATER";
+        macro.Definition = "";
     }
 
     unsigned technique = (auiTechniqueID >> 13) & 15;
     switch (technique) {
     case 8: {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "LOD";
-        macro.definition = "";
+        macro.Name = "LOD";
+        macro.Definition = "";
         break;
     }
     case 9: {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "STENCIL";
-        macro.definition = "";
+        macro.Name = "STENCIL";
+        macro.Definition = "";
         break;
     }
     case 10: {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "STENCIL_DISPLACEMENT";
-        macro.definition = "";
+        macro.Name = "STENCIL_DISPLACEMENT";
+        macro.Definition = "";
         break;
     }
     case 11: {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "SIMPLE";
-        macro.definition = "";
+        macro.Name = "SIMPLE";
+        macro.Definition = "";
         break;
     }
     case 12: {
         ShaderMacro& macro = apMacros[uicurrentMacro++];
-        macro.name = "FOG";
-        macro.definition = "";
+        macro.Name = "FOG";
+        macro.Definition = "";
         break;
     }
     }
@@ -327,14 +327,14 @@ ShaderMacro* BSWaterShaderMacros_Get(unsigned auiTechniqueID, ShaderMacro* apMac
     if (uinumLights) {
         ShaderMacro& specular = apMacros[uicurrentMacro++];
         ShaderMacro& lights = apMacros[uicurrentMacro++];
-        specular.name = "SPECULAR";
-        specular.definition = "";
+        specular.Name = "SPECULAR";
+        specular.Definition = "";
         const char* lightCountText = pnumSpecularLights[uinumLights];
-        lights.name = "NUM_SPECULAR_LIGHTS";
-        lights.definition = lightCountText;
+        lights.Name = "NUM_SPECULAR_LIGHTS";
+        lights.Definition = lightCountText;
     }
-    apMacros[uicurrentMacro].name = 0;
-    apMacros[uicurrentMacro].definition = 0;
+    apMacros[uicurrentMacro].Name = 0;
+    apMacros[uicurrentMacro].Definition = 0;
     return apMacros;
 }
 

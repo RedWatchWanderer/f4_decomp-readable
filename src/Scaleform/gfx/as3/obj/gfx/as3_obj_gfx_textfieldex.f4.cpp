@@ -21,7 +21,7 @@ extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value* val, RefObj* obj)
 
 struct RefObj {
     uint8_t unk00[0x20];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct SPtr {
@@ -29,22 +29,22 @@ struct SPtr {
 
     __forceinline SPtr(RefObj* p = 0) : pObject(p) {
         if (pObject) {
-            ++pObject->refCount;
-            pObject->refCount &= 0x8FBFFFFFu;
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8FBFFFFFu;
         }
     }
     __forceinline SPtr(const SPtr& o) : pObject(o.pObject) {
         if (pObject) {
-            ++pObject->refCount;
-            pObject->refCount &= 0x8FBFFFFFu;
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8FBFFFFFu;
         }
     }
     __forceinline ~SPtr() {
         if (pObject && !(((uintptr_t)pObject) & 1u)) {
             RefObj* p = pObject;
-            uint32_t rc = p->refCount;
+            uint32_t rc = p->RefCount;
             if (rc & 0x3FFFFFu) {
-                p->refCount = rc - 1;
+                p->RefCount = rc - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
@@ -66,9 +66,9 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     VU value;
     __forceinline void AssignUnsafe(const SPtr& v) {
         SPtr tmp(v);
@@ -76,9 +76,9 @@ struct Value {
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xA8];
-    bool handleException;
+    bool HandleException;
 };
 
 struct BaseA { uint64_t a; };
@@ -89,14 +89,14 @@ typedef void (Extensions::*MethodPtr)(SPtr&, bool, uint32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_5;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
     SPtr r;
 
-    __forceinline UnboxBase(LocalVM& v, Value& res)
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res)
         : vm(&v), result(&res), r(0) {}
     __forceinline ~UnboxBase() {
-        if (!vm->handleException) {
+        if (!vm->HandleException) {
             result->AssignUnsafe(r);
         }
     }
@@ -104,7 +104,7 @@ struct UnboxBase {
 struct UnboxArgV1 : UnboxBase {
     bool a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, bool d1)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, bool d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             a1 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv[0]);
@@ -114,9 +114,9 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     uint32_t a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, bool d1, uint32_t d2)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, bool d1, uint32_t d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
-        if (!v.handleException && argc > 1) {
+        if (!v.HandleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2UInt32(&argv[1], &cr, a2);
         }
     }
@@ -124,14 +124,14 @@ struct UnboxArgV2 : UnboxArgV1 {
 
 
 struct ThunkInfo {
-    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x142406230
-void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Extensions* obj = (Extensions*)_this.value.vptr.p1;
     UnboxArgV2 args(vm, result, argc, argv, false, 0u);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_5)(args.r, args.a1, args.a2);
     }
 }
@@ -148,10 +148,10 @@ extern CheckResult* Scaleform_GFx_AS3_Value_Convert2String_ASString(const Value*
 
 struct ASStringManager;
 struct ASStringNode {
-    uint64_t unk00;
+    uint64_t pData;
     ASStringManager* pManager;
     uint64_t unk10;
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct ASStringManager {
@@ -165,24 +165,24 @@ struct ASString {
     ASStringNode* pNode;
 
     __forceinline ASString(ASStringNode* n) : pNode(n) {
-        if (++pNode->refCount == 0) {
+        if (++pNode->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(pNode);
         }
     }
     __forceinline ASString(const ASString& o) : pNode(o.pNode) {
-        ++pNode->refCount;
+        ++pNode->RefCount;
     }
     __forceinline ~ASString() {
         ASStringNode* n = pNode;
-        if (--n->refCount == 0) {
+        if (--n->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(n);
         }
     }
     __forceinline void SetNull() {
         ASStringNode* nn = &pNode->pManager->nullNode;
-        ++nn->refCount;
+        ++nn->RefCount;
         ASStringNode* old = pNode;
-        if (--old->refCount == 0) {
+        if (--old->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(old);
         }
         pNode = nn;
@@ -204,22 +204,22 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     VU value;
 
 };
 
-struct StringMgrHolder {
+struct Scaleform_GFx_AS3_StringManager {
     uint8_t unk00[0x208];
-    ASStringManager* stringMgr;
+    ASStringManager* pStringManager;
 };
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0x10];
-    struct StringMgrHolder* strHolder;
+    struct Scaleform_GFx_AS3_StringManager* StringManagerRef;
     uint8_t unk18[0x90];
-    bool handleException;
+    bool HandleException;
 };
 
 struct BaseA { uint64_t a; };
@@ -230,19 +230,19 @@ typedef void (Extensions::*MethodPtr)(Value&, const ASString&, uint32_t);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_6;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
 
-    __forceinline UnboxBase(LocalVM& v, Value& res)
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res)
         : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     ASString a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
-            uint32_t kind = argv[0].flags & 0x1Fu;
+            uint32_t kind = argv[0].Flags & 0x1Fu;
             if ((((kind - 0xCu) <= 3u) || kind == 0xAu) && argv[0].value.vptr.p1 == 0) {
                 a1.SetNull();
             } else {
@@ -255,9 +255,9 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     uint32_t a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1, uint32_t d2)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const ASString& d1, uint32_t d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
-        if (!v.handleException && argc > 1) {
+        if (!v.HandleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2UInt32(&argv[1], &cr, a2);
         }
     }
@@ -265,15 +265,15 @@ struct UnboxArgV2 : UnboxArgV1 {
 
 
 struct ThunkInfo {
-    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1424064b0
-void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Extensions* obj = (Extensions*)_this.value.vptr.p1;
-    ASString def1(&vm.strHolder->stringMgr->emptyNode);
+    ASString def1(&vm.StringManagerRef->pStringManager->emptyNode);
     UnboxArgV2 args(vm, result, argc, argv, def1, 0u);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_Extensions_6)(*args.result, args.a1, args.a2);
     }
 }
@@ -319,7 +319,7 @@ struct BuiltinStrings
 struct StringManager
 {
     char pad[0x208];
-    BuiltinStrings* builtins;
+    BuiltinStrings* pStringManager;
 };
 
 struct ThunkInfo
@@ -327,7 +327,7 @@ struct ThunkInfo
     char data[0x30];
 };
 
-class CheckResult { public: bool b; };
+class CheckResult { public: bool Result; };
 
 class Value
 {
@@ -363,16 +363,16 @@ struct ThunkFunc1
 using namespace Scaleform::GFx;
 using namespace Scaleform::GFx::AS3;
 
-struct UnboxArgV1_ASString_ulong
+struct Scaleform_GFx_AS3_UnboxArgV1
 {
-    UnboxArgV1_ASString_ulong(VM& v, Value& res, unsigned argc, const Value* argv) throw()
-        : vm(&v), result(&res), r(&vm->StringManagerRef->builtins->node), a0(0)
+    Scaleform_GFx_AS3_UnboxArgV1(VM& v, Value& res, unsigned argc, const Value* argv) throw()
+        : Vm(&v), Result(&res), r(&Vm->StringManagerRef->pStringManager->node), a0(0)
     {
         if (argc > 0)
             argv[0].Convert2UInt32(a0);
     }
-    VM* vm;
-    Value* result;
+    VM* Vm;
+    Value* Result;
     ASString r;
     unsigned long a0;
 };
@@ -382,11 +382,11 @@ template <>
 void ThunkFunc1<Classes::fl_gfx::Extensions, 7, ASString, unsigned long>::Func(const ThunkInfo& unused, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* argv)
 {
     void* self = obj.object;
-    UnboxArgV1_ASString_ulong args(vm, result, argc, argv);
+    Scaleform_GFx_AS3_UnboxArgV1 args(vm, result, argc, argv);
     if (!vm.HandleException)
         Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_Extensions((char*)self + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_Extensions_at_8, &args.r, args.a0);
-    if (!args.vm->HandleException)
-        args.result->AssignUnsafe(args.r);
+    if (!args.Vm->HandleException)
+        args.Result->AssignUnsafe(args.r);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_Extensions
 
@@ -407,7 +407,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -416,8 +416,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -459,7 +459,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -485,18 +485,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -600,15 +600,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -617,8 +617,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -663,7 +663,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2UInt32  // src: modding community (Buffout 4 PDB)
     CheckResult Scaleform_GFx_AS3_Value_Convert2UInt32(unsigned long& result) const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -689,18 +689,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -849,12 +849,12 @@ namespace Scaleform
             ASStringNode* GetEmptyStringNode() { return &EmptyStringNode; }
         void* unk00;
         void* unk08;
-        void* unk10;
-        void* unk18;
-        void* unk20;
-        void* unk28;
-        void* unk30;
-        void* unk38;
+        void* StringSet;
+        void* pHeap;
+        void* pFreeStringNodes;
+        void* pStringNodePages;
+        void* pFreeTextBuffers;
+        void* pTextBufferPages;
             ASStringNode EmptyStringNode;
             ASStringNode NullStringNode;
         };
@@ -981,24 +981,24 @@ namespace Scaleform
                 void* unk08;
                 StringManager& StringManagerRef;
 
-                void* unk18;
-                void* unk20;
+                void* GC;
+                void* UI;
                 void* unk28;
-                void* unk30;
-                void* unk38;
-                void* unk40;
-                void* unk48;
-                void* unk50;
-                void* unk58;
+                void* MHeap;
+                void* XMLSupport_;
+                void* OpStack_pCurrent;
+                void* OpStack_pStack;
+                void* OpStack_pCurrentPage;
+                void* OpStack_pReserved;
                 void* unk60;
-                void* unk68;
+                void* RegisterFile_pRF;
                 void* unk70;
-                void* unk78;
-                void* unk80;
-                void* unk88;
-                void* unk90;
-                void* unk98;
-                void* unkA0;
+                void* RegisterFile_pCurrentPage;
+                void* RegisterFile_pReserved;
+                void* ScopeStack_Data_Data;
+                void* ScopeStack_Data_Size;
+                void* ScopeStack_Data_Policy;
+                void* ScopeStack_Data_pHeap;
                 bool HandleException;
             };
 
@@ -1283,7 +1283,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -1292,8 +1292,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -1335,7 +1335,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -1361,18 +1361,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -1491,12 +1491,12 @@ namespace Scaleform
             ASStringNode* GetEmptyStringNode() { return &EmptyStringNode; }
         void* unk00;
         void* unk08;
-        void* unk10;
-        void* unk18;
-        void* unk20;
-        void* unk28;
-        void* unk30;
-        void* unk38;
+        void* StringSet;
+        void* pHeap;
+        void* pFreeStringNodes;
+        void* pStringNodePages;
+        void* pFreeTextBuffers;
+        void* pTextBufferPages;
             ASStringNode EmptyStringNode;
             ASStringNode NullStringNode;
         };
@@ -1623,24 +1623,24 @@ namespace Scaleform
                 void* unk08;
                 StringManager& StringManagerRef;
 
-                void* unk18;
-                void* unk20;
+                void* GC;
+                void* UI;
                 void* unk28;
-                void* unk30;
-                void* unk38;
-                void* unk40;
-                void* unk48;
-                void* unk50;
-                void* unk58;
+                void* MHeap;
+                void* XMLSupport_;
+                void* OpStack_pCurrent;
+                void* OpStack_pStack;
+                void* OpStack_pCurrentPage;
+                void* OpStack_pReserved;
                 void* unk60;
-                void* unk68;
+                void* RegisterFile_pRF;
                 void* unk70;
-                void* unk78;
-                void* unk80;
-                void* unk88;
-                void* unk90;
-                void* unk98;
-                void* unkA0;
+                void* RegisterFile_pCurrentPage;
+                void* RegisterFile_pReserved;
+                void* ScopeStack_Data_Data;
+                void* ScopeStack_Data_Size;
+                void* ScopeStack_Data_Policy;
+                void* ScopeStack_Data_pHeap;
                 bool HandleException;
             };
 
@@ -1965,7 +1965,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SystemEx_6 {
 struct ASStringNode;
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 struct Value;
-struct LocalVM;
+struct Scaleform_GFx_AS3_VM;
 struct ASString;
 extern const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 extern void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Value* v);
@@ -1976,10 +1976,10 @@ extern void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Value* val, const ASSt
 
 struct ASStringManager;
 struct ASStringNode {
-    uint64_t unk00;
+    uint64_t pData;
     ASStringManager* pManager;
     uint64_t unk10;
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct ASStringManager {
@@ -1993,27 +1993,27 @@ struct ASString {
     ASStringNode* pNode;
 
     __forceinline ASString(ASStringNode* n) : pNode(n) {
-        if (++pNode->refCount == 0) {
+        if (++pNode->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(pNode);
         }
     }
     __forceinline ASString(ASStringNode* n, int) : pNode(n) {
-        ++pNode->refCount;
+        ++pNode->RefCount;
     }
     __forceinline ASString(const ASString& o) : pNode(o.pNode) {
-        ++pNode->refCount;
+        ++pNode->RefCount;
     }
     __forceinline ~ASString() {
         ASStringNode* n = pNode;
-        if (--n->refCount == 0) {
+        if (--n->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(n);
         }
     }
     __forceinline void SetNull() {
         ASStringNode* nn = &pNode->pManager->nullNode;
-        ++nn->refCount;
+        ++nn->RefCount;
         ASStringNode* old = pNode;
-        if (--old->refCount == 0) {
+        if (--old->RefCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(old);
         }
         pNode = nn;
@@ -2061,19 +2061,19 @@ struct Value {
     }
 };
 
-struct StringMgrHolder {
+struct Scaleform_GFx_AS3_StringManager {
     uint8_t unk00[0x208];
-    ASStringManager* stringMgr;
+    ASStringManager* pStringManager;
 };
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0x10];
-    StringMgrHolder* strHolder;
+    Scaleform_GFx_AS3_StringManager* StringManagerRef;
     uint8_t unk18[0x90];
-    bool handleException;
+    bool HandleException;
 };
-struct DefArgs {
+struct Scaleform_GFx_AS3_DefArgs1_Scaleform_GFx_AS3_Value_ptr {
     Value d1;
-    __forceinline DefArgs(const Value& p1) : d1(p1) {}
+    __forceinline Scaleform_GFx_AS3_DefArgs1_Scaleform_GFx_AS3_Value_ptr(const Value& p1) : d1(p1) {}
 };
 
 struct BaseA { uint64_t a; };
@@ -2084,29 +2084,29 @@ typedef void (SystemEx::*MethodPtr)(ASString&, const Value&);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc1_Method_SystemEx_6;
 
 struct UnboxBase {
-    LocalVM* vm; Value* result; ASString r;
-    __forceinline UnboxBase(LocalVM& v, Value& res) : vm(&v), result(&res), r(&vm->strHolder->stringMgr->emptyNode, 0) {}
-    __forceinline ~UnboxBase() { if (!vm->handleException) { Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(result, r); } }
+    Scaleform_GFx_AS3_VM* vm; Value* result; ASString r;
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res) : vm(&v), result(&res), r(&vm->StringManagerRef->pStringManager->emptyNode, 0) {}
+    __forceinline ~UnboxBase() { if (!vm->HandleException) { Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(result, r); } }
 };
 struct UnboxArgV1 : UnboxBase {
     const Value* a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs1_Scaleform_GFx_AS3_Value_ptr& defs)
         : UnboxBase(v, res), a1(argc > 0 ? &argv[0] : &defs.d1) {
     }
 };
 
 
 struct ThunkInfo {
-    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x142407540
-void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     SystemEx* obj = (SystemEx*)_this.value.vptr.p1;
-    DefArgs def_ags = DefArgs(Value(Scaleform_GFx_AS3_Value_GetUndefined()));
+    Scaleform_GFx_AS3_DefArgs1_Scaleform_GFx_AS3_Value_ptr def_ags = Scaleform_GFx_AS3_DefArgs1_Scaleform_GFx_AS3_Value_ptr(Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV1 args(vm, result, argc, argv, def_ags);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc1_Method_SystemEx_6)(args.r, *args.a1);
     }
 }
@@ -2129,7 +2129,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -2138,8 +2138,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -2184,7 +2184,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2Boolean  // src: modding community (Buffout 4 PDB)
     bool Convert2Boolean() const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -2210,18 +2210,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -2346,15 +2346,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -2363,8 +2363,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -2409,7 +2409,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2UInt32  // src: modding community (Buffout 4 PDB)
     CheckResult Convert2UInt32(unsigned long& result) const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -2435,18 +2435,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -2570,7 +2570,7 @@ namespace GFx {
 struct ASStringManager;
 
 struct ASStringNode {
-    uint64_t qData0;
+    uint64_t pData;
     ASStringManager* pManager;
     uint64_t qData2;
     uint32_t RefCount;
@@ -2611,8 +2611,8 @@ public:
 
 struct ASStringManager {
     uint64_t qFields[8];
-    ASStringNode EmptyNode;
-    ASStringNode NullNode;
+    ASStringNode EmptyStringNode;
+    ASStringNode NullStringNode;
 };
 
 namespace AS3 {
@@ -2621,14 +2621,14 @@ struct ThunkInfo { uint64_t qUnused; };
 
 class CheckResult {
 public:
-    bool bResult;
+    bool Result;
 };
 
 class Value {
 public:
     uint32_t Flags;
     uint32_t Reserved;
-    uint64_t qFields;
+    uint64_t Bonus;
     void* pObj;
     uint64_t qExtra;
 
@@ -2646,16 +2646,16 @@ class VM {
 public:
     uint64_t qHeader[2];
     struct StringMgrHolder {
-        uint64_t qFields[65];
+        uint64_t Builtins[65];
         ASStringManager* pStringManager;
-    }* pHolder;
+    }* StringManagerRef;
     uint64_t qState[18];
-    uint8_t bException;
+    uint8_t HandleException;
 
     ASStringManager& GetStringManager() const {
-        return *pHolder->pStringManager;
+        return *StringManagerRef->pStringManager;
     }
-    bool IsException() const { return bException != 0; }
+    bool IsException() const { return HandleException != 0; }
 };
 
 namespace Classes {
@@ -2712,7 +2712,7 @@ struct UnboxArgV3 : public UnboxArgV2<R, A1, A2> {
         : UnboxArgV2<R, A1, A2>(v, r, argc, argv), a3(def3) {
         if (!v.IsException() && argc > 2) {
             if (argv[2].IsNull()) {
-                a3.AssignNode(&a3.pNode->pManager->NullNode);
+                a3.AssignNode(&a3.pNode->pManager->NullStringNode);
             } else {
                 argv[2].Convert2String(a3);
             }
@@ -2734,7 +2734,7 @@ struct ThunkFunc3 {
 template <class T, int N, class R, class A1, class A2, class A3>
 void ThunkFunc3<T, N, R, A1, A2, A3>::Func(const ThunkInfo&, VM& vm, const Value& obj, Value& result, unsigned int argc, const Value* argv) {
     T* pThis = static_cast<T*>(obj.pObj);
-    DefArgs3 def(ASString(&vm.GetStringManager().EmptyNode));
+    DefArgs3 def(ASString(&vm.GetStringManager().EmptyStringNode));
     UnboxArgV3<R, A1, A2, A3> args(vm, result, argc, argv, def.a3);
     if (!vm.IsException()) {
         (pThis->*Scaleform_GFx_AS3_ThunkFunc3_Method_SystemEx)(args.result, args.a1, args.a2, args.a3);
@@ -2766,7 +2766,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -2775,8 +2775,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -2818,7 +2818,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -2844,18 +2844,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -2953,7 +2953,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2 {
 struct ASStringNode
 {
     uint8_t field_00[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 };
 
 struct ASStringManager
@@ -2965,32 +2965,32 @@ struct ASStringManager
 struct StringManager
 {
     uint8_t field_00[0x208];
-    ASStringManager* manager;
+    ASStringManager* pStringManager;
 };
 
 struct VM
 {
     uint8_t field_00[0x10];
-    StringManager* context;
+    StringManager* StringManagerRef;
     uint8_t field_18[0x90];
-    uint8_t skipNotify;
+    uint8_t HandleException;
 };
 
-struct Variable
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t type;
-    uint64_t field_08;
+    uint32_t Flags;
+    uint64_t Bonus;
     uint64_t data;
     uint64_t field_18;
 
     int Kind() const
     {
-        return type & 0x1f;
+        return Flags & 0x1f;
     }
 
     bool IsHeap() const
     {
-        return ((type >> 9) & 1) != 0;
+        return ((Flags >> 9) & 1) != 0;
     }
 };
 
@@ -3015,41 +3015,41 @@ struct Value
     TextFieldEx* target;
 };
 
-struct CounterRef
+struct Scaleform_GFx_ASString
 {
-    ASStringNode* counter;
+    ASStringNode* pNode;
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
-extern void (TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_2)(CounterRef*, uint64_t);
+extern void (TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_2)(Scaleform_GFx_ASString*, uint64_t);
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Scaleform_GFx_AS3_Value* result, void* argument);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variable);
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variable);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, Scaleform_GFx_ASString* ref);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* counter);
 
 struct Guard
 {
-    VM* object;
-    void* argument;
-    CounterRef ref;
+    VM* Vm;
+    void* Result;
+    Scaleform_GFx_ASString ref;
     uint64_t result;
 
     Guard(VM* sourceObject, void* guardArgument)
-        : object(sourceObject), argument(guardArgument)
+        : Vm(sourceObject), Result(guardArgument)
     {
-        ref.counter = &object->context->manager->counter;
-        ++ref.counter->refCount;
+        ref.pNode = &Vm->StringManagerRef->pStringManager->counter;
+        ++ref.pNode->RefCount;
         result = 0;
     }
 
     ~Guard()
     {
-        if (object->skipNotify == 0)
-            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
-        ASStringNode* held = ref.counter;
-        if (--held->refCount == 0)
+        if (Vm->HandleException == 0)
+            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Result, &ref);
+        ASStringNode* held = ref.pNode;
+        if (--held->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
     }
 };
@@ -3061,9 +3061,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2(void* unused, VM* vm, Value
     Guard args(vm, argument);
     if (argc > 0)
     {
-        Variable value;
-        value.type = 0;
-        value.field_08 = 0;
+        Scaleform_GFx_AS3_Value value;
+        value.Flags = 0;
+        value.Bonus = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_text_TextFieldTI, &value, argv);
         args.result = value.data;
         if (value.Kind() > 9)
@@ -3074,7 +3074,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2(void* unused, VM* vm, Value
                 Scaleform_GFx_AS3_Value_ReleaseInternal(&value);
         }
     }
-    if (vm->skipNotify == 0)
+    if (vm->HandleException == 0)
         (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_2)(&args.ref, args.result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_2
@@ -3088,15 +3088,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -3105,8 +3105,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -3151,7 +3151,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2UInt32  // src: modding community (Buffout 4 PDB)
     CheckResult Convert2UInt32(unsigned long& result) const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -3177,18 +3177,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -3321,7 +3321,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -3330,8 +3330,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -3373,7 +3373,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -3399,18 +3399,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -3508,7 +3508,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4 {
 struct ASStringNode
 {
     uint8_t field_00[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 };
 
 struct ASStringManager
@@ -3526,26 +3526,26 @@ struct StringManager
 struct VM
 {
     uint8_t field_00[0x10];
-    StringManager* context;
+    StringManager* StringManagerRef;
     uint8_t field_18[0x90];
-    uint8_t skipNotify;
+    uint8_t HandleException;
 };
 
-struct Variable
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t type;
-    uint64_t field_08;
+    uint32_t Flags;
+    uint64_t Bonus;
     uint64_t data;
     uint64_t field_18;
 
     int Kind() const
     {
-        return type & 0x1f;
+        return Flags & 0x1f;
     }
 
     bool IsHeap() const
     {
-        return ((type >> 9) & 1) != 0;
+        return ((Flags >> 9) & 1) != 0;
     }
 };
 
@@ -3570,41 +3570,41 @@ struct Value
     TextFieldEx* target;
 };
 
-struct CounterRef
+struct Scaleform_GFx_ASString
 {
-    ASStringNode* counter;
+    ASStringNode* pNode;
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
-extern void (TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_4)(CounterRef*, uint64_t);
+extern void (TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_4)(Scaleform_GFx_ASString*, uint64_t);
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Scaleform_GFx_AS3_Value* result, void* argument);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variable);
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variable);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, Scaleform_GFx_ASString* ref);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* counter);
 
 struct Guard
 {
-    VM* object;
-    void* argument;
-    CounterRef ref;
+    VM* Vm;
+    void* Result;
+    Scaleform_GFx_ASString ref;
     uint64_t result;
 
     Guard(VM* sourceObject, void* guardArgument)
-        : object(sourceObject), argument(guardArgument)
+        : Vm(sourceObject), Result(guardArgument)
     {
-        ref.counter = &object->context->pStringManager->counter;
-        ++ref.counter->refCount;
+        ref.pNode = &Vm->StringManagerRef->pStringManager->counter;
+        ++ref.pNode->RefCount;
         result = 0;
     }
 
     ~Guard()
     {
-        if (object->skipNotify == 0)
-            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
-        ASStringNode* held = ref.counter;
-        if (--held->refCount == 0)
+        if (Vm->HandleException == 0)
+            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Result, &ref);
+        ASStringNode* held = ref.pNode;
+        if (--held->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
     }
 };
@@ -3616,9 +3616,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4(void* unused, VM* vm, Value
     Guard args(vm, argument);
     if (argc > 0)
     {
-        Variable value;
-        value.type = 0;
-        value.field_08 = 0;
+        Scaleform_GFx_AS3_Value value;
+        value.Flags = 0;
+        value.Bonus = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_text_TextFieldTI, &value, argv);
         args.result = value.data;
         if (value.Kind() > 9)
@@ -3629,7 +3629,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4(void* unused, VM* vm, Value
                 Scaleform_GFx_AS3_Value_ReleaseInternal(&value);
         }
     }
-    if (vm->skipNotify == 0)
+    if (vm->HandleException == 0)
         (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_4)(&args.ref, args.result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_4
@@ -3813,9 +3813,9 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
@@ -3844,7 +3844,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -3858,18 +3858,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -3942,7 +3942,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6 {
 struct ASStringNode
 {
     uint8_t field_00[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 };
 
 struct ASStringManager
@@ -3954,32 +3954,32 @@ struct ASStringManager
 struct StringManager
 {
     uint8_t field_00[0x208];
-    ASStringManager* manager;
+    ASStringManager* pStringManager;
 };
 
 struct VM
 {
     uint8_t field_00[0x10];
-    StringManager* context;
+    StringManager* StringManagerRef;
     uint8_t field_18[0x90];
-    uint8_t skipNotify;
+    uint8_t HandleException;
 };
 
-struct Variable
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t type;
-    uint64_t field_08;
+    uint32_t Flags;
+    uint64_t Bonus;
     uint64_t data;
     uint64_t field_18;
 
     int Kind() const
     {
-        return type & 0x1f;
+        return Flags & 0x1f;
     }
 
     bool IsHeap() const
     {
-        return ((type >> 9) & 1) != 0;
+        return ((Flags >> 9) & 1) != 0;
     }
 };
 
@@ -4004,41 +4004,41 @@ struct Value
     TextFieldEx* target;
 };
 
-struct CounterRef
+struct Scaleform_GFx_ASString
 {
-    ASStringNode* counter;
+    ASStringNode* pNode;
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
-extern void (TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_6)(CounterRef*, uint64_t);
+extern void (TextFieldEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_6)(Scaleform_GFx_ASString*, uint64_t);
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Scaleform_GFx_AS3_Value* result, void* argument);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variable);
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variable);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, Scaleform_GFx_ASString* ref);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* counter);
 
 struct Guard
 {
-    VM* object;
-    void* argument;
-    CounterRef ref;
+    VM* Vm;
+    void* Result;
+    Scaleform_GFx_ASString ref;
     uint64_t result;
 
     Guard(VM* sourceObject, void* guardArgument)
-        : object(sourceObject), argument(guardArgument)
+        : Vm(sourceObject), Result(guardArgument)
     {
-        ref.counter = &object->context->manager->counter;
-        ++ref.counter->refCount;
+        ref.pNode = &Vm->StringManagerRef->pStringManager->counter;
+        ++ref.pNode->RefCount;
         result = 0;
     }
 
     ~Guard()
     {
-        if (object->skipNotify == 0)
-            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
-        ASStringNode* held = ref.counter;
-        if (--held->refCount == 0)
+        if (Vm->HandleException == 0)
+            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Result, &ref);
+        ASStringNode* held = ref.pNode;
+        if (--held->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
     }
 };
@@ -4050,9 +4050,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6(void* unused, VM* vm, Value
     Guard args(vm, argument);
     if (argc > 0)
     {
-        Variable value;
-        value.type = 0;
-        value.field_08 = 0;
+        Scaleform_GFx_AS3_Value value;
+        value.Flags = 0;
+        value.Bonus = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_text_TextFieldTI, &value, argv);
         args.result = value.data;
         if (value.Kind() > 9)
@@ -4063,7 +4063,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6(void* unused, VM* vm, Value
                 Scaleform_GFx_AS3_Value_ReleaseInternal(&value);
         }
     }
-    if (vm->skipNotify == 0)
+    if (vm->HandleException == 0)
         (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_TextFieldEx_6)(&args.ref, args.result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_TextFieldEx_6
@@ -4077,9 +4077,9 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
@@ -4108,7 +4108,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -4122,18 +4122,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -4217,10 +4217,10 @@ namespace Scaleform
 			class Value
 			{
 			public:
-				Value() : flags(0), bonus(0) {}
+				Value() : Flags(0), Bonus(0) {}
 				~Value()
 				{
-					uint32_t f = flags;
+					uint32_t f = Flags;
 					if (static_cast<int32_t>(f & 0x1F) > 9) {
 						if (IsWeakFlag(f))
 							Scaleform_GFx_AS3_Value_ReleaseWeakRef();
@@ -4230,17 +4230,17 @@ namespace Scaleform
 				}
 
 				static bool IsWeakFlag(uint32_t a_flags) { return ((a_flags >> 9) & 1) != 0; }
-				int8_t GetKind() const { return static_cast<int8_t>(flags & 0x1F); }
-				bool IsWeakRef() const { return ((flags >> 9) & 1) != 0; }
+				int8_t GetKind() const { return static_cast<int8_t>(Flags & 0x1F); }
+				bool IsWeakRef() const { return ((Flags >> 9) & 1) != 0; }
 				void* GetObject() const { return object; }
 
 				void Scaleform_GFx_AS3_Value_ReleaseWeakRef();  // release a weak reference
 				void Scaleform_GFx_AS3_Value_ReleaseInternal();  // release a strong reference
 				bool Convert2Boolean() const;  // convert to Boolean
 
-				uint32_t flags;   // 00
+				uint32_t Flags;   // 00
 				uint32_t pad04;   // 04
-				void*    bonus;   // 08
+				void*    Bonus;   // 08
 				void*    object;  // 10
 				uint64_t unk18;   // 18
 			};
@@ -4250,10 +4250,10 @@ namespace Scaleform
 			public:
 				void Scaleform_GFx_AS3_Impl_CoerceInternal(const TypeInfo& a_type, Value& a_result, const Value& a_value);  // coerce to type
 
-				bool IsException() const { return exceptionPending; }
+				bool IsException() const { return HandleException; }
 
 				uint8_t unk00[0xA8];
-				bool    exceptionPending;  // A8
+				bool    HandleException;  // A8
 			};
 		}
 	}
@@ -4287,8 +4287,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_TextField(const ThunkInfo& a_
 // @f4 0x142408ca0  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_TextFieldEx_8 {
 struct Value;
-struct LocalVM;
-extern void Scaleform_GFx_AS3_Impl_CoerceInternal(LocalVM* vm, const void* ti, Value* dst, const Value* src);
+struct Scaleform_GFx_AS3_VM;
+extern void Scaleform_GFx_AS3_Impl_CoerceInternal(Scaleform_GFx_AS3_VM* vm, const void* ti, Value* dst, const Value* src);
 extern uint8_t Scaleform_GFx_AS3_fl_text_TextFieldTI[];
 extern const Value& Scaleform_GFx_AS3_Value_GetUndefined();
 extern void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Value* v);
@@ -4311,15 +4311,15 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     VU value;
-    __forceinline Value() : flags(0), bonus(0) {}
-    __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
+    __forceinline Value() : Flags(0), Bonus(0) {}
+    __forceinline bool IsWeakRef() const { return (Flags & 0x200u) == 0x200u; }
     __forceinline Value(const Value& o)
-        : flags(o.flags), bonus(o.bonus), value(o.value) {
-        if ((int)(o.flags & 0x1Fu) > 9) {
+        : Flags(o.Flags), Bonus(o.Bonus), value(o.value) {
+        if ((int)(o.Flags & 0x1Fu) > 9) {
             if (o.IsWeakRef()) {
                 Scaleform_GFx_AS3_Value_AddRefWeakRef(&o);
             } else {
@@ -4328,7 +4328,7 @@ struct Value {
         }
     }
     __forceinline ~Value() {
-        if ((int)(flags & 0x1Fu) > 9) {
+        if ((int)(Flags & 0x1Fu) > 9) {
             if (IsWeakRef()) {
                 Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
             } else {
@@ -4338,14 +4338,14 @@ struct Value {
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xA8];
-    bool handleException;
+    bool HandleException;
 };
-struct DefArgs {
+struct Scaleform_GFx_AS3_DefArgs2 {
     void* d1;
     Value d2;
-    __forceinline DefArgs(void* p1, const Value& p2) : d1(p1), d2(p2) {}
+    __forceinline Scaleform_GFx_AS3_DefArgs2(void* p1, const Value& p2) : d1(p1), d2(p2) {}
 };
 
 struct BaseA { uint64_t a; };
@@ -4356,14 +4356,14 @@ typedef void (TextFieldEx::*MethodPtr)(Value&, void*, const Value&);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_8;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
-    __forceinline UnboxBase(LocalVM& v, Value& res) : vm(&v), result(&res) {}
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res) : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     void* a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& defs)
         : UnboxBase(v, res), a1(defs.d1) {
         if (argc > 0) {
             Value tmp;
@@ -4375,22 +4375,22 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     const Value* a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, const DefArgs& defs)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& defs)
         : UnboxArgV1(v, res, argc, argv, defs), a2(argc > 1 ? &argv[1] : &defs.d2) {
     }
 };
 
 
 struct ThunkInfo {
-    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x142408ca0
-void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     TextFieldEx* obj = (TextFieldEx*)_this.value.vptr.p1;
-    DefArgs def_ags(0, Value(Scaleform_GFx_AS3_Value_GetUndefined()));
+    Scaleform_GFx_AS3_DefArgs2 def_ags(0, Value(Scaleform_GFx_AS3_Value_GetUndefined()));
     UnboxArgV2 args(vm, result, argc, argv, def_ags);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc2_Method_TextFieldEx_8)(*args.result, args.a1, *args.a2);
     }
 }
@@ -4405,15 +4405,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -4422,8 +4422,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -4468,7 +4468,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2UInt32  // src: modding community (Buffout 4 PDB)
     CheckResult Convert2UInt32(unsigned long& result) const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -4494,18 +4494,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -4654,12 +4654,12 @@ namespace Scaleform
             ASStringNode* GetEmptyStringNode() { return &EmptyStringNode; }
         void* unk00;
         void* unk08;
-        void* unk10;
-        void* unk18;
-        void* unk20;
-        void* unk28;
-        void* unk30;
-        void* unk38;
+        void* StringSet;
+        void* pHeap;
+        void* pFreeStringNodes;
+        void* pStringNodePages;
+        void* pFreeTextBuffers;
+        void* pTextBufferPages;
             ASStringNode EmptyStringNode;
             ASStringNode NullStringNode;
         };
@@ -4784,24 +4784,24 @@ namespace Scaleform
                 void* unk08;
                 StringManager& StringManagerRef;
 
-                void* unk18;
-                void* unk20;
+                void* GC;
+                void* UI;
                 void* unk28;
-                void* unk30;
-                void* unk38;
-                void* unk40;
-                void* unk48;
-                void* unk50;
-                void* unk58;
+                void* MHeap;
+                void* XMLSupport_;
+                void* OpStack_pCurrent;
+                void* OpStack_pStack;
+                void* OpStack_pCurrentPage;
+                void* OpStack_pReserved;
                 void* unk60;
-                void* unk68;
+                void* RegisterFile_pRF;
                 void* unk70;
-                void* unk78;
-                void* unk80;
-                void* unk88;
-                void* unk90;
-                void* unk98;
-                void* unkA0;
+                void* RegisterFile_pCurrentPage;
+                void* RegisterFile_pReserved;
+                void* ScopeStack_Data_Data;
+                void* ScopeStack_Data_Size;
+                void* ScopeStack_Data_Policy;
+                void* ScopeStack_Data_pHeap;
                 bool HandleException;
             };
 
@@ -5042,7 +5042,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -5051,8 +5051,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -5097,7 +5097,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2Boolean  // src: modding community (Buffout 4 PDB)
     bool Convert2Boolean() const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -5123,18 +5123,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -5269,7 +5269,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -5278,8 +5278,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -5321,7 +5321,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -5347,18 +5347,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -5461,7 +5461,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -5470,8 +5470,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -5516,7 +5516,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2Boolean  // src: modding community (Buffout 4 PDB)
     bool Convert2Boolean() const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -5542,18 +5542,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -5688,7 +5688,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -5697,8 +5697,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -5740,7 +5740,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -5766,18 +5766,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -5872,15 +5872,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -5889,8 +5889,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -5935,7 +5935,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2UInt32  // src: modding community (Buffout 4 PDB)
     CheckResult Convert2UInt32(unsigned long& result) const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -5961,18 +5961,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -6105,7 +6105,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -6114,8 +6114,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -6157,7 +6157,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -6183,18 +6183,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -6296,15 +6296,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -6313,8 +6313,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -6359,7 +6359,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2UInt32  // src: modding community (Buffout 4 PDB)
     CheckResult Convert2UInt32(unsigned long& result) const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -6385,18 +6385,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -6529,7 +6529,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -6538,8 +6538,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -6581,7 +6581,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -6607,18 +6607,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -6720,15 +6720,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -6737,8 +6737,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -6783,7 +6783,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2UInt32  // src: modding community (Buffout 4 PDB)
     CheckResult Convert2UInt32(unsigned long& result) const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -6809,18 +6809,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -6979,7 +6979,7 @@ public:
         void* V2;
     };
 
-    Value() : Flags(0), pBonus(0) {}
+    Value() : Flags(0), Bonus(0) {}
     ~Value()
     {
         if (IsRefCounted())
@@ -7014,7 +7014,7 @@ private:
 public:
     uint32_t Flags;
     uint32_t pad04;
-    void* pBonus;
+    void* Bonus;
     union
     {
         VU vu;
@@ -7141,15 +7141,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -7158,8 +7158,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -7204,7 +7204,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2UInt32  // src: modding community (Buffout 4 PDB)
     CheckResult Convert2UInt32(unsigned long& result) const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -7230,18 +7230,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -7374,7 +7374,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -7383,8 +7383,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -7426,7 +7426,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -7452,18 +7452,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -7573,7 +7573,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -7582,8 +7582,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -7628,7 +7628,7 @@ public:
     // Scaleform::GFx::AS3::Value::Convert2Boolean  // src: modding community (Buffout 4 PDB)
     bool Convert2Boolean() const;
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -7654,18 +7654,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -7786,7 +7786,7 @@ namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_DisplayObjectEx_3 {
 struct ASStringNode
 {
     uint8_t field_00[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 };
 
 struct ASStringManager
@@ -7798,32 +7798,32 @@ struct ASStringManager
 struct StringManager
 {
     uint8_t field_00[0x208];
-    ASStringManager* manager;
+    ASStringManager* pStringManager;
 };
 
 struct VM
 {
     uint8_t field_00[0x10];
-    StringManager* context;
+    StringManager* StringManagerRef;
     uint8_t field_18[0x90];
-    uint8_t skipNotify;
+    uint8_t HandleException;
 };
 
-struct Variable
+struct Scaleform_GFx_AS3_Value
 {
-    uint32_t type;
-    uint64_t field_08;
+    uint32_t Flags;
+    uint64_t Bonus;
     uint64_t data;
     uint64_t field_18;
 
     int Kind() const
     {
-        return type & 0x1f;
+        return Flags & 0x1f;
     }
 
     bool IsHeap() const
     {
-        return ((type >> 9) & 1) != 0;
+        return ((Flags >> 9) & 1) != 0;
     }
 };
 
@@ -7848,41 +7848,41 @@ struct Value
     DisplayObjectEx* target;
 };
 
-struct CounterRef
+struct Scaleform_GFx_ASString
 {
-    ASStringNode* counter;
+    ASStringNode* pNode;
 };
 
 extern char Scaleform_GFx_AS3_fl_display_DisplayObjectTI;
-extern void (DisplayObjectEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_3)(CounterRef*, uint64_t);
+extern void (DisplayObjectEx::*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_3)(Scaleform_GFx_ASString*, uint64_t);
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Variable* result, void* argument);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variable* variable);
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variable* variable);
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, CounterRef* ref);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(VM* object, void* name, Scaleform_GFx_AS3_Value* result, void* argument);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variable);
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variable);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* argument, Scaleform_GFx_ASString* ref);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* counter);
 
 struct Guard
 {
-    VM* object;
-    void* argument;
-    CounterRef ref;
+    VM* Vm;
+    void* Result;
+    Scaleform_GFx_ASString ref;
     uint64_t result;
 
     Guard(VM* sourceObject, void* guardArgument)
-        : object(sourceObject), argument(guardArgument)
+        : Vm(sourceObject), Result(guardArgument)
     {
-        ref.counter = &object->context->manager->counter;
-        ++ref.counter->refCount;
+        ref.pNode = &Vm->StringManagerRef->pStringManager->counter;
+        ++ref.pNode->RefCount;
         result = 0;
     }
 
     ~Guard()
     {
-        if (object->skipNotify == 0)
-            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(argument, &ref);
-        ASStringNode* held = ref.counter;
-        if (--held->refCount == 0)
+        if (Vm->HandleException == 0)
+            Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Result, &ref);
+        ASStringNode* held = ref.pNode;
+        if (--held->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(held);
     }
 };
@@ -7894,9 +7894,9 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_DisplayObjectEx_3(void* un
     Guard args(vm, argument);
     if (argc > 0)
     {
-        Variable value;
-        value.type = 0;
-        value.field_08 = 0;
+        Scaleform_GFx_AS3_Value value;
+        value.Flags = 0;
+        value.Bonus = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_display_DisplayObjectTI, &value, argv);
         args.result = value.data;
         if (value.Kind() > 9)
@@ -7907,7 +7907,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_gfx_DisplayObjectEx_3(void* un
                 Scaleform_GFx_AS3_Value_ReleaseInternal(&value);
         }
     }
-    if (vm->skipNotify == 0)
+    if (vm->HandleException == 0)
         (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_gfx_DisplayObjectEx_3)(&args.ref, args.result);
 }
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_gfx_DisplayObjectEx_3
@@ -7923,20 +7923,20 @@ extern char Scaleform_GFx_AS3_fl_gfx_IMECandidateListStyleTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_IMEEx)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_IMEEx_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -7949,7 +7949,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_IMEEx(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -7957,7 +7957,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_IMEEx(void* unused, Subject* vm, Value* o
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_gfx_IMECandidateListStyleTI, &result, argv);
         value = result.value;
     }
@@ -8011,7 +8011,7 @@ public:
         kUndefined = 0
     };
 
-    Value() : Flags(0), pBonus(0) {}
+    Value() : Flags(0), Bonus(0) {}
     ~Value()
     {
         if (IsRefCounted())
@@ -8038,7 +8038,7 @@ private:
 public:
     uint32_t Flags;
     uint32_t pad04;
-    void* pBonus;
+    void* Bonus;
     Object* pObj;
     void* pV2;
 };
@@ -8199,12 +8199,12 @@ namespace Scaleform
             ASStringNode* GetEmptyStringNode() { return &EmptyStringNode; }
         void* unk00;
         void* unk08;
-        void* unk10;
-        void* unk18;
-        void* unk20;
-        void* unk28;
-        void* unk30;
-        void* unk38;
+        void* StringSet;
+        void* pHeap;
+        void* pFreeStringNodes;
+        void* pStringNodePages;
+        void* pFreeTextBuffers;
+        void* pTextBufferPages;
             ASStringNode EmptyStringNode;
             ASStringNode NullStringNode;
         };
@@ -8329,24 +8329,24 @@ namespace Scaleform
                 void* unk08;
                 StringManager& StringManagerRef;
 
-                void* unk18;
-                void* unk20;
+                void* GC;
+                void* UI;
                 void* unk28;
-                void* unk30;
-                void* unk38;
-                void* unk40;
-                void* unk48;
-                void* unk50;
-                void* unk58;
+                void* MHeap;
+                void* XMLSupport_;
+                void* OpStack_pCurrent;
+                void* OpStack_pStack;
+                void* OpStack_pCurrentPage;
+                void* OpStack_pReserved;
                 void* unk60;
-                void* unk68;
+                void* RegisterFile_pRF;
                 void* unk70;
-                void* unk78;
-                void* unk80;
-                void* unk88;
-                void* unk90;
-                void* unk98;
-                void* unkA0;
+                void* RegisterFile_pCurrentPage;
+                void* RegisterFile_pReserved;
+                void* ScopeStack_Data_Data;
+                void* ScopeStack_Data_Size;
+                void* ScopeStack_Data_Policy;
+                void* ScopeStack_Data_pHeap;
                 bool HandleException;
             };
 
@@ -8581,7 +8581,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -8590,8 +8590,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -8633,7 +8633,7 @@ public:
 
     void* GetObject() const { return value.VObj; }
 
-    void SetKind(uint32_t kind) { flags = (flags & ~kKindMask) | kind; }
+    void SetKind(uint32_t kind) { Flags = (Flags & ~kKindMask) | kind; }
 
     void SetSInt32(int32_t v)
     {
@@ -8659,18 +8659,18 @@ public:
         value = VU(v);
     }
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // src: modding community (Buffout 4 PDB)
@@ -8775,7 +8775,7 @@ extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value* val, RefObj* obj)
 
 struct RefObj {
     uint8_t unk00[0x20];
-    uint32_t refCount;
+    uint32_t RefCount;
 };
 
 struct SPtr {
@@ -8783,22 +8783,22 @@ struct SPtr {
 
     __forceinline SPtr(RefObj* p = 0) : pObject(p) {
         if (pObject) {
-            ++pObject->refCount;
-            pObject->refCount &= 0x8FBFFFFFu;
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8FBFFFFFu;
         }
     }
     __forceinline SPtr(const SPtr& o) : pObject(o.pObject) {
         if (pObject) {
-            ++pObject->refCount;
-            pObject->refCount &= 0x8FBFFFFFu;
+            ++pObject->RefCount;
+            pObject->RefCount &= 0x8FBFFFFFu;
         }
     }
     __forceinline ~SPtr() {
         if (pObject && !(((uintptr_t)pObject) & 1u)) {
             RefObj* p = pObject;
-            uint32_t rc = p->refCount;
+            uint32_t rc = p->RefCount;
             if (rc & 0x3FFFFFu) {
-                p->refCount = rc - 1;
+                p->RefCount = rc - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
@@ -8820,9 +8820,9 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     VU value;
     __forceinline void AssignUnsafe(const SPtr& v) {
         SPtr tmp(v);
@@ -8830,9 +8830,9 @@ struct Value {
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xA8];
-    bool handleException;
+    bool HandleException;
 };
 
 struct BaseA { uint64_t a; };
@@ -8843,14 +8843,14 @@ typedef void (Extensions::*MethodPtr)(SPtr&, double, double, bool);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Extensions;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
     SPtr r;
 
-    __forceinline UnboxBase(LocalVM& v, Value& res)
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res)
         : vm(&v), result(&res), r(0) {}
     __forceinline ~UnboxBase() {
-        if (!vm->handleException) {
+        if (!vm->HandleException) {
             result->AssignUnsafe(r);
         }
     }
@@ -8858,7 +8858,7 @@ struct UnboxBase {
 struct UnboxArgV1 : UnboxBase {
     double a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &cr, a1);
@@ -8868,9 +8868,9 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     double a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
-        if (!v.handleException && argc > 1) {
+        if (!v.HandleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[1], &cr, a2);
         }
     }
@@ -8878,9 +8878,9 @@ struct UnboxArgV2 : UnboxArgV1 {
 struct UnboxArgV3 : UnboxArgV2 {
     bool a3;
 
-    __forceinline UnboxArgV3(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2, bool d3)
+    __forceinline UnboxArgV3(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1, double d2, bool d3)
         : UnboxArgV2(v, res, argc, argv, d1, d2), a3(d3) {
-        if (!v.handleException && argc > 2) {
+        if (!v.HandleException && argc > 2) {
             a3 = Scaleform_GFx_AS3_Value_Convert2Boolean(&argv[2]);
         }
     }
@@ -8888,14 +8888,14 @@ struct UnboxArgV3 : UnboxArgV2 {
 
 
 struct ThunkInfo {
-    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x14240b410
-void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Extensions* obj = (Extensions*)_this.value.vptr.p1;
     UnboxArgV3 args(vm, result, argc, argv, Scaleform_GFx_NumberUtil_NaN(), Scaleform_GFx_NumberUtil_NaN(), false);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_Extensions)(args.r, args.a1, args.a2, args.a3);
     }
 }
@@ -8923,7 +8923,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -8932,8 +8932,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -8965,18 +8965,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -9106,7 +9106,7 @@ namespace GFx {
 struct ASStringManager;
 
 struct ASStringNode {
-    uint64_t qData0;
+    uint64_t pData;
     ASStringManager* pManager;
     uint64_t qData2;
     uint32_t RefCount;
@@ -9147,8 +9147,8 @@ public:
 
 struct ASStringManager {
     uint64_t qFields[8];
-    ASStringNode EmptyNode;
-    ASStringNode NullNode;
+    ASStringNode EmptyStringNode;
+    ASStringNode NullStringNode;
 };
 
 namespace AS3 {
@@ -9230,19 +9230,19 @@ class VM {
 public:
     uint64_t qHeader[2];
     struct StringMgrHolder {
-        uint64_t qFields[65];
+        uint64_t Builtins[65];
         ASStringManager* pStringManager;
-    }* pHolder;
+    }* StringManagerRef;
     uint64_t qState[18];
-    uint8_t bException;
+    uint8_t HandleException;
     uint8_t bPad[7];
     uint64_t qMid[37];
-    ObjectTraits* pObjectTraits;
+    ObjectTraits* TraitsObject;
 
     ASStringManager& GetStringManager() const {
-        return *pHolder->pStringManager;
+        return *StringManagerRef->pStringManager;
     }
-    bool IsException() const { return bException != 0; }
+    bool IsException() const { return HandleException != 0; }
 };
 
 namespace Impl {
@@ -9301,7 +9301,7 @@ struct UnboxResult {
     Value& result;
     ASString res;
 
-    UnboxResult(VM& v, Value& r) : vm(v), result(r), res(&vm.GetStringManager().EmptyNode) {}
+    UnboxResult(VM& v, Value& r) : vm(v), result(r), res(&vm.GetStringManager().EmptyStringNode) {}
 };
 
 template <class R, class A1>
@@ -9338,7 +9338,7 @@ namespace GFx {
 struct ASStringManager;
 
 struct ASStringNode {
-    uint64_t qData0;
+    uint64_t pData;
     ASStringManager* pManager;
     uint64_t qData2;
     uint32_t RefCount;
@@ -9379,8 +9379,8 @@ public:
 
 struct ASStringManager {
     uint64_t qFields[8];
-    ASStringNode EmptyNode;
-    ASStringNode NullNode;
+    ASStringNode EmptyStringNode;
+    ASStringNode NullStringNode;
 };
 
 namespace AS3 {
@@ -9462,19 +9462,19 @@ class VM {
 public:
     uint64_t qHeader[2];
     struct StringMgrHolder {
-        uint64_t qFields[65];
+        uint64_t Builtins[65];
         ASStringManager* pStringManager;
-    }* pHolder;
+    }* StringManagerRef;
     uint64_t qState[18];
-    uint8_t bException;
+    uint8_t HandleException;
     uint8_t bPad[7];
     uint64_t qMid[37];
-    ObjectTraits* pObjectTraits;
+    ObjectTraits* TraitsObject;
 
     ASStringManager& GetStringManager() const {
-        return *pHolder->pStringManager;
+        return *StringManagerRef->pStringManager;
     }
-    bool IsException() const { return bException != 0; }
+    bool IsException() const { return HandleException != 0; }
 };
 
 namespace Impl {
@@ -9533,7 +9533,7 @@ struct UnboxResult {
     Value& result;
     ASString res;
 
-    UnboxResult(VM& v, Value& r) : vm(v), result(r), res(&vm.GetStringManager().EmptyNode) {}
+    UnboxResult(VM& v, Value& r) : vm(v), result(r), res(&vm.GetStringManager().EmptyStringNode) {}
 };
 
 template <class R, class A1>
@@ -9571,15 +9571,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -9588,8 +9588,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -9623,18 +9623,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -9771,15 +9771,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -9788,8 +9788,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -9823,18 +9823,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -9979,7 +9979,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -9988,8 +9988,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -10023,18 +10023,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -10171,15 +10171,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -10188,8 +10188,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -10223,18 +10223,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -10379,7 +10379,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -10388,8 +10388,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -10423,18 +10423,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -10571,15 +10571,15 @@ namespace AS3 {
 // The result of a value conversion.  src: modding community (Buffout 4 PDB)
 class CheckResult {
 public:
-    CheckResult(bool ok) : result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
+    CheckResult(bool ok) : Result(ok) {}  // src: reasoned (returned through a hidden pointer, so it has a constructor)
 
-    bool result;
+    bool Result;
 };
 
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -10588,8 +10588,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -10623,18 +10623,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -10779,7 +10779,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -10788,8 +10788,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -10823,18 +10823,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -13017,16 +13017,16 @@ class Traits : public RefCountBaseGC<328>
 public:
     int GetTraitsType() const { return TraitsType; }
 
-    void* f28;
-    void* f30;
-    void* f38;
-    void* f40;
-    void* f48;
-    void* f50;
-    void* f58;
-    void* f60;
+    void* FirstOwnSlotNum;
+    void* Parent;
+    void* VArray_Data_Data;
+    void* VArray_Data_Size;
+    void* VArray_Data_Policy;
+    void* Set;
+    void* FirstOwnSlotInd;
+    void* FixedValueSlotNumber;
     void* f68;
-    void* f70;
+    void* Flags;
     int TraitsType;
     void* pVM;
 };
@@ -13037,8 +13037,8 @@ public:
     Traits& GetTraits() const { return *pTraits; }
 
     Traits* pTraits;
-    void* pDynAttrs;
-    void* pExtra;
+    void* DynAttrs;
+    void* pUserDataHolder;
 };
 
 namespace Instances
@@ -13106,19 +13106,19 @@ public:
         return static_cast<AS3::AvmDisplayObj*>(base->GetAvmObjImpl());
     }
 
-    void* f10;
+    void* pWeakProxy;
     void* f18;
-    void* f20;
+    void* pASRoot;
     void* f28;
     void* f30;
     void* f38;
     void* f40;
-    void* f48;
-    void* f50;
-    void* f58;
-    void* f60;
+    void* pRenNode;
+    void* pGeomData;
+    void* pPerspectiveData;
+    void* pIndXFormData;
     uint32_t f68;
-    uint8_t f6C;
+    uint8_t BlendMode;
     uint8_t AvmObjOffset;
 };
 
@@ -13664,7 +13664,7 @@ namespace fl_display {
 
 class InteractiveObject {
 public:
-    uint64_t f00, f08, f10, f18, f20, f28, f30, f38, f40, f48, f50, f58;
+    uint64_t f00, f08, f10, f18, f20, pTraits, DynAttrs, pUserDataHolder, VMRef, pImpl_pObject, f50, pLoaderInfo;
     GFx::InteractiveObject* pDispObj;
 };
 
@@ -13745,9 +13745,9 @@ public:
         {
             ~ElementArray();
 
-            Element* data;
-            size_t size;
-            size_t capacity;
+            Element* Data;
+            size_t Size;
+            size_t Policy;
         };
 
         void operator delete(void* pointer) { Scaleform_Memory_pGlobalHeap->Free(pointer); }
@@ -13755,13 +13755,13 @@ public:
         ElementArray elements;
     };
 
-    void SetCompleteReformatRequired() { reformatFlags |= 2; }
+    void SetCompleteReformatRequired() { RTFlags |= 2; }
 
     void* vtable;
     void* documentFields[5];
-    ImageSubstitutor* imageSubstitutor;
+    ImageSubstitutor* pImageSubstitutor;
     uint8_t layoutFields[0x113];
-    uint8_t reformatFlags;
+    uint8_t RTFlags;
 };
 
 }  // namespace Text
@@ -13784,25 +13784,25 @@ public:
     void ReleaseNode();
     void Release()
     {
-        if (--refCount == 0)
+        if (--RefCount == 0)
             ReleaseNode();
     }
 
-    const char* data;
-    void* manager;
+    const char* pData;
+    void* pManager;
     ASStringNode* nextAlloc;
-    uint32_t refCount;
-    uint32_t hashFlags;
+    uint32_t RefCount;
+    uint32_t HashFlags;
     size_t size;
 };
 
 class ASString
 {
 public:
-    ~ASString() { node->Release(); }
-    const char* ToCStr() const { return node->data; }
+    ~ASString() { pNode->Release(); }
+    const char* ToCStr() const { return pNode->pData; }
 
-    ASStringNode* node;
+    ASStringNode* pNode;
 };
 
 class DisplayObjectBase;
@@ -13900,15 +13900,15 @@ public:
         kThunkFunction
     };
 
-    KindType GetKind() const { return static_cast<KindType>(flags & 0x1f); }
+    KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
     bool IsUndefined() const { return GetKind() == kUndefined; }
     bool IsObject() const { const KindType kind = GetKind(); return kind >= kObject && kind <= kThunkFunction; }
     bool IsString() const { return GetKind() == kString; }
     bool IsNull() const { return (IsObject() || IsString()) && object == 0; }
     bool IsNullOrUndefined() const { return IsNull() || IsUndefined(); }
 
-    uint32_t flags;
-    void* bonus;
+    uint32_t Flags;
+    void* Bonus;
     void* object;
 };
 
@@ -13940,10 +13940,10 @@ namespace fl_text {
 class TextField
 {
 public:
-    GFx::TextField* GetTextField() const { return displayObject; }
+    GFx::TextField* GetTextField() const { return pDispObj; }
 
     void* objectFields[12];
-    GFx::TextField* displayObject;
+    GFx::TextField* pDispObj;
 };
 }  // namespace fl_text
 }  // namespace Instances
@@ -13961,15 +13961,15 @@ public:
     public:
         Error(ErrorID id, VM& vm);
 
-        ErrorID id;
-        ASString message;
+        ErrorID ID;
+        ASString Message;
     };
 
     bool IsOfType(const Value& value, const ClassTraits::Traits& traits) const;
-    const ClassTraits::Traits& GetClassTraitsArray() const { return *arrayTraits; }
+    const ClassTraits::Traits& GetClassTraitsArray() const { return *TraitsArray; }
 
     void* runtimeFields[67];
-    ClassTraits::Traits* arrayTraits;
+    ClassTraits::Traits* TraitsArray;
 };
 
 class AvmInteractiveObj : public AvmDisplayObjBase
@@ -13989,7 +13989,7 @@ class Traits
 {
 public:
     void* traitsFields[16];
-    VM* vm;
+    VM* pVM;
 };
 }  // namespace ClassTraits
 
@@ -13999,7 +13999,7 @@ namespace fl_gfx {
 class TextFieldEx
 {
 public:
-    VM& GetVM() const { return *traits->vm; }
+    VM& GetVM() const { return *traits->pVM; }
 
     void setImageSubstitutions(const Value& result, Instances::fl_text::TextField* textField, const Value& substInfo);
 
@@ -14037,8 +14037,8 @@ void TextFieldEx::setImageSubstitutions(const Value& result, Instances::fl_text:
     {
         display->ClearIdImageDescAssoc();
         Render::Text::DocView* view = display->document;
-        delete view->imageSubstitutor;
-        view->imageSubstitutor = 0;
+        delete view->pImageSubstitutor;
+        view->pImageSubstitutor = 0;
         display->document->SetCompleteReformatRequired();
         display->SetDirtyFlag();
         return;
@@ -14612,32 +14612,32 @@ public:
 
     uint64_t field_000;
     uint64_t field_008;
-    uint64_t field_010;
+    uint64_t pWeakProxy;
     uint64_t field_018;
-    uint64_t field_020;
+    uint64_t pASRoot;
     uint64_t field_028;
     uint64_t field_030;
     uint64_t field_038;
     uint64_t field_040;
-    uint64_t field_048;
-    uint64_t field_050;
-    uint64_t field_058;
-    uint64_t field_060;
+    uint64_t pRenNode;
+    uint64_t pGeomData;
+    uint64_t pPerspectiveData;
+    uint64_t pIndXFormData;
     uint64_t field_068;
-    uint64_t field_070;
+    uint64_t pNameHandle;
     uint64_t field_078;
-    uint64_t field_080;
+    uint64_t pScrollRect;
     uint64_t field_088;
-    uint64_t field_090;
-    uint64_t field_098;
+    uint64_t pPlayNext;
+    uint64_t pPlayPrev;
     uint64_t field_0A0;
-    uint64_t field_0A8;
-    uint64_t field_0B0;
+    uint64_t pPlayPrevOpt;
+    uint64_t pDefImpl;
     uint64_t field_0B8;
     uint64_t field_0C0;
-    uint64_t field_0C8;
-    uint64_t field_0D0;
-    uint64_t field_0D8;
+    uint64_t pDisplayCallback;
+    uint64_t DisplayCallbackUserPtr;
+    uint64_t pDef;
     Text::DocView* pDocument;
 };
 
@@ -14663,94 +14663,94 @@ public:
 
     uint64_t field_000;
     uint64_t field_008;
-    uint64_t field_010;
-    uint64_t field_018;
-    uint64_t field_020;
+    uint64_t StringManagerRef;
+    uint64_t GC;
+    uint64_t UI;
     uint64_t field_028;
-    uint64_t field_030;
-    uint64_t field_038;
-    uint64_t field_040;
-    uint64_t field_048;
-    uint64_t field_050;
-    uint64_t field_058;
+    uint64_t MHeap;
+    uint64_t XMLSupport_;
+    uint64_t OpStack_pCurrent;
+    uint64_t OpStack_pStack;
+    uint64_t OpStack_pCurrentPage;
+    uint64_t OpStack_pReserved;
     uint64_t field_060;
-    uint64_t field_068;
+    uint64_t RegisterFile_pRF;
     uint64_t field_070;
-    uint64_t field_078;
-    uint64_t field_080;
-    uint64_t field_088;
-    uint64_t field_090;
-    uint64_t field_098;
-    uint64_t field_0A0;
+    uint64_t RegisterFile_pCurrentPage;
+    uint64_t RegisterFile_pReserved;
+    uint64_t ScopeStack_Data_Data;
+    uint64_t ScopeStack_Data_Size;
+    uint64_t ScopeStack_Data_Policy;
+    uint64_t ScopeStack_Data_pHeap;
     uint64_t field_0A8;
     uint64_t field_0B0;
-    uint64_t field_0B8;
+    uint64_t ExceptionObj_Bonus;
     uint64_t field_0C0;
     uint64_t field_0C8;
-    uint64_t field_0D0;
-    uint64_t field_0D8;
-    uint64_t field_0E0;
+    uint64_t GlobalObjects_Data_Data;
+    uint64_t GlobalObjects_Data_Size;
+    uint64_t GlobalObjects_Data_Policy;
     uint64_t field_0E8;
-    uint64_t field_0F0;
-    uint64_t field_0F8;
-    uint64_t field_100;
-    uint64_t field_108;
+    uint64_t CallStack_Size;
+    uint64_t CallStack_NumPages;
+    uint64_t CallStack_MaxPages;
+    uint64_t CallStack_Pages;
     uint64_t field_110;
-    uint64_t field_118;
-    uint64_t field_120;
-    uint64_t field_128;
-    uint64_t field_130;
-    uint64_t field_138;
+    uint64_t CallStack_DefaultValue_ScopeStackBaseInd;
+    uint64_t CallStack_DefaultValue_CP;
+    uint64_t CallStack_DefaultValue_pRegisterFile;
+    uint64_t CallStack_DefaultValue_pHeap;
+    uint64_t CallStack_DefaultValue_pFile;
     uint64_t field_140;
-    uint64_t field_148;
-    uint64_t field_150;
-    uint64_t field_158;
-    uint64_t field_160;
-    uint64_t field_168;
-    uint64_t field_170;
+    uint64_t CallStack_DefaultValue_pSavedScope;
+    uint64_t CallStack_DefaultValue_OriginationTraits;
+    uint64_t CallStack_DefaultValue_pScopeStack;
+    uint64_t CallStack_DefaultValue_PrevInitialStackPos;
+    uint64_t CallStack_DefaultValue_DefXMLNamespace;
+    uint64_t CallStack_DefaultValue_PrevFirstStackPos;
     uint64_t field_178;
-    uint64_t field_180;
+    uint64_t CallStack_DefaultValue_Invoker_Bonus;
     uint64_t field_188;
     uint64_t field_190;
-    uint64_t field_198;
-    uint64_t field_1A0;
-    uint64_t field_1A8;
-    uint64_t field_1B0;
-    uint64_t field_1B8;
-    uint64_t field_1C0;
-    uint64_t field_1C8;
-    uint64_t field_1D0;
-    uint64_t field_1D8;
-    uint64_t field_1E0;
-    uint64_t field_1E8;
-    uint64_t field_1F0;
-    uint64_t field_1F8;
-    uint64_t field_200;
-    uint64_t field_208;
-    uint64_t field_210;
-    uint64_t field_218;
-    uint64_t field_220;
-    uint64_t field_228;
-    uint64_t field_230;
-    uint64_t field_238;
-    uint64_t field_240;
-    uint64_t field_248;
-    uint64_t field_250;
-    uint64_t field_258;
-    uint64_t field_260;
-    uint64_t field_268;
-    uint64_t field_270;
-    uint64_t field_278;
-    uint64_t field_280;
-    uint64_t field_288;
-    uint64_t field_290;
+    uint64_t SystemDomain;
+    uint64_t CurrentDomain;
+    uint64_t PublicNamespace;
+    uint64_t AS3Namespace;
+    uint64_t VectorNamespace;
+    uint64_t ProxyNamespace;
+    uint64_t XMLNamespace;
+    uint64_t TraitsClassClass;
+    uint64_t TraitsObject;
+    uint64_t TraitsNamespace;
+    uint64_t TraitsFunction;
+    uint64_t TraitsBoolean;
+    uint64_t TraitsNumber;
+    uint64_t TraitsInt;
+    uint64_t TraitsUint;
+    uint64_t TraitsString;
+    uint64_t TraitsArray;
+    uint64_t TraitsQName;
+    uint64_t TraitsCatch;
+    uint64_t TraitsVector;
+    uint64_t TraitsVector_int;
+    uint64_t TraitsVector_uint;
+    uint64_t TraitsVector_Number;
+    uint64_t TraitsVector_String;
+    uint64_t TraitsApplicationDomain;
+    uint64_t TraitsDomain;
+    uint64_t TraitsNull;
+    uint64_t TraitsVoid;
+    uint64_t NoFunctionTraits;
+    uint64_t DefXMLNamespace;
+    uint64_t TraitaGlobalObject;
+    uint64_t GlobalObject;
     uint64_t field_298;
-    uint64_t field_2A0;
+    uint64_t GlobalObjectValue_Bonus;
     uint64_t field_2A8;
     uint64_t field_2B0;
-    uint64_t field_2B8;
-    uint64_t field_2C0;
-    uint64_t field_2C8;
+    uint64_t VMAbcFilesWeak_Data_Data;
+    uint64_t VMAbcFilesWeak_Data_Size;
+    uint64_t VMAbcFilesWeak_Data_Policy;
     uint64_t field_2D0;
     uint64_t field_2D8;
     uint64_t field_2E0;
@@ -14819,8 +14819,8 @@ public:
     void* pPrev;
     uint32_t RefCount;
     Traits* pTraits;
-    void* pDynAttrs;
-    void* pExtra;
+    void* DynAttrs;
+    void* pUserDataHolder;
 };
 
 class Class : public Object

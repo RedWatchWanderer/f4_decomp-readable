@@ -56,9 +56,9 @@ public:
     NiMatrix3() {}
     NiMatrix3(const NiPoint3& arRight, const NiPoint3& arDirection, const NiPoint3& arUp)
     {
-        entry[0] = NiPoint4(arRight);
-        entry[1] = NiPoint4(arDirection);
-        entry[2] = NiPoint4(arUp);
+        m_pEntry[0] = NiPoint4(arRight);
+        m_pEntry[1] = NiPoint4(arDirection);
+        m_pEntry[2] = NiPoint4(arUp);
     }
 
     void FromEulerAnglesZXY(float afZ, float afX, float afY);
@@ -66,11 +66,11 @@ public:
     NiMatrix3 operator*(const NiMatrix3& arMat) const
     {
         NiMatrix3 result;
-        __m128 axis0 = entry[0].Packed();
-        __m128 axis1 = entry[1].Packed();
-        __m128 axis2 = entry[2].Packed();
-        __m128 row0 = arMat.entry[0].Packed();
-        __m128 row1 = arMat.entry[1].Packed();
+        __m128 axis0 = m_pEntry[0].Packed();
+        __m128 axis1 = m_pEntry[1].Packed();
+        __m128 axis2 = m_pEntry[2].Packed();
+        __m128 row0 = arMat.m_pEntry[0].Packed();
+        __m128 row1 = arMat.m_pEntry[1].Packed();
         __m128 x0 = _mm_mul_ps(_mm_shuffle_ps(row0, row0, 0x00), axis0);
         __m128 x1 = _mm_mul_ps(_mm_shuffle_ps(row1, row1, 0x00), axis0);
         __m128 y0 = _mm_mul_ps(_mm_shuffle_ps(row0, row0, 0x55), axis1);
@@ -79,24 +79,24 @@ public:
         __m128 z1 = _mm_mul_ps(_mm_shuffle_ps(row1, row1, 0xaa), axis2);
         // Q14: row 0 starts as its x term in the product and is read back; adding x0 directly gives the same values,
         // but the game's schedule copies row0 for the x term before the y term only with this form
-        _mm_store_ps(&result.entry[0].x, x0);
-        __m128 sum0 = _mm_add_ps(y0, _mm_load_ps(&result.entry[0].x));
+        _mm_store_ps(&result.m_pEntry[0].x, x0);
+        __m128 sum0 = _mm_add_ps(y0, _mm_load_ps(&result.m_pEntry[0].x));
         __m128 sum1 = _mm_add_ps(y1, x1);
         __m128 out0 = _mm_add_ps(sum0, z0);
-        _mm_store_ps(&result.entry[0].x, out0);
+        _mm_store_ps(&result.m_pEntry[0].x, out0);
         __m128 out1 = _mm_add_ps(sum1, z1);
-        _mm_store_ps(&result.entry[1].x, out1);
-        __m128 row2 = arMat.entry[2].Packed();
+        _mm_store_ps(&result.m_pEntry[1].x, out1);
+        __m128 row2 = arMat.m_pEntry[2].Packed();
         __m128 x2 = _mm_mul_ps(_mm_shuffle_ps(row2, row2, 0x00), axis0);
         __m128 y2 = _mm_mul_ps(_mm_shuffle_ps(row2, row2, 0x55), axis1);
         __m128 z2 = _mm_mul_ps(_mm_shuffle_ps(row2, row2, 0xaa), axis2);
         __m128 sum2 = _mm_add_ps(y2, x2);
         __m128 out2 = _mm_add_ps(sum2, z2);
-        _mm_store_ps(&result.entry[2].x, out2);
+        _mm_store_ps(&result.m_pEntry[2].x, out2);
         return result;
     }
 
-    NiPoint4 entry[3];   // 0x0
+    NiPoint4 m_pEntry[3];   // 0x0
 };
 
 class NiQuaternion {
@@ -134,7 +134,7 @@ class VATSCameraState : public TESCameraState {
 public:
     virtual void GetRotation(NiQuaternion& arRotation) const;
 
-    CameraCollisionRigImpl* pCollisionRig;          // 0x28 (CameraCollisionRig)
+    CameraCollisionRigImpl* CollisionRig;          // 0x28 (CameraCollisionRig)
     BSTPoint3 VATSRotation;       // 0x30
     NiPoint3 VATSTranslation;     // 0x3c
     NiAVObject* pPrevCamLocationObj;    // 0x48

@@ -82,14 +82,14 @@ class BSResourceNiBinaryStream : public NiBinaryStream {
 public:
     struct BufferType {
         BufferType(BSResource::Stream* apStream, uint32_t auiSize, uint32_t auiFlags)
-            : pStream(apStream), uiPos(0), uiStart(0), uiEnd(0), uiSize(auiSize), pData(reinterpret_cast<char*>(this + 1)), uiFlags((static_cast<unsigned char>(auiFlags) & 1) * 2) {}
+            : rStream(apStream), uiStartPosInStream(0), uiEndPosInStream(0), uiPosInStream(0), uiBufferSize(auiSize), pBuffer(reinterpret_cast<char*>(this + 1)), uiFlags((static_cast<unsigned char>(auiFlags) & 1) * 2) {}
 
-        BSResource::Stream* pStream;   // 0x0
-        uint64_t uiPos;                // 0x8
-        uint64_t uiStart;              // 0x10
-        uint64_t uiEnd;                // 0x18
-        uint32_t uiSize;               // 0x20
-        char* pData;                   // 0x28
+        BSResource::Stream* rStream;   // 0x0
+        uint64_t uiStartPosInStream;                // 0x8
+        uint64_t uiEndPosInStream;              // 0x10
+        uint64_t uiPosInStream;                // 0x18
+        uint32_t uiBufferSize;               // 0x20
+        char* pBuffer;                   // 0x28
         uint32_t uiFlags;              // 0x30
     };
 
@@ -215,10 +215,10 @@ struct BSTSmartPointerIntrusiveRefCount {
 };
 template <class T, class Policy> class BSTSmartPointer {
 public:
-    ~BSTSmartPointer() { if (pointer) Policy::Release(pointer); }
-    T* get() const { return pointer; }
+    ~BSTSmartPointer() { if (pPtr) Policy::Release(pPtr); }
+    T* get() const { return pPtr; }
 private:
-    T* pointer;
+    T* pPtr;
 };
 
 class BSResourceNiBinaryStream : public NiBinaryStream {
@@ -226,38 +226,38 @@ public:
     virtual ~BSResourceNiBinaryStream();
 private:
     struct Buffer {
-        BSResource::Stream* stream;
-        size_t begin;
-        size_t end;
-        size_t position;
+        BSResource::Stream* rStream;
+        size_t uiStartPosInStream;
+        size_t uiEndPosInStream;
+        size_t uiPosInStream;
         size_t capacity;
-        char* data;
-        unsigned flags;
+        char* pBuffer;
+        unsigned uiFlags;
 
         void Flush() {
-            if ((flags & 2) && begin < position && position <= end) {
+            if ((uiFlags & 2) && uiStartPosInStream < uiPosInStream && uiPosInStream <= uiEndPosInStream) {
                 size_t written = 0;
-                stream->Write(data, position - begin, written);
+                rStream->Write(pBuffer, uiPosInStream - uiStartPosInStream, written);
             }
         }
     };
-    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> stream;
-    Buffer* buffer;
+    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
+    Buffer* pBuffer;
 };
 
 // src: PC_PDB_2019 0x141b93a00
 BSResourceNiBinaryStream::~BSResourceNiBinaryStream()
 {
-    if (buffer) {
-        buffer->Flush();
-        if (BSResource::ReadBuffer::Contains(buffer))
-            BSResource::ReadBuffer::Deallocate(buffer);
+    if (pBuffer) {
+        pBuffer->Flush();
+        if (BSResource::ReadBuffer::Contains(pBuffer))
+            BSResource::ReadBuffer::Deallocate(pBuffer);
         else {
-            Buffer* allocation = buffer;
+            Buffer* allocation = pBuffer;
             MemoryManager::GetSingleton().Deallocate(allocation, false);
         }
     }
-    if (stream.get())
-        stream.get()->Close();
+    if (spStream.get())
+        spStream.get()->Close();
 }
 }   // namespace ns_BSResourceNiBinaryStream_dtor

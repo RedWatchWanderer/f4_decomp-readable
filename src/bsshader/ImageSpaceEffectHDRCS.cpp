@@ -50,29 +50,29 @@ public:
 
     void SetAt(uint32_t index, const T& element)
     {
-        if (index >= size)
+        if (index >= m_usSize)
         {
-            size = (uint16_t)(index + 1);
+            m_usSize = (uint16_t)(index + 1);
             if (element != T(0))
-                ++usedSize;
+                ++m_usESize;
         }
         else if (element != T(0))
         {
-            if (base[index] == T(0))
-                ++usedSize;
+            if (m_pBase[index] == T(0))
+                ++m_usESize;
         }
-        else if (base[index] != T(0))
+        else if (m_pBase[index] != T(0))
         {
-            --usedSize;
+            --m_usESize;
         }
-        base[index] = element;
+        m_pBase[index] = element;
     }
 
-    T* base;            // 0x08
-    uint16_t maxSize;   // 0x10
-    uint16_t size;      // 0x12
-    uint16_t usedSize;  // 0x14
-    uint16_t growBy;    // 0x16
+    T* m_pBase;            // 0x08
+    uint16_t m_usMaxSize;   // 0x10
+    uint16_t m_usSize;      // 0x12
+    uint16_t m_usESize;  // 0x14
+    uint16_t m_usGrowBy;    // 0x16
 };
 
 class ImageSpaceTexture
@@ -101,9 +101,9 @@ ImageSpaceEffectHDRCS::~ImageSpaceEffectHDRCS() throw()
 {
     for (uint32_t i = 0; i < 9; ++i)
     {
-        if (textures.base[i])
+        if (textures.m_pBase[i])
         {
-            delete textures.base[i];
+            delete textures.m_pBase[i];
             textures.SetAt(i, 0);
         }
     }
@@ -135,25 +135,25 @@ struct ImageSpaceManager {
     ImageSpaceEffect** pEffectList_m_pBase;
 };
 struct PassArray {
-    ShaderPass** entries;
-    unsigned short capacity, size, occupied, growBy;
+    ShaderPass** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 
     void SetAt(unsigned short index, ShaderPass* pass) {
-        if (index >= size) {
-            size = index + 1;
-            if (pass) ++occupied;
+        if (index >= m_usSize) {
+            m_usSize = index + 1;
+            if (pass) ++m_usESize;
         } else if (pass) {
-            if (!entries[index]) ++occupied;
-        } else if (entries[index]) {
-            --occupied;
+            if (!m_pBase[index]) ++m_usESize;
+        } else if (m_pBase[index]) {
+            --m_usESize;
         }
-        entries[index] = pass;
+        m_pBase[index] = pass;
     }
 };
 struct RenderTargets {
     const void* dispatch;
-    void** entries;
-    unsigned short capacity, size, occupied, growBy;
+    void** m_pBase;
+    unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
 };
 struct ImageSpaceEffectHDRCS {
     char effectState[0x30];
@@ -314,7 +314,7 @@ public:
 };
 struct ImageSpaceTextureState {
     uint8_t state[0x10];
-    int target;
+    int iRenderTarget;
 };
 
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
@@ -329,7 +329,7 @@ void ImageSpaceShaderParam_SetBlurClearMode(ImageSpaceEffectParam*);
 bool ImageSpaceEffectHDRCS::UpdateParams(ImageSpaceEffectParam*)
 {
     if (ImageSpaceEffectHDRCS_bEditor) {
-        if (ImageSpaceEffectHDRCS_spAdaptedLight.target >= 0)
+        if (ImageSpaceEffectHDRCS_spAdaptedLight.iRenderTarget >= 0)
             ImageSpaceTexture_ClearTexture(&ImageSpaceEffectHDRCS_spAdaptedLight);
         ImageSpaceEffectHDRCS_bClearAdaptedLight = false;
     }

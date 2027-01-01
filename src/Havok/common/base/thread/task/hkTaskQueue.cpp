@@ -229,11 +229,11 @@ public:
     // src: Havok (task handle: index in its graph and the graph slot)
     struct TaskId
     {
-        TaskId() : m_taskIndex(0), m_graphId(0), m_flags(0) {}
+        TaskId() : m_priorityAndTaskId(0), m_graphId(0), m_reaminingMultiplicity(0) {}
 
-        uint32_t m_taskIndex;   // 00
+        uint32_t m_priorityAndTaskId;   // 00
         uint8_t m_graphId;      // 04
-        uint8_t m_flags;        // 05
+        uint8_t m_reaminingMultiplicity;        // 05
     };
 
     // src: Havok (one entry per task of a graph)
@@ -248,7 +248,7 @@ public:
     // src: Havok (per graph data, 0x58 bytes)
     struct GraphInfo
     {
-        TaskInfo* m_tasks;           // 00
+        TaskInfo* m_scheduler_m_taskInfos_m_data;           // 00
         char m_graphState[0x50];     // 08 not used here
     };
 
@@ -258,7 +258,7 @@ public:
 
     hkTask* getTask(const TaskId& taskId)
     {
-        hkTask* task = m_graphInfos[taskId.m_graphId].m_tasks[(uint16_t)taskId.m_taskIndex].m_task;
+        hkTask* task = m_graphInfos[taskId.m_graphId].m_scheduler_m_taskInfos_m_data[(uint16_t)taskId.m_priorityAndTaskId].m_task;
         return task ? task : &m_emptyTask;
     }
 
@@ -489,7 +489,7 @@ struct GraphInfo
     char pad4d[0x58 - 0x4d];
 };
 
-struct GraphList
+struct hkFreeListArray
 {
     GraphInfo* m_elements;
     char pad[0x10];
@@ -498,7 +498,7 @@ struct GraphList
 
 struct hkCriticalSection
 {
-    char data[0x28];
+    char m_section[0x28];
 };
 
 class hkTaskQueue
@@ -509,7 +509,7 @@ public:
 
     virtual void v0();
     char pad08[0x10 - 0x8];
-    GraphList m_graphInfos;                 // 0x10
+    hkFreeListArray m_graphInfos;                 // 0x10
     hkSemaphore m_graphSignals[8];          // 0x28
     char pad68[0x88 - 0x68];
     hkCriticalSection m_queueLock;          // 0x88
@@ -568,11 +568,11 @@ class hkTaskGraph { public: struct TaskIdDiscriminant {}; typedef hkHandle<unsig
 class hkTaskScheduler {
 public:
     void activateTask(hkTaskGraph::TaskId taskId, hkTask* task);
-    uint64_t m_taskInfos_m_data;
+    uint64_t m_pod_m_scheduler_m_taskInfos_m_data;
     uint64_t unk08;
-    uint64_t m_children_m_data;
+    uint64_t m_pod_m_scheduler_m_children_m_data;
     uint64_t unk18;
-    uint64_t m_availableTasks_m_data;
+    uint64_t m_pod_m_scheduler_m_availableTasks_m_data;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -587,7 +587,7 @@ public:
     void activateTask(GraphId graphId, hkTaskGraph::TaskId taskId, hkTask* task);
     uint64_t unk00;
     uint64_t unk08;
-    hkTaskScheduler* m_graphs;   // 10 (hkArray data)
+    hkTaskScheduler* m_graphInfos_m_elements_m_data;   // 10 (hkArray data)
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -602,14 +602,14 @@ public:
     uint64_t unk70;
     uint64_t m_queueSpu_m_contents_m_data;
     uint64_t unk80;
-    hkCriticalSection m_lock;    // 88
+    hkCriticalSection m_queueLock;    // 88
 };
 
 // src: PC_PDB_2019 0x1417623a0
 void hkTaskQueue::activateTask(GraphId graphId, hkTaskGraph::TaskId taskId, hkTask* task) {
-    m_lock.enter();
-    m_graphs[graphId.value()].activateTask(taskId, task);
-    m_lock.leave();
+    m_queueLock.enter();
+    m_graphInfos_m_elements_m_data[graphId.value()].activateTask(taskId, task);
+    m_queueLock.leave();
 }
 }   // namespace ns_hkTaskQueue_activateTask
 
@@ -618,7 +618,7 @@ namespace ns_hkTaskQueue_finishTaskAndGetNext {
 class hkTaskQueue;
 struct hkHandle
 {
-    unsigned char value;
+    unsigned char m_value;
 };
 
 int hkTaskQueueEx_finishTaskAndGetNextImpl_0(void* pThis, void* nextTask, int waitingMode, hkHandle handle, const void* finishedTask);
@@ -626,7 +626,7 @@ int hkTaskQueueEx_finishTaskAndGetNextImpl_0(void* pThis, void* nextTask, int wa
 int hkTaskQueue_finishTaskAndGetNext(hkTaskQueue* pThis, void* nextTask, int waitingMode, const void* finishedTask)
 {
     hkHandle handle;
-    handle.value = 0xFF;
+    handle.m_value = 0xFF;
     return hkTaskQueueEx_finishTaskAndGetNextImpl_0(pThis, nextTask, waitingMode, handle, finishedTask);
 }
 }   // namespace ns_hkTaskQueue_finishTaskAndGetNext
@@ -724,7 +724,7 @@ struct PrioritizedTask
 {
     unsigned short m0;
     uint8_t pad2[0x2];
-    unsigned char m4;
+    unsigned char m_graphId;
 };
 
 struct hkTaskQueue
@@ -734,7 +734,7 @@ struct hkTaskQueue
     uint8_t pad18[0x10];
     unsigned char m28;
     uint8_t pad29[0x5f];
-    unsigned char m88;
+    unsigned char m_queueLock[0x28];
     void finishTask(PrioritizedTask* apArg2);
 };
 
@@ -752,25 +752,25 @@ void hkSemaphore_release_hkWin32Semaphore(void*, int);
 
 void hkTaskQueue::finishTask(PrioritizedTask* finishedTask)
 {
-    unsigned char graphId = finishedTask->m4;
+    unsigned char graphId = finishedTask->m_graphId;
     uint16_t taskId = finishedTask->m0;
     Object3* task = (Object3*)((uint8_t*)m_graphInfos_m_elements_m_data + ((uint64_t)graphId * 0x58));
-    ((void (__stdcall*)(void*))imp_EnterCriticalSection)(&m88);
+    ((void (__stdcall*)(void*))imp_EnterCriticalSection)(m_queueLock);
     if (hkTaskScheduler_finishTask(task, taskId) != 0)
     {
         if (task->m48 == 3)
         {
-            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&m88);
+            ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(m_queueLock);
             return;
         }
         task->m48 = 3;
-        hkSemaphore_release_hkWin32Semaphore((uint8_t*)&m28 + ((uint64_t)finishedTask->m4) * 8, 1);
+        hkSemaphore_release_hkWin32Semaphore((uint8_t*)&m28 + ((uint64_t)finishedTask->m_graphId) * 8, 1);
     }
     else
     {
-        hkTaskQueueEx_addAvailableTasksInGraph(this, finishedTask->m4, 0);
+        hkTaskQueueEx_addAvailableTasksInGraph(this, finishedTask->m_graphId, 0);
     }
-    ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(&m88);
+    ((void (__stdcall*)(void*))imp_LeaveCriticalSection)(m_queueLock);
 }
 }   // namespace ns_hkTaskQueue_finishTask
 
@@ -790,9 +790,9 @@ struct GraphIdDiscriminant
 
 struct PrioritizedTask
 {
-    uint32_t task;
-    uint8_t graphId;
-    uint8_t priority;
+    uint32_t m_priorityAndTaskId;
+    uint8_t m_graphId;
+    uint8_t m_reaminingMultiplicity;
 };
 }
 
@@ -863,16 +863,16 @@ void hkTaskQueueEx::addAvailableTasksInGraph(hkHandle<unsigned char, 255, hkTask
     int32_t prioritySum = 0;
 
     hkTaskQueue::PrioritizedTask prioritizedTask;
-    prioritizedTask.graphId = graphId.m_value;
-    prioritizedTask.task = 0;
-    prioritizedTask.priority = 0;
+    prioritizedTask.m_graphId = graphId.m_value;
+    prioritizedTask.m_priorityAndTaskId = 0;
+    prioritizedTask.m_reaminingMultiplicity = 0;
     for (int32_t i = 0; i < taskCount; i++)
     {
         uint32_t nextTask = hkTaskScheduler_getNextTask(graph);
         uint32_t packed = ((uint32_t)graph->graphByte << 16) | (uint16_t)nextTask;
         uint8_t priority = (uint8_t)(nextTask >> 16);
-        prioritizedTask.priority = priority;
-        prioritizedTask.task = packed;
+        prioritizedTask.m_reaminingMultiplicity = priority;
+        prioritizedTask.m_priorityAndTaskId = packed;
         prioritySum += priority;
         hkMinHeap_addEntry((hkMinHeap*)((uint8_t*)this + 0x68), prioritizedTask);
     }
@@ -969,8 +969,8 @@ public:
     unsigned __int64 m_ownerThreadId;
   };
   struct TaskHeap {
-    PrioritizedTask *data;
-    int size, capacity;
+    PrioritizedTask *m_contents_m_data;
+    int m_contents_m_size, m_contents_m_capacityAndFlags;
   };
   GraphInfo *m_graphInfos;
   char graphFreeList[16];
@@ -1048,8 +1048,8 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl<2>(
       result = NoTask;
       break;
     }
-    if (m_queueSpu.size) {
-      PrioritizedTask &top = m_queueSpu.data[0];
+    if (m_queueSpu.m_contents_m_size) {
+      PrioritizedTask &top = m_queueSpu.m_contents_m_data[0];
       *nextTask = top;
       {
         --m_numRemainingTasks;
@@ -1314,7 +1314,7 @@ public:
     char m_rest[0x0b];
 };
 
-class ElementArray {
+class hkArray_hkFreeListArrayElement_hkTaskQueue_GraphInfo {
 public:
     FreeListElement* m_data;
     int m_size;
@@ -1323,7 +1323,7 @@ public:
     void ClearAndDeallocate();
 };
 
-inline void ElementArray::ClearAndDeallocate() {
+inline void hkArray_hkFreeListArrayElement_hkTaskQueue_GraphInfo::ClearAndDeallocate() {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
@@ -1334,13 +1334,13 @@ inline void ElementArray::ClearAndDeallocate() {
     m_capacityAndFlags = 0x80000000;
 }
 
-class FreeListArray {
+class hkFreeListArray {
 public:
-    ElementArray m_elements;
+    hkArray_hkFreeListArrayElement_hkTaskQueue_GraphInfo m_elements;
     int m_firstFree;
 };
 
-void hkFreeListArray_dtor_hkTaskQueue(FreeListArray* self) {
+void hkFreeListArray_dtor_hkTaskQueue(hkFreeListArray* self) {
     for (int i = 0; i < self->m_elements.m_size; ++i) {
         FreeListElement* element = &self->m_elements.m_data[i];
         if (element->m_flag == 0)
@@ -1420,7 +1420,7 @@ struct hkTaskQueue
     uint8_t pad89[0x27];
     void* mb0;
     uint8_t padb8[0x10];
-    unsigned char mc8;
+    void* m_taskAvailableSignal;
     void hkTaskQueue_dtor();
 };
 
@@ -1472,7 +1472,7 @@ void hkTaskQueue::hkTaskQueue_dtor()
 {
     hkTaskQueue* apArg1 = this;
     hkSemaphore_dtor((uint8_t*)apArg1 + 0xd0);
-    hkSemaphore_dtor(&apArg1->mc8);
+    hkSemaphore_dtor(&apArg1->m_taskAvailableSignal);
     void* vtbl = hkBaseObject_vftable;
     (&apArg1->mb0)[0] = vtbl;
     DeleteCriticalSection(&apArg1->m88);
@@ -1730,23 +1730,23 @@ public:
     virtual void bufFree(void* block, uint32_t bytes);
 };
 
-struct Object2 {
-    void* data;
-    uint32_t unk08;
-    int32_t count;
+struct hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_clearAndDeallocate_hkTaskQueue(Object2* buffer, hkMemoryAllocator* alloc)
+void hkArrayBase_clearAndDeallocate_hkTaskQueue(hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x58;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkTaskQueue
 
@@ -1855,27 +1855,27 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 // @f4 0x141763d60  Havok/common/base/container/minheap/hkminheap.inl:39
 namespace ns_hkMinHeap_getSmallerChild {
 struct PrioritizedTask {
-    unsigned int priority;
+    unsigned int m_priorityAndTaskId;
     int unk04;
 };
 
 // src: PC_PDB_2019 0x141763d60 (hkMinHeap::_getSmallerChild; template name bound by address)
-class MinHeap {
+class hkMinHeap {
 public:
     int hkMinHeap_getSmallerChild(int i) const;
 private:
     PrioritizedTask* m_contents;
     int m_size;
-    int unk0c;
+    int m_contents_m_capacityAndFlags;
 };
 
-int MinHeap::hkMinHeap_getSmallerChild(int i) const
+int hkMinHeap::hkMinHeap_getSmallerChild(int i) const
 {
     i += i;
     int right = i + 2;
     int left = i + 1;
     if (right >= m_size) return left;
-    return m_contents[left].priority < m_contents[right].priority ? left : right;
+    return m_contents[left].m_priorityAndTaskId < m_contents[right].m_priorityAndTaskId ? left : right;
 }
 }   // namespace ns_hkMinHeap_getSmallerChild
 
@@ -1889,40 +1889,40 @@ bool hkFreeListArray_isAllocated(int64_t *self,uint8_t index)
 namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack {
 struct EntryArray;
 
-struct PtrArray {
-    void** items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArrayBase_hkTaskQueue_PrioritizedTask {
+    void** m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,EntryArray*,int32_t);
 
-void hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack(PtrArray* array, void* alloc, void** t)
+void hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack(hkArrayBase_hkTaskQueue_PrioritizedTask* array, void* alloc, void** t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (EntryArray*)array, 8);
 
-    void** slot = &array->items[array->size];
+    void** slot = &array->m_data[array->m_size];
     if (slot != 0)
         *slot = *t;
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack
 
 // @f4 0x141763e10  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo_reserveExactly {
-struct HashTable
+struct hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo_reserveExactly(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo_reserveExactly(hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         hkArrayUtil_reserve(slot, alloc, table, n, 0x58);
@@ -2152,7 +2152,7 @@ public:
 
     struct GraphInfo
     {
-        // Free slots keep the next free index in their first word and are flagged in unk4c.
+        // Free slots keep the next free index in their first word and are flagged in m_isEmpty.
         struct FreeListArrayOperations
         {
             static int getNext(const GraphInfo& info) { return *reinterpret_cast<const int*>(&info); }
@@ -2160,18 +2160,18 @@ public:
             static void setEmpty(GraphInfo& info, int next)
             {
                 *reinterpret_cast<int*>(&info) = next;
-                info.unk4c = true;
+                info.m_isEmpty = true;
             }
         };
 
-        GraphInfo() : m_numTasks(0), unk48(3), unk4c(false), unk50(0) {}
+        GraphInfo() : m_numRemainingTasks(0), m_ownerWaitingMode(3), m_isEmpty(false), m_ownerThreadId(0) {}
 
         hkTaskScheduler m_scheduler;
-        int m_numTasks;
+        int m_numRemainingTasks;
         hkUint8 m_priority;
-        int unk48;  // 3 while the graph is not running
-        hkBool unk4c;
-        int unk50;
+        int m_ownerWaitingMode;  // 3 while the graph is not running
+        hkBool m_isEmpty;
+        int m_ownerThreadId;
     };
 
     class EmptyTask : public hkTask
@@ -2205,30 +2205,30 @@ template hkTaskQueue::GraphId hkFreeListArray<hkTaskQueue::GraphInfo, hkTaskQueu
 namespace ns_hkFreeListArray_clear_hkTaskQueue_GraphInfo_hkHandle_hkTaskQueue_2 {
 struct Item;
 
-struct LocalItem {
+struct hkFreeListArrayElement_hkTaskQueue_GraphInfo {
     uint8_t unk00[0x4c];
-    uint8_t flag;
+    uint8_t m_pod_m_isEmpty;
     uint8_t unk4d[0x0b];
 };
 
-struct Container {
-    LocalItem* items;
-    int count;
+struct hkFreeListArray {
+    hkFreeListArrayElement_hkTaskQueue_GraphInfo* m_elements_m_data;
+    int m_elements_m_size;
 };
 void hkTaskScheduler_dtor(Item*);
 
-void hkFreeListArray_clear_hkTaskQueue(Container* container)
+void hkFreeListArray_clear_hkTaskQueue(hkFreeListArray* container)
 {
     int i = 0;
-    if (container->count > 0) {
+    if (container->m_elements_m_size > 0) {
         do {
-            LocalItem* item = &container->items[i];
-            if (item->flag == 0)
+            hkFreeListArrayElement_hkTaskQueue_GraphInfo* item = &container->m_elements_m_data[i];
+            if (item->m_pod_m_isEmpty == 0)
                 hkTaskScheduler_dtor((Item*)item);
             ++i;
-        } while (i < container->count);
+        } while (i < container->m_elements_m_size);
     }
-    container->count = 0;
+    container->m_elements_m_size = 0;
 }
 }   // namespace ns_hkFreeListArray_clear_hkTaskQueue_GraphInfo_hkHandle_hkTaskQueue_2
 
@@ -2605,24 +2605,24 @@ void hkTaskQueue::EmptyTask::process()
 namespace ns_hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack {
 struct PtrArray;
 
-struct EntryArray {
-    uint64_t* items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArray_hkTaskQueue_PrioritizedTask {
+    uint64_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,PtrArray*,int32_t);
 
-void hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack(EntryArray* array, const uint64_t* e)
+void hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack(hkArray_hkTaskQueue_PrioritizedTask* array, const uint64_t* e)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PtrArray*)array, 8);
 
-    uint64_t* slot = &array->items[array->size];
+    uint64_t* slot = &array->m_data[array->m_size];
     if (slot != 0)
         *slot = *e;
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack
 
@@ -2638,14 +2638,14 @@ struct hkTaskQueue_GraphInfo
 
 struct hkHandle
 {
-    uint8_t value;
+    uint8_t m_value;
 };
 
 struct hkFreeListArray
 {
-    hkTaskQueue_GraphInfo* elements;
+    hkTaskQueue_GraphInfo* m_elements_m_data;
     uint8_t pad08[8];
-    int32_t firstFree;
+    int32_t m_firstFree;
 };
 
 extern "C" void hkTaskScheduler_dtor(hkTaskQueue_GraphInfo* element);
@@ -2653,48 +2653,48 @@ extern "C" void hkTaskScheduler_dtor(hkTaskQueue_GraphInfo* element);
 // src: PC_PDB_2019 0x141764560
 void release(hkFreeListArray* owner, hkHandle index)
 {
-    uint64_t offset = (uint64_t)index.value * 0x58;
-    hkTaskQueue_GraphInfo* element = (hkTaskQueue_GraphInfo*)((uint8_t*)owner->elements + offset);
+    uint64_t offset = (uint64_t)index.m_value * 0x58;
+    hkTaskQueue_GraphInfo* element = (hkTaskQueue_GraphInfo*)((uint8_t*)owner->m_elements_m_data + offset);
     hkTaskScheduler_dtor(element);
-    element->firstFree = (&owner->firstFree)[0];
+    element->firstFree = (&owner->m_firstFree)[0];
     (&element->flag)[0] = 1;
-    owner->firstFree = (&index.value)[0];
+    owner->m_firstFree = (&index.m_value)[0];
 }
 }   // namespace ns_hkFreeListArray_release_hkTaskQueue
 
 // @f4 0x1417645a0  Havok/common/base/container/minheap/hkminheap.inl:97
 namespace ns_hkMinHeap_removeEntry {
 struct PrioritizedTask {
-    uint32_t key;
-    uint8_t flag4;
-    uint8_t flag5;
+    uint32_t m_priorityAndTaskId;
+    uint8_t m_graphId;
+    uint8_t m_reaminingMultiplicity;
     uint8_t unk06;
     uint8_t unk07;
 };
 
-struct Object {
-    PrioritizedTask* elements;
-    uint32_t count;
+struct hkMinHeap {
+    PrioritizedTask* m_contents_m_data;
+    uint32_t m_contents_m_size;
 };
 
-void hkMinHeap_upHeap(Object* array, int index);
-void hkMinHeap_downHeap(Object* array, int index);
+void hkMinHeap_upHeap(hkMinHeap* array, int index);
+void hkMinHeap_downHeap(hkMinHeap* array, int index);
 
-void hkMinHeap_removeEntry(Object* array, int removeIndex)
+void hkMinHeap_removeEntry(hkMinHeap* array, int removeIndex)
 {
-    int lastIndex = (int)(array->count - 1);
+    int lastIndex = (int)(array->m_contents_m_size - 1);
     if (removeIndex == lastIndex) {
-        array->count = lastIndex;
+        array->m_contents_m_size = lastIndex;
         return;
     }
-    PrioritizedTask* last = &array->elements[lastIndex];
-    PrioritizedTask* slot = &array->elements[removeIndex];
-    uint32_t lastKey = last->key;
-    uint32_t moveUp = lastKey < slot->key;
-    slot->key = lastKey;
-    slot->flag4 = last->flag4;
-    slot->flag5 = last->flag5;
-    array->count--;
+    PrioritizedTask* last = &array->m_contents_m_data[lastIndex];
+    PrioritizedTask* slot = &array->m_contents_m_data[removeIndex];
+    uint32_t lastKey = last->m_priorityAndTaskId;
+    uint32_t moveUp = lastKey < slot->m_priorityAndTaskId;
+    slot->m_priorityAndTaskId = lastKey;
+    slot->m_graphId = last->m_graphId;
+    slot->m_reaminingMultiplicity = last->m_reaminingMultiplicity;
+    array->m_contents_m_size--;
     if (moveUp)
         return hkMinHeap_upHeap(array, removeIndex);
     return hkMinHeap_downHeap(array, removeIndex);
@@ -2708,25 +2708,25 @@ struct HashTable;
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
-struct Source {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t index;
+struct hkArray_hkFreeListArrayElement_hkTaskQueue_GraphInfo {
+    uint64_t m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-struct Target {
-    uint32_t result;
+struct hkResult {
+    uint32_t m_enum;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-Target* hkArray_reserveExactly_hkTaskQueue(Source* source, Target* target, int size)
+hkResult* hkArray_reserveExactly_hkTaskQueue(hkArray_hkFreeListArrayElement_hkTaskQueue_GraphInfo* source, hkResult* target, int size)
 {
-    uint32_t index = source->index;
+    uint32_t index = source->m_capacityAndFlags;
     if ((int)(index & 0x3fffffff) < size) {
         hkArrayUtil_reserve((HashSlot*)target, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)source, size, 0x58);
         return target;
     }
-    target->result = 0;
+    target->m_enum = 0;
     return target;
 }
 }   // namespace ns_hkArray_reserveExactly_hkTaskQueue

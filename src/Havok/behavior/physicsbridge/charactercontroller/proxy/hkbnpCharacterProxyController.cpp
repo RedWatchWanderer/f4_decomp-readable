@@ -221,12 +221,12 @@ struct Target
 struct Owner
 {
     uint8_t unk00[0x50];
-    Target* target;
+    Target* m_characterProxy;
 };
 
 void hkbnpCharacterProxyController_setPosition(Owner* owner, const __m128* src)
 {
-    owner->target->value = *src;
+    owner->m_characterProxy->value = *src;
 }
 
 // @f4 0x1419bfd10  Havok/behavior/physicsbridge/charactercontroller/proxy/hkbnpCharacterProxyController.cpp:96
@@ -269,14 +269,14 @@ struct hkbnpCharacterProxyController
     unsigned char m_groundInfo_m_isSurfaceDynamic;
     unsigned char m_groundInfo_m_supportedState;
     unsigned char unk22[0x0e];
-    __m128 vector30;
+    __m128 m_groundInfo_m_surfaceNormal;
     unsigned char unk40[0x10];
     hknpCharacterProxy* m_characterProxy;
 };
 
 struct hkVector4f
 {
-    __m128 vector00;
+    __m128 m_quad;
 };
 
 struct Query
@@ -306,12 +306,12 @@ struct HitBuffer
 struct Collector
 {
     void* vtbl;
-    int numHits;
+    int m_hints;
     int pad0c;
-    __m128 vec10;
-    void* resultBuffer;
-    unsigned int unk28;
-    int status;
+    __m128 m_earlyOutThreshold;
+    void* m_hits_m_data;
+    unsigned int m_hits_m_size;
+    int m_hits_m_capacityAndFlags;
 };
 
 struct AllocatorVtbl
@@ -329,10 +329,10 @@ bool hkbnpCharacterProxyController_checkSupport(hkbnpCharacterProxyController* c
     Collector collector;
     int zero = 0;
 
-    collector.resultBuffer = &buffer;
-    collector.numHits = zero;
+    collector.m_hits_m_data = &buffer;
+    collector.m_hints = zero;
     collector.vtbl = &hknpAllHitsCollector_vftable;
-    collector.status = 0x8000000a;
+    collector.m_hits_m_capacityAndFlags = 0x8000000a;
 
     __m128 zeroVector = _mm_setzero_ps();
     Query* query = buffer.elements;
@@ -359,25 +359,25 @@ bool hkbnpCharacterProxyController_checkSupport(hkbnpCharacterProxyController* c
         ++query;
     } while ((int)remaining >= 0);
 
-    collector.unk28 = (unsigned int)zero;
-    collector.vec10 = g_vectorfConstants_34_m128_f32_0;
+    collector.m_hits_m_size = (unsigned int)zero;
+    collector.m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     hknpCharacterProxy_checkSupportWithCollector(context->m_characterProxy, down, &context->m_groundInfo_m_isSurfaceDynamic, &collector);
 
-    int status = collector.status;
+    int status = collector.m_hits_m_capacityAndFlags;
     collector.vtbl = &hknpAllHitsCollector_vftable;
-    collector.vec10 = g_vectorfConstants_34_m128_f32_0;
-    collector.unk28 = (unsigned int)zero;
+    collector.m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+    collector.m_hits_m_size = (unsigned int)zero;
 
     if (status >= 0)
     {
         AllocatorVtbl* alloc = *(AllocatorVtbl**)hkContainerHeapAllocator_s_alloc;
         ((void(__fastcall*)(void*, void*, int))alloc->bufFree)(
-            hkContainerHeapAllocator_s_alloc, collector.resultBuffer, (status & 0x3fffffff) * 0x60);
+            hkContainerHeapAllocator_s_alloc, collector.m_hits_m_data, (status & 0x3fffffff) * 0x60);
     }
 
     bool supported = context->m_groundInfo_m_supportedState != (unsigned char)zero;
     if (supported)
-        supportingNormalOut.vector00 = context->vector30;
+        supportingNormalOut.m_quad = context->m_groundInfo_m_surfaceNormal;
     return supported;
 }
 }   // namespace ns_hkbnpCharacterProxyController_checkSupport
@@ -409,48 +409,48 @@ hknpWorld* hkbnpCharacterProxyController_getWorld(const hkbnpCharacterProxyContr
 
 // @f4 0x1419bfe80  Havok/behavior/physicsbridge/charactercontroller/proxy/hkbnpCharacterProxyController.cpp:117
 namespace ns_hkbnpCharacterProxyController_getBodyId {
-struct Object;
-struct Object2;
-struct Object3;
+struct hkbnpCharacterProxyController;
+struct hknpCharacterProxy;
+struct hknpBodyId;
 
-struct Object
+struct hkbnpCharacterProxyController
 {
     uint8_t pad0[0x50];
-    Object2* m50; // +0x50
+    hknpCharacterProxy* m_characterProxy; // +0x50
 };
 
-struct Object2
+struct hknpCharacterProxy
 {
     uint8_t pad0[0x30];
-    int m30; // +0x30
+    int m_bodyId; // +0x30
 };
 
-struct Object3
+struct hknpBodyId
 {
-    int m0; // +0x0
+    int m_value; // +0x0
 };
 
 
-void* hkbnpCharacterProxyController_getBodyId(Object* apArg1, Object3* apArg2)
+void* hkbnpCharacterProxyController_getBodyId(hkbnpCharacterProxyController* apArg1, hknpBodyId* apArg2)
 {
-    apArg2->m0 = apArg1->m50->m30;
+    apArg2->m_value = apArg1->m_characterProxy->m_bodyId;
     return apArg2;
 }
 }   // namespace ns_hkbnpCharacterProxyController_getBodyId
 
 // @f4 0x1419bfe90  Havok/common/base/types/hkrefptr.inl:11
 namespace ns_hkRefPtr_hknpCharacterProxy_ctor {
-struct Object;
+struct hkRefPtr_hknpCharacterProxy;
 
-struct Object
+struct hkRefPtr_hknpCharacterProxy
 {
-    void* m0; // +0x0
+    void* m_pntr; // +0x0
 };
 
 
-Object* hkRefPtr_hknpCharacterProxy_ctor(Object* apArg1)
+hkRefPtr_hknpCharacterProxy* hkRefPtr_hknpCharacterProxy_ctor(hkRefPtr_hknpCharacterProxy* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_pntr = 0;
     return apArg1;
 }
 }   // namespace ns_hkRefPtr_hknpCharacterProxy_ctor
@@ -583,8 +583,8 @@ namespace ns_hknpCharacterProxy_checkSupport {
 class hknpCharacterProxy;
 struct hknpCollisionResult
 {
-    __m128 unk00;
-    __m128 unk10;
+    __m128 m_position;
+    __m128 m_normal;
     uint32_t m_fraction;
     uint32_t unk24;
     uint32_t m_queryBodyInfo_m_bodyId;
@@ -607,10 +607,10 @@ struct hknpAllHitsCollector
     void* vptr;
     uint32_t m_hints;
     uint32_t unk0c;
-    __m128 filter;
-    hknpCollisionResult* hits;
-    uint32_t size;
-    uint32_t capacity;
+    __m128 m_earlyOutThreshold;
+    hknpCollisionResult* m_hits_m_data;
+    uint32_t m_hits_m_size;
+    uint32_t m_hits_m_capacityAndFlags;
 };
 
 struct hkMemoryAllocator
@@ -639,8 +639,8 @@ void hknpCharacterProxy_checkSupport(hknpCharacterProxy* self, void* direction, 
     hknpCollisionResult hits[10];
     void** vptrSlot = &startCollector.vptr;
 
-    startCollector.hits = hits;
-    startCollector.capacity = 0x8000000a;
+    startCollector.m_hits_m_data = hits;
+    startCollector.m_hits_m_capacityAndFlags = 0x8000000a;
     startCollector.m_hints = 0;
     *vptrSlot = hknpAllHitsCollector_vftable;
 
@@ -650,8 +650,8 @@ void hknpCharacterProxy_checkSupport(hknpCharacterProxy* self, void* direction, 
     do {
         --count;
         current->unk58 = 0;
-        current->unk00 = zero;
-        current->unk10 = zero;
+        current->m_position = zero;
+        current->m_normal = zero;
         current->m_fraction = 0x7f7fffee;
         current->m_queryBodyInfo_m_bodyId = 0x7fffffff;
         current->m_queryBodyInfo_m_shapeKey = 0xffffffff;
@@ -666,17 +666,17 @@ void hknpCharacterProxy_checkSupport(hknpCharacterProxy* self, void* direction, 
         ++current;
     } while (count >= 0);
 
-    startCollector.filter = g_vectorfConstants_34_m128_f32_0;
-    startCollector.size = 0;
+    startCollector.m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+    startCollector.m_hits_m_size = 0;
     hknpCharacterProxy_checkSupportWithCollector(self, direction, ground, &startCollector);
 
-    uint32_t capacity = startCollector.capacity;
+    uint32_t capacity = startCollector.m_hits_m_capacityAndFlags;
     *vptrSlot = hknpAllHitsCollector_vftable;
-    startCollector.size = 0;
-    startCollector.filter = g_vectorfConstants_34_m128_f32_0;
+    startCollector.m_hits_m_size = 0;
+    startCollector.m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
 
     if ((int)capacity >= 0)
-        GlobalAllocator()->bufFree(startCollector.hits, (capacity & 0x3fffffff) * 96);
+        GlobalAllocator()->bufFree(startCollector.m_hits_m_data, (capacity & 0x3fffffff) * 96);
 }
 }   // namespace ns_hknpCharacterProxy_checkSupport
 

@@ -131,21 +131,21 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
-struct EffectData {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0c;
-    float unk10;
-    float unk14;
-    float unk18;
-    uint8_t unk1c;
-    uint8_t unk1d;
-    float unk20;
-    float unk24;
-    float unk28;
-    float unk2c;
-    void* unk30;
+struct AnimationStanceFireLocationData_AnimationBoneTransform {
+    float FireLocation_Rotation_m_fW;
+    float FireLocation_Rotation_m_fX;
+    float FireLocation_Rotation_m_fY;
+    float FireLocation_Rotation_m_fZ;
+    float FireLocation_Translation_x;
+    float FireLocation_Translation_y;
+    float FireLocation_Translation_z;
+    uint8_t GridExtents_x;
+    uint8_t GridExtents_y;
+    float GridStart_x;
+    float GridStart_y;
+    float GridSize_x;
+    float GridSize_y;
+    void* pFireLocationGridArray;
 };
 
 struct ArrayOwner {
@@ -158,10 +158,10 @@ struct Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-void BSTArray_ConstructItems_AnimationBoneTransform(ArrayOwner* owner, uint32_t index, uint32_t flag, uint32_t id, const EffectData& data);
+void BSTArray_ConstructItems_AnimationBoneTransform(ArrayOwner* owner, uint32_t index, uint32_t flag, uint32_t id, const AnimationStanceFireLocationData_AnimationBoneTransform& data);
 void MemoryManager_UpdateInitState(void* allocator, void* state);
 
-uint32_t BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform(ArrayOwner* owner, uint32_t aP0, const EffectData* aP1)
+uint32_t BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform(ArrayOwner* owner, uint32_t aP0, const AnimationStanceFireLocationData_AnimationBoneTransform* aP1)
 {
     Functor functor;
     functor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -173,25 +173,25 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform(Arr
         0x40);
 
     if (iindex != -1) {
-        EffectData data;
-        data.unk00 = aP1->unk00;
-        data.unk04 = aP1->unk04;
-        data.unk08 = aP1->unk08;
-        data.unk0c = aP1->unk0c;
-        data.unk10 = aP1->unk10;
-        data.unk14 = aP1->unk14;
-        data.unk18 = aP1->unk18;
-        data.unk1c = aP1->unk1c;
-        data.unk1d = aP1->unk1d;
-        data.unk20 = aP1->unk20;
-        data.unk24 = aP1->unk24;
-        data.unk28 = aP1->unk28;
-        data.unk2c = aP1->unk2c;
-        data.unk30 = aP1->unk30;
+        AnimationStanceFireLocationData_AnimationBoneTransform data;
+        data.FireLocation_Rotation_m_fW = aP1->FireLocation_Rotation_m_fW;
+        data.FireLocation_Rotation_m_fX = aP1->FireLocation_Rotation_m_fX;
+        data.FireLocation_Rotation_m_fY = aP1->FireLocation_Rotation_m_fY;
+        data.FireLocation_Rotation_m_fZ = aP1->FireLocation_Rotation_m_fZ;
+        data.FireLocation_Translation_x = aP1->FireLocation_Translation_x;
+        data.FireLocation_Translation_y = aP1->FireLocation_Translation_y;
+        data.FireLocation_Translation_z = aP1->FireLocation_Translation_z;
+        data.GridExtents_x = aP1->GridExtents_x;
+        data.GridExtents_y = aP1->GridExtents_y;
+        data.GridStart_x = aP1->GridStart_x;
+        data.GridStart_y = aP1->GridStart_y;
+        data.GridSize_x = aP1->GridSize_x;
+        data.GridSize_y = aP1->GridSize_y;
+        data.pFireLocationGridArray = aP1->pFireLocationGridArray;
         BSTArray_ConstructItems_AnimationBoneTransform(owner, iindex, 1, aP0, data);
     }
 
-    void* block = aP1->unk30;
+    void* block = aP1->pFireLocationGridArray;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(block, false);
@@ -201,7 +201,7 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_AnimationBoneTransform(Arr
 
 // @f4 0x1416ae4a0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_AnimationStanceFireLocationData_NiPoint3 {
-struct Object2;
+struct AnimationStanceFireLocationData_NiPoint3;
 struct StackObj40;
 struct StackObj30;
 
@@ -210,19 +210,19 @@ public:
     int32_t GetItemIndex(void* const& item, uint32_t startIndex) const;
 };
 
-struct Object2
+struct AnimationStanceFireLocationData_NiPoint3
 {
-    float m0;
-    float m4;
-    float m8;
-    unsigned char mc;
-    unsigned char md;
+    float FireLocation_x;
+    float FireLocation_y;
+    float FireLocation_z;
+    unsigned char GridExtents_x;
+    unsigned char GridExtents_y;
     uint8_t pade[0x2];
-    float m10;
-    float m14;
-    float m18;
-    float m1c;
-    void* m20;
+    float GridStart_x;
+    float GridStart_y;
+    float GridSize_x;
+    float GridSize_y;
+    void* pFireLocationGridArray;
 };
 
 struct StackObj40
@@ -253,7 +253,7 @@ void BSTArray_ConstructItems_AnimationStanceFireLocationData_NiPoint3(void*, int
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(BSTPointerArray* apArg1, uint32_t aP0, Object2* aP1)
+uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(BSTPointerArray* apArg1, uint32_t aP0, AnimationStanceFireLocationData_NiPoint3* aP1)
 {
     StackObj30 tmp;
     StackObj40 tmp2;
@@ -263,30 +263,30 @@ uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(BSTPointerArray* 
     uint32_t iindex = apArg1->AddUninitialized(allocator, apArg1->capacity, 0x30);
     if (iindex != -1)
     {
-        unsigned char c = aP1->mc;
-        float v0 = aP1->m0;
-        float v4 = aP1->m4;
-        unsigned char d = aP1->md;
+        unsigned char c = aP1->GridExtents_x;
+        float v0 = aP1->FireLocation_x;
+        float v4 = aP1->FireLocation_y;
+        unsigned char d = aP1->GridExtents_y;
         (&tmp2.m0)[0] = v0;
-        float v8 = aP1->m8;
+        float v8 = aP1->FireLocation_z;
         (&tmp2.m4)[0] = v4;
         tmp2.mc = c;
         tmp2.md = d;
         (&tmp2.m8)[0] = v8;
-        float v14 = aP1->m14;
+        float v14 = aP1->GridStart_y;
         (&tmp2.m14)[0] = v14;
-        float v10 = aP1->m10;
+        float v10 = aP1->GridStart_x;
         (&tmp2.m10)[0] = v10;
-        void* p20 = aP1->m20;
+        void* p20 = aP1->pFireLocationGridArray;
         tmp2.m20 = p20;
-        float v18 = aP1->m18;
-        float v1c = aP1->m1c;
+        float v18 = aP1->GridSize_x;
+        float v1c = aP1->GridSize_y;
         void* arg = &tmp2;
         (&tmp2.m18)[0] = v18;
         (&tmp2.m1c)[0] = v1c;
         BSTArray_ConstructItems_AnimationStanceFireLocationData_NiPoint3(apArg1, iindex, 1, aP0, arg);
     }
-    void* value = aP1->m20;
+    void* value = aP1->pFireLocationGridArray;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -534,31 +534,31 @@ struct StanceGridSize {
     signed char x, y;
     StanceGridSize(const StanceGridSize& s) : x(s.x), y(s.y) {}
 };
-struct StanceGrid {
-    StanceGridPoint position;
-    StanceGridSize size;
-    StancePair first, second;
-    StanceGridPoint* samples;
-    ~StanceGrid() {
-        void* allocation = samples;
+struct AnimationStanceFireLocationData_NiPoint3 {
+    StanceGridPoint FireLocation;
+    StanceGridSize GridExtents;
+    StancePair GridStart, GridSize;
+    StanceGridPoint* pFireLocationGridArray;
+    ~AnimationStanceFireLocationData_NiPoint3() {
+        void* allocation = pFireLocationGridArray;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
     }
 };
 
-struct IndexedStanceGrid {
-    unsigned key;
-    StanceGrid value;
-    IndexedStanceGrid(unsigned key, const StanceGrid& entry) : key(key), value(entry) {}
+struct BSTTuple_unsigned_int_AnimationStanceFireLocationData_NiPoint3 {
+    unsigned First;
+    AnimationStanceFireLocationData_NiPoint3 Second;
+    BSTTuple_unsigned_int_AnimationStanceFireLocationData_NiPoint3(unsigned key, const AnimationStanceFireLocationData_NiPoint3& entry) : First(key), Second(entry) {}
 };
 
 // src: animation stance grid initialization and stream reader
 void ConstructStanceGrids(BSTArrayHeapAllocator* storage, unsigned aiStartIndex, unsigned aiCount,
-                   unsigned aP0, StanceGrid aP1) {
-    IndexedStanceGrid* ploc = static_cast<IndexedStanceGrid*>(storage->data) + aiStartIndex;
+                   unsigned aP0, AnimationStanceFireLocationData_NiPoint3 aP1) {
+    BSTTuple_unsigned_int_AnimationStanceFireLocationData_NiPoint3* ploc = static_cast<BSTTuple_unsigned_int_AnimationStanceFireLocationData_NiPoint3*>(storage->data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++ploc)
-        new (ploc) IndexedStanceGrid(aP0, aP1);
+        new (ploc) BSTTuple_unsigned_int_AnimationStanceFireLocationData_NiPoint3(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_AnimationStanceFireLocationData_NiPoint3
 
@@ -580,24 +580,24 @@ struct StanceTransform {
 };
 
 struct AnimationBoneTransform {
-    StanceTransform transforms[3];
+    StanceTransform NodeLocationArray[3];
 };
 
-struct IndexedBoneTransform {
-    unsigned key;
-    AnimationBoneTransform transform;
+struct BSTTuple {
+    unsigned First;
+    AnimationBoneTransform Second;
 
-    IndexedBoneTransform(unsigned key, const AnimationBoneTransform& value)
-        : key(key), transform(value) {}
+    BSTTuple(unsigned key, const AnimationBoneTransform& value)
+        : First(key), Second(value) {}
 };
 
 // src: reasoned from the animation stance array append
 void ConstructStanceBoneTransforms(BSTArrayHeapAllocator* storage, unsigned aiStartIndex, unsigned aiCount,
                                   unsigned aP0, AnimationBoneTransform aP1)
 {
-    IndexedBoneTransform* ploc = static_cast<IndexedBoneTransform*>(storage->data) + aiStartIndex;
+    BSTTuple* ploc = static_cast<BSTTuple*>(storage->data) + aiStartIndex;
     for (unsigned i = 0; i < aiCount; ++i, ++ploc)
-        new (ploc) IndexedBoneTransform(aP0, aP1);
+        new (ploc) BSTTuple(aP0, aP1);
 }
 }   // namespace ns_BSTArray_ConstructItems_AnimationStanceNodeLocationData_AnimationBoneTransform
 
@@ -622,28 +622,28 @@ struct EntryValue
     }
 };
 
-struct Entry
+struct BSTTuple_unsigned_int_AnimationStanceNodeLocationData_NiPoint3
 {
-    uint32_t key;
-    EntryValue value;
+    uint32_t First;
+    EntryValue Second;
 
-    Entry(uint32_t entryKey, const EntryValue& entryValue) : key(entryKey), value(entryValue) {}
+    BSTTuple_unsigned_int_AnimationStanceNodeLocationData_NiPoint3(uint32_t entryKey, const EntryValue& entryValue) : First(entryKey), Second(entryValue) {}
 };
 
-struct EntryArray
+struct BSTArray
 {
-    Entry* data;
+    BSTTuple_unsigned_int_AnimationStanceNodeLocationData_NiPoint3* pBuffer;
 
     void BSTArray_ConstructItems_AnimationStanceNodeLocationData(uint32_t start, uint32_t count, uint32_t key, const EntryValue& value);
 };
 
 // Constructs count entries from start on, each holding the same key and value.
-void EntryArray::BSTArray_ConstructItems_AnimationStanceNodeLocationData(uint32_t aiStartIndex, uint32_t aiCount, uint32_t aP0, const EntryValue& aP1)
+void BSTArray::BSTArray_ConstructItems_AnimationStanceNodeLocationData(uint32_t aiStartIndex, uint32_t aiCount, uint32_t aP0, const EntryValue& aP1)
 {
-    Entry* ploc = data + aiStartIndex;
+    BSTTuple_unsigned_int_AnimationStanceNodeLocationData_NiPoint3* ploc = pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i)
     {
-        new (ploc) Entry(aP0, aP1);
+        new (ploc) BSTTuple_unsigned_int_AnimationStanceNodeLocationData_NiPoint3(aP0, aP1);
         ++ploc;
     }
 }
@@ -651,15 +651,15 @@ void EntryArray::BSTArray_ConstructItems_AnimationStanceNodeLocationData(uint32_
 
 // @f4 0x1416af290  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_AnimationBoneTransform {
-struct Container {
-    uint8_t* data;
+struct BSTArray {
+    uint8_t* pBuffer;
     uint64_t unk08;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-extern "C" bool IsInArray_AnimationBoneTransform(Container* arArray, uint32_t* arValue)
+extern "C" bool IsInArray_AnimationBoneTransform(BSTArray* arArray, uint32_t* arValue)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     uint32_t idx = 0xFFFFFFFF;
     uint32_t i = 0;
     if (count != 0) {
@@ -668,7 +668,7 @@ extern "C" bool IsInArray_AnimationBoneTransform(Container* arArray, uint32_t* a
             if (idx != 0xFFFFFFFF) {
                 break;
             }
-            uint8_t* base = arArray->data;
+            uint8_t* base = arArray->pBuffer;
             uint32_t value = *reinterpret_cast<uint32_t*>(base + offset);
             if (*arValue == value) {
                 idx = i;
@@ -683,15 +683,15 @@ extern "C" bool IsInArray_AnimationBoneTransform(Container* arArray, uint32_t* a
 
 // @f4 0x1416af2f0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_NiPoint3 {
-struct Cls {
-    void* data;
+struct BSTArray {
+    void* pBuffer;
     uint8_t unk08[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-extern "C" bool IsInArray_NiPoint3(Cls* arArray, const uint32_t* arValue)
+extern "C" bool IsInArray_NiPoint3(BSTArray* arArray, const uint32_t* arValue)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     uint32_t idx = 0xFFFFFFFF;
     uint32_t i = 0;
     if (count != 0) {
@@ -700,7 +700,7 @@ extern "C" bool IsInArray_NiPoint3(Cls* arArray, const uint32_t* arValue)
             if (idx != 0xFFFFFFFF) {
                 break;
             }
-            uint8_t* base = static_cast<uint8_t*>(arArray->data);
+            uint8_t* base = static_cast<uint8_t*>(arArray->pBuffer);
             uint32_t value = *reinterpret_cast<uint32_t*>(base + offset);
             if (*arValue == value) {
                 idx = i;
@@ -875,19 +875,19 @@ class BSFixedString
 public:
 	BSFixedString(const BSFixedString& a_other) throw();
 
-	const char* m_data;
+	const char* pData;
 };
 
 // One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
 // null marks a free slot).
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	BSFixedString m_key;           // 00
-	void* m_value;                 // 08
-	ScatterEntry* m_next;     // 10
+	BSFixedString Key;           // 00
+	void* Value;                 // 08
+	BSTScatterTableEntry* pNext;     // 10
 
-	ScatterEntry(const BSFixedString& a_key, void* const& a_value, ScatterEntry* a_next) :
-		m_key(a_key), m_value(a_value), m_next(a_next)
+	BSTScatterTableEntry(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry* a_next) :
+		Key(a_key), Value(a_value), pNext(a_next)
 	{
 	}
 };
@@ -896,7 +896,7 @@ struct ScatterEntry
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_IAnimationStanceData(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_IAnimationStanceData(BSTScatterTableEntry* a_entry, BSTScatterTableEntry* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -904,56 +904,56 @@ struct ScatterTable
 	uint32_t m_size;               // 04
 	uint32_t m_free;               // 08
 	uint32_t m_lastFree;           // 0C
-	ScatterEntry* m_eolPtr;   // 10
+	BSTScatterTableEntry* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(ScatterEntry* a_entries);
+	BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(BSTScatterTableEntry* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
-	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
+	BSTScatterTableEntry* Find(BSTScatterTableEntry* a_start, const BSFixedString& a_key) const
 	{
-		ScatterEntry* iter = a_start;
+		BSTScatterTableEntry* iter = a_start;
 		do {
-			if (iter->m_key.m_data == a_key.m_data) {
+			if (iter->Key.pData == a_key.pData) {
 				return iter;
 			}
-			iter = iter->m_next;
+			iter = iter->pNext;
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->m_next) {
-			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
+		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+		if (!entry->pNext) {
+			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, aKey);
+			BSTScatterTableEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = aValue;
+				found->Value = aValue;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
-					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
+					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_IAnimationStanceData(freeEntry, entry->m_next, aKey, aValue);
-						entry->m_next = freeEntry;
+						BSTScatterTableKernel_ConstructEntry_IAnimationStanceData(freeEntry, entry->pNext, aKey, aValue);
+						entry->pNext = freeEntry;
 					} else {
-						ScatterEntry* prev = home;
-						while (prev->m_next != entry) {
-							prev = prev->m_next;
+						BSTScatterTableEntry* prev = home;
+						while (prev->pNext != entry) {
+							prev = prev->pNext;
 						}
-						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-						prev->m_next = freeEntry;
+						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+						prev->pNext = freeEntry;
 						BSTScatterTableKernel_ConstructEntry_IAnimationStanceData(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
@@ -975,7 +975,7 @@ void BSTScatterTableBase_Rehash_IAnimationStanceData_4(void* self);
 struct EntryOwner
 {
     char pad_0[0xd8];
-    void* entryList_d8;
+    void* pTable;
 };
 
 // src: reasoned name
@@ -987,11 +987,11 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void*
 
     BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
     index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->entryList_d8, index, item, arg3, arg4);
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, index, item, arg3, arg4);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_IAnimationStanceData_4(self);
-        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->entryList_d8, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, index, item, arg3, arg4);
     }
     return bresult;
 }
@@ -1002,8 +1002,8 @@ struct AnimationBoneTransform;
 
 struct ArrayStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 ArrayStorage* BSTArrayHeapAllocator_ctor(ArrayStorage* storage) throw();
@@ -1040,8 +1040,8 @@ public:
     AnimationStanceData* AnimationStanceData_AnimationBoneTransform_ctor();
 
 private:
-    TransformArray sourceTransforms;
-    TransformArray targetTransforms;
+    TransformArray NodeLocationDataArray;
+    TransformArray FireLocationDataArray;
 };
 
 template <>
@@ -1334,7 +1334,7 @@ void BSFixedString_ctor_2(void* dst, const void* src);
 struct PairItem {
     const char* name;
     uint64_t val;
-    uint64_t unk10;
+    uint64_t pNext;
 
     PairItem* BSTScatterTableEntry_ctor_IAnimationStanceData(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
@@ -1342,25 +1342,25 @@ struct PairItem {
 PairItem* PairItem::BSTScatterTableEntry_ctor_IAnimationStanceData(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
     BSFixedString_ctor_2(&name, aKey);
     val = aValue;
-    unk10 = apNext;
+    pNext = apNext;
     return this;
 }
 
 // @f4 0x1416afd40  bsanimation/AnimationStanceData.cpp:341
 namespace ns_AnimationStanceData_AnimationBoneTransform_dtor {
-struct Object;
+struct AnimationStanceData_AnimationBoneTransform;
 
 struct Member28_Object
 {
 	char data[0x10];
 };
 
-struct Object
+struct AnimationStanceData_AnimationBoneTransform
 {
 	void** pVtable;
 	char pad08[0x8];
 	BSTArrayHeapAllocator k10;
-	unsigned int u20;
+	unsigned int NodeLocationDataArray_iSize;
 	char pad24[0x4];
 	Member28_Object k28;
 	Member38_Object k38;
@@ -1372,7 +1372,7 @@ void BSTArray_Clear_AnimationBoneTransform(void*, unsigned char);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 
-void AnimationStanceData_AnimationBoneTransform_dtor(Object* apThis)
+void AnimationStanceData_AnimationBoneTransform_dtor(AnimationStanceData_AnimationBoneTransform* apThis)
 {
 	apThis->pVtable = AnimationStanceData_AnimationBoneTransform_vftable;
 	BSTArray_Clear_AnimationBoneTransform(&apThis->k28, 1);
@@ -1381,9 +1381,9 @@ void AnimationStanceData_AnimationBoneTransform_dtor(Object* apThis)
 	if (apThis->k10.data)
 	{
 	apThis->k10.Deallocate();
-	apThis->u20 = 0;
+	apThis->NodeLocationDataArray_iSize = 0;
 	}
-	BSTArrayBase_dtor(&apThis->u20);
+	BSTArrayBase_dtor(&apThis->NodeLocationDataArray_iSize);
 	BSTArrayHeapAllocator_dtor(&apThis->k10);
 	apThis->pVtable = IAnimationStanceData_vftable;
 }
@@ -1424,14 +1424,14 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
+struct AnimationStanceFireLocationData_AnimationBoneTransform {
     uint8_t unk00[0x30];
-    void* ptr30;
+    void* pFireLocationGridArray;
 };
 
-extern "C" void AnimationStanceFireLocationData_AnimationBoneTransform_dtor(Cls* self)
+extern "C" void AnimationStanceFireLocationData_AnimationBoneTransform_dtor(AnimationStanceFireLocationData_AnimationBoneTransform* self)
 {
-    void* p = self->ptr30;
+    void* p = self->pFireLocationGridArray;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -1576,15 +1576,15 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-struct Object {
+struct BSTTuple {
     char unk00[0x38];
-    void* memory;  // 38
+    void* Second_pFireLocationGridArray;  // 38
 };
 
 // src: reasoned (MemoryManager::Deallocate on the heap singleton, constructed on first use); frees the +0x38 buffer. Name unknown.
-void BSTTuple_dtor_AnimationStanceFireLocationData(const Object* object)
+void BSTTuple_dtor_AnimationStanceFireLocationData(const BSTTuple* object)
 {
-    void* memory = object->memory;
+    void* memory = object->Second_pFireLocationGridArray;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -1852,7 +1852,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
-struct ReleasedObject
+struct BSTTuple
 {
     void* unk00;
     void* unk08;
@@ -1861,12 +1861,12 @@ struct ReleasedObject
     void* unk20;
     void* unk28;
     void* unk30;
-    void* secondaryBlock;
+    void* Second_pFireLocationGridArray;
 };
 
-ReleasedObject* BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_AnimationBoneTransform(ReleasedObject* object, int flags)
+BSTTuple* BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_AnimationBoneTransform(BSTTuple* object, int flags)
 {
-    void* secondaryBlock = object->secondaryBlock;
+    void* secondaryBlock = object->Second_pFireLocationGridArray;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2066,32 +2066,32 @@ unsigned int AnimationStanceData<AnimationBoneTransform>::AddFireLocationData(
 
 // @f4 0x1416b0650  bsanimation/AnimationStanceData.cpp:382
 namespace ns_AnimationStanceData_AnimationBoneTransform_AddFireLocationData {
-struct BSTPoint2_char { char x; char y; };   // the members used here
+struct BSTPoint2_char_BSTPointDefaultOps_char { char x; char y; };   // the members used here
 
 struct Item
 {
     uint8_t unknown000[0x1c];
 };
 
-struct Entry
+struct BSTTuple
 {
     uint8_t unknown000[0x25];
-    int8_t unknown025;
+    int8_t Second_GridExtents_y;
     uint8_t unknown026[0x12];
-    Item* unknown038;
+    Item* Second_pFireLocationGridArray;
 };
 
-struct Object
+struct AnimationStanceData_AnimationBoneTransform
 {
     uint8_t unknown000[0x28];
-    Entry* entries;
+    BSTTuple* FireLocationDataArray_pBuffer;
 };
 
 void AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(void* target, Item* item);
 
-void AnimationStanceData_AnimationBoneTransform_AddFireLocationData(Object* object, uint32_t auiFireLocationIndex, const BSTPoint2_char* arGridLocation, void* arFireLocationTransformData)
+void AnimationStanceData_AnimationBoneTransform_AddFireLocationData(AnimationStanceData_AnimationBoneTransform* object, uint32_t auiFireLocationIndex, const BSTPoint2_char_BSTPointDefaultOps_char* arGridLocation, void* arFireLocationTransformData)
 {
-    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(arFireLocationTransformData, &object->entries[auiFireLocationIndex].unknown038[(uint32_t)(static_cast<int8_t>(arGridLocation->x) * object->entries[auiFireLocationIndex].unknown025 + static_cast<int8_t>(arGridLocation->y))]);
+    AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(arFireLocationTransformData, &object->FireLocationDataArray_pBuffer[auiFireLocationIndex].Second_pFireLocationGridArray[(uint32_t)(static_cast<int8_t>(arGridLocation->x) * object->FireLocationDataArray_pBuffer[auiFireLocationIndex].Second_GridExtents_y + static_cast<int8_t>(arGridLocation->y))]);
 }
 }   // namespace ns_AnimationStanceData_AnimationBoneTransform_AddFireLocationData
 
@@ -2256,7 +2256,7 @@ struct AnimationBoneTransformData;
 template <class T>
 class AnimationStanceNodeLocationData {
 public:
-    uint8_t state[84];
+    uint8_t NodeLocationArray[84];
 };
 
 template <class Key, class Value>
@@ -2384,13 +2384,13 @@ uint32_t BSTTupleUintAnimationStanceNodeLocationDataNiPoint3Array::AddUninitiali
 // @f4 0x1416b09f0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_AnimationStanceFireLocationData_AnimationBoneTransform {
 struct MemoryManager;
-struct AllocationEntry {
+struct BSTTuple {
     uint64_t key;
     uint64_t metadata[6];
-    void* allocation;
+    void* Second_pFireLocationGridArray;
 };
 struct AllocationArray {
-    AllocationEntry* entries;
+    BSTTuple* entries;
     uint32_t capacity;
     uint32_t growth;
     uint32_t count;
@@ -2406,13 +2406,13 @@ extern "C" {
 
 void BSTArray_Clear_AnimationBoneTransform(AllocationArray* array, bool abFreeMemory)
 {
-    AllocationEntry* entry = array->entries;
+    BSTTuple* entry = array->entries;
     if (entry) {
         const uint32_t count = array->count;
         if (count) {
             size_t remaining = count;
             do {
-                void* allocation = entry->allocation;
+                void* allocation = entry->Second_pFireLocationGridArray;
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
@@ -2579,8 +2579,8 @@ public:
 };
 
 template <class A, class B> struct BSTTuple {
-    A first;
-    B second;
+    A First;
+    B Second;
 };
 
 template <class T, class Allocator>
@@ -2697,27 +2697,27 @@ struct NiAVObject {
   char nodeState[0x6c];
   float m_kLocal_m_fScale;
 };
-struct StanceGridSize {
+struct BSTPoint2_char_BSTPointDefaultOps_char {
   signed char x, y;
-  StanceGridSize &operator=(const StanceGridSize &rhs) {
+  BSTPoint2_char_BSTPointDefaultOps_char &operator=(const BSTPoint2_char_BSTPointDefaultOps_char &rhs) {
     x = rhs.x;
     y = rhs.y;
     return *this;
   }
 };
-struct StanceGridPair {
+struct BSTPoint2_float_BSTPointDefaultOps_float {
   float x, y;
-  StanceGridPair &operator=(const StanceGridPair &rhs) {
+  BSTPoint2_float_BSTPointDefaultOps_float &operator=(const BSTPoint2_float_BSTPointDefaultOps_float &rhs) {
     x = rhs.x;
     y = rhs.y;
     return *this;
   }
 };
-struct AnimationStanceGrid {
-  NiPoint3 origin;
-  StanceGridSize size;
-  StanceGridPair first, second;
-  NiPoint3 *points;
+struct AnimationStanceFireLocationData_NiPoint3 {
+  NiPoint3 FireLocation;
+  BSTPoint2_char_BSTPointDefaultOps_char GridExtents;
+  BSTPoint2_float_BSTPointDefaultOps_float GridStart, GridSize;
+  NiPoint3 *pFireLocationGridArray;
 };
 
 inline NiPoint3 transformPoint(const NiPoint3 &point,
@@ -2727,18 +2727,18 @@ inline NiPoint3 transformPoint(const NiPoint3 &point,
 }
 
 // Transforms the origin and samples of an animation stance grid.
-void AnimationStanceFireLocationData_NiPoint3_GenerateData(const AnimationStanceGrid &source,
+void AnimationStanceFireLocationData_NiPoint3_GenerateData(const AnimationStanceFireLocationData_NiPoint3 &source,
                    const NiAVObject *apSkeleton, const NiPoint3 &arFireLocationOffset,
-                   AnimationStanceGrid &arFireLocationData) {
-  arFireLocationData.origin = transformPoint(source.origin, apSkeleton, arFireLocationOffset);
-  arFireLocationData.size = source.size;
-  arFireLocationData.first = source.first;
-  arFireLocationData.second = source.second;
-  unsigned uigridCount = source.size.x * source.size.y;
-  arFireLocationData.points = uigridCount ? new NiPoint3[uigridCount] : 0;
+                   AnimationStanceFireLocationData_NiPoint3 &arFireLocationData) {
+  arFireLocationData.FireLocation = transformPoint(source.FireLocation, apSkeleton, arFireLocationOffset);
+  arFireLocationData.GridExtents = source.GridExtents;
+  arFireLocationData.GridStart = source.GridStart;
+  arFireLocationData.GridSize = source.GridSize;
+  unsigned uigridCount = source.GridExtents.x * source.GridExtents.y;
+  arFireLocationData.pFireLocationGridArray = uigridCount ? new NiPoint3[uigridCount] : 0;
   for (unsigned i = 0; i < uigridCount; ++i) {
-    const NiPoint3 &point = source.points[i];
-    NiPoint3 &target = arFireLocationData.points[i];
+    const NiPoint3 &point = source.pFireLocationGridArray[i];
+    NiPoint3 &target = arFireLocationData.pFireLocationGridArray[i];
     target = transformPoint(point, apSkeleton, arFireLocationOffset);
   }
 }
@@ -2864,7 +2864,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 struct NiAVObject;  // src: PDB 1.10.155
 
 // AnimationStanceFireLocationData<NiPoint3>  // src: PDB 1.10.155
-struct FireLocationData {
+struct AnimationStanceFireLocationData_NiPoint3 {
     char pad[0x20];
     void* pFireLocationGridArray;  // +0x20
 };
@@ -2873,7 +2873,7 @@ struct FireLocationData {
 struct FireLocationTuple {
     uint32_t key;  // +0x00
     char pad[4];
-    FireLocationData data;  // +0x08
+    AnimationStanceFireLocationData_NiPoint3 data;  // +0x08
 };
 
 // BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3>>, BSTArrayHeapAllocator>  // src: PDB 1.10.155
@@ -2891,9 +2891,9 @@ struct AnimationStanceData {
 
 extern void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned int* fence);
 extern void MemoryManager_Deallocate(unsigned char* cbuffer, void* ptr, bool freeAll);
-extern uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(FireLocationArray* array, uint32_t key, FireLocationData* item);
+extern uint32_t BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(FireLocationArray* array, uint32_t key, AnimationStanceFireLocationData_NiPoint3* item);
 extern void AnimationStanceFireLocationData_NiPoint3_GenerateData(const void* source, const NiAVObject* skeleton, const NiPoint3& offset,
-                          FireLocationData* dest);
+                          AnimationStanceFireLocationData_NiPoint3* dest);
 
 void AnimationStanceData::GenerateFireLocationDataArray(uint32_t auiFireLocationKey, const NiAVObject* apSkeleton,
                                         const NiPoint3& arFireLocationOffset, FireLocationArray* arFireLocationArray)
@@ -2933,11 +2933,11 @@ void AnimationStanceData::GenerateFireLocationDataArray(uint32_t auiFireLocation
                 ((*(uint32_t*)pBuffer & 0xFFFF0000) == keyHigh))
             {
                 uint32_t foundKey = auiFireLocationKey == 0xFFFFFFFF ? *(uint32_t*)pBuffer : *(uint16_t*)pBuffer;
-                FireLocationData item;
+                AnimationStanceFireLocationData_NiPoint3 item;
                 item.pFireLocationGridArray = nullptr;
                 uint32_t index = BSTArray_Add_AnimationStanceFireLocationData_NiPoint3(arFireLocationArray, foundKey, &item);
                 AnimationStanceFireLocationData_NiPoint3_GenerateData(pBuffer + 8, skeleton, arFireLocationOffset,
-                              (FireLocationData*)((char*)arFireLocationArray->data + (uint64_t)index * 48 + 8));
+                              (AnimationStanceFireLocationData_NiPoint3*)((char*)arFireLocationArray->data + (uint64_t)index * 48 + 8));
             }
             pBuffer += 48;
             if (pBuffer == pEnd)
@@ -3026,23 +3026,23 @@ template class AnimationStanceData<AnimationBoneTransform>;
 
 // @f4 0x1416b1650  bsanimation/AnimationStanceData.cpp:392
 struct Rest {
-    uint32_t words[9];
+    uint32_t NodeLocationArray[9];
 };
 
 struct Entry40 {
-    uint32_t id;
-    Rest rest;
+    uint32_t First;
+    Rest Second;
 };
 
 struct SourceList {
     uint8_t pad0[0x10];
-    Entry40* data;
+    Entry40* NodeLocationDataArray_pBuffer;
     uint8_t pad1[0x8];
-    uint32_t count;
+    uint32_t NodeLocationDataArray_iSize;
 };
 
 struct DestList {
-    Entry40* data;
+    Entry40* pBuffer;
 };
 
 void BSTArray_SetSize_AnimationStanceNodeLocationData(DestList* dest, uint32_t count);
@@ -3050,18 +3050,18 @@ void AnimationStanceNodeLocationData_NiPoint3_GenerateData(const Rest* source, v
 
 void AnimationStanceData_NiPoint3_GenerateNodeLocationDataArray(SourceList* source, void* context, DestList* dest)
 {
-    BSTArray_SetSize_AnimationStanceNodeLocationData(dest, source->count);
-    for (uint32_t i = 0; i < source->count; ++i) {
-        dest->data[i].id = source->data[i].id;
-        AnimationStanceNodeLocationData_NiPoint3_GenerateData(&source->data[i].rest, context, &dest->data[i].rest);
+    BSTArray_SetSize_AnimationStanceNodeLocationData(dest, source->NodeLocationDataArray_iSize);
+    for (uint32_t i = 0; i < source->NodeLocationDataArray_iSize; ++i) {
+        dest->pBuffer[i].First = source->NodeLocationDataArray_pBuffer[i].First;
+        AnimationStanceNodeLocationData_NiPoint3_GenerateData(&source->NodeLocationDataArray_pBuffer[i].Second, context, &dest->pBuffer[i].Second);
     }
 }
 
 // @f4 0x1416b16e0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData>*>: one slot of the hash table.
 struct BSFixedStringIBSTCreatorIAnimationStanceDataEntry {
-    void* key;
-    void* value;
+    void* Key;
+    void* Value;
     BSFixedStringIBSTCreatorIAnimationStanceDataEntry* next;
 };
 
@@ -3069,8 +3069,8 @@ struct BSFixedStringIBSTCreatorIAnimationStanceDataEntry {
 struct BSFixedStringIBSTCreatorIAnimationStanceDataEntryKernel {
     uint32_t pad00;
     uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BSFixedStringIBSTCreatorIAnimationStanceDataEntry* GetNewEntry(BSFixedStringIBSTCreatorIAnimationStanceDataEntry* apTable);
@@ -3080,15 +3080,15 @@ struct BSFixedStringIBSTCreatorIAnimationStanceDataEntryKernel {
 BSFixedStringIBSTCreatorIAnimationStanceDataEntry* BSFixedStringIBSTCreatorIAnimationStanceDataEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorIAnimationStanceDataEntry* apTable)
 {
     BSFixedStringIBSTCreatorIAnimationStanceDataEntry* presult = nullptr;
-    if (freeCount) {
+    if (uiFree) {
         uint32_t mask = capacity - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].next) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -3239,14 +3239,14 @@ struct Triangle
 {
     void SetPoints(const Source* aTransformDataArray);
 
-    LocalNiPoint3 points[3];     // 00
+    LocalNiPoint3 NodeLocationArray[3];     // 00
 };
 
 void Triangle::SetPoints(const Source* aTransformDataArray)
 {
     for (int i = 0; i < 3; ++i) {
         Converted converted = aTransformDataArray[i].AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform();
-        points[i] = converted.point;
+        NodeLocationArray[i] = converted.point;
     }
 }
 
@@ -3264,17 +3264,17 @@ public:
     AnimationStanceNodeLocationData() {}
     AnimationStanceNodeLocationData(const AnimationStanceNodeLocationData& o) {
         for (int i = 0; i < 3; ++i)
-            nodeLocationArray[i] = o.nodeLocationArray[i];
+            NodeLocationArray[i] = o.NodeLocationArray[i];
     }
-    T nodeLocationArray[3];
+    T NodeLocationArray[3];
 };
 
 template <class T> class AnimationStanceFireLocationData {
 public:
     AnimationStanceFireLocationData() { pFireLocationGridArray = 0; }
     AnimationStanceFireLocationData(const AnimationStanceFireLocationData& o) : FireLocation(o.FireLocation), pFireLocationGridArray(o.pFireLocationGridArray) {
-        gridExtents[0] = o.gridExtents[0];
-        gridExtents[1] = o.gridExtents[1];
+        GridExtents[0] = o.GridExtents[0];
+        GridExtents[1] = o.GridExtents[1];
         for (int i = 0; i < 4; ++i)
             grid[i] = o.grid[i];
     }
@@ -3285,7 +3285,7 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, grid, false);
     }
     T FireLocation;
-    char gridExtents[2];
+    char GridExtents[2];
     float grid[4];
     T* pFireLocationGridArray;
 };
@@ -3378,17 +3378,17 @@ public:
     AnimationStanceNodeLocationData() {}
     AnimationStanceNodeLocationData(const AnimationStanceNodeLocationData& o) {
         for (int i = 0; i < 3; ++i)
-            nodeLocationArray[i] = o.nodeLocationArray[i];
+            NodeLocationArray[i] = o.NodeLocationArray[i];
     }
-    T nodeLocationArray[3];
+    T NodeLocationArray[3];
 };
 
 template <class T> class AnimationStanceFireLocationData {
 public:
     AnimationStanceFireLocationData() { pFireLocationGridArray = 0; }
     AnimationStanceFireLocationData(const AnimationStanceFireLocationData& o) : FireLocation(o.FireLocation), pFireLocationGridArray(o.pFireLocationGridArray) {
-        gridExtents[0] = o.gridExtents[0];
-        gridExtents[1] = o.gridExtents[1];
+        GridExtents[0] = o.GridExtents[0];
+        GridExtents[1] = o.GridExtents[1];
         for (int i = 0; i < 4; ++i)
             grid[i] = o.grid[i];
     }
@@ -3399,7 +3399,7 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, grid, false);
     }
     T FireLocation;
-    char gridExtents[2];
+    char GridExtents[2];
     float grid[4];
     T* pFireLocationGridArray;
 };
@@ -3622,7 +3622,7 @@ template class AnimationStanceFireLocationData<NiPoint3>;
 // @f4 0x1416b23a0  bsanimation/AnimationStanceData.cpp:148
 struct CountingRecordStream {
   void **vtable;
-  uint64_t transferred;
+  uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // src: reasoned transfer of three consecutive 28-byte records.
@@ -3634,7 +3634,7 @@ void TransferThreeRecords(void *records, CountingRecordStream *arStream) {
     uint64_t transferred =
         reinterpret_cast<Transfer>(arStream->vtable[5])(arStream, record, 0x1C);
     record += 0x1C;
-    arStream->transferred += transferred;
+    arStream->m_uiAbsoluteCurrentPos += transferred;
   } while (--remaining);
 }
 
@@ -3732,34 +3732,34 @@ void BSTScatterTableBase_Rehash_IAnimationStanceData_4(void* self)
 
 // @f4 0x1416b25d0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_IAnimationStanceData_4(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -3771,7 +3771,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -3790,26 +3790,26 @@ struct Hash {
     unsigned int value;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     char padding[0xd8];
-    void* field_d8;
+    void* pTable;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(Hash* out, void* value, int flag);
-extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(Container* self, void* table, unsigned int hash, void** key, void* extra, Result* result);
-extern void BSTScatterTableBase_Rehash_IAnimationStanceData_4(Container* self);
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(BSTScatterTableBase* self, void* table, unsigned int hash, void** key, void* extra, Result* result);
+extern void BSTScatterTableBase_Rehash_IAnimationStanceData_4(BSTScatterTableBase* self);
 
 // Looks a key up, refreshing the container until the lookup succeeds.
-bool BSTScatterTableBase_SetAtImpl_IAnimationStanceData_4(Container* self, void** aKey, void* aValue)
+bool BSTScatterTableBase_SetAtImpl_IAnimationStanceData_4(BSTScatterTableBase* self, void** aKey, void* aValue)
 {
     Hash hashed;
     Result result;
     BSCRC32_GenerateCRC_uint64(&hashed, *aKey, 0);
     unsigned int hash = hashed.value;
-    bool found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->field_d8, hash, aKey, aValue, &result);
+    bool found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, hash, aKey, aValue, &result);
     while (!found) {
         BSTScatterTableBase_Rehash_IAnimationStanceData_4(self);
-        found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->field_d8, hash, aKey, aValue, &result);
+        found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationStanceData(self, self->pTable, hash, aKey, aValue, &result);
     }
     return found;
 }

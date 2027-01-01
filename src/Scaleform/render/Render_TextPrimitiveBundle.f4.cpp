@@ -78,24 +78,24 @@ public:
     uint64_t field00;
     uint64_t field08;
     uint64_t field10;
-    uint64_t field18;
+    uint64_t pCache;
     uint32_t Flags;
     uint32_t field24;
-    uint64_t field28;
-    uint64_t field30;
-    uint64_t field38;
-    uint64_t field40;
-    uint64_t field48;
-    uint64_t field50;
-    uint64_t field58;
-    uint64_t field60;
-    uint64_t field68;
-    uint64_t field70;
-    uint64_t field78;
-    uint64_t field80;
-    uint64_t field88;
-    void* pMesh;
-    void* pMeshData;
+    uint64_t Notifiers_Data_Data;
+    uint64_t Notifiers_Data_Size;
+    uint64_t Notifiers_Data_Policy;
+    uint64_t Notifiers_Data_pHeap;
+    uint64_t Entries_Data_Data;
+    uint64_t Entries_Data_Size;
+    uint64_t Entries_Data_Policy;
+    uint64_t Entries_Data_pHeap;
+    uint64_t Layers_Data_Data;
+    uint64_t Layers_Data_Size;
+    uint64_t Layers_Data_Policy;
+    uint64_t Layers_Data_pHeap;
+    uint64_t PinCount;
+    void* pBundle;
+    void* pBundleEntry;
 
     bool HasMask() const { return ((static_cast<uint8_t>(Flags >> 8)) & 1) != 0; }
     HMatrix GetMaskClearBounds();
@@ -104,12 +104,12 @@ public:
 class BundleEntry
 {
 public:
-    uint64_t field00;
-    uint64_t field08;
+    uint64_t pNextPattern;
+    uint64_t pChain;
     uint64_t field10;
-    uint64_t field18;
-    uint64_t field20;
-    uint64_t field28;
+    uint64_t Key_pImpl;
+    uint64_t Key_Data;
+    uint64_t pBundle;
     uint64_t field30;
     TreeCacheText* pSourceNode;
 };
@@ -122,14 +122,14 @@ public:
     uint64_t field00;
     uint64_t field08;
     uint64_t field10;
-    uint64_t field18;
-    uint64_t field20;
-    uint64_t field28;
-    uint64_t field30;
-    uint64_t field38;
-    uint64_t field40;
+    uint64_t pRoot;
+    uint64_t pNode;
+    uint64_t pRenderer2D;
+    uint64_t pParent;
+    uint64_t Effects;
+    uint64_t pMask;
     uint64_t field48;
-    uint64_t field50;
+    uint64_t pNextUpdate;
     uint64_t field58;
     uint64_t field60;
     uint64_t field68;
@@ -139,12 +139,12 @@ public:
 class TextPrimitiveBundleEntry
 {
 public:
-    uint64_t field00;
-    uint64_t field08;
+    uint64_t pNextPattern;
+    uint64_t pChain;
     uint64_t field10;
-    uint64_t field18;
-    uint64_t field20;
-    uint64_t field28;
+    uint64_t Key_pImpl;
+    uint64_t Key_Data;
+    uint64_t pBundle;
     uint64_t field30;
     TreeCacheText* pSourceNode;
 };
@@ -194,10 +194,10 @@ class MaskPrimitive : public RefCountVImpl
 {
 public:
     uint64_t field10;
-    MatrixPoolImpl::EntryHandle** ppData;
-    unsigned __int64 MaskCount;
+    MatrixPoolImpl::EntryHandle** MaskAreas_Data_Data;
+    unsigned __int64 MaskAreas_Data_Size;
 
-    unsigned __int64 GetMaskCount() const { return MaskCount; }
+    unsigned __int64 GetMaskCount() const { return MaskAreas_Data_Size; }
     void Remove(unsigned __int64 index, unsigned __int64 count);
 };
 
@@ -244,7 +244,7 @@ void Scaleform::Render::TextPrimitiveBundle::RemoveEntries(unsigned __int64 inde
     {
         TreeCacheText* ptext = ppEntries[i]->pSourceNode;
         TextMeshProvider* pmp = ptext->GetMeshProvider();
-        if (pmp != 0 && pmp->pMesh != 0)
+        if (pmp != 0 && pmp->pBundle != 0)
         {
             BundleEntry* pentry = &ptext->SorterShapeNode;
             for (unsigned __int64 j = 0; j < Layers.GetSize(); ++j)
@@ -265,7 +265,7 @@ void Scaleform::Render::TextPrimitiveBundle::RemoveEntries(unsigned __int64 inde
                     HMatrix maskMat = pmaskMp->GetMaskClearBounds();
                     MaskPrimitive* pmask = pMaskPrimitive;
                     unsigned __int64 maskCount = pmask->GetMaskCount();
-                    MatrixPoolImpl::EntryHandle** pdata = pmask->ppData;
+                    MatrixPoolImpl::EntryHandle** pdata = pmask->MaskAreas_Data_Data;
                     for (unsigned __int64 k = 0; k < maskCount; ++k)
                     {
                         if (pdata[k] == maskMat.pHandle)
@@ -282,8 +282,8 @@ void Scaleform::Render::TextPrimitiveBundle::RemoveEntries(unsigned __int64 inde
                 }
             }
 
-            pmp->pMesh = 0;
-            pmp->pMeshData = 0;
+            pmp->pBundle = 0;
+            pmp->pBundleEntry = 0;
         }
     }
 
@@ -405,7 +405,7 @@ public:
 class TextPrimitiveBundle {
     unsigned char BundleState[0x40];
     ArrayReserveLH_Mov<Ptr<TextLayerPrimitive>, 2> Layers;
-    Ptr<MaskPrimitive> Mask;
+    Ptr<MaskPrimitive> pMaskPrimitive;
 
     void removeEntryFromLayers(BundleEntry* entry);
 };
@@ -419,15 +419,15 @@ void TextPrimitiveBundle::removeEntryFromLayers(BundleEntry* e) {
             --index;
         }
     }
-    if (Mask) {
+    if (pMaskPrimitive) {
         TextMeshProvider* mesh = e->pSourceNode->GetMeshProvider();
         if (mesh && mesh->HasMask()) {
             MatrixPoolImpl::HMatrix removeMatrix;
             Scaleform_Render_TextMeshProvider_GetMaskClearBounds(mesh, &removeMatrix);
-            Mask->Remove(removeMatrix);
+            pMaskPrimitive->Remove(removeMatrix);
         }
-        if (!Mask->GetAreaCount())
-            Mask.Clear();
+        if (!pMaskPrimitive->GetAreaCount())
+            pMaskPrimitive.Clear();
     }
 }
 }

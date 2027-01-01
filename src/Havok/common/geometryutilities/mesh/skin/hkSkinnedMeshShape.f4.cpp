@@ -520,40 +520,40 @@ public:
     uint8_t pad08[0x8];
 };
 
-struct hkArray_short_hkContainerHeapAllocator
+struct hkArray_short
 {
-    hkArray_short_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHe_c902
+struct hkArray_hkSkinnedMeshShape_BoneSet
 {
-    hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHe_c902() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkSkinnedMeshShape_BoneSet() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkSkinnedMeshShape_BoneSection_hkContain_6d68
+struct hkArray_hkSkinnedMeshShape_BoneSection
 {
-    hkArray_hkSkinnedMeshShape_BoneSection_hkContain_6d68() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkSkinnedMeshShape_BoneSection() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkSkinnedMeshShape_Part_hkContainerHeapA_825a
+struct hkArray_hkSkinnedMeshShape_Part
 {
-    hkArray_hkSkinnedMeshShape_Part_hkContainerHeapA_825a() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkSkinnedMeshShape_Part() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 
@@ -562,10 +562,10 @@ class hkStorageSkinnedMeshShape : public hkSkinnedMeshShape
 public:
     hkStorageSkinnedMeshShape();
 
-    hkArray_short_hkContainerHeapAllocator m_bonesBuffer;   // 10 hkArray<short,hkContainerHeapAllocator>
-    hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHe_c902 m_boneSets;   // 20 hkArray<hkSkinnedMeshShape::BoneSet,hkContainerHeapAllocator>
-    hkArray_hkSkinnedMeshShape_BoneSection_hkContain_6d68 m_boneSections;   // 30 hkArray<hkSkinnedMeshShape::BoneSection,hkContainerHeapAllocator>
-    hkArray_hkSkinnedMeshShape_Part_hkContainerHeapA_825a m_parts;   // 40 hkArray<hkSkinnedMeshShape::Part,hkContainerHeapAllocator>
+    hkArray_short m_bonesBuffer;   // 10 hkArray<short,hkContainerHeapAllocator>
+    hkArray_hkSkinnedMeshShape_BoneSet m_boneSets;   // 20 hkArray<hkSkinnedMeshShape::BoneSet,hkContainerHeapAllocator>
+    hkArray_hkSkinnedMeshShape_BoneSection m_boneSections;   // 30 hkArray<hkSkinnedMeshShape::BoneSection,hkContainerHeapAllocator>
+    hkArray_hkSkinnedMeshShape_Part m_parts;   // 40 hkArray<hkSkinnedMeshShape::Part,hkContainerHeapAllocator>
     hkStringPtr m_name;   // 50
 };
 

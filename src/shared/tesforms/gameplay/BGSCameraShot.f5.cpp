@@ -409,8 +409,8 @@ class TESCamera
 {
 public:
     virtual ~TESCamera();
-    float RotationInputX, RotationInputY;   // 0x8
-    float TranslationInputX, TranslationInputY, TranslationInputZ;   // 0x10
+    float RotationInput_x, RotationInput_y;   // 0x8
+    float TranslationInput_x, TranslationInput_y, TranslationInput_z;   // 0x10
     float fZoomInput;                       // 0x1c
     NiNode* spCameraRoot;                   // 0x20
     TESCameraState* spCurrentState;         // 0x28

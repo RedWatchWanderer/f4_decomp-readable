@@ -65,9 +65,9 @@ class hknpWorld
 {
   public:
     char worldSettings[0x20];
-    hknpBody* bodies;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     char bodyManager[0xe0 - 0x28];
-    hknpMotion* motions;
+    hknpMotion* m_motionManager_m_motions_m_data;
     char motionManager[0x690 - 0xe8];
     hknpThreadSafetyCheck threadSafety;
     struct ReadAccess
@@ -80,13 +80,13 @@ class hknpWorld
     const hknpBody& getBody(hknpBodyId id)
     {
         ReadAccess lock(access());
-        const hknpBody& result = bodies[int(id.value())];
+        const hknpBody& result = m_bodyManager_m_bodies_m_data[int(id.value())];
         return result;
     }
     const hknpMotion& getMotion(hknpMotionId id)
     {
         ReadAccess lock(access());
-        const hknpMotion& result = motions[int(id.value())];
+        const hknpMotion& result = m_motionManager_m_motions_m_data[int(id.value())];
         return result;
     }
 };
@@ -97,7 +97,7 @@ struct hknpEventHandlerInput
 struct hknpStreamContactJacobian
 {
     unsigned short flags;
-    unsigned char m_numContactPoints;
+    unsigned char m_numPoints;
 };
 struct ManifoldHeader
 {
@@ -145,8 +145,8 @@ class bhkNPCollisionObject
   public:
     static bhkNPCollisionObject* Getbhk(const hknpBody&);
     char collisionData[16];
-    NiAVObject* target;
-    NiAVObject* GetTarget() const { return target; }
+    NiAVObject* m_pkSceneObject;
+    NiAVObject* GetTarget() const { return m_pkSceneObject; }
 };
 extern TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject*);
 // The primary table supplies the two type tests at slots 182 and 199.
@@ -220,7 +220,7 @@ void FOCollisionListener::OnContactImpulseEvent(const hknpEventHandlerInput& inp
     float total = 0;
     for (int i = 0; i < (evt.m_contactSolverType == 1
                              ? int(evt.m_contactJacobian.manifolds[evt.m_manifoldIndex].m_numContactPoints)
-                             : int(evt.m_contactJacobian.stream->m_numContactPoints));
+                             : int(evt.m_contactJacobian.stream->m_numPoints));
          ++i)
     {
         float impulse = evt.m_contactImpulses[i];
@@ -341,21 +341,21 @@ class bhkNPCollisionObject : public NiRefObject {};
 class ActorCause
 {
 public:
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void IncRefCount() { _InterlockedIncrement(&iRefCount); }
 
 private:
     void* source;
     void* target;
-    unsigned actorHandle;
-    volatile long refCount;
+    unsigned iActorCauseID;
+    volatile long iRefCount;
 };
 
 class TESFileArray;
 class TESObjectREFR
 {
 public:
-    bool IsDestructible() const { return (static_cast<unsigned char>(formFlags >> 24) & 1) != 0; }
-    bool IsDestroyed() const { return (static_cast<unsigned char>(formFlags >> 23) & 1) != 0; }
+    bool IsDestructible() const { return (static_cast<unsigned char>(iFormFlags >> 24) & 1) != 0; }
+    bool IsDestroyed() const { return (static_cast<unsigned char>(iFormFlags >> 23) & 1) != 0; }
 
     void* GetDamageBlocker()
     {
@@ -371,8 +371,8 @@ public:
 
 private:
     void** dispatch;
-    TESFileArray* formData;
-    unsigned formFlags;
+    TESFileArray* SourceFiles;
+    unsigned iFormFlags;
 };
 
 extern "C" float bhkNPCollisionObject_GetMass(const bhkNPCollisionObject* body);

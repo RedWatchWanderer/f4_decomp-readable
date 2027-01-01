@@ -20,7 +20,7 @@ namespace ns_Scaleform_HashSetBase_RemoveAlt_MeshCacheItem {
 struct MeshCacheItem
 {
     char pad00[0x30];
-    uint32_t hash;      // 0x30
+    uint32_t HashKey;      // 0x30
 };
 
 struct Entry
@@ -45,7 +45,7 @@ struct TableType
 };
 
 // Scaleform HashSetBase::RemoveAlt over a pointer set hashed by the object's stored hash.
-struct HashSet
+struct Scaleform_HashSetBase
 {
     Entry& E(uint64_t index) { return pTable->entries[index]; }
 
@@ -54,12 +54,12 @@ struct HashSet
     TableType* pTable;
 };
 
-void HashSet::Scaleform_HashSetBase_RemoveAlt_MeshCacheItem(MeshCacheItem* const& key)
+void Scaleform_HashSetBase::Scaleform_HashSetBase_RemoveAlt_MeshCacheItem(MeshCacheItem* const& key)
 {
     if (pTable == 0)
         return;
 
-    uint64_t hashValue = key->hash;
+    uint64_t hashValue = key->HashKey;
     int64_t index = hashValue & pTable->sizeMask;
 
     Entry* e = &E(index);
@@ -117,20 +117,20 @@ struct Table {
 };
 
 struct Hash {
-    Table* tab;
+    Table* pTable;
 };
 
 void LocalFn(Hash* self, void* out, unsigned long long* val, unsigned long long hash) {
-    Table* t = self->tab;
+    Table* t = self->pTable;
     if (!t) {
         Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(self, out, 8);
     } else if (t->count * 5 > t->mask * 4 + 4) {
         Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(self, out, t->mask * 2 + 2);
     }
-    t = self->tab;
+    t = self->pTable;
     hash &= t->mask;
-    self->tab->count++;
-    t = self->tab;
+    self->pTable->count++;
+    t = self->pTable;
     Bucket* b = &t->buckets[hash];
     unsigned long long next = b->next;
     unsigned long long v;
@@ -231,12 +231,12 @@ struct StagingList
 
 struct MeshStagingBuffer
 {
-    MeshStagingBuffer() : pBuffer(0), BufferSize(0), AllocSize(0), Position(0) {}
+    MeshStagingBuffer() : pBuffer(0), BufferSize(0), TotalPinnedSize(0), PinSizeLimit(0) {}
     void* pBuffer;
     unsigned __int64 BufferSize;
-    unsigned __int64 AllocSize;
-    unsigned __int64 Position;
-    StagingList Nodes;          // +0x20
+    unsigned __int64 TotalPinnedSize;
+    unsigned __int64 PinSizeLimit;
+    StagingList MeshList;          // +0x20
 };
 
 struct HashSetLH
@@ -266,7 +266,7 @@ public:
     MeshCache(MemoryHeap* pheap, const MeshCacheParams& params);
     MeshCacheParams Params;           // +0x20
     MeshStagingBuffer StagingBuffer;  // +0x68
-    HashSetLH CacheItems;   // +0x98
+    HashSetLH BatchCacheItemHash;   // +0x98
 };
 
 MeshCache::MeshCache(MemoryHeap* pheap, const MeshCacheParams& params)
@@ -296,16 +296,16 @@ unsigned int* Scaleform_Render_MeshCache_MeshResult_ctor(unsigned int* self, con
 }
 
 // @f4 0x14243c060  Scaleform/render/Render_MeshCache.h:603
-struct LocalS { int value00; };
-LocalS* Scaleform_Render_MeshCache_MeshResult_ctor_ResultType(LocalS* self, int value) { self->value00 = value; return self; }
+struct LocalS { int Value; };
+LocalS* Scaleform_Render_MeshCache_MeshResult_ctor_ResultType(LocalS* self, int value) { self->Value = value; return self; }
 
 // @f4 0x14243c070  Scaleform/render/Render_MeshCache.cpp:557
 namespace ns_Scaleform_Render_MeshStagingBuffer_ctor {
 struct MeshStagingBuffer {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* pBuffer;
+    void* BufferSize;
+    void* TotalPinnedSize;
+    void* PinSizeLimit;
     void* unk20;
     void* unk28;
 };
@@ -314,10 +314,10 @@ extern "C" MeshStagingBuffer* Scaleform_Render_MeshStagingBuffer_ctor(MeshStagin
 {
     void* zero = nullptr;
     void** rdx = &self->unk20;
-    self->unk00 = zero;
-    self->unk08 = zero;
-    self->unk10 = zero;
-    self->unk18 = zero;
+    self->pBuffer = zero;
+    self->BufferSize = zero;
+    self->TotalPinnedSize = zero;
+    self->PinSizeLimit = zero;
     void* rax = nullptr;
     if (rdx != nullptr) {
         rax = (reinterpret_cast<uint8_t*>(rdx) - 8);
@@ -387,22 +387,22 @@ struct PooledResource {
 
 // Strided array of resource pointers.
 struct PooledResourceList {
-    uint8_t* entries;
+    uint8_t* Meshes_pData;
     uint32_t count;
-    uint64_t stride;
+    uint64_t Meshes_StrideSize;
 };
 
 struct PooledResourceBudget {
     uint8_t unknown00[0x78];
-    uint64_t heldSize;
+    uint64_t StagingBuffer_TotalPinnedSize;
 };
 
 struct PooledResourceScope {
-    PooledResourceBudget* budget;
-    PooledResourceList* list;
-    bool flag;
-    bool active;
-    void* context;
+    PooledResourceBudget* pCache;
+    PooledResourceList* MC;
+    bool CanCopyData;
+    bool PinMeshes;
+    void* pVertexFormat;
     bool held[1];
 };
 
@@ -412,17 +412,17 @@ void Scaleform_Render_MeshCache_StagingBufferPrep_GenerateMeshes(PooledResourceS
 // resources nobody held before)
 PooledResourceScope* Scaleform_Render_MeshCache_StagingBufferPrep_ctor(PooledResourceScope* scope, PooledResourceBudget* budget, PooledResourceList* list, void* context, bool flag)
 {
-    scope->budget = budget;
-    scope->list = list;
-    scope->active = true;
-    scope->context = context;
-    scope->flag = flag;
+    scope->pCache = budget;
+    scope->MC = list;
+    scope->PinMeshes = true;
+    scope->pVertexFormat = context;
+    scope->CanCopyData = flag;
     uint32_t count = list->count;
     for (uint32_t i = 0; i < count; ++i) {
-        PooledResource* resource = *reinterpret_cast<PooledResource**>(scope->list->entries + i * scope->list->stride);
+        PooledResource* resource = *reinterpret_cast<PooledResource**>(scope->MC->Meshes_pData + i * scope->MC->Meshes_StrideSize);
         if (resource->size) {
             if (resource->holders == 0) {
-                budget->heldSize += resource->size;
+                budget->StagingBuffer_TotalPinnedSize += resource->size;
             }
             ++resource->holders;
             scope->held[i] = true;
@@ -464,25 +464,25 @@ struct TableData
     TableEntry entries[1];
 };
 
-struct TableOwner
+struct Scaleform_HashSet
 {
-    TableData* data;
+    TableData* pTable;
 };
 
-void Scaleform_HashSet_dtor_MeshCacheItem(TableOwner* owner)
+void Scaleform_HashSet_dtor_MeshCacheItem(Scaleform_HashSet* owner)
 {
-    if (owner->data != 0)
+    if (owner->pTable != 0)
     {
-        unsigned long long lastIndex = owner->data->lastIndex;
+        unsigned long long lastIndex = owner->pTable->lastIndex;
         for (unsigned long long i = 0; i <= lastIndex; ++i)
         {
-            if (owner->data->entries[i].key != 0xfffffffffffffffeULL)
+            if (owner->pTable->entries[i].key != 0xfffffffffffffffeULL)
             {
-                owner->data->entries[i].key = 0xfffffffffffffffeULL;
+                owner->pTable->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Free(owner->data);
-        owner->data = 0;
+        Scaleform_Memory_pGlobalHeap->Free(owner->pTable);
+        owner->pTable = 0;
     }
 }
 }   // namespace ns_Scaleform_HashSet_dtor_MeshCacheItem
@@ -517,25 +517,25 @@ struct TableData
     TableEntry entries[1];
 };
 
-struct TableOwner
+struct Scaleform_HashSetBase
 {
-    TableData* data;
+    TableData* pTable;
 };
 
-void Scaleform_HashSetBase_dtor_MeshCacheItem(TableOwner* owner)
+void Scaleform_HashSetBase_dtor_MeshCacheItem(Scaleform_HashSetBase* owner)
 {
-    if (owner->data != 0)
+    if (owner->pTable != 0)
     {
-        unsigned long long lastIndex = owner->data->lastIndex;
+        unsigned long long lastIndex = owner->pTable->lastIndex;
         for (unsigned long long i = 0; i <= lastIndex; ++i)
         {
-            if (owner->data->entries[i].key != 0xfffffffffffffffeULL)
+            if (owner->pTable->entries[i].key != 0xfffffffffffffffeULL)
             {
-                owner->data->entries[i].key = 0xfffffffffffffffeULL;
+                owner->pTable->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Free(owner->data);
-        owner->data = 0;
+        Scaleform_Memory_pGlobalHeap->Free(owner->pTable);
+        owner->pTable = 0;
     }
 }
 }   // namespace ns_Scaleform_HashSetBase_dtor_MeshCacheItem
@@ -570,25 +570,25 @@ struct TableData
     TableEntry entries[1];
 };
 
-struct TableOwner
+struct Scaleform_HashSetLH
 {
-    TableData* data;
+    TableData* pTable;
 };
 
-void Scaleform_HashSetLH_dtor_MeshCacheItem(TableOwner* owner)
+void Scaleform_HashSetLH_dtor_MeshCacheItem(Scaleform_HashSetLH* owner)
 {
-    if (owner->data != 0)
+    if (owner->pTable != 0)
     {
-        unsigned long long lastIndex = owner->data->lastIndex;
+        unsigned long long lastIndex = owner->pTable->lastIndex;
         for (unsigned long long i = 0; i <= lastIndex; ++i)
         {
-            if (owner->data->entries[i].key != 0xfffffffffffffffeULL)
+            if (owner->pTable->entries[i].key != 0xfffffffffffffffeULL)
             {
-                owner->data->entries[i].key = 0xfffffffffffffffeULL;
+                owner->pTable->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Free(owner->data);
-        owner->data = 0;
+        Scaleform_Memory_pGlobalHeap->Free(owner->pTable);
+        owner->pTable = 0;
     }
 }
 }   // namespace ns_Scaleform_HashSetLH_dtor_MeshCacheItem
@@ -661,8 +661,8 @@ struct MeshCache
     void* vtable;
     void* secondaryVtable;
     uint8_t reserved10[0x58];
-    Scaleform::Render::MeshStagingBuffer stagingBuffer;
-    Scaleform::Render::CacheTable* cacheTable;
+    Scaleform::Render::MeshStagingBuffer StagingBuffer;
+    Scaleform::Render::CacheTable* BatchCacheItemHash;
 };
 
 void Scaleform_Render_MeshCache_dtor(MeshCache* self)
@@ -670,19 +670,19 @@ void Scaleform_Render_MeshCache_dtor(MeshCache* self)
     self->vtable = &Scaleform_Render_MeshCache_vftable_CacheBase;
     self->secondaryVtable = &Scaleform_Render_MeshCache_vftable_MeshCacheConfig;
 
-    if (self->cacheTable != 0)
+    if (self->BatchCacheItemHash != 0)
     {
-        uint64_t count = self->cacheTable->count;
+        uint64_t count = self->BatchCacheItemHash->count;
         for (uint64_t i = 0; i <= count; ++i)
         {
-            if (self->cacheTable->entries[i].state != -2)
-                self->cacheTable->entries[i].state = -2;
+            if (self->BatchCacheItemHash->entries[i].state != -2)
+                self->BatchCacheItemHash->entries[i].state = -2;
         }
-        Scaleform_Memory_pGlobalHeap->Release(self->cacheTable);
-        self->cacheTable = 0;
+        Scaleform_Memory_pGlobalHeap->Release(self->BatchCacheItemHash);
+        self->BatchCacheItemHash = 0;
     }
 
-    self->stagingBuffer.Reset();
+    self->StagingBuffer.Reset();
 
     self->secondaryVtable = &Scaleform_Render_MeshCacheConfig_vftable;
     self->vtable = &Scaleform_Render_CacheBase_vftable;
@@ -723,7 +723,7 @@ class MeshCache
 {
 public:
     char            m_pad[0x78];
-    size_t          StagingPinnedSize;
+    size_t          StagingBuffer_TotalPinnedSize;
 
     // src: PC_PDB_2019 0x14243c3a0
     class StagingBufferPrep
@@ -750,7 +750,7 @@ MeshCache::StagingBufferPrep::~StagingBufferPrep()
         {
             MeshBase* mesh = MC[i];
             if (mesh->PinCount && --mesh->PinCount == 0)
-                cache->StagingPinnedSize -= mesh->StagingBufferSize;
+                cache->StagingBuffer_TotalPinnedSize -= mesh->StagingBufferSize;
         }
     }
 }
@@ -776,14 +776,14 @@ struct Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index_Array
 {
     void* Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index(uint32_t index) const;
 
-    uint8_t* data;   // 0x00
-    uint64_t unk08;
-    uint64_t stride; // 0x10
+    uint8_t* Meshes_pData;   // 0x00
+    uint64_t Meshes_Size;
+    uint64_t Meshes_StrideSize; // 0x10
 };
 
 void* Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index_Array::Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index(uint32_t index) const
 {
-    return *reinterpret_cast<void* const*>(data + index * stride);
+    return *reinterpret_cast<void* const*>(Meshes_pData + index * Meshes_StrideSize);
 }
 
 // @f4 0x14243c440  Scaleform/render/Render_MeshCache.h:199
@@ -795,17 +795,17 @@ struct Record
     int unk0c;
     int unk10;
     int unk14;
-    int unk18;
-    int unk1c;
+    int ListType;
+    int Type;
     int unk20;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
+    int HashKey;
 };
 int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context, const Record* record)
 {
-    return record->unk30;
+    return record->HashKey;
 }
 
 // @f4 0x14243c450
@@ -885,13 +885,13 @@ extern "C" void* Scaleform_Render_ArrayReserveLH_Mov_insertSpot_MeshCacheItem(vo
 // src: reasoned name
 struct Self
 {
-    void* m_pField00;  // 0x00
+    void* Size;  // 0x00
 };
 
 // src: reasoned name — stores the value into the found slot.
 bool Scaleform_Render_ArrayReserveLH_Mov_Scaleform_Render_MeshCacheItem_2_Add(Self* self, void** val)
 {
-    void* result = Scaleform_Render_ArrayReserveLH_Mov_insertSpot_MeshCacheItem(self, self->m_pField00);
+    void* result = Scaleform_Render_ArrayReserveLH_Mov_insertSpot_MeshCacheItem(self, self->Size);
     if (result)
     {
         *(void**)result = *val;
@@ -1138,7 +1138,7 @@ class Renderer2DImpl;
 struct VertexFormat;
 
 template <class T> class __declspec(align(16)) Matrix2x4 {
-    T rows[2][4];
+    T M[2][4];
 };
 
 class VertexOutput {
@@ -1192,17 +1192,17 @@ private:
     struct UpdateNode {
         UpdateNode* previous;
         UpdateNode* next;
-    } updateNode;
+    } UpdateListNode;
     PrimitiveFillManager* fillManager;
-    MeshCacheItem* cacheItem;
+    MeshCacheItem* pCacheMeshItem;
     bool allocationFailed;
 };
 
 struct MeshBaseContent {
-    ComplexMesh* const* meshes;
-    size_t meshCount;
-    size_t meshStride;
-    unsigned int hashKey;
+    ComplexMesh* const* Meshes_pData;
+    size_t Meshes_Size;
+    size_t Meshes_StrideSize;
+    unsigned int HashKey;
 };
 
 class MeshCache {
@@ -1239,14 +1239,14 @@ public:
     bool BeginOutput(const Fill* fills, unsigned int fillCount, const Matrix2x4<float>& vertexMatrix) override;
 
 private:
-    ComplexMesh* mesh;
-    MeshCache* cache;
-    HAL* hal;
-    bool waitForCache;
-    const Fill* outputFills;
-    MeshCache::AllocResult result;
-    unsigned char* vertices;
-    unsigned short* indices;
+    ComplexMesh* pMesh;
+    MeshCache* pCache;
+    HAL* pHAL;
+    bool WaitForCache;
+    const Fill* pFills;
+    MeshCache::AllocResult AllocState;
+    unsigned char* pVertexDataStart;
+    unsigned short* pIndexDataStart;
 };
 
 static_assert(sizeof(MeshBase) == 0xa0, "Mesh base layout");
@@ -1258,19 +1258,19 @@ bool ComplexMeshVertexOutput::BeginOutput(const Fill* fills, unsigned int fillCo
     size_t vertexBufferSize;
     unsigned int vertexCount;
     unsigned int indexCount;
-    if (!mesh->InitFillRecords(fills, fillCount, vertexMatrix, hal, &vertexBufferSize, &vertexCount, &indexCount)) {
-        mesh->SetAllocationFailed();
+    if (!pMesh->InitFillRecords(fills, fillCount, vertexMatrix, pHAL, &vertexBufferSize, &vertexCount, &indexCount)) {
+        pMesh->SetAllocationFailed();
         return false;
     }
 
-    MeshBaseContent mc = { &mesh, 1, sizeof(mesh), static_cast<unsigned int>(reinterpret_cast<uintptr_t>(mesh) >> 5) };
+    MeshBaseContent mc = { &pMesh, 1, sizeof(pMesh), static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pMesh) >> 5) };
     MeshCacheItem* batchData;
-    result = cache->AllocCacheItem(&batchData, &vertices, &indices, MeshCache::ComplexMeshAllocation, mc, vertexBufferSize,
-                                   vertexCount, indexCount, waitForCache, nullptr);
-    outputFills = fills;
-    if (result == MeshCache::AllocTooBig)
-        mesh->SetAllocationFailed();
-    return result == MeshCache::AllocSuccess;
+    AllocState = pCache->AllocCacheItem(&batchData, &pVertexDataStart, &pIndexDataStart, MeshCache::ComplexMeshAllocation, mc, vertexBufferSize,
+                                   vertexCount, indexCount, WaitForCache, nullptr);
+    pFills = fills;
+    if (AllocState == MeshCache::AllocTooBig)
+        pMesh->SetAllocationFailed();
+    return AllocState == MeshCache::AllocSuccess;
 }
 
 }
@@ -1597,25 +1597,25 @@ struct TableData
     TableEntry entries[1];
 };
 
-struct TableOwner
+struct Scaleform_HashSetBase
 {
-    TableData* data;
+    TableData* pTable;
 };
 
-void Scaleform_HashSetBase_Clear_MeshCacheItem(TableOwner* owner)
+void Scaleform_HashSetBase_Clear_MeshCacheItem(Scaleform_HashSetBase* owner)
 {
-    if (owner->data != 0)
+    if (owner->pTable != 0)
     {
-        unsigned long long lastIndex = owner->data->lastIndex;
+        unsigned long long lastIndex = owner->pTable->lastIndex;
         for (unsigned long long i = 0; i <= lastIndex; ++i)
         {
-            if (owner->data->entries[i].key != 0xfffffffffffffffeULL)
+            if (owner->pTable->entries[i].key != 0xfffffffffffffffeULL)
             {
-                owner->data->entries[i].key = 0xfffffffffffffffeULL;
+                owner->pTable->entries[i].key = 0xfffffffffffffffeULL;
             }
         }
-        Scaleform_Memory_pGlobalHeap->Free(owner->data);
-        owner->data = 0;
+        Scaleform_Memory_pGlobalHeap->Free(owner->pTable);
+        owner->pTable = 0;
     }
 }
 }   // namespace ns_Scaleform_HashSetBase_Clear_MeshCacheItem
@@ -1642,7 +1642,7 @@ public:
 
 extern MemoryManager* Scaleform_Memory_pGlobalHeap;
 
-struct Group;
+struct Scaleform_Render_MeshCacheItem;
 
 // A link in an intrusive list; parent is the group the link belongs to.  src: reasoned
 struct GroupLink {
@@ -1665,8 +1665,8 @@ public:
 struct SmallGroupList {
     uint64_t size;
     union {
-        Group** heap;
-        Group* local[2];
+        Scaleform_Render_MeshCacheItem** heap;
+        Scaleform_Render_MeshCacheItem* local[2];
     } storage;
 };
 
@@ -1693,27 +1693,27 @@ struct Member {
     uint64_t unknown90;
     uint64_t unknown98;
     SmallGroupList groups;
-    Group* activeGroup;
+    Scaleform_Render_MeshCacheItem* activeGroup;
 };
 
-struct GroupWorld {
+struct Scaleform_Render_MeshCache {
     uint64_t unknown00;
     uint64_t unknown08;
-    uint64_t unknown10;
-    uint64_t unknown18;
-    uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
-    uint64_t unknown38;
-    uint64_t unknown40;
-    uint64_t unknown48;
+    uint64_t pHeap;
+    uint64_t pRQCaches;
+    uint64_t Params_MemReserve;
+    uint64_t Params_MemLimit;
+    uint64_t Params_MemGranularity;
+    uint64_t Params_LRUTailSize;
+    uint64_t Params_StagingBufferSize;
+    uint64_t Params_VBLockEvictSizeLimit;
     uint64_t unknown50;
     uint64_t unknown58;
     uint64_t unknown60;
-    uint64_t unknown68;
-    uint64_t unknown70;
-    uint64_t unknown78;
-    uint64_t unknown80;
+    uint64_t StagingBuffer_pBuffer;
+    uint64_t StagingBuffer_BufferSize;
+    uint64_t StagingBuffer_TotalPinnedSize;
+    uint64_t StagingBuffer_PinSizeLimit;
     uint64_t unknown88;
     uint64_t unknown90;
     void* groupSet;
@@ -1725,8 +1725,8 @@ struct GroupBucket {
     uint64_t unknown10;
 };
 
-struct GroupOwner {
-    GroupWorld* world;
+struct Scaleform_Render_MeshCacheListSet {
+    Scaleform_Render_MeshCache* pCache;
     uint64_t unknown08;
     uint64_t unknown10;
     GroupBucket buckets[1];
@@ -1738,71 +1738,71 @@ struct GroupListHead {
 };
 
 // src: reasoned
-struct Group {
+struct Scaleform_Render_MeshCacheItem {
     GroupLink* prev;
     GroupLink* next;
-    GroupOwner* owner;
-    int32_t bucketIndex;
-    uint32_t state;
-    GroupListHead links;
-    uint32_t capacity;
-    uint32_t memberCount;
-    Member** members;
-    int64_t size;
+    Scaleform_Render_MeshCacheListSet* pCacheList;
+    int32_t ListType;
+    uint32_t Type;
+    GroupListHead PrimitiveBatches;
+    uint32_t HashKey;
+    uint32_t MeshCount;
+    Member** pMeshes;
+    int64_t AllocSize;
     uint64_t unknown48;
-    void* data;
+    void* GPUFence;
 
     // Takes the group out of its owner, lets go of its members and, when asked, frees it.  src: reasoned
     void Release(Member* keep, bool release);
 };
 
-void Scaleform_HashSetBase_RemoveAlt_MeshCacheItem(void** groupSet, Group** group);
+void Scaleform_HashSetBase_RemoveAlt_MeshCacheItem(void** groupSet, Scaleform_Render_MeshCacheItem** group);
 void Scaleform_RefCountImpl_AddRef(Member* member);
 void Scaleform_RefCountImpl_Release(Member* member);
 void Scaleform_Render_Fence_Release(void* data);
 // memmove, reached through its import thunk.
 void* memmove_2(void* destination, const void* source, size_t size);
 
-void Group::Release(Member* pskipMesh, bool freeMemory)
+void Scaleform_Render_MeshCacheItem::Release(Member* pskipMesh, bool freeMemory)
 {
-    Group* group = this;
-    GroupOwner* owner = group->owner;
+    Scaleform_Render_MeshCacheItem* group = this;
+    Scaleform_Render_MeshCacheListSet* owner = group->pCacheList;
     group->prev->next = group->next;
     group->next->prev = group->prev;
     group->prev = (GroupLink*)-1;
     group->next = (GroupLink*)-1;
-    owner->buckets[group->bucketIndex].usedSize -= group->size;
+    owner->buckets[group->ListType].usedSize -= group->AllocSize;
 
-    if (group->state <= 1) {
-        GroupLink* head = (GroupLink*)&group->links;
-        for (GroupLink* link = group->links.next; link != head; link = link->next)
+    if (group->Type <= 1) {
+        GroupLink* head = (GroupLink*)&group->PrimitiveBatches;
+        for (GroupLink* link = group->PrimitiveBatches.next; link != head; link = link->next)
             link->parent = 0;
         head->prev = head;
         head->next = head;
     }
 
-    if (group->state == 0) {
-        void** groupSet = &group->owner->world->groupSet;
-        Group* self = this;
+    if (group->Type == 0) {
+        void** groupSet = &group->pCacheList->pCache->groupSet;
+        Scaleform_Render_MeshCacheItem* self = this;
         Scaleform_HashSetBase_RemoveAlt_MeshCacheItem(groupSet, &self);
-        for (uint32_t i = 0; i < group->memberCount; ++i) {
-            Member* member = group->members[i];
+        for (uint32_t i = 0; i < group->MeshCount; ++i) {
+            Member* member = group->pMeshes[i];
             if (member != pskipMesh)
                 Scaleform_RefCountImpl_AddRef(member);
         }
-        for (uint32_t i = 0; i < group->memberCount; ++i) {
-            Member* member = group->members[i];
+        for (uint32_t i = 0; i < group->MeshCount; ++i) {
+            Member* member = group->pMeshes[i];
             if (member != pskipMesh) {
                 SmallGroupList& groups = member->groups;
-                Group** data = groups.size > 2 ? groups.storage.heap : groups.storage.local;
+                Scaleform_Render_MeshCacheItem** data = groups.size > 2 ? groups.storage.heap : groups.storage.local;
                 for (uint64_t index = 0; index < groups.size; ++index) {
                     if (data[index] == this) {
                         data = groups.size > 2 ? groups.storage.heap : groups.storage.local;
-                        memmove_2(&data[index], &data[index + 1], (groups.size - index - 1) * sizeof(Group*));
+                        memmove_2(&data[index], &data[index + 1], (groups.size - index - 1) * sizeof(Scaleform_Render_MeshCacheItem*));
                         --groups.size;
                         if (groups.size == 2) {
-                            Group** heap = groups.storage.heap;
-                            Group** local = groups.storage.local;
+                            Scaleform_Render_MeshCacheItem** heap = groups.storage.heap;
+                            Scaleform_Render_MeshCacheItem** local = groups.storage.local;
                             local[0] = heap[0];
                             local[1] = heap[1];
                             Scaleform_Memory_pGlobalHeap->Free(heap);
@@ -1814,13 +1814,13 @@ void Group::Release(Member* pskipMesh, bool freeMemory)
                     member->listener->OnEvict(member);
             }
         }
-        for (uint32_t i = 0; i < group->memberCount; ++i) {
-            Member* member = group->members[i];
+        for (uint32_t i = 0; i < group->MeshCount; ++i) {
+            Member* member = group->pMeshes[i];
             if (member != pskipMesh)
                 Scaleform_RefCountImpl_Release(member);
         }
-    } else if (group->state == 1) {
-        Member* member = group->members[0];
+    } else if (group->Type == 1) {
+        Member* member = group->pMeshes[0];
         if (member != pskipMesh) {
             member->activeGroup = 0;
             if (member->listener)
@@ -1828,11 +1828,11 @@ void Group::Release(Member* pskipMesh, bool freeMemory)
         }
     }
 
-    group->state = 2;
+    group->Type = 2;
     if (freeMemory) {
-        if (group->data)
-            Scaleform_Render_Fence_Release(group->data);
-        group->data = 0;
+        if (group->GPUFence)
+            Scaleform_Render_Fence_Release(group->GPUFence);
+        group->GPUFence = 0;
         Scaleform_Memory_pGlobalHeap->Free(group);
     }
 }
@@ -1942,7 +1942,7 @@ public:
 struct Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Source
 {
     uint8_t unk00[0xb8];
-    void*   value; // 0xb8
+    void*   pCacheMeshItem; // 0xb8
 };
 
 // Reasoned: hands the source's value (0x08 -> 0xb8) to the target at 0x10.
@@ -1951,13 +1951,13 @@ struct Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Owner
     void Scaleform_Render_ComplexMeshVertexOutput_EndOutput();
 
     uint64_t               unk00;
-    Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Source* source; // 0x08
-    Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Target* target; // 0x10
+    Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Source* pMesh; // 0x08
+    Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Target* pCache; // 0x10
 };
 
 void Scaleform_Render_ComplexMeshVertexOutput_EndOutput_Owner::Scaleform_Render_ComplexMeshVertexOutput_EndOutput()
 {
-    target->PostUpdateMesh(source->value);
+    pCache->PostUpdateMesh(pMesh->pCacheMeshItem);
 }
 
 // @f4 0x14243d110  Scaleform/render/Render_MeshCache.cpp:470
@@ -1985,17 +1985,17 @@ struct Scaleform_Render_MeshVertexOutput_EndOutput_Owner
     void Scaleform_Render_MeshVertexOutput_EndOutput();
 
     uint64_t               unk00;
-    Scaleform_Render_MeshVertexOutput_EndOutput_Target* target; // 0x08
+    Scaleform_Render_MeshVertexOutput_EndOutput_Target* pCache; // 0x08
     uint8_t                unk10[0x28];
     uint8_t                flags;  // 0x38
     uint8_t                unk39[0x17];
-    void*                  value;  // 0x50
+    void*                  BatchData;  // 0x50
 };
 
 void Scaleform_Render_MeshVertexOutput_EndOutput_Owner::Scaleform_Render_MeshVertexOutput_EndOutput()
 {
     if (flags & 1)
-        target->PostUpdateMesh(value);
+        pCache->PostUpdateMesh(BatchData);
 }
 
 // @f4 0x14243d130  Scaleform/render/Render_MeshCache.cpp:287
@@ -2064,13 +2064,13 @@ namespace Scaleform
         class MeshCacheItem : public ListNode<MeshCacheItem>
         {
         public:
-            uint64_t unk10;
+            uint64_t pCacheList;
             uint64_t unk18;
             uint64_t unk20;
             uint64_t unk28;
             uint64_t unk30;
-            uint64_t unk38;
-            uint64_t unk40;
+            uint64_t pMeshes;
+            uint64_t AllocSize;
             uint64_t unk48;
             Fence* GPUFence;
         };
@@ -2166,13 +2166,13 @@ struct Drainer
 {
     bool Drain(QueueNode* queue, void* context, size_t limit);
 
-    Handler* handler;   // 00
+    Handler* pCache;   // 00
 };
 
 bool Drainer::Drain(QueueNode* queue, void* context, size_t limit)
 {
     while (queue->next != queue) {
-        if (handler->Evict(queue->next, context, 0) >= limit)
+        if (pCache->Evict(queue->next, context, 0) >= limit)
             return true;
     }
     return false;
@@ -2275,7 +2275,7 @@ struct Processor {
 };
 
 struct Owner {
-    Processor* processor;
+    Processor* pCache;
     char pad[0x78];
     void* listRootPrev;
     ListNode* first;
@@ -2296,7 +2296,7 @@ bool Scaleform_Render_MeshCacheListSet_EvictPendingFree(Owner* self, void* a, bo
             if (node->fence->valid && node->fence->impl)
                 node->fence->impl->WaitFence(Fence_Vertex);
         }
-        self->processor->Process(node, a, 0);
+        self->pCache->Process(node, a, 0);
         node = next;
     }
     return false;
@@ -2314,10 +2314,10 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint32_t unk40;
+    uint64_t StagingBufferSize;
+    uint64_t StagingBufferOffset;
+    uint64_t StagingBufferIndexOffset;
+    uint32_t PinCount;
     unsigned VertexCount;   // 44
     unsigned IndexCount;    // 48
 };
@@ -2334,9 +2334,9 @@ public:
 };
 class Mesh : public MeshBase {
 public:
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pRenderer2D;
+    uint64_t pProvider;
+    uint64_t pScale9Grid;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
@@ -2351,11 +2351,11 @@ public:
     static MeshCacheItem* FindMeshSourceBatch(Mesh* pmesh, unsigned* pprevVertexCount, unsigned* pprevIndexCount, MeshCacheItem* pskipBatch);
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pCacheList;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint32_t unk30;
+    uint32_t HashKey;
     unsigned MeshCount;      // 34
     MeshBase** pMeshes;      // 38
 };
@@ -2496,7 +2496,7 @@ public:
     char pad2[0x58 - 0x44];
     MeshProvider* pProvider;
     char pad3[0x98 - 0x60];
-    unsigned MeshGenFlags;
+    unsigned MGFlags;
     unsigned pad4;
     struct
     {
@@ -2506,7 +2506,7 @@ public:
         MeshCacheItem* operator[](UPInt i) const { return Items[i]; }
     } CacheItems;
     MeshProvider* GetProvider() const { return pProvider; }
-    unsigned GetMeshGenFlags() const { return MeshGenFlags; }
+    unsigned GetMeshGenFlags() const { return MGFlags; }
 };
 
 struct MeshContent
@@ -2599,12 +2599,12 @@ namespace ns_Scaleform_Render_MeshCache_GetItemUseStatus {
 struct MeshCacheItem
 {
     uint8_t unknown000[0x18];
-    uint32_t unknown018;
+    uint32_t ListType;
 };
 
 uint32_t Scaleform_Render_MeshCache_GetItemUseStatus(void* object, const MeshCacheItem* item)
 {
-    switch (item->unknown018)
+    switch (item->ListType)
     {
     case 1:
         return Scaleform::Render::MUS_InUse;
@@ -2649,12 +2649,12 @@ struct MeshCacheItem
     int unk0c;
     int unk10;
     int unk14;
-    int unk18;
+    int ListType;
     int GetListType() const;
 };
 int MeshCacheItem::GetListType() const
 {
-    return unk18;
+    return ListType;
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_GetListType
 
@@ -2693,17 +2693,17 @@ int ComplexMeshVertexOutput::GetResult() const
 // @f4 0x14243d800  Scaleform/render/Render_MeshCache.cpp:398
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pCache;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
+    uint64_t pMesh;
+    uint64_t pSourceFormat;
+    uint64_t pSingleFormat;
+    uint64_t pBatchFormat;
+    unsigned char Result[0x4];
 };
 
 void* Scaleform_Render_MeshVertexOutput_GetResult(UnkObject* self) {
-    return &self->unk38;
+    return self->Result;
 }
 
 // @f4 0x14243d810  Scaleform/render/Render_MeshCache.h:688
@@ -2721,7 +2721,7 @@ class MeshCache;
 struct MeshCacheItem
 {
 	char pad00[0x10];
-	MeshCacheListSet* p10;
+	MeshCacheListSet* pCacheList;
     void GetUseStatus();
 };
 
@@ -2746,7 +2746,7 @@ public:
 
 void MeshCacheItem::GetUseStatus()
 {
-	p10->pCache->GetItemUseStatus(this);
+	pCacheList->pCache->GetItemUseStatus(this);
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_GetUseStatus
 
@@ -2810,13 +2810,13 @@ class MeshCache;
 struct MeshCacheItem
 {
 	char pad00[0x10];
-	MeshCacheListSet* p10;
+	MeshCacheListSet* pCacheList;
     void NotifyMeshRelease(unsigned __int64 auiArg1);
 };
 
 struct MeshCacheListSet
 {
-	MeshCache* p0;
+	MeshCache* pCache;
 };
 
 class MeshCache
@@ -2836,24 +2836,24 @@ public:
 
 void MeshCacheItem::NotifyMeshRelease(unsigned __int64 pmesh)
 {
-	p10->p0->Evict(this, 0, pmesh);
+	pCacheList->pCache->Evict(this, 0, pmesh);
 }
 }   // namespace ns_Scaleform_Render_MeshCacheItem_NotifyMeshRelease
 
 // @f4 0x14243d970  Scaleform/kernel/SF_RefCount.h:515
 struct Obj {
-    void* m_value;
+    void* pObject;
 };
 
-void Scaleform_Ptr_Scaleform_Render_Fence_NullWithoutRelease(Obj* self) { self->m_value = 0; }
+void Scaleform_Ptr_Scaleform_Render_Fence_NullWithoutRelease(Obj* self) { self->pObject = 0; }
 
 // @f4 0x14243d980  Scaleform/render/Render_MeshCache.h:377
 struct Scaleform_Render_MeshStagingBuffer_PinMesh_Item
 {
     uint8_t  unk00[0x28];
-    uint64_t size;  // 0x28
+    uint64_t StagingBufferSize;  // 0x28
     uint8_t  unk30[0x10];
-    uint32_t count; // 0x40
+    uint32_t PinCount; // 0x40
 };
 
 // Reasoned: counts an item, adding its size to the total the first time.
@@ -2862,14 +2862,14 @@ struct Scaleform_Render_MeshStagingBuffer_PinMesh_Total
     void Scaleform_Render_MeshStagingBuffer_PinMesh(Scaleform_Render_MeshStagingBuffer_PinMesh_Item* item);
 
     uint8_t  unk00[0x10];
-    uint64_t total; // 0x10
+    uint64_t TotalPinnedSize; // 0x10
 };
 
 void Scaleform_Render_MeshStagingBuffer_PinMesh_Total::Scaleform_Render_MeshStagingBuffer_PinMesh(Scaleform_Render_MeshStagingBuffer_PinMesh_Item* item)
 {
-    if (item->count == 0)
-        total += item->size;
-    ++item->count;
+    if (item->PinCount == 0)
+        TotalPinnedSize += item->StagingBufferSize;
+    ++item->PinCount;
 }
 
 // @f4 0x14243d9a0  Scaleform/render/Render_MeshCache.cpp:967
@@ -2887,20 +2887,20 @@ struct MeshCache;
 struct VertexOutput
 {
     const void* const* vtable;
-    ComplexMesh*       mesh;
-    MeshCache*         cache;
+    ComplexMesh*       pMesh;
+    MeshCache*         pCache;
     void*              fillData;
-    bool               waitForCache;
+    bool               WaitForCache;
     void*              reserved;
-    int32_t            status;
-    void*              resultMesh;
-    void*              resultBatch;
+    int32_t            AllocState;
+    void*              pVertexDataStart;
+    void*              pIndexDataStart;
 
     VertexOutput(MeshCache* ownerCache, ComplexMesh* sourceMesh, void* sourceFill, bool wait)
-        : mesh(sourceMesh), cache(ownerCache), fillData(sourceFill), waitForCache(wait)
+        : pMesh(sourceMesh), pCache(ownerCache), fillData(sourceFill), WaitForCache(wait)
     {
         vtable = &Scaleform_Render_ComplexMeshVertexOutput_vftable;
-        status = 4;
+        AllocState = 4;
     }
 };
 
@@ -2922,13 +2922,13 @@ struct PrimitiveFillManager
 struct ComplexMesh
 {
     uint8_t         header[0x58];
-    MeshProvider*   provider;
+    MeshProvider*   pProvider;
     uint8_t         pad60[0x98 - 0x60];
-    uint32_t        meshGenFlags;
+    uint32_t        MGFlags;
     uint8_t         pad9c[0xb0 - 0x9c];
     PrimitiveFillManager* fillDataHolder;
-    MeshCacheItem*  cacheItem;
-    bool            hasFailed;
+    MeshCacheItem*  pCacheMeshItem;
+    bool            AllocTooBig;
 };
 
 struct MeshCache
@@ -2939,19 +2939,19 @@ struct MeshCache
 
 bool MeshCache::PrepareComplexMesh(ComplexMesh* mesh, bool waitForCache)
 {
-    if (mesh && !mesh->hasFailed)
+    if (mesh && !mesh->AllocTooBig)
     {
-        if (!mesh->cacheItem)
+        if (!mesh->pCacheMeshItem)
         {
             VertexOutput out(this, mesh, mesh->fillDataHolder->pHAL, waitForCache);
-            mesh->provider->GetData(mesh, &out, mesh->meshGenFlags);
-            if (out.status == 0)
+            mesh->pProvider->GetData(mesh, &out, mesh->MGFlags);
+            if (out.AllocState == 0)
                 return false;
-            if (out.status != 3)
+            if (out.AllocState != 3)
                 return true;
         }
-        if (mesh->cacheItem)
-            MoveToCacheListFront(Scaleform::Render::MCL_InFlight, mesh->cacheItem);
+        if (mesh->pCacheMeshItem)
+            MoveToCacheListFront(Scaleform::Render::MCL_InFlight, mesh->pCacheMeshItem);
     }
     return true;
 }
@@ -3088,15 +3088,15 @@ void Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Render::MeshCacheItem*, 2>
 
 // @f4 0x14243dc00  Scaleform/render/render_containers.h:1261
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_MeshCacheItem {
-struct Object;
+struct Scaleform_Render_ArrayReserveLH_Mov;
 struct Object2;
 struct Object3;
 struct Object4;
 struct MemoryHeap;
 
-struct Object
+struct Scaleform_Render_ArrayReserveLH_Mov
 {
-    unsigned __int64 m0; // +0x0
+    unsigned __int64 Size; // +0x0
     unsigned char m8; // +0x8
 };
 
@@ -3138,11 +3138,11 @@ struct MemoryHeap
 extern MemoryHeap* __restrict Scaleform_Memory_pGlobalHeap;
 void memmove_2(Object3*, void*, unsigned __int64);
 
-void Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_MeshCacheItem(Object* apArg1, unsigned __int64 index)
+void Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_MeshCacheItem(Scaleform_Render_ArrayReserveLH_Mov* apArg1, unsigned __int64 index)
 {
     void* value2;
     Object2* value3;
-    if ((unsigned __int64)((unsigned __int64)apArg1->m0) > 2) {
+    if ((unsigned __int64)((unsigned __int64)apArg1->Size) > 2) {
         Object2* sub = (Object2*)&apArg1->m8;
         value2 = sub->m0;
         value3 = sub;
@@ -3151,9 +3151,9 @@ void Scaleform_Render_ArrayReserveLH_Mov_RemoveAt_MeshCacheItem(Object* apArg1, 
     }
     value3 = (Object2*)&apArg1->m8;
     Object3* sub2 = (Object3*)((uint8_t*)value2 + index * 8);
-    memmove_2(sub2, &sub2->m8, (apArg1->m0 - index) * 8 - 8);
-    --(*(__int64*)&apArg1->m0);
-    if ((unsigned __int64)(*(void**)&apArg1->m0) == 2)
+    memmove_2(sub2, &sub2->m8, (apArg1->Size - index) * 8 - 8);
+    --(*(__int64*)&apArg1->Size);
+    if ((unsigned __int64)(*(void**)&apArg1->Size) == 2)
     {
         Object4* value5 = value3->m0;
         value3->m0 = (Object4*)value3->m0->m0;
@@ -3195,18 +3195,18 @@ struct Mesh
     uint8_t sourceHeader[0x28];
     SubscriptionList activeSubscriptions;
     uint8_t ownerData[0x18];
-    MeshProvider* owner;
+    MeshProvider* pProvider;
     uint8_t sourceData[0x40];
-    SubscriptionList pendingSubscriptions;
+    SubscriptionList CacheItems;
 
     void Scaleform_Render_Mesh_RemoveMeshCacheItem(Subscription* subscription);
 };
 
 void Mesh::Scaleform_Render_Mesh_RemoveMeshCacheItem(Subscription* p)
 {
-    Scaleform_Render_ArrayReserveLH_Mov_Remove(&pendingSubscriptions, p);
-    if (!pendingSubscriptions.count && !activeSubscriptions.count && owner)
-        owner->OnEvict(this);
+    Scaleform_Render_ArrayReserveLH_Mov_Remove(&CacheItems, p);
+    if (!CacheItems.count && !activeSubscriptions.count && pProvider)
+        pProvider->OnEvict(this);
 }
 }   // namespace ns_Scaleform_Render_Mesh_RemoveMeshCacheItem
 
@@ -3333,31 +3333,31 @@ void MeshStagingBuffer::Reset()
 // @f4 0x14243ddd0  Scaleform/render/Render_MeshCache.cpp:875
 struct MeshGroup {
     uint8_t unk00[0x18];
-    uint32_t firstIndex;
+    uint32_t IndexOffset;
     uint8_t unk1c[0x1c];
 };
 
 struct MeshData {
     uint8_t unk00[0xf0];
-    MeshGroup* groups;
+    MeshGroup* FillRecords_Data_Data;
 };
 
 struct DynamicMesh {
     void Scaleform_Render_ComplexMeshVertexOutput_SetIndices(uint32_t group, uint32_t offset, const uint16_t* indices, uint32_t count);
 
     uint64_t unk00;
-    MeshData* data;
+    MeshData* pMesh;
     uint8_t unk10[0x20];
-    uint32_t mode;
+    uint32_t AllocState;
     uint32_t unk34;
-    uint64_t unk38;
-    uint16_t* indices;
+    uint64_t pVertexDataStart;
+    uint16_t* pIndexDataStart;
 };
 
 // Copies indices into the group's slice of the index buffer.
 void DynamicMesh::Scaleform_Render_ComplexMeshVertexOutput_SetIndices(uint32_t group, uint32_t offset, const uint16_t* source, uint32_t count) {
-    if (mode == 3) {
-        uint16_t* target = indices + (static_cast<size_t>(data->groups[group].firstIndex) + offset);
+    if (AllocState == 3) {
+        uint16_t* target = pIndexDataStart + (static_cast<size_t>(pMesh->FillRecords_Data_Data[group].IndexOffset) + offset);
         memcpy(target, source, static_cast<size_t>(count) * sizeof(uint16_t));
     }
 }
@@ -3674,7 +3674,7 @@ public:
 };
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // src: reasoned
 
-struct MeshArr {
+struct Scaleform_Render_ArrayReserveLH_Mov {
     unsigned long long Size;
     union {
         void* Data[2];
@@ -3682,9 +3682,9 @@ struct MeshArr {
     };
 };
 
-void** Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_MeshCacheItem(MeshArr* self, unsigned long long idx, void** old, unsigned long long oldSize, unsigned long long newCap);
+void** Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_MeshCacheItem(Scaleform_Render_ArrayReserveLH_Mov* self, unsigned long long idx, void** old, unsigned long long oldSize, unsigned long long newCap);
 
-void** Scaleform_Render_ArrayReserveLH_Mov_insertSpot_MeshCacheItem(MeshArr* self, unsigned long long index)
+void** Scaleform_Render_ArrayReserveLH_Mov_insertSpot_MeshCacheItem(Scaleform_Render_ArrayReserveLH_Mov* self, unsigned long long index)
 {
     unsigned long long n = self->Size;
     void** p;

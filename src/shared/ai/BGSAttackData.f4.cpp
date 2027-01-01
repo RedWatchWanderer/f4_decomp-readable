@@ -214,13 +214,13 @@ public:
 
     struct Iterator
     {
-        Iterator() : pEntry(0), pEnd(0) {}
-        Iterator(Entry* apEntry, Entry* apEnd) : pEntry(apEntry), pEnd(apEnd) {}
+        Iterator() : pCurr(0), pEnd(0) {}
+        Iterator(Entry* apEntry, Entry* apEnd) : pCurr(apEntry), pEnd(apEnd) {}
         Iterator& operator=(const Iterator& arIt)
         {
             if (this != &arIt)
             {
-                pEntry = arIt.pEntry;
+                pCurr = arIt.pCurr;
                 pEnd = arIt.pEnd;
             }
             return *this;
@@ -228,8 +228,8 @@ public:
         Iterator& operator++()
         {
             do
-                ++pEntry;
-            while (pEntry < pEnd && !pEntry->next);
+                ++pCurr;
+            while (pCurr < pEnd && !pCurr->next);
             return *this;
         }
         Iterator operator++(int)
@@ -239,7 +239,7 @@ public:
             return kOld;
         }
 
-        Entry* pEntry;
+        Entry* pCurr;
         Entry* pEnd;
     };
 
@@ -262,7 +262,7 @@ public:
 
     Iterator RemoveAtImpl(const Iterator& arIt)
     {
-        Entry* pEntry = arIt.pEntry;
+        Entry* pEntry = arIt.pCurr;
         Entry* pNext = pEntry;
         if (pEntry)
         {
@@ -431,11 +431,11 @@ void BGSAttackDataMap::InitItem(TESForm* apOwner)
     }
 
     BSTDefaultScatterTable<BSFixedString, NiPointer<BGSAttackData> >::Table::Iterator it = AttackDataMap.kTable.begin();
-    while (it.pEntry != AttackDataMap.kTable.end())
+    while (it.pCurr != AttackDataMap.kTable.end())
     {
         NiPointer<BGSAttackData> spdata;
-        if (it.pEntry)
-            spdata = it.pEntry->second;
+        if (it.pCurr)
+            spdata = it.pCurr->second;
         it++;
 
         if (spdata->Data.pAttackSpell)
@@ -488,11 +488,11 @@ void BGSAttackDataMap::InitItem(TESForm* apOwner)
     {
         NiPointer<BGSAttackDataMap> spdefaultAttackData(pDefaultDataRace->spAttackDataMap);
         BSTDefaultScatterTable<BSFixedString, NiPointer<BGSAttackData> >::Table::Iterator it2 = AttackDataMap.kTable.begin();
-        while (it2.pEntry != AttackDataMap.kTable.end())
+        while (it2.pCurr != AttackDataMap.kTable.end())
         {
             NiPointer<BGSAttackData> spdata;
-            if (it2.pEntry)
-                spdata = it2.pEntry->second;
+            if (it2.pCurr)
+                spdata = it2.pCurr->second;
             if (!spdefaultAttackData->HasAttackData(spdata->Event))
                 it2 = AttackDataMap.kTable.RemoveAtImpl(it2);
             else
@@ -502,11 +502,11 @@ void BGSAttackDataMap::InitItem(TESForm* apOwner)
         if (spdefaultAttackData->AttackDataMap.size() != AttackDataMap.size())
         {
             BSTDefaultScatterTable<BSFixedString, NiPointer<BGSAttackData> >::Table::Iterator it3 = spdefaultAttackData->AttackDataMap.kTable.begin();
-            while (it3.pEntry != spdefaultAttackData->AttackDataMap.kTable.end())
+            while (it3.pCurr != spdefaultAttackData->AttackDataMap.kTable.end())
             {
                 NiPointer<BGSAttackData> spdata;
-                if (it3.pEntry)
-                    spdata = it3.pEntry->second;
+                if (it3.pCurr)
+                    spdata = it3.pCurr->second;
                 it3++;
                 if (!HasAttackData(spdata->Event))
                     AttackDataMap.kTable.SetAtImpl(spdata->Event, spdata);

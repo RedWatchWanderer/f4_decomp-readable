@@ -68,20 +68,20 @@ struct ExporterInfoImpl;
 
 struct ExporterInfoImpl
 {
-    int m0; // +0x0
+    int SI_Format; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
-    unsigned short m18; // +0x18
+    void* SI_pPrefix; // +0x8
+    void* SI_pSWFName; // +0x10
+    unsigned short SI_Version; // +0x18
     uint8_t pad1a[0x2];
-    int m1c; // +0x1c
+    int SI_ExportFlags; // +0x1c
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
     unsigned char m28; // +0x28
     uint8_t pad29[0x7];
-    void* m30; // +0x30
-    void* m38; // +0x38
-    void* m40; // +0x40
+    void* CodeOffsets_Data_Data; // +0x30
+    void* CodeOffsets_Data_Size; // +0x38
+    void* CodeOffsets_Data_Policy; // +0x40
 };
 
 void Scaleform_String_ctor_SF_String_2(void*);
@@ -90,14 +90,14 @@ void* Scaleform_GFx_ExporterInfoImpl_ctor(ExporterInfoImpl* apArg1)
 {
     Scaleform_String_ctor_SF_String_2(&apArg1->m20);
     Scaleform_String_ctor_SF_String_2(&apArg1->m28);
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
-    apArg1->m40 = 0;
-    apArg1->m0 = 0;
-    apArg1->m10 = 0;
-    apArg1->m8 = 0;
-    apArg1->m1c = 0;
-    apArg1->m18 = 0;
+    apArg1->CodeOffsets_Data_Data = 0;
+    apArg1->CodeOffsets_Data_Size = 0;
+    apArg1->CodeOffsets_Data_Policy = 0;
+    apArg1->SI_Format = 0;
+    apArg1->SI_pSWFName = 0;
+    apArg1->SI_pPrefix = 0;
+    apArg1->SI_ExportFlags = 0;
+    apArg1->SI_Version = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_ExporterInfoImpl_ctor
@@ -300,10 +300,10 @@ struct LoadStates;
 struct LoaderTask
 {
     void* m0;
-    volatile int m8;
+    volatile int RefCount;
     uint8_t padc[0x4];
     int ThisTaskId;
-    volatile int m14;
+    volatile int CurrentState;
     void* pLoadStates;
 };
 
@@ -323,9 +323,9 @@ LoaderTask* Scaleform_GFx_LoaderTask_ctor(LoaderTask* apArg1, LoadStates* pls, i
 {
     (&apArg1->m0)[0] = Scaleform_RefCountImplCore_vftable;
     apArg1->ThisTaskId = id;
-    (&apArg1->m8)[0] = 1;
+    (&apArg1->RefCount)[0] = 1;
     (&apArg1->m0)[0] = Scaleform_GFx_Task_vftable;
-    apArg1->m14 = 0;
+    apArg1->CurrentState = 0;
     apArg1->m0 = Scaleform_GFx_LoaderTask_vftable;
     if (pls != 0)
     {
@@ -343,52 +343,52 @@ struct MovieHeaderData;
 
 struct MovieHeaderData
 {
-    int m0; // +0x0
-    unsigned int m4; // +0x4
+    int FileLength; // +0x0
+    unsigned int Version; // +0x4
     uint8_t pad8[0x8];
     void* m10; // +0x10
     void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
+    int FPS; // +0x20
+    int FrameCount; // +0x24
+    int SWFFlags; // +0x28
     uint8_t pad2c[0x4];
-    int m30; // +0x30
+    int mExporterInfo_SI_Format; // +0x30
     uint8_t pad34[0x4];
-    void* m38; // +0x38
-    void* m40; // +0x40
-    unsigned short m48; // +0x48
+    void* mExporterInfo_SI_pPrefix; // +0x38
+    void* mExporterInfo_SI_pSWFName; // +0x40
+    unsigned short mExporterInfo_SI_Version; // +0x48
     uint8_t pad4a[0x2];
-    int m4c; // +0x4c
+    int mExporterInfo_SI_ExportFlags; // +0x4c
     unsigned char m50; // +0x50
     uint8_t pad51[0x7];
     unsigned char m58; // +0x58
     uint8_t pad59[0x7];
-    void* m60; // +0x60
-    void* m68; // +0x68
-    void* m70; // +0x70
+    void* mExporterInfo_CodeOffsets_Data_Data; // +0x60
+    void* mExporterInfo_CodeOffsets_Data_Size; // +0x68
+    void* mExporterInfo_CodeOffsets_Data_Policy; // +0x70
 };
 
 void Scaleform_String_ctor_SF_String_2(void*);
 
 MovieHeaderData* Scaleform_GFx_MovieHeaderData_ctor(MovieHeaderData* apArg1)
 {
-    apArg1->m4 = 0xffffffff;
-    apArg1->m0 = 0;
+    apArg1->Version = 0xffffffff;
+    apArg1->FileLength = 0;
     apArg1->m10 = 0;
     apArg1->m18 = 0;
-    (&apArg1->m20)[0] = 0x3f800000;
-    apArg1->m28 = 0;
+    (&apArg1->FPS)[0] = 0x3f800000;
+    apArg1->SWFFlags = 0;
     Scaleform_String_ctor_SF_String_2(&apArg1->m50);
     Scaleform_String_ctor_SF_String_2(&apArg1->m58);
-    apArg1->m60 = 0;
-    apArg1->m68 = 0;
-    apArg1->m70 = 0;
-    apArg1->m30 = 0;
-    apArg1->m40 = 0;
-    apArg1->m38 = 0;
-    apArg1->m4c = 0;
-    apArg1->m48 = 0;
-    apArg1->m24 = 1;
+    apArg1->mExporterInfo_CodeOffsets_Data_Data = 0;
+    apArg1->mExporterInfo_CodeOffsets_Data_Size = 0;
+    apArg1->mExporterInfo_CodeOffsets_Data_Policy = 0;
+    apArg1->mExporterInfo_SI_Format = 0;
+    apArg1->mExporterInfo_SI_pSWFName = 0;
+    apArg1->mExporterInfo_SI_pPrefix = 0;
+    apArg1->mExporterInfo_SI_ExportFlags = 0;
+    apArg1->mExporterInfo_SI_Version = 0;
+    apArg1->FrameCount = 1;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_MovieHeaderData_ctor
@@ -529,8 +529,8 @@ private:
     };
 
     RefCountStorage RefCountBase;
-    TaskId Id;
-    volatile TaskState State;
+    TaskId ThisTaskId;
+    volatile TaskState CurrentState;
     Ptr<LoadStates> pLoadStates;
     Ptr<MovieDataDef> pDef;
     Ptr<MovieDefImpl> pDefImpl;
@@ -542,10 +542,10 @@ private:
 inline void MovieImageLoadTask::InitializeTask()
 {
     RefCountBase.DispatchTable = Scaleform_RefCountImplCore_vftable;
-    Id = Task_MovieImage;
+    ThisTaskId = Task_MovieImage;
     RefCountBase.RefCount = 1;
     RefCountBase.DispatchTable = Scaleform_GFx_Task_vftable;
-    State = State_Idle;
+    CurrentState = State_Idle;
 }
 
 // src: PC_PDB_2019 0x14212ac30
@@ -674,18 +674,18 @@ struct Block
     long refCount;
 };
 
-struct Owner
+struct Scaleform_StringLH_HashNode
 {
-    uint64_t tagged;
-    void* ptr;
+    uint64_t First;
+    void* Second;
 };
 
-void Scaleform_StringLH_HashNode_dtor_LoaderImpl(Owner* owner)
+void Scaleform_StringLH_HashNode_dtor_LoaderImpl(Scaleform_StringLH_HashNode* owner)
 {
-    if (owner->ptr != 0)
-        Scaleform_RefCountImpl_Release(owner->ptr);
+    if (owner->Second != 0)
+        Scaleform_RefCountImpl_Release(owner->Second);
 
-    Block* block = (Block*)(owner->tagged & ~(uint64_t)3);
+    Block* block = (Block*)(owner->First & ~(uint64_t)3);
     if (_InterlockedDecrement(&block->refCount) == 0)
         Scaleform_Memory_pGlobalHeap->Free(block);
 }
@@ -721,24 +721,24 @@ struct RefBlock {
 
 struct ExporterInfoImpl {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t SI_pPrefix;
+    uint64_t SI_pSWFName;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t Prefix;
+    uint64_t SWFName;
+    uint64_t CodeOffsets_Data_Data;
 };
 
 void Scaleform_GFx_ExporterInfoImpl_dtor(ExporterInfoImpl* object)
 {
-    if (object->unk30 != 0)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free((void*)object->unk30);
+    if (object->CodeOffsets_Data_Data != 0)
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free((void*)object->CodeOffsets_Data_Data);
 
-    RefBlock* block28 = (RefBlock*)(object->unk28 & ~(uint64_t)3);
+    RefBlock* block28 = (RefBlock*)(object->SWFName & ~(uint64_t)3);
     if (_InterlockedDecrement(&block28->refCount) == 0)
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(block28);
 
-    RefBlock* block20 = (RefBlock*)(object->unk20 & ~(uint64_t)3);
+    RefBlock* block20 = (RefBlock*)(object->Prefix & ~(uint64_t)3);
     if (_InterlockedDecrement(&block20->refCount) == 0)
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(block20);
 }
@@ -754,8 +754,8 @@ struct LoaderImpl
     uint8_t pad8[0x8];
     void* m10; // +0x10
     void* m18; // +0x18
-    void* m20; // +0x20
-    void* m28; // +0x28
+    void* pStateBag; // +0x20
+    void* pWeakResourceLib; // +0x28
     uint8_t pad30[0x10];
     unsigned char m40; // +0x40
     uint8_t pad41[0x2f];
@@ -781,13 +781,13 @@ void Scaleform_GFx_LoaderImpl_dtor(LoaderImpl* apArg1)
     Scaleform_GFx_LoaderImpl_CancelLoading(apArg1);
     Scaleform_HashSetBase_dtor_LoaderImpl(&apArg1->m70);
     Scaleform_Lock_dtor(&apArg1->m40);
-    if (apArg1->m28 != 0)
+    if (apArg1->pWeakResourceLib != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m28);
+        Scaleform_RefCountImpl_Release(apArg1->pWeakResourceLib);
     }
-    if (apArg1->m20 != 0)
+    if (apArg1->pStateBag != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m20);
+        Scaleform_RefCountImpl_Release(apArg1->pStateBag);
     }
     apArg1->m18 = Scaleform_GFx_LogBase_Scaleform_GFx_LoaderImpl_vftable;
     apArg1->m10 = Scaleform_GFx_StateBag_vftable;
@@ -863,10 +863,10 @@ struct RefObject {
 };
 
 struct ExporterInfoImpl {
-    char head[0x20];
-    uintptr_t mFirst;
-    uintptr_t mSecond;
-    void* mThird;
+    char SI[0x20];
+    uintptr_t Prefix;
+    uintptr_t SWFName;
+    void* CodeOffsets_Data_Data;
     char tail[0x10];
 };
 
@@ -885,15 +885,15 @@ struct MovieHeaderData {
 };
 
 MovieHeaderData::~MovieHeaderData() {
-    void* plain = mExporterInfo.mThird;
+    void* plain = mExporterInfo.CodeOffsets_Data_Data;
     if (plain)
         Scaleform_Memory_pGlobalHeap->Free(plain);
 
-    RefObject* second = reinterpret_cast<RefObject*>(mExporterInfo.mSecond & ~static_cast<uintptr_t>(3));
+    RefObject* second = reinterpret_cast<RefObject*>(mExporterInfo.SWFName & ~static_cast<uintptr_t>(3));
     if (_InterlockedDecrement(&second->RefCount) == 0)
         Scaleform_Memory_pGlobalHeap->Free(second);
 
-    RefObject* first = reinterpret_cast<RefObject*>(mExporterInfo.mFirst & ~static_cast<uintptr_t>(3));
+    RefObject* first = reinterpret_cast<RefObject*>(mExporterInfo.Prefix & ~static_cast<uintptr_t>(3));
     if (_InterlockedDecrement(&first->RefCount) == 0)
         Scaleform_Memory_pGlobalHeap->Free(first);
 }
@@ -1047,18 +1047,18 @@ SWFProcessInfo::~SWFProcessInfo()
 
 // @f4 0x14212b2c0  Scaleform/kernel/sf_array.h:807
 struct IntArray {
-    uint32_t* data;
-    uint64_t size;
+    uint32_t* Data_Data;
+    uint64_t Data_Size;
 };
 
 void Scaleform_ArrayData_Resize_ulong(IntArray* dest, uint64_t count);
 
 IntArray* Scaleform_Array_operator_assign(IntArray* dest, IntArray* source)
 {
-    Scaleform_ArrayData_Resize_ulong(dest, source->size);
+    Scaleform_ArrayData_Resize_ulong(dest, source->Data_Size);
 
-    for (uint64_t i = 0; i < dest->size; ++i) {
-        dest->data[i] = source->data[i];
+    for (uint64_t i = 0; i < dest->Data_Size; ++i) {
+        dest->Data_Data[i] = source->Data_Data[i];
     }
 
     return dest;
@@ -1106,27 +1106,27 @@ ArrayBase<ArrayData<unsigned long, AllocatorGH<unsigned long, 2>, ArrayDefaultPo
 
 // @f4 0x14212b370  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl {
-struct Object;
+struct Scaleform_Ptr_Scaleform_File;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_File
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl(Scaleform_Ptr_Scaleform_File* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_File_operator_assign_GFx_LoaderImpl
@@ -1139,15 +1139,15 @@ struct RefTarget {
 };
 
 struct RefHolder {
-    RefTarget* target;
+    RefTarget* pObject;
 };
 
 RefHolder* Scaleform_Ptr_Scaleform_Render_ImageSource_operator_assign(RefHolder* holder, RefTarget* value)
 {
-    RefTarget* current = holder->target;
+    RefTarget* current = holder->pObject;
     if (current)
         current->Release();
-    holder->target = value;
+    holder->pObject = value;
     return holder;
 }
 
@@ -1186,54 +1186,54 @@ namespace Scaleform
 
 // @f4 0x14212b430  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign_GFx_LoaderImpl_2 {
-struct Object;
+struct Scaleform_Ptr_Scaleform_GFx_LoadProcess;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_GFx_LoadProcess
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign(Scaleform_Ptr_Scaleform_GFx_LoadProcess* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_LoadProcess_operator_assign_GFx_LoaderImpl_2
 
 // @f4 0x14212b470  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_operator_assign {
-struct Object;
+struct Scaleform_Ptr_Scaleform_GFx_MovieBindProcess;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_GFx_MovieBindProcess
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_operator_assign(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_operator_assign(Scaleform_Ptr_Scaleform_GFx_MovieBindProcess* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_operator_assign
@@ -1273,27 +1273,27 @@ namespace Scaleform
 
 // @f4 0x14212b4f0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign_GFx_LoaderImpl_2 {
-struct Object;
+struct Scaleform_Ptr_Scaleform_GFx_MovieDataDef;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_GFx_MovieDataDef
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_Resource_AddRef(void*, void*);
 void Scaleform_GFx_Resource_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign(Scaleform_Ptr_Scaleform_GFx_MovieDataDef* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_GFx_Resource_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_GFx_Resource_Release(apArg1->m0);
+        Scaleform_GFx_Resource_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_operator_assign_GFx_LoaderImpl_2
@@ -1426,14 +1426,14 @@ void* Scaleform_RefCountBase_Scaleform_GFx_Task_2_scalar_deleting_dtor(void* apA
 
 // @f4 0x14212b880
 namespace ns_Scaleform_StringLH_HashNode_scalar_deleting_dtor_LoaderImpl {
-struct Object;
+struct Scaleform_StringLH_HashNode;
 struct Object2;
 struct MemoryHeap;
 
-struct Object
+struct Scaleform_StringLH_HashNode
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* First; // +0x0
+    void* Second; // +0x8
 };
 
 struct Object2
@@ -1464,13 +1464,13 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
-void* Scaleform_StringLH_HashNode_scalar_deleting_dtor_Ptr(Object* apArg1, int apArg2)
+void* Scaleform_StringLH_HashNode_scalar_deleting_dtor_Ptr(Scaleform_StringLH_HashNode* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->Second != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m8, apArg2);
+        Scaleform_RefCountImpl_Release(apArg1->Second, apArg2);
     }
-    Object2* sub = (Object2*)(((unsigned __int64)apArg1->m0) & 0xfffffffffffffffc);
+    Object2* sub = (Object2*)(((unsigned __int64)apArg1->First) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
         Scaleform_Memory_pGlobalHeap->Free(sub);
@@ -1534,7 +1534,7 @@ struct LoaderTask
 struct LoadStates
 {
     uint8_t pad0[0x60];
-    void* m60; // +0x60
+    void* pLoaderImpl; // +0x60
 };
 
 struct MemoryHeap
@@ -1564,7 +1564,7 @@ void Scaleform_GFx_LoaderImpl_UnRegisterLoadProcess(void*, void*);
 void* Scaleform_GFx_LoaderTask_scalar_deleting_dtor(LoaderTask* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_LoaderTask_vftable;
-    Scaleform_GFx_LoaderImpl_UnRegisterLoadProcess(apArg1->pLoadStates->m60, apArg1);
+    Scaleform_GFx_LoaderImpl_UnRegisterLoadProcess(apArg1->pLoadStates->pLoaderImpl, apArg1);
     if (apArg1->pLoadStates != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->pLoadStates);
@@ -2084,29 +2084,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_ulong_AllocatorGH(Object* object)
+void Scaleform_ArrayBase_Clear_ulong_AllocatorGH(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_ulong_AllocatorGH
 
@@ -2144,29 +2144,29 @@ struct DataDesc
     long RefCount;
 };
 
-struct Handle
+struct Scaleform_HashsetCachedNodeEntry
 {
-    uint64_t marker;
-    uint64_t unk08;
-    DataDesc* block;
-    void* child;
+    uint64_t NextInChain;
+    uint64_t HashValue;
+    DataDesc* Value_First;
+    void* Value_Second;
 };
 
 extern Object* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 
-void Scaleform_HashsetCachedNodeEntry_Clear_LoaderImpl(Handle* handle)
+void Scaleform_HashsetCachedNodeEntry_Clear_LoaderImpl(Scaleform_HashsetCachedNodeEntry* handle)
 {
-    void* child = handle->child;
+    void* child = handle->Value_Second;
     if (child != 0)
         Scaleform_RefCountImpl_Release(child);
 
-    DataDesc* block = (DataDesc*)((uintptr_t)handle->block & 0xfffffffffffffffc);
+    DataDesc* block = (DataDesc*)((uintptr_t)handle->Value_First & 0xfffffffffffffffc);
     if (_InterlockedDecrement(&block->RefCount) == 0)
         (*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap))->vtbl->unk60((*reinterpret_cast<MemoryManager**>(&Scaleform_Memory_pGlobalHeap)), block);
 
-    handle->marker = 0xfffffffffffffffe;
+    handle->NextInChain = 0xfffffffffffffffe;
 }
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_Clear_LoaderImpl
 
@@ -2411,25 +2411,25 @@ struct ExporterInfo {
     char pad04[0x14];
     unsigned short Version; // +0x18
     unsigned short pad1a;
-    unsigned int Flags; // +0x1c
+    unsigned int ExportFlags; // +0x1c
 };
 
 struct HeaderInfo {
     char pad00[4];
     unsigned int Version; // +0x04
     char pad08[8];
-    float X1; // +0x10
-    float Y1; // +0x14
-    float X2; // +0x18
-    float Y2; // +0x1c
+    float FrameRect_x1; // +0x10
+    float FrameRect_y1; // +0x14
+    float FrameRect_x2; // +0x18
+    float FrameRect_y2; // +0x1c
     float FPS; // +0x20
     unsigned int FrameCount; // +0x24
-    unsigned int Flags; // +0x28
+    unsigned int SWFFlags; // +0x28
     unsigned int pad2c;
-    ExporterInfo ExpInfo; // +0x30
+    ExporterInfo mExporterInfo_SI; // +0x30
 
     const ExporterInfo* GetExporterInfo() const {
-        return ExpInfo.Format ? &ExpInfo : 0;
+        return mExporterInfo_SI.Format ? &mExporterInfo_SI : 0;
     }
 
     void GetMovieInfo(MovieInfo* pinfo) const;
@@ -2437,15 +2437,15 @@ struct HeaderInfo {
 
 void HeaderInfo::GetMovieInfo(MovieInfo* pinfo) const {
     pinfo->Version = Version;
-    pinfo->Flags = Flags;
+    pinfo->Flags = SWFFlags;
     pinfo->FPS = FPS;
     pinfo->FrameCount = FrameCount;
-    pinfo->Width = static_cast<int>((X2 - X1) / 20.0f + 0.5f);
-    pinfo->Height = static_cast<int>((Y2 - Y1) / 20.0f + 0.5f);
+    pinfo->Width = static_cast<int>((FrameRect_x2 - FrameRect_x1) / 20.0f + 0.5f);
+    pinfo->Height = static_cast<int>((FrameRect_y2 - FrameRect_y1) / 20.0f + 0.5f);
     const ExporterInfo* pei = GetExporterInfo();
     if (pei) {
         pinfo->ExporterVersion = pei->Version;
-        pinfo->ExporterFlags = pei->Flags;
+        pinfo->ExporterFlags = pei->ExportFlags;
     } else {
         pinfo->ExporterVersion = 0;
         pinfo->ExporterFlags = 0;
@@ -2456,12 +2456,12 @@ void HeaderInfo::GetMovieInfo(MovieInfo* pinfo) const {
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageResource_GetPtr {
 struct Obj
 {
-    __int64 f;
+    __int64 pObject;
 };
 
 __int64 Scaleform_Ptr_Scaleform_GFx_ImageResource_GetPtr(Obj* p)
 {
-    return p->f;
+    return p->pObject;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ImageResource_GetPtr
 
@@ -2492,15 +2492,15 @@ template GFx::MovieDataDef* Ptr<GFx::MovieDataDef>::GetPtr() const;
 
 // @f4 0x14212dbe0  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetPtr {
-struct Obj
+struct Scaleform_Ptr_Scaleform_GFx_MovieBindProcess
 {
-    void* f;
+    void* pObject;
     void* Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetPtr();
 };
 
-void* Obj::Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetPtr()
+void* Scaleform_Ptr_Scaleform_GFx_MovieBindProcess::Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetPtr()
 {
-    return f;
+    return pObject;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetPtr
 
@@ -2508,26 +2508,26 @@ void* Obj::Scaleform_Ptr_Scaleform_GFx_MovieBindProcess_GetPtr()
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_GetPtr {
 struct Obj
 {
-    __int64 f;
+    __int64 pObject;
 };
 
 __int64 Scaleform_Ptr_Scaleform_GFx_MovieDataDef_GetPtr(Obj* p)
 {
-    return p->f;
+    return p->pObject;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDataDef_GetPtr
 
 // @f4 0x14212dc00  Scaleform/kernel/SF_RefCount.h:530
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_GetPtr {
-struct Obj
+struct Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib
 {
-    void* f;
+    void* pObject;
     void* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_GetPtr();
 };
 
-void* Obj::Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_GetPtr()
+void* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib::Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_GetPtr()
 {
-    return f;
+    return pObject;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_GetPtr
 
@@ -2609,12 +2609,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *Scaleform_ArrayBase_GetSize_ulong();
 
-    void *form;
+    void *Data_Size;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_ulong()
 {
-    return form;
+    return Data_Size;
 }
 
 // @f4 0x14212dc50  Scaleform/kernel/sf_hash.h:406
@@ -2657,14 +2657,14 @@ public:
 	class TableType
 	{
 	public:
-		unsigned __int64 Size;   // +0
+		unsigned __int64 EntryCount;   // +0
 	};
 
 	unsigned __int64 GetSize() const
 	{
 		if (!pTable)
 			return 0;
-		return pTable->Size;
+		return pTable->EntryCount;
 	}
 
 	TableType* pTable;   // +0
@@ -2701,18 +2701,18 @@ uint8_t* Scaleform_GFx_LoaderImpl_GetStateBagImpl(Target* object)
 struct Inner
 {
     uint8_t unk00[0xF0];
-    uint32_t value;
+    uint32_t TagCount;
 };
 
 struct Outer
 {
     uint8_t unk00[0x40];
-    Inner* inner;
+    Inner* pData;
 };
 
 uint32_t Scaleform_GFx_MovieDataDef_GetTagCount(Outer* self)
 {
-    return self->inner->value;
+    return self->pData->TagCount;
 }
 
 // @f4 0x14212dc80  Scaleform/gfx/GFx_MovieDef.h:1645
@@ -3757,10 +3757,10 @@ public:
 
 private:
     FileTypeConstants::FileFormatType Format;
-    uint64_t PrefixSize;
-    uint64_t SWFNameSize;
+    uint64_t SI_pPrefix;
+    uint64_t SI_pSWFName;
     unsigned short Version;
-    unsigned int Flags;
+    unsigned int SI_ExportFlags;
     String Prefix;
     String SWFName;
     Array<unsigned long, 2, ArrayDefaultPolicy> CodeOffsets;
@@ -3773,9 +3773,9 @@ void ExporterInfoImpl::SetData(unsigned short version, FileTypeConstants::FileFo
     Format = format;
     Prefix = pprefix ? pprefix : "";
     SWFName = pname ? pname : "";
-    SWFNameSize = (SWFName.Size & ~3ull) + 12;
-    PrefixSize = (Prefix.Size & ~3ull) + 12;
-    Flags = flags;
+    SI_pSWFName = (SWFName.Size & ~3ull) + 12;
+    SI_pPrefix = (Prefix.Size & ~3ull) + 12;
+    SI_ExportFlags = flags;
     if (codeOffsets) {
         CodeOffsets.Data.Resize(codeOffsets->Data.Size);
         for (uint64_t i = 0; i < CodeOffsets.Data.Size; ++i)
@@ -3846,7 +3846,7 @@ public:
     {
     public:
         char pad08[0x20];
-        Render::Ptr<Render::ImageBase> pOther;      // 0x28 in delegate (0x48 in resource)
+        Render::Ptr<Render::ImageBase> pImage;      // 0x28 in delegate (0x48 in resource)
     };
 
     void SetImageSource(Render::ImageSource* pimageSrc);
@@ -3863,7 +3863,7 @@ void ImageResource::SetImageSource(Render::ImageSource* pimageSrc)
     if (pImage && pImage != &Delegate)
         pImage->Release();
     pImage = pimageSrc;
-    Delegate.pOther = 0;
+    Delegate.pImage = 0;
     if (pImage)
         pImage->AddRef();
 }

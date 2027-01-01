@@ -247,9 +247,9 @@ inline PSysCtlrModifier* const& GetNext(PSysCtlrModifierNode*& position)
 struct PSysCtlrSystem {
     void* vtable;
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
     void* unk028;
     void* unk030;
     void* unk038;
@@ -332,10 +332,10 @@ struct NiPSysAirFieldAirFrictionCtlrView {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    const char* modifierName;  // 50
+    void* m_pkTarget;
+    void* m_spNext;
+    void* m_spInterpolator;
+    const char* m_kModifierName;  // 50
 };
 
 bool NiPSysModifierCtlr_InterpTargetIsCorrectType(NiPSysAirFieldAirFrictionCtlrView* controller, PSysCtlrSystem* target);  // NiPSysModifierCtlr::InterpTargetIsCorrectType (base)
@@ -347,7 +347,7 @@ bool InterpTargetIsCorrectType(NiPSysAirFieldAirFrictionCtlrView* controller, PS
     if (!NiPSysModifierCtlr_InterpTargetIsCorrectType(controller, pkTarget)) {
         return false;
     }
-    PSysCtlrModifier* modifier = GetModifierByName(pkTarget, controller->modifierName);
+    PSysCtlrModifier* modifier = GetModifierByName(pkTarget, controller->m_kModifierName);
     if (!modifier) {
         return false;
     }

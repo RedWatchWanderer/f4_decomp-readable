@@ -8,14 +8,14 @@
 // shared headers' source tree, only the needed fields are reproduced here.
 struct BSEffectShaderMaterial {
     char base[0x38];
-    float kFalloffDataR;
-    float kFalloffDataG;
-    float kFalloffDataB;
-    float kFalloffDataA;
-    float kBaseColorR;
-    float kBaseColorG;
-    float kBaseColorB;
-    float kBaseColorA;
+    float kFalloffData_r;
+    float kFalloffData_g;
+    float kFalloffData_b;
+    float kFalloffData_a;
+    float kBaseColor_r;
+    float kBaseColor_g;
+    float kBaseColor_b;
+    float kBaseColor_a;
     char textures[0x28];
     float fSoftFalloffDepth;
     float fBaseColorScale;
@@ -32,15 +32,15 @@ struct BSEffectShaderMaterial {
 
 bool BSEffectShaderMaterial_DoIsCopy(const BSEffectShaderMaterial* a, const BSEffectShaderMaterial* apMaterial)
 {
-    return fabsf(a->kFalloffDataR - apMaterial->kFalloffDataR) < 0.001f
-        && fabsf(a->kFalloffDataG - apMaterial->kFalloffDataG) < 0.001f
-        && fabsf(a->kFalloffDataB - apMaterial->kFalloffDataB) < 0.001f
-        && fabsf(a->kFalloffDataA - apMaterial->kFalloffDataA) < 0.001f
+    return fabsf(a->kFalloffData_r - apMaterial->kFalloffData_r) < 0.001f
+        && fabsf(a->kFalloffData_g - apMaterial->kFalloffData_g) < 0.001f
+        && fabsf(a->kFalloffData_b - apMaterial->kFalloffData_b) < 0.001f
+        && fabsf(a->kFalloffData_a - apMaterial->kFalloffData_a) < 0.001f
         && fabsf(a->fSoftFalloffDepth - apMaterial->fSoftFalloffDepth) <= 0.001f
-        && fabsf(a->kBaseColorR - apMaterial->kBaseColorR) < 0.001f
-        && fabsf(a->kBaseColorG - apMaterial->kBaseColorG) < 0.001f
-        && fabsf(a->kBaseColorB - apMaterial->kBaseColorB) < 0.001f
-        && fabsf(a->kBaseColorA - apMaterial->kBaseColorA) < 0.001f
+        && fabsf(a->kBaseColor_r - apMaterial->kBaseColor_r) < 0.001f
+        && fabsf(a->kBaseColor_g - apMaterial->kBaseColor_g) < 0.001f
+        && fabsf(a->kBaseColor_b - apMaterial->kBaseColor_b) < 0.001f
+        && fabsf(a->kBaseColor_a - apMaterial->kBaseColor_a) < 0.001f
         && fabsf(a->fBaseColorScale - apMaterial->fBaseColorScale) <= 0.001f
         && a->ucTextureClampMode == apMaterial->ucTextureClampMode
         && a->ucLightingInfluence == apMaterial->ucLightingInfluence

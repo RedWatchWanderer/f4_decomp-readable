@@ -183,15 +183,15 @@ public:
     // BSTSmartPointer<BSCombinedTriShape::TextureFileNameArray, BSTSmartPointerIntrusiveRefCount>.
     class TextureFileNameArrayPtr {
     public:
-        TextureFileNameArrayPtr() : pObject(nullptr) {}
+        TextureFileNameArrayPtr() : pPtr(nullptr) {}
         TextureFileNameArrayPtr& operator=(TextureFileNameArray* apObject)
         {
-            TextureFileNameArray* pold = pObject;
+            TextureFileNameArray* pold = pPtr;
             if (apObject != pold) {
                 if (apObject) {
                     apObject->IncRef();
                 }
-                pObject = apObject;
+                pPtr = apObject;
                 if (pold && pold->DecRef() == 0) {
                     delete pold;
                 }
@@ -199,7 +199,7 @@ public:
             return *this;
         }
 
-        TextureFileNameArray* pObject;
+        TextureFileNameArray* pPtr;
     };
 
     // BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>.
@@ -377,13 +377,13 @@ namespace BSCombinedTriShapeUtil
 {
     struct CombineObjectsMaterialHandle
     {
-        volatile long iRefCount;
-        void* pData;
+        volatile long uiRefCount;
+        void* Data;
 
         void DecRef() throw()
         {
-            if (_InterlockedDecrement(&iRefCount) == 0 && pData)
-                MemoryManagerFree(pData, true);
+            if (_InterlockedDecrement(&uiRefCount) == 0 && Data)
+                MemoryManagerFree(Data, true);
         }
     };
 }

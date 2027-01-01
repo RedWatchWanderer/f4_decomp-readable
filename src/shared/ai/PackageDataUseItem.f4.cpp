@@ -15,11 +15,11 @@ class TESUseItemPackageData : public TESPackageData {
 public:
     virtual ~TESUseItemPackageData();
 
-    PackageLocation* owned;
+    PackageLocation* pSearchLocation;
 };
 
 // src: RTTI (TESUseItemPackageData vtable, then the TESPackageData base's)
 TESUseItemPackageData::~TESUseItemPackageData()
 {
-    delete owned;
+    delete pSearchLocation;
 }

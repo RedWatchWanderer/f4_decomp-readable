@@ -129,7 +129,7 @@ public:
     static bhkNPCollisionObject* Getbhk(const hknpBody& arBody);
 
     uint8_t unk00[0x10];
-    NiAVObject* pSceneObject;
+    NiAVObject* m_pkSceneObject;
 };
 
 class BSTSmallArrayHeapAllocatorCore
@@ -183,25 +183,25 @@ uint32_t AddUnique(BSTArray<T, Allocator>& arArray, const T& arItem);
 class BSPrecisionTimeStamp
 {
 public:
-    BSPrecisionTimeStamp() : iTime(BSPrecisionTimer::GetTimer()) {}
-    void Reset() { iTime = BSPrecisionTimer::GetTimer(); }
+    BSPrecisionTimeStamp() : iTimeStamp(BSPrecisionTimer::GetTimer()) {}
+    void Reset() { iTimeStamp = BSPrecisionTimer::GetTimer(); }
     float ElapsedTime() const;
 
-    int64_t iTime;
+    int64_t iTimeStamp;
 };
 
 namespace ActiveTriggers
 {
     struct TrapTriggerInfo
     {
-        TrapTriggerInfo(BSPointerHandle<TESObjectREFR> ahTrap, BSPointerHandle<TESObjectREFR> ahTriggered) : hTrap(ahTrap), hTriggered(ahTriggered)
+        TrapTriggerInfo(BSPointerHandle<TESObjectREFR> ahTrap, BSPointerHandle<TESObjectREFR> ahTriggered) : hTriggerRef(ahTrap), hHitRef(ahTriggered)
         {
             Timer.Reset();
         }
 
-        BSPointerHandle<TESObjectREFR> hTrap;
-        BSPointerHandle<TESObjectREFR> hTriggered;
-        BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4> > Bodies;
+        BSPointerHandle<TESObjectREFR> hTriggerRef;
+        BSPointerHandle<TESObjectREFR> hHitRef;
+        BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4> > HitBodiesA;
         BSPrecisionTimeStamp Timer;
     };
 
@@ -230,7 +230,7 @@ class BGSDestructibleObjectForm
 public:
     struct Data
     {
-        uint32_t uiHealth;
+        uint32_t iHealth;
         uint8_t cNumStages;
         uint8_t cFlags;
     };
@@ -265,7 +265,7 @@ void ActiveTriggers::BodyInTrigger(const hknpBody& arHitBody, NiPointer<TESObjec
     bhkNPCollisionObject* pcolObj = bhkNPCollisionObject::Getbhk(arHitBody);
     if (!pcolObj)
         return;
-    TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(pcolObj->pSceneObject);
+    TESObjectREFR* pref = TESObjectREFR::FindReferenceFor3D(pcolObj->m_pkSceneObject);
     if (!pref)
         return;
     if (arspTriggerRef->pObjectReference->formType == 0x1b && !TESObjectACTI::GetCanInteract(*pref, *arspTriggerRef))
@@ -299,7 +299,7 @@ void ActiveTriggers::BodyInTrigger(const hknpBody& arHitBody, NiPointer<TESObjec
 
     if (uiindex != (uint32_t)-1)
     {
-        AddUnique(pinfos[uiindex].Bodies, arHitBody.m_id);
+        AddUnique(pinfos[uiindex].HitBodiesA, arHitBody.m_id);
         const float fdelay = fTriggerEventDelayMS.uValue.f;
         if (ActiveTriggers_ActiveTriggersA[uiindex].Timer.ElapsedTime() > fdelay)
         {
@@ -313,7 +313,7 @@ void ActiveTriggers::BodyInTrigger(const hknpBody& arHitBody, NiPointer<TESObjec
     }
     else
     {
-        temp.Bodies.Add(arHitBody.m_id);
+        temp.HitBodiesA.Add(arHitBody.m_id);
         ActiveTriggers_ActiveTriggersA.Add(temp);
         if (pactor && pactor == TESObjectREFR_pPlayerRefr)
         {
@@ -330,7 +330,7 @@ void ActiveTriggers::BodyInTrigger(const hknpBody& arHitBody, NiPointer<TESObjec
         {
             BGSDestructibleObjectForm* pdestruct = BGSDestructibleObjectForm::GetDestructionForm(arspTriggerRef->GetObjectReference());
             if (pdestruct && pdestruct->pData && (pdestruct->pData->cFlags & 2) > 0)
-                TaskQueueInterface_pInstance->QueueScriptFunctionCall(0x116c, arspTriggerRef, (double)(float)pdestruct->pData->uiHealth);
+                TaskQueueInterface_pInstance->QueueScriptFunctionCall(0x116c, arspTriggerRef, (double)(float)pdestruct->pData->iHealth);
         }
     }
 }

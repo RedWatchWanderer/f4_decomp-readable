@@ -118,10 +118,10 @@ public:
     static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0x10, true); }
 
     void SetSelectiveUpdate() { m_uFlags |= SELECTIVE_UPDATE; }
-    void SetScale(float fScale) { m_fLocalScale = fabs(fScale); }
+    void SetScale(float fScale) { m_kLocal_m_fScale = fabs(fScale); }
 
     unsigned char pad010[0x5c];
-    float m_fLocalScale;             // +0x6c (m_kLocal.m_fScale)
+    float m_kLocal_m_fScale;             // +0x6c (m_kLocal.m_fScale)
     unsigned char pad070[0x98];
     unsigned __int64 m_uFlags;       // +0x108
 };

@@ -104,14 +104,14 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x164];
-	unsigned int u164;
-	unsigned int u168;
-	unsigned int u16c;
-	unsigned int u170;
-	unsigned int u174;
-	unsigned int u178;
-	unsigned short u17c;
-	unsigned char u17e;
+	unsigned int GroundLocation_x;
+	unsigned int GroundLocation_y;
+	unsigned int GroundLocation_z;
+	unsigned int eLandingType;
+	unsigned int SearchRadius;
+	unsigned int SphereRadius;
+	unsigned short MaxSearchAttempts;
+	unsigned char bSearchOverrideGoalAngle;
 };
 
 struct Arg1
@@ -131,14 +131,14 @@ void PathingRequestFly_CopyTo();
 
 void PathingRequestFlyLand_CopyTo(Object* apThis, Arg1* apArg1)
 {
-	apArg1->u164 = apThis->u164;
-	apArg1->u168 = apThis->u168;
-	apArg1->u16c = apThis->u16c;
-	apArg1->u170 = apThis->u170;
-	apArg1->u174 = apThis->u174;
-	apArg1->u178 = apThis->u178;
-	apArg1->u17c = (unsigned short)apThis->u17c;
-	apArg1->u17e = (unsigned char)apThis->u17e;
+	apArg1->u164 = apThis->GroundLocation_x;
+	apArg1->u168 = apThis->GroundLocation_y;
+	apArg1->u16c = apThis->GroundLocation_z;
+	apArg1->u170 = apThis->eLandingType;
+	apArg1->u174 = apThis->SearchRadius;
+	apArg1->u178 = apThis->SphereRadius;
+	apArg1->u17c = (unsigned short)apThis->MaxSearchAttempts;
+	apArg1->u17e = (unsigned char)apThis->bSearchOverrideGoalAngle;
 	PathingRequestFly_CopyTo();
 }
 
@@ -200,11 +200,11 @@ struct PackageData {
     float x;
     float y;
     float z;
-    uint32_t count;
-    float minRange;
-    float maxRange;
+    uint32_t eLandingType;
+    float SearchRadius;
+    float SphereRadius;
     uint16_t flags;
-    uint8_t type;
+    uint8_t bSearchOverrideGoalAngle;
 };
 
 // Saves the package data including the target's form ID.
@@ -213,11 +213,11 @@ void PackageData::PathingRequestFlyLand_Write(SaveStream* stream) {
     stream->WriteFloat(x);
     stream->WriteFloat(y);
     stream->WriteFloat(z);
-    stream->WriteUInt32(count);
-    stream->WriteFloat(minRange);
-    stream->WriteFloat(maxRange);
+    stream->WriteUInt32(eLandingType);
+    stream->WriteFloat(SearchRadius);
+    stream->WriteFloat(SphereRadius);
     stream->WriteUInt16(flags);
-    stream->WriteUInt8(type);
+    stream->WriteUInt8(bSearchOverrideGoalAngle);
     TESObjectREFR* target = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&targetHandle, &target);
     TESObjectREFR* held = target;
@@ -473,7 +473,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingReque
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -500,7 +500,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyLand(Facto
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyLand;

@@ -82,14 +82,14 @@ void walkMembers(uint64_t klass,uint64_t updateFlagFromClass,uint32_t walkingFla
 
 // @f4 0x1419439c0  Havok/common/base/reflection/hkClassUpdate.cpp:56
 namespace ns_updatePointerCharToCString {
-struct Record { unsigned char unknown[0x18]; unsigned char kind, version; };
+struct hkClassMember { unsigned char unknown[0x18]; unsigned char m_type, m_subtype; };
 
-void updatePointerCharToCString(Record* klassMem)
+void updatePointerCharToCString(hkClassMember* klassMem)
 {
-    if (klassMem->kind == 20 && klassMem->version == 2)
+    if (klassMem->m_type == 20 && klassMem->m_subtype == 2)
     {
-        klassMem->kind = 29;
-        klassMem->version = 0;
+        klassMem->m_type = 29;
+        klassMem->m_subtype = 0;
     };
 }
 }   // namespace ns_updatePointerCharToCString
@@ -209,40 +209,40 @@ enum MemberFlags
     SERIALIZE_IGNORED = 0x400
 };
 
-struct ClassMemberData
+struct hkClassMember
 {
-    uint64_t unk00, unk08, unk10;
-    unsigned char type;         // 0x18: hkClassMember::Type
-    unsigned char subType;      // 0x19
-    uint16_t unk1a;
-    unsigned short flags;       // 0x1c
+    uint64_t m_name, m_class, m_enum;
+    unsigned char m_type;         // 0x18: hkClassMember::Type
+    unsigned char m_subtype;      // 0x19
+    uint16_t m_cArraySize;
+    unsigned short m_flags;       // 0x1c
 };
 
 // Update step of hkClass::updateMetadataInplace: replaces the old zero type and the old size flags of enumerations.
-void updateEnumSizeAndTypeZero(ClassMemberData& member)
+void updateEnumSizeAndTypeZero(hkClassMember& member)
 {
-    if (member.type == TYPE_ZERO)
+    if (member.m_type == TYPE_ZERO)
     {
-        member.type = member.subType;
-        member.subType = 0;
-        member.flags |= SERIALIZE_IGNORED;
+        member.m_type = member.m_subtype;
+        member.m_subtype = 0;
+        member.m_flags |= SERIALIZE_IGNORED;
     }
-    if (member.type == TYPE_ENUM || member.type == TYPE_FLAGS)
+    if (member.m_type == TYPE_ENUM || member.m_type == TYPE_FLAGS)
     {
-        if (member.flags & ENUM_8)
+        if (member.m_flags & ENUM_8)
         {
-            member.subType = TYPE_UINT8;
-            member.flags &= ~ENUM_8;
+            member.m_subtype = TYPE_UINT8;
+            member.m_flags &= ~ENUM_8;
         }
-        if (member.flags & ENUM_16)
+        if (member.m_flags & ENUM_16)
         {
-            member.subType = TYPE_UINT16;
-            member.flags &= ~ENUM_16;
+            member.m_subtype = TYPE_UINT16;
+            member.m_flags &= ~ENUM_16;
         }
-        if (member.flags & ENUM_32)
+        if (member.m_flags & ENUM_32)
         {
-            member.subType = TYPE_UINT32;
-            member.flags &= ~ENUM_32;
+            member.m_subtype = TYPE_UINT32;
+            member.m_flags &= ~ENUM_32;
         }
     }
 }

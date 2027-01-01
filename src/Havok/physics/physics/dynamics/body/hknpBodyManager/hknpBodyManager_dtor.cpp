@@ -29,8 +29,8 @@ public:
     struct PropertyBuffer;
     struct ScheduledBodyChange {
         unsigned m_bodyId;
-        unsigned short m_flags, m_padding;
-        unsigned m_changeIndex;
+        unsigned short m_scheduledBodyFlags, m_padding;
+        unsigned m_pendingAddIndex;
         void clear() throw();
     };
     class hknpWorld* m_world;
@@ -79,7 +79,7 @@ hknpBodyManager::~hknpBodyManager() {
         hknpBody& body = m_bodies[id];
         body.m_flags.clear(hknpBody::BODY_TYPE_MASK);
         if (body.m_shape && hknpBody_s_isShapeReferenceCountingEnabled) body.m_shape->removeReference();
-        getScheduledChange(id).m_flags |= 0x10;
+        getScheduledChange(id).m_scheduledBodyFlags |= 0x10;
         ++m_numMarkedBodies;
     }
     if (!m_bodyBufferIsUserOwned)

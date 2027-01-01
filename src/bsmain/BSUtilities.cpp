@@ -33,7 +33,7 @@ struct NiAVObject
     char pad8[0xb4];
     float fltBC;
     char padC0[0x48];
-    volatile unsigned __int64 flags;
+    volatile unsigned __int64 m_uFlags;
     char pad110[0x18];
     void** children;
     char pad130[2];
@@ -45,9 +45,9 @@ extern "C" void BSUtilities_SetAlwaysDraw(NiAVObject* apObject)
 {
     if (!apObject)
         return;
-    apObject->flags |= 0x800;
+    apObject->m_uFlags |= 0x800;
     apObject->fltBC = 1.0f;
-    apObject->flags |= 0x2000;
+    apObject->m_uFlags |= 0x2000;
     NiAVObject* owner = apObject->IsNode();
     if (!owner)
         return;
@@ -176,16 +176,16 @@ struct NiAVObject;
 struct NiNode;
 
 // Gamebryo scene-graph object pointer. // src: PDB 1.10.155
-struct NiPointerAVObject
+struct NiPointer_NiAVObject
 {
 	NiAVObject* m_pObject;
 };
 
 // NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObject> > >. // src: PDB 1.10.155
-struct NiTArrayNiAVObject
+struct NiTObjectArray_NiPointer_NiAVObject
 {
 	void* __vftable;
-	NiPointerAVObject* m_pBase;
+	NiPointer_NiAVObject* m_pBase;
 	unsigned short m_usMaxSize;
 	unsigned short m_usSize;
 	unsigned short m_usESize;
@@ -193,7 +193,7 @@ struct NiTArrayNiAVObject
 };
 
 // unsigned __int64 flag word of a scene-graph object. // src: PDB 1.10.155
-struct NiTFlags_u64
+struct NiTFlags_unsigned___int64_NiAVObject
 {
 	volatile unsigned __int64 Flags;
 };
@@ -208,14 +208,14 @@ struct NiAVObject
 	virtual NiNode* IsNode() = 0; // src: CommonLibF4
 
 	char pad08[0x100];
-	NiTFlags_u64 m_uFlags;  // 0x108
+	NiTFlags_unsigned___int64_NiAVObject m_uFlags;  // 0x108
 	char pad110[0x10];
 };
 
 // Interior node holding a child list. // src: PDB 1.10.155
 struct NiNode : NiAVObject
 {
-	NiTArrayNiAVObject m_kChildren;  // 0x120
+	NiTObjectArray_NiPointer_NiAVObject m_kChildren;  // 0x120
 	unsigned int DirtyState;
 	float fMeshLODFadeAmount;
 };
@@ -337,7 +337,7 @@ class NiTexture : public NiRefObject
 public:
 	virtual const NiRTTI* GetRTTI() const;  // 02
 
-	BSFixedString name;          // 10
+	BSFixedString m_kName;          // 10
 };
 
 extern "C" unsigned char NiTexture_ms_RTTI[];     // NiTexture::ms_RTTI
@@ -366,7 +366,7 @@ void* BSUtilities_GetTextureName(NiTexture* apTexture)
 
 	if (texture == nullptr)
 		return nullptr;
-	return BSFixedString_QString(&texture->name);
+	return BSFixedString_QString(&texture->m_kName);
 }
 }   // namespace ns_BSUtilities_GetTextureName
 
@@ -384,12 +384,12 @@ public:
     const char* pData;
 };
 
-struct Block_NiFilename_ctor
+struct NiFilename
 {
-    Block_NiFilename_ctor(const char* name);
+    NiFilename(const char* name);
 
     char pad000[0x203];
-    char text[0x100];
+    char m_acFname[0x100];
     char pad303[0x410 - 0x303];
 };
 
@@ -405,14 +405,14 @@ public:
 void NiControllerSequence::BSUtilities_SetSequenceFileName(const char* apName)
 {
     const char* pname = BSFixedString_QString(&m_kName);
-    Block_NiFilename_ctor fname(apName);
+    NiFilename fname(apName);
     char tempName[0x100];
     if (pname)
         strcpy_s(tempName, sizeof(tempName), pname);
     else
         tempName[0] = 0;
     strcat_s(tempName, sizeof(tempName), "_:");
-    strcat_s(tempName, sizeof(tempName), fname.text);
+    strcat_s(tempName, sizeof(tempName), fname.m_acFname);
     BSFixedString_dtor_ temporary;
     m_kName = *BSFixedString_ctor_char(&temporary, tempName);
 }
@@ -841,15 +841,15 @@ public:
 
 // Holds the flag byte the query result is stored into.  src: reasoned name
 struct FlagHolder {
-    uint8_t* m_flag;  // +0x00
+    uint8_t* bresult;  // +0x00
 };
 
 // Stores whether the query returned anything and returns the stored flag.
 // src: reasoned name
 bool StoreQueryResult(FlagHolder* self, QuerySource* apObject)
 {
-    *self->m_flag = apObject->IsParticleSystem() != NULL;
-    return *self->m_flag != 0;
+    *self->bresult = apObject->IsParticleSystem() != NULL;
+    return *self->bresult != 0;
 }
 
 // @f4 0x141c95860  bsmain/bsnodevisitation.h:431
@@ -939,11 +939,11 @@ public:
 };
 
 struct FindNodeVisitor {
-    NiNode** outNode;
+    NiNode** pretVal;
 
     BSVisit::BSVisitControl operator()(NiNode* node) const {
-        if (!*outNode && node->GetRTTI() == &BSFlattenedBoneTree_ms_RTTI) {
-            *outNode = node;
+        if (!*pretVal && node->GetRTTI() == &BSFlattenedBoneTree_ms_RTTI) {
+            *pretVal = node;
         }
         return BSVisit::kContinue;
     }

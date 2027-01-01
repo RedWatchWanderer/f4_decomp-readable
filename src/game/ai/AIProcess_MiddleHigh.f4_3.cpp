@@ -152,7 +152,7 @@ class TESPackage
 {
 public:
     char pad0[0x40];
-    PackageTarget* pTarget;  // 40
+    PackageTarget* pPackTarg;  // 40
 };
 
 class ActorState
@@ -315,7 +315,7 @@ class TESIdleForm
 {
 public:
     char pad0[0x50];
-    BSFixedString strAnimEvent;  // 50
+    BSFixedString AnimEventName;  // 50
 };
 
 namespace InteractionUtils
@@ -354,8 +354,8 @@ bool AIProcess::ProcessGetUp(Actor* apActor)
     {
         NiPointer<TESObjectREFR> spTarget;
         TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(this);
-        if (pPack && pPack->pTarget)
-            spTarget = NiPointer<TESObjectREFR>(pPack->pTarget->GetTargReference());
+        if (pPack && pPack->pPackTarg)
+            spTarget = NiPointer<TESObjectREFR>(pPack->pPackTarg->GetTargReference());
 
         if (!spTarget || spTarget->IsPerch())
         {
@@ -409,7 +409,7 @@ bool AIProcess::ProcessGetUp(Actor* apActor)
                         apActor == TESObjectREFR_pPlayerRefr, *spcurrentFurniture, *pMarker);
                     if (pIdle)
                     {
-                        actionData.strAnimEvent = pIdle->strAnimEvent;
+                        actionData.strAnimEvent = pIdle->AnimEventName;
                         actionData.pIdle = pIdle;
                     }
                 }

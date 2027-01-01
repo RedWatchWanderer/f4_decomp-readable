@@ -74,7 +74,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: vtable slot 199 gives a float; its BSHandleRefObject base at +0x20)
@@ -286,14 +286,14 @@ public:
 };
 
 // src: modding community (an NiPointer to a reference, released by hand)
-struct CameraTargetPointer {
-    Actor* object;
+struct NiPointer_Actor {
+    Actor* m_pObject;
 
     void Release() throw()
     {
-        if (object) {
-            NiRefObject* ref = &object->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if (m_pObject) {
+            NiRefObject* ref = &m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
         }
@@ -301,7 +301,7 @@ struct CameraTargetPointer {
 };
 
 class PlayerCamera;
-bool PlayerCamera_GetCameraTarget(PlayerCamera* camera, CameraTargetPointer* target) throw();  // the camera's target reference
+bool PlayerCamera_GetCameraTarget(PlayerCamera* camera, NiPointer_Actor* target) throw();  // the camera's target reference
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer_2;                   // the player character (modding community: PlayerCharacter singleton)
 void PlayerCharacter_Show1stPerson(PlayerCharacter* player, bool flag) throw();  // a player update
@@ -319,11 +319,11 @@ struct AutoVanityState {
 // updates the player, keeps the target's slot-199 value at +0x28 and runs SendHUDMessage_AutoVanityMode.
 void AutoVanityState_Begin(AutoVanityState* state)
 {
-    CameraTargetPointer target;
-    target.object = 0;
+    NiPointer_Actor target;
+    target.m_pObject = 0;
     if (PlayerCamera_GetCameraTarget(state->rCamera, &target)) {
         PlayerCharacter_Show1stPerson(pPlayer_2, false);
-        state->fAutoVanityRot = target.object->GetHeading();
+        state->fAutoVanityRot = target.m_pObject->GetHeading();
         SendHUDMessage_AutoVanityMode(true);
     }
     target.Release();
@@ -416,14 +416,14 @@ public:
 };
 class NiMatrix3 {
 public:
-  __m128 rows[3];
+  __m128 m_pEntry[3];
   NiPoint3 operator*(const NiPoint3 &p) const {
-    NiPoint3 out = {p.x * rows[0].m128_f32[0] + p.y * rows[1].m128_f32[0] +
-                        p.z * rows[2].m128_f32[0],
-                    p.x * rows[0].m128_f32[1] + p.y * rows[1].m128_f32[1] +
-                        p.z * rows[2].m128_f32[1],
-                    p.x * rows[0].m128_f32[2] + p.y * rows[1].m128_f32[2] +
-                        p.z * rows[2].m128_f32[2]};
+    NiPoint3 out = {p.x * m_pEntry[0].m128_f32[0] + p.y * m_pEntry[1].m128_f32[0] +
+                        p.z * m_pEntry[2].m128_f32[0],
+                    p.x * m_pEntry[0].m128_f32[1] + p.y * m_pEntry[1].m128_f32[1] +
+                        p.z * m_pEntry[2].m128_f32[1],
+                    p.x * m_pEntry[0].m128_f32[2] + p.y * m_pEntry[1].m128_f32[2] +
+                        p.z * m_pEntry[2].m128_f32[2]};
     return out;
   }
 };
@@ -454,19 +454,19 @@ struct Actor {
   NiRefObject handle;
   float GetEyeLevel();
 };
-struct ActorPointer {
-  Actor *actor;
-  ActorPointer() : actor(0) {}
-  Actor *operator->() const { return actor; }
-  operator Actor *() const { return actor; }
+struct NiPointer_Actor {
+  Actor *m_pObject;
+  NiPointer_Actor() : m_pObject(0) {}
+  Actor *operator->() const { return m_pObject; }
+  operator Actor *() const { return m_pObject; }
   void release() {
-    if (actor) {
-      actor->handle.release();
+    if (m_pObject) {
+      m_pObject->handle.release();
     }
   }
 };
 struct PlayerCamera {
-  bool PlayerCamera_GetCameraTarget(ActorPointer &);
+  bool PlayerCamera_GetCameraTarget(NiPointer_Actor &);
   bool ApplyCameraCaster(const NiPoint3 &, NiPoint3 &, Actor *&, void *);
   void CollideAndFadeOutActor(NiPoint3 &, Actor *&, bool);
 };
@@ -476,7 +476,7 @@ extern NiPoint3 NiPoint3_ZERO;
 extern float fDefaultAutoVanityZoom_G_uValue_str, fVertibirdAutoVanityZoom_G_uValue_str;
 class AutoVanityState {
   char state[0x18];
-  PlayerCamera *camera;
+  PlayerCamera *rCamera;
 
 protected:
   void GetTranslation(NiPoint3 &, const NiMatrix3 &) const;
@@ -484,8 +484,8 @@ protected:
 // src: PC_PDB_2019 0x141241ec0
 void AutoVanityState::GetTranslation(NiPoint3 &arTranslation,
                                      const NiMatrix3 &arRotation) const {
-  ActorPointer spTarget;
-  if (camera->PlayerCamera_GetCameraTarget(spTarget)) {
+  NiPointer_Actor spTarget;
+  if (rCamera->PlayerCamera_GetCameraTarget(spTarget)) {
     CameraNode *node = spTarget->methods->getNode(spTarget, false);
     if (node) {
       _InterlockedIncrement(&node->references);
@@ -501,8 +501,8 @@ void AutoVanityState::GetTranslation(NiPoint3 &arTranslation,
         offset.y -= fVertibirdAutoVanityZoom_G_uValue_str;
       arTranslation += arRotation * offset;
       Actor *pcollideActor = 0;
-      camera->ApplyCameraCaster(casterOrigin, arTranslation, pcollideActor, 0);
-      camera->CollideAndFadeOutActor(arTranslation, pcollideActor, true);
+      rCamera->ApplyCameraCaster(casterOrigin, arTranslation, pcollideActor, 0);
+      rCamera->CollideAndFadeOutActor(arTranslation, pcollideActor, true);
       long count = _InterlockedDecrement(&node->references);
       if (!count)
         node->DeleteThis();

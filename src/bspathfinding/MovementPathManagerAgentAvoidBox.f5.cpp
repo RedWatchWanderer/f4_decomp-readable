@@ -309,9 +309,9 @@ public:
 class Result
 {
 public:
-    Result() : eResult(-1) {}
+    Result() : eType(-1) {}
 
-    int eResult;
+    int eType;
     BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> spDoor;
 };
 
@@ -321,17 +321,17 @@ class MovementAvoidBoxResultSignal
 public:
     bool GetResult(Result& arResult)
     {
-        bool bReady = _InterlockedCompareExchange(&iSignal, -1, 1) == 1;
+        bool bReady = _InterlockedCompareExchange(&eState, -1, 1) == 1;
         if (bReady)
         {
-            arResult = Result;
-            _InterlockedExchange(&iSignal, 0);
+            arResult = Value;
+            _InterlockedExchange(&eState, 0);
         }
         return bReady;
     }
 
-    Result Result;
-    long iSignal;
+    Result Value;
+    long eState;
 };
 
 class MovementAvoidBoxManager
@@ -379,47 +379,47 @@ namespace
     {
     public:
         SkipJumpNode(float afDistance, BSPathingLocation& arLocation, NiPoint3& arTangent)
-            : fDistance(afDistance), pLocation(&arLocation), pTangent(&arTangent), bDone(false)
+            : fDesiredDistance(afDistance), rInOutLocation(&arLocation), rInOutTangent(&arTangent), bFoundJumpNode(false)
         {
         }
         virtual bool Visit(const void* apNode);
 
-        float fDistance;
-        BSPathingLocation* pLocation;
-        NiPoint3* pTangent;
-        bool bDone;
+        float fDesiredDistance;
+        BSPathingLocation* rInOutLocation;
+        NiPoint3* rInOutTangent;
+        bool bFoundJumpNode;
     };
 
     class IsClosedDoorOnPath : public IMovementQueryPathFollowing::INodeVisitor
     {
     public:
         IsClosedDoorOnPath(float afMaxDistance, BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>& arspDoor)
-            : DoorLocation(NiPoint3::ZERO), pspDoor(&arspDoor), bFound(false)
+            : PrevNodeLoc(NiPoint3::ZERO), rspOutDoor(&arspDoor), IsDoorOnPath(false)
         {
             if (fMaxDistanceToOpenDoor.Float() < afMaxDistance)
-                fMaxDistance = fMaxDistanceToOpenDoor.Float();
+                DesiredDistance = fMaxDistanceToOpenDoor.Float();
             else
-                fMaxDistance = afMaxDistance;
+                DesiredDistance = afMaxDistance;
         }
         virtual bool Visit(const void* apNode);
 
-        float fMaxDistance;
-        NiPoint3A DoorLocation;
-        BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>* pspDoor;
-        bool bFound;
+        float DesiredDistance;
+        NiPoint3A PrevNodeLoc;
+        BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>* rspOutDoor;
+        bool IsDoorOnPath;
     };
 
     class IsTeleportDoorOnPath : public IMovementQueryPathFollowing::INodeVisitor
     {
     public:
         IsTeleportDoorOnPath(BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>& arspDoor)
-            : pspDoor(&arspDoor), bFound(false)
+            : rspDoor(&arspDoor), bIsDoorOnPath(false)
         {
         }
         virtual bool Visit(const void* apNode);
 
-        BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>* pspDoor;
-        bool bFound;
+        BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount>* rspDoor;
+        bool bIsDoorOnPath;
     };
 }
 
@@ -502,7 +502,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                     BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> spdoor;
                     IsClosedDoorOnPath isClosedDoorOnPath(fdistanceToStop, spdoor);
                     pPath->IterateOverNextNodes(isClosedDoorOnPath);
-                    if (isClosedDoorOnPath.bFound && ProcessDoorOnPath(spdoor, pPath))
+                    if (isClosedDoorOnPath.IsDoorOnPath && ProcessDoorOnPath(spdoor, pPath))
                     {
                         eState = STATE_WAITING_FOR_DOOR;
                         eResult = MovementPathManagerAgentReturnData::AGENT_WAIT;
@@ -531,7 +531,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
         Result res;
         if (AvoidBoxResult.GetResult(res))
         {
-            bool bClear = res.eResult == 1;
+            bool bClear = res.eType == 1;
             if (!bClear)
                 eResult = bAvoidBoxTriggersFailure.uValue.b ? MovementPathManagerAgentReturnData::AGENT_FAILED_NO_PATH : MovementPathManagerAgentReturnData::AGENT_FAILED;
             eState = STATE_IDLE;
@@ -564,7 +564,7 @@ MovementPathManagerAgentReturnData::AGENT_RESULT MovementPathManagerAgentAvoidBo
                             {
                                 IsTeleportDoorOnPath isDoorOnPath(spdoorHit);
                                 pPath->IterateOverNextNodes(isDoorOnPath);
-                                if (isDoorOnPath.bFound)
+                                if (isDoorOnPath.bIsDoorOnPath)
                                     eResult = MovementPathManagerAgentReturnData::AGENT_CONTINUE;
                             }
                         }
@@ -669,9 +669,9 @@ public:
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        T* pObj = pObject;
+        T* pObj = pPtr;
         if (pObj) {
             if (_InterlockedDecrement(&pObj->uiRefCount) == 0) {
                 delete pObj;
@@ -679,9 +679,9 @@ public:
         }
     }
 
-    T* operator->() const { return pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 
@@ -692,7 +692,7 @@ public:
 
 class BSPathingLocation {
 public:
-    NiPoint3 kPosition;  // 0x00
+    NiPoint3 Location;  // 0x00
     uint8_t kPad[0x24];  // 0x0c
 
     bool GetNavMesh(BSTSmartPointer<BSNavmesh>& arNavMesh) const;
@@ -725,14 +725,14 @@ public:
 BSContainer::ForEachResult IsClosedDoorOnPath::operator()(const BSPathingNode& arNode, float, float afDistance) {
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     if (bFoundDoor) {
-        bFoundDoor = ValidateDoorBetweenPoints(*pDoor, kPrevPoint, NiPoint3A(arNode.Location.kPosition));
+        bFoundDoor = ValidateDoorBetweenPoints(*pDoor, kPrevPoint, NiPoint3A(arNode.Location.Location));
     }
     if (bFoundDoor || afDistance > fMaxDistance || arNode.IsTeleportDoorNode()) {
         eResult = BSContainer::kStop;
     } else {
         BSTSmartPointer<BSNavmesh> spnavMesh;
         if (arNode.Location.GetNavMesh(spnavMesh)) {
-            NiPoint3A kCurrPos(arNode.Location.kPosition);
+            NiPoint3A kCurrPos(arNode.Location.Location);
             NiPoint3A doorLocation;
             if (spnavMesh->GetClosedDoorClosestToPoint(kCurrPos, fMaxDistance, *pDoor, doorLocation)) {
                 bFoundDoor = true;
@@ -740,7 +740,7 @@ BSContainer::ForEachResult IsClosedDoorOnPath::operator()(const BSPathingNode& a
                     NiPoint3A prevNodeToDoorVec = doorLocation - kPrevPoint;
                     NiPoint3A currNodeToDoorVec = doorLocation - kCurrPos;
                     if (prevNodeToDoorVec.Dot(currNodeToDoorVec) < 0.0f) {
-                        bFoundDoor = ValidateDoorBetweenPoints(*pDoor, kPrevPoint, NiPoint3A(arNode.Location.kPosition));
+                        bFoundDoor = ValidateDoorBetweenPoints(*pDoor, kPrevPoint, NiPoint3A(arNode.Location.Location));
                         if (bFoundDoor) {
                             eResult = BSContainer::kStop;
                         }

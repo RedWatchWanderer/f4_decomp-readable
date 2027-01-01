@@ -22,12 +22,12 @@ struct Arg1;
 struct NiPSysBombModifier
 {
 	char pad00[0x38];
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
+	unsigned int m_kBombAxis_x;
+	unsigned int m_kBombAxis_y;
+	unsigned int m_kBombAxis_z;
+	unsigned int m_fDecay;
+	unsigned int m_fDeltaV;
+	unsigned int m_eDecayType;
 	unsigned int m_eSymmType;
     void CopyMembers(Arg1* apArg1);
 };
@@ -35,13 +35,13 @@ struct NiPSysBombModifier
 struct Arg1
 {
 	char pad00[0x38];
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
+	unsigned int m_kBombAxis_x;
+	unsigned int m_kBombAxis_y;
+	unsigned int m_kBombAxis_z;
+	unsigned int m_fDecay;
+	unsigned int m_fDeltaV;
+	unsigned int m_eDecayType;
+	unsigned int m_eSymmType;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -49,14 +49,14 @@ void NiPSysModifier_CopyMembers();
 void NiPSysBombModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->u38 = u38;
-	pkDest->u3c = u3c;
-	pkDest->u40 = u40;
-	pkDest->u44 = u44;
-	pkDest->u48 = u48;
-	pkDest->u4c = u4c;
+	pkDest->m_kBombAxis_x = m_kBombAxis_x;
+	pkDest->m_kBombAxis_y = m_kBombAxis_y;
+	pkDest->m_kBombAxis_z = m_kBombAxis_z;
+	pkDest->m_fDecay = m_fDecay;
+	pkDest->m_fDeltaV = m_fDeltaV;
+	pkDest->m_eDecayType = m_eDecayType;
 	unsigned int u502 = m_eSymmType;
-	pkDest->u50 = u502;
+	pkDest->m_eSymmType = u502;
 }
 }   // namespace ns_NiPSysBombModifier_CopyMembers
 
@@ -73,21 +73,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -95,11 +95,11 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysBombModifier
 {
 	char pad00[0x38];
-	NiPoint3 bombAxis;      // +0x38
-	float decay;            // +0x44
-	float deltaV;           // +0x48
-	uint32_t decayType;     // +0x4C
-	uint32_t symmetryType;  // +0x50
+	NiPoint3 m_kBombAxis;      // +0x38
+	float m_fDecay;            // +0x44
+	float m_fDeltaV;           // +0x48
+	uint32_t m_eDecayType;     // +0x4C
+	uint32_t m_eSymmType;  // +0x50
 };
 
 void NiPSysModifier_LoadBinary(NiPSysBombModifier* self, NiStream* stream);
@@ -108,11 +108,11 @@ void NiPSysBombModifier_LoadBinary(NiPSysBombModifier* self, NiStream& kStream)
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
 	NiStream_ReadLinkID(&kStream);
-	NiPoint3_LoadBinary(&self->bombAxis, &kStream);
-	StreamRead(&kStream, &self->decay, 4);
-	StreamRead(&kStream, &self->deltaV, 4);
-	StreamRead(&kStream, &self->decayType, 4);
-	StreamRead(&kStream, &self->symmetryType, 4);
+	NiPoint3_LoadBinary(&self->m_kBombAxis, &kStream);
+	StreamRead(&kStream, &self->m_fDecay, 4);
+	StreamRead(&kStream, &self->m_fDeltaV, 4);
+	StreamRead(&kStream, &self->m_eDecayType, 4);
+	StreamRead(&kStream, &self->m_eSymmType, 4);
 }
 }   // namespace ns_NiPSysBombModifier_LoadBinary
 
@@ -275,19 +275,19 @@ public:
                        DecayType decayType, SymmType symmType);
     virtual ~NiPSysBombModifier();
 
-    NiAVObject* bombObject;
-    NiPoint3 bombAxis;
-    float decay;
-    float deltaV;
-    DecayType decayType;
-    SymmType symmType;
+    NiAVObject* m_pkBombObj;
+    NiPoint3 m_kBombAxis;
+    float m_fDecay;
+    float m_fDeltaV;
+    DecayType m_eDecayType;
+    SymmType m_eSymmType;
 };
 
 // src: RTTI (NiPSysBombModifier vtable); Gamebryo's ORDER_FORCE is 4000
 NiPSysBombModifier::NiPSysBombModifier(const char* name, NiAVObject* bombObject, NiPoint3 bombAxis, float decay,
                                        float deltaV, DecayType decayType, SymmType symmType)
-    : NiPSysModifier(name, 4000), bombObject(bombObject), bombAxis(bombAxis), decay(decay), deltaV(deltaV),
-      decayType(decayType), symmType(symmType)
+    : NiPSysModifier(name, 4000), m_pkBombObj(bombObject), m_kBombAxis(bombAxis), m_fDecay(decay), m_fDeltaV(deltaV),
+      m_eDecayType(decayType), m_eSymmType(symmType)
 {
 }
 }   // namespace ns_NiPSysBombModifier_ctor_char
@@ -302,9 +302,9 @@ void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
 struct CloneMap {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -312,31 +312,31 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
@@ -346,7 +346,7 @@ struct NiCloningProcess {
 
 struct Owner {
     char pad00[0x30];
-    NiObject* field;   // +0x30
+    NiObject* m_pkBombObj;   // +0x30
 };
 
 void NiPSysBombModifier_ProcessClone(Owner* self, NiCloningProcess* cloning)
@@ -356,8 +356,8 @@ void NiPSysBombModifier_ProcessClone(Owner* self, NiCloningProcess* cloning)
     cloning->cloneMap.Lookup((NiObject*)self, clone);
     Owner* dest = (Owner*)clone;
     NiObject* fieldClone;
-    bool cloned = cloning->cloneMap.Lookup(self->field, fieldClone);
-    dest->field = cloned ? fieldClone : self->field;
+    bool cloned = cloning->cloneMap.Lookup(self->m_pkBombObj, fieldClone);
+    dest->m_pkBombObj = cloned ? fieldClone : self->m_pkBombObj;
 }
 
 // @f4 0x141c6b320  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:36
@@ -375,14 +375,14 @@ extern "C" const float NiPoint3_UNIT_X[];
 struct NiPSysBombModifier {
     void* vtable;       // +0x00
     char pad08[0x28];   // +0x08
-    NiAVObject* target;       // +0x30
+    NiAVObject* m_pkBombObj;       // +0x30
     float positionX;    // +0x38
-    float positionY;    // +0x3c
-    float positionZ;    // +0x40
-    float radius;       // +0x44
-    float strength;     // +0x48
-    int32_t decayType;  // +0x4c
-    int32_t symmType;   // +0x50
+    float m_kBombAxis_y;    // +0x3c
+    float m_kBombAxis_z;    // +0x40
+    float m_fDecay;       // +0x44
+    float m_fDeltaV;     // +0x48
+    int32_t m_eDecayType;  // +0x4c
+    int32_t m_eSymmType;   // +0x50
 };
 
 // Builds a bomb modifier with its default position and no target.  src: reasoned name
@@ -390,15 +390,15 @@ NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
 {
     NiPSysModifier_ctor(self);
     self->vtable = NiPSysBombModifier_vftable;
-    self->target = NULL;
+    self->m_pkBombObj = NULL;
     float* position = &self->positionX;
     position[0] = NiPoint3_UNIT_X[0];
     position[1] = NiPoint3_UNIT_X[1];
     position[2] = NiPoint3_UNIT_X[2];
-    self->radius = 0.0f;
-    self->strength = 0.0f;
-    self->decayType = 0;
-    self->symmType = 0;
+    self->m_fDecay = 0.0f;
+    self->m_fDeltaV = 0.0f;
+    self->m_eDecayType = 0;
+    self->m_eSymmType = 0;
     return self;
 }
 }   // namespace ns_NiPSysBombModifier_ctor
@@ -455,35 +455,35 @@ void NiBinaryStreamLoadEnum_NiPSysBombModifier_SymmType(NiBinaryStream* is, void
 
 // @f4 0x141c6b3d0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 namespace ns_NiBinaryStreamSaveEnum_NiPSysBombModifier_DecayType {
-struct PositionTrackingStream {
-    typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
+struct NiBinaryStream {
+    typedef size_t (*Transfer)(NiBinaryStream*, void*, size_t);
 
     const Transfer* dispatch;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* os, void* value)
+void TransferStreamWord(NiBinaryStream* os, void* value)
 {
     const size_t transferred = os->dispatch[6](os, value, 4);
-    os->position += transferred;
+    os->m_uiAbsoluteCurrentPos += transferred;
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiPSysBombModifier_DecayType
 
 // @f4 0x141c6b3f0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
 namespace ns_NiBinaryStreamSaveEnum_NiPSysBombModifier_SymmType {
-struct PositionTrackingStream {
-    typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
+struct NiBinaryStream {
+    typedef size_t (*Transfer)(NiBinaryStream*, void*, size_t);
 
     const Transfer* dispatch;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* os, void* value)
+void TransferStreamWord(NiBinaryStream* os, void* value)
 {
     const size_t transferred = os->dispatch[6](os, value, 4);
-    os->position += transferred;
+    os->m_uiAbsoluteCurrentPos += transferred;
 }
 }   // namespace ns_NiBinaryStreamSaveEnum_NiPSysBombModifier_SymmType
 
@@ -496,20 +496,20 @@ struct DataStream {
     virtual void Flush();
     virtual size_t Read(void* buffer, uint32_t bytes);
 
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 struct DataReader {
     std::aligned_storage<0x398, 8>::type readerState;
-    DataStream* stream;
+    DataStream* m_pkIstr;
 
     void NiStreamLoadEnum_NiPSysBombModifier_DecayType(uint32_t* value);
 };
 
 void DataReader::NiStreamLoadEnum_NiPSysBombModifier_DecayType(uint32_t* value)
 {
-    DataStream* input = stream;
-    input->position += input->Read(value, sizeof(*value));
+    DataStream* input = m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(value, sizeof(*value));
 }
 
 // @f4 0x141c6b440  gamebryo/corelibs/nimain/NiStream.inl:42
@@ -522,12 +522,12 @@ struct Stream {
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 struct Reader {
     uint8_t unk000[0x398];
-    Stream* stream;
+    Stream* m_pkIstr;
 
     void NiStreamLoadEnum_NiPSysBombModifier_SymmType(void* value);
 };
@@ -535,8 +535,8 @@ struct Reader {
 // Reads a 4-byte value from the stream and advances its position by the amount read.
 void Reader::NiStreamLoadEnum_NiPSysBombModifier_SymmType(void* value)
 {
-    Stream* source = stream;
-    source->position += source->Read(value, 4);
+    Stream* source = m_pkIstr;
+    source->m_uiAbsoluteCurrentPos += source->Read(value, 4);
 }
 
 // @f4 0x141c6b470  gamebryo/corelibs/nimain/NiStream.inl:69

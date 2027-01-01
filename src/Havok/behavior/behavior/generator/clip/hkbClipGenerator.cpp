@@ -115,20 +115,20 @@ private:
     void deactivateInternal();   // 0x1418ae060
 
 public:
-    hkUint64 unk10;                                             // 0x10 (hkbBindable / hkbNode / hkbGenerator base)
-    hkUint64 unk18;                                             // 0x18
+    hkUint64 m_variableBindingSet;                                             // 0x10 (hkbBindable / hkbNode / hkbGenerator base)
+    hkUint64 m_cachedBindables_m_data;                                             // 0x18
     hkUint64 unk20;                                             // 0x20
     hkUint64 unk28;                                             // 0x28
-    hkUint64 unk30;                                             // 0x30: 4 = clip binding, 8 = dynamic clip (animation file manager)
-    hkUint64 unk38;                                             // 0x38
+    hkUint64 m_userData;                                             // 0x30: 4 = clip binding, 8 = dynamic clip (animation file manager)
+    hkUint64 m_name;                                             // 0x38
     hkUint64 unk40;                                             // 0x40
-    hkUint64 unk48;                                             // 0x48
+    hkUint64 m_nodeInfo;                                             // 0x48
     hkUint64 unk50;                                             // 0x50
     hkUint64 unk58;                                             // 0x58
     hkUint64 unk60;                                             // 0x60
     hkUint64 unk68;                                             // 0x68
     hkUint64 unk70;                                             // 0x70
-    hkUint64 unk78;                                             // 0x78
+    hkUint64 m_syncInfo;                                             // 0x78
     hkUint64 unk80;                                             // 0x80
     hkStringPtr m_animationBundleName;                          // 0x88
     hkStringPtr m_animationName;                                // 0x90
@@ -215,7 +215,7 @@ void hkbClipGenerator::deactivate(const hkbContext& context)
                 m_animationControl->setAnimationBinding(nullptr);
             }
 
-            if (unk30 == 8)
+            if (m_userData == 8)
             {
                 IAnimationClipLoaderSingleton* loader = IAnimationClipLoaderSingleton_pInstance;
                 if (loader != nullptr)
@@ -420,7 +420,7 @@ public:
     hkArray<hkUint8> m_transformTrackWeights;           // 0x18
     hkArray<hkUint8> m_floatTrackWeights;               // 0x28
     hkRefPtr<const hkaAnimationBinding> m_binding;      // 0x38
-    hkUint64 unk40;                                     // 0x40
+    hkUint64 m_listeners_m_data;                                     // 0x40
     hkUint64 unk48;                                     // 0x48
     hkUint64 unk50;                                     // 0x50
     hkUint64 unk58;                                     // 0x58
@@ -431,7 +431,7 @@ public:
     hkUint64 unk80;                                     // 0x80
     hkUint64 unk88;                                     // 0x88
     hkUint64 unk90;                                     // 0x90
-    hkUint32 unk98;                                     // 0x98
+    hkUint32 m_easeStatus;                                     // 0x98
     hkReal m_cropStartAmountLocalTime;                  // 0x9c
     hkReal m_cropEndAmountLocalTime;                    // 0xa0
 
@@ -500,20 +500,20 @@ private:
     hkReal computeStartTime() const;
 
 public:
-    hkUint64 unk10;                                             // 0x10 (hkbBindable / hkbNode / hkbGenerator base)
-    hkUint64 unk18;                                             // 0x18
+    hkUint64 m_variableBindingSet;                                             // 0x10 (hkbBindable / hkbNode / hkbGenerator base)
+    hkUint64 m_cachedBindables_m_data;                                             // 0x18
     hkUint64 unk20;                                             // 0x20
     hkUint64 unk28;                                             // 0x28
-    hkUint64 unk30;                                             // 0x30
-    hkUint64 unk38;                                             // 0x38
+    hkUint64 m_userData;                                             // 0x30
+    hkUint64 m_name;                                             // 0x38
     hkUint64 unk40;                                             // 0x40
-    hkUint64 unk48;                                             // 0x48
+    hkUint64 m_nodeInfo;                                             // 0x48
     hkUint64 unk50;                                             // 0x50
     hkUint64 unk58;                                             // 0x58
     hkUint64 unk60;                                             // 0x60
     hkUint64 unk68;                                             // 0x68
     hkUint64 unk70;                                             // 0x70
-    hkUint64 unk78;                                             // 0x78
+    hkUint64 m_syncInfo;                                             // 0x78
     hkUint64 unk80;                                             // 0x80
     hkStringPtr m_animationBundleName;                          // 0x88
     hkStringPtr m_animationName;                                // 0x90
@@ -2038,7 +2038,7 @@ class hkaAnimation;
 class hkaAnimationBinding : public hkReferencedObject
 {
 private:
-    unsigned char m_unmodeledSkeletonName[8];
+    unsigned char m_originalSkeletonName[8];
 
 public:
     const hkaAnimation* m_animation;
@@ -2102,16 +2102,16 @@ private:
     float m_cropStartAmountLocalTime;
     unsigned char m_unmodeledPlaybackSettings[0x10];
     float m_userControlledTimeFraction;
-    unsigned char m_unmodeledAnimationIndex[2];
+    unsigned char m_animationBindingIndex[2];
     PlaybackMode m_mode;
     unsigned char m_flags;
-    unsigned char m_unmodeledAnimationState[0x10];
-    hkaDefaultAnimationControl* m_control;
+    unsigned char m_animDatas[0x10];
+    hkaDefaultAnimationControl* m_animationControl;
     unsigned char m_unmodeledSamplingState[0x68];
     float m_localTime;
-    unsigned char m_unmodeledTimeState[4];
+    unsigned char m_time[4];
     float m_previousUserControlledTimeFraction;
-    unsigned char m_unmodeledMotionState[4];
+    unsigned char m_bufferSize[4];
     unsigned char m_atEnd;
 };
 
@@ -2133,20 +2133,20 @@ void hkbClipGenerator::computeBeginAndEndLocalTime(float timestep, float& beginL
     beginAnimLocalTime = localTime;
     beginLocalTime = localTime;
     const float speed = computeSpeed();
-    m_control->setPlaybackSpeed(speed);
+    m_animationControl->setPlaybackSpeed(speed);
 
     if (!m_atEnd) {
-        const float localTimestep = timestep * m_control->getPlaybackSpeed();
-        const hkaAnimationBinding* const binding = m_control->getBinding();
+        const float localTimestep = timestep * m_animationControl->getPlaybackSpeed();
+        const hkaAnimationBinding* const binding = m_animationControl->getBinding();
         if (binding && binding->m_animation) {
-            m_control->getFutureTime(timestep, endLocalAndAnimTime, loops);
+            m_animationControl->getFutureTime(timestep, endLocalAndAnimTime, loops);
         } else {
-            endLocalAndAnimTime = m_control->getLocalTime();
+            endLocalAndAnimTime = m_animationControl->getLocalTime();
             loops = 0;
         }
 
         if (m_mode == MODE_SINGLE_PLAY) {
-            const float cropStart = m_control->getCropStartAmountLocalTime();
+            const float cropStart = m_animationControl->getCropStartAmountLocalTime();
             const float duration = getDurationLocalTime();
             const float predictedTime = beginLocalTime + localTimestep;
             const float cropEnd = duration + cropStart;
@@ -2171,7 +2171,7 @@ void hkbClipGenerator::computeBeginAndEndLocalTime(float timestep, float& beginL
             }
         } else if (m_mode == MODE_PING_PONG && (loops & 1)) {
             const float duration = getDurationLocalTime();
-            endLocalAndAnimTime = 2.0f * m_control->getCropStartAmountLocalTime() + (duration - endLocalAndAnimTime);
+            endLocalAndAnimTime = 2.0f * m_animationControl->getCropStartAmountLocalTime() + (duration - endLocalAndAnimTime);
         }
     } else if (m_flags & FLAG_CONTINUE_MOTION_AT_END) {
         computeFinalFrameTimes(timestep, speed > 0.0f, beginAnimLocalTime, endLocalAndAnimTime);
@@ -2856,14 +2856,14 @@ struct hkbClipTrigger
 
 struct Object2
 {
-    int m0; // +0x0
+    int m_localTime; // +0x0
     uint8_t pad4[0x4];
-    int m8; // +0x8
+    int m_event_m_id; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
-    unsigned char m19; // +0x19
-    unsigned char m1a; // +0x1a
+    void* m_event_m_payload; // +0x10
+    unsigned char m_relativeToEndOfClip; // +0x18
+    unsigned char m_acyclic; // +0x19
+    unsigned char m_isAnnotation; // +0x1a
 };
 
 static inline void HkAddReference(void* p)
@@ -2902,10 +2902,10 @@ static inline void HkRemoveReference(void* p)
 
 void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, const hkbClipTrigger& trigger)
 {
-    apArg1->m0 = trigger.m_localTime;
+    apArg1->m_localTime = trigger.m_localTime;
     int value = trigger.m_event_m_id;
-    apArg1->m10 = 0;
-    apArg1->m8 = value;
+    apArg1->m_event_m_payload = 0;
+    apArg1->m_event_m_id = value;
     void* value3 = trigger.m_event_m_payload;
     if (trigger.m_event_m_payload != 0)
     {
@@ -2913,14 +2913,14 @@ void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, const hkbClipTrigger
         HkAddReference(trigger.m_event_m_payload);
         value3 = value2;
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->m_event_m_payload != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_event_m_payload);
     }
-    apArg1->m10 = value3;
-    apArg1->m18 = trigger.m_relativeToEndOfClip_m_bool;
-    apArg1->m19 = trigger.m_acyclic_m_bool;
-    apArg1->m1a = trigger.m_isAnnotation_m_bool;
+    apArg1->m_event_m_payload = value3;
+    apArg1->m_relativeToEndOfClip = trigger.m_relativeToEndOfClip_m_bool;
+    apArg1->m_acyclic = trigger.m_acyclic_m_bool;
+    apArg1->m_isAnnotation = trigger.m_isAnnotation_m_bool;
     return apArg1;
 }
 }   // namespace ns_hkbClipTrigger_ctor_hkbClipGenerator
@@ -3249,14 +3249,14 @@ namespace ns_hkbClipTrigger_dtor {
 
 struct hkbClipTrigger {
     uint8_t unk00[0x10];
-    hkRefObj* m_pntr;
+    hkRefObj* m_event_m_payload;
 };
 
 void target(hkbClipTrigger* self) {
-    if (self->m_pntr) {
-        self->m_pntr->removeReference();
+    if (self->m_event_m_payload) {
+        self->m_event_m_payload->removeReference();
     }
-    self->m_pntr = nullptr;
+    self->m_event_m_payload = nullptr;
 }
 }   // namespace ns_hkbClipTrigger_dtor
 
@@ -3611,31 +3611,31 @@ void hkRefPtr<Obj>::operator=(Obj* e) {
 
 // @f4 0x1418afaf0
 namespace ns_hkbClipTrigger_operator_assign {
-struct Object;
+struct hkbClipTrigger;
 struct Object2;
 
-struct Object
+struct hkbClipTrigger
 {
-    int m0; // +0x0
+    int m_localTime; // +0x0
     uint8_t pad4[0x4];
-    int m8; // +0x8
+    int m_event_m_id; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
-    unsigned char m19; // +0x19
-    unsigned char m1a; // +0x1a
+    void* m_event_m_payload; // +0x10
+    unsigned char m_relativeToEndOfClip; // +0x18
+    unsigned char m_acyclic; // +0x19
+    unsigned char m_isAnnotation; // +0x1a
 };
 
 struct Object2
 {
-    int m0; // +0x0
+    int m_localTime; // +0x0
     uint8_t pad4[0x4];
-    int m8; // +0x8
+    int m_event_m_id; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    unsigned char m18; // +0x18
-    unsigned char m19; // +0x19
-    unsigned char m1a; // +0x1a
+    void* m_event_m_payload; // +0x10
+    unsigned char m_relativeToEndOfClip; // +0x18
+    unsigned char m_acyclic; // +0x19
+    unsigned char m_isAnnotation; // +0x1a
 };
 
 static inline void HkAddReference(void* p)
@@ -3672,25 +3672,25 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbClipTrigger_operator_assign(Object2* apArg1, Object* apArg2)
+void* hkbClipTrigger_operator_assign(Object2* apArg1, hkbClipTrigger* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    void* value3 = apArg2->m10;
-    if (apArg2->m10 != 0)
+    apArg1->m_localTime = apArg2->m_localTime;
+    apArg1->m_event_m_id = apArg2->m_event_m_id;
+    void* value3 = apArg2->m_event_m_payload;
+    if (apArg2->m_event_m_payload != 0)
     {
-        void* value2 = apArg2->m10;
-        HkAddReference(apArg2->m10);
+        void* value2 = apArg2->m_event_m_payload;
+        HkAddReference(apArg2->m_event_m_payload);
         value3 = value2;
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->m_event_m_payload != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_event_m_payload);
     }
-    apArg1->m10 = value3;
-    apArg1->m18 = apArg2->m18;
-    apArg1->m19 = apArg2->m19;
-    apArg1->m1a = apArg2->m1a;
+    apArg1->m_event_m_payload = value3;
+    apArg1->m_relativeToEndOfClip = apArg2->m_relativeToEndOfClip;
+    apArg1->m_acyclic = apArg2->m_acyclic;
+    apArg1->m_isAnnotation = apArg2->m_isAnnotation;
     return apArg1;
 }
 }   // namespace ns_hkbClipTrigger_operator_assign
@@ -3907,28 +3907,28 @@ void* hkbClipTriggerArray_scalar_deleting_dtor(hkReferencedObject* self, unsigne
 // @f4 0x1418aff40  Havok/common/base/container/array/hkarray.inl:169
 struct hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate_Struct
 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern "C" void hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate(hkArrayBase_hkaAnimationSampleOnlyJob_AnimationData_clearAndDeallocate_Struct* self, void* alloc)
 {
-    uint32_t flags = self->unk0c;
+    uint32_t flags = self->m_capacityAndFlags;
     void* obj = alloc;
-    self->unk08 = 0;
+    self->m_size = 0;
     if ((int32_t)flags >= 0)
     {
         void** vtable = *reinterpret_cast<void***>(obj);
-        void* data = self->unk00;
+        void* data = self->m_data;
         uint32_t count = flags & 0x3fffffffU;
         uint32_t size = count * 0xf0U;
         typedef void (*FUN_VTABLE_FUNC)(void*, void*, uint32_t);
         FUN_VTABLE_FUNC func = reinterpret_cast<FUN_VTABLE_FUNC>(vtable[4]);
         func(obj, data, size);
     }
-    self->unk00 = nullptr;
-    self->unk0c = 0x80000000U;
+    self->m_data = nullptr;
+    self->m_capacityAndFlags = 0x80000000U;
 }
 
 // @f4 0x1418affa0  Havok/common/base/container/array/hkarray.inl:169
@@ -3944,20 +3944,20 @@ public:
 
 // Sixteen-byte elements; the top bit of capacity marks a block the array does not own.
 struct PooledPairArray {
-    void* data;
-    uint32_t size;
-    int32_t capacity;
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // src: reasoned name (empties the array and returns its block to the heap it came from)
 void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array, PooledBlockHeap* heap)
 {
-    array->size = 0;
-    if (array->capacity >= 0) {
-        heap->bufFree(array->data, (array->capacity & 0x3fffffff) * 16);
+    array->m_size = 0;
+    if (array->m_capacityAndFlags >= 0) {
+        heap->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * 16);
     }
-    array->data = nullptr;
-    array->capacity = 0x80000000;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = 0x80000000;
 }
 
 // @f4 0x1418b0000  Havok/common/base/container/array/hkarray.inl:169
@@ -4065,7 +4065,7 @@ struct hkbClipTrigger
     }
 };
 
-class ArrayBase
+class hkArrayBase_hkbClipTrigger
 {
 public:
     void hkArrayBase_hkbClipTrigger_pushBack(hkMemoryAllocator& alloc, const hkbClipTrigger& t);
@@ -4076,7 +4076,7 @@ private:
     int m_capacityAndFlags;
 };
 
-void ArrayBase::hkArrayBase_hkbClipTrigger_pushBack(hkMemoryAllocator& alloc, const hkbClipTrigger& t)
+void hkArrayBase_hkbClipTrigger::hkArrayBase_hkbClipTrigger_pushBack(hkMemoryAllocator& alloc, const hkbClipTrigger& t)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff))
     {
@@ -4095,13 +4095,13 @@ void ArrayBase::hkArrayBase_hkbClipTrigger_pushBack(hkMemoryAllocator& alloc, co
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
-struct hkArray16 {
+struct hkArrayBase_hkbClipGenerator_Echo {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkbClipGenerator_Echo_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
+int32_t* hkArrayBase_hkbClipGenerator_Echo_reserve(hkArrayBase_hkbClipGenerator_Echo* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
@@ -4117,13 +4117,13 @@ int32_t* hkArrayBase_hkbClipGenerator_Echo_reserve(hkArray16* self, int32_t* res
 namespace ns_hkArrayBase_hkbClipTrigger_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
-struct hkArray16 {
+struct hkArrayBase_hkbClipTrigger {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkbClipTrigger_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
+int32_t* hkArrayBase_hkbClipTrigger_reserve(hkArrayBase_hkbClipTrigger* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
@@ -4138,8 +4138,8 @@ int32_t* hkArrayBase_hkbClipTrigger_reserve(hkArray16* self, int32_t* res, void*
 // @f4 0x1418b0290  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_setSize {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArrayBase_hkbClipGenerator_Echo_setSize(hkArray16* self, void* alloc, int numElem) {
+struct hkArrayBase_hkbClipGenerator_Echo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+void hkArrayBase_hkbClipGenerator_Echo_setSize(hkArrayBase_hkbClipGenerator_Echo* self, void* alloc, int numElem) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < numElem) {
         int32_t res;
@@ -4234,49 +4234,49 @@ void hkArrayBase<hkbClipTrigger>::clear()
 namespace ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob {
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capAndFlags;
+struct hkArray_hkaAnimationSampleOnlyJob_AnimationData {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // Resets element count to zero and deallocates owned array storage.
     // src: reasoned name
     void ClearAndDeallocate();
 };
 
-void Array::ClearAndDeallocate() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_hkaAnimationSampleOnlyJob_AnimationData::ClearAndDeallocate() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (cap & 0x3fffffff) * 0xf0);
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0xf0);
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     } else {
-        data = 0;
-        capAndFlags = (int32_t)0x80000000u;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000u;
     }
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob
 
 // @f4 0x1418b0560  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbClipGenerator {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkbClipGenerator_Echo {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hkbClipGenerator(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_clearAndDeallocate_hkbClipGenerator(hkArray_hkbClipGenerator_Echo* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 16);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbClipGenerator
 
@@ -4425,10 +4425,10 @@ namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack {
 extern "C" void hkArrayUtil_reserveMore(void* self, void* src, uint32_t count);
 extern "C" float hkContainerHeapAllocator_s_alloc;
 
-struct Cls {
-    void* data;
-    int32_t size;
-    uint32_t capacity;
+struct hkArray_hkbClipTrigger {
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 class hkbEventPayload;
@@ -4444,13 +4444,13 @@ struct hkbClipTrigger {
 };
 
 
-extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* self, hkbClipTrigger* e)
+extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(hkArray_hkbClipTrigger* self, hkbClipTrigger* e)
 {
-    uint32_t cap = self->capacity & 0x3fffffff;
-    if (self->size == cap) {
+    uint32_t cap = self->m_capacityAndFlags & 0x3fffffff;
+    if (self->m_size == cap) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, self, 0x20);
     }
-    uint8_t* slot = reinterpret_cast<uint8_t*>(self->data) + (static_cast<int64_t>(self->size) << 5);
+    uint8_t* slot = reinterpret_cast<uint8_t*>(self->m_data) + (static_cast<int64_t>(self->m_size) << 5);
     if (slot != nullptr) {
         *reinterpret_cast<uint32_t*>(slot) = e->m_localTime;
         *reinterpret_cast<uint32_t*>(slot + 8) = e->m_event_m_id;
@@ -4489,7 +4489,7 @@ extern "C" void hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack(Cls* se
         *(slot + 0x19) = e->m_acyclic;
         *(slot + 0x1a) = e->m_isAnnotation;
     }
-    self->size++;
+    self->m_size++;
 }
 }   // namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_pushBack
 
@@ -4665,8 +4665,8 @@ void hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount(hkbClipTriggerArra
 namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize(hkArray16* self, int numElem) {
+struct hkArray_hkbClipGenerator_Echo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+void hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize(hkArray_hkbClipGenerator_Echo* self, int numElem) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < numElem) {
         int32_t res;

@@ -168,17 +168,17 @@ class hkbnpRagdollInterface : public hkReferencedObject {
 public:
     virtual ~hkbnpRagdollInterface();
 
-    hkRefPtr<hkReferencedObject> m_world;
+    hkRefPtr<hkReferencedObject> m_physicsInterface;
     hkRefPtr<hkReferencedObject> m_ragdoll;
-    hkPodArray<const hkReferencedObject*> m_bodies;
-    hkObjArray<hkRefPtr<hkReferencedObject> > m_constraints;
-    hkPodArray<int32_t> m_bodyIds;
+    hkPodArray<const hkReferencedObject*> m_scaledObjects;
+    hkObjArray<hkRefPtr<hkReferencedObject> > m_rigidBodyHandles;
+    hkPodArray<int32_t> m_disabledRigidBodies_m_storage_m_words;
 };
 
 // src: PC_PDB_2019 0x1417361c0
 hkbnpRagdollInterface::~hkbnpRagdollInterface() {
     m_ragdoll.setNull();
-    hkReferencedObject::removeReferences(m_bodies.m_data, m_bodies.m_size, static_cast<int>(sizeof(hkReferencedObject*)));
+    hkReferencedObject::removeReferences(m_scaledObjects.m_data, m_scaledObjects.m_size, static_cast<int>(sizeof(hkReferencedObject*)));
 }
 }   // namespace ns_hkbnpRagdollInterface_dtor
 

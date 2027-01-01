@@ -104,7 +104,7 @@ class BSCullingProcess : public NiMemObject {
 public:
   BSCullingProcess(class NiVisibleArray *);
   char cullingState[0x18];
-  NiCamera *pCamera;
+  NiCamera *m_pkCamera;
   char planes[0x1a0 - 0x20];
 };
 class NiNode : public NiMemObject {
@@ -177,7 +177,7 @@ void UI3DSceneManager::CreateUICamera() {
   p3dInterfaceCullingProcess = new BSCullingProcess(0);
   sp3dInterfaceAccum = new BSShaderAccumulator(BRCM_NORMAL);
   BSCullingProcess_SetAccumulator(p3dInterfaceCullingProcess, sp3dInterfaceAccum.ptr);
-  p3dInterfaceCullingProcess->pCamera = spUICamera.ptr;
+  p3dInterfaceCullingProcess->m_pkCamera = spUICamera.ptr;
   sp3dInterfaceAccum->eRenderMode = BSShaderManager::BSSM_RENDER_DEFERRED_GBUFFER;
   ShadowSceneNode *shadow = new ShadowSceneNode(8, 8);
   pShadowNode = shadow;
@@ -203,18 +203,18 @@ public:
     void AttachChild(NiAVObject* apNewChild, INTERFACE_LIGHT_SCHEME aeLightScheme);
 
     uint8_t unk00[0x20];
-    BSSpinLock lock;                  // +0x20
+    BSSpinLock ScenegraphLock;                  // +0x20
     uint64_t pShadowNode;
-    NiNode* sceneRoots[8];            // +0x30, one per light scheme
+    NiNode* pSchemeParentNodesA[8];            // +0x30, one per light scheme
 };
 
 // src: PC_PDB_2019 0x1412b6710
 // Attaches the child under the root of light schemes 1-7, under the manager's lock.
 void UI3DSceneManager::AttachChild(NiAVObject* apNewChild, INTERFACE_LIGHT_SCHEME aeLightScheme)
 {
-    BSAutoLock<BSSpinLock> guard(lock);
+    BSAutoLock<BSSpinLock> guard(ScenegraphLock);
     if (static_cast<uint32_t>(aeLightScheme - 1) <= 6) {
-        sceneRoots[aeLightScheme]->AttachChild(apNewChild, true);
+        pSchemeParentNodesA[aeLightScheme]->AttachChild(apNewChild, true);
     }
 }
 }   // namespace ns_UI3DSceneManager_AttachChild_INTERFACE_LIGHT_SCHEME
@@ -242,14 +242,14 @@ class UI3DSceneManager : public BSTSingletonSDMBase
 public:
 	void SetVatsEffectCamera(bool abReset);
 
-	BSCullingProcess*                             m_p3dInterfaceCullingProcess;   // +0x8
-	NiPointer<BSShaderAccumulator>    m_sp3dInterfaceAccum;          // +0x10
-	NiPointer<NiCamera>               m_spUICamera;                  // +0x18
+	BSCullingProcess*                             p3dInterfaceCullingProcess;   // +0x8
+	NiPointer<BSShaderAccumulator>    sp3dInterfaceAccum;          // +0x10
+	NiPointer<NiCamera>               spUICamera;                  // +0x18
 };
 
 void UI3DSceneManager::SetVatsEffectCamera(bool abReset)
 {
-	VatsEffectControl::SetCustomCamera(abReset ? NiPointer<NiCamera>() : m_spUICamera);
+	VatsEffectControl::SetCustomCamera(abReset ? NiPointer<NiCamera>() : spUICamera);
 }
 
 // @f4 0x142ad0290  game/interface/UI3DSceneManager.cpp:71

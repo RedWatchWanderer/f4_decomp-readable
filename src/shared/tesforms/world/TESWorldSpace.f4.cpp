@@ -213,7 +213,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered(bool abAltered);
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -285,14 +285,14 @@ template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc
         T entries[N];
         Page* next;
     };
-    Page* head;
+    Page* pHead;
     Page** next;
     Page* tail;
-    Page* freePages;
-    T* endPos;
-    T* beginPos;
-    unsigned size;
-    BSTObjectArena() : head(0), next(&head), tail(0), freePages(0), endPos(0), beginPos(0), size(0) {}
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    unsigned Size;
+    BSTObjectArena() : pHead(0), next(&pHead), tail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
     struct Iterator
     {
@@ -313,12 +313,12 @@ template <class T, class Alloc, unsigned N> class BSTObjectArena : private Alloc
     };
     Iterator end() const
     {
-        T* current = endPos;
+        T* current = pCurrAddPos;
         if (tail && current >= tail->entries + N && tail->next)
             current = tail->next->entries;
         return Iterator(current, 0);
     }
-    Iterator begin() const { return beginPos == endPos ? end() : Iterator(head ? beginPos : 0, head); }
+    Iterator begin() const { return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead); }
 };
 
 typedef BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> DoorArena;
@@ -375,16 +375,16 @@ static inline void Append(DoorCache& cache, TESObjectREFR* door)
             new (slot) TESObjectREFR*(door);
     }
 }
-struct CellMapData
+struct BSTHashMap_int_TESObjectCELL_ptr_BSTDefaultScatterTable
 {
     struct Entry
     {
-        int key;
-        TESObjectCELL* value;
+        int Key;
+        TESObjectCELL* Value;
         Entry* next;
     };
     char hashState[0xc];
-    unsigned capacity;
+    unsigned uiSize;
     char scatterState[0x18];
     Entry* entries;
     static bool IsEmpty(Entry* current, Entry* limit) { return current < limit && !current->next; }
@@ -409,17 +409,17 @@ struct CellMapData
         if (entries)
         {
             i.current = entries;
-            i.limit = entries + capacity;
+            i.limit = entries + uiSize;
             i.SkipEmpty();
         }
         return i;
     }
-    Entry* end() const { return entries ? entries + capacity : 0; }
+    Entry* end() const { return entries ? entries + uiSize : 0; }
 };
 class TESWorldSpace : public TESForm, public TESFullName, public TESTexture
 {
   public:
-    CellMapData CellMap;
+    BSTHashMap_int_TESObjectCELL_ptr_BSTDefaultScatterTable CellMap;
     TESObjectCELL* pPersistentCell;
     BGSTerrainManager* pTerrainManager;
     TESClimate* pClimate;
@@ -502,11 +502,11 @@ void TESWorldSpace::InitItemImpl()
     }
     pTerrainManager =
         new (MemoryManager::Instance().Allocate(sizeof(BGSTerrainManager), 0, false)) BGSTerrainManager(this);
-    CellMapData::Iterator it = CellMap.begin();
-    CellMapData::Entry* end = CellMap.end();
+    BSTHashMap_int_TESObjectCELL_ptr_BSTDefaultScatterTable::Iterator it = CellMap.begin();
+    BSTHashMap_int_TESObjectCELL_ptr_BSTDefaultScatterTable::Entry* end = CellMap.end();
     for (; it.current != end; it.advance())
-        if (it.current && it.current->value)
-            TESForm_InitItem(it.current->value);
+        if (it.current && it.current->Value)
+            TESForm_InitItem(it.current->Value);
     TESObjectCELL* cell = pPersistentCell;
     if (cell)
     {
@@ -515,7 +515,7 @@ void TESWorldSpace::InitItemImpl()
         DoorArena doors;
         cell->BuildTeleportDoorList(doors);
         Clear(TeleportDoorCache);
-        Reserve(TeleportDoorCache, doors.size);
+        Reserve(TeleportDoorCache, doors.Size);
         DoorArena::Iterator door = doors.begin();
         DoorArena::Iterator last = doors.end();
         for (; door.value != last.value; door.advance())
@@ -603,11 +603,11 @@ namespace ns_TESWorldSpace_GetExtCellDataFromFileByEditorID {
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};
 extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;
 inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}inline void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}
-struct File{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;int chunkSize;File* TESFile_GetThreadSafeFile(unsigned);void TESFile_SetOffset(unsigned);unsigned TESFile_GetTESForm();unsigned TESFile_GetTESChunk();void TESFile_GetChunkData_char(void*);};
-struct Grid{unsigned* offsets;void* field8;float minX,minY,maxX,maxY;unsigned base;};struct FileList{void* data;unsigned count;};
+struct File{void* field0;void* pThreadSafeParent;void* field10;void* field18;void* field20;void* ThreadSafeFileMap_pTerminator;void* field30;void* ThreadSafeFileMap_pTable;void* spPageCache;void* m_pLockedFile;void* m_pFile;void* pFormUserDataBitArray;void* pFormVersionBitArray;void* pFormIDBitArray;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* m_pBuffer;void* field280;void* field288;void* m_pCurrCell;void* field298;void* field2a0;void* field2a8;void* field2b0;int m_actualChunkSize;File* TESFile_GetThreadSafeFile(unsigned);void TESFile_SetOffset(unsigned);unsigned TESFile_GetTESForm();unsigned TESFile_GetTESChunk();void TESFile_GetChunkData_char(void*);};
+struct TESWorldSpace_OFFSET_DATA{unsigned* pCellFileOffsets;void* pCellFileSizes;float OffsetMinCoords_x,OffsetMinCoords_y,OffsetMaxCoords_x,OffsetMaxCoords_y;unsigned iFileOffset;};struct TESFileArray{void* pElements;unsigned uiNumElements;};
 inline int Coordinate(float value){float integer=(float)(int)value;if(!(value-integer>=0.f))integer-=1.f;return (int)integer>>12;}
-struct TESWorldSpace{void* field0;FileList* sources;File* TESForm_GetFile(unsigned);Grid* TESWorldSpace_GetOffsetData(File*);int TESWorldSpace_GetIndexForCellCoord(File*,int,int);bool TESWorldSpace_GetExtCellDataFromFileByEditorID(const char*,int*,int*);};
-bool TESWorldSpace::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* apCellID,int* aiOutX,int* aiOutY){Tag tag(0x68);unsigned count=sources?sources->count:0;for(unsigned i=0;i<count;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);Grid* grid=TESWorldSpace_GetOffsetData(file);if(!grid)continue;int x=Coordinate(grid->minX);int startY=Coordinate(grid->minY);int endX=Coordinate(grid->maxX);int endY=Coordinate(grid->maxY);for(;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(file,x,y);if(index==-1)continue;unsigned ioffset=grid->offsets[(unsigned)index];if(!ioffset)continue;file->TESFile_SetOffset(ioffset+grid->base);if(file->TESFile_GetTESForm()!=CELL_ID)continue;if(file->TESFile_GetTESChunk()!=EDID_ID)continue;int bytes=file->chunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,apCellID)!=0){Free(buffer);continue;}*aiOutX=x;*aiOutY=y;Free(buffer);return true;}}}return false;}
+struct TESWorldSpace{void* field0;TESFileArray* SourceFiles;File* TESForm_GetFile(unsigned);TESWorldSpace_OFFSET_DATA* TESWorldSpace_GetOffsetData(File*);int TESWorldSpace_GetIndexForCellCoord(File*,int,int);bool TESWorldSpace_GetExtCellDataFromFileByEditorID(const char*,int*,int*);};
+bool TESWorldSpace::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* apCellID,int* aiOutX,int* aiOutY){Tag tag(0x68);unsigned count=SourceFiles?SourceFiles->uiNumElements:0;for(unsigned i=0;i<count;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);TESWorldSpace_OFFSET_DATA* grid=TESWorldSpace_GetOffsetData(file);if(!grid)continue;int x=Coordinate(grid->OffsetMinCoords_x);int startY=Coordinate(grid->OffsetMinCoords_y);int endX=Coordinate(grid->OffsetMaxCoords_x);int endY=Coordinate(grid->OffsetMaxCoords_y);for(;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(file,x,y);if(index==-1)continue;unsigned ioffset=grid->pCellFileOffsets[(unsigned)index];if(!ioffset)continue;file->TESFile_SetOffset(ioffset+grid->iFileOffset);if(file->TESFile_GetTESForm()!=CELL_ID)continue;if(file->TESFile_GetTESChunk()!=EDID_ID)continue;int bytes=file->m_actualChunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,apCellID)!=0){Free(buffer);continue;}*aiOutX=x;*aiOutY=y;Free(buffer);return true;}}}return false;}
 }   // namespace ns_TESWorldSpace_GetExtCellDataFromFileByEditorID
 
 // @f4 0x140493070  shared/tesforms/world/TESWorldSpace.cpp:2352
@@ -1166,8 +1166,8 @@ class BSTHashMap
 public:
     struct Entry
     {
-        K key;
-        V value;
+        K Key;
+        V Value;
         Entry* pNext;
     };
 
@@ -1178,9 +1178,9 @@ public:
         {
             Entry* current = 0;
             Entry* limit = 0;
-            if (map.pEntries) {
-                limit = map.pEntries + map.uiCapacity;
-                current = map.pEntries;
+            if (map.pTable) {
+                limit = map.pTable + map.uiSize;
+                current = map.pTable;
                 bool done = false;
                 do {
                     if (current < limit && !current->pNext)
@@ -1206,8 +1206,8 @@ public:
         void Get(K& key, V& value) const
         {
             if (pCurrent) {
-                key = pCurrent->key;
-                value.Acquire(pCurrent->value);
+                key = pCurrent->Key;
+                value.Acquire(pCurrent->Value);
             }
         }
 
@@ -1216,12 +1216,12 @@ public:
     };
 
     const_iterator begin() const { return const_iterator(*this); }
-    const_iterator end() const { return const_iterator(pEntries ? pEntries + uiCapacity : 0); }
+    const_iterator end() const { return const_iterator(pTable ? pTable + uiSize : 0); }
 
     char pad00[0x0c];
-    unsigned int uiCapacity;
+    unsigned int uiSize;
     char pad10[0x18];
-    Entry* pEntries;
+    Entry* pTable;
 };
 
 typedef BSTHashMap<RefHandle, NiPointer<BSMultiBoundNode> > MultiboundRefMap;
@@ -1372,8 +1372,8 @@ namespace ns_TESWorldSpace_AttachMultiBoundNodes {
 template <class K, class V>
 struct BSTScatterTableEntry
 {
-    K key;
-    V value;
+    K Key;
+    V Value;
     BSTScatterTableEntry* pNext;
 };
 
@@ -1390,9 +1390,9 @@ public:
         {
             Entry* pEntry = 0;
             Entry* pEnd = 0;
-            if (arMap.pEntries) {
-                pEnd = arMap.pEntries + arMap.uiCapacity;
-                pEntry = arMap.pEntries;
+            if (arMap.pTable) {
+                pEnd = arMap.pTable + arMap.uiSize;
+                pEntry = arMap.pTable;
                 bool bDone = false;
                 do {
                     if (pEntry < pEnd && !pEntry->pNext)
@@ -1409,7 +1409,7 @@ public:
         {
             typename V::element_type* pValue = 0;
             if (pCurrent)
-                pValue = pCurrent->value;
+                pValue = pCurrent->Value;
             return pValue;
         }
         static __forceinline void Advance(Entry*& arpEntry, Entry* apLimit)
@@ -1430,12 +1430,12 @@ public:
     };
 
     const_iterator begin() const { return const_iterator(*this); }
-    const_iterator end() const { return const_iterator(pEntries ? pEntries + uiCapacity : 0); }
+    const_iterator end() const { return const_iterator(pTable ? pTable + uiSize : 0); }
 
     char pad00[0x0c];
-    unsigned int uiCapacity;   // +0x0c
+    unsigned int uiSize;   // +0x0c
     char pad10[0x18];
-    Entry* pEntries;           // +0x28
+    Entry* pTable;           // +0x28
 };
 
 
@@ -1557,7 +1557,7 @@ public:
 
     char pad00[0x160];
     NiPointer<BSPortalGraph> spPortalGraph;   // +0x160
-    MultiboundMap* pMultiboundMap;            // +0x168
+    MultiboundMap* pMultiboundRefMap;            // +0x168
     void* pRefMultiboundMap;                  // +0x170
     NiPointer<NiNode> spMultiboundNode;       // +0x178
 };
@@ -1574,9 +1574,9 @@ struct EntryAdvance
 void TESWorldSpace::AttachMultiBoundNodes()
 {
     if (spMultiboundNode && spPortalGraph) {
-        MultiboundMap::const_iterator iter = pMultiboundMap->begin();
+        MultiboundMap::const_iterator iter = pMultiboundRefMap->begin();
         MultiboundMap::Entry* const pLimit = iter.pLimit;
-        const MultiboundMap::const_iterator kEnd = pMultiboundMap->end();
+        const MultiboundMap::const_iterator kEnd = pMultiboundRefMap->end();
         while (iter != kEnd) {
             NiPointer<BSMultiBoundNode> spNode;
             spNode = iter.GetValue();
@@ -1822,7 +1822,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -1865,8 +1865,8 @@ public:
     uint8_t cFlags;
     uint16_t sParentUseFlags;
     uint8_t cWorldFlags;
-    int16_t FixedCenterX;
-    int16_t FixedCenterY;
+    int16_t FixedCenter_sX;
+    int16_t FixedCenter_sY;
     BSTHashMap<unsigned int, PersistentRefArray*, BSTDefaultScatterTable> FixedPersistentRefMap;
     PersistentRefArray MobilePersistentRefs;
 };
@@ -2448,7 +2448,7 @@ public:
     uint64_t unk048;
     uint64_t unk050;
     uint64_t unk058;
-    uint64_t unk060;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk070;
     uint64_t unk078;
@@ -2708,11 +2708,11 @@ class IOManager {
 public:
     void Pause();
     void Resume();
-    uint32_t GetThreadID() const { return threadId; }
+    uint32_t GetThreadID() const { return iIOManagerThreadID; }
 
 private:
     unsigned char threadState[0x1420];
-    uint32_t threadId;
+    uint32_t iIOManagerThreadID;
 };
 
 class TESFile;
@@ -2736,11 +2736,11 @@ public:
     CHUNK_ID GetTESChunk();
     bool NextChunk();
     bool GetChunkData(void* buffer, uint32_t size);
-    uint32_t GetChunkSize() const { return chunkSize; }
+    uint32_t GetChunkSize() const { return m_actualChunkSize; }
 
 private:
     unsigned char fileState[0x2b8];
-    uint32_t chunkSize;
+    uint32_t m_actualChunkSize;
 };
 
 class TESWorldSpace : public TESForm {
@@ -2749,14 +2749,14 @@ public:
 
 private:
     unsigned char worldState[0x2a8];
-    void* lowResMaxHeightData;
+    void* pMaxHeightData;
 };
 
 // src: PC_PDB_2019 0x140497150
 void TESWorldSpace::LoadLowResMaxHeightData()
 {
     AutoMemContext memoryContext(0x68);
-    if (!lowResMaxHeightData) {
+    if (!pMaxHeightData) {
         IOManager* ioManager = pIOManager_2;
         const unsigned long currentThreadId = GetCurrentThreadId();
         bool paused;
@@ -2772,8 +2772,8 @@ void TESWorldSpace::LoadLowResMaxHeightData()
             for (CHUNK_ID chunk = file->GetTESChunk(); chunk != kNoChunk; chunk = file->GetTESChunk()) {
                 if (chunk == kMaxHeightData) {
                     const uint32_t size = file->GetChunkSize();
-                    lowResMaxHeightData = MemoryManager::GetSingleton().Allocate(size, 0, false);
-                    file->GetChunkData(lowResMaxHeightData, size);
+                    pMaxHeightData = MemoryManager::GetSingleton().Allocate(size, 0, false);
+                    file->GetChunkData(pMaxHeightData, size);
                     break;
                 }
                 if (!file->NextChunk())
@@ -2843,7 +2843,7 @@ struct OffsetDataMap {
 
     bool GetAt(TESFile* key, OffsetData*& value) const {
         uint32_t index = KeyToHashIndex(key);
-        OffsetDataMapItem* item = table[index];
+        OffsetDataMapItem* item = m_ppkHashTable[index];
         while (item) {
             if (IsKeysEqual(key, item->key)) {
                 value = item->value;
@@ -2854,9 +2854,9 @@ struct OffsetDataMap {
         return false;
     }
 
-    uint32_t hashSize;
-    OffsetDataMapItem** table;
-    uint32_t count;
+    uint32_t m_uiHashSize;
+    OffsetDataMapItem** m_ppkHashTable;
+    uint32_t m_kAllocator;
 };
 
 // src: RTTI (TESWorldSpace vtable)
@@ -2885,21 +2885,21 @@ OffsetData* TESWorldSpace::CreateOffsetData(TESFile* apFile) {
 
 // @f4 0x140498410  shared/tesforms/world/TESWorldSpace.cpp:4196
 namespace ns_TESWorldSpace_FreeOffsetData {
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct Value{void* first;void* second;};struct Item{Item* next;size_t key;Value* value;};struct Map{virtual void v0();virtual unsigned Hash(size_t)const;unsigned count;Item** buckets;void* First()const{for(unsigned i=0;i<count;++i)if(buckets[i])return buckets[i];return 0;}void Next(void*& pos,size_t& key,Value*& value)const{Item* item=(Item*)pos;key=item->key;value=item->value;if(item->next){pos=item->next;return;}unsigned i=Hash(item->key);for(++i;i<count;++i){item=buckets[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_TESWorldSpace();};struct TESWorldSpace{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;Map map;void TESWorldSpace_FreeOffsetData();};void TESWorldSpace::TESWorldSpace_FreeOffsetData(){Tag tag(0x68);void* pos=map.First();while(pos){size_t key=0;Value* value=0;map.Next(pos,key,value);if(value){Free(value->first);Free(value->second);Free(value);}}map.NiTMapBase_RemoveAll_TESWorldSpace();}
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}struct TESWorldSpace_OFFSET_DATA{void* pCellFileOffsets;void* pCellFileSizes;};struct NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr{NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr* m_pkNext;size_t m_key;TESWorldSpace_OFFSET_DATA* m_val;};struct NiTMap_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr{virtual void v0();virtual unsigned Hash(size_t)const;unsigned m_uiHashSize;NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr** m_ppkHashTable;void* First()const{for(unsigned i=0;i<m_uiHashSize;++i)if(m_ppkHashTable[i])return m_ppkHashTable[i];return 0;}void Next(void*& pos,size_t& key,TESWorldSpace_OFFSET_DATA*& value)const{NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr* item=(NiTMapItem_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr*)pos;key=item->m_key;value=item->m_val;if(item->m_pkNext){pos=item->m_pkNext;return;}unsigned i=Hash(item->m_key);for(++i;i<m_uiHashSize;++i){item=m_ppkHashTable[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_TESWorldSpace();};struct TESWorldSpace{void* field0;void* SourceFiles;void* field10;void* field18;void* field20;void* strFullName;void* field30;void* TextureName;void* field40;void* field48;void* field50;void* CellMap_pTerminator;void* field60;void* CellMap_pTable;void* pPersistentCell;void* pTerrainManager;void* pClimate;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* FixedPersistentRefMap_pTerminator;void* fieldb8;void* FixedPersistentRefMap_pTable;void* MobilePersistentRefs_pBuffer;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* OverlappedMultiboundMap_pTerminator;void* field100;void* OverlappedMultiboundMap_pTable;void* pSkyCell;void* field118;void* field120;void* field128;void* LocationMap_pTerminator;void* field138;void* LocationMap_pTable;void* TeleportDoorCache_pBuffer;void* field150;void* field158;void* spPortalGraph;void* pMultiboundRefMap;void* pRefMultiboundMap;void* spMultiboundNode;void* spPortalSharedNode;void* pParentWorld;void* pLightingTemplate;void* pWorldWater;void* pLODWater;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* pMusicType;void* field1d8;void* field1e0;NiTMap_TESFile_ptr_TESWorldSpace_OFFSET_DATA_ptr map;void TESWorldSpace_FreeOffsetData();};void TESWorldSpace::TESWorldSpace_FreeOffsetData(){Tag tag(0x68);void* pos=map.First();while(pos){size_t key=0;TESWorldSpace_OFFSET_DATA* value=0;map.Next(pos,key,value);if(value){Free(value->pCellFileOffsets);Free(value->pCellFileSizes);Free(value);}}map.NiTMapBase_RemoveAll_TESWorldSpace();}
 }   // namespace ns_TESWorldSpace_FreeOffsetData
 
 // @f4 0x14049a2a0  bscore/BSTScatterTable.h:527
 namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_int {
-struct ScatterEntry {
-    uint32_t key;
-    uint64_t value;
-    ScatterEntry* next;
-    ScatterEntry(const uint32_t& newKey, const uint64_t& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+struct BSTScatterTableEntry_int_TESObjectCELL_ptr {
+    uint32_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_int_TESObjectCELL_ptr* pNext;
+    BSTScatterTableEntry_int_TESObjectCELL_ptr(const uint32_t& newKey, const uint64_t& newValue, BSTScatterTableEntry_int_TESObjectCELL_ptr* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_int_TESObjectCELL(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_int_TESObjectCELL_ptr* BSTScatterTableKernel_GetNewEntry_int_TESObjectCELL(ScatterTable* table, BSTScatterTableEntry_int_TESObjectCELL_ptr* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -2907,45 +2907,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    int SetAtIfNotPresent(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const uint64_t* value, uint64_t* prevVal);
+    BSTScatterTableEntry_int_TESObjectCELL_ptr* sentinel;
+    int SetAtIfNotPresent(BSTScatterTableEntry_int_TESObjectCELL_ptr* entries, uint32_t hash, const uint32_t* key, const uint64_t* value, uint64_t* prevVal);
 };
 
 // src: PC_PDB_2019 0x14049a2a0
-int ScatterTable::SetAtIfNotPresent(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue, uint64_t* arPreviousValueHandler) {
+int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry_int_TESObjectCELL_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue, uint64_t* arPreviousValueHandler) {
     int result = 0;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_int_TESObjectCELL_ptr* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, sentinel);
             --freeCount;
             result = 1;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_int_TESObjectCELL_ptr* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    *arPreviousValueHandler = cur->value;
+                if (cur->Key == *aKey) {
+                    *arPreviousValueHandler = cur->Value;
                     result = -1;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_int_TESObjectCELL(this, entries);
+                BSTScatterTableEntry_int_TESObjectCELL_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_int_TESObjectCELL(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry_int_TESObjectCELL_ptr* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_int_TESObjectCELL_ptr), entry, sizeof(BSTScatterTableEntry_int_TESObjectCELL_ptr));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, sentinel);
                     }
                     result = 1;
                 }

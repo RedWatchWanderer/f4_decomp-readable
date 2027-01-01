@@ -45,22 +45,22 @@ class BSNavmesh {
 public:
   typedef NiPoint3 Vertex;
   struct Triangle {
-    unsigned short vertices[3];
+    unsigned short Vertices[3];
     char rest[18];
   };
   virtual ~BSNavmesh();
   virtual unsigned QNavmeshID() const;
-  long refCount;
-  const Vertex *pVertices;
+  long uiRefCount;
+  const Vertex *Vertices_pBuffer;
   char pad18[16];
-  const Triangle *pTriangles;
+  const Triangle *Triangles_pBuffer;
 };
 struct BSFastNavmeshTriHandle {
   BSNavmesh *mesh;
   unsigned short triangle;
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 position;
+  NiPoint3 Location;
   unsigned __int64 Key() const {
     return static_cast<unsigned __int64>(mesh->QNavmeshID() << 16) | triangle;
   }
@@ -77,7 +77,7 @@ extern void BSTArray_dtor_BSNavmesh_256(void *self);
 class BSPathingLockData {
 public:
   virtual ~BSPathingLockData();
-  long refCount;
+  long uiRefCount;
 };
 
 class BSTSmallArrayHeapAllocatorCore {
@@ -108,7 +108,7 @@ struct NavmeshSearchDoorFilter {
   bool IgnoreLocks;
   ~NavmeshSearchDoorFilter() {
     BSPathingLockData *p = spActorLockData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
 };
@@ -171,8 +171,8 @@ class NavMeshSearchMaxCost {
   char searchQueue[0x110];
   PathNode *pBestNodeSoFar, *pLastSearchedNode;
   void *pStartAStarNode;
-  __int64 startTime, timeLimit;
-  char connectedNodes[0x28];
+  __int64 SearchTimer_iStartTime, SearchTimer_iTargetTime;
+  char ConnectedNodes[0x28];
   bool bIsRunningInTasklet;
   BSFastNavmeshTriLocation StartNode, GoalNode;
   INavmeshSearchFilterSet *pFilters;
@@ -226,7 +226,7 @@ bool NavMeshSearchMaxCost::BuildNodePath(
     BSScrapArray<BSFastNavmeshEdgeHandle> &arReturnLinkArray) {
   StartNode.mesh = arStartNode.mesh;
   StartNode.triangle = arStartNode.triangle;
-  StartNode.position.Copy(arStartNode.position);
+  StartNode.Location.Copy(arStartNode.Location);
   arReturnNodeArray.clear();
   arReturnLinkArray.clear();
   AStarSearch_ClearSearchData_BSFastNavmeshTriLocation(this);
@@ -239,20 +239,20 @@ bool NavMeshSearchMaxCost::BuildNodePath(
       if (BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(&arOptimalLocation, &spgoalMesh, usgoalTri)) {
         GoalNode.mesh = spgoalMesh;
         GoalNode.triangle = usgoalTri;
-        const BSNavmesh::Vertex *vertices = spgoalMesh->pVertices;
-        const BSNavmesh::Triangle &tri = spgoalMesh->pTriangles[usgoalTri];
-        NiPoint3 sum = vertices[tri.vertices[0]];
-        sum += vertices[tri.vertices[1]];
-        sum += vertices[tri.vertices[2]];
-        GoalNode.position.Copy(sum * 0.333333f);
+        const BSNavmesh::Vertex *vertices = spgoalMesh->Vertices_pBuffer;
+        const BSNavmesh::Triangle &tri = spgoalMesh->Triangles_pBuffer[usgoalTri];
+        NiPoint3 sum = vertices[tri.Vertices[0]];
+        sum += vertices[tri.Vertices[1]];
+        sum += vertices[tri.Vertices[2]];
+        GoalNode.Location.Copy(sum * 0.333333f);
         bHasGoalNode = true;
       }
       BSNavmesh *mesh = spgoalMesh;
-      if (mesh && !_InterlockedDecrement(&mesh->refCount))
+      if (mesh && !_InterlockedDecrement(&mesh->uiRefCount))
         delete mesh;
     }
   }
-  float cost = (StartNode.position - GoalNode.position).Length();
+  float cost = (StartNode.Location - GoalNode.Location).Length();
   void *first = AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode(this, arStartNode.Key(), arStartNode, 0, cost);
   if (!pStartAStarNode)
     pStartAStarNode = first;

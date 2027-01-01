@@ -15,50 +15,50 @@ struct ValueOwner {
     TESObjectREFR source;
 };
 
-struct IdAmount {
-    uint32_t id;
-    float amount;
+struct BSTTuple_unsigned_int_float {
+    uint32_t First;
+    float Second;
 };
 
-struct IdAmountArray {
-    uint64_t unk00;
-    IdAmount* data;
+struct BSScrapArray_BSTTuple_unsigned_int_float {
+    uint64_t pScrapHeap;
+    BSTTuple_unsigned_int_float* pBuffer;
     uint64_t unk10;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct AccumulateContext {
-    ValueOwner** owner;
-    IdAmountArray* totals;
+    ValueOwner** sprobot;
+    BSScrapArray_BSTTuple_unsigned_int_float* compareResistInfo;
 };
 
-struct Singleton {
+struct ActorValue {
     uint8_t unk00[0x188];
-    void* first;
+    void* pPOISON_RESISTANCE;
     uint8_t unk190[0x170];
-    void* third;
-    void* second;
+    void* pRAD_INGESTION_RESISTANCE;
+    void* pRAD_EXPOSURE_RESISTANCE;
 };
 
 class TESForm;
-Singleton* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(TESForm* form);
 
 // Adds the owner's current value to form's running total unless form is one of the three excluded singletons.
 uint32_t RobotModMenu_lambda_544ecaf4_operator_call(AccumulateContext* context, TESForm* arInfo) {
-    float amount = (*context->owner)->source.GetValue();
-    if (arInfo != BSTSingletonImplicit_ActorValue_QInstance()->first && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->second && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->third && amount != 0.0f) {
+    float amount = (*context->sprobot)->source.GetValue();
+    if (arInfo != BSTSingletonImplicit_ActorValue_QInstance()->pPOISON_RESISTANCE && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->pRAD_EXPOSURE_RESISTANCE && arInfo != BSTSingletonImplicit_ActorValue_QInstance()->pRAD_INGESTION_RESISTANCE && amount != 0.0f) {
         uint32_t id = InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(arInfo);
-        IdAmountArray* totals = context->totals;
+        BSScrapArray_BSTTuple_unsigned_int_float* totals = context->compareResistInfo;
         uint32_t index = 0xffffffff;
-        uint32_t size = totals->size;
+        uint32_t size = totals->iSize;
         for (uint32_t i = 0; i < size && index == 0xffffffff; ++i) {
-            if (id == totals->data[i].id) {
+            if (id == totals->pBuffer[i].First) {
                 index = i;
             }
         }
         if (index != 0xffffffff) {
-            totals->data[index].amount += amount;
+            totals->pBuffer[index].Second += amount;
         }
     }
     return BSContainer::Continue;

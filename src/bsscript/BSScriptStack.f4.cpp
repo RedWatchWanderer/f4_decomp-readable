@@ -201,42 +201,42 @@ template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
 public:
   struct Page {
-    T entries[N];
-    Page *next;
+    T cBuffer[N];
+    Page *pNext;
   };
-  Page *head, **tailLink, *tail, *freePages;
-  T *write, *read;
-  unsigned count;
+  Page *pHead, **ppTail, *pCurr, *pAvail;
+  T *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
   void reset() {
-    tailLink = &head;
-    tail = 0;
-    write = 0;
-    read = 0;
+    ppTail = &pHead;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
   }
   void releasePage() {
-    Page *page = head;
-    Page *next = head->next;
-    if (page == tail) {
-      write = 0;
-      read = 0;
-      tailLink = &head;
-      tail = 0;
+    Page *page = pHead;
+    Page *next = pHead->pNext;
+    if (page == pCurr) {
+      pCurrAddPos = 0;
+      pCurrHeadPos = 0;
+      ppTail = &pHead;
+      pCurr = 0;
     } else
-      read = next->entries;
-    head->next = freePages;
-    freePages = head;
-    head = next;
+      pCurrHeadPos = next->cBuffer;
+    pHead->pNext = pAvail;
+    pAvail = pHead;
+    pHead = next;
   }
   Page *acquirePage() {
-    Page *page = freePages;
+    Page *page = pAvail;
     if (page)
-      freePages = page->next;
+      pAvail = page->pNext;
     else
       page = static_cast<Page *>(this->Allocate(sizeof(Page)));
     if (page) {
-      page->next = 0;
-      *tailLink = page;
-      tailLink = &page->next;
+      page->pNext = 0;
+      *ppTail = page;
+      ppTail = &page->pNext;
       return page;
     }
     return 0;
@@ -248,10 +248,10 @@ private:
 public:
   void append(const T &line) { new (Reserve()) T(line); }
   void popFront() {
-    read->~T();
-    if (++read >= head->entries + N)
+    pCurrHeadPos->~T();
+    if (++pCurrHeadPos >= pHead->cBuffer + N)
       releasePage();
-    --count;
+    --Size;
   }
 };
 
@@ -265,8 +265,8 @@ struct MemoryContext {
 namespace BSScript {
 class StackFrame {
 public:
-  void *owner;
-  StackFrame *previous;
+  void *rkParent;
+  StackFrame *pPreviousFrame;
 };
 typedef BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> StackTrace;
 class Stack {
@@ -283,9 +283,9 @@ public:
 void Stack::ConvertToStackTrace(StackTrace &arkStackTrace) const {
   MemoryContext context;
 
-  while (arkStackTrace.count)
+  while (arkStackTrace.Size)
     arkStackTrace.popFront();
-  while (arkStackTrace.head)
+  while (arkStackTrace.pHead)
     arkStackTrace.releasePage();
   arkStackTrace.reset();
   if (!uiFrames) {
@@ -293,18 +293,18 @@ void Stack::ConvertToStackTrace(StackTrace &arkStackTrace) const {
   } else {
     StackFrame *frame = pTop;
     BSFixedString scurrentLine;
-    for (; frame; frame = frame->previous) {
+    for (; frame; frame = frame->pPreviousFrame) {
       TranslateStackFrame(*frame, scurrentLine, true);
-      if (!arkStackTrace.tail ||
-          arkStackTrace.write == arkStackTrace.tail->entries + 32) {
+      if (!arkStackTrace.pCurr ||
+          arkStackTrace.pCurrAddPos == arkStackTrace.pCurr->cBuffer + 32) {
         StackTrace::Page *page = arkStackTrace.acquirePage();
-        arkStackTrace.tail = page;
-        arkStackTrace.write = page ? page->entries : 0;
-        if (!arkStackTrace.read)
-          arkStackTrace.read = arkStackTrace.write;
+        arkStackTrace.pCurr = page;
+        arkStackTrace.pCurrAddPos = page ? page->cBuffer : 0;
+        if (!arkStackTrace.pCurrHeadPos)
+          arkStackTrace.pCurrHeadPos = arkStackTrace.pCurrAddPos;
       }
-      ++arkStackTrace.count;
-      new (arkStackTrace.write++) BSFixedString(scurrentLine);
+      ++arkStackTrace.Size;
+      new (arkStackTrace.pCurrAddPos++) BSFixedString(scurrentLine);
     }
   }
 }
@@ -315,7 +315,7 @@ void Stack::ConvertToStackTrace(StackTrace &arkStackTrace) const {
 struct RefObj
 {
     virtual ~RefObj() {}
-    volatile long refCount;   // 0x8
+    volatile long uiRefCount;   // 0x8
     uint32_t pad;
     uint8_t data[1];          // 0x10
 };
@@ -323,14 +323,14 @@ struct RefObj
 struct Ref
 {
     RefObj* ptr;
-    Ref(RefObj* r) : ptr(0) { if (r) { ptr = r; _InterlockedIncrement(&ptr->refCount); } }
-    ~Ref() throw() { if (ptr && _InterlockedDecrement(&ptr->refCount) == 0) delete ptr; }
+    Ref(RefObj* r) : ptr(0) { if (r) { ptr = r; _InterlockedIncrement(&ptr->uiRefCount); } }
+    ~Ref() throw() { if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0) delete ptr; }
 };
 
 struct Inner
 {
     uint64_t pad;
-    RefObj* ref;              // 0x8
+    RefObj* pType;              // 0x8
 };
 
 struct Visitor
@@ -361,16 +361,16 @@ struct Visitor
 struct Node
 {
     uint64_t pad;
-    Node* next;               // 0x8
+    Node* pPreviousFrame;               // 0x8
 };
 
 struct Owner
 {
     uint8_t pad0[0x60];
-    Node* head;               // 0x60
+    Node* pTop;               // 0x60
     uint8_t pad1[8];
     uint8_t lock[0x28];       // 0x70
-    Inner* inner;             // 0x98
+    Inner* kObjToUnbind;             // 0x98
 };
 
 void BSScript_Variable_PreSave(void* a);
@@ -380,12 +380,12 @@ void BSScript_StackFrame_PreSave(Node* n, Visitor* v, void* c);
 void BSScript_Stack_PreSave(Owner* self, Visitor* v, void* c)
 {
     BSScript_Variable_PreSave(self->lock);
-    if (self->inner)
+    if (self->kObjToUnbind)
     {
-        Ref p(self->inner->ref);
+        Ref p(self->kObjToUnbind->pType);
         BSScript_Internal_WritableStringTable_AddToStringTable(v->GetWritableStringTable(), p.ptr->data);
     }
-    for (Node* pcurFrame = self->head; pcurFrame; pcurFrame = pcurFrame->next)
+    for (Node* pcurFrame = self->pTop; pcurFrame; pcurFrame = pcurFrame->pPreviousFrame)
         BSScript_StackFrame_PreSave(pcurFrame, v, c);
 }
 
@@ -399,24 +399,24 @@ struct BSStorage {
   virtual int read(size_t, unsigned char *) const = 0;
   virtual int write(size_t, const unsigned char *) = 0;
   struct Buffer {
-    size_t size;
+    size_t Capacity;
     char *start;
-    char *cursor;
+    char *pHead;
   };
-  unsigned references;
+  unsigned uiRefCount;
   unsigned char streamFlags[4];
-  Buffer *buffer;
-  bool buffered;
+  Buffer *upStreamBuffer;
+  bool UseStreamBuffer;
   int PrepareStreamBuffer(size_t);
   template <class T> int writeValue(T value) {
-    if (!buffered || !buffer)
+    if (!UseStreamBuffer || !upStreamBuffer)
       return write(sizeof(T), reinterpret_cast<const unsigned char *>(&value));
     int result = PrepareStreamBuffer(sizeof(T));
     if (result)
       return result;
-    Buffer &active = *buffer;
-    *reinterpret_cast<T *>(active.cursor) = value;
-    active.cursor += sizeof(T);
+    Buffer &active = *upStreamBuffer;
+    *reinterpret_cast<T *>(active.pHead) = value;
+    active.pHead += sizeof(T);
     return 0;
   }
   template <class T> int put(const T &value) { return writeValue(value); }
@@ -871,7 +871,7 @@ public:
     ~BSFixedString() throw();
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 void BSFixedString_ctor(BSFixedString* string) throw();
@@ -892,7 +892,7 @@ namespace BSScript {
 class StackFrame {
 public:
     char pad[8];
-    StackFrame* pNext;
+    StackFrame* pPreviousFrame;
 };
 
 class __declspec(novtable) ICachedErrorMessage {
@@ -957,7 +957,7 @@ private:
 void Stack::DumpDebugInfo(unsigned int auiFrameOffset, ErrorLogger& arkErrorLogger, bool abVerbose) const
 {
     unsigned int index = 0;
-    for (const StackFrame* frame = pTop; frame; frame = frame->pNext) {
+    for (const StackFrame* frame = pTop; frame; frame = frame->pPreviousFrame) {
         if (index == auiFrameOffset) {
             DumpFrameDebugInfo(*frame, "", arkErrorLogger, abVerbose);
             return;
@@ -1464,18 +1464,18 @@ struct Variable
 struct Stack
 {
     uint8_t unk00[0x50];
-    uint32_t pageCount;              // 0x50
+    uint32_t kPages_iSize;              // 0x50
     uint32_t pad54;
-    uint32_t frameCount;             // 0x58
+    uint32_t uiFrames;             // 0x58
     uint8_t unk5C[0x68 - 0x5C];
-    uint32_t state;                  // 0x68
-    uint32_t freezeState;            // 0x6C
-    Variable returnValue;// 0x70
-    uint32_t stackID;                // 0x80
-    uint32_t stackType;              // 0x84
-    void* unk88;
-    void* callback;                  // 0x90
-    void* objectToUnbind;            // 0x98
+    uint32_t eState;                  // 0x68
+    uint32_t eFreezeState;            // 0x6C
+    Variable kReturnValue;// 0x70
+    uint32_t uiStackID;                // 0x80
+    uint32_t eStackType;              // 0x84
+    void* pOwningTasklet;
+    void* kCallback;                  // 0x90
+    void* kObjToUnbind;            // 0x98
     void DumpBaseDebugInfo(void* logger) const;
 };
 
@@ -1497,23 +1497,23 @@ void Stack::DumpBaseDebugInfo(void* arkErrorLogger) const
 {
     using BSScript::Internal::CachedErrorMessageImpl;
     char sbuffer[1024];
-    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "Dumping stack %u:", stackID);
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "Dumping stack %u:", uiStackID);
     Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
-    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tFrame count: %u (Page count: %u)", frameCount, pageCount);
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tFrame count: %u (Page count: %u)", uiFrames, kPages_iSize);
     Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
 
     const char* freeze = "<invalid freeze state>";
-    switch (freezeState)
+    switch (eFreezeState)
     {
     case 0: freeze = "Unfrozen"; break;
     case 1: freeze = "Freezing"; break;
     case 2: freeze = "Frozen"; break;
     }
-    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tState: %s (Freeze state: %s)", BSScript_StackStateToString(state), freeze);
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tState: %s (Freeze state: %s)", BSScript_StackStateToString(eState), freeze);
     Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
 
     const char* type = sInvalidC;
-    switch (stackType)
+    switch (eStackType)
     {
     case 0: type = sNormalC; break;
     case 1: type = sPropInitC; break;
@@ -1523,12 +1523,12 @@ void Stack::DumpBaseDebugInfo(void* arkErrorLogger) const
     Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
 
     char svarString[1024];
-    BSScript_Variable_CastToString(&returnValue, svarString, sizeof(svarString), true, false);
+    BSScript_Variable_CastToString(&kReturnValue, svarString, sizeof(svarString), true, false);
     BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tReturn register: %s", svarString);
     Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
-    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tHas stack callback: %s", callback ? "Yes" : "No");
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tHas stack callback: %s", kCallback ? "Yes" : "No");
     Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
-    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tHas unbind object: %s", objectToUnbind ? "Yes" : "No");
+    BSsprintf_char_uint64(sbuffer, sizeof(sbuffer), "\tHas unbind object: %s", kObjToUnbind ? "Yes" : "No");
     Report(arkErrorLogger, CachedErrorMessageImpl<char*>(sbuffer));
     Report(arkErrorLogger, CachedErrorMessageImpl<const char*>("\tStack trace:"));
 }
@@ -1652,21 +1652,21 @@ public:
 
 struct Variable
 {
-	void* type;
-	void* value;
+	void* VarType;
+	void* uiValue;
 };
 
 struct StackFrame
 {
-	void* unk00;
-	void* unk08;
-	IFunction* owningFunction;
-	void* unk18;
-	uint32_t ip;
+	void* rkParent;
+	void* pPreviousFrame;
+	IFunction* pOwningFunction;
+	void* pOwningObjectType;
+	uint32_t uiIP;
 	uint32_t pad24;
-	void* unk28;
-	void* unk30;
-	uint32_t size;
+	void* kSelf_VarType;
+	void* kSelf_uiValue;
+	uint32_t uiSize;
 	uint32_t pad3c;
 };
 
@@ -1697,8 +1697,8 @@ public:
 	void DumpFrameDebugInfo(StackFrame* frame, const char* prefix, ErrorLogger* log, bool full);
 
 	void* unk00;
-	void* unk08;
-	void* unk10;
+	void* rkPolicy;
+	void* pProfilePolicy;
 	uint32_t capacity;
 	uint32_t pad1c;
 	union
@@ -1706,7 +1706,7 @@ public:
 		PageEntry* heapPages;
 		PageEntry inlinePages[3];
 	};
-	uint32_t pageCount;
+	uint32_t kPages_iSize;
 };
 
 
@@ -1718,10 +1718,10 @@ void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorL
 	FormatTextBuffer(sbuffer, 0x400, "%s%s", asPrefix, stranslatedFrame.QString());
 	arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), ::BSScript::ErrorLogger::ERR_INFO);
 
-	BSTSmartPointer<IFunction> function(akFrame->owningFunction);
+	BSTSmartPointer<IFunction> function(akFrame->pOwningFunction);
 	if (abVerbose)
 	{
-		uint32_t ip = akFrame->ip;
+		uint32_t ip = akFrame->uiIP;
 		FormatTextBuffer(sbuffer, 0x400, "%s\tIP: %u", asPrefix, ip);
 		if (!function.ptr->GetIsNative() && !function.ptr->GetIsEmpty())
 		{
@@ -1738,10 +1738,10 @@ void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorL
 		arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), ::BSScript::ErrorLogger::ERR_INFO);
 	}
 
-	uint32_t count = akFrame->size;
+	uint32_t count = akFrame->uiSize;
 	uint32_t page = 0;
 	bool found = false;
-	while (page < pageCount && !found)
+	while (page < kPages_iSize && !found)
 	{
 		StackPage* p = ((capacity >> 31) ? inlinePages : heapPages)[page].page;
 		if ((const char*)akFrame >= p->data && (const char*)akFrame < p->data + p->size)
@@ -1761,11 +1761,11 @@ void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorL
 		{
 			char svarString[0x3d8];
 			uint32_t at = page;
-			if (!(at < pageCount && InPage(((capacity >> 31) ? inlinePages : heapPages)[at].page, akFrame)))
+			if (!(at < kPages_iSize && InPage(((capacity >> 31) ? inlinePages : heapPages)[at].page, akFrame)))
 			{
 				at = 0;
 				bool hit = false;
-				while (at < pageCount && !hit)
+				while (at < kPages_iSize && !hit)
 				{
 					StackPage* p = ((capacity >> 31) ? inlinePages : heapPages)[at].page;
 					if ((const char*)akFrame >= p->data && (const char*)akFrame < p->data + p->size)

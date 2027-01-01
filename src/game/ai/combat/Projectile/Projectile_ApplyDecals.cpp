@@ -286,7 +286,7 @@ class BSFadeNode : public NiNode {
 class BSTriShape : public NiAVObject {
   public:
     char pad_0010[0x130];
-    NiRefObject *spSkin; // 0x140
+    NiRefObject *spSkinInstance; // 0x140
 };
 
 class BSXFlags {
@@ -408,7 +408,7 @@ class TESObjectWEAP {
 template <class T> class BGSObjectInstanceT {
   public:
     T *pObject;
-    typename T::InstanceData *pInstanceData;
+    typename T::InstanceData *spInstanceData;
 };
 
 
@@ -531,8 +531,8 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
     if (!apImpactData) {
         BGSImpactDataSet *pImpactSet = 0;
         if (WeaponSource.pObject) {
-            if (WeaponSource.pInstanceData)
-                pImpactSet = WeaponSource.pInstanceData->pImpactDataSet;
+            if (WeaponSource.spInstanceData)
+                pImpactSet = WeaponSource.spInstanceData->pImpactDataSet;
             else
                 pImpactSet = WeaponSource.pObject->pImpactDataSet;
         } else if (pAVEffect) {
@@ -684,7 +684,7 @@ void Projectile::ApplyDecals(const NiPoint3 &arContactPoint, const NiPoint3 &arC
                         data.bDynamic = true;
                     } else {
                         BSTriShape *ptri = pavobj ? pavobj->IsTriShape() : 0;
-                        bool bSkinned = ptri && ptri->spSkin;
+                        bool bSkinned = ptri && ptri->spSkinInstance;
                         data.spAVObj = bSkinned ? pavobj : 0;
                         data.bDynamic = false;
                     }

@@ -29,21 +29,21 @@ public:
 
     int unk08;
     int unk0c;
-    int unk10;
-    volatile int unk14;
-    bool unk18;
-    bool unk19;
+    int uiNumPartitions;
+    volatile int eCacheDriveStatus_;
+    bool bIsActive;
+    bool bClearOnInit;
 };
 
 void BSCacheDriveSystemUtility_Initialize(TaskState* self, bool abClearCacheDrive) {
-    if (self->unk18)
+    if (self->bIsActive)
         return;
-    if (self->unk14 != 0 && (self->unk14 != 2 || abClearCacheDrive != 1 || self->unk19))
+    if (self->eCacheDriveStatus_ != 0 && (self->eCacheDriveStatus_ != 2 || abClearCacheDrive != 1 || self->bClearOnInit))
         return;
     self->DoDestroy();
-    self->unk19 = abClearCacheDrive;
-    self->unk14 = 1;
-    self->unk18 = true;
+    self->bClearOnInit = abClearCacheDrive;
+    self->eCacheDriveStatus_ = 1;
+    self->bIsActive = true;
     self->DoInitialize();
 }
 
@@ -77,9 +77,9 @@ namespace ns_BSCacheDriveSystemUtility_ctor {
 struct BSCacheDriveSystemUtility
 {
 	void** pVtable;
-	volatile unsigned __int64 u8;
-	volatile unsigned int u10;
-	volatile unsigned int u14;
+	volatile unsigned __int64 pcPartitionPrefixesA;
+	volatile unsigned int uiNumPartitions;
+	volatile unsigned int eCacheDriveStatus_;
 	volatile unsigned short u18;
 };
 extern void* BSCacheDriveSystemUtility_vftable[];
@@ -87,9 +87,9 @@ extern void* BSCacheDriveSystemUtility_vftable[];
 BSCacheDriveSystemUtility* BSCacheDriveSystemUtility_ctor(BSCacheDriveSystemUtility* apThis)
 {
 	apThis->pVtable = BSCacheDriveSystemUtility_vftable;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u14 = 0;
+	apThis->pcPartitionPrefixesA = 0;
+	apThis->uiNumPartitions = 0;
+	apThis->eCacheDriveStatus_ = 0;
 	apThis->u18 = 0;
 	return apThis;
 }

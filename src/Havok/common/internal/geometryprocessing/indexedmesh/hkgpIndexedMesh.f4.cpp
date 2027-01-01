@@ -8,7 +8,7 @@ namespace ns_hkgpIndexedMesh_collapseEdge {
 struct hkgpIndexedMeshDefinitions {
     struct Triangle;
     struct Edge {
-        hkUint64 a;
+        hkUint64 m_triangle;
         hkUint64 b;
     };
 };
@@ -353,11 +353,11 @@ public:
     List<V> m_vertices;
     List<T> m_triangles;
     struct TriangleIterator {
-        T* m_current;
-        TriangleIterator(T* first) : m_current(first) {}
-        operator const void*() const { return m_current ? this : 0; }
-        T* operator->() const { return m_current; }
-        void next() { m_current = m_current->m_next; }
+        T* m_triangle;
+        TriangleIterator(T* first) : m_triangle(first) {}
+        operator const void*() const { return m_triangle ? this : 0; }
+        T* operator->() const { return m_triangle; }
+        void next() { m_triangle = m_triangle->m_next; }
     };
 };
 class hkgpIndexedMesh : public hkgpAbstractMesh<hkgpIndexedMeshDefinitions::Edge, hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::Triangle, hkContainerHeapAllocator> {

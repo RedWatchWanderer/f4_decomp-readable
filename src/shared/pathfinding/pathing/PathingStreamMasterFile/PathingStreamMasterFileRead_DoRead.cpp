@@ -20,7 +20,7 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual void readCount(uint32_t* count);
-    char* current;
+    char* pPointer;
     TESFile* pFile;
 
 private:
@@ -49,10 +49,10 @@ bool PathingStreamMasterFileRead::DoRead(BSFixedString& arRetText)
     if (isize != 0)
     {
         char buffer[260];
-        memcpy_s(buffer, sizeof(buffer) - 1, this->current, isize);
+        memcpy_s(buffer, sizeof(buffer) - 1, this->pPointer, isize);
         uint32_t length = isize < 259 ? isize : 259;
         buffer[length] = 0;
-        this->current += isize;
+        this->pPointer += isize;
         BSFixedString_operator_assign_2(&arRetText, BSFixedString(buffer));
         return true;
     }

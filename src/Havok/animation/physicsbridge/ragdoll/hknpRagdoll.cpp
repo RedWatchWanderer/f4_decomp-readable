@@ -58,13 +58,13 @@ namespace ns_hknpRagdollData_ctor_hknpPhysicsSystemData_hkaSkeleton {
 // src: PC_PDB_2019 0x1418db280
 union PackedReferenceCount{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;};
 class hkReferencedObject{public:virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteThis();mutable PackedReferenceCount count;void Add()const{if(count.words.size){long before,after;do{before=count.bits;PackedReferenceCount next;next.bits=before;++next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);}}};
-class hkaSkeleton:public hkReferencedObject{public:void*f10;void*f18;void*f20;void*f28;int countBones;};
-class hknpPhysicsSystemData:public hkReferencedObject{public:void*f10;void*f18;void*f20;void*f28;void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70; hknpPhysicsSystemData();};
-template<class T>class hkRefPtr{public:T*p;hkRefPtr(T*value){if(value)value->Add();p=value;}};
+class hkaSkeleton:public hkReferencedObject{public:void*m_name;void*m_parentIndices_m_data;void*f20;void*m_bones_m_data;int m_bones_m_size;};
+class hknpPhysicsSystemData:public hkReferencedObject{public:void*m_materials_m_data;void*f18;void*m_motionProperties_m_data;void*f28;void*m_motionCinfos_m_data;void*f38;void*m_bodyCinfos_m_data;void*f48;void*m_constraintCinfos_m_data;void*f58;void*m_referencedObjects_m_data;void*f68;void*m_name; hknpPhysicsSystemData();};
+template<class T>class hkRefPtr{public:T*m_pntr;hkRefPtr(T*value){if(value)value->Add();m_pntr=value;}};
 extern unsigned char hkContainerHeapAllocator_s_alloc;void hkArrayUtil_reserve(unsigned*,void*,void*,int,int);
-template<class T>class hkArray{public:T*data;int size,capacity;hkArray():data(0),size(0),capacity((int)0x80000000){}void SetSize(int n){int cap=capacity&0x3fffffff;if(cap<n){unsigned result;hkArrayUtil_reserve(&result,&hkContainerHeapAllocator_s_alloc,this,n<2*cap?2*cap:n,sizeof(T));}size=n;}};
+template<class T>class hkArray{public:T*m_data;int m_size,m_capacityAndFlags;hkArray():m_data(0),m_size(0),m_capacityAndFlags((int)0x80000000){}void SetSize(int n){int cap=m_capacityAndFlags&0x3fffffff;if(cap<n){unsigned result;hkArrayUtil_reserve(&result,&hkContainerHeapAllocator_s_alloc,this,n<2*cap?2*cap:n,sizeof(T));}m_size=n;}};
 class hknpRagdollData:public hknpPhysicsSystemData{public:hkRefPtr<const hkaSkeleton>m_skeleton;hkArray<int>m_boneToBodyMap;hknpRagdollData(const hknpPhysicsSystemData*,const hkaSkeleton*);void copyPhysicsSystemData(const hknpPhysicsSystemData*);};
-hknpRagdollData::hknpRagdollData(const hknpPhysicsSystemData*system,const hkaSkeleton*skeleton):hknpPhysicsSystemData(),m_skeleton(skeleton),m_boneToBodyMap(){copyPhysicsSystemData(system);m_boneToBodyMap.SetSize(m_skeleton.p->countBones);for(int i=0;i<m_skeleton.p->countBones;++i)m_boneToBodyMap.data[i]=i;}
+hknpRagdollData::hknpRagdollData(const hknpPhysicsSystemData*system,const hkaSkeleton*skeleton):hknpPhysicsSystemData(),m_skeleton(skeleton),m_boneToBodyMap(){copyPhysicsSystemData(system);m_boneToBodyMap.SetSize(m_skeleton.m_pntr->m_bones_m_size);for(int i=0;i<m_skeleton.m_pntr->m_bones_m_size;++i)m_boneToBodyMap.m_data[i]=i;}
 }   // namespace ns_hknpRagdollData_ctor_hknpPhysicsSystemData_hkaSkeleton
 
 // @f4 0x1418db390  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.cpp:46
@@ -73,12 +73,12 @@ class hknpPhysicsSystemData;
 struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* (*Allocate)(Heap*,int*);void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void* Allocate(int* n){return vtable->Allocate(this,n);}void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;
 extern void* hknpRagdollData_vftable[];
 struct hkaSkeleton{void* vtable;union Count{long raw;struct{unsigned short references,size;} words;}count;void AddReference(){if(count.words.size){long expected,desired;do{expected=count.raw;desired=(expected&~0xffff)|((expected+1)&0xffff);}while(_InterlockedCompareExchange(&count.raw,desired,expected)!=expected);}}};
-struct Array{int* data;int count,capacity;void Init(){data=0;count=0;capacity=0x80000000u;}};
+struct Array{int* m_data;int m_size,m_capacityAndFlags;void Init(){m_data=0;m_size=0;m_capacityAndFlags=0x80000000u;}};
 struct hknpRagdollData{void* vtable;
-void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;hkaSkeleton* ref;Array array;void hknpPhysicsSystemData_ctor_CellHfCollision(void*);void hknpRagdollData_copyPhysicsSystemData(void*);hknpRagdollData* hknpRagdollData_ctor_hknpPhysicsSystemData(void*,hkaSkeleton*,const Array&);};
-hknpRagdollData* hknpRagdollData::hknpRagdollData_ctor_hknpPhysicsSystemData(void* system,hkaSkeleton* skeleton,const Array& boneToBodyMap){hknpPhysicsSystemData_ctor_CellHfCollision(system);vtable=hknpRagdollData_vftable;if(skeleton)skeleton->AddReference();ref=skeleton;array.Init();hknpRagdollData_copyPhysicsSystemData(system);
- if((array.capacity&0x3fffffff)<boneToBodyMap.count){if(array.capacity>=0)hkContainerHeapAllocator_s_alloc.Free(array.data,(array.capacity&0x3fffffff)*4);int bytes=boneToBodyMap.count*4;array.data=(int*)hkContainerHeapAllocator_s_alloc.Allocate(&bytes);array.capacity=bytes/4;}
- int n=boneToBodyMap.count;array.count=n;int* d=array.data;int* s=boneToBodyMap.data;for(int i=0;i<n;++i)d[i]=s[i];return this;
+void* p8;void* m_materials_m_data;void* p18;void* m_motionProperties_m_data;void* p28;void* m_motionCinfos_m_data;void* p38;void* m_bodyCinfos_m_data;void* p48;void* m_constraintCinfos_m_data;void* p58;void* m_referencedObjects_m_data;void* p68;void* m_name;hkaSkeleton* m_skeleton;Array m_boneToBodyMap;void hknpPhysicsSystemData_ctor_CellHfCollision(void*);void hknpRagdollData_copyPhysicsSystemData(void*);hknpRagdollData* hknpRagdollData_ctor_hknpPhysicsSystemData(void*,hkaSkeleton*,const Array&);};
+hknpRagdollData* hknpRagdollData::hknpRagdollData_ctor_hknpPhysicsSystemData(void* system,hkaSkeleton* skeleton,const Array& boneToBodyMap){hknpPhysicsSystemData_ctor_CellHfCollision(system);vtable=hknpRagdollData_vftable;if(skeleton)skeleton->AddReference();m_skeleton=skeleton;m_boneToBodyMap.Init();hknpRagdollData_copyPhysicsSystemData(system);
+ if((m_boneToBodyMap.m_capacityAndFlags&0x3fffffff)<boneToBodyMap.m_size){if(m_boneToBodyMap.m_capacityAndFlags>=0)hkContainerHeapAllocator_s_alloc.Free(m_boneToBodyMap.m_data,(m_boneToBodyMap.m_capacityAndFlags&0x3fffffff)*4);int bytes=boneToBodyMap.m_size*4;m_boneToBodyMap.m_data=(int*)hkContainerHeapAllocator_s_alloc.Allocate(&bytes);m_boneToBodyMap.m_capacityAndFlags=bytes/4;}
+ int n=boneToBodyMap.m_size;m_boneToBodyMap.m_size=n;int* d=m_boneToBodyMap.m_data;int* s=boneToBodyMap.m_data;for(int i=0;i<n;++i)d[i]=s[i];return this;
 }
 }   // namespace ns_hknpRagdollData_ctor_hkArrayBase
 
@@ -1183,22 +1183,22 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 // @f4 0x1418ddb90
 namespace ns_hknpConstraintCinfo_operator_assign {
 struct Object;
-struct Object2;
+struct hknpConstraintCinfo;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    unsigned char m10; // +0x10
+    void* m_constraintData; // +0x0
+    int m_bodyA; // +0x8
+    int m_bodyB; // +0xc
+    unsigned char m_flags; // +0x10
 };
 
-struct Object2
+struct hknpConstraintCinfo
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    unsigned char m10; // +0x10
+    void* m_constraintData; // +0x0
+    int m_bodyA; // +0x8
+    int m_bodyB; // +0xc
+    unsigned char m_flags; // +0x10
 };
 
 static inline void HkAddReference(void* p)
@@ -1235,20 +1235,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hknpConstraintCinfo_operator_assign(Object2* apArg1, Object* apArg2)
+void* hknpConstraintCinfo_operator_assign(hknpConstraintCinfo* apArg1, Object* apArg2)
 {
-    if (apArg2->m0 != 0)
+    if (apArg2->m_constraintData != 0)
     {
-        HkAddReference(apArg2->m0);
+        HkAddReference(apArg2->m_constraintData);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->m_constraintData != 0)
     {
-        HkRemoveReference(apArg1->m0);
+        HkRemoveReference(apArg1->m_constraintData);
     }
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    apArg1->mc = apArg2->mc;
-    apArg1->m10 = apArg2->m10;
+    apArg1->m_constraintData = apArg2->m_constraintData;
+    apArg1->m_bodyA = apArg2->m_bodyA;
+    apArg1->m_bodyB = apArg2->m_bodyB;
+    apArg1->m_flags = apArg2->m_flags;
     return apArg1;
 }
 }   // namespace ns_hknpConstraintCinfo_operator_assign
@@ -1313,24 +1313,24 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1418ddd00  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpBodyCinfo_reserve {
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hknpBodyCinfo
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hknpBodyCinfo* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hknpBodyCinfo_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hknpBodyCinfo_reserve(hkArrayBase_hknpBodyCinfo* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1340,7 +1340,7 @@ LocalHashSlot* hkArrayBase_hknpBodyCinfo_reserve(LocalHashTable* table, LocalHas
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1351,18 +1351,18 @@ namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hknpRagdoll {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArrayBase_hkRefPtr_hkReferencedObject
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hknpRagdoll(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hknpRagdoll(hkArrayBase_hkRefPtr_hkReferencedObject* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1383,18 +1383,18 @@ namespace ns_hkArrayBase_hknpConstraintCinfo_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArrayBase_hknpConstraintCinfo
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hknpConstraintCinfo_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hknpConstraintCinfo_reserve(hkArrayBase_hknpConstraintCinfo* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;

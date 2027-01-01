@@ -11,7 +11,7 @@ class hclShape : public hkReferencedObject
 public:
 	struct hclShapeBufferStorage
 	{
-		__declspec(align(16)) hkUint8 m_buffer[512];
+		__declspec(align(16)) hkUint8 m_storage[512];
 	};
 
 	int m_type;

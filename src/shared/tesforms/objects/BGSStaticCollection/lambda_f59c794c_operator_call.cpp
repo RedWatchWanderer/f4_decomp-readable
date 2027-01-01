@@ -35,7 +35,7 @@ struct NiPoint4 {
   }
 };
 struct NiMatrix3 {
-  NiPoint4 rows[3];
+  NiPoint4 m_pEntry[3];
 };
 extern void NiMatrix3_FromEulerAnglesXYZ(NiMatrix3 *self, float fXAngle, float fYAngle,
                           float fZAngle);
@@ -43,9 +43,9 @@ extern void NiMatrix3_FromEulerAnglesXYZ(NiMatrix3 *self, float fXAngle, float f
 class NiAVObject : public NiObject {
 public:
   char reserved10[0x20];
-  NiMatrix3 m_rotate;
-  NiPoint3 m_translate;
-  float m_fScale;
+  NiMatrix3 m_kLocal_m_Rotate;
+  NiPoint3 m_kLocal_m_Translate;
+  float m_kLocal_m_fScale;
 };
 
 
@@ -57,7 +57,7 @@ extern void NiObjectNET_SetName(NiAVObject *self, struct BSFixedString &&amName)
 struct BSFixedString {
   BSFixedString(const char *s);
   ~BSFixedString();
-  const char *data;
+  const char *pData;
 };
 extern void BSFixedString_ctor_char(BSFixedString *self, const char *s);
 extern void BSFixedString_dtor(BSFixedString *self);
@@ -69,41 +69,41 @@ extern bool BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void *self, co
 extern void *BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void *self, const char *apString);
 
 struct BSStringT260 {
-  char m_buffer[260];
-  char *m_data;
-  unsigned short m_len;
-  unsigned short m_maxLen;
+  char pMemberString[260];
+  char *pString;
+  unsigned short sLen;
+  unsigned short sMaxLen;
 
-  BSStringT260(const char *s) : m_data(0), m_len(0), m_maxLen(0) {
+  BSStringT260(const char *s) : pString(0), sLen(0), sMaxLen(0) {
     BSStringT_char_260_FixedLengthMemoryManagementPol_Set(this, s, 0);
   }
   ~BSStringT260() {
-    if (m_data)
-      m_data = 0;
+    if (pString)
+      pString = 0;
   }
   inline unsigned length() const {
-    if (m_len == 0xffff) {
+    if (sLen == 0xffff) {
       size_t n = (size_t)-1;
       do {
         ++n;
-      } while (m_data[n] != 0);
+      } while (pString[n] != 0);
       return (unsigned)n;
     }
-    return m_len;
+    return sLen;
   }
   inline void Truncate(size_t auiLength) {
     // Q14: the local copy keeps the buffer pointer as the base of the store
     size_t index = auiLength;
-    if (m_data && index < length()) {
-      m_data[index] = 0;
-      m_len = (unsigned short)(auiLength <= 0xffff ? auiLength : 0xffff);
+    if (pString && index < length()) {
+      pString[index] = 0;
+      sLen = (unsigned short)(auiLength <= 0xffff ? auiLength : 0xffff);
     }
   }
   BSStringT260 &operator+=(const char *s) {
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(this, s);
     return *this;
   }
-  const char *c_str() const { return m_data ? m_data : ""; }
+  const char *c_str() const { return pString ? pString : ""; }
 };
 
 // Model database
@@ -113,9 +113,9 @@ struct ModelEntry {
   NiAVObject *model;
 };
 struct ModelQueue {
-  unsigned lock;
-  ModelEntry *head;
-  ModelEntry **tail;
+  unsigned Lock;
+  ModelEntry *pHead;
+  ModelEntry **ppTail;
 };
 extern void BSResource_EntryQueue_Push_NiNode(void *, void *);
 struct ReleaseQueue {
@@ -136,11 +136,11 @@ extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *);
 
 struct ModelHandle {
-  ModelEntry *entry;
-  ModelHandle() : entry(0) {}
-  ModelHandle(ModelHandle &&other) : entry(other.entry) { other.entry = 0; }
+  ModelEntry *pEntry;
+  ModelHandle() : pEntry(0) {}
+  ModelHandle(ModelHandle &&other) : pEntry(other.pEntry) { other.pEntry = 0; }
   ~ModelHandle() {
-    ModelEntry *current = entry;
+    ModelEntry *current = pEntry;
     if (current) {
       ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
@@ -237,10 +237,10 @@ extern const char *TESModel_GetModel_TESForm(TESBoundObject *apObj);
 extern void BGSModelMaterialSwap_SwapMaterials(BGSModelMaterialSwap *self, NiAVObject *ap3D);
 
 struct VisitCaptures {
-  bool *combine;
-  void *cap30;
-  void *cap38;
-  void *cap40;
+  bool *abMergeShapes;
+  void *havoklist;
+  void *staticObjMergeListA;
+  void *collisionLayersA;
 };
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_0b16fda2(NiAVObject *obj, VisitCaptures *captures);
 
@@ -268,7 +268,7 @@ struct HandleArrayHolder {
 
 struct NodeOwner {
   char reserved[0x1c0];
-  HandleArrayHolder *holder;
+  HandleArrayHolder *spHandleA;
 };
 
 template <class T, class Alloc, unsigned Count> class BSTObjectArena {
@@ -282,15 +282,15 @@ public:
   }
 };
 struct lambda_f59c794cfdc9024edeac6cb1065b3371 {
-  bool *useLOD;
-  void *unk08;
-  BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32> *arena;
-  bool *combine;
-  BSMeshCombiner *combiner;
-  NodeOwner **node;
-  void *cap30;
-  void *cap38;
-  void *cap40;
+  bool *abLOD;
+  void *__this;
+  BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32> *spattachA;
+  bool *abMergeShapes;
+  BSMeshCombiner *shapemerger;
+  NodeOwner **proot;
+  void *havoklist;
+  void *staticObjMergeListA;
+  void *collisionLayersA;
 
   int operator()(TESBoundObject *apObj, RefList *apList) const;
 };
@@ -306,14 +306,14 @@ int lambda_f59c794cfdc9024edeac6cb1065b3371::operator()(TESBoundObject *apObj,
   if (apList) {
     NiPointer<NiAVObject> pModel;
     BGSModelMaterialSwap *swap = 0;
-    if (!*useLOD) {
+    if (!*abLOD) {
       swap = dynamic_cast<BGSModelMaterialSwap *>(apObj);
       if (!swap)
         return 1;
       BSStringT260 fileName("data\\meshes\\");
       fileName += (*(GetModelFn **)swap)[7](swap);
       BSModelDB_Demand_BSResource(fileName.c_str(), hmodel, ModelArgs());
-      pModel = hmodel.entry->model;
+      pModel = hmodel.pEntry->model;
       if (pModel) {
         pModel = static_cast<NiAVObject *>(pModel->Clone());
         BGSModelMaterialSwap_SwapMaterials(swap, pModel);
@@ -326,7 +326,7 @@ int lambda_f59c794cfdc9024edeac6cb1065b3371::operator()(TESBoundObject *apObj,
         lodFileName.Truncate((size_t)lodFileName.length() - 4);
         lodFileName += "_lod.NIF";
         BSModelDB_Demand_BSResource(lodFileName.c_str(), hmodel, ModelArgs());
-        pModel = hmodel.entry->model;
+        pModel = hmodel.pEntry->model;
       }
     }
     if (pModel) {
@@ -337,24 +337,24 @@ int lambda_f59c794cfdc9024edeac6cb1065b3371::operator()(TESBoundObject *apObj,
         NiCloningProcess process(apList->m_item.fScale);
         NiAVObject *copy = static_cast<NiAVObject *>(pModel->Clone(process));
         NiPointer<NiAVObject> clone(copy);
-        arena->Add(clone);
-        copy->m_translate = apList->m_item.Location;
+        spattachA->Add(clone);
+        copy->m_kLocal_m_Translate = apList->m_item.Location;
         NiMatrix3 mat;
         NiMatrix3_FromEulerAnglesXYZ(&mat, apList->m_item.Angle.x, apList->m_item.Angle.y,
                       apList->m_item.Angle.z);
-        copy->m_rotate = mat;
+        copy->m_kLocal_m_Rotate = mat;
         float scale = apList->m_item.fScale;
-        copy->m_fScale = scale < 0.0f ? -scale : scale;
+        copy->m_kLocal_m_fScale = scale < 0.0f ? -scale : scale;
         NiAVObject_Update(copy, ud);
-        if (*combine)
-          BSMeshCombiner_AddAllMeshes(combiner, copy, false);
+        if (*abMergeShapes)
+          BSMeshCombiner_AddAllMeshes(shapemerger, copy, false);
         else
-          (*(AttachChildFn **)*node)[58]((void *)*node, copy, true);
-        VisitCaptures captures = {combine, cap30, cap38, cap40};
+          (*(AttachChildFn **)*proot)[58]((void *)*proot, copy, true);
+        VisitCaptures captures = {abMergeShapes, havoklist, staticObjMergeListA, collisionLayersA};
         BSVisit_TraverseScenegraphNPCollision_lambda_0b16fda2(copy, &captures);
         apList = apList->m_pkNext;
       } while (apList);
-      (*node)->holder->handles.Push(static_cast<ModelHandle &&>(hmodel));
+      (*proot)->spHandleA->handles.Push(static_cast<ModelHandle &&>(hmodel));
     }
   }
   return 1;

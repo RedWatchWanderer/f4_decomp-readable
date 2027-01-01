@@ -462,11 +462,11 @@ class NiFormArray
 {
 public:
     void* __vftable;     // +0x00
-    TESForm** pBase;     // +0x08
-    uint32_t uiMaxSize;  // +0x10
-    uint32_t uiSize;     // +0x14
-    uint32_t uiElemSize; // +0x18
-    uint32_t uiGrowBy;   // +0x1c
+    TESForm** m_pBase;     // +0x08
+    uint32_t m_uiMaxSize;  // +0x10
+    uint32_t m_uiSize;     // +0x14
+    uint32_t m_uiESize; // +0x18
+    uint32_t m_uiGrowBy;   // +0x1c
 };
 
 // IDLE_ANIM_ROOT: the animation roots that belong to one idle.  // src: PDB 1.10.155

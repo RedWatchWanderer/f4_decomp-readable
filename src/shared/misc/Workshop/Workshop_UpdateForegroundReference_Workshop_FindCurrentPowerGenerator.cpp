@@ -529,7 +529,7 @@ public:
     virtual const hknpCollisionResult* getHits() const = 0;
 
     int m_hints;
-    hkSimdFloat32 m_earlyOutHitFraction;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 // src: PDB 1.10.155 (hknpAllHitsCollector)

@@ -102,7 +102,7 @@ private:
     hkUint8 m_graphLinkState[0x20];
     hkRefPtr<GlobalTransitionData> m_globalTransitionData;
     hkUint8 m_activeGraphState[0xb8];
-    hkUint16 m_nextTransitionEffectId;
+    hkUint16 m_nextUniqueId;
 };
 
 class hkbStateMachine : public hkbGenerator
@@ -149,7 +149,7 @@ void hkbBehaviorGraph::computeUniqueNodeIdsInternal(int& nextIdInOut, hkArray<Gl
         }
     }
 
-    m_nextTransitionEffectId = 0xfc00;
+    m_nextUniqueId = 0xfc00;
     const int dataIndex = rootwardTransitionDatas.indexOf(m_globalTransitionData.val());
     if (dataIndex != -1) {
         rootwardTransitionDatas.removeAt(dataIndex);

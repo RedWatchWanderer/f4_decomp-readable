@@ -230,7 +230,7 @@ float ComputeCurrentSpeedForDirection(const NiPoint3& arSpeedVector, const Movem
 namespace ns_MovementUtils_ComputeCurrentSpeedForDirection_float {
 namespace Movement {
 struct MaxSpeeds {
-  float speeds[7][4];
+  float Speeds[7][4];
 };
 }
 
@@ -240,8 +240,8 @@ float ComputeCurrentSpeedForDirection(const NiPoint3 &arDirectionVector, float a
   float fAbsX = fabsf(arDirectionVector.x);
   float fAbsY = fabsf(arDirectionVector.y);
   if (fAbsX + fAbsY > 0.0f) {
-    float fWalk = arCurrentMaxSpeeds.speeds[2][1];
-    float fRun = arCurrentMaxSpeeds.speeds[2][2];
+    float fWalk = arCurrentMaxSpeeds.Speeds[2][1];
+    float fRun = arCurrentMaxSpeeds.Speeds[2][2];
     float fNorm;
     if (afSpeedC <= fWalk) {
       if (fWalk > 0.0f)
@@ -264,19 +264,19 @@ float ComputeCurrentSpeedForDirection(const NiPoint3 &arDirectionVector, float a
     int yDir = arDirectionVector.y < 0.0f ? ::Movement::BACK : ::Movement::FORWARD;
     float fSpeedX;
     if (fNorm <= 1.0f)
-      fSpeedX = fNorm * arCurrentMaxSpeeds.speeds[xDir][1];
+      fSpeedX = fNorm * arCurrentMaxSpeeds.Speeds[xDir][1];
     else if (fNorm <= 2.0f)
-      fSpeedX = (2.0f - fNorm) * arCurrentMaxSpeeds.speeds[xDir][1] + (fNorm - 1.0f) * arCurrentMaxSpeeds.speeds[xDir][2];
+      fSpeedX = (2.0f - fNorm) * arCurrentMaxSpeeds.Speeds[xDir][1] + (fNorm - 1.0f) * arCurrentMaxSpeeds.Speeds[xDir][2];
     else
-      fSpeedX = (fNorm - 1.0f) * arCurrentMaxSpeeds.speeds[xDir][2];
+      fSpeedX = (fNorm - 1.0f) * arCurrentMaxSpeeds.Speeds[xDir][2];
     fSpeedX *= fAbsX;
     float fSpeedY;
     if (fNorm <= 1.0f)
-      fSpeedY = fNorm * arCurrentMaxSpeeds.speeds[yDir][1];
+      fSpeedY = fNorm * arCurrentMaxSpeeds.Speeds[yDir][1];
     else if (fNorm <= 2.0f)
-      fSpeedY = (2.0f - fNorm) * arCurrentMaxSpeeds.speeds[yDir][1] + (fNorm - 1.0f) * arCurrentMaxSpeeds.speeds[yDir][2];
+      fSpeedY = (2.0f - fNorm) * arCurrentMaxSpeeds.Speeds[yDir][1] + (fNorm - 1.0f) * arCurrentMaxSpeeds.Speeds[yDir][2];
     else
-      fSpeedY = (fNorm - 1.0f) * arCurrentMaxSpeeds.speeds[yDir][2];
+      fSpeedY = (fNorm - 1.0f) * arCurrentMaxSpeeds.Speeds[yDir][2];
     fSpeedY *= fAbsY;
     return sqrtf(fSpeedX * fSpeedX + fSpeedY * fSpeedY);
   }
@@ -594,7 +594,7 @@ namespace Movement {
     struct MaxSpeeds {
         enum Direction { kForward = 2, kDirectionCount = 7 };
         enum Gait { kWalk = 1, kRun = 2, kGaitCount = 4 };
-        float speed[kDirectionCount][kGaitCount];
+        float Speeds[kDirectionCount][kGaitCount];
     };
 }
 
@@ -602,8 +602,8 @@ namespace MovementUtils {
     // src: PC_PDB_2019 0x1424eb0e0
     float NormalizeSpeed(float afSpeedC, const Movement::MaxSpeeds& arCurrentMaxSpeedsC)
     {
-        const float fminSpeed = arCurrentMaxSpeedsC.speed[Movement::MaxSpeeds::kForward][Movement::MaxSpeeds::kWalk];
-        float runSpeed = arCurrentMaxSpeedsC.speed[Movement::MaxSpeeds::kForward][Movement::MaxSpeeds::kRun];
+        const float fminSpeed = arCurrentMaxSpeedsC.Speeds[Movement::MaxSpeeds::kForward][Movement::MaxSpeeds::kWalk];
+        float runSpeed = arCurrentMaxSpeedsC.Speeds[Movement::MaxSpeeds::kForward][Movement::MaxSpeeds::kRun];
         float fretSpeed;
         if (!(afSpeedC > fminSpeed)) {
             fretSpeed = fminSpeed > 0.0f ? afSpeedC / fminSpeed : 0.0f;
@@ -870,13 +870,13 @@ void MovementUtils_ComputeRotationFromEulerAngles(float yaw, float pitch, float 
 extern const NiPoint3 NiPoint3_ZERO;
 
 struct MovementVector {
-  NiPoint3A angles;
+  NiPoint3A EulerAngles;
   float fSpeed;
 
   NiPoint3 velocity() const {
     if (fSpeed > 0) {
       MovementBasis basis;
-      MovementUtils_ComputeRotationFromEulerAngles(angles.z, angles.x, angles.y, basis);
+      MovementUtils_ComputeRotationFromEulerAngles(EulerAngles.z, EulerAngles.x, EulerAngles.y, basis);
       NiPoint3 forward = basis.forward;
       return forward * fSpeed;
     }
@@ -900,13 +900,13 @@ void MovementUtils_DampenMovementVector(const MovementVector &arCurrentVel, cons
     change *= limit;
     change += from;
     // The limited velocity determines the output angles and speed.
-    arOutVel.angles.x =
+    arOutVel.EulerAngles.x =
         -atan2f(change.z, sqrtf(change.x * change.x + change.y * change.y));
-    arOutVel.angles.y = 0;
-    arOutVel.angles.z = atan2f(change.x, change.y);
+    arOutVel.EulerAngles.y = 0;
+    arOutVel.EulerAngles.z = atan2f(change.x, change.y);
     arOutVel.fSpeed = change.length();
   } else {
-    arOutVel.angles.packed = arTargetVel.angles.packed;
+    arOutVel.EulerAngles.packed = arTargetVel.EulerAngles.packed;
     arOutVel.fSpeed = arTargetVel.fSpeed;
   }
 }

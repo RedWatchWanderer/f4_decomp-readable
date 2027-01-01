@@ -89,17 +89,17 @@ public:
     // Q14: Explicit member cleanup keeps the string release in the account caller.
     __declspec(nothrow) ~BSStringT()
     {
-        CharT* data = pData;
+        CharT* data = pString;
         if (data) {
             MemoryManager::Instance().Deallocate(data, false);
-            pData = nullptr;
+            pString = nullptr;
         }
     }
 
 private:
-    CharT* pData;
-    uint16_t length;
-    uint16_t capacity;
+    CharT* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
@@ -145,11 +145,11 @@ public:
     ~BSBNetAccountInfo() {}
     void AcceptLegalDocument(int documentId);
 
-    BSString emailAddress;
-    BSString password;
-    bool newsChecked;
-    bool coppaChecked;
-    BSTArray<int> acceptedLegalDocuments;
+    BSString sEmailAddress;
+    BSString sUsername;
+    bool bNewsOptIn;
+    bool bCoppaCompliant;
+    BSTArray<int> AcceptedLegalDocuments;
 };
 
 // src: reasoned layout from the legal document stride and ID
@@ -184,8 +184,8 @@ struct QuickAccountClosure {
 
 // src: reasoned layout for the platform's by-value callback argument
 struct QuickAccountArgument {
-    std::aligned_storage<24, 8>::type inlineStorage;
-    QuickAccountClosure* closure;
+    std::aligned_storage<24, 8>::type _Space;
+    QuickAccountClosure* _Impl;
 };
 }
 
@@ -212,9 +212,9 @@ void CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, bool aCoppaChec
     new (&accountStorage) BSPlatform::BSBNetAccountInfo;
     BSPlatform::BSBNetAccountInfo& quickAcctInfo =
         reinterpret_cast<BSPlatform::BSBNetAccountInfo&>(accountStorage);
-    quickAcctInfo.emailAddress.Set(astrEmailAddress.GetString());
-    quickAcctInfo.coppaChecked = aCoppaChecked;
-    quickAcctInfo.newsChecked = aNewsChecked;
+    quickAcctInfo.sEmailAddress.Set(astrEmailAddress.GetString());
+    quickAcctInfo.bCoppaCompliant = aCoppaChecked;
+    quickAcctInfo.bNewsOptIn = aNewsChecked;
 
     for (uint32_t index = 0; index < LoginFunctions_LegalDocsA.size; ++index)
         quickAcctInfo.AcceptLegalDocument(LoginFunctions_LegalDocsA[index].documentId);
@@ -232,7 +232,7 @@ void CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, bool aCoppaChec
 
         // The native call takes ownership of the heap-stored callback.
         BSPlatform::QuickAccountArgument completion;
-        completion.closure = closure;
+        completion._Impl = closure;
         requestId = BSPlatform_BSBethesdaPlatform_CreateQuickAccountAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, quickAcctInfo, completion);
         callbackEmail.~Value();
     }
@@ -240,8 +240,8 @@ void CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, bool aCoppaChec
     if (requestId == UINT64_MAX)
         LoginFunctions_ManagerObj.Invoke("OnLoginSuccess");
 
-    quickAcctInfo.acceptedLegalDocuments.~BSTArray();
-    quickAcctInfo.password.~BSString();
-    quickAcctInfo.emailAddress.~BSString();
+    quickAcctInfo.AcceptedLegalDocuments.~BSTArray();
+    quickAcctInfo.sUsername.~BSString();
+    quickAcctInfo.sEmailAddress.~BSString();
 }
 }

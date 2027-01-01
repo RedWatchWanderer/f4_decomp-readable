@@ -56,10 +56,10 @@ struct BSSpline {
 };
 struct MovementHandlerOutputDataSmallDelta {
     NiPoint3 translation, rotation, velocity, angularVelocity;
-    float deltaTime;
+    float fTimeDelta;
 };
 struct MovementTweenerAgentOutputData {
-    NiPoint3 translation, rotation;
+    NiPoint3 DeltaVector, DeltaRotation;
 };
 struct IMovementTweenerAgent {
     virtual void Update(const MovementHandlerOutputDataSmallDelta &,
@@ -116,7 +116,7 @@ void MovementTweenerAgentFixedDelta::Update(const MovementHandlerOutputDataSmall
             }
         }
     }
-    State.time += arUpdateData.deltaTime;
-    arRetData.translation = worldOutVel * arUpdateData.deltaTime;
-    arRetData.rotation = worldOutRotVel * arUpdateData.deltaTime;
+    State.time += arUpdateData.fTimeDelta;
+    arRetData.DeltaVector = worldOutVel * arUpdateData.fTimeDelta;
+    arRetData.DeltaRotation = worldOutRotVel * arUpdateData.fTimeDelta;
 }

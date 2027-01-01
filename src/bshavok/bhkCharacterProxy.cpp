@@ -112,13 +112,13 @@ public:
 // The owning pointer the character side keeps on a physics object. Clearing it
 // drops the reference; the object is destroyed with the last one.  src: reasoned
 // name (the atomics; the shared symbol map's NiRefObjectPtr)
-class NiRefObjectPtr {
+class hkRefPtr_hkReferencedObject {
 public:
-    ~NiRefObjectPtr() throw() { Clear(); }
+    ~hkRefPtr_hkReferencedObject() throw() { Clear(); }
 
     void Clear()
     {
-        hkReferencedObject* object = m_pObject;
+        hkReferencedObject* object = m_pntr;
         if (object != 0 && object->refCount.memSizeAndFlags != 0) {
             uint32_t oldValue;
             uint32_t newValue;
@@ -130,10 +130,10 @@ public:
             if ((uint16_t)newValue == 0)
                 object->deleteThisReferencedObject();
         }
-        m_pObject = 0;
+        m_pntr = 0;
     }
 
-    hkReferencedObject* m_pObject;   // +0x00
+    hkReferencedObject* m_pntr;   // +0x00
 };
 
 void bhkCharacterPointCollector_dtor(void* collector);
@@ -156,14 +156,14 @@ class bhkCharacterProxy : public NiRefObject {
 public:
     ~bhkCharacterProxy() throw();
 
-    NiRefObjectPtr m_characterProxy;         // +0x10
+    hkRefPtr_hkReferencedObject spProxyNP;         // +0x10
     uint64_t m_unk18;                        // +0x18
     bhkCharacterPointCollector m_collector;  // +0x20
 };
 
 bhkCharacterProxy::~bhkCharacterProxy()
 {
-    m_characterProxy.Clear();
+    spProxyNP.Clear();
     --bhkCharacterProxy_iCount;
 }
 }   // namespace ns_bhkCharacterProxy_dtor
@@ -187,13 +187,13 @@ struct CharacterProxy
 {
     uint64_t unk00;
     uint64_t unk08;
-    PhysicsWorld* physicsProxy;   // 0x10
+    PhysicsWorld* spProxyNP;   // 0x10
 };
 
 // Returns the world the character proxy runs in, or null when it has no physics proxy.
 const void* bhkCharacterProxy_GethknpBSWorld(const CharacterProxy* proxy)
 {
-    const PhysicsWorld* pp = proxy->physicsProxy;
+    const PhysicsWorld* pp = proxy->spProxyNP;
     if (pp != NULL)
         return pp->previousAabbs;
     return pp;
@@ -251,19 +251,19 @@ public:
 private:
     hknpBodyId GethkBodyId() const
     {
-        return spCharacterProxy ? spCharacterProxy->getBodyId() : hknpBodyId(hknpBodyId::InvalidValue);
+        return spProxyNP ? spProxyNP->getBodyId() : hknpBodyId(hknpBodyId::InvalidValue);
     }
 
     unsigned char m_baseState[0x10];
-    hknpCharacterProxy* spCharacterProxy;
+    hknpCharacterProxy* spProxyNP;
     unsigned char m_collectorState[0x410 - 0x18];
-    hknpBodyId m_collectorBodyId;
+    hknpBodyId m_ignoredCollisionStartCollector_CharBodyId;
 };
 
 // src: PC_PDB_2019 0x141e1d0c0
 void bhkCharacterProxy::SyncCharCollectorBodyId()
 {
-    m_collectorBodyId = GethkBodyId();
+    m_ignoredCollisionStartCollector_CharBodyId = GethkBodyId();
 }
 }   // namespace ns_bhkCharacterProxy_SyncCharCollectorBodyId
 

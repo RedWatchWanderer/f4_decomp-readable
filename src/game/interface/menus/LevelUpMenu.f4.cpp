@@ -427,16 +427,16 @@ namespace BSISoundDescriptor {
 // A handle on a playing sound.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BSSoundHandle {
 public:
-    BSSoundHandle() : soundID((uint32_t)-1), assumeSuccess(false), state(0) {}
+    BSSoundHandle() : iSoundID((uint32_t)-1), bAssumeSuccess(false), eState(0) {}
     // src: PC_PDB_2019 (bound names)
     bool Play();
     // BSSoundHandle::Stop  // src: PC_PDB_2019 0x141ac8110
     bool BSSoundHandle_Stop();
     bool Stop() { return BSSoundHandle_Stop(); }
 
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    uint8_t eState;
 };
 
 // The audio system.  src: PC_PDB_2019 (class name)
@@ -560,14 +560,14 @@ struct BSScaleformExternalTexture {
     NiTexture* BSScaleformExternalTexture_QGamebryoTexture() const;
     bool BSScaleformExternalTexture_SetTexture(NiTexture*);
 };
-struct GridValue {
-    void* objectInterface; // +0x0
+struct Scaleform_GFx_Value {
+    void* pObjectInterface; // +0x0
     unsigned int Type; // +0x8
-    uint64_t value; // +0x10
-    uint64_t dataAux; // +0x18
+    uint64_t mValue; // +0x10
+    uint64_t DataAux; // +0x18
 };
 struct MenuContents {
-    GridValue GridObj; // +0x0
+    Scaleform_GFx_Value GridObj; // +0x0
     void* pInfoCard_mc; // +0x20
     void* pSelectionRect_mc; // +0x28
     void* pXPMeter_mc; // +0x30
@@ -635,24 +635,24 @@ namespace Scaleform {
 namespace GFx {
 class Value {
 public:
-    Value(double number) : objectInterface(nullptr), type(VT_Number) { data.number = number; }
+    Value(double number) : pObjectInterface(nullptr), Type(VT_Number) { mValue.number = number; }
 
     ~Value() {
         if (IsManagedValue()) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
-        type = VT_Undefined;
+        Type = VT_Undefined;
     }
 
-    bool IsDisplayObject() const { return (type & VTF_TypeMask) == VT_DisplayObject; }
+    bool IsDisplayObject() const { return (Type & VTF_TypeMask) == VT_DisplayObject; }
 
     bool Invoke(const char* method, Value* result, const Value* args, uint64_t count) const {
-        return objectInterface->Invoke(data.object, result, method, args, count, IsDisplayObject());
+        return pObjectInterface->Invoke(mValue.object, result, method, args, count, IsDisplayObject());
     }
 
 private:
-    bool IsManagedValue() const { return (static_cast<unsigned char>(type >> 6) & 1) != 0; }
+    bool IsManagedValue() const { return (static_cast<unsigned char>(Type >> 6) & 1) != 0; }
 
     class ObjectInterface {
     public:
@@ -661,13 +661,13 @@ private:
     };
 
     enum ValueType : unsigned { VT_Undefined = 0, VT_Number = 5, VT_DisplayObject = 10, VTF_TypeMask = 0x8f };
-    ObjectInterface* objectInterface;
-    ValueType type;
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
     union {
         double number;
         void* object;
-    } data;
-    uint64_t auxiliary;
+    } mValue;
+    uint64_t DataAux;
 };
 }
 }
@@ -690,15 +690,15 @@ protected:
 
 private:
     unsigned char menuState[0xe8];
-    Scaleform::GFx::Value perkGrid;
+    Scaleform::GFx::Value GridObj;
 };
 
 // src: PC_PDB_2019 0x140b39660
 void LevelUpMenu::OnLeftStickInput(float afXVal, float afYVal) {
     AutoMemContext context(kMenuMemoryContext);
-    if (perkGrid.IsDisplayObject()) {
+    if (GridObj.IsDisplayObject()) {
         Scaleform::GFx::Value params[2] = {afXVal, afYVal};
-        perkGrid.Invoke("onLeftStickInput", nullptr, params, 2);
+        GridObj.Invoke("onLeftStickInput", nullptr, params, 2);
     }
 }
 }   // namespace ns_LevelUpMenu_OnLeftStickInput
@@ -709,19 +709,19 @@ namespace Scaleform {
 namespace GFx {
 class Value {
 public:
-    Value(double number) : objectInterface(nullptr), type(VT_Number) { data.number = number; }
+    Value(double number) : pObjectInterface(nullptr), Type(VT_Number) { mValue.number = number; }
 
     ~Value() {
-        if ((static_cast<unsigned char>(type >> kManagedFlagBit) & 1) != 0) {
-            objectInterface->ObjectRelease(this, data.object);
-            objectInterface = nullptr;
+        if ((static_cast<unsigned char>(Type >> kManagedFlagBit) & 1) != 0) {
+            pObjectInterface->ObjectRelease(this, mValue.object);
+            pObjectInterface = nullptr;
         }
-        type = VT_Undefined;
+        Type = VT_Undefined;
     }
 
     bool Invoke(const char* method, Value* result, const Value* args, uint64_t count) const {
-        return objectInterface->Invoke(data.object, result, method, args, count,
-                                       (type & VTF_TypeMask) == VT_DisplayObject);
+        return pObjectInterface->Invoke(mValue.object, result, method, args, count,
+                                       (Type & VTF_TypeMask) == VT_DisplayObject);
     }
 
 private:
@@ -734,13 +734,13 @@ private:
 
     enum ValueType : unsigned int { VT_Undefined = 0, VT_Number = 5, VT_DisplayObject = 10, VTF_TypeMask = 0x8f };
     enum { kManagedFlagBit = 6 };
-    ObjectInterface* objectInterface;
-    ValueType type;
+    ObjectInterface* pObjectInterface;
+    ValueType Type;
     union {
         double number;
         void* object;
-    } data;
-    uint64_t auxiliary;
+    } mValue;
+    uint64_t DataAux;
 };
 }
 }
@@ -770,7 +770,7 @@ protected:
 
 private:
     unsigned char menuState[0xe8];
-    Scaleform::GFx::Value perkGrid;
+    Scaleform::GFx::Value GridObj;
 };
 
 // src: PC_PDB_2019 0x140b397a0
@@ -780,7 +780,7 @@ void LevelUpMenu::ZoomGrid(float afZoomVal) {
     if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
         inputScale = fPipboyGridZoomWheelSpeed_uValue_str;
     Scaleform::GFx::Value zoomVal[1] = {inputScale * afZoomVal * fPipboyGridZoomSpeed_uValue_str * appTimer_fDelta};
-    perkGrid.Invoke("ZoomGrid", nullptr, zoomVal, 1);
+    GridObj.Invoke("ZoomGrid", nullptr, zoomVal, 1);
 }
 }   // namespace ns_LevelUpMenu_ZoomGrid
 

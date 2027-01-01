@@ -224,9 +224,9 @@ namespace BSScript
         }
 
         BSFixedString sName;                              // 0x10
-        BSTSmartPointer<ObjectTypeInfo> spParent;         // 0x18
+        BSTSmartPointer<ObjectTypeInfo> pParentTypeInfo;         // 0x18
         BSFixedString sDocString;                         // 0x20
-        unsigned __int64 unk28;                           // 0x28
+        unsigned __int64 kPropertyGroups_pBuffer;                           // 0x28
         unsigned __int64 unk30;                           // 0x30
         unsigned __int64 unk38;                           // 0x38
         unsigned int eLinkedValid : 2;                    // 0x40
@@ -240,25 +240,25 @@ namespace BSScript
 
         typedef BSTHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo>, BSTDefaultScatterTable> ObjectTypeMap;
 
-        void* unk08;                                      // 0x08
-        void* pErrorLogger;                               // 0x10
+        void* pVM;                                      // 0x08
+        void* rErrorHandler;                               // 0x10
         void* pLoader;                                    // 0x18
-        ILinkerNotify* pNotifier;               // 0x20
-        bool bAllowUnlinked;                              // 0x28
-        unsigned __int64 unk30;                           // 0x30
-        unsigned __int64 unk38;                           // 0x38
+        ILinkerNotify* pTypeLinkedCallback;               // 0x20
+        bool bForceReload;                              // 0x28
+        unsigned __int64 LoadedParentsA_pScrapHeap;                           // 0x30
+        unsigned __int64 LoadedParentsA_pBuffer;                           // 0x38
         unsigned __int64 unk40;                           // 0x40
         unsigned __int64 unk48;                           // 0x48
-        unsigned __int64 unk50;                           // 0x50
-        unsigned __int64 unk58;                           // 0x58
+        unsigned __int64 ObjectsToTypecheckA_pScrapHeap;                           // 0x50
+        unsigned __int64 ObjectsToTypecheckA_pBuffer;                           // 0x58
         unsigned __int64 unk60;                           // 0x60
         unsigned __int64 unk68;                           // 0x68
-        unsigned __int64 unk70;                           // 0x70
-        unsigned __int64 unk78;                           // 0x78
+        unsigned __int64 ProcessQueueA_pScrapHeap;                           // 0x70
+        unsigned __int64 ProcessQueueA_pBuffer;                           // 0x78
         unsigned __int64 unk80;                           // 0x80
         unsigned __int64 unk88;                           // 0x88
-        ObjectTypeMap* pObjectMap;                        // 0x90
-        void* pStructMap;                                 // 0x98
+        ObjectTypeMap* rClassMap;                        // 0x90
+        void* rStructMap;                                 // 0x98
 
     protected:
         bool TypeCheckProperties(const ObjectTypeInfo& arObject);
@@ -270,14 +270,14 @@ namespace BSScript
 
 struct CheckFunctionFunctor
 {
-    BSScript::LinkerProcessor* pProcessor;
-    BSScript::ObjectTypeInfo* pObject;
-    bool* pbValid;
+    BSScript::LinkerProcessor* __this;
+    BSScript::ObjectTypeInfo* aObjectType;
+    bool* bsuccess;
 };
 
 struct CheckStateFunctor
 {
-    CheckFunctionFunctor* pFunc;
+    CheckFunctionFunctor* arFunctor;
 };
 
 BSContainer::ForEachResult BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(
@@ -287,7 +287,7 @@ BSContainer::ForEachResult BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(
 
 class lambda_adca726c99bbb16ae76c37c241f2092b
 {
-    BSScript::LinkerProcessor* pThis;
+    BSScript::LinkerProcessor* __this;
 
 public:
     // src: PC_PDB_2019 0x14279f0d0
@@ -297,24 +297,24 @@ public:
 BSContainer::ForEachResult lambda_adca726c99bbb16ae76c37c241f2092b::operator()(const BSFixedString& asClassName) const
 {
     BSTSmartPointer<BSScript::ObjectTypeInfo> pclass;
-    if (pThis->pObjectMap->GetAt(asClassName, pclass) && pclass)
+    if (__this->rClassMap->GetAt(asClassName, pclass) && pclass)
     {
         if (pclass->QLinkedValid())
         {
-            if (!pThis->TypeCheckProperties(*pclass))
+            if (!__this->TypeCheckProperties(*pclass))
                 pclass->SetLinkedInvalid();
 
-            if (!pThis->TypeCheckParents(*pclass))
+            if (!__this->TypeCheckParents(*pclass))
                 pclass->SetLinkedInvalid();
 
             bool bValid = true;
             CheckFunctionFunctor fnCheckFunc;
-            fnCheckFunc.pProcessor = pThis;
-            fnCheckFunc.pObject = pclass.get();
-            fnCheckFunc.pbValid = &bValid;
+            fnCheckFunc.__this = __this;
+            fnCheckFunc.aObjectType = pclass.get();
+            fnCheckFunc.bsuccess = &bValid;
 
             CheckStateFunctor fnCheckState;
-            fnCheckState.pFunc = &fnCheckFunc;
+            fnCheckState.arFunctor = &fnCheckFunc;
 
             BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(pclass.get(), fnCheckState, BSScript::ObjectTypeInfo::kChildOnly);
 
@@ -323,8 +323,8 @@ BSContainer::ForEachResult lambda_adca726c99bbb16ae76c37c241f2092b::operator()(c
 
             if (pclass->QLinkedValid())
             {
-                if (pThis->pNotifier)
-                    pThis->pNotifier->OnObjectLinked(pclass);
+                if (__this->pTypeLinkedCallback)
+                    __this->pTypeLinkedCallback->OnObjectLinked(pclass);
             }
         }
     }

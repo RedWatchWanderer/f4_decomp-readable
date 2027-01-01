@@ -86,8 +86,8 @@ struct hclSimClothPose
     const unsigned char* __vftable;   // 0x00
     unsigned __int64 reserved;        // 0x08
     char* m_name;                     // 0x10
-    hkVector4f* m_positionsData;            // 0x18
-    int m_positionsSize;              // 0x20
+    hkVector4f* m_positions_m_data;            // 0x18
+    int m_positions_m_size;              // 0x20
     int m_capacityAndFlags;           // 0x24
 };
 
@@ -97,13 +97,13 @@ void hclSimClothPose_dtor(hclSimClothPose* self)
     self->__vftable = hclSimClothPose_vftable;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     int capacity = self->m_capacityAndFlags;
-    self->m_positionsSize = 0;
+    self->m_positions_m_size = 0;
     if (capacity >= 0)
     {
         hkMemoryAllocator& allocator = *(hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc;
-        allocator.bufFree(self->m_positionsData, (capacity & 0x3FFFFFFF) * 16);
+        allocator.bufFree(self->m_positions_m_data, (capacity & 0x3FFFFFFF) * 16);
     }
-    self->m_positionsData = nullptr;
+    self->m_positions_m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000;
     hkStringPtr_dtor(&self->m_name);
     self->__vftable = hkBaseObject_vftable;

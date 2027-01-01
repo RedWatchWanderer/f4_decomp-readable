@@ -106,7 +106,7 @@ struct hkbModifierWrapper
 {
     void* m0; // +0x0
     uint8_t pad8[0x50];
-    void* m58; // +0x58
+    void* m_modifier; // +0x58
 };
 
 extern unsigned char hkbModifierWrapper_vftable[];
@@ -134,11 +134,11 @@ static inline void HkRemoveReference(void* p)
 void hkbModifierWrapper_dtor(hkbModifierWrapper* apArg1)
 {
     apArg1->m0 = hkbModifierWrapper_vftable;
-    if (apArg1->m58 != 0)
+    if (apArg1->m_modifier != 0)
     {
-        HkRemoveReference(apArg1->m58);
+        HkRemoveReference(apArg1->m_modifier);
     }
-    apArg1->m58 = 0;
+    apArg1->m_modifier = 0;
     hkbNode_dtor(apArg1);
 }
 }   // namespace ns_hkbModifierWrapper_dtor

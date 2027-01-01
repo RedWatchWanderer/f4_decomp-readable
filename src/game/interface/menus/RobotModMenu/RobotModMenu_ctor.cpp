@@ -855,12 +855,12 @@ extern BGSListForm* RobotWorkBench_ModIndexPrefixLists_pForm;
 
 // What the workbench passes in the menu's message.
 struct WorkbenchMenuInfo {
-    BSPointerHandle<TESObjectREFR> hWorkbench;
-    uint32_t unk04;
+    BSPointerHandle<TESObjectREFR> hWorkbenchFurniture;
+    uint32_t hInventorySource;
     uint64_t unk08;
-    Actor* pRef;
+    Actor* spActor;
     uint64_t unk18;
-    bool bBaseBotBuilt;
+    bool BotCompanion;
 };
 
 class IUIMessageData {
@@ -924,7 +924,7 @@ public:
     uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unk0B8;
     uint64_t unk0C0;
-    uint64_t unk0C8;
+    uint64_t CachedQuadsLock;
     uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unk0D8;
     uint64_t spSharedContainerRef_m_pObject;
@@ -953,7 +953,7 @@ public:
     uint64_t unk198;
     uint64_t unk1A0;
     uint64_t unk1A8;
-    uint64_t unk1B0;
+    uint64_t _3DModelManager_PreviousInput;
     uint64_t _3DModelManager_spLoadTask_m_pObject;
     uint64_t _3DModelManager_pTempRef;
     uint64_t _3DModelManager_spOriginalExtra_pPtr;
@@ -973,7 +973,7 @@ public:
     uint64_t unk238;
     uint64_t unk240;
     uint64_t unk248;
-    uint64_t unk250;
+    uint64_t OptimizedAutoBuildInv_mLock;
     uint64_t OptimizedAutoBuildInv_pSinksA_pBuffer;
     uint64_t unk260;
     uint64_t unk268;
@@ -988,7 +988,7 @@ public:
     uint64_t unk2B0;
     uint64_t unk2B8;
     uint64_t unk2C0;
-    uint64_t unk2C8;
+    uint64_t OptimizedAutoBuildInv_RWLock;
     uint64_t ModChoiceArray_pBuffer;
     uint64_t unk2D8;
     uint64_t unk2E0;
@@ -1009,7 +1009,7 @@ public:
     uint64_t ComponentFunctor_pObject;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t InvInterface_mLock;
     uint64_t InvInterface_pSinksA_pBuffer;
     uint64_t unk380;
     uint64_t unk388;
@@ -1188,10 +1188,10 @@ RobotModMenu::RobotModMenu(const UIMessage& arMessage)
 {
     BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::ICID_31);
     WorkbenchMenuInfo* pparams = arMessage.QData()->pInfo;
-    RefHandleManager::GetSmartPointer(pparams->hWorkbench, spWorkbenchRef);
-    BuildABot::SetBuildRobot(pparams->pRef->GetHandle());
+    RefHandleManager::GetSmartPointer(pparams->hWorkbenchFurniture, spWorkbenchRef);
+    BuildABot::SetBuildRobot(pparams->spActor->GetHandle());
     NiPointer<TESObjectREFR> sprobot = GetRefSmartPointer(BuildABot::QBuildRobot());
-    pparams->pRef->ActorCPMEventSource.RegisterSink(this);
+    pparams->spActor->ActorCPMEventSource.RegisterSink(this);
     if (sprobot) {
         Actor* probot = sprobot->formType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sprobot)) : 0;
         probot->StopCombat();
@@ -1201,7 +1201,7 @@ RobotModMenu::RobotModMenu(const UIMessage& arMessage)
         BuildABot::Update();
         bHeadTracking = probot->bUnk130;
         probot->bUnk130 = 0;
-        bBaseBotBuilt = pparams->bBaseBotBuilt;
+        bBaseBotBuilt = pparams->BotCompanion;
         if (!bBaseBotBuilt)
             menuObj.SetMember("alternateButtonText", Scaleform::GFx::Value("$BuildBaseBot"));
         menuObj.SetMember("showScrapButton", Scaleform::GFx::Value(false));

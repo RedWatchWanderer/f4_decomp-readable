@@ -173,9 +173,9 @@ namespace {
     class GetClothingValueVisitor {
     public:
         BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem);   // src: reasoned (local/parameter name)   // 0x140de6400, carried below as GetClothingValueVisitor_operator_call
-        float fValue;   // src: reasoned (running total, +0x0 in 0x140de6400)
-        float fScale;   // src: reasoned (fClothingArmorScale, multiplies at +0x4)
-        float fBase;    // src: reasoned (fClothingArmorBase, added at +0x8)
+        float fTotal;   // src: reasoned (running total, +0x0 in 0x140de6400)
+        float fArmorScale;   // src: reasoned (fClothingArmorScale, multiplies at +0x4)
+        float fArmorBase;    // src: reasoned (fClothingArmorBase, added at +0x8)
     };
 }
 
@@ -197,7 +197,7 @@ BSContainer::ForEachResult GetClothingValueVisitor_operator_call(GetClothingValu
         float fTenths = fItemValue * 10.0f;   // src: reasoned (local/parameter name)
         int iTenths = (int)fTenths;   // src: reasoned (local/parameter name)
         iTenths += (fTenths - (float)iTenths >= 0.5f);
-        visitor.fValue += (float)iTenths * 0.1f * visitor.fScale + visitor.fBase;
+        visitor.fTotal += (float)iTenths * 0.1f * visitor.fArmorScale + visitor.fArmorBase;
     }
     return BSContainer::CONTINUE;
 }
@@ -208,11 +208,11 @@ float Actor::GetClothingValue() {
     float fValue = 0.0f;   // src: reasoned (local/parameter name)
     if (pInventoryList) {
         GetClothingValueVisitor visitor;   // src: PC_PDB_2019 local "visitor"
-        visitor.fValue = 0.0f;
-        visitor.fScale = fClothingArmorScale.uValue.f;
-        visitor.fBase = fClothingArmorBase.uValue.f;
+        visitor.fTotal = 0.0f;
+        visitor.fArmorScale = fClothingArmorScale.uValue.f;
+        visitor.fArmorBase = fClothingArmorBase.uValue.f;
         ForEachEquippedItem(visitor);
-        fValue = visitor.fValue;
+        fValue = visitor.fTotal;
     }
     return fValue > 100.0f ? 100.0f : fValue;
 }

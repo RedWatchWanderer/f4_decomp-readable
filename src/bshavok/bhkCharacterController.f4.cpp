@@ -1084,7 +1084,7 @@ public:
 	const hknpShapeInstance& getValue(const InstanceIterator& it) const { return m_instances[getId(it).m_value]; }
 	void next(InstanceIterator& it) const
 	{
-		while (++it.m_index < m_numInstances)
+		while (++it.m_index < m_instances_m_elements_m_size)
 		{
 			if (!m_instances[getId(it).m_value].m_isFree)
 				return;
@@ -1097,7 +1097,7 @@ public:
 
 	char pad10[0x50];
 	hknpShapeInstance* m_instances;
-	int m_numInstances;
+	int m_instances_m_elements_m_size;
 };
 
 namespace bhkUtilFunctions
@@ -1737,14 +1737,14 @@ public:
   }
 };
 struct FindCharacterWorldObjFunctor {
-  BSScrapArray<NiPointer<NiCollisionObject>> worldObjects;
-  NiPointer<NiCollisionObject> character;
-  bool foundCharacter, foundWorld;
-  FindCharacterWorldObjFunctor() : foundCharacter(false), foundWorld(false) {
-    worldObjects.SetAllocSize(
+  BSScrapArray<NiPointer<NiCollisionObject>> CollisionObjectA;
+  NiPointer<NiCollisionObject> spBumper;
+  bool bMultipleBumpers, bNonCapsuleBumperFound;
+  FindCharacterWorldObjFunctor() : bMultipleBumpers(false), bNonCapsuleBumperFound(false) {
+    CollisionObjectA.SetAllocSize(
         BSScrapArray<NiPointer<NiCollisionObject>>::AllocatorFunctor(
-            &worldObjects),
-        worldObjects.capacity, 15, sizeof(character));
+            &CollisionObjectA),
+        CollisionObjectA.capacity, 15, sizeof(spBumper));
   }
 };
 class BSBoneMap : public NiExtraData {
@@ -1765,13 +1765,13 @@ public:
 void bhkCharacterController::RemoveCharConWorldObjFrom3D(NiAVObject &ar3d) {
   FindCharacterWorldObjFunctor functor;
   BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(&ar3d, functor);
-  const unsigned count = functor.worldObjects.size;
+  const unsigned count = functor.CollisionObjectA.size;
   BSScrapArray<NiPointer<NiAVObject>> controllerAvObjA(count + 1);
-  if (functor.character)
-    controllerAvObjA.append(functor.character->m_pkSceneObject);
-  for (unsigned i = 0; i < functor.worldObjects.size; ++i)
-    if (functor.worldObjects[i])
-      controllerAvObjA.append(functor.worldObjects[i]->m_pkSceneObject);
+  if (functor.spBumper)
+    controllerAvObjA.append(functor.spBumper->m_pkSceneObject);
+  for (unsigned i = 0; i < functor.CollisionObjectA.size; ++i)
+    if (functor.CollisionObjectA[i])
+      controllerAvObjA.append(functor.CollisionObjectA[i]->m_pkSceneObject);
 
   NiNode *root = ar3d.IsNode();
   BSBoneMap *boneMap =
@@ -1823,7 +1823,7 @@ class hknpBSWorld;
 class bhkCharacterController;
 
 struct hknpBodyId {
-  unsigned int value;
+  unsigned int m_value;
 };
 
 class hkContactPoint {
@@ -1835,9 +1835,9 @@ public:
 class CFilter {
 public:
   CFilter() {}
-  CFilter(const CFilter &o) : filter(o.filter) {}
-  unsigned int GetCollisionLayer() const { return filter & 0x7f; }
-  unsigned int filter;
+  CFilter(const CFilter &o) : uiFilter(o.uiFilter) {}
+  unsigned int GetCollisionLayer() const { return uiFilter & 0x7f; }
+  unsigned int uiFilter;
 };
 
 template <class T> class NiPointer {
@@ -1857,10 +1857,10 @@ struct __declspec(align(16)) DamageImpactData {
 };
 
 
-struct MapEntry {
+struct BSTScatterTableEntry {
   bhkNPCollisionObject *key;
-  DamageImpactData *value;
-  MapEntry *next;
+  DamageImpactData *Value;
+  BSTScatterTableEntry *next;
 };
 
 template <class Entry> struct ScatterTable {
@@ -1889,11 +1889,11 @@ enum COL_LAYER { L_CHARCONTROLLER = 0x1e };
 extern bool GetCharacterBumperLayer(COL_LAYER &layer);
 // SetAt takes the table kernel following the map policy. Both table calls use
 // that same receiver.
-extern bool BSTScatterTableKernel_SetAt_DamageImpactData(ScatterTable<MapEntry> *self, MapEntry *table,
+extern bool BSTScatterTableKernel_SetAt_DamageImpactData(ScatterTable<BSTScatterTableEntry> *self, BSTScatterTableEntry *table,
                           unsigned int hash, bhkNPCollisionObject *const &key,
                           DamageImpactData *const &value,
                           NoOpPreviousValueFunctor &handler);
-extern void BSTScatterTableBase_Rehash_DamageImpactData(ScatterTable<MapEntry> *self);
+extern void BSTScatterTableBase_Rehash_DamageImpactData(ScatterTable<BSTScatterTableEntry> *self);
 
 extern float fHk2BSScaleSC_bhkCharacterController;
 extern const hkVector4f hkVector4fComparison_maskToComparison_4_bhkCharacterController, hkVector4fComparison_maskToComparison_8_bhkCharacterController, hkVector4fComparison_maskToComparison_16_bhkCharacterController;
@@ -1927,7 +1927,7 @@ public:
   void *pUserData;
   struct ImpactMap {
     void *policy;
-    ScatterTable<MapEntry> table;
+    ScatterTable<BSTScatterTableEntry> table;
   } DamageImpacts;
 };
 
@@ -1951,14 +1951,14 @@ static __forceinline NiPoint3 worldVelocity(__m128 linVel) {
   return velocity;
 }
 
-static __forceinline MapEntry *
-findImpact(const ScatterTable<MapEntry> &impacts,
+static __forceinline BSTScatterTableEntry *
+findImpact(const ScatterTable<BSTScatterTableEntry> &impacts,
            bhkNPCollisionObject *const &pcolObj) {
-  MapEntry *result = 0;
+  BSTScatterTableEntry *result = 0;
   const unsigned crc = objectHash(pcolObj);
-  MapEntry *entries = impacts.entries;
+  BSTScatterTableEntry *entries = impacts.entries;
   if (entries) {
-    MapEntry *e = entries + (crc & (impacts.capacity - 1));
+    BSTScatterTableEntry *e = entries + (crc & (impacts.capacity - 1));
     if (e && e->next) {
       do {
         if (e->key == pcolObj) {
@@ -1981,7 +1981,7 @@ void bhkCharacterController::ProcessHurtfulBody(
   if (!pcolObj || pcolObj == spSupportBody.m_pObject)
     return;
   {
-    unsigned int id = arBodyId.value;
+    unsigned int id = arBodyId.m_value;
     unsigned int crc;
     BSCRC32::GenerateCRC(crc, id, 0);
     if (BumpedBodyIdExpirationM.table.entries) {
@@ -2022,10 +2022,10 @@ void bhkCharacterController::ProcessHurtfulBody(
       }
     }
     if (objectSpeed > 0.0f) {
-      ScatterTable<MapEntry> &impacts = DamageImpacts.table;
-      MapEntry *match = findImpact(impacts, pcolObj);
+      ScatterTable<BSTScatterTableEntry> &impacts = DamageImpacts.table;
+      BSTScatterTableEntry *match = findImpact(impacts, pcolObj);
       DamageImpactData *phit;
-      if (!match || !(phit = match->value)) {
+      if (!match || !(phit = match->Value)) {
         DamageImpactData *value = new DamageImpactData();
         phit = value;
         NoOpPreviousValueFunctor handler;
@@ -2130,13 +2130,13 @@ struct hknpShapeInstance {
     bool isEmpty() const { return m_padding[4] != 0; }
 };
 typedef hkHandle<short, 0x7fff, struct hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;
-struct ShapeInstances {
+struct hkFreeListArray {
     hkArray<hknpShapeInstance> m_elements;
     int m_firstFree;
     struct Iterator {
-        const ShapeInstances &instances;
+        const hkFreeListArray &instances;
         int index;
-        Iterator(const ShapeInstances &source) : instances(source), index(-1) { next(); }
+        Iterator(const hkFreeListArray &source) : instances(source), index(-1) { next(); }
         __forceinline void next() {
             for (;;) {
                 int slot = ++index;
@@ -2156,7 +2156,7 @@ struct ShapeInstances {
 class hknpCompoundShape : public hknpShape {
 public:
     unsigned char compositeState[0x30];
-    ShapeInstances m_instances;
+    hkFreeListArray m_instances;
     hkAabb m_aabb;
     hkBool m_isMutable;
     hkUint64 m_mutationSignals[3];
@@ -2295,8 +2295,8 @@ hknpShape *AddBumperShape(bhkNPCollisionObject *apBumperObj, hknpShape *apCharCo
 
     hkLocalArray<hknpShapeInstance> instanceA(5);
     if (apCharConShape->getType() == hknpShape::COMPOUND) {
-        const ShapeInstances &instances = static_cast<hknpCompoundShape *>(apCharConShape)->m_instances;
-        for (ShapeInstances::Iterator iter(instances); iter.index != -1; iter.next()) {
+        const hkFreeListArray &instances = static_cast<hknpCompoundShape *>(apCharConShape)->m_instances;
+        for (hkFreeListArray::Iterator iter(instances); iter.index != -1; iter.next()) {
             hknpShapeInstance &instance = instanceA.expandOne();
             instance = iter.getValue();
             instance.m_shapeTag = 1;

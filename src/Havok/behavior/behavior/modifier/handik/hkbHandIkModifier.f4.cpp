@@ -154,7 +154,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 class hkbNode : public hkbBindable {
@@ -249,7 +249,7 @@ public:
         hkVector4f m_elbowAxisLS;              // +00
         hkVector4f m_backHandNormalLS;         // +10
         hkVector4f m_handOffsetLS;             // +20
-        hkVector4f m_handOrienationOffsetLS;   // +30
+        hkVector4f m_handOrientationOffsetLS;   // +30
         float m_maxElbowAngleDegrees;          // +40
         float m_minElbowAngleDegrees;          // +44
         short m_shoulderIndex;                 // +48

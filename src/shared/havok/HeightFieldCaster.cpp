@@ -117,7 +117,7 @@ extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
 class hkcdVertex : public hkVector4f {};
 
-struct hkRelArrayVertices {
+struct hkRelArray_hkcdVertex {
     uint16_t m_size;
     uint16_t m_offset;
 
@@ -145,16 +145,16 @@ public:
 
 class hknpConvexShape : public hknpShape {
 public:
-    __declspec(align(16)) hkRelArrayVertices m_vertices;
+    __declspec(align(16)) hkRelArray_hkcdVertex m_vertices;
 };
 
 struct hknpBodyId {
-    uint32_t m_serialAndIndex;
+    uint32_t m_value;
 
     static __forceinline hknpBodyId invalid()
     {
         hknpBodyId id;
-        id.m_serialAndIndex = 0x7fffffff;
+        id.m_value = 0x7fffffff;
         return id;
     }
 };
@@ -210,7 +210,7 @@ struct hknpCollisionResult {
 
         __forceinline BodyInfo()
         {
-            m_bodyId.m_serialAndIndex = 0x7fffffff;
+            m_bodyId.m_value = 0x7fffffff;
             m_shapeMaterialId = 0xffff;
             m_shapeKey = 0xffffffff;
             m_shapeCollisionFilterInfo = 0;
@@ -512,13 +512,13 @@ struct hknpShapeKeyPath
     // Appends a child index in the next numBits bits; the unused low bits stay set.
     void Append(int index, int numBits)
     {
-        int newSize = size + numBits;
-        key = (key & hknpShapeKeyPath_usedBitsMaskTable[size]) | (((index + 1) << (sizeof(key) * 8 - newSize)) - 1);
-        size += numBits;
+        int newSize = m_size + numBits;
+        m_key = (m_key & hknpShapeKeyPath_usedBitsMaskTable[m_size]) | (((index + 1) << (sizeof(m_key) * 8 - newSize)) - 1);
+        m_size += numBits;
     }
 
-    unsigned int key;           // 0x00
-    int size;                   // 0x04
+    unsigned int m_key;           // 0x00
+    int m_size;                   // 0x04
 };
 
 // The query being run (0x38 bytes).
@@ -527,13 +527,13 @@ class hknpShape;
 class hknpBody;
 struct hknpClosestPointsQuery
 {
-    hknpCollisionFilter* unk00;                // 0x00
+    hknpCollisionFilter* m_filter;                // 0x00
     void* unk08;                // 0x08
-    void* unk10;                // 0x10
+    void* m_filterData_m_userData;                // 0x10
     void* unk18;                // 0x18
-    void* shape;                // 0x20
+    void* m_shape;                // 0x20
     void* unk28;                // 0x28
-    hknpBody* unk30;                // 0x30
+    hknpBody* m_body;                // 0x30
 };
 
 // The per-shape context of the query (0x60 bytes).
@@ -542,24 +542,24 @@ class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
-        : unk00(other.unk00), unk08(other.unk08), unk10(other.unk10), path(other.path), unk20(other.unk20),
-          unk34(other.unk34), unk38(other.unk38), unk40(other.unk40), unk50(other.unk50)
+        : m_body(other.m_body), m_rootShape(other.m_rootShape), m_parentShape(other.m_parentShape), m_shapeKeyPath(other.m_shapeKeyPath), m_shapeToWorld(other.m_shapeToWorld),
+          m_shapeIsScaled(other.m_shapeIsScaled), m_shapeScaleMode(other.m_shapeScaleMode), m_shapeScale(other.m_shapeScale), m_shapeScaleOffset(other.m_shapeScaleOffset)
     {
-        unk28 = 0;
-        unk30 = other.unk30;
+        m_shapeKeyMask = 0;
+        m_shapeConvexRadius = other.m_shapeConvexRadius;
     }
 
-    hknpBody* unk00;                // 0x00
-    hknpShape* unk08;                // 0x08
-    hknpShape* unk10;                // 0x10
-    hknpShapeKeyPath path;     // 0x18
-    hkTransformf* unk20;                // 0x20
-    hknpShapeKeyMask* unk28;                // 0x28
-    int unk30;                  // 0x30
-    int unk34;                  // 0x34
-    int unk38;                  // 0x38
-    __m128 unk40;               // 0x40
-    __m128 unk50;               // 0x50
+    hknpBody* m_body;                // 0x00
+    hknpShape* m_rootShape;                // 0x08
+    hknpShape* m_parentShape;                // 0x10
+    hknpShapeKeyPath m_shapeKeyPath;     // 0x18
+    hkTransformf* m_shapeToWorld;                // 0x20
+    hknpShapeKeyMask* m_shapeKeyMask;                // 0x28
+    int m_shapeConvexRadius;                  // 0x30
+    int m_shapeIsScaled;                  // 0x34
+    int m_shapeScaleMode;                  // 0x38
+    __m128 m_shapeScale;               // 0x40
+    __m128 m_shapeScaleOffset;               // 0x50
 };
 
 void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData* out0,
@@ -570,7 +570,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
 void hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster(Walker* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
                    const Filter* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
-    Shape* shape = (Shape*)query.shape;
+    Shape* shape = (Shape*)query.m_shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
@@ -582,15 +582,15 @@ void hknpClosestPointFuncs_externMeshVsShape_HeightFieldCaster(Walker* queryCont
         child->filterInfo = targetShape->filterInfo;
 
         hknpShapeQueryInfo triangleShapeInfo(queryShapeInfo);
-        triangleShapeInfo.path.Append(i, shape->keyBits);
+        triangleShapeInfo.m_shapeKeyPath.Append(i, shape->keyBits);
 
         hknpClosestPointsQuery childQuery = query;
-        childQuery.shape = child;
+        childQuery.m_shape = child;
 
         if (queryContext->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            queryContext->listener->OnChild(childKey, 4, queryShapeInfo.unk00, queryShapeInfo.unk08, shape, triangleShapeInfo.path.key, child,
+            queryContext->listener->OnChild(childKey, 4, queryShapeInfo.m_body, queryShapeInfo.m_rootShape, shape, triangleShapeInfo.m_shapeKeyPath.m_key, child,
                                       &childQuery.unk08);
         }
         hknpCollisionQueryDispatcherBase_getClosestPoints(queryContext->dispatcher, queryContext, &childQuery, &triangleShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
@@ -696,9 +696,9 @@ struct hknpShapeQueryInfo {
         m_parentShape = other.m_parentShape;
         m_shapeKeyPath = other.m_shapeKeyPath;
         m_shapeToWorld = other.m_shapeToWorld;
-        m_shapeAabb = other.m_shapeAabb;
+        m_shapeKeyMask = other.m_shapeKeyMask;
         m_shapeIsScaled = other.m_shapeIsScaled;
-        m_shapeHasFlippedFaces = other.m_shapeHasFlippedFaces;
+        m_shapeScaleMode = other.m_shapeScaleMode;
         m_shapeConvexRadius = other.m_shapeConvexRadius;
         m_shapeScale = other.m_shapeScale;
         m_shapeScaleOffset = other.m_shapeScaleOffset;
@@ -709,10 +709,10 @@ struct hknpShapeQueryInfo {
     hkPadSpu<const hknpShape*> m_parentShape;     // 10
     hknpShapeKeyPath m_shapeKeyPath;    // 18
     hkPadSpu<const hkTransformf*> m_shapeToWorld;  // 20
-    hkPadSpu<const void*> m_shapeAabb;            // 28
+    hkPadSpu<const void*> m_shapeKeyMask;            // 28
     hkPadSpu<float> m_shapeConvexRadius;          // 30
     hkPadSpu<int> m_shapeIsScaled;                // 34
-    hkPadSpu<int> m_shapeHasFlippedFaces;         // 38
+    hkPadSpu<int> m_shapeScaleMode;         // 38
     hkVector4f m_shapeScale;             // 40
     hkVector4f m_shapeScaleOffset;       // 50
 };
@@ -772,7 +772,7 @@ void hknpClosestPointFuncs_compoundVsShape_HeightFieldCaster(hknpCollisionQueryC
         hknpShapeQueryInfo instanceShapeInfo = queryShapeInfo;
         instanceShapeInfo.m_shapeKeyPath.appendSubKey(iter.getIndex(), shape->m_numShapeKeyBits);
         instanceShapeInfo.m_shapeToWorld = &queryChildToWorld;
-        instanceShapeInfo.m_shapeAabb = 0;
+        instanceShapeInfo.m_shapeKeyMask = 0;
         instanceShapeInfo.m_shapeConvexRadius = childShape->m_convexRadius;
 
         __m128 scale = instance.m_scale.m_quad;
@@ -780,7 +780,7 @@ void hknpClosestPointFuncs_compoundVsShape_HeightFieldCaster(hknpCollisionQueryC
         diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
         if ((_mm_movemask_ps(_mm_cmple_ps(diff, g_vectorfConstants_35_m128_f32_0.m_quad)) & 7) != 7) {
             instanceShapeInfo.m_shapeIsScaled = 1;
-            instanceShapeInfo.m_shapeHasFlippedFaces = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
+            instanceShapeInfo.m_shapeScaleMode = ~(instance.m_transform.m_col[0].m_quad.m128_u32[3] >> 5) & 1;
             instanceShapeInfo.m_shapeScale.m_quad = scale;
             instanceShapeInfo.m_shapeScaleOffset.m_quad = _mm_setzero_ps();
         }
@@ -899,12 +899,12 @@ struct hknpShapeQueryInfo {
     const class hknpShape* m_parentShape;     // 0x10
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
-    const hknpShapeKeyMask* m_scalingInternals;           // 0x28
-    hkFloat32 m_scaledRadius;                 // 0x30
-    hkBool32 m_isScaled;                      // 0x34
+    const hknpShapeKeyMask* m_shapeKeyMask;           // 0x28
+    hkFloat32 m_shapeConvexRadius;                 // 0x30
+    hkBool32 m_shapeIsScaled;                      // 0x34
     hkUint64 m_pad38;                         // 0x38
-    hkVector4f m_scale;                       // 0x40
-    hkVector4f m_offset;                      // 0x50
+    hkVector4f m_shapeScale;                       // 0x40
+    hkVector4f m_shapeScaleOffset;                      // 0x50
 };
 
 struct hknpCollisionResult {
@@ -950,7 +950,7 @@ public:
     virtual int getNumHits() const = 0;                        // 0x28
     virtual const hknpCollisionResult* getHits() const = 0;    // 0x30
 
-    hkInt32 m_numHits;                        // 0x08
+    hkInt32 m_hints;                        // 0x08
     hkSimdFloat32 m_earlyOutThreshold;        // 0x10
 };
 
@@ -961,22 +961,22 @@ namespace hkcdGsk {
 
     struct GetClosestPointInput {
         hkTransformf m_aTb;                   // 0x00
-        hkUint32 m_enableGjk;                 // 0x40
+        hkUint32 m_handlePenetration;                 // 0x40
         hkUint32 m_pad44[3];                  // 0x44
-        hkSimdFloat32 m_maxDistance;          // 0x50
-        hkFloat32 m_tolerance;                // 0x60
+        hkSimdFloat32 m_coreCollisionTolerance;          // 0x50
+        hkFloat32 m_terminationGrowthRate;                // 0x60
         hkUint32 m_pad64[3];                  // 0x64
     };
 
     struct Cache {
-        hkUint8 m_data[4];                    // 0x00
-        hkUint8 m_gskFlags;                   // 0x04
+        hkUint8 m_vertexIds[4];                    // 0x00
+        hkUint8 m_dimAb;                   // 0x04
     };
 
     struct GetClosestPointOutput {
         hkSimdFloat32 m_distance;             // 0x00
         hkVector4f m_normalInA;               // 0x10
-        hkVector4f m_closestPointOnA;         // 0x20
+        hkVector4f m_pointAinA;         // 0x20
     };
 
     GetClosestPointStatus __cdecl getClosestPoint(
@@ -1181,11 +1181,11 @@ static __forceinline const hkcdVertex* scaleVerticesPtr(
     if (numVerts > 0) {
         hkInt64 diff = reinterpret_cast<const char*>(dst) - reinterpret_cast<const char*>(src);
         do {
-            const __m128 sc = _mm_load_ps(reinterpret_cast<const float*>(&info.m_scale));
+            const __m128 sc = _mm_load_ps(reinterpret_cast<const float*>(&info.m_shapeScale));
             const hkcdVertex cur = *src;
             hkVector4f v;
             v.m_quad = _mm_mul_ps(sc, cur.m_quad);
-            v.add(info.m_offset);
+            v.add(info.m_shapeScaleOffset);
             reinterpret_cast<hkcdVertex*>(const_cast<char*>(reinterpret_cast<const char*>(src) + diff))->setXYZ_W(v, cur);
             ++src;
             --n;
@@ -1199,7 +1199,7 @@ static __forceinline void freeScaledVertices(
     int numVerts,
     const hknpShapeQueryInfo& info)
 {
-    if (info.m_isScaled) {
+    if (info.m_shapeIsScaled) {
         hkDeallocateStack<hkcdVertex>(const_cast<hkcdVertex*>(verts), numVerts);
     }
 }
@@ -1268,13 +1268,13 @@ void hknpCastShapeFuncs_castShapeConvex_HeightFieldCaster(
     hkVector4f hitPos; hitPos.setZero();
     const hkcdVertex* targetVerts = targetShape->getVertices();
     hkSimdFloat32 startThresh = byvalFromFloat(query.m_startFraction);
-    if (queryShapeInfo.m_isScaled) {
+    if (queryShapeInfo.m_shapeIsScaled) {
         queryVerts = scaleVerticesPtr(queryVerts, numQueryVerts, queryShapeInfo);
-        queryRadius = queryShapeInfo.m_scaledRadius;
+        queryRadius = queryShapeInfo.m_shapeConvexRadius;
     }
-    if (targetShapeInfo.m_isScaled) {
+    if (targetShapeInfo.m_shapeIsScaled) {
         targetVerts = scaleVerticesPtr(targetVerts, numTargetVerts, targetShapeInfo);
-        targetRadius = targetShapeInfo.m_scaledRadius;
+        targetRadius = targetShapeInfo.m_shapeConvexRadius;
     }
 
     int iter = 0;
@@ -1288,14 +1288,14 @@ void hknpCastShapeFuncs_castShapeConvex_HeightFieldCaster(
             }
         } else {
             hkcdGsk::GetClosestPointInput input;
-            input.m_maxDistance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+            input.m_coreCollisionTolerance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
             input.m_aTb = curBToA;
-            input.m_enableGjk = 1;
-            input.m_tolerance = 1.4f;
+            input.m_handlePenetration = 1;
+            input.m_terminationGrowthRate = 1.4f;
 
             hkcdGsk::Cache cache;
-            *reinterpret_cast<hkUint32*>(cache.m_data) = 0;
-            cache.m_gskFlags = 0x41;
+            *reinterpret_cast<hkUint32*>(cache.m_vertexIds) = 0;
+            cache.m_dimAb = 0x41;
 
             hkcdGsk::GetClosestPointOutput result;
             hkcdGsk::GetClosestPointStatus st = hkcdGsk::getClosestPoint(
@@ -1307,7 +1307,7 @@ void hknpCastShapeFuncs_castShapeConvex_HeightFieldCaster(
             if (st > 4 || dist >= bestFrac) {
                 break;
             }
-            hitPos.setSubMul(result.m_closestPointOnA, result.m_normalInA, radB);
+            hitPos.setSubMul(result.m_pointAinA, result.m_normalInA, radB);
             hitNormal.setNeg<4>(result.m_normalInA);
             bestFrac = dist;
         }
@@ -1748,9 +1748,9 @@ extern "C" void BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(void* aSt
 extern "C" void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 // A stream handle: its first member is the entry it currently holds.
-struct HFC_Handle
+struct BSResource_RHandleType
 {
-    void* entry;
+    void* pEntry;
 };
 
 // The lambda's capture: the id the entry is rescheduled to.
@@ -1758,13 +1758,13 @@ struct HFC_Reschedule
 {
     unsigned int m_id;
 
-    bool HeightFieldCaster_lambda_f505e360_operator_call(HFC_Handle& aHandle) const;
+    bool HeightFieldCaster_lambda_f505e360_operator_call(BSResource_RHandleType& aHandle) const;
 };
 
-bool HFC_Reschedule::HeightFieldCaster_lambda_f505e360_operator_call(HFC_Handle& aHandle) const
+bool HFC_Reschedule::HeightFieldCaster_lambda_f505e360_operator_call(BSResource_RHandleType& aHandle) const
 {
-    if (aHandle.entry)
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle.entry, m_id);
+    if (aHandle.pEntry)
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB((char*)BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, aHandle.pEntry, m_id);
     return false;
 }
 }   // namespace ns_HeightFieldCaster_lambda_f505e360_operator_call
@@ -1797,10 +1797,10 @@ namespace ns_HeightFieldCaster_lambda_dae7bd69_helper_func_cdecl {
 // published by the database thread, so it is read back after a load request.
 struct Entry
 {
-    int unk00;                      // +0x00
-    int unk04;                      // +0x04
-    int unk08;                      // +0x08
-    volatile unsigned int m_flags;  // +0x0C
+    int NameID_uiFile;                      // +0x00
+    int NameID_uiExt;                      // +0x04
+    int NameID_uiDir;                      // +0x08
+    volatile unsigned int Ctrl;  // +0x0C
 };
 
 extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void *self, Entry *entry);
@@ -1812,11 +1812,11 @@ bool HeightFieldCaster_lambda_dae7bd69_helper_func_cdecl(Entry **aHandle)
 {
     char *db = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry *entry = *aHandle;
-    unsigned int state = entry->m_flags & 0x70000000;
+    unsigned int state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(db + 0x100, entry);
-        (void)entry->m_flags;
+        (void)entry->Ctrl;
     }
     return true;
 }
@@ -1995,31 +1995,31 @@ struct Node {
     Node* next;
 };
 
-struct Policy {
-    void* arena;
-    unsigned int size;
+struct BSTBTreePolicy {
+    void* pScrapHeap;
+    unsigned int uiActiveEntry;
     unsigned int pad0C;
-    Node* root;
-    Node* nodes;
+    Node* pRoot;
+    Node* pAvailNodes;
 };
 
 // ClearNode<NoOpFunctor>(apNode, arFunctor, abFreeMemory)
-extern "C" void BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(Policy* self, Node** node, void* functor, bool freeMemory);
+extern "C" void BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(BSTBTreePolicy* self, Node** node, void* functor, bool freeMemory);
 // BSTObjectArenaScrapAlloc::Deallocate
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(Policy* self, void* p);
+extern "C" void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* self, void* p);
 
-void BSTBTreePolicy_ClearEachImpl_TESObjectREFR_BSTScrapSet(Policy* self, void* arFunctor, bool abFreeMemory)
+void BSTBTreePolicy_ClearEachImpl_TESObjectREFR_BSTScrapSet(BSTBTreePolicy* self, void* arFunctor, bool abFreeMemory)
 {
-    BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(self, &self->root, arFunctor, abFreeMemory);
+    BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(self, &self->pRoot, arFunctor, abFreeMemory);
     if (abFreeMemory) {
-        Node* pavail = self->nodes;
+        Node* pavail = self->pAvailNodes;
         while (pavail) {
             Node* pcurr = pavail;
             pavail = pavail->next;
             BSTObjectArenaScrapAlloc_Deallocate(self, pcurr);
         }
     }
-    self->size = 0;
+    self->uiActiveEntry = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearEachImpl_TESObjectREFR_BSTScrapSet
 
@@ -2043,9 +2043,9 @@ struct BSTBTreePolicy : public BSTObjectArenaScrapAlloc
 {
     struct Node
     {
-        TESObjectREFR* entries[6];
-        Node* pChildren[7];
-        uint32_t uiEntryCount;
+        TESObjectREFR* Entries[6];
+        Node* pNodes[7];
+        uint32_t uiUsedEntries;
     };
 
     struct NoOpFunctor
@@ -2061,10 +2061,10 @@ void BSTBTreePolicy::BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(Node** a
     Node* pnode = *appNode;
     if (pnode)
     {
-        uint32_t uientry = pnode->uiEntryCount;
+        uint32_t uientry = pnode->uiUsedEntries;
         if (uientry)
         {
-            Node** ppcurr = pnode->pChildren;
+            Node** ppcurr = pnode->pNodes;
             do
             {
                 BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(ppcurr, arFunctor, abFreeMemory);
@@ -2080,8 +2080,8 @@ void BSTBTreePolicy::BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(Node** a
         }
         else
         {
-            pnode->pChildren[0] = static_cast<Node*>(pFreeList);
-            pnode->uiEntryCount = 0;
+            pnode->pNodes[0] = static_cast<Node*>(pFreeList);
+            pnode->uiUsedEntries = 0;
             pFreeList = pnode;
         }
     }
@@ -2096,146 +2096,146 @@ class TESObjectCELL;
 template <class K, class V>
 struct BSTScatterTableEntry
 {
-    K key;                              // 0x00
-    V value;                            // 0x08
+    K Key;                              // 0x00
+    V Value;                            // 0x08
     BSTScatterTableEntry* pNext;        // 0x10
 };
 
-struct ScatterKernelBase
+struct BSTScatterTableKernel
 {
     uint32_t pad00;
-    uint32_t uiCapacity;                // 0x04
-    uint32_t uiFreeCount;               // 0x08
+    uint32_t uiSize;                // 0x04
+    uint32_t uiFree;               // 0x08
     uint32_t pad0c;
-    void* pSentinel;                    // 0x10
+    void* pTerminator;                    // 0x10
 };
 
 typedef BSTScatterTableEntry<int, TESObjectCELL*> CellEntry;
 
 // src: PC_PDB_2019 0x140063670
-bool BSTScatterTableKernel_GetAt_int_TESObjectCELL(const ScatterKernelBase* table, const CellEntry* apTable, uint32_t auiHashValue, const int& aKey, TESObjectCELL*& aValue)
+bool BSTScatterTableKernel_GetAt_int_TESObjectCELL(const BSTScatterTableKernel* table, const CellEntry* apTable, uint32_t auiHashValue, const int& aKey, TESObjectCELL*& aValue)
 {
     const CellEntry* result = 0;
     if (apTable)
     {
-        const CellEntry* entry = &apTable[auiHashValue & (table->uiCapacity - 1)];
+        const CellEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
         if (entry && entry->pNext)
         {
             do
             {
-                if (entry->key == aKey)
+                if (entry->Key == aKey)
                 {
                     result = entry;
                     break;
                 }
                 entry = entry->pNext;
-            } while (entry && entry != table->pSentinel);
+            } while (entry && entry != table->pTerminator);
         }
     }
     bool found = result != 0;
     if (found)
-        aValue = result->value;
+        aValue = result->Value;
     return found;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_TESObjectCELL_HeightFieldCaster
 
 // @f4 0x140063740  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_TESObjectREFR_PreviousValueInvokedDetect {
-struct BTreeNode {
-    void* entries[6];
-    BTreeNode* children[7];
-    uint32_t count;
+struct BSTBTreePolicy_Node {
+    void* Entries[6];
+    BSTBTreePolicy_Node* pNodes[7];
+    uint32_t uiUsedEntries;
 };
 
 struct EntryAccum {
-    void* entry;
-    BTreeNode* rightChild;
+    void* Entry;
+    BSTBTreePolicy_Node* pNode;
 };
 
-struct PrevValDetect {
-    uint64_t unk00;
-    uint32_t notFound;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+    uint64_t rHandler;
+    uint32_t uiUniqueKey;
 };
 
 struct BTree {
-    bool InsertEntry(BTreeNode* node, uint32_t& splitFlag, EntryAccum& outAccum,
+    bool InsertEntry(BSTBTreePolicy_Node* node, uint32_t& splitFlag, EntryAccum& outAccum,
                      void* const& key, void* const& val,
-                     PrevValDetect& prevVal, bool failIfPresent);
+                     BSTBTreePolicy_PreviousValueInvokedDetect& prevVal, bool failIfPresent);
 };
 
 extern "C" {
-void BSTBTreePolicy_ShiftRight_TESObjectREFR_BSTScrapSet(BTreeNode* node, uint32_t idx, uint32_t count);
-BTreeNode* BSTBTreePolicy_NewNode_TESObjectREFR_BSTScrapSet(BTree* self);
-void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet(EntryAccum* accum, BTreeNode* node, uint32_t idx);
-void BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet(BTreeNode* dst, uint32_t dstIdx, BTreeNode* src, uint32_t srcIdx, uint32_t count);
+void BSTBTreePolicy_ShiftRight_TESObjectREFR_BSTScrapSet(BSTBTreePolicy_Node* node, uint32_t idx, uint32_t count);
+BSTBTreePolicy_Node* BSTBTreePolicy_NewNode_TESObjectREFR_BSTScrapSet(BTree* self);
+void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet(EntryAccum* accum, BSTBTreePolicy_Node* node, uint32_t idx);
+void BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet(BSTBTreePolicy_Node* dst, uint32_t dstIdx, BSTBTreePolicy_Node* src, uint32_t srcIdx, uint32_t count);
 }
 
 // src: PC_PDB_2019 0x140063740
-bool BTree::InsertEntry(BTreeNode* apNode, uint32_t& aruiHeightModified, EntryAccum& arAccum,
+bool BTree::InsertEntry(BSTBTreePolicy_Node* apNode, uint32_t& aruiHeightModified, EntryAccum& arAccum,
                                   void* const& arKey, void* const& arValue,
-                                  PrevValDetect& arPreviousValue, bool abRequireUnique) {
-    uint32_t count = apNode->count;
+                                  BSTBTreePolicy_PreviousValueInvokedDetect& arPreviousValue, bool abRequireUnique) {
+    uint32_t count = apNode->uiUsedEntries;
     uint32_t lo = 0;
     uint32_t hi = count;
     if (count != 0) {
         void* k = arKey;
         do {
             uint32_t mid = (lo + hi) >> 1;
-            if (k <= apNode->entries[mid]) {
+            if (k <= apNode->Entries[mid]) {
                 hi = mid;
             } else {
                 lo = mid + 1;
             }
         } while (lo < hi);
-        if (hi < count && apNode->entries[hi] == k) {
+        if (hi < count && apNode->Entries[hi] == k) {
             if (!abRequireUnique) {
-                arPreviousValue.notFound = 0;
+                arPreviousValue.uiUniqueKey = 0;
                 return true;
             }
-            arPreviousValue.notFound = 0;
+            arPreviousValue.uiUniqueKey = 0;
             return false;
         }
     }
 
     EntryAccum accum;
-    accum.rightChild = 0;
-    BTreeNode* child = apNode->children[hi];
+    accum.pNode = 0;
+    BSTBTreePolicy_Node* child = apNode->pNodes[hi];
     if (child) {
         bool ret = InsertEntry(child, aruiHeightModified, accum, arKey, arValue, arPreviousValue, abRequireUnique);
         if (aruiHeightModified == 0) {
             return ret;
         }
     } else {
-        accum.entry = arKey;
+        accum.Entry = arKey;
         aruiHeightModified = 1;
     }
 
     if (count < 6) {
         BSTBTreePolicy_ShiftRight_TESObjectREFR_BSTScrapSet(apNode, hi, count);
-        new (&apNode->entries[hi]) void*(accum.entry);
-        apNode->children[hi + 1] = accum.rightChild;
-        apNode->count = count + 1;
+        new (&apNode->Entries[hi]) void*(accum.Entry);
+        apNode->pNodes[hi + 1] = accum.pNode;
+        apNode->uiUsedEntries = count + 1;
         aruiHeightModified = 0;
         return true;
     }
 
-    BTreeNode* newNode = BSTBTreePolicy_NewNode_TESObjectREFR_BSTScrapSet(this);
+    BSTBTreePolicy_Node* newNode = BSTBTreePolicy_NewNode_TESObjectREFR_BSTScrapSet(this);
     if (hi < 3) {
         BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet(&arAccum, apNode, 2);
         uint32_t moveCount = 2 - hi;
         if (moveCount != 0) {
-            void** ep = &apNode->entries[hi];
+            void** ep = &apNode->Entries[hi];
             memmove_s(ep + 1, moveCount * sizeof(void*),
                       ep, moveCount * sizeof(void*));
-            memmove_s((apNode->children + 2) + hi, moveCount * sizeof(BTreeNode*),
-                      (apNode->children + 1) + hi, moveCount * sizeof(BTreeNode*));
+            memmove_s((apNode->pNodes + 2) + hi, moveCount * sizeof(BSTBTreePolicy_Node*),
+                      (apNode->pNodes + 1) + hi, moveCount * sizeof(BSTBTreePolicy_Node*));
         }
-        new (&apNode->entries[hi]) void*(accum.entry);
-        apNode->children[hi + 1] = accum.rightChild;
-        memcpy_s(&newNode->entries[0], 3 * sizeof(void*),
-                 &apNode->entries[3], 3 * sizeof(void*));
-        memcpy_s(&newNode->children[1], 3 * sizeof(BTreeNode*),
-                 &apNode->children[4], 3 * sizeof(BTreeNode*));
+        new (&apNode->Entries[hi]) void*(accum.Entry);
+        apNode->pNodes[hi + 1] = accum.pNode;
+        memcpy_s(&newNode->Entries[0], 3 * sizeof(void*),
+                 &apNode->Entries[3], 3 * sizeof(void*));
+        memcpy_s(&newNode->pNodes[1], 3 * sizeof(BSTBTreePolicy_Node*),
+                 &apNode->pNodes[4], 3 * sizeof(BSTBTreePolicy_Node*));
     } else {
         uint32_t rIdx = hi - 3;
         uint32_t copyStart = 0;
@@ -2243,21 +2243,21 @@ bool BTree::InsertEntry(BTreeNode* apNode, uint32_t& aruiHeightModified, EntryAc
             BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet(&arAccum, apNode, 3);
             uint32_t insIdx = rIdx - 1;
             BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet(newNode, 0, apNode, 4, insIdx);
-            new (&newNode->entries[insIdx]) void*(accum.entry);
-            newNode->children[insIdx + 1] = accum.rightChild;
+            new (&newNode->Entries[insIdx]) void*(accum.Entry);
+            newNode->pNodes[insIdx + 1] = accum.pNode;
             copyStart = rIdx;
         } else {
-            arAccum.entry = accum.entry;
-            arAccum.rightChild = accum.rightChild;
+            arAccum.Entry = accum.Entry;
+            arAccum.pNode = accum.pNode;
         }
         if (copyStart < 3) {
             BSTBTreePolicy_MoveToNode_TESObjectREFR_BSTScrapSet(newNode, copyStart, apNode, copyStart + 3, 3 - copyStart);
         }
     }
-    apNode->count = 3;
-    newNode->count = 3;
-    newNode->children[0] = arAccum.rightChild;
-    arAccum.rightChild = newNode;
+    apNode->uiUsedEntries = 3;
+    newNode->uiUsedEntries = 3;
+    newNode->pNodes[0] = arAccum.pNode;
+    arAccum.pNode = newNode;
     return true;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_TESObjectREFR_PreviousValueInvokedDetect
@@ -2299,10 +2299,10 @@ struct Object4
     int m68; // +0x68
 };
 
-struct StackObj50
+struct BSTBTreePolicy_PreviousValueInvokedDetect
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* rHandler; // +0x0
+    int uiUniqueKey; // +0x8
 };
 
 struct StackObj70
@@ -2310,10 +2310,10 @@ struct StackObj70
     int m0; // +0x0
 };
 
-struct StackObj40
+struct BSTBTreePolicy_EntryAccum
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* Entry; // +0x0
+    void* pNode; // +0x8
 };
 
 unsigned char BSTBTreePolicy_InsertEntry_TESObjectREFR_PreviousValueInvokedDetect(void*, void*, void*, void*, void*, void*, void*, unsigned char);
@@ -2321,14 +2321,14 @@ void* BSTObjectArenaScrapAlloc_Allocate(void*, int);
 
 int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Object* arKey, void* arValue, void* arPreviousValue, void* abRequireUnique, unsigned char apArg6)
 {
-    StackObj40 accum;
+    BSTBTreePolicy_EntryAccum accum;
     StackObj70 tmp2;
-    StackObj50 pvhid;
+    BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
     void* value = arKey->m0;
-    accum.m8 = 0;
+    accum.pNode = 0;
     tmp2.m0 = 0;
-    pvhid.m0 = abRequireUnique;
-    pvhid.m8 = 1;
+    pvhid.rHandler = abRequireUnique;
+    pvhid.uiUniqueKey = 1;
     unsigned char result = BSTBTreePolicy_InsertEntry_TESObjectREFR_PreviousValueInvokedDetect(arpNode, value, &tmp2, &accum, arValue, arPreviousValue, &pvhid, apArg6);
     if (tmp2.m0 != 0)
     {
@@ -2347,11 +2347,11 @@ int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Objec
         }
         value5->m68 = 1;
         value5->m30 = value;
-        value5->m0 = accum.m0;
-        value5->m38 = accum.m8;
+        value5->m0 = accum.Entry;
+        value5->m38 = accum.pNode;
         arKey->m0 = value5;
     }
-    arpNode->m8 += pvhid.m8;
+    arpNode->m8 += pvhid.uiUniqueKey;
     return result;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet
@@ -2527,22 +2527,22 @@ struct NoOpSearchFunctor
 };
 
 // Node of the b-tree: up to 6 keys and 7 child pointers, the key count at the end.
-struct BTreeSearchNode
+struct BSTBTreePolicy_Node
 {
-    TESObjectREFR * m_keys[6];
-    BTreeSearchNode * m_children[7];
-    unsigned int m_uiCount;
+    TESObjectREFR * Entries[6];
+    BSTBTreePolicy_Node * pNodes[7];
+    unsigned int uiUsedEntries;
 };
 
 // Descends the tree from apNode following the key arKey refers to, binary
 // searching each level; true if a key compares equal, false at a null child.
-bool BSTBTreePolicy_Search_TESObjectREFR_BSTScrapSet(BTreeSearchNode const * apNode, TESObjectREFR * const & arKey, NoOpSearchFunctor & arFunctor)
+bool BSTBTreePolicy_Search_TESObjectREFR_BSTScrapSet(BSTBTreePolicy_Node const * apNode, TESObjectREFR * const & arKey, NoOpSearchFunctor & arFunctor)
 {
-    BTreeSearchNode const * pNode = apNode;
+    BSTBTreePolicy_Node const * pNode = apNode;
     bool bResult = false;
     for (;;)
     {
-        unsigned int uiCount = pNode->m_uiCount;
+        unsigned int uiCount = pNode->uiUsedEntries;
         unsigned int uiLow = 0;
         unsigned int uiHigh = uiCount;
         if (uiCount)
@@ -2551,18 +2551,18 @@ bool BSTBTreePolicy_Search_TESObjectREFR_BSTScrapSet(BTreeSearchNode const * apN
             while (uiLow < uiHigh)
             {
                 unsigned int uiMid = (uiLow + uiHigh) >> 1;
-                if (pKey <= pNode->m_keys[uiMid])
+                if (pKey <= pNode->Entries[uiMid])
                     uiHigh = uiMid;
                 else
                     uiLow = uiMid + 1;
             }
-            if (uiHigh < uiCount && pNode->m_keys[uiHigh] == pKey)
+            if (uiHigh < uiCount && pNode->Entries[uiHigh] == pKey)
             {
                 bResult = true;
                 break;
             }
         }
-        pNode = pNode->m_children[uiHigh];
+        pNode = pNode->pNodes[uiHigh];
         if (!pNode)
             break;
     }
@@ -2585,17 +2585,17 @@ struct NiRefObject {
 
 struct TESObjectREFR : public BaseForm, public NiRefObject {};
 
-struct NiPtr {
-    TESObjectREFR* ptr;
+struct NiPointer_TESObjectREFR {
+    TESObjectREFR* m_pObject;
 
-    __forceinline NiPtr& operator=(const NiPtr& other) {
-        TESObjectREFR* old = ptr;
-        TESObjectREFR* p = other.ptr;
+    __forceinline NiPointer_TESObjectREFR& operator=(const NiPointer_TESObjectREFR& other) {
+        TESObjectREFR* old = m_pObject;
+        TESObjectREFR* p = other.m_pObject;
         if (old != p) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
             }
-            ptr = p;
+            m_pObject = p;
             if (old) {
                 NiRefObject* refObj = old;
                 if (((_InterlockedExchangeAdd(&refObj->refCount, -1) - 1) & 0x3FF) == 0) {
@@ -2606,26 +2606,26 @@ struct NiPtr {
         return *this;
     }
 
-    NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        TESObjectREFR* p = other.ptr;
+    NiPointer_TESObjectREFR(const NiPointer_TESObjectREFR& other) : m_pObject(other.m_pObject) {
+        TESObjectREFR* p = other.m_pObject;
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
-        ptr = p;
+        m_pObject = p;
     }
 };
 
-struct ScatterEntry {
-    uint64_t key;
-    NiPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR {
+    uint64_t Key;
+    NiPointer_TESObjectREFR Value;
+    BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* pNext;
 
-    ScatterEntry(const uint64_t& newKey, const NiPtr& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR(const uint64_t& newKey, const NiPointer_TESObjectREFR& newValue, BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(ScatterTable* table, BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -2633,46 +2633,46 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const NiPtr* value);
+    bool SetAt(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* entries, uint32_t hash, const uint64_t* key, const NiPointer_TESObjectREFR* value);
 };
 
 // src: PC_PDB_2019 0x140063ce0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPtr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_TESObjectREFR* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(this, entries);
+                BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* freeEntry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR), entry, sizeof(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -2685,16 +2685,16 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 
 // @f4 0x140063eb0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
-struct ScatterEntry {
-    uint64_t key;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 
-    ScatterEntry(const uint64_t& newKey, ScatterEntry* nextEntry)
-        : key(newKey), next(nextEntry) {}
+    BSTScatterTableEntry(const uint64_t& newKey, BSTScatterTableEntry* nextEntry)
+        : Item(newKey), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -2702,45 +2702,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const uint64_t* unusedVal);
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint64_t* key, const uint64_t* unusedVal);
 };
 
 // src: PC_PDB_2019 0x140063eb0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint64_t* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, sentinel);
+        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry(*aKey, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->key == *aKey) {
+                if (cur->Item == *aKey) {
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Item, 0);
+                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry(*aKey, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry(*aKey, sentinel);
                     }
                     result = true;
                 }
@@ -2782,7 +2782,7 @@ inline uint32_t HashKey(const uint64_t& key)
 class TableValue;  // the value type, passed through by reference only
 
 // A BSTScatterTable keyed by 64-bit values; a private stand-in until include/ has the type.
-class ScatterTable
+class BSTScatterTableBase
 {
 public:
     struct Entry;
@@ -2793,13 +2793,13 @@ public:
     void BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableKernel(const uint64_t& key, const TableValue& value, bool& flag);
 
     unsigned char unknown000[0x20];
-    Entry* entries;
+    Entry* pTable;
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableKernel(const uint64_t& aKey, const TableValue& aValue, bool& arPreviousValue)
+void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableKernel(const uint64_t& aKey, const TableValue& aValue, bool& arPreviousValue)
 {
     uint32_t hash = HashKey(aKey);
-    while (!BSTScatterTableKernel_SetAt_TESObjectREFR_NiPointer(entries, hash, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_TESObjectREFR_NiPointer(pTable, hash, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_TESObjectREFR_NiPointer();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableKernel
@@ -2824,7 +2824,7 @@ inline uint32_t HashKey(const uint64_t& key)
 class TableValue;  // the value type, passed through by reference only
 
 // A BSTScatterTable keyed by 64-bit values; a private stand-in until include/ has the type.
-class ScatterTable
+class BSTScatterTableBase
 {
 public:
     struct Entry;
@@ -2835,13 +2835,13 @@ public:
     void BSTScatterTableBase_SetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy(const uint64_t& key, const TableValue& value, bool& flag);
 
     unsigned char unknown000[0x20];
-    Entry* entries;
+    Entry* pTable;
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy(const uint64_t& aKey, const TableValue& aValue, bool& arPreviousValue)
+void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy(const uint64_t& aKey, const TableValue& aValue, bool& arPreviousValue)
 {
     uint32_t hash = HashKey(aKey);
-    while (!BSTScatterTableKernel_SetAt_TESObjectCELL_BSTSetKeyValuePolicy(entries, hash, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_TESObjectCELL_BSTSetKeyValuePolicy(pTable, hash, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_TESObjectCELL_BSTSetKeyValuePolicy();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy_BSTScatterTableKernel
@@ -3096,9 +3096,9 @@ public:
 	hkMemoryAllocator* m_allocator;  // 0x08
 	int m_slabSize;                  // 0x10
 	int m_unknown14;                 // 0x14
-	char* m_top;                     // 0x18
+	char* m_cur;                     // 0x18
 	char* m_end;                     // 0x20
-	char* m_first;                   // 0x28
+	char* m_firstNonLifoEnd;                   // 0x28
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -3127,9 +3127,9 @@ void hkDeallocateStack(T* ptr, int n)
 	int alignedSize = (size + 15) & ~15;
 	if (size <= allocator->m_slabSize)
 	{
-		if ((char*)ptr + alignedSize == allocator->m_top && allocator->m_first != (char*)ptr)
+		if ((char*)ptr + alignedSize == allocator->m_cur && allocator->m_firstNonLifoEnd != (char*)ptr)
 		{
-			allocator->m_top = (char*)ptr;
+			allocator->m_cur = (char*)ptr;
 			return;
 		}
 	}
@@ -3379,24 +3379,24 @@ struct Block {
     unsigned int count;
 };
 
-struct Policy {
-    void* arena;
-    unsigned int size;
-    int used;
-    Block* root;
-    Node* nodes;
+struct BSTBTreePolicy {
+    void* pScrapHeap;
+    unsigned int uiActiveEntry;
+    int uiAllocatedSize;
+    Block* pRoot;
+    Node* pAvailNodes;
 };
 
 struct NoOp {
 };
 
-extern "C" void BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(Policy* self, Node** node, NoOp& functor, bool freeMemory);
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(const Policy* self, void* p);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(Policy* self);
+extern "C" void BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(BSTBTreePolicy* self, Node** node, NoOp& functor, bool freeMemory);
+extern "C" void BSTObjectArenaScrapAlloc_Deallocate(const BSTBTreePolicy* self, void* p);
+extern "C" void BSTObjectArenaScrapAllocBase_dtor(BSTBTreePolicy* self);
 
-void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(Policy* self)
+void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(BSTBTreePolicy* self)
 {
-    Block* block = self->root;
+    Block* block = self->pRoot;
     if (block) {
         NoOp functor;
         unsigned int n = *(unsigned int*)((char*)block + 0x68);
@@ -3410,17 +3410,17 @@ void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(Policy* self)
             BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(self, p, functor, true);
         }
         BSTObjectArenaScrapAlloc_Deallocate(self, block);
-        self->used += -6;
+        self->uiAllocatedSize += -6;
     }
-    Node** pp = (Node**)&self->root;
+    Node** pp = (Node**)&self->pRoot;
     *pp = 0;
-    Node* node = self->nodes;
+    Node* node = self->pAvailNodes;
     while (node) {
         Node* cur = node;
         node = node->next;
         BSTObjectArenaScrapAlloc_Deallocate(self, cur);
     }
-    self->size = 0;
+    self->uiActiveEntry = 0;
     BSTObjectArenaScrapAllocBase_dtor(self);
 }
 }   // namespace ns_BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet
@@ -3447,9 +3447,9 @@ inline MemoryManager& GetMemoryManager() {
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-struct CellSetEntry {
-    const TESObjectCELL* value;   // 00
-    CellSetEntry* next;           // 08
+struct BSTScatterTableEntry {
+    const TESObjectCELL* Item;   // 00
+    BSTScatterTableEntry* pNext;           // 08
 };
 
 class CellSetKernel {   // BSTScatterTableKernel<...TESObjectCELL const*...>
@@ -3458,40 +3458,40 @@ public:
 };
 
 // BSTScatterTableBase<BSTScatterTableTraits<TESObjectCELL const*, TESObjectCELL const*, BSTSetKeyValuePolicy, ...>>
-class CellSetBase {
+class BSTScatterTableBase {
 public:
-    ~CellSetBase();
+    ~BSTScatterTableBase();
     uint32_t pad00;
-    uint32_t uiCapacity;    // 04
+    uint32_t uiSize;    // 04
     uint32_t uiFree;        // 08
-    uint32_t uiFreeIndex;   // 0c
-    const void* pSentinel;  // 10
+    uint32_t uiLastFree;   // 0c
+    const void* pTerminator;  // 10
     uint64_t pad18;
-    CellSetEntry* pEntries; // 20
+    BSTScatterTableEntry* pTable; // 20
 };
 
-CellSetBase::~CellSetBase() {
-    if (pEntries) {
-        CellSetEntry* pEntry = pEntries;
-        uint32_t uiRemaining = uiCapacity;
+BSTScatterTableBase::~BSTScatterTableBase() {
+    if (pTable) {
+        BSTScatterTableEntry* pEntry = pTable;
+        uint32_t uiRemaining = uiSize;
         while (uiRemaining) {
             --uiRemaining;
-            if (pEntry->next) {
-                CellSetKernel::BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy(pEntry->value, pEntry->value);
-                pEntry->next = 0;
+            if (pEntry->pNext) {
+                CellSetKernel::BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy(pEntry->Item, pEntry->Item);
+                pEntry->pNext = 0;
             }
             ++pEntry;
         }
-        void* pMemory = pEntries;
+        void* pMemory = pTable;
         GetMemoryManager().Deallocate(pMemory, false);
-        uiCapacity = 0;
+        uiSize = 0;
         uiFree = 0;
-        pEntries = 0;
-        uiFreeIndex = 0;
+        pTable = 0;
+        uiLastFree = 0;
     } else {
-        uiCapacity = 0;
+        uiSize = 0;
         uiFree = 0;
-        uiFreeIndex = 0;
+        uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESObjectCELL_BSTSetKeyValuePolicy
@@ -3654,30 +3654,30 @@ struct hknpCollisionQueryCollector : LocalHkBaseObject
     __m128 earlyOutDistance;        // 0x10
 };
 
-struct hkHitArray
+struct hkInplaceArray_hknpCollisionResult_10
 {
     enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
-    void* data;                 // 0x20
-    int size;                   // 0x28
-    int capacityAndFlags;       // 0x2c
+    void* m_data;                 // 0x20
+    int m_size;                   // 0x28
+    int m_capacityAndFlags;       // 0x2c
 
-    void clear() { size = 0; }
-    int getCapacity() const { return capacityAndFlags & CAPACITY_MASK; }
+    void clear() { m_size = 0; }
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
 
-    ~hkHitArray()
+    ~hkInplaceArray_hknpCollisionResult_10()
     {
-        if ((capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-            hkContainerHeapAllocator_s_alloc.BufFree(data, getCapacity() * 96);
-        data = 0;
-        capacityAndFlags = DONT_DEALLOCATE_FLAG;
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+            hkContainerHeapAllocator_s_alloc.BufFree(m_data, getCapacity() * 96);
+        m_data = 0;
+        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
     }
 };
 
 // hknpAllHitsCollector
 struct hknpAllHitsCollector : hknpCollisionQueryCollector
 {
-    hkHitArray hits;  // 0x20
+    hkInplaceArray_hknpCollisionResult_10 hits;  // 0x20
 
     void hknpAllHitsCollector_dtor();
 };
@@ -3687,7 +3687,7 @@ void hknpAllHitsCollector::hknpAllHitsCollector_dtor()
     vftable = hknpAllHitsCollector_vftable;
     _mm_store_ps((float*)&earlyOutDistance, g_vectorfConstants_34_m128_f32_0);
     hits.clear();
-    hits.~hkHitArray();
+    hits.~hkInplaceArray_hknpCollisionResult_10();
     LocalHkBaseObject::~LocalHkBaseObject();
 }
 }   // namespace ns_hknpAllHitsCollector_dtor
@@ -3828,12 +3828,12 @@ void hknpFlippedGetClosestPointsQueryCollector_operator_delete(void* p)
 
 // @f4 0x1400661b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESObjectCELL_BSTSetKeyValuePolicy {
-struct Object;
+struct BSTScatterTableEntry;
 
-struct Object
+struct BSTScatterTableEntry
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* pNext; // +0x8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3841,9 +3841,9 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TESObjectCELL_BSTSetKeyValuePolicy(Object* apArg1, unsigned char apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_TESObjectCELL_BSTSetKeyValuePolicy(BSTScatterTableEntry* apArg1, unsigned char apArg2)
 {
-    apArg1->m8 = 0;
+    apArg1->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3915,23 +3915,23 @@ struct hknpCollisionResult
     uint8_t unk00[0x60];
 };
 
-struct hkArray
+struct hkInplaceArray_hknpCollisionResult_10
 {
-    hknpCollisionResult* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    hknpCollisionResult* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void clear()
     {
-        for (int i = size - 1; i >= 0; --i)
-            data[i].~hknpCollisionResult();
-        size = 0;
+        for (int i = m_size - 1; i >= 0; --i)
+            m_data[i].~hknpCollisionResult();
+        m_size = 0;
     }
 
     void releaseMemory()
     {
-        if (capacityAndFlags >= 0)
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(hknpCollisionResult));
+        if (m_capacityAndFlags >= 0)
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(hknpCollisionResult));
     }
 };
 
@@ -3940,7 +3940,7 @@ struct hknpAllHitsCollector
     void* vftable;
     uint8_t unk08[0x10 - 0x08];
     __m128 earlyOutHitFraction;
-    hkArray hits;
+    hkInplaceArray_hknpCollisionResult_10 hits;
     uint8_t unk30[0x3f0 - 0x30];
 
     void reset()
@@ -3957,8 +3957,8 @@ hknpAllHitsCollector* hknpAllHitsCollector::hknpAllHitsCollector_scalar_deleting
     vftable = hknpAllHitsCollector_vftable;
     reset();
     hits.releaseMemory();
-    hits.data = 0;
-    hits.capacityAndFlags = (int32_t)0x80000000;
+    hits.m_data = 0;
+    hits.m_capacityAndFlags = (int32_t)0x80000000;
     vftable = hkBaseObject_vftable;
 
     if (flags & 1)
@@ -4130,30 +4130,30 @@ struct NoOpFunctor
 {
 };
 
-struct Policy
+struct BSTBTreePolicy
 {
     void* pad0;                // +0x00
-    unsigned int uiSize;       // +0x08
+    unsigned int uiActiveEntry;       // +0x08
     Node* pRoot;               // +0x10
-    Node* pFreeList;           // +0x18
+    Node* pAvailNodes;           // +0x18
 };
 
-extern "C" void BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(Policy* self, Node** appNode, NoOpFunctor& arFunctor, bool abFreeMemory);
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(const Policy* self, void* apMem);
+extern "C" void BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(BSTBTreePolicy* self, Node** appNode, NoOpFunctor& arFunctor, bool abFreeMemory);
+extern "C" void BSTObjectArenaScrapAlloc_Deallocate(const BSTBTreePolicy* self, void* apMem);
 
-void BSTBTreePolicy_ClearImpl_TESObjectREFR_BSTScrapSet(Policy* self, bool abFreeMemory)
+void BSTBTreePolicy_ClearImpl_TESObjectREFR_BSTScrapSet(BSTBTreePolicy* self, bool abFreeMemory)
 {
     NoOpFunctor functor;
     BSTBTreePolicy_ClearNode_TESObjectREFR_BSTScrapSet(self, &self->pRoot, functor, abFreeMemory);
     if (abFreeMemory) {
-        Node* pNode = self->pFreeList;
+        Node* pNode = self->pAvailNodes;
         while (pNode) {
             Node* pDead = pNode;
             pNode = pNode->pNext;
             BSTObjectArenaScrapAlloc_Deallocate(self, pDead);
         }
     }
-    self->uiSize = 0;
+    self->uiActiveEntry = 0;
 }
 }   // namespace ns_BSTBTreePolicy_ClearImpl_TESObjectREFR_BSTScrapSet
 
@@ -4249,10 +4249,10 @@ public:
     const Entry* GetAt(const Entry* apTable, unsigned int aHashValue, Key const& aKey) const;
 
     unsigned int m_unk00;      // +0x00
-    unsigned int m_uiMask;     // +0x04
-    unsigned int m_unk08;      // +0x08
-    unsigned int m_unk0C;      // +0x0C
-    const Entry* m_pSentinel;  // +0x10
+    unsigned int uiSize;     // +0x04
+    unsigned int uiFree;      // +0x08
+    unsigned int uiLastFree;      // +0x0C
+    const Entry* pTerminator;  // +0x10
 };
 
 typedef BSTScatterTableEntry<int, TESObjectCELL*, BSTScatterTableDefaultKVStorage> HeightFieldEntry;
@@ -4269,7 +4269,7 @@ const HeightFieldKernel::Entry* HeightFieldKernel::GetAt(
     const Entry* apTable, unsigned int aHashValue, int const& aKey) const
 {
     const Entry* pResult = nullptr;
-    const Entry* pEntry = apTable ? &apTable[aHashValue & (size_t)(m_uiMask - 1)] : nullptr;
+    const Entry* pEntry = apTable ? &apTable[aHashValue & (size_t)(uiSize - 1)] : nullptr;
     if (pEntry && pEntry->next)
     {
         do
@@ -4280,7 +4280,7 @@ const HeightFieldKernel::Entry* HeightFieldKernel::GetAt(
                 break;
             }
             pEntry = pEntry->next;
-        } while (pEntry && pEntry != m_pSentinel);
+        } while (pEntry && pEntry != pTerminator);
     }
     return pResult;
 }
@@ -4291,20 +4291,20 @@ const HeightFieldKernel::Entry* HeightFieldKernel::GetAt(
 // collision chain.
 struct TableBucket
 {
-    uint32_t key;       // 0x00
+    uint32_t Key;       // 0x00
     uint32_t unk04;     // 0x04
-    uint64_t value;     // 0x08
-    TableBucket* next;  // 0x10
+    uint64_t Value;     // 0x08
+    TableBucket* pNext;  // 0x10
 };
 
 struct HashTable
 {
     uint32_t unk00;        // 0x00
-    uint32_t mask;         // 0x04
+    uint32_t uiSize;         // 0x04
     uint64_t unk08;        // 0x08
-    TableBucket* end;      // 0x10
+    TableBucket* pTerminator;      // 0x10
     uint64_t unk18;        // 0x18
-    TableBucket* buckets;  // 0x20
+    TableBucket* pTable;  // 0x20
 };
 
 // Hashes a key into the table's bucket index space.
@@ -4317,26 +4317,26 @@ bool BSTScatterTableBase_GetAtImpl_int_TESObjectCELL(HashTable* table, const uin
     BSCRC32_GenerateCRC_2(&hash, *key, 0);
 
     TableBucket* found = nullptr;
-    if (table->buckets != nullptr)
+    if (table->pTable != nullptr)
     {
-        TableBucket* bucket = &table->buckets[hash & (table->mask - 1)];
-        if (bucket != nullptr && bucket->next != nullptr)
+        TableBucket* bucket = &table->pTable[hash & (table->uiSize - 1)];
+        if (bucket != nullptr && bucket->pNext != nullptr)
         {
             do
             {
-                if (bucket->key == *key)
+                if (bucket->Key == *key)
                 {
                     found = bucket;
                     break;
                 }
-                bucket = bucket->next;
-            } while (bucket != nullptr && bucket != table->end);
+                bucket = bucket->pNext;
+            } while (bucket != nullptr && bucket != table->pTerminator);
         }
     }
 
     bool any = found != nullptr;
     if (any)
-        *out = found->value;
+        *out = found->Value;
     return any;
 }
 
@@ -4352,8 +4352,8 @@ namespace BSCRC32
 
 struct BSTScatterTableEntry
 {
-    const TESObjectCELL* key;   // +0x00
-    BSTScatterTableEntry* next; // +0x08
+    const TESObjectCELL* Item;   // +0x00
+    BSTScatterTableEntry* pNext; // +0x08
 };
 
 class BSTScatterTableBase
@@ -4364,30 +4364,30 @@ public:
     const BSTScatterTableEntry* GetAt(const BSTScatterTableEntry* apTable, unsigned int aHashValue, const TESObjectCELL* const& aKey) const
     {
         const BSTScatterTableEntry* pResult = nullptr;
-        const BSTScatterTableEntry* pEntry = apTable ? &apTable[aHashValue & (size_t)(m_uiMask - 1)] : nullptr;
-        if (pEntry && pEntry->next)
+        const BSTScatterTableEntry* pEntry = apTable ? &apTable[aHashValue & (size_t)(uiSize - 1)] : nullptr;
+        if (pEntry && pEntry->pNext)
         {
             do
             {
-                if (pEntry->key == aKey)
+                if (pEntry->Item == aKey)
                 {
                     pResult = pEntry;
                     break;
                 }
-                pEntry = pEntry->next;
-            } while (pEntry && pEntry != m_pSentinel);
+                pEntry = pEntry->pNext;
+            } while (pEntry && pEntry != pTerminator);
         }
         return pResult;
     }
 
 private:
     uint32_t m_unk00;                        // +0x00
-    uint32_t m_uiMask;                       // +0x04
-    uint32_t m_unk08;                        // +0x08
-    uint32_t m_unk0C;                        // +0x0C
-    const BSTScatterTableEntry* m_pSentinel; // +0x10
+    uint32_t uiSize;                       // +0x04
+    uint32_t uiFree;                        // +0x08
+    uint32_t uiLastFree;                        // +0x0C
+    const BSTScatterTableEntry* pTerminator; // +0x10
     uint64_t m_unk18;                        // +0x18
-    const BSTScatterTableEntry* m_pTable;    // +0x20
+    const BSTScatterTableEntry* pTable;    // +0x20
 };
 
 bool BSTScatterTableBase::GetAtImpl(const TESObjectCELL* const& aKey, const TESObjectCELL*& aValue) const
@@ -4395,10 +4395,10 @@ bool BSTScatterTableBase::GetAtImpl(const TESObjectCELL* const& aKey, const TESO
     unsigned int hash;
     BSCRC32::GenerateCRC(hash, (unsigned __int64)aKey, 0);
 
-    const BSTScatterTableEntry* pEntry = GetAt(m_pTable, hash, aKey);
+    const BSTScatterTableEntry* pEntry = GetAt(pTable, hash, aKey);
     bool result = pEntry != nullptr;
     if (result)
-        aValue = pEntry->key;
+        aValue = pEntry->Item;
     return result;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_TESObjectCELL_BSTSetKeyValuePolicy
@@ -4426,34 +4426,34 @@ struct TESObjectCELL
     unsigned int iFormFlags;  // +0x10
 };
 
-struct CellMapEntry
+struct BSTScatterTableEntry_int_TESObjectCELL_ptr
 {
-    int iKey;                               // +0x00
+    int Key;                               // +0x00
     unsigned char pad04[4];                 // +0x04
-    TESObjectCELL* pValue;        // +0x08
-    CellMapEntry* pNext;          // +0x10
+    TESObjectCELL* Value;        // +0x08
+    BSTScatterTableEntry_int_TESObjectCELL_ptr* pNext;          // +0x10
 };
 
-struct CellMap
+struct BSTHashMap_int_TESObjectCELL_ptr_BSTDefaultScatterTable
 {
     unsigned char pad00[0x0c];
-    unsigned int uiCapacity;                // +0x0c
+    unsigned int uiSize;                // +0x0c
     unsigned char pad10[0x08];
-    CellMapEntry* pSentinel;      // +0x18
+    BSTScatterTableEntry_int_TESObjectCELL_ptr* pTerminator;      // +0x18
     unsigned char pad20[0x08];
-    CellMapEntry* pEntries;       // +0x28
+    BSTScatterTableEntry_int_TESObjectCELL_ptr* pTable;       // +0x28
 };
 
 struct CellMapIterator
 {
-    CellMapEntry* pEntry;
+    BSTScatterTableEntry_int_TESObjectCELL_ptr* pEntry;
 };
 
 // TESWorldSpace
 struct TESWorldSpace
 {
     unsigned char pad00[0x40];
-    CellMap kCellMap;  // +0x40
+    BSTHashMap_int_TESObjectCELL_ptr_BSTDefaultScatterTable kCellMap;  // +0x40
 
     TESObjectCELL* TESWorldSpace_GetCellFromKey(unsigned int auiKey) const;
 };
@@ -4463,37 +4463,37 @@ inline bool TestBit(unsigned int auiFlags, unsigned int auiBit)
     return ((auiFlags >> auiBit) & 1) != 0;
 }
 
-inline CellMapIterator MakeIterator(CellMapEntry* apEntry)
+inline CellMapIterator MakeIterator(BSTScatterTableEntry_int_TESObjectCELL_ptr* apEntry)
 {
     CellMapIterator kIt = { apEntry };
     return kIt;
 }
 
-inline CellMapIterator Find(const CellMap& arMap, const unsigned int& auiKey)
+inline CellMapIterator Find(const BSTHashMap_int_TESObjectCELL_ptr_BSTDefaultScatterTable& arMap, const unsigned int& auiKey)
 {
     unsigned int uiHash;
     BSCRC32::GenerateCRC(uiHash, auiKey, 0);
-    CellMapEntry* pEntry = arMap.pEntries;
+    BSTScatterTableEntry_int_TESObjectCELL_ptr* pEntry = arMap.pTable;
     if (pEntry == nullptr)
         return MakeIterator(nullptr);
-    pEntry = &pEntry[uiHash & (arMap.uiCapacity - 1)];
+    pEntry = &pEntry[uiHash & (arMap.uiSize - 1)];
     if (pEntry == nullptr || pEntry->pNext == nullptr)
         return MakeIterator(nullptr);
     do
     {
-        if (pEntry->iKey == static_cast<int>(auiKey))
+        if (pEntry->Key == static_cast<int>(auiKey))
             return MakeIterator(pEntry);
         pEntry = pEntry->pNext;
-    } while (pEntry != nullptr && pEntry != arMap.pSentinel);
+    } while (pEntry != nullptr && pEntry != arMap.pTerminator);
     return MakeIterator(nullptr);
 }
 
-inline bool GetAt(const CellMap& arMap, unsigned int auiKey, TESObjectCELL*& arpValue)
+inline bool GetAt(const BSTHashMap_int_TESObjectCELL_ptr_BSTDefaultScatterTable& arMap, unsigned int auiKey, TESObjectCELL*& arpValue)
 {
     CellMapIterator kIt = Find(arMap, auiKey);
     if (kIt.pEntry == nullptr)
         return false;
-    arpValue = kIt.pEntry->pValue;
+    arpValue = kIt.pEntry->Value;
     return true;
 }
 
@@ -4513,28 +4513,28 @@ namespace ns_BSTSetBase_GetIsElement_TESObjectCELL {
 
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; ScatterEntry* next; };
+struct BSTScatterTableEntry { uint64_t Item; BSTScatterTableEntry* pNext; };
 
-struct ScatterTable {
+struct BSTScatterTable {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    BSTScatterTableEntry* pTable;
 
-    __forceinline ScatterEntry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Item == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -4543,7 +4543,7 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x8];
-    ScatterTable table;
+    BSTScatterTable table;
 };
 
 // src: reasoned name (hash-set membership test)
@@ -4561,37 +4561,37 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer {
 typedef unsigned int uint32_t;
 
 // BSTScatterTable's bookkeeping (field names after CommonLibF4); a private stand-in until include/ has the type.
-class ScatterTable
+class BSTScatterTableKernel
 {
 public:
     struct Entry
     {
         unsigned char unknown000[0x10];
-        Entry* next;
+        Entry* pNext;
     };
 
     Entry* BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(Entry* entries);
 
     unsigned char unknown000[4];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
 };
 
-ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(Entry* apTable)
+BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(Entry* apTable)
 {
     Entry* presult = 0;
-    if (freeCount != 0)
+    if (uiFree != 0)
     {
-        uint32_t mask = capacity - 1;
+        uint32_t mask = uiSize - 1;
         do
         {
-            freeIndex = (freeIndex - 1) & mask;
-            Entry* pentry = &apTable[freeIndex];
-            if (pentry->next == 0)
+            uiLastFree = (uiLastFree - 1) & mask;
+            Entry* pentry = &apTable[uiLastFree];
+            if (pentry->pNext == 0)
                 presult = pentry;
         } while (presult == 0);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -4605,37 +4605,37 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolic
 typedef unsigned int uint32_t;
 
 // BSTScatterTable's bookkeeping (field names after CommonLibF4); a private stand-in until include/ has the type.
-class ScatterTable
+class BSTScatterTableKernel
 {
 public:
     struct Entry
     {
         unsigned char unknown000[8];
-        Entry* next;
+        Entry* pNext;
     };
 
     Entry* BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy(Entry* entries);
 
     unsigned char unknown000[4];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
 };
 
-ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy(Entry* apTable)
+BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_TESObjectCELL_BSTSetKeyValuePolicy(Entry* apTable)
 {
     Entry* presult = 0;
-    if (freeCount != 0)
+    if (uiFree != 0)
     {
-        uint32_t mask = capacity - 1;
+        uint32_t mask = uiSize - 1;
         do
         {
-            freeIndex = (freeIndex - 1) & mask;
-            Entry* pentry = &apTable[freeIndex];
-            if (pentry->next == 0)
+            uiLastFree = (uiLastFree - 1) & mask;
+            Entry* pentry = &apTable[uiLastFree];
+            if (pentry->pNext == 0)
                 presult = pentry;
         } while (presult == 0);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -4647,15 +4647,15 @@ struct Word28Holder
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
-    uint64_t unk10; // 010
-    uint64_t unk18; // 018
-    uint64_t unk20; // 020
-    uint64_t unk28; // 028
+    uint64_t m_kName; // 010
+    uint64_t m_spControllers; // 018
+    uint64_t pExtra; // 020
+    uint64_t m_pkParent; // 028
 };
 
 uint64_t NiAVObject_GetParent_HeightFieldCaster(Word28Holder* object)
 {
-    return object->unk28;
+    return object->m_pkParent;
 }
 
 // @f4 0x140066ba0  bscore/BSTScatterTable.h:1634
@@ -4752,22 +4752,22 @@ public:
 private:
     Node* NewNode();
 public:
-    uint32_t unk08;
-    uint32_t uiAllocatedQwords;   // 0c
-    uint64_t unk10;
-    Node* pFreeNodes;             // 18
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;   // 0c
+    uint64_t pRoot;
+    Node* pAvailNodes;             // 18
 };
 typedef BSTBTreePolicy<TESObjectREFR*, TESObjectREFR*, BSTScrapSet<TESObjectREFR*>::Entry, BSTObjectArenaScrapAlloc, 128, 0> RefTreePolicy;
 
 // src: PC_PDB_2019 0x140066d70
 template <>
 RefTreePolicy::Node* RefTreePolicy::NewNode() {
-    Node* presult = pFreeNodes;
+    Node* presult = pAvailNodes;
     if (presult) {
-        pFreeNodes = presult->pChildren[0];
+        pAvailNodes = presult->pChildren[0];
     } else {
         presult = static_cast<Node*>(Allocate(sizeof(Node)));
-        uiAllocatedQwords += 6;
+        uiAllocatedSize += 6;
     }
     presult->pChildren[0] = 0;
     presult->uiCount = 0;
@@ -5154,14 +5154,14 @@ template void BSTScatterTableBase<TableTraits>::Rehash();
 
 // @f4 0x1400671f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR_NiPointer_BSTScatterTableHeapAllocator {
-struct ScatterEntry {
-    uint64_t key;
-    uint8_t val[8];
-    ScatterEntry* next;
+struct BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR {
+    uint64_t Key;
+    uint8_t Value[8];
+    BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* pNext;
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(ScatterTable* table, BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -5169,38 +5169,38 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* srcEntry);
+    bool SetAt(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* entries, uint32_t hash, BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* srcEntry);
 };
 
 // src: PC_PDB_2019 0x1400671f0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEntry* apEntry) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* entries, uint32_t auiHashValue, BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            phead->next = sentinel;
+        BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            memcpy_s(phead, sizeof(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR), apEntry, sizeof(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR));
+            phead->pNext = sentinel;
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(this, entries);
+            BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* pentry = BSTScatterTableKernel_GetNewEntry_TESObjectREFR_NiPointer(this, entries);
             uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
+            BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                memcpy_s(pentry, sizeof(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR), apEntry, sizeof(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR));
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead) {
+                    pcoll = pcoll->pNext;
                 }
-                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                phead->next = sentinel;
+                memcpy_s(pentry, sizeof(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR), phead, sizeof(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR));
+                pcoll->pNext = pentry;
+                memcpy_s(phead, sizeof(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR), apEntry, sizeof(BSTScatterTableEntry_TESObjectREFR_ptr_NiPointer_TESObjectREFR));
+                phead->pNext = sentinel;
             }
             result = true;
         }
@@ -5211,9 +5211,9 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEn
 
 // @f4 0x140067340  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectCELL_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct ScatterEntry {
-    uint64_t key;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    uint64_t Item;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ScatterTable;
@@ -5225,16 +5225,16 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 
-    __forceinline ScatterEntry* GetNewEntry(ScatterEntry* entries) {
-        ScatterEntry* freeEntry = 0;
+    __forceinline BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* entries) {
+        BSTScatterTableEntry* freeEntry = 0;
         if (freeCount) {
             uint32_t mask = capacity - 1;
             do {
                 lastFreeIndex = (lastFreeIndex - 1) & mask;
-                ScatterEntry* cand = &entries[lastFreeIndex];
-                if (!cand->next) {
+                BSTScatterTableEntry* cand = &entries[lastFreeIndex];
+                if (!cand->pNext) {
                     freeEntry = cand;
                 }
             } while (!freeEntry);
@@ -5242,36 +5242,36 @@ struct ScatterTable {
         }
         return freeEntry;
     }
-    bool SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* srcEntry);
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* srcEntry);
 };
 
 // src: PC_PDB_2019 0x140067340
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEntry* apEntry) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, BSTScatterTableEntry* apEntry) {
     bool result = false;
     if (entries) {
-        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            phead->next = sentinel;
+        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
+        if (!phead->pNext) {
+            memcpy_s(phead, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
+            phead->pNext = sentinel;
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* freeEntry = GetNewEntry(entries);
+            BSTScatterTableEntry* freeEntry = GetNewEntry(entries);
             uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Item, 0);
+            BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
-                memcpy_s(freeEntry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                freeEntry->next = phead->next;
-                phead->next = freeEntry;
+                memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
+                freeEntry->pNext = phead->pNext;
+                phead->pNext = freeEntry;
             } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead) {
+                    pcoll = pcoll->pNext;
                 }
-                memcpy_s(freeEntry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
-                pcoll->next = freeEntry;
-                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                phead->next = sentinel;
+                memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
+                pcoll->pNext = freeEntry;
+                memcpy_s(phead, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
+                phead->pNext = sentinel;
             }
             result = true;
         }
@@ -5293,7 +5293,7 @@ struct Node {
 
 // Batched set of entries accumulated during insertion.
 struct EntryAccum {
-    TESObjectREFR* EntryElem;
+    TESObjectREFR* Entry;
     Node* pNode;
 };
 
@@ -5368,7 +5368,7 @@ bool BSTBTreePolicy::SetAtImpl(TESObjectREFR* const& arKey,
         }
         v10->uiUsedEntries = 1;
         v10->pNodes[0] = pRoot;
-        v10->Entries[0] = arAccum.EntryElem;
+        v10->Entries[0] = arAccum.Entry;
         v10->pNodes[1] = arAccum.pNode;
         this->pRoot = v10;
     }
@@ -5396,14 +5396,14 @@ inline uint32_t HashKey(const uint64_t& key)
 
 // BSTScatterTable<uint64_t, uint64_t, ...> (src: the symbol map's name of the grow function); a private stand-in
 // until include/ has the type.
-class ScatterTable
+class BSTScatterTableBase
 {
 public:
     struct Entry
     {
-        uint64_t key;
-        uint64_t value;
-        Entry* next;
+        uint64_t Key;
+        uint64_t Value;
+        Entry* pNext;
     };
 
     // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag that
@@ -5413,14 +5413,14 @@ public:
     void BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableHeapAllocator(const uint64_t& key, const uint64_t& value);
 
     unsigned char unknown000[0x20];
-    Entry* entries;
+    Entry* pTable;
 };
 
-void ScatterTable::BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableHeapAllocator(const uint64_t& aKey, const uint64_t& aValue)
+void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableHeapAllocator(const uint64_t& aKey, const uint64_t& aValue)
 {
     uint32_t hash = HashKey(aKey);
     bool functor;
-    while (!BSTScatterTableKernel_SetAt_TESObjectREFR_NiPointer(entries, hash, aKey, aValue, functor))
+    while (!BSTScatterTableKernel_SetAt_TESObjectREFR_NiPointer(pTable, hash, aKey, aValue, functor))
         BSTScatterTableBase_Rehash_TESObjectREFR_NiPointer();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR_NiPointer_BSTScatterTableHeapAllocator
@@ -5631,7 +5631,7 @@ struct hknpBody {
 };
 
 struct hknpBodyId {
-    int32_t value;
+    int32_t m_value;
 };
 
 struct hknpThreadSafetyCheck {
@@ -5674,7 +5674,7 @@ struct hknpWorld {
 const hknpBody& hknpWorld::hknpWorld_getBody(hknpBodyId bodyId) const
 {
     ReadAccessGuard guard(safetyCheck);
-    return m_bodyManager_m_bodies_m_data[bodyId.value];
+    return m_bodyManager_m_bodies_m_data[bodyId.m_value];
 }
 }   // namespace ns_hknpWorld_getBody
 
@@ -5830,7 +5830,7 @@ private:
     hkUint32 m_flags;
     hkUint32 m_collisionFilterInfo;
     const hknpShape* m_shape;
-    hkUint8 m_shapeState[0x10];
+    hkUint8 m_aabb[0x10];
     hknpBodyId m_id;
 };
 
@@ -5877,9 +5877,9 @@ struct hknpCollisionResult
         {
             m_bodyId = hknpBodyId::invalid();
             m_shapeKey = ~hknpShapeKey(0);
-            m_collisionFilterInfo = 0;
-            m_userData = 0;
-            m_materialId = hknpMaterialId::invalid();
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
+            m_shapeMaterialId = hknpMaterialId::invalid();
         }
 
         __forceinline void set(const hknpShapeQueryInfo& shapeInfo, const hknpQueryFilterData& filterData)
@@ -5888,16 +5888,16 @@ struct hknpCollisionResult
             const hknpBodyId& bodyId = body ? body->getId() : hknpBodyId::invalid();
             m_bodyId = bodyId;
             m_shapeKey = shapeInfo.m_shapeKeyPath.getKey();
-            m_materialId = filterData.m_materialId;
-            m_collisionFilterInfo = filterData.m_collisionFilterInfo;
-            m_userData = filterData.m_userData;
+            m_shapeMaterialId = filterData.m_materialId;
+            m_shapeCollisionFilterInfo = filterData.m_collisionFilterInfo;
+            m_shapeUserData = filterData.m_userData;
         }
 
         hknpBodyId m_bodyId;
-        hknpMaterialId m_materialId;
+        hknpMaterialId m_shapeMaterialId;
         hknpShapeKey m_shapeKey;
-        hkPadSpu<hkUint32> m_collisionFilterInfo;
-        hkPadSpu<hkUlong> m_userData;
+        hkPadSpu<hkUint32> m_shapeCollisionFilterInfo;
+        hkPadSpu<hkUlong> m_shapeUserData;
     };
 
     __forceinline hknpCollisionResult()
@@ -5939,23 +5939,23 @@ enum GetClosestPointStatus { LAST_HIT_STATUS = 4 };
 
 struct GetClosestPointInput
 {
-    hkTransformf m_bToA;
-    hkBool32 m_computePenetration;
-    hkSimdFloat32 m_maxDistance;
-    hkReal m_toleranceScale;
+    hkTransformf m_aTb;
+    hkBool32 m_handlePenetration;
+    hkSimdFloat32 m_coreCollisionTolerance;
+    hkReal m_terminationGrowthRate;
 };
 
 struct Cache
 {
     hkUint8 m_vertexIds[4];
-    hkUint8 m_dimAndStatus;
+    hkUint8 m_dimAb;
 };
 
 struct GetClosestPointOutput
 {
     hkSimdFloat32 m_distance;
     hkVector4f m_normalInA;
-    hkVector4f m_pointInA;
+    hkVector4f m_pointAinA;
 };
 
 GetClosestPointStatus getClosestPoint(const hkcdVertex* verticesA, int numVerticesA, const hkcdVertex* verticesB,
@@ -6086,11 +6086,11 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
         }
     } else {
         hkcdGsk::GetClosestPointInput input;
-        input.m_toleranceScale = 1.4f;
-        input.m_maxDistance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
-        input.m_computePenetration = 1;
+        input.m_terminationGrowthRate = 1.4f;
+        input.m_coreCollisionTolerance = hkSimdFloat32::getConstant<HK_QUADREAL_MAX>();
+        input.m_handlePenetration = 1;
         hkcdGsk::Cache cache = {{0, 0, 0, 0}, 0x41};
-        input.m_bToA = queryToTarget;
+        input.m_aTb = queryToTarget;
         hkcdGsk::GetClosestPointOutput output;
         const hkcdGsk::GetClosestPointStatus status = hkcdGsk::getClosestPoint(
             targetShapeVertices, numTargetShapeVertices, queryShapeVertices, numQueryShapeVertices, input, &cache, output);
@@ -6098,7 +6098,7 @@ bool hknpConvexShapeUtil::getClosestPointsWithScale(const hkcdVertex* queryShape
         separation.setSub(output.m_distance, radiusSum);
         if (status <= hkcdGsk::LAST_HIT_STATUS && separation.isLess(distance)) {
             const hkVector4f& normalInA = output.m_normalInA;
-            pointOnTarget = output.m_pointInA;
+            pointOnTarget = output.m_pointAinA;
             result = true;
             pointOnTarget.subMul(normalInA, targetRadius);
             distance = separation;
@@ -6171,7 +6171,7 @@ public:
     char unk1D;
     char unk1E;
     char unk1F;
-    void * unk20;
+    void * m_hits_m_data;
 
     void * hknpAllHitsCollector_getHits();
 };
@@ -6179,7 +6179,7 @@ public:
 // hknpAllHitsCollector_getHits: returns the pointer stored at offset 0x20 of the object.
 void * Object20::hknpAllHitsCollector_getHits()
 {
-    return this->unk20;
+    return this->m_hits_m_data;
 }
 
 // @f4 0x140068f30  Havok/physics/physics/collide/query/collector/hknpFlippedGetClosestPointsQueryCollector.inl:33
@@ -6222,7 +6222,7 @@ void* hkRotationf_getIdentity()
 // @f4 0x140068f50  Havok/common/base/container/freelistarray/hkfreelistarray.inl:297
 namespace ns_hkFreeListArray_Iterator_getIndex {
 struct Object;
-struct Object2;
+struct hkHandle_short_32767_hknpShapeInstanceIdDiscriminant;
 
 struct Object
 {
@@ -6230,15 +6230,15 @@ struct Object
     unsigned short m8; // +0x8
 };
 
-struct Object2
+struct hkHandle_short_32767_hknpShapeInstanceIdDiscriminant
 {
-    unsigned short m0; // +0x0
+    unsigned short m_value; // +0x0
 };
 
 
-Object2* hkFreeListArray_Iterator_getIndex(Object* apArg1, Object2* apArg2)
+hkHandle_short_32767_hknpShapeInstanceIdDiscriminant* hkFreeListArray_Iterator_getIndex(Object* apArg1, hkHandle_short_32767_hknpShapeInstanceIdDiscriminant* apArg2)
 {
-    apArg2->m0 = apArg1->m8;
+    apArg2->m_value = apArg1->m8;
     return apArg2;
 }
 }   // namespace ns_hkFreeListArray_Iterator_getIndex
@@ -6285,13 +6285,13 @@ struct hknpAllHitsCollector
 {
     void** vtbl;              // 0x00
     uint8_t pad0[0x18];      // 0x08
-    int numHits;              // 0x20
+    int m_hits_m_size;              // 0x20
     virtual int getNumHits() const;
 };
 
 int hknpAllHitsCollector::getNumHits() const
 {
-    return numHits;
+    return m_hits_m_size;
 }
 }   // namespace ns_hknpAllHitsCollector_getNumHits
 
@@ -6445,7 +6445,7 @@ struct LocalHknpShapeInstance
 };
 
 // hkFreeListArray of shape instances
-struct LocalHkFreeListArray
+struct hkFreeListArray
 {
     LocalHknpShapeInstance* m_data;
     int m_size;
@@ -6458,9 +6458,9 @@ struct LocalHkFreeListArray
 // hkFreeListArray iterator
 struct Iterator
 {
-    const LocalHkFreeListArray* m_array;
+    const hkFreeListArray* m_array;
     int m_index;
-    void init(const LocalHkFreeListArray& array)
+    void init(const hkFreeListArray& array)
     {
         int n = array.m_size;
         int* p = &m_index;
@@ -6482,7 +6482,7 @@ struct Iterator
 struct hknpCompoundShape
 {
     char pad00[0x60];
-    LocalHkFreeListArray m_instances;
+    hkFreeListArray m_instances;
 
     // getShapeInstanceIterator
     Iterator& hknpCompoundShape_getShapeInstanceIterator(Iterator& it) const;
@@ -6536,13 +6536,13 @@ namespace ns_hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_getSize {
 // src: PC_PDB_2019 0x140069060  hkArrayBase::getSize
 struct hkArrayBase
 {
-    int size;                 // 0x00
+    int m_size;                 // 0x00
     virtual int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_getSize
 
@@ -6551,13 +6551,13 @@ namespace ns_hkArrayBase_hknpCollisionResult_getSize {
 // src: PC_PDB_2019 0x140069070  hkArrayBase::getSize
 struct hkArrayBase
 {
-    int size;                 // 0x00
+    int m_size;                 // 0x00
     virtual int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hknpCollisionResult_getSize
 
@@ -6566,13 +6566,13 @@ namespace ns_hkRelArray_hkcdVertex_getSize {
 // src: PC_PDB_2019 0x140069080  hkRelArray::getSize
 struct hkRelArray
 {
-    unsigned short size;      // 0x00
+    unsigned short m_size;      // 0x00
     unsigned short getSize() const;
 };
 
 unsigned short hkRelArray::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkRelArray_hkcdVertex_getSize
 
@@ -6623,14 +6623,14 @@ class hkVector4f const & hkTransformf::getTranslation() const
 // @f4 0x1400690c0  Havok/common/base/container/freelistarray/hkfreelistarray.inl:303
 struct Container
 {
-    void** data;
+    void** m_freeListArray;
     int16_t index;
 };
 
 void* hkFreeListArray_Iterator_getValue(Container* container)
 {
     int64_t index = container->index;
-    void** data = container->data;
+    void** data = container->m_freeListArray;
     return (uint8_t*)*data + (index << 7);
 }
 
@@ -6638,12 +6638,12 @@ void* hkFreeListArray_Iterator_getValue(Container* container)
 // A record whose payload begins after the leading descriptor fields.
 struct RecordData {
     uint8_t descriptor[0x30];
-    uint32_t payload;
+    uint32_t m_vertices;
 };
 
 // Return the address of the payload held in the record.
 uint32_t* hknpConvexShape_getVertices(RecordData* self) {
-    return &self->payload;
+    return &self->m_vertices;
 }
 
 // @f4 0x1400690e0  Havok/common/base/math/vector/sse/hkssevector4.inl:205
@@ -6683,14 +6683,14 @@ public:
     virtual bool hasHit() const;
 
     uint8_t pad08[0x18];
-    hknpCollisionResult* m_hitsData;   // m_hits (hkInplaceArray) data
-    int m_hitsSize;                    // m_hits size
+    hknpCollisionResult* m_hits_m_data;   // m_hits (hkInplaceArray) data
+    int m_hits_m_size;                    // m_hits size
 };
 
 // Whether the query found anything.
 bool hknpAllHitsCollector::hasHit() const
 {
-    return m_hitsSize ? true : false;
+    return m_hits_m_size ? true : false;
 }
 }   // namespace ns_hknpAllHitsCollector_hasHit
 
@@ -6738,15 +6738,15 @@ class hknpAllHitsCollector : public hknpCollisionQueryCollector {
 public:
     virtual void reset();
 
-    hknpCollisionResult* m_hitsData;
-    int m_hitsSize;
-    int m_hitsCapacityAndFlags;
+    hknpCollisionResult* m_hits_m_data;
+    int m_hits_m_size;
+    int m_hits_m_capacityAndFlags;
 };
 
 // src: PC_PDB_2019 0x140069620
 void hknpAllHitsCollector::reset() {
     _mm_store_ps(reinterpret_cast<float*>(&m_earlyOut), g_vectorfConstants_34_m128_f32_0);
-    m_hitsSize = 0;
+    m_hits_m_size = 0;
 }
 }   // namespace ns_hknpAllHitsCollector_reset
 
@@ -6777,15 +6777,15 @@ void hknpFlippedGetClosestPointsQueryCollector_reset(hknpFlippedGetClosestPoints
 
 // @f4 0x140069650  Havok/physics/physics/hknptypes.inl:13
 struct IndexedResult {
-    int32_t index;
-    uint32_t value;
+    int32_t m_key;
+    uint32_t m_size;
 };
 
 // src: reasoned name; restores an invalid index and an empty associated value.
 void ResetIndexedResult(IndexedResult* result)
 {
-    result->index = -1;
-    result->value = 0;
+    result->m_key = -1;
+    result->m_size = 0;
 }
 
 // @f4 0x1400696c0  Havok/common/base/math/vector/hkSimdFloat32.inl:55
@@ -6793,12 +6793,12 @@ void ResetIndexedResult(IndexedResult* result)
 struct LocalHkVector4
 {
     void hkSimdFloat32_setAdd(const LocalHkVector4& a, const LocalHkVector4& b); // setAdd
-    __m128 quad;
+    __m128 m_real;
 };
 
 void LocalHkVector4::hkSimdFloat32_setAdd(const LocalHkVector4& a, const LocalHkVector4& b)
 {
-    quad = _mm_add_ps(a.quad, b.quad);
+    m_real = _mm_add_ps(a.m_real, b.m_real);
 }
 
 // @f4 0x1400696d0  Havok/common/base/math/vector/sse/hkssevector4.inl:126
@@ -6806,13 +6806,13 @@ void LocalHkVector4::hkSimdFloat32_setAdd(const LocalHkVector4& a, const LocalHk
 struct Vector4 {
     void hkVector4f_setAdd(const Vector4& first, const Vector4& second);
 
-    __m128 quad;
+    __m128 m_quad;
 };
 
 // Sets the vector to the lane-wise sum of the two given vectors.
 void Vector4::hkVector4f_setAdd(const Vector4& first, const Vector4& second)
 {
-    quad = _mm_add_ps(first.quad, second.quad);
+    m_quad = _mm_add_ps(first.m_quad, second.m_quad);
 }
 
 // @f4 0x1400696e0  Havok/common/base/math/vector/sse/hkssevector4.inl:161

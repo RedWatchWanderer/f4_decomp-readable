@@ -69,7 +69,7 @@ class BGSTerrainManager
 {
 public:
     char cPad[0x10];
-    BGSTerrainNode* pLoaded;
+    BGSTerrainNode* pRootNode;
 };
 
 class TESWorldSpace
@@ -125,7 +125,7 @@ float SceneGraph::GetFarDistance()
     else
     {
         bool bNoScale;
-        if (tes_2 && tes_2->GetWorldSpace() && !tes_2->GetWorldSpace()->GetTerrainManager(false)->pLoaded)
+        if (tes_2 && tes_2->GetWorldSpace() && !tes_2->GetWorldSpace()->GetTerrainManager(false)->pRootNode)
         {
             fFar = BSSceneGraph_fNoLODFarDistanceMax_uValue_str;
             bNoScale = false;
@@ -179,7 +179,7 @@ namespace ns_SceneGraph_lambda_384c81f9_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -191,11 +191,11 @@ bool SceneGraph_lambda_384c81f9_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

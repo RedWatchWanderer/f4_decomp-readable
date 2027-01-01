@@ -46,8 +46,8 @@ namespace ns_hkxMaterial_getProperty {
 
 struct Property
 {
-    int32_t unknown000;
-    int32_t unknown004;
+    int32_t m_key;
+    int32_t m_value;
 };
 
 class hkxMaterial
@@ -56,22 +56,22 @@ public:
     unsigned int getProperty(int propertyName) const;
 
     uint8_t unknown000[0xc8];
-    Property* properties;
-    int32_t propertyCount;
+    Property* m_properties_m_data;
+    int32_t m_properties_m_size;
 };
 
 unsigned int hkxMaterial::getProperty(int key) const
 {
-    int32_t last = propertyCount - 1;
+    int32_t last = m_properties_m_size - 1;
     int64_t index = last;
     if (last < 0)
         return -1;
 
-    Property* property = properties + index;
+    Property* property = m_properties_m_data + index;
     do
     {
-        if (property->unknown000 == key)
-            return property->unknown004;
+        if (property->m_key == key)
+            return property->m_value;
         --property;
         --index;
     } while (index >= 0);
@@ -95,15 +95,15 @@ public:
 
     char m_baseData[0xc8];
     Property* m_properties;
-    int m_propertyCount;
-    int m_propertyCapacityAndFlags;
+    int m_properties_m_size;
+    int m_properties_m_capacityAndFlags;
 
     hkBool hasProperty(int key) const;
 };
 
 hkBool hkxMaterial::hasProperty(int key) const
 {
-    for (int i = m_propertyCount - 1; i >= 0; i--)
+    for (int i = m_properties_m_size - 1; i >= 0; i--)
     {
         if (m_properties[i].m_key == (uint32_t)key)
         {
@@ -119,16 +119,16 @@ struct Object2;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_texture; // +0x0
+    int m_usageHint; // +0x8
+    int m_tcoordChannel; // +0xc
 };
 
 struct Object2
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_texture; // +0x0
+    int m_usageHint; // +0x8
+    int m_tcoordChannel; // +0xc
 };
 
 static inline void HkAddReference(void* p)
@@ -169,38 +169,38 @@ void* hkxMaterial_TextureStage_operator_assign(Object2* apArg1, Object* apArg2)
 {
     if (apArg1 != (void*)apArg2)
     {
-        void* value2 = apArg2->m0;
-        if (apArg2->m0 != 0)
+        void* value2 = apArg2->m_texture;
+        if (apArg2->m_texture != 0)
         {
-            void* value = apArg2->m0;
-            HkAddReference(apArg2->m0);
+            void* value = apArg2->m_texture;
+            HkAddReference(apArg2->m_texture);
             value2 = value;
         }
-        if (apArg1->m0 != 0)
+        if (apArg1->m_texture != 0)
         {
-            HkRemoveReference(apArg1->m0);
+            HkRemoveReference(apArg1->m_texture);
         }
-        apArg1->m0 = value2;
+        apArg1->m_texture = value2;
     }
-    apArg1->m8 = apArg2->m8;
-    apArg1->mc = apArg2->mc;
+    apArg1->m_usageHint = apArg2->m_usageHint;
+    apArg1->m_tcoordChannel = apArg2->m_tcoordChannel;
     return apArg1;
 }
 
 // @f4 0x141ab67c0  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkxMaterial_Property_expandBy {
-struct Buffer {
-    uint64_t* data;
-    int32_t count;
-    int32_t capacity;
+struct hkArrayBase_hkxMaterial_Property {
+    uint64_t* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, Buffer* buffer, int32_t requiredCapacity, int32_t elementSize);
+extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, hkArrayBase_hkxMaterial_Property* buffer, int32_t requiredCapacity, int32_t elementSize);
 
-uint64_t* hkArrayBase_hkxMaterial_Property_expandBy(Buffer* object, void* alloc, uint32_t count)
+uint64_t* hkArrayBase_hkxMaterial_Property_expandBy(hkArrayBase_hkxMaterial_Property* object, void* alloc, uint32_t count)
 {
-    int64_t index = object->count;
-    int32_t capacity = object->capacity & 0x3fffffff;
+    int64_t index = object->m_size;
+    int32_t capacity = object->m_capacityAndFlags & 0x3fffffff;
     int32_t required = (int32_t)(index + count);
     if (capacity < required) {
         capacity += capacity;
@@ -208,27 +208,27 @@ uint64_t* hkArrayBase_hkxMaterial_Property_expandBy(Buffer* object, void* alloc,
         uint32_t newCount;
         hkArrayUtil_reserve(&newCount, alloc, object, required, 8);
     }
-    uint64_t* data = object->data;
-    object->count += (int32_t)count;
+    uint64_t* data = object->m_data;
+    object->m_size += (int32_t)count;
     return data + index;
 }
 }   // namespace ns_hkArrayBase_hkxMaterial_Property_expandBy
 
 // @f4 0x141ab6830  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkxMaterial_Property_reserve {
-struct HashTable
+struct hkArrayBase_hkxMaterial_Property
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkxMaterial_Property* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkxMaterial_Property_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkxMaterial_Property_reserve(hkArrayBase_hkxMaterial_Property* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -251,21 +251,21 @@ class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct Property { char bytes[8]; };
-struct hkArrayStub {
-    Property *data; int size; int capacityAndFlags;
+struct hkArray_hkxMaterial_Property {
+    Property *m_data; int m_size; int m_capacityAndFlags;
     Property *hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy(int n);
 };
-Property *hkArrayStub::hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy(int n)
+Property *hkArray_hkxMaterial_Property::hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy(int n)
 {
-    int oldSize = size;
+    int oldSize = m_size;
     int newSize = oldSize + n;
-    int cap = capacityAndFlags & 0x3fffffff;
+    int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int want = cap * 2;
         hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 8);
     }
-    Property *p = data + oldSize;
-    size += n;
+    Property *p = m_data + oldSize;
+    m_size += n;
     return p;
 }
 }   // namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy

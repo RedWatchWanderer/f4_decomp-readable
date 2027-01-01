@@ -171,7 +171,7 @@ namespace ns_RemoveCustomMapMarkerCommand_lambda_fafb79c1_operator_call {
 struct Item
 {
     uint8_t  unk00[0x0C];
-    volatile uint32_t flags; // 0x0C, bits 28-30: state
+    volatile uint32_t Ctrl; // 0x0C, bits 28-30: state
 };
 
 struct Manager
@@ -194,11 +194,11 @@ bool Visitor::RemoveCustomMapMarkerCommand_lambda_fafb79c1_operator_call(Item* c
 {
     Item* current = aHandle;
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t state = current->flags & 0x70000000;
+    uint32_t state = current->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->queue, current);
-        current->flags; // read again and dropped in the original
+        current->Ctrl; // read again and dropped in the original
     }
     return true;
 }

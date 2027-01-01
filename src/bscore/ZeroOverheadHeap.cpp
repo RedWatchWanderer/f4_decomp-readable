@@ -99,12 +99,12 @@ extern "C" void ZeroOverheadHeap_dtor(ZeroOverheadHeap* self)
 // @f4 0x141b1ab00  bscore/ZeroOverheadHeap.cpp:53
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
+    uint64_t iSize;
+    void* pName;
 };
 
 void* ZeroOverheadHeap_GetName(UnkObject* self) {
-    return self->unk10;
+    return self->pName;
 }
 
 // @f4 0x141b1ab10  bscore/ZeroOverheadHeap.cpp:89
@@ -134,15 +134,15 @@ void ZeroOverheadHeap_Deallocate(ZeroOverheadHeap*)
 // src: reasoned layout: a block size at +8 and its base at +0x18
 struct Block_141b1ab40 {
     void* unk00;              // 00
-    unsigned long long size;  // 08
-    void* unk10;              // 10
-    char* base;               // 18
+    unsigned long long iSize;  // 08
+    void* pName;              // 10
+    char* pHeap;               // 18
 };
 
 // src: reasoned; true when the address lies strictly after the base and before the end. Name unknown.
 bool ZeroOverheadHeap_PointerInHeap(const Block_141b1ab40* block, const char* apPointer)
 {
-    return apPointer > block->base && apPointer < block->base + block->size;
+    return apPointer > block->pHeap && apPointer < block->pHeap + block->iSize;
 }
 
 // @f4 0x141b1ab70  bscore/ZeroOverheadHeap.cpp:146
@@ -286,32 +286,32 @@ public:
 
 private:
     void* vtablePtr;
-    void* base;
+    void* iSize;
     void* pName;
-    uint64_t extent;
-    uint64_t cur;
+    uint64_t pHeap;
+    uint64_t pCurrentFree;
     uint32_t iAllocations;
-    BSSpinLock lock;
+    BSSpinLock Lock;
 };
 
 void* ZeroOverheadHeap::Allocate(uint64_t auiSize, uint32_t auiAlignment) {
     void* result = nullptr;
-    if (extent != 0) {
+    if (pHeap != 0) {
         if (auiAlignment == 0)
             auiAlignment = 8;
 
-        BSSpinLock* spin = &lock;
+        BSSpinLock* spin = &Lock;
         BSSpinLock_Lock(spin, 0);
 
-        uintptr_t curPtr = (uintptr_t)cur;
-        uintptr_t endPtr = (uintptr_t)base + extent;
+        uintptr_t curPtr = (uintptr_t)pCurrentFree;
+        uintptr_t endPtr = (uintptr_t)iSize + pHeap;
         uintptr_t header = (curPtr + 7) & ~(uintptr_t)7;
         uintptr_t start = (header + 8 + (uintptr_t)(auiAlignment - 1)) & ~(uintptr_t)(auiAlignment - 1);
         uintptr_t uiend = start + auiSize;
         if (uiend <= endPtr) {
             *(uintptr_t*)(start - 8) = uiend;
             result = (void*)start;
-            cur = uiend;
+            pCurrentFree = uiend;
         }
 
         if (spin) {
@@ -333,15 +333,15 @@ void* ZeroOverheadHeap::Allocate(uint64_t auiSize, uint32_t auiAlignment) {
 // src: reasoned layout: a block size at +8 and its base at +0x18
 struct Block_141b1ad80 {
     void* unk00;              // 00
-    unsigned long long size;  // 08
-    void* unk10;              // 10
-    char* base;               // 18
+    unsigned long long iSize;  // 08
+    void* pName;              // 10
+    char* pHeap;               // 18
 };
 
 // src: reasoned; true when the address lies strictly after the base and before the end (a second heap type). Name unknown.
 bool ZeroOverheadHeap_ContainsBlockImpl(const Block_141b1ad80* block, const char* apPointer)
 {
-    return apPointer > block->base && apPointer < block->base + block->size;
+    return apPointer > block->pHeap && apPointer < block->pHeap + block->iSize;
 }
 
 // @f4 0x141b1adb0  bscore/ZeroOverheadHeap.cpp:225
@@ -488,14 +488,14 @@ public:
     void IMemoryHeap_dtor();
 
     unsigned char pad08[0x10];
-    void* memory;
+    void* pHeap;
 };
 
 ZeroOverheadHeap* ZeroOverheadHeap::ZeroOverheadHeap_scalar_deleting_dtor(unsigned int a_flags)
 {
     this->ZeroOverheadHeap::~ZeroOverheadHeap();
-    if (memory) {
-        VirtualFree(memory, 0, 0x8000);
+    if (pHeap) {
+        VirtualFree(pHeap, 0, 0x8000);
     }
     IMemoryHeap_dtor();
     if (a_flags & 1) {

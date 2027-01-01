@@ -142,8 +142,8 @@ class BGSBlockBashData
 {
   public:
     void* formComponent;
-    BGSImpactDataSet* impactDataSet;
-    BGSMaterialType* materialType;
+    BGSImpactDataSet* pBlockBashImpactDataSet;
+    BGSMaterialType* pAltBlockMaterialType;
 };
 extern const BGSBlockBashData* BGSBlockBashData_GetBlockBashDataForForm(TESForm*, const TBO_InstanceData*);
 static inline const BGSBlockBashData* blockData(const BGSObjectInstance& item)
@@ -155,7 +155,7 @@ static inline BGSImpactDataSet* bashImpact(const BGSObjectInstance& item)
     const BGSBlockBashData* data = blockData(item);
     BGSImpactDataSet* impact;
     if (data)
-        impact = data->impactDataSet;
+        impact = data->pBlockBashImpactDataSet;
     else
         impact = 0;
     return impact;
@@ -163,7 +163,7 @@ static inline BGSImpactDataSet* bashImpact(const BGSObjectInstance& item)
 static inline BGSMaterialType* blockMaterial(const BGSObjectInstance& item)
 {
     const BGSBlockBashData* data = blockData(item);
-    return data ? data->materialType : 0;
+    return data ? data->pAltBlockMaterialType : 0;
 }
 static inline BGSImpactDataSet* weaponImpact(const Weapon& weapon)
 {
@@ -215,10 +215,10 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
     }
     return smartPointerOut != 0;
 }
-struct ActorRef
+struct BSPointerHandleSmartPointer
 {
     NiPointer<Actor> actor;
-    explicit ActorRef(ActorHandle h) { BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(h, actor); }
+    explicit BSPointerHandleSmartPointer(ActorHandle h) { BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(h, actor); }
     ImpactActor* get() const { return static_cast<ImpactActor*>(actor.operator->()); }
     ImpactActor* operator->() const { return get(); }
 };
@@ -239,21 +239,21 @@ struct HitData
 {
     NiPoint3 hitLocation;
     char contact[0x40 - 12];
-    ActorHandle aggressor, target;
+    ActorHandle hAggressor, hTarget;
     char attack[0x10];
     Weapon weapon;
     char hitInfo[0x18];
-    TESAmmo* ammo;
+    TESAmmo* pAmmo;
     char damage[0xc4 - 0x88];
-    unsigned flags;
+    unsigned uiFlags;
     char damageInfo[8];
-    int damagedLimb;
-    bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+    int eDamageLimb;
+    bool HasFlag(unsigned bit) const { return ((uiFlags >> bit) & 1) != 0; }
 };
 struct BGSFootstepEvent;
 struct BGSCombatImpactEvent
 {
-    const HitData* hitData;
+    const HitData* rHitDescription;
 };
 
 enum BSEventNotifyControl
@@ -296,15 +296,15 @@ class BGSImpactManager : public BSTEventSink<BGSFootstepEvent>, public CombatImp
 BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCombatImpactEvent& aEvt,
                                                     BSTEventSource<BGSCombatImpactEvent>*)
 {
-    ActorRef spaggressor(aEvt.hitData->aggressor);
-    ActorRef sptarget(aEvt.hitData->target);
+    BSPointerHandleSmartPointer spaggressor(aEvt.rHitDescription->hAggressor);
+    BSPointerHandleSmartPointer sptarget(aEvt.rHitDescription->hTarget);
     if (spaggressor.actor && sptarget.actor)
     {
         BGSImpactDataSet* impactSet = 0;
         BGSMaterialType* material;
-        if (aEvt.hitData->HasFlag(0))
+        if (aEvt.rHitDescription->HasFlag(0))
         {
-            if (aEvt.hitData->HasFlag(1))
+            if (aEvt.rHitDescription->HasFlag(1))
             {
                 ImpactActor* target = sptarget.get();
                 Weapon weapon = target->Actor_GetCurrentWeapon(target->Actor_GetWeaponEquipIndex(nullptr));
@@ -318,7 +318,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCombatImpactEvent& 
                 else if (sptarget->pRace)
                 {
                     ImpactActor* target = sptarget.get();
-                    int limb = aEvt.hitData->damagedLimb;
+                    int limb = aEvt.rHitDescription->eDamageLimb;
                     material =
                         TESRace_GetBloodImpactMaterial((*reinterpret_cast<ActorDispatch**>(target))->getRace(target), limb);
                 }
@@ -327,8 +327,8 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCombatImpactEvent& 
                     material = 0;
                 }
             }
-            Weapon weapon(aEvt.hitData->weapon.object ? aEvt.hitData->weapon : spaggressor->Actor_GetUnarmedWeapon());
-            if (aEvt.hitData->HasFlag(15))
+            Weapon weapon(aEvt.rHitDescription->weapon.object ? aEvt.rHitDescription->weapon : spaggressor->Actor_GetUnarmedWeapon());
+            if (aEvt.rHitDescription->HasFlag(15))
             {
                 auto shield = spaggressor->Actor_GetCurrentShield();
                 impactSet = shield.object ? bashImpact(shield) : bashImpact(weapon);
@@ -336,39 +336,39 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCombatImpactEvent& 
             else
                 impactSet = weaponImpact(weapon);
         }
-        else if (aEvt.hitData->HasFlag(15))
+        else if (aEvt.rHitDescription->HasFlag(15))
         {
             auto melee = sptarget->Actor_GetCurrentMeleeAttackWeapon();
-            if (aEvt.hitData->HasFlag(16) && melee.object)
+            if (aEvt.rHitDescription->HasFlag(16) && melee.object)
                 material = blockMaterial(melee);
             else
-                material = Actor_GetBloodImpactMaterial(sptarget.actor, aEvt.hitData->damagedLimb);
+                material = Actor_GetBloodImpactMaterial(sptarget.actor, aEvt.rHitDescription->eDamageLimb);
             auto shield = spaggressor->Actor_GetCurrentShield();
             if (shield.object)
             {
                 const BGSBlockBashData* bash = blockData(shield);
                 if (bash)
-                    impactSet = bash->impactDataSet;
+                    impactSet = bash->pBlockBashImpactDataSet;
             }
             else
             {
-                Weapon weapon(aEvt.hitData->weapon.object
-                                  ? aEvt.hitData->weapon
+                Weapon weapon(aEvt.rHitDescription->weapon.object
+                                  ? aEvt.rHitDescription->weapon
                                   : spaggressor->Actor_GetCurrentWeapon(spaggressor->Actor_GetWeaponEquipIndex(nullptr)));
                 if (weapon.object)
                 {
                     const BGSBlockBashData* bash = blockData(weapon);
                     if (bash)
-                        impactSet = bash->impactDataSet;
+                        impactSet = bash->pBlockBashImpactDataSet;
                 }
             }
         }
         else
         {
-            material = Actor_GetBloodImpactMaterial(sptarget.actor, aEvt.hitData->damagedLimb);
-            Weapon weapon(aEvt.hitData->weapon.object ? aEvt.hitData->weapon : spaggressor->Actor_GetUnarmedWeapon());
+            material = Actor_GetBloodImpactMaterial(sptarget.actor, aEvt.rHitDescription->eDamageLimb);
+            Weapon weapon(aEvt.rHitDescription->weapon.object ? aEvt.rHitDescription->weapon : spaggressor->Actor_GetUnarmedWeapon());
             unsigned char type = static_cast<TESObjectWEAP*>(weapon.object)->weaponType;
-            if ((type == 7 || type == 9) && !aEvt.hitData->ammo)
+            if ((type == 7 || type == 9) && !aEvt.rHitDescription->pAmmo)
                 impactSet = bashImpact(weapon);
             else
                 impactSet = weaponImpact(weapon);
@@ -379,7 +379,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSCombatImpactEvent& 
             if (impact)
             {
                 bool second = sptarget.actor == TESObjectREFR_pPlayerRefr && impact->sound2;
-                NiPoint3 hitLocation(aEvt.hitData->hitLocation);
+                NiPoint3 hitLocation(aEvt.rHitDescription->hitLocation);
                 ImpactSoundDebugData debugData;
                 PlayImpactDataSounds(ImpactSoundData(*impact, hitLocation, second), debugData);
             }
@@ -557,15 +557,15 @@ protected:
 template <class T>
 class BSTListNode {
 public:
-    BSTListNode* next;
-    BSTListNode* previous;
-    T value;
+    BSTListNode* pNext;
+    BSTListNode* pPrev;
+    T Data;
 
     void Unlink() {
-        previous->next = next;
-        next->previous = previous;
-        previous = nullptr;
-        next = nullptr;
+        pPrev->pNext = pNext;
+        pNext->pPrev = pPrev;
+        pPrev = nullptr;
+        pNext = nullptr;
     }
 };
 
@@ -578,7 +578,7 @@ public:
     public:
         explicit Iterator(Node* node) : node(node) {}
         bool operator!=(const Iterator& other) const { return node != other.node; }
-        const T& operator*() const { return node->value; }
+        const T& operator*() const { return node->Data; }
         ~Iterator() {}
 
     private:
@@ -586,19 +586,19 @@ public:
         Node* node;
     };
 
-    Iterator begin() const { return Iterator(sentinel ? sentinel->next : nullptr); }
-    Iterator end() const { return Iterator(sentinel); }
+    Iterator begin() const { return Iterator(pList ? pList->pNext : nullptr); }
+    Iterator end() const { return Iterator(pList); }
 
     Iterator erase(Iterator position) {
         Node* node = position.node;
-        Node* next = node->next;
+        Node* next = node->pNext;
         node->Unlink();
         MemoryManager::GetSingleton()->Deallocate(node, false);
         return Iterator(next);
     }
 
 private:
-    Node* sentinel;
+    Node* pList;
 };
 
 class BGSImpactManager {
@@ -613,15 +613,15 @@ private:
     };
 
     unsigned char managerState[0x20];
-    BSTList<CollisionSoundHistoryItem, BSTListHeapAllocator> collisionSoundHistory;
+    BSTList<CollisionSoundHistoryItem, BSTListHeapAllocator> CollisionSoundHistory;
 };
 
 // src: PC_PDB_2019 0x140d1a050
 void BGSImpactManager::CleanCollisionSoundHistory(unsigned __int64 auiCurrentTime) {
-    auto item = collisionSoundHistory.begin();
-    while (item != collisionSoundHistory.end() &&
+    auto item = CollisionSoundHistory.begin();
+    while (item != CollisionSoundHistory.end() &&
            auiCurrentTime - (*item).timestamp > static_cast<unsigned int>(iCollisionSoundTimeDelta.uValue.i))
-        item = collisionSoundHistory.erase(item);
+        item = CollisionSoundHistory.erase(item);
 }
 }   // namespace ns_BGSImpactManager_CleanCollisionSoundHistory
 
@@ -884,7 +884,7 @@ public:
     void Disable();
 
     BSTArrayHeapAllocator DebugDataAlloc;  // 0
-    uint32_t DebugDataSize;                // 0x10 (BSTArray size)
+    uint32_t DebugData_iSize;                // 0x10 (BSTArray size)
     uint32_t pad14;
     BSSpinLock DebugDataLock;              // 0x18
     uint32_t uiTrackerIndex;               // 0x20
@@ -905,7 +905,7 @@ void BGSImpactManager::ImpactDebugDataManager::Disable()
         if (DebugDataAlloc.data)
         {
             DebugDataAlloc.Deallocate();
-            DebugDataSize = 0;
+            DebugData_iSize = 0;
         }
     }
     DebugDataLock.Unlock();

@@ -15,7 +15,7 @@ class BSFixedString
 public:
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 // src: PC_PDB_2019 (BSCRC32)
@@ -30,9 +30,9 @@ class BGSMovementType;
 // src: PC_PDB_2019 (BSTScatterTableEntry<BSFixedString, BGSMovementType*>)
 struct MovementTypeMapEntry
 {
-    BSFixedString key;
-    BGSMovementType* value;
-    MovementTypeMapEntry* next;
+    BSFixedString Key;
+    BGSMovementType* Value;
+    MovementTypeMapEntry* pNext;
 };
 
 // src: PC_PDB_2019 (BSTScatterTableKernel<BSFixedString, BGSMovementType*, ...>, reduced)
@@ -49,7 +49,7 @@ struct MovementTypeMap
     bool erase(const BSFixedString& key)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, (unsigned __int64)key.data, 0);
+        BSCRC32::GenerateCRC(hash, (unsigned __int64)key.pData, 0);
         AlwaysMatchFunctor functor;
         return BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType_(entries, hash, key, functor);
     }

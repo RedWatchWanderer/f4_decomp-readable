@@ -522,11 +522,11 @@ class hknpShapeCollectorWithInplaceTriangle : public hknpShapeCollector
 {
   public:
     hknpShapeCollectorWithInplaceTriangle()
-        : hknpShapeCollector(m_inplaceTriangle.getTriangleShape()), m_inplaceTriangle(0.01f)
+        : hknpShapeCollector(m_inplaceTriangleShape.getTriangleShape()), m_inplaceTriangleShape(0.01f)
     {
     }
 
-    hknpInplaceTriangleShape m_inplaceTriangle; // 0xc50
+    hknpInplaceTriangleShape m_inplaceTriangleShape; // 0xc50
 };
 
 // src: PC_PDB_2019 (hknpBody, 0x90 bytes)
@@ -539,7 +539,7 @@ class hknpBody
     hkUint32 m_flags;               // 0x40
     hkUint32 m_collisionFilterInfo; // 0x44
     const hknpShape *m_shape;       // 0x48
-    hkUint64 unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88;
+    hkUint64 unk50, unk58, unk60, unk68, unk70, unk78, m_motionToBodyRotation, m_userData;
 };
 
 
@@ -634,7 +634,7 @@ class hknpCharacterContext : public hkReferencedObject
   public:
     hknpCharacterState::hknpCharacterStateType getState() const;
 
-    hkUint64 unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
+    hkUint64 unk10, m_stateManager, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
 };
 
 // src: PC_PDB_2019 (hknpCharacterProxy::Contact, 0x40 bytes)
@@ -741,9 +741,9 @@ class bhkCharacterController
 
   public:
     hkUint64 unk008;
-    hkUint64 unk010;
+    hkUint64 m_pkSceneObject;
     hkUint64 unk018;
-    hkUint64 unk020;
+    hkUint64 spSystem;
     hkUint64 unk028;
     hkUint64 unk030;
     hkUint64 unk038;
@@ -801,8 +801,8 @@ class bhkCharacterController
     bhkICharOrientationController *pOrientationCtrl; // 268
     hkUint64 unk270;
     hkUint64 unk278;
-    hkVector4f unk280;
-    hkVector4f unk290;            // SurfaceInfo
+    hkVector4f SurfaceInfo_m_surfaceNormal;
+    hkVector4f SurfaceInfo_m_surfaceVelocity;            // SurfaceInfo
     hknpCharacterContext Context; // 2a0
     hkUint32 iFlags;              // 300
     hkUint32 eWantState;          // 304
@@ -842,16 +842,16 @@ class bhkCharacterController
     hkUint64 unk3b0;
     hkUint64 unk3b8;
     hkUint64 unk3c0;
-    hkUint64 unk3c8;
+    hkUint64 BumpedBodyIdExpirationM_pTerminator;
     hkUint64 unk3d0;
-    hkUint64 unk3d8;
+    hkUint64 BumpedBodyIdExpirationM_pTable;
     void *pUserData; // 3e0
     hkUint64 unk3e8;
     hkUint64 unk3f0;
     hkUint64 unk3f8;
-    hkUint64 unk400;
+    hkUint64 DamageImpacts_pTerminator;
     hkUint64 unk408;
-    hkUint64 unk410;
+    hkUint64 DamageImpacts_pTable;
     float fMaxSlope; // 418
     hkUint32 eSupportMaterial;
     hkUint32 eSupportLayer;

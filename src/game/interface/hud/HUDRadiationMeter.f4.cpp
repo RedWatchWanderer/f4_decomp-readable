@@ -21,17 +21,17 @@ public:
     GFxValue& Storage() throw() { return *this; }
 
 private:
-    GFxObjectInterface* interface;
-    uint32_t type;
-    bool IsManaged() const { return (type >> 6) & 1; }
-    void* object;
+    GFxObjectInterface* pObjectInterface;
+    uint32_t Type;
+    bool IsManaged() const { return (Type >> 6) & 1; }
+    void* mValue;
 };
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(GFxObjectInterface*, GFxValue*, void*) throw();
 
 inline GFxValue::~GFxValue() throw() {
     if (IsManaged())
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(interface, this, object);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
 }
 
 GFxValue* BSGFxObject_GetMember(GFxValue*, GFxValue&, const char*) throw();
@@ -78,8 +78,8 @@ public:
     virtual void ProcessEvent();
 
 protected:
-    unsigned char effects[0x38];
-    DisplayChildren children;
+    unsigned char ShaderFX[0x38];
+    DisplayChildren ShaderFXObjectsA;
     void* effectOwner;
 };
 
@@ -99,8 +99,8 @@ public:
     }
 
 protected:
-    unsigned char effects[0x38];
-    DisplayChildren children;
+    unsigned char ShaderFX[0x38];
+    DisplayChildren ShaderFXObjectsA;
     unsigned char meterState[0x50];
 };
 
@@ -122,28 +122,28 @@ public:
     virtual void ProcessEvent();
 
 private:
-    DisplayTarget radiationValue;
-    DisplayTarget radiationLabel;
-    DisplayTarget radiationIcon;
-    unsigned char valueState[0x10];
-    void* currentValue;
+    DisplayTarget RadsNumber_tf;
+    DisplayTarget RADS_tf;
+    DisplayTarget RadsIcon_mc;
+    unsigned char CurrentRadsText_pMemberString[0x10];
+    void* CurrentRadsText_pString;
     uint32_t displayState;
-    BSTValueEventSink<CurrentRadsDisplayMagnitude> radiationEvents;
+    BSTValueEventSink<CurrentRadsDisplayMagnitude> RadsCount;
     BSTValueEventSink<ShowingWideSubtitleEvent> subtitleEvents;
 };
 
 HUDRadiationMeter::HUDRadiationMeter(const GFxValue& arFlashObject, void* apMemberName)
     : HUDMeterBase(arFlashObject, apMemberName),
-      radiationValue(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "RadsNumber_tf")),
-      radiationLabel(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "RADS_tf")),
-      radiationIcon(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "RadsIcon_mc")),
-      currentValue(0), displayState(0) {
+      RadsNumber_tf(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "RadsNumber_tf")),
+      RADS_tf(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "RADS_tf")),
+      RadsIcon_mc(*BSGFxObject_GetMember(&value, GFxValue().Storage(), "RadsIcon_mc")),
+      CurrentRadsText_pString(0), displayState(0) {
     HUDComponentBase_SetDisplayWarningColor(this, true);
-    children.Add(&radiationValue);
-    children.Add(&radiationLabel);
-    children.Add(&radiationIcon);
-    BSGFxDisplayObject_SetText(&radiationLabel, "$RADS");
-    BSGFxDisplayObject_SetText(&radiationValue, " ");
+    ShaderFXObjectsA.Add(&RadsNumber_tf);
+    ShaderFXObjectsA.Add(&RADS_tf);
+    ShaderFXObjectsA.Add(&RadsIcon_mc);
+    BSGFxDisplayObject_SetText(&RADS_tf, "$RADS");
+    BSGFxDisplayObject_SetText(&RadsNumber_tf, " ");
 }
 }   // namespace ns_HUDRadiationMeter_ctor
 
@@ -157,19 +157,19 @@ struct LockGuard {
 
 template <class T>
 struct BSTOptional {
-    T m_value;
-    bool m_hasValue;
+    T AlignedBuffer;
+    bool hasValue;
 
-    BSTOptional() : m_hasValue(false) {}
-    BSTOptional(const BSTOptional& a_rhs) : m_hasValue(false) {
-        if (a_rhs.m_hasValue) {
-            m_value = a_rhs.m_value;
-            m_hasValue = true;
+    BSTOptional() : hasValue(false) {}
+    BSTOptional(const BSTOptional& a_rhs) : hasValue(false) {
+        if (a_rhs.hasValue) {
+            AlignedBuffer = a_rhs.AlignedBuffer;
+            hasValue = true;
         }
     }
     void Reset() {
-        if (m_hasValue) {
-            m_hasValue = false;
+        if (hasValue) {
+            hasValue = false;
         }
     }
 };
@@ -177,23 +177,23 @@ struct BSTOptional {
 extern uint32_t uRadCounterFadeInDurationMS_uValue_str;
 extern uint32_t uRadCounterFadeOutDurationMS_uValue_str;
 
-struct RadState {
-    BSTOptional<float> rad;
-    bool flag;
+struct BSTValueEventSink_CurrentRadsDisplayMagnitude_BSTEventValueData {
+    BSTOptional<float> OptionalValue;
+    bool EventReceived;
 };
 
 class HUDRadiationMeter {
 public:
     uint64_t unk00[0xe8 / 8];
-    float m_unkE8;
+    float fFadePerSecond;
     uint32_t eFadeState;
     uint64_t unkF0[(0x330 - 0xf0) / 8];
-    BSTOptional<float> m_rad;
-    bool m_flag;
+    BSTOptional<float> RadsCount_EventDataStruct_OptionalValue;
+    bool RadsCount_EventDataStruct_EventReceived;
     uint8_t unk339;
     uint8_t unk33a;
     uint8_t unk33b;
-    BSSpinLock m_lock;
+    BSSpinLock RadsCount_DataLock;
 
     void HUDComponentBase_EnableWidgetDisplay();
     void HUDComponentBase_DisableWidgetDisplay();
@@ -202,31 +202,31 @@ public:
 private:
     void OnDamagedByRadiation(float a_rad);
 
-    RadState ReadAndClear() {
-        LockGuard guard(&m_lock);
-        RadState res;
-        if (m_rad.m_hasValue) {
-            res.rad.m_value = m_rad.m_value;
-            res.rad.m_hasValue = true;
+    BSTValueEventSink_CurrentRadsDisplayMagnitude_BSTEventValueData ReadAndClear() {
+        LockGuard guard(&RadsCount_DataLock);
+        BSTValueEventSink_CurrentRadsDisplayMagnitude_BSTEventValueData res;
+        if (RadsCount_EventDataStruct_OptionalValue.hasValue) {
+            res.OptionalValue.AlignedBuffer = RadsCount_EventDataStruct_OptionalValue.AlignedBuffer;
+            res.OptionalValue.hasValue = true;
         }
-        res.flag = m_flag;
-        m_flag = false;
-        m_rad.Reset();
+        res.EventReceived = RadsCount_EventDataStruct_EventReceived;
+        RadsCount_EventDataStruct_EventReceived = false;
+        RadsCount_EventDataStruct_OptionalValue.Reset();
         return res;
     }
 };
 
 void HUDRadiationMeter::Update() {
-    RadState radsCountEvent = ReadAndClear();
-    if (radsCountEvent.flag) {
-        if (radsCountEvent.rad.m_hasValue) {
-            if (radsCountEvent.rad.m_value > 0.0f) {
-                m_unkE8 = 100000.0f / static_cast<float>(uRadCounterFadeInDurationMS_uValue_str);
+    BSTValueEventSink_CurrentRadsDisplayMagnitude_BSTEventValueData radsCountEvent = ReadAndClear();
+    if (radsCountEvent.EventReceived) {
+        if (radsCountEvent.OptionalValue.hasValue) {
+            if (radsCountEvent.OptionalValue.AlignedBuffer > 0.0f) {
+                fFadePerSecond = 100000.0f / static_cast<float>(uRadCounterFadeInDurationMS_uValue_str);
                 HUDComponentBase_EnableWidgetDisplay();
-                OnDamagedByRadiation(radsCountEvent.rad.m_value);
+                OnDamagedByRadiation(radsCountEvent.OptionalValue.AlignedBuffer);
             }
         } else {
-            m_unkE8 = 100000.0f / static_cast<float>(uRadCounterFadeOutDurationMS_uValue_str);
+            fFadePerSecond = 100000.0f / static_cast<float>(uRadCounterFadeOutDurationMS_uValue_str);
             HUDComponentBase_DisableWidgetDisplay();
         }
     }

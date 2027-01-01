@@ -99,37 +99,37 @@ public:
 };
 
 template <class T> struct BSTOptional {
-  BSTOptional(const BSTOptional &o) throw() : engaged(false) {
-    if (o.engaged) {
-      new (storage) T(*reinterpret_cast<const T *>(o.storage));
-      engaged = true;
+  BSTOptional(const BSTOptional &o) throw() : hasValue(false) {
+    if (o.hasValue) {
+      new (AlignedBuffer) T(*reinterpret_cast<const T *>(o.AlignedBuffer));
+      hasValue = true;
     }
   }
   ~BSTOptional() throw() {
-    if (engaged)
-      reinterpret_cast<T *>(storage)->~T();
+    if (hasValue)
+      reinterpret_cast<T *>(AlignedBuffer)->~T();
   }
-  T *operator->() throw() { return reinterpret_cast<T *>(storage); }
-  __declspec(align(8)) char storage[sizeof(T)];
-  bool engaged;
+  T *operator->() throw() { return reinterpret_cast<T *>(AlignedBuffer); }
+  __declspec(align(8)) char AlignedBuffer[sizeof(T)];
+  bool hasValue;
 };
 
 template <class T> struct BSTValueEventSinkData {
-  BSTOptional<T> value;
-  bool changed;
+  BSTOptional<T> OptionalValue;
+  bool EventReceived;
 };
 
 struct HUDQuestVaultBoySwfName;
 template <class E> class BSTValueEventSink : public BSTEventSink<E> {
 public:
   __forceinline BSTValueEventSinkData<BSFixedString> ConsumeData() throw() {
-    BSAutoLock<BSSpinLock> locker(lock);
-    BSTValueEventSinkData<BSFixedString> copy(data);
-    data.changed = false;
+    BSAutoLock<BSSpinLock> locker(DataLock);
+    BSTValueEventSinkData<BSFixedString> copy(EventDataStruct);
+    EventDataStruct.EventReceived = false;
     return copy;
   }
-  BSTValueEventSinkData<BSFixedString> data;
-  BSSpinLock lock;
+  BSTValueEventSinkData<BSFixedString> EventDataStruct;
+  BSSpinLock DataLock;
 };
 
 class BSGFxObject {
@@ -169,11 +169,11 @@ protected:
 // src: PC_PDB_2019 0x140a83c50
 void HUDQuestVaultBoy::UpdateDisplayObject() {
   BSTValueEventSinkData<BSFixedString> swfName(QuestVaultBoySwfName.ConsumeData());
-  if (swfName.changed) {
-    bool bHasName = swfName.value.engaged;
+  if (swfName.EventReceived) {
+    bool bHasName = swfName.OptionalValue.hasValue;
     if (bHasName) {
       Scaleform::GFx::Value arg(6);
-      arg.mValue = swfName.value->QString();
+      arg.mValue = swfName.OptionalValue->QString();
       Invoke("SWFLoad", 0, &arg, 1);
     }
     QueueUnloadSwfAfterFadeOut = !bHasName;
@@ -426,12 +426,12 @@ public:
     BSGFxObject ObjectiveDataV;
     BSGFxObject ShownObjectivesV;
     BSGFxObject ObjectiveItemPoolV;
-    BSTValueEventSource<CanDisplayNextHUDObjective> CanDisplayNextSource;
-    BSTValueEventSource<ObjectivesInWayOfXP> ObjectivesInWaySource;
-    BSTValueEventSink<HUDObjectiveDisplayEvent> ObjectiveDisplaySink;
-    BSTValueEventSink<ShowingExperienceEvent> ShowingExperienceSink;
-    BSTSmallArray8<BSGFxShaderFXTarget*> PoolTargets;
-    bool bUnknown268;
+    BSTValueEventSource<CanDisplayNextHUDObjective> CanShowNextObjective;
+    BSTValueEventSource<ObjectivesInWayOfXP> BlockingXPArea;
+    BSTValueEventSink<HUDObjectiveDisplayEvent> CurrentObjective;
+    BSTValueEventSink<ShowingExperienceEvent> ShowingExperience;
+    BSTSmallArray8<BSGFxShaderFXTarget*> ObjectiveItemFXTargetsA;
+    bool QueueClearObjectivesAfterFadeOut;
 };
 
 HUDObjectiveUpdates::HUDObjectiveUpdates(const Scaleform::GFx::Value& arFlashObject, const char* apMemberName)
@@ -439,20 +439,20 @@ HUDObjectiveUpdates::HUDObjectiveUpdates(const Scaleform::GFx::Value& arFlashObj
     , ObjectiveDataV(GetMember("ObjectiveDataV"))
     , ShownObjectivesV(GetMember("ShownObjectivesV"))
     , ObjectiveItemPoolV(GetMember("ObjectiveItemPoolV"))
-    , CanDisplayNextSource(CanDisplayNextHUDObjective(false))
-    , ObjectivesInWaySource(ObjectivesInWayOfXP(false))
-    , ObjectiveDisplaySink()
-    , ShowingExperienceSink()
-    , PoolTargets()
-    , bUnknown268(false)
+    , CanShowNextObjective(CanDisplayNextHUDObjective(false))
+    , BlockingXPArea(ObjectivesInWayOfXP(false))
+    , CurrentObjective()
+    , ShowingExperience()
+    , ObjectiveItemFXTargetsA()
+    , QueueClearObjectivesAfterFadeOut(false)
 {
     fDuration = fQuestFadePerSecond_uValue_str;
     uint32_t uiCount = ObjectiveItemPoolV.GetArraySize();
     for (uint32_t i = 0; i < uiCount; ++i) {
         Scaleform::GFx::Value gfxClip = ObjectiveItemPoolV.GetElement(i);
         BSGFxShaderFXTarget* pTarget = new BSGFxShaderFXTarget(gfxClip);
-        PoolTargets.push_back(pTarget);
-        BSGFxShaderFXTarget* pObj = PoolTargets.back();
+        ObjectiveItemFXTargetsA.push_back(pTarget);
+        BSGFxShaderFXTarget* pObj = ObjectiveItemFXTargetsA.back();
         ShaderFXObjects.push_back(pObj);
     }
 }
@@ -880,7 +880,7 @@ public:
     void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
 
     uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;  // +90
     uint8_t padA8[0x8];
 };
 
@@ -1023,22 +1023,22 @@ class BSTOptional {
 public:
     BSTOptional(const BSTOptional& other) : hasValue(false) {
         if (other.hasValue) {
-            new (&storage) T(other.Get());
+            new (&AlignedBuffer) T(other.Get());
             hasValue = true;
         }
     }
 
     ~BSTOptional() {
         if (hasValue) {
-            reinterpret_cast<T*>(&storage)->~T();
+            reinterpret_cast<T*>(&AlignedBuffer)->~T();
         }
     }
 
     bool HasValue() const { return hasValue; }
-    const T& Get() const { return *reinterpret_cast<const T*>(&storage); }
+    const T& Get() const { return *reinterpret_cast<const T*>(&AlignedBuffer); }
 
 private:
-    typename std::aligned_storage<sizeof(T), __alignof(T)>::type storage;
+    typename std::aligned_storage<sizeof(T), __alignof(T)>::type AlignedBuffer;
     bool hasValue;
 };
 
@@ -1052,21 +1052,21 @@ class BSTValueEventSink {
 public:
     class BSTEventValueData {
     public:
-        BSTOptional<typename Event::ValueType> value;
-        bool eventReceived;
+        BSTOptional<typename Event::ValueType> OptionalValue;
+        bool EventReceived;
     };
 
     BSTEventValueData CopyEventData() {
-        BSAutoLock<BSSpinLock> guard(lock);
-        BSTEventValueData snapshot = eventData;
-        eventData.eventReceived = false;
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        BSTEventValueData snapshot = EventDataStruct;
+        EventDataStruct.EventReceived = false;
         return snapshot;
     }
 
 private:
     void* vtable;
-    BSTEventValueData eventData;
-    BSSpinLock lock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 namespace Scaleform {
@@ -1080,20 +1080,20 @@ class Value {
 class HUDQuestUpdates : public HUDComponentBase {
     void UpdateDisplayObject() override;
 
-    BSTValueEventSink<HUDNotificationDisplayEvent> notification;
+    BSTValueEventSink<HUDNotificationDisplayEvent> QuestUpdateDisplayData;
     BSGFxDisplayObject titleText;
     Scaleform::GFx::Value descriptionText;
 };
 
 // src: PC_PDB_2019 0x140a84960
 void HUDQuestUpdates::UpdateDisplayObject() {
-    const auto eventCopy = notification.CopyEventData();
-    if (eventCopy.eventReceived) {
-        const bool hasNotification = eventCopy.value.HasValue();
+    const auto eventCopy = QuestUpdateDisplayData.CopyEventData();
+    if (eventCopy.EventReceived) {
+        const bool hasNotification = eventCopy.OptionalValue.HasValue();
         SetWidgetDisplayEnabled(hasNotification);
         if (hasNotification) {
-            titleText.SetText(eventCopy.value.Get().title.QString());
-            UIUtils::SetText(descriptionText, eventCopy.value.Get().description.QString(), false, true);
+            titleText.SetText(eventCopy.OptionalValue.Get().title.QString());
+            UIUtils::SetText(descriptionText, eventCopy.OptionalValue.Get().description.QString(), false, true);
         }
     }
     HUDComponentBase::UpdateDisplayObject();
@@ -1180,8 +1180,8 @@ public:
 
     ~BSTValueEventSink();
 
-    BSTEventValueData eventData;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // Stops listening to the global source; the held value goes with the object.  src: modding community (Buffout 4 PDB)
@@ -1481,17 +1481,17 @@ void* BSTValueEventSink_HUDObjectiveDisplayEvent_scalar_deleting_dtor(BSTValueEv
 
 // @f4 0x140a89470  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_CanDisplayNextHUDObjective_SetValueIfDifferent {
-struct LockedValue
+struct BSTValueEventSource_CanDisplayNextHUDObjective
 {
     char field_0[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
-void BSTValueEventSource_CanDisplayNextHUDObjective_BroadcastEvent(LockedValue* object);
+void BSTValueEventSource_CanDisplayNextHUDObjective_BroadcastEvent(BSTValueEventSource_CanDisplayNextHUDObjective* object);
 
 struct SpinLockGuard
 {
@@ -1509,19 +1509,19 @@ struct SpinLockGuard
     }
 };
 
-inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValue)
+inline bool Matches(const BSTValueEventSource_CanDisplayNextHUDObjective* object, uint8_t hasValue, uint8_t newValue)
 {
-    return hasValue != 0 && object->value == newValue ? 1 : 0;
+    return hasValue != 0 && object->OptionalValue_AlignedBuffer == newValue ? 1 : 0;
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_CanDisplayNextHUDObjective_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
+bool BSTValueEventSource_CanDisplayNextHUDObjective_SetValueIfDifferent(BSTValueEventSource_CanDisplayNextHUDObjective* object, const uint8_t* arValue)
 {
-    SpinLockGuard guard(&object->lock);
+    SpinLockGuard guard(&object->DataLock);
     uint8_t hadValue = object->hasValue;
     bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *arValue;
+        object->OptionalValue_AlignedBuffer = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_CanDisplayNextHUDObjective_BroadcastEvent(object);
@@ -1532,17 +1532,17 @@ bool BSTValueEventSource_CanDisplayNextHUDObjective_SetValueIfDifferent(LockedVa
 
 // @f4 0x140a89520  bscore/BSTValueEvent.h:353
 namespace ns_BSTValueEventSource_ObjectivesInWayOfXP_SetValueIfDifferent {
-struct LockedValue
+struct BSTValueEventSource_ObjectivesInWayOfXP
 {
     char field_0[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
-void BSTValueEventSource_ObjectivesInWayOfXP_BroadcastEvent(LockedValue* object);
+void BSTValueEventSource_ObjectivesInWayOfXP_BroadcastEvent(BSTValueEventSource_ObjectivesInWayOfXP* object);
 
 struct SpinLockGuard
 {
@@ -1560,19 +1560,19 @@ struct SpinLockGuard
     }
 };
 
-inline bool Matches(const LockedValue* object, uint8_t hasValue, uint8_t newValue)
+inline bool Matches(const BSTValueEventSource_ObjectivesInWayOfXP* object, uint8_t hasValue, uint8_t newValue)
 {
-    return hasValue != 0 && object->value == newValue ? 1 : 0;
+    return hasValue != 0 && object->OptionalValue_AlignedBuffer == newValue ? 1 : 0;
 }
 
 // Sets a cached byte under its lock; returns whether the value changed.
-bool BSTValueEventSource_ObjectivesInWayOfXP_SetValueIfDifferent(LockedValue* object, const uint8_t* arValue)
+bool BSTValueEventSource_ObjectivesInWayOfXP_SetValueIfDifferent(BSTValueEventSource_ObjectivesInWayOfXP* object, const uint8_t* arValue)
 {
-    SpinLockGuard guard(&object->lock);
+    SpinLockGuard guard(&object->DataLock);
     uint8_t hadValue = object->hasValue;
     bool changed = !Matches(object, hadValue, *arValue);
     if (changed) {
-        object->value = *arValue;
+        object->OptionalValue_AlignedBuffer = *arValue;
         if (!hadValue)
             object->hasValue = 1;
         BSTValueEventSource_ObjectivesInWayOfXP_BroadcastEvent(object);

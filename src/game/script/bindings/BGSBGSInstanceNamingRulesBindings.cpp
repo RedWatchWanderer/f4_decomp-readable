@@ -206,16 +206,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Message;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_char_ctor_BGSBGSInstanceNamingRulesBindings(CachedErrorMessageImpl* object, void* aMessage)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aMessage;
+    object->Message = aMessage;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_ctor_BGSBGSInstanceNamingRulesBindings
@@ -227,7 +227,7 @@ struct BSFixedString {
     char unknown000[1];
 };
 
-struct Holder {
+struct BSScript_Internal_CachedErrorMessageImpl_char_ptr {
     char unknown000[0x10];
     BSFixedString member;
 
@@ -235,10 +235,10 @@ struct Holder {
 };
 
 void BSFixedString_dtor(BSFixedString* member);
-void BSScript_ICachedErrorMessage_dtor(Holder* holder);
+void BSScript_ICachedErrorMessage_dtor(BSScript_Internal_CachedErrorMessageImpl_char_ptr* holder);
 
 // Tears down the member, then the object itself.
-void Holder::BSScript_Internal_CachedErrorMessageImpl_char_dtor_BGSBGSInstanceNamingRulesBindings()
+void BSScript_Internal_CachedErrorMessageImpl_char_ptr::BSScript_Internal_CachedErrorMessageImpl_char_dtor_BGSBGSInstanceNamingRulesBindings()
 {
     BSFixedString_dtor(&member);
     BSScript_ICachedErrorMessage_dtor(this);
@@ -254,21 +254,21 @@ void MemoryManager_UpdateInitState(void* manager, int* initState);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
-struct LocalCachedErrorMessageImpl {
+struct BSScript_Internal_CachedErrorMessageImpl_char_ptr {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Message;
+    void* sCachedValue;
 
-    LocalCachedErrorMessageImpl* ScalarDeletingDestructor(uint32_t flags);
+    BSScript_Internal_CachedErrorMessageImpl_char_ptr* ScalarDeletingDestructor(uint32_t flags);
 };
 
 void BSFixedString_dtor(void** str);                            // BSFixedString destructor
-void BSScript_ICachedErrorMessage_dtor(LocalCachedErrorMessageImpl* error); // ErrorMessage base destructor
+void BSScript_ICachedErrorMessage_dtor(BSScript_Internal_CachedErrorMessageImpl_char_ptr* error); // ErrorMessage base destructor
 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
-LocalCachedErrorMessageImpl* LocalCachedErrorMessageImpl::ScalarDeletingDestructor(uint32_t flags)
+BSScript_Internal_CachedErrorMessageImpl_char_ptr* BSScript_Internal_CachedErrorMessageImpl_char_ptr::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -323,10 +323,10 @@ public:
 
     union D
     {
-        D() : complexTypeInfo(0) {}
+        D() : uData(0) {}
 
         uint32_t rawType;
-        void* complexTypeInfo;
+        void* uData;
     } data;
 };
 
@@ -337,25 +337,25 @@ void BSScript_Variable_Cleanup(Variable* variable);                          // 
 class Variable
 {
 public:
-    Variable() : varType(0) { value.p = 0; }
-    Variable(const Variable& source) : varType(0) { value.p = 0; BSScript_Variable_Assign(this, &source); }
+    Variable() : VarType(0) { uiValue.p = 0; }
+    Variable(const Variable& source) : VarType(0) { uiValue.p = 0; BSScript_Variable_Assign(this, &source); }
     ~Variable() { BSScript_Variable_Cleanup(this); }
 
     void Swap(Variable& other)
     {
-        TypeInfo type = varType;
-        varType = other.varType;
-        other.varType = type;
-        void* p = value.p;
-        value.p = other.value.p;
-        other.value.p = p;
+        TypeInfo type = VarType;
+        VarType = other.VarType;
+        other.VarType = type;
+        void* p = uiValue.p;
+        uiValue.p = other.uiValue.p;
+        other.uiValue.p = p;
     }
 
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         void* p;
-    } value;
+    } uiValue;
 };
 
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;   // guard bit of the empty value
@@ -547,15 +547,15 @@ struct StackFrame
 {
     void* BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(uint32_t a_index, uint32_t a_flags, void* a_arg);
 
-    ElementStore* store;
+    ElementStore* rkParent;
     unsigned char pad08[0x30];
-    uint32_t count;
+    uint32_t uiSize;
 };
 
 void* StackFrame::BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(uint32_t auiIndex, uint32_t auiPageHint, void* arVM)
 {
-    if (auiIndex < count) {
-        return BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(BSScript_Stack_GetStackFrameVariable(store, this, auiIndex, auiPageHint), arVM);
+    if (auiIndex < uiSize) {
+        return BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint), arVM);
     }
     return 0;
 }
@@ -565,13 +565,13 @@ void* StackFrame::BSScript_TypeTraits_BGSInstanceNamingRules_GetFromStackFrame(u
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
 bool BSScript_NativeFunction1_HasStub_BGSInstanceNamingRules(Attached12ed* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 
 // @f4 0x1412c80a0  bsscript/bsscripttypetraits.h:94
@@ -597,14 +597,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with one argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
@@ -618,15 +618,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -644,9 +644,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(arSelf, callback, p1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_BGSInstanceNamingRules_ExtractFromVariable_BGSBGSInstanceNamingRulesBindings_2(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSInstanceNamingRules(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSInstanceNamingRules, void, const BGSInstanceNamingRules*>::MarshallAndDispatch(

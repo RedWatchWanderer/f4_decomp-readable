@@ -32,8 +32,8 @@ public:
     void SetInteraction(const BSTSmartPointer<RefrInteraction>&) throw();
     bool HasType(unsigned char type) const throw();
     unsigned long long refCount;
-    BaseExtraList list;
-    mutable BSReadWriteLock lock;
+    BaseExtraList ExtraData;
+    mutable BSReadWriteLock ExtraRWLock;
 };
 
 class BSAutoReadLock {
@@ -43,8 +43,8 @@ public:
     BSReadWriteLock* pLock;
 };
 inline bool ExtraDataList::HasType(unsigned char type) const throw() {
-    BSAutoReadLock guard(lock);
-    return list.HasExtra(type);
+    BSAutoReadLock guard(ExtraRWLock);
+    return ExtraData.HasExtra(type);
 }
 
 class BSHandleRefObject : public NiRefObject {
@@ -91,12 +91,12 @@ public:
 };
 template<class T, class Policy> class BSTSmartPointer {
 public:
-    T* pObject;
-    BSTSmartPointer(T* obj = 0) : pObject(obj) {
+    T* pPtr;
+    BSTSmartPointer(T* obj = 0) : pPtr(obj) {
         if (obj) _InterlockedIncrement(&obj->uiRefCount);
     }
     void Release() {
-        T* obj = pObject;
+        T* obj = pPtr;
         if (obj && !_InterlockedDecrement(&obj->uiRefCount)) delete obj;
     }
 };
@@ -186,8 +186,8 @@ void RefrInteraction::AssignHelper(bool abEventSent) {
     if (spactor.pObject) {
         BSTSmartPointer<RefrInteraction> spold;
         if (spactor.pObject->spExtraList->HasType(0xa9)) spactor.pObject->GetInteraction(spold);
-        if (spold.pObject != this) {
-            if (spold.pObject) spold.pObject->ClearHelper(abEventSent);
+        if (spold.pPtr != this) {
+            if (spold.pPtr) spold.pPtr->ClearHelper(abEventSent);
             NiPointer<Actor> spmountActor;
             GetTargetAsActor(spmountActor);
             Actor* actor = spactor.pObject;

@@ -122,10 +122,10 @@ class TESWorldSpace;
 class TESObjectCELL : public TESForm
 {
 public:
-    bool IsInterior() const { return (cCellFlags & 1) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
 
     uint8_t pad20[0x40 - 0x20];
-    uint16_t cCellFlags;        // 40
+    uint16_t sCellFlags;        // 40
 };
 
 class TESObjectREFR : public TESForm
@@ -374,7 +374,7 @@ public:
     float GetModelBoundSize();
 
     uint8_t pad20[0xb8 - 0x20];
-    TESObjectCELL* parentCell;  // b8
+    TESObjectCELL* pParentCell;  // b8
     NiPoint3 angle;             // c0
     uint8_t padcc[0xd0 - 0xcc];
     NiPoint3 location;          // d0
@@ -424,16 +424,16 @@ public:
     int GetProcessLevel();
 
     // src: reasoned name (bit 3 of the actor's flag word, checked before using the mount entry position)
-    bool IsMountingActor() const { return (uiBoolBits >> 3) & 1; }
+    bool IsMountingActor() const { return (uiFlags >> 3) & 1; }
     // src: reasoned name (bit 1 of the actor's flag word, the actor others can mount)
-    bool IsMountable() const { return (uiBoolBits >> 1) & 1; }
+    bool IsMountable() const { return (uiFlags >> 1) & 1; }
 
     uint8_t pade8[0x128 - 0xe8];
     ActorState actorState;      // 128
     uint8_t pad130[0x300 - 0x130];
-    AIProcess* currentProcess;  // 300
+    AIProcess* pCurrentProcess;  // 300
     uint8_t pad308[0x43c - 0x308];
-    uint32_t uiBoolBits;        // 43c
+    uint32_t uiFlags;        // 43c
 };
 
 // src: PC_PDB_2019 (PACK_LOC_TYPE)
@@ -487,7 +487,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
             if (plocintcell && !plocintcell->IsInterior())
                 plocintcell = 0;
             TESWorldSpace* pactorworld = apActor->GetWorldspace();
-            TESObjectCELL* pactorintcell = apActor->parentCell;
+            TESObjectCELL* pactorintcell = apActor->pParentCell;
             bool bsamespace = false;
             bool bInteriorHit = false;
             if (pactorintcell && pactorintcell->IsInterior()) {
@@ -525,9 +525,9 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                         pRef = GetLocationReference(apActor);
                     if (!iRadius && pPackLoc) {
                         if (pRef) {
-                            if (pRef->IsFurniture() && pRef->pObjectReference && apActor->currentProcess) {
+                            if (pRef->IsFurniture() && pRef->pObjectReference && apActor->pCurrentProcess) {
                                 if (apActor->GetProcessLevel() == PROCESS_TYPE_HIGH)
-                                    loccoord = *apActor->currentProcess->GetFurnitureEntryPosition();
+                                    loccoord = *apActor->pCurrentProcess->GetFurnitureEntryPosition();
                                 iRadius = 20;
                                 bexactpos = true;
                             } else if (pRef->pObjectReference->IsHeadingMarker() || pRef->pObjectReference == pXMarker) {
@@ -537,7 +537,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                                 Actor* pact = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
                                 if (pact) {
                                     if (apActor->GetProcessLevel() == PROCESS_TYPE_HIGH && apActor->IsMountingActor() && pact->IsMountable()) {
-                                        loccoord = *apActor->currentProcess->GetActorMountEntryPosition();
+                                        loccoord = *apActor->pCurrentProcess->GetActorMountEntryPosition();
                                         iRadius = 20;
                                         bexactpos = true;
                                     } else if (pact->actorState.GetSitSleepState() == SIT_SLEEP_IS_SLEEPING) {
@@ -567,7 +567,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                         fradius = (float)iRadius;
                     else
                         fradius = 100.0f;
-                    if (bInfurniture && pRef && pRef->IsFurniture() && apActor->currentProcess) {
+                    if (bInfurniture && pRef && pRef->IsFurniture() && apActor->pCurrentProcess) {
                         const float fDX = loccoord.x - apActor->location.x;
                         const float fDY = loccoord.y - apActor->location.y;
                         if (!(sqrtf(fDX * fDX + fDY * fDY) >= 100.0f) && (esitSleepState == 3 || esitSleepState == SIT_SLEEP_IS_SLEEPING))
@@ -619,16 +619,16 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     TESWorldSpace* GetWorldspace() throw();
     char pad30[0xb8 - 0x30];
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
     char padc0[0xd0 - 0xc0];
     NiPoint3 location;
 };
 
 class BSPointerHandle {
 public:
-    BSPointerHandle(unsigned h = 0) : handle(h) {}
-    const unsigned* Raw() const { return &handle; }
-    unsigned handle;
+    BSPointerHandle(unsigned h = 0) : iBits(h) {}
+    const unsigned* Raw() const { return &iBits; }
+    unsigned iBits;
 };
 
 class Actor : public TESObjectREFR {
@@ -645,15 +645,15 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 struct SmartPtr;
 bool ResolveHandle(const unsigned*, SmartPtr&) throw();
 struct SmartPtr {
-    TESObjectREFR* p;
-    __forceinline SmartPtr(const unsigned* ahHandle) throw() : p(0) { ResolveHandle(ahHandle, *this); }
-    ~SmartPtr() throw() { if (p) p->DecRefCount(); }
+    TESObjectREFR* m_pObject;
+    __forceinline SmartPtr(const unsigned* ahHandle) throw() : m_pObject(0) { ResolveHandle(ahHandle, *this); }
+    ~SmartPtr() throw() { if (m_pObject) m_pObject->DecRefCount(); }
     void Set(TESObjectREFR* value) throw() {
-        TESObjectREFR* old = p;
+        TESObjectREFR* old = m_pObject;
         if (old != value) {
             if (value)
                 value->IncRefCount();
-            p = value;
+            m_pObject = value;
             if (old)
                 old->DecRefCount();
         }
@@ -667,11 +667,11 @@ inline bool ResolveHandle(const unsigned* ahHandle, SmartPtr& out) throw()
         unsigned age = *ahHandle & 0x3e00000;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         out.Set(static_cast<TESObjectREFR*>(entry.object));
-        if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (out.p->refCount >> 11) != index)
+        if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (out.m_pObject->refCount >> 11) != index)
             out.Set(0);
     } else
         out.Set(0);
-    return out.p != 0;
+    return out.m_pObject != 0;
 }
 
 class PackageLocation {
@@ -701,11 +701,11 @@ bool TESPackage::IsTargetAtLocation(Actor* apActor, int aiExtraRadius)
     if (!apActor)
         return false;
     SmartPtr sptargref(apActor->GetCurrentTarget().Raw());
-    TESObjectREFR* ptarget = sptargref.p;
+    TESObjectREFR* ptarget = sptargref.m_pObject;
     if (!ptarget)
         return false;
     TESWorldSpace* ptargetWorld = ptarget->GetWorldspace();
-    TESObjectCELL* ptargetCell = ptarget->parentCell;
+    TESObjectCELL* ptargetCell = ptarget->pParentCell;
     if (ptargetCell && !(ptargetCell->cellFlags & 1))
         ptargetCell = 0;
     TESWorldSpace* plocWorld = GetLocationWorld(apActor);
@@ -808,11 +808,11 @@ struct FormMethods {
 class TESFileArray;
 struct TESForm {
     FormMethods *methods;
-    TESFileArray* sourceFiles;
-    unsigned flags;
-    unsigned formID;
-    unsigned short gameFlags;
-    FormType formType;
+    TESFileArray* SourceFiles;
+    unsigned iFormFlags;
+    unsigned iFormID;
+    unsigned short sInGameFormFlags;
+    FormType cFormType;
 };
 struct TESObjectTREE : TESForm {
     char objectData[0xc8 - sizeof(TESForm)];
@@ -847,7 +847,7 @@ bool TESPackage_FormMatchesPackageObjectType(TESForm* apForm, PackageObjectType 
     bool matches = false;
     if (apForm && aeType != None) {
         bool matchesActivator = false;
-        switch (apForm->formType) {
+        switch (apForm->cFormType) {
         case FormType::Activator:
             if (aeType == Activators ||
                 (aeType == HeadtrackMarkers && apForm->methods->IsHeadtrackMarker(apForm)))

@@ -53,7 +53,7 @@ public:
     virtual void SetFollowing();
 
 private:
-    BSReadWriteLock lock;
+    BSReadWriteLock Lock;
     uint32_t eState;
     BSPathingRequest* spRequest_pPtr;
     BSPathingSolution* spPath_pPtr;
@@ -820,7 +820,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);  // BSReadWriteLock::UnlockRe
 // BSPathingRequest as this unit uses it: vftable, then the intrusive reference count.  // src: PDB 1.10.155
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    long refCount;  // +0x08
+    long uiRefCount;  // +0x08
 };
 
 // The members of MovementAgentPathFollowerVirtual this function touches.  // src: PDB 1.10.155
@@ -847,10 +847,10 @@ bool MovementAgentPathFollowerVirtual_GetCurrentRequest(MovementAgentPathFollowe
     BSPathingRequest* pPrevious = *arspRetRequest;
     if (pRequest != pPrevious) {
         if (pRequest != nullptr) {
-            _InterlockedIncrement(&pRequest->refCount);
+            _InterlockedIncrement(&pRequest->uiRefCount);
         }
         *arspRetRequest = pRequest;
-        if (pPrevious != nullptr && _InterlockedDecrement(&pPrevious->refCount) == 0) {
+        if (pPrevious != nullptr && _InterlockedDecrement(&pPrevious->uiRefCount) == 0) {
             delete pPrevious;
         }
     }
@@ -885,14 +885,14 @@ struct BSAutoReadLock
 	BSReadWriteLock* lock;
 };
 
-struct SharedHandle
+struct BSTSmartPointer_BSPathingSolution
 {
-	void* ptr;  // 00
+	void* pPtr;  // 00
 };
 
 struct HandleOut
 {
-	void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(const SharedHandle* a_source) throw();  // assign
+	void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(const BSTSmartPointer_BSPathingSolution* a_source) throw();  // assign
 };
 
 class MovementAgentPathFollowerVirtual
@@ -903,14 +903,14 @@ public:
 	uint8_t         unk00[0x10];
 	BSReadWriteLock lock;    // 10
 	uint8_t         unk18[0x10];
-	SharedHandle    handle;  // 28
+	BSTSmartPointer_BSPathingSolution    handle;  // 28
 };
 
 bool MovementAgentPathFollowerVirtual::MovementAgentPathFollowerVirtual_GetCurrentPath(HandleOut& aspRetPath)
 {
 	BSAutoReadLock guard(&lock);
 	aspRetPath.BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&handle);
-	return handle.ptr != 0;
+	return handle.pPtr != 0;
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_GetCurrentPath
 
@@ -1358,25 +1358,25 @@ void BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy(vo
 // @f4 0x142543b30  bspathfinding/BSPathingRequest.h:227
 struct Obj {
     char m_pad_0x0[0xd8];
-    unsigned m_value;
+    unsigned ActorAttributes_uiData;
 };
 
-unsigned BSPathingRequest_GetWaitIfPlayerWaits(Obj* self) { return (self->m_value >> 7) & 1; }
+unsigned BSPathingRequest_GetWaitIfPlayerWaits(Obj* self) { return (self->ActorAttributes_uiData >> 7) & 1; }
 
 // @f4 0x142543b40  bspathfinding/BSPathingActorAttributes.h:165
 struct Record
 {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
+    unsigned int fRadius;
+    unsigned int fHeight;
+    unsigned int fFloatHeight;
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
-    unsigned int unk18;
+    unsigned int uiData;
 };
 bool BSPathingActorAttributes_QFlag(const Record* record, unsigned int aeFlag)
 {
-    return (record->unk18 & aeFlag) != 0;
+    return (record->uiData & aeFlag) != 0;
 }
 
 // @f4 0x142b3d640  bscore/bscoremath.h:47

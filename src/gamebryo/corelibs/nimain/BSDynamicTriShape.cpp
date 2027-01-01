@@ -66,7 +66,7 @@ class NiObject {
 public:
     virtual void vf00();
     virtual void DeleteThis();
-    long refCount_08;
+    long m_uiRefCount;
     NiObject* Clone();
 };
 
@@ -104,11 +104,11 @@ public:
     uint16_t VertexCount;       // +0x164
     uint16_t unk166;
     uint64_t unk168;
-    uint32_t size_170;     // +0x170
+    uint32_t uiDynamicDataSize;     // +0x170
     uint32_t uiFrameCount;
-    BSSpinLock lock_178;   // +0x178
-    void* data_180;        // +0x180
-    NiObject* obj_188;     // +0x188
+    BSSpinLock DynamicDataAccessSpinLock;   // +0x178
+    void* pDynamicData;        // +0x180
+    NiObject* spSegments;     // +0x188
     void SetDynamicDataSize(uint32_t size);
     void CopyMembers(BSDynamicTriShape* dst, NiCloningProcess& proc);
 };
@@ -126,19 +126,19 @@ void BSDynamicTriShape::CopyMembers(BSDynamicTriShape* pkDest, NiCloningProcess&
     }
     pkDest->TriangleCount = TriangleCount;
     pkDest->VertexCount = VertexCount;
-    pkDest->SetDynamicDataSize(size_170);
-    lock_178.Lock(nullptr);
-    memcpy_s(pkDest->data_180, size_170, data_180, size_170);
-    lock_178.Unlock();
-    NiObject* cloned = obj_188 ? obj_188->Clone() : nullptr;
-    NiObject* cur = pkDest->obj_188;
+    pkDest->SetDynamicDataSize(uiDynamicDataSize);
+    DynamicDataAccessSpinLock.Lock(nullptr);
+    memcpy_s(pkDest->pDynamicData, uiDynamicDataSize, pDynamicData, uiDynamicDataSize);
+    DynamicDataAccessSpinLock.Unlock();
+    NiObject* cloned = spSegments ? spSegments->Clone() : nullptr;
+    NiObject* cur = pkDest->spSegments;
     if (cur != cloned) {
         if (cloned) {
-            _InterlockedIncrement(&cloned->refCount_08);
+            _InterlockedIncrement(&cloned->m_uiRefCount);
         }
-        pkDest->obj_188 = cloned;
+        pkDest->spSegments = cloned;
         if (cur) {
-            long c = _InterlockedDecrement(&cur->refCount_08);
+            long c = _InterlockedDecrement(&cur->m_uiRefCount);
             if (c == 0) {
                 cur->DeleteThis();
             }
@@ -163,9 +163,9 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);
 
     virtual size_t DoWrite(const void* buffer, size_t bytes);
-    template<class T> void Read(T& value) { absoluteCurrentPos += DoRead(&value, sizeof(T)); }
-    void ReadBytes(void* data, unsigned int size) { absoluteCurrentPos += DoRead(data, size); }
-    size_t absoluteCurrentPos;
+    template<class T> void Read(T& value) { m_uiAbsoluteCurrentPos += DoRead(&value, sizeof(T)); }
+    void ReadBytes(void* data, unsigned int size) { m_uiAbsoluteCurrentPos += DoRead(data, size); }
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream
@@ -236,19 +236,19 @@ struct Stream {
     virtual void Unknown04();
     virtual void Unknown05();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
 struct File {
     char unknown000[0x3a0];
-    Stream* stream;
+    Stream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x170.  src: reasoned name
 struct Record {
     char unknown000[0x170];
-    uint32_t value;
+    uint32_t uiDynamicDataSize;
 
     void BSDynamicTriShape_SaveBinary(File* file);
 };
@@ -259,8 +259,8 @@ void BSTriShape_SaveBinary(Record* record, File* file);
 void Record::BSDynamicTriShape_SaveBinary(File* file)
 {
     BSTriShape_SaveBinary(this, file);
-    Stream* s = file->stream;
-    s->position += s->Read(&value, 4);
+    Stream* s = file->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&uiDynamicDataSize, 4);
 }
 
 // @f4 0x141bc3190  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:343
@@ -292,10 +292,10 @@ namespace BSGraphics
     class DynamicTriShapeData
     {
     public:
-        DynamicTriShapeData() : pBuffer(0), uiSize(0) {}
+        DynamicTriShapeData() : pVB(0), DataStride(0) {}
 
-        void* pBuffer;          // 00
-        unsigned int uiSize;    // 08
+        void* pVB;          // 00
+        unsigned int DataStride;    // 08
     };
 
     // src: PC_PDB_2019 (BSGraphics::DynamicTriShapeDrawData)
@@ -458,11 +458,11 @@ struct BSGeometrySegmentData {
     virtual ~BSGeometrySegmentData();
     virtual void DeleteThis();
 
-    volatile long references;
+    volatile long m_uiRefCount;
 
     void Release()
     {
-        if (_InterlockedDecrement(&references) == 0)
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
 };
@@ -550,23 +550,23 @@ void* BSDynamicTriShape::LockDynamicDataForRead()
 struct RefCounted
 {
     uint8_t unknown000[0x178];
-    long flag;
-    long refCount;
+    long DynamicDataAccessSpinLock_OwningThread;
+    long DynamicDataAccessSpinLock_uiLockCount;
 };
 
 void BSDynamicTriShape_UnlockDynamicData(RefCounted* object)
 {
-    long count = object->refCount;
+    long count = object->DynamicDataAccessSpinLock_uiLockCount;
     long remaining = count - 1;
     if (remaining == 0)
     {
-        object->flag = remaining;
+        object->DynamicDataAccessSpinLock_OwningThread = remaining;
         _mm_mfence();
-        _InterlockedCompareExchange(&object->refCount, remaining, count);
+        _InterlockedCompareExchange(&object->DynamicDataAccessSpinLock_uiLockCount, remaining, count);
     }
     else
     {
-        _InterlockedDecrement(&object->refCount);
+        _InterlockedDecrement(&object->DynamicDataAccessSpinLock_uiLockCount);
     }
 }
 
@@ -584,7 +584,7 @@ struct BSDynamicTriShape {
     uint8_t unk174[0xc];
     void* pDynamicData;
     uint8_t unk188[8];
-    uint8_t unk190;
+    unsigned char DynamicData[0x10];
 };
 
 extern "C" void BSDynamicTriShape_SetDynamicDataSize(BSDynamicTriShape* self, uint32_t auiDynamicDataSize)
@@ -596,8 +596,8 @@ extern "C" void BSDynamicTriShape_SetDynamicDataSize(BSDynamicTriShape* self, ui
     void* mem = NiMalloc_uint64(auiDynamicDataSize);
     self->pDynamicData = mem;
     self->uiDynamicDataSize = auiDynamicDataSize;
-    BSGraphics_Renderer_CleanupDynamicTriShapeData(&BSGraphics_gRenderer, &self->unk190);
-    BSGraphics_Renderer_BuildDynamicTriShapeData(&BSGraphics_gRenderer, &self->unk190, self->uiDynamicDataSize);
+    BSGraphics_Renderer_CleanupDynamicTriShapeData(&BSGraphics_gRenderer, self->DynamicData);
+    BSGraphics_Renderer_BuildDynamicTriShapeData(&BSGraphics_gRenderer, self->DynamicData, self->uiDynamicDataSize);
 }
 }   // namespace ns_BSDynamicTriShape_SetDynamicDataSize
 
@@ -620,7 +620,7 @@ public:
     char pad130[0x150 - 0x130];
     uint64_t uiVertexDesc;          // 0x150
     char pad158[0x164 - 0x158];
-    uint16_t usNumVertices;         // 0x164
+    uint16_t VertexCount;         // 0x164
     char pad166[0x170 - 0x166];
 };
 
@@ -644,11 +644,11 @@ void BSDynamicTriShape::UpdateDynamicPositions(NiPoint3* apPositions, bool abCom
     unsigned short* pdata = pDynamicData;
     uint32_t uiVertexSize = (uint32_t)((uiVertexDesc >> 2) & 0x3c);
     const float* pPositions = (const float*)apPositions;
-    DirectX::PackedVector::XMConvertFloatToHalfStream(pdata, uiVertexSize, pPositions, 12, usNumVertices);
-    DirectX::PackedVector::XMConvertFloatToHalfStream(pdata + 1, uiVertexSize, pPositions + 1, 12, usNumVertices);
-    DirectX::PackedVector::XMConvertFloatToHalfStream(pdata + 2, uiVertexSize, pPositions + 2, 12, usNumVertices);
+    DirectX::PackedVector::XMConvertFloatToHalfStream(pdata, uiVertexSize, pPositions, 12, VertexCount);
+    DirectX::PackedVector::XMConvertFloatToHalfStream(pdata + 1, uiVertexSize, pPositions + 1, 12, VertexCount);
+    DirectX::PackedVector::XMConvertFloatToHalfStream(pdata + 2, uiVertexSize, pPositions + 2, 12, VertexCount);
     if (abComputeBound)
-        kModelBound.ComputeFromData(usNumVertices, apPositions);
+        kModelBound.ComputeFromData(VertexCount, apPositions);
     DynamicDataAccessSpinLock.Unlock();
 }
 }   // namespace ns_BSDynamicTriShape_UpdateDynamicPositions
@@ -671,15 +671,15 @@ public:
 
     Pad256 m000;
     uint64_t m100[4];
-    NiBound bound;
+    NiBound kModelBound;
     uint64_t m130[4];
-    uint64_t vertexDesc;
+    uint64_t uiVertexDesc;
     uint32_t m158[3];
-    uint16_t numVertices;
+    uint16_t VertexCount;
     uint16_t m166;
     uint32_t m168[4];
-    BSSpinLock lock;
-    uint8_t* dynamicData;
+    BSSpinLock DynamicDataAccessSpinLock;
+    uint8_t* pDynamicData;
 };
 
 static inline int GetEyeDataFlag(uint64_t desc) {
@@ -688,27 +688,27 @@ static inline int GetEyeDataFlag(uint64_t desc) {
 }
 
 void BSDynamicTriShape_UpdateDynamicPositionsEyeData(BSGeometry* self, const float* apPositions, const float* apEyeData, bool abComputeBound) {
-    self->lock.Lock();
-    uint32_t stride = (uint32_t)(self->vertexDesc >> 2) & 0x3c;
-    uint8_t* pdata = self->dynamicData;
+    self->DynamicDataAccessSpinLock.Lock();
+    uint32_t stride = (uint32_t)(self->uiVertexDesc >> 2) & 0x3c;
+    uint8_t* pdata = self->pDynamicData;
     bool hasEye = (GetEyeDataFlag(self->GetVertexDesc()) == 1);
     if (apPositions) {
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)pdata, stride, apPositions, 12, self->numVertices);
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pdata + 2), stride, apPositions + 1, 12, self->numVertices);
-        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pdata + 4), stride, apPositions + 2, 12, self->numVertices);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)pdata, stride, apPositions, 12, self->VertexCount);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pdata + 2), stride, apPositions + 1, 12, self->VertexCount);
+        DirectX::PackedVector::XMConvertFloatToHalfStream((uint16_t*)(pdata + 4), stride, apPositions + 2, 12, self->VertexCount);
     }
     if (apEyeData && hasEye) {
-        uint8_t* eyeDst = pdata + ((uint32_t)(self->vertexDesc >> 34) & 0x3c);
-        for (uint32_t i = 0; i < self->numVertices; ++i) {
+        uint8_t* eyeDst = pdata + ((uint32_t)(self->uiVertexDesc >> 34) & 0x3c);
+        for (uint32_t i = 0; i < self->VertexCount; ++i) {
             memcpy_s(eyeDst, 4, apEyeData, 4);
             eyeDst += stride;
             apEyeData += 1;
         }
     }
     if (abComputeBound) {
-        self->bound.ComputeFromData(self->numVertices, (const NiPoint3*)apPositions);
+        self->kModelBound.ComputeFromData(self->VertexCount, (const NiPoint3*)apPositions);
     }
-    self->lock.Unlock();
+    self->DynamicDataAccessSpinLock.Unlock();
 }
 }   // namespace ns_BSDynamicTriShape_UpdateDynamicPositionsEyeData
 
@@ -722,7 +722,7 @@ struct BSDynamicTriShape {
     char pad1[0x164 - 0x158];
     unsigned short VertexCount;
     char pad2[0x178 - 0x166];
-    BSSpinLock lock;
+    BSSpinLock DynamicDataAccessSpinLock;
     unsigned char* pDynamicData;
     void UpdateDynamicLandPositionsNormalsColors(NiPoint3* apPositions, NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, bool abComputeBound);
 };
@@ -743,7 +743,7 @@ void BSDynamicTriShape::UpdateDynamicLandPositionsNormalsColors(NiPoint3* apPosi
                    NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors,
                    bool abComputeBound)
 {
-    lock.Lock();
+    DynamicDataAccessSpinLock.Lock();
     unsigned char* pdata = pDynamicData;
     unsigned int posOff = (unsigned int)(uiVertexDesc >> 2) & 0x3c;
 
@@ -786,7 +786,7 @@ void BSDynamicTriShape::UpdateDynamicLandPositionsNormalsColors(NiPoint3* apPosi
     }
     if (apPositions && abComputeBound)
         NiBound_ComputeFromData(bound, VertexCount, apPositions);
-    lock.Unlock();
+    DynamicDataAccessSpinLock.Unlock();
 }
 }   // namespace ns_BSDynamicTriShape_UpdateDynamicLandPositionsNormalsColors
 
@@ -798,10 +798,10 @@ struct BSDynamicTriShape {
   char skinData[12];
   unsigned short VertexCount;
   char geometryData[18];
-  BSSpinLock lock;
+  BSSpinLock DynamicDataAccessSpinLock;
   unsigned char *pDynamicData;
 };
-struct NiColorA { float red, green, blue, alpha; };
+struct NiColorA { float r, g, b, a; };
 extern void BSSpinLock_Lock(BSSpinLock *, const char *);
 extern void BSGraphics_Utility_ConvertFloatToUByteStream(unsigned char *, unsigned, const float *, unsigned,
                          unsigned, float, float, const unsigned short *);
@@ -817,24 +817,24 @@ inline void UnlockVertices(BSSpinLock &spinLock) {
 }
 
 void BSDynamicTriShape_UpdateDynamicLandTextureWeights(BSDynamicTriShape *mesh, NiColorA* apTexWeights1, NiColorA* apTexWeights2) {
-  BSSpinLock_Lock(&mesh->lock, 0);
+  BSSpinLock_Lock(&mesh->DynamicDataAccessSpinLock, 0);
   unsigned char *pdata = mesh->pDynamicData;
   unsigned stride = static_cast<unsigned>((mesh->uiVertexDesc >> 2) & 60);
   unsigned offset = static_cast<unsigned>((mesh->uiVertexDesc >> 30) & 60);
   if (apTexWeights1) {
     unsigned char *dest = pdata + offset;
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 0, stride, &apTexWeights1->red, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 1, stride, &apTexWeights1->green, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 2, stride, &apTexWeights1->blue, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 3, stride, &apTexWeights1->alpha, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 0, stride, &apTexWeights1->r, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 1, stride, &apTexWeights1->g, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 2, stride, &apTexWeights1->b, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(dest + 3, stride, &apTexWeights1->a, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
   }
   if (apTexWeights2) {
-    BSGraphics_Utility_ConvertFloatToUByteStream(pdata + 4 + offset, stride, &apTexWeights2->red, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(pdata + 5 + offset, stride, &apTexWeights2->green, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(pdata + 6 + offset, stride, &apTexWeights2->blue, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
-    BSGraphics_Utility_ConvertFloatToUByteStream(pdata + 7 + offset, stride, &apTexWeights2->alpha, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(pdata + 4 + offset, stride, &apTexWeights2->r, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(pdata + 5 + offset, stride, &apTexWeights2->g, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(pdata + 6 + offset, stride, &apTexWeights2->b, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
+    BSGraphics_Utility_ConvertFloatToUByteStream(pdata + 7 + offset, stride, &apTexWeights2->a, sizeof(NiColorA), mesh->VertexCount, 0.0f, 1.0f, 0);
   }
-  UnlockVertices(mesh->lock);
+  UnlockVertices(mesh->DynamicDataAccessSpinLock);
 }
 }   // namespace ns_BSDynamicTriShape_UpdateDynamicLandTextureWeights
 
@@ -845,26 +845,26 @@ void BSDynamicTriShape_UpdateDynamicLandTextureWeights(BSDynamicTriShape *mesh, 
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSGeometrySegmentData_operator_assign_BSDynamicTriShape(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -914,10 +914,10 @@ const NiRTTI* BSDynamicTriShape::GetRTTI() const
 // @f4 0x141bc4060  gamebryo/corelibs/nimain/BSDynamicTriShape.h:61
 struct Obj {
     char m_pad_0x0[0x188];
-    void* m_value;
+    void* spSegments;
 };
 
-void* BSDynamicTriShape_GetSegmentData(Obj* self) { return self->m_value; }
+void* BSDynamicTriShape_GetSegmentData(Obj* self) { return self->spSegments; }
 
 // @f4 0x141bc4070  gamebryo/corelibs/nimain/BSDynamicTriShape.h:60
 class BSDynamicTriShape;
@@ -932,13 +932,13 @@ BSDynamicTriShape* BSDynamicTriShape_IsDynamicTriShape(BSDynamicTriShape* self)
 struct RefObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // An object holding a counted pointer at +0x188.  src: reasoned name
 struct Holder {
     char unknown000[0x188];
-    RefObject* object;
+    RefObject* spSegments;
 
     void BSDynamicTriShape_SetSegmentData(RefObject* apNewSegments);
 };
@@ -946,12 +946,12 @@ struct Holder {
 // Takes a reference to the new object and releases the old one.
 void Holder::BSDynamicTriShape_SetSegmentData(RefObject* apNewSegments)
 {
-    RefObject* old = object;
+    RefObject* old = spSegments;
     if (old != apNewSegments) {
         if (apNewSegments)
-            _InterlockedIncrement(&apNewSegments->refCount);
-        object = apNewSegments;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            _InterlockedIncrement(&apNewSegments->m_uiRefCount);
+        spSegments = apNewSegments;
+        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
 }

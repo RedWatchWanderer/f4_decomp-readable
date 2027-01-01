@@ -913,16 +913,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError* target(Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -942,16 +942,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError* target(Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -971,16 +971,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError* target(Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -1000,16 +1000,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError* target(Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -1029,16 +1029,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError* target(Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -1058,16 +1058,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError* target(Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
@@ -1087,16 +1087,16 @@ extern "C" ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RCntPtr* p);
 extern "C" void Scaleform_GFx_AS3_Traits_dtor(void* self);
 
-struct Traits {
+struct Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError {
     uint8_t unk00[0xc8];
-    RCntPtr* ptrC8;
+    RCntPtr* ITraits;
 };
 
-Traits* target(Traits* self, uint32_t flags) {
-    RCntPtr* p = self->ptrC8;
+Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError* target(Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError* self, uint32_t flags) {
+    RCntPtr* p = self->ITraits;
     if (p) {
         if (reinterpret_cast<uintptr_t>(p) & 1) {
-            self->ptrC8 = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
+            self->ITraits = reinterpret_cast<RCntPtr*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else if ((p->refCount20 & 0x3fffff) != 0) {
             --p->refCount20;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);

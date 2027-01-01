@@ -70,9 +70,9 @@ VtableObject* PipboyQuestMenu_ctor(VtableObject* object)
 namespace ns_PipboyQuestMenu_UpdateData {
 struct PipboyQuestMenu;
 struct Value;
-struct Object3;
+struct Scaleform_GFx_Value_ObjectInterface;
 struct Object4;
-struct Object5;
+struct PipboyArray;
 
 struct PipboyQuestMenu
 {
@@ -83,41 +83,41 @@ struct PipboyQuestMenu
 struct Value
 {
     void* pObjectInterface;
-    volatile uint32_t m8;
+    volatile uint32_t Type;
     int8_t padc[0x4];
     void* mValue;
 };
 
-struct Object3
+struct Scaleform_GFx_Value_ObjectInterface
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* pMovieRoot;
 };
 
 struct Object4
 {
     char pad0[0x5a0];
-    Object5* m5a0;
+    PipboyArray* m5a0;
 };
 
-struct Object5
+struct PipboyArray
 {
     uint8_t pad0[0x18];
-    void* m18;
+    void* Elements_pBuffer;
 };
 
 struct StackObj30
 {
-    void* m0;
-    void* m8;
+    void* pmovie;
+    void* sfQuestArray;
 };
 
-struct StackObj40
+struct Scaleform_GFx_Value
 {
-    Object3* m0;
-    volatile uint32_t m8;
+    Scaleform_GFx_Value_ObjectInterface* pObjectInterface;
+    volatile uint32_t Type;
     uint8_t padc[0x4];
-    void* m10;
+    void* mValue;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
@@ -129,22 +129,22 @@ void* Scaleform_GFx_Value_ObjectInterface_RemoveElements(void*, void*, int, int)
 
 void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
 {
-    StackObj40 sfQuestArray;
+    Scaleform_GFx_Value sfQuestArray;
     void* tmp2;
     StackObj30 tmp3;
     Value* value = apThis->rDataObj;
-    sfQuestArray.m0 = 0;
-    sfQuestArray.m8 = 0;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(value->pObjectInterface, value->mValue, "QuestsList", &sfQuestArray, (unsigned char)((value->m8 & 0x8f) == 0xau));
+    sfQuestArray.pObjectInterface = 0;
+    sfQuestArray.Type = 0;
+    Scaleform_GFx_Value_ObjectInterface_GetMember(value->pObjectInterface, value->mValue, "QuestsList", &sfQuestArray, (unsigned char)((value->Type & 0x8f) == 0xau));
     uint32_t value11 = 0;
-    if ((0x8f & sfQuestArray.m8) == 9)
+    if ((0x8f & sfQuestArray.Type) == 9)
     {
-        tmp2 = sfQuestArray.m0->m8;
-        Scaleform_GFx_Value_ObjectInterface_RemoveElements(sfQuestArray.m0, sfQuestArray.m10, 0, -1);
+        tmp2 = sfQuestArray.pObjectInterface->pMovieRoot;
+        Scaleform_GFx_Value_ObjectInterface_RemoveElements(sfQuestArray.pObjectInterface, sfQuestArray.mValue, 0, -1);
         Object4* value5 = (Object4*)BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-        Object5* obj = value5->m5a0;
-        tmp3.m0 = &tmp2;
-        tmp3.m8 = &sfQuestArray;
+        PipboyArray* obj = value5->m5a0;
+        tmp3.pmovie = &tmp2;
+        tmp3.sfQuestArray = &sfQuestArray;
         uint32_t value10 = 0;
         if ((PipboyArray_GetSize(obj)) != 0)
         {
@@ -152,7 +152,7 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
             int result5;
             do
             {
-                auto t1 = (void**)value5->m5a0->m18;
+                auto t1 = (void**)value5->m5a0->Elements_pBuffer;
                 PipboyQuestMenu_lambda_28924bb7_operator_call(&tmp3, (t1)[(unsigned int)cur]);
                 result5 = PipboyArray_GetSize(value5->m5a0);
                 cur = 1 + cur;
@@ -161,10 +161,10 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
             value11 = value10;
         }
     }
-    uint32_t flags = sfQuestArray.m8;
+    uint32_t flags = sfQuestArray.Type;
     if (0 != (((uint8_t)(flags >> 6) & 1)))
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sfQuestArray.m0, &sfQuestArray, sfQuestArray.m10);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sfQuestArray.pObjectInterface, &sfQuestArray, sfQuestArray.mValue);
     }
 }
 }   // namespace ns_PipboyQuestMenu_UpdateData
@@ -176,27 +176,27 @@ struct Value;
 struct Object2;
 struct ObjectInterface;
 struct Object4;
-struct Object5;
+struct Scaleform_GFx_Value;
 
 struct Value
 {
-    void* m0; // +0x0
-    uint32_t m8; // +0x8
+    void* pObjectInterface; // +0x0
+    uint32_t Type; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* mValue; // +0x10
 };
 
 struct Object2
 {
-    ObjectInterface* m0; // +0x0
+    ObjectInterface* pObjectInterface; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* mValue; // +0x10
 };
 
 struct ObjectInterface
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* pMovieRoot; // +0x8
 };
 
 struct Object4
@@ -205,12 +205,12 @@ struct Object4
     unsigned char m4f0; // +0x4f0
 };
 
-struct Object5
+struct Scaleform_GFx_Value
 {
-    void* m0; // +0x0
-    uint32_t m8; // +0x8
+    void* pObjectInterface; // +0x0
+    uint32_t Type; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* mValue; // +0x10
 };
 
 struct Locals
@@ -242,9 +242,9 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(void*, void*, void*, const char*
 void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
 void* Scaleform_GFx_Value_ObjectInterface_RemoveElements(void*, void*, int, int);
 
-void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* arObjectiveArray, Value* arSelectedQuest, Object5* arQuestMenu)
+void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* arObjectiveArray, Value* arSelectedQuest, Scaleform_GFx_Value* arQuestMenu)
 {
-    uint32_t questFlags = arSelectedQuest->m8 & 0x8f;
+    uint32_t questFlags = arSelectedQuest->Type & 0x8f;
     if ((uint32_t)(questFlags - 8) <= 3)
     {
         uint32_t equestType;
@@ -255,14 +255,14 @@ void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* ar
         loc.tempValue = 0;
         loc.tempFlags = 0;
         equestType = QTYPE_NONE;
-        Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->m0, arSelectedQuest->m10, "formID", &loc.tempValue, (unsigned char)(questFlags == 0xau));
+        Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "formID", &loc.tempValue, (unsigned char)(questFlags == 0xau));
         tempData2 = (uint32_t)loc.tempData;
-        Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->m0, arSelectedQuest->m10, "instance", &loc.tempValue, (unsigned char)((arSelectedQuest->m8 & 0x8f) == 0xau));
+        Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "instance", &loc.tempValue, (unsigned char)((arSelectedQuest->Type & 0x8f) == 0xau));
         tempData3 = (uint32_t)loc.tempData;
-        Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->m0, arSelectedQuest->m10, "type", &loc.tempValue, (unsigned char)((arSelectedQuest->m8 & 0x8f) == 0xau));
+        Scaleform_GFx_Value_ObjectInterface_GetMember(arSelectedQuest->pObjectInterface, arSelectedQuest->mValue, "type", &loc.tempValue, (unsigned char)((arSelectedQuest->Type & 0x8f) == 0xau));
         equestType = (uint32_t)loc.tempData;
-        loc.objectiveData = arObjectiveArray->m0->m8;
-        Scaleform_GFx_Value_ObjectInterface_RemoveElements(arObjectiveArray->m0, arObjectiveArray->m10, 0, -1);
+        loc.objectiveData = arObjectiveArray->pObjectInterface->pMovieRoot;
+        Scaleform_GFx_Value_ObjectInterface_RemoveElements(arObjectiveArray->pObjectInterface, arObjectiveArray->mValue, 0, -1);
         loc.args[3] = &loc.oredText;
         loc.args[4] = &loc.objectiveData;
         loc.oredText = 0;
@@ -275,7 +275,7 @@ void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* ar
         loc.args[2] = &loc.args[3];
         loc.formID = tempData2;
         PipboyQuestData_ForEachQuest_lambda_5156f750(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->m4f0, loc.args);
-        Scaleform_GFx_Value_ObjectInterface_Invoke(arQuestMenu->m0, arQuestMenu->m10, 0, "onObjectivesReady", 0, 0, (unsigned char)((arQuestMenu->m8 & 0x8f) == 0xau));
+        Scaleform_GFx_Value_ObjectInterface_Invoke(arQuestMenu->pObjectInterface, arQuestMenu->mValue, 0, "onObjectivesReady", 0, 0, (unsigned char)((arQuestMenu->Type & 0x8f) == 0xau));
         void* textValue = loc.oredText;
         if (loc.oredText != 0)
         {
@@ -764,9 +764,9 @@ BSContainer::ForEachResult ForEachObjectiveVisit::PipboyQuestMenu_lambda_5156f75
 // @f4 0x140b9ac10  game/interface/PipboyQuestData.h:139
 namespace ns_PipboyQuestData_ForEachObjective_lambda_bc6a57aa {
 struct Args {
-    int* first;
-    int* second;
-    void* third;
+    int* auiQuestId;
+    int* auiInstanceId;
+    void* arFunc;
 };
 
 void PipboyQuestData_ForEachQuest_lambda_5156f750(void* self, Args* args);
@@ -774,9 +774,9 @@ void PipboyQuestData_ForEachQuest_lambda_5156f750(void* self, Args* args);
 void PipboyQuestData_ForEachObjective_lambda_bc6a57aa(void* self, int auiQuestId, int auiInstanceId, void* arFunc)
 {
     Args args;
-    args.first = &auiQuestId;
-    args.second = &auiInstanceId;
-    args.third = arFunc;
+    args.auiQuestId = &auiQuestId;
+    args.auiInstanceId = &auiInstanceId;
+    args.arFunc = arFunc;
     PipboyQuestData_ForEachQuest_lambda_5156f750(self, &args);
 }
 }   // namespace ns_PipboyQuestData_ForEachObjective_lambda_bc6a57aa
@@ -786,7 +786,7 @@ namespace ns_PipboyQuestData_ForEachQuest_lambda_28924bb7 {
 struct PipboyArray
 {
     char pad00[0x18];
-    void** items;           // 0x18
+    void** Elements_pBuffer;           // 0x18
 };
 
 uint32_t ReadValue28(const PipboyArray* object) throw();
@@ -805,7 +805,7 @@ public:
 void PipboyQuestData::PipboyQuestData_ForEachQuest_lambda_28924bb7(void* arFunc)
 {
     for (uint32_t i = 0; i < ReadValue28(rQuestArray); ++i)
-        PipboyQuestMenu_lambda_28924bb7_operator_call(arFunc, rQuestArray->items[i]);
+        PipboyQuestMenu_lambda_28924bb7_operator_call(arFunc, rQuestArray->Elements_pBuffer[i]);
 }
 }   // namespace ns_PipboyQuestData_ForEachQuest_lambda_28924bb7
 
@@ -1108,28 +1108,28 @@ void PipboyQuestData::ForEachQuest(const ForEachObjectiveVisit& arFunc) const
 namespace ns_PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr { uint64_t Key; void* Value; BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext; };
 
-struct ScatterTable {
+struct BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 
-    __forceinline ScatterEntry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -1138,16 +1138,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x20];
-    ScatterTable table;
+    BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu
@@ -1156,28 +1156,28 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 namespace ns_PipboyObject_GetPrimitiveMember_BSFixedString {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr { uint64_t Key; void* Value; BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext; };
 
-struct ScatterTable {
+struct BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 
-    __forceinline ScatterEntry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -1186,16 +1186,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x20];
-    ScatterTable table;
+    BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_PipboyObject_GetPrimitiveMember_BSFixedString

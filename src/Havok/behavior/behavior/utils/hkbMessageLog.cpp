@@ -63,15 +63,15 @@ struct Node
 {
     unsigned int unk00;
     unsigned int unk04;
-    unsigned int value;
+    unsigned int m_size;
 };
 struct Record
 {
-    Node* target;
+    Node* m_messages;
 };
 unsigned int hkbMessageLog_getNumMessages(const Record* record)
 {
-    return record->target->value;
+    return record->m_messages->m_size;
 }
 
 // @f4 0x141f2b0d0  Havok/behavior/behavior/utils/hkbMessageLog.cpp:31
@@ -87,23 +87,23 @@ namespace ns_hkbMessageLog_clearMessages {
 
 extern void hkStringPtr_dtor(void*);
 
-struct Array
+struct hkArray_hkStringPtr
 {
     void* m_data;
     int m_size;
-    int m_capacity;
+    int m_capacityAndFlags;
 };
 
 struct hkbMessageLog
 {
-    Array* m_messages;
+    hkArray_hkStringPtr* m_messages;
     int m_maxMessages;
     void clearMessages();
 };
 
 void hkbMessageLog::clearMessages()
 {
-    Array* a = m_messages;
+    hkArray_hkStringPtr* a = m_messages;
     int i = a->m_size;
     void* base = a->m_data;
     while (--i >= 0)
@@ -202,10 +202,10 @@ struct TlsBlock {
     FreeSink* sink;
 };
 
-struct PtrArray {
-    void** data;
-    uint32_t size;
-    uint32_t capacity;
+struct hkArray_hkStringPtr {
+    void** m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern void* hkContainerHeapAllocator_s_alloc;
@@ -213,20 +213,20 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 
 void hkStringPtr_dtor(void** slot);
 
-void* hkArray_hkStringPtr_hkContainerHeapAllocator_scalar_deleting_dtor(PtrArray* array, int flags)
+void* hkArray_hkStringPtr_hkContainerHeapAllocator_scalar_deleting_dtor(hkArray_hkStringPtr* array, int flags)
 {
-    void** items = array->data;
-    for (int index = (int)array->size - 1; index >= 0; --index)
+    void** items = array->m_data;
+    for (int index = (int)array->m_size - 1; index >= 0; --index)
         hkStringPtr_dtor(&items[index]);
 
-    uint32_t capacity = array->capacity;
-    array->size = 0;
+    uint32_t capacity = array->m_capacityAndFlags;
+    array->m_size = 0;
     if ((int)capacity >= 0) {
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
-        allocator->bufFree(array->data, (capacity & 0x3fffffff) * 8);
+        allocator->bufFree(array->m_data, (capacity & 0x3fffffff) * 8);
     }
-    array->data = 0;
-    array->capacity = 0x80000000;
+    array->m_data = 0;
+    array->m_capacityAndFlags = 0x80000000;
 
     if (flags & 1) {
         TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));

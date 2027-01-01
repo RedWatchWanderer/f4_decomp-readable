@@ -18,13 +18,13 @@ class hkbNode : public hkbBindable {
 };
 
 class hkbGenerator : public hkbNode {
-    hkUint64 m_generatorData0;
+    hkUint64 m_nodeInfo;
     hkUint64 m_generatorData1;
     hkUint64 m_generatorData2;
     hkUint64 m_generatorData3;
     hkUint64 m_generatorData4;
     hkUint64 m_generatorData5;
-    hkUint64 m_generatorData6;
+    hkUint64 m_syncInfo;
     hkUint64 m_generatorData7;
     hkUint64 m_generatorData8;
 };

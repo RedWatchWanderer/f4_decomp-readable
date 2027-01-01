@@ -41,8 +41,8 @@ class ASStringManager;
 
 // src: Reasoned from the string release operation.
 struct ASStringNode {
-    const char* Data;
-    ASStringManager* Manager;
+    const char* pData;
+    ASStringManager* pManager;
     ASStringNode* Next;
     int RefCount;
 
@@ -109,8 +109,8 @@ public:
     explicit Value(ValueStack& stack)
     {
         Flags = stack.Top->Flags;
-        Storage.Aux = stack.Top->Storage.Aux;
-        Storage.Data = stack.Top->Storage.Data;
+        Storage.Bonus = stack.Top->Storage.Bonus;
+        Storage.value = stack.Top->Storage.value;
         --stack.Top;
     }
 
@@ -120,11 +120,11 @@ public:
     {
         if (GetKind(flags) > LastUnmanagedKind) {
             if (static_cast<unsigned char>(flags >> WeakRefShift) & 1) {
-                Storage.Aux.Proxy->Release();
+                Storage.Bonus.Proxy->Release();
                 Flags &= ~(KindMask | WeakRefMask);
-                Storage.Data.Extra = 0;
-                Storage.Aux.Proxy = 0;
-                Storage.Data.Object = 0;
+                Storage.value.Extra = 0;
+                Storage.Bonus.Proxy = 0;
+                Storage.value.Object = 0;
             } else {
                 ReleaseInternal();
             }
@@ -135,7 +135,7 @@ public:
     {
         Kind kind = GetKind(flags);
         return ((kind >= FirstObjectKind && kind <= LastObjectKind) || kind == NullableKind) &&
-               Storage.Data.Object == 0;
+               Storage.value.Object == 0;
     }
 
     bool IsNullOrUndefined(unsigned flags) const { return GetKind(flags) == Undefined || IsNull(flags); }
@@ -164,8 +164,8 @@ private:
         uintptr_t Extra;
     };
     struct ReferenceStorage {
-        Auxiliary Aux;
-        Payload Data;
+        Auxiliary Bonus;
+        Payload value;
     } Storage;
 };
 
@@ -246,7 +246,7 @@ public:
         }
 
     private:
-        ErrorID Id;
+        ErrorID ID;
         ASStringNode* Message;
     };
 
@@ -278,13 +278,13 @@ private:
 class ReadArgsObject : public ReadArgs {
 public:
     ReadArgsObject(VM& vm, unsigned long arg_count)
-        : ReadArgs(vm, arg_count), Object(GetStack())
+        : ReadArgs(vm, arg_count), ArgObject(GetStack())
     {}
 
-    Value& GetObject() { return Object; }
+    Value& GetObject() { return ArgObject; }
 
 private:
-    Value Object;
+    Value ArgObject;
 };
 
 // src: PC_PDB_2019 0x1420e0580

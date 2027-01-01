@@ -109,14 +109,14 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&m_uiRefCount);
 		if (count == 0) {
 			DeleteThis();
 		}
 		return count;
 	}
 
-	volatile long m_refCount;  // 08
+	volatile long m_uiRefCount;  // 08
 };
 
 template <class T>
@@ -125,12 +125,12 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 struct LoadSource;
@@ -154,22 +154,22 @@ public:
 	void*                  unk20;     // 20
 	void*                  unk28;     // 28
 	void*                  unk30;     // 30
-	void*                  unk38;     // 38
-	void*                  unk40;     // 40
+	void*                  m_pkTarget;     // 38
+	void*                  m_spNext;     // 40
 	void*                  unk48;     // 48
-	NiPointer<NiRefObject> m_object;  // 50
+	NiPointer<NiRefObject> m_spFloatData;  // 50
 };
 
 void NiFloatController::NiFloatController_LinkObject(LoadSource* stream)
 {
 	NiTimeController_LinkObject(this, stream);
 	NiRefObject* object = NiStream_GetObjectFromLinkID(stream);
-	NiRefObject* old = m_object.m_object;
+	NiRefObject* old = m_spFloatData.m_pObject;
 	if (old != object) {
 		if (object) {
-			_InterlockedIncrement(&object->m_refCount);
+			_InterlockedIncrement(&object->m_uiRefCount);
 		}
-		m_object.m_object = object;
+		m_spFloatData.m_pObject = object;
 		if (old) {
 			old->DecRefCount();
 		}
@@ -217,7 +217,7 @@ public:
 
 struct NiFloatController {
     char base[0x50];
-    NiFloatData* interpolator;
+    NiFloatData* m_spFloatData;
 };
 
 bool NiTimeController_RegisterStreamables(NiFloatController* controller, NiStream* stream);
@@ -226,7 +226,7 @@ bool NiFloatController_RegisterStreamables(NiFloatController* controller, NiStre
     if (!NiTimeController_RegisterStreamables(controller, &stream)) {
         return false;
     }
-    controller->interpolator->RegisterStreamables(&stream);
+    controller->m_spFloatData->RegisterStreamables(&stream);
     return true;
 }
 }   // namespace ns_NiFloatController_RegisterStreamables
@@ -250,7 +250,7 @@ public:
 
 struct FloatController {
     char base[0x50];
-    const void* controllerData;
+    const void* m_spFloatData;
 };
 
 extern void NiTimeController_SaveBinary(FloatController* controller, BinaryStream* stream);
@@ -258,7 +258,7 @@ extern void NiTimeController_SaveBinary(FloatController* controller, BinaryStrea
 void NiFloatController_SaveBinary(FloatController* controller, BinaryStream* stream)
 {
     NiTimeController_SaveBinary(controller, stream);
-    stream->SaveLinkID(controller->controllerData);
+    stream->SaveLinkID(controller->m_spFloatData);
 }
 
 // @f4 0x141c56830  gamebryo/corelibs/nianimation/NiFloatController.cpp:124
@@ -323,12 +323,12 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 // src: RTTI (??_7NiFloatController@@6B@ at NiFloatController_vftable, the vtable this teardown installs).
@@ -347,7 +347,7 @@ struct NiFloatController
 	uint64_t m_pkTarget;  // 38
 	uint64_t m_spNext_m_pObject;  // 40
 	uint64_t unk48;  // 48
-	NiPointer<NiRefObject> m_object50;  // 50
+	NiPointer<NiRefObject> m_spFloatData;  // 50
 
 	void* NiFloatController_dtor();
 	void* NiTimeController_dtor();
@@ -358,12 +358,12 @@ struct NiFloatController
 void* NiFloatController::NiFloatController_dtor()
 {
 	m_vtable = &NiFloatController_vftable;
-	NiRefObject* old = m_object50.m_object;
+	NiRefObject* old = m_spFloatData.m_pObject;
 	if (old) {
-		m_object50.m_object = 0;
+		m_spFloatData.m_pObject = 0;
 		old->DecRefCount();
 	}
-	m_object50.Release();
+	m_spFloatData.Release();
 	return NiTimeController_dtor();
 }
 }   // namespace ns_NiFloatController_dtor
@@ -390,16 +390,16 @@ uint64_t NiFloatController_GetAnim(uint64_t self, uint64_t uiNumKeys, uint64_t e
 
 // @f4 0x141c56920  gamebryo/corelibs/nianimation/NiFloatController.cpp:44
 struct NiFloatKey {
-    uint32_t m_type;
+    uint32_t m_fTime;
 };
 
 struct NiFloatData {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
     uint8_t pad0c[0x4];
-    uint32_t m_numKeys;
+    uint32_t m_uiNumKeys;
     uint8_t pad14[0x4];
-    NiFloatKey* m_keys;
+    NiFloatKey* m_pkKeys;
     uint32_t m_eType;
     uint8_t m_ucKeySize;
 };
@@ -439,9 +439,9 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
         if (allocated)
         {
             NiObject_ctor(allocated);
-            allocated->m_numKeys = 0;
+            allocated->m_uiNumKeys = 0;
             allocated->vtable = (void**)NiFloatData_vftable;
-            allocated->m_keys = 0;
+            allocated->m_pkKeys = 0;
             allocated->m_eType = NiAnimationKey::NOINTERP;
             allocated->m_ucKeySize = 0;
             newData = allocated;
@@ -456,13 +456,13 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
             if (newData)
             {
                 NiFloatData* saved = m_spFloatData;
-                _InterlockedIncrement(&newData->refCount);
+                _InterlockedIncrement(&newData->m_uiRefCount);
                 oldData = saved;
             }
             m_spFloatData = newData;
             if (oldData)
             {
-                long count0 = _InterlockedDecrement(&oldData->refCount);
+                long count0 = _InterlockedDecrement(&oldData->m_uiRefCount);
                 if (count0 == 0)
                 {
                     ((void(__fastcall*)(NiFloatData*))oldData->vtable[1])(oldData);
@@ -474,7 +474,7 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
     uint8_t keySize = NiAnimationKey_ms_keysizes[eType];
     uint32_t lastKeyIdx = uiNumKeys - 1;
     m_uiLastIdx = 0;
-    m_fLoKeyTime = pkKeys->m_type;
+    m_fLoKeyTime = pkKeys->m_fTime;
     m_fHiKeyTime = *(uint32_t*)((uint8_t*)pkKeys + lastKeyIdx * keySize);
 }
 
@@ -520,7 +520,7 @@ struct NiFloatData {
 
 struct NiFloatController {
     char unknown[0x50];
-    NiFloatData* interpolator;
+    NiFloatData* m_spFloatData;
 
     void ProcessClone(ControllerContext* context);
 };
@@ -530,8 +530,8 @@ void NiTimeController_ProcessClone(NiFloatController* controller, ControllerCont
 void NiFloatController::ProcessClone(ControllerContext* kCloning)
 {
     NiTimeController_ProcessClone(this, kCloning);
-    if (interpolator) {
-        interpolator->ProcessClone(kCloning);
+    if (m_spFloatData) {
+        m_spFloatData->ProcessClone(kCloning);
     }
 }
 }   // namespace ns_NiFloatController_ProcessClone

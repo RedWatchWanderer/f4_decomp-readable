@@ -8,10 +8,10 @@
 struct ButtonEvent
 {
     unsigned char unknown000[0x10];
-    uint32_t handled;          // 10
+    uint32_t eEventType;          // 10
     uint32_t unknown014;
     unsigned char unknown018[0xc];
-    uint32_t eventType;        // 24
+    uint32_t eHandled;        // 24
     unsigned char unknown028[0x10];
     float value;               // 38
     float heldDownSecs;        // 3c
@@ -29,5 +29,5 @@ public:
 
 bool IMenu::ShouldHandleEvent(const ButtonEvent* apEvent)
 {
-    return apEvent->eventType != bnet::EventLogType::UserLogin && apEvent->handled == 0 && (apEvent->IsDown() || apEvent->IsUp());
+    return apEvent->eHandled != bnet::EventLogType::UserLogin && apEvent->eEventType == 0 && (apEvent->IsDown() || apEvent->IsUp());
 }

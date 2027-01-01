@@ -147,9 +147,9 @@ namespace GameScript
         class LatentAnimationCallback : public BSIntrusiveRefCounted
         {
         public:
-            uint32_t uiEventsLeft;                                  // guessed name
+            uint32_t uiRemainingEvents;                                  // guessed name
             uint32_t uiStackID;                                     // guessed name
-            BSTSmartPointer<BSScript::IVirtualMachine> spVM;        // guessed name
+            BSTSmartPointer<BSScript::IVirtualMachine> pVM;        // guessed name
         };
 
         class AnimationEventCallback;
@@ -268,10 +268,10 @@ namespace GameScript
             for (uint32_t i = 0; i < kLatentCallbacks.size; ++i)
             {
                 LatentAnimationCallback* pCallback = kLatentCallbacks[i].pObject;
-                if (pCallback->uiEventsLeft)
-                    --pCallback->uiEventsLeft;
-                if (pCallback->uiEventsLeft == 0)
-                    pCallback->spVM->ReturnFromLatent(pCallback->uiStackID, BSScript::Variable(true));
+                if (pCallback->uiRemainingEvents)
+                    --pCallback->uiRemainingEvents;
+                if (pCallback->uiRemainingEvents == 0)
+                    pCallback->pVM->ReturnFromLatent(pCallback->uiStackID, BSScript::Variable(true));
             }
             kLatentCallbacks.Clear(true);
 

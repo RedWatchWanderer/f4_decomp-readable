@@ -738,14 +738,14 @@ namespace BSResource
         {
             Buffer(LooseFileStream& arStream, unsigned int auiSize, unsigned int auiFlags);
 
-            BSSystemFileStreamer::ID kID;   // 0x00
-            void* pOwner;                   // 0x08
-            void* pData10;                  // 0x10
-            void* pData18;                  // 0x18
-            void* pData20;                  // 0x20
+            BSSystemFileStreamer::ID PathID;   // 0x00
+            void* rStream;                   // 0x08
+            void* uiStartPosInStream;                  // 0x10
+            void* uiEndPosInStream;                  // 0x18
+            void* uiPosInStream;                  // 0x20
             unsigned int uiSize;            // 0x28
-            char* pData;                    // 0x30
-            unsigned int uiMode;            // 0x38
+            char* pBuffer;                    // 0x30
+            unsigned int uiFlags;            // 0x38
         };
 
         // src: PC_PDB_2019 (LooseFileStream)
@@ -755,20 +755,20 @@ namespace BSResource
             static void CreateBuffer(LooseFileStream& arStream);
 
             char cData00[0x08];
-            unsigned int uiSize;                 // 0x08
+            unsigned int uiTotalSize;                 // 0x08
             unsigned int uiFlags;                // 0x0c
             char cData10[0x28 - 0x10];
-            char cOwner[0x38 - 0x28];            // 0x28
-            BSSystemFileStreamer::ID kFileID;    // 0x38
+            char File[0x38 - 0x28];            // 0x28
+            BSSystemFileStreamer::ID PathID;    // 0x38
             char cData3C[0x48 - 0x3c];
-            LooseFile* pFile;                    // 0x48
-            char cData50[0x58 - 0x50];
+            LooseFile* pLocation;                    // 0x48
+            char uiFilePos[0x58 - 0x50];
             Buffer* pBuffer;                     // 0x58
         };
 
         inline Buffer::Buffer(LooseFileStream& arStream, unsigned int auiSize, unsigned int auiFlags)
-            : pOwner(arStream.cOwner), pData10(0), pData18(0), pData20(0), uiSize(auiSize),
-              pData(reinterpret_cast<char*>(this) + sizeof(Buffer)), uiMode((static_cast<unsigned char>(auiFlags) & 1) * 2)
+            : rStream(arStream.File), uiStartPosInStream(0), uiEndPosInStream(0), uiPosInStream(0), uiSize(auiSize),
+              pBuffer(reinterpret_cast<char*>(this) + sizeof(Buffer)), uiFlags((static_cast<unsigned char>(auiFlags) & 1) * 2)
         {
         }
 
@@ -782,20 +782,20 @@ namespace BSResource
             void* pMemory = 0;
             if (arStream.uiFlags & 4)
             {
-                uiBufferSize = arStream.uiSize;
+                uiBufferSize = arStream.uiTotalSize;
                 pMemory = ReadBuffer::Allocate(uiBufferSize + 0x40);
             }
             if (!pMemory)
             {
                 ScopedMemoryContext kHeapContext(MEMORY_CONTEXT_FILES);
-                uiBufferSize = arStream.pFile->DoQBufferHint();
+                uiBufferSize = arStream.pLocation->DoQBufferHint();
                 const unsigned __int64 uiAllocSize = uiBufferSize + sizeof(Buffer);   // Q14: 64-bit size local, as the game keeps it
                 pMemory = MemoryManager::Instance().Allocate(uiAllocSize, 0, false);
             }
             arStream.pBuffer = static_cast<Buffer*>(pMemory);
             if (pMemory)
                 new (pMemory) Buffer(arStream, uiBufferSize, arStream.uiFlags);
-            arStream.pBuffer->kID = arStream.kFileID;
+            arStream.pBuffer->PathID = arStream.PathID;
         }
     }
 }
@@ -965,8 +965,8 @@ public:
     // DoGetInfo passes these to GetFileTime: last access, last write, creation (field names are guesses)
     struct Info {
         _FILETIME AccessTime;
-        _FILETIME WriteTime;
-        _FILETIME CreationTime;
+        _FILETIME ModifyTime;
+        _FILETIME CreateTime;
         unsigned __int64 uiFileSize;
     };
 
@@ -1056,8 +1056,8 @@ BSResource::ErrorCode BSResource::LooseFileStreamBase::GetFileInfo(BSResource::I
         eResult = ConvertErrorCode(File.GetInfo(info));
     }
     if (eResult == kNone) {
-        arResult.ModifyTime = info.WriteTime;
-        arResult.CreateTime = info.CreationTime;
+        arResult.ModifyTime = info.ModifyTime;
+        arResult.CreateTime = info.CreateTime;
         arResult.uiFileSize = info.uiFileSize;
     }
     return eResult;

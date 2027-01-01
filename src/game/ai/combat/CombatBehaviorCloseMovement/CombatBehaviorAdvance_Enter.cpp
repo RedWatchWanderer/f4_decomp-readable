@@ -44,14 +44,14 @@ struct ActorSource {
   }
 };
 struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -115,7 +115,7 @@ struct CombatBehaviorThread {
   };
   CombatBehaviorStack Stack;
   struct FrameArray : BSTSmallArrayHeapAllocator<0x100> {
-    unsigned uiSize;
+    unsigned iSize;
     const StackFrame &operator[](unsigned i) const {
       return static_cast<const StackFrame *>(GetBuffer())[i];
     }
@@ -250,10 +250,10 @@ private:
   CombatPathingGoalPolicyFindTargetLocation &operator=(const CombatPathingGoalPolicyFindTargetLocation &);
 };
 struct CombatPathingSearchPolicyStandard {
-  void *pState, *pRequest;
+  void *pSearch, *pRequest;
   bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
   CombatPathingSearchPolicyStandard()
-      : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true),
+      : pSearch(0), pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true),
         bCanSwim(false), bCanFloat(false) {}
 };
 class CombatPathingRequest {
@@ -361,10 +361,10 @@ public:
 void CombatBehaviorAdvance::Enter() {
   CombatController *controller = CurrentController();
   ActorRef spattacker(ActorSource(controller->spCachedAttacker, ActorHandle(controller->hAttacker)));
-  Actor *attacker = spattacker.actor;
+  Actor *attacker = spattacker.pObject;
   controller = CurrentController();
   ActorRef sptarget(ActorSource(controller->spCachedTarget, ActorHandle(controller->hTarget)));
-  Actor *target = sptarget.actor;
+  Actor *target = sptarget.pObject;
   controller = CurrentController();
   CombatRange advanceRanges;
   CombatAIFormulas_CalcAdvanceRanges(attacker, target, advanceRanges);

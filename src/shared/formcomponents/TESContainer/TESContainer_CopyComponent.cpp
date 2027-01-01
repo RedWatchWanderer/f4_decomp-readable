@@ -37,15 +37,15 @@ struct TESContainer {
 
 struct LocalSource {
     uint64_t unk00;
-    void** sourceItems;
-    uint32_t count;
+    void** pContainerObjectsA;
+    uint32_t uiNumContainerObjects;
 };
 
 struct LocalItem {
-    uint32_t flags;
+    uint32_t i_count;
     uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pObj;
+    uint64_t pItemExtra;
 };
 
 void TESContainer_CopyComponent(TESContainer* output, void* apCopyFC)
@@ -58,7 +58,7 @@ void TESContainer_CopyComponent(TESContainer* output, void* apCopyFC)
 
     TESContainer_FreeObjectList(output);
 
-    uint32_t uicopy = pCopy->count;
+    uint32_t uicopy = pCopy->uiNumContainerObjects;
     if (uicopy == 0)
         return;
 
@@ -71,9 +71,9 @@ void TESContainer_CopyComponent(TESContainer* output, void* apCopyFC)
         LocalItem* item;
         if (raw != 0)
         {
-            raw->flags = 1;
-            raw->unk08 = 0;
-            raw->unk10 = 0;
+            raw->i_count = 1;
+            raw->pObj = 0;
+            raw->pItemExtra = 0;
             item = raw;
         }
         else
@@ -81,7 +81,7 @@ void TESContainer_CopyComponent(TESContainer* output, void* apCopyFC)
             item = 0;
         }
 
-        ContainerObject_Copy(item, pCopy->sourceItems[i]);
+        ContainerObject_Copy(item, pCopy->pContainerObjectsA[i]);
         ppnewobjects[j] = item;
         --j;
     }

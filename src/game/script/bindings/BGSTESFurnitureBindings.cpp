@@ -12,25 +12,25 @@
 
 // @f4 0x1413f0220  game/script/bindings/BGSTESFurnitureBindings.cpp:20
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 42 as "Furniture".  src: STRING "Furniture"
 void GameScript_BindTESFurnitureTypeToScript(Holder* holder)
 {
-    holder->sink->Report(42, "Furniture");
+    holder->pPtr->Report(42, "Furniture");
 }
 
 // @f4 0x1413f0390  game/script/bindings/BGSTESFurnitureBindings.cpp:29
 struct Record
 {
     unsigned char unknown[0x180];
-    unsigned __int64 value;
+    unsigned __int64 pAssociatedForm;
 };
 
 unsigned __int64 GameScript_BindTESFurnitureToScript_mem_Furniture_GetAssociatedForm_Furniture_GetAssociatedForm(void*, void*, const Record* self)
 {
-    return self->value;
+    return self->pAssociatedForm;
 }
 
 // @f4 0x1413f05d0  bsscript/bsscripttypetraitsobject.inl:21
@@ -50,7 +50,7 @@ struct OwnerData {
 };
 
 struct Owner {
-    OwnerData* data;  // 00
+    OwnerData* pPtr;  // 00
 };
 
 struct Container {
@@ -100,8 +100,8 @@ void BSScript_Internal_BindCObject_TESForm_BGSTESFurnitureBindings(Owner* owner,
 {
     uint32_t index = 0;
     NiObjectNET* object = 0;
-    if (owner->data->object) {
-        object = owner->data->object;
+    if (owner->pPtr->object) {
+        object = owner->pPtr->object;
         _InterlockedIncrement(&object->refCount);
     }
     if (registry->GetTypeIDForScriptObject(&object->name, &index)) {
@@ -178,13 +178,13 @@ void* UnpackScriptForm(const void* akVar) {
 // Private stand-in (Q5 debt): object with an optional attached resource.
 struct Attached12ed {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
 bool BSScript_NativeFunction0_TESFurniture_TESForm_HasStub(Attached12ed* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 
 // @f4 0x1413f0960  bsscript/bsscripttypetraits.h:94
@@ -212,14 +212,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
@@ -233,15 +233,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -257,8 +257,8 @@ template <class Base, class R>
 bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                    Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    return BSScript_NativeFunction0_StubHandler_CallStub_TESFurniture(arSelf, callback, arVM, auiStackID, arRetVal);
+    BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_TESFurniture(arSelf, pStub, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction0<TESFurniture, TESForm*>::MarshallAndDispatch(

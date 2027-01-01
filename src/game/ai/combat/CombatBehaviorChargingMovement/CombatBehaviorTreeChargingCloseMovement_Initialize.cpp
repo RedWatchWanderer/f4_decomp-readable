@@ -30,7 +30,7 @@ public:
     BSFixedString& operator=(BSFixedString&& arOther);
     ~BSFixedString();
 
-    const char* pString;
+    const char* pData;
 };
 
 // "Fallback", by address: as a literal its text is the same, but the alignment padding after it differs in this object.

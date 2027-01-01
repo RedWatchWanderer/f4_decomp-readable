@@ -40,15 +40,15 @@ struct Vec4 {
 // src: reasoned name
 struct UpdateTarget {
     unsigned char unknown00[0x10];  // 0x00
-    Vec4 results[4];                // 0x10
-    Vec4 offsets[4];                // 0x50
+    Vec4 SupportQueryPosA_WS[4];                // 0x10
+    Vec4 SupportQueryPosA_BS[4];                // 0x50
 };
 
 // The object the transform is taken from.  src: reasoned name
 struct GameObject {
     void** vtbl;                 // 0x000
     unsigned char unknown08[0x41c];
-    float field424;              // 0x424
+    float fStepHeight;              // 0x424
 };
 
 extern "C" void* bhkCharacterController_GetShape(GameObject* obj);
@@ -65,10 +65,10 @@ void UpdateVectors(UpdateTarget* target, GameObject* obj)
     __declspec(align(16)) Matrix matrix;
     ((TransformFn)obj->vtbl[0x1b8 / sizeof(void*)])(obj, &matrix);
     for (int i = 0; i < 4; ++i) {
-        __m128 v = _mm_set_ps(0.0f, obj->field424, 0.0f, 0.0f);
-        v = _mm_add_ps(v, *(const __m128*)&target->offsets[i]);
-        hkVector4f_setTransformedPos_hkTransformf((float*)&target->results[i], (float*)&matrix, (float*)&v);
-        target->results[i].z += obj->field424;
+        __m128 v = _mm_set_ps(0.0f, obj->fStepHeight, 0.0f, 0.0f);
+        v = _mm_add_ps(v, *(const __m128*)&target->SupportQueryPosA_BS[i]);
+        hkVector4f_setTransformedPos_hkTransformf((float*)&target->SupportQueryPosA_WS[i], (float*)&matrix, (float*)&v);
+        target->SupportQueryPosA_WS[i].z += obj->fStepHeight;
     }
 }
 
@@ -154,12 +154,12 @@ struct Object
 struct Other
 {
     uint8_t unknown000[0x424];
-    float unknown424;
+    float fStepHeight;
 };
 
 bool bhkQuadOrientationController_IsContactPointTooHighImpl(Object* object, Other* other, float limit, float value, int32_t index, bool* flag)
 {
-    float adjusted = value - object->unknown018[index].unknown000 + other->unknown424;
+    float adjusted = value - object->unknown018[index].unknown000 + other->fStepHeight;
     bool result = false;
     if (adjusted > 0.0f)
     {
@@ -180,10 +180,10 @@ private:
     void ResetSupportImpl() override;
 
     enum { NUM_SUPPORT_POINTS = 4 };
-    hkVector4f m_supportSearchPoints[NUM_SUPPORT_POINTS];
-    hkVector4f m_localSupportPoints[NUM_SUPPORT_POINTS];
-    hkVector4f m_supportPointSums[NUM_SUPPORT_POINTS];
-    unsigned int m_supportPointCounts[NUM_SUPPORT_POINTS];
+    hkVector4f SupportQueryPosA_WS[NUM_SUPPORT_POINTS];
+    hkVector4f SupportQueryPosA_BS[NUM_SUPPORT_POINTS];
+    hkVector4f SupportHeight[NUM_SUPPORT_POINTS];
+    unsigned int SupportHeightCount[NUM_SUPPORT_POINTS];
 };
 
 // src: PC_PDB_2019 0x141e16ff0
@@ -191,8 +191,8 @@ void bhkQuadOrientationController::ResetSupportImpl()
 {
     for (int i = 0; i < NUM_SUPPORT_POINTS; ++i)
     {
-        m_supportPointSums[i].setAll(FLT_MIN);
-        m_supportPointCounts[i] = 0;
+        SupportHeight[i].setAll(FLT_MIN);
+        SupportHeightCount[i] = 0;
     }
 }
 }   // namespace ns_bhkQuadOrientationController_ResetSupportImpl
@@ -217,10 +217,10 @@ private:
     void ClearSupportHeight();
 
     enum { NUM_SUPPORT_POINTS = 4 };
-    hkVector4f m_supportSearchPoints[NUM_SUPPORT_POINTS];
-    hkVector4f m_localSupportPoints[NUM_SUPPORT_POINTS];
-    hkVector4f m_supportPointSums[NUM_SUPPORT_POINTS];
-    unsigned int m_supportPointCounts[NUM_SUPPORT_POINTS];
+    hkVector4f SupportQueryPosA_WS[NUM_SUPPORT_POINTS];
+    hkVector4f SupportQueryPosA_BS[NUM_SUPPORT_POINTS];
+    hkVector4f SupportHeight[NUM_SUPPORT_POINTS];
+    unsigned int SupportHeightCount[NUM_SUPPORT_POINTS];
 };
 
 // src: PC_PDB_2019 0x141e17040
@@ -228,8 +228,8 @@ void bhkQuadOrientationController::ClearSupportHeight()
 {
     for (int i = 0; i < NUM_SUPPORT_POINTS; ++i)
     {
-        m_supportPointSums[i].setAll(FLT_MIN);
-        m_supportPointCounts[i] = 0;
+        SupportHeight[i].setAll(FLT_MIN);
+        SupportHeightCount[i] = 0;
     }
 }
 }   // namespace ns_bhkQuadOrientationController_ClearSupportHeight
@@ -284,7 +284,7 @@ struct StabilityPoints
 // The lambda's captures.
 struct StabilityPointVisitor
 {
-	StabilityPoints* points;
+	StabilityPoints* __this;
 };
 
 extern const float fBS2HkScaleSC_bhkQuadOrientationController;			// fBS2HkScaleSC
@@ -307,19 +307,19 @@ int bhkQuadOrientationController_lambda_39e30753_operator_call(StabilityPointVis
 		pos.m_quad.m128_f32[3] = 0.0f;
 		if (aspParent->name.pData == StabilityFrontC.pData)
 		{
-			self->points->front.m_quad = pos.m_quad;
+			self->__this->front.m_quad = pos.m_quad;
 		}
 		else if (aspParent->name.pData == StabilityBackC.pData)
 		{
-			self->points->back.m_quad = pos.m_quad;
+			self->__this->back.m_quad = pos.m_quad;
 		}
 		else if (aspParent->name.pData == StabilityLeftC.pData)
 		{
-			self->points->left.m_quad = pos.m_quad;
+			self->__this->left.m_quad = pos.m_quad;
 		}
 		else if (aspParent->name.pData == StabilityRightC.pData)
 		{
-			self->points->right.m_quad = pos.m_quad;
+			self->__this->right.m_quad = pos.m_quad;
 		}
 	}
 	return BSContainer::Continue;
@@ -357,30 +357,30 @@ struct hknpBSWorld;
 struct Collector
 {
     void* m0;
-    int m8;
+    int m_hints;
     uint8_t padc[0x4];
-    __m128 m10;
-    __m128 m20;
-    __m128 m30;
-    int m40;
+    __m128 m_earlyOutThreshold;
+    __m128 m_hit_m_position;
+    __m128 m_hit_m_normal;
+    int m_hit_m_fraction;
     uint8_t pad44[0x4];
     int m48;
     unsigned short m4c;
     uint8_t pad4e[0x2];
-    unsigned int m50;
-    int m54;
-    void* m58;
-    int m60;
+    unsigned int m_hit_m_queryBodyInfo_m_shapeKey;
+    int m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo;
+    void* m_hit_m_queryBodyInfo_m_shapeUserData;
+    int m_hit_m_hitBodyInfo_m_bodyId;
     unsigned short m64;
     uint8_t pad66[0x2];
-    unsigned int m68;
-    int m6c;
-    void* m70;
+    unsigned int m_hit_m_hitBodyInfo_m_shapeKey;
+    int m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo;
+    void* m_hit_m_hitBodyInfo_m_shapeUserData;
     void* m78;
-    unsigned char m80;
+    unsigned char m_hasHit;
     uint8_t pad81[0xf];
-    void* m90;
-    float m98;
+    void* rWorld;
+    float MoveMassLimit;
 };
 
 extern __m128 g_vectorfConstants_34_m128_f32_0;
@@ -391,41 +391,41 @@ extern unsigned char hknpBSQuadOrientationCollector_vftable[];
 Collector* hknpBSQuadOrientationCollector_ctor(Collector* apThis, void* arWorld, float aMoveMassLimit)
 {
     apThis->m0 = hknpCollisionQueryCollector_vftable;
-    apThis->m8 = 0;
-    apThis->m10 = g_vectorfConstants_34_m128_f32_0;
+    apThis->m_hints = 0;
+    apThis->m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     apThis->m0 = hknpClosestHitCollector_vftable;
     apThis->m78 = 0;
-    (&apThis->m40)[0] = 0x7f7fffee;
-    apThis->m20 = _mm_setzero_ps();
-    apThis->m30 = _mm_setzero_ps();
+    (&apThis->m_hit_m_fraction)[0] = 0x7f7fffee;
+    apThis->m_hit_m_position = _mm_setzero_ps();
+    apThis->m_hit_m_normal = _mm_setzero_ps();
     (&apThis->m48)[0] = 0x7fffffff;
-    apThis->m50 = 0xffffffff;
+    apThis->m_hit_m_queryBodyInfo_m_shapeKey = 0xffffffff;
     (&apThis->m4c)[0] = 0xffff;
-    apThis->m54 = 0;
-    apThis->m58 = 0;
-    apThis->m60 = 0x7fffffff;
-    apThis->m68 = 0xffffffff;
+    apThis->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apThis->m_hit_m_queryBodyInfo_m_shapeUserData = 0;
+    apThis->m_hit_m_hitBodyInfo_m_bodyId = 0x7fffffff;
+    apThis->m_hit_m_hitBodyInfo_m_shapeKey = 0xffffffff;
     (&apThis->m64)[0] = 0xffff;
-    apThis->m6c = 0;
-    apThis->m70 = 0;
-    apThis->m10 = g_vectorfConstants_34_m128_f32_0;
+    apThis->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apThis->m_hit_m_hitBodyInfo_m_shapeUserData = 0;
+    apThis->m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     (&apThis->m78)[0] = 0;
-    apThis->m20 = _mm_setzero_ps();
-    (&apThis->m40)[0] = 0x7f7fffee;
-    apThis->m30 = _mm_setzero_ps();
+    apThis->m_hit_m_position = _mm_setzero_ps();
+    (&apThis->m_hit_m_fraction)[0] = 0x7f7fffee;
+    apThis->m_hit_m_normal = _mm_setzero_ps();
     (&apThis->m48)[0] = 0x7fffffff;
-    apThis->m50 = 0xffffffff;
+    apThis->m_hit_m_queryBodyInfo_m_shapeKey = 0xffffffff;
     (&apThis->m4c)[0] = 0xffff;
-    apThis->m54 = 0;
-    apThis->m58 = 0;
-    apThis->m60 = 0x7fffffff;
-    apThis->m68 = 0xffffffff;
+    apThis->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apThis->m_hit_m_queryBodyInfo_m_shapeUserData = 0;
+    apThis->m_hit_m_hitBodyInfo_m_bodyId = 0x7fffffff;
+    apThis->m_hit_m_hitBodyInfo_m_shapeKey = 0xffffffff;
     (&apThis->m64)[0] = 0xffff;
-    apThis->m6c = 0;
-    apThis->m70 = 0;
-    apThis->m80 = 0;
-    (&apThis->m98)[0] = aMoveMassLimit;
-    (&apThis->m90)[0] = arWorld;
+    apThis->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo = 0;
+    apThis->m_hit_m_hitBodyInfo_m_shapeUserData = 0;
+    apThis->m_hasHit = 0;
+    (&apThis->MoveMassLimit)[0] = aMoveMassLimit;
+    (&apThis->rWorld)[0] = arWorld;
     (&apThis->m0)[0] = hknpBSQuadOrientationCollector_vftable;
     return apThis;
 }
@@ -529,8 +529,8 @@ struct hknpCollisionResult
         hknpBodyId m_bodyId;
         hkUint32 m_shapeKey;
         hkUint32 m_materialId;
-        hkPadSpu<hkUint32> m_collisionFilterInfo;
-        hkUint64 m_userData;
+        hkPadSpu<hkUint32> m_shapeCollisionFilterInfo;
+        hkUint64 m_shapeUserData;
     };
 
     hkVector4f m_position;
@@ -581,9 +581,9 @@ struct hknpBody
 
 struct hknpMotion
 {
-    hkVector4f m_centerOfMass;
+    hkVector4f m_centerOfMassAndMassFactor;
     hkQuaternionf m_orientation;
-    hkHalf m_inverseInertiaAndMass[4];
+    hkHalf m_inverseInertia[4];
     std::aligned_storage<0x58, 8>::type m_motionState;
 };
 
@@ -663,7 +663,7 @@ private:
 // src: PC_PDB_2019 0x141e17f30
 void hknpBSQuadOrientationCollector::addHit(const hknpCollisionResult& arHit)
 {
-    const hkPadSpu<hkUint32> bodyFilter = arHit.m_hitBodyInfo.m_collisionFilterInfo;
+    const hkPadSpu<hkUint32> bodyFilter = arHit.m_hitBodyInfo.m_shapeCollisionFilterInfo;
     const hknpBody& body = m_world->getWorld()->getBody(arHit.m_hitBodyInfo.m_bodyId);
     if (body.isTriggerVolume())
         return;
@@ -677,7 +677,7 @@ void hknpBSQuadOrientationCollector::addHit(const hknpCollisionResult& arHit)
     {
         const hknpMotion& motion = m_world->getWorld()->getMotion(body.m_motionId);
         hkVector4f inverseInertiaAndMass;
-        inverseInertiaAndMass.load<4>(motion.m_inverseInertiaAndMass);
+        inverseInertiaAndMass.load<4>(motion.m_inverseInertia);
         hkSimdFloat32 mass;
         mass.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(inverseInertiaAndMass.getComponent<3>());
         const float supportMass = mass.getReal();

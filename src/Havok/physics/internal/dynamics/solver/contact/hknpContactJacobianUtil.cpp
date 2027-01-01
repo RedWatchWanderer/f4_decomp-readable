@@ -11,7 +11,7 @@
 // @f4 0x141894570  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:47
 namespace ns_hknpContactJacobianUtil_getBodyIdA {
 struct Object;
-struct Object2;
+struct hknpBodyId;
 
 struct Object
 {
@@ -19,15 +19,15 @@ struct Object
     int m8; // +0x8
 };
 
-struct Object2
+struct hknpBodyId
 {
-    int m0; // +0x0
+    int m_value; // +0x0
 };
 
 
-Object2* hknpContactJacobianUtil_getBodyIdA(Object2* apArg1, void* solverType, Object* jac)
+hknpBodyId* hknpContactJacobianUtil_getBodyIdA(hknpBodyId* apArg1, void* solverType, Object* jac)
 {
-    apArg1->m0 = jac->m8;
+    apArg1->m_value = jac->m8;
     return apArg1;
 }
 }   // namespace ns_hknpContactJacobianUtil_getBodyIdA
@@ -35,7 +35,7 @@ Object2* hknpContactJacobianUtil_getBodyIdA(Object2* apArg1, void* solverType, O
 // @f4 0x141894580  Havok/physics/internal/dynamics/solver/contact/hknpContactJacobianUtil.cpp:59
 namespace ns_hknpContactJacobianUtil_getBodyIdB {
 struct Object;
-struct Object2;
+struct hknpBodyId;
 
 struct Object
 {
@@ -43,15 +43,15 @@ struct Object
     int mc; // +0xc
 };
 
-struct Object2
+struct hknpBodyId
 {
-    int m0; // +0x0
+    int m_value; // +0x0
 };
 
 
-Object2* hknpContactJacobianUtil_getBodyIdB(Object2* apArg1, void* solverType, Object* jac)
+hknpBodyId* hknpContactJacobianUtil_getBodyIdB(hknpBodyId* apArg1, void* solverType, Object* jac)
 {
-    apArg1->m0 = jac->mc;
+    apArg1->m_value = jac->mc;
     return apArg1;
 }
 }   // namespace ns_hknpContactJacobianUtil_getBodyIdB
@@ -68,7 +68,7 @@ enum Enum {
 struct hknpContactJacobian {
     void* unk00;
     void* unk08;
-    uint32_t field10;
+    uint32_t m_solverVelIdA;
 };
 
 extern "C" void* hknpStreamContactJacobianUtil_getJacModHdr(const hknpContactJacobian* jac);
@@ -79,7 +79,7 @@ namespace hknpContactJacobianUtil {
 // src: PC_PDB_2019 0x141894590
 unsigned int getShapeKeyA(hknpContactSolverType::Enum solverType, const hknpContactJacobian* jac)
 {
-    if (solverType == hknpContactSolverType::kSimple) return jac->field10;
+    if (solverType == hknpContactSolverType::kSimple) return jac->m_solverVelIdA;
     void* jm = hknpStreamContactJacobianUtil_getJacModHdr(jac);
     return hknpStreamContactJacobianUtil_getJacModMfoldData(jm)->m_shapeKeyA;
 }

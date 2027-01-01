@@ -293,14 +293,14 @@ namespace BSResource
 
         bool HasData() const
         {
-            unsigned state = uiCtrl & STATE_MASK;
+            unsigned state = Ctrl & STATE_MASK;
             return state == STATE_LOADED || state == STATE_RELEASING;
         }
 
-        char m_entryHeader[0xc];
-        volatile unsigned uiCtrl;   // 0c
+        char NameID[0xc];
+        volatile unsigned Ctrl;   // 0c
         char m_entryLinks[0x10];
-        T data;            // 20
+        T Data;            // 20
     };
 
     // src: PC_PDB_2019 (BSResource::RHandleType, reduced)
@@ -311,7 +311,7 @@ namespace BSResource
         T GetData() const
         {
             if (pEntry && pEntry->HasData())
-                return pEntry->data;
+                return pEntry->Data;
             return 0;
         }
 
@@ -428,19 +428,19 @@ namespace ns_BGSTerrainNode_CheckIntersectsLoadedRange {
 class TESWorldSpace;
 struct BGSTerrainManager {
     uint8_t unk00[8];
-    TESWorldSpace* key;
+    TESWorldSpace* pWorld;
 };
 
 struct Holder {
     BGSTerrainManager* source;
 };
 
-struct View {
+struct TES {
     uint8_t unk00[0x48];
-    uint32_t extent;
-    uint32_t origin;
+    uint32_t iCurrentGridX;
+    uint32_t iCurrentGridY;
     uint8_t unk50[8];
-    void* blocker;
+    void* pInteriorCell;
 };
 
 struct BGSTerrainNode {
@@ -453,21 +453,21 @@ struct BGSTerrainNode {
     void CheckIntersectsLoadedRange();
 };
 
-extern View* tes_2;
+extern TES* tes_2;
 extern uint32_t BGSTerrainNode_Settings_uGridsToLoad;
 extern int32_t uGridsToLoad_uValue_str;
-void* TES_GetWorldSpace(View* view);
+void* TES_GetWorldSpace(TES* view);
 
 void BGSTerrainNode::CheckIntersectsLoadedRange()
 {
-    void* key = pManager->key;
-    if (key != TES_GetWorldSpace(tes_2) || tes_2->blocker != 0) {
+    void* key = pManager->pWorld;
+    if (key != TES_GetWorldSpace(tes_2) || tes_2->pInteriorCell != 0) {
         uiNodeState &= 0xffffbfff;
         return;
     }
-    View* tes = tes_2;
-    int32_t istartingCellX = tes->extent;
-    int32_t istartingCellY = tes->origin;
+    TES* tes = tes_2;
+    int32_t istartingCellX = tes->iCurrentGridX;
+    int32_t istartingCellY = tes->iCurrentGridY;
     uint32_t flags = uiNodeState;
     int32_t margin = BGSTerrainNode_Settings_uGridsToLoad >> 1;
     int32_t span = (flags >> 0x15) & 0x3fc;
@@ -705,16 +705,16 @@ bool BGSTerrainNode_GetPointIsInNode(const TerrainNode* node, const Point2& poin
 struct TerrainNode
 {
     uint8_t nodeData[0x30];
-    TerrainNode* children;
-    TerrainNode* parent;
-    uint32_t packedSize;
-    uint32_t nodeFlags;
-    int16_t originX;
-    int16_t originY;
+    TerrainNode* pChildren;
+    TerrainNode* pParent;
+    uint32_t uiNodeState;
+    uint32_t uiNodeNumber;
+    int16_t sBaseCellX;
+    int16_t sBaseCellY;
 
     TerrainNode* Child(uint32_t index)
     {
-        return children ? children + index : 0;
+        return pChildren ? pChildren + index : 0;
     }
 
     TerrainNode* BGSTerrainNode_GetNodeForPoint(const Point2& point, uint32_t size);
@@ -725,10 +725,10 @@ TerrainNode* TerrainNode::BGSTerrainNode_GetNodeForPoint(const Point2& point, ui
     TerrainNode* pnode = 0;
     if (BGSTerrainNode_GetPointIsInNode(this, point))
     {
-        if (size == ((packedSize >> 21) & 0x3fc))
+        if (size == ((uiNodeState >> 21) & 0x3fc))
             return this;
 
-        if (children)
+        if (pChildren)
         {
             for (int32_t i = 0; i < 4; ++i)
             {
@@ -827,7 +827,7 @@ extern unsigned int BGSTerrainNode_Settings_uLockedObjectMapLOD;   // object LOD
 class BGSTerrainManager {
 public:
     uint8_t pNode[0x20];
-    unsigned int uiMinLevel;
+    unsigned int iMinLevel;
 };
 
 // src: PC_PDB_2019 (layout of the members used here)
@@ -836,22 +836,22 @@ public:
     void SetMapMode();
 
     // LOD level (bits 23-30) times 4: the cell size of this node's level (4, 8, 16 or 32).
-    uint32_t GetLODCellSize() const { return (flags >> 21) & 0x3fc; }
-    bool IsLandRequested() const { return (flags >> 4) & 1; }
-    bool AreObjectsRequested() const { return (flags >> 8) & 1; }
+    uint32_t GetLODCellSize() const { return (uiNodeState >> 21) & 0x3fc; }
+    bool IsLandRequested() const { return (uiNodeState >> 4) & 1; }
+    bool AreObjectsRequested() const { return (uiNodeState >> 8) & 1; }
 
     BGSTerrainManager* pManager;
-    BSResource::EntryBase* spPrevLand;
-    BSResource::EntryBase* spPrevObjects;
+    BSResource::EntryBase* ChunkHandle;
+    BSResource::EntryBase* BlockHandle;
     uint8_t unk18[0x20 - 0x18];
-    BSResource::EntryBase* spLand;
-    BSResource::EntryBase* spObjects;
+    BSResource::EntryBase* MapChunkHandle;
+    BSResource::EntryBase* MapBlockHandle;
     BGSTerrainNode* pChildren;     // four children, 0x50 bytes each
     uint8_t unk38[0x40 - 0x38];
-    unsigned int flags;
+    unsigned int uiNodeState;
     uint8_t unk44[0x48 - 0x44];
-    short sX;
-    short sY;
+    short sBaseCellX;
+    short sBaseCellY;
     uint8_t unk4C[0x50 - 0x4c];
 };
 
@@ -860,32 +860,32 @@ void BGSTerrainNode::SetMapMode()
 {
     // Land LOD: show this node's chunk when it is at the map-mode level, otherwise hide the previous one.
     if (GetLODCellSize() == BGSTerrainNode_Settings_uLockedTerrainLOD && !IsLandRequested()) {
-        if (!spLand && BGSBtrDB_Demand(spLand, this, GetLODCellSize(), sX, sY) == ::BSResource::EC_NOT_EXIST) {
-            flags = (flags & ~0xeu) | 0x10;
+        if (!MapChunkHandle && BGSBtrDB_Demand(MapChunkHandle, this, GetLODCellSize(), sBaseCellX, sBaseCellY) == ::BSResource::EC_NOT_EXIST) {
+            uiNodeState = (uiNodeState & ~0xeu) | 0x10;
         }
-        if (spLand && spLand->IsLoaded()) {
-            static_cast<BGSTerrainChunk*>(spLand->pData)->Attach();
-            static_cast<BGSTerrainChunk*>(spLand->pData)->Show();
+        if (MapChunkHandle && MapChunkHandle->IsLoaded()) {
+            static_cast<BGSTerrainChunk*>(MapChunkHandle->pData)->Attach();
+            static_cast<BGSTerrainChunk*>(MapChunkHandle->pData)->Show();
         }
-    } else if (spPrevLand && spPrevLand->IsLoaded() && static_cast<BGSTerrainChunk*>(spPrevLand->pData)->bAttached) {
-        static_cast<BGSTerrainChunk*>(spPrevLand->pData)->Hide();
+    } else if (ChunkHandle && ChunkHandle->IsLoaded() && static_cast<BGSTerrainChunk*>(ChunkHandle->pData)->bAttached) {
+        static_cast<BGSTerrainChunk*>(ChunkHandle->pData)->Hide();
     }
 
     // Object LOD, the same way.
     if (GetLODCellSize() == BGSTerrainNode_Settings_uLockedObjectMapLOD && !AreObjectsRequested()) {
-        if (!spObjects && BGSBtoDB_Demand(spObjects, this, GetLODCellSize(), sX, sY) == ::BSResource::EC_NOT_EXIST) {
-            flags = (flags & ~0xe0u) | 0x100;
+        if (!MapBlockHandle && BGSBtoDB_Demand(MapBlockHandle, this, GetLODCellSize(), sBaseCellX, sBaseCellY) == ::BSResource::EC_NOT_EXIST) {
+            uiNodeState = (uiNodeState & ~0xe0u) | 0x100;
         }
-        if (spObjects && spObjects->IsLoaded()) {
-            static_cast<BGSDistantObjectBlock*>(spObjects->pData)->Attach();
-            static_cast<BGSDistantObjectBlock*>(spObjects->pData)->spNode->SetAppCulled(false);
+        if (MapBlockHandle && MapBlockHandle->IsLoaded()) {
+            static_cast<BGSDistantObjectBlock*>(MapBlockHandle->pData)->Attach();
+            static_cast<BGSDistantObjectBlock*>(MapBlockHandle->pData)->spNode->SetAppCulled(false);
         }
-    } else if (spPrevObjects && spPrevObjects->IsLoaded() &&
-               static_cast<BGSDistantObjectBlock*>(spPrevObjects->pData)->bAttached) {
-        static_cast<BGSDistantObjectBlock*>(spPrevObjects->pData)->spNode->SetAppCulled(true);
+    } else if (BlockHandle && BlockHandle->IsLoaded() &&
+               static_cast<BGSDistantObjectBlock*>(BlockHandle->pData)->bAttached) {
+        static_cast<BGSDistantObjectBlock*>(BlockHandle->pData)->spNode->SetAppCulled(true);
     }
 
-    if (GetLODCellSize() > pManager->uiMinLevel) {
+    if (GetLODCellSize() > pManager->iMinLevel) {
         for (unsigned int i = 0; i < 4; ++i) {
             if (pChildren && &pChildren[i]) {
                 pChildren[i].SetMapMode();
@@ -984,7 +984,7 @@ class BGSTerrainManager
 {
 public:
     unsigned char allocatorData[0x20];
-    unsigned int minimumNodeSize;
+    unsigned int iMinLevel;
 };
 
 extern unsigned int BGSTerrainNode_Settings_uLockedTerrainLOD;
@@ -1037,7 +1037,7 @@ void BGSTerrainNode::LeaveMapMode()
         }
     }
 
-    if (GetNodeSize() > manager->minimumNodeSize) {
+    if (GetNodeSize() > manager->iMinLevel) {
         for (unsigned int index = 0; index < 4; ++index) {
             BGSTerrainNode* child = GetChild(index);
             if (child) {
@@ -1056,13 +1056,13 @@ namespace BSResource {
 
     // A cache entry: state in bits 28-30 of the flags, the loaded object at +0x20.  Reasoned layout.
     struct EntryBase {
-        unsigned int GetState() const { return flags & 0x70000000; }
+        unsigned int GetState() const { return Ctrl & 0x70000000; }
         bool IsLoaded() const { unsigned int s = GetState(); return s == 0x30000000 || s == 0x40000000; }
 
-        uint8_t pNode[0x0c];
-        volatile unsigned int flags;
+        uint8_t NameID[0x0c];
+        volatile unsigned int Ctrl;
         uint8_t unk10[0x20 - 0x10];
-        void* pData;
+        void* Data;
     };
 }
 
@@ -1107,7 +1107,7 @@ extern unsigned int BGSTerrainNode_Settings_uLockedObjectMapLOD;   // object LOD
 class BGSTerrainManager {
 public:
     uint8_t pNode[0x20];
-    unsigned int uiMinLevel;
+    unsigned int iMinLevel;
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -1157,7 +1157,7 @@ void BGSTerrainNode::LoadMapData()
         }
     }
 
-    if (GetLODCellSize() > pManager->uiMinLevel) {
+    if (GetLODCellSize() > pManager->iMinLevel) {
         for (unsigned int i = 0; i < 4; ++i) {
             GetChild(i)->LoadMapData();
         }
@@ -1505,17 +1505,17 @@ struct Cell {
 };
 
 struct Grid {
-    void* unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* result;
-    uint64_t unk38;
+    void* pManager;
+    uint64_t ChunkHandle;
+    uint64_t BlockHandle;
+    uint64_t TreeHandle;
+    uint64_t MapChunkHandle;
+    uint64_t MapBlockHandle;
+    void* pChildren;
+    uint64_t pParent;
     uint64_t unk40;
-    uint16_t low;
-    uint16_t high;
+    uint16_t sBaseCellX;
+    uint16_t sBaseCellY;
 };
 
 Cell* BGSTerrainManager_AllotChildNodes(void* arg);
@@ -1523,28 +1523,28 @@ void* BGSTerrainNode_ctor(Cell* cell, void* owner, Grid* grid, uint32_t a, uint1
 
 void BGSTerrainNode_CreateChildren(Grid* self, uint32_t size)
 {
-    uint16_t low = self->low;
-    uint16_t high = self->high;
+    uint16_t low = self->sBaseCellX;
+    uint16_t high = self->sBaseCellY;
     uint32_t half = size >> 1;
     uint16_t lowEnd = low + (uint16_t)half;
     uint16_t highEnd = high + (uint16_t)half;
 
-    Cell* cell = BGSTerrainManager_AllotChildNodes(self->unk00);
+    Cell* cell = BGSTerrainManager_AllotChildNodes(self->pManager);
     if (!cell)
         return;
 
-    self->result = BGSTerrainNode_ctor(cell, self->unk00, self, self->low, self->high, half);
+    self->pChildren = BGSTerrainNode_ctor(cell, self->pManager, self, self->sBaseCellX, self->sBaseCellY, half);
 
     cell = cell + 1;
     if (cell)
-        BGSTerrainNode_ctor(cell, self->unk00, self, self->low, highEnd, half);
+        BGSTerrainNode_ctor(cell, self->pManager, self, self->sBaseCellX, highEnd, half);
 
     cell = cell + 1;
     if (cell)
-        BGSTerrainNode_ctor(cell, self->unk00, self, lowEnd, self->high, half);
+        BGSTerrainNode_ctor(cell, self->pManager, self, lowEnd, self->sBaseCellY, half);
 
     if (cell + 1)
-        BGSTerrainNode_ctor(cell + 1, self->unk00, self, lowEnd, highEnd, half);
+        BGSTerrainNode_ctor(cell + 1, self->pManager, self, lowEnd, highEnd, half);
 }
 
 // @f4 0x1407c72f0  shared/distantterrain/BGSTerrainNode.cpp:790
@@ -1887,7 +1887,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 
 struct QueueNode {
     uint8_t fields[0x18];
-    QueueNode* next;
+    QueueNode* pNext;
 };
 
 struct Owner {
@@ -1895,28 +1895,28 @@ struct Owner {
 };
 
 struct QueueSlot {
-    uint32_t lock;
+    uint32_t Lock;
     uint32_t reserved;
-    QueueNode* head;
-    QueueNode** tail;
+    QueueNode* pHead;
+    QueueNode** ppTail;
 };
 
 struct SlotRing {
-    QueueSlot slots[128];
-    uint32_t cursor;
+    QueueSlot Buckets[128];
+    uint32_t uiStep;
 };
 
 void BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(void* context, QueueNode* node, uint32_t index);
 
 inline bool TakeHead(QueueSlot* slot, QueueNode*& taken)
 {
-    QueueNode* head = slot->head;
+    QueueNode* head = slot->pHead;
     if (head == 0) {
         return false;
     }
     taken = head;
-    slot->head = head->next;
-    head->next = 0;
+    slot->pHead = head->pNext;
+    head->pNext = 0;
     return true;
 }
 
@@ -1925,14 +1925,14 @@ void BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(SlotRing* ring, Owner* 
 {
     uint32_t index;
     do {
-        index = ring->cursor;
-    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->cursor), (index + 1) & 0x7f, index) != static_cast<long>(index));
+        index = ring->uiStep;
+    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->uiStep), (index + 1) & 0x7f, index) != static_cast<long>(index));
 
-    QueueSlot* slot = &ring->slots[index];
+    QueueSlot* slot = &ring->Buckets[index];
     QueueNode* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -1942,11 +1942,11 @@ void BSResource_EntryBucketQueue_Process_lambda_43a7d6e3(SlotRing* ring, Owner* 
         }
         _mm_mfence();
         bool found = TakeHead(slot, node);
-        if (found && slot->head == 0) {
-            slot->tail = &slot->head;
+        if (found && slot->pHead == 0) {
+            slot->ppTail = &slot->pHead;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&slot->Lock), 0);
         if (!found) {
             return;
         }
@@ -2053,7 +2053,7 @@ struct ObjectPointerArray : BSTArrayHeapAllocator, BSTArrayBase
 struct BGSTerrainManager
 {
     uint8_t unk00[0x68];
-    ObjectPointerArray objects;  // 0x68
+    ObjectPointerArray UpdateNodes;  // 0x68
 
     void BGSTerrainManager_AddUpdateNode(ListedObject* object);
 };
@@ -2061,7 +2061,7 @@ struct BGSTerrainManager
 // Appends an object to the list.
 void BGSTerrainManager::BGSTerrainManager_AddUpdateNode(ListedObject* apNode)
 {
-    objects.PushBack(apNode);
+    UpdateNodes.PushBack(apNode);
 }
 }   // namespace ns_BGSTerrainManager_AddUpdateNode
 

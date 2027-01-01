@@ -199,9 +199,9 @@ struct CollectedObjectData {
 };
 
 struct CollectedBTreeNode {
-    unsigned char entries[0xa0];
-    CollectedBTreeNode* children[11];
-    unsigned int size;
+    unsigned char Entries[0xa0];
+    CollectedBTreeNode* pNodes[11];
+    unsigned int uiUsedEntries;
 };
 
 struct NoOpFunctor {};
@@ -224,17 +224,17 @@ public:
         pRoot = 0;
         pAvailNodes = 0;
         CollectedBTreeNode* root = static_cast<CollectedBTreeNode*>(BSTObjectArenaScrapAlloc_Allocate(this, 0x100));
-        root->size = 0;
-        root->children[0] = 0;
+        root->uiUsedEntries = 0;
+        root->pNodes[0] = 0;
         pRoot = root;
     }
     __forceinline ~CollectedGeomMap() {
         CollectedBTreeNode* root = pRoot;
         if (root) {
             NoOpFunctor noop;
-            unsigned int count = root->size;
+            unsigned int count = root->uiUsedEntries;
             if (count) {
-                CollectedBTreeNode** child = root->children;
+                CollectedBTreeNode** child = root->pNodes;
                 do {
                     BSTBTreePolicy_ClearNode_CollectedObjectData(this, child, noop, true);
                     ++child;
@@ -248,7 +248,7 @@ public:
         CollectedBTreeNode* avail = pAvailNodes;
         while (avail) {
             CollectedBTreeNode* cur = avail;
-            avail = avail->children[0];
+            avail = avail->pNodes[0];
             BSTObjectArenaScrapAlloc_Deallocate(this, cur);
         }
         uiActiveEntry = 0;
@@ -405,10 +405,10 @@ class NiCamera;
 struct NiUpdateData {
     float fTime;
     NiCamera* pCamera;
-    unsigned int uiFlags;
-    unsigned int uiRenderObjects;
-    unsigned int uiFadeNodeDepth;
-    NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
+    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
 class ExtraCombinedRefs : public BSExtraData {
@@ -434,16 +434,16 @@ struct BSAutoWriteLock {
 class ExtraDataList {
 public:
     void* vtable;
-    unsigned char baseExtraList[0x18];
-    BSReadWriteLock rwLock;
+    unsigned char ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 
     __forceinline BSExtraData* GetByType(unsigned char acType) {
-        BSAutoReadLock lock(rwLock);
-        return BaseExtraList_GetExtraData(reinterpret_cast<const BaseExtraList*>(baseExtraList), acType);
+        BSAutoReadLock lock(ExtraRWLock);
+        return BaseExtraList_GetExtraData(reinterpret_cast<const BaseExtraList*>(ExtraData), acType);
     }
     __forceinline BSExtraData* Add(BSExtraData* apExtra) {
-        BSAutoWriteLock lock(rwLock);
-        return BaseExtraList_AddExtra(reinterpret_cast<BaseExtraList*>(baseExtraList), apExtra);
+        BSAutoWriteLock lock(ExtraRWLock);
+        return BaseExtraList_AddExtra(reinterpret_cast<BaseExtraList*>(ExtraData), apExtra);
     }
 };
 
@@ -505,12 +505,12 @@ public:
     // Q14: low byte of PDB unsigned short sCellFlags gives movzx eax, byte ptr [rsi+0x40] in GetGridX/GetGridY.
     unsigned char ucCellFlags;
     unsigned char cellFlagsRest[7];
-    ExtraDataList* pExtraList;
+    ExtraDataList* spExtraList;
     EXTERIOR_DATA* pExteriorData;
     unsigned char cellBeforeRefs[0x70 - 0x58];
     CellRefArray ReferencesA;
     unsigned char cellBeforeLock[0xc0 - 0x88];
-    BSSpinLock SpinLock;
+    BSSpinLock kSpinLock;
     TESWorldSpace* pWorldSpace;
     LOADED_CELL_DATA* pLoadedData;
 
@@ -523,13 +523,13 @@ typedef BSTObjectArena<CollectedObjectData, BSTObjectArenaScrapAlloc, 64> Collec
 typedef BSTObjectArena<hknpBodyCinfo, BSTObjectArenaScrapAlignAlloc<16>, 32> CombinedBodiesArena;
 
 struct Lambda1 {
-    TESObjectCELL* self;
-    PortalGraphRefMap* portalgraphrefmap;
-    Lambda1(TESObjectCELL* a, PortalGraphRefMap* b) : self(a), portalgraphrefmap(b) {}
+    TESObjectCELL* __this;
+    PortalGraphRefMap* arNodeToPortalGraphRefMap;
+    Lambda1(TESObjectCELL* a, PortalGraphRefMap* b) : __this(a), arNodeToPortalGraphRefMap(b) {}
 };
 
 struct CollectRefsFunc {
-    TESObjectCELL* self;
+    TESObjectCELL* __this;
     PortalGraphRefMap* portalgraphrefmap;
     ExtraCombinedRefs** pextra;
     CollectedGeomMap* collectedgeommap;
@@ -537,8 +537,8 @@ struct CollectRefsFunc {
 };
 
 struct ProcessArrayFunc {
-    TESObjectCELL* self;
-    void** pThreadLocal;
+    TESObjectCELL* __this;
+    void** warnIfCombineFailure;
     hknpMaterial* defaultPhysicsStaticMaterial;
     CombinedBodiesArena* combinedStaticBodies;
     ExtraCombinedRefs** pextra;
@@ -556,14 +556,14 @@ struct ForEachLambda {
 struct IterateInteriorLambda {
     AddedScrapSet* addedset;
     ProcessArrayFunc* processarrayfunc;
-    TESObjectCELL* self;
-    IterateInteriorLambda(AddedScrapSet* a, ProcessArrayFunc* b, TESObjectCELL* c) : addedset(a), processarrayfunc(b), self(c) {}
+    TESObjectCELL* __this;
+    IterateInteriorLambda(AddedScrapSet* a, ProcessArrayFunc* b, TESObjectCELL* c) : addedset(a), processarrayfunc(b), __this(c) {}
 };
 
 struct IterateExteriorLambda {
     ProcessArrayFunc* processarrayfunc;
-    TESObjectCELL* self;
-    IterateExteriorLambda(ProcessArrayFunc* a, TESObjectCELL* b) : processarrayfunc(a), self(b) {}
+    TESObjectCELL* __this;
+    IterateExteriorLambda(ProcessArrayFunc* a, TESObjectCELL* b) : processarrayfunc(a), __this(b) {}
 };
 
 extern void SettingHandlerMap_SettingUpdated(const Setting& arSetting);
@@ -627,7 +627,7 @@ static __forceinline int FloorToGrid(float f) {
 
 // Our helper name: visits the cell's references under its lock until the functor stops.
 static __forceinline void ForEachPortalRef(TESObjectCELL* apCell, const Lambda1& arFunctor) {
-    BSAutoLock<BSSpinLock> lock(apCell->SpinLock);
+    BSAutoLock<BSSpinLock> lock(apCell->kSpinLock);
     int i = static_cast<int>(apCell->ReferencesA.size) - 1;
     int res = 1;
     for (; i >= 0 && res == 1; --i) {
@@ -664,18 +664,18 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
     pLoadedData->PreCombinedA.Clear();
     TESObjectCELL_ReAddCombinedObjectRefs(this);
 
-    ExtraCombinedRefs* pextra = static_cast<ExtraCombinedRefs*>(pExtraList->GetByType(0xc5));
+    ExtraCombinedRefs* pextra = static_cast<ExtraCombinedRefs*>(spExtraList->GetByType(0xc5));
     if (!pextra) {
         void* mem = MemoryManager::Instance().Allocate(0x90, 0, false);
         pextra = mem ? ExtraCombinedRefs_ctor(mem, 0x80, 4) : 0;
-        pExtraList->Add(pextra);
+        spExtraList->Add(pextra);
     } else {
         ExtraCombinedRefs_Clear(pextra);
     }
 
     CollectRefsFunc collectrefsfunc = { this, &portalgraphrefmap, &pextra, &collectedgeommap, &collectedObjectArena };
     {
-        BSAutoLock<BSSpinLock> lock(SpinLock);
+        BSAutoLock<BSSpinLock> lock(kSpinLock);
         int i = static_cast<int>(ReferencesA.size) - 1;
         int res = 1;
         for (; i >= 0 && res == 1; --i) {
@@ -685,7 +685,7 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
 
     if (!(ucCellFlags & 1)) {
         TESObjectCELL* pSkyCell = TESWorldSpace_GetSkyCell(pWorldSpace);
-        BSAutoLock<BSSpinLock> lock(pSkyCell->SpinLock);
+        BSAutoLock<BSSpinLock> lock(pSkyCell->kSpinLock);
         for (int i = static_cast<int>(pSkyCell->ReferencesA.size) - 1; i >= 0; --i) {
             TESObjectREFR* ref = pSkyCell->ReferencesA[i];
             if (ref) {
@@ -760,7 +760,7 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
 
             pLoadedData->PreCombinedA.Add(spNode);
 
-            bhkWorld* pWorld = (ucCellFlags & 1) ? ExtraDataList_GetbhkWorld(pExtraList) : *BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
+            bhkWorld* pWorld = (ucCellFlags & 1) ? ExtraDataList_GetbhkWorld(spExtraList) : *BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
             bhkWorld_AddObjects(pWorld, spNode, true, false, 7, false, 0);
 
             NiUpdateData ud;

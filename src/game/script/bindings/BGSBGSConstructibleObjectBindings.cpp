@@ -27,13 +27,13 @@ public:
 // The object whose first member holds the registry.  src: reasoned name
 struct FormTypeOwner
 {
-    FormTypeRegistry* m_pRegistry;  // 0x00
+    FormTypeRegistry* pPtr;  // 0x00
 };
 
 // Registers the ConstructibleObject form type (0x8F) with the registry.  src: reasoned name
 void RegisterConstructibleObjectType(FormTypeOwner* pOwner)
 {
-    pOwner->m_pRegistry->RegisterObjectType(0x8F, "ConstructibleObject");
+    pOwner->pPtr->RegisterObjectType(0x8F, "ConstructibleObject");
 }
 
 // @f4 0x142ad6690  bsscript/bsscriptconstants.h:46

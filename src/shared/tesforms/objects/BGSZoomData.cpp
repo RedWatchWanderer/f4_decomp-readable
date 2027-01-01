@@ -65,13 +65,13 @@ struct BGSZoomData
 struct Arg1
 {
 	char pad00[0x20];
-	unsigned int u20;
-	unsigned int u24;
-	unsigned int u28;
-	unsigned int u2c;
-	unsigned int u30;
-	unsigned int u34;
-	unsigned __int64 u38;
+	unsigned int ZoomData_fFOVMult;
+	unsigned int ZoomData_uiOverlay;
+	unsigned int ZoomData_uiISModFormID;
+	unsigned int ZoomData_CameraOffset_x;
+	unsigned int ZoomData_CameraOffset_y;
+	unsigned int ZoomData_CameraOffset_z;
+	unsigned __int64 pISMod;
 };
 
 extern void* BGSZoomData_vftable[];
@@ -81,13 +81,13 @@ BGSZoomData* BGSZoomData_ctor_2(BGSZoomData* apThis, Arg1* arCopy)
 {
 	TESForm_ctor();
 	apThis->pVtable = BGSZoomData_vftable;
-	apThis->ZoomData_fFOVMult = arCopy->u20;
-	apThis->ZoomData_uiOverlay = arCopy->u24;
-	apThis->ZoomData_uiISModFormID = arCopy->u28;
-	apThis->ZoomData_CameraOffset_x = arCopy->u2c;
-	apThis->ZoomData_CameraOffset_y = arCopy->u30;
-	apThis->ZoomData_CameraOffset_z = arCopy->u34;
-	apThis->pISMod = arCopy->u38;
+	apThis->ZoomData_fFOVMult = arCopy->ZoomData_fFOVMult;
+	apThis->ZoomData_uiOverlay = arCopy->ZoomData_uiOverlay;
+	apThis->ZoomData_uiISModFormID = arCopy->ZoomData_uiISModFormID;
+	apThis->ZoomData_CameraOffset_x = arCopy->ZoomData_CameraOffset_x;
+	apThis->ZoomData_CameraOffset_y = arCopy->ZoomData_CameraOffset_y;
+	apThis->ZoomData_CameraOffset_z = arCopy->ZoomData_CameraOffset_z;
+	apThis->pISMod = arCopy->pISMod;
 	apThis->cFormType = ZOOM_ID;
 	return apThis;
 }
@@ -196,9 +196,9 @@ public:
     bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -316,8 +316,8 @@ public:
     struct Data
     {
         float fFOVMult;             // 00
-        uint32_t eOverlay;          // 04
-        uint32_t iISModFormID;      // 08
+        uint32_t uiOverlay;          // 04
+        uint32_t uiISModFormID;      // 08
         float CameraOffset[3];      // 0c
     };
 
@@ -341,9 +341,9 @@ bool BGSZoomData::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -354,7 +354,7 @@ bool BGSZoomData::Load(TESFile* apFile)
             break;
         case CHUNK_GNAM:
             apFile->TESFile_GetChunkData_uint(&ZoomData, sizeof(ZoomData));
-            pISMod = (TESImageSpaceModifier*)(uintptr_t)ZoomData.iISModFormID;
+            pISMod = (TESImageSpaceModifier*)(uintptr_t)ZoomData.uiISModFormID;
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:
@@ -384,28 +384,28 @@ extern "C" void TESForm_CopyAllComponents(void* self);
 
 struct BGSZoomData_Copy_Struct {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint64_t unk38;
+    uint32_t ZoomData_fFOVMult;
+    uint32_t ZoomData_uiOverlay;
+    uint32_t ZoomData_uiISModFormID;
+    uint32_t ZoomData_CameraOffset_x;
+    uint32_t ZoomData_CameraOffset_y;
+    uint32_t ZoomData_CameraOffset_z;
+    uint64_t pISMod;
 };
 
 extern "C" void BGSZoomData_Copy(BGSZoomData_Copy_Struct* self, BGSZoomData_Copy_Struct* other)
 {
     if (other != nullptr) {
-        self->unk20 = other->unk20;
-        self->unk24 = other->unk24;
-        self->unk28 = other->unk28;
-        self->unk2c = other->unk2c;
-        self->unk30 = other->unk30;
-        self->unk34 = other->unk34;
-        self->unk38 = other->unk38;
+        self->ZoomData_fFOVMult = other->ZoomData_fFOVMult;
+        self->ZoomData_uiOverlay = other->ZoomData_uiOverlay;
+        self->ZoomData_uiISModFormID = other->ZoomData_uiISModFormID;
+        self->ZoomData_CameraOffset_x = other->ZoomData_CameraOffset_x;
+        self->ZoomData_CameraOffset_y = other->ZoomData_CameraOffset_y;
+        self->ZoomData_CameraOffset_z = other->ZoomData_CameraOffset_z;
+        self->pISMod = other->pISMod;
         TESForm_CopyAllComponents(self);
     }
 }
@@ -413,16 +413,16 @@ extern "C" void BGSZoomData_Copy(BGSZoomData_Copy_Struct* self, BGSZoomData_Copy
 // @f4 0x140309e40  shared/tesforms/objects/BGSZoomData.cpp:28
 namespace ns_BGSZoomData_Data_ctor {
 // A scale of one followed by three cleared words.
-struct ScaleBlock {
-    ScaleBlock();
+struct BGSZoomData_Data {
+    BGSZoomData_Data();
 
-    float scale;
-    uint32_t unk04;
+    float fFOVMult;
+    uint32_t uiOverlay;
     uint64_t unk08;
     uint64_t unk10;
 };
 
-ScaleBlock::ScaleBlock() : scale(1.0f), unk04(0), unk08(0), unk10(0)
+BGSZoomData_Data::BGSZoomData_Data() : fFOVMult(1.0f), uiOverlay(0), unk08(0), unk10(0)
 {
 }
 }   // namespace ns_BGSZoomData_Data_ctor
@@ -431,22 +431,22 @@ ScaleBlock::ScaleBlock() : scale(1.0f), unk04(0), unk08(0), unk10(0)
 namespace ns_BGSZoomData_Data_ctor_2 {
 struct Data
 {
-    uint32_t field00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0c;
-    uint32_t field10;
-    uint32_t field14;
+    uint32_t fFOVMult;
+    uint32_t uiOverlay;
+    uint32_t uiISModFormID;
+    uint32_t CameraOffset_x;
+    uint32_t CameraOffset_y;
+    uint32_t CameraOffset_z;
 };
 
 extern "C" Data* BGSZoomData_Data_ctor_2(Data* dest, Data* arCopy)
 {
-    dest->field00 = arCopy->field00;
-    dest->field04 = arCopy->field04;
-    dest->field08 = arCopy->field08;
-    dest->field0c = arCopy->field0c;
-    dest->field10 = arCopy->field10;
-    dest->field14 = arCopy->field14;
+    dest->fFOVMult = arCopy->fFOVMult;
+    dest->uiOverlay = arCopy->uiOverlay;
+    dest->uiISModFormID = arCopy->uiISModFormID;
+    dest->CameraOffset_x = arCopy->CameraOffset_x;
+    dest->CameraOffset_y = arCopy->CameraOffset_y;
+    dest->CameraOffset_z = arCopy->CameraOffset_z;
 
     return dest;
 }
@@ -455,22 +455,22 @@ extern "C" Data* BGSZoomData_Data_ctor_2(Data* dest, Data* arCopy)
 // @f4 0x140309e90  shared/tesforms/objects/BGSZoomData.cpp:37
 struct DataBlock
 {
-    uint32_t field00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0c;
-    uint32_t field10;
-    uint32_t field14;
+    uint32_t fFOVMult;
+    uint32_t uiOverlay;
+    uint32_t uiISModFormID;
+    uint32_t CameraOffset_x;
+    uint32_t CameraOffset_y;
+    uint32_t CameraOffset_z;
 };
 
 extern "C" DataBlock* BGSZoomData_Data_operator_assign(DataBlock* dest, DataBlock* arCopy)
 {
-    dest->field00 = arCopy->field00;
-    dest->field04 = arCopy->field04;
-    dest->field08 = arCopy->field08;
-    dest->field0c = arCopy->field0c;
-    dest->field10 = arCopy->field10;
-    dest->field14 = arCopy->field14;
+    dest->fFOVMult = arCopy->fFOVMult;
+    dest->uiOverlay = arCopy->uiOverlay;
+    dest->uiISModFormID = arCopy->uiISModFormID;
+    dest->CameraOffset_x = arCopy->CameraOffset_x;
+    dest->CameraOffset_y = arCopy->CameraOffset_y;
+    dest->CameraOffset_z = arCopy->CameraOffset_z;
 
     return dest;
 }
@@ -675,11 +675,11 @@ class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    unsigned formFlags;
-    unsigned formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned iFormFlags;
+    unsigned iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 struct NiPoint3 { float x, y, z; NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {} };
@@ -695,7 +695,7 @@ class BGSZoomData : public TESForm {
     Data zoomData;
     TESImageSpaceModifier* isMod;
 public:
-    BGSZoomData() : isMod(0) { formType = 146; }
+    BGSZoomData() : isMod(0) { cFormType = 146; }
     virtual ~BGSZoomData();
 };
 
@@ -736,13 +736,13 @@ ENUM_FORM_ID GetBGSZoomDataFactoryFormID(const IFormFactory*)
 
 // @f4 0x14030a1e0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSZoomData_146_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSZoomData_146 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSZoomData_146_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSZoomData_146_GetFormName(ConcreteFormFactory_BGSZoomData_146* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSZoomData_146_GetFormName
 
@@ -760,13 +760,13 @@ OBJECT_CATEGORY_TYPE GetBGSZoomDataFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14030a200  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSZoomData_146_113_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectName(ConcreteObjectFormFactory_BGSZoomData_146_113_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectName
 

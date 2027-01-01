@@ -343,24 +343,24 @@ public:
 class BGSSoundDescriptorForm {
 public:
   char formHeader[0x14];
-  unsigned formID;
+  unsigned iFormID;
   char formTail[8];
   BSISoundDescriptor descriptor;
-  unsigned GetFormID() const { return formID; }
+  unsigned GetFormID() const { return iFormID; }
 };
 
 struct TESRegionSound {
-  BGSSoundDescriptorForm *sound;
-  unsigned flags;
-  float chance;
+  BGSSoundDescriptorForm *pSound;
+  unsigned uiFlags;
+  float fChance;
 };
 
 class BSSoundHandle {
 public:
-  unsigned soundID;
-  bool assumeSuccess;
-  unsigned char state;
-  BSSoundHandle() : soundID(0xffffffff), assumeSuccess(false), state(0) {}
+  unsigned iSoundID;
+  bool bAssumeSuccess;
+  unsigned char eState;
+  BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
   void *operator new(size_t size);
 };
 
@@ -482,7 +482,7 @@ enum ForEachResult { kStop, kContinue };
 struct SoundHandleEntry {
   unsigned key;
   BSSoundHandle *value;
-  SoundHandleEntry *next;
+  SoundHandleEntry *pNext;
 };
 
 // The table calls pass the map address and an opaque previous-value handler.
@@ -503,7 +503,7 @@ struct SoundHandleMap {
     Entry *cur;
     Entry *last;
     iterator(Entry *e) : cur(e), last(e) {}
-    bool IsFree() const { return cur < last && !cur->next; }
+    bool IsFree() const { return cur < last && !cur->pNext; }
     void Skip() {
       while (IsFree())
         ++cur;
@@ -511,7 +511,7 @@ struct SoundHandleMap {
     iterator &operator++() {
       do
         ++cur;
-      while (cur < last && !cur->next);
+      while (cur < last && !cur->pNext);
       return *this;
     }
     bool operator!=(const iterator &o) const { return cur != o.cur; }
@@ -542,13 +542,13 @@ struct SoundHandleMap {
     const Entry *found = 0;
     if (table) {
       const Entry *entry = table + (hash & (uiSize - 1));
-      if (entry && entry->next) {
+      if (entry && entry->pNext) {
         do {
           if (entry->key == key) {
             found = entry;
             break;
           }
-          entry = entry->next;
+          entry = entry->pNext;
         } while (entry && entry != pTerminator);
       }
     }
@@ -576,25 +576,25 @@ struct SoundHandleMap {
     BSCRC32_GenerateCRC_2(hash, key, 0);
     if (pTable) {
       Entry *entry = pTable + ((uiSize - 1) & size_t(hash));
-      if (entry->next) {
+      if (entry->pNext) {
         Entry *previous = 0;
         do {
           if (entry->key == key) {
-            Entry *next = entry->next;
+            Entry *next = entry->pNext;
             if (next == pTerminator) {
               if (previous)
-                previous->next = pTerminator;
-              entry->next = 0;
+                previous->pNext = pTerminator;
+              entry->pNext = 0;
             } else {
-              entry->next = 0;
+              entry->pNext = 0;
               memcpy_s(entry, sizeof(Entry), next, sizeof(Entry));
-              next->next = 0;
+              next->pNext = 0;
             }
             ++uiFree;
             return true;
           }
           previous = entry;
-          entry = entry->next;
+          entry = entry->pNext;
         } while (entry != pTerminator);
       }
     }
@@ -605,27 +605,27 @@ struct SoundHandleMap {
     BSCRC32_GenerateCRC_2(hash, key, 0);
     if (pTable) {
       Entry *entry = pTable + ((uiSize - 1) & size_t(hash));
-      if (entry->next) {
+      if (entry->pNext) {
         Entry *previous = 0;
         do {
           if (entry->key == key) {
-            Entry *next = entry->next;
+            Entry *next = entry->pNext;
             CopyValueFunctor functor(value);
             functor(entry->value);
             if (next == pTerminator) {
               if (previous)
-                previous->next = pTerminator;
-              entry->next = 0;
+                previous->pNext = pTerminator;
+              entry->pNext = 0;
             } else {
-              entry->next = 0;
+              entry->pNext = 0;
               memcpy_s(entry, sizeof(Entry), next, sizeof(Entry));
-              next->next = 0;
+              next->pNext = 0;
             }
             ++uiFree;
             return true;
           }
           previous = entry;
-          entry = entry->next;
+          entry = entry->pNext;
         } while (entry != pTerminator);
       }
     }
@@ -644,13 +644,13 @@ struct SoundHandleMap {
         Entry *entry = pTable;
         for (unsigned i = uiSize; i; ++entry) {
           --i;
-          if (entry->next) {
+          if (entry->pNext) {
             BSSoundHandle *handle = entry->value;
             if (handle) {
               BSSoundHandle_FadeOutAndRelease(handle, 300);
               MemoryManager::Instance().Deallocate(handle, false);
             }
-            entry->next = 0;
+            entry->pNext = 0;
           }
         }
       } else {
@@ -663,9 +663,9 @@ struct SoundHandleMap {
 };
 
 struct NotInRegionFinder {
-  ScrapArray<unsigned> ids;
-  RegionSoundArray<TESRegionSound *> *lookup;
-  NotInRegionFinder(RegionSoundArray<TESRegionSound *> *l) : lookup(l) {}
+  ScrapArray<unsigned> SoundIDArray;
+  RegionSoundArray<TESRegionSound *> *pRegionSoundsA;
+  NotInRegionFinder(RegionSoundArray<TESRegionSound *> *l) : pRegionSoundsA(l) {}
   __forceinline ForEachResult operator()(unsigned auiID, BSSoundHandle *apValue);
 };
 
@@ -738,10 +738,10 @@ void TESAudio::UpdateRegionSounds() {
       TESRegionSound **last = plookup->end();
       for (SoundIter it = plookup->begin(); it.p != last; ++it.p) {
         TESRegionSound *regionSound = *it.p;
-        if (regionSound && regionSound->sound) {
-          BGSSoundDescriptorForm *sound = regionSound->sound;
+        if (regionSound && regionSound->pSound) {
+          BGSSoundDescriptorForm *sound = regionSound->pSound;
           bool bcanPlay = sound->descriptor.DoAudibilityTest(fRegionSoundPlacementBase_uValue_str);
-          bool looping = !(regionSound->chance < 1.0f);
+          bool looping = !(regionSound->fChance < 1.0f);
           if (bcanPlay && sky && sky->currentWeather) {
             unsigned weather = sky->currentWeather->flags;
             if (!(weather & TESRegionSound_QWeatherFlags(regionSound)))
@@ -754,7 +754,7 @@ void TESAudio::UpdateRegionSounds() {
               BSSoundHandle *created = pnew;
               BSAudioManager *manager = &BSAudioManager_QInstance();
               BSAudioManager_GetSoundHandle(manager, *created, sound->descriptor, fRegionSoundPlacementBase_uValue_str, 0x80, 0);
-              created->assumeSuccess = true;
+              created->bAssumeSuccess = true;
               CurrentRegionSounds_at_8.SetAt(sound->GetFormID(), pnew);
               BSSoundHandle_SetPriority(created, 0xc0);
               BSSoundHandle_FadeInPlay(created, BSAudioUtil_ClampFadeTimeSeconds(fRegionLoopFadeInTime_uValue_str));
@@ -765,7 +765,7 @@ void TESAudio::UpdateRegionSounds() {
             CurrentRegionSounds_at_8.RemoveAt(sound->GetFormID());
             operator_delete_BGSAIWorldLocation(phndle);
           } else if (count && !looping && bcanPlay) {
-            float chance = fRegionUpdateTimeSecC * regionSound->chance;
+            float chance = fRegionUpdateTimeSecC * regionSound->fChance;
             if (!(BSRandom_Float0To1() > chance)) {
               loc = BSAudioManager_GetListenerPosition(&BSAudioManager_QInstance());
               RandomizeXZPosition(loc, fRegionSoundPlacementBase_uValue_str, fRegionSoundPlacementRandomOffset_uValue_str);
@@ -782,7 +782,7 @@ void TESAudio::UpdateRegionSounds() {
       }
       NotInRegionFinder finder(plookup);
       CurrentRegionSounds_at_8.ForEach(finder);
-      for (unsigned key : finder.ids) {
+      for (unsigned key : finder.SoundIDArray) {
         if (CurrentRegionSounds_at_8.RemoveAt(key, phndle))
           operator_delete_BGSAIWorldLocation(phndle);
       }
@@ -2536,7 +2536,7 @@ public:
     ~BSFixedString();
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 class UI {

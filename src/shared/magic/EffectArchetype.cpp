@@ -331,7 +331,7 @@ EffectArchetypes_MainStatusHandler_scalar_deleting_dtor::EffectArchetypes_MainSt
 namespace ns_EffectArchetypes_MainStatusHandler_ProcessEvent {
 namespace MainStatus {
 struct StageEvent {
-    uint32_t stage;
+    uint32_t eStage;
 };
 }
 namespace EffectArchetypes {
@@ -350,7 +350,7 @@ extern void EffectArchetypes_InitArchetypeActorValuePointers(EffectArchetypes::M
 uint32_t EffectArchetypes::MainStatusHandler::ProcessEvent(
     const MainStatus::StageEvent* arEvt, BSTEventSource<MainStatus::StageEvent>* apSrc)
 {
-    if (arEvt->stage == 1)
+    if (arEvt->eStage == 1)
         EffectArchetypes_InitArchetypeActorValuePointers(this, arEvt, apSrc);
     return Continue;
 }

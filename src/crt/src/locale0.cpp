@@ -8,14 +8,14 @@
 class StubPair {
 public:
     StubPair* std_Fac_node_ctor(void* apFirst, void* apSecond);
-    void* pFirst;
-    void* pSecond;
+    void* _Next;
+    void* _Facptr;
 };
 
 StubPair* StubPair::std_Fac_node_ctor(void* _Nextarg, void* _Facptrarg)
 {
-    pFirst = _Nextarg;
-    pSecond = _Facptrarg;
+    _Next = _Nextarg;
+    _Facptr = _Facptrarg;
     return this;
 }
 

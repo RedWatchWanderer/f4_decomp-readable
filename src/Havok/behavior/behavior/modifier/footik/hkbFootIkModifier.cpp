@@ -238,41 +238,41 @@ struct hkbFootIkGains
     uint32_t unk2C;   // 2C
 };
 
-struct hkArray_hkbFootIkModifier_Leg_hkContainerHeapAll_e3c2
+struct hkArray_hkbFootIkModifier_Leg
 {
-    hkArray_hkbFootIkModifier_Leg_hkContainerHeapAll_e3c2() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkbFootIkModifier_Leg() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkBool
 {
-    hkBool() : unk00(0) {}
+    hkBool() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 struct hkBool_BD
 {
-    hkBool_BD() : unk00(0) {}
+    hkBool_BD() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 struct hkBool_BE
 {
-    hkBool_BE() : unk00(0) {}
+    hkBool_BE() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 struct hkBool_BF
 {
-    hkBool_BF() : unk00((uint8_t)0x1) {}
+    hkBool_BF() : m_bool((uint8_t)0x1) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 struct hkEnum_enum_hkbFootIkModifier_AlignMode_signed_c_cedd
@@ -283,20 +283,20 @@ struct hkEnum_enum_hkbFootIkModifier_AlignMode_signed_c_cedd
     uint8_t pad01[0x7];
 };
 
-struct hkArray_hkbFootIkModifier_InternalLegData_hkCont_9fa6
+struct hkArray_hkbFootIkModifier_InternalLegData
 {
-    hkArray_hkbFootIkModifier_InternalLegData_hkCont_9fa6() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkbFootIkModifier_InternalLegData() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkBool_DC
 {
-    hkBool_DC() : unk00(0) {}
+    hkBool_DC() : m_bool(0) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 struct hkBool_DD
@@ -313,7 +313,7 @@ public:
     hkbFootIkModifier();
 
     hkbFootIkGains m_gains;   // 58 hkbFootIkGains
-    hkArray_hkbFootIkModifier_Leg_hkContainerHeapAll_e3c2 m_legs;   // 88 hkArray<hkbFootIkModifier::Leg,hkContainerHeapAllocator>
+    hkArray_hkbFootIkModifier_Leg m_legs;   // 88 hkArray<hkbFootIkModifier::Leg,hkContainerHeapAllocator>
     float m_raycastDistanceUp;   // 98
     float m_raycastDistanceDown;   // 9C
     float m_originalGroundHeightMS;   // A0
@@ -328,7 +328,7 @@ public:
     hkBool_BE m_useCharacterUpVector;   // BE hkBool
     hkBool_BF m_keepSourceFootEndAboveGround;   // BF hkBool
     hkEnum_enum_hkbFootIkModifier_AlignMode_signed_c_cedd m_alignMode;   // C0 hkEnum<enum hkbFootIkModifier::AlignMode,signed char>
-    hkArray_hkbFootIkModifier_InternalLegData_hkCont_9fa6 m_internalLegData;   // C8 hkArray<hkbFootIkModifier::InternalLegData,hkContainerHeapAllocator>
+    hkArray_hkbFootIkModifier_InternalLegData m_internalLegData;   // C8 hkArray<hkbFootIkModifier::InternalLegData,hkContainerHeapAllocator>
     float m_prevIsFootIkEnabled;   // D8
     hkBool_DC m_isSetUp;   // DC hkBool
     hkBool_DD m_isGroundPositionValid;   // DD hkBool
@@ -427,13 +427,13 @@ public:
 struct hkbBehaviorHolder
 {
     char pad00[0xf0];
-    hkbSymbolIdMap* m_owner;         // 0xf0
+    hkbSymbolIdMap* m_eventIdMap;         // 0xf0
 };
 
 struct hkbCharacter
 {
     char pad00[0x80];
-    hkbBehaviorGraph* m_behavior;       // 0x80
+    hkbBehaviorGraph* m_behaviorGraph;       // 0x80
     char pad88[0xb8 - 0x88];
     hkbEventQueue* m_eventQueue;        // 0xb8
 };
@@ -450,12 +450,12 @@ struct hkbContext
 struct Leg
 {
     char pad00[0x50];
-    int m_footIkEventId;                // 0x50
+    int m_ungroundedEvent_m_id;                // 0x50
     char pad54[4];
     void* m_payload;                    // 0x58
     char pad60[0x82 - 0x60];
-    bool m_isTrackingOff;               // 0x82
-    bool m_isTrackingOn;                // 0x83
+    bool m_hitSomething;               // 0x82
+    bool m_isPlantedMS;                // 0x83
     char pad84[0x90 - 0x84];
 };
 
@@ -473,8 +473,8 @@ class hkbFootIkModifier : public hkbModifier
 public:
     virtual void update(const hkbContext& context, float timestep);
 
-    Leg* m_legsData;           // 0x88
-    int m_legsSize;                     // 0x90
+    Leg* m_legs_m_data;           // 0x88
+    int m_legs_m_size;                     // 0x90
 };
 
 // src: PC_PDB_2019 0x141ed9080
@@ -483,20 +483,20 @@ void hkbFootIkModifier::update(const hkbContext& context, float timestep)
     hkbEventQueue* queue = context.m_eventQueue;
     if (!queue)
         queue = context.m_character->m_eventQueue;
-    const int numLegs = m_legsSize;
+    const int numLegs = m_legs_m_size;
     for (int i = 0; i < numLegs; i++)
     {
-        Leg& leg = m_legsData[i];
-        if (leg.m_isTrackingOn && !leg.m_isTrackingOff && leg.m_footIkEventId != -1)
+        Leg& leg = m_legs_m_data[i];
+        if (leg.m_isPlantedMS && !leg.m_hitSomething && leg.m_ungroundedEvent_m_id != -1)
         {
             hkbBehaviorHolder* holder = context.m_behavior;
-            hkbSymbolIdMap* owner = holder->m_owner;
+            hkbSymbolIdMap* owner = holder->m_eventIdMap;
             hkbBehaviorGraph* root = context.m_rootBehavior;
             if (!root)
-                root = context.m_character->m_behavior;
+                root = context.m_character->m_behaviorGraph;
             hkbEvent event;
             hkbNode* sender = root->getNodeTemplate((const hkbNode*)this);
-            event.m_id = leg.m_footIkEventId;
+            event.m_id = leg.m_ungroundedEvent_m_id;
             event.m_payload = leg.m_payload;
             event.m_sender = sender;
             if (owner)
@@ -764,7 +764,7 @@ public:
   };
   struct Tracks {
     int m_numBytes, m_numTracks;
-    char masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   enum StandardTracks { TRACK_WORLD_FROM_MODEL = 0 };
@@ -929,56 +929,56 @@ template void hkArrayUtil::destruct<Elem>(Elem* p, int n, hkTrait::TraitBool<0> 
 // @f4 0x141edcad0
 namespace ns_hkbFootIkModifier_Leg_ctor {
 struct Leg;
-struct Object2;
+struct hkbFootIkModifier_Leg;
 
 struct Leg
 {
-    __m128 m0; // +0x0
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    int m50; // +0x50
+    __m128 m_originalAnkleTransformMS_m_translation; // +0x0
+    __m128 m_originalAnkleTransformMS_m_rotation; // +0x10
+    __m128 m_originalAnkleTransformMS_m_scale; // +0x20
+    __m128 m_kneeAxisLS; // +0x30
+    __m128 m_footEndLS; // +0x40
+    int m_ungroundedEvent_m_id; // +0x50
     uint8_t pad54[0x4];
-    void* m58; // +0x58
-    int m60; // +0x60
-    int m64; // +0x64
-    int m68; // +0x68
-    int m6c; // +0x6c
-    int m70; // +0x70
-    int m74; // +0x74
-    int m78; // +0x78
-    unsigned short m7c; // +0x7c
-    unsigned short m7e; // +0x7e
-    unsigned short m80; // +0x80
-    unsigned char m82; // +0x82
-    unsigned char m83; // +0x83
-    unsigned char m84; // +0x84
+    void* m_ungroundedEvent_m_payload; // +0x58
+    int m_footPlantedAnkleHeightMS; // +0x60
+    int m_footRaisedAnkleHeightMS; // +0x64
+    int m_maxAnkleHeightMS; // +0x68
+    int m_minAnkleHeightMS; // +0x6c
+    int m_maxKneeAngleDegrees; // +0x70
+    int m_minKneeAngleDegrees; // +0x74
+    int m_verticalError; // +0x78
+    unsigned short m_hipIndex; // +0x7c
+    unsigned short m_kneeIndex; // +0x7e
+    unsigned short m_ankleIndex; // +0x80
+    unsigned char m_hitSomething; // +0x82
+    unsigned char m_isPlantedMS; // +0x83
+    unsigned char m_isOriginalAnkleTransformMSSet; // +0x84
 };
 
-struct Object2
+struct hkbFootIkModifier_Leg
 {
-    __m128 m0; // +0x0
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    int m50; // +0x50
+    __m128 m_originalAnkleTransformMS_m_translation; // +0x0
+    __m128 m_originalAnkleTransformMS_m_rotation; // +0x10
+    __m128 m_originalAnkleTransformMS_m_scale; // +0x20
+    __m128 m_kneeAxisLS; // +0x30
+    __m128 m_footEndLS; // +0x40
+    int m_ungroundedEvent_m_id; // +0x50
     uint8_t pad54[0x4];
-    void* m58; // +0x58
-    int m60; // +0x60
-    int m64; // +0x64
-    int m68; // +0x68
-    int m6c; // +0x6c
-    int m70; // +0x70
-    int m74; // +0x74
-    int m78; // +0x78
-    unsigned short m7c; // +0x7c
-    unsigned short m7e; // +0x7e
-    unsigned short m80; // +0x80
-    unsigned char m82; // +0x82
-    unsigned char m83; // +0x83
-    unsigned char m84; // +0x84
+    void* m_ungroundedEvent_m_payload; // +0x58
+    int m_footPlantedAnkleHeightMS; // +0x60
+    int m_footRaisedAnkleHeightMS; // +0x64
+    int m_maxAnkleHeightMS; // +0x68
+    int m_minAnkleHeightMS; // +0x6c
+    int m_maxKneeAngleDegrees; // +0x70
+    int m_minKneeAngleDegrees; // +0x74
+    int m_verticalError; // +0x78
+    unsigned short m_hipIndex; // +0x7c
+    unsigned short m_kneeIndex; // +0x7e
+    unsigned short m_ankleIndex; // +0x80
+    unsigned char m_hitSomething; // +0x82
+    unsigned char m_isPlantedMS; // +0x83
+    unsigned char m_isOriginalAnkleTransformMSSet; // +0x84
 };
 
 static inline void HkAddReference(void* p)
@@ -1015,41 +1015,41 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbFootIkModifier_Leg_ctor(Object2* apArg1, Leg* apArg2)
+void* hkbFootIkModifier_Leg_ctor(hkbFootIkModifier_Leg* apArg1, Leg* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m20 = apArg2->m20;
-    apArg1->m30 = apArg2->m30;
-    apArg1->m40 = apArg2->m40;
-    int value6 = apArg2->m50;
-    apArg1->m58 = 0;
-    apArg1->m50 = value6;
-    void* value8 = apArg2->m58;
-    if (apArg2->m58 != 0)
+    apArg1->m_originalAnkleTransformMS_m_translation = apArg2->m_originalAnkleTransformMS_m_translation;
+    apArg1->m_originalAnkleTransformMS_m_rotation = apArg2->m_originalAnkleTransformMS_m_rotation;
+    apArg1->m_originalAnkleTransformMS_m_scale = apArg2->m_originalAnkleTransformMS_m_scale;
+    apArg1->m_kneeAxisLS = apArg2->m_kneeAxisLS;
+    apArg1->m_footEndLS = apArg2->m_footEndLS;
+    int value6 = apArg2->m_ungroundedEvent_m_id;
+    apArg1->m_ungroundedEvent_m_payload = 0;
+    apArg1->m_ungroundedEvent_m_id = value6;
+    void* value8 = apArg2->m_ungroundedEvent_m_payload;
+    if (apArg2->m_ungroundedEvent_m_payload != 0)
     {
-        void* value7 = apArg2->m58;
-        HkAddReference(apArg2->m58);
+        void* value7 = apArg2->m_ungroundedEvent_m_payload;
+        HkAddReference(apArg2->m_ungroundedEvent_m_payload);
         value8 = value7;
     }
-    if (apArg1->m58 != 0)
+    if (apArg1->m_ungroundedEvent_m_payload != 0)
     {
-        HkRemoveReference(apArg1->m58);
+        HkRemoveReference(apArg1->m_ungroundedEvent_m_payload);
     }
-    apArg1->m58 = value8;
-    apArg1->m60 = apArg2->m60;
-    apArg1->m64 = apArg2->m64;
-    apArg1->m68 = apArg2->m68;
-    apArg1->m6c = apArg2->m6c;
-    apArg1->m70 = apArg2->m70;
-    apArg1->m74 = apArg2->m74;
-    apArg1->m78 = apArg2->m78;
-    apArg1->m7c = apArg2->m7c;
-    apArg1->m7e = apArg2->m7e;
-    apArg1->m80 = apArg2->m80;
-    apArg1->m82 = apArg2->m82;
-    apArg1->m83 = apArg2->m83;
-    apArg1->m84 = apArg2->m84;
+    apArg1->m_ungroundedEvent_m_payload = value8;
+    apArg1->m_footPlantedAnkleHeightMS = apArg2->m_footPlantedAnkleHeightMS;
+    apArg1->m_footRaisedAnkleHeightMS = apArg2->m_footRaisedAnkleHeightMS;
+    apArg1->m_maxAnkleHeightMS = apArg2->m_maxAnkleHeightMS;
+    apArg1->m_minAnkleHeightMS = apArg2->m_minAnkleHeightMS;
+    apArg1->m_maxKneeAngleDegrees = apArg2->m_maxKneeAngleDegrees;
+    apArg1->m_minKneeAngleDegrees = apArg2->m_minKneeAngleDegrees;
+    apArg1->m_verticalError = apArg2->m_verticalError;
+    apArg1->m_hipIndex = apArg2->m_hipIndex;
+    apArg1->m_kneeIndex = apArg2->m_kneeIndex;
+    apArg1->m_ankleIndex = apArg2->m_ankleIndex;
+    apArg1->m_hitSomething = apArg2->m_hitSomething;
+    apArg1->m_isPlantedMS = apArg2->m_isPlantedMS;
+    apArg1->m_isOriginalAnkleTransformMSSet = apArg2->m_isOriginalAnkleTransformMSSet;
     return apArg1;
 }
 }   // namespace ns_hkbFootIkModifier_Leg_ctor
@@ -1192,57 +1192,57 @@ void hkbFootIkModifier_operator_delete(GameObject* object, uint64_t index)
 
 // @f4 0x141edcf50
 namespace ns_hkbFootIkModifier_Leg_operator_assign {
-struct Object;
+struct hkbFootIkModifier_Leg;
 struct Object2;
 
-struct Object
+struct hkbFootIkModifier_Leg
 {
-    __m128 m0; // +0x0
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    int m50; // +0x50
+    __m128 m_originalAnkleTransformMS_m_translation; // +0x0
+    __m128 m_originalAnkleTransformMS_m_rotation; // +0x10
+    __m128 m_originalAnkleTransformMS_m_scale; // +0x20
+    __m128 m_kneeAxisLS; // +0x30
+    __m128 m_footEndLS; // +0x40
+    int m_ungroundedEvent_m_id; // +0x50
     uint8_t pad54[0x4];
-    void* m58; // +0x58
-    int m60; // +0x60
-    int m64; // +0x64
-    int m68; // +0x68
-    int m6c; // +0x6c
-    int m70; // +0x70
-    int m74; // +0x74
-    int m78; // +0x78
-    unsigned short m7c; // +0x7c
-    unsigned short m7e; // +0x7e
-    unsigned short m80; // +0x80
-    unsigned char m82; // +0x82
-    unsigned char m83; // +0x83
-    unsigned char m84; // +0x84
+    void* m_ungroundedEvent_m_payload; // +0x58
+    int m_footPlantedAnkleHeightMS; // +0x60
+    int m_footRaisedAnkleHeightMS; // +0x64
+    int m_maxAnkleHeightMS; // +0x68
+    int m_minAnkleHeightMS; // +0x6c
+    int m_maxKneeAngleDegrees; // +0x70
+    int m_minKneeAngleDegrees; // +0x74
+    int m_verticalError; // +0x78
+    unsigned short m_hipIndex; // +0x7c
+    unsigned short m_kneeIndex; // +0x7e
+    unsigned short m_ankleIndex; // +0x80
+    unsigned char m_hitSomething; // +0x82
+    unsigned char m_isPlantedMS; // +0x83
+    unsigned char m_isOriginalAnkleTransformMSSet; // +0x84
 };
 
 struct Object2
 {
-    __m128 m0; // +0x0
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    int m50; // +0x50
+    __m128 m_originalAnkleTransformMS_m_translation; // +0x0
+    __m128 m_originalAnkleTransformMS_m_rotation; // +0x10
+    __m128 m_originalAnkleTransformMS_m_scale; // +0x20
+    __m128 m_kneeAxisLS; // +0x30
+    __m128 m_footEndLS; // +0x40
+    int m_ungroundedEvent_m_id; // +0x50
     uint8_t pad54[0x4];
-    void* m58; // +0x58
-    int m60; // +0x60
-    int m64; // +0x64
-    int m68; // +0x68
-    int m6c; // +0x6c
-    int m70; // +0x70
-    int m74; // +0x74
-    int m78; // +0x78
-    unsigned short m7c; // +0x7c
-    unsigned short m7e; // +0x7e
-    unsigned short m80; // +0x80
-    unsigned char m82; // +0x82
-    unsigned char m83; // +0x83
-    unsigned char m84; // +0x84
+    void* m_ungroundedEvent_m_payload; // +0x58
+    int m_footPlantedAnkleHeightMS; // +0x60
+    int m_footRaisedAnkleHeightMS; // +0x64
+    int m_maxAnkleHeightMS; // +0x68
+    int m_minAnkleHeightMS; // +0x6c
+    int m_maxKneeAngleDegrees; // +0x70
+    int m_minKneeAngleDegrees; // +0x74
+    int m_verticalError; // +0x78
+    unsigned short m_hipIndex; // +0x7c
+    unsigned short m_kneeIndex; // +0x7e
+    unsigned short m_ankleIndex; // +0x80
+    unsigned char m_hitSomething; // +0x82
+    unsigned char m_isPlantedMS; // +0x83
+    unsigned char m_isOriginalAnkleTransformMSSet; // +0x84
 };
 
 static inline void HkAddReference(void* p)
@@ -1279,39 +1279,39 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbFootIkModifier_Leg_operator_assign(Object2* apArg1, Object* apArg2)
+void* hkbFootIkModifier_Leg_operator_assign(Object2* apArg1, hkbFootIkModifier_Leg* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m20 = apArg2->m20;
-    apArg1->m30 = apArg2->m30;
-    apArg1->m40 = apArg2->m40;
-    apArg1->m50 = apArg2->m50;
-    void* value8 = apArg2->m58;
-    if (apArg2->m58 != 0)
+    apArg1->m_originalAnkleTransformMS_m_translation = apArg2->m_originalAnkleTransformMS_m_translation;
+    apArg1->m_originalAnkleTransformMS_m_rotation = apArg2->m_originalAnkleTransformMS_m_rotation;
+    apArg1->m_originalAnkleTransformMS_m_scale = apArg2->m_originalAnkleTransformMS_m_scale;
+    apArg1->m_kneeAxisLS = apArg2->m_kneeAxisLS;
+    apArg1->m_footEndLS = apArg2->m_footEndLS;
+    apArg1->m_ungroundedEvent_m_id = apArg2->m_ungroundedEvent_m_id;
+    void* value8 = apArg2->m_ungroundedEvent_m_payload;
+    if (apArg2->m_ungroundedEvent_m_payload != 0)
     {
-        void* value7 = apArg2->m58;
-        HkAddReference(apArg2->m58);
+        void* value7 = apArg2->m_ungroundedEvent_m_payload;
+        HkAddReference(apArg2->m_ungroundedEvent_m_payload);
         value8 = value7;
     }
-    if (apArg1->m58 != 0)
+    if (apArg1->m_ungroundedEvent_m_payload != 0)
     {
-        HkRemoveReference(apArg1->m58);
+        HkRemoveReference(apArg1->m_ungroundedEvent_m_payload);
     }
-    apArg1->m58 = value8;
-    apArg1->m60 = apArg2->m60;
-    apArg1->m64 = apArg2->m64;
-    apArg1->m68 = apArg2->m68;
-    apArg1->m6c = apArg2->m6c;
-    apArg1->m70 = apArg2->m70;
-    apArg1->m74 = apArg2->m74;
-    apArg1->m78 = apArg2->m78;
-    apArg1->m7c = apArg2->m7c;
-    apArg1->m7e = apArg2->m7e;
-    apArg1->m80 = apArg2->m80;
-    apArg1->m82 = apArg2->m82;
-    apArg1->m83 = apArg2->m83;
-    apArg1->m84 = apArg2->m84;
+    apArg1->m_ungroundedEvent_m_payload = value8;
+    apArg1->m_footPlantedAnkleHeightMS = apArg2->m_footPlantedAnkleHeightMS;
+    apArg1->m_footRaisedAnkleHeightMS = apArg2->m_footRaisedAnkleHeightMS;
+    apArg1->m_maxAnkleHeightMS = apArg2->m_maxAnkleHeightMS;
+    apArg1->m_minAnkleHeightMS = apArg2->m_minAnkleHeightMS;
+    apArg1->m_maxKneeAngleDegrees = apArg2->m_maxKneeAngleDegrees;
+    apArg1->m_minKneeAngleDegrees = apArg2->m_minKneeAngleDegrees;
+    apArg1->m_verticalError = apArg2->m_verticalError;
+    apArg1->m_hipIndex = apArg2->m_hipIndex;
+    apArg1->m_kneeIndex = apArg2->m_kneeIndex;
+    apArg1->m_ankleIndex = apArg2->m_ankleIndex;
+    apArg1->m_hitSomething = apArg2->m_hitSomething;
+    apArg1->m_isPlantedMS = apArg2->m_isPlantedMS;
+    apArg1->m_isOriginalAnkleTransformMSSet = apArg2->m_isOriginalAnkleTransformMSSet;
     return apArg1;
 }
 }   // namespace ns_hkbFootIkModifier_Leg_operator_assign
@@ -1486,23 +1486,23 @@ namespace ns_hkArrayBase_hkbFootIkModifier_InternalLegData_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbFootIkModifier_InternalLegData
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbFootIkModifier_InternalLegData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbFootIkModifier_InternalLegData_reserve(hkArrayBase_hkbFootIkModifier_InternalLegData* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1512,7 +1512,7 @@ LocalHashSlot* hkArrayBase_hkbFootIkModifier_InternalLegData_reserve(LocalHashTa
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1523,23 +1523,23 @@ namespace ns_hkArrayBase_hkbFootIkModifier_Leg_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbFootIkModifier_Leg
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
-LocalHashSlot* hkArrayBase_hkbFootIkModifier_Leg_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbFootIkModifier_Leg_reserve(hkArrayBase_hkbFootIkModifier_Leg* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1549,7 +1549,7 @@ LocalHashSlot* hkArrayBase_hkbFootIkModifier_Leg_reserve(LocalHashTable* table, 
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }

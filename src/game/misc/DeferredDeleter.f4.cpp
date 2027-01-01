@@ -138,11 +138,11 @@ namespace DeferredDeleter
 	class QueueStatusEvent
 	{
 	public:
-		QueueStatusEvent(const BSFixedString& arName, uint32_t auiA, uint32_t auiB) : Name(arName), uiA(auiA), uiB(auiB) {}
+		QueueStatusEvent(const BSFixedString& arName, uint32_t auiA, uint32_t auiB) : QueueName(arName), MaxQueueSize(auiA), CurQueueSize(auiB) {}
 
-		BSFixedString Name;
-		uint32_t uiA;
-		uint32_t uiB;
+		BSFixedString QueueName;
+		uint32_t MaxQueueSize;
+		uint32_t CurQueueSize;
 	};
 }
 
@@ -150,10 +150,10 @@ template <class Event> class BSTEventSource
 {
 public:
 	void Notify(const Event& arEvent);
-	bool HasSinks() const { return Sinks.size > 0; }
+	bool HasSinks() const { return pSinksA.size > 0; }
 
-	uint32_t Lock[2];
-	struct Array : BSTArrayHeapAllocator, BSTArrayBase {} Sinks;
+	uint32_t mLock[2];
+	struct Array : BSTArrayHeapAllocator, BSTArrayBase {} pSinksA;
 };
 
 class IGCQueue
@@ -188,7 +188,7 @@ public:
 	void SendQueueUpdates();
 
 	uint8_t pad00[0x10];
-	QueueArray Queues;
+	QueueArray QueuesToPumpA;
 	uint8_t pad28[0x8];
 	BSTEventSource<DeferredDeleter::QueueStatusEvent> StatusSource;
 };
@@ -198,7 +198,7 @@ void DDQueueCollection::SendQueueUpdates()
 {
 	if (StatusSource.HasSinks())
 	{
-		for (QueueIter it = Queues.begin(), e = Queues.end(); it != e; ++it)
+		for (QueueIter it = QueuesToPumpA.begin(), e = QueuesToPumpA.end(); it != e; ++it)
 		{
 			IGCQueue* q = *it;
 			StatusSource.Notify(DeferredDeleter::QueueStatusEvent(BSFixedString(q->GetName()), q->GetA(), q->GetB()));
@@ -399,22 +399,22 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* m_pObject;
+    T* pPtr;
 
-    BSTSmartPointer() : m_pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
 
     ~BSTSmartPointer() {
-        T* pObject = m_pObject;
+        T* pObject = pPtr;
         if (pObject && pObject->DecRef() == 0) {
             pObject->DeleteThis(1);
         }
     }
 
     void reset() {
-        if (m_pObject && m_pObject->DecRef() == 0) {
-            m_pObject->DeleteThis(1);
+        if (pPtr && pPtr->DecRef() == 0) {
+            pPtr->DeleteThis(1);
         }
-        m_pObject = 0;
+        pPtr = 0;
     }
 };
 
@@ -423,7 +423,7 @@ extern void BSTObjectArena_dtor_BSAnimationGraphManager(void* apArena);
 template <class T, int PageSize>
 class BSTObjectArena {
 public:
-    uint64_t m_ullHead;
+    uint64_t pHead;
 
     ~BSTObjectArena() {
         BSTObjectArena_dtor_BSAnimationGraphManager(this);
@@ -435,7 +435,7 @@ class QueueWithOverflow {
 public:
     bool Pop(T& arItem);
 
-    T m_aQueue[Size];
+    T ItemQueue_ObjectA[Size];
     uint64_t m_aQueueMeta[385];
     BSTObjectArena<T, 256> m_Overflow;
 };
@@ -606,8 +606,8 @@ public:
 
     bool Pop(T& item);
 
-    QueueCounts kCounts;
-    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> kOverflow;
+    QueueCounts OverflowLock;
+    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> OverflowA;
 };
 
 
@@ -767,12 +767,12 @@ private:
     template <class U, int N> friend class QueueWithOverflow;
 
     void* pHead;
-    void* pTail;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t unk30;
+    void* ppTail;
+    void* pCurr;
+    void* pAvail;
+    void* pCurrAddPos;
+    void* pCurrHeadPos;
+    uint32_t Size;
 };
 
 template <class T, int SIZE>
@@ -786,15 +786,15 @@ public:
     {
         if (!this->AllocAndProduce(item))
         {
-            BSAutoLock<BSSpinLock> locker(kLock);
-            void* slot = kOverflow.Reserve();
+            BSAutoLock<BSSpinLock> locker(OverflowLock);
+            void* slot = OverflowA.Reserve();
             if (slot)
                 new (slot) T(item);
         }
     }
 
-    BSSpinLock kLock;
-    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> kOverflow;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> OverflowA;
 };
 
 
@@ -986,8 +986,8 @@ public:
 
     bool Pop(T& item);
 
-    QueueCounts kCounts;
-    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> kOverflow;
+    QueueCounts OverflowLock;
+    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> OverflowA;
 };
 
 
@@ -1926,18 +1926,18 @@ class NiAVObject : public NiRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer()
     {
-        if (object) {
-            long count = _InterlockedDecrement(&object->refCount);
+        if (m_pObject) {
+            long count = _InterlockedDecrement(&m_pObject->refCount);
             if (count == 0) {
-                object->DeleteThis();
+                m_pObject->DeleteThis();
             }
         }
     }
 
-    T* object;
+    T* m_pObject;
 };
 
 // QueueWithOverflow<NiPointer<NiAVObject>,64>: a fixed ring of N items that spills into a list.  src: modding community (Buffout 4
@@ -1985,18 +1985,18 @@ class BSCloneReserver : public NiRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer()
     {
-        if (object) {
-            long count = _InterlockedDecrement(&object->refCount);
+        if (m_pObject) {
+            long count = _InterlockedDecrement(&m_pObject->refCount);
             if (count == 0) {
-                object->DeleteThis();
+                m_pObject->DeleteThis();
             }
         }
     }
 
-    T* object;
+    T* m_pObject;
 };
 
 // A fixed ring of N items that spills into a list when full.  src: PC_PDB_2019 (class name)
@@ -2044,18 +2044,18 @@ class BSTempEffect : public NiRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer()
     {
-        if (object) {
-            long count = _InterlockedDecrement(&object->refCount);
+        if (m_pObject) {
+            long count = _InterlockedDecrement(&m_pObject->refCount);
             if (count == 0) {
-                object->DeleteThis();
+                m_pObject->DeleteThis();
             }
         }
     }
 
-    T* object;
+    T* m_pObject;
 };
 
 // A fixed ring of N items that spills into a list when full.  src: PC_PDB_2019 (class name)
@@ -2097,9 +2097,9 @@ class NiAVObject {
 public:
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long refCount;
-    void IncRef() { _InterlockedIncrement(&refCount); }
-    void DecRef() { if (_InterlockedDecrement(&refCount) == 0) DeleteThis(); }
+    volatile long m_uiRefCount;
+    void IncRef() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRef() { if (_InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 struct Queue { uint8_t pad[8]; };
 void CleanupQueue_CleanupNow_Actor3DQueuePolicy(Queue* self, NiAVObject* const* aItem)
@@ -2155,9 +2155,9 @@ class BSCloneReserver {
 public:
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long refCount;
-    void IncRef() { _InterlockedIncrement(&refCount); }
-    void DecRef() { if (_InterlockedDecrement(&refCount) == 0) DeleteThis(); }
+    volatile long m_uiRefCount;
+    void IncRef() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRef() { if (_InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
 struct Queue { uint8_t pad[8]; };
 void CleanupQueue_CleanupNow_CloneReserverQueuePolicy(Queue* self, BSCloneReserver* const* aItem)
@@ -2297,8 +2297,8 @@ namespace BSTLocklessQueue
         T* Next();
         void Add(T* item);
 
-        T* slots[SlotCount];
-        uint32_t readIndex;
+        T* QueueA[SlotCount];
+        uint32_t uiQueueStart;
         uint32_t unk404;
         uint64_t unk408;
         uint64_t unk410;
@@ -2315,7 +2315,7 @@ namespace BSTLocklessQueue
         uint64_t unk468;
         uint64_t unk470;
         uint64_t unk478;
-        uint32_t commitIndex;
+        uint32_t uiQueueFetched;
         uint32_t unk484;
         uint64_t unk488;
         uint64_t unk490;
@@ -2332,7 +2332,7 @@ namespace BSTLocklessQueue
         uint64_t unk4E8;
         uint64_t unk4F0;
         uint64_t unk4F8;
-        uint32_t writeIndex;
+        uint32_t uiQueueEnd;
         uint32_t unk504;
         uint64_t unk508;
         uint64_t unk510;
@@ -2349,7 +2349,7 @@ namespace BSTLocklessQueue
         uint64_t unk568;
         uint64_t unk570;
         uint64_t unk578;
-        uint32_t reserveIndex;
+        uint32_t uiQueueAlloced;
         uint32_t unk584;
         uint64_t unk588;
         uint64_t unk590;
@@ -2377,48 +2377,48 @@ class BSTObjectArena : public Allocator
 public:
     struct Page
     {
-        T items[PageSize];
-        Page* next;
+        T cBuffer[PageSize];
+        Page* pNext;
     };
 
     void RemoveHeadPage(bool freePage)
     {
-        Page* page = head;
-        Page* next = head->next;
-        if (page == tail) {
-            writeCursor = 0;
-            readCursor = 0;
-            tailLink = &head;
-            tail = 0;
+        Page* page = pHead;
+        Page* next = pHead->pNext;
+        if (page == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            readCursor = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePage) {
             this->Deallocate(page);
-            head = next;
+            pHead = next;
         } else {
-            page->next = freePages;
-            freePages = head;
-            head = next;
+            page->pNext = pAvail;
+            pAvail = pHead;
+            pHead = next;
         }
     }
 
     void ClearFront(bool freePage)
     {
-        ++readCursor;
-        if (readCursor >= head->items + PageSize) {
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= pHead->cBuffer + PageSize) {
             RemoveHeadPage(freePage);
         }
-        --count;
+        --Size;
     }
 
-    Page* head;
-    Page** tailLink;
-    Page* tail;
-    Page* freePages;
-    T* writeCursor;
-    T* readCursor;
-    uint32_t count;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // A lockless queue of fixed capacity, backed by a locked overflow arena.
@@ -2492,10 +2492,10 @@ public:
     uint64_t unk1E8;
     uint64_t unk1F0;
     uint64_t unk1F8;
-    BSTLocklessQueue::PtrMultiProdCons<T, 128, 0> queue;
-    BSTLocklessQueue::PtrMultiProdCons<T, 128, 0> freeQueue;
-    BSSpinLock overflowLock;
-    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> overflow;
+    BSTLocklessQueue::PtrMultiProdCons<T, 128, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, 128, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> OverflowA;
 };
 
 // Takes the oldest item, first from the lockless queue, then from the overflow arena.
@@ -2504,16 +2504,16 @@ template <class T, unsigned int Capacity>
 bool QueueWithOverflow<T, Capacity>::Pop(T& arItem)
 {
     bool result = false;
-    T* item = queue.Next();
+    T* item = ItemQueue_Queued.Next();
     if (item) {
         arItem = *item;
-        freeQueue.Add(item);
+        ItemQueue_Free.Add(item);
         result = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(overflowLock);
-        if (overflow.count != 0) {
-            arItem = *overflow.readCursor;
-            overflow.ClearFront(true);
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.ClearFront(true);
             result = true;
         }
     }
@@ -2536,8 +2536,8 @@ namespace BSTLocklessQueue
         T* Next();
         void Add(T* item);
 
-        T* slots[SlotCount];
-        uint32_t readIndex;
+        T* QueueA[SlotCount];
+        uint32_t uiQueueStart;
         uint32_t unk204;
         uint64_t unk208;
         uint64_t unk210;
@@ -2554,7 +2554,7 @@ namespace BSTLocklessQueue
         uint64_t unk268;
         uint64_t unk270;
         uint64_t unk278;
-        uint32_t commitIndex;
+        uint32_t uiQueueFetched;
         uint32_t unk284;
         uint64_t unk288;
         uint64_t unk290;
@@ -2571,7 +2571,7 @@ namespace BSTLocklessQueue
         uint64_t unk2E8;
         uint64_t unk2F0;
         uint64_t unk2F8;
-        uint32_t writeIndex;
+        uint32_t uiQueueEnd;
         uint32_t unk304;
         uint64_t unk308;
         uint64_t unk310;
@@ -2588,7 +2588,7 @@ namespace BSTLocklessQueue
         uint64_t unk368;
         uint64_t unk370;
         uint64_t unk378;
-        uint32_t reserveIndex;
+        uint32_t uiQueueAlloced;
         uint32_t unk384;
         uint64_t unk388;
         uint64_t unk390;
@@ -2616,48 +2616,48 @@ class BSTObjectArena : public Allocator
 public:
     struct Page
     {
-        T items[PageSize];
-        Page* next;
+        T cBuffer[PageSize];
+        Page* pNext;
     };
 
     void RemoveHeadPage(bool freePage)
     {
-        Page* page = head;
-        Page* next = head->next;
-        if (page == tail) {
-            writeCursor = 0;
-            readCursor = 0;
-            tailLink = &head;
-            tail = 0;
+        Page* page = pHead;
+        Page* next = pHead->pNext;
+        if (page == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            readCursor = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePage) {
             this->Deallocate(page);
-            head = next;
+            pHead = next;
         } else {
-            page->next = freePages;
-            freePages = head;
-            head = next;
+            page->pNext = pAvail;
+            pAvail = pHead;
+            pHead = next;
         }
     }
 
     void ClearFront(bool freePage)
     {
-        ++readCursor;
-        if (readCursor >= head->items + PageSize) {
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= pHead->cBuffer + PageSize) {
             RemoveHeadPage(freePage);
         }
-        --count;
+        --Size;
     }
 
-    Page* head;
-    Page** tailLink;
-    Page* tail;
-    Page* freePages;
-    T* writeCursor;
-    T* readCursor;
-    uint32_t count;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // A lockless queue of fixed capacity, backed by a locked overflow arena.
@@ -2699,10 +2699,10 @@ public:
     uint64_t unk0E8;
     uint64_t unk0F0;
     uint64_t unk0F8;
-    BSTLocklessQueue::PtrMultiProdCons<T, 64, 0> queue;
-    BSTLocklessQueue::PtrMultiProdCons<T, 64, 0> freeQueue;
-    BSSpinLock overflowLock;
-    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> overflow;
+    BSTLocklessQueue::PtrMultiProdCons<T, 64, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, 64, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> OverflowA;
 };
 
 // Takes the oldest item, first from the lockless queue, then from the overflow arena.
@@ -2711,16 +2711,16 @@ template <class T, unsigned int Capacity>
 bool QueueWithOverflow<T, Capacity>::Pop(T& arItem)
 {
     bool result = false;
-    T* item = queue.Next();
+    T* item = ItemQueue_Queued.Next();
     if (item) {
         arItem = *item;
-        freeQueue.Add(item);
+        ItemQueue_Free.Add(item);
         result = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(overflowLock);
-        if (overflow.count != 0) {
-            arItem = *overflow.readCursor;
-            overflow.ClearFront(true);
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.ClearFront(true);
             result = true;
         }
     }
@@ -2767,36 +2767,36 @@ template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
 public:
     struct Page {
-        T aData[PAGE_SIZE];
+        T cBuffer[PAGE_SIZE];
         Page* pNext;
     };
 
-    Page* pFirstPage;
-    Page** ppLastPageNext;
-    Page* pLastPage;
-    uint64_t unk18;
-    T* pEnd;
-    T* pCur;
-    uint32_t uiCount;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    uint64_t pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
     __forceinline void PopFront() {
-        pCur->~T();
-        Page* pPage = pFirstPage;
-        pCur++;
-        if (pCur >= &pPage->aData[PAGE_SIZE]) {
+        pCurrHeadPos->~T();
+        Page* pPage = pHead;
+        pCurrHeadPos++;
+        if (pCurrHeadPos >= &pPage->cBuffer[PAGE_SIZE]) {
             Page* pNext = pPage->pNext;
-            if (pPage == pLastPage) {
-                pEnd = 0;
-                pCur = 0;
-                ppLastPageNext = &pFirstPage;
-                pLastPage = 0;
+            if (pPage == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                pCur = pNext->aData;
+                pCurrHeadPos = pNext->cBuffer;
             }
             Deallocate(pPage);
-            pFirstPage = pNext;
+            pHead = pNext;
         }
-        --uiCount;
+        --Size;
     }
 };
 
@@ -2804,19 +2804,19 @@ template <class T, uint32_t N>
 class QueueWithOverflow {
 public:
     uint8_t m_aStorage[(sizeof(T) * N + 0x7f) & ~0x7f];
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kQueue;
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kFree;
-    BSSpinLock m_kLock;
-    BSTObjectArena<T, 256> m_kOverflow;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, 256> OverflowA;
 
     bool Pop(T& arOut);
 };
 
 struct MovieResource {
-    BINKTEXTURESET* p0;
-    uint32_t i1;
+    BINKTEXTURESET* pTextureSet;
+    uint32_t uiQueueFrame;
     uint32_t unk0c;
-    __forceinline MovieResource() : p0(0), i1(0) {}
+    __forceinline MovieResource() : pTextureSet(0), uiQueueFrame(0) {}
 };
 
 typedef QueueWithOverflow<MovieResource, 4> TargetQueue;
@@ -2826,17 +2826,17 @@ template <>
 bool TargetQueue::Pop(MovieResource& arItem)
 {
     bool bPopped = false;
-    MovieResource* pItem = m_kQueue.Next();
+    MovieResource* pItem = ItemQueue_Queued.Next();
     if (pItem) {
         arItem = *pItem;
         *pItem = MovieResource();
-        m_kFree.Add(pItem);
+        ItemQueue_Free.Add(pItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(m_kLock);
-        if (m_kOverflow.uiCount != 0) {
-            arItem = *m_kOverflow.pCur;
-            m_kOverflow.PopFront();
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.PopFront();
             bPopped = true;
         }
     }
@@ -2881,47 +2881,47 @@ template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
 public:
     struct Page {
-        T aData[PAGE_SIZE];
+        T cBuffer[PAGE_SIZE];
         Page* pNext;
     };
 
-    Page* pFirstPage;
-    Page** ppLastPageNext;
-    Page* pLastPage;
-    uint64_t unk18;
-    T* pEnd;
-    T* pCur;
-    uint32_t uiCount;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    uint64_t pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
     __forceinline void PopFront() {
-        pCur->~T();
-        Page* pPage = pFirstPage;
-        pCur++;
-        if (pCur >= &pPage->aData[PAGE_SIZE]) {
+        pCurrHeadPos->~T();
+        Page* pPage = pHead;
+        pCurrHeadPos++;
+        if (pCurrHeadPos >= &pPage->cBuffer[PAGE_SIZE]) {
             Page* pNext = pPage->pNext;
-            if (pPage == pLastPage) {
-                pEnd = 0;
-                pCur = 0;
-                ppLastPageNext = &pFirstPage;
-                pLastPage = 0;
+            if (pPage == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                pCur = pNext->aData;
+                pCurrHeadPos = pNext->cBuffer;
             }
             Deallocate(pPage);
-            pFirstPage = pNext;
+            pHead = pNext;
         }
-        --uiCount;
+        --Size;
     }
 };
 
 template <class T, uint32_t N>
 class QueueWithOverflow {
 public:
-    uint8_t m_aStorage[(sizeof(T) * N + 0x7f) & ~0x7f];
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kQueue;
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kFree;
-    BSSpinLock m_kLock;
-    BSTObjectArena<T, 256> m_kOverflow;
+    uint8_t ItemQueue_ObjectA[(sizeof(T) * N + 0x7f) & ~0x7f];
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, 256> OverflowA;
 
     bool Pop(T& arOut);
 };
@@ -2940,17 +2940,17 @@ template <>
 bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arItem)
 {
     bool bPopped = false;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pItem = m_kQueue.Next();
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pItem = ItemQueue_Queued.Next();
     if (pItem) {
         arItem = *pItem;
         *pItem = BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >();
-        m_kFree.Add(pItem);
+        ItemQueue_Free.Add(pItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(m_kLock);
-        if (m_kOverflow.uiCount != 0) {
-            arItem = *m_kOverflow.pCur;
-            m_kOverflow.PopFront();
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.PopFront();
             bPopped = true;
         }
     }
@@ -2995,47 +2995,47 @@ template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
 public:
     struct Page {
-        T aData[PAGE_SIZE];
+        T cBuffer[PAGE_SIZE];
         Page* pNext;
     };
 
-    Page* pFirstPage;
-    Page** ppLastPageNext;
-    Page* pLastPage;
-    uint64_t unk18;
-    T* pEnd;
-    T* pCur;
-    uint32_t uiCount;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    uint64_t pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
     __forceinline void PopFront() {
-        pCur->~T();
-        Page* pPage = pFirstPage;
-        pCur++;
-        if (pCur >= &pPage->aData[PAGE_SIZE]) {
+        pCurrHeadPos->~T();
+        Page* pPage = pHead;
+        pCurrHeadPos++;
+        if (pCurrHeadPos >= &pPage->cBuffer[PAGE_SIZE]) {
             Page* pNext = pPage->pNext;
-            if (pPage == pLastPage) {
-                pEnd = 0;
-                pCur = 0;
-                ppLastPageNext = &pFirstPage;
-                pLastPage = 0;
+            if (pPage == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                pCur = pNext->aData;
+                pCurrHeadPos = pNext->cBuffer;
             }
             Deallocate(pPage);
-            pFirstPage = pNext;
+            pHead = pNext;
         }
-        --uiCount;
+        --Size;
     }
 };
 
 template <class T, uint32_t N>
 class QueueWithOverflow {
 public:
-    uint8_t m_aStorage[(sizeof(T) * N + 0x7f) & ~0x7f];
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kQueue;
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kFree;
-    BSSpinLock m_kLock;
-    BSTObjectArena<T, 256> m_kOverflow;
+    uint8_t ItemQueue_ObjectA[(sizeof(T) * N + 0x7f) & ~0x7f];
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, 256> OverflowA;
 
     bool Pop(T& arOut);
 };
@@ -3054,17 +3054,17 @@ template <>
 bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arItem)
 {
     bool bPopped = false;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pItem = m_kQueue.Next();
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* pItem = ItemQueue_Queued.Next();
     if (pItem) {
         arItem = *pItem;
         *pItem = BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >();
-        m_kFree.Add(pItem);
+        ItemQueue_Free.Add(pItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(m_kLock);
-        if (m_kOverflow.uiCount != 0) {
-            arItem = *m_kOverflow.pCur;
-            m_kOverflow.PopFront();
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.PopFront();
             bPopped = true;
         }
     }
@@ -3109,47 +3109,47 @@ template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
 public:
     struct Page {
-        T aData[PAGE_SIZE];
+        T cBuffer[PAGE_SIZE];
         Page* pNext;
     };
 
-    Page* pFirstPage;
-    Page** ppLastPageNext;
-    Page* pLastPage;
-    uint64_t unk18;
-    T* pEnd;
-    T* pCur;
-    uint32_t uiCount;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    uint64_t pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
     __forceinline void PopFront() {
-        pCur->~T();
-        Page* pPage = pFirstPage;
-        pCur++;
-        if (pCur >= &pPage->aData[PAGE_SIZE]) {
+        pCurrHeadPos->~T();
+        Page* pPage = pHead;
+        pCurrHeadPos++;
+        if (pCurrHeadPos >= &pPage->cBuffer[PAGE_SIZE]) {
             Page* pNext = pPage->pNext;
-            if (pPage == pLastPage) {
-                pEnd = 0;
-                pCur = 0;
-                ppLastPageNext = &pFirstPage;
-                pLastPage = 0;
+            if (pPage == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                pCur = pNext->aData;
+                pCurrHeadPos = pNext->cBuffer;
             }
             Deallocate(pPage);
-            pFirstPage = pNext;
+            pHead = pNext;
         }
-        --uiCount;
+        --Size;
     }
 };
 
 template <class T, uint32_t N>
 class QueueWithOverflow {
 public:
-    uint8_t m_aStorage[(sizeof(T) * N + 0x7f) & ~0x7f];
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kQueue;
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kFree;
-    BSSpinLock m_kLock;
-    BSTObjectArena<T, 256> m_kOverflow;
+    uint8_t ItemQueue_ObjectA[(sizeof(T) * N + 0x7f) & ~0x7f];
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, 256> OverflowA;
 
     bool Pop(T& arOut);
 };
@@ -3163,10 +3163,10 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class P = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* pObject;
-    __forceinline BSTSmartPointer() : pObject(0) {}
+    T* pPtr;
+    __forceinline BSTSmartPointer() : pPtr(0) {}
     __forceinline ~BSTSmartPointer() {
-        T* p = pObject;
+        T* p = pPtr;
         if (p) {
             if (_InterlockedDecrement(&p->iRefCount) == 0) {
                 delete p;
@@ -3174,12 +3174,12 @@ public:
         }
     }
     __forceinline BSTSmartPointer& operator=(T* p) {
-        if (pObject != p) {
-            T* old = pObject;
+        if (pPtr != p) {
+            T* old = pPtr;
             if (p) {
                 _InterlockedIncrement(&p->iRefCount);
             }
-            pObject = p;
+            pPtr = p;
             if (old) {
                 if (_InterlockedDecrement(&old->iRefCount) == 0) {
                     delete old;
@@ -3189,13 +3189,13 @@ public:
         return *this;
     }
     __forceinline BSTSmartPointer& operator=(const BSTSmartPointer& o) {
-        T* p = o.pObject;
-        if (p != pObject) {
-            T* old = pObject;
+        T* p = o.pPtr;
+        if (p != pPtr) {
+            T* old = pPtr;
             if (p) {
                 _InterlockedIncrement(&p->iRefCount);
             }
-            pObject = p;
+            pPtr = p;
             if (old) {
                 if (_InterlockedDecrement(&old->iRefCount) == 0) {
                     delete old;
@@ -3213,17 +3213,17 @@ template <>
 bool TargetQueue::Pop(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>& arItem)
 {
     bool bPopped = false;
-    BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>* pItem = m_kQueue.Next();
+    BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>* pItem = ItemQueue_Queued.Next();
     if (pItem) {
         arItem = *pItem;
         *pItem = 0;
-        m_kFree.Add(pItem);
+        ItemQueue_Free.Add(pItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(m_kLock);
-        if (m_kOverflow.uiCount != 0) {
-            arItem = *m_kOverflow.pCur;
-            m_kOverflow.PopFront();
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.PopFront();
             bPopped = true;
         }
     }
@@ -3268,47 +3268,47 @@ template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
 public:
     struct Page {
-        T aData[PAGE_SIZE];
+        T cBuffer[PAGE_SIZE];
         Page* pNext;
     };
 
-    Page* pFirstPage;
-    Page** ppLastPageNext;
-    Page* pLastPage;
-    uint64_t unk18;
-    T* pEnd;
-    T* pCur;
-    uint32_t uiCount;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    uint64_t pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
     __forceinline void PopFront() {
-        pCur->~T();
-        Page* pPage = pFirstPage;
-        pCur++;
-        if (pCur >= &pPage->aData[PAGE_SIZE]) {
+        pCurrHeadPos->~T();
+        Page* pPage = pHead;
+        pCurrHeadPos++;
+        if (pCurrHeadPos >= &pPage->cBuffer[PAGE_SIZE]) {
             Page* pNext = pPage->pNext;
-            if (pPage == pLastPage) {
-                pEnd = 0;
-                pCur = 0;
-                ppLastPageNext = &pFirstPage;
-                pLastPage = 0;
+            if (pPage == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                pCur = pNext->aData;
+                pCurrHeadPos = pNext->cBuffer;
             }
             Deallocate(pPage);
-            pFirstPage = pNext;
+            pHead = pNext;
         }
-        --uiCount;
+        --Size;
     }
 };
 
 template <class T, uint32_t N>
 class QueueWithOverflow {
 public:
-    uint8_t m_aStorage[(sizeof(T) * N + 0x7f) & ~0x7f];
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kQueue;
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kFree;
-    BSSpinLock m_kLock;
-    BSTObjectArena<T, 256> m_kOverflow;
+    uint8_t ItemQueue_ObjectA[(sizeof(T) * N + 0x7f) & ~0x7f];
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, 256> OverflowA;
 
     bool Pop(T& arOut);
 };
@@ -3323,10 +3323,10 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class P = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* pObject;
-    __forceinline BSTSmartPointer() : pObject(0) {}
+    T* pPtr;
+    __forceinline BSTSmartPointer() : pPtr(0) {}
     __forceinline ~BSTSmartPointer() {
-        T* p = pObject;
+        T* p = pPtr;
         if (p) {
             if (_InterlockedDecrement(&p->iRefCount) == 0) {
                 delete p;
@@ -3335,9 +3335,9 @@ public:
     }
     const BSTSmartPointer& operator=(const BSTSmartPointer& o);
     __forceinline BSTSmartPointer& operator=(T* p) {
-        if (pObject != p) {
-            T* old = pObject;
-            pObject = p;
+        if (pPtr != p) {
+            T* old = pPtr;
+            pPtr = p;
             if (old) {
                 if (_InterlockedDecrement(&old->iRefCount) == 0) {
                     delete old;
@@ -3355,17 +3355,17 @@ template <>
 bool TargetQueue::Pop(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& arItem)
 {
     bool bPopped = false;
-    BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>* pItem = m_kQueue.Next();
+    BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>* pItem = ItemQueue_Queued.Next();
     if (pItem) {
         arItem = *pItem;
         *pItem = 0;
-        m_kFree.Add(pItem);
+        ItemQueue_Free.Add(pItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(m_kLock);
-        if (m_kOverflow.uiCount != 0) {
-            arItem = *m_kOverflow.pCur;
-            m_kOverflow.PopFront();
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.PopFront();
             bPopped = true;
         }
     }
@@ -3414,47 +3414,47 @@ template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
 public:
     struct Page {
-        T aData[PAGE_SIZE];
+        T cBuffer[PAGE_SIZE];
         Page* pNext;
     };
 
-    Page* pFirstPage;
-    Page** ppLastPageNext;
-    Page* pLastPage;
-    uint64_t unk18;
-    T* pEnd;
-    T* pCur;
-    uint32_t uiCount;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    uint64_t pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
     __forceinline void PopFront() {
-        pCur->~T();
-        Page* pPage = pFirstPage;
-        pCur++;
-        if (pCur >= &pPage->aData[PAGE_SIZE]) {
+        pCurrHeadPos->~T();
+        Page* pPage = pHead;
+        pCurrHeadPos++;
+        if (pCurrHeadPos >= &pPage->cBuffer[PAGE_SIZE]) {
             Page* pNext = pPage->pNext;
-            if (pPage == pLastPage) {
-                pEnd = 0;
-                pCur = 0;
-                ppLastPageNext = &pFirstPage;
-                pLastPage = 0;
+            if (pPage == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                pCur = pNext->aData;
+                pCurrHeadPos = pNext->cBuffer;
             }
             Deallocate(pPage);
-            pFirstPage = pNext;
+            pHead = pNext;
         }
-        --uiCount;
+        --Size;
     }
 };
 
 template <class T, uint32_t N>
 class QueueWithOverflow {
 public:
-    uint8_t m_aStorage[(sizeof(T) * N + 0x7f) & ~0x7f];
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kQueue;
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kFree;
-    BSSpinLock m_kLock;
-    BSTObjectArena<T, 256> m_kOverflow;
+    uint8_t ItemQueue_ObjectA[(sizeof(T) * N + 0x7f) & ~0x7f];
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, 256> OverflowA;
 
     bool Pop(T& arOut);
 };
@@ -3523,17 +3523,17 @@ template <>
 bool TargetQueue::Pop(NiPointer<BSCloneReserver>& arItem)
 {
     bool bPopped = false;
-    NiPointer<BSCloneReserver>* pItem = m_kQueue.Next();
+    NiPointer<BSCloneReserver>* pItem = ItemQueue_Queued.Next();
     if (pItem) {
         arItem = *pItem;
         *pItem = 0;
-        m_kFree.Add(pItem);
+        ItemQueue_Free.Add(pItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(m_kLock);
-        if (m_kOverflow.uiCount != 0) {
-            arItem = *m_kOverflow.pCur;
-            m_kOverflow.PopFront();
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.PopFront();
             bPopped = true;
         }
     }
@@ -3578,47 +3578,47 @@ template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
 public:
     struct Page {
-        T aData[PAGE_SIZE];
+        T cBuffer[PAGE_SIZE];
         Page* pNext;
     };
 
-    Page* pFirstPage;
-    Page** ppLastPageNext;
-    Page* pLastPage;
-    uint64_t unk18;
-    T* pEnd;
-    T* pCur;
-    uint32_t uiCount;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    uint64_t pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
     __forceinline void PopFront() {
-        pCur->~T();
-        Page* pPage = pFirstPage;
-        pCur++;
-        if (pCur >= &pPage->aData[PAGE_SIZE]) {
+        pCurrHeadPos->~T();
+        Page* pPage = pHead;
+        pCurrHeadPos++;
+        if (pCurrHeadPos >= &pPage->cBuffer[PAGE_SIZE]) {
             Page* pNext = pPage->pNext;
-            if (pPage == pLastPage) {
-                pEnd = 0;
-                pCur = 0;
-                ppLastPageNext = &pFirstPage;
-                pLastPage = 0;
+            if (pPage == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                pCur = pNext->aData;
+                pCurrHeadPos = pNext->cBuffer;
             }
             Deallocate(pPage);
-            pFirstPage = pNext;
+            pHead = pNext;
         }
-        --uiCount;
+        --Size;
     }
 };
 
 template <class T, uint32_t N>
 class QueueWithOverflow {
 public:
-    uint8_t m_aStorage[(sizeof(T) * N + 0x7f) & ~0x7f];
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kQueue;
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kFree;
-    BSSpinLock m_kLock;
-    BSTObjectArena<T, 256> m_kOverflow;
+    uint8_t ItemQueue_ObjectA[(sizeof(T) * N + 0x7f) & ~0x7f];
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, 256> OverflowA;
 
     bool Pop(T& arOut);
 };
@@ -3632,17 +3632,17 @@ template <>
 bool TargetQueue::Pop(NiPointer<BSTempEffect>& arItem)
 {
     bool bPopped = false;
-    NiPointer<BSTempEffect>* pItem = m_kQueue.Next();
+    NiPointer<BSTempEffect>* pItem = ItemQueue_Queued.Next();
     if (pItem) {
         arItem = *pItem;
         *pItem = 0;
-        m_kFree.Add(pItem);
+        ItemQueue_Free.Add(pItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(m_kLock);
-        if (m_kOverflow.uiCount != 0) {
-            arItem = *m_kOverflow.pCur;
-            m_kOverflow.PopFront();
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.PopFront();
             bPopped = true;
         }
     }
@@ -3687,47 +3687,47 @@ template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
 public:
     struct Page {
-        T aData[PAGE_SIZE];
+        T cBuffer[PAGE_SIZE];
         Page* pNext;
     };
 
-    Page* pFirstPage;
-    Page** ppLastPageNext;
-    Page* pLastPage;
-    uint64_t unk18;
-    T* pEnd;
-    T* pCur;
-    uint32_t uiCount;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    uint64_t pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
     __forceinline void PopFront() {
-        pCur->~T();
-        Page* pPage = pFirstPage;
-        pCur++;
-        if (pCur >= &pPage->aData[PAGE_SIZE]) {
+        pCurrHeadPos->~T();
+        Page* pPage = pHead;
+        pCurrHeadPos++;
+        if (pCurrHeadPos >= &pPage->cBuffer[PAGE_SIZE]) {
             Page* pNext = pPage->pNext;
-            if (pPage == pLastPage) {
-                pEnd = 0;
-                pCur = 0;
-                ppLastPageNext = &pFirstPage;
-                pLastPage = 0;
+            if (pPage == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                pCur = pNext->aData;
+                pCurrHeadPos = pNext->cBuffer;
             }
             Deallocate(pPage);
-            pFirstPage = pNext;
+            pHead = pNext;
         }
-        --uiCount;
+        --Size;
     }
 };
 
 template <class T, uint32_t N>
 class QueueWithOverflow {
 public:
-    uint8_t m_aStorage[(sizeof(T) * N + 0x7f) & ~0x7f];
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kQueue;
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kFree;
-    BSSpinLock m_kLock;
-    BSTObjectArena<T, 256> m_kOverflow;
+    uint8_t ItemQueue_ObjectA[(sizeof(T) * N + 0x7f) & ~0x7f];
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, 256> OverflowA;
 
     bool Pop(T& arOut);
 };
@@ -3741,17 +3741,17 @@ template <>
 bool TargetQueue::Pop(NiPointer<BSTempEffect>& arItem)
 {
     bool bPopped = false;
-    NiPointer<BSTempEffect>* pItem = m_kQueue.Next();
+    NiPointer<BSTempEffect>* pItem = ItemQueue_Queued.Next();
     if (pItem) {
         arItem = *pItem;
         *pItem = 0;
-        m_kFree.Add(pItem);
+        ItemQueue_Free.Add(pItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(m_kLock);
-        if (m_kOverflow.uiCount != 0) {
-            arItem = *m_kOverflow.pCur;
-            m_kOverflow.PopFront();
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.PopFront();
             bPopped = true;
         }
     }
@@ -3800,47 +3800,47 @@ template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
 public:
     struct Page {
-        T aData[PAGE_SIZE];
+        T cBuffer[PAGE_SIZE];
         Page* pNext;
     };
 
-    Page* pFirstPage;
-    Page** ppLastPageNext;
-    Page* pLastPage;
-    uint64_t unk18;
-    T* pEnd;
-    T* pCur;
-    uint32_t uiCount;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    uint64_t pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
     __forceinline void PopFront() {
-        pCur->~T();
-        Page* pPage = pFirstPage;
-        pCur++;
-        if (pCur >= &pPage->aData[PAGE_SIZE]) {
+        pCurrHeadPos->~T();
+        Page* pPage = pHead;
+        pCurrHeadPos++;
+        if (pCurrHeadPos >= &pPage->cBuffer[PAGE_SIZE]) {
             Page* pNext = pPage->pNext;
-            if (pPage == pLastPage) {
-                pEnd = 0;
-                pCur = 0;
-                ppLastPageNext = &pFirstPage;
-                pLastPage = 0;
+            if (pPage == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                pCur = pNext->aData;
+                pCurrHeadPos = pNext->cBuffer;
             }
             Deallocate(pPage);
-            pFirstPage = pNext;
+            pHead = pNext;
         }
-        --uiCount;
+        --Size;
     }
 };
 
 template <class T, uint32_t N>
 class QueueWithOverflow {
 public:
-    uint8_t m_aStorage[(sizeof(T) * N + 0x7f) & ~0x7f];
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kQueue;
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kFree;
-    BSSpinLock m_kLock;
-    BSTObjectArena<T, 256> m_kOverflow;
+    uint8_t ItemQueue_ObjectA[(sizeof(T) * N + 0x7f) & ~0x7f];
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, 256> OverflowA;
 
     bool Pop(T& arOut);
 };
@@ -3909,17 +3909,17 @@ template <>
 bool TargetQueue::Pop(NiPointer<NiAVObject>& arItem)
 {
     bool bPopped = false;
-    NiPointer<NiAVObject>* pItem = m_kQueue.Next();
+    NiPointer<NiAVObject>* pItem = ItemQueue_Queued.Next();
     if (pItem) {
         arItem = *pItem;
         *pItem = 0;
-        m_kFree.Add(pItem);
+        ItemQueue_Free.Add(pItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(m_kLock);
-        if (m_kOverflow.uiCount != 0) {
-            arItem = *m_kOverflow.pCur;
-            m_kOverflow.PopFront();
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.PopFront();
             bPopped = true;
         }
     }
@@ -3964,47 +3964,47 @@ template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
 public:
     struct Page {
-        T aData[PAGE_SIZE];
+        T cBuffer[PAGE_SIZE];
         Page* pNext;
     };
 
-    Page* pFirstPage;
-    Page** ppLastPageNext;
-    Page* pLastPage;
-    uint64_t unk18;
-    T* pEnd;
-    T* pCur;
-    uint32_t uiCount;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    uint64_t pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
     __forceinline void PopFront() {
-        pCur->~T();
-        Page* pPage = pFirstPage;
-        pCur++;
-        if (pCur >= &pPage->aData[PAGE_SIZE]) {
+        pCurrHeadPos->~T();
+        Page* pPage = pHead;
+        pCurrHeadPos++;
+        if (pCurrHeadPos >= &pPage->cBuffer[PAGE_SIZE]) {
             Page* pNext = pPage->pNext;
-            if (pPage == pLastPage) {
-                pEnd = 0;
-                pCur = 0;
-                ppLastPageNext = &pFirstPage;
-                pLastPage = 0;
+            if (pPage == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                pCur = pNext->aData;
+                pCurrHeadPos = pNext->cBuffer;
             }
             Deallocate(pPage);
-            pFirstPage = pNext;
+            pHead = pNext;
         }
-        --uiCount;
+        --Size;
     }
 };
 
 template <class T, uint32_t N>
 class QueueWithOverflow {
 public:
-    uint8_t m_aStorage[(sizeof(T) * N + 0x7f) & ~0x7f];
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kQueue;
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kFree;
-    BSSpinLock m_kLock;
-    BSTObjectArena<T, 256> m_kOverflow;
+    uint8_t ItemQueue_ObjectA[(sizeof(T) * N + 0x7f) & ~0x7f];
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, 256> OverflowA;
 
     bool Pop(T& arOut);
 };
@@ -4073,17 +4073,17 @@ template <>
 bool TargetQueue::Pop(NiPointer<QueuedFile>& arItem)
 {
     bool bPopped = false;
-    NiPointer<QueuedFile>* pItem = m_kQueue.Next();
+    NiPointer<QueuedFile>* pItem = ItemQueue_Queued.Next();
     if (pItem) {
         arItem = *pItem;
         *pItem = 0;
-        m_kFree.Add(pItem);
+        ItemQueue_Free.Add(pItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(m_kLock);
-        if (m_kOverflow.uiCount != 0) {
-            arItem = *m_kOverflow.pCur;
-            m_kOverflow.PopFront();
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.PopFront();
             bPopped = true;
         }
     }
@@ -4744,18 +4744,18 @@ class NiAVObject : public NiRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer()
     {
-        if (object) {
-            long count = _InterlockedDecrement(&object->refCount);
+        if (m_pObject) {
+            long count = _InterlockedDecrement(&m_pObject->refCount);
             if (count == 0) {
-                object->DeleteThis();
+                m_pObject->DeleteThis();
             }
         }
     }
 
-    T* object;
+    T* m_pObject;
 };
 
 // QueueWithOverflow<NiPointer<NiAVObject>,64>: a fixed ring of N items that spills into a list.  src: modding community (Buffout 4
@@ -4816,14 +4816,14 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-	BSTSmartPointer() : ptr(0) {}
+	BSTSmartPointer() : pPtr(0) {}
 	~BSTSmartPointer()
 	{
-		if (ptr && _InterlockedDecrement(&ptr->refCount) == 0)
-			ptr->DeletingDestructor(1);
+		if (pPtr && _InterlockedDecrement(&pPtr->refCount) == 0)
+			pPtr->DeletingDestructor(1);
 	}
 
-	T* ptr;
+	T* pPtr;
 };
 
 struct ItemQueue
@@ -4883,18 +4883,18 @@ class BSCloneReserver : public NiRefObject {
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : object(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer()
     {
-        if (object) {
-            long count = _InterlockedDecrement(&object->refCount);
+        if (m_pObject) {
+            long count = _InterlockedDecrement(&m_pObject->refCount);
             if (count == 0) {
-                object->DeleteThis();
+                m_pObject->DeleteThis();
             }
         }
     }
 
-    T* object;
+    T* m_pObject;
 };
 
 // A fixed ring of N items that spills into a list when full.  src: PC_PDB_2019 (class name)
@@ -5152,13 +5152,13 @@ struct LockGuard {
 };
 
 
-struct S140d33a00 {
+struct QueueWithOverflow_MovieResource_4 {
     F4Skip<0x80> s0;
     uint64_t m_o80;
     F4Skip<0x278> s88;
     uint64_t m_o300;
     F4Skip<0x278> s308;
-    BSSpinLock m_o580;
+    BSSpinLock OverflowLock;
     uint64_t m_o588;
 };
 
@@ -5166,13 +5166,13 @@ MovieResource* BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(uint64_t
 void BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(uint64_t* a1, MovieResource* a2);
 MovieResource* BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(uint64_t* a1);
 
-void QueueWithOverflow_MovieResource_4_Push(S140d33a00* self, const MovieResource* aItem) {
+void QueueWithOverflow_MovieResource_4_Push(QueueWithOverflow_MovieResource_4* self, const MovieResource* aItem) {
     MovieResource* node = BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(&self->m_o300);
     if (node) {
         *node = *aItem;
         BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(&self->m_o80, node);
     } else {
-        LockGuard guard(&self->m_o580);
+        LockGuard guard(&self->OverflowLock);
         MovieResource* node2 = BSTObjectArena_MovieResource_BSTObjectArenaHeapAlloc_256_Reserve(&self->m_o588);
         if (node2) {
             *node2 = *aItem;

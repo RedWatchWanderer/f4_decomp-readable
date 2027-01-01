@@ -40,8 +40,8 @@ struct VertexLayout {
 };
 
 struct ConstantGroup {
-    void* buffer;
-    float* data;
+    void* pBuffer;
+    float* pData;
 };
 
 struct Vec4 {
@@ -188,26 +188,26 @@ bool BSEffectShader_SetupTechnique(BSEffectShader* pass, uint32_t auiCurrentPass
         if (BSShader_pCurrentVertexShader->scaleSlot != 0xff) {
             float w = (float)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth;
             float h = (float)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight;
-            float* c = pvertexGroup->data + BSShader_pCurrentVertexShader->scaleSlot;
+            float* c = pvertexGroup->pData + BSShader_pCurrentVertexShader->scaleSlot;
             c[0] = 1.0f;
             c[1] = w / h;
         }
         if (wantsVector) {
-            float* vec = BSShader_pCurrentPixelShader->vectorSlot != 0xff ? ppixelGroup->data + BSShader_pCurrentPixelShader->vectorSlot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+            float* vec = BSShader_pCurrentPixelShader->vectorSlot != 0xff ? ppixelGroup->pData + BSShader_pCurrentPixelShader->vectorSlot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
             *(Vec4*)vec = BSShaderManager_St_MaskRectParams_r;
             uint32_t count = (uint32_t)BSShaderManager_St_MaskRectParams_r.x;
             uint32_t bytes = count << 4;
-            float* arr = BSShader_pCurrentPixelShader->arraySlot != 0xff ? ppixelGroup->data + BSShader_pCurrentPixelShader->arraySlot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+            float* arr = BSShader_pCurrentPixelShader->arraySlot != 0xff ? ppixelGroup->pData + BSShader_pCurrentPixelShader->arraySlot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
             memcpy_s(arr, bytes, BSShaderManager_St_pUIMaskRectsA_0_r, bytes);
             if (count == 1) {
                 BSGraphics_Renderer_RasterStateSetScissorRect_float(&BSGraphics_gRenderer, fabsf(arr[0]), arr[1], arr[2], arr[3]);
                 WITH_STATE(SetModeC4(1))
             }
             if (BSShader_pCurrentPixelShader->arrayExtraSlot != 0xff)
-                memcpy_s(ppixelGroup->data + BSShader_pCurrentPixelShader->arrayExtraSlot, bytes, BSShaderManager_St_pUIMaskRectColorsA_0_r, bytes);
+                memcpy_s(ppixelGroup->pData + BSShader_pCurrentPixelShader->arrayExtraSlot, bytes, BSShaderManager_St_pUIMaskRectColorsA_0_r, bytes);
         }
         if (auiCurrentPass & 0x100000) {
-            float* t = BSShader_pCurrentPixelShader->flagSlot != 0xff ? ppixelGroup->data + BSShader_pCurrentPixelShader->flagSlot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+            float* t = BSShader_pCurrentPixelShader->flagSlot != 0xff ? ppixelGroup->pData + BSShader_pCurrentPixelShader->flagSlot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
             t[0] = BSShaderManager_St_bMenuScreenPremultAlpha ? 1.0f : 0.0f;
             t[1] = BSShaderManager_St_bMenuScreenPostAA ? 1.0f : 0.0f;
             t[2] = BSShaderManager_St_fMenuScreenAlpha;
@@ -216,7 +216,7 @@ bool BSEffectShader_SetupTechnique(BSEffectShader* pass, uint32_t auiCurrentPass
         if (auiCurrentPass & 0x1000) {
             float* __restrict t = BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
             if (BSShader_pCurrentPixelShader->screenSlot != 0xff)
-                t = ppixelGroup->data + BSShader_pCurrentPixelShader->screenSlot;
+                t = ppixelGroup->pData + BSShader_pCurrentPixelShader->screenSlot;
             float ffar = BSShaderManager_spCamera->y;
             float fnear = BSShaderManager_spCamera->x;
             float d = ffar - fnear;
@@ -243,21 +243,21 @@ bool BSEffectShader_SetupTechnique(BSEffectShader* pass, uint32_t auiCurrentPass
         else if (auiCurrentPass & 0x40000000)
             WITH_STATE(SetRasterModeB(2))
         BSGraphics_CheckCurrentThread();
-        if (pvertexGroup->buffer)
-            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, pvertexGroup->buffer, 0);
-        if (ppixelGroup->buffer)
-            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, ppixelGroup->buffer, 0);
+        if (pvertexGroup->pBuffer)
+            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, pvertexGroup->pBuffer, 0);
+        if (ppixelGroup->pBuffer)
+            BSGraphics_pContext->ops->unmap(BSGraphics_pContext, ppixelGroup->pBuffer, 0);
         BSGraphics_CheckCurrentThread();
         RenderState* state = BSGraphics_pCurContext ? &BSGraphics_pCurContext->state : &BSGraphics_pDefaultContext->state;
-        if (ppixelGroup->buffer != state->pixelBuffers[0]) {
+        if (ppixelGroup->pBuffer != state->pixelBuffers[0]) {
             BSGraphics_pContext->ops->pixelBuffer(BSGraphics_pContext, 0, 1, ppixelGroup);
-            state->pixelBuffers[0] = ppixelGroup->buffer;
+            state->pixelBuffers[0] = ppixelGroup->pBuffer;
         }
         BSGraphics_CheckCurrentThread();
         state = BSGraphics_pCurContext ? &BSGraphics_pCurContext->state : &BSGraphics_pDefaultContext->state;
-        if (pvertexGroup->buffer != state->vertexBuffers[0]) {
+        if (pvertexGroup->pBuffer != state->vertexBuffers[0]) {
             BSGraphics_pContext->ops->vertexBuffer(BSGraphics_pContext, 0, 1, pvertexGroup);
-            state->vertexBuffers[0] = pvertexGroup->buffer;
+            state->vertexBuffers[0] = pvertexGroup->pBuffer;
         }
     }
     return bok;
@@ -390,13 +390,13 @@ struct ShaderBufferLayout {
     }
 };
 
-struct ShaderBufferSlot {
-    GpuBuffer* buffer;
-    float* constants;
+struct BSGraphics_ConstantGroup {
+    GpuBuffer* pBuffer;
+    float* pData;
 
     float* GetParameter(uint8_t index, float* fallback)
     {
-        return index != UINT8_MAX ? constants + index : fallback;
+        return index != UINT8_MAX ? pData + index : fallback;
     }
 
     void SetParameter(uint8_t index, float* fallback, const float& value)
@@ -444,11 +444,11 @@ struct Float4 {
 // The effect material (BSEffectShaderMaterial).
 struct EffectMaterial {
     void* vtable;                     // 00
-    uint32_t refCount;                // 08
-    Float2 texCoordOffset[2];         // 0c
-    Float2 texCoordScale[2];          // 1c
-    uint32_t hash;                    // 2c
-    uint32_t hashExtra;               // 30
+    uint32_t uiRefCount;                // 08
+    Float2 kTexCoordOffset[2];         // 0c
+    Float2 kTexCoordScale[2];          // 1c
+    uint32_t uiHashKey;                    // 2c
+    uint32_t uiUniqueCode;               // 30
     uint32_t unknown34;               // 34
     Float4 falloff;                   // 38
     Float4 baseColor;                 // 48
@@ -461,8 +461,8 @@ struct EffectMaterial {
     uint8_t alphaReference;           // b5
     uint8_t greyscaleAddressMode;     // b6
 
-    Float2* GetTexCoordOffsets() { return texCoordOffset; }
-    Float2* GetTexCoordScales() { return texCoordScale; }
+    Float2* GetTexCoordOffsets() { return kTexCoordOffset; }
+    Float2* GetTexCoordScales() { return kTexCoordScale; }
     Float4& GetFalloff() { return falloff; }
     Float4& GetBaseColor() { return baseColor; }
     MaterialTexture*& GetTexture(size_t offset) { return RenderField<MaterialTexture*>(this, offset); }
@@ -493,8 +493,8 @@ extern int32_t BSShaderManager_St_uiPipboyScreenTarget;
 
 void BSGraphics_Renderer_SetTexture_Interface3DRenderer(Renderer* renderer, uint32_t slot, Texture* binding);
 void BSGraphics_Renderer_SetTexture_BSEffectShader(Renderer* renderer, uint32_t slot, Texture* binding, uint8_t addressMode);
-ShaderBufferSlot* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(Renderer* renderer, ShaderBufferLayout* layout, int32_t bank);
-ShaderBufferSlot* BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(Renderer* renderer, ShaderBufferLayout* layout, int32_t bank);
+BSGraphics_ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(Renderer* renderer, ShaderBufferLayout* layout, int32_t bank);
+BSGraphics_ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(Renderer* renderer, ShaderBufferLayout* layout, int32_t bank);
 void BSGraphics_RenderTargetManager_SetTextureDepth_BSGraphicsRenderTargetManager(ShaderState* state, uint32_t slot, uint32_t target);
 void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(ShaderState* state, uint32_t slot, int32_t target, int32_t face);
 void BSGraphics_CheckCurrentThread();
@@ -526,7 +526,7 @@ void BSEffectShader::SetupMaterial(EffectMaterial* apMaterial)
         return;
     }
 
-    ShaderBufferSlot* vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
+    BSGraphics_ConstantGroup* vertex = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer, BSShader_pCurrentVertexShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
     float* vertexFallback = &BSGraphics_Renderer_GetShaderConstantPointer_tmp.x;
     if (GetFlags() & 4) {
         if (MaterialTexture* base = apMaterial->GetTexture(0x58)) {
@@ -559,7 +559,7 @@ void BSEffectShader::SetupMaterial(EffectMaterial* apMaterial)
         stage.SetFilterMode(4, 1);
     }
 
-    ShaderBufferSlot* ppixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
+    BSGraphics_ConstantGroup* ppixelGroup = BSGraphics_Renderer_GetShaderConstantGroup_PixelShader(&BSGraphics_gRenderer, BSShader_pCurrentPixelShader, BSGraphics::CONSTANT_GROUP_LEVEL_MATERIAL);
     float* pixelFallback = &BSGraphics_Renderer_GetShaderConstantPointer_tmp_2.x;
     ShaderBufferLayout* pixelLayout = BSShader_pCurrentPixelShader;
     Float4* color = reinterpret_cast<Float4*>(ppixelGroup->GetParameter(pixelLayout->GetParameterIndex(0x12), pixelFallback));
@@ -581,7 +581,7 @@ void BSEffectShader::SetupMaterial(EffectMaterial* apMaterial)
     *color = linear;
     uint8_t alphaIndex = pixelLayout->GetParameterIndex(0x14);
     if (alphaIndex != UINT8_MAX) {
-        float* alphaParams = ppixelGroup->constants + alphaIndex;
+        float* alphaParams = ppixelGroup->pData + alphaIndex;
         alphaParams[0] = fabsf((float)apMaterial->GetAlphaReference() * 0.003921569f);
         if (GetFlags() & 0x1000) {
             ShaderBufferLayout* vertexLayout = BSShader_pCurrentVertexShader;
@@ -638,20 +638,20 @@ void BSEffectShader::SetupMaterial(EffectMaterial* apMaterial)
     }
 
     BSGraphics_CheckCurrentThread();
-    if (vertex->buffer)
-        BSGraphics_pContext->Unmap(vertex->buffer);
-    if (ppixelGroup->buffer)
-        BSGraphics_pContext->Unmap(ppixelGroup->buffer);
+    if (vertex->pBuffer)
+        BSGraphics_pContext->Unmap(vertex->pBuffer);
+    if (ppixelGroup->pBuffer)
+        BSGraphics_pContext->Unmap(ppixelGroup->pBuffer);
     BSGraphics_CheckCurrentThread();
     TextureStage& stage = GetTextureStage();
     const uint32_t constantBufferSlot = 1;
-    if (vertex->buffer != stage.GetVertexConstantBuffer(constantBufferSlot)) {
-        BSGraphics_pContext->BindVertexConstantBuffer(constantBufferSlot, &vertex->buffer);
-        stage.GetVertexConstantBuffer(constantBufferSlot) = vertex->buffer;
+    if (vertex->pBuffer != stage.GetVertexConstantBuffer(constantBufferSlot)) {
+        BSGraphics_pContext->BindVertexConstantBuffer(constantBufferSlot, &vertex->pBuffer);
+        stage.GetVertexConstantBuffer(constantBufferSlot) = vertex->pBuffer;
     }
-    if (ppixelGroup->buffer != stage.GetPixelConstantBuffer(constantBufferSlot)) {
-        BSGraphics_pContext->BindPixelConstantBuffer(constantBufferSlot, &ppixelGroup->buffer);
-        stage.GetPixelConstantBuffer(constantBufferSlot) = ppixelGroup->buffer;
+    if (ppixelGroup->pBuffer != stage.GetPixelConstantBuffer(constantBufferSlot)) {
+        BSGraphics_pContext->BindPixelConstantBuffer(constantBufferSlot, &ppixelGroup->pBuffer);
+        stage.GetPixelConstantBuffer(constantBufferSlot) = ppixelGroup->pBuffer;
     }
 }
 }   // namespace ns_BSEffectShader_SetupMaterial
@@ -725,20 +725,20 @@ namespace BSGraphics
     public:
         ID3D11Buffer* pBuffer;
         void* pData;
-        bool bDataIsCPUWorkBuffer;
+        bool DataIsCpuWorkBuffer;
     };
 
     class VertexShader
     {
     public:
-        uint32_t uiId;
+        uint32_t uiID;
         ID3D11VertexShader* pShader;
         uint32_t uiByteCodeSize;
         ConstantGroup kPerTechnique;
         ConstantGroup kPerMaterial;
         ConstantGroup kPerGeometry;
-        uint64_t uiVertexDesc;
-        uint8_t ucConstantTable[32];
+        uint64_t uiShaderDesc;
+        uint8_t ConstantTable[32];
     };
 
     class PixelShader
@@ -752,7 +752,7 @@ namespace BSGraphics
         uint8_t ucConstantTable[64];
     };
 
-    static_assert(offsetof(VertexShader, ucConstantTable) == 0x68, "Vertex constant table");
+    static_assert(offsetof(VertexShader, ConstantTable) == 0x68, "Vertex constant table");
     static_assert(offsetof(PixelShader, ucConstantTable) == 0x58, "Pixel constant table");
 
     class RendererShadowState
@@ -892,15 +892,15 @@ public:
     NiTransform m_kWorld;
     unsigned char ucLightData[0x7c];
     DirectX::XMFLOAT3 kDiffuse;
-    float fRadius;
+    float m_kSpec_r;
     unsigned char ucAttenuation[8];
-    float fDimmer;
+    float m_fDimmer;
     unsigned char ucAmbientData[0x34];
     DirectX::XMFLOAT3 kAmbient;
 };
 
 static_assert(offsetof(NiLight, kDiffuse) == 0x12c, "Light diffuse colour");
-static_assert(offsetof(NiLight, fDimmer) == 0x144, "Light dimmer");
+static_assert(offsetof(NiLight, m_fDimmer) == 0x144, "Light dimmer");
 static_assert(offsetof(NiLight, kAmbient) == 0x17c, "Light ambient colour");
 
 class BSLight
@@ -958,11 +958,11 @@ public:
     unsigned char ucObjectData[0x68];
     NiTransform m_kWorld;
     unsigned char ucAVObjectData[0x70];
-    NiPoint3 m_kWorldBoundCenter;
+    NiPoint3 kModelBound_m_kCenter;
     float m_fWorldBoundRadius;
     NiAlphaProperty* pAlphaProperty;
     BSShaderProperty* pShaderProperty;
-    void* pSkinInstance;
+    void* spSkinInstance;
     unsigned char ucRendererData[0x18];
     BSGeometryBoneData* pBoneData;
     unsigned char ucVertexData[0x14];
@@ -983,14 +983,14 @@ public:
     unsigned int GetStartIndex(unsigned int auiLODMode) const;
 
     unsigned char ucGeometryData[0x148];
-    Buffers* pBuffers;
+    Buffers* pRendererData;
     unsigned char ucInstanceData[0x20];
     BSGraphics::StructuredBuffer* pShapeDataBuffer;
     BSGraphics::ByteBuffer* pLookupTableBuffer;
-    uint32_t auiVertexShaderConstants[8];
+    uint32_t pVertexShaderConstants[8];
 };
 
-static_assert(offsetof(BSMergeInstancedTriShape, auiVertexShaderConstants) == 0x180, "Merged shape constants");
+static_assert(offsetof(BSMergeInstancedTriShape, pVertexShaderConstants) == 0x180, "Merged shape constants");
 
 class BSEffectUVData
 {
@@ -1031,7 +1031,7 @@ class BSShaderProperty
 public:
     unsigned char ucObjectData[0x28];
     float fAlpha;
-    uint32_t uiAlphaData;
+    uint32_t iLastRenderPassState;
     uint64_t ulFlags;
     unsigned char ucPassData[0x10];
     BSFadeNode* pFadeNode;
@@ -1136,7 +1136,7 @@ __forceinline ConstantGroup& MapConstantGroup(Shader* apShader, ConstantGroupLev
 // A shader constant in the mapped group, or the scratch block when the shader does not use it.
 inline float* VSConstant(ConstantGroup& arGroup, unsigned int auiConstant)
 {
-    unsigned char offset = BSShader_pCurrentVertexShader->ucConstantTable[auiConstant];
+    unsigned char offset = BSShader_pCurrentVertexShader->ConstantTable[auiConstant];
     return offset != 0xff ? static_cast<float*>(arGroup.pData) + offset : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
 }
 
@@ -1305,7 +1305,7 @@ void BSEffectShader::SetupGeometry(BSRenderPass* apCurrentPass)
             float* __restrict dirLightColor;
             GetPSConstant(dirLightColor, pixelGroup, 16);
             DirectX::XMFLOAT3 dirColor = LinearColor(pNiLight->kAmbient);
-            float brightness = pNiLight->fDimmer * ImageSpaceManager_pInstance->fLightBrightness;
+            float brightness = pNiLight->m_fDimmer * ImageSpaceManager_pInstance->fLightBrightness;
             dirColor = ScaleColor(dirColor, brightness);
             dirLightColor[0] = dirColor.x;
             dirLightColor[1] = dirColor.y;
@@ -1347,7 +1347,7 @@ void BSEffectShader::SetupGeometry(BSRenderPass* apCurrentPass)
                     BSLight* pLight = apCurrentPass->ppSceneLights[i + 1];
                     pNiLight = pLight->pLight;
                     DirectX::XMFLOAT3 color = LinearColor(pNiLight->kDiffuse);
-                    float luminance = pLight->fLuminance * pNiLight->fDimmer;
+                    float luminance = pLight->fLuminance * pNiLight->m_fDimmer;
                     color = ScaleColor(color, luminance);
                     colorR[i] = color.x;
                     colorG[i] = color.y;
@@ -1358,15 +1358,15 @@ void BSEffectShader::SetupGeometry(BSRenderPass* apCurrentPass)
                     const unsigned int& techRef = uiCurrentTechniqueID;
                     if (techRef & 0x80) {
                         pos = TransformPoint(pos, invRow0, invRow1, invRow2, d3dInvWorld.r[3]);
-                        pos = pos - AlignedPoint((pGeometry ? pGeometry : apCurrentPass->pGeometry)->m_kWorldBoundCenter);
+                        pos = pos - AlignedPoint((pGeometry ? pGeometry : apCurrentPass->pGeometry)->kModelBound_m_kCenter);
                         const float& scaleRef = pGeometry->m_kWorld.m_fScale;
-                        invRadius[i] = pNiLight->fRadius / (pGeometry ? scaleRef : scaleRef);
+                        invRadius[i] = pNiLight->m_kSpec_r / (pGeometry ? scaleRef : scaleRef);
                     } else if (techRef & 2) {
                         pos = pos - gRenderer.QPosAdjust();
-                        invRadius[i] = pNiLight->fRadius;
+                        invRadius[i] = pNiLight->m_kSpec_r;
                     } else {
                         pos = TransformPoint(pos, invRow0, invRow1, invRow2, d3dInvWorld.r[3]);
-                        invRadius[i] = pNiLight->fRadius / pGeometry->m_kWorld.m_fScale;
+                        invRadius[i] = pNiLight->m_kSpec_r / pGeometry->m_kWorld.m_fScale;
                     }
                     positionX[i] = pos.x;
                     positionY[i] = pos.y;
@@ -1424,12 +1424,12 @@ void BSEffectShader::SetupGeometry(BSRenderPass* apCurrentPass)
 
         if (uiCurrentTechniqueID & 0x80000) {
             if (uiCurrentTechniqueID & 2) {
-                BSUtilities::GetInverseWorldMatrix(pGeometry->m_kWorld, pGeometry->pSkinInstance != 0, d3dInvWorld);
+                BSUtilities::GetInverseWorldMatrix(pGeometry->m_kWorld, pGeometry->spSkinInstance != 0, d3dInvWorld);
                 const NiTransform& kWorld = pGeometry->m_kWorld;
                 DirectX::XMVECTOR translate = _mm_load_ps(&kWorld.m_Translate.x);
                 objectMatrix = ObjectMatrix(kWorld, translate, ShadowState()->kPosAdjust);
             }
-            unsigned char eyeOffset = BSShader_pCurrentVertexShader->ucConstantTable[4];
+            unsigned char eyeOffset = BSShader_pCurrentVertexShader->ConstantTable[4];
             if (eyeOffset != 0xff) {
                 DirectX::XMVECTOR* eye = reinterpret_cast<DirectX::XMVECTOR*>(static_cast<float*>(vertexGroup.pData) + eyeOffset);
                 *eye = DirectX::XMVector3TransformCoord(BSShaderManager_GetCurrentAccumulator()->kEyePosition, d3dInvWorld);
@@ -1515,16 +1515,16 @@ void BSEffectShader::SetupGeometry(BSRenderPass* apCurrentPass)
 
         BSMergeInstancedTriShape* pmergeInstancedGeom = pGeometry->IsBSMergeInstancedTriShape();
         if (pmergeInstancedGeom) {
-            BSMergeInstancedTriShape::Buffers* pBuffers = pmergeInstancedGeom->pBuffers;
+            BSMergeInstancedTriShape::Buffers* pBuffers = pmergeInstancedGeom->pRendererData;
             BSGraphics_Renderer_VSSetBufferSR_VertexBuffer(&gRenderer, 8, pBuffers->pVertexBuffer);
             BSGraphics_Renderer_VSSetBufferSR_IndexBuffer(&gRenderer, 9, pBuffers->pIndexBuffer);
             gRenderer.VSSetBufferSR(10, pmergeInstancedGeom->pLookupTableBuffer);
             gRenderer.VSSetStructuredBufferSR(11, pmergeInstancedGeom->pShapeDataBuffer);
-            if (BSShader_pCurrentVertexShader->ucConstantTable[19] != 0xff) {
+            if (BSShader_pCurrentVertexShader->ConstantTable[19] != 0xff) {
                 BSEffectShaderVertexConstants::GetPerGeometryRegisterCount(19);
                 uint32_t* shapeConstants = reinterpret_cast<uint32_t*>(VSConstant(vertexGroup, 19));
                 // Q14: index merged-shape constants from destination pointer plus byte delta so base/index order matches.
-                const uint32_t* pConstants = pmergeInstancedGeom ? pmergeInstancedGeom->auiVertexShaderConstants : reinterpret_cast<const uint32_t*>(BSGraphics_Renderer_GetShaderConstantPointer_tmp);
+                const uint32_t* pConstants = pmergeInstancedGeom ? pmergeInstancedGeom->pVertexShaderConstants : reinterpret_cast<const uint32_t*>(BSGraphics_Renderer_GetShaderConstantPointer_tmp);
                 unsigned int i = 0;
                 size_t diff = reinterpret_cast<size_t>(pConstants) - reinterpret_cast<size_t>(shapeConstants);
                 for (; i < 8; ++i) {
@@ -1533,10 +1533,10 @@ void BSEffectShader::SetupGeometry(BSRenderPass* apCurrentPass)
                     shapeConstants[i] = *reinterpret_cast<const uint32_t*>(reinterpret_cast<char*>(&shapeConstants[i]) + diff);
                 }
             }
-            if (BSShader_pCurrentVertexShader->ucConstantTable[20] != 0xff) {
+            if (BSShader_pCurrentVertexShader->ConstantTable[20] != 0xff) {
                 BSEffectShaderVertexConstants::GetPerGeometryRegisterCount(20);
                 uint32_t* pVertexAttribOffsets2 = reinterpret_cast<uint32_t*>(VSConstant(vertexGroup, 20));
-                CopyRegisterConstants(pVertexAttribOffsets2, pmergeInstancedGeom->auiVertexShaderConstants, 4, 8);
+                CopyRegisterConstants(pVertexAttribOffsets2, pmergeInstancedGeom->pVertexShaderConstants, 4, 8);
                 pVertexAttribOffsets2[2] = pmergeInstancedGeom->GetStartIndex(apCurrentPass->ucLODMode);
             }
         }

@@ -124,8 +124,8 @@ extern bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(RefSet *self, cla
 extern void PowerUtils_ConnectToRadiator(class TESObjectREFR &arPowerRadiator, class TESObjectREFR &arReceiver,
                           Workshop::ExtraData &arExtra);
 struct Node {
-  TESObjectREFR *keys[6];
-  Node *children[7];
+  TESObjectREFR *Entries[6];
+  Node *pNodes[7];
   unsigned size;
 };
 
@@ -142,7 +142,7 @@ struct RefSet : BSTObjectArenaScrapAlloc {
     freeNodes = 0;
     Node *node = static_cast<Node *>(BSTObjectArenaScrapAlloc_Allocate(this, 128));
     node->size = 0;
-    node->children[0] = 0;
+    node->pNodes[0] = 0;
     root = node;
   }
   ~RefSet() { BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(this); }
@@ -152,15 +152,15 @@ struct RefSet : BSTObjectArenaScrapAlloc {
       if (end) {
         do {
           unsigned mid = (end + begin) / 2;
-          if (key <= node->keys[mid])
+          if (key <= node->Entries[mid])
             end = mid;
           else
             begin = mid + 1;
         } while (begin < end);
-        if (end < node->size && node->keys[end] == key)
+        if (end < node->size && node->Entries[end] == key)
           return true;
       }
-      node = node->children[end];
+      node = node->pNodes[end];
     }
     return false;
   }
@@ -183,8 +183,8 @@ extern int BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(Node *, AddConnection *con
 static __forceinline void VisitAdditions(Node *node, AddConnection *const &visitor) {
   if (node && node->size) {
     unsigned count = node->size;
-    Node **child = node->children;
-    TESObjectREFR **key = node->keys;
+    Node **child = node->pNodes;
+    TESObjectREFR **key = node->Entries;
     do {
       if (*child && BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(*child, visitor) != BSContainer::Continue)
         return;

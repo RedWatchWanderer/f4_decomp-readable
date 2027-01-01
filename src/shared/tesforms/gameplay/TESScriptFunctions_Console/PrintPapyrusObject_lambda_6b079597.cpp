@@ -66,25 +66,25 @@ using BSScript::PropertyGroupInfo;
 typedef BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> VMPtr;
 
 struct TypePtr {
-  ObjectTypeInfo *p;
-  explicit TypePtr(ObjectTypeInfo *type) : p(0) {
+  ObjectTypeInfo *pPtr;
+  explicit TypePtr(ObjectTypeInfo *type) : pPtr(0) {
     if (type) {
       _InterlockedIncrement(reinterpret_cast<long *>(&type->uiRefCount));
-      p = type;
+      pPtr = type;
     }
   }
   __forceinline ~TypePtr() {
-    ObjectTypeInfo *type = p;
+    ObjectTypeInfo *type = pPtr;
     if (type && !type->DecRef())
       delete type;
   }
 };
 
 struct GroupPtr {
-  PropertyGroupInfo *p;
-  GroupPtr() : p(0) {}
+  PropertyGroupInfo *pPtr;
+  GroupPtr() : pPtr(0) {}
   __forceinline ~GroupPtr() {
-    PropertyGroupInfo *group = p;
+    PropertyGroupInfo *group = pPtr;
     if (group && !group->DecRef()) {
       group->~PropertyGroupInfo();
       MemoryManager::Instance().Deallocate(group, false);
@@ -92,13 +92,13 @@ struct GroupPtr {
   }
 };
 struct ObjectPtr {
-  Object *p;
-  explicit ObjectPtr(Object *obj) : p(obj) {
-    if (p)
-      p->IncRef();
+  Object *pPtr;
+  explicit ObjectPtr(Object *obj) : pPtr(obj) {
+    if (pPtr)
+      pPtr->IncRef();
   }
   __forceinline ~ObjectPtr() {
-    Object *obj = p;
+    Object *obj = pPtr;
     if (obj && !obj->DecRef()) {
       obj->~Object();
       MemoryManager::Instance().Deallocate(obj, false);
@@ -141,15 +141,15 @@ struct TimerFunction {
   TimerFunction(TimerMethods *table, AllocatorType a = AllocatorType()) : methods(table), allocator(a) {}
 };
 struct TimerCallback {
-  void *storage[3];
-  TimerFunction *target;
+  void *Functor__Space[3];
+  TimerFunction *Functor__Impl;
   __forceinline void Reset(TimerMethods *table, BSTThreadScrapSTLAllocator<void>) {
-    target = new (storage) TimerFunction(table);
+    Functor__Impl = new (Functor__Space) TimerFunction(table);
   }
   explicit TimerCallback(TimerMethods &table) { Reset(&table, BSTThreadScrapSTLAllocator<void>()); }
   __forceinline ~TimerCallback() {
-    if (target)
-      target->methods->destroy(target, static_cast<void *>(target) != storage);
+    if (Functor__Impl)
+      Functor__Impl->methods->destroy(Functor__Impl, static_cast<void *>(Functor__Impl) != Functor__Space);
   }
 };
 // Both timer visits take the address of the inline callback storage.
@@ -263,7 +263,7 @@ struct ScriptHeader {
     if (!printed) {
       printed = true;
       parent.Print();
-      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s:", type.p->sName.QString());
+      BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s:", type.pPtr->sName.QString());
     }
   }
 };
@@ -329,7 +329,7 @@ struct VariablePrinter {
       header.Print();
       varHeader.Print();
 
-      printed = PrintPapyrusVariableToConsole(obj, type, BSScript_ObjectTypeInfo_GetVariableIndex(type.p, name), name, vm) || printed;
+      printed = PrintPapyrusVariableToConsole(obj, type, BSScript_ObjectTypeInfo_GetVariableIndex(type.pPtr, name), name, vm) || printed;
     }
     return 1;
   }
@@ -363,7 +363,7 @@ bool PrintPapyrusObject_lambda_6b079597(Object *apObj, const VMPtr &apVM, const 
   bool printed = false;
   bool bfilteringForVariables = asVarMatchPattern.QLength() != 0;
   TypePtr ptype(apObj->pType);
-  if (ptype.p) {
+  if (ptype.pPtr) {
     bool blocalHeaderPrinted = false;
     ScriptHeader printLocalHeader = {blocalHeaderPrinted, aPrintHeader, ptype};
     if (!bfilteringForVariables) {
@@ -374,10 +374,10 @@ bool PrintPapyrusObject_lambda_6b079597(Object *apObj, const VMPtr &apVM, const 
     }
     NameArray svarNamesA;
     VariableNameCollector collector = {svarNamesA};
-    CollectNames(ptype.p, collector);
+    CollectNames(ptype.pPtr, collector);
     SortNames(svarNamesA);
     GroupArray ppropertyGroupsA;
-    BSScript_ObjectTypeInfo_MergePropertyGroups(ptype.p, ppropertyGroupsA, 0);
+    BSScript_ObjectTypeInfo_MergePropertyGroups(ptype.pPtr, ppropertyGroupsA, 0);
     bool bprintedProperties = false;
     ObjectPtr spobj(apObj);
     GroupPtr pungroupedGroup;
@@ -385,10 +385,10 @@ bool PrintPapyrusObject_lambda_6b079597(Object *apObj, const VMPtr &apVM, const 
     BSTArray_ForEach_lambda_dcf1965f(&ppropertyGroupsA,
                   PropertyGroupPrinter(pungroupedGroup, bprintedProperties, spobj, ptype, svarNamesA,
                                         apVM, asVarMatchPattern, printLocalHeader));
-    if (pungroupedGroup.p) {
+    if (pungroupedGroup.pPtr) {
       bool printedGroup = false;
       bool filtering = asVarMatchPattern.QLength() != 0;
-      PropertyGroupInfo *group = pungroupedGroup.p;
+      PropertyGroupInfo *group = pungroupedGroup.pPtr;
       bool printedHeader;
       if (group->kPropertyNames.size > 0) {
         printedHeader = false;

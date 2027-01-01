@@ -142,12 +142,12 @@ public:
 };
 struct NiAVObject {
   unsigned char bodyState[0x70];
-  NiTransform transform;
+  NiTransform m_kWorld;
 };
 class bhkNPCollisionObject {
 public:
   unsigned char collisionState[0x10];
-  NiAVObject *body;
+  NiAVObject *m_pkSceneObject;
   const hknpShape *GetShape() const;
 };
 // The reference supplies the receiver and the transform is an output parameter.
@@ -168,7 +168,7 @@ lambda_4a399da025e423ff516b92432ed4f5c3::operator()(const bhkNPCollisionObject *
   if (apColObj) {
     const hknpShape *shape = apColObj->GetShape();
     if (shape) {
-      const NiAVObject *body = apColObj->body;
+      const NiAVObject *body = apColObj->m_pkSceneObject;
       NiTransform refrTransf;
       NiTransform refrTransfInv;
       refrTransf.m_fScale = 1.0f;
@@ -177,7 +177,7 @@ lambda_4a399da025e423ff516b92432ed4f5c3::operator()(const bhkNPCollisionObject *
       InvertTransform(refrTransf, refrTransfInv);
       TransformRows objectCurTransfWS;
       {
-        NiTransform objectTransfLS = body->transform * refrTransfInv;
+        NiTransform objectTransfLS = body->m_kWorld * refrTransfInv;
         NiTransform curTransf;
         curTransf.m_fScale = 1.0f;
         curTransf.m_Translate = *position;

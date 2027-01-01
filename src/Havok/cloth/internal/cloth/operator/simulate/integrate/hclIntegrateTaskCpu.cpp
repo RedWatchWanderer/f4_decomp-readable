@@ -54,18 +54,18 @@ void hkLifoAllocator_slowBlockFree(StackAllocator* allocator, void* block, int b
 
 struct StackAllocator {
     void* vtable;
-    void* implementation;
-    int slabSize;
-    char* current;
-    char* end;
-    char* firstNonLifoEnd;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     void* Allocate(int byteCount)
     {
-        char* block = current;
+        char* block = m_cur;
         char* next = block + byteCount;
-        if (byteCount <= slabSize && next <= end) {
-            current = next;
+        if (byteCount <= m_slabSize && next <= m_end) {
+            m_cur = next;
             return block;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, byteCount);
@@ -74,8 +74,8 @@ struct StackAllocator {
     void Free(void* block, int byteCount)
     {
         int rounded = (byteCount + 15) & ~15;
-        if (byteCount <= slabSize && static_cast<char*>(block) + rounded == current && firstNonLifoEnd != block)
-            current = static_cast<char*>(block);
+        if (byteCount <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block)
+            m_cur = static_cast<char*>(block);
         else
             hkLifoAllocator_slowBlockFree(this, block, rounded);
     }

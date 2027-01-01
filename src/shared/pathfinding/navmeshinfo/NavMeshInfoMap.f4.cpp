@@ -731,19 +731,19 @@ struct WriteGuard {
 class BSNavmesh {
 public:
   virtual ~BSNavmesh();
-  long refCount;
+  long uiRefCount;
 };
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {};
 struct MeshPtr {
   NavMesh *ptr;
   MeshPtr() : ptr(0) {}
   ~MeshPtr() {
-    if (ptr && !_InterlockedDecrement(&ptr->refCount))
+    if (ptr && !_InterlockedDecrement(&ptr->uiRefCount))
       delete ptr;
   }
   void Set(NavMesh *p) {
     if (p) {
-      _InterlockedIncrement(&p->refCount);
+      _InterlockedIncrement(&p->uiRefCount);
       ptr = p;
     }
   }
@@ -768,34 +768,34 @@ public:
     MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
   }
 };
-struct Entry {
-  unsigned key;
-  NavMeshInfo *value;
-  Entry *next;
+struct BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr {
+  unsigned Key;
+  NavMeshInfo *Value;
+  BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr *pNext;
 };
 struct InfoTable {
   unsigned flags, capacity, freeCount, lastFree;
-  Entry *sentinel;
+  BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr *sentinel;
   void *allocator;
-  Entry *entries;
+  BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr *entries;
   bool Lookup(unsigned key, NavMeshInfo *&value) {
     unsigned crc;
     BSCRC32_GenerateCRC_2(crc, key, 0);
-    Entry *found = 0;
+    BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr *found = 0;
     if (entries) {
-      Entry *e = entries + ((capacity - 1) & size_t(crc));
-      if (e && e->next)
+      BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr *e = entries + ((capacity - 1) & size_t(crc));
+      if (e && e->pNext)
         do {
-          if (e->key == key) {
+          if (e->Key == key) {
             found = e;
             break;
           }
-          e = e->next;
+          e = e->pNext;
         } while (e && e != sentinel);
     }
     bool present = found != 0;
     if (present)
-      value = found->value;
+      value = found->Value;
     return present;
   }
 };
@@ -833,26 +833,26 @@ void NavMeshInfoMap::DeleteNavMeshInfo(unsigned auiNavMeshID) {
       unsigned crc;
       BSCRC32_GenerateCRC_2(crc, auiNavMeshID, 0);
       if (InfoMap.entries) {
-        Entry *e = InfoMap.entries + ((InfoMap.capacity - 1) & size_t(crc));
-        if (e->next) {
-          Entry *prev = 0;
+        BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr *e = InfoMap.entries + ((InfoMap.capacity - 1) & size_t(crc));
+        if (e->pNext) {
+          BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr *prev = 0;
           do {
-            if (e->key == auiNavMeshID) {
-              Entry *next = e->next;
+            if (e->Key == auiNavMeshID) {
+              BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr *next = e->pNext;
               if (next == InfoMap.sentinel) {
                 if (prev)
-                  prev->next = InfoMap.sentinel;
-                e->next = 0;
+                  prev->pNext = InfoMap.sentinel;
+                e->pNext = 0;
               } else {
-                e->next = 0;
-                memcpy_s(e, sizeof(Entry), next, sizeof(Entry));
-                next->next = 0;
+                e->pNext = 0;
+                memcpy_s(e, sizeof(BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr), next, sizeof(BSTScatterTableEntry_unsigned_int_NavMeshInfo_ptr));
+                next->pNext = 0;
               }
               ++InfoMap.freeCount;
               break;
             }
             prev = e;
-            e = e->next;
+            e = e->pNext;
           } while (e != InfoMap.sentinel);
         }
       }
@@ -1350,12 +1350,12 @@ namespace ns_NavMeshInfoMap_RemoveInfoFromCellKeyMap {
 class TESObjectCELL {
 public:
   char form[0x14];
-  unsigned formID;
+  unsigned iFormID;
 };
 class TESWorldSpace {
 public:
   char form[0x14];
-  unsigned formID;
+  unsigned iFormID;
 };
 class PathingCell {
 public:
@@ -1408,7 +1408,7 @@ class NavMeshInfoMap {
 void NavMeshInfoMap::RemoveInfoFromCellKeyMap(BSNavmeshInfo *apNavMeshInfo) {
   MemoryContext context;
   TESObjectCELL *interior = PathingCell_GetInteriorCell(apNavMeshInfo->spCell);
-  unsigned cell = interior ? interior->formID : apNavMeshInfo->spCell->cellKey;
+  unsigned cell = interior ? interior->iFormID : apNavMeshInfo->spCell->cellKey;
   PathingCell *pparentCell = apNavMeshInfo->spCell;
   if (!pparentCell)
     return;
@@ -1419,7 +1419,7 @@ void NavMeshInfoMap::RemoveInfoFromCellKeyMap(BSNavmeshInfo *apNavMeshInfo) {
     TESWorldSpace *space = PathingCell_GetWorldSpace(pparentCell);
     if (!space)
       return;
-    world = space->formID;
+    world = space->iFormID;
   }
   CellKey key = (CellKey(world) << 32) | cell;
   CellKeyMap &map = CKNavMeshInfoMap;
@@ -1541,13 +1541,13 @@ public:
     uint32_t uiUnk9C;
     uint32_t uiUnkA0;
     uint32_t uiSize;
-    uint32_t uiFreeCount;
-    uint32_t uiFreeOffset;
+    uint32_t InfoMap_uiFree;
+    uint32_t InfoMap_uiLastFree;
     NavmeshInfoEntry* pTerminator;
     uint64_t ullUnkB8;
     NavmeshInfoEntry* pTable;
-    uint64_t ullUnkC8[6];
-    BSReadWriteLock kLock;
+    uint64_t CKNavMeshInfoMap[6];
+    BSReadWriteLock MapLock;
 
     unsigned int CalcHash(unsigned int auiKey) const {
         unsigned int uiHash;
@@ -1615,7 +1615,7 @@ BSContainer::ForEachResult ClearPrecomputedPathFlag::Visit(const BSNavmeshInfo& 
     NavMeshInfo* pactualInfo = 0;
     NavMeshInfoMap* pMap = tes_2->GetNavMeshInfoMap();
     {
-        BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> kGuard(pMap->kLock);
+        BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> kGuard(pMap->MapLock);
         pMap->GetAt(uiKey, pactualInfo);
     }
     if ((pactualInfo->uiFlags & 0x40) != 0) {

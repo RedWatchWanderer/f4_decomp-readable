@@ -15,19 +15,19 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    uint8_t m10;
-    uint8_t m10_hi; // +0x10
+    uint8_t m_active;
+    uint8_t m_constrainRotation; // +0x10
     uint8_t pad12[0x2];
-    int m14; // +0x14
+    int m_lineParam; // +0x14
     uint8_t pad18[0x8];
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    __m128 m50; // +0x50
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
+    __m128 m_endPointA_m_translation; // +0x20
+    __m128 m_endPointA_m_rotation; // +0x30
+    __m128 m_endPointA_m_scale; // +0x40
+    __m128 m_endPointB_m_translation; // +0x50
+    __m128 m_endPointB_m_rotation; // +0x60
+    __m128 m_endPointB_m_scale; // +0x70
 };
 
 
@@ -37,16 +37,16 @@ extern unsigned char hkbLineDockingTarget_vftable[];
 
 Object* hkbLineDockingTarget_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkbLineDockingTarget_vftable;
-    apArg1->m10 = 0x1; apArg1->m10_hi = 0x1;
-    apArg1->m14 = 0;
-    apArg1->m20 = _mm_setzero_ps();
-    apArg1->m30 = g_vectorfConstants_32_m128_f32_0;
-    apArg1->m40 = g_vectorfConstants_3_m128_f32_0;
-    (&apArg1->m50)[0] = _mm_setzero_ps();
-    apArg1->m60 = g_vectorfConstants_32_m128_f32_0;
-    apArg1->m70 = g_vectorfConstants_3_m128_f32_0;
+    apArg1->m_active = 0x1; apArg1->m_constrainRotation = 0x1;
+    apArg1->m_lineParam = 0;
+    apArg1->m_endPointA_m_translation = _mm_setzero_ps();
+    apArg1->m_endPointA_m_rotation = g_vectorfConstants_32_m128_f32_0;
+    apArg1->m_endPointA_m_scale = g_vectorfConstants_3_m128_f32_0;
+    (&apArg1->m_endPointB_m_translation)[0] = _mm_setzero_ps();
+    apArg1->m_endPointB_m_rotation = g_vectorfConstants_32_m128_f32_0;
+    apArg1->m_endPointB_m_scale = g_vectorfConstants_3_m128_f32_0;
     return apArg1;
 }
 

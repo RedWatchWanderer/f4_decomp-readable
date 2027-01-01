@@ -46,7 +46,7 @@ bool BGSSceneFiller_lambda_4b841932_operator_call(void* context, ManagedObject* 
 // @f4 0x140029fb0  shared/ai/BGSSceneFiller.cpp:48
 struct ActorRecordFields {
     uint32_t actorHandle;
-    float angle;
+    float LastOnScreenTime;
     uint8_t flags;
 };
 
@@ -57,7 +57,7 @@ void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* destination, uint32_t 
 // src: REASONED reads an actor handle, an angle and a trailing byte.
 void ReadActorRecordFields(ActorRecordFields* record, void* apLoadGameBuffer) {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &record->actorHandle);
-    AITimeStamp_LoadGame(&record->angle, apLoadGameBuffer);
+    AITimeStamp_LoadGame(&record->LastOnScreenTime, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->flags, 1, 1);
 }
 
@@ -319,9 +319,9 @@ bool BGSSceneFiller_lambda_98a9c93d_helper_func_cdecl(void* const& item)
 namespace ns_BGSSceneFiller_lambda_d1be4906_operator_call {
 struct ResourceStreamEntry {
     char pad00[0xc];
-    volatile uint32_t stateFlags;
+    volatile uint32_t Ctrl;
 
-    uint32_t GetState() const { return stateFlags & 0x70000000; }
+    uint32_t GetState() const { return Ctrl & 0x70000000; }
 };
 
 extern char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -404,7 +404,7 @@ public:
     };
 
     BSPointerHandle<Actor> hActor;   // name is a guess
-    uint32_t uiUnknown04;            // meaning unknown
+    uint32_t LastOnScreenTime;            // meaning unknown
     uint32_t uiUnknown08;            // meaning unknown
 };
 
@@ -533,7 +533,7 @@ struct Object;
 
 struct Object
 {
-	float f0;
+	float fTimeStamp;
 };
 
 extern float AITimer_fTimer;
@@ -541,7 +541,7 @@ extern float AITimer_fTimer;
 float AITimeStamp_ElapsedTime(Object* apThis)
 {
 
-	return AITimer_fTimer - apThis->f0;
+	return AITimer_fTimer - apThis->fTimeStamp;
 }
 
 // @f4 0x14002a8a0  bscore/BSTArray.inl:865
@@ -553,10 +553,10 @@ int64_t FUN_0(const int64_t* first, const int64_t* last)
 // @f4 0x14002a8d0  game/ai/Actor.h:755
 struct Obj {
     char m_pad_0x0[0x2d0];
-    unsigned m_value;
+    unsigned m_uFlags;
 };
 
-unsigned Actor_GetWasInFrustum(Obj* self) { return (self->m_value >> 21) & 1; }
+unsigned Actor_GetWasInFrustum(Obj* self) { return (self->m_uFlags >> 21) & 1; }
 
 // @f4 0x14002a8e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_MoveItems {
@@ -598,9 +598,9 @@ namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt {
 
 struct BSTArrayIterator
 {
-    explicit BSTArrayIterator(BGSSceneFillerData* p) : ptr(p) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
-    BGSSceneFillerData* ptr;
+    explicit BSTArrayIterator(BGSSceneFillerData* p) : pCurrent(p) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
+    BGSSceneFillerData* pCurrent;
 };
 
 struct LocalBSTArray
@@ -614,7 +614,7 @@ struct LocalBSTArray
 BSTArrayIterator LocalBSTArray::BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator aWhere)
 {
     BSTArrayIterator where(aWhere);
-    BGSSceneFillerData*& pos = where.ptr;
+    BGSSceneFillerData*& pos = where.pCurrent;
     BGSSceneFillerData* data = (BGSSceneFillerData*)allocator.data;
     uint32_t index = (uint32_t)(pos - data);
     if (base.size == 1) {

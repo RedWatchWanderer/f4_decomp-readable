@@ -85,11 +85,11 @@ struct SyncedPlaybackManager {
   PlaybackGroups groups;
 };
 struct CachedSoundNode {
-  CachedSoundNode *next, *prev;
-  void *sound;
+  CachedSoundNode *pNext, *pPrev;
+  void *Data;
 };
 struct CachedSoundListType {
-  CachedSoundNode *head;
+  CachedSoundNode *pList;
 };
 
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
@@ -153,18 +153,18 @@ BSAudioManager::~BSAudioManager() throw() {
   BSFixedString_dtor(&InitSettings.output);
   BSFixedString_dtor(&InitSettings.device);
 
-  if (CachedSoundList.head) {
-    CachedSoundNode *node = CachedSoundList.head->next;
-    while (node != CachedSoundList.head) {
-      CachedSoundNode *next = node->next;
+  if (CachedSoundList.pList) {
+    CachedSoundNode *node = CachedSoundList.pList->pNext;
+    while (node != CachedSoundList.pList) {
+      CachedSoundNode *next = node->pNext;
       MemoryManager::Instance().Deallocate(node, false);
       node = next;
     }
-    CachedSoundList.head->prev = CachedSoundList.head;
-    CachedSoundList.head->next = CachedSoundList.head;
-    if (CachedSoundNode *sentinel = CachedSoundList.head) {
+    CachedSoundList.pList->pPrev = CachedSoundList.pList;
+    CachedSoundList.pList->pNext = CachedSoundList.pList;
+    if (CachedSoundNode *sentinel = CachedSoundList.pList) {
       MemoryManager::Instance().Deallocate(sentinel, false);
-      CachedSoundList.head = 0;
+      CachedSoundList.pList = 0;
     }
   }
 

@@ -147,34 +147,34 @@ extern "C" Element* std_Move_UniquePtr(Element* first, Element* last, Element* d
 
 // @f4 0x1425ef2e0
 namespace ns_std_Move_bnet_BNetErrorResult_bnet_BNetErrorResult {
-struct BnetFixedString
+struct bnet__impl__detail_FixedString
 {
     uint64_t reserved;
-    uint64_t length;
-    char data[256];
+    uint64_t m_length;
+    char m_buffer[256];
 };
 
 struct BNetErrorResult
 {
     uint64_t identifier;
-    BnetFixedString text;
+    bnet__impl__detail_FixedString text;
 };
 
-extern void bnet_impl_detail_FixedString_Append_char_256_0_uint64(BnetFixedString* destination, const char* text, uint64_t length);
+extern void bnet_impl_detail_FixedString_Append_char_256_0_uint64(bnet__impl__detail_FixedString* destination, const char* text, uint64_t length);
 
 // std::_Move over BNetErrorResult objects // src: PDB 1.10.155
 BNetErrorResult* std_Move_bnet_BNetErrorResult_bnet_BNetErrorResult(BNetErrorResult* first, BNetErrorResult* last, BNetErrorResult* result)
 {
     for (; first != last; ++result, ++first)
     {
-        BnetFixedString* source = &first->text;
-        BnetFixedString* destination = &result->text;
+        bnet__impl__detail_FixedString* source = &first->text;
+        bnet__impl__detail_FixedString* destination = &result->text;
         result->identifier = first->identifier;
-        destination->length = 0;
-        destination->data[0] = 0;
-        bnet_impl_detail_FixedString_Append_char_256_0_uint64(destination, source->data, source->length);
-        source->length = 0;
-        source->data[0] = 0;
+        destination->m_length = 0;
+        destination->m_buffer[0] = 0;
+        bnet_impl_detail_FixedString_Append_char_256_0_uint64(destination, source->m_buffer, source->m_length);
+        source->m_length = 0;
+        source->m_buffer[0] = 0;
     }
     return result;
 }
@@ -940,12 +940,12 @@ void* UninitializedCopy(void* first, void* last, void* dest, void* allocator)
 namespace ns_std_Wrap_alloc_construct_bnet_BNetErrorResult {
 void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* self, const char* text, size_t count);
 
-struct FixedString256 {
+struct bnet__impl__detail_FixedString {
     unsigned __int64 m_head;
     unsigned __int64 m_length;
     char m_buffer[256];
 
-    FixedString256(const FixedString256& other) : m_length(0) {
+    bnet__impl__detail_FixedString(const bnet__impl__detail_FixedString& other) : m_length(0) {
         m_buffer[0] = 0;
         bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, other.m_buffer, other.m_length);
     }
@@ -953,7 +953,7 @@ struct FixedString256 {
 
 struct NamedValue {
     unsigned __int64 m_id;
-    FixedString256 m_name;
+    bnet__impl__detail_FixedString m_name;
 };
 
 void std_Wrap_alloc_construct_bnet_BNetErrorResult(void*, NamedValue* dest, const NamedValue* src) {
@@ -1001,26 +1001,26 @@ void std_allocator_traits_construct_bnet_BNetErrorResult(void* a, W* dest, const
 
 // @f4 0x1425efe60
 namespace ns_std_Wrap_alloc_construct_bnet_BNetErrorResult_2 {
-struct Str {
-    Str(const Str& other);
+struct bnet__impl__detail_FixedString {
+    bnet__impl__detail_FixedString(const bnet__impl__detail_FixedString& other);
     void* unknown00;
-    size_t length;      // 0x08
+    size_t m_length;      // 0x08
     char buffer[1];     // 0x10
 };
 
-void bnet_impl_detail_FixedString_Append_char_256_0_uint64(Str* dest, const char* source, size_t length);
+void bnet_impl_detail_FixedString_Append_char_256_0_uint64(bnet__impl__detail_FixedString* dest, const char* source, size_t length);
 
-Str::Str(const Str& other)
+bnet__impl__detail_FixedString::bnet__impl__detail_FixedString(const bnet__impl__detail_FixedString& other)
 {
-    length = 0;
+    m_length = 0;
     buffer[0] = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, other.buffer, other.length);
+    bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, other.buffer, other.m_length);
 }
 
 struct Pair {
     Pair(const Pair& other) : key(other.key), str(other.str) {}
     uint64_t key;
-    Str str;
+    bnet__impl__detail_FixedString str;
 };
 
 struct Alloc {

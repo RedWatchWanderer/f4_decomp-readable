@@ -25,7 +25,7 @@ struct NiBooleanExtraData
 struct Arg1
 {
 	char pad00[0x18];
-	unsigned char u18;
+	unsigned char m_bValue;
 };
 
 void NiExtraData_CopyMembers();
@@ -34,7 +34,7 @@ void NiBooleanExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
 	unsigned char u182 = m_bValue;
-	pDest->u18 = (unsigned char)u182;
+	pDest->m_bValue = (unsigned char)u182;
 }
 }   // namespace ns_NiBooleanExtraData_CopyMembers
 
@@ -67,8 +67,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiExtraData); LoadBinary is its name in the shared symbol map.
@@ -86,15 +86,15 @@ class NiBooleanExtraData : public NiExtraData
 public:
     void NiBooleanExtraData_LoadBinary(NiStream& stream);
 
-    bool booleanData;
+    bool m_bValue;
 };
 
 void NiBooleanExtraData::NiBooleanExtraData_LoadBinary(NiStream& kStream)
 {
     NiExtraData::LoadBinary(kStream);
     uint8_t bValue;
-    kStream.istr->Read(&bValue, sizeof(bValue));
-    booleanData = bValue != 0;
+    kStream.m_pkIstr->Read(&bValue, sizeof(bValue));
+    m_bValue = bValue != 0;
 }
 }   // namespace ns_NiBooleanExtraData_LoadBinary
 
@@ -145,8 +145,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiExtraData); SaveBinary is its name in the shared symbol map.
@@ -164,14 +164,14 @@ class NiBooleanExtraData : public NiExtraData
 public:
     void NiBooleanExtraData_SaveBinary(NiStream& stream);
 
-    bool booleanData;
+    bool m_bValue;
 };
 
 void NiBooleanExtraData::NiBooleanExtraData_SaveBinary(NiStream& kStream)
 {
     NiExtraData::SaveBinary(kStream);
-    uint8_t bValue = booleanData;
-    kStream.ostr->Write(&bValue, sizeof(bValue));
+    uint8_t bValue = m_bValue;
+    kStream.m_pkOstr->Write(&bValue, sizeof(bValue));
 }
 }   // namespace ns_NiBooleanExtraData_SaveBinary
 

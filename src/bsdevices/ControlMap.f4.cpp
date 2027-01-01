@@ -197,7 +197,7 @@ extern const char* sControlsRemapFile_uValue_str;
 class ControlMap : public BSTSingletonSDM<ControlMap, BSTSingletonSDMOpStaticBuffer> {
 public:
     struct InputContext {
-        BSTArray<UserEventMapping> DeviceMappingsA[UserEvents::INPUT_DEVICE_TOTAL];
+        BSTArray<UserEventMapping> DeviceMappings[UserEvents::INPUT_DEVICE_TOTAL];
     };
     struct LinkedMapping {
         uint8_t aData[0x20];
@@ -229,7 +229,7 @@ void ControlMap::SaveRemappings()
         for (uint32_t i = 0; i < UserEvents::INPUT_DEVICE_TOTAL; ++i) {
             dataArr[0] = 5;
             uint16_t uiIndex = 3;
-            const BSTArray<UserEventMapping>& mappings = pControlMapA[UserEvents::ICID_MAIN_GAMEPLAY]->DeviceMappingsA[i];
+            const BSTArray<UserEventMapping>& mappings = pControlMapA[UserEvents::ICID_MAIN_GAMEPLAY]->DeviceMappings[i];
             for (UserEventMapping* pMapping = mappings.begin(), *pEnd = mappings.end(); pMapping != pEnd && uiIndex < 512; ++pMapping) {
                 if (pMapping->remappable) {
                     dataArr[uiIndex++] = pMapping->modifier;
@@ -295,7 +295,7 @@ public:
 class IDEvent : public InputEvent {
 public:
     BSFixedString strUserEvent;   // 0x28
-    unsigned int uiIdCode;        // 0x30
+    unsigned int iIDCode;        // 0x30
     bool bDisabled;               // 0x34
 };
 
@@ -334,14 +334,14 @@ namespace UserEvents {
 class ControlMap {
 public:
     struct UserEventMapping {
-        UserEventMapping() : byIndexInContext(0), bRemappable(0), bLinked(0), iLinkedMappingIndex(-1) {}
+        UserEventMapping() : byIndexInContext(0), bRemappable(0), bLinked(0), eUserEventGroupFlag(-1) {}
 
-        BSFixedString strEventID;        // 0x0
-        unsigned int uiInputKey;         // 0x8
+        BSFixedString EventID;        // 0x0
+        unsigned int iInputKey;         // 0x8
         unsigned char byIndexInContext;  // 0xc
         bool bRemappable;                // 0xd
         bool bLinked;                    // 0xe
-        int iLinkedMappingIndex;         // 0x10
+        int eUserEventGroupFlag;         // 0x10
     };
 
     struct InputContext {
@@ -425,11 +425,11 @@ void ControlMap::MapToUserEvent(InputEvent* apEvent)
             if (pcontext) {
                 const BSTArray<UserEventMapping, BSTArrayHeapAllocator>& rMappings = pcontext->DeviceMappingsA[apEvent->eDevice];
                 UserEventMapping mappingMatch;
-                mappingMatch.uiInputKey = pIDEvent->uiIdCode;
+                mappingMatch.iInputKey = pIDEvent->iIDCode;
                 const uint32_t uiIndex = SortedFind(rMappings, mappingMatch, MappingsValueCompFunc);
                 if (uiIndex != 0xFFFFFFFF) {
                     mappingMatch = ArrayAt(rMappings, uiIndex);
-                    pIDEvent->strUserEvent = mappingMatch.strEventID;
+                    pIDEvent->strUserEvent = mappingMatch.EventID;
                     pIDEvent->bDisabled = !IsValidUserEvent(mappingMatch, apEvent->eDevice);
                 }
             }
@@ -514,7 +514,7 @@ public:
 
 private:
     unsigned char controlState[0x128];
-    BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator> contextPriorityStack;
+    BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator> ContextPriorityStack;
 };
 
 // src: PC_PDB_2019 0x141b28690
@@ -522,10 +522,10 @@ bool ControlMap::PopInputContext(UserEvents::INPUT_CONTEXT_ID aeContext)
 {
     BSAutoLock<BSReadWriteLock, BSWriteLockPolicy> guard(nsControlMap_ContextArrayLock);
     bool removed = false;
-    for (BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID> entry = contextPriorityStack.rbegin();
-         !removed && entry != contextPriorityStack.rend(); --entry) {
+    for (BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID> entry = ContextPriorityStack.rbegin();
+         !removed && entry != ContextPriorityStack.rend(); --entry) {
         if (*entry == aeContext) {
-            contextPriorityStack.RemoveAt(entry);
+            ContextPriorityStack.RemoveAt(entry);
             removed = true;
         }
     }
@@ -559,14 +559,14 @@ namespace UserEvents {
 class ControlMap {
 public:
     struct UserEventMapping {
-        UserEventMapping() : byIndexInContext(0), bRemappable(0), bLinked(0), iLinkedMappingIndex(-1) {}
+        UserEventMapping() : byIndexInContext(0), bRemappable(0), bLinked(0), eUserEventGroupFlag(-1) {}
 
         BSFixedString strEventID;        // 0x0
         unsigned int uiInputKey;         // 0x8
         unsigned char byIndexInContext;  // 0xc
         bool bRemappable;                // 0xd
         bool bLinked;                    // 0xe
-        int iLinkedMappingIndex;         // 0x10
+        int eUserEventGroupFlag;         // 0x10
     };
 
     struct InputContext {
@@ -1045,12 +1045,12 @@ void ControlMap::DoLoadControlMapFile(const char* strMappings)
 // @f4 0x141b2a920  bscore/BSTArray.inl:1352
 
 struct NamedSetting {
-    BSFixedString name;
-    uint32_t value;
-    uint8_t flagA;
-    uint8_t flagB;
-    uint8_t flagC;
-    uint32_t extra;
+    BSFixedString EventID;
+    uint32_t iInputKey;
+    uint8_t byIndexInContext;
+    uint8_t bRemappable;
+    uint8_t bLinked;
+    uint32_t eUserEventGroupFlag;
 };
 
 struct NamedSettingArray {

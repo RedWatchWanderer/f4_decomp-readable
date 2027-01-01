@@ -106,13 +106,13 @@ public:
     virtual ~RefrInteraction();
 
     uint32_t pad0C;
-    ObjectRefHandle actor;  // src: reasoned
-    ObjectRefHandle target;  // src: reasoned
-    bool active;  // src: reasoned
+    ObjectRefHandle hActor;  // src: reasoned
+    ObjectRefHandle hTargetRefr;  // src: reasoned
+    bool bSynced;  // src: reasoned
 };
 
 // src: modding community (Buffout 4 PDB)
-RefrInteraction::RefrInteraction() : active(false)
+RefrInteraction::RefrInteraction() : bSynced(false)
 {
 }
 }   // namespace ns_RefrInteraction_ctor
@@ -202,26 +202,26 @@ bool RefrInteraction_operator_eq(Object* object, Object* const& source)
 
 // @f4 0x140f1c7d0  game/ai/RefrInteraction.cpp:435
 namespace ns_RefrInteraction_IsInteractionTarget_BSPointerHandle {
-struct Arg1;
+struct BSPointerHandle_TESObjectREFR;
 struct RefrInteraction;
 
-struct Arg1
+struct BSPointerHandle_TESObjectREFR
 {
-	unsigned int u0;
+	unsigned int iBits;
 };
 
 struct RefrInteraction
 {
 	char pad00[0x14];
 	unsigned int hTargetRefr;
-    unsigned char IsInteractionTarget(Arg1* apArg1);
+    unsigned char IsInteractionTarget(BSPointerHandle_TESObjectREFR* apArg1);
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
-unsigned char RefrInteraction::IsInteractionTarget(Arg1* arhTargetRefr)
+unsigned char RefrInteraction::IsInteractionTarget(BSPointerHandle_TESObjectREFR* arhTargetRefr)
 {
-	unsigned int v0 = arhTargetRefr->u0;
+	unsigned int v0 = arhTargetRefr->iBits;
 	if (v0 != BSUntypedPointerHandle_21_5_hNull)
 	{
 	if (v0 == hTargetRefr)
@@ -457,7 +457,7 @@ void RefrInteraction_Revert(void* obj)
 // @f4 0x140f1ca40  game/ai/RefrInteraction.cpp:251
 namespace ns_RefrInteraction_GetActor {
 struct RefrInteraction;
-struct Object2;
+struct NiPointer_Actor;
 struct Object3;
 struct Actor;
 struct NiRefObject;
@@ -467,12 +467,12 @@ struct RefrInteraction
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
-    bool GetActor(Object2* apArg2);
+    bool GetActor(NiPointer_Actor* apArg2);
 };
 
-struct Object2
+struct NiPointer_Actor
 {
-    Actor* m0; // +0x0
+    Actor* m_pObject; // +0x0
 };
 
 struct Object3
@@ -506,21 +506,21 @@ struct Object6
 
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*, void*);
 
-bool RefrInteraction::GetActor(Object2* arspActor)
+bool RefrInteraction::GetActor(NiPointer_Actor* arspActor)
 {
     Object3* tmp;
     tmp = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&m10, &tmp);
-    if (arspActor->m0 != (void*)tmp)
+    if (arspActor->m_pObject != (void*)tmp)
     {
-        Actor* value3 = arspActor->m0;
+        Actor* value3 = arspActor->m_pObject;
         if (tmp != 0)
         {
-            void* value2 = arspActor->m0;
+            void* value2 = arspActor->m_pObject;
             _InterlockedIncrement((long*)&tmp->m28);
             value3 = (Actor*)value2;
         }
-        arspActor->m0 = (Actor*)tmp;
+        arspActor->m_pObject = (Actor*)tmp;
         if (value3 != 0)
         {
             NiRefObject* sub = (NiRefObject*)&value3->m20;
@@ -542,24 +542,24 @@ bool RefrInteraction::GetActor(Object2* arspActor)
         }
         value10 = result4;
     }
-    return (arspActor->m0 != 0);
+    return (arspActor->m_pObject != 0);
 }
 }   // namespace ns_RefrInteraction_GetActor
 
 // @f4 0x140f1caf0  game/ai/RefrInteraction.cpp:527
 namespace ns_RefrInteraction_GetTargetActorHandle {
-struct Arg1;
+struct BSPointerHandle_Actor;
 
-struct Arg1
+struct BSPointerHandle_Actor
 {
-	unsigned int u0;
+	unsigned int iBits;
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
-Arg1* RefrInteraction_GetTargetActorHandle(void*, Arg1* apArg1)
+BSPointerHandle_Actor* RefrInteraction_GetTargetActorHandle(void*, BSPointerHandle_Actor* apArg1)
 {
-	apArg1->u0 = BSUntypedPointerHandle_21_5_hNull;
+	apArg1->iBits = BSUntypedPointerHandle_21_5_hNull;
 	return apArg1;
 }
 }   // namespace ns_RefrInteraction_GetTargetActorHandle
@@ -1012,7 +1012,7 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-  T *ptr;
+  T *pPtr;
 };
 enum DefaultActionIndex {
   ExitInteraction = 139,
@@ -1067,9 +1067,9 @@ bool RefrInteraction::EndInteraction(
     const BSTSmartPointer<RefrInteraction> &arspInteraction,
     INTERACTION_EXIT aeExitType) throw() {
   bool ended = false;
-  NiPointer<Actor> spactor(ActorHandle(arspInteraction.ptr->hActor));
+  NiPointer<Actor> spactor(ActorHandle(arspInteraction.pPtr->hActor));
   NiPointer<TESObjectREFR> sptarget(
-      ObjectRefHandle(arspInteraction.ptr->hTargetRefr));
+      ObjectRefHandle(arspInteraction.pPtr->hTargetRefr));
   if (spactor.ptr && sptarget.ptr && spactor.ptr->pCurrentProcess) {
     SIT_SLEEP_STATE estate = spactor.ptr->state.DoGetSitSleepState();
     if (estate > Standing) {
@@ -1096,7 +1096,7 @@ bool RefrInteraction::EndInteraction(
     }
     TESActionData actionData(ActionInput::Normal, spactor.ptr, action,
                              sptarget.ptr, 0.0f);
-    ended = arspInteraction.ptr->EndInteractionImpl(actionData, instant);
+    ended = arspInteraction.pPtr->EndInteractionImpl(actionData, instant);
     BGSAction *targetAction =
         aeExitType == InstantExit
             ? BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[AlternateExitInteraction]
@@ -1106,7 +1106,7 @@ bool RefrInteraction::EndInteraction(
     targetActionData.DoIt();
   }
   if (!ended)
-    arspInteraction.ptr->ClearHelper(false);
+    arspInteraction.pPtr->ClearHelper(false);
   return ended;
 }
 }   // namespace ns_RefrInteraction_EndInteraction
@@ -1117,16 +1117,16 @@ struct RefrInteraction_Assign_Object;
 void RefrInteraction_AssignHelper(RefrInteraction_Assign_Object* object, void* argument);
 
 // Reasoned: calls RefrInteraction_AssignHelper on the held object with no argument.
-struct RefrInteraction_Assign_Ref
+struct BSTSmartPointer_RefrInteraction
 {
-    RefrInteraction_Assign_Object* object;
+    RefrInteraction_Assign_Object* pPtr;
     void RefrInteraction_Assign();
 };
 
-void RefrInteraction_Assign_Ref::RefrInteraction_Assign()
+void BSTSmartPointer_RefrInteraction::RefrInteraction_Assign()
 {
-    if (object)
-        RefrInteraction_AssignHelper(object, NULL);
+    if (pPtr)
+        RefrInteraction_AssignHelper(pPtr, NULL);
 }
 }   // namespace ns_RefrInteraction_Assign
 
@@ -1160,9 +1160,9 @@ struct EventSource
 
 struct ExtraDataList
 {
-    uint32_t referenceCount;
-    BaseExtraList records;
-    ReadWriteLock lock;
+    uint32_t uiRefCount;
+    BaseExtraList ExtraData;
+    ReadWriteLock ExtraRWLock;
 };
 
 class TESFileArray;
@@ -1184,7 +1184,7 @@ struct TESObjectREFR
     void* actorValueInterface;
     EventSource mLock;
     TESObjectCELL* pParentCell;
-    float pitch, roll, yaw;
+    float data_Angle_x, data_Angle_y, data_Angle_z;
     uint32_t angleAlignment;
     float x, y, z;
     uint32_t locationAlignment;
@@ -1217,7 +1217,7 @@ struct ExtraDataReadScope
 };
 
 static_assert(offsetof(TESObjectREFR, spExtraList) == 0x100, "extra data offset");
-static_assert(offsetof(ExtraDataList, lock) == 0x20, "extra data lock offset");
+static_assert(offsetof(ExtraDataList, ExtraRWLock) == 0x20, "extra data lock offset");
 
 
 struct ReferenceAttachment;
@@ -1247,8 +1247,8 @@ void RefrInteraction_Sync(TESObjectREFR* reference)
 {
     ExtraDataList* extras = reference->spExtraList;
     ExtraDataReadScope scope;
-    scope.Enter(extras->lock);
-    const bool present = BaseExtraList_HasExtra(&extras->records, EXTRA_ACTOR_INTERACTION);
+    scope.Enter(extras->ExtraRWLock);
+    const bool present = BaseExtraList_HasExtra(&extras->ExtraData, EXTRA_ACTOR_INTERACTION);
     scope.Leave();
 
     if (present)
@@ -1525,7 +1525,7 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    explicit BSTSmartPointer(T* apPointer) : m_pointer(apPointer)
+    explicit BSTSmartPointer(T* apPointer) : pPtr(apPointer)
     {
         if (apPointer)
             _InterlockedIncrement(&apPointer->m_refCount);
@@ -1534,14 +1534,14 @@ public:
     // The release a destructor would do, written out.  src: reasoned name
     void Release()
     {
-        T* ppointer = m_pointer;
+        T* ppointer = pPtr;
         if (ppointer && _InterlockedDecrement(&ppointer->m_refCount) == 0)
             delete ppointer;
     }
 
-    T* operator->() const { return m_pointer; }
+    T* operator->() const { return pPtr; }
 
-    T* m_pointer;
+    T* pPtr;
 };
 
 class RefrInteraction;
@@ -1670,10 +1670,10 @@ void RefrInteraction::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     LoadHandle(apLoadGameBuffer, htarget);
     bool bsync = true;
     apLoadGameBuffer->LoadDataEndian(&bsync, sizeof(bsync), sizeof(bsync));
-    if (spinteraction.m_pointer && spinteraction->LoadGameImpl(apLoadGameBuffer) && hactor.m_handle.m_handle
+    if (spinteraction.pPtr && spinteraction->LoadGameImpl(apLoadGameBuffer) && hactor.m_handle.m_handle
         && htarget.m_handle.m_handle) {
         spinteraction->bSynced = bsync;
-        RefrInteraction& interaction = *spinteraction.m_pointer;
+        RefrInteraction& interaction = *spinteraction.pPtr;
         interaction.hActor = hactor;
         interaction.hTargetRefr = htarget;
         NiPointer<Actor> spactor;
@@ -1801,12 +1801,12 @@ struct UnkObject
 	uint64_t unk00;
 	uint64_t unk08;
 	uint64_t unk10;
-	uint8_t ready;
+	uint8_t bSynced;
 };
 
 int RefrInteraction_SyncImpl(UnkObject* obj)
 {
-	obj->ready = 1;
+	obj->bSynced = 1;
 	return SyncQueueObj::SYNC_OK;
 }
 
@@ -2118,28 +2118,28 @@ template <class T>
 class NiPointer
 {
 public:
-	NiPointer(T* a_object) : object(a_object)
+	NiPointer(T* a_object) : pPtr(a_object)
 	{
-		if (object)
-			_InterlockedIncrement((long*)&object->refCount);
+		if (pPtr)
+			_InterlockedIncrement((long*)&pPtr->refCount);
 	}
 
-	NiPointer(const NiPointer& a_rhs) : object(a_rhs.object)
+	NiPointer(const NiPointer& a_rhs) : pPtr(a_rhs.pPtr)
 	{
-		if (object)
-			_InterlockedIncrement((long*)&object->refCount);
+		if (pPtr)
+			_InterlockedIncrement((long*)&pPtr->refCount);
 	}
 
 	~NiPointer()
 	{
-		if (object && _InterlockedDecrement((long*)&object->refCount) == 0)
-			object = 0;
+		if (pPtr && _InterlockedDecrement((long*)&pPtr->refCount) == 0)
+			pPtr = 0;
 	}
 
-	T* object;
+	T* pPtr;
 };
 
-struct EntryArray
+struct BSTArray
 {
 	struct iterator
 	{
@@ -2151,19 +2151,19 @@ struct EntryArray
 		RefCounted** ptr;
 	};
 
-	iterator begin() { return iterator(size == 0 ? 0 : (RefCounted**)allocator.data); }
-	iterator end() { return iterator(size == 0 ? 0 : (RefCounted**)allocator.data + size); }
+	iterator begin() { return iterator(iSize == 0 ? 0 : (RefCounted**)allocator.data); }
+	iterator end() { return iterator(iSize == 0 ? 0 : (RefCounted**)allocator.data + iSize); }
 
 	BSTArrayHeapAllocator allocator;
-	uint32_t size;
+	uint32_t iSize;
 };
 
 uint32_t RefrInteraction_lambda_e333792d_operator_call(void* visitor, NiPointer<RefCounted> entry);
 
-uint32_t BSTArray_ForEach_lambda_e333792d(EntryArray* entries, void* functor)
+uint32_t BSTArray_ForEach_lambda_e333792d(BSTArray* entries, void* functor)
 {
 	uint32_t result = 1;
-	for (EntryArray::iterator it = entries->begin(), last = entries->end(); it != last; ++it) {
+	for (BSTArray::iterator it = entries->begin(), last = entries->end(); it != last; ++it) {
 		result = [&it, functor]() { return RefrInteraction_lambda_e333792d_operator_call(functor, NiPointer<RefCounted>(*it)); }();
 		if (result != 1)
 			break;
@@ -2208,7 +2208,7 @@ struct BSAutoLock
 struct ExtraInteraction
 {
     char pad00[0x18];
-    char member[8];
+    char InteractionsA_pBuffer[8];
     void ForEach(void* arg);
 };
 
@@ -2217,7 +2217,7 @@ void BSTArray_ForEach_lambda_e333792d(void* member, void* arg) throw();
 void ExtraInteraction::ForEach(void* arFunctor)
 {
     BSAutoLock guard(&ExtraInteraction_Lock);
-    BSTArray_ForEach_lambda_e333792d(member, arFunctor);
+    BSTArray_ForEach_lambda_e333792d(InteractionsA_pBuffer, arFunctor);
 }
 }   // namespace ns_ExtraInteraction_ForEach_lambda_e333792d
 
@@ -2263,44 +2263,44 @@ void TESObjectREFR_ForEachInteraction_lambda_e333792d(void* owner, void* aFunc)
 
 // @f4 0x140f1e300  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_RefrInteraction {
-struct TableEntry
+struct BSTScatterTableEntry
 {
-	uint32_t key;
-	void* value;
-	TableEntry* next;
+	uint32_t Key;
+	void* Value;
+	BSTScatterTableEntry* pNext;
 };
 
-struct TableHeader
+struct BSTScatterTableKernel
 {
 	uint32_t unk00;
-	uint32_t capacity;
+	uint32_t uiSize;
 	uint64_t unk08;
-	TableEntry* sentinel;
+	BSTScatterTableEntry* pTerminator;
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_RefrInteraction(TableHeader* table, TableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
+bool BSTScatterTableKernel_GetAt_RefrInteraction(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
 {
-	TableEntry* found = NULL;
+	BSTScatterTableEntry* found = NULL;
 	if (apTable)
 	{
-		TableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-		if (entry && entry->next)
+		BSTScatterTableEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == *aKey)
+				if (entry->Key == *aKey)
 				{
 					found = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != table->sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != table->pTerminator);
 		}
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*aValue = found->value;
+		*aValue = found->Value;
 	return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_RefrInteraction
@@ -2390,35 +2390,35 @@ void* CreateByName(const BSFixedString& arIdentifier)
 
 // @f4 0x140f1e4a0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_RefrInteraction_2 {
-struct TableEntry {
-    uint32_t key;
+struct BSTScatterTableEntry {
+    uint32_t Key;
     uint32_t pad04;
-    uint64_t value;
-    TableEntry* next;
+    uint64_t Value;
+    BSTScatterTableEntry* pNext;
 };
 
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    BSTScatterTableEntry* pTerminator;
 
-    TableEntry* BSTScatterTableKernel_GetAt_RefrInteraction_2(TableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
+    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_RefrInteraction_2(BSTScatterTableEntry* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_RefrInteraction_2(TableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    TableEntry* res = 0;
+BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_RefrInteraction_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
+    BSTScatterTableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry && entry->pNext) {
             uint32_t k = aKey;
             do {
-                if (entry->key == k) {
+                if (entry->Key == k) {
                     res = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -2464,28 +2464,28 @@ bool BSTScatterTableBase_GetAtImpl_RefrInteraction(const layout::BSTScatterTable
 namespace ns_BSTFactoryManager_GetFactory_RefrInteraction {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct Entry { uint32_t key; void* value; Entry* next; };
+struct BSTScatterTableEntry { uint32_t Key; void* Value; BSTScatterTableEntry* pNext; };
 
-struct Table {
+struct BSTStaticHashMapBase_ScatterTableType {
     uint8_t pad0[0x4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry* pTerminator;
     uint8_t pad18[0xc0];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
-    __forceinline Entry* find(const uint32_t& key)
+    __forceinline BSTScatterTableEntry* find(const uint32_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -2494,16 +2494,16 @@ struct Table {
 
 struct Owner {
     uint8_t pad0[0x8];
-    Table table;
+    BSTStaticHashMapBase_ScatterTableType table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(arName);
+    BSTScatterTableEntry* e = table->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_RefrInteraction

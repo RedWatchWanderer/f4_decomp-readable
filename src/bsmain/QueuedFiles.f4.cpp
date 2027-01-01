@@ -156,7 +156,7 @@ class IOTask
 public:
     virtual ~IOTask();
     char pad[0x28];
-    volatile long refCount;   // 0x30
+    volatile long iRefCount;   // 0x30
 };
 
 class Inner
@@ -191,20 +191,20 @@ class QueuedFile : public QueuedFileBase_IOTask_dtor
 public:
     virtual ~QueuedFile();
 
-    IOTask* counted;   // 0x48
-    QueuedChildren* heap;         // 0x50
+    IOTask* spParent;   // 0x48
+    QueuedChildren* pChildren;         // 0x50
 };
 
 QueuedFile::~QueuedFile()
 {
-    QueuedChildren* h = heap;
+    QueuedChildren* h = pChildren;
     if (h)
     {
         h->pChildrenA.BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_dtor();
         delete h;
     }
-    IOTask* c = counted;
-    if (c && AtomicDecrement(&c->refCount) == 0)
+    IOTask* c = spParent;
+    if (c && AtomicDecrement(&c->iRefCount) == 0)
         delete c;
 }
 }   // namespace ns_QueuedFile_dtor

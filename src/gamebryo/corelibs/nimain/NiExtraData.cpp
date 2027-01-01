@@ -63,14 +63,14 @@ public:
 
     void* vtable;
     uint64_t refCount;
-    BSFixedString name;
+    BSFixedString m_kName;
 };
 
 // Reads the object, then the extra data's name.  src: modding community (F4SE 0.6.23, Internal_LoadBinary)
 void NiExtraData::LoadBinary(NiStream& kStream)
 {
     NiObject_LoadBinary(this, kStream);
-    NiStream_LoadFixedString(&kStream, &name);
+    NiStream_LoadFixedString(&kStream, &m_kName);
 }
 }   // namespace ns_NiExtraData_LoadBinary
 
@@ -182,14 +182,14 @@ class NiExtraData : public NiObject
 public:
     bool NiExtraData_RegisterStreamables(NiStream& stream);
 
-    BSFixedString name;
+    BSFixedString m_kName;
 };
 
 bool NiExtraData::NiExtraData_RegisterStreamables(NiStream& kStream)
 {
     if (!NiObject::NiObject_RegisterStreamables(kStream))
         return false;
-    return kStream.RegisterFixedString(name) != 0;
+    return kStream.RegisterFixedString(m_kName) != 0;
 }
 }   // namespace ns_NiExtraData_RegisterStreamables
 
@@ -207,14 +207,14 @@ public:
 
     void* vtable;
     uint64_t refCount;
-    BSFixedString name;
+    BSFixedString m_kName;
 };
 
 // Writes the object, then the extra data's name.  src: modding community (F4SE 0.6.23, Internal_SaveBinary)
 void NiExtraData::SaveBinary(NiStream& kStream)
 {
     NiObject_SaveBinary(this, kStream);
-    NiStream_SaveFixedString(&kStream, &name);
+    NiStream_SaveFixedString(&kStream, &m_kName);
 }
 }   // namespace ns_NiExtraData_SaveBinary
 
@@ -293,10 +293,10 @@ public:
 class BSFixedString
 {
 public:
-    bool operator==(const BSFixedString& other) const { return _data == other._data; }
-    bool operator!=(const BSFixedString& other) const { return _data != other._data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    bool operator!=(const BSFixedString& other) const { return pData != other.pData; }
 
-    const char* _data;
+    const char* pData;
 };
 
 // src: RTTI (NiExtraData); name after CommonLibF4 NiExtraData.h.
@@ -322,7 +322,7 @@ bool NiExtraData::NiExtraData_IsEqual(NiObject* pObject)
 namespace ns_NiExtraData_ctor {
 struct BSFixedString
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct NiExtraData
@@ -352,7 +352,7 @@ struct NiExtraData
 {
 	void** pVtable;
 	char pad08[0x8];
-	Member10_Object k10;
+	Member10_Object m_kName;
 };
 
 extern void* NiExtraData_vftable[];
@@ -364,8 +364,8 @@ NiExtraData* NiExtraData_ctor_BSFixedString(NiExtraData* apThis, unsigned __int6
 {
 	NiObject_ctor();
 	apThis->pVtable = NiExtraData_vftable;
-	BSFixedString_ctor(&apThis->k10);
-	BSFixedString_operator_assign(&apThis->k10, kName);
+	BSFixedString_ctor(&apThis->m_kName);
+	BSFixedString_operator_assign(&apThis->m_kName, kName);
 	return apThis;
 }
 }   // namespace ns_NiExtraData_ctor_BSFixedString
@@ -401,11 +401,11 @@ NiExtraData::~NiExtraData() throw()
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    void* m_kName;
 };
 
 void* NiExtraData_GetName(UnkObject* self) {
-    return &self->unk10;
+    return &self->m_kName;
 }
 
 // @f4 0x141b966c0  gamebryo/corelibs/nimain/NiExtraData.cpp:278
@@ -466,9 +466,9 @@ class ElementArray
 public:
     void NiExtraDataContainer_ProcessClone(Argument* source);
 
-    Element** items;
+    Element** ExtraA_pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t ExtraA_iSize;
 };
 
 class Element
@@ -511,8 +511,8 @@ public:
 
 void ElementArray::NiExtraDataContainer_ProcessClone(Argument* source)
 {
-    Element** begin = count == 0 ? 0 : items;
-    Element** end = count == 0 ? 0 : items + count;
+    Element** begin = ExtraA_iSize == 0 ? 0 : ExtraA_pBuffer;
+    Element** end = ExtraA_iSize == 0 ? 0 : ExtraA_pBuffer + ExtraA_iSize;
     for (; begin != end; ++begin)
     {
         Element* element = *begin;
@@ -529,8 +529,8 @@ public:
     void BSReadWriteLock_LockForWrite() throw();     // LockForWrite
     void UnlockWrite() throw();
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock_141b96980
@@ -591,7 +591,7 @@ public:
 
 struct LockedItem;
 
-class LockedCollection141b96aa0
+class NiExtraDataContainer
 {
 public:
     bool Remove(LockedItem* item);
@@ -599,12 +599,12 @@ public:
     void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast(int index, uint32_t count) throw();       // remove count items at index
 
     char unk00[0x18];
-    BSReadWriteLock lock;   // 18
+    BSReadWriteLock Lock;   // 18
 };
 
-bool LockedCollection141b96aa0::Remove(LockedItem* arKey)
+bool NiExtraDataContainer::Remove(LockedItem* arKey)
 {
-    BSAutoWriteLock guard(&lock);
+    BSAutoWriteLock guard(&Lock);
     int iindex = NiExtraDataContainer_FindIndex(arKey);
     bool found = iindex >= 0;
     if (found)
@@ -666,8 +666,8 @@ struct BSReadWriteLock {
     void BSReadWriteLock_LockForRead();
     void BSReadWriteLock_UnlockRead();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
 struct WriteLockScope {
@@ -705,7 +705,7 @@ struct MessageListenerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct NiExtraDataContainer {
-    MessageListenerArray listeners;
+    MessageListenerArray ExtraA;
     BSReadWriteLock Lock;
 
     void NiExtraDataContainer_RegisterStreamables(void* message);
@@ -715,7 +715,7 @@ struct NiExtraDataContainer {
 void NiExtraDataContainer::NiExtraDataContainer_RegisterStreamables(void* arStream) {
     WriteLockScope scope = {&Lock};
     scope.lock->BSReadWriteLock_LockForRead();
-    for (NiExtraData*& listener : listeners) {
+    for (NiExtraData*& listener : ExtraA) {
         if (listener && listener->IsActive())
             listener->Apply(arStream);
     }

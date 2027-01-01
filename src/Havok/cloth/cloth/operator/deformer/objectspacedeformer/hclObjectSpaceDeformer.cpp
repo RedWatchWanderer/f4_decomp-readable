@@ -19,58 +19,58 @@ struct FourBlendEntryBlock {
     char m_rest[0xe0 - 32];
 };
 
-struct Entry5 {
+struct hclObjectSpaceDeformer_ThreeBlendEntryBlock {
     unsigned short m_vertexIndices[16];
     char m_rest[0xb0 - 32];
 };
 
-struct Entry8 {
+struct hclObjectSpaceDeformer_TwoBlendEntryBlock {
     unsigned short m_vertexIndices[16];
     char m_rest[0x80 - 32];
 };
 
-struct Entry16 {
+struct hclObjectSpaceDeformer_OneBlendEntryBlock {
     unsigned short m_vertexIndices[16];
-    char m_rest[0x40 - 32];
+    char m_boneIndices[0x40 - 32];
 };
 
 class hclObjectSpaceDeformer {
 public:
     void flagVerticesWritten(hclBufferUsageTracker& tracker, unsigned int bufferIndex, hclBufferUsage::Component component) const;
 
-    FourBlendEntryBlock* m_entries4Data;
-    int m_entries4Size;
-    int m_entries4Cap;
-    Entry5* m_entries5Data;
-    int m_entries5Size;
-    int m_entries5Cap;
-    Entry8* m_entries8Data;
-    int m_entries8Size;
-    int m_entries8Cap;
-    Entry16* m_entries16Data;
-    int m_entries16Size;
-    int m_entries16Cap;
+    FourBlendEntryBlock* m_fourBlendEntries_m_data;
+    int m_fourBlendEntries_m_size;
+    int m_fourBlendEntries_m_capacityAndFlags;
+    hclObjectSpaceDeformer_ThreeBlendEntryBlock* m_threeBlendEntries_m_data;
+    int m_threeBlendEntries_m_size;
+    int m_threeBlendEntries_m_capacityAndFlags;
+    hclObjectSpaceDeformer_TwoBlendEntryBlock* m_twoBlendEntries_m_data;
+    int m_twoBlendEntries_m_size;
+    int m_twoBlendEntries_m_capacityAndFlags;
+    hclObjectSpaceDeformer_OneBlendEntryBlock* m_oneBlendEntries_m_data;
+    int m_oneBlendEntries_m_size;
+    int m_oneBlendEntries_m_capacityAndFlags;
 };
 
 void hclObjectSpaceDeformer::flagVerticesWritten(hclBufferUsageTracker& tracker, unsigned int bufferIndex, hclBufferUsage::Component component) const {
-    for (int i = 0; i < m_entries4Size; ++i) {
+    for (int i = 0; i < m_fourBlendEntries_m_size; ++i) {
         for (int j = 0; j < 16; ++j) {
-            tracker.flagVertexWritten(bufferIndex, m_entries4Data[i].m_vertexIndices[j], component);
+            tracker.flagVertexWritten(bufferIndex, m_fourBlendEntries_m_data[i].m_vertexIndices[j], component);
         }
     }
-    for (int i = 0; i < m_entries5Size; ++i) {
+    for (int i = 0; i < m_threeBlendEntries_m_size; ++i) {
         for (int j = 0; j < 16; ++j) {
-            tracker.flagVertexWritten(bufferIndex, m_entries5Data[i].m_vertexIndices[j], component);
+            tracker.flagVertexWritten(bufferIndex, m_threeBlendEntries_m_data[i].m_vertexIndices[j], component);
         }
     }
-    for (int i = 0; i < m_entries8Size; ++i) {
+    for (int i = 0; i < m_twoBlendEntries_m_size; ++i) {
         for (int j = 0; j < 16; ++j) {
-            tracker.flagVertexWritten(bufferIndex, m_entries8Data[i].m_vertexIndices[j], component);
+            tracker.flagVertexWritten(bufferIndex, m_twoBlendEntries_m_data[i].m_vertexIndices[j], component);
         }
     }
-    for (int i = 0; i < m_entries16Size; ++i) {
+    for (int i = 0; i < m_oneBlendEntries_m_size; ++i) {
         for (int j = 0; j < 16; ++j) {
-            tracker.flagVertexWritten(bufferIndex, m_entries16Data[i].m_vertexIndices[j], component);
+            tracker.flagVertexWritten(bufferIndex, m_oneBlendEntries_m_data[i].m_vertexIndices[j], component);
         }
     }
 }
@@ -86,66 +86,66 @@ namespace hclTransformSetUsage {
 }
 
 
-struct Entry4 {
+struct hclObjectSpaceDeformer_FourBlendEntryBlock {
     unsigned short m_vertexIndices[16];
-    unsigned short m_transformIndices[64];
-    char m_rest[0xe0 - 32 - 128];
+    unsigned short m_boneIndices[64];
+    char m_boneWeights[0xe0 - 32 - 128];
 };
 
-struct Entry3 {
+struct hclObjectSpaceDeformer_ThreeBlendEntryBlock {
     unsigned short m_vertexIndices[16];
-    unsigned short m_transformIndices[48];
-    char m_rest[0xb0 - 32 - 96];
+    unsigned short m_boneIndices[48];
+    char m_boneWeights[0xb0 - 32 - 96];
 };
 
-struct Entry2 {
+struct hclObjectSpaceDeformer_TwoBlendEntryBlock {
     unsigned short m_vertexIndices[16];
-    unsigned short m_transformIndices[32];
-    char m_rest[0x80 - 32 - 64];
+    unsigned short m_boneIndices[32];
+    char m_boneWeights[0x80 - 32 - 64];
 };
 
-struct Entry1 {
+struct hclObjectSpaceDeformer_OneBlendEntryBlock {
     unsigned short m_vertexIndices[16];
-    unsigned short m_transformIndices[16];
+    unsigned short m_boneIndices[16];
 };
 
 class hclObjectSpaceDeformer {
 public:
     void flagTransformsRead(hclTransformSetUsageTracker& tracker, unsigned int transformSetIndex) const;
 
-    Entry4* m_entries4Data;
-    int m_entries4Size;
-    int m_entries4Cap;
-    Entry3* m_entries3Data;
-    int m_entries3Size;
-    int m_entries3Cap;
-    Entry2* m_entries2Data;
-    int m_entries2Size;
-    int m_entries2Cap;
-    Entry1* m_entries1Data;
-    int m_entries1Size;
-    int m_entries1Cap;
+    hclObjectSpaceDeformer_FourBlendEntryBlock* m_fourBlendEntries_m_data;
+    int m_fourBlendEntries_m_size;
+    int m_fourBlendEntries_m_capacityAndFlags;
+    hclObjectSpaceDeformer_ThreeBlendEntryBlock* m_threeBlendEntries_m_data;
+    int m_threeBlendEntries_m_size;
+    int m_threeBlendEntries_m_capacityAndFlags;
+    hclObjectSpaceDeformer_TwoBlendEntryBlock* m_twoBlendEntries_m_data;
+    int m_twoBlendEntries_m_size;
+    int m_twoBlendEntries_m_capacityAndFlags;
+    hclObjectSpaceDeformer_OneBlendEntryBlock* m_oneBlendEntries_m_data;
+    int m_oneBlendEntries_m_size;
+    int m_oneBlendEntries_m_capacityAndFlags;
 };
 
 void hclObjectSpaceDeformer::flagTransformsRead(hclTransformSetUsageTracker& tracker, unsigned int tsetIndex) const {
-    for (int i = 0; i < m_entries4Size; ++i) {
+    for (int i = 0; i < m_fourBlendEntries_m_size; ++i) {
         for (int j = 0; j < 64; ++j) {
-            tracker.flagTransformRead(tsetIndex, m_entries4Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
+            tracker.flagTransformRead(tsetIndex, m_fourBlendEntries_m_data[i].m_boneIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
         }
     }
-    for (int i = 0; i < m_entries3Size; ++i) {
+    for (int i = 0; i < m_threeBlendEntries_m_size; ++i) {
         for (int j = 0; j < 48; ++j) {
-            tracker.flagTransformRead(tsetIndex, m_entries3Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
+            tracker.flagTransformRead(tsetIndex, m_threeBlendEntries_m_data[i].m_boneIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
         }
     }
-    for (int i = 0; i < m_entries2Size; ++i) {
+    for (int i = 0; i < m_twoBlendEntries_m_size; ++i) {
         for (int j = 0; j < 32; ++j) {
-            tracker.flagTransformRead(tsetIndex, m_entries2Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
+            tracker.flagTransformRead(tsetIndex, m_twoBlendEntries_m_data[i].m_boneIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
         }
     }
-    for (int i = 0; i < m_entries1Size; ++i) {
+    for (int i = 0; i < m_oneBlendEntries_m_size; ++i) {
         for (int j = 0; j < 16; ++j) {
-            tracker.flagTransformRead(tsetIndex, m_entries1Data[i].m_transformIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
+            tracker.flagTransformRead(tsetIndex, m_oneBlendEntries_m_data[i].m_boneIndices[j], hclTransformSetUsage::COMPONENT_TRANSFORM);
         }
     }
 }

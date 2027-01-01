@@ -348,8 +348,8 @@ private:
     void DetachSafeQAlwaysRenderChild(NiAVObject* apChild);
 
     char cData00[0x78];
-    BSTArray<NiPointer<NiAVObject> > kQueuedAttaches;   // 0x78
-    BSTArray<NiPointer<NiAVObject> > kQueuedDetaches;   // 0x90
+    BSTArray<NiPointer<NiAVObject> > kAttachAlwaysRenderQueue;   // 0x78
+    BSTArray<NiPointer<NiAVObject> > kDetachAlwaysRenderQueue;   // 0x90
 };
 
 extern BSNonReentrantSpinLock kAlwaysQueueCrit;   // the portal graph queue lock
@@ -360,25 +360,25 @@ void BSPortalGraph::ProcessQueue()
 {
     BSAutoLock<BSNonReentrantSpinLock> kLock(kAlwaysQueueCrit);
     {
-        BSTArray<NiPointer<NiAVObject> >::iterator it = kQueuedAttaches.begin();
+        BSTArray<NiPointer<NiAVObject> >::iterator it = kAttachAlwaysRenderQueue.begin();
         BSTArray<NiPointer<NiAVObject> >::iterator& rit = it;   // Q14: the loop runs through a reference to the iterator, which keeps it in its stack slot as in the game
-        for (BSTArray<NiPointer<NiAVObject> >::iterator itEnd = kQueuedAttaches.end(); rit != itEnd; ++rit)
+        for (BSTArray<NiPointer<NiAVObject> >::iterator itEnd = kAttachAlwaysRenderQueue.end(); rit != itEnd; ++rit)
         {
             if ((*rit).m_pObject)
                 AttachSafeQAlwaysRenderChild((*rit).m_pObject);
         }
     }
-    kQueuedAttaches.Clear();
+    kAttachAlwaysRenderQueue.Clear();
     {
-        BSTArray<NiPointer<NiAVObject> >::iterator it = kQueuedDetaches.begin();
+        BSTArray<NiPointer<NiAVObject> >::iterator it = kDetachAlwaysRenderQueue.begin();
         BSTArray<NiPointer<NiAVObject> >::iterator& rit = it;   // Q14: the loop runs through a reference to the iterator, which keeps it in its stack slot as in the game
-        for (BSTArray<NiPointer<NiAVObject> >::iterator itEnd = kQueuedDetaches.end(); rit != itEnd; ++rit)
+        for (BSTArray<NiPointer<NiAVObject> >::iterator itEnd = kDetachAlwaysRenderQueue.end(); rit != itEnd; ++rit)
         {
             if ((*rit).m_pObject)
                 DetachSafeQAlwaysRenderChild((*rit).m_pObject);
         }
     }
-    kQueuedDetaches.Clear();
+    kDetachAlwaysRenderQueue.Clear();
 }
 }   // namespace ns_BSPortalGraph_ProcessQueue
 

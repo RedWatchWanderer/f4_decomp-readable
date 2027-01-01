@@ -94,23 +94,23 @@ extern float real_7f7fffff;
 
 struct BSNavmesh {
     uint8_t unk00[0xd0];
-    uint32_t flag;
+    uint32_t MeshGrid_iGridSize;
     uint8_t unkD4[0x08];
-    NiPoint3 position;
-    NiPoint3 rotation;
+    NiPoint3 MeshGrid_GridBoundsMin;
+    NiPoint3 MeshGrid_GridBoundsMax;
     bool GetBounds(NiPoint3& outPos, NiPoint3& outRot);
 };
 
 bool BSNavmesh::GetBounds(NiPoint3& aRetMin, NiPoint3& aRetMax)
 {
-    aRetMin.x = position.x;
-    aRetMin.y = position.y;
-    aRetMin.z = position.z;
-    aRetMax.x = rotation.x;
-    aRetMax.y = rotation.y;
-    aRetMax.z = rotation.z;
+    aRetMin.x = MeshGrid_GridBoundsMin.x;
+    aRetMin.y = MeshGrid_GridBoundsMin.y;
+    aRetMin.z = MeshGrid_GridBoundsMin.z;
+    aRetMax.x = MeshGrid_GridBoundsMax.x;
+    aRetMax.y = MeshGrid_GridBoundsMax.y;
+    aRetMax.z = MeshGrid_GridBoundsMax.z;
 
-    if (flag == 0 && real_7f7fffff == position.x)
+    if (MeshGrid_iGridSize == 0 && real_7f7fffff == MeshGrid_GridBoundsMin.x)
         return false;
 
     return true;
@@ -137,7 +137,7 @@ struct BSNavmesh {
     virtual ~BSNavmesh();
     NiPoint3 GetClosestVertex(unsigned short apTriangle, unsigned short apGoal) const;
     NiPoint3 GetCircumCenter(unsigned short index) const;
-    unsigned int refCount;
+    unsigned int uiRefCount;
     BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
 };
@@ -283,7 +283,7 @@ public:
 
 private:
     unsigned char meshData[0x28];
-    BSTArray<BSNavmeshTriangle> triangles;
+    BSTArray<BSNavmeshTriangle> Triangles;
     unsigned char pathingData[0x90];
     BSNavmeshGrid grid;
 };
@@ -305,7 +305,7 @@ unsigned short BSNavmesh::FindTriangleForLocation(const NiPoint3& arLocation, Fi
             }
             const unsigned short triangle = (*ptriArray)[index];
             float fzdiff;
-            const BSNavmeshTriangle& candidate = triangles[triangle];
+            const BSNavmeshTriangle& candidate = Triangles[triangle];
             if (candidate.IsDisabled()) {
                 continue;
             }
@@ -1043,9 +1043,9 @@ struct BSNavmeshTriangle {
 namespace BSNavMeshInternal {
 struct FIEResult {
     enum Type { kNone, kIntersection = 3 };
-    Type type;
-    int edge;
-    NiPoint3 point;
+    Type eType;
+    int iEdge;
+    NiPoint3 Intersection;
 };
 }
 
@@ -1068,27 +1068,27 @@ public:
 
 private:
     char meshBase[0x10];
-    BSTArray<NiPoint3> vertices;
-    BSTArray<BSNavmeshTriangle> triangles;
+    BSTArray<NiPoint3> Vertices;
+    BSTArray<BSNavmeshTriangle> Triangles;
 };
 
 // src: PC_PDB_2019 0x1424b4a60
 void BSNavmesh::FindInterectingEdge2(BSNavMeshInternal::FIEResult& arResult, uint16_t ausTri,
                                     int aIgnoreEdge, const NiPoint3& aStartPoint, NiPoint3& aEndPoint) {
     using BSNavMeshInternal::FIEResult;
-    arResult.edge = -1;
-    arResult.type = FIEResult::kNone;
+    arResult.iEdge = -1;
+    arResult.eType = FIEResult::kNone;
 
     NiPoint3 edgeVerts[3];
     for (int corner = 0; corner < 3; ++corner)
-        edgeVerts[corner] = vertices[triangles[ausTri].vertices[corner]];
+        edgeVerts[corner] = Vertices[Triangles[ausTri].vertices[corner]];
 
-    for (int i = 0; i < 3 && arResult.type == FIEResult::kNone; ++i) {
+    for (int i = 0; i < 3 && arResult.eType == FIEResult::kNone; ++i) {
         const int next = (i + 1) % 3;
         if (i != aIgnoreEdge && edgeVerts[i] != edgeVerts[next] &&
-            BSNavmeshMath::Find2DIntersectionStable(edgeVerts[i], edgeVerts[next], aStartPoint, aEndPoint, &arResult.point)) {
-            arResult.type = FIEResult::kIntersection;
-            arResult.edge = i;
+            BSNavmeshMath::Find2DIntersectionStable(edgeVerts[i], edgeVerts[next], aStartPoint, aEndPoint, &arResult.Intersection)) {
+            arResult.eType = FIEResult::kIntersection;
+            arResult.iEdge = i;
         }
     }
 }
@@ -1189,18 +1189,18 @@ public:
 };
 
 struct BSNavmeshTriangle {
-    uint16_t vertices[3];
-    uint16_t triangles[3];
-    float height;
-    uint32_t triangleFlags;
-    char traversalFlags;
-    bool IsDeleted() const { return (triangleFlags >> 5) & 1; }
+    uint16_t Vertices[3];
+    uint16_t Triangles[3];
+    float fHeight;
+    uint32_t TriangleFlags;
+    char ucTraversalFlags;
+    bool IsDeleted() const { return (TriangleFlags >> 5) & 1; }
 };
 
 struct FindTriangleForLocationFilter {
     const void** methods;
-    float epsilon;
-    float range;
+    float fMaxDistAbove;
+    float fMaxDistBelow;
 };
 
 class BSPathing;
@@ -1210,9 +1210,9 @@ public:
     NiPoint3 GetTriangleCenter(uint16_t ausTriangleIndex) const
     {
         const BSNavmeshTriangle& t = Triangles[ausTriangleIndex];
-        NiPoint3 centroid = Vertices[t.vertices[0]];
-        centroid += Vertices[t.vertices[1]];
-        centroid += Vertices[t.vertices[2]];
+        NiPoint3 centroid = Vertices[t.Vertices[0]];
+        centroid += Vertices[t.Vertices[1]];
+        centroid += Vertices[t.Vertices[2]];
         centroid *= 0.333333f;
         return centroid;
     }
@@ -1254,7 +1254,7 @@ bool BSNavmesh::IsTriangleOverlapped(uint16_t ausTriangleIndex, const NiPointer<
         NiPoint3 wtriMin(FLT_MAX, FLT_MAX, FLT_MAX);
         NiPoint3 wtriMax(-FLT_MAX, -FLT_MAX, -FLT_MAX);
         for (int i = 0; i < 3; ++i) {
-            const NiPoint3& v = Vertices[tri->vertices[i]];
+            const NiPoint3& v = Vertices[tri->Vertices[i]];
             if (wtriMin.x >= v.x) wtriMin.x = v.x;
             if (wtriMin.y >= v.y) wtriMin.y = v.y;
             if (wtriMin.z >= v.z) wtriMin.z = v.z;
@@ -1274,8 +1274,8 @@ bool BSNavmesh::IsTriangleOverlapped(uint16_t ausTriangleIndex, const NiPointer<
         if (aabb) {
             FindTriangleForLocationFilter filter;
             filter.methods = FindTriangleForLocationFilterCheckDeltaZ_vftable;
-            filter.epsilon = 128.0f;
-            filter.range = 16.0f;
+            filter.fMaxDistAbove = 128.0f;
+            filter.fMaxDistBelow = 16.0f;
             float fdontCare;
             if (IsPointInBox(GetTriangleCenter(ausTriangleIndex), arpObstacle, 128.0f, 16.0f))
                 return true;
@@ -1286,8 +1286,8 @@ bool BSNavmesh::IsTriangleOverlapped(uint16_t ausTriangleIndex, const NiPointer<
                 unsigned next = i + 1;
                 if (next == 3)
                     next = 0;
-                NiPoint3 vert1 = arpObstacle->rotation * (Vertices[tri->vertices[i]] - arpObstacle->position);
-                NiPoint3 vert2 = arpObstacle->rotation * (Vertices[tri->vertices[next]] - arpObstacle->position);
+                NiPoint3 vert1 = arpObstacle->rotation * (Vertices[tri->Vertices[i]] - arpObstacle->position);
+                NiPoint3 vert2 = arpObstacle->rotation * (Vertices[tri->Vertices[next]] - arpObstacle->position);
                 for (unsigned j = 0; j < 4 && !bOverlapped; ++j) {
                     unsigned jn = (j + 1 == 4) ? 0 : j + 1;
                     NiPoint3 intersectionPoint = NiPoint3_ZERO;
@@ -1454,16 +1454,16 @@ struct Grid
     int count;
     float cellW;
     float cellH;
-    float originX;
-    float originY;
+    float GridBoundsMin_x;
+    float GridBoundsMin_y;
 
     void BSNavmeshGrid_GetGridRowAndColumn(const NiPoint3* aLoc, int* apRetRow, int* apRetCol) const;
 };
 
 void Grid::BSNavmeshGrid_GetGridRowAndColumn(const NiPoint3* aLoc, int* apRetRow, int* apRetCol) const
 {
-    float nx = (aLoc->x - originX) / cellW;
-    float ny = (aLoc->y - originY) / cellH;
+    float nx = (aLoc->x - GridBoundsMin_x) / cellW;
+    float ny = (aLoc->y - GridBoundsMin_y) / cellH;
     int x = (int)(float)floor(nx);
     int cx = count - 1;
     if (x <= count - 1)

@@ -106,7 +106,7 @@ namespace BSResource {
     template<class T, class Args> class Entry;
     template<class Traits> class EntryDB {
     public:
-        struct ReleaseQueue { size_t lock; void* head; void** tail; };
+        struct ReleaseQueue { size_t lock; void* pHead; void** ppTail; };
         struct EntryBucketQueue {
             ReleaseQueue buckets[64];
             volatile unsigned step;
@@ -287,15 +287,15 @@ public:
 template <class T, unsigned int N, class Pol>
 class BSStringT {
 public:
-    BSStringT() : pString(0), sLen(0), sMax(0) {}
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
     bool Set(const char* apString, unsigned __int64 auiLength);
     BSStringT& operator+=(const char* apString);
     const char* QString() const { return pString ? pString : ""; }
 
-    T cBuffer[N];
+    T pMemberString[N];
     T* pString;
     unsigned short sLen;
-    unsigned short sMax;
+    unsigned short sMaxLen;
 };
 
 class BSShaderManager {

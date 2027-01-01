@@ -107,9 +107,9 @@ struct Object3;
 struct Object
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    int hCaster; // +0x38
     uint8_t pad3c[0x1c];
-    void* m58; // +0x58
+    void* pTarget; // +0x58
     void CommandSummonedEffect_Start();
 };
 
@@ -138,9 +138,9 @@ void Object::CommandSummonedEffect_Start()
         void* tmp;
         int tmp2;
         tmp = 0;
-        tmp2 = (this->m38);
+        tmp2 = (this->hCaster);
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &tmp);
-        void* result2 = MagicTarget_GetTargetAsActor(this->m58);
+        void* result2 = MagicTarget_GetTargetAsActor(this->pTarget);
         value4 = (Object2*)tmp;
         Actor_TransferCommandedActor(result2, tmp);
     }

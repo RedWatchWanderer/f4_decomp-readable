@@ -157,8 +157,8 @@ struct PlayerControlsData
     NiPoint2 LookInputVecNormalized;
     NiPoint2 PrevMoveVec;
     NiPoint2 PrevLookVec;
-    NiPoint3 unk28;
-    NiPoint3 unk34;
+    NiPoint3 RotationSpeedSpring_Position;
+    NiPoint3 RotationSpeedSpring_Velocity;
     float RotationSpeedSpring_fSpringConstant;
     bool bAutoMove;
     bool bRunning;

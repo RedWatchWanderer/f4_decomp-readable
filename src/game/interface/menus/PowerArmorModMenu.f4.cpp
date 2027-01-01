@@ -44,7 +44,7 @@ struct ObjectModArray {
 
 // Captures the array that collects the possible object mods.
 struct CollectModsFunctor {
-    ObjectModArray* pArray;
+    ObjectModArray* possibleObjectModsA;
 };
 
 class TemplateItem {
@@ -877,7 +877,7 @@ public:
     };
 
     char cTESForm[0x1a];
-    unsigned char eFormType;
+    unsigned char cFormType;
 };
 
 // src: PC_PDB_2019 (BGSInventoryItem, 16 bytes)
@@ -891,7 +891,7 @@ public:
     static BGSInventoryItem& GetScratchItem();
 
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 };
 
 // src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
@@ -925,7 +925,7 @@ struct AddTemporaryArmorFunctor
 {
     BSContainer::ForEachResult operator()(BGSInventoryItem& arItem) const
     {
-        if (arItem.pObject->eFormType == TESBoundObject::FORM_TYPE_ARMO)
+        if (arItem.pObject->cFormType == TESBoundObject::FORM_TYPE_ARMO)
         {
             BGSInventoryItem kItem(arItem);
             pPlayer_2->AddTemporaryInventoryItem(kItem);
@@ -937,8 +937,8 @@ struct AddTemporaryArmorFunctor
 // The container lambda: visits the base container's objects through the scratch item.
 struct ContainerObjectVisitor
 {
-    BGSInventoryItem& rScratchItem;
-    AddTemporaryArmorFunctor& rFunctor;
+    BGSInventoryItem& ritem;
+    AddTemporaryArmorFunctor& arFunctor;
 };
 
 void TESContainer_ForEachContainerObject_lambda_ba7a0f48(TESContainer* apContainer, const ContainerObjectVisitor& arFunctor);   // TESContainer::ForEachContainerObject<lambda>
@@ -951,7 +951,7 @@ protected:
 
 public:
     char cExamineMenu[0x2f8];
-    TESObjectREFR* pPowerArmorRef;
+    TESObjectREFR* spWorkbenchRef;
 };
 
 // Replaces the player's temporary items with the power armor's armor pieces.
@@ -959,7 +959,7 @@ public:
 void PowerArmorModMenu::AddTemporaryItemsToPlayer()
 {
     TESObjectREFR_RemoveTemporaryInventoryItems(pPlayer_2);
-    TESObjectREFR* pRef = pPowerArmorRef;
+    TESObjectREFR* pRef = spWorkbenchRef;
     if (pRef)
     {
         AddTemporaryArmorFunctor kAddArmor = {};
@@ -1012,17 +1012,17 @@ struct LookupForm {
 
 struct ModArray {
     uint64_t pad0;
-    LookupForm** data;
+    LookupForm** pBuffer;
     uint64_t pad10;
     uint32_t size;
 };
 
 struct LambdaCtx {
-    ModArray* arr;
+    ModArray* possibleObjectModsA;
 };
 
 struct VatsEffectTarget {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1040,16 +1040,16 @@ void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 
 struct SmartPtr {
-    VatsEffectTarget* ptr;
+    VatsEffectTarget* pPtr;
     SmartPtr(VatsEffectTarget* p) {
-        ptr = p;
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);
+        pPtr = p;
+        if (pPtr) {
+            _InterlockedIncrement(&pPtr->uiRefCount);
         }
     }
     ~SmartPtr() {
-        VatsEffectTarget* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) {
+        VatsEffectTarget* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             VatsEffectTarget_dtor(p);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1067,13 +1067,13 @@ int PowerArmorModMenu_lambda_c0906444_operator_call(LambdaCtx* ctx, NiAVObject2*
                 uint32_t id = extra->id;
                 if (id != 0) {
                     LookupForm* mod = BGSObjectInstanceExtra_GetModFromID(id);
-                    ModArray* arr = ctx->arr;
+                    ModArray* arr = ctx->possibleObjectModsA;
                     uint32_t idx = (uint32_t)-1;
                     for (uint32_t i = 0; i < arr->size; i++) {
                         if (idx != (uint32_t)-1) {
                             break;
                         }
-                        if (arr->data[i] == mod) {
+                        if (arr->pBuffer[i] == mod) {
                             idx = i;
                         }
                     }
@@ -1104,8 +1104,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -1142,8 +1142,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_ba7a0f48(manager, &pair);
         }
     }
@@ -1163,8 +1163,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -1201,8 +1201,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_73d632c2(manager, &pair);
         }
     }

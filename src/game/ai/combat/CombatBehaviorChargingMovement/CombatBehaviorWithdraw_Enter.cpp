@@ -402,13 +402,13 @@ struct CombatActorRef
 // alive, and the pointer to use (the resolved one, or the controller's cached one).
 struct CombatActorPtr
 {
-    NiPointer<Actor> spActor;
+    NiPointer<Actor> spObject;
     Actor* pActor;
 };
 
 struct CombatActorValuePtr
 {
-    NiPointerValue<Actor> spActor;
+    NiPointerValue<Actor> spObject;
     Actor* pActor;
 };
 
@@ -520,8 +520,8 @@ void CombatBehaviorWithdraw::Enter()
     if (kRef.hActor.iBits)
     {
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-            kRef.hActor, spattacker.spActor);
-        pResolved = spattacker.spActor.m_pObject;
+            kRef.hActor, spattacker.spObject);
+        pResolved = spattacker.spObject.m_pObject;
     }
     spattacker.pActor = pResolved;
 
@@ -551,8 +551,8 @@ void CombatBehaviorWithdraw::Enter()
     Actor* pResolvedTarget = kTargetRef.pActor;
     if (kTargetRef.hActor.iBits)
     {
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kTargetRef.hActor, sptarget.spActor);
-        pResolvedTarget = sptarget.spActor.m_pObject;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kTargetRef.hActor, sptarget.spObject);
+        pResolvedTarget = sptarget.spObject.m_pObject;
     }
     sptarget.pActor = pResolvedTarget;
 
@@ -567,7 +567,7 @@ void CombatBehaviorWithdraw::Enter()
     const ActorHandle hMoveTarget = BSPointerHandleManagerInterface<Actor, HandleManager>::
         GetHandle(pResolvedTarget);
 
-    Actor* const pTargetRef = sptarget.spActor.m_pObject;
+    Actor* const pTargetRef = sptarget.spObject.m_pObject;
     rContext.hMoveTarget = hMoveTarget;
 
     if (pTargetRef)

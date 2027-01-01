@@ -13,13 +13,13 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x28];
-    int m28; // +0x28
+    int Results_m_size; // +0x28
 };
 
 
 bool hknpFixedClosestHitCollector_hasHit(Object* apArg1)
 {
-    return (apArg1->m28 != 0);
+    return (apArg1->Results_m_size != 0);
 }
 
 // @f4 0x141e1a960  bshavok/hknpFixedClosestHitCollector.cpp:14
@@ -67,7 +67,7 @@ public:
     char unk1D;
     char unk1E;
     char unk1F;
-    void * unk20;
+    void * Results_m_data;
 
     void * hknpFixedClosestHitCollector_getHits();
 };
@@ -75,7 +75,7 @@ public:
 // hknpFixedClosestHitCollector_getHits: returns the pointer stored at offset 0x20 of the object.
 void * Object20::hknpFixedClosestHitCollector_getHits()
 {
-    return this->unk20;
+    return this->Results_m_data;
 }
 
 // @f4 0x141e1a980  bshavok/hknpFixedClosestHitCollector.cpp:18
@@ -89,7 +89,7 @@ struct hknpFixedClosestHitCollector
     uint64_t unknown000;
     uint32_t m_hints;
     uint32_t unknown00c;
-    __m128 unknown010;
+    __m128 m_earlyOutThreshold;
     uint64_t Results_m_data;
     uint32_t Results_m_size;
     uint32_t Results_m_capacityAndFlags;
@@ -103,6 +103,6 @@ void hknpFixedClosestHitCollector_reset(hknpFixedClosestHitCollector* object)
     __m128 value = g_vectorfConstants_34_m128_f32_0;
     object->m_hints = 0;
     object->iLargestFractionIdx = 0x7fffffff;
-    object->unknown010 = value;
+    object->m_earlyOutThreshold = value;
 }
 }   // namespace ns_hknpFixedClosestHitCollector_reset

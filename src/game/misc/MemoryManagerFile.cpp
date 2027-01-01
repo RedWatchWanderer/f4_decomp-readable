@@ -92,15 +92,15 @@ extern "C" int BSSystemFile_DoSeek(void* field, int64_t offset, uint32_t zero, v
 struct Self
 {
     uint8_t  m_auGap00[8];
-    uint32_t m_uFlags;  // 0x08
+    uint32_t File_uiFlags;  // 0x08
 };
 
 // src: reasoned name — seeks and keeps the high flag bit.
 void MemoryManagerFile_Seek(Self* self, int32_t aiPos)
 {
     int64_t uipos;
-    int result = BSSystemFile_DoSeek(&self->m_uFlags, aiPos, BSSystemFile::SM_SET, &uipos);
-    self->m_uFlags = (self->m_uFlags & 0x80000000) | result;
+    int result = BSSystemFile_DoSeek(&self->File_uiFlags, aiPos, BSSystemFile::SM_SET, &uipos);
+    self->File_uiFlags = (self->File_uiFlags & 0x80000000) | result;
 }
 
 // @f4 0x140d553e0
@@ -214,12 +214,12 @@ struct TaskObject {
     uint8_t unk00[8];
     Task task;          // +0x08
     uint8_t unk10[0x10];
-    long refCount;      // +0x20
+    long uiLock;      // +0x20
 };
 
 bool MemoryManagerFileFactory_CloseSingletonFile(TaskObject* self, Task** out)
 {
-    bool closed = (*out == &self->task) && (_InterlockedCompareExchange(&self->refCount, 0, 1) == 1);
+    bool closed = (*out == &self->task) && (_InterlockedCompareExchange(&self->uiLock, 0, 1) == 1);
     if (closed) {
         _mm_mfence();
         (*out)->~Task();
@@ -270,16 +270,16 @@ struct MemoryManagerFileFactory {
     bool OpenSingletonFile(const char* path, MemoryManagerFile** file) throw();
 
     uint64_t unk00;
-    uint64_t storage[3];
-    ClaimFlag inUse;
+    uint64_t cSingletonBuffer[3];
+    ClaimFlag uiLock;
 };
 
 // Opens the file in the factory's own storage when it is not in use yet; false when it is.
 bool MemoryManagerFileFactory::OpenSingletonFile(const char* apFileName, MemoryManagerFile** apResult) throw()
 {
-    bool claimed = inUse.TryClaim();
+    bool claimed = uiLock.TryClaim();
     if (claimed) {
-        *apResult = new (storage) MemoryManagerFile(apFileName);
+        *apResult = new (cSingletonBuffer) MemoryManagerFile(apFileName);
     }
     return claimed;
 }

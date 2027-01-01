@@ -137,15 +137,15 @@ struct hkRefPtr {
 class hkcdPlanarGeometry : public hkReferencedObject {
 public:
     virtual ~hkcdPlanarGeometry();
-    hkRefPtr<hkReferencedObject> m_unk10; // +0x10
-    hkRefPtr<hkReferencedObject> m_unk18; // +0x18
-    hkRefPtr<hkReferencedObject> m_unk20; // +0x20
-    hkRefPtr<hkReferencedObject> m_unk28; // +0x28
+    hkRefPtr<hkReferencedObject> m_debugger; // +0x10
+    hkRefPtr<hkReferencedObject> m_planes; // +0x18
+    hkRefPtr<hkReferencedObject> m_polys; // +0x20
+    hkRefPtr<hkReferencedObject> m_vertices; // +0x28
 };
 
 hkcdPlanarGeometry::~hkcdPlanarGeometry() {
-    m_unk18.setNull();
-    m_unk20.setNull();
+    m_planes.setNull();
+    m_polys.setNull();
 }
 }   // namespace ns_hkcdPlanarGeometry_dtor
 

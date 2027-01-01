@@ -111,16 +111,16 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 void hkMemoryRouter_replaceInstance(void* value);
 void hkMonitorStream_init();
 
-struct ThreadLocalState {
-    uint32_t unk00;
+struct hkResult {
+    uint32_t m_enum;
 };
 
-ThreadLocalState* hkBaseSystem_initThread(ThreadLocalState* self, void* memoryRouter)
+hkResult* hkBaseSystem_initThread(hkResult* self, void* memoryRouter)
 {
     void* value = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryRouter_replaceInstance(memoryRouter);
     hkMonitorStream_init();
-    self->unk00 = 0;
+    self->m_enum = 0;
     return self;
 }
 }   // namespace ns_hkBaseSystem_initThread
@@ -133,12 +133,12 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 void hkMonitorStream_quit(void* data);
 void hkMemoryRouter_replaceInstance(void*);
 
-struct ThreadState
+struct hkResult
 {
-    uint32_t unk00;
+    uint32_t m_enum;
 };
 
-ThreadState* hkBaseSystem_quitThread(ThreadState* state)
+hkResult* hkBaseSystem_quitThread(hkResult* state)
 {
     void* first = TlsGetValue(hkMonitorStream_m_instance);
     if (first)
@@ -148,7 +148,7 @@ ThreadState* hkBaseSystem_quitThread(ThreadState* state)
     if (second)
         hkMemoryRouter_replaceInstance((void*)0);
 
-    state->unk00 = 0;
+    state->m_enum = 0;
     return state;
 }
 }   // namespace ns_hkBaseSystem_quitThread
@@ -602,18 +602,18 @@ void Obj::hkDummySingleton_forceLinkage()
 
 // @f4 0x1418943c0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hkSingletonInitNode_getCapacity {
-struct Object;
+struct hkArrayBase_hkSingletonInitNode_ptr;
 
-struct Object
+struct hkArrayBase_hkSingletonInitNode_ptr
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_capacityAndFlags; // +0xc
 };
 
 
-int hkArrayBase_hkSingletonInitNode_getCapacity(Object* apArg1)
+int hkArrayBase_hkSingletonInitNode_getCapacity(hkArrayBase_hkSingletonInitNode_ptr* apArg1)
 {
-    return apArg1->mc & 0x3fffffff;
+    return apArg1->m_capacityAndFlags & 0x3fffffff;
 }
 }   // namespace ns_hkArrayBase_hkSingletonInitNode_getCapacity
 
@@ -630,14 +630,14 @@ namespace ns_hkArrayBase_hkSingletonInitNode_getSize {
 // src: PC_PDB_2019 0x1418943e0  int hkArrayBase<hkSingletonInitNode*>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hkSingletonInitNode_getSize
 

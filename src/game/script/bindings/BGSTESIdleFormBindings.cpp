@@ -10,13 +10,13 @@
 
 // @f4 0x1413f1300  game/script/bindings/BGSTESIdleFormBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 81 as "Idle".  src: STRING "Idle"
 void GameScript_BindTESIdleFormTypeToScript(Holder* holder)
 {
-    holder->sink->Report(81, "Idle");
+    holder->pPtr->Report(81, "Idle");
 }
 
 // @f4 0x142adab10  bsscript/bsscriptconstants.h:46

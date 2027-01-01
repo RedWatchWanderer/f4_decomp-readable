@@ -37,10 +37,10 @@ public:
 
 template <class T> class GraphPointer {
 public:
-  T *p;
-  GraphPointer() : p(0) {}
+  T *pPtr;
+  GraphPointer() : pPtr(0) {}
   ~GraphPointer() {
-    T *object = p;
+    T *object = pPtr;
     if (object && !object->DecRef())
       delete object;
   }

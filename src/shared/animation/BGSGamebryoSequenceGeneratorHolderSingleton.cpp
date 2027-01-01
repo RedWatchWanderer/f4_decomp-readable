@@ -299,35 +299,35 @@ bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl(
 
 // @f4 0x14080b700  bscore/BSTScatterTable.h:342
 struct Entry {
-    uint64_t key;
-    uint32_t value;
+    uint64_t Key;
+    uint32_t Value;
     uint32_t pad;
-    Entry* next;
+    Entry* pNext;
 };
 struct Table {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     void* pad8;
-    Entry* sentinel;
+    Entry* pTerminator;
 };
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle(Table* t, Entry* entries, uint32_t hash, uint64_t* keyPtr, uint32_t* outVal) {
     Entry* found = 0;
     if (entries) {
-        Entry* e = &entries[hash & (t->cap - 1)];
-        if (e && e->next) {
+        Entry* e = &entries[hash & (t->uiSize - 1)];
+        if (e && e->pNext) {
             uint64_t k = *keyPtr;
             do {
-                if (e->key == k) {
+                if (e->Key == k) {
                     found = e;
                     break;
                 }
-                e = e->next;
-            } while (e && e != t->sentinel);
+                e = e->pNext;
+            } while (e && e != t->pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *outVal = found->value;
+        *outVal = found->Value;
     }
     return ok;
 }
@@ -541,9 +541,9 @@ void* IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor(Polymorphic
 // @f4 0x14080bb00  bscore/BSTScatterTable.h:301
 struct HashTable {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
@@ -551,7 +551,7 @@ struct HashTable {
 TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
     TableEntry* res = 0;
     if (table) {
-        TableEntry* entry = &table[hash & (capacity - 1)];
+        TableEntry* entry = &table[hash & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = key;
             do {
@@ -560,7 +560,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixed
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -571,21 +571,21 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  /
 
 // src: modding community (BSTScatterTable entry: key, value, next link).
 struct ScatterEntryU64V32 {
-    uint64_t key;            // 00
-    uint32_t value;          // 08
+    uint64_t Key;            // 00
+    uint32_t Value;          // 08
     uint32_t pad0C;          // 0C
-    ScatterEntryU64V32* next;   // 10  null for an empty slot
+    ScatterEntryU64V32* pNext;   // 10  null for an empty slot
 };
 
 // src: modding community (BSTScatterTable / BSTHashMap with eight-byte keys and four-byte values).
 struct ScatterTableU64V32 {
     uint32_t unk00;              // 00
-    uint32_t capacity;           // 04  a power of two
-    uint32_t free;               // 08
-    uint32_t unk0C;              // 0C
-    ScatterEntryU64V32* sentinel;   // 10  ends every chain
+    uint32_t uiSize;           // 04  a power of two
+    uint32_t uiFree;               // 08
+    uint32_t uiLastFree;              // 0C
+    ScatterEntryU64V32* pTerminator;   // 10  ends every chain
     void* unk18;                 // 18
-    ScatterEntryU64V32* entries;    // 20
+    ScatterEntryU64V32* pTable;    // 20
 };
 
 // src: modding community (BSTScatterTable::find with the value copied out, one instance of the template). Looks
@@ -595,24 +595,24 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_int(ScatterTableU64V32* table, 
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(key->pData), 0);
     ScatterEntryU64V32* found = 0;
-    if (table->entries) {
-        ScatterEntryU64V32* entry = &table->entries[hash & (table->capacity - 1)];
-        if (entry && entry->next) {
+    if (table->pTable) {
+        ScatterEntryU64V32* entry = &table->pTable[hash & (table->uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == reinterpret_cast<uint64_t>(key->pData)) {
+                if (entry->Key == reinterpret_cast<uint64_t>(key->pData)) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
                 if (!entry) {
                     break;
                 }
-            } while (entry != table->sentinel);
+            } while (entry != table->pTerminator);
         }
     }
     bool ok = found != 0;
     if (ok) {
-        *value = found->value;
+        *value = found->Value;
     }
     return ok;
 }
@@ -633,26 +633,26 @@ struct BGSGamebryoSequenceTrigger {
 
 // src: reasoned name. A growable array of built items: the block, the count and the capacity (top two bits are
 // flags).
-struct BuiltItemArray {
-    BGSGamebryoSequenceTrigger* items;         // 00
-    int32_t count;              // 08
-    uint32_t capacityAndFlags;  // 0C
+struct hkArray_BGSGamebryoSequenceTrigger {
+    BGSGamebryoSequenceTrigger* m_data;         // 00
+    int32_t m_size;              // 08
+    uint32_t m_capacityAndFlags;  // 0C
 };
 
 struct ArrayHeapGlobal;
 extern ArrayHeapGlobal hkContainerHeapAllocator_s_alloc;  // the heap the array grows on
 
-void hkArrayUtil_reserveMore(ArrayHeapGlobal* heap, BuiltItemArray* array, uint32_t itemSize);  // grows the array
+void hkArrayUtil_reserveMore(ArrayHeapGlobal* heap, hkArray_BGSGamebryoSequenceTrigger* array, uint32_t itemSize);  // grows the array
 
 // src: reasoned name (push_back, one instance of the template). Grows the array when full, builds the new item from
 // the source and counts it.
-void hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack(BuiltItemArray* array, const ItemSource18* e)
+void hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack(hkArray_BGSGamebryoSequenceTrigger* array, const ItemSource18* e)
 {
-    if (array->count == (array->capacityAndFlags & 0x3fffffff)) {
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(BGSGamebryoSequenceTrigger));
     }
-    new (&array->items[array->count]) BGSGamebryoSequenceTrigger(e);
-    ++array->count;
+    new (&array->m_data[array->m_size]) BGSGamebryoSequenceTrigger(e);
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack
 

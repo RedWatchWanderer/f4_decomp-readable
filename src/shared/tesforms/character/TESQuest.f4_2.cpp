@@ -226,9 +226,9 @@ class BSScrapArrayAllocator
 public:
     void Deallocate();
 
-    ScrapHeap* pHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
@@ -240,9 +240,9 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 public:
     BSScrapArray()
     {
-        pHeap = 0;
+        pScrapHeap = 0;
         pBuffer = 0;
-        uiBufferSize = 0;
+        uiAllocSize = 0;
         BSTArrayBase_ctor(this);
     }
     ~BSScrapArray()
@@ -286,8 +286,8 @@ class TESFile;
 
 struct TESFileArray
 {
-    TESFile** pFiles;
-    uint32_t uiCount;
+    TESFile** pElements;
+    uint32_t uiNumElements;
 };
 
 class TESForm
@@ -298,13 +298,13 @@ public:
     TESFile* GetFile(int aiIndex);
     void InitItem();
 
-    bool GetInitialized() const { return (uiFormFlags >> 3) & 1; }
-    uint32_t GetFileCount() const { return pSourceFiles ? pSourceFiles->uiCount : 0; }
+    bool GetInitialized() const { return (iFormFlags >> 3) & 1; }
+    uint32_t GetFileCount() const { return SourceFiles ? SourceFiles->uiNumElements : 0; }
 
-    TESFileArray* pSourceFiles;  // +0x08
-    uint32_t uiFormFlags;        // +0x10
-    uint32_t uiFormID;           // +0x14
-    uint16_t usInGameFormFlags;  // +0x18
+    TESFileArray* SourceFiles;  // +0x08
+    uint32_t iFormFlags;        // +0x10
+    uint32_t iFormID;           // +0x14
+    uint16_t sInGameFormFlags;  // +0x18
     uint8_t cFormType;           // +0x1a
 };
 
@@ -322,7 +322,7 @@ public:
 
     bool PauseIfOtherThread()
     {
-        if (GetCurrentThreadId() != uiThreadID)
+        if (GetCurrentThreadId() != iIOManagerThreadID)
         {
             Pause();
             return true;
@@ -331,7 +331,7 @@ public:
     }
 
     uint8_t unk0000[0x1420];
-    uint32_t uiThreadID;  // +0x1420
+    uint32_t iIOManagerThreadID;  // +0x1420
 };
 extern IOManager* pIOManager_2;
 
@@ -341,10 +341,10 @@ public:
     bool LoadForm(TESForm* apForm);
     void InitForms(bool abFull);
 
-    bool GetLoading() const { return (uiFlags >> 1) & 1; }
+    bool GetLoading() const { return (iGlobalFlags >> 1) & 1; }
 
     uint8_t unk000[0x360];
-    uint32_t uiFlags;  // +0x360
+    uint32_t iGlobalFlags;  // +0x360
 };
 extern BGSSaveLoadGame* pSaveLoadGame;
 
@@ -401,7 +401,7 @@ void TESQuest::LoadAllChildData()
     for (BGSScene* pscene : ScenesA)
     {
         pSaveLoadGame->LoadForm(pscene);
-        pscene->uiFormFlags &= ~0x200000;
+        pscene->iFormFlags &= ~0x200000;
     }
     if (!pSaveLoadGame->GetLoading())
         pSaveLoadGame->InitForms(false);
@@ -531,8 +531,8 @@ public:
     QueuedPromoteReferencesTask(TESForm* apOwner) : IOTask(IO_TASK_PRIORITY_MID, true), pOwner(apOwner) {}
     virtual ~QueuedPromoteReferencesTask();
 
-    BSTArray<TESObjectREFR*> PromotedRefsA;
-    BSTArray<TESObjectREFR*> PendingRefsA;
+    BSTArray<TESObjectREFR*> RefDataArray;
+    BSTArray<TESObjectREFR*> PromotedRefsArray;
     TESForm* pOwner;
 };
 

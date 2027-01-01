@@ -45,8 +45,8 @@ struct RenderHeapScope {
 struct BSRenderPass;
 struct PassEntry {
     BSRenderPass* head;
-    BSRenderPass* tail;
-    PassEntry() : head(0), tail(0) {}
+    BSRenderPass* pTail;
+    PassEntry() : head(0), pTail(0) {}
 };
 
 struct PassIterator {
@@ -86,16 +86,16 @@ struct PassIndex {
 
 class BSBatchRenderer;
 struct GeometryGroup {
-    BSBatchRenderer* renderer;
-    PassEntry passList;
-    float depth;
-    unsigned passCount;
-    unsigned char flags;
-    unsigned char group;
-    GeometryGroup(unsigned char index = 255) throw() : passList(), flags(0), group(index) {
-        renderer = 0;
-        depth = 0.0f;
-        passCount = 0;
+    BSBatchRenderer* pBatchRenderer;
+    PassEntry PassList;
+    float fDepth;
+    unsigned uiCount;
+    unsigned char ucFlags;
+    unsigned char ucGroup;
+    GeometryGroup(unsigned char index = 255) throw() : PassList(), ucFlags(0), ucGroup(index) {
+        pBatchRenderer = 0;
+        fDepth = 0.0f;
+        uiCount = 0;
     }
 
     static void* operator new(size_t size) throw() {
@@ -122,41 +122,41 @@ class BSBatchRenderer {
   public:
     BSBatchRenderer(unsigned mode);
     virtual ~BSBatchRenderer();
-    PassArray passes[13];
-    PassIndex indices[13];
-    PassIndexRange ranges[13];
+    PassArray RenderPassA[13];
+    PassIndex RenderPassMap[13];
+    PassIndexRange kActivePassIndexListA[13];
     BSRenderPass* activePass;
-    bool enabled;
+    bool bAutoClearPasses;
     GeometryGroup* groups[24];
-    unsigned alphaCount;
-    GeometryGroup* alphaGroups;
-    PassArray pending;
-    PassIndex pendingIndex;
+    unsigned uiGroupingAlphasGroupCount;
+    GeometryGroup* pGroupingAlphasGroup;
+    PassArray CommandBufferPassesA;
+    PassIndex CommandBufferPasses;
     BSRenderPass* current;
     BSRenderPass* head;
-    BSRenderPass** tail;
-    unsigned passLimit;
+    BSRenderPass** ppBufferPassesTail;
+    unsigned BufferPassesCurrAllocFrame;
 };
 
 BSBatchRenderer::BSBatchRenderer(unsigned aeBatchRendererCreationType)
-    : enabled(true), pendingIndex(), current(0), head(0), tail(&head), passLimit(BSGraphics_gState_uiFrameCount) {
+    : bAutoClearPasses(true), CommandBufferPasses(), current(0), head(0), ppBufferPassesTail(&head), BufferPassesCurrAllocFrame(BSGraphics_gState_uiFrameCount) {
     RenderHeapScope heap;
     activePass = 0;
     BSBatchRenderer_iGroupingAlphas = 0;
-    alphaGroups = 0;
+    pGroupingAlphasGroup = 0;
     {
         RenderHeapScope clearHeap;
         for (unsigned index = 0; index < 13; ++index) {
-            for (auto& entry : passes[index])
+            for (auto& entry : RenderPassA[index])
                 entry.head = 0;
-            ranges[index].last = 0xffff;
-            ranges[index].first = 0xffff;
+            kActivePassIndexListA[index].last = 0xffff;
+            kActivePassIndexListA[index].first = 0xffff;
         }
     }
     switch (aeBatchRendererCreationType) {
     case BRCM_NORMAL:
         groups[0] = new GeometryGroup(0);
-        groups[0]->flags |= 1;
+        groups[0]->ucFlags |= 1;
         groups[1] = new GeometryGroup(1);
         groups[2] = new GeometryGroup(2);
         groups[3] = new GeometryGroup(3);
@@ -171,7 +171,7 @@ BSBatchRenderer::BSBatchRenderer(unsigned aeBatchRendererCreationType)
         groups[12] = new GeometryGroup(12);
         groups[13] = new GeometryGroup(13);
         groups[14] = new GeometryGroup(14);
-        groups[14]->flags |= 1;
+        groups[14]->ucFlags |= 1;
         groups[15] = new GeometryGroup(15);
         groups[16] = new GeometryGroup(16);
         groups[17] = new GeometryGroup(17);
@@ -181,10 +181,10 @@ BSBatchRenderer::BSBatchRenderer(unsigned aeBatchRendererCreationType)
         groups[21] = new GeometryGroup(21);
         groups[22] = new GeometryGroup(22);
         groups[23] = new GeometryGroup(255);
-        groups[23]->flags |= 1;
+        groups[23]->ucFlags |= 1;
         {
             AlphaGeometryPool* pool = new AlphaGeometryPool;
-            alphaGroups = pool ? pool->groups : 0;
+            pGroupingAlphasGroup = pool ? pool->groups : 0;
         }
         break;
     case BRCM_NO_GROUPS:
@@ -238,10 +238,10 @@ BSBatchRenderer::BSBatchRenderer(unsigned aeBatchRendererCreationType)
         groups[21] = 0;
         groups[22] = 0;
         groups[23] = new GeometryGroup(255);
-        groups[23]->flags |= 1;
+        groups[23]->ucFlags |= 1;
         break;
     }
-    alphaCount = 0;
+    uiGroupingAlphasGroupCount = 0;
 }
 }   // namespace ns_BSBatchRenderer_ctor
 
@@ -778,11 +778,11 @@ struct NiExtraDataContainer
     unsigned char pad00[0x10];
     unsigned int ExtraA_iSize;
     unsigned int pad14;
-    BSReadWriteLock kLock;
+    BSReadWriteLock Lock;
 
     unsigned int QSize()
     {
-        BSAutoReadLock lock(kLock);
+        BSAutoReadLock lock(Lock);
         return ExtraA_iSize;
     }
 };
@@ -958,7 +958,7 @@ typedef struct {
 // as a class, so this keeps the class form.
 class BSRenderPass {
 public:
-    char* m_pCommandBuffer;
+    char* pCommandBuffer;
     BSShader* m_pShader;
     ShaderProperty* m_pProperty;
     Geometry* m_pGeometry;
@@ -1527,7 +1527,7 @@ namespace ns_BSBatchRenderer_RenderCommandBufferPassesImpl {
 
 struct BSRenderPass
 {
-    void* pDeferredOwner;          // +0x00, passes with an owner are rendered elsewhere
+    void* pCommandBuffer;          // +0x00, passes with an owner are rendered elsewhere
     uint64_t passData[7];
     BSRenderPass* pPassGroupNext;  // +0x40
 };
@@ -1543,7 +1543,7 @@ struct BSShader
 struct PassGroup
 {
     BSRenderPass* pPassHead;
-    uint32_t uiTechniqueID;
+    uint32_t uiPassEnum;
 };
 
 struct PassGroupArray
@@ -1602,7 +1602,7 @@ void BSBatchRenderer::RenderCommandBufferPassesImpl(int aiShaderC, CommandBuffer
     ClearShaderAndTechnique();
     BSShader* shader = BSShaderManager_GetShader(aiShaderC);
     PassGroup& group = RenderPassA[aiShaderC].pData[auiGroupIndexC];
-    const uint32_t technique = group.uiTechniqueID;
+    const uint32_t technique = group.uiPassEnum;
     if (shader->SetupTechnique(technique))
     {
         BSBatchRenderer_pLastShader = shader;
@@ -1611,7 +1611,7 @@ void BSBatchRenderer::RenderCommandBufferPassesImpl(int aiShaderC, CommandBuffer
         BSGraphics_Renderer_ProcessCommandBuffer(&BSGraphics_gRenderer, reinterpret_cast<char**>(apCommandBufferPassesData));
         for (BSRenderPass* ppass = group.pPassHead; ppass; ppass = ppass->pPassGroupNext)
         {
-            if (!ppass->pDeferredOwner)
+            if (!ppass->pCommandBuffer)
                 BSBatchRenderer_RenderPassImmediatelySameTechnique(ppass, abAlphaPassC);
         }
     }
@@ -1740,15 +1740,15 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSBatchRenderer_CacheInfo;
 
-struct Node {
+struct BSSimpleList_unsigned_int {
     uint8_t unk00[8];
-    Node* next;
+    BSSimpleList_unsigned_int* m_pkNext;
 };
 
 struct List {
     uint32_t count;
     uint8_t unk04[4];
-    Node* head;
+    BSSimpleList_unsigned_int* head;
 };
 
 extern "C" void BSBatchRenderer_KillSDM()
@@ -1759,10 +1759,10 @@ extern "C" void BSBatchRenderer_KillSDM()
     }
     if (list->head != nullptr) {
         do {
-            Node* node = list->head;
-            Node* next = node->next;
-            node->next = nullptr;
-            Node* cur = list->head;
+            BSSimpleList_unsigned_int* node = list->head;
+            BSSimpleList_unsigned_int* next = node->m_pkNext;
+            node->m_pkNext = nullptr;
+            BSSimpleList_unsigned_int* cur = list->head;
             if (cur != nullptr) {
                 BSSimpleList_unsigned_int_RemoveAll(cur, 0, 0);
                 if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -1790,15 +1790,15 @@ struct CountedObject {
 // A owning handle holding one pointer at offset 0.
 // src: reasoned name.
 struct ObjectHandle {
-    CountedObject* object;
+    CountedObject* pBatchRenderer;
 };
 
 // Drops the handle's reference and clears it.
 void BSBatchRenderer_GeometryGroup_dtor(ObjectHandle* handle) {
-    CountedObject* object = handle->object;
+    CountedObject* object = handle->pBatchRenderer;
     if (object != nullptr) {
         delete object;
-        handle->object = nullptr;
+        handle->pBatchRenderer = nullptr;
     }
 }
 
@@ -1861,15 +1861,15 @@ public:
 
     __forceinline void ClearShaderPasses(int aiShader)
     {
-        for (PassGroupArray::iterator it = kPassGroups[aiShader].begin(), itEnd = kPassGroups[aiShader].end(); it != itEnd; ++it)
+        for (PassGroupArray::iterator it = RenderPassA[aiShader].begin(), itEnd = RenderPassA[aiShader].end(); it != itEnd; ++it)
             it->pPass = 0;
         ResetRange(aiShader);
     }
 
     __forceinline void ResetRange(unsigned int auiShader)
     {
-        kRanges[auiShader].uiEnd = 0xFFFF;
-        kRanges[auiShader].uiStart = 0xFFFF;
+        kActivePassIndexListA[auiShader].uiEnd = 0xFFFF;
+        kActivePassIndexListA[auiShader].uiStart = 0xFFFF;
     }
 
     __forceinline void ClearRenderPasses(int aiShader)
@@ -1886,9 +1886,9 @@ public:
 
     class GeometryGroup;
 
-    PassGroupArray kPassGroups[NUM_SHADERS];   // +0x008
+    PassGroupArray RenderPassA[NUM_SHADERS];   // +0x008
     char pad140[0x2e0 - 0x140];
-    PassRange kRanges[NUM_SHADERS];            // +0x2e0
+    PassRange kActivePassIndexListA[NUM_SHADERS];            // +0x2e0
 };
 
 struct PersistentPassList
@@ -2014,7 +2014,7 @@ public:
   };
 
   char pad0[0x2E0];
-  BatchLimit limits[13];
+  BatchLimit kActivePassIndexListA[13];
   char pad1[0x350 - 0x2E0 - sizeof(BatchLimit) * 13];
   bool bAutoClearPasses;
 
@@ -2036,8 +2036,8 @@ void BSBatchRenderer::GeometryGroup::Render(bool abAlphaPass) {
       return;
     for (unsigned int i = 0; i < 13; ++i) {
       BSBatchRenderer* renderer = pBatchRenderer;
-      renderer->limits[i].uiMin = 0xFFFF;
-      renderer->limits[i].uiMax = 0xFFFF;
+      renderer->kActivePassIndexListA[i].uiMin = 0xFFFF;
+      renderer->kActivePassIndexListA[i].uiMax = 0xFFFF;
     }
   }
   uiCount = 0;
@@ -2053,7 +2053,7 @@ class BSGeometry;
 
 struct BSBatchRenderer {
     uint8_t pad[0x410];
-    void* fallback;
+    void* pAlphaGroup;
     void RegisterAlphaPass(BSRenderPass* argument);
 };
 
@@ -2066,7 +2066,7 @@ void BSBatchRenderer::RegisterAlphaPass(BSRenderPass* apRenderPass)
     if (BSBatchRenderer_iGroupingAlphas > 0)
         BSBatchRenderer_RegisterGeometryGroupPass(this, apRenderPass, -1, BSBatchRenderer_pCurrentAlphaGroup, 0);
     else
-        BSBatchRenderer_RegisterGeometryGroupPass(this, apRenderPass, -1, fallback, 0);
+        BSBatchRenderer_RegisterGeometryGroupPass(this, apRenderPass, -1, pAlphaGroup, 0);
 }
 }   // namespace ns_BSBatchRenderer_RegisterAlphaPass
 
@@ -2098,9 +2098,9 @@ void BSBatchRenderer::SortGroupingAlphaGroups()
 namespace ns_BSBatchRenderer_GetNextGroupingAlphasGroup {
 struct GeometryGroup
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pBatchRenderer;
+    uint64_t PassList_pHead;
+    uint64_t PassList_pTail;
     uint64_t unk18;
     uint64_t unk20;
 };
@@ -2108,24 +2108,24 @@ struct GeometryGroup
 struct BSBatchRenderer
 {
     uint8_t unk000[0x418];
-    uint32_t count;
-    GeometryGroup* entries;
+    uint32_t uiGroupingAlphasGroupCount;
+    GeometryGroup* pGroupingAlphasGroup;
     GeometryGroup* GetNextGroupingAlphasGroup();
 };
 
 GeometryGroup* BSBatchRenderer::GetNextGroupingAlphasGroup()
 {
-    uint32_t index = count;
+    uint32_t index = uiGroupingAlphasGroupCount;
     if (index < 0x1ff)
     {
         uint32_t next = index + 1;
         uint32_t limit = 0x1ff;
-        count = next;
+        uiGroupingAlphasGroupCount = next;
         if (next < limit)
             limit = next;
         index = limit;
     }
-    return &entries[index - 1];
+    return &pGroupingAlphasGroup[index - 1];
 }
 }   // namespace ns_BSBatchRenderer_GetNextGroupingAlphasGroup
 
@@ -2158,8 +2158,8 @@ public:
     class GeometryGroup {
     public:
         BSBatchRenderer* pBatchRenderer;
-        BSRenderPass* pPassListHead;
-        BSRenderPass* pPassListTail;
+        BSRenderPass* PassList_pHead;
+        BSRenderPass* PassList_pTail;
         float fDepth;
         unsigned int uiCount;
         unsigned char ucFlags;
@@ -2181,7 +2181,7 @@ float BSBatchRenderer::GetNextAlphaDepth(const NiPoint3& arViewDir, float afRadi
     const float fViewX = arViewDir.x;
     const float fViewY = arViewDir.y;
     const float fViewZ = arViewDir.z;
-    BSRenderPass* pPass = pAlphaGroup->pPassListHead;
+    BSRenderPass* pPass = pAlphaGroup->PassList_pHead;
     if (pPass && pPass->pGeometry) {
         // depth of the bound's nearest point along the view direction
         const NiBound& kBound = pPass->pGeometry->kWorldBound;
@@ -2243,7 +2243,7 @@ struct BSGeometry
 struct BSRenderPass
 {
     uint8_t unk00[0x18];
-    BSGeometry* geometry;            // 0x18
+    BSGeometry* pGeometry;            // 0x18
     uint8_t unk20[0x40 - 0x20];
     BSRenderPass* pPassGroupNext;                    // 0x40
     uint32_t uiPassEnum;                      // 0x48
@@ -2253,24 +2253,24 @@ struct BSRenderPass
 struct GeometryGroup
 {
     uint8_t unk00[0x08];
-    BSRenderPass* head;                    // 0x08
+    BSRenderPass* PassList_pHead;                    // 0x08
     BSRenderPass* PassList_pTail;                    // 0x10
     uint8_t unk18[0x1c - 0x18];
     uint32_t uiCount;                      // 0x1c
 
     BSGeometry* FrontGeometry() const
     {
-        return head != NULL ? head->geometry : NULL;
+        return PassList_pHead != NULL ? PassList_pHead->pGeometry : NULL;
     }
 
     void PopFront()
     {
-        if (head != NULL)
+        if (PassList_pHead != NULL)
         {
-            BSRenderPass* front = head;
+            BSRenderPass* front = PassList_pHead;
             --uiCount;
-            head = front->pPassGroupNext;
-            if (head == NULL)
+            PassList_pHead = front->pPassGroupNext;
+            if (PassList_pHead == NULL)
                 PassList_pTail = NULL;
         }
     }
@@ -2287,7 +2287,7 @@ struct LayerSlot
 struct BSBatchRenderer
 {
     uint8_t unk000[0x2e0];
-    LayerSlot slots[13];                 // 0x2e0
+    LayerSlot kActivePassIndexListA[13];                 // 0x2e0
     uint8_t unk348[0x350 - 0x348];
     bool bAutoClearPasses;                         // 0x350
 };
@@ -2298,15 +2298,15 @@ struct PersistentPassList
 };
 
 // A pending layer, sorted by distance.
-struct PendingLayer
+struct BSBatchRenderer_GeometryGroup
 {
-    BSBatchRenderer* owner;                   // 0x00
+    BSBatchRenderer* pBatchRenderer;                   // 0x00
     PersistentPassList handle;                  // 0x08
     uint8_t unk10[0x18 - 0x10];
-    float distance;                      // 0x18
-    uint32_t unk1c;                      // 0x1c
-    uint8_t flags;                       // 0x20
-    uint8_t mode;                        // 0x21
+    float fDepth;                      // 0x18
+    uint32_t uiCount;                      // 0x1c
+    uint8_t ucFlags;                       // 0x20
+    uint8_t ucGroup;                        // 0x21
     uint8_t unk22[0x28 - 0x22];
 };
 
@@ -2314,9 +2314,9 @@ struct PendingLayer
 struct LayeredDrawPass
 {
     uint8_t unk000[0x410];
-    GeometryGroup* queue;                    // 0x410
-    uint32_t pendingCount;               // 0x418
-    PendingLayer* pending;               // 0x420
+    GeometryGroup* pAlphaGroup;                    // 0x410
+    uint32_t uiGroupingAlphasGroupCount;               // 0x418
+    BSBatchRenderer_GeometryGroup* pGroupingAlphasGroup;               // 0x420
 };
 
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
@@ -2374,56 +2374,56 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& arVi
     float distance = 0.0f;
     bool drewAny = true;
     afStopDepth += real_ba83126f;
-    BSGeometry* front = pass->queue->FrontGeometry();
+    BSGeometry* front = pass->pAlphaGroup->FrontGeometry();
 
-    while ((front != NULL || pass->pendingCount > 0) && drewAny)
+    while ((front != NULL || pass->uiGroupingAlphasGroupCount > 0) && drewAny)
     {
         drewAny = false;
-        GeometryGroup* queue = pass->queue;
-        BSRenderPass* draw = queue->uiCount > 0 ? queue->head : NULL;
+        GeometryGroup* queue = pass->pAlphaGroup;
+        BSRenderPass* draw = queue->uiCount > 0 ? queue->PassList_pHead : NULL;
         if (draw != NULL)
         {
-            const BSGeometry* geometry = draw->geometry;
+            const BSGeometry* geometry = draw->pGeometry;
             distance = arViewDir.Dot(geometry->m_kWorldBound.m_kCenter) - afRadiusMultiplier * geometry->m_kWorldBound.m_fRadius;
         }
 
-        for (; pass->pendingCount > 0; --pass->pendingCount)
+        for (; pass->uiGroupingAlphasGroupCount > 0; --pass->uiGroupingAlphasGroupCount)
         {
-            PendingLayer& layer = pass->pending[pass->pendingCount - 1];
-            if (!(layer.distance > distance) && draw != NULL)
+            BSBatchRenderer_GeometryGroup& layer = pass->pGroupingAlphasGroup[pass->uiGroupingAlphasGroupCount - 1];
+            if (!(layer.fDepth > distance) && draw != NULL)
                 break;
-            if (!(layer.distance >= afStopDepth))
+            if (!(layer.fDepth >= afStopDepth))
                 break;
 
-            if ((layer.flags & 1) > 0)
+            if ((layer.ucFlags & 1) > 0)
             {
                 if (layer.handle.pHead != NULL)
                     BSBatchRenderer_RenderPersistentPassListImpl(&layer.handle, true);
             }
-            else if (layer.owner != NULL)
+            else if (layer.pBatchRenderer != NULL)
             {
                 for (uint32_t slot = 0; slot < 13; ++slot)
-                    BSBatchRenderer_RenderBatches(layer.owner, slot, 0, layer.mode);
+                    BSBatchRenderer_RenderBatches(layer.pBatchRenderer, slot, 0, layer.ucGroup);
             }
 
-            if (layer.owner != NULL)
+            if (layer.pBatchRenderer != NULL)
             {
-                if (!layer.owner->bAutoClearPasses)
+                if (!layer.pBatchRenderer->bAutoClearPasses)
                     continue;
                 for (uint32_t slot = 0; slot < 13; ++slot)
                 {
-                    BSBatchRenderer* owner = layer.owner;
-                    owner->slots[slot].second = 0xffff;
-                    owner->slots[slot].first = 0xffff;
+                    BSBatchRenderer* owner = layer.pBatchRenderer;
+                    owner->kActivePassIndexListA[slot].second = 0xffff;
+                    owner->kActivePassIndexListA[slot].first = 0xffff;
                 }
             }
-            layer.unk1c = 0;
+            layer.uiCount = 0;
         }
 
         if (draw == NULL || !(distance >= afStopDepth))
             continue;
 
-        DrawableObject* object = draw->geometry->object;
+        DrawableObject* object = draw->pGeometry->object;
         if (object != NULL
             && (object->vfn02() != &BSEffectShaderProperty_ms_RTTI || (BSShaderManager_usRenderMode != 0x12 && BSShaderManager_usRenderMode != 0x25)))
         {
@@ -2453,8 +2453,8 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& arVi
         }
 
         drewAny = true;
-        pass->queue->PopFront();
-        front = pass->queue->FrontGeometry();
+        pass->pAlphaGroup->PopFront();
+        front = pass->pAlphaGroup->FrontGeometry();
     }
 }
 }   // namespace ns_BSBatchRenderer_RenderNextAlpha
@@ -2542,15 +2542,15 @@ struct BSRenderPass
     unsigned int uiPassEnum;
 };
 
-struct HashBucket
+struct BSBatchRenderer_PassGroup
 {
-    BSRenderPass* head;
+    BSRenderPass* pPassHead;
     void* unk08;
 };
 
 struct HashTable
 {
-    HashBucket* buckets;
+    BSBatchRenderer_PassGroup* buckets;
     void* m_next;
     void* m_meta;
 };
@@ -2563,7 +2563,7 @@ struct BSBatchRenderer
     HashTable tables[1];
 
     void BSBatchRenderer_AddToPassMap(unsigned int* slot, int tableIndex, unsigned int key);
-    void BSBatchRenderer_UpdateCommandBufferPasses(int index, unsigned int key, void* data, HashBucket* bucket);
+    void BSBatchRenderer_UpdateCommandBufferPasses(int index, unsigned int key, void* data, BSBatchRenderer_PassGroup* bucket);
     void BSBatchRenderer_RegisterPassImpl(BSRenderPass* item);
 };
 
@@ -2578,9 +2578,9 @@ void BSBatchRenderer::BSBatchRenderer_RegisterPassImpl(BSRenderPass* apRenderPas
     {
         BSBatchRenderer_UpdateCommandBufferPasses(-1, apRenderPass->uiPassEnum, apRenderPass->pCommandBuffer, &tables[apRenderPass->pShader->iShaderType].buckets[uigroupIndex]);
     }
-    HashBucket* bucket = &tables[apRenderPass->pShader->iShaderType].buckets[uigroupIndex];
-    apRenderPass->pPassGroupNext = bucket->head;
-    bucket->head = apRenderPass;
+    BSBatchRenderer_PassGroup* bucket = &tables[apRenderPass->pShader->iShaderType].buckets[uigroupIndex];
+    apRenderPass->pPassGroupNext = bucket->pPassHead;
+    bucket->pPassHead = apRenderPass;
 }
 }   // namespace ns_BSBatchRenderer_RegisterPassImpl
 
@@ -2677,10 +2677,10 @@ public:
     // Command slots followed by the write cursor and frame stamp.
     struct CommandBufferPassesData
     {
-        char* apUnknown00[8192];          // meaning unknown; buffer of command pointers used below
-        char** ppUnknown10000;            // meaning unknown
-        uint64_t uiUnknown10008;          // meaning unknown
-        unsigned int uiUnknown10010;      // meaning unknown
+        char* pBuffer[8192];          // meaning unknown; buffer of command pointers used below
+        char** pCurrentBuffer;            // meaning unknown
+        uint64_t pNext;          // meaning unknown
+        unsigned int uiFrame;      // meaning unknown
     };
 
     struct CommandBufferPassesDataEntry
@@ -2730,10 +2730,10 @@ void BSBatchRenderer::UpdateCommandBufferPasses(unsigned int auiGroup, unsigned 
             pData = AllocateCommandBufferPassesData(usIndex);
         else
         {
-            if (pData->uiUnknown10010 != BSGraphics_gState_uiFrameCount)
+            if (pData->uiFrame != BSGraphics_gState_uiFrameCount)
             {
-                pData->ppUnknown10000 = pData->apUnknown00;
-                pData->uiUnknown10010 = BSGraphics_gState_uiFrameCount;
+                pData->pCurrentBuffer = pData->pBuffer;
+                pData->uiFrame = BSGraphics_gState_uiFrameCount;
             }
         }
     }
@@ -2765,10 +2765,10 @@ void BSBatchRenderer::UpdateCommandBufferPasses(unsigned int auiGroup, unsigned 
 
         if (pData)
         {
-            if (pData->uiUnknown10010 != BSGraphics_gState_uiFrameCount)
+            if (pData->uiFrame != BSGraphics_gState_uiFrameCount)
             {
-                pData->ppUnknown10000 = pData->apUnknown00;
-                pData->uiUnknown10010 = BSGraphics_gState_uiFrameCount;
+                pData->pCurrentBuffer = pData->pBuffer;
+                pData->uiFrame = BSGraphics_gState_uiFrameCount;
             }
         }
         else
@@ -2788,10 +2788,10 @@ void BSBatchRenderer::UpdateCommandBufferPasses(unsigned int auiGroup, unsigned 
             apPassGroup->usCommandBufferPasses = static_cast<unsigned short>(uiIndex);
     }
 
-    if (pData->ppUnknown10000 != &pData->apUnknown00[8192])
+    if (pData->pCurrentBuffer != &pData->pBuffer[8192])
     {
-        *pData->ppUnknown10000 = apCommandBuffer;
-        ++pData->ppUnknown10000;
+        *pData->pCurrentBuffer = apCommandBuffer;
+        ++pData->pCurrentBuffer;
     }
     else
     {
@@ -2835,7 +2835,7 @@ struct PassesDataArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // src: PDB 1.10.155
-struct SmallIndexScatterTable {
+struct BSTSmallIndexScatterTable {
     uint8_t gap0;
     uint32_t* volatile pTableA;
     uint32_t uiSize;
@@ -2852,7 +2852,7 @@ class GeometryGroup;  // src: PDB 1.10.155
 struct BSBatchRenderer {
     void* vftable;
     PassGroupArray RenderPassA[13];
-    SmallIndexScatterTable RenderPassMap[13];
+    BSTSmallIndexScatterTable RenderPassMap[13];
     uint32_t kActivePassIndexListA[13][2];
     uint32_t uiCurrentFirstPass;
     uint32_t uiCurrentLastPass;
@@ -2862,7 +2862,7 @@ struct BSBatchRenderer {
     uint32_t uiGroupingAlphasGroupCount;
     GeometryGroup* pGroupingAlphasGroup;
     PassesDataArray CommandBufferPassesA;
-    SmallIndexScatterTable CommandBufferPasses;
+    BSTSmallIndexScatterTable CommandBufferPasses;
     CommandBufferPassesData* pBufferPassesCurr;
     CommandBufferPassesData* pBufferPassesHead;
     CommandBufferPassesData** ppBufferPassesTail;
@@ -2881,7 +2881,7 @@ CommandBufferPassesData* BSBatchRenderer::GetCommandBufferPasses(uint32_t auiGro
         if (passIndex != 0xFFFFu)
             return ((PassesDataEntry*)this->CommandBufferPassesA.data)[passIndex].pData;
     } else {
-        const SmallIndexScatterTable& map = this->CommandBufferPasses;
+        const BSTSmallIndexScatterTable& map = this->CommandBufferPasses;
         int entry = (int)map.pTableA[(auiGroup + auiPassEnum) & map.uiMask];
         if (((uint32_t)entry & 0xFFFF0000u) != 0xFFFF0000u) {
             unsigned __int64 key = ((unsigned __int64)auiGroup << 32) | auiPassEnum;
@@ -2926,57 +2926,57 @@ protected:
 
 class BSBatchRenderer {
     struct CommandBufferPassesData {
-        CommandBufferPassesData() : writePosition(commands), next(0), lastFrame(BSGraphics_gState_uiFrameCount) {}
+        CommandBufferPassesData() : pCurrentBuffer(pBuffer), pNext(0), uiFrame(BSGraphics_gState_uiFrameCount) {}
 
-        char commands[0x10000];
-        char* writePosition;
-        CommandBufferPassesData* next;
-        unsigned lastFrame;
-        unsigned entryIndex;
+        char pBuffer[0x10000];
+        char* pCurrentBuffer;
+        CommandBufferPassesData* pNext;
+        unsigned uiFrame;
+        unsigned OwnerIndex;
     };
 
     struct CommandBufferPassesDataEntry {
-        CommandBufferPassesData* data;
-        uint64_t key;
+        CommandBufferPassesData* pData;
+        uint64_t uiGroupAndPass;
     };
 
     CommandBufferPassesData* AllocateCommandBufferPassesData(unsigned entryIndex);
 
     char unknownRendererState[0x428];
-    CommandBufferPassesDataEntry* passesByIndex;
+    CommandBufferPassesDataEntry* CommandBufferPassesA_pBuffer;
     char unknownPassIndexState[0x30];
-    CommandBufferPassesData* reuseCursor;
-    CommandBufferPassesData* ownedHead;
-    CommandBufferPassesData** ownedTailLink;
-    unsigned allocationFrame;
+    CommandBufferPassesData* pBufferPassesCurr;
+    CommandBufferPassesData* pBufferPassesHead;
+    CommandBufferPassesData** ppBufferPassesTail;
+    unsigned BufferPassesCurrAllocFrame;
 };
 
 // src: PC_PDB_2019 0x142881e70
 BSBatchRenderer::CommandBufferPassesData* BSBatchRenderer::AllocateCommandBufferPassesData(unsigned aOwnerIndex)
 {
-    if (allocationFrame != BSGraphics_gState_uiFrameCount) {
-        allocationFrame = BSGraphics_gState_uiFrameCount;
-        reuseCursor = ownedHead;
+    if (BufferPassesCurrAllocFrame != BSGraphics_gState_uiFrameCount) {
+        BufferPassesCurrAllocFrame = BSGraphics_gState_uiFrameCount;
+        pBufferPassesCurr = pBufferPassesHead;
     }
 
-    CommandBufferPassesData* data = reuseCursor;
-    while (data && data->lastFrame == BSGraphics_gState_uiFrameCount)
-        data = data->next;
+    CommandBufferPassesData* data = pBufferPassesCurr;
+    while (data && data->uiFrame == BSGraphics_gState_uiFrameCount)
+        data = data->pNext;
 
     if (data) {
-        reuseCursor = data->next;
-        data->writePosition = data->commands;
-        data->lastFrame = BSGraphics_gState_uiFrameCount;
-        passesByIndex[data->entryIndex].data = 0;
+        pBufferPassesCurr = data->pNext;
+        data->pCurrentBuffer = data->pBuffer;
+        data->uiFrame = BSGraphics_gState_uiFrameCount;
+        CommandBufferPassesA_pBuffer[data->OwnerIndex].pData = 0;
     } else {
         void* storage = MemoryManager::GetSingleton()->Allocate(sizeof(CommandBufferPassesData), 0, false);
         data = storage ? new (storage) CommandBufferPassesData() : 0;
-        *ownedTailLink = data;
-        ownedTailLink = &data->next;
+        *ppBufferPassesTail = data;
+        ppBufferPassesTail = &data->pNext;
     }
 
-    data->entryIndex = aOwnerIndex;
-    passesByIndex[aOwnerIndex].data = data;
+    data->OwnerIndex = aOwnerIndex;
+    CommandBufferPassesA_pBuffer[aOwnerIndex].pData = data;
     return data;
 }
 }   // namespace ns_BSBatchRenderer_AllocateCommandBufferPassesData
@@ -3140,26 +3140,26 @@ namespace BSGraphics {
 }
 class BSGeometrySegmentData {
 public:
-    struct DrawRange { unsigned int startIndex, triangleCount; };
+    struct DrawRange { unsigned int uiStartIndex, uiNumPrimitives; };
     unsigned char unk000[0x20];
-    DrawRange* ranges;
+    DrawRange* pSegmentDrawData;
     unsigned char rangeCount;
     unsigned char unk029[0xb];
-    unsigned int totalTriangles;
+    unsigned int uiTotalNumPrimitives;
     unsigned char unk038[5];
-    bool drawWhole;
+    bool bIgnoreSegments;
     void GetDrawRange(unsigned int i, unsigned int& startIndex, unsigned int& numPrims) const
     {
-        if (drawWhole) {
+        if (bIgnoreSegments) {
             startIndex = 0;
-            numPrims = totalTriangles;
+            numPrims = uiTotalNumPrimitives;
         } else {
-            startIndex = ranges[i].startIndex;
-            numPrims = ranges[i].triangleCount;
+            startIndex = pSegmentDrawData[i].uiStartIndex;
+            numPrims = pSegmentDrawData[i].uiNumPrimitives;
         }
     }
     unsigned char GetDrawCount() const {
-        if (drawWhole && totalTriangles > 0)
+        if (bIgnoreSegments && uiTotalNumPrimitives > 0)
             return 1;
         return rangeCount;
     }
@@ -3731,52 +3731,52 @@ private:
     bool BaseInsert(unsigned int index, const Container& container);
 
     uint64_t unk00;
-    uint32_t* table;
-    uint32_t size;
-    uint32_t mask;
-    uint32_t freeCount;
-    uint32_t freeCursor;
+    uint32_t* pTableA;
+    uint32_t uiSize;
+    uint32_t uiMask;
+    uint32_t uiAvail;
+    uint32_t uiLastFree;
 };
 
 // src: PC_PDB_2019 0x142882c60
 template <class Traits>
 bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const Container& arContainer)
 {
-    uint32_t hash = Access::GetHash(arContainer, auiIndex) & mask;
-    uint32_t& home = table[hash];
+    uint32_t hash = Access::GetHash(arContainer, auiIndex) & uiMask;
+    uint32_t& home = pTableA[hash];
     if (home == kEmpty)
     {
         home = (auiIndex << 16) | kEndOfChain;
-        --freeCount;
+        --uiAvail;
         return true;
     }
 
-    if (freeCount != 0)
+    if (uiAvail != 0)
     {
         do
         {
-            freeCursor = (freeCursor - 1) & mask;
-        } while (table[freeCursor] != kEmpty);
+            uiLastFree = (uiLastFree - 1) & uiMask;
+        } while (pTableA[uiLastFree] != kEmpty);
 
-        uint32_t slot = freeCursor;
+        uint32_t slot = uiLastFree;
 
         uint32_t occupant = home;
-        uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & mask;
+        uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & uiMask;
         if (occupantHash == hash)
         {
-            table[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
-            table[hash] = (table[hash] & 0xFFFF0000) | slot;
+            pTableA[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
+            pTableA[hash] = (pTableA[hash] & 0xFFFF0000) | slot;
         }
         else
         {
             uint32_t prev = occupantHash;
-            for (uint32_t next = static_cast<uint16_t>(table[prev]); next != hash; next = static_cast<uint16_t>(table[prev]))
+            for (uint32_t next = static_cast<uint16_t>(pTableA[prev]); next != hash; next = static_cast<uint16_t>(pTableA[prev]))
                 prev = next;
-            table[slot] = occupant;
-            table[prev] = (table[prev] & 0xFFFF0000) | slot;
-            table[hash] = (auiIndex << 16) | kEndOfChain;
+            pTableA[slot] = occupant;
+            pTableA[prev] = (pTableA[prev] & 0xFFFF0000) | slot;
+            pTableA[hash] = (auiIndex << 16) | kEndOfChain;
         }
-        --freeCount;
+        --uiAvail;
         return true;
     }
     return false;
@@ -3840,52 +3840,52 @@ private:
     bool BaseInsert(unsigned int index, const Container& container);
 
     uint64_t unk00;
-    uint32_t* table;
-    uint32_t size;
-    uint32_t mask;
-    uint32_t freeCount;
-    uint32_t freeCursor;
+    uint32_t* pTableA;
+    uint32_t uiSize;
+    uint32_t uiMask;
+    uint32_t uiAvail;
+    uint32_t uiLastFree;
 };
 
 // src: PC_PDB_2019 0x142882db0
 template <class Traits>
 bool BSTSmallIndexScatterTable<Traits>::BaseInsert(unsigned int auiIndex, const Container& arContainer)
 {
-    uint32_t hash = Access::GetHash(arContainer, auiIndex) & mask;
-    uint32_t& home = table[hash];
+    uint32_t hash = Access::GetHash(arContainer, auiIndex) & uiMask;
+    uint32_t& home = pTableA[hash];
     if (home == kEmpty)
     {
         home = (auiIndex << 16) | kEndOfChain;
-        --freeCount;
+        --uiAvail;
         return true;
     }
 
-    if (freeCount != 0)
+    if (uiAvail != 0)
     {
         do
         {
-            freeCursor = (freeCursor - 1) & mask;
-        } while (table[freeCursor] != kEmpty);
+            uiLastFree = (uiLastFree - 1) & uiMask;
+        } while (pTableA[uiLastFree] != kEmpty);
 
-        uint32_t slot = freeCursor;
+        uint32_t slot = uiLastFree;
 
         uint32_t occupant = home;
-        uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & mask;
+        uint32_t occupantHash = Access::GetHash(arContainer, occupant >> 16) & uiMask;
         if (occupantHash == hash)
         {
-            table[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
-            table[hash] = (table[hash] & 0xFFFF0000) | slot;
+            pTableA[slot] = (auiIndex << 16) | (occupant & 0xFFFF);
+            pTableA[hash] = (pTableA[hash] & 0xFFFF0000) | slot;
         }
         else
         {
             uint32_t prev = occupantHash;
-            for (uint32_t next = static_cast<uint16_t>(table[prev]); next != hash; next = static_cast<uint16_t>(table[prev]))
+            for (uint32_t next = static_cast<uint16_t>(pTableA[prev]); next != hash; next = static_cast<uint16_t>(pTableA[prev]))
                 prev = next;
-            table[slot] = occupant;
-            table[prev] = (table[prev] & 0xFFFF0000) | slot;
-            table[hash] = (auiIndex << 16) | kEndOfChain;
+            pTableA[slot] = occupant;
+            pTableA[prev] = (pTableA[prev] & 0xFFFF0000) | slot;
+            pTableA[hash] = (auiIndex << 16) | kEndOfChain;
         }
-        --freeCount;
+        --uiAvail;
         return true;
     }
     return false;
@@ -3944,37 +3944,37 @@ extern unsigned char BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 void BSTSmallIndexScatterTableUtil_DeleteTable(unsigned char* pointer);
 void BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(unsigned char* pointer, int32_t count);
 
-struct Object
+struct BSTSmallIndexScatterTable
 {
     uint8_t unknown000[0x8];
-    unsigned char* unknown008;
-    int32_t unknown010;
-    int32_t unknown014;
-    int32_t unknown018;
-    int32_t unknown01c;
+    unsigned char* pTableA;
+    int32_t uiSize;
+    int32_t uiMask;
+    int32_t uiAvail;
+    int32_t uiLastFree;
 };
 
-void BSTSmallIndexScatterTable_Clear_BSBatchRenderer(Object* object, bool abFreeMemory)
+void BSTSmallIndexScatterTable_Clear_BSBatchRenderer(BSTSmallIndexScatterTable* object, bool abFreeMemory)
 {
-    unsigned char* pointer = object->unknown008;
+    unsigned char* pointer = object->pTableA;
     if (pointer == BSTSmallIndexScatterTableUtil_uiInvalidTableA)
         return;
 
     if (abFreeMemory)
     {
         BSTSmallIndexScatterTableUtil_DeleteTable(pointer);
-        object->unknown008 = BSTSmallIndexScatterTableUtil_uiInvalidTableA;
-        object->unknown014 = 1;
-        object->unknown010 = 2;
-        object->unknown018 = 0;
-        object->unknown01c = 1;
+        object->pTableA = BSTSmallIndexScatterTableUtil_uiInvalidTableA;
+        object->uiMask = 1;
+        object->uiSize = 2;
+        object->uiAvail = 0;
+        object->uiLastFree = 1;
         return;
     }
 
-    BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(pointer, object->unknown010);
-    int32_t value = object->unknown010;
-    object->unknown018 = value;
-    object->unknown01c = value - 1;
+    BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(pointer, object->uiSize);
+    int32_t value = object->uiSize;
+    object->uiAvail = value;
+    object->uiLastFree = value - 1;
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Clear_BSBatchRenderer
 
@@ -3985,7 +3985,7 @@ extern "C" void BSRenderPass_operator_delete(void* self, uint32_t a);
 
 struct Node {
     uint8_t unk00[0x40];
-    Node* next;
+    Node* pPassGroupNext;
 };
 
 extern "C" void BSBatchRenderer_PassGroup_Clear(Node** self, uint32_t abReportNotEmpty, bool abFreePasses)
@@ -3994,7 +3994,7 @@ extern "C" void BSBatchRenderer_PassGroup_Clear(Node** self, uint32_t abReportNo
         Node* node = *self;
         if (node != nullptr) {
             do {
-                Node* next = node->next;
+                Node* next = node->pPassGroupNext;
                 BSRenderPass_dtor(node);
                 BSRenderPass_operator_delete(node, 0x58);
                 node = next;
@@ -4013,27 +4013,27 @@ extern "C" void BSBatchRenderer_PassGroup_Clear(Node** self, uint32_t abReportNo
 namespace ns_BSTSmallIndexScatterTable_Insert_CommandBufferPassesDataEntry {
 class IndexedHashEntries;
 
-struct IndexHashTable {
+struct BSTSmallIndexScatterTable {
     void* unknown00;
-    int32_t* buckets;
-    uint32_t size;
-    uint32_t mask;
-    uint32_t capacity;
+    int32_t* pTableA;
+    uint32_t uiSize;
+    uint32_t uiMask;
+    uint32_t uiAvail;
 };
 
 extern int32_t BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 
 int32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t capacity);
-bool BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries);
-void BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(IndexHashTable* table, const IndexedHashEntries* entries);
+bool BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(BSTSmallIndexScatterTable* table, uint32_t index, const IndexedHashEntries* entries);
+void BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
-    if (table->buckets == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
+    if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
-        table->capacity = 2;
-        table->buckets = buckets;
+        table->uiAvail = 2;
+        table->pTableA = buckets;
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
         if (inserted) {
@@ -4050,27 +4050,27 @@ bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t auiIndex, const I
 namespace ns_BSTSmallIndexScatterTable_Insert_PassGroup {
 class IndexedHashEntries;
 
-struct IndexHashTable {
+struct BSTSmallIndexScatterTable {
     void* unknown00;
-    int32_t* buckets;
-    uint32_t size;
-    uint32_t mask;
-    uint32_t capacity;
+    int32_t* pTableA;
+    uint32_t uiSize;
+    uint32_t uiMask;
+    uint32_t uiAvail;
 };
 
 extern int32_t BSTSmallIndexScatterTableUtil_uiInvalidTableA[];
 
 int32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t capacity);
-bool BSTSmallIndexScatterTable_BaseInsert_PassGroup(IndexHashTable* table, uint32_t index, const IndexedHashEntries* entries);
-void BSTSmallIndexScatterTable_Resize_PassGroup(IndexHashTable* table, const IndexedHashEntries* entries);
+bool BSTSmallIndexScatterTable_BaseInsert_PassGroup(BSTSmallIndexScatterTable* table, uint32_t index, const IndexedHashEntries* entries);
+void BSTSmallIndexScatterTable_Resize_PassGroup(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(IndexHashTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
-    if (table->buckets == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
+    if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
-        table->capacity = 2;
-        table->buckets = buckets;
+        table->uiAvail = 2;
+        table->pTableA = buckets;
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
         if (inserted) {
@@ -4089,37 +4089,37 @@ extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
-struct Node;
-typedef void (*NodeCallback)(Node* node, void* arg);
+struct BSSimpleList_unsigned_int;
+typedef void (*NodeCallback)(BSSimpleList_unsigned_int* node, void* arg);
 
-struct Node
+struct BSSimpleList_unsigned_int
 {
-    uint32_t count;             // 0x00
+    uint32_t m_item;             // 0x00
     uint32_t pad04;
-    Node* head;       // 0x08
+    BSSimpleList_unsigned_int* m_pkNext;       // 0x08
 
     void BSSimpleList_unsigned_int_RemoveAll(NodeCallback callback, void* arg);
 };
 
-void Node::BSSimpleList_unsigned_int_RemoveAll(NodeCallback apDeallocateFn, void* apArg)
+void BSSimpleList_unsigned_int::BSSimpleList_unsigned_int_RemoveAll(NodeCallback apDeallocateFn, void* apArg)
 {
-    while (head)
+    while (m_pkNext)
     {
-        Node* pkSave = head->head;
-        head->head = 0;
+        BSSimpleList_unsigned_int* pkSave = m_pkNext->m_pkNext;
+        m_pkNext->m_pkNext = 0;
         if (apDeallocateFn)
-            apDeallocateFn(head, apArg);
-        else if (head)
+            apDeallocateFn(m_pkNext, apArg);
+        else if (m_pkNext)
         {
-            Node* node = head;
+            BSSimpleList_unsigned_int* node = m_pkNext;
             node->BSSimpleList_unsigned_int_RemoveAll(0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(node, false);
         }
-        head = pkSave;
+        m_pkNext = pkSave;
     }
-    count = 0;
+    m_item = 0;
 }
 }   // namespace ns_BSSimpleList_unsigned_int_RemoveAll
 

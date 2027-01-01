@@ -53,7 +53,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x48];
-    void* m48; // +0x48
+    void* m_unscaledAnimationSkeleton; // +0x48
 };
 
 struct HkReferencedObject
@@ -105,12 +105,12 @@ void hkbCharacterSetup_setUnscaledSkeleton(Object* apArg1, void* apArg2)
     {
         HkAddReference(apArg2);
     }
-    if (apArg1->m48 != 0)
+    if (apArg1->m_unscaledAnimationSkeleton != 0)
     {
-        auto t1 = apArg1->m48;
+        auto t1 = apArg1->m_unscaledAnimationSkeleton;
         HkRemoveReference(t1);
     }
-    apArg1->m48 = apArg2;
+    apArg1->m_unscaledAnimationSkeleton = apArg2;
 }
 
 // @f4 0x1418794b0  Havok/behavior/behavior/character/hkbCharacterSetup.cpp:78
@@ -316,7 +316,7 @@ struct hkRefPtr_hkxMaterial
     hkxMaterial* m_pntr;
 };
 
-struct hkArray_hkRefPtr_hkxMaterial
+struct hkArray_hkRefPtr_hkaSkeletonMapper
 {
     enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
@@ -327,7 +327,7 @@ struct hkArray_hkRefPtr_hkxMaterial
     int m_capacityAndFlags;         // 0x0C
 };
 
-void hkArray_hkRefPtr_hkxMaterial::hkArray_hkRefPtr_hkaSkeletonMapper_hkContainerHeapAllocator_dtor()
+void hkArray_hkRefPtr_hkaSkeletonMapper::hkArray_hkRefPtr_hkaSkeletonMapper_hkContainerHeapAllocator_dtor()
 {
     hkRefPtr_hkxMaterial* data = m_data;
     for (int i = m_size - 1; i >= 0; --i)

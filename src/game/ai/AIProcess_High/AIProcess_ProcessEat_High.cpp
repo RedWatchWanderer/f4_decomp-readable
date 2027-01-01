@@ -123,13 +123,13 @@ struct ObjectstoAcquire {
 extern void BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear(BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> *self, bool abFreeMemory);
 
 struct EvaluateForAcquire_Results {
-  EvaluateForAcquire_Results() : pActor(0), pReserved(0), eObjectType(0), pObject(0), pKeyword(0) {}
+  EvaluateForAcquire_Results() : pActor(0), pProcess(0), eFormType(0), pObjecttoAcquire(0), pFactionToAcquire(0) {}
   ~EvaluateForAcquire_Results() { BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear(&objects, true); }
   Actor *pActor;
-  AIProcess* pReserved;
-  int eObjectType;
-  TESForm *pObject;
-  TESForm *pKeyword;
+  AIProcess* pProcess;
+  int eFormType;
+  TESForm *pObjecttoAcquire;
+  TESForm *pFactionToAcquire;
   BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> objects;
 };
 
@@ -359,7 +359,7 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
           facquireDist = fAIAcquireObjectDistance.uValue.f;
         EvaluateForAcquire_Results results;
         results.pActor = apActor;
-        results.eObjectType = PACKAGE_OBJECT_FOOD;
+        results.eFormType = PACKAGE_OBJECT_FOOD;
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(pCell, pointB, facquireDist, pointB, facquireDist,
                                                   AIProcessPriv::EvaluateReferenceforAcquire,
                                                   reinterpret_cast<__int64>(&results));

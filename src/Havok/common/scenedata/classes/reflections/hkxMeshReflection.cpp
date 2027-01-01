@@ -229,7 +229,7 @@ struct UserChannelInfo
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
-    unsigned char m28; // +0x28
+    void* m_className; // +0x28
 };
 
 void hkStringPtr_dtor(void*);
@@ -237,7 +237,7 @@ void hkxAttributeHolder_dtor(void*);
 
 void hkxMesh_UserChannelInfo_dtor(UserChannelInfo* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m28);
+    hkStringPtr_dtor(&apArg1->m_className);
     hkStringPtr_dtor(&apArg1->m20);
     hkxAttributeHolder_dtor(apArg1);
 }
@@ -335,7 +335,7 @@ struct UserChannelInfo
     uint8_t padc[0x14];
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
-    unsigned char m28; // +0x28
+    void* m_className; // +0x28
 };
 
 struct Object2
@@ -358,7 +358,7 @@ extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
 void* hkxMesh_UserChannelInfo_scalar_deleting_dtor(UserChannelInfo* apArg1, int apArg2)
 {
-    hkStringPtr_dtor(&apArg1->m28);
+    hkStringPtr_dtor(&apArg1->m_className);
     hkStringPtr_dtor(&apArg1->m20);
     hkxAttributeHolder_dtor(apArg1);
     if ((apArg2 & 1) != 0)

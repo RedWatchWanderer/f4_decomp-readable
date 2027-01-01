@@ -154,7 +154,7 @@ struct Arg2 {
 
 struct Host {
     uint64_t unk00[10];
-    uint64_t unk50;
+    uint64_t m_kModifierName;
 };
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
@@ -167,7 +167,7 @@ bool NiPSysFieldMaxDistanceCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTa
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
-        if (item && item->unk10 == self->unk50) {
+        if (item && item->unk10 == self->m_kModifierName) {
             for (RTTI* r = item->GetRTTI(); r; r = r->base) {
                 if (r == (RTTI*)NiPSysFieldModifier_ms_RTTI) {
                     return true;
@@ -191,13 +191,13 @@ struct Object
     void NiPSysFieldMaxDistanceCtlr_GetTargetFloatValue(uint32_t* fValue) const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* m_pkModifier; // 0x58
 };
 
 // Copies the inner object's value out.
 void Object::NiPSysFieldMaxDistanceCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *fValue = inner->value;
+    *fValue = m_pkModifier->value;
 }
 
 // @f4 0x141c72690  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:53
@@ -298,17 +298,17 @@ const NiRTTI* NiPSysFieldMaxDistanceCtlr::GetRTTI() const
 // Stand-in for the object whose tracked value and its square are cached.
 // src: reasoned from the accessed field offsets (0x44 / 0x48).
 struct ValueCache {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk00, unk08, m_kName, unk18, m_pkTarget, unk28, m_pkFieldObj, unk38;
     uint32_t unk40;   // +0x40
-    float value;      // +0x44: last assigned value
-    float squared;    // +0x48: square of the last value
+    float m_fMaxDistance;      // +0x44: last assigned value
+    float m_fMaxDistanceSqr;    // +0x48: square of the last value
 };
 
 // Stores the value and caches its square.  src: NiPSysFieldModifier_SetMaxDistance (address).
 void NiPSysFieldModifier_SetMaxDistance(ValueCache* self, float fMaxDistance)
 {
-    self->value = fMaxDistance;
-    self->squared = fMaxDistance * fMaxDistance;
+    self->m_fMaxDistance = fMaxDistance;
+    self->m_fMaxDistanceSqr = fMaxDistance * fMaxDistance;
 }
 
 // @f4 0x142af36a0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:20

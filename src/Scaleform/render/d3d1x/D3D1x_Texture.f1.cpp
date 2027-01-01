@@ -29,8 +29,8 @@ private:
         unsigned long Width;
         unsigned long Height;
     } Size;
-    ID3D11Texture2D* pTexture;
-    ID3D11DepthStencilView* pView;
+    ID3D11Texture2D* pDepthStencilSurface;
+    ID3D11DepthStencilView* pDepthStencilSurfaceView;
 };
 static_assert(sizeof(DepthStencilSurface) == 0x48, "depth stencil surface allocation size");
 
@@ -50,8 +50,8 @@ bool DepthStencilSurface::Initialize() {
     desc.Usage = D3D11_USAGE_DEFAULT;
 
     // The surface owns any texture returned by the device, even if view creation fails.
-    if (SUCCEEDED(manager->pDevice->CreateTexture2D(&desc, nullptr, &pTexture)) &&
-        SUCCEEDED(manager->pDevice->CreateDepthStencilView(pTexture, nullptr, &pView))) {
+    if (SUCCEEDED(manager->pDevice->CreateTexture2D(&desc, nullptr, &pDepthStencilSurface)) &&
+        SUCCEEDED(manager->pDevice->CreateDepthStencilView(pDepthStencilSurface, nullptr, &pDepthStencilSurfaceView))) {
         State = kValid;
     } else {
         State = kInitFailed;
@@ -138,7 +138,7 @@ struct RenderTargetImpl
 struct RendererData
 {
     char pad00[0x10];
-    RenderTargetImpl* pTarget;
+    RenderTargetImpl* pManager;
 };
 
 struct ManagerVTable
@@ -176,14 +176,14 @@ class Texture : public Scaleform::Render::Texture
 {
 public:
     char pad08[0x18];
-    RendererData* pRendererData;
-    FormatSource* pFormatSource;
-    uint32_t field30;
-    uint32_t field34;
-    uint32_t state;
-    uint8_t Format;
+    RendererData* pManagerLocks;
+    FormatSource* pImage;
+    uint32_t ImgSize_Width;
+    uint32_t ImgSize_Height;
+    uint32_t State;
+    uint8_t MipLevels;
     char pad3d[0x13];
-    HWTextureDesc* pHWTexture;
+    HWTextureDesc* pFormat;
     HWTextureDesc* pTextures;
     char pad60[0x20];
 
@@ -210,18 +210,18 @@ bool Scaleform::Render::D3D1x::Texture::Initialize(ID3D11Texture2D* ptexture)
 
     TextureDesc texDesc;
     ((Texture2DLayout*)ptexture)->vtable->GetDesc(ptexture, &texDesc);
-    Format = texDesc.Format;
-    pHWTexture = 0;
+    MipLevels = texDesc.Format;
+    pFormat = 0;
 
-    RenderTargetImpl* target = pRendererData->pTarget;
-    if (pFormatSource)
+    RenderTargetImpl* target = pManagerLocks->pManager;
+    if (pImage)
     {
-        uint32_t fmt = (pFormatSource)->vtable->GetFormat(pFormatSource);
+        uint32_t fmt = (pImage)->vtable->GetFormat(pImage);
         fmt &= 0xffefffff;
-        pHWTexture = (target)->vtable->GetTexture(target, fmt);
+        pFormat = (target)->vtable->GetTexture(target, fmt);
     }
 
-    if (!pHWTexture)
+    if (!pFormat)
     {
         FormatEntry* entry = &Scaleform_Render_D3D1x_TextureFormatMapping;
         if (entry->field0)
@@ -230,16 +230,16 @@ bool Scaleform::Render::D3D1x::Texture::Initialize(ID3D11Texture2D* ptexture)
             {
                 if (entry->field4 == texDesc.field10)
                 {
-                    pHWTexture = (target)->vtable->GetTexture(target, entry->field0);
+                    pFormat = (target)->vtable->GetTexture(target, entry->field0);
                     break;
                 }
             }
         }
     }
 
-    if (!pHWTexture)
+    if (!pFormat)
     {
-        state = 1;
+        State = 1;
         return false;
     }
 
@@ -248,22 +248,22 @@ bool Scaleform::Render::D3D1x::Texture::Initialize(ID3D11Texture2D* ptexture)
     HWTextureDesc* tex = pTextures;
     tex->Width = w;
     tex->Height = h;
-    if (!field30 && !field34)
+    if (!ImgSize_Width && !ImgSize_Height)
     {
         uint32_t w2 = pTextures->Width;
         uint32_t h2 = pTextures->Height;
-        field30 = w2;
-        field34 = h2;
+        ImgSize_Width = w2;
+        ImgSize_Height = h2;
     }
 
-    void* manager = pRendererData->pTarget->pManager;
+    void* manager = pManagerLocks->pManager->pManager;
     int err = ((TextureManagerLayout*)manager)->vtable->CreateTexture(manager, pTextures->pTexture, 0, pTextures->surface);
     if (err < 0)
     {
-        state = 1;
+        State = 1;
         return false;
     }
-    state = 2;
+    State = 2;
     return (this)->Scaleform::Render::Texture::Initialize();
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_Initialize_ID3D11Texture2D
@@ -408,7 +408,7 @@ public:
         ImageSize Size;                   // inferred name
         ID3D11Texture2D* pTexture;        // inferred name
         ID3D11ShaderResourceView* pView;  // inferred name
-        uint64_t uiUnknown18;             // meaning unknown
+        uint64_t pStagingTexture;             // meaning unknown
     };
 
     virtual bool Initialize();

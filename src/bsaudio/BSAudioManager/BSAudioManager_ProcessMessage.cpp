@@ -560,10 +560,10 @@ public:
 class NiAVObject : public NiRefObject
 {
 public:
-    const NiPoint3& GetWorldTranslate() const { return WorldTranslate; }
+    const NiPoint3& GetWorldTranslate() const { return m_kWorld_m_Translate; }
 
     uint8_t unk10[0x90];
-    NiPoint3 WorldTranslate;   // 0xa0
+    NiPoint3 m_kWorld_m_Translate;   // 0xa0
 };
 
 enum SOUND_MSG
@@ -737,15 +737,15 @@ public:
 
     uint32_t QSoundID() const { return uiSoundID; }
     uint64_t QSourceKey() const { return (static_cast<uint64_t>(SourceID.uiExt) << 32) | SourceID.uiFile; }
-    bool QPrepared() const { return StateFlags.Test(4); }
-    bool QHasPosition() const { return StateFlags.Test(5); }
-    bool QHasBeamEnd() const { return StateFlags.Test(6); }
-    bool QPlaying() const { return StateFlags.Test(7); }
-    bool QPaused() const { return StateFlags.Test(9); }
+    bool QPrepared() const { return uiStateFlags.Test(4); }
+    bool QHasPosition() const { return uiStateFlags.Test(5); }
+    bool QHasBeamEnd() const { return uiStateFlags.Test(6); }
+    bool QPlaying() const { return uiStateFlags.Test(7); }
+    bool QPaused() const { return uiStateFlags.Test(9); }
 
-    void SetReleased(bool abSet) { StateFlags.uiBits = abSet ? StateFlags.uiBits | 0x400 : StateFlags.uiBits & ~0x400; }
-    void SetFading(bool abSet) { StateFlags.uiBits = abSet ? StateFlags.uiBits | 0x800 : StateFlags.uiBits & ~0x800; }
-    void ClearWaiting() { StateFlags.uiBits &= ~0x80000; }
+    void SetReleased(bool abSet) { uiStateFlags.uiBits = abSet ? uiStateFlags.uiBits | 0x400 : uiStateFlags.uiBits & ~0x400; }
+    void SetFading(bool abSet) { uiStateFlags.uiBits = abSet ? uiStateFlags.uiBits | 0x800 : uiStateFlags.uiBits & ~0x800; }
+    void ClearWaiting() { uiStateFlags.uiBits &= ~0x80000; }
     void SetStaticAttenuation(uint16_t ausAttenuation) { usStaticAttenuation = ausAttenuation; SetVolume(fCurrentVolume); }
     bool QLooping() const { return (uiSoundTypeFlags & 0x400) || ((uiSoundTypeFlags & 2) && !(uiSoundTypeFlags & 4)); }
     void SetLooping(bool abLooping) { uiSoundTypeFlags = abLooping ? uiSoundTypeFlags | 0x400 : uiSoundTypeFlags & ~0x400; }
@@ -753,7 +753,7 @@ public:
     void SetBeamEnd(const NiPoint3& arBeamEnd)
     {
         vBeamEnd = arBeamEnd;
-        StateFlags.Set(0x40);
+        uiStateFlags.Set(0x40);
     }
 
     void SetEffectChain(void* apChain)
@@ -771,7 +771,7 @@ public:
         }
     }
 
-    uint64_t uiDuration[5];
+    uint64_t MonitorsA[5];
     NiPoint3 vBeamEnd;                       // 0x30
     uint32_t BackupPosition_x;
     uint64_t unk40;
@@ -788,7 +788,7 @@ public:
     uint64_t uiLastPositionSetTime;          // 0x88
     uint32_t uiSoundID;                      // 0x90
     uint32_t uiSoundTypeFlags;               // 0x94
-    SoundStateFlags StateFlags;              // 0x98
+    SoundStateFlags uiStateFlags;              // 0x98
     uint32_t uiSourceID;                     // 0x9c
     uint32_t uiAlternateID;                  // 0xa0
     float fCurrentVolume;                    // 0xa4
@@ -813,9 +813,9 @@ public:
     virtual void SetPosition(const NiPoint3& arPosition);
     virtual void SetOrientation(const NiPoint3& arFront, const NiPoint3& arTop);
 
-    uint32_t uiDuration[3];
-    NiPoint3 Front;   // 0x14
-    NiPoint3 Top;     // 0x20
+    uint32_t ListenerPosition[3];
+    NiPoint3 FrontOrientation;   // 0x14
+    NiPoint3 TopOrientation;     // 0x20
 };
 
 namespace BSResource
@@ -869,7 +869,7 @@ public:
     void Suspend();
 
     uint8_t unk00[0x60];
-    bool bShutdown;   // 0x60
+    bool bExit;   // 0x60
 };
 
 struct BSSoundInfo
@@ -877,14 +877,14 @@ struct BSSoundInfo
     BSSoundInfo* pNext;   // 0x0
     uint64_t uiDuration;
     uint64_t unk10;
-    uint32_t uiFlags;     // 0x18
+    uint32_t iID;     // 0x18
 };
 
 struct FreeSoundInfoList
 {
     void Push(BSSoundInfo* apInfo)
     {
-        apInfo->uiFlags = 0;
+        apInfo->iID = 0;
         apInfo->pNext = pHead;
         pHead = apInfo;
     }
@@ -909,7 +909,7 @@ namespace
 {
 struct SndCallbackEntry
 {
-    void (*pCallback)(void* apContext, int aiReason);
+    void (*pfnCallback)(void* apContext, int aiReason);
     void* pContext;
 };
 
@@ -973,23 +973,23 @@ template <class T> inline T Max(T aLeft, T aRight) { return aLeft > aRight ? aLe
 
 struct FadeMessageInterface
 {
-    explicit FadeMessageInterface(BSSoundMessage* apMsg) : pMsg(apMsg) {}
+    explicit FadeMessageInterface(BSSoundMessage* apMsg) : rMsg(apMsg) {}
     uint16_t GetAttenuationAt(uint64_t auiTime);
     // Packs the fade of a new message: from the sound's attenuation to the target, then the message to send at the end.
     void Start(const BSGameSound& arSound, uint64_t auiTime)
     {
-        uint64_t uipacked = pMsg->iData;
-        float fnextMsg = pMsg->vector3[0];
-        pMsg->curve[0] = arSound.usSystemAttenuation;
-        pMsg->curve[1] = static_cast<uint16_t>(static_cast<uint32_t>(uipacked) >> 16);
-        pMsg->curve[2] = static_cast<uint16_t>(static_cast<int64_t>(fnextMsg));
-        pMsg->iData = auiTime;
+        uint64_t uipacked = rMsg->iData;
+        float fnextMsg = rMsg->vector3[0];
+        rMsg->curve[0] = arSound.usSystemAttenuation;
+        rMsg->curve[1] = static_cast<uint16_t>(static_cast<uint32_t>(uipacked) >> 16);
+        rMsg->curve[2] = static_cast<uint16_t>(static_cast<int64_t>(fnextMsg));
+        rMsg->iData = auiTime;
         uint16_t usduration = static_cast<uint16_t>(uipacked);
         usduration = Max<uint16_t>(100, usduration);
-        pMsg->pData = reinterpret_cast<void*>(usduration + auiTime);
+        rMsg->pData = reinterpret_cast<void*>(usduration + auiTime);
     }
 
-    BSSoundMessage* pMsg;
+    BSSoundMessage* rMsg;
 };
 
 struct SoundKiller
@@ -1067,7 +1067,7 @@ public:
         bool HandlePauseUnpause(BSGameSound& arSound, bool abPause, bool abImmediate);
         bool HandleStop(BSGameSound& arSound);
 
-        void* pFamilies[3];
+        void* SyncFamilies[3];
     };
 
     void Release(uint32_t auiID, bool abImmediate);
@@ -1130,13 +1130,13 @@ protected:
 // The captures of the two closures ProcessMessage hands to SoundMap (their bodies are functions of their own).
 struct CategoryMessageForwarder
 {
-    BSISoundCategory*& rpCategory;
-    BSAudioManager* pManager;
-    BSSoundMessage*& rpMsg;
+    BSISoundCategory*& pcategory;
+    BSAudioManager* __this;
+    BSSoundMessage*& apMsg;
 };
 struct OutputModelFrequencyApplier
 {
-    const BSISoundOutputModel*& rpModel;
+    const BSISoundOutputModel*& pmodel;
 };
 void BSTScatterTableBase_ForEachImpl_lambda_12d2e65b(const BSTDefaultScatterTable<uint32_t, BSGameSound*>* apTable, const CategoryMessageForwarder& arFunctor);
 void BSTScatterTableBase_ForEachImpl_lambda_a8668243(const BSTDefaultScatterTable<uint32_t, BSGameSound*>* apTable, const OutputModelFrequencyApplier& arFunctor);
@@ -1162,7 +1162,7 @@ public:
     LoadedSoundFinder(uint64_t auiSourceKey, BSGameSound*& arpFound) : uiSourceKey(auiSourceKey), rpFound(arpFound) {}
     BSContainer::ForEachResult operator()(const uint32_t&, BSGameSound* apSound)
     {
-        if (apSound->QSourceKey() == uiSourceKey && !(apSound->StateFlags.uiBits & 1)) rpFound = apSound;
+        if (apSound->QSourceKey() == uiSourceKey && !(apSound->uiStateFlags.uiBits & 1)) rpFound = apSound;
         return rpFound == 0 ? BSContainer::CONTINUE : BSContainer::STOP;
     }
 
@@ -1234,14 +1234,14 @@ namespace
 // @f4-second-body 0x141ae41d0
 uint16_t FadeMessageInterface::GetAttenuationAt(uint64_t auiTime)
 {
-    float fstart = static_cast<float>(static_cast<uint64_t>(pMsg->iData));
-    float fend = static_cast<float>(reinterpret_cast<uint64_t>(pMsg->pData));
+    float fstart = static_cast<float>(static_cast<uint64_t>(rMsg->iData));
+    float fend = static_cast<float>(reinterpret_cast<uint64_t>(rMsg->pData));
     uint16_t usresult;
     if (fend == fstart) {
-        usresult = pMsg->curve[1];
+        usresult = rMsg->curve[1];
     } else {
-        float ffrom = pMsg->curve[0];
-        usresult = static_cast<uint16_t>((static_cast<float>(auiTime) - fstart) / (fend - fstart) * (pMsg->curve[1] - ffrom) + ffrom);
+        float ffrom = rMsg->curve[0];
+        usresult = static_cast<uint16_t>((static_cast<float>(auiTime) - fstart) / (fend - fstart) * (rMsg->curve[1] - ffrom) + ffrom);
     }
     return usresult;
 }
@@ -1292,9 +1292,9 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                 if (ploaded) {
                     pcached = tPlatformInstanceS->CreateSound(NullID);
                     pcached->Copy(ploaded, false);
-                    pcached->StateFlags.Clear(0x10);
+                    pcached->uiStateFlags.Clear(0x10);
                 } else {
-                    ptmpSound->StateFlags.Set(1);
+                    ptmpSound->uiStateFlags.Set(1);
                     if (!TrackPendingIO(ptmpSound)) {
                         if ((bool)((ptmpSound->uiSoundTypeFlags >> 14) & 1)) {
                             ptmpSound->HandleExternalOpen();
@@ -1374,12 +1374,12 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         void* pdata = apMsg->pData;
         if (pdata) {
             SndCallbackEntry callback;
-            callback.pCallback = reinterpret_cast<void (*)(void*, int)>(apMsg->pData);
+            callback.pfnCallback = reinterpret_cast<void (*)(void*, int)>(apMsg->pData);
             callback.pContext = reinterpret_cast<void*>(apMsg->iData);
             if (SoundMap.Contains(apMsg->QSoundID())) {
                 CallBackMap.SetAt(apMsg->QSoundID(), callback);
-            } else if (callback.pCallback) {
-                callback.pCallback(callback.pContext, 0);
+            } else if (callback.pfnCallback) {
+                callback.pfnCallback(callback.pContext, 0);
             }
         }
         break;
@@ -1474,15 +1474,15 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         if (SoundMap.GetAt(apMsg->QSoundID(), psound)) {
             if (psound->QPrepared()) {
                 FadeMessageInterface fadeMsg(apMsg);
-                if (fadeMsg.pMsg->pData == 0) {
+                if (fadeMsg.rMsg->pData == 0) {
                     fadeMsg.Start(*psound, uinow);
                     psound->SetFading(true);
                 }
-                if (uinow >= reinterpret_cast<uint64_t>(fadeMsg.pMsg->pData)) {
-                    psound->usSystemAttenuation = fadeMsg.pMsg->curve[1];
+                if (uinow >= reinterpret_cast<uint64_t>(fadeMsg.rMsg->pData)) {
+                    psound->usSystemAttenuation = fadeMsg.rMsg->curve[1];
                     psound->SetVolume(psound->fCurrentVolume);
                     psound->SetFading(false);
-                    int inextMsg = fadeMsg.pMsg->curve[2];
+                    int inextMsg = fadeMsg.rMsg->curve[2];
                     if (inextMsg > 0) {
                         *apMsg = NullMessageC;
                         apMsg->uiID = psound->uiSoundID;
@@ -1567,7 +1567,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
 
     case MCATEGORY_FREQUENCY_MULT:
-        if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->StateFlags.Set(0x8000);
+        if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->uiStateFlags.Set(0x8000);
         break;
 
     case MSG_SET_POSITION: {
@@ -1610,7 +1610,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                 tPlatformInstanceS->Shutdown();
                 uiStateFlags &= ~2;
             }
-            pUpdateThread->bShutdown = true;
+            pUpdateThread->bExit = true;
         }
         break;
 
@@ -1633,7 +1633,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         if (plistener) {
             NiPoint3 unitFront(apMsg->GetVector3());
             unitFront.Unitize();
-            plistener->SetOrientation(unitFront, plistener->Top);
+            plistener->SetOrientation(unitFront, plistener->TopOrientation);
         }
         break;
     }
@@ -1643,7 +1643,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         if (plistener) {
             NiPoint3 unitTop(apMsg->GetVector3());
             unitTop.Unitize();
-            plistener->SetOrientation(plistener->Front, unitTop);
+            plistener->SetOrientation(plistener->FrontOrientation, unitTop);
         }
         break;
     }

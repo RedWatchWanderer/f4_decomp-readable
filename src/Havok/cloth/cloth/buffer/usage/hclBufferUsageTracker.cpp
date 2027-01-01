@@ -17,10 +17,10 @@ struct BufferTracker
 
 struct hclBufferUsageTracker
 {
-    uint64_t unk00;
-    BufferTracker* elements;
-    int32_t count;
-    int32_t selection;
+    uint64_t m_clothData;
+    BufferTracker* m_bufferUsage_m_data;
+    int32_t m_bufferUsage_m_size;
+    int32_t m_bufferUsage_m_capacityAndFlags;
 };
 
 struct hclOperator
@@ -92,10 +92,10 @@ void hclBufferUsageTracker_trackClothDataBufferUsage(hclClothData* clothData)
             hclBufferUsageTracker_getBufferUsageResult(&tracker, record->m_bufferIndex, &record->unk04);
         }
 
-        int32_t remaining = tracker.count - 1;
+        int32_t remaining = tracker.m_bufferUsage_m_size - 1;
         if (remaining >= 0)
         {
-            BufferTracker* element = &tracker.elements[remaining];
+            BufferTracker* element = &tracker.m_bufferUsage_m_data[remaining];
             do
             {
                 hclBufferUsageTracker_BufferTracker_dtor(element);
@@ -104,17 +104,17 @@ void hclBufferUsageTracker_trackClothDataBufferUsage(hclClothData* clothData)
             } while (remaining >= 0);
         }
 
-        int32_t selection = tracker.selection;
-        tracker.count = 0;
+        int32_t selection = tracker.m_bufferUsage_m_capacityAndFlags;
+        tracker.m_bufferUsage_m_size = 0;
         if (selection >= 0)
-            hkContainerHeapAllocator_s_alloc.unk00[4](&hkContainerHeapAllocator_s_alloc, tracker.elements, (selection & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
+            hkContainerHeapAllocator_s_alloc.unk00[4](&hkContainerHeapAllocator_s_alloc, tracker.m_bufferUsage_m_data, (selection & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
     }
 }
 }   // namespace ns_hclBufferUsageTracker_trackClothDataBufferUsage
 
 // @f4 0x141fb04b0  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:49
 struct LayerState {
-    uint64_t unk00;
+    uint64_t m_storage_m_words_m_data;
     uint64_t unk08;
     uint64_t unk10;
 };
@@ -124,20 +124,20 @@ void hkBitFieldBase_setSizeAndFill(LayerState* state, void* unused1, uint32_t mo
 struct LayerGrid {
     void hclBufferUsageTracker_BufferTracker_setNumberOfVertices(uint32_t mode);
 
-    LayerState first[4];
-    LayerState second[4];
-    LayerState third[4];
-    bool dirty;
+    LayerState m_componentRead[4];
+    LayerState m_componentReadBeforeWrite[4];
+    LayerState m_componentWritten[4];
+    bool m_trianglesRead;
 };
 
 // Resets every layer to mode and clears the dirty flag.
 void LayerGrid::hclBufferUsageTracker_BufferTracker_setNumberOfVertices(uint32_t mode) {
     for (uint32_t i = 0; i < 4; ++i) {
-        hkBitFieldBase_setSizeAndFill(&first[i], 0, mode, 0);
-        hkBitFieldBase_setSizeAndFill(&second[i], 0, mode, 0);
-        hkBitFieldBase_setSizeAndFill(&third[i], 0, mode, 0);
+        hkBitFieldBase_setSizeAndFill(&m_componentRead[i], 0, mode, 0);
+        hkBitFieldBase_setSizeAndFill(&m_componentReadBeforeWrite[i], 0, mode, 0);
+        hkBitFieldBase_setSizeAndFill(&m_componentWritten[i], 0, mode, 0);
     }
-    dirty = false;
+    m_trianglesRead = false;
 }
 
 // @f4 0x141fb0540  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:75
@@ -145,8 +145,8 @@ namespace ns_hclBufferUsageTracker_flagAllVerticesRead {
 struct hkBitField
 {
     uint32_t* m_words;
-    int32_t m_wordCount;
-    int32_t m_wordCapacity;
+    int32_t m_storage_m_words_m_size;
+    int32_t m_storage_m_words_m_capacityAndFlags;
     int32_t m_numBits;
     int32_t m_padding;
 
@@ -172,9 +172,9 @@ class hclBufferUsageTracker
 public:
     struct BufferTracker
     {
-        hkBitField m_verticesRead[4];
-        hkBitField m_verticesReadBeforeWrite[4];
-        hkBitField m_verticesWritten[4];
+        hkBitField m_componentRead[4];
+        hkBitField m_componentReadBeforeWrite[4];
+        hkBitField m_componentWritten[4];
         uint8_t m_trailing[0x8];
     };
 
@@ -182,21 +182,21 @@ public:
 
     const hclClothData* m_clothData;
     BufferTracker* m_bufferUsage;
-    int32_t m_bufferUsageSize;
-    int32_t m_bufferUsageCapacity;
+    int32_t m_bufferUsage_m_size;
+    int32_t m_bufferUsage_m_capacityAndFlags;
 };
 
 // src: PC_PDB_2019 0x141fb0540
 void hclBufferUsageTracker::flagAllVerticesRead(unsigned int buffer, hclBufferUsage::Component component)
 {
     BufferTracker& tracker = m_bufferUsage[(int)buffer];
-    const int numVertices = tracker.m_verticesReadBeforeWrite[component].m_numBits;
+    const int numVertices = tracker.m_componentReadBeforeWrite[component].m_numBits;
     for (int vertex = 0; vertex < numVertices; ++vertex)
     {
-        tracker.m_verticesRead[component].set(vertex);
-        if (!tracker.m_verticesWritten[component].get(vertex))
+        tracker.m_componentRead[component].set(vertex);
+        if (!tracker.m_componentWritten[component].get(vertex))
         {
-            tracker.m_verticesReadBeforeWrite[component].set(vertex);
+            tracker.m_componentReadBeforeWrite[component].set(vertex);
         }
     }
 }
@@ -243,13 +243,13 @@ private:
     };
 
     const hclClothData* m_clothData;
-    hkArray<BufferTracker> m_bufferTrackers;
+    hkArray<BufferTracker> m_bufferUsage;
 };
 
 // src: PC_PDB_2019 0x141fb0600
 void hclBufferUsageTracker::flagAllVerticesWritten(unsigned int buffer, hclBufferUsage::Component component)
 {
-    m_bufferTrackers[buffer].m_verticesWritten[component].assignAll(1);
+    m_bufferUsage[buffer].m_verticesWritten[component].assignAll(1);
 }
 }   // namespace ns_hclBufferUsageTracker_flagAllVerticesWritten
 
@@ -276,13 +276,13 @@ struct BitField
 
 struct BufferTracker
 {
-    BitField m_flagsA[4];
-    BitField m_flagsB[4];
-    BitField m_flagsC[4];
+    BitField m_componentRead[4];
+    BitField m_componentReadBeforeWrite[4];
+    BitField m_componentWritten[4];
     uint64_t m_unk120;
 };
 
-struct BufferTrackerArray
+struct hkArray_hclBufferUsageTracker_BufferTracker
 {
     BufferTracker* m_data;
     int m_size;
@@ -295,7 +295,7 @@ public:
     void flagVertexRead(unsigned int buffer, unsigned int vertex, hclBufferUsage::Component component);
 
     const hclClothData* m_clothData;
-    BufferTrackerArray m_bufferUsage;
+    hkArray_hclBufferUsageTracker_BufferTracker m_bufferUsage;
 };
 
 // src: PC_PDB_2019 0x141fb0650
@@ -303,10 +303,10 @@ void hclBufferUsageTracker::flagVertexRead(unsigned int buffer, unsigned int ver
 {
     BufferTracker& tracker = m_bufferUsage.m_data[(int)buffer];
     int64_t wordIdx = (int64_t)(int)vertex >> 5;
-    tracker.m_flagsA[component].m_data[wordIdx] |= 1u << (vertex & 0x1f);
-    if (!((tracker.m_flagsC[component].m_data[wordIdx] >> (vertex & 0x1f)) & 1))
+    tracker.m_componentRead[component].m_data[wordIdx] |= 1u << (vertex & 0x1f);
+    if (!((tracker.m_componentWritten[component].m_data[wordIdx] >> (vertex & 0x1f)) & 1))
     {
-        tracker.m_flagsB[component].m_data[wordIdx] |= 1u << (vertex & 0x1f);
+        tracker.m_componentReadBeforeWrite[component].m_data[wordIdx] |= 1u << (vertex & 0x1f);
     }
 }
 }   // namespace ns_hclBufferUsageTracker_flagVertexRead
@@ -348,28 +348,28 @@ void hclBufferUsageTracker::flagVertexWritten(int buffer, unsigned int vertex, h
 // @f4 0x141fb0710  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:98
 struct Item {
     char unused0[0x120];
-    bool dirty;
+    bool m_trianglesRead;
     char unused121[7];
 };
 
 // Marks item `index` of the object's 0x128-byte item table (+0x8) as dirty.
 void hclBufferUsageTracker_flagTrianglesRead(const char* object, int index)
 {
-    (*reinterpret_cast<Item* const*>(object + 8))[index].dirty = true;
+    (*reinterpret_cast<Item* const*>(object + 8))[index].m_trianglesRead = true;
 }
 
 // @f4 0x141fb0730  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:70
 namespace ns_hclBufferUsageTracker_getClothData {
 struct hclBufferUsageTracker
 {
-    uint64_t value; // 0x00
+    uint64_t m_clothData; // 0x00
     uint64_t getClothData() const;
 };
 
 // Returns the 64-bit field at offset 0x0.
 uint64_t hclBufferUsageTracker::getClothData() const
 {
-    return value;
+    return m_clothData;
 }
 }   // namespace ns_hclBufferUsageTracker_getClothData
 
@@ -485,13 +485,13 @@ struct hclBufferUsageTracker
 {
     hkBool hclBufferUsageTracker_isReadBeforeWrite(int a_index, int a_subIndex) const;
 
-    void* unk00;
-    BufferTracker* entries;
+    void* m_clothData;
+    BufferTracker* m_bufferUsage_m_data;
 };
 
 hkBool hclBufferUsageTracker::hclBufferUsageTracker_isReadBeforeWrite(int buffer, int component) const
 {
-    const BufferTracker* entry = &entries[buffer];
+    const BufferTracker* entry = &m_bufferUsage_m_data[buffer];
     int numBits = entry->subEntries[component].m_storage.numBits;
     for (int i = 0; i < numBits; ++i) {
         if ((entry->subEntries[component].m_storage.words[i >> 5] >> (i & 0x1f)) & 1) {
@@ -518,16 +518,16 @@ struct BitArrayGroup
     uint8_t groupState[0x20];
 };
 
-struct BitArrayCollection
+struct hclBufferUsageTracker
 {
-    uint64_t groupStorageInfo;
-    const BitArrayGroup* groups;
+    uint64_t m_clothData;
+    const BitArrayGroup* m_bufferUsage_m_data;
 };
 
-bool* hclBufferUsageTracker_isWritten(const BitArrayCollection* collection, bool* result,
+bool* hclBufferUsageTracker_isWritten(const hclBufferUsageTracker* collection, bool* result,
                    int32_t buffer, int32_t component)
 {
-    const BitArrayGroup& group = collection->groups[buffer];
+    const BitArrayGroup& group = collection->m_bufferUsage_m_data[buffer];
     int32_t count = group.masks[component].bitCount;
     int32_t index = 0;
     if (count > 0)
@@ -550,15 +550,15 @@ bool* hclBufferUsageTracker_isWritten(const BitArrayCollection* collection, bool
 
 // @f4 0x141fb0ab0  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:165
 namespace ns_hclBufferUsageTracker_isFullyWritten {
-struct Cls {
+struct hclBufferUsageTracker {
     uint8_t unk00[8];
-    uint8_t* base;
+    uint8_t* m_bufferUsage_m_data;
 };
 
-extern "C" uint8_t* hclBufferUsageTracker_isFullyWritten(Cls* self, uint8_t* out, int32_t buffer, int32_t component)
+extern "C" uint8_t* hclBufferUsageTracker_isFullyWritten(hclBufferUsageTracker* self, uint8_t* out, int32_t buffer, int32_t component)
 {
     int64_t r11 = static_cast<int64_t>(buffer) * 0x128;
-    r11 += reinterpret_cast<int64_t>(self->base);
+    r11 += reinterpret_cast<int64_t>(self->m_bufferUsage_m_data);
     int64_t rcx = static_cast<int64_t>(component);
     int64_t rax = rcx + rcx * 2;
     int32_t r9d = *reinterpret_cast<int32_t*>(r11 + rax * 8 + 0xd0);
@@ -594,20 +594,20 @@ struct Bool {
 
 struct BufferTracker {
     char unused0[0x120];
-    char dirty;
+    char m_trianglesRead;
     char unused121[7];
 };
 
 struct hclBufferUsageTracker {
     void* unused0;
-    BufferTracker* items;
+    BufferTracker* m_bufferUsage_m_data;
     Bool hclBufferUsageTracker_areTrianglesRead(int index) const;
 };
 
 // Returns, as a one-byte boolean by value, the dirty flag of item `index` of the 0x128-byte item table.
 Bool hclBufferUsageTracker::hclBufferUsageTracker_areTrianglesRead(int buffer) const
 {
-    return Bool(items[buffer].dirty);
+    return Bool(m_bufferUsage_m_data[buffer].m_trianglesRead);
 }
 }   // namespace ns_hclBufferUsageTracker_areTrianglesRead
 
@@ -654,10 +654,10 @@ void hkArrayUtil::destruct<hclBufferUsageTracker::BufferTracker>(hclBufferUsageT
 // @f4 0x141fb0c70
 struct Range
 {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
+    uint64_t m_storage_m_words_m_data;
+    uint32_t m_storage_m_words_m_size;
+    uint32_t m_storage_m_words_m_capacityAndFlags;
+    uint32_t m_storage_m_numBits;
 };
 
 struct Group
@@ -674,15 +674,15 @@ Group* hclBufferUsageTracker_BufferTracker_ctor(Group* groups)
     do
     {
         --index1;
-        range->unk00 = 0;
-        range->unk08 = 0;
-        range->unk0c = 0x80000000;
-        range->unk10 = 0;
+        range->m_storage_m_words_m_data = 0;
+        range->m_storage_m_words_m_size = 0;
+        range->m_storage_m_words_m_capacityAndFlags = 0x80000000;
+        range->m_storage_m_numBits = 0;
         ++range;
     } while (index1 >= 0);
 
     int index2 = count;
-    uint8_t* p = (uint8_t*)&groups[1].ranges[0].unk0c;
+    uint8_t* p = (uint8_t*)&groups[1].ranges[0].m_storage_m_words_m_capacityAndFlags;
     do
     {
         --index2;
@@ -693,7 +693,7 @@ Group* hclBufferUsageTracker_BufferTracker_ctor(Group* groups)
         p += 0x18;
     } while (index2 >= 0);
 
-    p = (uint8_t*)&groups[2].ranges[0].unk0c;
+    p = (uint8_t*)&groups[2].ranges[0].m_storage_m_words_m_capacityAndFlags;
     do
     {
         --count;
@@ -873,26 +873,26 @@ struct BufferTracker {
 };
 
 // A Havok array of big elements.  src: modding community (hkArray)
-struct BigElementArray {
+struct hkArrayBase_hclBufferUsageTracker_BufferTracker {
     void hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate(hkMemoryAllocator& allocator);
 
-    BufferTracker* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    BufferTracker* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Destroys every element (last first), frees the storage and resets the array.
-void BigElementArray::hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    BufferTracker* elements = data;
-    for (int32_t i = size - 1; i >= 0; --i) {
+void hkArrayBase_hclBufferUsageTracker_BufferTracker::hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    BufferTracker* elements = m_data;
+    for (int32_t i = m_size - 1; i >= 0; --i) {
         elements[i].~BufferTracker();
     }
-    size = 0;
-    if (capacityAndFlags >= 0) {
-        alloc.bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
     }
-    data = 0;
-    capacityAndFlags = 0x80000000;
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate
 

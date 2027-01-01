@@ -87,7 +87,7 @@ struct BGSIdleMarker
 {
     uint64_t unk00;
     uint64_t SourceFiles_pArray;
-    uint32_t flags10;
+    uint32_t iFormFlags;
     uint32_t iFormID;
     uint64_t unk18;
     uint64_t unk20;
@@ -113,8 +113,8 @@ struct BGSIdleMarker
     uint64_t unkC0;
     uint64_t pIdleArray;
     uint64_t unkD0;
-    KeywordSlot keyword1;
-    KeywordSlot keyword2;
+    KeywordSlot pAnimArchType;
+    KeywordSlot pFlavorAnim;
 
     void InitItemImpl();
 };
@@ -134,7 +134,7 @@ extern "C" void* RTDynamicCast(void* object, int32_t baseOffset, void* sourceTyp
 
 void BGSIdleMarker::InitItemImpl()
 {
-    uint8_t flags = (uint8_t)(this->flags10 >> 3);
+    uint8_t flags = (uint8_t)(this->iFormFlags >> 3);
     if (flags & 1)
         return;
 
@@ -144,18 +144,18 @@ void BGSIdleMarker::InitItemImpl()
             ((void (*)(ModelNode*, const char*))this->node88.vtable[8])(&this->node88, "marker_idle.nif");
     }
 
-    uint32_t formID = this->keyword1.formID;
+    uint32_t formID = this->pAnimArchType.formID;
     if (formID)
     {
         TESForm_AddCompileIndex(&formID, TESForm_GetFile(this, -1));
-        this->keyword1.form = (TESForm*)RTDynamicCast(TESForm_GetFormByNumericID(formID), 0, &TESForm_RTTI_Type_Descriptor, &BGSKeyword_RTTI_Type_Descriptor, 0);
+        this->pAnimArchType.form = (TESForm*)RTDynamicCast(TESForm_GetFormByNumericID(formID), 0, &TESForm_RTTI_Type_Descriptor, &BGSKeyword_RTTI_Type_Descriptor, 0);
     }
 
-    formID = this->keyword2.formID;
+    formID = this->pFlavorAnim.formID;
     if (formID)
     {
         TESForm_AddCompileIndex(&formID, TESForm_GetFile(this, -1));
-        this->keyword2.form = (TESForm*)RTDynamicCast(TESForm_GetFormByNumericID(formID), 0, &TESForm_RTTI_Type_Descriptor, &BGSKeyword_RTTI_Type_Descriptor, 0);
+        this->pFlavorAnim.form = (TESForm*)RTDynamicCast(TESForm_GetFormByNumericID(formID), 0, &TESForm_RTTI_Type_Descriptor, &BGSKeyword_RTTI_Type_Descriptor, 0);
     }
 
     TESForm_SetInitialized(this, true);
@@ -429,13 +429,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSIdleMarker, kIDLM>*)
 
 // @f4 0x140568400  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSIdleMarker_49_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSIdleMarker_49 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSIdleMarker_49_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSIdleMarker_49_GetFormName(ConcreteFormFactory_BGSIdleMarker_49* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSIdleMarker_49_GetFormName
 
@@ -470,13 +470,13 @@ public:
     uint64_t pAddonsA;
     uint64_t unkB0;
     uint64_t unkB8;
-    uint8_t flags;  // C0
+    uint8_t cIdleFlags;  // C0
 };
 
 // Returns flag bit 4 of the marker as 0 or 1.
 uint32_t BGSIdleMarker::GetIgnoredBySandbox()
 {
-    return (flags >> 4) & 1;
+    return (cIdleFlags >> 4) & 1;
 }
 }   // namespace ns_BGSIdleMarker_GetIgnoredBySandbox
 
@@ -486,13 +486,13 @@ struct Object;
 struct Object
 {
 	char pad00[0x8];
-	unsigned char u8;
+	unsigned char cIdleFlags;
 };
 
 unsigned int BGSIdleCollection_GetNoSandboxAllowed(Object* apThis)
 {
 
-	return (apThis->u8 >> 4) & 1;
+	return (apThis->cIdleFlags >> 4) & 1;
 }
 
 // @f4 0x140568430  shared/formcomponents/TESForm.h:235
@@ -518,13 +518,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSIdleMarkerObjectFactory*)
 
 // @f4 0x140568440  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSIdleMarker_49_30_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectName(ConcreteObjectFormFactory_BGSIdleMarker_49_30_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSIdleMarker_49_30_4_GetObjectName
 

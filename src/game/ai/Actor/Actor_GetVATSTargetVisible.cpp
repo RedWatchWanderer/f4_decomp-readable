@@ -908,7 +908,7 @@ class hknpCollisionQueryCollector : public hkBaseObject
 public:
     hknpCollisionQueryCollector() : m_hints(0)
     {
-        m_earlyOutHitFraction = hkSimdReal::getConstant<HK_QUADREAL_HIGH>();
+        m_earlyOutThreshold = hkSimdReal::getConstant<HK_QUADREAL_HIGH>();
     }
     virtual ~hknpCollisionQueryCollector() {}
 
@@ -919,7 +919,7 @@ public:
     virtual const hknpCollisionResult* getHits() const = 0;
 
     hkUint32 m_hints;
-    hkSimdReal m_earlyOutHitFraction;
+    hkSimdReal m_earlyOutThreshold;
 };
 
 // src: PDB 1.10.155 (class hknpAllHitsCollector: the hits in place, the size, 0x3f0)
@@ -931,7 +931,7 @@ public:
 
     virtual void reset()
     {
-        m_earlyOutHitFraction = hkSimdReal::getConstant<HK_QUADREAL_HIGH>();
+        m_earlyOutThreshold = hkSimdReal::getConstant<HK_QUADREAL_HIGH>();
         m_hits.clear();
     }
     virtual void addHit(const hknpCollisionResult& hit);

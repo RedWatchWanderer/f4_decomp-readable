@@ -25,10 +25,10 @@ struct ArrayPaged {
         PageSize = 1 << PageShift,
         PageMask = PageSize - 1
     };
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pHeap;
+    uint64_t Size;
+    uint64_t NumPages;
+    uint64_t MaxPages;
     T** Pages;
 
     T& operator[](size_t i) {
@@ -554,7 +554,7 @@ struct VertexXY16iCF32
 {
     SInt16  x,y;
     UInt32  Color;
-    UInt8   Scaleform_Render_Factors[4];
+    UInt8   Factors[4];
     static VertexFormat  Scaleform_Render_VertexXY16iCF32_Format;
 };
 }}
@@ -1339,8 +1339,8 @@ bool VectorGlyphShape::GetData(MeshBase *mesh, VertexOutput* verOut, unsigned me
                     mv.x = (SInt16)floorf((tv.x < 0) ? tv.x-0.5f : tv.x+0.5f);
                     mv.y = (SInt16)floorf((tv.y < 0) ? tv.y-0.5f : tv.y+0.5f);
                     mv.Color = 0xFFFFFFFF;
-                    mv.Scaleform_Render_Factors[0] = Scaleform_Render_Factors[TessGetAlpha(tv.Flags)];
-                    mv.Scaleform_Render_Factors[1] = Scaleform_Render_Factors[TessGetFactor(tv.Flags)];
+                    mv.Factors[0] = Scaleform_Render_Factors[TessGetAlpha(tv.Flags)];
+                    mv.Factors[1] = Scaleform_Render_Factors[TessGetFactor(tv.Flags)];
                 }
                 verOut->SetVertices(0, start, meshVerC, retVer);
                 start += retVer;
@@ -3155,7 +3155,7 @@ extern "C" const VertexFormat Scaleform_Render_VertexXY16iCF32_Format;
 extern "C" const Matrix2x4<float> Scaleform_Render_Matrix2x4_float_Identity;
 
 struct VectorVertex {
-    int16_t X, Y;
+    int16_t x, y;
     uint32_t Color;
     uint16_t Factors;
 };
@@ -3216,7 +3216,7 @@ extern "C" const VertexFormat Scaleform_Render_VertexXY16iCF32_Format;
 extern "C" const Matrix2x4<float> Scaleform_Render_Matrix2x4_float_Identity;
 
 struct VectorVertex {
-    int16_t X, Y;
+    int16_t x, y;
     uint32_t Color;
     uint16_t Factors;
 };
@@ -3442,7 +3442,7 @@ struct ArrayDH
 {
     T* Data;
     size_t Size;
-    size_t PolicyCapacity;
+    size_t Data_Policy;
     const T& operator[](size_t i) const { return Data[i]; }
 };
 
@@ -5448,7 +5448,7 @@ public:
 class TextMeshProvider {
 public:
   struct VertexCountType {
-    unsigned vertices, triangles;
+    unsigned VStart, IStart;
   };
   void setMeshData(TessBase *, VertexOutput *, const unsigned long *,
                    VertexCountType &);
@@ -5477,8 +5477,8 @@ void TextMeshProvider::setMeshData(TessBase *tess, VertexOutput *verOut,
       out.factor = Scaleform_Render_Factors[v.flags & 3];
       out.weight = Scaleform_Render_Factors[(v.flags >> 2) & 3];
     }
-    verOut->SetVertices(0, verCount.vertices, vertices, count);
-    verCount.vertices += count;
+    verOut->SetVertices(0, verCount.VStart, vertices, count);
+    verCount.VStart += count;
   }
   unsigned i = 0;
   unsigned total = tess->GetMeshTriangleCount(0);
@@ -5489,8 +5489,8 @@ void TextMeshProvider::setMeshData(TessBase *tess, VertexOutput *verOut,
     if (!n)
       break;
     tess->GetTrianglesI16(0, tri, i, n);
-    verOut->SetIndices(0, verCount.triangles * 3, tri, n * 3);
-    verCount.triangles += n;
+    verOut->SetIndices(0, verCount.IStart * 3, tri, n * 3);
+    verCount.IStart += n;
     i += n;
   }
 }

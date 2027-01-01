@@ -686,11 +686,11 @@ public:
 };
 class GetObjectbyPackObjTypeFunctor {
 public:
-  GetObjectbyPackObjTypeFunctor(int aeType) : eType(aeType), pFound(0), iCount(0) {}
+  GetObjectbyPackObjTypeFunctor(int aeType) : ePackObjType(aeType), pFoundObj(0), uiCount(0) {}
   BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
-  int eType;
-  TESBoundObject *pFound;
-  int iCount;
+  int ePackObjType;
+  TESBoundObject *pFoundObj;
+  int uiCount;
 };
 class TESContainer;
 extern TESContainer *TESObjectREFR_HasContainer(const TESObjectREFR *self); // TESObjectREFR::HasContainer
@@ -827,8 +827,8 @@ public:
   float GetValue() const { return fData; }
 };
 struct AITargetContext {
-  AITargetContext(Actor *apActor, TESQuest *apQuest) : pActor(apActor), pQuest(apQuest) {}
-  Actor *pActor;
+  AITargetContext(Actor *apActor, TESQuest *apQuest) : rUser(apActor), pQuest(apQuest) {}
+  Actor *rUser;
   TESQuest *pQuest;
 };
 class IAITarget {
@@ -1025,10 +1025,10 @@ public:
   void ForEach(const NearbyReferenceCheck &arFunctor) const {
     BSAutoReadLock readLock(&Lock);
     VisitReferenceHandle visitor = {&arFunctor};
-    Map.ForEach(visitor);
+    ReferenceMap.ForEach(visitor);
   }
   mutable BSReadWriteLock Lock;
-  BSTHashMap<ObjectRefHandle, ObjectRefHandle, BSTDefaultScatterTable> Map;
+  BSTHashMap<ObjectRefHandle, ObjectRefHandle, BSTDefaultScatterTable> ReferenceMap;
 };
 class BGSLoadedReferenceCollection {
 public:
@@ -1062,7 +1062,7 @@ public:
   virtual void CreateExecState();
   virtual void InitExecState(BGSProcessContext &arContext) const;
   struct ParameterArray {
-    void *pTypes;
+    void *ParametersA_pBuffer;
   } Parameters;
 };
 class BGSProcedureUseWeapon : public BGSProcedureBase {
@@ -1225,9 +1225,9 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
     } else {
       GetObjectbyPackObjTypeFunctor functor(eweapPackObjType);
       ForEachInventoryItem(actor, functor, false);
-      if (!functor.pFound)
+      if (!functor.pFoundObj)
         return;
-      if (ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, functor.pFound, 0, 1, 0, true, false, true, false, false))
+      if (ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, functor.pFoundObj, 0, 1, 0, true, false, true, false, false))
         pexecState->eUseWeaponStatus = 4;
     }
     return;
@@ -1327,7 +1327,7 @@ void BGSProcedureUseWeapon::ProcessHigh(BGSProcessContext &arContext) const {
     if (!pweapon) {
       GetObjectbyPackObjTypeFunctor functor(eweapPackObjType);
       ForEachInventoryItem(actor, functor, false);
-      pweapon = functor.pFound;
+      pweapon = functor.pFoundObj;
     }
     bool bequipped = pweapon && ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, pweapon, 0, 1, 0, true,
                                            false, true, false, false);

@@ -77,16 +77,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int HUDTargetHealthModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -108,8 +108,8 @@ public:
 
 // src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
 struct AllTestVisitorS4 {
-    bool* result;           // 00
-    AllTestTesterS4* tester;  // 08
+    bool* bres;           // 00
+    AllTestTesterS4* __this;  // 08
 };
 
 // src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
@@ -117,7 +117,7 @@ struct AllTestVisitorS4 {
 uint32_t HUDTargetHealthModel_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void* unused, AllTestItem* item)
 {
     if (item) {
-        *visitor->result &= visitor->tester->Test(item);
+        *visitor->bres &= visitor->__this->Test(item);
     }
     return 1;
 }
@@ -128,16 +128,16 @@ namespace ns_HUDTargetHealthModel_lambda_ab606b13_operator_call {
 
 template <class T>
 struct BSTOptional {
-    BSTOptional() : m_hasValue(false) {}
-    BSTOptional(const BSTOptional& rhs) : m_hasValue(false) {
-        if (rhs.m_hasValue) {
-            new (&m_value) T(rhs.m_value);
-            m_hasValue = true;
+    BSTOptional() : hasValue(false) {}
+    BSTOptional(const BSTOptional& rhs) : hasValue(false) {
+        if (rhs.hasValue) {
+            new (&AlignedBuffer) T(rhs.AlignedBuffer);
+            hasValue = true;
         }
     }
 
-    T m_value;
-    bool m_hasValue;
+    T AlignedBuffer;
+    bool hasValue;
 };
 
 struct Out {
@@ -148,25 +148,25 @@ struct Out {
     bool m_dirty;
 };
 
-struct Target {
+struct HUDTargetHealthModel {
     uint64_t m_unk00;
-    BSTOptional<uint32_t> m_opt;
-    bool m_dirty;
-    BSSpinLock m_lock;
+    BSTOptional<uint32_t> VatsTargetEvent_EventDataStruct_OptionalValue;
+    bool VatsTargetEvent_EventDataStruct_EventReceived;
+    BSSpinLock VatsTargetEvent_DataLock;
 };
 
 class Host {
 public:
     Out ReadAndClear();
-    Target* m_target;
+    HUDTargetHealthModel* __this;
 };
 
 Out Host::ReadAndClear() {
-    Target* t = m_target;
-    BSAutoLock<BSSpinLock> guard(t->m_lock);
-    Out out(t->m_opt);
-    out.m_dirty = t->m_dirty;
-    t->m_dirty = false;
+    HUDTargetHealthModel* t = __this;
+    BSAutoLock<BSSpinLock> guard(t->VatsTargetEvent_DataLock);
+    Out out(t->VatsTargetEvent_EventDataStruct_OptionalValue);
+    out.m_dirty = t->VatsTargetEvent_EventDataStruct_EventReceived;
+    t->VatsTargetEvent_EventDataStruct_EventReceived = false;
     return out;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_ab606b13_operator_call
@@ -251,23 +251,23 @@ namespace ns_HUDTargetHealthModel_lambda_6660e3ce_operator_call {
 class LookupKey;
 
 // src: reasoned name. The record the lookup returns; the walk reads its byte at +0x8.
-struct LookupRecord {
+struct BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData {
     char unk00[0x8];
-    uint8_t value;  // 8
+    uint8_t EventReceived;  // 8
 };
 
-LookupRecord* BSTCachedCalculation_lambda_b43d9181_operator_call(LookupKey* key);  // finds the record for the key
+BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData* BSTCachedCalculation_lambda_b43d9181_operator_call(LookupKey* key);  // finds the record for the key
 
 // src: reasoned name. Holds the key of a record.
 struct LookupHolder {
-    LookupKey* key;  // 00
+    LookupKey* copyAutoAimEvent;  // 00
 };
 
 // src: reasoned name (one instance of a field getter template). Returns the byte at +0x8 of the record found for
 // the held key.
 uint8_t HUDTargetHealthModel_lambda_6660e3ce_operator_call(const LookupHolder* holder)
 {
-    return BSTCachedCalculation_lambda_b43d9181_operator_call(holder->key)->value;
+    return BSTCachedCalculation_lambda_b43d9181_operator_call(holder->copyAutoAimEvent)->EventReceived;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_6660e3ce_operator_call
 
@@ -276,113 +276,113 @@ namespace ns_HUDTargetHealthModel_lambda_399cb6fa_operator_call {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the invalid handle
 
 // src: reasoned name. A handle and whether it is valid.
-struct FlaggedHandle {
-    uint32_t handle;  // 00
-    bool valid;       // 04
+struct BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData {
+    uint32_t OptionalValue_AlignedBuffer;  // 00
+    bool OptionalValue_hasValue;       // 04
 };
 
-FlaggedHandle* BSTCachedCalculation_lambda_b43d9181_operator_call(void* source);  // the handle for the source
+BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData* BSTCachedCalculation_lambda_b43d9181_operator_call(void* source);  // the handle for the source
 
 // src: reasoned name. Holds the source.
 struct HandleSourceHolder {
-    void* source;  // 00
+    void* copyAutoAimEvent;  // 00
 };
 
 // src: reasoned name (one instance of a condition template). Whether the source's handle is valid and not the
 // invalid handle.
 bool HUDTargetHealthModel_lambda_399cb6fa_operator_call(HandleSourceHolder* holder)
 {
-    return BSTCachedCalculation_lambda_b43d9181_operator_call(holder->source)->valid && BSTCachedCalculation_lambda_b43d9181_operator_call(holder->source)->handle != BSUntypedPointerHandle_21_5_hNull;
+    return BSTCachedCalculation_lambda_b43d9181_operator_call(holder->copyAutoAimEvent)->OptionalValue_hasValue && BSTCachedCalculation_lambda_b43d9181_operator_call(holder->copyAutoAimEvent)->OptionalValue_AlignedBuffer != BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_399cb6fa_operator_call
 
 // @f4 0x140ada870  game/interface/hud/HUDTargetHealthModel.cpp:106
 namespace ns_HUDTargetHealthModel_lambda_e1ca7b0c_operator_call {
 struct Object;
-struct Object2;
+struct HUDTargetHealthModel;
 struct Object3;
-struct Object4;
+struct BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData;
 struct Object5;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object3* m8; // +0x8
-    Object5* m10; // +0x10
+    HUDTargetHealthModel* __this; // +0x0
+    Object3* receivedAutoAimEvent; // +0x8
+    Object5* haveAutoAimHandle; // +0x10
 };
 
-struct Object2
+struct HUDTargetHealthModel
 {
     uint8_t pad0[0xa0];
-    int ma0; // +0xa0
+    int eCurrentTargetType; // +0xa0
 };
 
 struct Object3
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    void* m8; // +0x8
+    void* Functor; // +0x8
 };
 
-struct Object4
+struct BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData
 {
-    int m0; // +0x0
-    unsigned char m4; // +0x4
+    int OptionalValue_AlignedBuffer; // +0x0
+    unsigned char OptionalValue_hasValue; // +0x4
     uint8_t pad5[0x3];
-    unsigned char m8; // +0x8
+    unsigned char EventReceived; // +0x8
 };
 
 struct Object5
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    void* m8; // +0x8
+    void* Functor; // +0x8
 };
 
 extern int BSUntypedPointerHandle_21_5_hNull;
-Object4* BSTCachedCalculation_lambda_b43d9181_operator_call(void*);
+BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData* BSTCachedCalculation_lambda_b43d9181_operator_call(void*);
 
 bool HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(Object* apArg1)
 {
     Object3* value4;
     Object3* value;
-    Object4* result;
+    BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData* result;
     int value3;
     void* value11;
     Object5* value10;
     Object5* value5;
-    Object4* result2;
-    Object4* result3;
-    if (apArg1->m0->ma0 == 1)
+    BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData* result2;
+    BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData* result3;
+    if (apArg1->__this->eCurrentTargetType == 1)
     {
-        value4 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        value4 = apArg1->receivedAutoAimEvent;
+        if (apArg1->receivedAutoAimEvent->hasValue == 0)
         {
-            value = apArg1->m8;
-            result = BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->m8->m8);
-            value->m0 = result->m8;
-            if (value->m1 == 0)
+            value = apArg1->receivedAutoAimEvent;
+            result = BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->receivedAutoAimEvent->Functor);
+            value->AlignedBuffer = result->EventReceived;
+            if (value->hasValue == 0)
             {
-                value3 = result->m8;
-                value->m1 = 1;
+                value3 = result->EventReceived;
+                value->hasValue = 1;
             }
             value4 = value;
         }
         value11 = value4;
-        if (value4->m0 != 0)
+        if (value4->AlignedBuffer != 0)
         {
-            value10 = apArg1->m10;
-            if (apArg1->m10->m1 == 0)
+            value10 = apArg1->haveAutoAimHandle;
+            if (apArg1->haveAutoAimHandle->hasValue == 0)
             {
-                value5 = apArg1->m10;
-                result2 = BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->m10->m8);
+                value5 = apArg1->haveAutoAimHandle;
+                result2 = BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->haveAutoAimHandle->Functor);
                 unsigned char value9;
-                if (result2->m4 != 0)
+                if (result2->OptionalValue_hasValue != 0)
                 {
-                    result3 = BSTCachedCalculation_lambda_b43d9181_operator_call(value5->m8);
-                    if (result3->m0 == BSUntypedPointerHandle_21_5_hNull)
+                    result3 = BSTCachedCalculation_lambda_b43d9181_operator_call(value5->Functor);
+                    if (result3->OptionalValue_AlignedBuffer == BSUntypedPointerHandle_21_5_hNull)
                     {
                         goto L_71;
                     }
@@ -393,14 +393,14 @@ bool HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(Object* apArg1)
                     L_71: ;
                     value9 = 0;
                 }
-                value5->m0 = value9;
-                if (value5->m1 == 0)
+                value5->AlignedBuffer = value9;
+                if (value5->hasValue == 0)
                 {
-                    value5->m1 = 1;
+                    value5->hasValue = 1;
                 }
                 value10 = value5;
             }
-            if (value10->m0 == 0)
+            if (value10->AlignedBuffer == 0)
             {
                 return true;
             }
@@ -414,35 +414,35 @@ bool HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(Object* apArg1)
 // @f4 0x140ada940  game/interface/hud/HUDTargetHealthModel.cpp:112
 namespace ns_HUDTargetHealthModel_lambda_165293f3_operator_call {
 struct Object;
-struct Object2;
+struct HUDTargetHealthModel;
 struct Object3;
 struct Object4;
 struct Object5;
 struct Object6;
 struct Object7;
-struct Object8;
+struct BSTValueEventSink_VATSCommandTargetEvent_BSTEventValueData;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object3* m8; // +0x8
-    Object6* m10; // +0x10
+    HUDTargetHealthModel* __this; // +0x0
+    Object3* currentHealthTargetExpired; // +0x8
+    Object6* vatsTargetCleared; // +0x10
 };
 
-struct Object2
+struct HUDTargetHealthModel
 {
     uint8_t pad0[0x9c];
-    unsigned char m9c; // +0x9c
+    unsigned char hCurrentHealthTarget_hasValue; // +0x9c
     uint8_t pad9d[0x3];
-    int ma0; // +0xa0
+    int eCurrentTargetType; // +0xa0
 };
 
 struct Object3
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    Object4* m8; // +0x8
+    Object4* Functor; // +0x8
 };
 
 struct Object4
@@ -460,29 +460,29 @@ struct Object5
 
 struct Object6
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    Object7* m8; // +0x8
-    void* m10; // +0x10
+    Object7* Functor___this; // +0x8
+    void* Functor_copyVatsEvent; // +0x10
 };
 
 struct Object7
 {
     uint8_t pad0[0xa0];
-    int ma0; // +0xa0
+    int eCurrentTargetType; // +0xa0
 };
 
-struct Object8
+struct BSTValueEventSink_VATSCommandTargetEvent_BSTEventValueData
 {
     uint8_t pad0[0x4];
-    unsigned char m4; // +0x4
+    unsigned char OptionalValue_hasValue; // +0x4
     uint8_t pad5[0x3];
-    unsigned char m8; // +0x8
+    unsigned char EventReceived; // +0x8
 };
 
 extern void* appTimer_uiLastTime;
-Object8* BSTCachedCalculation_lambda_ab606b13_operator_call(void*);
+BSTValueEventSink_VATSCommandTargetEvent_BSTEventValueData* BSTCachedCalculation_lambda_ab606b13_operator_call(void*);
 
 bool HUDTargetHealthModel_lambda_165293f3_operator_call(Object* apArg1)
 {
@@ -491,12 +491,12 @@ bool HUDTargetHealthModel_lambda_165293f3_operator_call(Object* apArg1)
     Object3* value3;
     Object6* value7;
     Object6* value5;
-    if (apArg1->m0->m9c != 0)
+    if (apArg1->__this->hCurrentHealthTarget_hasValue != 0)
     {
-        value4 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        value4 = apArg1->currentHealthTargetExpired;
+        if (apArg1->currentHealthTargetExpired->hasValue == 0)
         {
-            sub = (Object5*)&apArg1->m8->m8->m80;
+            sub = (Object5*)&apArg1->currentHealthTargetExpired->Functor->m80;
             unsigned char value2;
             if (sub->m10 != 0 && appTimer_uiLastTime >= sub->m8)
             {
@@ -506,19 +506,19 @@ bool HUDTargetHealthModel_lambda_165293f3_operator_call(Object* apArg1)
             {
                 value2 = 0;
             }
-            value3 = apArg1->m8;
-            apArg1->m8->m0 = value2;
-            value3->m1 = 1;
+            value3 = apArg1->currentHealthTargetExpired;
+            apArg1->currentHealthTargetExpired->AlignedBuffer = value2;
+            value3->hasValue = 1;
             value4 = value3;
         }
-        if (value4->m0 == 0)
+        if (value4->AlignedBuffer == 0)
         {
-            value7 = apArg1->m10;
-            if (apArg1->m10->m1 == 0)
+            value7 = apArg1->vatsTargetCleared;
+            if (apArg1->vatsTargetCleared->hasValue == 0)
             {
-                value5 = apArg1->m10;
+                value5 = apArg1->vatsTargetCleared;
                 unsigned char value6;
-                if ((apArg1->m10->m8->ma0 == 0 && BSTCachedCalculation_lambda_ab606b13_operator_call(apArg1->m10->m10)->m8 != 0) && BSTCachedCalculation_lambda_ab606b13_operator_call(value5->m10)->m4 == 0)
+                if ((apArg1->vatsTargetCleared->Functor___this->eCurrentTargetType == 0 && BSTCachedCalculation_lambda_ab606b13_operator_call(apArg1->vatsTargetCleared->Functor_copyVatsEvent)->EventReceived != 0) && BSTCachedCalculation_lambda_ab606b13_operator_call(value5->Functor_copyVatsEvent)->OptionalValue_hasValue == 0)
                 {
                     value6 = 1;
                 }
@@ -526,14 +526,14 @@ bool HUDTargetHealthModel_lambda_165293f3_operator_call(Object* apArg1)
                 {
                     value6 = 0;
                 }
-                value5->m0 = value6;
-                if (value5->m1 == 0)
+                value5->AlignedBuffer = value6;
+                if (value5->hasValue == 0)
                 {
-                    value5->m1 = 1;
+                    value5->hasValue = 1;
                 }
                 value7 = value5;
             }
-            if (!(value7->m0 != 0 || apArg1->m0->ma0 == 2))
+            if (!(value7->AlignedBuffer != 0 || apArg1->__this->eCurrentTargetType == 2))
             {
                 goto L_b9;
             }
@@ -553,38 +553,38 @@ namespace ns_HUDTargetHealthModel_lambda_c5b5acc7_operator_call {
 
 struct HUDTargetHealthModel {
     uint8_t     pad0[0x48];
-    uint32_t    health;          // 0x48
-    bool        hasHealth;       // 0x4c
+    uint32_t    PlayerActivatePickRef_EventDataStruct_OptionalValue_AlignedBuffer;          // 0x48
+    bool        PlayerActivatePickRef_EventDataStruct_OptionalValue_hasValue;       // 0x4c
     uint8_t     pad4d[3];
-    bool        pendingVisible;  // 0x50
+    bool        PlayerActivatePickRef_EventDataStruct_EventReceived;  // 0x50
     uint8_t     pad51[3];
-    BSSpinLock  lock;            // 0x54
+    BSSpinLock  PlayerActivatePickRef_DataLock;            // 0x54
 };
 
 struct Closure {
-    HUDTargetHealthModel* model;
+    HUDTargetHealthModel* __this;
 };
 
-struct TargetHealth {
-    uint32_t      value;
-    volatile bool valid;
+struct BSTValueEventSink_PlayerActivatePickRefEvent_BSTEventValueData {
+    uint32_t      OptionalValue_AlignedBuffer;
+    volatile bool OptionalValue_hasValue;
     uint8_t       pad5[3];
-    bool          visible;
+    bool          EventReceived;
 };
 
-TargetHealth* ReadTargetHealth(Closure* self, TargetHealth* out)
+BSTValueEventSink_PlayerActivatePickRefEvent_BSTEventValueData* ReadTargetHealth(Closure* self, BSTValueEventSink_PlayerActivatePickRefEvent_BSTEventValueData* out)
 {
-    BSSpinLock* lock = &self->model->lock;
-    HUDTargetHealthModel* model = self->model;
+    BSSpinLock* lock = &self->__this->PlayerActivatePickRef_DataLock;
+    HUDTargetHealthModel* model = self->__this;
 
     lock->Lock();
-    out->valid = false;
-    if (model->hasHealth) {
-        out->value = model->health;
-        out->valid = true;
+    out->OptionalValue_hasValue = false;
+    if (model->PlayerActivatePickRef_EventDataStruct_OptionalValue_hasValue) {
+        out->OptionalValue_AlignedBuffer = model->PlayerActivatePickRef_EventDataStruct_OptionalValue_AlignedBuffer;
+        out->OptionalValue_hasValue = true;
     }
-    out->visible = model->pendingVisible;
-    model->pendingVisible = false;
+    out->EventReceived = model->PlayerActivatePickRef_EventDataStruct_EventReceived;
+    model->PlayerActivatePickRef_EventDataStruct_EventReceived = false;
     if (lock)
         lock->Unlock();
     return out;
@@ -612,14 +612,14 @@ class LookupGetter {
 public:
     LookupGetterValue HUDTargetHealthModel_lambda_4df57953_operator_call();
 
-    LookupGetterKey* key;  // 00
+    LookupGetterKey* copyVatsEvent;  // 00
 };
 
 // Looks the key up and returns the record's field at +0x0.
 LookupGetterValue LookupGetter::HUDTargetHealthModel_lambda_4df57953_operator_call()
 {
     LookupGetterValue result;
-    result.value = BSTCachedCalculation_lambda_ab606b13_operator_call(key)->field;
+    result.value = BSTCachedCalculation_lambda_ab606b13_operator_call(copyVatsEvent)->field;
     return result;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_4df57953_operator_call
@@ -645,14 +645,14 @@ class LookupGetter {
 public:
     LookupGetterValue HUDTargetHealthModel_lambda_b540a6ac_operator_call();
 
-    LookupGetterKey* key;  // 00
+    LookupGetterKey* copyAutoAimEvent;  // 00
 };
 
 // Looks the key up and returns the record's field at +0x0.
 LookupGetterValue LookupGetter::HUDTargetHealthModel_lambda_b540a6ac_operator_call()
 {
     LookupGetterValue result;
-    result.value = BSTCachedCalculation_lambda_b43d9181_operator_call(key)->field;
+    result.value = BSTCachedCalculation_lambda_b43d9181_operator_call(copyAutoAimEvent)->field;
     return result;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_b540a6ac_operator_call
@@ -678,14 +678,14 @@ class LookupGetter {
 public:
     LookupGetterValue HUDTargetHealthModel_lambda_689881a7_operator_call();
 
-    LookupGetterKey* key;  // 00
+    LookupGetterKey* copyActivateEvent;  // 00
 };
 
 // Looks the key up and returns the record's field at +0x0.
 LookupGetterValue LookupGetter::HUDTargetHealthModel_lambda_689881a7_operator_call()
 {
     LookupGetterValue result;
-    result.value = BSTCachedCalculation_lambda_c5b5acc7_operator_call(key)->field;
+    result.value = BSTCachedCalculation_lambda_c5b5acc7_operator_call(copyActivateEvent)->field;
     return result;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_689881a7_operator_call
@@ -723,16 +723,16 @@ extern "C" void* HUDTargetHealthModel_lambda_b6076428_operator_call(HUDRolloverM
 namespace ns_HUDTargetHealthModel_lambda_773cb59d_operator_call {
 struct TargetHandle
 {
-    uint32_t bits;
+    uint32_t iBits;
 };
 
-struct TargetSmartPtr
+struct NiPointer_TESObjectREFR
 {
-    void* ptr;
+    void* m_pObject;
 };
 
 const TargetHandle& BSTCachedCalculation_lambda_b43d9181_operator_call(void* calculation);
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const TargetHandle* handle, TargetSmartPtr& outPtr);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const TargetHandle* handle, NiPointer_TESObjectREFR& outPtr);
 
 struct CachedTargetHandle
 {
@@ -745,11 +745,11 @@ struct TargetHealthLambda
 {
     CachedTargetHandle* cache;
 
-    TargetSmartPtr& HUDTargetHealthModel_lambda_773cb59d_operator_call(TargetSmartPtr& outPtr);
+    NiPointer_TESObjectREFR& HUDTargetHealthModel_lambda_773cb59d_operator_call(NiPointer_TESObjectREFR& outPtr);
 };
 
 // src: PC_PDB_2019 0x140adabf0
-TargetSmartPtr& TargetHealthLambda::HUDTargetHealthModel_lambda_773cb59d_operator_call(TargetSmartPtr& outPtr)
+NiPointer_TESObjectREFR& TargetHealthLambda::HUDTargetHealthModel_lambda_773cb59d_operator_call(NiPointer_TESObjectREFR& outPtr)
 {
     CachedTargetHandle* entry = cache;
     if (!entry->hasValue)
@@ -767,7 +767,7 @@ TargetSmartPtr& TargetHealthLambda::HUDTargetHealthModel_lambda_773cb59d_operato
     }
 
     TargetHandle resolvedHandle = entry->handle;
-    outPtr.ptr = 0;
+    outPtr.m_pObject = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&resolvedHandle, outPtr);
     return outPtr;
 }
@@ -779,15 +779,15 @@ extern "C" void* BSTCachedCalculation_lambda_ab606b13_operator_call(void* self);
 extern "C" void* BSTCachedCalculation_lambda_b6076428_operator_call(void* self);
 
 struct HUDTargetHealthModel_lambda_26f1cecd_operator_call_Struct {
-    void* unk00;
-    void* unk08;
+    void* copyVatsEvent;
+    void* spVatsTarget;
 };
 
 extern "C" bool HUDTargetHealthModel_lambda_26f1cecd_operator_call(HUDTargetHealthModel_lambda_26f1cecd_operator_call_Struct* self)
 {
-    void* a = BSTCachedCalculation_lambda_ab606b13_operator_call(self->unk00);
+    void* a = BSTCachedCalculation_lambda_ab606b13_operator_call(self->copyVatsEvent);
     if (*(reinterpret_cast<uint8_t*>(a) + 4) != 0) {
-        void* b = BSTCachedCalculation_lambda_b6076428_operator_call(self->unk08);
+        void* b = BSTCachedCalculation_lambda_b6076428_operator_call(self->spVatsTarget);
         if (*reinterpret_cast<void**>(b) != nullptr) {
             return true;
         }
@@ -802,15 +802,15 @@ extern "C" void* BSTCachedCalculation_lambda_b43d9181_operator_call(void* self);
 extern "C" void* BSTCachedCalculation_lambda_773cb59d_operator_call(void* self);
 
 struct HUDTargetHealthModel_lambda_26f1cecd_operator_call_Struct {
-    void* unk00;
-    void* unk08;
+    void* copyAutoAimEvent;
+    void* spAutoAimTarget;
 };
 
 extern "C" bool HUDTargetHealthModel_lambda_3d5bff63_operator_call(HUDTargetHealthModel_lambda_26f1cecd_operator_call_Struct* self)
 {
-    void* a = BSTCachedCalculation_lambda_b43d9181_operator_call(self->unk00);
+    void* a = BSTCachedCalculation_lambda_b43d9181_operator_call(self->copyAutoAimEvent);
     if (*(reinterpret_cast<uint8_t*>(a) + 4) != 0) {
-        void* b = BSTCachedCalculation_lambda_773cb59d_operator_call(self->unk08);
+        void* b = BSTCachedCalculation_lambda_773cb59d_operator_call(self->spAutoAimTarget);
         if (*reinterpret_cast<void**>(b) != nullptr) {
             return true;
         }
@@ -822,27 +822,27 @@ extern "C" bool HUDTargetHealthModel_lambda_3d5bff63_operator_call(HUDTargetHeal
 // @f4 0x140adad90  game/interface/hud/HUDTargetHealthModel.cpp:134
 namespace ns_HUDTargetHealthModel_lambda_aa5ded43_operator_call {
 class ChainKey;
-class ChainLink;
+class BSPointerHandleSmartPointer;
 class ChainTarget;
 
-ChainLink* BSTCachedCalculation_lambda_ba986178_operator_call(ChainKey* key);    // finds the link for the key
+BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_ba986178_operator_call(ChainKey* key);    // finds the link for the key
 void* GetAsActor_TESForm(ChainTarget* target);  // works on the link's target
 
 // src: reasoned name. Holds a chain key.
 struct ChainHolder {
-    ChainKey* key;  // 00
+    ChainKey* spActivateTarget;  // 00
 };
 
 // src: reasoned name. A link whose first field is its target.
-class ChainLink {
+class BSPointerHandleSmartPointer {
 public:
-    ChainTarget* target;  // 00
+    ChainTarget* m_pObject;  // 00
 };
 
 // src: reasoned name (one instance of a forwarding template). Looks up the held key's link and forwards its target.
 void* HUDTargetHealthModel_lambda_aa5ded43_operator_call(const ChainHolder* holder)
 {
-    return GetAsActor_TESForm(BSTCachedCalculation_lambda_ba986178_operator_call(holder->key)->target);
+    return GetAsActor_TESForm(BSTCachedCalculation_lambda_ba986178_operator_call(holder->spActivateTarget)->m_pObject);
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_aa5ded43_operator_call
 
@@ -950,24 +950,24 @@ void* PlayerCharacter_GetActorDoingPlayerCommand(LazyGlobalSource* owner);  // c
 // src: reasoned name. A pointer computed on first use from the global owner.
 struct GlobalLazyCache {
     void* value;          // 00
-    bool present;         // 08
+    bool hasValue;         // 08
 };
 
 // Stores the value into the cache, constructing it when it was empty (an optional-style assignment).
 inline void AssignCached(GlobalLazyCache* cache, void* const& value)
 {
-    if (cache->present) {
+    if (cache->hasValue) {
         cache->value = value;
     } else {
         cache->value = value;
-        cache->present = true;
+        cache->hasValue = true;
     }
 }
 
 // Fills the global-sourced cache on first use and returns its value.
 inline void* GetCached(GlobalLazyCache* cache)
 {
-    if (!cache->present) {
+    if (!cache->hasValue) {
         AssignCached(cache, PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2));
     }
     return cache->value;
@@ -975,16 +975,16 @@ inline void* GetCached(GlobalLazyCache* cache)
 
 // src: reasoned name. A functor comparing two lazily cached objects.
 struct TwoLazyCaches {
-    HeldLazyCache* first;     // 00
-    GlobalLazyCache* second;  // 08
+    HeldLazyCache* pickRefActor;     // 00
+    GlobalLazyCache* actorDoingPlayerCommand;  // 08
 };
 
 // src: reasoned name (one instance of a functor template). Whether both caches hold the same object.
 bool HUDTargetHealthModel_lambda_026517e8_operator_call(TwoLazyCaches* functor)
 {
-    HeldLazyCache* first = functor->first;
+    HeldLazyCache* first = functor->pickRefActor;
     GetCached(first);
-    return first->value == GetCached(functor->second);
+    return first->value == GetCached(functor->actorDoingPlayerCommand);
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_026517e8_operator_call
 
@@ -1064,9 +1064,9 @@ bool HUDTargetHealthModel_lambda_bb52476c_operator_call(HeldLazyCache** holder)
 namespace ns_HUDTargetHealthModel_lambda_0c5868dc_operator_call {
 // The engine types this unit reads. The shared headers do not carry them yet.
 
-struct CachedRef
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* m_ref;   // 0x00
+    TESObjectREFR* m_pObject;   // 0x00
 };
 
 struct Actor
@@ -1082,7 +1082,7 @@ extern Actor* GetAsActor_TESForm(TESObjectREFR* a_ref);
 
 struct SubjectCache;   // the memoised subject reference, computed out of line
 
-extern CachedRef* BSTCachedCalculation_lambda_ba986178_operator_call(SubjectCache* a_cache);
+extern BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_ba986178_operator_call(SubjectCache* a_cache);
 
 // The storage the external first calculation reads.
 struct FirstCalc
@@ -1093,20 +1093,20 @@ struct FirstCalc
 // True when the external test passes; computed at most once.
 struct FirstCache
 {
-    bool      m_value;      // 0x00
-    bool      m_valid;      // 0x01
+    bool      AlignedBuffer;      // 0x00
+    bool      hasValue;      // 0x01
     uint8_t   m_gap02[6];   // 0x02
     FirstCalc m_calc;       // 0x08
 
     __forceinline bool& operator()()
     {
-        if (!m_valid)
+        if (!hasValue)
         {
-            m_value = HUDTargetHealthModel_lambda_026517e8_operator_call(&m_calc);
-            if (!m_valid)
-                m_valid = true;
+            AlignedBuffer = HUDTargetHealthModel_lambda_026517e8_operator_call(&m_calc);
+            if (!hasValue)
+                hasValue = true;
         }
-        return m_value;
+        return AlignedBuffer;
     }
 };
 
@@ -1114,17 +1114,17 @@ struct FirstCache
 struct TargetActorCache
 {
     Actor*        m_actor;      // 0x00
-    bool          m_valid;      // 0x08
+    bool          hasValue;      // 0x08
     uint8_t       m_gap09[7];   // 0x09
-    SubjectCache* m_subject;    // 0x10
+    SubjectCache* Functor;    // 0x10
 
     __forceinline Actor*& operator()()
     {
-        if (!m_valid)
+        if (!hasValue)
         {
-            m_actor = GetAsActor_TESForm(BSTCachedCalculation_lambda_ba986178_operator_call(m_subject)->m_ref);
-            if (!m_valid)
-                m_valid = true;
+            m_actor = GetAsActor_TESForm(BSTCachedCalculation_lambda_ba986178_operator_call(Functor)->m_pObject);
+            if (!hasValue)
+                hasValue = true;
         }
         return m_actor;
     }
@@ -1133,55 +1133,55 @@ struct TargetActorCache
 // True when the target carries the flag tested by bit 26; computed at most once.
 struct TargetFlagCache
 {
-    bool              m_value;    // 0x00
-    bool              m_valid;    // 0x01
+    bool              AlignedBuffer;    // 0x00
+    bool              hasValue;    // 0x01
     uint8_t           m_gap02[6]; // 0x02
-    TargetActorCache* m_target;   // 0x08
+    TargetActorCache* Functor;   // 0x08
 
     __forceinline bool& operator()()
     {
-        if (!m_valid)
+        if (!hasValue)
         {
-            m_value = ((*m_target)()->m_flags >> 26) & 1;
-            if (!m_valid)
-                m_valid = true;
+            AlignedBuffer = ((*Functor)()->m_flags >> 26) & 1;
+            if (!hasValue)
+                hasValue = true;
         }
-        return m_value;
+        return AlignedBuffer;
     }
 };
 
 // True when the player may do a favour for the target; computed at most once.
 struct TargetFavorCache
 {
-    bool              m_value;    // 0x00
-    bool              m_valid;    // 0x01
+    bool              AlignedBuffer;    // 0x00
+    bool              hasValue;    // 0x01
     uint8_t           m_gap02[6]; // 0x02
-    TargetActorCache* m_target;   // 0x08
+    TargetActorCache* Functor;   // 0x08
 
     __forceinline bool& operator()()
     {
-        if (!m_valid)
+        if (!hasValue)
         {
-            m_value = (*m_target)()->GetCanDoFavor(true);
-            if (!m_valid)
-                m_valid = true;
+            AlignedBuffer = (*Functor)()->GetCanDoFavor(true);
+            if (!hasValue)
+                hasValue = true;
         }
-        return m_value;
+        return AlignedBuffer;
     }
 };
 
 // What the callback captured: the three memoised tests.
 struct TargetTests
 {
-    FirstCache*       m_first;   // 0x00
-    TargetFlagCache*  m_flag;    // 0x08
-    TargetFavorCache* m_favor;   // 0x10
+    FirstCache*       targetIsActorDoingPlayerCommand;   // 0x00
+    TargetFlagCache*  pickRefActorIsTeammate;    // 0x08
+    TargetFavorCache* targetActorCanDoFavor;   // 0x10
 };
 
 // src: PC_PDB_2019 0x140adb050
 bool HUDTargetHealthModel_lambda_0c5868dc_operator_call(TargetTests* a_self)
 {
-    return (*a_self->m_first)() || (*a_self->m_flag)() || (*a_self->m_favor)();
+    return (*a_self->targetIsActorDoingPlayerCommand)() || (*a_self->pickRefActorIsTeammate)() || (*a_self->targetActorCanDoFavor)();
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_0c5868dc_operator_call
 
@@ -1190,8 +1190,8 @@ namespace ns_HUDTargetHealthModel_lambda_1dcd6e1e_operator_call {
 // The lazily resolved first value.  src: reasoned name
 struct LazyFirst
 {
-    uint8_t m_bValue;       // 0x00
-    uint8_t m_bValid;       // 0x01
+    uint8_t AlignedBuffer;       // 0x00
+    uint8_t hasValue;       // 0x01
     uint8_t m_auUnk002[6];  // 0x02
     uint8_t m_kData[0x20];  // 0x08
 };
@@ -1200,18 +1200,18 @@ struct LazyFirst
 struct InnerRecord
 {
     void* m_pValue;         // 0x00
-    uint8_t m_bValid;       // 0x08
+    uint8_t hasValue;       // 0x08
     uint8_t m_auUnk009[7];  // 0x09
-    void* m_pHandle;        // 0x10
+    void* Functor;        // 0x10
 };
 
 // The lazily resolved second value.  src: reasoned name
 struct LazySecond
 {
-    uint8_t m_bValue;       // 0x00
-    uint8_t m_bValid;       // 0x01
+    uint8_t AlignedBuffer;       // 0x00
+    uint8_t hasValue;       // 0x01
     uint8_t m_auUnk002[6];  // 0x02
-    InnerRecord* m_pInner;  // 0x08
+    InnerRecord* Functor;  // 0x08
 };
 
 // The object with the flags at 0x130.  src: reasoned name
@@ -1224,8 +1224,8 @@ struct FlaggedObject
 // The owning object.  src: reasoned name
 struct OwnerObject
 {
-    LazyFirst* m_pFirst;    // 0x00
-    LazySecond* m_pSecond;  // 0x08
+    LazyFirst* validPickRefActor;    // 0x00
+    LazySecond* targetIsEssentialDown;  // 0x08
 };
 
 // Resolves the first lazy value.  src: reasoned name
@@ -1240,33 +1240,33 @@ extern "C" FlaggedObject* GetAsActor_TESForm(void* pValue);
 // Tests both lazily resolved values.  src: reasoned name
 bool HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(OwnerObject* pOwner)
 {
-    LazyFirst* pFirst = pOwner->m_pFirst;
-    if (!pFirst->m_bValid)
+    LazyFirst* pFirst = pOwner->validPickRefActor;
+    if (!pFirst->hasValue)
     {
-        pFirst->m_bValue = HUDTargetHealthModel_lambda_0c5868dc_operator_call(pFirst->m_kData);
-        if (!pFirst->m_bValid)
-            pFirst->m_bValid = 1;
+        pFirst->AlignedBuffer = HUDTargetHealthModel_lambda_0c5868dc_operator_call(pFirst->m_kData);
+        if (!pFirst->hasValue)
+            pFirst->hasValue = 1;
     }
-    if (!pFirst->m_bValue)
+    if (!pFirst->AlignedBuffer)
         goto fail;
 
-    LazySecond* pSecond = pOwner->m_pSecond;
-    if (!pSecond->m_bValid)
+    LazySecond* pSecond = pOwner->targetIsEssentialDown;
+    if (!pSecond->hasValue)
     {
-        InnerRecord* pInner = pSecond->m_pInner;
-        if (!pInner->m_bValid)
+        InnerRecord* pInner = pSecond->Functor;
+        if (!pInner->hasValue)
         {
-            pInner->m_pValue = GetAsActor_TESForm(*BSTCachedCalculation_lambda_ba986178_operator_call(pInner->m_pHandle));
-            if (!pInner->m_bValid)
-                pInner->m_bValid = 1;
+            pInner->m_pValue = GetAsActor_TESForm(*BSTCachedCalculation_lambda_ba986178_operator_call(pInner->Functor));
+            if (!pInner->hasValue)
+                pInner->hasValue = 1;
         }
 
         FlaggedObject* pValue = (FlaggedObject*)pInner->m_pValue;
-        pSecond->m_bValue = (pValue->m_uiFlags & 0x1E0000) == 0xE0000;
-        if (!pSecond->m_bValid)
-            pSecond->m_bValid = 1;
+        pSecond->AlignedBuffer = (pValue->m_uiFlags & 0x1E0000) == 0xE0000;
+        if (!pSecond->hasValue)
+            pSecond->hasValue = 1;
     }
-    if (!pSecond->m_bValue)
+    if (!pSecond->AlignedBuffer)
         goto fail;
     return true;
 fail:
@@ -1276,15 +1276,15 @@ fail:
 
 // @f4 0x140adb250  game/interface/hud/HUDTargetHealthModel.cpp:145
 namespace ns_HUDTargetHealthModel_lambda_0decbe5d_operator_call {
-struct EventData
+struct BSTValueEventSink_PlayerActivatePickRefEvent_BSTEventValueData
 {
     uint8_t pad0[4];
-    uint8_t valid;
+    uint8_t OptionalValue_hasValue;
 };
 
 struct BSTOptional_EventData
 {
-    EventData data;
+    BSTValueEventSink_PlayerActivatePickRefEvent_BSTEventValueData data;
 };
 
 struct TargetNode
@@ -1295,16 +1295,16 @@ struct TargetNode
 
 struct TargetCache
 {
-    bool value;
-    uint8_t initialized;
+    bool AlignedBuffer;
+    uint8_t hasValue;
     uint8_t pad02[6];
     void* source;
 };
 
 struct LambdaContext
 {
-    void* sink;
-    void* calculation;
+    void* copyActivateEvent;
+    void* spActivateTarget;
     TargetCache* cache;
 };
 
@@ -1315,27 +1315,27 @@ extern "C" bool HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(void* source)
 // src: PC_PDB_2019 0x140adb250
 bool lambda_0decbe5db9670466415220d42eed41b6_operator(LambdaContext* self)
 {
-    if (BSTCachedCalculation_lambda_c5b5acc7_operator_call(self->sink)->data.valid == 0)
+    if (BSTCachedCalculation_lambda_c5b5acc7_operator_call(self->copyActivateEvent)->data.OptionalValue_hasValue == 0)
         goto fail;
 
-    if (*(void**)BSTCachedCalculation_lambda_ba986178_operator_call(self->calculation) == nullptr)
+    if (*(void**)BSTCachedCalculation_lambda_ba986178_operator_call(self->spActivateTarget) == nullptr)
         goto fail;
 
-    TargetNode* node = (TargetNode*)*(void**)BSTCachedCalculation_lambda_ba986178_operator_call(self->calculation);
+    TargetNode* node = (TargetNode*)*(void**)BSTCachedCalculation_lambda_ba986178_operator_call(self->spActivateTarget);
     TargetNode* matched = node->kind == 0x41 ? node : nullptr;
     if (matched == nullptr)
         goto fail;
 
     TargetCache* cache = self->cache;
-    if (cache->initialized == 0)
+    if (cache->hasValue == 0)
     {
         bool result = HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(&cache->source);
-        cache->value = result;
-        if (cache->initialized == 0)
-            cache->initialized = 1;
+        cache->AlignedBuffer = result;
+        if (cache->hasValue == 0)
+            cache->hasValue = 1;
     }
 
-    if (cache->value == 0)
+    if (cache->AlignedBuffer == 0)
         goto fail;
 
     return true;
@@ -1467,30 +1467,30 @@ struct Source;
 int HUDTargetHealthModel_lambda_80ecd673_operator_call(Source* source);
 
 struct Cache {
-    int value;                  // 0x00
-    bool valid;                 // 0x04
-    Source* source;   // 0x08
+    int AlignedBuffer;                  // 0x00
+    bool hasValue;                 // 0x04
+    Source* Functor;   // 0x08
 };
 
-struct Limit {
+struct HUDTargetHealthModel {
     char pad[0xa0];
-    int limit;                  // 0xa0
+    int eCurrentTargetType;                  // 0xa0
 };
 
 struct Check {
-    Cache* cache;     // 0x00
-    Limit* limit;     // 0x08
+    Cache* nextPossibleType;     // 0x00
+    HUDTargetHealthModel* __this;     // 0x08
 };
 
 bool HUDTargetHealthModel_lambda_ebed50ea_operator_call(Check* self)
 {
-    Cache* cache = self->cache;
-    if (!cache->valid) {
-        cache->value = HUDTargetHealthModel_lambda_80ecd673_operator_call(cache->source);
-        if (!cache->valid)
-            cache->valid = true;
+    Cache* cache = self->nextPossibleType;
+    if (!cache->hasValue) {
+        cache->AlignedBuffer = HUDTargetHealthModel_lambda_80ecd673_operator_call(cache->Functor);
+        if (!cache->hasValue)
+            cache->hasValue = true;
     }
-    return cache->value <= self->limit->limit;
+    return cache->AlignedBuffer <= self->__this->eCurrentTargetType;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_ebed50ea_operator_call
 
@@ -1900,37 +1900,37 @@ public:
 };
 
 // Target identity reported by the health meter.
-struct TargetValue
+struct BSPointerHandle_TESObjectREFR
 {
-	TargetValue() {}
+	BSPointerHandle_TESObjectREFR() {}
 
-	bool operator==(const TargetValue& arOther) const { return uiValue == arOther.uiValue; }
+	bool operator==(const BSPointerHandle_TESObjectREFR& arOther) const { return iBits == arOther.iBits; }
 
-	uint32_t uiValue;
+	uint32_t iBits;
 };
 
 struct HUDTargetHealthModel
 {
 	const void* const* vtable;
-	uint64_t unk08;
+	uint64_t VatsTargetEvent_EventDataStruct_OptionalValue;
 	uint64_t unk10;
 	uint64_t unk18;
 	uint64_t unk20;
-	uint64_t unk28;
+	uint64_t PlayerAutoAimActor_EventDataStruct_OptionalValue;
 	uint64_t unk30;
 	uint64_t unk38;
 	uint64_t unk40;
-	uint64_t unk48;
+	uint64_t PlayerActivatePickRef_EventDataStruct_OptionalValue;
 	uint64_t unk50;
 	uint64_t unk58;
 	uint64_t unk60;
-	uint64_t unk68;
+	uint64_t ForcedEnemyHealthPercent_EventDataStruct_OptionalValue;
 	uint64_t unk70;
 	uint64_t unk78;
 	uint64_t HealthDisplayTimer_StartTime;
 	uint64_t HealthDisplayTimer_EndTime;
 	uint64_t unk90;
-	BSTOptional<TargetValue> kTarget;  // 98
+	BSTOptional<BSPointerHandle_TESObjectREFR> hCurrentHealthTarget;  // 98
 };
 
 struct CachedVisibility
@@ -1940,14 +1940,14 @@ struct CachedVisibility
 
 struct TargetValueGetter
 {
-	TargetValue HUDTargetHealthModel_lambda_bf636fe8_operator_call() const;
+	BSPointerHandle_TESObjectREFR HUDTargetHealthModel_lambda_bf636fe8_operator_call() const;
 };
 
 struct UpdateTargetClosure
 {
-	CachedVisibility* pVisible;
-	HUDTargetHealthModel* pModel;
-	const TargetValueGetter* pGetTarget;
+	CachedVisibility* updateHealthTarget;
+	HUDTargetHealthModel* __this;
+	const TargetValueGetter* getNextHealthTarget;
 
 	bool HUDTargetHealthModel_lambda_fc4892b8_operator_call() const;
 };
@@ -1955,7 +1955,7 @@ struct UpdateTargetClosure
 // Refreshes the cached target when the meter is visible; true if it changed.
 bool UpdateTargetClosure::HUDTargetHealthModel_lambda_fc4892b8_operator_call() const
 {
-	return pVisible->BSTCachedCalculation_lambda_ebed50ea_operator_call() && pModel->kTarget.SetValueIfDifferent(pGetTarget->HUDTargetHealthModel_lambda_bf636fe8_operator_call());
+	return updateHealthTarget->BSTCachedCalculation_lambda_ebed50ea_operator_call() && __this->hCurrentHealthTarget.SetValueIfDifferent(getNextHealthTarget->HUDTargetHealthModel_lambda_bf636fe8_operator_call());
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_fc4892b8_operator_call
 
@@ -1966,20 +1966,20 @@ struct Arg1;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 __this;
 };
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_pObject;
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(unsigned __int64);
 
 Arg1* HUDTargetHealthModel_lambda_bf069a7c_operator_call(Object* apThis, Arg1* apArg1)
 {
-	unsigned __int64 v0 = apThis->u0;
-	apArg1->u0 = 0;
+	unsigned __int64 v0 = apThis->__this;
+	apArg1->m_pObject = 0;
 	BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(v0 + 0x98);
 	return apArg1;
 }
@@ -1988,27 +1988,27 @@ Arg1* HUDTargetHealthModel_lambda_bf069a7c_operator_call(Object* apThis, Arg1* a
 // @f4 0x140adb6a0  game/interface/hud/HUDTargetHealthModel.cpp:196
 namespace ns_HUDTargetHealthModel_lambda_55370293_operator_call {
 class ChainKey;
-class ChainLink;
+class BSPointerHandleSmartPointer;
 class ChainTarget;
 
-ChainLink* BSTCachedCalculation_lambda_bf069a7c_operator_call(ChainKey* key);    // finds the link for the key
+BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_bf069a7c_operator_call(ChainKey* key);    // finds the link for the key
 void* GetAsActor_TESForm(ChainTarget* target);  // works on the link's target
 
 // src: reasoned name. Holds a chain key.
 struct ChainHolder {
-    ChainKey* key;  // 00
+    ChainKey* spCurrentHealthTarget;  // 00
 };
 
 // src: reasoned name. A link whose first field is its target.
-class ChainLink {
+class BSPointerHandleSmartPointer {
 public:
-    ChainTarget* target;  // 00
+    ChainTarget* m_pObject;  // 00
 };
 
 // src: reasoned name (one instance of a forwarding template). Looks up the held key's link and forwards its target.
 void* HUDTargetHealthModel_lambda_55370293_operator_call(const ChainHolder* holder)
 {
-    return GetAsActor_TESForm(BSTCachedCalculation_lambda_bf069a7c_operator_call(holder->key)->target);
+    return GetAsActor_TESForm(BSTCachedCalculation_lambda_bf069a7c_operator_call(holder->spCurrentHealthTarget)->m_pObject);
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_55370293_operator_call
 
@@ -2330,29 +2330,29 @@ int32_t HUDTargetHealthModel_lambda_0369d940_operator_call(void* part);  // comp
 
 // src: reasoned name. A value computed once from the part at +8, and whether it has been.
 struct LazyLevel {
-    int32_t value;  // 00
-    bool isSet;     // 04
+    int32_t AlignedBuffer;  // 00
+    bool hasValue;     // 04
     char unk05[3];
-    char part[8];   // 08
+    char Functor___this[8];   // 08
 };
 
 // src: reasoned name. A functor holding the lazy value.
 struct LazyLevelHolder {
-    LazyLevel* lazy;  // 00
+    LazyLevel* angleToPlayer_Degrees;  // 00
 };
 
 // src: reasoned name (one instance of a condition template). Computes the value the first time; whether its size is
 // above the threshold.
 bool HUDTargetHealthModel_lambda_b80b6739_operator_call(LazyLevelHolder* holder)
 {
-    LazyLevel* lazy = holder->lazy;
-    if (!lazy->isSet) {
-        lazy->value = HUDTargetHealthModel_lambda_0369d940_operator_call(lazy->part);
-        if (!lazy->isSet) {
-            lazy->isSet = true;
+    LazyLevel* lazy = holder->angleToPlayer_Degrees;
+    if (!lazy->hasValue) {
+        lazy->AlignedBuffer = HUDTargetHealthModel_lambda_0369d940_operator_call(lazy->Functor___this);
+        if (!lazy->hasValue) {
+            lazy->hasValue = true;
         }
     }
-    return abs(lazy->value) > iEnemyHealthDisplayAngle_uValue_str;
+    return abs(lazy->AlignedBuffer) > iEnemyHealthDisplayAngle_uValue_str;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_b80b6739_operator_call
 
@@ -2519,8 +2519,8 @@ bool HUDTargetHealthModel_lambda_711500ec_operator_call(HeldLazyCache** holder)
 namespace ns_HUDTargetHealthModel_lambda_3e26f1f2_operator_call {
 // The cached id record held by the object.  src: reasoned name
 struct CachedId {
-    uint32_t id;      // 0x00
-    uint8_t cached;   // 0x04
+    uint32_t AlignedBuffer;      // 0x00
+    uint8_t hasValue;   // 0x04
 };
 
 // The object compared against the cached id.  src: reasoned name
@@ -2531,9 +2531,9 @@ struct ComparedObject {
 
 // The owning object.  src: reasoned name
 struct OwnerObject {
-    CachedId* cachedId;         // 0x00
-    ComparedObject* compared;   // 0x08
-    void* handle;               // 0x10
+    CachedId* currentSpeaker;         // 0x00
+    ComparedObject* __this;   // 0x08
+    void* currentScene;               // 0x10
 };
 
 // The singleton the id comes from.  src: reasoned name
@@ -2551,18 +2551,18 @@ extern "C" bool BGSScene_QPlayerDialogueScene(BGSScene* node);
 // derived from the handle is flagged.  src: reasoned name
 bool CheckCachedNode(OwnerObject* self)
 {
-    ComparedObject* compared = self->compared;
-    CachedId* cached = self->cachedId;
-    if (!cached->cached) {
-        self->cachedId->id = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->field14;
-        cached->cached = 1;
+    ComparedObject* compared = self->__this;
+    CachedId* cached = self->currentSpeaker;
+    if (!cached->hasValue) {
+        self->currentSpeaker->AlignedBuffer = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->field14;
+        cached->hasValue = 1;
     }
-    if (cached->id != compared->field98)
+    if (cached->AlignedBuffer != compared->field98)
         return false;
-    if (*BSTCachedCalculation_lambda_711500ec_operator_call(self->handle) == 0)
+    if (*BSTCachedCalculation_lambda_711500ec_operator_call(self->currentScene) == 0)
         goto fail;
     {
-        BGSScene* node = *BSTCachedCalculation_lambda_711500ec_operator_call(self->handle);
+        BGSScene* node = *BSTCachedCalculation_lambda_711500ec_operator_call(self->currentScene);
         bool ok;
         if (node->pTemplateScene) {
             ok = BGSScene_QPlayerDialogueScene(node->pTemplateScene);
@@ -2591,54 +2591,54 @@ struct OwnerObject
     char pad00[8];
 };
 
-struct TargetState
+struct HUDTargetHealthModel
 {
     char pad00[0x9c];
-    bool valid;
+    bool hCurrentHealthTarget_hasValue;
     char pad9d[3];
-    int  mode;
+    int  eCurrentTargetType;
 };
 
 struct LazyRef
 {
     void* value;
-    bool  set;
-    void* getter;
+    bool  hasValue;
+    void* Functor;
 };
 
 struct LazyModeFlag
 {
-    bool                   value;
-    bool                   set;
-    TargetState* state;
+    bool                   AlignedBuffer;
+    bool                   hasValue;
+    HUDTargetHealthModel* Functor;
 };
 
 struct LazyNodeFlag
 {
-    bool                  value;
-    bool                  set;
+    bool                  AlignedBuffer;
+    bool                  hasValue;
     char                  pad02[6];
     OwnerObject node;
 };
 
 struct LazyDataFlag
 {
-    bool value;
-    bool set;
+    bool AlignedBuffer;
+    bool hasValue;
     char pad02[6];
-    char data[8];
+    char Functor_copyActivateEvent[8];
 };
 
 struct Lambda
 {
-    TargetState*  state;
-    LazyRef*      ref;
-    LazyModeFlag* modeFlag;
-    void*                   getterA;
-    void*                   getterB;
-    LazyNodeFlag* nodeFlag;
-    void*                   getterC;
-    LazyDataFlag* dataFlag;
+    HUDTargetHealthModel*  __this;
+    LazyRef*      pactor;
+    LazyModeFlag* isVatsTarget;
+    void*                   isDead;
+    void*                   playerTurnedAway;
+    LazyNodeFlag* isSpeechTarget;
+    void*                   inCombat;
+    LazyDataFlag* hasActivateTarget;
 };
 
 bool HUDTargetHealthModel_lambda_3e26f1f2_operator_call(OwnerObject* a_node);
@@ -2652,48 +2652,48 @@ bool HUDTargetHealthModel_lambda_0decbe5d_operator_call(void* a_data);
 bool HUDTargetHealthModel_lambda_5dbb9043_operator_call(Lambda* a_this)
 {
     auto getRef = [](LazyRef* a_lazy) -> void* {
-        if (!a_lazy->set) {
-            void* v = GetAsActor_TESForm(*BSTCachedCalculation_lambda_bf069a7c_operator_call(a_lazy->getter));
+        if (!a_lazy->hasValue) {
+            void* v = GetAsActor_TESForm(*BSTCachedCalculation_lambda_bf069a7c_operator_call(a_lazy->Functor));
             a_lazy->value = v;
-            if (!a_lazy->set) {
-                a_lazy->set = true;
+            if (!a_lazy->hasValue) {
+                a_lazy->hasValue = true;
             }
         }
         return a_lazy->value;
     };
     auto getModeFlag = [](LazyModeFlag* a_lazy) -> bool {
-        if (!a_lazy->set) {
-            bool& r = a_lazy->value;
-            r = a_lazy->state->mode == 0;
-            a_lazy->set = true;
+        if (!a_lazy->hasValue) {
+            bool& r = a_lazy->AlignedBuffer;
+            r = a_lazy->Functor->eCurrentTargetType == 0;
+            a_lazy->hasValue = true;
         }
-        return a_lazy->value;
+        return a_lazy->AlignedBuffer;
     };
     auto getNodeFlag = [](LazyNodeFlag* a_lazy) -> bool {
-        if (!a_lazy->set) {
+        if (!a_lazy->hasValue) {
             bool v = HUDTargetHealthModel_lambda_3e26f1f2_operator_call(&a_lazy->node);
-            a_lazy->value = v;
-            if (!a_lazy->set) {
-                a_lazy->set = true;
+            a_lazy->AlignedBuffer = v;
+            if (!a_lazy->hasValue) {
+                a_lazy->hasValue = true;
             }
         }
-        return a_lazy->value;
+        return a_lazy->AlignedBuffer;
     };
     auto getDataFlag = [](LazyDataFlag* a_lazy) -> bool {
-        if (!a_lazy->set) {
-            bool v = HUDTargetHealthModel_lambda_0decbe5d_operator_call(a_lazy->data);
-            a_lazy->value = v;
-            if (!a_lazy->set) {
-                a_lazy->set = true;
+        if (!a_lazy->hasValue) {
+            bool v = HUDTargetHealthModel_lambda_0decbe5d_operator_call(a_lazy->Functor_copyActivateEvent);
+            a_lazy->AlignedBuffer = v;
+            if (!a_lazy->hasValue) {
+                a_lazy->hasValue = true;
             }
         }
-        return a_lazy->value;
+        return a_lazy->AlignedBuffer;
     };
 
-    return a_this->state->valid && a_this->state->mode != 3 && getRef(a_this->ref)
-        && (getModeFlag(a_this->modeFlag)
-            || (!*BSTCachedCalculation_lambda_3c71c23d_operator_call(a_this->getterA) && !*BSTCachedCalculation_lambda_b80b6739_operator_call(a_this->getterB) && !getNodeFlag(a_this->nodeFlag) && *BSTCachedCalculation_lambda_dbafc51c_operator_call(a_this->getterC))
-            || getDataFlag(a_this->dataFlag));
+    return a_this->__this->hCurrentHealthTarget_hasValue && a_this->__this->eCurrentTargetType != 3 && getRef(a_this->pactor)
+        && (getModeFlag(a_this->isVatsTarget)
+            || (!*BSTCachedCalculation_lambda_3c71c23d_operator_call(a_this->isDead) && !*BSTCachedCalculation_lambda_b80b6739_operator_call(a_this->playerTurnedAway) && !getNodeFlag(a_this->isSpeechTarget) && *BSTCachedCalculation_lambda_dbafc51c_operator_call(a_this->inCombat))
+            || getDataFlag(a_this->hasActivateTarget));
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_5dbb9043_operator_call
 
@@ -2724,7 +2724,7 @@ inline CachedObject* GetCached(HeldLazyCache* cache)
 
 // src: modding community (BSFixedString: one pooled string handle).
 struct PooledNameResult {
-    void* handle;  // 00
+    void* pData;  // 00
 };
 
 const char* TESObjectREFR_GetDisplayFullName(CachedObject* object);  // the object's name
@@ -3166,7 +3166,7 @@ bool lambda_2af2aa84daa689d434709a8e5ee82d7e::operator()() const
 namespace ns_HUDTargetHealthModel_lambda_592c41d3_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct HUDTargetHealthModel;
 struct Object4;
 struct Object5;
 struct Object6;
@@ -3176,39 +3176,39 @@ struct Object9;
 
 struct Object
 {
-    Object2* m0;
-    Object4* m8;
-    Object7* m10;
+    Object2* isVatsTarget;
+    Object4* isHostileToPlayer;
+    Object7* inCombat;
 };
 
 struct Object2
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad2[0x6];
-    Object3* m8;
+    HUDTargetHealthModel* Functor;
 };
 
-struct Object3
+struct HUDTargetHealthModel
 {
     uint8_t pad0[0xa0];
-    int ma0;
+    int eCurrentTargetType;
 };
 
 struct Object4
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad2[0x6];
-    Object5* m8;
+    Object5* Functor;
 };
 
 struct Object5
 {
     void* m0;
-    unsigned char m8;
+    unsigned char hasValue;
     uint8_t pad9[0x7];
-    void* m10;
+    void* Functor;
 };
 
 struct Object6
@@ -3218,24 +3218,24 @@ struct Object6
 
 struct Object7
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad2[0x6];
-    Object8* m8;
+    Object8* Functor;
 };
 
 struct Object8
 {
     void* m0;
-    unsigned char m8;
+    unsigned char hasValue;
     uint8_t pad9[0x7];
-    void* m10;
+    void* Functor;
 };
 
 struct Object9
 {
-    unsigned char m0;
-    unsigned char m1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
 };
 
 extern void* pPlayer_2;
@@ -3246,76 +3246,76 @@ unsigned char Actor_IsInCombatWithActor(void*, void*);
 
 unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
 {
-    Object2* value3 = apArg1->m0;
-    if (apArg1->m0->m1 == 0)
+    Object2* value3 = apArg1->isVatsTarget;
+    if (apArg1->isVatsTarget->hasValue == 0)
     {
-        Object2* value = apArg1->m0;
-        (&apArg1->m0->m0)[0] = (apArg1->m0->m8->ma0 == 0);
-        value->m1 = 1;
+        Object2* value = apArg1->isVatsTarget;
+        (&apArg1->isVatsTarget->AlignedBuffer)[0] = (apArg1->isVatsTarget->Functor->eCurrentTargetType == 0);
+        value->hasValue = 1;
         value3 = value;
     }
     Object9* value23;
-    if (value3->m0 != 0)
+    if (value3->AlignedBuffer != 0)
     {
-        Object4* value9 = apArg1->m8;
-        if (apArg1->m8->m1 != 0)
+        Object4* value9 = apArg1->isHostileToPlayer;
+        if (apArg1->isHostileToPlayer->hasValue != 0)
         {
-            return apArg1->m8->m0;
+            return apArg1->isHostileToPlayer->AlignedBuffer;
         }
-        Object5* value10 = apArg1->m8->m8;
+        Object5* value10 = apArg1->isHostileToPlayer->Functor;
         void* value11 = pPlayer_2;
-        if (apArg1->m8->m8->m8 == 0)
+        if (apArg1->isHostileToPlayer->Functor->hasValue == 0)
         {
-            Object4* value4 = apArg1->m8;
-            Object5* value5 = apArg1->m8->m8;
+            Object4* value4 = apArg1->isHostileToPlayer;
+            Object5* value5 = apArg1->isHostileToPlayer->Functor;
             void* value6 = pPlayer_2;
-            Object6* result = (Object6*)(BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->m8->m8->m10, value3));
+            Object6* result = (Object6*)(BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->isHostileToPlayer->Functor->Functor, value3));
             void* result2 = GetAsActor_TESForm(result->m0);
             (&value5->m0)[0] = result2;
-            if (value5->m8 == 0)
+            if (value5->hasValue == 0)
             {
-                value5->m8 = 1;
+                value5->hasValue = 1;
             }
             value9 = value4;
             value10 = value5;
             value11 = value6;
         }
-        (&value9->m0)[0] = Actor_GetHostileToActor(value10->m0, value11);
+        (&value9->AlignedBuffer)[0] = Actor_GetHostileToActor(value10->m0, value11);
         value23 = (Object9*)value9;
     }
     else
     {
-        Object7* value18 = apArg1->m10;
-        if (apArg1->m10->m1 != 0)
+        Object7* value18 = apArg1->inCombat;
+        if (apArg1->inCombat->hasValue != 0)
         {
-            return apArg1->m10->m0;
+            return apArg1->inCombat->AlignedBuffer;
         }
-        Object8* value19 = apArg1->m10->m8;
+        Object8* value19 = apArg1->inCombat->Functor;
         void* value20 = pPlayer_2;
-        if (apArg1->m10->m8->m8 == 0)
+        if (apArg1->inCombat->Functor->hasValue == 0)
         {
-            Object7* value13 = apArg1->m10;
-            Object8* value14 = apArg1->m10->m8;
+            Object7* value13 = apArg1->inCombat;
+            Object8* value14 = apArg1->inCombat->Functor;
             void* value15 = pPlayer_2;
-            Object6* result4 = (Object6*)(BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->m10->m8->m10, value3));
+            Object6* result4 = (Object6*)(BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->inCombat->Functor->Functor, value3));
             void* result5 = GetAsActor_TESForm(result4->m0);
             (&value14->m0)[0] = result5;
-            if (value14->m8 == 0)
+            if (value14->hasValue == 0)
             {
-                value14->m8 = 1;
+                value14->hasValue = 1;
             }
             value18 = value13;
             value19 = value14;
             value20 = value15;
         }
-        (&value18->m0)[0] = Actor_IsInCombatWithActor(value19->m0, value20);
+        (&value18->AlignedBuffer)[0] = Actor_IsInCombatWithActor(value19->m0, value20);
         value23 = (Object9*)value18;
     }
-    if (value23->m1 == 0)
+    if (value23->hasValue == 0)
     {
-        value23->m1 = 1;
+        value23->hasValue = 1;
     }
-    return value23->m0;
+    return value23->AlignedBuffer;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_592c41d3_operator_call
 
@@ -3328,9 +3328,9 @@ struct Type3_10;
 
 struct Object
 {
-	Type1_0* p0;
-	Type2_8* p8;
-	Type3_10* p10;
+	Type1_0* evaluateColor;
+	Type2_8* calculateColor;
+	Type3_10* __this;
 };
 
 struct Member8_Type1_0
@@ -3340,8 +3340,8 @@ struct Member8_Type1_0
 
 struct Type1_0
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type1_0 k8;
 };
@@ -3353,8 +3353,8 @@ struct Member8_Type2_8
 
 struct Type2_8
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type2_8 k8;
 };
@@ -3370,31 +3370,31 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(void*);
 
 unsigned int HUDTargetHealthModel_lambda_f736af1e_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->p0;
-	if (!v0->u1)
+	Type1_0* v0 = apThis->evaluateColor;
+	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDTargetHealthModel_lambda_2af2aa84_operator_call(&v0->k8);
-	v0->u0 = (unsigned char)r0;
-	if (!v0->u1)
+	v0->AlignedBuffer = (unsigned char)r0;
+	if (!v0->hasValue)
 	{
-	v0->u1 = 1;
+	v0->hasValue = 1;
 	}
 	}
-	if (v0->u0)
+	if (v0->AlignedBuffer)
 	{
-	Type2_8* v1 = apThis->p8;
-	if (!v1->u1)
+	Type2_8* v1 = apThis->calculateColor;
+	if (!v1->hasValue)
 	{
-	unsigned char r1 = HUDTargetHealthModel_lambda_592c41d3_operator_call(&apThis->p8->k8);
-	v1->u0 = (unsigned char)r1;
-	if (!v1->u1)
+	unsigned char r1 = HUDTargetHealthModel_lambda_592c41d3_operator_call(&apThis->calculateColor->k8);
+	v1->AlignedBuffer = (unsigned char)r1;
+	if (!v1->hasValue)
 	{
-	v1->u1 = 1;
+	v1->hasValue = 1;
 	}
 	}
-	return v1->u0;
+	return v1->AlignedBuffer;
 	}
-	return apThis->p10->uc0;
+	return apThis->__this->uc0;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_f736af1e_operator_call
 
@@ -3409,27 +3409,27 @@ template <class T>
 struct BSTOptional
 {
     bool has_value() const { return hasValue; }
-    T& value() { return storedValue; }
+    T& value() { return AlignedBuffer; }
 
     BSTOptional& operator=(const T& newValue)
     {
-        storedValue = newValue;
+        AlignedBuffer = newValue;
         if (!hasValue)
             hasValue = true;
         return *this;
     }
 
-    T storedValue;
+    T AlignedBuffer;
     bool hasValue;
 };
 
-struct Singleton
+struct ActorValue
 {
     char unk00[0xd8];
-    void* object;   // d8
+    void* pHEALTH;   // d8
 };
 
-Singleton* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 
 struct Target;
 float Actor_GetActorValuePercentage(Target* target, void* object);
@@ -3448,28 +3448,28 @@ struct LazyTarget
     Target*& Get()
     {
         if (!cached.has_value())
-            cached = GetAsActor_TESForm(*BSTCachedCalculation_lambda_bf069a7c_operator_call(source));
+            cached = GetAsActor_TESForm(*BSTCachedCalculation_lambda_bf069a7c_operator_call(Functor));
         return cached.value();
     }
 
     BSTOptional<Target*> cached;   // 00
-    Source* source;                // 10
+    Source* Functor;                // 10
 };
 
 struct LocalClosure
 {
     float operator()() const;
 
-    LazyCondition* condition;   // 00
-    LazyTarget* target;         // 08
+    LazyCondition* isDead;   // 00
+    LazyTarget* pactor;         // 08
 };
 
 float LocalClosure::operator()() const
 {
-    if (condition->BSTCachedCalculation_lambda_3c71c23d_operator_call())
+    if (isDead->BSTCachedCalculation_lambda_3c71c23d_operator_call())
         return 0.0f;
-    void* object = BSTSingletonImplicit_ActorValue_QInstance()->object;
-    return Actor_GetActorValuePercentage(target->Get(), object);
+    void* object = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
+    return Actor_GetActorValuePercentage(pactor->Get(), object);
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_a988cd2d_operator_call
 
@@ -3486,13 +3486,13 @@ void BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_CopyEventData(const voi
 
 // src: reasoned name. Holds the source.
 struct ValueSourceHolder60 {
-    ValueSource60* source;  // 00
+    ValueSource60* __this;  // 00
 };
 
 // src: reasoned name (one instance of a by-value getter). Fills out from the held source's value and returns it.
 CopiedValue* HUDTargetHealthModel_lambda_d2ce6ae4_operator_call(const ValueSourceHolder60* holder, CopiedValue* out)
 {
-    BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_CopyEventData(holder->source->value, out);
+    BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_CopyEventData(holder->__this->value, out);
     return out;
 }
 
@@ -3513,23 +3513,23 @@ namespace ns_HUDTargetHealthModel_lambda_3b525078_operator_call {
 class LookupKey;
 
 // src: reasoned name. The record the lookup returns; the walk reads its byte at +0x4.
-struct LookupRecord {
+struct BSTValueEventSink_BSTEventValueData {
     char unk00[0x4];
-    uint8_t value;  // 4
+    uint8_t OptionalValue_hasValue;  // 4
 };
 
-LookupRecord* BSTCachedCalculation_lambda_d2ce6ae4_operator_call(LookupKey* key);  // finds the record for the key
+BSTValueEventSink_BSTEventValueData* BSTCachedCalculation_lambda_d2ce6ae4_operator_call(LookupKey* key);  // finds the record for the key
 
 // src: reasoned name. Holds the key of a record.
 struct LookupHolder {
-    LookupKey* key;  // 00
+    LookupKey* copyForcedHealthEvent;  // 00
 };
 
 // src: reasoned name (one instance of a field getter template). Returns the byte at +0x4 of the record found for
 // the held key.
 uint8_t HUDTargetHealthModel_lambda_3b525078_operator_call(const LookupHolder* holder)
 {
-    return BSTCachedCalculation_lambda_d2ce6ae4_operator_call(holder->key)->value;
+    return BSTCachedCalculation_lambda_d2ce6ae4_operator_call(holder->copyForcedHealthEvent)->OptionalValue_hasValue;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_3b525078_operator_call
 
@@ -3537,36 +3537,36 @@ uint8_t HUDTargetHealthModel_lambda_3b525078_operator_call(const LookupHolder* h
 namespace ns_HUDTargetHealthModel_lambda_ff05af96_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
+struct HUDTargetHealthModel;
 struct Object4;
 struct Object5;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object4* m8; // +0x8
+    Object2* isVatsTarget; // +0x0
+    Object4* hasForcedHealthPercent; // +0x8
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    Object3* m8; // +0x8
+    HUDTargetHealthModel* Functor; // +0x8
 };
 
-struct Object3
+struct HUDTargetHealthModel
 {
     uint8_t pad0[0xa0];
-    int ma0; // +0xa0
+    int eCurrentTargetType; // +0xa0
 };
 
 struct Object4
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    void* m8; // +0x8
+    void* Functor; // +0x8
 };
 
 struct Object5
@@ -3579,29 +3579,29 @@ Object5* BSTCachedCalculation_lambda_d2ce6ae4_operator_call(void*, void*);
 
 bool HUDTargetHealthModel_lambda_ff05af96_operator_call(Object* apArg1)
 {
-    Object2* value3 = apArg1->m0;
-    if (apArg1->m0->m1 == 0)
+    Object2* value3 = apArg1->isVatsTarget;
+    if (apArg1->isVatsTarget->hasValue == 0)
     {
-        Object2* value = apArg1->m0;
-        apArg1->m0->m0 = (apArg1->m0->m8->ma0 == 0);
-        value->m1 = 1;
+        Object2* value = apArg1->isVatsTarget;
+        apArg1->isVatsTarget->AlignedBuffer = (apArg1->isVatsTarget->Functor->eCurrentTargetType == 0);
+        value->hasValue = 1;
         value3 = value;
     }
-    if (value3->m0 != 0)
+    if (value3->AlignedBuffer != 0)
     {
-        Object4* value7 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        Object4* value7 = apArg1->hasForcedHealthPercent;
+        if (apArg1->hasForcedHealthPercent->hasValue == 0)
         {
-            Object4* value4 = apArg1->m8;
-            Object5* result = (Object5*)(BSTCachedCalculation_lambda_d2ce6ae4_operator_call(apArg1->m8->m8, value3));
-            value4->m0 = result->m4;
-            if (value4->m1 == 0)
+            Object4* value4 = apArg1->hasForcedHealthPercent;
+            Object5* result = (Object5*)(BSTCachedCalculation_lambda_d2ce6ae4_operator_call(apArg1->hasForcedHealthPercent->Functor, value3));
+            value4->AlignedBuffer = result->m4;
+            if (value4->hasValue == 0)
             {
-                value4->m1 = 1;
+                value4->hasValue = 1;
             }
             value7 = value4;
         }
-        if (value7->m0 != 0)
+        if (value7->AlignedBuffer != 0)
         {
             return true;
         }
@@ -3671,8 +3671,8 @@ struct Type2_8;
 
 struct Object
 {
-	Type1_0* p0;
-	Type2_8* p8;
+	Type1_0* useForcedHealth;
+	Type2_8* calculatedEnemyHealth;
 };
 
 struct Member8_Type1_0
@@ -3682,15 +3682,15 @@ struct Member8_Type1_0
 
 struct Type1_0
 {
-	unsigned char u0;
-	unsigned char u1;
+	unsigned char AlignedBuffer;
+	unsigned char hasValue;
 	char pad02[0x6];
 	Member8_Type1_0 k8;
 };
 
 struct Member8_Type2_8
 {
-	char data[0x8];
+	char healthActorValuePercentage[0x8];
 };
 
 struct Type2_8
@@ -3706,19 +3706,19 @@ float HUDTargetHealthModel_lambda_41816e3c_operator_call(void*);
 
 float HUDTargetHealthModel_lambda_3d413924_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->p0;
-	if (!v0->u1)
+	Type1_0* v0 = apThis->useForcedHealth;
+	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDTargetHealthModel_lambda_ff05af96_operator_call(&v0->k8);
-	v0->u0 = (unsigned char)r0;
-	if (!v0->u1)
+	v0->AlignedBuffer = (unsigned char)r0;
+	if (!v0->hasValue)
 	{
-	v0->u1 = 1;
+	v0->hasValue = 1;
 	}
 	}
-	if (v0->u0)
+	if (v0->AlignedBuffer)
 	{
-	Type2_8* v1 = apThis->p8;
+	Type2_8* v1 = apThis->calculatedEnemyHealth;
 	if (!v1->u4)
 	{
 	float r1 = HUDTargetHealthModel_lambda_41816e3c_operator_call(&v1->k8);
@@ -3741,23 +3741,23 @@ namespace ns_HUDTargetHealthModel_lambda_ede42fd1_operator_call {
 // <lambda_ede42fd1b33188d4439000a6405fdf7e>::operator()
 // HUDTargetHealthModel: combines four lazily evaluated, cached conditions.
 
-struct HUDTargetHealthSource
+struct HUDTargetHealthModel
 {
     uint8_t pad0[0xa0];
-    int m_a0;
+    int eCurrentTargetType;
 };
 
-struct HUDTargetHealthValue
+struct BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData
 {
     bool m0;
     uint8_t pad1[0x3];
-    bool m4;
+    bool OptionalValue_hasValue;
     uint8_t pad5[0x3];
-    bool m8;
+    bool EventReceived;
 };
 
 extern "C" bool HUDTargetHealthModel_lambda_5dbb9043_operator_call(void*);
-extern "C" HUDTargetHealthValue* BSTCachedCalculation_lambda_b43d9181_operator_call(void*);
+extern "C" BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData* BSTCachedCalculation_lambda_b43d9181_operator_call(void*);
 extern "C" void** BSTCachedCalculation_lambda_773cb59d_operator_call(void*);
 
 // Optional-style cache: the value is constructed on first assignment.
@@ -3789,58 +3789,58 @@ struct LazyBoolB
 {
     CachedBool cache;
     uint8_t pad2[0x6];
-    HUDTargetHealthSource* source;
+    HUDTargetHealthModel* Functor;
 
-    bool Compute() { return source->m_a0 == 0; }
+    bool Compute() { return Functor->eCurrentTargetType == 0; }
 };
 
 struct LazyBoolC
 {
     CachedBool cache;
     uint8_t pad2[0x6];
-    void* m8;
-    void* m10;
+    void* Functor_copyAutoAimEvent;
+    void* Functor_spAutoAimTarget;
 };
 
 struct LazyBoolD
 {
     CachedBool cache;
     uint8_t pad2[0x6];
-    void* m8;
+    void* Functor;
 
-    bool Compute() { return BSTCachedCalculation_lambda_b43d9181_operator_call(m8)->m8; }
+    bool Compute() { return BSTCachedCalculation_lambda_b43d9181_operator_call(Functor)->EventReceived; }
 };
 
 struct HUDTargetHealthLambda
 {
-    LazyBoolA* m0;
-    LazyBoolB* m8;
-    HUDTargetHealthSource* m10;
-    LazyBoolC* m18;
-    LazyBoolD* m20;
+    LazyBoolA* enableWidget;
+    LazyBoolB* isVatsTarget;
+    HUDTargetHealthModel* __this;
+    LazyBoolC* hasAutoAimTarget;
+    LazyBoolD* receivedAutoAimEvent;
 
     bool HUDTargetHealthModel_lambda_ede42fd1_operator_call();
 };
 
 bool HUDTargetHealthLambda::HUDTargetHealthModel_lambda_ede42fd1_operator_call()
 {
-    LazyBoolA* a = m0;
+    LazyBoolA* a = enableWidget;
     if (!a->cache.hasValue)
         a->cache.Assign(a->Compute());
     if (a->cache.value)
     {
-        LazyBoolB* b = m8;
+        LazyBoolB* b = isVatsTarget;
         if (!b->cache.hasValue)
             b->cache.Assign(b->Compute());
         if (!b->cache.value)
         {
-            if (m10->m_a0 == 1)
+            if (__this->eCurrentTargetType == 1)
             {
-                LazyBoolC* c = m18;
+                LazyBoolC* c = hasAutoAimTarget;
                 if (!c->cache.hasValue)
                 {
                     bool r;
-                    if (BSTCachedCalculation_lambda_b43d9181_operator_call(c->m8)->m4 && *BSTCachedCalculation_lambda_773cb59d_operator_call(c->m10) != 0)
+                    if (BSTCachedCalculation_lambda_b43d9181_operator_call(c->Functor_copyAutoAimEvent)->OptionalValue_hasValue && *BSTCachedCalculation_lambda_773cb59d_operator_call(c->Functor_spAutoAimTarget) != 0)
                         r = true;
                     else
                         r = false;
@@ -3848,7 +3848,7 @@ bool HUDTargetHealthLambda::HUDTargetHealthModel_lambda_ede42fd1_operator_call()
                 }
                 if (c->cache.value)
                 {
-                    LazyBoolD* d = m20;
+                    LazyBoolD* d = receivedAutoAimEvent;
                     if (!d->cache.hasValue)
                         d->cache.Assign(d->Compute());
                     if (d->cache.value)
@@ -3868,53 +3868,53 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct Object5;
+struct HUDTargetHealthModel;
 struct Object6;
 
 struct Object
 {
-    Object2* m0; // +0x0
-    Object3* m8; // +0x8
-    Object6* m10; // +0x10
+    Object2* deactivateTimer; // +0x0
+    Object3* updateHealthTarget; // +0x8
+    Object6* autoAimTargetCleared; // +0x10
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    unsigned char Functor[0x28]; // +0x8
 };
 
 struct Object3
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    Object4* m8; // +0x8
-    Object5* m10; // +0x10
+    Object4* Functor_nextPossibleType; // +0x8
+    HUDTargetHealthModel* Functor___this; // +0x10
 };
 
 struct Object4
 {
-    int m0; // +0x0
-    unsigned char m4; // +0x4
+    int AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x4
     uint8_t pad5[0x3];
-    void* m8; // +0x8
+    void* Functor; // +0x8
 };
 
-struct Object5
+struct HUDTargetHealthModel
 {
     uint8_t pad0[0xa0];
-    int ma0; // +0xa0
+    int eCurrentTargetType; // +0xa0
 };
 
 struct Object6
 {
-    unsigned char m0; // +0x0
-    unsigned char m1; // +0x1
+    unsigned char AlignedBuffer; // +0x0
+    unsigned char hasValue; // +0x1
     uint8_t pad2[0x6];
-    unsigned char m8; // +0x8
+    unsigned char Functor[0x18]; // +0x8
 };
 
 unsigned char HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(void*);
@@ -3923,58 +3923,58 @@ unsigned char HUDTargetHealthModel_lambda_ede42fd1_operator_call(void*);
 
 bool HUDTargetHealthModel_lambda_52100ce3_operator_call(Object* apArg1)
 {
-    Object2* value2 = apArg1->m0;
-    if (apArg1->m0->m1 == 0)
+    Object2* value2 = apArg1->deactivateTimer;
+    if (apArg1->deactivateTimer->hasValue == 0)
     {
-        Object2* value = apArg1->m0;
-        value->m0 = HUDTargetHealthModel_lambda_ede42fd1_operator_call(&apArg1->m0->m8);
-        if (value->m1 == 0)
+        Object2* value = apArg1->deactivateTimer;
+        value->AlignedBuffer = HUDTargetHealthModel_lambda_ede42fd1_operator_call(apArg1->deactivateTimer->Functor);
+        if (value->hasValue == 0)
         {
-            value->m1 = 1;
+            value->hasValue = 1;
         }
         value2 = value;
     }
-    if (value2->m0 == 0)
+    if (value2->AlignedBuffer == 0)
     {
-        Object3* value9 = apArg1->m8;
-        if (apArg1->m8->m1 == 0)
+        Object3* value9 = apArg1->updateHealthTarget;
+        if (apArg1->updateHealthTarget->hasValue == 0)
         {
-            Object3* value5 = apArg1->m8;
-            Object4* value6 = apArg1->m8->m8;
-            if (apArg1->m8->m8->m4 == 0)
+            Object3* value5 = apArg1->updateHealthTarget;
+            Object4* value6 = apArg1->updateHealthTarget->Functor_nextPossibleType;
+            if (apArg1->updateHealthTarget->Functor_nextPossibleType->hasValue == 0)
             {
-                void* value3 = apArg1->m8;
-                Object4* value4 = apArg1->m8->m8;
-                value4->m0 = HUDTargetHealthModel_lambda_80ecd673_operator_call(apArg1->m8->m8->m8);
-                if (value4->m4 == 0)
+                void* value3 = apArg1->updateHealthTarget;
+                Object4* value4 = apArg1->updateHealthTarget->Functor_nextPossibleType;
+                value4->AlignedBuffer = HUDTargetHealthModel_lambda_80ecd673_operator_call(apArg1->updateHealthTarget->Functor_nextPossibleType->Functor);
+                if (value4->hasValue == 0)
                 {
-                    value4->m4 = 1;
+                    value4->hasValue = 1;
                 }
                 value5 = (Object3*)value3;
                 value6 = value4;
             }
-            value5->m0 = (value6->m0 <= value5->m10->ma0);
-            if (value5->m1 == 0)
+            value5->AlignedBuffer = (value6->AlignedBuffer <= value5->Functor___this->eCurrentTargetType);
+            if (value5->hasValue == 0)
             {
-                value5->m1 = 1;
+                value5->hasValue = 1;
             }
             value9 = value5;
         }
         void* value12 = value9;
-        if (value9->m0 == 0)
+        if (value9->AlignedBuffer == 0)
         {
-            Object6* value11 = apArg1->m10;
-            if (apArg1->m10->m1 == 0)
+            Object6* value11 = apArg1->autoAimTargetCleared;
+            if (apArg1->autoAimTargetCleared->hasValue == 0)
             {
-                Object6* value10 = apArg1->m10;
-                value10->m0 = HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(&apArg1->m10->m8);
-                if (value10->m1 == 0)
+                Object6* value10 = apArg1->autoAimTargetCleared;
+                value10->AlignedBuffer = HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(apArg1->autoAimTargetCleared->Functor);
+                if (value10->hasValue == 0)
                 {
-                    value10->m1 = 1;
+                    value10->hasValue = 1;
                 }
                 value11 = value10;
             }
-            if (value11->m0 == 0)
+            if (value11->AlignedBuffer == 0)
             {
                 return false;
             }
@@ -4035,34 +4035,34 @@ extern int32_t iHUDEnemyHealthSkullIconLevelDifference_uValue_str;       // how 
 // src: reasoned name. A source looked up on first use from the owner at +0x10.
 struct CachedStampSource {
     StampSource* value;  // 00
-    bool present;        // 08
+    bool hasValue;        // 08
     char unk09[7];       // 09
-    void* owner;         // 10
+    void* Functor;         // 10
 };
 
 // Stores the value into the cache, constructing it when it was empty (an optional-style assignment).
 inline void AssignCachedSource(CachedStampSource* cache, StampSource* value)
 {
-    if (cache->present) {
+    if (cache->hasValue) {
         cache->value = value;
     } else {
         cache->value = value;
-        cache->present = true;
+        cache->hasValue = true;
     }
 }
 
 // src: reasoned name. Holds the cached source.
 struct StampSourceHolder {
-    CachedStampSource* cache;  // 00
+    CachedStampSource* pactor;  // 00
 };
 
 // src: reasoned name. Looks up the cached source on first use, then whether its stamp is at least the
 // threshold ahead of the reference source's stamp.
 bool HUDTargetHealthModel_lambda_c802a36f_operator_call(StampSourceHolder* holder)
 {
-    CachedStampSource* cache = holder->cache;
-    if (!cache->present) {
-        AssignCachedSource(cache, GetAsActor_TESForm(*BSTCachedCalculation_lambda_bf069a7c_operator_call(cache->owner)));
+    CachedStampSource* cache = holder->pactor;
+    if (!cache->hasValue) {
+        AssignCachedSource(cache, GetAsActor_TESForm(*BSTCachedCalculation_lambda_bf069a7c_operator_call(cache->Functor)));
     }
     StampSource* reference = pPlayer_2;
     int32_t threshold = iHUDEnemyHealthSkullIconLevelDifference_uValue_str;
@@ -4123,7 +4123,7 @@ bool HUDTargetHealthModel_lambda_ddfaa0c1_operator_call(void* context, ManagedOb
 namespace ns_HUDTargetHealthModel_lambda_ddfaa0c1_helper_func_cdecl {
 struct QueuedForm {
     char pad00[0xC];
-    volatile uint32_t flags;
+    volatile uint32_t Ctrl;
 };
 
 struct FormQueue {
@@ -4142,10 +4142,10 @@ bool HUDTargetHealthModel_lambda_ddfaa0c1_helper_func_cdecl(QueuedForm** aHandle
 {
     FormQueueOwner* owner = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     QueuedForm* form = *aHandle;
-    uint32_t state = form->flags & 0x70000000;
+    uint32_t state = form->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         owner->queue.BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(form);
-        form->flags;
+        form->Ctrl;
     }
     return true;
 }
@@ -4204,14 +4204,14 @@ struct HandleCountedObject20 {
 // src: reasoned name. An optional counted handle: the object and whether there is one.
 struct OptionalHandleRef {
     HandleCountedObject20* object;  // 00
-    bool present;                   // 08
+    bool hasValue;                   // 08
 };
 
 // src: reasoned name (one instance of an optional reset template). Drops the handle reference when one is held
 // (deleting the object at a zero count) and clears the flag.
 void BSTCachedCalculation_lambda_773cb59d_dtor(OptionalHandleRef* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         HandleCountedObject20* object = optional->object;
         if (object) {
             NiRefObject* part = &object->handlePart;
@@ -4219,7 +4219,7 @@ void BSTCachedCalculation_lambda_773cb59d_dtor(OptionalHandleRef* optional)
                 part->DeleteThis();
             }
         }
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTCachedCalculation_lambda_773cb59d_dtor
@@ -4285,14 +4285,14 @@ struct HandleCountedObject20 {
 // src: reasoned name. An optional counted handle: the object and whether there is one.
 struct OptionalHandleRef {
     HandleCountedObject20* object;  // 00
-    bool present;                   // 08
+    bool hasValue;                   // 08
 };
 
 // src: reasoned name (one instance of an optional reset template). Drops the handle reference when one is held
 // (deleting the object at a zero count) and clears the flag.
 void BSTCachedCalculation_lambda_ba986178_dtor(OptionalHandleRef* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         HandleCountedObject20* object = optional->object;
         if (object) {
             NiRefObject* part = &object->handlePart;
@@ -4300,7 +4300,7 @@ void BSTCachedCalculation_lambda_ba986178_dtor(OptionalHandleRef* optional)
                 part->DeleteThis();
             }
         }
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTCachedCalculation_lambda_ba986178_dtor
@@ -4326,14 +4326,14 @@ struct HandleCountedObject20 {
 // src: reasoned name. An optional counted handle: the object and whether there is one.
 struct OptionalHandleRef {
     HandleCountedObject20* object;  // 00
-    bool present;                   // 08
+    bool hasValue;                   // 08
 };
 
 // src: reasoned name (one instance of an optional reset template). Drops the handle reference when one is held
 // (deleting the object at a zero count) and clears the flag.
 void BSTCachedCalculation_lambda_bf069a7c_dtor(OptionalHandleRef* optional)
 {
-    if (optional->present) {
+    if (optional->hasValue) {
         HandleCountedObject20* object = optional->object;
         if (object) {
             NiRefObject* part = &object->handlePart;
@@ -4341,7 +4341,7 @@ void BSTCachedCalculation_lambda_bf069a7c_dtor(OptionalHandleRef* optional)
                 part->DeleteThis();
             }
         }
-        optional->present = false;
+        optional->hasValue = false;
     }
 }
 }   // namespace ns_BSTCachedCalculation_lambda_bf069a7c_dtor
@@ -4408,18 +4408,18 @@ extern "C" unsigned char HUDTargetHealthModel_lambda_026517e8_operator_call(void
 // src: reasoned name - lazily computes the cached byte once, marking the object initialized.
 struct ObjStub
 {
-    unsigned char field0;
-    unsigned char field1;
+    unsigned char AlignedBuffer;
+    unsigned char hasValue;
 
     void *EnsureInitialized();
 };
 
 void *ObjStub::EnsureInitialized()
 {
-    if (this->field1 == 0) {
-        this->field0 = HUDTargetHealthModel_lambda_026517e8_operator_call((char *)this + 8);
-        if (this->field1 == 0)
-            this->field1 = 1;
+    if (this->hasValue == 0) {
+        this->AlignedBuffer = HUDTargetHealthModel_lambda_026517e8_operator_call((char *)this + 8);
+        if (this->hasValue == 0)
+            this->hasValue = 1;
     }
     return this;
 }
@@ -4436,8 +4436,8 @@ uint32_t HUDTargetHealthModel_lambda_0369d940_operator_call(CacheKey* key);  // 
 
 // src: reasoned name. A cached value computed on first use from the key at +8.
 struct CachedWord {
-    uint32_t value;  // 00
-    bool present;    // 04
+    uint32_t AlignedBuffer;  // 00
+    bool hasValue;    // 04
     char unk05[3];
     CacheKey key;  // 08
 };
@@ -4445,11 +4445,11 @@ struct CachedWord {
 // Stores the value into the cache, constructing it when it was empty (an optional-style assignment).
 inline void AssignCached(CachedWord* cache, uint32_t value)
 {
-    if (cache->present) {
-        cache->value = value;
+    if (cache->hasValue) {
+        cache->AlignedBuffer = value;
     } else {
-        cache->value = value;
-        cache->present = true;
+        cache->AlignedBuffer = value;
+        cache->hasValue = true;
     }
 }
 
@@ -4457,7 +4457,7 @@ inline void AssignCached(CachedWord* cache, uint32_t value)
 // cache.
 CachedWord* BSTCachedCalculation_lambda_0369d940_operator_call(CachedWord* cache)
 {
-    if (!cache->present) {
+    if (!cache->hasValue) {
         AssignCached(cache, HUDTargetHealthModel_lambda_0369d940_operator_call(&cache->key));
     }
     return cache;
@@ -4470,32 +4470,32 @@ struct HealthInfo { char pad0[4]; bool bFlag4; char pad5[3]; bool bValid; };
 struct HealthCalc;
 HealthInfo& BSTCachedCalculation_lambda_ab606b13_operator_call(HealthCalc* apCalc);
 
-struct TargetData { char pad0[0xa0]; uint32_t uiCount; };
+struct HUDTargetHealthModel { char pad0[0xa0]; uint32_t eCurrentTargetType; };
 
 struct HiddenCalc
 {
-    bool bValue;
-    bool bCached;
-    TargetData* pTarget;
-    HealthCalc* pHealth;
+    bool AlignedBuffer;
+    bool hasValue;
+    HUDTargetHealthModel* Functor___this;
+    HealthCalc* Functor_copyVatsEvent;
 
     bool& BSTCachedCalculation_lambda_07c84d5f_operator_call();
 };
 
 bool& HiddenCalc::BSTCachedCalculation_lambda_07c84d5f_operator_call()
 {
-    if (!bCached)
+    if (!hasValue)
     {
         bool bHidden;
-        if (pTarget->uiCount == 0 && BSTCachedCalculation_lambda_ab606b13_operator_call(pHealth).bValid && !BSTCachedCalculation_lambda_ab606b13_operator_call(pHealth).bFlag4)
+        if (Functor___this->eCurrentTargetType == 0 && BSTCachedCalculation_lambda_ab606b13_operator_call(Functor_copyVatsEvent).bValid && !BSTCachedCalculation_lambda_ab606b13_operator_call(Functor_copyVatsEvent).bFlag4)
             bHidden = true;
         else
             bHidden = false;
-        bValue = bHidden;
-        if (!bCached)
-            bCached = true;
+        AlignedBuffer = bHidden;
+        if (!hasValue)
+            hasValue = true;
     }
-    return bValue;
+    return AlignedBuffer;
 }
 }   // namespace ns_BSTCachedCalculation_lambda_07c84d5f_operator_call
 
@@ -4508,8 +4508,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -4521,10 +4521,10 @@ uint8_t HUDTargetHealthModel_lambda_0c5868dc_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_0c5868dc_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_0c5868dc_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_0c5868dc_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -4539,8 +4539,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -4552,10 +4552,10 @@ uint8_t HUDTargetHealthModel_lambda_0decbe5d_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_0decbe5d_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_0decbe5d_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_0decbe5d_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -4570,8 +4570,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -4583,10 +4583,10 @@ uint8_t HUDTargetHealthModel_lambda_165293f3_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_165293f3_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_165293f3_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_165293f3_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -4601,8 +4601,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -4614,10 +4614,10 @@ uint8_t HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_1dcd6e1e_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -4632,24 +4632,24 @@ struct LazyProbe {
     void* source10;   // +0x10
 };
 
-struct ProbeA {
+struct BSTValueEventSink_VATSCommandTargetEvent_BSTEventValueData {
     unsigned char pad0[4];
-    bool ready;       // +0x04
+    bool OptionalValue_hasValue;       // +0x04
 };
 
-struct ProbeB {
-    void* first;      // +0x00
+struct BSPointerHandleSmartPointer {
+    void* m_pObject;      // +0x00
 };
 
-ProbeA* BSTCachedCalculation_lambda_ab606b13_operator_call(void* p);
-ProbeB* BSTCachedCalculation_lambda_b6076428_operator_call(void* p);
+BSTValueEventSink_VATSCommandTargetEvent_BSTEventValueData* BSTCachedCalculation_lambda_ab606b13_operator_call(void* p);
+BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_b6076428_operator_call(void* p);
 
 static bool ProbeCheck(LazyProbe* self)
 {
-    ProbeA* a = BSTCachedCalculation_lambda_ab606b13_operator_call(self->source08);
-    if (a->ready) {
-        ProbeB* b = BSTCachedCalculation_lambda_b6076428_operator_call(self->source10);
-        if (b->first != 0) {
+    BSTValueEventSink_VATSCommandTargetEvent_BSTEventValueData* a = BSTCachedCalculation_lambda_ab606b13_operator_call(self->source08);
+    if (a->OptionalValue_hasValue) {
+        BSPointerHandleSmartPointer* b = BSTCachedCalculation_lambda_b6076428_operator_call(self->source10);
+        if (b->m_pObject != 0) {
             return true;
         }
     }
@@ -4677,8 +4677,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -4690,10 +4690,10 @@ uint8_t HUDTargetHealthModel_lambda_2af2aa84_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_2af2aa84_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_2af2aa84_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_2af2aa84_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -4734,14 +4734,14 @@ extern "C" Cls* BSTCachedCalculation_lambda_399cb6fa_operator_call(Cls* self)
 // @f4 0x140ade030  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_3b525078_operator_call {
 // src: reasoned name. The record the lookup returns; its byte at +0x4 is cached.
-struct CachedByteSourceRecord4 {
+struct BSTValueEventSink_BSTEventValueData {
     char unk00[0x4];
-    uint8_t value;   // 4
+    uint8_t OptionalValue_hasValue;   // 4
 };
 
 class CachedByteKey;
 
-CachedByteSourceRecord4* BSTCachedCalculation_lambda_d2ce6ae4_operator_call(CachedByteKey* key);  // the record for the key
+BSTValueEventSink_BSTEventValueData* BSTCachedCalculation_lambda_d2ce6ae4_operator_call(CachedByteKey* key);  // the record for the key
 
 // src: reasoned name. A byte cached on first use from the record of the key at +8.
 struct LookupCachedByte {
@@ -4767,7 +4767,7 @@ inline void AssignLookupCachedByte(LookupCachedByte* cache, uint8_t value)
 LookupCachedByte* BSTCachedCalculation_lambda_3b525078_operator_call(LookupCachedByte* cache)
 {
     if (!cache->present) {
-        AssignLookupCachedByte(cache, BSTCachedCalculation_lambda_d2ce6ae4_operator_call(cache->key)->value);
+        AssignLookupCachedByte(cache, BSTCachedCalculation_lambda_d2ce6ae4_operator_call(cache->key)->OptionalValue_hasValue);
     }
     return cache;
 }
@@ -5068,26 +5068,26 @@ namespace ns_BSTCachedCalculation_lambda_3d5bff63_operator_call {
 struct OptionalBool {
     OptionalBool& operator=(bool newValue)
     {
-        value = newValue;
+        AlignedBuffer = newValue;
         if (!hasValue) {
             hasValue = true;
         }
         return *this;
     }
 
-    bool value;
+    bool AlignedBuffer;
     bool hasValue;
 };
 
 struct StateSource;
 struct ItemSource;
 
-struct State {
-    uint32_t unk00;
-    bool ready;
+struct BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData {
+    uint32_t OptionalValue_AlignedBuffer;
+    bool OptionalValue_hasValue;
 };
 
-State* BSTCachedCalculation_lambda_b43d9181_operator_call(StateSource* source);
+BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData* BSTCachedCalculation_lambda_b43d9181_operator_call(StateSource* source);
 void** BSTCachedCalculation_lambda_773cb59d_operator_call(ItemSource* source);
 
 // A condition that is worked out the first time it is asked for.
@@ -5095,15 +5095,15 @@ struct CachedCondition {
     CachedCondition* BSTCachedCalculation_lambda_3d5bff63_operator_call();
 
     OptionalBool cached;
-    StateSource* state;
-    ItemSource* item;
+    StateSource* Functor_copyAutoAimEvent;
+    ItemSource* Functor_spAutoAimTarget;
 };
 
 // Makes sure the condition has been worked out (the state is ready and the item is present) and returns it.
 CachedCondition* CachedCondition::BSTCachedCalculation_lambda_3d5bff63_operator_call()
 {
     if (!cached.hasValue) {
-        cached = BSTCachedCalculation_lambda_b43d9181_operator_call(state)->ready && *BSTCachedCalculation_lambda_773cb59d_operator_call(item) != 0;
+        cached = BSTCachedCalculation_lambda_b43d9181_operator_call(Functor_copyAutoAimEvent)->OptionalValue_hasValue && *BSTCachedCalculation_lambda_773cb59d_operator_call(Functor_spAutoAimTarget) != 0;
     }
     return this;
 }
@@ -5117,21 +5117,21 @@ unsigned char HUDTargetHealthModel_lambda_3e26f1f2_operator_call(void* source);
 // first call and marks the cache as filled.
 struct CachedFlag
 {
-    unsigned char value;
-    bool valid;
+    unsigned char AlignedBuffer;
+    bool hasValue;
     char pad[6];
-    char source[8];
+    char Functor_currentSpeaker[8];
 
     CachedFlag* BSTCachedCalculation_lambda_3e26f1f2_operator_call();
 };
 
 CachedFlag* CachedFlag::BSTCachedCalculation_lambda_3e26f1f2_operator_call()
 {
-    if (!valid)
+    if (!hasValue)
     {
-        value = HUDTargetHealthModel_lambda_3e26f1f2_operator_call(source);
-        if (!valid)
-            valid = true;
+        AlignedBuffer = HUDTargetHealthModel_lambda_3e26f1f2_operator_call(Functor_currentSpeaker);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -5234,8 +5234,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -5247,10 +5247,10 @@ uint8_t HUDTargetHealthModel_lambda_52100ce3_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_52100ce3_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_52100ce3_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_52100ce3_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -5303,8 +5303,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -5316,10 +5316,10 @@ uint8_t HUDTargetHealthModel_lambda_592c41d3_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_592c41d3_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_592c41d3_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_592c41d3_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -5393,8 +5393,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -5406,10 +5406,10 @@ uint8_t HUDTargetHealthModel_lambda_5dbb9043_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_5dbb9043_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_5dbb9043_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_5dbb9043_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -5418,14 +5418,14 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_5dbb9043_operator_call()
 // @f4 0x140ade3e0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_6660e3ce_operator_call {
 // src: reasoned name. The record the lookup returns; its byte at +0x8 is cached.
-struct CachedByteSourceRecord8 {
+struct BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData {
     char unk00[0x8];
-    uint8_t value;   // 8
+    uint8_t EventReceived;   // 8
 };
 
 class CachedByteKey;
 
-CachedByteSourceRecord8* BSTCachedCalculation_lambda_b43d9181_operator_call(CachedByteKey* key);  // the record for the key
+BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData* BSTCachedCalculation_lambda_b43d9181_operator_call(CachedByteKey* key);  // the record for the key
 
 // src: reasoned name. A byte cached on first use from the record of the key at +8.
 struct LookupCachedByte {
@@ -5451,7 +5451,7 @@ inline void AssignLookupCachedByte(LookupCachedByte* cache, uint8_t value)
 LookupCachedByte* BSTCachedCalculation_lambda_6660e3ce_operator_call(LookupCachedByte* cache)
 {
     if (!cache->present) {
-        AssignLookupCachedByte(cache, BSTCachedCalculation_lambda_b43d9181_operator_call(cache->key)->value);
+        AssignLookupCachedByte(cache, BSTCachedCalculation_lambda_b43d9181_operator_call(cache->key)->EventReceived);
     }
     return cache;
 }
@@ -5629,7 +5629,7 @@ struct Object2
 
 struct Object3
 {
-    int m0;
+    int OptionalValue_AlignedBuffer;
 };
 
 struct Object4
@@ -5689,11 +5689,11 @@ Object* BSTCachedCalculation_lambda_773cb59d_operator_call(Object* apArg1)
             result = BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->m10->m8);
             if (value->m4 != 0)
             {
-                value->m0 = result->m0;
+                value->m0 = result->OptionalValue_AlignedBuffer;
             }
             else
             {
-                value->m0 = result->m0;
+                value->m0 = result->OptionalValue_AlignedBuffer;
                 value->m4 = 1;
             }
             value4 = value;
@@ -5836,8 +5836,8 @@ struct OptionalFloat
 
 struct FloatSource
 {
-    void* owner;
-    void* settings;
+    void* isDead;
+    void* pactor;
 };
 
 struct CachedFloat
@@ -5973,7 +5973,7 @@ struct Object2
 
 struct Object3
 {
-    int m0;
+    int OptionalValue_AlignedBuffer;
 };
 
 struct Object4
@@ -6032,11 +6032,11 @@ Object* BSTCachedCalculation_lambda_b6076428_operator_call(Object* apArg1)
             result = BSTCachedCalculation_lambda_ab606b13_operator_call(apArg1->m10->m8);
             if (value->m4 != 0)
             {
-                value->m0 = result->m0;
+                value->m0 = result->OptionalValue_AlignedBuffer;
             }
             else
             {
-                value->m0 = result->m0;
+                value->m0 = result->OptionalValue_AlignedBuffer;
                 value->m4 = 1;
             }
             value4 = value;
@@ -6159,7 +6159,7 @@ struct Object2
 
 struct Object3
 {
-    int m0;
+    int OptionalValue_AlignedBuffer;
 };
 
 struct Object4
@@ -6218,11 +6218,11 @@ Object* BSTCachedCalculation_lambda_ba986178_operator_call(Object* apArg1)
             result = BSTCachedCalculation_lambda_c5b5acc7_operator_call(apArg1->m10->m8);
             if (value->m4 != 0)
             {
-                value->m0 = result->m0;
+                value->m0 = result->OptionalValue_AlignedBuffer;
             }
             else
             {
-                value->m0 = result->m0;
+                value->m0 = result->OptionalValue_AlignedBuffer;
                 value->m4 = 1;
             }
             value4 = value;
@@ -6455,8 +6455,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -6468,10 +6468,10 @@ uint8_t HUDTargetHealthModel_lambda_c802a36f_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_c802a36f_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_c802a36f_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_c802a36f_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -6698,8 +6698,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -6711,10 +6711,10 @@ uint8_t HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_e1ca7b0c_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -6761,8 +6761,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -6774,10 +6774,10 @@ uint8_t HUDTargetHealthModel_lambda_ede42fd1_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_ede42fd1_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_ede42fd1_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_ede42fd1_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -6792,8 +6792,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -6805,10 +6805,10 @@ uint8_t HUDTargetHealthModel_lambda_f736af1e_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_f736af1e_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_f736af1e_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_f736af1e_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -6823,8 +6823,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -6836,10 +6836,10 @@ uint8_t HUDTargetHealthModel_lambda_fc4892b8_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_fc4892b8_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_fc4892b8_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_fc4892b8_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -6854,8 +6854,8 @@ struct Source {
 
 // A lazily computed byte: value, a ready flag, then the source at +0x08.  src: reasoned name
 struct CachedByte {
-    uint8_t value;
-    bool ready;
+    uint8_t AlignedBuffer;
+    bool hasValue;
     char unknown002[6];
     Source source;
 
@@ -6867,10 +6867,10 @@ uint8_t HUDTargetHealthModel_lambda_ff05af96_operator_call(Source* source);
 // Computes the value the first time only.
 CachedByte* CachedByte::BSTCachedCalculation_lambda_ff05af96_operator_call()
 {
-    if (!ready) {
-        value = HUDTargetHealthModel_lambda_ff05af96_operator_call(&source);
-        if (!ready)
-            ready = true;
+    if (!hasValue) {
+        AlignedBuffer = HUDTargetHealthModel_lambda_ff05af96_operator_call(&source);
+        if (!hasValue)
+            hasValue = true;
     }
     return this;
 }
@@ -6885,15 +6885,15 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct Sink {
+struct BSTValueEventSink_PlayerActivatePickRefEvent_BSTEventValueData {
     uint32_t pad;
-    uint8_t initialized;
+    uint8_t OptionalValue_hasValue;
 };
 
 // BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerActivatePickRefEvent: clear the init flag and optionally register the sink.
-void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerActivatePickRefEvent(Sink* self, uint8_t flags)
+void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerActivatePickRefEvent(BSTValueEventSink_PlayerActivatePickRefEvent_BSTEventValueData* self, uint8_t flags)
 {
-    if (self->initialized) self->initialized = 0;
+    if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6912,15 +6912,15 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct Sink {
+struct BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData {
     uint32_t pad;
-    uint8_t initialized;
+    uint8_t OptionalValue_hasValue;
 };
 
 // BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAutoAimActorEvent: clear the init flag and optionally register the sink.
-void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAutoAimActorEvent(Sink* self, uint8_t flags)
+void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAutoAimActorEvent(BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData* self, uint8_t flags)
 {
-    if (self->initialized) self->initialized = 0;
+    if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6939,15 +6939,15 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct Sink {
+struct BSTValueEventSink_VATSCommandTargetEvent_BSTEventValueData {
     uint32_t pad;
-    uint8_t initialized;
+    uint8_t OptionalValue_hasValue;
 };
 
 // BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSCommandTargetEvent: clear the init flag and optionally register the sink.
-void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSCommandTargetEvent(Sink* self, uint8_t flags)
+void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSCommandTargetEvent(BSTValueEventSink_VATSCommandTargetEvent_BSTEventValueData* self, uint8_t flags)
 {
-    if (self->initialized) self->initialized = 0;
+    if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -6966,15 +6966,15 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 }
 
-struct Sink {
+struct BSTValueEventSink_BSTEventValueData {
     uint32_t pad;
-    uint8_t initialized;
+    uint8_t OptionalValue_hasValue;
 };
 
 // BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSForcedEnemyHealthPercentEvent: clear the init flag and optionally register the sink.
-void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSForcedEnemyHealthPercentEvent(Sink* self, uint8_t flags)
+void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSForcedEnemyHealthPercentEvent(BSTValueEventSink_BSTEventValueData* self, uint8_t flags)
 {
-    if (self->initialized) self->initialized = 0;
+    if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7024,31 +7024,31 @@ template <class T>
 struct OptionalKeptValue {
     void Reset()
     {
-        if (present) {
-            reinterpret_cast<T*>(storage)->~T();
-            present = false;
+        if (hasValue) {
+            reinterpret_cast<T*>(AlignedBuffer)->~T();
+            hasValue = false;
         }
     }
 
-    char storage[sizeof(T)];
-    bool present;
+    char AlignedBuffer[sizeof(T)];
+    bool hasValue;
 };
 
 // src: reasoned name. An object keeping an optional value at +8 (flag at +0x20) under its spin lock at +0x28.
-struct LockedValueSource_28_20 {
+struct BSTValueEventSource_HUDEnemyHealthDisplayEvent {
     char unk000[0x8];
     OptionalKeptValue<KeptSourceValue_18> value;  // 8
     char unk021[0x7];
-    BSSpinLock lock;  // 28
+    BSSpinLock DataLock;  // 28
 };
 
-void BSTValueEventSource_HUDEnemyHealthDisplayEvent_BroadcastEvent(LockedValueSource_28_20* source) throw();  // tells the sinks
+void BSTValueEventSource_HUDEnemyHealthDisplayEvent_BroadcastEvent(BSTValueEventSource_HUDEnemyHealthDisplayEvent* source) throw();  // tells the sinks
 
 // src: reasoned name (one instance of a template). Under the lock, destroys the value and, when there was one, tells the sinks.
-void BSTValueEventSource_HUDEnemyHealthDisplayEvent_ClearValueIfHasValue(LockedValueSource_28_20* source)
+void BSTValueEventSource_HUDEnemyHealthDisplayEvent_ClearValueIfHasValue(BSTValueEventSource_HUDEnemyHealthDisplayEvent* source)
 {
-    BSAutoSpinLock locker(&source->lock);
-    if (source->value.present) {
+    BSAutoSpinLock locker(&source->DataLock);
+    if (source->value.hasValue) {
         source->value.Reset();
         BSTValueEventSource_HUDEnemyHealthDisplayEvent_BroadcastEvent(source);
     }
@@ -7342,24 +7342,24 @@ class BSTValueEventSink {
 public:
     // The latest value and whether an event came in since it was last read.  src: modding community (Buffout 4 PDB)
     struct BSTEventValueData {
-        BSTOptional<typename BSTValueEventValue<Event>::Type> optionalValue;
-        bool eventReceived;
+        BSTOptional<typename BSTValueEventValue<Event>::Type> OptionalValue;
+        bool EventReceived;
     };
 
     virtual ~BSTValueEventSink();
 
     BSTEventValueData CopyEventData();
 
-    BSTEventValueData eventData;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // A copy of the event data, taken under the lock.  src: modding community (Buffout 4 PDB)
 template <>
 BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::CopyEventData()
 {
-    BSAutoLock locker(dataLock);
-    return eventData;
+    BSAutoLock locker(DataLock);
+    return EventDataStruct;
 }
 }   // namespace ns_BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_CopyEventData
 
@@ -7390,18 +7390,18 @@ public:
 };
 
 // src: reasoned name. An object with a flag at +0x20 guarded by the lock at +0x28.
-struct LockedFlagF20L28 {
+struct BSTValueEventSource_HUDEnemyHealthDisplayEvent {
     char unk00[0x20];
-    bool flag;            // 20
+    bool OptionalValue_hasValue;            // 20
     char pad[0x7];
-    BSSpinLock lock;      // 28
+    BSSpinLock DataLock;      // 28
 };
 
 // src: reasoned name (one instance of a template). Reads the flag under the lock.
-bool BSTValueEventSource_HUDEnemyHealthDisplayEvent_QHasValue(LockedFlagF20L28* object)
+bool BSTValueEventSource_HUDEnemyHealthDisplayEvent_QHasValue(BSTValueEventSource_HUDEnemyHealthDisplayEvent* object)
 {
-    BSAutoSpinLock locker(&object->lock);
-    return object->flag;
+    BSAutoSpinLock locker(&object->DataLock);
+    return object->OptionalValue_hasValue;
 }
 }   // namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_QHasValue
 

@@ -124,10 +124,10 @@ class SpellItem : public MagicItem, public BGSEquipType, public BGSMenuDisplayOb
 public:
     struct Data
     {
-        Data() : iCostOverride(-1), uiFlags(0), eSpellType(0), fChargeTime(0.0f), eCastingType(3), eDelivery(5), fCastDuration(0.0f) { uint64_t* p = (uint64_t*)&fCastDuration; *p = 0; }
+        Data() : iCostOverride(-1), iFlags(0), eSpellType(0), fChargeTime(0.0f), eCastingType(3), eDelivery(5), fCastDuration(0.0f) { uint64_t* p = (uint64_t*)&fCastDuration; *p = 0; }
 
         int32_t iCostOverride;
-        uint32_t uiFlags;
+        uint32_t iFlags;
         int32_t eSpellType;
         float fChargeTime;
         int32_t eCastingType;
@@ -147,7 +147,7 @@ SpellItem::SpellItem()
 {
     formType = FORM_TYPE_SPELL;
     data.iCostOverride = -1;
-    data.uiFlags = 0;
+    data.iFlags = 0;
     data.eSpellType = MagicSystem::SPELL;
     data.fChargeTime = 0.0f;
     data.eCastingType = MagicSystem::CASTING_COUNT;
@@ -165,7 +165,7 @@ SpellItem::SpellItem()
 struct ScrapBuffer
 {
     ScrapBuffer(uint32_t a_size) :
-        size(a_size)
+        uiSize(a_size)
     {
         BSStreamer_ScrapAllocator_Allocate();
     }
@@ -174,8 +174,8 @@ struct ScrapBuffer
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
-    uint32_t size;   // 08
+    void* BufferA;      // 00
+    uint32_t uiSize;   // 08
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
@@ -186,7 +186,7 @@ struct VersionedBuffer
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
@@ -196,9 +196,9 @@ void SpellItem_Data_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 bool TESFile_GetChunkDataStructStream_SpellItem_Data(SaveSource* a_source, void* a_target)
 {
     VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
         SpellItem_Data_LoadFrom(a_target, &buffer);
     }

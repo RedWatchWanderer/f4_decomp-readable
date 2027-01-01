@@ -30,14 +30,14 @@ class BSNavmesh;
 // src: PC_PDB_2019 (BSFastNavmeshEdgeHandle, 24 bytes: the navmesh first)
 struct BSFastNavmeshEdgeHandle
 {
-    BSNavmesh* pNavmesh;
+    BSNavmesh* pNavMesh;
     char cEdgeData[0x10];
 };
 
 // src: PC_PDB_2019 (BSFastNavmeshTriHandle, 16 bytes: the navmesh first)
 struct BSFastNavmeshTriHandle
 {
-    BSNavmesh* pNavmesh;
+    BSNavmesh* pNavMesh;
     char cTriData[0x08];
 };
 
@@ -76,21 +76,21 @@ public:
 };
 
 // The navmesh infos of a high-level path.
-class BSNavmeshInfoList
+class BSScrapArray_BSNavmeshInfo_ptr
 {
 public:
-    void* pVTable;
-    BSNavmeshInfo** pInfos;     // 0x08
+    void* pScrapHeap;
+    BSNavmeshInfo** pBuffer;     // 0x08
     uint64_t uiCapacity;        // 0x10
-    uint32_t uiSize;            // 0x18
+    uint32_t iSize;            // 0x18
 
     bool Contains(const BSNavmeshInfo* apInfo) const
     {
         uint32_t uiIndex = (uint32_t)-1;
-        const uint32_t uiCount = uiSize;
+        const uint32_t uiCount = iSize;
         for (uint32_t i = 0; i < uiCount && uiIndex == (uint32_t)-1; ++i)
         {
-            if (pInfos[i] == apInfo)
+            if (pBuffer[i] == apInfo)
                 uiIndex = i;
         }
         return uiIndex != (uint32_t)-1;
@@ -105,13 +105,13 @@ public:
     bool CanCrossEdge(const NavmeshSearchTraversalData& arTraversalData, float& arfInOutCost)
     {
         bool bAllowed = true;
-        if (arTraversalData.hFromTriAndEdge.pNavmesh != arTraversalData.hToTri.pNavmesh)
-            bAllowed = pSolution->Contains(BSNavmesh_QNavmeshInfo(arTraversalData.hToTri.pNavmesh));
+        if (arTraversalData.hFromTriAndEdge.pNavMesh != arTraversalData.hToTri.pNavMesh)
+            bAllowed = rHighLevelSolution->Contains(BSNavmesh_QNavmeshInfo(arTraversalData.hToTri.pNavMesh));
         return bAllowed;
     }
 
-    const BSNavmeshInfoList* pSolution;   // 0x00
-    char cFilterData[0x110];
+    const BSScrapArray_BSNavmeshInfo_ptr* rHighLevelSolution;   // 0x00
+    char LockMeshes[0x110];
 };
 
 // src: PC_PDB_2019 (NavmeshSearchTriangleFlagFilter)
@@ -169,7 +169,7 @@ class NavmeshSearchAvoidNodeFilter
 public:
     bool CanCrossEdge(const NavmeshSearchTraversalData& arTraversalData, float& arfInOutCost);
 
-    char cFilterData[0x08];
+    char spAvoidNodes[0x08];
 };
 
 class NavmeshSearchEdgeLengthFilter
@@ -177,7 +177,7 @@ class NavmeshSearchEdgeLengthFilter
 public:
     bool CanCrossEdge(const NavmeshSearchTraversalData& arTraversalData, float& arfInOutCost);
 
-    float fPreferredLength;
+    float fMaxEdgeLength;
 };
 
 // src: PC_PDB_2019 (NavmeshSearchDistFromCenterFilter; its fields reasoned: keeps the search within a radius of a point)
@@ -187,18 +187,18 @@ public:
     bool CanCrossEdge(const NavmeshSearchTraversalData& arTraversalData, float& arfInOutCost) const
     {
         bool bInside = true;
-        if (fMaxDistanceSquared > 0.0f)
+        if (fSqrRadius > 0.0f)
         {
-            const float fDX = arTraversalData.ToNodeCenter.x - pCenter->x;
-            const float fDY = arTraversalData.ToNodeCenter.y - pCenter->y;
-            const float fDZ = arTraversalData.ToNodeCenter.z - pCenter->z;
-            bInside = fDX * fDX + fDY * fDY + fDZ * fDZ <= fMaxDistanceSquared;
+            const float fDX = arTraversalData.ToNodeCenter.x - rCenter->x;
+            const float fDY = arTraversalData.ToNodeCenter.y - rCenter->y;
+            const float fDZ = arTraversalData.ToNodeCenter.z - rCenter->z;
+            bInside = fDX * fDX + fDY * fDY + fDZ * fDZ <= fSqrRadius;
         }
         return bInside;
     }
 
-    const NiPoint3* pCenter;        // 0x00
-    float fMaxDistanceSquared;      // 0x08
+    const NiPoint3* rCenter;        // 0x00
+    float fSqrRadius;      // 0x08
 };
 
 
@@ -305,16 +305,16 @@ struct BSFastNavmeshTriHandle {
 };
 
 struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int edge;
+    int iEdgeIndex;
     bool operator==(const BSFastNavmeshEdgeHandle &rhs) const {
-        return mesh == rhs.mesh && triangle == rhs.triangle && edge == rhs.edge;
+        return mesh == rhs.mesh && triangle == rhs.triangle && iEdgeIndex == rhs.iEdgeIndex;
     }
 };
 
 struct NavmeshSearchTraversalData {
-    NiPoint3 from;
-    NiPoint3 to;
-    BSFastNavmeshEdgeHandle edge;
+    NiPoint3 FromNodeCenter;
+    NiPoint3 ToNodeCenter;
+    BSFastNavmeshEdgeHandle hFromTriAndEdge;
 };
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -334,7 +334,7 @@ bool NavmeshSearchBadNodeFilter::CanCrossEdge(const NavmeshSearchTraversalData &
     bool bFound = false;
     const unsigned count = rBadNodes.size;
     for (unsigned i = 0; i < count && !bFound; ++i) {
-        if (rBadNodes[i] == arTraversalData.edge) {
+        if (rBadNodes[i] == arTraversalData.hFromTriAndEdge) {
             arfInOutCost *= fBadNodeCostMultiplier;
             bFound = true;
         }

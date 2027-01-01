@@ -125,10 +125,10 @@ struct ActorBodyBlock {
 };
 
 
-class BGSProcedureTargetContext {
+class AITargetContext {
 public:
-    Actor* pActor;
-    void* pContextData;
+    Actor* rUser;
+    void* pQuest;
 };
 
 class IAITarget {
@@ -137,7 +137,7 @@ public:
     virtual void AllocateLocation();
     virtual void GetAsPackageLocation();
     virtual void IsRefAtLocation();
-    virtual BSPointerHandle<TESObjectREFR> GetTargetHandle(const BGSProcedureTargetContext& arContext) const;
+    virtual BSPointerHandle<TESObjectREFR> GetTargetHandle(const AITargetContext& arContext) const;
     virtual void GetObjectA();
     virtual void GetAcquireType();
     virtual void IsValidTarget();
@@ -214,9 +214,9 @@ void BGSProcedureFollow::InitExecState(BGSProcessContext& arContext) const {
     IPackageData* pRawTarget = static_cast<IPackageData*>(BGSProcedureBase_ParameterArray_GetParam_2(paramsData, 0, arContext.GetPackage()));
     BGSProcedureDataTarget* pTarget = static_cast<BGSProcedureDataTarget*>(pRawTarget);
     if (pTarget) {
-        BGSProcedureTargetContext targContext;
-        targContext.pContextData = arContext.rParams.pContextData;
-        targContext.pActor = pActor;
+        AITargetContext targContext;
+        targContext.pQuest = arContext.rParams.pContextData;
+        targContext.rUser = pActor;
 
         BSPointerHandle<TESObjectREFR> htarget = pTarget->GetTargetHandle(targContext);
         NiPointer<TESObjectREFR> sptarget;
@@ -498,7 +498,7 @@ public:
 class Actor {
 public:
   char actorData[0x300];
-  AIProcess *currentProcess;
+  AIProcess *pCurrentProcess;
 };
 
 struct TargetContext {
@@ -527,14 +527,14 @@ public:
 };
 class TargetData : public IAITarget, public IPackageData {};
 
-class BGSProcedureFollowToExecState {
+class BGSProcedureFollowExecState {
 public:
   void *vtable;
   ObjectHandle hTarget;
-  const IAIWorldLocation *pLocation;
+  const IAIWorldLocation *pEndWhenFollowerAtLocation;
   char pad18[0x50];
-  bool bFlag68;
-  bool bFlag69;
+  bool bNeedLOS;
+  bool bAccompany;
   char pad6a[2];
   bool bProtectLeader;
 };
@@ -546,9 +546,9 @@ struct BGSProcessParams {
 };
 class BGSProcessContext {
 public:
-  BGSProcessParams *package;
-  BGSProcedureFollowToExecState *state;
-  BGSPackageDataList &Data() const { return *package->PackageData; }
+  BGSProcessParams *rParams;
+  BGSProcedureFollowExecState *rExecState;
+  BGSPackageDataList &Data() const { return *rParams->PackageData; }
   void SetNodeFailed();
 };
 class BGSProcedureBase {
@@ -578,11 +578,11 @@ public:
 
 // src: PC_PDB_2019 0x1406dac60
 void BGSProcedureFollowTo::InitExecState(BGSProcessContext &arContext) const {
-  BGSProcedureFollowToExecState *rfollowExecState = arContext.state;
-  Actor &actor = *arContext.package->actor;
+  BGSProcedureFollowExecState *rfollowExecState = arContext.rExecState;
+  Actor &actor = *arContext.rParams->actor;
   TargetData *pTarget = static_cast<TargetData *>(Parameters.BGSProcedureBase_ParameterArray_GetParam_2(0, arContext.Data()));
   if (pTarget) {
-    TargetContext targContext(actor, arContext.package->package);
+    TargetContext targContext(actor, arContext.rParams->package);
     ObjectHandle htarget = pTarget->GetTarget(targContext);
     NiPointer<TESObjectREFR> sptarget;
     RefrHandles::GetSmartPointer(htarget, sptarget);
@@ -592,11 +592,11 @@ void BGSProcedureFollowTo::InitExecState(BGSProcessContext &arContext) const {
     }
     if (sptarget) {
       rfollowExecState->hTarget = htarget;
-      if (actor.currentProcess)
-        actor.currentProcess->AIProcess_SetFollowTarget(htarget);
-      AllocateLocation(arContext, 1, rfollowExecState->pLocation);
-      rfollowExecState->bFlag69 = GetBool(arContext, 4);
-      rfollowExecState->bFlag68 = GetBool(arContext, 6);
+      if (actor.pCurrentProcess)
+        actor.pCurrentProcess->AIProcess_SetFollowTarget(htarget);
+      AllocateLocation(arContext, 1, rfollowExecState->pEndWhenFollowerAtLocation);
+      rfollowExecState->bAccompany = GetBool(arContext, 4);
+      rfollowExecState->bNeedLOS = GetBool(arContext, 6);
       rfollowExecState->bProtectLeader = bProtectLeader;
     } else
       arContext.SetNodeFailed();
@@ -696,21 +696,21 @@ struct BGSProcedureFollowExecState
 	uint64_t                     pEndWhenFollowerAtLocation;    // 10
 	uint64_t                     pEndWhenLeaderAtLocation;    // 18
 	uint64_t                     pEndWhenLeaderLeavesLocation;    // 20
-	BSTSmartPointer<HandlerData> queued;   // 28
+	BSTSmartPointer<HandlerData> spRequest;   // 28
 	uint64_t                     spTargetNotFollowingPathBuildingQueue;    // 30
-	BSTSmartPointer<HandlerData> current;  // 38
-	uint8_t                      key[8];   // 40
+	BSTSmartPointer<HandlerData> spTargetNotFollowingPathRequest;  // 38
+	uint8_t                      spTargetNotFollowingPathNextPath[8];   // 40
 };
 
 void BGSProcedureFollowExecState::BGSProcedureFollowExecState_UseTargetNotFollowingPathRequest(HandlerSource* arActorC)
 {
-	current->pending = 0;
+	spTargetNotFollowingPathRequest->pending = 0;
 	if (*Actor_QMovementControllerNPC(arActorC)) {
 		IMovementSetGoal* sink = (*Actor_QMovementControllerNPC(arActorC))->GetInterface(&IMovementSetGoal_TypeString);
 		if (sink)
-			sink->Notify(key, current);
+			sink->Notify(spTargetNotFollowingPathNextPath, spTargetNotFollowingPathRequest);
 	}
-	std::swap(current, queued);
+	std::swap(spTargetNotFollowingPathRequest, spRequest);
 	BGSProcedureFollowExecState_ClearTargetNotFollowingPathData();
 }
 }   // namespace ns_BGSProcedureFollowExecState_UseTargetNotFollowingPathRequest
@@ -758,7 +758,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

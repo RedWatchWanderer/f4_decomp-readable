@@ -38,9 +38,9 @@ public:
 struct hknpWorld
 {
     uint8_t pad00[0x20];
-    hknpBody* bodies;
-    uint32_t numBodies;
-    uint32_t bodyCapacityAndFlags;
+    hknpBody* m_bodyManager_m_bodies_m_data;
+    uint32_t m_bodyManager_m_bodies_m_size;
+    uint32_t m_bodyManager_m_bodies_m_capacityAndFlags;
     uint8_t pad30[0x660];
     hknpThreadSafetyCheck worldLock;
 };
@@ -49,7 +49,7 @@ class bhkWorld
 {
 public:
     uint8_t pad00[0x60];
-    hknpWorld* world;
+    hknpWorld* spWorldNP;
 };
 
 class TESObjectCELL
@@ -95,7 +95,7 @@ class BGSMaterialType
 {
 public:
     uint8_t pad00[0x68];
-    uint32_t materialID;
+    uint32_t uiMaterialID;
 };
 class MagicItem;
 class BGSExplosion;
@@ -131,10 +131,10 @@ struct hknpCollisionFilter;
 // src: PDB 1.10.155 (base, members)
 struct hknpRayCastQuery : public hknpCollisionQuery
 {
-    hknpRayCastQuery() : m_uiFlags(0) {}
+    hknpRayCastQuery() : m_flags(0) {}
 
     hkcdRay m_ray;
-    unsigned int m_uiFlags;
+    unsigned int m_flags;
     uint32_t unk54;
     uint64_t unk58;
 };
@@ -259,7 +259,7 @@ class bhkNPCollisionObject
 public:
     static bhkNPCollisionObject* Getbhk(const hknpBody& a_body);
     uint8_t pad00[0x10];
-    NiAVObject* sceneObject;
+    NiAVObject* m_pkSceneObject;
 };
 
 
@@ -267,33 +267,33 @@ public:
 // src: Loop reads up to eight body IDs, then nine child pointers and the count.
 struct BodyIDNode
 {
-    uint32_t keys[8];
-    BodyIDNode* children[9];
-    uint32_t count;
+    uint32_t Entries[8];
+    BodyIDNode* pNodes[9];
+    uint32_t uiUsedEntries;
 };
-static_assert(offsetof(BodyIDNode, children) == 0x20, "tree links");
-static_assert(offsetof(BodyIDNode, count) == 0x68, "entry count");
+static_assert(offsetof(BodyIDNode, pNodes) == 0x20, "tree links");
+static_assert(offsetof(BodyIDNode, uiUsedEntries) == 0x68, "entry count");
 
 template <typename Key, typename Val, typename Entry, typename Alloc, uint32_t N, uint32_t M>
 class BSTBTreePolicy : public Alloc
 {
 public:
     typedef BodyIDNode Node;
-    BSTBTreePolicy() : count(0), maxKeys(8), root(nullptr), unk18(nullptr)
+    BSTBTreePolicy() : Map_uiActiveEntry(0), Map_uiAllocatedSize(8), Map_pRoot(nullptr), Map_pAvailNodes(nullptr)
     {
         Node* node = static_cast<Node*>(this->Allocate(N));
-        node->count = 0;
-        node->children[0] = nullptr;
-        root = node;
+        node->uiUsedEntries = 0;
+        node->pNodes[0] = nullptr;
+        Map_pRoot = node;
     }
     ~BSTBTreePolicy();
     bool SetAtImpl(const Key& a_key, const Val& a_val);
     bool Find(const Key& a_key) const
     {
-        const Node* node = root;
+        const Node* node = Map_pRoot;
         while (node)
         {
-            uint32_t keyCount = node->count;
+            uint32_t keyCount = node->uiUsedEntries;
             uint32_t lo = 0;
             uint32_t hi = keyCount;
             if (keyCount)
@@ -301,7 +301,7 @@ public:
                 do
                 {
                     uint32_t mid = (lo + hi) >> 1;
-                    if (uint32_t(a_key.id) <= node->keys[mid])
+                    if (uint32_t(a_key.id) <= node->Entries[mid])
                     {
                         hi = mid;
                     }
@@ -310,19 +310,19 @@ public:
                         lo = mid + 1;
                     }
                 } while (lo < hi);
-                if (hi < keyCount && node->keys[hi] == uint32_t(a_key.id))
+                if (hi < keyCount && node->Entries[hi] == uint32_t(a_key.id))
                 {
                     return true;
                 }
             }
-            node = node->children[hi];
+            node = node->pNodes[hi];
         }
         return false;
     }
-    uint32_t count;
-    uint32_t maxKeys;
-    Node* root;
-    void* unk18;
+    uint32_t Map_uiActiveEntry;
+    uint32_t Map_uiAllocatedSize;
+    Node* Map_pRoot;
+    void* Map_pAvailNodes;
 };
 
 template <typename T> struct BSTScrapSet
@@ -394,14 +394,14 @@ public:
     {
         ImpactCreation(TESObjectREFR* a_ref, const hknpCollisionResult& a_result, bool a_spellCollision);
         // src: Projectile::ImpactCreation::ImpactCreation 0x140fc8210 stores both vectors aligned.
-        __declspec(align(16)) NiPoint3A point;
-        __declspec(align(16)) NiPoint3A normal;
-        TESObjectREFR* ref;
+        __declspec(align(16)) NiPoint3A ContactPoint;
+        __declspec(align(16)) NiPoint3A ContactNormal;
+        TESObjectREFR* pCollidee;
         CFilter filter;
-        hknpBodyId bodyId;
+        hknpBodyId CollisionBodyId;
         uint32_t shapeKey;
-        bool spellCollision;
-        bool backface;
+        bool bSpellCast;
+        bool bBackface;
     };
 
     // src: the impact call uses the primary vtable entry at +0x720.
@@ -471,9 +471,9 @@ extern void SetupActiveSound(BSSoundHandle& a_handle, const BGSSoundDescriptorFo
 // and sets the last flag at +0x4b3 after adding a hit to the pick.
 struct TriggerPick
 {
-    bool& skipFirstPart;
-    bhkPickData& pick;
-    bool& hitFound;
+    bool& abIgnoreHead;
+    bhkPickData& arPickData;
+    bool& bhit;
 };
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_3951ba7e(NiAVObject* a_obj, const TriggerPick& a_pick);
 
@@ -521,8 +521,8 @@ static __forceinline hkBool32 isBodyValid(hknpWorld* hkWorld, hknpBodyId bodyId)
 {
     BodyReadLock lock(hkWorld);
     hkBool32 validBody;
-    if (bodyId.id == 0x7fffffff || uint32_t(bodyId.id) >= (hkWorld->bodyCapacityAndFlags & 0x3fffffffu) ||
-        (hkWorld->bodies[bodyId.id].uiFlags & 3) == 0)
+    if (bodyId.id == 0x7fffffff || uint32_t(bodyId.id) >= (hkWorld->m_bodyManager_m_bodies_m_capacityAndFlags & 0x3fffffffu) ||
+        (hkWorld->m_bodyManager_m_bodies_m_data[bodyId.id].uiFlags & 3) == 0)
         validBody = 0;
     else
         validBody = 1;
@@ -532,7 +532,7 @@ static __forceinline hkBool32 isBodyValid(hknpWorld* hkWorld, hknpBodyId bodyId)
 static __forceinline const hknpBody& getBody(hknpWorld* hkWorld, hknpBodyId bodyId)
 {
     BodyReadLock lock(hkWorld);
-    return hkWorld->bodies[bodyId.id];
+    return hkWorld->m_bodyManager_m_bodies_m_data[bodyId.id];
 }
 static __forceinline bool collectTrigger(NiAVObject* obj, bhkPickData& actorPick, bool skipFirstPart)
 {
@@ -658,16 +658,16 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                 continue;
             }
 
-            hkBool32 validBody = isBodyValid(pphysicsWorld->world, bodyId);
+            hkBool32 validBody = isBodyValid(pphysicsWorld->spWorldNP, bodyId);
             if (!validBody)
             {
                 continue;
             }
 
             CFilter contactFilter = {point.m_hitBodyInfo.m_shapeCollisionFilterInfo};
-            const hknpBody& body = getBody(pphysicsWorld->world, point.m_hitBodyInfo.m_bodyId);
+            const hknpBody& body = getBody(pphysicsWorld->spWorldNP, point.m_hitBodyInfo.m_bodyId);
             bhkNPCollisionObject* pnpcolobj = bhkNPCollisionObject::Getbhk(body);
-            NiAVObject* avObj = pnpcolobj ? pnpcolobj->sceneObject : nullptr;
+            NiAVObject* avObj = pnpcolobj ? pnpcolobj->m_pkSceneObject : nullptr;
             NiPointer<TESObjectREFR> ref = TESObjectREFR_FindReferenceFor3D(avObj);
             if (!avObj || !ref || !lastActor || lastActor != asActor(ref))
             {
@@ -712,14 +712,14 @@ bool Projectile::ProcessTargetPick(bhkPickData& arPickData, Projectile* apProjec
                             apProjectile->MovementDirection = length;
                         }
                         Projectile::ImpactCreation impactCData(ref, point, false);
-                        impactCData.backface = isBackface;
+                        impactCData.bBackface = isBackface;
                         if (ref && apProjectile->pSpell)
                         {
                             BGSMaterialType* pmat = apProjectile->GetMaterialAtImpact(
-                                ref, contact, impactCData.filter, impactCData.bodyId, impactCData.shapeKey, nullptr,
+                                ref, contact, impactCData.filter, impactCData.CollisionBodyId, impactCData.shapeKey, nullptr,
                                 BGSBodyPartDefs::kNone);
-                            uint32_t matId = pmat ? pmat->materialID : 0;
-                            impactCData.spellCollision = apProjectile->HandleSpellCollision(
+                            uint32_t matId = pmat ? pmat->uiMaterialID : 0;
+                            impactCData.bSpellCast = apProjectile->HandleSpellCollision(
                                 ref, contact, normal, (COL_LAYER)(contactFilter.filter & 0x7F), matId);
                         }
                         if (apProjectile->ApplyImpact(impactCData) != -1)

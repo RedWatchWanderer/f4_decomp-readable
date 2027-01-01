@@ -227,8 +227,8 @@ class CombatPathStateChangeEvent
 public:
     Actor* pAttacker;
     CombatPath* pPath;
-    CombatPath::STATE eOldState;
-    CombatPath::STATE eNewState;
+    CombatPath::STATE uiOldState;
+    CombatPath::STATE uiNewState;
 };
 
 // src: PC_PDB_2019 0x1411dba90

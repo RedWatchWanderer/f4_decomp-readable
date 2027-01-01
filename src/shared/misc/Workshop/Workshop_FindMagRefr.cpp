@@ -119,9 +119,9 @@ struct FindMagnetismRefrenceAlongLook {
 bool IsWorkshopItem(const TESObjectREFR &);
 } // namespace Workshop
 struct TransformBounds {
-  TESObjectREFR &item;
-  const NiPoint3 &loc, &rot;
-  hkAabb &bounds;
+  TESObjectREFR &arWorkshopItem;
+  const NiPoint3 &arCurLoc, &arCurRot;
+  hkAabb &transformedAABB;
 };
 // The second argument is the closure with four captured references.
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_4a399da0(NiAVObject *, const TransformBounds &);

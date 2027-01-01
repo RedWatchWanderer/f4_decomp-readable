@@ -87,21 +87,21 @@ class BSReverseSpineTwistModifier : public hkbModifier
 {
 public:
 	hkInt16 m_rootBoneIndex;
-	hkInt16 m_comBoneIndex;
-	hkInt16 m_bone0Index;
-	hkVector4f m_bone0ConstraintTranslation;
-	hkQuaternionf m_bone0ConstraintRotation;
-	hkInt16 m_bone1Index;
-	hkVector4f m_bone1ConstraintTranslation;
-	hkQuaternionf m_bone1ConstraintRotation;
-	hkInt16 m_bone2Index;
+	hkInt16 m_COMIndex;
+	hkInt16 m_Bone0Index;
+	hkVector4f m_Bone0Translate;
+	hkQuaternionf m_Bone0Rotate;
+	hkInt16 m_Bone1Index;
+	hkVector4f m_Bone1Translate;
+	hkQuaternionf m_Bone1Rotate;
+	hkInt16 m_Bone2Index;
 	hkVector4f m_twistAxis;
-	hkReal m_minAngle;
-	hkReal m_maxAngle;
-	hkReal m_twistAngle;
-	hkReal m_gain;
+	hkReal m_SpringZ_m_SpringConstant;
+	hkReal m_SpringZ_m_IN_ValueToSmooth;
+	hkReal m_SpringZ_m_Current;
+	hkReal m_SpringZ_m_Equilibrium;
 	void* m_character;
-	hkArray<hkInt16> m_comToBone0ParentBones;
+	hkArray<hkInt16> m_parentOfBone0ToCOMIndices;
 };
 
 class BSReverseSpineTwistModifierUtils
@@ -119,10 +119,10 @@ void BSReverseSpineTwistModifierUtils::modifyInternal(BSReverseSpineTwistModifie
 {
 	const int numPoseLocal = inOut.getNumPoseLocal();
 
-	if (isBoneIndexValid(mod.m_comBoneIndex, numPoseLocal) &&
-		isBoneIndexValid(mod.m_bone0Index, numPoseLocal) &&
-		isBoneIndexValid(mod.m_bone1Index, numPoseLocal) &&
-		isBoneIndexValid(mod.m_bone2Index, numPoseLocal))
+	if (isBoneIndexValid(mod.m_COMIndex, numPoseLocal) &&
+		isBoneIndexValid(mod.m_Bone0Index, numPoseLocal) &&
+		isBoneIndexValid(mod.m_Bone1Index, numPoseLocal) &&
+		isBoneIndexValid(mod.m_Bone2Index, numPoseLocal))
 	{
 		hkbGeneratorOutputUtils::forceDensePose(inOut, referencePose);
 
@@ -130,29 +130,29 @@ void BSReverseSpineTwistModifierUtils::modifyInternal(BSReverseSpineTwistModifie
 
 		// Accumulate the chain between the centre-of-mass bone and the parent of bone 0.
 		hkQsTransformf refCOMFromBone0Parent(hkQsTransformf::getIdentity());
-		const int numChainBones = mod.m_comToBone0ParentBones.getSize();
+		const int numChainBones = mod.m_parentOfBone0ToCOMIndices.getSize();
 		for (int i = 0; i < numChainBones; i++)
 		{
-			refCOMFromBone0Parent.setMul(poseLocal[mod.m_comToBone0ParentBones[i]], refCOMFromBone0Parent);
+			refCOMFromBone0Parent.setMul(poseLocal[mod.m_parentOfBone0ToCOMIndices[i]], refCOMFromBone0Parent);
 		}
 
 		hkQsTransformf refModelFromBone0Parent;
-		refModelFromBone0Parent.setMul(poseLocal[mod.m_comBoneIndex], refCOMFromBone0Parent);
+		refModelFromBone0Parent.setMul(poseLocal[mod.m_COMIndex], refCOMFromBone0Parent);
 
 		hkQsTransformf refModelFromBone0;
-		refModelFromBone0.setMul(refModelFromBone0Parent, poseLocal[mod.m_bone0Index]);
+		refModelFromBone0.setMul(refModelFromBone0Parent, poseLocal[mod.m_Bone0Index]);
 
 		hkQsTransformf refModelFromBone1;
-		refModelFromBone1.setMul(refModelFromBone0, poseLocal[mod.m_bone1Index]);
+		refModelFromBone1.setMul(refModelFromBone0, poseLocal[mod.m_Bone1Index]);
 
 		hkQsTransformf refModelFromBone2;
-		refModelFromBone2.setMul(refModelFromBone1, poseLocal[mod.m_bone2Index]);
+		refModelFromBone2.setMul(refModelFromBone1, poseLocal[mod.m_Bone2Index]);
 
-		mod.m_bone1ConstraintRotation.setFromEulerAngles(0.0f, mod.m_twistAngle * 0.01745329238474369f, 0.0f);
+		mod.m_Bone1Rotate.setFromEulerAngles(0.0f, mod.m_SpringZ_m_Current * 0.01745329238474369f, 0.0f);
 
 		// Twist bone 2 against bone 1 about a model-aligned frame at bone 2.
 		hkQsTransformf modelFromBone1Constraint(refModelFromBone2.m_translation, hkQuaternionf::getIdentity());
-		hkQsTransformf bone1ConstraintXForm(mod.m_bone1ConstraintTranslation, mod.m_bone1ConstraintRotation);
+		hkQsTransformf bone1ConstraintXForm(mod.m_Bone1Translate, mod.m_Bone1Rotate);
 
 		hkQsTransformf bone2FromBone1;
 		hkQsTransformf bone2FromModel;
@@ -169,7 +169,7 @@ void BSReverseSpineTwistModifierUtils::modifyInternal(BSReverseSpineTwistModifie
 		bone1FromModel.setInverse(refModelFromBone1);
 		bone1FromBone0Constraint.setMul(bone1FromModel, refModelFromBone0Constraint);
 
-		hkQsTransformf bone0ConstraintXForm(mod.m_bone0ConstraintTranslation, mod.m_bone0ConstraintRotation);
+		hkQsTransformf bone0ConstraintXForm(mod.m_Bone0Translate, mod.m_Bone0Rotate);
 
 		hkQsTransformf modelFromBone0Constraint;
 		modelFromBone0Constraint.setMul(refModelFromBone2, bone2FromBone1);
@@ -189,15 +189,15 @@ void BSReverseSpineTwistModifierUtils::modifyInternal(BSReverseSpineTwistModifie
 		modelFromCOM.setMulEq(bone1FromBone0);
 
 		hkQsTransformf refBone0FromBone0Parent;
-		refBone0FromBone0Parent.setInverse(poseLocal[mod.m_bone0Index]);
+		refBone0FromBone0Parent.setInverse(poseLocal[mod.m_Bone0Index]);
 		modelFromCOM.setMulEq(refBone0FromBone0Parent);
 
 		hkQsTransformf refBone0ParentFromCOM;
 		refBone0ParentFromCOM.setInverse(refCOMFromBone0Parent);
 		modelFromCOM.setMulEq(refBone0ParentFromCOM);
 
-		poseLocal[mod.m_comBoneIndex] = modelFromCOM;
-		poseLocal[mod.m_bone1Index].setInverse(bone1FromBone0);
-		poseLocal[mod.m_bone2Index].setInverse(bone2FromBone1);
+		poseLocal[mod.m_COMIndex] = modelFromCOM;
+		poseLocal[mod.m_Bone1Index].setInverse(bone1FromBone0);
+		poseLocal[mod.m_Bone2Index].setInverse(bone2FromBone1);
 	}
 }

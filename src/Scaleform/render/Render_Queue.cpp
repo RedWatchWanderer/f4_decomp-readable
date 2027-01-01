@@ -12,15 +12,15 @@ struct Iterator
 {
     Iterator* Scaleform_Render_RenderQueue_Iterator_ctor(void* pointer, uint32_t value);
 
-    void* pointer; // 0x00
-    uint32_t value; // 0x08
+    void* pQueue; // 0x00
+    uint32_t QueuePos; // 0x08
 };
 
 // Constructor.
 Iterator* Iterator::Scaleform_Render_RenderQueue_Iterator_ctor(void* pq, uint32_t pos)
 {
-    this->pointer = pq;
-    this->value = pos;
+    this->pQueue = pq;
+    this->QueuePos = pos;
     return this;
 }
 }   // namespace ns_Scaleform_Render_RenderQueue_Iterator_ctor
@@ -48,15 +48,15 @@ uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
 // src: PC_PDB_2019 0x14232f7b0
 struct Processor
 {
-    volatile uint64_t f00;    // 0x00
+    volatile uint64_t pHAL;    // 0x00
     volatile uint64_t f08;    // 0x08
     volatile uint64_t f10;    // 0x10
-    volatile uint32_t f18;    // 0x18
-    volatile uint64_t f20;    // 0x20
+    volatile uint32_t Caches_LockFlags;    // 0x18
+    volatile uint64_t Queue;    // 0x20
     volatile uint64_t f28;    // 0x28
-    volatile uint32_t f30;    // 0x30
-    volatile uint64_t f38;    // 0x38
-    volatile uint32_t f40;    // 0x40
+    volatile uint32_t QueueEmitFilter;    // 0x30
+    volatile uint64_t CurrentItem_pQueue;    // 0x38
+    volatile uint32_t CurrentItem_QueuePos;    // 0x40
     volatile uint64_t f48;    // 0x48
     uint8_t pad50[0xb8];      // 0x50..0x107
     volatile uint64_t f108;   // 0x108
@@ -66,15 +66,15 @@ struct Processor
 
 Processor::Processor(void* queue, void* hal)
 {
-    f00 = (uint64_t)hal;
-    f18 = 0;
+    pHAL = (uint64_t)hal;
+    Caches_LockFlags = 0;
     f08 = 0;
     f10 = 0;
     f28 = 0;
-    f30 = 0;
-    f20 = (uint64_t)queue;
-    f38 = 0;
-    f40 = 0;
+    QueueEmitFilter = 0;
+    Queue = (uint64_t)queue;
+    CurrentItem_pQueue = 0;
+    CurrentItem_QueuePos = 0;
     f48 = 0;
     f108 = 0;
 }
@@ -127,8 +127,8 @@ void Scaleform_Render_RenderQueueProcessor_dtor()
 // A 12-byte record: a pointer and a 32-bit value.
 struct PointerAndValue
 {
-	void* m_pointer;       // 00
-	unsigned int m_value;  // 08
+	void* pQueue;       // 00
+	unsigned int QueuePos;  // 08
 
 	void Scaleform_Render_RenderQueue_Iterator_operator_assign(const PointerAndValue& a_other);
 };
@@ -136,16 +136,16 @@ struct PointerAndValue
 // Copies the pointer and the value from another record.
 void PointerAndValue::Scaleform_Render_RenderQueue_Iterator_operator_assign(const PointerAndValue& a_other)
 {
-	m_pointer = a_other.m_pointer;
-	m_value = a_other.m_value;
+	pQueue = a_other.pQueue;
+	QueuePos = a_other.QueuePos;
 }
 
 // @f4 0x14232f840  Scaleform/render/Render_Queue.h:111
 // An object with a 32-bit value at +0x8.
 struct Keyed
 {
-	void* unk00;  // 00
-	int m_key;    // 08
+	void* pQueue;  // 00
+	int QueuePos;    // 08
 
 	bool Scaleform_Render_RenderQueue_Iterator_operator_ne(const Keyed& a_other) const;
 };
@@ -153,25 +153,25 @@ struct Keyed
 // True when the two objects carry different keys.
 bool Keyed::Scaleform_Render_RenderQueue_Iterator_operator_ne(const Keyed& a_other) const
 {
-	return m_key != a_other.m_key;
+	return QueuePos != a_other.QueuePos;
 }
 
 // @f4 0x14232f850  Scaleform/render/Render_Queue.h:117
 namespace ns_Scaleform_Render_RenderQueue_Iterator_operator_inc {
-struct Container {
-    uint32_t count;
+struct Scaleform_Render_RenderQueue {
+    uint32_t QueueSize;
 };
 
 struct Iterator {
-    Container* container;
-    uint32_t index;
+    Scaleform_Render_RenderQueue* pQueue;
+    uint32_t QueuePos;
 };
 
 void Scaleform_Render_RenderQueue_Iterator_operator_inc(Iterator* it)
 {
-    it->index++;
-    if (it->index == it->container->count) {
-        it->index = 0;
+    it->QueuePos++;
+    if (it->QueuePos == it->pQueue->QueueSize) {
+        it->QueuePos = 0;
     }
 }
 }   // namespace ns_Scaleform_Render_RenderQueue_Iterator_operator_inc
@@ -185,21 +185,21 @@ struct Entry
 
 struct BufferList
 {
-    uint32_t count;
+    uint32_t QueueSize;
     uint8_t unknown004[4];
-    Entry* entries;
+    Entry* pQueue;
     uint8_t unknown010[4];
-    uint32_t index;
+    uint32_t QueueTail;
 };
 
 void Scaleform_Render_RenderQueue_AdvanceTail(BufferList* object)
 {
-    uint32_t index = object->index;
-    Entry* entry = &object->entries[index];
+    uint32_t index = object->QueueTail;
+    Entry* entry = &object->pQueue[index];
     entry->unknown000 = 0;
     entry->unknown008 = 0;
-    if (++object->index == object->count)
-        object->index = 0;
+    if (++object->QueueTail == object->QueueSize)
+        object->QueueTail = 0;
 }
 
 // @f4 0x14232f8a0  Scaleform/render/Render_Primitive.h:802
@@ -209,13 +209,13 @@ struct RQCacheInterface
     bool Scaleform_Render_RQCacheInterface_AreCachesLocked() const;
 
     uint8_t unk00[0x10];
-    uint32_t value; // 0x10
+    uint32_t LockFlags; // 0x10
 };
 
 // Compares the field with zero.
 bool RQCacheInterface::Scaleform_Render_RQCacheInterface_AreCachesLocked() const
 {
-    return value != 0;
+    return LockFlags != 0;
 }
 }   // namespace ns_Scaleform_Render_RQCacheInterface_AreCachesLocked
 
@@ -294,30 +294,30 @@ struct Owner {
 
 struct Source {
     char pad0[0x14];
-    uint32_t value;
+    uint32_t QueueTail;
 };
 
 struct Self {
-    Owner* owner;     // 0x00
+    Owner* pHAL;     // 0x00
     char pad08[0x20 - 0x8];
-    Source* source;   // 0x20
-    uint32_t count;             // 0x28
+    Source* Queue;   // 0x20
+    uint32_t QueueMode;             // 0x28
     char pad2c[0x38 - 0x2c];
-    Source* cached;   // 0x38
-    uint32_t cachedValue;       // 0x40
+    Source* CurrentItem_pQueue;   // 0x38
+    uint32_t CurrentItem_QueuePos;       // 0x40
 };
 
 void Scaleform_Render_MeshCache_SetRQCacheInterface(Inner* inner, void* target);
 
 void Scaleform_Render_RenderQueueProcessor_BeginFrame(Self* self)
 {
-    Inner* inner = self->owner->GetMeshCache();
-    self->count = inner->GetQueueMode();
+    Inner* inner = self->pHAL->GetMeshCache();
+    self->QueueMode = inner->GetQueueMode();
     Scaleform_Render_MeshCache_SetRQCacheInterface(inner, &self->pad08);
-    Source* s = self->source;
-    uint32_t v = s->value;
-    self->cached = s;
-    self->cachedValue = v;
+    Source* s = self->Queue;
+    uint32_t v = s->QueueTail;
+    self->CurrentItem_pQueue = s;
+    self->CurrentItem_QueuePos = v;
 }
 
 // @f4 0x14232f950  Scaleform/render/Render_Queue.cpp:126
@@ -578,29 +578,29 @@ namespace Scaleform
 
 // @f4 0x14232fb80  Scaleform/render/Render_Queue.cpp:72
 struct Scaleform_Render_RenderQueue_ReserveHead_Struct {
-    uint32_t unk00;
+    uint32_t QueueSize;
     uint32_t unk04;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint8_t unk18;
+    uint64_t pQueue;
+    uint32_t QueueHead;
+    uint32_t QueueTail;
+    uint8_t HeadReserved;
 };
 
 extern "C" void* Scaleform_Render_RenderQueue_ReserveHead(Scaleform_Render_RenderQueue_ReserveHead_Struct* self)
 {
-    uint32_t r9d = self->unk10;
-    uint32_t edx = self->unk14;
+    uint32_t r9d = self->QueueHead;
+    uint32_t edx = self->QueueTail;
     if (r9d <= edx) {
         if (edx - r9d == 1) {
             return nullptr;
         }
     } else {
-        if (self->unk00 + edx == r9d + 1) {
+        if (self->QueueSize + edx == r9d + 1) {
             return nullptr;
         }
     }
-    self->unk18 = 1;
-    return reinterpret_cast<uint8_t*>(self->unk08) + (static_cast<uint64_t>(r9d) << 4);
+    self->HeadReserved = 1;
+    return reinterpret_cast<uint8_t*>(self->pQueue) + (static_cast<uint64_t>(r9d) << 4);
 }
 
 // @f4 0x14232fbc0  Scaleform/render/Render_Queue.cpp:61
@@ -625,7 +625,7 @@ struct MemoryHeap
 struct RenderQueue
 {
     uint8_t unknown000[8];
-    void* unknown008;
+    void* pQueue;
     void Shutdown();
 };
 
@@ -633,11 +633,11 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void RenderQueue::Shutdown()
 {
-    void* object = unknown008;
+    void* object = pQueue;
     if (object != NULL)
     {
         Scaleform_Memory_pGlobalHeap->Free(object);
-        unknown008 = NULL;
+        pQueue = NULL;
     }
 }
 }   // namespace ns_Scaleform_Render_RenderQueue_Shutdown
@@ -733,7 +733,7 @@ public:
     {
     public:
         RenderQueue* pQueue; // src: Reasoned name for the iterated queue.
-        unsigned Index; // src: Reasoned name for the cursor's position.
+        unsigned QueuePos; // src: Reasoned name for the cursor's position.
     };
 
     // src: Reasoned names for a ring buffer's capacity, storage and cursors.
@@ -795,7 +795,7 @@ void RenderQueueProcessor::drawProcessedPrimitives()
     if (Caches.LockFlags != 0)
         Caches.UnlockLockedCaches();
 
-    while (queue.Tail != CurrentItem.Index) {
+    while (queue.Tail != CurrentItem.QueuePos) {
         RenderQueueItem& item = queue.pQueue[queue.Tail];
         item.pInterface->EmitToHAL(item, *this);
         RenderQueueItem& released = queue.pQueue[queue.Tail];
@@ -806,7 +806,7 @@ void RenderQueueProcessor::drawProcessedPrimitives()
             queue.Tail = 0;
     }
 
-    if (CurrentItem.Index != queue.Head) {
+    if (CurrentItem.QueuePos != queue.Head) {
         RenderQueueItem& item = queue.pQueue[queue.Tail];
         item.pInterface->EmitToHAL(item, *this);
     }

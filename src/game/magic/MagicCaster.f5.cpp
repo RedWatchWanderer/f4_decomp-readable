@@ -29,7 +29,7 @@ private:
     char actorData[0x224];
 
 public:
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 enum SOUND_LEVEL { kLoud, kNormal, kSilent, kVeryLoud, kQuiet };
@@ -37,7 +37,7 @@ class EffectSetting {
     char effectData[0x160];
 
 public:
-    SOUND_LEVEL castingSoundLevel;
+    SOUND_LEVEL data_eCastingSoundLevel;
 };
 class MagicItem : public TESForm {
 public:
@@ -46,24 +46,24 @@ public:
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData();
-    long DecRef() { return _InterlockedDecrement(&refCount); }
+    long DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
 private:
-    long refCount;
+    long uiRefCount;
 };
 class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm* object, TBO_InstanceData* data);
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* data = instanceData;
+        TBO_InstanceData* data = spInstanceData;
         if (data && data->DecRef() == 0)
             delete data;
     }
 
 private:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 class BGSEntryPoint {
 public:
@@ -92,15 +92,15 @@ private:
 void MagicCaster::SendCastingDetectionEvent(MagicItem* apSpell)
 {
     Actor* pcasterActor = GetCasterAsActor();
-    if (apSpell && pcasterActor && pcasterActor->currentProcess) {
+    if (apSpell && pcasterActor && pcasterActor->pCurrentProcess) {
         float fsendEvent = 1.0f;
         BGSObjectInstance spellInstance(apSpell, 0);
         BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpellCastingSound, pcasterActor, &spellInstance, &fsendEvent);
         if (fsendEvent != 0.0f) {
             EffectSetting* effect = apSpell->GetAVEffect();
             if (effect) {
-                const int level = AiFormulas::GetSoundLevelValue(effect->castingSoundLevel, 1.0f);
-                pcasterActor->currentProcess->SetActorsDetectionEvent(pcasterActor, pcasterActor->position, level, pcasterActor);
+                const int level = AiFormulas::GetSoundLevelValue(effect->data_eCastingSoundLevel, 1.0f);
+                pcasterActor->pCurrentProcess->SetActorsDetectionEvent(pcasterActor, pcasterActor->position, level, pcasterActor);
                 pcasterActor->SetActionSoundValue(level);
             }
         }

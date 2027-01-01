@@ -11,13 +11,13 @@
 
 // @f4 0x1413a5620  game/script/bindings/BGSBGSAssociationTypeBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 127 as "AssociationType".  src: STRING "AssociationType"
 void GameScript_BindBGSAssociationTypeTypeToScript(Holder* holder)
 {
-    holder->sink->Report(127, "AssociationType");
+    holder->pPtr->Report(127, "AssociationType");
 }
 
 // @f4 0x142ad64b0  bsscript/bsscriptconstants.h:46

@@ -528,7 +528,7 @@ public:
     AutoMemContext(MEM_CONTEXT context, bool enabled, const char* file, int line);
     // Q14: Inline the wrapper so the scope ends with the folded destructor call.
     __forceinline ~AutoMemContext() { AutoMemContext_dtor(this); }
-    unsigned int uiPrevious;
+    unsigned int iOldMemContext;
 };
 
 namespace NVGodrays

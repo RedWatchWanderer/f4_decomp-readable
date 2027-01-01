@@ -133,9 +133,9 @@ public:
     void MakeIdentity();
     NiTransform operator*(const NiTransform& rhs) const;
 
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 
@@ -158,17 +158,17 @@ class NiAVObject : public NiObjectNET
 public:
     bool GetSelectiveUpdateTransforms() const
     {
-        return ((flags.flags >> 2) & 1) != 0;
+        return ((m_uFlags.flags >> 2) & 1) != 0;
     }
     void SetLocalTransform(const NiTransform& transform);
 
-    NiNode* parent;
-    NiTransform local;
-    NiTransform world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    NiPointer<NiCollisionObject> collisionObject;
-    NiTFlags<unsigned __int64, NiAVObject> flags;
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    NiBound m_kWorldBound;
+    NiTransform m_kPreviousWorld;
+    NiPointer<NiCollisionObject> m_spCollisionObject;
+    NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
 };
 
 class NiTimeController : public NiObject
@@ -215,14 +215,14 @@ void BSAttachRefController::Update(NiUpdateData& UpdateData)
         const NiTransform* parentWorld;
         if (UpdateData.RecomputeWorldTransform())
         {
-            transform.scale = 1.0f;
+            transform.m_fScale = 1.0f;
             transform.MakeIdentity();
             ComputeWorldTransform(spParentNode.ptr, transform);
             parentWorld = &transform;
         }
         else
         {
-            parentWorld = &spParentNode.ptr->world;
+            parentWorld = &spParentNode.ptr->m_kWorld;
         }
         pkTarget->SetLocalTransform(*parentWorld * Offset);
     }
@@ -282,12 +282,12 @@ extern "C" void BSAttachRefController_SetParent(BSAttachRefController* self, TES
 // src: reasoned name
 
 struct LocalG { int a; float b,c,d; };
-struct LocalS { LocalG g[3]; int m,n,o,p; };
+struct LocalS { LocalG m_Rotate[3]; int m_Translate_x,m_Translate_y,m_Translate_z,m_fScale; };
 
 struct LocalD {
     char pad[0x50];
-    LocalG g[3];
-    int m,n,o,p;
+    LocalG Offset_m_Rotate[3];
+    int Offset_m_Translate_x,Offset_m_Translate_y,Offset_m_Translate_z,Offset_m_fScale;
     void BSAttachRefController_SetOffset(const LocalS* arOffset);
 };
 
@@ -295,9 +295,9 @@ static inline void SetG(LocalG* dst, int a, float b, float c, float dd) { dst->a
 
 void LocalD::BSAttachRefController_SetOffset(const LocalS* arOffset)
 {
-    for(int i=0;i<3;++i){ const LocalG& s=arOffset->g[i]; LocalG& d=g[i]; SetG(&d,s.a,s.b,s.c,s.d); }
+    for(int i=0;i<3;++i){ const LocalG& s=arOffset->m_Rotate[i]; LocalG& d=Offset_m_Rotate[i]; SetG(&d,s.a,s.b,s.c,s.d); }
 
-    m = arOffset->m; n = arOffset->n; o = arOffset->o; p = arOffset->p;
+    Offset_m_Translate_x = arOffset->m_Translate_x; Offset_m_Translate_y = arOffset->m_Translate_y; Offset_m_Translate_z = arOffset->m_Translate_z; Offset_m_fScale = arOffset->m_fScale;
 }
 
 // @f4 0x1401c9240  shared/misc/BSAttachRefController.cpp:112
@@ -362,9 +362,9 @@ struct __declspec(align(16)) NiMatrix3 {
   NiPoint4 entry[3];
 };
 struct NiTransform {
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
   NiTransform NiTransform_operator_mul_BGSInteractionUtils(const NiTransform &arxform) const;
 };
 
@@ -379,11 +379,11 @@ struct NiAVObject {
   virtual void *IsSwitchNode();
   virtual BSFadeNode *IsFadeNode();
   char objectData[0x20];
-  NiNode *parent;
-  NiTransform local;
+  NiNode *m_pkParent;
+  NiTransform m_kLocal;
   char rest[0x108 - 0x70];
-  unsigned long long flags;
-  bool GetFlag(unsigned int uiBit) const { return ((flags >> uiBit) & 1) != 0; }
+  unsigned long long m_uFlags;
+  bool GetFlag(unsigned int uiBit) const { return ((m_uFlags >> uiBit) & 1) != 0; }
 };
 
 class BSAttachRefController {
@@ -404,9 +404,9 @@ void BSAttachRefController::ComputeWorldTransform(NiAVObject *apNode,
                                                   NiTransform &arTransform) {
   if (apNode) {
     if (!apNode->GetFlag(14) || !apNode->IsFadeNode())
-      ComputeWorldTransform((NiAVObject *)apNode->parent, arTransform);
+      ComputeWorldTransform((NiAVObject *)apNode->m_pkParent, arTransform);
     if (!apNode->GetFlag(45))
-      arTransform = arTransform.NiTransform_operator_mul_BGSInteractionUtils(apNode->local);
+      arTransform = arTransform.NiTransform_operator_mul_BGSInteractionUtils(apNode->m_kLocal);
   } else {
     arTransform = NiTransform_IDENTITY;
   }

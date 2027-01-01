@@ -185,9 +185,9 @@ namespace ns_DebugTextMods_lambda_27227d83_helper_func_cdecl {
 struct ResourceEntry
 {
     uint8_t pad00[0xc];
-    volatile uint32_t stateFlags;  // 0x0c
+    volatile uint32_t Ctrl;  // 0x0c
 
-    uint32_t GetState() const { return stateFlags & 0x70000000; }
+    uint32_t GetState() const { return Ctrl & 0x70000000; }
 };
 
 struct ResourceQueue;

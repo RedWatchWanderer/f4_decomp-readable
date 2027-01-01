@@ -51,7 +51,7 @@ public:
     hkCriticalSection(int spinCount) throw();
     static void* operator new(size_t nbytes) { return hkMemoryRouter::getInstance().heap().blockAlloc((int)nbytes); }
     static void operator delete(void*) {}
-    char data[0x28];
+    char m_section[0x28];
 };
 
 struct hkCounts
@@ -333,7 +333,7 @@ public:
     virtual hkResult addGeometry(hkDisplayGeometry* geometry, unsigned __int64 id, int tag, unsigned __int64 shapeIdHint) = 0;
 };
 
-struct hkDebugDisplayHandlerArray
+struct hkArray_hkDebugDisplayHandler_ptr
 {
     hkDebugDisplayHandler** m_data;
     int m_size;
@@ -347,7 +347,7 @@ public:
     uint16_t m_memSizeAndFlags;
     int16_t m_referenceCount;
     int32_t m_pad0C;
-    hkDebugDisplayHandlerArray m_debugDisplayHandlers;
+    hkArray_hkDebugDisplayHandler_ptr m_debugDisplayHandlers;
     hkCriticalSection* m_arrayLock;
 
     void addGeometry(hkDisplayGeometry* geometry, unsigned __int64 id, int tag, unsigned __int64 shapeIdHint);
@@ -696,15 +696,15 @@ public:
     void skinGeometry(unsigned __int64* ids, int numIds, const hkMatrix4f* poseModel, int numPoseModel, const hkMatrix4f& worldFromModel, int tag);
     char pad00[0x10];
     hkArray<hkDebugDisplayHandler*> m_debugDisplayHandlers; // +0x10
-    hkCriticalSection* m_debugDisplayCriticalSection;       // +0x20
+    hkCriticalSection* m_arrayLock;       // +0x20
 };
 
 void hkDebugDisplay::skinGeometry(unsigned __int64* ids, int numIds, const hkMatrix4f* poseModel, int numPoseModel, const hkMatrix4f& worldFromModel, int tag)
 {
-    m_debugDisplayCriticalSection->enter();
+    m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
         m_debugDisplayHandlers[i]->skinGeometry(ids, numIds, poseModel, numPoseModel, worldFromModel, tag);
-    m_debugDisplayCriticalSection->leave();
+    m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_skinGeometry_hkMatrix4f
 
@@ -737,15 +737,15 @@ public:
     void skinGeometry(unsigned __int64* ids, int numIds, const hkQsTransformf* poseModel, int numPoseModel, const hkQsTransformf& worldFromModel, int tag);
     char pad00[0x10];
     hkArray<hkDebugDisplayHandler*> m_debugDisplayHandlers; // +0x10
-    hkCriticalSection* m_debugDisplayCriticalSection;       // +0x20
+    hkCriticalSection* m_arrayLock;       // +0x20
 };
 
 void hkDebugDisplay::skinGeometry(unsigned __int64* ids, int numIds, const hkQsTransformf* poseModel, int numPoseModel, const hkQsTransformf& worldFromModel, int tag)
 {
-    m_debugDisplayCriticalSection->enter();
+    m_arrayLock->enter();
     for (int i = 0; i < m_debugDisplayHandlers.getSize(); i++)
         m_debugDisplayHandlers[i]->skinGeometry(ids, numIds, poseModel, numPoseModel, worldFromModel, tag);
-    m_debugDisplayCriticalSection->leave();
+    m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_skinGeometry_hkQsTransformf
 
@@ -1561,16 +1561,16 @@ public:
 
 	uint8_t unk00[0x10];
 	hkArray<hkDebugDisplayHandler*> m_debugDisplayHandlers;  // 10
-	hkCriticalSection* m_debugDisplayHandlersCriticalSection; // 20
+	hkCriticalSection* m_arrayLock; // 20
 };
 
 // src: PC_PDB_2019 0x1418e8b90
 void hkDebugDisplay::displayLocalSpacePose(int numTransforms, const short* parentIndices, const hkQsTransformf* localSpacePose, const hkQsTransformf& worldFromModel, int id, int tag, unsigned int color)
 {
-	m_debugDisplayHandlersCriticalSection->enter();
+	m_arrayLock->enter();
 	for (int i = 0; i < m_debugDisplayHandlers.m_size; i++)
 		m_debugDisplayHandlers.m_data[i]->displayLocalSpacePose(numTransforms, parentIndices, localSpacePose, worldFromModel, color, id, tag);
-	m_debugDisplayHandlersCriticalSection->leave();
+	m_arrayLock->leave();
 }
 }   // namespace ns_hkDebugDisplay_displayLocalSpacePose
 

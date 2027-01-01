@@ -206,7 +206,7 @@ public:
 class MagicItem : public TESBoundObject
 {
 public:
-    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78;
+    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t ObjectTemplate_ItemA_pBuffer; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t PreviewTransform_pTransform; uint64_t SoundTagComponent; uint64_t unk68; uint64_t strFullName; uint64_t unk78;
     BGSKeywordForm keywords;
     BSTArray<EffectItem*, BSTArrayHeapAllocator> listOfEffects;
 };
@@ -230,13 +230,13 @@ class TESAmmo : public TESBoundObject
 {
 public:
     static bool GetReloadsWithAmmoRef(const TESAmmo* apAmmo);
-    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98; uint64_t unka0; uint64_t unka8; uint64_t unkb0; uint64_t unkb8; uint64_t unkc0; uint64_t unkc8; uint64_t unkd0; uint64_t unkd8; uint64_t unke0; uint64_t unke8; uint64_t unkf0; uint64_t unkf8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130;
+    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t ObjectTemplate_ItemA_pBuffer; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t PreviewTransform_pTransform; uint64_t SoundTagComponent; uint64_t unk68; uint64_t strFullName; uint64_t unk78; uint64_t cModel; uint64_t pTexturesA; uint64_t pMaterialsA; uint64_t pAddonsA; uint64_t unka0; uint64_t pSwapForm; uint64_t unkb0; uint64_t unkb8; uint64_t TextureName; uint64_t unkc8; uint64_t unkd0; uint64_t Icon_TextureName; uint64_t unke0; uint64_t unke8; uint64_t unkf0; uint64_t pData; uint64_t unk100; uint64_t pPickupSound; uint64_t pPutdownSound; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130;
     BGSKeywordForm keywords;
-    uint64_t unk150; uint64_t unk158; uint64_t unk160; uint32_t unk168;
+    uint64_t unk150; uint64_t unk158; uint64_t data_pProjectile; uint32_t data_uiHealth;
     uint8_t cFlags;
     bool IsPlayable() const { return !((cFlags >> 1) & 1); }
     uint8_t unk16d; uint16_t unk16e; uint64_t unk170;
-    detail::BSFixedString<char, true> sShortName;
+    detail::BSFixedString<char, true> ShortDesc;
 };
 
 enum MELEE_ATTACK_SPEED {};
@@ -246,16 +246,16 @@ class TESObjectWEAP : public TESBoundObject
 public:
     struct InstanceData : public TBO_InstanceData
     {
-        uint64_t unk10; uint64_t Elements_pBuffer; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60;
+        uint64_t pAttackSound; uint64_t pAttackSound2D; uint64_t pAttackLoop; uint64_t pAttackFailSound; uint64_t pIdleSound; uint64_t pEquipSound; uint64_t pUnEquipSound; uint64_t pFastEquipSound; uint64_t pBlockBashData; uint64_t pImpactDataSet; uint64_t pNPCAddAmmoList;
         TESAmmo* pAmmo;
     };
     MELEE_ATTACK_SPEED GetMeleeAttackSpeed() const;
     static const char* GetMeleeAttackSpeedLabel(MELEE_ATTACK_SPEED aeSpeed);
 
-    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98; uint64_t unka0; uint64_t unka8; uint64_t unkb0; uint64_t unkb8; uint64_t unkc0; uint64_t unkc8; uint64_t unkd0; uint64_t unkd8; uint64_t unke0; uint64_t unke8; uint64_t unkf0; uint64_t unkf8; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128; uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148; uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t unk190; uint64_t unk198; uint64_t unk1a0; uint64_t unk1a8; uint64_t unk1b0; uint64_t unk1b8; uint64_t unk1c0; uint64_t unk1c8; uint64_t unk1d0; uint64_t unk1d8; uint64_t unk1e0; uint64_t unk1e8; uint64_t unk1f0; uint64_t unk1f8;
+    uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t ObjectTemplate_ItemA_pBuffer; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t PreviewTransform_pTransform; uint64_t SoundTagComponent; uint64_t unk68; uint64_t strFullName; uint64_t unk78; uint64_t cModel; uint64_t pTexturesA; uint64_t pMaterialsA; uint64_t pAddonsA; uint64_t unka0; uint64_t pSwapForm; uint64_t unkb0; uint64_t unkb8; uint64_t TextureName; uint64_t unkc8; uint64_t pFormEnchanting; uint64_t unkd8; uint64_t unke0; uint64_t pData; uint64_t unkf0; uint64_t pEquipSlot; uint64_t unk100; uint64_t unk108; uint64_t unk110; uint64_t Icon_TextureName; uint64_t unk120; uint64_t pPickupSound; uint64_t pPutdownSound; uint64_t unk138; uint64_t pBlockBashImpactDataSet; uint64_t pAltBlockMaterialType; uint64_t unk150; uint64_t unk158; uint64_t pKeywordsA; uint64_t unk168; uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188; uint64_t pInstanceNamingRules; uint64_t unk198; uint64_t unk1a0; uint64_t WeaponData_pAttackSound; uint64_t WeaponData_pAttackSound2D; uint64_t WeaponData_pAttackLoop; uint64_t WeaponData_pAttackFailSound; uint64_t WeaponData_pIdleSound; uint64_t WeaponData_pEquipSound; uint64_t WeaponData_pUnEquipSound; uint64_t WeaponData_pFastEquipSound; uint64_t WeaponData_pBlockBashData; uint64_t WeaponData_pImpactDataSet; uint64_t WeaponData_pNPCAddAmmoList;
     TESAmmo* pAmmo;
-    uint64_t WeaponData_pEquipSlot; uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228; uint64_t unk230; uint64_t unk238; uint64_t unk240; uint64_t unk248; uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268; uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298; uint64_t unk2a0; uint64_t unk2a8; uint64_t unk2b0; uint64_t unk2b8; uint64_t unk2c0; uint32_t unk2c8; uint16_t unk2cc; uint8_t unk2ce;
-    int8_t cWeaponType;
+    uint64_t WeaponData_pEquipSlot; uint64_t WeaponData_pEffect; uint64_t WeaponData_pKeywords; uint64_t WeaponData_pAimModel; uint64_t WeaponData_pZoomData; uint64_t WeaponData_pRangedData; uint64_t WeaponData_pEnchantments; uint64_t WeaponData_pMaterialSwapA; uint64_t WeaponData_pDamageTypesA; uint64_t WeaponData_pActorValuesA; uint64_t unk258; uint64_t unk260; uint64_t unk268; uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298; uint64_t unk2a0; uint64_t unk2a8; uint64_t unk2b0; uint64_t WeaponData_pSkill; uint64_t WeaponData_pResistance; uint32_t unk2c8; uint16_t WeaponData_usRank; uint8_t WeaponData_cAccuracyBonus;
+    int8_t WeaponData_eType;
 };
 
 class TESObjectARMO : public TESBoundObject
@@ -327,7 +327,7 @@ public:
 class BSString
 {
 public:
-    BSString() : pString(0), usLength(0), usMaxLength(0) {}
+    BSString() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSString()
     {
         char* pstring = pString;
@@ -337,8 +337,8 @@ public:
     const char* QString() const { return pString ? pString : ""; }
 
     char* pString;
-    uint16_t usLength;
-    uint16_t usMaxLength;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 class TESDescription
@@ -492,8 +492,8 @@ void BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_21694398(const BST
 // Q14: stand-in for the armour value-pair lambda (captures this and the array)
 struct ArmorValueLambda
 {
-    PipboyInventoryData* pthis;
-    PipboyArray& rarray;
+    PipboyInventoryData* __this;
+    PipboyArray& ritemCardSection;
 };
 void BGSTypedFormValuePair_ForEachPair_lambda_7dfd42c3(const ArmorValueLambda& arFunctor, void* apPairs);
 
@@ -510,8 +510,8 @@ struct EnchantmentEffectLambda
 {
     int PipboyInventoryData_lambda_2be16369_operator_call(EffectItem* apEffect) const;
 
-    PipboyArray& rarray;
-    const EnchantEffectLambda& effectItemLambda;
+    PipboyArray& ritemCardSection;
+    const EnchantEffectLambda& __this;
 };
 
 BGSKeyword* PowerArmor_GetBatteryKeyword();
@@ -604,19 +604,19 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
             PlayerCharacter* pplayer = pPlayer;
             if (breloadsWithAmmoRef && pplayer->pAmmoRefData)
             {
-                const char* pammoText = GetTextAfterLocalizationId(pammo->sShortName);
+                const char* pammoText = GetTextAfterLocalizationId(pammo->ShortDesc);
                 PipboyObject& entry = AddItemCardInfoEntry(BSFixedStringCS(pammoText), BSFixedStringCS("-"), itemArray);
                 entry.CreateMember<unsigned int>(PipboyInventoryData_DamageTypeKeySC, 10);
             }
             else if (pammo->IsPlayable())
             {
-                const char* pammoText = GetTextAfterLocalizationId(pammo->sShortName);
+                const char* pammoText = GetTextAfterLocalizationId(pammo->ShortDesc);
                 unsigned int uiCount = TESObjectREFR_GetInventoryObjectCount(pplayer, pammo);
                 PipboyObject& entry = AddItemCardInfoEntry(BSFixedStringCS(pammoText), static_cast<int>(uiCount), itemArray);
                 entry.CreateMember<unsigned int>(PipboyInventoryData_DamageTypeKeySC, 10);
             }
         }
-        if (static_cast<unsigned int>(pweapon->cWeaponType + 1) <= 7)
+        if (static_cast<unsigned int>(pweapon->WeaponData_eType + 1) <= 7)
         {
             AddItemCardInfoEntry(PipboyInventoryData_ItemCardAttackSpeedKeySC, BSFixedStringCS(TESObjectWEAP::GetMeleeAttackSpeedLabel(pweapon->GetMeleeAttackSpeed())), itemArray);
         }

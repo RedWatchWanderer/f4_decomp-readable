@@ -8,9 +8,9 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 
 class BSFixedString {
-    const char* entry;
+    const char* pData;
 public:
-    bool operator==(const BSFixedString& other) const { return entry == other.entry; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 };
 
 class NiMorphData {

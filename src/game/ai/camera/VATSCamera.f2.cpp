@@ -62,14 +62,14 @@ struct __declspec(align(16)) NiMatrix3 {
 };
 
 struct StateOutput {
-    NiMatrix3 rotation;
-    NiPoint3 position;
-    float fov;
+    NiMatrix3 Rotation;
+    NiPoint3 Translation;
+    float fFOV;
 
     void set(const StateOutput& other) {
-        rotation.set(other.rotation);
-        position.set(other.position);
-        fov = other.fov;
+        Rotation.set(other.Rotation);
+        Translation.set(other.Translation);
+        fFOV = other.fFOV;
     }
 };
 
@@ -79,8 +79,8 @@ struct BaseState {
     virtual void finish();
 };
 struct IStateTransitionCallback { virtual void OnStateTransitionComplete(); };
-struct NiNode { char object[0x30]; NiMatrix3 rotation; NiPoint3 translation; };
-struct UpdateData { float time; void* camera; void* context; unsigned flags; };
+struct NiNode { char object[0x30]; NiMatrix3 m_kLocal_m_Rotate; NiPoint3 m_kLocal_m_Translate; };
+struct UpdateData { float fTime; void* pCamera; void* context; unsigned FadeNodeDepth; };
 struct CameraSettings { char settings[0x168]; float fov; };
 
 extern CameraSettings* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -96,77 +96,77 @@ float MovementUtils_ComputeHeadingOffsetBetweenVectors(const NiPoint3*, const Ni
 float MovementUtils_ComputePitchOffsetBetweenVectors(const NiPoint3*, const NiPoint3*);
 
 struct BaseCamera {
-    StateOutput current, from;
-    BaseState* state;
-    IStateTransitionCallback* transition;
+    StateOutput CurrentStateData, PrevStateData;
+    BaseState* pCurrentState;
+    IStateTransitionCallback* pStateTransitionCallback;
     NiNode* spRoot;
-    float duration, elapsed;
-    bool applyToNode, transitionPending;
+    float fTransitionDurationSec, fTransitionElapsedSec;
+    bool bApplyTransform, bStateFirstUpdate;
 
     void VATSCamera_BaseCamera_Update(float delta);
 };
 
 // Advances the active camera state and blends its view from the previous position and direction.
 void BaseCamera::VATSCamera_BaseCamera_Update(float afTimeDelta) {
-    if (!state)
+    if (!pCurrentState)
         return;
 
-    if (elapsed < duration) {
-        const float next = elapsed + afTimeDelta;
-        float end = duration;
+    if (fTransitionElapsedSec < fTransitionDurationSec) {
+        const float next = fTransitionElapsedSec + afTimeDelta;
+        float end = fTransitionDurationSec;
         if (end >= next)
             end = next;
-        elapsed = end;
+        fTransitionElapsedSec = end;
     } else {
-        duration = 0;
-        elapsed = 0;
+        fTransitionDurationSec = 0;
+        fTransitionElapsedSec = 0;
     }
 
     StateOutput updateStateData;
-    updateStateData.rotation.basis[0] = _mm_load_ps(&current.rotation.rows[0].x);
-    updateStateData.rotation.basis[1] = _mm_load_ps(&current.rotation.rows[1].x);
-    updateStateData.rotation.basis[2] = _mm_load_ps(&current.rotation.rows[2].x);
-    updateStateData.position.set(current.position);
-    updateStateData.fov = current.fov;
-    state->PreUpdate(&updateStateData, afTimeDelta);
-    VATSCamera_BaseState_Update(state, &updateStateData);
-    state->finish();
+    updateStateData.Rotation.basis[0] = _mm_load_ps(&CurrentStateData.Rotation.rows[0].x);
+    updateStateData.Rotation.basis[1] = _mm_load_ps(&CurrentStateData.Rotation.rows[1].x);
+    updateStateData.Rotation.basis[2] = _mm_load_ps(&CurrentStateData.Rotation.rows[2].x);
+    updateStateData.Translation.set(CurrentStateData.Translation);
+    updateStateData.fFOV = CurrentStateData.fFOV;
+    pCurrentState->PreUpdate(&updateStateData, afTimeDelta);
+    VATSCamera_BaseState_Update(pCurrentState, &updateStateData);
+    pCurrentState->finish();
 
-    if (transition && ((duration > 0 && !(duration > elapsed)) ||
-                       (duration == 0 && transitionPending)))
-        transition->OnStateTransitionComplete();
-    transitionPending = false;
+    if (pStateTransitionCallback && ((fTransitionDurationSec > 0 && !(fTransitionDurationSec > fTransitionElapsedSec)) ||
+                       (fTransitionDurationSec == 0 && bStateFirstUpdate)))
+        pStateTransitionCallback->OnStateTransitionComplete();
+    bStateFirstUpdate = false;
 
-    if (duration > 0) {
-        float t = elapsed / duration;
+    if (fTransitionDurationSec > 0) {
+        float t = fTransitionElapsedSec / fTransitionDurationSec;
         float weight = (3.0f - 2.0f * t) * (t * t);
-        updateStateData.position.set(interpolate(from.position, updateStateData.position, weight));
+        updateStateData.Translation.set(interpolate(PrevStateData.Translation, updateStateData.Translation, weight));
 
-        const Row& oldForward = from.rotation.rows[1];
-        const Row& newForward = updateStateData.rotation.rows[1];
+        const Row& oldForward = PrevStateData.Rotation.rows[1];
+        const Row& newForward = updateStateData.Rotation.rows[1];
         NiPoint3 currentDirection = {newForward.x, newForward.y, newForward.z};
         NiPoint3 prevDirection = {oldForward.x, oldForward.y, oldForward.z};
         float pitchDelta = -MovementUtils_ComputePitchOffsetBetweenVectors(&prevDirection, &currentDirection);
         float yawDelta = MovementUtils_ComputeHeadingOffsetBetweenVectors(&prevDirection, &currentDirection);
         float pitch = pitchDelta * weight - MovementUtils_ComputePitchFromVector(&prevDirection);
         float yaw = MovementUtils_ComputeHeadingFromVector(&prevDirection) + yawDelta * weight;
-        NiMatrix3_FromEulerAnglesZXY(&updateStateData.rotation, yaw, pitch, 0);
-        updateStateData.fov = (updateStateData.fov - from.fov) * weight + from.fov;
+        NiMatrix3_FromEulerAnglesZXY(&updateStateData.Rotation, yaw, pitch, 0);
+        updateStateData.fFOV = (updateStateData.fFOV - PrevStateData.fFOV) * weight + PrevStateData.fFOV;
     }
 
-    if (spRoot && applyToNode) {
-        spRoot->translation.set(updateStateData.position);
-        spRoot->rotation.setRows(updateStateData.rotation);
+    if (spRoot && bApplyTransform) {
+        spRoot->m_kLocal_m_Translate.set(updateStateData.Translation);
+        spRoot->m_kLocal_m_Rotate.setRows(updateStateData.Rotation);
         UpdateData updateData;
-        updateData.time = 0;
-        updateData.camera = 0;
+        updateData.fTime = 0;
+        updateData.pCamera = 0;
         updateData.context = 0;
-        updateData.flags = 0;
+        updateData.FadeNodeDepth = 0;
         NiAVObject_Update(spRoot, &updateData);
-        BSTSingletonSDMBase_pinstanceS_PlayerCamera->fov = updateStateData.fov;
-        BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, updateStateData.fov, 0, 0, true);
-        BSShaderManager_SetFOV(updateStateData.fov);
+        BSTSingletonSDMBase_pinstanceS_PlayerCamera->fov = updateStateData.fFOV;
+        BSShaderUtil_SetCameraFOV_BSSceneGraph(Main_spWorldRoot, updateStateData.fFOV, 0, 0, true);
+        BSShaderManager_SetFOV(updateStateData.fFOV);
     }
 
-    current.set(updateStateData);
+    CurrentStateData.set(updateStateData);
 }

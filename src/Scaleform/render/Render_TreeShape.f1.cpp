@@ -96,18 +96,18 @@ protected:
 
 struct EntryDataPage {
     char PageState[0x28];
-    uintptr_t Entries[72];
+    uintptr_t pData[72];
 
     const EntryData* GetEntry(unsigned index) const
     {
-        return reinterpret_cast<const EntryData*>(Entries[index] & ~uintptr_t(1));
+        return reinterpret_cast<const EntryData*>(pData[index] & ~uintptr_t(1));
     }
 };
 
 struct EntryPage {
     char PageState[0x28];
-    EntryDataPage* pDisplayPage;
-    char PageEnd[8];
+    EntryDataPage* pDisplaySnapshotPage;
+    char pTempPage[8];
     Entry Entries[72];
 };
 
@@ -116,7 +116,7 @@ inline const EntryData* Entry::GetDisplayData() const
     const EntryPage* page =
         reinterpret_cast<const EntryPage*>(reinterpret_cast<uintptr_t>(this) & ~uintptr_t(4095));
     const unsigned index = static_cast<unsigned>(this - page->Entries);
-    return page->pDisplayPage->GetEntry(index);
+    return page->pDisplaySnapshotPage->GetEntry(index);
 }
 } // namespace ContextImpl
 
@@ -226,7 +226,7 @@ protected:
     TreeCacheNode* pNext;
     TreeCacheRoot* pRoot;
     TreeNode* pNode;
-    Renderer2DImpl* pRenderer;
+    Renderer2DImpl* pRenderer2D;
     TreeCacheNode* pParent;
     char CacheState[0x10];
     unsigned short Depth;
@@ -268,8 +268,8 @@ public:
 
 class TreeCacheShapeLayer : public TreeCacheMeshBase {
     MeshKey* pMeshKey;
-    Image* pImage;
-    bool Complex;
+    Image* pGradient;
+    bool ComplexShape;
     unsigned Layer;
 
     const TreeShape::NodeData* GetShapeDisplayData() const
@@ -319,10 +319,10 @@ MeshBase* TreeCacheShapeLayer::GetMesh()
         }
 
         const float morphRatio = GetShapeDisplayData()->MorphRatio;
-        updateMeshKey(pRenderer, GetShapeDisplayData()->pMeshProvider,
+        updateMeshKey(pRenderer2D, GetShapeDisplayData()->pMeshProvider,
                       morphRatio, mat, meshGenFlags, nullptr);
 
-        if (!Complex && SorterShapeNode.pBundle &&
+        if (!ComplexShape && SorterShapeNode.pBundle &&
             static_cast<const PrimitiveBundle*>(SorterShapeNode.pBundle)->Prim.pFill->GetTexture(0)) {
             Matrix2x4<float> tm;
             tm.SetIdentity();
@@ -859,8 +859,8 @@ public:
     class NodeData {
     public:
         uint8_t nodeState[0x70];
-        Rect<float> ApproxLocalBounds;
-        Rect<float> ApproxParentBounds;
+        Rect<float> AproxLocalBounds;
+        Rect<float> AproxParentBounds;
     };
 };
 
@@ -868,7 +868,7 @@ class TreeShape : public TreeNode {
 public:
     class NodeData : public TreeNode::NodeData {
     public:
-        ShapeMeshProvider* pShape;
+        ShapeMeshProvider* pMeshProvider;
         float MorphRatio;
     };
 };
@@ -887,7 +887,7 @@ enum EdgeAAMode {
 struct TransformArgs {
     Rect<float> CullRect;
     uint8_t transform3DState[0x90];
-    Matrix2x4<float> Mat2D;
+    Matrix2x4<float> Mat;
 
     const Matrix4x4<float>& GetViewProj() const;
 };
@@ -957,7 +957,7 @@ protected:
     uint8_t listLinks[0x10];
     TreeCacheRoot* pRoot;
     TreeNode* pNode;
-    Renderer2DImpl* pRenderer;
+    Renderer2DImpl* pRenderer2D;
     uint8_t hierarchy[0x1a];
     uint16_t Flags;
     uint8_t updateState[0x14];
@@ -992,7 +992,7 @@ private:
 void TreeCacheShapeLayer::UpdateTransform(const TreeNode::NodeData* nodeData, const TransformArgs& t, TransformFlags flags) {
     __declspec(align(16)) Rect<float> cullRect(t.CullRect);
     updateCulling(nodeData, t, &cullRect, static_cast<TransformFlags>(flags | TF_Cull));
-    const Rect<float>& bounds = nodeData->ApproxParentBounds;
+    const Rect<float>& bounds = nodeData->AproxParentBounds;
     SortParentBounds.SetRect(bounds.x1, bounds.y1, bounds.x2, bounds.y2);
     Flags &= ~NF_BoundsValid;
     ComputeFinalMatrix(t, flags);
@@ -1005,7 +1005,7 @@ void TreeCacheShapeLayer::UpdateTransform(const TreeNode::NodeData* nodeData, co
         if ((flags & TF_3D) && pRoot) {
             getShapeMatrixFrom3D(shapeData, &mat, t.GetViewProj());
         } else {
-            mat = t.Mat2D;
+            mat = t.Mat;
         }
 
         unsigned meshFlags = 0;
@@ -1018,7 +1018,7 @@ void TreeCacheShapeLayer::UpdateTransform(const TreeNode::NodeData* nodeData, co
             meshFlags |= MeshGen_Scale9;
         }
 
-        if (updateMeshKey(pRenderer, shapeData->pShape, shapeData->MorphRatio, mat, meshFlags, &meshKeyFlags)) {
+        if (updateMeshKey(pRenderer2D, shapeData->pMeshProvider, shapeData->MorphRatio, mat, meshFlags, &meshKeyFlags)) {
             meshChanged = true;
             if (shapeData->MorphRatio != 0.0f) {
                 updateTexture0Matrix();
@@ -1026,7 +1026,7 @@ void TreeCacheShapeLayer::UpdateTransform(const TreeNode::NodeData* nodeData, co
         }
 
         if (!M.Has3D() && (meshKeyFlags & KeyTypeMask) == KeyTypeHintedStroke) {
-            Matrix2x4<float> m2(t.Mat2D);
+            Matrix2x4<float> m2(t.Mat);
             const float x = m2.M[0][3];
             const float y = m2.M[1][3];
             m2.M[0][3] = floorf(x + (x < 0.0f ? -0.5f : 0.5f));
@@ -1225,13 +1225,13 @@ struct Entry {
 
 struct SnapshotPage {
     char SnapshotFields[0x28];
-    uintptr_t TaggedData[72];
+    uintptr_t pData[72];
 };
 
 struct EntryPage {
     char PageFields[0x28];
-    const SnapshotPage* Display;
-    void* ChangePage;
+    const SnapshotPage* pDisplaySnapshotPage;
+    void* pTempPage;
     Entry Entries[72];
 };
 
@@ -1246,7 +1246,7 @@ public:
         const ContextImpl::EntryPage* page = reinterpret_cast<const ContextImpl::EntryPage*>(pageAddress);
         const ptrdiff_t entryOffset = address - pageAddress - offsetof(ContextImpl::EntryPage, Entries);
         const unsigned index = static_cast<unsigned>(entryOffset / ptrdiff_t(sizeof(ContextImpl::Entry)));
-        const uintptr_t data = page->Display->TaggedData[index];
+        const uintptr_t data = page->pDisplaySnapshotPage->pData[index];
         return reinterpret_cast<const TreeRoot::NodeData*>(data & ~uintptr_t(1));
     }
 

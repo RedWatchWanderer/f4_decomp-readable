@@ -679,7 +679,7 @@ struct hkbNamedEventPayload
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    void* m_name; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -687,7 +687,7 @@ void hkStringPtr_dtor(void*);
 
 void* hkbNamedEventPayload_dtor(hkbNamedEventPayload* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&apArg1->m_name);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -701,7 +701,7 @@ struct hkbNamedIntEventPayload
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    void* m_name; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -709,7 +709,7 @@ void hkStringPtr_dtor(void*);
 
 void* hkbNamedIntEventPayload_dtor(hkbNamedIntEventPayload* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&apArg1->m_name);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -723,7 +723,7 @@ struct hkbNamedRealEventPayload
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    void* m_name; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -731,7 +731,7 @@ void hkStringPtr_dtor(void*);
 
 void* hkbNamedRealEventPayload_dtor(hkbNamedRealEventPayload* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&apArg1->m_name);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -747,7 +747,7 @@ struct hkbNamedStringEventPayload
     uint8_t pad8[0x8];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    unsigned char m18; // +0x18
+    void* m_data; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -755,7 +755,7 @@ void hkStringPtr_dtor(void*);
 
 void* hkbNamedStringEventPayload_dtor(hkbNamedStringEventPayload* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m18);
+    hkStringPtr_dtor(&apArg1->m_data);
     hkStringPtr_dtor(&apArg1->m10);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -944,7 +944,7 @@ struct hkbNamedIntEventPayload
     uint8_t pad8[0x2];
     unsigned short m_memSize; // +0xa, upper half of m_memSizeAndRefCount
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    void* m_name; // +0x10
 };
 
 struct hkMemoryRouter
@@ -962,7 +962,7 @@ extern "C" __declspec(dllimport) hkMemoryRouter* __stdcall TlsGetValue(int);
 // src: PC_PDB_2019 0x1419869f0 (hkbNamedIntEventPayload vector deleting destructor)
 void* hkbNamedIntEventPayload_VectorDeletingDestructor(hkbNamedIntEventPayload* self, int flags)
 {
-    hkStringPtr_dtor(&self->m10, flags);
+    hkStringPtr_dtor(&self->m_name, flags);
     self->m0 = hkBaseObject_vftable;
     int value5 = flags;
     if ((flags & 1) != 0)
@@ -992,7 +992,7 @@ struct hkbNamedRealEventPayload
     uint8_t pad8[0x2];
     unsigned short ma; // +0xa
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    void* m_name; // +0x10
 };
 
 struct Object2
@@ -1015,7 +1015,7 @@ extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
 void* hkbNamedRealEventPayload_scalar_deleting_dtor(hkbNamedRealEventPayload* apArg1, int apArg2)
 {
-    hkStringPtr_dtor(&apArg1->m10, apArg2);
+    hkStringPtr_dtor(&apArg1->m_name, apArg2);
     apArg1->m0 = hkBaseObject_vftable;
     int value5 = apArg2;
     if ((apArg2 & 1) != 0)

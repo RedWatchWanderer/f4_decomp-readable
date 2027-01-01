@@ -25,7 +25,7 @@ public:
     virtual ~hkbNode();
 
     char unk08[0x30 - 0x08];
-    uint64_t flags;   // 30
+    uint64_t m_userData;   // 30
     char unk38[0x50 - 0x38];
 };
 
@@ -42,10 +42,10 @@ class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode
 {
 public:
-    hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { flags |= 1; }
+    hkbGenerator(int nodeType) : hkbNode(nodeType), m_syncInfo(0) { m_userData |= 1; }
     virtual ~hkbGenerator();
 
-    hkbGeneratorPartitionInfo unk50;          // 50
+    hkbGeneratorPartitionInfo m_partitionInfo;          // 50
     hkbGeneratorSyncInfo* m_syncInfo;                    // 78
 };
 
@@ -88,17 +88,17 @@ public:
     BSOffsetAnimationGenerator();
     virtual ~BSOffsetAnimationGenerator();
 
-    LocalHkArray<float> offsets;     // b8
-    LocalHkArray<float> times;       // c8
-    int32_t currentFrame;                // d8
-    int32_t lastFrame;                   // dc
+    LocalHkArray<float> m_BoneOffsetA;     // b8
+    LocalHkArray<float> m_BoneIndexA;       // c8
+    int32_t m_fCurrentPercentage;                // d8
+    int32_t m_iCurrentFrame;                   // dc
     State state;                // e0
 };
 
 BSOffsetAnimationGenerator::BSOffsetAnimationGenerator()
-    : hkbGenerator(0x12), currentFrame(0), lastFrame(-1)
+    : hkbGenerator(0x12), m_fCurrentPercentage(0), m_iCurrentFrame(-1)
 {
-    flags = 0;
+    m_userData = 0;
 }
 }   // namespace ns_BSOffsetAnimationGenerator_ctor
 
@@ -109,7 +109,7 @@ extern const void* BSOffsetAnimationGenerator_vftable[];
 
 struct hkFinishLoadedObjectFlag
 {
-    int finishing;
+    int m_finishing;
 };
 
 struct BSOffsetAnimationGenerator;
@@ -118,15 +118,15 @@ void hkbGeneratorPartitionInfo_ctor(void* object);
 
 struct GeneratorArray
 {
-    void* data;
-    int32_t size;
-    uint32_t capacityAndFlags;
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 
     void Init()
     {
-        data = 0;
-        size = 0;
-        capacityAndFlags = 0x80000000;
+        m_data = 0;
+        m_size = 0;
+        m_capacityAndFlags = 0x80000000;
     }
 };
 
@@ -140,8 +140,8 @@ struct BSOffsetAnimationGenerator
     uint8_t unk44[0xc];
     void* unk50;
     uint8_t unk58[0x60];
-    GeneratorArray unkB8;
-    GeneratorArray unkC8;
+    GeneratorArray m_BoneOffsetA;
+    GeneratorArray m_BoneIndexA;
     uint32_t m_fCurrentPercentage;
     uint32_t m_iCurrentFrame;
     bool m_bZeroOffset;
@@ -156,15 +156,15 @@ BSOffsetAnimationGenerator* BSOffsetAnimationGenerator::BSOffsetAnimationGenerat
     vtable = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&unk50);
     vtable = BSOffsetAnimationGenerator_vftable;
-    unkB8.Init();
-    unkC8.Init();
+    m_BoneOffsetA.Init();
+    m_BoneIndexA.Init();
     m_fCurrentPercentage = 0;
     m_iCurrentFrame = 0xffffffff;
     m_bZeroOffset = true;
     m_bOffsetValid = false;
     void** slot = &m_userData;
     *slot = 0;
-    if (aFlag.finishing)
+    if (aFlag.m_finishing)
         m_type = 0x12;
     return this;
 }
@@ -233,19 +233,19 @@ struct ChildrenInfo {
 class BSOffsetAnimationGenerator {
 public:
   char m_pad0[0x90];
-  hkbNode *m_generator;
+  hkbNode *m_pDefaultGenerator;
   char m_pad1[0xa0 - 0x98];
-  hkbNode *m_offsetGenerator;
+  hkbNode *m_pOffsetClipGenerator;
 };
 extern int GetNumberOfChildren(BSOffsetAnimationGenerator &arOffsetGen, int aFlags);
 // src: PC_PDB_2019 0x141f6ff70
 void BSOffsetAnimationGenerator_getChildren(BSOffsetAnimationGenerator *self, int aFlags, ChildrenInfo &arChildrenInfo) {
   int numChildren = GetNumberOfChildren(*self, aFlags);
   arChildrenInfo.m_childInfos.setSize(numChildren);
-  arChildrenInfo.m_childInfos[0].m_node = self->m_generator;
+  arChildrenInfo.m_childInfos[0].m_node = self->m_pDefaultGenerator;
   arChildrenInfo.m_childInfos[0].m_syncToParent = true;
   if (numChildren > 1) {
-    arChildrenInfo.m_childInfos[1].m_node = self->m_offsetGenerator;
+    arChildrenInfo.m_childInfos[1].m_node = self->m_pOffsetClipGenerator;
     arChildrenInfo.m_childInfos[1].m_syncToParent = false;
   }
 }
@@ -254,7 +254,7 @@ void BSOffsetAnimationGenerator_getChildren(BSOffsetAnimationGenerator *self, in
 // @f4 0x141f70070  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:144
 // src: modding community (Havok hkStringPtr, the error text the check fills)
 struct OffsetGeneratorError {
-    const char* text;
+    const char* m_stringAndFlag;
 };
 
 void hkStringPtr_operator_assign_char(OffsetGeneratorError* error, const char* text);  // hkStringPtr::operator=(const char*)
@@ -263,48 +263,48 @@ int hkStringPtr_getLength(const OffsetGeneratorError* error);              // hk
 // src: reasoned layout from this function: a behavior generator (its type byte at +0x43; 4 is a clip generator)
 struct OffsetGeneratorNode {
     uint8_t unk00[0x43];
-    uint8_t type;  // 43
+    uint8_t m_type;  // 43
 };
 
 // src: RTTI (.?AVBSOffsetAnimationGenerator@@, an hkbGenerator); fields from this function and its error strings
 struct OffsetAnimationGeneratorView {
     void* vtable;
     void* unk008;
-    void* unk010;
-    void* unk018;
+    void* m_variableBindingSet;
+    void* m_cachedBindables_m_data;
     void* unk020;
     void* unk028;
-    void* unk030;
-    void* unk038;
+    void* m_userData;
+    void* m_name;
     void* unk040;
-    void* unk048;
+    void* m_nodeInfo;
     void* unk050;
     void* unk058;
     void* unk060;
     void* unk068;
     void* unk070;
-    void* unk078;
+    void* m_syncInfo;
     void* unk080;
     void* unk088;
-    OffsetGeneratorNode* defaultGenerator;     // 90
+    OffsetGeneratorNode* m_pDefaultGenerator;     // 90
     void* unk98;
-    OffsetGeneratorNode* offsetClipGenerator;  // A0
-    uint32_t unkA8;
-    float offsetRangeStart;                    // AC
-    float offsetRangeEnd;                      // B0
+    OffsetGeneratorNode* m_pOffsetClipGenerator;  // A0
+    uint32_t m_fOffsetVariable;
+    float m_fOffsetRangeStart;                    // AC
+    float m_fOffsetRangeEnd;                      // B0
 };
 
 // src: RTTI (slot 13 of BSOffsetAnimationGenerator's vtable) and the strings it reports; the function's name is not
 // known. Checks the generator's setup, puts the first problem into the error text, and reports whether there is none.
 bool BSOffsetAnimationGenerator_isValid(OffsetAnimationGeneratorView* generator, void* context, OffsetGeneratorError& error)
 {
-    if (!generator->defaultGenerator) {
+    if (!generator->m_pDefaultGenerator) {
         hkStringPtr_operator_assign_char(&error, "Default Generator not set.");
-    } else if (!generator->offsetClipGenerator) {
+    } else if (!generator->m_pOffsetClipGenerator) {
         hkStringPtr_operator_assign_char(&error, "BSOffsetAnimationGenerator requires an offset to function.");
-    } else if (generator->offsetClipGenerator->type != 4) {
+    } else if (generator->m_pOffsetClipGenerator->m_type != 4) {
         hkStringPtr_operator_assign_char(&error, "Offset clip generator not of clip generator type.");
-    } else if (generator->offsetRangeStart >= generator->offsetRangeEnd) {
+    } else if (generator->m_fOffsetRangeStart >= generator->m_fOffsetRangeEnd) {
         hkStringPtr_operator_assign_char(&error, "The range is not setup so that the end is greater than the start.");
     }
     return hkStringPtr_getLength(&error) == 0;
@@ -513,8 +513,8 @@ public:
 class BSOffsetAnimationGenerator
 {
     unsigned char generatorFields[0xb8];
-    hkArray<hkQsTransformf> m_offsetTransforms;
-    hkArray<short> m_offsetBoneIndices;
+    hkArray<hkQsTransformf> m_BoneOffsetA;
+    hkArray<short> m_BoneIndexA;
 
     hkBool SampleOffsetData(const hkaAnimationBinding& binding, const hkaAnimation& animation, float time);
 };
@@ -523,16 +523,16 @@ class BSOffsetAnimationGenerator
 hkBool BSOffsetAnimationGenerator::SampleOffsetData(const hkaAnimationBinding& arBinding,
                                                     const hkaAnimation& arAnimation, float afSampleTime)
 {
-    arAnimation.samplePartialTracks(afSampleTime, m_offsetTransforms.getSize(), m_offsetTransforms.begin(), 0, 0);
+    arAnimation.samplePartialTracks(afSampleTime, m_BoneOffsetA.getSize(), m_BoneOffsetA.begin(), 0, 0);
 
     hkBool hasOffset(false);
     const hkBool useTrackIndices = arBinding.m_transformTrackToBoneIndices.isEmpty();
-    for (int track = 0; track < m_offsetBoneIndices.getSize(); ++track) {
-        if (m_offsetTransforms[track].isApproximatelyEqual(hkQsTransformf(hkQsTransformf::IDENTITY))) {
-            m_offsetBoneIndices[track] = -1;
+    for (int track = 0; track < m_BoneIndexA.getSize(); ++track) {
+        if (m_BoneOffsetA[track].isApproximatelyEqual(hkQsTransformf(hkQsTransformf::IDENTITY))) {
+            m_BoneIndexA[track] = -1;
         } else {
             hasOffset = true;
-            m_offsetBoneIndices[track] = useTrackIndices ? static_cast<short>(track)
+            m_BoneIndexA[track] = useTrackIndices ? static_cast<short>(track)
                                                        : arBinding.m_transformTrackToBoneIndices[track];
         }
     }
@@ -671,8 +671,8 @@ unsigned __int64 field98;
 unsigned __int64 m_pOffsetClipGenerator;
 unsigned __int64 fielda8;
 unsigned __int64 fieldb0;
-Array<Entry> entries;Array<unsigned short> indices;void hkbGenerator_dtor();void BSOffsetAnimationGenerator_dtor();};
-void BSOffsetAnimationGenerator::BSOffsetAnimationGenerator_dtor(){indices.Clear(&hkContainerHeapAllocator_s_alloc);entries.Clear(&hkContainerHeapAllocator_s_alloc);hkbGenerator_dtor();}
+Array<Entry> m_BoneOffsetA;Array<unsigned short> m_BoneIndexA;void hkbGenerator_dtor();void BSOffsetAnimationGenerator_dtor();};
+void BSOffsetAnimationGenerator::BSOffsetAnimationGenerator_dtor(){m_BoneIndexA.Clear(&hkContainerHeapAllocator_s_alloc);m_BoneOffsetA.Clear(&hkContainerHeapAllocator_s_alloc);hkbGenerator_dtor();}
 }   // namespace ns_BSOffsetAnimationGenerator_dtor
 
 // @f4 0x141f70c30  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.h:33

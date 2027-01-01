@@ -89,12 +89,12 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
-struct hkArrayQsTransform {
+struct hkArray_hkQsTransformf {
     hkQsTransformf* m_data;
     int m_size;
     int m_capacityAndFlags;
 
-    ~hkArrayQsTransform()
+    ~hkArray_hkQsTransformf()
     {
         m_size = 0;
         if (m_capacityAndFlags >= 0) {
@@ -106,12 +106,12 @@ struct hkArrayQsTransform {
     }
 };
 
-struct hkArrayFloat {
+struct hkArray_float {
     float* m_data;
     int m_size;
     int m_capacityAndFlags;
 
-    ~hkArrayFloat()
+    ~hkArray_float()
     {
         m_size = 0;
         if (m_capacityAndFlags >= 0) {
@@ -131,9 +131,9 @@ public:
 
 class hkbExtrapolatingTransitionEffect : public hkbBlendingTransitionEffect {
 public:
-    hkArrayQsTransform m_pose;
-    hkArrayQsTransform m_additivePose;
-    hkArrayFloat m_boneWeights;
+    hkArray_hkQsTransformf m_pose;
+    hkArray_hkQsTransformf m_additivePose;
+    hkArray_float m_boneWeights;
     float m_toGeneratorDuration;
 };
 
@@ -142,9 +142,9 @@ void hkbBlendingTransitionEffect_dtor(hkbExtrapolatingTransitionEffect* p);
 // src: PC_PDB_2019 0x141de3710
 void hkbExtrapolatingTransitionEffect_dtor(hkbExtrapolatingTransitionEffect* p)
 {
-    p->m_boneWeights.~hkArrayFloat();
-    p->m_additivePose.~hkArrayQsTransform();
-    p->m_pose.~hkArrayQsTransform();
+    p->m_boneWeights.~hkArray_float();
+    p->m_additivePose.~hkArray_hkQsTransformf();
+    p->m_pose.~hkArray_hkQsTransformf();
     hkbBlendingTransitionEffect_dtor(p);
 }
 }   // namespace ns_hkbExtrapolatingTransitionEffect_dtor

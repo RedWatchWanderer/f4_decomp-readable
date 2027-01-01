@@ -39,7 +39,7 @@ PointerPair *BGSAIWorldLocationCell_lambda_3763db3e_ctor(PointerPair *pPair, voi
 extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 
 struct SomeObj {
-    void* type;
+    void* hHandle;
 };
 
 struct Holder {
@@ -49,8 +49,8 @@ struct Holder {
 
 bool BGSAIWorldLocationCell_lambda_3763db3e_operator_call(Holder* self, SomeObj* item)
 {
-    void* ca = (self->obj->type == nullptr) ? nullptr : (void*)&BSTSmartPointerPrivate_IfHelperDummy;
-    void* cb = (item->type == nullptr) ? nullptr : (void*)&BSTSmartPointerPrivate_IfHelperDummy;
+    void* ca = (self->obj->hHandle == nullptr) ? nullptr : (void*)&BSTSmartPointerPrivate_IfHelperDummy;
+    void* cb = (item->hHandle == nullptr) ? nullptr : (void*)&BSTSmartPointerPrivate_IfHelperDummy;
     if (cb == ca)
         *self->slot = item;
     return *self->slot == nullptr;
@@ -137,24 +137,24 @@ namespace ns_BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom {
 
 struct BGSAIWorldLocationInteriorCell {
     char pad00[8];
-    void* ptr8;
+    void* pCell;
 };
 
 
 float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(const BGSAIWorldLocationInteriorCell* self, TESObjectREFR* apThatRef)
 {
-    if (apThatRef->pParentCell == self->ptr8)
+    if (apThatRef->pParentCell == self->pCell)
         return 0.0f;
     return FLT_MAX;
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom
 
 // @f4 0x1400073a0  shared/ai/BGSAIWorldLocationCell.cpp:79
-struct SA { char pad[8]; void* p; };
-struct SB { char pad[0xb8]; void* p; };
+struct SA { char pad[8]; void* pCell; };
+struct SB { char pad[0xb8]; void* pParentCell; };
 bool BGSAIWorldLocationInteriorCell_IsRefAt(SA* self, SB* other) {
     bool r = false;
-    if (other->p == self->p) r = true;
+    if (other->pParentCell == self->pCell) r = true;
     return r;
 }
 
@@ -268,14 +268,14 @@ class BGSAIWorldLocationInteriorCell
 {
 public:
     char pad0[8];
-    TESObjectCELL* cell;
-    char data[12];
+    TESObjectCELL* pCell;
+    char Point[12];
     void LoadGame(void* apLoadGameBuffer);
 };
 void BGSAIWorldLocationInteriorCell::LoadGame(void* apLoadGameBuffer)
 {
-    cell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(ReadFormID(apLoadGameBuffer)));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, data, 12, 4);
+    pCell = dynamic_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(ReadFormID(apLoadGameBuffer)));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, Point, 12, 4);
 }
 
 // @f4 0x140007530  shared/ai/BGSAIWorldLocationCell.cpp:132
@@ -288,11 +288,11 @@ void BGSAIWorldLocationInteriorCell_InitLoadGame()
 namespace ns_BGSAIWorldLocationInteriorCell_Allocate {
 class TESObjectCELL;
 // Node produced by the shared provider and filled in with the caller's state.
-struct Node
+struct BGSAIWorldLocationInteriorCell
 {
     void* unk00;
-    void* owner;
-    NiPoint3 pos;
+    void* pCell;
+    NiPoint3 Point;
     NiPoint3 rot;
 };
 
@@ -300,7 +300,7 @@ class Provider
 {
 public:
     virtual void* vf00();
-    virtual Node* Create();
+    virtual BGSAIWorldLocationInteriorCell* Create();
 };
 
 extern Provider* BGSAIWorldLocationInteriorCell_LocFactory;
@@ -309,11 +309,11 @@ void TESObjectCELL_DetermineCOCPlacement(void* self, NiPoint3* pos, NiPoint3* ro
 
 void* BGSAIWorldLocationInteriorCell_Allocate(TESObjectCELL* apCell)
 {
-    Node* presult = BGSAIWorldLocationInteriorCell_LocFactory->Create();
-    presult->owner = apCell;
+    BGSAIWorldLocationInteriorCell* presult = BGSAIWorldLocationInteriorCell_LocFactory->Create();
+    presult->pCell = apCell;
 
     NiPoint3 unusedRotationInfo;
-    TESObjectCELL_DetermineCOCPlacement(apCell, &presult->pos, &unusedRotationInfo);
+    TESObjectCELL_DetermineCOCPlacement(apCell, &presult->Point, &unusedRotationInfo);
     return presult;
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_Allocate
@@ -528,16 +528,16 @@ IAIWorldLocation::IAIWorldLocation() {}
 
 // @f4 0x140007950  gamebryo/corelibs/nimain/NiPoint3.h:42
 struct ScalarTriple {
-    uint32_t first;
-    uint32_t second;
-    uint32_t third;
+    uint32_t x;
+    uint32_t y;
+    uint32_t z;
 };
 
 // src: reasoned name from copying three scalar fields and returning the target.
 ScalarTriple* CopyScalarTriple(ScalarTriple* target, const ScalarTriple* arOther) {
-    target->first = arOther->first;
-    target->second = arOther->second;
-    target->third = arOther->third;
+    target->x = arOther->x;
+    target->y = arOther->y;
+    target->z = arOther->z;
     return target;
 }
 
@@ -590,34 +590,34 @@ BGSAIWorldLocationInteriorCell::~BGSAIWorldLocationInteriorCell()
 
 // @f4 0x1400079c0
 struct A04_79c0_S {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+    uint32_t Point_x;
+    uint32_t Point_y;
+    uint32_t Point_z;
     char pad[4];
-    uint64_t q;
+    uint64_t pSpace;
 };
 
 A04_79c0_S* BGSWorldLocation_operator_assign(A04_79c0_S* dst, A04_79c0_S* src)
 {
-    dst->a = src->a;
-    dst->b = src->b;
-    dst->c = src->c;
-    dst->q = src->q;
+    dst->Point_x = src->Point_x;
+    dst->Point_y = src->Point_y;
+    dst->Point_z = src->Point_z;
+    dst->pSpace = src->pSpace;
     return dst;
 }
 
 // @f4 0x1400079e0  gamebryo/corelibs/nimain/NiPoint3.h:63
 struct A04_79e0_S {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+    uint32_t x;
+    uint32_t y;
+    uint32_t z;
 };
 
 A04_79e0_S* NiPoint3_operator_assign(A04_79e0_S* dst, A04_79e0_S* arOther)
 {
-    dst->a = arOther->a;
-    dst->b = arOther->b;
-    dst->c = arOther->c;
+    dst->x = arOther->x;
+    dst->y = arOther->y;
+    dst->z = arOther->z;
     return dst;
 }
 
@@ -698,13 +698,13 @@ namespace ns_BGSAIWorldLocationInteriorCell_GetLocationCoord {
 struct BGSAIWorldLocationInteriorCell
 {
     uint8_t unk00[0x10];
-    uint8_t value; // 0x10
+    unsigned char Point[0xc]; // 0x10
 };
 
 // Returns the address of the member at offset 0x10.
 uint8_t* BGSAIWorldLocationInteriorCell_GetLocationCoord(BGSAIWorldLocationInteriorCell* object)
 {
-    return &object->value;
+    return object->Point;
 }
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetLocationCoord
 

@@ -116,9 +116,9 @@ namespace ns_hkErrStream_ctor {
 // src: Havok 2014.1.0 SDK (Common/Base/System/Error/hkError.h, hkErrStream; Common/Base/System/Io/OStream/hkOStream.h, hkOstream)
 struct hkErrStream {
     void* vtable;
-    uint32_t memSizeAndRefCount;
+    uint32_t m_memSizeAndRefCount;
     uint32_t field_0c;
-    hkStreamWriter* writer;
+    hkStreamWriter* m_writer;
 };
 
 extern char hkErrStream_vftable;
@@ -134,10 +134,10 @@ hkErrStream* hkErrStream_ctor(hkErrStream* stream, void* buf, int bufSize)
     stream->vtable = &hkErrStream_vftable;
     char* memory = static_cast<char*>(buf) - 0x30 + bufSize;
     hkStreamWriter* newWriter = memory ? hkBufferedStreamWriter_ctor(memory, buf, bufSize - 0x30, true) : 0;
-    if (stream->writer && stream->writer != newWriter) {
-        stream->writer->removeReference();
+    if (stream->m_writer && stream->m_writer != newWriter) {
+        stream->m_writer->removeReference();
     }
-    stream->writer = newWriter;
+    stream->m_writer = newWriter;
     return stream;
 }
 }   // namespace ns_hkErrStream_ctor

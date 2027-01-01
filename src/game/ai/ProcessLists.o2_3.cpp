@@ -27,10 +27,10 @@ public:
 	virtual void Unk000();
 
 	uint64_t SourceFiles_pArray;     // 08
-	uint32_t flags;     // 10
+	uint32_t iFormFlags;     // 10
 	uint32_t iFormID;     // 14
 	uint16_t sInGameFormFlags;     // 18
-	uint8_t formType;   // 1A
+	uint8_t cFormType;   // 1A
 	uint8_t unk1B;      // 1B
 	uint32_t unk1C;     // 1C
 };
@@ -295,16 +295,16 @@ public:
 	virtual bool IsInCombat();              // slot 254
 
 	bool IsEscortingPlayer();
-	bool IsDeleted() const { return ((flags >> 5) & 1) != 0; }
-	bool IsDisabled() const { return ((flags >> 11) & 1) != 0; }
-	bool IsRefreshPending() const { return ((actorFlags >> 28) & 1) != 0; }
+	bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
+	bool IsDisabled() const { return ((iFormFlags >> 11) & 1) != 0; }
+	bool IsRefreshPending() const { return ((uiFlags >> 28) & 1) != 0; }
 	bool IsFollowing(Actor* a_other);
 
 	uint64_t SourceFiles_pArray;          // 008
-	uint32_t flags;          // 010
+	uint32_t iFormFlags;          // 010
 	uint32_t iFormID;          // 014
 	uint16_t sInGameFormFlags;          // 018
-	uint8_t formType;        // 01A
+	uint8_t cFormType;        // 01A
 	uint8_t unk1B;           // 01B
 	uint32_t unk1C;          // 01C
 	uint64_t unk020;  // 020
@@ -399,7 +399,7 @@ public:
 	uint64_t unk2E8;  // 2E8
 	uint64_t pEditorLocForm;  // 2F0
 	uint64_t pEditorLocation;  // 2F8
-	AIProcess* currentProcess;  // 300
+	AIProcess* pCurrentProcess;  // 300
 	uint64_t pActorMover;  // 308
 	uint64_t pSpeakingAnimArchType;  // 310
 	uint64_t spMovementController_pPtr;  // 318
@@ -412,7 +412,7 @@ public:
 	uint64_t AVStorage_ModifiersA_pBuffer;  // 350
 	uint64_t unk358;  // 358
 	uint64_t unk360;  // 360
-	uint64_t unk368;  // 368
+	uint64_t AVStorage_AVLock;  // 368
 	uint64_t pExclusiveBranch;  // 370
 	uint64_t unk378;  // 378
 	uint64_t unk380;  // 380
@@ -439,7 +439,7 @@ public:
 	uint64_t spBiped_pPtr;  // 428
 	uint64_t unk430;  // 430
 	uint32_t PerkArrayLock_uiLock;         // 438
-	uint32_t actorFlags;     // 43C
+	uint32_t uiFlags;     // 43C
 };
 
 extern Actor* pPlayer_2;  // the player
@@ -454,15 +454,15 @@ uint32_t ProcessRefreshVisitor::ProcessActorsAnimationPoseFunctor_operator_call(
 	TESObjectREFR* ref = *aspRef;
 	if (!ref)
 		return BSContainer::Continue;
-	Actor* actor = ref->formType == 0x41 ? reinterpret_cast<Actor*>(ref) : 0;
-	if (actor && actor != pPlayer_2 && actor->currentProcess && !actor->IsDeleted() &&
+	Actor* actor = ref->cFormType == 0x41 ? reinterpret_cast<Actor*>(ref) : 0;
+	if (actor && actor != pPlayer_2 && actor->pCurrentProcess && !actor->IsDeleted() &&
 	    !actor->IsDisabled() && !actor->IsInCombat() && !actor->IsDead(true)) {
 		if (!actor->IsEscortingPlayer() && !actor->IsFollowing(pPlayer_2)) {
-			AIProcess* pprocess = actor->currentProcess;
+			AIProcess* pprocess = actor->pCurrentProcess;
 			if (!actor->IsRefreshPending() && pprocess->GetFurnitureIndex() == -1)
 				pprocess->InitActorAnimPose(actor);
 		}
-		actor->actorFlags &= ~0x10000000;
+		actor->uiFlags &= ~0x10000000;
 	}
 	return BSContainer::Continue;
 }

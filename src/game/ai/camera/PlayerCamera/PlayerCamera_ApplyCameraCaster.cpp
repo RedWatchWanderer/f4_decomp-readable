@@ -109,7 +109,7 @@ class PlayerCamera
 {
 public:
     unsigned char pad_0000[0x28];
-    TESCameraState* currentState;                                     // 0x28
+    TESCameraState* spCurrentState;                                     // 0x28
     unsigned char pad_0030[0x34];
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCameraTarget;   // 0x64
     unsigned char pad_0068[0xa0];
@@ -138,12 +138,12 @@ bool PlayerCamera::ApplyCameraCaster(const NiPoint3& arFrom, NiPoint3& arCameraP
         pWorld = sptarget->pParentCell->GetHavokWorld();
 
     fCollisionDistPercent = 1.0f;
-    if (pWorld && (!currentState || currentState != firstPersonState))
+    if (pWorld && (!spCurrentState || spCurrentState != firstPersonState))
     {
         float fReach = fCameraCasterSize_G_uValue_str;
-        if (!(currentState && currentState == thirdPersonState) && BSTSingletonSDMBase_pinstanceS_VATS->iMode == 0)
+        if (!(spCurrentState && spCurrentState == thirdPersonState) && BSTSingletonSDMBase_pinstanceS_VATS->iMode == 0)
         {
-            if (currentState && currentState == vatsState)
+            if (spCurrentState && spCurrentState == vatsState)
                 fReach = fCameraCasterDialogueSize_G_uValue_str;
         }
         else

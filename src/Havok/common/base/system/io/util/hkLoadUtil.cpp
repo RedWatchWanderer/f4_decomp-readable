@@ -174,16 +174,16 @@ struct hkMemoryAllocator;
 
 extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
 
-struct hkCharArray {
-    char* pData;
-    int32_t iSize;
-    int32_t iCapacityAndFlags;
+struct hkArray_char_hkContainerTempAllocator {
+    char* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void PushBack(const char& arValue);
 };
 
-hkCharArray& hkStringBuf_getArray(hkStringBuf* apBuf);
-bool hkLoadUtil_toArray_hkContainerTempAllocator(void* apLoader, hkCharArray* apArray);
+hkArray_char_hkContainerTempAllocator& hkStringBuf_getArray(hkStringBuf* apBuf);
+bool hkLoadUtil_toArray_hkContainerTempAllocator(void* apLoader, hkArray_char_hkContainerTempAllocator* apArray);
 void hkArrayUtil_reserveMore(hkMemoryAllocator& arAlloc, void* apArray, int32_t aiElemSize);
 
 inline void ConstructCharWithCopy(char* apDest, int32_t aiCount, const char& arVal) {
@@ -192,16 +192,16 @@ inline void ConstructCharWithCopy(char* apDest, int32_t aiCount, const char& arV
     }
 }
 
-inline void hkCharArray::PushBack(const char& arValue) {
-    if (iSize == (iCapacityAndFlags & 0x3fffffff)) {
+inline void hkArray_char_hkContainerTempAllocator::PushBack(const char& arValue) {
+    if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(hkContainerTempAllocator_s_alloc, this, 1);
     }
-    ConstructCharWithCopy(pData + iSize, 1, arValue);
-    ++iSize;
+    ConstructCharWithCopy(m_data + m_size, 1, arValue);
+    ++m_size;
 }
 
 bool hkLoadUtil_toString(hkLoadUtil* apLoader, hkStringBuf& buf) {
-    hkStringBuf_getArray(&buf).iSize--;
+    hkStringBuf_getArray(&buf).m_size--;
     bool bOk = hkLoadUtil_toArray_hkContainerTempAllocator(apLoader, &hkStringBuf_getArray(&buf));
     char cNull = 0;
     hkStringBuf_getArray(&buf).PushBack(cNull);

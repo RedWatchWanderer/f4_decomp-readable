@@ -71,8 +71,8 @@ public:
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);
 
     uint64_t unk00;
-    BSTArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage> >, BSTSmallArrayHeapAllocator<0x200> > messages;   // +0x08
-    BSSpinLock lock;   // +0x218
+    BSTArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage> >, BSTSmallArrayHeapAllocator<0x200> > MessagesA;   // +0x08
+    BSSpinLock UIMessagesLock;   // +0x218
 };
 
 // src: PC_PDB_2019 0x14204cb90
@@ -80,8 +80,8 @@ public:
 void UIMessageQueue::AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType)
 {
     MemoryContextScope context(0x42);
-    BSAutoLock<BSSpinLock> guard(lock);
-    messages.Add(new UIMessage(arMenu, aeType));
+    BSAutoLock<BSSpinLock> guard(UIMessagesLock);
+    MessagesA.Add(new UIMessage(arMenu, aeType));
 }
 }   // namespace ns_UIMessageQueue_AddMessage
 
@@ -120,10 +120,10 @@ struct VisitKey;
 struct UIMessageQueue;
 
 struct VisitContext {
-    bool* result;
-    VisitKey* key;
-    uint32_t* value;
-    UIMessageQueue* owner;
+    bool* bHasMessage;
+    VisitKey* arMenusNamesA;
+    uint32_t* aeType;
+    UIMessageQueue* __this;
 };
 
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a50d(VisitKey* key, VisitContext* context);
@@ -132,18 +132,18 @@ struct UIMessageQueue {
     bool UIMessageQueue_HasMessage_BSTArray(VisitKey* key, uint32_t value);
 
     uint8_t unk000[0x218];
-    BSSpinLock lock;
+    BSSpinLock UIMessagesLock;
 };
 
 // Visits the key under the lock; returns what the visitor reported.
 bool UIMessageQueue::UIMessageQueue_HasMessage_BSTArray(VisitKey* arMenusNamesA, uint32_t aeType) {
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&UIMessagesLock);
     bool bHasMessage = false;
     VisitContext searchFunc;
-    searchFunc.result = &bHasMessage;
-    searchFunc.key = arMenusNamesA;
-    searchFunc.value = &aeType;
-    searchFunc.owner = this;
+    searchFunc.bHasMessage = &bHasMessage;
+    searchFunc.arMenusNamesA = arMenusNamesA;
+    searchFunc.aeType = &aeType;
+    searchFunc.__this = this;
     BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a50d(arMenusNamesA, &searchFunc);
     return bHasMessage;
 }

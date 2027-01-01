@@ -310,7 +310,7 @@ namespace Scaleform
             ResourceLib* pStrongLib;
             Lock ResourceLock;
             ResourceHash Resources;
-            Ptr<ResourceBinding> pBinding;
+            Ptr<ResourceBinding> pImageHeap;
         };
 
         // src: PC_PDB_2019 0x142129350

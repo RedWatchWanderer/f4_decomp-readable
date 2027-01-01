@@ -88,17 +88,17 @@ public:
     virtual void Dummy4();
 
     char pad28[0x30 - 0x28];
-    StateData deltas;    // 0x30
-    NiPoint3 vec;                 // 0x90
-    uint8_t flag;                       // 0x9c
+    StateData State;    // 0x30
+    NiPoint3 LastDeltaRequested;                 // 0x90
+    uint8_t bLastDeltaRequestedStored;                       // 0x9c
     char pad9d[3];
-    uint64_t extra;                     // 0xa0
+    uint64_t pRegisterInterface;                     // 0xa0
 };
 
 MovementPostUpdateArbiter::MovementPostUpdateArbiter() throw()
 {
-    flag = 0;
-    extra = 0;
+    bLastDeltaRequestedStored = 0;
+    pRegisterInterface = 0;
 }
 }   // namespace ns_MovementPostUpdateArbiter_ctor
 
@@ -132,7 +132,7 @@ struct Arbiter {
     Polymorphic query;              // 0x18
     Polymorphic store;              // 0x20
     char reserved1[0x78];           // 0x28
-    Polymorphic* observer;          // 0xa0
+    Polymorphic* pRegisterInterface;          // 0xa0
 };
 
 // MovementPostUpdateArbiter teardown: release the observer, destroy the two interface subobjects, then the base.
@@ -142,12 +142,12 @@ void MovementPostUpdateArbiter_teardown(Arbiter* self) {
     self->query.vtable = (VTable*)MovementPostUpdateArbiter_vftable_IMovementQueryDeltas;
     self->store.vtable = (VTable*)MovementPostUpdateArbiter_vftable_IMovementDeltaStore;
 
-    if (self->observer) {
-        Polymorphic* observer = self->observer;
+    if (self->pRegisterInterface) {
+        Polymorphic* observer = self->pRegisterInterface;
         observer->vtable->invoke(observer, IMovementQueryDeltas_TypeString);
-        observer = self->observer;
+        observer = self->pRegisterInterface;
         observer->vtable->invoke(observer, IMovementDeltaStore_TypeString);
-        self->observer = NULL;
+        self->pRegisterInterface = NULL;
     }
 
     self->store.vtable = (VTable*)IMovementDeltaStore_vftable;
@@ -398,21 +398,21 @@ struct MovementPostUpdateArbiter
 {
     void* dispatch;
     void* owner;
-    IMovementState* source;
+    IMovementState* pMovementState;
     std::aligned_storage<0x18, 8>::type arbitrationState;
     Point3 pendingPosition;
     float pendingPositionWeight;
     Point3 pendingRotation;
     float pendingRotationWeight;
-    float positionBlend;
+    float State_LastOutputData_fMovementSpeed;
     std::aligned_storage<0xc, 4>::type positionBlendState;
-    float rotationBlend;
+    float State_LastOutputData_fTimeDelta;
     std::aligned_storage<0xc, 4>::type rotationBlendState;
-    Point3 position;
-    Point3 rotation;
-    uint32_t updateId;
+    Point3 State_LastLocation;
+    Point3 State_LastOrientation;
+    uint32_t State_fLastFrameDelta;
     std::aligned_storage<0x10, 4>::type updateState;
-    bool pendingUpdate;
+    bool bLastDeltaRequestedStored;
 
     void UpdateLargeDelta(const uint32_t& id);
 };
@@ -421,12 +421,12 @@ void MovementPostUpdateArbiter::UpdateLargeDelta(const uint32_t& arUpdateData)
 {
     pendingPosition.CopyFrom(NiPoint3_ZERO);
     pendingRotation.CopyFrom(NiPoint3_ZERO);
-    positionBlend = 0.0f;
-    rotationBlend = 0.0f;
-    pendingUpdate = false;
-    source->DoGetLocation(position);
-    source->DoGetEulerAngles(rotation);
-    updateId = arUpdateData;
+    State_LastOutputData_fMovementSpeed = 0.0f;
+    State_LastOutputData_fTimeDelta = 0.0f;
+    bLastDeltaRequestedStored = false;
+    pMovementState->DoGetLocation(State_LastLocation);
+    pMovementState->DoGetEulerAngles(State_LastOrientation);
+    State_fLastFrameDelta = arUpdateData;
 }
 }   // namespace ns_MovementPostUpdateArbiter_UpdateLargeDelta
 
@@ -533,11 +533,11 @@ class MovementPostUpdateArbiter : public ArbiterHeader {
 public:
     virtual void LoadGame(BSPathingStreamRead&);
     struct StateData {
-        MovementVector delta, angle;
-        float time;
+        MovementVector LastOutputData_MovementRotation, LastOutputData_RotationSpeed;
+        float LastOutputData_fMovementSpeed;
         char stateInfo[28];
-        NiPoint3 previousDelta;
-        float previousTime;
+        NiPoint3 LastLocation;
+        float LastOrientation_x;
         NiPoint3 previousAngle;
     } State;
     NiPoint3 LastDeltaRequested;
@@ -549,11 +549,11 @@ extern const NiPoint3 NiPoint3_ZERO;
 void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
     static_assert(offsetof(MovementPostUpdateArbiter, State) == 0x30, "state");
     static_assert(offsetof(MovementPostUpdateArbiter, bLastDeltaRequestedStored) == 0x9c, "flag");
-    arStream.ReadPoint(State.delta.value);
-    arStream.Read(State.time);
-    arStream.ReadPoint(State.angle.value);
-    arStream.ReadPoint(State.previousDelta);
-    arStream.Read(State.previousTime);
+    arStream.ReadPoint(State.LastOutputData_MovementRotation.value);
+    arStream.Read(State.LastOutputData_fMovementSpeed);
+    arStream.ReadPoint(State.LastOutputData_RotationSpeed.value);
+    arStream.ReadPoint(State.LastLocation);
+    arStream.Read(State.LastOrientation_x);
     arStream.ReadPoint(State.previousAngle);
     LastDeltaRequested = NiPoint3_ZERO;
     arStream.ReadFlag(bLastDeltaRequestedStored);

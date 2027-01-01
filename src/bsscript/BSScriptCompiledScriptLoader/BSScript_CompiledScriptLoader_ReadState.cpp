@@ -32,8 +32,8 @@ extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSSc
 extern void BSTScatterTableBase_Rehash_UnlinkedTypes_Function(void*);
 template <class K, class V> struct BSTScatterTableBase {
     struct Entry {
-        K key;
-        V value;
+        K Key;
+        V Value;
         Entry* pNext;
     };
     unsigned hashPolicy, uiCapacity, uiFree, uiGood;
@@ -46,9 +46,9 @@ template <class K, class V> struct BSTScatterTableBase {
             unsigned left = uiCapacity;
             while (left--) {
                 if (entry->pNext) {
-                    delete entry->value;
+                    delete entry->Value;
                     entry->pNext = 0;
-                    entry->key.~K();
+                    entry->Key.~K();
                 }
                 ++entry;
             }
@@ -67,7 +67,7 @@ template <class K, class V> struct BSTScatterTableBase {
             const Entry* entry = &pEntries[(uiCapacity - 1) & hash];
             if (entry && entry->pNext) {
                 do {
-                    if (entry->key.pData == key.pData)
+                    if (entry->Key.pData == key.pData)
                         return true;
                     entry = entry->pNext;
                 } while (entry && entry != pSentinel);
@@ -147,8 +147,8 @@ template <class T> struct CapturedMessage : CapturedMessageBase {
 extern void BSScript_ErrorLogger_PostError_char_51(ErrorLogger*, const char (&)[51], const char*, ErrorLogger::Severity);
 namespace Internal {
 struct ReadableStringTable {
-    void *scrapPages, *entries;
-    int indexSize;
+    void *spScrapPages, *spEntries;
+    int IndexSize;
     bool ReadString(const BSStorage&, BSFixedString&) const;
 };
 }

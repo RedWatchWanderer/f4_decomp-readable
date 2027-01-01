@@ -49,7 +49,7 @@ namespace ns_AimModel_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -61,11 +61,11 @@ bool AimModel_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -80,16 +80,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int AimModel_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -111,8 +111,8 @@ public:
 
 // src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
 struct AllTestVisitorS4 {
-    bool* result;           // 00
-    AllTestTesterS4* tester;  // 08
+    bool* bres;           // 00
+    AllTestTesterS4* __this;  // 08
 };
 
 // src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
@@ -120,7 +120,7 @@ struct AllTestVisitorS4 {
 uint32_t AimModel_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void* unused, AllTestItem* item)
 {
     if (item) {
-        *visitor->result &= visitor->tester->Test(item);
+        *visitor->bres &= visitor->__this->Test(item);
     }
     return 1;
 }
@@ -161,19 +161,19 @@ struct Object;
 struct Object
 {
 	char pad00[0x40];
-	unsigned __int64 u40;
-	unsigned __int64 u48;
-	unsigned int u50;
-	unsigned __int64 u54;
-	unsigned __int64 u5c;
-	unsigned int u64;
-	unsigned __int64 u68;
-	unsigned __int64 u70;
-	unsigned __int64 u78;
-	unsigned __int64 u80;
-	unsigned __int64 u88;
+	unsigned __int64 RecoilSpring_Position;
+	unsigned __int64 RecoilSpring_Velocity;
+	unsigned int RecoilSpring_fSpringConstant;
+	unsigned __int64 RecoilDiminishSpring_Position;
+	unsigned __int64 RecoilDiminishSpring_Velocity;
+	unsigned int RecoilDiminishSpring_fSpringConstant;
+	unsigned __int64 TargetRecoilRad;
+	unsigned __int64 CurrentRecoilRad;
+	unsigned __int64 PrevRecoilRad;
+	unsigned __int64 PreShotAimRad;
+	unsigned __int64 rActor;
 	unsigned __int64 u90;
-	unsigned int u98;
+	unsigned int uiContinuousShots;
 };
 #pragma pack(pop)
 
@@ -183,22 +183,22 @@ void BGSAimModel_Data_ctor_2(Object*, unsigned __int64);
 Object* AimModel_ctor(Object* apThis, unsigned __int64 arActor, unsigned __int64 arData)
 {
 	BGSAimModel_Data_ctor_2(apThis, arData);
-	apThis->u40 = NiPoint2_ZERO;
+	apThis->RecoilSpring_Position = NiPoint2_ZERO;
 	unsigned __int64 v0 = NiPoint2_ZERO;
-	apThis->u50 = 0x3f800000;
-	apThis->u48 = v0;
-	apThis->u54 = NiPoint2_ZERO;
+	apThis->RecoilSpring_fSpringConstant = 0x3f800000;
+	apThis->RecoilSpring_Velocity = v0;
+	apThis->RecoilDiminishSpring_Position = NiPoint2_ZERO;
 	unsigned __int64 v1 = NiPoint2_ZERO;
-	apThis->u64 = 0x3f800000;
-	apThis->u5c = v1;
-	apThis->u68 = NiPoint2_ZERO;
-	apThis->u70 = NiPoint2_ZERO;
-	apThis->u78 = NiPoint2_ZERO;
+	apThis->RecoilDiminishSpring_fSpringConstant = 0x3f800000;
+	apThis->RecoilDiminishSpring_Velocity = v1;
+	apThis->TargetRecoilRad = NiPoint2_ZERO;
+	apThis->CurrentRecoilRad = NiPoint2_ZERO;
+	apThis->PrevRecoilRad = NiPoint2_ZERO;
 	unsigned __int64 v2 = NiPoint2_ZERO;
-	apThis->u88 = arActor;
-	apThis->u80 = v2;
+	apThis->rActor = arActor;
+	apThis->PreShotAimRad = v2;
 	apThis->u90 = 0;
-	apThis->u98 = 0;
+	apThis->uiContinuousShots = 0;
 	return apThis;
 }
 
@@ -226,70 +226,70 @@ extern float fAimModelRecoilArcDegMultipleCrippledLimbMult_uValue_str, fAimModel
 extern float DEG_TO_RAD_AimModel, fAimModelRecoilRunawayExp_uValue_str, fAimModelRecoilMaxYawDeg_uValue_str;
 
 struct NiPoint2 {
-  float yaw, pitch;
+  float x, y;
 };
 struct AimModel {
-  float minConeDegrees, maxConeDegrees;
-  float coneIncrease;
-  float coneDecreasePerSec;
-  unsigned coneDecreaseDelayMs;
-  float coneSneakMultiplier, diminishSpringForce, diminishSightsMultiplier;
-  float recoilMaxDeg, recoilMinDeg, hipFireMultiplier;
-  unsigned runawayShots;
-  float arcDeg, rotationDeg;
-  float coneSightMultiplier, baseStability;
-  char recoilSpring[0x14], diminishSpring[0x14];
-  NiPoint2 targetRecoilHead;
-  NiPoint2 currentRecoilHead, previousRecoil, preShotAim;
-  Actor *actor;
-  float cone, sinceShot;
-  unsigned shots;
+  float AimModelData_fAimModelMinConeDegrees, AimModelData_fAimModelMaxConeDegrees;
+  float AimModelData_fAimModelConeIncreasePerShot;
+  float AimModelData_fAimModelConeDecreasePerSec;
+  unsigned AimModelData_uAimModelConeDecreaseDelayMs;
+  float AimModelData_fAimModelConeSneakMultiplier, AimModelData_fAimModelRecoilDiminishSpringForce, AimModelData_fAimModelRecoilDiminishSightsMult;
+  float AimModelData_fAimModelRecoilMaxDegPerShot, AimModelData_fAimModelRecoilMinDegPerShot, AimModelData_fAimModelRecoilHipMult;
+  unsigned AimModelData_uAimModelRecoilShotsForRunaway;
+  float AimModelData_fAimModelRecoilArcDeg, AimModelData_fAimModelRecoilArcRotateDeg;
+  float AimModelData_fAimModelConeIronSightsMultiplier, AimModelData_fAimModelBaseStability;
+  char RecoilSpring[0x14], RecoilDiminishSpring[0x14];
+  NiPoint2 TargetRecoilRad;
+  NiPoint2 CurrentRecoilRad, PrevRecoilRad, PreShotAimRad;
+  Actor *rActor;
+  float fFireConeSize, fLastShotDeltaMs;
+  unsigned uiContinuousShots;
   void ApplyShotRecoil();
 };
 
 void AimModel::ApplyShotRecoil() {
-  sinceShot = 0.0f;
-  unsigned uicrippledAttackCount = CombatFormulas_GetNumCrippledAttackConditions(actor);
+  fLastShotDeltaMs = 0.0f;
+  unsigned uicrippledAttackCount = CombatFormulas_GetNumCrippledAttackConditions(rActor);
   float arc = (uicrippledAttackCount > 1 ? fAimModelRecoilArcDegMultipleCrippledLimbMult_uValue_str
                : uicrippledAttackCount   ? fAimModelRecoilArcDegSingleCrippledLimbMult_uValue_str
                                  : 1.0f) *
-              arcDeg;
+              AimModelData_fAimModelRecoilArcDeg;
   float frecoilMinDeg = (uicrippledAttackCount > 1 ? fAimModelRecoilMinDegMultipleCrippledLimbMult_uValue_str
                : uicrippledAttackCount   ? fAimModelRecoilMinDegSingleCrippledLimbMult_uValue_str
                                  : 1.0f) *
-              recoilMinDeg;
+              AimModelData_fAimModelRecoilMinDegPerShot;
   float frecoilMaxDeg = (uicrippledAttackCount > 1 ? fAimModelRecoilMaxDegMultipleCrippledLimbMult_uValue_str
                 : uicrippledAttackCount   ? fAimModelRecoilMaxDegSingleCrippledLimbMult_uValue_str
                                   : 1.0f) *
-               recoilMaxDeg;
+               AimModelData_fAimModelRecoilMaxDegPerShot;
   // Choose an angle within the model arc, then rotate it into the aim frame.
   float angle =
       BSRandom_Float(-0.5f * DEG_TO_RAD_AimModel * arc, 0.5f * DEG_TO_RAD_AimModel * arc) +
-      rotationDeg * DEG_TO_RAD_AimModel;
+      AimModelData_fAimModelRecoilArcRotateDeg * DEG_TO_RAD_AimModel;
   NiPoint2 impulse = {sinf(angle), cosf(angle)};
   float fcontinuousRampScale = 1.0f - (frecoilMaxDeg > 0 ? frecoilMinDeg / frecoilMaxDeg : 1.0f);
-  float t = runawayShots ? float(shots) / float(runawayShots) : 1.0f;
+  float t = AimModelData_uAimModelRecoilShotsForRunaway ? float(uiContinuousShots) / float(AimModelData_uAimModelRecoilShotsForRunaway) : 1.0f;
   float ramp = powf(t, fAimModelRecoilRunawayExp_uValue_str);
   ramp = ramp > 1.0f ? 1.0f : ramp >= 0.0f ? ramp : 0.0f;
   float frecoilMagnitudeDeg = frecoilMinDeg + fcontinuousRampScale * frecoilMaxDeg * ramp;
 
-  if (actor->gunStateValue() != Sighted &&
-      actor->gunStateValue() != FireSighted)
-    frecoilMagnitudeDeg *= hipFireMultiplier;
-  NiPoint2 totalRecoilRad = targetRecoilHead;
+  if (rActor->gunStateValue() != Sighted &&
+      rActor->gunStateValue() != FireSighted)
+    frecoilMagnitudeDeg *= AimModelData_fAimModelRecoilHipMult;
+  NiPoint2 totalRecoilRad = TargetRecoilRad;
   float radians = frecoilMagnitudeDeg * DEG_TO_RAD_AimModel;
-  impulse.yaw *= radians;
-  impulse.pitch *= radians;
-  totalRecoilRad.yaw += impulse.yaw;
-  totalRecoilRad.pitch += impulse.pitch;
+  impulse.x *= radians;
+  impulse.y *= radians;
+  totalRecoilRad.x += impulse.x;
+  totalRecoilRad.y += impulse.y;
   float limit = fAimModelRecoilMaxYawDeg_uValue_str * DEG_TO_RAD_AimModel;
-  totalRecoilRad.yaw = totalRecoilRad.yaw > limit   ? limit
-               : totalRecoilRad.yaw >= 0.0f ? totalRecoilRad.yaw
+  totalRecoilRad.x = totalRecoilRad.x > limit   ? limit
+               : totalRecoilRad.x >= 0.0f ? totalRecoilRad.x
                                     : 0.0f;
-  targetRecoilHead = totalRecoilRad;
-  float spread = coneIncrease + cone;
-  cone = spread > 1.0f ? 1.0f : spread;
-  ++shots;
+  TargetRecoilRad = totalRecoilRad;
+  float spread = AimModelData_fAimModelConeIncreasePerShot + fFireConeSize;
+  fFireConeSize = spread > 1.0f ? 1.0f : spread;
+  ++uiContinuousShots;
 }
 }   // namespace ns_AimModel_ApplyShotRecoil
 
@@ -314,21 +314,21 @@ struct Actor {
 extern unsigned CombatFormulas_GetNumCrippledAttackConditions(const Actor *);
 
 struct AimModel {
-  float minConeDegrees, maxConeDegrees;
-  float coneIncrease;
-  float coneDecreasePerSec;
-  unsigned coneDecreaseDelayMs;
-  float coneSneakMultiplier, diminishSpringForce, diminishSightsMultiplier;
-  float recoilMaxDeg, recoilMinDeg, hipFireMultiplier;
-  unsigned runawayShots;
-  float arcDeg, rotationDeg;
-  float coneSightMultiplier, baseStability;
-  char recoilSpring[0x14], diminishSpring[0x14];
-  NiPoint2 targetRecoilHead;
-  NiPoint2 currentRecoilHead, previousRecoil, preShotAim;
-  Actor *actor;
-  float cone, sinceShot;
-  unsigned shots;
+  float AimModelData_fAimModelMinConeDegrees, AimModelData_fAimModelMaxConeDegrees;
+  float AimModelData_fAimModelConeIncreasePerShot;
+  float AimModelData_fAimModelConeDecreasePerSec;
+  unsigned AimModelData_uAimModelConeDecreaseDelayMs;
+  float AimModelData_fAimModelConeSneakMultiplier, AimModelData_fAimModelRecoilDiminishSpringForce, AimModelData_fAimModelRecoilDiminishSightsMult;
+  float AimModelData_fAimModelRecoilMaxDegPerShot, AimModelData_fAimModelRecoilMinDegPerShot, AimModelData_fAimModelRecoilHipMult;
+  unsigned AimModelData_uAimModelRecoilShotsForRunaway;
+  float AimModelData_fAimModelRecoilArcDeg, AimModelData_fAimModelRecoilArcRotateDeg;
+  float AimModelData_fAimModelConeIronSightsMultiplier, AimModelData_fAimModelBaseStability;
+  char RecoilSpring[0x14], RecoilDiminishSpring[0x14];
+  NiPoint2 TargetRecoilRad;
+  NiPoint2 CurrentRecoilRad, PrevRecoilRad, PreShotAimRad;
+  Actor *rActor;
+  float fFireConeSize, fLastShotDeltaMs;
+  unsigned uiContinuousShots;
   void AimModel_GetFireConeRadiusExtents(float &maximum, float &minimum) const;
 };
 
@@ -353,16 +353,16 @@ extern float fAimModelMinConeMultipleCrippledLimbMult_uValue_str, fAimModelMinCo
 extern float fAimModelConePerceptionCrippledLimbMult_uValue_str, fAimModelAIAccuracyConeMinExtentOffsetMax_uValue_str, fAimModelAIAccuracyConeMaxExtentOffsetMax_uValue_str, fAimModelAIAccuracyConeMinExtentOffsetMin_uValue_str,
     fAimModelAIAccuracyConeMaxExtentOffsetMin_uValue_str;
 extern float fAimModelFireConeAngleLimitMax_uValue_str, fAimModelFireConeAngleLimitMin_uValue_str;
-struct AimConditions {
+struct ActorValue {
   char conditions[0x178];
-  void *keyword;
+  void *pPERCEPTION_CONDITION;
 };
-extern AimConditions *BSTSingletonImplicit_ActorValue_QInstance();
+extern ActorValue *BSTSingletonImplicit_ActorValue_QInstance();
 extern bool CombatFormulas_IsConditionCrippled(Actor *, void *);
 extern float CombatFormulas_CalculateActorAccuracyMult(Actor *);
 struct ConeAdjustment {
-  const AimModel *model;
-  float *multiplier;
+  const AimModel *__this;
+  float *fentryPointMult;
 };
 extern void AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(void *, const ConeAdjustment &);
 
@@ -370,13 +370,13 @@ inline float toRadians(float degrees) {
   return degrees * 0.017453292519943295f;
 }
 void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) const {
-  float stance = ((actor->stanceFlags >> 11) == 1) ? coneSneakMultiplier : 1.0f;
-  unsigned uicrippledAttackCount = CombatFormulas_GetNumCrippledAttackConditions(actor);
+  float stance = ((rActor->stanceFlags >> 11) == 1) ? AimModelData_fAimModelConeSneakMultiplier : 1.0f;
+  unsigned uicrippledAttackCount = CombatFormulas_GetNumCrippledAttackConditions(rActor);
   float fironSightsMultiplier = 1.0f;
-  if (actor->gunStateValue() == Sighted ||
-      actor->gunStateValue() == FireSighted) {
-    if (actor == TESObjectREFR_pPlayerRefr) {
-      fironSightsMultiplier = coneSightMultiplier;
+  if (rActor->gunStateValue() == Sighted ||
+      rActor->gunStateValue() == FireSighted) {
+    if (rActor == TESObjectREFR_pPlayerRefr) {
+      fironSightsMultiplier = AimModelData_fAimModelConeIronSightsMultiplier;
       CameraState *state = BSTSingletonSDMBase_pinstanceS_PlayerCamera->state;
       if (state && state->id >= 8 && !(pPlayer_2->flags & 4))
         fironSightsMultiplier = fironSightsMultiplier > fAimModelPlayer3rdSightsConeMultMin_uValue_str ? fironSightsMultiplier : fAimModelPlayer3rdSightsConeMultMin_uValue_str;
@@ -386,31 +386,31 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) c
     fironSightsMultiplier *= uicrippledAttackCount > 1 ? fAimModelConeIronsightsMultipleCrippledLimbMult_uValue_str : uicrippledAttackCount ? fAimModelConeIronSightsSingleCrippledLimbMult_uValue_str : 1.0f;
   }
   float maxFactor = 1.0f, minFactor = 1.0f;
-  if (actor != TESObjectREFR_pPlayerRefr || bAimModelCrippledLimbsAffectPlayer_uValue_str) {
+  if (rActor != TESObjectREFR_pPlayerRefr || bAimModelCrippledLimbsAffectPlayer_uValue_str) {
     maxFactor *= uicrippledAttackCount > 1 ? fAimModelMinConeMultipleCrippledLimbMult_uValue_str : uicrippledAttackCount ? fAimModelMinConeSingleCrippledLimbMult_uValue_str : 1.0f;
     minFactor *= uicrippledAttackCount > 1 ? fAimModelMaxConeMultipleCrippledLimbMult_uValue_str : uicrippledAttackCount ? fAimModelMaxConeSingleCrippledLimbMult_uValue_str : 1.0f;
-    bool bperceptionCrippled = CombatFormulas_IsConditionCrippled(actor, BSTSingletonImplicit_ActorValue_QInstance()->keyword);
+    bool bperceptionCrippled = CombatFormulas_IsConditionCrippled(rActor, BSTSingletonImplicit_ActorValue_QInstance()->pPERCEPTION_CONDITION);
     maxFactor += bperceptionCrippled ? fAimModelConePerceptionCrippledLimbMult_uValue_str : 0.0f;
     minFactor += bperceptionCrippled ? fAimModelConePerceptionCrippledLimbMult_uValue_str : 0.0f;
   }
   float maxOffset = 0.0f, minOffset = 0.0f;
-  if (actor != TESObjectREFR_pPlayerRefr) {
-    float t = CombatFormulas_CalculateActorAccuracyMult(actor);
+  if (rActor != TESObjectREFR_pPlayerRefr) {
+    float t = CombatFormulas_CalculateActorAccuracyMult(rActor);
     minOffset = fAimModelAIAccuracyConeMinExtentOffsetMin_uValue_str + (fAimModelAIAccuracyConeMinExtentOffsetMax_uValue_str - fAimModelAIAccuracyConeMinExtentOffsetMin_uValue_str) * t;
     maxOffset = fAimModelAIAccuracyConeMaxExtentOffsetMin_uValue_str + (fAimModelAIAccuracyConeMaxExtentOffsetMax_uValue_str - fAimModelAIAccuracyConeMaxExtentOffsetMin_uValue_str) * t;
   }
   float fentryPointMult = 1.0f;
-  void *process = actor->pCurrentProcess;
-  if (process && actor->methods->isSet(actor, 0x86)) {
+  void *process = rActor->pCurrentProcess;
+  if (process && rActor->methods->isSet(rActor, 0x86)) {
     ConeAdjustment args = {this, &fentryPointMult};
     AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(process, args);
   }
   float scale = 0.5f * stance * fironSightsMultiplier * fentryPointMult;
-  float hi = scale * maxFactor * maxConeDegrees + maxOffset;
+  float hi = scale * maxFactor * AimModelData_fAimModelMaxConeDegrees + maxOffset;
   if (hi >= fAimModelFireConeAngleLimitMax_uValue_str)
     hi = fAimModelFireConeAngleLimitMax_uValue_str;
   arfMax = toRadians(hi);
-  float lo = scale * minFactor * minConeDegrees + minOffset;
+  float lo = scale * minFactor * AimModelData_fAimModelMinConeDegrees + minOffset;
   if (lo >= fAimModelFireConeAngleLimitMin_uValue_str)
     lo = fAimModelFireConeAngleLimitMin_uValue_str;
   arfMin = toRadians(lo);
@@ -424,7 +424,7 @@ struct Blend
     void  AimModel_GetFireConeRadiusExtents(float* to, float* from); // the two end values
 
     uint8_t unk00[0x90];
-    float   amount; // 0x90
+    float   fFireConeSize; // 0x90
 };
 
 // Interpolates between the two end values by the amount.
@@ -433,7 +433,7 @@ float Blend::AimModel_GetFireConeRadius()
     float to = 0.0f;
     float fminRadius = 0.0f;
     AimModel_GetFireConeRadiusExtents(&to, &fminRadius);
-    return (to - fminRadius) * amount + fminRadius;
+    return (to - fminRadius) * fFireConeSize + fminRadius;
 }
 
 // @f4 0x140843130  game/ai/AIProcess.h:1380
@@ -495,37 +495,37 @@ extern "C" float AimModel_lambda_f0b5c00c_helper_func_cdecl(float afAngle1, floa
 // @f4 0x140843290  game/ai/combat/AimModel.cpp:335
 namespace ns_AimModel_lambda_28bbe9e8_operator_call {
 // src: reasoned name. The actor the event is about: what it is sent to at +0x88.
-struct EventActor {
+struct AimModel {
     char unk00[0x88];
-    void* target;  // 88
+    void* rActor;  // 88
 };
 
 // src: reasoned name. A functor: the actor and the extra argument.
 struct ActorEventFunctor {
-    EventActor* actor;  // 00
-    void* extra;        // 08
+    AimModel* __this;  // 00
+    void* fentryPointMult;        // 08
 };
 
 // src: reasoned name. What the event is checked against: its owner at +0x20.
 struct OwnedLink {
     char unk00[0x20];
-    EventActor* owner;  // 20
+    AimModel* owner;  // 20
 };
 
 // src: reasoned name. The item visited: its link at +0x20.
-struct LinkedItem {
+struct EquippedWeapon {
     char unk00[0x20];
-    OwnedLink* link;  // 20
+    OwnedLink* spData;  // 20
 };
 
-void BGSEntryPoint_HandleEntryPoint(uint32_t event, void* target, LinkedItem* item, void* extra);  // sends the event
+void BGSEntryPoint_HandleEntryPoint(uint32_t event, void* target, EquippedWeapon* item, void* extra);  // sends the event
 
 // src: reasoned name (one instance of a visitor template). For an item owned by the actor, sends event 0x86 and
 // stops (0); otherwise asks for the next item.
-uint32_t AimModel_lambda_28bbe9e8_operator_call(ActorEventFunctor* functor, LinkedItem* arWeapon)
+uint32_t AimModel_lambda_28bbe9e8_operator_call(ActorEventFunctor* functor, EquippedWeapon* arWeapon)
 {
-    if (arWeapon->link->owner == functor->actor) {
-        BGSEntryPoint_HandleEntryPoint(0x86, functor->actor->target, arWeapon, functor->extra);
+    if (arWeapon->spData->owner == functor->__this) {
+        BGSEntryPoint_HandleEntryPoint(0x86, functor->__this->rActor, arWeapon, functor->fentryPointMult);
         return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -677,43 +677,43 @@ uint32_t AimModel_lambda_b6543f91_operator_call(VisitedItem* const* const& holde
 // @f4 0x1408435c0  game/ai/AIProcess.h:1453
 namespace ns_AimModel_lambda_2024637e_operator_call {
 // src: reasoned name. The target whose handler is at +0x88.
-struct HandledTarget {
+struct AimModel {
     char unk00[0x88];
-    void* handler;  // 88
+    void* rActor;  // 88
 };
 
 // src: reasoned name. What the event refers to: its owner at +0x20.
 struct OwnedRef {
     char unk00[0x20];
-    HandledTarget* owner;  // 20
+    AimModel* owner;  // 20
 };
 
 // src: reasoned name. An event with its reference at +0x20.
-struct RefEvent {
+struct EquippedItem {
     char unk00[0x20];
-    OwnedRef* ref;  // 20
+    OwnedRef* spData;  // 20
 };
 
 // src: reasoned name. The target to match and an extra value.
 struct TargetAndExtra {
-    HandledTarget* target;  // 00
-    void* extra;            // 08
+    AimModel* __this;  // 00
+    void* fentryPointMult;            // 08
 };
 
 // src: reasoned name. A functor holding the target and extra.
 struct TargetEventFunctor {
-    TargetAndExtra* context;  // 00
+    TargetAndExtra* arFunctor;  // 00
 };
 
-void BGSEntryPoint_HandleEntryPoint(uint32_t event, void* target, RefEvent* subject, void* extra);  // sends the event
+void BGSEntryPoint_HandleEntryPoint(uint32_t event, void* target, EquippedItem* subject, void* extra);  // sends the event
 
 // src: reasoned name (one instance of a visitor template). Sends event 0x86 to the target's handler when the event
 // belongs to it and stops; otherwise asks for the next one.
-uint32_t AimModel_lambda_2024637e_operator_call(TargetEventFunctor* functor, RefEvent* arEquippedItem)
+uint32_t AimModel_lambda_2024637e_operator_call(TargetEventFunctor* functor, EquippedItem* arEquippedItem)
 {
-    TargetAndExtra* context = functor->context;
-    if (arEquippedItem->ref->owner == context->target) {
-        BGSEntryPoint_HandleEntryPoint(0x86, context->target->handler, arEquippedItem, context->extra);
+    TargetAndExtra* context = functor->arFunctor;
+    if (arEquippedItem->spData->owner == context->__this) {
+        BGSEntryPoint_HandleEntryPoint(0x86, context->__this->rActor, arEquippedItem, context->fentryPointMult);
         return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -743,22 +743,22 @@ int AimModel_lambda_87045905_operator_call(TypeMatcher* matcher, Form** arEquipp
 
 // @f4 0x140843690  game/ai/AIProcess.h:1441
 namespace ns_AimModel_lambda_40d6f3c0_operator_call {
-struct Inner { char pad[0x88]; void* field88; };
-struct Pair { Inner* first; void* second; };
-struct Mid { char pad[0x20]; Inner* inner; };
-struct Obj { char pad[0x1a]; uint8_t flag; };
-struct Event { Obj* obj; char pad[0x18]; Mid* mid; };
-struct Ctx { uint8_t* flag; Pair** pairs; };
+struct AimModel { char pad[0x88]; void* rActor; };
+struct Pair { AimModel* __this; void* fentryPointMult; };
+struct Mid { char pad[0x20]; AimModel* inner; };
+struct TESForm { char pad[0x1a]; uint8_t cFormType; };
+struct EquippedItem { TESForm* Item_pObject; char pad[0x18]; Mid* spData; };
+struct Ctx { uint8_t* aeFormType; Pair** arFunctor; };
 
-void BGSEntryPoint_HandleEntryPoint(uint32_t code, void* a, Event* event, void* b);
+void BGSEntryPoint_HandleEntryPoint(uint32_t code, void* a, EquippedItem* event, void* b);
 
-int AimModel_lambda_40d6f3c0_operator_call(Ctx* ctx, Event* arEquippedItem)
+int AimModel_lambda_40d6f3c0_operator_call(Ctx* ctx, EquippedItem* arEquippedItem)
 {
-    if (arEquippedItem->obj->flag == *ctx->flag) {
-        Pair* pair = *ctx->pairs;
+    if (arEquippedItem->Item_pObject->cFormType == *ctx->aeFormType) {
+        Pair* pair = *ctx->arFunctor;
         int result = 1;
-        if (arEquippedItem->mid->inner == pair->first) {
-            BGSEntryPoint_HandleEntryPoint(0x86, pair->first->field88, arEquippedItem, pair->second);
+        if (arEquippedItem->spData->inner == pair->__this) {
+            BGSEntryPoint_HandleEntryPoint(0x86, pair->__this->rActor, arEquippedItem, pair->fentryPointMult);
             result = 0;
         }
         return result;
@@ -769,11 +769,11 @@ int AimModel_lambda_40d6f3c0_operator_call(Ctx* ctx, Event* arEquippedItem)
 
 // @f4 0x1408436f0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float {
-struct Pair
+struct BSTTuple_float_float
 {
-    Pair(float a, float b) : x(a), y(b) {}
+    BSTTuple_float_float(float a, float b) : First(a), Second(b) {}
 
-    float x, y;
+    float First, Second;
 };
 
 class ScrapHeap;
@@ -781,7 +781,7 @@ class BSScrapArrayAllocator
 {
 public:
     ScrapHeap* heap;                 // 0x00
-    Pair* data;       // 0x08
+    BSTTuple_float_float* data;       // 0x08
     uint32_t capacity;          // 0x10
 };
 
@@ -795,9 +795,9 @@ public:
 uint32_t BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float(ScrapArray* array, float aP0, float aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    uint32_t index = array->base.AddUninitialized(functor, array->capacity, sizeof(Pair));
+    uint32_t index = array->base.AddUninitialized(functor, array->capacity, sizeof(BSTTuple_float_float));
     if (index != 0xffffffff)
-        new (&array->data[index]) Pair(aP0, aP1);
+        new (&array->data[index]) BSTTuple_float_float(aP0, aP1);
     return index;
 }
 }   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Add_float_float
@@ -874,7 +874,7 @@ struct EquippedItem
     TESForm* pObject;
     TBO_InstanceData* spInstanceData;
     const BGSEquipSlot* pEquipSlot;
-    unsigned int uiEquipIndex;
+    unsigned int EquipIndex;
     EquippedItemData* spData;
 };
 
@@ -1083,23 +1083,23 @@ void BSTTupleFloatFloatArrayScrap::BSScrapArray_BSTTuple_float_float_dtor()
 
 // @f4 0x140843ae0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_BSTTuple_float_float_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_BSTTuple_float_float_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor()
+void BSTArray_BSTTuple_float_float_BSScrapArrayAllocator::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }

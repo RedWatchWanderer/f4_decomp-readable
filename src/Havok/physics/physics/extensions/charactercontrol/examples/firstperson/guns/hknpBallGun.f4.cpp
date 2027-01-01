@@ -686,9 +686,9 @@ public:
   hkArray<hknpFirstPersonGunBulletListener *> m_listeners;
   unsigned m_collisionFilterInfo;
   struct SweepSphereOut {
-    hkVector4f m_position, m_normal;
+    hkVector4f m_position, m_contactPoint_m_separatingNormal;
     unsigned m_shapeKey;
-    hknpBodyId m_bodyId;
+    hknpBodyId m_body;
   };
   static hkResult sweepSphere(const hknpWorld *, const hkVector4f &, float, const hkVector4f &,
                               SweepSphereOut &, unsigned);

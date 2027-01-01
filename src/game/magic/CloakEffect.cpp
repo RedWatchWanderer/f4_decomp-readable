@@ -44,7 +44,7 @@ namespace ns_CloakEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -56,11 +56,11 @@ bool CloakEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -160,12 +160,12 @@ public:
     void FindTargets(float elapsed);   // looks for targets
 
     unsigned char unknown010[0x88];
-    ULONGLONG nextCheckTick;   // 098
+    ULONGLONG uiNextTargetCheck;   // 098
 };
 
 void CloakEffect::Update(float afSecondsElapsed)
 {
-    if (GetTickCount64() >= nextCheckTick)
+    if (GetTickCount64() >= uiNextTargetCheck)
         FindTargets(afSecondsElapsed);
 }
 }   // namespace ns_CloakEffect_Update
@@ -239,7 +239,7 @@ namespace ns_CloakEffect_lambda_77f1fb54_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -251,11 +251,11 @@ bool CloakEffect_lambda_77f1fb54_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -539,18 +539,18 @@ struct ContainedItem {
 
 struct ItemContainer {
     uint8_t field_000[8];
-    ContainedItem** items;
+    ContainedItem** pBuffer;
     uint8_t field_010[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 void BSScrapArrayAllocator_Deallocate(ItemContainer* container);
 
 void BSTArray_NiPointer_Actor_BSScrapArrayAllocator_Clear(ItemContainer* container, bool releaseContainer) {
-    if (container->items != nullptr) {
-        if (container->count != 0) {
-            ContainedItem** item = container->items;
-            for (uint64_t remaining = container->count; remaining != 0; --remaining, ++item) {
+    if (container->pBuffer != nullptr) {
+        if (container->iSize != 0) {
+            ContainedItem** item = container->pBuffer;
+            for (uint64_t remaining = container->iSize; remaining != 0; --remaining, ++item) {
                 ContainedItem* contained = *item;
                 if (contained != nullptr) {
                     RefCountedObject* ref = &contained->ref;
@@ -564,7 +564,7 @@ void BSTArray_NiPointer_Actor_BSScrapArrayAllocator_Clear(ItemContainer* contain
         if (releaseContainer) {
             BSScrapArrayAllocator_Deallocate(container);
         }
-        container->count = 0;
+        container->iSize = 0;
     }
 }
 
@@ -580,9 +580,9 @@ namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_DestructItems {
 class BSScrapArrayAllocator
 {
 public:
-    ScrapHeap* pAllocator;        // 00
+    ScrapHeap* pScrapHeap;        // 00
     void* pBuffer;           // 08
-    unsigned int uiBufferSize;   // 10
+    unsigned int uiAllocSize;   // 10
 };
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)

@@ -56,7 +56,7 @@ class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution *);
 class BSPathingSolution {
 public:
-  long refCount;
+  long uiRefCount;
   void Destroy() {
     BSPathingSolution_dtor(this);
     MemoryManager::Instance().Deallocate(this, false);
@@ -70,12 +70,12 @@ public:
   CombatPathingSolution(const CombatPathingSolution &other)
       : spPath(other.spPath) {
     if (other.spPath)
-      _InterlockedIncrement(&other.spPath->refCount);
+      _InterlockedIncrement(&other.spPath->uiRefCount);
     fPosition = other.fPosition;
   }
   ~CombatPathingSolution() {
     BSPathingSolution *path = spPath;
-    if (path && !_InterlockedDecrement(&path->refCount))
+    if (path && !_InterlockedDecrement(&path->uiRefCount))
       path->Destroy();
   }
 };
@@ -115,7 +115,7 @@ public:
 class CombatPathingRequest {
 public:
   virtual ~CombatPathingRequest();
-  long refCount;
+  long uiRefCount;
 };
 class CombatPathingSearchPolicyStandard {
 public:
@@ -132,7 +132,7 @@ public:
   CombatRequestOwner() : spRequest(0) {}
   ~CombatRequestOwner() {
     CombatPathingRequest *request = spRequest;
-    if (request && !_InterlockedDecrement(&request->refCount))
+    if (request && !_InterlockedDecrement(&request->uiRefCount))
       delete request;
   }
 };

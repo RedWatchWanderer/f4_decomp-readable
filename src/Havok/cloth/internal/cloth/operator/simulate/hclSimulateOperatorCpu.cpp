@@ -17,20 +17,20 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    int m18; // +0x18
+    int m_type; // +0x18
     uint8_t pad1c[0x4];
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
+    int m_simClothIndex; // +0x20
+    int m_subSteps; // +0x24
+    int m_numberOfSolveIterations; // +0x28
     uint8_t pad2c[0x4];
-    void* m30; // +0x30
-    int m38; // +0x38
-    unsigned int m3c; // +0x3c
-    unsigned char m40; // +0x40
+    void* m_constraintExecution_m_data; // +0x30
+    int m_constraintExecution_m_size; // +0x38
+    unsigned int m_constraintExecution_m_capacityAndFlags; // +0x3c
+    unsigned char m_adaptConstraintStiffness; // +0x40
 };
 
 extern unsigned char hclOperator_vftable[];
@@ -40,18 +40,18 @@ void hkStringPtr_operator_assign_char(void*, const char*);
 
 void* hclSimulateOperator_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclOperator_vftable;
     hkStringPtr_ctor_char(&apArg1->m10, 0);
-    apArg1->m18 = 1;
-    apArg1->m24 = 1;
-    (&apArg1->m28)[0] = 2;
+    apArg1->m_type = 1;
+    apArg1->m_subSteps = 1;
+    (&apArg1->m_numberOfSolveIterations)[0] = 2;
     apArg1->m0 = hclSimulateOperator_vftable;
-    apArg1->m20 = 0;
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
-    (&apArg1->m3c)[0] = 0x80000000;
-    apArg1->m40 = 0;
+    apArg1->m_simClothIndex = 0;
+    apArg1->m_constraintExecution_m_data = 0;
+    apArg1->m_constraintExecution_m_size = 0;
+    (&apArg1->m_constraintExecution_m_capacityAndFlags)[0] = 0x80000000;
+    apArg1->m_adaptConstraintStiffness = 0;
     hkStringPtr_operator_assign_char(&apArg1->m10, "Simulate");
     return apArg1;
 }
@@ -79,7 +79,7 @@ struct BoolResult {
 
 struct Info {
     uint8_t unk00[0x10];
-    int32_t type;
+    int32_t m_type;
     uint8_t unk14[4];
     uint16_t size;
 };
@@ -91,7 +91,7 @@ struct hclCollidable {
 
 static inline bool isOverLimit(const Info* info)
 {
-    return info->type == 5 && info->size > 0x20;
+    return info->m_type == 5 && info->size > 0x20;
 }
 
 struct hclConstraintSet {
@@ -112,7 +112,7 @@ struct hclSimClothData {
 struct hclSimClothInstance {
     uint8_t unk00[0x10];
     hclSimClothData* m_simClothData;
-    uint8_t deleteThisReferencedObject[8];
+    uint8_t m_particlePositions_m_data[8];
     int32_t m_particlePositions_m_size;
     uint8_t unk24[0xac];
     hclCollidable** m_instanceCollidables_m_data;
@@ -261,16 +261,16 @@ public:
 	uint8_t          unk00[0x20];
 	int32_t          m_simClothIndex;     // 20
 	uint8_t          unk24[0xC];
-	hkArray<int32_t> m_operatorIndices;   // 30
+	hkArray<int32_t> m_constraintExecution;   // 30
 };
 
 void hclSimulateOperator::hclSimulateOperator_getBufferUsage(hclBufferUsageTracker& tracker)
 {
 	int32_t simIndex = m_simClothIndex;
 	const hclSimClothData* simCloth = tracker.getClothData()->m_simClothDatas.m_data[simIndex];
-	if (m_operatorIndices.m_size > 0) {
-		for (int32_t i = 0; i < m_operatorIndices.m_size; ++i) {
-			int32_t index = m_operatorIndices.m_data[i];
+	if (m_constraintExecution.m_size > 0) {
+		for (int32_t i = 0; i < m_constraintExecution.m_size; ++i) {
+			int32_t index = m_constraintExecution.m_data[i];
 			if (index >= 0)
 				simCloth->m_operators.m_data[index]->updateBufferUsage(tracker);
 		}
@@ -446,7 +446,7 @@ struct hclSimulateOperator {
 
 struct OverridableSimulationInfo {
     uint8_t unk00[0x1c];
-    uint8_t flag;
+    uint8_t m_pinchDetectionEnabled;
 };
 
 struct Dims {
@@ -463,7 +463,7 @@ uint32_t hclSimulateOperator_getOperatorTempMemorySize(const hclSimulateOperator
     hclSimClothInstance* node = clothInstance->m_simClothInstances_m_data[owner->m_simClothIndex];
     Dims* dims = (Dims*)node->m_simClothData;
 
-    if (hclSimClothInstance_getSimulationInfo(node)->flag != 0 && hclSimClothInstance_isPinchDetectionRequired(node))
+    if (hclSimClothInstance_getSimulationInfo(node)->m_pinchDetectionEnabled != 0 && hclSimClothInstance_isPinchDetectionRequired(node))
     {
         uint32_t count = (uint32_t)(uint16_t)(dims->b - dims->a) + 1;
         uint32_t a = (count * 3) << 4;
@@ -529,7 +529,7 @@ public:
     virtual unsigned int _prepareOperatorTempMemory(const hclClothInstance* clothInstance, void* operatorBuffer) const;
 
     hkStringPtr m_name;
-    hkUint32 m_operatorID;
+    hkUint32 m_type;
     hkUint32 unk1C;
     hkUint32 m_simClothIndex;
     hkUint32 m_subSteps;
@@ -822,11 +822,11 @@ struct hclConstraintSet
 struct hclSimClothData
 {
     uint64_t m_unk00[23];
-    hclConstraintSet** m_constraintSets;
-    int m_numConstraintSets;
+    hclConstraintSet** m_staticConstraintSets_m_data;
+    int m_staticConstraintSets_m_size;
     uint32_t m_unkC4[29];
-    bool m_releaseStuckParticles;
-    float m_stretchFactor;
+    bool m_landscapeCollisionData_m_enableStuckParticleDetection;
+    float m_landscapeCollisionData_m_stuckParticlesStretchFactorSq;
 };
 
 class hclSimClothInstance
@@ -850,14 +850,14 @@ public:
 // src: PC_PDB_2019 0x141ebf660
 void hclSimulateOperator::_releaseStuckParticlesCpu(hclSimClothInstance* simClothInstance, hkVector4f* contactPlanes) const
 {
-    if (simClothInstance->m_simClothData->m_releaseStuckParticles)
+    if (simClothInstance->m_simClothData->m_landscapeCollisionData_m_enableStuckParticleDetection)
     {
         hkSimdFloat32 stretchFactorSquared;
-        stretchFactorSquared.m_quad = _mm_set1_ps(simClothInstance->m_simClothData->m_stretchFactor);
+        stretchFactorSquared.m_quad = _mm_set1_ps(simClothInstance->m_simClothData->m_landscapeCollisionData_m_stuckParticlesStretchFactorSq);
 
-        for (int i = 0; i < simClothInstance->m_simClothData->m_numConstraintSets; ++i)
+        for (int i = 0; i < simClothInstance->m_simClothData->m_staticConstraintSets_m_size; ++i)
         {
-            const hclConstraintSet* constraintSet = simClothInstance->m_simClothData->m_constraintSets[i];
+            const hclConstraintSet* constraintSet = simClothInstance->m_simClothData->m_staticConstraintSets_m_data[i];
             switch (constraintSet->m_type)
             {
             case HCL_CONSTRAINTSET_STANDARD_LINK:
@@ -1167,7 +1167,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
 
 struct hkLifoAllocator {
     uint64_t unk00[2];
-    int32_t m_maxAllocSize;
+    int32_t m_slabSize;
     uint32_t pad14;
     uint8_t* m_cur;
     uint8_t* m_end;
@@ -1184,7 +1184,7 @@ ParticleInterpolation* hkAllocateStack_hclSimulateOperator_ParticleInterpolation
     int bytes = ((n * (int)sizeof(ParticleInterpolation)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+    if (bytes <= r->m_stack.m_slabSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
         return (ParticleInterpolation*)cur;
     }
@@ -1317,14 +1317,14 @@ public:
     hkLocalBuffer(int numElements, const char* what);
     ~hkLocalBuffer();
 
-    T* m_p;
+    T* m_data;
     int m_size;
 };
 
 template <>
 hkLocalBuffer<hclSimulateOperator::ParticleInterpolation>::hkLocalBuffer(int numElements, const char* what)
 {
-    m_p = hkAllocateStackInline<hclSimulateOperator::ParticleInterpolation>(numElements);
+    m_data = hkAllocateStackInline<hclSimulateOperator::ParticleInterpolation>(numElements);
     m_size = numElements;
 }
 }   // namespace ns_hkLocalBuffer_hclSimulateOperator_ParticleInterpolation_ctor
@@ -1417,14 +1417,14 @@ public:
     hkLocalBuffer(int numElements, const char* what);
     ~hkLocalBuffer();
 
-    T* m_p;
+    T* m_data;
     int m_size;
 };
 
 template <>
 hkLocalBuffer<hclSimulateOperator::ParticleInterpolation>::~hkLocalBuffer()
 {
-    hkDeallocateStackInline(m_p, m_size);
+    hkDeallocateStackInline(m_data, m_size);
 }
 }   // namespace ns_hkLocalBuffer_hclSimulateOperator_ParticleInterpolation_dtor
 

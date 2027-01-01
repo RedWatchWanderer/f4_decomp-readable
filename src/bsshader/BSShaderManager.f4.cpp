@@ -52,9 +52,9 @@ static inline void Assign(NiRefObject*& slot, NiRefObject* const& value)
 
 struct ShaderStream {
     void* file;
-    void* buffer;
-    bool open;
-    const char* name;
+    void* spStream;
+    bool bValid;
+    const char* FileName;
 };
 
 extern bool BSShaderManager_bInitialized;

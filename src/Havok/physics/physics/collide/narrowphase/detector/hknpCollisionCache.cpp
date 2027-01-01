@@ -180,7 +180,7 @@ namespace hkBlockStreamBase
 
         hkUint16 m_numElements;
         hkUint16 m_bytesUsed;
-        hkUint32 unk04;
+        hkUint32 m_blockIndexInStream;
         Block* m_next;
         void* m_allocator;
         hkUint32 unk18;
@@ -237,7 +237,7 @@ struct hknpCollisionCache
     hkUint32 m_bodyB;
     hkUint8 m_type;
     hkUint8 m_sizeDiv16;
-    hkUint16 unk0A;
+    hkUint16 m_scratch;
     hkUint32 unk0C;
 };
 
@@ -265,7 +265,7 @@ hknpCollisionShapeKeyArrayCache* hknpCollisionShapeKeyArrayCache::construct(unsi
     int clampedNumKeys = hkMath::min2(numKeys, 502);
     cache->m_type = hknpCollisionCacheType::SHAPE_KEY_ARRAY;
     cache->unk0C = 0;
-    cache->unk0A = 0;
+    cache->m_scratch = 0;
     cache->m_sizeDiv16 = static_cast<hkUint8>(static_cast<hkUint32>(numBytes) >> 4);
     cache->m_numKeys = clampedNumKeys;
     cache->m_capacity = clampedNumKeys;

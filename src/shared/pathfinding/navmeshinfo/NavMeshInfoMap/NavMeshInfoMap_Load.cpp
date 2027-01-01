@@ -8,7 +8,7 @@
 class TESFile {
 public:
     char fileState[0x2b8];
-    unsigned uiChunkSize;
+    unsigned m_actualChunkSize;
 };
 
 extern unsigned char TESFile_GetTESForm(TESFile*);
@@ -55,7 +55,7 @@ struct MemoryContextScope {
 
 struct BSNavmesh {
     virtual ~BSNavmesh();
-    long refCount;
+    long uiRefCount;
 };
 
 
@@ -67,15 +67,15 @@ struct MeshReference {
     void Set(NavMesh* mesh) {
         if (ptr != mesh) {
             if (mesh)
-                _InterlockedIncrement(&mesh->refCount);
+                _InterlockedIncrement(&mesh->uiRefCount);
             NavMesh* old = ptr;
             ptr = mesh;
-            if (old && !_InterlockedDecrement(&old->refCount))
+            if (old && !_InterlockedDecrement(&old->uiRefCount))
                 delete old;
         }
     }
     ~MeshReference() {
-        if (ptr && !_InterlockedDecrement(&ptr->refCount))
+        if (ptr && !_InterlockedDecrement(&ptr->uiRefCount))
             delete ptr;
     }
 };
@@ -159,7 +159,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile) {
         switch (TESFile_GetTESChunk(apFile)) {
         case 'IMVN': {
             NavMeshInfo* pnewInfo = new NavMeshInfo;
-            unsigned size = apFile->uiChunkSize;
+            unsigned size = apFile->m_actualChunkSize;
             MemoryManager::AutoScrapBuffer autoBuffer(size, 8);
             char* buffer = static_cast<char*>(autoBuffer.pPtr);
             TESFile_GetChunkData_uint(apFile, buffer, size);
@@ -186,9 +186,9 @@ bool NavMeshInfoMap::Load(TESFile* apFile) {
             break;
         case 'DIDE': {
             MemoryContextScope editor(98);
-            MemoryManager::AutoScrapBuffer autoBuffer(apFile->uiChunkSize, 8);
+            MemoryManager::AutoScrapBuffer autoBuffer(apFile->m_actualChunkSize, 8);
             char* buffer = static_cast<char*>(autoBuffer.pPtr);
-            TESFile_GetChunkData_uint(apFile, buffer, apFile->uiChunkSize);
+            TESFile_GetChunkData_uint(apFile, buffer, apFile->m_actualChunkSize);
             SetFormEditorID(buffer);
             break;
         }
@@ -209,7 +209,7 @@ bool NavMeshInfoMap::Load(TESFile* apFile) {
                 bUpdateAll = true;
             break;
         case 'PPVN': {
-            unsigned size = apFile->uiChunkSize;
+            unsigned size = apFile->m_actualChunkSize;
             MemoryManager::AutoScrapBuffer autoBuffer(size, 8);
             char* buffer = static_cast<char*>(autoBuffer.pPtr);
             TESFile_GetChunkData_uint(apFile, buffer, size);

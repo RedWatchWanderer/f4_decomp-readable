@@ -123,7 +123,7 @@ class AIProcess {
 public:
   enum HEAD_TRACK_TYPE {};
   char processData[0x20];
-  TESPackage *pCurrentPackage;
+  TESPackage *CurrentPackage_pPackage;
   bool IsPCapLineFired() const throw();
   HEAD_TRACK_TYPE GetCurrentHeadTrackType() const throw();
   ObjectRefHandle GetCurrentHeadTrackTarget() const throw();
@@ -136,7 +136,7 @@ public:
   char actorComponents[0x128 - sizeof(TESObjectREFR)];
   ActorState state;
   char actorData[0x300 - 0x138];
-  AIProcess *currentProcess;
+  AIProcess *pCurrentProcess;
   char processData[0x418 - 0x308];
   TESRace *pRace;
   char raceFlags[0x43c - 0x420];
@@ -194,25 +194,25 @@ NiPointer<T>::NiPointer(const H &handle) : m_pObject(0) {
 bool Actor::ShouldRotateToTrack() throw() {
   if (!HasBit(state.stateFlags, ActorState::HeadTrackRotation))
     return false;
-  if (AIProcess_GetSkipVoiceEndIdleStop(currentProcess) || !currentProcess->IsPCapLineFired() ||
+  if (AIProcess_GetSkipVoiceEndIdleStop(pCurrentProcess) || !pCurrentProcess->IsPCapLineFired() ||
       this == TESObjectREFR_pPlayerRefr)
     return false;
   if (Methods().GetCurrentScene(this) && !HasBit(uiFlags, 22) &&
-      currentProcess->GetCurrentHeadTrackType() != 5)
+      pCurrentProcess->GetCurrentHeadTrackType() != 5)
     return false;
   if (!Methods().Get3D(this) || HasBit(pRace->iFlags, 12) ||
       state.methods->DoGetSitSleepState(&state) ||
-      !currentProcess->GetCurrentHeadTrackTarget().value)
+      !pCurrentProcess->GetCurrentHeadTrackTarget().value)
     return false;
-  if (NiPointer<TESObjectREFR>(currentProcess->GetCurrentHeadTrackTarget())
+  if (NiPointer<TESObjectREFR>(pCurrentProcess->GetCurrentHeadTrackTarget())
           .m_pObject == this)
     return false;
   if (GetCurrentActorMover()->IsPathing())
     return false;
   if (Methods().IsInCombat(this))
     return false;
-  NiPointer<TESObjectREFR> spref(currentProcess->GetCurrentHeadTrackTarget());
-  if (currentProcess->GetCurrentHeadTrackType()) {
+  NiPointer<TESObjectREFR> spref(pCurrentProcess->GetCurrentHeadTrackTarget());
+  if (pCurrentProcess->GetCurrentHeadTrackType()) {
     TESObjectREFR *target = spref.m_pObject;
     NiAVObject *phead =
         ActorUtils::GetBodyPart3D(*this, BGSBodyPartDefs::Head, false, false);
@@ -231,14 +231,14 @@ bool Actor::ShouldRotateToTrack() throw() {
         RequestDetectionLevel(pPlayer_2,
                               static_cast<DETECTION_PRIORITY>(3)) <= 0)
       return false;
-    TESPackage *package = currentProcess->pCurrentPackage;
+    TESPackage *package = pCurrentProcess->CurrentPackage_pPackage;
     if (package) {
       switch (package->cPackType) {
 
       case 6:
       case 13:
       case 14: {
-        if (currentProcess
+        if (pCurrentProcess
                 ->GetCurrentHeadTrackTarget(
                     static_cast<AIProcess::HEAD_TRACK_TYPE>(5))
                 .value)
@@ -266,7 +266,7 @@ bool Actor::ShouldRotateToTrack() throw() {
       case 0:
       case 2:
       case 5:
-        if (currentProcess && GetMoving())
+        if (pCurrentProcess && GetMoving())
           return false;
         break;
       }

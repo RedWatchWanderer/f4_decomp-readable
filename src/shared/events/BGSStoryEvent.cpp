@@ -54,7 +54,7 @@ struct Base {
 };
 
 struct BGSStoryEvent : Base {
-  uint8_t data[0x30];
+  uint8_t MemberArray[0x30];
 };
 
 BGSStoryEvent *BGSStoryEvent_ctor_2(BGSStoryEvent *output, const BGSStoryEvent& arEvent) {
@@ -63,8 +63,8 @@ BGSStoryEvent *BGSStoryEvent_ctor_2(BGSStoryEvent *output, const BGSStoryEvent& 
       arEvent.second;
   output->first = arEvent.first;
   output->second = arEvent.second;
-  memcpy_s(output->data, sizeof(output->data), arEvent.data,
-           sizeof(arEvent.data));
+  memcpy_s(output->MemberArray, sizeof(output->MemberArray), arEvent.MemberArray,
+           sizeof(arEvent.MemberArray));
   return output;
 }
 }   // namespace ns_BGSStoryEvent_ctor_2
@@ -173,14 +173,14 @@ extern volatile long BGSStoryEvent_uiNextID; // the last id handed out
 struct BGSStoryEvent_AssignNextID_Id
 {
     int32_t BGSStoryEvent_AssignNextID();
-    int32_t value;
+    int32_t uiID;
 };
 
 int32_t BGSStoryEvent_AssignNextID_Id::BGSStoryEvent_AssignNextID()
 {
-    if (value == -1)
-        value = _InterlockedIncrement(&BGSStoryEvent_uiNextID);
-    return value;
+    if (uiID == -1)
+        uiID = _InterlockedIncrement(&BGSStoryEvent_uiNextID);
+    return uiID;
 }
 
 // @f4 0x1407ec760  shared/events/BGSStoryEvent.cpp:233
@@ -228,13 +228,13 @@ inline ActorPointer LookupActor(const ActorHandle& h)
 }
 
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
-struct ObjectRefHandle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ObjectRefHandle& handle, TESObjectREFR*& ref);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle_TESObjectREFR& handle, TESObjectREFR*& ref);
 
 // src: reasoned name (counted reference pointer returned by a handle lookup)
 struct RefPointer
@@ -243,9 +243,9 @@ struct RefPointer
 };
 
 // src: reasoned name (resolves a reference handle to a counted pointer)
-inline RefPointer LookupRef(const ObjectRefHandle& h)
+inline RefPointer LookupRef(const BSPointerHandle_TESObjectREFR& h)
 {
-    ObjectRefHandle handle = h;
+    BSPointerHandle_TESObjectREFR handle = h;
     RefPointer ref;
     ref.m_pointer = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref.m_pointer);
@@ -279,20 +279,20 @@ public:
     template <class T>
     void WriteValue(T value)
     {
-        const uint32_t size = m_size + sizeof(T);
-        if (size > m_capacity)
+        const uint32_t size = iBufferPosition + sizeof(T);
+        if (size > iBufferSize)
             ExpandBuffer(size);
-        *(T*)(m_buffer + m_size) = value;
-        m_size = size;
+        *(T*)(Buffer + iBufferPosition) = value;
+        iBufferPosition = size;
     }
 
 protected:
     void ExpandBuffer(uint32_t size);
 
 public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 
 // src: symbol map (BSTArray<T, BSTArrayHeapAllocator>)
@@ -320,7 +320,7 @@ public:
     };
 
     uint32_t uiUniqueID;                // 00
-    BSTArray<Member>* pMembers;         // 08
+    BSTArray<Member>* pMemberArray;         // 08
 };
 
 class BGSStoryEventManager;
@@ -351,16 +351,16 @@ void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     apSaveGameBuffer->Write(uiID);
     uint32_t uiuniqueID = event->uiUniqueID;
     apSaveGameBuffer->Write(uiuniqueID);
-    uint32_t uimemberCount = event->pMembers->size;
+    uint32_t uimemberCount = event->pMemberArray->size;
     apSaveGameBuffer->Write(uimemberCount);
     const uint32_t& count = uimemberCount;
     for (uint32_t i = 0; i < count; ++i) {
-        BGSRegisteredStoryEvent::MEMBER_TYPE etype = (*event->pMembers)[i].eType;
+        BGSRegisteredStoryEvent::MEMBER_TYPE etype = (*event->pMemberArray)[i].eType;
         apSaveGameBuffer->SaveDataEndian(&etype, 4, 4, 0);
         switch (etype) {
         case 0: {
-            ObjectRefHandle handle;
-            handle.m_handle = (uint32_t)MemberArray[i];
+            BSPointerHandle_TESObjectREFR handle;
+            handle.iBits = (uint32_t)MemberArray[i];
             RefPointer ref = LookupRef(handle);
             apSaveGameBuffer->SaveFormID(ref.m_pointer, 0);
             if (ref.m_pointer)
@@ -396,11 +396,11 @@ public:
 	virtual ~TESForm();
 	static TESForm* GetFormByNumericID(uint32_t formID);
 
-	TESFileArray* sourceFiles;
-	uint32_t formFlags;
-	uint32_t formID;
-	uint16_t inGameFormFlags;
-	uint8_t formType;
+	TESFileArray* SourceFiles;
+	uint32_t iFormFlags;
+	uint32_t iFormID;
+	uint16_t sInGameFormFlags;
+	uint8_t cFormType;
 };
 
 
@@ -502,19 +502,19 @@ class BGSStoryEvent
 public:
 	void LoadGame(BGSLoadGameBuffer* buffer);
 
-	uint32_t eventID;
-	uint32_t eventIndex;
+	uint32_t uiID;
+	uint32_t uiIndex;
 	uint64_t memberData[8];
 };
 
 // src: PC_PDB_2019 0x1407ec940
 void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
-	apLoadGameBuffer->LoadDataEndian(&eventID, 4, 4);
+	apLoadGameBuffer->LoadDataEndian(&uiID, 4, 4);
 	uint32_t uiuniqueID = 0;
 	apLoadGameBuffer->LoadDataEndian(&uiuniqueID, 4, 4);
 	uint32_t index = BGSStoryEventManager::QInstance().GetEventIndex(uiuniqueID);
-	eventIndex = index;
+	uiIndex = index;
 	const BGSRegisteredStoryEvent* registered = BGSStoryEventManager::QInstance().GetEventData(index);
 	uint32_t uimemberCount = 0;
 	apLoadGameBuffer->LoadDataEndian(&uimemberCount, 4, 4);
@@ -576,26 +576,26 @@ extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance(void* self)
 extern "C" void* BGSStoryEventManager_GetEventMemberArray(void* self, uint32_t index);
 
 
-struct Entry {
-    uint32_t unk00;
+struct BGSStoryEventMember {
+    uint32_t eType;
     uint8_t unk04[0x14];
 };
 
-struct Table {
-    Entry* data;
+struct BSTArray_BGSStoryEventMember {
+    BGSStoryEventMember* pBuffer;
     uint8_t unk08[8];
-    uint32_t count;
+    uint32_t iSize;
     uint32_t unk14;
 };
 
 extern "C" bool BGSStoryEvent_CheckMemberType(BGSStoryEvent* self, uint32_t auiMemberIndex, int aiMemberType)
 {
     void* rax = BSTSingletonImplicit_BGSStoryEventManager_QInstance(self);
-    Table* pmemberArray = static_cast<Table*>(BGSStoryEventManager_GetEventMemberArray(rax, self->uiIndex));
-    if (pmemberArray == nullptr || pmemberArray->count < auiMemberIndex) {
+    BSTArray_BGSStoryEventMember* pmemberArray = static_cast<BSTArray_BGSStoryEventMember*>(BGSStoryEventManager_GetEventMemberArray(rax, self->uiIndex));
+    if (pmemberArray == nullptr || pmemberArray->iSize < auiMemberIndex) {
         return false;
     }
-    return pmemberArray->data[auiMemberIndex].unk00 == aiMemberType;
+    return pmemberArray->pBuffer[auiMemberIndex].eType == aiMemberType;
 }
 }   // namespace ns_BGSStoryEvent_CheckMemberType
 
@@ -630,7 +630,7 @@ namespace ns_BGSStoryEvent_lambda_1f1a354c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -642,11 +642,11 @@ bool BGSStoryEvent_lambda_1f1a354c_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

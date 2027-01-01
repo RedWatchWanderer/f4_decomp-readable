@@ -50,7 +50,7 @@ public:
     BGSDebris* pDebris;
     int iDebrisCount;
     BGSModelMaterialSwap* pReplacementModel;
-    BSFixedString cSequence;
+    BSFixedString cSequenceName;
     void CreateReplacementModel();
 };
 class DamageTypeArray;
@@ -75,16 +75,16 @@ public:
     static void LoadChunk(BGSDestructibleObjectForm*, TESFile*);
 };
 
-struct DestructibleSaveData {
-    unsigned health;
-    unsigned char stages, flags;
-    DestructibleSaveData() : health(0), stages(0), flags(0) {}
+struct SAVE_DESTRUCTIBLE_OBJECT_DATA {
+    unsigned iHealth;
+    unsigned char cNumStages, cFlags;
+    SAVE_DESTRUCTIBLE_OBJECT_DATA() : iHealth(0), cNumStages(0), cFlags(0) {}
 };
-struct StageSaveData {
-    unsigned char healthPercent, index, modelStage, flags;
-    int selfDamage;
-    unsigned explosionID, debrisID;
-    int debrisCount;
+struct SAVE_DESTRUCTIBLE_OBJECT_STAGE {
+    unsigned char cHealthPercentage, cStageNum, cModelDamageStage, cFlags;
+    int iSelfDamagePerSecond;
+    unsigned iExplosionID, iDebrisID;
+    int iDebrisCount;
 };
 
 enum DestructionChunk {
@@ -100,15 +100,15 @@ void BGSDestructibleObjectForm::LoadChunk(BGSDestructibleObjectForm* apDestruct,
     DestructibleObjectData* data = apDestruct->pData;
     switch (chunk) {
     case DEST: {
-        DestructibleSaveData saveData;
+        SAVE_DESTRUCTIBLE_OBJECT_DATA saveData;
         if (apFile->m_actualChunkSize != sizeof(saveData)) {
             apDestruct->RemoveData();
             break;
         }
         apFile->GetChunkData(&saveData, sizeof(saveData));
-        data->iHealth = saveData.health;
-        data->cNumStages = saveData.stages;
-        data->cFlags = saveData.flags;
+        data->iHealth = saveData.iHealth;
+        data->cNumStages = saveData.cNumStages;
+        data->cFlags = saveData.cFlags;
         if (data->cNumStages)
             data->pStagesArray = apDestruct->AllocateStages(data->cNumStages);
         BGSTypedFormValuePair_Clear(data->pDamageTypesA);
@@ -118,17 +118,17 @@ void BGSDestructibleObjectForm::LoadChunk(BGSDestructibleObjectForm* apDestruct,
         BGSTypedFormValuePair_Load(data->pDamageTypesA, apFile);
         break;
     case DSTD: {
-        StageSaveData stageSaveData = {};
+        SAVE_DESTRUCTIBLE_OBJECT_STAGE stageSaveData = {};
         apFile->GetChunkData(&stageSaveData, sizeof(stageSaveData));
-        unsigned char index = stageSaveData.index;
+        unsigned char index = stageSaveData.cStageNum;
         if (index >= data->cNumStages) break;
-        data->pStagesArray[index]->cModelDamageStage = stageSaveData.modelStage;
-        data->pStagesArray[index]->cHealthPercentage = stageSaveData.healthPercent;
-        data->pStagesArray[index]->cFlags = stageSaveData.flags;
-        data->pStagesArray[index]->iSelfDamagePerSecond = stageSaveData.selfDamage;
-        data->pStagesArray[index]->pExplosion = reinterpret_cast<BGSExplosion*>(static_cast<uintptr_t>(stageSaveData.explosionID));
-        data->pStagesArray[index]->pDebris = reinterpret_cast<BGSDebris*>(static_cast<uintptr_t>(stageSaveData.debrisID));
-        data->pStagesArray[index]->iDebrisCount = stageSaveData.debrisCount;
+        data->pStagesArray[index]->cModelDamageStage = stageSaveData.cModelDamageStage;
+        data->pStagesArray[index]->cHealthPercentage = stageSaveData.cHealthPercentage;
+        data->pStagesArray[index]->cFlags = stageSaveData.cFlags;
+        data->pStagesArray[index]->iSelfDamagePerSecond = stageSaveData.iSelfDamagePerSecond;
+        data->pStagesArray[index]->pExplosion = reinterpret_cast<BGSExplosion*>(static_cast<uintptr_t>(stageSaveData.iExplosionID));
+        data->pStagesArray[index]->pDebris = reinterpret_cast<BGSDebris*>(static_cast<uintptr_t>(stageSaveData.iDebrisID));
+        data->pStagesArray[index]->iDebrisCount = stageSaveData.iDebrisCount;
         while ((chunk = apFile->GetTESChunk()) != 0) {
             switch (chunk) {
             case DMDL: {
@@ -154,7 +154,7 @@ void BGSDestructibleObjectForm::LoadChunk(BGSDestructibleObjectForm* apDestruct,
             case DSTA: {
                 char csequence[260];
                 apFile->GetChunkData(csequence, sizeof(csequence));
-                BSFixedString_operator_shl(&data->pStagesArray[index]->cSequence, csequence);
+                BSFixedString_operator_shl(&data->pStagesArray[index]->cSequenceName, csequence);
                 break;
             }
             case DSTF:
@@ -194,18 +194,18 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -237,13 +237,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
@@ -307,7 +307,7 @@ void BGSDestructibleObjectForm::UpdateDestructibleObjects() {
     static_cast<DestructibleMap *>(Destructible_QDestructibleObjects())->GetNext(it, href, rate);
     NiPointer<TESObjectREFR> spref;
     RefManager::GetSmartPointer(href, spref);
-    TESObjectREFR *ref = spref.ptr;
+    TESObjectREFR *ref = spref.m_pObject;
     if (ref && !ref->HasFlag(11) && !ref->HasFlag(5)) {
       TaskQueueInterface_QueueUpdateDestructibleObject(TaskQueueInterface_pInstance, ref, rate * seconds, 0, true);
     } else {
@@ -368,27 +368,27 @@ struct BSTSmartPointerGamebryoRefCount {
 template <class T, class RefManager = BSTSmartPointerGamebryoRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        T* p = pObject;
+        T* p = pPtr;
         if (p)
             RefManager::Release(p);
     }
     BSTSmartPointer& operator=(T* apRhs) {
-        if (apRhs != pObject) {
-            T* pOld = pObject;
+        if (apRhs != pPtr) {
+            T* pOld = pPtr;
             if (apRhs)
                 RefManager::Acquire(apRhs);
-            pObject = apRhs;
+            pPtr = apRhs;
             if (pOld)
                 RefManager::Release(pOld);
         }
         return *this;
     }
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 extern __declspec(thread) uint32_t ModelLoader_uiTextureLoadLevel;
@@ -453,23 +453,23 @@ public:
     BSAutoQueuedResourceCollection(IO_TASK_PRIORITY aePriority, QueuedFile* apParent)
         : pParent(apParent), ePriority(aePriority) {}
     virtual ~BSAutoQueuedResourceCollection() {
-        if (spQueue)
-            spQueue->QueueMe();
+        if (spCollection)
+            spCollection->QueueMe();
     }
     const BSTSmartPointer<T>& operator->();
 
-    BSTSmartPointer<T> spQueue;
+    BSTSmartPointer<T> spCollection;
     QueuedFile* pParent;
     IO_TASK_PRIORITY ePriority;
 };
 
 template <class T>
 inline const BSTSmartPointer<T>& BSAutoQueuedResourceCollection<T>::operator->() {
-    if (!spQueue) {
+    if (!spCollection) {
         void* pMemory = MemoryManager::GetSingleton().Allocate(sizeof(T), 0, false);
-        spQueue = pMemory ? new (pMemory) T(ePriority, pParent) : 0;
+        spCollection = pMemory ? new (pMemory) T(ePriority, pParent) : 0;
     }
-    return spQueue;
+    return spCollection;
 }
 
 typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> ModelAndAnimCollection;
@@ -513,10 +513,10 @@ struct DestructibleObjectStage {
 };
 
 struct DestructibleObjectData {
-    uint32_t uiHealth;
-    uint8_t ucNumStages;
+    uint32_t iHealth;
+    uint8_t cNumStages;
     uint8_t pad05[3];
-    DestructibleObjectStage** ppStages;
+    DestructibleObjectStage** pStagesArray;
 };
 
 
@@ -532,13 +532,13 @@ void BGSDestructibleObjectForm::QueueFiles(TESBoundObject* apObject, IO_TASK_PRI
 {
     if (pData) {
         ModelAndAnimCollection queuedWithAnim(aePriority, apParent);
-        for (uint32_t i = 0; i < pData->ucNumStages; ++i) {
-            if (pData->ppStages[i]->pReplacementModel)
-                queuedWithAnim->AddRequest(pData->ppStages[i]->pReplacementModel, BSModelDB::DBTraits::ArgsType(TES::GetLODMult(apObject), ModelLoader_uiTextureLoadLevel));
-            if (pData->ppStages[i]->pExplosion)
-                pData->ppStages[i]->pExplosion->QueueFiles(queuedWithAnim, aePriority, apParent, 0);
-            if (pData->ppStages[i]->pDebris)
-                pData->ppStages[i]->pDebris->QueueFiles(queuedWithAnim, aePriority, apParent, 0);
+        for (uint32_t i = 0; i < pData->cNumStages; ++i) {
+            if (pData->pStagesArray[i]->pReplacementModel)
+                queuedWithAnim->AddRequest(pData->pStagesArray[i]->pReplacementModel, BSModelDB::DBTraits::ArgsType(TES::GetLODMult(apObject), ModelLoader_uiTextureLoadLevel));
+            if (pData->pStagesArray[i]->pExplosion)
+                pData->pStagesArray[i]->pExplosion->QueueFiles(queuedWithAnim, aePriority, apParent, 0);
+            if (pData->pStagesArray[i]->pDebris)
+                pData->pStagesArray[i]->pDebris->QueueFiles(queuedWithAnim, aePriority, apParent, 0);
         }
     }
 }

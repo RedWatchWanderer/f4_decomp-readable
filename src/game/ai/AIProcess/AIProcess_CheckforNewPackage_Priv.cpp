@@ -60,18 +60,18 @@ struct PackageMethods {
 };
 class PackageSchedule {
 public:
-  signed char month, weekday, day, hour, minute;
-  int duration;
+  signed char PSData_eMonth, PSData_eDayOfWeek, PSData_cDate, PSData_cHour, PSData_cMin;
+  int PSData_iDuration;
 };
 class TESPackage : public TESForm {
 public:
-  unsigned packageFlags;
+  unsigned PackData_iPackFlags;
   unsigned char type;
   char data[0x50 - 0x25];
-  PackageSchedule schedule;
+  PackageSchedule packSched;
   char otherData[0xc0 - 0x5c];
-  int procedureType;
-  bool testFlag(unsigned bit) const { return ((packageFlags >> bit) & 1) != 0; }
+  int ePROCEDURE_TYPE;
+  bool testFlag(unsigned bit) const { return ((PackData_iPackFlags >> bit) & 1) != 0; }
   bool atLocation(Actor *actor) {
     return (*reinterpret_cast<PackageMethods **>(this))->IsActorAtLocation(
         this, actor, false, -1.0f, false);
@@ -124,7 +124,7 @@ static inline void clearTarget(AIProcess *process) {
     process->hTarget.iBits = BSUntypedPointerHandle_21_5_hNull;
 }
 static inline int procedure(AIProcess *process, const TESPackage *pack) {
-  int type = pack->procedureType;
+  int type = pack->ePROCEDURE_TYPE;
   return Procedure_Action[type][AIProcess_GetProcedureIndexRunning(process)];
 }
 static __forceinline void unlockDoors(Actor *actor) {
@@ -199,7 +199,7 @@ bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
       clearTarget(process);
       process->ucLowProcessFlags &= ~1;
     } else {
-      if (old->schedule.duration && old->testFlag(2)) {
+      if (old->packSched.PSData_iDuration && old->testFlag(2)) {
         changed = false;
         bool timedType = false;
         bool canAdvance = (apActor->pCurrentProcess->ucLowProcessFlags & 2) ||
@@ -217,16 +217,16 @@ bool CheckforNewPackage_Priv(AIProcess *process, Actor *apActor, bool abFlag) {
         }
         if (canAdvance && !abFlag) {
           float end;
-          if (old->schedule.hour == -1)
+          if (old->packSched.PSData_cHour == -1)
             end = process->CurrentPackage.fPackageStartTime +
-                  old->schedule.duration * (1.0f / 60.0f);
+                  old->packSched.PSData_iDuration * (1.0f / 60.0f);
           else {
-            int duration = old->schedule.duration;
-            end = PackageSchedule_GetPackageStartTime(&old->schedule) + duration * (1.0f / 60.0f);
+            int duration = old->packSched.PSData_iDuration;
+            end = PackageSchedule_GetPackageStartTime(&old->packSched) + duration * (1.0f / 60.0f);
           }
           if (end > 23.0f)
             end -= 23.0f;
-          else if (PackageSchedule_GetPackageStartTime(&old->schedule) > hour)
+          else if (PackageSchedule_GetPackageStartTime(&old->packSched) > hour)
             changed = true;
           if (hour >= end)
             changed = true;

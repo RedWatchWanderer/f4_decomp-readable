@@ -268,37 +268,37 @@ namespace ns_Scaleform_RadixTree_FindGrEq_AllocAddrNode_AllocAddr_AddrAccessor {
 struct AllocAddrNode
 {
     uint8_t unk00[0x18];
-    AllocAddrNode* child[2];  // 0x18
+    AllocAddrNode* AddrChild[2];  // 0x18
     uint8_t unk28[0x18];
-    size_t size;             // 0x40
+    size_t Addr;             // 0x40
 };
 
-struct SizeTree
+struct Scaleform_RadixTree
 {
-    AllocAddrNode* root;
+    AllocAddrNode* Root;
 
     const AllocAddrNode* Scaleform_RadixTree_FindGrEq_AddrAccessor(size_t size) const;
 };
 
 // Returns the node with the smallest size not below size (null when there is none).
-const AllocAddrNode* SizeTree::Scaleform_RadixTree_FindGrEq_AddrAccessor(size_t size) const
+const AllocAddrNode* Scaleform_RadixTree::Scaleform_RadixTree_FindGrEq_AddrAccessor(size_t size) const
 {
     const AllocAddrNode* best = 0;
     size_t bestRemainder = ~size_t(0);
-    const AllocAddrNode* node = root;
+    const AllocAddrNode* node = Root;
     if (node) {
         const AllocAddrNode* rightmost = 0;
         size_t key = size;
         for (;;) {
-            size_t remainder = node->size - size;
-            if (node->size >= size && remainder < bestRemainder) {
+            size_t remainder = node->Addr - size;
+            if (node->Addr >= size && remainder < bestRemainder) {
                 best = node;
                 bestRemainder = remainder;
                 if (remainder == 0)
                     return best;
             }
-            const AllocAddrNode* right = node->child[1];
-            node = node->child[(key >> (sizeof(size_t) * 8 - 1)) & 1];
+            const AllocAddrNode* right = node->AddrChild[1];
+            node = node->AddrChild[(key >> (sizeof(size_t) * 8 - 1)) & 1];
             if (right != 0 && right != node)
                 rightmost = right;
             if (node == 0) {
@@ -308,12 +308,12 @@ const AllocAddrNode* SizeTree::Scaleform_RadixTree_FindGrEq_AddrAccessor(size_t 
             key <<= 1;
         }
         while (node) {
-            size_t remainder = node->size - size;
-            if (node->size >= size && remainder < bestRemainder) {
+            size_t remainder = node->Addr - size;
+            if (node->Addr >= size && remainder < bestRemainder) {
                 bestRemainder = remainder;
                 best = node;
             }
-            node = node->child[node->child[0] == 0];
+            node = node->AddrChild[node->AddrChild[0] == 0];
         }
     }
     return best;
@@ -636,7 +636,7 @@ class AllocAddr
 {
 public:
     struct AddrAccessor {};
-    void* pHeap;
+    void* pNodeHeap;
     void* SizeTree;
     RadixTree<AllocAddrNode, AddrAccessor> AddrTree; // +0x10
 
@@ -667,29 +667,29 @@ namespace ns_Scaleform_AllocAddr_GetFreeSize {
 namespace Scaleform {
 struct FreeNode {
     unsigned char treeLinks[0x18];
-    FreeNode* child[2];
+    FreeNode* AddrChild[2];
     unsigned char sizeTree[0x20];
-    size_t size;
+    size_t Size;
 };
 class AllocAddr {
 public:
     size_t GetFreeSize() const;
     unsigned char allocator[0x10];
-    FreeNode* root;
+    FreeNode* AddrTree;
 };
 }
 // src: recursive accumulation of the two address-tree branches
 static inline void Scaleform_calcTreeSize(const Scaleform::FreeNode* node, size_t& total) {
     if (node) {
-        total += node->size;
-        Scaleform_calcTreeSize(node->child[0], total);
-        Scaleform_calcTreeSize(node->child[1], total);
+        total += node->Size;
+        Scaleform_calcTreeSize(node->AddrChild[0], total);
+        Scaleform_calcTreeSize(node->AddrChild[1], total);
     }
 }
 // src: PC_PDB_2019 0x14243ea60
 size_t Scaleform::AllocAddr::GetFreeSize() const {
     size_t size = 0;
-    Scaleform_calcTreeSize(root, size);
+    Scaleform_calcTreeSize(AddrTree, size);
     return size;
 }
 }   // namespace ns_Scaleform_AllocAddr_GetFreeSize
@@ -815,35 +815,35 @@ namespace ns_Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor {
 struct AllocAddrNode
 {
     char pad00[0x10];
-    AllocAddrNode* parent;         // 0x10
-    AllocAddrNode* children[2];    // 0x18 left, 0x20 right
+    AllocAddrNode* AddrParent;         // 0x10
+    AllocAddrNode* AddrChild[2];    // 0x18 left, 0x20 right
 };
 
-struct Tree
+struct Scaleform_RadixTree
 {
-    AllocAddrNode* root;
+    AllocAddrNode* Root;
 
     void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(AllocAddrNode* node);
 };
 
-void Tree::Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(AllocAddrNode* node)
+void Scaleform_RadixTree::Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(AllocAddrNode* node)
 {
-    AllocAddrNode** slot = &node->children[1];
+    AllocAddrNode** slot = &node->AddrChild[1];
     AllocAddrNode* leaf = *slot;
     if (!leaf)
     {
-        slot = &node->children[0];
+        slot = &node->AddrChild[0];
         leaf = *slot;
     }
     if (leaf)
     {
         while (true)
         {
-            AllocAddrNode** next = &leaf->children[1];
+            AllocAddrNode** next = &leaf->AddrChild[1];
             AllocAddrNode* child = *next;
             if (!child)
             {
-                next = &leaf->children[0];
+                next = &leaf->AddrChild[0];
                 child = *next;
                 if (!child)
                     break;
@@ -853,33 +853,33 @@ void Tree::Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(Alloc
         }
         *slot = 0;
     }
-    AllocAddrNode* parent = node->parent;
+    AllocAddrNode* parent = node->AddrParent;
     if (parent)
     {
-        if (node == root)
-            root = leaf;
+        if (node == Root)
+            Root = leaf;
         else
-            parent->children[parent->children[0] != node] = leaf;
+            parent->AddrChild[parent->AddrChild[0] != node] = leaf;
         if (leaf)
         {
-            leaf->parent = parent;
-            AllocAddrNode* left = node->children[0];
+            leaf->AddrParent = parent;
+            AllocAddrNode* left = node->AddrChild[0];
             if (left)
             {
-                leaf->children[0] = left;
-                left->parent = leaf;
+                leaf->AddrChild[0] = left;
+                left->AddrParent = leaf;
             }
-            AllocAddrNode* right = node->children[1];
+            AllocAddrNode* right = node->AddrChild[1];
             if (right)
             {
-                leaf->children[1] = right;
-                right->parent = leaf;
+                leaf->AddrChild[1] = right;
+                right->AddrParent = leaf;
             }
         }
     }
-    node->children[1] = 0;
-    node->children[0] = 0;
-    node->parent = 0;
+    node->AddrChild[1] = 0;
+    node->AddrChild[0] = 0;
+    node->AddrParent = 0;
 }
 }   // namespace ns_Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor
 
@@ -890,34 +890,34 @@ struct AllocAddrNode
     float minimum[4];
     float maximum[4];
     uintptr_t payload;
-    AllocAddrNode* parent;
-    AllocAddrNode* children[2];
+    AllocAddrNode* SizeParent;
+    AllocAddrNode* SizeChild[2];
 };
 
-struct BoundsTree
+struct Scaleform_RadixTree
 {
-    AllocAddrNode* root;
+    AllocAddrNode* Root;
 };
 
-void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(BoundsTree* tree, AllocAddrNode* node)
+void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(Scaleform_RadixTree* tree, AllocAddrNode* node)
 {
-    AllocAddrNode* replacement = node->children[1];
+    AllocAddrNode* replacement = node->SizeChild[1];
     AllocAddrNode* const empty = 0;
-    AllocAddrNode** link = &node->children[1];
+    AllocAddrNode** link = &node->SizeChild[1];
     if (replacement == empty)
     {
-        replacement = node->children[0];
-        link = &node->children[0];
+        replacement = node->SizeChild[0];
+        link = &node->SizeChild[0];
     }
     if (replacement != empty)
     {
         for (;;)
         {
-            AllocAddrNode** nextLink = &replacement->children[1];
+            AllocAddrNode** nextLink = &replacement->SizeChild[1];
             AllocAddrNode* next = *nextLink;
             if (!next)
             {
-                nextLink = &replacement->children[0];
+                nextLink = &replacement->SizeChild[0];
                 next = *nextLink;
             }
             if (next == empty)
@@ -928,35 +928,35 @@ void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor(BoundsTree*
         *link = empty;
     }
 
-    AllocAddrNode* parent = node->parent;
+    AllocAddrNode* parent = node->SizeParent;
     if (parent)
     {
-        if (node == tree->root)
-            tree->root = replacement;
+        if (node == tree->Root)
+            tree->Root = replacement;
         else
-            parent->children[parent->children[0] != node] = replacement;
+            parent->SizeChild[parent->SizeChild[0] != node] = replacement;
 
         if (replacement != empty)
         {
-            replacement->parent = parent;
-            AllocAddrNode* left = node->children[0];
+            replacement->SizeParent = parent;
+            AllocAddrNode* left = node->SizeChild[0];
             if (left)
             {
-                replacement->children[0] = left;
-                left->parent = replacement;
+                replacement->SizeChild[0] = left;
+                left->SizeParent = replacement;
             }
-            AllocAddrNode* right = node->children[1];
+            AllocAddrNode* right = node->SizeChild[1];
             if (right)
             {
-                replacement->children[1] = right;
-                right->parent = replacement;
+                replacement->SizeChild[1] = right;
+                right->SizeParent = replacement;
             }
         }
     }
 
-    node->children[1] = empty;
-    node->children[0] = empty;
-    node->parent = empty;
+    node->SizeChild[1] = empty;
+    node->SizeChild[0] = empty;
+    node->SizeParent = empty;
 }
 }   // namespace ns_Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_SizeAccessor
 
@@ -1006,8 +1006,8 @@ struct AllocAddr;
 struct AllocAddr
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	Member10_Object k10;
+	Member8_Object SizeTree;
+	Member10_Object AddrTree;
     void RemoveSegment(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
 
@@ -1018,10 +1018,10 @@ void Scaleform_AllocAddr_splitNode(AllocAddr*, unsigned __int64, unsigned __int6
 
 void AllocAddr::RemoveSegment(unsigned __int64 addr, unsigned __int64 size)
 {
-	unsigned __int64 k102 = Scaleform_RadixTree_FindLeEq_AllocAddrNode(&k10);
+	unsigned __int64 k102 = Scaleform_RadixTree_FindLeEq_AllocAddrNode(&AddrTree);
 	unsigned __int64 v0 = k102;
-	Scaleform_RadixTreeMulti_Remove_AllocAddrNode(&k8, v0);
-	Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(&k10, v0);
+	Scaleform_RadixTreeMulti_Remove_AllocAddrNode(&SizeTree, v0);
+	Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(&AddrTree, v0);
 	Scaleform_AllocAddr_splitNode(this, v0, addr, size);
 }
 }   // namespace ns_Scaleform_AllocAddr_RemoveSegment
@@ -1085,7 +1085,7 @@ struct AllocAddrNode
 {
     AllocAddrNode* pPrev;
     AllocAddrNode* pNext;
-    AllocAddrNode* pSizeChild;      // not used here
+    AllocAddrNode* AddrParent;      // not used here
     AllocAddrNode* pAddrChild[2];
 };
 
@@ -1408,8 +1408,8 @@ struct AllocAddr;
 struct AllocAddr
 {
 	char pad00[0x8];
-	Member8_Object k8;
-	Member10_Object k10;
+	Member8_Object SizeTree;
+	Member10_Object AddrTree;
     void pullNode(unsigned __int64 auiArg1);
 };
 
@@ -1418,8 +1418,8 @@ void Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(void*, unsi
 
 void AllocAddr::pullNode(unsigned __int64 node)
 {
-	Scaleform_RadixTreeMulti_Remove_AllocAddrNode(&k8);
-	Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(&k10, node);
+	Scaleform_RadixTreeMulti_Remove_AllocAddrNode(&SizeTree);
+	Scaleform_RadixTree_Remove_AllocAddrNode_AllocAddr_AddrAccessor(&AddrTree, node);
 }
 }   // namespace ns_Scaleform_AllocAddr_pullNode
 

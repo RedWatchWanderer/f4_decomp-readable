@@ -112,9 +112,9 @@ static inline Handle handleFor(TESObjectREFR *ref) {
   return BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ref);
 }
 struct WorldLocation {
-  NiPoint3 position;
-  TESForm *space;
-  WorldLocation() : position(NiPoint3_ZERO), space(0) {}
+  NiPoint3 Point;
+  TESForm *pSpace;
+  WorldLocation() : Point(NiPoint3_ZERO), pSpace(0) {}
 };
 class IAIWorldLocation {
 public:
@@ -164,8 +164,8 @@ CombatAreaHoldPosition::Area::Area(const IAIWorldLocation *apWorldLocation) : pS
     hRef = spref->TESObjectREFR_GetHandle();
   } else if (apWorldLocation->methods->worldLocation(apWorldLocation, worldLoc)) {
     Shape.set(CombatMathUtilities::Sphere(
-        worldLoc.position, minimumExtent(apWorldLocation->methods->radius(apWorldLocation), fCombatAreaHoldPositionMinimumRadius_uValue_str)));
-    pSpace = worldLoc.space;
+        worldLoc.Point, minimumExtent(apWorldLocation->methods->radius(apWorldLocation), fCombatAreaHoldPositionMinimumRadius_uValue_str)));
+    pSpace = worldLoc.pSpace;
     hRef = handleFor(spref);
   }
 }

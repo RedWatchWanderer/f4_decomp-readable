@@ -398,7 +398,7 @@ namespace ns_hkcdConvexPenetrationUtil_getPointForSimplex_hkcdGskImpl {
 
 struct hkVector4f
 {
-    __m128 unknown000;
+    __m128 m_quad;
 };
 
 struct hkcdConvexPenetrationUtil;
@@ -425,9 +425,9 @@ namespace hkcdWingedEdge
 {
     struct Vertex
     {
-        hkVector4f unknown000;
-        hkVector4f unknown010;
-        hkVector4f unknown020;
+        hkVector4f m_position;
+        hkVector4f m_pointAinA;
+        hkVector4f m_pointBinX;
     };
 }
 
@@ -437,13 +437,13 @@ void hkcdConvexPenetrationUtil_getPointForSimplex_hkcdGskImpl(hkcdConvexPenetrat
     hkVector4f pBinA;
     hkVector4f pointBinB;
     object->m_shapeInterface_m_storage->unknown008(object->m_shapeA_m_storage, direction, object->m_shapeB_m_storage,
-                                   object, &result->unknown010, &pointBinB,
+                                   object, &result->m_pointAinA, &pointBinB,
                                    &pBinA);
-    result->unknown000.unknown000 = _mm_sub_ps(result->unknown010.unknown000,
-                                               pBinA.unknown000);
-    result->unknown020.unknown000 = _mm_shuffle_ps(
-        pBinA.unknown000,
-        _mm_unpackhi_ps(pBinA.unknown000, pointBinB.unknown000),
+    result->m_position.m_quad = _mm_sub_ps(result->m_pointAinA.m_quad,
+                                               pBinA.m_quad);
+    result->m_pointBinX.m_quad = _mm_shuffle_ps(
+        pBinA.m_quad,
+        _mm_unpackhi_ps(pBinA.m_quad, pointBinB.m_quad),
         0xc4);
 }
 }   // namespace ns_hkcdConvexPenetrationUtil_getPointForSimplex_hkcdGskImpl
@@ -807,9 +807,9 @@ namespace ns_hkcdConvexPenetrationUtil_case1To2 {
 
 namespace hkcdWingedEdge {
 struct Vertex {
-    hkVector4f pos;
-    hkVector4f q10;
-    hkVector4f q20;
+    hkVector4f m_position;
+    hkVector4f m_pointAinA;
+    hkVector4f m_pointBinX;
     hkVector4f q30;
 };
 }
@@ -822,10 +822,10 @@ struct hkSimplexPoint {
 class hkcdConvexPenetrationUtil {
 public:
     char f00[0x88];
-    hkSimplexPoint* p88; // 0x88
-    hkSimplexPoint* p90; // 0x90
-    hkSimplexPoint* p98; // 0x98
-    int m_numVertices;            // 0xa0
+    hkSimplexPoint* m_pointsAinA; // 0x88
+    hkSimplexPoint* m_pointsBinA; // 0x90
+    hkSimplexPoint* m_simplex; // 0x98
+    int m_simplexSize;            // 0xa0
 
     void getPointForSimplex(const hkVector4f& dir, hkcdWingedEdge::Vertex* __restrict out);
 
@@ -834,10 +834,10 @@ protected:
 };
 
 void hkcdConvexPenetrationUtil::case1To2() {
-    const hkVector4f& sameSideOfOriginToFirstPoint = p98->pos;
+    const hkVector4f& sameSideOfOriginToFirstPoint = m_simplex->pos;
     hkcdWingedEdge::Vertex pPos;
     getPointForSimplex(sameSideOfOriginToFirstPoint, &pPos);
-    __m128 distanceVectorPos = _mm_sub_ps(pPos.pos.m_quad, p98->pos.m_quad);
+    __m128 distanceVectorPos = _mm_sub_ps(pPos.m_position.m_quad, m_simplex->pos.m_quad);
     __m128 d1sq = _mm_mul_ps(distanceVectorPos, distanceVectorPos);
 
     hkVector4f oppositeSideOfOriginToFirstPoint;
@@ -845,21 +845,21 @@ void hkcdConvexPenetrationUtil::case1To2() {
 
     hkcdWingedEdge::Vertex pNeg;
     getPointForSimplex(oppositeSideOfOriginToFirstPoint, &pNeg);
-    __m128 distanceVectorNeg = _mm_sub_ps(pNeg.pos.m_quad, p98->pos.m_quad);
+    __m128 distanceVectorNeg = _mm_sub_ps(pNeg.m_position.m_quad, m_simplex->pos.m_quad);
     __m128 d2sq = _mm_mul_ps(distanceVectorNeg, distanceVectorNeg);
 
     __m128 len1 = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(d1sq, d1sq, 0x55), _mm_shuffle_ps(d1sq, d1sq, 0x00)), _mm_shuffle_ps(d1sq, d1sq, 0xaa));
     __m128 len2 = _mm_add_ps(_mm_add_ps(_mm_shuffle_ps(d2sq, d2sq, 0x55), _mm_shuffle_ps(d2sq, d2sq, 0x00)), _mm_shuffle_ps(d2sq, d2sq, 0xaa));
     if (!_mm_ucomilt_ss(len1, len2)) {
-        p98->out10 = pPos.pos;
-        p88->out10 = pPos.q10;
-        p90->out10 = pPos.q20;
+        m_simplex->out10 = pPos.m_position;
+        m_pointsAinA->out10 = pPos.m_pointAinA;
+        m_pointsBinA->out10 = pPos.m_pointBinX;
     } else {
-        p98->out10 = pNeg.pos;
-        p88->out10 = pNeg.q10;
-        p90->out10 = pNeg.q20;
+        m_simplex->out10 = pNeg.m_position;
+        m_pointsAinA->out10 = pNeg.m_pointAinA;
+        m_pointsBinA->out10 = pNeg.m_pointBinX;
     }
-    m_numVertices = 2;
+    m_simplexSize = 2;
 }
 }   // namespace ns_hkcdConvexPenetrationUtil_case1To2
 
@@ -882,9 +882,9 @@ public:
 struct hkcdWingedEdge::Vertex
 {
     hkVector4f m_position;
-    hkVector4f m_supportA;
-    hkVector4f m_supportB;
-    hkUint64 m_topologyData;
+    hkVector4f m_pointAinA;
+    hkVector4f m_pointBinX;
+    hkUint64 m_referee;
 };
 
 class hkcdConvexPenetrationUtil
@@ -898,10 +898,10 @@ protected:
 
 private:
     hkUint8 m_queryState[0x88];
-    hkVector4f* m_supportA;
-    hkVector4f* m_supportB;
+    hkVector4f* m_pointsAinA;
+    hkVector4f* m_pointsBinA;
     hkVector4f* m_simplex;
-    int m_numVertices;
+    int m_simplexSize;
 };
 
 // src: PC_PDB_2019 0x1418008e0
@@ -924,14 +924,14 @@ void hkcdConvexPenetrationUtil::case2To3()
 
     if (distB.isLess(distA)) {
         m_simplex[2] = resultA.m_position;
-        m_supportA[2] = resultA.m_supportA;
-        m_supportB[2] = resultA.m_supportB;
+        m_pointsAinA[2] = resultA.m_pointAinA;
+        m_pointsBinA[2] = resultA.m_pointBinX;
     } else {
         m_simplex[2] = resultB.m_position;
-        m_supportA[2] = resultB.m_supportA;
-        m_supportB[2] = resultB.m_supportB;
+        m_pointsAinA[2] = resultB.m_pointAinA;
+        m_pointsBinA[2] = resultB.m_pointBinX;
     }
-    m_numVertices = 3;
+    m_simplexSize = 3;
 }
 }   // namespace ns_hkcdConvexPenetrationUtil_case2To3
 #pragma pop_macro("hkSse_floatHalf")
@@ -957,42 +957,42 @@ struct Context {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    __m128 unk40;
-    uint64_t unk50;
+    __m128 m_epsTol;
+    uint64_t m_shapeInterface;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_shapeA;
+    uint64_t m_shapeB;
     uint64_t unk80;
-    Node* unk88;
-    Node* unk90;
-    Node* unk98;
-    uint32_t count;
+    Node* m_pointsAinA;
+    Node* m_pointsBinA;
+    Node* m_simplex;
+    uint32_t m_simplexSize;
 };
 
 void hkcdConvexPenetrationUtil_findBestProjection(Context* context, __m128* distance, void* tag, Node* node, __m128* results);
 
 int* hkcdConvexPenetrationUtil_case3To4(Context* context, int* result, void* normal)
 {
-    Node* node = context->unk98;
+    Node* node = context->m_simplex;
     __m128 distance;
     __m128 results[4];
 
     hkcdConvexPenetrationUtil_findBestProjection(context, &distance, normal, node, results);
 
-    if (_mm_ucomilt_ss(distance, _mm_shuffle_ps(context->unk40, context->unk40, 0)))
+    if (_mm_ucomilt_ss(distance, _mm_shuffle_ps(context->m_epsTol, context->m_epsTol, 0)))
     {
         *result = 1;
     }
     else
     {
-        Node* first = context->unk98;
+        Node* first = context->m_simplex;
         *result = 0;
         first->unk30 = results[0];
-        context->unk88->unk30 = results[1];
-        context->unk90->unk30 = results[2];
-        context->count = 4;
+        context->m_pointsAinA->unk30 = results[1];
+        context->m_pointsBinA->unk30 = results[2];
+        context->m_simplexSize = 4;
     }
     return result;
 }
@@ -1183,8 +1183,8 @@ public:
 namespace hkcdGsk {
 struct GetClosestPointOutput {
     hkSimdFloat32 m_distance;
-    hkVector4f m_normal;
-    hkVector4f m_position;
+    hkVector4f m_normalInA;
+    hkVector4f m_pointAinA;
 };
 }
 
@@ -1263,8 +1263,8 @@ void hkcdCvxCvxDistByHeuristicSampling(const hkcdGskBase::ShapeInterface* shapeI
 
     *pointAinAOut = bestA;
     *pointBinBOut = bestB;
-    output.m_normal = bestDirection;
-    output.m_position = bestA;
+    output.m_normalInA = bestDirection;
+    output.m_pointAinA = bestA;
     output.m_distance = bestDirection.getComponent<3>();
 }
 }   // namespace ns_hkcdCvxCvxDistByHeuristicSampling

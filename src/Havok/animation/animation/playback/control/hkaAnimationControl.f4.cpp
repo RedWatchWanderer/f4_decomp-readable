@@ -26,22 +26,22 @@ protected:
     void initWeights();
 
 public:
-    float localTime;
-    float weight;
-    hkArray<uint8_t> transformTrackWeights;
-    hkArray<uint8_t> floatTrackWeights;
-    hkRefPtr<const hkaAnimationBinding> binding;
-    hkArray<hkaAnimationControlListener*> listeners;
-    float motionTrackWeight;
+    float m_localTime;
+    float m_weight;
+    hkArray<uint8_t> m_transformTrackWeights;
+    hkArray<uint8_t> m_floatTrackWeights;
+    hkRefPtr<const hkaAnimationBinding> m_binding;
+    hkArray<hkaAnimationControlListener*> m_listeners;
+    float m_motionTrackWeight;
 };
 
 // src: PC_PDB_2019 0x1419ab750
 hkaAnimationControl::hkaAnimationControl(const hkaAnimationBinding* binding)
-    : binding(binding)
+    : m_binding(binding)
 {
-    motionTrackWeight = 1.0f;
-    weight = 1.0f;
-    localTime = 0.0f;
+    m_motionTrackWeight = 1.0f;
+    m_weight = 1.0f;
+    m_localTime = 0.0f;
     initWeights();
 }
 

@@ -81,7 +81,7 @@ struct PackageEventAction
 {
   TESIdleForm* pIdle;
   int eType;
-  BGSTopicSubtypeUnion topicSubtype;
+  BGSTopicSubtypeUnion TopicSubtypeUnion;
     void Load(TESFile* apFile);
 };
 
@@ -90,7 +90,7 @@ void PackageEventAction::Load(TESFile* apFile)
 {
   unsigned int iid;
   pIdle = nullptr;
-  BGSTopicSubtypeUnion_SetTopic(&topicSubtype, nullptr);
+  BGSTopicSubtypeUnion_SetTopic(&TopicSubtypeUnion, nullptr);
 
   while (true)
   {
@@ -103,10 +103,10 @@ void PackageEventAction::Load(TESFile* apFile)
       break;
     case 0x4d414e54:
       TESFile_GetChunkData_uint(apFile, &iid, 4);
-      BGSTopicSubtypeUnion_SetTopic(&topicSubtype, reinterpret_cast<TESTopic*>(static_cast<size_t>(iid)));
+      BGSTopicSubtypeUnion_SetTopic(&TopicSubtypeUnion, reinterpret_cast<TESTopic*>(static_cast<size_t>(iid)));
       return;
     case 0x4f544450:
-      BGSTopicSubtypeUnion_Load(&topicSubtype, apFile);
+      BGSTopicSubtypeUnion_Load(&TopicSubtypeUnion, apFile);
       return;
     }
     TESFile_NextChunk(apFile);
@@ -171,9 +171,9 @@ struct PackageEventAction;
 
 struct Arg1
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	BGSTopicSubtypeUnion kc;
+	unsigned __int64 pIdle;
+	unsigned int eType;
+	BGSTopicSubtypeUnion TopicSubtypeUnion;
 };
 
 struct Memberc_Object
@@ -193,9 +193,9 @@ void BGSTopicSubtypeUnion_Copy(void*, void*);
 
 void PackageEventAction::Copy(Arg1* apCopy)
 {
-	pIdle = apCopy->u0;
-	BGSTopicSubtypeUnion_Copy(&TopicSubtypeUnion, &apCopy->kc);
-	unsigned int v0 = apCopy->u8;
+	pIdle = apCopy->pIdle;
+	BGSTopicSubtypeUnion_Copy(&TopicSubtypeUnion, &apCopy->TopicSubtypeUnion);
+	unsigned int v0 = apCopy->eType;
 	eType = v0;
 }
 }   // namespace ns_PackageEventAction_Copy

@@ -80,7 +80,7 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    T* pObject;
+    T* pPtr;
 };
 
 class BSPathingCell
@@ -139,12 +139,12 @@ public:
 class BSScrapArrayAllocator
 {
 public:
-    BSScrapArrayAllocator() : pAllocator(0), pBuffer(0), uiCapacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
     void Deallocate();
 
-    ScrapHeap* pAllocator;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiCapacity;
+    uint32_t uiAllocSize;
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
@@ -212,12 +212,12 @@ class BSPathingRequest
 {
 public:
     uint8_t unk00[0xd0];
-    BSPathingLockData* pLockData;     // +0xd0
-    BSPathingLockData* GetLockData() const { return pLockData; }
+    BSPathingLockData* ActorAttributes_spLockData;     // +0xd0
+    BSPathingLockData* GetLockData() const { return ActorAttributes_spLockData; }
     uint32_t ActorAttributes_uiData;
-    uint8_t ucTraversalType;          // +0xdc
+    uint8_t ActorAttributes_ucTraversalFlags;          // +0xdc
     uint8_t unkdd[0x67];
-    int iFlags;                       // +0x144
+    int Flags;                       // +0x144
 };
 
 struct BSNavmeshEdgeLocation
@@ -234,7 +234,7 @@ struct BSScrapNavmeshInfoPath
 public:
     BSScrapNavmeshInfoPath();
 
-    BSScrapArray<const BSNavmeshInfo*> NavmeshInfos;
+    BSScrapArray<const BSNavmeshInfo*> Infos;
     BSTArray<BSTSmartPointer<BSPathingDoor>, BSScrapArrayAllocator> Doors;
 };
 
@@ -263,7 +263,7 @@ public:
     bool Pathfind(BSPathingLockData* apLockData, const NiPoint3& arStart, const BSNavmeshInfo* apStartInfo, const NiPoint3& arGoal, const BSNavmeshInfo* apGoalInfo, BSScrapNavmeshInfoPath& arPath, BSPathing::DOOR_LOCK_DISPOSITION aeDisposition, bool abFlag);
 
     uint8_t unk08[0x236];
-    bool bAllowLockedDoors;      // +0x23e
+    bool bRestrictToLoadedArea;      // +0x23e
     uint8_t unk23f;
 };
 
@@ -330,7 +330,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath()
     const BSNavmeshInfo* pstartInfo = StartLocation.GetBestNavMeshInfo();
     const BSNavmeshInfo* pgoalInfo = GoalLocation.GetBestNavMeshInfo();
     if (pstartInfo && pgoalInfo) {
-        if (!((pRequest->iFlags >> 30) & 3)) {
+        if (!((pRequest->Flags >> 30) & 3)) {
             bool bfound = false;
             BSPathingSolution* psolution = pSolution;
             psolution->VirtualPathingNodes.Add(BSPathingLocation(StartLocation));
@@ -341,7 +341,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath()
             } else {
                 BSScrapNavmeshInfoPath infoPath;
                 BSNavmeshInfoSearch infoSearch;
-                infoSearch.bAllowLockedDoors = ((uint32_t)pRequest->iFlags >> 23) & 1;
+                infoSearch.bRestrictToLoadedArea = ((uint32_t)pRequest->Flags >> 23) & 1;
                 if (infoSearch.Pathfind(pRequest->GetLockData(), StartLocation.Location, pstartInfo, GoalLocation.Location, pgoalInfo, infoPath, BSPathing::DOOR_LOCK_DISPOSITION_NORMAL, false)
                     && ConstructVirtualPath(infoPath, GoalLocation)) {
                     bfound = true;
@@ -366,15 +366,15 @@ void CombatPathBuilderStandard::BuildHighLevelPath()
             }
             if (bfound) {
                 const BSTSmartPointer<BSPathingCell>& spstartCell = StartLocation.GetCell();
-                if (spstartCell.pObject && spstartCell.pObject->QAttached()) {
+                if (spstartCell.pPtr && spstartCell.pPtr->QAttached()) {
                     uint32_t ulastIndex = pSolution->VirtualPathingNodes.size - 1;
                     for (uint32_t i = 1; i < pSolution->VirtualPathingNodes.size; ++i) {
                         BSVirtualPathingNode& rnode = pSolution->VirtualPathingNodes[i];
                         const BSTSmartPointer<BSPathingCell>& spcell = rnode.GetCell();
-                        if (!spcell.pObject || !spcell.pObject->QAttached() || rnode.IsVirtualTeleportDoorNode()) {
+                        if (!spcell.pPtr || !spcell.pPtr->QAttached() || rnode.IsVirtualTeleportDoorNode()) {
                             ulastIndex = i;
                             GoalLocation = rnode;
-                            uint8_t uctraversalType = pRequest->ucTraversalType;
+                            uint8_t uctraversalType = pRequest->ActorAttributes_ucTraversalFlags;
                             FindTriangleForLocationWaterFilter filter(BSTSingletonSDMBase_pinstanceS_Pathing->Water.GetWaterHeight(GoalLocation), uctraversalType, 0.0f, 64.0f);
                             GoalLocation.ResolveNavMeshInfo(filter);
                             GoalRadiusLocation = GoalLocation.Location;
@@ -399,7 +399,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath()
 
 // @f4 0x1411e9e30  game/ai/combat/CombatEvent.inl:157
 namespace ns_CombatEventSource_NotifyInternal_CombatPathTeleportEvent {
-struct Callback;
+struct CombatDelegateBase;
 struct CombatEventSource;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
@@ -408,7 +408,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(void* allocator);
 void BSTArray_CopyTo_CombatDelegateBase(void* list, void* array);
-bool CombatEventSource_IsRegistered_CombatPathTeleportEvent(CombatEventSource* table, Callback* callback);
+bool CombatEventSource_IsRegistered_CombatPathTeleportEvent(CombatEventSource* table, CombatDelegateBase* callback);
 
 extern uint32_t CombatEventT_CombatPathTeleportEvent_uiEventID;
 
@@ -434,52 +434,52 @@ struct ScopedLock {
 };
 
 // One registered callback: two words of context and the function to call.
-struct Callback {
-    void* field_00;
+struct CombatDelegateBase {
+    void* pObjectPtr_pPointer;
     void* field_08;
-    void (*function)(Callback* callback, void* argument);
+    void (*pFunction)(CombatDelegateBase* callback, void* argument);
 };
 
 // An array of callbacks with room for 16 in place before it uses the heap.
-struct CallbackArray {
+struct BSTSmallArray_CombatDelegateBase_16 {
     struct Allocator {
         Allocator() : capacity(0), local(1) {}
 
         uint32_t capacity : 31;
         uint32_t local : 1;
         union {
-            Callback* heap;
-            Callback buffer[16];
+            CombatDelegateBase* heap;
+            CombatDelegateBase buffer[16];
         };
     };
 
-    CallbackArray() { BSTArrayBase_ctor(&base); }
+    BSTSmallArray_CombatDelegateBase_16() { BSTArrayBase_ctor(&base); }
 
-    ~CallbackArray()
+    ~BSTSmallArray_CombatDelegateBase_16()
     {
         if (data()) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&ExtendedBuffer);
             base.size = 0;
         }
         BSTArrayBase_dtor(&base);
     }
 
-    Callback* data() { return allocator.local ? allocator.buffer : allocator.heap; }
+    CombatDelegateBase* data() { return ExtendedBuffer.local ? ExtendedBuffer.buffer : ExtendedBuffer.heap; }
 
-    Allocator allocator;
+    Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
 // One bucket entry of the key-to-list table.
-struct TableEntry {
-    uint32_t key;
-    void* value;
-    TableEntry* next;
+struct BSTScatterTableEntry {
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // The result of a lookup: the entry and whether there was one.
 struct TableLookup {
-    TableEntry* entry;
+    BSTScatterTableEntry* entry;
     bool found;
 };
 
@@ -487,25 +487,25 @@ struct CombatEventSource {
     uint8_t field_00[0xc];
     uint32_t Map_uiSize;
     uint8_t field_10[0x8];
-    TableEntry* Map_pTerminator;
+    BSTScatterTableEntry* Map_pTerminator;
     uint8_t field_20[0x8];
-    TableEntry* Map_pTable;
-    BSSpinLock lock;
+    BSTScatterTableEntry* Map_pTable;
+    BSSpinLock Lock;
     uint32_t uiRegisteredEvents;
     uint32_t uiModifiedCount;
 
-    TableEntry* entryFor(uint32_t key, uint32_t hash)
+    BSTScatterTableEntry* entryFor(uint32_t key, uint32_t hash)
     {
-        TableEntry* result = NULL;
+        BSTScatterTableEntry* result = NULL;
         if (Map_pTable) {
-            TableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
-            if (entry && entry->next) {
+            BSTScatterTableEntry* entry = &Map_pTable[hash & (Map_uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) {
+                    if (entry->Key == key) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != Map_pTerminator);
             }
         }
@@ -527,7 +527,7 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 {
     bool called = false;
     if ((uiRegisteredEvents & (1 << CombatEventT_CombatPathTeleportEvent_uiEventID)) > 0) {
-        ScopedLock guard(&lock);
+        ScopedLock guard(&Lock);
 
         uint32_t key = CombatEventT_CombatPathTeleportEvent_uiEventID;
         uint32_t stamp = uiModifiedCount;
@@ -536,14 +536,14 @@ bool CombatEventSource::NotifyInternal(void* arEvent)
 
         TableLookup found = find(key, hash);
         if (found.found) {
-            void* list = found.entry->value;
-            CallbackArray arrayCopy;
+            void* list = found.entry->Value;
+            BSTSmallArray_CombatDelegateBase_16 arrayCopy;
             BSTArray_CopyTo_CombatDelegateBase(list, &arrayCopy);
 
             for (uint32_t i = 0; i < arrayCopy.base.size; ++i) {
-                Callback* callback = &arrayCopy.data()[i];
+                CombatDelegateBase* callback = &arrayCopy.data()[i];
                 if (uiModifiedCount == stamp || CombatEventSource_IsRegistered_CombatPathTeleportEvent(this, callback)) {
-                    callback->function(callback, arEvent);
+                    callback->pFunction(callback, arEvent);
                     called = true;
                 }
             }

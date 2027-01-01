@@ -125,7 +125,7 @@ class Sky {
     NiColor SunSpecularColor;
     char windFogAndTime[0x36c - 0x31c];
     SKY_MODE eMode;
-    char skySounds[0x378 - 0x370];
+    char pSkySoundList[0x378 - 0x370];
     float fFlash;
     char flashAndMoonTimers[0x394 - 0x37c];
     unsigned int uiFlags;

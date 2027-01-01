@@ -29,13 +29,13 @@ struct RegistrarContext
 {
     void GameScript_BindBGSNoteTypeToScript();
 
-    CategoryRegistry* registry;   // 0x00
+    CategoryRegistry* pPtr;   // 0x00
 };
 
 // Registers form type 0x32 as "Holotape".
 void RegistrarContext::GameScript_BindBGSNoteTypeToScript()
 {
-    registry->RegisterObjectType(0x32, "Holotape");
+    pPtr->RegisterObjectType(0x32, "Holotape");
 }
 
 // @f4 0x1413b1770  bsmain/BSQueuedResourceCollection.h:216

@@ -57,11 +57,11 @@ FormOrInventoryObj* GameScript_FormOrInventoryObj_ctor_uint64(FormOrInventoryObj
 
 // @f4 0x1412c6520  game/script/BGSGameScriptInventoryObj.cpp:40
 struct Obj {
-    void* m_value;
-    unsigned short m_type;
+    void* pFormOrContainer;
+    unsigned short usUniqueID;
 };
 
-void* GameScript_FormOrInventoryObj_GetForm(Obj* self) { return self->m_type == 0 ? self->m_value : 0; }
+void* GameScript_FormOrInventoryObj_GetForm(Obj* self) { return self->usUniqueID == 0 ? self->pFormOrContainer : 0; }
 
 // @f4 0x1412c6540  game/script/BGSGameScriptInventoryObj.cpp:48
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -77,12 +77,12 @@ void* GameScript_FormOrInventoryObj_GetContainer(char* self)
 
 // @f4 0x1412c6560  game/script/BGSGameScriptInventoryObj.cpp:56
 struct UnkObject {
-    uint64_t unk00;
-    uint16_t unk08;
+    uint64_t pFormOrContainer;
+    uint16_t usUniqueID;
 };
 
 unsigned int GameScript_FormOrInventoryObj_GetUniqueID(UnkObject* self) {
-    return self->unk08;
+    return self->usUniqueID;
 }
 
 // @f4 0x1412c6570  game/script/BGSGameScriptInventoryObj.cpp:65
@@ -106,10 +106,10 @@ RefrOrInventoryObj* GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj
 namespace ns_GameScript_RefrOrInventoryObj_ctor_uint64 {
 
 // What a script object handle refers to: the reference (may be null), its owner and a unique id.  src: modding community (F4SE VMRefHandle)
-struct VMRefHandle {
-    TESObjectREFR* refr;
-    TESObjectREFR* owner;
-    uint16_t uniqueId;
+struct GameScript_RefrOrInventoryObj {
+    TESObjectREFR* pRef;
+    TESObjectREFR* pContainer;
+    uint16_t usUniqueID;
 };
 
 // The game's script machine: its handle policy object at 0x1e0.  src: modding community (F4SE GameVM)
@@ -124,12 +124,12 @@ extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 void GameScript_HandlePolicy_GetInventoryObjFromHandle(HandlePolicy* policy, uint64_t handle, TESObjectREFR** owner, uint16_t* uniqueId, TESObjectREFR** refr);
 
 // Resolves a script object handle into the reference it stands for (all empty when it resolves to nothing).  src: modding community (F4SE 0.6.23)
-VMRefHandle* GetRefFromHandle(VMRefHandle* ref, uint64_t ahObj)
+GameScript_RefrOrInventoryObj* GetRefFromHandle(GameScript_RefrOrInventoryObj* ref, uint64_t ahObj)
 {
-    ref->refr = 0;
-    ref->owner = 0;
-    ref->uniqueId = 0;
-    GameScript_HandlePolicy_GetInventoryObjFromHandle(&BSTSingletonSDMBase_pinstanceS_GameVM->handlePolicy, ahObj, &ref->owner, &ref->uniqueId, &ref->refr);
+    ref->pRef = 0;
+    ref->pContainer = 0;
+    ref->usUniqueID = 0;
+    GameScript_HandlePolicy_GetInventoryObjFromHandle(&BSTSingletonSDMBase_pinstanceS_GameVM->handlePolicy, ahObj, &ref->pContainer, &ref->usUniqueID, &ref->pRef);
     return ref;
 }
 }   // namespace ns_GameScript_RefrOrInventoryObj_ctor_uint64
@@ -227,14 +227,14 @@ struct GameScript_IsInContainer_RefrOrInventoryObj_Object
 {
     bool GameScript_IsInContainer_RefrOrInventoryObj() const;
 
-    uint64_t unk00;
-    void*    object; // 0x08
-    uint16_t count;  // 0x10
+    uint64_t pRef;
+    void*    pContainer; // 0x08
+    uint16_t usUniqueID;  // 0x10
 };
 
 bool GameScript_IsInContainer_RefrOrInventoryObj_Object::GameScript_IsInContainer_RefrOrInventoryObj() const
 {
-    if (object && count)
+    if (pContainer && usUniqueID)
         return true;
     return false;
 }
@@ -300,8 +300,8 @@ struct Object {
     NiObjectNET* pType;  // 08
 };
 
-struct Owner {
-    Object* data;  // 00
+struct BSTSmartPointer_BSScript_Object {
+    Object* pPtr;  // 00
 };
 
 struct IObjectHandlePolicy {
@@ -345,14 +345,14 @@ struct IVirtualMachine : Registry {
     virtual void* GetObjectBindPolicy();  // 1A8
 };
 
-void BSScript_ObjectBindPolicy_BindObject(void* manager, Owner* owner, void* item);
+void BSScript_ObjectBindPolicy_BindObject(void* manager, BSTSmartPointer_BSScript_Object* owner, void* item);
 
-void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(Owner* owner, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryObj(BSTSmartPointer_BSScript_Object* owner, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     uint32_t index = 0;
     NiObjectNET* object = 0;
-    if (owner->data->pType) {
-        object = owner->data->pType;
+    if (owner->pPtr->pType) {
+        object = owner->pPtr->pType;
         _InterlockedIncrement(&object->refCount);
     }
     if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
@@ -376,7 +376,7 @@ struct ObjectTypeInfo
     virtual void* destroy(uint32_t flags);
     uint32_t uiRefCount;
     uint32_t field_0c;
-    uint8_t field_10;
+    void* sName;
 };
 
 struct Object
@@ -385,9 +385,9 @@ struct Object
     ObjectTypeInfo* pType;
 };
 
-struct Wrapper
+struct BSTSmartPointer_BSScript_Object
 {
-    Object* node;
+    Object* pPtr;
 };
 
 struct IObjectHandlePolicy
@@ -464,15 +464,15 @@ struct IVirtualMachine
 };
 
 // Looks up a value through a shared object and, if it is accepted, forwards it to a registry.
-void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(Wrapper* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
+void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptInventoryObj(BSTSmartPointer_BSScript_Object* wrapper, void* akCObj, IObjectHandlePolicy* akHandlePolicy, IVirtualMachine* arVM)
 {
     ObjectTypeInfo* shared = 0;
     uint32_t value = 0;
-    if (wrapper->node->pType) {
-        shared = wrapper->node->pType;
+    if (wrapper->pPtr->pType) {
+        shared = wrapper->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&shared->uiRefCount));
     }
-    if (arVM->GetTypeIDForScriptObject(&shared->field_10, &value)) {
+    if (arVM->GetTypeIDForScriptObject(&shared->sName, &value)) {
         void* item = akHandlePolicy->GetHandleForObject(0x40, akCObj);
         if (akHandlePolicy->HandleIsType(value, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), wrapper, item);
@@ -491,7 +491,7 @@ namespace ns_BGSGameScriptInventoryObj_lambda_a1d9fca8_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -503,11 +503,11 @@ bool BGSGameScriptInventoryObj_lambda_a1d9fca8_operator_call(void* context, Entr
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -629,11 +629,11 @@ public:
     long uiRefCount;  // 08
 };
 
-struct ComplexTypePointer {
-    ObjectTypeInfo* object;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
 };
 
-TypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const ComplexTypePointer& type, bool isArray);
+TypeInfo BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(const BSTSmartPointer_BSScript_ObjectTypeInfo& type, bool isArray);
 
 class IVirtualMachine {
 public:
@@ -646,15 +646,15 @@ public:
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void Unk08();
-    virtual bool GetComplexType(uint32_t index, ComplexTypePointer& type);
+    virtual bool GetComplexType(uint32_t index, BSTSmartPointer_BSScript_ObjectTypeInfo& type);
 };
 
 // Builds the type information for the source's complex type, or the plain object type when it has none.
 TypeInfo BSScript_TypeTraits_TESForm_QTypeInfo_BGSGameScriptInventoryObj_2(IVirtualMachine* arVM)
 {
-    ComplexTypePointer pobjType = {0};
+    BSTSmartPointer_BSScript_ObjectTypeInfo pobjType = {0};
     TypeInfo result = arVM->GetComplexType(0, pobjType) ? BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(pobjType, false) : TypeInfo(1);
-    ObjectTypeInfo* object = pobjType.object;
+    ObjectTypeInfo* object = pobjType.pPtr;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     return result;

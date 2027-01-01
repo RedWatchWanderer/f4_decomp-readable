@@ -130,9 +130,9 @@ public:
     bool NextChunk();
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 namespace BSStreamer
@@ -169,7 +169,7 @@ struct PerkRankData
     void LoadFrom(const BSStreamer::ScrapStreamer& arStreamer);
 
     BGSPerk* pPerk;            // 00
-    uint8_t cRank;          // 08
+    uint8_t cCurrentRank;          // 08
 };
 
 
@@ -200,9 +200,9 @@ void BGSPerkRankArray::Load(TESFile* apFile)
                 apFile->NextChunk();
                 PerkRankData& rank = pPerksA[i];
                 BSStreamer::ScrapStreamer stream;
-                stream.m_size = apFile->m_chunkSize;
+                stream.m_size = apFile->m_actualChunkSize;
                 stream.Allocate();
-                stream.Start(apFile->m_formVersion);
+                stream.Start(apFile->m_currentform_sFormVersion);
                 if (apFile->GetChunkData(stream.m_data, stream.m_size))
                     rank.LoadFrom(stream);
                 stream.Free();
@@ -216,7 +216,7 @@ void BGSPerkRankArray::Load(TESFile* apFile)
 // @f4 0x1401468f0  shared/formcomponents/BGSPerkRankArray.cpp:447
 struct VisitEntry
 {
-    const void* key;
+    const void* pPerk;
     void* value;
 };
 
@@ -229,7 +229,7 @@ struct EntryCollection
 {
     uintptr_t collectionState;
     VisitEntry* entries;
-    uint32_t count;
+    uint32_t uiPerkCount;
 
     void BGSPerkRankArray_ForEachPerk(EntryVisitor& arVisitor);
 };
@@ -240,7 +240,7 @@ void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& arVisitor)
     {
         int status = 1;
         uint32_t i = 0;
-        while (i < count && status == 1)
+        while (i < uiPerkCount && status == 1)
         {
             status = arVisitor.Visit(entries[i]);
             ++i;

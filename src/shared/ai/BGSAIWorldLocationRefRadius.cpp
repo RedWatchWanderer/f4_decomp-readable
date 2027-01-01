@@ -457,9 +457,9 @@ struct TESObjectREFR
     NiPoint3A data_Location;
 };
 
-struct ReferencePtr
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* reference;
+    TESObjectREFR* m_pObject;
 };
 
 struct BGSAIWorldLocationRefRadius
@@ -474,14 +474,14 @@ struct BGSAIWorldLocationRefRadius
     float GetRefDistanceSqFrom(TESObjectREFR* candidate);
 };
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, ReferencePtr* result);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, BSPointerHandleSmartPointer* result);
 
 float BGSAIWorldLocationRefRadius::GetRefDistanceSqFrom(TESObjectREFR* apThatRef)
 {
     float distance = FLT_MAX;
-    ReferencePtr spref = {nullptr};
+    BSPointerHandleSmartPointer spref = {nullptr};
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&centerHandle, &spref);
-    TESObjectREFR* reference = spref.reference;
+    TESObjectREFR* reference = spref.m_pObject;
     if (reference)
     {
         if (Contains(apThatRef))
@@ -678,7 +678,7 @@ struct NiRefObject {
 
 struct Obj {
     uint64_t a;
-    uint64_t b;
+    uint64_t SourceFiles;
     uint64_t c;
     uint64_t d;
     NiRefObject counter;
@@ -752,11 +752,11 @@ public:
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
-    uint32_t value;
-    uint32_t Index() const { return value & ((1u << IndexBits) - 1); }
+    uint32_t iBits;
+    uint32_t Index() const { return iBits & ((1u << IndexBits) - 1); }
     bool SameAge(const BSUntypedPointerHandle& other) const
     {
-        return ((value ^ other.value) & (((1u << AgeBits) - 1) << IndexBits)) == 0;
+        return ((iBits ^ other.iBits) & (((1u << AgeBits) - 1) << IndexBits)) == 0;
     }
 };
 
@@ -778,7 +778,7 @@ public:
         const uint32_t index = handle.Index();
         const HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         bool valid = false;
-        if ((entry.handle.value & HandleEntry::kInUse) && entry.handle.SameAge(handle))
+        if ((entry.handle.iBits & HandleEntry::kInUse) && entry.handle.SameAge(handle))
             valid = entry.object->HandleIndex() == index;
         return valid;
     }
@@ -820,17 +820,17 @@ class BGSAIWorldLocationRefRadius : public BGSTypedItem<BGSAIWorldLocationRefRad
 public:
     virtual bool IsValid() const;
 private:
-    BSPointerHandle<TESObjectREFR> refHandle;
-    float radius;
-    float height;
-    float angleTolerance;
-    bool usesMinimumRadius;
+    BSPointerHandle<TESObjectREFR> hRef;
+    float fRadius;
+    float fHeight;
+    float fAngleTolerance;
+    bool bPreferSoftPathing;
 };
 
 // src: PC_PDB_2019 0x14000bbb0
 bool BGSAIWorldLocationRefRadius::IsValid() const
 {
-    return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(refHandle) &&
+    return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(hRef) &&
         (GetWorldSpace() || GetCell());
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_IsValid
@@ -840,11 +840,11 @@ struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint8_t unk18;
+    uint8_t bPreferSoftPathing;
 };
 
 unsigned int BGSAIWorldLocationRefRadius_GetPreferSoftPathing(UnkObject* self) {
-    return self->unk18;
+    return self->bPreferSoftPathing;
 }
 
 // @f4 0x14000bc40  shared/ai/BGSAIWorldLocationRefRadius.cpp:356
@@ -884,7 +884,7 @@ struct BGSAIWorldLocationRefRadius;
 
 struct Member8_Object
 {
-	char data[0x4];
+	char iBits[0x4];
 };
 
 struct Memberc_Object
@@ -906,9 +906,9 @@ struct BGSAIWorldLocationRefRadius
 {
 	char pad00[0x8];
 	Member8_Object hRef;
-	Memberc_Object kc;
-	Member10_Object k10;
-	Member14_Object k14;
+	Memberc_Object fRadius;
+	Member10_Object fHeight;
+	Member14_Object fAngleTolerance;
 	Member18_Object k18;
 };
 
@@ -918,9 +918,9 @@ void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, uns
 void BGSAIWorldLocationRefRadius_LoadGame(BGSAIWorldLocationRefRadius* apThis, unsigned __int64 apLoadGameBuffer)
 {
 	BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &apThis->hRef);
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->kc, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k10, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k14, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fRadius, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fHeight, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->fAngleTolerance, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->k18, 1, 1);
 }
 }   // namespace ns_BGSAIWorldLocationRefRadius_LoadGame
@@ -942,15 +942,15 @@ void BGSAIWorldLocationRefRadius::InitLoadGame()
 
 // @f4 0x14000be80  shared/ai/BGSAIWorldLocationRefRadius.cpp:120
 namespace ns_BGSAIWorldLocationRefRadius_Allocate {
-struct Handle
+struct BSPointerHandle_TESObjectREFR
 {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 struct BGSAIWorldLocationRefRadius
 {
     void* vtable;
-    Handle hRef;
+    BSPointerHandle_TESObjectREFR hRef;
     float fRadius;
     float fHeight;
     float fAngleTolerance;
@@ -1004,9 +1004,9 @@ struct TESObjectREFR
     TESBoundObject* data_pObjectReference;
 };
 
-struct RefPointer
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
 extern WorldLocationFactory* BGSAIWorldLocationRefRadius_LocFactory;
@@ -1021,22 +1021,22 @@ extern float fFurnitureMarkerAngleTolerance_uValue_str;
 extern float fHeadingMarkerAngleTolerance_uValue_str;
 extern float fDefaultAngleTolerance_uValue_str;
 
-Handle* TESObjectREFR_GetHandle(void*, void*);
+BSPointerHandle_TESObjectREFR* TESObjectREFR_GetHandle(void*, void*);
 unsigned char TESObjectREFR_IsFurniture(void*);
 
-BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(const RefPointer& aspRef, float afRadius)
+BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(const NiPointer_TESObjectREFR& aspRef, float afRadius)
 {
 
     BGSAIWorldLocationRefRadius* presult = BGSAIWorldLocationRefRadius_LocFactory->Create();
-    Handle handle;
-    presult->hRef.value = TESObjectREFR_GetHandle(aspRef.object, &handle)->value;
+    BSPointerHandle_TESObjectREFR handle;
+    presult->hRef.iBits = TESObjectREFR_GetHandle(aspRef.m_pObject, &handle)->iBits;
 
     float height = fAIMinLocationHeight_uValue_str;
     if (afRadius > fAIMinLocationHeight_uValue_str)
         height = afRadius;
     (&presult->fHeight)[0] = height;
 
-    TESBoundObject* pbound = aspRef.object->data_pObjectReference;
+    TESBoundObject* pbound = aspRef.m_pObject->data_pObjectReference;
     if (!(!pbound->IsHeadingMarker() && pbound != pXMarker)) {
         if (!(afRadius > fAIMarkerDestinationRadius_uValue_str))
             afRadius = fAIMarkerDestinationRadius_uValue_str;
@@ -1046,7 +1046,7 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(const RefPoint
         (fieldPtr1)[0] = true;
         presult->fAngleTolerance = angleTolerance;
     } else {
-        if (TESObjectREFR_IsFurniture(aspRef.object) != 0)
+        if (TESObjectREFR_IsFurniture(aspRef.m_pObject) != 0)
         {
             float radius = fAIFurnitureDestinationRadius_uValue_str;
             if (afRadius > fAIFurnitureDestinationRadius_uValue_str)
@@ -1141,9 +1141,9 @@ namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESBoundObject : public TESForm {};
 struct OBJ_REFR
 {
-    NiPoint3A rotation;                 // +00 guess
-    NiPoint3A position;                 // +10 guess
-    TESBoundObject* pBaseObject;         // +20 guess
+    NiPoint3A Angle;                 // +00 guess
+    NiPoint3A Location;                 // +10 guess
+    TESBoundObject* pObjectReference;         // +20 guess
 };
 
 class TESObjectREFR : public TESForm,
@@ -1206,7 +1206,7 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::Allocate(
     presult->hRef = aspRef.m_pObject->GetHandle();
     presult->fHeight = afHeight > fAIMinLocationHeight.uValue.f ? afHeight : fAIMinLocationHeight.uValue.f;
 
-    TESBoundObject* pbound = aspRef.m_pObject->data.pBaseObject;
+    TESBoundObject* pbound = aspRef.m_pObject->data.pObjectReference;
     if (pbound->IsHeadingMarker() || pbound == pXMarker)
     {
         presult->fRadius = afRadius > fAIMarkerDestinationRadius.uValue.f ? afRadius : fAIMarkerDestinationRadius.uValue.f;

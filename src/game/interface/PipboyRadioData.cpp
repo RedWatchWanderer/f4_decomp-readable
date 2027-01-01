@@ -40,15 +40,15 @@ PipboyRadioData::PipboyRadioData(PipboyDataGroupArg_PipboyDataGroup_ctor* arThro
 
 // @f4 0x140c4b900  game/interface/PipboyRadioData.cpp:76
 namespace ns_PipboyRadioData_Populate {
-struct ScatterEntry { float freq; uint64_t state; };
-struct ScatterTable {
-    uint32_t field0; uint32_t count; uint32_t field2; uint32_t field3;
-    const void* sentinel; uint8_t pad18[8]; ScatterEntry* entries;
+struct BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy { float Item; uint64_t pNext; };
+struct BSTScatterTable {
+    uint32_t field0; uint32_t uiSize; uint32_t uiFree; uint32_t uiLastFree;
+    const void* pTerminator; uint8_t pad18[8]; BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pTable;
 };
 struct BSTScatterTableDefaultHashPolicy {};
 template <class T, class P> class BSTSet {
 public:
-    uint64_t header; ScatterTable table;
+    uint64_t header; BSTScatterTable table;
 };
 struct PipboyArray { public: void Clear(); };
 namespace RadioManager {
@@ -75,42 +75,42 @@ void PipboyRadioData_Populate(PipboyRadioData* radio, bool)
     radio->rRadioStations.Clear();
 
     BSTSet<float, BSTScatterTableDefaultHashPolicy> radioStations;
-    radioStations.table.sentinel = BSTScatterTableKernel_deadbeef_float_BSTSetKeyValuePolicy;
-    radioStations.table.count = 0;
-    radioStations.table.field2 = 0;
-    radioStations.table.field3 = 0;
-    radioStations.table.entries = 0;
+    radioStations.table.pTerminator = BSTScatterTableKernel_deadbeef_float_BSTSetKeyValuePolicy;
+    radioStations.table.uiSize = 0;
+    radioStations.table.uiFree = 0;
+    radioStations.table.uiLastFree = 0;
+    radioStations.table.pTable = 0;
 
     RadioManager::EnumeratePlayerDiscoveredStations(radioStations);
 
-    ScatterEntry* block = radioStations.table.entries;
-    ScatterEntry* cur = nullptr;
-    ScatterEntry* last = nullptr;
+    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* block = radioStations.table.pTable;
+    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* cur = nullptr;
+    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* last = nullptr;
     if (block != nullptr) {
-        uint32_t count = radioStations.table.count;
+        uint32_t count = radioStations.table.uiSize;
         cur = block;
         last = block + count;
         while (block != nullptr) {
             if (cur >= last)
                 break;
-            if (cur->state != 0)
+            if (cur->pNext != 0)
                 break;
             ++cur;
         }
     }
 
-    ScatterEntry* limit = nullptr;
+    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* limit = nullptr;
     if (block != nullptr) {
-        limit = block + radioStations.table.count;
+        limit = block + radioStations.table.uiSize;
     }
     if (cur == limit)
         goto done;
 
     for (;;) {
-        radio->AddStation(cur->freq);
+        radio->AddStation(cur->Item);
         do {
             ++cur;
-        } while (cur < last && cur->state == 0);
+        } while (cur < last && cur->pNext == 0);
         if (cur == limit)
             break;
     }
@@ -152,14 +152,14 @@ struct PipboyRadioData {
     uint64_t rRootValue;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
-    PipboyArray* inner;  // A8
+    PipboyArray* rRadioStations;  // A8
 
     void PipboyRadioData_DoClearData();
 };
 
 void PipboyRadioData::PipboyRadioData_DoClearData()
 {
-    inner->PipboyArray_Clear();
+    rRadioStations->PipboyArray_Clear();
 }
 }   // namespace ns_PipboyRadioData_DoClearData
 
@@ -180,11 +180,11 @@ extern "C" void PipboyRadioData_DoClearSink(void* self)
 struct ObjectWithValue28;
 struct ArrayHolder {
     uint8_t pad0[0x18];
-    void** items;
+    void** Elements_pBuffer;
 };
 struct Owner {
     uint8_t pad0[0xa8];
-    ArrayHolder* holder;
+    ArrayHolder* rRadioStations;
 };
 
 uint32_t ReadValue28(const ObjectWithValue28* obj);
@@ -194,18 +194,18 @@ void* PipboyRadioData_GetRadioStation(Owner* self, uint32_t key)
 {
     void* result = 0;
     uint32_t i = 0;
-    if (ReadValue28((const ObjectWithValue28*)self->holder) != 0)
+    if (ReadValue28((const ObjectWithValue28*)self->rRadioStations) != 0)
     {
         do
         {
-            void* item = self->holder->items[i];
+            void* item = self->rRadioStations->Elements_pBuffer[i];
             uint32_t v = PipboyValue_GetId(item);
             if (v == key)
             {
                 result = item;
             }
             ++i;
-        } while (i < ReadValue28((const ObjectWithValue28*)self->holder));
+        } while (i < ReadValue28((const ObjectWithValue28*)self->rRadioStations));
     }
     return result;
 }
@@ -452,10 +452,10 @@ struct AddStationFunctor
 {
     BSContainer::ForEachResult operator()(const float& afFrequency) const
     {
-        pThis->AddStation(afFrequency);
+        __this->AddStation(afFrequency);
         return BSContainer::kContinue;
     }
-    PipboyRadioData* pThis;
+    PipboyRadioData* __this;
 };
 
 typedef BSTSetBase<BSTSetTraits<float, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator> > TargetSet;
@@ -519,11 +519,11 @@ public:
 
 // A hash table: a set.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
-class FrequencySet {
+class BSTScatterTableBase {
 public:
     struct Entry {
-        float key;
-        Entry* next;
+        float Item;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<BSTSetBase<BSTSetTraits<float,BSTScatterTableDefaultHashPolicy,BSTScatterTable  // src: modding community (Buffout 4 PDB)
@@ -531,9 +531,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_lambda_321bd5c9(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // SetForEachConstShimFunctor<_lambda_321bd5c940c24e2e4d863a71598746b7_>: adds a station for each frequency (the lambda's type has no name in C++).
@@ -549,38 +549,38 @@ struct SetWork321bd5c9 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void FrequencySet::BSTScatterTableBase_ForEachImpl_lambda_321bd5c9<SetWork321bd5c9>(SetWork321bd5c9& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_321bd5c9<SetWork321bd5c9>(SetWork321bd5c9& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key);
+        result = functor(entry->Item);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_321bd5c9
 
 // @f4 0x140c4c1e0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_float_BSTSetKeyValuePolicy {
-struct Entry {
+struct BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy {
     void* field_00;
-    void* payload;
+    void* pNext;
 };
 
 struct EntryTable {
@@ -590,7 +590,7 @@ struct EntryTable {
     uint32_t field_0c;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
-    Entry* entries;
+    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* entries;
 };
 
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -599,17 +599,17 @@ void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_float_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(Entry*, Entry*), bool abFreeMemory)
+void BSTScatterTableBase_KillTable_float_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy*, BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy*), bool abFreeMemory)
 {
-    Entry* entry = table->entries;
+    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* entry = table->entries;
     if (entry) {
         uint32_t uisize = table->count;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (entry->payload) {
+                if (entry->pNext) {
                     aFunctor(entry, entry);
-                    entry->payload = 0;
+                    entry->pNext = 0;
                 }
                 ++entry;
             } while (uisize != 0);
@@ -637,12 +637,12 @@ struct Entry {
     void* resource;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t field_00;
     Counts counts;
-    uint32_t field_0c;
+    uint32_t uiLastFree;
     uint8_t field_10[16];
-    Entry* entries;
+    Entry* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(Entry* entry, Entry* source);
@@ -652,9 +652,9 @@ extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Releases every entry's resource, frees the entry block and clears the counts.
-void BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy(Container* container)
+void BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy(BSTScatterTableBase* container)
 {
-    Entry* entries = container->entries;
+    Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
         uint32_t remaining = container->counts.count;
@@ -668,18 +668,18 @@ void BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy(Container* container)
                 ++entry;
             } while (remaining != 0);
         }
-        void* block = container->entries;
+        void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
         container->counts.count = 0;
         container->counts.field_08 = 0;
-        container->entries = 0;
-        container->field_0c = 0;
+        container->pTable = 0;
+        container->uiLastFree = 0;
     } else {
         container->counts.count = 0;
         container->counts.field_08 = 0;
-        container->field_0c = 0;
+        container->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy
@@ -730,7 +730,7 @@ struct PipboyRadioData
 {
     void* vtable;
     uint8_t unk08[0x58];
-    CRITICAL_SECTION criticalSection;
+    CRITICAL_SECTION PipboyDataMutex;
     uint8_t unk88[0x10];
     void* eventVtable;
     void* radioVtable;
@@ -753,7 +753,7 @@ PipboyRadioData* PipboyRadioData_scalar_deleting_dtor(PipboyRadioData* object, u
     object->radioVtable = BSTEventSink_RadioManager_PipboyRadioTuningEvent_vftable;
     object->eventVtable = BSTEventSink_RadioManager_PipboyFrequencyDetectionEvent_vftable;
     object->vtable = PipboyDataGroup_vftable;
-    imp_DeleteCriticalSection(&object->criticalSection);
+    imp_DeleteCriticalSection(&object->PipboyDataMutex);
     BSTEventSource_PipboyValueChangedEvent_dtor(&object->unk08);
     if (deleteFlags & 1)
     {

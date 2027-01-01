@@ -53,7 +53,7 @@ namespace ns_NiBlendInterpolator_RegisterStreamables {
 
 // src: modding community (Gamebryo NiBlendInterpolator::InterpArrayItem: 32 bytes, the interpolator first)
 struct InterpArrayItem {
-    NiInterpolator* interpolator;  // 00
+    NiInterpolator* m_spInterpolator;  // 00
     void* unk08;
     void* unk10;
     void* unk18;
@@ -66,10 +66,10 @@ public:
 
     void* unk08;
     void* unk10;
-    uint8_t flags;              // 18 (bit 0: manager controlled)
-    uint8_t arraySize;          // 19
+    uint8_t m_uFlags;              // 18 (bit 0: manager controlled)
+    uint8_t m_ucArraySize;          // 19
     uint8_t unk1A[6];
-    InterpArrayItem* items;     // 20
+    InterpArrayItem* m_pkInterpArray;     // 20
 };
 
 bool NiInterpolator_RegisterStreamables(NiBlendInterpolator* interpolator, NiStream& stream);  // NiInterpolator::RegisterStreamables
@@ -81,11 +81,11 @@ bool RegisterStreamables(NiBlendInterpolator* interpolator, NiStream& kStream)
     if (!NiInterpolator_RegisterStreamables(interpolator, kStream)) {
         return false;
     }
-    if (!(interpolator->flags & 1)) {
-        for (uint8_t uc = 0; uc < interpolator->arraySize; ++uc) {
-            InterpArrayItem& item = interpolator->items[uc];
-            if (item.interpolator) {
-                item.interpolator->RegisterStreamables(kStream);
+    if (!(interpolator->m_uFlags & 1)) {
+        for (uint8_t uc = 0; uc < interpolator->m_ucArraySize; ++uc) {
+            InterpArrayItem& item = interpolator->m_pkInterpArray[uc];
+            if (item.m_spInterpolator) {
+                item.m_spInterpolator->RegisterStreamables(kStream);
             }
         }
     }
@@ -153,7 +153,7 @@ namespace ns_NiBlendInterpolator_dtor {
 struct NiRefObject {
     virtual void GetRTTI() = 0;
     virtual void Release() = 0;
-    volatile long m_refCount;
+    volatile long m_uiRefCount;
 };
 
 // One 32-byte element of the interpolator array. src: PDB 1.10.155
@@ -201,7 +201,7 @@ NiBlendInterpolator::~NiBlendInterpolator()
         while (--i >= 0) {
             NiRefObject* const object = (--item)->m_spInterpolator;
             if (object != nullptr) {
-                unsigned int remaining = _InterlockedDecrement(&object->m_refCount);
+                unsigned int remaining = _InterlockedDecrement(&object->m_uiRefCount);
                 if (remaining == 0)
                     object->Release();
             }
@@ -552,13 +552,13 @@ public:
 };
 
 struct ChildEntry {
-    NiControllerTarget* target;
+    NiControllerTarget* m_spInterpolator;
     uint8_t unk08[0x18];
 };
 
 __forceinline void UpdateEntry(const ChildEntry& entry) {
-    if (entry.target) {
-        entry.target->Collapse();
+    if (entry.m_spInterpolator) {
+        entry.m_spInterpolator->Collapse();
     }
 }
 
@@ -566,30 +566,30 @@ struct ChildGroup {
     void NiBlendInterpolator_Collapse();
 
     uint8_t unk00[0x19];
-    uint8_t childCount;
-    uint8_t mode;
+    uint8_t m_ucArraySize;
+    uint8_t m_ucInterpCount;
     uint8_t unk1b[5];
-    ChildEntry* children;
-    NiControllerTarget* single;
+    ChildEntry* m_pkInterpArray;
+    NiControllerTarget* m_pkSingleInterpolator;
 };
 
 // Updates the single target or every child target.
 void ChildGroup::NiBlendInterpolator_Collapse() {
-    if (mode == 1) {
-        single->Collapse();
+    if (m_ucInterpCount == 1) {
+        m_pkSingleInterpolator->Collapse();
         return;
     }
-    for (uint8_t uc = 0; uc < childCount; ++uc) {
-        UpdateEntry(children[uc]);
+    for (uint8_t uc = 0; uc < m_ucArraySize; ++uc) {
+        UpdateEntry(m_pkInterpArray[uc]);
     }
 }
 
 // @f4 0x141c2a710  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:270
 struct WeightedEntry
 {
-	void*   object;  // 00
+	void*   m_spInterpolator;  // 00
 	uint8_t unk08[4];
-	float   weight;  // 0C
+	float   m_fNormalizedWeight;  // 0C
 	uint8_t unk10[0x10];
 };
 
@@ -599,23 +599,23 @@ public:
 	uint8_t NiBlendInterpolator_GetHighestWeightedIndex() const;
 
 	uint8_t        unk00[0x19];
-	uint8_t        count;     // 19
-	uint8_t        mode;      // 1A
-	uint8_t        selected;  // 1B
+	uint8_t        m_ucArraySize;     // 19
+	uint8_t        m_ucInterpCount;      // 1A
+	uint8_t        m_ucSingleIdx;  // 1B
 	uint32_t       pad1C;     // 1C
-	WeightedEntry* entries;   // 20
+	WeightedEntry* m_pkInterpArray;   // 20
 };
 
 uint8_t WeightedSelector::NiBlendInterpolator_GetHighestWeightedIndex() const
 {
-	if (mode == 1)
-		return selected;
+	if (m_ucInterpCount == 1)
+		return m_ucSingleIdx;
 	float bestWeight = 0.0f;
 	uint8_t ucHighIndex = 0xFF;
-	for (uint8_t uc = 0; uc < count; ++uc) {
-		if (entries[uc].object && entries[uc].weight > bestWeight) {
+	for (uint8_t uc = 0; uc < m_ucArraySize; ++uc) {
+		if (m_pkInterpArray[uc].m_spInterpolator && m_pkInterpArray[uc].m_fNormalizedWeight > bestWeight) {
 			ucHighIndex = uc;
-			bestWeight = entries[uc].weight;
+			bestWeight = m_pkInterpArray[uc].m_fNormalizedWeight;
 		}
 	}
 	if (ucHighIndex == 0xFF)
@@ -676,30 +676,30 @@ extern void NiObject_ProcessClone(NiObject *self, NiCloningProcess &kCloning);
 class NiCloningProcess {
 public:
   struct Node {
-    NiObject *key;
-    NiObject *value;
-    Node *next;
+    NiObject *Key;
+    NiObject *Value;
+    Node *pNext;
   };
   void *allocator;
-  unsigned flags, capacity, freeCount, lastFree;
-  Node *sentinel;
+  unsigned flags, m_kCloneMap_uiSize, m_kCloneMap_uiFree, m_kCloneMap_uiLastFree;
+  Node *m_kCloneMap_pTerminator;
   void *allocStorage;
-  Node *entries;
+  Node *m_kCloneMap_pTable;
 
   Node *Find(NiObject *const &key) const {
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
     Node *found = 0;
-    if (entries) {
-      Node *node = entries + (hash & (capacity - 1));
-      if (node && node->next) {
+    if (m_kCloneMap_pTable) {
+      Node *node = m_kCloneMap_pTable + (hash & (m_kCloneMap_uiSize - 1));
+      if (node && node->pNext) {
         do {
-          if (node->key == key) {
+          if (node->Key == key) {
             found = node;
             break;
           }
-          node = node->next;
-        } while (node && node != sentinel);
+          node = node->pNext;
+        } while (node && node != m_kCloneMap_pTerminator);
       }
     }
     return found;
@@ -708,7 +708,7 @@ public:
     Node *found = Find(key);
     bool exists = found != 0;
     if (exists)
-      value = found->value;
+      value = found->Value;
     return exists;
   }
 };
@@ -816,37 +816,37 @@ extern "C" char NiBlendInterpolator_vftable;
 struct BlendLayout {
     const void* vtable;            // 0x00
     unsigned char reserved08[0x10];
-    unsigned char flags;           // 0x18
-    unsigned char arraySize;       // 0x19
-    unsigned char interpCount;     // 0x1a
-    unsigned char singleIdx;       // 0x1b
-    signed char highPriority;      // 0x1c
-    signed char nextHighPriority;  // 0x1d
+    unsigned char m_uFlags;           // 0x18
+    unsigned char m_ucArraySize;       // 0x19
+    unsigned char m_ucInterpCount;     // 0x1a
+    unsigned char m_ucSingleIdx;       // 0x1b
+    signed char m_cHighPriority;      // 0x1c
+    signed char m_cNextHighPriority;  // 0x1d
     unsigned char reserved1e[2];
-    void* interpArray;             // 0x20
-    void* singleInterpolator;      // 0x28
-    float weightThreshold;         // 0x30
-    float singleTime;              // 0x34
-    float highSumOfWeights;        // 0x38
-    float nextHighSumOfWeights;    // 0x3c
-    float highEaseSpinner;         // 0x40
+    void* m_pkInterpArray;             // 0x20
+    void* m_pkSingleInterpolator;      // 0x28
+    float m_fWeightThreshold;         // 0x30
+    float m_fSingleTime;              // 0x34
+    float m_fHighSumOfWeights;        // 0x38
+    float m_fNextHighSumOfWeights;    // 0x3c
+    float m_fHighEaseSpinner;         // 0x40
 };
 
 BlendLayout* NiBlendInterpolator_ctor(BlendLayout* self)
 {
     NiInterpolator_ctor(self);
     self->vtable = &NiBlendInterpolator_vftable;
-    memset(&self->flags, 0, 3);
-    self->singleIdx = 0xff;
-    self->interpArray = 0;
-    self->singleInterpolator = 0;
-    self->weightThreshold = 0.0f;
-    self->highPriority = -128;
-    self->nextHighPriority = -128;
-    self->singleTime = -FLT_MAX;
-    self->highSumOfWeights = -FLT_MAX;
-    self->nextHighSumOfWeights = -FLT_MAX;
-    self->highEaseSpinner = -FLT_MAX;
+    memset(&self->m_uFlags, 0, 3);
+    self->m_ucSingleIdx = 0xff;
+    self->m_pkInterpArray = 0;
+    self->m_pkSingleInterpolator = 0;
+    self->m_fWeightThreshold = 0.0f;
+    self->m_cHighPriority = -128;
+    self->m_cNextHighPriority = -128;
+    self->m_fSingleTime = -FLT_MAX;
+    self->m_fHighSumOfWeights = -FLT_MAX;
+    self->m_fNextHighSumOfWeights = -FLT_MAX;
+    self->m_fHighEaseSpinner = -FLT_MAX;
     return self;
 }
 
@@ -1055,8 +1055,8 @@ namespace ns_NiStreamLoadBinary_char_NiStream {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -1076,32 +1076,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Reads one value from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamLoadBinary<char>(NiStream& kStream, char& value)
 {
-    NiBinaryStreamLoad(*kStream.input, &value, 1);
+    NiBinaryStreamLoad(*kStream.m_pkIstr, &value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_char_NiStream
 
@@ -1111,8 +1111,8 @@ namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_NiBlendInterpolator {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // src: RTTI (class key)
@@ -1135,32 +1135,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Reads one value from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamLoadBinary<NiTFlags<uint8_t, NiBlendInterpolator>>(NiStream& kStream, NiTFlags<uint8_t, NiBlendInterpolator>& value)
 {
-    NiBinaryStreamLoad(*kStream.input, &value, 1);
+    NiBinaryStreamLoad(*kStream.m_pkIstr, &value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_NiBlendInterpolator
 
@@ -1170,8 +1170,8 @@ namespace ns_NiStreamSaveBinary_char_NiStream {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -1191,32 +1191,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Writes one value to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamSaveBinary<char>(NiStream& kStream, char& value)
 {
-    NiBinaryStreamSave(*kStream.output, &value, 1);
+    NiBinaryStreamSave(*kStream.m_pkOstr, &value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_char_NiStream
 
@@ -1226,8 +1226,8 @@ namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_NiBlendInterpolator {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // src: RTTI (class key)
@@ -1250,32 +1250,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Writes one value to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamSaveBinary<NiTFlags<uint8_t, NiBlendInterpolator>>(NiStream& kStream, NiTFlags<uint8_t, NiBlendInterpolator>& value)
 {
-    NiBinaryStreamSave(*kStream.output, &value, 1);
+    NiBinaryStreamSave(*kStream.m_pkOstr, &value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_NiBlendInterpolator
 
@@ -1344,7 +1344,7 @@ void MemoryManager_Deallocate(void*, void*, int);
 struct NiInterpolator {
     virtual void slot0() = 0;
     virtual void release() = 0;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct InterpArrayItem {
@@ -1378,7 +1378,7 @@ void* NiBlendInterpolator_InterpArrayItem_vector_deleting_dtor(InterpArrayItem* 
             NiInterpolator* sp = (&item->m_spInterpolator)[0];
             if (sp != 0)
             {
-                long n = _InterlockedDecrement(&sp->refCount);
+                long n = _InterlockedDecrement(&sp->m_uiRefCount);
                 if (n == 0)
                     sp->release();
             }
@@ -1390,7 +1390,7 @@ void* NiBlendInterpolator_InterpArrayItem_vector_deleting_dtor(InterpArrayItem* 
     NiInterpolator* sp = (&self->m_spInterpolator)[0];
     if (sp != 0)
     {
-        long n = _InterlockedDecrement(&sp->refCount);
+        long n = _InterlockedDecrement(&sp->m_uiRefCount);
         if (n == 0)
             sp->release();
     }

@@ -91,7 +91,7 @@ namespace ns_NiPSysVortexFieldModifier_LoadBinary {
 struct NiPSysVortexFieldModifier
 {
 	char pad00[0x50];
-	NiPoint3 direction;  // +0x50
+	NiPoint3 m_kDirection;  // +0x50
 };
 
 void NiPSysFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStream* stream);
@@ -100,7 +100,7 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 void NiPSysVortexFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStream& kStream)
 {
 	NiPSysFieldModifier_LoadBinary(self, &kStream);
-	NiPoint3_LoadBinary(&self->direction, &kStream);
+	NiPoint3_LoadBinary(&self->m_kDirection, &kStream);
 }
 }   // namespace ns_NiPSysVortexFieldModifier_LoadBinary
 
@@ -174,11 +174,11 @@ namespace ns_NiPSysVortexFieldModifier_ProcessClone {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
-struct CloneMap {
+struct NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -186,41 +186,41 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
     void* pad00;
-    CloneMap cloneMap;  // +0x08
+    NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr cloneMap;  // +0x08
 };
 
 struct NiPSysVortexFieldModifier {
     char pad00[0x30];
-    NiObject* fieldObj; // +0x30
+    NiObject* m_pkFieldObj; // +0x30
 };
 
 void NiPSysVortexFieldModifier_ProcessClone(NiPSysVortexFieldModifier* self, NiCloningProcess& kCloning)
@@ -229,10 +229,10 @@ void NiPSysVortexFieldModifier_ProcessClone(NiPSysVortexFieldModifier* self, NiC
     NiObject* clone = 0;
     kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysVortexFieldModifier* dest = (NiPSysVortexFieldModifier*)clone;
-    if (self->fieldObj) {
+    if (self->m_pkFieldObj) {
         NiObject* fieldClone;
-        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
-        dest->fieldObj = cloned ? fieldClone : self->fieldObj;
+        bool cloned = kCloning.cloneMap.Lookup(self->m_pkFieldObj, fieldClone);
+        dest->m_pkFieldObj = cloned ? fieldClone : self->m_pkFieldObj;
     }
 }
 }   // namespace ns_NiPSysVortexFieldModifier_ProcessClone

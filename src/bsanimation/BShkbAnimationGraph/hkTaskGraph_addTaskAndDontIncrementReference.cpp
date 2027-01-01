@@ -37,9 +37,9 @@ public:
 
 struct TaskInfo
 {
-    TaskInfo() throw() : ptr(0) {}
+    TaskInfo() throw() : m_task(0) {}
 
-    hkTask* ptr;
+    hkTask* m_task;
     uint32_t m_multiplicity;
     uint32_t pad;
 };
@@ -67,10 +67,10 @@ uint16_t* hkTaskGraph::hkTaskGraph_addTaskAndDontIncrementReference(uint16_t* ou
     new (&m_tasks_m_data[*sizePtr]) TaskInfo();
     TaskInfo* taskInfo = &m_tasks_m_data[*sizePtr];
     ++*sizePtr;
-    hkTask* old = taskInfo->ptr;
+    hkTask* old = taskInfo->m_task;
     if (old && old != task)
         old->Release();
-    taskInfo->ptr = task;
+    taskInfo->m_task = task;
     taskInfo->m_multiplicity = multiplicity;
     return outSize;
 }

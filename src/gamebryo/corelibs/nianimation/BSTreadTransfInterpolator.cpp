@@ -31,7 +31,7 @@ namespace ns_BSTreadTransfInterpolator_RegisterStreamables {
 // src: reasoned layout from this function: one 0x48-byte tread, its name at +0x40
 struct LinkInfo {
     uint8_t unk00[0x40];
-    BSFixedString* nameStorage[1];  // 40 (a BSFixedString)
+    BSFixedString* Name[1];  // 40 (a BSFixedString)
 };
 
 // src: RTTI (.?AVBSTreadTransfInterpolator@@, a NiKeyBasedInterpolator); fields from this function
@@ -53,7 +53,7 @@ bool RegisterStreamables(BSTreadTransfInterpolator* interpolator, NiStream& arSt
     bool bret = NiKeyBasedInterpolator_RegisterStreamables(interpolator, arStream);
     if (bret) {
         for (unsigned int ui = 0; ui < interpolator->uiNumLinks; ++ui) {
-            arStream.RegisterFixedString(*reinterpret_cast<BSFixedString*>(interpolator->Links[ui].nameStorage));
+            arStream.RegisterFixedString(*reinterpret_cast<BSFixedString*>(interpolator->Links[ui].Name));
         }
         if (interpolator->spLerpData) {
             interpolator->spLerpData->RegisterStreamables(arStream);
@@ -117,11 +117,11 @@ public:
     uint64_t unk2a8, unk2b0, unk2b8, unk2c0;
     uint64_t unk2c8, unk2d0, unk2d8, unk2e0;
     uint64_t unk2e8, unk2f0, unk2f8, unk300;
-    uint64_t unk308, unk310, unk318, unk320;
-    uint64_t unk328, unk330, unk338, unk340;
-    uint64_t unk348, unk350, unk358, unk360;
-    uint64_t unk368, unk370, unk378, unk380;
-    uint64_t unk388, unk390, unk398;
+    uint64_t unk308, m_pkSearchPath, unk318, m_kObjects_m_pBase;
+    uint64_t unk328, unk330, unk338, m_kObjectSizes_m_pBase;
+    uint64_t unk348, unk350, unk358, m_kTopObjects_m_pBase;
+    uint64_t unk368, unk370, unk378, m_kFixedStrings_m_pBase;
+    uint64_t unk388, unk390, m_pkIstr;
     NiBinaryStream* m_pkOstr;
 };
 
@@ -133,9 +133,9 @@ static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t siz
 
 
 struct LinkInfo {
-    NiQuatTransform first;
-    NiQuatTransform second;
-    uint64_t third;
+    NiQuatTransform Start;
+    NiQuatTransform End;
+    uint64_t Name;
 };
 
 // src: RTTI
@@ -148,11 +148,11 @@ void NiQuatTransform_SaveBinary(NiQuatTransform* part, NiStream* stream);
 class BSTreadTransfInterpolator {
 public:
     uint64_t unk00, unk08, unk10;
-    LinkInfo* items;
-    uint32_t itemCount;
+    LinkInfo* Links;
+    uint32_t uiNumLinks;
     uint32_t fCurrLerp;
     uint64_t unk28;
-    NiFloatData* target;
+    NiFloatData* spLerpData;
 
     void SaveBinary(NiStream& stream);
 };
@@ -160,13 +160,13 @@ public:
 void BSTreadTransfInterpolator::SaveBinary(NiStream& arStream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, &arStream);
-    WriteBytes(&arStream, &itemCount, 4);
-    for (uint32_t ui = 0; ui < itemCount; ui++) {
-        NiStream_SaveFixedString(&arStream, &items[ui].third);
-        NiQuatTransform_SaveBinary(&items[ui].first, &arStream);
-        NiQuatTransform_SaveBinary(&items[ui].second, &arStream);
+    WriteBytes(&arStream, &uiNumLinks, 4);
+    for (uint32_t ui = 0; ui < uiNumLinks; ui++) {
+        NiStream_SaveFixedString(&arStream, &Links[ui].Name);
+        NiQuatTransform_SaveBinary(&Links[ui].Start, &arStream);
+        NiQuatTransform_SaveBinary(&Links[ui].End, &arStream);
     }
-    arStream.SaveLinkID(target);
+    arStream.SaveLinkID(spLerpData);
 }
 }   // namespace ns_BSTreadTransfInterpolator_SaveBinary
 
@@ -294,7 +294,7 @@ public:
     struct LinkInfo
     {
         char pad[0x40];
-        BSFixedString name;             // 0x40
+        BSFixedString Name;             // 0x40
     };
 
     virtual ~BSTreadTransfInterpolator();
@@ -318,7 +318,7 @@ BSTreadTransfInterpolator::~BSTreadTransfInterpolator()
         while (--count >= 0)
         {
             --link;
-            link->name.~BSFixedString();
+            link->Name.~BSFixedString();
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -342,7 +342,7 @@ namespace ns_BSTreadTransfInterpolator_GetKeyCount {
 
 struct NiFloatData {
     uint8_t unk00[0x10];
-    uint32_t count;
+    uint32_t m_uiNumKeys;
 };
 
 struct BSTreadTransfInterpolator {
@@ -355,7 +355,7 @@ struct BSTreadTransfInterpolator {
 uint32_t BSTreadTransfInterpolator::BSTreadTransfInterpolator_GetKeyCount(uint16_t usChannel)
 {
     if (usChannel == 0 && spLerpData)
-        return spLerpData->count;
+        return spLerpData->m_uiNumKeys;
     return 0;
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyCount
@@ -371,11 +371,11 @@ namespace ns_BSTreadTransfInterpolator_GetKeyType {
 // with the size in bytes of one key after them (our own words).
 struct KeyGroup
 {
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown04[0x4];
-    void* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    void* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiFloatData); its key group as nif.xml names it (Data)
@@ -392,13 +392,13 @@ public:
     uint32_t GetKeyType(uint16_t channel) const;
 
     unsigned char unknown010[0x20];
-    NiFloatData* data;   // 030
+    NiFloatData* spLerpData;   // 030
 };
 
 uint32_t BSTreadTransfInterpolator::GetKeyType(uint16_t usChannel) const
 {
-    if (usChannel == 0 && data)
-        return data->data.interpolation;
+    if (usChannel == 0 && spLerpData)
+        return spLerpData->data.m_eType;
     return NiAnimationKey::NOINTERP;
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyType
@@ -436,11 +436,11 @@ class NiAnimationKey;
 // with the size in bytes of one key after them (our own words).
 struct KeyGroup
 {
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown04[0x4];
-    void* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    void* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiFloatData); its key group as nif.xml names it (Data)
@@ -457,13 +457,13 @@ public:
     void* GetKeyArray(uint16_t channel) const;
 
     unsigned char unknown010[0x20];
-    NiFloatData* data;   // 030
+    NiFloatData* spLerpData;   // 030
 };
 
 void* BSTreadTransfInterpolator::GetKeyArray(uint16_t usChannel) const
 {
-    if (usChannel == 0 && data)
-        return data->data.keys;
+    if (usChannel == 0 && spLerpData)
+        return spLerpData->data.m_pkKeys;
     return NULL;
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyArray
@@ -479,11 +479,11 @@ namespace ns_BSTreadTransfInterpolator_GetKeyStride {
 // with the size in bytes of one key after them (our own words).
 struct KeyGroup
 {
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown04[0x4];
-    void* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    void* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiFloatData); its key group as nif.xml names it (Data)
@@ -500,13 +500,13 @@ public:
     uint8_t GetKeyStride(uint16_t channel) const;
 
     unsigned char unknown010[0x20];
-    NiFloatData* data;   // 030
+    NiFloatData* spLerpData;   // 030
 };
 
 uint8_t BSTreadTransfInterpolator::GetKeyStride(uint16_t usChannel) const
 {
-    if (usChannel == 0 && data)
-        return data->data.keySize;
+    if (usChannel == 0 && spLerpData)
+        return spLerpData->data.m_ucKeySize;
     return 0;
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyStride

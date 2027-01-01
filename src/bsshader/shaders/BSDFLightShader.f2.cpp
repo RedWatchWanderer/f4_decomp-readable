@@ -89,8 +89,8 @@ inline const XMVECTOR &PositionScale(const NiTransform &transform) {
     return *reinterpret_cast<const XMVECTOR *>(&transform.m_Translate);
 }
 struct NiFrustum {
-    float left, right, top, bottom, nearPlane, farPlane;
-    bool orthographic;
+    float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
+    bool m_bOrtho;
 };
 // Q14: use a four-scalar constructor for the ratio and individual fields for the frustum and limits.
 struct ShaderVector {
@@ -227,7 +227,7 @@ struct BSShadowDirectionalLight : BSShadowLight {
     float fsplits[4];
 };
 struct Accumulator : NiRefObject {
-    NiCamera *camera;
+    NiCamera *m_pkCamera;
 };
 struct RenderTargetProperties {
     unsigned uiWidth, uiHeight, eFormat, uiMultiSample;
@@ -560,7 +560,7 @@ inline float ViewToDeviceDepth(float depth, float farPlane, float nearPlane) {
     return (depth * farPlane * inverseRange - nearOffset) / depth;
 }
 inline XMVECTOR FarDeviceDepth(const NiFrustum &frustum) {
-    float depth = ViewToDeviceDepth(frustum.farPlane, frustum.farPlane, frustum.nearPlane);
+    float depth = ViewToDeviceDepth(frustum.m_fFar, frustum.m_fFar, frustum.m_fNear);
     if (depth >= 0.99999988f)
         depth = 0.99999988f;
     return XMVectorReplicate(depth);
@@ -796,7 +796,7 @@ void BSDFLightShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     if (technique & 0x2000003) {
         XMMATRIX &output = WorldViewProjConstant(vertexGroup);
         const NiLight *light = apCurrentPass->ppSceneLights[0]->spLight;
-        const float nearPlane = BSShaderManager_spMainCamera->m_kViewFrustum.nearPlane, farPlane = BSShaderManager_spMainCamera->m_kViewFrustum.farPlane;
+        const float nearPlane = BSShaderManager_spMainCamera->m_kViewFrustum.m_fNear, farPlane = BSShaderManager_spMainCamera->m_kViewFrustum.m_fFar;
         const float inverseRange = 1.0f / (farPlane - nearPlane);
         const float nearOffset = farPlane * nearPlane * inverseRange;
         // Q14: use the vector minimum here and the scalar clamp for the screen passes.
@@ -842,10 +842,10 @@ void BSDFLightShader::SetupGeometry(BSRenderPass *apCurrentPass) {
                 }
             }
             if (technique & 2) {
-                const NiCamera *sceneCamera = BSShaderManager_GetCurrentAccumulator()->camera;
+                const NiCamera *sceneCamera = BSShaderManager_GetCurrentAccumulator()->m_pkCamera;
                 BSShadowDirectionalLight *shadow = static_cast<BSShadowDirectionalLight *>(apCurrentPass->ppSceneLights[0]);
                 const float filter = BSShadowLight_fDirShadowDistance;
-                const float cameraNear = sceneCamera->m_kViewFrustum.nearPlane, cameraFar = sceneCamera->m_kViewFrustum.farPlane;
+                const float cameraNear = sceneCamera->m_kViewFrustum.m_fNear, cameraFar = sceneCamera->m_kViewFrustum.m_fFar;
                 const unsigned count = shadow->uiShadowMapCount < 4 ? shadow->uiShadowMapCount : 4;
                 float fsplitdistcache[4];
                 unsigned split = 0;
@@ -882,10 +882,10 @@ void BSDFLightShader::SetupGeometry(BSRenderPass *apCurrentPass) {
                     if (HasPixelConstant(11)) {
                         ShaderVector &size = PixelConstant<ShaderVector>(pixelGroup, 11, technique);
                         const NiFrustum kfrust = boxLight->lShadowMapData.Frustum(apCurrentPass->ucExtraParam);
-                        size.x = kfrust.right - kfrust.left;
-                        size.y = kfrust.top - kfrust.bottom;
-                        size.z = kfrust.nearPlane;
-                        size.w = kfrust.farPlane;
+                        size.x = kfrust.m_fRight - kfrust.m_fLeft;
+                        size.y = kfrust.m_fTop - kfrust.m_fBottom;
+                        size.z = kfrust.m_fNear;
+                        size.w = kfrust.m_fFar;
                     }
                     nextCascade = fsplitdistcache[2];
                 } else {
@@ -893,10 +893,10 @@ void BSDFLightShader::SetupGeometry(BSRenderPass *apCurrentPass) {
                         ShaderVector *frustums = &PixelConstant<ShaderVector>(pixelGroup, 11, technique);
                         for (unsigned i = 0; i < shadow->uiShadowMapCount; ++i) {
                             const NiFrustum kfrust = shadow->lShadowMapData.Frustum(i);
-                            frustums[i].x = kfrust.right - kfrust.left;
-                            frustums[i].y = kfrust.top - kfrust.bottom;
-                            frustums[i].z = kfrust.nearPlane;
-                            frustums[i].w = kfrust.farPlane;
+                            frustums[i].x = kfrust.m_fRight - kfrust.m_fLeft;
+                            frustums[i].y = kfrust.m_fTop - kfrust.m_fBottom;
+                            frustums[i].z = kfrust.m_fNear;
+                            frustums[i].w = kfrust.m_fFar;
                         }
                     }
                     const unsigned first = apCurrentPass->ucExtraParam;

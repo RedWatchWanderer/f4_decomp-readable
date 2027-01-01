@@ -94,34 +94,34 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(nullptr) {}
-    BSTSmartPointer(const BSTSmartPointer& aRhs) : pObject(aRhs.pObject)
+    BSTSmartPointer() : pPtr(nullptr) {}
+    BSTSmartPointer(const BSTSmartPointer& aRhs) : pPtr(aRhs.pPtr)
     {
-        if (pObject)
-            pObject->IncRef();
+        if (pPtr)
+            pPtr->IncRef();
     }
     ~BSTSmartPointer()
     {
-        if (pObject && pObject->DecRef() == 0) {
-            pObject->~T();
-            T::operator delete(pObject);
+        if (pPtr && pPtr->DecRef() == 0) {
+            pPtr->~T();
+            T::operator delete(pPtr);
         }
     }
     const BSTSmartPointer& operator=(T* apRhs)
     {
-        T* oldObject = pObject;
+        T* oldObject = pPtr;
         if (apRhs != oldObject) {
             if (apRhs)
                 apRhs->IncRef();
-            pObject = apRhs;
+            pPtr = apRhs;
             if (oldObject && oldObject->DecRef() == 0)
                 delete oldObject;
         }
         return *this;
     }
-    T* operator->() const { return pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // A reference count kept in the object.  src: PC_PDB_2019
@@ -165,14 +165,14 @@ public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance()
     {
-        if (TBO_InstanceData* instanceData = pInstanceData) {
+        if (TBO_InstanceData* instanceData = spInstanceData) {
             if (_InterlockedDecrement(&instanceData->uiRefCount) == 0)
                 delete instanceData;
         }
     }
 
     TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 
 class ContainerItemExtra {
@@ -365,8 +365,8 @@ public:
     NiPoint3 boundMin;
     NiPoint3 boundMax;
     BGSMod::Template::Items templateItems;
-    BGSPreviewTransform previewTransform;
-    BGSSoundTagComponent soundTagComponent;
+    BGSPreviewTransform PreviewTransform;
+    BGSSoundTagComponent SoundTagComponent;
 };
 
 enum LeveledListAllBelowForce { DEFAULT };

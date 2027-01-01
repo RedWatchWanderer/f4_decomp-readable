@@ -26,27 +26,27 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDGet {
 struct TouchEvent
 {
     unsigned char unknown[0xa8];
-    unsigned value;
+    unsigned TouchPointID;
     void touchPointIDGet(unsigned* result) const;
 };
 
 void TouchEvent::touchPointIDGet(unsigned* result) const
 {
-    *result = value;
+    *result = TouchPointID;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDGet
 
 // @f4 0x14222d0a0  Scaleform/gfx/as3/obj/events/as3_obj_events_touchevent.cpp:331
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet {
-struct Record
+struct Scaleform_GFx_AS3_Instances_fl_events_TouchEvent
 {
     unsigned char unknown[0xa8];
-    unsigned value;
+    unsigned TouchPointID;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet(Record* self, void*, long value)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet(Scaleform_GFx_AS3_Instances_fl_events_TouchEvent* self, void*, long value)
 {
-    self->value = value;
+    self->TouchPointID = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet
 
@@ -102,16 +102,16 @@ class Value;
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -130,7 +130,7 @@ public:
 // src: STRING "The method instance::GestureEvent::updateAfterEvent() is not implemented"
 void GestureEvent::updateAfterEvent(const Value&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method instance::GestureEvent::updateAfterEvent() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method instance::GestureEvent::updateAfterEvent() is not implemented\n");
 }
 
 }
@@ -162,16 +162,16 @@ class Value;
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -190,7 +190,7 @@ public:
 // src: STRING "The method KeyboardEvent::updateAfterEvent() is not implemented"
 void KeyboardEvent::updateAfterEvent(const Value&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method KeyboardEvent::updateAfterEvent() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method KeyboardEvent::updateAfterEvent() is not implemented\n");
 }
 
 }
@@ -222,16 +222,16 @@ class Value;
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -250,7 +250,7 @@ public:
 // src: STRING "The method MouseEvent::updateAfterEvent() is not implemented"
 void MouseEvent::updateAfterEvent(const Value&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method MouseEvent::updateAfterEvent() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method MouseEvent::updateAfterEvent() is not implemented\n");
 }
 
 }
@@ -282,16 +282,16 @@ class Value;
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -310,7 +310,7 @@ public:
 // src: STRING "The method TimerEvent::updateAfterEvent() is not implemented"
 void TimerEvent::updateAfterEvent(const Value&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method TimerEvent::updateAfterEvent() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method TimerEvent::updateAfterEvent() is not implemented\n");
 }
 
 }
@@ -342,16 +342,16 @@ class Value;
 class VM
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
-    FlashUI* pUI;
+    uint64_t unk00, unk08, StringManagerRef, GC;
+    FlashUI* UI;
 };
 
 // Type information of an ActionScript object.
 class Traits
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk00, unk08, unk10, unk18, unk20, FirstOwnSlotNum, Parent, VArray_Data_Data;
+    uint64_t VArray_Data_Size, VArray_Data_Policy, Set, FirstOwnSlotInd, FixedValueSlotNumber, unk68, Flags, unk78;
     VM* pVM;
 };
 
@@ -370,7 +370,7 @@ public:
 // src: STRING "The method instance::TouchEvent::updateAfterEvent() is not implemented"
 void TouchEvent::updateAfterEvent(const Value&)
 {
-    pTraits->pVM->pUI->Output(FlashUI::Output_Warning, "The method instance::TouchEvent::updateAfterEvent() is not implemented\n");
+    pTraits->pVM->UI->Output(FlashUI::Output_Warning, "The method instance::TouchEvent::updateAfterEvent() is not implemented\n");
 }
 
 }

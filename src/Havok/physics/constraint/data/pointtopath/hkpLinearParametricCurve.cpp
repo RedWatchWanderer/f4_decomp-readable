@@ -40,16 +40,16 @@ public:
     hkpLinearParametricCurve() throw();
     virtual void v0();
 private:
-    Flag closedLoop;         // 0x14
+    Flag m_closedLoop;         // 0x14
     char pad15[0xb];
-    __m128 dirNotParallelToTangentAlongWholePath;   // 0x20
-    hkArrayEmpty points;      // 0x30
-    hkArrayEmpty distance;    // 0x40
+    __m128 m_dirNotParallelToTangentAlongWholePath;   // 0x20
+    hkArrayEmpty m_points;      // 0x30
+    hkArrayEmpty m_distance;    // 0x40
 };
 
 hkpLinearParametricCurve::hkpLinearParametricCurve() throw()
 {
-    dirNotParallelToTangentAlongWholePath = g_vectorfConstants_30_m128_f32_0;
+    m_dirNotParallelToTangentAlongWholePath = g_vectorfConstants_30_m128_f32_0;
 }
 }   // namespace ns_hkpLinearParametricCurve_ctor
 
@@ -103,7 +103,7 @@ class hkpLinearParametricCurve : public hkReferencedObject {
 public:
     virtual void getTangent(float t, hkVector4f& tangent) const;
     float m_smoothingFactor;
-    hkVector4f m_dirNotParallelToTangent;
+    hkVector4f m_dirNotParallelToTangentAlongWholePath;
     hkArray<hkVector4f> m_points;
 };
 
@@ -167,12 +167,12 @@ float hkpLinearParametricCurve::getStart() const
 struct CountHolder
 {
     uint8_t unk00[0x38];
-    int count;
+    int m_points_m_size;
 };
 
 float hkpLinearParametricCurve_getEnd(CountHolder* holder)
 {
-    return (float)(holder->count - 1);
+    return (float)(holder->m_points_m_size - 1);
 }
 
 // @f4 0x141f74d80  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:255
@@ -299,18 +299,18 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x14];
-    unsigned char m14; // +0x14
+    unsigned char m_closedLoop; // +0x14
 };
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
 Object2* hkpLinearParametricCurve_isClosedLoop(Object* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = apArg1->m14;
+    apArg2->m_bool = apArg1->m_closedLoop;
     return apArg2;
 }
 
@@ -360,7 +360,7 @@ void hkpLinearParametricCurve::addPoint(const hkVector4f& p)
 // @f4 0x141f750d0  Havok/physics/constraint/data/pointtopath/hkpLinearParametricCurve.cpp:336
 namespace ns_hkpLinearParametricCurve_getPointsToDraw {
 
-struct hkArrayBaseVector4f
+struct hkArray_hkVector4f
 {
     hkVector4f* m_data;
     int m_size;
@@ -369,7 +369,7 @@ struct hkArrayBaseVector4f
 
 struct hkArrayVector4f
 {
-    hkArrayBaseVector4f m_storage;
+    hkArray_hkVector4f m_storage;
 };
 
 struct hkArrayBaseFloat

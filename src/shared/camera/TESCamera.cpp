@@ -28,18 +28,18 @@ public:
     TESCamera();
     virtual ~TESCamera();
 
-    Field<float> unk08;   // 08
-    Field<float> unk0c;   // 0c
-    Field<float> unk10;   // 10
-    Field<float> unk14;   // 14
-    Field<float> unk18;   // 18
-    Field<uint32_t> unk1c;   // 1c
-    Field<uint64_t> unk20;   // 20
-    Field<uint64_t> unk28;   // 28
-    Field<uint8_t> unk30;   // 30
+    Field<float> RotationInput_x;   // 08
+    Field<float> RotationInput_y;   // 0c
+    Field<float> TranslationInput_x;   // 10
+    Field<float> TranslationInput_y;   // 14
+    Field<float> TranslationInput_z;   // 18
+    Field<uint32_t> fZoomInput;   // 1c
+    Field<uint64_t> spCameraRoot;   // 20
+    Field<uint64_t> spCurrentState;   // 28
+    Field<uint8_t> bEnabled;   // 30
 };
 
-TESCamera::TESCamera() : unk08(BSTPoint2_float_BSTPointDefaultOps_float_ZERO), unk0c(BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y), unk10(BSTPoint3_float_BSTPointDefaultOps_float_ZERO), unk14(BSTPoint3_float_BSTPointDefaultOps_float_ZERO_y), unk18(BSTPoint3_float_BSTPointDefaultOps_float_ZERO_z), unk1c(0), unk20(0), unk28(0), unk30(1)
+TESCamera::TESCamera() : RotationInput_x(BSTPoint2_float_BSTPointDefaultOps_float_ZERO), RotationInput_y(BSTPoint2_float_BSTPointDefaultOps_float_ZERO_y), TranslationInput_x(BSTPoint3_float_BSTPointDefaultOps_float_ZERO), TranslationInput_y(BSTPoint3_float_BSTPointDefaultOps_float_ZERO_y), TranslationInput_z(BSTPoint3_float_BSTPointDefaultOps_float_ZERO_z), fZoomInput(0), spCameraRoot(0), spCurrentState(0), bEnabled(1)
 {
 }
 }   // namespace ns_TESCamera_ctor
@@ -153,13 +153,13 @@ extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** aspRoot)
 // src: reasoned name. An object with a uint8_t field at +0x30.
 struct FieldHolder_u8_30 {
     char unk00[0x30];
-    uint8_t field;  // 30
+    uint8_t bEnabled;  // 30
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
 void TESCamera_SetEnabled(FieldHolder_u8_30* holder, uint8_t abEnabled)
 {
-    holder->field = abEnabled;
+    holder->bEnabled = abEnabled;
 }
 
 // @f4 0x14082e930  shared/camera/TESCamera.cpp:50
@@ -224,12 +224,12 @@ class BSTSmartPointer
 public:
     BSTSmartPointer& operator=(T* ptr)
     {
-        T* old = _ptr;
+        T* old = pPtr;
         if (ptr != old) {
             if (ptr) {
                 ptr->IncRef();
             }
-            _ptr = ptr;
+            pPtr = ptr;
             if (old && old->DecRef() == 0) {
                 delete old;
             }
@@ -237,9 +237,9 @@ public:
         return *this;
     }
 
-    T* get() const { return _ptr; }
+    T* get() const { return pPtr; }
 
-    T* _ptr;
+    T* pPtr;
 };
 
 // src: RTTI (TESCamera); members after CommonLibF4 TESCamera.h
@@ -249,17 +249,17 @@ public:
     void SetCameraState(TESCameraState* state);   // src: F4SE 0.6.23 GameCamera.h
 
     uint8_t unknown000[0x28];
-    BSTSmartPointer<TESCameraState> currentState;   // 28
+    BSTSmartPointer<TESCameraState> spCurrentState;   // 28
 };
 
 void TESCamera::SetCameraState(TESCameraState* apState)
 {
-    if (currentState.get()) {
-        currentState.get()->End();
+    if (spCurrentState.get()) {
+        spCurrentState.get()->End();
     }
-    currentState = apState;
-    if (currentState.get()) {
-        currentState.get()->Begin();
+    spCurrentState = apState;
+    if (spCurrentState.get()) {
+        spCurrentState.get()->Begin();
     }
 }
 }   // namespace ns_TESCamera_SetState
@@ -351,7 +351,7 @@ struct TESCameraState {
     virtual void End() = 0;
 
     void* reserved;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct TESCamera {
@@ -365,9 +365,9 @@ void TESCamera::SetState(TESCameraState** arState) {
     if (spCurrentState) spCurrentState->End();
     if (incoming != spCurrentState) {
         TESCameraState* old = spCurrentState;
-        if (incoming) _InterlockedIncrement(&incoming->refCount);
+        if (incoming) _InterlockedIncrement(&incoming->uiRefCount);
         spCurrentState = incoming;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+        if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
             delete old;
     }
     if (spCurrentState) spCurrentState->Begin();

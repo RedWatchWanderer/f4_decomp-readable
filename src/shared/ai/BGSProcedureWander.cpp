@@ -102,7 +102,7 @@ namespace ns_BGSProcedureWander_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -114,11 +114,11 @@ bool BGSProcedureWander_lambda_4b841932_operator_call(void* context, Entry** aHa
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -286,8 +286,8 @@ struct Link {
 };
 
 struct Request {
-    uint64_t unk00;
-    Link* link;
+    uint64_t rParams;
+    Link* rExecState;
 };
 
 struct Handler {
@@ -307,7 +307,7 @@ void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* target, Node* 
 
 void BGSProcedureWander_InitActorLocation(Handler* self, Request* arContext, void* arVisitor)
 {
-    Link* rexecState = arContext->link;
+    Link* rexecState = arContext->rExecState;
     if (!(rexecState->node && rexecState->node->IsValid()))
         self->InitExecState(arContext);
     if (rexecState->node && rexecState->node->IsValid())
@@ -459,7 +459,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -510,7 +510,7 @@ void RegisterProcedureWanderFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -605,7 +605,7 @@ uint64_t BGSProcedureWanderExecState_Process(uint64_t self, uint64_t arContext, 
 namespace ns_BGSProcedureWanderExecState_dtor {
 struct PathingRequest {
     virtual ~PathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
     int pad;
 };
 
@@ -615,7 +615,7 @@ struct IProcedureTreeExecState {
 
 struct BGSProcedureWanderExecState : IProcedureTreeExecState {
     char pad[0x18];
-    PathingRequest* ref;
+    PathingRequest* spPathRequest;
 
     void RecycleChildren() throw();
     virtual ~BGSProcedureWanderExecState() throw();
@@ -623,8 +623,8 @@ struct BGSProcedureWanderExecState : IProcedureTreeExecState {
 
 BGSProcedureWanderExecState::~BGSProcedureWanderExecState() throw() {
     RecycleChildren();
-    PathingRequest* r = ref;
-    if (r && _InterlockedDecrement((long*)&r->refCount) == 0)
+    PathingRequest* r = spPathRequest;
+    if (r && _InterlockedDecrement((long*)&r->uiRefCount) == 0)
         delete r;
 }
 }   // namespace ns_BGSProcedureWanderExecState_dtor
@@ -638,7 +638,7 @@ extern "C" long _InterlockedDecrement(volatile long* p);
 // A reference-counted engine object: vtable at +0, ref count at +8.  src: RTTI
 struct BSIntrusiveRefCounted {
     virtual ~BSIntrusiveRefCounted() {}
-    long refCount;
+    long uiRefCount;
 };
 
 // The wander procedure held by the exec state.  src: RTTI
@@ -682,7 +682,7 @@ struct BGSProcedureWanderExecState {
     virtual void unkSlot1() = 0;
     void clear();
 
-    IAIWorldLocation* volatile m_pProcedure;   // +0x08
+    IAIWorldLocation* volatile pLocation;   // +0x08
     uint64_t m_unk10;              // +0x10
     uint64_t m_unk18;              // +0x18
     BSIntrusiveRefCounted* volatile m_pRef; // +0x20
@@ -690,7 +690,7 @@ struct BGSProcedureWanderExecState {
 
 // clear: reasoned name from the body (drops the procedure and releases the held reference).  src: RTTI
 void BGSProcedureWanderExecState::clear() {
-    IAIWorldLocation* p = m_pProcedure;
+    IAIWorldLocation* p = pLocation;
     if (p) {
         void* a = p->QType();
         void* b = BSTSingletonImplicit_QInstance_IAIWorldLocation();
@@ -699,11 +699,11 @@ void BGSProcedureWanderExecState::clear() {
             ((BGSTargetHandle*)c)->Destroy(p);
         }
     }
-    m_pProcedure = 0;
+    pLocation = 0;
     BSIntrusiveRefCounted* r = m_pRef;
     if (r) {
         m_pRef = 0;
-        if (_InterlockedDecrement(&r->refCount) == 0) {
+        if (_InterlockedDecrement(&r->uiRefCount) == 0) {
             delete r;
         }
     }
@@ -876,7 +876,7 @@ struct AITimeStamp
 {
     void SaveGame(BGSSaveGameBuffer* buffer) const;
 
-    float m_time;
+    float fTimeStamp;
 };
 
 // src: PC_PDB_2019 (BGSProcedureWanderExecState)
@@ -1103,7 +1103,7 @@ struct AITimeStamp
 {
     void LoadGame(BGSLoadGameBuffer* buffer);
 
-    float m_time;
+    float fTimeStamp;
 };
 
 
@@ -1202,7 +1202,7 @@ class TESWorldSpace;
 class BGSProcessContext
 {
 public:
-    struct Data { Actor* pActor; } *pData;
+    struct Data { Actor* rProcessingActor; } *rParams;
 };
 
 extern __declspec(thread) unsigned etMemContextS;
@@ -1215,11 +1215,11 @@ struct ScopedMemoryContext
 
 struct BSPathingGoal
 {
-    float fTargetAngle;
+    float TargetPoint_x;
     char facingPoint[8];
     float fTargetAngleTolerance;
     char goalData[0x3b - 0x10];
-    unsigned char flags;
+    unsigned char Location_uiClientData;
 };
 
 struct BSIntrusiveRefCounted { long refCount; };
@@ -1279,42 +1279,42 @@ float AiFormulas_ComputeTimeTillNextWander(int) throw();
 extern float AITimer_fTimer;
 struct AITimeStamp
 {
-    float fTime;
-    __forceinline void SetFromNow(float afSeconds) throw() { fTime = AITimer_fTimer + afSeconds; }
+    float fTimeStamp;
+    __forceinline void SetFromNow(float afSeconds) throw() { fTimeStamp = AITimer_fTimer + afSeconds; }
 };
 
 class BGSProcedureWanderExecState
 {
 public:
     void* vtbl;
-    const IAIWorldLocation* pWanderLocation;
-    AITimeStamp RepathTimer;
+    const IAIWorldLocation* pLocation;
+    AITimeStamp fDelayTimer;
     char pad14[0xc];
-    BSTSmartPointer<PathingRequest> spRequest;
+    BSTSmartPointer<PathingRequest> spPathRequest;
 
     void BGSProcedureWanderExecState_ProcessLow(BGSProcessContext& arContext, bool abRideHorse) throw();
 };
 
 void BGSProcedureWanderExecState::BGSProcedureWanderExecState_ProcessLow(BGSProcessContext& arContext, bool abRideHorse) throw()
 {
-    Actor* ractor = arContext.pData->pActor;
-    if (pWanderLocation)
+    Actor* ractor = arContext.rParams->rProcessingActor;
+    if (pLocation)
     {
-        if (!Actor_IsPathing(ractor) && !pWanderLocation->IsInSameSpaceAs(ractor))
+        if (!Actor_IsPathing(ractor) && !pLocation->IsInSameSpaceAs(ractor))
         {
             if (!BGSProcedureBase_MountOrDismountHorse(arContext, abRideHorse))
             {
                 ScopedMemoryContext memoryContext;
                 PathingRequest* pNew = (PathingRequest*)operator_new(0x140);
                 pNew = pNew ? pNew->PathingRequest_ctor() : 0;
-                spRequest.BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(pNew);
-                Actor_BuildRequest_TESObjectCELL(ractor, spRequest, pWanderLocation->GetCenter(), pWanderLocation->GetParentCell(),
-                              pWanderLocation->GetWorldSpace(), pWanderLocation->GetRadius(), 0, false);
-                BSPathingGoal& goal = spRequest->Goal;
-                goal.flags &= ~1;
-                goal.flags |= 2;
-                if (Actor_SetPathfindingGoal_BSTSmartPointer(ractor, spRequest))
-                    RepathTimer.SetFromNow(AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(ractor)));
+                spPathRequest.BSTSmartPointer_operator_assign_PathingRequest_BSTSmartPointerIntrusiveRefCount_BGSProcedureEscort_2(pNew);
+                Actor_BuildRequest_TESObjectCELL(ractor, spPathRequest, pLocation->GetCenter(), pLocation->GetParentCell(),
+                              pLocation->GetWorldSpace(), pLocation->GetRadius(), 0, false);
+                BSPathingGoal& goal = spPathRequest->Goal;
+                goal.Location_uiClientData &= ~1;
+                goal.Location_uiClientData |= 2;
+                if (Actor_SetPathfindingGoal_BSTSmartPointer(ractor, spPathRequest))
+                    fDelayTimer.SetFromNow(AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(ractor)));
             }
         }
     }
@@ -1365,10 +1365,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -1376,45 +1376,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureWanderParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -1588,7 +1588,7 @@ uint32_t BGSProcedureWander_lambda_55b30771_operator_call(Functor* self, Form** 
 struct RefCounted
 {
 	virtual ~RefCounted();
-	long iRefCount;
+	long uiRefCount;
 };
 
 RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestClosePoint(RefCounted** apThis, RefCounted* const* apOther)
@@ -1596,9 +1596,9 @@ RefCounted** BSTSmartPointer_operator_assign_PathingRequest_PathingRequestCloseP
 	RefCounted* pNew = *apOther;
 	RefCounted* pOld = *apThis;
 	if (pNew)
-		_InterlockedIncrement(&pNew->iRefCount);
+		_InterlockedIncrement(&pNew->uiRefCount);
 	*apThis = pNew;
-	if (pOld && !_InterlockedDecrement(&pOld->iRefCount))
+	if (pOld && !_InterlockedDecrement(&pOld->uiRefCount))
 		delete pOld;
 	return apThis;
 }
@@ -1728,8 +1728,8 @@ AutoRegisterFactory<BSTDerivedCreator<BGSProcedureWander, IProcedure >, BSTCreat
 namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ctor {
 struct HeapArrayStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 void BSTArrayHeapAllocator_ctor(HeapArrayStorage* storage) throw();

@@ -216,15 +216,15 @@ class __declspec(novtable) IFuncCallQuery : public BSIntrusiveRefCounted {
 class RawFuncCallQuery : public IFuncCallQuery {
   public:
     CallType eCallType;
-    BSTSmartPointer<ObjectTypeInfo> spObjectType;
-    BSFixedString sFuncName;
+    BSTSmartPointer<ObjectTypeInfo> pObjType;
+    BSFixedString sName;
     Variable kSelf;
-    VariableHeapArray kArguments;
+    VariableHeapArray kArgs;
     __forceinline RawFuncCallQuery(CallType aeCallType, const BSTSmartPointer<ObjectTypeInfo> &aspObjectType,
                                    const BSFixedString &asFuncName, const Variable &akSelf,
                                    const BSScrapArray<Variable> &akArguments)
-        : eCallType(aeCallType), spObjectType(aspObjectType), sFuncName(asFuncName), kSelf(akSelf),
-          kArguments(akArguments) {}
+        : eCallType(aeCallType), pObjType(aspObjectType), sName(asFuncName), kSelf(akSelf),
+          kArgs(akArguments) {}
     virtual ~RawFuncCallQuery();
     static void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }

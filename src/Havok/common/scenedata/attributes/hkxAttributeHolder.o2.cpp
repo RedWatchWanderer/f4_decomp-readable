@@ -42,9 +42,9 @@ struct hkxAttributeGroup;
 struct hkxAttributeGroup
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
-    unsigned int m14; // +0x14
+    void* m_attributes_m_data; // +0x8
+    int m_attributes_m_size; // +0x10
+    unsigned int m_attributes_m_capacityAndFlags; // +0x14
 };
 
 void hkStringPtr_ctor(void*, void*);
@@ -53,9 +53,9 @@ void hkxAttributeGroup_operator_assign(void*, void*);
 void* hkxAttributeGroup_ctor_hkxAttributeHolder(hkxAttributeGroup* apArg1, void* other)
 {
     hkStringPtr_ctor(apArg1, other);
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m14 = 0x80000000;
+    apArg1->m_attributes_m_data = 0;
+    apArg1->m_attributes_m_size = 0;
+    apArg1->m_attributes_m_capacityAndFlags = 0x80000000;
     hkxAttributeGroup_operator_assign(apArg1, other);
     return apArg1;
 }
@@ -115,21 +115,21 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
 LocalHashSlot* hkArrayBase_hkxAttributeGroup_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -139,7 +139,7 @@ LocalHashSlot* hkArrayBase_hkxAttributeGroup_reserve(LocalHashTable* table, Loca
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }

@@ -725,14 +725,14 @@ struct ConditionFunctionInfo {
 
 // A pooled string handle (BSFixedString).
 struct ConditionString {
-    void* handle;   // 00
+    void* pData;   // 00
 };
 
 // A condition's function and its parameters.
 struct FUNCTION_DATA {
     uint16_t iFunction;   // 00
     char unk02[0x06];    // 02
-    void* params[2];     // 08
+    void* pParam[2];     // 08
 };
 
 extern ConditionFunctionInfo scriptFunctions_2[];  // the condition functions
@@ -753,7 +753,7 @@ void TESParameters_SetParameter(FUNCTION_DATA& condition, uint32_t auiParam, voi
         if (auiParam < scriptFunctions_2[function].paramCount) {
             const uint32_t type = scriptFunctions_2[function].params[auiParam].type;
             if (type == 0x4A || type == 0 || type == 0x53) {
-                ConditionString** slot = reinterpret_cast<ConditionString**>(&condition.params[auiParam]);
+                ConditionString** slot = reinterpret_cast<ConditionString**>(&condition.pParam[auiParam]);
                 ConditionString* string = *slot;
                 const char* text = static_cast<const char*>(apData);
                 if (text && *text) {
@@ -776,20 +776,20 @@ void TESParameters_SetParameter(FUNCTION_DATA& condition, uint32_t auiParam, voi
                 return;
             }
         }
-        condition.params[auiParam] = apData;
+        condition.pParam[auiParam] = apData;
         return;
     }
     switch (auiParam) {
     case 0:
-        *reinterpret_cast<uint64_t*>(&condition.params[0]) =
-            (*reinterpret_cast<uint64_t*>(&condition.params[0]) & 0xFFFF0000) | static_cast<uint16_t>(reinterpret_cast<uintptr_t>(apData));
+        *reinterpret_cast<uint64_t*>(&condition.pParam[0]) =
+            (*reinterpret_cast<uint64_t*>(&condition.pParam[0]) & 0xFFFF0000) | static_cast<uint16_t>(reinterpret_cast<uintptr_t>(apData));
         break;
     case 1:
-        *reinterpret_cast<uint64_t*>(&condition.params[0]) =
-            (*reinterpret_cast<uint64_t*>(&condition.params[0]) & 0xFFFF) | (reinterpret_cast<uint64_t>(apData) << 16);
+        *reinterpret_cast<uint64_t*>(&condition.pParam[0]) =
+            (*reinterpret_cast<uint64_t*>(&condition.pParam[0]) & 0xFFFF) | (reinterpret_cast<uint64_t>(apData) << 16);
         break;
     case 2:
-        condition.params[1] = apData;
+        condition.pParam[1] = apData;
         break;
     }
 }
@@ -916,7 +916,7 @@ namespace ns_TESParameters_lambda_62537c59_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -928,11 +928,11 @@ bool TESParameters_lambda_62537c59_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

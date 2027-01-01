@@ -6,18 +6,18 @@ class BSStaticStringT
 {
 public:
     char m_pBuffer[24];
-    char* m_pData;
-    unsigned short m_usLength;
-    unsigned short m_usCapacity;
+    char* pString;
+    unsigned short sLen;
+    unsigned short sMaxLen;
 
     bool Set(const char* apSrc, size_t auiMaxLen = 0)
     {
         size_t len = auiMaxLen ? auiMaxLen : strlen(apSrc);
         size_t needed = len + 1;
-        if (needed > m_usCapacity)
+        if (needed > sMaxLen)
         {
-            m_pData = m_pBuffer;
-            m_usCapacity = N;
+            pString = m_pBuffer;
+            sMaxLen = N;
             if (needed > N)
             {
                 needed = N;
@@ -27,27 +27,27 @@ public:
         {
             len = needed - 1;
         }
-        if (!m_pData)
+        if (!pString)
         {
             return false;
         }
-        if (m_usCapacity >= 1)
+        if (sMaxLen >= 1)
         {
-            size_t room = m_usCapacity < len ? m_usCapacity : len;
-            if (apSrc + len > m_pData && m_pData + room > apSrc)
+            size_t room = sMaxLen < len ? sMaxLen : len;
+            if (apSrc + len > pString && pString + room > apSrc)
             {
-                memmove_s(m_pData, room, apSrc, len);
+                memmove_s(pString, room, apSrc, len);
             }
             else
             {
-                memcpy_s(m_pData, room, apSrc, len);
+                memcpy_s(pString, room, apSrc, len);
             }
-            m_pData[len] = 0;
-            m_usLength = static_cast<unsigned short>(len <= 0xffff ? len : 0xffff);
+            pString[len] = 0;
+            sLen = static_cast<unsigned short>(len <= 0xffff ? len : 0xffff);
         }
         else
         {
-            m_usLength = 0;
+            sLen = 0;
         }
         return true;
     }

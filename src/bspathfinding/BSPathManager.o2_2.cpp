@@ -96,20 +96,20 @@ struct Owner;
 
 void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(Owner* owner); // forgets the registration
 
-struct Registration
+struct BSTScatterTableEntry
 {
-    Registration* BSTScatterTableEntry_scalar_deleting_dtor_PathingTaskData(uint32_t flags);
+    BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_PathingTaskData(uint32_t flags);
 
-    uint64_t         unk00;
-    Owner* owner; // 0x08
-    void*            unk10; // 0x10
+    uint64_t         Key;
+    Owner* Value; // 0x08
+    void*            pNext; // 0x10
 };
 
 // Deleting destructor: clears the registration and frees it when bit 0 is set.
-Registration* Registration::BSTScatterTableEntry_scalar_deleting_dtor_PathingTaskData(uint32_t flags)
+BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting_dtor_PathingTaskData(uint32_t flags)
 {
-    unk10 = NULL;
-    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(owner);
+    pNext = NULL;
+    BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(Value);
     if (flags & 1)
     {
         MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
@@ -137,14 +137,14 @@ struct PathingTaskData {
     long uiRefCount;
 };
 
-struct ManagedPointer {
-    PathingTaskData* object;
+struct BSTSmartPointer_PathingTaskData {
+    PathingTaskData* pPtr;
 
-    ManagedPointer* BSTSmartPointer_scalar_deleting_dtor_PathingTaskData(unsigned int flags);
+    BSTSmartPointer_PathingTaskData* BSTSmartPointer_scalar_deleting_dtor_PathingTaskData(unsigned int flags);
 };
 
-ManagedPointer* ManagedPointer::BSTSmartPointer_scalar_deleting_dtor_PathingTaskData(unsigned int flags) {
-    PathingTaskData* object = this->object;
+BSTSmartPointer_PathingTaskData* BSTSmartPointer_PathingTaskData::BSTSmartPointer_scalar_deleting_dtor_PathingTaskData(unsigned int flags) {
+    PathingTaskData* object = this->pPtr;
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0) {
             PathingTaskData_dtor(object);
@@ -423,10 +423,10 @@ struct Elem {
     uint8_t m_o00[0x48];
 };
 
-struct Array {
+struct BSTArray_BSPathingNode_BSScrapArrayAllocator {
     uint8_t m_o00[8];
-    Elem* m_o08;
-    uint32_t m_o10;
+    Elem* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t m_o14;
     uint8_t m_o18[1];
 };
@@ -434,14 +434,14 @@ struct Array {
 extern uint32_t BSTArrayBase_AddUninitialized(void* a1, Functor* a2, uint32_t a3, uint32_t a4);
 extern void BSPathingNode_ctor_2(void* a1, const void* a2);
 
-uint32_t BSTArray_BSPathingNode_BSScrapArrayAllocator_Add(Array* self, const void* aValue) {
+uint32_t BSTArray_BSPathingNode_BSScrapArrayAllocator_Add(BSTArray_BSPathingNode_BSScrapArrayAllocator* self, const void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_o08 = self;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->m_o10, 0x48);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self->m_o18, &functor, self->uiAllocSize, 0x48);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != 0xFFFFFFFF) {
-        Elem* dst = self->m_o08 + iindex;
+        Elem* dst = self->pBuffer + iindex;
         if (dst) {
             BSPathingNode_ctor_2(dst, aValue);
         }
@@ -465,8 +465,8 @@ struct Object
 
 struct PathManagerMessage
 {
-	PathingTaskData* p0;
-	unsigned int u8;
+	PathingTaskData* spTaskData;
+	unsigned int msgType;
 };
 
 struct Elem2_0
@@ -478,7 +478,7 @@ struct Elem2_0
 
 struct PathingTaskData
 {
-	volatile long u0;
+	volatile long uiRefCount;
 };
 
 unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThis, PathManagerMessage* aValue)
@@ -492,13 +492,13 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
-	v2->p0 = aValue->p0;
-	PathingTaskData* v3 = aValue->p0;
+	v2->p0 = aValue->spTaskData;
+	PathingTaskData* v3 = aValue->spTaskData;
 	if (v3)
 	{
-	_InterlockedIncrement(&v3->u0);
+	_InterlockedIncrement(&v3->uiRefCount);
 	}
-	v2->u8 = aValue->u8;
+	v2->u8 = aValue->msgType;
 	}
 	}
 	return v1;
@@ -508,36 +508,36 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 // @f4 0x1424aa8c0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_PathingTaskData {
 
-struct RefHolder
+struct BSTSmartPointer_PathingTaskData
 {
-    PathingTaskData* value;
+    PathingTaskData* pPtr;
 };
 
-struct Owner
+struct BSTObjectArena
 {
     uint8_t unk00[0x38];
-    uint32_t count;
+    uint32_t Size;
 };
 
 PathingTaskData** BSTObjectArena_Reserve_PathingTaskData(void* context);
 
-uint32_t BSTObjectArena_Add_PathingTaskData(Owner* owner, RefHolder* arElem)
+uint32_t BSTObjectArena_Add_PathingTaskData(BSTObjectArena* owner, BSTSmartPointer_PathingTaskData* arElem)
 {
     PathingTaskData** slot = BSTObjectArena_Reserve_PathingTaskData(owner);
     if (slot)
     {
-        *slot = arElem->value;
-        if (arElem->value)
-            _InterlockedIncrement(&arElem->value->uiRefCount);
+        *slot = arElem->pPtr;
+        if (arElem->pPtr)
+            _InterlockedIncrement(&arElem->pPtr->uiRefCount);
     }
-    return owner->count - 1;
+    return owner->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_PathingTaskData
 
 // @f4 0x1424aa900  bscore/bstlocklessqueue.h:218
 struct LockFreeQueue {
-    void* items[0x200];
-    volatile long readHead;
+    void* QueueA[0x200];
+    volatile long uiQueueStart;
     uint32_t pad00;
     uint64_t gap1_00;
     uint64_t gap1_01;
@@ -554,7 +554,7 @@ struct LockFreeQueue {
     uint64_t gap1_12;
     uint64_t gap1_13;
     uint64_t gap1_14;
-    volatile long readTail;
+    volatile long uiQueueFetched;
     uint32_t pad01;
     uint64_t gap2_00;
     uint64_t gap2_01;
@@ -571,7 +571,7 @@ struct LockFreeQueue {
     uint64_t gap2_12;
     uint64_t gap2_13;
     uint64_t gap2_14;
-    volatile long writeTail;
+    volatile long uiQueueEnd;
     uint32_t pad02;
     uint64_t gap3_00;
     uint64_t gap3_01;
@@ -588,7 +588,7 @@ struct LockFreeQueue {
     uint64_t gap3_12;
     uint64_t gap3_13;
     uint64_t gap3_14;
-    volatile long writeHead;
+    volatile long uiQueueAlloced;
 
     void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void* item);
 };
@@ -597,25 +597,25 @@ struct LockFreeQueue {
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void* item) {
     long i;
-    for (i = writeHead; ; i = writeHead) {
-        if (((readTail ^ (i + 1)) & 0x1ff) == 0) {
+    for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
+        if (((uiQueueFetched ^ (i + 1)) & 0x1ff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
+        } else if (_InterlockedCompareExchange(&uiQueueAlloced, i + 1, i) == i) {
             break;
         }
     }
-    items[i & 0x1ff] = item;
-    long j = writeTail;
-    if (items[j & 0x1ff]) {
+    QueueA[i & 0x1ff] = item;
+    long j = uiQueueEnd;
+    if (QueueA[j & 0x1ff]) {
         do {
-            if (writeTail == writeHead) {
+            if (uiQueueEnd == uiQueueAlloced) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
+            if (_InterlockedCompareExchange(&uiQueueEnd, j + 1, j) != j) {
                 break;
             }
-            j = writeTail;
-        } while (items[j & 0x1ff]);
+            j = uiQueueEnd;
+        } while (QueueA[j & 0x1ff]);
     }
 }
 
@@ -743,48 +743,48 @@ void* BSTScatterTableHeapAllocator_Allocate_PathingTaskData(ArrayAllocator*, uin
 // @f4 0x1424aab70  bspathfinding/BSPathManager.cpp:364
 struct Item
 {
-    long refCount;
+    long uiRefCount;
     uint8_t unk04[0x1c];
-    Item* next;
+    Item* pNext;
     uint8_t unk28[0x43];
-    uint8_t unk6b;
-    uint8_t unk6c;
+    uint8_t bYielding;
+    uint8_t bAttachFailed;
 };
 
 struct State
 {
     uint8_t unk00[0x58];
-    Item** tail;
-    HANDLE event;
+    Item** ppTail;
+    HANDLE HaveWork;
     uint8_t unk68[0x08];
-    long lock;
-    uint8_t enabled;
+    long QueueProtect;
+    uint8_t bOpen;
 };
 
 bool PathManagerServer_AttachTask(State* state, Item** item)
 {
     bool bresult;
-    if (state->enabled)
-        bresult = _InterlockedCompareExchange(&state->lock, 1, 0) == 0;
+    if (state->bOpen)
+        bresult = _InterlockedCompareExchange(&state->QueueProtect, 1, 0) == 0;
     else
         bresult = false;
 
     if (bresult)
     {
         _mm_mfence();
-        _InterlockedIncrement(&(*item)->refCount);
-        (*item)->next = 0;
-        (*item)->unk6b = 0;
-        *state->tail = *item;
-        state->tail = &(*item)->next;
-        (*item)->unk6c = 0;
+        _InterlockedIncrement(&(*item)->uiRefCount);
+        (*item)->pNext = 0;
+        (*item)->bYielding = 0;
+        *state->ppTail = *item;
+        state->ppTail = &(*item)->pNext;
+        (*item)->bAttachFailed = 0;
         _mm_mfence();
-        _InterlockedExchange(&state->lock, 0);
-        SetEvent(state->event);
+        _InterlockedExchange(&state->QueueProtect, 0);
+        SetEvent(state->HaveWork);
     }
     else
     {
-        (*item)->unk6c = 1;
+        (*item)->bAttachFailed = 1;
     }
     return bresult;
 }
@@ -891,34 +891,34 @@ void BSRayCastPathRequestPtrArray::Clear(bool abFreeMemory)
 namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear {
 extern "C" void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(void* obj);
 
-struct Element {
-    void* ptr;
+struct PathManagerMessage {
+    void* spTaskData;
     uint64_t unk08;
 };
 
-struct Array {
-    Element* data;
-    uint32_t capacity;
+struct BSTArray_PathManagerMessage {
+    PathManagerMessage* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern "C" void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear(Array* self, uint8_t abFreeMemory)
+extern "C" void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear(BSTArray_PathManagerMessage* self, uint8_t abFreeMemory)
 {
-    Element* data = self->data;
+    PathManagerMessage* data = self->pBuffer;
     if (data != nullptr) {
-        uint32_t size = self->size;
+        uint32_t size = self->iSize;
         if (size != 0) {
-            Element* p = data;
+            PathManagerMessage* p = data;
             for (uint32_t i = 0; i < size; ++i) {
-                BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(p->ptr);
+                BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(p->spTaskData);
                 ++p;
             }
         }
         if (abFreeMemory != 0) {
             reinterpret_cast<BSTArrayHeapAllocator*>(self)->Deallocate();
         }
-        self->size = 0;
+        self->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear
@@ -996,79 +996,79 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     void Clear(bool freePages);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x1424aadb0
 template <>
 void BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Clear(bool abFreeMemory)
 {
-    while (size) {
-        front->~BSTSmartPointer();
-        ++front;
-        Page* page = head;
-        Page** link = &page->next;
-        if (front >= reinterpret_cast<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>*>(link)) {
+    while (Size) {
+        pCurrHeadPos->~BSTSmartPointer();
+        ++pCurrHeadPos;
+        Page* page = pHead;
+        Page** link = &page->pNext;
+        if (pCurrHeadPos >= reinterpret_cast<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>*>(link)) {
             Page* next = *link;
-            if (page == last) {
-                back = 0;
-                front = 0;
-                tail = &head;
-                last = 0;
+            if (page == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                front = next->items;
+                pCurrHeadPos = next->cBuffer;
             }
             if (abFreeMemory) {
                 this->Deallocate(page);
-                head = next;
+                pHead = next;
             } else {
-                *link = this->freePages;
-                this->freePages = head;
-                head = next;
+                *link = this->pAvail;
+                this->pAvail = pHead;
+                pHead = next;
             }
         }
-        --size;
+        --Size;
     }
-    while (head) {
-        Page* next = head->next;
-        if (head == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
+    while (pHead) {
+        Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            front = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (abFreeMemory) {
-            this->Deallocate(head);
+            this->Deallocate(pHead);
         } else {
-            head->next = this->freePages;
-            this->freePages = head;
+            pHead->pNext = this->pAvail;
+            this->pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
-    last = 0;
-    back = 0;
-    front = 0;
-    tail = &head;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (this->freePages) {
-            Page* next = this->freePages->next;
-            this->Deallocate(this->freePages);
-            this->freePages = next;
+        while (this->pAvail) {
+            Page* next = this->pAvail->pNext;
+            this->Deallocate(this->pAvail);
+            this->pAvail = next;
         }
     }
 }
@@ -1079,16 +1079,16 @@ namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear 
 // BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear: clears the object's 0x1000-byte table and empties its four 128-byte buckets.
 // src: reasoned (name unknown)
 
-struct Object {
+struct BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0 {
     void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear();
 
-    uint64_t       table[0x200];  // 0
+    uint64_t       QueueA[0x200];  // 0
     Bucket buckets[4];    // 1000
 };
 
-void Object::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear()
+void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Clear()
 {
-    memset(table, 0, sizeof(table));
+    memset(QueueA, 0, sizeof(QueueA));
     buckets[0].count = 0;
     buckets[2].count = 0;
     buckets[1].count = 0;
@@ -1114,20 +1114,20 @@ struct Queue {
     uint32_t count;
 };
 
-struct Container {
-    uint64_t unk0;
-    uint64_t limit;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    uint64_t pHead;
     uint64_t pad10;
     uint64_t pad18;
     uint64_t pad20;
     uint64_t pad28;
-    long** cur;
-    uint32_t count;
+    long** pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArena_ClearFront_PathingTaskData(Container* self, uint8_t abFreeMemory)
+void BSTObjectArena_ClearFront_PathingTaskData(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    long* obj = *self->cur;
+    long* obj = *self->pCurrHeadPos;
     if (obj != nullptr)
     {
         if (_InterlockedDecrement(obj) == 0)
@@ -1140,11 +1140,11 @@ void BSTObjectArena_ClearFront_PathingTaskData(Container* self, uint8_t abFreeMe
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
         }
     }
-    self->cur = self->cur + 1;
-    if ((uint64_t)self->cur >= self->limit + 0x100)
+    self->pCurrHeadPos = self->pCurrHeadPos + 1;
+    if ((uint64_t)self->pCurrHeadPos >= self->pHead + 0x100)
     {
         BSTObjectArena_RemoveHeadPage_PathingTaskData(self, abFreeMemory);
     }
-    self->count--;
+    self->Size--;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_PathingTaskData

@@ -72,7 +72,7 @@ struct BSTScatterTableKernel
 
     struct AlwaysMatchExtractValueFunctor
     {
-        value_type* pOut;
+        value_type* pValueStore;
     };
     struct NoOpPreviousValueFunctor
     {
@@ -102,7 +102,7 @@ struct BSTScatterTableBase : BSTScatterTableKernel<Traits>, Traits::allocator_ty
         typename Traits::hasher hashKey;
         const unsigned int hash = hashKey(hashInput);
         typename kernel_type::AlwaysMatchExtractValueFunctor functor;
-        functor.pOut = &out;
+        functor.pValueStore = &out;
         return this->ConditionalRemoveAt(this->pTable, hash, key, functor);
     }
     __forceinline void Insert(const key_type& key, const value_type& value, key_type hashInput)
@@ -164,18 +164,18 @@ class BSTScatterTable
 public:
     struct Entry
     {
-        TKey key;
+        TKey Key;
         uint32_t pad04;
-        TValue value;
-        Entry* next;
+        TValue Value;
+        Entry* pNext;
     };
 
     const Entry* GetEntryAt(unsigned int auiHash) const
     {
-        if (!pEntries) {
+        if (!pTable) {
             return 0;
         }
-        return &pEntries[auiHash & (uiCapacity - 1)];
+        return &pTable[auiHash & (uiSize - 1)];
     }
 
     const Entry* FindEntry(const TKey& arKey) const
@@ -184,14 +184,14 @@ public:
         BSCRC32::GenerateCRC(uiHash, arKey, 0);
         const Entry* pFound = 0;
         const Entry* pEntry = GetEntryAt(uiHash);
-        if (pEntry && pEntry->next) {
+        if (pEntry && pEntry->pNext) {
             do {
-                if (pEntry->key == arKey) {
+                if (pEntry->Key == arKey) {
                     pFound = pEntry;
                     break;
                 }
-                pEntry = pEntry->next;
-            } while (pEntry && pEntry != pSentinel);
+                pEntry = pEntry->pNext;
+            } while (pEntry && pEntry != pTerminator);
         }
         return pFound;
     }
@@ -201,18 +201,18 @@ public:
         const Entry* pFound = FindEntry(arKey);
         bool bFound = (pFound != 0);
         if (bFound) {
-            arValue = pFound->value;
+            arValue = pFound->Value;
         }
         return bFound;
     }
 
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t uiCapacity;
+    uint32_t uiSize;
     uint64_t unk10;
-    Entry* pSentinel;
+    Entry* pTerminator;
     uint64_t unk20;
-    Entry* pEntries;
+    Entry* pTable;
 };
 
 // src: PC_PDB_2019 BSGeometrySegmentFlagData
@@ -289,11 +289,11 @@ struct DeltaMap {
   void *tableBase;
   struct Kernel {
     struct Entry {
-      unsigned key;
+      unsigned Key;
       BSFixedString value;
-      Entry *next;
+      Entry *pNext;
       Entry(unsigned index, const BSFixedString &bone, Entry *chain)
-          : key(index), value(bone), next(chain) {}
+          : Key(index), value(bone), pNext(chain) {}
       __forceinline void Create(const unsigned &index,
                                 const BSFixedString &bone, Entry *chain) {
         new (this) Entry(index, bone, chain);
@@ -326,7 +326,7 @@ struct DeltaMap {
         return 0;
       while (!freeEntry) {
         nextFree = (nextFree - 1) & mask;
-        if (!table[nextFree].next)
+        if (!table[nextFree].pNext)
           freeEntry = table + nextFree;
       }
       freeCount = numFree - 1;
@@ -338,33 +338,33 @@ struct DeltaMap {
         return false;
       unsigned mask = capacity - 1;
       Entry *slot = table + (hash & mask);
-      if (!slot->next) {
+      if (!slot->pNext) {
         slot->Create(key, value, sentinel);
         --freeCount;
         return true;
       }
       Entry *it = slot;
       do {
-        if (it->key == key) {
+        if (it->Key == key) {
           it->value = value;
           return true;
         }
-        it = it->next;
+        it = it->pNext;
       } while (it != sentinel);
       Entry *freeEntry = FreeEntry(table, capacity - 1);
       if (!freeEntry)
         return false;
       unsigned previousHash;
-      BSCRC32::GenerateCRC(previousHash, slot->key, 0);
+      BSCRC32::GenerateCRC(previousHash, slot->Key, 0);
       Entry *home = table + (previousHash & (capacity - 1));
       if (slot == home) {
-        freeEntry->Create(key, value, slot->next);
-        slot->next = freeEntry;
+        freeEntry->Create(key, value, slot->pNext);
+        slot->pNext = freeEntry;
       } else {
-        while (home->next != slot)
-          home = home->next;
+        while (home->pNext != slot)
+          home = home->pNext;
         memcpy_s(freeEntry, sizeof(Entry), slot, sizeof(Entry));
-        home->next = freeEntry;
+        home->pNext = freeEntry;
         slot->Create(key, value, sentinel);
       }
       return true;
@@ -442,7 +442,7 @@ namespace ns_BSGeometrySegmentSharedData_LoadBinary {
 class NiStream {
 public:
   virtual ~NiStream();
-  unsigned uiUserVersion;
+  unsigned m_BSStreamHeader_uiVersion;
   char streamState[0x398 - 12];
   NiBinaryStream *m_pkIstr;
   template <class T> void Read(T *dest, unsigned n) { m_pkIstr->Read(dest, n * sizeof(T)); }
@@ -466,7 +466,7 @@ void BSGeometrySegmentSharedData::LoadBinary(NiStream &kStream) {
   PerSegmentSharedData *const &segments = pPerSegmentSharedData;
   kStream.Read(uiNumSegments);
   kStream.Read(uiTotalNumSegments);
-  if (kStream.uiUserVersion >= 127) {
+  if (kStream.m_BSStreamHeader_uiVersion >= 127) {
     kStream.Read(pSegmentStarts, uiNumSegments);
     for (unsigned i = 0; i < uiTotalNumSegments; ++i) {
       unsigned uiuserIndex, uiBoneID;
@@ -482,7 +482,7 @@ void BSGeometrySegmentSharedData::LoadBinary(NiStream &kStream) {
         segments[i].fValidCutOffsets[j] = fcutoffset;
       }
     }
-  } else if (kStream.uiUserVersion >= 116) {
+  } else if (kStream.m_BSStreamHeader_uiVersion >= 116) {
     kStream.Read(pSegmentStarts, uiNumSegments);
     for (unsigned i = 0; i < uiTotalNumSegments; ++i) {
       unsigned uiuserIndex, uiBoneID;
@@ -504,7 +504,7 @@ void BSGeometrySegmentSharedData::LoadBinary(NiStream &kStream) {
       kStream.Read(fposY);
       kStream.Read(fposZ);
     }
-    if (kStream.uiUserVersion >= 114) {
+    if (kStream.m_BSStreamHeader_uiVersion >= 114) {
       for (unsigned i = 0; i < uiTotalNumSegments; ++i) {
         unsigned uiuserIndex;
         float frangeStart, frangeEnd;
@@ -533,7 +533,7 @@ void BSGeometrySegmentSharedData::LoadBinary(NiStream &kStream) {
       }
     }
   }
-  if (kStream.uiUserVersion >= 130) {
+  if (kStream.m_BSStreamHeader_uiVersion >= 130) {
     unsigned short nameLength = 0;
     kStream.Read(nameLength);
     if (nameLength) {
@@ -563,10 +563,10 @@ public:
 
     template<class T> void Read(T& value)
     {
-        absoluteCurrentPos += DoRead(&value, sizeof(value));
+        m_uiAbsoluteCurrentPos += DoRead(&value, sizeof(value));
     }
 
-    size_t absoluteCurrentPos;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream
@@ -622,18 +622,18 @@ template<class T, class Policy> class BSTSmartPointer
 public:
     void operator=(T* next)
     {
-        T* old = ptr;
+        T* old = pPtr;
         if (next != old)
         {
             if (next) _InterlockedIncrement(&next->refCount);
-            ptr = next;
+            pPtr = next;
             if (old && !_InterlockedDecrement(&old->refCount)) delete old;
         }
     }
-    T* operator->() const { return ptr; }
-    operator T*() const { return ptr; }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
 private:
-    T* ptr;
+    T* pPtr;
 };
 
 class NiObject
@@ -650,11 +650,11 @@ class BSGeometrySegmentData : public NiObject
 public:
     struct Segment : public HeapObject
     {
-        unsigned int startIndex, numPrimitives, mappingIndex, childCount;
-        unsigned char status;
-        Segment() : startIndex(0), numPrimitives(0), mappingIndex(~0u), childCount(0), status(0) {}
+        unsigned int uiStartIndex, uiNumPrimitives, uiParentArrayIndex, uiChildCount;
+        unsigned char ucDisabledCount;
+        Segment() : uiStartIndex(0), uiNumPrimitives(0), uiParentArrayIndex(~0u), uiChildCount(0), ucDisabledCount(0) {}
     };
-    struct DrawData : public HeapObject { unsigned int startIndex, numPrimitives; };
+    struct DrawData : public HeapObject { unsigned int uiStartIndex, uiNumPrimitives; };
     void LoadBinary(NiStream& kStream);
     BSTSmartPointer<BSGeometrySegmentSharedData, BSTSmartPointerIntrusiveRefCount> spSharedData;
     Segment* pSegments;
@@ -684,11 +684,11 @@ void BSGeometrySegmentData::LoadBinary(NiStream& kStream)
         for (unsigned int i = 0; i < uiTotalNumSegments; ++i)
         {
             Segment& segment = pSegments[i];
-            kStream.m_pkIstr->Read(segment.startIndex);
-            kStream.m_pkIstr->Read(segment.numPrimitives);
-            kStream.m_pkIstr->Read(segment.mappingIndex);
-            kStream.m_pkIstr->Read(segment.childCount);
-            segment.status = 1;
+            kStream.m_pkIstr->Read(segment.uiStartIndex);
+            kStream.m_pkIstr->Read(segment.uiNumPrimitives);
+            kStream.m_pkIstr->Read(segment.uiParentArrayIndex);
+            kStream.m_pkIstr->Read(segment.uiChildCount);
+            segment.ucDisabledCount = 1;
         }
         if (uiNumSegments != uiTotalNumSegments)
         {
@@ -706,13 +706,13 @@ void BSGeometrySegmentData::LoadBinary(NiStream& kStream)
         {
             bool bjunk;
             kStream.m_pkIstr->Read(bjunk);
-            kStream.m_pkIstr->Read(pSegments[i].startIndex);
-            kStream.m_pkIstr->Read(pSegments[i].numPrimitives);
-            pSegments[i].status = 1;
-            pSegments[i].childCount = 0;
-            pSegments[i].mappingIndex = ~0u;
-            if (!pSegments[i].numPrimitives)
-                pSegments[i].startIndex = 0;
+            kStream.m_pkIstr->Read(pSegments[i].uiStartIndex);
+            kStream.m_pkIstr->Read(pSegments[i].uiNumPrimitives);
+            pSegments[i].ucDisabledCount = 1;
+            pSegments[i].uiChildCount = 0;
+            pSegments[i].uiParentArrayIndex = ~0u;
+            if (!pSegments[i].uiNumPrimitives)
+                pSegments[i].uiStartIndex = 0;
         }
     }
     if (uiTotalNumSegments)
@@ -727,7 +727,7 @@ void BSGeometrySegmentData::LoadBinary(NiStream& kStream)
         for (unsigned int i = 0; i < uiNumSegments; ++i)
         {
             unsigned int index = spSharedData ? spSharedData->segmentMap[i] : i;
-            uiTotalNumPrimitives += pSegments[index].numPrimitives;
+            uiTotalNumPrimitives += pSegments[index].uiNumPrimitives;
         }
     }
     bSegmentsChanged = true;

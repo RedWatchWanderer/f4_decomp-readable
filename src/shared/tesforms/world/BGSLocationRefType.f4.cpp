@@ -107,11 +107,11 @@ class BGSKeyword : public TESForm
 public:
     bool SetFormEditorID(const char* editorID);   // SetFormEditorID
 
-    BSFixedString formEditorID;   // 020
+    BSFixedString cFormEditorID;   // 020
 };
 
 bool BGSKeyword::SetFormEditorID(const char* editorID)
 {
-    formEditorID.BSFixedString_operator_assign_2(BSFixedString(editorID));
+    cFormEditorID.BSFixedString_operator_assign_2(BSFixedString(editorID));
     return true;
 }

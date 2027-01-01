@@ -23,14 +23,14 @@ extern "C" const NiPoint3 NiPoint3_ZERO;
 class NiBound
 {
 public:
-    NiBound() : center(NiPoint3_ZERO), iRadius(0) {}
+    NiBound() : m_kCenter(NiPoint3_ZERO), iRadius(0) {}
     void Update(const NiBound&, const NiTransform&);
     bool operator==(const NiBound& rhs) const
     {
-        return center == rhs.center && fRadius == rhs.fRadius;
+        return m_kCenter == rhs.m_kCenter && fRadius == rhs.fRadius;
     }
 
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     union { float fRadius; int iRadius; };
 };
 

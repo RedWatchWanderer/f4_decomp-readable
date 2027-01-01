@@ -24,9 +24,9 @@ struct BSInputDeviceManager {
     BSInputDevice* dev;
     uint64_t f20, f28;
     char pad30[3];
-    uint8_t b33;
-    uint8_t b34;
-    uint8_t b35;
+    uint8_t bQueuedGamepadEnableValue;
+    uint8_t bValueQueued;
+    uint8_t bPollingEnabled;
 };
 #pragma pack(pop)
 struct Flags {
@@ -43,9 +43,9 @@ void BSInputDeviceManager_CreateInputDevices(BSInputDeviceManager* self);
 
 BSInputDeviceManager* BSInputDeviceManager_ctor(BSInputDeviceManager* self) {
     BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager = self;
-    self->b33 = 1;
-    self->b34 = 0;
-    self->b35 = 1;
+    self->bQueuedGamepadEnableValue = 1;
+    self->bValueQueued = 0;
+    self->bPollingEnabled = 1;
     if (!BSTSingletonSDMBase_pinstanceS_BSInputEventQueue)
         BSTSingletonSDMBase_pinstanceS_BSInputEventQueue = BSInputEventQueue_ctor(&BSTSingletonSDMOpStaticBuffer_BSInputEventQueue_QBuffer_cBuffer);
     self->f8 = 0;
@@ -70,7 +70,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
 struct BSInputDeviceManager {
     uint8_t unk00[8];
-    void* slots[5];
+    void* pDevicesA[5];
 };
 
 extern "C" void BSInputDeviceManager_dtor(BSInputDeviceManager* self)
@@ -80,7 +80,7 @@ extern "C" void BSInputDeviceManager_dtor(BSInputDeviceManager* self)
         BSInputEventQueue_dtor(p);
         BSTSingletonSDMBase_pinstanceS_BSInputEventQueue = nullptr;
     }
-    void** slot = &self->slots[0];
+    void** slot = &self->pDevicesA[0];
     uint64_t count = 5;
     do {
         void* obj = *slot;
@@ -109,21 +109,21 @@ public:
     void PollInputDevices(float afPollDelta);
 
     uint64_t       unk00;
-    BSInputDevice* devices[5]; // 0x08
+    BSInputDevice* pDevicesA[5]; // 0x08
     uint8_t        unk30[5];
-    bool           enabled;    // 0x35
+    bool           bPollingEnabled;    // 0x35
 };
 
 // Polls every device, then the other input sources, while enabled.
 void BSInputDeviceManager::PollInputDevices(float afPollDelta)
 {
-    if (enabled)
+    if (bPollingEnabled)
     {
         for (int i = 0; i < 5; ++i)
         {
-            if (devices[i])
+            if (pDevicesA[i])
             {
-                devices[i]->Poll(afPollDelta);
+                pDevicesA[i]->Poll(afPollDelta);
             }
         }
         Rumble_Update(afPollDelta);
@@ -345,14 +345,14 @@ public:
 
 struct Manager {
     void* vtable;                    // 00
-    Device* devices[5];    // 08
+    Device* pDevicesA[5];    // 08
 };
 
 // src: reasoned; runs slot 5 on each of the five devices that exist. Name unknown.
 void BSInputDeviceManager_ClearInputState(Manager* manager)
 {
     for (int i = 0; i < 5; ++i) {
-        Device* device = manager->devices[i];
+        Device* device = manager->pDevicesA[i];
         if (device) {
             device->ClearInputState();
         }
@@ -420,7 +420,7 @@ struct BSInputDeviceManager {
     BSGamepadDevice* iface;
     uint64_t unk20;
     uint64_t unk28;
-    uint8_t flags[3];
+    uint8_t bDeviceLightStatesA[3];
     void SetInputDeviceLightState(int index, bool value);
 };
 
@@ -432,11 +432,11 @@ void BSInputDeviceManager::SetInputDeviceLightState(int aeLightState, bool abBeg
     if (!iface->IsConnected())
         return;
 
-    flags[aeLightState] = abBeginState;
+    bDeviceLightStatesA[aeLightState] = abBeginState;
 
     int count = 0;
     for (int i = 0; i < 3; ++i) {
-        if (flags[i] != 0) {
+        if (bDeviceLightStatesA[i] != 0) {
             ConfigTriple aiColorA = {};
             switch (count) {
             case 0:
@@ -514,12 +514,12 @@ void BSInputDeviceManager_CreateInputDevices(uint64_t self)
 namespace ns_BSInputDeviceManager_DestroyInputDevices {
 struct BSInputDeviceManager {
     uint8_t unk00[8];
-    void* slots[5];
+    void* pDevicesA[5];
 };
 
 extern "C" void BSInputDeviceManager_DestroyInputDevices(BSInputDeviceManager* self)
 {
-    void** slot = &self->slots[0];
+    void** slot = &self->pDevicesA[0];
     uint64_t count = 5;
     do {
         void* obj = *slot;
@@ -785,16 +785,16 @@ class BSFixedString {
 public:
     ~BSFixedString();
 
-    void* m_data;
+    void* pData;
 };
 
 // The input event object whose two strings are released.  src: reasoned name
 struct InputEvent {
     void* m_vtbl;           // +0x00
     uint8_t m_pad08[0x20];
-    BSFixedString m_str28;  // +0x28
+    BSFixedString strUserEvent;  // +0x28
     uint8_t m_pad30[8];
-    BSFixedString m_str38;  // +0x38
+    BSFixedString strHeard;  // +0x38
 };
 
 // The base input-event vtable.  src: RTTI
@@ -804,8 +804,8 @@ extern "C" uint8_t InputEvent_vftable[];
 // src: reasoned name
 void DestroyInputEvent(InputEvent* self)
 {
-    self->m_str38.~BSFixedString();
-    self->m_str28.~BSFixedString();
+    self->strHeard.~BSFixedString();
+    self->strUserEvent.~BSFixedString();
     self->m_vtbl = InputEvent_vftable;
 }
 }   // namespace ns_KinectEvent_dtor

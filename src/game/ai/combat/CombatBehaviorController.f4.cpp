@@ -709,12 +709,12 @@ class CombatController
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtr<Actor>(hAttacker, pAttacker);
+        return CombatHandlePtr<Actor>(hAttacker, spCachedAttacker);
     }
     uint8_t pad00[0x68];
     BSPointerHandle<Actor> hAttacker;   // 68
     uint8_t pad6c[0x10c];
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 class CombatBehaviorController

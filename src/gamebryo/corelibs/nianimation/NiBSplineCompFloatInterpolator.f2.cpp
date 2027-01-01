@@ -74,24 +74,24 @@ struct NiBSplineData {
 struct Interpolator {
     virtual void slot0();
     void* field08;
-    float lastTime;
+    float m_fLastTime;
     int field14;
-    float startTime,endTime;
-    NiBSplineData* spline;
-    void* controlData;
-    float cached;
-    unsigned int startIndex;
+    float m_fStartTime,m_fEndTime;
+    NiBSplineData* m_spData;
+    void* m_spBasisData;
+    float m_fFloatValue;
+    unsigned int m_kFloatCPHandle;
 
     float bias,multiplier;
     bool NiBSplineCompFloatInterpolator_Update(float time,void* object,float* output);
 };
 bool Interpolator::NiBSplineCompFloatInterpolator_Update(float fTime,void*,float* fValue)
 {
-    if(lastTime==fTime){*fValue=cached;return true;}
-    if(startIndex!=0xffff) {
-        spline->NiBSplineData_GetCompactedValueDegree3((fTime-startTime)/(endTime-startTime),&cached,1,controlData,startIndex,bias,multiplier);
+    if(m_fLastTime==fTime){*fValue=m_fFloatValue;return true;}
+    if(m_kFloatCPHandle!=0xffff) {
+        m_spData->NiBSplineData_GetCompactedValueDegree3((fTime-m_fStartTime)/(m_fEndTime-m_fStartTime),&m_fFloatValue,1,m_spBasisData,m_kFloatCPHandle,bias,multiplier);
     }
-    *fValue=cached;
-    lastTime=fTime;
+    *fValue=m_fFloatValue;
+    m_fLastTime=fTime;
     return true;
 }

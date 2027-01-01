@@ -58,18 +58,18 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -91,12 +91,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 struct RefPtr : NiPointer<TESObjectREFR> {
@@ -132,13 +132,13 @@ BSContainer::ForEachResult BGSScene::FindCenterPointFunctor::operator()(unsigned
     const unsigned &aliasID = auiAliasID;
     RefPtr spref(pParentScene->GetParentQuest()->GetAliasedRef(aliasID));
 
-    if (spref.ptr && spref.ptr != TESObjectREFR_pPlayerRefr && spref.ptr->Get3D()) {
+    if (spref.m_pObject && spref.m_pObject != TESObjectREFR_pPlayerRefr && spref.m_pObject->Get3D()) {
       BGSScene *scene = pParentScene;
-      unsigned id = scene->GetReferencesSceneID(spref.ptr);
+      unsigned id = scene->GetReferencesSceneID(spref.m_pObject);
       BGSBaseAlias *alias = scene->GetParentQuest()->GetAlias(id);
       bool ignore = alias ? alias->hasFlag(24) : false;
       if (!ignore && !scene->GetSceneActorFlagValue(id, (SCENE_ACTOR_FLAG)1)) {
-        const NiPoint3 &loc = spref.ptr->data_location;
+        const NiPoint3 &loc = spref.m_pObject->data_location;
         if (MinLocation.x == 3.402823466e+38F) {
           MinLocation = loc;
         } else {

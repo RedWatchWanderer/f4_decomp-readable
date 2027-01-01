@@ -44,7 +44,7 @@ public:
     };
 
     static __forceinline hkMonitorStream* getInstancePtr() { return hkMonitorStream__m_instance.getData(); }
-    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinusReserve; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
     __forceinline char* getEnd() { return m_end; }
     __forceinline void setEnd(char* ptr) { m_end = ptr; }
 
@@ -62,7 +62,7 @@ public:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusReserve;
+    char* m_capacityMinus16;
     hkBool m_isBufferAllocatedOnTheHeap;
 };
 
@@ -111,10 +111,10 @@ public:
     struct BuildContext
     {
         hkUint64 m_unk00;
-        hkUint64 m_unk08;
+        hkUint64 m_parallel;
         hkUint64 m_unk10;
-        hkUint32 m_unk18;
-        hkBool m_fitOnly;
+        hkUint32 m_singlePassThreshold;
+        hkBool m_refitOnly;
         hkArray<hkVector4> m_points;
     };
 
@@ -132,13 +132,13 @@ namespace hkcdTriangleUtil
 
 struct hknpExternMeshShapeBuildContext : public hkcdSimdTree::BuildContext
 {
-    hkcdSimdTree m_tree;
-    hkSignal1<hkUint8> m_treeChangedSignal;
+    hkcdSimdTree m_backBuffer;
+    hkSignal1<hkUint8> m_signals_m_shapeMutated;
 };
 
 struct hknpExternMeshShapeData : public hkReferencedObject
 {
-    hkUint64 m_unk10;
+    hkUint64 m_aabbTree_m_nodes_m_data;
     hkUint64 m_unk18;
     hkUint64 m_unk20;
     hkUint64 m_unk28;
@@ -176,7 +176,7 @@ hkResult hknpExternMeshShape::rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags,
 
     hknpExternMeshShapeData* data = const_cast<hknpExternMeshShapeData*>(m_boundingVolumeData);
     hknpExternMeshShapeBuildContext& buildContext = *data->m_buildContext;
-    buildContext.m_fitOnly = flags.anyIsSet(REBUILD_KEEP_POINTS) != 0;
+    buildContext.m_refitOnly = flags.anyIsSet(REBUILD_KEEP_POINTS) != 0;
 
     const int numTriangles = m_geometry->getNumTriangles();
     const int shapeKeyMask = (1 << m_numShapeKeyBits) - 1;
@@ -199,7 +199,7 @@ hkResult hknpExternMeshShape::rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags,
         {
             buildContext.m_points[i].setInt24W(i);
         }
-        buildContext.m_fitOnly = false;
+        buildContext.m_refitOnly = false;
     }
 
     hkArray<hkAabb, hkContainerTempAllocator> tempAabbs(numTriangles);
@@ -234,7 +234,7 @@ hkResult hknpExternMeshShape::rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags,
         }
     }
 
-    if (!buildContext.m_fitOnly)
+    if (!buildContext.m_refitOnly)
     {
         hkMonitorStream* __restrict _timerStreamPtr132 = hkMonitorStream::getInstancePtr();
         // Q14: the command pointer is read before the space check in this block
@@ -264,18 +264,18 @@ hkResult hknpExternMeshShape::rebuild(hkFlags<RebuildFlagsEnum, hkUint32> flags,
 
         if (flags.anyIsSet(REBUILD_TREE_INCREMENTAL))
         {
-            if (buildContext.m_fitOnly)
+            if (buildContext.m_refitOnly)
             {
-                buildContext.m_tree.m_nodes.clear();
-                buildContext.m_tree.m_nodes.append(data->m_simdTree.m_nodes);
+                buildContext.m_backBuffer.m_nodes.clear();
+                buildContext.m_backBuffer.m_nodes.append(data->m_simdTree.m_nodes);
             }
-            buildContext.m_tree.buildFromAabbs(buildContext, tempAabbs.begin());
+            buildContext.m_backBuffer.buildFromAabbs(buildContext, tempAabbs.begin());
         }
         else
         {
-            buildContext.m_tree.clear();
+            buildContext.m_backBuffer.clear();
             data->m_simdTree.buildFromAabbs(buildContext, tempAabbs.begin());
-            buildContext.m_treeChangedSignal.fire(3);
+            buildContext.m_signals_m_shapeMutated.fire(3);
         }
     }
 
@@ -311,14 +311,14 @@ struct hknpExternMeshShape {
 };
 struct hknpAabbQuery {
   char filter[32];
-  hkAabb bounds;
+  hkAabb m_aabb;
 };
 struct MeshQuery {
-  const hknpExternMeshShape *shape;
-  hknpCollisionQueryContext *context;
-  const hknpAabbQuery *query;
-  const void *queryInfo, *targetInfo, *codec, *filter;
-  void *collector;
+  const hknpExternMeshShape *m_targetShape;
+  hknpCollisionQueryContext *m_queryContext;
+  const hknpAabbQuery *m_query;
+  const void *m_queryShapeInfo, *m_targetShapeInfo, *m_shapeTagCodec, *m_targetShapeFilterData;
+  void *m_collector;
 };
 extern void hkcdSimdTree_aabbOverlapsNearMiss_hkArray(const hkcdSimdTree *, const hkAabb &, MeshQuery *,
                           hkAabb &, unsigned);
@@ -363,13 +363,13 @@ void hknpExternMeshShape_queryAabbImpl_hkArray(const hknpExternMeshShape *shape,
   if (_mm_movemask_ps(_mm_cmple_ps(data->m_simdTree.m_nodes->lx,
                                    data->m_simdTree.m_nodes->hx))) {
     if (nmpInOut)
-      hkcdSimdTree_aabbOverlapsNearMiss_hkArray(&data->m_simdTree, query.bounds, &emsQuery, *nmpInOut, 1);
+      hkcdSimdTree_aabbOverlapsNearMiss_hkArray(&data->m_simdTree, query.m_aabb, &emsQuery, *nmpInOut, 1);
     else
-      hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(&data->m_simdTree, query.bounds, &emsQuery, 1);
+      hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_hkAabb(&data->m_simdTree, query.m_aabb, &emsQuery, 1);
   } else if (nmpInOut)
-    hkcdTreeQueries_aabbOverlapsNearMiss_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(data->staticTree, query.bounds, &emsQuery, *nmpInOut);
+    hkcdTreeQueries_aabbOverlapsNearMiss_hkcdStaticTree_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(data->staticTree, query.m_aabb, &emsQuery, *nmpInOut);
   else {
-    OverlapWrapper wrapper = {emsQuery, query.bounds};
+    OverlapWrapper wrapper = {emsQuery, query.m_aabb};
     hkLocalArray<TreeSlot> stack(64);
     hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hkArray(data->staticTree, &stack, &wrapper);
   }
@@ -403,14 +403,14 @@ struct hknpExternMeshShape {
 };
 struct hknpAabbQuery {
   char filter[32];
-  hkAabb bounds;
+  hkAabb m_aabb;
 };
 struct MeshQuery {
-  const hknpExternMeshShape *shape;
-  hknpCollisionQueryContext *context;
-  const hknpAabbQuery *query;
-  const void *queryInfo, *targetInfo, *codec, *filter;
-  void *collector;
+  const hknpExternMeshShape *m_targetShape;
+  hknpCollisionQueryContext *m_queryContext;
+  const hknpAabbQuery *m_query;
+  const void *m_queryShapeInfo, *m_targetShapeInfo, *m_shapeTagCodec, *m_targetShapeFilterData;
+  void *m_collector;
 };
 extern void hkcdSimdTree_aabbOverlapsNearMiss_hknpCollisionQueryCollector(const hkcdSimdTree *, const hkAabb &, MeshQuery *,
                           hkAabb &, unsigned);
@@ -452,13 +452,13 @@ void hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector(const hknpExt
   if (_mm_movemask_ps(_mm_cmple_ps(data->simdTree.m_nodes->lx,
                                    data->simdTree.m_nodes->hx))) {
     if (nmpInOut)
-      hkcdSimdTree_aabbOverlapsNearMiss_hknpCollisionQueryCollector(&data->simdTree, query.bounds, &emsQuery, *nmpInOut, 1);
+      hkcdSimdTree_aabbOverlapsNearMiss_hknpCollisionQueryCollector(&data->simdTree, query.m_aabb, &emsQuery, *nmpInOut, 1);
     else
-      hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(&data->simdTree, query.bounds, &emsQuery, 1);
+      hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_hkAabb(&data->simdTree, query.m_aabb, &emsQuery, 1);
   } else if (nmpInOut)
-    hkcdTreeQueries_aabbOverlapsNearMiss_hknpExternMeshShape(data->staticTree, query.bounds, &emsQuery, *nmpInOut);
+    hkcdTreeQueries_aabbOverlapsNearMiss_hknpExternMeshShape(data->staticTree, query.m_aabb, &emsQuery, *nmpInOut);
   else {
-    OverlapWrapper wrapper = {emsQuery, query.bounds};
+    OverlapWrapper wrapper = {emsQuery, query.m_aabb};
     hkLocalArray<TreeSlot> stack(64);
     hkcdTreeQueries_unary_DefaultTreeStorage6_hknpExternMeshShapeInternals_hknpCollisionQueryCollector(data->staticTree, &stack, &wrapper);
   }
@@ -501,14 +501,14 @@ struct hkcdSimdTree {
     };
     void* m_alloc;
     const Node* m_nodes;
-    int m_numNodes;
+    int m_nodes_m_size;
     int m_capacityAndFlags;
 };
 
 struct hknpBodyId {
-    unsigned int m_serialAndIndex;
-    __forceinline hknpBodyId() : m_serialAndIndex(0x7fffffffu) {}
-    __forceinline explicit hknpBodyId(unsigned int v) : m_serialAndIndex(v) {}
+    unsigned int m_value;
+    __forceinline hknpBodyId() : m_value(0x7fffffffu) {}
+    __forceinline explicit hknpBodyId(unsigned int v) : m_value(v) {}
 };
 
 struct hknpBody {
@@ -533,12 +533,12 @@ struct hknpExternMeshShape {
     hknpExternMeshShapeGeometry* m_geometry;
 };
 
-struct hknpFilterInfo {
+struct hknpCollisionQueryContext {
     void* m_unused;
-    void* m_filter;
+    void* m_shapeTagCodec;
 };
 
-struct hknpCollisionFilterData {
+struct hknpQueryFilterData {
     unsigned short m_materialId;
     unsigned short m_pad0;
     unsigned int m_collisionFilterInfo;
@@ -551,7 +551,7 @@ struct hknpShapeTagCodec {
     virtual void u2();
     virtual void u3();
     virtual void u4();
-    virtual void filter(unsigned short matId, int queryType, const hknpBody* body, const void* rootShape, const void* leafShape, unsigned int shapeKey, void* unused, hknpCollisionFilterData* outData);
+    virtual void filter(unsigned short matId, int queryType, const hknpBody* body, const void* rootShape, const void* leafShape, unsigned int shapeKey, void* unused, hknpQueryFilterData* outData);
 };
 
 struct hknpFilterInput {
@@ -577,17 +577,17 @@ struct hknpCollisionFilter {
     virtual bool isCollisionEnabled(int queryType, bool flag, const hknpFilterInput* a, const hknpFilterInput* b);
 };
 
-struct hknpCollisionFilterContext {
+struct hknpAabbQuery {
     hknpCollisionFilter* m_filter;
-    hknpCollisionFilterData m_filterData;
+    hknpQueryFilterData m_filterData;
 };
 
-struct hknpQueryTarget {
+struct hknpShapeQueryInfo {
     const hknpBody* m_body;
     const void* m_rootShape;
-    const void* m_leafShape;
+    const void* m_parentShape;
     unsigned int m_key;
-    int m_usedBits;
+    int m_shapeKeyPath_m_size;
 };
 
 struct hknpCollisionResult {
@@ -638,13 +638,13 @@ public:
 namespace hknpExternMeshShapeInternals {
     template <typename COLLECTOR>
     struct AabbOverlaps {
-        const hknpExternMeshShape* m_shape;
-        const hknpFilterInfo* m_filterInfo;
-        const hknpCollisionFilterContext* m_collisionFilter;
-        const hknpQueryTarget* m_queryTarget;
-        const hknpQueryTarget* m_hitTarget;
-        hknpShapeTagCodec* m_materialFilter;
-        const hknpCollisionFilterData* m_defaultFilterData;
+        const hknpExternMeshShape* m_targetShape;
+        const hknpCollisionQueryContext* m_queryContext;
+        const hknpAabbQuery* m_query;
+        const hknpShapeQueryInfo* m_queryShapeInfo;
+        const hknpShapeQueryInfo* m_targetShapeInfo;
+        hknpShapeTagCodec* m_shapeTagCodec;
+        const hknpQueryFilterData* m_targetShapeFilterData;
         COLLECTOR* m_collector;
 
         static __forceinline unsigned int composeShapeKeySizeof(unsigned int baseKey, int usedBits, unsigned int leafIdx, unsigned char numBits) {
@@ -656,7 +656,7 @@ namespace hknpExternMeshShapeInternals {
             return body ? body->m_id : hknpBodyId();
         }
 
-        static __forceinline void addFilteredHit(const hknpBody* queryBody, const hknpBody* hitBody, const hknpCollisionFilterData& queryFilter, COLLECTOR* collector, unsigned int shapeKey, const hknpCollisionFilterData& hitFilter) {
+        static __forceinline void addFilteredHit(const hknpBody* queryBody, const hknpBody* hitBody, const hknpQueryFilterData& queryFilter, COLLECTOR* collector, unsigned int shapeKey, const hknpQueryFilterData& hitFilter) {
             hknpCollisionResult res;
             res.m_queryBodyId = getBodyId(queryBody);
             res.m_queryMatId = queryFilter.m_materialId;
@@ -671,44 +671,44 @@ namespace hknpExternMeshShapeInternals {
         }
 
         __forceinline void processLeaf(unsigned int leafIdx) {
-            unsigned int shapeKey = composeShapeKeySizeof(m_hitTarget->m_key, m_hitTarget->m_usedBits, leafIdx, m_shape->m_numShapeKeyBits);
+            unsigned int shapeKey = composeShapeKeySizeof(m_targetShapeInfo->m_key, m_targetShapeInfo->m_shapeKeyPath_m_size, leafIdx, m_targetShape->m_numShapeKeyBits);
 
-            if (m_filterInfo->m_filter != 0) {
-                hknpCollisionFilterData fdata = *m_defaultFilterData;
-                unsigned short matId = m_shape->m_geometry->getMaterialId(leafIdx);
-                m_materialFilter->filter(matId, 5, m_hitTarget->m_body, m_hitTarget->m_rootShape, m_shape, shapeKey, 0, &fdata);
+            if (m_queryContext->m_shapeTagCodec != 0) {
+                hknpQueryFilterData fdata = *m_targetShapeFilterData;
+                unsigned short matId = m_targetShape->m_geometry->getMaterialId(leafIdx);
+                m_shapeTagCodec->filter(matId, 5, m_targetShapeInfo->m_body, m_targetShapeInfo->m_rootShape, m_targetShape, shapeKey, 0, &fdata);
 
-                if (m_collisionFilter->m_filter != 0) {
+                if (m_query->m_filter != 0) {
                     hknpFilterInput inA;
-                    const hknpCollisionFilterContext* cf = m_collisionFilter;
+                    const hknpAabbQuery* cf = m_query;
                     inA.m_materialId = cf->m_filterData.m_materialId;
                     inA.m_collisionFilterInfo = cf->m_filterData.m_collisionFilterInfo;
                     inA.m_userData = cf->m_filterData.m_userData;
-                    inA.m_body = m_queryTarget->m_body;
-                    inA.m_rootShape = m_queryTarget->m_rootShape;
-                    inA.m_leafShape = m_queryTarget->m_leafShape;
-                    inA.m_shapeKey = m_queryTarget->m_key;
+                    inA.m_body = m_queryShapeInfo->m_body;
+                    inA.m_rootShape = m_queryShapeInfo->m_rootShape;
+                    inA.m_leafShape = m_queryShapeInfo->m_parentShape;
+                    inA.m_shapeKey = m_queryShapeInfo->m_key;
                     inA.m_extra = 0;
 
                     hknpFilterInput inB;
                     inB.m_materialId = fdata.m_materialId;
                     inB.m_collisionFilterInfo = fdata.m_collisionFilterInfo;
                     inB.m_userData = fdata.m_userData;
-                    inB.m_body = m_hitTarget->m_body;
-                    inB.m_rootShape = m_hitTarget->m_rootShape;
-                    inB.m_leafShape = m_shape;
+                    inB.m_body = m_targetShapeInfo->m_body;
+                    inB.m_rootShape = m_targetShapeInfo->m_rootShape;
+                    inB.m_leafShape = m_targetShape;
                     inB.m_shapeKey = shapeKey;
                     inB.m_extra = 0;
 
-                    if (!m_collisionFilter->m_filter->isCollisionEnabled(5, true, &inA, &inB)) {
+                    if (!m_query->m_filter->isCollisionEnabled(5, true, &inA, &inB)) {
                         return;
                     }
                 }
 
-                addFilteredHit(m_queryTarget->m_body, m_hitTarget->m_body, m_collisionFilter->m_filterData, m_collector, shapeKey, fdata);
+                addFilteredHit(m_queryShapeInfo->m_body, m_targetShapeInfo->m_body, m_query->m_filterData, m_collector, shapeKey, fdata);
             } else {
-                const hknpBody* hitBody = m_hitTarget->m_body;
-                const hknpBody* queryBody = m_queryTarget->m_body;
+                const hknpBody* hitBody = m_targetShapeInfo->m_body;
+                const hknpBody* queryBody = m_queryShapeInfo->m_body;
                 COLLECTOR* col = m_collector;
                 hknpCollisionResult res;
                 res.m_queryBodyId = getBodyId(queryBody);

@@ -96,7 +96,7 @@ public:
         }
 
         void* dat = BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject;
-        f28 = cap;
+        m_kHash_uiSize = cap;
         m_kHash_uiFree = cap;
         m_kHash_pTerminator = dat;
         m_kHash_uiLastFree = cap;
@@ -105,7 +105,7 @@ public:
         m_kHash_pTable = table;
         if (table)
         {
-            unsigned n = f28;
+            unsigned n = m_kHash_uiSize;
             if (n)
             {
                 unsigned char* p = (unsigned char*)table + 0x10;
@@ -124,7 +124,7 @@ public:
 
 private:
     char pad16[12];
-    unsigned f28;
+    unsigned m_kHash_uiSize;
     unsigned m_kHash_uiFree;
     unsigned m_kHash_uiLastFree;
     void* m_kHash_pTerminator;
@@ -156,16 +156,16 @@ public:
 
     bool operator==(const BSFixedString& arOther) const
     {
-        return m_kHandle == arOther.m_kHandle;
+        return pData == arOther.pData;
     }
 
     bool operator!=(const BSFixedString& arOther) const
     {
-        return m_kHandle != arOther.m_kHandle;
+        return pData != arOther.pData;
     }
 
 private:
-    const void* m_kHandle;
+    const void* pData;
 };
 
 class NiBinaryStream
@@ -190,12 +190,12 @@ public:
 
     NiBinaryStream* GetReader()
     {
-        return m_pReader;
+        return m_pkIstr;
     }
 
 private:
     unsigned char _pad0000[0x398];
-    NiBinaryStream* m_pReader;
+    NiBinaryStream* m_pkIstr;
 };
 
 class NiAVObjectPalette
@@ -336,12 +336,12 @@ static inline bool IsEmptySlot(Entry* p, Entry* end) {
 // BSTScatterTableBase<BSFixedString, NiAVObject*>
 struct ObjTable {
     unsigned int pad00;         // +0x00
-    unsigned int capacity;      // +0x04
-    unsigned int free;          // +0x08
-    unsigned int good;          // +0x0c
-    ObjEntry* sentinel;         // +0x10
+    unsigned int uiSize;      // +0x04
+    unsigned int uiFree;          // +0x08
+    unsigned int uiLastFree;          // +0x0c
+    ObjEntry* pTerminator;         // +0x10
     unsigned __int64 pad18;     // +0x18
-    ObjEntry* entries;          // +0x20
+    ObjEntry* pTable;          // +0x20
 };
 
 struct NameTable;
@@ -424,8 +424,8 @@ static inline bool GetAtObj(ObjTable& table, const BSFixedString& key, NiAVObjec
 {
     ObjEntry* found = 0;
     unsigned int hash = HashKey(key);
-    if (table.entries) {
-        ObjEntry* e = &table.entries[hash & (table.capacity - 1)];
+    if (table.pTable) {
+        ObjEntry* e = &table.pTable[hash & (table.uiSize - 1)];
         if (e && e->next != 0) {
             do {
                 if (e->key.pData == key.pData) {
@@ -433,7 +433,7 @@ static inline bool GetAtObj(ObjTable& table, const BSFixedString& key, NiAVObjec
                     break;
                 }
                 e = e->next;
-            } while (e && e != table.sentinel);
+            } while (e && e != table.pTerminator);
         }
     }
     ObjEntry* t = 0;
@@ -448,13 +448,13 @@ static inline bool GetAtObj(ObjTable& table, const BSFixedString& key, NiAVObjec
 static inline ObjEntry* GetFreeEntry(ObjTable& table)
 {
     ObjEntry* freeEntry = 0;
-    if (table.free) {
+    if (table.uiFree) {
         do {
-            table.good = (table.good - 1) & (table.capacity - 1);
-            if (table.entries[table.good].next == 0)
-                freeEntry = &table.entries[table.good];
+            table.uiLastFree = (table.uiLastFree - 1) & (table.uiSize - 1);
+            if (table.pTable[table.uiLastFree].next == 0)
+                freeEntry = &table.pTable[table.uiLastFree];
         } while (!freeEntry);
-        --table.free;
+        --table.uiFree;
     }
     return freeEntry;
 }
@@ -470,15 +470,15 @@ void NiDefaultAVObjectPalette::LinkObject(NiStream& stream)
     ObjTable& kHash = m_kHash.table;
     ObjEntry* it = 0;
     ObjEntry* itEnd = 0;
-    if (kHash.entries) {
-        it = kHash.entries;
-        itEnd = kHash.entries + kHash.capacity;
+    if (kHash.pTable) {
+        it = kHash.pTable;
+        itEnd = kHash.pTable + kHash.uiSize;
         while (IsEmptySlot(it, itEnd))
             ++it;
     }
     ObjEntry* end;
-    if (kHash.entries)
-        end = kHash.entries + kHash.capacity;
+    if (kHash.pTable)
+        end = kHash.pTable + kHash.uiSize;
     else
         end = 0;
     while (it != end) {
@@ -519,16 +519,16 @@ void NiDefaultAVObjectPalette::LinkObject(NiStream& stream)
             // Insert it under the new key.
             unsigned int hash = HashKey(key);
             for (;;) {
-                ObjEntry* entries = kHash.entries;
+                ObjEntry* entries = kHash.pTable;
                 if (entries) {
-                    unsigned int mask = kHash.capacity - 1;
+                    unsigned int mask = kHash.uiSize - 1;
                     ObjEntry* slot = &entries[hash & mask];
                     if (slot->next == 0) {
-                        ObjEntry* sentinel = kHash.sentinel;
+                        ObjEntry* sentinel = kHash.pTerminator;
                         BSFixedString_ctor_2(&slot->key, &key);
                         slot->value = obj;
                         slot->next = sentinel;
-                        --kHash.free;
+                        --kHash.uiFree;
                         break;
                     }
                     ObjEntry* e = slot;
@@ -538,10 +538,10 @@ void NiDefaultAVObjectPalette::LinkObject(NiStream& stream)
                             goto inserted;
                         }
                         e = e->next;
-                    } while (e != kHash.sentinel);
+                    } while (e != kHash.pTerminator);
                     ObjEntry* freeEntry = GetFreeEntry(kHash);
                     if (freeEntry) {
-                        ObjEntry* home = &entries[HashKey(slot->key) & (kHash.capacity - 1)];
+                        ObjEntry* home = &entries[HashKey(slot->key) & (kHash.uiSize - 1)];
                         if (slot == home) {
                             ObjEntry* next = slot->next;
                             BSFixedString_ctor_2(&freeEntry->key, &key);
@@ -553,7 +553,7 @@ void NiDefaultAVObjectPalette::LinkObject(NiStream& stream)
                                 home = home->next;
                             memcpy_s(freeEntry, sizeof(ObjEntry), slot, sizeof(ObjEntry));
                             home->next = freeEntry;
-                            ObjEntry* sentinel = kHash.sentinel;
+                            ObjEntry* sentinel = kHash.pTerminator;
                             BSFixedString_ctor_2(&slot->key, &key);
                             slot->value = obj;
                             slot->next = sentinel;
@@ -567,8 +567,8 @@ inserted:
 
             // Remove the old key.
             unsigned int removeHash = HashKey(badKey);
-            if (kHash.entries) {
-                ObjEntry* e = &kHash.entries[removeHash & (kHash.capacity - 1)];
+            if (kHash.pTable) {
+                ObjEntry* e = &kHash.pTable[removeHash & (kHash.uiSize - 1)];
                 if (e->next != 0) {
                     ObjEntry* prev = 0;
                     do {
@@ -576,13 +576,13 @@ inserted:
                             goto found_rm;
                         prev = e;
                         e = e->next;
-                    } while (e != kHash.sentinel);
+                    } while (e != kHash.pTerminator);
                     goto removed;
                 found_rm:
                     ObjEntry* next = e->next;
-                    if (next == kHash.sentinel) {
+                    if (next == kHash.pTerminator) {
                         if (prev)
-                            prev->next = kHash.sentinel;
+                            prev->next = kHash.pTerminator;
                         e->next = 0;
                         BSFixedString_dtor(&e->key);
                     } else {
@@ -591,7 +591,7 @@ inserted:
                         memcpy_s(e, sizeof(ObjEntry), next, sizeof(ObjEntry));
                         next->next = 0;
                     }
-                    ++kHash.free;
+                    ++kHash.uiFree;
                 }
             }
 removed:
@@ -717,9 +717,9 @@ public:
     virtual size_t DoRead(void* buffer, size_t bytes);
 
     virtual size_t DoWrite(const void* buffer, size_t bytes);
-    template<class T> void Write(const T& value) { absoluteCurrentPos += DoWrite(&value, sizeof(T)); }
-    template<class T> void WriteArray(const T* values, unsigned int count) { absoluteCurrentPos += DoWrite(values, count * static_cast<unsigned int>(sizeof(T))); }
-    size_t absoluteCurrentPos;
+    template<class T> void Write(const T& value) { m_uiAbsoluteCurrentPos += DoWrite(&value, sizeof(T)); }
+    template<class T> void WriteArray(const T* values, unsigned int count) { m_uiAbsoluteCurrentPos += DoWrite(values, count * static_cast<unsigned int>(sizeof(T))); }
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream;
@@ -748,7 +748,7 @@ protected:
 };
 class BSFixedString
 {
-    const char* data;
+    const char* pData;
 public:
     BSFixedString();
     ~BSFixedString();
@@ -759,31 +759,31 @@ class BSTDefaultScatterTable;
 template<class Key, class Value, class Policy> class BSTHashMap
 {
 public:
-    struct Entry { Key key; Value value; Entry* next; };
+    struct Entry { Key key; Value value; Entry* pNext; };
     unsigned char prefix[12];
-    unsigned int capacity, freeCount;
+    unsigned int uiSize, uiFree;
     unsigned char allocatorState[20];
-    Entry* entries;
+    Entry* pTable;
     class Iterator
     {
     public:
         Entry* current;
         Entry* limit;
-        void SkipEmpty() { while (current < limit && !current->next) ++current; }
-        void Advance() { do { ++current; } while (current < limit && !current->next); }
+        void SkipEmpty() { while (current < limit && !current->pNext) ++current; }
+        void Advance() { do { ++current; } while (current < limit && !current->pNext); }
     };
     Iterator Begin() const
     {
         Iterator it = { 0, 0 };
-        if (entries)
+        if (pTable)
         {
-            it.current = entries;
-            it.limit = entries + capacity;
-            do { if (it.current >= it.limit) break; if (it.current->next) break; ++it.current; } while (it.current >= it.current);
+            it.current = pTable;
+            it.limit = pTable + uiSize;
+            do { if (it.current >= it.limit) break; if (it.current->pNext) break; ++it.current; } while (it.current >= it.current);
         }
         return it;
     }
-    Entry* End() const { return entries ? entries + capacity : 0; }
+    Entry* End() const { return pTable ? pTable + uiSize : 0; }
 };
 class NiDefaultAVObjectPalette : public NiAVObjectPalette
 {
@@ -798,7 +798,7 @@ void NiDefaultAVObjectPalette::SaveBinary(NiStream& stream)
 {
     NiAVObjectPalette::NiAVObjectPalette_SaveBinary(stream);
     stream.SaveLinkID(m_pkScene);
-    unsigned int uiCount = m_kHash.capacity - m_kHash.freeCount;
+    unsigned int uiCount = m_kHash.uiSize - m_kHash.uiFree;
     stream.m_pkOstr->Write(uiCount);
     if (uiCount)
     {
@@ -863,20 +863,20 @@ public:
     // forward iterator over the occupied slots
     struct Iterator
     {
-        Iterator() : m_pCur(0), m_pEnd(0) {}
-        Iterator(Entry* pCur, Entry* pEnd) : m_pCur(pCur), m_pEnd(pEnd) {}
-        bool AtEmpty() const { return m_pCur < m_pEnd && !m_pCur->pNext; }
+        Iterator() : pCurr(0), m_pEnd(0) {}
+        Iterator(Entry* pCur, Entry* pEnd) : pCurr(pCur), m_pEnd(pEnd) {}
+        bool AtEmpty() const { return pCurr < m_pEnd && !pCurr->pNext; }
         Iterator& operator++()
         {
             do
             {
-                ++m_pCur;
-            } while (m_pCur < m_pEnd && !m_pCur->pNext);
+                ++pCurr;
+            } while (pCurr < m_pEnd && !pCurr->pNext);
             return *this;
         }
-        bool operator!=(const Iterator& kOther) const { return m_pCur != kOther.m_pCur; }
+        bool operator!=(const Iterator& kOther) const { return pCurr != kOther.pCurr; }
 
-        Entry* m_pCur;
+        Entry* pCurr;
         Entry* m_pEnd;
     };
 
@@ -886,9 +886,9 @@ public:
         if (m_kAllocator.pEntries)
         {
             kIter.m_pEnd = m_kAllocator.pEntries + m_uiCapacity;
-            kIter.m_pCur = m_kAllocator.pEntries;
+            kIter.pCurr = m_kAllocator.pEntries;
             while (kIter.AtEmpty())
-                ++kIter.m_pCur;
+                ++kIter.pCurr;
         }
         return kIter;
     }
@@ -1002,8 +1002,8 @@ bool NiDefaultAVObjectPalette::IsEqual(NiObject* pObject)
             while (bEqual && iter != end)
             {
                 BSFixedString key;
-                if (iter.m_pCur)
-                    key = iter.m_pCur->key;
+                if (iter.pCurr)
+                    key = iter.pCurr->key;
                 if (pkDest->GetAVObject(key) == 0)
                     bEqual = false;
                 else
@@ -1048,15 +1048,15 @@ extern void NiObject_ProcessClone(NiObject *self, NiCloningProcess &kCloning);
 class NiCloningProcess {
 public:
   struct Node {
-    NiObject *key;
-    NiObject *value;
-    Node *next;
+    NiObject *Key;
+    NiObject *Value;
+    Node *pNext;
   };
   void *allocator;
-  unsigned flags, capacity, freeCount, lastFree;
-  Node *sentinel;
+  unsigned flags, m_kCloneMap_uiSize, m_kCloneMap_uiFree, m_kCloneMap_uiLastFree;
+  Node *m_kCloneMap_pTerminator;
   void *allocStorage;
-  Node *entries;
+  Node *m_kCloneMap_pTable;
 
   static unsigned Hash(NiObject* key) {
     unsigned hash;
@@ -1065,16 +1065,16 @@ public:
   }
   Node *Find(NiObject *const &key, unsigned hash) const {
     Node *found = 0;
-    if (entries) {
-      Node *node = entries + (hash & (capacity - 1));
-      if (node && node->next) {
+    if (m_kCloneMap_pTable) {
+      Node *node = m_kCloneMap_pTable + (hash & (m_kCloneMap_uiSize - 1));
+      if (node && node->pNext) {
         do {
-          if (node->key == key) {
+          if (node->Key == key) {
             found = node;
             break;
           }
-          node = node->next;
-        } while (node && node != sentinel);
+          node = node->pNext;
+        } while (node && node != m_kCloneMap_pTerminator);
       }
     }
     return found;
@@ -1083,13 +1083,13 @@ public:
     Node *found = Find(key, Hash(key));
     bool exists = found != 0;
     if (exists)
-      value = found->value;
+      value = found->Value;
     return exists;
   }
 };
 
 class BSFixedString {
-    const char* data;
+    const char* pData;
 public:
     BSFixedString();
     ~BSFixedString();
@@ -1097,7 +1097,7 @@ public:
 extern class BSFixedString & BSFixedString_operator_assign(BSFixedString *self, class BSFixedString const & aRhs);
 extern char const * BSFixedString_QString(BSFixedString const *self);
 struct PaletteMap {
-  struct Entry { BSFixedString name; NiAVObject* value; Entry* next; };
+  struct Entry { BSFixedString Key; NiAVObject* Value; Entry* pNext; };
   void* allocator;
   unsigned flags, capacity, freeCount, lastFree;
   Entry* sentinel;
@@ -1105,17 +1105,17 @@ struct PaletteMap {
   Entry* entries;
   unsigned size() const { return capacity - freeCount; }
   bool empty() const { return size() == 0; }
-  static bool isEmpty(Entry *e, Entry *end) { return e < end && e->next == 0; }
+  static bool isEmpty(Entry *e, Entry *end) { return e < end && e->pNext == 0; }
   struct Iterator {
-    Entry *current, *limit;
+    Entry *pCurr, *pEnd;
     ~Iterator() {}
     bool operator!=(const Iterator &other) const {
-      return current != other.current;
+      return pCurr != other.pCurr;
     }
-    void operator++() { do { ++current; } while (isEmpty(current, limit)); }
+    void operator++() { do { ++pCurr; } while (isEmpty(pCurr, pEnd)); }
     void skip() {
-      while (isEmpty(current, limit))
-        ++current;
+      while (isEmpty(pCurr, pEnd))
+        ++pCurr;
     }
   };
   Iterator end() const {
@@ -1126,8 +1126,8 @@ struct PaletteMap {
   Iterator begin() const {
     Iterator it = {0, 0};
     if (entries) {
-      it.current = entries;
-      it.limit = entries + capacity;
+      it.pCurr = entries;
+      it.pEnd = entries + capacity;
       it.skip();
     }
     return it;
@@ -1156,7 +1156,7 @@ void NiDefaultAVObjectPalette::ProcessClone(NiCloningProcess& kCloning)
     BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(this), 0);
     NiCloningProcess::Node* entry = kCloning.Find(this, hash);
     if (entry)
-        clone = entry->value;
+        clone = entry->Value;
     NiDefaultAVObjectPalette* dest = static_cast<NiDefaultAVObjectPalette*>(clone);
     if (m_pkScene) {
         kCloning.Lookup(m_pkScene, clone);
@@ -1168,9 +1168,9 @@ void NiDefaultAVObjectPalette::ProcessClone(NiCloningProcess& kCloning)
         while (iter != end) {
             BSFixedString key;
             NiAVObject* value = 0;
-            if (iter.current) {
-                BSFixedString_operator_assign(&key, iter.current->name);
-                value = iter.current->value;
+            if (iter.pCurr) {
+                BSFixedString_operator_assign(&key, iter.pCurr->Key);
+                value = iter.pCurr->Value;
             }
             if (BSFixedString_QString(&key) && value) {
                 NiObject* clonedValue;

@@ -23,12 +23,12 @@ struct hkbRotateCharacterModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    int m58; // +0x58
-    int m5c; // +0x5c
-    __m128 m60; // +0x60
-    int m70; // +0x70
+    int m_degreesPerSecond; // +0x58
+    int m_speedMultiplier; // +0x5c
+    __m128 m_axisOfRotation; // +0x60
+    int m_angle; // +0x70
 };
 
 
@@ -39,12 +39,12 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 void* hkbRotateCharacterModifier_ctor(hkbRotateCharacterModifier* __restrict apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_ROTATE_CHARACTER_MODIFIER);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     apArg1->m0 = hkbRotateCharacterModifier_vftable;
-    (&apArg1->m58)[0] = 0x42b40000;
-    (&apArg1->m5c)[0] = 0x3f800000;
-    apArg1->m60 = xmm_0000000000000000000000003f800000;
-    (&apArg1->m70)[0] = 0;
+    (&apArg1->m_degreesPerSecond)[0] = 0x42b40000;
+    (&apArg1->m_speedMultiplier)[0] = 0x3f800000;
+    apArg1->m_axisOfRotation = xmm_0000000000000000000000003f800000;
+    (&apArg1->m_angle)[0] = 0;
     return apArg1;
 }
 }   // namespace ns_hkbRotateCharacterModifier_ctor
@@ -219,9 +219,9 @@ struct hkbCharacterSetup
 struct hkbCharacter
 {
     char pad00[0x30];
-    Tracks** ppRootTransform;      // 0x30
+    Tracks** m_generatorOutput;      // 0x30
     char pad38[0x78 - 0x38];
-    hkbCharacterSetup* poseHolder;             // 0x78
+    hkbCharacterSetup* m_setup;             // 0x78
 };
 
 struct hkbContext
@@ -282,10 +282,10 @@ void hkbRotateCharacterModifier::modify(const hkbContext& context, hkbGeneratorO
 {
     hkbCharacter* character = context.m_character;
     Tracks* tracks = inOut.m_tracks;
-    Tracks* root = *character->ppRootTransform;
+    Tracks* root = *character->m_generatorOutput;
     hkQsTransformf& out = *(hkQsTransformf*)((char*)tracks + tracks->offset);
     const hkQsTransformf& transform = *(const hkQsTransformf*)((char*)root + root->offset);
-    const hkVector4f& axis = *(const hkVector4f*)(character->poseHolder->m_data + 0x40);
+    const hkVector4f& axis = *(const hkVector4f*)(character->m_setup->m_data + 0x40);
     hkbRotateCharacterModifierUtils::modifyInternal(*this, transform, axis, out, 0.0f);
 }
 }   // namespace ns_hkbRotateCharacterModifier_modify
@@ -293,17 +293,17 @@ void hkbRotateCharacterModifier::modify(const hkbContext& context, hkbGeneratorO
 // @f4 0x141ef2840  Havok/behavior/behavior/modifier/rotatecharacter/hkbRotateCharacterModifier.cpp:54
 extern "C" void hkbRotateCharacterModifierUtils_modifyInternal(void*, void*, void*, void*, float);
 
-struct Ctx { void* character; };
-struct Out { void* data; };
+struct Ctx { void* m_character; };
+struct Out { void* m_tracks; };
 struct Helper { char pad[0x14]; short off; };
 struct Char { char pad[0x30]; void* p30; char pad2[0x40]; void* p78; };
-struct Mod { char pad[0x60]; float axis[4]; void predictiveModify(const Ctx&, Out&, float); };
+struct Mod { char pad[0x60]; float m_axisOfRotation[4]; void predictiveModify(const Ctx&, Out&, float); };
 
 // src: PC_PDB_2019 0x141ef2840
 void Mod::predictiveModify(const Ctx& ctx, Out& out, float t)
 {
-    Char* ch = (Char*)ctx.character;
-    Helper* h1 = (Helper*)out.data;
+    Char* ch = (Char*)ctx.m_character;
+    Helper* h1 = (Helper*)out.m_tracks;
     float tsave = t;
     short o1 = h1->off;
     void** pp = *(void***)((char*)ch + 0x30);

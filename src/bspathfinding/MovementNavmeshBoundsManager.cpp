@@ -89,10 +89,10 @@ struct LockGuard {
 };
 
 struct Node {
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t unk0;
     uint8_t m_08[0x2b0];
-    uint32_t m_2b8;
+    uint32_t eResult;
     uint32_t unk1;
     uint8_t m_2c0[0x20];
 };
@@ -108,29 +108,29 @@ extern "C" {
 
 struct Obj {
     uint32_t unk0;
-    BSSpinLock m_04;
+    BSSpinLock Lock;
     uint32_t unk1;
-    Node** m_data;
-    uint32_t m_cap;
+    Node** spBuildObstacleQueriesA_pBuffer;
+    uint32_t spBuildObstacleQueriesA_iAllocSize;
     uint32_t unk2;
-    uint32_t m_size;
+    uint32_t spBuildObstacleQueriesA_iSize;
 
     void target();
 };
 
 void Obj::target() {
-    LockGuard guard(&m_04);
-    for (uint32_t i = 0; i < m_size; ++i) {
-        m_data[i]->m_2b8 = 1;
+    LockGuard guard(&Lock);
+    for (uint32_t i = 0; i < spBuildObstacleQueriesA_iSize; ++i) {
+        spBuildObstacleQueriesA_pBuffer[i]->eResult = 1;
     }
-    Node** cur = m_data;
+    Node** cur = spBuildObstacleQueriesA_pBuffer;
     if (cur) {
-        uint32_t n = m_size;
+        uint32_t n = spBuildObstacleQueriesA_iSize;
         if (n) {
             uint64_t count = n;
             do {
                 Node* p = *cur;
-                if (p && _InterlockedDecrement(&p->refCount) == 0) {
+                if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
                     BSPathingLocation_dtor(p->m_2c0);
                     BSTArray_dtor_VelocityObstacle(p->m_08);
                     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -141,7 +141,7 @@ void Obj::target() {
                 ++cur;
             } while (--count);
         }
-        m_size = 0;
+        spBuildObstacleQueriesA_iSize = 0;
     }
 }
 
@@ -178,7 +178,7 @@ namespace ns_BSTArray_dtor_VelocityObstacle {
 struct ResourceDescriptor;
 void VelocityObstacle_ObstaclePolygon_dtor(ResourceDescriptor* entry);
 
-struct ResourceDescriptorArray
+struct BSTArray
 {
     uint32_t capacityAndStorage;
     union
@@ -186,7 +186,7 @@ struct ResourceDescriptorArray
         unsigned char inlineStorage[4 * 0xa8];
         unsigned char* heapStorage;
     };
-    uint32_t count;
+    uint32_t iSize;
 
     unsigned char* Data()
     {
@@ -194,14 +194,14 @@ struct ResourceDescriptorArray
     }
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(ResourceDescriptorArray* array);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray* array);
 void BSTArrayBase_dtor(uint32_t* count);
 
-void BSTArray_dtor_VelocityObstacle(ResourceDescriptorArray* array)
+void BSTArray_dtor_VelocityObstacle(BSTArray* array)
 {
     if (array->Data())
     {
-        uint32_t count = array->count;
+        uint32_t count = array->iSize;
         unsigned char* entry = array->Data();
         if (count != 0)
         {
@@ -213,9 +213,9 @@ void BSTArray_dtor_VelocityObstacle(ResourceDescriptorArray* array)
             } while (--remaining != 0);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate(array);
-        array->count = 0;
+        array->iSize = 0;
     }
-    return BSTArrayBase_dtor(&array->count);
+    return BSTArrayBase_dtor(&array->iSize);
 }
 }   // namespace ns_BSTArray_dtor_VelocityObstacle
 
@@ -290,8 +290,8 @@ struct NavmeshBoundsBuildObstacleOperation {
 };
 
 // An owner that holds a pointer to the reference-counted object.  src: reasoned name.
-struct Owner {
-    NavmeshBoundsBuildObstacleOperation* object;             // +0x00
+struct BSTSmartPointer_NavmeshBoundsBuildObstacleOperation {
+    NavmeshBoundsBuildObstacleOperation* pPtr;             // +0x00
 };
 
 extern "C" void BSPathingLocation_dtor(void* subObject);
@@ -310,9 +310,9 @@ static void ReleaseToPool(void* object)
 }
 
 // Release the held reference; the flag requests that the owner be released as well.  src: reasoned name.
-Owner* BSTSmartPointer_scalar_deleting_dtor_NavmeshBoundsBuildObstacleOperation(Owner* self, int flags)
+BSTSmartPointer_NavmeshBoundsBuildObstacleOperation* BSTSmartPointer_scalar_deleting_dtor_NavmeshBoundsBuildObstacleOperation(BSTSmartPointer_NavmeshBoundsBuildObstacleOperation* self, int flags)
 {
-    NavmeshBoundsBuildObstacleOperation* object = self->object;
+    NavmeshBoundsBuildObstacleOperation* object = self->pPtr;
     if (object)
     {
         if (_InterlockedDecrement(&object->uiRefCount) == 0)
@@ -370,28 +370,28 @@ NavmeshBoundsBuildObstacleOperation* NavmeshBoundsBuildObstacleOperation_scalar_
 // @f4 0x142532530  bscore/BSTArray.inl:584
 struct RefCounted
 {
-    volatile long refCount;         // 0x00
+    volatile long uiRefCount;         // 0x00
 };
 
 struct SmartPointer
 {
     SmartPointer(const SmartPointer& other)
     {
-        pointer = other.pointer;
-        RefCounted* p = other.pointer;
+        pPtr = other.pPtr;
+        RefCounted* p = other.pPtr;
         if (p)
-            _InterlockedIncrement(&p->refCount);
+            _InterlockedIncrement(&p->uiRefCount);
     }
 
-    RefCounted* pointer;
+    RefCounted* pPtr;
 };
 
 struct PointerArray
 {
     uint32_t BSTArray_Add_NavmeshBoundsBuildObstacleOperation(const SmartPointer* item);
 
-    SmartPointer* data;   // 0x00
-    uint32_t capacity;              // 0x08
+    SmartPointer* pBuffer;   // 0x00
+    uint32_t iAllocSize;              // 0x08
     uint32_t pad0c;
     BSTArrayBase base;              // 0x10
 };
@@ -399,10 +399,10 @@ struct PointerArray
 uint32_t PointerArray::BSTArray_Add_NavmeshBoundsBuildObstacleOperation(const SmartPointer* item)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)this);
-    uint32_t index = base.AddUninitialized(functor, capacity, 8);
+    uint32_t index = base.AddUninitialized(functor, iAllocSize, 8);
     if (index != 0xffffffff)
     {
-        SmartPointer* slot = &data[index];
+        SmartPointer* slot = &pBuffer[index];
         if (slot)
             new (slot) SmartPointer(*item);
     }
@@ -429,15 +429,15 @@ uint32_t BSTSmartPointerNavmeshBoundsBuildObstacleOperationBSTSmartPointerIntrus
 
 // @f4 0x1425325e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_NavmeshBoundsBuildObstacleOperation {
-struct Object;
+struct BSTArray;
 struct Object2;
 struct Object3;
 
-struct Object
+struct BSTArray
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object2
@@ -459,20 +459,20 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* BSTArrayHeapAllocator_Deallocate(Object*);
+void* BSTArrayHeapAllocator_Deallocate(BSTArray*);
 void* BSPathingLocation_dtor(void*);
 void* BSTArray_dtor_VelocityObstacle(void*);
 
-void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(Object* apArg1, unsigned char abFreeMemory)
+void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(BSTArray* apArg1, unsigned char abFreeMemory)
 {
-    Object2* value13 = (Object2*)apArg1->m0;
-    if (apArg1->m0 != 0)
+    Object2* value13 = (Object2*)apArg1->pBuffer;
+    if (apArg1->pBuffer != 0)
     {
-        Object2* value11 = (Object2*)apArg1->m0;
-        if (apArg1->m10 != 0)
+        Object2* value11 = (Object2*)apArg1->pBuffer;
+        if (apArg1->iSize != 0)
         {
-            void* value = apArg1->m0;
-            int value2 = apArg1->m10;
+            void* value = apArg1->pBuffer;
+            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
             unsigned __int64 cur2 = (unsigned int)value2;
             void* value10;
@@ -503,7 +503,7 @@ void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(Object* apArg1, unsigned
         {
             BSTArrayHeapAllocator_Deallocate(apArg1);
         }
-        apArg1->m10 = 0;
+        apArg1->iSize = 0;
         value13 = value11;
     }
 }
@@ -530,18 +530,18 @@ struct SmallArrayAllocator {
     Item* GetData() { return local ? reinterpret_cast<Item*>(inlineItems) : heap; }
 };
 
-struct SmallArray {
-    SmallArrayAllocator allocator;
+struct BSTArray {
+    SmallArrayAllocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray* array);
 
 // Destroys every item; frees the heap block too when release is set.
-void BSTArray_Clear_VelocityObstacle(SmallArray* array, bool abFreeMemory) {
-    if (array->allocator.GetData()) {
+void BSTArray_Clear_VelocityObstacle(BSTArray* array, bool abFreeMemory) {
+    if (array->ExtendedBuffer.GetData()) {
         uint32_t count = array->base.size;
-        Item* item = array->allocator.GetData();
+        Item* item = array->ExtendedBuffer.GetData();
         for (uint32_t i = 0; i < count; ++i) {
             VelocityObstacle_ObstaclePolygon_dtor(item);
             item = reinterpret_cast<Item*>(reinterpret_cast<char*>(item) + 0xA8);
@@ -628,7 +628,7 @@ void BSPathingLocation_dtor(ShapeCache* cache);
 void BSTArray_dtor_VelocityObstacle(ShapeList* list);
 
 struct NavmeshBoundsBuildObstacleOperation {
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t unk04;
     uint8_t list[0x2b8];
     uint8_t cache[8];
@@ -636,7 +636,7 @@ struct NavmeshBoundsBuildObstacleOperation {
 
 // Drops a reference, destroying and freeing the shape on the last one.
 void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(NavmeshBoundsBuildObstacleOperation* apPtr) {
-    if (apPtr && _InterlockedDecrement(&apPtr->refCount) == 0) {
+    if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSPathingLocation_dtor(reinterpret_cast<ShapeCache*>(apPtr->cache));
         BSTArray_dtor_VelocityObstacle(reinterpret_cast<ShapeList*>(apPtr->list));
         GetMemoryManager()->Deallocate(apPtr, false);

@@ -425,9 +425,9 @@ public:
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t kWaitingOnQuestStart_pTerminator;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t kWaitingOnQuestStart_pTable;
     BSSpinLock kWaitingOnQuestStageLock;
     BSTHashMap<unsigned int, BSTSmartPointer<QuestMgrInternal::WaitingOnQuestStageScripts>, BSTDefaultScatterTable> kWaitingOnQuestStage;
 };
@@ -1787,23 +1787,23 @@ public:
   virtual int read(size_t, unsigned char *) const = 0;
   virtual int write(size_t, const unsigned char *) = 0;
   struct Buffer {
-    size_t size;
+    size_t Capacity;
     char *start;
-    char *cursor;
+    char *pHead;
   };
-  unsigned references;
+  unsigned uiRefCount;
   unsigned char streamFlags[4];
-  Buffer *buffer;
-  bool buffered;
+  Buffer *upStreamBuffer;
+  bool UseStreamBuffer;
   int PrepareStreamBuffer(size_t);
   template <class T> int writeValue(T value) {
     int result = 0;
-    if (buffered && buffer) {
+    if (UseStreamBuffer && upStreamBuffer) {
       result = PrepareStreamBuffer(sizeof(T));
       if (!result) {
-        Buffer *active = buffer;
-        memcpy(active->cursor, &value, sizeof(value));
-        active->cursor += sizeof(T);
+        Buffer *active = upStreamBuffer;
+        memcpy(active->pHead, &value, sizeof(value));
+        active->pHead += sizeof(T);
       }
     } else
       result =
@@ -1916,9 +1916,9 @@ struct WaitingScripts {
   char callbacks[1];
 };
 struct WaitingEntry {
-  unsigned quest;
-  WaitingScripts *scripts;
-  WaitingEntry *next;
+  unsigned Key;
+  WaitingScripts *Value;
+  WaitingEntry *pNext;
 };
 struct WaitingTable {
   unsigned traits;
@@ -1954,11 +1954,11 @@ void QuestCallbackMgr::DropAllRunningData() {
       for (unsigned left = kWaitingOnQuestStart.table.capacity; left != 0;
            ++entry) {
         --left;
-        if (!entry->next)
+        if (!entry->pNext)
           continue;
-        BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStartScripts(entry->quest, &entry->scripts);
-        WaitingScripts *scripts = entry->scripts;
-        entry->next = 0;
+        BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStartScripts(entry->Key, &entry->Value);
+        WaitingScripts *scripts = entry->Value;
+        entry->pNext = 0;
         if (scripts && !_InterlockedDecrement(&scripts->refs)) {
           BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(scripts->callbacks);
           if (MemoryManager_Instance_uiinitFence != 2)
@@ -1984,11 +1984,11 @@ void QuestCallbackMgr::DropAllRunningData() {
       for (unsigned left = kWaitingOnProcessEvent.table.capacity; left != 0;
            ++entry) {
         --left;
-        if (!entry->next)
+        if (!entry->pNext)
           continue;
-        BSTScatterTableKernel_NoOpFunctor_WaitingOnProcessEventScripts(entry->quest, &entry->scripts);
-        WaitingScripts *scripts = entry->scripts;
-        entry->next = 0;
+        BSTScatterTableKernel_NoOpFunctor_WaitingOnProcessEventScripts(entry->Key, &entry->Value);
+        WaitingScripts *scripts = entry->Value;
+        entry->pNext = 0;
         if (scripts && !_InterlockedDecrement(&scripts->refs)) {
           BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(scripts->callbacks);
           if (MemoryManager_Instance_uiinitFence != 2)
@@ -2310,7 +2310,7 @@ public:
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
     void AddWaitingScript(bool abSetStageOnStart, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
-    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kWaitingScripts;
+    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kScripts;
 };
 }
 
@@ -2645,7 +2645,7 @@ public:
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
     void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
-    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kWaitingScripts;
+    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kScripts;
 };
 }
 
@@ -2697,8 +2697,8 @@ namespace BSStorageDefs
     class StreamBuffer
     {
     public:
-        unsigned __int64 uiSize;     // 0x00
-        unsigned __int8* pBegin;     // 0x08
+        unsigned __int64 Capacity;     // 0x00
+        unsigned __int8* Buffer;     // 0x08
         unsigned __int8* pHead;      // 0x10
     };
 }
@@ -2773,7 +2773,7 @@ namespace GameScript
         unsigned __int8 bSetStageOnStart;                   // 0x00, written as a flag
         unsigned int uiStageToSet;                          // 0x04
         unsigned int uiStackID;                             // 0x08
-        BSTSmartPointer<BSScript::IVirtualMachine> vm;      // 0x10
+        BSTSmartPointer<BSScript::IVirtualMachine> pVM;      // 0x10
     };
 }
 
@@ -2781,7 +2781,7 @@ bool GameScript::ScriptWithStage::Save(BSStorage& arkStorage) const
 {
     BSTSmartPointer<BSScript::IVirtualMachine> vm = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
 
-    if (vm.pPtr != this->vm.pPtr)
+    if (vm.pPtr != this->pVM.pPtr)
         return false;
 
     bool bStageOnStart = bSetStageOnStart != 0;
@@ -2971,7 +2971,7 @@ public:
 
 class TESQuestStage {
 public:
-    BSTArray<TESQuestStageItem*> items;
+    BSTArray<TESQuestStageItem*> ListStageItemsA;
 };
 
 class TESQuest {
@@ -3003,7 +3003,7 @@ WaitingOnQuestStageItemScripts::WaitingOnQuestStageItemScripts(TESQuest* apQuest
 {
     TESQuestStage* stage = apQuest->GetStage(static_cast<unsigned short>(auiStageID));
     if (stage) {
-        BSTArray<TESQuestStageItem*>& items = stage->items;
+        BSTArray<TESQuestStageItem*>& items = stage->ListStageItemsA;
         auto item = items.begin();
         auto end = items.end();
         if (item != end) {
@@ -3040,14 +3040,14 @@ public:
 
 struct IVirtualMachine {
     virtual void DeleteThis(uint32_t freeMemory);
-    long refCount; // +0x08
+    long uiRefCount; // +0x08
 };
 
 struct ScriptWithStage {
-    uint8_t flag;         // +0x00
-    uint32_t stage;       // +0x04
-    uint32_t extra;       // +0x08
-    IVirtualMachine* ptr;   // +0x10
+    uint8_t bSetStageOnStart;         // +0x00
+    uint32_t uiStageToSet;       // +0x04
+    uint32_t uiStackID;       // +0x08
+    IVirtualMachine* pVM;   // +0x10
 };
 
 extern "C" bool GameScript_ScriptWithStage_Load(ScriptWithStage* self, const BSStorage& storage);
@@ -3063,15 +3063,15 @@ struct ScriptArray : public BSTArrayHeapAllocator, public BSTArrayBase {
         if (idx != (uint32_t)-1) {
             ScriptWithStage* dst = static_cast<ScriptWithStage*>(QBuffer()) + idx;
             if (dst) {
-                dst->flag = item.flag;
-                dst->stage = item.stage;
-                dst->extra = item.extra;
-                IVirtualMachine* p = item.ptr;
-                dst->ptr = p;
+                dst->bSetStageOnStart = item.bSetStageOnStart;
+                dst->uiStageToSet = item.uiStageToSet;
+                dst->uiStackID = item.uiStackID;
+                IVirtualMachine* p = item.pVM;
+                dst->pVM = p;
                 if (!p) {
                     return false;
                 }
-                _InterlockedIncrement(&p->refCount);
+                _InterlockedIncrement(&p->uiRefCount);
             }
         }
         return true;
@@ -3084,7 +3084,7 @@ namespace QuestMgrInternal {
 class WaitingOnQuestStartScripts {
 public:
     uint64_t pad00;
-    ScriptArray m_scripts; // +0x08
+    ScriptArray kScripts; // +0x08
 
     ~WaitingOnQuestStartScripts();
     bool Load(const BSStorage& storage);
@@ -3101,20 +3101,20 @@ bool WaitingOnQuestStartScripts::Load(const BSStorage& storage) {
 
     for (uint32_t i = 0; i < count && ok; ++i) {
         ScriptWithStage kitem;
-        kitem.flag = 0;
-        kitem.stage = 0;
-        kitem.extra = 0;
-        kitem.ptr = 0;
+        kitem.bSetStageOnStart = 0;
+        kitem.uiStageToSet = 0;
+        kitem.uiStackID = 0;
+        kitem.pVM = 0;
 
         ok = GameScript_ScriptWithStage_Load(&kitem, storage);
         if (ok) {
-            if (!m_scripts.push_back(kitem)) {
+            if (!kScripts.push_back(kitem)) {
                 continue;
             }
         }
 
-        if (kitem.ptr && _InterlockedDecrement(&kitem.ptr->refCount) == 0) {
-            kitem.ptr->DeleteThis(1);
+        if (kitem.pVM && _InterlockedDecrement(&kitem.pVM->uiRefCount) == 0) {
+            kitem.pVM->DeleteThis(1);
         }
     }
 
@@ -3427,8 +3427,8 @@ public:
 
     void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
 
-    BSTArray<SuspendedScript, BSTArrayHeapAllocator> unk08;
-    BSTHashMap<unsigned int, bool, BSTDefaultScatterTable> unk20;
+    BSTArray<SuspendedScript, BSTArrayHeapAllocator> kScripts;
+    BSTHashMap<unsigned int, bool, BSTDefaultScatterTable> kItemsDone;
     uint64_t unk50;
 };
 }
@@ -3535,9 +3535,9 @@ template <class K> struct BSTScatterTableDefaultHashPolicy {};
 template <class K, class V, class Storage> struct BSTScatterTableEntry {
     K key;
     V value;
-    BSTScatterTableEntry *next;
+    BSTScatterTableEntry *pNext;
     BSTScatterTableEntry(BSTScatterTableEntry *link, const K &aKey, const V &aValue)
-        : key(aKey), value(aValue), next(link) {}
+        : key(aKey), value(aValue), pNext(link) {}
 };
 template <class E> struct BSTScatterTableHeapAllocator {
     void *allocator;
@@ -3595,7 +3595,7 @@ struct ScriptReferences : BSIntrusiveRefCounted {
 };
 class WaitingOnQuestStageItemScripts : public ScriptReferences {
 public:
-    BSTArray<SuspendedScript, BSTArrayHeapAllocator> suspended;
+    BSTArray<SuspendedScript, BSTArrayHeapAllocator> kScripts;
     StageMap stages;
     WaitingOnQuestStageItemScripts() {
         stages.capacity = 0;
@@ -3651,7 +3651,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
     bool inserted = false;
     if (apTable) {
         StageEntry *target = &apTable[auiHashValue & (self->capacity - 1)];
-        if (!target->next) {
+        if (!target->pNext) {
             new (target) StageEntry(self->sentinel, aKey, aValue);
             --self->freeCount;
             inserted = true;
@@ -3664,7 +3664,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
                     inserted = true;
                     break;
                 }
-                iter = iter->next;
+                iter = iter->pNext;
             } while (iter != self->sentinel);
             if (!inserted) {
                 StageEntry *fresh = BSTScatterTableKernel_GetNewEntry_WaitingOnQuestStageItemScripts(self, apTable);
@@ -3673,13 +3673,13 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_GameScrip
                     BSCRC32::GenerateCRC(hash, target->key, 0);
                     StageEntry *home = &apTable[hash & (self->capacity - 1)];
                     if (target == home) {
-                        new (fresh) StageEntry(target->next, aKey, aValue);
-                        target->next = fresh;
+                        new (fresh) StageEntry(target->pNext, aKey, aValue);
+                        target->pNext = fresh;
                     } else {
-                        while (home->next != target)
-                            home = home->next;
+                        while (home->pNext != target)
+                            home = home->pNext;
                         memcpy_s(fresh, sizeof(*fresh), target, sizeof(*target));
-                        home->next = fresh;
+                        home->pNext = fresh;
                         new (target) StageEntry(self->sentinel, aKey, aValue);
                     }
                     inserted = true;
@@ -3949,10 +3949,10 @@ struct IVirtualMachine {
 };
 
 struct ScriptWithStage {
-    uint8_t flag;         // +0x00
-    uint32_t stage;       // +0x04
-    uint32_t extra;       // +0x08
-    IVirtualMachine* ptr;   // +0x10
+    uint8_t bSetStageOnStart;         // +0x00
+    uint32_t uiStageToSet;       // +0x04
+    uint32_t uiStackID;       // +0x08
+    IVirtualMachine* pVM;   // +0x10
 };
 
 extern "C" bool GameScript_ScriptWithStage_Load(ScriptWithStage* self, const BSStorage& storage);
@@ -3968,11 +3968,11 @@ struct ScriptArray : public BSTArrayHeapAllocator, public BSTArrayBase {
         if (idx != (uint32_t)-1) {
             ScriptWithStage* dst = static_cast<ScriptWithStage*>(QBuffer()) + idx;
             if (dst) {
-                dst->flag = item.flag;
-                dst->stage = item.stage;
-                dst->extra = item.extra;
-                IVirtualMachine* p = item.ptr;
-                dst->ptr = p;
+                dst->bSetStageOnStart = item.bSetStageOnStart;
+                dst->uiStageToSet = item.uiStageToSet;
+                dst->uiStackID = item.uiStackID;
+                IVirtualMachine* p = item.pVM;
+                dst->pVM = p;
                 if (!p) {
                     return false;
                 }
@@ -3989,7 +3989,7 @@ namespace QuestMgrInternal {
 class WaitingOnProcessEventScripts {
 public:
     uint64_t pad00;
-    ScriptArray m_scripts; // +0x08
+    ScriptArray kScripts; // +0x08
 
     ~WaitingOnProcessEventScripts();
     bool Load(const BSStorage& storage);
@@ -4006,20 +4006,20 @@ bool WaitingOnProcessEventScripts::Load(const BSStorage& storage) {
 
     for (uint32_t i = 0; i < count && ok; ++i) {
         ScriptWithStage kitem;
-        kitem.flag = 0;
-        kitem.stage = 0;
-        kitem.extra = 0;
-        kitem.ptr = 0;
+        kitem.bSetStageOnStart = 0;
+        kitem.uiStageToSet = 0;
+        kitem.uiStackID = 0;
+        kitem.pVM = 0;
 
         ok = GameScript_ScriptWithStage_Load(&kitem, storage);
         if (ok) {
-            if (!m_scripts.push_back(kitem)) {
+            if (!kScripts.push_back(kitem)) {
                 continue;
             }
         }
 
-        if (kitem.ptr && _InterlockedDecrement(&kitem.ptr->uiRefCount) == 0) {
-            kitem.ptr->DeleteThis(1);
+        if (kitem.pVM && _InterlockedDecrement(&kitem.pVM->uiRefCount) == 0) {
+            kitem.pVM->DeleteThis(1);
         }
     }
 
@@ -4053,8 +4053,8 @@ struct IObjectHandlePolicy {
 };
 
 struct Visitor {
-    IObjectHandlePolicy* handlePolicy;
-    void* vm;
+    IObjectHandlePolicy* rhandlePolicy;
+    void* rgameVM;
 
     // Dispatches a Papyrus event for the visited form object.
     // src: PC_PDB_2019 0x14134cef0
@@ -4062,11 +4062,11 @@ struct Visitor {
 };
 
 uint32_t Visitor::Visit(const void* apAlias) {
-    uint64_t handle = handlePolicy->GetHandleForObject(0xa0, apAlias);
+    uint64_t handle = rhandlePolicy->GetHandleForObject(0xa0, apAlias);
     ScrapFunc filterFunc;
     ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
     SmartPtr callback;
-    GameVM_SendEventToObjectAndRelated(vm, handle, &OnAliasShutdownEventC, &argFunc, &filterFunc, &callback);
+    GameVM_SendEventToObjectAndRelated(rgameVM, handle, &OnAliasShutdownEventC, &argFunc, &filterFunc, &callback);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptQuestCallbackMgr_lambda_718d91b1_operator_call

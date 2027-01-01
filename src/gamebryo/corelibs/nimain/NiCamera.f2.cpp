@@ -21,8 +21,8 @@
 
 // @f4 0x141bac250  gamebryo/corelibs/nimain/NiCamera.cpp:999
 // src: FO3 base-plus-float equality reference; target helper and eleven scalar comparison offsets/order recovered independently.
-struct Object{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;float field160;float field164;float field168;float field16c;float field170;float field174;float field178;float field17c;float field180;float field184;float field188;float field18c;float field190;float field194;bool NiAVObject_IsEqual(Object*);bool NiCamera_IsEqual(Object*);};
-bool Object::NiCamera_IsEqual(Object* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;if(field160==pkObject->field160&&field164==pkObject->field164&&field168==pkObject->field168&&field16c==pkObject->field16c&&field170==pkObject->field170&&field174==pkObject->field174&&field184==pkObject->field184&&field188==pkObject->field188&&field18c==pkObject->field18c&&field190==pkObject->field190&&field194==pkObject->field194)return true;return false;}
+struct Object{void* field0;void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;float m_kViewFrustum_m_fLeft;float m_kViewFrustum_m_fRight;float m_kViewFrustum_m_fTop;float m_kViewFrustum_m_fBottom;float m_kViewFrustum_m_fNear;float m_kViewFrustum_m_fFar;float field178;float m_fMinNearPlaneDist;float m_fMaxFarNearRatio;float m_kPort_m_left;float m_kPort_m_right;float m_kPort_m_top;float m_kPort_m_bottom;float m_fLODAdjust;bool NiAVObject_IsEqual(Object*);bool NiCamera_IsEqual(Object*);};
+bool Object::NiCamera_IsEqual(Object* pkObject){if(!NiAVObject_IsEqual(pkObject))return false;if(m_kViewFrustum_m_fLeft==pkObject->m_kViewFrustum_m_fLeft&&m_kViewFrustum_m_fRight==pkObject->m_kViewFrustum_m_fRight&&m_kViewFrustum_m_fTop==pkObject->m_kViewFrustum_m_fTop&&m_kViewFrustum_m_fBottom==pkObject->m_kViewFrustum_m_fBottom&&m_kViewFrustum_m_fNear==pkObject->m_kViewFrustum_m_fNear&&m_kViewFrustum_m_fFar==pkObject->m_kViewFrustum_m_fFar&&m_kPort_m_left==pkObject->m_kPort_m_left&&m_kPort_m_right==pkObject->m_kPort_m_right&&m_kPort_m_top==pkObject->m_kPort_m_top&&m_kPort_m_bottom==pkObject->m_kPort_m_bottom&&m_fLODAdjust==pkObject->m_fLODAdjust)return true;return false;}
 
 // @f4 0x141bac740  gamebryo/corelibs/nimain/NiCamera.cpp:149
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -76,13 +76,13 @@ public:
 class NiUpdateData
 {
 public:
-    NiUpdateData() : m_fTime(0.0f), m_pkCamera(0), m_uiFlags(0), m_uiRenderObjects(0), m_uiFadeNodeDepth(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 
-    float m_fTime;
-    class NiCamera* m_pkCamera;
-    unsigned int m_uiFlags;
-    unsigned int m_uiRenderObjects;
-    unsigned int m_uiFadeNodeDepth;
+    float fTime;
+    class NiCamera* pCamera;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
 };
 
 

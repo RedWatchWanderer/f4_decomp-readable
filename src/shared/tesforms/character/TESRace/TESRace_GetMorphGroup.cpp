@@ -174,7 +174,7 @@ struct TESRace::FaceRelatedData {
     FaceRelatedData() throw();
 
     std::aligned_storage<56, 8>::type faceData;
-    BSTArray<BGSCharacterMorph::Group*>* morphGroups;
+    BSTArray<BGSCharacterMorph::Group*>* pMorphGroupsA;
     std::aligned_storage<40, 8>::type additionalFaceData;
 };
 
@@ -210,7 +210,7 @@ BGSCharacterMorph::Group* TESRace::GetMorphGroup(SEX aeSex, const BSFixedString&
 {
     BGSCharacterMorph::Group* result = nullptr;
     if (FaceRelatedData* faceData = pFaceRelatedData[aeSex]) {
-        if (BSTArray<BGSCharacterMorph::Group*>* groups = faceData->morphGroups) {
+        if (BSTArray<BGSCharacterMorph::Group*>* groups = faceData->pMorphGroupsA) {
             for (BGSCharacterMorph::Group* group : *groups) {
                 if (group->Name == arcName) {
                     result = group;
@@ -227,11 +227,11 @@ BGSCharacterMorph::Group* TESRace::GetMorphGroup(SEX aeSex, const BSFixedString&
         if (!pFaceRelatedData[aeSex]) {
             pFaceRelatedData[aeSex] = new (MemoryManager::GetSingleton()) FaceRelatedData;
         }
-        if (!pFaceRelatedData[aeSex]->morphGroups) {
-            pFaceRelatedData[aeSex]->morphGroups =
+        if (!pFaceRelatedData[aeSex]->pMorphGroupsA) {
+            pFaceRelatedData[aeSex]->pMorphGroupsA =
                 new (MemoryManager::GetSingleton()) BSTArray<BGSCharacterMorph::Group*>;
         }
-        pFaceRelatedData[aeSex]->morphGroups->Add(result);
+        pFaceRelatedData[aeSex]->pMorphGroupsA->Add(result);
     }
     return result;
 }

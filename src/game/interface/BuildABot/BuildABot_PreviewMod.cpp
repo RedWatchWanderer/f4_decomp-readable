@@ -56,7 +56,7 @@ class ExtraDataList : public BSIntrusiveRefCounted, public BaseExtraList {
 public:
     BSExtraData* AddExtra(BSExtraData* apExtra);
     bool RemoveExtra(unsigned char acType);
-    BSReadWriteLock kLock;
+    BSReadWriteLock ExtraRWLock;
 };
 
 class BGSObjectInstanceExtra : public BSExtraData {
@@ -211,9 +211,9 @@ public:
     void SetSelectedMod(const BGSMod::Attachment::Mod* apMod);
 
     uint64_t unk00[4];
-    BSTArray<const BGSMod::Attachment::Mod*, BSTArrayHeapAllocator> aMods;
+    BSTArray<const BGSMod::Attachment::Mod*, BSTArrayHeapAllocator> AvailableModA;
     uint32_t unk38[5];
-    uint8_t unk4c;
+    uint8_t ucIndex;
 };
 
 namespace VATSHighlightUtils {
@@ -305,7 +305,7 @@ void BuildABot::PreviewMod(const BGSMod::Attachment::Mod* apNewMod)
         ExtraDataList* pExtras = sprobot.m_pObject->spExtraList.pPtr;
         BGSObjectInstanceExtra* pModExtra = 0;
         {
-            BSAutoReadLock<BSReadWriteLock> lock(pExtras->kLock);
+            BSAutoReadLock<BSReadWriteLock> lock(pExtras->ExtraRWLock);
             pModExtra = static_cast<BGSObjectInstanceExtra*>(pExtras->GetExtraData(EXTRA_OBJECTINSTANCE));
         }
 
@@ -313,11 +313,11 @@ void BuildABot::PreviewMod(const BGSMod::Attachment::Mod* apNewMod)
         ModTreeNode* pNode = BuildABot_pCurrentModNode;
         if (pNode) {
             uint32_t idx = 0xffffffff;
-            for (uint32_t i = 0; i < pNode->aMods.size && idx == 0xffffffff; ++i) {
-                if (reinterpret_cast<const BGSMod::Attachment::Mod**>(pNode->aMods.data)[i] == apNewMod)
+            for (uint32_t i = 0; i < pNode->AvailableModA.size && idx == 0xffffffff; ++i) {
+                if (reinterpret_cast<const BGSMod::Attachment::Mod**>(pNode->AvailableModA.data)[i] == apNewMod)
                     idx = i;
             }
-            pModToAdd = (idx != 0xffffffff) ? reinterpret_cast<const BGSMod::Attachment::Mod**>(pNode->aMods.data)[idx] : 0;
+            pModToAdd = (idx != 0xffffffff) ? reinterpret_cast<const BGSMod::Attachment::Mod**>(pNode->AvailableModA.data)[idx] : 0;
         } else {
             pModToAdd = 0;
         }
@@ -341,7 +341,7 @@ void BuildABot::PreviewMod(const BGSMod::Attachment::Mod* apNewMod)
         if (pModToAdd) {
             if (BuildABot_pCurrentModNode)
                 BuildABot_pCurrentModNode->SetSelectedMod(pModToAdd);
-            pModExtra->AddMod(*pModToAdd, BuildABot_pCurrentModNode ? BuildABot_pCurrentModNode->unk4c : 0, 1, true);
+            pModExtra->AddMod(*pModToAdd, BuildABot_pCurrentModNode ? BuildABot_pCurrentModNode->ucIndex : 0, 1, true);
             if (BuildABot_pCurrentModNode)
                 AttemptRemovedModsAttach(pModExtra);
         }

@@ -156,15 +156,15 @@ VertexArray& hkArray_operator_assign_hkgpConvexHullImpl(VertexArray& self, const
 namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHullInternals {
 struct Item { char pad00[0x70]; void* m_pool; };   // the members used here
 struct Pool { char pad00[0x1000]; Item* m_free; char pad1008[0x10]; int m_used; };   // the members used here
-struct PoolAllocator_Triangle { Pool* m_firstPool; };   // the members used here
+struct hkGeometryProcessing_PoolAllocator { Pool* m_firstPool; };   // the members used here
 struct Triangle { char pad00[0x8]; Triangle* m_prev; };   // the members used here
-struct List_Triangle { PoolAllocator_Triangle m_allocator; Triangle* m_used; int m_numUsed; };   // the members used here
+struct hkgpAbstractMeshDefinitions_List { hkGeometryProcessing_PoolAllocator m_allocator; Triangle* m_used; int m_numUsed; };   // the members used here
 
 // src: PC_PDB_2019 0x1419815f0 (declaration types; members are read and written at byte offsets)
 
 Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(uint8_t*);
 
-uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHullInternals(List_Triangle* self)
+uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_hkgpConvexHullInternals(hkgpAbstractMeshDefinitions_List* self)
 {
     Pool* v0;
     Pool* v1;
@@ -216,8 +216,8 @@ uint8_t* hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_Triangle_h
 namespace ns_hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvexHull_hkgpConvexHullInternals {
 struct Item { char pad00[0x40]; void* m_pool; };   // the members used here
 struct Pool { char pad00[0xa00]; Item* m_free; char pada08[0x10]; int m_used; };   // the members used here
-struct PoolAllocator_Vertex { Pool* m_firstPool; };   // the members used here
-struct List_Vertex { PoolAllocator_Vertex m_allocator; };   // the members used here
+struct hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Vertex_32 { Pool* m_firstPool; };   // the members used here
+struct hkgpAbstractMeshDefinitions_List { hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Vertex_32 m_allocator; };   // the members used here
 
 Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex(void);
 
@@ -231,7 +231,7 @@ void Help_1(int64_t * pl1, int64_t * a1)
     *(a1 + 1) = (int64_t)pl1;
 }
 
-int64_t * hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvexHull_hkgpConvexHullInternals(List_Vertex* self)
+int64_t * hkgpAbstractMeshDefinitions_List_allocate_hkgpConvexHullImpl_hkgpConvexHull_hkgpConvexHullInternals(hkgpAbstractMeshDefinitions_List* self)
 {
     Item* ret_p2;
 
@@ -339,30 +339,30 @@ struct Pool
     PoolBlock blocke80;
     PoolBlock blockf00;
     PoolBlock blockf80;
-    Node* head;
+    Node* m_free;
     uint64_t unk1008;
     uint64_t unk1010;
-    uint32_t count;
+    uint32_t m_used;
 };
 
-struct Owner
+struct hkGeometryProcessing_PoolAllocator
 {
-    Pool* pool;
+    Pool* m_firstPool;
 };
 
-Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(Owner* owner);
+Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(hkGeometryProcessing_PoolAllocator* owner);
 
-Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullImpl_Triangle(Owner* owner)
+Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullImpl_Triangle(hkGeometryProcessing_PoolAllocator* owner)
 {
-    Pool* pool = owner->pool;
-    if (!pool || !pool->head)
+    Pool* pool = owner->m_firstPool;
+    if (!pool || !pool->m_free)
         pool = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Triangle(owner);
     if (pool)
     {
-        Node* node = pool->head;
-        pool->head = node->next;
+        Node* node = pool->m_free;
+        pool->m_free = node->next;
         node->owner = pool;
-        ++pool->count;
+        ++pool->m_used;
         node->unk58 = -1;
         node->unk64 = -1;
         return node;
@@ -373,7 +373,7 @@ Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullImpl_Triangle(Ow
 
 // @f4 0x141981750  Havok/common/internal/geometryprocessing/hkGeometryProcessing.h:178
 namespace ns_hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullImpl_Vertex_hkgpConvexHullInternals {
-struct Manager;
+struct hkGeometryProcessing_PoolAllocator_Pool;
 
 struct Node
 {
@@ -388,37 +388,37 @@ struct Node
     uint32_t unk34;
     uint32_t unk38;
     uint32_t unk3c;
-    Manager* owner;
+    hkGeometryProcessing_PoolAllocator_Pool* owner;
 };
 
-struct Manager
+struct hkGeometryProcessing_PoolAllocator_Pool
 {
     uint8_t unk00[0xa00];
-    Node* freeList;
+    Node* m_free;
     uint8_t unkA08[0x10];
-    uint32_t count;
+    uint32_t m_used;
 };
 
-struct Holder
+struct hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Vertex_32
 {
-    Manager* manager;
+    hkGeometryProcessing_PoolAllocator_Pool* m_firstPool;
 };
 
-Manager* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex();
+hkGeometryProcessing_PoolAllocator_Pool* hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex();
 
-Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullInternals(Holder* holder)
+Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullInternals(hkGeometryProcessing_PoolAllocator_hkgpConvexHullImpl_Vertex_32* holder)
 {
-    Manager* manager = holder->manager;
+    hkGeometryProcessing_PoolAllocator_Pool* manager = holder->m_firstPool;
 
-    if (manager == 0 || manager->freeList == 0)
+    if (manager == 0 || manager->m_free == 0)
         manager = hkGeometryProcessing_PoolAllocator_allocateNewPool_hkgpConvexHullImpl_Vertex();
 
     if (manager != 0)
     {
-        Node* node = manager->freeList;
-        manager->freeList = node->next;
+        Node* node = manager->m_free;
+        manager->m_free = node->next;
         node->owner = manager;
-        ++manager->count;
+        ++manager->m_used;
         node->unk2c = 0;
         node->unk34 = 0xffffffff;
         return node;
@@ -477,8 +477,8 @@ public:
   struct Mesh {
     void *vtable;
     hkUint32 referenceInfo[2];
-    Storage<Vertex, VertexPool> vertices;
-    Storage<Triangle, TrianglePool> triangles;
+    Storage<Vertex, VertexPool> m_vertices;
+    Storage<Triangle, TrianglePool> m_triangles;
   } m_mesh;
   char m_geometryProperties[0x1e0 - 0x58];
   int m_dimensions, m_pid;
@@ -555,9 +555,9 @@ void hkgpConvexHullImpl::clearHorizon(const Vertex &vertex, const Edge &root,
       const int &references = face->m_vertices[i]->m_refs;
       --face->m_vertices[i]->m_refs;
       if (!references)
-        m_mesh.vertices.release(face->m_vertices[i]);
+        m_mesh.m_vertices.release(face->m_vertices[i]);
     }
-    m_mesh.triangles.release(face);
+    m_mesh.m_triangles.release(face);
   } else
     horizon = root;
 }
@@ -1018,8 +1018,8 @@ struct hkgpConvexHullImpl
 
 struct hkgpConvexHullImpl::Vertex
 {
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
+    uint64_t m_next;   // meaning unknown
+    uint64_t m_prev;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
     uint64_t uiUnknown18;   // meaning unknown
     int m_x[3];             // pdb: int[12B] m_x (integer coordinates)
@@ -1038,8 +1038,8 @@ struct hkgpConvexHullImpl::Plane
 
 struct hkgpConvexHullImpl::Triangle
 {
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
+    uint64_t m_next;   // meaning unknown
+    uint64_t m_prev;   // meaning unknown
     Vertex* m_vertices[3];  // guessed name: corner vertices (base class field)
     uint64_t uiUnknown28;   // meaning unknown
     uint64_t uiUnknown30;   // meaning unknown
@@ -1084,8 +1084,8 @@ namespace ns_hkgpConvexHullImpl_nextHorizon {
 class hkgpConvexHullImpl {
 public:
     struct Triangle {
-        uint64_t unk00;
-        uint64_t unk08;
+        uint64_t m_next;
+        uint64_t m_prev;
         uint64_t unk10;
         uint64_t unk18;
         uint64_t unk20;
@@ -1227,9 +1227,9 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
 // @f4 0x141984230  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap {
 struct Vertex;
-struct hkArray_Vertex { Vertex* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct hkArray_hkgpConvexHullImpl_Vertex { Vertex* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
 
-void hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap(hkArray_Vertex* self,hkArray_Vertex* a)
+void hkArray_hkgpConvexHullImpl_Vertex_hkContainerHeapAllocator_swap(hkArray_hkgpConvexHullImpl_Vertex* self,hkArray_hkgpConvexHullImpl_Vertex* a)
 {
   uint32_t value1;
   Vertex* value2;

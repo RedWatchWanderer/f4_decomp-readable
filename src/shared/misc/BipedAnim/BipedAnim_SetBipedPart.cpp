@@ -50,24 +50,24 @@ public:
     BGSObjectInstance(TESForm* base, TBO_InstanceData* data);
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* data = instanceData;
+        TBO_InstanceData* data = spInstanceData;
         if (data && !data->DecRef())
             delete data;
     }
     BGSObjectInstance& operator=(const BGSObjectInstance& other);
     bool operator==(const BGSObjectInstance& other) const
     {
-        return object == other.object && instanceData == other.instanceData;
+        return pObject == other.pObject && spInstanceData == other.spInstanceData;
     }
 
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 template<class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 public:
-    T* operator->() const { return static_cast<T*>(object); }
+    T* operator->() const { return static_cast<T*>(pObject); }
 };
 
 class BGSBipedObjectForm : public BaseFormComponent {
@@ -199,10 +199,10 @@ void BipedAnim::SetBipedPart(const BGSObjectInstanceT<TESObjectARMO>& arArmor, T
         // Remove any conflicting pieces before attaching the new models.
         for (unsigned int i = 0; i < kSlotCount; ++i) {
             BIPED_OBJECT slot = static_cast<BIPED_OBJECT>(i);
-            if (!arArmor->bipedForm.HasPart(slot) || !object[i].Parent.object ||
-                object[i].Parent == arArmor || apArma == object[i].Parent.object)
+            if (!arArmor->bipedForm.HasPart(slot) || !object[i].Parent.pObject ||
+                object[i].Parent == arArmor || apArma == object[i].Parent.pObject)
                 continue;
-            if (object[i].Parent.object->cFormType == kArmor || object[i].Parent.object->cFormType == kLight)
+            if (object[i].Parent.pObject->cFormType == kArmor || object[i].Parent.pObject->cFormType == kLight)
                 RemovePart(object[i].pPart, true);
             else if (!object[i].pArmorAddon || apArma->GetPriority(sex) > object[i].pArmorAddon->GetPriority(npc->GetSex()))
                 RemovePart(slot, true);
@@ -214,7 +214,7 @@ void BipedAnim::SetBipedPart(const BGSObjectInstanceT<TESObjectARMO>& arArmor, T
             BIPED_OBJECT slot = static_cast<BIPED_OBJECT>(i);
             if (!apArma->HasPart(slot) || (firstPerson && !npc->raceForm.pFormRace->firstPersonParts.HasPart(slot)))
                 continue;
-            if (object[i].Parent.object && (object[i].Parent.object->cFormType == ARMA_ID || assignedArmor) &&
+            if (object[i].Parent.pObject && (object[i].Parent.pObject->cFormType == ARMA_ID || assignedArmor) &&
                 object[i].pArmorAddon->GetPriority(npc->GetSex()) > apArma->GetPriority(sex))
                 continue;
             // A priority tie queries texture set zero even when the NPC uses the other priority.

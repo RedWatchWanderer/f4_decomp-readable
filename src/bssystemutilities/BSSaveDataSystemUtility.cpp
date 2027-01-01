@@ -219,15 +219,15 @@ int BSSaveDataSystemUtility_CreateUtilFile(const BSSaveDataSystemUtility*)
 namespace ns_BSSaveDataSystemUtility_GetMostRecentlyAccessedSaveDataEntry {
 struct BSSaveDataSystemUtility {
     char pad00[0x28];
-    char name[0x104];  // 28
+    char MostRecentEntry_cName[0x104];  // 28
     bool GetMostRecentlyAccessedSaveDataEntry(char* out);
 };
 
 // Copies the name into out (MAX_PATH bytes); false when it is empty.
 bool BSSaveDataSystemUtility::GetMostRecentlyAccessedSaveDataEntry(char* aEntry)
 {
-    if (strlen(name)) {
-        strcpy_s(aEntry, 0x104, name);
+    if (strlen(MostRecentEntry_cName)) {
+        strcpy_s(aEntry, 0x104, MostRecentEntry_cName);
         return true;
     }
     return false;
@@ -371,7 +371,7 @@ public:
     void* unk228;
     void* unk230;
     void* unk238;
-    SaveDataHandle unk240;  // 240 (cleared on destruction)
+    SaveDataHandle MostRecentEntry_Metadata_pString;  // 240 (cleared on destruction)
 };
 
 // src: RTTI (slot 0 of BSSaveDataSystemUtility's vtable: its scalar deleting destructor, written out). Runs the

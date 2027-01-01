@@ -109,7 +109,7 @@ public:
 
 // One slot of a grid.  src: PC_PDB_2019 (struct name)
 struct GridCell {
-    TESObjectCELL* cell;  // src: reasoned name
+    TESObjectCELL* pCell;  // src: reasoned name
 };
 
 // A grid of items centred on a point.  src: RTTI
@@ -128,14 +128,14 @@ public:
     GridCell* Get(uint32_t x, uint32_t y) const
     {
         if (x < length && y < length) {
-            return &cells[x * length + y];
+            return &pGridCellA[x * length + y];
         }
         return 0;
     }
 
     void AttachAllLand3D();
 
-    GridCell* cells;  // src: reasoned name
+    GridCell* pGridCellA;  // src: reasoned name
     uint64_t unk20;
     uint64_t QueuedAttachA_pBuffer;
     uint64_t unk30;
@@ -145,25 +145,25 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint32_t WorldCenter_z;
-    bool landAttached;  // src: reasoned name
+    bool bLandAttached;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x1401d3230
 void GridCellArray::AttachAllLand3D()
 {
-    if (!landAttached) {
+    if (!bLandAttached) {
         AutoMemContext memContext(MC_LAND, true, 0, 0);
         uint32_t idim = length;
         for (uint32_t ix = 0; ix < idim; ++ix) {
             for (uint32_t y = 0; y < idim; ++y) {
                 GridCell* gridCell = Get(ix, y);
-                if (gridCell && gridCell->cell) {
-                    gridCell->cell->GetLand()->Attach3D(true);
-                    gridCell->cell->SetupCellHfCollision();
+                if (gridCell && gridCell->pCell) {
+                    gridCell->pCell->GetLand()->Attach3D(true);
+                    gridCell->pCell->SetupCellHfCollision();
                 }
             }
         }
-        landAttached = true;
+        bLandAttached = true;
     }
 }
 }   // namespace ns_GridCellArray_AttachAllLand3D
@@ -209,8 +209,8 @@ class GridCellArray : public GridArray {
     unsigned flags;
   };
   struct QueuedDetach {
-    TESObjectCELL *cell;
-    unsigned flags;
+    TESObjectCELL *pCell;
+    unsigned DetachState;
   };
   GridCell *pGridCellA;
   unsigned CellAttachDetachQueueDisabled;
@@ -294,12 +294,12 @@ public:
     class QueuedAttach {
     public:
         TESObjectCELL* pCell;
-        unsigned eState;
+        unsigned AttachState;
     };
     class QueuedDetach {
     public:
         TESObjectCELL* pCell;
-        unsigned eState;
+        unsigned DetachState;
     };
     char gridState[0x18];
     GridCell* pGridCellA;
@@ -329,18 +329,18 @@ void GridCellArray::PerformQueuedCellAttachDetach(bool abAll) {
     } else if (QueuedAttachA.size) {
         if (bProgressiveCellAttach_uValue_str == 1) {
             QueuedAttach& item = QueuedAttachA.entries()[0];
-            switch (item.eState) {
+            switch (item.AttachState) {
             case 0:
                 item.pCell->AttachToWorld(tes_2->pObjRoot);
-                item.eState = 1;
+                item.AttachState = 1;
                 break;
             case 1:
                 item.pCell->AttachModels(true);
-                item.eState = 2;
+                item.AttachState = 2;
                 break;
             case 2:
                 item.pCell->RegisterCombinedObjectVisibility();
-                item.eState = 3;
+                item.AttachState = 3;
                 QueuedAttachA.Remove(0, 1);
                 break;
             }
@@ -354,18 +354,18 @@ void GridCellArray::PerformQueuedCellAttachDetach(bool abAll) {
     } else if (QueuedDetachA.size) {
         if (bProgressiveCellDetach_uValue_str == 1) {
             QueuedDetach& item = QueuedDetachA.entries()[0];
-            switch (item.eState) {
+            switch (item.DetachState) {
             case 0:
                 item.pCell->DetachHavokForActors();
-                item.eState = 1;
+                item.DetachState = 1;
                 break;
             case 1:
                 item.pCell->DetachHavokForReferences();
-                item.eState = 2;
+                item.DetachState = 2;
                 break;
             case 2:
                 item.pCell->DetachCombinedObjectArt();
-                item.eState = 3;
+                item.DetachState = 3;
                 break;
             case 3:
                 item.pCell->Detach(true, false);

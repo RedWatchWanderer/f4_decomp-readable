@@ -568,9 +568,9 @@ public:
 
     void* vtable;                                    // 00
     uint64_t unk08;                                  // 08
-    hkSignal1<hknpMaterialId> m_entryAddedSignal;    // 10
-    hkSignal1<hknpMaterialId> m_entryModifiedSignal; // 18
-    hkSignal1<hknpMaterialId> m_entryRemovedSignal;  // 20
+    hkSignal1<hknpMaterialId> m_materialAddedSignal;    // 10
+    hkSignal1<hknpMaterialId> m_materialModifiedSignal; // 18
+    hkSignal1<hknpMaterialId> m_materialRemovedSignal;  // 20
     hknpMaterial* m_entries;                         // 28
 };
 
@@ -596,7 +596,7 @@ void hknpMaterialLibrary::updateEntry(hknpMaterialId id, const hknpMaterial& inM
     if (nameDiff != 0 || hkString_memCmp(&entry.unk08, &material.unk08, 0x40) != 0)
     {
         m_entries[id.m_value] = material;
-        m_entryModifiedSignal.fire(id);
+        m_materialModifiedSignal.fire(id);
     }
 }
 }   // namespace ns_hknpMaterialLibrary_updateEntry

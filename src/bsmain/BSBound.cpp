@@ -82,15 +82,15 @@ class BSBound : public NiExtraData
 public:
     void LoadBinary(NiStream& stream);
 
-    NiPoint3 center;
-    NiPoint3 dimensions;
+    NiPoint3 Center;
+    NiPoint3 Extents;
 };
 
 void BSBound::LoadBinary(NiStream& arStream)
 {
     NiExtraData::LoadBinary(arStream);
-    center.LoadBinary(arStream);
-    dimensions.LoadBinary(arStream);
+    Center.LoadBinary(arStream);
+    Extents.LoadBinary(arStream);
 }
 }   // namespace ns_BSBound_LoadBinary
 
@@ -242,12 +242,12 @@ namespace ns_BSBound_ctor {
 struct BSBound {
     void* vtable;      // +0x00
     char pad08[0x10];
-    float minX;        // +0x18
-    float minY;        // +0x1c
-    float minZ;        // +0x20
-    float maxX;        // +0x24
-    float maxY;        // +0x28
-    float maxZ;        // +0x2c
+    float Center_x;        // +0x18
+    float Center_y;        // +0x1c
+    float Center_z;        // +0x20
+    float Extents_x;        // +0x24
+    float Extents_y;        // +0x28
+    float Extents_z;        // +0x2c
 };
 
 // BSBound vtable.  src: RTTI
@@ -269,12 +269,12 @@ BSBound* BSBound_ctor(BSBound* self)
     NiExtraData_ctor_BSFixedString(self, BSBound_TagS);
     self->vtable = BSBound_vftable;
 
-    self->minX = NiPoint3_ZERO;
-    self->minY = NiPoint3_ZERO_y;
-    self->minZ = NiPoint3_ZERO_z;
-    self->maxX = NiPoint3_ZERO;
-    self->maxY = NiPoint3_ZERO_y;
-    self->maxZ = NiPoint3_ZERO_z;
+    self->Center_x = NiPoint3_ZERO;
+    self->Center_y = NiPoint3_ZERO_y;
+    self->Center_z = NiPoint3_ZERO_z;
+    self->Extents_x = NiPoint3_ZERO;
+    self->Extents_y = NiPoint3_ZERO_y;
+    self->Extents_z = NiPoint3_ZERO_z;
     return self;
 }
 }   // namespace ns_BSBound_ctor
@@ -332,27 +332,27 @@ struct TargetStruct
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
+    uint32_t m_uiRefCount;
     uint32_t unk0c;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
+    uint32_t Center_x;
+    uint32_t Center_y;
+    uint32_t Center_z;
 };
 
 struct SourceStruct
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t x;
+    uint32_t y;
+    uint32_t z;
 };
 
 extern "C" void BSBound_SetCenter(TargetStruct* dest, SourceStruct* arCenter)
 {
-    dest->unk18 = arCenter->unk00;
-    dest->unk1c = arCenter->unk04;
-    dest->unk20 = arCenter->unk08;
+    dest->Center_x = arCenter->x;
+    dest->Center_y = arCenter->y;
+    dest->Center_z = arCenter->z;
 }
 
 // @f4 0x141cd7b00  bsmain/BSBound.h:69

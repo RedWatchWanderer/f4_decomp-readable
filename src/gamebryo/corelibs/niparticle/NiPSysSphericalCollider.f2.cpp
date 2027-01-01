@@ -22,8 +22,8 @@ namespace ns_NiPSysSphericalCollider_IsEqual {
 struct NiPSysSphericalCollider
 {
 	char pad00[0x40];
-	NiObject* colliderObj;  // +0x40
-	float radius;           // +0x48
+	NiObject* m_pkColliderObj;  // +0x40
+	float m_fRadius;           // +0x48
 };
 
 bool NiPSysCollider_IsEqual(NiPSysSphericalCollider* self, NiPSysSphericalCollider* other);
@@ -32,11 +32,11 @@ bool NiPSysSphericalCollider_IsEqual(NiPSysSphericalCollider* self, NiPSysSpheri
 {
 	if (!NiPSysCollider_IsEqual(self, pkObject))
 		return false;
-	if (self->colliderObj && !pkObject->colliderObj || !self->colliderObj && pkObject->colliderObj)
+	if (self->m_pkColliderObj && !pkObject->m_pkColliderObj || !self->m_pkColliderObj && pkObject->m_pkColliderObj)
 		return false;
-	if (self->colliderObj && pkObject->colliderObj && !self->colliderObj->IsEqual(pkObject->colliderObj))
+	if (self->m_pkColliderObj && pkObject->m_pkColliderObj && !self->m_pkColliderObj->IsEqual(pkObject->m_pkColliderObj))
 		return false;
-	if (self->radius != pkObject->radius)
+	if (self->m_fRadius != pkObject->m_fRadius)
 		return false;
 	return true;
 }

@@ -10,13 +10,13 @@
 
 // @f4 0x14144d3e0  game/script/bindings/BGSTESShoutBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 123 as "Shout".  src: STRING "Shout"
 void GameScript_BindTESShoutTypeToScript(Holder* holder)
 {
-    holder->sink->Report(123, "Shout");
+    holder->pPtr->Report(123, "Shout");
 }
 
 // @f4 0x142adcdb0  bsscript/bsscriptconstants.h:46

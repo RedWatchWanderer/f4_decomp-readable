@@ -48,7 +48,7 @@ public:
     virtual bool Init();
     BSNullImplAudioListener* pListener;
     char pad[4];
-    bool bInit;
+    bool bInitialized;
 };
 
 class BSNullImplAudio : public BSAudio {
@@ -61,7 +61,7 @@ bool BSNullImplAudio::Init()
 {
     MemoryContextScope scope(0x2e);
     pListener = new BSNullImplAudioListener();
-    bInit = true;
+    bInitialized = true;
     return true;
 }
 }   // namespace ns_BSNullImplAudio_Init

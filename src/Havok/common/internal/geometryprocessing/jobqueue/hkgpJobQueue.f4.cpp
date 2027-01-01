@@ -78,7 +78,7 @@ public:
 
 class hkSemaphore {
 public:
-    void* m_handle;
+    void* m_semaphore;
 
     ~hkSemaphore();
     void release(int count);
@@ -152,25 +152,25 @@ struct hkgpJob_9ee590 {
     virtual ~hkgpJob_9ee590() {}
     virtual void run() = 0;
     int m_id;
-    int m_mult;
+    int m_multiplicity;
 };
 
 struct hkgpJobQueue_9ee590 {
     hkUint64 pad_00;
-    int m_numThreads;
+    int m_threads_m_size;
     char pad_0c[0x44];
-    void* m_cs;
-    hkSemaphore* m_sem;
+    void* m_jobsLock;
+    hkSemaphore* m_newJobEvent;
     char pad_60[0x10];
     hkArray<hkgpJob_9ee590*> m_jobs;
     char pad_80[0x10];
-    hkArray<int> m_ids;
+    hkArray<int> m_pendingJobIds;
 
     void addJob(hkgpJob_9ee590* job);
 };
 
 void hkgpJobQueue_9ee590::addJob(hkgpJob_9ee590* job) {
-    if (job->m_mult <= 0) {
+    if (job->m_multiplicity <= 0) {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
         ostr << "Invalid multiplicity";
@@ -178,16 +178,16 @@ void hkgpJobQueue_9ee590::addJob(hkgpJob_9ee590* job) {
             __debugbreak();
         }
     }
-    if (m_numThreads > 1) {
-        EnterCriticalSection(m_cs);
+    if (m_threads_m_size > 1) {
+        EnterCriticalSection(m_jobsLock);
         m_jobs.pushBack(job);
         if (job->m_id != -1) {
-            m_ids.pushBack(job->m_id);
+            m_pendingJobIds.pushBack(job->m_id);
         }
-        m_sem->release(job->m_mult);
-        LeaveCriticalSection(m_cs);
+        m_newJobEvent->release(job->m_multiplicity);
+        LeaveCriticalSection(m_jobsLock);
     } else {
-        for (int i = 0; i < job->m_mult; ++i) {
+        for (int i = 0; i < job->m_multiplicity; ++i) {
             job->run();
         }
         delete job;

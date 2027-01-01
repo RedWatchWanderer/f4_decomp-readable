@@ -9,7 +9,7 @@
 // @f4 0x1424173f0  Scaleform/gfx/as3/obj/security/as3_obj_security_xmlsignaturevalidator.cpp:91
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits {
 struct MovieHeap;
-struct MovieLoadContext;
+struct Scaleform_GFx_AS3_VM;
 struct ObjectDefinition;
 struct MovieChild
 {
@@ -33,30 +33,30 @@ struct MovieHeap
     }
 };
 
-struct MovieLoadContext
+struct Scaleform_GFx_AS3_VM
 {
     void* loadStates[6];
-    MovieHeap* heap;
+    MovieHeap* MHeap;
 };
 
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_vftable[];
 extern const ObjectDefinition Scaleform_GFx_AS3_fl_security_XMLSignatureValidatorCI;
 
-void Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(MovieRoot*, MovieLoadContext*, const ObjectDefinition*);
-MovieChild* Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(MovieChild*, MovieLoadContext*, const ObjectDefinition*);
+void Scaleform_GFx_AS3_ClassTraits_fl_events_EventDispatcher_ctor(MovieRoot*, Scaleform_GFx_AS3_VM*, const ObjectDefinition*);
+MovieChild* Scaleform_GFx_AS3_InstanceTraits_fl_events_EventDispatcher_ctor(MovieChild*, Scaleform_GFx_AS3_VM*, const ObjectDefinition*);
 void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(MovieRoot*, MovieChild*);
 void Scaleform_GFx_AS3_Class_ctor(MovieWrapper*, MovieRoot*);
 
-struct VM
+struct Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits
 {
-    MovieRoot* root;
+    MovieRoot* pV;
 
-    VM* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits(MovieLoadContext* context);
+    Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits(Scaleform_GFx_AS3_VM* context);
 };
 
-VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits(MovieLoadContext* vm)
+Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits(Scaleform_GFx_AS3_VM* vm)
 {
-    MovieHeap* heap = vm->heap;
+    MovieHeap* heap = vm->MHeap;
     MovieRoot* newRoot = static_cast<MovieRoot*>(heap->Allocate(0xd0));
     if (newRoot)
     {
@@ -66,7 +66,7 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClas
     else
         newRoot = nullptr;
     const HeapDispatch* dispatch = heap->dispatch;
-    root = newRoot;
+    pV = newRoot;
     MovieChild* child = static_cast<MovieChild*>(dispatch->allocate(heap, 0xf0, nullptr));
     if (child)
     {
@@ -74,11 +74,11 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClas
     }
     else
         child = nullptr;
-    Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(root, child);
+    Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(pV, child);
 
     MovieWrapper* wrapper = static_cast<MovieWrapper*>(heap->Allocate(0x50));
     if (wrapper)
-        Scaleform_GFx_AS3_Class_ctor(wrapper, root);
+        Scaleform_GFx_AS3_Class_ctor(wrapper, pV);
     return this;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClassTraits
@@ -86,7 +86,7 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_MakeClas
 // @f4 0x1424174d0  Scaleform/gfx/as3/obj/security/as3_obj_security_iuridereferencer.cpp:62
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits {
 struct MovieHeap;
-struct MovieLoadContext;
+struct Scaleform_GFx_AS3_VM;
 struct ObjectDefinition;
 struct MovieChild
 {
@@ -110,30 +110,30 @@ struct MovieHeap
     }
 };
 
-struct MovieLoadContext
+struct Scaleform_GFx_AS3_VM
 {
     void* loadStates[6];
-    MovieHeap* heap;
+    MovieHeap* MHeap;
 };
 
 extern const void* const Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_vftable[];
 extern const ObjectDefinition Scaleform_GFx_AS3_fl_security_IURIDereferencerCI;
 
-void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(MovieRoot*, MovieLoadContext*, const ObjectDefinition*);
-MovieChild* Scaleform_GFx_AS3_InstanceTraits_Interface_ctor(MovieChild*, MovieLoadContext*, const ObjectDefinition*);
+void Scaleform_GFx_AS3_ClassTraits_fl_Object_ctor(MovieRoot*, Scaleform_GFx_AS3_VM*, const ObjectDefinition*);
+MovieChild* Scaleform_GFx_AS3_InstanceTraits_Interface_ctor(MovieChild*, Scaleform_GFx_AS3_VM*, const ObjectDefinition*);
 void Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(MovieRoot*, MovieChild*);
 void Scaleform_GFx_AS3_Class_ctor(MovieWrapper*, MovieRoot*);
 
-struct VM
+struct Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits
 {
-    MovieRoot* root;
+    MovieRoot* pV;
 
-    VM* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits(MovieLoadContext* context);
+    Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits(Scaleform_GFx_AS3_VM* context);
 };
 
-VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits(MovieLoadContext* vm)
+Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits(Scaleform_GFx_AS3_VM* vm)
 {
-    MovieHeap* heap = vm->heap;
+    MovieHeap* heap = vm->MHeap;
     MovieRoot* newRoot = static_cast<MovieRoot*>(heap->Allocate(0xd0));
     if (newRoot)
     {
@@ -143,7 +143,7 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTrai
     else
         newRoot = nullptr;
     const HeapDispatch* dispatch = heap->dispatch;
-    root = newRoot;
+    pV = newRoot;
     MovieChild* child = static_cast<MovieChild*>(dispatch->allocate(heap, 0xf0, nullptr));
     if (child)
     {
@@ -151,11 +151,11 @@ VM* VM::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTrai
     }
     else
         child = nullptr;
-    Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(root, child);
+    Scaleform_GFx_AS3_ClassTraits_Traits_SetInstanceTraits(pV, child);
 
     MovieWrapper* wrapper = static_cast<MovieWrapper*>(heap->Allocate(0x50));
     if (wrapper)
-        Scaleform_GFx_AS3_Class_ctor(wrapper, root);
+        Scaleform_GFx_AS3_Class_ctor(wrapper, pV);
     return this;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_MakeClassTraits
@@ -206,19 +206,19 @@ public:
     void Scaleform_GFx_AS3_Traits_dtor();
 
     char pad00[0xc8];
-    uintptr_t tagged;           // 0xc8
+    uintptr_t ITraits;           // 0xc8
 };
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* object);
 
 void IURIDereferencer::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereferencer_dtor()
 {
-    uintptr_t value = tagged;
+    uintptr_t value = ITraits;
     if (value)
     {
         if (value & 1)
         {
-            tagged = value - 1;
+            ITraits = value - 1;
             Scaleform_GFx_AS3_Traits_dtor();
             return;
         }
@@ -236,40 +236,40 @@ void IURIDereferencer::Scaleform_GFx_AS3_ClassTraits_fl_security_IURIDereference
 
 // @f4 0x142417670
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_dtor {
-struct ScriptObject
+struct Scaleform_GFx_AS3_RefCountBaseGC_328
 {
     void* dispatch;
     uintptr_t taggedCollector;
-    ScriptObject* next;
-    ScriptObject* previous;
-    uint32_t referenceState;
+    Scaleform_GFx_AS3_RefCountBaseGC_328* next;
+    Scaleform_GFx_AS3_RefCountBaseGC_328* previous;
+    uint32_t RefCount;
 };
 
 struct XMLSignatureValidator
 {
     std::aligned_storage<0xc8, 8>::type bindingState;
-    uintptr_t taggedObject;
+    uintptr_t ITraits;
 };
 
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ScriptObject* object);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_RefCountBaseGC_328* object);
 void Scaleform_GFx_AS3_Traits_dtor(XMLSignatureValidator* binding);
 
 void Scaleform_GFx_AS3_ClassTraits_fl_security_XMLSignatureValidator_dtor(XMLSignatureValidator* binding)
 {
-    const uintptr_t taggedObject = binding->taggedObject;
+    const uintptr_t taggedObject = binding->ITraits;
     if (taggedObject)
     {
         if (static_cast<uint8_t>(taggedObject) & 1)
         {
-            binding->taggedObject = taggedObject - 1;
+            binding->ITraits = taggedObject - 1;
             return Scaleform_GFx_AS3_Traits_dtor(binding);
         }
 
-        ScriptObject* object = reinterpret_cast<ScriptObject*>(taggedObject);
-        const uint32_t state = object->referenceState;
+        Scaleform_GFx_AS3_RefCountBaseGC_328* object = reinterpret_cast<Scaleform_GFx_AS3_RefCountBaseGC_328*>(taggedObject);
+        const uint32_t state = object->RefCount;
         if (state & 0x3fffff)
         {
-            object->referenceState = state - 1;
+            object->RefCount = state - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
         }
     }

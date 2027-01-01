@@ -457,7 +457,7 @@ struct VelocityAccumulator : PairVelocities {
   hkSimdFloat32 m_iterSumImpulses;
 };
 struct ImpulseClipper {
-  hkSimdFloat32 maxImpulseThreshold, maxImpulseToApply;
+  hkSimdFloat32 maxImpulseThreshold, maxImpulseToAppply;
   float sumUnclipped, sumClipped;
   unsigned wasClipped;
   bool hasModifier, enableSticky;
@@ -466,7 +466,7 @@ struct ImpulseClipper {
     const hkSimdFloat32 threshold = maxImpulseThreshold;
     wasClipped |= unclipped.isGreater(threshold);
     hkVector4fComparison exceeds = unclipped.greater(threshold);
-    impulse.m_real = _mm_or_ps(_mm_and_ps(exceeds.m_mask, maxImpulseToApply.m_real),
+    impulse.m_real = _mm_or_ps(_mm_and_ps(exceeds.m_mask, maxImpulseToAppply.m_real),
                                _mm_andnot_ps(exceeds.m_mask, unclipped.m_real));
     hkSimdFloat32 clippedSum, unclippedSum;
     unclippedSum = hkSimdFloat32::fromFloat(sumUnclipped);

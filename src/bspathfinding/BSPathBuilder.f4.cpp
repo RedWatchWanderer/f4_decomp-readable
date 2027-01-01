@@ -79,7 +79,7 @@ public:
         facing.value = facingFlags;
     }
 
-    float facingAngle;
+    float Tangent;
 };
 
 struct FindTriangleForLocationFilter {
@@ -91,17 +91,17 @@ struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter 
     FindTriangleForLocationTraversableFilter(uint8_t traversalFlags, float maxRise, float maxDrop);
     virtual bool IsValidTri(const NiPoint3&, const BSNavmesh&, uint16_t, const NiPoint3&);
 
-    float maxRise;
-    float maxDrop;
-    uint8_t traversalFlags;
+    float fMaxDistAbove;
+    float fMaxDistBelow;
+    uint8_t ucTraversalFlags;
 };
 
 struct FindTriangleForLocationWaterFilter : FindTriangleForLocationTraversableFilter {
     FindTriangleForLocationWaterFilter(float waterHeight, uint8_t traversalFlags, float maxRise, float maxDrop);
     virtual bool IsValidTri(const NiPoint3&, const BSNavmesh&, uint16_t, const NiPoint3&);
 
-    float waterHeight;
-    bool allowSwimming;
+    float fWaterHeight;
+    bool bCanFloat;
 };
 
 class BSPathingCellManager {
@@ -157,30 +157,30 @@ public:
         }
     };
 
-    uint32_t intrusiveRefCount;
-    BSPathingStart start;
+    uint32_t uiRefCount;
+    BSPathingStart Start;
     float startParameters[4];
-    BSPathingLocation destination;
+    BSPathingLocation Goal_Location;
     uint8_t destinationAndActorParameters[0x32];
-    uint16_t searchFlags;
+    uint16_t SearchParameters_uiFlags;
     uint8_t smoothingParameters[0x20];
-    uint8_t traversalFlags;
+    uint8_t ActorAttributes_ucTraversalFlags;
     uint8_t avoidanceParameters[0x43];
-    OptionalStarts optionalStarts;
+    OptionalStarts OptionalStartArray;
 
     bool SnapDestinationToNavmesh() const {
         const unsigned int snapDestinationBit = 10;
-        return ((searchFlags >> snapDestinationBit) & 1) != 0;
+        return ((SearchParameters_uiFlags >> snapDestinationBit) & 1) != 0;
     }
 };
 
 class BSPathingSolution {
 public:
-    uint32_t intrusiveRefCount;
+    uint32_t uiRefCount;
     uint8_t virtualPathStorage[0x7c];
-    uint32_t virtualNodeCount;
+    uint32_t VirtualPathingNodes_iSize;
     uint8_t detailedPathStorage[0x28];
-    bool allowPartialPath;
+    bool bIncompletePath;
 };
 
 class BSPathBuilder {
@@ -199,9 +199,9 @@ private:
         return BSTSingletonImplicit<NullPathBuilderTracker>::QInstance();
     }
 
-    BSPathingLocation origin;
-    BSPathingRequest* request;
-    BSPathingSolution* solution;
+    BSPathingLocation StartLocation;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spSolution;
 };
 
 static_assert(sizeof(BSPathingLocation) == 0x30, "pathing location layout");
@@ -214,81 +214,81 @@ bool BSPathBuilder::BuildPath() {
     ScopedPathingMemoryContext memoryContext;
     bool builtPath = false;
 
-    if (request && solution) {
-        origin.ClearTriangleData();
-        request->destination.ClearTriangleData();
+    if (spRequest && spSolution) {
+        StartLocation.ClearTriangleData();
+        spRequest->Goal_Location.ClearTriangleData();
 
         const float maxDrop = 64.0f;
-        const uint8_t originTraversalFlags = request->traversalFlags;
-        const float originWaterHeight = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->GetWaterHeight(origin);
+        const uint8_t originTraversalFlags = spRequest->ActorAttributes_ucTraversalFlags;
+        const float originWaterHeight = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->GetWaterHeight(StartLocation);
         FindTriangleForLocationWaterFilter originWaterFilter(originWaterHeight, originTraversalFlags, 0.0f, maxDrop);
 
-        const uint8_t destinationTraversalFlags = request->traversalFlags;
-        const float destinationWaterHeight = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->GetWaterHeight(request->destination);
+        const uint8_t destinationTraversalFlags = spRequest->ActorAttributes_ucTraversalFlags;
+        const float destinationWaterHeight = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->GetWaterHeight(spRequest->Goal_Location);
         FindTriangleForLocationWaterFilter destinationWaterFilter(
             destinationWaterHeight, destinationTraversalFlags, 0.0f, maxDrop);
 
-        if (solution->virtualNodeCount == 0) {
+        if (spSolution->VirtualPathingNodes_iSize == 0) {
             const BSNavmeshInfo* originNavmesh = nullptr;
             const BSNavmeshInfo* destinationNavmesh = nullptr;
 
-            GetTracker(request).Message("Building New Path");
-            GetTracker(request).MessageWithPathingLocation(origin, "Request Origin: ");
-            BSPathingRequest* destinationRequest = request;
+            GetTracker(spRequest).Message("Building New Path");
+            GetTracker(spRequest).MessageWithPathingLocation(StartLocation, "Request Origin: ");
+            BSPathingRequest* destinationRequest = spRequest;
             GetTracker(destinationRequest).MessageWithPathingLocation(
-                destinationRequest->destination, "Request Destination: ");
-            GetTracker(request).Message("Resolving Navmesh Infos");
+                destinationRequest->Goal_Location, "Request Destination: ");
+            GetTracker(spRequest).Message("Resolving Navmesh Infos");
 
-            if (origin.ResolveNavMeshInfo(originWaterFilter)) {
-                originNavmesh = origin.GetBestNavMeshInfo();
+            if (StartLocation.ResolveNavMeshInfo(originWaterFilter)) {
+                originNavmesh = StartLocation.GetBestNavMeshInfo();
             }
-            while (!origin.HasNavMeshData() && request->optionalStarts.size > 0) {
-                request->start.SetLocation(request->optionalStarts.Back());
-                origin = request->optionalStarts.Back();
-                if (request->optionalStarts.Back().facing.bits.mode == BSPathingLocation::kFaceAngle) {
-                    BSPathingRequest* currentRequest = request;
-                    currentRequest->start.facingAngle = currentRequest->optionalStarts.Back().facingAngle;
-                    currentRequest->start.SetFacingMode(BSPathingLocation::kFaceAngle);
+            while (!StartLocation.HasNavMeshData() && spRequest->OptionalStartArray.size > 0) {
+                spRequest->Start.SetLocation(spRequest->OptionalStartArray.Back());
+                StartLocation = spRequest->OptionalStartArray.Back();
+                if (spRequest->OptionalStartArray.Back().facing.bits.mode == BSPathingLocation::kFaceAngle) {
+                    BSPathingRequest* currentRequest = spRequest;
+                    currentRequest->Start.Tangent = currentRequest->OptionalStartArray.Back().Tangent;
+                    currentRequest->Start.SetFacingMode(BSPathingLocation::kFaceAngle);
                 }
-                request->optionalStarts.PopBack();
+                spRequest->OptionalStartArray.PopBack();
 
-                if (origin.ResolveNavMeshInfo(originWaterFilter)) {
-                    originNavmesh = origin.GetBestNavMeshInfo();
+                if (StartLocation.ResolveNavMeshInfo(originWaterFilter)) {
+                    originNavmesh = StartLocation.GetBestNavMeshInfo();
                 }
             }
 
-            if (request->SnapDestinationToNavmesh()) {
-                FindTriangleForLocationTraversableFilter traversalFilter(request->traversalFlags, 0.0f, maxDrop);
-                request->destination.ResolveToClosestNavmeshAndTriangle(traversalFilter);
+            if (spRequest->SnapDestinationToNavmesh()) {
+                FindTriangleForLocationTraversableFilter traversalFilter(spRequest->ActorAttributes_ucTraversalFlags, 0.0f, maxDrop);
+                spRequest->Goal_Location.ResolveToClosestNavmeshAndTriangle(traversalFilter);
             }
-            if (request->destination.ResolveNavMeshInfo(destinationWaterFilter)) {
-                destinationNavmesh = request->destination.GetBestNavMeshInfo();
+            if (spRequest->Goal_Location.ResolveNavMeshInfo(destinationWaterFilter)) {
+                destinationNavmesh = spRequest->Goal_Location.GetBestNavMeshInfo();
             }
 
-            GetTracker(request).MessageWithPathingLocation(origin, "Request Origin: ");
-            destinationRequest = request;
+            GetTracker(spRequest).MessageWithPathingLocation(StartLocation, "Request Origin: ");
+            destinationRequest = spRequest;
             GetTracker(destinationRequest).MessageWithPathingLocation(
-                destinationRequest->destination, "Request Destination: ");
+                destinationRequest->Goal_Location, "Request Destination: ");
 
-            builtPath = BuildHighLevelPath(originNavmesh, destinationNavmesh) && solution->virtualNodeCount > 1;
+            builtPath = BuildHighLevelPath(originNavmesh, destinationNavmesh) && spSolution->VirtualPathingNodes_iSize > 1;
             if (!builtPath) {
-                if (request) {
-                    IPathBuilderTracker_Error(&request->GetPathBuilderTracker(), "Cannot build High-level path");
+                if (spRequest) {
+                    IPathBuilderTracker_Error(&spRequest->GetPathBuilderTracker(), "Cannot build High-level path");
                 } else {
                     IPathBuilderTracker_Error(&BSTSingletonImplicit<NullPathBuilderTracker>::QInstance(),
                                   "Cannot build High-level path");
                 }
             }
-        } else if (solution->virtualNodeCount > 1) {
-            origin.ResolveNavMeshInfo(originWaterFilter);
-            request->destination.ResolveNavMeshInfo(destinationWaterFilter);
+        } else if (spSolution->VirtualPathingNodes_iSize > 1) {
+            StartLocation.ResolveNavMeshInfo(originWaterFilter);
+            spRequest->Goal_Location.ResolveNavMeshInfo(destinationWaterFilter);
             builtPath = true;
         } else {
-            solution->allowPartialPath = false;
+            spSolution->bIncompletePath = false;
         }
 
-        if (builtPath || solution->allowPartialPath) {
-            GetTracker(request).Message("Building Detailed Path");
+        if (builtPath || spSolution->bIncompletePath) {
+            GetTracker(spRequest).Message("Building Detailed Path");
             const bool builtDetailedPath = BuildDetailedPath(0);
             builtPath = builtPath && builtDetailedPath;
         }
@@ -1458,7 +1458,7 @@ public:
     ~BSPathingNode();
 
     BSPathingLocation Location;              // 0x00
-    BSTSmartPointer<MovementMessage> spAction;   // 0x30
+    BSTSmartPointer<MovementMessage> spActionAtNode;   // 0x30
     NiPoint3 Tangent;                        // 0x38
 };
 
@@ -1500,7 +1500,7 @@ class BSPathingStart
 {
 public:
     BSPathingLocation Location;   // 0x00
-    float fTangent;               // 0x30  src: reasoned
+    float Tangent;               // 0x30  src: reasoned
 };
 
 class BSPathingGoal
@@ -1581,7 +1581,7 @@ struct BSRayCastPathRequest
 struct BSRayCastPath
 {
     unsigned __int64 uiUnknown00;                              // meaning unknown
-    BSTArray<BSPathingNode, BSTArrayHeapAllocator> PathA;      // 0x08
+    BSTArray<BSPathingNode, BSTArrayHeapAllocator> Nodes;      // 0x08
 };
 
 class BSPathingSearchRayCast
@@ -1592,18 +1592,18 @@ public:
     RAYCASTPATH_RESULT BuildPath(BSRayCastPathRequest& arRequest, BSRayCastPath& arRetPath);
 
     // layout from the constructor 0x142555620; names are guesses
-    BSPathingLocation CurrentLocation;      // 0x08
-    BSPathingLocation NextLocation;         // 0x38
-    BSPathingRequest* pUnknown68;                       // 0x68  meaning unknown
+    BSPathingLocation StartLocation;      // 0x08
+    BSPathingLocation GoalLocation;         // 0x38
+    BSPathingRequest* spRequest;                       // 0x68  meaning unknown
     unsigned __int64 uiUnknown70, uiUnknown78, uiUnknown80, uiUnknown88;   // meaning unknown
-    unsigned int uiUnknown90;               // 0x90  meaning unknown
-    unsigned __int64 uiUnknown98;           // 0x98  meaning unknown
-    unsigned __int64 uiUnknownA0;           // 0xa0  meaning unknown
-    unsigned __int64 uiStartTime;           // 0xa8  set from a timer call when a time limit is given
-    __int64 iTimeLimit;                     // 0xb0  the constructor's float scaled to timer units
-    float fUnknownB8;                       // 0xb8  256.0 by default
-    float fUnknownBC;                       // 0xbc  32.0 by default
-    float fUnknownC0;                       // 0xc0  meaning unknown
+    unsigned int iStackSize;               // 0x90  meaning unknown
+    unsigned __int64 pHavokWorld;           // 0x98  meaning unknown
+    unsigned __int64 pPickData;           // 0xa0  meaning unknown
+    unsigned __int64 UpdateTimer_iStartTime;           // 0xa8  set from a timer call when a time limit is given
+    __int64 UpdateTimer_iTargetTime;                     // 0xb0  the constructor's float scaled to timer units
+    float fMaxDrop;                       // 0xb8  256.0 by default
+    float fMaxStep;                       // 0xbc  32.0 by default
+    float fMaxJump;                       // 0xc0  meaning unknown
     unsigned __int64 uiUnknownC8;           // 0xc8  meaning unknown
 };
 
@@ -1655,7 +1655,7 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildPathToValidNavMeshTriangle(BSPathingLocat
                     eSearchResult = rayCastSearch.BuildPath(rayCastRequest, retPath);
 
                 if (eSearchResult == RAYCASTPATH_SUCCESS)
-                    retPath.PathA.CopyTo(aRetPath);
+                    retPath.Nodes.CopyTo(aRetPath);
                 else
                     eResult = RAYCASTPATH_FAILED;
                 return eResult;
@@ -1716,7 +1716,7 @@ template <class T> class BSScrapArray;
 class BSPathingRequest {
 public:
   virtual ~BSPathingRequest();
-  long refs;
+  long uiRefCount;
 };
 template <class T> struct PathArray : BSTArrayHeapAllocator, BSTArrayBase {
   __forceinline ~PathArray() {
@@ -1737,25 +1737,25 @@ template <class T> struct PathArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct EdgeArray : BSTArrayHeapAllocator, BSTArrayBase {
   ~EdgeArray() { if (data) { Deallocate(); size = 0; } }
 };
-struct RequestPtr {
-  BSPathingRequest *ptr;
-  RequestPtr() : ptr(0) {}
-  ~RequestPtr() {
-    BSPathingRequest *old = ptr;
-    if (old && !_InterlockedDecrement(&old->refs)) delete old;
+struct BSTSmartPointer_BSPathingRequest {
+  BSPathingRequest *pPtr;
+  BSTSmartPointer_BSPathingRequest() : pPtr(0) {}
+  ~BSTSmartPointer_BSPathingRequest() {
+    BSPathingRequest *old = pPtr;
+    if (old && !_InterlockedDecrement(&old->uiRefCount)) delete old;
   }
   void assign(BSPathingRequest *next) {
-    BSPathingRequest *old = ptr;
+    BSPathingRequest *old = pPtr;
     if (next != old) {
-      if (next) _InterlockedIncrement(&next->refs);
-      ptr = next;
-      if (old && !_InterlockedDecrement(&old->refs)) delete old;
+      if (next) _InterlockedIncrement(&next->uiRefCount);
+      pPtr = next;
+      if (old && !_InterlockedDecrement(&old->uiRefCount)) delete old;
     }
   }
 };
 struct BSRayCastPathRequest {
   int eType;
-  RequestPtr spInitialPathRequest;
+  BSTSmartPointer_BSPathingRequest spInitialPathRequest;
   BSPathingLocation StartLocation, GoalLocation;
   EdgeArray Edges;
 
@@ -1779,12 +1779,12 @@ extern void BSPathManager_ctor(BSPathManager *);
 extern void atexit_BSPathManager_QInstance_instance();
 extern bool bUseRayCasts_uValue_str;
 namespace BSPathManagerUtils { bool QIsTaskletThread(); }
-extern RAYCASTPATH_RESULT BSPathManager_GetRayCastPath(BSPathManager *, const RequestPtr &, const BSPathingLocation &, const BSPathingLocation &, BSScrapArray<BSPathingNode> &);
+extern RAYCASTPATH_RESULT BSPathManager_GetRayCastPath(BSPathManager *, const BSTSmartPointer_BSPathingRequest &, const BSPathingLocation &, const BSPathingLocation &, BSScrapArray<BSPathingNode> &);
 extern bool BSTArray_CopyTo_BSPathManager(const PathArray<BSPathingNode> *, BSScrapArray<BSPathingNode> &);
 class BSPathBuilder {
   void *pathBuilderVirtuals;
   BSPathingLocation StartLocation;
-  RequestPtr spRequest;
+  BSTSmartPointer_BSPathingRequest spRequest;
   RAYCASTPATH_RESULT BuildStraightPathUsingRayCasts(BSPathingLocation &, BSPathingLocation &, BSScrapArray<BSPathingNode> &);
 };
 
@@ -1803,7 +1803,7 @@ RAYCASTPATH_RESULT BSPathBuilder::BuildStraightPathUsingRayCasts(BSPathingLocati
     rayCastRequest.StartLocation = aStartLocation;
     rayCastRequest.GoalLocation = aGoalLocation;
     rayCastRequest.eType = RCRT_NOMESH;
-    rayCastRequest.spInitialPathRequest.assign(spRequest.ptr);
+    rayCastRequest.spInitialPathRequest.assign(spRequest.pPtr);
     BSRayCastPath retPath;
     BSPathingSearchRayCast rayCastSearch(FLT_MAX);
     if (rayCastSearch.BuildPath(rayCastRequest, retPath) == Success) {
@@ -2016,7 +2016,7 @@ struct TriangleFilters : FilterStorage, BSTArrayBase {
         }
     }
 };
-struct RequestPtr { BSPathingRequest* request; void CreateFilters(TriangleFilters&) const; };
+struct BSTSmartPointer_BSPathingRequest { BSPathingRequest* pPtr; void CreateFilters(TriangleFilters&) const; };
 class BSPathing { public:
     struct CheckLineOfSightFilter { virtual ~CheckLineOfSightFilter() {} };
     bool BuildStraightPath(BSPathingLocation&, BSPathingLocation&, const BSPathingRequest&, CheckLineOfSightFilter&, BSPathingSolution*) const;
@@ -2029,7 +2029,7 @@ public:
 };
 }
 extern BSPathing* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-class BSPathBuilder { public: virtual ~BSPathBuilder(); BSPathingLocation StartLocation; RequestPtr spRequest;
+class BSPathBuilder { public: virtual ~BSPathBuilder(); BSPathingLocation StartLocation; BSTSmartPointer_BSPathingRequest spRequest;
     bool CheckStraightPath(BSPathingLocation&, BSPathingLocation&) const;
 };
 // src: PC_PDB_2019 0x142527000
@@ -2037,7 +2037,7 @@ bool BSPathBuilder::CheckStraightPath(BSPathingLocation& aStartLocation, BSPathi
     TriangleFilters flagFilters;
     spRequest.CreateFilters(flagFilters);
     CheckLineOfSightTriangleFlagFiltersAdapter triangleFlagsAdapter(flagFilters);
-    return BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BuildStraightPath(aStartLocation, aGoalLocation, *spRequest.request, triangleFlagsAdapter, 0);
+    return BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->BuildStraightPath(aStartLocation, aGoalLocation, *spRequest.pPtr, triangleFlagsAdapter, 0);
 }
 }   // namespace ns_BSPathBuilder_CheckStraightPath
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

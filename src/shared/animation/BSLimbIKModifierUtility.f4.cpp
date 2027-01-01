@@ -49,7 +49,7 @@ struct hknpCollisionResult
     struct BodyInfo
     {
         hkUint32 m_bodyId;                 // 0x00
-        hkUint16 m_materialId;             // 0x04
+        hkUint16 m_shapeMaterialId;             // 0x04
         hkUint32 m_shapeKey;               // 0x08
         hkUint32 m_shapeCollisionFilterInfo; // 0x0C
         hkUlong m_shapeUserData;           // 0x10
@@ -57,7 +57,7 @@ struct hknpCollisionResult
         __forceinline void reset()
         {
             m_bodyId = 0x7FFFFFFF;
-            m_materialId = 0xFFFF;
+            m_shapeMaterialId = 0xFFFF;
             m_shapeKey = 0xFFFFFFFF;
             m_shapeCollisionFilterInfo = 0;
             m_shapeUserData = 0;
@@ -85,30 +85,30 @@ struct hknpCollisionResult
 class bhkPickData
 {
 public:
-    hknpRayCastQuery m_query;                 // 0x00
-    hknpCollisionResult m_result;             // 0x60
-    hkRefPtr<hkReferencedObject> m_hitBody;   // 0xC0
-    hkUint64 m_unkC8;                         // 0xC8
-    hkUlong m_unkD0;                          // 0xD0
-    hkUint32 m_unkD8;                         // 0xD8
-    bool m_unkDC;                             // 0xDC
-    bool m_unkDD;                             // 0xDD
-    bool m_unkDE;                             // 0xDE
+    hknpRayCastQuery npCastQuery;                 // 0x00
+    hknpCollisionResult npResult;             // 0x60
+    hkRefPtr<hkReferencedObject> spCastWorld;   // 0xC0
+    hkUint64 CustomCollideLayers;                         // 0xC8
+    hkUlong pnpCollector;                          // 0xD0
+    hkUint32 eCollectorType;                         // 0xD8
+    bool IncrementPickTime;                             // 0xDC
+    bool AllowFailedPicks;                             // 0xDD
+    bool bPickFailed;                             // 0xDE
 
     __forceinline bhkPickData()
-        : m_unkD0(0)
-        , m_unkD8(3)
-        , m_unkDC(true)
-        , m_unkDD(true)
-        , m_unkDE(false)
+        : pnpCollector(0)
+        , eCollectorType(3)
+        , IncrementPickTime(true)
+        , AllowFailedPicks(true)
+        , bPickFailed(false)
     {
     }
 
     __forceinline void SetRay(const hkVector4f& arStart, const hkVector4f& arEnd)
     {
-        m_query.m_ray.m_direction.setAll(fBS2HkScaleSC_BSLimbIKModifierUtility);
-        m_query.m_ray.m_direction.mul(arStart);
-        hkVector4f start = m_query.m_ray.m_direction;
+        npCastQuery.m_ray.m_direction.setAll(fBS2HkScaleSC_BSLimbIKModifierUtility);
+        npCastQuery.m_ray.m_direction.mul(arStart);
+        hkVector4f start = npCastQuery.m_ray.m_direction;
         hkVector4f end;
         end.setAll(fBS2HkScaleSC_BSLimbIKModifierUtility);
         end.mul(arEnd);
@@ -116,12 +116,12 @@ public:
         dir.setSub(end, start);
         dir.setW(g_vectorfConstants_3_m128_f32_0);
         dir.zeroIfTrue(dir.equalZero());
-        m_query.m_ray.m_direction = dir;
+        npCastQuery.m_ray.m_direction = dir;
         hkVector4f invDir;
         invDir.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_MAX>(dir);
         invDir.setInt24W(dir.greaterEqualZero().getMask<hkVector4ComparisonMask::MASK_XYZ>());
-        m_query.m_ray.m_invDirection = invDir;
-        m_query.m_ray.m_origin = start;
+        npCastQuery.m_ray.m_invDirection = invDir;
+        npCastQuery.m_ray.m_origin = start;
     }
 
     bool HasHit() const;
@@ -160,15 +160,15 @@ hkBool BSLimbIKModifierUtility::CastRayImpl(
     if (world)
     {
         bhkPickData pickData;
-        pickData.m_query.m_collisionFilterInfo = apCastInfo->m_layer << 16;
+        pickData.npCastQuery.m_collisionFilterInfo = apCastInfo->m_layer << 16;
         pickData.SetRay(arFromWS, arToWS);
-        pickData.m_unkC8 = 0x000000010002200EULL;
+        pickData.CustomCollideLayers = 0x000000010002200EULL;
         world->PickObject(pickData);
         bcastResult = pickData.HasHit();
         if (bcastResult)
         {
             arHitFractionOut = pickData.GetHitFraction();
-            arNormalWSOut = pickData.m_result.m_normal;
+            arNormalWSOut = pickData.npResult.m_normal;
             arNormalWSOut.normalize<3>();
         }
     }

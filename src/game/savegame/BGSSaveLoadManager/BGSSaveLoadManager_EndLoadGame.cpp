@@ -93,8 +93,8 @@ public:
     uint64_t unk18;
     uint64_t unk20;
     uint64_t strFullName_StringData_pData;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint8_t cCellFlags;          // 0x40
     uint8_t unk41;
     uint8_t unk42;
@@ -103,7 +103,7 @@ public:
     uint8_t bAutoWaterLoaded;
     uint8_t bCellDetached;
     uint8_t unk47;
-    ExtraDataList* pExtraList;   // 0x48
+    ExtraDataList* spExtraList;   // 0x48
 };
 
 struct GridCell {
@@ -117,8 +117,8 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachCell(F& arFunctor) {
         BSContainer::ForEachResult eResult = BSContainer::Continue;
-        for (uint32_t x = 0; x < uiLength && eResult == BSContainer::Continue; ++x) {
-            for (uint32_t y = 0; y < uiLength && eResult == BSContainer::Continue; ++y) {
+        for (uint32_t x = 0; x < iDimension && eResult == BSContainer::Continue; ++x) {
+            for (uint32_t y = 0; y < iDimension && eResult == BSContainer::Continue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
                 if (pCell && pCell->IsAttached())
                     eResult = arFunctor(pCell);
@@ -130,7 +130,7 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t uiLength;           // 0x10
+    uint32_t iDimension;           // 0x10
 };
 
 class TES {
@@ -146,7 +146,7 @@ public:
     BSContainer::ForEachResult ForEachCell(F& arFunctor) {
         if (pInteriorCell)
             return arFunctor(pInteriorCell);
-        BSContainer::ForEachResult eResult = pGridCells->ForEachCell(arFunctor);
+        BSContainer::ForEachResult eResult = pGridCellA->ForEachCell(arFunctor);
         if (eResult == BSContainer::Continue) {
             TESObjectCELL* pSky = GetSkyCell();
             if (pSky && pSky->IsAttached())
@@ -158,7 +158,7 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pGridDistantA;
-    GridCellArray* pGridCells;       // 0x18
+    GridCellArray* pGridCellA;       // 0x18
     uint64_t pObjRoot;
     uint64_t pLODLandRoot;
     uint64_t pObjLODWaterRoot;
@@ -305,12 +305,12 @@ struct hkCommand {
         TYPE_PHYSICS_EVENTS = 3
     };
     hkCommand(PrimaryType aType, hkUint16 aSubType, int aiSizeInBytes) {
-        m_sizeInBytes = hkUint16(aiSizeInBytes);
+        m_sizePaddedTo16 = hkUint16(aiSizeInBytes);
         m_filterBits = 0;
         m_primaryType = hkUint8(aType);
         m_secondaryType = aSubType;
     }
-    hkUint16 m_sizeInBytes;      // 0x0
+    hkUint16 m_sizePaddedTo16;      // 0x0
     hkUint8 m_filterBits;        // 0x2
     hkUint8 m_primaryType;       // 0x3
     hkUint16 m_secondaryType;    // 0x4
@@ -351,7 +351,7 @@ public:
 
     static void SetDeltaTime(float afDelta, bool abUnk, bool abUnk2);
 
-    hknpBSWorld* GetWorld() const { return pWorld; }
+    hknpBSWorld* GetWorld() const { return spWorldNP; }
 
     uint64_t unk08;
     uint64_t spTaskQueue_m_pntr;
@@ -359,12 +359,12 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t spBehaviorInterface_m_pntr;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
+    uint64_t CharProxyManagerLock;
+    uint64_t CharRigidBodyManagerLock;
+    uint64_t StepListenerALock;
     uint64_t unk50;
     uint64_t unk58;
-    hknpBSWorld* pWorld;     // 0x60
+    hknpBSWorld* spWorldNP;     // 0x60
 };
 
 struct ExteriorCellSingleton {
@@ -494,7 +494,7 @@ public:
 class TESTrapListener : public TrapListenerBase, public TrapListenerUpdater {
 public:
     static TESTrapListener* GetListener(TESObjectREFR* apRef);
-    bool bUnk20;     // 0x20
+    bool bForceUpdateAll;     // 0x20
 };
 
 class BGSStoryTeller {
@@ -512,7 +512,7 @@ public:
     uint64_t QueuedStartQuestsA_pBuffer;
     uint64_t unk48;
     uint64_t unk50;
-    BSTArray<TESQuest*, BSTArrayHeapAllocator> QuestsA;    // 0x58
+    BSTArray<TESQuest*, BSTArrayHeapAllocator> RunningQuestsA;    // 0x58
 };
 
 class GameVM {
@@ -637,7 +637,7 @@ public:
     void ProcessQueuedDismemberments();
     bool HasQueuedDismemberments() const {
         const BGSDismembermentManager* pThis = this;
-        return pThis->uiProcessedCount != pThis->uiQueuedCount;
+        return pThis->StateRing_PostProcessCursor != pThis->StateRing_Committed;
     }
 
     Block1000 unk0000;
@@ -652,7 +652,7 @@ public:
     Block40 unk8200;
     Block40 unk8240;
     Block40 unk8280;
-    volatile uint64_t uiQueuedCount;      // 0x82c0
+    volatile uint64_t StateRing_Committed;      // 0x82c0
     uint64_t unk82c8;
     uint64_t unk82d0;
     uint64_t unk82d8;
@@ -668,7 +668,7 @@ public:
     uint64_t unk8328;
     uint64_t unk8330;
     uint64_t unk8338;
-    volatile uint64_t uiProcessedCount;   // 0x8340
+    volatile uint64_t StateRing_PostProcessCursor;   // 0x8340
 };
 
 namespace BSGraphics {
@@ -804,7 +804,7 @@ void BGSSaveLoadManager::EndLoadGame()
     TESObjectCELL::PerformQueuedChildAttaches();
     tes->UpdateFadeNodesForAttachedCells();
     Main::ForceUpdateTextures();
-    tes->pGridCells->UpdateDistantLandBlending();
+    tes->pGridCellA->UpdateDistantLandBlending();
     BSTSingletonSDMBase_pinstanceS_VATS->ClearCommandList();
 
     LocationSet loadlocations;
@@ -813,7 +813,7 @@ void BGSSaveLoadManager::EndLoadGame()
     CollectLocationsFunctor collect = { &loadlocations };
     if (pInterior) {
         collect(pInterior);
-    } else if (pTES->pGridCells->ForEachCell(collect) == BSContainer::Continue) {
+    } else if (pTES->pGridCellA->ForEachCell(collect) == BSContainer::Continue) {
         TESObjectCELL* pSky = pTES->GetSkyCell();
         if (pSky && pSky->IsAttached())
             collect(pSky);
@@ -890,7 +890,7 @@ void BGSSaveLoadManager::EndLoadGame()
 
     TESTrapListener* plistener = TESTrapListener::GetListener(pPlayer);
     if (plistener) {
-        plistener->bUnk20 = true;
+        plistener->bForceUpdateAll = true;
         plistener->Update(0.0f);
     }
 
@@ -901,8 +901,8 @@ void BGSSaveLoadManager::EndLoadGame()
     TESObjectREFR_Events::SendLoadGame();
 
     BGSStoryTeller* pStoryTeller = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-    for (uint32_t i = 0; i < pStoryTeller->QuestsA.size; ++i) {
-        static_cast<TESQuest**>(pStoryTeller->QuestsA.data)[i]->CalcKeepInstance();
+    for (uint32_t i = 0; i < pStoryTeller->RunningQuestsA.size; ++i) {
+        static_cast<TESQuest**>(pStoryTeller->RunningQuestsA.data)[i]->CalcKeepInstance();
     }
 
     BGSWaterCollisionManager::BGSWaterUpdateI::UpdateCameraInWater();
@@ -915,7 +915,7 @@ void BGSSaveLoadManager::EndLoadGame()
     BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>* pPreloaded = TES_QTransitionCellA();
     for (uint32_t i = 0; i < pPreloaded->size; ++i) {
         TESObjectCELL* pCell = static_cast<TESObjectCELL**>(pPreloaded->data)[i];
-        if (pCell && !pCell->pExtraList->GetTransCellCount()) {
+        if (pCell && !pCell->spExtraList->GetTransCellCount()) {
             tes->RemoveCellFromInteriorBuffer(static_cast<TESObjectCELL**>(pPreloaded->data)[i]);
             --i;
         }

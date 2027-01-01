@@ -247,7 +247,7 @@ public:
     template<class Functor>
     struct SetForEachConstShimFunctor
     {
-        const Functor* pFunctor;
+        const Functor* rFunctor;
     };
 
     template<class Functor>
@@ -264,7 +264,7 @@ public:
                 if (*pChild && BSTBTreePolicy_IterateNode_lambda_51394d9e(*pChild, &kShim) != BSContainer::Continue) {
                     return;
                 }
-                (*kShim.pFunctor)(pEntry->kKey);
+                (*kShim.rFunctor)(pEntry->kKey);
                 ++pEntry;
                 ++pChild;
             } while (--uiCount != 0);
@@ -434,8 +434,8 @@ namespace BSScript
 
         struct SuspendedStack
         {
-            BSTSmartPointer<Stack> spStack;
-            BSTSmartPointer<IFuncCallQuery> spFuncQuery;
+            BSTSmartPointer<Stack> pStack;
+            BSTSmartPointer<IFuncCallQuery> pFuncCallQuery;
         };
 
         namespace
@@ -444,12 +444,12 @@ namespace BSScript
             {
             public:
                 DeadlockedStacksCollectionFunctor(const BSTScrapSet<unsigned int>& arDeadlockedStacks)
-                    : rkDeadlockedStacks(arDeadlockedStacks)
+                    : kPotentiallyDeadlockedStacks(arDeadlockedStacks)
                 {
                 }
 
-                const BSTScrapSet<unsigned int>& rkDeadlockedStacks;
-                BSScrapArray<SuspendedStack> aCollectedStacks;
+                const BSTScrapSet<unsigned int>& kPotentiallyDeadlockedStacks;
+                BSScrapArray<SuspendedStack> kDeadlockedStacks;
             };
         }
 
@@ -633,7 +633,7 @@ namespace BSScript
                         pSuspendArray2->ConditionalRemove(kfunctor, true);
                         pSuspendArray1->ConditionalRemove(kfunctor, true);
 
-                        uint32_t uiDrainCount = (kfunctor.aCollectedStacks.size / 2) + 1;
+                        uint32_t uiDrainCount = (kfunctor.kDeadlockedStacks.size / 2) + 1;
                         bool bQueue2Empty = false;
                         bool bQueue1Empty = false;
                         for (uint32_t i = 0; i < uiDrainCount && (!bQueue2Empty || !bQueue1Empty); ++i) {
@@ -650,9 +650,9 @@ namespace BSScript
                             }
                         }
 
-                        for (uint32_t i = 0; i < kfunctor.aCollectedStacks.size; ++i) {
-                            SuspendedStack& kEntry = kfunctor.aCollectedStacks[i];
-                            if (kLock.pLock) SuspendStack(kEntry.spStack.pPointer, kEntry.spFuncQuery); else SuspendStack(kEntry.spStack.pPointer, kEntry.spFuncQuery);
+                        for (uint32_t i = 0; i < kfunctor.kDeadlockedStacks.size; ++i) {
+                            SuspendedStack& kEntry = kfunctor.kDeadlockedStacks[i];
+                            if (kLock.pLock) SuspendStack(kEntry.pStack.pPointer, kEntry.pFuncCallQuery); else SuspendStack(kEntry.pStack.pPointer, kEntry.pFuncCallQuery);
 
                             SwapVal(pSuspendQueue2, pSuspendQueue1);
                             SwapVal(pSuspendArray2, pSuspendArray1);

@@ -336,9 +336,9 @@ public:
     static void operator delete(void* p, size_t nbytes) { hkMemoryRouter::getInstance().heap().blockFree(p, int(nbytes)); }
 
     hkRefPtr<const hkaSkeletonMapper> m_mapper;
-    hkArray<hkInt16, hkContainerHeapAllocator> m_partitionMap;
-    hkArray<hkInt16, hkContainerHeapAllocator> m_srcPartitionIndices;
-    hkArray<hkInt16, hkContainerHeapAllocator> m_dstPartitionIndices;
+    hkArray<hkInt16, hkContainerHeapAllocator> m_srcBoneToTrackIndices;
+    hkArray<hkInt16, hkContainerHeapAllocator> m_dstBoneToTrackIndices;
+    hkArray<hkInt16, hkContainerHeapAllocator> m_dstTrackToBoneIndices;
 };
 
 class hkaAnimationControl : public hkReferencedObject
@@ -429,13 +429,13 @@ struct hkPodArray {
 class hkaDefaultAnimationControlMapperData : public hkReferencedObject {
 public:
     virtual ~hkaDefaultAnimationControlMapperData();
-    hkReferencedObject* m_unk10;          // +0x10
-    hkPodArray<uint16_t> m_unk18;         // +0x18
-    hkPodArray<uint16_t> m_unk28;         // +0x28
-    hkPodArray<uint16_t> m_unk38;         // +0x38
+    hkReferencedObject* m_mapper;          // +0x10
+    hkPodArray<uint16_t> m_srcBoneToTrackIndices;         // +0x18
+    hkPodArray<uint16_t> m_dstBoneToTrackIndices;         // +0x28
+    hkPodArray<uint16_t> m_dstTrackToBoneIndices;         // +0x38
 };
 
 hkaDefaultAnimationControlMapperData::~hkaDefaultAnimationControlMapperData() {
-    m_unk10->removeReference();
+    m_mapper->removeReference();
 }
 }   // namespace ns_hkaDefaultAnimationControlMapperData_dtor

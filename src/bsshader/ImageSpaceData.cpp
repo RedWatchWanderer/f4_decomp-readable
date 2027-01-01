@@ -142,20 +142,20 @@ struct ImageSpaceBaseData {
     float eyeAdaptSpeed, bloomBlurRadius, bloomThreshold, bloomScale;
     float receiveBloomThreshold, white, sunlightScale, skyScale,
         eyeAdaptStrength;
-  } hdrData;
+  } fHDRDataA;
 
   struct Cinematic {
     float saturation, brightness, contrast;
-  } cinematicData;
+  } fCinematicDataA;
 
   struct Tint {
     float amount;
     struct Color {
       float red, green, blue;
     } color;
-  } tintData;
+  } fTintDataA;
 
-  float dofData[6];
+  float fDOFDataA[6];
 };
 
 // src: modding community, ImageSpaceBaseData layout; interpolation inferred
@@ -163,41 +163,41 @@ struct ImageSpaceBaseData {
 void ImageSpaceBaseData_Blend(ImageSpaceBaseData &aDest, const ImageSpaceBaseData &aOp1,
                    const ImageSpaceBaseData &aOp2, float afWeigtht) {
   const float finvweight = 1.0f - afWeigtht;
-  aDest.hdrData.eyeAdaptSpeed = finvweight * aOp1.hdrData.eyeAdaptSpeed +
-                                 afWeigtht * aOp2.hdrData.eyeAdaptSpeed;
-  aDest.hdrData.bloomBlurRadius = finvweight * aOp1.hdrData.bloomBlurRadius +
-                                   afWeigtht * aOp2.hdrData.bloomBlurRadius;
-  aDest.hdrData.bloomThreshold = finvweight * aOp1.hdrData.bloomThreshold +
-                                  afWeigtht * aOp2.hdrData.bloomThreshold;
-  aDest.hdrData.bloomScale =
-      finvweight * aOp1.hdrData.bloomScale + afWeigtht * aOp2.hdrData.bloomScale;
-  aDest.hdrData.receiveBloomThreshold =
-      finvweight * aOp1.hdrData.receiveBloomThreshold +
-      afWeigtht * aOp2.hdrData.receiveBloomThreshold;
-  aDest.hdrData.white =
-      finvweight * aOp1.hdrData.white + afWeigtht * aOp2.hdrData.white;
-  aDest.hdrData.sunlightScale = finvweight * aOp1.hdrData.sunlightScale +
-                                 afWeigtht * aOp2.hdrData.sunlightScale;
-  aDest.hdrData.skyScale =
-      finvweight * aOp1.hdrData.skyScale + afWeigtht * aOp2.hdrData.skyScale;
-  aDest.hdrData.eyeAdaptStrength = finvweight * aOp1.hdrData.eyeAdaptStrength +
-                                    afWeigtht * aOp2.hdrData.eyeAdaptStrength;
-  aDest.cinematicData.saturation = finvweight * aOp1.cinematicData.saturation +
-                                    afWeigtht * aOp2.cinematicData.saturation;
-  aDest.cinematicData.brightness = finvweight * aOp1.cinematicData.brightness +
-                                    afWeigtht * aOp2.cinematicData.brightness;
-  aDest.cinematicData.contrast = finvweight * aOp1.cinematicData.contrast +
-                                  afWeigtht * aOp2.cinematicData.contrast;
-  aDest.tintData.amount =
-      finvweight * aOp1.tintData.amount + afWeigtht * aOp2.tintData.amount;
-  aDest.tintData.color.red =
-      finvweight * aOp1.tintData.color.red + afWeigtht * aOp2.tintData.color.red;
-  aDest.tintData.color.green = finvweight * aOp1.tintData.color.green +
-                                afWeigtht * aOp2.tintData.color.green;
-  aDest.tintData.color.blue =
-      finvweight * aOp1.tintData.color.blue + afWeigtht * aOp2.tintData.color.blue;
+  aDest.fHDRDataA.eyeAdaptSpeed = finvweight * aOp1.fHDRDataA.eyeAdaptSpeed +
+                                 afWeigtht * aOp2.fHDRDataA.eyeAdaptSpeed;
+  aDest.fHDRDataA.bloomBlurRadius = finvweight * aOp1.fHDRDataA.bloomBlurRadius +
+                                   afWeigtht * aOp2.fHDRDataA.bloomBlurRadius;
+  aDest.fHDRDataA.bloomThreshold = finvweight * aOp1.fHDRDataA.bloomThreshold +
+                                  afWeigtht * aOp2.fHDRDataA.bloomThreshold;
+  aDest.fHDRDataA.bloomScale =
+      finvweight * aOp1.fHDRDataA.bloomScale + afWeigtht * aOp2.fHDRDataA.bloomScale;
+  aDest.fHDRDataA.receiveBloomThreshold =
+      finvweight * aOp1.fHDRDataA.receiveBloomThreshold +
+      afWeigtht * aOp2.fHDRDataA.receiveBloomThreshold;
+  aDest.fHDRDataA.white =
+      finvweight * aOp1.fHDRDataA.white + afWeigtht * aOp2.fHDRDataA.white;
+  aDest.fHDRDataA.sunlightScale = finvweight * aOp1.fHDRDataA.sunlightScale +
+                                 afWeigtht * aOp2.fHDRDataA.sunlightScale;
+  aDest.fHDRDataA.skyScale =
+      finvweight * aOp1.fHDRDataA.skyScale + afWeigtht * aOp2.fHDRDataA.skyScale;
+  aDest.fHDRDataA.eyeAdaptStrength = finvweight * aOp1.fHDRDataA.eyeAdaptStrength +
+                                    afWeigtht * aOp2.fHDRDataA.eyeAdaptStrength;
+  aDest.fCinematicDataA.saturation = finvweight * aOp1.fCinematicDataA.saturation +
+                                    afWeigtht * aOp2.fCinematicDataA.saturation;
+  aDest.fCinematicDataA.brightness = finvweight * aOp1.fCinematicDataA.brightness +
+                                    afWeigtht * aOp2.fCinematicDataA.brightness;
+  aDest.fCinematicDataA.contrast = finvweight * aOp1.fCinematicDataA.contrast +
+                                  afWeigtht * aOp2.fCinematicDataA.contrast;
+  aDest.fTintDataA.amount =
+      finvweight * aOp1.fTintDataA.amount + afWeigtht * aOp2.fTintDataA.amount;
+  aDest.fTintDataA.color.red =
+      finvweight * aOp1.fTintDataA.color.red + afWeigtht * aOp2.fTintDataA.color.red;
+  aDest.fTintDataA.color.green = finvweight * aOp1.fTintDataA.color.green +
+                                afWeigtht * aOp2.fTintDataA.color.green;
+  aDest.fTintDataA.color.blue =
+      finvweight * aOp1.fTintDataA.color.blue + afWeigtht * aOp2.fTintDataA.color.blue;
   for (unsigned i = 0; i < 6; ++i)
-    aDest.dofData[i] = finvweight * aOp1.dofData[i] + afWeigtht * aOp2.dofData[i];
+    aDest.fDOFDataA[i] = finvweight * aOp1.fDOFDataA[i] + afWeigtht * aOp2.fDOFDataA[i];
 }
 
 // @f4 0x14284cb20  bsshader/ImageSpaceData.cpp:185
@@ -259,8 +259,8 @@ extern __declspec(thread) unsigned int etMemContextS;
 
 struct BlendParameters
 {
-    float channels[9];
-    float color[3];
+    float fHDRDataA[9];
+    float fCinematicDataA[3];
     float weight;
     float weightedColor[3];
 };
@@ -278,9 +278,9 @@ void ImageSpaceData_ApplyBaseModifier(BlendState& state, const BlendParameters& 
     etMemContextS = 31;
 
     for (int i = 0; i < 9; ++i)
-        state.channels[i] -= (state.channels[i] - (state.channels[i] * scale.channels[i] + offset.channels[i])) * amount;
+        state.fHDRDataA[i] -= (state.fHDRDataA[i] - (state.fHDRDataA[i] * scale.fHDRDataA[i] + offset.fHDRDataA[i])) * amount;
     for (int i = 0; i < 3; ++i)
-        state.color[i] -= (state.color[i] - (state.color[i] * scale.color[i] + offset.color[i])) * amount;
+        state.fCinematicDataA[i] -= (state.fCinematicDataA[i] - (state.fCinematicDataA[i] * scale.fCinematicDataA[i] + offset.fCinematicDataA[i])) * amount;
 
     if (scale.weight > state.maximumWeight)
         state.maximumWeight = scale.weight;
@@ -338,15 +338,15 @@ struct Dst {
     float f9c;
     uint32_t ua0;
     float fa4;
-    uint32_t ua8;
-    float fac;
+    uint32_t fHighestTintAmount;
+    float fHighestFadeAmount;
 };
 
 extern "C" void ImageSpaceData_ApplyModifierData(Dst* self, Src* aData)
 {
     float v = aData->f00;
-    if (v > self->fac) {
-        self->fac = v;
+    if (v > self->fHighestFadeAmount) {
+        self->fHighestFadeAmount = v;
     }
 
     float falpha = aData->f00;

@@ -114,10 +114,10 @@ public:
     uint64_t unk140;
     uint64_t SharedData_StateMachineTemplateMap_pTable;
     uint64_t SharedData_spGlobalTransitionData_pPtr;
-    void* pQueuedHandles;
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> unk160;
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> unk178;
-    BSFixedString unk190;
+    void* spSubBehaviorHandles;
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> LoadedBehaviorFileA;
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> AnimationPathA;
+    BSFixedString GraphNameC;
     uint64_t IdentifierC_ulIdentifier;
     unsigned __int16 usUseCount;
     unsigned char ucID;
@@ -1128,11 +1128,11 @@ struct hkbAnimationBindingWithTriggers {
     };
 };
 
-struct HkPtr {
-    hkbAnimationBindingWithTriggers* ptr;
+struct BSTSmartPointer {
+    hkbAnimationBindingWithTriggers* pPtr;
 
-    __forceinline ~HkPtr() {
-        hkbAnimationBindingWithTriggers* p = ptr;
+    __forceinline ~BSTSmartPointer() {
+        hkbAnimationBindingWithTriggers* p = pPtr;
         if (p && p->memSizeAndFlags != 0) {
             long prev;
             long nextVal;
@@ -1147,40 +1147,40 @@ struct HkPtr {
     }
 };
 
-struct ScatterEntry {
-    BSFixedString key;
-    HkPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry {
+    BSFixedString Key;
+    BSTSmartPointer Value;
+    BSTScatterTableEntry* pNext;
 
-    __forceinline ~ScatterEntry() {
-        next = 0;
+    __forceinline ~BSTScatterTableEntry() {
+        pNext = 0;
     }
 };
 
-typedef void (*Callback)(const BSFixedString&, const HkPtr&);
+typedef void (*Callback)(const BSFixedString&, const BSTSmartPointer&);
 
 struct ScatterTableBase {
     uint32_t flagsOrReserved;
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
     uint64_t unk18;
-    ScatterEntry* entries;
+    BSTScatterTableEntry* entries;
 
     void KillTable(Callback fn, bool freeMem);
 };
 
 // src: PC_PDB_2019 0x141712170
 void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
-    ScatterEntry* pentry = entries;
+    BSTScatterTableEntry* pentry = entries;
     if (pentry) {
         uint32_t uisize = capacity;
         while (uisize) {
             --uisize;
-            if (pentry->next) {
-                aFunctor(pentry->key, pentry->value);
-                pentry->~ScatterEntry();
+            if (pentry->pNext) {
+                aFunctor(pentry->Key, pentry->Value);
+                pentry->~BSTScatterTableEntry();
             }
             ++pentry;
         }
@@ -1199,25 +1199,25 @@ void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
 
 // @f4 0x141712710  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton {
-struct ValPtr { void* ptr; };
-struct ScatterEntry;
+struct ValPtr { void* pPtr; };
+struct BSTScatterTableEntry;
 
 extern "C" {
-void BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(ScatterEntry* dst, ScatterEntry* next, const FixedStr* key, const ValPtr* value);
+void BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(BSTScatterTableEntry* dst, BSTScatterTableEntry* next, const FixedStr* key, const ValPtr* value);
 void BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(ValPtr* dst, const ValPtr* src);
 }
 
-struct ScatterEntry {
-    FixedStr key;
-    ValPtr value;
-    ScatterEntry* next;
-    __forceinline ScatterEntry(ScatterEntry* nextEntry, const FixedStr& newKey, const ValPtr& newValue) {
+struct BSTScatterTableEntry {
+    FixedStr Key;
+    ValPtr Value;
+    BSTScatterTableEntry* pNext;
+    __forceinline BSTScatterTableEntry(BSTScatterTableEntry* nextEntry, const FixedStr& newKey, const ValPtr& newValue) {
         BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(this, nextEntry, &newKey, &newValue);
     }
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers(ScatterTable* table, BSTScatterTableEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, void* key, uint32_t seed);
 
 struct ScatterTable {
@@ -1225,45 +1225,45 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, const ValPtr* value);
+    BSTScatterTableEntry* sentinel;
+    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const FixedStr* key, const ValPtr* value);
 };
 
 // src: PC_PDB_2019 0x141712710
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const ValPtr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const FixedStr* aKey, const ValPtr* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(sentinel, *aKey, *aValue);
+        BSTScatterTableEntry* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry* cur = entry;
             do {
-                if (cur->key.pData == aKey->pData) {
-                    BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(&cur->value, aValue);
+                if (cur->Key.pData == aKey->pData) {
+                    BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(&cur->Value, aValue);
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers(this, entries);
+                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key.pData, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key.pData, 0);
+                    BSTScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(entry->next, *aKey, *aValue);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry(entry->pNext, *aKey, *aValue);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(sentinel, *aKey, *aValue);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry(sentinel, *aKey, *aValue);
                     }
                     result = true;
                 }
@@ -1495,7 +1495,7 @@ namespace BShkbUtils {
 unsigned RetrieveBindingFromContainer(hkRootLevelContainer&, hkaAnimationBinding*&, const char *);
 class GraphTraverser {
     struct NodeArena { void *storage[8]; } VisitQueue;
-    struct NodeSet { void *storage[4]; } SeenNodes;
+    struct NodeSet { void *Map[4]; } SeenNodes;
     int Flags;
 public:
     GraphTraverser(int, hkbNode*);
@@ -1551,67 +1551,67 @@ struct BehaviorRef {
     operator hkbBehaviorGraph*() const { return pPtr; }
 };
 
-struct BindingPtr {
-    hkbAnimationBindingWithTriggers *ptr;
-    BindingPtr() : ptr(0) {}
+struct BSTSmartPointer {
+    hkbAnimationBindingWithTriggers *pPtr;
+    BSTSmartPointer() : pPtr(0) {}
     void release() {
-        if (ptr)
-            ptr->removeReference();
+        if (pPtr)
+            pPtr->removeReference();
     }
     void acquire(hkbAnimationBindingWithTriggers *binding) {
         if (binding) {
             binding->addReference();
-            ptr = binding;
+            pPtr = binding;
         }
     }
 };
-struct ScopedBindingPtr : BindingPtr {
+struct ScopedBindingPtr : BSTSmartPointer {
     ~ScopedBindingPtr() { release(); }
 };
-struct BindingEntry {
-    BSFixedString key;
-    BindingPtr value;
-    BindingEntry *next;
+struct BSTScatterTableEntry {
+    BSFixedString Key;
+    BSTSmartPointer Value;
+    BSTScatterTableEntry *pNext;
 };
 struct BindingKernel;
 // The insert takes the kernel and table separately and reads a single binding pointer by reference.
-extern bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(BindingKernel *self, BindingEntry *apTable, unsigned auiHashValue,
-                          const BSFixedString& aKey, const BindingPtr& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler);
+extern bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(BindingKernel *self, BSTScatterTableEntry *apTable, unsigned auiHashValue,
+                          const BSFixedString& aKey, const BSTSmartPointer& aValue, NoOpPreviousValueFunctor& arPreviousValueHandler);
 // Rehash receives the same kernel as the insert.
 extern void BSTScatterTableBase_Rehash_hkbAnimationBindingWithTriggers(BindingKernel *self);
 struct BindingKernel {
     unsigned uiOffset, uiSize, uiFree, uiLastFree;
-    BindingEntry *pSentinel;
+    BSTScatterTableEntry *pSentinel;
     void *pAllocator;
-    BindingEntry *pTable;
+    BSTScatterTableEntry *pTable;
 
-    __forceinline bool GetAt(const BSFixedString& key, BindingPtr& value, bool requireBinding = false) const {
+    __forceinline bool GetAt(const BSFixedString& key, BSTSmartPointer& value, bool requireBinding = false) const {
         unsigned hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key.pData), 0);
-        BindingEntry *found = 0;
+        BSTScatterTableEntry *found = 0;
         if (pTable) {
-            BindingEntry *slot = &pTable[hash & (uiSize - 1)];
-            if (slot && slot->next) {
+            BSTScatterTableEntry *slot = &pTable[hash & (uiSize - 1)];
+            if (slot && slot->pNext) {
                 do {
-                    if (slot->key.pData == key.pData) {
+                    if (slot->Key.pData == key.pData) {
                         found = slot;
                         break;
                     }
-                    slot = slot->next;
+                    slot = slot->pNext;
                 } while (slot && slot != pSentinel);
             }
         }
-        BindingEntry *entry = found;
+        BSTScatterTableEntry *entry = found;
         bool ok = entry != 0;
         if (ok) {
-            hkbAnimationBindingWithTriggers* binding = entry->value.ptr;
+            hkbAnimationBindingWithTriggers* binding = entry->Value.pPtr;
             if (!binding)
                 return !requireBinding;
             value.acquire(binding);
         }
         return ok;
     }
-    __forceinline void SetAt(const BSFixedString& key, const BindingPtr& value) {
+    __forceinline void SetAt(const BSFixedString& key, const BSTSmartPointer& value) {
         unsigned hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned __int64>(key.pData), 0);
         const unsigned savedHash = hash;
@@ -1620,27 +1620,27 @@ struct BindingKernel {
             BSTScatterTableBase_Rehash_hkbAnimationBindingWithTriggers(this);
     }
 };
-extern BindingEntry *BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers(BindingKernel *self, BindingEntry *apTable);
+extern BSTScatterTableEntry *BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers(BindingKernel *self, BSTScatterTableEntry *apTable);
 extern BSFixedString *BSFixedString_ctor_2(BSFixedString *self, const BSFixedString& aRhs);
 
 // @f4-second-body 0x141712c50
-BindingEntry *BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(BindingEntry *self, BindingEntry *apNext, const BSFixedString& aKey, const BindingPtr& aValue) {
-    BSFixedString_ctor_2(&self->key, aKey);  // Q14: direct copy-ctor call avoids placement-new null test
-    self->value.ptr = aValue.ptr;
-    if (aValue.ptr)
-        aValue.ptr->addReference();
-    self->next = apNext;
+BSTScatterTableEntry *BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(BSTScatterTableEntry *self, BSTScatterTableEntry *apNext, const BSFixedString& aKey, const BSTSmartPointer& aValue) {
+    BSFixedString_ctor_2(&self->Key, aKey);  // Q14: direct copy-ctor call avoids placement-new null test
+    self->Value.pPtr = aValue.pPtr;
+    if (aValue.pPtr)
+        aValue.pPtr->addReference();
+    self->pNext = apNext;
     return self;
 }
 
 // @f4-second-body 0x1416f9220
-const BindingPtr& BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(BindingPtr *self, const BindingPtr& aRhs) {
-    hkbAnimationBindingWithTriggers *rhs = aRhs.ptr;
-    hkbAnimationBindingWithTriggers *old = self->ptr;
+const BSTSmartPointer& BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(BSTSmartPointer *self, const BSTSmartPointer& aRhs) {
+    hkbAnimationBindingWithTriggers *rhs = aRhs.pPtr;
+    hkbAnimationBindingWithTriggers *old = self->pPtr;
     if (rhs != old) {
         if (rhs)
             rhs->addReference();
-        self->ptr = rhs;
+        self->pPtr = rhs;
         if (old)
             old->removeReference();
     }
@@ -1648,41 +1648,41 @@ const BindingPtr& BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(B
 }
 
 // @f4-second-body 0x141712710
-bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(BindingKernel *self, BindingEntry *apTable, unsigned auiHashValue,
-                   const BSFixedString& aKey, const BindingPtr& aValue,
+bool BSTScatterTableKernel_SetAt_BSSubBehaviorGraphSingleton(BindingKernel *self, BSTScatterTableEntry *apTable, unsigned auiHashValue,
+                   const BSFixedString& aKey, const BSTSmartPointer& aValue,
                    NoOpPreviousValueFunctor& arPreviousValueHandler) {
     (void)arPreviousValueHandler;
     bool result = false;
     if (apTable) {
-        BindingEntry *slot = &apTable[(self->uiSize - 1) & size_t(auiHashValue)];
-        if (!slot->next) {
+        BSTScatterTableEntry *slot = &apTable[(self->uiSize - 1) & size_t(auiHashValue)];
+        if (!slot->pNext) {
             BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(slot, self->pSentinel, aKey, aValue);
             --self->uiFree;
             result = true;
         } else {
-            BindingEntry *current = slot;
+            BSTScatterTableEntry *current = slot;
             do {
-                if (current->key.pData == aKey.pData) {
-                    BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(&current->value, aValue);
+                if (current->Key.pData == aKey.pData) {
+                    BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(&current->Value, aValue);
                     result = true;
                     break;
                 }
-                current = current->next;
+                current = current->pNext;
             } while (current != self->pSentinel);
             if (!result) {
-                BindingEntry *available = BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers(self, apTable);
+                BSTScatterTableEntry *available = BSTScatterTableKernel_GetNewEntry_hkbAnimationBindingWithTriggers(self, apTable);
                 if (available) {
                     unsigned hash;
-                    BSCRC32::GenerateCRC(hash, reinterpret_cast<size_t>(slot->key.pData), 0);
-                    BindingEntry *head = &apTable[(self->uiSize - 1) & size_t(hash)];
+                    BSCRC32::GenerateCRC(hash, reinterpret_cast<size_t>(slot->Key.pData), 0);
+                    BSTScatterTableEntry *head = &apTable[(self->uiSize - 1) & size_t(hash)];
                     if (slot == head) {
-                        BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(available, slot->next, aKey, aValue);
-                        slot->next = available;
+                        BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(available, slot->pNext, aKey, aValue);
+                        slot->pNext = available;
                     } else {
-                        while (head->next != slot)
-                            head = head->next;
-                        memcpy_s(available, sizeof(BindingEntry), slot, sizeof(BindingEntry));
-                        head->next = available;
+                        while (head->pNext != slot)
+                            head = head->pNext;
+                        memcpy_s(available, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
+                        head->pNext = available;
                         BSTScatterTableEntry_ctor_hkbAnimationBindingWithTriggers(slot, self->pSentinel, aKey, aValue);
                     }
                     result = true;
@@ -1763,7 +1763,7 @@ BSContainer::ForEachResult LoadAppropriateDataFunctor::operator()(const BSFixedS
             hkbAnimationBindingWithTriggers *raw = new hkbAnimationBindingWithTriggers;
             spbwt.acquire(raw);
             binding.setAndDontIncrementRefCount(raw);  // Q14: dead old-ref check after acquire aligns +0x0280
-            spbwt.ptr->m_binding = pbinding;
+            spbwt.pPtr->m_binding = pbinding;
             pData->SharedData.AnimationBindingMap.kernel.SetAt(animationNameMapLookup, spbwt);
         }
     } else {
@@ -1785,7 +1785,7 @@ BSContainer::ForEachResult LoadAppropriateDataFunctor::operator()(const BSFixedS
                     GetAnimationFilenameFromPath(animation, animationFileWithExtension, mapNameLookup);
                     ScopedBindingPtr spbwt;
                     // A present key with a null value already has a pending request.
-                    BindingPtr empty;
+                    BSTSmartPointer empty;
                     if (!pData->SharedData.AnimationBindingMap.kernel.GetAt(mapNameLookup, spbwt)) {
                         pData->SharedData.AnimationBindingMap.kernel.SetAt(mapNameLookup, empty);
                         bool queued = false;
@@ -1975,11 +1975,11 @@ public:
 };
 
 
-struct NameToIDEntry
+struct BSTScatterTableEntry_BSFixedString_int
 {
-    BSFixedString key;
-    int value;
-    NameToIDEntry* pNext;
+    BSFixedString Key;
+    int Value;
+    BSTScatterTableEntry_BSFixedString_int* pNext;
 };
 
 // Q14: the name-to-index scatter table with its inline insert loop and kernel entry points
@@ -1993,10 +1993,10 @@ public:
         return uiCRC;
     }
 
-    bool BSTScatterTableKernel_SetAt_BSFixedString_int_NoOpPreviousValueFunctor(NameToIDEntry* apEntries, unsigned int auiHash, const BSFixedString& arKey, const int& arValue,
+    bool BSTScatterTableKernel_SetAt_BSFixedString_int_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_int* apEntries, unsigned int auiHash, const BSFixedString& arKey, const int& arValue,
         NoOpPreviousValueFunctor& arFunctor);
     void BSTScatterTableBase_Rehash_BSFixedString_int();
-    NameToIDEntry* GetNewEntry(NameToIDEntry* apIdeal);
+    BSTScatterTableEntry_BSFixedString_int* GetNewEntry(BSTScatterTableEntry_BSFixedString_int* apIdeal);
 
     __forceinline void Insert(const BSFixedString& arKey, const int& arValue)
     {
@@ -2010,57 +2010,57 @@ public:
     unsigned int uiCapacity;
     unsigned int uiFree;
     unsigned int uiGood;
-    NameToIDEntry* pSentinel;
+    BSTScatterTableEntry_BSFixedString_int* pSentinel;
     unsigned __int64 uiAllocatorPad;
-    NameToIDEntry* pEntries;
+    BSTScatterTableEntry_BSFixedString_int* pEntries;
 };
 
 // Q14: same-unit body of the table's insert (the kernel's SetAt): it only reads the key and the value it is given
-bool NameToIDTable::BSTScatterTableKernel_SetAt_BSFixedString_int_NoOpPreviousValueFunctor(NameToIDEntry* apEntries, unsigned int auiHash, const BSFixedString& arKey,
+bool NameToIDTable::BSTScatterTableKernel_SetAt_BSFixedString_int_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_int* apEntries, unsigned int auiHash, const BSFixedString& arKey,
     const int& arValue, NoOpPreviousValueFunctor&)
 {
     if (!apEntries)
         return false;
-    NameToIDEntry* pIdeal = &apEntries[auiHash & (uiCapacity - 1)];
+    BSTScatterTableEntry_BSFixedString_int* pIdeal = &apEntries[auiHash & (uiCapacity - 1)];
     if (!pIdeal->pNext)
     {
-        NameToIDEntry* pEnd = pSentinel;
-        new (&pIdeal->key) BSFixedString(arKey);
-        pIdeal->value = arValue;
+        BSTScatterTableEntry_BSFixedString_int* pEnd = pSentinel;
+        new (&pIdeal->Key) BSFixedString(arKey);
+        pIdeal->Value = arValue;
         pIdeal->pNext = pEnd;
         --uiFree;
         return true;
     }
-    for (NameToIDEntry* pEntry = pIdeal; pEntry != pSentinel; pEntry = pEntry->pNext)
+    for (BSTScatterTableEntry_BSFixedString_int* pEntry = pIdeal; pEntry != pSentinel; pEntry = pEntry->pNext)
     {
-        if (pEntry->key.pData == arKey.pData)
+        if (pEntry->Key.pData == arKey.pData)
         {
-            pEntry->value = arValue;
+            pEntry->Value = arValue;
             return true;
         }
     }
-    NameToIDEntry* pFree = GetNewEntry(pIdeal);
+    BSTScatterTableEntry_BSFixedString_int* pFree = GetNewEntry(pIdeal);
     if (!pFree)
         return false;
-    NameToIDEntry* pHome = &apEntries[Hash(pIdeal->key) & (uiCapacity - 1)];
+    BSTScatterTableEntry_BSFixedString_int* pHome = &apEntries[Hash(pIdeal->Key) & (uiCapacity - 1)];
     if (pHome == pIdeal)
     {
-        NameToIDEntry* pNext = pIdeal->pNext;
-        new (&pFree->key) BSFixedString(arKey);
-        pFree->value = arValue;
+        BSTScatterTableEntry_BSFixedString_int* pNext = pIdeal->pNext;
+        new (&pFree->Key) BSFixedString(arKey);
+        pFree->Value = arValue;
         pFree->pNext = pNext;
         pIdeal->pNext = pFree;
     }
     else
     {
-        NameToIDEntry* pPrev = pHome;
+        BSTScatterTableEntry_BSFixedString_int* pPrev = pHome;
         while (pPrev->pNext != pIdeal)
             pPrev = pPrev->pNext;
-        memcpy(pFree, pIdeal, sizeof(NameToIDEntry));
+        memcpy(pFree, pIdeal, sizeof(BSTScatterTableEntry_BSFixedString_int));
         pPrev->pNext = pFree;
-        NameToIDEntry* pEnd = pSentinel;
-        new (&pIdeal->key) BSFixedString(arKey);
-        pIdeal->value = arValue;
+        BSTScatterTableEntry_BSFixedString_int* pEnd = pSentinel;
+        new (&pIdeal->Key) BSFixedString(arKey);
+        pIdeal->Value = arValue;
         pIdeal->pNext = pEnd;
     }
     return true;
@@ -2135,9 +2135,9 @@ public:
     unsigned __int64 unk00;
     unsigned __int64 unk08;
     unsigned __int64 unk10;
-    unsigned __int64 unk18;
+    unsigned __int64 pTerminator;
     unsigned __int64 unk20;
-    unsigned __int64 unk28;
+    unsigned __int64 pTable;
 };
 
 struct LoadedBehavior
@@ -2146,12 +2146,12 @@ struct LoadedBehavior
 };
 
 // Q14: the small array with one inline element
-class LoadedBehaviorArray
+class BSTSmallArray_LoadedBehavior_1
 {
 public:
     LoadedBehavior* QBuffer() { return uiUsingInternalBuffer ? reinterpret_cast<LoadedBehavior*>(Buffer.InternalA) : Buffer.pExternal; }
     LoadedBehavior& operator[](unsigned int auiIndex) { return QBuffer()[auiIndex]; }
-    unsigned int GetSize() const { return uiSize; }
+    unsigned int GetSize() const { return iSize; }
 
     unsigned int uiAllocSize : 31;
     unsigned int uiUsingInternalBuffer : 1;
@@ -2160,14 +2160,14 @@ public:
         unsigned char InternalA[8];
         LoadedBehavior* pExternal;
     } Buffer;
-    unsigned int uiSize;
+    unsigned int iSize;
 };
 
 
 class AnimationSpeedInformation;
 
-void UniqueBehaviorServer_GetUniqueBehaviors(LoadedBehaviorArray& arBehaviors);   // UniqueBehaviorServer::GetUniqueBehaviors
-void BShkbUtils_LinkSubBehavior(hkbBehaviorGraph& arGraph, const LoadedBehaviorArray& arBehaviors, unsigned char aucID);   // BShkbUtils::LinkSubBehavior
+void UniqueBehaviorServer_GetUniqueBehaviors(BSTSmallArray_LoadedBehavior_1& arBehaviors);   // UniqueBehaviorServer::GetUniqueBehaviors
+void BShkbUtils_LinkSubBehavior(hkbBehaviorGraph& arGraph, const BSTSmallArray_LoadedBehavior_1& arBehaviors, unsigned char aucID);   // BShkbUtils::LinkSubBehavior
 const AnimationSpeedInformation* AnimationSpeedInformationSingleton_GetSpeedInformationForSubgraph(const SubgraphIdentifier& arID);   // GetSpeedInformationForSubgraph
 void AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(hkbBehaviorGraph& arGraph, const AnimationSpeedInformation& arInfo);   // SetupGraphForSpeedInformation
 void BShkbUtils_SetupStateMachineTemplateMap(hkbBehaviorGraph& arNode, StateMachineTemplateMap& arMap);   // BShkbUtils::SetupStateMachineTemplateMap
@@ -2177,11 +2177,11 @@ void BShkbUtils_ConvertAnimationAnnotations(const NameToIDMap& arEventMap, hkbAn
 struct SharedBehaviorGraphData
 {
     AnimationMap AnimationBindingMap;                                    // 00
-    NameToIDMap EventNameToIDMap;                                        // 30
-    NameToIDMap VariableNameToIDMap;                                     // 60
-    NameToIDMap CharacterPropertyNameToIDMap;                            // 90
-    hkbBehaviorGraph* pRootGraph;                                        // c0
-    LoadedBehaviorArray LoadedSubBehaviors;                              // c8
+    NameToIDMap mNameToEventID;                                        // 30
+    NameToIDMap mNameToVariableID;                                     // 60
+    NameToIDMap mNameToCharacterPropertyID;                            // 90
+    hkbBehaviorGraph* pRootSubGraph;                                        // c0
+    BSTSmallArray_LoadedBehavior_1 LoadedSubBehaviorA;                              // c8
     StateMachineTemplateMap StateMachineTemplates;                       // e0
     BSTSmartPointer<hkbBehaviorGraph::GlobalTransitionData> spGlobalTransitionData;   // 110
 };
@@ -2201,15 +2201,15 @@ public:
     unsigned __int64 unk38;
     SharedBehaviorGraphData SharedData;            // 40
     void* spSubBehaviorHandles;                    // 158
-    void* LoadedBehaviorFileData;                  // 160
-    unsigned int uiLoadedBehaviorFileCapacity;     // 168
+    void* LoadedBehaviorFileA_pBuffer;                  // 160
+    unsigned int LoadedBehaviorFileA_iAllocSize;     // 168
     unsigned int uiLoadedBehaviorFilePad;          // 16c
-    unsigned int uiLoadedBehaviorFileCount;        // 170
+    unsigned int LoadedBehaviorFileA_iSize;        // 170
     unsigned int uiLoadedBehaviorFilePad2;         // 174
-    void* AnimationPathData;                       // 178
-    unsigned int uiAnimationPathCapacity;          // 180
+    void* AnimationPathA_pBuffer;                       // 178
+    unsigned int AnimationPathA_iAllocSize;          // 180
     unsigned int uiAnimationPathPad;               // 184
-    unsigned int uiAnimationPathCount;             // 188
+    unsigned int AnimationPathA_iSize;             // 188
     unsigned int uiAnimationPathPad2;              // 18c
     const BSFixedString GraphNameC;                // 190
     const SubgraphIdentifier IdentifierC;          // 198
@@ -2222,38 +2222,38 @@ public:
 // src: PC_PDB_2019 0x1417160e0
 void BSSubBehaviorGraphSingletonData::OnLoadFinished()
 {
-    UniqueBehaviorServer_GetUniqueBehaviors(SharedData.LoadedSubBehaviors);
-    if (SharedData.LoadedSubBehaviors.GetSize() > 0)
-        SharedData.pRootGraph = SharedData.LoadedSubBehaviors[0].pGraph;
+    UniqueBehaviorServer_GetUniqueBehaviors(SharedData.LoadedSubBehaviorA);
+    if (SharedData.LoadedSubBehaviorA.GetSize() > 0)
+        SharedData.pRootSubGraph = SharedData.LoadedSubBehaviorA[0].pGraph;
 
-    if (SharedData.pRootGraph)
+    if (SharedData.pRootSubGraph)
     {
-        for (unsigned int i = 0; i < SharedData.LoadedSubBehaviors.GetSize(); ++i)
+        for (unsigned int i = 0; i < SharedData.LoadedSubBehaviorA.GetSize(); ++i)
         {
-            if (SharedData.LoadedSubBehaviors[i].pGraph)
-                SharedData.LoadedSubBehaviors[i].pGraph->m_userData = (hkUlong)SharedData.pRootGraph;
+            if (SharedData.LoadedSubBehaviorA[i].pGraph)
+                SharedData.LoadedSubBehaviorA[i].pGraph->m_userData = (hkUlong)SharedData.pRootSubGraph;
         }
-        BShkbUtils_LinkSubBehavior(*SharedData.pRootGraph, SharedData.LoadedSubBehaviors, ucID);
+        BShkbUtils_LinkSubBehavior(*SharedData.pRootSubGraph, SharedData.LoadedSubBehaviorA, ucID);
 
         const AnimationSpeedInformation* pspeedInfo = AnimationSpeedInformationSingleton_GetSpeedInformationForSubgraph(IdentifierC);
         if (pspeedInfo)
-            AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(*SharedData.pRootGraph, *pspeedInfo);
+            AnimationSpeedInformationUtils_SetupGraphForSpeedInformation(*SharedData.pRootSubGraph, *pspeedInfo);
 
         hkbBehaviorGraphStringData* pStringData =
-            SharedData.pRootGraph->m_data ? SharedData.pRootGraph->m_data->m_stringData.val() : 0;
+            SharedData.pRootSubGraph->m_data ? SharedData.pRootSubGraph->m_data->m_stringData.val() : 0;
 
         for (int iEvent = 0; pStringData && iEvent < pStringData->m_eventNames.getSize(); ++iEvent)
-            SharedData.EventNameToIDMap.kTable.Insert(BSFixedString(pStringData->m_eventNames[iEvent].cString()), iEvent);
+            SharedData.mNameToEventID.kTable.Insert(BSFixedString(pStringData->m_eventNames[iEvent].cString()), iEvent);
         for (int iVariable = 0; pStringData && iVariable < pStringData->m_variableNames.getSize(); ++iVariable)
-            SharedData.VariableNameToIDMap.kTable.Insert(BSFixedString(pStringData->m_variableNames[iVariable].cString()), iVariable);
+            SharedData.mNameToVariableID.kTable.Insert(BSFixedString(pStringData->m_variableNames[iVariable].cString()), iVariable);
         for (int iProperty = 0; pStringData && iProperty < pStringData->m_characterPropertyNames.getSize(); ++iProperty)
-            SharedData.CharacterPropertyNameToIDMap.kTable.Insert(
+            SharedData.mNameToCharacterPropertyID.kTable.Insert(
                 BSFixedString(pStringData->m_characterPropertyNames[iProperty].cString()), iProperty);
 
-        BShkbUtils_SetupStateMachineTemplateMap(*SharedData.pRootGraph, SharedData.StateMachineTemplates);
-        SharedData.pRootGraph->initializeGlobalTransitionData();
-        SharedData.spGlobalTransitionData = SharedData.pRootGraph->m_globalTransitionData;
-        SharedData.pRootGraph->setGlobalTransitionData(0);
+        BShkbUtils_SetupStateMachineTemplateMap(*SharedData.pRootSubGraph, SharedData.StateMachineTemplates);
+        SharedData.pRootSubGraph->initializeGlobalTransitionData();
+        SharedData.spGlobalTransitionData = SharedData.pRootSubGraph->m_globalTransitionData;
+        SharedData.pRootSubGraph->setGlobalTransitionData(0);
     }
 
     BSFixedString animationName;
@@ -2270,8 +2270,8 @@ void BSSubBehaviorGraphSingletonData::OnLoadFinished()
         if (spBinding)
         {
             // Q14: the empty-name literal (not hoisted out of the loop)
-            const char* pGraphName = SharedData.pRootGraph ? SharedData.pRootGraph->getName() : "";
-            BShkbUtils_ConvertAnimationAnnotations(SharedData.EventNameToIDMap, *spBinding, animationName.QString(), pGraphName);
+            const char* pGraphName = SharedData.pRootSubGraph ? SharedData.pRootSubGraph->getName() : "";
+            BShkbUtils_ConvertAnimationAnnotations(SharedData.mNameToEventID, *spBinding, animationName.QString(), pGraphName);
         }
     }
     bFinishedLoading = true;
@@ -2316,47 +2316,47 @@ template <class T, uint32_t PAGE_SIZE = 256>
 class BSTObjectArena : public BSTObjectArenaHeapAlloc {
 public:
     struct Page {
-        T aData[PAGE_SIZE];
+        T cBuffer[PAGE_SIZE];
         Page* pNext;
     };
 
-    Page* pFirstPage;
-    Page** ppLastPageNext;
-    Page* pLastPage;
-    uint64_t unk18;
-    T* pEnd;
-    T* pCur;
-    uint32_t uiCount;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    uint64_t pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 
     __forceinline void PopFront() {
-        pCur->~T();
-        Page* pPage = pFirstPage;
-        pCur++;
-        if (pCur >= &pPage->aData[PAGE_SIZE]) {
+        pCurrHeadPos->~T();
+        Page* pPage = pHead;
+        pCurrHeadPos++;
+        if (pCurrHeadPos >= &pPage->cBuffer[PAGE_SIZE]) {
             Page* pNext = pPage->pNext;
-            if (pPage == pLastPage) {
-                pEnd = 0;
-                pCur = 0;
-                ppLastPageNext = &pFirstPage;
-                pLastPage = 0;
+            if (pPage == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                pCur = pNext->aData;
+                pCurrHeadPos = pNext->cBuffer;
             }
             Deallocate(pPage);
-            pFirstPage = pNext;
+            pHead = pNext;
         }
-        --uiCount;
+        --Size;
     }
 };
 
 template <class T, uint32_t N>
 class QueueWithOverflow {
 public:
-    uint8_t m_aStorage[(sizeof(T) * N + 0x7f) & ~0x7f];
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kQueue;
-    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> m_kFree;
-    BSSpinLock m_kLock;
-    BSTObjectArena<T, 256> m_kOverflow;
+    uint8_t ItemQueue_ObjectA[(sizeof(T) * N + 0x7f) & ~0x7f];
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<T, N * 2, 0> ItemQueue_Free;
+    BSSpinLock OverflowLock;
+    BSTObjectArena<T, 256> OverflowA;
 
     bool Pop(T& arOut);
 };
@@ -2425,17 +2425,17 @@ template <>
 bool TargetQueue::Pop(NiPointer<BSSubBehaviorGraphSingletonData>& arItem)
 {
     bool bPopped = false;
-    NiPointer<BSSubBehaviorGraphSingletonData>* pItem = m_kQueue.Next();
+    NiPointer<BSSubBehaviorGraphSingletonData>* pItem = ItemQueue_Queued.Next();
     if (pItem) {
         arItem = *pItem;
         *pItem = 0;
-        m_kFree.Add(pItem);
+        ItemQueue_Free.Add(pItem);
         bPopped = true;
     } else {
-        BSAutoLock<BSSpinLock> lock(m_kLock);
-        if (m_kOverflow.uiCount != 0) {
-            arItem = *m_kOverflow.pCur;
-            m_kOverflow.PopFront();
+        BSAutoLock<BSSpinLock> lock(OverflowLock);
+        if (OverflowA.Size != 0) {
+            arItem = *OverflowA.pCurrHeadPos;
+            OverflowA.PopFront();
             bPopped = true;
         }
     }
@@ -2560,27 +2560,27 @@ struct BSTSmartPointerGamebryoRefCount {
 template <class T, class RefManager = BSTSmartPointerGamebryoRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        T* p = pObject;
+        T* p = pPtr;
         if (p)
             RefManager::Release(p);
     }
     BSTSmartPointer& operator=(T* apRhs) {
-        if (apRhs != pObject) {
-            T* pOld = pObject;
+        if (apRhs != pPtr) {
+            T* pOld = pPtr;
             if (apRhs)
                 RefManager::Acquire(apRhs);
-            pObject = apRhs;
+            pPtr = apRhs;
             if (pOld)
                 RefManager::Release(pOld);
         }
         return *this;
     }
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 
@@ -2602,23 +2602,23 @@ public:
     BSAutoQueuedResourceCollection(IO_TASK_PRIORITY aePriority, QueuedFile* apParent)
         : pParent(apParent), ePriority(aePriority) {}
     virtual ~BSAutoQueuedResourceCollection() {
-        if (spQueue)
-            spQueue->QueueMe();
+        if (spCollection)
+            spCollection->QueueMe();
     }
     const BSTSmartPointer<T>& operator->();
 
-    BSTSmartPointer<T> spQueue;
+    BSTSmartPointer<T> spCollection;
     QueuedFile* pParent;
     IO_TASK_PRIORITY ePriority;
 };
 
 template <class T>
 inline const BSTSmartPointer<T>& BSAutoQueuedResourceCollection<T>::operator->() {
-    if (!spQueue) {
+    if (!spCollection) {
         void* pMemory = MemoryManager::GetSingleton().Allocate(sizeof(T), 0, false);
-        spQueue = pMemory ? new (pMemory) T(ePriority, pParent) : 0;
+        spCollection = pMemory ? new (pMemory) T(ePriority, pParent) : 0;
     }
-    return spQueue;
+    return spCollection;
 }
 
 
@@ -2626,7 +2626,7 @@ template <class T, class Allocator, uint32_t N>
 class BSTObjectArena : public Allocator {
 public:
     struct Page {
-        char aData[N * sizeof(T)];
+        char cBuffer[N * sizeof(T)];
         Page* pNext;
     };
 
@@ -2637,10 +2637,10 @@ public:
         bool operator!=(const const_iterator& aRhs) const { return pCurr != aRhs.pCurr; }
         const_iterator& operator++() {
             ++pCurr;
-            if ((char*)pCurr >= pPage->aData + sizeof(pPage->aData)) {
+            if ((char*)pCurr >= pPage->cBuffer + sizeof(pPage->cBuffer)) {
                 pPage = pPage->pNext;
                 if (pPage)
-                    pCurr = (T*)pPage->aData;
+                    pCurr = (T*)pPage->cBuffer;
             }
             return *this;
         }
@@ -2651,8 +2651,8 @@ public:
 
     char* GetAddPos() const {
         char* pPos = pCurrAddPos;
-        if (pCurr && pPos >= pCurr->aData + sizeof(pCurr->aData) && pCurr->pNext)
-            pPos = pCurr->pNext->aData;
+        if (pCurr && pPos >= pCurr->cBuffer + sizeof(pCurr->cBuffer) && pCurr->pNext)
+            pPos = pCurr->pNext->cBuffer;
         return pPos;
     }
     const_iterator begin() const {

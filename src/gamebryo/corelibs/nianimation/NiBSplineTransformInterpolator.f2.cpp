@@ -14,7 +14,7 @@ struct NiPoint3
 };
 struct NiQuaternion
 {
-    float w, x, y, z;
+    float m_fW, m_fX, m_fY, m_fZ;
     NiQuaternion(float a, float b, float c, float d)
     {
         NiQuaternion_ctor(a, b, c, d);
@@ -24,13 +24,13 @@ struct NiQuaternion
 };
 struct NiQuatTransform
 {
-    NiPoint3 translation;
-    NiQuaternion rotation;
-    float scale;
+    NiPoint3 m_kTranslate;
+    NiQuaternion m_kRotate;
+    float m_fScale;
     bool Valid() const
     {
-        return scale != -3.4028234663852886e+38f || rotation.x != -3.4028234663852886e+38f ||
-               translation.x != -3.4028234663852886e+38f;
+        return m_fScale != -3.4028234663852886e+38f || m_kRotate.m_fX != -3.4028234663852886e+38f ||
+               m_kTranslate.x != -3.4028234663852886e+38f;
     }
 };
 struct NiBSplineData
@@ -40,24 +40,24 @@ struct NiBSplineData
 struct NiBSplineTransformInterpolator
 {
     unsigned char prefix[0x10];
-    float lastTime, reserved, startTime, endTime;
-    NiBSplineData* data;
-    NiBSplineBasisData* basis;
-    NiQuatTransform transform;
-    unsigned translationHandle, rotationHandle, scaleHandle;
+    float m_fLastTime, reserved, m_fStartTime, m_fEndTime;
+    NiBSplineData* m_spData;
+    NiBSplineBasisData* m_spBasisData;
+    NiQuatTransform m_kTransformValue;
+    unsigned m_kTransCPHandle, m_kRotCPHandle, m_kScaleCPHandle;
     bool NiBSplineTransformInterpolator_Update_NiQuatTransform(float, void*, NiQuatTransform&);
 };
 bool NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_Update_NiQuatTransform(float fTime, void*, NiQuatTransform& kValue)
 
 {
 
-    if (lastTime == fTime)
+    if (m_fLastTime == fTime)
 
     {
 
-        kValue = transform;
+        kValue = m_kTransformValue;
 
-        if (!transform.Valid())
+        if (!m_kTransformValue.Valid())
 
             return false;
 
@@ -65,51 +65,51 @@ bool NiBSplineTransformInterpolator::NiBSplineTransformInterpolator_Update_NiQua
 
     }
 
-    float ratio = (fTime - startTime) / (endTime - startTime);
+    float ratio = (fTime - m_fStartTime) / (m_fEndTime - m_fStartTime);
 
     float afValues[4];
 
-    if (translationHandle != 0xffff)
+    if (m_kTransCPHandle != 0xffff)
 
     {
 
-        data->NiBSplineData_GetValueDegree3(ratio, afValues, 3, basis, translationHandle);
+        m_spData->NiBSplineData_GetValueDegree3(ratio, afValues, 3, m_spBasisData, m_kTransCPHandle);
 
-        transform.translation = NiPoint3(afValues[0], afValues[1], afValues[2]);
+        m_kTransformValue.m_kTranslate = NiPoint3(afValues[0], afValues[1], afValues[2]);
 
     }
 
-    if (rotationHandle != 0xffff)
+    if (m_kRotCPHandle != 0xffff)
 
     {
 
-        data->NiBSplineData_GetValueDegree3(ratio, afValues, 4, basis, rotationHandle);
+        m_spData->NiBSplineData_GetValueDegree3(ratio, afValues, 4, m_spBasisData, m_kRotCPHandle);
 
         NiQuaternion kQuat(afValues[0], afValues[1], afValues[2], afValues[3]);
 
         kQuat.NiQuaternion_FastNormalize();
 
-        transform.rotation = kQuat;
+        m_kTransformValue.m_kRotate = kQuat;
 
     }
 
-    if (scaleHandle != 0xffff)
+    if (m_kScaleCPHandle != 0xffff)
 
     {
 
-        data->NiBSplineData_GetValueDegree3(ratio, afValues, 1, basis, scaleHandle);
+        m_spData->NiBSplineData_GetValueDegree3(ratio, afValues, 1, m_spBasisData, m_kScaleCPHandle);
 
-        transform.scale = afValues[0];
+        m_kTransformValue.m_fScale = afValues[0];
 
     }
 
-    kValue = transform;
+    kValue = m_kTransformValue;
 
-    if (!transform.Valid())
+    if (!m_kTransformValue.Valid())
 
         return false;
 
-    lastTime = fTime;
+    m_fLastTime = fTime;
 
     return true;
 
@@ -179,14 +179,14 @@ virtual void IsNiBoolInterpolator();
 virtual void GetActiveTimeRangeImpl();
 virtual void GetChannelCount();
 virtual unsigned GetNumCPs(unsigned short);
- unsigned char reserved[0x28];float x;unsigned char gap[12];float y;unsigned char gap2[8];float z;
+ unsigned char reserved[0x28];float x;unsigned char gap[12];float m_kTransformValue_m_kRotate_m_fX;unsigned char gap2[8];float m_kTransformValue_m_fScale;
  bool NiBSplineTransformInterpolator_GetChannelPosed(unsigned short);
 };
 bool TransformInterpolator::NiBSplineTransformInterpolator_GetChannelPosed(unsigned short usChannel) {
  switch(usChannel){
  case 0:if(GetNumCPs(usChannel)>0)return false;return x != -3.4028234663852886e+38f;
- case 1:if(GetNumCPs(usChannel)>0)return false;return y != -3.4028234663852886e+38f;
- case 2:if(GetNumCPs(usChannel)>0)return false;return z != -3.4028234663852886e+38f;
+ case 1:if(GetNumCPs(usChannel)>0)return false;return m_kTransformValue_m_kRotate_m_fX != -3.4028234663852886e+38f;
+ case 2:if(GetNumCPs(usChannel)>0)return false;return m_kTransformValue_m_fScale != -3.4028234663852886e+38f;
  default:return false;
  }
 }

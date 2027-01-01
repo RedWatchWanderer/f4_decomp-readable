@@ -43,7 +43,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
-  TESObjectCELL *parentCell;
+  TESObjectCELL *pParentCell;
   OBJ_REFR data;
   ObjectRefHandle GetHandle();
   TESWorldSpace *GetWorldSpace() const
@@ -211,7 +211,7 @@ NiPoint3 FleePackage::CalculateFleePointInterior(Actor *apActor,
       hTeleportDoor.iBits = 0;
       if (abusedoor && TESObjectREFR_GetRefPersists(apActor))
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(
-            apActor->parentCell, apActor->data.Location, 4000.f,
+            apActor->pParentCell, apActor->data.Location, 4000.f,
             apActor->data.Location, 4000.f, EvaluateReferenceforTeleportDoor,
             reinterpret_cast<__int64>(apActor));
       pcombatActor = 0;
@@ -240,7 +240,7 @@ NiPoint3 FleePackage::CalculateFleePointInterior(Actor *apActor,
         }
         fleepoint = origin + distance * direction;
         NiPoint3 probe = fleepoint;
-        TESObjectCELL *pCell = apActor->parentCell;
+        TESObjectCELL *pCell = apActor->pParentCell;
         Pathing *pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
         TESWorldSpace *world = apActor->GetWorldSpace();
         pathing->FindPointOnNavMesh(world, pCell, probe, 200.f, &fleepoint);
@@ -314,8 +314,8 @@ struct Reference {
   char form[0x20];
   RefObject handle;
   char referenceData[0xb8 - 0x30];
-  void *cell;
-  char transform[0x10];
+  void *pParentCell;
+  char data_Angle[0x10];
   NiPoint3 position;
   bool TESObjectREFR_GetRefPersists();
   const NiPoint3 &TESObjectREFR_GetLinkedDoorTeleportPosition();
@@ -347,7 +347,7 @@ NiPoint3 FleePackage::FleePackage_CalculateFleePointExterior(Reference *apActor,
   if (bEvaluatePoint == 1) {
     pcombatActor_FleePackage = aptarget;
     if (abusedoor && apActor->TESObjectREFR_GetRefPersists())
-      TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apActor->cell, apActor->position, 4000.0f,
+      TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apActor->pParentCell, apActor->position, 4000.0f,
                     apActor->position, 4000.0f, FleePackage_EvaluateReferenceforTeleportDoor, apActor);
     pcombatActor_FleePackage = 0;
     if (spstaticTeleportDoor_FleePackage) {
@@ -371,7 +371,7 @@ NiPoint3 FleePackage::FleePackage_CalculateFleePointExterior(Reference *apActor,
       direction.unitize();
       result = direction * weight + actloc;
       NiPoint3 fleepoint = result;
-      void *cell = apActor->cell;
+      void *cell = apActor->pParentCell;
       void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
       void *world = apActor->TESObjectREFR_GetWorldSpace();
       Pathing_FindPointOnNavMesh(manager, world, cell, fleepoint, 200.0f, result);
@@ -399,13 +399,13 @@ namespace ns_FleePackage_lambda_41e3272f_operator_call {
 // The remove-reference callback used by FleePackage's target pruning.
 // src: PDB 1.10.155 - <lambda_41e3272f1f56f0340fab86ef8250fa28>::operator()
 
-struct BSPointerHandleY {
+struct BSPointerHandle_TESObjectREFR {
     unsigned int iBits;
 };
 
-struct BSHandleRefObjectY {
+struct BSHandleRefObject {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct TESObjectREFR {
@@ -413,45 +413,45 @@ struct TESObjectREFR {
     char pad08[8];
     unsigned int iFormFlags;
     char pad14[12];
-    BSHandleRefObjectY handleRef;
+    BSHandleRefObject handleRef;
 };
 
 struct PackageTargetY {
     unsigned int iBits;
 };
 
-struct FleeTargetHolderY {
+struct FleePackage {
     char pad00[0x40];
-    PackageTargetY* target;
+    PackageTargetY* pPackTarg;
     char pad48[0xf4 - 0x48];
-    unsigned int removedHandle;
+    unsigned int hRefFleeTo;
 };
 
 struct FleeContextY {
-    TESObjectREFR** targetRef;
-    float* bestDistance;
-    unsigned int* bestHandle;
-    FleeTargetHolderY* holder;
-    unsigned char* wasRemoved;
-    unsigned int* targetHandle;
+    TESObjectREFR** spfromref;
+    float* fdistSq;
+    unsigned int* ahReturn;
+    FleePackage* __this;
+    unsigned char* bchangeTarget;
+    unsigned int* ahRef;
 };
 
-struct SmartPointerY {
+struct BSPointerHandleSmartPointer {
     TESObjectREFR* m_pObject;
 };
 
 extern "C" {
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandleY* handle, SmartPointerY* out);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR* handle, BSPointerHandleSmartPointer* out);
 float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR* source, TESObjectREFR* target, bool a3, bool a4, bool a5);
-BSPointerHandleY* PackageTarget_GetTargReference(PackageTargetY* target, BSPointerHandleY* out);
+BSPointerHandle_TESObjectREFR* PackageTarget_GetTargReference(PackageTargetY* target, BSPointerHandle_TESObjectREFR* out);
 }
 
 typedef bool (__fastcall* IsDeadFn)(TESObjectREFR*, bool);
-typedef void (__fastcall* DeleteThisFn)(BSHandleRefObjectY*);
+typedef void (__fastcall* DeleteThisFn)(BSHandleRefObject*);
 
-extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, const BSPointerHandleY* href, unsigned char* abRemove)
+extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, const BSPointerHandle_TESObjectREFR* href, unsigned char* abRemove)
 {
-    SmartPointerY spref;
+    BSPointerHandleSmartPointer spref;
     spref.m_pObject = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(href, &spref);
     TESObjectREFR* object = spref.m_pObject;
@@ -461,32 +461,32 @@ extern "C" __int64 FleePackage_lambda_41e3272f_operator_call(FleeContextY* ctx, 
         && (((unsigned char)(flags >> 0xb) & 1) == 0)
         && !((IsDeadFn)object->vtable[0x600 / 8])(object, false))
     {
-        TESObjectREFR* refTarget = *ctx->targetRef;
+        TESObjectREFR* refTarget = *ctx->spfromref;
         float distance = TESObjectREFR_GetDistanceSqFromReference(object, refTarget, false, false, true);
-        if (*ctx->bestDistance > distance)
+        if (*ctx->fdistSq > distance)
         {
-            *ctx->bestDistance = distance;
-            *ctx->bestHandle = href->iBits;
+            *ctx->fdistSq = distance;
+            *ctx->ahReturn = href->iBits;
         }
     }
     else
     {
-        PackageTargetY* target = ctx->holder->target;
-        BSPointerHandleY targHandle;
+        PackageTargetY* target = ctx->__this->pPackTarg;
+        BSPointerHandle_TESObjectREFR targHandle;
         int matched = (target != nullptr
             && PackageTarget_GetTargReference(target, &targHandle)->iBits == href->iBits) ? 1 : 0;
-        *ctx->wasRemoved |= (unsigned char)matched;
-        FleeTargetHolderY* holder = ctx->holder;
-        unsigned int* targetHandle = ctx->targetHandle;
-        if (*targetHandle == holder->removedHandle)
-            holder->removedHandle = 0;
+        *ctx->bchangeTarget |= (unsigned char)matched;
+        FleePackage* holder = ctx->__this;
+        unsigned int* targetHandle = ctx->ahRef;
+        if (*targetHandle == holder->hRefFleeTo)
+            holder->hRefFleeTo = 0;
         *abRemove = 1;
     }
 
     if (object != nullptr)
     {
-        BSHandleRefObjectY* ref = &object->handleRef;
-        if ((_InterlockedDecrement(&ref->refCount) & 0x3ff) == 0)
+        BSHandleRefObject* ref = &object->handleRef;
+        if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
             ((DeleteThisFn)ref->vtable[1])(ref);
     }
     return BSContainer::Continue;

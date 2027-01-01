@@ -98,14 +98,14 @@ public:
 
 class BSExtraData {
 public:
-    BSExtraData(uint8_t aeType) : pNext(0), usFlags(0), eType(aeType) {}
+    BSExtraData(uint8_t aeType) : pNext(0), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
     static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory);
 
     BSExtraData* pNext;   // 08
     uint16_t usFlags;     // 10
-    uint8_t eType;        // 12
+    uint8_t cEtype;        // 12
 };
 
 class InitActionI;
@@ -163,7 +163,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;

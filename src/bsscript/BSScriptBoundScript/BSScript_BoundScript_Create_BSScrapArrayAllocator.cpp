@@ -37,19 +37,19 @@ class BSTSmartPointer
 public:
     BSTSmartPointer& operator=(T* apObject)
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (apObject != pOld)
         {
             if (apObject)
                 RefManager::Acquire(apObject);
-            pObject = apObject;
+            pPtr = apObject;
             if (pOld)
                 RefManager::Release(pOld);
         }
         return *this;
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSScript

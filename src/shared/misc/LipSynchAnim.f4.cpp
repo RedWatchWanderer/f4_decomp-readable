@@ -24,24 +24,24 @@ struct AutoScrapBuffer {
 void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer* buffer, uint64_t size, uint64_t alignment);
 void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer* buffer);
 
-struct ScratchGuard {
+struct MemoryManager_AutoScrapBuffer {
     AutoScrapBuffer buffer;
 
-    explicit ScratchGuard(uint64_t size, uint64_t alignment)
+    explicit MemoryManager_AutoScrapBuffer(uint64_t size, uint64_t alignment)
     {
         MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, alignment);
     }
 
-    ~ScratchGuard()
+    ~MemoryManager_AutoScrapBuffer()
     {
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 };
 
 struct Header {
-    uint32_t magic;
-    uint32_t dataSize;
-    uint32_t flags;
+    uint32_t iVersion;
+    uint32_t iSize;
+    uint32_t iFlags;
 };
 
 struct LipSynchAnim {
@@ -65,18 +65,18 @@ bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
         uint32_t factor = iNumFrames;
         uint32_t total = 0;
         Header LHead;
-        (&LHead.magic)[0] = 1;
+        (&LHead.iVersion)[0] = 1;
         uint32_t bufferSize = factor * scale * 4 + 13;
         uint32_t flags = abCompress != 0;
         uint32_t compressedSize = bufferSize;
-        LHead.dataSize = bufferSize;
+        LHead.iSize = bufferSize;
         if (abFacegenDefault)
             flags |= 4;
         flags |= 8;
-        LHead.flags = flags;
+        LHead.iFlags = flags;
         uint32_t writtenSize = bufferSize;
 
-        ScratchGuard scrapBuffer(bufferSize, 8);
+        MemoryManager_AutoScrapBuffer scrapBuffer(bufferSize, 8);
         char* buffer = scrapBuffer.buffer.pPtr;
         memset(buffer, 0, bufferSize);
 
@@ -86,8 +86,8 @@ bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
             {
                 if (!LipSynchAnim_Compress(this, buffer, compressedSize))
                 {
-                    LHead.flags &= ~1u;
-                    writtenSize = LHead.dataSize;
+                    LHead.iFlags &= ~1u;
+                    writtenSize = LHead.iSize;
                 }
                 else
                 {
@@ -107,7 +107,7 @@ bool LipSynchAnim::SaveToFile(BSOStream* stream, bool abCompress,
                             i += 2;
                         }
                     }
-                    LHead.dataSize = total + 16;
+                    LHead.iSize = total + 16;
                 }
             }
 
@@ -194,9 +194,9 @@ struct FileID {
 };
 
 struct ID : public FileID {
-    uint32_t dir;
+    uint32_t uiDir;
     ID(uint32_t aFile, uint32_t aExt, uint32_t aDir)
-        : FileID(aFile, aExt), dir(aDir) {}
+        : FileID(aFile, aExt), uiDir(aDir) {}
 };
 
 namespace SDirectory2 {
@@ -277,7 +277,7 @@ LipSynchAnimDB::EntryType* BSResource_REntryCache_Acquire_lambda_a586cead(
     const BSResource::CursorInitializer<LipSynchAnimDB::EntryType>& arInit)
 {
     BSResource::SDirectory2::Cursor* pCursor = arInit.reader.ptr;
-    uint32_t hash = arID.file ^ arID.ext ^ arID.dir;
+    uint32_t hash = arID.file ^ arID.ext ^ arID.uiDir;
     uint32_t bucket = hash & 0x3Fu;
     EntryCache_Lock(apCache);
     LipSynchAnimDB::EntryType* pEntry = EntryCache_FindBucket(apCache, arID, bucket);
@@ -378,12 +378,12 @@ namespace LipSynchAnimDB {
 BSResource::ErrorCode Demand(const BSResource::ID& arID, HandleType& arHandle) {
     BSResource::ErrorCode err = BSResource::kNotExist;
     if (bEnableLipLookup_uValue_str) {
-        BSResource::ID id(arID.file, LipSynchAnimDB_LipID_at_4, arID.dir);
+        BSResource::ID id(arID.file, LipSynchAnimDB_LipID_at_4, arID.uiDir);
         err = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Demand(id, arHandle);
     }
     bool bTryLip = (err == BSResource::kNotExist) ? !LipSynchAnimDB_WavEquivExists(arID) : false;
     if (bTryLip) {
-        BSResource::ID id(arID.file, LipSynchAnimDB_LipVoiceID_uiExt, arID.dir);
+        BSResource::ID id(arID.file, LipSynchAnimDB_LipVoiceID_uiExt, arID.uiDir);
         return BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB->Demand(id, arHandle);
     }
     return err;
@@ -482,7 +482,7 @@ struct EntryDBBaseUtil {
     static bool ReleaseEntryAction(EntryBase* apEntry);
 
     void* pRootLocation;
-    uint32_t uiResourcePriorityBase;
+    uint32_t ResourcePriorityBase;
     bool bAllowDeadLoadSkipping;
 };
 
@@ -667,14 +667,14 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
     uint8_t pad00[0x18];
-    StreamRequest* pNextDead;
+    StreamRequest* pRight; // here a list link: next dead
     uint8_t pad20[0x10];
-    StreamRequest** ppSlot;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -718,13 +718,13 @@ extern void BSResource_Streamer_ScheduleRequest_LipSynchAnim(void* streamer, BSR
 namespace BSResource {
 
 struct Streamer {
-    StreamRequest* aTable[0x80];
+    StreamRequest* pTableA[0x80];
     uint8_t padTable[0x1000];
     uint8_t kQueue[0x1000];
-    LightLock kLock;
+    LightLock SchedProtect;
     uint8_t padLock[0x94];
-    StreamRequest* pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pTombstone;
+    uint32_t TableActive;
 
     bool ConsumeToSchedule(StreamRequest** appDeadHead);
 };
@@ -732,14 +732,14 @@ struct Streamer {
 // Drains pending stream requests from the lockless queue and schedules active entries.
 // src: PC_PDB_2019 0x1401d9d10
 bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
-    AutoLightLock guard(kLock);
+    AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
     for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_LipSynchAnim(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_LipSynchAnim(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {
-            uint32_t state = pEntry->uiState & 0x70000000;
+            uint32_t state = pEntry->Ctrl & 0x70000000;
             if (state != 0x30000000 && state != 0x40000000 && state != 0x50000000) {
                 BSResource_Streamer_ScheduleRequest_LipSynchAnim(this, preq);
                 uint32_t idx = (uint32_t)(((uintptr_t)preq->pEntry >> 4) & 0x7f);
@@ -749,22 +749,22 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
                     if (probes == 0) {
                         break;
                     }
-                    StreamRequest* cur = aTable[idx];
-                    if (!cur || cur == pSentinel) {
+                    StreamRequest* cur = pTableA[idx];
+                    if (!cur || cur == pTombstone) {
                         slot = idx;
                     }
                     idx = (idx * 5 + 1) & 0x7f;
                     --probes;
                 } while (slot == 0x80);
                 bScheduled = true;
-                StreamRequest** ppSlot = &aTable[slot];
-                preq->ppSlot = ppSlot;
+                StreamRequest** ppSlot = &pTableA[slot];
+                preq->ppTableSlot = ppSlot;
                 *ppSlot = preq;
-                ++uiActiveCount;
+                ++TableActive;
                 continue;
             }
         }
-        preq->pNextDead = *appDeadHead;
+        preq->pRight = *appDeadHead;
         *appDeadHead = preq;
     }
 
@@ -799,7 +799,7 @@ template <class DBTraitsT, class EntryDBT>
 struct EntryDBTraits {
     struct CArgs {
         uint64_t unk00;
-        BSFixedString name;
+        BSFixedString NameText;
     };
 };
 
@@ -840,9 +840,9 @@ public:
     Streamer<RHandleType<EntryT, EntryDB<LipSynchAnimDB::DBTraits>>, 64> streamer;
     uint8_t unk101[0x2600 - 0x101];
     struct Queues {
-        EntryQueue<EntryT> q[2];
-        volatile uint32_t cur;
-        __forceinline EntryQueue<EntryT>& Next() { uint32_t s = cur + 1U; return q[static_cast<size_t>(s) & 1U]; }
+        EntryQueue<EntryT> Buckets[2];
+        volatile uint32_t uiStep;
+        __forceinline EntryQueue<EntryT>& Next() { uint32_t s = uiStep + 1U; return Buckets[static_cast<size_t>(s) & 1U]; }
     } queues;
 
     void EmptyLoadQueue();
@@ -868,7 +868,7 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 
@@ -884,14 +884,14 @@ struct BSTSmartPointerIntrusiveRefCount {
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : _p(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
-        if (_p) {
-            RefManager::Release(_p);
+        if (pPtr) {
+            RefManager::Release(pPtr);
         }
     }
-    T* operator->() const { return _p; }
-    T* _p;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 namespace BSResource {
@@ -1046,7 +1046,7 @@ struct EntryDBBase : public EntryDBBaseUtil, public Traits::UDBTraits {
 
     __declspec(align(128)) uint64_t ECache[16];
     uint64_t EStreamer[1184];
-    EntryBucketQueue<EntryType, 2> LoadQueue;
+    EntryBucketQueue<EntryType, 2> ReleaseQueue;
 
 private:
     bool LoadEntryFromQueue(EntryType* apEntry, const typename Traits::CArgs& arArgs, bool abSkipIfBusy);
@@ -1065,7 +1065,7 @@ bool BSResource::EntryDBBase<
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
     if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-        LoadQueue.Push(apEntry);
+        ReleaseQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
         if (!pName && pcurr->DoGetName(streamName)) {
@@ -1073,7 +1073,7 @@ bool BSResource::EntryDBBase<
         }
         LipSynchAnimDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
         if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
-            LoadQueue.Push(apEntry);
+            ReleaseQueue.Push(apEntry);
         }
         bLoaded = true;
     }
@@ -1091,17 +1091,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -1144,7 +1144,7 @@ struct BSFixedString {
 
 struct CArgs {
     uint64_t pad0;
-    BSFixedString str;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -1166,12 +1166,12 @@ struct Streamer {
     uint8_t pad00[0x400];
     StreamRequest aRequests[1];
     uint8_t padMid[0x1bc0];
-    CArgs aArgs[64];
-    LightLock kLock;
+    CArgs CArgsA[64];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopBestRequest(CArgs* apArgs);
 };
@@ -1185,13 +1185,13 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_LipSynchAnim(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_LipSynchAnim(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                arArgsResult->str = aArgs[(uint32_t)(pReq - aRequests)].str;
+                arArgsResult->NameText = CArgsA[(uint32_t)(pReq - aRequests)].NameText;
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -1201,24 +1201,24 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_LipSynchAnim(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -1242,17 +1242,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -1295,7 +1295,7 @@ struct BSFixedString {
 
 struct CArgs {
     uint64_t pad0;
-    BSFixedString str;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -1317,12 +1317,12 @@ struct Streamer {
     uint8_t pad00[0x400];
     StreamRequest aRequests[1];
     uint8_t padMid[0x1bc0];
-    CArgs aArgs[64];
-    LightLock kLock;
+    CArgs CArgsA[64];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs);
 };
@@ -1336,13 +1336,13 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     BSResource_Streamer_ConsumeToSchedule_LipSynchAnim(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_LipSynchAnim(this, &pdead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
+            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                arArgsResult->str = aArgs[(uint32_t)(pReq - aRequests)].str;
+                arArgsResult->NameText = CArgsA[(uint32_t)(pReq - aRequests)].NameText;
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -1352,24 +1352,24 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_LipSynchAnim(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -1402,12 +1402,12 @@ struct ArgsType
 };
 
 // What a streamer request carries for an entry: the user arguments and the name to look it up by.
-struct StreamerArgs
+struct BSResource_EntryDBTraits_CArgs
 {
     ArgsType UserArgs;
     BSFixedString NameText;
 
-    StreamerArgs(const ArgsType& userArgs, const BSFixedString& nameText)
+    BSResource_EntryDBTraits_CArgs(const ArgsType& userArgs, const BSFixedString& nameText)
         : UserArgs(userArgs), NameText(nameText)
     {
     }
@@ -1426,12 +1426,12 @@ const uint32_t kEntryCtrlStateMask = 0x70000000;
 const uint32_t kEntryCtrlStreaming = 0x30000000;
 
 // A lip-synch animation database entry.
-struct AnimEntry
+struct BSResource_Entry
 {
     ID NameID;  // src: PDB 1.10.155 (BSResource::EntryBase)
     uint32_t Ctrl;        // src: PDB 1.10.155 (BSTAtomicValue<unsigned int>::Value)
     void* pStream;        // src: PDB 1.10.155 (BSResource::EntryBase)
-    AnimEntry* pNext;
+    BSResource_Entry* pNext;
     void* Data;
     uint32_t UserFlags;
 };
@@ -1443,20 +1443,20 @@ struct AnimStreamer
 };
 
 // The lip-synch animation database base.
-struct AnimDBBase
+struct BSResource_EntryDBBase
 {
     char cache[0x100];          // REntryCache plus the shared base state
     AnimStreamer EStreamer;     // src: PDB 1.10.155
 };
 
-bool BSResource_Streamer_Request_LipSynchAnim(AnimStreamer* streamer, AnimEntry* entry, unsigned int priority, const StreamerArgs& args);
-bool BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(AnimDBBase* self, unsigned int priority, bool sameOrBetter);
-void BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB(AnimDBBase* self, AnimEntry* entry, const StreamerArgs& args, bool fromQueue);
+bool BSResource_Streamer_Request_LipSynchAnim(AnimStreamer* streamer, BSResource_Entry* entry, unsigned int priority, const BSResource_EntryDBTraits_CArgs& args);
+bool BSResource_EntryDBBase_PopIfSameOrBetter_LipSynchAnimDB(BSResource_EntryDBBase* self, unsigned int priority, bool sameOrBetter);
+void BSResource_EntryDBBase_LoadEntryFromQueue_LipSynchAnimDB(BSResource_EntryDBBase* self, BSResource_Entry* entry, const BSResource_EntryDBTraits_CArgs& args, bool fromQueue);
 
-int BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB(AnimDBBase* self, const char* apNameText, AnimEntry* apEntry, unsigned int aPriority,
+int BSResource_EntryDBBase_QueueToStreamer_LipSynchAnimDB(BSResource_EntryDBBase* self, const char* apNameText, BSResource_Entry* apEntry, unsigned int aPriority,
                   const ArgsType& arUserArgs)
 {
-    StreamerArgs cargs(arUserArgs, BSFixedString(apNameText));
+    BSResource_EntryDBTraits_CArgs cargs(arUserArgs, BSFixedString(apNameText));
 
     unsigned int lowerPriority = aPriority ? aPriority - 1 : 0;
     int result = 6;
@@ -1512,9 +1512,9 @@ template <class HandleT, uint32_t M>
 struct StreamerTraits {
     struct StreamRequest {
         uint8_t unk00[0x18];
-        StreamRequest* pNext;
+        StreamRequest* pRight;
         uint8_t unk20[0x18];
-        HandleT hEntry;
+        HandleT pEntry;
     };
 };
 typedef Entry<LipSynchAnim*, EntryDBTraits<LipSynchAnimDB::DBTraits, EntryDB<LipSynchAnimDB::DBTraits> >::CArgs> TargetEntry;
@@ -1566,8 +1566,8 @@ public:
 
     __forceinline void ReleaseRequestImpl(ReqT* apReq) {
         BSResource::TargetHandle hTmp;
-        hTmp.pEntry = apReq->hEntry.pEntry;
-        apReq->hEntry.pEntry = 0;
+        hTmp.pEntry = apReq->pEntry.pEntry;
+        apReq->pEntry.pEntry = 0;
         uint32_t uiIdx = static_cast<uint32_t>(apReq - aRequests);
         aArgs[uiIdx].~RequestArgs();
         kFreeQueue.Add(apReq);
@@ -1622,9 +1622,9 @@ template <class HandleT, uint32_t M>
 struct StreamerTraits {
     struct StreamRequest {
         uint8_t unk00[0x18];
-        StreamRequest* pNext;
+        StreamRequest* pRight; // here a list link: next
         uint8_t unk20[0x18];
-        HandleT hEntry;
+        HandleT pEntry;
     };
 };
 typedef Entry<LipSynchAnim*, EntryDBTraits<LipSynchAnimDB::DBTraits, EntryDB<LipSynchAnimDB::DBTraits> >::CArgs> TargetEntry;
@@ -1676,8 +1676,8 @@ public:
 
     __forceinline void ReleaseRequestImpl(ReqT* apReq) {
         BSResource::TargetHandle hTmp;
-        hTmp.pEntry = apReq->hEntry.pEntry;
-        apReq->hEntry.pEntry = 0;
+        hTmp.pEntry = apReq->pEntry.pEntry;
+        apReq->pEntry.pEntry = 0;
         uint32_t uiIdx = static_cast<uint32_t>(apReq - aRequests);
         aArgs[uiIdx].~RequestArgs();
         kFreeQueue.Add(apReq);
@@ -1695,7 +1695,7 @@ void BSResource::Streamer<BSResource::TargetHandle, 64>::ReleaseRequestList(
     typedef BSResource::StreamerTraits<BSResource::TargetHandle, 64>::StreamRequest ReqT;
     ReqT* pCur = apHead;
     while (pCur) {
-        ReqT* pNext = pCur->pNext;
+        ReqT* pNext = pCur->pRight;
         ReleaseRequestImpl(pCur);
         pCur = pNext;
     }

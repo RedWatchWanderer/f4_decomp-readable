@@ -184,20 +184,20 @@ uint8_t MovementHandlerAgentStairsHelper_QClassAgentSaveType()
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
-    uint64_t unk20;
-    void* unk28;
+    uint64_t pActor;
+    void* pRegisterInterface;
 };
 
 void MovementHandlerAgentStairsHelper_RegisterWithController(UnkObject* self, void* arRegisterInterface) {
-    self->unk28 = arRegisterInterface;
+    self->pRegisterInterface = arRegisterInterface;
 }
 
 // @f4 0x140f3a9e0  game/ai/movement/MovementHandlerAgentStairsHelper.cpp:91
 namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController {
 struct MovementHandlerAgentStairsHelper {
-    void* f000; void* f008; void* f010; void* f018; void* f020;
+    void* f000; void* f008; void* pMovementState; void* f018; void* pActor;
     IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
@@ -213,20 +213,20 @@ extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 struct Cls {
     uint8_t unk00[0x10];
-    void* obj10;
+    void* pMovementState;
     uint8_t unk18[0x8];
-    void* result20;
+    void* pActor;
 };
 
 extern "C" void MovementHandlerAgentStairsHelper_Activate(Cls* self)
 {
-    void* obj = self->obj10;
+    void* obj = self->pMovementState;
     uint32_t myID = reinterpret_cast<IMovementState*>(obj)->DoGetNumericID();
     TESForm* pform = TESForm_GetFormByNumericID(myID);
     if (pform != nullptr && pform->cFormType == 0x41) {
-        self->result20 = pform;
+        self->pActor = pform;
     } else {
-        self->result20 = nullptr;
+        self->pActor = nullptr;
     }
 }
 
@@ -264,9 +264,9 @@ public:
 struct Data
 {
     char pad00[0x90];
-    float f90;                          // 0x90
+    float Translation_fSpeed;                          // 0x90
     char pad94[0xb4 - 0x94];
-    float fb4;                          // 0xb4
+    float fPredictedGoalSpeedAtGoal;                          // 0xb4
 };
 
 struct Actor
@@ -317,16 +317,16 @@ void MovementHandlerAgentStairsHelper::UpdateSmallDelta(Data** arUpdateData)
     if (bonStairs)
     {
         float fminStairSpeed = fMinStairSpeedSC_uValue_str;
-        float v = (*arUpdateData)->f90;
+        float v = (*arUpdateData)->Translation_fSpeed;
         if (v >= 5.0f && !(v >= fminStairSpeed))
-            (*arUpdateData)->f90 = fminStairSpeed;
+            (*arUpdateData)->Translation_fSpeed = fminStairSpeed;
         if (owner)
         {
             IMovementQueryStaticAvoider* b = (IMovementQueryStaticAvoider*)owner->GetInterface(&IMovementQueryStaticAvoider_TypeString);
             if (b && b->Query())
             {
-                if (fminStairSpeed > (*arUpdateData)->fb4)
-                    (*arUpdateData)->fb4 = fminStairSpeed;
+                if (fminStairSpeed > (*arUpdateData)->fPredictedGoalSpeedAtGoal)
+                    (*arUpdateData)->fPredictedGoalSpeedAtGoal = fminStairSpeed;
             }
         }
     }

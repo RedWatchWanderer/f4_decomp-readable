@@ -27,14 +27,14 @@ struct hkDisplayCapsule
     uint8_t padc[0x4];
     hkGeometry* m_geometry; // +0x10
     uint8_t pad18[0x8];
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
-    __m128 m40; // +0x40
-    __m128 m50; // +0x50
+    __m128 m_transform_m_rotation_m_col0; // +0x20
+    __m128 m_transform_m_rotation_m_col1; // +0x30
+    __m128 m_transform_m_rotation_m_col2; // +0x40
+    __m128 m_transform_m_translation; // +0x50
     int m_type; // +0x60
     uint8_t pad64[0xc];
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
+    __m128 m_top; // +0x70
+    __m128 m_bottom; // +0x80
     float m_radius; // +0x90
     int m_numSides; // +0x94
     int m_numHeightSegments; // +0x98
@@ -42,12 +42,12 @@ struct hkDisplayCapsule
 
 struct hkVector4f
 {
-    __m128 m0; // +0x0
+    __m128 m_quad; // +0x0
 };
 
 struct Object3
 {
-    __m128 m0; // +0x0
+    __m128 m_quad; // +0x0
 };
 
 
@@ -63,17 +63,17 @@ hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, const hkVector
     apThis->m_geometry = 0;
     apThis->m_type = HK_DISPLAY_CAPSULE;
     (&apThis->m0)[0] = hkDisplayGeometry_vftable;
-    apThis->m20 = g_vectorfConstants_29_m128_f32_0;
-    apThis->m30 = g_vectorfConstants_30_m128_f32_0;
-    apThis->m40 = g_vectorfConstants_31_m128_f32_0;
-    apThis->m50 = _mm_setzero_ps();
+    apThis->m_transform_m_rotation_m_col0 = g_vectorfConstants_29_m128_f32_0;
+    apThis->m_transform_m_rotation_m_col1 = g_vectorfConstants_30_m128_f32_0;
+    apThis->m_transform_m_rotation_m_col2 = g_vectorfConstants_31_m128_f32_0;
+    apThis->m_transform_m_translation = _mm_setzero_ps();
     (&apThis->m0)[0] = hkDisplayCapsule_vftable;
     apThis->m_numSides = numSides;
     apThis->m_numHeightSegments = numHeightSegments;
-    apThis->m70 = (&top.m0)[0];
-    __m128 value2 = (&bottom->m0)[0];
+    apThis->m_top = (&top.m_quad)[0];
+    __m128 value2 = (&bottom->m_quad)[0];
     apThis->m_radius = radius;
-    apThis->m80 = value2;
+    apThis->m_bottom = value2;
     return apThis;
 }
 }   // namespace ns_hkDisplayCapsule_ctor
@@ -82,7 +82,7 @@ hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, const hkVector
 namespace ns_hkDisplayCapsule_buildGeometry {
 struct Object;
 struct hkMemoryAllocator;
-struct Object3;
+struct hkGeometry;
 struct hkDisplayCapsule;
 
 struct Object
@@ -94,20 +94,20 @@ struct Object
 struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual Object3* blockAlloc(int);
+    virtual hkGeometry* blockAlloc(int);
 };
 
-struct Object3
+struct hkGeometry
 {
     void* __restrict m0;
-    unsigned int m8;
+    unsigned int m_memSizeAndRefCount;
     uint8_t padc[0x4];
     void* m10;
-    int m18;
-    unsigned int m1c;
-    void* __restrict m20;
-    int m28;
-    int m2c;
+    int m_vertices_m_size;
+    unsigned int m_vertices_m_capacityAndFlags;
+    void* __restrict m_triangles_m_data;
+    int m_triangles_m_size;
+    int m_triangles_m_capacityAndFlags;
 };
 
 struct hkDisplayCapsule
@@ -127,22 +127,22 @@ struct hkDisplayCapsule
 extern int hkMemoryRouter_s_memoryRouter;
 extern unsigned char hkGeometry_vftable[];
 extern unsigned char g_vectorfConstants_29_m128_f32_0[];
-void hkGeometryUtils_createCapsuleGeometry(void*, void*, float, int, int, void*, Object3*);
+void hkGeometryUtils_createCapsuleGeometry(void*, void*, float, int, int, void*, hkGeometry*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void hkDisplayCapsule_buildGeometry(hkDisplayCapsule* apArg1)
 {
-    Object3* __restrict value3;
-    Object3* __restrict result2 = (Object3*)(TlsGetValue(hkMemoryRouter_s_memoryRouter))->m58->blockAlloc(0x30);
+    hkGeometry* __restrict value3;
+    hkGeometry* __restrict result2 = (hkGeometry*)(TlsGetValue(hkMemoryRouter_s_memoryRouter))->m58->blockAlloc(0x30);
     if (0 != result2) {
-        result2->m8 = 0xffff0001;
+        result2->m_memSizeAndRefCount = 0xffff0001;
         result2->m0 = hkGeometry_vftable;
-        (&result2->m1c)[0] = 0x80000000;
+        (&result2->m_vertices_m_capacityAndFlags)[0] = 0x80000000;
         (&result2->m10)[0] = 0;
-        result2->m18 = 0;
-        result2->m20 = 0;
-        result2->m28 = 0;
-        (&result2->m2c)[0] = 0x80000000;
+        result2->m_vertices_m_size = 0;
+        result2->m_triangles_m_data = 0;
+        result2->m_triangles_m_size = 0;
+        (&result2->m_triangles_m_capacityAndFlags)[0] = 0x80000000;
         value3 = result2;
     } else {
         value3 = 0;

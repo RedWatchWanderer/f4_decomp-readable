@@ -149,8 +149,8 @@ extern void BSResource_EntryQueue_Push_NiTexture(void *self, BSResource::EntryBa
 // Our names (TextureEntryQueue, TextureEntryDB) modelling BSResource::EntryDB<BSTextureDB::DBTraits>.
 struct TextureEntryQueue {
     size_t lock;
-    BSResource::EntryBase *head;
-    BSResource::EntryBase **tail;
+    BSResource::EntryBase *pHead;
+    BSResource::EntryBase **ppTail;
     void PushEntry(BSResource::EntryBase *apEntry) { BSResource_EntryQueue_Push_NiTexture(this, apEntry); }
 };
 

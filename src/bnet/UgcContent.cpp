@@ -790,11 +790,11 @@ namespace bnet
 // storage, further elements spill into a std::vector. The owning object keeps
 // it at offset 0x20D8.
 struct PlatformFixedVector {
-    unsigned int* first;       // first dynamic element
-    unsigned int* last;        // one past the last dynamic element
-    unsigned int* capacityEnd; // end of the dynamic allocation
-    unsigned __int64 size;     // total element count, static and dynamic
-    unsigned int staticSlots[10];
+    unsigned int* _Myfirst;       // first dynamic element
+    unsigned int* _Mylast;        // one past the last dynamic element
+    unsigned int* _Myend; // end of the dynamic allocation
+    unsigned __int64 m_size;     // total element count, static and dynamic
+    unsigned int m_buffer[10];
 };
 
 struct PlatformVectorHolder {
@@ -811,25 +811,25 @@ void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSM
 unsigned __int64 bnet_UgcContent_AddPlatform(PlatformVectorHolder* holder, unsigned int platform)
 {
     PlatformFixedVector* vector = &holder->vector;
-    if (vector->first == vector->last)
+    if (vector->_Myfirst == vector->_Mylast)
     {
-        unsigned __int64 newSize = vector->size + 1;
+        unsigned __int64 newSize = vector->m_size + 1;
         if (newSize > 10)
         {
             bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(vector, newSize);
         }
         else
         {
-            unsigned int* slot = &vector->staticSlots[newSize - 1];
+            unsigned int* slot = &vector->m_buffer[newSize - 1];
             if (slot != nullptr)
                 *slot = platform;
-            ++vector->size;
+            ++vector->m_size;
             return newSize;
         }
     }
     std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_push_back_BSModsManager(vector, &platform);
-    unsigned __int64 result = vector->last - vector->first;
-    vector->size = result;
+    unsigned __int64 result = vector->_Mylast - vector->_Myfirst;
+    vector->m_size = result;
     return result;
 }
 

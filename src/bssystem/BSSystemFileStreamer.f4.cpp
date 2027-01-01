@@ -33,7 +33,7 @@ struct BSCriticalSection {
 };
 
 struct BSEventFlag {
-    void* handle;
+    void* hEvent;
 };
 
 struct RegisteredPathsType {
@@ -90,9 +90,9 @@ Streamer::~Streamer()
     DeleteCriticalSection(&SignalWaitLock);
     DeleteCriticalSection(&EnableProtect);
     DeleteCriticalSection(&RegisterProtect);
-    CloseHandle(ControlEndPhase.handle);
-    CloseHandle(PhysicalHasWork.handle);
-    CloseHandle(ControlHasWork.handle);
+    CloseHandle(ControlEndPhase.hEvent);
+    CloseHandle(PhysicalHasWork.hEvent);
+    CloseHandle(ControlHasWork.hEvent);
 }
 
 } // namespace BSSystemFileStreamer
@@ -102,7 +102,7 @@ Streamer::~Streamer()
 namespace ns_BSSystemFileStreamer_Streamer_Enable {
 extern "C" {
 struct BSCriticalSection {
-  char section[40];
+  char CriticalSection[40];
 };
 __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalSection *);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalSection *);
@@ -141,7 +141,7 @@ template <class T> struct BSTAtomicValue {
   volatile T value;
 };
 struct BSEventFlag {
-  void *handle;
+  void *hEvent;
 };
 struct ScatterEntry {
   BSFixedString key;
@@ -155,26 +155,26 @@ struct EntryCursor {
   ScatterEntry *operator->() const { return entry; }
   void operator++() { ++entry; }
 };
-struct PathMap {
+struct BSTHashMap_BSFixedString_unsigned_int_BSTDefaultScatterTable {
   char pad[12];
-  unsigned capacity;
+  unsigned uiSize;
   void *freeEntry;
   char pad2[16];
-  ScatterEntry *entries;
+  ScatterEntry *pTable;
   __forceinline void Clear() {
-    if (entries) {
-      EntryCursor e(entries);
-      for (unsigned n = capacity; n--; ++e) {
+    if (pTable) {
+      EntryCursor e(pTable);
+      for (unsigned n = uiSize; n--; ++e) {
         if (e->next) {
           BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint(e.entry, &e->value);
           e->next = 0;
           e->key.~BSFixedString();
         }
       }
-      Free(entries);
-      entries = 0;
+      Free(pTable);
+      pTable = 0;
     }
-    capacity = 0;
+    uiSize = 0;
     freeEntry = 0;
   }
 };
@@ -185,16 +185,16 @@ struct PathArray {
 namespace BSSystemFileStreamer {
 struct ControlRequest;
 struct Entry {
-  void *a, *b, *c, *d, *e, *f, *g;
-  uint64_t h;
-  void *i;
-  int j;
-  int k;
+  void *pLeft, *pRight, *uiPageNo, *uiTotalBytes, *ppTableSlot, *pBuffer, *pWaiting;
+  uint64_t uiFileVersion;
+  void *pReloadRight;
+  int uiID;
+  int uiBusy;
   void *l;
-  int m;
+  int IsHot;
   Entry()
-      : a(0), b(0), c(0), d(0), e(0), f(0), g(0), h(~0ULL), i(0), j(-1), k(0),
-        l(0), m(0) {}
+      : pLeft(0), pRight(0), uiPageNo(0), uiTotalBytes(0), ppTableSlot(0), pBuffer(0), pWaiting(0), uiFileVersion(~0ULL), pReloadRight(0), uiID(-1), uiBusy(0),
+        l(0), IsHot(0) {}
   ~Entry() {}
   static void *operator new[](size_t n) { return heap().Allocate(n, 0, false); }
   static void operator delete[](void *p) { Free(p); }
@@ -220,13 +220,13 @@ struct PhysicalQueue {
   }
 };
 struct CompletedQueue {
-  char slots[0x10000];
-  __declspec(align(128)) unsigned head;
-  __declspec(align(128)) unsigned tail;
+  char QueueA[0x10000];
+  __declspec(align(128)) unsigned uiQueueStart;
+  __declspec(align(128)) unsigned uiQueueEnd;
   CompletedQueue() {
-    memset(slots, 0, sizeof(slots));
-    head = 0;
-    tail = 0;
+    memset(QueueA, 0, sizeof(QueueA));
+    uiQueueStart = 0;
+    uiQueueEnd = 0;
   }
   static void *operator new(size_t n) { return heap().Allocate(n, 0x80, true); }
   static void operator delete(void *p) {
@@ -251,7 +251,7 @@ struct EnableLock {
 namespace BSSystemFileStreamer {
 struct Streamer {
   char pad0[8];
-  PathMap RegisteredPaths;
+  BSTHashMap_BSFixedString_unsigned_int_BSTDefaultScatterTable RegisteredPaths;
   PathArray FileVersionA;
   BSReadWriteLock FileVersionProtect;
   LockedHandle Control;
@@ -335,8 +335,8 @@ void Streamer::Enable(bool abEnable) {
   } else {
     unsigned spins = 0;
     bRun = false;
-    SetEvent(ControlHasWork.handle);
-    SetEvent(PhysicalHasWork.handle);
+    SetEvent(ControlHasWork.hEvent);
+    SetEvent(PhysicalHasWork.hEvent);
     while (Control.bRunning || PhysicalRead.bRunning) {
       if (spins < 10000) {
         ++spins;
@@ -492,67 +492,67 @@ public:
     BSTArrayUInt64 FileVersionA;  // 0x38
     BSReadWriteLock FileVersionProtect;  // 0x50
     void* pUnknown58;
-    void* pUnknown60;
+    void* Control_CriticalSection_CriticalSection_DebugInfo;
     void* pUnknown68;
-    void* pUnknown70;
-    void* pUnknown78;
-    void* pUnknown80;
-    void* pUnknown88;
-    void* pUnknown90;
+    void* Control_CriticalSection_CriticalSection_OwningThread;
+    void* Control_CriticalSection_CriticalSection_LockSemaphore;
+    void* Control_CriticalSection_CriticalSection_SpinCount;
+    void* Control_m_ThreadHandle;
+    void* Control_m_ParentHandle;
     void* pUnknown98;
     void* pUnknownA0;
-    void* pUnknownA8;
+    void* Control_pThis;
     void* pUnknownB0;
     void* pUnknownB8;
-    void* pUnknownC0;
+    void* PhysicalRead_CriticalSection_CriticalSection_DebugInfo;
     void* pUnknownC8;
-    void* pUnknownD0;
-    void* pUnknownD8;
-    void* pUnknownE0;
-    void* pUnknownE8;
-    void* pUnknownF0;
+    void* PhysicalRead_CriticalSection_CriticalSection_OwningThread;
+    void* PhysicalRead_CriticalSection_CriticalSection_LockSemaphore;
+    void* PhysicalRead_CriticalSection_CriticalSection_SpinCount;
+    void* PhysicalRead_m_ThreadHandle;
+    void* PhysicalRead_m_ParentHandle;
     void* pUnknownF8;
     void* pUnknown100;
-    void* pUnknown108;
+    void* PhysicalRead_pThis;
     void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
-    void* pUnknown128;
+    void* ControlHasWork;
+    void* PhysicalHasWork;
+    void* ControlEndPhase;
     BSCriticalSection RegisterProtect;  // 0x130
-    void* pUnknown158;
+    void* EnableProtect_CriticalSection_DebugInfo;
     void* pUnknown160;
-    void* pUnknown168;
-    void* pUnknown170;
-    void* pUnknown178;
-    void* pUnknown180;
+    void* EnableProtect_CriticalSection_OwningThread;
+    void* EnableProtect_CriticalSection_LockSemaphore;
+    void* EnableProtect_CriticalSection_SpinCount;
+    void* SignalWaitLock_CriticalSection_DebugInfo;
     void* pUnknown188;
-    void* pUnknown190;
-    void* pUnknown198;
-    void* pUnknown1A0;
-    void* pUnknown1A8;
-    void* pUnknown1B0;
-    void* pUnknown1B8;
-    void* pUnknown1C0;
-    void* pUnknown1C8;
-    void* pUnknown1D0;
-    void* pUnknown1D8;
-    void* pUnknown1E0;
-    void* pUnknown1E8;
-    void* pUnknown1F0;
-    void* pUnknown1F8;
-    void* pUnknown200;
-    void* pUnknown208;
-    void* pUnknown210;
-    void* pUnknown218;
-    void* pUnknown220;
-    void* pUnknown228;
-    void* pUnknown230;
-    void* pUnknown238;
-    void* pUnknown240;
-    void* pUnknown248;
-    void* pUnknown250;
-    void* pUnknown258;
-    void* pUnknown260;
+    void* SignalWaitLock_CriticalSection_OwningThread;
+    void* SignalWaitLock_CriticalSection_LockSemaphore;
+    void* SignalWaitLock_CriticalSection_SpinCount;
+    void* ServicedFromCache;
+    void* Misses;
+    void* PinHits;
+    void* PinMisses;
+    void* uiUncacheRequestID;
+    void* uiUncachedHandledID;
+    void* pControlRequestQueue;
+    void* pPhysicalRequestQueue;
+    void* pCompletedPhysicalQueue;
+    void* Entries;
+    void* CacheTable;
+    void* pAlloc;
+    void* pAllocEnd;
+    void* pTombstone;
+    void* ppTombstoneSlot;
+    void* pOldestEntry;
+    void* pOldestHot;
+    void* pPageMemAddr;
+    void* pPageMemAlloc;
+    void* pPageMemEnd;
+    void* pActiveControl;
+    void* pPrioTree;
+    void* pLowestPrio;
+    void* pFileTree;
     unsigned int uiCurrentID;  // 0x268
     unsigned int ThreadEventTls;
     unsigned int HotEntryCount;

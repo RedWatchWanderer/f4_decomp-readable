@@ -15,16 +15,16 @@ extern "C" void BSStorage_dtor(BSStorage* storage);  // BSStorage destructor.
 
 class BSStorage {
     const void* storageVtable;
-    uint32_t streamBufferSize;
-    void* streamBuffer;
-    bool ownsStreamBuffer;
+    uint32_t uiRefCount;
+    void* upStreamBuffer;
+    bool UseStreamBuffer;
 public:
     ~BSStorage() { BSStorage_dtor(this); }
 };
 
 class LoadStorageWrapper : public BSStorage {
-    BGSSaveLoadFile* file;
-    uint32_t startPosition;
+    BGSSaveLoadFile* rFile;
+    uint32_t uiStartingFilePosition;
 public:
     LoadStorageWrapper(BGSSaveLoadFile& file);
 };

@@ -49,16 +49,16 @@ namespace BSGraphics {
     class Buffer;
     class TriShapeDataAccess {
     public:
-        void* stagingResource;
-        void* stagingView;
-        Buffer* vertexBuffer;
-        Buffer* indexBuffer;
-        uint32_t indexByteOffset;
-        unsigned char* vertices;
-        const uint16_t* cpuIndices;
+        void* pQuery;
+        void* pBuffer;
+        Buffer* pVB;
+        Buffer* pIB;
+        uint32_t uiVBSize;
+        unsigned char* pData;
+        const uint16_t* pIndices;
 
         const uint16_t* GetIndices() const {
-            return stagingResource ? reinterpret_cast<const uint16_t*>(vertices + indexByteOffset) : cpuIndices;
+            return pQuery ? reinterpret_cast<const uint16_t*>(pData + uiVBSize) : pIndices;
         }
     };
 
@@ -108,8 +108,8 @@ public:
 
 class BSTriShape : public BSGeometry {
 public:
-    uint32_t triangleCount;
-    uint16_t vertexCount;
+    uint32_t TriangleCount;
+    uint16_t VertexCount;
 };
 
 namespace BSVisit {
@@ -147,8 +147,8 @@ namespace NVFlex {
             const uint32_t baseVertex = positions.size;
             BSGraphics::TriShapeDataAccess* pda = BSGraphics::Utility::GetTriShapeDataAccess(mesh, true);
             const uint32_t stride = mesh->GetVertexStride();
-            const unsigned char* data = pda->vertices;
-            const unsigned char* end = data + mesh->vertexCount * stride;
+            const unsigned char* data = pda->pData;
+            const unsigned char* end = data + mesh->VertexCount * stride;
             // Q14: Parallel vertex pointers preserve the induction-variable +4 offset bias.
             const unsigned char* floatVertex = data;
             const unsigned char* halfVertex = data;
@@ -160,7 +160,7 @@ namespace NVFlex {
             }
 
             const uint16_t* source = pda->GetIndices();
-            const uint32_t count = 3 * mesh->triangleCount;
+            const uint32_t count = 3 * mesh->TriangleCount;
             for (uint32_t j = 0; j < count; ++j)
                 indices.Add(baseVertex + source[j]);
             BSGraphics::gRenderer.ReleaseTriShapeDataAccess(pda);

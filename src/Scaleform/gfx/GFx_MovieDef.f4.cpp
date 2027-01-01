@@ -4026,21 +4026,21 @@ public:
     uint32_t RUse;
     Log* pLog;
     FileOpenerBase* pFileOpener;
-    ImageFileHandlerRegistry* pImageFileHandlerRegistry;
-    void* pRenderSync;
+    ImageFileHandlerRegistry* pIFHRegistry;
+    void* pMovie;
     uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pExporterInfo;
     String ExportName;
-    uint64_t unk50;
+    uint64_t TargetSize;
 
     ImageCreateInfo(uint32_t type)
         : Type(type), pHeap(0), Use(1), RUse(1), pLog(0),
-          pFileOpener(0), pImageFileHandlerRegistry(0), pRenderSync(0) {}
+          pFileOpener(0), pIFHRegistry(0), pMovie(0) {}
 
     void SetStates(Log* plog, FileOpenerBase* pfo, ImageFileHandlerRegistry* pifhr) {
         pLog = plog;
         pFileOpener = pfo;
-        pImageFileHandlerRegistry = pifhr;
+        pIFHRegistry = pifhr;
     }
 };
 
@@ -4096,12 +4096,12 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     FileOpenerBase* pFileOpener;
-    uint64_t unk18;
+    uint64_t pURLBulider;
     ImageCreator* pImageCreator;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pImageFileHandlerRegistry;
+    uint64_t pImportVisitor;
+    uint64_t pFontPackParams;
+    uint64_t pFontCompactorParams;
     ImagePackParamsBase* pImagePackParams;
 };
 
@@ -4120,9 +4120,9 @@ public:
     uint64_t unk08;
     MovieDefBindStates* pBindStates;
     LogState* pLog;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t pParseControl;
+    uint64_t pProgressHandler;
+    uint64_t pTaskManager;
     ImageFileHandlerRegistry* pImageFileHandlerRegistry;
 
     Log* GetLog() const;
@@ -4134,7 +4134,7 @@ public:
     public:
         uint64_t unk00;
         uint64_t unk08;
-        uint64_t unk10;
+        uint64_t pHeap;
         MovieDataDef* pDataDef;
     };
 
@@ -4145,8 +4145,8 @@ public:
     virtual void vf80(); virtual void vf88();
     virtual MemoryHeap* GetBindDataHeap();
 
-    uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20;
-    uint64_t unk28; uint64_t unk30;
+    uint64_t unk08; uint64_t pLib; uint64_t unk18; uint64_t pStateBag;
+    uint64_t pLoaderImpl; uint64_t pBindStates;
     Ptr<BindTaskData> pBindData;
 };
 
@@ -9937,11 +9937,11 @@ class BindTaskData
 {
 public:
     uint8_t headerData[0x20];
-    MovieDefImpl* pMovieDef;
+    MovieDefImpl* pDefImpl_Unsafe;
     uint8_t stateData[0x48];
-    volatile bool BindingComplete;
+    volatile bool ResourceBinding_Frozen;
     uint8_t trailingData[0x27];
-    uint8_t lockStorage[0x28];
+    uint8_t ImportSourceLock[0x28];
 };
 
 // RAII critical-section guard for BindTaskData's lock.
@@ -9979,10 +9979,10 @@ public:
 
 static inline Scaleform::GFx::MovieDefImpl* AcquireBoundMovieDef(Scaleform::GFx::BindTaskData* pBindData)
 {
-    Scaleform::GFx::CriticalSectionLocker lock(pBindData->lockStorage);
-    if (pBindData->pMovieDef && pBindData->pMovieDef->AddRef_NotZero())
+    Scaleform::GFx::CriticalSectionLocker lock(pBindData->ImportSourceLock);
+    if (pBindData->pDefImpl_Unsafe && pBindData->pDefImpl_Unsafe->AddRef_NotZero())
     {
-        return pBindData->pMovieDef;
+        return pBindData->pDefImpl_Unsafe;
     }
     return 0;
 }
@@ -10007,7 +10007,7 @@ void Scaleform::GFx::MovieBindProcess::FinishBinding()
             pMovieDef->Release();
         }
     }
-    pBindData->BindingComplete = true;
+    pBindData->ResourceBinding_Frozen = true;
 }
 }   // namespace ns_Scaleform_GFx_MovieBindProcess_FinishBinding
 

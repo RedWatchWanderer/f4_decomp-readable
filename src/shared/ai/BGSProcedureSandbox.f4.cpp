@@ -520,11 +520,11 @@ public:
     const void* const* keywordFormBaseVtable;
     const void* const* actorValueOwnerVtable;
     // BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-    BSSpinLock actorValueSourceLock;
-    Unknown_Array<void*> actorValueSinks;
-    Unknown_Array<void*> actorValuePendingRegisters;
-    Unknown_Array<void*> actorValuePendingUnregisters;
-    int8_t actorValueNotifying;
+    BSSpinLock mLock;
+    Unknown_Array<void*> pSinksA;
+    Unknown_Array<void*> pPendingRegistersA;
+    Unknown_Array<void*> pPendingUnregistersA;
+    int8_t cNotifying;
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
     LOADED_REF_DATA* pLoadedData;
@@ -1054,17 +1054,17 @@ public:
 };
 // A point in AI time; -FLT_MAX when unset.  src: PC_PDB_2019 (class name); layout src: reasoned
 struct AITimeStamp {
-    AITimeStamp() : fTime(-3.402823466e+38f) {}
-    float fTime;
+    AITimeStamp() : fTimeStamp(-3.402823466e+38f) {}
+    float fTimeStamp;
 };
 // A handle to a reference.  src: PC_PDB_2019 (class name BSPointerHandle); layout src: reasoned
-struct RefHandle {
-    RefHandle() : iHandle(0) {}
-    RefHandle& operator=(const RefHandle& other) { iHandle = other.iHandle; return *this; }
-    uint32_t iHandle;
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR& operator=(const BSPointerHandle_TESObjectREFR& other) { iBits = other.iBits; return *this; }
+    uint32_t iBits;
 };
 // The empty handle.  src: reasoned
-extern const RefHandle BSUntypedPointerHandle_21_5_hNull;
+extern const BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;
 // A package value that names a reference.  src: PC_PDB_2019 (class name); size src: PC_PDB_2019 (field offsets)
 class BGSPackageDataRef : public BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPackageDataRef2TypeName> {
 public:
@@ -1112,9 +1112,9 @@ public:
     int32_t iIdleMarkers;                                             // +AC
     float HeightUp;                                                   // +B0
     float HeightDown;                                                 // +B4
-    RefHandle hCurrentTargetObject;                                   // +B8
+    BSPointerHandle_TESObjectREFR hCurrentTargetObject;                                   // +B8
     uint8_t cCurrentTargetMarker;                                     // +BC
-    RefHandle hPrevTargetObject;                                      // +C0
+    BSPointerHandle_TESObjectREFR hPrevTargetObject;                                      // +C0
     uint32_t iActivityStartDay;                                       // +C4
     float fActivityStartHour;                                         // +C8
     float fActivityDuration;                                          // +CC
@@ -1143,9 +1143,9 @@ BGSProcedureSandboxExecState::BGSProcedureSandboxExecState()
     pProcedureExecState = 0;
     fProcedureDuration = 0.0f;
     fLastTimeChanged = 0.0f;
-    NextTimeToScanWorld.fTime = -3.402823466e+38f;
-    NextTimeToChangeLocations.fTime = -3.402823466e+38f;
-    AtLocationLongEnough.fTime = -3.402823466e+38f;
+    NextTimeToScanWorld.fTimeStamp = -3.402823466e+38f;
+    NextTimeToChangeLocations.fTimeStamp = -3.402823466e+38f;
+    AtLocationLongEnough.fTimeStamp = -3.402823466e+38f;
     bMightHaveNextLocation = true;
     hCurrentTargetObject = BSUntypedPointerHandle_21_5_hNull;
     hPrevTargetObject = BSUntypedPointerHandle_21_5_hNull;
@@ -1280,8 +1280,8 @@ public:
 
     void* refVtable;
     void* pInterfaceVtable;
-    void* pData;
-    void* pPackage;
+    void* NameAndFlags;
+    void* Pointer;
 };
 
 class IAIWorldLocation;
@@ -1823,7 +1823,7 @@ public:
 class Actor : public TESObjectREFR {
 public:
   char actorData[0x300 - 0x108];
-  AIProcess *currentProcess;
+  AIProcess *pCurrentProcess;
 };
 
 class IAIWorldLocation {
@@ -1873,7 +1873,7 @@ public:
   const IAIWorldLocation *pLocation;
   char data1[0xa0 - 0x48];
   struct AITimeStamp {
-    float value;
+    float fTimeStamp;
   } NextTimeToChangeLocations;
   char data2[0xe8 - 0xa4];
   bool bMightHaveNextLocation;
@@ -1888,7 +1888,7 @@ bool BGSProcedureSandboxExecState::MoveToNextLocation(Actor &arActor) {
   if (bMightHaveNextLocation && pLocation) {
     BSPointerHandleSmartPointer<TESObjectREFR> sploc(pLocation->GetRefHandle());
     if (sploc) {
-      if (!(NextTimeToChangeLocations.value - AITimer_fTimer > 0)) {
+      if (!(NextTimeToChangeLocations.fTimeStamp - AITimer_fTimer > 0)) {
         TESObjectREFR *pNext = sploc->pExtraList->GetLinkedRef(0, true);
         if (pNext && pNext != sploc) {
           const IAIWorldLocation *pnewLocation;
@@ -1900,8 +1900,8 @@ bool BGSProcedureSandboxExecState::MoveToNextLocation(Actor &arActor) {
                 pNext, pLocation->GetRadius());
           BGSAIWorldLocationFactory::DestroySafe(pLocation);
           pLocation = pnewLocation;
-          if (arActor.currentProcess)
-            arActor.currentProcess->SetSandboxLocation(pnewLocation);
+          if (arActor.pCurrentProcess)
+            arActor.pCurrentProcess->SetSandboxLocation(pnewLocation);
           bmove = true;
         } else {
           bMightHaveNextLocation = false;
@@ -2059,9 +2059,9 @@ class AITimeStamp
 {
 public:
     // src: reasoned name (the current AI time plus a delay)
-    void SetTime(float afDelay) { fTime = AITimer_fTimer + afDelay; }
+    void SetTime(float afDelay) { fTimeStamp = AITimer_fTimer + afDelay; }
 
-    float fTime;
+    float fTimeStamp;
 };
 
 // src: PC_PDB_2019 (IAIWorldLocation; the names of the virtual functions used here are reasoned)
@@ -2267,9 +2267,9 @@ class SandBoxTarget {
 public:
     ObjectRefHandle hTarget; // name inferred
     BGSSandbox::PROCEDURE eProcedure; // name inferred
-    int uiUnknown08; // meaning unknown
-    unsigned int uiUnknown0C; // meaning unknown
-    unsigned int uiUnknown10; // meaning unknown
+    int iBaseScore; // meaning unknown
+    unsigned int iFurnitureIndex; // meaning unknown
+    unsigned int iCachedScore; // meaning unknown
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2331,7 +2331,7 @@ bool BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure(BGSProcessContex
         for (int64_t i = 0; i < count; ++i) {
             SandBoxTarget& target = static_cast<SandBoxTarget*>(PotentialTargets.data)[i];
             if (target.hTarget.uiHandle == hCurrentTargetObject.uiHandle)
-                target.uiUnknown08 = 0;
+                target.iBaseScore = 0;
         }
     }
     return PickProcedure(arContext, arActor, false, ~0u, false) != ~0u;
@@ -2523,9 +2523,9 @@ public:
     void* reserved08;
     TESForm* pForm;
     void* reserved18;
-    uint16_t flags;
+    uint16_t usFlags;
 
-    bool IsReferenceRestored() const { return (static_cast<uint8_t>(flags >> 5) & 1) != 0; }
+    bool IsReferenceRestored() const { return (static_cast<uint8_t>(usFlags >> 5) & 1) != 0; }
 };
 
 
@@ -2556,7 +2556,7 @@ class BGSPackageDataRef : public IAITarget
 public:
     void* reserved08;
     void* NameAndFlags;
-    PackageTarget* target;
+    PackageTarget* Pointer;
 };
 
 class IAIWorldLocation
@@ -2643,40 +2643,40 @@ struct MessageArray
 class BSActorPathingMessageQueue
 {
 public:
-    BSActorPathingMessageQueue() : refCount(0)
+    BSActorPathingMessageQueue() : uiRefCount(0)
     {
     }
 
-    volatile long refCount;
-    MessageArray messages;
+    volatile long uiRefCount;
+    MessageArray MessagesA;
     BSReadWriteLock lock;
 };
 
 void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue* queue, uint32_t flags);
 
 
-class QueuePointer
+class BSTSmartPointer_BSActorPathingMessageQueue
 {
 public:
     void operator=(BSActorPathingMessageQueue* queue)
     {
-        BSActorPathingMessageQueue* previous = object;
+        BSActorPathingMessageQueue* previous = pPtr;
         if (queue != previous) {
             if (queue)
-                _InterlockedIncrement(&queue->refCount);
-            object = queue;
-            if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+                _InterlockedIncrement(&queue->uiRefCount);
+            pPtr = queue;
+            if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0)
                 BSActorPathingMessageQueue_scalar_deleting_dtor(previous, 1);
         }
     }
 
-    BSActorPathingMessageQueue* object;
+    BSActorPathingMessageQueue* pPtr;
 };
 
 struct SandBoxTarget
 {
-    uint32_t kind;
-    uint32_t type;
+    uint32_t hTarget;
+    uint32_t eProcedure;
     uint32_t iBaseScore;
     uint32_t reserved0C;
     uint32_t iCachedScore;
@@ -2698,7 +2698,7 @@ struct SandBoxTargetArray : BSTArrayHeapAllocator, BSTArrayBase
 
 struct AITimeStamp
 {
-    float time;
+    float fTimeStamp;
 };
 
 
@@ -2715,7 +2715,7 @@ public:
     IAIWorldLocation* pLocation;
     const PackageTarget* pAllowedTargets;
     BSPathingRequest* spPathRequest;
-    QueuePointer spPathToFurnitureQueue;
+    BSTSmartPointer_BSActorPathingMessageQueue spPathToFurnitureQueue;
     int32_t iNumPendingPathRequests;
     uint32_t uiBitFlag;
     int32_t eProcedure;
@@ -2757,8 +2757,8 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
     while (index < count) {
         SandBoxTarget& target = PotentialTargets[index];
         bool keep = true;
-        if (target.kind == 0) {
-            switch (target.type) {
+        if (target.hTarget == 0) {
+            switch (target.eProcedure) {
             case 2:
             case 4:
                 break;
@@ -2796,7 +2796,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
         }
     }
 
-    PackageTarget* ppackTarget = TargetWrapper.target;
+    PackageTarget* ppackTarget = TargetWrapper.Pointer;
     ppackTarget->SetTargType(PACK_TARG_REFERENCE);
     ppackTarget->SetTargReference(hCurrentTargetObject);
     if (!targetLost && spcurrentTargetObject) {
@@ -2822,7 +2822,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
         bShouldPickNewProcedure = true;
         if (targetLost) {
             AITimeStamp nextScan;
-            nextScan.time = -FLT_MAX;
+            nextScan.fTimeStamp = -FLT_MAX;
             NextTimeToScanWorld = nextScan;
         }
     }
@@ -3144,7 +3144,7 @@ extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool) thr
 extern void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue *, unsigned) throw();
 class BSActorPathingMessageQueue {
 public:
-  long refs;
+  long uiRefCount;
 
   static void *operator new(size_t size) {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -3164,18 +3164,18 @@ public:
       lockCount = 0;
     }
   } MessagesALock;
-  BSActorPathingMessageQueue() : refs(0), MessagesALock() {}
+  BSActorPathingMessageQueue() : uiRefCount(0), MessagesALock() {}
 };
 static_assert(sizeof(BSActorPathingMessageQueue) == 56, "Queue size");
-struct QueuePtr {
-  BSActorPathingMessageQueue *ptr;
+struct BSTSmartPointer_BSActorPathingMessageQueue {
+  BSActorPathingMessageQueue *pPtr;
   void operator=(BSActorPathingMessageQueue *p) {
-    BSActorPathingMessageQueue *old = ptr;
+    BSActorPathingMessageQueue *old = pPtr;
     if (p != old) {
       if (p)
-        _InterlockedIncrement(&p->refs);
-      ptr = p;
-      if (old && !_InterlockedDecrement(&old->refs))
+        _InterlockedIncrement(&p->uiRefCount);
+      pPtr = p;
+      if (old && !_InterlockedDecrement(&old->uiRefCount))
         BSActorPathingMessageQueue_scalar_deleting_dtor(old, 1);
     }
   }
@@ -3303,7 +3303,7 @@ public:
   const IAIWorldLocation *pLocation;
   PackageTarget* pAllowedTargets;
   BSPathingRequest* spPathRequest;
-  QueuePtr spPathToFurnitureQueue;
+  BSTSmartPointer_BSActorPathingMessageQueue spPathToFurnitureQueue;
   int iNumPendingPathRequests;
   unsigned uiBitFlag;
   bool TestFlag(unsigned bit) const { return ((uiBitFlag >> bit) & 1) != 0; }
@@ -3312,8 +3312,8 @@ public:
   char TargetWrapper[32];
   float fProcedureDuration, fLastTimeChanged;
   struct AITimeStamp {
-    float value;
-    AITimeStamp(float v) : value(v) {}
+    float fTimeStamp;
+    AITimeStamp(float v) : fTimeStamp(v) {}
   };
   AITimeStamp NextTimeToChangeLocations, NextTimeToScanWorld,
       AtLocationLongEnough;
@@ -3443,7 +3443,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

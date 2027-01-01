@@ -134,8 +134,8 @@ namespace
         void* operator new(hk_size_t n) { return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(n)); }
         void operator delete(void* p) { hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(ConstraintTreeNode)); }
 
-        int m_bodyId;
-        hkArray<int> m_constraintIds;
+        int m_systemBodyIdx;
+        hkArray<int> m_systemChildConstraintIdxs;
         ConstraintTreeNode* m_parent;
         hkArray<ConstraintTreeNode*> m_children;
     };
@@ -168,7 +168,7 @@ namespace
             if (bodyToNodes[parentId] == -1)
             {
                 parentNode = new ConstraintTreeNode;
-                parentNode->m_bodyId = parentId;
+                parentNode->m_systemBodyIdx = parentId;
                 parentNode->m_parent = 0;
                 treeStorage.pushBack(parentNode);
                 bodyToNodes[parentId] = treeStorage.getSize() - 1;
@@ -191,7 +191,7 @@ namespace
             if (bodyToNodes[childId] == -1)
             {
                 childNode = new ConstraintTreeNode;
-                childNode->m_bodyId = childId;
+                childNode->m_systemBodyIdx = childId;
                 treeStorage.pushBack(childNode);
                 bodyToNodes[childId] = treeStorage.getSize() - 1;
             }
@@ -202,7 +202,7 @@ namespace
 
             childNode->m_parent = parentNode;
             parentNode->m_children.pushBack(childNode);
-            parentNode->m_constraintIds.pushBack(i);
+            parentNode->m_systemChildConstraintIdxs.pushBack(i);
         }
 
         int first = 0; // Q14: initialised ahead of the empty check
@@ -262,67 +262,67 @@ namespace ns_hkaSkeleton_ctor_hknpRagdollUtils {
 
 
 
-struct hkArray_short_hkContainerHeapAllocator
+struct hkArray_short
 {
-    hkArray_short_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkaBone_hkContainerHeapAllocator
+struct hkArray_hkaBone
 {
-    hkArray_hkaBone_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkaBone() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkQsTransformf_hkContainerHeapAllocator
+struct hkArray_hkQsTransformf
 {
-    hkArray_hkQsTransformf_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkQsTransformf() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_float_hkContainerHeapAllocator
+struct hkArray_float
 {
-    hkArray_float_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_float() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkStringPtr_hkContainerHeapAllocator
+struct hkArray_hkStringPtr
 {
-    hkArray_hkStringPtr_hkContainerHeapAllocator() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkStringPtr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkaSkeleton_LocalFrameOnBone_hkContainer_7a27
+struct hkArray_hkaSkeleton_LocalFrameOnBone
 {
-    hkArray_hkaSkeleton_LocalFrameOnBone_hkContainer_7a27() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkaSkeleton_LocalFrameOnBone() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
-struct hkArray_hkaSkeleton_Partition_hkContainerHeapAll_6810
+struct hkArray_hkaSkeleton_Partition
 {
-    hkArray_hkaSkeleton_Partition_hkContainerHeapAll_6810() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkaSkeleton_Partition() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 class hkaSkeleton : public hkReferencedObject
@@ -331,13 +331,13 @@ public:
     hkaSkeleton();
 
     hkStringPtr m_name;   // 10
-    hkArray_short_hkContainerHeapAllocator m_parentIndices;   // 18 hkArray<short,hkContainerHeapAllocator>
-    hkArray_hkaBone_hkContainerHeapAllocator m_bones;   // 28 hkArray<hkaBone,hkContainerHeapAllocator>
-    hkArray_hkQsTransformf_hkContainerHeapAllocator m_referencePose;   // 38 hkArray<hkQsTransformf,hkContainerHeapAllocator>
-    hkArray_float_hkContainerHeapAllocator m_referenceFloats;   // 48 hkArray<float,hkContainerHeapAllocator>
-    hkArray_hkStringPtr_hkContainerHeapAllocator m_floatSlots;   // 58 hkArray<hkStringPtr,hkContainerHeapAllocator>
-    hkArray_hkaSkeleton_LocalFrameOnBone_hkContainer_7a27 m_localFrames;   // 68 hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator>
-    hkArray_hkaSkeleton_Partition_hkContainerHeapAll_6810 m_partitions;   // 78 hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator>
+    hkArray_short m_parentIndices;   // 18 hkArray<short,hkContainerHeapAllocator>
+    hkArray_hkaBone m_bones;   // 28 hkArray<hkaBone,hkContainerHeapAllocator>
+    hkArray_hkQsTransformf m_referencePose;   // 38 hkArray<hkQsTransformf,hkContainerHeapAllocator>
+    hkArray_float m_referenceFloats;   // 48 hkArray<float,hkContainerHeapAllocator>
+    hkArray_hkStringPtr m_floatSlots;   // 58 hkArray<hkStringPtr,hkContainerHeapAllocator>
+    hkArray_hkaSkeleton_LocalFrameOnBone m_localFrames;   // 68 hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator>
+    hkArray_hkaSkeleton_Partition m_partitions;   // 78 hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator>
 };
 
 hkaSkeleton::hkaSkeleton()

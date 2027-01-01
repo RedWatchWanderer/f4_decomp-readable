@@ -392,7 +392,7 @@ namespace ns_BSShaderResourceManager_LoadTexture {
 struct Texture
 {
     char pad00[0x3d];
-    uint8_t value;              // 0x3d
+    uint8_t uiDegradeLevel;              // 0x3d
 };
 
 struct NiTexture
@@ -400,7 +400,7 @@ struct NiTexture
     char pad00[0x18];
     uint32_t uiFlags;             // 0x18
     char pad1c[0x30 - 0x1c];
-    char name[8];               // 0x30
+    char spStream[8];               // 0x30
     Texture* pRendererTexture; // 0x38
     uint8_t DesiredDegradeLevel;           // 0x40
     uint8_t SavedDegradeLevel;
@@ -440,7 +440,7 @@ public:
 void BSShaderResourceManager::LoadTexture(NiTexture* apTexture)
 {
     Temp_BSResourceNiBinaryStream_dtor stream;
-    BSResourceNiBinaryStream_ctor_BSTSmartPointer(&stream, apTexture->name, true, 0);
+    BSResourceNiBinaryStream_ctor_BSTSmartPointer(&stream, apTexture->spStream, true, 0);
     BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, apTexture->DesiredDegradeLevel);
     bool pinned = apTexture->IsPinned();
     Texture* resource = BSGraphics_Renderer_CreateTextureFromStream(&BSGraphics_gRenderer, &stream, apTexture->options & 1, (apTexture->options >> 1) & 1, pinned);
@@ -451,7 +451,7 @@ void BSShaderResourceManager::LoadTexture(NiTexture* apTexture)
             apTexture->uiFlags |= 0x40;
         else
             apTexture->uiFlags &= ~0x40;
-        apTexture->DesiredDegradeLevel = resource->value;
+        apTexture->DesiredDegradeLevel = resource->uiDegradeLevel;
         BSGraphics_Renderer_SetTextureLoadLevel(&BSGraphics_gRenderer, 0);
     }
 }
@@ -580,7 +580,7 @@ class BSShaderResourceManager;
 // src: reasoned layout from this function: the geometry's renderer data (a byte at +0x3D)
 struct Texture {
     uint8_t unk00[0x3d];
-    uint8_t unk3D;  // 3D
+    uint8_t uiDegradeLevel;  // 3D
 };
 
 extern char BSGraphics_gRenderer;  // the renderer the data is registered with
@@ -614,7 +614,7 @@ void BSShaderResourceManager_FinishStreamingTexture(BSShaderResourceManager* man
         } else {
             apTexture->uiFlags &= ~0x40u;
         }
-        uint8_t value = ptex->unk3D;
+        uint8_t value = ptex->uiDegradeLevel;
         apTexture->uiFlags &= ~0x400u;
         apTexture->DesiredDegradeLevel = value;
     }
@@ -697,16 +697,16 @@ struct BSShaderResourceManager;
 // Holder object referenced by a resource entry. Only the level byte is named; the other fields are unnamed
 // scalars that keep the members in place.
 struct Texture {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pSRView;
+    uint64_t pTexture2D;
+    uint64_t pUAView;
+    uint64_t pStreamData;
+    uint64_t pRequestEventToWait;
+    uint64_t Header;
     uint64_t unk30;
-    uint32_t unk38;
-    uint8_t unk3c;
-    uint8_t level;
+    uint32_t uiCreationFrame;
+    uint8_t uiMinLOD;
+    uint8_t uiDegradeLevel;
 };
 
 // Resource entry passed by the caller. Its flags word carries a one-shot marker that is consumed here.
@@ -736,7 +736,7 @@ bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceMana
     uint32_t* out = &aruiOldLevel;
     Texture* pbsgtex = apTexture->pRendererTexture;
     uint8_t wanted = apTexture->DesiredDegradeLevel;
-    uint32_t uidegradeLevel = pbsgtex->level;
+    uint32_t uidegradeLevel = pbsgtex->uiDegradeLevel;
     bool bresult;
     if (uidegradeLevel > wanted) {
         Texture* replacement = nullptr;
@@ -771,18 +771,18 @@ struct ResourceStream;
 struct ShaderRegistry;
 struct ShaderEntry;
 
-struct StreamRef
+struct BSTSmartPointer_BSResource_Stream
 {
-    ResourceStream* stream;
+    ResourceStream* pPtr;
 };
 
-struct ShaderResource
+struct NiTexture
 {
     std::aligned_storage<0x18, 8>::type header;
-    uint32_t flags;
+    uint32_t uiFlags;
     std::aligned_storage<0x14, 4>::type resourceSettings;
-    StreamRef backingStream;
-    ShaderEntry* registryEntry;
+    BSTSmartPointer_BSResource_Stream spStream;
+    ShaderEntry* pRendererTexture;
 };
 
 struct BSResourceNiBinaryStream
@@ -792,23 +792,23 @@ struct BSResourceNiBinaryStream
 
 extern ShaderRegistry BSGraphics_gRenderer;
 
-void BSResourceNiBinaryStream_ctor_BSTSmartPointer(BSResourceNiBinaryStream* stream, const StreamRef& source, bool read, bool buffered);
+void BSResourceNiBinaryStream_ctor_BSTSmartPointer(BSResourceNiBinaryStream* stream, const BSTSmartPointer_BSResource_Stream& source, bool read, bool buffered);
 void BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(ShaderRegistry* registry, ShaderEntry* entry, BSResourceNiBinaryStream* stream);
 void BSResourceNiBinaryStream_dtor(BSResourceNiBinaryStream* stream);
 
 struct ShaderResourceManager;
 
-void BSShaderResourceManager_LoadUpgradeTextureData(ShaderResourceManager*, ShaderResource* apTexture)
+void BSShaderResourceManager_LoadUpgradeTextureData(ShaderResourceManager*, NiTexture* apTexture)
 {
-    const StreamRef& source = apTexture->backingStream;
-    if (source.stream)
+    const BSTSmartPointer_BSResource_Stream& source = apTexture->spStream;
+    if (source.pPtr)
     {
         BSResourceNiBinaryStream stream;
         BSResourceNiBinaryStream_ctor_BSTSmartPointer(&stream, source, true, false);
-        BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, apTexture->registryEntry, &stream);
+        BSGraphics_Renderer_LoadUpgradeTextureDataFromStream(&BSGraphics_gRenderer, apTexture->pRendererTexture, &stream);
         BSResourceNiBinaryStream_dtor(&stream);
     }
-    apTexture->flags &= ~0x10u;
+    apTexture->uiFlags &= ~0x10u;
 }
 }   // namespace ns_BSShaderResourceManager_LoadUpgradeTextureData
 
@@ -827,16 +827,16 @@ namespace BSTextureStreamer {
 namespace BSGraphics {
     class Texture {
     public:
-        unsigned __int64 uiUnknown00;  // meaning unknown
-        unsigned __int64 uiUnknown08;  // meaning unknown
-        unsigned __int64 uiUnknown10;  // meaning unknown
-        unsigned __int64 uiUnknown18;  // meaning unknown
-        unsigned __int64 uiUnknown20;  // meaning unknown
-        unsigned __int64 uiUnknown28;  // meaning unknown
+        unsigned __int64 pSRView;  // meaning unknown
+        unsigned __int64 pTexture2D;  // meaning unknown
+        unsigned __int64 pUAView;  // meaning unknown
+        unsigned __int64 pStreamData;  // meaning unknown
+        unsigned __int64 pRequestEventToWait;  // meaning unknown
+        unsigned __int64 Header;  // meaning unknown
         unsigned __int64 uiUnknown30;  // meaning unknown
-        unsigned int uiUnknown38;      // meaning unknown
-        unsigned char ucUnknown3C;     // meaning unknown
-        unsigned char ucDegradeLevel;  // guess: current mip degrade level
+        unsigned int uiCreationFrame;      // meaning unknown
+        unsigned char uiMinLOD;     // meaning unknown
+        unsigned char uiDegradeLevel;  // guess: current mip degrade level
     };
 
     class Renderer {
@@ -880,7 +880,7 @@ bool BSShaderResourceManager::UpdateStreamingTextureToDesiredMipLevel(NiTexture*
 {
     BSGraphics::Texture* pbsgtex = apTexture->pRendererTexture;
     unsigned int uiDesiredLevel = apTexture->DesiredDegradeLevel;
-    unsigned int uidegradeLevel = pbsgtex->ucDegradeLevel;
+    unsigned int uidegradeLevel = pbsgtex->uiDegradeLevel;
     bool bresult = false;
 
     if (uidegradeLevel > uiDesiredLevel) {
@@ -902,7 +902,7 @@ bool BSShaderResourceManager::UpdateStreamingTextureToDesiredMipLevel(NiTexture*
             apTexture->pRendererTexture = pnewbsgtex;
             BSGraphics_gRenderer.DecRef(pbsgtex);
         }
-        bresult = pbsgtex->ucDegradeLevel == uiDesiredLevel;
+        bresult = pbsgtex->uiDegradeLevel == uiDesiredLevel;
         if (!bresult)
             apTexture->uiFlags |= NiTexture::STREAMING_PENDING;
         else
@@ -1004,7 +1004,7 @@ class NiSkinInstance;
 
 struct NiBound
 {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
 };
 
@@ -1085,7 +1085,7 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
         mesh->uiNumPrimitivesA[level] = apLevels[level];
 
     float radius = apTriShape->modelBound.radius;
-    mesh->modelBound.center = apTriShape->modelBound.center;
+    mesh->modelBound.m_kCenter = apTriShape->modelBound.m_kCenter;
     mesh->modelBound.radius = radius;
     return mesh;
 }
@@ -1292,47 +1292,47 @@ extern bool BSFadeNode_bFadeEnabled;
 extern bool BSFadeNode_bDrawFadingEnabled;
 
 // src: reasoned layout. The settings record the renderer asks the shader resource manager for.
-struct ShaderManagerSettings {
-    void* block0;        // 00
-    void* block1;        // 08
-    void* block2;        // 10
-    float value18;      // 18
-    float value1c;      // 1C
-    float value20;      // 20
-    float value24;      // 24
-    float value28;      // 28
-    float value2c;      // 2C
-    float value30;      // 30
-    float value34;      // 34
-    float value38;      // 38
-    float value3c;      // 3C
-    uint32_t value40;    // 40
-    uint32_t flag44;     // 44
-    uint32_t flag48;     // 48
+struct IRendererResourceManager_FadeNodeSettings {
+    void* pFadeOutMultiplierAddr;        // 00
+    void* pMeshLODLevel1FadeAddr;        // 08
+    void* pMeshLODLevel2FadeAddr;        // 10
+    float fDistanceMultiplier;      // 18
+    float fMeshLODFadePercent;      // 1C
+    float fMeshLODFadeTime;      // 20
+    float fFadeOutAlphaThreshold;      // 24
+    float fFadeInAlphaThreshold;      // 28
+    float fMaxFadeIncrement;      // 2C
+    float fActorAlphaFadeSeconds;      // 30
+    float fFadeInTime;      // 34
+    float fFadeOutTime;      // 38
+    float fMeshLODFadeBound;      // 3C
+    uint32_t iFadeCounter;    // 40
+    uint32_t uiFadeEnabled;     // 44
+    uint32_t uiDrawFadeEnabled;     // 48
 };
 
 class BSShaderResourceManager;
 
 // src: RTTI (slot 50 of BSShaderResourceManager's vtable) and a reasoned name. Copies the current renderer settings,
 // three of the manager's tables and its global parameters, into settings.
-void GetSettings(BSShaderResourceManager* manager, ShaderManagerSettings* aSettings)
+void GetSettings(BSShaderResourceManager* manager, IRendererResourceManager_FadeNodeSettings* aSettings)
 {
-    aSettings->block0 = &BSFadeNode_pfFadeOutMultiplierA;
-    aSettings->block1 = &BSFadeNode_fMeshLODLevel1Fade;
-    aSettings->block2 = &BSFadeNode_fMeshLODLevel2Fade;
-    aSettings->value18 = BSFadeNode_fDistanceMultiplier;
-    aSettings->value1c = BSFadeNode_fMeshLODFadePercent;
-    aSettings->value20 = BSFadeNode_fMeshLODFadeTime;
-    aSettings->value24 = BSFadeNode_fFadeOutAlphaThreshold;
-    aSettings->value28 = BSFadeNode_fFadeInAlphaThreshold;
-    aSettings->value2c = BSFadeNode_maxFadeIncrement;
-    aSettings->value30 = BSFadeNode_fActorAlphaFadeSeconds;
-    aSettings->value34 = BSFadeNode_fFadeInTime;
-    aSettings->value38 = BSFadeNode_fFadeOutTime;
-    aSettings->value3c = BSFadeNode_fMeshLODFadeBound;
-    aSettings->value40 = BSFadeNode_iFadeCounter;
-    aSettings->flag44 = BSFadeNode_bFadeEnabled;
-    aSettings->flag48 = BSFadeNode_bDrawFadingEnabled;
+    aSettings->pFadeOutMultiplierAddr = &BSFadeNode_pfFadeOutMultiplierA;
+    aSettings->pMeshLODLevel1FadeAddr = &BSFadeNode_fMeshLODLevel1Fade;
+    aSettings->pMeshLODLevel2FadeAddr = &BSFadeNode_fMeshLODLevel2Fade;
+    aSettings->fDistanceMultiplier = BSFadeNode_fDistanceMultiplier;
+    aSettings->fMeshLODFadePercent = BSFadeNode_fMeshLODFadePercent;
+    aSettings->fMeshLODFadeTime = BSFadeNode_fMeshLODFadeTime;
+    aSettings->fFadeOutAlphaThreshold = BSFadeNode_fFadeOutAlphaThreshold;
+    aSettings->fFadeInAlphaThreshold = BSFadeNode_fFadeInAlphaThreshold;
+    aSettings->fMaxFadeIncrement = BSFadeNode_maxFadeIncrement;
+    aSettings->fActorAlphaFadeSeconds = BSFadeNode_fActorAlphaFadeSeconds;
+    aSettings->fFadeInTime = BSFadeNode_fFadeInTime;
+    aSettings->fFadeOutTime = BSFadeNode_fFadeOutTime;
+    aSettings->fMeshLODFadeBound = BSFadeNode_fMeshLODFadeBound;
+    aSettings->iFadeCounter = BSFadeNode_iFadeCounter;
+    aSettings->uiFadeEnabled = BSFadeNode_bFadeEnabled;
+    aSettings->uiDrawFadeEnabled = BSFadeNode_bDrawFadingEnabled;
 }
 }   // namespace ns_BSShaderResourceManager_GetFadeNodeSettings
 

@@ -18,9 +18,9 @@ extern void ExtraDataList_dtor(ExtraDataList *) throw();
 class ExtraDataList {
 public:
   TESObjectREFR *GetLinkedRefChild(BGSKeyword *, TESObjectREFR *);
-  long refCount;
+  long uiRefCount;
   void release() {
-    if (!_InterlockedDecrement(&refCount)) {
+    if (!_InterlockedDecrement(&uiRefCount)) {
       ExtraDataList_dtor(this);
       MemoryManager::Instance().Deallocate(this, false);
     }
@@ -88,7 +88,7 @@ public:
   TESObjectCELL *pParentCell;
   NiPoint3 angle;
   char locationAndLoadedData[0x34];
-  ExtraDataList *extraList;
+  ExtraDataList *spExtraList;
   NiPoint3 &GetObjectCenter(NiPoint3 &) const;
   TESWorldSpace *GetWorldSpace() const;
   void SetLinkedRef(TESObjectREFR *, BGSKeyword *);
@@ -193,27 +193,27 @@ public:
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void reset() {
-    if (ptr) {
+    if (m_pObject) {
       NiPointer previous;
-      previous.ptr = ptr;
-      ptr = 0;
+      previous.m_pObject = m_pObject;
+      m_pObject = 0;
     }
   }
-  T *operator->() const { return ptr; }
-  operator T *() const { return ptr; }
+  T *operator->() const { return m_pObject; }
+  operator T *() const { return m_pObject; }
   NiPointer &operator=(T *apObject) {
-    T *pold = ptr;
+    T *pold = m_pObject;
     if (pold != apObject) {
       if (apObject)
         apObject->IncRefCount();
-      ptr = apObject;
+      m_pObject = apObject;
       if (pold)
         pold->Release();
     }
@@ -244,14 +244,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.ptr->m_uiRefCount) >> 11) !=
+        (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) !=
             iIndex) {
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut.reset();
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 class INSTANCE_FILTER;
 class BGSObjectInstanceExtra;
@@ -259,21 +259,21 @@ struct NEW_REFR_DATA {
   NEW_REFR_DATA(const NiPoint3 &arLocation, const NiPoint3 &arDirection,
                 TESBoundObject *apObject, TESObjectCELL *apInterior,
                 TESWorldSpace *apWorld, BGSPrimitiveBox *primitive)
-      : location(arLocation.x, arLocation.y, arLocation.z),
-        direction(arDirection.x, arDirection.y, arDirection.z),
-        object(apObject), interior(apInterior), world(apWorld), reference(0),
-        addPrimitive(primitive), additionalData(0), instanceFilter(0),
-        modExtra(0), maxLevel(0), forcePersist(false),
-        clearStillLoadingFlag(true), initializeScripts(true),
-        initiallyDisabled(false) {}
+      : kLocation(arLocation.x, arLocation.y, arLocation.z),
+        kDirection(arDirection.x, arDirection.y, arDirection.z),
+        pObject(apObject), pInterior(apInterior), pWorld(apWorld), pReference(0),
+        pAddPrimitive(primitive), pAdditionalData(0), pInstanceFilter(0),
+        pModExtra(0), uiMaxLevel(0), bForcePersist(false),
+        bClearStillLoadingFlag(true), bInitializeScripts(true),
+        bInitiallyDisabled(false) {}
   virtual void HandlePre3D(TESObjectREFR *) {}
-  NiPoint3 location, direction;
-  TESBoundObject *object;
-  TESObjectCELL *interior;
-  TESWorldSpace *world;
-  TESObjectREFR *reference;
-  BGSPrimitiveBox *addPrimitive;
-  void *additionalData;
+  NiPoint3 kLocation, kDirection;
+  TESBoundObject *pObject;
+  TESObjectCELL *pInterior;
+  TESWorldSpace *pWorld;
+  TESObjectREFR *pReference;
+  BGSPrimitiveBox *pAddPrimitive;
+  void *pAdditionalData;
   struct ExtraOwner {
     ExtraDataList *ptr;
     ExtraOwner() : ptr(0) {}
@@ -281,12 +281,12 @@ struct NEW_REFR_DATA {
       if (ptr)
         ptr->release();
     }
-  } extra;
-  INSTANCE_FILTER* instanceFilter;
-  BGSObjectInstanceExtra* modExtra;
-  unsigned short maxLevel;
-  bool forcePersist, clearStillLoadingFlag, initializeScripts,
-      initiallyDisabled;
+  } spExtra;
+  INSTANCE_FILTER* pInstanceFilter;
+  BGSObjectInstanceExtra* pModExtra;
+  unsigned short uiMaxLevel;
+  bool bForcePersist, bClearStillLoadingFlag, bInitializeScripts,
+      bInitiallyDisabled;
 };
 class TESDataHandler {
 public:
@@ -322,7 +322,7 @@ void SoundUtils::PlaceAcousticSpaceAtRef(TESObjectREFR &arRef) {
                                 : 0;
   if (!pspaceKeyword || !pspaceToPlace || (arRef.sInGameFormFlags & 1))
     return;
-  if (arRef.extraList->GetLinkedRefChild(pspaceKeyword, 0)) {
+  if (arRef.spExtraList->GetLinkedRefChild(pspaceKeyword, 0)) {
     EnableAcousticSpaceForRef(arRef);
   } else {
     NiPoint3 center;

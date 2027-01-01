@@ -3163,10 +3163,10 @@ void operator_delete_BGSAIWorldLocation(void* apMemory);
 void std_vector_Tidy_OurReader(void* apVec);
 void std_vector_push_back_Json(void* apVec, const void* apVal);
 
-struct SimpleString;
-SimpleString* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(SimpleString* apDst, const SimpleString* apSrc, size_t auiOff, size_t auiCount);
+struct std_basic_string_char;
+std_basic_string_char* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(std_basic_string_char* apDst, const std_basic_string_char* apSrc, size_t auiOff, size_t auiCount);
 
-struct SimpleString
+struct std_basic_string_char
 {
     union _Bxty
     {
@@ -3177,14 +3177,14 @@ struct SimpleString
     size_t _Mysize;
     size_t _Myres;
 
-    SimpleString()
+    std_basic_string_char()
     {
         _Myres = 15;
         _Mysize = 0;
         _Bx._Buf[0] = '\0';
     }
 
-    ~SimpleString()
+    ~std_basic_string_char()
     {
         if (_Myres >= 16)
         {
@@ -3192,7 +3192,7 @@ struct SimpleString
         }
     }
 
-    SimpleString& operator=(const SimpleString& arOther)
+    std_basic_string_char& operator=(const std_basic_string_char& arOther)
     {
         if (this != &arOther)
         {
@@ -3245,7 +3245,7 @@ namespace Json
         {
             ptrdiff_t offset_start;
             ptrdiff_t offset_limit;
-            SimpleString message;
+            std_basic_string_char message;
         };
 
         struct Token
@@ -3258,7 +3258,7 @@ namespace Json
         struct ErrorInfo
         {
             Token token_;
-            SimpleString message_;
+            std_basic_string_char message_;
             const char* extra_;
         };
 
@@ -3290,7 +3290,7 @@ namespace Json
 
         uint8_t nodes_[0x28];
         Deque errors_;
-        SimpleString document_;
+        std_basic_string_char document_;
         const char* begin_;
 
         std::vector<StructuredError> getStructuredErrors() const;

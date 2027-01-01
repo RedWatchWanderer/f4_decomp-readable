@@ -100,7 +100,7 @@ public:
     char cUnknown10[0xBC - 0x10]; // not modelled
     float fUnknownBC;
     char cUnknownC0[0x108 - 0xC0]; // not modelled
-    uint64_t uiUnknown108;
+    uint64_t m_uFlags;
     char cUnknown110[0x140 - 0x110]; // not modelled
 };
 
@@ -151,8 +151,8 @@ public:
 // Grass type map: a scatter table of 64-bit keys.  src: PC_PDB_2019 layout (size 48, members at their offsets)
 struct GrassTypeMapEntry
 {
-    uint64_t uiKey;
-    GrassType* pValue;
+    uint64_t Key;
+    GrassType* Value;
     GrassTypeMapEntry* pNext;
 };
 
@@ -262,7 +262,7 @@ BGSGrassManager::BGSGrassManager()
 
     spGrassNode = new NiNode(64);
     NiNode* pGrassNode = spGrassNode;
-    pGrassNode->uiUnknown108 |= 0x800;
+    pGrassNode->m_uFlags |= 0x800;
     pGrassNode->fUnknownBC = 1.0f;
     BSShaderManager_St->SetAt(6, spGrassNode);
 

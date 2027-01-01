@@ -163,9 +163,9 @@ public:
 class EquippedItem
 {
 public:
-    BGSObjectInstance item;
+    BGSObjectInstance Item;
     const BGSEquipSlot* pEquipSlot;
-    BGSEquipIndex equipIndex;
+    BGSEquipIndex EquipIndex;
     NiPointer<NiRefCountedData> spData;
 };
 
@@ -179,7 +179,7 @@ class PlayerCharacter;
 // The closure of the lambda that walks the collected items (it captures this).
 struct lambda_81847629b7d7a3e80acd239482208945
 {
-    PlayerCharacter* pThis;
+    PlayerCharacter* __this;
 };
 
 template <class T, class Allocator>
@@ -349,7 +349,7 @@ public:
 
     bool GetFlag4() const { return (uiFlagsB8 >> 4) & 1; }   // src: reasoned (bit 4 of the flags at +0xB8)
     char padbc[4];
-    uint32_t uiFieldC0;
+    uint32_t ePROCEDURE_TYPE;
 
 };
 
@@ -583,8 +583,8 @@ public:
     bool InitiateSitSleepPackage(TESObjectREFR* apCurrentFurniture);
 
     char pad308[0xd68 - 0x308];
-    BSPointerHandle<TESObjectREFR> hWorkstation;
-    BSPointerHandle<Actor> hWorkstationUser;
+    BSPointerHandle<TESObjectREFR> hWorkstationBeingLeft;
+    BSPointerHandle<Actor> hActorLeavingWorkstation;
     char padd70[0xdfd - 0xd70];
     uint8_t cFlagsDFD;
     uint8_t cFlagsDFE;
@@ -613,14 +613,14 @@ bool PlayerCharacter::InitiateSitSleepPackage(TESObjectREFR* apCurrentFurniture)
             PackageLocation loc;
             loc.SetLocReference(apCurrentFurniture);
             pPackage->SetPackageLocation(&loc);
-            pPackage->uiFieldC0 = 0;
+            pPackage->ePROCEDURE_TYPE = 0;
             PutCreatedPackage(pPackage, true, true, false);
             apCurrentFurniture->DisableInputForPlayer("InitiateSitSleepPackage", 0x925);
             pCurrentProcess->SetFurniture(*this, apCurrentFurniture->GetHandle());
             bResult = true;
         } else {
             NiPointer<TESObjectREFR> spworkstation;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hWorkstation, spworkstation);
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hWorkstationBeingLeft, spworkstation);
             if (apCurrentFurniture == spworkstation ||
                 (apCurrentFurniture->pObjectReference && (apCurrentFurniture->pObjectReference->formType == 0x37 || apCurrentFurniture->pObjectReference->IsWorkbench(apCurrentFurniture)))) {
                 BSPointerHandle<Actor> hactor = apCurrentFurniture->GetMarkerUser(0, true);
@@ -628,8 +628,8 @@ bool PlayerCharacter::InitiateSitSleepPackage(TESObjectREFR* apCurrentFurniture)
                 BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
                 if (spactor) {
                     if (!spactor->GetCurrentPackage() || spactor->GetCurrentPackage()->GetFlag4()) {
-                        hWorkstationUser = hactor;
-                        hWorkstation = apCurrentFurniture->GetHandle();
+                        hActorLeavingWorkstation = hactor;
+                        hWorkstationBeingLeft = apCurrentFurniture->GetHandle();
                         spactor->ExitFurniture();
                     }
                     SendHUDMessage::ShowHUDMessage(sObjectInUse_uValue_str, 0, true, true);
@@ -678,23 +678,23 @@ class BSAnimationGraphManager;
 template <class T>
 class BSTSmartPointer {
 public:
-    __forceinline BSTSmartPointer() : pObj(0) {}
+    __forceinline BSTSmartPointer() : pPtr(0) {}
     __forceinline ~BSTSmartPointer() {
-        T* p = pObj;
+        T* p = pPtr;
         if (p && _InterlockedDecrement(&p->iRefCount) == 0) {
             delete p;
         }
     }
-    __forceinline T* operator->() const { return pObj; }
-    __forceinline operator bool() const { return pObj != 0; }
+    __forceinline T* operator->() const { return pPtr; }
+    __forceinline operator bool() const { return pPtr != 0; }
 
-    T* pObj;
+    T* pPtr;
 };
 
 namespace {
 struct SetIsFirstPersonActiveVarFunctor {
-    __forceinline SetIsFirstPersonActiveVarFunctor(bool abActive) : bActive(abActive) {}
-    bool bActive;
+    __forceinline SetIsFirstPersonActiveVarFunctor(bool abActive) : bFirstPersonActive(abActive) {}
+    bool bFirstPersonActive;
 };
 } // namespace
 
@@ -710,8 +710,8 @@ struct GetEventSourcePointersFunctor {
 
 template <class T>
 struct VisithkbGraphFunctor {
-    __forceinline VisithkbGraphFunctor(T& arFunc) : pFunc(&arFunc) {}
-    T* pFunc;
+    __forceinline VisithkbGraphFunctor(T& arFunc) : rFunctor(&arFunc) {}
+    T* rFunctor;
 };
 
 } // namespace AnimationSystemUtils
@@ -809,7 +809,7 @@ protected:
         BSScrapArray<BSTEventSource<BSAnimationGraphEvent>*> kSources(2);
         if (spMgr) {
             AnimationSystemUtils::GetEventSourcePointersFunctor<BSAnimationGraphEvent> kFunc(&kSources, false);
-            BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(spMgr.pObj, kFunc);
+            BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(spMgr.pPtr, kFunc);
         }
         if (uiActive < kSources.size) {
             arOut = kSources[uiActive];
@@ -826,7 +826,7 @@ protected:
         BSScrapArray<BSTEventSource<BSMovementDataChangedEvent>*> kSources(2);
         if (spMgr) {
             AnimationSystemUtils::GetEventSourcePointersFunctor<BSMovementDataChangedEvent> kFunc(&kSources, false);
-            BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent(spMgr.pObj, kFunc);
+            BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent(spMgr.pPtr, kFunc);
         }
         if (uiActive < kSources.size) {
             arOut = kSources[uiActive];
@@ -843,7 +843,7 @@ protected:
         BSScrapArray<BSTEventSource<BSTransformDeltaEvent>*> kSources(2);
         if (spMgr) {
             AnimationSystemUtils::GetEventSourcePointersFunctor<BSTransformDeltaEvent> kFunc(&kSources, false);
-            BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(spMgr.pObj, kFunc);
+            BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(spMgr.pPtr, kFunc);
         }
         if (uiActive < kSources.size) {
             arOut = kSources[uiActive];
@@ -885,7 +885,7 @@ void PlayerCharacter::SwitchBehaviorGraph()
 
     SetIsFirstPersonActiveVarFunctor setVarFunctor(spgraphManager->uiActiveGraph == 1);
     AnimationSystemUtils::VisithkbGraphFunctor<SetIsFirstPersonActiveVarFunctor> visithkbGraphFunctor(setVarFunctor);
-    BSAnimationGraphManager_ForEachAnimationGraph_SetIsFirstPersonActiveVarFunctor(spgraphManager.pObj, visithkbGraphFunctor);
+    BSAnimationGraphManager_ForEachAnimationGraph_SetIsFirstPersonActiveVarFunctor(spgraphManager.pPtr, visithkbGraphFunctor);
 
     if (GetActiveGraphEventSource(pAnimSrc)) {
         BSTEventSource_BSAnimationGraphEvent_RegisterSink(pAnimSrc, BSTSingletonSDMBase_pinstanceS_ActorMediator);

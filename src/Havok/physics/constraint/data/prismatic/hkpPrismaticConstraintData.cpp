@@ -21,7 +21,7 @@ namespace ns_hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
 class hkFinishLoadedObjectFlag
 {
 public:
-    uint32_t value;
+    uint32_t m_finishing;
 };
 
 class hkpPrismaticConstraintData
@@ -31,19 +31,19 @@ public:
     {
     public:
         uint8_t unknown000[0x94];
-        int16_t unknown094;
-        int16_t unknown096;
+        int16_t m_motor_m_initializedOffset;
+        int16_t m_motor_m_previousTargetPositionOffset;
     };
 };
 
 hkpPrismaticConstraintData::Atoms* hkpPrismaticConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag(hkpPrismaticConstraintData::Atoms* object, hkFinishLoadedObjectFlag f)
 {
-    object->unknown094 = -1;
-    object->unknown096 = -1;
-    if (f.value != 0)
+    object->m_motor_m_initializedOffset = -1;
+    object->m_motor_m_previousTargetPositionOffset = -1;
+    if (f.m_finishing != 0)
     {
-        object->unknown094 = 0x50;
-        object->unknown096 = 0x54;
+        object->m_motor_m_initializedOffset = 0x50;
+        object->m_motor_m_previousTargetPositionOffset = 0x54;
     }
     return object;
 }
@@ -287,14 +287,14 @@ void hkpPrismaticConstraintData::setInWorldSpace(const hkTransformf& bodyATransf
 struct Prismatic
 {
     char pad[0x30];
-    __m128 axisA;        // 0x30
-    __m128 axisAPerp;    // 0x40
-    __m128 binormalA;    // 0x50
-    __m128 pivotA;       // 0x60
-    __m128 axisB;        // 0x70
-    __m128 axisBPerp;    // 0x80
-    __m128 binormalB;    // 0x90
-    __m128 pivotB;       // 0xa0
+    __m128 m_atoms_m_transforms_m_transformA_m_rotation_m_col0;        // 0x30
+    __m128 m_atoms_m_transforms_m_transformA_m_rotation_m_col1;    // 0x40
+    __m128 m_atoms_m_transforms_m_transformA_m_rotation_m_col2;    // 0x50
+    __m128 m_atoms_m_transforms_m_transformA_m_translation;       // 0x60
+    __m128 m_atoms_m_transforms_m_transformB_m_rotation_m_col0;        // 0x70
+    __m128 m_atoms_m_transforms_m_transformB_m_rotation_m_col1;    // 0x80
+    __m128 m_atoms_m_transforms_m_transformB_m_rotation_m_col2;    // 0x90
+    __m128 m_atoms_m_transforms_m_transformB_m_translation;       // 0xa0
 };
 
 static __forceinline void normalize3(__m128& v)
@@ -320,18 +320,18 @@ void hkpPrismaticConstraintData_setInBodySpace(Prismatic* self, const __m128* pi
                    const __m128* axisA, const __m128* axisB,
                    const __m128* axisAPerp, const __m128* axisBPerp)
 {
-    self->pivotA = *pivotA;
-    self->pivotB = *pivotB;
-    self->axisA = *axisA;
-    normalize3(self->axisA);
-    self->axisAPerp = *axisAPerp;
-    normalize3(self->axisAPerp);
-    self->binormalA = perpendicular(self->axisA, self->axisAPerp);
-    self->axisB = *axisB;
-    normalize3(self->axisB);
-    self->axisBPerp = *axisBPerp;
-    normalize3(self->axisBPerp);
-    self->binormalB = perpendicular(self->axisB, self->axisBPerp);
+    self->m_atoms_m_transforms_m_transformA_m_translation = *pivotA;
+    self->m_atoms_m_transforms_m_transformB_m_translation = *pivotB;
+    self->m_atoms_m_transforms_m_transformA_m_rotation_m_col0 = *axisA;
+    normalize3(self->m_atoms_m_transforms_m_transformA_m_rotation_m_col0);
+    self->m_atoms_m_transforms_m_transformA_m_rotation_m_col1 = *axisAPerp;
+    normalize3(self->m_atoms_m_transforms_m_transformA_m_rotation_m_col1);
+    self->m_atoms_m_transforms_m_transformA_m_rotation_m_col2 = perpendicular(self->m_atoms_m_transforms_m_transformA_m_rotation_m_col0, self->m_atoms_m_transforms_m_transformA_m_rotation_m_col1);
+    self->m_atoms_m_transforms_m_transformB_m_rotation_m_col0 = *axisB;
+    normalize3(self->m_atoms_m_transforms_m_transformB_m_rotation_m_col0);
+    self->m_atoms_m_transforms_m_transformB_m_rotation_m_col1 = *axisBPerp;
+    normalize3(self->m_atoms_m_transforms_m_transformB_m_rotation_m_col1);
+    self->m_atoms_m_transforms_m_transformB_m_rotation_m_col2 = perpendicular(self->m_atoms_m_transforms_m_transformB_m_rotation_m_col0, self->m_atoms_m_transforms_m_transformB_m_rotation_m_col1);
 }
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
@@ -423,8 +423,8 @@ public:
     char pad60[0x10];
     hkRotationf m_transformB;       // 0x70
     char padA0[0x10c - 0xa0];
-    float m_minLimit;               // 0x10c
-    float m_maxLimit;               // 0x110
+    float m_atoms_m_linLimit_m_min;               // 0x10c
+    float m_atoms_m_linLimit_m_max;               // 0x110
 };
 
 // src: PC_PDB_2019 0x14192f750
@@ -432,7 +432,7 @@ hkBool hkpPrismaticConstraintData::isValid() const
 {
     return hkBool(m_transformA.isOrthonormal(0.00001f)
                && m_transformB.isOrthonormal(0.00001f)
-               && m_maxLimit >= m_minLimit);
+               && m_atoms_m_linLimit_m_max >= m_atoms_m_linLimit_m_min);
 }
 }   // namespace ns_hkpPrismaticConstraintData_isValid
 
@@ -475,43 +475,43 @@ void hkpPrismaticConstraintData_getRuntimeInfo(const hkpPrismaticConstraintData*
 
 // @f4 0x14192f800  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.h:60
 struct SlotRecord {
-	uint16_t kind;
+	uint16_t m_transforms_m_type;
 	char gap0[0x8E];
 	uint16_t slotA;
-	bool flagA;
-	int16_t slotB;
-	int16_t slotC;
+	bool m_motor_m_isEnabled;
+	int16_t m_motor_m_initializedOffset;
+	int16_t m_motor_m_previousTargetPositionOffset;
 	char gap1[0x10];
-	uint16_t slotD;
-	bool flagD;
+	uint16_t m_friction_m_type;
+	bool m_friction_m_isEnabled;
 	char gap2[0xD];
-	uint16_t slotE;
+	uint16_t m_ang_m_type;
 	char gap3[0xE];
-	uint16_t slotF;
+	uint16_t m_lin0_m_type;
 	char gap4[0xE];
-	uint16_t slotG;
+	uint16_t m_lin1_m_type;
 	char gap5[0xE];
-	uint16_t slotH;
+	uint16_t m_linLimit_m_type;
 };
 
 // src: reasoned name
 SlotRecord* hkpPrismaticConstraintData_Atoms_ctor(SlotRecord* self)
 {
-	self->kind = 2;
-	bool* flags = &self->flagA;
+	self->m_transforms_m_type = 2;
+	bool* flags = &self->m_motor_m_isEnabled;
 	uint16_t* ids = &self->slotA;
 
 	ids[0] = 11;
 	*flags = 1;
 	int16_t none = -1;
-	self->slotB = none;
-	self->slotC = none;
-	self->slotD = 10;
+	self->m_motor_m_initializedOffset = none;
+	self->m_motor_m_previousTargetPositionOffset = none;
+	self->m_friction_m_type = 10;
 	flags[0x18] = 1;
-	self->slotE = 13;
-	self->slotF = 7;
-	self->slotG = 7;
-	self->slotH = 9;
+	self->m_ang_m_type = 13;
+	self->m_lin0_m_type = 7;
+	self->m_lin1_m_type = 7;
+	self->m_linLimit_m_type = 9;
 	return self;
 }
 
@@ -571,14 +571,14 @@ hkpLinFrictionConstraintAtom_ctor_hkFinishLoadedObjectFlag::hkpLinFrictionConstr
 
 struct Record
 {
-    unsigned short m_value;  // 0x00
-    unsigned char m_flag;    // 0x02
+    unsigned short m_type;  // 0x00
+    unsigned char m_isEnabled;    // 0x02
 };
 
 Record* hkpLinFrictionConstraintAtom_ctor_hkpPrismaticConstraintData(Record* self)
 {
-    unsigned short& value = self->m_value;
-    unsigned char& flag = self->m_flag;
+    unsigned short& value = self->m_type;
+    unsigned char& flag = self->m_isEnabled;
     value = 10;
     flag = 1;
     return self;

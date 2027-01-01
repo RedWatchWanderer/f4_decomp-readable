@@ -2287,11 +2287,11 @@ public:
     ~ResourceKey()
     {
         if (pKeyInterface)
-            pKeyInterface->Release(hKey);
+            pKeyInterface->Release(hKeyData);
     }
 
     KeyInterface* pKeyInterface;
-    void* hKey;
+    void* hKeyData;
 };
 
 class ResourceLib

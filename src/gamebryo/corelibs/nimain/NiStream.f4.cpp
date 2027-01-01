@@ -352,7 +352,7 @@ bool NiStream::Load(const char* pcFileName)
 // @f4 0x141bb9770  gamebryo/corelibs/nimain/NiStream.cpp:1458
 struct Query {
     char pad[0x20];
-    uint64_t value;
+    uint64_t m_uiEnd;
     char pad2[0x18];
 };
 
@@ -377,7 +377,7 @@ struct Provider {
 bool NiStream_Save_uint64(Provider* provider, void** result, uint64_t* value) {
     Guard g;
     bool ok = provider->Save(&g.q);
-    *value = g.q.value;
+    *value = g.q.m_uiEnd;
     *result = NiMemStream_Str(&g.q);
     return ok;
 }
@@ -392,7 +392,7 @@ public:
     BSFixedString& operator=(BSFixedString&& other);
 
 private:
-    const char* m_text;
+    const char* pData;
 };
 
 class NiBinaryStream {
@@ -570,23 +570,23 @@ public:
     }
 };
 
-class RegisterMap {
+class NiTPointerMap_NiObject_ptr_unsigned_int {
 public:
     struct Entry {
-        Entry* next;
-        const NiObject* key;
-        unsigned value;
+        Entry* m_pkNext;
+        const NiObject* m_key;
+        unsigned m_val;
     };
-    virtual ~RegisterMap();
+    virtual ~NiTPointerMap_NiObject_ptr_unsigned_int();
     virtual unsigned Hash(const NiObject*) const;
     virtual bool Equal(const NiObject*, const NiObject*) const;
-    unsigned bucketCount;
-    Entry** buckets;
-    unsigned count;
+    unsigned m_uiHashSize;
+    Entry** m_ppkHashTable;
+    unsigned m_kAllocator;
     bool GetAt(const NiObject* key, unsigned& value) const {
-        for (Entry* p = buckets[Hash(key)]; p; p = p->next) {
-            if (Equal(key, p->key)) {
-                value = p->value;
+        for (Entry* p = m_ppkHashTable[Hash(key)]; p; p = p->m_pkNext) {
+            if (Equal(key, p->m_key)) {
+                value = p->m_val;
                 return true;
             }
         }
@@ -598,7 +598,7 @@ class NiStream {
     char headerAndSearchPath[784];
     NiTLargeObjectArray<NiPointer<NiObject> > m_kObjects;
     char objectSizesAndStreams[120];
-    RegisterMap m_kRegisterMap;
+    NiTPointerMap_NiObject_ptr_unsigned_int m_kRegisterMap;
 public:
     virtual bool RegisterSaveObject(NiObject*);
 };
@@ -1484,9 +1484,9 @@ class NiStream
 public:
     unsigned char m_pad0[0x318];
     void* m_kObjectsVT;
-    NiObject** m_pObjects;
-    unsigned int m_uiObjectsMax;
-    unsigned int m_uiObjectsSize;
+    NiObject** m_kObjects_m_pBase;
+    unsigned int m_kObjects_m_uiMaxSize;
+    unsigned int m_kObjects_m_uiSize;
     unsigned char m_pad1[0x70];
     NiBinaryStream* m_pkOstr;
 protected:
@@ -1499,9 +1499,9 @@ void NiStream::SaveRTTI()
     unsigned int i;
     const char* pcKey;
     unsigned short usVal;
-    for (i = 0; i < m_uiObjectsSize; i++)
+    for (i = 0; i < m_kObjects_m_uiSize; i++)
     {
-        const char* pcRTTI = m_pObjects[i]->GetRTTI()->m_pcName;
+        const char* pcRTTI = m_kObjects_m_pBase[i]->GetRTTI()->m_pcName;
         unsigned short usRTTI;
         if (!kRTTIMap.GetAt(pcRTTI, usRTTI))
             kRTTIMap.SetAt(pcRTTI, (unsigned short)kRTTIMap.GetCount());
@@ -1527,9 +1527,9 @@ void NiStream::SaveRTTI()
     }
     NiFree(ppcRTTIs);
 
-    for (i = 0; i < m_uiObjectsSize; i++)
+    for (i = 0; i < m_kObjects_m_uiSize; i++)
     {
-        NiObject* pkObject = m_pObjects[i];
+        NiObject* pkObject = m_kObjects_m_pBase[i];
         unsigned short usRTTI;
         kRTTIMap.GetAt(pkObject->GetRTTI()->m_pcName, usRTTI);
         if (pkObject->IsStreamedAsPointer())
@@ -1553,9 +1553,9 @@ public:
         AutoScrapBuffer(unsigned __int64 uiSize, unsigned __int64 uiAlignment);
         ~AutoScrapBuffer();
 
-        void* GetPtr() const { return pData; }
+        void* GetPtr() const { return pPtr; }
 
-        void* pData;
+        void* pPtr;
     };
 };
 
@@ -1891,7 +1891,7 @@ public:
     static void* operator new[](size_t size) { return MemoryManager::Get().Allocate(size, 0, false); }
     static void operator delete[](void* block);
 
-    const char* data;
+    const char* pData;
 };
 
 BSFixedString* NiTNewInterface_BSFixedString_Allocate(uint32_t uiNumElements)

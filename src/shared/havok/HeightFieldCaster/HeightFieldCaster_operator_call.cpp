@@ -103,7 +103,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -120,9 +120,9 @@ public:
 
 struct WarnedReferenceNode
 {
-    TESObjectREFR* keys[6];
-    WarnedReferenceNode* children[7];
-    unsigned int count;
+    TESObjectREFR* Entries[6];
+    WarnedReferenceNode* pNodes[7];
+    unsigned int uiUsedEntries;
 };
 
 
@@ -143,19 +143,19 @@ public:
         do
         {
             unsigned int uiLow = 0;
-            const unsigned int uiCount = apNode->count;
+            const unsigned int uiCount = apNode->uiUsedEntries;
             unsigned int uiHigh = uiCount;
             while (uiLow < uiHigh)
             {
                 const unsigned int uiMid = (uiLow + uiHigh) >> 1;
-                if (arKey <= apNode->keys[uiMid])
+                if (arKey <= apNode->Entries[uiMid])
                     uiHigh = uiMid;
                 else
                     uiLow = uiMid + 1;
             }
-            if (uiHigh < uiCount && apNode->keys[uiHigh] == arKey)
+            if (uiHigh < uiCount && apNode->Entries[uiHigh] == arKey)
                 return true;
-            apNode = apNode->children[uiHigh];
+            apNode = apNode->pNodes[uiHigh];
         } while (apNode);
         return false;
     }
@@ -163,11 +163,11 @@ public:
     bool Contains(const Key& arKey) const
     {
         NoOpFunctor functor;
-        return root ? Search(root, arKey, functor) : false;
+        return Map_pRoot ? Search(Map_pRoot, arKey, functor) : false;
     }
-    uint64_t unk00, unk08;
-    WarnedReferenceNode* root;
-    uint64_t unk18;
+    uint64_t Map_pScrapHeap, unk08;
+    WarnedReferenceNode* Map_pRoot;
+    uint64_t Map_pAvailNodes;
 };
 
 template <class T> class BSTScrapSet
@@ -271,37 +271,37 @@ public:
 class hknpCollisionFilter : public hkReferencedObject
 {
 public:
-    explicit hknpCollisionFilter(unsigned char aType) : filterType(aType) {}
+    explicit hknpCollisionFilter(unsigned char aType) : m_type(aType) {}
 
-    unsigned char filterType;
+    unsigned char m_type;
 };
 
 class hknpBSCustomCollisionFilter : public hknpCollisionFilter
 {
 public:
-    hknpBSCustomCollisionFilter() : hknpCollisionFilter(4), includeDisabled(false)
+    hknpBSCustomCollisionFilter() : hknpCollisionFilter(4), IgnoreNoCollisionFlag(false)
     {
-        filterFlags = 0x60000;
+        CustomFilter = 0x60000;
     }
 
-    uint64_t layerMask;
-    unsigned int filterFlags;
-    bool includeDisabled;
+    uint64_t CollideAgainstLayers;
+    unsigned int CustomFilter;
+    bool IgnoreNoCollisionFlag;
 };
 
 struct hknpShapeCastQuery
 {
-    const hknpCollisionFilter* filter;
-    unsigned short materialId;
-    unsigned int filterInfo;
-    uint64_t userData;
-    bool enableLod;
-    const hknpSphereShape* shape;
-    hkcdRay ray;
-    float maxFraction;
-    unsigned int flags;
-    unsigned int accuracy;
-    uint64_t targetUserData;
+    const hknpCollisionFilter* m_filter;
+    unsigned short m_filterData_m_materialId;
+    unsigned int m_filterData_m_collisionFilterInfo;
+    uint64_t m_filterData_m_userData;
+    bool m_levelOfDetail;
+    const hknpSphereShape* m_shape;
+    hkcdRay m_ray;
+    float m_accuracy;
+    unsigned int m_startTolerance;
+    unsigned int m_hitTolerance;
+    uint64_t m_body;
 };
 
 class bhkCollisionObject
@@ -314,11 +314,11 @@ public:
 struct hknpBody
 {
     uint64_t unk00, unk08, m_kName_pData, unk18, pExtra, unk28, unk30, unk38;
-    unsigned int flags;
+    unsigned int m_flags;
     unsigned int m_collisionFilterInfo;
-    const hknpShape* shape;
-    uint64_t unk50, unk58, unk60, pSinksA_pBuffer, unk70, unk78, unk80;
-    bhkCollisionObject* collisionObject;
+    const hknpShape* m_shape;
+    uint64_t unk50, unk58, unk60, pSinksA_pBuffer, unk70, unk78, m_motionToBodyRotation;
+    bhkCollisionObject* m_userData;
 };
 
 
@@ -338,10 +338,10 @@ public:
     void castShape(const hknpShapeCastQuery& query, const hkRotationf& rotation,
                    hknpCollisionQueryCollector* collector, hknpCollisionQueryCollector* startCollector) const;
 
-    uint64_t unk00, unk08, m_kName_pData, unk18;
-    hknpBody* bodies;
-    int bodyCount;
-    unsigned int bodyCapacity;
+    uint64_t unk00, unk08, m_bodyManager_m_world, m_bodyManager_m_motionManager;
+    hknpBody* m_bodyManager_m_bodies_m_data;
+    int m_bodyManager_m_bodies_m_size;
+    unsigned int m_bodyManager_m_bodies_m_capacityAndFlags;
     uint64_t unknown030[(0x690 - 0x30) / sizeof(uint64_t)];
     hknpThreadSafetyCheck m_threadSafetyCheck;
 
@@ -356,21 +356,21 @@ public:
 inline const hknpBody& hknpWorld::getBody(hknpBodyId aBodyId) throw()
 {
     hknpReadAccessScope scope(&m_threadSafetyCheck);
-    return bodies[static_cast<int>(aBodyId.value())];
+    return m_bodyManager_m_bodies_m_data[static_cast<int>(aBodyId.value())];
 }
 // the body manager's validity test under the world's read access
 inline hkBool32 hknpWorld::isBodyValid(hknpBodyId aBodyId) throw()
 {
     hknpReadAccessScope scope(&m_threadSafetyCheck);
-    return aBodyId.value() != 0x7fffffff && aBodyId.value() < (bodyCapacity & 0x3fffffffU) &&
-           (bodies[static_cast<int>(aBodyId.value())].flags & 3) != 0;
+    return aBodyId.value() != 0x7fffffff && aBodyId.value() < (m_bodyManager_m_bodies_m_capacityAndFlags & 0x3fffffffU) &&
+           (m_bodyManager_m_bodies_m_data[static_cast<int>(aBodyId.value())].m_flags & 3) != 0;
 }
 
 class bhkWorld
 {
 public:
-    uint64_t unk00, unk08, m_kName_pData, unk18, pExtra, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    hknpWorld* world;
+    uint64_t unk00, unk08, spTaskQueue, StepListenerA_pBuffer, pExtra, unk28, spBehaviorInterface, CharProxyManagerLock, CharRigidBodyManagerLock, StepListenerALock, unk50, unk58;
+    hknpWorld* spWorldNP;
 };
 
 class TESObjectCELL
@@ -422,7 +422,7 @@ struct WorldReadLock
     {
         if (!bhkAutoWorldMark_UseEmptyMarks)
         {
-            pWorld = apWorld->world;
+            pWorld = apWorld->spWorldNP;
             if (pWorld)
                 hknpBSWorld_markForRead(pWorld);
         }
@@ -480,32 +480,32 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
         hknpAllHitsCollector hitCollector;
 
         const __m128 zero = _mm_setzero_ps();
-        query.materialId = 0xffff;
-        query.userData = 0;
-        query.enableLod = false;
+        query.m_filterData_m_materialId = 0xffff;
+        query.m_filterData_m_userData = 0;
+        query.m_levelOfDetail = false;
         const __m128 origin = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&arPoint.x), vBS2HkScaleSC_HeightFieldCaster),
                                          DirectX::g_XMMask3.value);
-        query.maxFraction = 0.001f;
-        query.shape = spShape;
-        query.targetUserData = 0;
-        query.flags = 0;
-        query.accuracy = 0;
+        query.m_accuracy = 0.001f;
+        query.m_shape = spShape;
+        query.m_body = 0;
+        query.m_startTolerance = 0;
+        query.m_hitTolerance = 0;
 
         hkVector4f start;
         start.m_quad = origin;
         hkVector4f end;
         end.m_quad = _mm_setr_ps(0.0f, 0.0f, -(fBS2HkScaleSC_HeightFieldCaster * fCastLen), 0.0f);
         end.add(start);
-        query.ray.setEndPoints(start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
+        query.m_ray.setEndPoints(start, end, hkSimdFloat32::getConstant<HK_QUADREAL_1>());
         hknpBSCustomCollisionFilter customFilter;
-        customFilter.layerMask = 0x8802200aU;
-        query.filterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
-        query.filter = &customFilter;
+        customFilter.CollideAgainstLayers = 0x8802200aU;
+        query.m_filterData_m_collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
+        query.m_filter = &customFilter;
         aspPickedRef = 0;
 
         {
             WorldReadLock lock(havokWorld);
-            havokWorld->world->castShape(query, g_vectorfConstants_29_m128_f32_0, &hitCollector, 0);
+            havokWorld->spWorldNP->castShape(query, g_vectorfConstants_29_m128_f32_0, &hitCollector, 0);
         }
 
         if (hitCollector.m_hits.getSize())
@@ -525,8 +525,8 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
                     result = hit.hitBody.filter.layer == 1;
                     if (!result)
                     {
-                        hknpWorld* world = havokWorld->world;
-                        bhkCollisionObject* collisionObject = world->getBody(hit.hitBody.m_bodyId).collisionObject;
+                        hknpWorld* world = havokWorld->spWorldNP;
+                        bhkCollisionObject* collisionObject = world->getBody(hit.hitBody.m_bodyId).m_userData;
                         if (!collisionObject)
                             continue;
 
@@ -597,17 +597,17 @@ bool HeightFieldCaster::operator()(NiPoint3A& arPoint, NiPointer<TESObjectREFR>&
                         result = true;
                     }
 
-                    hknpWorld* world = havokWorld->world;
+                    hknpWorld* world = havokWorld->spWorldNP;
                     if (world->isBodyValid(hit.hitBody.m_bodyId))
                     {
                         const unsigned int matType = bhkUtilFunctions::GetMaterialForShape(
-                            world->getBody(hit.hitBody.m_bodyId).shape, hit.hitBody.m_shapeKey);
+                            world->getBody(hit.hitBody.m_bodyId).m_shape, hit.hitBody.m_shapeKey);
                         aMaterialID = bhkUtilFunctions::AddTagForMaterial(pMaterialProperties, matType);
                     }
 
                     {
                         const float fraction = hit.fraction;
-                        const __m128 rayFraction = _mm_shuffle_ps(query.ray.m_direction.m_quad, query.ray.m_direction.m_quad, 0xff);
+                        const __m128 rayFraction = _mm_shuffle_ps(query.m_ray.m_direction.m_quad, query.m_ray.m_direction.m_quad, 0xff);
                         __m128 fracVec = _mm_load_ss(&fraction);
                         fracVec = _mm_shuffle_ps(fracVec, fracVec, 0);
                         const __m128 isZeroFraction = _mm_cmpeq_ps(rayFraction, zero);

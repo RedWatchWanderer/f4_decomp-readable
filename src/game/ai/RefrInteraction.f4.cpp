@@ -221,14 +221,14 @@ class RefrInteraction : public SyncQueueObj
 {
 public:
     BSPointerHandle<Actor> hActor;          // +0x10
-    BSPointerHandle<TESObjectREFR> hTarget; // +0x14
+    BSPointerHandle<TESObjectREFR> hTargetRefr; // +0x14
     bool GetTargetAsActor(NiPointer<Actor>& arspActor) const;
 };
 
 bool RefrInteraction::GetTargetAsActor(NiPointer<Actor>& arspActor) const
 {
     NiPointer<TESObjectREFR> sptarget;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTargetRefr, sptarget);
     arspActor = NiPointer<Actor>(sptarget ? sptarget->AsActor() : 0);
     return arspActor != 0;
 }
@@ -529,11 +529,11 @@ public:
     const void* const* keywordFormBaseVtable;
     const void* const* actorValueOwnerVtable;
     // BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-    BSSpinLock actorValueSourceLock;
-    Unknown140f1d730Array<void*> actorValueSinks;
-    Unknown140f1d730Array<void*> actorValuePendingRegisters;
-    Unknown140f1d730Array<void*> actorValuePendingUnregisters;
-    int8_t actorValueNotifying;
+    BSSpinLock mLock;
+    Unknown140f1d730Array<void*> pSinksA;
+    Unknown140f1d730Array<void*> pPendingRegistersA;
+    Unknown140f1d730Array<void*> pPendingUnregistersA;
+    int8_t cNotifying;
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
     LOADED_REF_DATA* pLoadedData;
@@ -732,7 +732,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -744,7 +744,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;                       // b8
+    TESObjectCELL* pParentCell;                       // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
@@ -988,7 +988,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -1090,20 +1090,20 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer(const BSTSmartPointer& arOther) : m_pObject(arOther.m_pObject)
+    BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr)
     {
-        if (m_pObject)
-            m_pObject->IncRef();
+        if (pPtr)
+            pPtr->IncRef();
     }
     ~BSTSmartPointer()
     {
-        if (m_pObject)
-            m_pObject->DecRef();
+        if (pPtr)
+            pPtr->DecRef();
     }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
+    operator T*() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 
-    T* m_pObject;               // 00
+    T* pPtr;               // 00
 };
 
 // src: PC_PDB_2019 (TaskQueueInterface; its members are not used here)
@@ -1191,7 +1191,7 @@ public:
 // src: PC_PDB_2019 (the closure of a lambda in Game/AI/RefrInteraction.cpp: one reference captured by value)
 struct lambda_e333792d86dc21fcea4eec1ed8ab9cd5
 {
-    TESObjectREFR* apRef;
+    TESObjectREFR* arRef;
 
     BSContainer::ForEachResult operator()(BSTSmartPointer<RefrInteraction> aspInteraction) const;
 };
@@ -1214,8 +1214,8 @@ BSContainer::ForEachResult lambda_e333792d86dc21fcea4eec1ed8ab9cd5::operator()(
         // The other party: the target, or else the captured reference when it is not the actor itself.
         Actor* pOtherActor = 0;
         TESObjectREFR* pOther = sptarget;
-        if (spactor && !sptarget && apRef->formID != spactor->formID)
-            pOther = apRef;
+        if (spactor && !sptarget && arRef->formID != spactor->formID)
+            pOther = arRef;
         if (pOther)
         {
             if (pOther->formType == 0x41)

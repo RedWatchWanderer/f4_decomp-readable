@@ -49,14 +49,14 @@ public:
 };
 enum VisitResult { Stop, Continue };
 struct FindInventoryRef {
-  TESObjectREFR *pRef;
-  bool found;
-  unsigned stackIndex;
+  TESObjectREFR *rRef;
+  bool bFound;
+  unsigned uiStackID;
   void operator()(BGSInventoryItem::Stack &, VisitResult &);
 };
 struct ContainerVisitor {
-  BGSInventoryItem &scratch;
-  FindInventoryRef &findRef;
+  BGSInventoryItem &ritem;
+  FindInventoryRef &arFunctor;
 };
 extern BaseFormComponent *TESForm_GetFormComponent_2(TESForm *, unsigned) throw();
 extern void TESContainer_ForEachContainerObject_lambda_63fc9b83(BaseFormComponent *, const ContainerVisitor &) throw();
@@ -130,7 +130,7 @@ public:
   virtual void unresolved_vfunc_108();
   virtual ObjectRefHandle RemoveItem(RemoveItemData &) throw();
   void *handleVtable;
-  unsigned handleRefCount;
+  unsigned m_uiRefCount;
   char eventAndActorValueBases[0xb8 - 0x2c];
   TESObjectCELL *pParentCell;
   OBJ_REFR data;
@@ -139,7 +139,7 @@ public:
   bool RemoveInventoryRef(TESObjectREFR *, TESObjectREFR *, bool) throw();
   static ObjectRefHandle GetHandle(TESObjectREFR *ref) {
     ObjectRefHandle result;
-    if (ref && !(ref->handleRefCount & 0x3ff))
+    if (ref && !(ref->m_uiRefCount & 0x3ff))
       result.bits = BSUntypedPointerHandle_21_5_hNull;
     else
       return BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(ref);
@@ -149,13 +149,13 @@ public:
 inline void FindInventoryRef::operator()(BGSInventoryItem::Stack &stack, VisitResult &result) {
   ExtraDataList *extra = stack.spExtra;
   result = Continue;
-  unsigned handle = TESObjectREFR::GetHandle(pRef).bits;
+  unsigned handle = TESObjectREFR::GetHandle(rRef).bits;
   if (extra->GetOriginalReferenceHandle().bits == handle) {
-    found = true;
+    bFound = true;
     result = Stop;
     return;
   }
-  ++stackIndex;
+  ++uiStackID;
 }
 
 // src: PC_PDB_2019 0x1403fc750
@@ -167,7 +167,7 @@ bool TESObjectREFR::RemoveInventoryRef(TESObjectREFR *apRemoveRef, TESObjectREFR
       BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(inventory->RWLock);
       BGSInventoryItem *it = inventory->DataA.begin(), *end = inventory->DataA.end();
       for (; it != end; ++it) {
-        if (it->pObject != findRef.pRef->data.pObjectReference)
+        if (it->pObject != findRef.rRef->data.pObjectReference)
           continue;
         BGSInventoryItem::Stack *stack = it->spStackData;
         VisitResult result = Continue;
@@ -184,14 +184,14 @@ bool TESObjectREFR::RemoveInventoryRef(TESObjectREFR *apRemoveRef, TESObjectREFR
     } else {
       return false;
     }
-    if (!findRef.found)
+    if (!findRef.bFound)
       return false;
 
     RemoveItemData data(apRemoveRef->data.pObjectReference, 1,
                         apAddToCont     ? MoveToContainer
                         : abDropInWorld ? DropInWorld
                                         : RemoveNone,
-                        findRef.stackIndex, apAddToCont, 0, 0);
+                        findRef.uiStackID, apAddToCont, 0, 0);
     RemoveItem(data);
     return true;
   }

@@ -59,7 +59,7 @@ void NiStringsExtraData::NiStringsExtraData_CopyMembers(NiStringsExtraData* pDes
 // @f4 0x141bd4cf0  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:157
 namespace ns_NiStringsExtraData_LoadBinary {
 // Reference: saved FNV nistringsextradata.cpp nullable string-array load; stream ABI helper from task-0930; target uses x64 virtual stream Read and position accounting.
-struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual unsigned __int64 Read(void*,unsigned __int64);unsigned __int64 position;unsigned __int64 BinaryRead(void* p,unsigned __int64 bytes){unsigned __int64 read=Read(p,bytes);position+=read;return read;}};
+struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual unsigned __int64 Read(void*,unsigned __int64);unsigned __int64 m_uiAbsoluteCurrentPos;unsigned __int64 BinaryRead(void* p,unsigned __int64 bytes){unsigned __int64 read=Read(p,bytes);m_uiAbsoluteCurrentPos+=read;return read;}};
 template<class T>inline void Load(NiBinaryStream* stream,T* value,unsigned int n){stream->BinaryRead(value,n*sizeof(T));}
 class NiSearchPath;
 class BSFixedString;
@@ -181,8 +181,8 @@ void* field388;
 void* field390;
 NiBinaryStream* m_pkIstr;void NiStream_LoadCString(void**);};
 extern void* NiMalloc_uint64(unsigned __int64);
-struct NiStringsExtraData {void* field0;void* field8;void* field10;unsigned int count;void** objects;void NiExtraData_LoadBinary(NiStream&);void NiStringsExtraData_LoadBinary(NiStream&);};
-void NiStringsExtraData::NiStringsExtraData_LoadBinary(NiStream& kStream){NiExtraData_LoadBinary(kStream);Load(kStream.m_pkIstr,&count,1);if(count>0){objects=(void**)NiMalloc_uint64(count*sizeof(void*));for(unsigned int i=0;i<count;++i){objects[i]=0;kStream.NiStream_LoadCString(&objects[i]);}}else objects=0;}
+struct NiStringsExtraData {void* field0;void* field8;void* m_kName;unsigned int m_uiSize;void** m_ppcValue;void NiExtraData_LoadBinary(NiStream&);void NiStringsExtraData_LoadBinary(NiStream&);};
+void NiStringsExtraData::NiStringsExtraData_LoadBinary(NiStream& kStream){NiExtraData_LoadBinary(kStream);Load(kStream.m_pkIstr,&m_uiSize,1);if(m_uiSize>0){m_ppcValue=(void**)NiMalloc_uint64(m_uiSize*sizeof(void*));for(unsigned int i=0;i<m_uiSize;++i){m_ppcValue[i]=0;kStream.NiStream_LoadCString(&m_ppcValue[i]);}}else m_ppcValue=0;}
 }   // namespace ns_NiStringsExtraData_LoadBinary
 
 // @f4 0x141bd4db0  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:178
@@ -213,12 +213,12 @@ struct SaveStream {
     virtual void Unk28();
     virtual int64_t Write(const void* data, uint32_t length);
 
-    int64_t bytesWritten;
+    int64_t m_uiAbsoluteCurrentPos;
 };
 
 struct SaveContext {
     char unk00[0x3a0];
-    SaveStream* stream;
+    SaveStream* m_pkOstr;
 };
 
 struct ObjectList;
@@ -237,14 +237,14 @@ struct ObjectList {
 void ObjectList::Save(SaveContext* context)
 {
     NiExtraData_SaveBinary(this, context);
-    SaveStream* stream = context->stream;
-    stream->bytesWritten += stream->Write(&count, 4);
+    SaveStream* stream = context->m_pkOstr;
+    stream->m_uiAbsoluteCurrentPos += stream->Write(&count, 4);
     for (uint32_t i = 0; i < count; ++i)
         NiStream_SaveCString(context, objects[i]);
 }
 
 // @f4 0x141bd4e60  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:200
-struct Data { unsigned long long unk00,unk08,unk10;unsigned m_uiSize;unsigned unk1c;char** m_ppcValue;bool NiStringsExtraData_IsEqual(Data*);};
+struct Data { unsigned long long unk00,unk08,m_kName;unsigned m_uiSize;unsigned unk1c;char** m_ppcValue;bool NiStringsExtraData_IsEqual(Data*);};
 bool Data::NiStringsExtraData_IsEqual(Data* pObject)
 
 {
@@ -441,7 +441,7 @@ bool NiStringsExtraData::NiStringsExtraData_SetValue(uint32_t uiIndex, const cha
 
 // @f4 0x141bd5250  gamebryo/corelibs/nimain/NiStringsExtraData.inl:18
 namespace ns_NiStringsExtraData_ctor {
-extern void* NiStringsExtraData_vftable[];struct NiStringsExtraData{void* vtable;void* field8;void* field10;unsigned count;void* data;void NiExtraData_ctor();NiStringsExtraData* NiStringsExtraData_ctor();};NiStringsExtraData* NiStringsExtraData::NiStringsExtraData_ctor(){NiExtraData_ctor();vtable=NiStringsExtraData_vftable;data=0;count=0;return this;}
+extern void* NiStringsExtraData_vftable[];struct NiStringsExtraData{void* vtable;void* field8;void* m_kName;unsigned m_uiSize;void* m_ppcValue;void NiExtraData_ctor();NiStringsExtraData* NiStringsExtraData_ctor();};NiStringsExtraData* NiStringsExtraData::NiStringsExtraData_ctor(){NiExtraData_ctor();vtable=NiStringsExtraData_vftable;m_ppcValue=0;m_uiSize=0;return this;}
 }   // namespace ns_NiStringsExtraData_ctor
 
 // @f4 0x141bd5280  gamebryo/corelibs/nimain/NiStringsExtraData.inl:24
@@ -453,9 +453,9 @@ struct NiStringsExtraData
 {
     void* m_vtbl;
     void* m_data;
-    void* m_auiShapeKeys;
-    unsigned int m_uiItemCount;
-    void** m_ppData;
+    void* m_kName;
+    unsigned int m_uiSize;
+    void** m_ppcValue;
     void __thiscall NiStringsExtraData_dtor();
     void __thiscall NiExtraData_dtor();
 };
@@ -463,10 +463,10 @@ struct NiStringsExtraData
 void __thiscall NiStringsExtraData::NiStringsExtraData_dtor()
 {
     m_vtbl = &NiStringsExtraData_vftable;
-    for (unsigned int i = 0; i < m_uiItemCount; ++i)
-        NiFree_NiMemoryDefines(m_ppData[i]);
-    NiFree_NiMemoryDefines(m_ppData);
-    m_ppData = 0;
+    for (unsigned int i = 0; i < m_uiSize; ++i)
+        NiFree_NiMemoryDefines(m_ppcValue[i]);
+    NiFree_NiMemoryDefines(m_ppcValue);
+    m_ppcValue = 0;
     NiExtraData_dtor();
 }
 }   // namespace ns_NiStringsExtraData_dtor
@@ -509,17 +509,17 @@ public:
     // Frees every string and the list, then runs the NiExtraData teardown (NiExtraData_dtor).
     virtual ~NiStringsExtraData()
     {
-        for (uint32_t i = 0; i < stringCount; ++i)
-            NiFree_NiMemoryDefines(strings[i]);
-        NiFree_NiMemoryDefines(strings);
-        strings = 0;
+        for (uint32_t i = 0; i < m_uiSize; ++i)
+            NiFree_NiMemoryDefines(m_ppcValue[i]);
+        NiFree_NiMemoryDefines(m_ppcValue);
+        m_ppcValue = 0;
         NiExtraData_dtor(this);
     }
 
     NiStringsExtraData* NiStringsExtraData_scalar_deleting_dtor(uint32_t flags);
 
-    uint32_t stringCount;  // 0x18
-    char** strings;        // 0x20
+    uint32_t m_uiSize;  // 0x18
+    char** m_ppcValue;        // 0x20
 };
 
 // Deleting destructor.

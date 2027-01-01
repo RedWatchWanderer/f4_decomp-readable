@@ -108,7 +108,7 @@ public:
         return ExtraData.HasExtra(acType);
     }
 
-    uint32_t refCount;
+    uint32_t uiRefCount;
     BaseExtraList ExtraData;
     mutable BSReadWriteLock ExtraRWLock;
 };
@@ -118,13 +118,13 @@ public:
     bool IsRefractive();
 
     uint8_t pad0[0x100];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 };
 
 // src: PC_PDB_2019 0x140e10e50
 bool Actor::IsRefractive()
 {
-    return extraList->HasExtra(EXTRA_REFRACTION_PROPERTY);
+    return spExtraList->HasExtra(EXTRA_REFRACTION_PROPERTY);
 }
 }   // namespace ns_Actor_IsRefractive
 #pragma pop_macro("ENGINE_LOCKS_H")
@@ -153,64 +153,64 @@ struct TBO_InstanceData {
 };
 
 struct RefStr {
-    void* str;
-    TBO_InstanceData* obj;
+    void* pObject;
+    TBO_InstanceData* spInstanceData;
     ~RefStr() {
-        TBO_InstanceData* c = obj;
+        TBO_InstanceData* c = spInstanceData;
         if (c && _InterlockedDecrement(&c->refCount) == 0) {
             delete c;
         }
     }
 };
 
-struct InnerF8 {
+struct BGSInventoryList {
     uint8_t unk00[0x58];
     uint8_t sub58[0x20];
-    BSReadWriteLock lock78;
+    BSReadWriteLock RWLock;
 };
 
-struct ObjE10f10 {
+struct Actor {
     uint8_t unk00[0xf8];
-    InnerF8* innerF8;
+    BGSInventoryList* pInventoryList;
 };
 
 struct ArgsE10f10 {
-    RefStr s;
-    uint32_t id;
+    RefStr Object;
+    uint32_t SlotIndex;
     uint32_t unk14;
-    void* res;
-    void* fn;
+    void* pFoundMagic;
+    void* CheckFn;
 };
 
 struct HandleE10f10 {
-    uint32_t id;
+    uint32_t uiIndex;
 };
 
 extern void GetEnchantmentFromInventoryItem();
-extern void Actor_GetCurrentWeapon(ObjE10f10* self, RefStr* out, HandleE10f10 a);
-extern void* TESObjectREFR_GetEquipSlot(ObjE10f10* self, HandleE10f10 a);
+extern void Actor_GetCurrentWeapon(Actor* self, RefStr* out, HandleE10f10 a);
+extern void* TESObjectREFR_GetEquipSlot(Actor* self, HandleE10f10 a);
 extern uint32_t BGSEquipType_GetEquipSlotIndex(RefStr* s, void* p);
 extern void BGSObjectInstance_ctor(RefStr* dst, RefStr* src);
 extern void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(void* sub58, ArgsE10f10** ppArgs);
 
 // src: PC_PDB_2019 0x140e10f10
-void* LocalFn(ObjE10f10* self, HandleE10f10 aEquipIndex) {
+void* LocalFn(Actor* self, HandleE10f10 aEquipIndex) {
     RefStr s1;
     Actor_GetCurrentWeapon(self, &s1, aEquipIndex);
     void* p = TESObjectREFR_GetEquipSlot(self, aEquipIndex);
     uint32_t id = BGSEquipType_GetEquipSlotIndex(&s1, p);
     ArgsE10f10 findWeaponEnchantment;
-    BGSObjectInstance_ctor(&findWeaponEnchantment.s, &s1);
-    InnerF8* inner = self->innerF8;
-    findWeaponEnchantment.id = id;
-    findWeaponEnchantment.res = 0;
-    findWeaponEnchantment.fn = (void*)&GetEnchantmentFromInventoryItem;
+    BGSObjectInstance_ctor(&findWeaponEnchantment.Object, &s1);
+    BGSInventoryList* inner = self->pInventoryList;
+    findWeaponEnchantment.SlotIndex = id;
+    findWeaponEnchantment.pFoundMagic = 0;
+    findWeaponEnchantment.CheckFn = (void*)&GetEnchantmentFromInventoryItem;
     if (inner) {
         ArgsE10f10* pArgs = &findWeaponEnchantment;
-        ScopedReadLock guard(&inner->lock78);
+        ScopedReadLock guard(&inner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(inner->sub58, &pArgs);
     }
-    return findWeaponEnchantment.res;
+    return findWeaponEnchantment.pFoundMagic;
 }
 }   // namespace ns_Actor_GetCurrentWeaponEnchantment
 
@@ -238,64 +238,64 @@ struct TBO_InstanceData {
 };
 
 struct RefStr {
-    void* str;
-    TBO_InstanceData* obj;
+    void* pObject;
+    TBO_InstanceData* spInstanceData;
     ~RefStr() {
-        TBO_InstanceData* c = obj;
+        TBO_InstanceData* c = spInstanceData;
         if (c && _InterlockedDecrement(&c->refCount) == 0) {
             delete c;
         }
     }
 };
 
-struct InnerF8 {
+struct BGSInventoryList {
     uint8_t unk00[0x58];
     uint8_t sub58[0x20];
-    BSReadWriteLock lock78;
+    BSReadWriteLock RWLock;
 };
 
-struct ObjE11000 {
+struct Actor {
     uint8_t unk00[0xf8];
-    InnerF8* innerF8;
+    BGSInventoryList* pInventoryList;
 };
 
 struct ArgsE11000 {
-    RefStr s;
-    uint32_t id;
+    RefStr Object;
+    uint32_t SlotIndex;
     uint32_t unk14;
-    void* res;
-    void* fn;
+    void* pFoundMagic;
+    void* CheckFn;
 };
 
 struct HandleE11000 {
-    uint32_t id;
+    uint32_t uiIndex;
 };
 
 extern void GetPoisonFromInventoryItem();
-extern void Actor_GetCurrentWeapon(ObjE11000* self, RefStr* out, HandleE11000 a);
-extern void* TESObjectREFR_GetEquipSlot(ObjE11000* self, HandleE11000 a);
+extern void Actor_GetCurrentWeapon(Actor* self, RefStr* out, HandleE11000 a);
+extern void* TESObjectREFR_GetEquipSlot(Actor* self, HandleE11000 a);
 extern uint32_t BGSEquipType_GetEquipSlotIndex(RefStr* s, void* p);
 extern void BGSObjectInstance_ctor(RefStr* dst, RefStr* src);
 extern void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(void* sub58, ArgsE11000** ppArgs);
 
 // src: PC_PDB_2019 0x140e11000
-void* LocalFn(ObjE11000* self, HandleE11000 aEquipIndex) {
+void* LocalFn(Actor* self, HandleE11000 aEquipIndex) {
     RefStr s1;
     Actor_GetCurrentWeapon(self, &s1, aEquipIndex);
     void* p = TESObjectREFR_GetEquipSlot(self, aEquipIndex);
     uint32_t id = BGSEquipType_GetEquipSlotIndex(&s1, p);
     ArgsE11000 findWeaponPoison;
-    BGSObjectInstance_ctor(&findWeaponPoison.s, &s1);
-    InnerF8* inner = self->innerF8;
-    findWeaponPoison.id = id;
-    findWeaponPoison.res = 0;
-    findWeaponPoison.fn = (void*)&GetPoisonFromInventoryItem;
+    BGSObjectInstance_ctor(&findWeaponPoison.Object, &s1);
+    BGSInventoryList* inner = self->pInventoryList;
+    findWeaponPoison.SlotIndex = id;
+    findWeaponPoison.pFoundMagic = 0;
+    findWeaponPoison.CheckFn = (void*)&GetPoisonFromInventoryItem;
     if (inner) {
         ArgsE11000* pArgs = &findWeaponPoison;
-        ScopedReadLock guard(&inner->lock78);
+        ScopedReadLock guard(&inner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(inner->sub58, &pArgs);
     }
-    return findWeaponPoison.res;
+    return findWeaponPoison.pFoundMagic;
 }
 }   // namespace ns_Actor_GetCurrentWeaponPoison
 
@@ -402,16 +402,16 @@ public:
     void Actor_ClearMagicCasters();
 
     char pad000[0x3c8];
-    MagicCaster* pMagicCasters[4];
+    MagicCaster* pMagicCastersA[4];
 };
 
 // Actor::ClearMagicCasters
 void Actor::Actor_ClearMagicCasters() {
     ScopedMemoryContext memoryContext(0x5c);
     for (int i = 0; i < 4; ++i) {
-        if (pMagicCasters[i]) {
-            delete pMagicCasters[i];
-            pMagicCasters[i] = nullptr;
+        if (pMagicCastersA[i]) {
+            delete pMagicCastersA[i];
+            pMagicCastersA[i] = nullptr;
         }
     }
 }
@@ -553,10 +553,10 @@ struct MagicData {
 };
 class Actor;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-struct ActorHandle {
-  unsigned value;
-  ActorHandle() : value(BSUntypedPointerHandle_21_5_hNull) {}
-  ActorHandle(const ActorHandle &other) : value(other.value) {}
+struct BSPointerHandle_Actor {
+  unsigned iBits;
+  BSPointerHandle_Actor() : iBits(BSUntypedPointerHandle_21_5_hNull) {}
+  BSPointerHandle_Actor(const BSPointerHandle_Actor &other) : iBits(other.iBits) {}
 };
 class BGSDefaultObjectManager;
 class BGSInventoryItem;
@@ -717,23 +717,23 @@ public:
   EnchantmentItem *formEnchanting;
 };
 struct SpellData {
-  SpellItem **spells;
-  void *leveledSpells;
-  void *shouts;
-  unsigned numSpells;
+  SpellItem **pSpellsA;
+  void *pLevSpellsA;
+  void *pShoutsA;
+  unsigned uiNumSpells;
   SpellItem *GetSpell(unsigned i) const {
-    return i < numSpells ? spells[i] : 0;
+    return i < uiNumSpells ? pSpellsA[i] : 0;
   }
 };
 class TESActorBase {
 public:
   unsigned char components[0xf0];
-  SpellData *spellData;
+  SpellData *pSpellData;
 };
 class TESRace {
 public:
   unsigned char components[0x50];
-  SpellData *spellData;
+  SpellData *pSpellData;
 };
 template <class T> struct ArrayIterator {
   T *ptr;
@@ -770,11 +770,11 @@ class BGSInventoryItem {
 public:
   struct Stack {
     unsigned char stackData[24];
-    ExtraDataList *extra;
-    ExtraDataList *GetExtraData() const { return extra; }
+    ExtraDataList *spExtra;
+    ExtraDataList *GetExtraData() const { return spExtra; }
   };
-  TESForm *object;
-  Stack *stackData;
+  TESForm *pObject;
+  Stack *spStackData;
 };
 struct BSReadLockGuard {
   BSReadWriteLock *lock;
@@ -789,9 +789,9 @@ struct BSReadLockGuard {
 class BGSInventoryList {
 public:
   unsigned char header[0x58];
-  ItemArray<BGSInventoryItem> data;
+  ItemArray<BGSInventoryItem> DataA;
   void *inventoryState;
-  BSReadWriteLock lock;
+  BSReadWriteLock RWLock;
 };
 class BGSDefaultObjectManager {
 public:
@@ -802,7 +802,7 @@ class MagicTarget {
   char targetState[0x18];
 
 public:
-  bool Dispel(const MagicItem *, ActorHandle, void *) throw();
+  bool Dispel(const MagicItem *, BSPointerHandle_Actor, void *) throw();
   void Dispel(TESForm *, bool) throw();
 };
 struct ReferenceData {
@@ -817,17 +817,17 @@ template <class T> struct SmallSpellArray {
     T *heap;
     T local;
   };
-  unsigned size;
+  unsigned iSize;
   const T *entries() const { return capacity & 0x80000000 ? &local : heap; }
   const T *begin() const {
-    if (!size)
+    if (!iSize)
       return 0;
     return entries();
   }
   const T *end() const {
-    if (!size)
+    if (!iSize)
       return 0;
-    return entries() + size;
+    return entries() + iSize;
   }
 };
 extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_91def568(ItemArray<EnchantmentItem *> *, bool **);
@@ -837,7 +837,7 @@ extern void ExtraAliasInstanceArray_ForEachAlias(ExtraAliasInstanceArray *, void
 extern const char DispelAliasSpellVisitor_vftable[];
 struct DispelAliasSpellVisitor {
   const void *vtable;
-  Actor *actor;
+  Actor *pActor;
 };
 class Actor : public ReferenceData, public MagicTarget {
   char actorState[0x288];
@@ -859,38 +859,38 @@ void Actor::DispelPermanentMagic(bool abActorBase, bool abRace, bool abEvery,
                                  bool abWorn, bool abNow) {
   if (abActorBase)
     for (unsigned i = 0;; ++i) {
-      SpellData *data = Actor_GetActorBase(this)->spellData;
+      SpellData *data = Actor_GetActorBase(this)->pSpellData;
       SpellItem *spell = data ? data->GetSpell(i) : 0;
       if (!spell)
         break;
       if (IsPermanentSpell(spell) && !(spell->GetData()->flags & 0x20000))
-        Dispel(spell, ActorHandle(), 0);
+        Dispel(spell, BSPointerHandle_Actor(), 0);
     }
   if (abRace)
     if (TESRace *race = pRace) {
       for (unsigned i = 0;; ++i) {
-        SpellData *data = race->spellData;
+        SpellData *data = race->pSpellData;
         SpellItem *spell = data ? data->GetSpell(i) : 0;
         if (!spell)
           break;
         if (IsPermanentSpell(spell))
-          Dispel(spell, ActorHandle(), 0);
+          Dispel(spell, BSPointerHandle_Actor(), 0);
       }
     }
   if (abWorn) {
     MagicTarget *target = this;
     if (BGSInventoryList *inventory = inventoryList) {
-      BSReadLockGuard guard(inventory->lock);
-      for (BGSInventoryItem &item : inventory->data) {
+      BSReadLockGuard guard(inventory->RWLock);
+      for (BGSInventoryItem &item : inventory->DataA) {
         if (!BGSInventoryItem_IsEquipped_uint(&item, 0))
           continue;
         bool permanent = false;
         const TBO_InstanceData *original =
-            ExtraDataList_GetInstanceData(item.stackData->GetExtraData());
+            ExtraDataList_GetInstanceData(item.spStackData->GetExtraData());
         bool *found = &permanent;
-        ExtraDataList *extra = item.stackData->GetExtraData();
+        ExtraDataList *extra = item.spStackData->GetExtraData();
         TESEnchantableForm *enchantable =
-            dynamic_cast<TESEnchantableForm *>(item.object);
+            dynamic_cast<TESEnchantableForm *>(item.pObject);
         if (enchantable) {
           const TBO_InstanceData *instance = original;
           if (!instance && extra)
@@ -909,13 +909,13 @@ void Actor::DispelPermanentMagic(bool abActorBase, bool abRace, bool abEvery,
             permanent = true;
         }
         if (permanent)
-          target->Dispel(item.object, abNow);
+          target->Dispel(item.pObject, abNow);
       }
     }
   }
   for (SpellItem *spell : AddedSpellsA)
     if (spell && IsPermanentSpell(spell))
-      Dispel(spell, ActorHandle(), 0);
+      Dispel(spell, BSPointerHandle_Actor(), 0);
   if (ExtraAliasInstanceArray *paliasextra = ExtraDataList_GetExtraAliasInstanceArray(extraList)) {
     DispelAliasSpellVisitor visitor = {DispelAliasSpellVisitor_vftable, this};
     ExtraAliasInstanceArray_ForEachAlias(paliasextra, &visitor);
@@ -924,7 +924,7 @@ void Actor::DispelPermanentMagic(bool abActorBase, bool abRace, bool abEvery,
     if (TESForm *form = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[18]) {
       SpellItem *spell = dynamic_cast<SpellItem *>(form);
       if (spell && IsPermanentSpell(spell))
-        Dispel(spell, ActorHandle(), 0);
+        Dispel(spell, BSPointerHandle_Actor(), 0);
     }
 }
 }   // namespace ns_Actor_DispelPermanentMagic
@@ -1070,23 +1070,23 @@ public:
   EnchantmentItem *formEnchanting;
 };
 struct SpellData {
-  SpellItem **spells;
-  void *leveledSpells;
-  void *shouts;
-  unsigned numSpells;
+  SpellItem **pSpellsA;
+  void *pLevSpellsA;
+  void *pShoutsA;
+  unsigned uiNumSpells;
   SpellItem *GetSpell(unsigned i) const {
-    return i < numSpells ? spells[i] : 0;
+    return i < uiNumSpells ? pSpellsA[i] : 0;
   }
 };
 class TESActorBase {
 public:
   unsigned char components[0xf0];
-  SpellData *spellData;
+  SpellData *pSpellData;
 };
 class TESRace {
 public:
   unsigned char components[0x50];
-  SpellData *spellData;
+  SpellData *pSpellData;
 };
 template <class T> struct ArrayIterator {
   T *ptr;
@@ -1123,11 +1123,11 @@ class BGSInventoryItem {
 public:
   struct Stack {
     unsigned char stackData[24];
-    ExtraDataList *extra;
-    ExtraDataList *GetExtraData() const { return extra; }
+    ExtraDataList *spExtra;
+    ExtraDataList *GetExtraData() const { return spExtra; }
   };
-  TESForm *object;
-  Stack *stackData;
+  TESForm *pObject;
+  Stack *spStackData;
 };
 struct BSReadLockGuard {
   BSReadWriteLock *lock;
@@ -1142,9 +1142,9 @@ struct BSReadLockGuard {
 class BGSInventoryList {
 public:
   unsigned char header[0x58];
-  ItemArray<BGSInventoryItem> data;
+  ItemArray<BGSInventoryItem> DataA;
   void *inventoryState;
-  BSReadWriteLock lock;
+  BSReadWriteLock RWLock;
 };
 class BGSDefaultObjectManager {
 public:
@@ -1153,7 +1153,7 @@ public:
 };
 class Actor {
   unsigned char referenceData[0xf8];
-  BGSInventoryList *inventoryList;
+  BGSInventoryList *pInventoryList;
   unsigned char actorData[0x318];
   TESRace *pRace;
 
@@ -1168,7 +1168,7 @@ inline bool IsPermanentSpell(SpellItem *spell) {
 // src: PC_PDB_2019 0x140e13090
 void Actor::PreloadPermanentMagic() {
   for (unsigned i = 0;; ++i) {
-    SpellData *data = Actor_GetActorBase(this)->spellData;
+    SpellData *data = Actor_GetActorBase(this)->pSpellData;
     SpellItem *spell = data ? data->GetSpell(i) : 0;
     if (!spell)
       break;
@@ -1177,7 +1177,7 @@ void Actor::PreloadPermanentMagic() {
   }
   if (TESRace *race = pRace) {
     for (unsigned i = 0;; ++i) {
-      SpellData *data = race->spellData;
+      SpellData *data = race->pSpellData;
       SpellItem *spell = data ? data->GetSpell(i) : 0;
       if (!spell)
         break;
@@ -1185,16 +1185,16 @@ void Actor::PreloadPermanentMagic() {
         MagicItem_Preload(spell);
     }
   }
-  if (BGSInventoryList *inventory = inventoryList) {
-    BSReadLockGuard guard(inventory->lock);
-    for (BGSInventoryItem &item : inventory->data) {
+  if (BGSInventoryList *inventory = pInventoryList) {
+    BSReadLockGuard guard(inventory->RWLock);
+    for (BGSInventoryItem &item : inventory->DataA) {
       if (!BGSInventoryItem_IsEquipped_uint(&item, 0))
         continue;
       const TBO_InstanceData *original =
-          ExtraDataList_GetInstanceData(item.stackData->GetExtraData());
-      ExtraDataList *extra = item.stackData->GetExtraData();
+          ExtraDataList_GetInstanceData(item.spStackData->GetExtraData());
+      ExtraDataList *extra = item.spStackData->GetExtraData();
       TESEnchantableForm *enchantable =
-          dynamic_cast<TESEnchantableForm *>(item.object);
+          dynamic_cast<TESEnchantableForm *>(item.pObject);
       if (!enchantable)
         continue;
       const TBO_InstanceData *instance = original;
@@ -1234,15 +1234,15 @@ public:
     virtual ~TESForm();
 
     enum FormType { kSpell = 0x19 };
-    unsigned int GetFormID() const { return formID; }
-    unsigned char GetFormType() const { return formType; }
+    unsigned int GetFormID() const { return iFormID; }
+    unsigned char GetFormType() const { return cFormType; }
 
 private:
-    const TESFileArray* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    const TESFileArray* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 namespace MagicSystem {
@@ -1265,12 +1265,12 @@ public:
 
 
 class TESObjectREFR;
-struct SmartPtr;
-bool ResolveHandle(const unsigned int* handle, SmartPtr& result);
+struct NiPointer_TESObjectREFR;
+bool ResolveHandle(const unsigned int* handle, NiPointer_TESObjectREFR& result);
 
 // The resolver fills the owning reference held by this wrapper.
-struct SmartPtr {
-    explicit SmartPtr(const unsigned int* handle)
+struct NiPointer_TESObjectREFR {
+    explicit NiPointer_TESObjectREFR(const unsigned int* handle)
     {
         ResolveHandle(handle, *this);
     }
@@ -1312,19 +1312,19 @@ public:
 
 private:
     char precedingSelectedPower[0x410 - sizeof(TESObjectREFR)];
-    TESForm* selectedPower;
+    TESForm* pSelectedPower;
 };
 
 // src: PC_PDB_2019 0x140e13e10
 void Actor::SetSelectedPower(TESForm* apPower)
 {
-    if (selectedPower && selectedPower != apPower) {
-        unsigned int formID = selectedPower->GetFormID();
-        SmartPtr reference(GetHandle().GetValue());
+    if (pSelectedPower && pSelectedPower != apPower) {
+        unsigned int formID = pSelectedPower->GetFormID();
+        NiPointer_TESObjectREFR reference(GetHandle().GetValue());
         TESObjectREFR_Events::SendEquip(reference.reference, formID, 0, 0, false);
     }
 
-    if (apPower && apPower != selectedPower) {
+    if (apPower && apPower != pSelectedPower) {
         if (apPower->GetFormType() != TESForm::kSpell)
             return;
         MagicItem* spell = static_cast<MagicItem*>(apPower);
@@ -1334,12 +1334,12 @@ void Actor::SetSelectedPower(TESForm* apPower)
             return;
     }
 
-    if (selectedPower && !apPower && selectedPower->GetFormType() == TESForm::kSpell)
-        static_cast<MagicItem*>(selectedPower)->Unload(true);
-    selectedPower = apPower;
+    if (pSelectedPower && !apPower && pSelectedPower->GetFormType() == TESForm::kSpell)
+        static_cast<MagicItem*>(pSelectedPower)->Unload(true);
+    pSelectedPower = apPower;
     if (apPower) {
         unsigned int formID = apPower->GetFormID();
-        SmartPtr reference(GetHandle().GetValue());
+        NiPointer_TESObjectREFR reference(GetHandle().GetValue());
         TESObjectREFR_Events::SendEquip(reference.reference, formID, 0, 0, true);
     }
 }
@@ -2816,7 +2816,7 @@ public:
     };
 
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 };
 
 // src: PC_PDB_2019 (BGSInventoryList: its items at 0x58, its lock at 0x78)
@@ -2855,8 +2855,8 @@ namespace
         BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem)
         {
             UnloadEnchantmentFunctor kUnload;
-            TBO_InstanceData* pInstanceData = arItem.pStackData->spExtra->GetInstanceData();
-            TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(arItem.pObject, arItem.pStackData->spExtra.get(), pInstanceData, kUnload);
+            TBO_InstanceData* pInstanceData = arItem.spStackData->spExtra->GetInstanceData();
+            TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(arItem.pObject, arItem.spStackData->spExtra.get(), pInstanceData, kUnload);
             return BSContainer::Continue;
         }
 
@@ -2898,8 +2898,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -2936,8 +2936,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_8b17b3ff(manager, &pair);
         }
     }

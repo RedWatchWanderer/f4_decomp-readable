@@ -110,10 +110,10 @@ struct ActionArray {
 
 // src: reasoned from the word array and bit count
 struct hkBitField {
-    hkBitField() : numBits(0) {}
+    hkBitField() : m_storage_m_numBits(0) {}
 
-    ActionArray<uint32_t> words;
-    int numBits;
+    ActionArray<uint32_t> m_storage_m_words;
+    int m_storage_m_numBits;
 
     void hkBitFieldBase_setSizeAndFill(int start, int size, int fillValue) throw();
 };
@@ -125,13 +125,13 @@ class hkVector4f; // src: RTTI
 struct hknpBodyId; // src: RTTI
 
 // src: RTTI and the signal slot names
-namespace hkSignal2_subscribe_hknpStepInput_hknpActionManagerEx { struct Signal { void* slots;
+namespace hkSignal2_subscribe_hknpStepInput_hknpActionManagerEx { struct Signal { void* m_slots;
     template <class C> void subscribe(hknpActionManager*, C, const char*) throw(); }; }
-namespace hkSignal2_subscribe_hknpBodyId_hknpActionManagerEx { struct Signal { void* slots;
+namespace hkSignal2_subscribe_hknpBodyId_hknpActionManagerEx { struct Signal { void* m_slots;
     template <class C> void subscribe(hknpActionManager*, C, const char*) throw(); }; }
-namespace hkSignal1_subscribe_hknpActionManagerEx { struct Signal { void* slots;
+namespace hkSignal1_subscribe_hknpActionManagerEx { struct Signal { void* m_slots;
     template <class C> void subscribe(hknpActionManager*, C, const char*) throw(); }; }
-namespace hkSignal2_subscribe_hkVector4f { struct Signal { void* slots;
+namespace hkSignal2_subscribe_hkVector4f { struct Signal { void* m_slots;
     template <class C> void subscribe(hknpActionManager*, C, const char*) throw(); }; }
 
 // src: reasoned from the world access and signal subscriptions
@@ -151,15 +151,15 @@ public:
     };
 
     std::aligned_storage<0x20, 8>::type worldBase;
-    ActionArray<void> bodies;
+    ActionArray<void> m_bodyManager_m_bodies;
     std::aligned_storage<0x480, 8>::type bodyAndSimulationState;
     struct Signals {
-        hkSignal1_subscribe_hknpActionManagerEx::Signal worldSignal;
-        hkSignal2_subscribe_hkVector4f::Signal vectorSignal;
+        hkSignal1_subscribe_hknpActionManagerEx::Signal m_worldDestroyed;
+        hkSignal2_subscribe_hkVector4f::Signal m_worldShifted;
         std::aligned_storage<0x28, 8>::type signalState;
-        hkSignal2_subscribe_hknpBodyId_hknpActionManagerEx::Signal bodySignal;
+        hkSignal2_subscribe_hknpBodyId_hknpActionManagerEx::Signal m_bodyDestroyed;
         std::aligned_storage<0x88, 8>::type eventSignals;
-        hkSignal2_subscribe_hknpStepInput_hknpActionManagerEx::Signal stepSignal;
+        hkSignal2_subscribe_hknpStepInput_hknpActionManagerEx::Signal m_preCollide;
     };
 
     Signals signals;
@@ -179,16 +179,16 @@ public:
     void hknpActionManagerEx_onWorldShifted(hknpWorld*, const hkVector4f&);
 
 private:
-    hknpWorld* world;
-    ActionArray<hknpAction*> actions;
-    hkBitField bodyFlags;
+    hknpWorld* m_world;
+    ActionArray<hknpAction*> m_actions;
+    hkBitField m_bodies;
     struct ExecutionState {
         ExecutionState() : actionState(0), stepState(0) {}
         void* actionState;
         void* stepState;
     };
 
-    ExecutionState executionState;
+    ExecutionState m_signals;
 };
 
 struct ScopedReadAccess {
@@ -198,20 +198,20 @@ struct ScopedReadAccess {
 };
 
 hknpActionManager::hknpActionManager(hknpWorld* world)
-    : world(world)
+    : m_world(world)
 {
-    hknpWorld* bodyWorld = this->world;
+    hknpWorld* bodyWorld = this->m_world;
     int bodyCapacity;
     {
         ScopedReadAccess guard(&bodyWorld->bodyAccessLock);
-        bodyCapacity = static_cast<int>(bodyWorld->bodies.capacityAndFlags & 0x3fffffffu);
+        bodyCapacity = static_cast<int>(bodyWorld->m_bodyManager_m_bodies.capacityAndFlags & 0x3fffffffu);
     }
-    bodyFlags.hkBitFieldBase_setSizeAndFill(0, bodyCapacity, 0);
-    hknpWorld::Signals& signals = this->world->signals;
-    signals.stepSignal.subscribe(this, &hknpActionManager::hknpActionManagerEx_onPreCollide, "ActionManager");
-    signals.bodySignal.subscribe(this, &hknpActionManager::hknpActionManagerEx_onBodyDestroyed, "ActionManager");
-    signals.worldSignal.subscribe(this, &hknpActionManager::hknpActionManagerEx_onWorldDestroyed, "ActionManager");
-    signals.vectorSignal.subscribe(this, &hknpActionManager::hknpActionManagerEx_onWorldShifted, "ActionManager");
+    m_bodies.hkBitFieldBase_setSizeAndFill(0, bodyCapacity, 0);
+    hknpWorld::Signals& signals = this->m_world->signals;
+    signals.m_preCollide.subscribe(this, &hknpActionManager::hknpActionManagerEx_onPreCollide, "ActionManager");
+    signals.m_bodyDestroyed.subscribe(this, &hknpActionManager::hknpActionManagerEx_onBodyDestroyed, "ActionManager");
+    signals.m_worldDestroyed.subscribe(this, &hknpActionManager::hknpActionManagerEx_onWorldDestroyed, "ActionManager");
+    signals.m_worldShifted.subscribe(this, &hknpActionManager::hknpActionManagerEx_onWorldShifted, "ActionManager");
 }
 }   // namespace ns_hknpActionManager_ctor
 
@@ -257,7 +257,7 @@ public:
 
     hknpWorld* m_world;                                               // 10
     hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator> m_actions;   // 18
-    hkUint64 unk28;                                                   // 28: m_bodies (hkBitField), not used here
+    hkUint64 m_bodies_m_storage_m_words_m_data;                                                   // 28: m_bodies (hkBitField), not used here
     hkUint64 unk30;                                                   // 30
     hkUint64 unk38;                                                   // 38
     Signals m_signals;                                                // 40
@@ -472,8 +472,8 @@ public:
 private:
     struct Signals
     {
-        hkSignal1<hknpAction*> actionAdded;
-        hkSignal1<hknpAction*> actionRemoved;
+        hkSignal1<hknpAction*> m_actionAdded;
+        hkSignal1<hknpAction*> m_actionRemoved;
     };
 
     hknpWorld* m_world;
@@ -493,7 +493,7 @@ void hknpActionManager::applyActions(float deltaTime)
         {
             if (m_actions[i]->applyAction(m_world, deltaTime) == hknpAction::Remove)
             {
-                m_signals.actionRemoved.fire(m_actions[i]);
+                m_signals.m_actionRemoved.fire(m_actions[i]);
                 m_actions[i]->onActionRemoved(this);
                 m_actions.removeAtAndCopy(i);
                 --i;
@@ -578,11 +578,11 @@ struct hknpActionManagerEx
 {
     char pad00[0x18];
     hknpAction** m_actions;
-    int m_actionCount;
+    int m_actions_m_size;
     char pad24[4];
-    uint32_t* m_bits;
+    uint32_t* m_bodies_m_storage_m_words_m_data;
     char pad30[8];
-    uint32_t m_capacity;
+    uint32_t m_bodies_m_storage_m_numBits;
 
     void onBodyDestroyed(hknpWorld* world, hknpBodyId bodyId);
 };
@@ -591,22 +591,22 @@ struct hknpActionManagerEx
 // src: PC_PDB_2019 0x1414d58b0
 void hknpActionManagerEx::onBodyDestroyed(hknpWorld* world, hknpBodyId bodyId)
 {
-    if (bodyId.m_value >= m_capacity)
+    if (bodyId.m_value >= m_bodies_m_storage_m_numBits)
         return;
 
-    uint32_t* wordPtr = m_bits + (static_cast<int>(bodyId.m_value) >> 5);
+    uint32_t* wordPtr = m_bodies_m_storage_m_words_m_data + (static_cast<int>(bodyId.m_value) >> 5);
     uint32_t bitIndex = bodyId.m_value & 0x1f;
     if (((*wordPtr >> bitIndex) & 0xff & 1) == 0)
         return;
 
-    for (int index = 0; index < m_actionCount; index++)
+    for (int index = 0; index < m_actions_m_size; index++)
     {
         hknpAction* action = m_actions[index];
         void** vtbl = (void**)action->m_vtable;
         ((void (*)(hknpAction*, uint32_t))vtbl[5])(action, bodyId.m_value);
     }
 
-    uint32_t* clearPtr = m_bits + (static_cast<int>(bodyId.m_value) >> 5);
+    uint32_t* clearPtr = m_bodies_m_storage_m_words_m_data + (static_cast<int>(bodyId.m_value) >> 5);
     uint32_t clearBit = bodyId.m_value & 0x1f;
     *clearPtr &= ~(1u << clearBit);
 }
@@ -840,17 +840,17 @@ struct Allocator
 struct SignalSlot
 {
     const unsigned char* vftable;
-    unsigned __int64 next;
-    void* observer;
+    unsigned __int64 m_next;
+    void* m_object;
     const void* method;
 };
 
-struct Signal
+struct hkSignal2_hknpWorld_ptr_hknpStepInput_ptr
 {
-    unsigned __int64 slots;
+    unsigned __int64 m_slots;
 };
 
-void* hkSignal2_subscribe_hknpStepInput_hknpActionManagerEx(Signal* signal, void* object, const void* method, const char* name)
+void* hkSignal2_subscribe_hknpStepInput_hknpActionManagerEx(hkSignal2_hknpWorld_ptr_hknpStepInput_ptr* signal, void* object, const void* method, const char* name)
 {
     (void)name;
     void** router = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -860,11 +860,11 @@ void* hkSignal2_subscribe_hknpStepInput_hknpActionManagerEx(Signal* signal, void
     if (slot != nullptr)
     {
         slot->vftable = hkSlot_vftable;
-        slot->next = signal->slots & 0xFFFFFFFFFFFFFFFCull;
-        slot->observer = object;
+        slot->m_next = signal->m_slots & 0xFFFFFFFFFFFFFFFCull;
+        slot->m_object = object;
         SignalSlot*& slotRef = slot;
-        unsigned int flags = (unsigned int)signal->slots & 3;
-        signal->slots = flags | (unsigned __int64)slotRef;
+        unsigned int flags = (unsigned int)signal->m_slots & 3;
+        signal->m_slots = flags | (unsigned __int64)slotRef;
         slot->method = method;
         slot->vftable = hkSignal2_MemberSlot_vftable_hknpStepInput_hknpActionManagerEx;
         return slot;
@@ -945,17 +945,17 @@ struct Allocator
 struct SignalSlot
 {
     const unsigned char* vftable;
-    unsigned __int64 next;
-    void* observer;
+    unsigned __int64 m_next;
+    void* m_object;
     const void* method;
 };
 
-struct Signal
+struct hkSignal2_hknpWorld_ptr_hknpBodyId
 {
-    unsigned __int64 slots;
+    unsigned __int64 m_slots;
 };
 
-void* hkSignal2_subscribe_hknpBodyId_hknpActionManagerEx(Signal* signal, void* object, const void* method, const char* name)
+void* hkSignal2_subscribe_hknpBodyId_hknpActionManagerEx(hkSignal2_hknpWorld_ptr_hknpBodyId* signal, void* object, const void* method, const char* name)
 {
     (void)name;
     void** router = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -965,11 +965,11 @@ void* hkSignal2_subscribe_hknpBodyId_hknpActionManagerEx(Signal* signal, void* o
     if (slot != nullptr)
     {
         slot->vftable = hkSlot_vftable;
-        slot->next = signal->slots & 0xFFFFFFFFFFFFFFFCull;
-        slot->observer = object;
+        slot->m_next = signal->m_slots & 0xFFFFFFFFFFFFFFFCull;
+        slot->m_object = object;
         SignalSlot*& slotRef = slot;
-        unsigned int flags = (unsigned int)signal->slots & 3;
-        signal->slots = flags | (unsigned __int64)slotRef;
+        unsigned int flags = (unsigned int)signal->m_slots & 3;
+        signal->m_slots = flags | (unsigned __int64)slotRef;
         slot->method = method;
         slot->vftable = hkSignal2_MemberSlot_vftable_hknpBodyId_hknpActionManagerEx;
         return slot;
@@ -1003,16 +1003,16 @@ struct hkMemoryAllocator {
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
-struct PointerArray {
-    hkReferencedObject** data;
-    int32_t size;
-    int32_t capacity;
+struct hkArray_hkRefPtr_hknpAction {
+    hkReferencedObject** m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_dtor(PointerArray* array)
+void hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_dtor(hkArray_hkRefPtr_hknpAction* array)
 {
-    hkReferencedObject** items = array->data;
-    for (int i = array->size - 1; i >= 0; --i) {
+    hkReferencedObject** items = array->m_data;
+    for (int i = array->m_size - 1; i >= 0; --i) {
         hkReferencedObject*& slot = items[i];
         hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
@@ -1029,13 +1029,13 @@ void hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_dtor(PointerArray* arr
         }
         slot = 0;
     }
-    array->size = 0;
-    if (array->capacity >= 0) {
+    array->m_size = 0;
+    if (array->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3FFFFFFF) * 8);
     }
-    array->data = 0;
-    array->capacity = (int32_t)0x80000000;
+    array->m_data = 0;
+    array->m_capacityAndFlags = (int32_t)0x80000000;
 }
 }   // namespace ns_hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_dtor
 
@@ -1747,19 +1747,19 @@ public:
     };
 };
 
-struct NodeList
+struct hkSignal1_hknpAction_ptr
 {
     void hkSignal1_hknpAction_fire_hknpActionManager(void* argument);
 
-    uintptr_t head;   // the first node, flags in the low two bits
+    uintptr_t m_slots;   // the first node, flags in the low two bits
 };
 
-void NodeList::hkSignal1_hknpAction_fire_hknpActionManager(void* p0)
+void hkSignal1_hknpAction_ptr::hkSignal1_hknpAction_fire_hknpActionManager(void* p0)
 {
-    head &= ~static_cast<uintptr_t>(2);
-    head |= 1;
-    uintptr_t* link = &head;
-    ListNode* node = reinterpret_cast<ListNode*>(head & ~static_cast<uintptr_t>(3));
+    m_slots &= ~static_cast<uintptr_t>(2);
+    m_slots |= 1;
+    uintptr_t* link = &m_slots;
+    ListNode* node = reinterpret_cast<ListNode*>(m_slots & ~static_cast<uintptr_t>(3));
     while (node)
     {
         ListNode* next = reinterpret_cast<ListNode*>(node->next & ~static_cast<uintptr_t>(3));
@@ -1783,7 +1783,7 @@ void NodeList::hkSignal1_hknpAction_fire_hknpActionManager(void* p0)
         }
         node = next;
     }
-    head &= ~static_cast<uintptr_t>(3);
+    m_slots &= ~static_cast<uintptr_t>(3);
 }
 }   // namespace ns_hkSignal1_hknpAction_fire_hknpActionManager
 
@@ -2018,39 +2018,39 @@ inline hkMemoryAllocator& ContainerHeap()
 }
 
 // Counted pointer; dropping it releases the object.
-struct CountedPointer
+struct hkRefPtr_hknpAction
 {
-    hknpAction* object;
+    hknpAction* m_pntr;
 
     void Reset()
     {
-        if (object && object->memSize)
-            object->Release();
-        object = 0;
+        if (m_pntr && m_pntr->memSize)
+            m_pntr->Release();
+        m_pntr = 0;
     }
 };
 
 // Array of counted pointers: data, size, then capacity with the do-not-free flag in bit 31.
-struct CountedPointerArray
+struct hkArray_hkRefPtr_hknpAction
 {
-    CountedPointer* data;
-    int size;              // 0x08
-    int capacityAndFlags;  // 0x0c
+    hkRefPtr_hknpAction* m_data;
+    int m_size;              // 0x08
+    int m_capacityAndFlags;  // 0x0c
 
     void hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_clearAndDeallocate();
 };
 
 // Releases every element from the back, then frees the storage unless it is borrowed.
-void CountedPointerArray::hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_clearAndDeallocate()
+void hkArray_hkRefPtr_hknpAction::hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_clearAndDeallocate()
 {
-    CountedPointer* items = data;
-    for (int i = size - 1; i >= 0; --i)
+    hkRefPtr_hknpAction* items = m_data;
+    for (int i = m_size - 1; i >= 0; --i)
         items[i].Reset();
-    size = 0;
-    if (capacityAndFlags >= 0)
-        ContainerHeap().bufFree(data, (capacityAndFlags & 0x3fffffff) * 8);
-    data = 0;
-    capacityAndFlags = 0x80000000;
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
+        ContainerHeap().bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 8);
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArray_hkRefPtr_hknpAction_hkContainerHeapAllocator_clearAndDeallocate
 
@@ -2075,19 +2075,19 @@ public:
     };
 };
 
-struct NodeList
+struct hkSignal1_hknpAction_ptr
 {
     void hkSignal1_hknpAction_fire_hknpActionManager_2(void* argument);
 
-    uintptr_t head;   // the first node, flags in the low two bits
+    uintptr_t m_slots;   // the first node, flags in the low two bits
 };
 
-void NodeList::hkSignal1_hknpAction_fire_hknpActionManager_2(void* p0)
+void hkSignal1_hknpAction_ptr::hkSignal1_hknpAction_fire_hknpActionManager_2(void* p0)
 {
-    head &= ~static_cast<uintptr_t>(2);
-    head |= 1;
-    uintptr_t* link = &head;
-    ListNode* node = reinterpret_cast<ListNode*>(head & ~static_cast<uintptr_t>(3));
+    m_slots &= ~static_cast<uintptr_t>(2);
+    m_slots |= 1;
+    uintptr_t* link = &m_slots;
+    ListNode* node = reinterpret_cast<ListNode*>(m_slots & ~static_cast<uintptr_t>(3));
     while (node)
     {
         ListNode* next = reinterpret_cast<ListNode*>(node->next & ~static_cast<uintptr_t>(3));
@@ -2111,7 +2111,7 @@ void NodeList::hkSignal1_hknpAction_fire_hknpActionManager_2(void* p0)
         }
         node = next;
     }
-    head &= ~static_cast<uintptr_t>(3);
+    m_slots &= ~static_cast<uintptr_t>(3);
 }
 }   // namespace ns_hkSignal1_hknpAction_fire_hknpActionManager_2
 

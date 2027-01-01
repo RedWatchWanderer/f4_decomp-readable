@@ -686,16 +686,16 @@ namespace ns_hknpWorld_attachBodies {
 
 struct hknpBodyId
 {
-    bool operator==(const hknpBodyId& other) const { return m_serialAndIndex == other.m_serialAndIndex; }
-    bool operator!=(const hknpBodyId& other) const { return m_serialAndIndex != other.m_serialAndIndex; }
-    int value() const { return (int)m_serialAndIndex; }
+    bool operator==(const hknpBodyId& other) const { return m_value == other.m_value; }
+    bool operator!=(const hknpBodyId& other) const { return m_value != other.m_value; }
+    int value() const { return (int)m_value; }
 
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 struct hknpMotionId
 {
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 struct hknpBodyIdPair
@@ -830,7 +830,7 @@ public:
     __forceinline const hknpMotion& getMotion(hknpMotionId id)
     {
         hknpReadAccessScope access(&m_threadSafetyCheck);
-        return m_motions[(int)id.m_serialAndIndex];
+        return m_motions[(int)id.m_value];
     }
 
 protected:
@@ -849,9 +849,9 @@ public:
     char m_pad1f8[0x4a0 - 0x1f8];
     hknpDeactivationManager* m_deactivationManager;
     char m_pad4a8[0x520 - 0x4a8];
-    hkSignal3<hknpWorld*, hknpBodyId, hknpBodyId> m_bodyAttachedSignal;
+    hkSignal3<hknpWorld*, hknpBodyId, hknpBodyId> m_signals_m_bodyAttached;
     char m_pad528[0x538 - 0x528];
-    hkSignal2<hknpWorld*, hknpBodyId> m_bodyChangedSignal;
+    hkSignal2<hknpWorld*, hknpBodyId> m_signals_m_bodyChanged;
     char m_pad540[0x690 - 0x540];
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
@@ -869,12 +869,12 @@ void hknpWorld::attachBodies(hknpBodyId targetBodyId, const hknpBodyId* bodyIds,
     {
         hknpBodyId bodyId = bodyIds[i];
         hknpBody& body = accessBody(bodyId);
-        if (body.m_motionId.m_serialAndIndex == targetBody.m_motionId.m_serialAndIndex)
+        if (body.m_motionId.m_value == targetBody.m_motionId.m_value)
         {
             continue;
         }
 
-        m_bodyAttachedSignal.fire(this, bodyId, targetBodyId);
+        m_signals_m_bodyAttached.fire(this, bodyId, targetBodyId);
 
         bool activate = false;
         if (!body.testFlags(9))
@@ -893,7 +893,7 @@ void hknpWorld::attachBodies(hknpBodyId targetBodyId, const hknpBodyId* bodyIds,
         }
 
         hkUint32 isActive = body.m_indexIntoActiveListOrDeactivatedIslandId + 1;
-        if (body.m_motionId.m_serialAndIndex != 0)
+        if (body.m_motionId.m_value != 0)
         {
             if (isActive)
             {
@@ -913,7 +913,7 @@ void hknpWorld::attachBodies(hknpBodyId targetBodyId, const hknpBodyId* bodyIds,
             body.updateComCenteredBoundingRadius(getMotion(body.m_motionId));
         }
 
-        m_bodyChangedSignal.fire(this, bodyId);
+        m_signals_m_bodyChanged.fire(this, bodyId);
     }
 
     const hknpMotion& targetMotion = getMotion(targetBody.m_motionId);
@@ -947,7 +947,7 @@ void hknpWorld::attachBodies(hknpBodyId targetBodyId, const hknpBodyId* bodyIds,
     {
         rebuildMotionMassProperties(targetMotionId, REBUILD_DELAYED);
     }
-    m_bodyChangedSignal.fire(this, targetBodyId);
+    m_signals_m_bodyChanged.fire(this, targetBodyId);
 }
 }   // namespace ns_hknpWorld_attachBodies
 #pragma pop_macro("HK_MASKTOCMP_F")
@@ -1048,14 +1048,14 @@ public:
     {
         __forceinline MassConfig()
         {
-            m_density = -1.0f;
+            m_massOrNegativeDensity = -1.0f;
             m_inertiaFactor = 1.5f;
             m_quality = hknpShape_MassConfig_Quality::QUALITY_LOW;
         }
 
         int m_quality;
         float m_inertiaFactor;
-        float m_density;
+        float m_massOrNegativeDensity;
     };
 
     virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void getType();
@@ -1110,7 +1110,7 @@ public:
         return mass;
     }
 
-    hkVector4f m_centerOfMass;
+    hkVector4f m_centerOfMassAndMassFactor;
     hkQuaternionf m_orientation;
     hkHalf m_inverseInertia[4];
     hknpBodyId m_firstAttachedBodyId;
@@ -1290,9 +1290,9 @@ public:
     char m_pad178[0x4a0 - 0x178];
     hknpDeactivationManager* m_deactivationManager;
     char m_pad4a8[0x528 - 0x4a8];
-    hkSignal3<hknpWorld*, hknpBodyId, hknpMotionId> m_bodyDetachedSignal;
+    hkSignal3<hknpWorld*, hknpBodyId, hknpMotionId> m_signals_m_bodyDetached;
     char m_pad530[0x538 - 0x530];
-    hkSignal2<hknpWorld*, hknpBodyId> m_bodyChangedSignal;
+    hkSignal2<hknpWorld*, hknpBodyId> m_signals_m_bodyChanged;
     char m_pad540[0x690 - 0x540];
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
@@ -1405,7 +1405,7 @@ void hknpWorld::detachBodies(const hknpBodyId* bodyIds, int numIds, UpdateMassPr
         body.updateMotionToBodyTransform(newMotion, 0);
         {
             hkVector4f comShift;
-            comShift.setSub(newMotion.m_centerOfMass, motion.m_centerOfMass);
+            comShift.setSub(newMotion.m_centerOfMassAndMassFactor, motion.m_centerOfMassAndMassFactor);
             hkVector4f linVel;
             linVel.setCross(angVelWorld, comShift);
             newMotion.m_linearVelocity.add(linVel);
@@ -1428,7 +1428,7 @@ void hknpWorld::detachBodies(const hknpBodyId* bodyIds, int numIds, UpdateMassPr
                 massElements[0].m_transform.setInverse(body.m_transform);
                 massElements[0].m_properties.m_inertiaTensor = inertiaWorld;
                 massElements[0].m_properties.m_mass = motion.getMass().getReal();
-                massElements[0].m_properties.m_centerOfMass = motion.m_centerOfMass;
+                massElements[0].m_properties.m_centerOfMass = motion.m_centerOfMassAndMassFactor;
 
                 massElements[1].m_transform.setIdentity();
                 massElements[1].m_properties = newMassPropertiesBodySpace;
@@ -1439,11 +1439,11 @@ void hknpWorld::detachBodies(const hknpBodyId* bodyIds, int numIds, UpdateMassPr
                 hkMassProperties remainingMassProperties;
                 hkInertiaTensorComputer::combineMassProperties(massElements, remainingMassProperties);
 
-                const hkVector4f oldCom = motion.m_centerOfMass;
+                const hkVector4f oldCom = motion.m_centerOfMassAndMassFactor;
                 motion.setFromMassProperties(remainingMassProperties, body.m_transform);
                 {
                     hkVector4f comShift;
-                    comShift.setSub(motion.m_centerOfMass, oldCom);
+                    comShift.setSub(motion.m_centerOfMassAndMassFactor, oldCom);
                     hkVector4f linVel;
                     linVel.setCross(angVelWorld, comShift);
                     motion.m_linearVelocity.add(linVel);
@@ -1464,10 +1464,10 @@ void hknpWorld::detachBodies(const hknpBodyId* bodyIds, int numIds, UpdateMassPr
         {
             if (motion.isDynamic())
             {
-                const hkVector4f oldCom = motion.m_centerOfMass;
+                const hkVector4f oldCom = motion.m_centerOfMassAndMassFactor;
                 rebuildMotionMassProperties(motionId, REBUILD_NOW);
                 hkVector4f comShift;
-                comShift.setSub(motion.m_centerOfMass, oldCom);
+                comShift.setSub(motion.m_centerOfMassAndMassFactor, oldCom);
                 hkVector4f linVel;
                 linVel.setCross(angVelWorld, comShift);
                 motion.m_linearVelocity.add(linVel);
@@ -1506,15 +1506,15 @@ void hknpWorld::detachBodies(const hknpBodyId* bodyIds, int numIds, UpdateMassPr
             body.m_flags |= hknpBody::TEMP_REBUILD_COLLISION_CACHES;
         }
 
-        m_bodyDetachedSignal.fire(this, bodyId, motionId);
-        if (m_bodyChangedSignal.hasSubscriptions())
+        m_signals_m_bodyDetached.fire(this, bodyId, motionId);
+        if (m_signals_m_bodyChanged.hasSubscriptions())
         {
-            m_bodyChangedSignal.fire(this, bodyId);
+            m_signals_m_bodyChanged.fire(this, bodyId);
             const hknpBodyId firstId = motion.m_firstAttachedBodyId;
             hknpBodyId attachedId = firstId;
             do
             {
-                m_bodyChangedSignal.fire(this, attachedId);
+                m_signals_m_bodyChanged.fire(this, attachedId);
                 attachedId = getBody(attachedId).m_nextAttachedBodyId;
             } while (attachedId != firstId);
         }
@@ -1536,19 +1536,19 @@ namespace ns_hknpWorld_rebuildMotionMassProperties {
 
 struct hknpBodyId
 {
-    bool operator==(const hknpBodyId& other) const { return m_serialAndIndex == other.m_serialAndIndex; }
-    bool operator!=(const hknpBodyId& other) const { return m_serialAndIndex != other.m_serialAndIndex; }
-    bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
-    int value() const { return (int)m_serialAndIndex; }
+    bool operator==(const hknpBodyId& other) const { return m_value == other.m_value; }
+    bool operator!=(const hknpBodyId& other) const { return m_value != other.m_value; }
+    bool isValid() const { return m_value != 0x7fffffff; }
+    int value() const { return (int)m_value; }
 
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 struct hknpMotionId
 {
-    int value() const { return (int)m_serialAndIndex; }
+    int value() const { return (int)m_value; }
 
-    unsigned int m_serialAndIndex;
+    unsigned int m_value;
 };
 
 
@@ -1616,14 +1616,14 @@ public:
     {
         __forceinline MassConfig()
         {
-            m_density = -1.0f;
+            m_massOrNegativeDensity = -1.0f;
             m_inertiaFactor = 1.5f;
             m_quality = hknpShape_MassConfig_Quality::QUALITY_LOW;
         }
 
         int m_quality;
         float m_inertiaFactor;
-        float m_density;
+        float m_massOrNegativeDensity;
     };
 
     virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject(); virtual void getType();

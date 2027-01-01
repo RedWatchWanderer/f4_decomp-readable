@@ -66,7 +66,7 @@ extern RefHandle *TESObjectREFR_GetHandle(TESObjectREFR *self, RefHandle *out);
 class TESPackage {
 public:
     char prefix[0x24];
-    signed char type;
+    signed char PackData_cPackType;
 };
 static inline bool GetFlag(unsigned flags, unsigned bit) {
     return ((flags >> bit) & 1) != 0;
@@ -84,10 +84,10 @@ public:
 class BGSScene {
 public:
     char data[0x28];
-    unsigned flags;
+    unsigned m_uFlags;
     char state[0x84];
     BGSScene *pTemplateScene;
-    unsigned runtimeFlags;
+    unsigned uiFlags;
 };
 struct ActorMethods {
     void *prefix[0x5c];
@@ -178,7 +178,7 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
         else {
             Actor_EndInterruptPackage(actor, false);
             TESPackage *prunonce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(actor->pCurrentProcess);
-            int type = prunonce ? prunonce->type : -1;
+            int type = prunonce ? prunonce->PackData_cPackType : -1;
             if (!Actor_IsIgnoringCombat(actor) || (type != 26 && type != 39))
                 AIProcess_ClearRunOncePackage(actor->pCurrentProcess, *actor);
             if (!Actor_IsIgnoringCombat(actor) && type != 39)
@@ -192,8 +192,8 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
                 if (scene) {
                     BGSScene_EvaluateOutsideActorAction(scene, actor, ACTOR_ACTION_TYPE(1), false);
                     if ((scene->pTemplateScene ? BGSScene_QPlayerDialogueScene(scene->pTemplateScene)
-                                               : GetFlag(scene->runtimeFlags, 5)) &&
-                        GetFlag(scene->flags, 2))
+                                               : GetFlag(scene->uiFlags, 5)) &&
+                        GetFlag(scene->m_uFlags, 2))
                         MenuTopicManager_SpeakerShutMenu(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, actor, scene, true);
                 }
                 AIProcess_ClearProcedureHeadTrackTarget(actor->pCurrentProcess, actor, false);

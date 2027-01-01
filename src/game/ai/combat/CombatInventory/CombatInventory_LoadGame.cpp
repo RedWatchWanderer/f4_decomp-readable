@@ -85,12 +85,12 @@ public:
 class CombatController
 {
 public:
-    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(pCachedAttacker, hAttacker); }
+    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
 
     uint8_t unk00[0x68];
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAttacker;   // +0x68
     uint8_t unk6c[0x178 - 0x6c];
-    Actor* pCachedAttacker;                                            // +0x178
+    Actor* spCachedAttacker;                                            // +0x178
 };
 
 class CombatObject : public NiRefObject

@@ -53,7 +53,7 @@ public:
     void SetEffectInputs(int aiIndex, int aiInputs, BSGraphics::TextureFilterMode aeFilter);
 
     uint8_t unk08[0x28 - 0x08];
-    NiTPrimitiveArray<ImageSpaceShaderParam*> kEffectParams;
+    NiTPrimitiveArray<ImageSpaceShaderParam*> pEffectParamList;
     NiTPrimitiveArray<void*> kTextures;
 };
 
@@ -61,22 +61,22 @@ public:
 void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(void* textures, unsigned int auiSize);
 
 // src: PC_PDB_2019 (class name). Its ImageSpaceEffect base sits at +0x118, after the shader base.
-class ImageSpaceShader {
+class BSImagespaceShader {
 public:
     ImageSpaceEffect* AsEffect() { return reinterpret_cast<ImageSpaceEffect*>(reinterpret_cast<char*>(this) + 0x118); }
 
     uint8_t unk000[0x120];
-    bool bEnabled;
+    bool bIsActive;
     uint8_t unk121[0x1c0 - 0x121];
-    bool bUpdated;
+    bool bUseDynamicResolution;
     uint8_t unk1C1[0x1f0 - 0x1c1];
-    int iConstantGroups;
+    int VertexConstantNamesA_iSize;
     uint8_t unk1F4[0x208 - 0x1f4];
-    int iConstantCount;
+    int PixelConstantNamesA_iSize;
 
-    static ImageSpaceShader* FromEffect(ImageSpaceEffect* apEffect)
+    static BSImagespaceShader* FromEffect(ImageSpaceEffect* apEffect)
     {
-        return apEffect ? reinterpret_cast<ImageSpaceShader*>(reinterpret_cast<char*>(apEffect) - 0x118) : nullptr;
+        return apEffect ? reinterpret_cast<BSImagespaceShader*>(reinterpret_cast<char*>(apEffect) - 0x118) : nullptr;
     }
 };
 
@@ -103,13 +103,13 @@ void ImageSpaceEffectUpsampleDynamicResolution::Setup(ImageSpaceManager* apManag
     SetEffectCount(1);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&kTextures, 2);
     ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam();
-    ImageSpaceShader* pshader = ImageSpaceShader::FromEffect(apManager->GetEffect(204));
-    pshader->bEnabled = true;
-    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
-    kEffectParams.SetAt(0, pparam);
+    BSImagespaceShader* pshader = BSImagespaceShader::FromEffect(apManager->GetEffect(204));
+    pshader->bIsActive = true;
+    pparam->ResizeConstantGroup(pshader->VertexConstantNamesA_iSize - 1, pshader->PixelConstantNamesA_iSize);
+    pEffectParamList.SetAt(0, pparam);
     SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(::BSGraphics::TEXTURE_FILTER_MODE_BILERP));
     SetEffect(0, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
-    pshader->bUpdated = false;
+    pshader->bUseDynamicResolution = false;
 }
 }   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_Setup
 
@@ -148,9 +148,9 @@ struct ImageSpaceEffect
     bool bParamsChanged;                                  // 0x09
     char pad_000A[6];                                     // 0x0A
     void* pEffectList_vtbl;                               // 0x10
-    ImageSpaceEffect** pEffectList_base;                  // 0x18
+    ImageSpaceEffect** pEffectList_m_pBase;                  // 0x18
     char pad_0020[0x10];                                  // 0x20
-    ImageSpaceEffectParam** pEffectParamList_base;        // 0x30
+    ImageSpaceEffectParam** pEffectParamList_m_pBase;        // 0x30
     char pad_0038[0x78];                                  // 0x38
 };
 
@@ -168,9 +168,9 @@ void ImageSpaceEffectUpsampleDynamicResolution::Render(BSTriShape* apGeometry, I
     BorrowTextures(apParam);
     ImageSpaceEffect_ApplyEffectTextures(this, 0);
     UpdateParams(apParam);
-    ImageSpaceEffectParam* param = pEffectParamList_base[0];
+    ImageSpaceEffectParam* param = pEffectParamList_m_pBase[0];
     SetRenderStates(param);
-    pEffectList_base[0]->Render(apGeometry, param);
+    pEffectList_m_pBase[0]->Render(apGeometry, param);
     RestoreRenderStates(param);
     ReturnTextures();
 }

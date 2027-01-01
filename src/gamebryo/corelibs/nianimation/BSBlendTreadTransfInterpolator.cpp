@@ -98,10 +98,10 @@ public:
     BSBlendTreadTransfInterpolator();
     virtual ~BSBlendTreadTransfInterpolator();
 
-    uint32_t value;  // 48
+    uint32_t fCurrLerp;  // 48
 };
 
-BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator() : value(0)
+BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator() : fCurrLerp(0)
 {
 }
 
@@ -124,11 +124,11 @@ struct NiQuatTransform;
 struct BSBlendTreadTransfInterpolatorUpdateView {
     void* vtable;
     void* unk08;
-    float lastTime;          // 10
+    float m_fLastTime;          // 10
     uint16_t unk14;
     uint16_t unk16;
     uint16_t unk18;
-    uint8_t interpCount;     // 1A
+    uint8_t m_ucInterpCount;     // 1A
 };
 
 bool BSBlendTreadTransfInterpolator_StoreSingleValue(BSBlendTreadTransfInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuatTransform& value);  // StoreSingleValue
@@ -140,13 +140,13 @@ bool BSBlendTreadTransfInterpolator_BlendValues(BSBlendTreadTransfInterpolatorUp
 bool Update(BSBlendTreadTransfInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuatTransform& value)
 {
     bool result = false;
-    if (interpolator->interpCount == 1) {
+    if (interpolator->m_ucInterpCount == 1) {
         result = BSBlendTreadTransfInterpolator_StoreSingleValue(interpolator, time, target, value);
-    } else if (interpolator->interpCount > 0) {
+    } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
         result = BSBlendTreadTransfInterpolator_BlendValues(interpolator, time, target, value);
     }
-    interpolator->lastTime = time;
+    interpolator->m_fLastTime = time;
     return result;
 }
 
@@ -226,14 +226,14 @@ const NiRTTI* BSBlendTreadTransfInterpolator::GetRTTI() const
 
 // @f4 0x141c2bc60  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:74
 struct Self {
-    void* f000; void* f008; void* f010; void* f018; void* f020;
-    float value;
+    void* f000; void* f008; void* f010; void* Links; void* f020;
+    float fDiffLerp;
 };
 
 // src: reasoned - float accessor at offset 0x28
 float BSTreadTransfInterpolator_QDiffLerp(Self* self)
 {
-    return self->value;
+    return self->fDiffLerp;
 }
 
 // @f4 0x141c2bc70  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.h:52

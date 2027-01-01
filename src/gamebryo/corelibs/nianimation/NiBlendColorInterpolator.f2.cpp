@@ -92,10 +92,10 @@ public:
     uint32_t m_fNextHighSumOfWeights;
     uint32_t m_fHighEaseSpinner;
     uint32_t unk44;
-    float value48;  // 48
-    float value4C;  // 4C
-    float value50;  // 50
-    float value54;  // 54
+    float m_kColorValue_r;  // 48
+    float m_kColorValue_g;  // 4C
+    float m_kColorValue_b;  // 50
+    float m_kColorValue_a;  // 54
 };
 
 bool NiBlendInterpolator_IsEqual(NiBlendColorInterpolator* object, NiBlendColorInterpolator* other);  // the base class's IsEqual
@@ -107,10 +107,10 @@ bool IsEqual(NiBlendColorInterpolator* object, NiBlendColorInterpolator* pkObjec
     if (!NiBlendInterpolator_IsEqual(object, pkObject)) {
         return false;
     }
-    if (object->value48 != pkObject->value48 ||
-        object->value4C != pkObject->value4C ||
-        object->value50 != pkObject->value50 ||
-        object->value54 != pkObject->value54) {
+    if (object->m_kColorValue_r != pkObject->m_kColorValue_r ||
+        object->m_kColorValue_g != pkObject->m_kColorValue_g ||
+        object->m_kColorValue_b != pkObject->m_kColorValue_b ||
+        object->m_kColorValue_a != pkObject->m_kColorValue_a) {
         return false;
     }
     return true;
@@ -164,7 +164,7 @@ protected:
     NiTFlags<unsigned char, NiBlendInterpolator> m_uFlags;
     uint8_t unknown019[0xF];
     NiInterpolator* m_pkSingleInterpolator;
-    uint8_t IsFadeNode[0x4];
+    uint8_t m_fWeightThreshold[0x4];
     float m_fSingleTime;
     uint8_t IsMultiBoundNode[0x10];
 };
@@ -240,10 +240,10 @@ struct NiInterpolator {
   float lastTime;
 };
 struct InterpArrayItem {
-  NiInterpolator *interpolator;
-  float weight, normalizedWeight;
+  NiInterpolator *m_spInterpolator;
+  float m_fWeight, m_fNormalizedWeight;
   int priority;
-  float easeSpinner, updateTime;
+  float m_fEaseSpinner, m_fUpdateTime;
 };
 extern const float NiBlendInterpolator_INVALID_TIME;
 extern const NiColorA NiInterpolator_INVALID_COLORA;
@@ -260,10 +260,10 @@ struct NiBlendColorInterpolator {
   bool valid;
   bool updateTime(unsigned char i, float &t) const {
     const InterpArrayItem &entry = items[i];
-    if (!entry.interpolator || 0.0f == entry.normalizedWeight)
+    if (!entry.m_spInterpolator || 0.0f == entry.m_fNormalizedWeight)
       return false;
     if (flags & 1)
-      t = items[i].updateTime;
+      t = items[i].m_fUpdateTime;
     return t != NiBlendInterpolator_INVALID_TIME;
   }
   bool BlendValues(float time, NiObjectNET *target, NiColorA &result);
@@ -276,19 +276,19 @@ bool NiBlendColorInterpolator::BlendValues(float fTime, NiObjectNET *pkInterpTar
   valid = false;
   float fTotalNormalizedWeight = 1.0f;
   for (unsigned char uc = 0; uc < arraySize; ++uc) {
-    NiInterpolator *pkInterpolator = items[uc].interpolator;
-    if (pkInterpolator && items[uc].normalizedWeight > 0.0f) {
+    NiInterpolator *pkInterpolator = items[uc].m_spInterpolator;
+    if (pkInterpolator && items[uc].m_fNormalizedWeight > 0.0f) {
       NiColorA kvalue2;
       float fUpdateTime = fTime;
       if (!updateTime(uc, fUpdateTime)) {
-        fTotalNormalizedWeight -= items[uc].normalizedWeight;
+        fTotalNormalizedWeight -= items[uc].m_fNormalizedWeight;
         continue;
       }
       if (pkInterpolator->methods->update(pkInterpolator, fUpdateTime, pkInterpTarget, kvalue2)) {
-        value += kvalue2 * items[uc].normalizedWeight;
+        value += kvalue2 * items[uc].m_fNormalizedWeight;
         valid = true;
       } else {
-        fTotalNormalizedWeight -= items[uc].normalizedWeight;
+        fTotalNormalizedWeight -= items[uc].m_fNormalizedWeight;
       }
     }
   }

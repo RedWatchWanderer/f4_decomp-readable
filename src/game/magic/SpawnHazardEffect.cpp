@@ -53,7 +53,7 @@ namespace ns_SpawnHazardEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -65,11 +65,11 @@ bool SpawnHazardEffect_lambda_4b841932_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -140,7 +140,7 @@ bool SpawnHazardEffect_lambda_e9183c9d_helper_func_cdecl(void* aHandle)
 // @f4 0x140d577f0  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_SpawnHazardEffect_lambda_441cc7a7_operator_call {
 struct ResourceCache {
-    void* dispatch;
+    void* pRootLocation;
 };
 
 struct ResourceManager {
@@ -148,32 +148,32 @@ struct ResourceManager {
     ResourceCache cache;
 };
 
-struct ResourceEntry
+struct BSResource_Entry
 {
     const void* dispatch;
-    uint32_t resourceId;
-    volatile long stateAndReferences;
+    uint32_t NameID_uiDir;
+    volatile long Ctrl;
 };
 
-struct ResourceHandle
+struct BSResource_RHandleType
 {
-    ResourceEntry* entry;
+    BSResource_Entry* pEntry;
 };
 
 struct ResourceVisitor;
 extern ResourceManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(ResourceCache* cache, ResourceEntry* entry);
+void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(ResourceCache* cache, BSResource_Entry* entry);
 
-bool SpawnHazardEffect_lambda_441cc7a7_operator_call(ResourceVisitor* visitor, const ResourceHandle& aHandle)
+bool SpawnHazardEffect_lambda_441cc7a7_operator_call(ResourceVisitor* visitor, const BSResource_RHandleType& aHandle)
 {
-    ResourceEntry* entry = aHandle.entry;
+    BSResource_Entry* entry = aHandle.pEntry;
     ResourceManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    const uint32_t state = entry->stateAndReferences & 0x70000000;
+    const uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&manager->cache, entry);
-        static_cast<void>(entry->stateAndReferences);
+        static_cast<void>(entry->Ctrl);
     }
     return true;
 }

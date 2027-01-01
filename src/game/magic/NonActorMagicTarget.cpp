@@ -294,7 +294,7 @@ public:
     void* NonActorMagicTarget_scalar_deleting_dtor(uint32_t flags);
 
     MemberA_MagicTarget_dtor a;    // 0x18
-    ActiveEffectList b;    // 0x38
+    ActiveEffectList lActiveEffectList;    // 0x38
 };
 
 void* NonActorMagicTarget::NonActorMagicTarget_scalar_deleting_dtor(uint32_t flags)

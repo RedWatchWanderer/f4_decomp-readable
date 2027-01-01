@@ -247,16 +247,16 @@ struct NiRefObject {
     volatile long refCount;
 };
 
-struct SingleArg;
+struct GameScript_SingleActorArgument;
 
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* pPlayer_2;
     extern void* sOnPlayerHealTeammateEventC;
-    extern SingleArg* GameScript_SingleActorArgument_ctor_NiPointer(SingleArg* self, const void* ev, void* ivm);
+    extern GameScript_SingleActorArgument* GameScript_SingleActorArgument_ctor_NiPointer(GameScript_SingleActorArgument* self, const void* ev, void* ivm);
     extern void GameVM_SendEventToObjectAndRelated(void*, uint64_t, const void*, const void*, const void*, const void*);
 }
-extern ScrapFunc BSCore_CreateThreadScrapFunction_SingleActorArgument(SingleArg* arg);
+extern ScrapFunc BSCore_CreateThreadScrapFunction_SingleActorArgument(GameScript_SingleActorArgument* arg);
 
 // src: reasoned name
 struct MemoryContextTracker {
@@ -280,12 +280,12 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct SingleArg {
-    uint8_t* refr;
-    void* ivm;
+struct GameScript_SingleActorArgument {
+    uint8_t* pArg;
+    void* rVM;
 
-    ~SingleArg() {
-        uint8_t* p = refr;
+    ~GameScript_SingleActorArgument() {
+        uint8_t* p = pArg;
         if (p) {
             NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
@@ -316,7 +316,7 @@ uint32_t BasicEventHandler::ProcessEvent(const void* arEvt, void* source) {
     Form* obj = static_cast<Form*>(pPlayer_2);
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
-    SingleArg arg;
+    GameScript_SingleActorArgument arg;
     ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleActorArgument(GameScript_SingleActorArgument_ctor_NiPointer(&arg, arEvt, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnPlayerHealTeammateEventC, &argFunc, &filterFunc, &callback);
@@ -627,33 +627,33 @@ class IStackCallbackFunctor
 public:
     virtual ~IStackCallbackFunctor() throw();
 
-    volatile long refCount;   // 0x08
+    volatile long uiRefCount;   // 0x08
 };
 
-struct ResultPtr
+struct BSTSmartPointer_BSScript_IStackCallbackFunctor
 {
-    ResultPtr() throw() : ptr(0) {}
-    ~ResultPtr() throw()
+    BSTSmartPointer_BSScript_IStackCallbackFunctor() throw() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_IStackCallbackFunctor() throw()
     {
-        IStackCallbackFunctor* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0)
+        IStackCallbackFunctor* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
 
-    IStackCallbackFunctor* ptr;
+    IStackCallbackFunctor* pPtr;
 };
 
 
 void GameVM_SendEventToObjectAndRelated(void* vm, void* object, void* eventName, const ScriptArgumentFunction& args,
-                   const ScriptArgumentFunction& callback, ResultPtr* result) throw();
+                   const ScriptArgumentFunction& callback, BSTSmartPointer_BSScript_IStackCallbackFunctor* result) throw();
 
 class TESObjectREFR
 {
 public:
-    uint8_t GetFormType() const { return formType; }
+    uint8_t GetFormType() const { return cFormType; }
 
     char pad00[0x1a];
-    uint8_t formType;   // 0x1a
+    uint8_t cFormType;   // 0x1a
 };
 
 struct PipboyTransmitterDetectionEvent
@@ -705,7 +705,7 @@ int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_RadioManager(co
         ScriptArgumentFunction callback;
         GameScript::SingleSimpleArgument<bool> argument(arEvt.Detected, context);
         ScriptArgumentFunction args(argument, BSTThreadScrapSTLAllocator<void>());
-        ResultPtr result;
+        BSTSmartPointer_BSScript_IStackCallbackFunctor result;
         GameVM_SendEventToObjectAndRelated(vm, object, &sOnPipboyRadioDetectionEventC, args, callback, &result);
     }
     return Continue;
@@ -807,16 +807,16 @@ namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESBookReadEvent {
 class TESFileArray;
 struct TESForm {
   void *methods;
-  TESFileArray* sourceFiles;
-  unsigned formFlags;
-  unsigned formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags;
+  unsigned iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
 };
 struct TESBookReadEvent {
-  TESForm *reference;
-  unsigned ownerID;
-  unsigned short uniqueID;
+  TESForm *hRef;
+  unsigned uiBaseID;
+  unsigned short usUniqueID;
 };
 struct HandlePolicy;
 struct HandleMethods {
@@ -898,29 +898,29 @@ typedef ScrapFunction<bool(Arguments &)> ArgumentBuilder;
 typedef ScrapFunction<bool(const ScriptObjectPtr &)> EventFilter;
 struct IStackCallbackFunctor {
   virtual ~IStackCallbackFunctor();
-  volatile long references;
+  volatile long uiRefCount;
 };
-struct CallbackPtr {
-  IStackCallbackFunctor *ptr;
-  CallbackPtr() : ptr(0) {}
-  ~CallbackPtr() throw() {
-    IStackCallbackFunctor *callback = ptr;
-    if (callback && !_InterlockedDecrement(&callback->references))
+struct BSTSmartPointer_BSScript_IStackCallbackFunctor {
+  IStackCallbackFunctor *pPtr;
+  BSTSmartPointer_BSScript_IStackCallbackFunctor() : pPtr(0) {}
+  ~BSTSmartPointer_BSScript_IStackCallbackFunctor() throw() {
+    IStackCallbackFunctor *callback = pPtr;
+    if (callback && !_InterlockedDecrement(&callback->uiRefCount))
       delete callback;
   }
 };
 extern void GameVM_SendEventToObjectAndRelated(GameVM *, uint64_t, const FixedString &,
                           const ArgumentBuilder &, const EventFilter &,
-                          const CallbackPtr &) throw();
+                          const BSTSmartPointer_BSScript_IStackCallbackFunctor &) throw();
 extern void GameVM_SendEventToRelated(GameVM *, uint64_t, const FixedString &,
                           const ArgumentBuilder &, const EventFilter &,
-                          const CallbackPtr &) throw();
+                          const BSTSmartPointer_BSScript_IStackCallbackFunctor &) throw();
 extern uint64_t GameScript_HandlePolicy_GetHandleForInventoryID(unsigned short, unsigned);
 struct VirtualMachineMethods {
   void (*precedingMethods[43])();
   void (*sendEvent)(VirtualMachine *, uint64_t, const FixedString &,
                     const ArgumentBuilder &, const EventFilter &,
-                    const CallbackPtr &);
+                    const BSTSmartPointer_BSScript_IStackCallbackFunctor &);
 };
 struct VirtualMachine {
   VirtualMachineMethods *methods;
@@ -940,27 +940,27 @@ BSEventNotifyControl GameScript_BasicEventHandler_ProcessEvent_TESBookReadEvent(
                                    const TESBookReadEvent &arEvt,
                                    BSTEventSource<TESBookReadEvent> *) {
   MemoryContext context(18);
-  bool hasInstance = arEvt.uniqueID != 0;
+  bool hasInstance = arEvt.usUniqueID != 0;
   if (hasInstance) {
-    uint64_t instanceHandle = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.uniqueID, arEvt.ownerID);
+    uint64_t instanceHandle = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt.usUniqueID, arEvt.uiBaseID);
     EventFilter filter;
     ArgumentBuilder arguments(BSScript_ZeroFunctionArguments);
     sink->vm->methods->sendEvent(sink->vm, instanceHandle, sOnReadEventC,
-                                 arguments, filter, CallbackPtr());
+                                 arguments, filter, BSTSmartPointer_BSScript_IStackCallbackFunctor());
   }
-  if (arEvt.reference) {
+  if (arEvt.hRef) {
     uint64_t handle = sink->handles->methods->getHandle(
-        sink->handles, arEvt.reference->formType, arEvt.reference);
+        sink->handles, arEvt.hRef->cFormType, arEvt.hRef);
     if (hasInstance) {
       EventFilter filter;
       ArgumentBuilder arguments(BSScript_ZeroFunctionArguments);
       GameVM_SendEventToRelated(sink->gameVM, handle, sOnReadEventC, arguments, filter,
-                    CallbackPtr());
+                    BSTSmartPointer_BSScript_IStackCallbackFunctor());
     } else {
       EventFilter filter;
       ArgumentBuilder arguments(BSScript_ZeroFunctionArguments);
       GameVM_SendEventToObjectAndRelated(sink->gameVM, handle, sOnReadEventC, arguments, filter,
-                    CallbackPtr());
+                    BSTSmartPointer_BSScript_IStackCallbackFunctor());
     }
   }
   context.restore();
@@ -1168,15 +1168,15 @@ struct NiRefObject {
     volatile long refCount;
 };
 
-struct SingleArg;
+struct GameScript_SingleActorArgument;
 
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern void* sOnDeferredKill;
-    extern SingleArg* GameScript_SingleActorArgument_ctor_NiPointer(SingleArg* self, const void* ev, void* ivm);
+    extern GameScript_SingleActorArgument* GameScript_SingleActorArgument_ctor_NiPointer(GameScript_SingleActorArgument* self, const void* ev, void* ivm);
     extern void GameVM_SendEventToObjectAndRelated(void*, uint64_t, const void*, const void*, const void*, const void*);
 }
-extern ScrapFunc BSCore_CreateThreadScrapFunction_SingleActorArgument(SingleArg* arg);
+extern ScrapFunc BSCore_CreateThreadScrapFunction_SingleActorArgument(GameScript_SingleActorArgument* arg);
 
 // src: reasoned name
 struct MemoryContextTracker {
@@ -1200,12 +1200,12 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct SingleArg {
-    uint8_t* refr;
-    void* ivm;
+struct GameScript_SingleActorArgument {
+    uint8_t* pArg;
+    void* rVM;
 
-    ~SingleArg() {
-        uint8_t* p = refr;
+    ~GameScript_SingleActorArgument() {
+        uint8_t* p = pArg;
         if (p) {
             NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
@@ -1241,7 +1241,7 @@ uint32_t BasicEventHandler::ProcessEvent(const TESDeferredKillEvent& arEvt, void
     Form* obj = arEvt.hActorDying;
     uint64_t handle = handlePolicy->GetHandleForObject(obj->formType, obj);
     ScrapFunc filterFunc;
-    SingleArg arg;
+    GameScript_SingleActorArgument arg;
     ScrapFunc argFunc = BSCore_CreateThreadScrapFunction_SingleActorArgument(GameScript_SingleActorArgument_ctor_NiPointer(&arg, &arEvt.hActorKiller, ivm));
     SmartPtr callback;
     GameVM_SendEventToObjectAndRelated(vm, handle, &sOnDeferredKill, &argFunc, &filterFunc, &callback);
@@ -1531,11 +1531,11 @@ struct HandlePolicy {
 };
 
 struct SingleObjectRefrHandleArgument {
-    uint8_t* refr;
-    void* ivm;
+    uint8_t* pArg;
+    void* rVM;
 
     ~SingleObjectRefrHandleArgument() {
-        uint8_t* p = refr;
+        uint8_t* p = pArg;
         if (p) {
             NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
@@ -1622,11 +1622,11 @@ struct HandlePolicy {
 };
 
 struct SingleObjectRefrHandleArgument {
-    uint8_t* refr;
-    void* ivm;
+    uint8_t* pArg;
+    void* rVM;
 
     ~SingleObjectRefrHandleArgument() {
-        uint8_t* p = refr;
+        uint8_t* p = pArg;
         if (p) {
             NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
@@ -1753,7 +1753,7 @@ class GameVM;
 class TESForm {
 public:
   char formData[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 class ActorValueInfo;
 struct TESLimbCrippleEvent {
@@ -1879,24 +1879,24 @@ class Variable;
 class IStackCallbackFunctor {
 public:
   virtual ~IStackCallbackFunctor();
-  long refs;
+  long uiRefCount;
 };
 }  // namespace BSScript
 template <class T> class BSScrapArray;
 template <class T> class BSTSmartPointer;
 typedef BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable> &)> Arguments;
 typedef BSTThreadScrapFunction<bool(const BSTSmartPointer<BSScript::Object> &)> Filter;
-struct Callback {
-  BSScript::IStackCallbackFunctor *ptr;
-  Callback() : ptr(0) {}
-  ~Callback() {
-    BSScript::IStackCallbackFunctor *held = ptr;
-    if (held && !_InterlockedDecrement(&held->refs))
+struct BSTSmartPointer_BSScript_IStackCallbackFunctor {
+  BSScript::IStackCallbackFunctor *pPtr;
+  BSTSmartPointer_BSScript_IStackCallbackFunctor() : pPtr(0) {}
+  ~BSTSmartPointer_BSScript_IStackCallbackFunctor() {
+    BSScript::IStackCallbackFunctor *held = pPtr;
+    if (held && !_InterlockedDecrement(&held->uiRefCount))
       delete held;
   }
 };
 extern void GameVM_SendEventToObjectAndRelated(const GameVM *, VMHandle, const BSFixedString &, const Arguments &, const Filter &,
-                          const Callback &);
+                          const BSTSmartPointer_BSScript_IStackCallbackFunctor &);
 extern BSFixedString sOnPartialCrippleEventC, sOnCrippleEventC;
 
 struct PriorEventSinks {
@@ -1927,12 +1927,12 @@ public:
 BSEventNotifyControl BasicEventHandler::ProcessEvent(const TESLimbCrippleEvent &arEvt,
                                                      BSTEventSource<TESLimbCrippleEvent> *) {
   ScriptContext context;
-  VMHandle handle = rHandlePolicy.GetHandle(arEvt.pActor->formType, arEvt.pActor);
+  VMHandle handle = rHandlePolicy.GetHandle(arEvt.pActor->cFormType, arEvt.pActor);
   {
     Filter filter;
     CrippleCaptures captures = {&arEvt, this};
     Arguments args(captures);
-    GameVM_SendEventToObjectAndRelated(&rGameVM, handle, arEvt.bCrippled ? sOnPartialCrippleEventC : sOnCrippleEventC, args, filter, Callback());
+    GameVM_SendEventToObjectAndRelated(&rGameVM, handle, arEvt.bCrippled ? sOnPartialCrippleEventC : sOnCrippleEventC, args, filter, BSTSmartPointer_BSScript_IStackCallbackFunctor());
   }
   return kContinue;
 }
@@ -2222,11 +2222,11 @@ struct HandlePolicy {
 };
 
 struct SingleObjectRefrHandleArgument {
-    uint8_t* refr;
-    void* ivm;
+    uint8_t* pArg;
+    void* rVM;
 
     ~SingleObjectRefrHandleArgument() {
-        uint8_t* p = refr;
+        uint8_t* p = pArg;
         if (p) {
             NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
@@ -2509,36 +2509,36 @@ public:
 class Unknown_Object : public Unknown_ObjectBase, public NiRefObject {
 };
 
-struct Unknown_ObjectPtr {
-    ~Unknown_ObjectPtr()
+struct GameScript_SingleActorArgument {
+    ~GameScript_SingleActorArgument()
     {
-        if (unk00) {
-            unk00->Release();
+        if (pArg) {
+            pArg->Release();
         }
     }
 
-    Unknown_Object* unk00;
-    uint64_t unk08;
+    Unknown_Object* pArg;
+    uint64_t rVM;
 };
 
 class IStackCallbackFunctor {
 public:
     virtual ~IStackCallbackFunctor();
 
-    uint32_t unk08;
+    uint32_t uiRefCount;
 };
 
-struct Unknown_ResultPtr {
-    Unknown_ResultPtr() : unk00(nullptr) {}
-    ~Unknown_ResultPtr()
+struct BSTSmartPointer_BSScript_IStackCallbackFunctor {
+    BSTSmartPointer_BSScript_IStackCallbackFunctor() : pPtr(nullptr) {}
+    ~BSTSmartPointer_BSScript_IStackCallbackFunctor()
     {
-        IStackCallbackFunctor* result = unk00;
-        if (result && !_InterlockedDecrement(reinterpret_cast<long*>(&result->unk08))) {
+        IStackCallbackFunctor* result = pPtr;
+        if (result && !_InterlockedDecrement(reinterpret_cast<long*>(&result->uiRefCount))) {
             delete result;
         }
     }
 
-    IStackCallbackFunctor* unk00;
+    IStackCallbackFunctor* pPtr;
 };
 
 struct TESSellEvent {
@@ -2554,9 +2554,9 @@ class LocalUnknown;
 extern LocalUnknown sOnSellEventC;
 
 Unknown_Type* GameScript_HandlePolicy_GetHandleForInventoryID(uint16_t kind, uint32_t id);
-Unknown_ObjectPtr* GameScript_SingleActorArgument_ctor_NiPointer(Unknown_ObjectPtr* result, TESSellEvent* arg, Unknown_Source* source);
-void BSCore_CreateThreadScrapFunction_SingleActorArgument(Unknown_Function* function, Unknown_ObjectPtr* object);
-void GameVM_SendEventToObjectAndRelated(Unknown_Handler* handler, Unknown_Type* type, LocalUnknown* name, Unknown_Function* function, Unknown_Function* callback, Unknown_ResultPtr* result);
+GameScript_SingleActorArgument* GameScript_SingleActorArgument_ctor_NiPointer(GameScript_SingleActorArgument* result, TESSellEvent* arg, Unknown_Source* source);
+void BSCore_CreateThreadScrapFunction_SingleActorArgument(Unknown_Function* function, GameScript_SingleActorArgument* object);
+void GameVM_SendEventToObjectAndRelated(Unknown_Handler* handler, Unknown_Type* type, LocalUnknown* name, Unknown_Function* function, Unknown_Function* callback, BSTSmartPointer_BSScript_IStackCallbackFunctor* result);
 
 class BasicEventHandler {
 public:
@@ -2590,10 +2590,10 @@ uint32_t BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESSellEve
     Unknown_ContextScope context(0x12);
     Unknown_Type* type = GameScript_HandlePolicy_GetHandleForInventoryID(arEvt->usUniqueID, arEvt->uiBuyerID);
     Unknown_EmptyFunction callback;
-    Unknown_ObjectPtr object;
+    GameScript_SingleActorArgument object;
     Unknown_Function function;
     BSCore_CreateThreadScrapFunction_SingleActorArgument(&function, GameScript_SingleActorArgument_ctor_NiPointer(&object, arEvt, unkA0));
-    Unknown_ResultPtr result;
+    BSTSmartPointer_BSScript_IStackCallbackFunctor result;
     GameVM_SendEventToObjectAndRelated(unk80, type, &sOnSellEventC, &function, &callback, &result);
     return Continue;
 }
@@ -2701,11 +2701,11 @@ struct HandlePolicy {
 };
 
 struct SingleObjectRefrHandleArgument {
-    uint8_t* refr;
-    void* ivm;
+    uint8_t* pArg;
+    void* rVM;
 
     ~SingleObjectRefrHandleArgument() {
-        uint8_t* p = refr;
+        uint8_t* p = pArg;
         if (p) {
             NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
@@ -2790,11 +2790,11 @@ struct HandlePolicy {
 };
 
 struct SingleObjectRefrHandleArgument {
-    uint8_t* refr;
-    void* ivm;
+    uint8_t* pArg;
+    void* rVM;
 
     ~SingleObjectRefrHandleArgument() {
-        uint8_t* p = refr;
+        uint8_t* p = pArg;
         if (p) {
             NiRefObject* rc = reinterpret_cast<NiRefObject*>(p + 0x20);
             if ((_InterlockedDecrement(&rc->refCount) & 0x3ff) == 0) {
@@ -2850,7 +2850,7 @@ class GameVM;
 class TESForm {
 public:
   char formData[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -2864,7 +2864,7 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
 };
 namespace BSScript {
 class Object;
@@ -2878,15 +2878,15 @@ public:
 } // namespace BSScript
 template <class T> class BSScrapArray;
 template <class T> class ScriptPointer {
-  T *ptr;
+  T *pPtr;
   static void ReleaseIfSet(T *p) {
     if (p && p->DecRefCount() == 0)
       delete p;
   }
 
 public:
-  ScriptPointer() : ptr(0) {}
-  ~ScriptPointer() { ReleaseIfSet(ptr); }
+  ScriptPointer() : pPtr(0) {}
+  ~ScriptPointer() { ReleaseIfSet(pPtr); }
 };
 namespace GameScript {
 class SingleObjectRefrHandleArgument;
@@ -2955,7 +2955,7 @@ struct ItemPlacedEvent {
   NiPointer<TESObjectREFR> workshop, item;
 };
 struct ItemDestroyedEvent {
-  NiPointer<TESObjectREFR> workshop, item;
+  NiPointer<TESObjectREFR> spWorkshop, spObjectDestroyed;
 };
 } // namespace Workshop
 struct PriorEventSinks {
@@ -3008,21 +3008,21 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemDestroyedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemDestroyedEvent> *) {
   ScriptContext context;
-  if (arEvt.workshop.ptr) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.ptr->formType,
-                                                arEvt.workshop.ptr);
+  if (arEvt.spWorkshop.m_pObject) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop.m_pObject->cFormType,
+                                                arEvt.spWorkshop.m_pObject);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, workshop, sOnWorkshopObjectDestroyedEventC,
-                    SingleObjectRefrHandleArgument(arEvt.item, *pVM), filter,
+                    SingleObjectRefrHandleArgument(arEvt.spObjectDestroyed, *pVM), filter,
                     Callback());
     }
     VMHandle item =
-        rHandlePolicy.GetHandle(arEvt.item.ptr->formType, arEvt.item.ptr);
+        rHandlePolicy.GetHandle(arEvt.spObjectDestroyed.m_pObject->cFormType, arEvt.spObjectDestroyed.m_pObject);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, item, sOnWorkshopObjectDestroyedEventC,
-                    SingleObjectRefrHandleArgument(arEvt.workshop, *pVM),
+                    SingleObjectRefrHandleArgument(arEvt.spWorkshop, *pVM),
                     filter, Callback());
     }
     GameScript_HandlePolicy_UpdatePersistence(&rHandlePolicy);
@@ -3045,7 +3045,7 @@ class GameVM;
 class TESForm {
 public:
   char formData[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -3059,7 +3059,7 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
 };
 namespace BSScript {
 class Object;
@@ -3073,15 +3073,15 @@ public:
 } // namespace BSScript
 template <class T> class BSScrapArray;
 template <class T> class ScriptPointer {
-  T *ptr;
+  T *pPtr;
   static void ReleaseIfSet(T *p) {
     if (p && p->DecRefCount() == 0)
       delete p;
   }
 
 public:
-  ScriptPointer() : ptr(0) {}
-  ~ScriptPointer() { ReleaseIfSet(ptr); }
+  ScriptPointer() : pPtr(0) {}
+  ~ScriptPointer() { ReleaseIfSet(pPtr); }
 };
 namespace GameScript {
 class SingleObjectRefrHandleArgument;
@@ -3146,7 +3146,7 @@ struct ItemGrabbedEvent;
 struct PowerOffEvent;
 struct PowerOnEvent;
 struct ItemMovedEvent {
-  NiPointer<TESObjectREFR> workshop, item;
+  NiPointer<TESObjectREFR> spWorkshop, spMovedItem;
 };
 } // namespace Workshop
 struct PriorEventSinks {
@@ -3199,21 +3199,21 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemMovedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemMovedEvent> *) {
   ScriptContext context;
-  if (arEvt.workshop.ptr) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.ptr->formType,
-                                                arEvt.workshop.ptr);
+  if (arEvt.spWorkshop.m_pObject) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop.m_pObject->cFormType,
+                                                arEvt.spWorkshop.m_pObject);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, workshop, sOnWorkshopObjectMovedEventC,
-                    SingleObjectRefrHandleArgument(arEvt.item, *pVM), filter,
+                    SingleObjectRefrHandleArgument(arEvt.spMovedItem, *pVM), filter,
                     Callback());
     }
     VMHandle item =
-        rHandlePolicy.GetHandle(arEvt.item.ptr->formType, arEvt.item.ptr);
+        rHandlePolicy.GetHandle(arEvt.spMovedItem.m_pObject->cFormType, arEvt.spMovedItem.m_pObject);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, item, sOnWorkshopObjectMovedEventC,
-                    SingleObjectRefrHandleArgument(arEvt.workshop, *pVM),
+                    SingleObjectRefrHandleArgument(arEvt.spWorkshop, *pVM),
                     filter, Callback());
     }
   }
@@ -3235,7 +3235,7 @@ class GameVM;
 class TESForm {
 public:
   char formData[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -3249,7 +3249,7 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
 };
 namespace BSScript {
 class Object;
@@ -3263,15 +3263,15 @@ public:
 } // namespace BSScript
 template <class T> class BSScrapArray;
 template <class T> class ScriptPointer {
-  T *ptr;
+  T *pPtr;
   static void ReleaseIfSet(T *p) {
     if (p && p->DecRefCount() == 0)
       delete p;
   }
 
 public:
-  ScriptPointer() : ptr(0) {}
-  ~ScriptPointer() { ReleaseIfSet(ptr); }
+  ScriptPointer() : pPtr(0) {}
+  ~ScriptPointer() { ReleaseIfSet(pPtr); }
 };
 namespace GameScript {
 class SingleObjectRefrHandleArgument;
@@ -3336,7 +3336,7 @@ struct ItemGrabbedEvent;
 struct PowerOffEvent;
 struct PowerOnEvent;
 struct ItemPlacedEvent {
-  NiPointer<TESObjectREFR> workshop, item;
+  NiPointer<TESObjectREFR> spWorkshop, spPlacedItem;
 };
 } // namespace Workshop
 struct PriorEventSinks {
@@ -3389,21 +3389,21 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemPlacedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemPlacedEvent> *) {
   ScriptContext context;
-  if (arEvt.workshop.ptr) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.ptr->formType,
-                                                arEvt.workshop.ptr);
+  if (arEvt.spWorkshop.m_pObject) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop.m_pObject->cFormType,
+                                                arEvt.spWorkshop.m_pObject);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, workshop, sOnWorkshopObjectPlacedEventC,
-                    SingleObjectRefrHandleArgument(arEvt.item, *pVM), filter,
+                    SingleObjectRefrHandleArgument(arEvt.spPlacedItem, *pVM), filter,
                     Callback());
     }
     VMHandle item =
-        rHandlePolicy.GetHandle(arEvt.item.ptr->formType, arEvt.item.ptr);
+        rHandlePolicy.GetHandle(arEvt.spPlacedItem.m_pObject->cFormType, arEvt.spPlacedItem.m_pObject);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, item, sOnWorkshopObjectPlacedEventC,
-                    SingleObjectRefrHandleArgument(arEvt.workshop, *pVM),
+                    SingleObjectRefrHandleArgument(arEvt.spWorkshop, *pVM),
                     filter, Callback());
     }
   }
@@ -3425,7 +3425,7 @@ class GameVM;
 class TESForm {
 public:
   char formData[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -3439,7 +3439,7 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
 };
 namespace BSScript {
 class Object;
@@ -3453,15 +3453,15 @@ public:
 } // namespace BSScript
 template <class T> class BSScrapArray;
 template <class T> class ScriptPointer {
-  T *ptr;
+  T *pPtr;
   static void ReleaseIfSet(T *p) {
     if (p && p->DecRefCount() == 0)
       delete p;
   }
 
 public:
-  ScriptPointer() : ptr(0) {}
-  ~ScriptPointer() { ReleaseIfSet(ptr); }
+  ScriptPointer() : pPtr(0) {}
+  ~ScriptPointer() { ReleaseIfSet(pPtr); }
 };
 namespace GameScript {
 class SingleObjectRefrHandleArgument;
@@ -3526,7 +3526,7 @@ struct ItemGrabbedEvent;
 struct PowerOffEvent;
 struct PowerOnEvent;
 struct ItemRepairedEvent {
-  NiPointer<TESObjectREFR> workshop, item;
+  NiPointer<TESObjectREFR> spWorkshop, spRepairedItem;
 };
 } // namespace Workshop
 struct PriorEventSinks {
@@ -3579,21 +3579,21 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemRepairedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemRepairedEvent> *) {
   ScriptContext context;
-  if (arEvt.workshop.ptr) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.ptr->formType,
-                                                arEvt.workshop.ptr);
+  if (arEvt.spWorkshop.m_pObject) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop.m_pObject->cFormType,
+                                                arEvt.spWorkshop.m_pObject);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, workshop, sOnWorkshopObjectRepairedEventC,
-                    SingleObjectRefrHandleArgument(arEvt.item, *pVM), filter,
+                    SingleObjectRefrHandleArgument(arEvt.spRepairedItem, *pVM), filter,
                     Callback());
     }
     VMHandle item =
-        rHandlePolicy.GetHandle(arEvt.item.ptr->formType, arEvt.item.ptr);
+        rHandlePolicy.GetHandle(arEvt.spRepairedItem.m_pObject->cFormType, arEvt.spRepairedItem.m_pObject);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, item, sOnWorkshopObjectRepairedEventC,
-                    SingleObjectRefrHandleArgument(arEvt.workshop, *pVM),
+                    SingleObjectRefrHandleArgument(arEvt.spWorkshop, *pVM),
                     filter, Callback());
     }
   }
@@ -3615,7 +3615,7 @@ class GameVM;
 class TESForm {
 public:
   char formData[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -3629,7 +3629,7 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
+  T *m_pObject;
 };
 namespace BSScript {
 class Object;
@@ -3643,15 +3643,15 @@ public:
 } // namespace BSScript
 template <class T> class BSScrapArray;
 template <class T> class ScriptPointer {
-  T *ptr;
+  T *pPtr;
   static void ReleaseIfSet(T *p) {
     if (p && p->DecRefCount() == 0)
       delete p;
   }
 
 public:
-  ScriptPointer() : ptr(0) {}
-  ~ScriptPointer() { ReleaseIfSet(ptr); }
+  ScriptPointer() : pPtr(0) {}
+  ~ScriptPointer() { ReleaseIfSet(pPtr); }
 };
 namespace GameScript {
 class SingleObjectRefrHandleArgument;
@@ -3716,7 +3716,7 @@ struct ItemRepairedEvent;
 struct PowerOffEvent;
 struct PowerOnEvent;
 struct ItemGrabbedEvent {
-  NiPointer<TESObjectREFR> workshop, item;
+  NiPointer<TESObjectREFR> spWorkshop, spGrabbedItem;
 };
 } // namespace Workshop
 struct PriorEventSinks {
@@ -3769,21 +3769,21 @@ BSEventNotifyControl
 BasicEventHandler::ProcessEvent(const Workshop::ItemGrabbedEvent &arEvt,
                                 BSTEventSource<Workshop::ItemGrabbedEvent> *) {
   ScriptContext context;
-  if (arEvt.workshop.ptr) {
-    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.workshop.ptr->formType,
-                                                arEvt.workshop.ptr);
+  if (arEvt.spWorkshop.m_pObject) {
+    VMHandle workshop = rHandlePolicy.GetHandle(arEvt.spWorkshop.m_pObject->cFormType,
+                                                arEvt.spWorkshop.m_pObject);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, workshop, sOnWorkshopObjectGrabbedEventC,
-                    SingleObjectRefrHandleArgument(arEvt.item, *pVM), filter,
+                    SingleObjectRefrHandleArgument(arEvt.spGrabbedItem, *pVM), filter,
                     Callback());
     }
     VMHandle item =
-        rHandlePolicy.GetHandle(arEvt.item.ptr->formType, arEvt.item.ptr);
+        rHandlePolicy.GetHandle(arEvt.spGrabbedItem.m_pObject->cFormType, arEvt.spGrabbedItem.m_pObject);
     {
       Filter filter;
       GameVM_SendEventToObjectAndRelated(&rGameVM, item, sOnWorkshopObjectGrabbedEventC,
-                    SingleObjectRefrHandleArgument(arEvt.workshop, *pVM),
+                    SingleObjectRefrHandleArgument(arEvt.spWorkshop, *pVM),
                     filter, Callback());
     }
   }
@@ -3958,12 +3958,12 @@ class GameVM;
 class TESForm {
 public:
   char formData[0x1a];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 namespace Workshop {
 struct WorkshopModeEvent {
-  TESForm *pWorkshop;
-  bool bStarting;
+  TESForm *spWorkshop;
+  bool Start;
 };
 }
 
@@ -4085,24 +4085,24 @@ class Variable;
 class IStackCallbackFunctor {
 public:
   virtual ~IStackCallbackFunctor();
-  long refs;
+  long uiRefCount;
 };
 }  // namespace BSScript
 template <class T> class BSScrapArray;
 template <class T> class BSTSmartPointer;
 typedef BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable> &)> Arguments;
 typedef BSTThreadScrapFunction<bool(const BSTSmartPointer<BSScript::Object> &)> Filter;
-struct Callback {
-  BSScript::IStackCallbackFunctor *ptr;
-  Callback() : ptr(0) {}
-  ~Callback() {
-    BSScript::IStackCallbackFunctor *held = ptr;
-    if (held && !_InterlockedDecrement(&held->refs))
+struct BSTSmartPointer_BSScript_IStackCallbackFunctor {
+  BSScript::IStackCallbackFunctor *pPtr;
+  BSTSmartPointer_BSScript_IStackCallbackFunctor() : pPtr(0) {}
+  ~BSTSmartPointer_BSScript_IStackCallbackFunctor() {
+    BSScript::IStackCallbackFunctor *held = pPtr;
+    if (held && !_InterlockedDecrement(&held->uiRefCount))
       delete held;
   }
 };
 extern void GameVM_SendEventToObjectAndRelated(const GameVM *, VMHandle, const BSFixedString &, const Arguments &, const Filter &,
-                          const Callback &);
+                          const BSTSmartPointer_BSScript_IStackCallbackFunctor &);
 extern BSFixedString sOnWorkshopModeEvent;
 
 struct PriorEventSinks {
@@ -4127,13 +4127,13 @@ public:
 BSEventNotifyControl BasicEventHandler::ProcessEvent(const Workshop::WorkshopModeEvent &arEvt,
                                                      BSTEventSource<Workshop::WorkshopModeEvent> *) {
   ScriptContext context;
-  if (arEvt.pWorkshop) {
-    VMHandle handle = rHandlePolicy.GetHandle(arEvt.pWorkshop->formType, arEvt.pWorkshop);
+  if (arEvt.spWorkshop) {
+    VMHandle handle = rHandlePolicy.GetHandle(arEvt.spWorkshop->cFormType, arEvt.spWorkshop);
     {
       Filter filter;
-      BoolArgument captures(arEvt.bStarting, pVM);
+      BoolArgument captures(arEvt.Start, pVM);
       Arguments args(captures);
-      GameVM_SendEventToObjectAndRelated(&rGameVM, handle, sOnWorkshopModeEvent, args, filter, Callback());
+      GameVM_SendEventToObjectAndRelated(&rGameVM, handle, sOnWorkshopModeEvent, args, filter, BSTSmartPointer_BSScript_IStackCallbackFunctor());
     }
   }
   return kContinue;
@@ -4239,7 +4239,7 @@ struct PackFloatArgFunctor
 {
     bool BGSGameScriptBasicEventHandler_lambda_20bd48cc_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const;
 
-    const float* pfValue;
+    const float* arEvt;
 };
 
 // src: PC_PDB_2019 0x14145eb90
@@ -4247,7 +4247,7 @@ bool PackFloatArgFunctor::BGSGameScriptBasicEventHandler_lambda_20bd48cc_operato
 {
     MemoryContextTracker tracker(0x12);
     arArgs.SetSize(1);
-    float fValue = *pfValue;
+    float fValue = *arEvt;
     BSScript::Variable kArg(BSScript::TypeInfo::kFloat);
     kArg.SetFloat(fValue);
     arArgs[0] = kArg;
@@ -4294,7 +4294,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -4305,8 +4305,8 @@ namespace BSScript
         // move assignment swaps type and value with the temporary, whose destructor (Cleanup) then releases the old value
         Variable& operator=(Variable&& arOther)
         {
-            std::swap(arOther.kType, kType);
-            std::swap(arOther.kValue.p, kValue.p);
+            std::swap(arOther.VarType, VarType);
+            std::swap(arOther.uiValue.p, uiValue.p);
             return *this;
         }
 
@@ -4314,7 +4314,7 @@ namespace BSScript
         void Assign(const Variable& arOther);
         void Cleanup();
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -4322,7 +4322,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 
@@ -4362,10 +4362,10 @@ inline const BSScript::Variable& GetNoneVar()
 }
 
 // stand-in for the event the handler forwards (the actor and the mod)
-struct ModEvent
+struct BGSOnPlayerModRobotEvent
 {
-    TESObjectREFR* pActor;              // 00
-    BGSMod::Attachment::Mod* pMod;      // 08
+    TESObjectREFR* spRobot;              // 00
+    BGSMod::Attachment::Mod* pModObject;      // 08
 };
 
 // stand-in for BGSGameScriptBasicEventHandler (only the VM it keeps)
@@ -4378,8 +4378,8 @@ struct Handler
 // closure of <lambda_a7f34831f1a4f8719fb3c49ce8627133> (captures &aEvent, this)
 struct Closure
 {
-    const ModEvent* pEvent;
-    Handler* pThis;
+    const BGSOnPlayerModRobotEvent* arEvt;
+    Handler* __this;
 };
 
 // src: PC_PDB_2019 0x14145eea0
@@ -4388,10 +4388,10 @@ bool BGSGameScriptBasicEventHandler_lambda_a7f34831_operator_call(const Closure*
 {
     AutoMemContext kContext(0x12);
     arArgs.SetSize(2);
-    TESObjectREFR* pRef = apClosure->pEvent->pActor;
+    TESObjectREFR* pRef = apClosure->arEvt->spRobot;
     if (pRef && AsActor(pRef))
     {
-        BSScript::Variable kVar = BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptBasicEventHandler(static_cast<Actor*>(pRef), *apClosure->pThis->pVM);
+        BSScript::Variable kVar = BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptBasicEventHandler(static_cast<Actor*>(pRef), *apClosure->__this->pVM);
         arArgs[0] = static_cast<BSScript::Variable&&>(kVar);
     }
     else
@@ -4399,7 +4399,7 @@ bool BGSGameScriptBasicEventHandler_lambda_a7f34831_operator_call(const Closure*
         arArgs[0] = GetNoneVar();
     }
     {
-        BSScript::Variable kVar = BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod(apClosure->pEvent->pMod, *apClosure->pThis->pVM);
+        BSScript::Variable kVar = BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod(apClosure->arEvt->pModObject, *apClosure->__this->pVM);
         arArgs[1] = static_cast<BSScript::Variable&&>(kVar);
     }
     return true;
@@ -4437,7 +4437,7 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() { kValue.p = 0; }
+        Variable() { uiValue.p = 0; }
         ~Variable() { Cleanup(); }
 
         Variable& operator=(const Variable& arOther)
@@ -4447,12 +4447,12 @@ namespace BSScript
         }
         Variable& operator=(Variable&& arOther)
         {
-            TypeInfo kTmpType = arOther.kType;
-            arOther.kType = kType;
-            kType = kTmpType;
-            void* pTmp = arOther.kValue.p;
-            arOther.kValue.p = kValue.p;
-            kValue.p = pTmp;
+            TypeInfo kTmpType = arOther.VarType;
+            arOther.VarType = VarType;
+            VarType = kTmpType;
+            void* pTmp = arOther.uiValue.p;
+            arOther.uiValue.p = uiValue.p;
+            uiValue.p = pTmp;
             return *this;
         }
 
@@ -4460,7 +4460,7 @@ namespace BSScript
         void Cleanup();
         void Assign(const Variable& arOther);
 
-        TypeInfo kType;   // 00
+        TypeInfo VarType;   // 00
         union
         {
             int i;
@@ -4468,7 +4468,7 @@ namespace BSScript
             float f;
             bool b;
             void* p;
-        } kValue;         // 08
+        } uiValue;         // 08
     };
 }
 
@@ -4510,8 +4510,8 @@ struct EventArgsLambda
 {
     bool BGSGameScriptBasicEventHandler_lambda_0bc91e0e_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const;
 
-    const ActorPairEvent& rEvent;
-    EventHandlerOwner& rOwner;
+    const ActorPairEvent& arEvt;
+    EventHandlerOwner& __this;
 };
 
 // src: PC_PDB_2019 0x14145f030 (lambda in BGSGameScriptBasicEventHandler.cpp)
@@ -4520,10 +4520,10 @@ bool EventArgsLambda::BGSGameScriptBasicEventHandler_lambda_0bc91e0e_operator_ca
     AutoMemContext kContext(0x12);
     arArgs.SetSize(2);
 
-    TESObjectREFR* pRef0 = rEvent.pRef08;
+    TESObjectREFR* pRef0 = arEvt.pRef08;
     if (pRef0 && AsActor(pRef0))
     {
-        BSScript::Variable kVar = BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptBasicEventHandler(static_cast<Actor*>(pRef0), *rOwner.pVM);
+        BSScript::Variable kVar = BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptBasicEventHandler(static_cast<Actor*>(pRef0), *__this.pVM);
         arArgs[0] = static_cast<BSScript::Variable&&>(kVar);
     }
     else
@@ -4537,10 +4537,10 @@ bool EventArgsLambda::BGSGameScriptBasicEventHandler_lambda_0bc91e0e_operator_ca
         arArgs[0] = BSScript_Variable_QNoneValue_noneVar;
     }
 
-    TESObjectREFR* pRef1 = rEvent.pRef00;
+    TESObjectREFR* pRef1 = arEvt.pRef00;
     if (pRef1 && AsActor(pRef1))
     {
-        BSScript::Variable kVar = BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptBasicEventHandler(static_cast<Actor*>(pRef1), *rOwner.pVM);
+        BSScript::Variable kVar = BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptBasicEventHandler(static_cast<Actor*>(pRef1), *__this.pVM);
         arArgs[1] = static_cast<BSScript::Variable&&>(kVar);
     }
     else
@@ -4571,54 +4571,54 @@ struct TypeInfo
     };
 };
 
-struct LocalVariable
+struct BSScript_Variable
 {
-    void Swap(LocalVariable& other)
+    void Swap(BSScript_Variable& other)
     {
-        std::swap(type, other.type);
-        std::swap(value, other.value);
+        std::swap(VarType, other.VarType);
+        std::swap(uiValue, other.uiValue);
     }
 
-    TypeInfo type;    // 0x00
-    uint64_t value;   // 0x08
+    TypeInfo VarType;    // 0x00
+    uint64_t uiValue;   // 0x08
 };
 
 struct ResultSlots
 {
-    LocalVariable first;    // 0x00
-    LocalVariable second;   // 0x10
+    BSScript_Variable first;    // 0x00
+    BSScript_Variable second;   // 0x10
 };
 
-struct ResultBuffer
+struct BSScrapArray_BSScript_Variable
 {
-    uint64_t unk00;
-    ResultSlots* slots;   // 0x08
+    uint64_t pScrapHeap;
+    ResultSlots* pBuffer;   // 0x08
 };
 
-struct VMOwner
+struct GameScript_BasicEventHandler
 {
     uint8_t pad00[0x218];
-    LocalVM* vm;              // 0x218
+    LocalVM* pVM;              // 0x218
 };
 
-struct Sources
+struct TESActorLocationChangeEvent
 {
-    uint64_t unk00;
-    void* firstObject;              // 0x08
-    void* secondObject;             // 0x10
+    uint64_t hRef;
+    void* pOldLoc;              // 0x08
+    void* pNewLoc;             // 0x10
 };
 
 struct Functor
 {
-    Sources* sources;     // 0x00
-    VMOwner* owner;       // 0x08
+    TESActorLocationChangeEvent* arEvt;     // 0x00
+    GameScript_BasicEventHandler* __this;       // 0x08
 };
 
 extern __declspec(thread) int32_t etMemContextS;  // this thread's allocation context
 
-void BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(ResultBuffer* results, int32_t count);
+void BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(BSScrapArray_BSScript_Variable* results, int32_t count);
 void BSScript_Variable_Cleanup(Variable* variable);
-LocalVariable* BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(LocalVariable* out, void* object, LocalVM* vm);
+BSScript_Variable* BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(BSScript_Variable* out, void* object, LocalVM* vm);
 
 struct ContextScope
 {
@@ -4633,18 +4633,18 @@ struct ContextScope
     int32_t previous;
 };
 
-bool BGSGameScriptBasicEventHandler_lambda_2111e863_operator_call(Functor* functor, ResultBuffer* arArgs)
+bool BGSGameScriptBasicEventHandler_lambda_2111e863_operator_call(Functor* functor, BSScrapArray_BSScript_Variable* arArgs)
 {
     ContextScope scope(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, 2);
 
-    LocalVariable bound;
-    BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(&bound, functor->sources->firstObject, functor->owner->vm);
-    bound.Swap(arArgs->slots->first);
+    BSScript_Variable bound;
+    BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(&bound, functor->arEvt->pOldLoc, functor->__this->pVM);
+    bound.Swap(arArgs->pBuffer->first);
     BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(&bound));
 
-    BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(&bound, functor->sources->secondObject, functor->owner->vm);
-    bound.Swap(arArgs->slots->second);
+    BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(&bound, functor->arEvt->pNewLoc, functor->__this->pVM);
+    bound.Swap(arArgs->pBuffer->second);
     BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(&bound));
 
     return true;
@@ -4671,35 +4671,35 @@ struct HandlePolicy {
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* obj) = 0;
 };
 
-struct Form {
+struct TESObjectREFR {
     uint8_t pad00[0x10];
-    uint32_t formFlags;
+    uint32_t iFormFlags;
     uint8_t pad14[0x06];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
-struct Inner {
+struct GameScript_BasicEventHandler {
     uint8_t pad00[0x1f8];
-    void* vm;
+    void* rGameVM;
     uint8_t pad200[0x08];
-    HandlePolicy* handlePolicy;
+    HandlePolicy* rHandlePolicy;
 };
 
 struct Visitor {
-    Inner* owner;
+    GameScript_BasicEventHandler* __this;
 
-    uint32_t Visit(Form* form);
+    uint32_t Visit(TESObjectREFR* form);
 };
 
 // Dispatches a Papyrus event for non-deleted forms visited during iteration.
 // src: PC_PDB_2019 0x14145f340
-uint32_t Visitor::Visit(Form* form) {
-    if (form && !((uint8_t)(form->formFlags >> 5) & 1)) {
-        uint64_t handle = owner->handlePolicy->GetHandleForObject(form->formType, form);
+uint32_t Visitor::Visit(TESObjectREFR* form) {
+    if (form && !((uint8_t)(form->iFormFlags >> 5) & 1)) {
+        uint64_t handle = __this->rHandlePolicy->GetHandleForObject(form->cFormType, form);
         ScrapFunc filterFunc;
         ScrapFunc argFunc(&std_Func_impl_vftable_Callable_fun_BSScrapArray, &BSScript_ZeroFunctionArguments);
         SmartPtr callback;
-        GameVM_SendEventToObjectAndRelated(owner->vm, handle, &sOnCellLoadEventC, &argFunc, &filterFunc, &callback);
+        GameVM_SendEventToObjectAndRelated(__this->rGameVM, handle, &sOnCellLoadEventC, &argFunc, &filterFunc, &callback);
     }
     return BSContainer::Continue;
 }
@@ -4715,7 +4715,7 @@ class IVirtualMachine;
 // src: PC_PDB_2019 (class), reasoned name (raw type field)
 class TypeInfo
 {
-    uint64_t rawType;
+    uint64_t uData;
 };
 
 // src: PC_PDB_2019 (class and Cleanup), reasoned names (fields)
@@ -4726,16 +4726,16 @@ public:
 
     Variable& operator=(Variable&& other)
     {
-        std::swap(other.type, type);
-        std::swap(other.data, data);
+        std::swap(other.VarType, VarType);
+        std::swap(other.uiValue, uiValue);
         return *this;
     }
 
 private:
     void Cleanup();
 
-    TypeInfo type;
-    uint64_t data;
+    TypeInfo VarType;
+    uint64_t uiValue;
 };
 }
 
@@ -4771,11 +4771,11 @@ public:
     virtual ~TESForm();
     static TESForm* GetFormByNumericID(uint32_t formID);
 
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFlags;
-    FormType formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    FormType cFormType;
 };
 
 
@@ -4839,7 +4839,7 @@ public:
     bool operator()(BSScrapArray<BSScript::Variable>& arArgs) const;
 
 private:
-    const TESSpellCastEvent& event;
+    const TESSpellCastEvent& arEvt;
     GameVM* gameVM;
 };
 
@@ -4850,10 +4850,10 @@ bool lambda_ebb4163806b7c3891829b7867c6fae15::operator()(
     AutoMemContext context(18);
 
     TESForm* spell = nullptr;
-    if (event.spellFormID != 0)
+    if (arEvt.spellFormID != 0)
     {
-        spell = TESForm::GetFormByNumericID(event.spellFormID);
-        switch (spell->formType)
+        spell = TESForm::GetFormByNumericID(arEvt.spellFormID);
+        switch (spell->cFormType)
         {
         case kEnchantment:
         case kSpell:
@@ -4889,55 +4889,55 @@ struct TypeInfo
     };
 };
 
-struct LocalVariable
+struct BSScript_Variable
 {
-    void Swap(LocalVariable& other)
+    void Swap(BSScript_Variable& other)
     {
-        std::swap(type, other.type);
-        std::swap(value, other.value);
+        std::swap(VarType, other.VarType);
+        std::swap(uiValue, other.uiValue);
     }
 
-    TypeInfo type;    // 0x00
-    uint64_t value;   // 0x08
+    TypeInfo VarType;    // 0x00
+    uint64_t uiValue;   // 0x08
 };
 
 struct ResultSlots
 {
-    LocalVariable first;    // 0x00
-    LocalVariable second;   // 0x10
+    BSScript_Variable first;    // 0x00
+    BSScript_Variable second;   // 0x10
 };
 
-struct ResultBuffer
+struct BSScrapArray_BSScript_Variable
 {
-    uint64_t unk00;
-    ResultSlots* slots;   // 0x08
+    uint64_t pScrapHeap;
+    ResultSlots* pBuffer;   // 0x08
 };
 
-struct VMOwner
+struct GameScript_BasicEventHandler
 {
     uint8_t pad00[0x218];
-    LocalVM* vm;              // 0x218
+    LocalVM* pVM;              // 0x218
 };
 
-struct Sources
+struct WorkshopNPCTransferEvent
 {
-    uint64_t unk00;
-    void* firstObject;              // 0x08
-    void* secondObject;             // 0x10
+    uint64_t spWNPCRef;
+    void* pLocation;              // 0x08
+    void* pActionKW;             // 0x10
 };
 
 struct Functor
 {
-    Sources* sources;     // 0x00
-    VMOwner* owner;       // 0x08
+    WorkshopNPCTransferEvent* arEvt;     // 0x00
+    GameScript_BasicEventHandler* __this;       // 0x08
 };
 
 extern __declspec(thread) int32_t etMemContextS;  // this thread's allocation context
 
-void BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(ResultBuffer* results, int32_t count);
+void BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(BSScrapArray_BSScript_Variable* results, int32_t count);
 void BSScript_Variable_Cleanup(Variable* variable);
-LocalVariable* BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(LocalVariable* out, void* object, LocalVM* vm);
-LocalVariable* BindScriptObject(LocalVariable* out, void* object, LocalVM* vm);
+BSScript_Variable* BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(BSScript_Variable* out, void* object, LocalVM* vm);
+BSScript_Variable* BindScriptObject(BSScript_Variable* out, void* object, LocalVM* vm);
 
 struct ContextScope
 {
@@ -4952,18 +4952,18 @@ struct ContextScope
     int32_t previous;
 };
 
-bool BGSGameScriptBasicEventHandler_lambda_88f19725_operator_call(Functor* functor, ResultBuffer* arArgs)
+bool BGSGameScriptBasicEventHandler_lambda_88f19725_operator_call(Functor* functor, BSScrapArray_BSScript_Variable* arArgs)
 {
     ContextScope scope(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, 2);
 
-    LocalVariable bound;
-    BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(&bound, functor->sources->firstObject, functor->owner->vm);
-    bound.Swap(arArgs->slots->first);
+    BSScript_Variable bound;
+    BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEventHandler(&bound, functor->arEvt->pLocation, functor->__this->pVM);
+    bound.Swap(arArgs->pBuffer->first);
     BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(&bound));
 
-    BindScriptObject(&bound, functor->sources->secondObject, functor->owner->vm);
-    bound.Swap(arArgs->slots->second);
+    BindScriptObject(&bound, functor->arEvt->pActionKW, functor->__this->pVM);
+    bound.Swap(arArgs->pBuffer->second);
     BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(&bound));
 
     return true;
@@ -4977,11 +4977,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -4990,7 +4990,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -5023,7 +5023,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -5064,8 +5064,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -5073,15 +5073,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x0, &tp.ptr)) {
+            if (arVM->ResolveType(0x0, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -5116,11 +5116,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -5129,7 +5129,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -5162,7 +5162,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -5203,8 +5203,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -5212,15 +5212,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x40, &tp.ptr)) {
+            if (arVM->ResolveType(0x40, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -5255,11 +5255,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -5268,7 +5268,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -5301,7 +5301,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_ActorValueInfo_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -5342,8 +5342,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -5351,15 +5351,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x62, &tp.ptr)) {
+            if (arVM->ResolveType(0x62, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -5394,11 +5394,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -5407,7 +5407,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -5440,7 +5440,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_BGSKeyword_BGSGameScriptBasicEventHandler(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -5481,8 +5481,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -5490,15 +5490,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x4, &tp.ptr)) {
+            if (arVM->ResolveType(0x4, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -5537,9 +5537,9 @@ struct ItemArray {
 
 struct LockedContainer {
     char field_00[0x70];
-    ItemArray items;
+    ItemArray ReferencesA;
     char field_88[0x38];
-    BSSpinLock lock;
+    BSSpinLock kSpinLock;
 };
 
 struct SpinLockGuard {
@@ -5560,10 +5560,10 @@ struct SpinLockGuard {
 // Calls a function on each element, last to first, while it keeps returning one.
 int TESObjectCELL_ForEachReference_lambda_cf63525a(LockedContainer* container, void* context)
 {
-    SpinLockGuard guard(&container->lock);
+    SpinLockGuard guard(&container->kSpinLock);
     int result = 1;
-    for (int64_t index = static_cast<int>(container->items.base.size) - 1; index >= 0 && result == 1; --index) {
-        void* item = static_cast<void**>(container->items.allocator.data)[index];
+    for (int64_t index = static_cast<int>(container->ReferencesA.base.size) - 1; index >= 0 && result == 1; --index) {
+        void* item = static_cast<void**>(container->ReferencesA.allocator.data)[index];
         result = BGSGameScriptBasicEventHandler_lambda_cf63525a_operator_call(context, item);
     }
     return result;
@@ -5632,12 +5632,12 @@ struct TypeTraits<bool> {
     }
 };
 
-struct BSScrapArray_Variable {
+struct BSScrapArray_BSScript_Variable {
     void* pScrapHeap;
     BSScript_Variable* pBuffer;
     uint32_t uiAllocSize;
     uint32_t pad14;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 namespace GameScript {
@@ -5646,12 +5646,12 @@ namespace GameScript {
         const T TheValue;
         void* rVM;
 
-        bool operator()(BSScrapArray_Variable& arArgs);
+        bool operator()(BSScrapArray_BSScript_Variable& arArgs);
     };
 }
 
 // GameScript::SingleSimpleArgument<bool>::operator()  // src: PDB 1.10.155
-bool GameScript::SingleSimpleArgument<bool>::operator()(BSScrapArray_Variable& arArgs)
+bool GameScript::SingleSimpleArgument<bool>::operator()(BSScrapArray_BSScript_Variable& arArgs)
 {
     AllocationTagScope scope(18);
 

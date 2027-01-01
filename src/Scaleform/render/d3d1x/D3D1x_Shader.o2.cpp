@@ -43,17 +43,17 @@ struct PoolHeader {
 };
 
 struct SlotPool : PoolHeader {
-    SequencedPoolSlot large[0x507];
-    PoolSlot small[0x1fb];
-    void* current;
-    uint32_t activeCount;
+    SequencedPoolSlot StaticFShaders[0x507];
+    PoolSlot StaticVShaders[0x1fb];
+    void* pDevice;
+    uint32_t ShaderModel;
 
     SlotPool(PoolOwner* poolOwner);
 };
 
 SlotPool::SlotPool(PoolOwner* prof) : PoolHeader(prof) {
-    current = 0;
-    activeCount = 0;
-    memset(small, 0, sizeof(small));
-    memset(large, 0, sizeof(large));
+    pDevice = 0;
+    ShaderModel = 0;
+    memset(StaticVShaders, 0, sizeof(StaticVShaders));
+    memset(StaticFShaders, 0, sizeof(StaticFShaders));
 }

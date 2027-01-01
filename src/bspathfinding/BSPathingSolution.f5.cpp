@@ -136,7 +136,7 @@ class BSPathingRequest
     const BSPathingGoal &GetGoal() const { return Goal; }
     const BSPathingStart &GetStart() const { return Start; }
     const BSPathingActorAttributes &GetAttributes() const { return ActorAttributes; }
-    long iRefCount;                           // 0x8
+    long uiRefCount;                           // 0x8
     BSPathingStart Start;                     // 0x10
     BSPathingGoal Goal;                       // 0x48
     char Restrictions[0x18];                  // 0x98
@@ -711,12 +711,12 @@ public:
 
 class BSPathingSpline {
 public:
-  NiPoint3 cubic, quadratic, linear, origin, displacement;
-  float inversePlanarLengthSquared;
+  NiPoint3 cubic, quadratic, linear, origin, SplineDelta;
+  float fOneOverDeltaSqrXYLength;
   BSPathingSpline()
       : cubic(NiPoint3_ZERO), quadratic(NiPoint3_ZERO), linear(NiPoint3_ZERO),
-        origin(NiPoint3_ZERO), displacement(NiPoint3_ZERO),
-        inversePlanarLengthSquared(FLT_MAX) {}
+        origin(NiPoint3_ZERO), SplineDelta(NiPoint3_ZERO),
+        fOneOverDeltaSqrXYLength(FLT_MAX) {}
   void SetKeys(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &,
                const NiPoint3 &, bool);
   void FindTangentOnSpline(float, NiPoint3 &) const;
@@ -751,8 +751,8 @@ void BSPathingSolution::TrimPath(float afParameter) {
   spline.SetKeys(a.Location.Location, a.Tangent, b.Location.Location, b.Tangent, false);
   float t = afParameter - static_cast<float>(index);
   NiPoint3 p = ((spline.cubic * t + spline.quadratic) * t + spline.linear) * t;
-  if (spline.inversePlanarLengthSquared != FLT_MAX)
-    p.z = (p.x * spline.displacement.x + p.y * spline.displacement.y) * spline.displacement.z * spline.inversePlanarLengthSquared;
+  if (spline.fOneOverDeltaSqrXYLength != FLT_MAX)
+    p.z = (p.x * spline.SplineDelta.x + p.y * spline.SplineDelta.y) * spline.SplineDelta.z * spline.fOneOverDeltaSqrXYLength;
   p.x += spline.origin.x;
   p.y += spline.origin.y;
   p.z += spline.origin.z;

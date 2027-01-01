@@ -309,9 +309,9 @@ class NiAVObject : public NiObjectNET
 {
 public:
     unsigned char unknown010[0x60];
-    NiTransform unknown070;
-    NiTransform& GetWorldTransform() { return unknown070; }
-    const NiTransform& GetWorldTransform() const { return unknown070; }
+    NiTransform m_kWorld;
+    NiTransform& GetWorldTransform() { return m_kWorld; }
+    const NiTransform& GetWorldTransform() const { return m_kWorld; }
 };
 
 class NiNode : public NiAVObject
@@ -390,26 +390,26 @@ namespace TESObjectREFR_Events
 
 struct DestructibleObjectStage
 {
-    unsigned char ucStageIndex;
-    unsigned char ucHealthPercent;
-    unsigned char ucFlags;
+    unsigned char cModelDamageStage;
+    unsigned char cHealthPercentage;
+    unsigned char cFlags;
     unsigned char unknown003;
     unsigned int iSelfDamagePerSecond;
     BGSExplosion* pExplosion;
     BGSDebris* pDebris;
-    unsigned int uiDebrisCount;
+    unsigned int iDebrisCount;
     unsigned int unknown01c;
-    TESModel* pModel;
-    BSFixedString kAnimationEvent;
+    TESModel* pReplacementModel;
+    BSFixedString cSequenceName;
 };
 
 class QueuedFile;
 struct DestructibleObjectData
 {
-    unsigned int uiMaxHealth;
-    unsigned char ucStageCount;
+    unsigned int iHealth;
+    unsigned char cNumStages;
     unsigned char unknown005[3];
-    DestructibleObjectStage** pStages;
+    DestructibleObjectStage** pStagesArray;
     unsigned char unknown010[8];
     unsigned int iReplacementModelRefCount;
     unsigned int unknown01c;
@@ -848,7 +848,7 @@ public:
     void DamageObject(TESObjectREFR* apRef, float afDamage, bool abSelfDamage);
     void FindModelSwapNodes(NiAVObject* apObject, BSTArray<NiNode*, BSTArrayHeapAllocator>& arNodes);
     void UnloadReplacementModels();
-    DestructibleObjectStage* GetStage(unsigned int auiStage) const { return (pData && auiStage < pData->ucStageCount) ? pData->pStages[auiStage] : 0; }
+    DestructibleObjectStage* GetStage(unsigned int auiStage) const { return (pData && auiStage < pData->cNumStages) ? pData->pStagesArray[auiStage] : 0; }
     unsigned int SpawnDebrisAtDebrisNodes(NiAVObject* apObject, BGSDebris* apDebris, unsigned int uiStageIndex, TESObjectREFR* apRef, unsigned int uiCount);
     unsigned int SpawnExplosionsAtBlastNodes(NiAVObject* apObject, BGSExplosion* apExplosion, unsigned int uiStageIndex, TESObjectREFR* apRef);
     static void UpdateDamageStageNodes(NiAVObject* apObject, unsigned int uiStageIndex);
@@ -888,33 +888,33 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
     unsigned int uiNewStageIndex = 0;
     unsigned int uiOldStageData = 0;
 
-    for (unsigned int uiStage = 0; uiStage < pData->ucStageCount; ++uiStage)
+    for (unsigned int uiStage = 0; uiStage < pData->cNumStages; ++uiStage)
     {
         DestructibleObjectStage* pStage = GetStage(uiStage);
-        if (uiOldStagePercent > pStage->ucHealthPercent && pStage->ucHealthPercent >= uiNewStagePercent)
+        if (uiOldStagePercent > pStage->cHealthPercentage && pStage->cHealthPercentage >= uiNewStagePercent)
         {
-            if (pStage->ucStageIndex) uiNewStageIndex = pStage->ucStageIndex;
-            if (pStage->pModel) { preplacementModel = pStage->pModel; uiModelSwapStage = uiStage; }
+            if (pStage->cModelDamageStage) uiNewStageIndex = pStage->cModelDamageStage;
+            if (pStage->pReplacementModel) { preplacementModel = pStage->pReplacementModel; uiModelSwapStage = uiStage; }
             uiNewStageData = pStage->iSelfDamagePerSecond;
             uiNewStage = uiStage + 1;
             DestructibleObjectStage* pNextStage = GetStage(uiStage + 1);
-            if ((pStage->ucFlags & 1) != 0 || (!abSelfDamage && pNextStage && (pNextStage->ucFlags & 8) != 0))
+            if ((pStage->cFlags & 1) != 0 || (!abSelfDamage && pNextStage && (pNextStage->cFlags & 8) != 0))
             {
-                fRemainingHealth = static_cast<float>(pStage->ucHealthPercent * uiMaxHealth) * 0.01f;
-                uiNewStagePercent = pStage->ucHealthPercent;
+                fRemainingHealth = static_cast<float>(pStage->cHealthPercentage * uiMaxHealth) * 0.01f;
+                uiNewStagePercent = pStage->cHealthPercentage;
                 break;
             }
         }
-        else if (uiOldStagePercent <= pStage->ucHealthPercent && uiNewStagePercent < pStage->ucHealthPercent)
+        else if (uiOldStagePercent <= pStage->cHealthPercentage && uiNewStagePercent < pStage->cHealthPercentage)
         {
             uiOldStage = uiStage + 1;
-            if (pStage->ucStageIndex) uiOldStageIndex = pStage->ucStageIndex;
+            if (pStage->cModelDamageStage) uiOldStageIndex = pStage->cModelDamageStage;
             uiOldStageData = pStage->iSelfDamagePerSecond;
         }
     }
     {
         DestructibleObjectStage* pOldStage = GetStage(uiOldStage);
-        if (!abSelfDamage && pOldStage && (pOldStage->ucFlags & 8) != 0)
+        if (!abSelfDamage && pOldStage && (pOldStage->cFlags & 8) != 0)
         {
             uiNewStage = uiOldStage;
             fRemainingHealth = fHealth;
@@ -947,7 +947,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
     for (unsigned int uiStage = uiOldStage; uiStage < uiNewStage; ++uiStage)
     {
         DestructibleObjectStage* pStage = GetStage(uiStage);
-        if (pStage->ucStageIndex) uiOldStageIndex = pStage->ucStageIndex;
+        if (pStage->cModelDamageStage) uiOldStageIndex = pStage->cModelDamageStage;
         if (preplacementModel && uiStage == uiModelSwapStage)
         {
             bool boldval = apRef->spExtraList->GetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(4));
@@ -1036,7 +1036,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
             apRef->spExtraList->SetExtraFlag(static_cast<EXTRA_FLAGS_ENUM>(4), boldval);
         }
 
-        if ((pStage->ucFlags & 2) != 0)
+        if ((pStage->cFlags & 2) != 0)
         {
             Projectile* pProjectile = apRef->IsProjectile();
             if (pProjectile) pProjectile->Kill();
@@ -1046,17 +1046,17 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
                 apRef->TESObjectREFR::SetDelete(true);
             }
         }
-        if ((pStage->ucFlags & 4) != 0) apRef->SetDestroyed(true);
+        if ((pStage->cFlags & 4) != 0) apRef->SetDestroyed(true);
 
-        if (pStage->pDebris && pStage->uiDebrisCount != 0)
+        if (pStage->pDebris && pStage->iDebrisCount != 0)
         {
-            unsigned int uiSpawned = SpawnDebrisAtDebrisNodes(spPrevious3D, pStage->pDebris, uiOldStageIndex, apRef, pStage->uiDebrisCount);
+            unsigned int uiSpawned = SpawnDebrisAtDebrisNodes(spPrevious3D, pStage->pDebris, uiOldStageIndex, apRef, pStage->iDebrisCount);
             if (uiSpawned == 0)
             {
                 NiPoint3 loc(apRef->data.Location.x, apRef->data.Location.y, apRef->data.Location.z);
                 // the cell is read before GetScale is called (it is held in a saved register across that call); a named local gives that order
                 TESObjectCELL* pCell = apRef->pParentCell;
-                pStage->pDebris->SpawnDebris(pCell, loc, pStage->uiDebrisCount, apRef->GetScale(), 0);
+                pStage->pDebris->SpawnDebris(pCell, loc, pStage->iDebrisCount, apRef->GetScale(), 0);
             }
         }
 
@@ -1107,16 +1107,16 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
         NiAVObject* pNode = apRef->Get3D();
         if (pNode)
         {
-            if (pStage->kAnimationEvent.QLength() != 0)
+            if (pStage->cSequenceName.QLength() != 0)
             {
                 if (uiModelSwapStage == 0xFFFFFFFF || uiStage >= uiModelSwapStage)
                 {
-                    if (!apRef->NotifyAnimationGraphImpl(pStage->kAnimationEvent) && !apRef->HasAnimationGraphManager())
+                    if (!apRef->NotifyAnimationGraphImpl(pStage->cSequenceName) && !apRef->HasAnimationGraphManager())
                     {
                         NiControllerManager* pManager = NiControllerManager::GetNiControllerManager(pNode);
                         if (pManager)
                         {
-                            NiControllerSequence* psequence = pManager->GetSequenceByName(pStage->kAnimationEvent);
+                            NiControllerSequence* psequence = pManager->GetSequenceByName(pStage->cSequenceName);
                             if (psequence)
                             {
                                 pManager->m_uFlags_Flags |= 8;
@@ -1126,7 +1126,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
                     }
                 }
             }
-            if (uiStage == uiNewStage - 1 && (pStage->ucFlags & 0x10) != 0)
+            if (uiStage == uiNewStage - 1 && (pStage->cFlags & 0x10) != 0)
             {
                 bhkWorld::SetMotion(pNode, static_cast<hknpMotionPropertiesId::Preset>(1), true, true, true);
             }

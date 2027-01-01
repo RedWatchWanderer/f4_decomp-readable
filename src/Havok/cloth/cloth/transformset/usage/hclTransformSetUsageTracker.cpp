@@ -72,12 +72,12 @@ struct hclTransformSetUsageTracker
     void hclTransformSetUsageTracker_flagAllTransformsWritten(int a, int b);
 
     char pad00[8];
-    ComponentTransformTrackers* cells;  // 0x08
+    ComponentTransformTrackers* m_transformSetTransformUsage_m_data;  // 0x08
 };
 
 void hclTransformSetUsageTracker::hclTransformSetUsageTracker_flagAllTransformsWritten(int transformSetIndex, int component)
 {
-    ComponentTransformTrackers* cell = &cells[(int64_t)component + (int64_t)transformSetIndex * 2];
+    ComponentTransformTrackers* cell = &m_transformSetTransformUsage_m_data[(int64_t)component + (int64_t)transformSetIndex * 2];
     uint32_t* p = cell->data;
     int n = cell->count;
     while (--n >= 0)
@@ -99,7 +99,7 @@ struct BitTableEntry {
 class BitTableHolder {
 public:
     uint8_t        unk00[8];
-    BitTableEntry* entries;   // +0x08
+    BitTableEntry* m_transformSetTransformUsage_m_data;   // +0x08
 
     void hclTransformSetUsageTracker_flagTransformRead(int x, int bit, int y);
 };
@@ -107,7 +107,7 @@ public:
 void BitTableHolder::hclTransformSetUsageTracker_flagTransformRead(int x, int bit, int y)
 {
     long long idx = (long long)y + 2 * (long long)x;
-    BitTableEntry* e = &entries[idx];
+    BitTableEntry* e = &m_transformSetTransformUsage_m_data[idx];
     long long word = (long long)bit >> 5;
     uint32_t mask = 1u << (bit & 31);
     e->bitsA[word] |= mask;
@@ -238,14 +238,14 @@ struct BitSetGrid
 {
     AnyResult hclTransformSetUsageTracker_isRead(int a_row, int a_column) const;
 
-    void* unk00;
-    BitSetEntry (*entries)[2];
+    void* m_clothData;
+    BitSetEntry (*m_transformSetTransformUsage_m_data)[2];
 };
 
 AnyResult BitSetGrid::hclTransformSetUsageTracker_isRead(int a_row, int a_column) const
 {
     AnyResult result;
-    const BitSetEntry& entry = entries[a_row][a_column];
+    const BitSetEntry& entry = m_transformSetTransformUsage_m_data[a_row][a_column];
     for (int i = 0; i < entry.bitCount; ++i) {
         if ((entry.bits[i >> 5] >> (i & 0x1f)) & 1) {
             result.any = true;
@@ -414,9 +414,9 @@ struct TransformTracker {
 };
 
 struct ComponentTransformTrackers {
-    TransformTracker arr[2];
+    TransformTracker m_componentTrackers[2];
     ~ComponentTransformTrackers() throw() {
-        TransformTracker* p = &arr[2];
+        TransformTracker* p = &m_componentTrackers[2];
         for (int j = 1; j >= 0; --j) {
             --p;
             hclTransformSetUsage_TransformTracker_dtor(p);
@@ -434,26 +434,26 @@ struct hkMemoryAllocator {
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
-struct Array {
-    ComponentTransformTrackers* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclTransformSetUsageTracker_ComponentTransformTrackers {
+    ComponentTransformTrackers* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void hkArray_dtor_hclTransformSetUsageTracker();
 };
 
-void Array::hkArray_dtor_hclTransformSetUsageTracker()
+void hkArray_hclTransformSetUsageTracker_ComponentTransformTrackers::hkArray_dtor_hclTransformSetUsageTracker()
 {
-    ComponentTransformTrackers* arr = data;
-    for (int i = size - 1; i >= 0; --i) {
+    ComponentTransformTrackers* arr = m_data;
+    for (int i = m_size - 1; i >= 0; --i) {
         arr[i].~ComponentTransformTrackers();
     }
-    size = 0;
-    if (capacityAndFlags >= 0) {
-        ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(ComponentTransformTrackers));
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
+        ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(ComponentTransformTrackers));
     }
-    data = 0;
-    capacityAndFlags = (int32_t)0x80000000;
+    m_data = 0;
+    m_capacityAndFlags = (int32_t)0x80000000;
 }
 }   // namespace ns_hkArray_dtor_hclTransformSetUsageTracker
 
@@ -531,7 +531,7 @@ struct TransformTracker
 
 struct ComponentTransformTrackers
 {
-    TransformTracker elements[2];
+    TransformTracker m_componentTrackers[2];
 
     static void operator delete(void* memory, size_t size)
     {
@@ -547,7 +547,7 @@ struct ComponentTransformTrackers
 
 ComponentTransformTrackers* ComponentTransformTrackers::hclTransformSetUsageTracker_ComponentTransformTrackers_scalar_deleting_dtor(uint32_t flags)
 {
-    TransformTracker* element = elements + 2;
+    TransformTracker* element = m_componentTrackers + 2;
     int remaining = 1;
     do
     {

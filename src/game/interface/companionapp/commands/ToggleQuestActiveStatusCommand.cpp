@@ -101,11 +101,11 @@ class TESQuest
 {
 public:
 	uint8_t unk00[0xf4];
-	uint16_t flags;  // 0xF4
+	uint16_t data_usFlags;  // 0xF4
 
-	bool IsEnabled() const { return (flags & 1) != 0; }
-	bool IsCompleted() const { return (flags >> 1) & 1; }
-	bool IsFailed() const { return (flags >> 6) & 1; }
+	bool IsEnabled() const { return (data_usFlags & 1) != 0; }
+	bool IsCompleted() const { return (data_usFlags >> 1) & 1; }
+	bool IsFailed() const { return (data_usFlags >> 6) & 1; }
 };
 
 TESQuest* PipboyQuestData_GetQuestFromInfo(uint32_t formID);
@@ -121,11 +121,11 @@ class ToggleQuestActiveStatusCommand
 public:
 	virtual ~ToggleQuestActiveStatusCommand();
 
-	uint32_t id;       // 0x08
+	uint32_t uiId;       // 0x08
 	uint8_t unk0C[0x1c];
-	uint32_t questID;  // 0x28
+	uint32_t uiQuestId;  // 0x28
 	uint32_t uiInstanceId;
-	int32_t valueType;  // 0x30
+	int32_t eQuestType;  // 0x30
 
 	PipboyCommandResult* DoValidate();
 };
@@ -135,8 +135,8 @@ public:
 PipboyCommandResult* ToggleQuestActiveStatusCommand::DoValidate()
 {
 	bool success;
-	uint32_t formID = questID;
-	if (formID == 0 && valueType == 6) {
+	uint32_t formID = uiQuestId;
+	if (formID == 0 && eQuestType == 6) {
 		success = true;
 	} else {
 		success = false;
@@ -152,7 +152,7 @@ PipboyCommandResult* ToggleQuestActiveStatusCommand::DoValidate()
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	void* memory = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
 	if (memory)
-		return static_cast<PipboyCommandResult*>(memory)->PipboyCommandResult_ctor(id, success, false);
+		return static_cast<PipboyCommandResult*>(memory)->PipboyCommandResult_ctor(uiId, success, false);
 	return 0;
 }
 }   // namespace ns_ToggleQuestActiveStatusCommand_DoValidate

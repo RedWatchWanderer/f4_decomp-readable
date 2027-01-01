@@ -54,22 +54,22 @@ struct Unknown_Functor {
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 
 // A BSTSmallArray of bytes.  src: PC_PDB_2019 (BSTSmallArray<unsigned char,4>)
-class Unknown_Array {
+class BSTSmallArray_unsigned_char_4 {
 public:
     void Init()
     {
-        allocator.capacity = 0x80000000;
+        ExtendedBuffer.capacity = 0x80000000;
         BSTArrayBase_ctor(&base);
     }
 
-    uint32_t GetCapacity() const { return allocator.capacity & 0x7fffffff; }
-    uint8_t* GetData() { return static_cast<uint8_t*>((allocator.capacity & 0x80000000) ? static_cast<void*>(&allocator.heap) : allocator.heap); }
+    uint32_t GetCapacity() const { return ExtendedBuffer.capacity & 0x7fffffff; }
+    uint8_t* GetData() { return static_cast<uint8_t*>((ExtendedBuffer.capacity & 0x80000000) ? static_cast<void*>(&ExtendedBuffer.heap) : ExtendedBuffer.heap); }
 
     uint32_t Add(uint8_t item)
     {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable;
-        functor.allocator = &allocator;
+        functor.allocator = &ExtendedBuffer;
         uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), GetCapacity(), sizeof(uint8_t));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         uint8_t* data = GetData();
@@ -79,30 +79,30 @@ public:
         return index;
     }
 
-    Unknown_Allocator allocator;
+    Unknown_Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
 // The pooled string handle.  src: PC_PDB_2019 BSFixedString
 class BSFixedString {
 public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const char* data;
+    const char* pData;
 };
 
 // A counted array of the tri file.  src: PC_PDB_2019 CSArray
-struct Unknown_CSArray {
-    void* unk00;
+struct CSArray_FffTriDiffMorphS {
+    void* pBuffer;
     void* unk08;
-    uint32_t uiSize;
+    uint32_t iSize;
 };
 
 // A morph of a tri file.  src: PC_PDB_2019 FffTriMorphS / FffTriDiffMorphS
 struct FffTriDiffMorphS {
     BSFixedString label;
     uint8_t cType;
-    Unknown_CSArray vtxDelta;
+    CSArray_FffTriDiffMorphS vtxDelta;
     float fScale;
     uint32_t uiVertCount;
     uint32_t uiDestVertCount;
@@ -116,8 +116,8 @@ public:
     Accessor();
     ~Accessor();
 
-    void* unk00;
-    void* unk08;
+    void* pStoreBlock;
+    void* pAddress;
 };
 }
 
@@ -126,7 +126,7 @@ public:
 struct FffTriFileDataS {
     const FffTriDiffMorphS* GetDiffMorph(CompactingStore::Accessor& accessor, uint32_t index) const;
 
-    Unknown_CSArray diffMorphList;
+    CSArray_FffTriDiffMorphS diffMorphList;
 };
 
 // The name of a known morph and how it blends.  src: PC_PDB_2019 BSFaceGenMorphData::BS_MORPH_DATA
@@ -146,11 +146,11 @@ public:
     BSFaceGenMorphDataHead(const FffTriFileDataS& arFaceGenTri);
 
     const void* const* vtable;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     const FffTriFileDataS* rTri;
     uint8_t MorphMapping[108];
     WrinkleWeightData** pWrinkleWeightData;
-    Unknown_Array DynamicMorphA;
+    BSTSmallArray_unsigned_char_4 DynamicMorphA;
 };
 
 // Maps every morph of the tri file to the known morph of the same name; the unknown ones that move vertices are kept
@@ -160,7 +160,7 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(const FffTriFileDataS& arFaceGenT
 {
     uint32_t mapped = 0;
     vtable = NiRefObject_vftable;
-    refCount = mapped;
+    m_uiRefCount = mapped;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     rTri = &arFaceGenTri;
     pWrinkleWeightData = nullptr;
@@ -168,7 +168,7 @@ BSFaceGenMorphDataHead::BSFaceGenMorphDataHead(const FffTriFileDataS& arFaceGenT
     DynamicMorphA.Init();
     Unknown_ContextScope context(0x50);
     memset(MorphMapping, 0xff, sizeof(MorphMapping));
-    uint32_t count = arFaceGenTri.diffMorphList.uiSize;
+    uint32_t count = arFaceGenTri.diffMorphList.iSize;
     if (count > 0xb0) {
         count = 0xb0;
     }
@@ -206,7 +206,7 @@ public:
         Accessor();
         ~Accessor();
 
-        void* pStore;
+        void* pStoreBlock;
         uint32_t uiLock;
     };
 };
@@ -268,9 +268,9 @@ public:
 };
 struct FffTriFileDataS {
     char header[0x30];
-    NiPoint3 *additionalVerts;
+    NiPoint3 *AdditionalVertA_pBuffer;
     void *vertexData;
-    unsigned additionalCount;
+    unsigned AdditionalVertA_iSize;
 };
 class BSDynamicTriShape;
 class BSGeometry {
@@ -280,10 +280,10 @@ public:
 class BSDynamicTriShape {
 public:
     char geometry[0x150];
-    unsigned __int64 vertexDesc;
+    unsigned __int64 uiVertexDesc;
     char triangleData[12];
-    unsigned short numVertices;
-    unsigned DynamicStride() const { return static_cast<unsigned>((vertexDesc >> 2) & 0x3c); }
+    unsigned short VertexCount;
+    unsigned DynamicStride() const { return static_cast<unsigned>((uiVertexDesc >> 2) & 0x3c); }
 };
 namespace CompactingStore { class Accessor { void *state[2]; public: Accessor(); ~Accessor(); }; }
 extern __declspec(thread) unsigned etMemContextS;
@@ -310,8 +310,8 @@ BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry *apMesh, con
     MemoryContext context(0x50);
     BSDynamicTriShape *pdtri = apMesh->vtable->AsDynamicTriShape(apMesh);
     if (pdtri) {
-        unsigned extra = arData.additionalCount;
-        iVertsModelCount = pdtri->numVertices;
+        unsigned extra = arData.AdditionalVertA_iSize;
+        iVertsModelCount = pdtri->VertexCount;
         iVertsCount = iVertsModelCount + extra;
         BSFaceGenBaseMorphExtraData_AllocateBaseVerts(this);
         CompactingStore::Accessor maccess;
@@ -322,7 +322,7 @@ BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData(BSGeometry *apMesh, con
         if (extra) {
             CompactingStore::Accessor accessor;
             CompactingStore::Accessor bvaccess;
-            memcpy(dest + iVertsModelCount, arData.additionalCount ? arData.additionalVerts : 0, extra * sizeof(NiPoint3));
+            memcpy(dest + iVertsModelCount, arData.AdditionalVertA_iSize ? arData.AdditionalVertA_pBuffer : 0, extra * sizeof(NiPoint3));
         }
     } else {
         pBaseVerts = 0;

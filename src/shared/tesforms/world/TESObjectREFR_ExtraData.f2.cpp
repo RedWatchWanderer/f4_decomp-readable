@@ -15,9 +15,9 @@ namespace ns_TESObjectREFR_GetCurrentCharge {
 // source from which the current value is read.
 struct TESObjectREFR {
     char pad0[0xe0];
-    void* valueSource;   // +0xe0
+    void* data_pObjectReference;   // +0xe0
     char pad1[0x18];
-    void* readSource;    // +0x100
+    void* spExtraList;    // +0x100
     float GetCurrentCharge();
 };
 
@@ -27,9 +27,9 @@ extern "C" uint16_t TESEnchantableForm_GetFormBaseCharge(void* valueSource, void
 
 float TESObjectREFR::GetCurrentCharge()
 {
-    float fretval = ExtraDataList_GetCurrentCharge(readSource);
+    float fretval = ExtraDataList_GetCurrentCharge(spExtraList);
     if (fretval == -1.0f)
-        return static_cast<float>(TESEnchantableForm_GetFormBaseCharge(valueSource, readSource));
+        return static_cast<float>(TESEnchantableForm_GetFormBaseCharge(data_pObjectReference, spExtraList));
     return fretval;
 }
 }   // namespace ns_TESObjectREFR_GetCurrentCharge
@@ -73,13 +73,13 @@ struct AutoReadLock {
 
 struct ExtraDataList {
     uint64_t pad0;
-    BaseExtraList base;
-    BSReadWriteLock lock;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
 
     BSExtraData* GetByType(uint8_t type) {
         AutoReadLock guard;
-        guard.Enter(lock);
-        BSExtraData* extra = BaseExtraList_GetExtraData(&base, type);
+        guard.Enter(ExtraRWLock);
+        BSExtraData* extra = BaseExtraList_GetExtraData(&ExtraData, type);
         guard.Leave();
         return extra;
     }
@@ -163,13 +163,13 @@ public:
 // src: PC_PDB_2019
 struct LOADED_REF_DATA {
     uint8_t unk00[0x1c];
-    float fRadius;   // cached radius; negative until computed
+    float fCachedRadius;   // cached radius; negative until computed
 };
 
 // src: PC_PDB_2019
 struct OBJ_REFR {
     uint8_t unk00[0x20];
-    TESBoundObject* objectReference;
+    TESBoundObject* pObjectReference;
     uint8_t unk28[0x30 - 0x28];
 };
 
@@ -208,14 +208,14 @@ public:
 // src: PC_PDB_2019 0x14047e610
 float TESObjectREFR::GetRadius() const
 {
-    if (pLoadedData && pLoadedData->fRadius >= 0.0f) {
-        return pLoadedData->fRadius;
+    if (pLoadedData && pLoadedData->fCachedRadius >= 0.0f) {
+        return pLoadedData->fCachedRadius;
     }
     float radius = 0.0f;
     if (IsMarker() && HasRadiusOverride()) {
         radius = spExtraList->GetRadius();
     }
-    TESBoundObject* base = data.objectReference;
+    TESBoundObject* base = data.pObjectReference;
     switch (base->GetFormType()) {
     case kFormType_LIGH: {
         uint32_t lightRadius = static_cast<TESObjectLIGH*>(base)->radius;
@@ -242,7 +242,7 @@ float TESObjectREFR::GetRadius() const
     }
     }
     if (pLoadedData) {
-        pLoadedData->fRadius = radius;
+        pLoadedData->fCachedRadius = radius;
     }
     return radius;
 }
@@ -259,17 +259,17 @@ struct Owner
     float TESObjectREFR_GetFade(float base);
 
     uint8_t         unk000[0xE0];
-    Form* form;   // 0xE0
+    Form* data_pObjectReference;   // 0xE0
     uint8_t         unk0E8[0x18];
-    void*           value;  // 0x100
+    void*           spExtraList;  // 0x100
 };
 
 // For form type 0x22, adds the owner's value to the base (keeping the "no value" marker); otherwise the base.
 float Owner::TESObjectREFR_GetFade(float base)
 {
-    if (form->formType == 0x22)
+    if (data_pObjectReference->formType == 0x22)
     {
-        float fextraFade = ExtraDataList_GetLightFade(value);
+        float fextraFade = ExtraDataList_GetLightFade(spExtraList);
         if (fextraFade == FLT_MAX)
             return FLT_MAX;
         return fextraFade + base;
@@ -327,7 +327,7 @@ float ExtraDataList_GetLightSpotNearClip(void* source);
 struct Item
 {
     uint8_t unk00[0x1a];
-    uint8_t kind;    // 0x1a: only kind 0x22 carries a value
+    uint8_t cFormType;    // 0x1a: only kind 0x22 carries a value
     uint8_t unk1b[0x160 - 0x1b];
     float value;     // 0x160
 };
@@ -336,9 +336,9 @@ struct Item
 struct Holder
 {
     uint8_t unk00[0xe0];
-    Item* item;      // 0xe0
+    Item* data_pObjectReference;      // 0xe0
     uint8_t unkE8[0x100 - 0xe8];
-    void* source;    // 0x100
+    void* spExtraList;    // 0x100
 };
 
 // The value of an item of the expected kind, 0.0f for any other kind and when
@@ -346,11 +346,11 @@ struct Holder
 float TESObjectREFR_GetLightSpotNearClip(Holder* self)
 {
     float result = 0.0f;
-    if (self->item->kind == 0x22)
+    if (self->data_pObjectReference->cFormType == 0x22)
     {
-        result = ExtraDataList_GetLightSpotNearClip(self->source);
+        result = ExtraDataList_GetLightSpotNearClip(self->spExtraList);
         if (result == 0.0f)
-            result = self->item->value;
+            result = self->data_pObjectReference->value;
     }
     return result;
 }
@@ -385,7 +385,7 @@ struct ExtraDataList {
     void* vftable;              // 00
     ExtraDataEntries entries;   // 08
     char pad10[0x10];
-    ReadWriteLock lock;         // 20
+    ReadWriteLock ExtraRWLock;         // 20
 
     inline FloatExtraData* GetByType(uint8_t type);
 };
@@ -395,7 +395,7 @@ FloatExtraData* BaseExtraList_GetExtraData(ExtraDataEntries* entries, uint8_t ty
 // Find the entry of a type under the read lock.
 inline FloatExtraData* ExtraDataList::GetByType(uint8_t type)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&ExtraRWLock);
     return BaseExtraList_GetExtraData(&entries, type);
 }
 // Remove an entry (and free it).
@@ -413,9 +413,9 @@ struct BaseObject {
 
 struct TESObjectREFR {
     char pad00[0xe0];
-    BaseObject* baseObject;  // E0
+    BaseObject* data_pObjectReference;  // E0
     char padE8[0x18];
-    ExtraDataList* extraList;  // 100
+    ExtraDataList* spExtraList;  // 100
 
     void TESObjectREFR_SetTimeLeft(float value);
 };
@@ -423,17 +423,17 @@ struct TESObjectREFR {
 // Store `value` in the reference's type-0x27 extra data; drop the entry when it equals the base object's default.
 void TESObjectREFR::TESObjectREFR_SetTimeLeft(float afVal)
 {
-    BaseObject* plight = baseObject->formType == 0x22 ? baseObject : NULL;
+    BaseObject* plight = data_pObjectReference->formType == 0x22 ? data_pObjectReference : NULL;
     if (plight == NULL)
     {
         return;
     }
-    FloatExtraData* pExtra = extraList->GetByType(0x27);
+    FloatExtraData* pExtra = spExtraList->GetByType(0x27);
     if (pExtra != NULL)
     {
         if (afVal == static_cast<float>(plight->defaultValue))
         {
-            ExtraDataList_RemoveExtra_BSExtraData(extraList, pExtra, true);
+            ExtraDataList_RemoveExtra_BSExtraData(spExtraList, pExtra, true);
         }
         else
         {
@@ -442,7 +442,7 @@ void TESObjectREFR::TESObjectREFR_SetTimeLeft(float afVal)
     }
     else if (afVal != static_cast<float>(plight->defaultValue))
     {
-        ExtraDataList_SetTimeLeft(extraList, afVal);
+        ExtraDataList_SetTimeLeft(spExtraList, afVal);
     }
 }
 }   // namespace ns_TESObjectREFR_SetTimeLeft
@@ -457,8 +457,8 @@ public:
 class BGSPrimitive {
 public:
     void* vtable;
-    unsigned int type;
-    NiPoint3 halfExtent;
+    unsigned int eType;
+    NiPoint3 Radii;
 };
 
 class ExtraDataList {
@@ -476,7 +476,7 @@ public:
     const NiPoint3& GetMultiBoundHalfExtent();
 
     char pad00[0xe0];
-    TESBoundObject* baseObject;
+    TESBoundObject* data_pObjectReference;
     char padE8[0x18];
     ExtraDataList* spExtraList;
 };
@@ -485,18 +485,18 @@ public:
 const NiPoint3& TESObjectREFR::GetMultiBoundHalfExtent()
 {
     MultiBoundMarkerData* marker = nullptr;
-    if (baseObject == pBoundMarker || baseObject == pRoomMarker)
+    if (data_pObjectReference == pBoundMarker || data_pObjectReference == pRoomMarker)
         marker = spExtraList->GetMultiBoundData();
 
     if (BGSPrimitive* primitive = spExtraList->GetPrimitive()) {
         if (marker) {
             // Q14: Snapshot the marker extent before the primitive extent.
             const NiPoint3 oldExtent = marker->halfExtent;
-            const NiPoint3 extent = primitive->halfExtent;
+            const NiPoint3 extent = primitive->Radii;
             if (extent.x != oldExtent.x || extent.y != oldExtent.y || extent.z != oldExtent.z)
                 marker->halfExtent = extent;
         }
-        return primitive->halfExtent;
+        return primitive->Radii;
     }
 
     if (marker)

@@ -349,11 +349,11 @@ public:
     const BGSKeyword** ppKeyword;
     TESBoundObject** ppapObj;
     const BGSInventoryItem::Stack** ppStack;
-    ExamineMenu** ppMenu;
+    ExamineMenu** __this;
 
     ForEachFormClosure(BGSInventoryItem* apItem, const BGSKeyword** apKeyword, TESBoundObject** apapObj,
                        const BGSInventoryItem::Stack** apStack, ExamineMenu** apMenu)
-        : pItem(apItem), ppKeyword(apKeyword), ppapObj(apapObj), ppStack(apStack), ppMenu(apMenu)
+        : pItem(apItem), ppKeyword(apKeyword), ppapObj(apapObj), ppStack(apStack), __this(apMenu)
     {
     }
 };
@@ -372,11 +372,11 @@ public:
 class ForEachContainerObjectClosure
 {
 public:
-    BGSInventoryItem* pItem;
-    class ForEachInvItemClosure* pForEachInvItem;
+    BGSInventoryItem* ritem;
+    class ForEachInvItemClosure* arFunctor;
 
     ForEachContainerObjectClosure(BGSInventoryItem* apItem, class ForEachInvItemClosure* apForEachInvItem)
-        : pItem(apItem), pForEachInvItem(apForEachInvItem)
+        : ritem(apItem), arFunctor(apForEachInvItem)
     {
     }
 };

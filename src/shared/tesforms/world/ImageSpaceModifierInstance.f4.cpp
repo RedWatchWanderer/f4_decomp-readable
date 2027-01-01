@@ -31,7 +31,7 @@ template <class T>
 struct NiPointer {
     ~NiPointer()
     {
-        T* object = ptr;
+        T* object = m_pObject;
         if (object) {
             const long count = _InterlockedDecrement(&object->refCount);
             if (count == 0) {
@@ -41,9 +41,9 @@ struct NiPointer {
     }
     void Reset()
     {
-        T* old = ptr;
+        T* old = m_pObject;
         if (old) {
-            ptr = 0;
+            m_pObject = 0;
             const long count = _InterlockedDecrement(&old->refCount);
             if (count == 0) {
                 old->DeleteThis();
@@ -51,7 +51,7 @@ struct NiPointer {
         }
     }
 
-    T* ptr;
+    T* m_pObject;
 };
 
 class ImageSpaceModifierInstance {
@@ -64,7 +64,7 @@ class ImageSpaceModifierInstanceForm : public ImageSpaceModifierInstance {
 public:
     virtual ~ImageSpaceModifierInstanceForm();
 
-    NiPointer<NiRefObject> form;   // +0x40
+    NiPointer<NiRefObject> spLastTarget;   // +0x40
 };
 
 extern BSSpinLock CrossFadeLock;
@@ -76,7 +76,7 @@ extern ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_pPreviousC
 ImageSpaceModifierInstanceForm::~ImageSpaceModifierInstanceForm()
 {
     BSAutoLock<BSSpinLock> guard(CrossFadeLock);
-    form.Reset();
+    spLastTarget.Reset();
     if (ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance == this) {
         ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = 0;
     }
@@ -356,14 +356,14 @@ public:
 
 protected:
     ImageSpaceModifierInstance(float strength, NiAVObject* target)
-        : fStrength(strength), spTarget(target), fAge(0.0f), flags(0)
+        : fStrength(strength), spTarget(target), fAge(0.0f), uiFlags(0)
     {}
 
 private:
     float fStrength;
     NiPointer<NiAVObject> spTarget;
     float fAge;
-    uint32_t flags;
+    uint32_t uiFlags;
 };
 
 class __declspec(novtable) ImageSpaceModifierInstanceTemp : public ImageSpaceModifierInstance
@@ -434,9 +434,9 @@ namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiAVObject {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
 extern __declspec(thread) unsigned etMemContextS;struct MemoryContext{unsigned old;MemoryContext(unsigned n):old(etMemContextS){etMemContextS=n;}~MemoryContext(){etMemContextS=old;}};
-class NiPoint2{public:float x,y;NiPoint2():x(0),y(0){}};class ImageSpaceModifierInstanceRB{public:virtual void Delete(unsigned);virtual void Release();long refs;unsigned unk0c;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;
+class NiPoint2{public:float x,y;NiPoint2():x(0),y(0){}};class ImageSpaceModifierInstanceRB{public:virtual void Delete(unsigned);virtual void Release();long m_uiRefCount;unsigned unk0c;unsigned long long unk10;unsigned long long spTarget;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;
 ImageSpaceModifierInstanceRB(float,NiAVObject*,float,float,float,float,float,const NiPoint2&);static void* operator new(size_t n){return Allocate(n);}static ImageSpaceModifierInstanceRB* Trigger(float,float,float,float,float,NiAVObject*,float);
-void Add(){_InterlockedIncrement(&refs);}void Drop(){if(!_InterlockedDecrement(&refs))Release();}};
+void Add(){_InterlockedIncrement(&m_uiRefCount);}void Drop(){if(!_InterlockedDecrement(&m_uiRefCount))Release();}};
 struct Smart{ImageSpaceModifierInstanceRB* ptr;Smart(){}Smart(ImageSpaceModifierInstanceRB* p):ptr(p){if(p){p->Add();ptr=p;}}};
 typedef BSSimpleList<Smart> List; struct Node:List{Node(ImageSpaceModifierInstanceRB* p){new(&m_item)Smart(p);m_pkNext=0;}static void* operator new(size_t n){return Allocate(n);}};
 struct Manager{unsigned long long unk00;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;unsigned long long unk80;unsigned long long unk88;unsigned long long unk90;unsigned long long unk98;List list;};extern Manager* tes_2;

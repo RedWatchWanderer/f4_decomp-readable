@@ -16,7 +16,7 @@ __declspec(align(16)) struct NiPoint3A
 
 __declspec(align(16)) struct NiMatrix3
 {
-    NiPoint3A row[3];
+    NiPoint3A m_pEntry[3];
 };
 
 struct MovementStateFollowPath
@@ -62,9 +62,9 @@ float MovementStateFollowPath::DoGetMovementSpeed() const
             velA.z = tweenedSpeedVec.z;
             void* p0b = *(void**)((uint8_t*)this - 8);
             float speed = ((IMovementState *)p0b)->DoGetMovementSpeed();
-            dirVec.x = dirMat.row[0].x * NiPoint3_UNIT_Y + dirMat.row[1].x * NiPoint3_UNIT_Y_y + dirMat.row[2].x * NiPoint3_UNIT_Y_z;
-            dirVec.y = dirMat.row[0].y * NiPoint3_UNIT_Y + dirMat.row[1].y * NiPoint3_UNIT_Y_y + dirMat.row[2].y * NiPoint3_UNIT_Y_z;
-            dirVec.z = dirMat.row[0].z * NiPoint3_UNIT_Y + dirMat.row[1].z * NiPoint3_UNIT_Y_y + dirMat.row[2].z * NiPoint3_UNIT_Y_z;
+            dirVec.x = dirMat.m_pEntry[0].x * NiPoint3_UNIT_Y + dirMat.m_pEntry[1].x * NiPoint3_UNIT_Y_y + dirMat.m_pEntry[2].x * NiPoint3_UNIT_Y_z;
+            dirVec.y = dirMat.m_pEntry[0].y * NiPoint3_UNIT_Y + dirMat.m_pEntry[1].y * NiPoint3_UNIT_Y_y + dirMat.m_pEntry[2].y * NiPoint3_UNIT_Y_z;
+            dirVec.z = dirMat.m_pEntry[0].z * NiPoint3_UNIT_Y + dirMat.m_pEntry[1].z * NiPoint3_UNIT_Y_y + dirMat.m_pEntry[2].z * NiPoint3_UNIT_Y_z;
             __m128 m0 = _mm_load_ps(&dirVec.x);
             __m128 ms = _mm_set1_ps(speed);
             __m128 mv = _mm_load_ps(&velA.x);

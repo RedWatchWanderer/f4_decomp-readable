@@ -179,21 +179,21 @@ public:
 template<class T> class NiPointer { public: T* m_pObject; };
 template<class K,class V,template<class,class> class Table> class BSTHashMap {
 public:
-    struct Entry { K key; V value; Entry* next; };
+    struct Entry { K Key; V Value; Entry* pNext; };
     char beforeCapacity[12];
-    unsigned int capacity;
+    unsigned int uiSize;
     char beforeEntries[24];
-    Entry* entries;
-    Entry* end() const { return entries ? entries + capacity : 0; }
+    Entry* pTable;
+    Entry* end() const { return pTable ? pTable + uiSize : 0; }
     struct iterator_base { ~iterator_base() throw() {} };
     class iterator : public iterator_base {
     public:
         Entry* current;
         Entry* const limit;
         iterator(Entry* start, Entry* end) : current(start), limit(end) {}
-        void advance() { do { ++current; } while (current < limit && !current->next); }
+        void advance() { do { ++current; } while (current < limit && !current->pNext); }
     };
-    static bool IsEmpty(const Entry* current, const Entry* end) { return current < end && !current->next; }
+    static bool IsEmpty(const Entry* current, const Entry* end) { return current < end && !current->pNext; }
 
 };
 typedef BSTHashMap<ObjectRefHandle, NiPointer<BSMultiBoundNode>, BSTDefaultScatterTable> MultiBoundMap;
@@ -219,9 +219,9 @@ BSMultiBoundNode* TESObjectCELL::FindParentMultiBoundNode(TESObjectREFR* apRef) 
             MultiBoundMap* map = GetMultiboundRefMap();
             MultiBoundMap::Entry* current = 0;
             MultiBoundMap::Entry* limit = 0;
-            if (map->entries) {
-                limit = map->entries + map->capacity;
-                current = map->entries;
+            if (map->pTable) {
+                limit = map->pTable + map->uiSize;
+                current = map->pTable;
                 while (MultiBoundMap::IsEmpty(current, limit)) ++current;
             }
             MultiBoundMap::iterator iter(current, limit);
@@ -229,8 +229,8 @@ BSMultiBoundNode* TESObjectCELL::FindParentMultiBoundNode(TESObjectREFR* apRef) 
             float smallest = FLT_MAX;
             while (iter.current != end) {
                 BSMultiBoundNode* node = 0;
-                if (iter.current && iter.current->value.m_pObject) {
-                    node = iter.current->value.m_pObject;
+                if (iter.current && iter.current->Value.m_pObject) {
+                    node = iter.current->Value.m_pObject;
                     node->IncRefCount();
                 }
                 iter.advance();

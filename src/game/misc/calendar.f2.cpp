@@ -68,16 +68,16 @@ void Calendar::Update(float afSeconds)
 // @f4 0x140d1db40  game/misc/Calendar.cpp:313
 namespace ns_Calendar_GetHoursPassed {
 // src: PC_PDB_2019 0x140d1db40
-struct TESGlobal { char pad[0x30]; float value; };
+struct TESGlobal { char pad[0x30]; float fValue; };
 class Calendar {
     char pad[0x28];
-    TESGlobal* pDaysPassed;
+    TESGlobal* pGameDaysPassed;
 public:
     unsigned int GetHoursPassed() const;
 };
 unsigned int Calendar::GetHoursPassed() const
 {
-    float fdays = pDaysPassed ? pDaysPassed->value : 1.0f;
+    float fdays = pGameDaysPassed ? pGameDaysPassed->fValue : 1.0f;
     return (unsigned int)floorf(fdays * 24.0f);
 }
 }   // namespace ns_Calendar_GetHoursPassed
@@ -92,8 +92,8 @@ struct BSStringT {
 
 class TESGlobal : public TESForm {
 public:
-    BSStringT sFormula;        // +0x20
-    float value;               // +0x30
+    BSStringT cFormEditorID;        // +0x20
+    float fValue;               // +0x30
 };
 
 class Calendar {
@@ -108,9 +108,9 @@ public:
     uint32_t iMidnightsPassed;    // +0x38
     float fRawDaysPassed;         // +0x3c
 
-    float GetHour() const { return pGameHour ? pGameHour->value : 12.0f; }
-    float GetDay() const { return pGameDay ? pGameDay->value : 17.0f; }
-    unsigned int GetYear() const { return pGameYear ? (unsigned int)pGameYear->value : 77; }
+    float GetHour() const { return pGameHour ? pGameHour->fValue : 12.0f; }
+    float GetDay() const { return pGameDay ? pGameDay->fValue : 17.0f; }
+    unsigned int GetYear() const { return pGameYear ? (unsigned int)pGameYear->fValue : 77; }
     void GetTimeDateString(char* apDest, unsigned int auiMax, bool) const;
 };
 
@@ -130,7 +130,7 @@ void Calendar::GetTimeDateString(char* apDest, unsigned int auiMax, bool) const
     if (!ucHour12)
         ucHour12 = 12;
     const char* pSuffix = fhour < 12.0f ? sTimeAM.uValue.str : sTimePM.uValue.str;
-    FormatTextBuffer(apDest, auiMax, "%d.%02d.2%u    %u:%02u%s", (char)pGameMonth->value, cDay, GetYear(),
+    FormatTextBuffer(apDest, auiMax, "%d.%02d.2%u    %u:%02u%s", (char)pGameMonth->fValue, cDay, GetYear(),
         ucHour12, ucMinutes, pSuffix);
 }
 }   // namespace ns_Calendar_GetTimeDateString
@@ -307,20 +307,20 @@ void Calendar_GetTimeDateStringForValue(const BSFixedString &token, float afValu
 // @f4 0x140d1e520  game/misc/Calendar.cpp:226
 struct Src {
     char pad[0x30];
-    float value;
+    float fValue;
 };
 
 struct Obj {
     char pad[0x28];
-    Src* src;
+    Src* pGameDaysPassed;
     char pad2[0xc];
-    float result;
+    float fRawDaysPassed;
     void Calendar_SetRawDaysPassed();
 };
 
 void Obj::Calendar_SetRawDaysPassed()
 {
-    result = floorf(src->value);
+    fRawDaysPassed = floorf(pGameDaysPassed->fValue);
 }
 
 // @f4 0x140d1e7c0  game/misc/Calendar.cpp:440

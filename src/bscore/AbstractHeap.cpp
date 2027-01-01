@@ -22,7 +22,7 @@ extern const char AbstractHeap_vftable;
 
 struct AbstractHeap {
     const void* vtable;
-    CRITICAL_SECTION lock;
+    CRITICAL_SECTION CriticalSectionO;
     uint64_t pName;
     uint64_t MinFreeBlockSize;
     uint32_t iPageSize;
@@ -47,7 +47,7 @@ AbstractHeap* AbstractHeap_ctor(AbstractHeap* self, uint64_t aiSize, uint64_t ai
 {
     IMemoryStore_ctor((ConstructedObject*)self);
     self->vtable = &AbstractHeap_vftable;
-    InitializeCriticalSection(&self->lock);
+    InitializeCriticalSection(&self->CriticalSectionO);
     self->iPageSize = aiPageSize;
     self->iWastedMemory = 0;
     self->iMemAllocated = 0;
@@ -85,16 +85,16 @@ uint64_t AbstractHeap_dtor(uint64_t self)
 // @f4 0x141b1e220  bscore/AbstractHeap.cpp:71
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t CriticalSectionO_CriticalSection_DebugInfo;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    void* unk30;
+    uint64_t CriticalSectionO_CriticalSection_OwningThread;
+    uint64_t CriticalSectionO_CriticalSection_LockSemaphore;
+    uint64_t CriticalSectionO_CriticalSection_SpinCount;
+    void* pName;
 };
 
 void* AbstractHeap_GetName(UnkObject* self) {
-    return self->unk30;
+    return self->pName;
 }
 
 // @f4 0x141b1e230  bscore/AbstractHeap.cpp:1056
@@ -102,7 +102,7 @@ namespace ns_AbstractHeap_GetHeapStats {
 class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
     _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
-    long lockCount, recursionCount;
+    long CriticalSection_LockCount, CriticalSection_RecursionCount;
     void* CriticalSection_OwningThread;
     void* CriticalSection_LockSemaphore;
     size_t CriticalSection_SpinCount;
@@ -111,16 +111,16 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(BSCriticalS
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(BSCriticalSection*);
 
 struct HeapStats {
-    const char* pName;
-    size_t iMemHeapSize, iCurrentSize, iMemAllocated;
+    const char* pHeapName;
+    size_t MemHeapSize, MemHeapCommitted, iMemAllocatedToBlocks;
     int iNumBlocks, iNumFreeBlocks;
-    size_t iFreeSize, iUsedSize, iMinFreeBlock, iMaxFreeBlock;
-    size_t iHeapStructSize, iFreeListBytes, iBlockTableBytes, iTotalFree;
+    size_t iMemFreeInBlocks, iMemUsedInBlocks, iSmallestFreeBlock, iLargestFreeBlock;
+    size_t iHeapOverhead, iFreeListOverhead, iBlockOverhead, iTotalFree;
 };
 struct HeapBlock {
-    size_t sizeAndFlags;
-    size_t GetSize() const { return sizeAndFlags & 0x1fffffffffffffffULL; }
-    bool Flag(unsigned bit) const { return ((sizeAndFlags >> bit) & 1) != 0; }
+    size_t uiMemSize;
+    size_t GetSize() const { return uiMemSize & 0x1fffffffffffffffULL; }
+    bool Flag(unsigned bit) const { return ((uiMemSize >> bit) & 1) != 0; }
     bool IsFree() const { return Flag(62) && !Flag(61); }
     HeapBlock* links[3];
 
@@ -155,40 +155,40 @@ public:
 // src: PC_PDB_2019 0x141b1e230
 void AbstractHeap::GetHeapStats(HeapStats* apStats, bool abFullBlockInfo) {
     HeapLockGuard guard(&CriticalSectionO);
-    apStats->pName = pName;
-    apStats->iMemHeapSize = static_cast<unsigned>(MemHeapSize);
-    apStats->iCurrentSize = static_cast<unsigned>(iCurrentSize);
-    apStats->iMemAllocated = static_cast<int>(iMemAllocated);
+    apStats->pHeapName = pName;
+    apStats->MemHeapSize = static_cast<unsigned>(MemHeapSize);
+    apStats->MemHeapCommitted = static_cast<unsigned>(iCurrentSize);
+    apStats->iMemAllocatedToBlocks = static_cast<int>(iMemAllocated);
     apStats->iNumBlocks = iNumBlocks;
     apStats->iNumFreeBlocks = iNumFreeBlocks;
-    apStats->iHeapStructSize = sizeof(*this);
-    apStats->iFreeListBytes = sizeof(SmallFreeListsA) + sizeof(LargeFreeTreeA);
-    apStats->iBlockTableBytes = iNumBlocks * static_cast<int>(sizeof(HeapBlock));
+    apStats->iHeapOverhead = sizeof(*this);
+    apStats->iFreeListOverhead = sizeof(SmallFreeListsA) + sizeof(LargeFreeTreeA);
+    apStats->iBlockOverhead = iNumBlocks * static_cast<int>(sizeof(HeapBlock));
     HeapBlock* block = pBlockHead;
-    apStats->iFreeSize = static_cast<int>(iMemAllocated - iBlockMemAllocated);
-    apStats->iUsedSize = static_cast<int>(iBlockMemAllocated);
-    apStats->iMinFreeBlock = 0xfffffff;
-    apStats->iMaxFreeBlock = 0;
+    apStats->iMemFreeInBlocks = static_cast<int>(iMemAllocated - iBlockMemAllocated);
+    apStats->iMemUsedInBlocks = static_cast<int>(iBlockMemAllocated);
+    apStats->iSmallestFreeBlock = 0xfffffff;
+    apStats->iLargestFreeBlock = 0;
     if (abFullBlockInfo) {
-        apStats->iFreeSize = 0;
-        apStats->iUsedSize = 0;
+        apStats->iMemFreeInBlocks = 0;
+        apStats->iMemUsedInBlocks = 0;
         while (block) {
             if (block->IsFree()) {
                 size_t isize = block->GetSize();
-                apStats->iFreeSize += static_cast<int>(isize + sizeof(HeapBlock));
-                if (isize < apStats->iMinFreeBlock)
-                    apStats->iMinFreeBlock = static_cast<int>(isize);
-                if (isize > apStats->iMaxFreeBlock)
-                    apStats->iMaxFreeBlock = static_cast<int>(isize);
+                apStats->iMemFreeInBlocks += static_cast<int>(isize + sizeof(HeapBlock));
+                if (isize < apStats->iSmallestFreeBlock)
+                    apStats->iSmallestFreeBlock = static_cast<int>(isize);
+                if (isize > apStats->iLargestFreeBlock)
+                    apStats->iLargestFreeBlock = static_cast<int>(isize);
             } else {
-                apStats->iUsedSize += static_cast<int>(block->GetSize() + sizeof(HeapBlock));
+                apStats->iMemUsedInBlocks += static_cast<int>(block->GetSize() + sizeof(HeapBlock));
             }
             block = block == pBlockTail ? 0 : block->GetNext();
         }
         if (!apStats->iNumFreeBlocks)
-            apStats->iMinFreeBlock = 0;
+            apStats->iSmallestFreeBlock = 0;
     }
-    apStats->iTotalFree = apStats->iMemHeapSize - apStats->iMemAllocated + apStats->iFreeSize;
+    apStats->iTotalFree = apStats->MemHeapSize - apStats->iMemAllocatedToBlocks + apStats->iMemFreeInBlocks;
 }
 }   // namespace ns_AbstractHeap_GetHeapStats
 
@@ -211,23 +211,23 @@ struct AbstractHeap {
 
 struct MemoryStats {
     void* pName;                 // 00
-    unsigned long long used;    // 08
-    unsigned long long capacity;// 10
-    unsigned long long blocks;  // 18
+    unsigned long long uiUsedSize;    // 08
+    unsigned long long uiCommittedSize;// 10
+    unsigned long long uiReservedSize;  // 18
     unsigned int uiOverhead;      // 20
     unsigned int unk24;         // 24
-    unsigned long long inUse;   // 28
+    unsigned long long uiFreeSize;   // 28
 };
 
 // src: reasoned; fills the heap statistics. Name unknown.
 void AbstractHeap_GetMemoryStats(AbstractHeap* heap, MemoryStats* apStats)
 {
     apStats->pName = heap->pName;
-    apStats->used = heap->used;
-    apStats->capacity = heap->capacity;
-    apStats->blocks = heap->blocks;
+    apStats->uiUsedSize = heap->used;
+    apStats->uiCommittedSize = heap->capacity;
+    apStats->uiReservedSize = heap->blocks;
     apStats->uiOverhead = heap->iNumBlocks * 32 + 0x2a8;
-    apStats->inUse = heap->capacity - heap->freeSize;
+    apStats->uiFreeSize = heap->capacity - heap->freeSize;
 }
 }   // namespace ns_AbstractHeap_GetMemoryStats
 
@@ -267,35 +267,35 @@ struct AllocationContext
 {
     AllocationDispatch* dispatch;
     uint8_t allocatorState[0x40];
-    size_t reserveSize;
-    size_t committedSize;
+    size_t MemHeapSize;
+    size_t iInitialSize;
     size_t alignment;
     uint8_t arenaState[0x20];
-    void* reservation;
+    void* pMemHeap;
     uint8_t trackingState[0x20];
-    uint8_t availableBins[256];
-    uint8_t occupiedBins[256];
+    uint8_t SmallFreeListsA[256];
+    uint8_t LargeFreeTreeA[256];
 };
 
 void AbstractHeap_InitHeap(AllocationContext* context)
 {
-    context->reservation = context->dispatch->reserve(context, context->reserveSize, context->alignment);
-    if (!context->reservation)
+    context->pMemHeap = context->dispatch->reserve(context, context->MemHeapSize, context->alignment);
+    if (!context->pMemHeap)
         exit(0);
 
-    memset(context->availableBins, 0, sizeof(context->availableBins));
-    memset(context->occupiedBins, 0, sizeof(context->occupiedBins));
+    memset(context->SmallFreeListsA, 0, sizeof(context->SmallFreeListsA));
+    memset(context->LargeFreeTreeA, 0, sizeof(context->LargeFreeTreeA));
 }
 
 // @f4 0x141b1e470  bscore/AbstractHeap.cpp:111
 namespace ns_AbstractHeap_DeleteHeap {
 extern "C" void HeapBlockFreeHead_TreeRemove(void* node);
 
-struct Node {
-    uint64_t flags;
+struct HeapBlock {
+    uint64_t uiMemSize;
     uint8_t unk08[8];
-    Node* prev;
-    Node* next;
+    HeapBlock* FreeOrUsed; // here a list link: prev
+    HeapBlock* pNextFree;
 };
 
 struct AbstractHeap {
@@ -304,8 +304,8 @@ struct AbstractHeap {
     uint8_t unk80[0x20];
     uint32_t iNumFreeBlocks;
     uint8_t unk_a4[4];
-    Node* buckets_a8[0x20];
-    Node* buckets_1a8[0x20];
+    HeapBlock* SmallFreeListsA[0x20];
+    HeapBlock* LargeFreeTreeA[0x20];
 };
 
 extern "C" void AbstractHeap_DeleteHeap(AbstractHeap* self)
@@ -313,64 +313,64 @@ extern "C" void AbstractHeap_DeleteHeap(AbstractHeap* self)
     const uint64_t mask = 0x1fffffffffffffffULL;
     const uint64_t clearMask = 0xbfffffffffffffffULL;
 
-    Node** bucket = self->buckets_a8;
+    HeapBlock** bucket = self->SmallFreeListsA;
     for (uint32_t i = 0; i < 0x20; ++i) {
-        Node* node = *bucket;
+        HeapBlock* node = *bucket;
         while (node != nullptr) {
-            uint64_t v = (node->flags & mask) + 0xf;
+            uint64_t v = (node->uiMemSize & mask) + 0xf;
             v >>= 4;
             uint64_t idx = v > 1 ? v : 1;
             --idx;
             if (idx < 0x20) {
-                if (self->buckets_a8[idx] == node) {
-                    self->buckets_a8[idx] = node->next;
+                if (self->SmallFreeListsA[idx] == node) {
+                    self->SmallFreeListsA[idx] = node->pNextFree;
                 }
-                Node* prev = node->prev;
-                Node* next = node->next;
+                HeapBlock* prev = node->FreeOrUsed;
+                HeapBlock* next = node->pNextFree;
                 if (prev != nullptr) {
-                    prev->next = next;
+                    prev->pNextFree = next;
                 }
                 if (next != nullptr) {
-                    next->prev = prev;
+                    next->FreeOrUsed = prev;
                 }
-                node->prev = nullptr;
-                node->next = nullptr;
+                node->FreeOrUsed = nullptr;
+                node->pNextFree = nullptr;
             } else {
                 HeapBlockFreeHead_TreeRemove(node);
             }
-            node->flags &= clearMask;
+            node->uiMemSize &= clearMask;
             --self->iNumFreeBlocks;
             node = *bucket;
         }
         ++bucket;
     }
 
-    Node** bucket2 = self->buckets_1a8;
+    HeapBlock** bucket2 = self->LargeFreeTreeA;
     for (uint32_t i = 0; i < 0x20; ++i) {
-        Node* node = *bucket2;
+        HeapBlock* node = *bucket2;
         while (node != nullptr) {
-            uint64_t v = (node->flags & mask) + 0xf;
+            uint64_t v = (node->uiMemSize & mask) + 0xf;
             v >>= 4;
             uint64_t idx = v > 1 ? v : 1;
             --idx;
             if (idx < 0x20) {
-                if (self->buckets_a8[idx] == node) {
-                    self->buckets_a8[idx] = node->next;
+                if (self->SmallFreeListsA[idx] == node) {
+                    self->SmallFreeListsA[idx] = node->pNextFree;
                 }
-                Node* prev = node->prev;
-                Node* next = node->next;
+                HeapBlock* prev = node->FreeOrUsed;
+                HeapBlock* next = node->pNextFree;
                 if (prev != nullptr) {
-                    prev->next = next;
+                    prev->pNextFree = next;
                 }
                 if (next != nullptr) {
-                    next->prev = prev;
+                    next->FreeOrUsed = prev;
                 }
-                node->prev = nullptr;
-                node->next = nullptr;
+                node->FreeOrUsed = nullptr;
+                node->pNextFree = nullptr;
             } else {
                 HeapBlockFreeHead_TreeRemove(node);
             }
-            node->flags &= clearMask;
+            node->uiMemSize &= clearMask;
             --self->iNumFreeBlocks;
             node = *bucket2;
         }
@@ -554,13 +554,13 @@ void AbstractHeap_TryAndDefragment(__int64 obj, __int64 obj2)
 namespace ns_AbstractHeap_CleanEnd {
 class HeapBlock {
 public:
-    unsigned __int64 GetSize() const { return uiHeader & 0x1fffffffffffffffull; }
-    bool IsFree() const { return (uiHeader >> 62) & 1; }
+    unsigned __int64 GetSize() const { return uiMemSize & 0x1fffffffffffffffull; }
+    bool IsFree() const { return (uiMemSize >> 62) & 1; }
 
-    unsigned __int64 uiHeader;
-    HeapBlock* pPrev;
-    HeapBlock* pNext;
-    HeapBlock* pUnk18;
+    unsigned __int64 uiMemSize;
+    HeapBlock* pPrevious;
+    HeapBlock* FreeOrUsed;
+    HeapBlock* pNextFree;
 };
 
 
@@ -624,7 +624,7 @@ void AbstractHeap::CleanEnd()
             pBlockHead = 0;
             break;
         }
-        ptail = ptail->pPrev;
+        ptail = ptail->pPrevious;
     }
     pBlockTail = ptail;
     iMemAllocated = pmem - pMemHeap;
@@ -732,7 +732,7 @@ struct AbstractHeap {
     uint8_t unk00[0xa0];
     uint32_t iNumFreeBlocks;
     uint8_t unk_a4[4];
-    void* buckets[0x20];
+    void* SmallFreeListsA[0x20];
 };
 
 struct HeapBlock {
@@ -753,8 +753,8 @@ extern "C" void AbstractHeap_RemoveBlockFromFreeList(AbstractHeap* self, HeapBlo
     }
     --rcx;
     if (rcx < 0x20) {
-        if (self->buckets[rcx] == apBlock) {
-            self->buckets[rcx] = apBlock->pNextFree;
+        if (self->SmallFreeListsA[rcx] == apBlock) {
+            self->SmallFreeListsA[rcx] = apBlock->pNextFree;
         }
         HeapBlock* prev = apBlock->FreeOrUsed;
         HeapBlock* next = apBlock->pNextFree;
@@ -837,7 +837,7 @@ struct AbstractHeap;
 struct AbstractHeap
 {
     void* m0; // +0x0
-    unsigned char m8; // +0x8
+    unsigned char CriticalSectionO[0x28]; // +0x8
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -851,7 +851,7 @@ void* IMemoryHeap_dtor(void*);
 void* AbstractHeap_scalar_deleting_dtor(AbstractHeap* apArg1, int apArg2)
 {
     apArg1->m0 = AbstractHeap_vftable;
-    DeleteCriticalSection(&apArg1->m8);
+    DeleteCriticalSection(apArg1->CriticalSectionO);
     IMemoryHeap_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

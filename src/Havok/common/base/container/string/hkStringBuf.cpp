@@ -99,7 +99,7 @@ struct hkStringBuf
     void* m_string_m_data; // +0x0
     int m_string_m_size; // +0x8
     unsigned int m_string_m_capacityAndFlags; // +0xc
-    unsigned char m10; // +0x10
+    unsigned char m_string_m_storage[0x80]; // +0x10
 };
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
@@ -110,7 +110,7 @@ hkStringBuf* hkStringBuf_ctor_int(hkStringBuf* apArg1, void* b, int apArg3)
 {
     int tmp;
     apArg1->m_string_m_size = 0;
-    apArg1->m_string_m_data = &apArg1->m10;
+    apArg1->m_string_m_data = apArg1->m_string_m_storage;
     apArg1->m_string_m_capacityAndFlags = 0x80000080;
     if ((apArg3 + 1) > 0x80)
     {
@@ -127,8 +127,8 @@ hkStringBuf* hkStringBuf_ctor_int(hkStringBuf* apArg1, void* b, int apArg3)
 namespace ns_hkStringBuf_ctor {
 struct StringSource
 {
-    char* data;
-    int length;
+    char* m_string_m_data;
+    int m_string_m_size;
 };
 
 struct hkStringBuf
@@ -154,7 +154,7 @@ hkStringBuf* hkStringBuf_ctor(hkStringBuf* dest, StringSource* s)
     dest->m_string_m_size = 0;
     dest->m_string_m_capacityAndFlags = 0x80000080;
 
-    int length = s->length;
+    int length = s->m_string_m_size;
     if (length > 0x80)
     {
         int requested = length;
@@ -162,9 +162,9 @@ hkStringBuf* hkStringBuf_ctor(hkStringBuf* dest, StringSource* s)
         dest->m_string_m_capacityAndFlags = requested;
     }
 
-    int count = s->length;
+    int count = s->m_string_m_size;
     dest->m_string_m_size = count;
-    char* src = s->data;
+    char* src = s->m_string_m_data;
     char* dst = dest->m_string_m_data;
     for (int i = 0; i < count; ++i)
         dst[i] = src[i];
@@ -227,31 +227,31 @@ void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 extern uint8_t hkContainerTempAllocator_s_alloc;
 
-struct Object {
-    uint8_t* buffer;
-    uint32_t field08;
-    int32_t flags;
+struct hkStringBuf {
+    uint8_t* m_string_m_data;
+    uint32_t m_string_m_size;
+    int32_t m_string_m_capacityAndFlags;
 };
 
-Object* hkStringBuf_operator_assign_char(Object* object, void* s)
+hkStringBuf* hkStringBuf_operator_assign_char(hkStringBuf* object, void* s)
 {
     if (s != 0)
     {
         uint32_t index = hkString_strLen(s);
         hkStringBuf_setLength((String*)object, index);
-        hkString_memCpy((char*)object->buffer, s, index);
+        hkString_memCpy((char*)object->m_string_m_data, s, index);
     }
     else
     {
-        int32_t state = object->flags & 0x3fffffff;
+        int32_t state = object->m_string_m_capacityAndFlags & 0x3fffffff;
         if (state < 1)
         {
             int32_t count = state * 2;
             uint32_t result;
             hkArrayUtil_reserve((HashSlot*)&result, (void*)&hkContainerTempAllocator_s_alloc, (HashTable*)object, count > 1 ? count : 1, 1);
         }
-        (&object->field08)[0] = 1;
-        *object->buffer = 0;
+        (&object->m_string_m_size)[0] = 1;
+        *object->m_string_m_data = 0;
     }
     return object;
 }
@@ -259,16 +259,16 @@ Object* hkStringBuf_operator_assign_char(Object* object, void* s)
 
 // @f4 0x14175bc20  Havok/common/base/container/string/hkStringBuf.cpp:95
 struct ByteBuffer {
-    uint8_t* data;
-    int32_t count;
+    uint8_t* m_string_m_data;
+    int32_t m_string_m_size;
 };
 
 int32_t hkStringBuf_indexOf(ByteBuffer* buffer, uint8_t value, int32_t start, int32_t end)
 {
-    int32_t last = buffer->count - 1;
+    int32_t last = buffer->m_string_m_size - 1;
     int32_t limit = end < last ? end : last;
     for (int32_t i = start; i < limit; ++i) {
-        if (buffer->data[i] == value)
+        if (buffer->m_string_m_data[i] == value)
             return i;
     }
     return -1;
@@ -754,18 +754,18 @@ extern uint8_t hkContainerTempAllocator_s_alloc;
 uint32_t hkString_strLen(const void* key);
 void hkArrayBase_char_insertAt(void* self, const void* table, uint32_t index, const void* key, uint32_t hint);
 
-struct Context
+struct hkStringBuf
 {
-    void* unk00;
-    uint32_t count;
+    void* m_string_m_data;
+    uint32_t m_string_m_size;
 };
 
-void* hkStringBuf_operator_add_assign(Context* self, const void* other)
+void* hkStringBuf_operator_add_assign(hkStringBuf* self, const void* other)
 {
     if (other != 0)
     {
         uint32_t hint = hkString_strLen(other);
-        hkArrayBase_char_insertAt(self, &hkContainerTempAllocator_s_alloc, self->count - 1, other, hint);
+        hkArrayBase_char_insertAt(self, &hkContainerTempAllocator_s_alloc, self->m_string_m_size - 1, other, hint);
     }
     return self;
 }
@@ -1114,15 +1114,15 @@ hkBool32 hkStringBuf::replace(char from, char to, ReplaceType rt)
 
 // @f4 0x14175d180  Havok/common/base/container/string/hkStringBuf.cpp:652
 struct AsciiString {
-    char* data;
-    int32_t length;
+    char* m_string_m_data;
+    int32_t m_string_m_size;
 };
 
 void hkStringBuf_lowerCase(AsciiString* str)
 {
-    for (int32_t i = 0; i < str->length - 1; ++i)
+    for (int32_t i = 0; i < str->m_string_m_size - 1; ++i)
     {
-        char* data = str->data;
+        char* data = str->m_string_m_data;
         char c = data[i];
         data[i] = (c >= 'A' && c <= 'Z') ? c + 0x20 : c;
     }
@@ -1266,42 +1266,42 @@ template void hkArrayUtil::destruct<char const*>(char const** t, int n, hkTrait:
 
 // @f4 0x14175d330  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_char_hkContainerTempAllocator_ctor {
-struct Object;
+struct hkArray_char_ptr_hkContainerTempAllocator;
 
-struct Object
+struct hkArray_char_ptr_hkContainerTempAllocator
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
-Object* hkArray_char_hkContainerTempAllocator_ctor(Object* apArg1)
+hkArray_char_ptr_hkContainerTempAllocator* hkArray_char_hkContainerTempAllocator_ctor(hkArray_char_ptr_hkContainerTempAllocator* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArray_char_hkContainerTempAllocator_ctor
 
 // @f4 0x14175d350  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_char_ctor {
-struct Object;
+struct hkArrayBase_char_ptr;
 
-struct Object
+struct hkArrayBase_char_ptr
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
 };
 
 
-Object* hkArrayBase_char_ctor(Object* apArg1)
+hkArrayBase_char_ptr* hkArrayBase_char_ctor(hkArrayBase_char_ptr* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     return apArg1;
 }
 }   // namespace ns_hkArrayBase_char_ctor

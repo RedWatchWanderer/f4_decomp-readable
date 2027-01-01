@@ -399,10 +399,10 @@ public:
 };
 class CameraZoomHandler : public BSInputEventUser {
 public:
-    CameraZoomHandler() : fZoomDelta(0.0f), pCamera(0) {}
+    CameraZoomHandler() : fDisablePipboyOnZoomTimer(0.0f), spInputLayer(0) {}
     virtual ~CameraZoomHandler();
-    float fZoomDelta;
-    BSInputEnableLayer* pCamera;
+    float fDisablePipboyOnZoomTimer;
+    BSInputEnableLayer* spInputLayer;
 };
 
 template <class T>

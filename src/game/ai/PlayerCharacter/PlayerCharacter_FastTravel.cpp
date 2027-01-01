@@ -269,13 +269,13 @@ struct CombatGroups {
   unsigned short capacity, count;
 };
 struct KeywordFilter {
-  BGSKeyword **keyword;
-  PlayerCharacter *player;
+  BGSKeyword **premoveKeyword;
+  PlayerCharacter *__this;
 };
 extern void BSTArray_ForEach_lambda_247a5d98(EffectList *, KeywordFilter *);
 struct MoveToSafePoint {};
 struct ActorVisit {
-  const MoveToSafePoint *visitor;
+  const MoveToSafePoint *arFunctor;
 };
 extern void BSTArray_ForEach_lambda_5f30213e(BSTArray<ActorHandle, BSTArrayHeapAllocator> *, const ActorVisit &);
 extern unsigned CombatGroup_ForEachMemberT_lambda_620b808c(CombatGroup *, void *, void *);

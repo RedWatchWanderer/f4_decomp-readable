@@ -105,11 +105,11 @@ public:
   CloneMap cloneMap;
   void *pad2;
   ProcessedMap processMap;
-  unsigned copyType;
-  unsigned char appendChar;
-  NiPoint3 scale;
-  NiCloningProcess() throw() : copyType(NiObjectNET_ms_eCopyType), appendChar(NiObjectNET_ms_cAppendCharacter) {
-    scale = NiPoint3_UNIT_ALL;
+  unsigned m_eCopyType;
+  unsigned char m_cAppendChar;
+  NiPoint3 Scale;
+  NiCloningProcess() throw() : m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter) {
+    Scale = NiPoint3_UNIT_ALL;
   }
 };
 
@@ -464,7 +464,7 @@ public:
 };
 
 // A group of debris pieces drawn together.  src: PC_PDB_2019 (NVFlex::DebrisInstanceGroup layout)
-class Unknown_Group : public Unknown_DataOwner {
+class NVFlex_DebrisInstanceGroup : public Unknown_DataOwner {
 public:
     // The owner part is 16-byte aligned (384 bytes), so this starts at 0x180.
     __declspec(align(16)) NiAVObject* m_visibleInstances;
@@ -474,18 +474,18 @@ public:
 
 // A lambda of the group: collects the debris data of every node the filter accepts.
 struct Unknown_Lambda {
-    Unknown_Group* group;
-    const std::function<bool(Unknown_Node&)>* filter;
+    NVFlex_DebrisInstanceGroup* __this;
+    const std::function<bool(Unknown_Node&)>* isVisible;
 
     void DebrisInstanceGroup_lambda_2f6d6b02_operator_call(Unknown_DebrisArray& instances) const;
 };
 
 void Unknown_Lambda::DebrisInstanceGroup_lambda_2f6d6b02_operator_call(Unknown_DebrisArray& instances) const
 {
-    for (auto& node : group->m_instanceNodes) {
+    for (auto& node : __this->m_instanceNodes) {
         Unknown_Ptr held(node);
         if (held.object) {
-            if ((*filter)(*held.object)) {
+            if ((*isVisible)(*held.object)) {
                 instances.Add(held.object->m_data);
             }
         }

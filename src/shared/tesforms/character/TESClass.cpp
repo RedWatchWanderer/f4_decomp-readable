@@ -34,7 +34,7 @@ public:
     virtual void InitializeForm() = 0;
 protected:
     unsigned char formState[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
     unsigned char formTail[5];
 };
 
@@ -67,7 +67,7 @@ public:
     TESTexture() throw() { TESTexture_ctor(this); }
     virtual void InitializeTexture() = 0;
 private:
-    void* texture;
+    void* TextureName;
 };
 
 class __declspec(novtable) BGSPropertySheet {
@@ -92,7 +92,7 @@ public:
 TESClass::TESClass() throw()
 {
     enum { kClassFormType = 0xd };
-    formType = kClassFormType;
+    cFormType = kClassFormType;
     TESClass_InitializeData(this);
 }
 }   // namespace ns_TESClass_ctor
@@ -153,11 +153,11 @@ extern SettingT<GameSettingCollection> fBleedoutDefault;
 class ActorValueInfo : public TESForm {
 public:
     uint64_t avFields[41];
-    uint32_t avUnk360;
-    uint32_t flags;
+    uint32_t iOldActorValue;
+    uint32_t uFlags;
     uint32_t eAVType;
 
-    bool QBit1() const { return (flags >> 1) & 1; }
+    bool QBit1() const { return (uFlags >> 1) & 1; }
 };
 
 class BGSPropertySheet {
@@ -269,9 +269,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -423,9 +423,9 @@ public:
 // The 0x24-byte DATA of older plugins.  src: reasoned name
 struct TESClassOldData
 {
-    uint32_t m_unk00;           // 00
+    uint32_t iServiceFlags;           // 00
     uint8_t pad04[0x18 - 0x04];
-    float m_bleedoutDefault;    // 18
+    float fBleedoutDefault;    // 18
     uint8_t pad1c[0x24 - 0x1c];
 };
 
@@ -452,9 +452,9 @@ bool TESClass::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -481,11 +481,11 @@ bool TESClass::Load(TESFile* apFile)
             static_cast<BGSPropertySheet*>(this)->Load(apFile);
             break;
         case CHUNK_DATA:
-            if (apFile->m_chunkSize == sizeof(TESClassOldData)) {
+            if (apFile->m_actualChunkSize == sizeof(TESClassOldData)) {
                 TESClassOldData olddata;
                 apFile->GetChunkData(&olddata, sizeof(olddata));
-                m_data.iServiceFlags = olddata.m_unk00;
-                m_data.fBleedoutDefault = olddata.m_bleedoutDefault;
+                m_data.iServiceFlags = olddata.iServiceFlags;
+                m_data.fBleedoutDefault = olddata.fBleedoutDefault;
             } else {
                 apFile->GetChunkData(&m_data, sizeof(m_data));
             }
@@ -565,14 +565,14 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 __this;
 };
 
 void BGSPropertySheet_SetPropertyValue(unsigned __int64, unsigned __int64, float);
 
 unsigned int TESClass_lambda_3a4ecca3_operator_call(Object* apThis, unsigned __int64 arInfo)
 {
-	BGSPropertySheet_SetPropertyValue(apThis->u0 + 0x58, arInfo, 0.0f);
+	BGSPropertySheet_SetPropertyValue(apThis->__this + 0x58, arInfo, 0.0f);
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESClass_lambda_3a4ecca3_operator_call
@@ -624,8 +624,8 @@ extern "C" void BGSPropertySheet_SetPropertyValue(void* a1, void* a2, float a3);
 
 // The owner.  src: reasoned name
 struct Owner {
-    void* m_pField0;   // +0x00
-    void* m_pField8;   // +0x08
+    void* aeType;   // +0x00
+    void* arFunctor;   // +0x08
 };
 
 // The target.  src: reasoned name
@@ -640,14 +640,14 @@ int TESClass_lambda_9f8e891c_operator_call(Owner* self, Target* apForm)
 {
     if (apForm)
     {
-        int kind = *(int*)self->m_pField0;
+        int kind = *(int*)self->aeType;
         if (kind == 0xa || apForm->m_uField170 == kind)
         {
             uint32_t v = apForm->m_uField16c;
             uint8_t bit = (uint8_t)(v >> 1) & 1;
             if (!bit)
             {
-                void* p = *(void**)self->m_pField8;
+                void* p = *(void**)self->arFunctor;
                 BGSPropertySheet_SetPropertyValue((char*)p + 0x58, apForm, 0.0f);
             }
         }
@@ -658,55 +658,55 @@ int TESClass_lambda_9f8e891c_operator_call(Owner* self, Target* apForm)
 
 // @f4 0x1405a3790  shared/ai/ActorValue.h:330
 namespace ns_ActorValue_ForEachActorValue_lambda_3a4ecca3 {
-struct AVItem
+struct ActorValueInfo
 {
     unsigned char pad000[0x16c]; // 0x000
-    unsigned int flags;          // 0x16c
-    unsigned int type;           // 0x170
+    unsigned int uFlags;          // 0x16c
+    unsigned int eAVType;           // 0x170
 
     bool IsDisabled() const
     {
-        return ((flags >> 1) & 1) != 0;
+        return ((uFlags >> 1) & 1) != 0;
     }
 };
 
-struct AVItemArray
+struct BSTArray_ActorValueInfo_ptr
 {
-    AVItem** data;               // 0x00
+    ActorValueInfo** pBuffer;               // 0x00
     unsigned char pad08[8];      // 0x08
-    unsigned int size;           // 0x10
+    unsigned int iSize;           // 0x10
 
     bool empty() const
     {
-        return size == 0;
+        return iSize == 0;
     }
 
-    AVItem** begin() const
+    ActorValueInfo** begin() const
     {
-        return empty() ? 0 : data;
+        return empty() ? 0 : pBuffer;
     }
 
-    AVItem** end() const
+    ActorValueInfo** end() const
     {
-        return empty() ? 0 : data + size;
+        return empty() ? 0 : pBuffer + iSize;
     }
 };
 
-struct AVList
+struct ActorValue
 {
     unsigned char pad000[0x438]; // 0x000
-    AVItemArray values;          // 0x438
+    BSTArray_ActorValueInfo_ptr ConditionActorValuesA;          // 0x438
 };
 
 struct DataHandler
 {
     unsigned char pad000[0x998]; // 0x000
-    AVItemArray values;          // 0x998
+    BSTArray_ActorValueInfo_ptr values;          // 0x998
 };
 
 struct Functor
 {
-    void* sheetOwner;            // 0x00
+    void* __this;            // 0x00
 };
 
 struct SheetOwner
@@ -717,38 +717,38 @@ struct SheetOwner
 
 extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-AVList* BSTSingletonImplicit_ActorValue_QInstance();
-void BGSPropertySheet_SetPropertyValue(void* sheet, AVItem* item, double value);
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
+void BGSPropertySheet_SetPropertyValue(void* sheet, ActorValueInfo* item, double value);
 
 void ActorValue_ForEachActorValue_lambda_3a4ecca3(const Functor& arFunctor, int aeType)
 {
     if (aeType == 5)
     {
-        AVList* list = BSTSingletonImplicit_ActorValue_QInstance();
-        AVItem** first = list->values.begin();
-        AVItem** last = list->values.end();
+        ActorValue* list = BSTSingletonImplicit_ActorValue_QInstance();
+        ActorValueInfo** first = list->ConditionActorValuesA.begin();
+        ActorValueInfo** last = list->ConditionActorValuesA.end();
         for (; first != last; ++first)
         {
-            AVItem* item = *first;
+            ActorValueInfo* item = *first;
             if (item)
-                BGSPropertySheet_SetPropertyValue(&((SheetOwner*)arFunctor.sheetOwner)->sheet, item, 0.0);
+                BGSPropertySheet_SetPropertyValue(&((SheetOwner*)arFunctor.__this)->sheet, item, 0.0);
         }
     }
     else
     {
         DataHandler* handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-        AVItem** first = handler->values.begin();
-        AVItem** last = handler->values.end();
+        ActorValueInfo** first = handler->values.begin();
+        ActorValueInfo** last = handler->values.end();
         for (; first != last; ++first)
         {
-            AVItem* item = *first;
+            ActorValueInfo* item = *first;
             if (!item)
                 continue;
-            if (aeType != 10 && item->type != (unsigned int)aeType)
+            if (aeType != 10 && item->eAVType != (unsigned int)aeType)
                 continue;
             if (item->IsDisabled())
                 continue;
-            BGSPropertySheet_SetPropertyValue(&((SheetOwner*)arFunctor.sheetOwner)->sheet, item, 0.0);
+            BGSPropertySheet_SetPropertyValue(&((SheetOwner*)arFunctor.__this)->sheet, item, 0.0);
         }
     }
 }
@@ -768,19 +768,19 @@ struct Object6 {
 };
 
 struct Lambda {
-    int32_t* m0;
-    Object6** m8;
+    int32_t* aeType;
+    Object6** arFunctor;
 };
 
-class FormArray {
+class BSTArray_TESForm_ptr {
 public:
-    bool empty() const { return count == 0; }
-    TESForm** begin() const { return empty() ? 0 : entries; }
-    TESForm** end() const { return empty() ? 0 : entries + count; }
+    bool empty() const { return iSize == 0; }
+    TESForm** begin() const { return empty() ? 0 : pBuffer; }
+    TESForm** end() const { return empty() ? 0 : pBuffer + iSize; }
 
-    TESForm** entries;
+    TESForm** pBuffer;
     void* pad08;
-    uint32_t count;
+    uint32_t iSize;
     uint32_t pad14;
 };
 
@@ -789,7 +789,7 @@ public:
     void ForEachFormOfType(int aeType, Lambda& arFunc);
 
     uint8_t pad[0x68];
-    FormArray pFormArrayA[159];
+    BSTArray_TESForm_ptr pFormArrayA[159];
 };
 
 void BGSPropertySheet_SetPropertyValue(void*, void*, float);
@@ -800,12 +800,12 @@ void TESDataHandler::ForEachFormOfType(int aeType, Lambda& arFunc)
     {
         if (pform != 0)
         {
-            int type = *arFunc.m0;
+            int type = *arFunc.aeType;
             if (type == 0xa || pform->m170 == type)
             {
                 if ((((uint8_t)(pform->m16c >> 1) & 1)) == 0)
                 {
-                    BGSPropertySheet_SetPropertyValue(&(*arFunc.m8)->m58, pform, 0.0f);
+                    BGSPropertySheet_SetPropertyValue(&(*arFunc.arFunctor)->m58, pform, 0.0f);
                 }
             }
         }
@@ -978,13 +978,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESClass, kCLAS>*)
 
 // @f4 0x1405a3bc0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESClass_13_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESClass_13 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESClass_13_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESClass_13_GetFormName(ConcreteFormFactory_TESClass_13* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESClass_13_GetFormName
 
@@ -1011,13 +1011,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const TESClassObjectFactory*)
 
 // @f4 0x1405a3be0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESClass_13_49_5_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESClass_13_49_5 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESClass_13_49_5_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESClass_13_49_5_GetObjectName(ConcreteObjectFormFactory_TESClass_13_49_5* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESClass_13_49_5_GetObjectName
 

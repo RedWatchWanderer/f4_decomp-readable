@@ -97,11 +97,11 @@ public:
 
 class NiUpdateData {
 public:
-    float time;
-    NiCamera* camera;
+    float fTime;
+    NiCamera* pCamera;
     void* context;
-    unsigned int flags;
-    NiUpdateData() : time(0.0f), camera(0), context(0), flags(0) {}
+    unsigned int FadeNodeDepth;
+    NiUpdateData() : fTime(0.0f), pCamera(0), context(0), FadeNodeDepth(0) {}
 };
 
 class BSGeometry;
@@ -192,52 +192,52 @@ struct _Container_base0
     __declspec(dllimport) void _Orphan_all();
 };
 } // namespace std
-struct FloatVector : std::_Container_base0
+struct std_vector_float : std::_Container_base0
 {
     typedef const float* const_iterator;
-    float* first;
-    float* finish;
-    float* limit;
+    float* _Myfirst;
+    float* _Mylast;
+    float* _Myend;
 
-    FloatVector() : first(0), finish(0), limit(0)
+    std_vector_float() : _Myfirst(0), _Mylast(0), _Myend(0)
     {
     }
-    ~FloatVector()
+    ~std_vector_float()
     {
-        if (first)
+        if (_Myfirst)
         {
             _Orphan_all();
-            float* storage = first;
+            float* storage = _Myfirst;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
-            first = 0;
-            finish = 0;
-            limit = 0;
+            _Myfirst = 0;
+            _Mylast = 0;
+            _Myend = 0;
         }
     }
     const float* begin() const
     {
-        return first;
+        return _Myfirst;
     }
     const float* end() const
     {
-        return finish;
+        return _Mylast;
     }
     size_t size() const
     {
-        return finish - first;
+        return _Mylast - _Myfirst;
     }
     float* data()
     {
-        return first;
+        return _Myfirst;
     }
     const float* data() const
     {
-        return first;
+        return _Myfirst;
     }
 };
-void std_vector_float_std_allocator_float_resize(FloatVector*, size_t);
+void std_vector_float_std_allocator_float_resize(std_vector_float*, size_t);
 
 struct FaceMemoryScope
 {
@@ -254,7 +254,7 @@ struct FaceMemoryScope
 
 struct FaceMatrix
 {
-    FloatVector data;
+    std_vector_float data;
     unsigned rows, cols;
 
     FaceMatrix(unsigned r, unsigned c) : rows(r), cols(c)
@@ -280,7 +280,7 @@ struct FaceMatrix
         FaceMatrix sum(lhs.rows, lhs.cols);
         float* out = sum.data.data();
         const float* addend = rhs.data.data();
-        for (FloatVector::const_iterator it = lhs.data.begin(); it != lhs.data.end(); ++it)
+        for (std_vector_float::const_iterator it = lhs.data.begin(); it != lhs.data.end(); ++it)
             *out++ = *it + *addend++;
         return sum;
     }
@@ -306,7 +306,7 @@ struct FaceMatrix
         std_vector_float_std_allocator_float_resize(&data, r * c);
     }
 };
-static_assert(sizeof(FloatVector) == 24 && sizeof(FaceMatrix) == 32, "matrix layout");
+static_assert(sizeof(std_vector_float) == 24 && sizeof(FaceMatrix) == 32, "matrix layout");
 FaceMatrix operator*(float scale, const FaceMatrix& matrix)
 {
     FaceMatrix result(matrix.rows, matrix.cols);
@@ -576,10 +576,10 @@ extern const NiPoint3 NiPoint3_ZERO; // Zero translation.
 
 class NiUpdateData {
 public:
-    NiUpdateData() : time(0.0f), context(nullptr), state(0), updateState(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(nullptr), state(0), FadeNodeDepth(0) {}
 
-    float time;
-    NiCamera* context;
+    float fTime;
+    NiCamera* pCamera;
     union {
         uint64_t state;
         struct {
@@ -587,7 +587,7 @@ public:
             unsigned int geometryCount;
         } traversal;
     };
-    unsigned int updateState;
+    unsigned int FadeNodeDepth;
 };
 
 namespace BSGraphics {
@@ -652,22 +652,22 @@ public:
 
     const SceneObjectDispatch* dispatch;
     char namedObjectAndLocalRotation[0x58];
-    NiPoint3 localTranslation;
+    NiPoint3 m_kLocal_m_Translate;
     char localScaleAndSceneState[0xb4];
 };
 
-struct SceneChildArray {
+struct NiTObjectArray_NiPointer_NiAVObject {
     const void* dispatch;
-    NiAVObject** data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t count;
-    uint16_t growth;
+    NiAVObject** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 };
 
 class BSFaceGenNiNode : public NiAVObject {
 public:
-    SceneChildArray children;
+    NiTObjectArray_NiPointer_NiAVObject m_kChildren;
 };
 
 class BSGeometry : public NiAVObject {
@@ -675,19 +675,19 @@ public:
     void SetSkinInstance(BSSkin::Instance* skin);
     uint64_t GetVertexDesc() const;
 
-    NiBound modelBound;
+    NiBound kModelBound;
     const void* effectProperty;
     BSShaderProperty* shaderProperty;
-    BSSkin::Instance* skinInstance;
-    BSGraphics::TriShape* rendererData;
-    uint64_t vertexDesc;
+    BSSkin::Instance* spSkinInstance;
+    BSGraphics::TriShape* pRendererData;
+    uint64_t uiVertexDesc;
 };
 
 class BSDynamicTriShape : public BSGeometry {
 public:
     uint32_t triangleCount;
     char shapeData[8];
-    uint16_t vertexCount;
+    uint16_t VertexCount;
 };
 
 void BSGeometry_SetRendererData(BSGeometry* geometry, BSGraphics::TriShape* data); // Sets renderer data and synchronizes its descriptor.
@@ -699,8 +699,8 @@ namespace BSFaceGenUtils {
 void RemoveSkinInstances(BSFaceGenNiNode* faceNode)
 {
     const uint64_t skinnedVertexFlag = UINT64_C(1) << 50;
-    for (unsigned int index = 0; index < faceNode->children.size; ++index) {
-        NiAVObject* pchild = faceNode->children.data[index];
+    for (unsigned int index = 0; index < faceNode->m_kChildren.m_usSize; ++index) {
+        NiAVObject* pchild = faceNode->m_kChildren.m_pBase[index];
         if (!pchild) {
             continue;
         }
@@ -709,11 +709,11 @@ void RemoveSkinInstances(BSFaceGenNiNode* faceNode)
             continue;
         }
 
-        if (geometry->skinInstance) {
+        if (geometry->spSkinInstance) {
             geometry->SetSkinInstance(nullptr);
             geometry->shaderProperty->SetFlag(BSShaderProperty::kSkinned, false);
 
-            const BSGraphics::TriShape* oldData = geometry->rendererData;
+            const BSGraphics::TriShape* oldData = geometry->pRendererData;
             BSGraphics::TriShape* newData = new BSGraphics::TriShape(*oldData);
             BSGraphics_gRenderer.IncRef(newData->indexBuffer);
             BSGraphics_gRenderer.IncRef(newData->vertexBuffer);
@@ -724,16 +724,16 @@ void RemoveSkinInstances(BSFaceGenNiNode* faceNode)
 
         if (BSDynamicTriShape* shape = geometry->AsDynamicTriShape()) {
             const uint16_t* vertices = static_cast<const uint16_t*>(BSDynamicTriShape_LockDynamicDataForRead(shape));
-            const unsigned int stride = static_cast<unsigned int>(shape->vertexDesc >> 2) & 0x3c;
-            MemoryManager::AutoScrapBuffer scratch(sizeof(NiPoint3) * shape->vertexCount, 8);
+            const unsigned int stride = static_cast<unsigned int>(shape->uiVertexDesc >> 2) & 0x3c;
+            MemoryManager::AutoScrapBuffer scratch(sizeof(NiPoint3) * shape->VertexCount, 8);
             NiPoint3* points = static_cast<NiPoint3*>(scratch.buffer);
-            BSGraphics::Utility::ConvertHALFToNiPoint3Stream(vertices, points, shape->vertexCount, stride);
-            shape->modelBound.ComputeFromData(shape->vertexCount, points);
+            BSGraphics::Utility::ConvertHALFToNiPoint3Stream(vertices, points, shape->VertexCount, stride);
+            shape->kModelBound.ComputeFromData(shape->VertexCount, points);
         }
 
-        geometry->localTranslation.x = NiPoint3_ZERO.x;
-        geometry->localTranslation.y = NiPoint3_ZERO.y;
-        geometry->localTranslation.z = NiPoint3_ZERO.z;
+        geometry->m_kLocal_m_Translate.x = NiPoint3_ZERO.x;
+        geometry->m_kLocal_m_Translate.y = NiPoint3_ZERO.y;
+        geometry->m_kLocal_m_Translate.z = NiPoint3_ZERO.z;
         geometry->UpdateWorldBound();
         NiUpdateData UpdateData;
         geometry->Update(UpdateData);
@@ -753,43 +753,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 struct JobProgress;
 bool BSTextureArray_StaticTexture_PollLoadSlices(JobProgress* progress);
 
-struct JobState
+struct BSResource_Entry
 {
     uint64_t unk00;
-    uint32_t unk08;
-    uint32_t flags;
+    uint32_t NameID_uiDir;
+    uint32_t Ctrl;
 };
 
 // The four progress counters and the state the job waits on.
 struct JobTasks
 {
-    JobProgress* entries[4];
-    JobState* state;
+    JobProgress* spTexturesA[4];
+    BSResource_Entry* HairLookupTexture;
 
     void Clear()
     {
-        entries[0] = 0;
-        entries[1] = 0;
-        entries[2] = 0;
-        entries[3] = 0;
-        state = 0;
+        spTexturesA[0] = 0;
+        spTexturesA[1] = 0;
+        spTexturesA[2] = 0;
+        spTexturesA[3] = 0;
+        HairLookupTexture = 0;
     }
 };
 
 struct FaceGenData
 {
-    long refCount;
+    long uiRefCount;
     JobTasks tasks;
-    uint32_t unk30;
-    uint8_t data[0x200];
-    uint32_t unk234;
+    uint32_t LayerCount;
+    uint8_t LRU[0x200];
+    uint32_t Stamp;
 
     bool IsPending() const
     {
         bool pending = false;
-        if (tasks.state)
+        if (tasks.HairLookupTexture)
         {
-            uint32_t value = tasks.state->flags & 0x70000000;
+            uint32_t value = tasks.HairLookupTexture->Ctrl & 0x70000000;
             pending = value == 0x10000000 || value == 0x20000000;
         }
         return pending;
@@ -800,8 +800,8 @@ struct FaceGenData
         bool complete = !IsPending();
         for (uint32_t i = 0; i < 4 && complete; ++i)
         {
-            if (tasks.entries[i])
-                complete &= BSTextureArray_StaticTexture_PollLoadSlices(tasks.entries[i]);
+            if (tasks.spTexturesA[i])
+                complete &= BSTextureArray_StaticTexture_PollLoadSlices(tasks.spTexturesA[i]);
         }
         return complete;
     }
@@ -844,14 +844,14 @@ struct JobPointer
     JobPointer(FaceGenData* job) : object(job)
     {
         if (object)
-            _InterlockedIncrement(&object->refCount);
+            _InterlockedIncrement(&object->uiRefCount);
     }
 
     ~JobPointer()
     {
         if (object)
         {
-            if (_InterlockedDecrement(&object->refCount) == 0)
+            if (_InterlockedDecrement(&object->uiRefCount) == 0)
             {
                 BSFaceGenUtils_FaceGenData_dtor(object);
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -872,12 +872,12 @@ bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(void* arNPC, void* arData, F
         FaceGenData* created = static_cast<FaceGenData*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(FaceGenData), 0, false));
         if (created)
         {
-            created->refCount = 0;
+            created->uiRefCount = 0;
             created->tasks.Clear();
-            created->unk30 = 0;
-            created->unk234 = 0;
+            created->LayerCount = 0;
+            created->Stamp = 0;
             BSFaceGenUtils_FaceGenData_Reset(created);
-            _InterlockedIncrement(&created->refCount);
+            _InterlockedIncrement(&created->uiRefCount);
             job.object = created;
         }
     }
@@ -957,7 +957,7 @@ public:
     FaceRelatedData* GetFaceRelatedData(int sex) const { return pFaceRelatedData[sex]; }
     char raceData[0x698];
     FaceRelatedData* pFaceRelatedData[2];
-    char bodyMorphs[16];
+    char pBodyMorphData[16];
     struct { void* component; BSFixedString TextureName; } HairColorLookupTexture;
 };
 class TESActorBase {
@@ -1389,7 +1389,7 @@ public:
 class NiTexture {
 public:
     uint8_t textureState[0x38];
-    BSGraphics::Texture* rendererTexture;
+    BSGraphics::Texture* pRendererTexture;
 };
 
 namespace BSTextureArray {
@@ -1414,20 +1414,20 @@ public:
                  unsigned int technique, unsigned char lightCount, BSLight** lights);
     ~BSRenderPass();
 
-    char* commandBuffer;
-    BSShader* shader;
-    BSShaderProperty* shaderProperty;
-    BSGeometry* geometry;
+    char* pCommandBuffer;
+    BSShader* pShader;
+    BSShaderProperty* pShaderProperty;
+    BSGeometry* pGeometry;
     uint8_t geometryState[0x10];
-    BSLight** lights;
-    BSRenderPass* next;
-    uint8_t passState[8];
-    unsigned int technique;
-    uint8_t geometryType;
-    uint8_t passFlags;
-    uint8_t lodMode;
-    uint8_t renderFlags;
-    uint8_t lightCount;
+    BSLight** ppSceneLights;
+    BSRenderPass* pNext;
+    uint8_t pPassGroupNext[8];
+    unsigned int uiPassEnum;
+    uint8_t eAccumulationHint;
+    uint8_t ucExtraParam;
+    uint8_t ucLODMode;
+    uint8_t bFirstPerson;
+    uint8_t ucNumLights;
 };
 
 class BSBatchRenderer {
@@ -1463,7 +1463,7 @@ struct TintTextureSlices {
 
 inline BSGraphics::Texture* GetRendererTexture(const NiTexture* texture) {
     if (texture) {
-        return texture->rendererTexture;
+        return texture->pRendererTexture;
     }
     return nullptr;
 }
@@ -1471,17 +1471,17 @@ inline BSGraphics::Texture* GetRendererTexture(const NiTexture* texture) {
 
 struct FaceTextureEntry {
     uint8_t resourceState[0x20];
-    NiTexture* texture;
+    NiTexture* Data;
 };
 
 class FaceGenData {
 public:
-    uint32_t refCount;
-    BSTextureArray::StaticTexture* textureArrays[4];
-    FaceTextureEntry* detailTexture;
-    uint32_t tintLayerCount;
-    uint32_t layerGenerations[kMaxTintLayers];
-    uint32_t updateGeneration;
+    uint32_t uiRefCount;
+    BSTextureArray::StaticTexture* spTexturesA[4];
+    FaceTextureEntry* HairLookupTexture;
+    uint32_t LayerCount;
+    uint32_t LRU[kMaxTintLayers];
+    uint32_t Stamp;
 };
 
 extern BSShader* BSFaceCustomizationShader_pInstance;
@@ -1507,13 +1507,13 @@ void RenderFaceCustomizationTextures(const FaceGenData& arFaceGenData, void* apC
     cursor += kMaxTintLayers * sizeof(float);
     BSFaceCustomizationShader_uiMapIndices = reinterpret_cast<TintTextureSlices*>(cursor);
 
-    BSFaceCustomizationShader_pmaskTexA = GetRendererTexture(arFaceGenData.textureArrays[0]);
-    BSFaceCustomizationShader_pdiffuseTexA = GetRendererTexture(arFaceGenData.textureArrays[1]);
-    BSFaceCustomizationShader_pnormalTexA = GetRendererTexture(arFaceGenData.textureArrays[2]);
-    BSFaceCustomizationShader_psmoothspecTexA = GetRendererTexture(arFaceGenData.textureArrays[3]);
-    BSFaceCustomizationShader_uiTextureCount = arFaceGenData.tintLayerCount;
-    if (arFaceGenData.detailTexture && arFaceGenData.detailTexture->texture) {
-        BSFaceCustomizationShader_pColorLookupTex = arFaceGenData.detailTexture->texture->rendererTexture;
+    BSFaceCustomizationShader_pmaskTexA = GetRendererTexture(arFaceGenData.spTexturesA[0]);
+    BSFaceCustomizationShader_pdiffuseTexA = GetRendererTexture(arFaceGenData.spTexturesA[1]);
+    BSFaceCustomizationShader_pnormalTexA = GetRendererTexture(arFaceGenData.spTexturesA[2]);
+    BSFaceCustomizationShader_psmoothspecTexA = GetRendererTexture(arFaceGenData.spTexturesA[3]);
+    BSFaceCustomizationShader_uiTextureCount = arFaceGenData.LayerCount;
+    if (arFaceGenData.HairLookupTexture && arFaceGenData.HairLookupTexture->Data) {
+        BSFaceCustomizationShader_pColorLookupTex = arFaceGenData.HairLookupTexture->Data->pRendererTexture;
     } else {
         BSFaceCustomizationShader_pColorLookupTex = nullptr;
     }
@@ -1531,8 +1531,8 @@ void RenderFaceCustomizationTextures(const FaceGenData& arFaceGenData, void* apC
 
     BSGeometry* geometry = BSShaderManager::GetShader(kFaceCustomizationGeometryShader)->fullscreenGeometry;
     BSRenderPass temppass(BSFaceCustomizationShader_pInstance, nullptr, geometry, 0, 0, nullptr);
-    temppass.lodMode = 0;
-    BSBatchRenderer::RenderPassImmediately(&temppass, temppass.technique, false);
+    temppass.ucLODMode = 0;
+    BSBatchRenderer::RenderPassImmediately(&temppass, temppass.uiPassEnum, false);
     BSBatchRenderer::EndPass();
 
     BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, kNoRenderTarget, BSGraphics::kPreserve);
@@ -1656,10 +1656,10 @@ public:
 
 class TESRace {
 public:
-    bool HasFaceGenHead() const { return (uiFlags >> 1) & 1; }
+    bool HasFaceGenHead() const { return (Data_iFlags >> 1) & 1; }
 
     uint8_t pad000[0x1a0];
-    uint32_t uiFlags;
+    uint32_t Data_iFlags;
 };
 
 
@@ -1698,8 +1698,8 @@ namespace BSFaceGenUtils {
 
 class CopyToBackBufferFunctor {
 public:
-    CopyToBackBufferFunctor(bool abCopy) : bCopy(abCopy) {}
-    bool bCopy;
+    CopyToBackBufferFunctor(bool abCopy) : bCopyBaseVerts(abCopy) {}
+    bool bCopyBaseVerts;
 };
 
 namespace {
@@ -1900,8 +1900,8 @@ public:
     uint64_t uiUnknown158;   // meaning unknown
     uint64_t uiUnknown160;   // meaning unknown
     uint64_t uiUnknown168;   // meaning unknown
-    uint64_t uiUnknown170;   // meaning unknown
-    unsigned int uiUnknown178;   // meaning unknown
+    uint64_t spAnimationData;   // meaning unknown
+    unsigned int fLastTime;   // meaning unknown
     unsigned short usFlags;   // src: reasoned
 };
 
@@ -1973,11 +1973,11 @@ extern char NiObjectNET_ms_cAppendCharacter;   // default append character
 class NiCloningProcess
 {
 public:
-    BSTHashMap<NiObject*, NiObject*, BSTDefaultScatterTable> kCloneMap;
-    BSTHashMap<NiObject*, bool, BSTDefaultScatterTable> kProcessMap;
-    unsigned int eCopyType;
-    char cAppendChar;
-    NiPoint3 kScale;
+    BSTHashMap<NiObject*, NiObject*, BSTDefaultScatterTable> m_kCloneMap;
+    BSTHashMap<NiObject*, bool, BSTDefaultScatterTable> m_kProcessMap;
+    unsigned int m_eCopyType;
+    char m_cAppendChar;
+    NiPoint3 Scale;
 };
 
 // src: reasoned; the actor base flags follow the base data component's vtable.
@@ -2078,7 +2078,7 @@ namespace BSModelDB
         NameContext(const char* apName);
         ~NameContext();
 
-        char acBuffer[260];
+        char cBuff[260];
         const char* pName;
     };
 }
@@ -2192,19 +2192,19 @@ bool BSFaceGenUtils::BuildHeadNodeForNPC(const TESNPC* apNPC, NiPointer<BSFaceGe
                 if (pn->m_kChildren.m_usESize > 0)
                 {
                     NiCloningProcess cloneData;
-                    cloneData.kCloneMap.uiSize = 0;
-                    cloneData.kCloneMap.uiFree = 0;
-                    cloneData.kCloneMap.uiLastFree = 0;
-                    cloneData.kCloneMap.pTerminator = (BSTScatterTableEntry<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage>*)&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
-                    cloneData.kCloneMap.pTable = 0;
-                    cloneData.kProcessMap.uiSize = 0;
-                    cloneData.kProcessMap.uiFree = 0;
-                    cloneData.kProcessMap.uiLastFree = 0;
-                    cloneData.kProcessMap.pTerminator = (BSTScatterTableEntry<NiObject*, bool, BSTScatterTableDefaultKVStorage>*)&BSTScatterTableKernel_deadbeef_NiObject_bool_256;
-                    cloneData.kProcessMap.pTable = 0;
-                    cloneData.eCopyType = NiObjectNET_ms_eCopyType;
-                    cloneData.cAppendChar = NiObjectNET_ms_cAppendCharacter;
-                    cloneData.kScale.x = cloneData.kScale.y = cloneData.kScale.z = 1.0f;
+                    cloneData.m_kCloneMap.uiSize = 0;
+                    cloneData.m_kCloneMap.uiFree = 0;
+                    cloneData.m_kCloneMap.uiLastFree = 0;
+                    cloneData.m_kCloneMap.pTerminator = (BSTScatterTableEntry<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage>*)&BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+                    cloneData.m_kCloneMap.pTable = 0;
+                    cloneData.m_kProcessMap.uiSize = 0;
+                    cloneData.m_kProcessMap.uiFree = 0;
+                    cloneData.m_kProcessMap.uiLastFree = 0;
+                    cloneData.m_kProcessMap.pTerminator = (BSTScatterTableEntry<NiObject*, bool, BSTScatterTableDefaultKVStorage>*)&BSTScatterTableKernel_deadbeef_NiObject_bool_256;
+                    cloneData.m_kProcessMap.pTable = 0;
+                    cloneData.m_eCopyType = NiObjectNET_ms_eCopyType;
+                    cloneData.m_cAppendChar = NiObjectNET_ms_cAppendCharacter;
+                    cloneData.Scale.x = cloneData.Scale.y = cloneData.Scale.z = 1.0f;
                     NiPointer_BSFaceGenNiNode_operator_assign(&aspOutNodeSkinned, pn->Clone(cloneData));
                     bool bnoAnimation = (apNPC->actorData.iActorBaseFlags >> 20) & 1;   // src: reasoned
                     if (aspOutNodeSkinned && !bnoAnimation)
@@ -2297,10 +2297,10 @@ class TESNPC : public TESActorBase {
 public:
     BGSTextureSet *GetBodyTextureSet() const;
     char actorData[0x198];
-    TESRace *race;
+    TESRace *pFormRace;
     char npcData[0x88];
-    HeadRelatedData *headRelatedData;
-    BGSTextureSet *GetFaceDetails() const { return headRelatedData ? headRelatedData->pFaceDetails : 0; }
+    HeadRelatedData *pHeadRelatedData;
+    BGSTextureSet *GetFaceDetails() const { return pHeadRelatedData ? pHeadRelatedData->pFaceDetails : 0; }
 };
 extern int BSsprintf(char *, size_t, const char *, ...);
 class NiObject : public NiRefObject {
@@ -2426,7 +2426,7 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
         const char *wrinkle;
         bool face = apHeadPart->eType == ::BGSHeadPart::HeadPartFace;
         if (face) {
-            TESRace *race = apNPC->race;
+            TESRace *race = apNPC->pFormRace;
             FaceRelatedData *data = race->pFaceRelatedData[apNPC->GetSex()];
             if (data)
                 wrinkle = data->WrinkleMapPath.QString();
@@ -2447,7 +2447,7 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
         }
         if (pmodelFG) {
             char strgenderMorph[4096];
-            TESRace *race = apNPC->race;
+            TESRace *race = apNPC->pFormRace;
             const char *gender = apNPC->GetSex() == SEX_MALE ? "Male" : "Female";
             BSsprintf(strgenderMorph, sizeof(strgenderMorph), "%s%s", race->GetFormEditorID(), gender);
             BSFixedString sgenderMorphName(strgenderMorph);
@@ -2598,15 +2598,15 @@ public:
 
 struct FffTriFileDataS;
 
-struct BSFaceGenTriData {
+struct BSFaceGenDB_TRI_TriData {
     char pad00[0x10];
-    char kData[0x48];
-    void* pMorphs;
+    char Data[0x48];
+    void* spMorphData;
 };
 
 struct BSFaceGenMorphData {
     char pad00[0x20];
-    BSFaceGenTriData* pTriData;
+    BSFaceGenDB_TRI_TriData* pTriData;
 };
 
 class BSFaceGenModelMeshData {
@@ -2675,10 +2675,10 @@ public:
 
 class TESNPC {
 public:
-    bool GetFlag20() const { return (uiFlags70 >> 20) & 1; }
+    bool GetFlag20() const { return (actorData_iActorBaseFlags >> 20) & 1; }
 
     char pad00[0x70];
-    uint32_t uiFlags70;
+    uint32_t actorData_iActorBaseFlags;
 };
 
 namespace BSFaceGenUtils {
@@ -2697,8 +2697,8 @@ void BSFaceGenUtils::PrepareHeadGeometry(const TESNPC* apNPC, NiAVObject* apHead
             const TESModelTri* ptri = &apHeadPart->MorphsA[1];
             if (ptri)
                 LoadFaceGenMorphData(pMeshData, ptri->GetModel(), false);
-            if (pMeshData->pMorphData && pMeshData->pMorphData->pTriData && pMeshData->pMorphData->pTriData->pMorphs) {
-                BSFaceGenBaseMorphExtraData* pExtra = new BSFaceGenBaseMorphExtraData(pMeshData->spGeometry, *(const FffTriFileDataS*)pMeshData->pMorphData->pTriData->kData);
+            if (pMeshData->pMorphData && pMeshData->pMorphData->pTriData && pMeshData->pMorphData->pTriData->spMorphData) {
+                BSFaceGenBaseMorphExtraData* pExtra = new BSFaceGenBaseMorphExtraData(pMeshData->spGeometry, *(const FffTriFileDataS*)pMeshData->pMorphData->pTriData->Data);
                 if (pExtra)
                     apHeadGeometry->AddExtraData(*pExtra);
             }
@@ -3798,12 +3798,12 @@ class BSShaderProperty {
 public:
     void* pUnknown00;
     void* pUnknown08;
-    void* pUnknown10;
-    NiTimeController* pUnknown18;
-    NiExtraDataContainer* pUnknown20;
-    int iUnknown28;
+    void* m_kName;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    int fAlpha;
     int iLastRenderPassState;
-    uint64_t uiFlags;
+    uint64_t ulFlags;
 };
 
 class NiSkinData;
@@ -3881,7 +3881,7 @@ void BSFaceGenUtils::HighlightHair(BSTriShape* phair)
 {
     if (phair) {
         BSShaderProperty* pprop = phair->pShaderProperty;
-        if (pprop && (pprop->uiFlags & 2) > 0) {
+        if (pprop && (pprop->ulFlags & 2) > 0) {
             phair->RemoveExtraData(bted);
             pprop->iLastRenderPassState = 0x7FFFFFFF;
             int pindices[128];
@@ -4001,23 +4001,23 @@ struct NiNode : NiObject {
   unsigned short maxSize, eSize, numObjs;
 };
 
-struct ModelEntry {
+struct BSResource_Entry {
   char entryState[0x20];
-  NiPointer<NiNode> model;
+  NiPointer<NiNode> Data;
 };
 
 struct ModelQueue {
-  unsigned lock;
-  ModelEntry *head, **tail;
+  unsigned Lock;
+  BSResource_Entry *pHead, **ppTail;
 };
 extern void BSResource_EntryQueue_Push_NiNode(void *, void *);
 struct ReleaseQueue {
   ModelQueue buckets[512];
   volatile unsigned step;
-  void PushAbsolute(ModelEntry *entry, unsigned n) {
+  void PushAbsolute(BSResource_Entry *entry, unsigned n) {
     BSResource_EntryQueue_Push_NiNode(&buckets[n % 512], entry);
   }
-  void Push(ModelEntry *entry, unsigned delay) {
+  void Push(BSResource_Entry *entry, unsigned delay) {
     PushAbsolute(entry, step + delay);
   }
 };
@@ -4029,33 +4029,33 @@ struct ModelDatabase {
 extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *);
 
-struct ModelHandle {
-  ModelEntry *entry;
-  ModelHandle() : entry(0) {}
-  static void Release(ModelEntry *current) {
+struct BSResource_RHandleType {
+  BSResource_Entry *pEntry;
+  BSResource_RHandleType() : pEntry(0) {}
+  static void Release(BSResource_Entry *current) {
     if (current) {
       ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
         db->queue.Push(current, 511);
     }
   }
-  ~ModelHandle() { Release(entry); }
-  void Take(ModelHandle &other) {
-    ModelEntry *incoming = other.entry;
-    ModelEntry *old = entry;
+  ~BSResource_RHandleType() { Release(pEntry); }
+  void Take(BSResource_RHandleType &other) {
+    BSResource_Entry *incoming = other.pEntry;
+    BSResource_Entry *old = pEntry;
     if (incoming != old) {
-      other.entry = 0;
-      entry = incoming;
+      other.pEntry = 0;
+      pEntry = incoming;
       Release(old);
     }
   }
 };
 
-struct ModelArgs {
-  unsigned lod, priority;
+struct BSModelDB_DBTraits_ArgsType {
+  unsigned eLODFadeMult, uiLoadLevel;
   unsigned char useLOD : 1, forceLoad : 1, loadTextures : 1, loadCollision : 1,
       background : 1, postProcess : 1;
-  ModelArgs() : lod(0), priority(3) {
+  BSModelDB_DBTraits_ArgsType() : eLODFadeMult(0), uiLoadLevel(3) {
     useLOD = 0;
     forceLoad = 1;
     loadTextures = 0;
@@ -4070,7 +4070,7 @@ public:
   void SetAnimationData(BSFaceGenAnimationData *data);
   char faceState[0x17c - sizeof(NiNode)];
   unsigned short flags;
-  ModelHandle model;
+  BSResource_RHandleType model;
   char tail[0x190 - 0x188];
 };
 
@@ -4093,21 +4093,21 @@ extern char BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator
 extern unsigned NiObjectNET_ms_eCopyType;
 extern unsigned char NiObjectNET_ms_cAppendCharacter;
 struct CloneMap {
-  unsigned pad, size, freeCount, freeIndex;
-  void *sentinel;
+  unsigned pad, m_kCloneMap_uiSize, m_kCloneMap_uiFree, m_kCloneMap_uiLastFree;
+  void *m_kCloneMap_pTerminator;
   void *allocPad;
-  void *entries;
+  void *m_kCloneMap_pTable;
   unsigned tail[2];
 };
 
 struct CopyMap {
-  unsigned pad, size, freeCount, freeIndex;
-  void *sentinel;
+  unsigned pad, m_kProcessMap_uiSize, m_kProcessMap_uiFree, m_kProcessMap_uiLastFree;
+  void *m_kProcessMap_pTerminator;
   void *allocPad;
-  void *entries;
-  unsigned copyType;
-  unsigned char flag;
-  float scale[3];
+  void *m_kProcessMap_pTable;
+  unsigned m_eCopyType;
+  unsigned char m_cAppendChar;
+  float Scale[3];
 };
 
 class NiCloningProcess {
@@ -4116,27 +4116,27 @@ public:
   CloneMap clones;
   CopyMap copies;
   NiCloningProcess() {
-    clones.sentinel = BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
-    copies.sentinel = BSTScatterTableKernel_deadbeef_NiObject_bool_256;
-    copies.copyType = NiObjectNET_ms_eCopyType;
-    copies.flag = NiObjectNET_ms_cAppendCharacter;
-    clones.size = 0;
-    clones.freeCount = 0;
-    clones.freeIndex = 0;
-    clones.entries = 0;
-    copies.size = 0;
-    copies.freeCount = 0;
-    copies.freeIndex = 0;
-    copies.entries = 0;
-    copies.scale[2] = 1.0f;
-    copies.scale[1] = 1.0f;
-    copies.scale[0] = 1.0f;
+    clones.m_kCloneMap_pTerminator = BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+    copies.m_kProcessMap_pTerminator = BSTScatterTableKernel_deadbeef_NiObject_bool_256;
+    copies.m_eCopyType = NiObjectNET_ms_eCopyType;
+    copies.m_cAppendChar = NiObjectNET_ms_cAppendCharacter;
+    clones.m_kCloneMap_uiSize = 0;
+    clones.m_kCloneMap_uiFree = 0;
+    clones.m_kCloneMap_uiLastFree = 0;
+    clones.m_kCloneMap_pTable = 0;
+    copies.m_kProcessMap_uiSize = 0;
+    copies.m_kProcessMap_uiFree = 0;
+    copies.m_kProcessMap_uiLastFree = 0;
+    copies.m_kProcessMap_pTable = 0;
+    copies.Scale[2] = 1.0f;
+    copies.Scale[1] = 1.0f;
+    copies.Scale[0] = 1.0f;
   }
 };
 extern void BSTScatterTableBase_dtor_NiObject_bool_256(CopyMap *);
 extern void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(CloneMap *);
 // Demand receives the handle and options by address and tests the integer error code.
-extern int BSModelDB_Demand_BSResource(const char *, ModelHandle &, const ModelArgs &);
+extern int BSModelDB_Demand_BSResource(const char *, BSResource_RHandleType &, const BSModelDB_DBTraits_ArgsType &);
 extern BSFaceGenNiNode *BSFaceGenNiNode_ctor(void *);
 // The name setter receives the face node directly at the base object address.
 extern void NiObjectNET_SetName(BSFaceGenNiNode *, BSFixedString &&);
@@ -4159,8 +4159,8 @@ struct PrepareHeadPart {
 };
 
 struct HeadPartSource {
-  NiPointer<BSFaceGenNiNode> &node;
-  TESNPC *&actor;
+  NiPointer<BSFaceGenNiNode> &aspOutNodeSkinned;
+  TESNPC *&apNPC;
 };
 
 class lambda_8fbaf7f885c1949773373430ed7e9b2c {
@@ -4174,17 +4174,17 @@ public:
 };
 // src: PC_PDB_2019 0x14068e6f0
 void lambda_8fbaf7f885c1949773373430ed7e9b2c::operator()() const {
-  ModelHandle hfacegeom;
-  ModelArgs args;
+  BSResource_RHandleType hfacegeom;
+  BSModelDB_DBTraits_ArgsType args;
   if (!BSModelDB_Demand_BSResource(path, hfacegeom, args)) {
-    model = hfacegeom.entry->model;
+    model = hfacegeom.pEntry->Data;
     if (model.ptr->eSize > 0) {
-      if (!source.node.ptr) {
+      if (!source.aspOutNodeSkinned.ptr) {
         void *memory = MemoryManager::Instance().Allocate(sizeof(BSFaceGenNiNode), 16, true);
-        source.node = memory ? BSFaceGenNiNode_ctor(memory) : 0;
-        NiObjectNET_SetName(source.node.ptr, static_cast<BSFixedString &&>(HeadNodeNameC));
-        source.node.ptr->flags |= 0x10;
-        source.node.ptr->model.Take(hfacegeom);
+        source.aspOutNodeSkinned = memory ? BSFaceGenNiNode_ctor(memory) : 0;
+        NiObjectNET_SetName(source.aspOutNodeSkinned.ptr, static_cast<BSFixedString &&>(HeadNodeNameC));
+        source.aspOutNodeSkinned.ptr->flags |= 0x10;
+        source.aspOutNodeSkinned.ptr->model.Take(hfacegeom);
       }
       NiNode *root = static_cast<NiNode *>(
           model.ptr->children[model.ptr->numObjs - 1u]);
@@ -4204,21 +4204,21 @@ void lambda_8fbaf7f885c1949773373430ed7e9b2c::operator()() const {
             BSTScatterTableBase_dtor_NiObject_bool_256(&cloneData.copies);
             BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(&cloneData.clones);
           }
-          source.node.ptr->methods->attachChild(source.node.ptr, clone, true);
+          source.aspOutNodeSkinned.ptr->methods->attachChild(source.aspOutNodeSkinned.ptr, clone, true);
         }
       }
-      if (source.node.ptr && !source.actor->IsPreprocessed()) {
+      if (source.aspOutNodeSkinned.ptr && !source.apNPC->IsPreprocessed()) {
         void *memory = MemoryManager::Instance().Allocate(0x2e8, 0, false);
         BSFaceGenAnimationData *animation =
             memory ? BSFaceGenAnimationData_ctor(memory) : 0;
-        source.node.ptr->SetAnimationData(animation);
-        source.node.ptr->flags |= 4;
+        source.aspOutNodeSkinned.ptr->SetAnimationData(animation);
+        source.aspOutNodeSkinned.ptr->flags |= 4;
       }
       if (BSFaceGenManager_bUseRaceMorph_uValue_str || BSFaceGenManager_bUseCustomizationMorphs_uValue_str) {
         {
           const HeadPartSource captured = source;
-          PrepareHeadPart prepare = {captured.actor, captured.node};
-          TESNPC *current = source.actor;
+          PrepareHeadPart prepare = {captured.apNPC, captured.aspOutNodeSkinned};
+          TESNPC *current = source.apNPC;
           BGSHeadPart **parts = current->headParts;
           unsigned count = current->numHeadParts;
           if (current->QUsingAlternateHeadPartList()) {
@@ -4229,7 +4229,7 @@ void lambda_8fbaf7f885c1949773373430ed7e9b2c::operator()() const {
             prepare(parts[i]);
         }
         CacheBoneNamesFunctor functor;
-        BSVisit_TraverseScenegraphGeometries_CacheBoneNamesFunctor(source.node.ptr, functor);
+        BSVisit_TraverseScenegraphGeometries_CacheBoneNamesFunctor(source.aspOutNodeSkinned.ptr, functor);
       }
     }
     out = !flag;
@@ -4388,8 +4388,8 @@ NiColor BSFaceGenUtils::GetBlendedSkinTone(const TESNPC& arNPC1, const TESNPC& a
 
 // @f4 0x140692d30  facegen/matrixvt.hpp:83
 namespace ns_FR2MatrixVTC_float_ctor_BSFaceGenUtils {
-struct vector_float { float* _Myfirst; float* _Mylast; float* _Myend; };   // the members used here
-struct FR2MatrixVTC_float { vector_float data; unsigned int nrows; unsigned int ncols; };   // the members used here
+struct std_vector_float { float* _Myfirst; float* _Mylast; float* _Myend; };   // the members used here
+struct FR2MatrixVTC_float { std_vector_float data; unsigned int nrows; unsigned int ncols; };   // the members used here
 
 extern __declspec(thread) uint32_t etMemContextS;
 void std_vector_float_std_allocator_float_resize(uint8_t *, uint64_t);
@@ -4420,16 +4420,16 @@ uint8_t * FR2MatrixVTC_float_ctor_BSFaceGenUtils(FR2MatrixVTC_float* self,FR2Mat
 
 // @f4 0x140692df0  facegen/matrixvt.hpp:90
 namespace ns_FR2MatrixVTC_float_ctor_int {
-struct GridStorage {
-  GridStorage(uint32_t columns, uint32_t rows);
-  std::vector<uint32_t> cells;
-  uint32_t columns;
-  uint32_t rows;
+struct FR2MatrixVTC_float {
+  FR2MatrixVTC_float(uint32_t columns, uint32_t rows);
+  std::vector<uint32_t> data;
+  uint32_t nrows;
+  uint32_t ncols;
 };
-extern void std_vector_float_std_allocator_float_resize(GridStorage *grid, uint64_t count);
+extern void std_vector_float_std_allocator_float_resize(FR2MatrixVTC_float *grid, uint64_t count);
 // src: reasoned construction of a rectangular grid and its cell storage.
-GridStorage::GridStorage(uint32_t nr, uint32_t nc)
-    : columns(nr), rows(nc) {
+FR2MatrixVTC_float::FR2MatrixVTC_float(uint32_t nr, uint32_t nc)
+    : nrows(nr), ncols(nc) {
   std_vector_float_std_allocator_float_resize(this, nr * nc);
 }
 }   // namespace ns_FR2MatrixVTC_float_ctor_int
@@ -4526,7 +4526,7 @@ class BSRenderData;
 class NiTexture {
 public:
   char pad[0x38];
-  BSRenderData *rendererData;
+  BSRenderData *pRendererTexture;
   static NiTexture *CreateEmpty(const BSFixedString &kFileName, bool abIsSRGB, bool formal);
 };
 template <class T> class NiPointer {
@@ -4617,7 +4617,7 @@ class TESFile {
 public:
   bool GetSmallFile() const;
   char pad[0x70];
-  char fileName[260];
+  char m_Filename[260];
 };
 class TESForm {
 public:
@@ -4657,29 +4657,29 @@ int UpdateFaceCustomizationTexturesFunctor::operator()(BSGeometry *apGeometry) {
         BSGraphics_RenderTargetManager_GenerateMipsForRenderTarget(&BSGraphics_gRenderTargetManager, 0x12);
         if (bForceNewTextures) {
           mat->diffuse = NiTexture::CreateEmpty(BSFixedString("FaceCustomizationDiffuse"), true, false);
-          mat->diffuse.ptr->rendererData = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x10, true, true, BSGraphics::USAGE_DEFAULT);
+          mat->diffuse.ptr->pRendererTexture = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x10, true, true, BSGraphics::USAGE_DEFAULT);
           mat->normal = NiTexture::CreateEmpty(BSFixedString("FaceCustomizationNormals"), false, false);
-          mat->normal.ptr->rendererData = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x11, false, true, BSGraphics::USAGE_DEFAULT);
+          mat->normal.ptr->pRendererTexture = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x11, false, true, BSGraphics::USAGE_DEFAULT);
           mat->smoothSpec = NiTexture::CreateEmpty(BSFixedString("FaceCustomizationSmoothSpec"), false, false);
-          mat->smoothSpec.ptr->rendererData = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x12, false, true, BSGraphics::USAGE_DEFAULT);
+          mat->smoothSpec.ptr->pRendererTexture = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x12, false, true, BSGraphics::USAGE_DEFAULT);
         } else {
           if (mat->diffuse.ptr)
-            BSGraphics_RenderTargetManager_CopyRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x10, mat->diffuse.ptr->rendererData, true, true);
+            BSGraphics_RenderTargetManager_CopyRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x10, mat->diffuse.ptr->pRendererTexture, true, true);
           if (mat->normal.ptr)
-            BSGraphics_RenderTargetManager_CopyRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x11, mat->normal.ptr->rendererData, true, false);
+            BSGraphics_RenderTargetManager_CopyRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x11, mat->normal.ptr->pRendererTexture, true, false);
           if (mat->smoothSpec.ptr)
-            BSGraphics_RenderTargetManager_CopyRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x12, mat->smoothSpec.ptr->rendererData, true, false);
+            BSGraphics_RenderTargetManager_CopyRenderTargetToTexture(&BSGraphics_gRenderTargetManager, 0x12, mat->smoothSpec.ptr->pRendererTexture, true, false);
         }
       }
       TESFile *file = pNPC->GetFile(0);
       if (file) {
         char filenameDDS[260];
         unsigned mask = file->GetSmallFile() ? 0xfff : 0xffffff;
-        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_d.dds", file->fileName, pNPC->formID & mask);
+        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_d.dds", file->m_Filename, pNPC->formID & mask);
         mat->textureSet->SetTextureFilename(0, filenameDDS);
-        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_msn.dds", file->fileName, pNPC->formID & mask);
+        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_msn.dds", file->m_Filename, pNPC->formID & mask);
         mat->textureSet->SetTextureFilename(1, filenameDDS);
-        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_s.dds", file->fileName, pNPC->formID & mask);
+        FormatTextBuffer(filenameDDS, 260, "Data\\Textures\\Actors\\Character\\FaceCustomization\\%s\\%08X_s.dds", file->m_Filename, pNPC->formID & mask);
         mat->textureSet->SetTextureFilename(7, filenameDDS);
       }
       BSGraphics_RenderTargetManager_ReleaseRenderTarget(&BSGraphics_gRenderTargetManager, 0x10);

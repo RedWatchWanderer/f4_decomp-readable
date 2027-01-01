@@ -33,16 +33,16 @@ public:
 struct hkTaskGraph {
     struct TaskInfo {
         hkTask* m_task;
-        int32_t m_numSubtasks;
+        int32_t m_multiplicity;
         int32_t m_pad0c;
     };
 
-    TaskInfo* m_tasksData;
-    int32_t m_tasksSize;
-    int32_t m_tasksCapacity;
-    void* m_dependenciesData;
-    int32_t m_dependenciesSize;
-    int32_t m_dependenciesCapacity;
+    TaskInfo* m_tasks_m_data;
+    int32_t m_tasks_m_size;
+    int32_t m_tasks_m_capacityAndFlags;
+    void* m_dependencies_m_data;
+    int32_t m_dependencies_m_size;
+    int32_t m_dependencies_m_capacityAndFlags;
 };
 
 namespace BSJobs {
@@ -55,14 +55,14 @@ namespace BSJobs {
 
 struct bhkTaskSchedule {
     uint8_t pad00[0x20];
-    uint32_t m_maxThreads;
-    uint32_t m_signalCount;
-    long m_releaseCount;
+    uint32_t TotalRuns;
+    uint32_t ThreadCount;
+    long InitialRunnable;
 };
 
 struct StepFunctor {
-    hknpWorld* m_world;
-    hknpSolverData** m_solverData;
+    hknpWorld* pnpWorld;
+    hknpSolverData** pcollideData;
 };
 
 struct ThreadWaitContext {
@@ -87,24 +87,24 @@ void StepHelper_lambda_e182d59b(
 {
     bool done;
     do {
-        aFunctor.m_world->generateSolveTasks(*aFunctor.m_solverData, &arGraph);
-        done = (arGraph.m_tasksSize == 0);
+        aFunctor.pnpWorld->generateSolveTasks(*aFunctor.pcollideData, &arGraph);
+        done = (arGraph.m_tasks_m_size == 0);
         if (!done) {
-            if (arGraph.m_tasksSize == 1 && arGraph.m_tasksData[0].m_numSubtasks == 1) {
-                arGraph.m_tasksData[0].m_task->process();
+            if (arGraph.m_tasks_m_size == 1 && arGraph.m_tasks_m_data[0].m_multiplicity == 1) {
+                arGraph.m_tasks_m_data[0].m_task->process();
             } else {
                 bhkTaskSchedule schedule;
                 bhkTaskSchedule_ctor(&schedule, &arGraph);
                 BSJobs_JobList_Wait(apJobList);
-                uint32_t count = schedule.m_maxThreads;
+                uint32_t count = schedule.TotalRuns;
                 if (aTotalThreads < count) {
                     count = aTotalThreads;
                 }
-                schedule.m_signalCount = abThread ? count : 0;
-                if (schedule.m_signalCount != 0) {
+                schedule.ThreadCount = abThread ? count : 0;
+                if (schedule.ThreadCount != 0) {
                     while (WaitForSingleObject(bhkTaskSchedule_TasksAvailSema, 0) != 0x102ul) {
                     }
-                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, schedule.m_releaseCount, 0);
+                    ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, schedule.InitialRunnable, 0);
                 }
                 if (count != 0) {
                     uint64_t remaining = count;
@@ -119,8 +119,8 @@ void StepHelper_lambda_e182d59b(
                 scrapBuffer->~AutoScrapBuffer();
             }
         }
-        hkTaskGraph::TaskInfo* tasks = arGraph.m_tasksData;
-        for (int i = arGraph.m_tasksSize - 1; i >= 0; --i) {
+        hkTaskGraph::TaskInfo* tasks = arGraph.m_tasks_m_data;
+        for (int i = arGraph.m_tasks_m_size - 1; i >= 0; --i) {
             hkTask* task = tasks[i].m_task;
             if (task != 0) {
                 if (static_cast<uint16_t>(static_cast<uint32_t>(task->m_memSizeAndRefCount) >> 16) != 0) {
@@ -137,7 +137,7 @@ void StepHelper_lambda_e182d59b(
             }
             tasks[i].m_task = 0;
         }
-        arGraph.m_tasksSize = 0;
-        arGraph.m_dependenciesSize = 0;
+        arGraph.m_tasks_m_size = 0;
+        arGraph.m_dependencies_m_size = 0;
     } while (!done);
 }

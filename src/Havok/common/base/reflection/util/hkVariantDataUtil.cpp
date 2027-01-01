@@ -332,7 +332,7 @@ namespace ns_hkVariantDataUtil_newInstance {
 // Original: Havok/Common/Base/Reflection/Util/hkVariantDataUtil.cpp
 // static void hkVariantDataUtil::newInstance(hkClass const& cls, void* data)
 
-class hkBool { public: bool m_value; };
+class hkBool { public: bool m_bool; };
 
 class hkClassEnum;
 class hkClassMember;
@@ -377,7 +377,7 @@ void hkVariantDataUtil::newInstance(const hkClass& cls, void* data)
 {
     hkString_memSet(data, 0, hkClass_getObjectSize(&cls));
 
-    if (cls.hasVtable().m_value)
+    if (cls.hasVtable().m_bool)
     {
         unsigned int header = ((unsigned int)hkClass_getObjectSize(&cls) << 16) | 1u;
         long* pw = (long*)&((VariantData*)data)->header;
@@ -433,7 +433,7 @@ public:
 
 class hkTypeInfo : public hkReferencedObject {
 public:
-    void* m_finishData;
+    void* m_finishLoadedObjectFunction;
 };
 
 void hkTypeInfo_finishLoadedObject(const hkTypeInfo* typeInfo, void* data, int flag);
@@ -447,7 +447,7 @@ public:
 void hkVariantDataUtil::finishObject(const hkTypeInfoRegistry* infoReg, const hkClass& cls, void* data)
 {
     const hkTypeInfo* typeInfo = infoReg->getTypeInfo(cls.getName());
-    if (typeInfo && typeInfo->m_finishData) {
+    if (typeInfo && typeInfo->m_finishLoadedObjectFunction) {
         hkTypeInfo_finishLoadedObject(typeInfo, data, 1);
     }
 }
@@ -577,7 +577,7 @@ public:
     void cleanupLoadedObject(void* obj) const;
 
     char pad00[0x10];
-    void* m_cleanupFunction;        // 0x10
+    void* m_finishLoadedObjectFunction;        // 0x10
 };
 
 class hkClass
@@ -609,7 +609,7 @@ struct hkVariantDataUtil
 void hkVariantDataUtil::deleteArray(const hkTypeInfoRegistry* infoReg, const hkClass& cls, void* array, int size, int stride)
 {
     const hkTypeInfo* info = infoReg->getTypeInfo(cls.getName());
-    if (info && info->m_cleanupFunction && 0 < size)
+    if (info && info->m_finishLoadedObjectFunction && 0 < size)
     {
         for (int i = 0; i < size; i++)
         {
@@ -1574,11 +1574,11 @@ struct AllocHeader
 };
 
 
-struct TempBuffer
+struct hkArray_unsigned_char_hkContainerTempAllocator
 {
     void* m_data;
     int m_size;
-    int m_capacity;
+    int m_capacityAndFlags;
 };
 
 struct hkVariantDataUtil
@@ -1614,11 +1614,11 @@ void hkVariantDataUtil::convertArray(hkStridedBasicArray const& src, hkStridedBa
         return;
     }
 
-    TempBuffer buffer;
+    hkArray_unsigned_char_hkContainerTempAllocator buffer;
     uintptr_t zero = 0;
     buffer.m_data = reinterpret_cast<void*>(zero);
     buffer.m_size = static_cast<int>(zero);
-    buffer.m_capacity = -2147483647 - 1;
+    buffer.m_capacityAndFlags = -2147483647 - 1;
 
     if (srcElemSize == src.m_stride)
     {
@@ -1643,7 +1643,7 @@ void hkVariantDataUtil::convertArray(hkStridedBasicArray const& src, hkStridedBa
                                src.m_tupleSize * src.m_size);
     }
 
-    int capacity = buffer.m_capacity;
+    int capacity = buffer.m_capacityAndFlags;
     buffer.m_size = static_cast<int>(zero);
     if (capacity >= 0)
     {

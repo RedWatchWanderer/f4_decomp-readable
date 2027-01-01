@@ -37,7 +37,7 @@ extern "C" void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_d
 
 struct PathingRequestFlee {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct NavMeshSearchFlee {
@@ -51,7 +51,7 @@ extern "C" void NavMeshSearchFlee_dtor(NavMeshSearchFlee* self)
     self->vtable = &NavMeshSearchFlee_vftable;
     PathingRequestFlee* p = self->spCurrentRequest;
     if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
+        if (_InterlockedDecrement(&p->uiRefCount) == 0) {
             delete reinterpret_cast< ::PathingRequestFlee*>(p);
         }
     }
@@ -80,19 +80,19 @@ struct NiRefObject {
 };
 
 struct TargetObject : NiRefObject {
-    bool HasFlag(uint32_t mask) const { return (flags & mask) > 0; }
+    bool HasFlag(uint32_t mask) const { return (Goal_Location_uiFlags & mask) > 0; }
 
-    NiPoint3 position;
+    NiPoint3 Start_Location_Location;
     uint8_t field_1c[0x3c];
-    NiPoint3 field_58;
+    NiPoint3 Goal_Location_Location;
     uint8_t field_64[0x1e];
-    uint8_t flags;
+    uint8_t Goal_Location_uiFlags;
     uint8_t field_83[0x15];
-    void* parent;
+    void* Restrictions_spAvoidNodeArray;
     uint8_t field_a0[0x1a];
     uint8_t field_ba;
     uint8_t field_bb[0x85];
-    float radius;
+    float fMinFleeDistance;
 };
 
 struct KeySource {
@@ -101,13 +101,13 @@ struct KeySource {
 };
 
 struct TrackInfo {
-    KeySource* source;
-    uint16_t id;
+    KeySource* pNavMesh;
+    uint16_t usTriangle;
     uint16_t field_0a;
     uint32_t field_0c;
-    uint32_t field_10;
-    uint32_t field_14;
-    uint32_t field_18;
+    uint32_t Location_x;
+    uint32_t Location_y;
+    uint32_t Location_z;
 };
 
 struct TrackPoint {
@@ -119,7 +119,7 @@ struct TrackPoint {
 struct TrackList {
     TrackPoint& operator[](uint32_t index) { return static_cast<TrackPoint*>(allocator.data)[index]; }
 
-    void* field_00;
+    void* pScrapHeap;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase array;
 };
@@ -127,7 +127,7 @@ struct TrackList {
 struct Tracker {
     float GetLimit() const
     {
-        float limit = target->radius * 0.5f;
+        float limit = spCurrentRequest->fMinFleeDistance * 0.5f;
         if (limit >= 256.0f) {
             limit = 256.0f;
         }
@@ -135,20 +135,20 @@ struct Tracker {
     }
 
     uint8_t field_000[0x120];
-    void* entry;
+    void* pStartAStarNode;
     uint8_t field_128[0x40];
-    TargetObject* target;
-    KeySource* source;
-    uint16_t id;
+    TargetObject* spCurrentRequest;
+    KeySource* StartNode_pNavMesh;
+    uint16_t StartNode_usTriangle;
     uint16_t field_17a;
     uint32_t field_17c;
-    uint32_t field_180;
-    uint32_t field_184;
-    uint32_t field_188;
+    uint32_t StartNode_Location_x;
+    uint32_t StartNode_Location_y;
+    uint32_t StartNode_Location_z;
     uint32_t field_18c;
     NiBound bound;
-    bool hasCenter;
-    NiPoint3 center;
+    bool bFavorGoingTowardsGoal;
+    NiPoint3 GoalLocation;
 };
 
 static inline float DistanceSquared(const NiPoint3& a, const NiPoint3& b)
@@ -169,44 +169,44 @@ bool AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(Tracker* 
 bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef, TrackInfo* info, TrackList* list, void* context)
 {
     TargetObject* newTarget = *targetRef;
-    TargetObject* oldTarget = tracker->target;
+    TargetObject* oldTarget = tracker->spCurrentRequest;
     if (newTarget != oldTarget) {
         if (newTarget) {
             _InterlockedIncrement(reinterpret_cast<long*>(&newTarget->refCount));
         }
-        tracker->target = newTarget;
+        tracker->spCurrentRequest = newTarget;
         if (oldTarget && _InterlockedDecrement(reinterpret_cast<long*>(&oldTarget->refCount)) == 0) {
             delete oldTarget;
         }
     }
 
-    tracker->source = info->source;
-    tracker->id = info->id;
-    tracker->field_180 = info->field_10;
-    tracker->field_184 = info->field_14;
-    tracker->field_188 = info->field_18;
+    tracker->StartNode_pNavMesh = info->pNavMesh;
+    tracker->StartNode_usTriangle = info->usTriangle;
+    tracker->StartNode_Location_x = info->Location_x;
+    tracker->StartNode_Location_y = info->Location_y;
+    tracker->StartNode_Location_z = info->Location_z;
 
-    NiPoint3 position = (*targetRef)->position;
+    NiPoint3 position = (*targetRef)->Start_Location_Location;
     tracker->bound.SetCenter(NiPoint3_ZERO);
-    tracker->bound.radius = (*targetRef)->radius;
-    if (tracker->target->parent) {
-        BSPathingAvoidNodeArray_ComputeCenter(tracker->target->parent, &position, &tracker->bound.center);
+    tracker->bound.radius = (*targetRef)->fMinFleeDistance;
+    if (tracker->spCurrentRequest->Restrictions_spAvoidNodeArray) {
+        BSPathingAvoidNodeArray_ComputeCenter(tracker->spCurrentRequest->Restrictions_spAvoidNodeArray, &position, &tracker->bound.center);
     }
 
-    uint32_t typeBits = info->source->QNavmeshID() << 16;
-    uint32_t key = info->id | typeBits;
+    uint32_t typeBits = info->pNavMesh->QNavmeshID() << 16;
+    uint32_t key = info->usTriangle | typeBits;
     void* entry = AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode(tracker, key, info, 0.0f, 0.0f);
-    if (!tracker->entry) {
-        tracker->entry = entry;
+    if (!tracker->pStartAStarNode) {
+        tracker->pStartAStarNode = entry;
     }
-    NavMeshSearchFlee_SetNodeData(tracker, entry, info->source, info->id);
+    NavMeshSearchFlee_SetNodeData(tracker, entry, info->pNavMesh, info->usTriangle);
 
     if (!(*targetRef)->HasFlag(2)) {
-        tracker->hasCenter = true;
-        tracker->center = tracker->target->field_58;
+        tracker->bFavorGoingTowardsGoal = true;
+        tracker->GoalLocation = tracker->spCurrentRequest->Goal_Location_Location;
     }
 
-    bool result = AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(tracker, list, context, tracker->target->field_ba & 1);
+    bool result = AStarSearch_Search_BSFastNavmeshTriLocation_BSScrapArrayAllocator(tracker, list, context, tracker->spCurrentRequest->field_ba & 1);
     if (!result && list->array.size != 0) {
         NiPoint3 last = (*list)[list->array.size - 1].position;
         float limit = tracker->GetLimit();
@@ -221,12 +221,12 @@ bool NavMeshSearchFlee_BuildNodePath(Tracker* tracker, TargetObject** targetRef,
 // A reference-counted object; slot 0 is its deleting destructor.
 struct RefCounted {
     virtual ~RefCounted();
-    long refCount;  // 08
+    long uiRefCount;  // 08
 };
 
 // NiPointer / BSTSmartPointer.
 struct SmartPointer {
-    RefCounted* object;
+    RefCounted* pPtr;
 
     SmartPointer* BSTSmartPointer_operator_assign_NavMeshSearchFlee(const SmartPointer& other);
 };
@@ -234,16 +234,16 @@ struct SmartPointer {
 // operator=: take a reference to the other pointer's object and release the old one.
 SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_NavMeshSearchFlee(const SmartPointer& other)
 {
-    RefCounted* newObject = other.object;
-    RefCounted* oldObject = object;
+    RefCounted* newObject = other.pPtr;
+    RefCounted* oldObject = pPtr;
     if (newObject != oldObject)
     {
         if (newObject != NULL)
         {
-            _InterlockedIncrement(&newObject->refCount);
+            _InterlockedIncrement(&newObject->uiRefCount);
         }
-        object = newObject;
-        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        pPtr = newObject;
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->uiRefCount) == 0)
         {
             delete oldObject;
         }

@@ -24,12 +24,12 @@ class ScrapHeap;
 class TESTopicInfo;
 template <class T> class BSScrapArray {
 public:
-  ScrapHeap *pHeap;
-  T *pData;
+  ScrapHeap *pScrapHeap;
+  T *pBuffer;
   unsigned __int64 uiCapacity;
-  unsigned int uiSize;
-  T &operator[](unsigned int i) { return pData[i]; }
-  unsigned int GetSize() const { return uiSize; }
+  unsigned int iSize;
+  T &operator[](unsigned int i) { return pBuffer[i]; }
+  unsigned int GetSize() const { return iSize; }
 };
 
 class TESTopic {

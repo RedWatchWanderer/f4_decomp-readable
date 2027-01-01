@@ -264,19 +264,19 @@ union StringData {
 
 struct EngineString {
     StringData data;   // 0x00
-    uint64_t size;     // 0x10
-    uint64_t capacity; // 0x18
+    uint64_t _Mysize;     // 0x10
+    uint64_t _Myres; // 0x18
 
     const char* c_str() const
     {
-        return capacity >= 16 ? data.heap : data.buffer;
+        return _Myres >= 16 ? data.heap : data.buffer;
     }
 };
 
 // The named object: the string at +0x50.  src: reasoned name
 struct NamedOwner {
     unsigned char unknown000[0x50];
-    EngineString name;  // 0x50
+    EngineString document_;  // 0x50
 };
 
 // Replaces the string from another one.  src: traced callee
@@ -290,9 +290,9 @@ extern "C" void Json_Reader_parse_jsoncpp(void* self, const char* begin, const c
 // src: reasoned name
 void Json_Reader_parse_basic_string(NamedOwner* self, const EngineString& name, void* argument, bool flag)
 {
-    if (&self->name != &name)
-        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&self->name, &name, 0, (size_t)-1);
+    if (&self->document_ != &name)
+        std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(&self->document_, &name, 0, (size_t)-1);
 
-    const char* text = self->name.c_str();
-    Json_Reader_parse_jsoncpp(self, text, text + self->name.size, argument, flag);
+    const char* text = self->document_.c_str();
+    Json_Reader_parse_jsoncpp(self, text, text + self->document_._Mysize, argument, flag);
 }

@@ -43,13 +43,13 @@ namespace ns_CreationClubMenu_Call {
 template <class T, int N, class P>
 class BSStringT {
 public:
-  BSStringT(const T* apString) : pString(0), sLen(0), sSize(0) { Set(apString, 0); }
+  BSStringT(const T* apString) : pString(0), sLen(0), sMaxLen(0) { Set(apString, 0); }
   ~BSStringT() {}
   BSStringT& operator=(BSStringT&& aOther) {
     T* pOld = pString;
     pString = aOther.pString;
     sLen = aOther.sLen;
-    sSize = aOther.sSize;
+    sMaxLen = aOther.sMaxLen;
     if (pOld)
       MemoryManager::Instance().Deallocate(pOld, false);
     return *this;
@@ -71,7 +71,7 @@ public:
 
   T* pString;
   uint16_t sLen;
-  uint16_t sSize;
+  uint16_t sMaxLen;
 };
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
@@ -373,14 +373,14 @@ public:
 		VT_DisplayObject = 10
 	};
 
-	Value(double anNumber) : pInterface(0), Type(VT_Number), NValue(anNumber) {}
+	Value(double anNumber) : pObjectInterface(0), Type(VT_Number), NValue(anNumber) {}
 
 	~Value()
 	{
 		if ((unsigned char)(Type >> 6) & 1)
 		{
-			pInterface->ObjectRelease(this, pData);
-			pInterface = 0;
+			pObjectInterface->ObjectRelease(this, pData);
+			pObjectInterface = 0;
 		}
 		Type = Scaleform::GFx::Value::VT_Undefined;
 	}
@@ -388,11 +388,11 @@ public:
 	bool Invoke(const char* pMethodName, Value* pArgs, unsigned __int64 nArgs,
 		Value* pRetVal = 0)
 	{
-		return pInterface->Invoke(pData, pRetVal, pMethodName, pArgs, nArgs,
+		return pObjectInterface->Invoke(pData, pRetVal, pMethodName, pArgs, nArgs,
 			(Type & 0x8F) == (unsigned)VT_DisplayObject);
 	}
 
-	ObjectInterface* pInterface;   // +0x00
+	ObjectInterface* pObjectInterface;   // +0x00
 	unsigned int Type;             // +0x08
 	unsigned int unk00C;           // +0x0c
 	union
@@ -401,7 +401,7 @@ public:
 		void* pData;
 		const char* pString;
 	};
-	void* pExtra;                  // +0x18
+	void* DataAux;                  // +0x18
 };
 
 } // namespace GFx
@@ -425,7 +425,7 @@ class CreationClubMenu
 public:
 	char pad000[0x20];
 
-	Scaleform::GFx::Value menuObj;   // +0x20
+	Scaleform::GFx::Value MenuObj;   // +0x20
 
 protected:
 	void OnRightStickInput(float afXDelta, float afYDelta);
@@ -437,7 +437,7 @@ void CreationClubMenu::OnRightStickInput(float afXDelta, float afYDelta)
 	AllocTagScope tag(0x42);
 
 	Scaleform::GFx::Value params[2] = { afXDelta, afYDelta };
-	menuObj.Invoke("OnRightStickInput", params, 2);
+	MenuObj.Invoke("OnRightStickInput", params, 2);
 }
 }   // namespace ns_CreationClubMenu_OnRightStickInput
 
@@ -680,10 +680,10 @@ public:
     virtual ~BSSystemFileStorage();
     bool IsGood() const;
 
-    BSSystemFile kFile;   // name guessed
-    bool bUnknown30;      // meaning unknown
-    bool bUnknown31;      // meaning unknown
-    bool bUnknown32;      // meaning unknown
+    BSSystemFile TheFile;   // name guessed
+    bool ReadSupported;      // meaning unknown
+    bool WriteSupported;      // meaning unknown
+    bool FileIsGood;      // meaning unknown
 };
 
 class BSGameDataSystemUtility {
@@ -969,14 +969,14 @@ namespace CreationClub {
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
-            : handle(handle), type(type), result(BSPlatform::kResultPending), contentId(contentId)
+            : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
-        uint64_t handle;
-        ASYNC_REQUEST_TYPE type;
-        BSPlatform::BNetResult result;
-        const char* contentId;
+        uint64_t _ID;
+        ASYNC_REQUEST_TYPE _Type;
+        BSPlatform::BNetResult _Result;
+        const char* _AffectedContentID;
     };
 
     // src: PC_PDB_2019 (bound names)
@@ -1211,14 +1211,14 @@ namespace CreationClub {
         static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
         static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
-            : handle(handle), type(type), result(BSPlatform::kResultPending), contentId(contentId)
+            : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
         {
         }
         virtual ~AsyncModRequest();
-        uint64_t handle;
-        ASYNC_REQUEST_TYPE type;
-        BSPlatform::BNetResult result;
-        const char* contentId;
+        uint64_t _ID;
+        ASYNC_REQUEST_TYPE _Type;
+        BSPlatform::BNetResult _Result;
+        const char* _AffectedContentID;
     };
 
     // The menu's movie root and whether it is shown.  src: reasoned
@@ -1256,9 +1256,9 @@ void CreationClub::SteamAuthLinkCallback(int result)
 namespace ns_CreationClub_DownloadCallbackFn {
 // A string owned by the dictionary entry (only its address is passed on here).
 struct BSStringT {
-    char* data;
-    uint16_t length;
-    uint16_t capacity;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 // One entry of the global name dictionary.  src: CreationClub_DownloadCallbackFn
@@ -1445,9 +1445,9 @@ void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
 // Heap string: buffer, length, capacity.
 struct BSStringT
 {
-    char* data;         // 00
-    uint16_t size;      // 08
-    uint16_t capacity;  // 0A
+    char* pString;         // 00
+    uint16_t sLen;      // 08
+    uint16_t sMaxLen;  // 0A
 
     void Set(const char* a_text, uint32_t a_length);
 };
@@ -1466,15 +1466,15 @@ public:
         kDisplayObject = 10
     };
 
-    Value() : objectInterface(0), type(0) {}
+    Value() : pObjectInterface(0), Type(0) {}
     ~Value();
-    bool IsManaged() const { return (type & kManagedBit) != 0; }
-    bool IsDisplayObject() const { return (type & kTypeMask) == kDisplayObject; }
+    bool IsManaged() const { return (Type & kManagedBit) != 0; }
+    bool IsDisplayObject() const { return (Type & kTypeMask) == kDisplayObject; }
 
-    ObjectInterface* objectInterface;  // 00
-    uint32_t type;                     // 08
-    union ValueUnion { void* data; double number; } value;  // 10
-    uint64_t dataAux;                  // 18
+    ObjectInterface* pObjectInterface;  // 00
+    uint32_t Type;                     // 08
+    union ValueUnion { void* data; double number; } mValue;  // 10
+    uint64_t DataAux;                  // 18
 };
 
 class MovieRoot;
@@ -1486,7 +1486,7 @@ class Value::ObjectInterface
 {
 public:
     void* unk00;          // 00
-    MovieRoot* movieRoot;  // 08
+    MovieRoot* pMovieRoot;  // 08
 
     bool SetMember(void* a_data, const char* a_name, const Value& a_value, bool a_isDisplayObject);
     void ObjectRelease(Value* a_value, void* a_data);
@@ -1501,7 +1501,7 @@ public:
 inline Value::~Value()
 {
     if (IsManaged()) {
-        objectInterface->ObjectRelease(this, value.data);
+        pObjectInterface->ObjectRelease(this, mValue.data);
     }
 }
 } }
@@ -1513,15 +1513,15 @@ void CreationClub_PopulateEULA(void* a_arg);
 void CreationClub_PopulateEmail(const char* apString)
 {
     BSStringT text;
-    text.data = 0;
-    text.size = 0;
-    text.capacity = 0;
+    text.pString = 0;
+    text.sLen = 0;
+    text.sMaxLen = 0;
     text.Set(apString, 0);
 
-    char* old = CreationClub_strDefaultEmail.data;
-    CreationClub_strDefaultEmail.data = text.data;
-    CreationClub_strDefaultEmail.size = text.size;
-    CreationClub_strDefaultEmail.capacity = text.capacity;
+    char* old = CreationClub_strDefaultEmail.pString;
+    CreationClub_strDefaultEmail.pString = text.pString;
+    CreationClub_strDefaultEmail.sLen = text.sLen;
+    CreationClub_strDefaultEmail.sMaxLen = text.sMaxLen;
     if (old) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1530,8 +1530,8 @@ void CreationClub_PopulateEmail(const char* apString)
     }
 
     Scaleform::GFx::Value tempVal;
-    UIUtils_CreateManagedString(CreationClub_LoginObj.objectInterface->movieRoot, &tempVal, CreationClub_strDefaultEmail.data ? CreationClub_strDefaultEmail.data : "");
-    CreationClub_LoginObj.objectInterface->SetMember(CreationClub_LoginObj.value.data, "DefaultEmail", tempVal, CreationClub_LoginObj.IsDisplayObject());
+    UIUtils_CreateManagedString(CreationClub_LoginObj.pObjectInterface->pMovieRoot, &tempVal, CreationClub_strDefaultEmail.pString ? CreationClub_strDefaultEmail.pString : "");
+    CreationClub_LoginObj.pObjectInterface->SetMember(CreationClub_LoginObj.mValue.data, "DefaultEmail", tempVal, CreationClub_LoginObj.IsDisplayObject());
     CreationClub_PopulateEULA(0);
 }
 }   // namespace ns_CreationClub_PopulateEmail
@@ -2477,25 +2477,25 @@ namespace BSPlatform {
 // One Creation Club entry as this function reads it; offsets from the listing, names from the keys they feed.
 class BSCreation {
 public:
-  bool bUnknown00;
-  bool bOwned;
+  bool bIsBrief;
+  bool bIsOwned;
   bool bIsBundle;
-  BSStringT<char> strTitle;
+  BSStringT<char> sTitle;
   char pad18[0x10];
-  BSStringT<char> strAuthor;
+  BSStringT<char> sAuthorName;
   char pad38[0x10];
-  BSStringT<char> strThumbnailURL;
-  unsigned __int64 uiThumbnailSize;
+  BSStringT<char> PreviewImage_sImageURL;
+  unsigned __int64 PreviewImage_uiImageSize;
   char pad60[0x38];
-  BSStringT<char> strContentId;
+  BSStringT<char> sContentId;
   char padA8[0x30];
   int iProjectId;
   int iBranchId;
   int iVersion;
   unsigned __int64 uiFileSize;
   bool bOnSale;
-  unsigned __int64 uiNormalPrice;
-  unsigned __int64 uiPrice;
+  unsigned __int64 uiOriginalPrice;
+  unsigned __int64 uiCurrentPrice;
 };
 }  // namespace BSPlatform
 
@@ -2512,13 +2512,13 @@ void CreationClub::AddCreationInfoToMap(const BSPlatform::BSCreation& arModInfo)
   using Scaleform::GFx::Value;
   Value newObject;
   Value newValue;
-  if (!CreationClub_CreationDataMap.GetMember(arModInfo.strContentId.c_str(), &newObject)) {
+  if (!CreationClub_CreationDataMap.GetMember(arModInfo.sContentId.c_str(), &newObject)) {
     Scaleform_GFx_Movie_CreateObject(CreationClub_ManagerObj.GetMovie(), &newObject, 0, 0, 0);
-    CreationClub_CreationDataMap.SetMember(arModInfo.strContentId.c_str(), newObject);
+    CreationClub_CreationDataMap.SetMember(arModInfo.sContentId.c_str(), newObject);
   }
   char strTitle[260];
   memset(strTitle, 0, sizeof(strTitle));
-  strcpy_s(strTitle, sizeof(strTitle), arModInfo.strTitle.c_str());
+  strcpy_s(strTitle, sizeof(strTitle), arModInfo.sTitle.c_str());
   char* pPlatformTag = BSstristr(strTitle, " [PS4]");
   if (!pPlatformTag)
     pPlatformTag = BSstristr(strTitle, " [XB1]");
@@ -2527,9 +2527,9 @@ void CreationClub::AddCreationInfoToMap(const BSPlatform::BSCreation& arModInfo)
   newObject.SetMember("IsBundle", Value(arModInfo.bIsBundle));
   UIUtils::CreateManagedString(*CreationClub_ManagerObj.GetMovie(), &newValue, strTitle);
   newObject.SetMember("text", newValue);
-  UIUtils::CreateManagedString(*CreationClub_ManagerObj.GetMovie(), &newValue, arModInfo.strAuthor.c_str());
+  UIUtils::CreateManagedString(*CreationClub_ManagerObj.GetMovie(), &newValue, arModInfo.sAuthorName.c_str());
   newObject.SetMember("author", newValue);
-  UIUtils::CreateManagedString(*CreationClub_ManagerObj.GetMovie(), &newValue, arModInfo.strContentId.c_str());
+  UIUtils::CreateManagedString(*CreationClub_ManagerObj.GetMovie(), &newValue, arModInfo.sContentId.c_str());
   newObject.SetMember("contentId", newValue);
   newObject.SetMember("imageTextureName", newValue);
   newObject.SetMember("projectId", Value(arModInfo.iProjectId));
@@ -2540,13 +2540,13 @@ void CreationClub::AddCreationInfoToMap(const BSPlatform::BSCreation& arModInfo)
   newObject.SetMember("fileSizeLower", Value(static_cast<unsigned>(arModInfo.uiFileSize)));
   if (!newObject.GetMember("imageLoadState", &newValue)) {
     newObject.SetMember("imageLoadState", Value(0.0));
-    newObject.SetMember("thumbnailURL", Value(arModInfo.strThumbnailURL.c_str()));
-    newObject.SetMember("thumbnailSize", Value(static_cast<double>(arModInfo.uiThumbnailSize)));
+    newObject.SetMember("thumbnailURL", Value(arModInfo.PreviewImage_sImageURL.c_str()));
+    newObject.SetMember("thumbnailSize", Value(static_cast<double>(arModInfo.PreviewImage_uiImageSize)));
   }
-  newObject.SetMember("owned", Value(arModInfo.bOwned));
+  newObject.SetMember("owned", Value(arModInfo.bIsOwned));
   newObject.SetMember("onSale", Value(arModInfo.bOnSale));
-  newObject.SetMember("price", Value(static_cast<double>(arModInfo.uiPrice)));
-  newObject.SetMember("normalPrice", Value(static_cast<double>(arModInfo.uiNormalPrice)));
+  newObject.SetMember("price", Value(static_cast<double>(arModInfo.uiCurrentPrice)));
+  newObject.SetMember("normalPrice", Value(static_cast<double>(arModInfo.uiOriginalPrice)));
   BSFixedStringObject strmanifestName;
   CreationClubPluginUtility_GetManifestFilepath(newObject, strmanifestName);
   BSSystemFileStorage manifestFile(strmanifestName.QString(), 0, 0);
@@ -3713,13 +3713,13 @@ namespace CreationClub {
         static void* operator new(size_t size) { return AllocateDefaultAlignedBytes(size); }
         static void operator delete(void* block);
         DownloadImageRequest(const char* contentId)
-            : AsyncModRequest(kDownloadImage, 0, contentId), buffer(0), size(0), pad3C(0)
+            : AsyncModRequest(kDownloadImage, 0, contentId), _ImageBuffer(0), _ImageSize(0), pad3C(0)
         {
         }
         virtual ~DownloadImageRequest();
-        BSString textureName;   // +20
-        unsigned char* buffer;  // +30
-        unsigned int size;      // +38
+        BSString _ImageURL;   // +20
+        unsigned char* _ImageBuffer;  // +30
+        unsigned int _ImageSize;      // +38
         unsigned int pad3C;
     };
 
@@ -3761,10 +3761,10 @@ void CreationClub::LoadThumbnail(Scaleform::GFx::Value& arDataObj)
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2.0));
         } else {
             DownloadImageRequest* pnewImageReq = new DownloadImageRequest(contentIdVal.GetString());
-            pnewImageReq->textureName.Set(imageNameVal.GetString(), 0);
-            pnewImageReq->size = (unsigned int)thumbnailSizeVal.GetNumber();
-            pnewImageReq->buffer = new unsigned char[(size_t)thumbnailSizeVal.GetNumber()];
-            pnewImageReq->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(thumbnailURLVal.GetString(), pnewImageReq->buffer,
+            pnewImageReq->_ImageURL.Set(imageNameVal.GetString(), 0);
+            pnewImageReq->_ImageSize = (unsigned int)thumbnailSizeVal.GetNumber();
+            pnewImageReq->_ImageBuffer = new unsigned char[(size_t)thumbnailSizeVal.GetNumber()];
+            pnewImageReq->_ID = BSTSingletonSDMBase_pinstanceS_BSPlatform->DownloadImageAsync(thumbnailURLVal.GetString(), pnewImageReq->_ImageBuffer,
                 (unsigned int)thumbnailSizeVal.GetNumber(), StandardBnetCallbackFn);
             AddAsyncRequest_NoCreate(pnewImageReq);
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(1.0));
@@ -4880,7 +4880,7 @@ bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, cons
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
 
 struct Value {
-    ObjectInterface* objectInterface;
+    ObjectInterface* pObjectInterface;
     enum ValueType { Undefined, Int = 3, StringType = 6, Boolean = 2, UInt = 4, Number = 5, DisplayObject = 10, Mask = 0x8f };
     ValueType type;
     union {
@@ -4891,40 +4891,40 @@ struct Value {
         const char* string;
         const char** managedString;
         void* object;
-    } data;
-    void* movieState;
+    } mValue;
+    void* DataAux;
 
-    Value() : objectInterface(0), type(Undefined) {}
+    Value() : pObjectInterface(0), type(Undefined) {}
     bool IsManaged() const { return (static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0; }
     ValueType Type() const { return static_cast<ValueType>(type & Mask); }
-    const char* String() const { return IsManaged() ? *data.managedString : data.string; }
+    const char* String() const { return IsManaged() ? *mValue.managedString : mValue.string; }
     bool Get(const char* member, Value& result) const {
-        return Scaleform_GFx_Value_ObjectInterface_GetMember(objectInterface, data.object, member, &result, (type & Mask) == DisplayObject);
+        return Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, mValue.object, member, &result, (type & Mask) == DisplayObject);
     }
     void Set(const char* name, Value& value) {
-        Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, Type() == DisplayObject);
+        Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.object, name, &value, Type() == DisplayObject);
     }
     void Release() {
-        if (IsManaged()) Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
+        if (IsManaged()) Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
     }
     void Clear() {
         if (IsManaged()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
-            objectInterface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
+            pObjectInterface = 0;
         }
         type = Undefined;
     }
 };
 
-class FixedStringBuffer260 {
+class BSStaticStringT_260 {
 public:
-    char inlineBuffer[260];
-    char* text;
+    char pMemberString[260];
+    char* pString;
     uint32_t length;
-    FixedStringBuffer260() : text(0), length(0) {}
-    const char* Get() const { return text ? text : ""; }
+    BSStaticStringT_260() : pString(0), length(0) {}
+    const char* Get() const { return pString ? pString : ""; }
 };
-int FormatFixedString260(FixedStringBuffer260*, const char*, ...);
+int FormatFixedString260(BSStaticStringT_260*, const char*, ...);
 namespace BSPlatform { enum BNetResult : int; }
 typedef std::function<void(BSPlatform::BNetResult, uint64_t, const char*)> DownloadCallback;
 void CreationClub_DownloadCallbackFn(BSPlatform::BNetResult, uint64_t, const char*);
@@ -4963,17 +4963,17 @@ void CreationClub_AddAsyncRequest_NoCreate(CreationClub::Request*);
 void CreationClub_DownloadCreation(Value* mod) {
     Value isSubscribeSyncingVal;
     mod->Get("subscribeSyncing", isSubscribeSyncingVal);
-    if (isSubscribeSyncingVal.Type() != Value::Boolean || !isSubscribeSyncingVal.data.boolean) {
+    if (isSubscribeSyncingVal.Type() != Value::Boolean || !isSubscribeSyncingVal.mValue.boolean) {
         Value contentIdVal, projectIdVal, branchIdVal, fileSizeUpperVal, fileSizeLowerVal;
         mod->Get("contentId", contentIdVal);
         mod->Get("projectId", projectIdVal);
         mod->Get("branchId", branchIdVal);
         mod->Get("fileSizeUpper", fileSizeUpperVal);
         mod->Get("fileSizeLower", fileSizeLowerVal);
-        uint64_t size = (static_cast<uint64_t>(fileSizeUpperVal.data.integer) << 32) | fileSizeLowerVal.data.integer;
+        uint64_t size = (static_cast<uint64_t>(fileSizeUpperVal.mValue.integer) << 32) | fileSizeLowerVal.mValue.integer;
         if (contentIdVal.Type() == Value::StringType &&
-            projectIdVal.Type() == Value::Int && projectIdVal.data.signedInteger > -1 &&
-            branchIdVal.Type() == Value::Int && branchIdVal.data.signedInteger > -1 && size) {
+            projectIdVal.Type() == Value::Int && projectIdVal.mValue.signedInteger > -1 &&
+            branchIdVal.Type() == Value::Int && branchIdVal.mValue.signedInteger > -1 && size) {
             FixedString path;
             BSFixedString_ctor(&path);
             Value localVersion;
@@ -4985,16 +4985,16 @@ void CreationClub_DownloadCreation(Value* mod) {
                 mod->Set("localVersion", undefinedVal);
                 undefinedVal.Release();
             }
-            FixedStringBuffer260 strPath;
-            FormatFixedString260(&strPath, "%s%s-%d.ckm", CreationClub_strCKMDownloadFolder ? CreationClub_strCKMDownloadFolder : "", contentIdVal.String(), branchIdVal.data.signedInteger);
+            BSStaticStringT_260 strPath;
+            FormatFixedString260(&strPath, "%s%s-%d.ckm", CreationClub_strCKMDownloadFolder ? CreationClub_strCKMDownloadFolder : "", contentIdVal.String(), branchIdVal.mValue.signedInteger);
             const char* contentID = contentIdVal.String();
-            uint64_t id = BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, contentIdVal.String(), projectIdVal.data.signedInteger,
-                branchIdVal.data.signedInteger, strPath.Get(), size, CreationClub_DownloadCallbackFn);
+            uint64_t id = BSPlatform_BSBethesdaPlatform_DownloadBinaryDataAsync(BSTSingletonSDMBase_pinstanceS_BSPlatform, contentIdVal.String(), projectIdVal.mValue.signedInteger,
+                branchIdVal.mValue.signedInteger, strPath.Get(), size, CreationClub_DownloadCallbackFn);
             if (id != ~uint64_t(0)) {
                 void* storage = AllocateDefaultAlignedBytes(sizeof(CreationClub::DownloadCreationRequest));
                 CreationClub_AddAsyncRequest_NoCreate(storage ? new(storage) CreationClub::DownloadCreationRequest(id,contentID) : 0);
             }
-            strPath.text = 0;
+            strPath.pString = 0;
             localVersion.Clear();
             BSFixedString_dtor(&path);
         }
@@ -5163,7 +5163,7 @@ public:
     BSFixedString();
     ~BSFixedString();
     const char* QString() const;
-    void* data;
+    void* pData;
 };
 
 // The system's file calls.  src: PC_PDB_2019 (class name)
@@ -5518,18 +5518,18 @@ public:
 // A string kept in a fixed buffer of 260 characters: BSStringT<char,260,FixedLengthMemoryManagementPol> in the
 // game's source (src: PC_PDB_2019), named here as the shared symbol map binds it.  src: modding community (Buffout 4
 // PDB); layout src: reasoned (the string pointer and its lengths after the buffer)
-class FixedStringBuffer260 {
+class BSStaticStringT_260 {
 public:
-    FixedStringBuffer260() : pString(0), sLen(0), sMaxLen(0) {}
+    BSStaticStringT_260() : pString(0), sLen(0), sMaxLen(0) {}
     const char* GetString() const { return pString ? pString : ""; }
-    char buffer[260];
+    char pMemberString[260];
     char* pString;
     uint16_t sLen;
     uint16_t sMaxLen;
 };
 // BSStringT<char,260,FixedLengthMemoryManagementPol>::SPrintF (src: PC_PDB_2019 0x140046b70) and BSsprintf
 // (src: PC_PDB_2019 0x1400431d0), under the names the shared symbol map binds.  src: modding community (Buffout 4 PDB)
-int FormatFixedString260(FixedStringBuffer260* buffer, const char* format, ...);
+int FormatFixedString260(BSStaticStringT_260* buffer, const char* format, ...);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // The game's data folders.  src: PC_PDB_2019 (class name); layout src: reasoned (the root folder's text)
@@ -5605,7 +5605,7 @@ namespace CreationClub {
 void CreationClub::PopulateLibraryPluginList()
 {
     CreationClub_LibraryPluginArray.RemoveElements(0);
-    FixedStringBuffer260 strPath;
+    BSStaticStringT_260 strPath;
     FormatFixedString260(&strPath, "%sdata", BSGameDataSystemUtility::QInstance().rootPath);
     // Captured by the data folder lambda.  src: reasoned
     bool getFileIndex;
@@ -6000,24 +6000,24 @@ public:
         void ObjectRelease(Value* value, void* object);
     };
 
-    Value() : objectInterface(0), type(0) {}
+    Value() : pObjectInterface(0), Type(0) {}
     ~Value()
     {
         if (HasManagedPayload())
-            objectInterface->ObjectRelease(this, data);
+            pObjectInterface->ObjectRelease(this, mValue);
     }
 
-    bool HasManagedPayload() const { return (type >> 6) & 1; }
-    bool IsDisplayObjectType() const { return (type & 0x8f) == 10; }
+    bool HasManagedPayload() const { return (Type >> 6) & 1; }
+    bool IsDisplayObjectType() const { return (Type & 0x8f) == 10; }
     bool FindMember(const char* name, Value* value) const
     {
-        return objectInterface->GetMember(data, name, value, IsDisplayObjectType());
+        return pObjectInterface->GetMember(mValue, name, value, IsDisplayObjectType());
     }
 
-    ObjectInterface* objectInterface;
-    uint32_t type;
-    void* data;
-    uint64_t unk18;
+    ObjectInterface* pObjectInterface;
+    uint32_t Type;
+    void* mValue;
+    uint64_t DataAux;
 };
 
 }  // namespace GFx
@@ -7288,8 +7288,8 @@ namespace CreationClub {
     class DownloadedTextureData {
     public:
         uint8_t pad00[0x18];
-        uint32_t state;      // +18
-        uint32_t refCount;   // +1C
+        uint32_t _Usage;      // +18
+        uint32_t _UserCount;   // +1C
     };
 
     // The pending requests and their lock.  src: reasoned
@@ -7310,11 +7310,11 @@ void CreationClub::UnregisterImage(Scaleform::GFx::Value& arDataObj)
     if (imageNameVal.IsString()) {
         DownloadedTextureData* punuseTex = GetDownloadedTexture(imageNameVal.GetString());
         if (punuseTex) {
-            if (punuseTex->refCount) {
-                --punuseTex->refCount;
+            if (punuseTex->_UserCount) {
+                --punuseTex->_UserCount;
             }
-            if (punuseTex->refCount == 0) {
-                punuseTex->state = 2;
+            if (punuseTex->_UserCount == 0) {
+                punuseTex->_Usage = 2;
             }
         }
         CreationClub_AsyncLogLock.LockForWrite();
@@ -8242,20 +8242,20 @@ struct Unknown_Functor {
 };
 
 // A heap string: its text, length and capacity.  src: PC_PDB_2019 BSStringT<char,-1,DynamicMemoryManagementPol>
-class Unknown_String {
+class BSStringT_char_1 {
 public:
-    Unknown_String(const Unknown_String& other) : text(nullptr), length(0), capacity(0)
+    BSStringT_char_1(const BSStringT_char_1& other) : pString(nullptr), sLen(0), sMaxLen(0)
     {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(other.c_str(), 0);
     }
 
-    const char* c_str() const { return text ? text : ""; }
+    const char* c_str() const { return pString ? pString : ""; }
 
     bool BSStringT_char_1_DynamicMemoryManagementPol_Set(const char* string, uint64_t maxLength);
 
-    char* text;
-    uint16_t length;
-    uint16_t capacity;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 // A BSTArray of strings on the heap allocator.
@@ -8263,18 +8263,18 @@ class Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     // Adds a copy of value and returns its index.
     // src: PC_PDB_2019 0x140b5ca50 (BSTArray<BSStringT<char,-1,DynamicMemoryManagementPol>,BSTArrayHeapAllocator>::Add)
-    uint32_t BSTArray_Add_CreationClubMenu(const Unknown_String& value);
+    uint32_t BSTArray_Add_CreationClubMenu(const BSStringT_char_1& value);
 };
 
-uint32_t Unknown_Array::BSTArray_Add_CreationClubMenu(const Unknown_String& aValue)
+uint32_t Unknown_Array::BSTArray_Add_CreationClubMenu(const BSStringT_char_1& aValue)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.allocator = this;
-    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(Unknown_String));
+    uint32_t iindex = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(BSStringT_char_1));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != 0xffffffff) {
-        new (static_cast<Unknown_String*>(data) + iindex) Unknown_String(aValue);
+        new (static_cast<BSStringT_char_1*>(data) + iindex) BSStringT_char_1(aValue);
     }
     return iindex;
 }

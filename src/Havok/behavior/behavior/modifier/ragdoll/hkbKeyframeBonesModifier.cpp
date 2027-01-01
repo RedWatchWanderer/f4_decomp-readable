@@ -55,7 +55,7 @@ namespace ns_hkbKeyframeBonesModifier_activate {
 struct KeyframeInfo
 {
     uint8_t unk00[0x22];
-    uint8_t flag;
+    uint8_t m_isValid;
     uint8_t unk23[0x30 - 0x23];
 };
 
@@ -69,7 +69,7 @@ struct hkbKeyframeBonesModifier
 void hkbKeyframeBonesModifier_activate(hkbKeyframeBonesModifier* owner)
 {
     for (int i = 0; i < owner->m_keyframeInfo_m_size; ++i)
-        owner->m_keyframeInfo_m_data[i].flag = 0;
+        owner->m_keyframeInfo_m_data[i].m_isValid = 0;
 }
 }   // namespace ns_hkbKeyframeBonesModifier_activate
 
@@ -116,7 +116,7 @@ public:
 };
 struct hkMemRouter { char pad[0x58]; hkMemoryAllocator* heap; };
 
-struct hkArr { void* data; int size; unsigned int cap; hkArr() : data(0), size(0), cap(0x80000000) {} };
+struct hkArray_short { void* m_data; int m_size; unsigned int m_capacityAndFlags; hkArray_short() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {} };
 class hkRefBase {
 public:
     virtual ~hkRefBase();
@@ -126,7 +126,7 @@ public:
     unsigned int refDword;
     int pad0;
     void* a;
-    hkArr arrA;
+    hkArray_short arrA;
     short e;
     hkRefBase() : refDword(0xffff0001), a(0), e(0) {}
 };
@@ -134,7 +134,7 @@ class hkbBoneIndexArray : public hkRefBase {
 public:
     hkbBoneIndexArray();
     virtual ~hkbBoneIndexArray();
-    hkArr arr;
+    hkArray_short m_boneIndices;
 };
 hkbBoneIndexArray::hkbBoneIndexArray() {}
 
@@ -163,10 +163,10 @@ void hkbKeyframeBonesModifier::setKeyframedBone(int boneIndex)
         m_keyframedBonesList = arr;
     }
     hkbBoneIndexArray* l = m_keyframedBonesList;
-    if (l->arr.size == (int)(l->arr.cap & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &l->arr, 2);
-    ((short*)l->arr.data)[l->arr.size] = (short)boneIndex;
-    ++l->arr.size;
+    if (l->m_boneIndices.m_size == (int)(l->m_boneIndices.m_capacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &l->m_boneIndices, 2);
+    ((short*)l->m_boneIndices.m_data)[l->m_boneIndices.m_size] = (short)boneIndex;
+    ++l->m_boneIndices.m_size;
 }
 }   // namespace ns_hkbKeyframeBonesModifier_setKeyframedBone
 
@@ -177,7 +177,7 @@ namespace ns_hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag {
 
 struct hkFinishLoadedObjectFlag
 {
-    int flag;
+    int m_finishing;
 };
 
 extern "C" {
@@ -198,7 +198,7 @@ hkbKeyframeBonesModifier* hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag
 {
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag);
     self->vtable = hkbKeyframeBonesModifier_vftable;
-    if (flag.flag != 0)
+    if (flag.m_finishing != 0)
         self->m_type = HKB_NODE_TYPE_KEYFRAME_BONES_MODIFIER;
     self->m_userData |= 1;
     return self;

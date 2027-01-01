@@ -47,10 +47,10 @@ namespace ns_BGSHeadPart_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -60,10 +60,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSHeadPart_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -94,18 +94,18 @@ struct BGSHeadPart
     void* m_pVtable;                       // 0x000
     uint8_t m_auGap008[0x18];              // 0x008
     void* m_pFullNameVtable;               // 0x020
-    uint8_t m_auGap028[8];                 // 0x028
+    uint8_t strFullName[8];                 // 0x028
     void* m_pSwapVtable;                   // 0x030
     uint8_t m_auGap038[0x40];              // 0x038
     BSTArrayHeapAllocator m_kAllocator;    // 0x078
     uint32_t m_uSize;                      // 0x088
     uint8_t m_auGap08c[4];                 // 0x08c
-    uint64_t m_uField90;                   // 0x090
-    TESModel m_kModel;                     // 0x098
-    TESModel m_akModels[3];                // 0x0c8
+    uint64_t pTextureSet;                   // 0x090
+    TESModel ChargenModel;                     // 0x098
+    TESModel MorphsA[3];                // 0x0c8
     uint8_t m_auGap158[0x10];              // 0x158
-    TESConditionItem* m_pField168;                     // 0x168
-    uint8_t m_kName[8];                    // 0x170
+    TESConditionItem* ChargenConditions;                     // 0x168
+    uint8_t cFormEditorID[8];                    // 0x170
 };
 
 // src: reasoned name — destroys a head part and its model subobjects.
@@ -116,16 +116,16 @@ void BGSHeadPart_dtor(BGSHeadPart* self)
     self->m_pSwapVtable = BGSHeadPart_vftable_BGSModelMaterialSwap;
 
     BGSHeadPart_ClearData(self);
-    BSFixedString_dtor(&self->m_kName);
-    TESCondition_dtor(&self->m_pField168);
+    BSFixedString_dtor(&self->cFormEditorID);
+    TESCondition_dtor(&self->ChargenConditions);
 
-    TESModel* model = &self->m_akModels[3];
+    TESModel* model = &self->MorphsA[3];
     for (int i = 2; i >= 0; --i)
     {
         --model;
         TESModel_dtor(model);
     }
-    TESModel_dtor(&self->m_kModel);
+    TESModel_dtor(&self->ChargenModel);
 
     uint32_t* count = &self->m_uSize;
     if (self->m_kAllocator.data)
@@ -147,22 +147,22 @@ void BGSHeadPart_dtor(BGSHeadPart* self)
 // @f4 0x140566280  shared/tesforms/character/BGSHeadPart.cpp:56
 struct Cls {
     uint8_t unk00[0x70];
-    uint8_t unk70;
-    uint32_t unk74;
+    uint8_t cFlags;
+    uint32_t eType;
     uint8_t unk78[0x18];
-    void* unk90;
+    void* pTextureSet;
     uint8_t unk98[0xc0];
-    void* unk158;
-    void* unk160;
+    void* pColorForm;
+    void* pValidRaces;
 };
 
 extern "C" void BGSHeadPart_InitializeData(Cls* self)
 {
-    self->unk70 = 0;
-    self->unk74 = 0;
-    self->unk90 = nullptr;
-    self->unk158 = nullptr;
-    self->unk160 = nullptr;
+    self->cFlags = 0;
+    self->eType = 0;
+    self->pTextureSet = nullptr;
+    self->pColorForm = nullptr;
+    self->pValidRaces = nullptr;
     reinterpret_cast<TESModel*>(reinterpret_cast<uint8_t*>(self) + 0x98)->InitializeDataComponent();
     uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0xc8;
     uint8_t* rdi = rbx;
@@ -226,7 +226,7 @@ public:
     // src: reasoned name (form flag 0x8)
     bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
 
-    TESFileArray* pSourceFiles;         // 0x08 (TESFileContainer)
+    TESFileArray* SourceFiles;         // 0x08 (TESFileContainer)
     uint32_t iFormFlags;        // 0x10
     uint32_t iFormID;           // 0x14
     uint8_t pad18[0x20 - 0x18];
@@ -540,15 +540,15 @@ struct BGSHeadPart_SetPlayable_Object
     void BGSHeadPart_SetPlayable(bool on);
 
     uint8_t unk00[0x70];
-    uint8_t flags; // 0x70
+    uint8_t cFlags; // 0x70
 };
 
 void BGSHeadPart_SetPlayable_Object::BGSHeadPart_SetPlayable(bool on)
 {
     if (on)
-        flags |= 1;
+        cFlags |= 1;
     else
-        flags &= ~1;
+        cFlags &= ~1;
 }
 
 // @f4 0x140566bf0  shared/tesforms/character/BGSHeadPart.cpp:294
@@ -704,10 +704,10 @@ namespace ns_BGSHeadPart_lambda_98e2906a_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -717,10 +717,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSHeadPart_lambda_98e2906a_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1217,14 +1217,14 @@ struct BGSHeadPart;
 struct BGSHeadPart
 {
     uint8_t pad0[0x170];
-    unsigned char m8; // +0x8
+    void* cFormEditorID; // +0x8
 };
 
 void BSFixedString_QLength(void*);
 
 void BGSHeadPart_GetFormEditorIDLength(BGSHeadPart* apArg1)
 {
-    BSFixedString_QLength(&apArg1->m8);
+    BSFixedString_QLength(&apArg1->cFormEditorID);
 }
 }   // namespace ns_BGSHeadPart_GetFormEditorIDLength
 
@@ -1246,13 +1246,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSHeadPart, kHDPT>*)
 
 // @f4 0x140567620  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSHeadPart_15 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSHeadPart_15_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSHeadPart_15_GetFormName(ConcreteFormFactory_BGSHeadPart_15* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSHeadPart_15_GetFormName
 
@@ -1287,13 +1287,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSHeadPartObjectFactory*)
 
 // @f4 0x140567650  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSHeadPart_15_52_5 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectName(ConcreteObjectFormFactory_BGSHeadPart_15_52_5* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_GetObjectName
 
@@ -1401,18 +1401,18 @@ void BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(void* storage, uint32_t f
 
 // @f4 0x1405677f0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_BGSHeadPart_ptr {
+    BSTArrayIterator_BGSHeadPart_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_BGSHeadPart_ptr(const BSTArrayIterator_BGSHeadPart_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_BGSHeadPart_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt(Iterator pos);
+    BSTArrayIterator_BGSHeadPart_ptr BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_BGSHeadPart_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_BGSHeadPart_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     void Clear()
@@ -1436,14 +1436,14 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
+BSTArrayIterator_BGSHeadPart_ptr PointerArray::BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_BGSHeadPart_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_BGSHeadPart_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_BGSHeadPart_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_BGSHeadPart_BSTArrayHeapAllocator_RemoveAt
 
@@ -1478,7 +1478,7 @@ class BSFixedString
 public:
     BSFixedString& operator=(const char* string);   // src: the shared symbol map
 
-    const char* _data;
+    const char* pData;
 };
 
 // src: RTTI (BGSHeadPart)
@@ -1489,12 +1489,12 @@ public:
     bool SetFormEditorID(const char* editorID);   // SetFormEditorID (src: CommonLibF4 TESForms.h, slot 0x3B)
 
     unsigned char unknown008[0x168];
-    BSFixedString formEditorID;
+    BSFixedString cFormEditorID;
 };
 
 bool BGSHeadPart::SetFormEditorID(const char* apEditorID)
 {
-    formEditorID = apEditorID;
+    cFormEditorID = apEditorID;
     return true;
 }
 }   // namespace ns_BGSHeadPart_SetFormEditorID

@@ -7263,12 +7263,12 @@ public:
 };
 
 class ScreenToWorld {
-    float ScreenX, ScreenY, LastX, LastY;
+    float Sx, Sy, LastX, LastY;
 
 public:
-    Matrix4x4<float> Projection;
-    Matrix3x4<float> View;
-    Matrix3x4<float> World;
+    Matrix4x4<float> MatProj;
+    Matrix3x4<float> MatView;
+    Matrix3x4<float> MatWorld;
 
     void GetWorldPoint(Point<float>* result);
 };
@@ -7341,7 +7341,7 @@ public:
     virtual bool GetViewMatrix3D(Matrix3x4<float>* matrix, bool inherit) const;
 
     bool Is3D(bool inherit) const;
-    bool Is3D() const { return pRenderNode && pRenderNode->Is3D(); }
+    bool Is3D() const { return pRenNode && pRenNode->Is3D(); }
     void GetWorldMatrix(Matrix2x4<float>* matrix) const;
     void GetWorldMatrix3D(Matrix3x4<float>* matrix) const;
     void TransformPointToLocal(Point<float>* result, const Point<float>& point, bool inParentSpace,
@@ -7353,7 +7353,7 @@ private:
     unsigned char DisplayState[0x10];
     DisplayObjectBase* pParent;
     unsigned char ResourceState[8];
-    Render::ContextImpl::Entry* pRenderNode;
+    Render::ContextImpl::Entry* pRenNode;
 };
 
 // src: DisplayObjectBase symbol map
@@ -7393,10 +7393,10 @@ void DisplayObjectBase::TransformPointToLocal(Point<float>* p, const Point<float
 
         Render::ScreenToWorld& screen = pASRoot->pMovieImpl->ScreenToWorld;
         if (GetProjectionMatrix3D(&proj, true))
-            screen.Projection = proj;
+            screen.MatProj = proj;
         if (GetViewMatrix3D(&view, true))
-            screen.View = view;
-        screen.World = world;
+            screen.MatView = view;
+        screen.MatWorld = world;
         screen.GetWorldPoint(p);
     } else {
         Matrix2x4<float> world;

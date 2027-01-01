@@ -60,15 +60,15 @@ struct Object;
 
 struct Object
 {
-	unsigned int u0;
-	float f4;
-	float f8;
-	float fc;
-	unsigned __int64 u10;
+	unsigned int hMarkerTarget;
+	float tMarkerLocation_x;
+	float tMarkerLocation_y;
+	float tMarkerLocation_z;
+	unsigned __int64 MovieCoords;
 	unsigned __int64 u18;
 	unsigned __int64 u20;
 	unsigned __int64 u28;
-	unsigned int u30;
+	unsigned int eMapMarkerType;
 	unsigned short u34;
 };
 
@@ -80,14 +80,14 @@ extern unsigned __int64 NiPoint2_ZERO;
 
 Object* HUDMarkerData_ctor(Object* apThis)
 {
-	apThis->u0 = BSUntypedPointerHandle_21_5_hNull;
-	apThis->f4 = NiPoint3_ZERO;
-	apThis->f8 = NiPoint3_ZERO_y;
+	apThis->hMarkerTarget = BSUntypedPointerHandle_21_5_hNull;
+	apThis->tMarkerLocation_x = NiPoint3_ZERO;
+	apThis->tMarkerLocation_y = NiPoint3_ZERO_y;
 	float v0 = NiPoint3_ZERO_z;
-	apThis->fc = v0;
+	apThis->tMarkerLocation_z = v0;
 	unsigned __int64 v1 = NiPoint2_ZERO;
-	apThis->u30 = 0x5a;
-	apThis->u10 = v1;
+	apThis->eMapMarkerType = 0x5a;
+	apThis->MovieCoords = v1;
 	apThis->u18 = 0;
 	apThis->u20 = 0;
 	apThis->u28 = 0;
@@ -471,15 +471,15 @@ float HUDMarkerData_CalculateQuestMarkerDisplayScale(HUDMarkerData* self)
 // @f4 0x140a39150  game/interface/hud/HUDMarkerData.cpp:455
 // src: reasoned name. The fields this function touches.
 struct Record {
-    uint32_t id;  // 0
+    uint32_t hMarkerTarget;  // 0
     char unk4[0x20];
-    uint32_t kind;  // 24
+    uint32_t eMarkerIconType;  // 24
 };
 
 // src: reasoned name. Whether both records have the same id and kind.
 bool HUDMarkerData_IsMatchFor(const Record* record, const Record* arRHS)
 {
-    if (record->id == arRHS->id && record->kind == arRHS->kind) {
+    if (record->hMarkerTarget == arRHS->hMarkerTarget && record->eMarkerIconType == arRHS->eMarkerIconType) {
         return true;
     }
     return false;
@@ -2387,7 +2387,7 @@ const unsigned char* nsHUDMarkerData_QCSKiddieKingdomeMarker()
 // @f4 0x140a3b6c0  game/interface/hud/HUDMarkerData.cpp:132
 namespace ns_nsHUDMarkerData_QCSMonorailMarker {
 struct MonorailMarkerName {
-    const char* text;
+    const char* pData;
 };
 
 extern MonorailMarkerName MonorailMarkerStr;

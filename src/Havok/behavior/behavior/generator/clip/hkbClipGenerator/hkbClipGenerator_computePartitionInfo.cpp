@@ -73,7 +73,7 @@ class hkbCharacterSetup : public hkReferencedObject
 public:
     const hkaMirroredSkeleton* getMirroredSkeleton() const;   // 0x141879390
 
-    hkUint64 unk10;                                // 0x10
+    hkUint64 m_retargetingSkeletonMappers_m_data;                                // 0x10
     hkUint64 unk18;                                // 0x18
     const hkaSkeleton* m_animationSkeleton;         // 0x20
 };
@@ -81,19 +81,19 @@ public:
 class hkbCharacter : public hkReferencedObject
 {
 public:
-    hkUint64 unk10;                                 // 0x10
+    hkUint64 m_nearbyCharacters_m_data;                                 // 0x10
     hkUint64 unk18;                                 // 0x18
-    hkUint64 unk20;                                 // 0x20
+    hkUint64 m_userData;                                 // 0x20
     hkUint64 unk28;                                 // 0x28
-    hkUint64 unk30;                                 // 0x30
-    hkUint64 unk38;                                 // 0x38
-    hkUint64 unk40;                                 // 0x40
-    hkUint64 unk48;                                 // 0x48
-    hkUint64 unk50;                                 // 0x50
-    hkUint64 unk58;                                 // 0x58
-    hkUint64 unk60;                                 // 0x60
-    hkUint64 unk68;                                 // 0x68
-    hkUint64 unk70;                                 // 0x70
+    hkUint64 m_generatorOutput;                                 // 0x30
+    hkUint64 m_name;                                 // 0x38
+    hkUint64 m_ragdollDriver;                                 // 0x40
+    hkUint64 m_ragdollInterface;                                 // 0x48
+    hkUint64 m_characterControllerDriver;                                 // 0x50
+    hkUint64 m_footIkDriver;                                 // 0x58
+    hkUint64 m_handIkDriver;                                 // 0x60
+    hkUint64 m_dockingDriver;                                 // 0x68
+    hkUint64 m_aiControlDriver;                                 // 0x70
     const hkbCharacterSetup* m_setup;               // 0x78
 };
 
@@ -131,16 +131,16 @@ public:
 
     virtual void computePartitionInfo(const hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>& activeChildren, const hkbContext& context);
 
-    hkUint64 unk10;                                             // 0x10 (hkbBindable / hkbNode / hkbGenerator base)
-    hkUint64 unk18;                                             // 0x18
+    hkUint64 m_variableBindingSet;                                             // 0x10 (hkbBindable / hkbNode / hkbGenerator base)
+    hkUint64 m_cachedBindables_m_data;                                             // 0x18
     hkUint64 unk20;                                             // 0x20
     hkUint64 unk28;                                             // 0x28
-    hkUint64 unk30;                                             // 0x30
-    hkUint64 unk38;                                             // 0x38
+    hkUint64 m_userData;                                             // 0x30
+    hkUint64 m_name;                                             // 0x38
     hkUint64 unk40;                                             // 0x40
-    hkUint64 unk48;                                             // 0x48
+    hkUint64 m_nodeInfo;                                             // 0x48
     hkbGeneratorPartitionInfo m_partitionInfo;                 // 0x50
-    hkUint64 unk78;                                             // 0x78
+    hkUint64 m_syncInfo;                                             // 0x78
     hkUint64 unk80;                                             // 0x80
     hkStringPtr m_animationBundleName;                          // 0x88
     hkStringPtr m_animationName;                                // 0x90
@@ -191,7 +191,7 @@ public:
     {
         this->m_data = capacity ? hkAllocateStack<T>(capacity) : 0;
         this->m_capacityAndFlags = capacity | hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-        m_stackMemory = this->m_data;
+        m_localMemory = this->m_data;
     }
 
     __forceinline void setSize(int size)
@@ -201,16 +201,16 @@ public:
 
     __forceinline void release()
     {
-        if (m_stackMemory == this->m_data)
+        if (m_localMemory == this->m_data)
         {
             this->clear();
         }
-        hkDeallocateStack(m_stackMemory, m_initialCapacity);
+        hkDeallocateStack(m_localMemory, m_initialCapacity);
         this->_clearAndDeallocate(hkContainerHeapAllocator::s_alloc);
     }
 
 private:
-    T* m_stackMemory;
+    T* m_localMemory;
     int m_initialCapacity;
 };
 

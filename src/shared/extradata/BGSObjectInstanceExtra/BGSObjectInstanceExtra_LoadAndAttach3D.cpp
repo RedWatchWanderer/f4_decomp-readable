@@ -126,13 +126,13 @@ class LoadData
 public:
     LoadData(NiNode* apParent, BSModelDB::DBTraits::ArgsType const* apArgs,
              TESObjectREFR* apOwner, BSModelDB::HandleListHead* apHandleList)
-        : pArgs(apArgs)
+        : Args(apArgs)
     {
-        for (unsigned int index = 0; index < sizeof(pStackA) / sizeof(*pStackA); ++index)
-            pStackA[index] = 0;
+        for (unsigned int index = 0; index < sizeof(spStackA) / sizeof(*spStackA); ++index)
+            spStackA[index] = 0;
         pHandleList = apHandleList;
         pOwner = apOwner;
-        pParent = apParent;
+        spParent = apParent;
         apParent->IncRefCount();
         uiStackCount = 0;
         uiIterator = 0;
@@ -140,10 +140,10 @@ public:
 
     void ReleaseModels()
     {
-        if (pParent)
-            pParent->DecRefCount();
-        NiAVObject** end = pStackA + sizeof(pStackA) / sizeof(*pStackA);
-        int remaining = sizeof(pStackA) / sizeof(*pStackA) - 1;
+        if (spParent)
+            spParent->DecRefCount();
+        NiAVObject** end = spStackA + sizeof(spStackA) / sizeof(*spStackA);
+        int remaining = sizeof(spStackA) / sizeof(*spStackA) - 1;
         do
         {
             NiAVObject* object = *--end;
@@ -153,11 +153,11 @@ public:
         while (--remaining >= 0);
     }
 
-    BSModelDB::DBTraits::ArgsType const* pArgs;   // 0x0
-    NiAVObject* pStackA[100];          // 0x8
+    BSModelDB::DBTraits::ArgsType const* Args;   // 0x0
+    NiAVObject* spStackA[100];          // 0x8
     BSModelDB::HandleListHead* pHandleList;       // 0x328
     TESObjectREFR* pOwner;                        // 0x330
-    NiNode* pParent;                   // 0x338
+    NiNode* spParent;                   // 0x338
     unsigned int uiStackCount;                    // 0x340
     unsigned int uiIterator;                      // 0x344
 };
@@ -277,7 +277,7 @@ unsigned int BGSObjectInstanceExtra::LoadAndAttach3D(NiNode* apParent, BSModelDB
                         do
                         {
                             --index;
-                            state.applyMaterials(loadData.pStackA[index], pinstancedata);
+                            state.applyMaterials(loadData.spStackA[index], pinstancedata);
                         }
                         while (index != 0);
                     }
@@ -287,7 +287,7 @@ unsigned int BGSObjectInstanceExtra::LoadAndAttach3D(NiNode* apParent, BSModelDB
                     {
                         do
                         {
-                            state.applyMaterials(loadData.pStackA[forwardIndex], pinstancedata);
+                            state.applyMaterials(loadData.spStackA[forwardIndex], pinstancedata);
                             ++forwardIndex;
                         }
                         while (forwardIndex < loadData.uiStackCount);

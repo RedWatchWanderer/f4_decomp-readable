@@ -173,19 +173,19 @@ class BShkbHkxDB
     class StreamAdaptor : public hkStreamReader
     {
     public:
-        explicit StreamAdaptor(const StreamPtr& stream) : stream(stream), position(0)
+        explicit StreamAdaptor(const StreamPtr& stream) : pStream(stream), uiStreamPos(0)
         {
-            this->stream->Open();
+            this->pStream->Open();
         }
 
-        virtual ~StreamAdaptor() { stream->Close(); }
+        virtual ~StreamAdaptor() { pStream->Close(); }
 
         virtual hkBool isOk() const;
         virtual int read(void* buffer, int bytes);
 
     private:
-        StreamPtr stream;
-        uint64_t position;
+        StreamPtr pStream;
+        uint64_t uiStreamPos;
     };
 
     class hkxDBData : public hkLoader, public BSAnimationDBData
@@ -231,7 +231,7 @@ public:
 };
 
 struct BSFixedString {
-    const char* pStr;
+    const char* pData;
 };
 
 class BSAnimationDBData {
@@ -274,8 +274,8 @@ void BShkbHkxDB::DBTraits::Create(
     char const* apAssetName, ArgsType const& arArgs,
     BSAnimationDBData*& arpResult, unsigned int& aruiFlags)
 {
-    const uint32_t isHkx = (arArgs.DBDataType.pStr == hkxDBDataName ||
-                            arArgs.DBDataType.pStr == ProjecthkxDBDataName);
+    const uint32_t isHkx = (arArgs.DBDataType.pData == hkxDBDataName ||
+                            arArgs.DBDataType.pData == ProjecthkxDBDataName);
 
     // Scoped thread context: only the low byte of the selector is significant.
     struct ContextGuard {
@@ -459,7 +459,7 @@ struct HandleArray {
   }
 };
 struct UniqueBehaviors {
-  char allocator[16];
+  char ExtendedBuffer[16];
   BSTArrayBase base;
   ~UniqueBehaviors() {
     BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_Clear(this, true);
@@ -631,7 +631,7 @@ extern BShkbHkxDB::DBType* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 namespace BShkbHkxDB {
 
 struct NameContext {
-    char buffer[0x104];
+    char cBuff[0x104];
     const char* pName;
 };
 
@@ -642,7 +642,7 @@ BSResource::ErrorCode Demand(char const* apNameText, HandleType& arResult, bool 
     BSResource::ErrorCode result = BSResource::kNotFound;
     if (apNameText && *apNameText) {
         NameContext ctx;
-        const char* pName = ctx.pName = BSResource::PrepareName(ctx.buffer, 0x104, apNameText, sHkxDBNameContextPrefixS_uValue_str);
+        const char* pName = ctx.pName = BSResource::PrepareName(ctx.cBuff, 0x104, apNameText, sHkxDBNameContextPrefixS_uValue_str);
         DBType* pDB = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
         result = pDB->DemandPrepared(pName, BSResource::ID(pName), arResult, abAllowSearch, arArgs);
         if (result == BSResource::kNotFound)
@@ -1241,11 +1241,11 @@ struct HandleArray {
 };
 // The reader owns one cursor pointer and releases it on both lookup exits.
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Cursor *);
-struct Reader {
-  Cursor *cursor;
-  ~Reader() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(cursor); }
+struct BSTSmartPointer {
+  Cursor *pPtr;
+  ~BSTSmartPointer() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pPtr); }
 };
-extern Reader BSResource_SDirectory2_GetReader();
+extern BSTSmartPointer BSResource_SDirectory2_GetReader();
 extern bool BSResource_SDirectory2_Exists(Cursor &, const ID &);
 enum RequestAction { NoAction, Load };
 // Both calls use the adjusted database base. The action is a four-byte output.
@@ -1284,9 +1284,9 @@ __forceinline ErrorCode EntryDBBase::requestID(const char *name, const RequestAr
   if (allowSearch)
     e = BSResource_REntryCache_Acquire_BSAnimationDBData_BShkbHkxDB(&ECache, aID, BSResource_REntryCache_NoOpFunctor_BSAnimationDBData);
   else if (!(e = BSResource_REntryCache_AcquireIfExist_BSAnimationDBData(&ECache, aID))) {
-    Reader reader = BSResource_SDirectory2_GetReader();
-    if (BSResource_SDirectory2_Exists(*reader.cursor, aID))
-      e = BSResource_REntryCache_Acquire_lambda_4bc9d576(&ECache, aID, CursorInitializer<ResourceEntry>(reader.cursor));
+    BSTSmartPointer reader = BSResource_SDirectory2_GetReader();
+    if (BSResource_SDirectory2_Exists(*reader.pPtr, aID))
+      e = BSResource_REntryCache_Acquire_lambda_4bc9d576(&ECache, aID, CursorInitializer<ResourceEntry>(reader.pPtr));
   }
   if (e) {
     if (h.entry == e)
@@ -1850,17 +1850,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -1902,9 +1902,9 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint64_t f0;
-    BSFixedString str1;
-    BSFixedString str2;
+    uint64_t UserArgs_pLoadedToken;
+    BSFixedString UserArgs_DBDataType;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -1926,12 +1926,12 @@ struct Streamer {
     uint8_t pad00[0x4000];
     StreamRequest aRequests[1];
     uint8_t padMid[0x183c0];
-    CArgs aArgs[1024];
-    LightLock kLock;
+    CArgs CArgsA[1024];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopBestRequest(CArgs* apArgs);
 };
@@ -1945,13 +1945,13 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSAnimationDBData(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -1961,24 +1961,24 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_BSAnimationDBData(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -1997,20 +1997,20 @@ namespace ns_BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB {
 
 extern BSFixedString hkxDBDataName;
 
-struct QueryCursor
+struct BSResource_EntryDBTraits_CArgs
 {
-    void* position;        // 00
-    BSFixedString filter;  // 08
-    BSFixedString name;    // 10
+    void* UserArgs_pLoadedToken;        // 00
+    BSFixedString UserArgs_DBDataType;  // 08
+    BSFixedString NameText;    // 10
 
-    QueryCursor() : position(0), filter(hkxDBDataName) {}
+    BSResource_EntryDBTraits_CArgs() : UserArgs_pLoadedToken(0), UserArgs_DBDataType(hkxDBDataName) {}
 };
 
 struct QueryEntry;
 
 struct QueryTable
 {
-    QueryEntry* BSResource_Streamer_PopRequestIfSameOrBetter_BSAnimationDBData(uint32_t id, QueryCursor* cursor);
+    QueryEntry* BSResource_Streamer_PopRequestIfSameOrBetter_BSAnimationDBData(uint32_t id, BSResource_EntryDBTraits_CArgs* cursor);
 };
 
 struct QueryOwner
@@ -2018,13 +2018,13 @@ struct QueryOwner
     uint8_t unk000[0x100];
     QueryTable table;  // 100
 
-    bool BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(QueryEntry* entry, QueryCursor* cursor, bool flag);
+    bool BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(QueryEntry* entry, BSResource_EntryDBTraits_CArgs* cursor, bool flag);
     bool BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(uint32_t id, bool flag);
 };
 
 bool QueryOwner::BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(uint32_t aPriority, bool abSkipIfBusy)
 {
-    QueryCursor cargs;
+    BSResource_EntryDBTraits_CArgs cargs;
     QueryEntry* pentry = table.BSResource_Streamer_PopRequestIfSameOrBetter_BSAnimationDBData(aPriority, &cargs);
     bool bresult = pentry != 0;
     if (bresult && !BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(pentry, &cargs, abSkipIfBusy)) {
@@ -2049,17 +2049,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -2101,9 +2101,9 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint64_t f0;
-    BSFixedString str1;
-    BSFixedString str2;
+    uint64_t UserArgs_pLoadedToken;
+    BSFixedString UserArgs_DBDataType;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -2125,12 +2125,12 @@ struct Streamer {
     uint8_t pad00[0x4000];
     StreamRequest aRequests[1];
     uint8_t padMid[0x183c0];
-    CArgs aArgs[1024];
-    LightLock kLock;
+    CArgs CArgsA[1024];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs);
 };
@@ -2144,13 +2144,13 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     BSResource_Streamer_ConsumeToSchedule_BSAnimationDBData(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSAnimationDBData(this, &pdead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
+            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -2160,24 +2160,24 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_BSAnimationDBData(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -2221,7 +2221,7 @@ enum ErrorCode : int {
 
 struct Entry {
     unsigned char gap[0xc];
-    unsigned int flags;
+    unsigned int Ctrl;
 };
 
 struct Streamer {};
@@ -2229,10 +2229,10 @@ struct Streamer {};
 struct CArgs {
     bool* pLoadedToken;
     BSFixedString DBDataType;
-    BSFixedString Name;
+    BSFixedString NameText;
 
     CArgs(BShkbHkxDB::DBTraits::ArgsType const& args, BSFixedString const& name)
-        : pLoadedToken(args.pLoadedToken), DBDataType(args.DBDataType), Name(name) {}
+        : pLoadedToken(args.pLoadedToken), DBDataType(args.DBDataType), NameText(name) {}
 };
 
 struct EntryDBBase {
@@ -2255,7 +2255,7 @@ ErrorCode EntryDBBase::QueueToStreamer(char const* apNameText, Entry* apEntry, u
         for (;;) {
             if (!BSResource_EntryDBBase_PopIfSameOrBetter_BShkbHkxDB(this, lowerPriority, true)) {
                 BSResource_EntryDBBase_LoadEntryFromQueue_BShkbHkxDB(this, apEntry, &cargs, false);
-                result = (apEntry->flags & 0x70000000) != 0x30000000 ? kLoad : kNone;
+                result = (apEntry->Ctrl & 0x70000000) != 0x30000000 ? kLoad : kNone;
                 break;
             }
             if (!BSResource_Streamer_Request_BSAnimationDBData(&streamer, apEntry, aPriority, &cargs))

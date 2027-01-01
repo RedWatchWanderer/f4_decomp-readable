@@ -29,7 +29,7 @@ public:
 namespace {
 
 struct ExtractValueFunctor {
-    Setting** pValue;
+    Setting** rValueStore;
 };
 
 // Setting.h keeps SettingCollectionMap::Settings[0x20] opaque; the BSTBTree root node pointer sits at +0x10.
@@ -54,7 +54,7 @@ struct GameSettingCollectionAccess : SettingT<GameSettingCollection> {
 
 static bool SearchSettingTree(SettingTreeProxy* apTree, const BSFixedString& arKey, Setting*& arpSetting) {
     ExtractValueFunctor functor;
-    functor.pValue = &arpSetting;
+    functor.rValueStore = &arpSetting;
     if (apTree->pRoot) {
         return BSTBTreePolicy_Search_Setting(apTree->pRoot, arKey, functor);
     }

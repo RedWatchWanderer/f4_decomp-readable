@@ -18,15 +18,15 @@
 // @f4 0x14014c810  bsmain/Setting.h:704
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
-    void* first;
-    void* second;
+    void* bres;
+    void* __this;
 };
 
 // Initializes the record from the two arguments and returns it.
 PairB220* TESAIForm_lambda_b4f61d57_ctor(PairB220* self, void* first, void* second)
 {
-    self->first = first;
-    self->second = second;
+    self->bres = first;
+    self->__this = second;
     return self;
 }
 
@@ -39,16 +39,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TESAIForm_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -69,15 +69,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int TESAIForm_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* item)
 {
     if (item)
-        *state->result &= state->checker->Check(item);
+        *state->bres &= state->__this->Check(item);
     return 1;
 }
 
@@ -97,14 +97,14 @@ public:
     unsigned int m_u0c;    // 0x0c
     unsigned short m_w10;  // 0x10
     char pad012[0x06];     // 0x12
-    char m_sub18[0x08];    // 0x18
+    char AIPackList_listPackages_m_item[0x08];    // 0x18
 };
 
 // Initialises the AI form.
 // src: reasoned name
 TESAIForm::TESAIForm()
 {
-    PackageList_ctor(&m_sub18);
+    PackageList_ctor(&AIPackList_listPackages_m_item);
     m_u8 = (m_u8 & 0xffe06010) | 0x6010;
     m_u0c = 0;
     m_w10 = 0;
@@ -152,7 +152,7 @@ struct AIDATA_GAME
     uint32_t unused : 3;
     uint32_t assistance : 2;
     uint32_t useAggroRadius : 1;
-    uint16_t aggroRadius[3];
+    uint16_t uiAggroRadius[3];
     uint32_t noSlowApproach : 1;
 };
 
@@ -163,21 +163,21 @@ public:
     virtual ~TESAIForm();
     void InitializeDataComponent();   // InitializeDataComponent (src: CommonLibF4 FormComponents.h)
 
-    AIDATA_GAME aiData;
+    AIDATA_GAME AIData;
 };
 
 void TESAIForm::InitializeDataComponent()
 {
-    aiData.aggression = 0;
-    aiData.confidence = 4;
-    aiData.energy = 0;
-    aiData.morality = 3;
-    aiData.unused = 0;
-    aiData.assistance = 0;
-    aiData.useAggroRadius = 0;
-    aiData.aggroRadius[0] = 0;
-    aiData.aggroRadius[1] = 0;
-    aiData.aggroRadius[2] = 0;
+    AIData.aggression = 0;
+    AIData.confidence = 4;
+    AIData.energy = 0;
+    AIData.morality = 3;
+    AIData.unused = 0;
+    AIData.assistance = 0;
+    AIData.useAggroRadius = 0;
+    AIData.uiAggroRadius[0] = 0;
+    AIData.uiAggroRadius[1] = 0;
+    AIData.uiAggroRadius[2] = 0;
 }
 }   // namespace ns_TESAIForm_InitializeDataComponent
 
@@ -188,14 +188,14 @@ struct TESAIForm;
 struct TESAIForm
 {
     uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+    unsigned char AIPackList[0x10]; // +0x18
 };
 
 void PackageList_FreePackageList(void*);
 
 void TESAIForm_ClearDataComponent(TESAIForm* apArg1)
 {
-    PackageList_FreePackageList(&apArg1->m18);
+    PackageList_FreePackageList(apArg1->AIPackList);
 }
 }   // namespace ns_TESAIForm_ClearDataComponent
 
@@ -232,8 +232,8 @@ public:
     void ClearDataComponent();
     void CopyComponent(BaseFormComponent* copy);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
 
-    AIDATA_GAME aiData;      // 08
-    PackageList aiPackList;  // 18
+    AIDATA_GAME AIData;      // 08
+    PackageList AIPackList;  // 18
 };
 
 void TESAIForm::CopyComponent(BaseFormComponent* apCopyFC)
@@ -241,8 +241,8 @@ void TESAIForm::CopyComponent(BaseFormComponent* apCopyFC)
     TESAIForm* pCopy = dynamic_cast<TESAIForm*>(apCopyFC);
     if (pCopy)
     {
-        memcpy_s(&aiData, sizeof(aiData), &pCopy->aiData, sizeof(aiData));
-        aiPackList.PackageList_Copy(pCopy->aiPackList);
+        memcpy_s(&AIData, sizeof(AIData), &pCopy->AIData, sizeof(AIData));
+        AIPackList.PackageList_Copy(pCopy->AIPackList);
     }
 }
 }   // namespace ns_TESAIForm_CopyComponent
@@ -686,7 +686,7 @@ struct AIDATA {
     uint8_t cAssistance;
     uint8_t bAggroRadius;
     uint8_t unk07;
-    uint32_t radii[3];
+    uint32_t uiAggroRadius[3];
     uint8_t bNoSlowApproach;
 };
 
@@ -700,7 +700,7 @@ struct TESAIForm {
     uint32_t mood : 2;
     uint32_t aggroRadiusBehavior : 1;
     uint32_t unkBit21 : 11;
-    uint16_t radii[3];
+    uint16_t AIData_uiAggroRadius[3];
     uint8_t unk12[2];
     uint32_t noSlowApproach : 1;
 
@@ -740,8 +740,8 @@ void TESAIForm::SetAIData(AIDATA* pAIData) {
     }
     noSlowApproach = pAIData->bNoSlowApproach;
     for (int i = 0; i < 3; ++i) {
-        uint32_t r = pAIData->radii[i];
-        radii[i] = (uint16_t)(r < 0xFFFF ? r : 0xFFFF);
+        uint32_t r = pAIData->uiAggroRadius[i];
+        AIData_uiAggroRadius[i] = (uint16_t)(r < 0xFFFF ? r : 0xFFFF);
         if (form) {
             form->SetChanged(8);
         }
@@ -984,7 +984,7 @@ struct AIDATA_GAME
     unsigned int mood : 3;
     unsigned int assistance : 2;
     unsigned int aggroRadiusBehavior : 1;
-    unsigned short aggroRadius[3];
+    unsigned short uiAggroRadius[3];
     unsigned int noSlowApproach : 1;
 };
 
@@ -1052,9 +1052,9 @@ void TESAIForm::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         data.mood = AIData.mood;
         data.assistance = AIData.assistance;
         data.aggroRadiusBehavior = AIData.aggroRadiusBehavior;
-        data.aggroRadius[0] = AIData.aggroRadius[0];
-        data.aggroRadius[1] = AIData.aggroRadius[1];
-        data.aggroRadius[2] = AIData.aggroRadius[2];
+        data.aggroRadius[0] = AIData.uiAggroRadius[0];
+        data.aggroRadius[1] = AIData.uiAggroRadius[1];
+        data.aggroRadius[2] = AIData.uiAggroRadius[2];
         data.noSlowApproach = AIData.noSlowApproach;
         apSaveGameBuffer->SaveDataEndian(&data, sizeof(data), 1, 0);
     }
@@ -1072,17 +1072,17 @@ struct Flaggable
     uint32_t unk0C;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t Buffer_uiSize;
     uint32_t unk1C;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2C;
-    uint32_t unk30;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
+    uint32_t iFormID;
+    uint32_t uiDataSize;
+    uint32_t uiUncompressedSize;
     uint32_t unk34;
     uint32_t unk38;
     uint32_t unk3C;
-    uint32_t unk40;
+    uint32_t iChangeFlags;
 };
 
 // Stand-in for the 0x20-byte scratch record the first call fills and the second consumes.
@@ -1103,7 +1103,7 @@ void TESAIForm_SetAIData(void* target, Scratch* data);
 
 void TESAIForm_LoadGame(void* target, Flaggable* apLoadGameBuffer)
 {
-    bool enabled = (apLoadGameBuffer->unk40 >> 3) & 1;
+    bool enabled = (apLoadGameBuffer->iChangeFlags >> 3) & 1;
     if (enabled)
     {
         Scratch scratch;
@@ -1170,7 +1170,7 @@ struct TESAIForm
     const void* dispatch;
     uint64_t behaviorSettings;
     uint64_t combatSettings;
-    PackageList packages;
+    PackageList AIPackList;
 
     TESAIForm* TESAIForm_scalar_deleting_dtor(uint32_t deleteFlags);
 };
@@ -1178,8 +1178,8 @@ struct TESAIForm
 TESAIForm* TESAIForm::TESAIForm_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     dispatch = TESAIForm_vftable;
-    PackageList_FreePackageList(&packages);
-    PackageList_dtor(&packages);
+    PackageList_FreePackageList(&AIPackList);
+    PackageList_dtor(&AIPackList);
     dispatch = BaseFormComponent_vftable;
     if (deleteFlags & 1)
     {

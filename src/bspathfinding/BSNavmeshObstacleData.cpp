@@ -217,19 +217,19 @@ public:
     }
 };
 
-struct Recorder
+struct BSNavmeshObstacleCoverData
 {
     void Record(uint32_t kind, void* const& value);
 
     char unk00[0x10];
-    EntryArray entries;   // 10
-    uint32_t kindMask;             // 28
+    EntryArray CoverEdgeArray;   // 10
+    uint32_t uiFlags;             // 28
 };
 
-void Recorder::Record(uint32_t auiEdgeIndex, void* const& arCoverEdge)
+void BSNavmeshObstacleCoverData::Record(uint32_t auiEdgeIndex, void* const& arCoverEdge)
 {
-    kindMask |= 1 << auiEdgeIndex;
-    entries.push_back(arCoverEdge);
+    uiFlags |= 1 << auiEdgeIndex;
+    CoverEdgeArray.push_back(arCoverEdge);
 }
 }   // namespace ns_BSNavmeshObstacleCoverData_AddCoverEdge
 

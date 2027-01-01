@@ -47,20 +47,20 @@ TESDialoguePackageData* TESDialoguePackageData_ctor_PackageDataDialogue(TESDialo
 namespace ns_TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA {
 extern void* const TESDialoguePackageData_vftable[];
 
-struct TESDialoguePackageDataSrc
+struct PACK_DIALOGUE_DATA
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint8_t unk08;
-    uint8_t unk09;
-    uint8_t unk0a;
+    uint32_t fFov;
+    uint32_t iTopicID;
+    uint8_t bNOHeadtracking;
+    uint8_t bDoNotControlTarget;
+    uint8_t bSpeakerMoveTalk;
     uint8_t unk0b;
-    uint32_t unk0c;
-    uint8_t unk10;
+    uint32_t fDistanceStartTalking;
+    uint8_t bSayTo;
     uint8_t unk11;
     uint8_t unk12;
     uint8_t unk13;
-    uint32_t unk14;
+    uint32_t eTriggerType;
 };
 
 // src: RTTI
@@ -83,17 +83,17 @@ struct TESDialoguePackageData
     uint32_t eTriggerType;
 };
 
-TESDialoguePackageData* TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA(TESDialoguePackageData* self, TESDialoguePackageDataSrc* eDialData)
+TESDialoguePackageData* TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA(TESDialoguePackageData* self, PACK_DIALOGUE_DATA* eDialData)
 {
     self->vfptr = (void*)TESDialoguePackageData_vftable;
-    self->fFov = eDialData->unk00;
-    self->bNOHeadtracking = eDialData->unk08;
-    self->ptopic = eDialData->unk04;
-    self->fDistanceStartTalking = eDialData->unk0c;
+    self->fFov = eDialData->fFov;
+    self->bNOHeadtracking = eDialData->bNOHeadtracking;
+    self->ptopic = eDialData->iTopicID;
+    self->fDistanceStartTalking = eDialData->fDistanceStartTalking;
     self->pTargetLocation = 0;
-    self->bDoNotControlTarget = eDialData->unk09;
-    self->bSayTo = eDialData->unk10;
-    self->eTriggerType = eDialData->unk14;
+    self->bDoNotControlTarget = eDialData->bDoNotControlTarget;
+    self->bSayTo = eDialData->bSayTo;
+    self->eTriggerType = eDialData->eTriggerType;
     return self;
 }
 }   // namespace ns_TESDialoguePackageData_ctor_PACK_DIALOGUE_DATA
@@ -131,17 +131,17 @@ struct PackageLocation;
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int fFov; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    unsigned char m20; // +0x20
-    unsigned char m21; // +0x21
+    void* ptopic; // +0x10
+    void* pTargetLocation; // +0x18
+    unsigned char bNOHeadtracking; // +0x20
+    unsigned char bDoNotControlTarget; // +0x21
     uint8_t pad22[0x2];
-    int m24; // +0x24
-    unsigned char m28; // +0x28
+    int fDistanceStartTalking; // +0x24
+    unsigned char bSayTo; // +0x28
     uint8_t pad29[0x3];
-    int m2c; // +0x2c
+    int eTriggerType; // +0x2c
 };
 
 class TESTopic;
@@ -182,16 +182,16 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
     void* value10 = 0;
     if (pcopy != 0)
     {
-        apArg1->fFov = pcopy->m8;
-        apArg1->fDistanceStartTalking = pcopy->m24;
-        apArg1->bNOHeadtracking = pcopy->m20;
+        apArg1->fFov = pcopy->fFov;
+        apArg1->fDistanceStartTalking = pcopy->fDistanceStartTalking;
+        apArg1->bNOHeadtracking = pcopy->bNOHeadtracking;
         if (apArg1->pTargetLocation != 0)
         {
             apArg1->pTargetLocation->vf0(0 + 1);
             apArg1->pTargetLocation = 0;
         }
         void* value9 = 0;
-        if (pcopy->m18 != 0)
+        if (pcopy->pTargetLocation != 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -205,13 +205,13 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apCopy)
                 value7 = result5;
             }
             apArg1->pTargetLocation = (PackageLocation*)value7;
-            PackageLocation_Copy(value7, pcopy->m18, 0);
+            PackageLocation_Copy(value7, pcopy->pTargetLocation, 0);
             value9 = value7;
         }
-        apArg1->ptopic = pcopy->m10;
-        apArg1->bDoNotControlTarget = pcopy->m21;
-        apArg1->bSayTo = pcopy->m28;
-        apArg1->eTriggerType = pcopy->m2c;
+        apArg1->ptopic = pcopy->ptopic;
+        apArg1->bDoNotControlTarget = pcopy->bDoNotControlTarget;
+        apArg1->bSayTo = pcopy->bSayTo;
+        apArg1->eTriggerType = pcopy->eTriggerType;
         value10 = value9;
     }
 }
@@ -365,11 +365,11 @@ class TESDialoguePackageData : public TESPackageData
 public:
     virtual __forceinline ~TESDialoguePackageData() throw()
     {
-        delete condition;
+        delete pTargetLocation;
     }
 
     TESDialoguePackageData* TESDialoguePackageData_scalar_deleting_dtor(uint32_t flags);
-    PackageLocation* condition;
+    PackageLocation* pTargetLocation;
 };
 
 TESDialoguePackageData* TESDialoguePackageData::TESDialoguePackageData_scalar_deleting_dtor(uint32_t flags)

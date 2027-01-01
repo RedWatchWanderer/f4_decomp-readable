@@ -126,7 +126,7 @@ namespace ns_Scaleform_ListAllocBase_dtor_GFx {
 struct Node
 {
     uint8_t unknown000[0x15e0];
-    Node* unknown15e0;
+    Node* pNext;
 };
 
 struct MemoryHeap
@@ -156,7 +156,7 @@ void Scaleform_ListAllocBase_dtor_GFx(Node** object)
     for (;;)
     {
         MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
-        Node* next = current->unknown15e0;
+        Node* next = current->pNext;
         iface->Free(current);
         current = next;
         if (next == NULL)
@@ -170,7 +170,7 @@ namespace ns_Scaleform_ListAllocDH_dtor {
 struct Node
 {
     uint8_t unknown000[0x15e0];
-    Node* unknown15e0;
+    Node* pNext;
 };
 
 struct MemoryHeap
@@ -200,7 +200,7 @@ void Scaleform_ListAllocDH_dtor(Node** object)
     for (;;)
     {
         MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
-        Node* next = current->unknown15e0;
+        Node* next = current->pNext;
         iface->Free(current);
         current = next;
         if (next == NULL)
@@ -219,9 +219,9 @@ struct FontHandle
 {
     void* __restrict m0; // +0x0
     uint8_t pad8[0x8];
-    void* __restrict m10; // +0x10
+    void* __restrict pFontManager; // +0x10
     uint8_t pad18[0x8];
-    void* __restrict m20; // +0x20
+    void* __restrict FontName; // +0x20
     uint8_t pad28[0x8];
     void* pFont; // +0x30
     void* pSourceMovieDef; // +0x38
@@ -262,9 +262,9 @@ void* Scaleform_GFx_FontManager_RemoveFontHandle(void*, void*);
 void Scaleform_GFx_FontHandle_dtor(FontHandle* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_FontHandle_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->pFontManager != 0)
     {
-        Scaleform_GFx_FontManager_RemoveFontHandle((apArg1->m10), apArg1);
+        Scaleform_GFx_FontManager_RemoveFontHandle((apArg1->pFontManager), apArg1);
     }
     if (apArg1->pFont != 0)
     {
@@ -280,7 +280,7 @@ void Scaleform_GFx_FontHandle_dtor(FontHandle* apArg1)
     {
         Scaleform_RefCountImpl_Release(apArg1->pFont);
     }
-    Object2* sub = (Object2*)(((unsigned __int64)apArg1->m20) & 0xfffffffffffffffc);
+    Object2* sub = (Object2*)(((unsigned __int64)apArg1->FontName) & 0xfffffffffffffffc);
     if (_InterlockedDecrement((long*)&sub->m8) == 0)
     {
         Scaleform_Memory_pGlobalHeap->Free(sub);
@@ -322,7 +322,7 @@ struct FontHandle
 {
     void* vtable;
     uint8_t unk08[0x18];
-    uintptr_t taggedPtr;
+    uintptr_t FontName;
     uint8_t unk28[0x08];
     void* pFont;
 };
@@ -337,7 +337,7 @@ void Scaleform_Render_Text_FontHandle_dtor(FontHandle* object)
     if (object->pFont != 0)
         Scaleform_RefCountImpl_Release(object->pFont);
 
-    RefBlock* block = (RefBlock*)(object->taggedPtr & ~(uintptr_t)3);
+    RefBlock* block = (RefBlock*)(object->FontName & ~(uintptr_t)3);
     if (_InterlockedDecrement(&block->refCount) == 0)
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(block);
 
@@ -359,15 +359,15 @@ struct Sprite
     uint8_t pad20[0xb8];
     unsigned char md8; // +0xd8
     uint8_t padd9[0x37];
-    void* m110; // +0x110
+    void* pDef; // +0x110
     uint8_t pad118[0x8];
-    void* m120; // +0x120
-    CharacterHandle* m128; // +0x128
+    void* pDrawingAPI; // +0x120
+    CharacterHandle* pHitAreaHandle; // +0x128
 };
 
 struct CharacterHandle
 {
-    int m0; // +0x0
+    int RefCount; // +0x0
 };
 
 struct MemoryHeap
@@ -403,25 +403,25 @@ void Scaleform_GFx_Sprite_dtor(Sprite* apArg1)
     apArg1->m18 = Scaleform_GFx_Sprite_vftable_LogBase;
     Scaleform_GFx_DisplayList_Clear(&apArg1->md8, apArg1);
     Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(apArg1);
-    void* value6 = apArg1->m128;
-    if (apArg1->m128 != 0)
+    void* value6 = apArg1->pHitAreaHandle;
+    if (apArg1->pHitAreaHandle != 0)
     {
-        CharacterHandle* value3 = apArg1->m128;
-        --apArg1->m128->m0;
-        if (value3->m0 <= 0)
+        CharacterHandle* value3 = apArg1->pHitAreaHandle;
+        --apArg1->pHitAreaHandle->RefCount;
+        if (value3->RefCount <= 0)
         {
             Scaleform_GFx_CharacterHandle_dtor(value3);
             Scaleform_Memory_pGlobalHeap->Free(value3);
         }
         value6 = value3;
     }
-    if (apArg1->m120 != 0)
+    if (apArg1->pDrawingAPI != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(apArg1->m120);
+        Scaleform_RefCountNTSImpl_Release(apArg1->pDrawingAPI);
     }
-    if (apArg1->m110 != 0)
+    if (apArg1->pDef != 0)
     {
-        Scaleform_GFx_Resource_Release(apArg1->m110);
+        Scaleform_GFx_Resource_Release(apArg1->pDef);
     }
     Scaleform_GFx_DisplayObjContainer_dtor(apArg1);
 }
@@ -454,15 +454,15 @@ struct MemoryHeap
 
 extern void* Scaleform_Memory_pGlobalHeap;
 
-struct ListElement
+struct Scaleform_ListAllocBase_PageType
 {
     uint8_t unk00[0x15e0];
-    ListElement* next;
+    Scaleform_ListAllocBase_PageType* pNext;
 };
 
 struct TimelineSnapshot
 {
-    ListElement* SnapshotHeap_FirstPage;
+    Scaleform_ListAllocBase_PageType* SnapshotHeap_FirstPage;
     uint64_t SnapshotHeap_LastPage;
     uint64_t unk10;
     ListNode* SnapshotHeap_FirstEmptySlot;
@@ -492,10 +492,10 @@ void Scaleform_GFx_TimelineSnapshot_dtor(TimelineSnapshot* owner)
 
     (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(owner->SnapshotSortedArray_Data_Data);
 
-    ListElement* element = owner->SnapshotHeap_FirstPage;
+    Scaleform_ListAllocBase_PageType* element = owner->SnapshotHeap_FirstPage;
     while (element != 0)
     {
-        ListElement* next = element->next;
+        Scaleform_ListAllocBase_PageType* next = element->pNext;
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(element);
         element = next;
     }
@@ -852,13 +852,13 @@ DisplayObjectBase* Sprite::AddDisplayObject(
 namespace ns_Scaleform_GFx_Sprite_AdvanceFrame {
 // src: PC_PDB_2019 0x14226b8d0
 extern "C" void Scaleform_RefCountNTSImpl_Release(void* p);
-struct Sprite { char pad[8]; int counter; char pad2[0x20]; int f2c; char pad3[0x3a]; unsigned short f6a; char pad4[1]; unsigned char f6d; char pad5[0x4a]; unsigned char fb8; };
+struct Sprite { char pad[8]; int RefCount; char pad2[0x20]; int Depth; char pad3[0x3a]; unsigned short Flags; char pad4[1]; unsigned char AvmObjOffset; char pad5[0x4a]; unsigned char fb8; };
 void Scaleform_GFx_Sprite_AdvanceFrame(Sprite* self, bool nextFrame, float framePos) {
     if ((self->fb8 & 0xc) != 0) return;
-    if ((self->f6a & 0x1000) != 0) return;
-    if (self->f2c < -1) return;
-    unsigned char n = self->f6d;
-    ++self->counter;
+    if ((self->Flags & 0x1000) != 0) return;
+    if (self->Depth < -1) return;
+    unsigned char n = self->AvmObjOffset;
+    ++self->RefCount;
     if (n != 0) {
         void** obj = (void**)((uintptr_t)self + (uintptr_t)n*4);
         void** vt = (void**)obj[0];
@@ -1116,19 +1116,19 @@ public:
     bool HasAvmObject() const { return AvmObjOffset != 0; }
     AvmDisplayObjBase* GetAvmObjImpl() const { return reinterpret_cast<AvmDisplayObjBase*>(reinterpret_cast<uint32_t*>(const_cast<InteractiveObject*>(this)) + AvmObjOffset); }
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pWeakProxy;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pASRoot;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pRenNode;
+    uint64_t pGeomData;
+    uint64_t pPerspectiveData;
+    uint64_t pIndXFormData;
     uint32_t unk68;
-    uint8_t unk6c;
+    uint8_t BlendMode;
     uint8_t AvmObjOffset;   // 6d
 };
 class Sprite : public InteractiveObject {
@@ -1162,7 +1162,7 @@ struct Object
 struct Sprite
 {
     uint8_t pad0[0x11c];
-    int m11c; // +0x11c
+    int CurrentFrame; // +0x11c
 };
 
 struct Object3
@@ -1184,7 +1184,7 @@ void Scaleform_GFx_Sprite_CreateAndReplaceDisplayObject(Sprite* apArg1, void* po
     {
         if (newChar->m0 != 0)
         {
-            newChar->m0->m30 = apArg1->m11c;
+            newChar->m0->m30 = apArg1->CurrentFrame;
         }
     }
 }
@@ -1247,11 +1247,11 @@ class Sprite
 {
     char pad0[0x6d - 8];  // account for the vptr emitted by the virtual method
 public:
-    unsigned char hitAreaIndex;   // +0x6d
+    unsigned char AvmObjOffset;   // +0x6d
 private:
     char pad1[0x138 - 0x6e];
 public:
-    unsigned char flags;          // +0x138
+    unsigned char Flags;          // +0x138
 
     void ExecuteFrameTags(unsigned int frame);
     virtual void ExecuteFrame0Events();
@@ -1259,22 +1259,22 @@ public:
 
 void Sprite::ExecuteFrame0Events()
 {
-    unsigned char val = flags;
+    unsigned char val = Flags;
     if (!(val & 8))
     {
-        flags = (val & 8) ? val : val | 8;
+        Flags = (val & 8) ? val : val | 8;
 
-        if (hitAreaIndex)
+        if (AvmObjOffset)
         {
-            VObj* obj = (VObj*)((char*)this + (size_t)hitAreaIndex * 4);
+            VObj* obj = (VObj*)((char*)this + (size_t)AvmObjOffset * 4);
             obj->v2()->v27(0);
         }
 
         ExecuteFrameTags(0);
 
-        if (hitAreaIndex)
+        if (AvmObjOffset)
         {
-            VObj* obj = (VObj*)((char*)this + (size_t)hitAreaIndex * 4);
+            VObj* obj = (VObj*)((char*)this + (size_t)AvmObjOffset * 4);
             obj->v2()->v25();
         }
     }
@@ -1458,13 +1458,13 @@ struct Sprite;
 struct Sprite
 {
     uint8_t pad0[0x110];
-    void* m110; // +0x110
+    void* pDef; // +0x110
 };
 
 
 void* Scaleform_GFx_Sprite_GetCharacterDef(Sprite* apArg1)
 {
-    return apArg1->m110;
+    return apArg1->pDef;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetCharacterDef
 
@@ -1474,40 +1474,40 @@ void* Scaleform_GFx_Sprite_GetCharacterDef(Sprite* apArg1)
 struct SpriteStub {
     unsigned __int64 unk000;
     unsigned __int64 unk008;
-    unsigned __int64 unk010;
+    unsigned __int64 pWeakProxy;
     unsigned __int64 unk018;
-    unsigned __int64 unk020;
+    unsigned __int64 pASRoot;
     unsigned __int64 unk028;
     unsigned __int64 unk030;
     unsigned __int64 unk038;
     unsigned __int64 unk040;
-    unsigned __int64 unk048;
-    unsigned __int64 unk050;
-    unsigned __int64 unk058;
-    unsigned __int64 unk060;
+    unsigned __int64 pRenNode;
+    unsigned __int64 pGeomData;
+    unsigned __int64 pPerspectiveData;
+    unsigned __int64 pIndXFormData;
     unsigned __int64 unk068;
-    unsigned __int64 unk070;
+    unsigned __int64 pNameHandle;
     unsigned __int64 unk078;
-    unsigned __int64 unk080;
+    unsigned __int64 pScrollRect;
     unsigned __int64 unk088;
-    unsigned __int64 unk090;
-    unsigned __int64 unk098;
+    unsigned __int64 pPlayNext;
+    unsigned __int64 pPlayPrev;
     unsigned __int64 unk0a0;
-    unsigned __int64 unk0a8;
-    unsigned __int64 unk0b0;
+    unsigned __int64 pPlayPrevOpt;
+    unsigned __int64 pDefImpl;
     unsigned __int64 unk0b8;
     unsigned __int64 unk0c0;
-    unsigned __int64 unk0c8;
-    unsigned __int64 unk0d0;
-    unsigned __int64 unk0d8;
-    unsigned __int64 unk0e0;
-    unsigned __int64 unk0e8;
-    unsigned __int64 unk0f0;
-    unsigned __int64 unk0f8;
+    unsigned __int64 pDisplayCallback;
+    unsigned __int64 DisplayCallbackUserPtr;
+    unsigned __int64 mDisplayList_DisplayObjectArray_Data_Data;
+    unsigned __int64 mDisplayList_DisplayObjectArray_Data_Size;
+    unsigned __int64 mDisplayList_DisplayObjectArray_Data_Policy;
+    unsigned __int64 mDisplayList_DepthToIndexMap;
+    unsigned __int64 mDisplayList_pCachedChar;
     unsigned __int64 unk100;
-    unsigned __int64 unk108;
-    unsigned __int64 unk110;
-    unsigned int unk118;
+    unsigned __int64 pRootNode;
+    unsigned __int64 pDef;
+    unsigned int PlayStatePriv;
     unsigned int CurrentFrame; // 0x11c
 };
 
@@ -1680,13 +1680,13 @@ struct Sprite;
 struct Sprite
 {
     uint8_t pad0[0x130];
-    void* m130; // +0x130
+    void* pHitAreaHolder; // +0x130
 };
 
 
 void* Scaleform_GFx_Sprite_GetHitAreaHolder(Sprite* apArg1)
 {
-    return apArg1->m130;
+    return apArg1->pHitAreaHolder;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetHitAreaHolder
 
@@ -1807,7 +1807,7 @@ public:
 
 private:
     unsigned char m_state[0x65];
-    unsigned char m_dispatchSlot;
+    unsigned char AvmObjOffset;
 };
 }
 }
@@ -1815,7 +1815,7 @@ private:
 int Scaleform::GFx::Sprite::GetLevel() const
 {
     const DisplayObjContainer* container =
-        (const DisplayObjContainer*)((const char*)this + 4 * (size_t)m_dispatchSlot);
+        (const DisplayObjContainer*)((const char*)this + 4 * (size_t)AvmObjOffset);
     return container->GetLevelSource()->GetLevel();
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetLevel
@@ -1829,36 +1829,36 @@ class Sprite {
 public:
     virtual unsigned GetLoadingFrame() const;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pWeakProxy;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pASRoot;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pRenNode;
+    uint64_t pGeomData;
+    uint64_t pPerspectiveData;
+    uint64_t pIndXFormData;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pNameHandle;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pScrollRect;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPlayNext;
+    uint64_t pPlayPrev;
     uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t pPlayPrevOpt;
+    uint64_t pDefImpl;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t pDisplayCallback;
+    uint64_t DisplayCallbackUserPtr;
+    uint64_t mDisplayList_DisplayObjectArray_Data_Data;
+    uint64_t mDisplayList_DisplayObjectArray_Data_Size;
+    uint64_t mDisplayList_DisplayObjectArray_Data_Policy;
+    uint64_t mDisplayList_DepthToIndexMap;
+    uint64_t mDisplayList_pCachedChar;
     uint64_t unk100;
     MovieDefRootNode* pRootNode;   // 108
     TimelineDef* pDef;             // 110
@@ -1880,26 +1880,26 @@ struct MovieImpl;
 struct Sprite
 {
     uint8_t pad0[0x20];
-    ASMovieRootBase* m20; // +0x20
+    ASMovieRootBase* pASRoot; // +0x20
     void* GetMovieHeap();
 };
 
 struct ASMovieRootBase
 {
     uint8_t pad0[0x10];
-    MovieImpl* m10; // +0x10
+    MovieImpl* pMovieImpl; // +0x10
 };
 
 struct MovieImpl
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* pHeap; // +0x40
 };
 
 
 void* Sprite::GetMovieHeap()
 {
-    return m20->m10->m40;
+    return pASRoot->pMovieImpl->pHeap;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetMovieHeap
 
@@ -1929,16 +1929,16 @@ namespace ns_Scaleform_GFx_Sprite_GetPlayState {
 struct Sprite
 {
     uint8_t unk00[0x6a];
-    uint16_t flags;
+    uint16_t Flags;
     uint8_t unk6c[0x118 - 0x6c];
-    uint32_t value;
+    uint32_t PlayStatePriv;
 };
 
 uint32_t Scaleform_GFx_Sprite_GetPlayState(const Sprite* object)
 {
-    uint16_t flags = object->flags;
+    uint16_t flags = object->Flags;
     if ((uint8_t)((flags >> 0xb) & 1))
-        return object->value;
+        return object->PlayStatePriv;
     return Scaleform::GFx::State_Stopped;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetPlayState
@@ -2087,17 +2087,17 @@ class Sprite
 {
 public:
     char pad00[0xd8];
-    DisplayEntry* DisplayEntries;       // 0xd8
-    uint64_t DisplayCount;              // 0xe0
+    DisplayEntry* mDisplayList_DisplayObjectArray_Data_Data;       // 0xd8
+    uint64_t mDisplayList_DisplayObjectArray_Data_Size;              // 0xe0
     void GetTextSnapshot(StaticTextSnapshotData* pdata) const;
 };
 
 // src: PC_PDB_2019 0x14226c3f0
 void Sprite::GetTextSnapshot(StaticTextSnapshotData* pdata) const
 {
-    for (uint64_t i = 0, n = DisplayCount; i < n; i++)
+    for (uint64_t i = 0, n = mDisplayList_DisplayObjectArray_Data_Size; i < n; i++)
     {
-        DisplayObjectBase* ch = DisplayEntries[i].pCharacter;
+        DisplayObjectBase* ch = mDisplayList_DisplayObjectArray_Data_Data[i].pCharacter;
         if (ch)
         {
             Resource* res = ch->GetResource();
@@ -3231,7 +3231,7 @@ struct Sprite
     uint8_t pad8[0x10];
     unsigned char m18; // +0x18
     uint8_t pad19[0xf7];
-    TimelineDef* m110; // +0x110
+    TimelineDef* pDef; // +0x110
     bool GotoLabeledFrame(void* apArg2, int apArg3);
 };
 
@@ -3258,7 +3258,7 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_LogWarning(void*, con
 bool Sprite::GotoLabeledFrame(void* label, int offset)
 {
     unsigned int targetFrame;
-    TimelineDef* value = m110;
+    TimelineDef* value = pDef;
     targetFrame = 0xffffffff;
     if ((value->GetLabeledFrame(label, &targetFrame, 0)) != 0)
     {
@@ -3273,12 +3273,12 @@ bool Sprite::GotoLabeledFrame(void* label, int offset)
 // @f4 0x14226c9d0  Scaleform/gfx/GFx_Sprite.h:213
 struct UnkObject {
     uint8_t unk00[0x138];
-    uint8_t flags;
+    uint8_t Flags;
 };
 
 uint32_t Scaleform_GFx_Sprite_HasLooped(const UnkObject* obj)
 {
-    return (obj->flags >> 1) & 1;
+    return (obj->Flags >> 1) & 1;
 }
 
 // @f4 0x14226c9e0  Scaleform/gfx/GFx_Sprite.cpp:964
@@ -3498,10 +3498,10 @@ struct AvmDisplayObjBase {
 
 struct Sprite {
     uint32_t slots[0x1b];
-    uint8_t unk6c;
-    uint8_t index6d;
+    uint8_t BlendMode;
+    uint8_t AvmObjOffset;
     uint8_t unk6e[0xcb];
-    uint8_t mode;
+    uint8_t FocusEnabled;
 };
 
 bool Scaleform_GFx_InteractiveObject_IsFocusEnabled(Sprite* state, int action);
@@ -3511,9 +3511,9 @@ bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int fmt)
     if (fmt == Scaleform::GFx::GFx_FocusMovedByMouse)
         return Scaleform_GFx_InteractiveObject_IsFocusEnabled(state, fmt);
 
-    if (state->mode == 0)
+    if (state->FocusEnabled == 0)
     {
-        uint8_t index = state->index6d;
+        uint8_t index = state->AvmObjOffset;
         if (index != 0)
         {
             AvmDisplayObjBase* handler = reinterpret_cast<AvmDisplayObjBase*>(&state->slots[index]);
@@ -3521,9 +3521,9 @@ bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int fmt)
             return result->unka0(fmt);
         }
     }
-    if (state->mode == 2)
+    if (state->FocusEnabled == 2)
     {
-        uint8_t index = state->index6d;
+        uint8_t index = state->AvmObjOffset;
         if (index != 0)
         {
             AvmDisplayObjBase* handler = reinterpret_cast<AvmDisplayObjBase*>(&state->slots[index]);
@@ -3532,7 +3532,7 @@ bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int fmt)
         }
         return false;
     }
-    return state->mode == 1;
+    return state->FocusEnabled == 1;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_IsFocusEnabled
 
@@ -3549,7 +3549,7 @@ public:
     bool IsFocused(const InteractiveObject* ch) const;
 
     char pad00[0x50];
-    bool bFlag50;                   // 0x50
+    bool FocusRectShown;                   // 0x50
     char pad51[0x60 - 0x51];
 };
 
@@ -3560,7 +3560,7 @@ public:
 
     char pad00[10576];
     FocusGroupDescr FocusGroups[16];            // 10576
-    unsigned int FocusGroupsCnt_pad;            // 12112
+    unsigned int FocusGroupsCnt;            // 12112
     unsigned char FocusGroupIndexes[16];        // 12116
 };
 
@@ -3568,7 +3568,7 @@ public:
 bool MovieImpl::IsKeyboardFocused(const InteractiveObject* ch, unsigned int controllerIdx) const
 {
     if (FocusGroups[FocusGroupIndexes[controllerIdx]].IsFocused(ch)
-        && FocusGroups[FocusGroupIndexes[controllerIdx]].bFlag50)
+        && FocusGroups[FocusGroupIndexes[controllerIdx]].FocusRectShown)
         return true;
     return false;
 }
@@ -3623,8 +3623,8 @@ struct DisplayObjectBase
 struct Sprite
 {
     uint32_t unknown000[0x1b];
-    uint8_t unknown06c;
-    uint8_t unknown06d;
+    uint8_t BlendMode;
+    uint8_t AvmObjOffset;
     uint8_t unknown06e[0xd2];
 };
 
@@ -3633,7 +3633,7 @@ struct Sprite
 
 bool Scaleform_GFx_Sprite_IsLevelMovie(const Scaleform::GFx::Sprite* object)
 {
-    uint8_t index = object->unknown06d;
+    uint8_t index = object->AvmObjOffset;
     if (index != 0)
     {
         uint64_t wideIndex = index;
@@ -3799,7 +3799,7 @@ namespace ns_Scaleform_GFx_Sprite_MustBeInPlaylist {
 struct Sprite
 {
     uint8_t unk00[0x6d];
-    uint8_t index;
+    uint8_t AvmObjOffset;
     bool MustBeInPlaylist();
 };
 
@@ -3848,7 +3848,7 @@ struct AvmSpriteBase
 
 bool Sprite::MustBeInPlaylist()
 {
-    uint8_t index = this->index;
+    uint8_t index = this->AvmObjOffset;
     if (index != 0)
     {
         AvmDisplayObjBase* base = (AvmDisplayObjBase*)((uint32_t*)this + (uint32_t)index);
@@ -3887,19 +3887,19 @@ public:
     bool HasAvmObject() const { return AvmObjOffset != 0; }
     AvmDisplayObjBase* GetAvmObjImpl() const { return reinterpret_cast<AvmDisplayObjBase*>(reinterpret_cast<size_t>(this) + static_cast<size_t>(AvmObjOffset) * 4); }
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pWeakProxy;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pASRoot;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pRenNode;
+    uint64_t pGeomData;
+    uint64_t pPerspectiveData;
+    uint64_t pIndXFormData;
     uint32_t unk68;
-    uint8_t unk6c;
+    uint8_t BlendMode;
     uint8_t AvmObjOffset;   // 6d
 };
 class Sprite : public DisplayObjectBase {
@@ -3973,15 +3973,15 @@ public:
 
 private:
     unsigned char displayObjectState[0x6d - sizeof(void*)];
-    unsigned char avmObjectOffsetInWords;
+    unsigned char AvmObjOffset;
 };
 
 // src: PC_PDB_2019 0x14226cdc0
 void Sprite::OnEventLoadProgress() {
-    if (avmObjectOffsetInWords) {
+    if (AvmObjOffset) {
         EventId event(EventId::Event_LoadProgress);
         AvmDisplayObjBase* avm = reinterpret_cast<AvmDisplayObjBase*>(
-            reinterpret_cast<unsigned char*>(this) + sizeof(uint32_t) * avmObjectOffsetInWords);
+            reinterpret_cast<unsigned char*>(this) + sizeof(uint32_t) * AvmObjOffset);
         avm->ToAvmSpriteBase()->OnEvent(event);
     }
 }
@@ -4021,15 +4021,15 @@ public:
 };
 
 class CharacterHandlePtr {
-    CharacterHandle* pHandle;
+    CharacterHandle* pObject;
 
 public:
-    operator bool() const { return pHandle != nullptr; }
+    operator bool() const { return pObject != nullptr; }
     void Clear()
     {
-        if (pHandle)
-            pHandle->Release();
-        pHandle = nullptr;
+        if (pObject)
+            pObject->Release();
+        pObject = nullptr;
     }
 };
 
@@ -4061,7 +4061,7 @@ protected:
     enum { Flag_Unloaded = 0x1000 };
     unsigned char characterState[0x62];
     unsigned short Flags;
-    unsigned char depthState;
+    unsigned char BlendMode;
     unsigned char AvmObjOffset;
 
     AvmDisplayObjBase* GetAvmObj()
@@ -4666,10 +4666,10 @@ public:
 }
 }
 
-struct FocusController140226d1a0 {
+struct Scaleform_GFx_MovieImpl {
     uint8_t unk00[0x2f54];
     uint8_t table[0x2c];
-    uint32_t flags;
+    uint32_t Flags;
 };
 
 struct FocusEvent140226d1a0 {
@@ -4699,13 +4699,13 @@ bool Scaleform::GFx::Sprite::OnLosingKeyboardFocus(Scaleform::GFx::InteractiveOb
     if (!((bool (*)(void*))((void**)*(void**)focusNode)[12])(focusNode))
         return true;
 
-    FocusController140226d1a0* controller = *(FocusController140226d1a0**)((uint8_t*)pDef + 0x10);
+    Scaleform_GFx_MovieImpl* controller = *(Scaleform_GFx_MovieImpl**)((uint8_t*)pDef + 0x10);
     uint64_t index = (uint64_t)controller->table[controllerIdx] + 0x6f;
     uint64_t tableIndex = (index + index * 2) * 32;
     if (!*(uint8_t*)((uint8_t*)controller + tableIndex))
         return true;
 
-    unsigned int state = (controller->flags >> 28) & 3;
+    unsigned int state = (controller->Flags >> 28) & 3;
     state = (state == 3) ? 0xffffffffu : state;
     if (state == 1)
         return true;
@@ -4953,19 +4953,19 @@ public:
 
 private:
     void*             unk08;
-    void*             unk10;
+    void*             pWeakProxy;
     void*             unk18;
-    void*             unk20;
+    void*             pASRoot;
     void*             unk28;
     void*             unk30;
     InteractiveObject* pParent;      // 0x38
     void*             unk40;
-    void*             unk48;
-    void*             unk50;
-    void*             unk58;
-    void*             unk60;
+    void*             pRenNode;
+    void*             pGeomData;
+    void*             pPerspectiveData;
+    void*             pIndXFormData;
     unsigned int      unk68;
-    unsigned char     unk6c;
+    unsigned char     BlendMode;
     unsigned char     AvmObjOffset;  // 0x6d: offset * 4 from the object start to the AVM part
 };
 
@@ -5078,13 +5078,13 @@ inline InteractiveObject* DisplayObjectBase::CharToInteractiveObject()
 
 class Sprite : public InteractiveObject {
     struct DisplayEntry {
-        DisplayObjectBase* character;
+        DisplayObjectBase* pCharacter;
         unsigned entryState[2];
     };
 
     unsigned char spriteState[0x18];
-    DisplayEntry* displayEntries;
-    size_t displayCount;
+    DisplayEntry* mDisplayList_DisplayObjectArray_Data_Data;
+    size_t mDisplayList_DisplayObjectArray_Data_Size;
 
 public:
     virtual void PropagateNoAdvanceGlobalFlag();
@@ -5094,9 +5094,9 @@ public:
 void Sprite::PropagateNoAdvanceGlobalFlag()
 {
     const bool noAdvance = GetNoAdvanceGlobalFlag();
-    size_t count = displayCount;
+    size_t count = mDisplayList_DisplayObjectArray_Data_Size;
     for (size_t i = 0; count; ++i, --count) {
-        InteractiveObject* child = displayEntries[i].character->CharToInteractiveObject();
+        InteractiveObject* child = mDisplayList_DisplayObjectArray_Data_Data[i].pCharacter->CharToInteractiveObject();
         if (child) {
             child->SetNoAdvanceGlobalFlag(GetNoAdvanceGlobalFlag() || noAdvance);
             child->PropagateChildNoAdvanceGlobalFlag();
@@ -5840,7 +5840,7 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pDefImpl;
     uint64_t unk28;
     uint64_t unk30;
     FontManager* pFontManager;   // 38
@@ -5850,36 +5850,36 @@ public:
     void SetIMECandidateListFont(FontHandle* pfontHandle);
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pWeakProxy;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pASRoot;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t pRenNode;
+    uint64_t pGeomData;
+    uint64_t pPerspectiveData;
+    uint64_t pIndXFormData;
     uint64_t unk68;
-    uint64_t unk70;
+    uint64_t pNameHandle;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pScrollRect;
     uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPlayNext;
+    uint64_t pPlayPrev;
     uint64_t unka0;
-    uint64_t unka8;
-    uint64_t unkb0;
+    uint64_t pPlayPrevOpt;
+    uint64_t pDefImpl;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
+    uint64_t pDisplayCallback;
+    uint64_t DisplayCallbackUserPtr;
+    uint64_t mDisplayList_DisplayObjectArray_Data_Data;
+    uint64_t mDisplayList_DisplayObjectArray_Data_Size;
+    uint64_t mDisplayList_DisplayObjectArray_Data_Policy;
+    uint64_t mDisplayList_DepthToIndexMap;
+    uint64_t mDisplayList_pCachedChar;
     uint64_t unk100;
     MovieDefRootNode* pRootNode;   // 108
 };
@@ -5897,7 +5897,7 @@ namespace ns_Scaleform_GFx_Sprite_SetLoadedSeparately {
 struct Sprite
 {
     uint8_t unk00[0x138];
-    uint8_t flags;
+    uint8_t Flags;
     void SetLoadedSeparately(bool enable);
 };
 
@@ -5905,12 +5905,12 @@ void Scaleform_GFx_DisplayObjContainer_AssignRootNode(Sprite* object, uint8_t va
 
 void Sprite::SetLoadedSeparately(bool v)
 {
-    uint32_t flags = this->flags;
+    uint32_t flags = this->Flags;
     if (v)
         flags |= 0x10;
     else
         flags &= 0xffffffef;
-    this->flags = (uint8_t)flags;
+    this->Flags = (uint8_t)flags;
 
     if (v)
         Scaleform_GFx_DisplayObjContainer_AssignRootNode(this, 0);
@@ -5986,23 +5986,23 @@ namespace ns_Scaleform_GFx_Sprite_SetPlayState {
 struct Sprite
 {
     char pad00[0x2c];
-    int32_t unk2c;
+    int32_t Depth;
     char pad30[0x6a - 0x30];
-    uint16_t flags6a;
+    uint16_t Flags;
     char pad6c[0x118 - 0x6c];
-    uint32_t unk118;
+    uint32_t PlayStatePriv;
 };
 
 void Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Sprite(Sprite* object);
 
 void Scaleform_GFx_Sprite_SetPlayState(Sprite* object, uint32_t s)
 {
-    uint16_t flags = object->flags6a;
-    object->unk118 = s;
+    uint16_t flags = object->Flags;
+    object->PlayStatePriv = s;
 
     if ((flags & 0x1000) != 0)
         return;
-    if (object->unk2c < -1)
+    if (object->Depth < -1)
         return;
     if (((uint8_t)(flags >> 4) & 1) == 0)
         Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Sprite(object);
@@ -6026,12 +6026,12 @@ void Scaleform_GFx_Sprite_SetRootNodeLoadingStat(int64_t self,uint32_t bytesLoad
 struct FlagsObject
 {
     uint8_t unk00[0x6a];
-    uint16_t flags;
+    uint16_t Flags;
 };
 
 void Scaleform_GFx_DisplayObjectBase_SetSpriteFlag(FlagsObject* object)
 {
-    object->flags |= 0x400;
+    object->Flags |= 0x400;
 }
 
 // @f4 0x14226db30  Scaleform/gfx/GFx_Sprite.h:150
@@ -6075,7 +6075,7 @@ public:
 struct MovieRoot
 {
     char pad00[0x10];
-    MovieImpl* pMovie;          // 0x10
+    MovieImpl* pMovieImpl;          // 0x10
 };
 
 class DisplayObjectBase
@@ -6208,7 +6208,7 @@ public:
     bool IsAdvanceDisabled() const { return (Flags >> 22) & 1; }
 
     char pad08[0x20 - 0x08];
-    MovieRoot* pRoot;           // 0x20
+    MovieRoot* pASRoot;           // 0x20
     char pad28[0xb8 - 0x28];
     unsigned long Flags;        // 0xb8
 };
@@ -6224,7 +6224,7 @@ public:
 void Sprite::SetVisible(bool visible)
 {
     SetVisibleFlag(visible);
-    MovieImpl* pMovie = pRoot->pMovie;
+    MovieImpl* pMovie = pASRoot->pMovieImpl;
     bool noAdvance = !visible && pMovie->IsAdvanceAllowedFlag();
     if (noAdvance != IsNoAdvanceLocal())
     {
@@ -6251,7 +6251,7 @@ namespace ns_Scaleform_ListAllocBase_freeMem_GFx {
 struct Node
 {
     uint8_t unknown000[0x15e0];
-    Node* unknown15e0;
+    Node* pNext;
 };
 
 struct MemoryHeap
@@ -6281,7 +6281,7 @@ void Scaleform_ListAllocBase_freeMem_GFx(Node** object)
     for (;;)
     {
         MemoryHeap* iface = Scaleform_Memory_pGlobalHeap;
-        Node* next = current->unknown15e0;
+        Node* next = current->pNext;
         iface->Free(current);
         current = next;
         if (next == NULL)

@@ -51,28 +51,28 @@ void MagicItem_InitializeData(void*);
 
 struct S3570 {
     char pad[0xd0];
-    int d0;
-    int d4;
-    int d8;
-    int dc;
-    int e0;
-    int e4;
-    int e8;
+    int data_iCostOverride;
+    int data_iFlags;
+    int data_eCastingType;
+    int data_iChargeOverride;
+    int data_eDelivery;
+    int data_eSpellType;
+    int data_fChargeTime;
     char pad2[0xf0 - 0xec];
-    uint64_t f0, f8;
+    uint64_t data_pBaseEnchantment, data_pWornRestrictions;
 };
 
 void EnchantmentItem_InitializeData(S3570* self)
 {
-    self->d0 = -1;
-    self->dc = -1;
-    self->e4 = 6;
-    self->d8 = 3;
-    self->e0 = 5;
-    self->d4 = 0;
-    self->e8 = 0;
-    self->f0 = 0;
-    self->f8 = 0;
+    self->data_iCostOverride = -1;
+    self->data_iChargeOverride = -1;
+    self->data_eSpellType = 6;
+    self->data_eCastingType = 3;
+    self->data_eDelivery = 5;
+    self->data_iFlags = 0;
+    self->data_fChargeTime = 0;
+    self->data_pBaseEnchantment = 0;
+    self->data_pWornRestrictions = 0;
     MagicItem_InitializeData(self);
 }
 
@@ -86,10 +86,10 @@ void EnchantmentItem_ClearData(EnchantmentItem* self) { MagicItem_RemoveAllEffec
 
 // @f4 0x1400735e0  shared/magic/EnchantmentItem.cpp:68
 namespace ns_EnchantmentItem_InitItemImpl {
-class TESForm{public:virtual ~TESForm();unsigned f8,fc,flags,f14;bool IsDeleted()const{return (flags>>3)&1;}void* GetFile(int);};
+class TESForm{public:virtual ~TESForm();unsigned f8,fc,iFormFlags,iFormID;bool IsDeleted()const{return (iFormFlags>>3)&1;}void* GetFile(int);};
 class EnchantmentItem:public TESForm{};void TESForm_AddCompileIndex(unsigned&,void*);TESForm* TESForm_GetFormByNumericID(unsigned);
-class Object:public TESForm{public:char unknown18[0xd8];EnchantmentItem* enchantment;BGSListForm* list;void MagicItem_InitItemImpl();void EnchantmentItem_InitItemImpl();};
-void Object::EnchantmentItem_InitItemImpl(){if(IsDeleted())return;MagicItem_InitItemImpl();EnchantmentItem* e=enchantment;unsigned uiID=(unsigned)(size_t)e;if(uiID){TESForm_AddCompileIndex(uiID,GetFile(-1));e=dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(uiID));}enchantment=e;BGSListForm* l=list;uiID=(unsigned)(size_t)l;if(uiID){TESForm_AddCompileIndex(uiID,GetFile(-1));l=dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(uiID));}list=l;}
+class Object:public TESForm{public:char unknown18[0xd8];EnchantmentItem* data_pBaseEnchantment;BGSListForm* data_pWornRestrictions;void MagicItem_InitItemImpl();void EnchantmentItem_InitItemImpl();};
+void Object::EnchantmentItem_InitItemImpl(){if(IsDeleted())return;MagicItem_InitItemImpl();EnchantmentItem* e=data_pBaseEnchantment;unsigned uiID=(unsigned)(size_t)e;if(uiID){TESForm_AddCompileIndex(uiID,GetFile(-1));e=dynamic_cast<EnchantmentItem*>(TESForm_GetFormByNumericID(uiID));}data_pBaseEnchantment=e;BGSListForm* l=data_pWornRestrictions;uiID=(unsigned)(size_t)l;if(uiID){TESForm_AddCompileIndex(uiID,GetFile(-1));l=dynamic_cast<BGSListForm*>(TESForm_GetFormByNumericID(uiID));}data_pWornRestrictions=l;}
 }   // namespace ns_EnchantmentItem_InitItemImpl
 
 // @f4 0x1400736c0  shared/magic/EnchantmentItem.cpp:130
@@ -100,7 +100,7 @@ public:
     virtual ~TESForm();
 
     uint8_t unk08[0x1a - 0x08];
-    uint8_t formType;  // 1a
+    uint8_t cFormType;  // 1a
     uint8_t unk1b[0x20 - 0x1b];
 };
 
@@ -139,7 +139,7 @@ bool EnchantmentItem_IsValidEnchantForObject(const MagicItem* item, TESForm* apO
     bool result = false;
     if (pobject)
     {
-        int type = pobject->formType;
+        int type = pobject->cFormType;
         switch (type)
         {
         case 0x1d:
@@ -283,41 +283,41 @@ struct EffectSetting
 };
 
 // The other object: only its dword at 0xA8 matters here.
-struct UnkFlagQuery
+struct MagicItem
 {
     uint64_t unk000; // 000
-    uint64_t unk008; // 008
+    uint64_t SourceFiles; // 008
     uint64_t unk010; // 010
     uint64_t unk018; // 018
     uint64_t unk020; // 020
     uint64_t unk028; // 028
     uint64_t unk030; // 030
-    uint64_t unk038; // 038
+    uint64_t ObjectTemplate_ItemA_pBuffer; // 038
     uint64_t unk040; // 040
     uint64_t unk048; // 048
     uint64_t unk050; // 050
-    uint64_t unk058; // 058
-    uint64_t unk060; // 060
+    uint64_t PreviewTransform_pTransform; // 058
+    uint64_t SoundTagComponent; // 060
     uint64_t unk068; // 068
-    uint64_t unk070; // 070
+    uint64_t strFullName; // 070
     uint64_t unk078; // 078
     uint64_t unk080; // 080
-    uint64_t unk088; // 088
+    uint64_t pKeywordsA; // 088
     uint64_t unk090; // 090
-    uint64_t unk098; // 098
+    uint64_t listOfEffects_pBuffer; // 098
     uint64_t unk0A0; // 0A0
-    uint32_t unk0A8; // 0A8
+    uint32_t listOfEffects_iSize; // 0A8
 };
 
 int32_t EffectArchetypes_GetAssociatedFormType(uint32_t id);
-bool MagicItem_HasEffect_EffectFlag(UnkFlagQuery* target, uint32_t flags);
+bool MagicItem_HasEffect_EffectFlag(MagicItem* target, uint32_t flags);
 
 // Whether the owner's id is live and carries the 0x40000 bit, and the target does
 // not itself answer for that flag.
-bool EnchantmentItem_EnchantmentItemFilterValidationFunction(EffectSetting* apCheckEffect, UnkFlagQuery* apValidationItem)
+bool EnchantmentItem_EnchantmentItemFilterValidationFunction(EffectSetting* apCheckEffect, MagicItem* apValidationItem)
 {
     bool result = true;
-    if (apValidationItem->unk0A8 != 0 && EffectArchetypes_GetAssociatedFormType(apCheckEffect->data_eArchetype) && static_cast<bool>(apCheckEffect->data.flag40000))
+    if (apValidationItem->listOfEffects_iSize != 0 && EffectArchetypes_GetAssociatedFormType(apCheckEffect->data_eArchetype) && static_cast<bool>(apCheckEffect->data.flag40000))
         result = !MagicItem_HasEffect_EffectFlag(apValidationItem, ::EffectSetting::USE_ASSOCIATED_WEAPON);
     return result;
 }
@@ -328,34 +328,34 @@ bool EnchantmentItem_EnchantmentItemFilterValidationFunction(EffectSetting* apCh
 struct UnkHeldValueOwner
 {
     uint64_t unk000; // 000
-    uint64_t unk008; // 008
+    uint64_t SourceFiles; // 008
     uint64_t unk010; // 010
     uint64_t unk018; // 018
     uint64_t unk020; // 020
     uint64_t unk028; // 028
     uint64_t unk030; // 030
-    uint64_t unk038; // 038
+    uint64_t ObjectTemplate_ItemA_pBuffer; // 038
     uint64_t unk040; // 040
     uint64_t unk048; // 048
     uint64_t unk050; // 050
-    uint64_t unk058; // 058
-    uint64_t unk060; // 060
+    uint64_t PreviewTransform_pTransform; // 058
+    uint64_t SoundTagComponent; // 060
     uint64_t unk068; // 068
-    uint64_t unk070; // 070
+    uint64_t strFullName; // 070
     uint64_t unk078; // 078
     uint64_t unk080; // 080
-    uint64_t unk088; // 088
+    uint64_t pKeywordsA; // 088
     uint64_t unk090; // 090
-    uint64_t unk098; // 098
+    uint64_t listOfEffects_pBuffer; // 098
     uint64_t unk0A0; // 0A0
     uint64_t unk0A8; // 0A8
     uint64_t unk0B0; // 0B0
-    uint64_t unk0B8; // 0B8
+    uint64_t pAVEffectSetting; // 0B8
     uint64_t unk0C0; // 0C0
-    uint64_t unk0C8; // 0C8
+    uint64_t spPreloadedItem; // 0C8
     uint64_t unk0D0; // 0D0
 
-    uint32_t unkD8; // 0D8
+    uint32_t data_eCastingType; // 0D8
 };
 
 void MagicItem_SetCastingType(UnkHeldValueOwner* owner, uint32_t value);
@@ -363,7 +363,7 @@ void MagicItem_SetCastingType(UnkHeldValueOwner* owner, uint32_t value);
 // Stores the value and lets the follow-up call refresh what depends on it.
 void EnchantmentItem_SetCastingType(UnkHeldValueOwner* owner, uint32_t value)
 {
-    owner->unkD8 = value;
+    owner->data_eCastingType = value;
     MagicItem_SetCastingType(owner, value);
 }
 
@@ -641,7 +641,7 @@ float __fastcall EnchantmentItem_GetChargeTime(EnchantmentItem* a_this)
 
 // @f4 0x140073a60  shared/magic/EnchantmentItem.cpp:118
 struct Flags_73a60 { char pad[4]; uint8_t flag : 1; uint8_t rest : 7; };
-struct S_73a60 { void* vt; char pad[0xd4]; uint32_t f_dc; };
+struct S_73a60 { void* vt; char pad[0xd4]; uint32_t data_iChargeOverride; };
 extern "C" void MagicItem_GetCost(void*, uint32_t);
 extern "C" float MagicFormulas_GetEnchantmentCharge();
 int32_t EnchantmentItem_GetCharge(S_73a60* self)
@@ -649,7 +649,7 @@ int32_t EnchantmentItem_GetCharge(S_73a60* self)
     void** vt = (void**)self->vt;
     void* r = ((void*(*)(void*))vt[0x400/8])(self);
     if (((Flags_73a60*)r)->flag)
-        return self->f_dc;
+        return self->data_iChargeOverride;
     MagicItem_GetCost(self, 0);
     return (int)MagicFormulas_GetEnchantmentCharge();
 }
@@ -852,9 +852,9 @@ restoreMemoryContext:
 namespace ns_EnchantmentItem_InitFromChunk {
 void TESFile_GetChunkDataStructStream_EnchantmentItem_Data(void*, void*);
 
-struct SCA0 { char pad[0xd0]; int v; };
+struct EnchantmentItem { char pad[0xd0]; int v; };
 
-void FUN_140073CA0(SCA0* self, void* apFile)
+void FUN_140073CA0(EnchantmentItem* self, void* apFile)
 {
     TESFile_GetChunkDataStructStream_EnchantmentItem_Data(apFile, &self->v);
 }
@@ -864,18 +864,18 @@ void FUN_140073CA0(SCA0* self, void* apFile)
 // Private stand-in (Q5 debt): a tagged record with a scattered field block.
 struct TaggedRecord {
     char pad0000[0x1A];
-    unsigned char tag;           // 0x1A
+    unsigned char cFormType;           // 0x1A
     char pad001B[0xB5];
-    unsigned int fD0;            // 0xD0
-    unsigned int fD4;            // 0xD4
-    unsigned int fD8;            // 0xD8
-    unsigned int fDC;            // 0xDC
-    unsigned int fE0;            // 0xE0
-    unsigned int fE4;            // 0xE4
-    unsigned int fE8;            // 0xE8
+    unsigned int data_iCostOverride;            // 0xD0
+    unsigned int data_iFlags;            // 0xD4
+    unsigned int data_eCastingType;            // 0xD8
+    unsigned int data_iChargeOverride;            // 0xDC
+    unsigned int data_eDelivery;            // 0xE0
+    unsigned int data_eSpellType;            // 0xE4
+    unsigned int data_fChargeTime;            // 0xE8
     unsigned int pad0EC;
-    unsigned long long fF0;      // 0xF0
-    unsigned long long fF8;      // 0xF8
+    unsigned long long data_pBaseEnchantment;      // 0xF0
+    unsigned long long data_pWornRestrictions;      // 0xF8
 };
 
 // Copies the record block when the tags agree; a missing source is tolerated.
@@ -884,31 +884,31 @@ void EnchantmentItem_CopyMagicItemData(TaggedRecord* dst, const TaggedRecord* sr
     if (src == NULL) {
         return;
     }
-    if (src->tag == dst->tag) {
-        dst->fD0 = src->fD0;
-        dst->fD4 = src->fD4;
-        dst->fE4 = src->fE4;
-        dst->fD8 = src->fD8;
-        dst->fDC = src->fDC;
-        dst->fE0 = src->fE0;
-        dst->fE8 = src->fE8;
-        dst->fF0 = src->fF0;
-        dst->fF8 = src->fF8;
+    if (src->cFormType == dst->cFormType) {
+        dst->data_iCostOverride = src->data_iCostOverride;
+        dst->data_iFlags = src->data_iFlags;
+        dst->data_eSpellType = src->data_eSpellType;
+        dst->data_eCastingType = src->data_eCastingType;
+        dst->data_iChargeOverride = src->data_iChargeOverride;
+        dst->data_eDelivery = src->data_eDelivery;
+        dst->data_fChargeTime = src->data_fChargeTime;
+        dst->data_pBaseEnchantment = src->data_pBaseEnchantment;
+        dst->data_pWornRestrictions = src->data_pWornRestrictions;
     }
 }
 
 // @f4 0x140073d50  shared/magic/EnchantmentItem.cpp:324
 namespace ns_EnchantmentItem_Data_LoadFrom {
 struct Data {
-    int cost;
+    int iCostOverride;
     unsigned iFlags;
-    unsigned castType;
-    int amount;
-    unsigned targetType;
-    unsigned enchantType;
-    float chargeTime;
-    unsigned __int64 baseEnchantment;
-    unsigned __int64 wornRestrictions;
+    unsigned eCastingType;
+    int iChargeOverride;
+    unsigned eDelivery;
+    unsigned eSpellType;
+    float fChargeTime;
+    unsigned __int64 pBaseEnchantment;
+    unsigned __int64 pWornRestrictions;
 };
 
 struct ScrapStreamer {
@@ -933,16 +933,16 @@ void EnchantmentItem_Data_LoadFrom(Data* data, ScrapStreamer* arStreamer)
     unsigned uiwornRestrictions = 0;
     arStreamer->Read(icostOverride);
     arStreamer->Read(uiflags);
-    arStreamer->Read(data->castType);
-    arStreamer->Read(data->amount);
-    arStreamer->Read(data->targetType);
-    arStreamer->Read(data->enchantType);
-    arStreamer->Read(data->chargeTime);
+    arStreamer->Read(data->eCastingType);
+    arStreamer->Read(data->iChargeOverride);
+    arStreamer->Read(data->eDelivery);
+    arStreamer->Read(data->eSpellType);
+    arStreamer->Read(data->fChargeTime);
     arStreamer->Read(baseEnchantment);
     arStreamer->Read(uiwornRestrictions);
-    data->baseEnchantment = baseEnchantment;
-    data->wornRestrictions = uiwornRestrictions;
-    data->cost = icostOverride;
+    data->pBaseEnchantment = baseEnchantment;
+    data->pWornRestrictions = uiwornRestrictions;
+    data->iCostOverride = icostOverride;
     data->iFlags = uiflags;
 }
 }   // namespace ns_EnchantmentItem_Data_LoadFrom
@@ -1044,38 +1044,38 @@ bool EnchantmentItem_lambda_50ad5b6c_helper_func_cdecl(ManagedObject* const& obj
 
 // @f4 0x1400742e0  shared/fileio/TESFile.h:638
 namespace ns_TESFile_GetChunkDataStructStream_EnchantmentItem_Data {
-struct Key
+struct BSStreamer_ScrapStreamer
 {
-    void* ptr;          // 0x00
-    uint32_t count;     // 0x08
-    void* data;         // 0x10
-    uint16_t id;        // 0x18
+    void* BufferA;          // 0x00
+    uint32_t uiSize;     // 0x08
+    void* pLoc;         // 0x10
+    uint16_t usVersion;        // 0x18
 };
 
-Key* BSStreamer_ScrapAllocator_Allocate(Key* self) throw();
-void BSStreamer_ScrapAllocator_Free(Key* self) throw();
+BSStreamer_ScrapStreamer* BSStreamer_ScrapAllocator_Allocate(BSStreamer_ScrapStreamer* self) throw();
+void BSStreamer_ScrapAllocator_Free(BSStreamer_ScrapStreamer* self) throw();
 
 struct TESFile
 {
     char pad00[0x2b0];
-    uint16_t id;        // 0x2b0
+    uint16_t m_currentform_sFormVersion;        // 0x2b0
     uint16_t pad2b2[3];
-    uint32_t count;     // 0x2b8
+    uint32_t m_actualChunkSize;     // 0x2b8
 
     bool TESFile_GetChunkData_uint(void* ptr, uint32_t count) throw();
     bool TESFile_GetChunkDataStructStream_EnchantmentItem_Data(void* out);
 };
 
-void EnchantmentItem_Data_LoadFrom(void* out, Key* key) throw();
+void EnchantmentItem_Data_LoadFrom(void* out, BSStreamer_ScrapStreamer* key) throw();
 
 bool TESFile::TESFile_GetChunkDataStructStream_EnchantmentItem_Data(void* aStruct)
 {
-    Key buffer;
-    buffer.count = count;
+    BSStreamer_ScrapStreamer buffer;
+    buffer.uiSize = m_actualChunkSize;
     BSStreamer_ScrapAllocator_Allocate(&buffer);
-    buffer.data = buffer.ptr;
-    buffer.id = id;
-    bool bres = TESFile_GetChunkData_uint(buffer.ptr, buffer.count);
+    buffer.pLoc = buffer.BufferA;
+    buffer.usVersion = m_currentform_sFormVersion;
+    bool bres = TESFile_GetChunkData_uint(buffer.BufferA, buffer.uiSize);
     if (bres)
         EnchantmentItem_Data_LoadFrom(aStruct, &buffer);
     BSStreamer_ScrapAllocator_Free(&buffer);
@@ -1220,12 +1220,12 @@ class ConcreteFormFactory {
 public:
     ConcreteFormFactory(const char* name);
     virtual ~ConcreteFormFactory();
-    const char* name;
+    const char* pName;
 };
 
 // src: RTTI for ConcreteFormFactory<EnchantmentItem, 24>; registers the named form factory.
 template <>
-ConcreteFormFactory<EnchantmentItem, 24>::ConcreteFormFactory(const char* name) : name(name)
+ConcreteFormFactory<EnchantmentItem, 24>::ConcreteFormFactory(const char* name) : pName(name)
 {
     IFormFactory_RegisterFormFactory(24, this);
 }
@@ -1272,7 +1272,7 @@ class ConcreteFormFactory {
 public:
     ConcreteFormFactory(const char* name);
     virtual ~ConcreteFormFactory();
-    const char* name;
+    const char* pName;
 };
 
 // src: RTTI for ConcreteFormFactory<EnchantmentItem, 24>; unregisters the form factory.
@@ -1684,12 +1684,12 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *GetFormName();
 
-    void *form;
+    void *pName;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::GetFormName()
 {
-    return form;
+    return pName;
 }
 }   // namespace ns_ConcreteFormFactory_EnchantmentItem_24_GetFormName
 
@@ -1720,12 +1720,12 @@ OBJECT_CATEGORY_TYPE GetEnchantmentItemFactoryObjectCategory(const IFormFactory*
 struct HolderE
 {
     void* unk00;
-    void* unk08;
+    void* pName;
 };
 
 void* ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectName(HolderE* self)
 {
-    return self->unk08;
+    return self->pName;
 }
 
 // @f4 0x140074ba0  shared/formcomponents/TESForm.h:234
@@ -1770,27 +1770,27 @@ EnchantmentItem::SpellType EnchantmentItem::GetSpellType() const
 
 // @f4 0x140074bc0  shared/magic/EnchantmentItem.h:202
 struct C {
-    int f0;
-    int f4;
-    int f8;
-    int fc;
-    int f10;
-    int f14;
-    int f18;
-    __int64 f20;
-    __int64 f28;
+    int iCostOverride;
+    int iFlags;
+    int eCastingType;
+    int iChargeOverride;
+    int eDelivery;
+    int eSpellType;
+    int fChargeTime;
+    __int64 pBaseEnchantment;
+    __int64 pWornRestrictions;
 };
 
 void EnchantmentItem_Data_Initialize(C* self) {
-    self->f0 = -1;
-    self->fc = -1;
-    self->f14 = 6;
-    self->f8 = 3;
-    self->f10 = 5;
-    self->f4 = 0;
-    self->f18 = 0;
-    self->f20 = 0;
-    self->f28 = 0;
+    self->iCostOverride = -1;
+    self->iChargeOverride = -1;
+    self->eSpellType = 6;
+    self->eCastingType = 3;
+    self->eDelivery = 5;
+    self->iFlags = 0;
+    self->fChargeTime = 0;
+    self->pBaseEnchantment = 0;
+    self->pWornRestrictions = 0;
 }
 
 // @f4 0x140074c00  shared/magic/EffectSetting.h:666
@@ -2134,18 +2134,18 @@ void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_Remove(void* storage, uint32
 
 // @f4 0x140074e70  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_RemoveAt {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_EnchantmentItem_ptr {
+    BSTArrayIterator_EnchantmentItem_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_EnchantmentItem_ptr(const BSTArrayIterator_EnchantmentItem_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_EnchantmentItem_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator Erase(Iterator pos);
+    BSTArrayIterator_EnchantmentItem_ptr Erase(BSTArrayIterator_EnchantmentItem_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_EnchantmentItem_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     void Clear()
@@ -2169,14 +2169,14 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::Erase(Iterator aWhere)
+BSTArrayIterator_EnchantmentItem_ptr PointerArray::Erase(BSTArrayIterator_EnchantmentItem_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_EnchantmentItem_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_EnchantmentItem_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_EnchantmentItem_BSTArrayHeapAllocator_RemoveAt
 

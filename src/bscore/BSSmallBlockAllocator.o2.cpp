@@ -20,14 +20,14 @@ struct MegaBlockPage {
   unsigned char sizeClass;
 };
 struct Pool {
-  void *active;
-  void *retired;
+  void *pPageList;
+  void *pCurrAlloc;
   void *freeList;
-  unsigned freeCount, blockSize;
-  CriticalSection lock;
+  unsigned TotalBytes, ElementSize;
+  CriticalSection Lock;
   Pool()
-      : active(0), retired(0), freeList(0), freeCount(0), blockSize(0) {
-    InitializeCriticalSection(&lock);
+      : pPageList(0), pCurrAlloc(0), freeList(0), TotalBytes(0), ElementSize(0) {
+    InitializeCriticalSection(&Lock);
   }
 };
 struct IMemoryStore;
@@ -51,12 +51,12 @@ struct BSSmallBlockAllocator : IMemoryStore {
   virtual void *AllocateAlignImpl(size_t, unsigned);
   virtual void DeallocateAlignImpl(void *&);
   virtual void *TryAllocateImpl(size_t, unsigned);
-  Pool pools[64];
-  CriticalSection lock;
-  unsigned capacity;
-  MegaBlockPage *base, *nextPage, *committedEnd, *available, *current;
-  unsigned freeCount;
-  bool enabled;
+  Pool PoolA[64];
+  CriticalSection Lock;
+  unsigned AddressSpaceSize;
+  MegaBlockPage *pAllocBase, *pBlockPageCommitMin, *pBlockPageCommit, *pMegaBlockPageList, *pMegaBlockCurrAlloc;
+  unsigned TotalFreeBlockPages;
+  bool bAllowDecommits;
 };
 
 static size_t pageBytes(unsigned size) {
@@ -69,43 +69,43 @@ static size_t pageBytes(unsigned size) {
 BSSmallBlockAllocator::BSSmallBlockAllocator(unsigned auiReserve,
                                              unsigned auiPrecommit) {
 
-  InitializeCriticalSection(&lock);
-  capacity = auiReserve;
-  base = 0;
-  nextPage = 0;
-  committedEnd = 0;
-  available = 0;
-  current = 0;
-  freeCount = 0;
-  enabled = true;
+  InitializeCriticalSection(&Lock);
+  AddressSpaceSize = auiReserve;
+  pAllocBase = 0;
+  pBlockPageCommitMin = 0;
+  pBlockPageCommit = 0;
+  pMegaBlockPageList = 0;
+  pMegaBlockCurrAlloc = 0;
+  TotalFreeBlockPages = 0;
+  bAllowDecommits = true;
   size_t reserve = pageBytes(auiReserve), commit = pageBytes(auiPrecommit);
-  base = static_cast<MegaBlockPage *>(
+  pAllocBase = static_cast<MegaBlockPage *>(
       VirtualAlloc(0, reserve, MEM_RESERVE, PAGE_READWRITE));
-  if (base && VirtualAlloc(base, commit, MEM_COMMIT, PAGE_READWRITE)) {
+  if (pAllocBase && VirtualAlloc(pAllocBase, commit, MEM_COMMIT, PAGE_READWRITE)) {
     const unsigned short pageCapacity = 255;
-    MegaBlockPage *page = base;
+    MegaBlockPage *page = pAllocBase;
     page->previous = page->next = page;
     page->freeBlocks = 0;
     page->freeCount = pageCapacity;
     page->nextUnused = 0;
     page->sizeClass = 0;
-    freeCount += page->freeCount;
-    available = page;
-    nextPage = committedEnd = reinterpret_cast<MegaBlockPage *>(
-        reinterpret_cast<char *>(base) + commit);
-    for (++page; page < committedEnd; ++page) {
+    TotalFreeBlockPages += page->freeCount;
+    pMegaBlockPageList = page;
+    pBlockPageCommitMin = pBlockPageCommit = reinterpret_cast<MegaBlockPage *>(
+        reinterpret_cast<char *>(pAllocBase) + commit);
+    for (++page; page < pBlockPageCommit; ++page) {
       page->freeBlocks = 0;
       page->freeCount = pageCapacity;
       page->nextUnused = 0;
       page->sizeClass = 0;
-      freeCount += page->freeCount;
-      page->next = available;
-      page->previous = available->previous;
-      available->previous->next = page;
-      available->previous = page;
+      TotalFreeBlockPages += page->freeCount;
+      page->next = pMegaBlockPageList;
+      page->previous = pMegaBlockPageList->previous;
+      pMegaBlockPageList->previous->next = page;
+      pMegaBlockPageList->previous = page;
     }
-    current = available;
+    pMegaBlockCurrAlloc = pMegaBlockPageList;
   }
   for (unsigned i = 0; i < 64; ++i)
-    pools[i].blockSize = (i + 1) * 8;
+    PoolA[i].ElementSize = (i + 1) * 8;
 }

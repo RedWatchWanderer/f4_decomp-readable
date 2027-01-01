@@ -25,7 +25,7 @@ public:
 
 class NiBound {
 public:
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   float radius;
 };
 
@@ -77,7 +77,7 @@ public:
   void Offscreen_AddLight(NiPoint3 aTranslation, NiColor aDiffuse, NiColor aSpecular,
                           float afDimmerVal);
   char pad00[0x1b0];
-  NiCamera *camera;
+  NiCamera *spCamera_NativeAspect;
 };
 
 }
@@ -93,11 +93,11 @@ void CalcWorldBound(NiAVObject *apObject, NiBound &arBound);
 }
 
 struct LoadedInventoryModel {
-  TESForm *pItemBase;
+  TESForm *spItemBase;
   TESBoundObject *pModelObj;
   NiPointer<NiAVObject> spModel;
   char pad18[0x90 - 0x18];
-  unsigned __int64 hash;
+  unsigned __int64 ItemHash;
   char pad98[0xa0 - 0x98];
 };
 
@@ -202,17 +202,17 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
         apModelObj->cFormType != AMMO_ID)
       bMatch = model.pModelObj == apModelObj;
     else
-      bMatch = model.hash == aHash;
+      bMatch = model.ItemHash == aHash;
     if (bMatch)
       index = i;
   }
 
   NiBound bound;
-  bound.center = NiPoint3::ZERO;
+  bound.m_kCenter = NiPoint3::ZERO;
   bound.radius = 0.0f;
   nsInventory3DManager::CalcWorldBound(spItemModel, bound);
   Renderer *p3DRenderer = Renderer::GetByName(str3DRendererName);
-  NiCamera *pCamera = p3DRenderer->camera;
+  NiCamera *pCamera = p3DRenderer->spCamera_NativeAspect;
   float fRadius;
 
   if (index == notFound) {

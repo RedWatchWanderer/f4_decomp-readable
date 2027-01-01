@@ -319,20 +319,20 @@ void MemoryManager_UpdateInitState(void* context, void* kind);
 void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
-struct ArrayObject {
+struct BSTArray_ImageSpaceEffectRainSplash_SplashSize {
     BSTArrayHeapAllocator allocator;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Releases the array contents, then frees the object itself when the
 // destructor flags ask for deallocation.
-void* BSTArray_scalar_deleting_dtor_ImageSpaceEffectRainSplash(ArrayObject* object, uint32_t flags)
+void* BSTArray_scalar_deleting_dtor_ImageSpaceEffectRainSplash(BSTArray_ImageSpaceEffectRainSplash_SplashSize* object, uint32_t flags)
 {
     if (object->allocator.data != 0) {
         object->allocator.Deallocate();
-        object->size = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->size);
+    BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -436,8 +436,8 @@ void InnerArrayArray::BSTArray_Clear_ImageSpaceEffectRainSplash(bool abFreeMemor
 namespace ns_BSTArray_ConstructDefaultItems_ImageSpaceEffectRainSplash {
 struct ArraySlot24 { char bytes[0x18]; };
 void BSTArrayHeapAllocator_ctor(void* p); void BSTArrayBase_ctor(void* p);
-struct ArraySlotArray { ArraySlot24* data; void ConstructRange(uint32_t index, uint32_t count); };
-void ArraySlotArray::ConstructRange(uint32_t aiStartIndex, uint32_t aiCount) { ArraySlot24* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
+struct BSTArray { ArraySlot24* pBuffer; void ConstructRange(uint32_t index, uint32_t count); };
+void BSTArray::ConstructRange(uint32_t aiStartIndex, uint32_t aiCount) { ArraySlot24* p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { ArraySlot24* e = &p[i]; if (e) { BSTArrayHeapAllocator_ctor(e); BSTArrayBase_ctor(e->bytes + 0x10); } } }
 }   // namespace ns_BSTArray_ConstructDefaultItems_ImageSpaceEffectRainSplash
 
 // @f4 0x14287d0a0  bscore/BSTArray.inl:1452

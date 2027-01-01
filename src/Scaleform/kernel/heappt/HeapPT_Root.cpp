@@ -280,17 +280,17 @@ namespace Scaleform {
 
         private:
             char m_pad[0x140];
-            Allocator* m_allocator;
+            Allocator* pSysAlloc;
             char m_pad2[0x160 - 0x150];
-            unsigned long long m_totalSize;
+            unsigned long long UsedSpace;
         };
     }
 }
 
 void* Scaleform::HeapPT::SysAllocWrapper::AllocSysDirect(unsigned long long size,
     unsigned long long alignment, unsigned long long* actualSize, unsigned long long* actualAlign) {
-    m_totalSize += size;
-    return m_allocator->AllocSysDirect(size, alignment, actualSize, actualAlign);
+    UsedSpace += size;
+    return pSysAlloc->AllocSysDirect(size, alignment, actualSize, actualAlign);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect_HeapPT_Root_2
 
@@ -311,7 +311,7 @@ struct MemoryHeapPT
 struct HeapRoot
 {
     uint8_t pad0[0x230];
-    unsigned char m230; // +0x230
+    unsigned char AllocBookkeeper[0x658]; // +0x230
     void DestroyHeap(MemoryHeapPT* apArg2);
 };
 
@@ -322,7 +322,7 @@ void HeapRoot::DestroyHeap(MemoryHeapPT* heap)
 {
     Scaleform_HeapPT_AllocEngine_FreeAll(heap->pEngine, heap);
     heap->~MemoryHeapPT();
-    Scaleform_HeapPT_Bookkeeper_Free(&m230, heap, heap->SelfSize);
+    Scaleform_HeapPT_Bookkeeper_Free(AllocBookkeeper, heap, heap->SelfSize);
 }
 }   // namespace ns_Scaleform_HeapPT_HeapRoot_DestroyHeap
 
@@ -726,7 +726,7 @@ struct Info
 struct SysAllocWrapper
 {
     uint8_t pad0[0x148];
-    SysAllocPaged* m148; // +0x148
+    SysAllocPaged* pSysAlloc; // +0x148
 };
 
 struct SysAllocPaged
@@ -746,7 +746,7 @@ void Scaleform_HeapPT_SysAllocWrapper_GetInfo(SysAllocWrapper* apArg1, Info* i)
     i->SysDirectThreshold = 0;
     i->MaxHeapGranularity = 0;
     i->m28 = 0;
-    apArg1->m148->GetInfo(i);
+    apArg1->pSysAlloc->GetInfo(i);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetInfo
 
@@ -872,13 +872,13 @@ struct SysAllocWrapper;
 struct SysAllocWrapper
 {
     uint8_t pad0[0x160];
-    void* m160; // +0x160
+    void* UsedSpace; // +0x160
 };
 
 
 void* Scaleform_HeapPT_SysAllocWrapper_GetUsedSpace(SysAllocWrapper* apArg1)
 {
-    return apArg1->m160;
+    return apArg1->UsedSpace;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetUsedSpace
 
@@ -927,15 +927,15 @@ public:
 
 private:
     unsigned char m_state[0x140];       // 0x08
-    SysAllocPaged* m_pagedAlloc;        // 0x148
+    SysAllocPaged* pSysAlloc;        // 0x148
     unsigned char m_gap[0x10];          // 0x150
-    unsigned __int64 m_allocated;       // 0x160
+    unsigned __int64 UsedSpace;       // 0x160
 };
 
 bool SysAllocWrapper::ReallocInPlace(void* oldPtr, unsigned __int64 oldSize, unsigned __int64 newSize, unsigned __int64 align)
 {
-    m_allocated += newSize - oldSize;
-    return m_pagedAlloc->ReallocInPlace(oldPtr, oldSize, newSize, align);
+    UsedSpace += newSize - oldSize;
+    return pSysAlloc->ReallocInPlace(oldPtr, oldSize, newSize, align);
 }
 
 } } // namespace Scaleform::HeapPT

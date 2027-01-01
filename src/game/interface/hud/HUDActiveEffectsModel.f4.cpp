@@ -55,8 +55,8 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 
 struct ActiveEffectIcon
 {
-    uint32_t uiIcon;     // the icon's bit index
-    uint32_t eSource;    // which of the four icon sets holds it
+    uint32_t eIcon;     // the icon's bit index
+    uint32_t eColor;    // which of the four icon sets holds it
 };
 
 class PlayerActiveEffectIcons
@@ -64,7 +64,7 @@ class PlayerActiveEffectIcons
 public:
     void GetIconArray(BSScrapArray<ActiveEffectIcon>& arIcons) const;
 
-    uint64_t uiIconFlags[4];
+    uint64_t pEffectIconA[4];
 };
 
 // src: PC_PDB_2019 0x140a0a030
@@ -72,18 +72,18 @@ void PlayerActiveEffectIcons::GetIconArray(BSScrapArray<ActiveEffectIcon>& arOut
 {
     uint64_t uiAll = 0;
     for (uint32_t i = 0; i < 4; ++i)
-        uiAll |= uiIconFlags[i];
+        uiAll |= pEffectIconA[i];
     ActiveEffectIcon newIcon;
     for (uint32_t i = 0; i < 64; ++i)
     {
         uint64_t uiBit = 1ull << i;
         if (uiAll & uiBit)
         {
-            newIcon.uiIcon = i;
+            newIcon.eIcon = i;
             for (uint32_t j = 0; j < 4; ++j)
             {
-                if (uiIconFlags[j] & uiBit)
-                    newIcon.eSource = j;
+                if (pEffectIconA[j] & uiBit)
+                    newIcon.eColor = j;
             }
             arOutArray.Add(newIcon);
         }
@@ -94,11 +94,11 @@ void PlayerActiveEffectIcons::GetIconArray(BSScrapArray<ActiveEffectIcon>& arOut
 
 // @f4 0x140a0a2c0  game/interface/hud/HUDActiveEffectsModel.cpp:328
 namespace ns_HUDActiveEffectsModel_UpdateHUDModel {
-struct EffectArray;
+struct BSTSmallArray_PlayerActiveEffectData_64;
 struct EffectIterator
 {
     PlayerActiveEffectData* current;
-    EffectIterator(EffectArray& entries, size_t index);
+    EffectIterator(BSTSmallArray_PlayerActiveEffectData_64& entries, size_t index);
     explicit EffectIterator(PlayerActiveEffectData* p) : current(p) {}
     EffectIterator(const EffectIterator& other) : current(other.current) {}
     ~EffectIterator() {}
@@ -110,21 +110,21 @@ struct EffectIterator
     }
     bool operator!=(const EffectIterator& other) const { return current != other.current; }
 };
-struct EffectArray
+struct BSTSmallArray_PlayerActiveEffectData_64
 {
     unsigned storageFlags;
     union {
         PlayerActiveEffectData local[64];
         PlayerActiveEffectData* remote;
     };
-    unsigned size;
-    unsigned count() const { return size; }
+    unsigned iSize;
+    unsigned count() const { return iSize; }
     bool empty() const { return count() == 0; }
     EffectIterator begin() { return EffectIterator(empty() ? 0 : data()); }
     EffectIterator end() { return EffectIterator(*this, count()); }
     __forceinline PlayerActiveEffectData* data() { return storageFlags & 0x80000000u ? local : remote; }
 };
-inline EffectIterator::EffectIterator(EffectArray& entries, size_t index)
+inline EffectIterator::EffectIterator(BSTSmallArray_PlayerActiveEffectData_64& entries, size_t index)
 {
     current = entries.empty() ? 0 : entries.data() + index;
 }
@@ -133,42 +133,42 @@ struct EffectsSummary
     unsigned long long masks[4];
     EffectsSummary() { memset(masks, 0, sizeof(masks)); }
 };
-struct PublishedEffects
+struct BSTOptional_PlayerActiveEffectIcons
 {
-    EffectsSummary value;
-    bool present;
+    EffectsSummary AlignedBuffer;
+    bool hasValue;
     __forceinline void operator=(const EffectsSummary& summary)
     {
-        if (present)
+        if (hasValue)
         {
-            if (&value != &summary)
-                memcpy_s(&value, sizeof(summary), &summary, sizeof(summary));
+            if (&AlignedBuffer != &summary)
+                memcpy_s(&AlignedBuffer, sizeof(summary), &summary, sizeof(summary));
         }
         else
         {
-            memcpy_s(&value, sizeof(summary), &summary, sizeof(summary));
-            present = true;
+            memcpy_s(&AlignedBuffer, sizeof(summary), &summary, sizeof(summary));
+            hasValue = true;
         }
     }
     __forceinline bool operator==(const EffectsSummary& other) const
     {
-        return present && memcmp(&value, &other, sizeof(value)) == 0;
+        return hasValue && memcmp(&AlignedBuffer, &other, sizeof(AlignedBuffer)) == 0;
     }
 };
 extern void BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(void* self);
-struct EffectIconSource
+struct BSTValueEventSource_PlayerActiveEffectIconsEvent
 {
     void* vtable;
-    PublishedEffects snapshot;
+    BSTOptional_PlayerActiveEffectIcons OptionalValue;
     BSSpinLock DataLock;
     __forceinline void SetValue(const EffectsSummary& summary)
     {
         BSAutoLock<BSSpinLock> publish(DataLock);
-        const bool changed = !(snapshot == summary);
+        const bool changed = !(OptionalValue == summary);
         // Q14: The change test uses the low byte of the comparison result.
         if (changed & changed)
         {
-            snapshot = summary;
+            OptionalValue = summary;
             BSTValueEventSource_PlayerActiveEffectIconsEvent_BroadcastEvent(this);
         }
     }
@@ -177,19 +177,19 @@ struct HUDActiveEffectsModel
 {
     void* changedEventSink;
     void* endLoadEventSink;
-    EffectArray PlayerActiveEffectsA;
+    BSTSmallArray_PlayerActiveEffectData_64 PlayerActiveEffectsA;
     BSSpinLock PlayerActiveEffectsLock;
-    EffectIconSource CurrentActiveEffectIcons;
+    BSTValueEventSource_PlayerActiveEffectIconsEvent CurrentActiveEffectIcons;
     void UpdateHUDModel();
 };
 struct EffectsVisitor
 {
-    EffectsSummary* result;
-    HUDActiveEffectsModel** model;
-    HUDActiveEffectsModel* owner;
+    EffectsSummary* nextIcons;
+    HUDActiveEffectsModel** logPlayerActiveEffects;
+    HUDActiveEffectsModel* __this;
 };
 extern unsigned HUDActiveEffectsModel_lambda_f09adf5e_operator_call(const EffectsVisitor* visitor, PlayerActiveEffectData* effect, bool* erase);
-extern void BSTArray_RemoveFast_PlayerActiveEffectData(EffectArray* self, unsigned aiIndex, unsigned aiHowMany);
+extern void BSTArray_RemoveFast_PlayerActiveEffectData(BSTSmallArray_PlayerActiveEffectData_64* self, unsigned aiIndex, unsigned aiHowMany);
 void HUDActiveEffectsModel::UpdateHUDModel()
 {
     BSAutoLock<BSSpinLock> update(PlayerActiveEffectsLock);
@@ -406,7 +406,7 @@ private:
 // src: PDB 1.10.155 (the lambda of PopulateActiveEffects: its captured this)
 struct AddActiveRadiationEffectsVisit
 {
-    HUDActiveEffectsModel* pThis;
+    HUDActiveEffectsModel* __this;
 
     // <lambda_7136aa7daa797b028adedcd7ff014b98>::operator() (src: PDB 1.10.155): the shared map has no name at this address.
     BSContainer::ForEachResult HUDActiveEffectsModel_lambda_7136aa7d_operator_call(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& arspEffect) const;
@@ -503,9 +503,9 @@ uint32_t Find(const BSTArray<T, Allocator>& arArray, const Value& arValue, uint3
 
 // src: PC_PDB_2019 (struct name)
 struct PlayerActiveEffectData {
-    bool operator==(const PlayerActiveEffectData& other) const { return effect == other.effect; }
+    bool operator==(const PlayerActiveEffectData& other) const { return spEffect == other.spEffect; }
 
-    ActiveEffect* effect;
+    ActiveEffect* spEffect;
     uint64_t unk08;
 };
 
@@ -516,18 +516,18 @@ class HUDActiveEffectsModel : public BSTEventSink<PlayerActiveEffectChanged::Eve
 public:
     void RemoveActiveEffect(const PlayerActiveEffectData& arEffectData);
 
-    BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<0x400> > ActiveEffects;
-    BSSpinLock ActiveEffectsLock;
+    BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<0x400> > PlayerActiveEffectsA;
+    BSSpinLock PlayerActiveEffectsLock;
 };
 
 // Removes an effect from the HUD's list of active effects.
 // src: PC_PDB_2019 0x140a0a8a0
 void HUDActiveEffectsModel::RemoveActiveEffect(const PlayerActiveEffectData& arEffectData)
 {
-    BSAutoLock<BSSpinLock> locker(ActiveEffectsLock);
-    uint32_t index = Find(ActiveEffects, arEffectData, 0, ArrayEqualFunctor<PlayerActiveEffectData, PlayerActiveEffectData>());
+    BSAutoLock<BSSpinLock> locker(PlayerActiveEffectsLock);
+    uint32_t index = Find(PlayerActiveEffectsA, arEffectData, 0, ArrayEqualFunctor<PlayerActiveEffectData, PlayerActiveEffectData>());
     if (index != 0xFFFFFFFF) {
-        ActiveEffects.RemoveFast(index, 1);
+        PlayerActiveEffectsA.RemoveFast(index, 1);
     }
 }
 }   // namespace ns_HUDActiveEffectsModel_RemoveActiveEffect
@@ -549,88 +549,88 @@ public:
 	long uiRefCount;  // 08
 };
 
-struct ValueBase
+struct EffectSetting
 {
 	uint8_t  unk00[0x70];
-	uint32_t flags;  // 70
+	uint32_t data_iFlags;  // 70
 	uint8_t  unk74[0x54];
-	float    value;  // C8
+	float    data_fTaperDuration;  // C8
 };
 
-struct ValueHolder
+struct EffectItem
 {
 	int32_t EffectItem_GetDuration();
 
 	uint8_t    unk00[0x10];
-	ValueBase* base;  // 10
+	EffectSetting* pEffectSetting;  // 10
 };
 
 class Entity : public ActiveEffect
 {
 public:
 	uint8_t      unk10[0x40];
-	ValueHolder* holder;  // 50
+	EffectItem* pEffect;  // 50
 };
 
 template <class T>
 class BSTSmartPointer
 {
 public:
-	BSTSmartPointer(const BSTSmartPointer& a_rhs) : ptr(a_rhs.ptr)
+	BSTSmartPointer(const BSTSmartPointer& a_rhs) : pPtr(a_rhs.pPtr)
 	{
-		if (ptr)
-			ptr->IncRef();
+		if (pPtr)
+			pPtr->IncRef();
 	}
 	~BSTSmartPointer()
 	{
-		if (ptr)
-			ptr->DecRef();
+		if (pPtr)
+			pPtr->DecRef();
 	}
 
-	T* ptr;
+	T* pPtr;
 };
 
-struct EntityRecord
+struct PlayerActiveEffectData
 {
-	explicit EntityRecord(const BSTSmartPointer<Entity>& a_entity) : entity(a_entity) {}
+	explicit PlayerActiveEffectData(const BSTSmartPointer<Entity>& a_entity) : spEffect(a_entity) {}
 
 	uint32_t nsPipboyStatsData_GetEffectIconID();
 	bool nsPipboyStatsData_ShouldStoreEffectData_PipboyInventoryData(uint32_t a_value);
 	bool nsPipboyStatsData_ShouldDisplayEffect(float a_value);
 
-	BSTSmartPointer<Entity> entity;  // 00
-	uint32_t                first;   // 08
-	uint32_t                second;  // 0C
+	BSTSmartPointer<Entity> spEffect;  // 00
+	uint32_t                eEffectID;   // 08
+	uint32_t                eColor;  // 0C
 };
 
 uint32_t nsHUDActiveEffects_CalculateIconColor(const BSTSmartPointer<Entity>& a_entity);
 
 struct RecordSink
 {
-	void HUDActiveEffectsModel_AddActiveEffect(EntityRecord& a_record);
+	void HUDActiveEffectsModel_AddActiveEffect(PlayerActiveEffectData& a_record);
 };
 
 struct RecordVisitor
 {
 	uint32_t HUDActiveEffectsModel_lambda_7136aa7d_operator_call(const BSTSmartPointer<Entity>& a_entity);
 
-	RecordSink* sink;  // 00
+	RecordSink* __this;  // 00
 };
 
 uint32_t RecordVisitor::HUDActiveEffectsModel_lambda_7136aa7d_operator_call(const BSTSmartPointer<Entity>& arspEffect)
 {
-	EntityRecord effectData(arspEffect);
-	effectData.first = effectData.nsPipboyStatsData_GetEffectIconID();
-	effectData.second = nsHUDActiveEffects_CalculateIconColor(arspEffect);
-	if (effectData.nsPipboyStatsData_ShouldStoreEffectData_PipboyInventoryData(effectData.first)) {
+	PlayerActiveEffectData effectData(arspEffect);
+	effectData.eEffectID = effectData.nsPipboyStatsData_GetEffectIconID();
+	effectData.eColor = nsHUDActiveEffects_CalculateIconColor(arspEffect);
+	if (effectData.nsPipboyStatsData_ShouldStoreEffectData_PipboyInventoryData(effectData.eEffectID)) {
 		float total = 0.0f;
-		if (effectData.entity.ptr && effectData.entity.ptr->holder) {
-			ValueHolder* holder = effectData.entity.ptr->holder;
-			float base = (holder->base->flags & 0x600) == 0 ? holder->base->value : 0.0f;
+		if (effectData.spEffect.pPtr && effectData.spEffect.pPtr->pEffect) {
+			EffectItem* holder = effectData.spEffect.pPtr->pEffect;
+			float base = (holder->pEffectSetting->data_iFlags & 0x600) == 0 ? holder->pEffectSetting->data_fTaperDuration : 0.0f;
 			total = static_cast<float>(holder->EffectItem_GetDuration()) + base;
 		}
 		if (effectData.nsPipboyStatsData_ShouldDisplayEffect(total))
-			sink->HUDActiveEffectsModel_AddActiveEffect(effectData);
+			__this->HUDActiveEffectsModel_AddActiveEffect(effectData);
 	}
 	return BSContainer::Continue;
 }

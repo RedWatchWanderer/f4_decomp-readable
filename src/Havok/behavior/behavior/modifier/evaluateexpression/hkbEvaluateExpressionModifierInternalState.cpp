@@ -55,7 +55,7 @@ public:
 class hkbEvaluateExpressionModifier : public hkReferencedObject {
 public:
     char pad[0x68 - sizeof(hkReferencedObject)];
-    hkArray<Elem16> m_values;
+    hkArray<Elem16> m_internalExpressionsData;
     virtual void getInternalState(hkReferencedObject& internalStateOut) const;
 };
 
@@ -63,7 +63,7 @@ public:
 void hkbEvaluateExpressionModifier::getInternalState(hkReferencedObject& internalStateOut) const
 {
     hkbInternalStateU16& state = static_cast<hkbInternalStateU16&>(internalStateOut);
-    state.m_values = m_values;
+    state.m_values = m_internalExpressionsData;
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_getInternalState
 

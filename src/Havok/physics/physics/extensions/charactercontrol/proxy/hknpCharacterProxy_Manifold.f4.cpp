@@ -262,7 +262,7 @@ public:
 
 	void refreshManifold(hknpAllHitsCollector& startCollector);
 
-	hkUint8 unknown010[0x10];                              // 0x010  contact manifold
+	hkUint8 m_manifold[0x10];                              // 0x010  contact manifold
 	const hknpShape* m_shape;                              // 0x020
 	hkUint64 m_userData;                                   // 0x028
 	hknpBodyId m_bodyId;                                   // 0x030

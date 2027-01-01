@@ -23,7 +23,7 @@ struct hknpSafeEaseConstraintsAction;
 
 struct ConstraintDestroyedSignal
 {
-	char data[0x8];
+	char m_slots[0x8];
 };
 
 struct hknpBSWorld

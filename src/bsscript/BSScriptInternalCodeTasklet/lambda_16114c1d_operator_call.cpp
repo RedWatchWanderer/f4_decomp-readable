@@ -53,9 +53,9 @@ private:
 }  // namespace BSScript
 
 struct Lambda {
-    const unsigned char* pbFindNone;
-    const BSScript::Internal::CodeTasklet* pTasklet;
-    const BSScript::Variable* pkTargetVar;
+    const unsigned char* bsearchForNone;
+    const BSScript::Internal::CodeTasklet* __this;
+    const BSScript::Variable* elementToFindVar;
 
     bool operator()(const BSScript::Variable& arVar) const;
 };
@@ -64,11 +64,11 @@ struct Lambda {
 bool Lambda::operator()(const BSScript::Variable& arVar) const
 {
     int rawType = 0;
-    return (*pbFindNone != 0
+    return (*bsearchForNone != 0
             && ((hs_bind(rawType) = arVar.VarType.GetRawType()) == 0
                 || ((arVar.VarType.IsArray()
                      || rawType == 1
                      || (unsigned int)(rawType - 6) <= 1)
                     && arVar.uiValue == 0)))
-           || pTasklet->CompareVariables(arVar, *pkTargetVar) == 0;
+           || __this->CompareVariables(arVar, *elementToFindVar) == 0;
 }

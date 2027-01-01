@@ -13,7 +13,7 @@ struct IFadeDoneCallback
 {
     virtual void* Destroy(int);
 
-    long refs;
+    long uiRefCount;
 };
 
 extern char FaderData_vftable[];
@@ -27,46 +27,46 @@ struct FaderData
 {
     virtual void* Destroy(int);
 
-    BSFixedString menuName;
-    uint32_t messageType;
-    IFadeDoneCallback* volatile callback;
-    float elapsed;
-    float minSeconds;
-    float duration;
-    volatile uint8_t type;
-    volatile bool fadeIn;
-    bool flag2e;
-    bool flag2f;
-    bool useMinSeconds;
-    char flag31;
+    BSFixedString Menu;
+    uint32_t eType;
+    IFadeDoneCallback* volatile spCallback;
+    float DataFlags;
+    float fMinSeconds;
+    float fFadeDurationSecs;
+    volatile uint8_t ucFaderDepth;
+    volatile bool bFadeOut;
+    bool bBlackFade;
+    bool bRemainVisible;
+    bool bFreezeFrame;
+    char bBlockPlayerInput;
 
     __forceinline FaderData* Initialize()
     {
         UIMessage_ctor(this);
         auto t1 = (void**)this;
         (t1)[0] = (void*)&FaderData_vftable;
-        callback = 0;
-        reinterpret_cast<uint64_t*>(&elapsed)[0] = 0;
-        duration = 1.0f;
-        reinterpret_cast<uint32_t*>(const_cast<uint8_t*>(&type))[0] = 0x10106;
-        useMinSeconds = false;
-        flag31 = true;
+        spCallback = 0;
+        reinterpret_cast<uint64_t*>(&DataFlags)[0] = 0;
+        fFadeDurationSecs = 1.0f;
+        reinterpret_cast<uint32_t*>(const_cast<uint8_t*>(&ucFaderDepth))[0] = 0x10106;
+        bFreezeFrame = false;
+        bBlockPlayerInput = true;
         return this;
     }
 };
 
 struct FaderOwner
 {
-    FaderData* data;
+    FaderData* _Myptr;
 
-    explicit FaderOwner(FaderData* value) : data(value) {}
+    explicit FaderOwner(FaderData* value) : _Myptr(value) {}
 
     ~FaderOwner()
     {
-        if (data)
-            data->Destroy(1);
+        if (_Myptr)
+            _Myptr->Destroy(1);
     }
-    FaderOwner(const FaderOwner& rhs_) { data = rhs_.data; }
+    FaderOwner(const FaderOwner& rhs_) { _Myptr = rhs_._Myptr; }
 };
 
 extern "C" void UIMessageQueue_AddMessage_FaderData(UIMessageQueue*, const BSFixedString&, int, FaderOwner&);
@@ -75,8 +75,8 @@ template<class T> inline T QLoad(const T& v) { return v; }
 
 static inline void Help_1(FaderData*& data, bool fadeIn)
 {
-    data->fadeIn = fadeIn;
-    (&data->flag2e)[0] = true;
+    data->bFadeOut = fadeIn;
+    (&data->bBlackFade)[0] = true;
 }
 
 void SendUIMessage_StartLoadingScreenFade(bool abFadeOut, float afFadeDuration,
@@ -95,38 +95,38 @@ void SendUIMessage_StartLoadingScreenFade(bool abFadeOut, float afFadeDuration,
     FaderOwner pdata(data);
     bool fadeIn = !abFadeOut;
     Help_1(data, fadeIn);
-    (&data->flag2f)[0] = true;
-    data->duration = afFadeDuration;
-    (&data->type)[0] = 0xc;
+    (&data->bRemainVisible)[0] = true;
+    data->fFadeDurationSecs = afFadeDuration;
+    (&data->ucFaderDepth)[0] = 0xc;
 
     if (apCallback)
     {
 
 
-        _InterlockedIncrement(&apCallback->refs);
+        _InterlockedIncrement(&apCallback->uiRefCount);
 
 
         IFadeDoneCallback* previous;
-        previous = data->callback;
+        previous = data->spCallback;
         if (apCallback != previous)
         {
-            _InterlockedIncrement(&apCallback->refs);
-            (&data->callback)[0] = apCallback;
+            _InterlockedIncrement(&apCallback->uiRefCount);
+            (&data->spCallback)[0] = apCallback;
             if (previous)
             {
-                if ((_InterlockedDecrement(&previous->refs)) == 0)
+                if ((_InterlockedDecrement(&previous->uiRefCount)) == 0)
                     previous->Destroy(1);
             }
         }
 
-        if ((_InterlockedDecrement(&apCallback->refs)) == 0)
+        if ((_InterlockedDecrement(&apCallback->uiRefCount)) == 0)
             apCallback->Destroy(1);
     }
 
     if (afMinSeconds != 0.0f)
     {
-        (&data->minSeconds)[0] = afMinSeconds;
-        (&data->useMinSeconds)[0] = true;
+        (&data->fMinSeconds)[0] = afMinSeconds;
+        (&data->bFreezeFrame)[0] = true;
     }
 
     UIMessageQueue* __restrict queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;

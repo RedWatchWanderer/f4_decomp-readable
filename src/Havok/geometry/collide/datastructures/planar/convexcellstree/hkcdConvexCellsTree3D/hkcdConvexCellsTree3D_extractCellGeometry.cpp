@@ -129,7 +129,7 @@ public:
     };
 
     hkArray<hkVector4f> m_positions;
-    hkMap<hkUint64, hkUint64> m_positionMap;
+    hkMap<hkUint64, hkUint64> m_hashMap;
     hkArray<Entry> m_entries;
 };
 

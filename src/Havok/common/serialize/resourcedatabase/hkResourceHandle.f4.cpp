@@ -215,15 +215,15 @@ private:
         hkStringPtr m_externalId;
     };
 
-    hkReferencedObject* m_object;
+    hkReferencedObject* m_variant;
     hkStringPtr m_name;
-    hkArray<ExternalLink> m_externalLinks;
+    hkArray<ExternalLink> m_references;
 };
 
 // src: PC_PDB_2019 0x141ef8250
 void hkMemoryResourceHandle::clearExternalLinks()
 {
-    m_externalLinks.clear();
+    m_references.clear();
 }
 
 // @f4 0x141ef8310  Havok/common/serialize/resourcedatabase/hkResourceHandle.cpp:252
@@ -402,18 +402,18 @@ public:
     virtual void setObject(void* obj, const hkClass* klass) {}
 };
 
-struct ResContainer_ef8500 {
+struct hkMemoryResourceContainer {
     char pad_00[0x20];
-    hkArray<hkRefPtr<hkMemoryResourceHandle>, hkContainerHeapAllocator> m_handles;
+    hkArray<hkRefPtr<hkMemoryResourceHandle>, hkContainerHeapAllocator> m_resourceHandles;
 
     hkMemoryResourceHandle* addObject(const char* name, void* obj, const hkClass* klass);
 };
 
-hkMemoryResourceHandle* ResContainer_ef8500::addObject(const char* name, void* object, const hkClass* klass) {
+hkMemoryResourceHandle* hkMemoryResourceContainer::addObject(const char* name, void* object, const hkClass* klass) {
     hkMemoryResourceHandle* h = new hkMemoryResourceHandle();
     h->setName(name);
     h->setObject(object, klass);
-    m_handles.pushBack(hkRefPtr<hkMemoryResourceHandle>(h));
+    m_resourceHandles.pushBack(hkRefPtr<hkMemoryResourceHandle>(h));
     h->removeReference();
     return h;
 }
@@ -459,7 +459,7 @@ class hkMemoryResourceContainer : public hkReferencedObject
     protected:
         const char* m_name;                     // 0x10
         hkMemoryResourceContainer* m_parent;    // 0x18
-        void* m_resource;                       // 0x20
+        void* m_resourceHandles_m_data;                       // 0x20
         void* m_userData;                       // 0x28
         ChildList m_children;                   // 0x30
 };

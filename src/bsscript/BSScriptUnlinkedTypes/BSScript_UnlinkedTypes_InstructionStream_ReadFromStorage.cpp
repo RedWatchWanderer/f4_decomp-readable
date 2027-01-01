@@ -177,9 +177,9 @@ namespace BSScript
 
             __forceinline Argument(const Argument& arOther)
             {
-                eType = arOther.eType;
+                kType = arOther.kType;
                 memset(&uValue, 0, sizeof(uValue));
-                switch (eType)
+                switch (kType)
                 {
                 case kType_Identifier:
                 case kType_String:
@@ -201,7 +201,7 @@ namespace BSScript
 
             __forceinline ~Argument()
             {
-                if (eType == kType_Identifier || eType == kType_String || eType == kType_TypeName)
+                if (kType == kType_Identifier || kType == kType_String || kType == kType_TypeName)
                     reinterpret_cast<BSFixedString*>(&uValue.pStrData)->~BSFixedString();
             }
 
@@ -215,7 +215,7 @@ namespace BSScript
 
             static Argument CreateTypeName(const BSFixedString& arsName);
 
-            int eType;
+            int kType;
             union
             {
                 unsigned __int64 ui64;
@@ -280,47 +280,47 @@ namespace BSScript
         {
         public:
             __forceinline InstructionBuilder(InstructionStream* apStream, ByteCode::Opcode aeOpcode)
-                : pStream(apStream)
+                : rBuilder(apStream)
                 , eOpcode(aeOpcode)
-                , uiNumArgs(0)
+                , uiNumArguments(0)
                 , pInstruction(0)
-                , bValid(true)
+                , bAllArgsValid(true)
             {
-                pInstruction = pStream->pCurrentInstruction++;
+                pInstruction = rBuilder->pCurrentInstruction++;
             }
 
             __forceinline ~InstructionBuilder()
             {
-                if (!bValid)
+                if (!bAllArgsValid)
                 {
                     eOpcode = ByteCode::Noop;
                     RevertAllArguments();
                 }
                 ByteCode::PackedInstructionStream::InstructionInfo& rInst = *pInstruction;
                 rInst.uiOpcode = eOpcode;
-                pInstruction->usNumArgs = static_cast<unsigned short>(uiNumArgs);
+                pInstruction->usNumArgs = static_cast<unsigned short>(uiNumArguments);
             }
 
             __forceinline void AddArgument(const ByteCode::Argument& arArg)
             {
-                pStream->AddArgument(arArg);
-                ++uiNumArgs;
+                rBuilder->AddArgument(arArg);
+                ++uiNumArguments;
             }
 
             __forceinline void Invalidate()
             {
-                bValid = false;
+                bAllArgsValid = false;
             }
 
         private:
             void RevertAllArguments();
 
-            InstructionStream* pStream;
+            InstructionStream* rBuilder;
             ByteCode::Opcode eOpcode;
-            unsigned int uiNumArgs;
+            unsigned int uiNumArguments;
             ByteCode::PackedInstructionStream::InstructionInfo* pInstruction;
-            bool bValid;
-            BSTArray<ByteCode::Argument, BSTArrayHeapAllocator> ArgsA;
+            bool bAllArgsValid;
+            BSTArray<ByteCode::Argument, BSTArrayHeapAllocator> AllArgumentsA;
         };
 
         namespace
@@ -410,14 +410,14 @@ namespace BSScript
                             switch (rInfo.sArgTypes[uicurArg])
                             {
                             case 'S':
-                                if (newArg.eType != ByteCode::Argument::kType_Identifier)
+                                if (newArg.kType != ByteCode::Argument::kType_Identifier)
                                 {
                                     strcpy_s(stypeStr, "an identifier");
                                     bTypeError = true;
                                 }
                                 break;
                             case 'I':
-                                if (newArg.eType != ByteCode::Argument::kType_Identifier && newArg.eType != ByteCode::Argument::kType_Int)
+                                if (newArg.kType != ByteCode::Argument::kType_Identifier && newArg.kType != ByteCode::Argument::kType_Int)
                                 {
                                     strcpy_s(stypeStr, "an integer literal or an identifier");
                                     bTypeError = true;
@@ -427,7 +427,7 @@ namespace BSScript
                                 {
                                     int ivalue = 0;
                                     newArg.GetIntLiteral(ivalue);
-                                    if ((newArg.eType != ByteCode::Argument::kType_Identifier && newArg.eType != ByteCode::Argument::kType_Int) || ivalue < 0)
+                                    if ((newArg.kType != ByteCode::Argument::kType_Identifier && newArg.kType != ByteCode::Argument::kType_Int) || ivalue < 0)
                                     {
                                         strcpy_s(stypeStr, "an unsigned integer literal or an identifier");
                                         bTypeError = true;
@@ -435,30 +435,30 @@ namespace BSScript
                                 }
                                 break;
                             case 'F':
-                                if (newArg.eType != ByteCode::Argument::kType_Identifier && newArg.eType != ByteCode::Argument::kType_Float)
+                                if (newArg.kType != ByteCode::Argument::kType_Identifier && newArg.kType != ByteCode::Argument::kType_Float)
                                 {
                                     strcpy_s(stypeStr, "a float literal or an identifier");
                                     bTypeError = true;
                                 }
                                 break;
                             case 'Q':
-                                if (newArg.eType != ByteCode::Argument::kType_Identifier && newArg.eType != ByteCode::Argument::kType_String)
+                                if (newArg.kType != ByteCode::Argument::kType_Identifier && newArg.kType != ByteCode::Argument::kType_String)
                                 {
                                     strcpy_s(stypeStr, "a string literal or an identifier");
                                     bTypeError = true;
                                 }
                                 break;
                             case 'L':
-                                if (newArg.eType != ByteCode::Argument::kType_Int)
+                                if (newArg.kType != ByteCode::Argument::kType_Int)
                                 {
                                     strcpy_s(stypeStr, "a label");
                                     bTypeError = true;
                                 }
                                 break;
                             case 'N':
-                                if (newArg.eType != ByteCode::Argument::kType_String)
+                                if (newArg.kType != ByteCode::Argument::kType_String)
                                 {
-                                    if (newArg.eType == ByteCode::Argument::kType_Identifier)
+                                    if (newArg.kType == ByteCode::Argument::kType_Identifier)
                                     {
                                         BSFixedString svarName;
                                         newArg.GetVarName(svarName);
@@ -472,9 +472,9 @@ namespace BSScript
                                 }
                                 break;
                             case 'T':
-                                if (newArg.eType != ByteCode::Argument::kType_TypeName)
+                                if (newArg.kType != ByteCode::Argument::kType_TypeName)
                                 {
-                                    if (newArg.eType == ByteCode::Argument::kType_Identifier)
+                                    if (newArg.kType == ByteCode::Argument::kType_Identifier)
                                     {
                                         BSFixedString svarName;
                                         newArg.GetVarName(svarName);
@@ -492,7 +492,7 @@ namespace BSScript
                                 {
                                     int ivalue = 0;
                                     newArg.GetIntLiteral(ivalue);
-                                    if (newArg.eType == ByteCode::Argument::kType_Int && ivalue >= 0)
+                                    if (newArg.kType == ByteCode::Argument::kType_Int && ivalue >= 0)
                                     {
                                         uivarArgsLeft = static_cast<unsigned int>(ivalue);
                                         if (uivarArgsLeft >= 0x200)

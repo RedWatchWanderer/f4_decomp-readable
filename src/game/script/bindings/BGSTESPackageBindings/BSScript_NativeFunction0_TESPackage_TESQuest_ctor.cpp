@@ -33,15 +33,15 @@ namespace BSScript
     class BSTSmartPointer
     {
     public:
-        BSTSmartPointer() : ptr(0) {}
+        BSTSmartPointer() : pPtr(0) {}
         ~BSTSmartPointer() throw()
         {
-            T* object = ptr;
+            T* object = pPtr;
             if (object && _InterlockedDecrement(&object->refCount) == 0)
                 delete object;
         }
 
-        T* ptr;
+        T* pPtr;
     };
 
     // src: RTTI (BSScript::TypeInfo)
@@ -93,7 +93,7 @@ namespace BSScript
             virtual ~NativeFunctionBase() throw();
 
             void* unknown08[4];
-            TypeInfo returnType;  // 28
+            TypeInfo kRetType;  // 28
             void* unknown30[4];
         };
     }
@@ -116,15 +116,15 @@ namespace BSScript
         typedef Result (*Callback)(Base* self);
 
         NativeFunction0(const BSFixedString& name, const BSFixedString& objectName, Callback callback, IVirtualMachine*& vm)
-            : NF_util::NativeFunctionBase(name, objectName, false, 0), callback(callback)
+            : NF_util::NativeFunctionBase(name, objectName, false, 0), pStub(callback)
         {
             MemoryContextScope scope(0x12);
-            returnType = GetFormTypeInfo(0x50, *vm);
+            kRetType = GetFormTypeInfo(0x50, *vm);
         }
 
         virtual ~NativeFunction0() throw() {}
 
-        Callback callback;  // 50
+        Callback pStub;  // 50
     };
 
     template NativeFunction0<::TESPackage, ::TESQuest*>::NativeFunction0(const BSFixedString&, const BSFixedString&, Callback, IVirtualMachine*&);

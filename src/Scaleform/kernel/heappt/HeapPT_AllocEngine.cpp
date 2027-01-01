@@ -52,15 +52,15 @@ Object* Scaleform_List_ctor_HeapPT(Object* apArg1)
 namespace ns_Scaleform_HeapPT_AllocEngine_Alloc {
 struct AllocEngine
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t shift;
-    uint64_t limit;
+    uint64_t pHeap;
+    uint64_t pSysAlloc;
+    uint64_t pBookkeeper;
+    uint64_t MinAlignShift;
+    uint64_t MinAlignMask;
     uint8_t unk28[0x6c0];
-    uint8_t checkFlag;
+    uint8_t AllowTinyBlocks;
     uint8_t unk6e9[0x1f];
-    uint64_t threshold;
+    uint64_t Threshold;
     void Alloc(uint64_t size, uint64_t count);
 };
 
@@ -73,7 +73,7 @@ void Scaleform_HeapPT_AllocEngine_allocSysDirect(AllocEngine* allocator, uint64_
 
 void AllocEngine::Alloc(uint64_t size, uint64_t alignSize)
 {
-    uint64_t limit = this->limit;
+    uint64_t limit = this->MinAlignMask;
     if (alignSize - 1 <= limit)
         return Scaleform_HeapPT_AllocEngine_Alloc_2(this, size, alignSize);
 
@@ -90,14 +90,14 @@ void AllocEngine::Alloc(uint64_t size, uint64_t alignSize)
 
     uint64_t value = (blockSize - 1 + size) & ~(blockSize - 1);
 
-    if (checkFlag != 0 && value <= (8ULL << shift)) {
-        if (Scaleform_HeapPT_AllocEngine_allocTiny(this, TinyPow2AllocType[(value - 1) >> shift]) != 0)
+    if (AllowTinyBlocks != 0 && value <= (8ULL << MinAlignShift)) {
+        if (Scaleform_HeapPT_AllocEngine_allocTiny(this, TinyPow2AllocType[(value - 1) >> MinAlignShift]) != 0)
             return;
-        if (Scaleform_HeapPT_AllocEngine_allocTiny(this, TinyPow2AllocType[(value - 1) >> shift]) != 0)
+        if (Scaleform_HeapPT_AllocEngine_allocTiny(this, TinyPow2AllocType[(value - 1) >> MinAlignShift]) != 0)
             return;
     }
 
-    if (value < threshold)
+    if (value < Threshold)
         Scaleform_HeapPT_AllocEngine_allocBitSet(this, value, blockSize);
     else
         Scaleform_HeapPT_AllocEngine_allocSysDirect(this, value, blockSize);
@@ -121,9 +121,9 @@ public:
     void* pBookkeeper;        // 10
     UPInt MinAlignShift;      // 18
     UPInt MinAlignMask;       // 20
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t Allocator_MinAlignShift;
+    uint64_t Allocator_MinAlignMask;
+    uint64_t Allocator_Bin_ListBin1_Mask;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -188,7 +188,7 @@ public:
     uint64_t unk228;
     uint64_t unk230;
     uint64_t unk238;
-    uint64_t unk240;
+    uint64_t Allocator_Bin_ListBin2_Mask;
     uint64_t unk248;
     uint64_t unk250;
     uint64_t unk258;
@@ -253,7 +253,7 @@ public:
     uint64_t unk430;
     uint64_t unk438;
     uint64_t unk440;
-    uint64_t unk448;
+    uint64_t Allocator_Bin_TreeBin1_Mask;
     uint64_t unk450;
     uint64_t unk458;
     uint64_t unk460;
@@ -318,7 +318,7 @@ public:
     uint64_t unk638;
     uint64_t unk640;
     uint64_t unk648;
-    uint64_t unk650;
+    uint64_t Allocator_Bin_FreeBlocks;
     uint64_t unk658;
     uint64_t unk660;
     uint64_t unk668;
@@ -389,7 +389,7 @@ private:
     char m_pad18[0x18]; unsigned __int64 MinAlignShift; char m_pad20[8];
 public: AllocBitSet2 Allocator;
 private:
-    TinyBlock TinyBlocks[8]; bool b1,b2,b3,b4; char pad2[4];
+    TinyBlock TinyBlocks[8]; bool AllowTinyBlocks,AllowDynaSize,Valid,HasRealloc; char pad2[4];
     unsigned __int64 SysGranularity, Granularity, Reserve, Threshold, SysDirectThreshold, Footprint, TinyFreeSpace, SysDirectSpace;
 };
 }
@@ -591,14 +591,14 @@ struct AllocEngine;
 struct AllocEngine
 {
     uint8_t pad0[0x718];
-    void* m718; // +0x718
+    void* Footprint; // +0x718
     void* GetFootprint();
 };
 
 
 void* AllocEngine::GetFootprint()
 {
-    return m718;
+    return Footprint;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_GetFootprint
 
@@ -671,8 +671,8 @@ uint64_t AllocEngine::GetUsableSize(HeapSegment* seg)
 namespace ns_Scaleform_HeapPT_AllocEngine_GetUsableSize {
 extern void* Scaleform_HeapPT_GlobalPageTable;
 extern "C" unsigned long long Scaleform_HeapPT_AllocBitSet2_GetUsableSize(void*, const void*, const void*);
-struct Holder { char pad[0x18]; unsigned long long shift; };
-unsigned long long Measure(Holder* self, unsigned long long ptr) {
+struct Scaleform_HeapPT_AllocEngine { char pad[0x18]; unsigned long long MinAlignShift; };
+unsigned long long Measure(Scaleform_HeapPT_AllocEngine* self, unsigned long long ptr) {
 
     void** root = (void**)Scaleform_HeapPT_GlobalPageTable;
     unsigned long long a = (ptr >> 0x34) * 2;
@@ -686,7 +686,7 @@ unsigned long long Measure(Holder* self, unsigned long long ptr) {
     unsigned long long e = ((ptr >> 0xc) & 0xff);
     p = *(void**)((char*)p + e * 8);
     unsigned int v = *(unsigned int*)((char*)p + 0x18);
-    if (v <= 7) return ((unsigned long long)(unsigned int)(v + 1)) << self->shift;
+    if (v <= 7) return ((unsigned long long)(unsigned int)(v + 1)) << self->MinAlignShift;
     if (v == 0xa) return Scaleform_HeapPT_AllocBitSet2_GetUsableSize((char*)self + 0x28, p, (const void*)ptr);
     return *(unsigned long long*)((char*)p + 0x30);
 }
@@ -696,17 +696,17 @@ unsigned long long Measure(Holder* self, unsigned long long ptr) {
 struct Layout
 {
     uint8_t unk00[0x28];
-    uint64_t shift;
+    uint64_t Allocator_MinAlignShift;
     uint8_t unk30[0x650 - 0x30];
-    uint64_t base;
+    uint64_t Allocator_Bin_FreeBlocks;
     uint8_t unk658[0x718 - 0x658];
-    uint64_t total;
+    uint64_t Footprint;
     uint64_t reserved;
 };
 
 uint64_t Scaleform_HeapPT_AllocEngine_GetUsedSpace(Layout* self)
 {
-    return self->total - (self->base << self->shift) - self->reserved;
+    return self->Footprint - (self->Allocator_Bin_FreeBlocks << self->Allocator_MinAlignShift) - self->reserved;
 }
 
 // @f4 0x1422f5100  Scaleform/kernel/sf_list.h:154
@@ -789,11 +789,11 @@ namespace Scaleform
         // src: PC_PDB_2019 0x1422f5110
         bool IsNull(T const* p) const
         {
-            return p == reinterpret_cast<T const*>(&m_root);
+            return p == reinterpret_cast<T const*>(&Root);
         }
 
     private:
-        uint8_t m_root[16];
+        uint8_t Root[16];
     };
 
     template bool List<HeapPT::AllocEngine::TinyBlock, HeapPT::AllocEngine::TinyBlock>::IsNull(
@@ -982,21 +982,21 @@ struct AllocEngine
     uint8_t pad0[0x28];
     unsigned char m28; // +0x28
     uint8_t pad29[0x707];
-    HeapSegment* m730; // +0x730
-    Object3* m738; // +0x738
+    HeapSegment* pCachedBSeg; // +0x730
+    Object3* pCachedTSeg; // +0x738
     int ReleaseCachedMem();
 };
 
 struct HeapSegment
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* UseCount; // +0x20
 };
 
 struct Object3
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* UseCount; // +0x20
 };
 
 void Scaleform_HeapPT_AllocEngine_freeSegment(AllocEngine*, void*);
@@ -1005,23 +1005,23 @@ void Scaleform_HeapPT_AllocBitSet2_ReleaseSegment(void*, void*);
 
 int AllocEngine::ReleaseCachedMem()
 {
-    if (m730 != 0)
+    if (pCachedBSeg != 0)
     {
-        if (m730->m20 == 0)
+        if (pCachedBSeg->UseCount == 0)
         {
-            Scaleform_HeapPT_AllocBitSet2_ReleaseSegment(&m28, m730);
-            Scaleform_HeapPT_AllocEngine_freeSegment(this, m730);
+            Scaleform_HeapPT_AllocBitSet2_ReleaseSegment(&m28, pCachedBSeg);
+            Scaleform_HeapPT_AllocEngine_freeSegment(this, pCachedBSeg);
         }
     }
-    if (m738 != 0)
+    if (pCachedTSeg != 0)
     {
-        if (m738->m20 == 0)
+        if (pCachedTSeg->UseCount == 0)
         {
-            Scaleform_HeapPT_AllocEngine_freeSegmentTiny(this, m738);
+            Scaleform_HeapPT_AllocEngine_freeSegmentTiny(this, pCachedTSeg);
         }
     }
-    m730 = 0;
-    m738 = 0;
+    pCachedBSeg = 0;
+    pCachedTSeg = 0;
     return 0;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_ReleaseCachedMem
@@ -1500,7 +1500,7 @@ Heap::HeapSegment* AllocEngine::allocSegmentBitSet(UPInt size, UPInt alignSize, 
 namespace ns_Scaleform_HeapPT_AllocEngine_allocSegmentBitSet_2 {
 struct AllocEngine {
     uint8_t unk000[0x6f8];
-    void* unk6f8;
+    void* Granularity;
     void* allocSegmentBitSet(void* size, void* alignSize, uint8_t* flag);
 };
 
@@ -1514,7 +1514,7 @@ void* AllocEngine::allocSegmentBitSet(void* size, void* alignSize, uint8_t* limH
     if (found != 0)
         return found;
     if (*limHandlerOK != 0)
-        return Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(this, size, alignSize, unk6f8, limHandlerOK);
+        return Scaleform_HeapPT_AllocEngine_allocSegmentBitSet(this, size, alignSize, Granularity, limHandlerOK);
     return 0;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_allocSegmentBitSet_2
@@ -1633,9 +1633,9 @@ struct LockRef {
 namespace Scaleform {
 namespace Heap {
 struct HeapSegment {
-    unsigned __int64 unk00, unk08, unk10, unk18, unk20, unk28;
-    unsigned __int64 Size;
-    void* pFirst;
+    unsigned __int64 unk00, unk08, SelfSize, unk18, UseCount, pHeap;
+    unsigned __int64 DataSize;
+    void* pData;
 };
 }
 
@@ -1653,9 +1653,9 @@ struct TinyList {
 };
 
 class AllocEngine {
-    unsigned __int64 unk00, unk08, unk10;
+    unsigned __int64 pHeap, pSysAlloc, pBookkeeper;
     unsigned __int64 MinAlignShift;
-    unsigned __int64 unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
+    unsigned __int64 MinAlignMask, Allocator_MinAlignShift, Allocator_MinAlignMask, Allocator_Bin_ListBin1_Mask, unk40, unk48, unk50, unk58;
     unsigned __int64 unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
     unsigned __int64 unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8;
     unsigned __int64 unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118;
@@ -1663,7 +1663,7 @@ class AllocEngine {
     unsigned __int64 unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198;
     unsigned __int64 unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;
     unsigned __int64 unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218;
-    unsigned __int64 unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258;
+    unsigned __int64 unk220, unk228, unk230, unk238, Allocator_Bin_ListBin2_Mask, unk248, unk250, unk258;
     unsigned __int64 unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298;
     unsigned __int64 unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8;
     unsigned __int64 unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308, unk310, unk318;
@@ -1671,7 +1671,7 @@ class AllocEngine {
     unsigned __int64 unk360, unk368, unk370, unk378, unk380, unk388, unk390, unk398;
     unsigned __int64 unk3a0, unk3a8, unk3b0, unk3b8, unk3c0, unk3c8, unk3d0, unk3d8;
     unsigned __int64 unk3e0, unk3e8, unk3f0, unk3f8, unk400, unk408, unk410, unk418;
-    unsigned __int64 unk420, unk428, unk430, unk438, unk440, unk448, unk450, unk458;
+    unsigned __int64 unk420, unk428, unk430, unk438, unk440, Allocator_Bin_TreeBin1_Mask, unk450, unk458;
     unsigned __int64 unk460, unk468, unk470, unk478, unk480, unk488, unk490, unk498;
     unsigned __int64 unk4a0, unk4a8, unk4b0, unk4b8, unk4c0, unk4c8, unk4d0, unk4d8;
     unsigned __int64 unk4e0, unk4e8, unk4f0, unk4f8, unk500, unk508, unk510, unk518;
@@ -1679,12 +1679,12 @@ class AllocEngine {
     unsigned __int64 unk560, unk568, unk570, unk578, unk580, unk588, unk590, unk598;
     unsigned __int64 unk5a0, unk5a8, unk5b0, unk5b8, unk5c0, unk5c8, unk5d0, unk5d8;
     unsigned __int64 unk5e0, unk5e8, unk5f0, unk5f8, unk600, unk608, unk610, unk618;
-    unsigned __int64 unk620, unk628, unk630, unk638, unk640, unk648, unk650, unk658;
+    unsigned __int64 unk620, unk628, unk630, unk638, unk640, unk648, Allocator_Bin_FreeBlocks, unk658;
     unsigned __int64 unk660;
     TinyList TinyBlocks[8];
-    unsigned __int64 unk6e8, unk6f0, unk6f8, unk700, unk708, unk710, unk718;
+    unsigned __int64 unk6e8, SysGranularity, Granularity, Reserve, Threshold, SysDirectThreshold, Footprint;
     unsigned __int64 TinyFreeSpace;
-    unsigned __int64 unk728, unk730, unk738, unk740, unk748;
+    unsigned __int64 SysDirectSpace, pCachedBSeg, pCachedTSeg, Limit, pLimHandler;
 
     Heap::HeapSegment* allocSegment(unsigned int sizeIdx, unsigned __int64 bytes,
                                     unsigned __int64 alignment, unsigned __int64 flags,
@@ -1707,8 +1707,8 @@ void* AllocEngine::allocSegmentTiny(unsigned int sizeIdx)
     Heap::HeapSegment* pSeg = allocSegment(sizeIdx, allocSize, 0x1000, 0, &limHandlerOK);
     void* pResult;
     if (pSeg) {
-        unsigned __int64 count = pSeg->Size / blockSize;
-        TinyBlock* pBlock = (TinyBlock*)pSeg->pFirst;
+        unsigned __int64 count = pSeg->DataSize / blockSize;
+        TinyBlock* pBlock = (TinyBlock*)pSeg->pData;
         TinyList* pList = &TinyBlocks[sizeIdx];
         if (count) {
             do {
@@ -1720,8 +1720,8 @@ void* AllocEngine::allocSegmentTiny(unsigned int sizeIdx)
                 pBlock = (TinyBlock*)((unsigned char*)pBlock + blockSize);
             } while (--count);
         }
-        TinyFreeSpace += pSeg->Size;
-        pResult = pSeg->pFirst;
+        TinyFreeSpace += pSeg->DataSize;
+        pResult = pSeg->pData;
     } else pResult = 0;
     LeaveCriticalSection(lock.pLock);
     return pResult;
@@ -1865,9 +1865,9 @@ namespace HeapPT {
 // src: PC_PDB_2019 0x1422f6120
 class AllocEngine {
     char pad0[0x28];
-    unsigned __int64 Shift;
+    unsigned __int64 Allocator_MinAlignShift;
     char pad1[0x620];
-    unsigned __int64 Base;
+    unsigned __int64 Allocator_Bin_FreeBlocks;
     char pad2[0x91];
     bool AllowDynaSize;
     char pad3[0x0e];
@@ -1883,10 +1883,10 @@ class AllocEngine {
 unsigned __int64 AllocEngine::calcDynaSize() const
 {
     if (AllowDynaSize) {
-        unsigned __int64 base = Base;
+        unsigned __int64 base = Allocator_Bin_FreeBlocks;
         unsigned __int64 footprint = Footprint;
         unsigned __int64 granularity = Granularity;
-        unsigned __int64 shift = Shift;
+        unsigned __int64 shift = Allocator_MinAlignShift;
 
         unsigned __int64 units = (footprint - (base << shift) - TinyFreeSpace + 16) >> 4;
         unsigned __int64 dyna = (granularity - 1) + units;
@@ -2292,8 +2292,8 @@ class FreeBin {
 };
 
 class AllocBitSet2 {
-    UPInt uiAlignShift;
-    UPInt uiAlignMask;
+    UPInt MinAlignShift;
+    UPInt MinAlignMask;
     FreeBin Bin;
 };
 
@@ -2309,8 +2309,8 @@ private:
     MemoryHeapPT* pHeap;
     SysAllocPaged* pSysAlloc;
     Bookkeeper* pBookkeeper;
-    UPInt uiAlignShift;
-    UPInt uiAlignMask;
+    UPInt MinAlignShift;
+    UPInt MinAlignMask;
     AllocBitSet2 Allocator;
     List<Heap::HeapSegment, Heap::HeapSegment> SegmentList;
     List<TinyBlock, TinyBlock> TinyBlocks[8];
@@ -2341,7 +2341,7 @@ extern Scaleform::HeapPT::PageTable* Scaleform_HeapPT_GlobalPageTable;
 // src: PC_PDB_2019 0x1422f6820
 void Scaleform::HeapPT::AllocEngine::releaseSegmentTiny(Heap::HeapSegment* seg)
 {
-    UPInt blockSize = (UPInt)((seg->SegType + 1) << uiAlignShift);
+    UPInt blockSize = (UPInt)((seg->SegType + 1) << MinAlignShift);
     UPInt numBlocks = seg->DataSize / blockSize;
     unsigned char* block = seg->pData;
     for (UPInt i = 0; i < numBlocks; ++i)

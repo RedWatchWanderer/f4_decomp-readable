@@ -16,7 +16,7 @@
 namespace ns_hknpFirstPersonGun_ctor {
 
 struct hkStringPtr {
-    const char* string;
+    const char* m_stringAndFlag;
 };
 void hkStringPtr_ctor_char(hkStringPtr* self, const char* text) throw();
 
@@ -24,19 +24,19 @@ struct Flag { uint8_t v; Flag() throw() : v(0) {} };
 
 struct hkCounts {
     enum { DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int size;
-    int capacityAndFlags;
+    int m_size;
+    int m_capacityAndFlags;
     hkCounts() throw() {}
 };
-struct hkArrayEmpty {
-    void* data;
+struct hkArray_hknpFirstPersonGunBulletListener_ptr {
+    void* m_data;
     hkCounts counts;
-    hkArrayEmpty() throw() {}
+    hkArray_hknpFirstPersonGunBulletListener_ptr() throw() {}
     void Init() throw()
     {
-        data = 0;
-        counts.size = 0;
-        counts.capacityAndFlags = DONT_DEALLOCATE;
+        m_data = 0;
+        counts.m_size = 0;
+        counts.m_capacityAndFlags = DONT_DEALLOCATE;
     }
     enum { DONT_DEALLOCATE = 0x80000000 };
 };
@@ -54,21 +54,21 @@ public:
     virtual void v0();
 private:
     char pad0c[4];
-    Flag flag10;      // 0x10
+    Flag m_type;      // 0x10
     char pad11[7];
-    hkStringPtr name; // 0x18
-    uint8_t type;               // 0x20
+    hkStringPtr m_name; // 0x18
+    uint8_t m_keyboardKey;               // 0x20
     char pad21[7];
-    hkArrayEmpty array; // 0x28
-    int extra;                  // 0x38
+    hkArray_hknpFirstPersonGunBulletListener_ptr m_listeners; // 0x28
+    int m_collisionFilterInfo;                  // 0x38
 };
 
 hknpFirstPersonGun::hknpFirstPersonGun() throw()
 {
-    hkStringPtr_ctor_char(&name, "");
-    type = 0x71;
-    array.Init();
-    extra = 0;
+    hkStringPtr_ctor_char(&m_name, "");
+    m_keyboardKey = 0x71;
+    m_listeners.Init();
+    m_collisionFilterInfo = 0;
 }
 }   // namespace ns_hknpFirstPersonGun_ctor
 
@@ -89,7 +89,7 @@ class hknpFirstPersonGun {
 public:
     __forceinline hknpFirstPersonGun(hkFinishLoadedObjectFlag flag) : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {
         if (flag.m_finishing) {
-            m_enabled = false;
+            m_type = false;
         }
     }
     virtual ~hknpFirstPersonGun();
@@ -97,7 +97,7 @@ public:
     hknpFirstPersonGun* hknpFirstPersonGun_ctor_hkFinishLoadedObjectFlag(hkFinishLoadedObjectFlag flag);
 
     uint64_t unk08;
-    bool m_enabled;
+    bool m_type;
     uint8_t unk11[7];
     hknpGunMember m_member;
     void* m_data;
@@ -173,24 +173,24 @@ struct HeapAllocator
 
 struct GunName
 {
-    const char* text;
+    const char* m_stringAndFlag;
 };
 
-struct GunResourceArray
+struct hkArray_hknpFirstPersonGunBulletListener_ptr
 {
-    hkReferencedObject** entries;
-    int32_t count;
-    int32_t capacityAndFlags;
+    hkReferencedObject** m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 struct hknpFirstPersonGun
 {
     const void* dispatch;
-    uint32_t referenceState;
+    uint32_t m_memSizeAndRefCount;
     void* userData;
-    GunName name;
+    GunName m_name;
     uint32_t gunType;
-    GunResourceArray resources;
+    hkArray_hknpFirstPersonGunBulletListener_ptr m_listeners;
 };
 
 extern const char hknpFirstPersonGun_vftable;
@@ -201,19 +201,19 @@ void hkStringPtr_dtor(GunName* name);
 void hknpFirstPersonGun_dtor(hknpFirstPersonGun* gun)
 {
     gun->dispatch = &hknpFirstPersonGun_vftable;
-    for (int32_t index = 0; index < gun->resources.count; ++index)
+    for (int32_t index = 0; index < gun->m_listeners.m_size; ++index)
     {
-        gun->resources.entries[index]->Release();
+        gun->m_listeners.m_data[index]->Release();
     }
-    const int32_t capacity = gun->resources.capacityAndFlags;
-    gun->resources.count = 0;
+    const int32_t capacity = gun->m_listeners.m_capacityAndFlags;
+    gun->m_listeners.m_size = 0;
     if (capacity >= 0)
     {
-        hkContainerHeapAllocator_s_alloc.Free(gun->resources.entries, (capacity & 0x3fffffff) * sizeof(*gun->resources.entries));
+        hkContainerHeapAllocator_s_alloc.Free(gun->m_listeners.m_data, (capacity & 0x3fffffff) * sizeof(*gun->m_listeners.m_data));
     }
-    gun->resources.entries = 0;
-    gun->resources.capacityAndFlags = static_cast<int32_t>(0x80000000);
-    hkStringPtr_dtor(&gun->name);
+    gun->m_listeners.m_data = 0;
+    gun->m_listeners.m_capacityAndFlags = static_cast<int32_t>(0x80000000);
+    hkStringPtr_dtor(&gun->m_name);
     gun->dispatch = &hkBaseObject_vftable;
 }
 }   // namespace ns_hknpFirstPersonGun_dtor
@@ -441,13 +441,13 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_capacityAndFlags; // +0xc
 };
 
 
 int hkArrayBase_hknpFirstPersonGunBulletListener_getCapacity(Object* apArg1)
 {
-    return apArg1->mc & 0x3fffffff;
+    return apArg1->m_capacityAndFlags & 0x3fffffff;
 }
 
 // @f4 0x141f8c370  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.h:108

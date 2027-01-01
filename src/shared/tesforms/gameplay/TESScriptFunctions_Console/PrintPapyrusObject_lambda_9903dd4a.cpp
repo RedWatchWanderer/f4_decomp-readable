@@ -114,9 +114,9 @@ public:
     virtual ~ObjectTypeInfo();
     unsigned GetVariableIndex(const BSFixedString&) const;
     struct VariableInfo {
-        BSFixedString sName;
+        BSFixedString name;
         TypeInfo type;
-        bool bConst;
+        bool isConst;
     };
     const VariableInfo* QVariables() const {
         return reinterpret_cast<const VariableInfo*>(static_cast<const uint64_t*>(pData) + uiUserFlagCount);
@@ -367,7 +367,7 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
                     else
                         userFlags = flags.Read32();
                 }
-                result = collector(variable->sName, variable->type, userFlags, variable->bConst);
+                result = collector(variable->name, variable->type, userFlags, variable->isConst);
             }
         }
         if (svarNamesA.size > 1) {

@@ -109,10 +109,10 @@ namespace ns_HavokStream_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -122,10 +122,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool HavokStream_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -223,8 +223,8 @@ extern bhkCollisionFilter* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 
 struct ApplyEditorDataFunctor
 {
-    uint64_t ullTriggerMask;
-    void* pSensorMask;
+    uint64_t ulTriggerLayer;
+    void* ulSensorLayer;
 };
 
 int HavokSystem_ApplyEditorDataFunctor_operator_call(ApplyEditorDataFunctor* apFunctor, BGSCollisionLayer* apLayer);
@@ -235,8 +235,8 @@ namespace HavokSystem
     void ApplyEditorData()
     {
         ApplyEditorDataFunctor func;
-        func.ullTriggerMask = 0;
-        func.pSensorMask = 0;
+        func.ulTriggerLayer = 0;
+        func.ulSensorLayer = 0;
 
         bhkCharacterController_fJumpMoveBase = fJumpMoveBase_uValue_str;
         bhkCharacterController_fJumpMoveMult = fJumpMoveMult_uValue_str;
@@ -255,8 +255,8 @@ namespace HavokSystem
                     break;
                 ++pIter;
             } while (pIter != pEnd);
-            BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->ullTriggerMask = func.ullTriggerMask;
-            BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->pSensorMask = func.pSensorMask;
+            BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->ullTriggerMask = func.ulTriggerLayer;
+            BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->pSensorMask = func.ulSensorLayer;
         }
         else
         {
@@ -301,15 +301,15 @@ struct NiObject
 struct Stream
 {
     void* vptr;
-    uint32_t unk08;
-    char name[64];
+    uint32_t m_BSStreamHeader_uiVersion;
+    char m_BSStreamHeader_pAuthor[64];
     uint8_t unk4c[0x40];
-    char name2[64];
+    char m_BSStreamHeader_pExportScript[64];
     uint8_t unkcc[0x294];
-    NiObject** firstObject;
+    NiObject** m_kTopObjects_m_pBase;
     uint8_t unk368[0x390];
-    uint8_t* table;
-    NiObject* root;
+    uint8_t* pObjectRefMap;
+    NiObject* spNodeReferences;
     uint8_t unk708[8];
 };
 
@@ -337,33 +337,33 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
     Stream inStream;
     NiStream_ctor(&inStream);
     void* vtable = &BSStream_vftable;
-    inStream.table = 0;
-    inStream.root = 0;
+    inStream.pObjectRefMap = 0;
+    inStream.spNodeReferences = 0;
     bool result = false;
     inStream.vptr = vtable;
-    inStream.root = 0;
+    inStream.spNodeReferences = 0;
 
     if (apOutputFilenameAndPath != 0) {
         if (BSStream_Load_char(&inStream, apInputFilenameAndPath)) {
-            NiObject* object = *inStream.firstObject;
+            NiObject* object = *inStream.m_kTopObjects_m_pBase;
             if (object != 0) {
                 _InterlockedIncrement(&object->m_uiRefCount);
 
                 Stream outStream;
                 NiStream_ctor(&outStream);
                 vtable = &BSStream_vftable;
-                outStream.root = 0;
-                outStream.table = 0;
+                outStream.spNodeReferences = 0;
+                outStream.pObjectRefMap = 0;
                 outStream.vptr = vtable;
-                imp_strncpy_s(outStream.name, 64, inStream.name, 63);
-                imp_strncpy_s(outStream.name2, 64, inStream.name2, 63);
+                imp_strncpy_s(outStream.m_BSStreamHeader_pAuthor, 64, inStream.m_BSStreamHeader_pAuthor, 63);
+                imp_strncpy_s(outStream.m_BSStreamHeader_pExportScript, 64, inStream.m_BSStreamHeader_pExportScript, 63);
                 NiStream_InsertObject(&outStream, object);
                 int previousLayout = bhkStream_GetSaveTargetLayout();
                 bhkStream_SetSaveTargetLayout(aOutputLayout);
                 result = BSStream_Save_char(&outStream, apOutputFilenameAndPath);
                 bhkStream_SetSaveTargetLayout(previousLayout);
 
-                uint8_t* tableB = outStream.table;
+                uint8_t* tableB = outStream.pObjectRefMap;
                 vtable = &BSStream_vftable;
                 outStream.vptr = vtable;
                 if (tableB != 0) {
@@ -372,8 +372,8 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, tableB, 0);
                 }
-                NiObject* rootB = outStream.root;
-                outStream.table = 0;
+                NiObject* rootB = outStream.spNodeReferences;
+                outStream.pObjectRefMap = 0;
                 if (rootB != 0)
                     DecRef(rootB);
                 NiStream_dtor(&outStream);
@@ -383,8 +383,8 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
         }
     }
 
-    uint8_t* tableA = inStream.table;
-    NiObject* rootA = inStream.root;
+    uint8_t* tableA = inStream.pObjectRefMap;
+    NiObject* rootA = inStream.spNodeReferences;
     inStream.vptr = vtable;
     if (tableA != 0) {
         BSTScatterTableBase_dtor_NiObjectNET(tableA + 8);
@@ -392,8 +392,8 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* apInputFilenameAndPath
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, tableA, 0);
     }
-    rootA = inStream.root;
-    inStream.table = 0;
+    rootA = inStream.spNodeReferences;
+    inStream.pObjectRefMap = 0;
     if (rootA != 0)
         DecRef(rootA);
     NiStream_dtor(&inStream);
@@ -466,15 +466,15 @@ struct BSFile
     virtual void Seek(int64_t index, int value);
 };
 
-struct ObjectHolder
+struct HavokFileStreambufReader
 {
     uint8_t unknown000[0x10];
-    BSFile* object;
+    BSFile* pFile;
 };
 
-int* HavokFileStreambufReader_seek(ObjectHolder* holder, int* result, int aiOffset, int aeWhence)
+int* HavokFileStreambufReader_seek(HavokFileStreambufReader* holder, int* result, int aiOffset, int aeWhence)
 {
-    BSFile* object = holder->object;
+    BSFile* object = holder->pFile;
     *result = 1;
     if (object != NULL)
     {
@@ -496,11 +496,11 @@ struct BSFile {
 
 struct HavokFileStreambufReader {
     char pad00[0x10];
-    BSFile* stream;
+    BSFile* pFile;
 };
 
 int HavokFileStreambufReader_tell(const HavokFileStreambufReader* self) {
-    BSFile* stream = self->stream;
+    BSFile* stream = self->pFile;
     if (stream) {
         int pos = stream->iAuxTrueFilePos;
         return pos == -1 ? stream->filePos : pos;
@@ -514,13 +514,13 @@ namespace ns_HavokFileStreambufReader_isOk {
 struct ObjectState {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t state;
+    uint64_t pFile;
 };
 
 uint8_t* HavokFileStreambufReader_isOk(const ObjectState* object, uint8_t* output)
 {
-    if (object->state != 0) {
-        *output = (uint8_t)((const uint8_t*)object->state)[0x4c];
+    if (object->pFile != 0) {
+        *output = (uint8_t)((const uint8_t*)object->pFile)[0x4c];
     } else {
         *output = 0;
     }
@@ -685,15 +685,15 @@ struct BSFile
     virtual void Seek(int64_t index, int value);
 };
 
-struct ObjectHolder
+struct HavokFileStreambufWriter
 {
     uint8_t unknown000[0x10];
-    BSFile* object;
+    BSFile* pFile;
 };
 
-int* HavokFileStreambufWriter_seek(ObjectHolder* holder, int* result, int aiOffset, int aeWhence)
+int* HavokFileStreambufWriter_seek(HavokFileStreambufWriter* holder, int* result, int aiOffset, int aeWhence)
 {
-    BSFile* object = holder->object;
+    BSFile* object = holder->pFile;
     *result = 1;
     if (object != NULL)
     {
@@ -709,7 +709,7 @@ int* HavokFileStreambufWriter_seek(ObjectHolder* holder, int* result, int aiOffs
 struct Inner
 {
     uint8_t pad000[0x60];
-    int32_t field60;    // +0x60
+    int32_t iAuxTrueFilePos;    // +0x60
     uint8_t pad064[0x11c];
     int32_t field180;   // +0x180
 };
@@ -718,17 +718,17 @@ struct Inner
 struct Writer
 {
     uint8_t pad000[0x10];
-    Inner*  field10;    // +0x10
+    Inner*  pFile;    // +0x10
 };
 
 // Returns the stream's current position, or its stored position when unset.
 // src: reasoned name
 int32_t HavokFileStreambufWriter_tell(Writer* self)
 {
-    Inner* p = self->field10;
+    Inner* p = self->pFile;
     if (p != NULL)
     {
-        int32_t v = p->field60;
+        int32_t v = p->iAuxTrueFilePos;
         if (v == -1)
             v = p->field180;
         return v;
@@ -741,13 +741,13 @@ namespace ns_HavokFileStreambufWriter_isOk {
 struct ObjectState {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t state;
+    uint64_t pFile;
 };
 
 uint8_t* HavokFileStreambufWriter_isOk(const ObjectState* object, uint8_t* output)
 {
-    if (object->state != 0) {
-        *output = (uint8_t)((const uint8_t*)object->state)[0x4c];
+    if (object->pFile != 0) {
+        *output = (uint8_t)((const uint8_t*)object->pFile)[0x4c];
     } else {
         *output = 0;
     }
@@ -842,10 +842,10 @@ namespace ns_HavokStream_lambda_39b16c98_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -855,10 +855,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool HavokStream_lambda_39b16c98_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1015,24 +1015,24 @@ struct hkFileLine {
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
-struct HavokArray {
-    hkFileLine* data;  // 00
-    int32_t size;         // 08
-    int32_t capacity;     // 0C
+struct hkArray_HavokError_hkFileLine {
+    hkFileLine* m_data;  // 00
+    int32_t m_size;         // 08
+    int32_t m_capacityAndFlags;     // 0C
 
     void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor();
 };
 
 // hkArray::clearAndDeallocate.
-void HavokArray::hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor()
+void hkArray_HavokError_hkFileLine::hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor()
 {
-    size = 0;
-    if (capacity >= 0)
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(hkFileLine)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkFileLine)));
     }
-    data = NULL;
-    capacity = static_cast<int32_t>(0x80000000);
+    m_data = NULL;
+    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 }
 }   // namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_dtor
 
@@ -1378,7 +1378,7 @@ public:
     unsigned int bSensor : 1;     // +0x40 bit 1
     unsigned int uiFlagsRest : 30;
     char pad44[0x04];
-    BSFixedString kName;          // +0x48
+    BSFixedString Name;          // +0x48
 };
 
 class bhkCollisionFilter
@@ -1396,8 +1396,8 @@ extern unsigned __int64 bhkCollisionFilter_SetLayerData_ullLayerIndexCheckS;    
 
 struct LocalApplyEditorDataFunctor
 {
-    unsigned __int64 ullTriggerLayers; // +0x00
-    unsigned __int64 ullSensorLayers;  // +0x08
+    unsigned __int64 ulTriggerLayer; // +0x00
+    unsigned __int64 ulSensorLayer;  // +0x08
     BSContainer::ForEachResult HavokSystem_ApplyEditorDataFunctor_operator_call(TESForm* apForm);
 };
 
@@ -1415,13 +1415,13 @@ BSContainer::ForEachResult LocalApplyEditorDataFunctor::HavokSystem_ApplyEditorD
             bhkCollisionFilter_SetLayerData_ullLayerIndexCheckS |= 1ull << uiIndex;
             pFilter->pLayerBitfields[uiIndex] = ullBits;
             pFilter->pDebugColors[uiIndex] = uiColor;
-            pFilter->pLayerNames[uiIndex] = pLayer->kName;
+            pFilter->pLayerNames[uiIndex] = pLayer->Name;
         }
     }
     if (pLayer->bTrigger)
-        ullTriggerLayers |= 1ull << pLayer->uiCollisionIdx;
+        ulTriggerLayer |= 1ull << pLayer->uiCollisionIdx;
     if ((unsigned char)pLayer->bSensor & 1)
-        ullSensorLayers |= 1ull << pLayer->uiCollisionIdx;
+        ulSensorLayer |= 1ull << pLayer->uiCollisionIdx;
     return BSContainer::kContinue;
 }
 }   // namespace ns_HavokSystem_ApplyEditorDataFunctor_operator_call
@@ -1496,15 +1496,15 @@ public:
     unsigned char pad08[0x2];
     unsigned short memSize;
     unsigned char pad0c[0x4];
-    BSFile* stream;
-    bool ownsStream;
+    BSFile* pFile;
+    bool bOwned;
 };
 
 HavokFileStreambufReader* HavokFileStreambufReader::HavokFileStreambufReader_scalar_deleting_dtor(unsigned int a_flags)
 {
     this->HavokFileStreambufReader::~HavokFileStreambufReader();
-    if (stream && ownsStream) {
-        delete stream;
+    if (pFile && bOwned) {
+        delete pFile;
     }
     reinterpret_cast<hkBaseObject*>(this)->hkBaseObject::~hkBaseObject();
     if (a_flags & 1) {
@@ -1879,7 +1879,7 @@ public:
 class HavokError {
 public:
     struct hkFileLine {
-        char* pFile;
+        char* m_file;
         int64_t iLine;
     };
 
@@ -1891,7 +1891,7 @@ void HavokError::KillArray(hkArray<hkFileLine, hkContainerHeapAllocator>& arArra
     for (int32_t i = 0; i < arArray.getSize(); ++i) {
         hkFileLine ap = arArray[i];
         hkMemoryRouter* pRouter = reinterpret_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        hkMemoryRouter::easyFree(*pRouter->m_heap, ap.pFile);
+        hkMemoryRouter::easyFree(*pRouter->m_heap, ap.m_file);
     }
 }
 }   // namespace ns_HavokError_KillArray
@@ -1937,9 +1937,9 @@ void RagdollFurnitureModifierSingleton::KillSDM()
 // @f4 0x1406352c0  Havok/common/base/container/array/hkarray.inl:169
 struct SixteenByteElementBuffer
 {
-    void* data;
-    unsigned int size;
-    int capacityAndFlags;
+    void* m_data;
+    unsigned int m_size;
+    int m_capacityAndFlags;
 };
 
 struct BufferMemoryAllocator
@@ -1955,13 +1955,13 @@ struct BufferMemoryAllocator
 void ClearAndFreeSixteenByteElementBuffer(
     SixteenByteElementBuffer* buffer, BufferMemoryAllocator* alloc)
 {
-    buffer->size = 0;
-    if (buffer->capacityAndFlags >= 0) {
-        unsigned int capacity = buffer->capacityAndFlags & 0x3fffffff;
-        alloc->bufFree(buffer->data, capacity * 16);
+    buffer->m_size = 0;
+    if (buffer->m_capacityAndFlags >= 0) {
+        unsigned int capacity = buffer->m_capacityAndFlags & 0x3fffffff;
+        alloc->bufFree(buffer->m_data, capacity * 16);
     }
-    buffer->data = 0;
-    buffer->capacityAndFlags = static_cast<int>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int>(0x80000000u);
 }
 
 // @f4 0x140635380  shared/havok/HavokError.h:186
@@ -2065,16 +2065,16 @@ void hknpModifier::cacheReactivatedCallback(
 namespace ns_hkArrayBase_HavokError_hkFileLine_clear {
 // hkArrayBase_HavokError_hkFileLine_clear: sets the 32-bit value at +0x08 to zero.
 // src: reasoned (name unknown)
-struct Object {
-    uint64_t unk00;  // 00
-    uint32_t value;  // 08
+struct hkArrayBase_HavokError_hkFileLine {
+    uint64_t m_data;  // 00
+    uint32_t m_size;  // 08
 
     void hkArrayBase_HavokError_hkFileLine_clear();
 };
 
-void Object::hkArrayBase_HavokError_hkFileLine_clear()
+void hkArrayBase_HavokError_hkFileLine::hkArrayBase_HavokError_hkFileLine_clear()
 {
-    value = 0;
+    m_size = 0;
 }
 }   // namespace ns_hkArrayBase_HavokError_hkFileLine_clear
 
@@ -2091,23 +2091,23 @@ void hkPointerMap_int_int_hkContainerHeapAllocator_clear(void)
 
 // @f4 0x1406354d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_HavokError {
-struct PhysicsArrayStorage {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_HavokError_hkFileLine {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
 extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
 
 // src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_HavokError(PhysicsArrayStorage* array) {
-    const int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+void hkArray_clearAndDeallocate_HavokError(hkArray_HavokError_hkFileLine* array) {
+    const int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 16);
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
     }
-    array->data = nullptr;
-    array->capacityAndFlags = INT32_MIN;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_HavokError
 
@@ -2120,8 +2120,8 @@ class HavokError : public hkReferencedObject
 public:
     struct hkFileLine
     {
-        unsigned __int64 fileHash;
-        int line;
+        unsigned __int64 m_file;
+        int m_line;
     };
 
     hkArray<hkFileLine, hkContainerHeapAllocator> m_disabledReports;
@@ -2138,8 +2138,8 @@ void HavokError::disableReport(const char* apFile, int aiLine)
     strcat_s(pfile, sizeof(pfile), pext);
 
     hkFileLine ap;
-    ap.fileHash = hkString_strDup(pfile);
-    ap.line = aiLine;
+    ap.m_file = hkString_strDup(pfile);
+    ap.m_line = aiLine;
     m_disabledReports.pushBack(ap);
 }
 }   // namespace ns_HavokError_disableReport
@@ -2233,14 +2233,14 @@ void hkStreamWriter::flush() {}
 
 // @f4 0x140635780  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_HavokError_hkFileLine_getCapacity {
-struct Object {
+struct hkArrayBase_HavokError_hkFileLine {
     uint8_t pad0[0xc];
-    uint32_t field;
+    uint32_t m_capacityAndFlags;
 };
 
-uint32_t hkArrayBase_HavokError_hkFileLine_getCapacity(Object* obj)
+uint32_t hkArrayBase_HavokError_hkFileLine_getCapacity(hkArrayBase_HavokError_hkFileLine* obj)
 {
-    return obj->field & 0x3fffffff;
+    return obj->m_capacityAndFlags & 0x3fffffff;
 }
 }   // namespace ns_hkArrayBase_HavokError_hkFileLine_getCapacity
 
@@ -2283,11 +2283,11 @@ hkError::Message hkError::getMinimumMessageLevel()
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[8];
-    int value;
+    int m_size;
 };
 
 // Reads the value through argument 1.
-int hkArrayBase_HavokError_hkFileLine_getSize(Owner* p) { return p->value; }
+int hkArrayBase_HavokError_hkFileLine_getSize(Owner* p) { return p->m_size; }
 
 // @f4 0x1406357c0  Havok/common/base/container/pointermap/hkpointermap.h:185
 namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_getWithDefault {
@@ -2336,15 +2336,15 @@ uint64_t HavokError_isEnabled(uint64_t arg1, uint64_t arg2, uint64_t id)
 // @f4 0x140635890  shared/havok/HavokError.h:315
 struct FileEntry
 {
-    const char* name;
+    const char* m_file;
     uint64_t id;
 };
 
 struct FileFilter
 {
     char filterState[0x10];
-    FileEntry* entries;
-    int32_t count;
+    FileEntry* m_disabledReports_m_data;
+    int32_t m_disabledReports_m_size;
 
     bool HavokError_isReportEnabled(const char* apFile, uint32_t aiLine) const;
 };
@@ -2353,17 +2353,17 @@ int hkString_strCasecmp(const char* left, const char* right);
 
 bool FileFilter::HavokError_isReportEnabled(const char* apFile, uint32_t aiLine) const
 {
-    if (count)
+    if (m_disabledReports_m_size)
     {
         char pext[32];
         char pfile[128];
         _splitpath_s(apFile, 0, 0, 0, 0, pfile, sizeof(pfile), pext, sizeof(pext));
         strcat_s(pfile, sizeof(pfile), pext);
 
-        for (int32_t i = 0; i < count; ++i)
+        for (int32_t i = 0; i < m_disabledReports_m_size; ++i)
         {
-            FileEntry ap = entries[i];
-            if (hkString_strCasecmp(pfile, ap.name) == 0 && aiLine == static_cast<uint32_t>(ap.id))
+            FileEntry ap = m_disabledReports_m_data[i];
+            if (hkString_strCasecmp(pfile, ap.m_file) == 0 && aiLine == static_cast<uint32_t>(ap.id))
                 return false;
         }
     }
@@ -2750,25 +2750,25 @@ struct hkFileLine
     uint8_t data[0x10];
 };
 
-struct Array
+struct hkArray_HavokError_hkFileLine
 {
-    hkFileLine* entries;
-    int32_t count;
-    int32_t capacity;
+    hkFileLine* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-void hkArrayUtil_reserveMore(void* source, Array* array, int entrySize);
+void hkArrayUtil_reserveMore(void* source, hkArray_HavokError_hkFileLine* array, int entrySize);
 
-void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack(Array* array, const hkFileLine* e)
+void hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack(hkArray_HavokError_hkFileLine* array, const hkFileLine* e)
 {
-    if (array->count == (array->capacity & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(hkFileLine));
-    hkFileLine* entry = array->entries + array->count;
+    hkFileLine* entry = array->m_data + array->m_size;
     if (entry)
         *entry = *e;
-    ++array->count;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_HavokError_hkFileLine_hkContainerHeapAllocator_pushBack
 

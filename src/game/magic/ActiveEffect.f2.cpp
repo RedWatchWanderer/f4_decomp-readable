@@ -58,13 +58,13 @@ struct EffectSetting
 struct TBO_InstanceData
 {
     virtual ~TBO_InstanceData();  // 0x00, slot 0
-    volatile long refCount;           // 0x08
+    volatile long uiRefCount;           // 0x08
 };
 
 struct BGSObjectInstance
 {
-    TESForm* pForm;                      // 0x00
-    TBO_InstanceData* pInstanceData;  // 0x08
+    TESForm* pObject;                      // 0x00
+    TBO_InstanceData* spInstanceData;  // 0x08
 };
 
 extern "C" {
@@ -106,12 +106,12 @@ bool ActiveEffectFactory::CheckTargetLevelMagnitude(int aiTargetLevel, ActiveEff
     if (!result)
         arArgs.eFailReason = ::ActiveEffectFactory::CheckTargetArgs_FailReason::CTFR_TARGET_LEVEL_TOO_HIGH;
 
-    TBO_InstanceData* spellData = spellInstance.pInstanceData;
-    if (spellData != nullptr && _InterlockedDecrement(&spellData->refCount) == 0)
+    TBO_InstanceData* spellData = spellInstance.spInstanceData;
+    if (spellData != nullptr && _InterlockedDecrement(&spellData->uiRefCount) == 0)
         delete spellData;
 
-    TBO_InstanceData* targetData = targetInstance.pInstanceData;
-    if (targetData != nullptr && _InterlockedDecrement(&targetData->refCount) == 0)
+    TBO_InstanceData* targetData = targetInstance.spInstanceData;
+    if (targetData != nullptr && _InterlockedDecrement(&targetData->uiRefCount) == 0)
         delete targetData;
 
     return result;
@@ -156,33 +156,33 @@ class AlchemyItem : public MagicItem {};
 
 // src: reasoned from the effect setting flags and taper fields
 struct EffectSettingData {
-    unsigned int flags;
-    float baseCost;
-    TESForm* associatedForm;
-    ActorValueInfo* associatedSkill;
-    ActorValueInfo* resistance;
-    unsigned short counterEffectCount;
-    TESObjectLIGH* light;
-    float taperWeight;
-    TESEffectShader* hitShader;
-    TESEffectShader* enchantShader;
-    unsigned int minimumSkillLevel;
-    unsigned int spellmakingArea;
-    float spellmakingChargeTime;
-    float taperCurve;
-    float taperDuration;
+    unsigned int iFlags;
+    float fBaseCost;
+    TESForm* pAssociatedForm;
+    ActorValueInfo* pAssociatedSkill;
+    ActorValueInfo* pResistVariable;
+    unsigned short iNumCounterEffects;
+    TESObjectLIGH* pLight;
+    float fTaperWeight;
+    TESEffectShader* pEffectShader;
+    TESEffectShader* pEnchantEffect;
+    unsigned int iMinimumSkill;
+    unsigned int iSpellmakingArea;
+    float fSpellmakingChargeTime;
+    float fTaperCurve;
+    float fTaperDuration;
 
     enum FlagIndex {
         kRecoverBit = 1
     };
 
-    bool HasFlag(FlagIndex index) const { return ((flags >> index) & 1) != 0; }
+    bool HasFlag(FlagIndex index) const { return ((iFlags >> index) & 1) != 0; }
 };
 
 class EffectSetting {
 public:
-    unsigned __int64 unk00, unk08, unk10, unk18, unk20, unk28, unk30;
-    unsigned __int64 unk38, unk40, unk48, unk50, unk58, unk60, unk68;
+    unsigned __int64 unk00, SourceFiles, unk10, unk18, unk20, strFullName, unk30;
+    unsigned __int64 pMenuDispObject, unk40, unk48, pKeywordsA, unk58, pFilterValidationFunction, pFilterValidationItem;
     EffectSettingData data;
 
     enum Flag {
@@ -195,7 +195,7 @@ public:
 
 class TESCondition {
 public:
-    TESConditionItem* head;
+    TESConditionItem* pHead;
 };
 
 class EffectItem {
@@ -206,8 +206,8 @@ public:
     float GetTaperDuration() const
     {
         const EffectSettingData& setting = pEffectSetting->data;
-        return (setting.flags & (EffectSetting::kNoDuration | EffectSetting::kNoMagnitude)) == 0
-                   ? setting.taperDuration
+        return (setting.iFlags & (EffectSetting::kNoDuration | EffectSetting::kNoMagnitude)) == 0
+                   ? setting.fTaperDuration
                    : 0.0f;
     }
 
@@ -221,9 +221,9 @@ public:
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
 public:
-    BSUntypedPointerHandle() : value(0) {}
+    BSUntypedPointerHandle() : iBits(0) {}
 
-    unsigned int value;
+    unsigned int iBits;
 };
 
 template <class T, class Handle>
@@ -246,10 +246,10 @@ public:
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : pointer(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
 
 private:
-    T* pointer;
+    T* m_pObject;
 };
 
 class BSIntrusiveRefCounted {
@@ -274,13 +274,13 @@ extern const NiPoint3 NiPoint3_ZERO;
 class ActiveEffectReferenceEffectController {
 public:
     ActiveEffectReferenceEffectController()
-        : effect(nullptr), position(NiPoint3_ZERO), state(0)
+        : pEffect(nullptr), WindPoint(NiPoint3_ZERO), hTarget(0)
     {}
     virtual bool EffectShouldFaceTarget() const;
 
-    ActiveEffect* effect;
-    NiPoint3 position;
-    unsigned int state;
+    ActiveEffect* pEffect;
+    NiPoint3 WindPoint;
+    unsigned int hTarget;
 };
 
 class BSSoundHandle {
@@ -381,7 +381,7 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
     pEffect = apEffect;
     eConditionStatus = kConditionNotChecked;
     eCastingSource = MagicSystem::CASTING_SOURCE_COUNT;
-    HitEffectController.effect = this;
+    HitEffectController.pEffect = this;
 
     fMagnitude = apEffect->GetMagnitude();
 
@@ -390,15 +390,15 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
 
     unsigned int casterHandle;
     if (apCaster && (apCaster->refCount & 0x3FF) == 0) {
-        casterHandle = BSUntypedPointerHandle_21_5_hNull.value;
+        casterHandle = BSUntypedPointerHandle_21_5_hNull.iBits;
     } else {
         const ActorHandle handle = BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apCaster);
-        casterHandle = handle.handle.value;
+        casterHandle = handle.handle.iBits;
     }
-    hCaster.handle.value = casterHandle;
+    hCaster.handle.iBits = casterHandle;
 
     const TESCondition* conditions = &apEffect->Conditions;
-    if (conditions && conditions->head) {
+    if (conditions && conditions->pHead) {
         uiFlags |= kHasConditions;
     } else {
         uiFlags &= ~kHasConditions;
@@ -432,10 +432,10 @@ class EffectSetting {
 public:
     enum { kNoDuration = 9, kNoMagnitude = 10, kPowerAffectsMagnitude = 21, kPowerAffectsDuration = 22 };
 
-    bool HasFlag(unsigned int bit) const { return (flags >> bit & 1) != 0; }
+    bool HasFlag(unsigned int bit) const { return (data_iFlags >> bit & 1) != 0; }
 
     char precedingFields[0x70];
-    uint32_t flags;
+    uint32_t data_iFlags;
 };
 
 class EffectItem {
@@ -452,34 +452,34 @@ public:
 
 private:
     char beforeMagicItem[0x48];
-    MagicItem* magicItem;
-    EffectItem* effect;
+    MagicItem* pSpell;
+    EffectItem* pEffect;
     char beforeDuration[0x7c - 0x58];
-    float duration;
-    float magnitude;
+    float fDuration;
+    float fMagnitude;
     enum { kDualCast = 12 };
-    bool IsDualCast() const { return (flags >> kDualCast & 1) != 0; }
-    uint32_t flags;
+    bool IsDualCast() const { return (uiFlags >> kDualCast & 1) != 0; }
+    uint32_t uiFlags;
 };
 
 // src: PC_PDB_2019 0x140c4e780
 void ActiveEffect::Adjust(float afMultiplier, bool abOnlyHostile)
 {
-    if (!magicItem || !magicItem->ShouldAdjustEffects() ||
-        (abOnlyHostile && !static_cast<unsigned char>(effect->GetHostileFlag())))
+    if (!pSpell || !pSpell->ShouldAdjustEffects() ||
+        (abOnlyHostile && !static_cast<unsigned char>(pEffect->GetHostileFlag())))
         return;
 
     const unsigned int unscaled = (1u << EffectSetting::kNoDuration) | (1u << EffectSetting::kNoMagnitude);
-    if ((effect->pEffectSetting->flags & unscaled) == unscaled || afMultiplier == 1.0f || !(afMultiplier >= 0.0f))
+    if ((pEffect->pEffectSetting->data_iFlags & unscaled) == unscaled || afMultiplier == 1.0f || !(afMultiplier >= 0.0f))
         return;
 
-    if (effect->pEffectSetting->HasFlag(EffectSetting::kNoMagnitude) ||
-        (IsDualCast() && effect->pEffectSetting->HasFlag(EffectSetting::kPowerAffectsDuration))) {
-        duration *= afMultiplier;
-        if (!IsDualCast() || !effect->pEffectSetting->HasFlag(EffectSetting::kPowerAffectsMagnitude))
+    if (pEffect->pEffectSetting->HasFlag(EffectSetting::kNoMagnitude) ||
+        (IsDualCast() && pEffect->pEffectSetting->HasFlag(EffectSetting::kPowerAffectsDuration))) {
+        fDuration *= afMultiplier;
+        if (!IsDualCast() || !pEffect->pEffectSetting->HasFlag(EffectSetting::kPowerAffectsMagnitude))
             return;
     }
-    magnitude *= afMultiplier;
+    fMagnitude *= afMultiplier;
 }
 }   // namespace ns_ActiveEffect_Adjust
 
@@ -752,7 +752,7 @@ class EffectItem
 {
 public:
     char cData00[0x20];
-    TESCondition kConditions;   // 0x20
+    TESCondition Conditions;   // 0x20
 };
 
 
@@ -821,7 +821,7 @@ void ActiveEffect::EvaluateConditions(float afTimeDelta, bool abForceUpdate)
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hCasterCopy, spcaster);
     const EffectItem* const pEffectItem = pEffect;
     ConditionStatus eStatus;
-    if (pEffectItem->kConditions.IsTrue(GetTargetReference(), spcaster)
+    if (pEffectItem->Conditions.IsTrue(GetTargetReference(), spcaster)
         && !CheckDisplacementSpellOnTarget())
         eStatus = CONDITION_STATUS_TRUE;
     else
@@ -842,9 +842,9 @@ extern float fMagicConcentrationNotCasterMaintainedTimer_uValue_str;
 struct EffectSetting
 {
     char pad00[0x70];
-    unsigned int uiFlags;       // 0x70
+    unsigned int data_iFlags;       // 0x70
     char pad74[0x7c];
-    int iCastingType;           // 0xf0
+    int data_eCastingType;           // 0xf0
 };
 
 struct EffectItem
@@ -875,7 +875,7 @@ public:
 int ActiveEffect::ActiveEffect_IsExpired()
 {
     EffectSetting* pSetting = pEffect->pEffectSetting;
-    if (pSetting->iCastingType == 2 && !IsBitSet(uiFlags, 13) && fDuration == 0.0f)
+    if (pSetting->data_eCastingType == 2 && !IsBitSet(uiFlags, 13) && fDuration == 0.0f)
     {
         return fElapsedSeconds >= fMagicConcentrationNotCasterMaintainedTimer_uValue_str;
     }
@@ -883,7 +883,7 @@ int ActiveEffect::ActiveEffect_IsExpired()
     {
         return 0;
     }
-    if (IsBitSet(pSetting->uiFlags, 9) || fElapsedSeconds >= fDuration)
+    if (IsBitSet(pSetting->data_iFlags, 9) || fElapsedSeconds >= fDuration)
     {
         return 1;
     }

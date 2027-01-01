@@ -32,7 +32,7 @@ public:
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 
@@ -41,7 +41,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     TESObjectREFR* GetActor()
     {
-        return (formType == 0x41) ? this : 0;
+        return (cFormType == 0x41) ? this : 0;
     }
 };
 
@@ -146,10 +146,10 @@ public:
 
     struct ImpactData
     {
-        uint64_t unk00, SourceFiles_pArray, unk10, unk18;
-        BSPointerHandle<TESObjectREFR> Collidee;
+        uint64_t unk00, SourceFiles_pArray, unk10, hImpactDecalQuery;
+        BSPointerHandle<TESObjectREFR> hCollidee;
         uint32_t unk24;
-        uint64_t unk28, unk30, unk38, unk40, unk48, unk50, unk58;
+        uint64_t spColObj, pMaterialType, unk38, spClosestBone, unk48, unk50, unk58;
     };
 
 protected:
@@ -191,7 +191,7 @@ unsigned int FlameProjectile::AddImpact(const Projectile::ImpactCreation& arCDat
         for (unsigned int i = 0; i < uiImpactCount && bNotFound; ++i)
         {
             NiPointer<TESObjectREFR> spcollidee;
-            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pImpacts[i].Collidee, spcollidee);
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pImpacts[i].hCollidee, spcollidee);
             if (arCData.pCollidee == spcollidee)
             {
                 bNotFound = false;

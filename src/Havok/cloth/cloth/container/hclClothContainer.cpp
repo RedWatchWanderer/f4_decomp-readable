@@ -31,13 +31,13 @@ public:
     hclClothContainer();
     virtual void getCloth();
 
-    uint32_t version;                 // 0x08
-    hclClothHandleTable clothStates;  // 0x10
-    hclClothHandleTable clothData;    // 0x20
+    uint32_t m_memSizeAndRefCount;                 // 0x08
+    hclClothHandleTable m_collidables;  // 0x10
+    hclClothHandleTable m_clothDatas;    // 0x20
 };
 
 hclClothContainer::hclClothContainer()
-    : version(0xffff0001u)
+    : m_memSizeAndRefCount(0xffff0001u)
 {
 }
 
@@ -164,16 +164,16 @@ struct hkMemoryAllocator {
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
-struct PointerArray {
-    hkReferencedObject** data;
-    int32_t size;
-    int32_t capacity;
+struct hkArray_hkRefPtr_hclClothData {
+    hkReferencedObject** m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor(PointerArray* array)
+void hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor(hkArray_hkRefPtr_hclClothData* array)
 {
-    hkReferencedObject** items = array->data;
-    for (int i = array->size - 1; i >= 0; --i) {
+    hkReferencedObject** items = array->m_data;
+    for (int i = array->m_size - 1; i >= 0; --i) {
         hkReferencedObject*& slot = items[i];
         hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
@@ -190,13 +190,13 @@ void hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor(PointerArray* a
         }
         slot = 0;
     }
-    array->size = 0;
-    if (array->capacity >= 0) {
+    array->m_size = 0;
+    if (array->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3FFFFFFF) * 8);
     }
-    array->data = 0;
-    array->capacity = (int32_t)0x80000000;
+    array->m_data = 0;
+    array->m_capacityAndFlags = (int32_t)0x80000000;
 }
 }   // namespace ns_hkArray_hkRefPtr_hclClothData_hkContainerHeapAllocator_dtor
 
@@ -225,16 +225,16 @@ struct hkMemoryAllocator {
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
-struct PointerArray {
-    hkReferencedObject** data;
-    int32_t size;
-    int32_t capacity;
+struct hkArray_hkRefPtr_hclCollidable {
+    hkReferencedObject** m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor(PointerArray* array)
+void hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor(hkArray_hkRefPtr_hclCollidable* array)
 {
-    hkReferencedObject** items = array->data;
-    for (int i = array->size - 1; i >= 0; --i) {
+    hkReferencedObject** items = array->m_data;
+    for (int i = array->m_size - 1; i >= 0; --i) {
         hkReferencedObject*& slot = items[i];
         hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
@@ -251,13 +251,13 @@ void hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor(PointerArray* 
         }
         slot = 0;
     }
-    array->size = 0;
-    if (array->capacity >= 0) {
+    array->m_size = 0;
+    if (array->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3FFFFFFF) * 8);
     }
-    array->data = 0;
-    array->capacity = (int32_t)0x80000000;
+    array->m_data = 0;
+    array->m_capacityAndFlags = (int32_t)0x80000000;
 }
 }   // namespace ns_hkArray_hkRefPtr_hclCollidable_hkContainerHeapAllocator_dtor
 
@@ -444,19 +444,19 @@ public:
     virtual void bufFree(void* data, int bytes);   // 0x20
 };
 
-struct Array
+struct hkArrayBase_hkRefPtr_hclCollidable
 {
-    hkReferencedObject** data;    // 0x00
-    int size;                   // 0x08
-    int capacityAndFlags;       // 0x0c
+    hkReferencedObject** m_data;    // 0x00
+    int m_size;                   // 0x08
+    int m_capacityAndFlags;       // 0x0c
 
     void hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAllocator* allocator);
 };
 
-void Array::hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAllocator* alloc)
+void hkArrayBase_hkRefPtr_hclCollidable::hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAllocator* alloc)
 {
-    hkReferencedObject** base = data;
-    int n = size;
+    hkReferencedObject** base = m_data;
+    int n = m_size;
     for (int i = n - 1; i >= 0; --i)
     {
         hkReferencedObject** pp = &base[i];
@@ -465,11 +465,11 @@ void Array::hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate(hkMemoryAlloca
             p->Release();
         *pp = 0;
     }
-    size = 0;
-    if (capacityAndFlags >= 0)
-        alloc->bufFree(data, (capacityAndFlags & 0x3fffffff) * 8);
-    data = 0;
-    capacityAndFlags = 0x80000000;
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
+        alloc->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 8);
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate
 
@@ -726,16 +726,16 @@ struct hkMemoryAllocator {
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
-struct PointerArray {
-    hkReferencedObject** data;
-    int32_t size;
-    int32_t capacity;
+struct hkArray_hkRefPtr_hclClothData {
+    hkReferencedObject** m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclClothData(PointerArray* array)
+void hkArray_clearAndDeallocate_hclClothData(hkArray_hkRefPtr_hclClothData* array)
 {
-    hkReferencedObject** items = array->data;
-    for (int i = array->size - 1; i >= 0; --i) {
+    hkReferencedObject** items = array->m_data;
+    for (int i = array->m_size - 1; i >= 0; --i) {
         hkReferencedObject*& slot = items[i];
         hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
@@ -752,13 +752,13 @@ void hkArray_clearAndDeallocate_hclClothData(PointerArray* array)
         }
         slot = 0;
     }
-    array->size = 0;
-    if (array->capacity >= 0) {
+    array->m_size = 0;
+    if (array->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3FFFFFFF) * 8);
     }
-    array->data = 0;
-    array->capacity = (int32_t)0x80000000;
+    array->m_data = 0;
+    array->m_capacityAndFlags = (int32_t)0x80000000;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclClothData
 
@@ -787,16 +787,16 @@ struct hkMemoryAllocator {
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // An array of reference-counted pointers with a capacity whose top bit marks a block it does not own.
-struct PointerArray {
-    hkReferencedObject** data;
-    int32_t size;
-    int32_t capacity;
+struct hkArray_hkRefPtr_hclCollidable {
+    hkReferencedObject** m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclCollidable(PointerArray* array)
+void hkArray_clearAndDeallocate_hclCollidable(hkArray_hkRefPtr_hclCollidable* array)
 {
-    hkReferencedObject** items = array->data;
-    for (int i = array->size - 1; i >= 0; --i) {
+    hkReferencedObject** items = array->m_data;
+    for (int i = array->m_size - 1; i >= 0; --i) {
         hkReferencedObject*& slot = items[i];
         hkReferencedObject* object = slot;
         if (object && object->unk0A != 0) {
@@ -813,12 +813,12 @@ void hkArray_clearAndDeallocate_hclCollidable(PointerArray* array)
         }
         slot = 0;
     }
-    array->size = 0;
-    if (array->capacity >= 0) {
+    array->m_size = 0;
+    if (array->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * 8);
+        allocator->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3FFFFFFF) * 8);
     }
-    array->data = 0;
-    array->capacity = (int32_t)0x80000000;
+    array->m_data = 0;
+    array->m_capacityAndFlags = (int32_t)0x80000000;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclCollidable

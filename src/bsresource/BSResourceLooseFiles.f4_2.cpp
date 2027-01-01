@@ -35,14 +35,14 @@ public:
 
 namespace BSSystemFileStreamer {
 struct ID {
-    ID() : id(-1) {}
+    ID() : uiID(-1) {}
     ~ID() throw();
     ID operator=(const ID& rhs) {
-        id = rhs.id;
+        uiID = rhs.uiID;
         return *this;
     }
 
-    int32_t id;
+    int32_t uiID;
 };
 
 bool QEnabled();

@@ -7,20 +7,20 @@
 
 // @f4 0x14243ac40  Scaleform/kernel/sf_hash.h:392
 namespace ns_Scaleform_HashSetBase_GetAlt_MeshCacheItem {
-struct Object;
+struct Scaleform_HashSetBase;
 struct MeshContent;
 struct Type2_0;
 struct Arg2;
 
-struct Object
+struct Scaleform_HashSetBase
 {
-	Type2_0* p0;
+	Type2_0* pTable;
 };
 
 struct MeshContent
 {
 	char pad00[0x18];
-	unsigned int u18;
+	unsigned int HashKey;
 };
 
 struct Type2_0
@@ -36,14 +36,14 @@ struct Arg2
 	unsigned __int64 u0;
 };
 
-unsigned __int64 Scaleform_HashSetBase_findIndexCore_MeshCacheItem(Object*, MeshContent*, unsigned __int64);
+unsigned __int64 Scaleform_HashSetBase_findIndexCore_MeshCacheItem(Scaleform_HashSetBase*, MeshContent*, unsigned __int64);
 
-unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Object* apThis, MeshContent* key, Arg2* pval)
+unsigned char Scaleform_HashSetBase_GetAlt_MeshCacheItem(Scaleform_HashSetBase* apThis, MeshContent* key, Arg2* pval)
 {
-	Type2_0* v0 = apThis->p0;
+	Type2_0* v0 = apThis->pTable;
 	if (v0)
 	{
-	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_MeshCacheItem(apThis, key, (unsigned __int64)key->u18 & v0->u8);
+	unsigned __int64 r0 = Scaleform_HashSetBase_findIndexCore_MeshCacheItem(apThis, key, (unsigned __int64)key->HashKey & v0->u8);
 	if ((__int64)r0 >= 0)
 	{
 	if (pval)
@@ -63,11 +63,11 @@ namespace ns_Scaleform_HashSetBase_findIndexCore_MeshCacheItem {
 // Strided view of a list of pointers used as the lookup key.
 struct MeshContent
 {
-    void* const* At(uint32_t i) const { return (void* const*)((const char*)data + i * stride); }
+    void* const* At(uint32_t i) const { return (void* const*)((const char*)Meshes_pData + i * Meshes_StrideSize); }
 
-    void* const* data;      // 0x00
+    void* const* Meshes_pData;      // 0x00
     uint32_t count;         // 0x08
-    uint64_t stride;        // 0x10: bytes between elements
+    uint64_t Meshes_StrideSize;        // 0x10: bytes between elements
 };
 
 struct Object
@@ -107,7 +107,7 @@ struct TableType
 };
 
 // Scaleform HashSetBase::findIndexCore keyed by a pointer list.
-struct HashSet
+struct Scaleform_HashSetBase
 {
     const Entry& E(uint64_t index) const { return pTable->entries[index]; }
 
@@ -116,7 +116,7 @@ struct HashSet
     TableType* pTable;
 };
 
-int64_t HashSet::Scaleform_HashSetBase_findIndexCore_MeshCacheItem(const MeshContent& key, uint64_t hashValue) const
+int64_t Scaleform_HashSetBase::Scaleform_HashSetBase_findIndexCore_MeshCacheItem(const MeshContent& key, uint64_t hashValue) const
 {
     uint64_t index = hashValue;
     const Entry* e = &E(index);
@@ -143,15 +143,15 @@ struct Block
     char* data;                 // 0x40
 };
 
-struct Source
+struct Scaleform_Render_Primitive
 {
     char pad00[0x48];
     uint32_t used;              // 0x48
     char pad4c[0x58 - 0x4c];
-    uint32_t limit;             // 0x58
+    uint32_t ModifyIndex;             // 0x58
 };
 
-void Scaleform_Render_Primitive_updateMeshIndicies_Impl(Source* source);
+void Scaleform_Render_Primitive_updateMeshIndicies_Impl(Scaleform_Render_Primitive* source);
 
 struct Range
 {
@@ -173,8 +173,8 @@ struct Entry
 
 Range Scaleform_Render_MeshCacheItem_MeshContent_ctor(Entry* pbatch)
 {
-    Source* source = (Source*)pbatch->block;
-    if (source->limit < source->used)
+    Scaleform_Render_Primitive* source = (Scaleform_Render_Primitive*)pbatch->block;
+    if (source->ModifyIndex < source->used)
         Scaleform_Render_Primitive_updateMeshIndicies_Impl(source);
     uint32_t n = 1;
     if (pbatch->kind != 2)
@@ -207,19 +207,19 @@ void* Scaleform_Render_Primitive_emitToHAL(void* arg1, void* arg2, void* arg3, v
 // Node whose tail holds the linked record and whose head carries a vtable.
 // src: layout inferred from this function's field offsets
 struct RecordNode {
-    void* vtable;          // +0x00
+    void* pHAL;          // +0x00
     char reserved04[0x28]; // +0x04
-    uint32_t flag;         // +0x30
+    uint32_t QueueEmitFilter;         // +0x30
     char reserved34[0xD4]; // +0x34
 };
 
 // Scaleform_Render_Primitive_EmitToHAL: forwards to the record visitor when the node is still live.
 extern "C" void* Scaleform_Render_Primitive_EmitToHAL(void* owner, void* context, RecordNode* node)
 {
-    if (node->flag != 0)
+    if (node->QueueEmitFilter != 0)
         return node;
     return Scaleform_Render_Primitive_emitToHAL((char*)owner - 0x10, context, (char*)node + 0x48,
-                         (char*)node + 0x108, node->vtable);
+                         (char*)node + 0x108, node->pHAL);
 }
 
 // @f4 0x14243afe0  Scaleform/render/Render_MeshCache.h:553
@@ -279,12 +279,12 @@ class Mesh;
 class MeshStagingNode;
 class RQCacheInterface;
 template<class T> class StrideArray {
-    T* Data;
-    size_t Size, Stride;
+    T* pData;
+    size_t Size, StrideSize;
 public:
     size_t GetSize() const { return Size; }
     const T& operator[](size_t index) const {
-        return *reinterpret_cast<const T*>(reinterpret_cast<const char*>(Data) + index * Stride);
+        return *reinterpret_cast<const T*>(reinterpret_cast<const char*>(pData) + index * StrideSize);
     }
 };
 class MeshCacheListSet;
@@ -292,8 +292,8 @@ class MeshCacheItemUseNode;
 class MeshBase;
 class MeshCacheItem : public ListNode<MeshCacheItem> {
     MeshCacheListSet* pCacheList;
-    unsigned ListType, MeshType;
-    List<MeshCacheItemUseNode> UseNodes;
+    unsigned ListType, Type;
+    List<MeshCacheItemUseNode> PrimitiveBatches;
     unsigned HashKey, MeshCount;
     MeshBase** pMeshes;
 public:
@@ -323,7 +323,7 @@ public:
 };
 class PrimitiveBatch : public ListNode<PrimitiveBatch> {
 public:
-    MeshCacheItemUseNode CacheItem;
+    MeshCacheItemUseNode MeshNode;
 };
 
 // The primary base exposes cache unlocking to the render queue; its spelling is inferred.
@@ -345,16 +345,16 @@ struct MeshCacheParams {
 class MeshStagingBuffer {
     unsigned char* pBuffer;
     size_t BufferSize, TotalPinnedSize, PinSizeLimit;
-    List<MeshStagingNode> StagingNodes;
+    List<MeshStagingNode> MeshList;
 };
 class MeshCache : public CacheBase, public MeshCacheConfig {
     MemoryHeap* pHeap;
-    RQCacheInterface* pRQCache;
+    RQCacheInterface* pRQCaches;
     MeshCacheParams Params;
     MeshStagingBuffer StagingBuffer;
     typedef MeshCacheItem::HashFunctor HashFunctor;
     HashSetBase<MeshCacheItem*, HashFunctor, HashFunctor, AllocatorLH<MeshCacheItem*, 2>,
-                HashsetCachedEntry<MeshCacheItem*, HashFunctor> > MeshSet;
+                HashsetCachedEntry<MeshCacheItem*, HashFunctor> > BatchCacheItemHash;
 public:
     bool GetHashPrimitive(PrimitiveBatch* batch, MeshCacheItem::MeshContent& content);
 };
@@ -363,9 +363,9 @@ public:
 bool MeshCache::GetHashPrimitive(PrimitiveBatch* pbatch, MeshCacheItem::MeshContent& mc)
 {
     MeshCacheItem* item;
-    if (!MeshSet.GetAlt(mc, &item))
+    if (!BatchCacheItemHash.GetAlt(mc, &item))
         return false;
-    pbatch->CacheItem.SetMeshItem(item);
+    pbatch->MeshNode.SetMeshItem(item);
     return true;
 }
 }}
@@ -383,22 +383,22 @@ public:
     size_t Size;
     size_t Stride;
 };
-struct PrimitiveMeshEntry { void* pFill; MeshBase* pMesh; };
+struct PrimitiveMeshEntry { void* M; MeshBase* pMesh; };
 class Primitive {
 public:
     void Scaleform_Render_Primitive_updateMeshIndicies_Impl();   // update mesh indices (unnamed)
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pHAL;
+    uint64_t pFill;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    PrimitiveMeshEntry* MeshesData;   // 40
+    PrimitiveMeshEntry* Meshes_Data_Data;   // 40
     unsigned MeshesSize;              // 48
     unsigned unk4c;
-    uint64_t unk50;
+    uint64_t Meshes_Data_Policy;
     unsigned ModifyIndex;             // 58
 };
 class PrimitiveBatch {
@@ -409,10 +409,10 @@ public:
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t MeshNode_pMeshItem;
     BatchType Type;          // 28
     uint32_t unk2c;
-    uint64_t unk30, unk38;
+    uint64_t pFormat, unk38;
     Primitive* pPrimitive;   // 40
     unsigned MeshCount;      // 48
     unsigned MeshIndex;      // 4c
@@ -426,7 +426,7 @@ StrideArray<MeshBase*> PrimitiveBatch::GetMeshes_InstanceAdjusted() const {
     if (pPrimitive->ModifyIndex < pPrimitive->MeshesSize)
         pPrimitive->Scaleform_Render_Primitive_updateMeshIndicies_Impl();
     unsigned count = (Type == DP_Instanced) ? 1 : MeshCount;
-    return StrideArray<MeshBase*>(&pPrimitive->MeshesData[MeshIndex].pMesh, count, sizeof(PrimitiveMeshEntry));
+    return StrideArray<MeshBase*>(&pPrimitive->Meshes_Data_Data[MeshIndex].pMesh, count, sizeof(PrimitiveMeshEntry));
 }
 }   // namespace ns_Scaleform_Render_PrimitiveBatch_GetMeshes_InstanceAdjusted
 
@@ -1301,13 +1301,13 @@ struct PrimitiveFill
     char pad00[0x10];
     uint32_t Data_Type;                    // 0x10
     char pad14[0x1c];
-    void* data;                     // 0x30
+    void* Data_pFormat;                     // 0x30
 };
 
 struct Primitive
 {
     char pad00[0x20];
-    PrimitiveFill* info;           // 0x20
+    PrimitiveFill* pFill;           // 0x20
     char pad28[8];
     void* cursor;                   // 0x30
 };
@@ -1387,51 +1387,51 @@ public:
 
 struct PrimitivePrepareBuffer
 {
-    void* f00;                      // 0x00
-    void* f08;                      // 0x08
-    HAL* reader;       // 0x10
-    void* f18;                      // 0x18
-    Primitive* source;       // 0x20
-    int count;                      // 0x28
-    void* data;                     // 0x30
-    void* a;                        // 0x38
-    void* b;                        // 0x40
-    void* c;                        // 0x48
-    int f50;                        // 0x50
-    void* cur0;                     // 0x58
-    void* cur1;                     // 0x60
-    void* cur2;                     // 0x68
-    uint8_t f70;                    // 0x70
+    void* pItem;                      // 0x00
+    void* pEmitBuffer;                      // 0x08
+    HAL* pHal;       // 0x10
+    void* pCache;                      // 0x18
+    Primitive* pPrimitive;       // 0x20
+    int MaximumBatchCount;                      // 0x28
+    void* pSourceVFormat;                     // 0x30
+    void* pSingleVFormat;                        // 0x38
+    void* pBatchVFormat;                        // 0x40
+    void* pInstancedVFormat;                        // 0x48
+    int State;                        // 0x50
+    void* pPrepare;                     // 0x58
+    void* pPrepareTail;                     // 0x60
+    void* pConvert;                     // 0x68
+    uint8_t Converting;                    // 0x70
 
     void Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* p0, Primitive* src, void* p1, HAL* rd, void* p3);
 };
 
 void PrimitivePrepareBuffer::Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive(void* item, Primitive* p, void* emitBuffer, HAL* hal, void* cache)
 {
-    f00 = item;
-    f08 = emitBuffer;
-    reader = hal;
-    f18 = cache;
-    source = p;
-    count = 0;
-    data = p->info->data;
-    if (data)
+    pItem = item;
+    pEmitBuffer = emitBuffer;
+    pHal = hal;
+    pCache = cache;
+    pPrimitive = p;
+    MaximumBatchCount = 0;
+    pSourceVFormat = p->pFill->Data_pFormat;
+    if (pSourceVFormat)
     {
-        hal->MapVertexFormat(p->info->Data_Type, data, &a, &b, &c, 0);
-        count = reader->GetMaximumBatchCount(p);
+        hal->MapVertexFormat(p->pFill->Data_Type, pSourceVFormat, &pSingleVFormat, &pBatchVFormat, &pInstancedVFormat, 0);
+        MaximumBatchCount = pHal->GetMaximumBatchCount(p);
     }
     else
     {
-        c = 0;
-        b = 0;
-        a = 0;
+        pInstancedVFormat = 0;
+        pBatchVFormat = 0;
+        pSingleVFormat = 0;
     }
-    f50 = 0;
+    State = 0;
     void* cursor = p->cursor;
-    f70 = 0;
-    cur2 = cursor;
-    cur1 = cursor;
-    cur0 = cursor;
+    Converting = 0;
+    pConvert = cursor;
+    pPrepareTail = cursor;
+    pPrepare = cursor;
 }
 }   // namespace ns_Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive
 
@@ -1623,31 +1623,31 @@ struct Primitive {
     uint8_t unk00[0x48];
     uint32_t unk48;
     uint8_t unk4c[0x0c];
-    uint32_t unk58;
+    uint32_t ModifyIndex;
 };
 
 struct PrimitiveBatch {
     uint8_t unk00[0x40];
-    Primitive* unk40;
-    uint32_t unk48;
+    Primitive* pPrimitive;
+    uint32_t MeshCount;
 };
 
 struct PrimitivePrepareBuffer {
     uint8_t unk00[0x68];
-    PrimitiveBatch* unk68;
-    uint8_t unk70;
+    PrimitiveBatch* pConvert;
+    uint8_t Converting;
 };
 
 extern "C" bool Scaleform_Render_PrimitivePrepareBuffer_batchConvertBegin(PrimitivePrepareBuffer* self)
 {
-    Primitive* inner = self->unk68->unk40;
-    if (inner->unk58 < inner->unk48) {
+    Primitive* inner = self->pConvert->pPrimitive;
+    if (inner->ModifyIndex < inner->unk48) {
         Scaleform_Render_Primitive_updateMeshIndicies_Impl(inner);
     }
-    if (self->unk68->unk48 == 0) {
+    if (self->pConvert->MeshCount == 0) {
         return false;
     }
-    self->unk70 = 1;
+    self->Converting = 1;
     return true;
 }
 }   // namespace ns_Scaleform_Render_PrimitivePrepareBuffer_batchConvertBegin

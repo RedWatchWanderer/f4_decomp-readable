@@ -161,7 +161,7 @@ public:
 };
 class BSMultiBound : public NiRefObject {
 public:
-  unsigned int iLastRenderPassState;
+  unsigned int uiBoundFrameCount;
   NiPointer<BSMultiBoundShape> spShape;
   BSMultiBound();
   static void *operator new(size_t size) {

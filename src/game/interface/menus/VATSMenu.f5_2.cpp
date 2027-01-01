@@ -253,13 +253,13 @@ public:
 
 class VATSCommandTargetEvent {
 public:
-  VATSCommandTargetEvent(const ObjectRefHandle& ahTarget) : bHasTarget(false) { SetTarget(ahTarget); }
+  VATSCommandTargetEvent(const ObjectRefHandle& ahTarget) : OptionalValue_hasValue(false) { SetTarget(ahTarget); }
   void SetTarget(const ObjectRefHandle& ahTarget) {
     hTarget = ahTarget;
-    bHasTarget = true;
+    OptionalValue_hasValue = true;
   }
   ObjectRefHandle hTarget;
-  bool bHasTarget;
+  bool OptionalValue_hasValue;
 };
 
 class BSTGlobalEvent {
@@ -299,9 +299,9 @@ public:
     Data(const NiPointer<TESObjectREFR>& aspTarget, const StateOutput& arState);
     ~Data();
     // Layout from the constructor at 0x14083eea0 (24 bytes): the target, a zeroed pointer, the saved state.
-    NiPointer<TESObjectREFR> spTarget;
-    void* pUnknown08;
-    const StateOutput* pSavedState;
+    NiPointer<TESObjectREFR> spREFRTarget;
+    void* spObjectTarget;
+    const StateOutput* State;
   };
 };
 class Camera {
@@ -351,9 +351,9 @@ struct TargetResistance {
   bool bImmune;
 };
 struct ResistanceCollector {
-  BSScrapArray<unsigned>* pOrder;
-  BSScrapArray<TargetResistance>* pResistances;
-  Actor** ppTargetActor;
+  BSScrapArray<unsigned>* resistanceOrderToType;
+  BSScrapArray<TargetResistance>* resistances;
+  Actor** ptargetActor;
 };
 }  // namespace VATSMenuPrivate
 // The lambda that fills the two resistance arrays (out of line in the game, no name in the map).
@@ -367,14 +367,14 @@ public:
     // Nested here: the constructor's decorated name in the map says so.
     struct PartInfoInit : BSGFxDisplayObject::DisplayObjectInit {
       PartInfoInit() {
-        BSFixedString_ctor(&Name);
-        fHealthPercent = 0.0f;
-        bCrippled = false;
+        BSFixedString_ctor(&pName);
+        fHealth = 0.0f;
+        bOffsetPosition = false;
       }
-      ~PartInfoInit() { BSFixedString_dtor(&Name); }
-      BSFixedString Name;
-      float fHealthPercent;
-      bool bCrippled;
+      ~PartInfoInit() { BSFixedString_dtor(&pName); }
+      BSFixedString pName;
+      float fHealth;
+      bool bOffsetPosition;
     };
     FXPartInfo(BSGFxDisplayObject& arParent, const PartInfoInit& arInit);
     static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
@@ -444,16 +444,16 @@ void VatsMenuObj::SelectTarget(unsigned auiTargetIndex) {
         partInit.InitDisplayInfo.SetVisible(false);
         BGSBodyPart* pBodyPart = part.pBodyPart;
         if (bMeleeAttacking || !ptargetActor)
-          BSFixedString_operator_shl(&partInit.Name, TESObjectREFR_GetDisplayFullName(sptarget));
+          BSFixedString_operator_shl(&partInit.pName, TESObjectREFR_GetDisplayFullName(sptarget));
         else if (pBodyPart)
-          BSFixedString_operator_shl(&partInit.Name,
+          BSFixedString_operator_shl(&partInit.pName,
                         BGSLocalizedString_QString(reinterpret_cast<const BGSLocalizedString*>(pBodyPart->PartName)));
         float fPercent = 1.0f;
         ActorValueInfo* pinfo = pBodyPart ? pBodyPart->QActorValue() : 0;
         if (IsConditionValue(pinfo) && ptargetActor)
           fPercent = Actor_GetActorValuePercentage(ptargetActor, *pinfo);
-        partInit.fHealthPercent = fPercent;
-        partInit.bCrippled = pBodyPart && ((pBodyPart->eType & 0xfa) || pBodyPart->eType == 4);
+        partInit.fHealth = fPercent;
+        partInit.bOffsetPosition = pBodyPart && ((pBodyPart->eType & 0xfa) || pBodyPart->eType == 4);
         BSTArray_Add_FXPartInfo(&FXPartsA, new FXPartInfo(*this, partInit));
         gfxpartInfosA.PushBack(FXPartsA.back()->QValue());
       }

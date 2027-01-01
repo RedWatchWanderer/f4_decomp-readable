@@ -62,13 +62,13 @@ struct __declspec(align(16)) BoundVector {
   __m128 packed() const { return _mm_load_ps(&x); }
 };
 struct NiBound {
-  NiPoint3 center;
+  NiPoint3 m_kCenter;
   union {
     float radius;
     int radiusBits;
   };
   NiBound()
-      : center(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z),
+      : m_kCenter(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z),
         radiusBits(0) {}
 };
 struct BSMultiBoundShape;
@@ -89,7 +89,7 @@ struct BSMultiBoundShape {
 };
 struct BSMultiBound {
   char boundState[0x18];
-  BSMultiBoundShape *shape;
+  BSMultiBoundShape *spShape;
 };
 struct BSMultiBoundAABB : BSMultiBoundShape {
   bool containsPoint(const NiPoint3 &point) const {
@@ -102,9 +102,9 @@ struct BSMultiBoundAABB : BSMultiBoundShape {
   int CheckBound(const BSMultiBound &bound) const;
 };
 int BSMultiBoundAABB::CheckBound(const BSMultiBound &aTargetBound) const {
-  unsigned type = aTargetBound.shape->methods->type(aTargetBound.shape);
+  unsigned type = aTargetBound.spShape->methods->type(aTargetBound.spShape);
   if (type == 2) {
-    const BSMultiBoundShape *other = aTargetBound.shape;
+    const BSMultiBoundShape *other = aTargetBound.spShape;
     NiPoint3 middle(other->center.x, other->center.y, other->center.z);
     if (!containsPoint(middle))
       return ::BSMultiBoundShape::BS_INTERSECT_NONE;
@@ -116,7 +116,7 @@ int BSMultiBoundAABB::CheckBound(const BSMultiBound &aTargetBound) const {
     return ::BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;
   }
   if (type == 1) {
-    const BSMultiBoundShape *other = aTargetBound.shape;
+    const BSMultiBoundShape *other = aTargetBound.spShape;
     __m128 delta = _mm_sub_ps(center.packed(), other->center.packed());
     float fx = fabsf(_mm_cvtss_f32(delta)) - extents.x;
     float fy =
@@ -131,7 +131,7 @@ int BSMultiBoundAABB::CheckBound(const BSMultiBound &aTargetBound) const {
     return ::BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;
   }
   if (type == 3) {
-    const BSMultiBoundShape *other = aTargetBound.shape;
+    const BSMultiBoundShape *other = aTargetBound.spShape;
     NiBound kbound;
     other->methods->getSphere(other, kbound);
     return methods->classifySphere(this, kbound);
@@ -216,8 +216,8 @@ struct NiPoint3 { float x, y, z;
     NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
     NiPoint3& operator=(const NiPoint3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct P3A { float x, y, z; uint32_t pad; };
-struct BSMultiBoundAABB { uint8_t unk00[32]; P3A Center; P3A HalfExtents; };
+struct NiPoint3A { float x, y, z; uint32_t pad; };
+struct BSMultiBoundAABB { uint8_t unk00[32]; NiPoint3A Center; NiPoint3A HalfExtents; };
 static int classify(float d)
 {
     if (d < 0.0f)
@@ -294,14 +294,14 @@ struct __declspec(align(16)) NiPoint3A : public NiPoint3 {
 
 class NiMatrix3 {
 public:
-    __m128 entry[3];
+    __m128 m_pEntry[3];
     __m128 operator*(const NiPoint3A& p) const {
         __m128 v = p.Get();
-        return _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), entry[0]),
-                                     _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), entry[1])),
-                          _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), entry[2]));
+        return _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), m_pEntry[0]),
+                                     _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), m_pEntry[1])),
+                          _mm_mul_ps(_mm_shuffle_ps(v, v, 0xaa), m_pEntry[2]));
     }
-    float RowSum(int i) const { return entry[i].m128_f32[0] + entry[i].m128_f32[1] + entry[i].m128_f32[2]; }
+    float RowSum(int i) const { return m_pEntry[i].m128_f32[0] + m_pEntry[i].m128_f32[1] + m_pEntry[i].m128_f32[2]; }
 };
 
 class NiTransform {
@@ -313,9 +313,9 @@ public:
     __m128 operator*(const NiPoint3A& p) const {
         __m128 t = TranslateScale();
         __m128 c = p.Get();
-        __m128 r = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(c, c, 0x00), m_Rotate.entry[0]),
-                                         _mm_mul_ps(_mm_shuffle_ps(c, c, 0x55), m_Rotate.entry[1])),
-                              _mm_mul_ps(_mm_shuffle_ps(c, c, 0xaa), m_Rotate.entry[2]));
+        __m128 r = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(c, c, 0x00), m_Rotate.m_pEntry[0]),
+                                         _mm_mul_ps(_mm_shuffle_ps(c, c, 0x55), m_Rotate.m_pEntry[1])),
+                              _mm_mul_ps(_mm_shuffle_ps(c, c, 0xaa), m_Rotate.m_pEntry[2]));
         return _mm_add_ps(_mm_mul_ps(r, _mm_shuffle_ps(t, t, 0xff)), t);
     }
 };

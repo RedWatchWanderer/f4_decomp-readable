@@ -19,12 +19,12 @@ class hknpShape;
 
 struct hknpBodyId
 {
-    hkUint32 m_serialAndIndex;
-    int value() const { return (int)m_serialAndIndex; }
+    hkUint32 m_value;
+    int value() const { return (int)m_value; }
 };
 struct hknpMotionId
 {
-    hkUint32 m_serialAndIndex;
+    hkUint32 m_value;
 };
 struct hknpMaterialId
 {
@@ -197,7 +197,7 @@ struct hknpAddBodyCommand : public hknpApiCommand
 struct hknpAttachBodyCommand : public hknpApiCommand
 {
     hknpBodyId m_compoundBodyId;
-    hknpWorld::UpdateMassPropertiesMode m_updateMassProperties;
+    hknpWorld::UpdateMassPropertiesMode m_updateInertia;
 };
 struct hknpDetachBodyCommand : public hknpApiCommand
 {
@@ -251,7 +251,7 @@ struct hknpSetBodyMaterialCommand : public hknpApiCommand
 struct hknpSetBodyQualityCommand : public hknpApiCommand
 {
     hknpBodyQualityId m_qualityId;
-    hkEnum<hknpWorld::RebuildCachesMode, hkUint8> m_cacheBehavior;
+    hkEnum<hknpWorld::RebuildCachesMode, hkUint8> m_collisionCacheBehavior;
 };
 struct hknpBoolCommand : public hknpApiCommand
 {
@@ -309,7 +309,7 @@ void hknpApiCommandProcessor::exec(const hkCommand& command)
     case 4:
     {
         const hknpAttachBodyCommand& c = static_cast<const hknpAttachBodyCommand&>(command);
-        m_world->attachBodies(c.m_compoundBodyId, &c.m_bodyId, 1, c.m_updateMassProperties);
+        m_world->attachBodies(c.m_compoundBodyId, &c.m_bodyId, 1, c.m_updateInertia);
         break;
     }
     case 5:
@@ -423,7 +423,7 @@ void hknpApiCommandProcessor::exec(const hkCommand& command)
     case 23:
     {
         const hknpSetBodyQualityCommand& c = static_cast<const hknpSetBodyQualityCommand&>(command);
-        m_world->setBodyQuality(c.m_bodyId, c.m_qualityId, c.m_cacheBehavior);
+        m_world->setBodyQuality(c.m_bodyId, c.m_qualityId, c.m_collisionCacheBehavior);
         break;
     }
     case 24:

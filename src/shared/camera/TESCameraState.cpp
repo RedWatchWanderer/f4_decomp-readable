@@ -19,24 +19,24 @@ struct TESCameraState
 {
     const TransformSourceDispatch* dispatch;
     uint64_t objectState;
-    volatile long references;
+    volatile long uiRefCount;
 };
 
 struct TransformSourcePtr
 {
-    TESCameraState* source;
+    TESCameraState* pPtr;
 
     void Assign(TESCameraState* replacement)
     {
-        TESCameraState* previous = source;
+        TESCameraState* previous = pPtr;
         if (replacement != previous)
         {
             if (replacement)
             {
-                _InterlockedIncrement(&replacement->references);
+                _InterlockedIncrement(&replacement->uiRefCount);
             }
-            source = replacement;
-            if (previous && !_InterlockedDecrement(&previous->references))
+            pPtr = replacement;
+            if (previous && !_InterlockedDecrement(&previous->uiRefCount))
             {
                 previous->dispatch->destroy(previous, 1);
             }
@@ -48,24 +48,24 @@ struct TransformFollower
 {
     uint8_t controllerState[0x38];
     float orientation[7];
-    float position[3];
-    uint64_t interpolationState;
-    float blend;
+    float EndTranslation[3];
+    uint64_t uiStartTime;
+    float fDuration;
     uint8_t trackingState[0x14];
-    TransformSourcePtr target;
+    TransformSourcePtr spTargetState;
 
     void TransitionState_SetTarget(const TransformSourcePtr& replacement, float weight);
 };
 
 void TransformFollower::TransitionState_SetTarget(const TransformSourcePtr& aspTargetState, float afDuration)
 {
-    target.Assign(aspTargetState.source);
-    if (target.source)
+    spTargetState.Assign(aspTargetState.pPtr);
+    if (spTargetState.pPtr)
     {
-        target.source->dispatch->GetOrientation(target.source, orientation);
-        target.source->dispatch->GetPosition(target.source, position);
+        spTargetState.pPtr->dispatch->GetOrientation(spTargetState.pPtr, orientation);
+        spTargetState.pPtr->dispatch->GetPosition(spTargetState.pPtr, EndTranslation);
     }
-    blend = afDuration;
+    fDuration = afDuration;
 }
 
 // @f4 0x14082ef50  shared/camera/TESCameraState.cpp:33
@@ -118,7 +118,7 @@ void TransitionState::Begin()
 struct RefCounted {
     virtual ~RefCounted();
     uint8_t unk08[8];
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 extern "C" RefCounted** BSTSmartPointer_operator_assign_TESCameraState(RefCounted** self, RefCounted** aRhs)
@@ -127,11 +127,11 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_TESCameraState(RefCounte
     RefCounted* current = *self;
     if (incoming != current) {
         if (incoming != nullptr) {
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         }
         *self = incoming;
         if (current != nullptr) {
-            if (_InterlockedDecrement(&current->refCount) == 0) {
+            if (_InterlockedDecrement(&current->uiRefCount) == 0) {
                 delete current;
             }
         }

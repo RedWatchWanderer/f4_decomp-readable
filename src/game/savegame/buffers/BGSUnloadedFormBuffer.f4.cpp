@@ -60,15 +60,15 @@ protected:
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 public:
-    void SetFormVersion(unsigned char version) { formVersion = version; }
+    void SetFormVersion(unsigned char version) { cVersion = version; }
 
 private:
     unsigned char formState[0x23];
-    unsigned char formVersion;
+    unsigned char cVersion;
 };
 
 class BGSUnloadedFormBuffer {
-    char* buffer;
+    char* Buffer;
 
 public:
     void FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer);
@@ -79,7 +79,7 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer)
 {
     const unsigned int saveLoadContext = 0x58;
     MemoryContext context(saveLoadContext);
-    char* ptempBuffer = buffer;
+    char* ptempBuffer = Buffer;
     loadBuffer.SetFormVersion(static_cast<unsigned char>(ptempBuffer[1]));
     const SIZE_TYPE sizeType = static_cast<SIZE_TYPE>(static_cast<unsigned char>(ptempBuffer[0]) >> 6);
     ptempBuffer += 2;
@@ -97,9 +97,9 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer& loadBuffer)
         }
     }
 
-    char* allocation = buffer;
+    char* allocation = Buffer;
     MemoryManager::GetSingleton()->Deallocate(allocation, false);
-    buffer = 0;
+    Buffer = 0;
 }
 }   // namespace ns_BGSUnloadedFormBuffer_FillLoadFormBuffer
 
@@ -127,9 +127,9 @@ namespace MemoryManager
 		AutoScrapBuffer(unsigned __int64 aSize, unsigned __int64 aAlignment);
 		~AutoScrapBuffer();
 
-		void* GetPtr() const { return pData; }
+		void* GetPtr() const { return pPtr; }
 
-		void* pData;
+		void* pPtr;
 	};
 }
 

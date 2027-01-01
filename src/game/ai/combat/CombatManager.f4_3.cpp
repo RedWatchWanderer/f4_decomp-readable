@@ -12,7 +12,7 @@ class CombatGroup;
 template <class T> class NiPointer;
 template <int Bits, int Age> class BSUntypedPointerHandle {
 public:
-  unsigned uiHandle;
+  unsigned iBits;
 };
 template <class T, class Handle> class BSPointerHandle {
 public:
@@ -139,9 +139,9 @@ public:
 template <class T, class Manager>
 inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-  if (aHandle.hHandle.uiHandle) {
-    unsigned uiIndex = aHandle.hHandle.uiHandle & 0x1fffff;
-    unsigned uiAge = aHandle.hHandle.uiHandle & 0x3e00000;
+  if (aHandle.hHandle.iBits) {
+    unsigned uiIndex = aHandle.hHandle.iBits & 0x1fffff;
+    unsigned uiAge = aHandle.hHandle.iBits & 0x3e00000;
     BSHandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
     spSmartPointerOut.Set(static_cast<T *>(rEntry.pPointer));
     if (!(rEntry.uiEntryData & 0x4000000) || (rEntry.uiEntryData & 0x3e00000) != uiAge ||
@@ -151,14 +151,14 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut.Set(0);
   return spSmartPointerOut.m_pObject != 0;
 }
-struct ActorPtr {
-  NiPointer<Actor> spActor;
-  Actor *pActor;
-  explicit ActorPtr(ActorHandle ahActor) {
-    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spActor);
-    pActor = spActor;
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(ActorHandle ahActor) {
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spObject);
+    pObject = spObject;
   }
-  operator Actor *() const { return pActor; }
+  operator Actor *() const { return pObject; }
 };
 struct CombatTarget {
   ActorHandle hTarget;
@@ -196,13 +196,13 @@ bool CombatManager::GetWanttoHelpGroup(Actor *apActor, Actor *apActorToHelp)
     if (pGroup) {
       unsigned uiCount = pGroup->targets.uiSize;
       for (unsigned i = 0; i < uiCount; ++i) {
-        ActorPtr sptarget(pGroup->targets.pData[i].hTarget);
+        CombatHandlePtr_Actor sptarget(pGroup->targets.pData[i].hTarget);
         if (sptarget && apActor->GetShouldHelp(sptarget))
           return false;
       }
       uiCount = pGroup->members.uiSize;
       for (unsigned i = 0; i < uiCount; ++i) {
-        ActorPtr spmember(pGroup->members.pData[i].hMember);
+        CombatHandlePtr_Actor spmember(pGroup->members.pData[i].hMember);
         if (spmember && apActor->GetShouldAttackActor(spmember, -1))
           return false;
       }

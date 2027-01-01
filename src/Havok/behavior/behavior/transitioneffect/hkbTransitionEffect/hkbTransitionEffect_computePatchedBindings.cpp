@@ -129,7 +129,7 @@ public:
     hkStringPtr m_name;
     hkUint16 m_id;
     hkInt8 m_cloneState;
-    hkInt8 m_nodeType;
+    hkInt8 m_type;
 };
 
 // src: PC_PDB_2019 0x141872490. Bone and partition masks describe the generated pose.

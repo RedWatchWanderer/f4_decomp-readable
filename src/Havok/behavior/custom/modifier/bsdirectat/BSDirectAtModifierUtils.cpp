@@ -8,24 +8,24 @@
 
 // @f4 0x142007930  Havok/behavior/custom/modifier/bsdirectat/BSDirectAtModifierUtils.cpp:55
 namespace ns_HasHeadingLimits {
-struct Result {
-    bool value;
+struct hkBool {
+    bool m_bool;
 };
 
-struct Source {
+struct BSDirectAtModifier {
     uint8_t unk00[0x64];
-    float angleA;
-    float angleB;
+    float m_limitHeadingDegreesCCW;
+    float m_limitHeadingDegreesCW;
 };
 
 
-Result* HasHeadingLimits(Result* result, Source* arMod)
+hkBool* HasHeadingLimits(hkBool* result, BSDirectAtModifier* arMod)
 {
     float limit = 180.0f;
-    if (limit > arMod->angleA || limit > arMod->angleB)
-        result->value = true;
+    if (limit > arMod->m_limitHeadingDegreesCCW || limit > arMod->m_limitHeadingDegreesCW)
+        result->m_bool = true;
     else
-        result->value = false;
+        result->m_bool = false;
     return result;
 }
 }   // namespace ns_HasHeadingLimits
@@ -37,14 +37,14 @@ class hkbModifier
 public:
     virtual ~hkbModifier();
     uint64_t m_unk08;   // meaning unknown
-    uint64_t m_unk10;
-    uint64_t m_unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t m_unk20;
     uint64_t m_unk28;
-    uint64_t m_unk30;
-    uint64_t m_unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t m_unk40;
-    uint64_t m_unk48;
+    uint64_t m_nodeInfo;
     hkBool m_enable;    // 0x50
 };
 
@@ -142,24 +142,24 @@ float BSCustomUtils_ComputeYawOffsetBetweenVectors(void* self, void* arg);
 float BSCustomUtils_ComputePitchOffsetBetweenVectors(void* self, void* arg);
 float GetClampedSourceWSCounterActAngle(float a, float b);
 
-struct Object {
+struct BSDirectAtModifier {
     uint8_t unk00[0x9c];
-    bool flag9c;
+    bool m_counteractSourceBoneWorldSpaceDelta;
     uint8_t unk9d[0x23];
-    bool flagC0;
-    float valueC4;
-    float valueC8;
+    bool m_firstModify;
+    float m_headingOffset;
+    float m_pitchOffset;
     uint8_t unkCC[0x74];
     uint8_t data140[0x10];
 };
 
-void ApplySourceWSCounterAct(Object* arMod, bool aDirectAt, void* arSourceDirWS, float aYawTargetOffset, float aPitchTargetOffset)
+void ApplySourceWSCounterAct(BSDirectAtModifier* arMod, bool aDirectAt, void* arSourceDirWS, float aYawTargetOffset, float aPitchTargetOffset)
 {
     if (!aDirectAt)
         return;
-    if (!arMod->flag9c)
+    if (!arMod->m_counteractSourceBoneWorldSpaceDelta)
         return;
-    if (arMod->flagC0)
+    if (arMod->m_firstModify)
         return;
 
     float a = BSCustomUtils_ComputeYawOffsetBetweenVectors(arMod->data140, arSourceDirWS);
@@ -167,13 +167,13 @@ void ApplySourceWSCounterAct(Object* arMod, bool aDirectAt, void* arSourceDirWS,
     negA = -negA;
     float b = BSCustomUtils_ComputePitchOffsetBetweenVectors(arMod->data140, arSourceDirWS);
 
-    float valueC42 = arMod->valueC4;
+    float valueC42 = arMod->m_headingOffset;
     float r1 = GetClampedSourceWSCounterActAngle(negA, valueC42 - aYawTargetOffset);
-    arMod->valueC4 = valueC42 - r1;
+    arMod->m_headingOffset = valueC42 - r1;
 
-    float valueC82 = arMod->valueC8;
+    float valueC82 = arMod->m_pitchOffset;
     float r2 = GetClampedSourceWSCounterActAngle(b, valueC82 - aPitchTargetOffset);
-    arMod->valueC8 = valueC82 - r2;
+    arMod->m_pitchOffset = valueC82 - r2;
 }
 }   // namespace ns_ApplySourceWSCounterAct
 
@@ -323,30 +323,30 @@ namespace ns_SetOutputVariables {
 float BSCustomUtils_ComputeYawOffsetBetweenVectors(void* a, void* b);
 float BSCustomUtils_ComputePitchOffsetBetweenVectors(void* a, void* b);
 
-struct State
+struct BSDirectAtModifier
 {
     uint8_t unk00[0x5e];
-    uint8_t flag;
+    uint8_t m_offsetsCharacterRelative;
     uint8_t unk5f[0xb4 - 0x5f];
-    float x;
-    float y;
+    float m_currentHeadingOffset;
+    float m_currentPitchOffset;
     uint8_t unkbc[0xc4 - 0xbc];
-    float srcX;
-    float srcY;
+    float m_headingOffset;
+    float m_pitchOffset;
 };
 
-void SetOutputVariables(void* arCharacterDir, void* arSourceDir, State* arMod)
+void SetOutputVariables(void* arCharacterDir, void* arSourceDir, BSDirectAtModifier* arMod)
 {
-    arMod->x = arMod->srcX;
-    arMod->y = arMod->srcY;
+    arMod->m_currentHeadingOffset = arMod->m_headingOffset;
+    arMod->m_currentPitchOffset = arMod->m_pitchOffset;
 
-    if (arMod->flag)
+    if (arMod->m_offsetsCharacterRelative)
     {
         float dx = BSCustomUtils_ComputeYawOffsetBetweenVectors(arSourceDir, arCharacterDir);
         dx = -dx;
         float dy = BSCustomUtils_ComputePitchOffsetBetweenVectors(arSourceDir, arCharacterDir);
-        arMod->x = arMod->x - dx;
-        arMod->y = arMod->y - dy;
+        arMod->m_currentHeadingOffset = arMod->m_currentHeadingOffset - dx;
+        arMod->m_currentPitchOffset = arMod->m_currentPitchOffset - dy;
     }
 }
 }   // namespace ns_SetOutputVariables

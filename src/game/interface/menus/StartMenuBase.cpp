@@ -105,7 +105,7 @@ public:
     // src: PC_PDB_2019 (bound name)
     void UpdateSaveLoadListLoading(Scaleform::GFx::Movie& movie, Scaleform::GFx::Value& list, bool force);
     uint8_t pad00[0x59];
-    bool listLoading;             // +59
+    bool bLoadingSaves;             // +59
 };
 // The save and load manager.  src: PC_PDB_2019 (UISaveLoadManager* pinstanceS)
 extern UISaveLoadManager* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
@@ -163,7 +163,7 @@ void StartMenuBase::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
         GameDataReady = true;
         menuObj.Invoke("SetAudioAvailable");
     }
-    if (BSTSingletonSDMBase_pinstanceS_UISaveLoadManager->listLoading) {
+    if (BSTSingletonSDMBase_pinstanceS_UISaveLoadManager->bLoadingSaves) {
         BSTSingletonSDMBase_pinstanceS_UISaveLoadManager->UpdateSaveLoadListLoading(*uiMovie, SaveLoadPanelObj, true);
     }
     UpdateRemapMode();
@@ -371,12 +371,12 @@ namespace ns_StartMenuBase_CheckForValidSavedGame {
 class StartMenuBase;
 // A Scaleform value (type in the low bits of the flags).  src: modding community (GFx::Value)
 struct Value {
-    bool IsObject() const { return (type & 0x8f) == 0xa; }
+    bool IsObject() const { return (Type & 0x8f) == 0xa; }
 
-    void* objectInterface;
-    uint32_t type;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    void* data;
+    void* mValue;
 };
 
 struct SaveLoadManager;
@@ -395,7 +395,7 @@ void StartMenuBase_CheckForValidSavedGame(StartMenuBase* unused, Value* arSavePa
         MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, "", sSaveGameCorruptMenuMessage_uValue_str, 0, WARN_SAVELOAD, false);
         return;
     }
-    Scaleform_GFx_Value_ObjectInterface_Invoke(arSavePanel->objectInterface, arSavePanel->data, 0, "onOKToLoadConfirm", 0, 0, arSavePanel->IsObject());
+    Scaleform_GFx_Value_ObjectInterface_Invoke(arSavePanel->pObjectInterface, arSavePanel->mValue, 0, "onOKToLoadConfirm", 0, 0, arSavePanel->IsObject());
 }
 }   // namespace ns_StartMenuBase_CheckForValidSavedGame
 
@@ -450,22 +450,22 @@ extern "C" void StartMenuBase_OnRightStickInput(void* self, float xmm1, float xm
 
 struct CreationClubMenu_HandleEvent_Struct {
     uint8_t unk00[0x24];
-    uint32_t unk24;
+    uint32_t eHandled;
     uint8_t unk28[0x08];
-    uint32_t unk30;
+    uint32_t iIDCode;
     uint8_t unk34[0x04];
-    float unk38;
-    float unk3c;
+    float fXValue;
+    float fYValue;
 };
 
 extern "C" void StartMenuBase_HandleEvent(void* self, CreationClubMenu_HandleEvent_Struct* apEvent)
 {
-    if (apEvent->unk30 == 0xC) {
-        float f1 = apEvent->unk38;
-        float f2 = apEvent->unk3c;
+    if (apEvent->iIDCode == 0xC) {
+        float f1 = apEvent->fXValue;
+        float f2 = apEvent->fYValue;
         StartMenuBase_OnRightStickInput(reinterpret_cast<uint8_t*>(self) - 0x10, f1, f2);
     }
-    apEvent->unk24 = 2;
+    apEvent->eHandled = 2;
 }
 
 // @f4 0x140bbd0e0  game/interface/menus/StartMenuBase.cpp:689
@@ -601,30 +601,30 @@ protected:
 
 private:
     struct CachedDifficulty {
-        DifficultyLevel value;
-        bool valid;
+        DifficultyLevel AlignedBuffer;
+        bool hasValue;
 
         void Set(DifficultyLevel level)
         {
-            if (valid) {
-                value = level;
+            if (hasValue) {
+                AlignedBuffer = level;
             } else {
-                value = level;
-                valid = true;
+                AlignedBuffer = level;
+                hasValue = true;
             }
         }
     };
 
     char unknown00[0x1f8];
-    CachedDifficulty menuDifficulty;
+    CachedDifficulty CurrentDisplayDifficultyLevel;
 };
 
 // src: PC_PDB_2019 0x140bbd1e0
 DifficultyLevel StartMenuBase::GetMenuDifficultyLevel()
 {
-    if (!menuDifficulty.valid)
-        menuDifficulty.Set(pPlayer_2->GetDifficultyLevel());
-    return menuDifficulty.value;
+    if (!CurrentDisplayDifficultyLevel.hasValue)
+        CurrentDisplayDifficultyLevel.Set(pPlayer_2->GetDifficultyLevel());
+    return CurrentDisplayDifficultyLevel.AlignedBuffer;
 }
 }   // namespace ns_StartMenuBase_GetMenuDifficultyLevel
 
@@ -640,87 +640,87 @@ void BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(MenuColorTa
 
 struct PauseMenu {
     uint8_t unknown00[0x90];
-    MenuColorTarget* primaryTarget;
+    MenuColorTarget* pButtonHintBar_mc;
     uint8_t unknown98[0x48];
-    MenuColorTarget* mainPanel;
-    MenuColorTarget* versionText;
-    MenuColorTarget* mainPanelBackground;
-    MenuColorTarget* loadPanelBackground;
-    MenuColorTarget* loadPanelBrackets;
-    MenuColorTarget* saveList;
-    MenuColorTarget* playerInfo;
-    MenuColorTarget* confirmText;
-    MenuColorTarget* levelText;
-    MenuColorTarget* saveTime;
-    MenuColorTarget* locationText;
-    MenuColorTarget* levelMeter;
-    MenuColorTarget* modsLoaded;
-    MenuColorTarget* settingsPanel;
-    MenuColorTarget* optionsList;
-    MenuColorTarget* dlcPanel;
-    MenuColorTarget* spinner;
-    MenuColorTarget* colorReference;
-    MenuColorTarget* splashScreenText;
-    MenuColorTarget* controlsPanel;
+    MenuColorTarget* pMainPanel;
+    MenuColorTarget* pVersionText;
+    MenuColorTarget* pMainPanelBackground;
+    MenuColorTarget* pLoadPanelBackground;
+    MenuColorTarget* pLoadPanelBrackets;
+    MenuColorTarget* pLoadPanelList;
+    MenuColorTarget* pLoadPanelPlayerInfo;
+    MenuColorTarget* pConfirmText;
+    MenuColorTarget* pLevelText;
+    MenuColorTarget* pPlaytimeText;
+    MenuColorTarget* pLocationText;
+    MenuColorTarget* pLevelMeter;
+    MenuColorTarget* pModsLoadedText;
+    MenuColorTarget* pSettingsCategoryList;
+    MenuColorTarget* pSettingsList;
+    MenuColorTarget* pDLCList;
+    MenuColorTarget* pLoadingIcon;
+    MenuColorTarget* pColorReference;
+    MenuColorTarget* pSplashScreenText;
+    MenuColorTarget* pControlsPanel;
     MenuColorTarget* pHelpPanelBackground__Myptr;
-    MenuColorTarget* helpBackground;
-    MenuColorTarget* gamerTag;
-    MenuColorTarget* gamerTagText;
-    MenuColorTarget* gamerIcon;
-    MenuColorTarget* bethesdaLogo;
-    MenuColorTarget* characterSelectList;
-    MenuColorTarget* remapPrompt;
-    MenuColorTarget* guideText;
-    MenuColorTarget* blackLoading;
-    MenuColorTarget* modManager;
-    MenuColorTarget* dlcImageSizer;
-    MenuColorTarget* dlcPanelBrackets;
-    MenuColorTarget* loginHolder;
-    MenuColorTarget* messageOfTheDay;
+    MenuColorTarget* pHelpListBackground;
+    MenuColorTarget* pGamerTagPanel;
+    MenuColorTarget* pGamerTagText;
+    MenuColorTarget* pGamerTagIcon;
+    MenuColorTarget* pBethesdaLogo;
+    MenuColorTarget* pCharacterSelectList;
+    MenuColorTarget* pRemapPrompt;
+    MenuColorTarget* pSettingGuideText;
+    MenuColorTarget* pBlackBackground;
+    MenuColorTarget* pModManager;
+    MenuColorTarget* pDLCImageSizer;
+    MenuColorTarget* pDLCPanelBrackets;
+    MenuColorTarget* pLoginObj;
+    MenuColorTarget* pMotD;
 
     void UpdateTargetColors();
 };
 
 // src: PauseMenu RTTI and the movie clip names bound during menu initialization.
 void PauseMenu::UpdateTargetColors() {
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(mainPanel, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(versionText, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(loadPanelBrackets, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(saveList, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(playerInfo, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(confirmText, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(levelText, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(saveTime, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(locationText, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(levelMeter, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(settingsPanel, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(optionsList, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(spinner, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(colorReference, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(splashScreenText, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(controlsPanel, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(primaryTarget, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(gamerTag, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(gamerIcon, NiColor_WHITE, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(bethesdaLogo, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(characterSelectList, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(remapPrompt, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(guideText, 3, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(blackLoading, NiColor_WHITE, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(loginHolder, NiColor_WHITE, 1.0f);
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(messageOfTheDay, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pMainPanel, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pVersionText, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pLoadPanelBrackets, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pLoadPanelList, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pLoadPanelPlayerInfo, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pConfirmText, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pLevelText, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pPlaytimeText, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pLocationText, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pLevelMeter, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pSettingsCategoryList, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pSettingsList, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pLoadingIcon, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pColorReference, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pSplashScreenText, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pControlsPanel, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pButtonHintBar_mc, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pGamerTagPanel, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(pGamerTagIcon, NiColor_WHITE, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pBethesdaLogo, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pCharacterSelectList, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pRemapPrompt, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pSettingGuideText, 3, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(pBlackBackground, NiColor_WHITE, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(pLoginObj, NiColor_WHITE, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pMotD, 3, 1.0f);
 
     if (StartMenuBase_DLC_DataVersion >= 4) {
-        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(dlcImageSizer, NiColor_WHITE, 1.0f);
-        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(dlcPanelBrackets, 3, 1.0f);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(pDLCImageSizer, NiColor_WHITE, 1.0f);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pDLCPanelBrackets, 3, 1.0f);
     }
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(loadPanelBackground, PLAYER_SET_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(pLoadPanelBackground, PLAYER_SET_COLOR, 1.0f);
     if (StartMenuBase_DLC_DataVersion >= 2)
-        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(dlcPanel, 3, 1.0f);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pDLCList, 3, 1.0f);
     if (StartMenuBase_DLC_DataVersion >= 3)
-        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(modManager, NiColor_WHITE, 1.0f);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(pModManager, NiColor_WHITE, 1.0f);
     if (StartMenuBase_DLC_DataVersion >= 7)
-        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(modsLoaded, 3, 1.0f);
+        BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(pModsLoadedText, 3, 1.0f);
 }
 }   // namespace ns_StartMenuBase_SetMenuColor
 
@@ -827,8 +827,8 @@ namespace ns_StartMenuBase_lambda_29413891_operator_call {
 // is read through a volatile view.  src: reasoned name
 struct RefObject {
     void* data;              // 0x00
-    int32_t count;           // 0x08
-    volatile uint32_t flags; // 0x0c
+    int32_t NameID_uiDir;           // 0x08
+    volatile uint32_t Ctrl; // 0x0c
 };
 
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -839,11 +839,11 @@ bool RefObject_Release(bool* unused, RefObject** aHandle)
 {
     RefObject* object = *aHandle;
     unsigned char* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t state = object->flags & 0x70000000;
+    uint32_t state = object->Ctrl & 0x70000000;
     if ((state + 0xf0000000) & 0xefffffff)
         return true;
     BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager + 0x100, object);
-    (void)object->flags;
+    (void)object->Ctrl;
     return true;
 }
 }   // namespace ns_StartMenuBase_lambda_29413891_operator_call
@@ -898,21 +898,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -925,12 +925,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_17(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_17(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_17
 
@@ -940,21 +940,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -967,12 +967,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_18(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_18(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_18
 
@@ -982,21 +982,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1009,12 +1009,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_19(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_19(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_19
 
@@ -1024,21 +1024,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1051,12 +1051,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_20(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_20(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_20
 
@@ -1066,21 +1066,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1093,12 +1093,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_23(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_23(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_23
 
@@ -1108,21 +1108,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1135,12 +1135,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_27(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_27(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_27
 
@@ -1150,21 +1150,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1177,12 +1177,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_28(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_28(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_28
 
@@ -1192,21 +1192,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1219,12 +1219,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_29(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_29(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_29
 
@@ -1234,21 +1234,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1261,12 +1261,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_35(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_35(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_35
 
@@ -1276,21 +1276,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1303,12 +1303,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_39(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_39(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_39
 
@@ -1318,21 +1318,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1345,12 +1345,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_40(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_40(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_40
 
@@ -1360,21 +1360,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1387,12 +1387,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_41(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_41(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_41
 
@@ -1402,21 +1402,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1429,12 +1429,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_47(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_47(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_47
 
@@ -1444,21 +1444,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1471,12 +1471,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_57(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_57(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_57
 
@@ -1486,21 +1486,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1513,12 +1513,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_12(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_12(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_12
 
@@ -1528,21 +1528,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1555,12 +1555,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_14(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_14(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_14
 
@@ -1570,21 +1570,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1597,12 +1597,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_15(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_15(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_15
 
@@ -1713,59 +1713,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ColorUpdateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ColorUpdateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ColorUpdateEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ColorUpdateEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ColorUpdateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ColorUpdateEvent::BSTEventSource_ColorUpdateEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ColorUpdateEvent_Notify
 

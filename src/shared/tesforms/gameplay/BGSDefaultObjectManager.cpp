@@ -113,7 +113,7 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b8];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class TESForm
@@ -179,7 +179,7 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile)
     ChunkID chunk = apFile->GetTESChunk();
     while (chunk) {
         if (chunk == CHUNK_DNAM) {
-            const uint32_t size = apFile->m_chunkSize;
+            const uint32_t size = apFile->m_actualChunkSize;
             const uint32_t count = size / sizeof(DefaultObjectEntry);
             DefaultObjectEntry* pEntries = (DefaultObjectEntry*)GetMemoryManager().GetThreadScrapHeap()->Allocate(size, 8);
             apFile->GetChunkData(pEntries, size);
@@ -233,13 +233,13 @@ namespace ns_BGSDefaultObjectManager_InitItemImpl {
 struct Form
 {
     void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadOrder;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 
-    bool IsLinked() const { return ((flags >> 3) & 1) != 0; }
+    bool IsLinked() const { return ((iFormFlags >> 3) & 1) != 0; }
 };
 
 struct DefaultObject : Form
@@ -266,8 +266,8 @@ struct DefaultObjectDescription
 
 struct BGSDefaultObjectManager : Form
 {
-    DefaultObjectLink objects[defaultObjectCount];
-    bool resolved[defaultObjectCount];
+    DefaultObjectLink pObjectArray[defaultObjectCount];
+    bool pObjectInitArray[defaultObjectCount];
 
     void BGSDefaultObjectManager_InitItemImpl();
 };
@@ -294,24 +294,24 @@ void BGSDefaultObjectManager::BGSDefaultObjectManager_InitItemImpl()
         const DefaultObjectDescription* descriptions = pDefaultObjectData_0_eType;
         for (size_t index = 0; index < defaultObjectCount; ++index, ++descriptions)
         {
-            if (!resolved[index])
+            if (!pObjectInitArray[index])
             {
-                DefaultObjectLink& object = objects[index];
+                DefaultObjectLink& object = pObjectArray[index];
                 const DefaultObjectDescription& description = *descriptions;
                 Form* form = object.form = TESForm_GetFormByNumericID(object.formId);
-                if (form && form->type != description.type)
+                if (form && form->cFormType != description.type)
                 {
-                    if (form->type == 0x12)
-                        object.form = BGSAudio_GetSoundDescriptor_uint(form->formId);
+                    if (form->cFormType == 0x12)
+                        object.form = BGSAudio_GetSoundDescriptor_uint(form->iFormID);
                     else
                         object.form = 0;
                 }
 
-                resolved[index] = true;
+                pObjectInitArray[index] = true;
                 if (description.editorId)
                 {
                     Form* binding = TESForm_GetFormByEditorID_char(description.editorId);
-                    if (binding && binding->type == 0x6f && binding->formId == 0)
+                    if (binding && binding->cFormType == 0x6f && binding->iFormID == 0)
                         static_cast<DefaultObject*>(binding)->object = object.form;
                 }
             }
@@ -357,30 +357,30 @@ union EventLockState {
     }
 };
 
-struct EventSourceState {
-    EventLockState lock;
-    EventSinkList sinks;
-    EventSinkList pendingRegistrations;
-    EventSinkList pendingRemovals;
-    int8_t notifying;
+struct BSTEventSource_DefaultObjectsReadyEvent_Event {
+    EventLockState mLock;
+    EventSinkList pSinksA;
+    EventSinkList pPendingRegistersA;
+    EventSinkList pPendingUnregistersA;
+    int8_t cNotifying;
 
     void Initialize()
     {
-        lock.Reset();
-        sinks.Initialize();
-        pendingRegistrations.Initialize();
-        pendingRemovals.Initialize();
-        notifying = 0;
+        mLock.Reset();
+        pSinksA.Initialize();
+        pPendingRegistersA.Initialize();
+        pPendingUnregistersA.Initialize();
+        cNotifying = 0;
     }
 };
 #endif
 
-extern EventSourceState evtSource_BGSDefaultObjectManager;
+extern BSTEventSource_DefaultObjectsReadyEvent_Event evtSource_BGSDefaultObjectManager;
 extern uint32_t S2_BGSDefaultObjectManager;
 extern void atexit_DefaultObjectsReadyEvent_anonymous_namespace_QEventSource_evtSource();
 extern int atexit_atonexit(void (*cleanup)());
 
-EventSourceState* DefaultObjectsReadyEvent_QEventSource()
+BSTEventSource_DefaultObjectsReadyEvent_Event* DefaultObjectsReadyEvent_QEventSource()
 {
     const uint32_t initialized = 1;
     if ((S2_BGSDefaultObjectManager & initialized) == 0) {
@@ -532,18 +532,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1404A9510 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_DefaultObjectsReadyEvent_Event {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1404A9510();
+    BSTEventSource_DefaultObjectsReadyEvent_Event();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1404A9510::LockedLists1404A9510() : flag(false)
+BSTEventSource_DefaultObjectsReadyEvent_Event::BSTEventSource_DefaultObjectsReadyEvent_Event() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_ctor
@@ -609,22 +609,22 @@ struct DefaultObjectsReadyEvent_EventSinkPtrArray : BSTArrayHeapAllocator, BSTAr
 
 
 // BSTEventSource<DefaultObjectsReadyEvent::Event>
-struct DefaultObjectsReadyEvent_EventSource {
-    BSSpinLock lock;
-    DefaultObjectsReadyEvent_EventSinkPtrArray sinks;
-    DefaultObjectsReadyEvent_EventSinkPtrArray pendingRegisters;
-    DefaultObjectsReadyEvent_EventSinkPtrArray pendingUnregisters;
-    bool notifying;
+struct BSTEventSource_DefaultObjectsReadyEvent_Event {
+    BSSpinLock mLock;
+    DefaultObjectsReadyEvent_EventSinkPtrArray pSinksA;
+    DefaultObjectsReadyEvent_EventSinkPtrArray pPendingRegistersA;
+    DefaultObjectsReadyEvent_EventSinkPtrArray pPendingUnregistersA;
+    bool cNotifying;
 
     void BSTEventSource_DefaultObjectsReadyEvent_Event_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the three sink lists in reverse order of declaration.
-void DefaultObjectsReadyEvent_EventSource::BSTEventSource_DefaultObjectsReadyEvent_Event_dtor()
+void BSTEventSource_DefaultObjectsReadyEvent_Event::BSTEventSource_DefaultObjectsReadyEvent_Event_dtor()
 {
-    pendingUnregisters.Destroy();
-    pendingRegisters.Destroy();
-    sinks.Destroy();
+    pPendingUnregistersA.Destroy();
+    pPendingRegistersA.Destroy();
+    pSinksA.Destroy();
 }
 }   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_dtor
 
@@ -824,59 +824,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_DefaultObjectsReadyEvent_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DefaultObjectsReadyEvent_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_DefaultObjectsReadyEvent_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DefaultObjectsReadyEvent_Event::BSTEventSource_DefaultObjectsReadyEvent_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_Notify
 
@@ -889,25 +889,25 @@ struct TrackedObjectArray {
     BSTArrayBase base;
 };
 
-struct TrackedObjectSets {
-    BSSpinLock lock;
-    TrackedObjectArray primaryObjects;
-    TrackedObjectArray secondaryObjects;
-    TrackedObjectArray removalObjects;
-    uint8_t useSecondary;
+struct BSTEventSource_DefaultObjectsReadyEvent_Event {
+    BSSpinLock mLock;
+    TrackedObjectArray pSinksA;
+    TrackedObjectArray pPendingRegistersA;
+    TrackedObjectArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
-void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSets* sets, TrackedObject* pSink)
+void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(BSTEventSource_DefaultObjectsReadyEvent_Event* sets, TrackedObject* pSink)
 {
     if (!pSink) {
         return;
     }
-    BSSpinLock_Lock(&sets->lock, NULL);
+    BSSpinLock_Lock(&sets->mLock, NULL);
 
-    if (sets->useSecondary > 0) {
-        TrackedObjectArray& secondary = sets->secondaryObjects;
+    if (sets->cNotifying > 0) {
+        TrackedObjectArray& secondary = sets->pPendingRegistersA;
         uint32_t index = 0xFFFFFFFF;
         for (uint32_t i = 0; i < secondary.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<TrackedObject**>(secondary.allocator.data)[i] == pSink) {
@@ -925,7 +925,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSet
             }
         }
     } else {
-        TrackedObjectArray& primary = sets->primaryObjects;
+        TrackedObjectArray& primary = sets->pSinksA;
         uint32_t index = 0xFFFFFFFF;
         for (uint32_t i = 0; i < primary.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<TrackedObject**>(primary.allocator.data)[i] == pSink) {
@@ -943,7 +943,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSet
             }
         }
     }
-    TrackedObjectArray& removal = sets->removalObjects;
+    TrackedObjectArray& removal = sets->pPendingUnregistersA;
     uint32_t removeIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < removal.base.size && removeIndex == 0xFFFFFFFF; ++j) {
         if (static_cast<TrackedObject**>(removal.allocator.data)[j] == pSink) {
@@ -960,13 +960,13 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink(TrackedObjectSet
         --removal.base.size;
     }
 
-    uint32_t lockCount = sets->lock.lockCount;
+    uint32_t lockCount = sets->mLock.lockCount;
     if (lockCount - 1 == 0) {
-        sets->lock.owningThread = 0;
+        sets->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&sets->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&sets->mLock.lockCount, 0, lockCount);
     } else {
-        _InterlockedDecrement((long*)&sets->lock.lockCount);
+        _InterlockedDecrement((long*)&sets->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_RegisterSink
@@ -1001,27 +1001,27 @@ struct ListedObjectArray {
 };
 
 // A lock-guarded set of object lists.
-struct ObjectLists {
-    BSSpinLock lock;
-    ListedObjectArray activeObjects;
-    ListedObjectArray pendingObjects;
-    ListedObjectArray deferredObjects;
-    uint8_t deferring;
+struct BSTEventSource_DefaultObjectsReadyEvent_Event {
+    BSSpinLock mLock;
+    ListedObjectArray pSinksA;
+    ListedObjectArray pPendingRegistersA;
+    ListedObjectArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 void BSTArray_RemoveFast_DefaultObjectsReadyEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
 
-void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(ObjectLists* lists, ListedObject* pSink)
+void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(BSTEventSource_DefaultObjectsReadyEvent_Event* lists, ListedObject* pSink)
 {
     if (!pSink) {
         return;
     }
-    BSSpinLock_Lock(&lists->lock, NULL);
+    BSSpinLock_Lock(&lists->mLock, NULL);
 
     uint32_t index = 0xFFFFFFFF;
-    if (lists->deferring > 0) {
-        ListedObjectArray& deferred = lists->deferredObjects;
+    if (lists->cNotifying > 0) {
+        ListedObjectArray& deferred = lists->pPendingUnregistersA;
         for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
                 index = i;
@@ -1038,7 +1038,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(ObjectLists* l
             }
         }
     } else {
-        ListedObjectArray& active = lists->activeObjects;
+        ListedObjectArray& active = lists->pSinksA;
         for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
             if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
                 index = i;
@@ -1049,7 +1049,7 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(ObjectLists* l
         }
     }
 
-    ListedObjectArray& pending = lists->pendingObjects;
+    ListedObjectArray& pending = lists->pPendingRegistersA;
     uint32_t pendingIndex = 0xFFFFFFFF;
     for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
         if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
@@ -1066,13 +1066,13 @@ void BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink(ObjectLists* l
         --pending.base.size;
     }
 
-    uint32_t lockCount = lists->lock.lockCount;
+    uint32_t lockCount = lists->mLock.lockCount;
     if (lockCount - 1 == 0) {
-        lists->lock.owningThread = 0;
+        lists->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, lockCount);
+        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
     } else {
-        _InterlockedDecrement((long*)&lists->lock.lockCount);
+        _InterlockedDecrement((long*)&lists->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_DefaultObjectsReadyEvent_Event_UnregisterSink

@@ -19,26 +19,26 @@ struct Allocator
 };
 struct Lambda
 {
-	int f0;
-	int f4;
-	int f8;
-	void* f10;
-	void* f18;
-	int f20;
-	Lambda(const Lambda& o) : f0(o.f0), f4(o.f4), f8(o.f8), f10(o.f10), f18(o.f18), f20(o.f20) {}
+	int _Object_Arg1Converter;
+	int _Object_Arg2Converter;
+	int _Object_Arg3Converter;
+	void* _Object_TheEvent;
+	void* _Object_rVM;
+	int _Object_uiArgCount;
+	Lambda(const Lambda& o) : _Object_Arg1Converter(o._Object_Arg1Converter), _Object_Arg2Converter(o._Object_Arg2Converter), _Object_Arg3Converter(o._Object_Arg3Converter), _Object_TheEvent(o._Object_TheEvent), _Object_rVM(o._Object_rVM), _Object_uiArgCount(o._Object_uiArgCount) {}
 };
 struct FuncImpl
 {
 	void** vptr;
-	Lambda kCallable;
-	Allocator kAlloc;
-	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_3), kCallable(a) {}
+	Lambda _Callee;
+	Allocator _Myal;
+	FuncImpl(const Lambda& a, const Allocator&) : vptr(std_Func_impl_vftable_Callable_obj_GameScript_StoryEventArguments_3), _Callee(a) {}
 };
 
 void* std_Func_impl_Move_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_16(FuncImpl* apThis, void* _Where)
 {
 	if (!_Where)
 		_Where = ScrapHeap_Allocate(Heap(), sizeof(FuncImpl), 8);
-	new (_Where) FuncImpl(apThis->kCallable, Allocator());
+	new (_Where) FuncImpl(apThis->_Callee, Allocator());
 	return _Where;
 }

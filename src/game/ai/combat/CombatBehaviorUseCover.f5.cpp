@@ -173,7 +173,7 @@ public:
     // src: reasoned name (the actor this controller fights for)
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtr<Actor>(pAttacker, hAttacker);
+        return CombatHandlePtr<Actor>(spCachedAttacker, hAttacker);
     }
 
     uint64_t unk0;                      // 0
@@ -182,7 +182,7 @@ public:
     uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
     uint64_t Map_pTable;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t Lock;                     // 30
     uint64_t unk38;                     // 38
     uint64_t pCombatGroup;                     // 40
     uint64_t pCombatState;                     // 48
@@ -194,7 +194,7 @@ public:
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
     uint64_t pCurrentCombatStyle;                     // 80
-    uint64_t unk88;                     // 88
+    uint64_t UpdateTimer;                     // 88
     uint64_t unk90;                     // 90
     uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
@@ -224,7 +224,7 @@ public:
     uint64_t unk160;                    // 160
     uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 // src: PC_PDB_2019 (CombatBehaviorController)
@@ -295,7 +295,7 @@ public:
     uint64_t pCurrentNode;                    // 138
     uint64_t pPreviousNode;                    // 140
     uint64_t unk148;                    // 148
-    uint32_t uiFlags;                   // 150  state flags
+    uint32_t Flags;                   // 150  state flags
     uint32_t uiThreadID;                    // 154
     CombatBehaviorController* pController;  // 158
 };
@@ -338,7 +338,7 @@ public:
 class AITimeStamp
 {
 public:
-    float fTime;                // 00
+    float fTimeStamp;                // 00
 };
 
 class CombatCoverLocation;
@@ -371,7 +371,7 @@ bool CombatBehaviorContextCover::ShouldMoveInCover() const
     if (spSuppressiveFireBehavior && spSuppressiveFireBehavior->HasSuppressor())
         return false;
     // Stay put when the attack from cover was stamped at the current time.
-    if (-FLT_MAX == fAttackedFromCoverTimeStamp.fTime)
+    if (-FLT_MAX == fAttackedFromCoverTimeStamp.fTimeStamp)
         return false;
     // Stay put while the attacker is in state 4.
     if (attacker.GetPointer()->GetStateNumber() == 4)
@@ -424,15 +424,15 @@ struct ActorSource {
     handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits;
   }
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -640,20 +640,20 @@ public:
 // src: PC_PDB_2019 0x1411be240
 void CombatBehaviorCoverFlank::Enter() {
   CombatController *pController = CurrentController();
-  ActorRef spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
+  CombatHandlePtr_Actor spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
   pController = CurrentController();
-  ActorRef sptarget(ActorSource(pController->spCachedTarget, ActorHandle(pController->hTarget)));
+  CombatHandlePtr_Actor sptarget(ActorSource(pController->spCachedTarget, ActorHandle(pController->hTarget)));
   NiPoint3 targetLocation;
-  const NiPoint3A &attackerLocation = spattacker.actor->data.Location;
-  if (Actor_IsPointInAimCone(sptarget.actor, attackerLocation, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str) &&
+  const NiPoint3A &attackerLocation = spattacker.pObject->data.Location;
+  if (Actor_IsPointInAimCone(sptarget.pObject, attackerLocation, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str) &&
       CurrentController()->GetCombatState()->GetTargetLastKnownLocation(targetLocation)) {
     CombatGroup *pGroup = CurrentController()->pCombatGroup;
     if (pGroup->MemberArray.size > 1) {
       if (HasElapsed(pGroup->pCombatBlackboard->GetValue(CoverFlankRestrictionTimerKey))) {
         CombatRange coverRange, maximumCoverRange;
-        CombatAIFormulas::CalcCoverRanges(spattacker.actor, targetLocation, coverRange);
+        CombatAIFormulas::CalcCoverRanges(spattacker.pObject, targetLocation, coverRange);
         float fCoverMaxRange = coverRange.fMaxRange;
-        float fDistance = sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.actor, targetLocation));
+        float fDistance = sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.pObject, targetLocation));
         float fMaxRange = CurrentController()->pCombatInventory->fMaxRange;
         fMaxRange = fMaxRange < fDistance ? fMaxRange : fDistance;
         fMaxRange = fMaxRange > fCoverMaxRange ? fMaxRange : fCoverMaxRange;
@@ -661,18 +661,18 @@ void CombatBehaviorCoverFlank::Enter() {
         maximumCoverRange.fMaxRange = fMaxRange;
         if (CombatController_CheckMovement_NiPoint3(CurrentController(), targetLocation, fMaxRange)) {
           unsigned int uithreatenedMemberCount;
-          FindThreatenedMemberCountFunctor findThreatenedMemberCountFunctor(sptarget.held,
+          FindThreatenedMemberCountFunctor findThreatenedMemberCountFunctor(sptarget.spObject,
                                                                             uithreatenedMemberCount);
-          CombatGroup_ForEachActiveMemberT_lambda_8843e561(pGroup, findThreatenedMemberCountFunctor, spattacker.actor);
+          CombatGroup_ForEachActiveMemberT_lambda_8843e561(pGroup, findThreatenedMemberCountFunctor, spattacker.pObject);
           if (uithreatenedMemberCount + 1 >= iCombatCoverFlankMemberCount_uValue_str) {
             NiPointer_CombatCoverSearch_operator_assign_CombatCoveredPath_2(&spCoverSearch, new CombatCoverSearch(CombatCoverSearchData(
                                               CurrentController(), 0x201, coverRange, maximumCoverRange)));
             NiPointer_CombatCoverSearchResult_operator_assign(&spCoverSearchResult, new CombatCoverSearchResult(spCoverSearch));
-            CombatPathingGoalPolicyFindFlankCover coverGoal(spCoverSearch, Actor_GetAimHeading(sptarget.actor));
-            NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreateGenericPath(spattacker.actor, coverGoal, 5));
+            CombatPathingGoalPolicyFindFlankCover coverGoal(spCoverSearch, Actor_GetAimHeading(sptarget.pObject));
+            NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreateGenericPath(spattacker.pObject, coverGoal, 5));
             CombatPath_SetSearchRadius(spPath, fCombatCoverFlankSearchRadius_uValue_str);
             CombatPath_SetSearchDistance(spPath, fCombatCoverFlankSearchDistance_uValue_str);
-            float fTargetHeading = Actor_GetAimHeading(sptarget.actor);
+            float fTargetHeading = Actor_GetAimHeading(sptarget.pObject);
             // The vector subtraction reads and writes aligned points.
             __declspec(align(16)) NiPoint3A targetPoint(targetLocation);
             __declspec(align(16)) NiPoint3A targetVec = attackerLocation - targetPoint;
@@ -790,9 +790,9 @@ class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned flags;
-  unsigned formID;
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags;
+  unsigned iFormID;
   char formState[8];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
@@ -863,15 +863,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, const ActorHandle &h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -984,7 +984,7 @@ struct NodeMap {
 class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFindAttackLocation {
 public:
-  CombatNavmeshSearch* pRequest;
+  CombatNavmeshSearch* pSearch;
   char searchState[0x20];
   NiPointer<CombatAimController> spAimController;
   CombatRange OptimalRange, MaximumRange;
@@ -994,7 +994,7 @@ public:
   CombatPathingGoalPolicyFindAttackLocation(CombatAimController *aim,
                                             const CombatRange &optimal,
                                             const CombatRange &maximum)
-      : pRequest(0), spAimController(aim), OptimalRange(optimal),
+      : pSearch(0), spAimController(aim), OptimalRange(optimal),
         MaximumRange(maximum), spAttacker(0), spTarget(0),
         LOSLocationOffset(NiPoint3_ZERO), GoalLocation(NiPoint3_ZERO) {}
   __declspec(noalias) CombatPathingGoalPolicyFindAttackLocation(
@@ -1046,10 +1046,10 @@ struct BGSWorldLocation {
       : Point(p), pSpace(space) {}
 };
 struct CombatPathDestinationLocation {
-  BGSWorldLocation location;
-  float radius;
+  BGSWorldLocation Destination;
+  float fRadius;
   CombatPathDestinationLocation(const NiPoint3 &p, TESForm *s, float r)
-      : location(p, s), radius(r) {}
+      : Destination(p, s), fRadius(r) {}
 };
 template <class T> struct CombatFlagsT {
   T bits;
@@ -1071,11 +1071,11 @@ public:
 // src: PC_PDB_2019 0x1411be920
 void CombatBehaviorCoverRush::Enter() {
   CombatController *controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-  ActorRef spattacker(ActorSource(controller->spCachedAttacker,
+  CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker,
                                   ActorHandle(controller->hAttacker)));
-  Actor *attacker = spattacker.actor;
+  Actor *attacker = spattacker.pObject;
   controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-  ActorRef sptarget(ActorSource(controller->spCachedTarget,
+  CombatHandlePtr_Actor sptarget(ActorSource(controller->spCachedTarget,
                                 ActorHandle(controller->hTarget)));
 
   NiPoint3 targetLocation(NiPoint3_ZERO);
@@ -1171,11 +1171,11 @@ void CombatBehaviorCoverRush::Enter() {
         CombatPathingGoalPolicyFindAttackLocation findAttackLocationGoal(
             aim.ptr, optimalRange, maximumRange);
         CombatPathDestinationLocation findAttackLocationDestination(
-            targetLocation, TESObjectREFR_GetSpace(sptarget.actor),
+            targetLocation, TESObjectREFR_GetSpace(sptarget.pObject),
             controller->pCombatInventory->fActorExtents);
         CombatFlagsT<__int64> parameters = {5};
         CombatPath *path =
-            CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindAttackLocation(spattacker.actor,
+            CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindAttackLocation(spattacker.pObject,
                           PathRequest(findAttackLocationGoal,
                                       CombatPathingSearchPolicyStandard()),
                           findAttackLocationDestination, parameters);
@@ -1433,7 +1433,7 @@ public:
     unsigned int unk00c;                 // +0x0c
     const BSNavmeshInfo* pNavMesh;       // +0x10
     const void* pNavMeshes;              // +0x18
-    BSPathingCell* pCell;                // +0x20
+    BSPathingCell* spCell;                // +0x20
     unsigned short usTriangle;           // +0x28
     unsigned char uiFlags;               // +0x2a
     unsigned char uiClientData;          // +0x2b
@@ -2854,7 +2854,7 @@ struct OBJ_REFR
 {
     NiPoint3A Angle;                // +0x00
     NiPoint3A Location;             // +0x10
-    TESBoundObject* pBoundObject;   // +0x20
+    TESBoundObject* pObjectReference;   // +0x20
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2899,20 +2899,20 @@ public:
     {
         if (arProxy.hHandle.iBits)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    operator T*() const { return pPointer; }
-    T* operator->() const { return pPointer; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
 
-    NiPointer<T> spPointer;   // +0x00
-    T* pPointer;              // +0x08
+    NiPointer<T> spObject;   // +0x00
+    T* pObject;              // +0x08
 };
 
 // Actor::GetWalkSpeed, Actor::GetRadius and Actor::IsMirrored (not declared by the shared Actor).
@@ -3723,17 +3723,17 @@ void CombatBehaviorChangeCoverPosition::Enter()
 
     CombatBehaviorContextCover& rContext = QContext();
     if (rContext.spCoverLocation->CoverEdgeSegment.eCoverType >= COVER_VERY_LOW
-        && Actor_GetWalkSpeed(spattacker.pPointer) > 0.0f
+        && Actor_GetWalkSpeed(spattacker.pObject) > 0.0f
         && rContext.spCoverLocation->CheckValid())
     {
         CombatState* const pCombatState = GetCombatController()->pCombatState;
         const NiPoint3& rThreatLocation = pCombatState->GetTargetLocation();
         const float fDistance =
-            sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.pPointer, rThreatLocation));
+            sqrtf(CombatUtilities::CalculateDistanceSquared(spattacker.pObject, rThreatLocation));
 
         CombatRange coverRange;
         CombatRange maximumCoverRange;
-        CombatAIFormulas::CalcCoverRanges(spattacker.pPointer, rThreatLocation, coverRange);
+        CombatAIFormulas::CalcCoverRanges(spattacker.pObject, rThreatLocation, coverRange);
 
         float fMaximumRange = GetCombatController()->pCombatInventory->fMaxRange;
         if (fMaximumRange >= fDistance)
@@ -3759,13 +3759,13 @@ void CombatBehaviorChangeCoverPosition::Enter()
                 GetCombatController(), 0x201, coverRange, maximumCoverRange)));
 
             CombatPathingRequest request;
-            request.Start.SetLocation(Pathing::GetSingleton()->MakePathingLocation(spattacker.pPointer));
+            request.Start.SetLocation(Pathing::GetSingleton()->MakePathingLocation(spattacker.pObject));
             request.Flags.Flags |= 0x400000;
 
             GetCombatController()->SetupPathingRequest(&request);
             spCoverSearch->SetRequest(&request);
             rContext.spCoverLocation->UnreserveCoverLocation();
-            const unsigned int uiCoverDirection = Actor_IsMirrored(spattacker.pPointer) ? 0 : 1;
+            const unsigned int uiCoverDirection = Actor_IsMirrored(spattacker.pObject) ? 0 : 1;
 
             BSTSmallArray<CombatConnectedCoverLocation, 16> connectedCoverLocationArray;
             if (CombatCoverUtilities::FindConnectedCoverLocations(
@@ -3806,22 +3806,22 @@ void CombatBehaviorChangeCoverPosition::Enter()
                         != rContext.spCoverLocation->CoverEdge.uiCoverKey)
                     {
                         NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreatePath(
-                                                   spattacker.pPointer,
+                                                   spattacker.pObject,
                                                    spCoverLocation->QLocation(), CombatPath_DEFAULT_RADIUS,
                                                    0x400402));
 
                         NiPoint3A kUp; AssignPoint3A_1(kUp, uiConnectedCoverDirection == 0 ? NiPoint3::UNIT_Z : -NiPoint3::UNIT_Z, uiIndex);
                         const NiPoint3& rLoc = spCoverLocation->QLocation();
                         NiPoint3A kToCover;
-                        kToCover.x = rLoc.x - spattacker.pPointer->data.Location.x;
-                        kToCover.y = rLoc.y - spattacker.pPointer->data.Location.y;
-                        kToCover.z = rLoc.z - spattacker.pPointer->data.Location.z;
+                        kToCover.x = rLoc.x - spattacker.pObject->data.Location.x;
+                        kToCover.y = rLoc.y - spattacker.pObject->data.Location.y;
+                        kToCover.z = rLoc.z - spattacker.pObject->data.Location.z;
                         NiPoint3A kNormal;
                         kNormal = Vector3Normalize(DirectX::XMVector3Cross(kToCover, kUp));
-                        const float fRadius = Actor_GetRadius(spattacker.pPointer);
+                        const float fRadius = Actor_GetRadius(spattacker.pObject);
                         const NiPoint3A kOffset(kNormal * fRadius * 2.0f);
                         spPath->GetPathingRequest()->AddSearchArea(
-                            CombatMathUtilities::HalfSpace(kNormal, kOffset + spattacker.pPointer->data.Location), 0, false);
+                            CombatMathUtilities::HalfSpace(kNormal, kOffset + spattacker.pObject->data.Location), 0, false);
 
                         float fSearchDistance = fCombatCoverChangePositionSearchDistanceMult_uValue_str * rConnected.fDistance;
                         if (fSearchDistance <= fCombatCoverChangePositionSearchDistanceMin_uValue_str)
@@ -3834,11 +3834,11 @@ void CombatBehaviorChangeCoverPosition::Enter()
                         spPath->Queue();
                     }
                     else if (CombatUtilities::CheckStraightPath(
-                                 spattacker.pPointer, spattacker.pPointer->data.Location, coverLocation,
+                                 spattacker.pObject, spattacker.pObject->data.Location, coverLocation,
                                  2.0f, -1.0f))
                     {
                         NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreateStraightPath(
-                                                   spattacker.pPointer,
+                                                   spattacker.pObject,
                                                    spCoverLocation->QLocation(),
                                                    CombatPath_DEFAULT_RADIUS, 2));
                         spPath->Queue();

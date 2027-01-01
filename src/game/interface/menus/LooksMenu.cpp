@@ -137,16 +137,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int LooksMenu_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -170,8 +170,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t LooksMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -179,7 +179,7 @@ struct Callback {
 uint32_t Callback::LooksMenu_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -239,11 +239,11 @@ struct LooksInputRepeatHandler {
     const void* dispatch;
     bool InputEventHandlingEnabled;
     uint32_t unk0c;
-    uint32_t counts[3];
+    uint32_t RepeatTimerA[3];
     float fLongRepeatRate;
     float fShortRepeatRate;
-    BSFixedString* names[3];
-    bool active[3];
+    BSFixedString* pLastEventA[3];
+    bool ProcessInputEventA[3];
     bool SculptMode;
     bool FeatureMode;
     bool BumpersRepeat;
@@ -270,14 +270,14 @@ LooksInputRepeatHandler* LooksInputRepeatHandler_ctor(LooksInputRepeatHandler* h
     handler->BumpersRepeat = true;
 
     for (uint32_t i = 0; i < 3; ++i) {
-        handler->counts[i] = 0;
+        handler->RepeatTimerA[i] = 0;
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
         }
-        handler->names[i] = &BSFixedString_QEmptyString_empty;
-        handler->active[i] = false;
+        handler->pLastEventA[i] = &BSFixedString_QEmptyString_empty;
+        handler->ProcessInputEventA[i] = false;
     }
 
     return handler;
@@ -549,7 +549,7 @@ struct StateRequest
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t mode;
+    uint32_t eEventType;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
@@ -558,9 +558,9 @@ bool BSInputDeviceManager_IsGamepadConnected(void* object);
 
 bool LooksMenu_ShouldHandleEvent(void* unused, StateRequest* request)
 {
-    if ((request->mode & 0xfffffffb) != 0)
+    if ((request->eEventType & 0xfffffffb) != 0)
     {
-        if (request->mode == 1)
+        if (request->eEventType == 1)
         {
             if (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
                 return false;
@@ -687,7 +687,7 @@ namespace GFx
         ObjectInterface* pObjectInterface;  // 0x00
         unsigned int Type;                  // 0x08
         union ValueUnion { unsigned int UInt; int Int; double Number; const char* pString; void* pData; } mValue;  // 0x10
-        void* pAux;                         // 0x18
+        void* DataAux;                         // 0x18
     };
 }
 }
@@ -709,7 +709,7 @@ protected:
     void InitializeBoneRegions() throw();
 
     char pad00[0x20];
-    Scaleform::GFx::Value root;     // 0x20
+    Scaleform::GFx::Value MenuObj;     // 0x20
 };
 
 // src: PC_PDB_2019 0x140b41160
@@ -718,7 +718,7 @@ void LooksMenu::CommitCharacterPresetChange(unsigned int aNewPreset) throw()
     LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->CopyFromCharacterPreset(aNewPreset);
     InitializeBoneRegions();
     Scaleform::GFx::Value arg(aNewPreset);
-    root.Invoke("onCommitCharacterPresetChange", 0, &arg, 1);
+    MenuObj.Invoke("onCommitCharacterPresetChange", 0, &arg, 1);
 }
 }   // namespace ns_LooksMenu_CommitCharacterPresetChange
 
@@ -831,9 +831,9 @@ struct CountHolder { char pad[0x10]; uint32_t count; };
 struct SlotOwner { char pad[0x70]; CountHolder* holder; };
 
 struct Value {
-    uint64_t data;
+    uint64_t pObjectInterface;
     uint32_t Type;
-    union { uint32_t small; uint64_t wide; } size;
+    union { uint32_t small; uint64_t wide; } mValue;
 };
 
 struct LooksMenu {
@@ -862,12 +862,12 @@ void LooksMenu::InitializeControls()
     CountHolder* h = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->holder;
     Value arg;
     uint32_t n = h ? h->count : 0;
-    arg.size.small = n;
-    arg.data = 0;
+    arg.mValue.small = n;
+    arg.pObjectInterface = 0;
     arg.Type = 4;
     Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj_pObjectInterface, MenuObj_mValue, "characterPresetCount", &arg, IsWriteMode(MenuObj_Type));
     if (HasBit6(arg.Type))
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(arg.data, &arg, arg.size.wide);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(arg.pObjectInterface, &arg, arg.mValue.wide);
     Scaleform_GFx_Value_ObjectInterface_Invoke(MenuObj_pObjectInterface, MenuObj_mValue, 0, "InitList", 0, 0, IsWriteMode(MenuObj_Type));
 }
 }   // namespace ns_LooksMenu_InitializeControls
@@ -965,7 +965,7 @@ private:
     char menuState[0x170];
     BSTScatterTableBase<HeadPartTraits> pendingHeadParts[2];
     char previewState[0x10];
-    EditState editState;
+    EditState QueuedSave_Type;
 };
 
 // src: PC_PDB_2019 0x140b420b0
@@ -976,7 +976,7 @@ bool LooksMenu::ChangeHeadPart(const BGSHeadPart::HeadPartType aeType, const uin
     const uint32_t previousPart = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetHeadPartIndex(requestedType);
     if (requestedIndex != previousPart) {
         const AIProcess* process = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->editedActor->currentProcess;
-        const uint32_t pendingQueue = editState != kApplyHeadPartsImmediately;
+        const uint32_t pendingQueue = QueuedSave_Type != kApplyHeadPartsImmediately;
         if (process->QFaceGenLoadPending() || pendingQueue) {
             typedef BSTScatterTableBase<HeadPartTraits> Queue;
             Queue& queue = pendingHeadParts[pendingQueue];
@@ -1017,14 +1017,14 @@ class LooksMenu : public GameMenuBase
 public:
     struct QueuedPresetIntensityChangeData
     {
-        unsigned int uiRegionID;
+        unsigned int uiRegion;
         float fIntensity;
     };
 
     struct QueuedSaveData
     {
-        unsigned int uiType;
-        unsigned int uiValue;
+        unsigned int Type;
+        unsigned int Region;
     };
 
     uint64_t unkE0;
@@ -1049,11 +1049,11 @@ protected:
 void LooksMenu::ChangePresetIntensity(unsigned int auiRegionID, float afNewIntensity)
 {
     AIProcess* process = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->actor->pCurrentProcess;
-    unsigned int bQueued = (QueuedSave.uiType != 8);
+    unsigned int bQueued = (QueuedSave.Type != 8);
     if (process->QFaceGenLoadPending() || bQueued)
     {
         QueuedPresetIntensityChange[bQueued].fIntensity = afNewIntensity;
-        QueuedPresetIntensityChange[bQueued].uiRegionID = auiRegionID;
+        QueuedPresetIntensityChange[bQueued].uiRegion = auiRegionID;
     }
     else
     {
@@ -1176,14 +1176,14 @@ public:
         bool PushBack(void* obj, Value const& val);
     };
 
-    ObjectInterface* pObj;    // +0x00
-    unsigned int     flags;   // +0x08
+    ObjectInterface* pObjectInterface;    // +0x00
+    unsigned int     Type;   // +0x08
     unsigned int     pad0;    // +0x0c
     union {
         void*          ptr;   // +0x10
         unsigned char  uc;
         char           c;
-    } u;
+    } mValue;
 };
 
 }} // namespace Scaleform::GFx
@@ -1215,42 +1215,42 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
     Scaleform_GFx_Movie_CreateObject(*(void**)((char*)ctx->f0 + 0x40), ctx->f8, 0, 0, 0);
 
     Scaleform::GFx::Value* textVal = ctx->f10;
-    unsigned int tf = textVal->flags;
+    unsigned int tf = textVal->Type;
     if (((tf >> 6) & 1) ? true : false)
     {
-        textVal->pObj->ObjectRelease(textVal, textVal->u.ptr);
-        textVal->pObj = 0;
+        textVal->pObjectInterface->ObjectRelease(textVal, textVal->mValue.ptr);
+        textVal->pObjectInterface = 0;
     }
-    textVal->flags = 6;
-    textVal->u.ptr = (void*)apText;
+    textVal->Type = 6;
+    textVal->mValue.ptr = (void*)apText;
 
     {
         Scaleform::GFx::Value* target = ctx->f8;
-        unsigned int af = target->flags;
+        unsigned int af = target->Type;
         bool isDisplayObj = ((af & 0x8f) == 0xa);
-        target->pObj->SetMember(target->u.ptr, "text", *ctx->f10, isDisplayObj);
+        target->pObjectInterface->SetMember(target->mValue.ptr, "text", *ctx->f10, isDisplayObj);
     }
 
     {
         Scaleform::GFx::Value boolVal;
-        boolVal.pObj = 0;
-        boolVal.flags = 2;
-        boolVal.u.uc = aApplied;
+        boolVal.pObjectInterface = 0;
+        boolVal.Type = 2;
+        boolVal.mValue.uc = aApplied;
 
         Scaleform::GFx::Value* target = ctx->f8;
-        unsigned int af = target->flags;
+        unsigned int af = target->Type;
         bool isDisplayObj = ((af & 0x8f) == 0xa);
-        target->pObj->SetMember(target->u.ptr, "applied", boolVal, isDisplayObj);
+        target->pObjectInterface->SetMember(target->mValue.ptr, "applied", boolVal, isDisplayObj);
 
-        unsigned int bf = boolVal.flags;
+        unsigned int bf = boolVal.Type;
         if (((bf >> 6) & 1) ? true : false)
         {
-            boolVal.pObj->ObjectRelease(&boolVal, boolVal.u.ptr);
+            boolVal.pObjectInterface->ObjectRelease(&boolVal, boolVal.mValue.ptr);
         }
     }
 
     Scaleform::GFx::Value* arr = ctx->f18;
-    return arr->pObj->PushBack(arr->u.ptr, *ctx->f8);
+    return arr->pObjectInterface->PushBack(arr->mValue.ptr, *ctx->f8);
 }
 }   // namespace ns_LooksMenu_lambda_67582782_operator_call
 
@@ -1287,7 +1287,7 @@ namespace ns_LooksMenu_lambda_6932865c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1299,11 +1299,11 @@ bool LooksMenu_lambda_6932865c_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1451,31 +1451,31 @@ struct Entry {
 
 // The array that the loop clears: size at +4, two range fields after it and
 // the element block at +0x20.
-struct Inner {
+struct BSTDefaultScatterTable_BGSHeadPart_HeadPartType_unsigned_int {
     uint32_t unk00;
-    uint32_t count;      // +0x04
-    uint32_t count10;    // +0x08
-    uint32_t count14;    // +0x0c
+    uint32_t uiSize;      // +0x04
+    uint32_t uiFree;    // +0x08
+    uint32_t uiLastFree;    // +0x0c
     uint8_t  unk18[0x10];
-    Entry*   data;       // +0x20
+    Entry*   pTable;       // +0x20
 };
 
 struct Container {
     uint8_t vtablePad[8];
-    Inner   inner;       // +0x08
+    BSTDefaultScatterTable_BGSHeadPart_HeadPartType_unsigned_int   inner;       // +0x08
 };
 
 extern void BSTScatterTableKernel_NoOpFunctor_HeadPartType(void* object, void* field);
-extern void BSTScatterTableBase_ForEachImpl_BGSHeadPart_HeadPartType(Inner* inner, Container** source);
+extern void BSTScatterTableBase_ForEachImpl_BGSHeadPart_HeadPartType(BSTDefaultScatterTable_BGSHeadPart_HeadPartType_unsigned_int* inner, Container** source);
 
 void BSTHashMapBase_CopyTo_BGSHeadPart(Container* self, Container* arRhs)
 {
     if (self == arRhs)
         return;
 
-    Entry* entry = arRhs->inner.data;
+    Entry* entry = arRhs->inner.pTable;
     if (entry != 0) {
-        uint32_t count = arRhs->inner.count;
+        uint32_t count = arRhs->inner.uiSize;
         while (count != 0) {
             --count;
             if (entry->field08 != 0) {
@@ -1485,12 +1485,12 @@ void BSTHashMapBase_CopyTo_BGSHeadPart(Container* self, Container* arRhs)
             ++entry;
         }
     } else {
-        arRhs->inner.count = 0;
+        arRhs->inner.uiSize = 0;
     }
 
-    uint32_t count = arRhs->inner.count;
-    arRhs->inner.count10 = count;
-    arRhs->inner.count14 = count;
+    uint32_t count = arRhs->inner.uiSize;
+    arRhs->inner.uiFree = count;
+    arRhs->inner.uiLastFree = count;
     Container* temp = arRhs;
     BSTScatterTableBase_ForEachImpl_BGSHeadPart_HeadPartType(&self->inner, &temp);
 }
@@ -1516,17 +1516,17 @@ int32_t Find_ChargenCharacterUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arAr
 
 // @f4 0x140b434a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ChargenCharacterUpdateEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_ChargenCharacterUpdateEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_ChargenCharacterUpdateEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_ChargenCharacterUpdateEvent(BSTArray_BSTEventSink_ChargenCharacterUpdateEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1554,17 +1554,17 @@ int32_t Find_LooksMenuEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* co
 
 // @f4 0x140b43540  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_LooksMenuEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_LooksMenuEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_LooksMenuEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_LooksMenuEvent(BSTArray_BSTEventSink_LooksMenuEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1575,24 +1575,24 @@ int32_t Find_BSTEventSink_LooksMenuEvent(PointerArray* arArray, void* const& arV
 // @f4 0x140b435b0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BGSHeadPart_HeadPartType {
 // One pending record: a key, a value and the link that marks it as live.  src: reasoned name
-struct PendingEntry {
-    uint32_t key;    // 0x00
-    uint32_t value;  // 0x04
-    void* link;      // 0x08
+struct BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int {
+    uint32_t Key;    // 0x00
+    uint32_t Value;  // 0x04
+    void* pNext;      // 0x08
 };
 
 // The list of pending records.  src: reasoned name
-struct PendingList {
+struct BSTScatterTableBase {
     uint32_t unknown00;              // 0x00
-    uint32_t count;                  // 0x04
+    uint32_t uiSize;                  // 0x04
     unsigned char unknown08[0x18];   // 0x08
-    PendingEntry* entries;           // 0x20
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* pTable;           // 0x20
 };
 
 // The bucket array of the table the records are inserted into.  src: reasoned name
 struct EntryTable {
     unsigned char unknown00[0x20];  // 0x00
-    void* buckets;                  // 0x20
+    void* pTable;                  // 0x20
 };
 
 // The result slot of the hash routine and the padding that follows it.  src: reasoned name
@@ -1602,46 +1602,46 @@ struct HashSlot {
 };
 
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-extern "C" char BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(EntryTable* table, void* buckets, uint32_t hash, const PendingEntry* entry,
+extern "C" char BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(EntryTable* table, void* buckets, uint32_t hash, const BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* entry,
                              const uint32_t* value, const uint32_t* extra);
 extern "C" void BSTScatterTableBase_Rehash_HeadPartType(EntryTable* table);
 
 // True while p is inside the range and its record has no link yet.  src: reasoned name
-inline bool Skip(PendingEntry* p, const PendingEntry* end)
+inline bool Skip(BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* p, const BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* end)
 {
-    return p < end && p->link == 0;
+    return p < end && p->pNext == 0;
 }
 
 // Inserts every live record of the pending list into the entry table, growing the
 // table and retrying when the insert cannot complete.
 // src: reasoned name
-void InsertPendingEntries(PendingList* list, void** aFunctor)
+void InsertPendingEntries(BSTScatterTableBase* list, void** aFunctor)
 {
-    PendingEntry* it = 0;
-    PendingEntry* end1 = 0;
-    if (list->entries) {
-        it = list->entries;
-        end1 = it + list->count;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* it = 0;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* end1 = 0;
+    if (list->pTable) {
+        it = list->pTable;
+        end1 = it + list->uiSize;
         while (Skip(it, end1))
             ++it;
     }
 
-    PendingEntry* end2 = 0;
-    if (list->entries)
-        end2 = list->entries + list->count;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* end2 = 0;
+    if (list->pTable)
+        end2 = list->pTable + list->uiSize;
 
     for (; it != end2; ) {
         EntryTable* table = (EntryTable*)((char*)*aFunctor + 8);
-        uint32_t* value = &it->value;
+        uint32_t* value = &it->Value;
         HashSlot hash;
         uint32_t extra;
-        BSCRC32_GenerateCRC_2((uint32_t*)&hash.value, it->key, 0);
+        BSCRC32_GenerateCRC_2((uint32_t*)&hash.value, it->Key, 0);
         uint32_t h = hash.value;
-        while (!BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(table, table->buckets, h, it, value, &extra))
+        while (!BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(table, table->pTable, h, it, value, &extra))
             BSTScatterTableBase_Rehash_HeadPartType(table);
         do {
             ++it;
-        } while (it < end1 && it->link == 0);
+        } while (it < end1 && it->pNext == 0);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BGSHeadPart_HeadPartType
@@ -1706,12 +1706,12 @@ public:
 
 // A hash table: head part types to head parts.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
-class HeadPartTable {
+class BSTScatterTableBase {
 public:
     struct Entry {
-        BGSHeadPart::HeadPartType key;
-        uint32_t value;
-        Entry* next;
+        BGSHeadPart::HeadPartType Key;
+        uint32_t Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_a1c8c96848843568cbf775cadd3cfdf7_>  // src: modding community (Buffout 4 PDB)
@@ -1719,9 +1719,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_lambda_a1c8c968(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_a1c8c96848843568cbf775cadd3cfdf7_: puts each head part on (its type has no name in C++).
@@ -1737,29 +1737,29 @@ struct ChangeHeadPartsa1c8c968 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void HeadPartTable::BSTScatterTableBase_ForEachImpl_lambda_a1c8c968<ChangeHeadPartsa1c8c968>(ChangeHeadPartsa1c8c968& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_a1c8c968<ChangeHeadPartsa1c8c968>(ChangeHeadPartsa1c8c968& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a1c8c968
@@ -1767,23 +1767,23 @@ void HeadPartTable::BSTScatterTableBase_ForEachImpl_lambda_a1c8c968<ChangeHeadPa
 // @f4 0x140b43770  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ChargenCharacterUpdateEvent_ArrayEqualFunctor {
 // Private type for IsInArray_ChargenCharacterUpdateEvent (shared headers do not define it yet — Q5 debt).
-struct PointerArray {
-    void** items;              // 0x000
+struct BSTArray_BSTEventSink_ChargenCharacterUpdateEvent__ptr {
+    void** pBuffer;              // 0x000
     char pad0008[8];
-    unsigned int count;        // 0x010
+    unsigned int iSize;        // 0x010
 };
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_ChargenCharacterUpdateEvent(PointerArray* arArray, void* const* arValue)
+bool IsInArray_ChargenCharacterUpdateEvent(BSTArray_BSTEventSink_ChargenCharacterUpdateEvent__ptr* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < arArray->count; ++i) {
+    for (unsigned int i = 0; i < arArray->iSize; ++i) {
         if (found != -1) {
             break;
         }
-        if (arArray->items[i] == *arValue) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = i;
         }
     }
@@ -1845,17 +1845,17 @@ bool IsInArray(BSTEventSinkLooksMenuEventPtrArray& arArray, BSTEventSinkLooksMen
 namespace ns_IsInArray_BSTEventSink_LooksMenuEvent {
 // A container whose element storage is a flat array of pointers.  The layout is stand-in:
 // data at offset 0, count at offset 0x10.
-struct PointerArray {
-    void** data;      // 0x00
+struct BSTArray_BSTEventSink_LooksMenuEvent__ptr {
+    void** pBuffer;      // 0x00
     uint64_t unk08;   // 0x08
-    uint32_t count;   // 0x10
+    uint32_t iSize;   // 0x10
 };
 
 // Returns whether the array contains the pointer value pointed to by key.
-bool IsInArray_LooksMenuEvent(PointerArray* arArray, void** arValue) {
+bool IsInArray_LooksMenuEvent(BSTArray_BSTEventSink_LooksMenuEvent__ptr* arArray, void** arValue) {
     uint32_t found = (uint32_t)-1;
-    for (uint32_t i = 0; i < arArray->count && found == (uint32_t)-1; ++i) {
-        if (arArray->data[i] == *arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && found == (uint32_t)-1; ++i) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = i;
         }
     }
@@ -1870,131 +1870,131 @@ extern "C" void MemoryManager_Deallocate(void *pool, void *block, unsigned int m
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 
-struct NodeStub
+struct BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int
 {
-    unsigned int unk00;
-    unsigned int field4;
-    void *field8;
+    unsigned int Key;
+    unsigned int Value;
+    void *pNext;
 };
 
-struct OwnerStub
+struct BSTScatterTableBase
 {
     unsigned int unk00;
-    unsigned int count;
-    unsigned int field8;
-    unsigned int fieldC;
-    void *unk10;
+    unsigned int uiSize;
+    unsigned int uiFree;
+    unsigned int uiLastFree;
+    void *pTerminator;
     void *unk18;
-    NodeStub *list;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *pTable;
 
-    void BSTScatterTableBase_KillTable_HeadPartType(void (*callback)(NodeStub *, unsigned int *), unsigned char freeFlag);
+    void BSTScatterTableBase_KillTable_HeadPartType(void (*callback)(BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *, unsigned int *), unsigned char freeFlag);
 };
 
 // src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
-void OwnerStub::BSTScatterTableBase_KillTable_HeadPartType(void (*aFunctor)(NodeStub *, unsigned int *), unsigned char abFreeMemory)
+void BSTScatterTableBase::BSTScatterTableBase_KillTable_HeadPartType(void (*aFunctor)(BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *, unsigned int *), unsigned char abFreeMemory)
 {
-    NodeStub *node = this->list;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *node = this->pTable;
 
     if (node != 0) {
-        unsigned int uisize = this->count;
+        unsigned int uisize = this->uiSize;
         while (uisize != 0) {
             --uisize;
-            if (node->field8 != 0) {
-                aFunctor(node, &node->field4);
-                node->field8 = 0;
+            if (node->pNext != 0) {
+                aFunctor(node, &node->Value);
+                node->pNext = 0;
             }
             ++node;
         }
 
         if (abFreeMemory) {
-            void *block = this->list;
+            void *block = this->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            this->count = 0;
-            this->list = 0;
+            this->uiSize = 0;
+            this->pTable = 0;
         }
     } else {
-        this->count = 0;
+        this->uiSize = 0;
     }
 
-    unsigned int c = this->count;
-    this->field8 = c;
-    this->fieldC = c;
+    unsigned int c = this->uiSize;
+    this->uiFree = c;
+    this->uiLastFree = c;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_HeadPartType
 
 // @f4 0x140b439e0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int
 {
-    uint32_t key;
-    uint32_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_HeadPartType(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* BSTScatterTableKernel_GetNewEntry_HeadPartType(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uint32_t* value)
+inline void Fill(BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* entry, BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* next, const uint32_t* key, const uint32_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_HeadPartType(table, entries);
+                BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* freeEntry = BSTScatterTableKernel_GetNewEntry_HeadPartType(table, entries);
                 if (freeEntry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(freeEntry, phead->next, aKey, aValue);
-                        phead->next = freeEntry;
+                        Fill(freeEntry, phead->pNext, aKey, aValue);
+                        phead->pNext = freeEntry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        home->next = freeEntry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = freeEntry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -2011,22 +2011,22 @@ struct Key {
     uint32_t value;
 };
 
-struct Object {
+struct BSTScatterTableBase {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_HeadPartType(Object* object);
+bool BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_HeadPartType(BSTScatterTableBase* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
     BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_HeadPartType(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSHeadPart_HeadPartType_uint_BSTScatterTableKernel
@@ -2096,21 +2096,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -2123,12 +2123,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Value_46(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Value_46(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_46
 
@@ -2502,7 +2502,7 @@ public:
 
     void* ButtonEvent_scalar_deleting_dtor(uint32_t flags);
 
-    BSFixedString name;   // 0x28
+    BSFixedString strUserEvent;   // 0x28
 };
 
 // Destroys the event and frees it when bit 0 of the flags is set.
@@ -2883,18 +2883,18 @@ void BSTArray_BSTEventSink_LooksMenuEvent_BSTArrayHeapAllocator_DestructItems()
 struct SourceContainer
 {
     uint8_t unk00[0x20];
-    uint64_t data_ptr;
+    uint64_t pTable;
 };
 
 struct ResultStruct
 {
-    uint64_t field_0x00;
-    uint64_t field_0x08;
+    uint64_t pCurr;
+    uint64_t pEnd;
 };
 
 extern "C" ResultStruct* BSTScatterTableBase_EndImpl_BGSHeadPart(SourceContainer* self, ResultStruct* out_result)
 {
-    uint64_t base_ptr = self->data_ptr;
+    uint64_t base_ptr = self->pTable;
 
     if (base_ptr != 0)
     {
@@ -2902,13 +2902,13 @@ extern "C" ResultStruct* BSTScatterTableBase_EndImpl_BGSHeadPart(SourceContainer
         uint64_t offset = static_cast<uint64_t>(count) << 4;
         uint64_t element_ptr = base_ptr + offset;
 
-        out_result->field_0x00 = element_ptr;
-        out_result->field_0x08 = element_ptr;
+        out_result->pCurr = element_ptr;
+        out_result->pEnd = element_ptr;
         return out_result;
     }
 
-    out_result->field_0x00 = 0;
-    out_result->field_0x08 = 0;
+    out_result->pCurr = 0;
+    out_result->pEnd = 0;
     return out_result;
 }
 
@@ -2976,34 +2976,34 @@ Entry* BGSChargenUtils::BGSChargenUtils_GetHeadPart(int aeType, uint32_t auiInde
 
 // @f4 0x140b44d50  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_HeadPartType {
-struct HashEntry
+struct BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int
 {
     uint64_t value;     // 00
-    HashEntry* next;    // 08
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* pNext;    // 08
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
+    uint32_t uiSize;    // 04
+    uint32_t uiFree;   // 08
+    uint32_t uiLastFree;  // 0C
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_HeadPartType(HashTable* table, HashEntry* apTable)
+BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* BSTScatterTableKernel_GetNewEntry_HeadPartType(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* apTable)
 {
-    HashEntry* presult = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* presult = 0;
+    if (table->uiFree != 0) {
+        uint32_t mask = table->uiSize - 1;
         do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &apTable[table->freeOffset];
-            if (pentry->next == 0) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* pentry = &apTable[table->uiLastFree];
+            if (pentry->pNext == 0) {
                 presult = pentry;
             }
         } while (presult == 0);
-        --table->freeCount;
+        --table->uiFree;
     }
     return presult;
 }
@@ -3013,18 +3013,18 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_HeadPartType(HashTable* table, Hash
 namespace ns_BSTScatterTableKernel_GetOccupied_BGSHeadPart {
 // BSTScatterTableKernel_GetOccupied_BGSHeadPart: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
 // src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct Entry {
+struct BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int {
     uint64_t unk00;  // 00
-    void*    value;  // 08
+    void*    pNext;  // 08
 };
 
 // An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty(const Entry* a_it, const Entry* a_end)
+static bool IsEmpty(const BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* a_it, const BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* a_end)
 {
-    return a_it < a_end && a_it->value == 0;
+    return a_it < a_end && a_it->pNext == 0;
 }
 
-Entry* BSTScatterTableKernel_GetOccupied_BGSHeadPart(Entry* apStart, Entry* apEnd)
+BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* BSTScatterTableKernel_GetOccupied_BGSHeadPart(BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* apStart, BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* apEnd)
 {
     while (IsEmpty(apStart, apEnd)) {
         ++apStart;
@@ -3184,59 +3184,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_LooksMenuEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LooksMenuEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_LooksMenuEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_LooksMenuEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_LooksMenuEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LooksMenuEvent::BSTEventSource_LooksMenuEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_LooksMenuEvent_Notify
 
@@ -3402,7 +3402,7 @@ void* UserEvents_QUp()
 // @f4 0x140b45630  bsdevices/BSInputEvent.h:96
 struct TargetStruct {
     uint8_t unk00[0x34];
-    uint8_t flag_34;
+    uint8_t bDisabled;
     uint8_t unk_field_1[0x7];
 };
 
@@ -3411,7 +3411,7 @@ extern "C" {
 }
 
 extern "C" void* IDEvent_QUserEvent(TargetStruct* self) {
-    if (self->flag_34 != 0) {
+    if (self->bDisabled != 0) {
         return &IDEvent_DisabledEventSC;
     }
     return (void*)((uintptr_t)self + 0x28);
@@ -3496,11 +3496,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void RegisterSink(BSTEventSink* sink);
@@ -3511,24 +3511,24 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_ChargenCharacterUpdateEvent_RegisterSink
 
@@ -3546,11 +3546,11 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_HeadPartType
+struct BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int
 {
-    unsigned int key;
+    unsigned int Key;
     unsigned int pad04;
-    Entry_BSTScatterTableBase_Rehash_HeadPartType* next;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_HeadPartType
@@ -3561,20 +3561,20 @@ struct Table_BSTScatterTableBase_Rehash_HeadPartType
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_HeadPartType* entries;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_HeadPartType* table, Entry_BSTScatterTableBase_Rehash_HeadPartType* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_HeadPartType* source);
+void BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_HeadPartType* table, BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* entries, unsigned int hash, BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* source);
 
 void BSTScatterTableBase_Rehash_HeadPartType(Table_BSTScatterTableBase_Rehash_HeadPartType* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_HeadPartType* poldTable = table->entries;
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_HeadPartType* entries = (Entry_BSTScatterTableBase_Rehash_HeadPartType*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_HeadPartType), 0, false);
+    BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* entries = (BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -3584,21 +3584,21 @@ void BSTScatterTableBase_Rehash_HeadPartType(Table_BSTScatterTableBase_Rehash_He
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_HeadPartType* pentry = poldTable;
+        BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
                 BSTScatterTableKernel_SetAt_BGSHeadPart_HeadPartType_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -3836,11 +3836,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -3851,25 +3851,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_ChargenCharacterUpdateEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_ChargenCharacterUpdateEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_ChargenCharacterUpdateEvent_UnregisterSink
 

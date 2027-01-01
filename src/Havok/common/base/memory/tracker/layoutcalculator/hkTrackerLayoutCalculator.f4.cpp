@@ -50,16 +50,16 @@ public:
 };
 
 
-struct hkLocalCharArray
+struct hkInplaceArray_char_128
 {
-    explicit hkLocalCharArray(int n) throw()
+    explicit hkInplaceArray_char_128(int n) throw()
     {
         m_data = m_storage;
         m_size = 0;
         m_capacityAndFlags = 0x80000080;
         setSize(n);
     }
-    ~hkLocalCharArray() throw()
+    ~hkInplaceArray_char_128() throw()
     {
         m_size = 0;
         if (m_capacityAndFlags >= 0)
@@ -96,7 +96,7 @@ public:
 hkTrackerLayoutHandler* hkTrackerLayoutCalculator::getHandler(const hkSubString& name) const
 {
     int len = (int)(name.m_end - name.m_start);
-    hkLocalCharArray buffer(len + 1);
+    hkInplaceArray_char_128 buffer(len + 1);
     hkString::memCpy(buffer.m_data, name.m_start, len);
     buffer.m_data[len] = 0;
     return (hkTrackerLayoutHandler*)m_handlers.getWithDefault((unsigned __int64)buffer.m_data, 0);
@@ -152,15 +152,15 @@ public:
     struct Member {
         const hkTrackerTypeTreeNode* m_type;  // 00
         uint16_t m_offset;                    // 08
-        uint16_t unk0A;
+        uint16_t m_size;
         uint32_t unk0C;
-        uint64_t unk10;
+        uint64_t m_name;
         uint64_t unk18;
     };
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_type;
     hkArray<Member> m_members;  // 18
 };
 
@@ -602,11 +602,11 @@ public:
 	virtual ~hkTrackerLayoutCalculator();
 	void clear() throw();
 
-	hkMap<unsigned __int64, unsigned __int64> m_map10;                                   // 10
-	hkMap<unsigned __int64, unsigned __int64> m_map20;                                   // 20
+	hkMap<unsigned __int64, unsigned __int64> m_layoutMap;                                   // 10
+	hkMap<unsigned __int64, unsigned __int64> m_reportedType;                                   // 20
 	hkRefPtr<hkTrackerTypeTreeCache> m_typeCache;                                         // 30
 	hkStorageStringMap<hkTrackerLayoutHandler*, hkContainerHeapAllocator> m_handlers;    // 38
-	hkMap<unsigned __int64, unsigned __int64> m_map50;                                   // 50
+	hkMap<unsigned __int64, unsigned __int64> m_sizeMap;                                   // 50
 };
 
 // src: PC_PDB_2019 0x141abe580
@@ -644,7 +644,7 @@ public:
 
     struct Member {
         hkUint16 m_offset;     // +0x00
-        hkUint16 m_dimension;  // +0x02
+        hkUint16 m_memberSize;  // +0x02
         hkUint8 m_pad0[4];
         const char* m_typeName;// +0x08
         const char* m_name;    // +0x10
@@ -671,7 +671,7 @@ public:
     struct Member {
         const hkTrackerTypeTreeNode* m_type; // +0x00
         hkUint16 m_offset;                   // +0x08
-        hkUint16 m_dimension;                // +0x0a
+        hkUint16 m_size;                // +0x0a
         const char* m_name;                  // +0x10
         int m_flags;                         // +0x18
         int m_pad;
@@ -679,14 +679,14 @@ public:
 
     const hkTrackerTypeTreeNode* m_type; // +0x10
     hkArray<Member> m_members;           // +0x18
-    hkArray<void*> m_other;              // +0x28
+    hkArray<void*> m_nameBuffer;              // +0x28
     hkUint8 m_alignment;                 // +0x38
     hkUint16 m_size;                     // +0x3a
     hkUint8 m_isVirtual;                 // +0x3c
-    hkUint8 m_isBasic;                   // +0x3d
+    hkUint8 m_fullScan;                   // +0x3d
 
     hkTrackerTypeLayout(const hkTrackerTypeTreeNode* type, hkUint8 alignment, hkUint16 size)
-        : m_type(type), m_alignment(alignment), m_size(size), m_isVirtual(0), m_isBasic(0) {}
+        : m_type(type), m_alignment(alignment), m_size(size), m_isVirtual(0), m_fullScan(0) {}
 
     virtual ~hkTrackerTypeLayout();
 
@@ -699,7 +699,7 @@ public:
 class hkTrackerLayoutCalculator {
 public:
     hkUint8 m_pad0[0x20];
-    hkMapBase<hkUlong, hkUlong> m_missingTypes; // +0x20
+    hkMapBase<hkUlong, hkUlong> m_reportedType; // +0x20
     hkTrackerTypeTreeCache* m_typeCache;        // +0x30
 
     hkTrackerTypeLayout* createClassLayout(const hkTrackerTypeTreeNode* type);
@@ -713,11 +713,11 @@ hkTrackerTypeLayout* hkTrackerLayoutCalculator::createClassLayout(const hkTracke
     hkMemoryTracker& tracker = hkMemoryTracker::getInstance();
     const hkMemoryTracker::TypeDefinition* def = tracker.findTypeDefinition(type->m_name);
     if (!def) {
-        if (!m_missingTypes.isValid(m_missingTypes.findKey((hkUlong)type))) {
+        if (!m_reportedType.isValid(m_reportedType.findKey((hkUlong)type))) {
             char buffer[256];
             hkOstream stream(buffer, 256, true);
             hkTrackerTypeTreeNode::dumpType(type, stream);
-            m_missingTypes.insert(hkContainerHeapAllocator::s_alloc, (hkUlong)type, 1);
+            m_reportedType.insert(hkContainerHeapAllocator::s_alloc, (hkUlong)type, 1);
         }
         return 0;
     }
@@ -728,7 +728,7 @@ hkTrackerTypeLayout* hkTrackerLayoutCalculator::createClassLayout(const hkTracke
 
     hkTrackerTypeLayout* layout = new hkTrackerTypeLayout(type, def->m_alignment, def->m_size);
     if (def->m_type == 2) {
-        layout->m_isBasic = 1;
+        layout->m_fullScan = 1;
         return layout;
     }
 
@@ -750,7 +750,7 @@ hkTrackerTypeLayout* hkTrackerLayoutCalculator::createClassLayout(const hkTracke
                 lm.m_type = mType;
                 lm.m_name = m.m_name;
                 lm.m_offset = (hkUint16)offset;
-                lm.m_dimension = m.m_dimension;
+                lm.m_size = m.m_memberSize;
                 lm.m_flags = flags;
             }
         }

@@ -37,18 +37,18 @@ struct BSPathingFaceTarget
 {
     BSPathingFaceTarget() throw()
         : eType(0)
-        , Direction(NiPoint3_INFINITY_POINT3)
+        , Point(NiPoint3_INFINITY_POINT3)
     {
         fAngle = 0.0f;
-        fMin = FLT_MAX;
-        fMax = FLT_MAX;
+        fAngleToleranceCCW = FLT_MAX;
+        fAngleToleranceCW = FLT_MAX;
     }
 
     uint32_t eType;     // 0x00
-    NiPoint3 Direction; // 0x04
+    NiPoint3 Point; // 0x04
     float fAngle;       // 0x10
-    float fMin;         // 0x14
-    float fMax;         // 0x18
+    float fAngleToleranceCCW;         // 0x14
+    float fAngleToleranceCW;         // 0x18
 };
 
 // src: RTTI

@@ -42,11 +42,11 @@ public:
     void* unkA0;
     void* unkA8;
     void* pStripList;
-    float startCapSize;      // B8
-    float endCapSize;        // BC
+    float fStartCapSize;      // B8
+    float fEndCapSize;        // BC
     uint32_t fPointAge;
-    uint16_t maxPointCount;  // C4
-    bool doZPrepass;         // C6
+    uint16_t usMaxPointCount;  // C4
+    bool bDoZPrePass;         // C6
 };
 
 bool NiPSysData_IsEqual(BSStripPSysData* data, BSStripPSysData* other);  // NiPSysData::IsEqual
@@ -58,8 +58,8 @@ bool IsEqual(BSStripPSysData* data, BSStripPSysData* pkObject)
     if (!NiPSysData_IsEqual(data, pkObject)) {
         return false;
     }
-    if (pkObject->maxPointCount != data->maxPointCount || pkObject->startCapSize != data->startCapSize ||
-        pkObject->endCapSize != data->endCapSize || pkObject->doZPrepass != data->doZPrepass) {
+    if (pkObject->usMaxPointCount != data->usMaxPointCount || pkObject->fStartCapSize != data->fStartCapSize ||
+        pkObject->fEndCapSize != data->fEndCapSize || pkObject->bDoZPrePass != data->bDoZPrePass) {
         return false;
     }
     return true;
@@ -91,15 +91,15 @@ class BSStripPSysData : public NiPSysData {
   public:
     struct StripPoint {
         // The second half keeps the four vertices before age clipping.
-        NiPoint3 position, vertices[8], direction, normals[3];
-        NiColorA color;
-        float size, radius, time;
+        NiPoint3 kPoint, vertices[8], kDir, normals[3];
+        NiColorA kColor;
+        float fSize, fRadii, fBirthTime;
     };
     struct StripData {
-        StripPoint *points;
-        int count, peakCount, capacity, first, end;
-        float stripAge, lastTime;
-        int Wrap(int index) const { return WrapIndex(index, capacity); }
+        StripPoint *pPointList;
+        int usPointCount, usHighestPointCount, usMaxPointCount, iFirstIndex, iLastIndex;
+        float fLastTime, fTimeOfLastNewSegment;
+        int Wrap(int index) const { return WrapIndex(index, usMaxPointCount); }
         static int WrapIndex(int index, int capacity) {
             int rem = index % capacity;
             return rem < 0 ? rem + capacity : rem;
@@ -116,39 +116,39 @@ class BSStripPSysData : public NiPSysData {
 void BSStripPSysData::UpdatePoints(unsigned short ausParticle, float afTime, NiPoint3 *apPositions,
                                    NiColorA *apColors) {
     StripData &strip = pStripList[ausParticle];
-    StripPoint *points = strip.points;
+    StripPoint *points = strip.pPointList;
     const NiParticleInfo &pkCurrentParticle = m_pkParticleInfo[ausParticle];
     if (pkCurrentParticle.m_fAge <= pkCurrentParticle.m_fLifeSpan) {
-        if ((afTime - strip.lastTime > 0.016666668f || strip.count < 2) && strip.count < usMaxPointCount - 1)
-            strip.lastTime = afTime;
+        if ((afTime - strip.fTimeOfLastNewSegment > 0.016666668f || strip.usPointCount < 2) && strip.usPointCount < usMaxPointCount - 1)
+            strip.fTimeOfLastNewSegment = afTime;
         else {
-            strip.end = strip.Wrap(strip.end - 1);
-            --strip.count;
+            strip.iLastIndex = strip.Wrap(strip.iLastIndex - 1);
+            --strip.usPointCount;
         }
         const NiPoint3 *pprevDir[3];
         pprevDir[0] = 0;
         pprevDir[1] = 0;
         pprevDir[2] = 0;
-        int last = strip.Wrap(strip.end - 1);
-        if (strip.count > 0) {
-            if (strip.count > 1) {
+        int last = strip.Wrap(strip.iLastIndex - 1);
+        if (strip.usPointCount > 0) {
+            if (strip.usPointCount > 1) {
                 const StripPoint &before = points[strip.Wrap(last - 1)];
-                pprevDir[0] = &before.direction;
+                pprevDir[0] = &before.kDir;
                 pprevDir[1] = &before.normals[0];
                 pprevDir[2] = &before.normals[1];
             }
 
-            PackParticleStripUtil_GetVerts(pprevDir, &points[last].position, &apPositions[ausParticle],
-                                           points[last].size * points[last].radius, points[last].vertices,
-                                           points[last].normals, points[last].direction);
+            PackParticleStripUtil_GetVerts(pprevDir, &points[last].kPoint, &apPositions[ausParticle],
+                                           points[last].fSize * points[last].fRadii, points[last].vertices,
+                                           points[last].normals, points[last].kDir);
             for (int i = 4; i < 8; ++i)
                 points[last].vertices[i] = points[last].vertices[i - 4];
         } else
-            pStripList[ausParticle].first = 0;
-        int index = strip.end;
-        if (strip.count > 0) {
+            pStripList[ausParticle].iFirstIndex = 0;
+        int index = strip.iLastIndex;
+        if (strip.usPointCount > 0) {
             const StripPoint &before = points[strip.Wrap(index - 1)];
-            pprevDir[0] = &before.direction;
+            pprevDir[0] = &before.kDir;
             pprevDir[1] = &before.normals[0];
             pprevDir[2] = &before.normals[1];
         } else {
@@ -157,41 +157,41 @@ void BSStripPSysData::UpdatePoints(unsigned short ausParticle, float afTime, NiP
             pprevDir[2] = 0;
         }
         StripPoint &p = points[index];
-        p.time = afTime;
-        p.position = apPositions[ausParticle];
-        p.size = m_pfSizes[ausParticle];
-        p.radius = m_pfRadii[ausParticle];
+        p.fBirthTime = afTime;
+        p.kPoint = apPositions[ausParticle];
+        p.fSize = m_pfSizes[ausParticle];
+        p.fRadii = m_pfRadii[ausParticle];
         if (apColors)
-            p.color = apColors[ausParticle];
-        StripPoint &current = strip.points[index];
-        PackParticleStripUtil_GetVerts(pprevDir, &current.position, 0, current.size * current.radius,
-                                       current.vertices, current.normals, current.direction);
-        ++strip.count;
-        strip.end = strip.Wrap(strip.end + 1);
-        if (strip.peakCount < strip.count)
-            ++strip.peakCount;
+            p.kColor = apColors[ausParticle];
+        StripPoint &current = strip.pPointList[index];
+        PackParticleStripUtil_GetVerts(pprevDir, &current.kPoint, 0, current.fSize * current.fRadii,
+                                       current.vertices, current.normals, current.kDir);
+        ++strip.usPointCount;
+        strip.iLastIndex = strip.Wrap(strip.iLastIndex + 1);
+        if (strip.usHighestPointCount < strip.usPointCount)
+            ++strip.usHighestPointCount;
     }
-    int i = strip.first;
-    while (i != strip.end) {
+    int i = strip.iFirstIndex;
+    while (i != strip.iLastIndex) {
 
         const float maxAge = fPointAge;
-        if (!(afTime - points[i].time > maxAge))
+        if (!(afTime - points[i].fBirthTime > maxAge))
             break;
-        const int capacity = strip.capacity;
-        if (strip.count < 2) {
-            strip.first = StripData::WrapIndex(strip.first + 1, capacity);
-            --strip.count;
-            i = strip.first;
+        const int capacity = strip.usMaxPointCount;
+        if (strip.usPointCount < 2) {
+            strip.iFirstIndex = StripData::WrapIndex(strip.iFirstIndex + 1, capacity);
+            --strip.usPointCount;
+            i = strip.iFirstIndex;
         } else {
             const int nextIndex = StripData::WrapIndex(i + 1, capacity);
-            const float nextTime = points[nextIndex].time;
+            const float nextTime = points[nextIndex].fBirthTime;
             if (afTime - nextTime > maxAge) {
-                strip.first = StripData::WrapIndex(strip.first + 1, capacity);
-                --strip.count;
-                i = strip.first;
+                strip.iFirstIndex = StripData::WrapIndex(strip.iFirstIndex + 1, capacity);
+                --strip.usPointCount;
+                i = strip.iFirstIndex;
             } else {
-                float interval = (nextTime - points[i].time);
-                float elapsed = (afTime - maxAge - points[i].time);
+                float interval = (nextTime - points[i].fBirthTime);
+                float elapsed = (afTime - maxAge - points[i].fBirthTime);
                 float t = elapsed / interval;
                 StripPoint &point = points[i];
                 const StripPoint &next = points[nextIndex];
@@ -258,11 +258,11 @@ struct NiPoint3 {
 };
 
 struct __declspec(align(16)) NiMatrix3 {
-    float entry[3][4];
+    float m_pEntry[3][4];
     NiPoint3 rotate(const NiPoint3 &p) const {
-        return NiPoint3(entry[0][0] * p.x + entry[1][0] * p.y + entry[2][0] * p.z,
-                        entry[0][1] * p.x + entry[1][1] * p.y + entry[2][1] * p.z,
-                        entry[0][2] * p.x + entry[1][2] * p.y + entry[2][2] * p.z);
+        return NiPoint3(m_pEntry[0][0] * p.x + m_pEntry[1][0] * p.y + m_pEntry[2][0] * p.z,
+                        m_pEntry[0][1] * p.x + m_pEntry[1][1] * p.y + m_pEntry[2][1] * p.z,
+                        m_pEntry[0][2] * p.x + m_pEntry[1][2] * p.y + m_pEntry[2][2] * p.z);
     }
 };
 

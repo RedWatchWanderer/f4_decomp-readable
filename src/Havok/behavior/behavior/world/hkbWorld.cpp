@@ -186,7 +186,7 @@ public:
     void removeCharacter(hkbCharacter* character, bool deactivate, bool deactivateBehavior);
 
 private:
-    char m_worldStateBeforeCharacters[0x10];
+    char m_sceneModifiers[0x10];
     hkArray<hkbCharacter*> m_characters;
     hkArray<hkbWorldListener*> m_listeners;
     char m_worldStateBeforeAttachmentManager[0xb0];
@@ -213,19 +213,19 @@ void hkbWorld::removeCharacter(hkbCharacter* character, bool deactivateCharacter
 struct ItemArray {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_sceneModifiers_m_data;
     uint64_t unk18;
-    void** items;
-    int count;
+    void** m_characters_m_data;
+    int m_characters_m_size;
 };
 
 void hkbCharacter_activate(void* item);
 
 void hkbWorld_activateAllCharacters(ItemArray* array)
 {
-    int count = array->count;
+    int count = array->m_characters_m_size;
     for (int i = 0; i < count; ++i) {
-        hkbCharacter_activate(array->items[i]);
+        hkbCharacter_activate(array->m_characters_m_data[i]);
     }
 }
 
@@ -235,48 +235,48 @@ void hkbCharacter_deactivate(void* item, int arg);
 struct Container {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_sceneModifiers_m_data;
     uint64_t unk18;
-    void** items;
-    int count;
+    void** m_characters_m_data;
+    int m_characters_m_size;
 };
 
 void hkbWorld_deactivateAllCharacters(Container* container)
 {
-    int64_t count = container->count;
+    int64_t count = container->m_characters_m_size;
     for (int64_t i = 0; i < count; ++i) {
-        hkbCharacter_deactivate(container->items[i], 0);
+        hkbCharacter_deactivate(container->m_characters_m_data[i], 0);
     }
 }
 
 // @f4 0x1418c2100  Havok/behavior/behavior/world/hkbWorld.cpp:271
 namespace ns_hkbWorld_addListener {
 class hkbWorldListener;
-struct PtrArray {
-    void** data;
-    uint32_t size;
-    uint32_t capacity;
+struct hkArray_hkbWorldListener_ptr {
+    void** m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkbWorld {
     uint8_t unk00[0x30];
-    PtrArray array;
+    hkArray_hkbWorldListener_ptr array;
     void addListener(hkbWorldListener* value);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lockBase, PtrArray* array, uint32_t allocatorTag);
+void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkbWorldListener_ptr* array, uint32_t allocatorTag);
 
 void hkbWorld::addListener(hkbWorldListener* listener)
 {
-    PtrArray* array = &this->array;
+    hkArray_hkbWorldListener_ptr* array = &this->array;
 
-    if (array->size == (array->capacity & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
 
-    array->data[(int64_t)(int32_t)array->size] = listener;
-    array->size++;
+    array->m_data[(int64_t)(int32_t)array->m_size] = listener;
+    array->m_size++;
 }
 }   // namespace ns_hkbWorld_addListener
 
@@ -441,14 +441,14 @@ public:
     hkbPhysicsInterface *m_physicsInterface;
     StepWorkingData *m_workingData;
     char m_pad2[0x12c - 0x108];
-    hkReal m_deltaTime;
+    hkReal m_previousTimestep;
     hkUint8 m_simulationState;
 };
 
 // src: PC_PDB_2019 0x1418c22b0
 void hkbWorld::stepSingleThreaded(hkReal deltaTime) {
     if (m_simulationState != hkbWorldEnums_SimulationState::SIMULATION_STATE_PAUSE && m_simulationState != hkbWorldEnums_SimulationState::SIMULATION_STATE_STOP) {
-        m_deltaTime = deltaTime;
+        m_previousTimestep = deltaTime;
         hkMonitorStream::getInstance().timer("TtstepSt");
         allocateWorkingData(deltaTime);
         updateAllCharacters(deltaTime);
@@ -864,82 +864,82 @@ struct Owner
 {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_nearbyCharacters_m_data;
     void* unk18;
-    void* unk20;
+    void* m_userData;
     void* unk28;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-    void* unk48;
-    void* unk50;
-    void* unk58;
-    void* unk60;
-    void* unk68;
-    void* unk70;
-    void* unk78;
-    SubObject* unk80;
+    void* m_generatorOutput;
+    void* m_name;
+    void* m_ragdollDriver;
+    void* m_ragdollInterface;
+    void* m_characterControllerDriver;
+    void* m_footIkDriver;
+    void* m_handIkDriver;
+    void* m_dockingDriver;
+    void* m_aiControlDriver;
+    void* m_setup;
+    SubObject* m_behaviorGraph;
 };
 
 struct SubObject
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_userData;
+    uint64_t m_name;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t m_nodeInfo;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    uint64_t unk78;
+    uint64_t m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
-    uint64_t unk90;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unk98;
-    uint64_t unka0;
-    uint64_t unka8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unkb0;
-    uint64_t unkb8;
-    uint64_t unkc0;
-    uint64_t unkc8;
-    uint64_t unkd0;
-    uint64_t unkd8;
-    uint64_t unke0;
-    uint64_t unke8;
-    uint64_t unkf0;
-    uint64_t unkf8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator;
+    uint64_t m_data;
+    uint64_t m_template;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
+    uint64_t m_globalTransitionData;
+    uint64_t m_eventIdMap;
+    uint64_t m_attributeIdMap;
+    uint64_t m_variableIdMap;
+    uint64_t m_characterPropertyIdMap;
+    uint64_t m_variableValueSet;
+    uint64_t m_nodeTemplateToCloneMap;
+    uint64_t m_stateListenerTemplateToCloneMap;
+    uint64_t m_recentlyCreatedClones_m_data;
     uint64_t unk130;
-    uint64_t unk138;
+    uint64_t m_nodePartitionInfo;
     uint64_t unk140;
-    uint64_t unk148;
+    uint64_t m_intermediateOutputSizes_m_data;
     uint64_t unk150;
-    uint64_t unk158;
+    uint64_t m_jobs_m_data;
     uint64_t unk160;
-    uint64_t unk168;
+    uint64_t m_allPartitionMemory_m_data;
     uint64_t unk170;
-    uint64_t unk178;
+    uint64_t m_internalToRootVariableIdMap_m_data;
     uint64_t unk180;
-    uint64_t unk188;
+    uint64_t m_internalToCharacterCharacterPropertyIdMap_m_data;
     uint64_t unk190;
-    uint64_t unk198;
+    uint64_t m_internalToRootAttributeIdMap_m_data;
     uint64_t unk1a0;
     uint8_t unk1a8;
     uint8_t unk1a9;
-    uint8_t unk1aa;
-    uint8_t enabled;
+    uint8_t m_isActive;
+    uint8_t m_isLinked;
 };
 
 void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(Owner* owner);
@@ -947,8 +947,8 @@ void hkbBehaviorLinkingUtils_removeAnnotationTriggers(SubObject* sub);
 
 void hkbWorld_unlink(void* unused, Owner* owner)
 {
-    SubObject* sub = owner->unk80;
-    if (sub != 0 && sub->enabled != 0)
+    SubObject* sub = owner->m_behaviorGraph;
+    if (sub != 0 && sub->m_isLinked != 0)
     {
         hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(owner);
         hkbBehaviorLinkingUtils_removeAnnotationTriggers(sub);
@@ -962,7 +962,7 @@ struct hkbWorld;
 struct hkbWorld
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_eventLinker_m_nameToIdMap[0x18]; // +0x50
     void getEventId(void* apArg2);
 };
 
@@ -970,7 +970,7 @@ void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, __int
 
 void hkbWorld::getEventId(void* name)
 {
-    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m50, name, -1);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(m_eventLinker_m_nameToIdMap, name, -1);
 }
 }   // namespace ns_hkbWorld_getEventId
 
@@ -1077,15 +1077,15 @@ extern void hkbContext_dtor(void *self);
 struct GenerateWorkingData {
   char state[0x60];
 };
-struct OutputEntry {
-  void *m_data;
-  hkBool m_owned;
+struct hkbGeneratorOutput {
+  void *m_tracks;
+  hkBool m_deleteTracks;
   char pad[7];
 };
 class hkbWorld {
   struct StepWorkingData {
     hkbContext *m_contexts;
-    OutputEntry *m_outputs;
+    hkbGeneratorOutput *m_generatorOutputs;
     GenerateWorkingData *m_generateWorkingData;
     int m_numCharacters;
     float m_deltaTime;
@@ -1109,15 +1109,15 @@ void hkbWorld::deallocateWorkingData() {
     GenerateWorkingData *dataArray = m_workingData->m_generateWorkingData;
     hkMemoryRouter::getInstance().heap().blockFree(dataArray, numData * (int)sizeof(GenerateWorkingData));
     for (int i = 0; i < m_workingData->m_numCharacters; ++i) {
-      const OutputEntry &entry = m_workingData->m_outputs[i];
-      if (entry.m_owned) {
-        void *p = entry.m_data;
+      const hkbGeneratorOutput &entry = m_workingData->m_generatorOutputs[i];
+      if (entry.m_deleteTracks) {
+        void *p = entry.m_tracks;
         hkMemoryRouter::easyFree(hkMemoryRouter::getInstance().heap(), p);
       }
     }
     const int numOut = m_workingData->m_numCharacters;
-    OutputEntry *outArray = m_workingData->m_outputs;
-    hkMemoryRouter::getInstance().heap().blockFree(outArray, numOut * (int)sizeof(OutputEntry));
+    hkbGeneratorOutput *outArray = m_workingData->m_generatorOutputs;
+    hkMemoryRouter::getInstance().heap().blockFree(outArray, numOut * (int)sizeof(hkbGeneratorOutput));
     for (int i = 0; i < m_workingData->m_numCharacters; ++i) {
       hkbContext_dtor(&m_workingData->m_contexts[i]);
     }
@@ -1138,7 +1138,7 @@ class hkbWorld;
 struct hkbContext;
 extern void hkbWorld_updateCharacter(float deltaTime, const hkbContext& context, hkbCharacter& character, hkbWorld* world);
 struct hkbContext { hkbCharacter* m_character; char pad[0x58]; };
-struct StepWorkingData { hkbContext* m_contexts; void* a; void* b; int m_numCharacters; float m_deltaTime; };
+struct StepWorkingData { hkbContext* m_contexts; void* m_generatorOutputs; void* m_generateWorkingData; int m_numCharacters; float m_deltaTime; };
 class hkbWorld {
 public:
     void updateAllCharacters(float deltaTime);
@@ -1666,23 +1666,23 @@ namespace ns_hkDeallocateStack_hkbCharacter {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkbCharacter(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -1696,23 +1696,23 @@ namespace ns_hkDeallocateStack_hkbSceneModifier {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct StackAlloc {
+struct hkLifoAllocator {
     uint64_t f0[2];
-    int maxSize;
+    int m_slabSize;
     int f14;
-    char* cur;
-    char* end;
-    void* base;
+    char* m_cur;
+    char* m_end;
+    void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(StackAlloc* self, void* ptr, int size);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* ptr, int size);
 
 void hkDeallocateStack_hkbSceneModifier(void* ptr, int n) {
     int sz = (n * 8 + 0x7f) & ~0x7f;
-    StackAlloc* s = reinterpret_cast<StackAlloc*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* s = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (sz + 0xf) & ~0xf;
-    if (sz <= s->maxSize && (static_cast<char*>(ptr) + aligned) == s->cur && s->base != ptr) {
-        s->cur = static_cast<char*>(ptr);
+    if (sz <= s->m_slabSize && (static_cast<char*>(ptr) + aligned) == s->m_cur && s->m_firstNonLifoEnd != ptr) {
+        s->m_cur = static_cast<char*>(ptr);
         return;
     }
     hkLifoAllocator_slowBlockFree(s, ptr, aligned);
@@ -1730,9 +1730,9 @@ namespace hkbSceneCharacters {
 
 struct SceneCharacterInfo
 {
-    long long m_a;
-    long long m_b;
-    long long m_c;
+    long long m_character;
+    long long m_generatorOutput;
+    long long m_context;
 };
 
 }
@@ -1829,11 +1829,11 @@ public:
     void* allocate(int byteCount)
     {
         int rounded = (byteCount + 0x7f) & ~0x7f;
-        char* block = m_current;
+        char* block = m_cur;
         char* next = block + rounded;
-        if (rounded <= m_slabSize && next <= m_slabEnd)
+        if (rounded <= m_slabSize && next <= m_end)
         {
-            m_current = next;
+            m_cur = next;
             return block;
         }
         return allocateFromNewSlab(rounded);
@@ -1846,8 +1846,8 @@ private:
     unsigned char m_reserved[0x10];
     int m_slabSize;
     unsigned char m_reserved2[4];
-    char* m_current;
-    char* m_slabEnd;
+    char* m_cur;
+    char* m_end;
 };
 
 template<class T>
@@ -1900,7 +1900,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  s
 struct hkLocalPointerMap {
     char pad[0x10];
     void* m_storage;
-    int m_sizeInBytes;
+    int m_numData;
 
     void* init(void* buf, int bytes);   // src: reasoned
     hkLocalPointerMap* hkLocalPointerMap_hkbCharacter_int_hkContainerHeapAllocator_ctor(int numKeys);
@@ -1911,10 +1911,10 @@ void hkMapBase_init_uint64(void* self, void* buf, int bytes);
 hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_hkbCharacter_int_hkContainerHeapAllocator_ctor(int numKeys)
 {
     int bytes = hkMapBase_getSizeInBytesFor(numKeys);
-    m_sizeInBytes = bytes;
+    m_numData = bytes;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     m_storage = stack->fastBlockAlloc(bytes);
-    hkMapBase_init_uint64(this, m_storage, m_sizeInBytes);
+    hkMapBase_init_uint64(this, m_storage, m_numData);
     return this;
 }
 }   // namespace ns_hkLocalPointerMap_hkbCharacter_int_hkContainerHeapAllocator_ctor
@@ -1948,7 +1948,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  s
 struct hkLocalPointerMap {
     char pad[0x10];
     void* m_storage;
-    int m_sizeInBytes;
+    int m_numData;
 
     void* init(void* buf, int bytes);   // src: reasoned
     hkLocalPointerMap* hkLocalPointerMap_ctor(int numKeys);
@@ -1959,10 +1959,10 @@ void hkMapBase_init_uint64(void* self, void* buf, int bytes);
 hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_ctor(int numKeys)
 {
     int bytes = hkMapBase_getSizeInBytesFor(numKeys);
-    m_sizeInBytes = bytes;
+    m_numData = bytes;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     m_storage = stack->fastBlockAlloc(bytes);
-    hkMapBase_init_uint64(this, m_storage, m_sizeInBytes);
+    hkMapBase_init_uint64(this, m_storage, m_numData);
     return this;
 }
 }   // namespace ns_hkLocalPointerMap_ctor_hkbCharacter
@@ -1976,7 +1976,7 @@ struct hkbSharedEventQueue
     void* m_queue_m_data; // +0x0
     int m_queue_m_size; // +0x8
     unsigned int m_queue_m_capacityAndFlags; // +0xc
-    unsigned char m10; // +0x10
+    unsigned char m_criticalSection[0x28]; // +0x10
 };
 
 void hkCriticalSection_ctor(void*, int);
@@ -1986,7 +1986,7 @@ void* hkbSharedEventQueue_ctor(hkbSharedEventQueue* apArg1)
     apArg1->m_queue_m_capacityAndFlags = 0x80000000;
     apArg1->m_queue_m_data = 0;
     apArg1->m_queue_m_size = 0;
-    hkCriticalSection_ctor(&apArg1->m10, 0);
+    hkCriticalSection_ctor(apArg1->m_criticalSection, 0);
     return apArg1;
 }
 }   // namespace ns_hkbSharedEventQueue_ctor
@@ -2177,40 +2177,40 @@ namespace ns_hkLocalBuffer_hkbSceneModifier_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern int hkMemoryRouter_s_memoryRouter;
 
-class Buffer;
+class hkLocalBuffer_hkbSceneModifier_ptr;
 
 class hkLifoAllocator {
 public:
     char m_pad[0x10];
-    int m_maxSize;
-    char* m_current;
+    int m_slabSize;
+    char* m_cur;
     char* m_end;
-    char* m_field28;
+    char* m_firstNonLifoEnd;
 
 protected:
     void slowBlockFree(void* ptr, int size);
 
-    friend void hkLocalBuffer_hkbSceneModifier_dtor(Buffer* self);
+    friend void hkLocalBuffer_hkbSceneModifier_dtor(hkLocalBuffer_hkbSceneModifier_ptr* self);
 };
 
-class Buffer {
+class hkLocalBuffer_hkbSceneModifier_ptr {
 public:
     void* m_data;
     int m_size;
 };
 
-void hkLocalBuffer_hkbSceneModifier_dtor(Buffer* self) {
+void hkLocalBuffer_hkbSceneModifier_dtor(hkLocalBuffer_hkbSceneModifier_ptr* self) {
     int count = self->m_size;
     char* data = static_cast<char*>(self->m_data);
     int size = (count * static_cast<int>(sizeof(void*)) + 0x7f) & ~0x7f;
     hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (size + 0xf) & ~0xf;
-    if (size > allocator->m_maxSize || data + aligned != allocator->m_current ||
-        allocator->m_field28 == data) {
+    if (size > allocator->m_slabSize || data + aligned != allocator->m_cur ||
+        allocator->m_firstNonLifoEnd == data) {
         allocator->slowBlockFree(data, aligned);
         return;
     }
-    allocator->m_current = data;
+    allocator->m_cur = data;
 }
 }   // namespace ns_hkLocalBuffer_hkbSceneModifier_dtor
 
@@ -2220,7 +2220,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-struct hkLifoAllocatorState {
+struct hkLifoAllocator {
     void* vtable;
     void* m_impl;
     int m_slabSize;
@@ -2229,7 +2229,7 @@ struct hkLifoAllocatorState {
     void* m_firstNonLifoEnd;
 };
 
-extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocatorState* allocator, void* p, int numBytes);
+extern "C" void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* p, int numBytes);
 
 namespace hkbSceneCharacters
 {
@@ -2256,7 +2256,7 @@ hkLocalBuffer<hkbSceneCharacters::SceneCharacterInfo>::~hkLocalBuffer()
     int scaledCount = count + count * 2;
     int numBytes = scaledCount * 8 + 127;
     numBytes &= 0xffffff80;
-    hkLifoAllocatorState* allocator = static_cast<hkLifoAllocatorState*>(TlsGetValue(tlsIndex));
+    hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(tlsIndex));
     int alignedBytes = (numBytes + 15) & 0xfffffff0;
     if (numBytes <= allocator->m_slabSize &&
         reinterpret_cast<char*>(data) + alignedBytes == allocator->m_cur &&
@@ -2277,25 +2277,25 @@ extern "C" void hkMapBase_dtor_uint64(void* self);
 extern "C" void* (__stdcall *imp_TlsGetValue)(unsigned long idx);
 extern "C" unsigned int hkMemoryRouter_s_memoryRouter;
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
-struct TlsArena { char pad[0x10]; int limit; char pad2[0x4]; void* end; char pad3[0x8]; void* cur; };
+struct hkLifoAllocator { char pad[0x10]; int m_slabSize; char pad2[0x4]; void* m_cur; char pad3[0x8]; void* m_firstNonLifoEnd; };
 class hkbCharacter;
 struct hkContainerHeapAllocator {};
 template<class T, class I, class A> struct hkLocalPointerMap {
     void* reserved0;
     void* reserved1;
-    void* data;
-    int size;
+    void* m_data;
+    int m_numData;
     ~hkLocalPointerMap();
 };
 typedef hkLocalPointerMap<const hkbCharacter*, int, hkContainerHeapAllocator> Map;
 Map::~hkLocalPointerMap() {
     hkMapBase_clearAndDeallocate_uint64(this, hkContainerHeapAllocator_s_alloc);
-    int n = ((int)size + 0x7f) & 0xffffff80;
-    void* p = data;
-    TlsArena* a = (TlsArena*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int n = ((int)m_numData + 0x7f) & 0xffffff80;
+    void* p = m_data;
+    hkLifoAllocator* a = (hkLifoAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int rounded = (n + 0xf) & 0xfffffff0;
-    if (n <= a->limit && (char*)p + rounded == a->end && a->cur != p) {
-        a->end = p;
+    if (n <= a->m_slabSize && (char*)p + rounded == a->m_cur && a->m_firstNonLifoEnd != p) {
+        a->m_cur = p;
     } else {
         hkLifoAllocator_slowBlockFree(a, p, rounded);
     }
@@ -2313,26 +2313,26 @@ extern "C" void hkMapBase_dtor_uint64(void* self);
 extern "C" void* (__stdcall *imp_TlsGetValue)(unsigned long idx);
 extern "C" unsigned int hkMemoryRouter_s_memoryRouter;
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
-struct TlsArena { char pad[0x10]; int limit; char pad2[0x4]; void* end; char pad3[0x8]; void* cur; };
+struct hkLifoAllocator { char pad[0x10]; int m_slabSize; char pad2[0x4]; void* m_cur; char pad3[0x8]; void* m_firstNonLifoEnd; };
 class hkbCharacter;
 class hkbEventQueue;
 struct hkContainerHeapAllocator {};
 template<class T, class I, class A> struct hkLocalPointerMap {
     void* reserved0;
     void* reserved1;
-    void* data;
-    int size;
+    void* m_data;
+    int m_numData;
     ~hkLocalPointerMap();
 };
 typedef hkLocalPointerMap<const hkbCharacter*, hkbEventQueue*, hkContainerHeapAllocator> Map;
 Map::~hkLocalPointerMap() {
     hkMapBase_clearAndDeallocate_uint64(this, hkContainerHeapAllocator_s_alloc);
-    int n = ((int)size + 0x7f) & 0xffffff80;
-    void* p = data;
-    TlsArena* a = (TlsArena*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int n = ((int)m_numData + 0x7f) & 0xffffff80;
+    void* p = m_data;
+    hkLifoAllocator* a = (hkLifoAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int rounded = (n + 0xf) & 0xfffffff0;
-    if (n <= a->limit && (char*)p + rounded == a->end && a->cur != p) {
-        a->end = p;
+    if (n <= a->m_slabSize && (char*)p + rounded == a->m_cur && a->m_firstNonLifoEnd != p) {
+        a->m_cur = p;
     } else {
         hkLifoAllocator_slowBlockFree(a, p, rounded);
     }
@@ -2504,12 +2504,12 @@ struct hkbSharedEventQueue {
     void* m_queue_m_data;
     uint32_t m_queue_m_size;
     int32_t m_queue_m_capacityAndFlags;
-    CRITICAL_SECTION criticalSection;
+    CRITICAL_SECTION m_criticalSection;
 };
 
 void hkbSharedEventQueue_dtor(hkbSharedEventQueue* buffer)
 {
-    imp_DeleteCriticalSection(&buffer->criticalSection);
+    imp_DeleteCriticalSection(&buffer->m_criticalSection);
 
     int32_t count = buffer->m_queue_m_capacityAndFlags;
     buffer->m_queue_m_size = 0;
@@ -3251,7 +3251,7 @@ struct hkbSharedEventQueue
     void* m_queue_m_data; // +0x0
     int m_queue_m_size; // +0x8
     int m_queue_m_capacityAndFlags; // +0xc
-    unsigned char m10; // +0x10
+    unsigned char m_criticalSection[0x28]; // +0x10
 };
 
 struct hkMemoryAllocator
@@ -3283,7 +3283,7 @@ extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
 void* hkbSharedEventQueue_scalar_deleting_dtor(hkbSharedEventQueue* apArg1, int apArg2)
 {
-    DeleteCriticalSection(&apArg1->m10, apArg2);
+    DeleteCriticalSection(apArg1->m_criticalSection, apArg2);
     int value2 = apArg1->m_queue_m_capacityAndFlags;
     apArg1->m_queue_m_size = 0;
     if (value2 >= 0)
@@ -3389,23 +3389,23 @@ void hkArrayBase_hkbWorldListener_clearAndDeallocate(ValueBuffer* buffer, hkMemo
 // @f4 0x1418c5f90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate {
 
-struct Buffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+struct hkArrayBase_hkbSharedEventQueue_QueueEntry {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* alloc)
+void hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate(hkArrayBase_hkbSharedEventQueue_QueueEntry* buffer, hkMemoryAllocator* alloc)
 {
-    buffer->field08 = 0;
-    int32_t count = buffer->count;
+    buffer->m_size = 0;
+    int32_t count = buffer->m_capacityAndFlags;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    int32_t* countSlot = &buffer->count;
-    void** dataSlot = &buffer->data;
+    int32_t* countSlot = &buffer->m_capacityAndFlags;
+    void** dataSlot = &buffer->m_data;
     *countSlot = static_cast<int32_t>(0x80000000u);
     *dataSlot = 0;
 }

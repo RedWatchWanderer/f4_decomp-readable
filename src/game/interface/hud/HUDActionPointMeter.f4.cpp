@@ -253,7 +253,7 @@ class BSFixedString {
 public:
     // src: PC_PDB_2019 (bound name)
     BSFixedString& operator=(const char* text);
-    const char* data;
+    const char* pData;
 };
 
 class ActorValueInfo;
@@ -369,15 +369,15 @@ namespace ns_HUDActionPointMeter_ProcessHUDMessage {
 namespace Scaleform { namespace GFx {
 class Value { public:
     class ObjectInterface { public: void ObjectRelease(Value*,void*); bool PushBack(void*,const Value&); };
-    ObjectInterface* interface; unsigned type; union { void* object; double number; }; size_t auxiliary;
-    Value():interface(0),type(0){} Value(double n):interface(0),type(5),number(n){}
-    ~Value(){ if (static_cast<unsigned char>(type>>6)&1) interface->ObjectRelease(this,object); }
-    bool PushBack(const Value& v){ return interface->PushBack(object,v); }
+    ObjectInterface* pObjectInterface; unsigned Type; union { void* object; double number; }; size_t DataAux;
+    Value():pObjectInterface(0),Type(0){} Value(double n):pObjectInterface(0),Type(5),number(n){}
+    ~Value(){ if (static_cast<unsigned char>(Type>>6)&1) pObjectInterface->ObjectRelease(this,object); }
+    bool PushBack(const Value& v){ return pObjectInterface->PushBack(object,v); }
 };
 class Movie { public: void CreateArray(Value*); };
 } }
 class BSGFxObject { public: Scaleform::GFx::Movie& GetParentMovie(); bool Invoke(const char*,Scaleform::GFx::Value*,const Scaleform::GFx::Value*,unsigned); };
-class HUDDataBase { public: char baseData[32]; unsigned type; };
+class HUDDataBase { public: char baseData[32]; unsigned eClassType; };
 class SegmentData : public HUDDataBase { public: unsigned alignStorage; unsigned flags; union { const float* heap; float small[16]; }; unsigned count;
     const float* data() const { return (flags & 0x80000000u) ? small : heap; }
     const float* begin() const { if(!count) return 0; return data(); } const float* end() const { if(!count) return 0; return data()+count; }
@@ -387,7 +387,7 @@ class HUDActionPointMeter : public HUDActorValueMeterBase { virtual bool Process
 // src: PC_PDB_2019 0x140a037a0
 bool HUDActionPointMeter::ProcessHUDMessage(const HUDDataBase& arHUDDataBase) {
     bool handled=HUDActorValueMeterBase::ProcessHUDMessage(arHUDDataBase);
-    if(!handled && arHUDDataBase.type==2) {
+    if(!handled && arHUDDataBase.eClassType==2) {
         Scaleform::GFx::Value gfxsegmentArray;
         display.GetParentMovie().CreateArray(&gfxsegmentArray);
         const SegmentData& segments=static_cast<const SegmentData&>(arHUDDataBase);

@@ -20,7 +20,7 @@ public:
         short m_capacity;
         short m_numData;
         short m_dataOffset;
-        short m_elementSize;
+        short m_elementSizeBytes;
         float m_onFraction;
         unsigned char m_flags;
         unsigned char m_type;
@@ -47,7 +47,7 @@ public:
     }
 
     Tracks* m_tracks;
-    bool m_ownsTracks;
+    bool m_deleteTracks;
 };
 
 static_assert(sizeof(hkbGeneratorOutput) == 0x10, "Generator output size");
@@ -145,9 +145,9 @@ class Dummy;
 
 struct RealIntMapStorage
 {
-    void* m_table;
-    int m_numElements;
-    int m_fieldC;
+    void* m_map_m_map_m_elem;
+    int m_map_m_map_m_numElems;
+    int m_map_m_map_m_hashMod;
 };
 
 extern "C" {
@@ -171,5 +171,5 @@ bool hkbRealToIntMap::hasKey(float key)
 {
     FloatBits u;
     u.f = key;
-    return (int)(__int64)hkMapBase_findKey_uint64(&m_map, u.i) <= m_map.m_fieldC;
+    return (int)(__int64)hkMapBase_findKey_uint64(&m_map, u.i) <= m_map.m_map_m_map_m_hashMod;
 }

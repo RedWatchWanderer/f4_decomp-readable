@@ -74,7 +74,7 @@ struct NiNode
 {
     virtual ~NiNode();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct ModelEntry
@@ -123,7 +123,7 @@ BackgroundScreenModel::~BackgroundScreenModel()
     NiNode* node = spNode;
     if (node != nullptr)
     {
-        uint32_t newRefCount = _InterlockedDecrement(&node->refCount);
+        uint32_t newRefCount = _InterlockedDecrement(&node->m_uiRefCount);
         if (newRefCount == 0)
             node->DeleteThis();
     }
@@ -181,13 +181,13 @@ struct NiNode
     }
 };
 
-struct ViewOwner
+struct BSResource_Entry
 {
     const void* vtable;
     void* owner;
-    uintptr_t viewFlags;
-    void* viewData;
-    NiNode* view;
+    uintptr_t pStream;
+    void* pNext;
+    NiNode* Data;
 };
 
 struct InterfaceManager;
@@ -200,8 +200,8 @@ void Interface3D_Renderer_Enable(InterfaceState* state, bool updateCurrent);
 struct BackgroundScreenModel
 {
     const void* vtable;
-    ViewOwner* primary;
-    ViewOwner* secondary;
+    BSResource_Entry* hModel;
+    BSResource_Entry* hModelTranslucent;
     NiNode* spNode;
     bool bShowing;
 
@@ -212,8 +212,8 @@ void BackgroundScreenModel::BackgroundScreenModel_Show(bool Translucent, bool Fo
 {
     if (!bShowing || ForceReset)
     {
-        secondary->view->SetEnabled(!Translucent);
-        primary->view->SetEnabled(Translucent);
+        hModelTranslucent->Data->SetEnabled(!Translucent);
+        hModel->Data->SetEnabled(Translucent);
         Interface3D_Renderer_Enable(Interface3D_Renderer_GetByName(InterfaceStrings_QBackgroundScreenModel()), false);
         bShowing = true;
     }
@@ -246,12 +246,12 @@ void BackgroundScreenModel::Hide()
 // @f4 0x1409e5be0  game/interface/BackgroundScreenModel.cpp:118
 struct Refd {
     void** vtable;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 struct Target {
     void** vtable;
-    uint32_t unk008;
+    uint32_t m_uiRefCount;
     uint32_t unk00c;
     uint32_t unk010;
     uint32_t unk014;
@@ -273,10 +273,10 @@ struct Target {
     uint32_t unk054;
     uint32_t unk058;
     uint32_t unk05c;
-    uint32_t unk060;
-    uint32_t unk064;
-    uint32_t unk068;
-    uint32_t unk06c;
+    uint32_t m_kLocal_m_Translate_x;
+    uint32_t m_kLocal_m_Translate_y;
+    uint32_t m_kLocal_m_Translate_z;
+    uint32_t m_kLocal_m_fScale;
     uint32_t unk070;
     uint32_t unk074;
     uint32_t unk078;
@@ -289,13 +289,13 @@ struct Target {
     uint32_t unk094;
     uint32_t unk098;
     uint32_t unk09c;
-    uint32_t unk0a0;
-    uint32_t unk0a4;
-    uint32_t unk0a8;
-    uint32_t unk0ac;
-    uint32_t unk0b0;
-    uint32_t unk0b4;
-    uint32_t unk0b8;
+    uint32_t m_kWorld_m_Translate_x;
+    uint32_t m_kWorld_m_Translate_y;
+    uint32_t m_kWorld_m_Translate_z;
+    uint32_t m_kWorld_m_fScale;
+    uint32_t m_kWorldBound_m_kCenter_x;
+    uint32_t m_kWorldBound_m_kCenter_y;
+    uint32_t m_kWorldBound_m_kCenter_z;
     uint32_t unk0bc;
     uint32_t unk0c0;
     uint32_t unk0c4;
@@ -309,39 +309,39 @@ struct Target {
     uint32_t unk0e4;
     uint32_t unk0e8;
     uint32_t unk0ec;
-    uint32_t unk0f0;
-    uint32_t unk0f4;
-    uint32_t unk0f8;
-    uint32_t unk0fc;
+    uint32_t m_kPreviousWorld_m_Translate_x;
+    uint32_t m_kPreviousWorld_m_Translate_y;
+    uint32_t m_kPreviousWorld_m_Translate_z;
+    uint32_t m_kPreviousWorld_m_fScale;
     uint32_t unk100;
     uint32_t unk104;
     uint32_t unk108;
     uint32_t unk10c;
     uint32_t unk110;
     uint32_t unk114;
-    uint32_t unk118;
+    uint32_t fFadeAmount;
     uint32_t unk11c;
     uint32_t unk120;
     uint32_t unk124;
     uint32_t unk128;
     uint32_t unk12c;
     uint32_t unk130;
-    uint16_t level;
+    uint16_t m_kChildren_m_usESize;
 };
 
 struct Request {
-    Request() : unk08(0), unk10(0), unk18(0), value(0.0f) {}
-    float value;
-    void* unk08;
+    Request() : pCamera(0), unk10(0), FadeNodeDepth(0), fTime(0.0f) {}
+    float fTime;
+    void* pCamera;
     void* unk10;
-    int32_t unk18;
+    int32_t FadeNodeDepth;
 };
 
 struct Owner {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    Target* target;
+    uint64_t hModel;
+    uint64_t hModelTranslucent;
+    Target* spNode;
 };
 
 void ProcessForwardableRequest(void* target, void* request);
@@ -350,16 +350,16 @@ void BackgroundScreenModel_SetAttachedArtObject(Owner* owner, Refd* arg)
 {
     Refd* held = arg;
     arg = 0;
-    Target* t = owner->target;
-    if (t->level > 2)
+    Target* t = owner->spNode;
+    if (t->m_kChildren_m_usESize > 2)
         ((void (*)(Target*, int, Refd**))t->vtable[62])(t, 2, &arg);
     if (held)
-        ((void (*)(Target*, Refd*, bool))owner->target->vtable[58])(owner->target, held, true);
+        ((void (*)(Target*, Refd*, bool))owner->spNode->vtable[58])(owner->spNode, held, true);
     Request req;
-    ProcessForwardableRequest(owner->target, &req);
+    ProcessForwardableRequest(owner->spNode, &req);
     if (arg) {
         Refd* p = arg;
-        uint32_t n = _InterlockedDecrement((long*)&p->refCount);
+        uint32_t n = _InterlockedDecrement((long*)&p->m_uiRefCount);
         if (n == 0)
             ((void (*)(Refd*))p->vtable[1])(p);
     }

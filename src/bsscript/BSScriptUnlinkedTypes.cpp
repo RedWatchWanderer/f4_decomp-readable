@@ -39,17 +39,17 @@ void MemoryManager_AutoScrapBuffer_ctor_uint64(void* array, uint64_t count, uint
 
 struct InstructionStream
 {
-    void* scrapHeap;
-    uint32_t count;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
-    void* unk18;
-    void* begin;
-    void* end;
-    uint64_t unk30;
-    uint64_t unk38;
-    void* unk40;
+    void* pScrapHeap;
+    uint32_t uiNumInstructions;
+    uint32_t uiNumArguments;
+    uint32_t uiLocalVarBitCount;
+    uint32_t uiMemberVarBitCount;
+    void* ScrapBuffer;
+    void* pBaseIntruction;
+    void* pCurrentInstruction;
+    uint64_t pHead;
+    uint64_t pCurrent;
+    void* ppTail;
 };
 
 InstructionStream* BSScript_UnlinkedTypes_InstructionStream_ctor_uint(InstructionStream* container, uint32_t auiNumInstructions)
@@ -59,20 +59,20 @@ InstructionStream* BSScript_UnlinkedTypes_InstructionStream_ctor_uint(Instructio
 
     void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
 
-    container->scrapHeap = heap;
-    container->count = auiNumInstructions;
-    container->unk0c = 0;
-    container->unk10 = 0;
-    container->unk14 = 0;
+    container->pScrapHeap = heap;
+    container->uiNumInstructions = auiNumInstructions;
+    container->uiNumArguments = 0;
+    container->uiLocalVarBitCount = 0;
+    container->uiMemberVarBitCount = 0;
 
-    MemoryManager_AutoScrapBuffer_ctor_uint64(&container->unk18, (uint64_t)auiNumInstructions * 12, 8);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&container->ScrapBuffer, (uint64_t)auiNumInstructions * 12, 8);
 
-    void* data = container->unk18;
-    container->begin = data;
-    container->end = data;
-    container->unk38 = 0;
-    container->unk30 = 0;
-    container->unk40 = &container->unk30;
+    void* data = container->ScrapBuffer;
+    container->pBaseIntruction = data;
+    container->pCurrentInstruction = data;
+    container->pCurrent = 0;
+    container->pHead = 0;
+    container->ppTail = &container->pHead;
 
     return container;
 }
@@ -100,8 +100,8 @@ struct SourceArray
 
 struct Node
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pHead;
+    uint64_t pCurrent;
 };
 
 struct InstructionStream
@@ -148,8 +148,8 @@ InstructionStream* BSScript_UnlinkedTypes_InstructionStream_ctor_BSTArray(Instru
     InstructionInfo* buffer = result->buffer;
     result->begin = buffer;
     result->current = buffer;
-    result->node.unk00 = 0;
-    result->node.unk08 = 0;
+    result->node.pHead = 0;
+    result->node.pCurrent = 0;
     result->head = &result->node;
 
     for (uint32_t i = 0; i < akInstructions->count; ++i) {
@@ -456,18 +456,18 @@ public:
 
     ~Argument()
     {
-        if (kind == kVariable || kind == kString || kind == kTypeName)
-            reinterpret_cast<BSFixedString&>(payload).~BSFixedString();
+        if (kType == kVariable || kType == kString || kType == kTypeName)
+            reinterpret_cast<BSFixedString&>(cValBuffer).~BSFixedString();
     }
 
     void Swap(Argument& other) throw(); // Q14: The caller has no exception frame.
     void GetVarName(BSFixedString& name) const throw(); // Q14: The caller has no exception frame.
 
-    Kind kind;
+    Kind kType;
     union Payload {
         BSStringPool::Entry* pName;
         uint64_t data;
-    } payload;
+    } cValBuffer;
 };
 #pragma pack(pop)
 
@@ -498,8 +498,8 @@ private:
     struct ArgumentSeqElem {
         ScrapHeap* pHeap;
         ArgumentSeqElem* pNext;
-        unsigned int uiSize;
-        ByteCode::Argument* pArguments;
+        unsigned int uiNumUsed;
+        ByteCode::Argument* pArgumentsA;
     };
 
     ScrapHeap* pScrapHeap;
@@ -539,9 +539,9 @@ void BSScript::UnlinkedTypes::InstructionStream::LookupVariables(
     unsigned int maxMemberIndex = 0;
 
     for (; pargBlock; pargBlock = pargBlock->pNext) {
-        for (unsigned int index = 0; index < pargBlock->uiSize; ++index) {
-            ByteCode::Argument& argument = pargBlock->pArguments[index];
-            if (argument.kind != ByteCode::Argument::kVariable)
+        for (unsigned int index = 0; index < pargBlock->uiNumUsed; ++index) {
+            ByteCode::Argument& argument = pargBlock->pArgumentsA[index];
+            if (argument.kType != ByteCode::Argument::kVariable)
                 continue;
 
             BSFixedString svarName;
@@ -651,8 +651,8 @@ public:
 class VDescTable {
 public:
     struct Entry {
-        BSFixedString name;
-        uint64_t type;
+        BSFixedString First;
+        uint64_t Second;
     };
     Entry* pEntries;
     uint16_t usParamCount;
@@ -666,16 +666,16 @@ class Argument {
 public:
     ~Argument() throw()
     {
-        if (type == 1 || type == 2 || type == 8)
-            reinterpret_cast<BSFixedString*>(&value)->~BSFixedString();
+        if (kType == 1 || kType == 2 || kType == 8)
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
     void Swap(Argument& arOther) throw();
     void GetMemberVarIndex(uint32_t& auiIndex) const throw();
     void GetLocalVarIndex(uint32_t& auiIndex) const throw();
     static Argument CreateVariable(const BSFixedString& asString) throw();
 
-    uint32_t type;
-    uint64_t value;
+    uint32_t kType;
+    uint64_t cValBuffer;
 };
 #pragma pack(pop)
 }
@@ -684,10 +684,10 @@ namespace UnlinkedTypes {
 class InstructionStream {
 public:
     struct ArgumentSeqElem {
-        void* unk00;
+        void* pPrev;
         ArgumentSeqElem* pNext;
-        uint32_t uiCount;
-        ByteCode::Argument* pArgs;
+        uint32_t uiNumUsed;
+        ByteCode::Argument* pArgumentsA;
     };
 
     void UnpackVariableIndices(const Internal::VDescTable& arLocalDesc, const BSScrapArray<BSFixedString>* apReverseMemberVariableLookup, ErrorLogger& arErrorLogger, const BSFixedString& asTypeName, const BSFixedString& asFunctionName);
@@ -717,9 +717,9 @@ extern BSFixedString sSelfVarNameC_BSScriptUnlinkedTypes;
 void BSScript::UnlinkedTypes::InstructionStream::UnpackVariableIndices(const Internal::VDescTable& arLocalDesc, const BSScrapArray<BSFixedString>* apReverseMemberVariableLookup, ErrorLogger& arErrorLogger, const BSFixedString& asTypeName, const BSFixedString& asFunctionName)
 {
     for (ArgumentSeqElem* pElem = pHead; pElem; pElem = pElem->pNext) {
-        for (uint32_t i = 0; i < pElem->uiCount; ++i) {
-            ByteCode::Argument& arg = pElem->pArgs[i];
-            if (arg.type == 7 && apReverseMemberVariableLookup) {
+        for (uint32_t i = 0; i < pElem->uiNumUsed; ++i) {
+            ByteCode::Argument& arg = pElem->pArgumentsA[i];
+            if (arg.kType == 7 && apReverseMemberVariableLookup) {
                 bool bDone = false;
                 uint32_t uiIndex = 0;
                 arg.GetMemberVarIndex(uiIndex);
@@ -741,12 +741,12 @@ void BSScript::UnlinkedTypes::InstructionStream::UnpackVariableIndices(const Int
                         arErrorLogger.PostCachedError(msg, ErrorLogger::kError);
                     }
                 }
-            } else if (arg.type == 6) {
+            } else if (arg.kType == 6) {
                 uint32_t uiIndex = 0;
                 arg.GetLocalVarIndex(uiIndex);
                 if (uiIndex < arLocalDesc.usTotalEntries) {
                     const Internal::VDescTable::Entry& kEntry = arLocalDesc.pEntries[uiIndex];
-                    arg.Swap(ByteCode::Argument::CreateVariable(kEntry.name));
+                    arg.Swap(ByteCode::Argument::CreateVariable(kEntry.First));
                 } else {
                     const LocalVarError f = { uiIndex, asTypeName, asFunctionName };
                     Internal::CachedErrorMessageImpl<LocalVarError> msg(f);
@@ -784,58 +784,58 @@ struct InstructionFunctor {
 
 struct ScatterTable {
     uint32_t unk00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0c;
-    void* allocator;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
 };
 
 static inline void SwapScatterTables(ScatterTable& first, ScatterTable& second)
 {
-    uint32_t count = first.field04;
-    first.field04 = second.field04;
-    second.field04 = count;
-    count = first.field08;
-    first.field08 = second.field08;
-    second.field08 = count;
-    count = first.field0c;
-    first.field0c = second.field0c;
-    second.field0c = count;
-    void* allocator = first.allocator;
-    first.allocator = second.allocator;
-    second.allocator = allocator;
+    uint32_t count = first.uiSize;
+    first.uiSize = second.uiSize;
+    second.uiSize = count;
+    count = first.uiFree;
+    first.uiFree = second.uiFree;
+    second.uiFree = count;
+    count = first.uiLastFree;
+    first.uiLastFree = second.uiLastFree;
+    second.uiLastFree = count;
+    void* allocator = first.pTerminator;
+    first.pTerminator = second.pTerminator;
+    second.pTerminator = allocator;
 }
 
-struct OffsetMapHolder {
+struct BSTScrapHashMap_unsigned_int_unsigned_int {
     uint64_t unk00;
     ScatterTable offsetMap;
-    ScrapHeap* scrapHeap;
-    uint64_t unk28;
+    ScrapHeap* pThreadScrapHeap;
+    uint64_t pTable;
 };
 
 struct BuildInstructionOffsetMapFunctor {
     void* vtable;
-    uint32_t unk08;
+    uint32_t uiCurrentInstruction;
     uint32_t unk0c;
     uint64_t unk10;
     ScatterTable offsetMap;
-    ScrapHeap* scrapHeap;
-    uint64_t unk38;
+    ScrapHeap* InstructionMap_pThreadScrapHeap;
+    uint64_t InstructionMap_pTable;
 };
 
-struct InstructionData {
-    uint32_t count;
-    uint16_t field04;
+struct BSScript_ByteCode_PackedInstructionStream_InstructionInfo {
+    uint32_t eOpcode;
+    uint16_t uiNumArguments;
     uint16_t unk06;
 };
 
-struct GeneratedInstruction {
-    uint64_t unk00;
-    uint32_t count;
+struct BSScript_UnlinkedTypes_InstructionBuilder {
+    uint64_t rBuilder;
+    uint32_t eOpcode;
     uint16_t field0c;
     uint16_t unk0e;
-    InstructionData* data;
-    uint8_t flag;
+    BSScript_ByteCode_PackedInstructionStream_InstructionInfo* pInstruction;
+    uint8_t bAllArgsValid;
     uint8_t unk19;
     uint16_t unk1a;
     uint32_t unk1c;
@@ -845,22 +845,22 @@ struct GeneratedInstruction {
 
 struct UnpackInstructionsFunctor {
     void* vtable;
-    void* stream;
-    OffsetMapHolder* holder;
-    uint32_t field18;
+    void* rOutputStream;
+    BSTScrapHashMap_unsigned_int_unsigned_int* InstructionOffsetMap;
+    uint32_t uiNumInstructionsC;
     uint32_t unk1c;
-    ScrapHeap* scrapHeap;
-    GeneratedInstruction* instruction;
+    ScrapHeap* pScrapHeap;
+    BSScript_UnlinkedTypes_InstructionBuilder* pCurrentBuilder;
     uint64_t unk30;
     uint64_t unk38;
 };
 
 struct InstructionStream {
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint64_t pScrapHeap;
+    uint32_t uiNumInstructions;
+    uint32_t uiNumArguments;
+    uint32_t uiLocalVarBitCount;
+    uint32_t uiMemberVarBitCount;
 };
 
 struct PackedInstructionStream {
@@ -870,70 +870,70 @@ struct PackedInstructionStream {
     uint8_t unk03;
     uint8_t unk04;
     uint8_t unk05;
-    uint8_t unk06;
-    uint8_t unk07;
+    uint8_t ubLocalVariableBitCount;
+    uint8_t ubMemberVariableBitCount;
 };
 
 void BSScript_UnlinkedTypes_InstructionStream_UnpackStream(InstructionStream* stream, PackedInstructionStream* arSource)
 {
     BuildInstructionOffsetMapFunctor buildFunctor;
     buildFunctor.vtable = &BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_vftable;
-    buildFunctor.unk08 = 0;
-    buildFunctor.offsetMap.field04 = 0;
-    buildFunctor.offsetMap.field08 = 0;
-    buildFunctor.offsetMap.field0c = 0;
-    buildFunctor.offsetMap.allocator = &BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
+    buildFunctor.uiCurrentInstruction = 0;
+    buildFunctor.offsetMap.uiSize = 0;
+    buildFunctor.offsetMap.uiFree = 0;
+    buildFunctor.offsetMap.uiLastFree = 0;
+    buildFunctor.offsetMap.pTerminator = &BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    buildFunctor.scrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    buildFunctor.unk38 = 0;
+    buildFunctor.InstructionMap_pThreadScrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    buildFunctor.InstructionMap_pTable = 0;
 
     BSScript_ByteCode_PackedInstructionStream_ForEachInstruction(arSource, &buildFunctor);
 
-    OffsetMapHolder offsetToInstructionMap;
-    offsetToInstructionMap.offsetMap.field04 = 0;
-    offsetToInstructionMap.offsetMap.field08 = 0;
-    offsetToInstructionMap.offsetMap.field0c = 0;
-    offsetToInstructionMap.offsetMap.allocator = &BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
+    BSTScrapHashMap_unsigned_int_unsigned_int offsetToInstructionMap;
+    offsetToInstructionMap.offsetMap.uiSize = 0;
+    offsetToInstructionMap.offsetMap.uiFree = 0;
+    offsetToInstructionMap.offsetMap.uiLastFree = 0;
+    offsetToInstructionMap.offsetMap.pTerminator = &BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    offsetToInstructionMap.scrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    offsetToInstructionMap.pThreadScrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
 
     SwapScatterTables(offsetToInstructionMap.offsetMap, buildFunctor.offsetMap);
 
     UnpackInstructionsFunctor unpackFunctor;
-    unpackFunctor.stream = stream;
-    offsetToInstructionMap.unk28 = buildFunctor.unk38;
-    unpackFunctor.holder = &offsetToInstructionMap;
-    unpackFunctor.field18 = stream->unk08;
-    buildFunctor.unk38 = 0;
+    unpackFunctor.rOutputStream = stream;
+    offsetToInstructionMap.pTable = buildFunctor.InstructionMap_pTable;
+    unpackFunctor.InstructionOffsetMap = &offsetToInstructionMap;
+    unpackFunctor.uiNumInstructionsC = stream->uiNumInstructions;
+    buildFunctor.InstructionMap_pTable = 0;
     unpackFunctor.vtable = &BSScript_UnlinkedTypes_UnpackInstructionsFunctor_vftable;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    unpackFunctor.scrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-    unpackFunctor.instruction = 0;
+    unpackFunctor.pScrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    unpackFunctor.pCurrentBuilder = 0;
     unpackFunctor.unk30 = 0;
     unpackFunctor.unk38 = 0;
 
     BSScript_ByteCode_PackedInstructionStream_ForEachInstruction(arSource, &unpackFunctor);
 
-    stream->unk10 = arSource->unk06;
-    stream->unk14 = arSource->unk07;
+    stream->uiLocalVarBitCount = arSource->ubLocalVariableBitCount;
+    stream->uiMemberVarBitCount = arSource->ubMemberVariableBitCount;
     unpackFunctor.vtable = &BSScript_UnlinkedTypes_UnpackInstructionsFunctor_vftable;
 
-    if (unpackFunctor.scrapHeap != 0 && unpackFunctor.instruction != 0)
+    if (unpackFunctor.pScrapHeap != 0 && unpackFunctor.pCurrentBuilder != 0)
     {
-        GeneratedInstruction* instruction = unpackFunctor.instruction;
-        if (instruction->flag == 0)
+        BSScript_UnlinkedTypes_InstructionBuilder* instruction = unpackFunctor.pCurrentBuilder;
+        if (instruction->bAllArgsValid == 0)
         {
-            instruction->count = 0;
+            instruction->eOpcode = 0;
             BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(instruction);
         }
-        instruction->data->count = instruction->count;
-        instruction->data->field04 = instruction->field0c;
+        instruction->pInstruction->eOpcode = instruction->eOpcode;
+        instruction->pInstruction->uiNumArguments = instruction->field0c;
         BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(&instruction->argsAllocator);
-        ScrapHeap_Deallocate(unpackFunctor.scrapHeap, unpackFunctor.instruction);
-        unpackFunctor.instruction = 0;
+        ScrapHeap_Deallocate(unpackFunctor.pScrapHeap, unpackFunctor.pCurrentBuilder);
+        unpackFunctor.pCurrentBuilder = 0;
     }
 
     BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_dtor(&unpackFunctor);
@@ -950,7 +950,7 @@ namespace ByteCode {
 
 // One instruction argument (12 bytes).
 struct Argument {
-    uint32_t unk00;
+    uint32_t kType;
     uint32_t unk04;
     uint32_t unk08;
 };
@@ -959,10 +959,10 @@ class PackedInstructionStream {
 public:
     // One opcode with its argument count (12 bytes).
     struct InstructionInfo {
-        uint32_t opcode;
-        uint16_t argCount;
+        uint32_t eOpcode;
+        uint16_t uiNumArguments;
         uint16_t unk06;
-        uint32_t unk08;
+        uint32_t uiBitStart;
     };
 };
 
@@ -975,11 +975,11 @@ public:
 
     // A block of arguments in the chained argument storage.
     struct ArgumentBlock {
-        uint64_t unk00;
-        ArgumentBlock* next;
-        uint32_t count;
+        uint64_t pPrev;
+        ArgumentBlock* pNext;
+        uint32_t uiNumUsed;
         uint32_t unk14;
-        ByteCode::Argument* arguments;
+        ByteCode::Argument* pArgumentsA;
     };
 
     class InstructionFunctor {
@@ -991,34 +991,34 @@ public:
 
     void ForEachInstruction(InstructionFunctor& functor) const;
 
-    uint64_t unk00;
-    uint32_t instructionCount;
-    uint32_t unk0C;
+    uint64_t pScrapHeap;
+    uint32_t uiNumInstructions;
+    uint32_t uiNumArguments;
     uint64_t unk10;
-    uint64_t unk18;
-    ByteCode::PackedInstructionStream::InstructionInfo* instructions;
-    uint64_t unk28;
-    ArgumentBlock* firstArgumentBlock;
+    uint64_t ScrapBuffer;
+    ByteCode::PackedInstructionStream::InstructionInfo* pBaseIntruction;
+    uint64_t pCurrentInstruction;
+    ArgumentBlock* pHead;
 };
 
 // src: PC_PDB_2019 0x14278bed0
 void InstructionStream::ForEachInstruction(InstructionFunctor& apFunctor) const
 {
-    ArgumentBlock* pargBlock = firstArgumentBlock;
+    ArgumentBlock* pargBlock = pHead;
     uint32_t uiargInBlock = 0;
     bool stop = false;
-    for (uint32_t uicurInst = 0; uicurInst < instructionCount && !stop; ++uicurInst) {
-        const ByteCode::PackedInstructionStream::InstructionInfo& rcurInstruction = instructions[uicurInst];
-        stop = apFunctor.VisitInstruction(rcurInstruction.opcode, rcurInstruction.argCount) == 0;
+    for (uint32_t uicurInst = 0; uicurInst < uiNumInstructions && !stop; ++uicurInst) {
+        const ByteCode::PackedInstructionStream::InstructionInfo& rcurInstruction = pBaseIntruction[uicurInst];
+        stop = apFunctor.VisitInstruction(rcurInstruction.eOpcode, rcurInstruction.uiNumArguments) == 0;
         if (!stop) {
             bool stopArgs = false;
-            for (uint32_t uiarg = 0; uiarg < rcurInstruction.argCount; ++uiarg) {
+            for (uint32_t uiarg = 0; uiarg < rcurInstruction.uiNumArguments; ++uiarg) {
                 if (!stopArgs) {
-                    stopArgs = apFunctor.VisitArgument(pargBlock->arguments[uiargInBlock]) == 0;
+                    stopArgs = apFunctor.VisitArgument(pargBlock->pArgumentsA[uiargInBlock]) == 0;
                 }
                 ++uiargInBlock;
-                if (uiargInBlock >= pargBlock->count) {
-                    pargBlock = pargBlock->next;
+                if (uiargInBlock >= pargBlock->uiNumUsed) {
+                    pargBlock = pargBlock->pNext;
                     uiargInBlock = 0;
                 }
             }
@@ -1038,7 +1038,7 @@ extern void* BSScript_UnlinkedTypes_CollectStringsFunctor_vftable[];
 struct BSScript_UnlinkedTypes_InstructionStream_AddToStringTable_Functor
 {
     void** vtable;  // 0x00
-    void*  strings; // 0x08
+    void*  rStringTable; // 0x08
 };
 
 struct InstructionStream;
@@ -1054,7 +1054,7 @@ void InstructionStream::BSScript_UnlinkedTypes_InstructionStream_AddToStringTabl
 {
     BSScript_UnlinkedTypes_InstructionStream_AddToStringTable_Functor kfunctor;
     kfunctor.vtable = BSScript_UnlinkedTypes_CollectStringsFunctor_vftable;
-    kfunctor.strings = arStringTable;
+    kfunctor.rStringTable = arStringTable;
     BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(this, &kfunctor);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_InstructionStream_AddToStringTable
@@ -1066,24 +1066,24 @@ extern "C" void BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(void
 
 struct WriteInstructionsFunctor {
     void* vtable;
-    void* unk08;
-    void* unk10;
+    void* StringTable;
+    void* rOutput;
     uint64_t unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+    uint32_t uiNumArguments;
+    uint8_t bValid;
 };
 
 extern "C" uint8_t BSScript_UnlinkedTypes_InstructionStream_WriteToStorage(void* self, void* aStringTable, void* arOutput)
 {
     WriteInstructionsFunctor functor;
     functor.vtable = &BSScript_UnlinkedTypes_WriteInstructionsFunctor_vftable;
-    functor.unk08 = aStringTable;
-    functor.unk10 = arOutput;
+    functor.StringTable = aStringTable;
+    functor.rOutput = arOutput;
     functor.unk18 = 0;
-    functor.unk20 = 0;
-    functor.unk24 = 1;
+    functor.uiNumArguments = 0;
+    functor.bValid = 1;
     BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(self, &functor);
-    return functor.unk24;
+    return functor.bValid;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_InstructionStream_WriteToStorage
 
@@ -1177,13 +1177,13 @@ struct InstructionInfo {
 };
 struct InstructionBuilder {
     char pad00[8];
-    uint32_t a;           // 08
+    uint32_t eOpcode;           // 08
     uint16_t b;           // 0C
     char pad0e[2];
-    InstructionInfo* out;   // 10
-    bool ready;           // 18
+    InstructionInfo* pInstruction;   // 10
+    bool bAllArgsValid;           // 18
     char pad19[7];
-    char member[8];       // 20
+    char AllArgumentsA_pBuffer[8];       // 20
 };
 void BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(InstructionBuilder* object);
 void BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(void* member);
@@ -1191,13 +1191,13 @@ void BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(void* member
 // Computes the values when not ready (BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments), copies them out, then runs BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor on +0x20.
 void BSScript_UnlinkedTypes_InstructionBuilder_dtor(InstructionBuilder* object)
 {
-    if (!object->ready) {
-        object->a = 0;
+    if (!object->bAllArgsValid) {
+        object->eOpcode = 0;
         BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(object);
     }
-    object->out->eOpcode = object->a;
-    object->out->uiNumArguments = object->b;
-    BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(object->member);
+    object->pInstruction->eOpcode = object->eOpcode;
+    object->pInstruction->uiNumArguments = object->b;
+    BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(object->AllArgumentsA_pBuffer);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_InstructionBuilder_dtor
 
@@ -1221,84 +1221,84 @@ void InstructionBuilder::AddArgument()
 
 // @f4 0x14278c9c0  bsscript/BSScriptUnlinkedTypes.cpp:1265
 namespace ns_BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments {
-struct Record
+struct BSScript_ByteCode_Argument
 {
-    uint32_t type;
-    uint32_t payload[2];
+    uint32_t kType;
+    uint32_t cValBuffer[2];
 };
 
-struct RecordBlock
+struct BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem
 {
-    RecordBlock* previous;
-    RecordBlock* next;
-    uint32_t count;
-    Record* records;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* pPrev;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* pNext;
+    uint32_t uiNumUsed;
+    BSScript_ByteCode_Argument* pArgumentsA;
 };
 
 struct BlockAllocator;
 struct InstructionStream
 {
-    BlockAllocator* allocator;
-    uint32_t blockCapacity;
-    uint32_t count;
+    BlockAllocator* pScrapHeap;
+    uint32_t uiNumInstructions;
+    uint32_t uiNumArguments;
     void* storage;
-    void* owner;
-    RecordBlock* firstBlock;
-    RecordBlock* spareBlocks;
-    RecordBlock* activeBlock;
-    RecordBlock* lastBlock;
-    RecordBlock** appendLink;
+    void* ScrapBuffer;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* pBaseIntruction;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* pCurrentInstruction;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* pHead;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* pCurrent;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem** ppTail;
 };
 
-void ScrapHeap_Deallocate(BlockAllocator* allocator, RecordBlock* block);
+void ScrapHeap_Deallocate(BlockAllocator* allocator, BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* block);
 void BSFixedString_dtor(uint32_t* payload);
 
 struct InstructionBuilder
 {
-    InstructionStream* stack;
-    uint32_t startingCount;
-    uint32_t count;
+    InstructionStream* rBuilder;
+    uint32_t eOpcode;
+    uint32_t uiNumArguments;
     void RevertAllArguments();
 };
 
 void InstructionBuilder::RevertAllArguments()
 {
-    RecordBlock* block = stack->lastBlock;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* block = rBuilder->pCurrent;
     if (!block)
         return;
 
-    stack->count -= count;
-    RecordBlock* exhausted = 0;
-    while (count)
+    rBuilder->uiNumArguments -= uiNumArguments;
+    BSScript_UnlinkedTypes_InstructionStream_ArgumentSeqElem* exhausted = 0;
+    while (uiNumArguments)
     {
         if (exhausted)
         {
-            block = exhausted->previous;
-            block->next = 0;
-            stack->appendLink = &block->next;
-            ScrapHeap_Deallocate(stack->allocator, exhausted);
-            stack->lastBlock = block;
+            block = exhausted->pPrev;
+            block->pNext = 0;
+            rBuilder->ppTail = &block->pNext;
+            ScrapHeap_Deallocate(rBuilder->pScrapHeap, exhausted);
+            rBuilder->pCurrent = block;
         }
 
-        uint32_t removeCount = count;
-        uint32_t oldCount = block->count;
+        uint32_t removeCount = uiNumArguments;
+        uint32_t oldCount = block->uiNumUsed;
         if (removeCount >= oldCount)
         {
             exhausted = block;
             removeCount = oldCount;
         }
 
-        Record* pcurrArg = block->records + (oldCount - 1);
-        block->count = oldCount - removeCount;
-        count -= removeCount;
+        BSScript_ByteCode_Argument* pcurrArg = block->pArgumentsA + (oldCount - 1);
+        block->uiNumUsed = oldCount - removeCount;
+        uiNumArguments -= removeCount;
         if (removeCount)
         {
             do
             {
-                const uint32_t type = pcurrArg->type;
+                const uint32_t type = pcurrArg->kType;
                 --removeCount;
                 if (type - 1 <= 1 || type == 8)
-                    BSFixedString_dtor(pcurrArg->payload);
+                    BSFixedString_dtor(pcurrArg->cValBuffer);
                 --pcurrArg;
             } while (removeCount);
         }
@@ -1343,7 +1343,7 @@ class ScrapHeap;
 struct BSScrapArrayAllocator {  // src: PDB 1.10.155
     ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t iCapacity;
+    uint32_t uiAllocSize;
 
     void Deallocate() { BSScrapArrayAllocator_Deallocate(this); }
 };
@@ -1475,9 +1475,9 @@ void BSFixedString_operator_assign(void* dest, void* value) throw();
 struct Function
 {
     char pad00[0x28];
-    char* first;            // 0x28
+    char* ArgumentNamesA_pBuffer;            // 0x28
     char pad30[0x18];
-    char* second;           // 0x48
+    char* ArgumentTypesA_pBuffer;           // 0x48
 
     void BSScript_UnlinkedTypes_Function_SetArgument(uint32_t index, void* a, void* b);
 };
@@ -1485,8 +1485,8 @@ struct Function
 void Function::BSScript_UnlinkedTypes_Function_SetArgument(uint32_t auiIndex, void* arsName, void* arsType)
 {
     ScopedMemoryContext scope(0x15);
-    BSFixedString_operator_assign(first + (uint64_t)auiIndex * 8, arsName);
-    BSFixedString_operator_assign(second + (uint64_t)auiIndex * 8, arsType);
+    BSFixedString_operator_assign(ArgumentNamesA_pBuffer + (uint64_t)auiIndex * 8, arsName);
+    BSFixedString_operator_assign(ArgumentTypesA_pBuffer + (uint64_t)auiIndex * 8, arsType);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_SetArgument
 
@@ -1565,25 +1565,25 @@ struct FixedStringDefault : BSFixedString_dtor_
 
 struct Function
 {
-    void* key;                  // 0x00
+    void* sReturnType;                  // 0x00
     char pad08[9];
-    uint8_t kind;               // 0x11
+    uint8_t bStatic;               // 0x11
     char pad12[0x26];
-    uint32_t count;             // 0x38
+    uint32_t ArgumentNamesA_iSize;             // 0x38
     char pad3c[0xc];
-    void** items;               // 0x48
+    void** ArgumentTypesA_pBuffer;               // 0x48
 
     bool BSScript_UnlinkedTypes_Function_SignatureMatches(const Function& other) const;
 };
 
 bool Function::BSScript_UnlinkedTypes_Function_SignatureMatches(const Function& other) const
 {
-    bool equal = key == other.key && kind == other.kind && count == other.count;
+    bool equal = sReturnType == other.sReturnType && bStatic == other.bStatic && ArgumentNamesA_iSize == other.ArgumentNamesA_iSize;
     FixedStringDefault sname;
     FixedStringDefault b;
     FixedStringDefault stypeB;
-    for (uint32_t i = 0; equal && i < count; ++i)
-        equal = equal && items[i] == other.items[i];
+    for (uint32_t i = 0; equal && i < ArgumentNamesA_iSize; ++i)
+        equal = equal && ArgumentTypesA_pBuffer[i] == other.ArgumentTypesA_pBuffer[i];
     return equal;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_SignatureMatches
@@ -1591,13 +1591,13 @@ bool Function::BSScript_UnlinkedTypes_Function_SignatureMatches(const Function& 
 // @f4 0x14278dc00  bsscript/BSScriptUnlinkedTypes.cpp:1576
 namespace ns_BSScript_UnlinkedTypes_Function_AddToStringTable {
 
-struct ScrapArray
+struct BSScrapArray_BSFixedString
 {
-    void* allocator;
-    FixedString* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    FixedString* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad14;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct Function
@@ -1610,10 +1610,10 @@ struct Function
     uint32_t eFunctionType;
     uint32_t uiUserFlags;
     uint32_t pad1c;
-    ScrapArray ArgumentNamesA;
-    ScrapArray ArgumentTypesA;
-    ScrapArray LocalNamesA;
-    ScrapArray LocalTypesA;
+    BSScrapArray_BSFixedString ArgumentNamesA;
+    BSScrapArray_BSFixedString ArgumentTypesA;
+    BSScrapArray_BSFixedString LocalNamesA;
+    BSScrapArray_BSFixedString LocalTypesA;
     uint8_t FunctionCode;
     void AddToStringTable(void* arStringTable);
 };
@@ -1639,12 +1639,12 @@ void Function::AddToStringTable(void* arStringTable)
     BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, this);
     BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &sDocString);
 
-    for (uint32_t i = 0; i < ArgumentNamesA.size; i++)
+    for (uint32_t i = 0; i < ArgumentNamesA.iSize; i++)
     {
         BSFixedString_ctor(&sname);
         BSFixedString_ctor(&stype);
-        BSFixedString_operator_assign(&sname, &ArgumentNamesA.data[i]);
-        BSFixedString_operator_assign(&stype, &ArgumentTypesA.data[i]);
+        BSFixedString_operator_assign(&sname, &ArgumentNamesA.pBuffer[i]);
+        BSFixedString_operator_assign(&stype, &ArgumentTypesA.pBuffer[i]);
         BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &sname);
         BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &stype);
         BSFixedString_dtor(&stype);
@@ -1653,12 +1653,12 @@ void Function::AddToStringTable(void* arStringTable)
 
     if (bNative == 0)
     {
-        for (uint32_t i = 0; i < LocalNamesA.size; i++)
+        for (uint32_t i = 0; i < LocalNamesA.iSize; i++)
         {
             BSFixedString_ctor(&sname);
             BSFixedString_ctor(&stype);
-            BSFixedString_operator_assign(&sname, &LocalNamesA.data[i]);
-            BSFixedString_operator_assign(&stype, &LocalTypesA.data[i]);
+            BSFixedString_operator_assign(&sname, &LocalNamesA.pBuffer[i]);
+            BSFixedString_operator_assign(&stype, &LocalTypesA.pBuffer[i]);
             BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &sname);
             BSScript_Internal_WritableStringTable_AddToStringTable(arStringTable, &stype);
             BSFixedString_dtor(&stype);
@@ -1712,11 +1712,11 @@ inline void FreeEntry(LocalEntry* entry)
 
 struct Property {
     void* vftable;               // 00
-    FixedString name;   // 08
+    FixedString sType;   // 08
     LocalEntry* pGetFunction;       // 10
     LocalEntry* pSetFunction;      // 18
-    FixedString path;   // 20
-    FixedString extra;  // 28
+    FixedString sAutoVar;   // 20
+    FixedString sDocString;  // 28
     uint32_t uiUserFlags;              // 30
 
     void BSScript_UnlinkedTypes_Property_Clear();
@@ -1725,8 +1725,8 @@ struct Property {
 // Clear the record: empty names, no count, free both entries.
 void Property::BSScript_UnlinkedTypes_Property_Clear()
 {
-    BSFixedString_operator_assign(&name, BSFixedString_operator_assign(&path, EmptyString()));
-    BSFixedString_operator_assign(&extra, EmptyString());
+    BSFixedString_operator_assign(&sType, BSFixedString_operator_assign(&sAutoVar, EmptyString()));
+    BSFixedString_operator_assign(&sDocString, EmptyString());
     uiUserFlags = 0;
     FreeEntry(pGetFunction);
     FreeEntry(pSetFunction);
@@ -1860,7 +1860,7 @@ namespace BSStorageDefs
     struct StreamBuffer
     {
         char cData00[0x10];
-        char* pPos;   // 0x10
+        char* pHead;   // 0x10
     };
 }
 
@@ -1886,8 +1886,8 @@ public:
             if (eError == BSStorageDefs::kSuccess)
             {
                 BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
-                *pBuffer->pPos = arValue;
-                pBuffer->pPos += sizeof(T);
+                *pBuffer->pHead = arValue;
+                pBuffer->pHead += sizeof(T);
             }
         }
         else
@@ -1909,8 +1909,8 @@ public:
             else
             {
                 BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
-                *reinterpret_cast<T*>(pBuffer->pPos) = arValue;
-                pBuffer->pPos += sizeof(T);
+                *reinterpret_cast<T*>(pBuffer->pHead) = arValue;
+                pBuffer->pHead += sizeof(T);
             }
         }
         else if (WriteBytes(sizeof(T), &arValue) != BSStorageDefs::kSuccess)
@@ -2095,12 +2095,12 @@ done:
 namespace ns_BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Opcode {
 struct Object2 {
     uint8_t pad0[0x20];
-    void* m20;
+    void* pTable;
 };
 
 struct Object {
     uint8_t pad0[8];
-    uint32_t m8;
+    uint32_t uiCurrentInstruction;
     uint8_t padC[0xC];
     Object2 m18;
 };
@@ -2116,14 +2116,14 @@ int BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Opcode
     Object2* table = &apArg1->m18;
     BSCRC32_GenerateCRC_2(&crc, auiBitOffset, 0);
     int value = crc;
-    if (!BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(table, table->m20, crc, &auiBitOffset, &apArg1->m8, &functor))
+    if (!BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(table, table->pTable, crc, &auiBitOffset, &apArg1->uiCurrentInstruction, &functor))
     {
         do
         {
             BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator(table);
-        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(table, table->m20, value, &auiBitOffset, &apArg1->m8, &functor));
+        } while (!BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(table, table->pTable, value, &auiBitOffset, &apArg1->uiCurrentInstruction, &functor));
     }
-    (&apArg1->m8)[0] += 1;
+    (&apArg1->uiCurrentInstruction)[0] += 1;
     return BSContainer::Continue;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Opcode
@@ -2135,14 +2135,14 @@ int BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Argume
 // @f4 0x14278f5f0  bsscript/BSScriptUnlinkedTypes.cpp:299
 namespace ns_BSScript_UnlinkedTypes_UnpackInstructionsFunctor_dtor {
 // The inner helper that is reset and freed.
-struct Inner
+struct BSScript_UnlinkedTypes_InstructionBuilder
 {
     unsigned char pad08[8];
-    uint32_t field08;         // 0x08
+    uint32_t eOpcode;         // 0x08
     uint16_t field0c;         // 0x0c
     unsigned char pad0e[2];
-    void* field10;            // 0x10
-    uint8_t field18;          // 0x18
+    void* pInstruction;            // 0x10
+    uint8_t bAllArgsValid;          // 0x18
     unsigned char pad19[7];
     void* field20;            // 0x20
 };
@@ -2152,8 +2152,8 @@ struct UnpackInstructionsFunctor
 {
     void* vtable;             // 0x00
     unsigned char pad08[0x18];
-    void* field20;            // 0x20
-    void* field28;            // 0x28
+    void* pScrapHeap;            // 0x20
+    void* pCurrentBuilder;            // 0x28
 };
 
 extern "C" void* BSScript_UnlinkedTypes_UnpackInstructionsFunctor_vftable[];
@@ -2166,23 +2166,23 @@ extern "C" void BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_dto
 extern "C" void BSScript_UnlinkedTypes_UnpackInstructionsFunctor_dtor(UnpackInstructionsFunctor* self)
 {
     self->vtable = BSScript_UnlinkedTypes_UnpackInstructionsFunctor_vftable;
-    if (self->field20 != 0)
+    if (self->pScrapHeap != 0)
     {
-        Inner* inner = (Inner*)self->field28;
+        BSScript_UnlinkedTypes_InstructionBuilder* inner = (BSScript_UnlinkedTypes_InstructionBuilder*)self->pCurrentBuilder;
         if (inner != 0)
         {
-            if (inner->field18 == 0)
+            if (inner->bAllArgsValid == 0)
             {
-                inner->field08 = 0;
+                inner->eOpcode = 0;
                 BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(inner);
             }
 
-            *(uint32_t*)inner->field10 = inner->field08;
-            *(uint16_t*)((char*)inner->field10 + 4) = inner->field0c;
+            *(uint32_t*)inner->pInstruction = inner->eOpcode;
+            *(uint16_t*)((char*)inner->pInstruction + 4) = inner->field0c;
             BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_dtor(&inner->field20);
 
-            ScrapHeap_Deallocate(self->field20, self->field28);
-            self->field28 = 0;
+            ScrapHeap_Deallocate(self->pScrapHeap, self->pCurrentBuilder);
+            self->pCurrentBuilder = 0;
         }
     }
 
@@ -2227,9 +2227,9 @@ namespace UnlinkedTypes
     // src: reasoned from the instruction stream's record layout
     struct Instruction
     {
-        ByteCode::Opcode opcode;
-        uint16_t argumentCount;
-        uint32_t firstArgument;
+        ByteCode::Opcode eOpcode;
+        uint16_t uiNumArguments;
+        uint32_t uiBitStart;
     };
 
     // src: PC_PDB_2019 0x14278c8f0
@@ -2237,9 +2237,9 @@ namespace UnlinkedTypes
     {
     public:
         BSTArray<ByteCode::Argument, BSTArrayHeapAllocator> arguments;
-        Instruction* instructionStorage;
-        Instruction* instructionBegin;
-        Instruction* instructionEnd;
+        Instruction* ScrapBuffer;
+        Instruction* pBaseIntruction;
+        Instruction* pCurrentInstruction;
     };
 
     // src: PC_PDB_2019 0x14278c8f0
@@ -2248,22 +2248,22 @@ namespace UnlinkedTypes
     public:
         void Finish()
         {
-            if (!committed)
+            if (!bAllArgsValid)
             {
-                opcode = ByteCode::kNop;
+                eOpcode = ByteCode::kNop;
                 RevertAllArguments();
             }
-            instruction->opcode = opcode;
-            instruction->argumentCount = static_cast<uint16_t>(argumentCount);
-            savedArguments.~BSTArray();
+            pInstruction->eOpcode = eOpcode;
+            pInstruction->uiNumArguments = static_cast<uint16_t>(uiNumArguments);
+            AllArgumentsA.~BSTArray();
         }
 
-        InstructionStream* stream;
-        ByteCode::Opcode opcode;
-        uint32_t argumentCount;
-        Instruction* instruction;
-        bool committed;
-        BSTArray<ByteCode::Argument, BSTArrayHeapAllocator> savedArguments;
+        InstructionStream* rBuilder;
+        ByteCode::Opcode eOpcode;
+        uint32_t uiNumArguments;
+        Instruction* pInstruction;
+        bool bAllArgsValid;
+        BSTArray<ByteCode::Argument, BSTArrayHeapAllocator> AllArgumentsA;
 
     private:
         void RevertAllArguments();
@@ -2277,53 +2277,53 @@ namespace UnlinkedTypes
                                                       unsigned int auiNumArguments);
 
     private:
-        InstructionStream* stream;
-        const void* argumentSource; // src: reasoned from the unpacking context
+        InstructionStream* rOutputStream;
+        const void* InstructionOffsetMap; // src: reasoned from the unpacking context
         void* argumentDestination; // src: reasoned from the unpacking context
-        ScrapHeap* scrapHeap;
-        InstructionBuilder* builder;
-        unsigned int instructionCount;
-        ByteCode::Opcode opcode;
-        unsigned int argumentIndex;
-        unsigned int argumentCount;
+        ScrapHeap* pScrapHeap;
+        InstructionBuilder* pCurrentBuilder;
+        unsigned int uiNextInstruction;
+        ByteCode::Opcode eCurOpcode;
+        unsigned int uiCurArgument;
+        unsigned int uiNumArguments;
     };
 
     // src: PC_PDB_2019 0x14278f680
     BSContainer::ForEachResult UnpackInstructionsFunctor::operator()(ByteCode::Opcode aeOpcode, unsigned int,
                                                                     unsigned int auiNumArguments)
     {
-        if (scrapHeap != nullptr)
+        if (pScrapHeap != nullptr)
         {
-            if (builder != nullptr)
+            if (pCurrentBuilder != nullptr)
             {
-                builder->Finish();
-                scrapHeap->Deallocate(builder);
+                pCurrentBuilder->Finish();
+                pScrapHeap->Deallocate(pCurrentBuilder);
             }
 
             InstructionBuilder* next = static_cast<InstructionBuilder*>(
-                scrapHeap->Allocate(sizeof(InstructionBuilder), __alignof(InstructionBuilder)));
-            builder = next;
+                pScrapHeap->Allocate(sizeof(InstructionBuilder), __alignof(InstructionBuilder)));
+            pCurrentBuilder = next;
             if (next != nullptr)
             {
-                InstructionStream* output = stream;
-                next->opcode = aeOpcode;
-                next->argumentCount = 0;
-                next->stream = output;
-                next->instruction = nullptr;
-                next->committed = true;
-                BSTArray<ByteCode::Argument, BSTArrayHeapAllocator>& savedArguments = next->savedArguments;
+                InstructionStream* output = rOutputStream;
+                next->eOpcode = aeOpcode;
+                next->uiNumArguments = 0;
+                next->rBuilder = output;
+                next->pInstruction = nullptr;
+                next->bAllArgsValid = true;
+                BSTArray<ByteCode::Argument, BSTArrayHeapAllocator>& savedArguments = next->AllArgumentsA;
                 BSTArrayHeapAllocator_ctor(&savedArguments.allocator);
                 BSTArrayBase_ctor(&savedArguments.array);
-                output = next->stream;
-                next->instruction = output->instructionEnd;
-                ++output->instructionEnd;
+                output = next->rBuilder;
+                next->pInstruction = output->pCurrentInstruction;
+                ++output->pCurrentInstruction;
             }
         }
 
-        ++instructionCount;
-        opcode = aeOpcode;
-        argumentIndex = 0;
-        argumentCount = auiNumArguments;
+        ++uiNextInstruction;
+        eCurOpcode = aeOpcode;
+        uiCurArgument = 0;
+        uiNumArguments = auiNumArguments;
         return BSContainer::kContinue;
     }
 }
@@ -2339,28 +2339,28 @@ int BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Opcode()
 
 // @f4 0x14278f8f0  bsscript/BSScriptUnlinkedTypes.cpp:407
 namespace ns_BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Argument {
-struct Value
+struct BSScript_ByteCode_Argument
 {
-    uint32_t kind;
+    uint32_t kType;
 };
 
 struct Holder
 {
     void* unk00;
-    void* target;
+    void* rStringTable;
 };
 
 void BSFixedString_ctor(void* output);
-void BSScript_ByteCode_Argument_GetVarName(Value* value, BSFixedString* name);
-void BSScript_ByteCode_Argument_GetStringLiteral(Value* value, BSFixedString* name);
-void BSScript_ByteCode_Argument_GetTypeName(Value* value, BSFixedString* name);
+void BSScript_ByteCode_Argument_GetVarName(BSScript_ByteCode_Argument* value, BSFixedString* name);
+void BSScript_ByteCode_Argument_GetStringLiteral(BSScript_ByteCode_Argument* value, BSFixedString* name);
+void BSScript_ByteCode_Argument_GetTypeName(BSScript_ByteCode_Argument* value, BSFixedString* name);
 void BSScript_Internal_WritableStringTable_AddToStringTable(void* target, BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* str);
 
-int BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Argument(Holder* holder, Value* value)
+int BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Argument(Holder* holder, BSScript_ByteCode_Argument* value)
 {
     BSFixedString name;
-    uint32_t kind = value->kind;
+    uint32_t kind = value->kType;
 
     if (kind == 1) {
         BSFixedString_ctor(&name);
@@ -2375,7 +2375,7 @@ int BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Argument(Holder* 
         return BSContainer::Continue;
     }
 
-    BSScript_Internal_WritableStringTable_AddToStringTable(holder->target, &name);
+    BSScript_Internal_WritableStringTable_AddToStringTable(holder->rStringTable, &name);
     BSFixedString_dtor(&name);
     return BSContainer::Continue;
 }
@@ -2415,18 +2415,18 @@ extern "C" void BSScript_FormatError_BSScriptErrorLogger(const char* src, int mo
 extern "C" void BSFixedString_operator_shl(void* self, const char* str);
 
 struct Cls {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* uimemberVarIndex;
+    void* asTypeName;
+    void* asFunctionName;
 };
 
 extern "C" void BSScriptUnlinkedTypes_lambda_101df2fa_operator_call(Cls* self, void* arsError)
 {
     char serrorText[0x400];
     char serrorString[0x400];
-    void* a = BSFixedString_QString(self->unk10);
-    void* b = BSFixedString_QString(self->unk08);
-    uint32_t id = *static_cast<uint32_t*>(self->unk00);
+    void* a = BSFixedString_QString(self->asFunctionName);
+    void* b = BSFixedString_QString(self->asTypeName);
+    uint32_t id = *static_cast<uint32_t*>(self->uimemberVarIndex);
     BSsprintf_char_uint64(serrorText, 0x400, "Failed to find member variable %u used in %s.%s()", id, b, a);
     BSScript_FormatError_BSScriptErrorLogger(serrorText, BSScript::ErrorLogger::ERR_ERROR, serrorString, 0x400);
     BSFixedString_operator_shl(arsError, serrorString);
@@ -2441,18 +2441,18 @@ extern "C" void BSScript_FormatError_BSScriptErrorLogger(const char* src, int mo
 extern "C" void BSFixedString_operator_shl(void* self, const char* str);
 
 struct Cls {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* uilocalVarIndex;
+    void* asTypeName;
+    void* asFunctionName;
 };
 
 extern "C" void BSScriptUnlinkedTypes_lambda_2941130b_operator_call(Cls* self, void* arsError)
 {
     char serrorText[0x400];
     char serrorString[0x400];
-    void* a = BSFixedString_QString(self->unk10);
-    void* b = BSFixedString_QString(self->unk08);
-    uint32_t id = *static_cast<uint32_t*>(self->unk00);
+    void* a = BSFixedString_QString(self->asFunctionName);
+    void* b = BSFixedString_QString(self->asTypeName);
+    uint32_t id = *static_cast<uint32_t*>(self->uilocalVarIndex);
     BSsprintf_char_uint64(serrorText, 0x400, "Failed to find local variable %u used in %s.%s()", id, b, a);
     BSScript_FormatError_BSScriptErrorLogger(serrorText, BSScript::ErrorLogger::ERR_ERROR, serrorString, 0x400);
     BSFixedString_operator_shl(arsError, serrorString);
@@ -2462,7 +2462,7 @@ extern "C" void BSScriptUnlinkedTypes_lambda_2941130b_operator_call(Cls* self, v
 // @f4 0x14278fbf0  bsscript/BSScriptUnlinkedTypes.cpp:974
 namespace ns_BSScriptUnlinkedTypes_lambda_9fbbb53d_operator_call {
 struct Reader {
-    const uint8_t* position;
+    const uint8_t* ucopcode;
 };
 void BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...);
 void BSFixedString_operator_shl(void* message, const char* text);
@@ -2471,7 +2471,7 @@ void BSFixedString_operator_shl(void* message, const char* text);
 void BSScriptUnlinkedTypes_lambda_9fbbb53d_operator_call(Reader* reader, void* arsError)
 {
     char serrorString[0x400];
-    BSsprintf_char_uint64(serrorString, 0x400, "Unknown opcode: 0x%Xh", *reader->position);
+    BSsprintf_char_uint64(serrorString, 0x400, "Unknown opcode: 0x%Xh", *reader->ucopcode);
     BSFixedString_operator_shl(arsError, serrorString);
 }
 }   // namespace ns_BSScriptUnlinkedTypes_lambda_9fbbb53d_operator_call
@@ -2480,7 +2480,7 @@ void BSScriptUnlinkedTypes_lambda_9fbbb53d_operator_call(Reader* reader, void* a
 namespace ns_BSScriptUnlinkedTypes_lambda_3f09d96f_operator_call {
 struct InstructionCursor
 {
-    const uint8_t* instruction;
+    const uint8_t* ucopcode;
 };
 
 struct FixedString;
@@ -2492,7 +2492,7 @@ void BSScriptUnlinkedTypes_lambda_3f09d96f_operator_call(const InstructionCursor
 {
     char serrorString[1024];
     BSsprintf_char_uint64(serrorString, sizeof(serrorString), "Opcode too new for file version: 0x%Xh",
-                  static_cast<unsigned int>(*cursor->instruction));
+                  static_cast<unsigned int>(*cursor->ucopcode));
     BSFixedString_operator_shl(arsError, serrorString);
 }
 }   // namespace ns_BSScriptUnlinkedTypes_lambda_3f09d96f_operator_call
@@ -2507,9 +2507,9 @@ public:
 
 // A record with an id, a label and a nested value pointer.  src: reasoned name
 struct LabelSource {
-    void* m_field00;   // +0x00 -> int32 id
-    void* m_field08;   // +0x08 -> int32 value
-    void* m_field10;   // +0x10 -> object with a pointer at +0x08
+    void* uicurArg;   // +0x00 -> int32 id
+    void* uicurInst;   // +0x08 -> int32 value
+    void* kdefinition;   // +0x10 -> object with a pointer at +0x08
 };
 
 // Formats up to 0x400 characters using the engine's shared formatter.
@@ -2524,9 +2524,9 @@ void FormatLabel(LabelSource* self, BSFixedString* arsError)
     char serrorString[0x400];
 
     FormatTextBuffer(serrorString, 0x400, "Failed to read argument %u on instruction %u (%s)",
-                     *(int32_t*)self->m_field00,
-                     *(int32_t*)self->m_field08,
-                     *(void**)((char*)self->m_field10 + 8));
+                     *(int32_t*)self->uicurArg,
+                     *(int32_t*)self->uicurInst,
+                     *(void**)((char*)self->kdefinition + 8));
 
     *arsError = serrorString;
 }
@@ -2674,25 +2674,25 @@ uint32_t BSScriptUnlinkedTypes_lambda_aa2e6866_operator_call(void* self, void* k
 
 // @f4 0x142790020  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_FunctionDebugInfo {
-struct Object {
+struct BSTArray {
     char pad00[8];
-    void* data;      // 08
+    void* pBuffer;      // 08
     char pad10[8];
-    uint32_t count;  // 18
+    uint32_t iSize;  // 18
 };
-void BSTArray_ForEach_FunctionDebugInfo(Object* object, void** result);
-void BSScrapArrayAllocator_Deallocate(Object* object);
+void BSTArray_ForEach_FunctionDebugInfo(BSTArray* object, void** result);
+void BSScrapArrayAllocator_Deallocate(BSTArray* object);
 
 // Runs BSTArray_ForEach_FunctionDebugInfo, then, when there is data, frees it (BSScrapArrayAllocator_Deallocate) if asked and empties the object.
-void ClearArray_FunctionDebugInfo(Object* object, bool abFreeMemory)
+void ClearArray_FunctionDebugInfo(BSTArray* object, bool abFreeMemory)
 {
     void* result;
     BSTArray_ForEach_FunctionDebugInfo(object, &result);
-    if (object->data) {
+    if (object->pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(object);
         }
-        object->count = 0;
+        object->iSize = 0;
     }
 }
 }   // namespace ns_ClearArray_FunctionDebugInfo
@@ -2702,7 +2702,7 @@ namespace ns_ClearArray_PropertyGroupInfo {
 struct OwnedObject;
 
 struct ObjectList {
-    void* unk00;
+    void* pScrapHeap;
     BSTArrayHeapAllocator allocator;   // 0x08
     BSTArrayBase base;                 // 0x18
 };
@@ -2749,7 +2749,7 @@ namespace ns_ClearArray_BSScript_UnlinkedTypes_StructOrderInfo_BSScrapArrayAlloc
 struct OwnedObject;
 
 struct ObjectList {
-    void* unk00;
+    void* pScrapHeap;
     BSTArrayHeapAllocator allocator;   // 0x08
     BSTArrayBase base;                 // 0x18
 };
@@ -2970,106 +2970,106 @@ BSContainer::ForEachResult BSTArray<BSScript::UnlinkedTypes::StructOrderInfo*, B
 namespace ns_BSTScatterTableBase_KillTable_BSScriptUnlinkedTypes {
 // Allocator-shaped member: the engine heap manager followed by its block.
 struct Allocator {
-    void* heap;   // +0
-    void* data;   // +8
+    void* pThreadScrapHeap;   // +0
+    void* pTable;   // +8
 };
 
 // One 0x10-byte slot: a key pair and an owned pointer that the callback releases.
-struct Item {
-    uint32_t unknown00;
-    uint32_t unknown04;
-    void* unknown08;
+struct BSTScatterTableEntry_unsigned_int_unsigned_int {
+    uint32_t Key;
+    uint32_t Value;
+    void* pNext;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     uint32_t unknown00;
-    uint32_t count;      // +0x04
-    uint32_t unknown08;  // +0x08
-    uint32_t unknown0C;  // +0x0c
-    void* unknown10;     // +0x10
+    uint32_t uiSize;      // +0x04
+    uint32_t uiFree;  // +0x08
+    uint32_t uiLastFree;  // +0x0c
+    void* pTerminator;     // +0x10
     Allocator allocator; // heap +0x18, data +0x20
 };
 
-typedef void (*ItemCallback)(Item* item, uint32_t* field);
+typedef void (*ItemCallback)(BSTScatterTableEntry_unsigned_int_unsigned_int* item, uint32_t* field);
 
 void ScrapHeap_Deallocate(void* heap, void* block);
 
-void BSTScatterTableBase_KillTable_BSScriptUnlinkedTypes(Container* self, ItemCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSScriptUnlinkedTypes(BSTScatterTableBase* self, ItemCallback aFunctor, bool abFreeMemory)
 {
-    Item* pentry = (Item*)self->allocator.data;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pentry = (BSTScatterTableEntry_unsigned_int_unsigned_int*)self->allocator.pTable;
     if (pentry != 0) {
-        uint32_t uisize = self->count;
+        uint32_t uisize = self->uiSize;
         while (uisize) {
             --uisize;
-            if (pentry->unknown08 != 0) {
-                aFunctor(pentry, &pentry->unknown04);
-                pentry->unknown08 = 0;
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
             }
             ++pentry;
         }
         if (abFreeMemory) {
-            ScrapHeap_Deallocate(self->allocator.heap, self->allocator.data);
-            self->count = 0;
-            self->allocator.data = 0;
+            ScrapHeap_Deallocate(self->allocator.pThreadScrapHeap, self->allocator.pTable);
+            self->uiSize = 0;
+            self->allocator.pTable = 0;
         }
     } else {
-        self->count = 0;
+        self->uiSize = 0;
     }
-    self->unknown08 = self->count;
-    self->unknown0C = self->count;
+    self->uiFree = self->uiSize;
+    self->uiLastFree = self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSScriptUnlinkedTypes
 
 // @f4 0x1427905a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uchar_BSTScatterTableScrapAllocator {
-struct Entry {
-    void* name;
+struct BSTScatterTableEntry_BSFixedString_unsigned_char {
+    void* Key;
     uint64_t value;
-    void* object;
+    void* pNext;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
-    void* allocator;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
+    void* pThreadScrapHeap;
+    BSTScatterTableEntry_BSFixedString_unsigned_char* pTable;
 };
 
-typedef void (*Callback)(Entry* entry, uint64_t* value);
+typedef void (*Callback)(BSTScatterTableEntry_BSFixedString_unsigned_char* entry, uint64_t* value);
 
 extern void ScrapHeap_Deallocate(void* allocator, void* memory);
-extern void BSFixedString_dtor(Entry* entry);
+extern void BSFixedString_dtor(BSTScatterTableEntry_BSFixedString_unsigned_char* entry);
 
 // Runs a callback on each live entry, releases it and optionally frees the entry storage.
-void BSTScatterTableBase_KillTable_uchar_BSTScatterTableScrapAllocator(Table* table, Callback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_uchar_BSTScatterTableScrapAllocator(BSTScatterTableBase* table, Callback aFunctor, bool abFreeMemory)
 {
-    Entry* pentry = table->entries;
+    BSTScatterTableEntry_BSFixedString_unsigned_char* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->count;
+        uint32_t uisize = table->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (pentry->object) {
+                if (pentry->pNext) {
                     aFunctor(pentry, &pentry->value);
-                    pentry->object = 0;
+                    pentry->pNext = 0;
                     BSFixedString_dtor(pentry);
                 }
                 ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            ScrapHeap_Deallocate(table->allocator, table->entries);
-            table->count = 0;
-            table->entries = 0;
+            ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
+            table->uiSize = 0;
+            table->pTable = 0;
         }
     } else {
-        table->count = 0;
+        table->uiSize = 0;
     }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
+    table->uiFree = table->uiSize;
+    table->uiLastFree = table->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uchar_BSTScatterTableScrapAllocator
 
@@ -3493,33 +3493,33 @@ struct EntryObject {
     uint8_t unk68[0x20];  // 0x68
 };
 
-struct Entry {
-    RefSlot* key;                 // 0x00
-    EntryObject* object;  // 0x08
-    int64_t unk10;                // 0x10
+struct BSTScatterTableEntry {
+    RefSlot* Key;                 // 0x00
+    EntryObject* Value;  // 0x08
+    int64_t pNext;                // 0x10
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t unk00;                // 0x00
-    uint32_t count;                // 0x04
-    uint32_t unk08;                // 0x08
-    uint32_t unk0c;                // 0x0c
+    uint32_t uiSize;                // 0x04
+    uint32_t uiFree;                // 0x08
+    uint32_t uiLastFree;                // 0x0c
     uint32_t unk10;                // 0x10
     uint32_t unk14;                // 0x14
-    void* allocator;               // 0x18
-    Entry* entries;      // 0x20
+    void* pThreadScrapHeap;               // 0x18
+    BSTScatterTableEntry* pTable;      // 0x20
 };
 
-int BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer(Table* table, void* aFunctor, bool abFreeMemory)
+int BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer(BSTScatterTableBase* table, void* aFunctor, bool abFreeMemory)
 {
-    Entry* pentry = table->entries;
+    BSTScatterTableEntry* pentry = table->pTable;
     if (pentry != 0) {
-        uint32_t uisize = table->count;
+        uint32_t uisize = table->uiSize;
         if (uisize != 0) {
             do {
                 --uisize;
-                if (pentry->unk10 != 0) {
-                    EntryObject* object = pentry->object;
+                if (pentry->pNext != 0) {
+                    EntryObject* object = pentry->Value;
                     if (object != 0) {
                         BSTScatterTableBase_dtor_BSFixedString_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(object->unk68);
                         BSTScatterTableBase_dtor_ByteCode(object->unk38);
@@ -3529,23 +3529,23 @@ int BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer(T
                         }
                         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
                     }
-                    pentry->unk10 = 0;
+                    pentry->pNext = 0;
                     BSFixedString_dtor((RefSlot*)pentry);
                 }
                 ++pentry;
             } while (uisize != 0);
         }
         if (abFreeMemory) {
-            ScrapHeap_Deallocate(table->allocator, table->entries);
-            table->count = 0;
-            table->entries = 0;
+            ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
+            table->uiSize = 0;
+            table->pTable = 0;
         }
     } else {
-        table->count = 0;
+        table->uiSize = 0;
     }
-    table->unk08 = table->count;
-    table->unk0c = table->count;
-    return table->count;
+    table->uiFree = table->uiSize;
+    table->uiLastFree = table->uiSize;
+    return table->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_ObjStruct_BSContainer
 
@@ -3555,55 +3555,55 @@ void BSScript_UnlinkedTypes_Property_Clear(void* obj);
 void BSFixedString_dtor(void* obj);
 void ScrapHeap_Deallocate(void* allocator, void* block);
 
-struct SubFirst { uint64_t m_a; uint64_t m_b; uint64_t m_c; };
-struct SubSecond { uint64_t m_value; };
-struct SubThird { uint64_t m_value; };
-struct WorkNode { uint64_t m_slot0; SubFirst m_first; SubSecond m_second; SubThird m_third; };
-struct WorkBlock { void* m_block; WorkNode m_node; };
-struct Bucket { uint64_t m_slot0; WorkNode* m_nodes; uint64_t m_count; };
-struct Ctx {
+struct SubFirst { uint64_t sType; uint64_t pGetFunction; uint64_t pSetFunction; };
+struct SubSecond { uint64_t pData; };
+struct SubThird { uint64_t pData; };
+struct BSScript_UnlinkedTypes_Property { uint64_t m_slot0; SubFirst m_first; SubSecond sAutoVar; SubThird sDocString; };
+struct WorkBlock { void* m_block; BSScript_UnlinkedTypes_Property m_node; };
+struct BSTScatterTableEntry { uint64_t Key; BSScript_UnlinkedTypes_Property* Value; uint64_t pNext; };
+struct BSTScatterTableBase {
     uint32_t m_slot0;
-    uint32_t m_count;
-    uint32_t m_a;
-    uint32_t m_b;
-    uint64_t m_slot10;
-    void* m_allocator;
-    Bucket* m_buckets;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
+    void* pThreadScrapHeap;
+    BSTScatterTableEntry* pTable;
 };
 
-void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Property_BSContainer(Ctx* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Property_BSContainer(BSTScatterTableBase* self, void* aFunctor, bool abFreeMemory)
 {
-    Bucket* pentry = self->m_buckets;
+    BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr) {
-        uint32_t uisize = self->m_count;
+        uint32_t uisize = self->uiSize;
         while (uisize != 0) {
             --uisize;
-            if (pentry->m_count != 0) {
-                WorkNode* node = pentry->m_nodes;
+            if (pentry->pNext != 0) {
+                BSScript_UnlinkedTypes_Property* node = pentry->Value;
                 if (node != nullptr) {
                     BSScript_UnlinkedTypes_Property_Clear(node);
-                    BSFixedString_dtor(&node->m_third);
-                    BSFixedString_dtor(&node->m_second);
+                    BSFixedString_dtor(&node->sDocString);
+                    BSFixedString_dtor(&node->sAutoVar);
                     BSFixedString_dtor(&node->m_first);
                     WorkBlock* blk = reinterpret_cast<WorkBlock*>(reinterpret_cast<char*>(node) - sizeof(void*));
                     ScrapHeap_Deallocate(blk->m_block, blk);
                 }
-                pentry->m_count = 0;
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
-            pentry = reinterpret_cast<Bucket*>(reinterpret_cast<char*>(pentry) + sizeof(Bucket));
+            pentry = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<char*>(pentry) + sizeof(BSTScatterTableEntry));
         }
         if (abFreeMemory) {
-            ScrapHeap_Deallocate(self->m_allocator, self->m_buckets);
-            self->m_count = 0;
-            self->m_buckets = nullptr;
+            ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
+            self->uiSize = 0;
+            self->pTable = nullptr;
         }
     } else {
-        self->m_count = 0;
+        self->uiSize = 0;
     }
-    uint32_t v = self->m_count;
-    self->m_a = v;
-    self->m_b = v;
+    uint32_t v = self->uiSize;
+    self->uiFree = v;
+    self->uiLastFree = v;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BSScript_UnlinkedTypes_Property_BSContainer
 
@@ -3738,7 +3738,7 @@ extern "C" {
 }
 
 struct Str {
-    void* ptr;
+    void* pData;
     void Init() { BSFixedString_ctor(this); }
     ~Str() { BSFixedString_dtor(this); }
 };
@@ -3814,7 +3814,7 @@ extern "C" {
 }
 
 struct Str {
-    void* ptr;
+    void* pData;
     void Init() { BSFixedString_ctor(this); }
     ~Str() { BSFixedString_dtor(this); }
 };
@@ -3890,7 +3890,7 @@ extern "C" {
 }
 
 struct Str {
-    void* ptr;
+    void* pData;
     void Init() { BSFixedString_ctor(this); }
     ~Str() { BSFixedString_dtor(this); }
 };
@@ -3927,75 +3927,75 @@ void SendMsg(void* self, void* aFunctorOrString, void* apFilename, uint32_t aSev
 
 // @f4 0x142790ec0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_unsigned_int
 {
-    uint32_t key;
-    uint32_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_unsigned_int* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uint32_t* value)
+inline void Fill(BSTScatterTableEntry_unsigned_int_unsigned_int* entry, BSTScatterTableEntry_unsigned_int_unsigned_int* next, const uint32_t* key, const uint32_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry_unsigned_int_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_unsigned_int* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_unsigned_int* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry_unsigned_int_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_unsigned_int_unsigned_int* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(table, entries);
+                BSTScatterTableEntry_unsigned_int_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(pentry, phead->next, aKey, aValue);
-                        phead->next = pentry;
+                        Fill(pentry, phead->pNext, aKey, aValue);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = pentry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -4012,22 +4012,22 @@ struct Key {
     uint32_t value;
 };
 
-struct Object {
+struct BSTScatterTableBase {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator(Object* object);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator(BSTScatterTableBase* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_BSTScatterTableScrapAllocator_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_uint_BSTScatterTableScrapAllocator_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
     BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTScatterTableScrapAllocator_BSTScatterTableKernel
@@ -4063,25 +4063,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
-struct Entry {
+struct BSTDefaultScrapScatterTable_unsigned_int_unsigned_int {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
-Entry* BSTDefaultScrapScatterTable_unsigned_int_unsigned_int_ctor(Entry* entry)
+BSTDefaultScrapScatterTable_unsigned_int_unsigned_int* BSTDefaultScrapScatterTable_unsigned_int_unsigned_int_ctor(BSTDefaultScrapScatterTable_unsigned_int_unsigned_int* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -4127,25 +4127,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
-struct Entry {
+struct BSTScatterTableBase {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
-Entry* BSTScatterTableBase_ctor_uint_BSTScatterTableScrapAllocator(Entry* entry)
+BSTScatterTableBase* BSTScatterTableBase_ctor_uint_BSTScatterTableScrapAllocator(BSTScatterTableBase* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -4168,19 +4168,19 @@ struct HeapPool
 extern HeapPool MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-struct HeapHandle
+struct BSTScatterTableScrapAllocator
 {
-	HeapHandle();
+	BSTScatterTableScrapAllocator();
 
-	void* heap;  // 00
+	void* pThreadScrapHeap;  // 00
 };
 
 // src: reasoned name (constructor storing the heap pointer)
-HeapHandle::HeapHandle()
+BSTScatterTableScrapAllocator::BSTScatterTableScrapAllocator()
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	heap = MemoryManager_Instance_cbuffer.MemoryManager_GetThreadScrapHeap();
+	pThreadScrapHeap = MemoryManager_Instance_cbuffer.MemoryManager_GetThreadScrapHeap();
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_uint
 
@@ -4204,21 +4204,21 @@ struct ScatterTableScrapHeap {
     void* heap;
 };
 
-struct ScrapScatterTable {
-    ScrapScatterTable();
+struct BSTScrapHashMap_unsigned_int_unsigned_int {
+    BSTScrapHashMap_unsigned_int_unsigned_int();
 
     char pad00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    void* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     ScatterTableScrapHeap scrapHeap;
-    void* entries;
+    void* pTable;
 };
 
 // src: reasoned name (scatter table on the thread scrap heap: empty table, heap fetched from the pool)
-ScrapScatterTable::ScrapScatterTable()
-    : capacity(0), freeCount(0), freeIndex(0), sentinel(&BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator), entries(0)
+BSTScrapHashMap_unsigned_int_unsigned_int::BSTScrapHashMap_unsigned_int_unsigned_int()
+    : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_uint_BSTScatterTableScrapAllocator), pTable(0)
 {
 }
 }   // namespace ns_BSTScrapHashMap_unsigned_int_unsigned_int_ctor
@@ -4409,7 +4409,7 @@ struct CreationParameters
     unsigned char bStatic; // +0x30
     uint8_t pad31[0x3];
     int uiUserFlags; // +0x34
-    unsigned char m38; // +0x38
+    void* sDocString; // +0x38
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -4437,7 +4437,7 @@ void* BSScript_Internal_NativeFunctionStub_CreationParameters_ctor(CreationParam
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_ctor_2(&apArg1->m38, BSFixedString_QEmptyString_empty);
+    BSFixedString_ctor_2(&apArg1->sDocString, BSFixedString_QEmptyString_empty);
     return apArg1;
 }
 }   // namespace ns_BSScript_Internal_NativeFunctionStub_CreationParameters_ctor
@@ -4465,7 +4465,7 @@ struct NativeFunctionStub
     unsigned char bCallableFromTasklets; // +0x41
     uint8_t pad42[0x2];
     int uiUserFlags; // +0x44
-    unsigned char m48; // +0x48
+    void* sDocString; // +0x48
 };
 
 struct CreationParameters
@@ -4481,7 +4481,7 @@ struct CreationParameters
     unsigned char bStatic; // +0x30
     uint8_t pad31[0x3];
     int uiUserFlags; // +0x34
-    unsigned char m38; // +0x38
+    void* sDocString; // +0x38
 };
 
 extern unsigned char BSScript_Internal_NativeFunctionStub_vftable[];
@@ -4501,7 +4501,7 @@ NativeFunctionStub* BSScript_Internal_NativeFunctionStub_ctor(NativeFunctionStub
     apArg1->bStatic = akParams->bStatic;
     apArg1->bCallableFromTasklets = 0;
     apArg1->uiUserFlags = akParams->uiUserFlags;
-    BSFixedString_ctor_2(&apArg1->m48, &akParams->m38);
+    BSFixedString_ctor_2(&apArg1->sDocString, &akParams->sDocString);
     BSScript_Internal_VDescTable_Adopt(&apArg1->m30, &akParams->m20);
     return apArg1;
 }
@@ -4537,23 +4537,23 @@ BSScript_UnlinkedTypes_UnpackInstructionsFunctor_ctor(uint64_t *self,uint64_t ar
 
 // @f4 0x142791860
 namespace ns_BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_ptr {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_ptr* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor()
+void BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_ptr::BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -4563,23 +4563,23 @@ void AllocatorArray::BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor(
 
 // @f4 0x142791890
 namespace ns_BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_ptr {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_ptr* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor()
+void BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_ptr::BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -4613,23 +4613,23 @@ void ScrapArray::BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor()
 
 // @f4 0x1427918f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_FunctionDebugInfo {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_dtor_FunctionDebugInfo();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_FunctionDebugInfo()
+void BSTArray::BSTArray_dtor_FunctionDebugInfo()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -4639,23 +4639,23 @@ void AllocatorArray::BSTArray_dtor_FunctionDebugInfo()
 
 // @f4 0x142791920  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo()
+void BSTArray::BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -4665,23 +4665,23 @@ void AllocatorArray::BSTArray_dtor_UnlinkedTypes_PropertyGroupInfo()
 
 // @f4 0x142791950  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_StructOrderInfo {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_dtor_StructOrderInfo();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_dtor_StructOrderInfo()
+void BSTArray::BSTArray_dtor_StructOrderInfo()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -4749,27 +4749,27 @@ struct HashEntry
 	HashEntry* next;
 };
 
-struct HashTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	HashEntry* sentinel;
-	void* allocator;
-	HashEntry* entries;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	HashEntry* pTerminator;
+	void* pThreadScrapHeap;
+	HashEntry* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_uint_BSTScatterTableScrapAllocator(HashEntry* entry, uint32_t* value);
 void ScrapHeap_Deallocate(void* allocator, HashEntry* entries);
 
 // Destroys every used entry, frees the entry block and resets the counts.
-void BSTScatterTableBase_dtor_uint_BSTScatterTableScrapAllocator(HashTable* table)
+void BSTScatterTableBase_dtor_uint_BSTScatterTableScrapAllocator(BSTScatterTableBase* table)
 {
-	HashEntry* entry = table->entries;
+	HashEntry* entry = table->pTable;
 	if (entry)
 	{
-		uint32_t remaining = table->capacity;
+		uint32_t remaining = table->uiSize;
 		while (remaining)
 		{
 			--remaining;
@@ -4780,17 +4780,17 @@ void BSTScatterTableBase_dtor_uint_BSTScatterTableScrapAllocator(HashTable* tabl
 			}
 			++entry;
 		}
-		ScrapHeap_Deallocate(table->allocator, table->entries);
-		table->capacity = 0;
-		table->freeCount = 0;
-		table->entries = NULL;
+		ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
+		table->uiSize = 0;
+		table->uiFree = 0;
+		table->pTable = NULL;
 	}
 	else
 	{
-		table->capacity = 0;
-		table->freeCount = 0;
+		table->uiSize = 0;
+		table->uiFree = 0;
 	}
-	table->freeOffset = 0;
+	table->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_uint_BSTScatterTableScrapAllocator
 
@@ -4798,17 +4798,17 @@ void BSTScatterTableBase_dtor_uint_BSTScatterTableScrapAllocator(HashTable* tabl
 namespace ns_BSTScatterTableBase_dtor_uchar_BSTScatterTableScrapAllocator {
 
 
-struct TableEntry
+struct BSTScatterTableEntry_BSFixedString_unsigned_char
 {
     FixedString key;
     void* value;
-    TableEntry* next;
+    BSTScatterTableEntry_BSFixedString_unsigned_char* pNext;
 };
 
 struct TableSize
 {
-    uint32_t capacity;
-    uint32_t freeCount;
+    uint32_t uiSize;
+    uint32_t uiFree;
 };
 
 struct StringTable
@@ -4816,9 +4816,9 @@ struct StringTable
     uint32_t allocatorFlags;
     TableSize size;
     uint32_t nextFree;
-    TableEntry* chainEnd;
+    BSTScatterTableEntry_BSFixedString_unsigned_char* chainEnd;
     ScrapHeap* heap;
-    TableEntry* entries;
+    BSTScatterTableEntry_BSFixedString_unsigned_char* entries;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator(FixedString* key, void** value);
@@ -4827,30 +4827,30 @@ void ScrapHeap_Deallocate(ScrapHeap* heap, void* entries);
 
 void BSTScatterTableBase_dtor_uchar_BSTScatterTableScrapAllocator(StringTable* table)
 {
-    TableEntry* entry = table->entries;
+    BSTScatterTableEntry_BSFixedString_unsigned_char* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->size.capacity;
+        uint32_t remaining = table->size.uiSize;
         while (remaining)
         {
             --remaining;
-            if (entry->next)
+            if (entry->pNext)
             {
                 BSTScatterTableKernel_NoOpFunctor_uchar_BSTScatterTableScrapAllocator(&entry->key, &entry->value);
-                entry->next = 0;
+                entry->pNext = 0;
                 BSFixedString_dtor(&entry->key);
             }
             ++entry;
         }
         ScrapHeap_Deallocate(table->heap, table->entries);
-        table->size.capacity = 0;
-        table->size.freeCount = 0;
+        table->size.uiSize = 0;
+        table->size.uiFree = 0;
         table->entries = 0;
     }
     else
     {
-        table->size.capacity = 0;
-        table->size.freeCount = 0;
+        table->size.uiSize = 0;
+        table->size.uiFree = 0;
     }
     table->nextFree = 0;
 }
@@ -5111,11 +5111,11 @@ void BuildInstructionOffsetMapFunctor::BSScript_UnlinkedTypes_BuildInstructionOf
 // @f4 0x142791d90
 namespace ns_BSScript_Internal_NativeFunctionStub_CreationParameters_dtor {
 struct CreationParameters {
-    char a[8];     // 00
-    char b[8];     // 08
+    char sName[8];     // 00
+    char sObjName[8];     // 08
     char c[0x10];  // 10
     char d[0x18];  // 20
-    char e[8];     // 38
+    char sDocString[8];     // 38
 };
 void BSFixedString_dtor(void* member);
 void BSScript_Internal_VDescTable_dtor(void* member);
@@ -5123,11 +5123,11 @@ void BSScript_Internal_VDescTable_dtor(void* member);
 // Tears down the members at +0x38, +0x20, +0x10, +8 and +0.
 void BSScript_Internal_NativeFunctionStub_CreationParameters_dtor(CreationParameters* object)
 {
-    BSFixedString_dtor(object->e);
+    BSFixedString_dtor(object->sDocString);
     BSScript_Internal_VDescTable_dtor(object->d);
     BSFixedString_dtor(object->c);
-    BSFixedString_dtor(object->b);
-    BSFixedString_dtor(object->a);
+    BSFixedString_dtor(object->sObjName);
+    BSFixedString_dtor(object->sName);
 }
 }   // namespace ns_BSScript_Internal_NativeFunctionStub_CreationParameters_dtor
 
@@ -5136,7 +5136,7 @@ namespace ns_BSScript_Internal_NativeFunctionStub_dtor {
 // Interned engine string.
 struct BSFixedString
 {
-    const char* data;
+    const char* pData;
 
     ~BSFixedString() { BSFixedString_dtor(this); }
     static void BSFixedString_dtor(BSFixedString* string) throw();
@@ -5167,12 +5167,12 @@ public:
     void BSScript_Internal_NativeFunctionStub_dtor();
 
     uint64_t unk08;
-    BSFixedString name;        // 0x10
-    BSFixedString className;   // 0x18
-    BSFixedString stateName;   // 0x20
-    uint64_t unk28;
+    BSFixedString sName;        // 0x10
+    BSFixedString sObjName;   // 0x18
+    BSFixedString sStateName;   // 0x20
+    uint64_t kRetType;
     FunctionParams params;     // 0x30
-    BSFixedString docString;   // 0x48
+    BSFixedString sDocString;   // 0x48
 };
 
 // Destroys the function's names and parameters.
@@ -5288,7 +5288,7 @@ namespace ns_BSContainer_HashMapDeleter_operator_call_Property {
 // A fixed string member: one pointer, eight bytes.  src: symbol (??1BSFixedString@@QEAA@XZ)
 class BSFixedString
 {
-    void* m_pData;
+    void* pData;
 public:
     ~BSFixedString();
 };
@@ -5298,29 +5298,29 @@ class BlockHeader;
 
 // The object being torn down; it starts eight bytes into its block.
 // src: reasoned name
-class ScriptObject
+class BSScript_UnlinkedTypes_Property
 {
 public:
     char pad0[8];           // +0x08
-    BSFixedString m_s08;    // +0x08
+    BSFixedString sType;    // +0x08
     char pad10[0x10];       // +0x10
-    BSFixedString m_s20;    // +0x20
-    BSFixedString m_s28;    // +0x28
+    BSFixedString sAutoVar;    // +0x20
+    BSFixedString sDocString;    // +0x28
 };
 
-void BSScript_UnlinkedTypes_Property_Clear(ScriptObject* aObject);
+void BSScript_UnlinkedTypes_Property_Clear(BSScript_UnlinkedTypes_Property* aObject);
 void ScrapHeap_Deallocate(void* aBlock, BlockHeader* aHeader);
 
 // Destroys the script object and returns the block to its pool.
 // src: reasoned name
-int BSContainer_HashMapDeleter_operator_call_Property(void* aUnused1, void* aUnused2, ScriptObject* apItem)
+int BSContainer_HashMapDeleter_operator_call_Property(void* aUnused1, void* aUnused2, BSScript_UnlinkedTypes_Property* apItem)
 {
     if (apItem)
     {
         BSScript_UnlinkedTypes_Property_Clear(apItem);
-        apItem->m_s28.~BSFixedString();
-        apItem->m_s20.~BSFixedString();
-        apItem->m_s08.~BSFixedString();
+        apItem->sDocString.~BSFixedString();
+        apItem->sAutoVar.~BSFixedString();
+        apItem->sType.~BSFixedString();
         ScrapHeap_Deallocate(*(void**)((char*)apItem - 8), (BlockHeader*)((char*)apItem - 8));
     }
     return BSContainer::Continue;
@@ -5362,18 +5362,18 @@ struct HandleState
     uint64_t attributes;
 };
 
-struct HandleOwner : HandleState
+struct BSTScatterTableEntry_BSFixedString_unsigned_char : HandleState
 {
-    void* owner;
+    void* pNext;
 
-    HandleOwner* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_uchar(uint32_t deleteFlags);
+    BSTScatterTableEntry_BSFixedString_unsigned_char* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_uchar(uint32_t deleteFlags);
 };
 
 void BSFixedString_dtor(HandleState* state);
 
-HandleOwner* HandleOwner::BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_uchar(uint32_t deleteFlags)
+BSTScatterTableEntry_BSFixedString_unsigned_char* BSTScatterTableEntry_BSFixedString_unsigned_char::BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_uchar(uint32_t deleteFlags)
 {
-    owner = 0;
+    pNext = 0;
     BSFixedString_dtor(this);
     if (deleteFlags & 1)
     {
@@ -5415,7 +5415,7 @@ struct BSFixedString
 {
     ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI. BSScript::Internal::CachedErrorMessage, the base of every CachedErrorMessageImpl<>.
@@ -5441,7 +5441,7 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
     }
 
-    BSFixedString capturedName;  // 10
+    BSFixedString sCachedValue;  // 10
 };
 
 // src: RTTI. CachedErrorMessageImpl<lambda_101df2fa...>, virtual slot 0 (scalar deleting destructor).
@@ -5468,7 +5468,7 @@ struct BSFixedString
 {
     ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI. BSScript::Internal::CachedErrorMessage, the base of every CachedErrorMessageImpl<>.
@@ -5494,7 +5494,7 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
     }
 
-    BSFixedString capturedName;  // 10
+    BSFixedString sCachedValue;  // 10
 };
 
 // src: RTTI. CachedErrorMessageImpl<lambda_2941130b...>, virtual slot 0 (scalar deleting destructor).
@@ -5521,7 +5521,7 @@ struct BSFixedString
 {
     ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI. BSScript::Internal::CachedErrorMessage, the base of every CachedErrorMessageImpl<>.
@@ -5547,7 +5547,7 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
     }
 
-    BSFixedString capturedName;  // 10
+    BSFixedString sCachedValue;  // 10
 };
 
 // src: RTTI. CachedErrorMessageImpl<lambda_3215cdc4...>, virtual slot 0 (scalar deleting destructor).
@@ -5574,7 +5574,7 @@ struct BSFixedString
 {
     ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI. BSScript::Internal::CachedErrorMessage, the base of every CachedErrorMessageImpl<>.
@@ -5600,7 +5600,7 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
     }
 
-    BSFixedString capturedName;  // 10
+    BSFixedString sCachedValue;  // 10
 };
 
 // src: RTTI. CachedErrorMessageImpl<lambda_3e02586c...>, virtual slot 0 (scalar deleting destructor).
@@ -5627,7 +5627,7 @@ struct BSFixedString
 {
     ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI. BSScript::Internal::CachedErrorMessage, the base of every CachedErrorMessageImpl<>.
@@ -5653,7 +5653,7 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
     }
 
-    BSFixedString capturedName;  // 10
+    BSFixedString sCachedValue;  // 10
 };
 
 // src: RTTI. CachedErrorMessageImpl<lambda_3f09d96f...>, virtual slot 0 (scalar deleting destructor).
@@ -5680,7 +5680,7 @@ struct BSFixedString
 {
     ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI. BSScript::Internal::CachedErrorMessage, the base of every CachedErrorMessageImpl<>.
@@ -5706,7 +5706,7 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
     }
 
-    BSFixedString capturedName;  // 10
+    BSFixedString sCachedValue;  // 10
 };
 
 // src: RTTI. CachedErrorMessageImpl<lambda_642ffada...>, virtual slot 0 (scalar deleting destructor).
@@ -5733,7 +5733,7 @@ struct BSFixedString
 {
     ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI. BSScript::Internal::CachedErrorMessage, the base of every CachedErrorMessageImpl<>.
@@ -5759,7 +5759,7 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
     }
 
-    BSFixedString capturedName;  // 10
+    BSFixedString sCachedValue;  // 10
 };
 
 // src: RTTI. CachedErrorMessageImpl<lambda_9fbbb53d...>, virtual slot 0 (scalar deleting destructor).
@@ -5786,7 +5786,7 @@ struct BSFixedString
 {
     ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI. BSScript::Internal::CachedErrorMessage, the base of every CachedErrorMessageImpl<>.
@@ -5812,7 +5812,7 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
     }
 
-    BSFixedString capturedName;  // 10
+    BSFixedString sCachedValue;  // 10
 };
 
 // src: RTTI. CachedErrorMessageImpl<lambda_a2cee023...>, virtual slot 0 (scalar deleting destructor).
@@ -5839,7 +5839,7 @@ struct BSFixedString
 {
     ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI. BSScript::Internal::CachedErrorMessage, the base of every CachedErrorMessageImpl<>.
@@ -5865,7 +5865,7 @@ public:
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
     }
 
-    BSFixedString capturedName;  // 10
+    BSFixedString sCachedValue;  // 10
 };
 
 // src: RTTI. CachedErrorMessageImpl<lambda_f2b91fcc...>, virtual slot 0 (scalar deleting destructor).
@@ -5896,8 +5896,8 @@ struct Argument {
         InternedString = 8
     };
 
-    Kind kind;
-    PackedString text;
+    Kind kType;
+    PackedString cValBuffer;
 };
 
 void BSFixedString_dtor(PackedString* text);
@@ -5906,10 +5906,10 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 Argument* BSScript_ByteCode_Argument_scalar_deleting_dtor(Argument* value, uint32_t deleteFlags)
 {
-    const Argument::Kind kind = value->kind;
+    const Argument::Kind kind = value->kType;
     if (kind == Argument::String || kind == Argument::LocalizedString ||
         kind == Argument::InternedString)
-        BSFixedString_dtor(&value->text);
+        BSFixedString_dtor(&value->cValBuffer);
 
     if (deleteFlags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -6034,12 +6034,12 @@ CountInstructionInfo* CountInstructionInfo::BSScript_UnlinkedTypes_CountInstruct
 // @f4 0x1427928d0
 namespace ns_BSScript_UnlinkedTypes_FunctionDebugInfo_scalar_deleting_dtor {
 struct BSFixedString;
-struct BufferStorage;
+struct BSScrapArrayAllocator;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSScrapArrayAllocator_Deallocate(BufferStorage* storage) throw();
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* storage) throw();
 void BSTArrayBase_dtor(uint32_t* count) throw();
 void BSFixedString_dtor(BSFixedString* string) throw();
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -6055,21 +6055,21 @@ struct BSFixedString
     }
 };
 
-struct BufferStorage
+struct BSScrapArrayAllocator
 {
-    void* allocator;
-    void* buffer;
-    uint32_t capacity;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct BufferArray
 {
-    BufferStorage storage;
+    BSScrapArrayAllocator storage;
     uint32_t count;
 
     __forceinline ~BufferArray() throw()
     {
-        if (storage.buffer)
+        if (storage.pBuffer)
         {
             BSScrapArrayAllocator_Deallocate(&storage);
             count = 0;
@@ -6081,10 +6081,10 @@ struct BufferArray
 struct StringBufferRecord
 {
     void* dispatchTable;
-    BSFixedString name;
-    BSFixedString type;
-    BSFixedString path;
-    BufferArray buffers;
+    BSFixedString sObjectName;
+    BSFixedString sStateName;
+    BSFixedString sFunctionName;
+    BufferArray InstructionLineNumberA;
 
     __forceinline ~StringBufferRecord() throw() {}
     StringBufferRecord* BSScript_UnlinkedTypes_FunctionDebugInfo_scalar_deleting_dtor(uint32_t flags);
@@ -6203,7 +6203,7 @@ struct NativeFunctionStub
     uint8_t pad21[0xf];
     unsigned char m30; // +0x30
     uint8_t pad31[0x17];
-    unsigned char m48; // +0x48
+    void* sDocString; // +0x48
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -6216,7 +6216,7 @@ void* BSScript_Internal_VDescTable_dtor(void*);
 
 void* BSScript_Internal_NativeFunctionStub_scalar_deleting_dtor(NativeFunctionStub* apArg1, int apArg2)
 {
-    BSFixedString_dtor(&apArg1->m48);
+    BSFixedString_dtor(&apArg1->sDocString);
     BSScript_Internal_VDescTable_dtor(&apArg1->m30);
     BSFixedString_dtor(&apArg1->m20);
     BSFixedString_dtor(&apArg1->m18);
@@ -6292,8 +6292,8 @@ namespace ns_BSScript_UnlinkedTypes_Property_scalar_deleting_dtor {
 struct Property {
     char pad00[8];
     char a[0x18];  // 08
-    char b[8];     // 20
-    char c[8];     // 28
+    char sAutoVar[8];     // 20
+    char sDocString[8];     // 28
 };
 void BSScript_UnlinkedTypes_Property_Clear(Property* object);
 void BSFixedString_dtor(void* member);
@@ -6303,8 +6303,8 @@ void ScrapHeap_Deallocate(void* heap, void* block);
 Property* BSScript_UnlinkedTypes_Property_scalar_deleting_dtor(Property* object, uint32_t flags)
 {
     BSScript_UnlinkedTypes_Property_Clear(object);
-    BSFixedString_dtor(object->c);
-    BSFixedString_dtor(object->b);
+    BSFixedString_dtor(object->sDocString);
+    BSFixedString_dtor(object->sAutoVar);
     BSFixedString_dtor(object->a);
     if ((flags & 1) && object) {
         char* block = reinterpret_cast<char*>(object) - 8;
@@ -6520,27 +6520,27 @@ void BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_Clear(ArgumentArr
 namespace ns_BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_DestructItems {
 // An entry in the dispatch table: a kind tag followed by the two words of the
 // object it describes.
-struct TaggedEntry {
-    uint32_t kind;
+struct BSScript_ByteCode_Argument {
+    uint32_t kType;
     uint32_t value0;
     uint32_t value1;
 };
 
 // A dynamic array whose first member is its element storage.
-struct TaggedEntryArray {
-    TaggedEntry* entries;
+struct BSTArray_BSScript_ByteCode_Argument {
+    BSScript_ByteCode_Argument* pBuffer;
 };
 
 extern "C" void BSFixedString_dtor(uint32_t* value);
 
 // Walks the range [first, first + count) of the table and releases the object
 // attached to every entry of a kind that owns one.
-void BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_DestructItems(TaggedEntryArray* table, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_BSScript_ByteCode_Argument_BSTArrayHeapAllocator_DestructItems(BSTArray_BSScript_ByteCode_Argument* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    TaggedEntry* ploc = table->entries + aiStartIndex;
+    BSScript_ByteCode_Argument* ploc = table->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
     {
-        if (ploc->kind == 1 || ploc->kind == 2 || ploc->kind == 8)
+        if (ploc->kType == 1 || ploc->kType == 2 || ploc->kType == 8)
             BSFixedString_dtor(&ploc->value0);
     }
 }
@@ -6643,8 +6643,8 @@ struct InstructionDefinition;
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
-    void* m10; // +0x10
+    Object2* Functor; // +0x8
+    void* sCachedValue; // +0x10
 };
 
 struct Object2
@@ -6662,7 +6662,7 @@ struct Object3
 struct InstructionDefinition
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* sInstruction; // +0x8
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -6684,13 +6684,13 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3215cdc4_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
+        if (apArg1->sCachedValue == BSFixedString_QEmptyString_empty)
         {
-            BSsprintf_char_uint64(tmp, 0x400, "Argument %u on instruction %s must be %s", apArg1->m8->m0->m0, apArg1->m8->m8->m8, apArg1->m8->m10);
-            BSFixedString_operator_shl(&apArg1->m10, tmp);
+            BSsprintf_char_uint64(tmp, 0x400, "Argument %u on instruction %s must be %s", apArg1->Functor->m0->m0, apArg1->Functor->m8->sInstruction, apArg1->Functor->m10);
+            BSFixedString_operator_shl(&apArg1->sCachedValue, tmp);
         }
     }
-    BSFixedString_operator_assign(arMessage, &apArg1->m10);
+    BSFixedString_operator_assign(arMessage, &apArg1->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3215cdc4_GetErrorMsg
 
@@ -6705,21 +6705,21 @@ struct Object5;
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
-    void* m10; // +0x10
+    Object2* Functor; // +0x8
+    void* sCachedValue; // +0x10
 };
 
 struct Object2
 {
-    Object4* m0; // +0x0
-    Object5* m8; // +0x8
-    InstructionDefinition* m10; // +0x10
+    Object4* uicurArg; // +0x0
+    Object5* uicurInst; // +0x8
+    InstructionDefinition* kdefinition; // +0x10
 };
 
 struct InstructionDefinition
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* sInstruction; // +0x8
 };
 
 struct Object4
@@ -6751,13 +6751,13 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3e02586c_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
+        if (apArg1->sCachedValue == BSFixedString_QEmptyString_empty)
         {
-            BSsprintf_char_uint64(tmp, 0x400, "Failed to read argument %u on instruction %u (%s)", apArg1->m8->m0->m0, apArg1->m8->m8->m0, apArg1->m8->m10->m8);
-            BSFixedString_operator_shl(&apArg1->m10, tmp);
+            BSsprintf_char_uint64(tmp, 0x400, "Failed to read argument %u on instruction %u (%s)", apArg1->Functor->uicurArg->m0, apArg1->Functor->uicurInst->m0, apArg1->Functor->kdefinition->sInstruction);
+            BSFixedString_operator_shl(&apArg1->sCachedValue, tmp);
         }
     }
-    BSFixedString_operator_assign(arMessage, &apArg1->m10);
+    BSFixedString_operator_assign(arMessage, &apArg1->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3e02586c_GetErrorMsg
 
@@ -6770,13 +6770,13 @@ struct Object3;
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
-    void* m10; // +0x10
+    Object2* Functor; // +0x8
+    void* sCachedValue; // +0x10
 };
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    Object3* ucopcode; // +0x0
 };
 
 struct Object3
@@ -6803,13 +6803,13 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3f09d96f_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
+        if (apArg1->sCachedValue == BSFixedString_QEmptyString_empty)
         {
-            BSsprintf_char_uint64(tmp, 0x400, "Opcode too new for file version: 0x%Xh", apArg1->m8->m0->m0);
-            BSFixedString_operator_shl(&apArg1->m10, tmp);
+            BSsprintf_char_uint64(tmp, 0x400, "Opcode too new for file version: 0x%Xh", apArg1->Functor->ucopcode->m0);
+            BSFixedString_operator_shl(&apArg1->sCachedValue, tmp);
         }
     }
-    BSFixedString_operator_assign(arMessage, &apArg1->m10);
+    BSFixedString_operator_assign(arMessage, &apArg1->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_3f09d96f_GetErrorMsg
 
@@ -6852,7 +6852,7 @@ extern "C" uint8_t atexit_BSFixedString_QEmptyString_empty_address[];
 // An interned fixed string.  src: reasoned name
 struct BSFixedString
 {
-    const void* m_pData;  // 0x00
+    const void* pData;  // 0x00
 };
 
 extern "C" BSFixedString BSFixedString_QEmptyString_empty;
@@ -6862,8 +6862,8 @@ extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 struct OpcodeInfo
 {
     uint8_t m_auGap00[8];
-    uint8_t** m_pField08;   // 0x08
-    BSFixedString m_kStr10; // 0x10
+    uint8_t** Functor;   // 0x08
+    BSFixedString sCachedValue; // 0x10
 };
 
 // src: reasoned name — returns the opcode name, formatting it on first use.
@@ -6876,14 +6876,14 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_9fbbb53d_GetErrorMsg(Opcode
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty_address);
     }
 
-    if (info->m_kStr10.m_pData == BSFixedString_QEmptyString_empty.m_pData)
+    if (info->sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[0x400];
-        BSsprintf_char_uint64(buffer, 0x400, "Unknown opcode: 0x%Xh", **info->m_pField08);
-        BSFixedString_operator_shl(&info->m_kStr10, buffer);
+        BSsprintf_char_uint64(buffer, 0x400, "Unknown opcode: 0x%Xh", **info->Functor);
+        BSFixedString_operator_shl(&info->sCachedValue, buffer);
     }
 
-    BSFixedString_operator_assign(arMessage, &info->m_kStr10);
+    BSFixedString_operator_assign(arMessage, &info->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9fbbb53d_GetErrorMsg
 
@@ -6922,13 +6922,13 @@ struct Object3;
 struct Object
 {
     uint8_t pad0[0x8];
-    Object2* m8; // +0x8
-    void* m10; // +0x10
+    Object2* Functor; // +0x8
+    void* sCachedValue; // +0x10
 };
 
 struct Object2
 {
-    Object3* m0; // +0x0
+    Object3* uivarArgsLeft; // +0x0
 };
 
 struct Object3
@@ -6955,46 +6955,46 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f2b91fcc_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
+        if (apArg1->sCachedValue == BSFixedString_QEmptyString_empty)
         {
-            BSsprintf_char_uint64(tmp, 0x400, "Function call has %u parameters, and we only support up to %d", apArg1->m8->m0->m0, 0x1ff);
-            BSFixedString_operator_shl(&apArg1->m10, tmp);
+            BSsprintf_char_uint64(tmp, 0x400, "Function call has %u parameters, and we only support up to %d", apArg1->Functor->uivarArgsLeft->m0, 0x1ff);
+            BSFixedString_operator_shl(&apArg1->sCachedValue, tmp);
         }
     }
-    BSFixedString_operator_assign(arMessage, &apArg1->m10);
+    BSFixedString_operator_assign(arMessage, &apArg1->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f2b91fcc_GetErrorMsg
 
 // @f4 0x1427935c0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_unsigned_int
 {
     uint64_t value;     // 00
-    HashEntry* next;    // 08
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pNext;    // 08
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unk00;       // 00
-    uint32_t capacity;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
+    uint32_t uiSize;    // 04
+    uint32_t uiFree;   // 08
+    uint32_t uiLastFree;  // 0C
 };
 
 // Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(HashTable* table, HashEntry* apTable)
+BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableKernel_GetNewEntry_uint_BSTScatterTableScrapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_unsigned_int* apTable)
 {
-    HashEntry* presult = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->capacity - 1;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* presult = 0;
+    if (table->uiFree != 0) {
+        uint32_t mask = table->uiSize - 1;
         do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &apTable[table->freeOffset];
-            if (pentry->next == 0) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry_unsigned_int_unsigned_int* pentry = &apTable[table->uiLastFree];
+            if (pentry->pNext == 0) {
                 presult = pentry;
             }
         } while (presult == 0);
-        --table->freeCount;
+        --table->uiFree;
     }
     return presult;
 }
@@ -7036,13 +7036,13 @@ unsigned int BSTScatterTableKernel_HashToIndex_BSTScatterTableDefaultKVStorage_B
 struct ScatterTableSlot16
 {
     void* value;
-    ScatterTableSlot16* next;
+    ScatterTableSlot16* pNext;
 };
 
 struct ScatterTableHeader
 {
     unsigned int pad00;
-    unsigned int capacity;
+    unsigned int uiSize;
 };
 
 // src: reasoned name (marks every slot of a scatter table's entry block free)
@@ -7050,8 +7050,8 @@ void ScatterTable_ClearSlots(ScatterTableHeader* table, ScatterTableSlot16* apTa
 {
     if (apTable)
     {
-        for (unsigned int uisize = table->capacity; uisize != 0; --uisize, ++apTable)
-            apTable->next = 0;
+        for (unsigned int uisize = table->uiSize; uisize != 0; --uisize, ++apTable)
+            apTable->pNext = 0;
     }
 }
 
@@ -7091,21 +7091,21 @@ uint64_t BSBitReader::Peek(uint64_t count) const
 // @f4 0x1427936e0  bsmain/bsbitstream.h:234
 struct BitWriter
 {
-    uint64_t* words;
-    uint64_t bitPos;
+    uint64_t* pPtr;
+    uint64_t uiBitOffset;
 };
 
 void BSBitWriter_Poke(BitWriter* writer, uint64_t value, uint64_t bitCount)
 {
     uint64_t mask = (1ULL << bitCount) - 1;
     value &= mask;
-    uint64_t* words = writer->words;
-    uint64_t shift = writer->bitPos;
+    uint64_t* words = writer->pPtr;
+    uint64_t shift = writer->uiBitOffset;
     words[0] = (words[0] & ~(mask << shift)) | (value << shift);
-    if (writer->bitPos + bitCount > 64)
+    if (writer->uiBitOffset + bitCount > 64)
     {
-        uint64_t remaining = 64 - writer->bitPos;
-        writer->words[1] = (writer->words[1] & ~(mask >> remaining)) | (value >> remaining);
+        uint64_t remaining = 64 - writer->uiBitOffset;
+        writer->pPtr[1] = (writer->pPtr[1] & ~(mask >> remaining)) | (value >> remaining);
     }
 }
 
@@ -7126,62 +7126,62 @@ public:
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct ScatterEntry
+struct BSTScatterTableEntry_unsigned_int_unsigned_int
 {
-    uint32_t key;
-    uint32_t value;
-    ScatterEntry* next;
+    uint32_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pNext;
 };
 
-class ScatterTable
+class BSTScatterTableBase
 {
 public:
     void BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator();
-    void BSTScatterTableKernel_SetAt_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+    void BSTScatterTableKernel_SetAt_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(BSTScatterTableEntry_unsigned_int_unsigned_int* entries, uint32_t hash, BSTScatterTableEntry_unsigned_int_unsigned_int* entry);
 
     uint8_t unknown000[0x4];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint8_t unknown010[0x8];
-    ScrapHeap* allocator;
-    ScatterEntry* entries;
+    ScrapHeap* pThreadScrapHeap;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pTable;
 };
 
-void ScatterTable::BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator()
+void BSTScatterTableBase::BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator()
 {
-    uint32_t uioldsize = capacity;
-    ScatterEntry* oldEntries = entries;
+    uint32_t uioldsize = uiSize;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* oldEntries = pTable;
     uint32_t newCapacity = uioldsize ? uioldsize * 2 : 8;
-    ScatterEntry* newEntries =
-        static_cast<ScatterEntry*>(allocator->ScrapHeap_Allocate(newCapacity * sizeof(ScatterEntry), 0x10));
-    capacity = newCapacity;
-    freeCount = newCapacity;
-    entries = newEntries;
-    freeIndex = newCapacity;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* newEntries =
+        static_cast<BSTScatterTableEntry_unsigned_int_unsigned_int*>(pThreadScrapHeap->ScrapHeap_Allocate(newCapacity * sizeof(BSTScatterTableEntry_unsigned_int_unsigned_int), 0x10));
+    uiSize = newCapacity;
+    uiFree = newCapacity;
+    pTable = newEntries;
+    uiLastFree = newCapacity;
     if (newEntries)
     {
-        ScatterEntry* entry = newEntries;
+        BSTScatterTableEntry_unsigned_int_unsigned_int* entry = newEntries;
         for (uint32_t count = newCapacity; count; --count)
         {
-            entry->next = 0;
+            entry->pNext = 0;
             ++entry;
         }
     }
     if (oldEntries)
     {
-        ScatterEntry* entry = oldEntries;
+        BSTScatterTableEntry_unsigned_int_unsigned_int* entry = oldEntries;
         while (uioldsize--)
         {
-            if (entry->next)
+            if (entry->pNext)
             {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, entry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(entries, hash, entry);
+                BSCRC32_GenerateCRC_2(&hash, entry->Key, 0);
+                BSTScatterTableKernel_SetAt_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(pTable, hash, entry);
             }
             ++entry;
         }
-        allocator->ScrapHeap_Deallocate(oldEntries);
+        pThreadScrapHeap->ScrapHeap_Deallocate(oldEntries);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint_BSTScatterTableScrapAllocator
@@ -7203,8 +7203,8 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(void* array, uint32_t 
 struct Function
 {
     char pad00[0x20];
-    char first[0x20];       // 0x20
-    char second[0x20];      // 0x40
+    char ArgumentNamesA[0x20];       // 0x20
+    char ArgumentTypesA[0x20];      // 0x40
 
     void BSScript_UnlinkedTypes_Function_SetArgumentCount(uint32_t count);
 };
@@ -7212,8 +7212,8 @@ struct Function
 void Function::BSScript_UnlinkedTypes_Function_SetArgumentCount(uint32_t auiCount)
 {
     ScopedMemoryContext scope(0x15);
-    BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(first, auiCount);
-    BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(second, auiCount);
+    BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(ArgumentNamesA, auiCount);
+    BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(ArgumentTypesA, auiCount);
 }
 }   // namespace ns_BSScript_UnlinkedTypes_Function_SetArgumentCount
 
@@ -7275,9 +7275,9 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableDefaultKVStorage_BSTScatterTable
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {
 struct FormIdEntry
 {
-    uint32_t id;
-    uint32_t value;
-    FormIdEntry* next;
+    uint32_t Key;
+    uint32_t Value;
+    FormIdEntry* pNext;
 };
 
 struct FormIdSet;

@@ -34,17 +34,17 @@ struct SpinWait {
 };
 
 struct BSNonReentrantSpinLock {
-  long value;
+  long uiLock;
   void acquire() {
     SpinWait spin;
-    while (_InterlockedCompareExchange(&value, 1, 0) != 0) {
+    while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
       spin.wait();
     }
     _mm_mfence();
   }
   void release() {
     _mm_mfence();
-    _InterlockedExchange(&value, 0);
+    _InterlockedExchange(&uiLock, 0);
   }
 };
 
@@ -165,8 +165,8 @@ public:
 
     volatile long uiRefCount;
     uint32_t pad0C;
-    IOSystemTask* pPrev;
-    IOSystemTask* pNext;
+    IOSystemTask* pLeft; // here a list link: prev
+    IOSystemTask* pRight; // here a list link: next
 };
 
 extern uint32_t uiIOManagerShutdown;
@@ -210,8 +210,8 @@ void IOManager::Shutdown() {
         IOSystemTask* task = pSystemTasks;
         BSAutoLock<BSCriticalSection> innerLock(SystemTaskProt);
         pSystemTasks = 0;
-        task->pNext = 0;
-        task->pPrev = 0;
+        task->pRight = 0;
+        task->pLeft = 0;
         if (_InterlockedDecrement(&task->uiRefCount) == 0) {
             delete task;
         }
@@ -617,11 +617,11 @@ public:
     private:
         void ConsumeAdds();
     public:
-        IOTask* pRingBuffer[512];
-        __declspec(align(128)) unsigned int uiStart;
-        __declspec(align(128)) unsigned int uiEnd;
-        __declspec(align(128)) unsigned int uiAlloc;
-        __declspec(align(128)) unsigned int uiCommit;
+        IOTask* AddQueue_QueueA[512];
+        __declspec(align(128)) unsigned int AddQueue_uiQueueStart;
+        __declspec(align(128)) unsigned int AddQueue_uiQueueFetched;
+        __declspec(align(128)) unsigned int AddQueue_uiQueueEnd;
+        __declspec(align(128)) unsigned int AddQueue_uiQueueAlloced;
         __declspec(align(128)) unsigned int IndexQueueA[7][2];
         void* pMemoryRoot;
         IOTask** TaskA;
@@ -804,14 +804,14 @@ public:
 };
 template<class T> class NiPointer {
 public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
+    T *m_pObject;
+    NiPointer() : m_pObject(0) {}
     NiPointer(const NiPointer &other) {
-        if (other.ptr) other.ptr->IncRefCount();
-        ptr = other.ptr;
+        if (other.m_pObject) other.m_pObject->IncRefCount();
+        m_pObject = other.m_pObject;
     }
     ~NiPointer() {
-        if (ptr) ptr->DecRefCount();
+        if (m_pObject) m_pObject->DecRefCount();
     }
 };
 
@@ -843,7 +843,7 @@ public:
     BSTArray<DBEntry> ResourceDBA;
     char SystemTaskProt[0x28];
     BSTaskThread *pThread;
-    char bucketState[8];
+    char pBucketCounts[8];
     IOTask *pSchedRoot;
     char scheduleState[0x38];
     void (*pPauseCallback)();
@@ -872,10 +872,10 @@ public:
             else if (key > node->iKey)
                 node = node->pRight;
         }
-        IOTask *old = out.ptr;
+        IOTask *old = out.m_pObject;
         if (old != best) {
             if (best) _InterlockedIncrement(&best->iRefCount);
-            out.ptr = best;
+            out.m_pObject = best;
             if (old) old->DecRefCount();
         }
         _InterlockedDecrement(&Ctrl);
@@ -898,12 +898,12 @@ void IOManager::RequeuePrioritiesToNewPriority(IO_TASK_PRIORITY aeOldPriority, I
     unsigned __int64 key = static_cast<unsigned __int64>(aeNewPriority + 1) << 56;
     TaskPtr sptask;
     GetFirstGreaterEqual(sptask, key);
-    while (sptask.ptr && static_cast<int>(sptask.ptr->iKey >> 56) <= aeOldPriority) {
-        sptask.ptr->Requeue(aeNewPriority);
+    while (sptask.m_pObject && static_cast<int>(sptask.m_pObject->iKey >> 56) <= aeOldPriority) {
+        sptask.m_pObject->Requeue(aeNewPriority);
         TaskPtr previous = sptask;
         GetFirstGreaterEqual(sptask, key);
-        if (sptask.ptr == previous.ptr) {
-            key = sptask.ptr->iKey + 1;
+        if (sptask.m_pObject == previous.m_pObject) {
+            key = sptask.m_pObject->iKey + 1;
             GetFirstGreaterEqual(sptask, key);
         }
     }
@@ -989,19 +989,19 @@ public:
     public:
         void RemoveAll();   // 0x141ca2820
 
-        IOTask* pRingBuffer[512];                        // 0x0000
-        __declspec(align(128)) unsigned int uiStart;     // 0x1000
-        __declspec(align(128)) unsigned int uiEnd;       // 0x1080
-        __declspec(align(128)) unsigned int uiAlloc;     // 0x1100
-        __declspec(align(128)) unsigned int uiCommit;    // 0x1180
+        IOTask* AddQueue_QueueA[512];                        // 0x0000
+        __declspec(align(128)) unsigned int AddQueue_uiQueueStart;     // 0x1000
+        __declspec(align(128)) unsigned int AddQueue_uiQueueFetched;       // 0x1080
+        __declspec(align(128)) unsigned int AddQueue_uiQueueEnd;     // 0x1100
+        __declspec(align(128)) unsigned int AddQueue_uiQueueAlloced;    // 0x1180
         __declspec(align(128)) unsigned __int64 priorityHeads[6]; // 0x1200
         unsigned __int64 freeHead;                       // 0x1230
-        void* unk1238;                                   // 0x1238
-        NiPointer<IOTask>* pTaskStorage;                 // 0x1240
-        int* pNextIndex;                                 // 0x1248
-        BSNonReentrantSpinLock queueLock;                // 0x1250
-        unsigned int unk1254;                            // 0x1254
-        unsigned int unk1258;                            // 0x1258
+        void* pMemoryRoot;                                   // 0x1238
+        NiPointer<IOTask>* TaskA;                 // 0x1240
+        int* LinkA;                                 // 0x1248
+        BSNonReentrantSpinLock Lock;                // 0x1250
+        unsigned int uiTableSize;                            // 0x1254
+        unsigned int uiTableAlloc;                            // 0x1258
         unsigned int uiCount;                            // 0x125C
     };
 
@@ -1040,14 +1040,14 @@ class lambda_15ebfcc2adbc6197d977024eab38e4a6
 public:
     void operator()(NiPointer<IOTask>& spcurr) const   // 0x141ca4f30
     {
-        long value = m_pManager->Ctrl;
+        long value = __this->Ctrl;
         unsigned int spin = 0;
         long actual;
         long expected;
         do
         {
             expected = value & 0x7fffffff;
-            actual = _InterlockedCompareExchange(&m_pManager->Ctrl, expected + 1, expected);
+            actual = _InterlockedCompareExchange(&__this->Ctrl, expected + 1, expected);
             value = actual;
             if (actual != expected)
             {
@@ -1063,7 +1063,7 @@ public:
             }
         } while (actual != expected);
 
-        IOTask* pLowest = m_pManager->pSchedLowest;
+        IOTask* pLowest = __this->pSchedLowest;
         IOTask* pOld = spcurr;
         if (pOld == pLowest)
         {
@@ -1102,10 +1102,10 @@ public:
         }
 
         _mm_mfence();
-        _InterlockedDecrement(&m_pManager->Ctrl);
+        _InterlockedDecrement(&__this->Ctrl);
     }
 
-    IOManager* m_pManager;   // 0x0
+    IOManager* __this;   // 0x0
 };
 
 // src: PC_PDB_2019 0x141ca3f10
@@ -1128,7 +1128,7 @@ namespace ns_IOManager_RemoveSystemTask {
 struct IOManager
 {
     char unk00[0x1398];
-    CRITICAL_SECTION section;
+    CRITICAL_SECTION SystemTaskProt;
     char unk13c0[0x20];
     void* pSystemTasks;
 };
@@ -1151,7 +1151,7 @@ struct SectionGuard
 
 void IOManager_RemoveSystemTask(IOManager* self, IOSystemTask* apTask)
 {
-    SectionGuard guard(&self->section);
+    SectionGuard guard(&self->SystemTaskProt);
     self->pSystemTasks = 0;
     apTask->pRight = 0;
     apTask->pLeft = 0;
@@ -1175,7 +1175,7 @@ struct IOSystemTask
 struct IOManager
 {
     uint8_t unk00[0x1398];
-    CRITICAL_SECTION criticalSection;
+    CRITICAL_SECTION SystemTaskProt;
     uint8_t unk13c0[0x20];
     IOSystemTask* pSystemTasks;
     void OnProcessSystemTasks();
@@ -1190,7 +1190,7 @@ struct CriticalSectionGuard
 
 void IOManager::OnProcessSystemTasks()
 {
-    CriticalSectionGuard guard(&criticalSection);
+    CriticalSectionGuard guard(&SystemTaskProt);
 
     IOSystemTask* current = pSystemTasks;
     IOSystemTask* sentinel = current;
@@ -1397,7 +1397,7 @@ class IOManager {
 };
 class BSEventFlag {
   public:
-    void *handle;
+    void *hEvent;
 };
 namespace BSSystemFileStreamer {
 BSEventFlag *SetThreadEventFlag(BSEventFlag *);
@@ -1451,7 +1451,7 @@ unsigned IOManagerThread::ThreadProc() {
     const unsigned __int64 maxKey = 0x07ffffffffffffffULL;
     unsigned timeout = ~0u;
     while (!bExit) {
-        WaitForSingleObjectEx(TaskEvent.handle, timeout == ~0u ? 2000 : timeout, 0);
+        WaitForSingleObjectEx(TaskEvent.hEvent, timeout == ~0u ? 2000 : timeout, 0);
         TaskPtr task;
         unsigned __int64 lower = 0;
         timeout = ~0u;

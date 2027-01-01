@@ -469,14 +469,14 @@ struct hkArray {
     int m_capacityAndFlags;
 };
 
-struct DynStorage {
+struct hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4 {
     hkArray m_nodes;
 };
 
 // src: PC_PDB_2019 0x141a840d0
 // Scalar deleting destructor: empties the array, frees its storage through the global allocator's virtual slot 4
 // when the storage is owned, then resets it. The flags argument is unused. Returns the object.
-void* hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis4(DynStorage* self, unsigned int flags) {
+void* hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis4(hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis4* self, unsigned int flags) {
     unsigned int n = self->m_nodes.m_capacityAndFlags;
     self->m_nodes.m_size = 0;
     if ((int)n >= 0) {
@@ -508,18 +508,18 @@ struct AllocVtable
 
 extern void* hkContainerHeapAllocator_s_alloc;
 
-struct Storage
+struct hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis5
 {
 	Codec3Axis5* m_data;
-	unsigned int m_count;
+	unsigned int m_nodes_m_size;
 	unsigned int m_capacityAndFlags;
 };
 
 // src: PC_PDB_2019 0x141a84120
-void* hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis5(Storage* self, unsigned int a_flags)
+void* hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis5(hkcdStaticTree_DynamicStorage_hkcdStaticTree_Codec3Axis5* self, unsigned int a_flags)
 {
 	unsigned int cap = self->m_capacityAndFlags;
-	self->m_count = 0;
+	self->m_nodes_m_size = 0;
 	if (static_cast<int>(cap) >= 0)
 	{
 		Codec3Axis5* data = self->m_data;

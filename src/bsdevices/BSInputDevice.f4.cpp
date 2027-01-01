@@ -151,8 +151,8 @@ private:
 class BSInputDevice {
 public:
     struct InputButton {
-        BSFixedStringCS name;
-        float fCurrentHeldTime;
+        BSFixedStringCS strName;
+        float fHeldDownSecs;
         uint32_t uiKeyCode;
 
         InputButton() {}
@@ -183,7 +183,7 @@ void BSInputDevice::ParseFileLine(const char* apLineA, unsigned int auiFileLine)
     if (InputButton* pAlloc = static_cast<InputButton*>(MemoryManager::Instance().Allocate(sizeof(InputButton), 0, false))) {
         ::new (pAlloc) InputButton();
         pnewButton = pAlloc;
-        pAlloc->fCurrentHeldTime = 0.0f;
+        pAlloc->fHeldDownSecs = 0.0f;
         pAlloc->uiKeyCode = 0;
         pButton = pAlloc;
     } else {
@@ -199,7 +199,7 @@ void BSInputDevice::ParseFileLine(const char* apLineA, unsigned int auiFileLine)
 
     char* pToken = strtok_s(tempString, "\t\r", &pcontext);
     if (pToken) {
-        pButton->name = BSFixedStringCS(pToken);
+        pButton->strName = BSFixedStringCS(pToken);
     }
 
     pToken = strtok_s(NULL, "\t\r", &pcontext);
@@ -213,5 +213,5 @@ void BSInputDevice::ParseFileLine(const char* apLineA, unsigned int auiFileLine)
     }
 
     DeviceButtons.SetAt(uihardwareVal, pnewButton);
-    ButtonNameIDMap.SetAt(pButton->name, uihardwareVal);
+    ButtonNameIDMap.SetAt(pButton->strName, uihardwareVal);
 }

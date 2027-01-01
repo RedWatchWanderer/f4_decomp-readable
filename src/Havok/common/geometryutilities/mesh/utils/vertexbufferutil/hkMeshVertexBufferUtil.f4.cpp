@@ -45,7 +45,7 @@ struct hkVertexFormat
         hkUint8 m_numValues;
         hkEnum<ComponentUsage, hkUint8> m_usage;
         hkUint8 m_subUsage;
-        hkFlags<HintFlags, hkUint8> m_hintFlags;
+        hkFlags<HintFlags, hkUint8> m_flags;
 
         int getSize() const
         {

@@ -45,9 +45,9 @@ public:
     uint32_t hRef_iBits;
     uint32_t unk0c;
     uint64_t pPrim;
-    float radiusInner;
-    float radiusOuter;
-    float radiusFallback;
+    float Point_x;
+    float Point_y;
+    float Point_z;
     uint8_t pad24[0x0c];
     __m128 m30;
     __m128 m40;
@@ -61,22 +61,22 @@ public:
             float unit;
         } split;
     } u60;
-    uint8_t flag70;
+    uint8_t bResolved;
 };
 
 BGSAIWorldLocationPrimitive::BGSAIWorldLocationPrimitive()
 {
     hRef_iBits = 0;
     pPrim = 0;
-    radiusInner = NiPoint3_INFINITY_POINT3;
-    radiusOuter = NiPoint3_INFINITY_POINT3_y;
-    radiusFallback = NiPoint3_INFINITY_POINT3_z;
+    Point_x = NiPoint3_INFINITY_POINT3;
+    Point_y = NiPoint3_INFINITY_POINT3_y;
+    Point_z = NiPoint3_INFINITY_POINT3_z;
     _mm_store_ps((float*)&m30, NiTransform_IDENTITY);
     _mm_store_ps((float*)&m40, NiTransform_IDENTITY_m_Rotate_m_pEntry_1_v_x);
     _mm_store_ps((float*)&m50, NiTransform_IDENTITY_m_Rotate_m_pEntry_2_v_x);
     u60.split.unit = 1.0f;
     _mm_store_ps((float*)&u60.m60, NiTransform_IDENTITY_m_Translate_x);
-    flag70 = 0;
+    bResolved = 0;
 }
 
 // BGSAIWorldLocationPrimitive_ctor: construct a world-location primitive.
@@ -108,12 +108,12 @@ extern "C" {
 struct BGSAIWorldLocationPrimitive {
     const uintptr_t* vtable;
     void* reference;
-    BGSPrimitive* primitive;
+    BGSPrimitive* pPrim;
     float x;
     float y;
     float z;
-    __m128 transform[4];
-    uint8_t flags;
+    __m128 InvTransform[4];
+    uint8_t bResolved;
 };
 
 // src: BGSAIWorldLocationPrimitive vtable
@@ -122,16 +122,16 @@ BGSAIWorldLocationPrimitive* ConstructBGSAIWorldLocationPrimitive(
 {
     self->vtable = BGSAIWorldLocationPrimitive_vftable;
     TESObjectREFR_GetHandle(aspRef->m_pObject, &self->reference);
-    self->primitive = 0;
+    self->pPrim = 0;
     self->x = NiPoint3_INFINITY_POINT3;
     self->y = NiPoint3_INFINITY_POINT3_y;
     self->z = NiPoint3_INFINITY_POINT3_z;
-    self->transform[0] = NiTransform_IDENTITY;
-    self->transform[1] = NiTransform_IDENTITY_m_Rotate_m_pEntry_1_v_x;
-    self->transform[2] = NiTransform_IDENTITY_m_Rotate_m_pEntry_2_v_x;
-    self->transform[3].m128_f32[3] = 1.0f;
-    self->transform[3] = NiTransform_IDENTITY_m_Translate_x;
-    self->flags = 0;
+    self->InvTransform[0] = NiTransform_IDENTITY;
+    self->InvTransform[1] = NiTransform_IDENTITY_m_Rotate_m_pEntry_1_v_x;
+    self->InvTransform[2] = NiTransform_IDENTITY_m_Rotate_m_pEntry_2_v_x;
+    self->InvTransform[3].m128_f32[3] = 1.0f;
+    self->InvTransform[3] = NiTransform_IDENTITY_m_Translate_x;
+    self->bResolved = 0;
     BGSAIWorldLocationPrimitive_Setup(self);
     return self;
 }
@@ -262,7 +262,7 @@ struct NiRefObject {
 
 struct Obj {
     uint64_t a;
-    uint64_t b;
+    uint64_t SourceFiles;
     uint64_t c;
     uint64_t d;
     NiRefObject counter;
@@ -336,11 +336,11 @@ public:
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
-    uint32_t value;
-    uint32_t Index() const { return value & ((1u << IndexBits) - 1); }
+    uint32_t iBits;
+    uint32_t Index() const { return iBits & ((1u << IndexBits) - 1); }
     bool SameAge(const BSUntypedPointerHandle& other) const
     {
-        return ((value ^ other.value) & (((1u << AgeBits) - 1) << IndexBits)) == 0;
+        return ((iBits ^ other.iBits) & (((1u << AgeBits) - 1) << IndexBits)) == 0;
     }
 };
 
@@ -363,7 +363,7 @@ public:
         const uint32_t index = handle.Index();
         const HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         bool valid = false;
-        if ((entry.handle.value & HandleEntry::kInUse) && entry.handle.SameAge(handle))
+        if ((entry.handle.iBits & HandleEntry::kInUse) && entry.handle.SameAge(handle))
             valid = entry.object->HandleIndex() == index;
         return valid;
     }
@@ -407,15 +407,15 @@ class BGSAIWorldLocationPrimitive : public BGSTypedItem<BGSAIWorldLocationPrimit
 public:
     virtual bool IsValid() const;
 private:
-    BSPointerHandle<TESObjectREFR> refHandle;
-    BGSPrimitive* primitive;
+    BSPointerHandle<TESObjectREFR> hRef;
+    BGSPrimitive* pPrim;
 };
 
 // src: PC_PDB_2019 0x140009330
 bool BGSAIWorldLocationPrimitive::IsValid() const
 {
-    return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(refHandle) &&
-        (GetWorldSpace() || GetCell()) && primitive;
+    return BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(hRef) &&
+        (GetWorldSpace() || GetCell()) && pPrim;
 }
 }   // namespace ns_BGSAIWorldLocationPrimitive_IsValid
 
@@ -462,7 +462,7 @@ void BGSAIWorldLocationPrimitive_InitLoadGame(BGSAIWorldLocationPrimitive* self,
 namespace ns_BGSAIWorldLocationPrimitive_Allocate {
 struct ObjectRefHandle
 {
-	uint32_t handle;  // 00
+	uint32_t iBits;  // 00
 };
 
 class TESObjectREFR
@@ -489,18 +489,18 @@ public:
 extern ITaskFactory* BGSAIWorldLocationPrimitive_LocFactory;
 
 // src: reasoned - creates a task aimed at the reference and queues it.
-struct TaskRequest
+struct NiPointer_TESObjectREFR
 {
 	BGSAIWorldLocationPrimitive* BGSAIWorldLocationPrimitive_Allocate();
 
-	TESObjectREFR* ref;  // 00
+	TESObjectREFR* m_pObject;  // 00
 };
 
-BGSAIWorldLocationPrimitive* TaskRequest::BGSAIWorldLocationPrimitive_Allocate()
+BGSAIWorldLocationPrimitive* NiPointer_TESObjectREFR::BGSAIWorldLocationPrimitive_Allocate()
 {
 	BGSAIWorldLocationPrimitive* presult = BGSAIWorldLocationPrimitive_LocFactory->Create();
 	ObjectRefHandle handle;
-	presult->hRef = *ref->GetHandle(&handle);
+	presult->hRef = *m_pObject->GetHandle(&handle);
 	presult->BGSAIWorldLocationPrimitive_Setup();
 	return presult;
 }
@@ -631,10 +631,10 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_2
 struct TESForm;
 
 // The reference the cast produces; only the flag word at +0x28 is looked at.
-struct LocalTESObjectREFR
+struct TESObjectREFR
 {
     char unk00[0x28];
-    unsigned int flags28;
+    unsigned int m_uiRefCount;
 };
 
 // The game's own type descriptors: TESForm (the source type) and the target type.
@@ -655,9 +655,9 @@ bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void
     layout::BSPointerHandle_TESObjectREFR* dst = a_out;
     int id = 0;
     bool ok = BGSLoadGameBuffer_LoadFormID(a_object, &id);
-    LocalTESObjectREFR* pform = (LocalTESObjectREFR*)RTDynamicCast(
+    TESObjectREFR* pform = (TESObjectREFR*)RTDynamicCast(
         TESForm_GetFormByNumericID(id), 0, TESForm_RTTI_Type_Descriptor, TESObjectREFR_RTTI_Type_Descriptor, 0);
-    if (pform && (pform->flags28 & 0x3ff) == 0) {
+    if (pform && (pform->m_uiRefCount & 0x3ff) == 0) {
         dst->iBits = BSUntypedPointerHandle_21_5_hNull;
         return ok;
     }
@@ -760,13 +760,13 @@ extern "C" {
     void BSReadWriteLock_LockForWrite(void*);
 }
 
-struct Holder {
-    void* ptr;
+struct BSAutoLock_BSReadWriteLock_BSAutoLockWriteLockPolicy {
+    void* pLock;
 };
 
-Holder* BSAutoLock_BSReadWriteLock_BSAutoLockWriteLockPolicy_ctor(Holder* self, void* arLock)
+BSAutoLock_BSReadWriteLock_BSAutoLockWriteLockPolicy* BSAutoLock_BSReadWriteLock_BSAutoLockWriteLockPolicy_ctor(BSAutoLock_BSReadWriteLock_BSAutoLockWriteLockPolicy* self, void* arLock)
 {
-    self->ptr = arLock;
+    self->pLock = arLock;
     BSReadWriteLock_LockForWrite(arLock);
     return self;
 }
@@ -778,13 +778,13 @@ extern "C" {
     void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 }
 
-struct Holder {
-    void* ptr;
+struct BSPointerHandleSmartPointer {
+    void* m_pObject;
 };
 
-Holder* BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive(Holder* self, void* ahHandle)
+BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive(BSPointerHandleSmartPointer* self, void* ahHandle)
 {
-    self->ptr = nullptr;
+    self->m_pObject = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahHandle, self);
     return self;
 }
@@ -794,13 +794,13 @@ Holder* BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimiti
 namespace ns_BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive_2 {
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* obj, void* out);
 
-struct Holder0b0 {
-    void* ptr;
+struct BSPointerHandleSmartPointer {
+    void* m_pObject;
 };
 
-Holder0b0* BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive_2(Holder0b0* self, void* ahHandle)
+BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_ctor_TESObjectREFR_BGSAIWorldLocationPrimitive_2(BSPointerHandleSmartPointer* self, void* ahHandle)
 {
-    self->ptr = nullptr;
+    self->m_pObject = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ahHandle, self);
     return self;
 }
@@ -852,20 +852,20 @@ void BGSAIWorldLocationPrimitive_dtor(void* self)
 struct RefObj_a300 {
     virtual void vfunc0();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct Holder_a300 {
     void* pad;
-    RefObj_a300* obj;
+    RefObj_a300* spPointer;
 };
 
 void BSPointerHandleManager_Entry_dtor(Holder_a300* self)
 {
-    RefObj_a300* ref = self->obj;
+    RefObj_a300* ref = self->spPointer;
     if (!ref)
         return;
-    long n = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
+    long n = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1) - 1;
     if ((n & 0x3ff) != 0)
         return;
     ref->DeleteThis();
@@ -954,7 +954,7 @@ BSHandleRefObjectPtr& BSHandleRefObjectPtr::operator=(BSHandleRefObject* newObje
 struct Ref3b0 {
     virtual void f0() {}
     virtual void DeleteThis() {}
-    long refcount;
+    long m_uiRefCount;
 };
 
 struct Big3b0 {
@@ -963,21 +963,21 @@ struct Big3b0 {
 };
 
 struct Holder3b0 {
-    Big3b0* ptr;
+    Big3b0* m_pObject;
 };
 
 Holder3b0* NiPointer_TESObjectREFR_operator_assign_BGSAIWorldLocationPrimitive(Holder3b0* self, Big3b0* obj)
 {
-    Big3b0* old = self->ptr;
+    Big3b0* old = self->m_pObject;
     if (old == obj)
         return self;
     if (obj)
-        _InterlockedIncrement(&obj->ref.refcount);
-    self->ptr = obj;
+        _InterlockedIncrement(&obj->ref.m_uiRefCount);
+    self->m_pObject = obj;
     if (!old)
         return self;
     Ref3b0* r = &old->ref;
-    long n = _InterlockedDecrement(&r->refcount);
+    long n = _InterlockedDecrement(&r->m_uiRefCount);
     if ((n & 0x3ff) == 0)
         r->DeleteThis();
     return self;
@@ -1210,13 +1210,13 @@ struct HandleEntry {
 
 struct BSHandleRefObject {
     uint8_t pad00[0x08];
-    uint32_t uiRefCount;
+    uint32_t m_uiRefCount;
 
-    bool IsHandleValid() const { return ((uiRefCount >> 10) & 1) != 0; }
-    uint32_t GetHandleEntryIndex() const { return uiRefCount >> 11; }
+    bool IsHandleValid() const { return ((m_uiRefCount >> 10) & 1) != 0; }
+    uint32_t GetHandleEntryIndex() const { return m_uiRefCount >> 11; }
     void SetHandleEntryIndex(uint32_t idx) {
-        uiRefCount &= 0x3FFu;
-        uiRefCount |= (idx << 11) | 0x400u;
+        m_uiRefCount &= 0x3FFu;
+        m_uiRefCount |= (idx << 11) | 0x400u;
     }
 };
 
@@ -1294,9 +1294,9 @@ BSPointerHandle __fastcall CreateHandle(TESObjectREFR* apPtr) {
 namespace ns_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle {
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull_address;
 
-struct RefObjAac0 {
+struct TESObjectREFR {
     char pad[0x28];
-    uint32_t ref;
+    uint32_t m_uiRefCount;
 };
 
 struct SelfAac0 {
@@ -1305,9 +1305,9 @@ struct SelfAac0 {
 
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(SelfAac0* self);
 
-SelfAac0* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(SelfAac0* self, RefObjAac0* apPtr)
+SelfAac0* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_GetHandle(SelfAac0* self, TESObjectREFR* apPtr)
 {
-    if (!apPtr || (apPtr->ref & 0x3ff)) {
+    if (!apPtr || (apPtr->m_uiRefCount & 0x3ff)) {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(self);
         return self;
     }
@@ -1448,14 +1448,14 @@ namespace ns_BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationP
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 
     void IncRef() {
-        _InterlockedIncrement(&refCount);
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     void DecRef() {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
             DeleteThis();
         }
     }
@@ -1474,16 +1474,16 @@ struct HandleEntry {
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[];
 
-struct SmartPtr {
-    TargetObj* ptr;
+struct NiPointer_TESObjectREFR {
+    TargetObj* m_pObject;
 
     void Assign(TargetObj* p) {
-        TargetObj* old = ptr;
+        TargetObj* old = m_pObject;
         if (old != p) {
             if (p) {
                 p->ref.IncRef();
             }
-            ptr = p;
+            m_pObject = p;
             if (old) {
                 old->ref.DecRef();
             }
@@ -1491,8 +1491,8 @@ struct SmartPtr {
     }
 
     void Clear() {
-        TargetObj* old = ptr;
-        ptr = NULL;
+        TargetObj* old = m_pObject;
+        m_pObject = NULL;
         if (old) {
             old->ref.DecRef();
         }
@@ -1501,7 +1501,7 @@ struct SmartPtr {
 
 // Resolves a handle into a ref-counted smart pointer and clears stale entries.
 // src: reasoned name
-bool __fastcall ResolveHandle(const layout::BSPointerHandle_TESObjectREFR* aHandle, SmartPtr& spSmartPointerOut) {
+bool __fastcall ResolveHandle(const layout::BSPointerHandle_TESObjectREFR* aHandle, NiPointer_TESObjectREFR& spSmartPointerOut) {
     uint32_t id = aHandle->iBits;
     if (id != 0) {
         uint32_t index = id & 0x1FFFFF;
@@ -1511,15 +1511,15 @@ bool __fastcall ResolveHandle(const layout::BSPointerHandle_TESObjectREFR* aHand
         TargetObj* target = r ? reinterpret_cast<TargetObj*>(reinterpret_cast<uintptr_t>(r) - 0x20) : NULL;
         spSmartPointerOut.Assign(target);
         uint32_t flags = entry->flags;
-        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(spSmartPointerOut.ptr->ref.refCount) >> 11) != index) {
+        if ((flags & 0x4000000) == 0 || (flags & 0x3E00000) != age || (static_cast<uint32_t>(spSmartPointerOut.m_pObject->ref.m_uiRefCount) >> 11) != index) {
             spSmartPointerOut.Assign(NULL);
         }
     } else {
-        if (spSmartPointerOut.ptr) {
+        if (spSmartPointerOut.m_pObject) {
             spSmartPointerOut.Clear();
         }
     }
-    return spSmartPointerOut.ptr != NULL;
+    return spSmartPointerOut.m_pObject != NULL;
 }
 }   // namespace ns_BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2
 
@@ -1527,21 +1527,21 @@ bool __fastcall ResolveHandle(const layout::BSPointerHandle_TESObjectREFR* aHand
 namespace ns_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid {
 extern "C" char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address[];
 
-struct HandleEntry_aef0 {
-    uint32_t flags;
+struct BSPointerHandleManager_Entry {
+    uint32_t iHandleEntryBits;
     uint32_t pad;
-    void* ptr;
+    void* spPointer;
 };
 
 bool BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid(layout::BSPointerHandle_TESObjectREFR* aHandle)
 {
     uint32_t h = aHandle->iBits;
     uint32_t iindex = h & 0x1fffff;
-    HandleEntry_aef0* arrayEntry = (HandleEntry_aef0*)(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address + (uint64_t)iindex * 16);
-    uint32_t flags = arrayEntry->flags;
+    BSPointerHandleManager_Entry* arrayEntry = (BSPointerHandleManager_Entry*)(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_address + (uint64_t)iindex * 16);
+    uint32_t flags = arrayEntry->iHandleEntryBits;
     if ((flags & (1u << 26)) == 0 || ((flags ^ h) & 0x3e00000) != 0)
         return false;
-    uint32_t v = *(uint32_t*)((char*)arrayEntry->ptr + 8);
+    uint32_t v = *(uint32_t*)((char*)arrayEntry->spPointer + 8);
     return (v >> 11) == iindex ? true : false;
 }
 }   // namespace ns_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_IsValid
@@ -1577,7 +1577,7 @@ void BSAutoLockWriteLockPolicy<BSReadWriteLock>::Lock(BSReadWriteLock& aLock)
 // @f4 0x14000afb0  bsmain/BSPointerHandle.h:186
 // A 32-bit flags word.
 struct Flags {
-    uint32_t flags;
+    uint32_t iBits;
 
     uint32_t BSUntypedPointerHandle_21_5_QAge() const;
 };
@@ -1585,7 +1585,7 @@ struct Flags {
 // Returns bits 21-25 of the flags word, left in place.
 uint32_t Flags::BSUntypedPointerHandle_21_5_QAge() const
 {
-    return flags & 0x3E00000;
+    return iBits & 0x3E00000;
 }
 
 // @f4 0x14000afc0  bsmain/bspointerhandlemanager.h:196
@@ -1667,14 +1667,14 @@ namespace ns_BGSPrimitive_QRadii {
 struct BGSPrimitive
 {
     uint8_t unk00[0xC];
-    uint8_t value; // 0x0C
+    unsigned char Radii[0xc]; // 0x0C
     uint8_t* QRadii();
 };
 
 // Returns the address of the member at offset 0xC.
 uint8_t* BGSPrimitive::QRadii()
 {
-    return &value;
+    return Radii;
 }
 }   // namespace ns_BGSPrimitive_QRadii
 
@@ -1682,11 +1682,11 @@ uint8_t* BGSPrimitive::QRadii()
 // Returns the low 10 bits of the word stored at offset 8.
 struct Unk {
     void* unk00;
-    unsigned int unk08;
+    unsigned int m_uiRefCount;
 };
 
 unsigned int BSHandleRefObject_QRefCount(Unk* obj) {
-    return obj->unk08 & 0x3ff;
+    return obj->m_uiRefCount & 0x3ff;
 }
 
 // @f4 0x14000b060  gamebryo/corelibs/nimain/NiTransform.h:86
@@ -1745,14 +1745,14 @@ void* NiPoint4_QXMVector(const float* source, float* destination)
 struct RefObj_b0b0 {
     virtual void vfunc0();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 void NiPointer_BSHandleRefObject_Release(void* unused, RefObj_b0b0* obj)
 {
     if (!obj)
         return;
-    long n = _InterlockedExchangeAdd(&obj->refCount, -1) - 1;
+    long n = _InterlockedExchangeAdd(&obj->m_uiRefCount, -1) - 1;
     if ((n & 0x3ff) != 0)
         return;
     obj->DeleteThis();
@@ -1762,7 +1762,7 @@ void NiPointer_BSHandleRefObject_Release(void* unused, RefObj_b0b0* obj)
 struct RefObj_b0e0 {
     virtual void vfunc0();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct Holder_b0e0 {
@@ -1775,7 +1775,7 @@ void NiPointer_TESObjectREFR_Release(void* unused, Holder_b0e0* holder)
     if (!holder)
         return;
     RefObj_b0e0* ref = &holder->ref;
-    long n = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
+    long n = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1) - 1;
     if ((n & 0x3ff) != 0)
         return;
     ref->DeleteThis();
@@ -1788,32 +1788,32 @@ void BSUntypedPointerHandle_21_5_Set(layout::BSUntypedPointerHandle* out, int a,
 
 // @f4 0x14000b120  bsmain/BSPointerHandle.h:196
 namespace ns_BSUntypedPointerHandle_21_5_SetBitwiseNull {
-struct Obj {
-    int m_value;
+struct BSUntypedPointerHandle_21_5 {
+    int iBits;
 };
 
-void BSUntypedPointerHandle_21_5_SetBitwiseNull(Obj* self) { self->m_value = 0; }
+void BSUntypedPointerHandle_21_5_SetBitwiseNull(BSUntypedPointerHandle_21_5* self) { self->iBits = 0; }
 }   // namespace ns_BSUntypedPointerHandle_21_5_SetBitwiseNull
 
 // @f4 0x14000b130  bsmain/BSHandleRefObject.inl:141
-struct Holder130a { void* ptr; uint32_t raw; };
+struct Holder130a { void* ptr; uint32_t m_uiRefCount; };
 
 void BSHandleRefObject_SetHandleEntryIndex(Holder130a* self, uint32_t aiIndex)
 {
-    self->raw &= 0x3ff;
-    self->raw |= (aiIndex << 11) | (1u << 10);
+    self->m_uiRefCount &= 0x3ff;
+    self->m_uiRefCount |= (aiIndex << 11) | (1u << 10);
 }
 
 // @f4 0x14000b150  bsmain/bspointerhandlemanager.h:202
 struct Self {
 
-    unsigned int value;
+    unsigned int iHandleEntryBits;
 };
 
 // src: reasoned - sets flag bits in the dword at 0x0
 void BSPointerHandleManager_Entry_SetInUse(Self* self)
 {
-    self->value |= 0x4000000;
+    self->iHandleEntryBits |= 0x4000000;
 }
 
 // @f4 0x14000b160  gamebryo/corelibs/nimain/NiTransform.h:87
@@ -1903,12 +1903,12 @@ __m128 DirectX_XMVectorReplicate(float Value)
 // Holds one pointer as its first member.
 struct FirstPointer
 {
-    void* unk00;   // 00
+    void* m_pObject;   // 00
 };
 
 void* NiPointer_BSHandleRefObject_getPtr(FirstPointer* self)
 {
-    return self->unk00;
+    return self->m_pObject;
 }
 
 // @f4 0x14299fed0  bsmain/bspointerhandlemanager.h:615

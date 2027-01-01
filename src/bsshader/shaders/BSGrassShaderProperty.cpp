@@ -22,8 +22,8 @@ struct Object
 struct Arg1
 {
 	char pad00[0xf0];
-	unsigned int uf0;
-	unsigned int uf4;
+	unsigned int TextureClampMode;
+	unsigned int fWavePeriod;
 };
 
 void BSLightingShaderProperty_CopyMembers();
@@ -31,9 +31,9 @@ void BSLightingShaderProperty_CopyMembers();
 void BSGrassShaderProperty_CopyMembers(Object* apThis, Arg1* pDest)
 {
 	BSLightingShaderProperty_CopyMembers();
-	pDest->uf0 = apThis->uf0;
+	pDest->TextureClampMode = apThis->uf0;
 	unsigned int uf42 = apThis->uf4;
-	pDest->uf4 = uf42;
+	pDest->fWavePeriod = uf42;
 }
 
 // @f4 0x1428255c0  bsshader/shaders/BSGrassShaderProperty.cpp:56
@@ -262,10 +262,10 @@ const NiRTTI* BSGrassShaderProperty::GetRTTI() const
 // @f4 0x1428259d0  bsshader/shaders/BSGrassShaderProperty.h:74
 struct Obj {
     char m_pad_0x0[0xf0];
-    int m_value;
+    int TextureClampMode;
 };
 
-int BSGrassShaderProperty_QClampMode(Obj* self) { return self->m_value; }
+int BSGrassShaderProperty_QClampMode(Obj* self) { return self->TextureClampMode; }
 
 // @f4 0x1428259e0  bsshader/shaders/BSGrassShaderProperty.h:78
 namespace ns_BSGrassShaderProperty_SetClampMode {

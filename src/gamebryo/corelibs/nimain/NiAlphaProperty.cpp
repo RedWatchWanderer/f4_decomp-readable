@@ -38,24 +38,24 @@ class __declspec(novtable) SceneProperty
 public:
     SceneProperty() throw() { NiObjectNET_ctor(this); }
     virtual ~SceneProperty() throw() {}
-    uint32_t referenceCount;
-    const char* name;
-    void* controllers;
-    void* extraData;
+    uint32_t m_uiRefCount;
+    const char* m_kName;
+    void* m_spControllers;
+    void* pExtra;
 };
 
 struct NiAlphaProperty : SceneProperty
 {
     struct BlendFlags
     {
-        uint16_t bits;
-        BlendFlags() : bits(0xec) {}
-    } blendFlags;
-    uint8_t alphaThreshold;
+        uint16_t Flags;
+        BlendFlags() : Flags(0xec) {}
+    } m_uFlags;
+    uint8_t m_ucAlphaTestRef;
 
     NiAlphaProperty() throw()
     {
-        alphaThreshold = 0;
+        m_ucAlphaTestRef = 0;
     }
 
     NiAlphaProperty* CreateClone(CloneContext* context) const;
@@ -74,8 +74,8 @@ NiAlphaProperty* NiAlphaProperty::CreateClone(CloneContext* kCloning) const
 {
     NiAlphaProperty* copy = new (AllocateProperty(sizeof(NiAlphaProperty))) NiAlphaProperty;
     NiProperty_CopyMembers(this, copy, kCloning);
-    copy->blendFlags.bits = blendFlags.bits;
-    copy->alphaThreshold = alphaThreshold;
+    copy->m_uFlags.Flags = m_uFlags.Flags;
+    copy->m_ucAlphaTestRef = m_ucAlphaTestRef;
     return copy;
 }
 }   // namespace ns_NiAlphaProperty_CreateClone
@@ -88,7 +88,7 @@ struct Arg1;
 struct NiAlphaProperty
 {
 	char pad00[0x28];
-	unsigned short u28;
+	unsigned short m_uFlags;
 	unsigned char m_ucAlphaTestRef;
     void CopyMembers(Arg1* apArg1);
 };
@@ -96,8 +96,8 @@ struct NiAlphaProperty
 struct Arg1
 {
 	char pad00[0x28];
-	unsigned short u28;
-	unsigned char u2a;
+	unsigned short m_uFlags;
+	unsigned char m_ucAlphaTestRef;
 };
 
 void NiProperty_CopyMembers();
@@ -105,9 +105,9 @@ void NiProperty_CopyMembers();
 void NiAlphaProperty::CopyMembers(Arg1* pkDest)
 {
 	NiProperty_CopyMembers();
-	pkDest->u28 = (unsigned short)u28;
+	pkDest->m_uFlags = (unsigned short)m_uFlags;
 	unsigned char u2a2 = m_ucAlphaTestRef;
-	pkDest->u2a = (unsigned char)u2a2;
+	pkDest->m_ucAlphaTestRef = (unsigned char)u2a2;
 }
 }   // namespace ns_NiAlphaProperty_CopyMembers
 
@@ -118,19 +118,19 @@ class NiAlphaProperty {
 public:
     virtual ~NiAlphaProperty();
 
-    bool GetAlphaBlending() const { return (flags & 0x0001) != 0; }
-    uint16_t GetSrcBlendMode() const { return (flags & 0x001e) >> 1; }
-    uint16_t GetDestBlendMode() const { return (flags & 0x01e0) >> 5; }
-    bool GetAlphaTesting() const { return (flags & 0x0200) != 0; }
-    uint16_t GetTestMode() const { return (flags & 0x1c00) >> 10; }
-    bool GetNoSorter() const { return (flags & 0x2000) != 0; }
+    bool GetAlphaBlending() const { return (m_uFlags & 0x0001) != 0; }
+    uint16_t GetSrcBlendMode() const { return (m_uFlags & 0x001e) >> 1; }
+    uint16_t GetDestBlendMode() const { return (m_uFlags & 0x01e0) >> 5; }
+    bool GetAlphaTesting() const { return (m_uFlags & 0x0200) != 0; }
+    uint16_t GetTestMode() const { return (m_uFlags & 0x1c00) >> 10; }
+    bool GetNoSorter() const { return (m_uFlags & 0x2000) != 0; }
 
     void* unk08;
     void* m_kName_pData;
     NiTimeController* m_spControllers_m_pObject;
     NiExtraDataContainer* pExtra;
-    uint16_t flags;       // 28
-    uint8_t testRef;      // 2A
+    uint16_t m_uFlags;       // 28
+    uint8_t m_ucAlphaTestRef;      // 2A
 };
 
 // src: modding community (NiBinaryStream: DoRead is slot 5 and returns the bytes read; the count read so far at +8)
@@ -167,8 +167,8 @@ void NiProperty_LoadBinary(NiAlphaProperty* property, NiStream& stream);  // NiP
 void LoadBinary(NiAlphaProperty* property, NiStream& kStream)
 {
     NiProperty_LoadBinary(property, kStream);
-    LoadBinaryValue(kStream, property->flags);
-    LoadBinaryValue(kStream, property->testRef);
+    LoadBinaryValue(kStream, property->m_uFlags);
+    LoadBinaryValue(kStream, property->m_ucAlphaTestRef);
 }
 }   // namespace ns_NiAlphaProperty_LoadBinary
 
@@ -202,25 +202,25 @@ public:
     virtual void Read();
     virtual size_t Write(const void* source, size_t size);
 
-    size_t bytesWritten;
+    size_t m_uiAbsoluteCurrentPos;
 
     void WriteField(const void* source, size_t size)
     {
-        bytesWritten += Write(source, size);
+        m_uiAbsoluteCurrentPos += Write(source, size);
     }
 };
 
 struct SaveContext
 {
     uint8_t serializationState[0x3a0];
-    SaveStream* stream;
+    SaveStream* m_pkOstr;
 };
 
 struct Record
 {
     uint8_t baseRecord[0x28];
-    uint16_t flags;
-    uint8_t category;
+    uint16_t m_uFlags;
+    uint8_t m_ucAlphaTestRef;
 };
 
 void NiProperty_SaveBinary(Record* record, SaveContext* context);
@@ -228,8 +228,8 @@ void NiProperty_SaveBinary(Record* record, SaveContext* context);
 void NiAlphaProperty_SaveBinary(Record* record, SaveContext* context)
 {
     NiProperty_SaveBinary(record, context);
-    context->stream->WriteField(&record->flags, sizeof(record->flags));
-    context->stream->WriteField(&record->category, sizeof(record->category));
+    context->m_pkOstr->WriteField(&record->m_uFlags, sizeof(record->m_uFlags));
+    context->m_pkOstr->WriteField(&record->m_ucAlphaTestRef, sizeof(record->m_ucAlphaTestRef));
 }
 
 // @f4 0x141bab180  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:79
@@ -241,19 +241,19 @@ class NiAlphaProperty {
 public:
     virtual ~NiAlphaProperty();
 
-    bool GetAlphaBlending() const { return (flags & 0x0001) != 0; }
-    uint16_t GetSrcBlendMode() const { return (flags & 0x001e) >> 1; }
-    uint16_t GetDestBlendMode() const { return (flags & 0x01e0) >> 5; }
-    bool GetAlphaTesting() const { return (flags & 0x0200) != 0; }
-    uint16_t GetTestMode() const { return (flags & 0x1c00) >> 10; }
-    bool GetNoSorter() const { return (flags & 0x2000) != 0; }
+    bool GetAlphaBlending() const { return (m_uFlags & 0x0001) != 0; }
+    uint16_t GetSrcBlendMode() const { return (m_uFlags & 0x001e) >> 1; }
+    uint16_t GetDestBlendMode() const { return (m_uFlags & 0x01e0) >> 5; }
+    bool GetAlphaTesting() const { return (m_uFlags & 0x0200) != 0; }
+    uint16_t GetTestMode() const { return (m_uFlags & 0x1c00) >> 10; }
+    bool GetNoSorter() const { return (m_uFlags & 0x2000) != 0; }
 
     void* unk08;
     void* m_kName_pData;
     NiTimeController* m_spControllers_m_pObject;
     NiExtraDataContainer* pExtra;
-    uint16_t flags;       // 28
-    uint8_t testRef;      // 2A
+    uint16_t m_uFlags;       // 28
+    uint8_t m_ucAlphaTestRef;      // 2A
 };
 
 bool NiProperty_IsEqual(NiAlphaProperty* property, NiAlphaProperty* other);  // NiProperty::IsEqual
@@ -270,7 +270,7 @@ bool IsEqual(NiAlphaProperty* property, NiAlphaProperty* pkObject)
         property->GetDestBlendMode() != pkObject->GetDestBlendMode() ||
         property->GetAlphaTesting() != pkObject->GetAlphaTesting() ||
         property->GetTestMode() != pkObject->GetTestMode() ||
-        property->testRef != pkObject->testRef ||
+        property->m_ucAlphaTestRef != pkObject->m_ucAlphaTestRef ||
         property->GetNoSorter() != pkObject->GetNoSorter()) {
         return false;
     }
@@ -513,17 +513,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x398];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkIstr;
 
     void NiStreamLoadBinary_unsigned_char_NiStream(void* buffer);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_unsigned_char_NiStream(void* value)
+void NiStream::NiStreamLoadBinary_unsigned_char_NiStream(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_char_NiStream
@@ -542,17 +542,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x398];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkIstr;
 
     void NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty(void* buffer);
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty(void* value)
+void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty
@@ -572,17 +572,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x3a0];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkOstr;
 
     void NiStreamSaveBinary_unsigned_char_NiStream(void* buffer);
 };
 
 // Reads 1 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_unsigned_char_NiStream(void* value)
+void NiStream::NiStreamSaveBinary_unsigned_char_NiStream(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_char_NiStream
@@ -602,17 +602,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x3a0];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkOstr;
 
     void NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty(void* buffer);
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty(void* value)
+void NiStream::NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty

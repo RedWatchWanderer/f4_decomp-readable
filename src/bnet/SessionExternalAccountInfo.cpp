@@ -151,7 +151,7 @@ SessionExternalAccountInfo::SessionExternalAccountInfo(const SessionExternalAcco
 namespace ns_bnet_SessionExternalAccountInfo_operator_assign {
 struct Object;
 struct Object2;
-struct Object3;
+struct bnet__impl__detail_FixedString;
 struct Object4;
 struct Object5;
 
@@ -199,10 +199,10 @@ struct Object2
     unsigned char m108;
 };
 
-struct Object3
+struct bnet__impl__detail_FixedString
 {
     void* m0;
-    void* m8;
+    void* m_dynamicBuffer__Mylast;
     uint8_t pad10[0x10];
     unsigned char m20;
 };
@@ -227,7 +227,7 @@ struct Object5
 
 void bnet_impl_detail_FixedString_Append_64_uint64(Object*, void*, void*);
 void bnet_impl_detail_FixedString_Append_40_uint64(void*, void*, void*);
-void bnet_impl_detail_FixedString_Append_32_uint64(Object3*, void*, void*);
+void bnet_impl_detail_FixedString_Append_32_uint64(bnet__impl__detail_FixedString*, void*, void*);
 
 void* bnet_SessionExternalAccountInfo_operator_assign(Object* apArg1, Object2* apArg2)
 {
@@ -241,9 +241,9 @@ void* bnet_SessionExternalAccountInfo_operator_assign(Object* apArg1, Object2* a
     }
     bnet_impl_detail_FixedString_Append_64_uint64(apArg1, value, apArg2->m18);
     apArg1->m78 = 0;
-    Object3* sub = (Object3*)&apArg1->m60;
+    bnet__impl__detail_FixedString* sub = (bnet__impl__detail_FixedString*)&apArg1->m60;
     sub->m20 = 0;
-    sub->m8 = (&sub->m0)[0];
+    sub->m_dynamicBuffer__Mylast = (&sub->m0)[0];
     void* value3 = apArg2->m60;
     if (apArg2->m70 == apArg2->m60)
     {

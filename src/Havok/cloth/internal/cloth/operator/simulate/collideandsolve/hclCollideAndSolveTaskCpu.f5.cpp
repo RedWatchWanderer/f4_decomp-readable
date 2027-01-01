@@ -26,10 +26,10 @@ struct hclSimClothData
     char m_pad00[0x38];
     hkArray<ParticleData> m_particleDatas;
     char m_pad48[0xF8 - 0x48];
-    hkArray<hkUint32> m_collidableMasks;
-    hkArray<hkBool> m_particlePinchDetectionEnabled;
+    hkArray<hkUint32> m_staticCollisionMasks;
+    hkArray<hkBool> m_perParticlePinchDetectionEnabledFlags;
     char m_pad118[0x128 - 0x118];
-    hkUint16 m_maxPinchDetectionPriority;
+    hkUint16 m_minPinchedParticleIndex;
 };
 
 class hclSimClothInstance
@@ -38,13 +38,13 @@ public:
     char m_pad00[0x10];
     const hclSimClothData* m_simClothData;
     char m_pad18[0x188 - 0x18];
-    void* m_pinchData188;
+    void* m_contactPointSet_m_contactPoints;
     char m_pad190[0x198 - 0x190];
-    void* m_pinchData198;
-    void* m_pinchData1A0;
-    void* m_pinchData1A8;
+    void* m_contactPointSet_m_contactEnabled;
+    void* m_contactPointSet_m_particlePinched;
+    void* m_contactPointSet_m_contactPinchPriority;
     char m_pad1B0[0x1C0 - 0x1B0];
-    const hclCollidable* m_collidablePerInstanceDatas;
+    const hclCollidable* m_runtimeCollidables;
 };
 
 template <typename T>
@@ -82,18 +82,18 @@ protected:
 class hclPinchedContactHandlerCPU
 {
 public:
-    void* m_p198;
-    void* m_p1A0;
-    void* m_p1A8;
-    void* m_p188;
-    hkUint16 m_maxPriority;
+    void* m_contactEnabledInOut;
+    void* m_particlePinchedInOut;
+    void* m_contactPinchPriorityInOut;
+    void* m_contactPointsOut;
+    hkUint16 m_minPinchedParticleIndex;
 
     inline hclPinchedContactHandlerCPU(hclSimClothInstance* simClothInstance, const hclSimClothData* simClothData)
-        : m_p198(simClothInstance->m_pinchData198)
-        , m_p1A0(simClothInstance->m_pinchData1A0)
-        , m_p1A8(simClothInstance->m_pinchData1A8)
-        , m_p188(simClothInstance->m_pinchData188)
-        , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
+        : m_contactEnabledInOut(simClothInstance->m_contactPointSet_m_contactEnabled)
+        , m_particlePinchedInOut(simClothInstance->m_contactPointSet_m_particlePinched)
+        , m_contactPinchPriorityInOut(simClothInstance->m_contactPointSet_m_contactPinchPriority)
+        , m_contactPointsOut(simClothInstance->m_contactPointSet_m_contactPoints)
+        , m_minPinchedParticleIndex(simClothData->m_minPinchedParticleIndex)
     {
     }
 };
@@ -115,8 +115,8 @@ extern "C" void collideAndSolveSingleCollidable_hclCapsuleShape(
         + (size_t)particleFrictions.begin() + particleFrictions.getSize() + (size_t)particleFrictions.getLocalMemory() + particleFrictions.getInitialCapacity()
         + (size_t)particleRadiuses.begin() + particleRadiuses.getSize() + (size_t)particleRadiuses.getLocalMemory() + particleRadiuses.getInitialCapacity()
         + (size_t)simClothInstance + (size_t)timestep
-        + (size_t)contactHandler.m_p198 + (size_t)contactHandler.m_p1A0
-        + (size_t)contactHandler.m_p1A8 + (size_t)contactHandler.m_p188 + contactHandler.m_maxPriority;
+        + (size_t)contactHandler.m_contactEnabledInOut + (size_t)contactHandler.m_particlePinchedInOut
+        + (size_t)contactHandler.m_contactPinchPriorityInOut + (size_t)contactHandler.m_contactPointsOut + contactHandler.m_minPinchedParticleIndex;
 }
 
 // @f4-second-body
@@ -149,7 +149,7 @@ void _collectParticles(
     const hclSimClothData* simClothData = simClothInstance->m_simClothData;
     const hkArray<hclSimClothData::ParticleData>& particleDatasArr = simClothData->m_particleDatas;
     const int numParticles = particleDatasArr.getSize();
-    const hclCollidable* collidable = &simClothInstance->m_collidablePerInstanceDatas[collidableIndex];
+    const hclCollidable* collidable = &simClothInstance->m_runtimeCollidables[collidableIndex];
 
     hkUint32 collidableMask = 0;
     if (!dynamic)
@@ -168,8 +168,8 @@ void _collectParticles(
         int numPinched = 0;
         if (!dynamic)
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)
@@ -189,7 +189,7 @@ void _collectParticles(
         }
         else
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
             const hclSimClothData::ParticleData* pdata = particleDatasArr.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
@@ -246,7 +246,7 @@ void _collectParticles(
     {
         if (!dynamic)
         {
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)
@@ -331,10 +331,10 @@ struct hclSimClothData
     char m_pad00[0x38];
     hkArray<ParticleData> m_particleDatas;
     char m_pad48[0xF8 - 0x48];
-    hkArray<hkUint32> m_collidableMasks;
-    hkArray<hkBool> m_particlePinchDetectionEnabled;
+    hkArray<hkUint32> m_staticCollisionMasks;
+    hkArray<hkBool> m_perParticlePinchDetectionEnabledFlags;
     char m_pad118[0x128 - 0x118];
-    hkUint16 m_maxPinchDetectionPriority;
+    hkUint16 m_minPinchedParticleIndex;
 };
 
 class hclSimClothInstance
@@ -343,13 +343,13 @@ public:
     char m_pad00[0x10];
     const hclSimClothData* m_simClothData;
     char m_pad18[0x188 - 0x18];
-    void* m_pinchData188;
+    void* m_contactPointSet_m_contactPoints;
     char m_pad190[0x198 - 0x190];
-    void* m_pinchData198;
-    void* m_pinchData1A0;
-    void* m_pinchData1A8;
+    void* m_contactPointSet_m_contactEnabled;
+    void* m_contactPointSet_m_particlePinched;
+    void* m_contactPointSet_m_contactPinchPriority;
     char m_pad1B0[0x1C0 - 0x1B0];
-    const hclCollidable* m_collidablePerInstanceDatas;
+    const hclCollidable* m_runtimeCollidables;
 };
 
 template <typename T>
@@ -387,18 +387,18 @@ protected:
 class hclPinchedContactHandlerCPU
 {
 public:
-    void* m_p198;
-    void* m_p1A0;
-    void* m_p1A8;
-    void* m_p188;
-    hkUint16 m_maxPriority;
+    void* m_contactEnabledInOut;
+    void* m_particlePinchedInOut;
+    void* m_contactPinchPriorityInOut;
+    void* m_contactPointsOut;
+    hkUint16 m_minPinchedParticleIndex;
 
     inline hclPinchedContactHandlerCPU(hclSimClothInstance* simClothInstance, const hclSimClothData* simClothData)
-        : m_p198(simClothInstance->m_pinchData198)
-        , m_p1A0(simClothInstance->m_pinchData1A0)
-        , m_p1A8(simClothInstance->m_pinchData1A8)
-        , m_p188(simClothInstance->m_pinchData188)
-        , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
+        : m_contactEnabledInOut(simClothInstance->m_contactPointSet_m_contactEnabled)
+        , m_particlePinchedInOut(simClothInstance->m_contactPointSet_m_particlePinched)
+        , m_contactPinchPriorityInOut(simClothInstance->m_contactPointSet_m_contactPinchPriority)
+        , m_contactPointsOut(simClothInstance->m_contactPointSet_m_contactPoints)
+        , m_minPinchedParticleIndex(simClothData->m_minPinchedParticleIndex)
     {
     }
 };
@@ -420,8 +420,8 @@ extern "C" void collideAndSolveSingleCollidable_hclConvexGeometryShape_hclPinche
         + (size_t)particleFrictions.begin() + particleFrictions.getSize() + (size_t)particleFrictions.getLocalMemory() + particleFrictions.getInitialCapacity()
         + (size_t)particleRadiuses.begin() + particleRadiuses.getSize() + (size_t)particleRadiuses.getLocalMemory() + particleRadiuses.getInitialCapacity()
         + (size_t)simClothInstance + (size_t)timestep
-        + (size_t)contactHandler.m_p198 + (size_t)contactHandler.m_p1A0
-        + (size_t)contactHandler.m_p1A8 + (size_t)contactHandler.m_p188 + contactHandler.m_maxPriority;
+        + (size_t)contactHandler.m_contactEnabledInOut + (size_t)contactHandler.m_particlePinchedInOut
+        + (size_t)contactHandler.m_contactPinchPriorityInOut + (size_t)contactHandler.m_contactPointsOut + contactHandler.m_minPinchedParticleIndex;
 }
 
 // @f4-second-body
@@ -454,7 +454,7 @@ void _collectParticles(
     const hclSimClothData* simClothData = simClothInstance->m_simClothData;
     const hkArray<hclSimClothData::ParticleData>& particleDatasArr = simClothData->m_particleDatas;
     const int numParticles = particleDatasArr.getSize();
-    const hclCollidable* collidable = &simClothInstance->m_collidablePerInstanceDatas[collidableIndex];
+    const hclCollidable* collidable = &simClothInstance->m_runtimeCollidables[collidableIndex];
 
     hkUint32 collidableMask = 0;
     if (!dynamic)
@@ -473,8 +473,8 @@ void _collectParticles(
         int numPinched = 0;
         if (!dynamic)
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)
@@ -494,7 +494,7 @@ void _collectParticles(
         }
         else
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
             const hclSimClothData::ParticleData* pdata = particleDatasArr.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
@@ -551,7 +551,7 @@ void _collectParticles(
     {
         if (!dynamic)
         {
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)
@@ -627,7 +627,7 @@ public:
     struct BoundingVolume
     {
         hkVector4f m_center;
-        hkSimdFloat32 m_radiusSq;
+        hkSimdFloat32 m_distanceSqr;
 
         BoundingVolume(const hclConvexHeightFieldShape& shape, const hkSimdFloat32& maxRadius, const hkTransformf& transform);
 
@@ -636,7 +636,7 @@ public:
             hkVector4f d;
             d.setSub(m_center, pos);
             hkSimdFloat32 distSq = d.lengthSquared<3>();
-            hkSimdFloat32 diff = distSq - m_radiusSq;
+            hkSimdFloat32 diff = distSq - m_distanceSqr;
             return diff.getReal() < 0.0f;
         }
     };
@@ -663,10 +663,10 @@ struct hclSimClothData
     char m_pad00[0x38];
     hkArray<ParticleData> m_particleDatas;
     char m_pad48[0xF8 - 0x48];
-    hkArray<hkUint32> m_collidableMasks;
-    hkArray<hkBool> m_particlePinchDetectionEnabled;
+    hkArray<hkUint32> m_staticCollisionMasks;
+    hkArray<hkBool> m_perParticlePinchDetectionEnabledFlags;
     char m_pad118[0x128 - 0x118];
-    hkUint16 m_maxPinchDetectionPriority;
+    hkUint16 m_minPinchedParticleIndex;
     char m_pad12A[0x130 - 0x12A];
     float m_maxParticleRadius;
 };
@@ -678,13 +678,13 @@ public:
     const hclSimClothData* m_simClothData;
     hkArray<hkVector4f> m_particlePositions;       // +0x18
     char m_pad28[0x188 - 0x28];
-    void* m_pinchData188;
+    void* m_contactPointSet_m_contactPoints;
     char m_pad190[0x198 - 0x190];
-    void* m_pinchData198;
-    void* m_pinchData1A0;
-    void* m_pinchData1A8;
+    void* m_contactPointSet_m_contactEnabled;
+    void* m_contactPointSet_m_particlePinched;
+    void* m_contactPointSet_m_contactPinchPriority;
     char m_pad1B0[0x1C0 - 0x1B0];
-    const hclCollidable* m_collidablePerInstanceDatas;
+    const hclCollidable* m_runtimeCollidables;
 };
 
 template <typename T>
@@ -722,18 +722,18 @@ protected:
 class hclPinchedContactHandlerCPU
 {
 public:
-    void* m_p198;
-    void* m_p1A0;
-    void* m_p1A8;
-    void* m_p188;
-    hkUint16 m_maxPriority;
+    void* m_contactEnabledInOut;
+    void* m_particlePinchedInOut;
+    void* m_contactPinchPriorityInOut;
+    void* m_contactPointsOut;
+    hkUint16 m_minPinchedParticleIndex;
 
     inline hclPinchedContactHandlerCPU(hclSimClothInstance* simClothInstance, const hclSimClothData* simClothData)
-        : m_p198(simClothInstance->m_pinchData198)
-        , m_p1A0(simClothInstance->m_pinchData1A0)
-        , m_p1A8(simClothInstance->m_pinchData1A8)
-        , m_p188(simClothInstance->m_pinchData188)
-        , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
+        : m_contactEnabledInOut(simClothInstance->m_contactPointSet_m_contactEnabled)
+        , m_particlePinchedInOut(simClothInstance->m_contactPointSet_m_particlePinched)
+        , m_contactPinchPriorityInOut(simClothInstance->m_contactPointSet_m_contactPinchPriority)
+        , m_contactPointsOut(simClothInstance->m_contactPointSet_m_contactPoints)
+        , m_minPinchedParticleIndex(simClothData->m_minPinchedParticleIndex)
     {
     }
 };
@@ -755,8 +755,8 @@ extern "C" void collideAndSolveSingleCollidable_hclConvexHeightFieldShape_hclPin
         + (size_t)particleFrictions.begin() + particleFrictions.getSize() + (size_t)particleFrictions.getLocalMemory() + particleFrictions.getInitialCapacity()
         + (size_t)particleRadiuses.begin() + particleRadiuses.getSize() + (size_t)particleRadiuses.getLocalMemory() + particleRadiuses.getInitialCapacity()
         + (size_t)simClothInstance + (size_t)timestep
-        + (size_t)contactHandler.m_p198 + (size_t)contactHandler.m_p1A0
-        + (size_t)contactHandler.m_p1A8 + (size_t)contactHandler.m_p188 + contactHandler.m_maxPriority;
+        + (size_t)contactHandler.m_contactEnabledInOut + (size_t)contactHandler.m_particlePinchedInOut
+        + (size_t)contactHandler.m_contactPinchPriorityInOut + (size_t)contactHandler.m_contactPointsOut + contactHandler.m_minPinchedParticleIndex;
 }
 
 // @f4-second-body
@@ -789,7 +789,7 @@ void _collectParticles(
     const hclSimClothData* simClothData = simClothInstance->m_simClothData;
     const hkArray<hclSimClothData::ParticleData>& particleDatasArr = simClothData->m_particleDatas;
     const int numParticles = particleDatasArr.getSize();
-    const hclCollidable* collidable = &simClothInstance->m_collidablePerInstanceDatas[collidableIndex];
+    const hclCollidable* collidable = &simClothInstance->m_runtimeCollidables[collidableIndex];
 
     hclConvexHeightFieldShape::BoundingVolume boundingVol(*collidable->m_shape, hkSimdFloat32::fromFloat(simClothData->m_maxParticleRadius), collidable->m_transform);
 
@@ -810,8 +810,8 @@ void _collectParticles(
         if (!dynamic)
         {
             const hkVector4f* positions = simClothInstance->m_particlePositions.begin();
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if ((*masks & collidableMask) && boundingVol.contains(*positions))
@@ -833,7 +833,7 @@ void _collectParticles(
         else
         {
             const hkVector4f* positions = simClothInstance->m_particlePositions.begin();
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
             const hclSimClothData::ParticleData* pdata = particleDatasArr.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
@@ -892,7 +892,7 @@ void _collectParticles(
         if (!dynamic)
         {
             const hkVector4f* positions = simClothInstance->m_particlePositions.begin();
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if ((*masks & collidableMask) && boundingVol.contains(*positions))
@@ -981,10 +981,10 @@ struct hclSimClothData
     char m_pad00[0x38];
     hkArray<ParticleData> m_particleDatas;
     char m_pad48[0xF8 - 0x48];
-    hkArray<hkUint32> m_collidableMasks;
-    hkArray<hkBool> m_particlePinchDetectionEnabled;
+    hkArray<hkUint32> m_staticCollisionMasks;
+    hkArray<hkBool> m_perParticlePinchDetectionEnabledFlags;
     char m_pad118[0x128 - 0x118];
-    hkUint16 m_maxPinchDetectionPriority;
+    hkUint16 m_minPinchedParticleIndex;
 };
 
 class hclSimClothInstance
@@ -993,13 +993,13 @@ public:
     char m_pad00[0x10];
     const hclSimClothData* m_simClothData;
     char m_pad18[0x188 - 0x18];
-    void* m_pinchData188;
+    void* m_contactPointSet_m_contactPoints;
     char m_pad190[0x198 - 0x190];
-    void* m_pinchData198;
-    void* m_pinchData1A0;
-    void* m_pinchData1A8;
+    void* m_contactPointSet_m_contactEnabled;
+    void* m_contactPointSet_m_particlePinched;
+    void* m_contactPointSet_m_contactPinchPriority;
     char m_pad1B0[0x1C0 - 0x1B0];
-    const hclCollidable* m_collidablePerInstanceDatas;
+    const hclCollidable* m_runtimeCollidables;
 };
 
 template <typename T>
@@ -1037,18 +1037,18 @@ protected:
 class hclPinchedContactHandlerCPU
 {
 public:
-    void* m_p198;
-    void* m_p1A0;
-    void* m_p1A8;
-    void* m_p188;
-    hkUint16 m_maxPriority;
+    void* m_contactEnabledInOut;
+    void* m_particlePinchedInOut;
+    void* m_contactPinchPriorityInOut;
+    void* m_contactPointsOut;
+    hkUint16 m_minPinchedParticleIndex;
 
     inline hclPinchedContactHandlerCPU(hclSimClothInstance* simClothInstance, const hclSimClothData* simClothData)
-        : m_p198(simClothInstance->m_pinchData198)
-        , m_p1A0(simClothInstance->m_pinchData1A0)
-        , m_p1A8(simClothInstance->m_pinchData1A8)
-        , m_p188(simClothInstance->m_pinchData188)
-        , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
+        : m_contactEnabledInOut(simClothInstance->m_contactPointSet_m_contactEnabled)
+        , m_particlePinchedInOut(simClothInstance->m_contactPointSet_m_particlePinched)
+        , m_contactPinchPriorityInOut(simClothInstance->m_contactPointSet_m_contactPinchPriority)
+        , m_contactPointsOut(simClothInstance->m_contactPointSet_m_contactPoints)
+        , m_minPinchedParticleIndex(simClothData->m_minPinchedParticleIndex)
     {
     }
 };
@@ -1070,8 +1070,8 @@ extern "C" void collideAndSolveSingleCollidable_hclConvexPlanesShape_hclPinchedC
         + (size_t)particleFrictions.begin() + particleFrictions.getSize() + (size_t)particleFrictions.getLocalMemory() + particleFrictions.getInitialCapacity()
         + (size_t)particleRadiuses.begin() + particleRadiuses.getSize() + (size_t)particleRadiuses.getLocalMemory() + particleRadiuses.getInitialCapacity()
         + (size_t)simClothInstance + (size_t)timestep
-        + (size_t)contactHandler.m_p198 + (size_t)contactHandler.m_p1A0
-        + (size_t)contactHandler.m_p1A8 + (size_t)contactHandler.m_p188 + contactHandler.m_maxPriority;
+        + (size_t)contactHandler.m_contactEnabledInOut + (size_t)contactHandler.m_particlePinchedInOut
+        + (size_t)contactHandler.m_contactPinchPriorityInOut + (size_t)contactHandler.m_contactPointsOut + contactHandler.m_minPinchedParticleIndex;
 }
 
 // @f4-second-body
@@ -1104,7 +1104,7 @@ void _collectParticles(
     const hclSimClothData* simClothData = simClothInstance->m_simClothData;
     const hkArray<hclSimClothData::ParticleData>& particleDatasArr = simClothData->m_particleDatas;
     const int numParticles = particleDatasArr.getSize();
-    const hclCollidable* collidable = &simClothInstance->m_collidablePerInstanceDatas[collidableIndex];
+    const hclCollidable* collidable = &simClothInstance->m_runtimeCollidables[collidableIndex];
 
     hkUint32 collidableMask = 0;
     if (!dynamic)
@@ -1123,8 +1123,8 @@ void _collectParticles(
         int numPinched = 0;
         if (!dynamic)
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)
@@ -1144,7 +1144,7 @@ void _collectParticles(
         }
         else
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
             const hclSimClothData::ParticleData* pdata = particleDatasArr.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
@@ -1201,7 +1201,7 @@ void _collectParticles(
     {
         if (!dynamic)
         {
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)
@@ -1286,10 +1286,10 @@ struct hclSimClothData
     char m_pad00[0x38];
     hkArray<ParticleData> m_particleDatas;
     char m_pad48[0xF8 - 0x48];
-    hkArray<hkUint32> m_collidableMasks;
-    hkArray<hkBool> m_particlePinchDetectionEnabled;
+    hkArray<hkUint32> m_staticCollisionMasks;
+    hkArray<hkBool> m_perParticlePinchDetectionEnabledFlags;
     char m_pad118[0x128 - 0x118];
-    hkUint16 m_maxPinchDetectionPriority;
+    hkUint16 m_minPinchedParticleIndex;
 };
 
 class hclSimClothInstance
@@ -1298,13 +1298,13 @@ public:
     char m_pad00[0x10];
     const hclSimClothData* m_simClothData;
     char m_pad18[0x188 - 0x18];
-    void* m_pinchData188;
+    void* m_contactPointSet_m_contactPoints;
     char m_pad190[0x198 - 0x190];
-    void* m_pinchData198;
-    void* m_pinchData1A0;
-    void* m_pinchData1A8;
+    void* m_contactPointSet_m_contactEnabled;
+    void* m_contactPointSet_m_particlePinched;
+    void* m_contactPointSet_m_contactPinchPriority;
     char m_pad1B0[0x1C0 - 0x1B0];
-    const hclCollidable* m_collidablePerInstanceDatas;
+    const hclCollidable* m_runtimeCollidables;
 };
 
 template <typename T>
@@ -1342,18 +1342,18 @@ protected:
 class hclPinchedContactHandlerCPU
 {
 public:
-    void* m_p198;
-    void* m_p1A0;
-    void* m_p1A8;
-    void* m_p188;
-    hkUint16 m_maxPriority;
+    void* m_contactEnabledInOut;
+    void* m_particlePinchedInOut;
+    void* m_contactPinchPriorityInOut;
+    void* m_contactPointsOut;
+    hkUint16 m_minPinchedParticleIndex;
 
     inline hclPinchedContactHandlerCPU(hclSimClothInstance* simClothInstance, const hclSimClothData* simClothData)
-        : m_p198(simClothInstance->m_pinchData198)
-        , m_p1A0(simClothInstance->m_pinchData1A0)
-        , m_p1A8(simClothInstance->m_pinchData1A8)
-        , m_p188(simClothInstance->m_pinchData188)
-        , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
+        : m_contactEnabledInOut(simClothInstance->m_contactPointSet_m_contactEnabled)
+        , m_particlePinchedInOut(simClothInstance->m_contactPointSet_m_particlePinched)
+        , m_contactPinchPriorityInOut(simClothInstance->m_contactPointSet_m_contactPinchPriority)
+        , m_contactPointsOut(simClothInstance->m_contactPointSet_m_contactPoints)
+        , m_minPinchedParticleIndex(simClothData->m_minPinchedParticleIndex)
     {
     }
 };
@@ -1375,8 +1375,8 @@ extern "C" void collideAndSolveSingleCollidable_hclPlaneShape(
         + (size_t)particleFrictions.begin() + particleFrictions.getSize() + (size_t)particleFrictions.getLocalMemory() + particleFrictions.getInitialCapacity()
         + (size_t)particleRadiuses.begin() + particleRadiuses.getSize() + (size_t)particleRadiuses.getLocalMemory() + particleRadiuses.getInitialCapacity()
         + (size_t)simClothInstance + (size_t)timestep
-        + (size_t)contactHandler.m_p198 + (size_t)contactHandler.m_p1A0
-        + (size_t)contactHandler.m_p1A8 + (size_t)contactHandler.m_p188 + contactHandler.m_maxPriority;
+        + (size_t)contactHandler.m_contactEnabledInOut + (size_t)contactHandler.m_particlePinchedInOut
+        + (size_t)contactHandler.m_contactPinchPriorityInOut + (size_t)contactHandler.m_contactPointsOut + contactHandler.m_minPinchedParticleIndex;
 }
 
 // @f4-second-body
@@ -1409,7 +1409,7 @@ void _collectParticles(
     const hclSimClothData* simClothData = simClothInstance->m_simClothData;
     const hkArray<hclSimClothData::ParticleData>& particleDatasArr = simClothData->m_particleDatas;
     const int numParticles = particleDatasArr.getSize();
-    const hclCollidable* collidable = &simClothInstance->m_collidablePerInstanceDatas[collidableIndex];
+    const hclCollidable* collidable = &simClothInstance->m_runtimeCollidables[collidableIndex];
 
     hkUint32 collidableMask = 0;
     if (!dynamic)
@@ -1428,8 +1428,8 @@ void _collectParticles(
         int numPinched = 0;
         if (!dynamic)
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)
@@ -1449,7 +1449,7 @@ void _collectParticles(
         }
         else
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
             const hclSimClothData::ParticleData* pdata = particleDatasArr.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
@@ -1506,7 +1506,7 @@ void _collectParticles(
     {
         if (!dynamic)
         {
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)
@@ -1590,10 +1590,10 @@ struct hclSimClothData
     char m_pad00[0x38];
     hkArray<ParticleData> m_particleDatas;
     char m_pad48[0xF8 - 0x48];
-    hkArray<hkUint32> m_collidableMasks;
-    hkArray<hkBool> m_particlePinchDetectionEnabled;
+    hkArray<hkUint32> m_staticCollisionMasks;
+    hkArray<hkBool> m_perParticlePinchDetectionEnabledFlags;
     char m_pad118[0x128 - 0x118];
-    hkUint16 m_maxPinchDetectionPriority;
+    hkUint16 m_minPinchedParticleIndex;
 };
 
 class hclSimClothInstance
@@ -1602,13 +1602,13 @@ public:
     char m_pad00[0x10];
     const hclSimClothData* m_simClothData;
     char m_pad18[0x188 - 0x18];
-    void* m_pinchData188;
+    void* m_contactPointSet_m_contactPoints;
     char m_pad190[0x198 - 0x190];
-    void* m_pinchData198;
-    void* m_pinchData1A0;
-    void* m_pinchData1A8;
+    void* m_contactPointSet_m_contactEnabled;
+    void* m_contactPointSet_m_particlePinched;
+    void* m_contactPointSet_m_contactPinchPriority;
     char m_pad1B0[0x1C0 - 0x1B0];
-    const hclCollidable* m_collidablePerInstanceDatas;
+    const hclCollidable* m_runtimeCollidables;
 };
 
 template <typename T>
@@ -1646,18 +1646,18 @@ protected:
 class hclPinchedContactHandlerCPU
 {
 public:
-    void* m_p198;
-    void* m_p1A0;
-    void* m_p1A8;
-    void* m_p188;
-    hkUint16 m_maxPriority;
+    void* m_contactEnabledInOut;
+    void* m_particlePinchedInOut;
+    void* m_contactPinchPriorityInOut;
+    void* m_contactPointsOut;
+    hkUint16 m_minPinchedParticleIndex;
 
     inline hclPinchedContactHandlerCPU(hclSimClothInstance* simClothInstance, const hclSimClothData* simClothData)
-        : m_p198(simClothInstance->m_pinchData198)
-        , m_p1A0(simClothInstance->m_pinchData1A0)
-        , m_p1A8(simClothInstance->m_pinchData1A8)
-        , m_p188(simClothInstance->m_pinchData188)
-        , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
+        : m_contactEnabledInOut(simClothInstance->m_contactPointSet_m_contactEnabled)
+        , m_particlePinchedInOut(simClothInstance->m_contactPointSet_m_particlePinched)
+        , m_contactPinchPriorityInOut(simClothInstance->m_contactPointSet_m_contactPinchPriority)
+        , m_contactPointsOut(simClothInstance->m_contactPointSet_m_contactPoints)
+        , m_minPinchedParticleIndex(simClothData->m_minPinchedParticleIndex)
     {
     }
 };
@@ -1679,8 +1679,8 @@ extern "C" void collideAndSolveSingleCollidable_hclPointContactPlanesShape_hclPi
         + (size_t)particleFrictions.begin() + particleFrictions.getSize() + (size_t)particleFrictions.getLocalMemory() + particleFrictions.getInitialCapacity()
         + (size_t)particleRadiuses.begin() + particleRadiuses.getSize() + (size_t)particleRadiuses.getLocalMemory() + particleRadiuses.getInitialCapacity()
         + (size_t)simClothInstance + (size_t)timestep
-        + (size_t)contactHandler.m_p198 + (size_t)contactHandler.m_p1A0
-        + (size_t)contactHandler.m_p1A8 + (size_t)contactHandler.m_p188 + contactHandler.m_maxPriority;
+        + (size_t)contactHandler.m_contactEnabledInOut + (size_t)contactHandler.m_particlePinchedInOut
+        + (size_t)contactHandler.m_contactPinchPriorityInOut + (size_t)contactHandler.m_contactPointsOut + contactHandler.m_minPinchedParticleIndex;
 }
 
 // @f4-second-body
@@ -1713,7 +1713,7 @@ void _collectParticles(
     const hclSimClothData* simClothData = simClothInstance->m_simClothData;
     const hkArray<hclSimClothData::ParticleData>& particleDatasArr = simClothData->m_particleDatas;
     const int numParticles = particleDatasArr.getSize();
-    const hclCollidable* collidable = &simClothInstance->m_collidablePerInstanceDatas[collidableIndex];
+    const hclCollidable* collidable = &simClothInstance->m_runtimeCollidables[collidableIndex];
 
     hkUint32 collidableMask = 0;
     if (!dynamic)
@@ -1731,8 +1731,8 @@ void _collectParticles(
         int numPinched = 0;
         if (!dynamic)
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)
@@ -1752,7 +1752,7 @@ void _collectParticles(
         }
         else
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
             const hclSimClothData::ParticleData* pdata = particleDatasArr.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
@@ -1809,7 +1809,7 @@ void _collectParticles(
     {
         if (!dynamic)
         {
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)
@@ -1894,10 +1894,10 @@ struct hclSimClothData
     char m_pad00[0x38];
     hkArray<ParticleData> m_particleDatas;
     char m_pad48[0xF8 - 0x48];
-    hkArray<hkUint32> m_collidableMasks;
-    hkArray<hkBool> m_particlePinchDetectionEnabled;
+    hkArray<hkUint32> m_staticCollisionMasks;
+    hkArray<hkBool> m_perParticlePinchDetectionEnabledFlags;
     char m_pad118[0x128 - 0x118];
-    hkUint16 m_maxPinchDetectionPriority;
+    hkUint16 m_minPinchedParticleIndex;
 };
 
 class hclSimClothInstance
@@ -1906,13 +1906,13 @@ public:
     char m_pad00[0x10];
     const hclSimClothData* m_simClothData;
     char m_pad18[0x188 - 0x18];
-    void* m_pinchData188;
+    void* m_contactPointSet_m_contactPoints;
     char m_pad190[0x198 - 0x190];
-    void* m_pinchData198;
-    void* m_pinchData1A0;
-    void* m_pinchData1A8;
+    void* m_contactPointSet_m_contactEnabled;
+    void* m_contactPointSet_m_particlePinched;
+    void* m_contactPointSet_m_contactPinchPriority;
     char m_pad1B0[0x1C0 - 0x1B0];
-    const hclCollidable* m_collidablePerInstanceDatas;
+    const hclCollidable* m_runtimeCollidables;
 };
 
 template <typename T>
@@ -1950,18 +1950,18 @@ protected:
 class hclPinchedContactHandlerCPU
 {
 public:
-    void* m_p198;
-    void* m_p1A0;
-    void* m_p1A8;
-    void* m_p188;
-    hkUint16 m_maxPriority;
+    void* m_contactEnabledInOut;
+    void* m_particlePinchedInOut;
+    void* m_contactPinchPriorityInOut;
+    void* m_contactPointsOut;
+    hkUint16 m_minPinchedParticleIndex;
 
     inline hclPinchedContactHandlerCPU(hclSimClothInstance* simClothInstance, const hclSimClothData* simClothData)
-        : m_p198(simClothInstance->m_pinchData198)
-        , m_p1A0(simClothInstance->m_pinchData1A0)
-        , m_p1A8(simClothInstance->m_pinchData1A8)
-        , m_p188(simClothInstance->m_pinchData188)
-        , m_maxPriority(simClothData->m_maxPinchDetectionPriority)
+        : m_contactEnabledInOut(simClothInstance->m_contactPointSet_m_contactEnabled)
+        , m_particlePinchedInOut(simClothInstance->m_contactPointSet_m_particlePinched)
+        , m_contactPinchPriorityInOut(simClothInstance->m_contactPointSet_m_contactPinchPriority)
+        , m_contactPointsOut(simClothInstance->m_contactPointSet_m_contactPoints)
+        , m_minPinchedParticleIndex(simClothData->m_minPinchedParticleIndex)
     {
     }
 };
@@ -1983,8 +1983,8 @@ extern "C" void collideAndSolveSingleCollidable_hclSphereShape(
         + (size_t)particleFrictions.begin() + particleFrictions.getSize() + (size_t)particleFrictions.getLocalMemory() + particleFrictions.getInitialCapacity()
         + (size_t)particleRadiuses.begin() + particleRadiuses.getSize() + (size_t)particleRadiuses.getLocalMemory() + particleRadiuses.getInitialCapacity()
         + (size_t)simClothInstance + (size_t)timestep
-        + (size_t)contactHandler.m_p198 + (size_t)contactHandler.m_p1A0
-        + (size_t)contactHandler.m_p1A8 + (size_t)contactHandler.m_p188 + contactHandler.m_maxPriority;
+        + (size_t)contactHandler.m_contactEnabledInOut + (size_t)contactHandler.m_particlePinchedInOut
+        + (size_t)contactHandler.m_contactPinchPriorityInOut + (size_t)contactHandler.m_contactPointsOut + contactHandler.m_minPinchedParticleIndex;
 }
 
 // @f4-second-body
@@ -2017,7 +2017,7 @@ void _collectParticles(
     const hclSimClothData* simClothData = simClothInstance->m_simClothData;
     const hkArray<hclSimClothData::ParticleData>& particleDatasArr = simClothData->m_particleDatas;
     const int numParticles = particleDatasArr.getSize();
-    const hclCollidable* collidable = &simClothInstance->m_collidablePerInstanceDatas[collidableIndex];
+    const hclCollidable* collidable = &simClothInstance->m_runtimeCollidables[collidableIndex];
 
     hkUint32 collidableMask = 0;
     if (!dynamic)
@@ -2036,8 +2036,8 @@ void _collectParticles(
         int numPinched = 0;
         if (!dynamic)
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)
@@ -2057,7 +2057,7 @@ void _collectParticles(
         }
         else
         {
-            const hkBool* pinchFlags = simClothData->m_particlePinchDetectionEnabled.begin();
+            const hkBool* pinchFlags = simClothData->m_perParticlePinchDetectionEnabledFlags.begin();
             const hclSimClothData::ParticleData* pdata = particleDatasArr.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
@@ -2114,7 +2114,7 @@ void _collectParticles(
     {
         if (!dynamic)
         {
-            const hkUint32* masks = simClothData->m_collidableMasks.begin();
+            const hkUint32* masks = simClothData->m_staticCollisionMasks.begin();
             for (hkUint16 i = 0; i < numParticles; ++i)
             {
                 if (*masks & collidableMask)

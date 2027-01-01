@@ -21,7 +21,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* pString);
     ~BSFixedString();
-    void* m_pData;   // +0x00
+    void* pData;   // +0x00
 };
 
 // The global fixed string.  src: data in the executable
@@ -151,10 +151,10 @@ struct BSSplatterExtraData
 {
 	void** pVtable;
 	char pad08[0x10];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
+	unsigned int SplatterData_fAge;
+	unsigned int SplatterData_fDuration;
+	unsigned int SplatterData_fAlpha;
+	unsigned int SplatterData_uiCount;
 };
 
 struct BSSplatterData
@@ -173,10 +173,10 @@ BSSplatterExtraData* BSSplatterExtraData_ctor(BSSplatterExtraData* apThis, const
 {
 	NiExtraData_ctor_BSFixedString(apThis, BSSplatterExtraData_sTag);
 	apThis->pVtable = BSSplatterExtraData_vftable;
-	apThis->u18 = aSplatterData.fAge;
-	apThis->u1c = aSplatterData.fDuration;
-	apThis->u20 = aSplatterData.fAlpha;
-	apThis->u24 = aSplatterData.uiCount;
+	apThis->SplatterData_fAge = aSplatterData.fAge;
+	apThis->SplatterData_fDuration = aSplatterData.fDuration;
+	apThis->SplatterData_fAlpha = aSplatterData.fAlpha;
+	apThis->SplatterData_uiCount = aSplatterData.uiCount;
 	return apThis;
 }
 }   // namespace ns_BSSplatterExtraData_ctor
@@ -222,17 +222,17 @@ struct TextureEntryDB
 extern "C" TextureEntryDB* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 // src: the resource handle type recorded for Handles in the constructor's class layout.
-class TextureHandle
+class BSResource_RHandleType
 {
 public:
-    TextureHandle() : entry(nullptr) {}
+    BSResource_RHandleType() : pEntry(nullptr) {}
 
-    TextureHandle& operator=(BSResource::EntryBase* replacement)
+    BSResource_RHandleType& operator=(BSResource::EntryBase* replacement)
     {
-        if (entry != replacement)
+        if (pEntry != replacement)
         {
-            BSResource::EntryBase* previous = entry;
-            entry = replacement;
+            BSResource::EntryBase* previous = pEntry;
+            pEntry = replacement;
             if (previous)
                 BSTSingletonSDMBase_pinstanceS_BSTextureDB->Release(previous);
         }
@@ -240,7 +240,7 @@ public:
     }
 
 private:
-    BSResource::EntryBase* entry;
+    BSResource::EntryBase* pEntry;
 };
 
 
@@ -251,7 +251,7 @@ public:
     ScreenSplatterTextureManager();
 
 private:
-    TextureHandle Handles[3];
+    BSResource_RHandleType Handles[3];
     bool bComplete[3];
 };
 
@@ -295,22 +295,22 @@ void UshortArray::BSTArray_unsigned_short_BSTArrayHeapAllocator_dtor()
 namespace ns_NiPointer_NiCamera_operator_arrow {
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint64_t value;
+    uint64_t m_pObject;
 };
 
 // Reads the value through argument 1.
-uint64_t NiPointer_NiCamera_operator_arrow(Owner* p) { return p->value; }
+uint64_t NiPointer_NiCamera_operator_arrow(Owner* p) { return p->m_pObject; }
 }   // namespace ns_NiPointer_NiCamera_operator_arrow
 
 // @f4 0x1401e64a0  gamebryo/corelibs/nimain/NiPoint2.inl:52
 namespace ns_NiPoint2_operator_add {
-struct Vector2
+struct NiPoint2
 {
     float x;
     float y;
 };
 
-Vector2* NiPoint2_operator_add(const Vector2* object, Vector2* output, const Vector2* pt)
+NiPoint2* NiPoint2_operator_add(const NiPoint2* object, NiPoint2* output, const NiPoint2* pt)
 {
     float sourceY = pt->y;
     *output = *object;
@@ -415,12 +415,12 @@ struct BSSplatterExtraData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_kName;
-    uint8_t unk18;
+    unsigned char SplatterData[0x10];
     void* GetValue();
 };
 
 void* BSSplatterExtraData::GetValue() {
-    return &unk18;
+    return SplatterData;
 }
 }   // namespace ns_BSSplatterExtraData_GetValue
 
@@ -601,8 +601,8 @@ struct ScreenSplatterTextureManager
 {
     void ScreenSplatterTextureManager_Update();
 
-    void* names[3];  // 0x00
-    bool  loaded[3]; // 0x18
+    void* Handles[3];  // 0x00
+    bool  bComplete[3]; // 0x18
 };
 
 // Loads each of the three resources not loaded yet, noting which succeeded.
@@ -610,10 +610,10 @@ void ScreenSplatterTextureManager::ScreenSplatterTextureManager_Update()
 {
     for (uint32_t i = 0; i < 3; ++i)
     {
-        if (!loaded[i])
+        if (!bComplete[i])
         {
-            BSTextureDB_GetTextureFromHandle(&ScreenSplatter_spTextures[i], &names[i]);
-            loaded[i] = ScreenSplatter_spTextures[i] != NULL;
+            BSTextureDB_GetTextureFromHandle(&ScreenSplatter_spTextures[i], &Handles[i]);
+            bComplete[i] = ScreenSplatter_spTextures[i] != NULL;
         }
     }
 }

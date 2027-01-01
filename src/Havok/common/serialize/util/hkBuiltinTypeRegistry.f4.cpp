@@ -69,12 +69,12 @@ public:
 // Class name to finish-loading function lookup.
 class hkTypeInfoRegistry : public hkReferencedObject {
 public:
-    hkTypeInfoRegistry() : m_finishFlag(1), m_loadFlag(1) {}
+    hkTypeInfoRegistry() : m_finishFlag(1), m_informMemoryTracker(1) {}
     virtual ~hkTypeInfoRegistry();
 
     hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_map;
     int m_finishFlag;
-    int m_loadFlag;
+    int m_informMemoryTracker;
 };
 
 // An open-addressing pointer map.

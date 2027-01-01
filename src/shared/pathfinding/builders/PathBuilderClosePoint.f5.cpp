@@ -25,19 +25,19 @@
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
-    volatile long refCount;
+    volatile long uiRefCount;
     BSTArray<NiPoint3, BSTArrayHeapAllocator> Vertices;
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
 };
 struct BSFastNavmeshTriLocation {
-    BSNavmesh* navmesh;
-    unsigned short triangle;
+    BSNavmesh* pNavMesh;
+    unsigned short usTriangle;
     unsigned char alignment[6];
-    NiPoint3 point;
+    NiPoint3 Location;
     BSFastNavmeshTriLocation(BSNavmesh* mesh, unsigned short index)
-        : navmesh(mesh), triangle(index) {}
+        : pNavMesh(mesh), usTriangle(index) {}
     BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& other)
-        : navmesh(other.navmesh), triangle(other.triangle), point(other.point) {}
+        : pNavMesh(other.pNavMesh), usTriangle(other.usTriangle), Location(other.Location) {}
 };
 template<class T, template<class> class Policy> class BSTSmartPointer {
 public:
@@ -49,7 +49,7 @@ public:
     BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
         BSNavmesh* mesh = pPtr;
-        if (mesh && _InterlockedDecrement(&mesh->refCount) == 0) delete mesh;
+        if (mesh && _InterlockedDecrement(&mesh->uiRefCount) == 0) delete mesh;
     }
 };
 template<class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
@@ -162,8 +162,8 @@ bool PathBuilderClosePointPath::BuildPath(const RequestPointer& aspRequest, Solu
                 if (NavMeshSearchClosePoint_BuildNodePath(&closePointSearch, aspRequest, startNode, nodes, links)) {
                     if (!aspRequest.pPtr->bStochastic) {
                         BSFastNavmeshTriLocation endNode(nodes.back());
-                        BSNavmesh* mesh = endNode.navmesh;
-                        unsigned short triangle = endNode.triangle;
+                        BSNavmesh* mesh = endNode.pNavMesh;
+                        unsigned short triangle = endNode.usTriangle;
                         const BSNavmeshTriangle& tri = static_cast<BSNavmeshTriangle*>(mesh->Triangles.data)[triangle];
                         NiPoint3 verts[3];
                         verts[0] = static_cast<NiPoint3*>(mesh->Vertices.data)[tri.Vertices[0]];
@@ -173,7 +173,7 @@ bool PathBuilderClosePointPath::BuildPath(const RequestPointer& aspRequest, Solu
                         BSNavmeshMath_RandomPointOnTriangle(verts[0], verts[1], verts[2], goalPt);
                         goalPt.z += aspRequest.pPtr->actorHeight < tri.fHeight ? aspRequest.pPtr->actorHeight : tri.fHeight;
                         BSFastNavmeshTriLocation goalTriLoc(mesh, triangle);
-                        goalTriLoc.point = goalPt;
+                        goalTriLoc.Location = goalPt;
                         BSPathingLocation goal;
                         BSPathingLocation_ctor_BSFastNavmeshTriLocation(&goal, goalTriLoc);
                         BSPathingLocation& target = aspRequest.pPtr->Goal.Location;

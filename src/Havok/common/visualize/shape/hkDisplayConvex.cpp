@@ -21,29 +21,29 @@ extern "C" const __m128 g_vectorfConstants_31_m128_f32_0;
 struct DisplayConvex
 {
     void* vtbl;
-    int32_t f08;
-    void* f10;
+    int32_t m_memSizeAndRefCount;
+    void* m_geometry;
     char pad18[8];
-    __m128 f20;
-    __m128 f30;
-    __m128 f40;
-    __m128 f50;
-    int32_t f60;
+    __m128 m_transform_m_rotation_m_col0;
+    __m128 m_transform_m_rotation_m_col1;
+    __m128 m_transform_m_rotation_m_col2;
+    __m128 m_transform_m_translation;
+    int32_t m_type;
 };
 
 DisplayConvex* hkDisplayConvex_ctor(DisplayConvex* self, void* geom)
 {
-    self->f10 = 0;
-    self->f08 = 0xffff0001;
-    self->f60 = 6;
+    self->m_geometry = 0;
+    self->m_memSizeAndRefCount = 0xffff0001;
+    self->m_type = 6;
     self->vtbl = hkDisplayGeometry_vftable;
-    __m128* p = &self->f20;
+    __m128* p = &self->m_transform_m_rotation_m_col0;
     p[0] = g_vectorfConstants_29_m128_f32_0;
     p[1] = g_vectorfConstants_30_m128_f32_0;
     p[2] = g_vectorfConstants_31_m128_f32_0;
     p[3] = _mm_setzero_ps();
     self->vtbl = hkDisplayConvex_vftable;
-    self->f10 = geom;
+    self->m_geometry = geom;
     return self;
 }
 

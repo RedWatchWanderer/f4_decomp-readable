@@ -599,14 +599,14 @@ public:
     uint64_t uiUnknown48;    // meaning unknown (other bases)
     uint64_t uiUnknown50;    // meaning unknown (other bases)
     uint64_t uiUnknown58;    // meaning unknown (other bases)
-    uint64_t uiUnknown60;    // meaning unknown (other bases)
-    uint64_t uiUnknown68;    // meaning unknown (other bases)
+    uint64_t mLock;    // meaning unknown (other bases)
+    uint64_t pSinksA_pBuffer;    // meaning unknown (other bases)
     uint64_t uiUnknown70;    // meaning unknown (other bases)
     uint64_t uiUnknown78;    // meaning unknown (other bases)
-    uint64_t uiUnknown80;    // meaning unknown (other bases)
+    uint64_t pPendingRegistersA_pBuffer;    // meaning unknown (other bases)
     uint64_t uiUnknown88;    // meaning unknown (other bases)
     uint64_t uiUnknown90;    // meaning unknown (other bases)
-    uint64_t uiUnknown98;    // meaning unknown (other bases)
+    uint64_t pPendingUnregistersA_pBuffer;    // meaning unknown (other bases)
     uint64_t uiUnknownA0;    // meaning unknown (other bases)
     uint64_t uiUnknownA8;    // meaning unknown (other bases)
     uint64_t uiUnknownB0;    // meaning unknown (other bases)
@@ -738,7 +738,7 @@ struct OBJ_REFR {
     float pad0c;
     NiPoint3 location;
     float pad1c;
-    BGSProjectile* objectReference;
+    BGSProjectile* pObjectReference;
 };
 
 class TESObjectREFR {
@@ -763,7 +763,7 @@ void Projectile::AimAtPoint(const NiPoint3& arTargetLocation) {
     direction = arTargetLocation - data.location;
     if (direction.Unitize() > 0.0f) {
         float flooking = data.angle.x;
-        float fgravity = data.objectReference->GetGravity();
+        float fgravity = data.pObjectReference->GetGravity();
         if (fgravity == 0.0f)
             flooking = -atanf(direction.z / (1.0f - direction.z * direction.z));
         float fheading = fabsf(direction.z) == 1.0f ? 0.0f : direction.GetZAngleFromVector();
@@ -831,7 +831,7 @@ struct MagicItem;
 struct Actor;
 
 // BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >  // src: PDB 1.10.155
-struct RefHandle
+struct BSPointerHandle_TESObjectREFR
 {
     unsigned int iBits;
 };
@@ -898,7 +898,7 @@ struct Projectile  // src: PDB 1.10.155
     unsigned char pad00[0x180];
     NiPoint3 MovementDirection;   // 0x180
     unsigned char pad18c[0x1c];   // 0x18c
-    RefHandle hShooter;           // 0x1a8
+    BSPointerHandle_TESObjectREFR hShooter;           // 0x1a8
     unsigned char pad1ac[0x1c];   // 0x1ac
     MagicItem *pSpell;            // 0x1c8
     unsigned char pad1d0[0x90];   // 0x1d0
@@ -912,7 +912,7 @@ struct Projectile  // src: PDB 1.10.155
 extern float fDeathForceSpellImpactMult_uValue_str;
 
 MagicCaster *__fastcall Projectile_DetermineMagicCaster(const Projectile *);  // Projectile::DetermineMagicCaster  // src: PDB 1.10.155
- __declspec(noalias) void __fastcall BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const RefHandle *, BSPointerHandleSmartPointer *);  // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
+ __declspec(noalias) void __fastcall BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR *, BSPointerHandleSmartPointer *);  // BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer
 bool __fastcall Actor_WouldSpellKill(Actor *, Actor *, MagicItem *, bool, float *, float *,
                               bool);  // Actor::WouldSpellKill  // src: PDB 1.10.155
 void __fastcall Actor_DoWeaponKillForce_float(Actor *, Actor *, float, float, const NiPoint3 *, const NiPoint3 *,
@@ -938,7 +938,7 @@ void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLoca
             if (target != nullptr && this->pSpell->vtable->GetDelivery(this->pSpell) == 2
                 && this->pSpell->vtable->GetCastingType(this->pSpell) == 1)
             {
-                RefHandle aHandle;
+                BSPointerHandle_TESObjectREFR aHandle;
                 aHandle.iBits = this->hShooter.iBits;
 
                 BSPointerHandleSmartPointer spshooter;
@@ -1031,10 +1031,10 @@ struct Projectile {
     unsigned rotationState;
     ProjectilePoint position;
     char flightState[0xa4];
-    ProjectilePoint movementDirection;
+    ProjectilePoint MovementDirection;
     char impactData[0xd4];
-    unsigned __int64 flags;
-    bool adjustsElevation() const { return ((flags >> 6) & 1) != 0; }
+    unsigned __int64 uiFlags;
+    bool adjustsElevation() const { return ((uiFlags >> 6) & 1) != 0; }
     void Sync3DWithReference(bool rotate, bool elevate, NiAVObject* node);
 };
 extern const float NI_HALF_PI_Projectile;
@@ -1051,7 +1051,7 @@ void Projectile::Sync3DWithReference(bool abSyncRotation, bool abDoArcReorientat
             NiTransform rot = node->m_kLocal;
             float fz, pitch, fy;
             rot.NiMatrix3_ToEulerAnglesZXY(fz, pitch, fy);
-            float sine = movementDirection.z;
+            float sine = MovementDirection.z;
             pitch = -(sine > -1.0f ? (sine < 1.0f ? asinf(sine) : NI_HALF_PI_Projectile) : -NI_HALF_PI_Projectile);
             rot.NiMatrix3_FromEulerAnglesZXY(fz, pitch, fy);
             node->m_kLocal = rot;
@@ -1193,8 +1193,8 @@ class TESForm {
 public:
   virtual ~TESForm();
   char formData[12];
-  unsigned formID;
-  char formFlags[2];
+  unsigned iFormID;
+  char sInGameFormFlags[2];
   unsigned char cFormType;
 };
 struct TESModelMethods {
@@ -1278,7 +1278,7 @@ public:
 class NiCamera {
 public:
   char objectData[0xa0];
-  NiPoint3 kWorldTranslate;
+  NiPoint3 m_kWorld_m_Translate;
 };
 class TESObjectWEAP : public TESBoundObject {
 public:
@@ -1295,38 +1295,38 @@ template <class T> struct BGSObjectInstanceT {
 };
 
 struct ImpactSoundData {
-  BGSImpactData *pImpactData;
-  const NiPoint3 *pLocation;
+  BGSImpactData *rImpactData;
+  const NiPoint3 *rLocation;
   NiAVObject *pObjectToFollow;
-  void *pSound1;
-  void *pSound2;
+  void *pSoundHandle1;
+  void *pSoundHandle2;
   bool bPlaySound1;
   bool bPlaySound2;
-  bool bPlayedSound;
-  void *pMovementData;
+  bool bLowPriority;
+  void *pPool;
   ImpactSoundData(BGSImpactData *apImpactData, const NiPoint3 *apLocation)
-      : pImpactData(apImpactData), pLocation(apLocation), pObjectToFollow(0),
-        pSound1(0), pSound2(0), bPlaySound1(true), bPlaySound2(false),
-        bPlayedSound(false), pMovementData(0) {}
+      : rImpactData(apImpactData), rLocation(apLocation), pObjectToFollow(0),
+        pSoundHandle1(0), pSoundHandle2(0), bPlaySound1(true), bPlaySound2(false),
+        bLowPriority(false), pPool(0) {}
 };
 struct ImpactSoundDebugData {};
 extern NiPoint3 NiPoint3_ZERO;
 struct SpawnData {
   BGSHazard *pHazard;
   TESObjectCELL *pCell;
-  NiPoint3 kLocation;
-  NiPoint3 kContactNormal;
-  NiPoint3 kAngle;
+  NiPoint3 Location;
+  NiPoint3 ImpactNormal;
+  NiPoint3 ForwardVector;
   ActorCause *pActorCause;
   float fMagnitude;
   float fRadius;
   float fLifetime;
-  bool bHostile;
-  bool bFlag1;
-  bool bFlag2;
+  bool bMustSpawn;
+  bool bPersistent;
+  bool bIgnoreRadiusCheck;
   SpawnData()
-      : kAngle(NiPoint3_ZERO), pActorCause(0), fMagnitude(0.0f), fRadius(0.0f), fLifetime(0.0f),
-        bHostile(false), bFlag1(false), bFlag2(false) {}
+      : ForwardVector(NiPoint3_ZERO), pActorCause(0), fMagnitude(0.0f), fRadius(0.0f), fLifetime(0.0f),
+        bMustSpawn(false), bPersistent(false), bIgnoreRadiusCheck(false) {}
 };
 
 extern BGSImpactDataSet *EffectSetting_GetImpactDataSet(EffectSetting *self, bool abDualCasting) throw();
@@ -1475,7 +1475,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
   if (AsActor(apCollidee) && !pSpell)
     return;
 
-  NiPoint3 distance = arContactPoint - Main_WorldRootCamera()->kWorldTranslate;
+  NiPoint3 distance = arContactPoint - Main_WorldRootCamera()->m_kWorld_m_Translate;
   float fmaxDistance = fGunParticleCameraDistance_uValue_str;
   unsigned int uiskip;
   if (hShooter.uiHandle != hPlayer_2 && appTimer_fDelta >= fHitEffectThresholdSevere_uValue_str)
@@ -1489,9 +1489,9 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
   if (apCollidee) {
     unsigned int uisourceID = 0;
     if (WeaponSource.pObject)
-      uisourceID = WeaponSource.pObject->formID;
+      uisourceID = WeaponSource.pObject->iFormID;
     else if (pSpell)
-      uisourceID = pSpell->formID;
+      uisourceID = pSpell->iFormID;
     ActorCause *pcause = GetActorCause();
     BSPointerHandle<Actor> hactorCause =
         pcause ? pcause->GetActor() : BSPointerHandle<Actor>();
@@ -1504,7 +1504,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hrefrCause, sprefrCause);
     BSPointerHandleSmartPointer<TESObjectREFR> htarget(apCollidee->GetHandle());
     TESObjectREFR_Events_SendHit(htarget, sprefrCause, uisourceID,
-                  pObjectReference->formID,
+                  pObjectReference->iFormID,
                   pmaterialType ? pmaterialType->GetName() : BSFixedString_QEmptyString());
   }
 
@@ -1556,10 +1556,10 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR *apCollidee,
     SpawnData spawnData;
     spawnData.pHazard = pimpact->pHazard;
     spawnData.pCell = pParentCell;
-    spawnData.kLocation = arContactPoint;
-    spawnData.kContactNormal = arContactNormal;
+    spawnData.Location = arContactPoint;
+    spawnData.ImpactNormal = arContactNormal;
     spawnData.pActorCause = GetActorCause();
-    spawnData.bHostile = pSpell ? pSpell->GetCastingType() != 2 : true;
+    spawnData.bMustSpawn = pSpell ? pSpell->GetCastingType() != 2 : true;
     SpawnData_InheritAndScale(&spawnData, pSpell, pAVEffect, QDualCast(), fPower);
     Hazard_Spawn(spawnData);
   }
@@ -1618,8 +1618,8 @@ private:
     ProjectileVTable const* vtable;
     uint8_t pad08[0xB8];
     NiPoint3A Angle;
-    NiPoint3A Position;
-    BGSProjectile* pProjectileBase;
+    NiPoint3A data_Location;
+    BGSProjectile* data_pObjectReference;
     uint8_t padE8[0x138];
     float fRange;
     uint8_t pad224[0x30];
@@ -1650,7 +1650,7 @@ static inline float MaxFloat(float a, float b)
 void Projectile::ComputeCastInfo(bhkWorld const& arWorld, NiPoint3A& arOrigin,
                                  NiPoint3A& arLength, CFilter& arFilter) const
 {
-    arOrigin = Position;
+    arOrigin = data_Location;
 
     NiMatrix3 rot;
     rot.FromEulerAnglesZYX(Angle.z, 0.0f, Angle.x);
@@ -1659,7 +1659,7 @@ void Projectile::ComputeCastInfo(bhkWorld const& arWorld, NiPoint3A& arOrigin,
     direction.Unitize();
 
     arFilter.uiFilter = 0;
-    const unsigned int layer = static_cast<unsigned int>(pProjectileBase->GetCollisionLayer());
+    const unsigned int layer = static_cast<unsigned int>(data_pObjectReference->GetCollisionLayer());
     arFilter.uiFilter &= ~0x7Fu;
     arFilter.uiFilter |= layer & 0x7Fu;
     const unsigned int group = vtable->GetCollisionGroup(this);

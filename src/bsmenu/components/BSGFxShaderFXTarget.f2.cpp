@@ -81,9 +81,9 @@ public:
 class DisplayObject : public DisplayObjectBase {
 public:
     void* field08;
-    void* field10;
+    void* pWeakProxy;
     void* field18;
-    void* field20;
+    void* pASRoot;
     void* field28;
     void* field30;
     DisplayObject* pParent;

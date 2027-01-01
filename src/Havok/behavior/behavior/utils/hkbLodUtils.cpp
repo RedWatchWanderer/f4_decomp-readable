@@ -382,21 +382,21 @@ class hkLifoAllocator
 {
 public:
     char pad00[0x10];
-    int slabSize;           // 0x10
-    char* cur;              // 0x18
-    char* end;              // 0x20
+    int m_slabSize;           // 0x10
+    char* m_cur;              // 0x18
+    char* m_end;              // 0x20
 
 protected:
     void* allocateFromNewSlab(int size);
 
-    friend struct hkLocalArrayFloat;
+    friend struct hkLocalArray_float;
 };
 
 typedef float hkFloat;
 
-struct hkLocalArrayFloat
+struct hkLocalArray_float
 {
-    hkLocalArrayFloat(int capacity);
+    hkLocalArray_float(int capacity);
 
     hkFloat* m_data;           // 0x00
     int m_size;                             // 0x08
@@ -406,7 +406,7 @@ struct hkLocalArrayFloat
 };
 
 // src: PC_PDB_2019 0x1418a6fd0
-hkLocalArrayFloat::hkLocalArrayFloat(int capacity)
+hkLocalArray_float::hkLocalArray_float(int capacity)
 {
     m_capacityAndFlags = 0x80000000;
     m_initialCapacity = capacity;
@@ -417,13 +417,13 @@ hkLocalArrayFloat::hkLocalArrayFloat(int capacity)
     {
         hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int bytes = (capacity * (int)sizeof(hkFloat) + 127) & ~127;
-        char* p = allocator->cur;
+        char* p = allocator->m_cur;
         char* next = p + bytes;
-        if (bytes > allocator->slabSize || next > allocator->end)
+        if (bytes > allocator->m_slabSize || next > allocator->m_end)
             memory = allocator->allocateFromNewSlab(bytes);
         else
         {
-            allocator->cur = next;
+            allocator->m_cur = next;
             memory = p;
         }
     }

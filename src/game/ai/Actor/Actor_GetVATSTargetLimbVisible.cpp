@@ -165,8 +165,8 @@ class VATS;
 class NiAVObject {
   public:
     char avData[0x70];
-    NiTransform world;
-    const NiPoint3 &GetWorldTranslate() const { return world.m_Translate; }
+    NiTransform m_kWorld;
+    const NiPoint3 &GetWorldTranslate() const { return m_kWorld.m_Translate; }
 };
 class VATSCommand {
   public:

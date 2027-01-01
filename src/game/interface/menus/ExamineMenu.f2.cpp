@@ -85,8 +85,8 @@ public:
     InputEvent* pNext;   // 0x018
     unsigned int uiTimeCode;            // 0x20
     unsigned int eHandled;            // 0x24
-    BSFixedString userEvent;       // 0x28
-    unsigned int id;               // 0x30
+    BSFixedString strUserEvent;       // 0x28
+    unsigned int iIDCode;               // 0x30
     unsigned int unk34;            // 0x34
 };
 
@@ -221,8 +221,8 @@ public:
     void* unk108;   // 0x108
     Inventory3DManager inventory3D;   // 0x110 (0x128 bytes)
     unsigned int _3DModelManager_fZoomProgress;            // 0x238
-    float fMaxZoomScale;            // 0x23C
-    float fMinZoomScale;            // 0x240
+    float _3DModelManager_MinZoomModifier;            // 0x23C
+    float _3DModelManager_MaxZoomModifier;            // 0x240
     unsigned int _3DModelManager_uiHightlightedPart;            // 0x244
     void* unk248;   // 0x248
     void* unk250;   // 0x250
@@ -374,8 +374,8 @@ namespace
 
         void* unk008;                         // 0x008
         void* unk010;                         // 0x010
-        void* unk018;                         // 0x018
-        bool unk020;                          // 0x020
+        void* pLastEvent;                         // 0x018
+        bool ProcessInput;                          // 0x020
     };
 }
 
@@ -402,21 +402,21 @@ void ExamineMenu::HandleEvent(const ButtonEvent* apEvent)
         if (InspectModeRepeatHandler_ShouldHandleEvent(&InputRepeatHandler, apEvent))
         {
             InputRepeatHandler.InspectModeRepeatHandler::HandleEvent(apEvent);
-            if (apEvent->eHandled == ::InputEvent::HR_HANDLED_STOP && InputRepeatHandler.unk020 && InputRepeatHandler.unk018)
+            if (apEvent->eHandled == ::InputEvent::HR_HANDLED_STOP && InputRepeatHandler.ProcessInput && InputRepeatHandler.pLastEvent)
             {
                 if (*apEvent->QUserEvent() == UserEvents::QLTrigger())
                 {
                     float fNewZoom = ZoomDistance + fInspectModeZoomDelta.uValue.f * appTimer_fDelta;
-                    if (!(fNewZoom < -(fInspectModeMaxZoomDistance.uValue.f * fMaxZoomScale)))
-                        fNewZoom = -(fInspectModeMaxZoomDistance.uValue.f * fMaxZoomScale);
+                    if (!(fNewZoom < -(fInspectModeMaxZoomDistance.uValue.f * _3DModelManager_MinZoomModifier)))
+                        fNewZoom = -(fInspectModeMaxZoomDistance.uValue.f * _3DModelManager_MinZoomModifier);
                     inventory3D.Zoom(fNewZoom - ZoomDistance);
                     ZoomDistance = fNewZoom;
                 }
                 else if (*apEvent->QUserEvent() == UserEvents::QRTrigger())
                 {
                     float fNewZoom = ZoomDistance - fInspectModeZoomDelta.uValue.f * appTimer_fDelta;
-                    if (!(fNewZoom > fInspectModeMinZoomDistance.uValue.f * fMinZoomScale))
-                        fNewZoom = fInspectModeMinZoomDistance.uValue.f * fMinZoomScale;
+                    if (!(fNewZoom > fInspectModeMinZoomDistance.uValue.f * _3DModelManager_MaxZoomModifier))
+                        fNewZoom = fInspectModeMinZoomDistance.uValue.f * _3DModelManager_MaxZoomModifier;
                     inventory3D.Zoom(fNewZoom - ZoomDistance);
                     ZoomDistance = fNewZoom;
                 }
@@ -469,7 +469,7 @@ public:
     uint64_t CachedBackgroundFXInfosA_pBuffer;
     uint64_t unkb8;
     uint64_t unkc0;
-    uint64_t unkc8;
+    uint64_t CachedQuadsLock;
     uint64_t MenuHUDMode_AlignedBuffer;
     uint64_t unkd8;
     uint64_t spSharedContainerRef_m_pObject;
@@ -501,7 +501,7 @@ public:
     uint64_t unk198;
     uint64_t unk1a0;
     uint64_t unk1a8;
-    uint64_t unk1b0;
+    uint64_t _3DModelManager_PreviousInput;
     uint64_t _3DModelManager_spLoadTask_m_pObject;
     uint64_t _3DModelManager_pTempRef;
     uint64_t _3DModelManager_spOriginalExtra_pPtr;
@@ -519,11 +519,11 @@ public:
     uint64_t _3DModelManager_DisableRendererUsers_pTable;
     uint64_t unk230;
     uint32_t _3DModelManager_fZoomProgress;
-    float fMaxZoomOut;   // 23c
-    float fMaxZoomIn;    // 240
+    float _3DModelManager_MinZoomModifier;   // 23c
+    float _3DModelManager_MaxZoomModifier;    // 240
     uint32_t _3DModelManager_uiHightlightedPart;
     uint64_t unk248;
-    uint64_t unk250;
+    uint64_t OptimizedAutoBuildInv_mLock;
     uint64_t OptimizedAutoBuildInv_pSinksA_pBuffer;
     uint64_t unk260;
     uint64_t unk268;
@@ -538,7 +538,7 @@ public:
     uint64_t unk2b0;
     uint64_t unk2b8;
     uint64_t unk2c0;
-    uint64_t unk2c8;
+    uint64_t OptimizedAutoBuildInv_RWLock;
     uint64_t ModChoiceArray_pBuffer;
     uint64_t unk2d8;
     uint64_t unk2e0;
@@ -559,7 +559,7 @@ public:
     uint64_t ComponentFunctor_pObject;
     uint64_t unk360;
     uint64_t unk368;
-    uint64_t unk370;
+    uint64_t InvInterface_mLock;
     uint64_t InvInterface_pSinksA_pBuffer;
     uint64_t unk380;
     uint64_t unk388;
@@ -630,12 +630,12 @@ void ExamineMenu::AdjustZoom(bool aIn, float aModifier) {
     float fNewZoom;
     if (aIn) {
         fNewZoom = fOldZoom - appTimer_fDelta * fInspectModeZoomDelta_uValue_str * aModifier;
-        float fLimit = fInspectModeMinZoomDistance_uValue_str * fMaxZoomIn;
+        float fLimit = fInspectModeMinZoomDistance_uValue_str * _3DModelManager_MaxZoomModifier;
         if (fNewZoom <= fLimit)
             fNewZoom = fLimit;
     } else {
         fNewZoom = appTimer_fDelta * fInspectModeZoomDelta_uValue_str * aModifier + fOldZoom;
-        float fLimit = -(fInspectModeMaxZoomDistance_uValue_str * fMaxZoomOut);
+        float fLimit = -(fInspectModeMaxZoomDistance_uValue_str * _3DModelManager_MinZoomModifier);
         if (fNewZoom >= fLimit)
             fNewZoom = fLimit;
     }
@@ -677,19 +677,19 @@ public:
 };
 
 struct ManualCountdownTimer {
-  float remaining, duration;
-  bool active;
+  float TimeRemaining, CountdownDuration;
+  bool IsActive;
   void Start(unsigned ms) {
-    active = true;
-    duration = remaining = ms * .001f;
+    IsActive = true;
+    CountdownDuration = TimeRemaining = ms * .001f;
   }
   void Update() {
-    remaining -= appTimer_fRealTimeDelta;
-    if (remaining < 0)
-      remaining = 0;
+    TimeRemaining -= appTimer_fRealTimeDelta;
+    if (TimeRemaining < 0)
+      TimeRemaining = 0;
   }
-  bool Done() const { return active && remaining == 0; }
-  bool Running() const { return active && remaining > 0; }
+  bool Done() const { return IsActive && TimeRemaining == 0; }
+  bool Running() const { return IsActive && TimeRemaining > 0; }
 };
 
 class ExamineMenu {
@@ -713,14 +713,14 @@ void ExamineMenu::FXExamineMenu::OnAdvanceMovie() {
   if (VBDelayTimer.Running()) {
     VBDelayTimer.Update();
     if (VBDelayTimer.Done()) {
-      VBDelayTimer.active = false;
+      VBDelayTimer.IsActive = false;
       FeaturedItemVaultboy_mc.SetMemberBool("visible", true);
       VBDisplayTimer.Start(iFeaturedItemVaultboyDisplayTime.uValue.u);
     }
   } else if (VBDisplayTimer.Running()) {
     VBDisplayTimer.Update();
     if (VBDisplayTimer.Done()) {
-      VBDisplayTimer.active = false;
+      VBDisplayTimer.IsActive = false;
       FeaturedItemVaultboy_mc.SetMemberBool("visible", false);
       FeaturedItemVaultboy_mc.Invoke("SWFUnload", 0);
       VBCooldownTimer.Start(iFeaturedItemVaultboyWaitTime.uValue.u);
@@ -728,7 +728,7 @@ void ExamineMenu::FXExamineMenu::OnAdvanceMovie() {
   } else if (VBCooldownTimer.Running()) {
     VBCooldownTimer.Update();
     if (VBCooldownTimer.Done()) {
-      VBCooldownTimer.active = false;
+      VBCooldownTimer.IsActive = false;
       ShowingFeaturedItemVaultBoy.SetValueIfDifferent(false);
     }
   }
@@ -754,9 +754,9 @@ public:
 
     uint64_t uiUnknown08;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint32_t uiUnknown20;   // meaning unknown
-    uint32_t uiUnknown24;   // set to 2 once the event is handled (meaning is a guess)
+    uint64_t pNext;   // meaning unknown
+    uint32_t uiTimeCode;   // meaning unknown
+    uint32_t eHandled;   // set to 2 once the event is handled (meaning is a guess)
     BSFixedString strUserEvent;
     uint64_t uiUnknown30;   // meaning unknown
 };
@@ -802,7 +802,7 @@ namespace
             fNextRepeatTime = fnow + fRepeatDelay;
             pHeldEvent = &apEvent->strUserEvent;
             bRepeat = true;
-            const_cast<ButtonEvent*>(apEvent)->uiUnknown24 = 2;
+            const_cast<ButtonEvent*>(apEvent)->eHandled = 2;
         }
         else if (apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f)
         {
@@ -810,7 +810,7 @@ namespace
             return;
         }
 
-        const_cast<ButtonEvent*>(apEvent)->uiUnknown24 = 2;
+        const_cast<ButtonEvent*>(apEvent)->eHandled = 2;
     }
 }
 }   // namespace ns_InspectModeRepeatHandler_HandleEvent

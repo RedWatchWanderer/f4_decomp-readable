@@ -49,10 +49,10 @@ public:
 class BSBNetAccountManager {
     void VerifyCodeSyncCallback(BNetResult aeRes, uint64_t auiReqId, BNetResult* apOutRes);
 public:
-    BSBethesdaPlatform* pPlatform;
+    BSBethesdaPlatform* pParent;
     void* pPad08;
-    void* pSession;
-    void (*pfnSessionCleanup)(void*);
+    void* upUser_m_ptr;
+    void (*upUser_m_deleter)(void*);
 
     bool IsLoggedIn(bool abCheck) const;
     uint64_t VerifyCodeAsync(const char* apCode, Fn_t aCb);
@@ -63,9 +63,9 @@ public:
 // src: PC_PDB_2019 0x1425b5380
 BNetResult BSBNetAccountManager::VerifyCode(const char* apOTPCode) {
     BNetResult eresult = static_cast<BNetResult>(4);
-    if (pPlatform && pPlatform->bInitialized) {
+    if (pParent && pParent->bInitialized) {
         uint64_t uirequestId = VerifyCodeAsync(apOTPCode, std::bind(&BSBNetAccountManager::VerifyCodeSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(6);

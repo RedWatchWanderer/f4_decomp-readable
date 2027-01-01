@@ -41,11 +41,11 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointe
 
 template <class T> class NiPointer {
 public:
-    NiPointer() : object(nullptr) {}
-    T* get() const { return object; }
+    NiPointer() : m_pObject(nullptr) {}
+    T* get() const { return m_pObject; }
 
 private:
-    T* object;
+    T* m_pObject;
 };
 
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -69,13 +69,13 @@ private:
 
 class BGSScene {
 public:
-    void SetDialogueSkippable() { flags |= kDialogueSkippable; }
-    void ClearDialogueSkippable() { flags &= ~kDialogueSkippable; }
+    void SetDialogueSkippable() { uiFlags |= kDialogueSkippable; }
+    void ClearDialogueSkippable() { uiFlags &= ~kDialogueSkippable; }
 
 private:
     enum { kDialogueSkippable = 0x400 };
     char beforeFlags[0xb8];
-    uint32_t flags;
+    uint32_t uiFlags;
 };
 
 class PlayerCharacter {
@@ -100,13 +100,13 @@ public:
 
 private:
     char beforeDialogueActor[0x14];
-    BSPointerHandle<TESObjectREFR> dialogueActorHandle;
+    BSPointerHandle<TESObjectREFR> hSpeaker;
     char beforeCanSkip[0x4e - 0x18];
     bool bCanSkip;
     char beforeSkipInputEnabled[0x53 - 0x4f];
-    bool bSkipInputEnabled;
-    char beforeButtonsVisible[0x55 - 0x54];
-    bool bDialogueButtonsVisible;
+    bool bShowhelpbutton;
+    char bNeedEnterDialogueAction[0x55 - 0x54];
+    bool bAllowInput;
 };
 
 namespace DialogueMenuUtils {
@@ -121,11 +121,11 @@ void MenuTopicManager::SetCanSkip(bool abSkip)
 {
     if (abSkip) {
         NiPointer<TESObjectREFR> spspeaker;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(dialogueActorHandle, spspeaker);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hSpeaker, spspeaker);
         ScopedDialogueActor actor(spspeaker.get());
         if (actor.get() && !bCanSkip && bDialogueSwingCameraNewPlayerInput.uValue.b)
             pPlayer_2->StartDialogueRotation(nullptr, false);
-        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSkipInputEnabled = true;
+        BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShowhelpbutton = true;
         if (pPlayer_2->GetCurrentScene())
             pPlayer_2->GetCurrentScene()->SetDialogueSkippable();
         bCanSkip = abSkip;
@@ -135,10 +135,10 @@ void MenuTopicManager::SetCanSkip(bool abSkip)
     if (BGSScene* pscene = pPlayer_2->GetCurrentScene())
         pscene->ClearDialogueSkippable();
     bCanSkip = false;
-    BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSkipInputEnabled = false;
-    if (bDialogueButtonsVisible)
+    BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShowhelpbutton = false;
+    if (bAllowInput)
         DialogueMenuUtils::HideButtons();
-    bDialogueButtonsVisible = false;
+    bAllowInput = false;
 }
 }   // namespace ns_MenuTopicManager_SetCanSkip
 
@@ -1183,7 +1183,7 @@ public:
     char pad2d4[0x2c];
     AIProcess* pCurrentProcess;
     char pad308[0x138];
-    unsigned int uiFlags2;
+    unsigned int uiMoreFlags;
 };
 
 
@@ -1249,7 +1249,7 @@ void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrent
         pActor->m_uFlags &= ~0x1000;
         pActor->ResetGreetingTimer();
         pActor->ForceDetect(pPlayer_2, false, -1.0f);
-        if (!pActor->IsInCombat() && !static_cast<bool>((pActor->uiFlags2 >> 4) & 1) && pActor->pCurrentProcess->CheckforNewPackage(pActor, true))
+        if (!pActor->IsInCombat() && !static_cast<bool>((pActor->uiMoreFlags >> 4) & 1) && pActor->pCurrentProcess->CheckforNewPackage(pActor, true))
         {
             pActor->pCurrentProcess->ClearCurrentDataforProcess(pActor);
             if (!pActor->IsInSittingSleepingState(false) || !pActor->pCurrentProcess->GetSandboxLocation())

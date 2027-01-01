@@ -28,7 +28,7 @@ public:
 private:
     hkArray<hkVector4> m_positions;    // 0x00
     hkMap<hkUint64, hkUint64> m_map;   // 0x10
-    hkArray<hkUint64> m_hashes;        // 0x20
+    hkArray<hkUint64> m_entries;        // 0x20
 };
 
 void hkFindUniquePositionsUtil::setBuffer(void* _buffer, int numPoints)
@@ -39,7 +39,7 @@ void hkFindUniquePositionsUtil::setBuffer(void* _buffer, int numPoints)
     m_positions.setDataUserFree(reinterpret_cast<hkVector4*>(base), 0, numPoints);
 
     hkUint64* hashes = reinterpret_cast<hkUint64*>(base + positionBytes);
-    m_hashes.setDataUserFree(hashes, 0, numPoints);
+    m_entries.setDataUserFree(hashes, 0, numPoints);
 
     int mapOffset = positionBytes + ((numPoints * 8 + 15) & ~15);
 

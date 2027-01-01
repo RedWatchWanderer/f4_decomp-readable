@@ -5,44 +5,44 @@
 
 // @f4 0x14204ffd0  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_BSUIScaleformData {
-struct Object;
-struct Object2;
+struct BSUIScaleformData;
+struct std_unique_ptr_BSUIScaleformData;
 
-struct Object
+struct BSUIScaleformData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* pScaleformEvent; // +0x18
 };
 
-struct Object2
+struct std_unique_ptr_BSUIScaleformData
 {
-    void* m0; // +0x0
+    void* _Myptr; // +0x0
 };
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSUIScaleformData_vftable[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
-Object* MemoryManager_Allocate(void*, int, int, int);
+BSUIScaleformData* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
-void* UIMessage_ctor(Object*);
+void* UIMessage_ctor(BSUIScaleformData*);
 
-void* UIMessageDataFactory_CreateT_BSUIScaleformData(Object2* apArg1)
+void* UIMessageDataFactory_CreateT_BSUIScaleformData(std_unique_ptr_BSUIScaleformData* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* result2 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
+    BSUIScaleformData* result2 = (BSUIScaleformData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
     if (result2 != 0)
     {
         UIMessage_ctor(result2);
-        result2->m18 = 0;
+        result2->pScaleformEvent = 0;
         result2->m0 = BSUIScaleformData_vftable;
-        apArg1->m0 = result2;
+        apArg1->_Myptr = result2;
         return apArg1;
     }
-    apArg1->m0 = 0;
+    apArg1->_Myptr = 0;
     return apArg1;
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_BSUIScaleformData

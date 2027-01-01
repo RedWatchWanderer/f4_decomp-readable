@@ -70,16 +70,16 @@ unsigned int ValueIteratorBase::index() const {
 // @f4 0x141497a40  VC/xtree:1135
 namespace ns_std_Tree_insert_Tset_traits_basic_string {
 // The result that is copied out.
-struct Out
+struct std_pair
 {
     void* first;              // 0x00
-    uint8_t byte8;            // 0x08
+    uint8_t second;            // 0x08
 };
 
 struct Result
 {
     void* first;              // 0x00
-    uint8_t byte8;            // 0x08
+    uint8_t second;            // 0x08
 };
 
 extern "C" char Nil_obj;
@@ -87,13 +87,13 @@ extern "C" Result* std_Tree_Insert_nohint_Tset_traits_basic_string(void* self, v
                                  void* argument, char value);
 
 // Looks a result up and copies it to the output.
-extern "C" Out* std_Tree_insert_Tset_traits_basic_string(void* self, Out* out, void* _Val)
+extern "C" std_pair* std_Tree_insert_Tset_traits_basic_string(void* self, std_pair* out, void* _Val)
 {
     char value = Nil_obj;
     unsigned char buffer[16];
     Result* result = std_Tree_Insert_nohint_Tset_traits_basic_string(self, buffer, 0, _Val, value);
     void* first = result->first;
-    out->byte8 = result->byte8;
+    out->second = result->second;
     out->first = first;
     return out;
 }

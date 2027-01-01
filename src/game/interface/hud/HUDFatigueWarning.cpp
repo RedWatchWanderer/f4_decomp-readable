@@ -63,7 +63,7 @@ struct FlagSet {
 struct HUDFatigueWarning {
     uint8_t m_pad000[0x260];
     FlagSet ShowFatigueWarning_EventDataStruct;        // 0x260
-    BSSpinLock m_lock;      // 0x264
+    BSSpinLock ShowFatigueWarning_DataLock;      // 0x264
 };
 
 // Applies the pending state change under the lock and restarts the timer.
@@ -72,7 +72,7 @@ void HUDFatigueWarning_UpdateDisplayObject(HUDFatigueWarning* self)
 {
     uint8_t saved[3];
     {
-        ScopedLock guard(&self->m_lock);
+        ScopedLock guard(&self->ShowFatigueWarning_DataLock);
         // The flag block is also written and read as plain bytes.
         uint8_t* flags = (uint8_t*)&self->ShowFatigueWarning_EventDataStruct;
         if (self->ShowFatigueWarning_EventDataStruct.m_bEnabled)
@@ -115,18 +115,18 @@ class HUDFatigueWarning : public HUDComponentBase {
 private:
     virtual bool CanBeVisible() const;
     __forceinline bool IsWarningShown() const {
-        BSAutoLock lock(kLock);
+        BSAutoLock lock(ShowingWideSubtitle_DataLock);
         bool bShown = false;
-        if (bWarningActive) {
-            bShown = eWarningState == 1;
+        if (ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue) {
+            bShown = ShowingWideSubtitle_EventDataStruct_OptionalValue_AlignedBuffer == 1;
         }
         return bShown;
     }
 
     uint8_t ucPad08[0x270];
-    uint8_t eWarningState;      // +0x278
-    bool bWarningActive;        // +0x279
-    mutable BSSpinLock kLock;   // +0x27c
+    uint8_t ShowingWideSubtitle_EventDataStruct_OptionalValue_AlignedBuffer;      // +0x278
+    bool ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue;        // +0x279
+    mutable BSSpinLock ShowingWideSubtitle_DataLock;   // +0x27c
 };
 
 // src: PC_PDB_2019 0x140a34c30
@@ -248,17 +248,17 @@ int32_t Find_BSTValueRequestEvent_DisplayFatigueWarningEvent_ArrayEqualFunctor(B
 
 // @f4 0x140a34fd0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_DisplayFatigueWarningEvent(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -286,17 +286,17 @@ int32_t Find_DisplayFatigueWarningEvent_ArrayEqualFunctor(BSTPointerArray* arArr
 
 // @f4 0x140a35070  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_DisplayFatigueWarningEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_DisplayFatigueWarningEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_DisplayFatigueWarningEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_DisplayFatigueWarningEvent(BSTArray_BSTEventSink_DisplayFatigueWarningEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -553,18 +553,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A35430 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A35430();
+    BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A35430::LockedLists140A35430() : flag(false)
+BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent::BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_ctor
@@ -596,18 +596,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A354A0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_DisplayFatigueWarningEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A354A0();
+    BSTEventSource_DisplayFatigueWarningEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A354A0::LockedLists140A354A0() : flag(false)
+BSTEventSource_DisplayFatigueWarningEvent::BSTEventSource_DisplayFatigueWarningEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_ctor
@@ -624,7 +624,7 @@ public:
 template <class T>
 class BSTValueRequestEvent {
 public:
-    void* sink;
+    void* rValueEventSink;
 };
 
 // Event sink interface.  src: RTTI
@@ -651,8 +651,8 @@ public:
     BSTValueEventSink();
     virtual int ProcessEvent(const T& event, void* source);
 
-    BSTValueState<T> state;
-    ValueLock lock;
+    BSTValueState<T> EventDataStruct;
+    ValueLock DataLock;
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_DisplayFatigueWarningEvent;
@@ -677,7 +677,7 @@ BSTValueEventSink<DisplayFatigueWarningEvent>::BSTValueEventSink()
     BSTEventSource_DisplayFatigueWarningEvent_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<DisplayFatigueWarningEvent> request;
-    request.sink = this;
+    request.rValueEventSink = this;
     GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_DisplayFatigueWarningEvent;
     if (!requestHolder) {
         requestHolder = BSTGlobalEvent_EventSource_ctor_DisplayFatigueWarningEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_DisplayFatigueWarningEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -760,21 +760,21 @@ struct Array
     }
 };
 
-struct ArraySet
+struct BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent
 {
     const void* dispatch;
-    Array primary;
-    Array secondary;
-    Array tertiary;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
 
     void BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_dtor();
 };
 
-void ArraySet::BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_dtor()
+void BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent::BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_dtor()
 {
-    tertiary.Release();
-    secondary.Release();
-    primary.Release();
+    pPendingUnregistersA.Release();
+    pPendingRegistersA.Release();
+    pSinksA.Release();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_dtor
 
@@ -789,7 +789,7 @@ struct ArrayStub
     BSTArrayBase base;
 };
 
-struct ObjectStub
+struct BSTEventSource_DisplayFatigueWarningEvent
 {
     void *unk00;
     ArrayStub first;
@@ -811,7 +811,7 @@ static void DestroyOne(ArrayStub *array)
     BSTArrayHeapAllocator_dtor(&array->allocator);
 }
 
-void ObjectStub::BSTEventSource_DisplayFatigueWarningEvent_dtor()
+void BSTEventSource_DisplayFatigueWarningEvent::BSTEventSource_DisplayFatigueWarningEvent_dtor()
 {
     DestroyOne(&this->third);
     DestroyOne(&this->second);
@@ -824,7 +824,7 @@ namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_dtor {
 // BSTValueEventSink<DisplayFatigueWarningEvent>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_DisplayFatigueWarningEvent {
     const void* const* vtable;
-    bool value;
+    bool EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -1179,13 +1179,13 @@ namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_CopyEventData {
 // BSSpinLock::Lock  // src: PDB 1.10.155
 extern void BSSpinLock_Lock(BSSpinLock* apLock, const char* apId);
 
-struct BSTOptionalBool {
-    char value;
+struct BSTOptional_bool {
+    char AlignedBuffer;
     bool hasValue;
 };
 
 struct BSTEventValueData {
-    BSTOptionalBool OptionalValue;
+    BSTOptional_bool OptionalValue;
     bool EventReceived;
 };
 
@@ -1205,7 +1205,7 @@ BSTEventValueData* BSTValueEventSink::CopyEventData(BSTEventValueData* result, i
     result->OptionalValue.hasValue = false;
     if (EventDataStruct.OptionalValue.hasValue)
     {
-        result->OptionalValue.value = EventDataStruct.OptionalValue.value;
+        result->OptionalValue.AlignedBuffer = EventDataStruct.OptionalValue.AlignedBuffer;
         std::atomic_signal_fence(std::memory_order_seq_cst);
         result->OptionalValue.hasValue = true;
     }
@@ -1455,59 +1455,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent::BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_DisplayFatigueWarningEvent_Notify
 
@@ -1542,10 +1542,10 @@ public:
 template <class Event>
 struct ValueEventSinkFields {
     void* vtable;                      // 00
-    OptionalEventValue<Event> value;   // 08
-    bool changed;                      // 0A
+    OptionalEventValue<Event> EventDataStruct_OptionalValue;   // 08
+    bool EventDataStruct_EventReceived;                      // 0A
     char pad0B;                        // 0B
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 // src: RTTI (DisplayFatigueWarningEvent): the event; its value is one byte.
@@ -1558,9 +1558,9 @@ public:
 // sent and marks it changed, under the sink's lock.
 void BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived(ValueEventSinkFields<DisplayFatigueWarningEvent>* sink, const OptionalEventValue<DisplayFatigueWarningEvent>* arRHS)
 {
-    BSAutoSpinLock locker(&sink->lock);
-    sink->value = *arRHS;
-    sink->changed = true;
+    BSAutoSpinLock locker(&sink->DataLock);
+    sink->EventDataStruct_OptionalValue = *arRHS;
+    sink->EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived
 
@@ -1647,22 +1647,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_DisplayFatigueWarningEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_DisplayFatigueWarningEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_DisplayFatigueWarningEvent_RegisterSink(BSTEventSource_DisplayFatigueWarningEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -1692,19 +1692,19 @@ void BSTEventSource_DisplayFatigueWarningEvent_RegisterSink(EventSinkLists* sour
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_RegisterSink
@@ -1813,11 +1813,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -1827,25 +1827,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_DisplayFatigueWarningEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_UnregisterSink
 

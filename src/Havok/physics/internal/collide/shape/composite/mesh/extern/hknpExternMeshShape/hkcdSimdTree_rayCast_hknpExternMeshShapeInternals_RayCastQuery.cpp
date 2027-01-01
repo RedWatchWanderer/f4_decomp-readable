@@ -341,10 +341,10 @@ public:
     virtual void addHit(const hknpCollisionResult& hit) = 0;
     virtual bool hasHit() const = 0;
 
-    __forceinline const hkSimdFloat32& getEarlyOutHitFraction() const { return m_earlyOutHitFraction; }
+    __forceinline const hkSimdFloat32& getEarlyOutHitFraction() const { return m_earlyOutThreshold; }
 
     unsigned int m_hints;
-    hkSimdFloat32 m_earlyOutHitFraction;
+    hkSimdFloat32 m_earlyOutThreshold;
 };
 
 class hknpCompositeShape : public hknpShape
@@ -366,7 +366,7 @@ public:
         virtual hkUint16 getTriangleShapeTag(int index) const = 0;
     };
 
-    hkRefPtr<const Mesh> m_mesh;
+    hkRefPtr<const Mesh> m_geometry;
 };
 namespace hknpExternMeshShapeInternals
 {
@@ -383,7 +383,7 @@ struct RayCastQuery : public BaseQuery
         const hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(triangleIndex, m_shape->m_numShapeKeyBits);
 
         hkVector4f vertices[3];
-        m_shape->m_mesh->getTriangleVertices(triangleIndex, vertices);
+        m_shape->m_geometry->getTriangleVertices(triangleIndex, vertices);
 
         hknpQueryFilterData targetShapeFilterData = *m_targetShapeFilterData;
 
@@ -393,7 +393,7 @@ struct RayCastQuery : public BaseQuery
             triangleShape->_setVertices(vertices[0], vertices[1], vertices[2]);
             triangleShape->m_convexRadius = m_shape->m_convexRadius;
 
-            const hkUint16 shapeTag = m_shape->m_mesh->getTriangleShapeTag(triangleIndex);
+            const hkUint16 shapeTag = m_shape->m_geometry->getTriangleShapeTag(triangleIndex);
             m_shapeTagCodec->decode(shapeTag, hknpCollisionQueryType::RAY_CAST, m_targetShapeInfo->m_body,
                 m_targetShapeInfo->m_rootShape, m_shape, shapeKey, triangleShape, &targetShapeFilterData);
 

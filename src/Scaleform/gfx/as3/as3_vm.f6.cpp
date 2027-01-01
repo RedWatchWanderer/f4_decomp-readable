@@ -31,7 +31,7 @@ public:
     template<class T> void FormatD1(const T&);
     void FinishFormatD();
     void* output;
-    size_t resultSize;
+    size_t StrSize;
     char formatStorage[0x3e8];
 };
 // src: PC_PDB_2019 0x1420516c0
@@ -151,7 +151,7 @@ struct MsgFormat
 
     void* vtable;
     uint64_t unk08;
-    uint64_t length;
+    uint64_t StrSize;
     char storage[0x3e8];
 };
 
@@ -162,7 +162,7 @@ uint64_t Scaleform_Format_int(const Sink& result, const char* fmt, const int& v1
     Scaleform_MsgFormat_Parse(&parsed_format, fmt);
     Scaleform_MsgFormat_FormatD1_int(&parsed_format, v1);
     Scaleform_MsgFormat_FinishFormatD(&parsed_format);
-    return parsed_format.length;
+    return parsed_format.StrSize;
 }
 }   // namespace ns_Scaleform_Format_int
 
@@ -1906,7 +1906,7 @@ namespace Scaleform
     class StringDH : public String
     {
     private:
-        unsigned __int64 unknown008;
+        unsigned __int64 pHeap;
     };
 
     namespace Render
@@ -2993,7 +2993,7 @@ namespace Scaleform
     class StringDH : public String
     {
     private:
-        unsigned __int64 unknown008;
+        unsigned __int64 pHeap;
     };
 
     namespace Render
@@ -10888,7 +10888,7 @@ namespace Scaleform
 
             public:
                 void* unk00[4];
-                TR::MethodContext* pContext;
+                TR::MethodContext* CF;
             };
 
             namespace TR
@@ -10900,7 +10900,7 @@ namespace Scaleform
                     void exec_1OpNumber();
 
                     Tracer& GetTracer() const { return *pTracer; }
-                    VMAbcFile& GetFile() const { return *GetTracer().pContext->pFile; }
+                    VMAbcFile& GetFile() const { return *GetTracer().CF->pFile; }
                     VM& GetVM() const { return GetFile().GetVM(); }
                     void PushOp(const Value& v) { OpStack.PushBack(v); }
 
@@ -11198,8 +11198,8 @@ namespace Scaleform
                     bool IsLate() const { return ((Kind >> 2) & 1) != 0; }
                     bool IsRunTime() const { return (Kind & 3) == 1 && !IsLate(); }
 
-                    int NamespaceIndex;
-                    int NamespaceSetIndex;
+                    int Ind;
+                    int NextIndex;
                     int NameIndex;
                     unsigned Kind;
                 };
@@ -11772,8 +11772,8 @@ namespace Scaleform
                     bool IsLate() const { return ((Kind >> 2) & 1) != 0; }
                     bool IsRunTime() const { return (Kind & 3) == 1 && !IsLate(); }
 
-                    int NamespaceIndex;
-                    int NamespaceSetIndex;
+                    int Ind;
+                    int NextIndex;
                     int NameIndex;
                     unsigned Kind;
                 };
@@ -12852,7 +12852,7 @@ namespace AS3 {
     class VMFile {
     public:
         char pad00[0x28];
-        VM* pVM;  // 28
+        VM* VMRef;  // 28
     };
 
     class CallFrame {
@@ -12877,10 +12877,10 @@ namespace AS3 {
         friend class TR::State;
         void PushNewOpCode(Abc::Code::OpCode op, UPInt arg);
 
-        VM& GetVM() const { return *pCallFrame->pFile->pVM; }
+        VM& GetVM() const { return *CF->pFile->VMRef; }
 
         char pad00[0x20];
-        CallFrame* pCallFrame;  // 20
+        CallFrame* CF;  // 20
     };
 
     namespace TR {
@@ -13716,7 +13716,7 @@ namespace Scaleform
 
             public:
                 void* unk00[4];
-                TR::MethodContext* pContext;
+                TR::MethodContext* CF;
             };
 
             namespace TR
@@ -13728,7 +13728,7 @@ namespace Scaleform
                     void exec_1OpNumber();
 
                     Tracer& GetTracer() const { return *pTracer; }
-                    VMAbcFile& GetFile() const { return *GetTracer().pContext->pFile; }
+                    VMAbcFile& GetFile() const { return *GetTracer().CF->pFile; }
                     VM& GetVM() const { return GetFile().GetVM(); }
                     void PushOp(const Value& v) { OpStack.PushBack(v); }
 

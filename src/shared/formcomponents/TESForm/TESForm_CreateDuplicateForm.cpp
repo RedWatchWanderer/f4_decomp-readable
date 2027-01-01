@@ -293,14 +293,14 @@ template <class T, int N, class Policy>
 class BSStringT
 {
 public:
-    BSStringT() : pString(0), usLength(0), usMaxLength(0) {}
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
 
     bool Set(const T* apString, unsigned __int64 auiLength = 0);
     const T* c_str() const { return pString ? pString : ""; }
 
     T* pString;                     // 00
-    unsigned short usLength;        // 08
-    unsigned short usMaxLength;     // 0a
+    unsigned short sLen;        // 08
+    unsigned short sMaxLen;     // 0a
 };
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;

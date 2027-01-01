@@ -79,24 +79,24 @@ namespace _impl
                 ClearStaticBuffer();
             else
                 std::vector<T, Allocator>::clear();
-            uiSize = 0;
+            m_size = 0;
         }
 
-        T* StaticData() { return reinterpret_cast<T*>(&kStorage); }
+        T* StaticData() { return reinterpret_cast<T*>(&m_buffer); }
 
     private:
         void ClearStaticBuffer()
         {
-            for (size_t i = 0; i < uiSize; ++i)
+            for (size_t i = 0; i < m_size; ++i)
                 StaticData()[i].~T();
         }
 
-        size_t uiSize;
+        size_t m_size;
         union Storage
         {
             char cRaw[N * sizeof(T)];
             void* pAlign;
-        } kStorage;
+        } m_buffer;
     };
 }
 }
@@ -115,17 +115,17 @@ bnet::_impl::FixedVector<T, N, Overflow, Allocator>& bnet::_impl::FixedVector<T,
     clear();
     if (kOther.empty())
     {
-        for (size_t i = 0; i < kOther.uiSize; ++i)
+        for (size_t i = 0; i < kOther.m_size; ++i)
             ::new (StaticData() + i) T(std::move(kOther.StaticData()[i]));
-        uiSize = kOther.uiSize;
+        m_size = kOther.m_size;
         FixedVector& source = kOther;
         source.clear();
     }
     else
     {
         std::vector<T, Allocator>::operator=(std::move(kOther));
-        uiSize = kOther.uiSize;
-        kOther.uiSize = 0;
+        m_size = kOther.m_size;
+        kOther.m_size = 0;
     }
     return *this;
 }

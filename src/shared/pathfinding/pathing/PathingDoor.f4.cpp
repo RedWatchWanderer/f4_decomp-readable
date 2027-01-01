@@ -30,10 +30,10 @@ class BSPathingLocation
 public:
     BSPathingLocation();
 
-    void SetDoorLocation() { uFlags |= 2; }
+    void SetDoorLocation() { uiFlags |= 2; }
 
     char data[0x2a];
-    uint8_t uFlags;  // 2a
+    uint8_t uiFlags;  // 2a
     char tail[0x5];
 };
 
@@ -117,16 +117,16 @@ class BSPathingLocation {
 public:
     BSPathingLocation();
     ~BSPathingLocation();
-    void SetDoorLocation() { flags |= 2; }
+    void SetDoorLocation() { uiFlags |= 2; }
 
 private:
-    NiPoint3 location;
-    const BSNavmeshInfo* navmeshInfo;
-    const BSTArray<const BSNavmeshInfo*>* navmeshInfos;
-    BSTSmartPointer<BSPathingCell> cell;
-    uint16_t triangleIndex;
-    uint8_t flags;
-    uint8_t userData;
+    NiPoint3 Location;
+    const BSNavmeshInfo* pNavMesh;
+    const BSTArray<const BSNavmeshInfo*>* pNavMeshes;
+    BSTSmartPointer<BSPathingCell> spCell;
+    uint16_t usTriangle;
+    uint8_t uiFlags;
+    uint8_t uiClientData;
 };
 
 class PathingDoor : public BSPathingDoor {
@@ -334,12 +334,12 @@ public:
     BSPointerHandle<TESObjectREFR> QDoorHandle() const
     {
         if (hDoor == BSUntypedPointerHandle_21_5_hNull)
-            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(uiFormID)));
+            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID)));
         return hDoor;
     }
 
     void* unk08;
-    unsigned int uiFormID;
+    unsigned int DoorID;
     mutable BSPointerHandle<TESObjectREFR> hDoor;
 };
 
@@ -539,12 +539,12 @@ public:
     BSPointerHandle<TESObjectREFR> QDoorHandle() const
     {
         if (hDoor == BSUntypedPointerHandle_21_5_hNull)
-            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(uiFormID)));
+            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID)));
         return hDoor;
     }
 
     void* unk08;
-    unsigned int uiFormID;
+    unsigned int DoorID;
     mutable BSPointerHandle<TESObjectREFR> hDoor;
 };
 
@@ -744,12 +744,12 @@ public:
     BSPointerHandle<TESObjectREFR> QDoorHandle() const
     {
         if (hDoor == BSUntypedPointerHandle_21_5_hNull)
-            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(uiFormID)));
+            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID)));
         return hDoor;
     }
 
     void* unk08;
-    unsigned int uiFormID;
+    unsigned int DoorID;
     mutable BSPointerHandle<TESObjectREFR> hDoor;
 };
 
@@ -949,12 +949,12 @@ public:
     BSPointerHandle<TESObjectREFR> QDoorHandle() const
     {
         if (hDoor == BSUntypedPointerHandle_21_5_hNull)
-            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(uiFormID)));
+            hDoor = GetHandle(AsReference(BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID)));
         return hDoor;
     }
 
     void* unk08;
-    unsigned int uiFormID;
+    unsigned int DoorID;
     mutable BSPointerHandle<TESObjectREFR> hDoor;
 };
 
@@ -1033,7 +1033,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -1228,8 +1228,8 @@ class TESObjectREFR;
 
 class DoorTeleportData {
 public:
-    unsigned long long uiUnknown00;         // meaning unknown
-    BSPointerHandle<TESObjectREFR> linkedDoor;  // 0x08 (name is a guess)
+    unsigned long long pTransitionCell;         // meaning unknown
+    BSPointerHandle<TESObjectREFR> hLinkedDoor;  // 0x08 (name is a guess)
 };
 
 class TESFileArray;
@@ -1367,7 +1367,7 @@ bool PathingDoor::GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& aspOutMatchin
     TESObjectREFRSmartPointer spdoor(hDoor);
     if (spdoor) {
         DoorTeleportData* pteleportData = spdoor->GetTeleport();
-        TESObjectREFRSmartPointer spotherDoor(pteleportData ? BSPointerHandle<TESObjectREFR>(pteleportData->linkedDoor)
+        TESObjectREFRSmartPointer spotherDoor(pteleportData ? BSPointerHandle<TESObjectREFR>(pteleportData->hLinkedDoor)
                                                       : BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull));
         if (spotherDoor) {
             BSTSmartPointer<BSPathingDoor> matchingDoor(new PathingDoor(spotherDoor->iFormID));
@@ -1488,7 +1488,7 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetDisplayFullName() const; // slot 0x3a
 
-    TESFileArray* pUnknown08;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;                  // +0x10
     uint32_t iFormID;                     // +0x14
     uint16_t sInGameFormFlags;            // +0x18

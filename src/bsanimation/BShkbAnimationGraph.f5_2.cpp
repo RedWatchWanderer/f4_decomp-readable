@@ -19,7 +19,7 @@ template <class T, class Allocator, int PageSize>
 class BSTObjectArena : private Allocator {
 public:
   struct Page {
-    char buffer[sizeof(T) * PageSize];
+    char cBuffer[sizeof(T) * PageSize];
     Page *pNext;
   };
 
@@ -39,7 +39,7 @@ public:
     const_iterator &operator++() {
       ++pPos;
       if (reinterpret_cast<const char *>(pPos) >=
-          pPage->buffer + sizeof(pPage->buffer)) {
+          pPage->cBuffer + sizeof(pPage->cBuffer)) {
         pPage = pPage->pNext;
         if (pPage)
           pPos = reinterpret_cast<const T *>(pPage);
@@ -57,7 +57,7 @@ public:
     const T *pPos = pCurrAddPos;
     if (pCurr &&
         reinterpret_cast<const char *>(pPos) >=
-            pCurr->buffer + sizeof(pCurr->buffer) &&
+            pCurr->cBuffer + sizeof(pCurr->cBuffer) &&
         pCurr->pNext)
       pPos = reinterpret_cast<const T *>(pCurr->pNext);
     return const_iterator(pPos, 0);
@@ -145,7 +145,7 @@ public:
 class bhkNPCollisionObject {
 public:
     char baseData[24];
-    unsigned short flags;
+    unsigned short m_uFlags;
     static bhkNPCollisionObject* Getbhk(const hknpBody&);
     void SetMotionType(hknpMotionPropertiesId::Preset) const;
 };
@@ -238,7 +238,7 @@ void BShkbAnimationGraph::ChangeMotionOnAttachmentsImpl(hknpMotionPropertiesId::
             bool wasDynamic = !(body->m_flags & 5) && aeType == hknpMotionPropertiesId::DYNAMIC;
             collision->SetMotionType(aeType);
             if (!wasDynamic)
-                collision->flags |= 0x40;
+                collision->m_uFlags |= 0x40;
         }
         if (aeType == hknpMotionPropertiesId::DYNAMIC && !(body->m_flags & 5)) {
             hkVector4f linVel = ragdoll->m_world->getBodyLinearVelocity(body->m_id);

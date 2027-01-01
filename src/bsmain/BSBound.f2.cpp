@@ -18,8 +18,8 @@ public:
     uint32_t unkC;
     uint32_t unk10;
     uint32_t unk14;
-    NiPoint3 center;  // 18
-    NiPoint3 extents;  // 24
+    NiPoint3 Center;  // 18
+    NiPoint3 Extents;  // 24
 };
 
 bool NiExtraData_IsEqual(BSBound* bound, BSBound* other);  // the base IsEqual
@@ -30,8 +30,8 @@ bool IsEqual(BSBound* bound, BSBound* apObject)
 {
     bool bres = NiExtraData_IsEqual(bound, apObject);
     if (bres) {
-        bres = SamePoint(bound->center, apObject->center);
-        bres &= SamePoint(bound->extents, apObject->extents);
+        bres = SamePoint(bound->Center, apObject->Center);
+        bres &= SamePoint(bound->Extents, apObject->Extents);
     }
     return bres;
 }

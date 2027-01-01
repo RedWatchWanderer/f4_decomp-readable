@@ -55,8 +55,8 @@ public:
     hkStringPtr m_onDeactivateScript;  // b0 // src: reasoned name
     int64_t m_state1;                  // b8 // src: reasoned name
     int64_t m_state2;                  // c0 // src: reasoned name
-    int32_t m_state3;                  // c8 // src: reasoned name
-    int32_t m_state4;                  // cc // src: reasoned name
+    int32_t m_refOnDeactivate;                  // c8 // src: reasoned name
+    int32_t m_timeStep;                  // cc // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x141ef2b70
@@ -70,8 +70,8 @@ hkbScriptGenerator::hkbScriptGenerator(const hkbScriptGenerator& that)
       m_onDeactivateScript(that.m_onDeactivateScript),
       m_state1(-1),
       m_state2(-1),
-      m_state3(-1),
-      m_state4(0)
+      m_refOnDeactivate(-1),
+      m_timeStep(0)
 {
 }
 }   // namespace ns_hkbScriptGenerator_ctor_2

@@ -39,13 +39,13 @@ struct StandInStruct {
     uint8_t pad0[0x18];
     void* field18;
     uint8_t pad20[0x10];
-    uint64_t field30;
+    uint64_t msg___Myres;
 };
 
 void* Json_Exception_what(StandInStruct* obj)
 {
     void* result = &obj->field18;
-    if (obj->field30 >= 0x10) {
+    if (obj->msg___Myres >= 0x10) {
         result = *reinterpret_cast<void**>(result);
     }
     return result;
@@ -110,39 +110,39 @@ unsigned int Json_BuiltStyledStreamWriter_write(BuiltStyledStreamWriter* apThis,
 
 // @f4 0x1414a2870  jsoncpp/src/lib_json/jsoncpp.cpp:4240
 namespace ns_Json_FastWriter_write {
-struct String_1414a2870
+struct std_basic_string_char
 {
     union { char buf[16]; char* ptr; };
-    uint64_t size;
-    uint64_t cap;
+    uint64_t _Mysize;
+    uint64_t _Myres;
 };
 
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(String_1414a2870* self, const char* s, uint64_t n, uint64_t extra, int zero);
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(String_1414a2870* self, const String_1414a2870* src, uint64_t pos, uint64_t n);
-void std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(String_1414a2870* self, const char* s, int flag);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(std_basic_string_char* self, const char* s, uint64_t n, uint64_t extra, int zero);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(std_basic_string_char* self, const std_basic_string_char* src, uint64_t pos, uint64_t n);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(std_basic_string_char* self, const char* s, int flag);
 
 class FastWriter
 {
 public:
     virtual void v00();
-    virtual String_1414a2870* Json_FastWriter_write(String_1414a2870* result, void* root, uint64_t extra);   // slot 1
+    virtual std_basic_string_char* Json_FastWriter_write(std_basic_string_char* result, void* root, uint64_t extra);   // slot 1
 
     void Json_FastWriter_writeValue(void* root);
 
-    String_1414a2870 document_;      // 0x08
+    std_basic_string_char document_;      // 0x08
     char pad28[2];
     bool omitEndingLineFeed_;        // 0x2a
 };
 
 
-String_1414a2870* FastWriter::Json_FastWriter_write(String_1414a2870* result, void* root, uint64_t extra)
+std_basic_string_char* FastWriter::Json_FastWriter_write(std_basic_string_char* result, void* root, uint64_t extra)
 {
     std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&document_, "", 0, extra, 0);
     Json_FastWriter_writeValue(root);
     if (!omitEndingLineFeed_)
         std_basic_string_char_std_char_traits_char_std_allocator_char_append_jsoncpp(&document_, "\n", 1);
-    result->cap = 15;
-    result->size = 0;
+    result->_Myres = 15;
+    result->_Mysize = 0;
     result->buf[0] = 0;
     std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(result, &document_, 0, (uint64_t)-1);
     return result;

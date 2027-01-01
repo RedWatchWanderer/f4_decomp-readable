@@ -234,15 +234,15 @@ enum ACTOR_VALUE_MODIFIER {
 class ActorValueInfo {
 public:
     char formData[0x16c];
-    uint32_t flags;
+    uint32_t uFlags;
 
-    bool DamageCanBePositive() const { return (flags >> 26) & 1; }
+    bool DamageCanBePositive() const { return (uFlags >> 26) & 1; }
 };
 
 struct Modifiers {
     bool GetAllZero() const;
 
-    float values[3];
+    float fModifiers[3];
 };
 
 class ActorValueStorage {
@@ -254,9 +254,9 @@ public:
 
 class ModActorValueFunctor {
 public:
-    Modifiers* modifiers;
-    ACTOR_VALUE_MODIFIER type;
-    float value;
+    Modifiers* pModifiers;
+    ACTOR_VALUE_MODIFIER eModifier;
+    float fNewValue;
 };
 
 
@@ -304,7 +304,7 @@ void Actor::ModActorValue(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo&
     if (aeModifier == AVM_DAMAGE) {
         afDelta = vtable->AdjustDamageModifier(this, arInfo, afDelta);
     }
-    float total = afDelta + modifiers->values[aeModifier];
+    float total = afDelta + modifiers->fModifiers[aeModifier];
     if (aeModifier == AVM_DAMAGE) {
         if (arInfo.DamageCanBePositive()) {
             if (total >= 0.0f) {
@@ -340,8 +340,8 @@ struct Actor;
 
 struct ActorValueChangedEvent
 {
-    ActorValueInfo const* info;
-    Actor* actor;
+    ActorValueInfo const* rActorValue;
+    Actor* pOwnerOfValue;
 };
 
 struct LocalActor
@@ -397,8 +397,8 @@ void Actor::HandleActorValueModified(ActorValueInfo const& arInfo, float afOrigi
         MagicTarget_AdjustResistedEffects(actor->pad110, arInfo);
 
     ActorValueChangedEvent event;
-    event.info = &arInfo;
-    event.actor = this;
+    event.rActorValue = &arInfo;
+    event.pOwnerOfValue = this;
     BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(actor->eventSource, event);
 }
 }   // namespace ns_Actor_HandleActorValueModified
@@ -441,14 +441,14 @@ public:
     uint8_t pad000[0x58];
     ActorValueOwner kActorValueOwner;  // 58
     uint8_t pad060[0x100 - 0x60];
-    ExtraDataList* pExtraList;         // 100
+    ExtraDataList* spExtraList;         // 100
 };
 
 // src: PC_PDB_2019 0x140df76c0
 unsigned char Actor::GetMobilityCrippled() const
 {
     unsigned char ucCrippled = 0;
-    if (pExtraList->GetPowerArmorRace())
+    if (spExtraList->GetPowerArmorRace())
         return PowerArmor::GetMobilityCrippled(*this);
     const ActorValueInfo& kLeft = *BSTSingletonImplicit<ActorValue>::QInstance().pLeftMobilityCondition;
     if (kActorValueOwner.GetActorValue(kLeft) <= 0.0f)
@@ -813,15 +813,15 @@ class ActorValueInfo;
 class Actor
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
-    uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
-    uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118;
+    uint64_t unk00, SourceFiles, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
+    uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, pParentCell;
+    uint64_t unkc0, unkc8, unkd0, unkd8, data_pObjectReference, unke8, pLoadedData, pInventoryList, spExtraList, unk108, unk110, pPostUpdateDispelList;
     uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;
     uint64_t unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
     uint64_t unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298;
     uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8;
-    unsigned int updateFlags;       // 0x2d0
+    unsigned int m_uFlags;       // 0x2d0
 };
 
 // Actor value callback: sets the highest update flag of the actor when the value leaves zero, clears it when it returns.
@@ -830,11 +830,11 @@ void Actor_ParalysisModifiedCallback(Actor* apActor, const ActorValueInfo&, floa
     if (afOriginalValue == 0.0f)
     {
         if (afDelta != 0.0f)
-            apActor->updateFlags |= 0x80000000;
+            apActor->m_uFlags |= 0x80000000;
     }
     else if (afOriginalValue + afDelta == 0.0f)
     {
-        apActor->updateFlags &= 0x7fffffff;
+        apActor->m_uFlags &= 0x7fffffff;
     }
 }
 }   // namespace ns_Actor_ParalysisModifiedCallback
@@ -857,8 +857,8 @@ void Actor_InvisibilityModifiedCallback(Actor* actor, const ActorValueInfo&, flo
 
 // @f4 0x140df8260  game/ai/Actor_ActorValueOwner.cpp:1917
 void Actor_ResetArmorRating(void* a, void* b, void* c, float d);
-struct Inner { void** a; };
-struct Outer { Inner* inner; };
+struct Inner { void** apActor; };
+struct Outer { Inner* arFunctor; };
 void BSTArray_ForEach_lambda_9e2b9b08(void* list, Outer* f);
 extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -867,9 +867,9 @@ void Actor_DamageResistanceModifiedCallback(void* a, void* b, void* c, float d)
 	if (a && d != 0.0f) {
 		Actor_ResetArmorRating(a, b, c, d);
 		Inner inner;
-		inner.a = &a;
+		inner.apActor = &a;
 		Outer outer;
-		outer.inner = &inner;
+		outer.arFunctor = &inner;
 		BSTArray_ForEach_lambda_9e2b9b08(BSTSingletonSDMBase_pinstanceS_ProcessLists + 0x40, &outer);
 	}
 }
@@ -901,7 +901,7 @@ class ActorValueInfo
 {
 public:
     char pad[0x170];
-    unsigned int eType;   // +0x170
+    unsigned int eAVType;   // +0x170
 };
 
 
@@ -938,7 +938,7 @@ public:
 float Actor::GetDamagedActorValueRegenDelay(const ActorValueInfo& arInfo) const
 {
     float fDelay = fDamagedAVRegenDelay_uValue_str;
-    if (arInfo.eType == 5)
+    if (arInfo.eAVType == 5)
         return fDamagedConditionRegenDelay_uValue_str;
     if (&arInfo == BSTSingletonImplicit<ActorValue>::QInstance().pAV0d8)
     {
@@ -1161,17 +1161,17 @@ struct Owner {
 
 struct Target {
     uint8_t pad00[0x100];
-    void* obj100;
+    void* Data_pActorValue;
 };
 
 struct CheckFunctor {
     bool* flag;
-    Owner* owner;
+    Owner* __this;
 };
 
 extern "C" bool Actor_ActorValueOwner_lambda_2ce5df49_operator_call(CheckFunctor* self, const Target* target) {
-    void* obj = target->obj100;
-    *self->flag = obj && self->owner->iface.Check(obj) <= 0.0f;
+    void* obj = target->Data_pActorValue;
+    *self->flag = obj && self->__this->iface.Check(obj) <= 0.0f;
     return !*self->flag;
 }
 
@@ -1185,25 +1185,25 @@ extern "C" void CachedValues_SetPermanentActorValueDirty(CachedActorValues*, con
 
 class ActorValueInfo {
 public:
-    bool CachesBaseValue() const { return flags.cacheBase; }
-    bool CachesCurrentValue() const { return flags.cacheCurrent; }
-    unsigned GetDependentCount() const { return dependentCount; }
+    bool CachesBaseValue() const { return uFlags.cacheBase; }
+    bool CachesCurrentValue() const { return uFlags.cacheCurrent; }
+    unsigned GetDependentCount() const { return uiNumDependentActorValues; }
     const ActorValueInfo* GetDependent(unsigned index) const
     {
-        return index < dependentCount ? dependents[index] : 0;
+        return index < uiNumDependentActorValues ? dependents[index] : 0;
     }
 
 private:
     char beforeDependents[0x78];
     ActorValueInfo* dependents[30];
-    char beforeFlags[4];
+    char iOldActorValue[4];
     struct {
         unsigned other : 4;
         unsigned cacheBase : 1;
         unsigned cacheCurrent : 1;
-    } flags;
-    char beforeDependentCount[4];
-    unsigned dependentCount;
+    } uFlags;
+    char eAVType[4];
+    unsigned uiNumDependentActorValues;
 };
 
 class ActorValueOwner {
@@ -1226,7 +1226,7 @@ class AIProcess {
     char beforeCachedValues[0x58];
 
 public:
-    CachedActorValues* cachedValues;
+    CachedActorValues* pCachedValues;
 };
 
 class ActorValueStorage {
@@ -1264,16 +1264,16 @@ protected:
 private:
     void InvalidateCachedActorValue(const ActorValueInfo& info)
     {
-        if (currentProcess && currentProcess->cachedValues) {
+        if (pCurrentProcess && pCurrentProcess->pCachedValues) {
             if (info.CachesBaseValue())
-                CachedValues_SetActorValueDirty(currentProcess->cachedValues, info);
+                CachedValues_SetActorValueDirty(pCurrentProcess->pCachedValues, info);
             if (info.CachesCurrentValue())
-                CachedValues_SetPermanentActorValueDirty(currentProcess->cachedValues, info);
+                CachedValues_SetPermanentActorValueDirty(pCurrentProcess->pCachedValues, info);
         }
     }
 
     char beforeProcess[0x2a0];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
     char beforeActorValueStorage[0x30];
     ActorValueStorage actorValueStorage;
 };
@@ -1317,14 +1317,14 @@ public:
     uint64_t uiUnknown48;   // pModifiedCallback (std::function) storage, not used here
     uint64_t uiUnknown50;   // meaning unknown
     uint64_t uiUnknown58;   // meaning unknown
-    uint64_t uiUnknown60;   // meaning unknown
-    uint64_t uiUnknown68;   // cFormEditorID (BSStringT) data, not used here
+    uint64_t pModifiedCallback__Impl;   // meaning unknown
+    uint64_t cFormEditorID_pString;   // cFormEditorID (BSStringT) data, not used here
     uint64_t uiUnknown70;   // cFormEditorID length fields, not used here
     const ActorValueInfo* pDependentActorValues[15];  // +78 (fixed array in the pdb)
     uint64_t uiUnknownF0;   // pDerivationFunction (std::function) storage, not used here
     uint64_t uiUnknownF8;   // meaning unknown
     uint64_t uiUnknown100;  // meaning unknown
-    uint64_t uiUnknown108;  // meaning unknown
+    uint64_t pDerivationFunction__Impl;  // meaning unknown
     const char* sEnumNames[10];               // +110 (fixed array in the pdb)
     const char* strAbbreviation;              // +160 BGSLocalizedString
     int iOldActorValue;                       // +168
@@ -1395,11 +1395,11 @@ public:
     uint64_t uiUnknownC8;   // meaning unknown
     uint64_t uiUnknownD0;   // meaning unknown
     uint64_t uiUnknownD8;   // meaning unknown
-    uint64_t uiUnknownE0;   // meaning unknown
+    uint64_t data_pObjectReference;   // meaning unknown
     uint64_t uiUnknownE8;   // meaning unknown
-    uint64_t uiUnknownF0;   // meaning unknown
-    uint64_t uiUnknownF8;   // meaning unknown
-    uint64_t uiUnknown100;  // meaning unknown
+    uint64_t pLoadedData;   // meaning unknown
+    uint64_t pInventoryList;   // meaning unknown
+    uint64_t spExtraList;  // meaning unknown
     uint64_t uiUnknown108;  // meaning unknown
 };
 
@@ -1505,12 +1505,12 @@ public:
   char pad0[0x78];
   ActorValueInfo *pDependentActorValues[15];
   char padF0[0x16c - 0xf0];
-  unsigned uiFlags;
-  unsigned uiPad170;
+  unsigned uFlags;
+  unsigned eAVType;
   unsigned uiNumDependentActorValues;
 
-  bool GetPermanentDirtyA() const throw() { return (uiFlags >> 4) & 1; }
-  bool GetPermanentDirtyB() const throw() { return (uiFlags >> 5) & 1; }
+  bool GetPermanentDirtyA() const throw() { return (uFlags >> 4) & 1; }
+  bool GetPermanentDirtyB() const throw() { return (uFlags >> 5) & 1; }
   ActorValueInfo *GetDependentActorValue(unsigned i) const throw() {
     return i < uiNumDependentActorValues ? pDependentActorValues[i] : 0;
   }
@@ -1562,15 +1562,15 @@ protected:
 };
 class SetBaseActorValueFunctor {
 public:
-  Actor *pActor;
+  Actor *pOwner;
   const ActorValueInfo *pInfo;
-  float fValue;
+  float fNewValue;
 
   float operator()() const throw() {
     float fOldValue = 0.0f;
-    pActor->AVStorage.GetBaseValueAt(*pInfo, fOldValue);
-    pActor->AVStorage.SetBaseActorValue(*pInfo, fValue);
-    return fValue - fOldValue;
+    pOwner->AVStorage.GetBaseValueAt(*pInfo, fOldValue);
+    pOwner->AVStorage.SetBaseActorValue(*pInfo, fNewValue);
+    return fNewValue - fOldValue;
   }
 };
 

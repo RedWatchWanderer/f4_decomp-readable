@@ -152,8 +152,8 @@ unsigned int BSLightingShaderPixelConstants::GetSize(unsigned int auiIndex, unsi
 
 // @f4 0x1428bd7f0  bsshader/shaders/BSLightingShaderCommon.cpp:169
 struct ShaderMacro {
-    const char* name;
-    const char* definition;
+    const char* Name;
+    const char* Definition;
 };
 
 ShaderMacro* BSLightingShaderMacros_Get(unsigned flags, ShaderMacro* macros)
@@ -161,159 +161,159 @@ ShaderMacro* BSLightingShaderMacros_Get(unsigned flags, ShaderMacro* macros)
     unsigned uicurrentMacro = 0;
     if (flags & 0x1) {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "VC";
-        macro.definition = "";
+        macro.Name = "VC";
+        macro.Definition = "";
     }
     if (flags & 0x2) {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "SKINNED";
-        macro.definition = "";
+        macro.Name = "SKINNED";
+        macro.Definition = "";
     }
     if (flags & 0x4) {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "MODELSPACENORMALS";
-        macro.definition = "";
+        macro.Name = "MODELSPACENORMALS";
+        macro.Definition = "";
     }
     if (flags & 0x8) {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "PROJECTED_UV";
-        macro.definition = "";
+        macro.Name = "PROJECTED_UV";
+        macro.Definition = "";
     }
     if (flags & 0x10) {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "ANISO_LIGHTING";
-        macro.definition = "";
+        macro.Name = "ANISO_LIGHTING";
+        macro.Definition = "";
     }
     if (flags & 0x20) {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "PIPBOY_SCREEN";
-        macro.definition = "";
+        macro.Name = "PIPBOY_SCREEN";
+        macro.Definition = "";
     }
     if (flags & 0x80) {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "MENU_SCREEN";
-        macro.definition = "";
+        macro.Name = "MENU_SCREEN";
+        macro.Definition = "";
     }
     if (flags & 0x40) {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "GRADIENT_REMAP";
-        macro.definition = "";
+        macro.Name = "GRADIENT_REMAP";
+        macro.Definition = "";
     }
     switch ((flags >> 8) & 0x3f) {
     case 1: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "ENVMAP";
-        macro.definition = "";
+        macro.Name = "ENVMAP";
+        macro.Definition = "";
         break;
     }
     case 2: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "GLOWMAP";
-        macro.definition = "";
+        macro.Name = "GLOWMAP";
+        macro.Definition = "";
         break;
     }
     case 3: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "PARALLAX";
-        macro.definition = "";
+        macro.Name = "PARALLAX";
+        macro.Definition = "";
         break;
     }
     case 4: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "FACE";
-        macro.definition = "";
+        macro.Name = "FACE";
+        macro.Definition = "";
         break;
     }
     case 5: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "SKIN_TINT";
-        macro.definition = "";
+        macro.Name = "SKIN_TINT";
+        macro.Definition = "";
         break;
     }
     case 6: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "HAIR";
-        macro.definition = "";
+        macro.Name = "HAIR";
+        macro.Definition = "";
         break;
     }
     case 7: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "PARALLAX_OCC";
-        macro.definition = "";
+        macro.Name = "PARALLAX_OCC";
+        macro.Definition = "";
         break;
     }
     case 14: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "MULTI_INDEX";
-        macro.definition = "";
+        macro.Name = "MULTI_INDEX";
+        macro.Definition = "";
         ShaderMacro& extraMacro = macros[uicurrentMacro++];
-        extraMacro.name = "SPARKLE";
-        extraMacro.definition = "";
+        extraMacro.Name = "SPARKLE";
+        extraMacro.Definition = "";
         break;
     }
     case 9: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "LODLANDSCAPE";
-        macro.definition = "";
+        macro.Name = "LODLANDSCAPE";
+        macro.Definition = "";
         break;
     }
     case 18: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "LODLANDSCAPE";
-        macro.definition = "";
+        macro.Name = "LODLANDSCAPE";
+        macro.Definition = "";
         ShaderMacro& extraMacro = macros[uicurrentMacro++];
-        extraMacro.name = "LODLANDNOISE";
-        extraMacro.definition = "";
+        extraMacro.Name = "LODLANDNOISE";
+        extraMacro.Definition = "";
         break;
     }
     case 13: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "LODOBJECTS";
-        macro.definition = "";
+        macro.Name = "LODOBJECTS";
+        macro.Definition = "";
         break;
     }
     case 15: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "LODOBJECTSHD";
-        macro.definition = "";
+        macro.Name = "LODOBJECTSHD";
+        macro.Definition = "";
         break;
     }
     case 11: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "MULTI_LAYER_PARALLAX";
-        macro.definition = "";
+        macro.Name = "MULTI_LAYER_PARALLAX";
+        macro.Definition = "";
         ShaderMacro& extraMacro = macros[uicurrentMacro++];
-        extraMacro.name = "ENVMAP";
-        extraMacro.definition = "";
+        extraMacro.Name = "ENVMAP";
+        extraMacro.Definition = "";
         break;
     }
     case 12: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "TREE_ANIM";
-        macro.definition = "";
+        macro.Name = "TREE_ANIM";
+        macro.Definition = "";
         break;
     }
     case 16: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "EYE";
-        macro.definition = "";
+        macro.Name = "EYE";
+        macro.Definition = "";
         break;
     }
     case 17: {
         ShaderMacro& macro = macros[uicurrentMacro++];
-        macro.name = "CLOUD";
-        macro.definition = "";
+        macro.Name = "CLOUD";
+        macro.Definition = "";
         ShaderMacro& extraMacro = macros[uicurrentMacro++];
-        extraMacro.name = "INSTANCED";
-        extraMacro.definition = "";
+        extraMacro.Name = "INSTANCED";
+        extraMacro.Definition = "";
         break;
     }
     }
-    macros[uicurrentMacro].name = "DIRSPLITS";
-    macros[uicurrentMacro++].definition = "2";
+    macros[uicurrentMacro].Name = "DIRSPLITS";
+    macros[uicurrentMacro++].Definition = "2";
     ShaderMacro& end = macros[uicurrentMacro++];
-    end.name = 0;
-    end.definition = 0;
+    end.Name = 0;
+    end.Definition = 0;
     return macros;
 }
 

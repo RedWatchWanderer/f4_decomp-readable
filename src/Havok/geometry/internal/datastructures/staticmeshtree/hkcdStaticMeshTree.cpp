@@ -38,18 +38,18 @@ struct hkArray {
 };
 
 struct Connectivity {
-    hkArray<uint64_t> a;
-    hkArray<uint8_t> b;
-    hkArray<uint32_t> c;
+    hkArray<uint64_t> m_headers;
+    hkArray<uint8_t> m_localLinks;
+    hkArray<uint32_t> m_globalLinks;
 
     void hkcdStaticMeshTreeBase_Connectivity_reset();
 };
 
 void Connectivity::hkcdStaticMeshTreeBase_Connectivity_reset()
 {
-    a.clear();
-    b.clear();
-    c.clear();
+    m_headers.clear();
+    m_localLinks.clear();
+    m_globalLinks.clear();
 }
 }   // namespace ns_hkcdStaticMeshTreeBase_Connectivity_reset
 
@@ -511,8 +511,8 @@ class hkcdStaticMeshTreeBase {
 public:
     struct Section {
         hkArray<hkUint8, hkContainerHeapAllocator> m_nodes;
-        hkVector4f m_domainMin;
-        hkVector4f m_domainMax;
+        hkVector4f m_domain_m_min;
+        hkVector4f m_domain_m_max;
         float m_codecParms[6];
         hkUint32 m_firstPackedVertex;
         hkUint32 m_sharedVertices;
@@ -554,27 +554,27 @@ public:
 
     struct KeyInfos {
         inline KeyInfos(unsigned int key) {
-            m_sectionIndex = key >> 8;
-            m_primitiveIndex = (key >> 1) & 0x7f;
-            m_triangleIndex = key & 1;
+            m_section = key >> 8;
+            m_primitive = (key >> 1) & 0x7f;
+            m_triangle = key & 1;
         }
 
         inline int get(const hkArray<unsigned int, hkContainerHeapAllocator>& filter) const {
-            const unsigned int* words = &filter[m_sectionIndex * 8];
-            const int bit = m_primitiveIndex * 2;
+            const unsigned int* words = &filter[m_section * 8];
+            const int bit = m_primitive * 2;
             return (words[bit / 32] >> (bit % 32)) & 3;
         }
 
-        hkUint32 m_sectionIndex;
-        int m_primitiveIndex;
-        int m_triangleIndex;
+        hkUint32 m_section;
+        int m_primitive;
+        int m_triangle;
     };
 
     bool getKeyFilter(const hkArray<unsigned int, hkContainerHeapAllocator>& filter, unsigned int key) const;
 
     hkArray<hkUint8, hkContainerHeapAllocator> m_nodes;
-    hkVector4f m_domainMin;
-    hkVector4f m_domainMax;
+    hkVector4f m_domain_m_min;
+    hkVector4f m_domain_m_max;
     int m_numPrimitiveKeys;
     int m_bitsPerKey;
     unsigned int m_maxKeyValue;
@@ -586,8 +586,8 @@ public:
 bool hkcdStaticMeshTreeBase::getKeyFilter(const hkArray<unsigned int, hkContainerHeapAllocator>& filter, unsigned int key) const
 {
     KeyInfos infos(key);
-    const Primitive& primitive = m_primitives[(m_sections[infos.m_sectionIndex].m_primitives >> 8) + infos.m_primitiveIndex];
-    const int masks[4] = { 0, 3, 1 << infos.m_triangleIndex, 3 };
+    const Primitive& primitive = m_primitives[(m_sections[infos.m_section].m_primitives >> 8) + infos.m_primitive];
+    const int masks[4] = { 0, 3, 1 << infos.m_triangle, 3 };
     const int value = infos.get(filter);
     // Q14: ternary avoids a third zero immediate that otherwise hoists 0 into a callee-saved register.
     return (masks[primitive.getType()] & value) ? true : false;
@@ -643,7 +643,7 @@ class hkArray
 public:
     unsigned int* m_data;
     int m_size;
-    int m_capacity;
+    int m_capacityAndFlags;
 };
 
 class hkcdStaticMeshTreeBase

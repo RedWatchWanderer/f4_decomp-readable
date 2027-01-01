@@ -175,95 +175,95 @@ namespace ns_BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
 struct QueuedObject;
 typedef QueuedObject *Entry;
 
-struct QueueBlock {
-  Entry entries[32];
-  QueueBlock *next;
+struct BSTObjectArena_Page {
+  Entry cBuffer[32];
+  BSTObjectArena_Page *pNext;
 };
 
 struct QueueIterator {
   Entry *entry;
-  QueueBlock *block;
-  QueueIterator(Entry *p, QueueBlock *b) : entry(p), block(b) {}
+  BSTObjectArena_Page *block;
+  QueueIterator(Entry *p, BSTObjectArena_Page *b) : entry(p), block(b) {}
   void advance() {
-    if (++entry >= block->entries + 32) {
-      block = block->next;
+    if (++entry >= block->cBuffer + 32) {
+      block = block->pNext;
       if (block)
-        entry = block->entries;
+        entry = block->cBuffer;
     }
   }
 };
 
-struct BlockQueue {
-  QueueBlock *head, **tailLink, *tail, *freeBlocks;
-  Entry *write, *read;
-  unsigned count;
+struct BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32 {
+  BSTObjectArena_Page *pHead, **ppTail, *pCurr, *pAvail;
+  Entry *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
 
   void recycle() {
-    QueueBlock *next = head->next;
-    if (head == tail) {
-      write = 0;
-      read = 0;
-      tailLink = &head;
-      tail = 0;
+    BSTObjectArena_Page *next = pHead->pNext;
+    if (pHead == pCurr) {
+      pCurrAddPos = 0;
+      pCurrHeadPos = 0;
+      ppTail = &pHead;
+      pCurr = 0;
     } else {
-      read = next->entries;
+      pCurrHeadPos = next->cBuffer;
     }
-    head->next = freeBlocks;
-    QueueBlock *old = head;
-    head = next;
-    freeBlocks = old;
+    pHead->pNext = pAvail;
+    BSTObjectArena_Page *old = pHead;
+    pHead = next;
+    pAvail = old;
   }
 
   QueueIterator end() const {
-    Entry *limit = write;
-    if (tail && limit >= tail->entries + 32 && tail->next)
-      limit = tail->next->entries;
+    Entry *limit = pCurrAddPos;
+    if (pCurr && limit >= pCurr->cBuffer + 32 && pCurr->pNext)
+      limit = pCurr->pNext->cBuffer;
     return QueueIterator(limit, 0);
   }
 
   QueueIterator begin() const {
-    return read == write ? end() : QueueIterator(head ? read : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? end() : QueueIterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 };
 
-extern QueueBlock *BSTObjectArenaHeapAlloc_Allocate(BlockQueue *, unsigned);
+extern BSTObjectArena_Page *BSTObjectArenaHeapAlloc_Allocate(BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32 *, unsigned);
 
-void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(const BlockQueue &source, BlockQueue &arDestObjectArena) {
-  while (arDestObjectArena.count) {
-    if (++arDestObjectArena.read >= arDestObjectArena.head->entries + 32)
+void BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc(const BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32 &source, BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32 &arDestObjectArena) {
+  while (arDestObjectArena.Size) {
+    if (++arDestObjectArena.pCurrHeadPos >= arDestObjectArena.pHead->cBuffer + 32)
       arDestObjectArena.recycle();
-    --arDestObjectArena.count;
+    --arDestObjectArena.Size;
   }
-  while (arDestObjectArena.head)
+  while (arDestObjectArena.pHead)
     arDestObjectArena.recycle();
-  arDestObjectArena.tailLink = &arDestObjectArena.head;
-  arDestObjectArena.tail = 0;
-  arDestObjectArena.write = 0;
-  arDestObjectArena.read = 0;
+  arDestObjectArena.ppTail = &arDestObjectArena.pHead;
+  arDestObjectArena.pCurr = 0;
+  arDestObjectArena.pCurrAddPos = 0;
+  arDestObjectArena.pCurrHeadPos = 0;
   QueueIterator it = source.begin();
   QueueIterator end = source.end();
   for (; it.entry != end.entry; it.advance()) {
-    if (!arDestObjectArena.tail ||
-        arDestObjectArena.write == arDestObjectArena.tail->entries + 32) {
-      QueueBlock *block = arDestObjectArena.freeBlocks;
+    if (!arDestObjectArena.pCurr ||
+        arDestObjectArena.pCurrAddPos == arDestObjectArena.pCurr->cBuffer + 32) {
+      BSTObjectArena_Page *block = arDestObjectArena.pAvail;
       if (block)
-        arDestObjectArena.freeBlocks = block->next;
+        arDestObjectArena.pAvail = block->pNext;
       else
-        block = BSTObjectArenaHeapAlloc_Allocate(&arDestObjectArena, sizeof(QueueBlock));
+        block = BSTObjectArenaHeapAlloc_Allocate(&arDestObjectArena, sizeof(BSTObjectArena_Page));
       if (block) {
-        block->next = 0;
-        *arDestObjectArena.tailLink = block;
-        arDestObjectArena.tailLink = &block->next;
+        block->pNext = 0;
+        *arDestObjectArena.ppTail = block;
+        arDestObjectArena.ppTail = &block->pNext;
       } else {
         block = 0;
       }
-      arDestObjectArena.tail = block;
-      arDestObjectArena.write = reinterpret_cast<Entry *>(block);
-      if (!arDestObjectArena.read)
-        arDestObjectArena.read = arDestObjectArena.write;
+      arDestObjectArena.pCurr = block;
+      arDestObjectArena.pCurrAddPos = reinterpret_cast<Entry *>(block);
+      if (!arDestObjectArena.pCurrHeadPos)
+        arDestObjectArena.pCurrHeadPos = arDestObjectArena.pCurrAddPos;
     }
-    ++arDestObjectArena.count;
-    new (arDestObjectArena.write++) Entry(*it.entry);
+    ++arDestObjectArena.Size;
+    new (arDestObjectArena.pCurrAddPos++) Entry(*it.entry);
   }
 }
 }   // namespace ns_BSTObjectArena_CopyTo_SubgraphIdentifier_BSTObjectArenaHeapAlloc
@@ -343,65 +343,65 @@ struct Slot {
     uint64_t f0;
 };
 
-struct Block {
-    Slot slots[32];
-    Block* next;
+struct BSTObjectArena_Page {
+    Slot cBuffer[32];
+    BSTObjectArena_Page* pNext;
 };
 
-struct LocalBlockQueue {
-    Block* head;
-    Block** tailPtr;
-    Block* tail;
-    Block* freeList;
-    Slot* writeCur;
-    Slot* readCur;
-    uint32_t count;
+struct BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32 {
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    Slot* pCurrAddPos;
+    Slot* pCurrHeadPos;
+    uint32_t Size;
 
-    void BSTObjectArenaHeapAlloc_Deallocate(Block* blk);
+    void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_Page* blk);
     void BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor();
 };
 
 // src: reasoned name (BlockQueue destructor)
-void LocalBlockQueue::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor() {
-    while (count != 0) {
-        ++readCur;
-        Slot* end = reinterpret_cast<Slot*>(&head->next);
-        if (readCur >= end) {
-            Block* next = *reinterpret_cast<Block**>(end);
-            if (head == tail) {
-                writeCur = 0;
-                readCur = 0;
-                tailPtr = &head;
-                tail = 0;
+void BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor() {
+    while (Size != 0) {
+        ++pCurrHeadPos;
+        Slot* end = reinterpret_cast<Slot*>(&pHead->pNext);
+        if (pCurrHeadPos >= end) {
+            BSTObjectArena_Page* next = *reinterpret_cast<BSTObjectArena_Page**>(end);
+            if (pHead == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                readCur = next->slots;
+                pCurrHeadPos = next->cBuffer;
             }
-            BSTObjectArenaHeapAlloc_Deallocate(head);
-            head = next;
+            BSTObjectArenaHeapAlloc_Deallocate(pHead);
+            pHead = next;
         }
-        --count;
+        --Size;
     }
-    while (head) {
-        Block* next = head->next;
-        if (head == tail) {
-            writeCur = 0;
-            readCur = 0;
-            tailPtr = &head;
-            tail = 0;
+    while (pHead) {
+        BSTObjectArena_Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            readCur = next->slots;
+            pCurrHeadPos = next->cBuffer;
         }
-        BSTObjectArenaHeapAlloc_Deallocate(head);
-        head = next;
+        BSTObjectArenaHeapAlloc_Deallocate(pHead);
+        pHead = next;
     }
-    tail = 0;
-    writeCur = 0;
-    readCur = 0;
-    tailPtr = &head;
-    while (freeList) {
-        Block* next = freeList->next;
-        BSTObjectArenaHeapAlloc_Deallocate(freeList);
-        freeList = next;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
+    while (pAvail) {
+        BSTObjectArena_Page* next = pAvail->pNext;
+        BSTObjectArenaHeapAlloc_Deallocate(pAvail);
+        pAvail = next;
     }
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor
@@ -464,7 +464,7 @@ struct AnimationFileListener
     uint8_t pad11[0x37];
     unsigned char m48; // +0x48
     uint8_t pad49[0x37];
-    unsigned char m80; // +0x80
+    unsigned char StanceSubgraphsWithFileA[0x38]; // +0x80
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -481,7 +481,7 @@ void* AnimationFileListener_scalar_deleting_dtor(AnimationFileListener* apArg1, 
 {
     apArg1->m0 = AnimationFileListener_vftable;
     BSResource_RegisterArchive2RegisteredEvent(apArg1, apArg2);
-    BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apArg1->m80);
+    BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(apArg1->StanceSubgraphsWithFileA);
     BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apArg1->m48);
     BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(&apArg1->m10);
     apArg1->m0 = BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable;
@@ -500,11 +500,11 @@ void* AnimationFileListener_scalar_deleting_dtor(AnimationFileListener* apArg1, 
 
 // @f4 0x1414af340  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add {
-struct BSTObjectArena_SubgraphIdentifier { char pad00[0x30]; unsigned int Size; };   // the members used here
+struct BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32 { char pad00[0x30]; unsigned int Size; };   // the members used here
 
 void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(void*, void*);
 
-int BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add(BSTObjectArena_SubgraphIdentifier* apArg1, void* arElem)
+int BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add(BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32* apArg1, void* arElem)
 {
     void* result = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(apArg1, arElem);
     if (result != 0)
@@ -519,30 +519,30 @@ int BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Add(BSTObjectAr
 
 // @f4 0x1414af370  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin {
-class PagedBuffer
+class BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32
 {
 public:
     unsigned char* StartPosition() const
     {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x100 && page->next)
-            where = page->next->data;
+        unsigned char* where = pCurrAddPos;
+        if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
+            where = pCurr->next->data;
         return where;
     }
 
     Position BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin() const;
 
-    void* owner;
+    void* pHead;
     uint8_t unknown008[0x8];
-    Page* page;
+    Page* pCurr;
     uint8_t unknown018[0x8];
-    unsigned char* start;
-    unsigned char* current;
+    unsigned char* pCurrAddPos;
+    unsigned char* pCurrHeadPos;
 };
 
-Position PagedBuffer::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin() const
+Position BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin() const
 {
-    return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
+    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Begin
 
@@ -553,78 +553,78 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
 
-struct ChunkQueue {
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* tailEnd;
-    uint32_t count;
+struct BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32 {
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     // src: reasoned name
     void Clear(bool freeChunks);
 };
 
 
-extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(ChunkQueue* q, Page* page);
+extern "C" void __fastcall BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32* q, Page* page);
 
 // Drains remaining items and releases or recycles queued pages.
-void ChunkQueue::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        ++tailEnd;
-        if (tailEnd >= head->items + 32) {
-            Page* nxt = head->next;
-            if (head == tail) {
-                headPtr = NULL;
-                tailEnd = NULL;
-                tailNext = &head;
-                tail = NULL;
+void BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32::Clear(bool abFreeMemory) {
+    while (Size != 0) {
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= pHead->cBuffer + 32) {
+            Page* nxt = pHead->pNext;
+            if (pHead == pCurr) {
+                pCurrAddPos = NULL;
+                pCurrHeadPos = NULL;
+                ppTail = &pHead;
+                pCurr = NULL;
             } else {
-                tailEnd = (Item*)nxt;
+                pCurrHeadPos = (Item*)nxt;
             }
             if (abFreeMemory) {
-                BSTObjectArenaHeapAlloc_Deallocate(this, head);
+                BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
             } else {
-                head->next = freeList;
-                freeList = head;
+                pHead->pNext = pAvail;
+                pAvail = pHead;
             }
-            head = nxt;
+            pHead = nxt;
         }
-        --count;
+        --Size;
     }
-    while (head) {
-        Page* nxt = head->next;
-        if (head == tail) {
-            headPtr = NULL;
-            tailEnd = NULL;
-            tailNext = &head;
-            tail = NULL;
+    while (pHead) {
+        Page* nxt = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            tailEnd = (Item*)nxt;
+            pCurrHeadPos = (Item*)nxt;
         }
         if (abFreeMemory) {
-            BSTObjectArenaHeapAlloc_Deallocate(this, head);
+            BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
         } else {
-            head->next = freeList;
-            freeList = head;
+            pHead->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = nxt;
+        pHead = nxt;
     }
-    tail = NULL;
-    headPtr = NULL;
-    tailEnd = NULL;
-    tailNext = &head;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList) {
-            Page* nxt = freeList->next;
-            BSTObjectArenaHeapAlloc_Deallocate(this, freeList);
-            freeList = nxt;
+        while (pAvail) {
+            Page* nxt = pAvail->pNext;
+            BSTObjectArenaHeapAlloc_Deallocate(this, pAvail);
+            pAvail = nxt;
         }
     }
 }
@@ -635,50 +635,50 @@ namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_ClearF
 extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* page);
 
 struct Page {
-    uint64_t items[32];
-    Page* next;
+    uint64_t cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    uint64_t* headPtr;
-    uint64_t* curItem;
-    uint32_t count;
+struct BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32 {
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    uint64_t* pCurrAddPos;
+    uint64_t* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // src: reasoned name
-void PopFrontPage(ChunkQueue* q, bool abFreeMemory)
+void PopFrontPage(BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32* q, bool abFreeMemory)
 {
     unsigned char take = abFreeMemory;
-    q->curItem += 1;
-    Page* cur = q->head;
-    uint64_t* pageEnd = cur->items + 32;
-    if (q->curItem < pageEnd) {
-        q->count -= 1;
+    q->pCurrHeadPos += 1;
+    Page* cur = q->pHead;
+    uint64_t* pageEnd = cur->cBuffer + 32;
+    if (q->pCurrHeadPos < pageEnd) {
+        q->Size -= 1;
         return;
     }
-    Page* next = cur->next;
-    if (cur == q->tail) {
-        q->tailNext = &q->head;
-        q->headPtr = 0;
-        q->curItem = 0;
-        q->tail = 0;
+    Page* next = cur->pNext;
+    if (cur == q->pCurr) {
+        q->ppTail = &q->pHead;
+        q->pCurrAddPos = 0;
+        q->pCurrHeadPos = 0;
+        q->pCurr = 0;
     } else {
-        q->curItem = next->items;
+        q->pCurrHeadPos = next->cBuffer;
     }
     if (take) {
         BSTObjectArenaHeapAlloc_Deallocate(q, cur);
-        q->head = next;
+        q->pHead = next;
     } else {
-        cur->next = q->freeList;
-        Page* oldHead = q->head;
-        q->head = next;
-        q->freeList = oldHead;
+        cur->pNext = q->pAvail;
+        Page* oldHead = q->pHead;
+        q->pHead = next;
+        q->pAvail = oldHead;
     }
-    q->count -= 1;
+    q->Size -= 1;
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_ClearFront
 
@@ -800,10 +800,10 @@ namespace BSResource
             ErrorCode NextString() const;
 
         private:
-            unsigned __int64 m_spStream;
-            unsigned __int64 m_pDataLoader;
-            unsigned __int64 m_pStringLoader;
-            unsigned int m_totalFiles;
+            unsigned __int64 spStream;
+            unsigned __int64 pDataLoader;
+            unsigned __int64 pStringLoader;
+            unsigned int TotalFiles;
         };
 
         // src: PDB 1.10.155
@@ -831,7 +831,7 @@ struct SubgraphIdentifier
 // buffer is 16 byte aligned, the way the helpers expect it.
 struct __declspec(align(16)) BSStaticStringT
 {
-    char sBuffer[260];       // 0x000
+    char pMemberString[260];       // 0x000
     char* pString;           // 0x108
     unsigned short sLen;     // 0x110
     unsigned short sMaxLen;  // 0x112
@@ -982,43 +982,43 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     void RemoveHeadPage(bool freePage);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32>::RemoveHeadPage(bool abFreeMemory)
 {
-    Page* page = head;
-    Page* pnext = page->next;
-    if (page == last) {
-        tail = &head;
-        back = 0;
-        front = 0;
-        last = 0;
+    Page* page = pHead;
+    Page* pnext = page->pNext;
+    if (page == pCurr) {
+        ppTail = &pHead;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        pCurr = 0;
     } else {
-        front = pnext->items;
+        pCurrHeadPos = pnext->cBuffer;
     }
     if (abFreeMemory) {
         BSTObjectArenaHeapAlloc_Deallocate(page);
-        head = pnext;
+        pHead = pnext;
     } else {
-        page->next = freePages;
-        freePages = head;
-        head = pnext;
+        page->pNext = pAvail;
+        pAvail = pHead;
+        pHead = pnext;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_SubgraphIdentifier_BSTObjectArenaHeapAlloc
@@ -1031,70 +1031,70 @@ struct Block {
     Block* next;
 };
 
-struct SlotPool {
-    void* unk00;
-    Block** tailLink;
-    Block* current;
-    Block* freeBlocks;
-    void** cursor;
-    Block* first;
-    uint32_t count;
+struct BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32 {
+    void* pHead;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    void** pCurrAddPos;
+    Block* pCurrHeadPos;
+    uint32_t Size;
 };
 
-Block* BSTObjectArenaHeapAlloc_Allocate(SlotPool* pool, uint32_t size);
+Block* BSTObjectArenaHeapAlloc_Allocate(BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32* pool, uint32_t size);
 
 // Hands out the next free slot, starting a new block when the current one is full.
-void** BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(SlotPool* pool)
+void** BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve(BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32* pool)
 {
-    if (!pool->current || pool->cursor == pool->current->slots + 32) {
-        Block* pallocAddr = pool->freeBlocks;
+    if (!pool->pCurr || pool->pCurrAddPos == pool->pCurr->slots + 32) {
+        Block* pallocAddr = pool->pAvail;
         if (pallocAddr)
-            pool->freeBlocks = pallocAddr->next;
+            pool->pAvail = pallocAddr->next;
         else
             pallocAddr = BSTObjectArenaHeapAlloc_Allocate(pool, sizeof(Block));
         if (pallocAddr) {
             pallocAddr->next = nullptr;
-            *pool->tailLink = pallocAddr;
-            pool->tailLink = &pallocAddr->next;
+            *pool->ppTail = pallocAddr;
+            pool->ppTail = &pallocAddr->next;
         }
-        pool->current = pallocAddr;
-        pool->cursor = pallocAddr->slots;
-        if (!pool->first)
-            pool->first = pallocAddr;
+        pool->pCurr = pallocAddr;
+        pool->pCurrAddPos = pallocAddr->slots;
+        if (!pool->pCurrHeadPos)
+            pool->pCurrHeadPos = pallocAddr;
     }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
+    void** slot = pool->pCurrAddPos;
+    ++pool->Size;
+    pool->pCurrAddPos = slot + 1;
     return slot;
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_Reserve
 
 // @f4 0x1414afb60  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin {
-class PagedBuffer
+class BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32
 {
 public:
     unsigned char* StartPosition() const
     {
-        unsigned char* where = start;
-        if (page && where >= page->data + 0x100 && page->next)
-            where = page->next->data;
+        unsigned char* where = pCurrAddPos;
+        if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
+            where = pCurr->next->data;
         return where;
     }
 
     Position BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin() const;
 
-    void* owner;
+    void* pHead;
     uint8_t unknown008[0x8];
-    Page* page;
+    Page* pCurr;
     uint8_t unknown018[0x8];
-    unsigned char* start;
-    unsigned char* current;
+    unsigned char* pCurrAddPos;
+    unsigned char* pCurrHeadPos;
 };
 
-Position PagedBuffer::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin() const
+Position BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32::BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin() const
 {
-    return current == start ? Position(StartPosition(), 0) : Position(owner ? current : 0, owner);
+    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
 }
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_begin
 

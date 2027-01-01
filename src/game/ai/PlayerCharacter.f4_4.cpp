@@ -188,9 +188,9 @@ public:
     virtual void Unk192(); virtual void Unk193(); virtual void Unk194(); virtual void Unk195(); virtual void Unk196(); virtual void Unk197(); virtual void Unk198(); virtual void Unk199();
     virtual void SetAIControlled(bool controlled);
 
-    TESFileArray* unk08;
-    uint32_t formFlags;
-    uint32_t formID;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint64_t unk18;
 };
 
@@ -231,14 +231,14 @@ public:
 
 // src: PC_PDB_2019 PlayerCharacter
 struct BSPointerHandle {
-    uint32_t handle;
+    uint32_t iBits;
 
-    BSPointerHandle() : handle(0) {}
-    explicit BSPointerHandle(uint32_t h) : handle(h) {}
-    BSPointerHandle(const BSPointerHandle& other) : handle(other.handle) {}
+    BSPointerHandle() : iBits(0) {}
+    explicit BSPointerHandle(uint32_t h) : iBits(h) {}
+    BSPointerHandle(const BSPointerHandle& other) : iBits(other.iBits) {}
     BSPointerHandle& operator=(const BSPointerHandle& other)
     {
-        handle = other.handle;
+        iBits = other.iBits;
         return *this;
     }
 };
@@ -327,18 +327,18 @@ BSPointerHandle BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Crea
 
 // src: PC_PDB_2019 PlayerCharacter
 struct AITimeStamp {
-    float time;
+    float fTimeStamp;
 
-    AITimeStamp() : time(-FLT_MAX) {}
+    AITimeStamp() : fTimeStamp(-FLT_MAX) {}
 };
 
 // src: PC_PDB_2019 PlayerCharacter
 struct BSSoundHandle {
-    uint32_t soundID;
-    bool assumeSuccess;
-    uint8_t state;
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    uint8_t eState;
 
-    BSSoundHandle() : soundID(0xFFFFFFFF), assumeSuccess(false), state(0) {}
+    BSSoundHandle() : iSoundID(0xFFFFFFFF), bAssumeSuccess(false), eState(0) {}
 };
 
 extern const BSSoundHandle BSSoundHandle_NullHandle;
@@ -347,14 +347,14 @@ extern const BSSoundHandle BSSoundHandle_NullHandle;
 struct BSTHashMap {
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    const uint32_t* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const uint32_t* pTerminator;
     uint64_t unk20;
-    void* entries;
+    void* pTable;
 
-    explicit BSTHashMap(const uint32_t* endSentinel) : capacity(0), freeCount(0), freeIndex(0), sentinel(endSentinel), entries(nullptr) {}
+    explicit BSTHashMap(const uint32_t* endSentinel) : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(endSentinel), pTable(nullptr) {}
 };
 
 extern const uint32_t BSTScatterTableKernel_deadbeef_CrimeGoldStruct;
@@ -437,27 +437,27 @@ class TESWorldSpace;
 class TESObjectCELL;
 class TESObjectREFR;
 struct PLAYER_TARGET_LOC {
-    TESWorldSpace* unk00;
-    TESObjectCELL* unk08;
-    DoorTeleportData* unk10;
-    NiPoint3 location;
-    NiPoint3 angle;
-    TESObjectREFR* unk30;
-    void* unk38;
-    void* unk40;
-    BSPointerHandle unk48;
-    BSPointerHandle unk4c;
-    uint32_t unk50;
-    bool unk54;
-    bool unk55;
-    bool unk56;
-    bool unk57;
-    bool unk58;
+    TESWorldSpace* pWorld;
+    TESObjectCELL* pInterior;
+    DoorTeleportData* pTransitionTel;
+    NiPoint3 Location;
+    NiPoint3 Angle;
+    TESObjectREFR* pWalkThroughDoor;
+    void* pfnArrivalFunc;
+    void* iArrivalFuncData;
+    BSPointerHandle hFurnitureRef;
+    BSPointerHandle hFastTravelMarker;
+    uint32_t fFastTravelDist;
+    bool bResetWeather;
+    bool bAllowAutoSave;
+    bool bPreventLoadMenu;
+    bool bSkyTransition;
+    bool bIsValid;
 
     PLAYER_TARGET_LOC()
-        : unk00(nullptr), unk08(nullptr), unk10(nullptr), location(NiPoint3_ZERO), angle(NiPoint3_ZERO), unk30(nullptr),
-          unk38(nullptr), unk40(nullptr), unk48(BSUntypedPointerHandle_21_5_hNull), unk4c(BSUntypedPointerHandle_21_5_hNull), unk50(0), unk54(false),
-          unk55(true), unk56(false), unk57(false), unk58(true)
+        : pWorld(nullptr), pInterior(nullptr), pTransitionTel(nullptr), Location(NiPoint3_ZERO), Angle(NiPoint3_ZERO), pWalkThroughDoor(nullptr),
+          pfnArrivalFunc(nullptr), iArrivalFuncData(nullptr), hFurnitureRef(BSUntypedPointerHandle_21_5_hNull), hFastTravelMarker(BSUntypedPointerHandle_21_5_hNull), fFastTravelDist(0), bResetWeather(false),
+          bAllowAutoSave(true), bPreventLoadMenu(false), bSkyTransition(false), bIsValid(true)
     {
     }
 };
@@ -473,15 +473,15 @@ public:
 // src: PC_PDB_2019 PlayerCharacter
 template <class T>
 struct NiPointer {
-    T* object;
+    T* m_pObject;
 
-    NiPointer() : object(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
 
     void Reset()
     {
-        T* const released = object;
+        T* const released = m_pObject;
         if (released) {
-            object = nullptr;
+            m_pObject = nullptr;
             if (_InterlockedDecrement(&released->m_uiRefCount) == 0)
                 released->DeleteThis();
         }
@@ -966,7 +966,7 @@ PlayerCharacter::PlayerCharacter()
       pPendingPoison(nullptr),
       iTotalPlayingTime(0),
       pLastKnownGoodLocation(nullptr),
-      hAutoAimActor(BSUntypedPointerHandle_21_5_hNull.handle),
+      hAutoAimActor(BSUntypedPointerHandle_21_5_hNull.iBits),
       hHomingTarget(BSUntypedPointerHandle_21_5_hNull),
       fHomingTargetTimer(0.0f),
       fDrawSheatheSafetyTimer(-FLT_MAX),
@@ -1097,7 +1097,7 @@ PlayerCharacter::PlayerCharacter()
     bInsufficientChargeMessageShownR = false;
     fSortActorDistanceListTimer.uValue.f = 0.0f;
     SettingHandlerMap_SettingUpdated(&fSortActorDistanceListTimer);
-    formFlags |= 0x400;
+    iFormFlags |= 0x400;
     fDropAngleMod = 0.0f;
     fLastDropAngleMod = 0.0f;
     Actor_CreateActorMover(this);
@@ -1106,8 +1106,8 @@ PlayerCharacter::PlayerCharacter()
     fStealWarningTimer = -1.0f;
     iNumberofPickpocketWarnings = 0;
     fPickPocketWarningTimer = -1.0f;
-    WarnToLeaveTimeStamp.time = -FLT_MAX;
-    UsingTeleportDoorTimeStamp.time = -FLT_MAX;
+    WarnToLeaveTimeStamp.fTimeStamp = -FLT_MAX;
+    UsingTeleportDoorTimeStamp.fTimeStamp = -FLT_MAX;
 
     pAnimationImageSpaceModifierA.SetSize(iPlayerCharacterImagespaceModifierAnimCount.uValue.u);
     pAnimationImageSpaceInstanceA.SetSize(iPlayerCharacterImagespaceModifierAnimCount.uValue.u);
@@ -1117,8 +1117,8 @@ PlayerCharacter::PlayerCharacter()
     }
 
     bSpeaking = false;
-    kQueuedTargetLoc.unk58 = false;
-    QueuedFlightLoc.unk58 = false;
+    kQueuedTargetLoc.bIsValid = false;
+    QueuedFlightLoc.bIsValid = false;
     pCombatGroup = nullptr;
     iTeammateCount = 0;
     fCombatTimer = 0.0f;

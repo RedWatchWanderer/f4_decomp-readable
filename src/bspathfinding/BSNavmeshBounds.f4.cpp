@@ -305,7 +305,7 @@ struct EditorNavMeshBoundsVertex
         return MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(stSize, 8);
     }
 
-    NiPoint3 kPosition;
+    NiPoint3 Location;
     BSScrapArray<EditorNavMeshBoundsTriangle*> Triangles;
     void* pUnknown30;
 };
@@ -326,7 +326,7 @@ bool BSTArray<EditorNavMeshBoundsVertex*, BSScrapArrayAllocator>::SetSize(uint32
 
 struct NavMeshBoundsTriangle
 {
-    uint16_t usVertices[3];
+    uint16_t Vertices[3];
 };
 
 class BSNavmeshBounds
@@ -335,8 +335,8 @@ public:
     char pad00[0x18];
     NavMeshBoundsTriangle* pTriangles;
     NiPoint3* pVertices;
-    uint16_t usTriangleCount;
-    uint16_t usVertexCount;
+    uint16_t uiNumTriangles;
+    uint16_t uiNumVertices;
 };
 
 class EditorNavMeshBounds
@@ -353,23 +353,23 @@ public:
 // src: PC_PDB_2019 0x142511a10
 void EditorNavMeshBounds::FromNavMeshBounds(const BSNavmeshBounds* apBounds)
 {
-    uint16_t usVertexCount = apBounds->usVertexCount;
+    uint16_t usVertexCount = apBounds->uiNumVertices;
     Vertices.SetSize(usVertexCount);
     for (uint16_t i = 0; i < usVertexCount; ++i)
     {
         EditorNavMeshBoundsVertex* pVertex = new EditorNavMeshBoundsVertex;
-        pVertex->kPosition = apBounds->pVertices[i];
+        pVertex->Location = apBounds->pVertices[i];
         Vertices[i] = pVertex;
     }
 
-    uint32_t uiTriangleCount = apBounds->usTriangleCount;
+    uint32_t uiTriangleCount = apBounds->uiNumTriangles;
     Triangles.SetSize(uiTriangleCount);
     for (uint16_t j = 0; j < uiTriangleCount; ++j)
     {
         EditorNavMeshBoundsTriangle* pTriangle = new EditorNavMeshBoundsTriangle;
         for (uint32_t k = 0; k < 3; ++k)
         {
-            EditorNavMeshBoundsVertex* pVertex = Vertices[apBounds->pTriangles[j].usVertices[k]];
+            EditorNavMeshBoundsVertex* pVertex = Vertices[apBounds->pTriangles[j].Vertices[k]];
             pTriangle->pVertices[k] = pVertex;
             AddUnique(pVertex->Triangles, pTriangle);
         }

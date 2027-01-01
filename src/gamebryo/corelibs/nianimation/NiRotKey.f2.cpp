@@ -48,18 +48,18 @@ bool NiRotKey::Equal(NiAnimationKey const& key0, NiAnimationKey const& key1)
 
 // @f4 0x141c2de90  gamebryo/corelibs/nianimation/NiRotKey.cpp:165
 struct KeyQuaternion {
-  float w, x, y, z;
+  float m_fW, m_fX, m_fY, m_fZ;
 
   KeyQuaternion NiQuaternion_operator_sub() const;
   KeyQuaternion &operator=(const KeyQuaternion &rhs) {
-    w = rhs.w;
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
+    m_fW = rhs.m_fW;
+    m_fX = rhs.m_fX;
+    m_fY = rhs.m_fY;
+    m_fZ = rhs.m_fZ;
     return *this;
   }
   float dot(const KeyQuaternion &rhs) const {
-    return w * rhs.w + x * rhs.x + y * rhs.y + z * rhs.z;
+    return m_fW * rhs.m_fW + m_fX * rhs.m_fX + m_fY * rhs.m_fY + m_fZ * rhs.m_fZ;
   }
 };
 
@@ -84,17 +84,17 @@ void NiRotKey_FillDerivedVals(RotationKey *pkKeys, unsigned uiNumKeys, unsigned 
   for (unsigned i = 0; i < uiNumKeys; ++i) {
     RotationKey *key = pkKeys->at(i, ucSize);
 
-    if (key->rotation.w < -1.0f)
-      key->rotation.w = -1.0f;
-    else if (key->rotation.w > 1.0f)
-      key->rotation.w = 1.0f;
+    if (key->rotation.m_fW < -1.0f)
+      key->rotation.m_fW = -1.0f;
+    else if (key->rotation.m_fW > 1.0f)
+      key->rotation.m_fW = 1.0f;
   }
 }
 
 // @f4 0x141c2e0c0  gamebryo/corelibs/nianimation/NiRotKey.cpp:40
 namespace ns_NiRotKey_GenInterp {
 struct NiQuaternion {
-    float w, x, y, z;
+    float m_fW, m_fX, m_fY, m_fZ;
     NiQuaternion() {}
 };
 

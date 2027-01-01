@@ -171,7 +171,7 @@ protected:
     NiBlendInterpolator(bool bManagerControlled, float fWeightThreshold, unsigned char ucArraySize);
 public:
     unsigned char pad08[0x10];
-    unsigned char m_ucFlags;      // 0x18
+    unsigned char m_uFlags;      // 0x18
     unsigned char m_ucArraySize;  // 0x19
     unsigned char pad1a[0x2e];
 };

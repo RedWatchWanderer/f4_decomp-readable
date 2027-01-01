@@ -14,7 +14,7 @@ struct hkbSymbolLinker
     hkStringPtr* m_idToNameMap_m_data;
     uint32_t m_idToNameMap_m_size;
     uint32_t m_idToNameMap_m_capacityAndFlags;
-    uint8_t unknown010;
+    unsigned char m_nameToIdMap[0x18];
 };
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(uint8_t* field, uint8_t value, uint32_t count);
@@ -25,7 +25,7 @@ hkbSymbolLinker* hkbSymbolLinker_ctor_char(hkbSymbolLinker* object, void* initia
     object->m_idToNameMap_m_capacityAndFlags = 0x80000000;
     object->m_idToNameMap_m_data = nullptr;
     object->m_idToNameMap_m_size = 0;
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&object->unknown010, object->m_idToNameMap_m_size, numInitialSymbolNames);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(object->m_nameToIdMap, object->m_idToNameMap_m_size, numInitialSymbolNames);
     hkbSymbolLinker_addSymbols_char(object, initialSymbolNames, numInitialSymbolNames);
     return object;
 }
@@ -38,7 +38,7 @@ struct hkbSymbolLinker
     hkStringPtr* m_idToNameMap_m_data;
     uint32_t m_idToNameMap_m_size;
     uint32_t m_idToNameMap_m_capacityAndFlags;
-    uint8_t unknown010;
+    unsigned char m_nameToIdMap[0x18];
 };
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(uint8_t* field, uint8_t value, uint32_t count);
@@ -49,7 +49,7 @@ hkbSymbolLinker* hkbSymbolLinker_ctor_hkStringPtr(hkbSymbolLinker* object, hkStr
     object->m_idToNameMap_m_capacityAndFlags = 0x80000000;
     object->m_idToNameMap_m_data = nullptr;
     object->m_idToNameMap_m_size = 0;
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&object->unknown010, object->m_idToNameMap_m_size, numInitialSymbolNames);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(object->m_nameToIdMap, object->m_idToNameMap_m_size, numInitialSymbolNames);
     hkbSymbolLinker_addSymbols_hkStringPtr(object, initialSymbolNames, numInitialSymbolNames);
     return object;
 }
@@ -62,7 +62,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct hkStringPtr
 {
-    const char* p;
+    const char* m_stringAndFlag;
 };
 
 void hkStringPtr_ctor_char(hkStringPtr* self, const char* s) throw();
@@ -80,7 +80,7 @@ struct hkbSymbolLinker
     hkStringPtr* m_data;      // 0x00
     int m_size;                         // 0x08
     int m_idToNameMap_m_capacityAndFlags;             // 0x0c
-    Index index;              // 0x10
+    Index m_nameToIdMap_m_map_m_elem;              // 0x10
 
     void hkbSymbolLinker_addSymbols_char(const char** names, int count);
 };
@@ -101,7 +101,7 @@ void hkbSymbolLinker::hkbSymbolLinker_addSymbols_char(const char** symbolNames, 
             hkStringPtr_ctor_2(slot, &tmp);
         ++m_size;
         hkStringPtr_dtor(&tmp);
-        index.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)m_data[old].p & ~1ULL, old);
+        m_nameToIdMap_m_map_m_elem.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)m_data[old].m_stringAndFlag & ~1ULL, old);
     }
 }
 }   // namespace ns_hkbSymbolLinker_addSymbols_char
@@ -113,7 +113,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct hkStringPtr
 {
-    const char* p;
+    const char* m_stringAndFlag;
 };
 
 void hkStringPtr_ctor_char(hkStringPtr* self, const char* s) throw();
@@ -131,7 +131,7 @@ struct hkbSymbolLinker
     hkStringPtr* m_data;      // 0x00
     int m_size;                         // 0x08
     int m_idToNameMap_m_capacityAndFlags;             // 0x0c
-    Index index;              // 0x10
+    Index m_nameToIdMap_m_map_m_elem;              // 0x10
 
     void hkbSymbolLinker_addSymbols_hkStringPtr(const hkStringPtr* names, int count);
 };
@@ -144,7 +144,7 @@ void hkbSymbolLinker::hkbSymbolLinker_addSymbols_hkStringPtr(const hkStringPtr* 
     {
         int64_t old = m_size;
         hkStringPtr tmp;
-        hkStringPtr_ctor_char(&tmp, (const char*)((uint64_t)symbolNames[i].p & ~1ULL));
+        hkStringPtr_ctor_char(&tmp, (const char*)((uint64_t)symbolNames[i].m_stringAndFlag & ~1ULL));
         if (m_size == (m_idToNameMap_m_capacityAndFlags & 0x3fffffff))
             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, 8);
         hkStringPtr* slot = &m_data[m_size];
@@ -152,7 +152,7 @@ void hkbSymbolLinker::hkbSymbolLinker_addSymbols_hkStringPtr(const hkStringPtr* 
             hkStringPtr_ctor_2(slot, &tmp);
         ++m_size;
         hkStringPtr_dtor(&tmp);
-        index.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)m_data[old].p & ~1ULL, old);
+        m_nameToIdMap_m_map_m_elem.hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert((uint64_t)m_data[old].m_stringAndFlag & ~1ULL, old);
     }
 }
 }   // namespace ns_hkbSymbolLinker_addSymbols_hkStringPtr
@@ -314,14 +314,14 @@ public:
     hkLocalBuffer(int numElements, const char* what);
     ~hkLocalBuffer();
 
-    T* m_p;
+    T* m_data;
     int m_size;
 };
 
 template <>
 hkLocalBuffer<char*>::hkLocalBuffer(int numElements, const char* what)
 {
-    m_p = hkAllocateStackInline<char*>(numElements);
+    m_data = hkAllocateStackInline<char*>(numElements);
     m_size = numElements;
 }
 }   // namespace ns_hkLocalBuffer_char_ctor_hkbSymbolLinker
@@ -405,14 +405,14 @@ public:
     hkLocalBuffer(int numElements, const char* what);
     ~hkLocalBuffer();
 
-    T* m_p;
+    T* m_data;
     int m_size;
 };
 
 template <>
 hkLocalBuffer<char*>::~hkLocalBuffer()
 {
-    hkDeallocateStackInline(m_p, m_size);
+    hkDeallocateStackInline(m_data, m_size);
 }
 }   // namespace ns_hkLocalBuffer_char_dtor_hkbSymbolLinker
 
@@ -438,7 +438,7 @@ struct Local8
 
 struct hkStringPtr
 {
-	unsigned __int64 a0[1];
+	unsigned __int64 m_stringAndFlag[1];
 };
 
 extern char hkContainerHeapAllocator_s_alloc[];
@@ -464,7 +464,7 @@ unsigned int hkbSymbolLinker::addSymbol()
 	}
 	++m_idToNameMap_m_size;
 	hkStringPtr_dtor(&kLocal8);
-	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&k10, m_idToNameMap_m_data->a0[v0] & 0xfffffffffffffffe, v0);
+	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&k10, m_idToNameMap_m_data->m_stringAndFlag[v0] & 0xfffffffffffffffe, v0);
 	return (unsigned int)v0;
 }
 }   // namespace ns_hkbSymbolLinker_addSymbol

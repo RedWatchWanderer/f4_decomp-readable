@@ -59,21 +59,21 @@ public:
     BSInstanceGroup();
     virtual ~BSInstanceGroup();
 
-    uint8_t state;                      // 0x158
+    uint8_t ucType;                      // 0x158
     char pad159[0x160 - 0x159];
-    LocalBSTArray<void*> parts;    // 0x160
-    uint8_t flag;                       // 0x178
+    LocalBSTArray<void*> kGeomArray;    // 0x160
+    uint8_t bLandscape;                       // 0x178
     char pad179[0x180 - 0x179];
-    char slots[0x5460];                 // 0x180
-    uint32_t counter;                   // 0x55e0
+    char kInstanceDataArray[0x5460];                 // 0x180
+    uint32_t uiVisibleCount;                   // 0x55e0
 };
 
 BSInstanceGroup::BSInstanceGroup()
 {
-    flag = 0;
-    counter = 0;
-    state = 0xe;
-    memset(slots, 0, sizeof(slots));
+    bLandscape = 0;
+    uiVisibleCount = 0;
+    ucType = 0xe;
+    memset(kInstanceDataArray, 0, sizeof(kInstanceDataArray));
 }
 }   // namespace ns_BSInstanceGroup_ctor
 
@@ -88,7 +88,7 @@ struct BSLightingShaderProperty {
     BSLightingShaderMaterialBase *pMaterial;
     char lightingData[0xb8 - 0x60];
     NiColor *pEmitColor;
-    char emittanceSource[8];
+    char rootName[8];
     float fEmitColorScale;
     NiColor GetEmittanceColor() const {
         NiColor result(*pEmitColor);
@@ -480,14 +480,14 @@ struct MemoryContext {
 struct BSInstanceGroup;
 struct BSRenderPass;
 struct BSInstanceGroupPass {
-  BSInstanceGroup *group;
-  BSRenderPass *pass;
-  unsigned count, type;
+  BSInstanceGroup *pGroup;
+  BSRenderPass *pRenderPass;
+  unsigned uiVisibleCount, iShader;
   char bufferHeader[8];
-  __declspec(align(16)) float transforms[5400];
+  __declspec(align(16)) float kInstanceDataArray[5400];
   BSInstanceGroupPass(BSInstanceGroup *g, unsigned t)
-      : group(g), pass(0), count(0), type(t) {
-    memset(transforms, 0, sizeof(transforms));
+      : pGroup(g), pRenderPass(0), uiVisibleCount(0), iShader(t) {
+    memset(kInstanceDataArray, 0, sizeof(kInstanceDataArray));
   }
   static void *operator new(size_t size) {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -497,27 +497,27 @@ struct BSInstanceGroupPass {
 };
 struct BSGeometry {
   char objectHeader[0x28];
-  NiNode* extraData;
+  NiNode* m_pkParent;
   char sceneData[0x108];
   void *renderData;
 };
 struct BSShader {
   char shaderHeader[24];
-  int type;
+  int iShaderType;
 };
 struct BSRenderPass {
-  void *owner;
-  BSShader *shader;
-  void *renderData;
-  BSGeometry *geometry;
-  BSInstanceGroupPass *instance;
+  void *pCommandBuffer;
+  BSShader *pShader;
+  void *pShaderProperty;
+  BSGeometry *pGeometry;
+  BSInstanceGroupPass *pInstanceGroupPass;
   char passState[0x10];
-  BSRenderPass *next;
-  char sortState[8];
-  unsigned flags;
+  BSRenderPass *pNext;
+  char pPassGroupNext[8];
+  unsigned uiPassEnum;
 };
 struct RenderPassArray {
-  BSRenderPass *head;
+  BSRenderPass *pPassList;
 };
 struct RenderProperty;
 struct ShaderMethods {
@@ -532,11 +532,11 @@ struct BSInstanceGroup {
   char objectData[0x138];
   RenderProperty *property;
   char groupData[0x20];
-  BSGeometry **geometries;
+  BSGeometry **kGeomArray_pBuffer;
   char geometryState[16];
-  bool filter;
-  __declspec(align(16)) float transforms[5400];
-  unsigned count;
+  bool bLandscape;
+  __declspec(align(16)) float kInstanceDataArray[5400];
+  unsigned uiVisibleCount;
     RenderPassArray * GetRenderPasses(unsigned technique, BSShaderAccumulator* context);
 };
 // src: instance transform copy and shader pass selection.
@@ -544,13 +544,13 @@ RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned auiRenderMode,
                         BSShaderAccumulator* apAccumulator) {
   MemoryContext memory(30);
   RenderPassArray *result = 0;
-  if (count > 0) {
-    if (filter) {
+  if (uiVisibleCount > 0) {
+    if (bLandscape) {
       unsigned i = 1;
-      while (!geometries[0] || !geometries[0]->extraData)
-        geometries[1] = geometries[i++];
+      while (!kGeomArray_pBuffer[0] || !kGeomArray_pBuffer[0]->m_pkParent)
+        kGeomArray_pBuffer[1] = kGeomArray_pBuffer[i++];
     }
-    BSGeometry *selected = geometries[0];
+    BSGeometry *selected = kGeomArray_pBuffer[0];
     if (auiRenderMode >= 13 && auiRenderMode <= 17)
       result = property->methods->special(property, selected,
                                                  auiRenderMode, apAccumulator);
@@ -558,8 +558,8 @@ RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned auiRenderMode,
       result = property->methods->normal(property, selected,
                                                 auiRenderMode, apAccumulator);
     if (result) {
-      for (BSRenderPass *p = result->head; p; p = p->next) {
-        int type = p->shader->type;
+      for (BSRenderPass *p = result->pPassList; p; p = p->pNext) {
+        int type = p->pShader->iShaderType;
         unsigned flags = 0;
         switch (type) {
         case 1:
@@ -569,17 +569,17 @@ RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned auiRenderMode,
           flags = 0x8000000;
           break;
         }
-        p->flags |= flags;
-        p->geometry = geometries[0];
-        if (!p->instance) {
-          p->instance = new BSInstanceGroupPass(this, type);
-          p->instance->pass = p;
+        p->uiPassEnum |= flags;
+        p->pGeometry = kGeomArray_pBuffer[0];
+        if (!p->pInstanceGroupPass) {
+          p->pInstanceGroupPass = new BSInstanceGroupPass(this, type);
+          p->pInstanceGroupPass->pRenderPass = p;
         }
-        p->instance->count = count;
-        p->renderData = geometries[0]->renderData;
-        p->owner = 0;
-        memcpy_s(p->instance->transforms, sizeof(p->instance->transforms),
-                 transforms, sizeof(float) * (count * 36));
+        p->pInstanceGroupPass->uiVisibleCount = uiVisibleCount;
+        p->pShaderProperty = kGeomArray_pBuffer[0]->renderData;
+        p->pCommandBuffer = 0;
+        memcpy_s(p->pInstanceGroupPass->kInstanceDataArray, sizeof(p->pInstanceGroupPass->kInstanceDataArray),
+                 kInstanceDataArray, sizeof(float) * (uiVisibleCount * 36));
       }
     }
   }
@@ -597,19 +597,19 @@ void BSRenderPass_operator_delete(void* memory, size_t size);
 // Owner of a 0x58-byte payload at 0x08.
 struct PayloadOwner
 {
-    void* current;
-    Payload* payload;  // 0x08
+    void* pGroup;
+    Payload* pRenderPass;  // 0x08
 };
 
 // Destroys and frees the payload, then clears the current pointer.
 void BSInstanceGroupPass_dtor(PayloadOwner* owner)
 {
-    Payload* payload = owner->payload;
+    Payload* payload = owner->pRenderPass;
     if (payload) {
         BSRenderPass_dtor(payload);
         BSRenderPass_operator_delete(payload, 0x58);
     }
-    owner->current = 0;
+    owner->pGroup = 0;
 }
 
 // @f4 0x1428a2080  bsshader/BSInstanceGroup.cpp:353
@@ -658,14 +658,14 @@ struct BSInstanceGroupPass {
     uint32_t uiVisibleCount;
     uint32_t iShader;
     uint64_t unk18;
-    uint8_t unk20;
+    unsigned char kInstanceDataArray[0x5460];
 };
 
 extern "C" void BSInstanceGroupPass_Render(BSInstanceGroupPass* self)
 {
     if (self->pRenderPass != nullptr && self->uiVisibleCount != 0) {
         uint32_t size = self->uiVisibleCount * 0x90;
-        BSGraphics_Renderer_SetInstanceTransformConstants(&BSGraphics_gRenderer, &self->unk20, size);
+        BSGraphics_Renderer_SetInstanceTransformConstants(&BSGraphics_gRenderer, self->kInstanceDataArray, size);
         BSBatchRenderer_RenderPassInstanceGroup(self->pRenderPass, self->uiVisibleCount);
     }
 }
@@ -758,22 +758,22 @@ uint32_t Find(BSGeometryPtrArray& arArray, BSGeometry*& arValue)
 
 // @f4 0x1428a22c0  bsshader/BSInstanceGroup.h:70
 struct Object {
-    void* owner;      // 00
-    void* pointer;    // 08
-    uint32_t count;   // 10
-    uint32_t kind;    // 14
+    void* pGroup;      // 00
+    void* pRenderPass;    // 08
+    uint32_t uiVisibleCount;   // 10
+    uint32_t iShader;    // 14
     char pad18[8];
-    char data[0x5460];  // 20
+    char kInstanceDataArray[0x5460];  // 20
 };
 
 // Constructs the object for owner and kind, clearing its 0x5460-byte data block.
 Object* BSInstanceGroupPass_ctor(Object* object, void* apGroup, uint32_t aiShader)
 {
-    object->owner = apGroup;
-    object->kind = aiShader;
-    object->pointer = 0;
-    object->count = 0;
-    memset(object->data, 0, sizeof(object->data));
+    object->pGroup = apGroup;
+    object->iShader = aiShader;
+    object->pRenderPass = 0;
+    object->uiVisibleCount = 0;
+    memset(object->kInstanceDataArray, 0, sizeof(object->kInstanceDataArray));
     return object;
 }
 

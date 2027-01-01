@@ -58,9 +58,9 @@ public:
     void* unk158;
     void* m_pvRendererData;
     void* unk168;
-    float constantAttenuation;   // 170
-    float linearAttenuation;     // 174
-    float quadraticAttenuation;  // 178
+    float m_fAtten0;   // 170
+    float m_fAtten1;     // 174
+    float m_fAtten2;  // 178
 };
 
 bool NiLight_IsEqual(NiPointLight* light, NiPointLight* other);  // NiLight::IsEqual
@@ -72,9 +72,9 @@ bool IsEqual(NiPointLight* light, NiPointLight* pObject)
     if (!NiLight_IsEqual(light, pObject)) {
         return false;
     }
-    if (light->constantAttenuation != pObject->constantAttenuation ||
-        light->linearAttenuation != pObject->linearAttenuation ||
-        light->quadraticAttenuation != pObject->quadraticAttenuation) {
+    if (light->m_fAtten0 != pObject->m_fAtten0 ||
+        light->m_fAtten1 != pObject->m_fAtten1 ||
+        light->m_fAtten2 != pObject->m_fAtten2) {
         return false;
     }
     return true;

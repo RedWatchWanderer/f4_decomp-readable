@@ -18,14 +18,14 @@
 struct Transform
 {
     uint8_t unk00[0x30];
-    __m128 field30;
-    __m128 field40;
+    __m128 m_atoms_m_pivots_m_translationA;
+    __m128 m_atoms_m_pivots_m_translationB;
 };
 
 void hkpBallAndSocketConstraintData_setInBodySpace(Transform* self, const __m128* a, const __m128* b)
 {
-    self->field30 = *a;
-    self->field40 = *b;
+    self->m_atoms_m_pivots_m_translationA = *a;
+    self->m_atoms_m_pivots_m_translationB = *b;
 }
 
 // @f4 0x14192d3d0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:22
@@ -78,34 +78,34 @@ int hkpBallAndSocketConstraintData::getType() const
 
 // @f4 0x14192d4a0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:92
 namespace ns_hkpBallAndSocketConstraintData_isValid {
-struct Object;
-struct Object2;
+struct hkpBallAndSocketConstraintData;
+struct hkBool;
 
-struct Object
+struct hkpBallAndSocketConstraintData
 {
     uint8_t pad0[0x52];
-    unsigned char m52; // +0x52
+    unsigned char m_atoms_m_setupStabilization_m_enabled; // +0x52
     uint8_t pad53[0xf];
-    unsigned char m62; // +0x62
+    unsigned char m_atoms_m_ballSocket_m_solvingMethod; // +0x62
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkpBallAndSocketConstraintData_isValid(Object* apArg1, Object2* apArg2)
+hkBool* hkpBallAndSocketConstraintData_isValid(hkpBallAndSocketConstraintData* apArg1, hkBool* apArg2)
 {
-    if (apArg1->m62 == 0)
+    if (apArg1->m_atoms_m_ballSocket_m_solvingMethod == 0)
     {
-        if (apArg1->m52 == 0)
+        if (apArg1->m_atoms_m_setupStabilization_m_enabled == 0)
         {
-            apArg2->m0 = 0;
+            apArg2->m_bool = 0;
             return apArg2;
         }
     }
-    apArg2->m0 = 1;
+    apArg2->m_bool = 1;
     return apArg2;
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_isValid
@@ -187,13 +187,13 @@ class hkpBallAndSocketConstraintData : public hkpConstraintData
 {
 public:
     uint8_t unknown020[0x43];
-    uint8_t notifiedBodyIndex;
+    uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 };
 
 void hkpBallAndSocketConstraintData_setBodyToNotify(hkpBallAndSocketConstraintData *object, int bodyIdx)
 {
     uint8_t mask = 1;
-    object->notifiedBodyIndex = mask << bodyIdx;
+    object->m_atoms_m_ballSocket_m_bodiesToNotify = mask << bodyIdx;
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_setBodyToNotify
 
@@ -207,14 +207,14 @@ class hkpBallAndSocketConstraintData {
     // The vtable pointer occupies the first eight bytes; the packed byte
     // holding the bit fields sits at offset 0x63.
     char m_pad[0x63 - 8];
-    unsigned char m_packedBodyIndices;
+    unsigned char m_atoms_m_ballSocket_m_bodiesToNotify;
 
 public:
     virtual unsigned char getNotifiedBodyIndex() const;
 };
 
 unsigned char hkpBallAndSocketConstraintData::getNotifiedBodyIndex() const {
-    return m_packedBodyIndices >> 1;
+    return m_atoms_m_ballSocket_m_bodiesToNotify >> 1;
 }
 }   // namespace ns_hkpBallAndSocketConstraintData_getNotifiedBodyIndex
 
@@ -227,18 +227,18 @@ void hkpBallAndSocketConstraintData_setSolvingMethod(void* self, unsigned int n)
 // @f4 0x14192d580  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:142
 namespace ns_hkpBallAndSocketConstraintData_getInertiaStabilizationFactor {
 struct Object;
-struct Object2;
+struct hkResult;
 struct Object3;
 
 struct Object
 {
     uint8_t pad0[0x6c];
-    int m6c; // +0x6c
+    int m_atoms_m_ballSocket_m_inertiaStabilizationFactor; // +0x6c
 };
 
-struct Object2
+struct hkResult
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 struct Object3
@@ -247,10 +247,10 @@ struct Object3
 };
 
 
-Object2* hkpBallAndSocketConstraintData_getInertiaStabilizationFactor(Object* apArg1, Object2* apArg2, Object3* inertiaStabilizationFactorOut)
+hkResult* hkpBallAndSocketConstraintData_getInertiaStabilizationFactor(Object* apArg1, hkResult* apArg2, Object3* inertiaStabilizationFactorOut)
 {
-    int value = apArg1->m6c;
-    apArg2->m0 = 0;
+    int value = apArg1->m_atoms_m_ballSocket_m_inertiaStabilizationFactor;
+    apArg2->m_enum = 0;
     inertiaStabilizationFactorOut->m0 = value;
     return apArg2;
 }
@@ -258,18 +258,18 @@ Object2* hkpBallAndSocketConstraintData_getInertiaStabilizationFactor(Object* ap
 
 // @f4 0x14192d5a0  Havok/physics/constraint/data/ballandsocket/hkpBallAndSocketConstraintData.cpp:151
 
-struct Out { int value; };
-struct Target { char pad[0x6c]; float value; };
+struct Out { int m_enum; };
+struct Target { char pad[0x6c]; float m_atoms_m_ballSocket_m_inertiaStabilizationFactor; };
 
 inline float clampval(Out* out, float value, float low, float high)
 {
-    out->value = 0;
+    out->m_enum = 0;
     return _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_load_ss(&value), _mm_load_ss(&low)), _mm_load_ss(&high)));
 }
 
 Out* hkpBallAndSocketConstraintData_setInertiaStabilizationFactor(Target* self, Out* out, float val)
 {
-    self->value = clampval(out, val, 0.0f, 1.0f);
+    self->m_atoms_m_ballSocket_m_inertiaStabilizationFactor = clampval(out, val, 0.0f, 1.0f);
     return out;
 }
 

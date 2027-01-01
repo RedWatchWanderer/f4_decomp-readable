@@ -38,13 +38,13 @@ void ConstructBaseFormComponent_140142110(BaseFormComponent* object)
 // @f4 0x140142130  shared/formcomponents/BGSMenuDisplayObject.cpp:45
 struct Self140142130 {
     long long unk00;
-    long long field08;
+    long long pMenuDispObject;
 };
 
 // src: reasoned — clear a qword field at offset 8
 void BGSMenuDisplayObject_InitializeDataComponent(Self140142130* self)
 {
-    self->field08 = 0;
+    self->pMenuDispObject = 0;
 }
 
 // @f4 0x140142140  shared/formcomponents/BGSMenuDisplayObject.cpp:53
@@ -70,14 +70,14 @@ class BGSMenuDisplayObject : public BaseFormComponent
 public:
     void BGSMenuDisplayObject_CopyComponent(BaseFormComponent* copy);
 
-    TESBoundObject* menuDispObject;
+    TESBoundObject* pMenuDispObject;
 };
 
 void BGSMenuDisplayObject::BGSMenuDisplayObject_CopyComponent(BaseFormComponent* apCopyFC)
 {
     BGSMenuDisplayObject* pcopy = dynamic_cast<BGSMenuDisplayObject*>(apCopyFC);
     if (pcopy)
-        menuDispObject = pcopy->menuDispObject;
+        pMenuDispObject = pcopy->pMenuDispObject;
 }
 }   // namespace ns_BGSMenuDisplayObject_CopyComponent
 
@@ -88,7 +88,7 @@ extern "C" void* TESForm_GetFormByNumericID(uint32_t index);
 
 struct Cls_1401421a0 {
     uint8_t unk00[8];
-    void* unk08;
+    void* pMenuDispObject;
 };
 
 extern "C" void BGSMenuDisplayObject_InitComponent(Cls_1401421a0* self, void* form)
@@ -100,11 +100,11 @@ extern "C" void BGSMenuDisplayObject_InitComponent(Cls_1401421a0* self, void* fo
         void* obj = TESForm_GetFormByNumericID(index);
         if (obj != nullptr) {
             if (reinterpret_cast<TESForm*>(obj)->IsBoundObject()) {
-                self->unk08 = obj;
+                self->pMenuDispObject = obj;
                 return;
             }
         }
-        self->unk08 = nullptr;
+        self->pMenuDispObject = nullptr;
     }
 }
 

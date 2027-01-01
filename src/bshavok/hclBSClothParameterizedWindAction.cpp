@@ -57,14 +57,14 @@ void hclBSClothParameterizedWindAction_step(LocalHclBSClothParameterizedWindActi
 
 struct hclBSClothParameterizedWindAction {
     char pad0[0x10];
-    float vec[4];
-    float f20, f24;
+    float m_windDirection[4];
+    float m_windMinSpeed, m_windMaxSpeed;
     float m_windFrequency;
     char pad2[4];
-    float out[4];
+    float m_airVelocity[4];
     float m_currentTime;
     char pad1[0xc];
-    float (*cb)(float);
+    float (*aUpdateFunction)(float);
 
 protected:
     void _updateAirVelocity();
@@ -72,9 +72,9 @@ protected:
 
 // src: PC_PDB_2019 0x141dd6ed0
 void hclBSClothParameterizedWindAction::_updateAirVelocity() {
-    float b = f20;
-    float currentSpeed = (1.0f + cb(m_currentTime * m_windFrequency)) * 0.5f * (f24 - b) + b;
-    _mm_store_ps(out, _mm_mul_ps(_mm_load_ps(vec), _mm_set1_ps(currentSpeed)));
+    float b = m_windMinSpeed;
+    float currentSpeed = (1.0f + aUpdateFunction(m_currentTime * m_windFrequency)) * 0.5f * (m_windMaxSpeed - b) + b;
+    _mm_store_ps(m_airVelocity, _mm_mul_ps(_mm_load_ps(m_windDirection), _mm_set1_ps(currentSpeed)));
 }
 
 // @f4 0x141dd6f60  bshavok/hclBSClothParameterizedWindAction.cpp:26
@@ -155,16 +155,16 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x58];
-	unsigned char u58;
+	unsigned char bActive;
 };
 
 struct Arg1
 {
-	unsigned char u0;
+	unsigned char m_bool;
 };
 
 Arg1* hclBSClothParameterizedWindAction_isActive(Object* apThis, Arg1* apArg1)
 {
-	apArg1->u0 = (unsigned char)apThis->u58;
+	apArg1->m_bool = (unsigned char)apThis->bActive;
 	return apArg1;
 }

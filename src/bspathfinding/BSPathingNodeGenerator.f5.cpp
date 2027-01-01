@@ -47,12 +47,12 @@ public:
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
 class BSScrapArrayAllocator {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiCapacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiAllocSize(0) {}
     void Deallocate();
 
     ScrapHeap* pScrapHeap;
     void* pData;
-    uint32_t uiCapacity;
+    uint32_t uiAllocSize;
 };
 
 template <class T, class Allocator>
@@ -111,33 +111,33 @@ bool GenerateFloatingLocationsAndTangents(BSScrapArray<BSFastNavmeshEdgeLocation
 class PathSmootherAddNodeForLargeZDeltaFunctor {
 public:
     PathSmootherAddNodeForLargeZDeltaFunctor(BSScrapArray<BSPathingNode>& arNodes, const BSFastNavmeshEdgeLocation& arExitLocation, const BSFastNavmeshEdgeLocation& arEntryLocation, const NiPoint3& arDirection, float afActorRadius, float afActorHeight, bool abCanFloat)
-        : LocationA(32), rExitLocation(arExitLocation), rEntryLocation(arEntryLocation), rDirection(arDirection),
-          fActorRadius(afActorRadius), bCanFloat(abCanFloat), fMaxNavmeshDistance(fMaxDistanceFromNavmeshMultSC.uValue.f * afActorHeight), rNodes(arNodes)
+        : Intersections(32), rStart(arExitLocation), rEnd(arEntryLocation), rUnitDelta(arDirection),
+          fActorRadius(afActorRadius), bCanFloat(abCanFloat), fMaxDistanceFromNavmesh(fMaxDistanceFromNavmeshMultSC.uValue.f * afActorHeight), rOutNodes(arNodes)
     {
     }
 
     bool GenerateLocationsAndTangents()
     {
-        bool bResult = LocationA.size != 0;
+        bool bResult = Intersections.size != 0;
         if (bResult) {
-            LocationA.Insert(0, rExitLocation);
-            LocationA.Add(rEntryLocation);
+            Intersections.Insert(0, rStart);
+            Intersections.Add(rEnd);
             if (bCanFloat)
-                bResult = GenerateFloatingLocationsAndTangents(LocationA, rNodes, rDirection, fMaxNavmeshDistance, fActorRadius);
+                bResult = GenerateFloatingLocationsAndTangents(Intersections, rOutNodes, rUnitDelta, fMaxDistanceFromNavmesh, fActorRadius);
             else
-                bResult = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(LocationA, rNodes, rDirection, fMaxNavmeshDistance, fActorRadius);
+                bResult = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(Intersections, rOutNodes, rUnitDelta, fMaxDistanceFromNavmesh, fActorRadius);
         }
         return bResult;
     }
 
-    BSScrapArray<BSFastNavmeshEdgeLocation> LocationA;
-    const BSFastNavmeshEdgeLocation& rExitLocation;
-    const BSFastNavmeshEdgeLocation& rEntryLocation;
-    const NiPoint3& rDirection;
+    BSScrapArray<BSFastNavmeshEdgeLocation> Intersections;
+    const BSFastNavmeshEdgeLocation& rStart;
+    const BSFastNavmeshEdgeLocation& rEnd;
+    const NiPoint3& rUnitDelta;
     float fActorRadius;
     bool bCanFloat;
-    float fMaxNavmeshDistance;
-    BSScrapArray<BSPathingNode>& rNodes;
+    float fMaxDistanceFromNavmesh;
+    BSScrapArray<BSPathingNode>& rOutNodes;
 };
 
 
@@ -276,39 +276,39 @@ public:
     PathSmootherAddNodeForWaterPath(const NiPoint3& arPlaneOrigin, const NiPoint3& arPlaneNormal, BSScrapArray<BSPathingNode>& arNodes,
         const BSFastNavmeshEdgeLocation& arExitLocation, const BSFastNavmeshEdgeLocation& arEntryLocation, const NiPoint3& arDelta,
         float afRadius, float afHeight) :
-        Locations(32),
-        rExitLocation(arExitLocation),
-        rEntryLocation(arEntryLocation),
-        rDelta(arDelta),
-        fRadius(afRadius),
-        fHeight(afHeight * fMaxDistanceFromNavmeshMultSC.uValue.f),
-        rPlaneOrigin(arPlaneOrigin),
+        Intersections(32),
+        rStart(arExitLocation),
+        rEnd(arEntryLocation),
+        rUnitDelta(arDelta),
+        fActorRadius(afRadius),
+        fMaxDistanceFromNavmesh(afHeight * fMaxDistanceFromNavmeshMultSC.uValue.f),
+        rPointOnPlane(arPlaneOrigin),
         rPlaneNormal(arPlaneNormal),
-        rNodes(arNodes)
+        rOutNodes(arNodes)
     {
     }
 
     bool GenerateLocationsAndTangents()
     {
-        bool bResult = Locations.size != 0;
+        bool bResult = Intersections.size != 0;
         if (bResult) {
-            Locations.Insert(0, rExitLocation);
-            Locations.Add(rEntryLocation);
-            bResult = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(Locations, rNodes, rDelta, fHeight, fRadius);
+            Intersections.Insert(0, rStart);
+            Intersections.Add(rEnd);
+            bResult = GenerateLocationsAndTangents_BSScrapArray_BSFastNavmeshEdgeLocation(Intersections, rOutNodes, rUnitDelta, fMaxDistanceFromNavmesh, fActorRadius);
         }
         return bResult;
     }
 
     // Field names guessed from the constructor's parameters.
-    BSScrapArray<BSFastNavmeshEdgeLocation> Locations;
-    const BSFastNavmeshEdgeLocation& rExitLocation;
-    const BSFastNavmeshEdgeLocation& rEntryLocation;
-    const NiPoint3& rDelta;
-    float fRadius;
-    float fHeight;
-    const NiPoint3& rPlaneOrigin;
+    BSScrapArray<BSFastNavmeshEdgeLocation> Intersections;
+    const BSFastNavmeshEdgeLocation& rStart;
+    const BSFastNavmeshEdgeLocation& rEnd;
+    const NiPoint3& rUnitDelta;
+    float fActorRadius;
+    float fMaxDistanceFromNavmesh;
+    const NiPoint3& rPointOnPlane;
     const NiPoint3& rPlaneNormal;
-    BSScrapArray<BSPathingNode>& rNodes;
+    BSScrapArray<BSPathingNode>& rOutNodes;
 };
 
 class BSNavmeshRaycast {

@@ -34,7 +34,7 @@ public:
     hkTask *m_task;
     int m_firstChildIndex;
     unsigned short m_numUnfinishedParents, m_numChildren;
-    unsigned char m_remainingMultiplicity;
+    unsigned char m_reaminingMultiplicity;
   };
   // The task swap exchanges the three protected array fields in place.
   class TaskArray : public hkArray<TaskInfo> {

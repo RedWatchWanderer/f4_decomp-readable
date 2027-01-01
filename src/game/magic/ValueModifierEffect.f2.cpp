@@ -11,10 +11,10 @@ namespace ns_ValueModifierEffect_ShouldModifyOnStart {
 
 struct EffectSetting
 {
-    bool HasFlag1() const { return (flags >> 1) & 1; }
+    bool HasFlag1() const { return (data_iFlags >> 1) & 1; }
 
     char unk00[0x70];
-    uint32_t flags;   // 70
+    uint32_t data_iFlags;   // 70
 };
 
 int32_t EffectItem_GetDuration(void* target);
@@ -28,13 +28,13 @@ public:
     bool ValueModifierEffect_ShouldModifyOnStart();
 
     char unk00[0x50];
-    EffectItem* target;   // 50
+    EffectItem* pEffect;   // 50
 };
 
 bool AbsorbEffect::ValueModifierEffect_ShouldModifyOnStart()
 {
     if (!ActiveEffect_QEffectSetting()->HasFlag1()) {
-        if ((float)EffectItem_GetDuration(target) != 0.0f || ValueModifierEffect_IsZeroDurationException())
+        if ((float)EffectItem_GetDuration(pEffect) != 0.0f || ValueModifierEffect_IsZeroDurationException())
             return false;
     }
     return true;

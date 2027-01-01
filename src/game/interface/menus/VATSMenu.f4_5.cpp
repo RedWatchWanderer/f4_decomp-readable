@@ -26,9 +26,9 @@ class VatsEffectTarget;
 extern void VatsEffectTarget_dtor(VatsEffectTarget *);
 
 class VatsEffectTarget {
-  long refCount;
+  long uiRefCount;
 public:
-  long DecRef() { return _InterlockedDecrement(&refCount); }
+  long DecRef() { return _InterlockedDecrement(&uiRefCount); }
   ~VatsEffectTarget() { VatsEffectTarget_dtor(this); }
   static void operator delete(void *object) {
     MemoryManager::Instance().Deallocate(object, false);
@@ -82,11 +82,11 @@ struct TargetHeading {
   float heading;
 };
 struct PotentialVATSTarget {
-  unsigned targetHandle;
-  size_t targetIndex;
-  BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> effectTarget;
-  float distance;
-  bool selected;
+  unsigned hTarget;
+  size_t hRaycast;
+  BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> spOcclusionTarget;
+  float fDistance;
+  bool bVisible;
 };
 } // namespace VATSMenuPrivate
 
@@ -137,12 +137,12 @@ struct PotentialTargetIterator : BSTArrayIteratorBase {
 };
 
 struct TargetFinder {
-  VATSMenuPrivate::VatsMenuObj *pThis;
+  VATSMenuPrivate::VatsMenuObj *__this;
 };
 struct IsTargetedLambda {
-  RefHandle *handle;
-  TargetFinder *finder;
-  VATSMenuPrivate::VatsMenuObj *self;
+  RefHandle *hcurrentTarget;
+  TargetFinder *isREFRTargeted;
+  VATSMenuPrivate::VatsMenuObj *__this;
 };
 
 // The menu object precedes the output reference in the member call.
@@ -185,11 +185,11 @@ void VATSMenuPrivate::VatsMenuObj::CollectTargets() {
     byHeading.size = 0;
 
   TargetFinder isREFRTargeted;
-  isREFRTargeted.pThis = this;
+  isREFRTargeted.__this = this;
   IsTargetedLambda targetFinder;
-  targetFinder.handle = &hcurrentTarget;
-  targetFinder.finder = &isREFRTargeted;
-  targetFinder.self = this;
+  targetFinder.hcurrentTarget = &hcurrentTarget;
+  targetFinder.isREFRTargeted = &isREFRTargeted;
+  targetFinder.__this = this;
   {
     PotentialTargetIterator it =
         !VATSMenuPrivate_PotentialTargets.size ? 0 : ArrayData(VATSMenuPrivate_PotentialTargets);

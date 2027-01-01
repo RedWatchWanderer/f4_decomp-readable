@@ -311,11 +311,11 @@ namespace BSConnectPoint {
 typedef BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount> ParentPtr;
 class ConnectPointName {
 public:
-    char name[128], suffix[128];
+    char BaseNameA[128], SuffixA[128];
     __forceinline ConnectPointName(const BSFixedString& text) throw() {
         const char* src = text.QString() + 2;
-        char* n = name;
-        char* s = suffix;
+        char* n = BaseNameA;
+        char* s = SuffixA;
         unsigned part = 0;
         for (;;) {
             char c = *src++;
@@ -323,11 +323,11 @@ public:
             case 0:
                 if (c == ',' || c == '|') { ++part; continue; }
                 *n++ = c;
-                if (c && n < name + 127) continue;
+                if (c && n < BaseNameA + 127) continue;
                 break;
             case 1:
                 *s++ = c;
-                if (c && s < suffix + 127) continue;
+                if (c && s < SuffixA + 127) continue;
                 break;
             }
             break;
@@ -348,9 +348,9 @@ ParentPtr Parents::FindMatch(const ConnectPointName& arName) const {
     for (ParentPtr* it = pParentA.begin(), *e = pParentA.end(); it != e; ++it) {
         ConnectPointName searchName((*it).ptr->Name);
         bool bSuffix = true;
-        if (searchName.suffix[0] && arName.suffix[0])
-            bSuffix = _stricmp(searchName.suffix, arName.suffix) == 0;
-        if (bSuffix && strcmp(searchName.name, arName.name) == 0) {
+        if (searchName.SuffixA[0] && arName.SuffixA[0])
+            bSuffix = _stricmp(searchName.SuffixA, arName.SuffixA) == 0;
+        if (bSuffix && strcmp(searchName.BaseNameA, arName.BaseNameA) == 0) {
             spResult = *it;
             break;
         }
@@ -509,10 +509,10 @@ public:
 
     BSFixedString ParentName;
     BSFixedString Name;
-    float fRotW;
-    float fRotX;
-    float fRotY;
-    float fRotZ;
+    float Rot_m_fW;
+    float Rot_m_fX;
+    float Rot_m_fY;
+    float Rot_m_fZ;
     NiPoint3 Pos;
     float fScale;
 };
@@ -736,17 +736,17 @@ public:
     NiCloningProcess()
         : kCloneMap()
         , kProcessMap()
-        , uiCopyType(NiObjectNET_ms_eCopyType)
-        , cAppendChar(NiObjectNET_ms_cAppendCharacter)
-        , kAppendPos(NiPoint3_UNIT_ALL, NiPoint3_UNIT_ALL_y, NiPoint3_UNIT_ALL_z) {}
+        , m_eCopyType(NiObjectNET_ms_eCopyType)
+        , m_cAppendChar(NiObjectNET_ms_cAppendCharacter)
+        , Scale(NiPoint3_UNIT_ALL, NiPoint3_UNIT_ALL_y, NiPoint3_UNIT_ALL_z) {}
 
     uint64_t uiCloneMapPrefix;
     NiCloneMap kCloneMap;
     uint64_t uiProcessMapPrefix;
     NiProcessMap kProcessMap;
-    uint32_t uiCopyType;
-    uint8_t cAppendChar;
-    NiPoint3 kAppendPos;
+    uint32_t m_eCopyType;
+    uint8_t m_cAppendChar;
+    NiPoint3 Scale;
 };
 
 class BSGeometry;
@@ -757,9 +757,9 @@ namespace BSSkin {
     public:
         Instance* MakeClone(NiCloningProcess& arCloning);
 
-        BSTArray<void*> aBones;
+        BSTArray<void*> BoneA;
         uint64_t aSkinState[4];
-        NiNode* pRootBone;
+        NiNode* pRootParent;
     };
 }
 
@@ -847,10 +847,10 @@ public:
 };
 
 struct BoneRemapFunctor {
-    NiNode** ppRootNode;
-    BSSkin::Instance** ppSkin;
-    uint32_t* pBoneIndex;
-    const void* pBoneMap;
+    NiNode** apParent;
+    BSSkin::Instance** pskin;
+    uint32_t* m;
+    const void* __this;
 };
 
 BSContainer::ForEachResult BSConnectPoint_lambda_41e9f0a5_operator_call(BoneRemapFunctor* apFunctor, void* apBone);
@@ -866,13 +866,13 @@ struct SkinAttachVisitor {
 
             uint32_t uiBoneIdx = 0;
             BoneRemapFunctor kBoneFunc = { ppRootNode, &pSkin, &uiBoneIdx, &pBoneMap };
-            for (void* pBone : pSkin->aBones) {
+            for (void* pBone : pSkin->BoneA) {
                 if (BSConnectPoint_lambda_41e9f0a5_operator_call(&kBoneFunc, pBone) != BSContainer::kContinue)
                     break;
             }
 
             pOutGeometries->Add(pGeom);
-            pSkin->pRootBone = *ppRootNode;
+            pSkin->pRootParent = *ppRootNode;
             (*ppRootNode)->AttachChild(pGeom, true);
         }
         return BSContainer::kContinue;

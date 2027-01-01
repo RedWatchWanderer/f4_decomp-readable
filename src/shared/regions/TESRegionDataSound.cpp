@@ -29,12 +29,12 @@ S* TESRegionSound_ctor_TESRegionDataSound(S* self)
 // A small engine object: a pointer to its backing storage followed by a
 // fixed inline capacity of 15 elements.
 struct TESRegionSound_ctor_BGSSoundDescriptorForm_Obj {
-    void* storage;
+    void* pSound;
     uint64_t capacity;
 };
 
 TESRegionSound_ctor_BGSSoundDescriptorForm_Obj* TESRegionSound_ctor_BGSSoundDescriptorForm(TESRegionSound_ctor_BGSSoundDescriptorForm_Obj* self, void* apIn) {
-    self->storage = apIn;
+    self->pSound = apIn;
     self->capacity = 15;
     return self;
 }
@@ -42,20 +42,20 @@ TESRegionSound_ctor_BGSSoundDescriptorForm_Obj* TESRegionSound_ctor_BGSSoundDesc
 // @f4 0x14028f6f0  shared/regions/TESRegionDataSound.cpp:43
 struct FlagRecord
 {
-    uintptr_t header;
-    uint32_t flags;
+    uintptr_t pSound;
+    uint32_t uiFlags;
 };
 
 uint32_t TESRegionSound_QWeatherFlags(const FlagRecord* record)
 {
-    return record->flags & 0xF;
+    return record->uiFlags & 0xF;
 }
 
 // @f4 0x14028f700  shared/regions/TESRegionDataSound.cpp:430
 struct ByteStream {
-    uint64_t unk00;
+    uint64_t BufferA;
     uint64_t unk08;
-    const uint8_t* cursor;
+    const uint8_t* pLoc;
 };
 
 struct Quad {
@@ -63,17 +63,17 @@ struct Quad {
 };
 
 struct Record {
-    uint64_t head;
-    Quad mid;
-    Quad last;
+    uint64_t pSound;
+    Quad uiFlags;
+    Quad fChance;
 };
 
 static inline void ReadQuad(Quad* dst, ByteStream* stream)
 {
-    dst->b0 = *stream->cursor++;
-    dst->b1 = *stream->cursor++;
-    dst->b2 = *stream->cursor++;
-    dst->b3 = *stream->cursor++;
+    dst->b0 = *stream->pLoc++;
+    dst->b1 = *stream->pLoc++;
+    dst->b2 = *stream->pLoc++;
+    dst->b3 = *stream->pLoc++;
 }
 
 void TESRegionSound_LoadFrom(Record* out, ByteStream* stream)
@@ -84,9 +84,9 @@ void TESRegionSound_LoadFrom(Record* out, ByteStream* stream)
     } head;
     head.value = 0;
     ReadQuad(&head.quad, stream);
-    ReadQuad(&out->mid, stream);
-    ReadQuad(&out->last, stream);
-    out->head = head.value;
+    ReadQuad(&out->uiFlags, stream);
+    ReadQuad(&out->fChance, stream);
+    out->pSound = head.value;
 }
 
 // @f4 0x14028f820  shared/regions/TESRegionDataSound.cpp:53
@@ -237,7 +237,7 @@ class TESRegionDataSound : public TESRegionData {
 public:
     void InitItem(TESForm* region);
 
-    BGSMusicType* music;            // 10 (form ID until resolved)
+    BGSMusicType* pMusicType;            // 10 (form ID until resolved)
     TESRegionDataSoundList sounds;  // 18
 };
 
@@ -257,7 +257,7 @@ inline void ResolveFormID(T*& form, TESForm* owner)
 // src: reasoned name (vtable slot 2 of TESRegionData: resolves the form IDs loaded from the region's file)
 void TESRegionDataSound::InitItem(TESForm* apRegion)
 {
-    ResolveFormID(music, apRegion);
+    ResolveFormID(pMusicType, apRegion);
     BSTArray_ConditionalRemove_TESRegionSound(&sounds, TESRegionDataSoundInitFunctor(apRegion), false);
 }
 }   // namespace ns_TESRegionDataSound_Initialize
@@ -430,7 +430,7 @@ void* BGSAudio_GetSoundDescriptor_uint(uint32_t formId);
 union FormRef
 {
     uint32_t id;
-    void* form;
+    void* pSound;
 };
 
 int TESRegionDataSound_lambda_17495aca_operator_call(TESForm** owner, FormRef** slot, bool* failed)
@@ -443,8 +443,8 @@ int TESRegionDataSound_lambda_17495aca_operator_call(TESForm** owner, FormRef** 
     if (id && form)
     {
         TESForm::AddCompileIndex(id, form->GetFile(-1));
-        ref->form = BGSAudio_GetSoundDescriptor_uint(id);
-        if (!ref->form)
+        ref->pSound = BGSAudio_GetSoundDescriptor_uint(id);
+        if (!ref->pSound)
             *f = true;
     }
     return 1;
@@ -457,7 +457,7 @@ extern "C" void __fastcall TESForm_AddCompileIndex(uint32_t* outId, void* res);
 extern "C" void* __fastcall BGSAudio_GetSoundDescriptor_uint(uint32_t id);
 
 union Elem { uint32_t id; void* ptr; };
-struct Ctx { void* obj; };
+struct Ctx { void* apRegion; };
 
 struct Array : public BSTArrayHeapAllocator, public BSTArrayBase {
     Elem** Data() const { return static_cast<Elem**>(data); }
@@ -513,7 +513,7 @@ void Array::ForEachRemovable(Ctx* aFunctor, bool abRemoveFast) {
     int result = 1;
     while (it != EndIter(this).ptr && result == 1) {
         Elem* entry = *it;
-        void* obj = aFunctor->obj;
+        void* obj = aFunctor->apRegion;
         uint32_t formId = 0;
         formId = entry->id;
         bool removeItem = false;
@@ -779,18 +779,18 @@ void BSTArray_TESRegionSound_BSTArrayHeapAllocator_Remove(void* storage, uint32_
 
 // @f4 0x1402906e0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveAt {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_TESRegionSound_ptr {
+    BSTArrayIterator_TESRegionSound_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_TESRegionSound_ptr(const BSTArrayIterator_TESRegionSound_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_TESRegionSound_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveAt(Iterator pos);
+    BSTArrayIterator_TESRegionSound_ptr BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_TESRegionSound_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_TESRegionSound_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     void Clear()
@@ -814,38 +814,38 @@ struct PointerArray {
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
+BSTArrayIterator_TESRegionSound_ptr PointerArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_TESRegionSound_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     RemoveAt(index);
     if (base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_TESRegionSound_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_TESRegionSound_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x140290780  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator {
-struct Iterator {
-    Iterator(void** p) : ptr(p) {}
-    Iterator(const Iterator& other) : ptr(other.ptr) {}
-    ~Iterator() {}
+struct BSTArrayIterator_TESRegionSound_ptr {
+    BSTArrayIterator_TESRegionSound_ptr(void** p) : pCurrent(p) {}
+    BSTArrayIterator_TESRegionSound_ptr(const BSTArrayIterator_TESRegionSound_ptr& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayIterator_TESRegionSound_ptr() {}
 
-    void** ptr;
+    void** pCurrent;
 };
 
 struct PointerArray {
-    Iterator BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator pos);
+    BSTArrayIterator_TESRegionSound_ptr BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_TESRegionSound_ptr pos);
 
-    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    uint32_t IndexOf(BSTArrayIterator_TESRegionSound_ptr it) { return (uint32_t)(it.pCurrent - Data()); }
     void** Data() { return static_cast<void**>(allocator.data); }
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-Iterator PointerArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
+BSTArrayIterator_TESRegionSound_ptr PointerArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_TESRegionSound_ptr aWhere)
 {
     uint32_t index = IndexOf(aWhere);
     uint32_t count = base.size - index - 1;
@@ -855,9 +855,9 @@ Iterator PointerArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_
     }
     base.MoveItems(allocator.data, index, base.size - moved, moved, sizeof(void*));
     if (--base.size == 0) {
-        return Iterator(0);
+        return BSTArrayIterator_TESRegionSound_ptr(0);
     }
-    return Iterator(Data() + index);
+    return BSTArrayIterator_TESRegionSound_ptr(Data() + index);
 }
 }   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 

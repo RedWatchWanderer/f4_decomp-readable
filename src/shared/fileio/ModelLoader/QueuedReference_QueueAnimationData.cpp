@@ -133,15 +133,15 @@ template <> class BSTSmartPointer<BShkbHkxDB::QueuedHandles, BSTSmartPointerGame
 
 template <class T> class BSAutoQueuedResourceCollection {
   public:
-    T *handles;
-    QueuedFile *parent;
-    unsigned priority;
+    T *spCollection;
+    QueuedFile *pParent;
+    unsigned ePriority;
     BSAutoQueuedResourceCollection(QueuedFile *task, unsigned p)
-        : handles(0), parent(task), priority(p) {}
+        : spCollection(0), pParent(task), ePriority(p) {}
     virtual ~BSAutoQueuedResourceCollection() {
-        if (handles) {
-            handles->QueueMe();
-            T *task = handles;
+        if (spCollection) {
+            spCollection->QueueMe();
+            T *task = spCollection;
             if (task) {
                 long count = _InterlockedDecrement(&task->refCount);
                 if (!count)
@@ -151,18 +151,18 @@ template <class T> class BSAutoQueuedResourceCollection {
     }
     const BSTSmartPointer<T, BSTSmartPointerGamebryoRefCount> &operator->();
     T *Get() {
-        if (!handles) {
-            T *created = new T(static_cast<IO_TASK_PRIORITY>(priority), parent);
-            if (created != handles) {
-                T *old = handles;
+        if (!spCollection) {
+            T *created = new T(static_cast<IO_TASK_PRIORITY>(ePriority), pParent);
+            if (created != spCollection) {
+                T *old = spCollection;
                 if (created)
                     _InterlockedIncrement(&created->refCount);
-                handles = created;
+                spCollection = created;
                 if (old && !_InterlockedDecrement(&old->refCount))
                     delete old;
             }
         }
-        return handles;
+        return spCollection;
     }
 };
 

@@ -104,42 +104,42 @@ struct ScopedReadLock {
     }
 };
 
-struct Sub20 {
-    uint32_t d0;
+struct ViewCasterData {
+    uint32_t hActivatePickRef;
     uint8_t unk04[0xc];
-    uint64_t q10;
-    uint64_t q18;
+    uint64_t pAVObject;
+    uint64_t pShapeCastAVObject;
 };
 
-struct OutData {
-    NiPoint3 pt;
-    uint32_t d0c;
-    uint64_t q10;
-    uint64_t q18;
+struct GrabObjectData {
+    NiPoint3 PickContactPoint;
+    uint32_t hActivatePickRef;
+    uint64_t pAVObject;
+    uint64_t pShapeCastAVObject;
 };
 
-struct Obj09de020 {
+struct ViewCasterBase {
     uint8_t unk00[0x50];
     NiPoint3 pt50;
-    bool has5c;
+    bool PickContactPoint_hasValue;
     uint8_t unk5d[3];
-    BSReadWriteLock lock60;
+    BSReadWriteLock ViewCasterLock;
 };
 
 extern NiPoint3 NiPoint3_ZERO;
-extern Sub20* ViewCasterBase_GetViewCasterDataRef(Obj09de020* self);
+extern ViewCasterData* ViewCasterBase_GetViewCasterDataRef(ViewCasterBase* self);
 
 // src: PC_PDB_2019 0x1409de020
-void LocalFn(Obj09de020* self, OutData* arOutData) {
-    ScopedReadLock guard(&self->lock60);
-    Sub20* p = ViewCasterBase_GetViewCasterDataRef(self);
-    const NiPoint3& src = self->has5c ? self->pt50 : NiPoint3_ZERO;
-    arOutData->pt.x = src.x;
-    arOutData->pt.y = src.y;
-    arOutData->pt.z = src.z;
-    arOutData->d0c = p->d0;
-    arOutData->q10 = p->q10;
-    arOutData->q18 = p->q18;
+void LocalFn(ViewCasterBase* self, GrabObjectData* arOutData) {
+    ScopedReadLock guard(&self->ViewCasterLock);
+    ViewCasterData* p = ViewCasterBase_GetViewCasterDataRef(self);
+    const NiPoint3& src = self->PickContactPoint_hasValue ? self->pt50 : NiPoint3_ZERO;
+    arOutData->PickContactPoint.x = src.x;
+    arOutData->PickContactPoint.y = src.y;
+    arOutData->PickContactPoint.z = src.z;
+    arOutData->hActivatePickRef = p->hActivatePickRef;
+    arOutData->pAVObject = p->pAVObject;
+    arOutData->pShapeCastAVObject = p->pShapeCastAVObject;
 }
 }   // namespace ns_ViewCasterBase_GetGrabObjectData
 
@@ -209,7 +209,7 @@ class BSReadWriteLock
 public:
     BSReadWriteLock();
     uint32_t uiWriterThread;
-    volatile uint32_t uiLockState;
+    volatile uint32_t uiLock;
 };
 
 template<class T> struct BSTOptional
@@ -299,9 +299,9 @@ struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();v
 
 extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned n):old(etMemContextS){etMemContextS=n;}~Tag(){etMemContextS=old;}};
 struct EventSource{void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(void*);};struct Manager{unsigned long long unk00,unk08;EventSource source;};extern Manager* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;extern void* BSTSingletonSDMBase_pinstanceS_ViewCaster;extern void* BSTValueEventSource_ViewCasterUpdateEvent_vftable[];extern void* BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable[];
-struct ViewCaster{void** vtable;unsigned long long unk08,unk10,unk18,unk20,unk28,unk30;bool pending;unsigned char unk39;unsigned short unk3a;unsigned unk3c;bool active;unsigned char unk41;unsigned short unk42;unsigned unk44;unsigned long long unk48,unk50;unsigned unk58;bool registered;unsigned char unk5d;unsigned short unk5e;unsigned long long unk60,unk68;hkReferencedObject* shape;void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue();void ViewCaster_dtor();};
+struct ViewCaster{void** vtable;unsigned long long unk08,unk10,unk18,unk20,unk28,unk30;bool pending;unsigned char unk39;unsigned short unk3a;unsigned unk3c;bool ViewCasterEvent_OptionalValue_hasValue;unsigned char unk41;unsigned short unk42;unsigned unk44;unsigned long long ViewCasterEvent_DataLock,unk50;unsigned unk58;bool PickContactPoint_hasValue;unsigned char unk5d;unsigned short unk5e;unsigned long long ViewCasterLock,unk68;hkReferencedObject* spCastShape;void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue();void ViewCaster_dtor();};
 // src: PC_PDB_2019 0x1409de300
-void ViewCaster::ViewCaster_dtor(){{Tag tag(0x32);if(shape)shape->Drop();shape=0;}if(shape)shape->Drop();shape=0;BSTSingletonSDMBase_pinstanceS_ViewCaster=0;if(registered)registered=false;vtable=BSTValueEventSource_ViewCasterUpdateEvent_vftable;if(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent)BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent->source.BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(this);BSTValueEventSource_ViewCasterUpdateEvent_ClearValue();if(active){if(pending)pending=false;active=false;}vtable=BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable;}
+void ViewCaster::ViewCaster_dtor(){{Tag tag(0x32);if(spCastShape)spCastShape->Drop();spCastShape=0;}if(spCastShape)spCastShape->Drop();spCastShape=0;BSTSingletonSDMBase_pinstanceS_ViewCaster=0;if(PickContactPoint_hasValue)PickContactPoint_hasValue=false;vtable=BSTValueEventSource_ViewCasterUpdateEvent_vftable;if(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent)BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent->source.BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(this);BSTValueEventSource_ViewCasterUpdateEvent_ClearValue();if(ViewCasterEvent_OptionalValue_hasValue){if(pending)pending=false;ViewCasterEvent_OptionalValue_hasValue=false;}vtable=BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable;}
 }   // namespace ns_ViewCaster_dtor
 
 // @f4 0x1409e3310  bscore/BSTGlobalEvent.h:112
@@ -524,7 +524,7 @@ public:
     ViewCasterData value;   // +0x08
     bool hasValue;                    // +0x40
     uint8_t pad41[7];
-    BSSpinLock lock;                  // +0x48
+    BSSpinLock DataLock;                  // +0x48
 };
 
 // src: PC_PDB_2019 0x1409e3e80
@@ -532,7 +532,7 @@ public:
 template <>
 void BSTValueEventSource<ViewCasterUpdateEvent>::BroadcastEvent()
 {
-    BSAutoLock<BSSpinLock> guard(lock);
+    BSAutoLock<BSSpinLock> guard(DataLock);
     if (hasValue) {
         GetEventSource()->Notify(ViewCasterUpdateEvent(value));
     } else {
@@ -664,9 +664,9 @@ struct hknpShapeQueryInfo
         : m_body(0), m_rootShape(0), m_shapeToWorld(0)
     {
         m_parentShape = 0;
-        m_shapeAabb = 0;
+        m_shapeKeyMask = 0;
         m_shapeIsScaled = 0;
-        m_shapeScaleIsNonUniform = 0;
+        m_shapeScaleMode = 0;
         m_shapeConvexRadius = 0.0f;
         m_shapeScale.setAll(1.0f);
         m_shapeScaleOffset.setZero();
@@ -677,10 +677,10 @@ struct hknpShapeQueryInfo
     const hknpShape* m_parentShape;         // 10
     hknpShapeKeyPath m_shapeKeyPath;        // 18
     const hkTransformf* m_shapeToWorld;     // 20
-    const hknpShapeKeyMask* m_shapeAabb;                // 28
+    const hknpShapeKeyMask* m_shapeKeyMask;                // 28
     float m_shapeConvexRadius;              // 30
     hkUint32 m_shapeIsScaled;               // 34
-    hkUint32 m_shapeScaleIsNonUniform;      // 38
+    hkUint32 m_shapeScaleMode;      // 38
     hkVector4f m_shapeScale;                // 40
     hkVector4f m_shapeScaleOffset;          // 50
 };

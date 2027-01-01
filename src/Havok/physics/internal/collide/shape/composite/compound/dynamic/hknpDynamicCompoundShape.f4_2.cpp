@@ -30,7 +30,7 @@ class hkFreeListArray
 {
 public:
     hkArray<T> m_elements;
-    hkInt32 uiUnknown10;  // meaning unknown
+    hkInt32 m_firstFree;  // meaning unknown
 };
 
 
@@ -97,7 +97,7 @@ struct hknpDynamicCompoundShapeTree : public hkcdDynamicTree::Tree<hkcdDynamicTr
 
 struct hknpDynamicCompoundShapeData : public hkReferencedObject
 {
-    hknpDynamicCompoundShapeTree uiUnknown10;  // meaning unknown
+    hknpDynamicCompoundShapeTree m_aabbTree;  // meaning unknown
 };
 
 class hknpDynamicCompoundShape : public hknpCompoundShape
@@ -110,7 +110,7 @@ public:
 // src: PC_PDB_2019 0x1415223a0
 bool hknpDynamicCompoundShape::updateAabb()
 {
-    hknpDynamicCompoundShapeTree& tree = m_boundingVolumeData->uiUnknown10;
+    hknpDynamicCompoundShapeTree& tree = m_boundingVolumeData->m_aabbTree;
     hkAabb aabb;
     aabb.setEmpty();
 

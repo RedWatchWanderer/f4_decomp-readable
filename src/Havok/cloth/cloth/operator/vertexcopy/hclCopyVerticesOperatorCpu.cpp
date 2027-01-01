@@ -53,24 +53,24 @@ void hclBufferUsageTracker_flagVertexWritten(void* dest, uint32_t srcIndex, uint
 
 struct CopyVerticesOperator {
     char reserved0[0x20];
-    uint32_t field20;
-    uint32_t field24;
-    uint32_t vertexCount;
-    uint32_t field2c;
-    uint32_t field30;
-    uint8_t flag34;
+    uint32_t m_inputBufferIdx;
+    uint32_t m_outputBufferIdx;
+    uint32_t m_numberOfVertices;
+    uint32_t m_startVertexIn;
+    uint32_t m_startVertexOut;
+    uint8_t m_copyNormals;
 };
 
 // hclCopyVerticesOperator (virtual slot 7): copy every tracked vertex into
 // the destination, optionally copying back the second attribute set.
 void hclCopyVerticesOperator_getBufferUsage(CopyVerticesOperator* self, void* dest)
 {
-    for (uint32_t i = 0; i < self->vertexCount; i++) {
-        hclBufferUsageTracker_flagVertexRead(dest, self->field20, self->field2c + i, 0);
-        hclBufferUsageTracker_flagVertexWritten(dest, self->field24, self->field30 + i, 0);
-        if (self->flag34 != 0) {
-            hclBufferUsageTracker_flagVertexRead(dest, self->field20, self->field2c + i, 1);
-            hclBufferUsageTracker_flagVertexWritten(dest, self->field24, self->field30 + i, 1);
+    for (uint32_t i = 0; i < self->m_numberOfVertices; i++) {
+        hclBufferUsageTracker_flagVertexRead(dest, self->m_inputBufferIdx, self->m_startVertexIn + i, 0);
+        hclBufferUsageTracker_flagVertexWritten(dest, self->m_outputBufferIdx, self->m_startVertexOut + i, 0);
+        if (self->m_copyNormals != 0) {
+            hclBufferUsageTracker_flagVertexRead(dest, self->m_inputBufferIdx, self->m_startVertexIn + i, 1);
+            hclBufferUsageTracker_flagVertexWritten(dest, self->m_outputBufferIdx, self->m_startVertexOut + i, 1);
         }
     }
 }
@@ -88,22 +88,22 @@ namespace ns_hclCopyVerticesOperator_execute_simd_P {
 struct hclVectorBuffer
 {
     char* m_bufferStart;
-    hkUint32 m_numVertices;
+    hkUint32 m_numElements;
     hkUint8 m_stride;
     hkUint8 m_formatMetadata[3];
-    hkUint32 m_accessFlags;
+    hkUint32 m_flags;
 };
 
 class hclBuffer : public hkReferencedObject
 {
 public:
     hclVectorBuffer m_positions;
-    hkUint8 m_triangleData[0x10];
+    hkUint8 m_triangles[0x10];
     hclVectorBuffer m_normals;
     hclVectorBuffer m_tangents;
-    hclVectorBuffer m_bitangents;
-    hkMatrix4f m_bufferToWorld;
-    hkMatrix4f m_worldToBuffer;
+    hclVectorBuffer m_biTangents;
+    hkMatrix4f m_worldFromMesh;
+    hkMatrix4f m_meshFromWorld;
 };
 
 
@@ -130,7 +130,7 @@ hkResult hclCopyVerticesOperator::_execute_simd_P(const hclBuffer& meshIn, const
     char* outputVertex = meshOut.m_positions.m_bufferStart + m_startVertexOut * outputStride;
     const int numVertices = static_cast<int>(m_numberOfVertices);
     hkMatrix4f transform;
-    transform.setMulAffine(meshOut.m_worldToBuffer, meshIn.m_bufferToWorld);
+    transform.setMulAffine(meshOut.m_meshFromWorld, meshIn.m_worldFromMesh);
     for (int vertex = 0; vertex < numVertices; ++vertex)
     {
         hkVector4f position = *reinterpret_cast<const hkVector4f*>(inputVertex);
@@ -255,8 +255,8 @@ namespace ns_hclCopyVerticesOperator_execute_float_P {
 // src: reasoned from the position buffer layout
 struct hclVectorBuffer
 {
-    unsigned char* m_data;
-    hkUint32 m_numVectors;
+    unsigned char* m_bufferStart;
+    hkUint32 m_numElements;
     hkUint8 m_stride;
     unsigned char* m_shadowData;
 };
@@ -300,8 +300,8 @@ protected:
 // src: PC_PDB_2019 0x141e277f0
 hkResult hclCopyVerticesOperator::_execute_float_P(const hclBuffer& meshIn, const hclBuffer& meshOut) const
 {
-    const unsigned char* input = meshIn.m_positions.m_data;
-    unsigned char* output = meshOut.m_positions.m_data;
+    const unsigned char* input = meshIn.m_positions.m_bufferStart;
+    unsigned char* output = meshOut.m_positions.m_bufferStart;
     const hkUint8 inputStride = meshIn.m_positions.m_stride;
     const hkUint8 outputStride = meshOut.m_positions.m_stride;
     input += m_startVertexIn * inputStride;
@@ -426,34 +426,34 @@ hkResult hclCopyVerticesOperator::_execute_float_PN(const hclBuffer& meshIn, con
 struct PositionTransformJob {
     void TransformPositions();
 
-    int32_t sourceStride;      // 00
-    const char* source;        // 08
+    int32_t m_inputPosStride;      // 00
+    const char* m_inputPosBuf;        // 08
     char unknown[0x20 - 0x10];
-    int32_t destStride;        // 20
-    char* dest;                // 28
+    int32_t m_outputPosStride;        // 20
+    char* m_outputPosBuf;                // 28
     char unknown2[0x40 - 0x30];
-    int32_t count;             // 40
-    __m128 column0;            // 50
-    __m128 column1;            // 60
-    __m128 column2;            // 70
-    __m128 translation;        // 80
+    int32_t m_numberOfVertices;             // 40
+    __m128 m_outputFromInput_m_col0;            // 50
+    __m128 m_outputFromInput_m_col1;            // 60
+    __m128 m_outputFromInput_m_col2;            // 70
+    __m128 m_outputFromInput_m_col3;        // 80
 };
 
 // src: reasoned name. Transforms count positions from the source buffer by the affine matrix and writes them to the
 // destination buffer, both walked with their own byte strides.
 void PositionTransformJob::TransformPositions()
 {
-    int n = count;
-    const char* src = source;
-    char* dst = dest;
+    int n = m_numberOfVertices;
+    const char* src = m_inputPosBuf;
+    char* dst = m_outputPosBuf;
     if (n <= 0)
         return;
-    const __m128 c0 = column0;
-    const __m128 t = translation;
-    const __m128 c1 = column1;
-    const int64_t dstStride = destStride;
-    const int64_t srcStride = sourceStride;
-    const __m128 c2 = column2;
+    const __m128 c0 = m_outputFromInput_m_col0;
+    const __m128 t = m_outputFromInput_m_col3;
+    const __m128 c1 = m_outputFromInput_m_col1;
+    const int64_t dstStride = m_outputPosStride;
+    const int64_t srcStride = m_inputPosStride;
+    const __m128 c2 = m_outputFromInput_m_col2;
     for (int i = 0; i < n; ++i) {
         __m128 v = *(const __m128*)src;
         src += srcStride;

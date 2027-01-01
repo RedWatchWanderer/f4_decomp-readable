@@ -96,7 +96,7 @@ class ActorValueInfo
 {
 public:
     uint8_t unk000[0x170];
-    int eType;
+    int eAVType;
 };
 
 namespace BGSBodyPartDefs
@@ -133,7 +133,7 @@ public:
     uint8_t unk00[0x40];
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAggressor;
     uint8_t unk44[0x58 - 0x44];
-    BGSObjectInstance weapon;
+    BGSObjectInstance Weapon;
     uint8_t unk68[0x9c - 0x68];
     float fTargetedLimbDamage;
 };
@@ -203,10 +203,10 @@ namespace
 {
 struct DamageEquippedLimbClosure
 {
-    BGSBodyPart** ppHumanBodyPart;
-    Actor* pHitActor;
-    const HitData* pHitData;
-    BGSBodyPart* pExternalBodyPart;
+    BGSBodyPart** phumanBodyPart;
+    Actor* arHitActor;
+    const HitData* arHitData;
+    BGSBodyPart* arExternalBodyPart;
 };
 }
 
@@ -229,11 +229,11 @@ void DamageExternalLimb(Actor& arHitActor, const HitData& arHitData, BGSBodyPart
     }
 
     ActorValueInfo* pActorValue = arExternalBodyPart.pActorValue;
-    if (pActorValue && pActorValue->eType == 5)
+    if (pActorValue && pActorValue->eAVType == 5)
     {
         BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > haggressor = arHitData.hAggressor;
         flimbDamage = arHitData.fTargetedLimbDamage;
-        const BGSObjectInstance& rweapon = arHitData.weapon;
+        const BGSObjectInstance& rweapon = arHitData.Weapon;
         NiPointer<Actor> spaggressor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(haggressor, spaggressor);
         Actor* paggressor = spaggressor;

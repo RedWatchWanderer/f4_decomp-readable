@@ -110,16 +110,16 @@ public:
     PathingRequestHide(const PathingRequestHide& other);
     virtual void GetType();
 
-    BSPathingLocation location;     // 0x140
-    uint32_t extra;                             // 0x170
+    BSPathingLocation ThreatLocation;     // 0x140
+    uint32_t fMinHideDistance;                             // 0x170
 };
 
 PathingRequestHide::PathingRequestHide(const PathingRequestHide& aRequest)
     : PathingRequestBase_PathingRequest_ctor_2(aRequest)
 {
-    BSPathingLocation_operator_assign(&location, aRequest.location);
-    uint32_t* p = &extra;
-    *p = aRequest.extra;
+    BSPathingLocation_operator_assign(&ThreatLocation, aRequest.ThreatLocation);
+    uint32_t* p = &fMinHideDistance;
+    *p = aRequest.fMinHideDistance;
     flags |= 2;
 }
 }   // namespace ns_PathingRequestHide_ctor_2
@@ -147,7 +147,7 @@ struct Arg1;
 struct PathingRequestHide
 {
 	char pad00[0x140];
-	BSPathingLocation k140;
+	BSPathingLocation ThreatLocation;
 	unsigned int fMinHideDistance;
 };
 
@@ -169,7 +169,7 @@ void BSPathingLocation_operator_assign(void*, void*);
 void PathingRequestHide_CopyTo(PathingRequestHide* apThis, Arg1* apDest)
 {
 	BSPathingRequest_CopyTo();
-	BSPathingLocation_operator_assign(&apDest->k140, &apThis->k140);
+	BSPathingLocation_operator_assign(&apDest->k140, &apThis->ThreatLocation);
 	unsigned int u1702 = apThis->fMinHideDistance;
 	apDest->u170 = u1702;
 }
@@ -370,7 +370,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingReque
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -397,7 +397,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestHide(Factory*
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestHide;
@@ -623,13 +623,13 @@ extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigne
 class BSNavmeshInfo;
 class BSPathingCell;
 struct BSPathingLocation {
-    float location[3];
-    const BSNavmeshInfo* navMesh;
-    void* cell;
-    BSPathingCell* worldSpace;
-    unsigned short triangle;
-    unsigned char flags, state;
-    void SetUnused() { flags |= 2; }
+    float Location[3];
+    const BSNavmeshInfo* pNavMesh;
+    void* pNavMeshes;
+    BSPathingCell* spCell;
+    unsigned short usTriangle;
+    unsigned char uiFlags, uiClientData;
+    void SetUnused() { uiFlags |= 2; }
 };
 
 class __declspec(novtable) BSPathingRequest {

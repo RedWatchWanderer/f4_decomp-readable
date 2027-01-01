@@ -74,14 +74,14 @@ class BGSObjectInstance {
 public:
     BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
     ~BGSObjectInstance() {
-        TBO_InstanceData* pData = pInstanceData;
+        TBO_InstanceData* pData = spInstanceData;
         if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0) {
             delete pData;
         }
     }
 
     TESForm* pObject;
-    TBO_InstanceData* pInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 
 
@@ -123,11 +123,11 @@ public:
     void Free() {
         if (GetData()) {
             Deallocate();
-            uiSize = 0;
+            iSize = 0;
         }
     }
 
-    uint32_t uiSize;
+    uint32_t iSize;
 };
 
 struct PickRefUpdateEvent {

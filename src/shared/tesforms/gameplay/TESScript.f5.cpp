@@ -14,19 +14,19 @@ struct ScriptVariable;
 
 // src: PC_PDB_2019 (SCRIPT_REFERENCED_OBJECT: editor ID string at +0x0, form at +0x10, variable ID at +0x18)
 struct SCRIPT_REFERENCED_OBJECT {
-    char* pEditorID;
-    unsigned short usLength;
-    unsigned short usMaxLength;
+    char* cEditorID_pString;
+    unsigned short cEditorID_sLen;
+    unsigned short cEditorID_sMaxLen;
     TESForm* pForm;
     unsigned int uiVariableID;
 };
 
 // src: PC_PDB_2019 (SCRIPT_HEADER, 0x14 bytes)
 struct SCRIPT_HEADER {
-    unsigned int uiVarCount;
-    unsigned int uiRefObjectCount;
-    unsigned int uiDataSize;
-    unsigned int uiLastID;
+    unsigned int variableCount;
+    unsigned int refObjectCount;
+    unsigned int dataSize;
+    unsigned int m_uiLastID;
     bool bIsQuestScript;
     bool bIsMagicEffectScript;
     bool bIsCompiled;
@@ -137,13 +137,13 @@ void Script::InitItem(TESForm* apOwner)
                     iter->m_item = 0;
                 }
             }
-            m_header.uiDataSize = 0;
+            m_header.dataSize = 0;
         }
         ++num;
     }
 
-    if (num != m_header.uiRefObjectCount && m_header.uiDataSize != 0)
-        m_header.uiDataSize = 0;
+    if (num != m_header.refObjectCount && m_header.dataSize != 0)
+        m_header.dataSize = 0;
 
     if (m_header.bIsQuestScript) {
         float fDelay = fQuestScriptDelayTime_uValue_str;

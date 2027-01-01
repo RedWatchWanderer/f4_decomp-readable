@@ -44,7 +44,7 @@ namespace ns_BGSProcedureCompanionUtils_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -56,11 +56,11 @@ bool BGSProcedureCompanionUtils_lambda_4b841932_operator_call(void* context, Ent
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -87,22 +87,22 @@ NearestRecord* CompanionWarpUtil_ctor(NearestRecord* record)
 // @f4 0x140837540  game/ai/BGSProcedureCompanionUtils.cpp:109
 // src: reasoned name. A float and four 16-bit fields.
 struct FloatAndWords {
-    float value;     // 00
-    uint16_t w4;     // 04
-    uint16_t w6;     // 06
-    uint16_t w8;     // 08
-    uint16_t wA;     // 0A
+    float PathToStraightLineFailRatio;     // 00
+    uint16_t FailCount;     // 04
+    uint16_t FailThreshold;     // 06
+    uint16_t FramesToSkip;     // 08
+    uint16_t FramesToWaitAfterWarp;     // 0A
 };
 
 // src: reasoned name. Sets the value and two words; with the flag also copies the last word into +8 and clears +4.
 void CompanionWarpUtil_Initialize(FloatAndWords* fields, uint16_t aFailCountThreshold, float aPathToStraightLineRatio, uint16_t aFramesToWaitAfterWarp, bool aClearCount)
 {
-    fields->value = aPathToStraightLineRatio;
-    fields->w6 = aFailCountThreshold;
-    fields->wA = aFramesToWaitAfterWarp;
+    fields->PathToStraightLineFailRatio = aPathToStraightLineRatio;
+    fields->FailThreshold = aFailCountThreshold;
+    fields->FramesToWaitAfterWarp = aFramesToWaitAfterWarp;
     if (aClearCount) {
-        fields->w8 = aFramesToWaitAfterWarp;
-        fields->w4 = 0;
+        fields->FramesToSkip = aFramesToWaitAfterWarp;
+        fields->FailCount = 0;
     }
 }
 
@@ -110,33 +110,33 @@ void CompanionWarpUtil_Initialize(FloatAndWords* fields, uint16_t aFailCountThre
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x4];
-    uint16_t used;  // 4
+    uint16_t FailCount;  // 4
     char unk6[0x2];
-    uint16_t current;  // 8
-    uint16_t initial;  // a
+    uint16_t FramesToSkip;  // 8
+    uint16_t FramesToWaitAfterWarp;  // a
 };
 
 // src: reasoned name. Clears the used count and resets the current value to the initial one.
 void CompanionWarpUtil_ClearFailCount(Record* record)
 {
-    record->used = 0;
-    record->current = record->initial;
+    record->FailCount = 0;
+    record->FramesToSkip = record->FramesToWaitAfterWarp;
 }
 
 // @f4 0x140837590  game/ai/BGSProcedureCompanionUtils.cpp:126
 // src: reasoned name. A 16-bit use count at +8.
 struct HalfWordCounter {
     char unk00[8];
-    uint16_t count;  // 08
+    uint16_t FramesToSkip;  // 08
 };
 
 // src: reasoned name. Whether the count was already zero; otherwise takes one off it.
 bool CompanionWarpUtil_UpdateTrackerAndCheckIfReadyToRun(HalfWordCounter* counter)
 {
-    uint16_t count = counter->count;
+    uint16_t count = counter->FramesToSkip;
     bool retValue = count == 0;
     if (count) {
-        counter->count = count - 1;
+        counter->FramesToSkip = count - 1;
     }
     return retValue;
 }
@@ -417,18 +417,18 @@ bool CompanionWarpUtil::CheckSphereOutOfLos(const NiPoint3A& arPoint, float aRad
 
 // @f4 0x140838ac0  game/ai/BGSProcedureCompanionUtils.cpp:80
 namespace ns_MakeRearOffsetVector {
-struct Object
+struct NiPoint3A
 {
-    float m0;
-    float m4;
-    float m8;
+    float x;
+    float y;
+    float z;
 };
 
 struct StackObj20
 {
-    float m0;
-    float m4;
-    float m8;
+    float x;
+    float y;
+    float z;
 };
 
 extern float NiPoint3_ZERO;
@@ -439,22 +439,22 @@ extern float WorldForwardS_y;
 extern float WorldForwardS_z;
 extern __m128 DirectX_g_XMInfinity;
 
-void ActorUtils_ApplyActorRotation(const StackObj20*, Object*);
+void ActorUtils_ApplyActorRotation(const StackObj20*, NiPoint3A*);
 void* Actor_GetActorRotation(void*, StackObj20*);
 
-void* MakeRearOffsetVector(Object* ret, void* aWarpToTarget, float aDistanceBehind)
+void* MakeRearOffsetVector(NiPoint3A* ret, void* aWarpToTarget, float aDistanceBehind)
 {
     StackObj20 actorRot;
-    actorRot.m0 = NiPoint3_ZERO;
-    (&actorRot.m4)[0] = NiPoint3_ZERO_y;
-    (&actorRot.m8)[0] = NiPoint3_ZERO_z;
+    actorRot.x = NiPoint3_ZERO;
+    (&actorRot.y)[0] = NiPoint3_ZERO_y;
+    (&actorRot.z)[0] = NiPoint3_ZERO_z;
     Actor_GetActorRotation(aWarpToTarget, &actorRot);
-    ret->m0 = WorldForwardS_BGSProcedureCompanionUtils;
-    (&ret->m4)[0] = WorldForwardS_y;
-    ret->m8 = WorldForwardS_z;
+    ret->x = WorldForwardS_BGSProcedureCompanionUtils;
+    (&ret->y)[0] = WorldForwardS_y;
+    ret->z = WorldForwardS_z;
     ActorUtils_ApplyActorRotation(&actorRot, ret);
-    (*(uint32_t*)&ret->m8) = 0;
-    __m128 v = _mm_load_ps(&ret->m0);
+    (*(uint32_t*)&ret->z) = 0;
+    __m128 v = _mm_load_ps(&ret->x);
     __m128 sq = _mm_mul_ps(v, v);
     __m128 sh = _mm_shuffle_ps(sq, sq, 0x99);
     sq = _mm_add_ss(sq, sh);
@@ -467,12 +467,12 @@ void* MakeRearOffsetVector(Object* ret, void* aWarpToTarget, float aDistanceBehi
     __m128 nz1 = _mm_cmpneq_ps(len, zero);
     __m128 nz2 = _mm_cmpneq_ps(DirectX_g_XMInfinity, len);
     __m128 result = _mm_and_ps(_mm_and_ps(inv, nz1), nz2);
-    _mm_store_ps(&ret->m0, result);
+    _mm_store_ps(&ret->x, result);
     float dist = aDistanceBehind > 4e+02f ? aDistanceBehind : 4e+02f;
     dist = -dist;
-    __m128 cur = _mm_load_ps(&ret->m0);
+    __m128 cur = _mm_load_ps(&ret->x);
     __m128 factor = _mm_set1_ps(dist);
-    _mm_store_ps(&ret->m0, _mm_mul_ps(cur, factor));
+    _mm_store_ps(&ret->x, _mm_mul_ps(cur, factor));
     return ret;
 }
 }   // namespace ns_MakeRearOffsetVector
@@ -548,7 +548,7 @@ namespace ns_BGSProcedureCompanionUtils_lambda_7c8174b0_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -560,11 +560,11 @@ bool BGSProcedureCompanionUtils_lambda_7c8174b0_operator_call(void* context, Ent
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

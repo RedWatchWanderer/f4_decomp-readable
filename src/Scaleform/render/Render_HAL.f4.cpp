@@ -762,10 +762,10 @@ namespace Scaleform
         class BlendPrimitive : public RefCountVImpl
         {
         public:
-            BlendMode GetBlendMode() const { return Mode; }
+            BlendMode GetBlendMode() const { return BlendModeValue; }
 
             char Pad10[0x40];
-            BlendMode Mode;
+            BlendMode BlendModeValue;
         };
 
         class RenderTarget

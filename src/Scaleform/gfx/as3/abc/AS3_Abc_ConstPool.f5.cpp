@@ -71,7 +71,7 @@ namespace Scaleform
                     bool IsPublic() const { return (Kind & ~kNamespaceBit4) == kNamespacePublic; }
 
                     NamespaceKind Kind;
-                    StringDataPtr Uri;   // guessed name
+                    StringDataPtr NameURI;   // guessed name
                 };
 
                 class NamespaceSetInfo
@@ -138,7 +138,7 @@ namespace Scaleform
                         StringDataPtr name;
                         name = GetName(cp);
                         const NamespaceInfo& ns = GetNamespace(cp);
-                        if (ns.IsPublic() && ns.Uri.Size == 0)
+                        if (ns.IsPublic() && ns.NameURI.Size == 0)
                             result = name == StringDataPtr("Boolean") || name == StringDataPtr("String");
                     }
                     return result;

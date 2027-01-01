@@ -34,34 +34,34 @@ struct PackageSchedule;
 
 struct PACK_SCHED_DATA
 {
-	unsigned char u0;
-	unsigned char u1;
-	unsigned char u2;
-	unsigned char u3;
-	unsigned char u4;
+	unsigned char eMonth;
+	unsigned char eDayOfWeek;
+	unsigned char cDate;
+	unsigned char cHour;
+	unsigned char cMin;
 	char pad05[0x3];
-	unsigned int u8;
+	unsigned int iDuration;
 };
 
 struct PackageSchedule
 {
-	unsigned char u0;
-	unsigned char u1;
-	unsigned char u2;
-	unsigned char u3;
-	unsigned char u4;
+	unsigned char PSData_eMonth;
+	unsigned char PSData_eDayOfWeek;
+	unsigned char PSData_cDate;
+	unsigned char PSData_cHour;
+	unsigned char PSData_cMin;
 	char pad05[0x3];
-	unsigned int u8;
+	unsigned int PSData_iDuration;
 };
 
 PackageSchedule* PackageSchedule_ctor_PACK_SCHED_DATA(PackageSchedule* apThis, PACK_SCHED_DATA* apPSData)
 {
-	apThis->u0 = (unsigned char)apPSData->u0;
-	apThis->u1 = (unsigned char)apPSData->u1;
-	apThis->u2 = (unsigned char)apPSData->u2;
-	apThis->u3 = (unsigned char)apPSData->u3;
-	apThis->u4 = (unsigned char)apPSData->u4;
-	apThis->u8 = apPSData->u8;
+	apThis->PSData_eMonth = (unsigned char)apPSData->eMonth;
+	apThis->PSData_eDayOfWeek = (unsigned char)apPSData->eDayOfWeek;
+	apThis->PSData_cDate = (unsigned char)apPSData->cDate;
+	apThis->PSData_cHour = (unsigned char)apPSData->cHour;
+	apThis->PSData_cMin = (unsigned char)apPSData->cMin;
+	apThis->PSData_iDuration = apPSData->iDuration;
 	return apThis;
 }
 }   // namespace ns_PackageSchedule_ctor_PACK_SCHED_DATA
@@ -76,14 +76,14 @@ void PackageSchedule_dtor()
 
 struct PackageSchedule_GetPackageStartTime_Struct {
     uint8_t unk00[0x03];
-    int8_t unk03;
-    int8_t unk04;
+    int8_t PSData_cHour;
+    int8_t PSData_cMin;
 };
 
 float PackageSchedule_GetPackageStartTime(PackageSchedule_GetPackageStartTime_Struct* self)
 {
-    float a = (float)self->unk04 * 0.016666668f;
-    float b = (float)self->unk03;
+    float a = (float)self->PSData_cMin * 0.016666668f;
+    float b = (float)self->PSData_cHour;
     return a + b;
 }
 
@@ -109,30 +109,30 @@ void PackageSchedule_Copy(PackageSchedule* self, PackageSchedule* apCopy)
 // @f4 0x140728f70  shared/ai/PackageSchedule.cpp:143
 struct Entry
 {
-    uint8_t unknown000;
-    uint8_t unknown001;
-    uint8_t unknown002;
-    uint8_t unknown003;
-    uint8_t unknown004;
+    uint8_t PSData_eMonth;
+    uint8_t PSData_eDayOfWeek;
+    uint8_t PSData_cDate;
+    uint8_t PSData_cHour;
+    uint8_t PSData_cMin;
     uint8_t unknown005[3];
-    uint32_t unknown008;
+    uint32_t PSData_iDuration;
 };
 
 uint8_t PackageSchedule_Compare(Entry* first, Entry* apCompare)
 {
     if (apCompare == nullptr)
         return 1;
-    if (first->unknown001 != apCompare->unknown001)
+    if (first->PSData_eDayOfWeek != apCompare->PSData_eDayOfWeek)
         return 1;
-    if (first->unknown000 != apCompare->unknown000)
+    if (first->PSData_eMonth != apCompare->PSData_eMonth)
         return 1;
-    if (first->unknown002 != apCompare->unknown002)
+    if (first->PSData_cDate != apCompare->PSData_cDate)
         return 1;
-    if (first->unknown003 != apCompare->unknown003)
+    if (first->PSData_cHour != apCompare->PSData_cHour)
         return 1;
-    if (first->unknown004 != apCompare->unknown004)
+    if (first->PSData_cMin != apCompare->PSData_cMin)
         return 1;
-    return first->unknown008 != apCompare->unknown008;
+    return first->PSData_iDuration != apCompare->PSData_iDuration;
 }
 
 // @f4 0x140728fc0  shared/ai/PackageSchedule.cpp:181
@@ -164,11 +164,11 @@ uint64_t PackageSchedule_GetMonthName(PackageSchedule* self)
 // @f4 0x140729020  shared/ai/PackageSchedule.h:134
 struct UnkObject {
     uint32_t unk00;
-    uint8_t unk04;
+    uint8_t PSData_cMin;
 };
 
 unsigned int PackageSchedule_QStartMins(UnkObject* self) {
-    return self->unk04;
+    return self->PSData_cMin;
 }
 
 // @f4 0x140729030  shared/ai/PackageSchedule.h:146
@@ -214,11 +214,11 @@ void PackageSchedule_SetStartMins(PackageSchedule* object, unsigned char acMin)
 // @f4 0x140729080  shared/ai/PackageSchedule.h:109
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
-    bool flag;
+    bool PSData_eMonth;
 };
 
 // Stores the incoming flag into the object's leading byte.
 void PackageSchedule_SetStartMonth(Owner* self, bool aeMonth)
 {
-    self->flag = aeMonth;
+    self->PSData_eMonth = aeMonth;
 }

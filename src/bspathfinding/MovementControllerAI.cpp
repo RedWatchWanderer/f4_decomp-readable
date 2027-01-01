@@ -115,7 +115,7 @@ struct QueryEntry
     MovementState* state;
 };
 
-struct QueryEntries
+struct BSTSmallArray_BSTTuple_BSFixedString_IMovementInterface_11
 {
     uint32_t capacityAndFlags;
     union
@@ -123,7 +123,7 @@ struct QueryEntries
         QueryEntry inlineEntries[11];
         QueryEntry* heapEntries;
     };
-    uint32_t count;
+    uint32_t iSize;
 
     const QueryEntry* Data() const
     {
@@ -135,8 +135,8 @@ struct QueryEntries
 struct MovementControllerNPC
 {
     uint8_t controllerState[0x48];
-    QueryEntries entries;
-    BSReadWriteLock lock;
+    BSTSmallArray_BSTTuple_BSFixedString_IMovementInterface_11 Interfaces;
+    BSReadWriteLock InterfacesLock;
 
     MovementState* MovementControllerAI_GetInterface(MovementQuery* const& query);
 };
@@ -144,16 +144,16 @@ struct MovementControllerNPC
 MovementState* MovementControllerNPC::MovementControllerAI_GetInterface(MovementQuery* const& arInterfaceType)
 {
     LockGuard guard;
-    guard.Enter(&lock);
+    guard.Enter(&InterfacesLock);
     uint32_t found = 0xFFFFFFFF;
-    for (uint32_t index = 0; index < entries.count && found == 0xFFFFFFFF; ++index)
+    for (uint32_t index = 0; index < Interfaces.iSize && found == 0xFFFFFFFF; ++index)
     {
-        if (arInterfaceType == entries.Data()[index].query)
+        if (arInterfaceType == Interfaces.Data()[index].query)
             found = index;
     }
     MovementState* state = 0;
     if (found != 0xFFFFFFFF)
-        state = entries.Data()[found].state;
+        state = Interfaces.Data()[found].state;
     guard.Leave();
     return state;
 }
@@ -193,7 +193,7 @@ struct QueryEntry
     MovementState* state;
 };
 
-struct QueryEntries
+struct BSTSmallArray_BSTTuple_BSFixedString_IMovementInterface_11
 {
     uint32_t capacityAndFlags;
     union
@@ -201,7 +201,7 @@ struct QueryEntries
         QueryEntry inlineEntries[11];
         QueryEntry* heapEntries;
     };
-    uint32_t count;
+    uint32_t iSize;
 
     const QueryEntry* Data() const
     {
@@ -213,8 +213,8 @@ struct QueryEntries
 struct MovementControllerNPC
 {
     uint8_t controllerState[0x48];
-    QueryEntries entries;
-    BSReadWriteLock lock;
+    BSTSmallArray_BSTTuple_BSFixedString_IMovementInterface_11 Interfaces;
+    BSReadWriteLock InterfacesLock;
 
     MovementState* MovementControllerAI_GetInterface_2(MovementQuery* const& query);
 };
@@ -223,16 +223,16 @@ struct MovementControllerNPC
 MovementState* MovementControllerNPC::MovementControllerAI_GetInterface_2(MovementQuery* const& arInterfaceType)
 {
     LockGuard guard;
-    guard.Enter(&lock);
+    guard.Enter(&InterfacesLock);
     uint32_t found = 0xFFFFFFFF;
-    for (uint32_t index = 0; index < entries.count && found == 0xFFFFFFFF; ++index)
+    for (uint32_t index = 0; index < Interfaces.iSize && found == 0xFFFFFFFF; ++index)
     {
-        if (arInterfaceType == entries.Data()[index].query)
+        if (arInterfaceType == Interfaces.Data()[index].query)
             found = index;
     }
     MovementState* state = 0;
     if (found != 0xFFFFFFFF)
-        state = entries.Data()[found].state;
+        state = Interfaces.Data()[found].state;
     guard.Leave();
     return state;
 }
@@ -248,12 +248,12 @@ public:
 
 bool FindArbiterByStageFunctor(MovementArbiter* t, void* key) throw();
 
-struct Array {
+struct BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2 {
     uint32_t capacityAndFlags;      // 0x10
     uint32_t pad14;
     uint64_t* data;                 // 0x18
     uint8_t pad20[8];
-    uint32_t size;                  // 0x28
+    uint32_t iSize;                  // 0x28
 
     uint64_t* Base() {
         if (capacityAndFlags & 0x80000000)
@@ -264,22 +264,22 @@ struct Array {
 
 struct MovementControllerAI {
     uint8_t pad00[0x10];
-    Array array;
+    BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2 spArbitersA;
 
     bool MovementControllerAI_GetMovementArbiterForStage(void* key, MovementArbiter** out);
 };
 
 bool MovementControllerAI::MovementControllerAI_GetMovementArbiterForStage(void* arStageIdentifier, MovementArbiter** arRetManager)
 {
-    uint32_t n = array.size;
+    uint32_t n = spArbitersA.iSize;
     uint32_t found = 0xffffffff;
     for (uint32_t i = 0; i < n && found == 0xffffffff; ++i) {
-        if (FindArbiterByStageFunctor((MovementArbiter*)(array.Base()[i] & ~1ULL), arStageIdentifier))
+        if (FindArbiterByStageFunctor((MovementArbiter*)(spArbitersA.Base()[i] & ~1ULL), arStageIdentifier))
             found = i;
     }
     bool ok = found != 0xffffffff;
     if (ok) {
-        MovementArbiter* newVal = (MovementArbiter*)(array.Base()[found] & ~1ULL);
+        MovementArbiter* newVal = (MovementArbiter*)(spArbitersA.Base()[found] & ~1ULL);
         MovementArbiter* old = *arRetManager;
         if (newVal != old) {
             if (newVal)
@@ -300,33 +300,33 @@ class MovementArbiter {
 public:
     virtual ~MovementArbiter();
 
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 bool FindArbiterByNameFunctor(MovementArbiter* entry, void* key);
 
 // A counted reference to an entry.
-struct CountedEntryPointer {
-    CountedEntryPointer& operator=(MovementArbiter* newEntry)
+struct BSTSmartPointer_MovementArbiter {
+    BSTSmartPointer_MovementArbiter& operator=(MovementArbiter* newEntry)
     {
-        MovementArbiter* oldEntry = entry;
+        MovementArbiter* oldEntry = pPtr;
         if (newEntry != oldEntry) {
             if (newEntry) {
-                _InterlockedIncrement(&newEntry->refCount);
+                _InterlockedIncrement(&newEntry->uiRefCount);
             }
-            entry = newEntry;
-            if (oldEntry && _InterlockedDecrement(&oldEntry->refCount) == 0) {
+            pPtr = newEntry;
+            if (oldEntry && _InterlockedDecrement(&oldEntry->uiRefCount) == 0) {
                 delete oldEntry;
             }
         }
         return *this;
     }
 
-    MovementArbiter* entry;
+    MovementArbiter* pPtr;
 };
 
 // A small array of tagged entry pointers (bit 0 is a flag) that lives in place until it outgrows its inline slot.
-struct TaggedEntryArray {
+struct BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2 {
     uintptr_t* Data() { return (capacity & 0x80000000) ? reinterpret_cast<uintptr_t*>(&heapData) : heapData; }
     MovementArbiter* operator[](uint32_t index)
     {
@@ -337,31 +337,31 @@ struct TaggedEntryArray {
     uint32_t unk04;
     uintptr_t* heapData;
     uint64_t unk10;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct MovementControllerAI {
-    bool MovementControllerAI_GetMovementArbiter(void* key, CountedEntryPointer* result);
+    bool MovementControllerAI_GetMovementArbiter(void* key, BSTSmartPointer_MovementArbiter* result);
 
     uint64_t unk00;
     uint64_t unk08;
-    TaggedEntryArray entries;
+    BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2 spArbitersA;
 };
 
 // Finds the first entry that matches the key and, when there is one, stores a counted reference to it in `result`.
 // Returns whether an entry matched.
-bool MovementControllerAI::MovementControllerAI_GetMovementArbiter(void* arArbiterIdentifier, CountedEntryPointer* arRetArbiter)
+bool MovementControllerAI::MovementControllerAI_GetMovementArbiter(void* arArbiterIdentifier, BSTSmartPointer_MovementArbiter* arRetArbiter)
 {
     uint32_t found = 0xFFFFFFFF;
-    uint32_t count = entries.size;
+    uint32_t count = spArbitersA.iSize;
     for (uint32_t i = 0; i < count && found == 0xFFFFFFFF; ++i) {
-        if (FindArbiterByNameFunctor(entries[i], arArbiterIdentifier)) {
+        if (FindArbiterByNameFunctor(spArbitersA[i], arArbiterIdentifier)) {
             found = i;
         }
     }
     bool matched = found != 0xFFFFFFFF;
     if (matched) {
-        *arRetArbiter = entries[found];
+        *arRetArbiter = spArbitersA[found];
     }
     return matched;
 }
@@ -377,7 +377,7 @@ public:
 class MovementAgent {
 public:
     virtual ~MovementAgent();
-    long refCount;
+    long uiRefCount;
 };
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -443,10 +443,10 @@ bool MovementControllerAI::GetMovementAgent(BSFixedString const& arAgentIdentifi
         MovementAgent* oldAgent = arRetAgent.pPtr;
         if (newAgent != oldAgent) {
             if (newAgent) {
-                _InterlockedIncrement(&newAgent->refCount);
+                _InterlockedIncrement(&newAgent->uiRefCount);
             }
             arRetAgent.pPtr = newAgent;
-            if (oldAgent && _InterlockedDecrement(&oldAgent->refCount) == 0) {
+            if (oldAgent && _InterlockedDecrement(&oldAgent->uiRefCount) == 0) {
                 delete oldAgent;
             }
         }
@@ -833,7 +833,7 @@ extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftabl
 struct MovementArbiter
 {
     void* vtable;            // 0x00
-    volatile long refCount;  // 0x08
+    volatile long uiRefCount;  // 0x08
 };
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
@@ -873,7 +873,7 @@ uint32_t BSTArray_Add_MovementArbiter(ArbiterArray* self, MovementArbiter* aP0)
         {
             *dest = aP0;
             if (aP0 != nullptr)
-                _InterlockedIncrement(&aP0->refCount);
+                _InterlockedIncrement(&aP0->uiRefCount);
         }
     }
     return result;
@@ -895,11 +895,11 @@ public:
 };
 
 // A 16-byte item: a pointer and a 32-bit value.
-struct ScrapPairItem {
-    void* first;      // 00
-    uint32_t second;  // 08
+struct BSTTuple_char_ptr_unsigned_int {
+    void* First;      // 00
+    uint32_t Second;  // 08
 
-    ScrapPairItem(void* a_first, uint32_t a_second) : first(a_first), second(a_second) {}
+    BSTTuple_char_ptr_unsigned_int(void* a_first, uint32_t a_second) : First(a_first), Second(a_second) {}
 };
 
 // A scrap array of such items.
@@ -913,9 +913,9 @@ struct ScrapPairArray : BSScrapArrayAllocator {
 uint32_t ScrapPairArray::BSTArray_Add_char_uint(void* aP0, uint32_t aP1)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t iindex = base.AddUninitialized(functor, GetCapacity(), sizeof(ScrapPairItem));
+    uint32_t iindex = base.AddUninitialized(functor, GetCapacity(), sizeof(BSTTuple_char_ptr_unsigned_int));
     if (iindex != 0xFFFFFFFF)
-        new (&static_cast<ScrapPairItem*>(data)[iindex]) ScrapPairItem(aP0, aP1);
+        new (&static_cast<BSTTuple_char_ptr_unsigned_int*>(data)[iindex]) BSTTuple_char_ptr_unsigned_int(aP0, aP1);
     return iindex;
 }
 }   // namespace ns_BSTArray_Add_char_uint
@@ -1016,7 +1016,7 @@ union SmallArrayBuffer
 };
 
 // BSTSmallArrayHeapAllocatorCore // src: PDB 1.10.155
-struct SmallArrayCore
+struct BSTSmallArrayHeapAllocatorCore
 {
     unsigned int uiAllocSize : 31;
     unsigned int uiUsingInternalBuffer : 1;
@@ -1024,25 +1024,25 @@ struct SmallArrayCore
 };
 
 // BSTSmallArray<MovementControllerAI::ActiveArbiterSmartPtr,2> // src: PDB 1.10.155
-struct ActiveArbiterArray
+struct BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2
 {
     union
     {
-        SmallArrayCore Core;
+        BSTSmallArrayHeapAllocatorCore Core;
         unsigned char BufferSpaceExtension[24];
     } ExtendedBuffer;
-    unsigned int size;
+    unsigned int iSize;
 };
 
 // BSTSmallArrayHeapAllocatorCore::Adopt // src: PDB 1.10.155
-void BSTSmallArrayHeapAllocatorCore_Adopt(SmallArrayCore* core, SmallArrayCore* other, unsigned int count,
+void BSTSmallArrayHeapAllocatorCore_Adopt(BSTSmallArrayHeapAllocatorCore* core, BSTSmallArrayHeapAllocatorCore* other, unsigned int count,
                    unsigned int elementSize, unsigned int inlineCapacity);
 
 // BSTSmallArray<MovementControllerAI::ActiveArbiterSmartPtr,2>::Adopt<2> // src: PC_PDB_2019 0x1424ef6f0
-void BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2_Adopt_2(ActiveArbiterArray* arArray, ActiveArbiterArray* arOther)
+void BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2_Adopt_2(BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2* arArray, BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2* arOther)
 {
     unsigned int flags = *reinterpret_cast<unsigned int*>(arArray);
-    SmallArrayCore* core = &arArray->ExtendedBuffer.Core;
+    BSTSmallArrayHeapAllocatorCore* core = &arArray->ExtendedBuffer.Core;
     ActiveArbiterSmartPtr* pBuffer = reinterpret_cast<ActiveArbiterSmartPtr*>(&core->Buffer);
     ActiveArbiterSmartPtr* pExternal = pBuffer;
     if ((flags >> 31) == 0)
@@ -1050,7 +1050,7 @@ void BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2_Adopt_2(ActiveAr
 
     if (pExternal != nullptr)
     {
-        unsigned int count = arArray->size;
+        unsigned int count = arArray->iSize;
         if ((flags >> 31) == 0)
             pBuffer = core->Buffer.pExternal;
         if (count != 0)
@@ -1065,12 +1065,12 @@ void BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2_Adopt_2(ActiveAr
                 ++pBuffer;
             } while (--iSize != 0);
         }
-        arArray->size = 0;
+        arArray->iSize = 0;
     }
 
-    BSTSmallArrayHeapAllocatorCore_Adopt(core, &arOther->ExtendedBuffer.Core, arOther->size, 8, 16);
-    arArray->size = arOther->size;
-    arOther->size = 0;
+    BSTSmallArrayHeapAllocatorCore_Adopt(core, &arOther->ExtendedBuffer.Core, arOther->iSize, 8, 16);
+    arArray->iSize = arOther->iSize;
+    arOther->iSize = 0;
 }
 }   // namespace ns_BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2_Adopt_2
 
@@ -1240,9 +1240,9 @@ class BSScrapArray
 {
 public:
     char pad0[8];
-    T* m_pData;
+    T* pBuffer;
     char pad10[8];
-    unsigned int m_uiSize;
+    unsigned int iSize;
     char pad1c[4];
 };
 
@@ -1277,14 +1277,14 @@ bool MovementControllerAI::ForEachAgentMapping(F1& arMappingFunctor, F2& arModif
 {
     BSContainer::ForEachResult result = BSContainer::ForEachResult_Continue;
     unsigned int i = 0;
-    if (arMappingArray.m_uiSize > 0)
+    if (arMappingArray.iSize > 0)
     {
         do
         {
             if (result != BSContainer::ForEachResult_Continue)
                 break;
             unsigned int idxTmp = i;
-            T const* pBase = arMappingArray.m_pData;
+            T const* pBase = arMappingArray.pBuffer;
             unsigned int index = arMappingFunctor(*(pBase + idxTmp));
             SmallAgentsArray& arr = spAgentsA;
             ActiveAgentSmartPtr* pAgents =
@@ -1293,7 +1293,7 @@ bool MovementControllerAI::ForEachAgentMapping(F1& arMappingFunctor, F2& arModif
                     : arr.m_pData;
             result = arModifyFunctor(pAgents[index]);
             ++i;
-        } while (i < arMappingArray.m_uiSize);
+        } while (i < arMappingArray.iSize);
     }
     return result == BSContainer::ForEachResult_Continue;
 }
@@ -1324,20 +1324,20 @@ struct DispatchContext {
     uintptr_t* handlers;
 };
 
-struct ItemArray {
+struct BSScrapArray_BSTTuple_unsigned_int_unsigned_int {
     uint8_t unk00[0x08];
-    uint64_t* items;
+    uint64_t* pBuffer;
     uint8_t GetAgentSaveType[0x08];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 bool MovementControllerAI_ForEachAgentMapping_RegisterWithController(DispatchContext* context,
                    uint32_t (*arMappingFunctor)(uint64_t* item),
                    RegisterWithController_MovementAgent* arModifyFunctor,
-                   ItemArray* arMappingArray)
+                   BSScrapArray_BSTTuple_unsigned_int_unsigned_int* arMappingArray)
 {
-    for (uint32_t i = 0; i < arMappingArray->count; ++i) {
-        uint64_t* items = arMappingArray->items;
+    for (uint32_t i = 0; i < arMappingArray->iSize; ++i) {
+        uint64_t* items = arMappingArray->pBuffer;
         uint32_t index = arMappingFunctor(&items[i]);
         uintptr_t* table = (context->flags & 0x80000000)
             ? reinterpret_cast<uintptr_t*>(&context->handlers)
@@ -1365,11 +1365,11 @@ struct ListElement {
     uint64_t value;
 };
 
-struct ItemList {
+struct BSScrapArray_BSTTuple_unsigned_int_unsigned_int {
     uint8_t unk00[0x08];
-    ListElement* items;
+    ListElement* pBuffer;
     uint8_t unk10[0x08];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 int AddAgentToArbiters_operator_call(void* context, uint64_t target);
@@ -1377,13 +1377,13 @@ int AddAgentToArbiters_operator_call(void* context, uint64_t target);
 bool MovementControllerAI_ForEachAgentMapping_AddAgentToArbiters(DispatchState* state,
                     uint64_t (*arMappingFunctor)(ListElement* element),
                     void* arModifyFunctor,
-                    ItemList* arMappingArray)
+                    BSScrapArray_BSTTuple_unsigned_int_unsigned_int* arMappingArray)
 {
     int result = 1;
-    for (uint32_t i = 0; i < arMappingArray->count; ++i) {
+    for (uint32_t i = 0; i < arMappingArray->iSize; ++i) {
         if (result != 1)
             break;
-        ListElement* items = arMappingArray->items;
+        ListElement* items = arMappingArray->pBuffer;
         uint64_t selector = arMappingFunctor(&items[i]);
         uint64_t* table;
         if (state->flags & 0x80000000u)
@@ -1401,7 +1401,7 @@ namespace ns_MovementControllerAI_ForEachAgentMapping_KillAgentFunctor {
 struct IdArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
 struct IdList {
-    void* owner;
+    void* pScrapHeap;
     IdArray ids;
 };
 
@@ -1455,7 +1455,7 @@ struct MovementControllerAI
 // Holder of the source items: a BSTArray at 0x08.
 struct SourceList
 {
-    uint64_t unknown00;
+    uint64_t pScrapHeap;
     BSTArrayHeapAllocator allocator;  // 0x08
     BSTArrayBase base;                // 0x18
 };
@@ -1496,20 +1496,20 @@ struct HandleTable {
     uint64_t handles;
 };
 
-struct ElementSource {
+struct BSScrapArray_BSTTuple_unsigned_int_unsigned_int {
     uint8_t unk00[0x08];
-    uint64_t* elements;
+    uint64_t* pBuffer;
     uint8_t GetArbiterType[0x08];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 bool MovementControllerAI_ForEachArbiterMapping_RegisterWithController(HandleTable* context,
                    uint32_t (*arMappingFunctor)(uint64_t*, uint64_t*),
                    RegisterWithController_MovementArbiter* arModifyFunctor,
-                   ElementSource* arMappingArray)
+                   BSScrapArray_BSTTuple_unsigned_int_unsigned_int* arMappingArray)
 {
-    for (uint32_t i = 0; i < arMappingArray->count; ++i) {
-        uint64_t* elements = arMappingArray->elements;
+    for (uint32_t i = 0; i < arMappingArray->iSize; ++i) {
+        uint64_t* elements = arMappingArray->pBuffer;
         uint32_t index = arMappingFunctor(&elements[i], elements);
         uint64_t* table;
         if ((context->flags & 0x80000000u) != 0)
@@ -1547,11 +1547,11 @@ struct IndexTable {
 };
 
 // List of objects passed to the callback.  src: reasoned name
-struct CallbackList {
+struct BSScrapArray_BSTTuple_unsigned_int_unsigned_int {
     char pad000[8];
-    void* data;             // +8
+    void* pBuffer;             // +8
     char pad010[8];
-    uint32_t count;         // +0x18
+    uint32_t iSize;         // +0x18
     uint32_t pad01c;
 };
 
@@ -1560,10 +1560,10 @@ uint32_t (*MovementControllerAI_ForEachArbiterMapping_AddAgentToArbiters_callbac
 
 // Applies the element for every list entry.  src: reasoned name
 bool MovementControllerAI_ForEachArbiterMapping_AddAgentToArbiters(IndexTable* self, uint32_t (*arMappingFunctor)(void*), void* arModifyFunctor,
-                   CallbackList* arMappingArray)
+                   BSScrapArray_BSTTuple_unsigned_int_unsigned_int* arMappingArray)
 {
-    for (uint32_t i = 0; i < arMappingArray->count; ++i) {
-        char* base = (char*)arMappingArray->data;
+    for (uint32_t i = 0; i < arMappingArray->iSize; ++i) {
+        char* base = (char*)arMappingArray->pBuffer;
         uint32_t index = arMappingFunctor(base + (size_t)i * 8);
 
         void** table;
@@ -1624,18 +1624,18 @@ struct State {
     uint64_t* table;
 };
 
-struct Object2 {
-    uint64_t unk00;
-    uint64_t* data;
+struct BSScrapArray_BSTTuple_unsigned_int_unsigned_int {
+    uint64_t pScrapHeap;
+    uint64_t* pBuffer;
     uint64_t unk10;
-    uint32_t count;
+    uint32_t iSize;
 };
 
 bool MovementControllerAI_ForEachArbiterMapping_KillAgentFunctor(State* state, uint32_t (*arMappingFunctor)(uint64_t* element, uint64_t* base),
-                   Handler** arModifyFunctor, Object2* arMappingArray)
+                   Handler** arModifyFunctor, BSScrapArray_BSTTuple_unsigned_int_unsigned_int* arMappingArray)
 {
-    for (uint32_t i = 0; i < arMappingArray->count; ++i) {
-        uint64_t* data = arMappingArray->data;
+    for (uint32_t i = 0; i < arMappingArray->iSize; ++i) {
+        uint64_t* data = arMappingArray->pBuffer;
         uint32_t index = arMappingFunctor(&data[i], data);
         uint64_t* table = (state->flags & 0x80000000) ? (uint64_t*)&state->table : state->table;
         Object* entry = (Object*)(table[index] & ~(uint64_t)1);
@@ -1662,13 +1662,13 @@ enum ForEachResult {
 template <class T>
 class BSScrapArray {
 public:
-    uint32_t size() const { return uiSize; }
-    const T* begin() const { return pData; }
+    uint32_t size() const { return iSize; }
+    const T* begin() const { return pBuffer; }
 
-    uint64_t qwAllocator;   // 0x00
-    T*       pData;         // 0x08
+    uint64_t pScrapHeap;   // 0x00
+    T*       pBuffer;         // 0x08
     uint64_t uiCapacity;    // 0x10
-    uint32_t uiSize;        // 0x18
+    uint32_t iSize;        // 0x18
 };
 
 // A small array that keeps up to N elements inline and moves to the heap when it grows.
@@ -1728,7 +1728,7 @@ namespace ns_MovementControllerAI_SetActive_MovementControllerAI_ActiveAgentSmar
 // An object with 64-bit flags at +0x0.
 struct ActiveAgentSmartPtr
 {
-	unsigned __int64 m_flags;  // 00
+	unsigned __int64 uiPtrAndFlagsStorage;  // 00
 
 	int MovementControllerAI_SetActive_MovementControllerAI_ActiveAgentSmartPtr();
 };
@@ -1736,7 +1736,7 @@ struct ActiveAgentSmartPtr
 // Sets bit 0 and returns 1.
 int ActiveAgentSmartPtr::MovementControllerAI_SetActive_MovementControllerAI_ActiveAgentSmartPtr()
 {
-	m_flags |= 1;
+	uiPtrAndFlagsStorage |= 1;
 	return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_SetActive_MovementControllerAI_ActiveAgentSmartPtr
@@ -1746,7 +1746,7 @@ namespace ns_MovementControllerAI_SetActive {
 // An object with 64-bit flags at +0x0.
 struct ActiveArbiterSmartPtr
 {
-	unsigned __int64 m_flags;  // 00
+	unsigned __int64 uiPtrAndFlagsStorage;  // 00
 
 	int MovementControllerAI_SetActive();
 };
@@ -1754,7 +1754,7 @@ struct ActiveArbiterSmartPtr
 // Sets bit 0 and returns 1.
 int ActiveArbiterSmartPtr::MovementControllerAI_SetActive()
 {
-	m_flags |= 1;
+	uiPtrAndFlagsStorage |= 1;
 	return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_SetActive
@@ -2107,11 +2107,11 @@ void* BSTSmallArray_MovementControllerAI_ActiveArbiterSmartPtr_2_ctor(void* apAr
 
 // @f4 0x1424f08e0  bscore/bsttuple.h:30
 namespace ns_BSTTuple_BSFixedString_IMovementInterface_ctor {
-struct BSTTuple_BSFixedString { char pad00[0x8]; IMovementInterface* Second; };   // the members used here
+struct BSTTuple_BSFixedString_IMovementInterface_ptr { char pad00[0x8]; IMovementInterface* Second; };   // the members used here
 
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* BSTTuple_BSFixedString_IMovementInterface_ctor(BSTTuple_BSFixedString* apArg1, void* arFirst, void* arSecond)
+void* BSTTuple_BSFixedString_IMovementInterface_ctor(BSTTuple_BSFixedString_IMovementInterface_ptr* apArg1, void* arFirst, void* arSecond)
 {
     BSFixedString_ctor_2(apArg1, arFirst, arSecond);
     apArg1->Second = reinterpret_cast<IMovementInterface*>(*(void**)(arSecond));
@@ -2281,23 +2281,23 @@ MovementUpdateDataSmallDelta* MovementUpdateDataSmallDelta_ctor(MovementUpdateDa
 
 // @f4 0x1424f0dd0
 namespace ns_BSScrapArray_BSTTuple_char_unsigned_int_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_BSTTuple_char_unsigned_int {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_BSTTuple_char_unsigned_int_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSTTuple_char_unsigned_int* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_BSTTuple_char_unsigned_int_dtor()
+void BSScrapArray_BSTTuple_char_unsigned_int::BSScrapArray_BSTTuple_char_unsigned_int_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -2307,23 +2307,23 @@ void AllocatorArray::BSScrapArray_BSTTuple_char_unsigned_int_dtor()
 
 // @f4 0x1424f0e10  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_dtor()
+void BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator::BSTArray_BSTTuple_char_unsigned_int_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -2396,7 +2396,7 @@ struct MovementArbiter {
 
 // The owning structure: an 8-byte lock, then the heap allocator block, then the element count.
 struct BSTRefArray {
-    BSSpinLock lock;
+    BSSpinLock pScrapHeap;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
@@ -2535,7 +2535,7 @@ struct TaggedReference
     }
 };
 
-struct SmallReferenceArray
+struct BSTArray
 {
     uint32_t capacityAndStorage;
     union
@@ -2543,7 +2543,7 @@ struct SmallReferenceArray
         TaggedReference* allocated;
         TaggedReference local[2];
     } entries;
-    uint32_t count;
+    uint32_t iSize;
 
     TaggedReference* Data()
     {
@@ -2554,14 +2554,14 @@ struct SmallReferenceArray
     void BSTArray_dtor_ActiveArbiterSmartPtr();
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallReferenceArray* array);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray* array);
 void BSTArrayBase_dtor(uint32_t* count);
 
-void SmallReferenceArray::BSTArray_dtor_ActiveArbiterSmartPtr()
+void BSTArray::BSTArray_dtor_ActiveArbiterSmartPtr()
 {
     if (Data())
     {
-        const uint32_t entryCount = count;
+        const uint32_t entryCount = iSize;
         TaggedReference* entry = Data();
         if (entryCount)
         {
@@ -2574,9 +2574,9 @@ void SmallReferenceArray::BSTArray_dtor_ActiveArbiterSmartPtr()
             while (--remaining);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        count = 0;
+        iSize = 0;
     }
-    return BSTArrayBase_dtor(&count);
+    return BSTArrayBase_dtor(&iSize);
 }
 }   // namespace ns_BSTArray_dtor_ActiveArbiterSmartPtr
 
@@ -2593,59 +2593,59 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        head = next;
+        pHead = next;
     }
 
-    ~ChunkQueue();
+    ~BSTObjectArena();
 };
 
 // Destroys remaining items and releases active and free-list pages.
 // src: reasoned name
-ChunkQueue::~ChunkQueue() {
-    while (count != 0) {
-        curItem->~Item();
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next);
+BSTObjectArena::~BSTObjectArena() {
+    while (Size != 0) {
+        pCurrHeadPos->~Item();
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
-    while (freeList != NULL) {
-        Page* next = freeList->next;
-        BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-        freeList = next;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
+    while (pAvail != NULL) {
+        Page* next = pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+        pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
@@ -2663,59 +2663,59 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        head = next;
+        pHead = next;
     }
 
-    ~ChunkQueue();
+    ~BSTObjectArena();
 };
 
 // Destroys remaining items and releases active and free-list pages.
 // src: reasoned name
-ChunkQueue::~ChunkQueue() {
-    while (count != 0) {
-        curItem->~Item();
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next);
+BSTObjectArena::~BSTObjectArena() {
+    while (Size != 0) {
+        pCurrHeadPos->~Item();
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
-    while (freeList != NULL) {
-        Page* next = freeList->next;
-        BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-        freeList = next;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
+    while (pAvail != NULL) {
+        Page* next = pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+        pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
@@ -2809,14 +2809,14 @@ struct MovementStage
 
 struct StageContextVisitor
 {
-    MovementContext* context;
+    MovementContext* rInterface;
 
     uint32_t RegisterWithController_MovementAgent_operator_call(MovementStage* apItem);
 };
 
 uint32_t StageContextVisitor::RegisterWithController_MovementAgent_operator_call(MovementStage* apItem)
 {
-    apItem->dispatch->setContext(apItem, context);
+    apItem->dispatch->setContext(apItem, rInterface);
     return BSContainer::Continue;
 }
 
@@ -2894,35 +2894,35 @@ template <class T>
 struct BSScrapArray
 {
     char pad0[8];
-    T* m_pData;
+    T* pBuffer;
     char pad10[8];
-    unsigned int m_uiSize;
+    unsigned int iSize;
     char pad1c[4];
 };
 
 struct MovementAgent
 {
     void* m_vtable;
-    volatile long m_refCount;
+    volatile long uiRefCount;
     char pad[4];
     IMovementState* pMovementState;
 };
 
 struct ActiveAgentSmartPtr
 {
-    MovementAgent* m_p;
+    MovementAgent* spAgent;
 
-    ActiveAgentSmartPtr(MovementAgent* p) throw() : m_p(p)
+    ActiveAgentSmartPtr(MovementAgent* p) throw() : spAgent(p)
     {
         if (p)
-            _InterlockedIncrement(&p->m_refCount);
+            _InterlockedIncrement(&p->uiRefCount);
     }
     ~ActiveAgentSmartPtr() throw() {}
 };
 
 static inline void releaseAgent(MovementAgent* p) throw()
 {
-    if (p && _InterlockedDecrement(&p->m_refCount) == 0)
+    if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
         delete (::MovementAgent *)p;
 }
 
@@ -2946,8 +2946,8 @@ struct ActiveAgentArray
 
 struct AddAgentToArbiters
 {
-    ActiveAgentArray* m_pAgents;
-    BSScrapArray<BSTTuple<unsigned int, unsigned int> >* m_pMappingArray;
+    ActiveAgentArray* rMovementController;
+    BSScrapArray<BSTTuple<unsigned int, unsigned int> >* rArbitersA;
 
     BSContainer::ForEachResult operator()(MovementAgent* apAgent) throw();
 };
@@ -2958,12 +2958,12 @@ extern "C" unsigned int TupleFirstIndexMapping(BSTTuple<unsigned int, unsigned i
 BSContainer::ForEachResult AddAgentToArbiters::operator()(MovementAgent* apAgent) throw()
 {
     ActiveAgentSmartPtr attachAgent(apAgent);
-    BSScrapArray<BSTTuple<unsigned int, unsigned int> > const& arMappingArray = *m_pMappingArray;
-    ActiveAgentArray& arbiters = *m_pAgents;
+    BSScrapArray<BSTTuple<unsigned int, unsigned int> > const& arMappingArray = *rArbitersA;
+    ActiveAgentArray& arbiters = *rMovementController;
 
-    for (unsigned int i = 0; i < arMappingArray.m_uiSize; ++i)
+    for (unsigned int i = 0; i < arMappingArray.iSize; ++i)
     {
-        BSTTuple<unsigned int,unsigned int> const* const tupleData = arMappingArray.m_pData;
+        BSTTuple<unsigned int,unsigned int> const* const tupleData = arMappingArray.pBuffer;
         unsigned int index = TupleFirstIndexMapping(tupleData[i]);
         ArbiterSmartPtr* data = (arbiters.m_uFlags & 0x80000000u)
             ? arbiters.m_inline : arbiters.m_pData;
@@ -2971,7 +2971,7 @@ BSContainer::ForEachResult AddAgentToArbiters::operator()(MovementAgent* apAgent
         void* obj = arbiter.get();
         ((void (*)(void*, ActiveAgentSmartPtr*))(*(void***)obj)[0x78 / 8])(obj, &attachAgent);
     }
-    releaseAgent(attachAgent.m_p);
+    releaseAgent(attachAgent.spAgent);
     return BSContainer::ForEachResult_Continue;
 }
 }   // namespace ns_AddAgentToArbiters_operator_call
@@ -2996,14 +2996,14 @@ public:
     virtual void* GetPipelineStageInterface(void* key);
 };
 
-struct Context
+struct MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter
 {
-    MovementAgent* lookup;
+    MovementAgent* spAgent;
 };
 
-uint64_t MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter_operator_call(Context* context, MovementArbiter* apArbiter)
+uint64_t MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter_operator_call(MovementControllerAI_KillAgentFunctor_DetachAgentFromArbiter* context, MovementArbiter* apArbiter)
 {
-    MovementAgent* lookup = context->lookup;
+    MovementAgent* lookup = context->spAgent;
     if (lookup->GetPipelineStageInterface(apArbiter->GetPipelineStage()))
         apArbiter->RemoveAgent(context);
     return BSContainer::Continue;
@@ -3422,31 +3422,31 @@ void* VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor(void* thisPtr, int a
 // @f4 0x1424f1ea0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_Add {
 // BSTTuple<uint,uint>
-struct BSTTupleUintUint {
-    BSTTupleUintUint(const BSTTupleUintUint& other)
+struct BSTTuple_unsigned_int_unsigned_int {
+    BSTTuple_unsigned_int_unsigned_int(const BSTTuple_unsigned_int_unsigned_int& other)
     {
-        value0 = other.value0;
-        value1 = other.value1;
+        First = other.First;
+        Second = other.Second;
     }
 
-    uint32_t value0;
-    uint32_t value1;
+    uint32_t First;
+    uint32_t Second;
 };
 class ScrapHeap;
 
 // BSTArray<BSTTuple<uint,uint>, BSScrapArrayAllocator>
 struct BSTTupleUintUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTupleUintUint& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+    uint32_t Add(const BSTTuple_unsigned_int_unsigned_int& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
 };
 
 // Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUintUintArrayScrap::Add(const BSTTupleUintUint& aValue)
+uint32_t BSTTupleUintUintArrayScrap::Add(const BSTTuple_unsigned_int_unsigned_int& aValue)
 {
     uint32_t currentCapacity = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleUintUint));
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_unsigned_int_unsigned_int));
     if (index != (uint32_t)-1) {
-        new (&static_cast<BSTTupleUintUint*>(data)[index]) BSTTupleUintUint(aValue);
+        new (&static_cast<BSTTuple_unsigned_int_unsigned_int*>(data)[index]) BSTTuple_unsigned_int_unsigned_int(aValue);
     }
     return index;
 }
@@ -3464,18 +3464,18 @@ struct SceneObject
 
 struct ActiveAgentSmartPtr
 {
-    uintptr_t value;
+    uintptr_t uiPtrAndFlagsStorage;
 
     ActiveAgentSmartPtr(const ActiveAgentSmartPtr& source)
-        : value(source.value & ~uintptr_t(1))
+        : uiPtrAndFlagsStorage(source.uiPtrAndFlagsStorage & ~uintptr_t(1))
     {
-        if (value)
-            _InterlockedIncrement(&reinterpret_cast<SceneObject*>(value)->references);
-        value = source.value;
+        if (uiPtrAndFlagsStorage)
+            _InterlockedIncrement(&reinterpret_cast<SceneObject*>(uiPtrAndFlagsStorage)->references);
+        uiPtrAndFlagsStorage = source.uiPtrAndFlagsStorage;
     }
 };
 
-struct SmallArray
+struct BSTArray
 {
     uint32_t capacityAndMode;
     union
@@ -3496,12 +3496,12 @@ struct SmallArray
 struct AllocationPolicy
 {
     const void* dispatch;
-    SmallArray* array;
+    BSTArray* array;
 };
 
 uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, AllocationPolicy* policy, uint32_t capacity, uint32_t stride);
 
-uint32_t BSTArray_Add_MovementControllerAI_ActiveAgentSmartPtr(SmallArray* array, const ActiveAgentSmartPtr& aValue)
+uint32_t BSTArray_Add_MovementControllerAI_ActiveAgentSmartPtr(BSTArray* array, const ActiveAgentSmartPtr& aValue)
 {
     uint32_t capacity = array->capacityAndMode & 0x7fffffffu;
     AllocationPolicy policy = { BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, array };
@@ -3533,15 +3533,15 @@ inline void* operator new(size_t, void* where) { return where; }
 
 struct ActiveArbiterSmartPtr {
     __forceinline ActiveArbiterSmartPtr(const ActiveArbiterSmartPtr& other) {
-        uintptr_t object = other.value & ~static_cast<uintptr_t>(1);
-        value = object;
+        uintptr_t object = other.uiPtrAndFlagsStorage & ~static_cast<uintptr_t>(1);
+        uiPtrAndFlagsStorage = object;
         if (object) {
             _InterlockedIncrement(&reinterpret_cast<RefCounted*>(object)->refCount);
         }
-        value = other.value;
+        uiPtrAndFlagsStorage = other.uiPtrAndFlagsStorage;
     }
 
-    uintptr_t value;
+    uintptr_t uiPtrAndFlagsStorage;
 };
 
 struct TaggedPointerList {
@@ -3680,13 +3680,13 @@ uint32_t Array::BSTArray_AddUninitialized_ActiveArbiterSmartPtr()
 
 // @f4 0x1424f2170  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Allocate {
-struct Obj {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176 {
     char m_pad_0x0[0x8];
-    void* m_value;
+    void* pAllocator;
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 176); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 176); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Allocate
 
 // @f4 0x1424f2180  bscore/BSTSmallArray.inl:36
@@ -3883,7 +3883,7 @@ struct TaggedReference
     }
 };
 
-struct SmallReferenceArray
+struct BSTArray
 {
     uint32_t capacityAndStorage;
     union
@@ -3891,7 +3891,7 @@ struct SmallReferenceArray
         TaggedReference* allocated;
         TaggedReference local[2];
     } entries;
-    uint32_t count;
+    uint32_t iSize;
 
     TaggedReference* Data()
     {
@@ -3902,14 +3902,14 @@ struct SmallReferenceArray
     void BSTArray_Clear_ActiveArbiterSmartPtr(bool freeStorage);
 };
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallReferenceArray* array);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTArray* array);
 
 
-void SmallReferenceArray::BSTArray_Clear_ActiveArbiterSmartPtr(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_ActiveArbiterSmartPtr(bool abFreeMemory)
 {
     if (Data())
     {
-        const uint32_t entryCount = count;
+        const uint32_t entryCount = iSize;
         TaggedReference* entry = Data();
         if (entryCount)
         {
@@ -3923,7 +3923,7 @@ void SmallReferenceArray::BSTArray_Clear_ActiveArbiterSmartPtr(bool abFreeMemory
         }
         if (abFreeMemory)
             BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        count = 0;
+        iSize = 0;
     }
 
 }
@@ -3943,36 +3943,36 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePages) {
             BSTObjectArenaScrapAlloc_Deallocate(this, cur);
         } else {
-            cur->next = freeList;
-            freeList = head;
+            cur->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
     void Clear(bool freePages);
@@ -3980,28 +3980,28 @@ struct ChunkQueue {
 
 // Destroys remaining items and clears or frees backing queue pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        curItem->~Item();
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, abFreeMemory);
+void BSTObjectArena::Clear(bool abFreeMemory) {
+    while (Size != 0) {
+        pCurrHeadPos->~Item();
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext, abFreeMemory);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next, abFreeMemory);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList != NULL) {
-            Page* next = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = next;
+        while (pAvail != NULL) {
+            Page* next = pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+            pAvail = next;
         }
     }
 }
@@ -4021,36 +4021,36 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePages) {
             BSTObjectArenaScrapAlloc_Deallocate(this, cur);
         } else {
-            cur->next = freeList;
-            freeList = head;
+            cur->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
     void Clear(bool freePages);
@@ -4058,28 +4058,28 @@ struct ChunkQueue {
 
 // Destroys remaining items and clears or frees backing queue pages.
 // src: reasoned name
-void ChunkQueue::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        curItem->~Item();
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, abFreeMemory);
+void BSTObjectArena::Clear(bool abFreeMemory) {
+    while (Size != 0) {
+        pCurrHeadPos->~Item();
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext, abFreeMemory);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next, abFreeMemory);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList != NULL) {
-            Page* next = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = next;
+        while (pAvail != NULL) {
+            Page* next = pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+            pAvail = next;
         }
     }
 }
@@ -4106,30 +4106,30 @@ void BSTObjectArena_ClearFront_ObstacleMovingSphere(char** allocator, bool abFre
 
 // @f4 0x1424f26f0  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_ObstaclePolygon {
-struct Object;
+struct BSTObjectArena;
 
-struct Object
+struct BSTObjectArena
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pHead;
 	char pad10[0x20];
-	unsigned __int64 u30;
-	unsigned int u38;
+	unsigned __int64 pCurrHeadPos;
+	unsigned int Size;
 };
 
 void VelocityObstacle_ObstaclePolygon_dtor(unsigned __int64);
-void BSTObjectArena_RemoveHeadPage_ObstaclePolygon(Object*, unsigned int);
+void BSTObjectArena_RemoveHeadPage_ObstaclePolygon(BSTObjectArena*, unsigned int);
 
-void BSTObjectArena_ClearFront_ObstaclePolygon(Object* apThis, unsigned char abFreeMemory)
+void BSTObjectArena_ClearFront_ObstaclePolygon(BSTObjectArena* apThis, unsigned char abFreeMemory)
 {
-	VelocityObstacle_ObstaclePolygon_dtor(apThis->u30);
-	unsigned __int64 v0 = apThis->u8;
-	apThis->u30 = apThis->u30 + 0xa8;
-	if (apThis->u30 >= (v0 + 0x1500))
+	VelocityObstacle_ObstaclePolygon_dtor(apThis->pCurrHeadPos);
+	unsigned __int64 v0 = apThis->pHead;
+	apThis->pCurrHeadPos = apThis->pCurrHeadPos + 0xa8;
+	if (apThis->pCurrHeadPos >= (v0 + 0x1500))
 	{
 	BSTObjectArena_RemoveHeadPage_ObstaclePolygon(apThis, (unsigned char)((unsigned char)abFreeMemory));
 	}
-	--apThis->u38;
+	--apThis->Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_ObstaclePolygon
 
@@ -4138,19 +4138,19 @@ namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Deallocate 
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
 
-class PinnedArrayAllocatorFunctor
+class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176
 {
 public:
     void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Deallocate();
 
 private:
     const void* vtable;
-    PinnedArrayAllocator* allocator;
+    PinnedArrayAllocator* pAllocator;
 };
 
-void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Deallocate()
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Deallocate()
 {
-    BSTSmallArrayHeapAllocatorCore_Deallocate(allocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_176_Deallocate
 
@@ -4233,7 +4233,7 @@ struct RefObjectPointer
 // Array of smart pointers with its element block at 0x08.
 struct RefObjectArray
 {
-    void* vtable;
+    void* pScrapHeap;
     RefObjectPointer* items;  // 0x08
 
     void BSTArray_DestructItems_MovementArbiter(uint32_t first, uint32_t count);
@@ -4750,7 +4750,7 @@ struct TaggedReference
     }
 };
 
-struct ReferenceArray
+struct BSTArray
 {
     uint32_t capacityFlags;
     union
@@ -4758,7 +4758,7 @@ struct ReferenceArray
         TaggedReference* heapEntries;
         TaggedReference inlineEntries[2];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     TaggedReference* GetEntries()
     {
@@ -4771,9 +4771,9 @@ struct ReferenceArray
 void BSTArrayBase_MoveItems(uint32_t* size, TaggedReference* entries, uint32_t destination,
                    uint32_t source, uint32_t count, uint32_t elementSize);
 
-void ReferenceArray::BSTArray_RemoveFast_MovementControllerAI(uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray::BSTArray_RemoveFast_MovementControllerAI(uint32_t aiIndex, uint32_t aiHowMany)
 {
-    const uint32_t tail = size - aiIndex - aiHowMany;
+    const uint32_t tail = iSize - aiIndex - aiHowMany;
     const uint32_t moveCount = tail < aiHowMany ? tail : aiHowMany;
     TaggedReference* entry = &GetEntries()[aiIndex];
     if (aiHowMany)
@@ -4786,9 +4786,9 @@ void ReferenceArray::BSTArray_RemoveFast_MovementControllerAI(uint32_t aiIndex, 
         }
         while (--remaining);
     }
-    const uint32_t source = size - moveCount;
-    BSTArrayBase_MoveItems(&size, GetEntries(), aiIndex, source, moveCount, sizeof(TaggedReference));
-    size -= aiHowMany;
+    const uint32_t source = iSize - moveCount;
+    BSTArrayBase_MoveItems(&iSize, GetEntries(), aiIndex, source, moveCount, sizeof(TaggedReference));
+    iSize -= aiHowMany;
 }
 }   // namespace ns_BSTArray_RemoveFast_ActiveArbiterSmartPtr
 
@@ -4799,39 +4799,39 @@ struct Block {
     Block* next;
 };
 
-struct BlockQueue {
-    uint64_t unk00;
-    Block* head;
-    Block** tailPtr;
-    Block* tail;
-    Block* freeList;
-    uint64_t unk28;
-    Block* cur;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Block* pHead;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    uint64_t pCurrAddPos;
+    Block* pCurrHeadPos;
 
     void BSTObjectArenaScrapAlloc_Deallocate(Block* blk);
     void BSTObjectArena_RemoveHeadPage_ObstacleMovingSphere(bool freeBlock);
 };
 
 // src: reasoned name (pop head block from queue and free or recycle)
-void BlockQueue::BSTObjectArena_RemoveHeadPage_ObstacleMovingSphere(bool abFreeMemory) {
-    Block* blk = head;
+void BSTObjectArena::BSTObjectArena_RemoveHeadPage_ObstacleMovingSphere(bool abFreeMemory) {
+    Block* blk = pHead;
     Block* next = blk->next;
-    if (blk == tail) {
-        tailPtr = &head;
-        unk28 = 0;
-        cur = 0;
-        tail = 0;
+    if (blk == pCurr) {
+        ppTail = &pHead;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        pCurr = 0;
     } else {
-        cur = next;
+        pCurrHeadPos = next;
     }
     if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(blk);
-        head = next;
+        pHead = next;
         return;
     }
-    blk->next = freeList;
-    freeList = head;
-    head = next;
+    blk->next = pAvail;
+    pAvail = pHead;
+    pHead = next;
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ObstacleMovingSphere
 
@@ -4843,36 +4843,36 @@ struct Node
     Node* next;           // 0x1500
 };
 
-struct List
+struct BSTObjectArena
 {
     void BSTObjectArenaScrapAlloc_Deallocate() throw();
     void BSTObjectArena_RemoveHeadPage_ObstaclePolygon(uint8_t flag);
 
     char pad00[8];
     Node* head;           // 0x08
-    Node** headRef;       // 0x10
-    Node* current;        // 0x18
-    Node* freeList;       // 0x20
-    Node* a28;            // 0x28
-    Node* a30;            // 0x30
+    Node** ppTail;       // 0x10
+    Node* pCurr;        // 0x18
+    Node* pAvail;       // 0x20
+    Node* pCurrAddPos;            // 0x28
+    Node* pCurrHeadPos;            // 0x30
 };
 
-void List::BSTObjectArena_RemoveHeadPage_ObstaclePolygon(uint8_t abFreeMemory)
+void BSTObjectArena::BSTObjectArena_RemoveHeadPage_ObstaclePolygon(uint8_t abFreeMemory)
 {
     uint32_t release = abFreeMemory;
     Node** pHead = &head;
     Node* node = *pHead;
     Node* next = node->next;
-    if (node == current)
+    if (node == pCurr)
     {
-        headRef = pHead;
-        a28 = 0;
-        a30 = 0;
-        current = 0;
+        ppTail = pHead;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        pCurr = 0;
     }
     else
     {
-        a30 = next;
+        pCurrHeadPos = next;
     }
     if ((uint8_t)release)
     {
@@ -4881,10 +4881,10 @@ void List::BSTObjectArena_RemoveHeadPage_ObstaclePolygon(uint8_t abFreeMemory)
     }
     else
     {
-        node->next = freeList;
+        node->next = pAvail;
         Node* old = *pHead;
         *pHead = next;
-        freeList = old;
+        pAvail = old;
     }
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_ObstaclePolygon
@@ -4911,9 +4911,9 @@ void Array::BSTArray_SetAllocSize_BSTTuple_BSScrapArrayAllocator(uint32_t aiAllo
 
 // @f4 0x1424f3200  bspathfinding/MovementControllerAI.cpp:621
 namespace ns_TupleFirstIndexMapping {
-struct BSTTuple_unsigned_int { unsigned int First; };   // the members used here
+struct BSTTuple_unsigned_int_unsigned_int { unsigned int First; };   // the members used here
 
-int TupleFirstIndexMapping(BSTTuple_unsigned_int* arTuple) { return arTuple->First; }
+int TupleFirstIndexMapping(BSTTuple_unsigned_int_unsigned_int* arTuple) { return arTuple->First; }
 }   // namespace ns_TupleFirstIndexMapping
 
 // @f4 0x1424f3210  bscore/BSTArray.inl:276
@@ -4938,21 +4938,21 @@ extern "C" uint64_t* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAll
 
 // @f4 0x1424f3230  bscore/BSTArray.inl:297
 namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_end {
-struct SourceStruct {
-    uint64_t unk_0x00;
-    void* field_0x08;
-    uint32_t unk_0x10;
+struct BSTArray {
+    uint64_t pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t field_0x14;
-    uint32_t field_0x18;
+    uint32_t iSize;
 };
 
-extern "C" void* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_end(SourceStruct* self, void* dest) {
-    uint32_t count = self->field_0x18;
+extern "C" void* BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_end(BSTArray* self, void* dest) {
+    uint32_t count = self->iSize;
 
     if (count == 0) {
         *(void**)dest = nullptr;
     } else {
-        void* base = self->field_0x08;
+        void* base = self->pBuffer;
         uint64_t offset = static_cast<uint64_t>(count) * 8;
         *(void**)dest = static_cast<void*>(static_cast<uint8_t*>(base) + offset);
     }

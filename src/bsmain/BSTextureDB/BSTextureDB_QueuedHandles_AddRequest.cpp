@@ -45,9 +45,9 @@ extern EntryDB *BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryBase *);
 // A texture handle owns one entry and defers release through the database.
 struct Handle {
-  EntryBase *entry;
-  Handle() : entry(0) {}
-  Handle(Handle &&other) : entry(other.entry) { other.entry = 0; }
+  EntryBase *pEntry;
+  Handle() : pEntry(0) {}
+  Handle(Handle &&other) : pEntry(other.pEntry) { other.pEntry = 0; }
   static void Release(EntryBase *entry) {
     if (entry) {
       EntryDB *db = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -55,11 +55,11 @@ struct Handle {
         db->releaseQueue.Push(entry, 63);
     }
   }
-  ~Handle() { Release(entry); }
+  ~Handle() { Release(pEntry); }
   void reset(EntryBase *value) {
-    if (value != entry) {
-      EntryBase *old = entry;
-      entry = value;
+    if (value != pEntry) {
+      EntryBase *old = pEntry;
+      pEntry = value;
       Release(old);
     }
   }
@@ -99,8 +99,8 @@ extern EntryBase *BSResource_REntryCache_AcquireIfExist_NiTexture(void *, const 
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Cursor *);
 // The directory returns a single cursor with ownership of the reader lock.
 struct Reader {
-  Cursor *cursor;
-  ~Reader() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(cursor); }
+  Cursor *pPtr;
+  ~Reader() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pPtr); }
 };
 extern Reader BSResource_SDirectory2_GetReader();
 extern bool BSResource_SDirectory2_Exists(Cursor &, const ID &);
@@ -136,7 +136,7 @@ protected:
 
 protected:
   void Add(Handle &&amHandle, bool abBusy, BSFixedString &&amName) {
-    if (!amHandle.entry)
+    if (!amHandle.pEntry)
       return;
     unsigned index = BSTArray_Add_BSTextureDB(
         &HandlesA, HandleEntry(static_cast<Handle &&>(amHandle),
@@ -167,14 +167,14 @@ static __forceinline ErrorCode requestEntry(const ID &arID, Handle &handle,
     entry = BSResource_REntryCache_AcquireIfExist_NiTexture(db.cache, arID);
     if (!entry) {
       Reader reader = BSResource_SDirectory2_GetReader();
-      if (BSResource_SDirectory2_Exists(*reader.cursor, arID)) {
+      if (BSResource_SDirectory2_Exists(*reader.pPtr, arID)) {
         CursorInitializer init = {reader};
         entry = BSResource_REntryCache_Acquire_lambda_e1726938(db.cache, arID, init);
       }
     }
   }
   if (entry) {
-    if (handle.entry == entry)
+    if (handle.pEntry == entry)
       handle.reset(0);
     RequestAction action = NoAction;
     result = BSResource_EntryDBBaseUtil_RequestEntryAction(db.utility, entry, action, requestPriority);

@@ -67,14 +67,14 @@ struct MaskResponder14b5 {
 
 struct FlagHolder14b5 {
     unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int VATSCameraState_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
+        MaskResponder14b5* responder = self->__this;
         unsigned char* flags = self->flags;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
@@ -99,8 +99,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t VATSCameraState_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -108,7 +108,7 @@ struct Callback {
 uint32_t Callback::VATSCameraState_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -139,7 +139,7 @@ struct VatsCameraState {
     char base[0x28];
     CameraTransition transition;
     float blend[4];
-    float speed;
+    float CollisionAdjustment_fSpringConstant;
 };
 
 extern CameraContext* pPlayer_2;
@@ -152,7 +152,7 @@ void VATSCameraState_Begin(VatsCameraState* state)
     CameraCollisionRig_Init(&state->transition);
     for (unsigned i = 0; i < 4; ++i)
         state->blend[i] = 0.0f;
-    state->speed = 1.0f;
+    state->CollisionAdjustment_fSpringConstant = 1.0f;
 }
 
 // @f4 0x1412565b0  game/ai/camera/VATSCameraState.cpp:50

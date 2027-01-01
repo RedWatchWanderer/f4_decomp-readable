@@ -78,14 +78,14 @@ public:
     PipboyDataGroup(PipboyThrottleManager& throttleManager, PipboyValue& value);
     virtual ~PipboyDataGroup();
 
-    BSCriticalSection section;
-    PipboyThrottleManager* throttleManager;
-    PipboyValue* value;
+    BSCriticalSection PipboyDataMutex;
+    PipboyThrottleManager* rThrottleManager;
+    PipboyValue* rRootValue;
 };
 
 // src: modding community (Buffout 4 PDB)
 PipboyDataGroup::PipboyDataGroup(PipboyThrottleManager& throttleManager, PipboyValue& value)
-    : throttleManager(&throttleManager), value(&value)
+    : rThrottleManager(&throttleManager), rRootValue(&value)
 {
 }
 }   // namespace ns_PipboyDataGroup_ctor
@@ -110,7 +110,7 @@ struct PipboyDataGroup;
 struct PipboyDataGroup
 {
     uint8_t pad0[0x60];
-    unsigned char m60; // +0x60
+    unsigned char PipboyDataMutex[0x28]; // +0x60
     void LockDataGroup();
 };
 
@@ -118,7 +118,7 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 
 void PipboyDataGroup::LockDataGroup()
 {
-    EnterCriticalSection(&m60);
+    EnterCriticalSection(PipboyDataMutex);
 }
 }   // namespace ns_PipboyDataGroup_LockDataGroup
 
@@ -129,7 +129,7 @@ struct PipboyDataGroup;
 struct PipboyDataGroup
 {
     uint8_t pad0[0x60];
-    unsigned char m60; // +0x60
+    unsigned char PipboyDataMutex[0x28]; // +0x60
     void UnlockDataGroup();
 };
 
@@ -137,7 +137,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
 void PipboyDataGroup::UnlockDataGroup()
 {
-    LeaveCriticalSection(&m60);
+    LeaveCriticalSection(PipboyDataMutex);
 }
 }   // namespace ns_PipboyDataGroup_UnlockDataGroup
 
@@ -146,7 +146,7 @@ namespace ns_PipboyDataGroup_DispatchChanges {
 // src: reasoned name
 struct PipboyValue {
     char unknown000[0xc];
-    bool enabled;
+    bool IsDirtyToGame;
 };
 
 struct PipboyValueChangedEvent {};
@@ -165,7 +165,7 @@ void BSTEventSource_PipboyValueChangedEvent_Notify(Part* part, const PipboyValue
 // Updates the part when enabled.
 void PipboyDataGroup::PipboyDataGroup_DispatchChanges()
 {
-    if (rRootValue->enabled)
+    if (rRootValue->IsDirtyToGame)
         BSTEventSource_PipboyValueChangedEvent_Notify(&part, &PipboyValueChangedEvent());
 }
 }   // namespace ns_PipboyDataGroup_DispatchChanges
@@ -188,17 +188,17 @@ int32_t Find_PipboyValueChangedEvent_ArrayEqualFunctor(BSTPointerArray* array, v
 
 // @f4 0x140c05200  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PipboyValueChangedEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_PipboyValueChangedEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_PipboyValueChangedEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_PipboyValueChangedEvent(BSTArray_BSTEventSink_PipboyValueChangedEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -296,18 +296,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140C05350 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_PipboyValueChangedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140C05350();
+    BSTEventSource_PipboyValueChangedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140C05350::LockedLists140C05350() : flag(false)
+BSTEventSource_PipboyValueChangedEvent::BSTEventSource_PipboyValueChangedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_PipboyValueChangedEvent_ctor
@@ -344,20 +344,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_PipboyValueChangedEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_PipboyValueChangedEvent_dtor(Object* object) {
+void BSTEventSource_PipboyValueChangedEvent_dtor(BSTEventSource_PipboyValueChangedEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -367,7 +367,7 @@ void BSTEventSource_PipboyValueChangedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -377,7 +377,7 @@ void BSTEventSource_PipboyValueChangedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -409,7 +409,7 @@ struct PipboyDataGroup
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x57];
-    unsigned char m60; // +0x60
+    unsigned char PipboyDataMutex[0x28]; // +0x60
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -423,7 +423,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* PipboyDataGroup_scalar_deleting_dtor(PipboyDataGroup* apArg1, int apArg2)
 {
     apArg1->m0 = PipboyDataGroup_vftable;
-    DeleteCriticalSection(&apArg1->m60);
+    DeleteCriticalSection(apArg1->PipboyDataMutex);
     BSTEventSource_PipboyValueChangedEvent_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
@@ -601,59 +601,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_PipboyValueChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PipboyValueChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_PipboyValueChangedEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_PipboyValueChangedEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_PipboyValueChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PipboyValueChangedEvent::BSTEventSource_PipboyValueChangedEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_PipboyValueChangedEvent_Notify
 

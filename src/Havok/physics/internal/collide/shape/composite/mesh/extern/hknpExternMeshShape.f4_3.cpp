@@ -143,7 +143,7 @@ struct hknpExternMeshShapeBuildContext : hkReferencedObject {
     hknpExternMeshShapeBuildContext();
 };
 struct hknpExternMeshShapeData : hkReferencedObject {
-    hkcdStaticTree::DefaultTreeStorage6 m_tree;
+    hkcdStaticTree::DefaultTreeStorage6 m_aabbTree;
     hkcdSimdTree m_simdTree;
     void *m_simdTreeData;
     hknpExternMeshShapeBuildContext *m_buildContext;
@@ -198,10 +198,10 @@ hknpExternMeshShape::buildBoundingVolume(const hknpExternMeshShapeGeometry *geom
         }
     }
     hknpExternMeshShapeData *data = new hknpExternMeshShapeData;
-    data->m_tree.convertFromDynamicTree(dTree);
+    data->m_aabbTree.convertFromDynamicTree(dTree);
     data->m_simdTree.clear();
     if (optimizeForSpeed || geometry->isMutable())
-        data->m_simdTree.buildFromGenericTree(data->m_tree);
+        data->m_simdTree.buildFromGenericTree(data->m_aabbTree);
     if (geometry->isMutable())
         data->m_buildContext = new hknpExternMeshShapeBuildContext;
     return data;

@@ -133,11 +133,11 @@ struct NiBlendFloatInterpolator {
     uint8_t unk00[0x18];
     uint8_t m_uFlags;
     uint8_t unk19[0xf];
-    NiInterpolator* evaluator;
+    NiInterpolator* m_pkSingleInterpolator;
     uint32_t m_fWeightThreshold;
     float m_fSingleTime;
     uint8_t unk38[0x10];
-    float result;
+    float m_fFloatValue;
 
     bool NiBlendFloatInterpolator_StoreSingleValue(float value, NiObjectNET* context, float* out);
 };
@@ -150,11 +150,11 @@ bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_StoreSingleValue(float f
     if (fTime == NiBlendInterpolator_INVALID_TIME) {
         return false;
     }
-    if (evaluator->Update(fTime, pkInterpTarget, &result)) {
-        *fValue = result;
+    if (m_pkSingleInterpolator->Update(fTime, pkInterpTarget, &m_fFloatValue)) {
+        *fValue = m_fFloatValue;
         return true;
     }
-    result = NiInterpolator_INVALID_FLOAT;
+    m_fFloatValue = NiInterpolator_INVALID_FLOAT;
     *fValue = NiInterpolator_INVALID_FLOAT;
     return false;
 }

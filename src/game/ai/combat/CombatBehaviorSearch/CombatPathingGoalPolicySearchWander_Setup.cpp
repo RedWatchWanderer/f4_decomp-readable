@@ -228,7 +228,7 @@ class CombatGroup
 {
 public:
     uint8_t unk00[0xa0];    // 00
-    BSTSmartPointer<BSPathingLOSGridMap> spLOSGridMap;  // a0
+    BSTSmartPointer<BSPathingLOSGridMap> spPathingLOSGridMap;  // a0
 };
 
 // src: PC_PDB_2019 (CombatController)
@@ -293,7 +293,7 @@ void CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearch* apSearch)
             if (pCombatController) {
                 CombatGroup* pCombatGroup = pCombatController->pCombatGroup;
                 if (pCombatGroup)
-                    spLOSGridMap = pCombatGroup->spLOSGridMap;
+                    spLOSGridMap = pCombatGroup->spPathingLOSGridMap;
             }
         }
     }

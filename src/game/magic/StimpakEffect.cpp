@@ -43,7 +43,7 @@ namespace ns_StimpakEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -55,11 +55,11 @@ bool StimpakEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -71,14 +71,14 @@ void ValueModifierEffect_ModifyActorValue(void* a, void* b, float value, void* e
 
 struct Capture
 {
-    void* first;       // 0x00
-    void** second;     // 0x08
-    float* value;       // 0x10
+    void* __this;       // 0x00
+    void** apActor;     // 0x08
+    float* fsecondaryMagnitude;       // 0x10
 };
 
 int StimpakEffect_lambda_f5375c30_operator_call(Capture* self, void* arInfo)
 {
-    ValueModifierEffect_ModifyActorValue(self->first, *self->second, *self->value, arInfo);
+    ValueModifierEffect_ModifyActorValue(self->__this, *self->apActor, *self->fsecondaryMagnitude, arInfo);
     return BSContainer::Continue;
 }
 }   // namespace ns_StimpakEffect_lambda_f5375c30_operator_call
@@ -241,12 +241,12 @@ public:
 
 template <class T>
 struct PointerArray {
-    T** data;
+    T** pBuffer;
     uint64_t unk08;
-    uint32_t size;
+    uint32_t iSize;
 
-    ArrayIterator<T*> begin() { return ArrayIterator<T*>(!size ? 0 : data); }
-    ArrayIterator<T*> end() { return ArrayIterator<T*>(!size ? 0 : data + size); }
+    ArrayIterator<T*> begin() { return ArrayIterator<T*>(!iSize ? 0 : pBuffer); }
+    ArrayIterator<T*> end() { return ArrayIterator<T*>(!iSize ? 0 : pBuffer + iSize); }
 };
 
 struct CombatGroup {
@@ -257,9 +257,9 @@ struct CombatGroup {
     bool IsInactive() const { return ((groupFlags >> 1) & 1) != 0; }
 };
 
-struct GroupSource {
+struct ActorValue {
     uint8_t unk00[0x438];
-    PointerArray<CombatGroup> groups;
+    PointerArray<CombatGroup> ConditionActorValuesA;
 };
 
 struct GroupManager {
@@ -268,23 +268,23 @@ struct GroupManager {
 };
 
 extern GroupManager* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-GroupSource* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 void ValueModifierEffect_ModifyActorValue(void* target, void* source, float strength, CombatGroup* group);
 
 // The arguments every visited group is updated with.
 struct GroupUpdate {
-    void* target;
-    void** source;
-    float* strength;
+    void* __this;
+    void** apActor;
+    float* fsecondaryMagnitude;
 };
 
 // Updates the groups of the given type (5: the source's own groups; 10: all active groups).
 void ActorValue_ForEachActorValue_lambda_f5375c30(GroupUpdate* arFunctor, int32_t aeType) {
     if (aeType == 5) {
-        PointerArray<CombatGroup>& groups = BSTSingletonImplicit_ActorValue_QInstance()->groups;
+        PointerArray<CombatGroup>& groups = BSTSingletonImplicit_ActorValue_QInstance()->ConditionActorValuesA;
         for (ArrayIterator<CombatGroup*> it = groups.begin(), end = groups.end(); it != end; ++it) {
             if (*it) {
-                ValueModifierEffect_ModifyActorValue(arFunctor->target, *arFunctor->source, *arFunctor->strength, *it);
+                ValueModifierEffect_ModifyActorValue(arFunctor->__this, *arFunctor->apActor, *arFunctor->fsecondaryMagnitude, *it);
             }
         }
     } else {
@@ -292,7 +292,7 @@ void ActorValue_ForEachActorValue_lambda_f5375c30(GroupUpdate* arFunctor, int32_
         for (ArrayIterator<CombatGroup*> it = groups.begin(), end = groups.end(); it != end; ++it) {
             CombatGroup* group = *it;
             if (group && (aeType == 10 || group->type == aeType) && !group->IsInactive()) {
-                ValueModifierEffect_ModifyActorValue(arFunctor->target, *arFunctor->source, *arFunctor->strength, group);
+                ValueModifierEffect_ModifyActorValue(arFunctor->__this, *arFunctor->apActor, *arFunctor->fsecondaryMagnitude, group);
             }
         }
     }
@@ -309,9 +309,9 @@ class ActorValueInfo
 {
 public:
     char pad[0x16c];
-    unsigned int uiFlags;   // +0x16c
-    int iType;              // +0x170
-    bool IsFlag1() const { return (uiFlags >> 1) & 1; }
+    unsigned int uFlags;   // +0x16c
+    int eAVType;              // +0x170
+    bool IsFlag1() const { return (uFlags >> 1) & 1; }
 };
 
 class ValueModifierEffect
@@ -342,7 +342,7 @@ struct Lambda
         if (pInfo)
         {
             int iType = riType;
-            if ((iType == 10 || pInfo->iType == iType) && !pInfo->IsFlag1())
+            if ((iType == 10 || pInfo->eAVType == iType) && !pInfo->IsFlag1())
                 rOuter.pThis->ValueModifierEffect::ModifyActorValue(rOuter.rpTarget, rOuter.rfValue, pInfo);
         }
         return BSContainer::kContinue;
@@ -449,12 +449,12 @@ struct StimpakEffect_Finish_Object
     void StimpakEffect_Finish();
 
     uint8_t unk00[0xb8];
-    bool    disabled; // 0xb8
+    bool    EssentialTeammate; // 0xb8
 };
 
 void StimpakEffect_Finish_Object::StimpakEffect_Finish()
 {
-    if (!disabled)
+    if (!EssentialTeammate)
         ValueModifierEffect_Finish();
 }
 
@@ -490,13 +490,13 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-struct Globals
+struct ActorValue
 {
     char pad[0xd8];
-    void* value;        // 0xd8
+    void* pHEALTH;        // 0xd8
 };
 
-Globals* BSTSingletonImplicit_ActorValue_QInstance() throw();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance() throw();
 
 class ActiveEffect_DualValueModifierEffect_ctor
 {
@@ -516,7 +516,7 @@ public:
     StimpakEffect(void* a, void* b, void* c) throw() : ActiveEffect_DualValueModifierEffect_ctor(a, b, c)
     {
         flag = false;
-        value = BSTSingletonImplicit_ActorValue_QInstance()->value;
+        value = BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH;
     }
     virtual ~StimpakEffect();
 };
@@ -668,26 +668,26 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Cls {
     uint8_t unk00[0xb8];
-    uint8_t b0b8;
+    uint8_t EssentialTeammate;
 };
 
 struct Vec {
     uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint8_t* Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 extern "C" void StimpakEffect_SaveGame(Cls* self, Vec* apSaveGameBuffer)
 {
     DualValueModifierEffect_SaveGame(self);
-    uint8_t value = self->b0b8;
-    uint32_t newSize = apSaveGameBuffer->size + 1;
-    if (newSize > apSaveGameBuffer->capacity) {
+    uint8_t value = self->EssentialTeammate;
+    uint32_t newSize = apSaveGameBuffer->iBufferPosition + 1;
+    if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
-    apSaveGameBuffer->data[apSaveGameBuffer->size] = value;
-    apSaveGameBuffer->size = newSize;
+    apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = value;
+    apSaveGameBuffer->iBufferPosition = newSize;
 }
 
 // @f4 0x142a98aa0  bsmain/bspointerhandlemanager.h:615

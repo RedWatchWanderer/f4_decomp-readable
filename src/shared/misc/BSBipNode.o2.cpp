@@ -88,22 +88,22 @@ struct NiObject
 
 struct NiAVObject : NiObject
 {
-    const void* name;
-    NiTimeController* controllers;
-    NiExtraDataContainer* extraData;
-    NiNode* parent;
-    NiTransform local;
-    NiTransform world;
-    NiBound worldBound;
-    NiTransform previousWorld;
-    NiCollisionObject* collisionObject;
-    uint64_t flags;
-    uintptr_t userData;
-    float fadeAmount;
-    int8_t multType;
-    int8_t meshLodFadeLevel;
-    int8_t currentMeshLod;
-    int8_t previousMeshLod;
+    const void* m_kName;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    NiBound m_kWorldBound;
+    NiTransform m_kPreviousWorld;
+    NiCollisionObject* m_spCollisionObject;
+    uint64_t m_uFlags;
+    uintptr_t uiUserData;
+    float fFadeAmount;
+    int8_t eMultType;
+    int8_t cMeshLODFadingLevel;
+    int8_t ucCurrentMeshLODLevel;
+    int8_t ucPreviousMeshLODLevel;
 };
 
 struct ChildArray

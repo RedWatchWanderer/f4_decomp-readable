@@ -17,10 +17,10 @@ extern void *hkStringPtr_operator_assign_char(void *self, const char *string);
 class hkStringBuf {
 public:
   hkStringBuf() {
-    m_data = m_inplace;
+    m_data = m_string_m_storage;
     m_string_m_capacityAndFlags = 0x80000080;
     m_string_m_size = 1;
-    m_inplace[0] = 0;
+    m_string_m_storage[0] = 0;
   }
   ~hkStringBuf() {
     m_string_m_size = 0;
@@ -36,7 +36,7 @@ public:
   char *m_data;
   int m_string_m_size;
   int m_string_m_capacityAndFlags;
-  char m_inplace[128];
+  char m_string_m_storage[128];
 };
 
 struct hkStringPtr {
@@ -106,12 +106,12 @@ class hkbGenerator : public hkbNode {};
 
 class hkbBindable : public hkReferencedObject {
 public:
-  hkbBindable() : m_areBindablesCached(false), m_hasChanged(false) {}
+  hkbBindable() : m_areBindablesCached(false), m_hasEnableChanged(false) {}
   virtual void collectBindables();
   hkRefPtr<hkReferencedObject> m_variableBindingSet;
   hkArray<void *> m_cachedBindables;
   hkBool m_areBindablesCached;
-  hkBool m_hasChanged;
+  hkBool m_hasEnableChanged;
 };
 
 class hkbBlenderGeneratorChild : public hkbBindable {
@@ -178,7 +178,7 @@ public:
 };
 struct hkbCharacter {
   char m_pad[0x80];
-  hkbBehaviorGraph *m_behavior;
+  hkbBehaviorGraph *m_behaviorGraph;
 };
 class hkbContext {
 public:
@@ -250,7 +250,7 @@ public:
 
 // src: PC_PDB_2019 0x141a66ba0
 void hkbProceduralBlenderGenerator::updateWeights(const hkbContext &context) {
-  hkbBehaviorGraph *behavior = context.m_behavior ? context.m_behavior : context.m_character->m_behavior;
+  hkbBehaviorGraph *behavior = context.m_behavior ? context.m_behavior : context.m_character->m_behaviorGraph;
   hkbBlenderGenerator *blender = (hkbBlenderGenerator *)behavior->getNodeClone((hkbNode *)m_blender);
   if (blender) {
     WeightBuf weights(getNumGenerators());

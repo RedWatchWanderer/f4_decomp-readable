@@ -7,13 +7,13 @@
 
 // @f4 0x141457200  game/script/bindings/BGSBGSComponentBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 8 as "Component".  src: STRING "Component"
 void GameScript_BindBGSComponentTypeToScript(Holder* holder)
 {
-    holder->sink->Report(8, "Component");
+    holder->pPtr->Report(8, "Component");
 }
 
 // @f4 0x142add750  bsscript/bsscriptconstants.h:46

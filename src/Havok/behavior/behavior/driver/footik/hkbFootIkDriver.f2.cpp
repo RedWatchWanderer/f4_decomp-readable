@@ -71,7 +71,7 @@ public:
   };
   struct Tracks {
     int m_numBytes, m_numTracks;
-    char masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   hkQsTransformf &getWorldFromModel() {
@@ -181,7 +181,7 @@ public:
   };
   struct Tracks {
     int m_numBytes, m_numTracks;
-    char masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   enum StandardTracks { TRACK_WORLD_FROM_MODEL = 0 };

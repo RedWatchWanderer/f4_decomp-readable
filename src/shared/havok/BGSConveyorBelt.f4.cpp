@@ -93,28 +93,28 @@ struct ScopedReadLock {
     }
 };
 
-struct Inner100 {
+struct ExtraDataList {
     uint8_t unk00[8];
-    uint8_t sub8[0x18];
-    BSReadWriteLock lock20;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
-struct Obj0057120 {
+struct TESObjectREFR {
     uint8_t unk00[0x100];
-    Inner100* inner100;
+    ExtraDataList* spExtraList;
 };
 
 extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 extern void* ExtraInitActions_Find(void* entry, uint32_t idx);
 
 // src: PC_PDB_2019 0x140057120
-bool LocalFn(Obj0057120* arReference) {
-    Inner100* inner = arReference->inner100;
+bool LocalFn(TESObjectREFR* arReference) {
+    ExtraDataList* inner = arReference->spExtraList;
     void* s = nullptr;
     void* e;
     {
-        ScopedReadLock guard(&inner->lock20);
-        e = BaseExtraList_GetExtraData(inner->sub8, EXTRA_INITACTIONS);
+        ScopedReadLock guard(&inner->ExtraRWLock);
+        e = BaseExtraList_GetExtraData(inner->ExtraData, EXTRA_INITACTIONS);
     }
     if (e) {
         s = ExtraInitActions_Find(e, 2);
@@ -146,27 +146,27 @@ struct Sub30 {
     uint8_t b30;
 };
 
-struct Inner100 {
+struct ExtraDataList {
     uint8_t unk00[8];
-    uint8_t sub8[0x18];
-    BSReadWriteLock lock20;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
-struct Obj0057380 {
+struct TESObjectREFR {
     uint8_t unk00[0x100];
-    Inner100* inner100;
+    ExtraDataList* spExtraList;
 };
 
 extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 extern Sub30* ExtraInitActions_Find(void* entry, uint32_t idx);
 
 // src: PC_PDB_2019 0x140057380
-bool LocalFn(Obj0057380* arReference) {
-    Inner100* inner = arReference->inner100;
+bool LocalFn(TESObjectREFR* arReference) {
+    ExtraDataList* inner = arReference->spExtraList;
     void* e;
     {
-        ScopedReadLock guard(&inner->lock20);
-        e = BaseExtraList_GetExtraData(inner->sub8, EXTRA_INITACTIONS);
+        ScopedReadLock guard(&inner->ExtraRWLock);
+        e = BaseExtraList_GetExtraData(inner->ExtraData, EXTRA_INITACTIONS);
     }
     if (e) {
         Sub30* s = ExtraInitActions_Find(e, 2);
@@ -256,9 +256,9 @@ namespace BGSConveyorBelt
         void SetSurfaceVelocity(hknpBSWorld& arWorld, const bhkNPCollisionObject& arColObj, hknpSurfaceVelocity* apSurfaceVelocity);
 
         uint8_t pad00[0x10];
-        hknpSurfaceVelocity* pSurfaceVelocity;   // 10
+        hknpSurfaceVelocity* spSurfVel;   // 10
         uint8_t pad18[0x30 - 0x18];
-        bool bEnabled;                           // 30
+        bool On;                           // 30
     };
 }
 
@@ -276,7 +276,7 @@ struct ApplySurfaceVelocityLambda
 {
     BSVisit::BSVisitControl BGSConveyorBelt_lambda_35216c8d_operator_call(bhkNPCollisionObject* apColObj) const;
 
-    BGSConveyorBelt::ConveyorBelt* pBelt;
+    BGSConveyorBelt::ConveyorBelt* __this;
 };
 
 // src: PC_PDB_2019 0x1400578f0 (<lambda_35216c8d724d3d94cbef3f88da84fd32>::operator())
@@ -285,10 +285,10 @@ BSVisit::BSVisitControl ApplySurfaceVelocityLambda::BGSConveyorBelt_lambda_35216
     bhkWorldLock lock(apColObj->AccessWorld(), bhkWorldLock::kWrite);
     if (hknpBSWorld* pWorld = apColObj->AccessWorld())
     {
-        if (pBelt->bEnabled)
-            pBelt->SetSurfaceVelocity(*pWorld, *apColObj, pBelt->pSurfaceVelocity);
+        if (__this->On)
+            __this->SetSurfaceVelocity(*pWorld, *apColObj, __this->spSurfVel);
         else
-            pBelt->SetSurfaceVelocity(*pWorld, *apColObj, 0);
+            __this->SetSurfaceVelocity(*pWorld, *apColObj, 0);
     }
     return BSVisit::kContinue;
 }
@@ -301,8 +301,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock
@@ -322,7 +322,7 @@ struct Result;
 struct ExtraDataList
 {
     char pad00[8];
-    char entries[0x18];         // 0x08
+    char ExtraData[0x18];         // 0x08
     BSReadWriteLock ExtraRWLock;     // 0x20
 };
 
@@ -344,7 +344,7 @@ Result* TESObjectREFR::BGSConveyorBelt_GetConveyorBelt()
     Found* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
-        pextra = BaseExtraList_GetExtraData(t->entries, EXTRA_INITACTIONS);
+        pextra = BaseExtraList_GetExtraData(t->ExtraData, EXTRA_INITACTIONS);
     }
     if (pextra)
         return ExtraInitActions_Find(pextra, 2);
@@ -379,7 +379,7 @@ public:
     BSFixedString(BSFixedString const&);
     ~BSFixedString();
 
-    uint8_t data[0x8];
+    uint8_t pData[0x8];
 };
 
 
@@ -447,7 +447,7 @@ void BSFixedString_ctor(void* string);
 struct BSFixedString {
     BSFixedString() { BSFixedString_ctor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 // An action run when an object is set up.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
@@ -500,31 +500,31 @@ public:
 
 template <class T>
 struct NiPointer {
-    NiPointer() : object(0) {}
-    NiPointer(T* p) : object(p) {
-        if (object) {
-            _InterlockedIncrement(&object->refCount);
+    NiPointer() : m_pObject(0) {}
+    NiPointer(T* p) : m_pObject(p) {
+        if (m_pObject) {
+            _InterlockedIncrement(&m_pObject->refCount);
         }
     }
-    NiPointer(const NiPointer& other) : object(other.object) {
-        if (object) {
-            _InterlockedIncrement(&object->refCount);
+    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) {
+        if (m_pObject) {
+            _InterlockedIncrement(&m_pObject->refCount);
         }
     }
     ~NiPointer() {
-        T* current = object;
+        T* current = m_pObject;
         if (current && _InterlockedDecrement(&current->refCount) == 0) {
             current->DeleteThis();
         }
     }
-    T* get() const { return object; }
+    T* get() const { return m_pObject; }
 
-    T* object;
+    T* m_pObject;
 };
 
 struct Process;
 struct BSFlattenedBoneRef {
-    NiPointer<NiRefObject> item;
+    NiPointer<NiRefObject> spBaseObj;
     int32_t iBone;
 };
 
@@ -677,8 +677,8 @@ public:
 
 struct ConveyorBelt;
 struct QueryContext {
-    ConveyorBelt* query;
-    uint32_t* result;
+    ConveyorBelt* __this;
+    uint32_t* res;
 };
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(NiRefObject* item, QueryContext* context);
@@ -687,7 +687,7 @@ struct ConveyorBelt {
     uint32_t BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor);
 
     uint8_t unk00[0x18];
-    uint8_t key[8];
+    uint8_t Target[8];
 };
 
 // Runs the query against the actor's item (1 = continue, 2 = done).
@@ -697,11 +697,11 @@ uint32_t ConveyorBelt::BGSConveyorBelt_ConveyorBelt_OnInit(Actor* actor) {
     if (process) {
         BSFlattenedBoneRef refData;
         refData.iBone = -1;
-        if (BSFlattenedBoneTree_GetBoneByName(process, key, &refData)) {
+        if (BSFlattenedBoneTree_GetBoneByName(process, Target, &refData)) {
             QueryContext context;
-            context.query = this;
-            context.result = &result;
-            BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(refData.item.get(), &context);
+            context.__this = this;
+            context.res = &result;
+            BSVisit_TraverseScenegraphNPCollision_lambda_fc2cdbda(refData.spBaseObj.get(), &context);
             if (result == 1) {
                 result = 2;
             }
@@ -731,10 +731,10 @@ private:
 
 class BSFlattenedBoneRef {
 public:
-    BSFlattenedBoneRef() : object(0), boneIndex(-1) {}
-    ~BSFlattenedBoneRef() { if (object) object->DecRefCount(); }
-    NiAVObject* object;
-    int boneIndex;
+    BSFlattenedBoneRef() : spBaseObj(0), iBone(-1) {}
+    ~BSFlattenedBoneRef() { if (spBaseObj) spBaseObj->DecRefCount(); }
+    NiAVObject* spBaseObj;
+    int iBone;
 };
 
 class BSFlattenedBoneTree {
@@ -757,7 +757,7 @@ private:
 }
 
 // BSVisit::TraverseScenegraphNPCollision specialized for Remove's visitor.
-struct ClearSurfaceVelocity { BGSConveyorBelt::ConveyorBelt* belt; };
+struct ClearSurfaceVelocity { BGSConveyorBelt::ConveyorBelt* __this; };
 namespace BSVisit { enum BSVisitControl : int; }
 extern "C" BSVisit::BSVisitControl BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(NiAVObject*, const ClearSurfaceVelocity&);
 
@@ -771,7 +771,7 @@ BGSConveyorBelt::Errors BGSConveyorBelt::ConveyorBelt::Remove(TESObjectREFR& arR
             BSFlattenedBoneRef refData;
             if (BSFlattenedBoneTree::GetBoneByName(p3d, Target, refData)) {
                 ClearSurfaceVelocity visitor = { this };
-                BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(refData.object, visitor);
+                BSVisit_TraverseScenegraphNPCollision_lambda_1365669b(refData.spBaseObj, visitor);
             }
         }
         spSurfVel = 0;

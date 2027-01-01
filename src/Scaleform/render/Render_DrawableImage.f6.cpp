@@ -35,14 +35,14 @@ struct Point {
     __forceinline Point(const Point& o) { SetPoint(o.x, o.y); }
 };
 
-struct ContextNotify {
+struct Scaleform_Render_ContextImpl_Context {
     uint8_t pad00[0x93];
-    uint8_t flag93;
+    uint8_t DIChangesRequired;
 };
 
 struct DrawableImageContext {
     uint8_t pad00[0x148];
-    ContextNotify* pControlContext;
+    Scaleform_Render_ContextImpl_Context* pControlContext;
 };
 
 struct DrawableImage : public RefCounted {
@@ -50,23 +50,23 @@ struct DrawableImage : public RefCounted {
     int32_t Width;
     int32_t Height;
     uint8_t pad44[0x0c];
-    uint8_t* pCmdQueue;
+    uint8_t* pQueue;
     uint8_t pad58[0x58];
     DrawableImageContext* pContext;
 
     template <class C>
     __forceinline void addCommand(const C& cmd) {
         if (pContext && pContext->pControlContext) {
-            pContext->pControlContext->flag93 = 1;
+            pContext->pControlContext->DIChangesRequired = 1;
         }
         if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, this)) {
-            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pCmdQueue, sizeof(C), pCmdQueue + 0x70);
+            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pQueue, sizeof(C), pQueue + 0x70);
             if (mem) {
                 new (mem) C(cmd);
             }
             typedef uint8_t (__fastcall *GetCapsFn)(const void*);
             if ((((GetCapsFn)cmd.vtable[3])(&cmd) & 0x10) != 0) {
-                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pCmdQueue);
+                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
             }
         }
     }
@@ -175,14 +175,14 @@ struct Point {
     __forceinline Point(const Point& o) { SetPoint(o.x, o.y); }
 };
 
-struct ContextNotify {
+struct Scaleform_Render_ContextImpl_Context {
     uint8_t pad00[0x93];
-    uint8_t flag93;
+    uint8_t DIChangesRequired;
 };
 
 struct DrawableImageContext {
     uint8_t pad00[0x148];
-    ContextNotify* pControlContext;
+    Scaleform_Render_ContextImpl_Context* pControlContext;
 };
 
 struct DrawableImage : public RefCounted {
@@ -190,23 +190,23 @@ struct DrawableImage : public RefCounted {
     int32_t Width;
     int32_t Height;
     uint8_t pad44[0x0c];
-    uint8_t* pCmdQueue;
+    uint8_t* pQueue;
     uint8_t pad58[0x58];
     DrawableImageContext* pContext;
 
     template <class C>
     __forceinline void addCommand(const C& cmd) {
         if (pContext && pContext->pControlContext) {
-            pContext->pControlContext->flag93 = 1;
+            pContext->pControlContext->DIChangesRequired = 1;
         }
         if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, this)) {
-            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pCmdQueue, sizeof(C), pCmdQueue + 0x70);
+            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pQueue, sizeof(C), pQueue + 0x70);
             if (mem) {
                 new (mem) C(cmd);
             }
             typedef uint8_t (__fastcall *GetCapsFn)(const void*);
             if ((((GetCapsFn)cmd.vtable[3])(&cmd) & 0x10) != 0) {
-                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pCmdQueue);
+                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
             }
         }
     }
@@ -4436,14 +4436,14 @@ struct Point {
     __forceinline Point(const Point& o) { SetPoint(o.x, o.y); }
 };
 
-struct ContextNotify {
+struct Scaleform_Render_ContextImpl_Context {
     uint8_t pad00[0x93];
-    uint8_t flag93;
+    uint8_t DIChangesRequired;
 };
 
 struct DrawableImageContext {
     uint8_t pad00[0x148];
-    ContextNotify* notify;
+    Scaleform_Render_ContextImpl_Context* pControlContext;
 };
 
 struct DrawableImage : public RefCounted {
@@ -4451,23 +4451,23 @@ struct DrawableImage : public RefCounted {
     int32_t Width;
     int32_t Height;
     uint8_t pad44[0x0c];
-    uint8_t* pCmdQueue;
+    uint8_t* pQueue;
     uint8_t pad58[0x58];
     DrawableImageContext* pContext;
 };
 
 struct Ptr {
-    RefCounted* p;
+    RefCounted* pObject;
     __forceinline Ptr(RefCounted* o) {
         if (o) o->AddRef();
-        p = o;
+        pObject = o;
     }
     __forceinline Ptr(const Ptr& other) {
-        if (other.p) other.p->AddRef();
-        p = other.p;
+        if (other.pObject) other.pObject->AddRef();
+        pObject = other.pObject;
     }
     __forceinline ~Ptr() {
-        if (p) p->Release();
+        if (pObject) pObject->Release();
     }
 };
 
@@ -4486,24 +4486,24 @@ struct DICommand_HitTestBase : public DICommand {
 };
 
 struct DICommand_HitTest : public DICommand_HitTestBase {
-    Ptr pSecondImage;
+    Ptr SecondImage;
     Rect SecondArea;
     Point FirstPoint;
     Point SecondPoint;
-    uint32_t FirstAlpha;
-    uint32_t SecondAlpha;
-    bool* pResult;
+    uint32_t FirstThreshold;
+    uint32_t SecondThreshold;
+    bool* Result;
 
     __forceinline DICommand_HitTest(DrawableImage* img, const Point& p1,
                                           const Rect& secondRect, uint32_t a1, bool* pRes)
         : DICommand_HitTestBase(img),
-          pSecondImage(0),
+          SecondImage(0),
           SecondArea(secondRect),
           FirstPoint(p1),
           SecondPoint(),
-          FirstAlpha(a1),
-          SecondAlpha(0),
-          pResult(pRes) {}
+          FirstThreshold(a1),
+          SecondThreshold(0),
+          Result(pRes) {}
 };
 
 // Queues or executes a HitTest drawable image command against a rectangle and alpha threshold.
@@ -4511,17 +4511,17 @@ struct DICommand_HitTest : public DICommand_HitTestBase {
 bool LocalHitTest(DrawableImage* self, const Point& firstPoint, Rect& secondImage, uint32_t alphaThreshold) {
     bool result;
     DICommand_HitTest cmd(self, firstPoint, secondImage, alphaThreshold, &result);
-    if (self->pContext && self->pContext->notify) {
-        self->pContext->notify->flag93 = 1;
+    if (self->pContext && self->pContext->pControlContext) {
+        self->pContext->pControlContext->DIChangesRequired = 1;
     }
     if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, self)) {
-        void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(self->pCmdQueue, sizeof(DICommand_HitTest), self->pCmdQueue + 0x70);
+        void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(self->pQueue, sizeof(DICommand_HitTest), self->pQueue + 0x70);
         if (mem) {
             Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(mem, &cmd);
         }
         typedef uint8_t (__fastcall *GetCapsFn)(const void*);
         if ((((GetCapsFn)cmd.vtable[3])(&cmd) & 0x10) != 0) {
-            Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(self->pCmdQueue);
+            Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(self->pQueue);
         }
     }
     return result;
@@ -4558,14 +4558,14 @@ struct Point {
     __forceinline Point(const Point& o) { SetPoint(o.x, o.y); }
 };
 
-struct ContextNotify {
+struct Scaleform_Render_ContextImpl_Context {
     uint8_t pad00[0x93];
-    uint8_t flag93;
+    uint8_t DIChangesRequired;
 };
 
 struct Context {
     uint8_t pad00[0x148];
-    ContextNotify* notify;
+    Scaleform_Render_ContextImpl_Context* pControlContext;
 };
 
 struct DrawableImage : public ImageBase {
@@ -4573,40 +4573,40 @@ struct DrawableImage : public ImageBase {
     int32_t Width;
     int32_t Height;
     uint8_t pad44[0x0c];
-    uint8_t* pCmdQueue;
+    uint8_t* pQueue;
     uint8_t pad58[0x58];
     Context* pContext;
 
     template <class C>
     __forceinline void addCommand(const C& cmd) {
-        if (pContext && pContext->notify) {
-            pContext->notify->flag93 = 1;
+        if (pContext && pContext->pControlContext) {
+            pContext->pControlContext->DIChangesRequired = 1;
         }
         if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, this)) {
-            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pCmdQueue, sizeof(C), pCmdQueue + 0x70);
+            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pQueue, sizeof(C), pQueue + 0x70);
             if (mem) {
                 new (mem) C(cmd);
             }
             typedef uint8_t (__fastcall *GetCapsFn)(const void*);
             if ((((GetCapsFn)cmd.vtable[3])(&cmd) & 0x10) != 0) {
-                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pCmdQueue);
+                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
             }
         }
     }
 };
 
 struct Ptr {
-    ImageBase* p;
+    ImageBase* pObject;
     __forceinline Ptr(ImageBase* o) {
         if (o) o->AddRef();
-        p = o;
+        pObject = o;
     }
     __forceinline Ptr(const Ptr& other) {
-        if (other.p) other.p->AddRef();
-        p = other.p;
+        if (other.pObject) other.pObject->AddRef();
+        pObject = other.pObject;
     }
     __forceinline ~Ptr() {
-        if (p) p->Release();
+        if (pObject) pObject->Release();
     }
 };
 
@@ -4625,22 +4625,22 @@ struct DICommand_HitTestBase : public DICommand {
 };
 
 struct DICommand_HitTest : public DICommand_HitTestBase {
-    Ptr pSecondImage;
-    Rect RectPad;
+    Ptr SecondImage;
+    Rect SecondArea;
     Point FirstPoint;
     Point SecondPoint;
-    uint32_t FirstAlpha;
-    uint32_t SecondAlpha;
-    bool* pResult;
+    uint32_t FirstThreshold;
+    uint32_t SecondThreshold;
+    bool* Result;
 
     __forceinline DICommand_HitTest(DrawableImage* img, ImageBase* secondImg,
                                         const Point& p1, const Point& p2,
                                         uint32_t a1, uint32_t a2, bool* pRes)
         : DICommand_HitTestBase(img),
-          pSecondImage(secondImg),
-          RectPad(0, 0, 0, 0),
+          SecondImage(secondImg),
+          SecondArea(0, 0, 0, 0),
           FirstPoint(p1), SecondPoint(p2),
-          FirstAlpha(a1), SecondAlpha(a2), pResult(pRes) {}
+          FirstThreshold(a1), SecondThreshold(a2), Result(pRes) {}
 };
 
 // Queues or executes a HitTest drawable image command against another image and returns the hit result.
@@ -4650,17 +4650,17 @@ bool LocalHitTest(DrawableImage* self, ImageBase* secondImage,
                  uint32_t firstThreshold, uint32_t secondThreshold) {
     bool result;
     DICommand_HitTest cmd(self, secondImage, firstPoint, secondPoint, firstThreshold, secondThreshold, &result);
-    if (self->pContext && self->pContext->notify) {
-        self->pContext->notify->flag93 = 1;
+    if (self->pContext && self->pContext->pControlContext) {
+        self->pContext->pControlContext->DIChangesRequired = 1;
     }
     if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, self)) {
-        void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(self->pCmdQueue, sizeof(DICommand_HitTest), self->pCmdQueue + 0x70);
+        void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(self->pQueue, sizeof(DICommand_HitTest), self->pQueue + 0x70);
         if (mem) {
             Scaleform_Render_DICommand_HitTest_ctor_DICommand_HitTest(mem, &cmd);
         }
         typedef uint8_t (__fastcall *GetCapsFn)(const void*);
         if ((((GetCapsFn)cmd.vtable[3])(&cmd) & 0x10) != 0) {
-            Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(self->pCmdQueue);
+            Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(self->pQueue);
         }
     }
     return result;
@@ -4696,14 +4696,14 @@ struct Point {
     __forceinline Point(const Point& o) { SetPoint(o.x, o.y); }
 };
 
-struct ContextNotify {
+struct Scaleform_Render_ContextImpl_Context {
     uint8_t pad00[0x93];
-    uint8_t flag93;
+    uint8_t DIChangesRequired;
 };
 
 struct DrawableImageContext {
     uint8_t pad00[0x148];
-    ContextNotify* notify;
+    Scaleform_Render_ContextImpl_Context* pControlContext;
 };
 
 struct DrawableImage : public RefCounted {
@@ -4711,23 +4711,23 @@ struct DrawableImage : public RefCounted {
     int32_t Width;
     int32_t Height;
     uint8_t pad44[0x0c];
-    uint8_t* pCmdQueue;
+    uint8_t* pQueue;
     uint8_t pad58[0x58];
     DrawableImageContext* pContext;
 
     template <class C>
     __forceinline void addCommand(const C& cmd) {
-        if (pContext && pContext->notify) {
-            pContext->notify->flag93 = 1;
+        if (pContext && pContext->pControlContext) {
+            pContext->pControlContext->DIChangesRequired = 1;
         }
         if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, this)) {
-            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pCmdQueue, sizeof(C), pCmdQueue + 0x70);
+            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pQueue, sizeof(C), pQueue + 0x70);
             if (mem) {
                 new (mem) C(cmd);
             }
             typedef uint8_t (__fastcall *GetCapsFn)(const void*);
             if ((((GetCapsFn)cmd.vtable[3])(&cmd) & 0x10) != 0) {
-                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pCmdQueue);
+                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
             }
         }
     }
@@ -4905,7 +4905,7 @@ class Context
 {
 public:
     std::aligned_storage<0x93, 1>::type CaptureState;
-    bool DrawableImageChanges;
+    bool DIChangesRequired;
 };
 }
 
@@ -4999,7 +4999,7 @@ struct DICommand_PerlinNoise : DICommand
         NumOctaves = numOctaves;
         RandomSeed = randomSeed;
         Stitch = stitch;
-        Fractal = fractal;
+        FractalNoise = fractal;
         ChannelMask = channelMask;
         GrayScale = grayScale;
         OffsetCount = offsetCount < MaxOffsets ? offsetCount : MaxOffsets;
@@ -5013,7 +5013,7 @@ struct DICommand_PerlinNoise : DICommand
     unsigned int NumOctaves;
     unsigned int RandomSeed;
     bool Stitch;
-    bool Fractal;
+    bool FractalNoise;
     unsigned int ChannelMask;
     bool GrayScale;
     float Offsets[MaxOffsets * 2];
@@ -5035,7 +5035,7 @@ void DrawableImage::PerlinNoise(float frequencyX, float frequencyY, unsigned int
     {
         ContextImpl::Context* controlContext = context->pControlContext;
         if (controlContext)
-            controlContext->DrawableImageChanges = true;
+            controlContext->DIChangesRequired = true;
     }
 
     if (!command.ExecuteSWOnAddCommand(this))
@@ -5083,14 +5083,14 @@ struct Point {
     __forceinline Point(const Point& o) { SetPoint(o.x, o.y); }
 };
 
-struct ContextNotify {
+struct Scaleform_Render_ContextImpl_Context {
     uint8_t pad00[0x93];
-    uint8_t flag93;
+    uint8_t DIChangesRequired;
 };
 
 struct Context {
     uint8_t pad00[0x148];
-    ContextNotify* notify;
+    Scaleform_Render_ContextImpl_Context* pControlContext;
 };
 
 struct DrawableImage : public RefCounted {
@@ -5098,23 +5098,23 @@ struct DrawableImage : public RefCounted {
     int32_t Width;
     int32_t Height;
     uint8_t pad44[0x0c];
-    uint8_t* pCmdQueue;
+    uint8_t* pQueue;
     uint8_t pad58[0x58];
     Context* pContext;
 
     template <class C>
     __forceinline void addCommand(const C& cmd) {
-        if (pContext && pContext->notify) {
-            pContext->notify->flag93 = 1;
+        if (pContext && pContext->pControlContext) {
+            pContext->pControlContext->DIChangesRequired = 1;
         }
         if (!Scaleform_Render_DICommand_ExecuteSWOnAddCommand(&cmd, this)) {
-            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pCmdQueue, sizeof(C), pCmdQueue + 0x70);
+            void* mem = Scaleform_Render_DICommandQueue_allocCommandFromPage(pQueue, sizeof(C), pQueue + 0x70);
             if (mem) {
                 new (mem) C(cmd);
             }
             typedef uint8_t (__fastcall *GetCapsFn)(const void*);
             if ((((GetCapsFn)cmd.vtable[3])(&cmd) & 0x10) != 0) {
-                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pCmdQueue);
+                Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(pQueue);
             }
         }
     }

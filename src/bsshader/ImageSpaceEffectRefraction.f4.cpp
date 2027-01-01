@@ -55,7 +55,7 @@ public:
                          BSGraphics::TextureFilterMode aeFilter1);
 
     uint8_t unk08[0x28 - 0x08];
-    NiTPrimitiveArray<ImageSpaceShaderParam*> kEffectParams;
+    NiTPrimitiveArray<ImageSpaceShaderParam*> pEffectParamList;
     NiTPrimitiveArray<void*> kTextures;
     uint8_t unk58[0xb0 - 0x58];
     uint8_t kRefractionData[8];
@@ -73,13 +73,13 @@ public:
     ImageSpaceEffect* AsEffect() { return reinterpret_cast<ImageSpaceEffect*>(reinterpret_cast<char*>(this) + 0x118); }
 
     uint8_t unk000[0x120];
-    bool bEnabled;
+    bool bIsActive;
     uint8_t unk121[0x1c0 - 0x121];
-    bool bUpdated;
+    bool bUseDynamicResolution;
     uint8_t unk1C1[0x1f0 - 0x1c1];
-    int iConstantGroups;
+    int VertexConstantNamesA_iSize;
     uint8_t unk1F4[0x208 - 0x1f4];
-    int iConstantCount;
+    int PixelConstantNamesA_iSize;
 
     static ImageSpaceShader* FromEffect(ImageSpaceEffect* apEffect)
     {
@@ -113,8 +113,8 @@ void ImageSpaceEffectRefraction::Setup(ImageSpaceManager* apManager, ImageSpaceE
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&kTextures, 3);
     ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam();
     ImageSpaceShader* pshader = ImageSpaceShader::FromEffect(apManager->GetEffect(80));
-    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
-    kEffectParams.SetAt(0, pparam);
+    pparam->ResizeConstantGroup(pshader->VertexConstantNamesA_iSize - 1, pshader->PixelConstantNamesA_iSize);
+    pEffectParamList.SetAt(0, pparam);
     SetEffectInputs(0, 1, 2, static_cast<BSGraphics::TextureFilterMode>(1), static_cast<BSGraphics::TextureFilterMode>(0));
     SetEffect(0, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
     ImageSpaceTexture_SetTextureRenderTarget(kRefractionData, 14);

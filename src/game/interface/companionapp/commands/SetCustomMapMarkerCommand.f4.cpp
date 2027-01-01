@@ -62,9 +62,9 @@ public:
 
 private:
     void* resultData;
-    unsigned int commandID;
-    bool succeeded;
-    bool complete;
+    unsigned int uiCommandId;
+    bool bSucceeded;
+    bool bShouldReply;
 };
 
 class PipboyCommand {
@@ -82,15 +82,15 @@ public:
     const PipboyCommandResult* DoExecute() override;
 
 private:
-    float x, y;
-    bool localMap;
+    float fPositionX, fPositionY;
+    bool isLocalMap;
 };
 
 // src: PC_PDB_2019 0x1409fa080
 const PipboyCommandResult* SetCustomMapMarkerCommand::DoExecute()
 {
     TESForm* pmarkerSpace;
-    if (localMap) {
+    if (isLocalMap) {
         if (pPlayer_2->GetWorldspace())
             pmarkerSpace = pPlayer_2->GetWorldspace();
         else
@@ -99,8 +99,8 @@ const PipboyCommandResult* SetCustomMapMarkerCommand::DoExecute()
         pmarkerSpace = WorldCameraMode::DetermineMapWorld();
     }
     if (pmarkerSpace) {
-        NiPoint3 markerMapCoord = { x, y, 0.0f };
-        if (!localMap && !(static_cast<TESWorldSpace*>(pmarkerSpace)->worldFlags & TESWorldSpace::kNoMapCoordinateAdjustment))
+        NiPoint3 markerMapCoord = { fPositionX, fPositionY, 0.0f };
+        if (!isLocalMap && !(static_cast<TESWorldSpace*>(pmarkerSpace)->worldFlags & TESWorldSpace::kNoMapCoordinateAdjustment))
             static_cast<TESWorldSpace*>(pmarkerSpace)->AdjustMapMarkerCoord(markerMapCoord, true);
         pPlayer_2->SetPlayerMapMarker(markerMapCoord, pmarkerSpace);
     }

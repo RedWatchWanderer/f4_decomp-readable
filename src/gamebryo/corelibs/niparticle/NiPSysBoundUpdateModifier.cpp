@@ -26,10 +26,10 @@ struct NiPSysBoundUpdateModifier
 {
 	void* vtbl;
 	char pad08[0x28];
-	uint16_t updateSkip;    // +0x30
-	uint16_t updateCount;   // +0x32
+	uint16_t m_sUpdateSkip;    // +0x30
+	uint16_t m_usUpdateCount;   // +0x32
 	char pad34[4];
-	NiBound* system;           // +0x38
+	NiBound* m_pkSkipBounds;           // +0x38
 };
 
 extern void* NiPSysBoundUpdateModifier_vftable;  // NiPSysBoundUpdateModifier vtable
@@ -61,13 +61,13 @@ NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self,
 		NiPSysModifier_ctor(memory);
 		clone = (NiPSysBoundUpdateModifier*)memory;
 		clone->vtbl = &NiPSysBoundUpdateModifier_vftable;
-		clone->updateSkip = 0;
-		clone->updateCount = 0;
-		clone->system = 0;
+		clone->m_sUpdateSkip = 0;
+		clone->m_usUpdateCount = 0;
+		clone->m_pkSkipBounds = 0;
 	} else
 		clone = 0;
 	NiPSysModifier_CopyMembers(self, clone, &kCloning);
-	NiPSysBoundUpdateModifier_SetUpdateSkip(clone, self->updateSkip);
+	NiPSysBoundUpdateModifier_SetUpdateSkip(clone, self->m_sUpdateSkip);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -107,21 +107,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -129,7 +129,7 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysBoundUpdateModifier
 {
 	char pad00[0x30];
-	uint16_t updateSkip;  // +0x30
+	uint16_t m_sUpdateSkip;  // +0x30
 };
 
 void NiPSysModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStream* stream);
@@ -138,13 +138,13 @@ void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, ui
 void NiPSysBoundUpdateModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStream& kStream)
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
-	if (kStream.fileVersion <= 0x0A010064) {
+	if (kStream.m_uiNifFileVersion <= 0x0A010064) {
 		uint16_t skip;
 		StreamRead(&kStream, &skip, 2);
 		NiPSysBoundUpdateModifier_SetUpdateSkip(self, skip);
 	} else {
-		StreamRead(&kStream, &self->updateSkip, 2);
-		NiPSysBoundUpdateModifier_SetUpdateSkip(self, self->updateSkip);
+		StreamRead(&kStream, &self->m_sUpdateSkip, 2);
+		NiPSysBoundUpdateModifier_SetUpdateSkip(self, self->m_sUpdateSkip);
 	}
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_LoadBinary
@@ -312,10 +312,10 @@ public:
 	NiPSysBoundUpdateModifier(const char* name, uint16_t order) throw();
 	virtual ~NiPSysBoundUpdateModifier();
 
-	uint16_t updateSkip;	// 0x30
-	uint16_t counter;		// 0x32
+	uint16_t m_sUpdateSkip;	// 0x30
+	uint16_t m_usUpdateCount;		// 0x32
 	char pad34[4];
-	NiBound* bound;			// 0x38
+	NiBound* m_pkSkipBounds;			// 0x38
 };
 
 void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, uint16_t order) throw();
@@ -323,9 +323,9 @@ void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, ui
 NiPSysBoundUpdateModifier::NiPSysBoundUpdateModifier(const char* pcName, uint16_t sUpdateSkip) throw()
 	: NiPSysModifier_ctor_BSFixedString_(BSFixedString(pcName), 0x1b58)
 {
-	counter = 0;
-	bound = 0;
-	updateSkip = sUpdateSkip;
+	m_usUpdateCount = 0;
+	m_pkSkipBounds = 0;
+	m_sUpdateSkip = sUpdateSkip;
 	NiPSysBoundUpdateModifier_SetUpdateSkip(this, sUpdateSkip);
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_ctor_char
@@ -346,14 +346,14 @@ extern "C" void NiPSysModifier_dtor(void* self);
 struct NiPSysBoundUpdateModifier {
     void* vtable;                 // 0x00
     uint8_t pad08[0x30];          // 0x08 .. 0x37
-    NiBound* member38;               // 0x38
+    NiBound* m_pkSkipBounds;               // 0x38
 };
 
 // Destroy: restore the vftable, ensure the scrap heap is up, deregister the
 // bound object, then chain to the base destructor.  src: reasoned name
 void DestroyNiPSysBoundUpdateModifier(NiPSysBoundUpdateModifier* self)
 {
-    void* member = self->member38;
+    void* member = self->m_pkSkipBounds;
     self->vtable = &NiPSysBoundUpdateModifier_vftable;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -506,18 +506,18 @@ const NiRTTI* NiPSysBoundUpdateModifier::GetRTTI() const
 
 // @f4 0x141c6c6d0  gamebryo/corelibs/niparticle/BSStripPSysData.h:141
 namespace ns_BSStripPSysData_StripData_NextIndex {
-struct WrappedRange
+struct BSStripPSysData_StripData
 {
     char reserved[0x10];
-    int count;
+    int usMaxPointCount;
 };
 
 // src: reasoned name (next index, wrapped into [0, count) with a non-negative modulo)
-int WrappedRange_Next(const WrappedRange* range, int aiIndex)
+int WrappedRange_Next(const BSStripPSysData_StripData* range, int aiIndex)
 {
-    int wrapped = (aiIndex + 1) % range->count;
+    int wrapped = (aiIndex + 1) % range->usMaxPointCount;
     if (wrapped < 0)
-        wrapped += range->count;
+        wrapped += range->usMaxPointCount;
     return wrapped;
 }
 }   // namespace ns_BSStripPSysData_StripData_NextIndex
@@ -531,18 +531,18 @@ int NiMin(int iA, int iB)
 
 // @f4 0x141c6c700  gamebryo/corelibs/niparticle/BSStripPSysData.h:132
 namespace ns_BSStripPSysData_StripData_NormalizeIndex {
-struct WrappedRange
+struct BSStripPSysData_StripData
 {
     char reserved[0x10];
-    int count;
+    int usMaxPointCount;
 };
 
 // src: reasoned name (index wrapped into [0, count) with a non-negative modulo)
-int WrappedRange_Wrap(const WrappedRange* range, int aiIndex)
+int WrappedRange_Wrap(const BSStripPSysData_StripData* range, int aiIndex)
 {
-    int wrapped = aiIndex % range->count;
+    int wrapped = aiIndex % range->usMaxPointCount;
     if (wrapped < 0)
-        wrapped += range->count;
+        wrapped += range->usMaxPointCount;
     return wrapped;
 }
 }   // namespace ns_BSStripPSysData_StripData_NormalizeIndex
@@ -553,21 +553,21 @@ struct C {
     long long unk08;
     long long unk10;
     long long unk18;
-    char unk20;
+    unsigned char m_kBound[0x10];
 };
 
 void* NiParticlesData_QBound(C* self)
 {
-    return &self->unk20;
+    return self->m_kBound;
 }
 
 // @f4 0x141c6c730  gamebryo/corelibs/niparticle/NiParticleSystem.inl:121
 struct Obj {
     char m_pad[0x19d];
-    unsigned char m_value;
+    unsigned char m_bDynamicBounds;
 };
 
-void NiParticleSystem_SetDynamicBounds(Obj* self, unsigned char bDynamicBounds) { self->m_value = bDynamicBounds; }
+void NiParticleSystem_SetDynamicBounds(Obj* self, unsigned char bDynamicBounds) { self->m_bDynamicBounds = bDynamicBounds; }
 
 // @f4 0x141c6c740  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.inl:21
 namespace ns_NiPSysBoundUpdateModifier_SetUpdateSkip {
@@ -591,11 +591,11 @@ struct NiPoint3 {
 extern const NiPoint3 NiPoint3_ZERO;
 
 struct NiBound {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
-    NiBound() : center(NiPoint3_ZERO), radius(0.0f) {}
+    NiBound() : m_kCenter(NiPoint3_ZERO), radius(0.0f) {}
     void clear() {
-        center = NiPoint3_ZERO;
+        m_kCenter = NiPoint3_ZERO;
         radius = 0.0f;
     }
     static void* operator new[](size_t size) {
@@ -611,18 +611,18 @@ struct NiBound {
 };
 struct NiPSysBoundUpdateModifier {
     char modifierData[0x30];
-    short updateSkip;
-    NiBound* bounds;
+    short m_sUpdateSkip;
+    NiBound* m_pkSkipBounds;
     void SetUpdateSkip(short updateSkip);
 };
 
 void NiPSysBoundUpdateModifier::SetUpdateSkip(short sUpdateSkip) {
-    this->updateSkip = sUpdateSkip;
-    delete[] bounds;
+    this->m_sUpdateSkip = sUpdateSkip;
+    delete[] m_pkSkipBounds;
     short count = sUpdateSkip > 1 ? sUpdateSkip : short(1);
-    bounds = new NiBound[count];
+    m_pkSkipBounds = new NiBound[count];
     for (int i = 0; i < count; ++i)
-        bounds[i].clear();
+        m_pkSkipBounds[i].clear();
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_SetUpdateSkip
 

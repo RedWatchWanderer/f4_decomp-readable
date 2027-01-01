@@ -107,7 +107,7 @@ hclCopyVerticesOperator::hclCopyVerticesOperator()
 namespace ns_hclCopyVerticesOperator_dtor {
 struct hkStringPtr
 {
-	char data[0x8];
+	char m_stringAndFlag[0x8];
 };
 
 struct hclCopyVerticesOperator
@@ -168,7 +168,7 @@ struct hclCopyVerticesOperator
 	char pad08[0x2];
 	unsigned short ua;
 	char pad0c[0x4];
-	Member10_Object k10;
+	Member10_Object m_name;
 };
 
 struct Result1
@@ -195,7 +195,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 hclCopyVerticesOperator* hclCopyVerticesOperator_scalar_deleting_dtor(hclCopyVerticesOperator* apThis, unsigned int auiArg1)
 {
 	apThis->pVtable = hclOperator_vftable;
-	hkStringPtr_dtor(&apThis->k10);
+	hkStringPtr_dtor(&apThis->m_name);
 	apThis->pVtable = hkBaseObject_vftable;
 	if (((unsigned char)((unsigned int)auiArg1) & 1))
 	{

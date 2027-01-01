@@ -89,17 +89,17 @@ private:
 
 typedef BGSDismembermentManager::DismemberState CutState;
 struct CollectShapes {
-    NiNode*** root;
-    CutState* input;
-    ShapeArray* decals;
-    CutShapes* shapes;
+    NiNode*** aRootNode;
+    CutState* arInput;
+    ShapeArray* arDecalArray;
+    CutShapes* arShapeArray;
 };
 struct FindOffset {
-    bool* found;
-    BGSDismembermentManager* manager;
-    CutState* input;
-    CutShapes* shapes;
-    float* offset;
+    bool* bfoundValidOffset;
+    BGSDismembermentManager* __this;
+    CutState* arInput;
+    CutShapes* shapeA;
+    float* fcurrOffset;
 };
 struct FindBone {
     CutState* input;

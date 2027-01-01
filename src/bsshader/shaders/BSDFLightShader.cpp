@@ -29,11 +29,11 @@ namespace ns_BSDFLightShader_ctor {
 struct NiObject {
   virtual ~NiObject();
   virtual void DeleteThis();
-  long references;
+  long m_uiRefCount;
 
-  unsigned retain() { return _InterlockedIncrement(&references); }
+  unsigned retain() { return _InterlockedIncrement(&m_uiRefCount); }
   unsigned release() {
-    unsigned n = _InterlockedDecrement(&references);
+    unsigned n = _InterlockedDecrement(&m_uiRefCount);
     if (!n)
       DeleteThis();
     return n;
@@ -51,19 +51,19 @@ struct GeometrySource {
   virtual void query7();
   virtual NiObject *IsGeometry();
 };
-struct GeneratedMesh : NiObject {
+struct NiNode : NiObject {
   char sceneData[0x118];
-  GeometrySource **sources;
+  GeometrySource **m_kChildren_m_pBase;
 };
 
-struct GeometryPtr {
-  NiObject *value;
+struct NiPointer_BSGeometry {
+  NiObject *m_pObject;
   void operator=(NiObject *next) {
-    NiObject *old = value;
+    NiObject *old = m_pObject;
     if (old != next) {
       if (next)
         next->retain();
-      value = next;
+      m_pObject = next;
       if (old)
         old->release();
     }
@@ -75,10 +75,10 @@ struct BSDFLightShader {
     const void *methods;
     unsigned long long baseState;
     const void *interfaceMethods;
-    unsigned type;
+    unsigned iShaderType;
     char programState[0x104];
   } header;
-  GeometryPtr quad, sphere, cone, lightVolume;
+  NiPointer_BSGeometry spScreenShape, spSphereShape, spHemisphereShape, spBoxShape;
 };
 extern const unsigned char BSDFLightShader_vftable_NiRefObject[], BSDFLightShader_vftable_BSReloadShaderI[];
 extern BSDFLightShader *BSDFLightShader_pInstance;
@@ -90,7 +90,7 @@ extern NiObject *BSGraphics_Utility_CreateTriShape(unsigned, const unsigned shor
                                const NiPoint3 *, const NiPoint2 *, void *,
                                void *, void *, void *, void *, void *, void *,
                                void *, void *, void *, bool);
-extern GeneratedMesh *BSShaderUtil_GenerateSphere(float, NiColorA, NiColorA, unsigned,
+extern NiNode *BSShaderUtil_GenerateSphere(float, NiColorA, NiColorA, unsigned,
                                     unsigned);
 extern NiObject *BSShaderUtil_GenerateHemisphere(float, NiColorA);
 extern NiObject *BSShaderUtil_GenerateUnscaledBox();
@@ -107,26 +107,26 @@ inline void BSDFLightShader::Header::initialize() {
 }
 BSDFLightShader *BSDFLightShader_ctor(BSDFLightShader *shader) {
   shader->header.initialize();
-  shader->quad.value = 0;
-  shader->sphere.value = 0;
-  shader->cone.value = 0;
-  shader->lightVolume.value = 0;
+  shader->spScreenShape.m_pObject = 0;
+  shader->spSphereShape.m_pObject = 0;
+  shader->spHemisphereShape.m_pObject = 0;
+  shader->spBoxShape.m_pObject = 0;
   MemoryContext context(26);
-  shader->header.type = 4;
+  shader->header.iShaderType = 4;
   BSDFLightShader_pInstance = shader;
   NiPoint3 pos[4] = {{-1, 1, 0}, {-1, -1, 0}, {1, -1, 0}, {1, 1, 0}};
   NiPoint2 texcoord[4] = {{0, 0}, {0, 1}, {1, 1}, {1, 0}};
   unsigned short pindices[6] = {0, 1, 2, 0, 2, 3};
-  shader->quad = BSGraphics_Utility_CreateTriShape(2, pindices, 4, pos, texcoord, 0, 0, 0, 0, 0, 0, 0,
+  shader->spScreenShape = BSGraphics_Utility_CreateTriShape(2, pindices, 4, pos, texcoord, 0, 0, 0, 0, 0, 0, 0,
                                0, 0, 0, false);
-  GeneratedMesh *mesh =
+  NiNode *mesh =
       BSShaderUtil_GenerateSphere(1.22077f, NiColorA_BLACK, NiColorA_BLACK, 18, 18);
   if (mesh)
     mesh->retain();
-  shader->sphere = (*mesh->sources)->IsGeometry();
+  shader->spSphereShape = (*mesh->m_kChildren_m_pBase)->IsGeometry();
   mesh->release();
-  shader->cone = BSShaderUtil_GenerateHemisphere(1.22077f, NiColorA_BLACK);
-  shader->lightVolume = BSShaderUtil_GenerateUnscaledBox();
+  shader->spHemisphereShape = BSShaderUtil_GenerateHemisphere(1.22077f, NiColorA_BLACK);
+  shader->spBoxShape = BSShaderUtil_GenerateUnscaledBox();
   context.restore();
   BSDFLightShader_uiOrthoFilter = uiOrthoShadowFilter_uValue_str < 5 ? uiOrthoShadowFilter_uValue_str : 5;
   BSDFLightShader_uiNonOrthoFilter = uiShadowFilter_uValue_str < 3 ? uiShadowFilter_uValue_str : 3;
@@ -143,12 +143,12 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 // src: RTTI (??_7BSDFLightShader@@6B@ at BSDFLightShader_vftable_NiRefObject and ??_7BSDFLightShader@@6BBSReloadShaderI@@@ at BSDFLightShader_vftable_BSReloadShaderI,
@@ -168,15 +168,15 @@ struct BSDFLightShader
 	const void* m_vtable;        // 000
 	uint64_t    unk008;          // 008
 	const void* m_reloadVtable;  // 010
-	uint64_t unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050;  // 018-057
-	uint64_t unk058, unk060, unk068, unk070, unk078, unk080, unk088, unk090;  // 058-097
-	uint64_t unk098, unk0A0, unk0A8, unk0B0, unk0B8, unk0C0, unk0C8, unk0D0;  // 098-0D7
-	uint64_t unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, unk100, unk108, unk110;  // 0D8-117
+	uint64_t unk018, unk020, unk028, unk030, VertexShaderMap_pTerminator, unk040, VertexShaderMap_pTable, unk050;  // 018-057
+	uint64_t unk058, unk060, HullShaderMap_pTerminator, unk070, HullShaderMap_pTable, unk080, unk088, unk090;  // 058-097
+	uint64_t DomainShaderMap_pTerminator, unk0A0, DomainShaderMap_pTable, unk0B0, unk0B8, unk0C0, PixelShaderMap_pTerminator, unk0D0;  // 098-0D7
+	uint64_t PixelShaderMap_pTable, unk0E0, unk0E8, unk0F0, ComputeShaderMap_pTerminator, unk100, ComputeShaderMap_pTable, pFXPFilename;  // 0D8-117
 	uint64_t unk118;                                                          // 118-11F
-	NiPointer<NiRefObject> m_object120;  // 120
-	NiPointer<NiRefObject> m_object128;  // 128
-	NiPointer<NiRefObject> m_object130;  // 130
-	NiPointer<NiRefObject> m_object138;  // 138
+	NiPointer<NiRefObject> spScreenShape;  // 120
+	NiPointer<NiRefObject> spSphereShape;  // 128
+	NiPointer<NiRefObject> spHemisphereShape;  // 130
+	NiPointer<NiRefObject> spBoxShape;  // 138
 
 	void* BSDFLightShader_dtor();
 	void* BSShader_dtor();
@@ -189,10 +189,10 @@ void* BSDFLightShader::BSDFLightShader_dtor()
 	m_vtable = &BSDFLightShader_vftable_NiRefObject;
 	m_reloadVtable = &BSDFLightShader_vftable_BSReloadShaderI;
 	BSDFLightShader_pInstance = 0;
-	m_object138.Release();
-	m_object130.Release();
-	m_object128.Release();
-	m_object120.Release();
+	spBoxShape.Release();
+	spHemisphereShape.Release();
+	spSphereShape.Release();
+	spScreenShape.Release();
 	return BSShader_dtor();
 }
 }   // namespace ns_BSDFLightShader_dtor
@@ -374,7 +374,7 @@ class BSDFLightShader : public BSShader {
 public:
     bool SetupPointLightGeometryStencil(BSLight *apLight);
 };
-struct ConstantGroup { void *buffer; };
+struct ConstantGroup { void *pBuffer; };
 struct DeviceContext;
 struct ContextMethods {
     void *deviceMethods[7];
@@ -450,13 +450,13 @@ bool BSDFLightShader::SetupPointLightGeometryStencil(BSLight *apLight) {
         ConstantGroup *pvertexGroup = BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(&BSGraphics_gRenderer,BSShader_pCurrentVertexShader,BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
         BSDFLightShader_SetupPointLightTransforms(this, apLight, pvertexGroup);
         BSGraphics_CheckCurrentThread();
-        if (pvertexGroup->buffer)
-            BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pvertexGroup->buffer, 0);
+        if (pvertexGroup->pBuffer)
+            BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pvertexGroup->pBuffer, 0);
         BSGraphics_CheckCurrentThread();
         ShadowState &bindings = shadowState();
-        if (pvertexGroup->buffer != bindings.geometryConstantBuffer) {
-            BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pvertexGroup->buffer);
-            bindings.geometryConstantBuffer = pvertexGroup->buffer;
+        if (pvertexGroup->pBuffer != bindings.geometryConstantBuffer) {
+            BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pvertexGroup->pBuffer);
+            bindings.geometryConstantBuffer = pvertexGroup->pBuffer;
         }
         shadowState().clearTexture(0);
         shadowState().clearTexture(2);
@@ -772,13 +772,13 @@ struct __declspec(align(16)) NiTransform {
 // Private stand-in for NiLight/NiPointLight: only the members this function reads, at their listing offsets.
 struct NiLight {
     char objectData[0x70];
-    NiTransform kWorld;
+    NiTransform m_kWorld;
     char lightData[0x12c - 0xb0];
-    NiColor kDiffuse;
+    NiColor m_kDiff;
     // The PDB has NiColor m_kSpec here; the listing reads only its first float, as the light radius.
-    float fRadius;
+    float m_kSpec_r;
     char specular[0x144 - 0x13c];
-    float fDimmer;
+    float m_fDimmer;
     char lightState[0x170 - 0x148];
     float kAttenuation[3];
 };
@@ -955,16 +955,16 @@ bool BSDFLightShader::SetupPointLightGeometry(BSLight *apLight, unsigned int aui
         float *pPosition = PixelConstant(pPixelGroup, 1, auiTechnique);
         float *pColor = PixelConstant(pPixelGroup, 2, auiTechnique);
         XMVECTOR kPosAdjust = CurrentState().kPosAdjust;
-        XMVECTOR klightLoc = _mm_sub_ps(_mm_load_ps(pLight->kWorld.translate), kPosAdjust);
+        XMVECTOR klightLoc = _mm_sub_ps(_mm_load_ps(pLight->m_kWorld.translate), kPosAdjust);
         // Not PDB locals (kPosAdjust, klightLoc, vRadius, kview): the listing loads the radius at +0x3c2, before the
         // subtract, and keeps the view rows in xmm12-xmm15 for the whole function.
-        XMVECTOR vRadius = _mm_set_ss(pLight->fRadius);
+        XMVECTOR vRadius = _mm_set_ss(pLight->m_kSpec_r);
         XMMATRIX kview = CurrentState().kViewMat;
         AsVector(pPosition) = XMVectorInsertW(XMVector3TransformCoord(klightLoc, kview), vRadius);
         // Not a PDB local: the by-value copy is what brings the rbp frame of the listing (lea rbp at +0x0d).
-        NiColor kDiffuse = pLight->kDiffuse;
+        NiColor kDiffuse = pLight->m_kDiff;
         float fFade = apLight->fLODDimmer;
-        float fDimmer = pLight->fDimmer;
+        float fDimmer = pLight->m_fDimmer;
         NiColor kcolor;
         kcolor = NiColor(powf(kDiffuse.r, 2.2f), powf(kDiffuse.g, 2.2f), powf(kDiffuse.b, 2.2f));
         kcolor = kcolor * fFade;
@@ -992,7 +992,7 @@ bool BSDFLightShader::SetupPointLightGeometry(BSLight *apLight, unsigned int aui
         patten[2] = pLight->kAttenuation[2];
         if (apLight->kShape == ::BSLight::BSL_SHAPE_CONE) {
             float *pSpotDirection = PixelConstant(pPixelGroup, 5, auiTechnique);
-            XMVECTOR kDirection = XMVector3TransformCoord(pLight->kWorld.rotate[0], kview);
+            XMVECTOR kDirection = XMVector3TransformCoord(pLight->m_kWorld.rotate[0], kview);
             AsVector(pSpotDirection) = XMVectorInsertW(kDirection, _mm_load_ss(&apLight->fSpotParam[1]));
             float *pSpotParam = PixelConstant(pPixelGroup, 13, auiTechnique);
             pSpotParam[0] = apLight->fSpotParam[0];
@@ -1203,7 +1203,7 @@ bool BSDFLightShader_lambda_f3711cc4_helper_func_cdecl(void* apArg)
 
 // @f4 0x1428c4590  WindowsKits/8.0/include/um/directxmathmatrix.inl:3046
 struct Matrix {
-    __m128 rows[4];
+    __m128 r[4];
 };
 Matrix* DirectX_XMMatrixMultiply(Matrix* result, const Matrix* a, const void* b);
 

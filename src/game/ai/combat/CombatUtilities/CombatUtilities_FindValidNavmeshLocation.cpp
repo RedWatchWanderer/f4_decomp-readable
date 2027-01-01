@@ -213,7 +213,7 @@ public:
     uint64_t Vertices_pBuffer;               // 0x10
     uint64_t unk18;               // 0x18
     uint64_t unk20;               // 0x20
-    BSNavmeshTriangle* pTriangles;   // 0x28
+    BSNavmeshTriangle* Triangles_pBuffer;   // 0x28
 };
 
 
@@ -275,11 +275,11 @@ namespace CombatMathUtilities
     class Shape
     {
     public:
-        Shape(unsigned char aucType) : usID(0), ucType(aucType), ucFlags(0) {}
+        Shape(unsigned char aucType) : usID(0), ucType(aucType), Flags(0) {}
 
         unsigned short usID;      // 0x00
         unsigned char ucType;     // 0x02
-        unsigned char ucFlags;    // 0x03
+        unsigned char Flags;    // 0x03
     };
 
     class Sphere : public Shape
@@ -379,7 +379,7 @@ bool CombatUtilities::GetMatchingEdge(const BSFastNavmeshEdgeHandle& arEdge, uns
         BSFastNavmeshEdgeHandle matchingEdge;
         if (BSNavmesh::GetMatchingEdge(arEdge, matchingEdge))
         {
-            const BSNavmeshTriangle& triangle = matchingEdge.pNavmesh->pTriangles[matchingEdge.usTriangle];
+            const BSNavmeshTriangle& triangle = matchingEdge.pNavmesh->Triangles_pBuffer[matchingEdge.usTriangle];
             if (TraversalFlagsAreCompatible(aucTraversalFlags, triangle.ucTraversalFlags))
             {
                 arMatchingEdge = matchingEdge;

@@ -27,7 +27,7 @@ struct BGSAssociationType {
     char pad08[0x12];   // +0x08
     uint8_t cFormType;    // +0x1a
     char pad1b[5];      // +0x1b
-    void* strings[4];   // +0x20
+    void* pAssociationLabel[4];   // +0x20
 };
 
 // Builds an association type: base object, vtable, four strings and the
@@ -37,7 +37,7 @@ BGSAssociationType* BuildAssociationType(BGSAssociationType* self)
     TESForm_ctor(self);
     self->vtable = BGSAssociationType_vftable;
 
-    void** element = &self->strings[0];
+    void** element = &self->pAssociationLabel[0];
     int remaining = 3;
     do {
         BSFixedStringCS_ctor(element);
@@ -71,7 +71,7 @@ public:
 
     void**                  vtable;   // 0x00
     uint8_t                 unk08[0x18];
-    BSFixedStringCS names[4]; // 0x20: parent/child titles, male and female
+    BSFixedStringCS pAssociationLabel[4]; // 0x20: parent/child titles, male and female
 };
 
 // Destructor.
@@ -79,7 +79,7 @@ void BGSAssociationType::BGSAssociationType_dtor()
 {
     vtable = BGSAssociationType_vftable;
     TESForm_ClearData();
-    BSFixedStringCS* name = names + 4;
+    BSFixedStringCS* name = pAssociationLabel + 4;
     for (int32_t i = 3; i >= 0; --i)
         (--name)->BSFixedStringCS_dtor();
     TESForm_dtor();
@@ -103,7 +103,7 @@ public:
     ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
     BSFixedStringCS& operator=(const BSFixedStringCS& rhs) { BSFixedStringCS_operator_assign_2(this, rhs); return *this; }
 
-    void* data;
+    void* pData;
 };
 
 class BGSAssociationType
@@ -119,18 +119,18 @@ public:
     virtual void InitializeData();
 
     char unk08[0x20 - 0x08];
-    BSFixedStringCS associationTitles[2][2];   // 20
-    uint32_t flags;                            // 40
+    BSFixedStringCS pAssociationLabel[2][2];   // 20
+    uint32_t uiFlags;                            // 40
 };
 
 void BGSAssociationType::InitializeData()
 {
-    flags = 0;
+    uiFlags = 0;
     for (int i = 0; i < 2; i++)
         for (int j = 0; j < 2; j++)
         {
             BSFixedStringCS empty;
-            associationTitles[i][j] = *BSFixedStringCS_ctor_char(&empty, 0);
+            pAssociationLabel[i][j] = *BSFixedStringCS_ctor_char(&empty, 0);
         }
 }
 }   // namespace ns_BGSAssociationType_InitializeData
@@ -166,9 +166,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -323,7 +323,7 @@ public:
     BSFixedString m_femaleParentTitle;  // 28
     BSFixedString m_maleChildTitle;     // 30
     BSFixedString m_femaleChildTitle;   // 38
-    uint32_t m_flags;                   // 40
+    uint32_t uiFlags;                   // 40
 };
 
 // src: RTTI (BGSAssociationType vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -344,9 +344,9 @@ bool BGSAssociationType::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -396,7 +396,7 @@ bool BGSAssociationType::Load(TESFile* apFile)
             break;
         }
         case CHUNK_DATA:
-            apFile->GetChunkData(&m_flags, 4);
+            apFile->GetChunkData(&uiFlags, 4);
             break;
         case CHUNK_STCP:
             LoadSoundTagComponent(apFile);
@@ -576,7 +576,7 @@ struct BGSAssociationType
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    BSFixedStringCS subs[4];
+    BSFixedStringCS pAssociationLabel[4];
 };
 
 void TESForm_ClearData(BGSAssociationType* object);
@@ -590,7 +590,7 @@ BGSAssociationType* BGSAssociationType_scalar_deleting_dtor(BGSAssociationType* 
     object->vftable = BGSAssociationType_vftable;
     TESForm_ClearData(object);
 
-    BSFixedStringCS* current = &object->subs[4];
+    BSFixedStringCS* current = &object->pAssociationLabel[4];
     int count = 3;
     do {
         --current;
@@ -664,13 +664,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSAssociationType, kASTP>*)
 
 // @f4 0x14055b790  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSAssociationType_127_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSAssociationType_127 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSAssociationType_127_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSAssociationType_127_GetFormName(ConcreteFormFactory_BGSAssociationType_127* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSAssociationType_127_GetFormName
 
@@ -697,13 +697,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSAssociationTypeObjectFactory*)
 
 // @f4 0x14055b7b0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSAssociationType_127_82_5 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectName(ConcreteObjectFormFactory_BGSAssociationType_127_82_5* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAssociationType_127_82_5_GetObjectName
 

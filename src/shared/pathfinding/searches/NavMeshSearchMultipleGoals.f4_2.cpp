@@ -75,9 +75,9 @@ public:
 
     unsigned int uiRefCount;
     BSTArrayHeapAllocator Vertices;
-    unsigned int uiVertexCount;
+    unsigned int Vertices_iSize;
     BSTArrayHeapAllocator Triangles;
-    unsigned int uiTriangleCount;
+    unsigned int Triangles_iSize;
 };
 
 template<> class BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>
@@ -228,8 +228,8 @@ public:
 class BSNavmeshSearch : public AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>
 {
 public:
-    BSFastNavmeshTriLocation StartLocation;
-    BSFastNavmeshTriLocation GoalLocation;
+    BSFastNavmeshTriLocation StartNode;
+    BSFastNavmeshTriLocation GoalNode;
     INavmeshSearchFilterSet* pFilters;
     uint64_t unk1B0;
 };
@@ -246,13 +246,13 @@ public:
 // src: PC_PDB_2019 0x14078ce40
 unsigned int NavMeshSearchMultipleGoals::BuildNodePath(BSFastNavmeshTriLocation const& arStartNode, BSScrapArray<BSPathingLocation>& arGoalLocations, BSScrapArray<BSFastNavmeshTriLocation>& arReturnNodeArray, BSScrapArray<BSFastNavmeshEdgeHandle>& arReturnLinkArray, INavmeshSearchFilterSet& arFilters)
 {
-    StartLocation.pNavMesh = arStartNode.pNavMesh;
-    StartLocation.usTriangle = arStartNode.usTriangle;
+    StartNode.pNavMesh = arStartNode.pNavMesh;
+    StartNode.usTriangle = arStartNode.usTriangle;
     // Q14: the centre is built in a local and then stored (no intermediate stores)
     NiPoint3 kStartCenter;
-    StartLocation.pNavMesh->GetTriangleCenter(StartLocation.usTriangle, kStartCenter);
-    StartLocation.Location = kStartCenter;
-    NodeType* pNode = AddNode(StartLocation.GetKey(), StartLocation, 0.0f, 0.0f);
+    StartNode.pNavMesh->GetTriangleCenter(StartNode.usTriangle, kStartCenter);
+    StartNode.Location = kStartCenter;
+    NodeType* pNode = AddNode(StartNode.GetKey(), StartNode, 0.0f, 0.0f);
     if (!pStartNode)
         pStartNode = pNode;
 
@@ -274,11 +274,11 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath(BSFastNavmeshTriLocation 
                 if (!bFoundFirst)
                 {
                     bFoundFirst = true;
-                    GoalLocation.pNavMesh = spmesh.pPtr;
-                    GoalLocation.usTriangle = utriangle;
+                    GoalNode.pNavMesh = spmesh.pPtr;
+                    GoalNode.usTriangle = utriangle;
                     NiPoint3 kGoalCenter;
-                    GoalLocation.pNavMesh->GetTriangleCenter(GoalLocation.usTriangle, kGoalCenter);
-                    GoalLocation.Location = kGoalCenter;
+                    GoalNode.pNavMesh->GetTriangleCenter(GoalNode.usTriangle, kGoalCenter);
+                    GoalNode.Location = kGoalCenter;
                 }
             }
             else

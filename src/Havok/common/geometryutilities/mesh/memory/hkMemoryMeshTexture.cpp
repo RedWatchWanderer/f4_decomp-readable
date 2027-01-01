@@ -27,11 +27,11 @@ class hkStringPtr
 public:
     const char* c_str() const
     {
-        return reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(m_string) & ~static_cast<uintptr_t>(1));
+        return reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>(m_stringAndFlag) & ~static_cast<uintptr_t>(1));
     }
 
 private:
-    const char* m_string;
+    const char* m_stringAndFlag;
 };
 
 class hkImageDecoderUtil
@@ -103,18 +103,18 @@ public:
 class hkMemoryMeshTexture : public hkMeshTexture {
 public:
     uint8_t unknown010[8];
-    unsigned char* data;
-    int size;
+    unsigned char* m_data_m_data;
+    int m_data_m_size;
     uint8_t unknown024[4];
-    signed char format;
+    signed char m_format;
     uint8_t unknown029[7];
 };
 
 void hkMemoryMeshTexture_getData(hkMemoryMeshTexture* object, unsigned char*& data, int& size, hkMeshTexture::Format& format)
 {
-    data = object->data;
-    size = object->size;
-    format = (hkMeshTexture::Format)object->format;
+    data = object->m_data_m_data;
+    size = object->m_data_m_size;
+    format = (hkMeshTexture::Format)object->m_format;
 }
 }   // namespace ns_hkMemoryMeshTexture_getData
 
@@ -177,20 +177,20 @@ void hkMemoryMeshTexture::setData(unsigned char* data, int size, Format format)
 
 // @f4 0x141f5d570  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:48
 namespace ns_hkMemoryMeshTexture_getFormat {
-struct hkMemoryMeshTexture { char pad[40]; signed char f; int hkMemoryMeshTexture_getFormat(); };
-int hkMemoryMeshTexture::hkMemoryMeshTexture_getFormat() { return f; }
+struct hkMemoryMeshTexture { char pad[40]; signed char m_format; int hkMemoryMeshTexture_getFormat(); };
+int hkMemoryMeshTexture::hkMemoryMeshTexture_getFormat() { return m_format; }
 }   // namespace ns_hkMemoryMeshTexture_getFormat
 
 // @f4 0x141f5d580  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:53
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_filename;
 };
 
 uint64_t hkMemoryMeshTexture_getFilename(UnkObject* obj)
 {
-    return obj->unk10 & ~(uint64_t)1;
+    return obj->m_filename & ~(uint64_t)1;
 }
 
 // @f4 0x141f5d590  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:58
@@ -218,13 +218,13 @@ struct hkMemoryMeshTexture;
 struct hkMemoryMeshTexture
 {
     uint8_t pad0[0x29];
-    unsigned char m29; // +0x29
+    unsigned char m_hasMipMaps; // +0x29
 };
 
 
 bool hkMemoryMeshTexture_getHasMipMaps(const hkMemoryMeshTexture* apArg1)
 {
-    return (apArg1->m29 != 0);
+    return (apArg1->m_hasMipMaps != 0);
 }
 }   // namespace ns_hkMemoryMeshTexture_getHasMipMaps
 
@@ -244,8 +244,8 @@ void hkMemoryMeshTexture_setHasMipMaps(hkMemoryMeshTexture* p, bool hasMipMaps)
 
 // @f4 0x141f5d5c0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:73
 namespace ns_hkMemoryMeshTexture_getFilterMode {
-struct hkMemoryMeshTexture { char pad[42]; signed char f; int hkMemoryMeshTexture_getFilterMode(); };
-int hkMemoryMeshTexture::hkMemoryMeshTexture_getFilterMode() { return f; }
+struct hkMemoryMeshTexture { char pad[42]; signed char m_filterMode; int hkMemoryMeshTexture_getFilterMode(); };
+int hkMemoryMeshTexture::hkMemoryMeshTexture_getFilterMode() { return m_filterMode; }
 }   // namespace ns_hkMemoryMeshTexture_getFilterMode
 
 // @f4 0x141f5d5d0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:78
@@ -267,16 +267,16 @@ struct Record
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
+    unsigned __int64 m_filename;
+    unsigned __int64 m_data_m_data;
     unsigned __int64 unk20;
     unsigned short unk28;
-    unsigned char unk2a;
-    signed char value;
+    unsigned char m_filterMode;
+    signed char m_usageHint;
 };
 int hkMemoryMeshTexture_getUsageHint(const Record* record)
 {
-    return record->value;
+    return record->m_usageHint;
 }
 
 // @f4 0x141f5d5f0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:88
@@ -284,12 +284,12 @@ namespace ns_hkMemoryMeshTexture_setUsageHint {
 struct hkMemoryMeshTexture
 {
     char pad[43];
-    char f;
+    char m_usageHint;
 };
 
 void hkMemoryMeshTexture_setUsageHint(hkMemoryMeshTexture* p, char hint)
 {
-    p->f = hint;
+    p->m_usageHint = hint;
 }
 }   // namespace ns_hkMemoryMeshTexture_setUsageHint
 
@@ -495,7 +495,7 @@ struct Sampler
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    void* m_imgFilename; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -503,7 +503,7 @@ void hkStringPtr_dtor(void*);
 
 void* hkMemoryMeshTexture_Sampler_dtor(Sampler* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&apArg1->m_imgFilename);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

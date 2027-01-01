@@ -135,8 +135,8 @@ public:
 
     void* hkMemoryMeshTexture_scalar_deleting_dtor(unsigned int auiFlags);
 
-    hkStringPtr m_member10;
-    hkArray<Element_18, hkContainerHeapAllocator> m_array18;
+    hkStringPtr m_filename;
+    hkArray<Element_18, hkContainerHeapAllocator> m_data;
     uint8_t unk28[0x30 - 0x28];
 };
 

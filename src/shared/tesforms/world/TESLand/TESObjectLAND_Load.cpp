@@ -36,7 +36,7 @@ struct MemoryContext {
 class TESFile {
 public:
   char fileState[0x2b8];
-  unsigned uiChunkSize;
+  unsigned m_actualChunkSize;
 };
 extern ENUM_FORM_ID TESFile_GetTESForm(TESFile *self);
 extern bool TESFile_GetActive(const TESFile *self);
@@ -77,10 +77,10 @@ struct LandColor {
   unsigned char r, g, b;
 };
 struct LandNormal {
-  unsigned char x, y, z;
+  unsigned char cX, cY, cZ;
 };
 struct HeightExtents {
-  float fMin, fMax;
+  float x, y;
 };
 class TESObjectCELL;
 
@@ -89,8 +89,8 @@ struct OBJ_LAND {
   bool TestFlag(unsigned bit) const { return (iFlags >> bit) & 1; }
 };
 struct VHGT_DATA {
-  float fOffset;
-  signed char cData[33 * 33];
+  float fOrigin;
+  signed char pVdelta[33 * 33];
   char unused[3];
 };
 union TEX_DATA {
@@ -130,16 +130,16 @@ public:
 };
 
 struct TESObjectLAND::LoadedLandData {
-  char blockOrigins[0x20];
-  float fHeights[4 * 289];
-  char vertexData[0x4860 - 0x1230];
-  LandColor Colors[4][289];
-  LandNormal Normals[4][289];
-  HfCollisionArray HfCollision;
+  char ppMesh[0x20];
+  float pfHeights[4 * 289];
+  char pPercentArrays[0x4860 - 0x1230];
+  LandColor pColors[4][289];
+  LandNormal pNormals[4][289];
+  HfCollisionArray SaveLoadHfDataA;
   char collisionData[0x40 - sizeof(HfCollisionArray)];
   HeightExtents Extents;
-  TESLandTexture *pDefaultTextures[4];
-  TESLandTexture *pLayerTextures[4][12];
+  TESLandTexture *pDefQuadTexture[4];
+  TESLandTexture *pQuadTextureArray[4][12];
   char textureData[8];
   float fBaseHeight;
 };
@@ -156,16 +156,16 @@ struct HeightRowLoader {
 // The row loader the game keeps out of line (a lambda in the original).
 // @f4-second-body 0x1403a9250
 void HeightRowLoader::TESLand_lambda_1dca6b4e_operator_call(unsigned int auiCount) {
-  float *pheight = &pLand->pLoadedData->fHeights[uiBlock];
+  float *pheight = &pLand->pLoadedData->pfHeights[uiBlock];
   for (unsigned int i = 0; i < auiCount; ++i) {
     fLastHeight += (float)*pData;
     ++pData;
     modff(fLastHeight, &fBlockHeight);
     fBlockHeight *= 8.0f;
-    if (fBlockHeight < pLand->pLoadedData->Extents.fMin)
-      pLand->pLoadedData->Extents.fMin = fBlockHeight;
-    else if (fBlockHeight > pLand->pLoadedData->Extents.fMax)
-      pLand->pLoadedData->Extents.fMax = fBlockHeight;
+    if (fBlockHeight < pLand->pLoadedData->Extents.x)
+      pLand->pLoadedData->Extents.x = fBlockHeight;
+    else if (fBlockHeight > pLand->pLoadedData->Extents.y)
+      pLand->pLoadedData->Extents.y = fBlockHeight;
     *pheight++ = fBlockHeight;
   }
 }
@@ -209,7 +209,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
         for (q = 0; q < 4; ++q) {
           int ioffset = (((unsigned)q >> 1) * 33 + (q & 1)) * 16;
           for (v = 0; v < 289; ++v)
-            pLoadedData->Normals[q][v] = norms[v / 17 * 33 + v % 17 + ioffset];
+            pLoadedData->pNormals[q][v] = norms[v / 17 * 33 + v % 17 + ioffset];
         }
       }
       break;
@@ -219,14 +219,14 @@ bool TESObjectLAND::Load(TESFile *pFile) {
         if (TESFile_GetChunkData_uint(pFile, &hgts, sizeof(hgts))) {
           HeightExtents extents = {FLT_MAX, -FLT_MAX};
           pLoadedData->Extents = extents;
-          signed char *pdata = hgts.cData;
-          float flastHeight = hgts.fOffset;
+          signed char *pdata = hgts.pVdelta;
+          float flastHeight = hgts.fOrigin;
           unsigned uisecond = 0;
           for (unsigned uirow = 0; uirow < 33; ++uirow) {
             unsigned uicol = uirow % 17;
             unsigned uiblock = uirow / 17 * 578;
             if (uicol == 0 && uirow / 17 != 0) {
-              float *prow = &pLoadedData->fHeights[uiblock];
+              float *prow = &pLoadedData->pfHeights[uiblock];
               // Adjacent quadrants share a row of vertices.
               const float *previous = prow - 306;
               memcpy_s(prow, 17 * sizeof(float), previous, 17 * sizeof(float));
@@ -241,15 +241,15 @@ bool TESObjectLAND::Load(TESFile *pFile) {
             float frowHeight = (float)*pdata + flastHeight;
             docols.TESLand_lambda_1dca6b4e_operator_call(17);
             uiblock += 289;
-            pLoadedData->fHeights[uiblock] = fblockHeight;
+            pLoadedData->pfHeights[uiblock] = fblockHeight;
             ++uiblock;
             docols.TESLand_lambda_1dca6b4e_operator_call(16);
             flastHeight = frowHeight;
           }
           pLoadedData->fBaseHeight =
-              (pLoadedData->Extents.fMax + pLoadedData->Extents.fMin) * 0.5f;
+              (pLoadedData->Extents.y + pLoadedData->Extents.x) * 0.5f;
           for (int i = 0; i < 4 * 289; ++i)
-            pLoadedData->fHeights[i] -= pLoadedData->fBaseHeight;
+            pLoadedData->pfHeights[i] -= pLoadedData->fBaseHeight;
         }
       }
       break;
@@ -261,9 +261,9 @@ bool TESObjectLAND::Load(TESFile *pFile) {
           int ioffset = (((unsigned)q >> 1) * 33 + (q & 1)) * 16;
           for (v = 0; v < 289; ++v) {
             int isrc = ioffset + v / 17 * 33 + v % 17;
-            pLoadedData->Colors[q][v].r = clrarray[isrc].r;
-            pLoadedData->Colors[q][v].g = clrarray[isrc].g;
-            pLoadedData->Colors[q][v].b = clrarray[isrc].b;
+            pLoadedData->pColors[q][v].r = clrarray[isrc].r;
+            pLoadedData->pColors[q][v].g = clrarray[isrc].g;
+            pLoadedData->pColors[q][v].b = clrarray[isrc].b;
           }
         }
       }
@@ -274,10 +274,10 @@ bool TESObjectLAND::Load(TESFile *pFile) {
         memset(&texdata, 0, sizeof(texdata));
         TESFile_GetChunkData_uint(pFile, &texdata, sizeof(texdata));
         TESForm_AddCompileIndex(texdata.fields.uiFormID, pFile);
-        pLoadedData->pDefaultTextures[texdata.fields.cQuadrant] =
+        pLoadedData->pDefQuadTexture[texdata.fields.cQuadrant] =
             dynamic_cast<TESLandTexture *>(TESForm_GetFormByNumericID(texdata.fields.uiFormID));
         TESLandTexture *ptexture =
-            pLoadedData->pDefaultTextures[texdata.fields.cQuadrant];
+            pLoadedData->pDefQuadTexture[texdata.fields.cQuadrant];
         if (!ptexture)
           badjust = true;
         else if (ptexture->IsQueueable())
@@ -303,7 +303,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
         } else {
           ptexture = pDefText;
         }
-        pLoadedData->pLayerTextures[texdata.fields.cQuadrant][texdata.fields.sLayer] =
+        pLoadedData->pQuadTextureArray[texdata.fields.cQuadrant][texdata.fields.sLayer] =
             ptexture;
         if (ptexture && ptexture->IsQueueable())
           QueueTexture(ptexture);
@@ -314,7 +314,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
     case CHUNK_VTXT:
       if (bcreate) {
         if (iquad >= 0 && ilayer >= 0) {
-          unsigned uisize = pFile->uiChunkSize;
+          unsigned uisize = pFile->m_actualChunkSize;
           if (!(uisize & 7)) {
             MemoryManager::AutoScrapBuffer buffer(uisize, 8);
             VTXT_DATA *ptex = reinterpret_cast<VTXT_DATA *>(buffer.pPtr);
@@ -337,7 +337,7 @@ bool TESObjectLAND::Load(TESFile *pFile) {
     case CHUNK_MPCD: {
       MemoryContext collision(0x32);
       if (bcreate && pLoadedData)
-        CellHfCollision_LoadChunkData(*pFile, pLoadedData->HfCollision);
+        CellHfCollision_LoadChunkData(*pFile, pLoadedData->SaveLoadHfDataA);
       break;
     }
     }

@@ -80,7 +80,7 @@ public:
 class hkStatisticsProcess : public hkReferencedObject, public hkProcess {
 public:
   hkArray<hkProcessContext *> m_contexts;
-  hkArray<char> m_frameInfoBuffer, m_streamBuffer;
+  hkArray<char> m_infoBuffer, m_strBuffer;
   hkStatisticsProcess(const hkArray<hkProcessContext *> &);
   virtual ~hkStatisticsProcess();
 };
@@ -100,7 +100,7 @@ hkStatisticsProcess::hkStatisticsProcess(
   frameInfo.m_timerFactor1 = 1.0f;
   {
     hkArray<hkObjectSerialize::GlobalFixup> globalFixups;
-    hkArrayStreamWriter infoWriter(m_frameInfoBuffer);
+    hkArrayStreamWriter infoWriter(m_infoBuffer);
     {
       hkStructureLayout layout(hkStructureLayout_MsvcWin32LayoutRules);
       hkObjectSerialize::writeObject(&infoWriter, layout, 1, &frameInfo, hkMonitorStreamFrameInfoClass,

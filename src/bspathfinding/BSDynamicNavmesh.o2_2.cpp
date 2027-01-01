@@ -36,26 +36,26 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-  T *ptr;
-  BSTSmartPointer(T *p = 0) : ptr(p) {
+  T *pPtr;
+  BSTSmartPointer(T *p = 0) : pPtr(p) {
     if (p)
       _InterlockedIncrement(&p->refCount);
   }
-  BSTSmartPointer(const BSTSmartPointer &rhs) : ptr(rhs.ptr) {
-    if (rhs.ptr)
-      _InterlockedIncrement(&rhs.ptr->refCount);
+  BSTSmartPointer(const BSTSmartPointer &rhs) : pPtr(rhs.pPtr) {
+    if (rhs.pPtr)
+      _InterlockedIncrement(&rhs.pPtr->refCount);
   }
   ~BSTSmartPointer() {
-    T *old = ptr;
+    T *old = pPtr;
     if (old && !_InterlockedDecrement(&old->refCount))
       delete old;
   }
   void set(T *p) {
-    T *old = ptr;
+    T *old = pPtr;
     if (p != old) {
       if (p)
         _InterlockedIncrement(&p->refCount);
-      ptr = p;
+      pPtr = p;
       if (old && !_InterlockedDecrement(&old->refCount))
         delete old;
     }
@@ -132,9 +132,9 @@ DynamicNavmesh::BuildThread::GetOrCreateNavmeshReplacementRecord(
   unsigned index = ~0u;
   for (intptr_t i = 0; i < (intptr_t)count; ++cursor, ++i) {
     NavmeshReplacementRecord &record = CurrentNavmeshReplacementsA[i];
-    if (record.spOriginalNavmesh.ptr == arspNavmesh.ptr ||
-        record.spNewNavmesh.ptr == arspNavmesh.ptr ||
-        record.pInfo == arspNavmesh.ptr->QNavmeshInfo()) {
+    if (record.spOriginalNavmesh.pPtr == arspNavmesh.pPtr ||
+        record.spNewNavmesh.pPtr == arspNavmesh.pPtr ||
+        record.pInfo == arspNavmesh.pPtr->QNavmeshInfo()) {
       index = cursor;
       break;
     }
@@ -143,12 +143,12 @@ DynamicNavmesh::BuildThread::GetOrCreateNavmeshReplacementRecord(
   if (index == ~0u) {
     NavmeshReplacementRecord newReplacementRecord;
     BSTSmartPointer<NavMesh> spoldNavmesh(new NavMesh);
-    arspNavmesh.ptr->MakeCopy(spoldNavmesh);
+    arspNavmesh.pPtr->MakeCopy(spoldNavmesh);
     BSNavmeshObstacleCutter cutter;
-    spoldNavmesh.ptr->ClearAllObstacles(false);
-    spoldNavmesh.ptr->ClearAllClosedDoors();
-    newReplacementRecord.spOriginalNavmesh.set(spoldNavmesh.ptr);
-    newReplacementRecord.pInfo = arspNavmesh.ptr->QNavmeshInfo();
+    spoldNavmesh.pPtr->ClearAllObstacles(false);
+    spoldNavmesh.pPtr->ClearAllClosedDoors();
+    newReplacementRecord.spOriginalNavmesh.set(spoldNavmesh.pPtr);
+    newReplacementRecord.pInfo = arspNavmesh.pPtr->QNavmeshInfo();
     CurrentNavmeshReplacementsA.Add(newReplacementRecord);
     index = static_cast<unsigned>(count);
   }

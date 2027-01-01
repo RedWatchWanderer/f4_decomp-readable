@@ -350,20 +350,20 @@ static inline void AlignedFree(void* memory)
 
 struct Blob
 {
-    void*  buffer;
-    size_t size;
+    void*  _buffer;
+    size_t _size;
     void Release();
 };
 
 void Blob::Release()
 {
-    if (buffer)
+    if (_buffer)
     {
-        AlignedFree(buffer);
-        buffer = 0;
+        AlignedFree(_buffer);
+        _buffer = 0;
     }
 
-    size = 0;
+    _size = 0;
 }
 }   // namespace ns_DirectX_Blob_Release
 
@@ -654,16 +654,16 @@ IWICImagingFactory* DirectX_GetWIC()
 
 struct ObjectHolder
 {
-    VirtualObject* object;
+    VirtualObject* _pointer;
 };
 
 void ScopedObject_IWICComponentInfo_dtor(ObjectHolder* holder)
 {
-    VirtualObject* object = holder->object;
+    VirtualObject* object = holder->_pointer;
     if (object != NULL)
     {
         object->unknown010();
-        holder->object = NULL;
+        holder->_pointer = NULL;
     }
 }
 

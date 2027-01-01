@@ -16,7 +16,7 @@ public:
     BSFixedString(const BSFixedString& rhs);
     ~BSFixedString();
     static const BSFixedString& QEmptyString();
-    const char* pString;
+    const char* pData;
 };
 void* AllocateDefaultAlignedBytes(size_t auiBytes);
 // Placeholders: the shared header does not declare these members yet.
@@ -41,23 +41,23 @@ template <class Key, class Value, class Entry, class Alloc, int NodeBytes, int F
 class BSTBTreePolicy {
 public:
     struct Node {
-        Key keys[6];
-        Node* children[7];
-        uint32_t uiCount;
+        Key Entries[6];
+        Node* pNodes[7];
+        uint32_t uiUsedEntries;
     };
-    BSTBTreePolicy() : uiSize(0), uiMaxKeys(6), pRoot(0), pFree(0)
+    BSTBTreePolicy() : Map_uiActiveEntry(0), Map_uiAllocatedSize(6), pRoot(0), Map_pAvailNodes(0)
     {
         Node* node = static_cast<Node*>(alloc.Allocate(NodeBytes));
-        node->uiCount = 0;
-        node->children[0] = 0;
+        node->uiUsedEntries = 0;
+        node->pNodes[0] = 0;
         pRoot = node;
     }
     ~BSTBTreePolicy();
     Alloc alloc;
-    uint32_t uiSize;
-    uint32_t uiMaxKeys;
+    uint32_t Map_uiActiveEntry;
+    uint32_t Map_uiAllocatedSize;
     Node* pRoot;
-    void* pFree;
+    void* Map_pAvailNodes;
 };
 template <class T>
 struct BSTScrapSet {
@@ -93,20 +93,20 @@ namespace BSScript {
     template <class T>
     class BSTSmartPointer {
     public:
-        BSTSmartPointer() : pObject(0) {}
-        BSTSmartPointer(const BSTSmartPointer& arOther) : pObject(arOther.pObject)
+        BSTSmartPointer() : pPtr(0) {}
+        BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr)
         {
-            if (pObject)
-                _InterlockedIncrement(&pObject->iRefCount);
+            if (pPtr)
+                _InterlockedIncrement(&pPtr->iRefCount);
         }
-        ~BSTSmartPointer() { Release(pObject); }
+        ~BSTSmartPointer() { Release(pPtr); }
         BSTSmartPointer& operator=(T* apObject)
         {
-            T* old = pObject;
+            T* old = pPtr;
             if (apObject != old) {
                 if (apObject)
                     _InterlockedIncrement(&apObject->iRefCount);
-                pObject = apObject;
+                pPtr = apObject;
                 Release(old);
             }
             return *this;
@@ -116,16 +116,16 @@ namespace BSScript {
             if (apObject && _InterlockedDecrement(&apObject->iRefCount) == 0)
                 delete apObject;
         }
-        T* pObject;
+        T* pPtr;
     };
     struct BSTScatterTableBaseStub {
         uint32_t unk00;
-        uint32_t uiCapacity;
+        uint32_t uiSize;
         uint32_t uiFree;
         uint32_t uiLastFree;
-        void* pSentinel;
-        void* pAllocator;
-        void* pEntries;
+        void* pTerminator;
+        void* pThreadScrapHeap;
+        void* pTable;
     };
     struct BSTScrapHashMapStub {
         uint64_t unk00;
@@ -135,10 +135,10 @@ namespace BSScript {
     namespace UnlinkedTypes {
         struct PropertyGroup;
         struct DebugInfo {
-            int64_t ModificationTime;
-            BSScrapArray<void*> unk08;
-            BSScrapArray<PropertyGroup*> PropertyGroups;
-            BSScrapArray<void*> unk48;
+            int64_t SourceModificationTime;
+            BSScrapArray<void*> FunctionDebugInfoA;
+            BSScrapArray<PropertyGroup*> PropertyGroupInfoA;
+            BSScrapArray<void*> StructOrderInfoA;
         };
         struct Object {
             BSFixedString sSourceFilename;
@@ -174,22 +174,22 @@ namespace BSScript {
 typedef BSTScrapSet<BSFixedString>::Policy ScrapSetPolicy;
 // Captures of the three lambdas of this function, called through their placeholders.
 struct CollectPropertiesClosure {
-    ScrapSetPolicy* pUngroupedProperties;
+    ScrapSetPolicy* ungroupedProperties;
 };
 struct ConvertGroupClosure {
-    BSScript::BSTSmartPointer<BSScript::PropertyGroupInfo>* pUngroupedGroup;
-    BSScript::Internal::LinkedType* pObjectTypeInfo;
-    ScrapSetPolicy* pUngroupedProperties;
-    BSScript::LinkerProcessor* pProcessor;
-    const BSScript::UnlinkedTypes::Object* pUnlinkedClass;
+    BSScript::BSTSmartPointer<BSScript::PropertyGroupInfo>* ungroupedGroup;
+    BSScript::Internal::LinkedType* arObjectTypeInfo;
+    ScrapSetPolicy* ungroupedProperties;
+    BSScript::LinkerProcessor* __this;
+    const BSScript::UnlinkedTypes::Object* aUnlinkedClass;
 };
 struct AddUngroupedClosure {
-    BSScript::BSTSmartPointer<BSScript::PropertyGroupInfo>* pUngroupedGroup;
-    BSScript::LinkerProcessor* pProcessor;
-    const BSScript::UnlinkedTypes::Object* pUnlinkedClass;
+    BSScript::BSTSmartPointer<BSScript::PropertyGroupInfo>* ungroupedGroup;
+    BSScript::LinkerProcessor* __this;
+    const BSScript::UnlinkedTypes::Object* aUnlinkedClass;
 };
 struct AddUngroupedShim {
-    AddUngroupedClosure* pFunctor;
+    AddUngroupedClosure* rFunctor;
 };
 extern void BSTScatterTableBase_ForEachImpl_PropertyTypeInfo(BSScript::BSTScatterTableBaseStub* apTable, CollectPropertiesClosure* apFunctor);
 extern BSScript::ForEachResult BSScriptLinkerProcessor_lambda_d986a7f5_operator_call(ConvertGroupClosure* apClosure, BSScript::UnlinkedTypes::PropertyGroup* apCurInfo);
@@ -198,25 +198,25 @@ extern BSScript::ForEachResult BSTBTreePolicy_IterateNode_lambda_3798780a(ScrapS
 // src: PC_PDB_2019 0x14279b1b0
 void BSScript::LinkerProcessor::ConvertPropertyGroupData(const UnlinkedTypes::Object& aUnlinkedClass, Internal::LinkedType& arObjectTypeInfo)
 {
-    if (aUnlinkedClass.bHasDebugInfo && aUnlinkedClass.ObjDebugInfo.PropertyGroups.base.size > 0) {
+    if (aUnlinkedClass.bHasDebugInfo && aUnlinkedClass.ObjDebugInfo.PropertyGroupInfoA.base.size > 0) {
         ScrapSetPolicy ungroupedProperties;
         CollectPropertiesClosure collect = { &ungroupedProperties };
         BSTScatterTableBase_ForEachImpl_PropertyTypeInfo(&arObjectTypeInfo.Properties.table, &collect);
         BSScrapArray<BSTSmartPointer<PropertyGroupInfo> >& groups = arObjectTypeInfo.PropertyGroupsA;
         {
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&groups.alloc);
-            BSTArrayBase_SetAllocSize(&groups.base, functor, groups.alloc.capacity, aUnlinkedClass.ObjDebugInfo.PropertyGroups.base.size, 8);
+            BSTArrayBase_SetAllocSize(&groups.base, functor, groups.alloc.capacity, aUnlinkedClass.ObjDebugInfo.PropertyGroupInfoA.base.size, 8);
         }
         BSTSmartPointer<PropertyGroupInfo> ungroupedGroup;
         ConvertGroupClosure convert = { &ungroupedGroup, &arObjectTypeInfo, &ungroupedProperties, this, &aUnlinkedClass };
-        const UnlinkedTypes::PropertyGroup* const* it = aUnlinkedClass.ObjDebugInfo.PropertyGroups.begin();
-        const UnlinkedTypes::PropertyGroup* const* end = aUnlinkedClass.ObjDebugInfo.PropertyGroups.end();
+        const UnlinkedTypes::PropertyGroup* const* it = aUnlinkedClass.ObjDebugInfo.PropertyGroupInfoA.begin();
+        const UnlinkedTypes::PropertyGroup* const* end = aUnlinkedClass.ObjDebugInfo.PropertyGroupInfoA.end();
         for (; it != end; ++it) {
             if (BSScriptLinkerProcessor_lambda_d986a7f5_operator_call(&convert, const_cast<UnlinkedTypes::PropertyGroup*>(*it)) != Continue)
                 break;
         }
-        if (ungroupedProperties.uiSize > 0) {
-            if (!ungroupedGroup.pObject) {
+        if (ungroupedProperties.Map_uiActiveEntry > 0) {
+            if (!ungroupedGroup.pPtr) {
                 ungroupedGroup = new PropertyGroupInfo(sUngroupedPropertyGroupNameC_BSScriptLinkerProcessor, BSFixedString::QEmptyString());
                 BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&groups.alloc);
                 uint32_t index = groups.base.AddUninitialized(functor, groups.alloc.capacity, 8);
@@ -230,14 +230,14 @@ void BSScript::LinkerProcessor::ConvertPropertyGroupData(const UnlinkedTypes::Ob
             AddUngroupedShim shim = { &add };
             ScrapSetPolicy::Node* node = ungroupedProperties.pRoot;
             if (node) {
-                uint32_t count = node->uiCount;
+                uint32_t count = node->uiUsedEntries;
                 if (count) {
-                    ScrapSetPolicy::Node** child = node->children;
-                    BSFixedString* key = node->keys;
+                    ScrapSetPolicy::Node** child = node->pNodes;
+                    BSFixedString* key = node->Entries;
                     for (;;) {
                         if (*child && BSTBTreePolicy_IterateNode_lambda_3798780a(*child, shim) != Continue)
                             break;
-                        if (BSScriptLinkerProcessor_lambda_3798780a_operator_call(shim.pFunctor, *key) != Continue)
+                        if (BSScriptLinkerProcessor_lambda_3798780a_operator_call(shim.rFunctor, *key) != Continue)
                             break;
                         ++key;
                         ++child;

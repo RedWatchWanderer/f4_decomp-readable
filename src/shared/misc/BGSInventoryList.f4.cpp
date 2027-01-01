@@ -42,7 +42,7 @@ void TESContainer_ForEachContainerObject_lambda_3e19872c(void* target, void** ow
 
 struct Holder_1401ab350 {
     char unk00[0x78];
-    void* lock;
+    void* RWLock;
 };
 
 struct ScopedWriteLock_1401ab350 {
@@ -62,7 +62,7 @@ struct ScopedWriteLock_1401ab350 {
 
 void BGSInventoryList_BuildFromContainer(Holder_1401ab350* holder, void* target)
 {
-    ScopedWriteLock_1401ab350 guard(&holder->lock);
+    ScopedWriteLock_1401ab350 guard(&holder->RWLock);
     void* owner = holder;
     TESContainer_ForEachContainerObject_lambda_3e19872c(target, &owner);
 }
@@ -135,16 +135,16 @@ struct Event
 {
     Event(Type aeChangeType, BSPointerHandle<TESObjectREFR> ahOwner, TESBoundObject* apObjAffected,
           uint32_t auiCount, uint32_t auiStackID)
-        : usChangeType((uint16_t)aeChangeType), hOwner(ahOwner), pObjAffected(apObjAffected), uiCount(auiCount),
-          uiStackID(auiStackID)
+        : ChangeType((uint16_t)aeChangeType), hOwner(ahOwner), pObjAffected(apObjAffected), uiCount(auiCount),
+          uiStackId(auiStackID)
     {
     }
 
-    uint16_t usChangeType;                   // 00
+    uint16_t ChangeType;                   // 00
     BSPointerHandle<TESObjectREFR> hOwner;   // 04
     TESBoundObject* pObjAffected;            // 08
     uint32_t uiCount;                        // 10
-    uint32_t uiStackID;                      // 14
+    uint32_t uiStackId;                      // 14
 };
 }
 
@@ -815,7 +815,7 @@ public:
     bool FindAndWriteStackData(StackDataCompareFunctor& arCompare, StackDataWriteFunctor& arWrite, bool abSkipEquipped, BSPointerHandle<TESObjectREFR> ahContainer);
 
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 };
 
 class ModTimeLeftFunctor : public BGSInventoryItem::StackDataWriteFunctor
@@ -1021,7 +1021,7 @@ public:
     const char* GetDisplayFullName(unsigned int auiStackID) const;
 
     TESBoundObject* pObject;
-    void* spStack;
+    void* spStackData;
 };
 
 // The engine's dynamic array over the shared allocator and base.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>)
@@ -1108,14 +1108,14 @@ const char* BGSInventoryList::GetDisplayFullName(TESBoundObject* apObj, unsigned
 namespace ns_BGSInventoryList_PoisonObject {
 class AlchemyItem;
 class TESBoundObject;
-struct Object {
-    void* key;
-    void* value;
+struct BGSInventoryItem {
+    void* pObject;
+    void* spStackData;
 };
 
 struct BGSInventoryList {
     uint8_t unk00[0x58];
-    Object* DataA_pBuffer;
+    BGSInventoryItem* DataA_pBuffer;
     uint8_t unk60[8];
     uint32_t DataA_iSize;
     uint8_t unk6c[0xc];
@@ -1137,16 +1137,16 @@ void BGSInventoryList::PoisonObject(TESBoundObject* apTargetObj, AlchemyItem* ap
 {
     ReadGuard guard(&RWLock);
 
-    Object* end = 0;
-    Object* begin = 0;
+    BGSInventoryItem* end = 0;
+    BGSInventoryItem* begin = 0;
     uint32_t count = DataA_iSize;
     if (count != 0) {
         begin = DataA_pBuffer;
         end = begin + count;
     }
 
-    for (Object* entry = begin; entry != end; ++entry) {
-        if (entry->key == apTargetObj) {
+    for (BGSInventoryItem* entry = begin; entry != end; ++entry) {
+        if (entry->pObject == apTargetObj) {
             BGSInventoryItem_Poison(entry, apPoison, auiUses);
             break;
         }
@@ -1205,10 +1205,10 @@ public:
                                       bool (*apfnCompare)(TESBoundObject*, TESBoundObject*), bool abAlwaysContinue);
 
     uint8_t unk00[0x58];
-    uint8_t Items[0x18];
+    uint8_t DataA[0x18];
     uint8_t unk70[0x74 - 0x70];
     uint32_t hOwner;
-    BSReadWriteLock Lock;
+    BSReadWriteLock RWLock;
 };
 
 // Finds the stack data of the item under the read lock and writes it; events come from the player's inventory only.
@@ -1221,8 +1221,8 @@ void BGSInventoryList::FindAndWriteStackDataForItem(TESBoundObject* apObject,
     uint32_t heventSource = hOwner == hPlayer_2 ? hPlayer_2 : BSUntypedPointerHandle_21_5_hNull;
     FindAndWrite kFunctor = { &apfObjCompFn, &apObject, &arCompareFunc, &arWriteFunc, &heventSource,
                                        &abAlwaysContinue };
-    BSAutoReadLock kLock(&Lock);
-    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e0581ae2(reinterpret_cast<ItemArray*>(Items), kFunctor);
+    BSAutoReadLock kLock(&RWLock);
+    BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e0581ae2(reinterpret_cast<ItemArray*>(DataA), kFunctor);
 }
 }   // namespace ns_BGSInventoryList_FindAndWriteStackDataForItem_TESBoundObject
 
@@ -1248,8 +1248,8 @@ struct BSReadWriteLock {
     void BSReadWriteLock_LockForRead();
     void BSReadWriteLock_UnlockRead();
 
-    uint32_t writerThread;
-    uint32_t lockCount;
+    uint32_t uiWriterThread;
+    uint32_t uiLock;
 };
 
 struct BSAutoWriteLock {
@@ -1281,9 +1281,9 @@ public:
 };
 
 struct SetItemOriginalReferenceVisit {
-    TESForm** specificForm;
-    bool* overwrite;
-    SetItemOriginalReferenceFunctor* functor;
+    TESForm** apSpecificForm;
+    bool* abOverwrite;
+    SetItemOriginalReferenceFunctor* writeControl;
 };
 
 struct InventoryItemArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -1376,7 +1376,7 @@ public:
     void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer); // 0x1401a6990
 
     TESBoundObject* pObject; // 0x00
-    void* pStack;  // 0x08
+    void* spStackData;  // 0x08
 };
 
 template <class T>
@@ -1489,19 +1489,19 @@ public:
 
     iterator begin() const
     {
-        return iterator(!uiSize ? nullptr : DataA);
+        return iterator(!DataA_iSize ? nullptr : DataA);
     }
 
     iterator end() const
     {
-        return iterator(!uiSize ? nullptr : DataA + uiSize);
+        return iterator(!DataA_iSize ? nullptr : DataA + DataA_iSize);
     }
 
     uint64_t eventSourceBase[11];
     BGSInventoryItem* DataA;
-    uint32_t uiCapacity;
+    uint32_t DataA_iAllocSize;
     uint32_t unknown64;
-    uint32_t uiSize;
+    uint32_t DataA_iSize;
     uint32_t unknown6C;
     float fCachedWeight;
     uint32_t hOwner;
@@ -1557,15 +1557,15 @@ public:
 
 namespace BGSInventoryListEvent {
 struct Event {
-    uint16_t type;
+    uint16_t ChangeType;
     uint16_t pad02;
-    uint32_t ownerHandle;
-    void* object;
-    uint32_t zero;
-    uint32_t index;
+    uint32_t hOwner;
+    void* pObjAffected;
+    uint32_t uiCount;
+    uint32_t uiStackId;
 
     Event(uint16_t t, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> owner, void* obj, uint32_t z, uint32_t idx)
-        : type(t), ownerHandle(owner.handle), object(obj), zero(z), index(idx) {}
+        : ChangeType(t), hOwner(owner.handle), pObjAffected(obj), uiCount(z), uiStackId(idx) {}
 };
 }
 
@@ -1585,22 +1585,22 @@ extern "C" BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInt
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
 public:
     uint8_t pad00[0x58];
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> items;
+    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;
     uint32_t pad70;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ownerHandle;
-    BSReadWriteLock lock;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hOwner;
+    BSReadWriteLock RWLock;
 public:
     void RemoveItem(uint32_t index);
 };
 
 void BGSInventoryList::RemoveItem(uint32_t auiIndex) {
-    BSAutoWriteLock guard(&lock);
-    if (auiIndex < items.size) {
-        void* obj = static_cast<BGSInventoryItem*>(items.data)[auiIndex].object;
-        BGSInventoryListEvent::Event ev(3, ownerHandle, obj, 0, auiIndex);
+    BSAutoWriteLock guard(&RWLock);
+    if (auiIndex < DataA.size) {
+        void* obj = static_cast<BGSInventoryItem*>(DataA.data)[auiIndex].object;
+        BGSInventoryListEvent::Event ev(3, hOwner, obj, 0, auiIndex);
         Notify(ev);
-        items.RemoveFast(auiIndex, 1);
-        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->HandleItemRemoval(ownerHandle, auiIndex, items.size);
+        DataA.RemoveFast(auiIndex, 1);
+        BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->HandleItemRemoval(hOwner, auiIndex, DataA.size);
     }
 }
 }   // namespace ns_BGSInventoryList_RemoveItem
@@ -1696,32 +1696,32 @@ namespace BSContainer
 class BGSInventoryList
 {
 public:
-    uint64_t uiUnknown00;   // meaning unknown
-    uint64_t uiUnknown08;   // meaning unknown
+    uint64_t mLock;   // meaning unknown
+    uint64_t pSinksA_pBuffer;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
     uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
+    uint64_t pPendingRegistersA_pBuffer;   // meaning unknown
     uint64_t uiUnknown28;   // meaning unknown
     uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
+    uint64_t pPendingUnregistersA_pBuffer;   // meaning unknown
     uint64_t uiUnknown40;   // meaning unknown
     uint64_t uiUnknown48;   // meaning unknown
     uint64_t uiUnknown50;   // meaning unknown
-    uint64_t uiUnknown58;   // meaning unknown
+    uint64_t DataA_pBuffer;   // meaning unknown
     uint64_t uiUnknown60;   // meaning unknown
     uint64_t uiUnknown68;   // meaning unknown
-    uint32_t uiUnknown70;   // meaning unknown
+    uint32_t fCachedWeight;   // meaning unknown
     BSPointerHandle<TESObjectREFR> hOwner;
 };
 
 struct lambda_6706c0046e2f7160a7798cee567b09b0
 {
-    TESBoundObject*& rpObject;
-    BGSInventoryList* pThis;
+    TESBoundObject*& apObject;
+    BGSInventoryList* __this;
     ExtraDataList*& rpExtra;
-    BGSEquipIndex& rEquipIndex;
-    unsigned int& ruiStackID;
-    bool& rbFlag;
+    BGSEquipIndex& aEquipIndex;
+    unsigned int& auiNumber;
+    bool& abForceEquip;
 
     BSContainer::ForEachResult operator()(BGSInventoryItem& arItem) const;
 };
@@ -1729,12 +1729,12 @@ struct lambda_6706c0046e2f7160a7798cee567b09b0
 // src: PC_PDB_2019 0x1401adc30
 BSContainer::ForEachResult lambda_6706c0046e2f7160a7798cee567b09b0::operator()(BGSInventoryItem& arItem) const
 {
-    if (arItem.pObject == rpObject)
+    if (arItem.pObject == apObject)
     {
         NiPointer<TESObjectREFR> spowner;
-        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pThis->hOwner, spowner);
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(__this->hOwner, spowner);
         if (spowner)
-            arItem.SetEquipState(true, rpExtra, spowner->GetEquipSlot(rEquipIndex), ruiStackID, rbFlag, false);
+            arItem.SetEquipState(true, rpExtra, spowner->GetEquipSlot(aEquipIndex), auiNumber, abForceEquip, false);
         return BSContainer::kStop;
     }
     return BSContainer::kContinue;
@@ -1828,9 +1828,9 @@ public:
 
     uint64_t eventSourceBase[11];
     BGSInventoryItem* DataA;
-    uint32_t uiCapacity;
+    uint32_t DataA_iAllocSize;
     uint32_t unknown64;
-    uint32_t uiSize;
+    uint32_t DataA_iSize;
     uint32_t unknown6C;
     float fCachedWeight;
     uint32_t hOwner;
@@ -1850,12 +1850,12 @@ public:
 
     iterator begin() const
     {
-        return iterator(!uiSize ? nullptr : DataA);
+        return iterator(!DataA_iSize ? nullptr : DataA);
     }
 
     iterator end() const
     {
-        return iterator(!uiSize ? nullptr : DataA + uiSize);
+        return iterator(!DataA_iSize ? nullptr : DataA + DataA_iSize);
     }};
 
 // src: PC_PDB_2019 0x1401afbd0 (BGSInventoryList::ForEach<SaveGameFunctor>; a member template, so placeholder name)
@@ -1926,8 +1926,8 @@ public:
 
 class ContainerObject {
 public:
-    int iCount;
-    TESBoundObject* pObject;
+    int i_count;
+    TESBoundObject* pObj;
 };
 
 namespace BSContainer {
@@ -1946,18 +1946,18 @@ struct lambda_3e19872cdd7ba1f74cc79c25dd728fb9 {
     BSContainer::ForEachResult operator()(const ContainerObject* entry) const {
         if (entry) {
             typedef BGSMod::Template::Items Items;
-            Items* templates = static_cast<Items*>(TESForm_GetFormComponent_2(entry->pObject, 'TJBO'));
+            Items* templates = static_cast<Items*>(TESForm_GetFormComponent_2(entry->pObj, 'TJBO'));
             if (templates && templates->items.size) {
-                for (int i = 0; i < entry->iCount; ++i) {
+                for (int i = 0; i < entry->i_count; ++i) {
                     ExtraDataList* extra = new ExtraDataList;
-                    Items::CreateInstanceDataForObjectAndExtra(*entry->pObject, *extra, 0, false);
-                    extra->CreateInstanceData(entry->pObject, true);
-                    pThis->AddItem(entry->pObject, 1, extra, 0);
+                    Items::CreateInstanceDataForObjectAndExtra(*entry->pObj, *extra, 0, false);
+                    extra->CreateInstanceData(entry->pObj, true);
+                    pThis->AddItem(entry->pObj, 1, extra, 0);
                 }
-            } else if (entry->pObject->cFormType != 0x38) {
+            } else if (entry->pObj->cFormType != 0x38) {
                 ExtraDataList* extra = new ExtraDataList;
-                unsigned count = entry->iCount;
-                pThis->Items.Add(entry->pObject, extra, count < 1 ? 1u : count);
+                unsigned count = entry->i_count;
+                pThis->Items.Add(entry->pObj, extra, count < 1 ? 1u : count);
             }
         }
         return BSContainer::kContinue;

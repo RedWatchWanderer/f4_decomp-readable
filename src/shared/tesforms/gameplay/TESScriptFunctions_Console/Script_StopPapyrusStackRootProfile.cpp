@@ -66,7 +66,7 @@ class GameVM
 public:
     GameScript::Profiler* GetProfiler();
 
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> GetVM() const { return spVM; }
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> GetVM() const { return pImpl; }
 
 private:
     uintptr_t unk00;
@@ -80,20 +80,20 @@ private:
     uintptr_t unk40;
     uintptr_t unk48;
     uintptr_t unk50;
-    uintptr_t unk58;
-    uintptr_t unk60;
+    uintptr_t mLock;
+    uintptr_t pSinksA_pBuffer;
     uintptr_t unk68;
     uintptr_t unk70;
-    uintptr_t unk78;
+    uintptr_t pPendingRegistersA_pBuffer;
     uintptr_t unk80;
     uintptr_t unk88;
-    uintptr_t unk90;
+    uintptr_t pPendingUnregistersA_pBuffer;
     uintptr_t unk98;
     uintptr_t unkA0;
     uintptr_t unkA8;
 
 public:
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pImpl;
 };
 
 // src: PC_PDB_2019 0x141262e90

@@ -46,7 +46,7 @@ template <class Operations, class Allocator>
 class hkCachedHashMap {
   void *m_elem;
   int m_numElems, m_hashMod;
-  Operations m_operations;
+  Operations m_ops;
 
 public:
   hkCachedHashMap(Operations);
@@ -151,22 +151,22 @@ bool NormPath(const char *, BSStaticStringT<260> &, bool);
 }
 namespace BShkbHkxDB {
 struct NameContext {
-  char buffer[260];
-  const char *normalized;
+  char cBuff[260];
+  const char *pName;
   NameContext(const char *);
 };
 struct DBTraits {
   class ArgsType {
   public:
-    void *stream;
-    BSFixedString name;
-    ArgsType() : stream(0), name(BShkbHkxDBUtils::QhkxDBDataName()) {}
+    void *pLoadedToken;
+    BSFixedString DBDataType;
+    ArgsType() : pLoadedToken(0), DBDataType(BShkbHkxDBUtils::QhkxDBDataName()) {}
   };
 };
 } // namespace BShkbHkxDB
 namespace BSResource {
 struct ID {
-  unsigned dir, file, extension;
+  unsigned uiFile, uiExt, uiDir;
   ID(const char *);
 };
 enum ErrorCode { Success = 0 };
@@ -179,11 +179,11 @@ public:
   void Push(E *);
 };
 template <class E, class Database> class RHandleType {
-  E *entry;
+  E *pEntry;
 public:
-  RHandleType() : entry(0) {}
+  RHandleType() : pEntry(0) {}
   ~RHandleType() {
-    E *released = entry;
+    E *released = pEntry;
     if (released) {
       Database *db = Database::Instance();
       if (EntryDBBaseUtil::ReleaseEntryAction(released))
@@ -238,7 +238,7 @@ hkbSymbolIdMap *PerformOncePerLoadBehaviorOperations(BSTSmallArray<LoadedBehavio
     snormAssetPath.SetAt(last, 't');
   }
   BShkbHkxDB::NameContext rootBehaviorCtx(snormAssetPath.c_str());
-  BSResource::ID idOfRoot(rootBehaviorCtx.normalized);
+  BSResource::ID idOfRoot(rootBehaviorCtx.pName);
   BSResource::ErrorCode requestResult;
   {
     BShkbHkxDB::DBTraits::ArgsType args;
@@ -248,7 +248,7 @@ hkbSymbolIdMap *PerformOncePerLoadBehaviorOperations(BSTSmallArray<LoadedBehavio
     size_t last = snormAssetPath.Length() - size_t(1);
     snormAssetPath.SetAt(last, 'x');
     BShkbHkxDB::NameContext rootBehaviorHKXCtx(snormAssetPath.c_str());
-    BSResource::ID hkxIdOfRoot(rootBehaviorHKXCtx.normalized);
+    BSResource::ID hkxIdOfRoot(rootBehaviorHKXCtx.pName);
     BShkbHkxDB::DBTraits::ArgsType args;
     BShkbHkxDB::Request(hkxIdOfRoot, rootHandle, false, 0, args);
   }
@@ -281,7 +281,7 @@ namespace ns_BShkbUtils_LinkSubBehaviorSymbols {
 template <class Operations, class Allocator> class hkCachedHashMap {
   void *m_elem;
   int m_numElems, m_hashMod;
-  Operations m_operations;
+  Operations m_ops;
 
 public:
   hkCachedHashMap(Operations);
@@ -313,7 +313,7 @@ template <class T, unsigned N> class BSTSmallArray {
   };
 
 public:
-  unsigned size;
+  unsigned iSize;
   const T &operator[](unsigned i) const { return (capacity >> 31 ? storage : heap)[i]; }
 };
 extern void hkbBehaviorLinkingUtils_linkBehaviorAttributes(class hkbBehaviorGraph &behavior, class hkbSymbolLinker &attributeLinker);
@@ -334,7 +334,7 @@ void LinkSubBehaviorSymbols(hkbBehaviorGraph &arRootSubBehavior,
     hkbBehaviorLinkingUtils_linkBehaviorVariables(arRootSubBehavior, hkbvariableSymbolLinker);
     hkbBehaviorLinkingUtils_linkBehaviorEvents(arRootSubBehavior, hkbeventSymbolLinker);
     hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(arRootSubBehavior, hkbcharacterPropertySymbolLinker);
-    for (unsigned i = 1; i < arLoadedSubBehaviorA.size; ++i)
+    for (unsigned i = 1; i < arLoadedSubBehaviorA.iSize; ++i)
       if (arLoadedSubBehaviorA[i].behavior)
         hkbBehaviorLinkingUtils_linkSubBehavior(arRootSubBehavior, *arLoadedSubBehaviorA[i].behavior, &hkbattributeSymbolLinker,
                       &hkbvariableSymbolLinker, &hkbeventSymbolLinker, &hkbcharacterPropertySymbolLinker);
@@ -351,7 +351,7 @@ public:
   BSFixedString(const BSFixedString &);
   BSFixedString &operator=(const BSFixedString &);
   ~BSFixedString();
-  const char *data;
+  const char *pData;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData,
@@ -397,7 +397,7 @@ struct BSTScatterTableBase {
   bool updateExisting(Entry *entry, const BSFixedString &key,
                       const int &value) {
     do {
-      if (entry->key.data == key.data) {
+      if (entry->key.pData == key.pData) {
         entry->value = value;
         return true;
       }
@@ -407,7 +407,7 @@ struct BSTScatterTableBase {
   }
   __forceinline void SetAt(const BSFixedString &key, const int &value) {
     unsigned secondHash;
-    BSCRC32_GenerateCRC_uint64(secondHash, (unsigned __int64)key.data, 0);
+    BSCRC32_GenerateCRC_uint64(secondHash, (unsigned __int64)key.pData, 0);
     const unsigned hash = secondHash;
     for (;;) {
       Entry *cells = entries;
@@ -423,7 +423,7 @@ struct BSTScatterTableBase {
         Entry *slot = getFree(cells);
         if (slot) {
           unsigned homeHash;
-          BSCRC32_GenerateCRC_uint64(homeHash, (unsigned __int64)entry->key.data, 0);
+          BSCRC32_GenerateCRC_uint64(homeHash, (unsigned __int64)entry->key.pData, 0);
           Entry *home = cells + (size_t(homeHash) & (capacity - 1));
           if (entry == home) {
             new (slot) Entry(key, value, entry->next);
@@ -490,7 +490,7 @@ public:
   BSFixedString(const char *);
   BSFixedString(const BSFixedString &);
   ~BSFixedString();
-  const char *data;
+  const char *pData;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
@@ -533,7 +533,7 @@ struct BSTScatterTableBase {
   }
   bool updateExisting(Entry *entry, const BSFixedString &key, const int &value) {
     do {
-      if (entry->key.data == key.data) {
+      if (entry->key.pData == key.pData) {
         entry->value = value;
         return true;
       }
@@ -543,7 +543,7 @@ struct BSTScatterTableBase {
   }
   __forceinline void SetAt(const BSFixedString &key, const int &value) {
     unsigned secondHash;
-    BSCRC32_GenerateCRC_uint64(secondHash, (unsigned __int64)key.data, 0);
+    BSCRC32_GenerateCRC_uint64(secondHash, (unsigned __int64)key.pData, 0);
     const unsigned hash = secondHash;
     for (;;) {
       Entry *cells = entries;
@@ -559,7 +559,7 @@ struct BSTScatterTableBase {
         Entry *slot = getFree(cells);
         if (slot) {
           unsigned homeHash;
-          BSCRC32_GenerateCRC_uint64(homeHash, (unsigned __int64)entry->key.data, 0);
+          BSCRC32_GenerateCRC_uint64(homeHash, (unsigned __int64)entry->key.pData, 0);
           Entry *home = cells + (size_t(homeHash) & (capacity - 1));
           if (entry == home) {
             new (slot) Entry(key, value, entry->next);
@@ -625,34 +625,34 @@ template<class K, class V> struct BSTDefaultScatterTable;
 template<class K, class V, template<class, class> class Table>
 class BSTHashMap {
     struct Entry {
-        K key;
-        V value;
-        Entry* next;
+        K Key;
+        V Value;
+        Entry* pNext;
     };
     char hashState[12];
-    unsigned capacity;
+    unsigned uiSize;
     char scatterState[24];
-    Entry* entries;
+    Entry* pTable;
 
-    static bool IsEmpty(Entry* cur, Entry* end) { return cur < end && !cur->next; }
+    static bool IsEmpty(Entry* cur, Entry* end) { return cur < end && !cur->pNext; }
 
 public:
     template<class F> void ForEach(F& visit) const {
         Entry* cur = 0;
         Entry* limit = 0;
-        if (entries) {
-            cur = entries;
-            limit = entries + capacity;
+        if (pTable) {
+            cur = pTable;
+            limit = pTable + uiSize;
             while (IsEmpty(cur, limit))
                 ++cur;
         }
-        Entry* end = entries ? entries + capacity : 0;
+        Entry* end = pTable ? pTable + uiSize : 0;
         BSContainer::ForEachResult result = BSContainer::kContinue;
         while (cur != end && result == BSContainer::kContinue) {
-            result = visit(cur->key, cur->value);
+            result = visit(cur->Key, cur->Value);
             do {
                 ++cur;
-            } while (cur < limit && !cur->next);
+            } while (cur < limit && !cur->pNext);
         }
     }
 };
@@ -663,10 +663,10 @@ struct StateEntry {
     unsigned index;
 };
 
-class ChunkQueue : public BSTObjectArenaScrapAllocBase {
+class BSTObjectArena : public BSTObjectArenaScrapAllocBase {
     struct Page {
-        StateEntry entries[32];
-        Page* next;
+        StateEntry cBuffer[32];
+        Page* pNext;
     };
     Page* pHead;
     Page** ppTail;
@@ -677,9 +677,9 @@ class ChunkQueue : public BSTObjectArenaScrapAllocBase {
     unsigned Size;
 
 public:
-    ChunkQueue()
+    BSTObjectArena()
         : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~ChunkQueue();
+    ~BSTObjectArena();
 
     struct Iterator {
         StateEntry* entry;
@@ -688,18 +688,18 @@ public:
         Iterator(const Iterator& other) : entry(other.entry), page(other.page) {}
         void advance() {
             ++entry;
-            if (entry >= page->entries + 32) {
-                page = page->next;
+            if (entry >= page->cBuffer + 32) {
+                page = page->pNext;
                 if (page)
-                    entry = page->entries;
+                    entry = page->cBuffer;
             }
         }
     };
 
     Iterator end() const {
         StateEntry* limit = pCurrAddPos;
-        if (pCurr && limit >= pCurr->entries + 32 && pCurr->next)
-            limit = pCurr->next->entries;
+        if (pCurr && limit >= pCurr->cBuffer + 32 && pCurr->pNext)
+            limit = pCurr->pNext->cBuffer;
         return Iterator(limit, 0);
     }
     Iterator begin() const {
@@ -713,10 +713,10 @@ extern bool BSTArray_BSFixedString_BSTArrayHeapAllocator_SetSize(StateArray* sel
 namespace BShkbUtils {
     class CreateStateArrayFunctor {
     public:
-        ChunkQueue states;
-        hkbVariableValueSet* values;
-        int maxIndex;
-        explicit CreateStateArrayFunctor(hkbVariableValueSet* set) : values(set), maxIndex(-1) {}
+        BSTObjectArena Arena;
+        hkbVariableValueSet* pValueSet;
+        int iMaxID;
+        explicit CreateStateArrayFunctor(hkbVariableValueSet* set) : pValueSet(set), iMaxID(-1) {}
         BSContainer::ForEachResult operator()(const BSFixedString& arVariableName, int aiVariableID);
     };
 
@@ -737,10 +737,10 @@ namespace BShkbUtils {
 
         CreateStateArrayFunctor functor(values);
         armVariableToID.ForEach(functor);
-        if (functor.maxIndex >= 0) {
-            BSTArray_BSFixedString_BSTArrayHeapAllocator_SetSize(&arPossibleStatesA, functor.maxIndex + 1);
-            ChunkQueue::Iterator it = functor.states.begin();
-            ChunkQueue::Iterator end = functor.states.end();
+        if (functor.iMaxID >= 0) {
+            BSTArray_BSFixedString_BSTArrayHeapAllocator_SetSize(&arPossibleStatesA, functor.iMaxID + 1);
+            BSTObjectArena::Iterator it = functor.Arena.begin();
+            BSTObjectArena::Iterator end = functor.Arena.end();
             for (; it.entry != end.entry; it.advance())
                 static_cast<BSFixedString*>(arPossibleStatesA.data)[it.entry->index] = it.entry->name;
         }
@@ -783,9 +783,9 @@ public:
 class BSFlattenedBoneRef
 {
 public:
-    BSFlattenedBoneRef() : iBoneIndex(-1) {}
-    NiPointer<BSFlattenedBoneTree> spTree;
-    int iBoneIndex;
+    BSFlattenedBoneRef() : iBone(-1) {}
+    NiPointer<BSFlattenedBoneTree> spBaseObj;
+    int iBone;
 };
 
 template <class T, class Allocator>
@@ -876,13 +876,13 @@ inline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, const Functor& arFun
 
 struct BSBoneLODSetting {
     BSBoneLODSetting(float afDistanceSquared, uint16_t ausBoneIndex, bool abIK)
-        : fDistanceSquared(afDistanceSquared), usBoneIndex(ausBoneIndex), bIK(abIK) {}
+        : fDistanceSquared(afDistanceSquared), usBoneCount(ausBoneIndex), bFootIKEnabled(abIK) {}
 
     bool operator<(const BSBoneLODSetting& arRhs) const { return fDistanceSquared < arRhs.fDistanceSquared; }
 
     float fDistanceSquared;
-    uint16_t usBoneIndex;
-    bool bIK;
+    uint16_t usBoneCount;
+    bool bFootIKEnabled;
 };
 
 struct hkaBone {
@@ -1505,7 +1505,7 @@ public:
     struct Trigger
     {
         float m_time;
-        hkbEventProperty m_event;
+        hkbEventProperty m_eventId;
     };
 
     hkRefPtr<hkaAnimationBinding> m_binding;
@@ -1539,7 +1539,7 @@ namespace BShkbUtils
                         {
                             hkbAnimationBindingWithTriggers::Trigger trigger;
                             trigger.m_time = rAnnotation.m_time;
-                            trigger.m_event = hkbEventProperty(iEventId);
+                            trigger.m_eventId = hkbEventProperty(iEventId);
                             arBindingWithTriggers.m_triggers.pushBack(trigger);
                         }
                         else
@@ -1562,7 +1562,7 @@ namespace BShkbUtils
                                     spPayload->m_data = pDot + 1;
                                     hkbAnimationBindingWithTriggers::Trigger trigger;
                                     trigger.m_time = rAnnotation.m_time;
-                                    trigger.m_event = hkbEventProperty(iEventId, spPayload);
+                                    trigger.m_eventId = hkbEventProperty(iEventId, spPayload);
                                     arBindingWithTriggers.m_triggers.pushBack(trigger);
                                 }
                             }
@@ -2495,7 +2495,7 @@ public:
     {
         hkStringPtr m_name;
         hkStringPtr m_className;
-        void* m_object;
+        void* m_variant;
     };
 
     void* findObjectByType(const char* typeName, const void* previousObject) const;
@@ -2712,7 +2712,7 @@ public:
     short m_animationBindingIndex;                  // 0xbc
     signed char m_mode;                             // 0xbe (hkEnum<PlaybackMode,signed char>)
     char m_flags;                                   // 0xbf
-    unsigned __int64 uiUnknownC0;                   // m_animDatas (hkArray), not used here
+    unsigned __int64 m_animDatas_m_data;                   // m_animDatas (hkArray), not used here
     unsigned __int64 uiUnknownC8;
     hkRefPtr<hkaDefaultAnimationControl> m_animationControl;   // 0xd0
 };
@@ -2838,13 +2838,13 @@ bool SplitExt(const char* apPath, BSStaticStringT<260>& arBase, BSStaticStringT<
 
 struct hkaDefaultAnimationControl {
 	char unk00[0x10];
-	float fLocalTime;
+	float m_localTime;
 };
 
 class hkbClipGenerator {
 public:
 	char unk00[0x30];
-	uint64_t uiType;
+	uint64_t m_userData;
 	hkStringPtr m_name;
 	char unk40[0x48];
 	hkStringPtr m_animationBundleName;
@@ -2861,7 +2861,7 @@ public:
 
 
 struct SubgraphIdentifier {
-	uint64_t uiID;
+	uint64_t ulIdentifier;
 };
 
 void SubgraphIdentifier_ctor_BSSubGraphDataTypes(SubgraphIdentifier* apID);
@@ -2909,7 +2909,7 @@ class ClipAddingFunctor {
 public:
 	virtual bool ClipAddingFunctor_operator_call(const hkbContext& arContext, float afTimeOffset, hkbClipGenerator& arClipGenerator, BShkbUtils::RecursionParameters& arRecursionParams);
 
-	ClipArena* pArena;
+	ClipArena* rClipA;
 };
 
 
@@ -2918,7 +2918,7 @@ bool ClipAddingFunctor::ClipAddingFunctor_operator_call(const hkbContext& arCont
 {
 	float fOffset = 0.0f;
 	if (arClipGenerator.m_animationControl)
-		fOffset = afTimeOffset + arClipGenerator.m_animationControl->fLocalTime;
+		fOffset = afTimeOffset + arClipGenerator.m_animationControl->m_localTime;
 	BSStaticStringT<260> animationName;
 	BSStaticStringT<260> unused;
 	FilePathUtilities::SplitExt(arClipGenerator.m_animationName.cString(), animationName, unused);
@@ -2926,8 +2926,8 @@ bool ClipAddingFunctor::ClipAddingFunctor_operator_call(const hkbContext& arCont
 	SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
 	BSBehaviorGraphSwapUtils::GetIDForContext(arContext, identifier);
 	short sIndex = arClipGenerator.m_animationBindingIndex;
-	AnimationGraphData::WeightedClipData kData(identifier.uiID, arClipGenerator.m_name.cString(), animationName.c_str(), arClipGenerator.m_playbackSpeed, arRecursionParams.fBlendWeight, arRecursionParams.fMotionWeight, fOffset, (arClipGenerator.m_flags & 4) > 0, sIndex, arClipGenerator.uiType == 8);
-	void* pMem = pArena->BSTObjectArena_Reserve_AnimationGraphData();
+	AnimationGraphData::WeightedClipData kData(identifier.ulIdentifier, arClipGenerator.m_name.cString(), animationName.c_str(), arClipGenerator.m_playbackSpeed, arRecursionParams.fBlendWeight, arRecursionParams.fMotionWeight, fOffset, (arClipGenerator.m_flags & 4) > 0, sIndex, arClipGenerator.m_userData == 8);
+	void* pMem = rClipA->BSTObjectArena_Reserve_AnimationGraphData();
 	if (pMem)
 		new (pMem) AnimationGraphData::WeightedClipData(kData);
 	return true;
@@ -2960,30 +2960,30 @@ class hkRefPtr {
 public:
     hkRefPtr(TYPE* e)
     {
-        m_pntr = e;
+        spLoadedBehavior = e;
         if (e) {
             e->addReference();
         }
     }
     hkRefPtr(const hkRefPtr& rp)
     {
-        m_pntr = rp.m_pntr;
-        if (rp.m_pntr) {
-            rp.m_pntr->addReference();
+        spLoadedBehavior = rp.spLoadedBehavior;
+        if (rp.spLoadedBehavior) {
+            rp.spLoadedBehavior->addReference();
         }
     }
     ~hkRefPtr()
     {
-        TYPE* p = m_pntr;
+        TYPE* p = spLoadedBehavior;
         if (p) {
             p->removeReference();
         }
     }
-    operator TYPE*() const { return m_pntr; }
-    TYPE* operator->() const { return m_pntr; }
-    TYPE* val() const { return m_pntr; }
+    operator TYPE*() const { return spLoadedBehavior; }
+    TYPE* operator->() const { return spLoadedBehavior; }
+    TYPE* val() const { return spLoadedBehavior; }
 
-    TYPE* m_pntr;
+    TYPE* spLoadedBehavior;
 };
 
 // One behavior graph loaded for a character.
@@ -3328,7 +3328,7 @@ protected:
 
 public:
     typename Traits::AllocatorType allocator;  // src: reasoned name
-    EntryType* entries;                         // src: reasoned name
+    EntryType* pTable;                         // src: reasoned name
 };
 
 typedef BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefaultKVStorage,
@@ -3342,8 +3342,8 @@ typedef BSTScatterTableTraits<BSFixedString, BSFixedString, BSTScatterTableDefau
 template <>
 BSTScatterTableBase<BSFixedStringScrapTableTraits>::~BSTScatterTableBase()
 {
-    if (entries) {
-        EntryType* entry = entries;
+    if (pTable) {
+        EntryType* entry = pTable;
         uint32_t count = this->capacity;
         while (count) {
             --count;
@@ -3354,9 +3354,9 @@ BSTScatterTableBase<BSFixedStringScrapTableTraits>::~BSTScatterTableBase()
             }
             ++entry;
         }
-        allocator.Deallocate(entries);
+        allocator.Deallocate(pTable);
         this->capacity = 0;
-        entries = 0;
+        pTable = 0;
     } else {
         this->capacity = 0;
     }
@@ -3521,8 +3521,8 @@ public:
     BSContainer::ForEachResult operator()(const BSFixedString& variableName, int variableIndex);
 
 private:
-    const hkbVariableValueSet* variableValues;
-    int maxStateIndex;
+    const hkbVariableValueSet* pValueSet;
+    int iMaxID;
 };
 }
 
@@ -3536,10 +3536,10 @@ BSContainer::ForEachResult BShkbUtils::CreateStateArrayFunctor::operator()(const
             BSTTuple<BSFixedString, int> state;
             const char* fullName = variableName.QString();
             state.first = BSFixedString(fullName + StateNamePrefixSC.QLength());
-            const int value = variableValues->m_wordVariableValues[variableIndex];
+            const int value = pValueSet->m_wordVariableValues[variableIndex];
             state.second = value < 0 ? 0 : value;
-            if (state.second > maxStateIndex)
-                maxStateIndex = state.second;
+            if (state.second > iMaxID)
+                iMaxID = state.second;
             Add(state);
         }
     }

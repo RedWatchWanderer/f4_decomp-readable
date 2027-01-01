@@ -210,7 +210,7 @@ class VM;
 class Value {
 public:
     uint64_t m_flags;
-    uint64_t m_bonus;
+    uint64_t Bonus;
     void* m_obj;
 };
 
@@ -1109,12 +1109,12 @@ struct Traits
 struct Vector_object
 {
     uint8_t unknown000[0xd0];
-    Traits* enclosedClassTraits;
+    Traits* EnclosedClassTraits;
 };
 
 VMAbcFile* Scaleform_GFx_AS3_ClassTraits_fl_vec_Vector_object_GetFilePtr(const Vector_object* object)
 {
-    Traits* enclosedClassTraits = object->enclosedClassTraits;
+    Traits* enclosedClassTraits = object->EnclosedClassTraits;
     if (enclosedClassTraits != nullptr)
         return enclosedClassTraits->unknown038();
     return nullptr;
@@ -2504,27 +2504,27 @@ struct VU
 
 struct Value
 {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
-    VU data;
+    VU value;
 };
 
-struct SourceObject
+struct Scaleform_GFx_AS3_VectorBase_long
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t* values;
+    uint64_t VMRef;
+    uint32_t* ValueA_Data_Data;
 };
 
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* flags);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* flags);
 
-void Scaleform_GFx_AS3_VectorBase_long_GetValue(SourceObject* source, uint32_t ind, Value* v)
+void Scaleform_GFx_AS3_VectorBase_long_GetValue(Scaleform_GFx_AS3_VectorBase_long* source, uint32_t ind, Value* v)
 {
-    uint32_t value = source->values[ind];
-    uint32_t flagsValue = v->flags;
+    uint32_t value = source->ValueA_Data_Data[ind];
+    uint32_t flagsValue = v->Flags;
 
     int lowBits = (int)(flagsValue & 0x1f);
     if (lowBits > 9)
@@ -2535,12 +2535,12 @@ void Scaleform_GFx_AS3_VectorBase_long_GetValue(SourceObject* source, uint32_t i
             Scaleform_GFx_AS3_Value_ReleaseInternal(v);
     }
 
-    v->flags &= 0xffffffe2;
-    v->flags |= 2;
+    v->Flags &= 0xffffffe2;
+    v->Flags |= 2;
 
     VU data;
     data.value = value;
-    v->data = data;
+    v->value = data;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetValue
 
@@ -2580,7 +2580,7 @@ public:
     virtual void GetValue(unsigned long ind, Value& v) const;
 
     unsigned char m_pad_0008[0x10];         // +0x08
-    T* m_pData;                             // +0x18
+    T* ValueA_Data_Data;                             // +0x18
 };
 }
 }
@@ -2593,7 +2593,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform::GFx::AS3::Valu
 template <class T>
 void Scaleform::GFx::AS3::VectorBase<T>::GetValue(unsigned long ind, Scaleform::GFx::AS3::Value& v) const
 {
-    const unsigned int uiValue = static_cast<unsigned int>(m_pData[ind]);
+    const unsigned int uiValue = static_cast<unsigned int>(ValueA_Data_Data[ind]);
     if ((v.Flags & 0x1f) > 9)
     {
         const bool bWeak = (static_cast<unsigned int>(v.Flags) >> 9) & 1;
@@ -2649,7 +2649,7 @@ public:
     virtual void GetValue(unsigned long ind, Value& v) const;
 
     unsigned char m_pad_0008[0x10];         // +0x08
-    T* m_pData;                             // +0x18
+    T* ValueA_Data_Data;                             // +0x18
 };
 }
 }
@@ -2662,7 +2662,7 @@ extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform::GFx::AS3::Valu
 template <>
 void Scaleform::GFx::AS3::VectorBase<double>::GetValue(unsigned long ind, Scaleform::GFx::AS3::Value& v) const
 {
-    const double dValue = m_pData[ind];
+    const double dValue = ValueA_Data_Data[ind];
     if ((v.Flags & 0x1f) > 9)
     {
         const bool bWeak = (static_cast<unsigned int>(v.Flags) >> 9) & 1;
@@ -2683,19 +2683,19 @@ template class Scaleform::GFx::AS3::VectorBase<double>;
 
 // @f4 0x1422c9890  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:351
 namespace ns_Scaleform_GFx_AS3_VectorBase_GetValue {
-struct TableHolder
+struct Scaleform_GFx_AS3_VectorBase
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    void** entries;
+    uint64_t VMRef;
+    void** ValueA_Data_Data;
 };
 
 void Scaleform_GFx_AS3_Value_Assign_ASStringNode(void* target, void* entry);
 
-void Scaleform_GFx_AS3_VectorBase_GetValue(TableHolder* holder, uint32_t ind, void* v)
+void Scaleform_GFx_AS3_VectorBase_GetValue(Scaleform_GFx_AS3_VectorBase* holder, uint32_t ind, void* v)
 {
-    void* entry = holder->entries[ind];
+    void* entry = holder->ValueA_Data_Data[ind];
     Scaleform_GFx_AS3_Value_Assign_ASStringNode(v, entry);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_GetValue
@@ -2714,11 +2714,11 @@ namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetValueUnsafe {
 // addr: 0x1422c98d0
 // src: reasoned from the instruction sequence
 
-struct TableHolder {
+struct Scaleform_GFx_AS3_VectorBase_long {
     uint64_t pad00;
     uint64_t pad08;
     uint64_t pad10;
-    uint32_t* table;
+    uint32_t* ValueA_Data_Data;
 };
 
 struct VU {
@@ -2727,17 +2727,17 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint8_t pad04[12];
-    VU data;
+    VU value;
 };
 
-void Scaleform_GFx_AS3_VectorBase_long_GetValueUnsafe(TableHolder* holder, uint32_t ind, Value* v)
+void Scaleform_GFx_AS3_VectorBase_long_GetValueUnsafe(Scaleform_GFx_AS3_VectorBase_long* holder, uint32_t ind, Value* v)
 {
     VU local;
-    *(uint32_t*)&local.first = holder->table[ind];
-    v->flags = (v->flags & 0xFFFFFFE2u) | 2u;
-    v->data = local;
+    *(uint32_t*)&local.first = holder->ValueA_Data_Data[ind];
+    v->Flags = (v->Flags & 0xFFFFFFE2u) | 2u;
+    v->value = local;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_GetValueUnsafe
 
@@ -2746,11 +2746,11 @@ namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_GetValueUnsafe {
 // addr: 0x1422c9910
 // src: reasoned from instruction semantics
 
-struct IndexTable {
+struct Scaleform_GFx_AS3_VectorBase_unsigned_long {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t* indices;
+    uint64_t VMRef;
+    uint32_t* ValueA_Data_Data;
 };
 
 struct VU {
@@ -2760,19 +2760,19 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    uint64_t unk08;
-    VU data;
+    uint64_t Bonus;
+    VU value;
 };
 
-void Scaleform_GFx_AS3_VectorBase_unsigned_long_GetValueUnsafe(IndexTable* table, uint32_t ind, Value* v)
+void Scaleform_GFx_AS3_VectorBase_unsigned_long_GetValueUnsafe(Scaleform_GFx_AS3_VectorBase_unsigned_long* table, uint32_t ind, Value* v)
 {
     VU d;
-    d.x = table->indices[ind];
+    d.x = table->ValueA_Data_Data[ind];
 
-    v->flags = (v->flags & 0xffffffe3) | 3;
-    v->data = d;
+    v->Flags = (v->Flags & 0xffffffe3) | 3;
+    v->value = d;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_GetValueUnsafe
 
@@ -2807,7 +2807,7 @@ public:
     void* vftable;
     bool Fixed;
     uint8_t unk09[7];
-    void* pVM;
+    void* VMRef;
     T* Data;
     size_t Size;
     void GetValueUnsafe(uint32_t ind, Value& v) const;
@@ -2824,19 +2824,19 @@ void Scaleform::GFx::AS3::VectorBase<double>::GetValueUnsafe(uint32_t ind, Value
 
 // @f4 0x1422c9990  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:352
 namespace ns_Scaleform_GFx_AS3_VectorBase_GetValueUnsafe {
-struct TableHolder
+struct Scaleform_GFx_AS3_VectorBase
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    void** entries;
+    uint64_t VMRef;
+    void** ValueA_Data_Data;
 };
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASStringNode(void* target, void* entry);
 
-void Scaleform_GFx_AS3_VectorBase_GetValueUnsafe(TableHolder* holder, uint32_t ind, void* v)
+void Scaleform_GFx_AS3_VectorBase_GetValueUnsafe(Scaleform_GFx_AS3_VectorBase* holder, uint32_t ind, void* v)
 {
-    void* entry = holder->entries[ind];
+    void* entry = holder->ValueA_Data_Data[ind];
     Scaleform_GFx_AS3_Value_AssignUnsafe_ASStringNode(v, entry);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_GetValueUnsafe
@@ -2857,14 +2857,14 @@ struct VM;
 struct VM
 {
     uint8_t pad0[0x1b8];
-    void* m1b8; // +0x1b8
+    void* VectorNamespace; // +0x1b8
     void* GetVectorNamespace();
 };
 
 
 void* VM::GetVectorNamespace()
 {
-    return m1b8;
+    return VectorNamespace;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_GetVectorNamespace
 
@@ -2884,7 +2884,7 @@ class CheckResult
 {
 public:
     CheckResult();
-    uint8_t unknown000;
+    uint8_t Result;
 };
 
 CheckResult GetVectorInd(Multiname const& name, unsigned long& index);
@@ -2945,7 +2945,7 @@ public:
 bool Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_HasProperty(Scaleform::GFx::AS3::Instances::fl_vec::Vector_String* object, Scaleform::GFx::AS3::Multiname const& prop_name, bool check_prototype)
 {
     unsigned long ind;
-    if (Scaleform::GFx::AS3::GetVectorInd(prop_name, ind).unknown000 != 0)
+    if (Scaleform::GFx::AS3::GetVectorInd(prop_name, ind).Result != 0)
         return ind < object->length;
     return object->Scaleform::GFx::AS3::Object::HasProperty(prop_name, check_prototype);
 }
@@ -2967,7 +2967,7 @@ class CheckResult
 {
 public:
     CheckResult();
-    uint8_t unknown000;
+    uint8_t Result;
 };
 
 CheckResult GetVectorInd(Multiname const& name, unsigned long& index);
@@ -3028,7 +3028,7 @@ public:
 bool Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_HasProperty(Scaleform::GFx::AS3::Instances::fl_vec::Vector_String* object, Scaleform::GFx::AS3::Multiname const& prop_name, bool check_prototype)
 {
     unsigned long ind;
-    if (Scaleform::GFx::AS3::GetVectorInd(prop_name, ind).unknown000 != 0)
+    if (Scaleform::GFx::AS3::GetVectorInd(prop_name, ind).Result != 0)
         return ind < object->length;
     return object->Scaleform::GFx::AS3::Object::HasProperty(prop_name, check_prototype);
 }
@@ -3050,7 +3050,7 @@ class CheckResult
 {
 public:
     CheckResult();
-    uint8_t unknown000;
+    uint8_t Result;
 };
 
 CheckResult GetVectorInd(Multiname const& name, unsigned long& index);
@@ -3111,7 +3111,7 @@ public:
 bool Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_HasProperty(Scaleform::GFx::AS3::Instances::fl_vec::Vector_String* object, Scaleform::GFx::AS3::Multiname const& prop_name, bool check_prototype)
 {
     unsigned long ind;
-    if (Scaleform::GFx::AS3::GetVectorInd(prop_name, ind).unknown000 != 0)
+    if (Scaleform::GFx::AS3::GetVectorInd(prop_name, ind).Result != 0)
         return ind < object->length;
     return object->Scaleform::GFx::AS3::Object::HasProperty(prop_name, check_prototype);
 }
@@ -3133,7 +3133,7 @@ class CheckResult
 {
 public:
     CheckResult();
-    uint8_t unknown000;
+    uint8_t Result;
 };
 
 CheckResult GetVectorInd(Multiname const& name, unsigned long& index);
@@ -3194,7 +3194,7 @@ public:
 bool Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_HasProperty(Scaleform::GFx::AS3::Instances::fl_vec::Vector_String* object, Scaleform::GFx::AS3::Multiname const& prop_name, bool check_prototype)
 {
     unsigned long ind;
-    if (Scaleform::GFx::AS3::GetVectorInd(prop_name, ind).unknown000 != 0)
+    if (Scaleform::GFx::AS3::GetVectorInd(prop_name, ind).Result != 0)
         return ind < object->length;
     return object->Scaleform::GFx::AS3::Object::HasProperty(prop_name, check_prototype);
 }
@@ -3216,7 +3216,7 @@ class CheckResult
 {
 public:
     CheckResult();
-    uint8_t unknown000;
+    uint8_t Result;
 };
 
 CheckResult GetVectorInd(Multiname const& name, unsigned long& index);
@@ -3277,7 +3277,7 @@ public:
 bool Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_HasProperty(Scaleform::GFx::AS3::Instances::fl_vec::Vector_String* object, Scaleform::GFx::AS3::Multiname const& prop_name, bool check_prototype)
 {
     unsigned long ind;
-    if (Scaleform::GFx::AS3::GetVectorInd(prop_name, ind).unknown000 != 0)
+    if (Scaleform::GFx::AS3::GetVectorInd(prop_name, ind).Result != 0)
         return ind < object->length;
     return object->Scaleform::GFx::AS3::Object::HasProperty(prop_name, check_prototype);
 }
@@ -3772,7 +3772,7 @@ struct ArrayDH {
 namespace GFx {
 struct ASStringNode {
     char pad[0x18];
-    long refCount;
+    long RefCount;
     void ReleaseNode() throw();
 };
 
@@ -3806,7 +3806,7 @@ void VectorBase<Ptr<ASStringNode> >::Insert(unsigned __int64 pos, unsigned int a
     do {
         ASStringNode* value = argv->value.pObject;
         if (value)
-            ++value->refCount;
+            ++value->RefCount;
         ArrayDataBase<Ptr<ASStringNode>, AllocatorDH<Ptr<ASStringNode>, 2>, ArrayDefaultPolicy>& a = ValueA.D;
         unsigned __int64 oldSize = a.Size;
         unsigned __int64 newSize = oldSize + 1;
@@ -3831,10 +3831,10 @@ void VectorBase<Ptr<ASStringNode> >::Insert(unsigned __int64 pos, unsigned int a
         Ptr<ASStringNode>* slot = (Ptr<ASStringNode>*)((unsigned char*)a.Data + posOffset);
         if (slot) {
             if (value)
-                ++value->refCount;
+                ++value->RefCount;
             slot->pObject = value;
         }
-        if (value && --value->refCount == 0)
+        if (value && --value->RefCount == 0)
             value->ReleaseNode();
         posOffset += 8;
         ++argv;
@@ -3965,25 +3965,25 @@ void Scaleform::ArrayBase_2ca2e0<Scaleform::ArrayDataDH<unsigned long, Scaleform
 
 // @f4 0x1422ca350  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_double {
-struct Buffer
+struct Scaleform_ArrayBase
 {
-    void** items;
-    uint64_t count;
+    void** Data_Data;
+    uint64_t Data_Size;
 };
 
-extern "C" void Scaleform_ArrayDataDH_Resize_double(Buffer* object, uint64_t count);
+extern "C" void Scaleform_ArrayDataDH_Resize_double(Scaleform_ArrayBase* object, uint64_t count);
 extern "C" void memmove_2(void* destination, const void* source, uint64_t size);
 
-void Scaleform_ArrayBase_InsertAt_double(Buffer* object, uint64_t index, void* const& val)
+void Scaleform_ArrayBase_InsertAt_double(Scaleform_ArrayBase* object, uint64_t index, void* const& val)
 {
-    Scaleform_ArrayDataDH_Resize_double(object, object->count + 1);
-    uint64_t count = object->count;
+    Scaleform_ArrayDataDH_Resize_double(object, object->Data_Size + 1);
+    uint64_t count = object->Data_Size;
     if (index < count - 1)
     {
-        void** items = object->items;
+        void** items = object->Data_Data;
         memmove_2(&items[index + 1], &items[index], (count - index - 1) * 8);
     }
-    void** slot = &object->items[index];
+    void** slot = &object->Data_Data[index];
     if (slot != NULL)
         *slot = val;
 }
@@ -4027,13 +4027,13 @@ struct ArrDataDH {
     }
 };
 
-struct ArrBase {
+struct Scaleform_ArrayBase {
     ArrDataDH Data;
 
     void InsertAt(size_t index, const Ptr& val);
 };
 
-void ArrBase::InsertAt(size_t index, const Ptr& val) {
+void Scaleform_ArrayBase::InsertAt(size_t index, const Ptr& val) {
     Data.Resize(Data.Size + 1);
     if (index < Data.Size - 1) {
         memmove_2(Data.Data + index + 1, Data.Data + index, (Data.Size - index - 1) * sizeof(Ptr));
@@ -4049,26 +4049,26 @@ extern "C" void memmove_2(void* dst, const void* src, size_t count);
 
 struct ArrayBase
 {
-    int* m_data;
-    size_t m_size;
+    int* Data_Data;
+    size_t Data_Size;
     void InsertMultipleAt(size_t index, size_t count, const int& value);
 };
 
 // src: PC_PDB_2019 0x1422ca490
 void ArrayBase::InsertMultipleAt(size_t index, size_t num, const int& val)
 {
-    Scaleform_ArrayDataDH_Resize_long(this, m_size + num);
-    size_t size = m_size;
+    Scaleform_ArrayDataDH_Resize_long(this, Data_Size + num);
+    size_t size = Data_Size;
     if (index < size - num)
     {
-        memmove_2(m_data + index + num, m_data + index, (size - index - num) * 4);
+        memmove_2(Data_Data + index + num, Data_Data + index, (size - index - num) * 4);
     }
     if (num)
     {
         size_t offset = index * 4;
         do
         {
-            int* slot = (int*)((char*)m_data + offset);
+            int* slot = (int*)((char*)Data_Data + offset);
             if (slot)
                 *slot = val;
             offset += 4;
@@ -4534,23 +4534,23 @@ namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf {
 struct Value
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Bonus;
     uint64_t unk10;
     uint64_t unk18;
 };
 
-struct SearchTable
+struct Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    Value* elements;
+    uint64_t VMRef;
+    Value* ValueA_Data_Data;
     uint32_t count;
 };
 
 bool Scaleform_GFx_AS3_StrictEqual(Value* element, void* context);
 
-void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(SearchTable* table, int32_t* result, void* searchElement, int32_t fromIndex)
+void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value* table, int32_t* result, void* searchElement, int32_t fromIndex)
 {
     uint32_t count = table->count;
     int64_t requested = (int64_t)fromIndex;
@@ -4560,7 +4560,7 @@ void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(SearchTabl
 
     for (; index >= 0; --index)
     {
-        if (Scaleform_GFx_AS3_StrictEqual(&table->elements[index], searchElement))
+        if (Scaleform_GFx_AS3_StrictEqual(&table->ValueA_Data_Data[index], searchElement))
         {
             *result = (int32_t)index;
             return;
@@ -4573,335 +4573,335 @@ void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_LastIndexOf(SearchTabl
 
 // @f4 0x1422cab60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.h:323
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_MakeInstance {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct Scaleform_Pickable;
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_String;
+struct Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String;
+struct Scaleform_GFx_AS3_VM;
 
-struct Object
+struct Scaleform_Pickable
 {
-    void* __restrict m0;
+    void* __restrict pV;
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_String
 {
     void* __restrict m0;
     bool pad8[56];
     void* m40;
-    unsigned char m48;
+    unsigned char V_Fixed;
     bool pad49[7];
-    void* m50;
+    void* V_VMRef;
     void* __restrict m58;
-    void* m60;
-    void* m68;
-    void* __restrict m70;
+    void* V_ValueA_Data_Size;
+    void* V_ValueA_Data_Policy;
+    void* __restrict V_ValueA_Data_pHeap;
 };
 
-struct Object3
+struct Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String
 {
     uint8_t pad0[0x80];
-    Object4* __restrict m80;
+    Scaleform_GFx_AS3_VM* __restrict pVM;
 };
 
-struct Object4
+struct Scaleform_GFx_AS3_VM
 {
     uint8_t pad0[0x30];
-    void* m30;
+    void* MHeap;
 };
 
 extern uint8_t Scaleform_GFx_AS3_VectorBase_vftable[];
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_vftable[];
-Object2* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object2*, void*) throw();
-void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_MakeInstance(Object* __restrict apArg1, Object3* t)
+Scaleform_GFx_AS3_Instances_fl_vec_Vector_String* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Scaleform_GFx_AS3_Instances_fl_vec_Vector_String*, void*) throw();
+void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_MakeInstance(Scaleform_Pickable* __restrict apArg1, Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String* t)
 {
-    Object2* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_String* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
     if (result != 0)
     {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, t);
         result->m0 = Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_vftable;
-        void* __restrict value3 = (&t->m80)[0];
-        apArg1->m0 = result;
+        void* __restrict value3 = (&t->pVM)[0];
+        apArg1->pV = result;
         void* __restrict value4;
-        value4 = t->m80->m30;
-        (&result->m48)[0] = 0;
+        value4 = t->pVM->MHeap;
+        (&result->V_Fixed)[0] = 0;
         (&result->m40)[0] = Scaleform_GFx_AS3_VectorBase_vftable;
-        result->m50 = value3;
+        result->V_VMRef = value3;
         (&result->m58)[0] = 0;
-        result->m60 = 0;
-        (&result->m68)[0] = 0;
-        result->m70 = value4;
+        result->V_ValueA_Data_Size = 0;
+        (&result->V_ValueA_Data_Policy)[0] = 0;
+        result->V_ValueA_Data_pHeap = value4;
         return apArg1;
     }
-    (&apArg1->m0)[0] = result;
+    (&apArg1->pV)[0] = result;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_String_MakeInstance
 
 // @f4 0x1422cac00  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.h:325
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_MakeInstance {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct Scaleform_Pickable;
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_double;
+struct Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double;
+struct Scaleform_GFx_AS3_VM;
 
-struct Object
+struct Scaleform_Pickable
 {
-    void* __restrict m0;
+    void* __restrict pV;
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_double
 {
     void* __restrict m0;
     bool pad8[56];
     void* m40;
-    unsigned char m48;
+    unsigned char V_Fixed;
     bool pad49[7];
-    void* m50;
+    void* V_VMRef;
     void* __restrict m58;
-    void* m60;
-    void* m68;
-    void* __restrict m70;
+    void* V_ValueA_Data_Size;
+    void* V_ValueA_Data_Policy;
+    void* __restrict V_ValueA_Data_pHeap;
 };
 
-struct Object3
+struct Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double
 {
     uint8_t pad0[0x80];
-    Object4* __restrict m80;
+    Scaleform_GFx_AS3_VM* __restrict pVM;
 };
 
-struct Object4
+struct Scaleform_GFx_AS3_VM
 {
     uint8_t pad0[0x30];
-    void* m30;
+    void* MHeap;
 };
 
 extern uint8_t Scaleform_GFx_AS3_VectorBase_double_vftable[];
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_vftable[];
-Object2* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object2*, void*) throw();
-void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_MakeInstance(Object* __restrict apArg1, Object3* t)
+Scaleform_GFx_AS3_Instances_fl_vec_Vector_double* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Scaleform_GFx_AS3_Instances_fl_vec_Vector_double*, void*) throw();
+void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_MakeInstance(Scaleform_Pickable* __restrict apArg1, Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double* t)
 {
-    Object2* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_double* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
     if (result != 0)
     {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, t);
         result->m0 = Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_vftable;
-        void* __restrict value3 = (&t->m80)[0];
-        apArg1->m0 = result;
+        void* __restrict value3 = (&t->pVM)[0];
+        apArg1->pV = result;
         void* __restrict value4;
-        value4 = t->m80->m30;
-        (&result->m48)[0] = 0;
+        value4 = t->pVM->MHeap;
+        (&result->V_Fixed)[0] = 0;
         (&result->m40)[0] = Scaleform_GFx_AS3_VectorBase_double_vftable;
-        result->m50 = value3;
+        result->V_VMRef = value3;
         (&result->m58)[0] = 0;
-        result->m60 = 0;
-        (&result->m68)[0] = 0;
-        result->m70 = value4;
+        result->V_ValueA_Data_Size = 0;
+        (&result->V_ValueA_Data_Policy)[0] = 0;
+        result->V_ValueA_Data_pHeap = value4;
         return apArg1;
     }
-    (&apArg1->m0)[0] = result;
+    (&apArg1->pV)[0] = result;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_double_MakeInstance
 
 // @f4 0x1422caca0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.h:323
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_MakeInstance {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int;
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_int;
+struct Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int;
+struct Scaleform_GFx_AS3_VM;
 
-struct Object
+struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int
 {
-    void* __restrict m0;
+    void* __restrict pV;
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_int
 {
     void* __restrict m0;
     bool pad8[56];
     void* m40;
-    unsigned char m48;
+    unsigned char V_Fixed;
     bool pad49[7];
-    void* m50;
+    void* V_VMRef;
     void* __restrict m58;
-    void* m60;
-    void* m68;
-    void* __restrict m70;
+    void* V_ValueA_Data_Size;
+    void* V_ValueA_Data_Policy;
+    void* __restrict V_ValueA_Data_pHeap;
 };
 
-struct Object3
+struct Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int
 {
     uint8_t pad0[0x80];
-    Object4* __restrict m80;
+    Scaleform_GFx_AS3_VM* __restrict pVM;
 };
 
-struct Object4
+struct Scaleform_GFx_AS3_VM
 {
     uint8_t pad0[0x30];
-    void* m30;
+    void* MHeap;
 };
 
 extern uint8_t Scaleform_GFx_AS3_VectorBase_long_vftable[];
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable[];
-Object2* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object2*, void*) throw();
-void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_MakeInstance(Object* __restrict apArg1, Object3* t)
+Scaleform_GFx_AS3_Instances_fl_vec_Vector_int* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Scaleform_GFx_AS3_Instances_fl_vec_Vector_int*, void*) throw();
+void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_MakeInstance(Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int* __restrict apArg1, Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int* t)
 {
-    Object2* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_int* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
     if (result != 0)
     {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, t);
         result->m0 = Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable;
-        void* __restrict value3 = (&t->m80)[0];
-        apArg1->m0 = result;
+        void* __restrict value3 = (&t->pVM)[0];
+        apArg1->pV = result;
         void* __restrict value4;
-        value4 = t->m80->m30;
-        (&result->m48)[0] = 0;
+        value4 = t->pVM->MHeap;
+        (&result->V_Fixed)[0] = 0;
         (&result->m40)[0] = Scaleform_GFx_AS3_VectorBase_long_vftable;
-        result->m50 = value3;
+        result->V_VMRef = value3;
         (&result->m58)[0] = 0;
-        result->m60 = 0;
-        (&result->m68)[0] = 0;
-        result->m70 = value4;
+        result->V_ValueA_Data_Size = 0;
+        (&result->V_ValueA_Data_Policy)[0] = 0;
+        result->V_ValueA_Data_pHeap = value4;
         return apArg1;
     }
-    (&apArg1->m0)[0] = result;
+    (&apArg1->pV)[0] = result;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_int_MakeInstance
 
 // @f4 0x1422cad40  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.h:332
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_MakeInstance {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct Scaleform_Pickable;
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_object;
+struct Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object;
+struct Scaleform_GFx_AS3_VM;
 
-struct Object
+struct Scaleform_Pickable
 {
-    void* __restrict m0;
+    void* __restrict pV;
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_object
 {
     void* __restrict m0;
     bool pad8[56];
     void* m40;
-    unsigned char m48;
+    unsigned char V_Fixed;
     bool pad49[7];
-    void* m50;
+    void* V_VMRef;
     void* __restrict m58;
-    void* m60;
-    void* m68;
-    void* __restrict m70;
+    void* V_ValueA_Data_Size;
+    void* V_ValueA_Data_Policy;
+    void* __restrict V_ValueA_Data_pHeap;
 };
 
-struct Object3
+struct Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object
 {
     uint8_t pad0[0x80];
-    Object4* __restrict m80;
+    Scaleform_GFx_AS3_VM* __restrict pVM;
 };
 
-struct Object4
+struct Scaleform_GFx_AS3_VM
 {
     uint8_t pad0[0x30];
-    void* m30;
+    void* MHeap;
 };
 
 extern uint8_t Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_vftable[];
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_vftable[];
-Object2* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object2*, void*) throw();
-void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_MakeInstance(Object* __restrict apArg1, Object3* t)
+Scaleform_GFx_AS3_Instances_fl_vec_Vector_object* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Scaleform_GFx_AS3_Instances_fl_vec_Vector_object*, void*) throw();
+void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_MakeInstance(Scaleform_Pickable* __restrict apArg1, Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object* t)
 {
-    Object2* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_object* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
     if (result != 0)
     {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, t);
         result->m0 = Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_vftable;
-        void* __restrict value3 = (&t->m80)[0];
-        apArg1->m0 = result;
+        void* __restrict value3 = (&t->pVM)[0];
+        apArg1->pV = result;
         void* __restrict value4;
-        value4 = t->m80->m30;
-        (&result->m48)[0] = 0;
+        value4 = t->pVM->MHeap;
+        (&result->V_Fixed)[0] = 0;
         (&result->m40)[0] = Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_vftable;
-        result->m50 = value3;
+        result->V_VMRef = value3;
         (&result->m58)[0] = 0;
-        result->m60 = 0;
-        (&result->m68)[0] = 0;
-        result->m70 = value4;
+        result->V_ValueA_Data_Size = 0;
+        (&result->V_ValueA_Data_Policy)[0] = 0;
+        result->V_ValueA_Data_pHeap = value4;
         return apArg1;
     }
-    (&apArg1->m0)[0] = result;
+    (&apArg1->pV)[0] = result;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_MakeInstance
 
 // @f4 0x1422cade0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.h:323
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_MakeInstance {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct Scaleform_Pickable;
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint;
+struct Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint;
+struct Scaleform_GFx_AS3_VM;
 
-struct Object
+struct Scaleform_Pickable
 {
-    void* __restrict m0;
+    void* __restrict pV;
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint
 {
     void* __restrict m0;
     bool pad8[56];
     void* m40;
-    unsigned char m48;
+    unsigned char V_Fixed;
     bool pad49[7];
-    void* m50;
+    void* V_VMRef;
     void* __restrict m58;
-    void* m60;
-    void* m68;
-    void* __restrict m70;
+    void* V_ValueA_Data_Size;
+    void* V_ValueA_Data_Policy;
+    void* __restrict V_ValueA_Data_pHeap;
 };
 
-struct Object3
+struct Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint
 {
     uint8_t pad0[0x80];
-    Object4* __restrict m80;
+    Scaleform_GFx_AS3_VM* __restrict pVM;
 };
 
-struct Object4
+struct Scaleform_GFx_AS3_VM
 {
     uint8_t pad0[0x30];
-    void* m30;
+    void* MHeap;
 };
 
 extern uint8_t Scaleform_GFx_AS3_VectorBase_unsigned_long_vftable[];
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_vftable[];
-Object2* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
-void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object2*, void*) throw();
-void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_MakeInstance(Object* __restrict apArg1, Object3* t)
+Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint* Scaleform_GFx_AS3_Traits_Alloc(void*, void*);
+void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint*, void*) throw();
+void* Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_MakeInstance(Scaleform_Pickable* __restrict apArg1, Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint* t)
 {
-    Object2* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
+    Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint* result = Scaleform_GFx_AS3_Traits_Alloc(t, t);
     if (result != 0)
     {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, t);
         result->m0 = Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_vftable;
-        void* __restrict value3 = (&t->m80)[0];
-        apArg1->m0 = result;
+        void* __restrict value3 = (&t->pVM)[0];
+        apArg1->pV = result;
         void* __restrict value4;
-        value4 = t->m80->m30;
-        (&result->m48)[0] = 0;
+        value4 = t->pVM->MHeap;
+        (&result->V_Fixed)[0] = 0;
         (&result->m40)[0] = Scaleform_GFx_AS3_VectorBase_unsigned_long_vftable;
-        result->m50 = value3;
+        result->V_VMRef = value3;
         (&result->m58)[0] = 0;
-        result->m60 = 0;
-        (&result->m68)[0] = 0;
-        result->m70 = value4;
+        result->V_ValueA_Data_Size = 0;
+        (&result->V_ValueA_Data_Policy)[0] = 0;
+        result->V_ValueA_Data_pHeap = value4;
         return apArg1;
     }
-    (&apArg1->m0)[0] = result;
+    (&apArg1->pV)[0] = result;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_uint_MakeInstance
@@ -5210,7 +5210,7 @@ public:
     public:
         Error(ErrorID id, VM& vm) throw();
         ~Error() throw() { ASStringNode* node = Message; if (--node->RefCount == 0) node->ReleaseNode(); }
-        ErrorID Id;                 // 0x00
+        ErrorID ID;                 // 0x00
         ASStringNode* Message;      // 0x08
     };
 
@@ -5292,21 +5292,21 @@ uint8_t * Scaleform_GFx_AS3_ArrayBase_OfCorrectType_AS3_Obj_Vec_All(int64_t argu
 
 // @f4 0x1422cb220  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.cpp:212
 namespace ns_Scaleform_GFx_AS3_ArrayBase_OfCorrectType_uint {
-struct Container {
+struct Scaleform_GFx_AS3_ArrayBase {
     uint8_t unk00[0x10];
-    void* context;
+    void* VMRef;
 };
 
 void* Scaleform_GFx_AS3_VM_GetClassTraits(void* context, void* entry);
 bool Scaleform_GFx_AS3_ClassTraits_Traits_IsParentTypeOf(void* arg, void* result);
 
-bool* Scaleform_GFx_AS3_ArrayBase_OfCorrectType_uint(Container* self, bool* result, uint32_t argc, void* argv, void* tr)
+bool* Scaleform_GFx_AS3_ArrayBase_OfCorrectType_uint(Scaleform_GFx_AS3_ArrayBase* self, bool* result, uint32_t argc, void* argv, void* tr)
 {
     for (uint32_t i = 0; i < argc; i++)
     {
         uint64_t index = i;
         void* entry = (uint8_t*)argv + (index << 5);
-        void* value = Scaleform_GFx_AS3_VM_GetClassTraits(self->context, entry);
+        void* value = Scaleform_GFx_AS3_VM_GetClassTraits(self->VMRef, entry);
         if (!Scaleform_GFx_AS3_ClassTraits_Traits_IsParentTypeOf(tr, value))
         {
             *result = false;
@@ -5778,30 +5778,30 @@ struct RefCounted {
     long refCount;
 };
 
-struct Object {
-    RefCounted** data;
-    uint64_t size;
+struct Scaleform_ArrayBase {
+    RefCounted** Data_Data;
+    uint64_t Data_Size;
     uint8_t unk10[8];
-    uint64_t capacity;
+    uint64_t Data_pHeap;
 };
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(void*, void*, uint64_t);
 
-RefCounted** Scaleform_ArrayBase_Pop_Ptr(Object* array, RefCounted** __restrict out)
+RefCounted** Scaleform_ArrayBase_Pop_Ptr(Scaleform_ArrayBase* array, RefCounted** __restrict out)
 {
-    RefCounted** end = array->data + array->size;
+    RefCounted** end = array->Data_Data + array->Data_Size;
     RefCounted* last = end[-1];
     if (last != 0)
         last->refCount++;
     *out = end[-1];
 
-    uint64_t oldSize = array->size;
+    uint64_t oldSize = array->Data_Size;
     uint64_t newSize = oldSize - 1;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(array, (void*)array->capacity, newSize);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(array, (void*)array->Data_pHeap, newSize);
 
     if (newSize > oldSize)
     {
-        RefCounted** slot = array->data + oldSize;
+        RefCounted** slot = array->Data_Data + oldSize;
         uint64_t remaining = newSize - oldSize;
         while (remaining != 0)
         {
@@ -5820,24 +5820,24 @@ RefCounted** Scaleform_ArrayBase_Pop_Ptr(Object* array, RefCounted** __restrict 
 namespace ns_Scaleform_ArrayBase_PopBack_ASStringNode {
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(void* self, void* src, uint64_t count);
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void** data;
-    uint64_t size;
-    uint64_t unk10;
-    void* unk18;
+    void** Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
+    void* Data_pHeap;
 };
 
-void Scaleform_ArrayBase_PopBack_ASStringNode(Object* self, uint64_t count)
+void Scaleform_ArrayBase_PopBack_ASStringNode(Scaleform_ArrayBase* self, uint64_t count)
 {
-    uint64_t oldSize = self->size;
+    uint64_t oldSize = self->Data_Size;
     uint64_t removed = oldSize - count;
 
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(self, self->unk18, removed);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(self, self->Data_pHeap, removed);
 
     if (removed > oldSize)
     {
-        void** slot = &self->data[oldSize];
+        void** slot = &self->Data_Data[oldSize];
         uint64_t remaining = removed - oldSize;
         while (remaining != 0)
         {
@@ -6324,37 +6324,37 @@ namespace Scaleform
 namespace ns_Scaleform_ArrayDataDH_PushBack_Pair_double {
 typedef uint64_t code_t(...);
 
-struct ArrayData
+struct Scaleform_ArrayDataDH
 {
-    void *data;         // +0x0
-    uint64_t size;      // +0x8
-    uint64_t capacity;  // +0x10
-    void *allocator;    // +0x18
+    void *Data;         // +0x0
+    uint64_t Size;      // +0x8
+    uint64_t Policy;  // +0x10
+    void *pHeap;    // +0x18
 };
 
 void Scaleform_ArrayDataBase_Reserve_Pair_double(int64_t *a1, int64_t *a2, int64_t);
 
-void Scaleform_ArrayDataDH_PushBack_Pair_double(ArrayData *arr, uint64_t *val)
+void Scaleform_ArrayDataDH_PushBack_Pair_double(Scaleform_ArrayDataDH *arr, uint64_t *val)
 {
-    uint64_t newSize = arr->size;
+    uint64_t newSize = arr->Size;
     uint64_t *item = val;
-    void *allocator = arr->allocator;
+    void *allocator = arr->pHeap;
     newSize++;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    if (newSize < arr->size)
+    if (newSize < arr->Size)
     {
-        if (newSize >= (arr->capacity >> 1)) goto done;
+        if (newSize >= (arr->Policy >> 1)) goto done;
         Scaleform_ArrayDataBase_Reserve_Pair_double((int64_t *)arr, (int64_t *)allocator, (int64_t)newSize);
     }
     else
     {
-        if (newSize <= arr->capacity) goto done;
+        if (newSize <= arr->Policy) goto done;
         uint64_t growSize = (newSize >> 2) + newSize;
         Scaleform_ArrayDataBase_Reserve_Pair_double((int64_t *)arr, (int64_t *)allocator, (int64_t)growSize);
     }
 done:
-    arr->size = newSize;
-    uint64_t *slot = (uint64_t *)((int64_t)arr->data + -0x10 + (int64_t)(newSize * 0x10));
+    arr->Size = newSize;
+    uint64_t *slot = (uint64_t *)((int64_t)arr->Data + -0x10 + (int64_t)(newSize * 0x10));
     if (slot != (uint64_t *)0)
     {
         *slot = *item;
@@ -6615,7 +6615,7 @@ public:
 // src: Scaleform SDK (AS3 ArrayBase)
 class ArrayBase {
 public:
-    VM& GetVM() const { return *pVM; }
+    VM& GetVM() const { return *VMRef; }
 
     CheckResult CheckCoerceTo(const ClassTraits::Traits& tr, const Value& v, Value& result) const
     {
@@ -6636,7 +6636,7 @@ public:
 
     void* vtable;   // 00
     bool Fixed;     // 08
-    VM* pVM;        // 10
+    VM* VMRef;        // 10
 };
 
 // src: Scaleform SDK (AS3 VectorBase<T>)
@@ -6674,45 +6674,45 @@ void VectorBase<long>::PushBack(unsigned int argc, const Value* const argv, cons
 namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All {
 struct LocalRefCounted;
 
-struct RefCounted {
-    uint64_t unk00;
-    uint64_t unk08;
+struct Scaleform_GFx_ASStringNode {
+    uint64_t pData;
+    uint64_t pManager;
     uint64_t unk10;
-    long refCount;
+    long RefCount;
 };
 
-struct Object {
+struct Scaleform_GFx_AS3_VectorBase_unsigned_long {
     uint64_t unk00;
-    uint8_t flag;
+    uint8_t Fixed;
     uint8_t unk09[7];
-    void* handle;
+    void* VMRef;
     uint8_t unk18[8];
 };
 
-struct Local {
+struct Scaleform_GFx_AS3_VM_Error {
     uint64_t unk00;
-    RefCounted* ref;
+    Scaleform_GFx_ASStringNode* Message;
 };
 
-void* Scaleform_GFx_AS3_VM_Error_ctor(Local* local, int type, void* handle);
+void* Scaleform_GFx_AS3_VM_Error_ctor(Scaleform_GFx_AS3_VM_Error* local, int type, void* handle);
 void Scaleform_GFx_AS3_VM_ThrowRangeError(void* handle, void* arg);
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 void Scaleform_ArrayDataDH_PushBack_ulong_2(void* target, void* arg);
 
-void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All(Object* object, void* v)
+void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All(Scaleform_GFx_AS3_VectorBase_unsigned_long* object, void* v)
 {
-    if (object->flag)
+    if (object->Fixed)
     {
-        void* handle = object->handle;
-        Local local;
+        void* handle = object->VMRef;
+        Scaleform_GFx_AS3_VM_Error local;
         void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, Scaleform::GFx::AS3::VM_ErrorID::eVectorFixedError, handle);
         Scaleform_GFx_AS3_VM_ThrowRangeError(handle, result);
-        RefCounted* ref = local.ref;
-        if (--ref->refCount == 0)
+        Scaleform_GFx_ASStringNode* ref = local.Message;
+        if (--ref->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)ref);
     }
 
-    if (!object->flag)
+    if (!object->Fixed)
         Scaleform_ArrayDataDH_PushBack_ulong_2(&object->unk18, v);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All
@@ -6925,7 +6925,7 @@ public:
 // src: Scaleform SDK (AS3 ArrayBase)
 class ArrayBase {
 public:
-    VM& GetVM() const { return *pVM; }
+    VM& GetVM() const { return *VMRef; }
 
     CheckResult CheckCoerceTo(const ClassTraits::Traits& tr, const Value& v, Value& result) const
     {
@@ -6946,7 +6946,7 @@ public:
 
     void* vtable;   // 00
     bool Fixed;     // 08
-    VM* pVM;        // 10
+    VM* VMRef;        // 10
 };
 
 // src: Scaleform SDK (AS3 VectorBase<T>)
@@ -7047,7 +7047,7 @@ class ArrayBase
 public:
     char pad[8];
     bool Fixed;     // 0x08
-    VM* pVM;        // 0x10
+    VM* VMRef;        // 0x10
 };
 
 template <class T>
@@ -7064,7 +7064,7 @@ void VectorBase<Value>::PushBack(const Value& v)
 {
     if (Fixed)
     {
-        VM* vm = pVM;
+        VM* vm = VMRef;
         vm->ThrowSecurityError(VM::Error(VM::eSecurityError, *vm));
     }
     if (!Fixed)
@@ -7081,7 +7081,7 @@ struct LocalRefCounted;
 
 struct ASStringNode {
     uint8_t unk00[0x18];
-    int refCount;
+    int RefCount;
 };
 
 struct Queue {
@@ -7093,9 +7093,9 @@ struct Queue {
 
 struct Vector_String {
     uint8_t unk00[0x48];
-    bool flag48;
+    bool V_Fixed;
     uint8_t unk49[7];
-    void* unk50;
+    void* V_VMRef;
     Queue queue;
     void PushBack(ASStringNode* item);
 };
@@ -7107,20 +7107,20 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(void*,vo
 void Vector_String::PushBack(ASStringNode* v)
 {
     if (v != 0)
-        ++v->refCount;
+        ++v->RefCount;
 
-    if (flag48)
+    if (V_Fixed)
     {
-        void* ctx = unk50;
+        void* ctx = V_VMRef;
         uint8_t local[16];
         void* result = Scaleform_GFx_AS3_VM_Error_ctor((Local*)local, Scaleform::GFx::AS3::VM_ErrorID::eVectorFixedError, ctx);
         Scaleform_GFx_AS3_VM_ThrowRangeError(ctx, result);
         ASStringNode* tmp = *reinterpret_cast<ASStringNode**>(local + 8);
-        if (--tmp->refCount == 0)
+        if (--tmp->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)tmp);
     }
 
-    if (!flag48)
+    if (!V_Fixed)
     {
         Queue* queue = &this->queue;
         Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(queue, (void*)queue->unk18, queue->size + 1);
@@ -7129,12 +7129,12 @@ void Vector_String::PushBack(ASStringNode* v)
         if (slot != 0)
         {
             if (v != 0)
-                ++v->refCount;
+                ++v->RefCount;
             *slot = v;
         }
     }
 
-    if (v != 0 && --v->refCount == 0)
+    if (v != 0 && --v->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)v);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_PushBack
@@ -7555,10 +7555,10 @@ struct Container
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t VMRef;
     Object array;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t ValueA_Data_Policy;
+    uint64_t ValueA_Data_pHeap;
 };
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(void*,void*,uint64_t);
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
@@ -7570,7 +7570,7 @@ void Scaleform_GFx_AS3_VectorBase_PushBackUnsafe(Container* container, void* v)
         ++item->refCount;
 
     uint64_t index = container->array.size + 1;
-    uint64_t count = container->unk30;
+    uint64_t count = container->ValueA_Data_pHeap;
     Object* array = &container->array;
 
     Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(array, (void*)count, index);
@@ -7618,31 +7618,31 @@ void Scaleform_GFx_AS3_VectorBase_double_PushBackValueUnsafe(void)
 // @f4 0x1422cc9c0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:967
 namespace ns_Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe {
 struct Object;
-struct Object2;
-struct Object3;
+struct Scaleform_GFx_ASStringNode;
+struct Scaleform_GFx_AS3_VectorBase;
 struct Object4;
 struct Object5;
 
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    Scaleform_GFx_ASStringNode* m10; // +0x10
 };
 
-struct Object2
+struct Scaleform_GFx_ASStringNode
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int RefCount; // +0x18
 };
 
-struct Object3
+struct Scaleform_GFx_AS3_VectorBase
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    unsigned __int64 m20; // +0x20
+    unsigned __int64 ValueA_Data_Size; // +0x20
     uint8_t pad28[0x8];
-    void* m30; // +0x30
+    void* ValueA_Data_pHeap; // +0x30
 };
 
 struct Object4
@@ -7659,16 +7659,16 @@ struct Object5
 void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 void Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(void*, void*, unsigned __int64);
 
-void Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe(Object3* apArg1, Object* v)
+void Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe(Scaleform_GFx_AS3_VectorBase* apArg1, Object* v)
 {
-    Object2* value2 = v->m10;
+    Scaleform_GFx_ASStringNode* value2 = v->m10;
     if (v->m10 != 0)
     {
         void* value = v->m10;
-        ++v->m10->m18;
-        value2 = (Object2*)value;
+        ++v->m10->RefCount;
+        value2 = (Scaleform_GFx_ASStringNode*)value;
     }
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(&apArg1->m18, apArg1->m30, apArg1->m20 + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(&apArg1->m18, apArg1->ValueA_Data_pHeap, apArg1->ValueA_Data_Size + 1);
     Object4* sub = (Object4*)&apArg1->m18;
     if (((uint8_t*)sub->m0 + (sub->m8 - 1) * 8) != 0)
     {
@@ -7676,14 +7676,14 @@ void Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe(Object3* apArg1, Object* v
         if (value2 != 0)
         {
             void* value5 = (uint8_t*)sub->m0 + (sub->m8 - 1) * 8;
-            ++value2->m18;
+            ++value2->RefCount;
             value6 = (Object5*)value5;
         }
         value6->m0 = value2;
     }
     if (value2 != 0)
     {
-        if (--value2->m18 == 0)
+        if (--value2->RefCount == 0)
         {
             Scaleform_GFx_ASStringNode_ReleaseNode(value2);
         }
@@ -7778,11 +7778,11 @@ void target(const Scaleform::GFx::AS3::RefCountBaseGC<328>** self) {
 
 // @f4 0x1422ccaa0  Scaleform/kernel/sf_array.h:578
 namespace ns_Scaleform_ArrayBase_RemoveAt_long {
-struct ArrayData
+struct Scaleform_ArrayBase
 {
-    uint32_t* elements;
-    uint64_t count;
-    uint64_t unknown010;
+    uint32_t* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 struct MemoryHeap
@@ -7806,40 +7806,40 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void memmove_2(void* destination, const void* source, uint64_t count);
 
-void Scaleform_ArrayBase_RemoveAt_long(ArrayData* object, uint64_t index)
+void Scaleform_ArrayBase_RemoveAt_long(Scaleform_ArrayBase* object, uint64_t index)
 {
-    uint64_t count = object->count;
+    uint64_t count = object->Data_Size;
     if (count == 1)
     {
-        if ((object->unknown010 & ~1ull) > 0ull)
+        if ((object->Data_Policy & ~1ull) > 0ull)
         {
-            uint32_t* elements = object->elements;
+            uint32_t* elements = object->Data_Data;
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
                 allocator->Free(elements);
-                object->elements = NULL;
+                object->Data_Data = NULL;
             }
-            object->unknown010 = 0;
+            object->Data_Policy = 0;
         }
-        object->count = 0;
+        object->Data_Size = 0;
     }
     else
     {
-        uint32_t* elements = object->elements;
+        uint32_t* elements = object->Data_Data;
         memmove_2(elements + index, elements + index + 1, (count - index) * 4 - 4);
-        --object->count;
+        --object->Data_Size;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_long
 
 // @f4 0x1422ccb20  Scaleform/kernel/sf_array.h:578
 namespace ns_Scaleform_ArrayBase_RemoveAt_ulong {
-struct ArrayData
+struct Scaleform_ArrayBase
 {
-    uint32_t* elements;
-    uint64_t count;
-    uint64_t unknown010;
+    uint32_t* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 struct MemoryHeap
@@ -7863,29 +7863,29 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void memmove_2(void* destination, const void* source, uint64_t count);
 
-void Scaleform_ArrayBase_RemoveAt_ulong(ArrayData* object, uint64_t index)
+void Scaleform_ArrayBase_RemoveAt_ulong(Scaleform_ArrayBase* object, uint64_t index)
 {
-    uint64_t count = object->count;
+    uint64_t count = object->Data_Size;
     if (count == 1)
     {
-        if ((object->unknown010 & ~1ull) > 0ull)
+        if ((object->Data_Policy & ~1ull) > 0ull)
         {
-            uint32_t* elements = object->elements;
+            uint32_t* elements = object->Data_Data;
             if (elements != NULL)
             {
                 MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
                 allocator->Free(elements);
-                object->elements = NULL;
+                object->Data_Data = NULL;
             }
-            object->unknown010 = 0;
+            object->Data_Policy = 0;
         }
-        object->count = 0;
+        object->Data_Size = 0;
     }
     else
     {
-        uint32_t* elements = object->elements;
+        uint32_t* elements = object->Data_Data;
         memmove_2(elements + index, elements + index + 1, (count - index) * 4 - 4);
-        --object->count;
+        --object->Data_Size;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_ulong
@@ -7952,39 +7952,39 @@ struct Element {
     int refCount;
 };
 
-struct PtrArray {
-    void** data;
-    uint64_t size;
-    uint64_t unk10;
-    void* unk18;
+struct Scaleform_ArrayBase {
+    void** Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
+    void* Data_pHeap;
 };
 
-void Scaleform_ArrayBase_RemoveAt_ASStringNode(PtrArray* array, uint64_t index)
+void Scaleform_ArrayBase_RemoveAt_ASStringNode(Scaleform_ArrayBase* array, uint64_t index)
 {
-    if (array->size == 1)
+    if (array->Data_Size == 1)
     {
-        Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(array, array->unk18, 0);
+        Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(array, array->Data_pHeap, 0);
         return;
     }
 
-    Element* element = (Element*)array->data[index];
+    Element* element = (Element*)array->Data_Data[index];
     if (element != 0)
     {
         if (--element->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(reinterpret_cast<LocalRefCounted*>(element));
     }
 
-    void** data = array->data;
-    uint64_t size = array->size;
+    void** data = array->Data_Data;
+    uint64_t size = array->Data_Size;
     memmove_2(&data[index], &data[index + 1], (size - index - 1) * 8);
-    --array->size;
+    --array->Data_Size;
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveAt_ASStringNode
 
 // @f4 0x1422ccca0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:458
 namespace ns_Scaleform_GFx_AS3_VectorBase_long_RemoveAt {
 struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_CheckResult;
 
 struct Object
 {
@@ -7994,22 +7994,22 @@ struct Object
     unsigned int m20; // +0x20
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_CheckResult
 {
-    unsigned char m0; // +0x0
+    unsigned char Result; // +0x0
 };
 
 void Scaleform_ArrayBase_RemoveAt_long(void*, uint64_t, int32_t);
 
-void* Scaleform_GFx_AS3_VectorBase_long_RemoveAt(Object* __restrict apArg1, Object2* apArg2, unsigned int ind)
+void* Scaleform_GFx_AS3_VectorBase_long_RemoveAt(Object* __restrict apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, unsigned int ind)
 {
     if ((uint32_t)ind >= apArg1->m20)
     {
-        apArg2->m0 = 0;
+        apArg2->Result = 0;
         return apArg2;
     }
     Scaleform_ArrayBase_RemoveAt_long(&apArg1->m18, ind, ind);
-    apArg2->m0 = 1;
+    apArg2->Result = 1;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_long_RemoveAt
@@ -8017,7 +8017,7 @@ void* Scaleform_GFx_AS3_VectorBase_long_RemoveAt(Object* __restrict apArg1, Obje
 // @f4 0x1422ccce0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:458
 namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_RemoveAt {
 struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_CheckResult;
 
 struct Object
 {
@@ -8027,22 +8027,22 @@ struct Object
     unsigned int m20; // +0x20
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_CheckResult
 {
-    unsigned char m0; // +0x0
+    unsigned char Result; // +0x0
 };
 
 void Scaleform_ArrayBase_RemoveAt_ulong(void*, uint64_t, int32_t);
 
-void* Scaleform_GFx_AS3_VectorBase_unsigned_long_RemoveAt(Object* __restrict apArg1, Object2* apArg2, unsigned int ind)
+void* Scaleform_GFx_AS3_VectorBase_unsigned_long_RemoveAt(Object* __restrict apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, unsigned int ind)
 {
     if ((uint32_t)ind >= apArg1->m20)
     {
-        apArg2->m0 = 0;
+        apArg2->Result = 0;
         return apArg2;
     }
     Scaleform_ArrayBase_RemoveAt_ulong(&apArg1->m18, ind, ind);
-    apArg2->m0 = 1;
+    apArg2->Result = 1;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_unsigned_long_RemoveAt
@@ -8050,7 +8050,7 @@ void* Scaleform_GFx_AS3_VectorBase_unsigned_long_RemoveAt(Object* __restrict apA
 // @f4 0x1422ccd20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:458
 namespace ns_Scaleform_GFx_AS3_VectorBase_double_RemoveAt {
 struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_CheckResult;
 
 struct Object
 {
@@ -8060,22 +8060,22 @@ struct Object
     unsigned int m20; // +0x20
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_CheckResult
 {
-    unsigned char m0; // +0x0
+    unsigned char Result; // +0x0
 };
 
 void Scaleform_ArrayBase_RemoveAt_double(void*, uint64_t, int32_t);
 
-void* Scaleform_GFx_AS3_VectorBase_double_RemoveAt(Object* __restrict apArg1, Object2* apArg2, unsigned int ind)
+void* Scaleform_GFx_AS3_VectorBase_double_RemoveAt(Object* __restrict apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, unsigned int ind)
 {
     if ((uint32_t)ind >= apArg1->m20)
     {
-        apArg2->m0 = 0;
+        apArg2->Result = 0;
         return apArg2;
     }
     Scaleform_ArrayBase_RemoveAt_double(&apArg1->m18, ind, ind);
-    apArg2->m0 = 1;
+    apArg2->Result = 1;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_double_RemoveAt
@@ -8083,7 +8083,7 @@ void* Scaleform_GFx_AS3_VectorBase_double_RemoveAt(Object* __restrict apArg1, Ob
 // @f4 0x1422ccd60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:458
 namespace ns_Scaleform_GFx_AS3_VectorBase_RemoveAt {
 struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_CheckResult;
 
 struct Object
 {
@@ -8093,22 +8093,22 @@ struct Object
     unsigned int m20; // +0x20
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_CheckResult
 {
-    unsigned char m0; // +0x0
+    unsigned char Result; // +0x0
 };
 
 void Scaleform_ArrayBase_RemoveAt_ASStringNode(void*, uint64_t, int32_t);
 
-void* Scaleform_GFx_AS3_VectorBase_RemoveAt(Object* __restrict apArg1, Object2* apArg2, unsigned int ind)
+void* Scaleform_GFx_AS3_VectorBase_RemoveAt(Object* __restrict apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, unsigned int ind)
 {
     if ((uint32_t)ind >= apArg1->m20)
     {
-        apArg2->m0 = 0;
+        apArg2->Result = 0;
         return apArg2;
     }
     Scaleform_ArrayBase_RemoveAt_ASStringNode(&apArg1->m18, ind, ind);
-    apArg2->m0 = 1;
+    apArg2->Result = 1;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_RemoveAt
@@ -8116,7 +8116,7 @@ void* Scaleform_GFx_AS3_VectorBase_RemoveAt(Object* __restrict apArg1, Object2* 
 // @f4 0x1422ccda0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:458
 namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_RemoveAt {
 struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_CheckResult;
 
 struct Object
 {
@@ -8126,22 +8126,22 @@ struct Object
     unsigned int m20; // +0x20
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_CheckResult
 {
-    unsigned char m0; // +0x0
+    unsigned char Result; // +0x0
 };
 
 void Scaleform_ArrayBase_RemoveAt_Value(void*, uint64_t, int32_t);
 
-void* Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_RemoveAt(Object* __restrict apArg1, Object2* apArg2, unsigned int ind)
+void* Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_RemoveAt(Object* __restrict apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, unsigned int ind)
 {
     if ((uint32_t)ind >= apArg1->m20)
     {
-        apArg2->m0 = 0;
+        apArg2->Result = 0;
         return apArg2;
     }
     Scaleform_ArrayBase_RemoveAt_Value(&apArg1->m18, ind, ind);
-    apArg2->m0 = 1;
+    apArg2->Result = 1;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_RemoveAt
@@ -8149,7 +8149,7 @@ void* Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_RemoveAt(Object* __re
 // @f4 0x1422ccde0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.h:130
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_RemoveAt {
 struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_CheckResult;
 
 struct Object
 {
@@ -8159,21 +8159,21 @@ struct Object
     uint32_t m60; // +0x60
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_CheckResult
 {
-    bool m0; // +0x0
+    bool Result; // +0x0
 };
 
 void Scaleform_ArrayBase_RemoveAt_ASStringNode(void*, uint64_t, int32_t) throw();
-void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_RemoveAt(Object* __restrict apArg1, Object2* apArg2, unsigned int ind)
+void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_RemoveAt(Object* __restrict apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, unsigned int ind)
 {
     if ((uint32_t)ind >= apArg1->m60)
     {
-        apArg2->m0 = 0;
+        apArg2->Result = 0;
         return apArg2;
     }
     Scaleform_ArrayBase_RemoveAt_ASStringNode(&apArg1->m58, ind, ind);
-    apArg2->m0 = 1u;
+    apArg2->Result = 1u;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_RemoveAt
@@ -8181,7 +8181,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_RemoveAt(Object* __restri
 // @f4 0x1422cce20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.h:129
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_RemoveAt {
 struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_CheckResult;
 
 struct Object
 {
@@ -8191,21 +8191,21 @@ struct Object
     uint32_t m60; // +0x60
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_CheckResult
 {
-    bool m0; // +0x0
+    bool Result; // +0x0
 };
 
 void Scaleform_ArrayBase_RemoveAt_double(void*, uint64_t, int32_t) throw();
-void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_RemoveAt(Object* __restrict apArg1, Object2* apArg2, unsigned int ind)
+void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_RemoveAt(Object* __restrict apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, unsigned int ind)
 {
     if ((uint32_t)ind >= apArg1->m60)
     {
-        apArg2->m0 = 0;
+        apArg2->Result = 0;
         return apArg2;
     }
     Scaleform_ArrayBase_RemoveAt_double(&apArg1->m58, ind, ind);
-    apArg2->m0 = 1u;
+    apArg2->Result = 1u;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_RemoveAt
@@ -8213,7 +8213,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_RemoveAt(Object* __restri
 // @f4 0x1422cce60  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.h:130
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_RemoveAt {
 struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_CheckResult;
 
 struct Object
 {
@@ -8223,21 +8223,21 @@ struct Object
     uint32_t m60; // +0x60
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_CheckResult
 {
-    bool m0; // +0x0
+    bool Result; // +0x0
 };
 
 void Scaleform_ArrayBase_RemoveAt_long(void*, uint64_t, int32_t) throw();
-void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_RemoveAt(Object* __restrict apArg1, Object2* apArg2, unsigned int ind)
+void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_RemoveAt(Object* __restrict apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, unsigned int ind)
 {
     if ((uint32_t)ind >= apArg1->m60)
     {
-        apArg2->m0 = 0;
+        apArg2->Result = 0;
         return apArg2;
     }
     Scaleform_ArrayBase_RemoveAt_long(&apArg1->m58, ind, ind);
-    apArg2->m0 = 1u;
+    apArg2->Result = 1u;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_RemoveAt
@@ -8245,7 +8245,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_RemoveAt(Object* __restrict 
 // @f4 0x1422ccea0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.h:139
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_RemoveAt {
 struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_CheckResult;
 
 struct Object
 {
@@ -8255,21 +8255,21 @@ struct Object
     uint32_t m60; // +0x60
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_CheckResult
 {
-    bool m0; // +0x0
+    bool Result; // +0x0
 };
 
 void Scaleform_ArrayBase_RemoveAt_Value(void*, uint64_t, int32_t) throw();
-void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_RemoveAt(Object* __restrict apArg1, Object2* apArg2, unsigned int ind)
+void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_RemoveAt(Object* __restrict apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, unsigned int ind)
 {
     if ((uint32_t)ind >= apArg1->m60)
     {
-        apArg2->m0 = 0;
+        apArg2->Result = 0;
         return apArg2;
     }
     Scaleform_ArrayBase_RemoveAt_Value(&apArg1->m58, ind, ind);
-    apArg2->m0 = 1u;
+    apArg2->Result = 1u;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_RemoveAt
@@ -8277,7 +8277,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_RemoveAt(Object* __restri
 // @f4 0x1422ccee0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.h:130
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_RemoveAt {
 struct Object;
-struct Object2;
+struct Scaleform_GFx_AS3_CheckResult;
 
 struct Object
 {
@@ -8287,35 +8287,35 @@ struct Object
     uint32_t m60; // +0x60
 };
 
-struct Object2
+struct Scaleform_GFx_AS3_CheckResult
 {
-    bool m0; // +0x0
+    bool Result; // +0x0
 };
 
 void Scaleform_ArrayBase_RemoveAt_ulong(void*, uint64_t, int32_t) throw();
-void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_RemoveAt(Object* __restrict apArg1, Object2* apArg2, unsigned int ind)
+void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_RemoveAt(Object* __restrict apArg1, Scaleform_GFx_AS3_CheckResult* apArg2, unsigned int ind)
 {
     if ((uint32_t)ind >= apArg1->m60)
     {
-        apArg2->m0 = 0;
+        apArg2->Result = 0;
         return apArg2;
     }
     Scaleform_ArrayBase_RemoveAt_ulong(&apArg1->m58, ind, ind);
-    apArg2->m0 = 1u;
+    apArg2->Result = 1u;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_RemoveAt
 
 // @f4 0x1422ccf20  Scaleform/kernel/sf_array.h:558
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_long {
-struct ArrayDataDH_long   // the members used here
+struct Scaleform_ArrayBase   // the members used here
 {
     long* Data;   // 0x00
     unsigned __int64 Size;   // 0x08
     layout::ArrayDefaultPolicy Policy;   // 0x10
     char pad18[0x8];
 };
-struct ArrayBase { ArrayDataDH_long Data; };   // the members used here
+struct ArrayBase { Scaleform_ArrayBase Data; };   // the members used here
 
 struct MemoryHeap {
     virtual void s0();
@@ -8481,10 +8481,10 @@ void Scaleform_ArrayBase_RemoveMultipleAt_ulong(layout::ArrayBase_ArrayDataDH_un
 
 // @f4 0x1422cd040  Scaleform/kernel/sf_array.h:558
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_double {
-struct Object {
-    uint64_t* data;
-    uint64_t size;
-    uint64_t capacity;
+struct Scaleform_ArrayBase {
+    uint64_t* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 struct MemoryHeap {
@@ -8506,44 +8506,44 @@ struct MemoryHeap {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* memmove_2(void*, const void*, uint64_t);
 
-void Scaleform_ArrayBase_RemoveMultipleAt_double(Object* array, uint64_t index, uint64_t num)
+void Scaleform_ArrayBase_RemoveMultipleAt_double(Scaleform_ArrayBase* array, uint64_t index, uint64_t num)
 {
-    uint64_t size = array->size;
+    uint64_t size = array->Data_Size;
     if (size == num)
     {
         if (size != 0)
         {
-            if ((array->capacity & ~1ULL) > 0)
+            if ((array->Data_Policy & ~1ULL) > 0)
             {
-                if (array->data != 0)
+                if (array->Data_Data != 0)
                 {
-                    Scaleform_Memory_pGlobalHeap->Free(array->data);
-                    array->data = nullptr;
+                    Scaleform_Memory_pGlobalHeap->Free(array->Data_Data);
+                    array->Data_Data = nullptr;
                 }
-                array->capacity = 0;
+                array->Data_Policy = 0;
             }
         }
-        array->size = 0;
+        array->Data_Size = 0;
     }
     else
     {
-        memmove_2(array->data + index, array->data + index + num, (size - index - num) * 8);
-        array->size -= num;
+        memmove_2(array->Data_Data + index, array->Data_Data + index + num, (size - index - num) * 8);
+        array->Data_Size -= num;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_double
 
 // @f4 0x1422cd0d0  Scaleform/kernel/sf_array.h:558
 namespace ns_Scaleform_ArrayBase_RemoveMultipleAt_Ptr {
-struct ASStringNode_2cd0d0 {
+struct Scaleform_GFx_ASStringNode {
     char pad00[0x18];
-    int32_t refCount;
+    int32_t RefCount;
 };
 
-extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode_2cd0d0* node) throw();
+extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* node) throw();
 
 struct ScaleformPtrASStringNode {
-    ASStringNode_2cd0d0* ptr;
+    Scaleform_GFx_ASStringNode* ptr;
 };
 
 struct ScaleformArrayDataBase {
@@ -8563,7 +8563,7 @@ extern "C" void* memmove_2(void* destination, const void* source, uint64_t count
 
 namespace Scaleform {
 namespace GFx {
-class ASStringNode_2cd0d0;
+class Scaleform_GFx_ASStringNode;
 }
 template<class T> class Ptr;
 template<class T, class A, class P> class ArrayDataDH;
@@ -8578,7 +8578,7 @@ public:
 }
 
 // src: PC_PDB_2019 0x1422cd0d0
-void Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode_2cd0d0>,Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::ASStringNode_2cd0d0>,2>,Scaleform::ArrayDefaultPolicy> >::RemoveMultipleAt(uint64_t index, uint64_t num)
+void Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::Scaleform_GFx_ASStringNode>,Scaleform::AllocatorDH<Scaleform::Ptr<Scaleform::GFx::Scaleform_GFx_ASStringNode>,2>,Scaleform::ArrayDefaultPolicy> >::RemoveMultipleAt(uint64_t index, uint64_t num)
 {
     ScaleformArrayDataDH* data = (ScaleformArrayDataDH*)this;
     if (data->base.size == num) {
@@ -8589,9 +8589,9 @@ void Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::
     if (num != 0) {
         uint64_t remaining = num;
         do {
-            ASStringNode_2cd0d0* node = end->ptr;
+            Scaleform_GFx_ASStringNode* node = end->ptr;
             if (node != nullptr) {
-                if (--node->refCount == 0) {
+                if (--node->RefCount == 0) {
                     Scaleform_GFx_ASStringNode_ReleaseNode(node);
                 }
             }
@@ -9798,7 +9798,7 @@ public:
 // src: Scaleform SDK (AS3 ArrayBase)
 class ArrayBase {
 public:
-    VM& GetVM() const { return *pVM; }
+    VM& GetVM() const { return *VMRef; }
 
     bool CheckFixed() const
     {
@@ -9812,7 +9812,7 @@ public:
 
     void* vtable;   // 00
     bool Fixed;     // 08
-    VM* pVM;        // 10
+    VM* VMRef;        // 10
 };
 
 // src: Scaleform SDK (AS3 VectorBase<T>)
@@ -9955,14 +9955,14 @@ struct ASStringNode {
 
 struct Pair {
     ASStringNode* pNode;
-    uint32_t val;
+    uint32_t Second;
     uint32_t unk0c;
     ~Pair() {
         pNode->Release();
     }
 };
 
-struct ArrBase {
+struct Scaleform_ArrayDataBase {
     Pair* Data;
     size_t Size;
     size_t Capacity;
@@ -9970,7 +9970,7 @@ struct ArrBase {
     void ResizeNoConstruct(const void* pheapAddr, size_t newSize);
 };
 
-void ArrBase::ResizeNoConstruct(const void* pheapAddr, size_t newSize) {
+void Scaleform_ArrayDataBase::ResizeNoConstruct(const void* pheapAddr, size_t newSize) {
     size_t oldSize = Size;
     if (newSize < oldSize) {
         size_t count = oldSize - newSize;
@@ -10298,7 +10298,7 @@ class Value;
 class CheckResult
 {
 public:
-    unsigned char m_ok;   // 0x00
+    unsigned char Result;   // 0x00
 };
 
 class ClassTraits
@@ -10376,7 +10376,7 @@ CheckResult GetVectorInd(const Multiname& prop_name, unsigned long& ind);
 class VM_SP {
 public:
     uint64_t f00[66];
-    const ClassTraits::Traits* pElemTraits;
+    const ClassTraits::Traits* TraitsString;
 };
 
 struct InstTraits_SP {
@@ -10410,7 +10410,7 @@ CheckResult VectorObj_SP::Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_SetPr
 {
     unsigned long ind;
     if (GetVectorInd(prop_name, ind)) {
-        return V.Set(ind, value, *pTraits->pVM->pElemTraits);
+        return V.Set(ind, value, *pTraits->pVM->TraitsString);
     }
     return Object::SetProperty(prop_name, value);
 }
@@ -10451,7 +10451,7 @@ CheckResult GetVectorInd(const Multiname& prop_name, unsigned long& ind);
 class VM_SP {
 public:
     uint64_t f00[63];
-    const ClassTraits::Traits* pElemTraits;
+    const ClassTraits::Traits* TraitsNumber;
 };
 
 struct InstTraits_SP {
@@ -10485,7 +10485,7 @@ CheckResult VectorObj_SP::Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_SetPr
 {
     unsigned long ind;
     if (GetVectorInd(prop_name, ind)) {
-        return V.Set(ind, value, *pTraits->pVM->pElemTraits);
+        return V.Set(ind, value, *pTraits->pVM->TraitsNumber);
     }
     return Object::SetProperty(prop_name, value);
 }
@@ -10526,7 +10526,7 @@ CheckResult GetVectorInd(const Multiname& prop_name, unsigned long& ind);
 class VM_SP {
 public:
     uint64_t f00[64];
-    const ClassTraits::Traits* pElemTraits;
+    const ClassTraits::Traits* TraitsInt;
 };
 
 struct InstTraits_SP {
@@ -10560,7 +10560,7 @@ CheckResult VectorObj_SP::Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_SetPrope
 {
     unsigned long ind;
     if (GetVectorInd(prop_name, ind)) {
-        return V.Set(ind, value, *pTraits->pVM->pElemTraits);
+        return V.Set(ind, value, *pTraits->pVM->TraitsInt);
     }
     return Object::SetProperty(prop_name, value);
 }
@@ -10574,13 +10574,13 @@ CheckResult VectorObj_SP::Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_SetPrope
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_SetProperty {
 struct CheckResult
 {
-    uint8_t value;
+    uint8_t Result;
 };
 
-struct VMHolder
+struct Scaleform_GFx_AS3_Traits
 {
     uint8_t pad0[0x80];
-    void* vm;
+    void* pVM;
 };
 
 struct TraitsHolder
@@ -10589,30 +10589,30 @@ struct TraitsHolder
     void* traits;
 };
 
-struct TraitsObject
+struct Scaleform_GFx_AS3_Class
 {
     uint8_t pad0[0x28];
-    TraitsHolder* traits;
+    TraitsHolder* pTraits;
 };
 
-struct RefNode
+struct Scaleform_GFx_ASStringNode
 {
     uint8_t pad0[0x18];
-    int refCount;
+    int RefCount;
 };
 
-struct ErrorState
+struct Scaleform_GFx_AS3_VM_Error
 {
     uint8_t pad0[0x8];
-    RefNode* node;
+    Scaleform_GFx_ASStringNode* Message;
 };
 
 extern "C" {
     CheckResult* Scaleform_GFx_AS3_GetVectorInd_Multiname(CheckResult* result, void* prop_name, uint32_t* ind, void* value);
-    TraitsObject* Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(void* vm);
+    Scaleform_GFx_AS3_Class* Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(void* vm);
     void* Scaleform_GFx_AS3_VM_Error_ctor(void* error, int id, void* vm);
     void Scaleform_GFx_AS3_VM_ThrowReferenceError(void* vm, void* error);
-    void Scaleform_GFx_ASStringNode_ReleaseNode(RefNode* node);
+    void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* node);
     void Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_Set(void* vector, CheckResult* result, uint32_t ind, void* value, void* traits);
 }
 
@@ -10623,7 +10623,7 @@ public:
 
 private:
     uint8_t pad0[0x28];
-    VMHolder* vm;
+    Scaleform_GFx_AS3_Traits* pTraits;
     uint8_t pad30[0x10];
     uint8_t V;
 };
@@ -10632,25 +10632,25 @@ CheckResult* Vector_object::SetProperty(CheckResult* result, void* prop_name, vo
 {
     CheckResult checkResult;
     uint32_t ind;
-    ErrorState errorState;
+    Scaleform_GFx_AS3_VM_Error errorState;
 
     CheckResult* check = Scaleform_GFx_AS3_GetVectorInd_Multiname(&checkResult, prop_name, &ind, value);
-    if (check->value != 0)
+    if (check->Result != 0)
     {
-        TraitsObject* traitsObject = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(vm);
-        Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_Set(&V, result, ind, value, traitsObject->traits->traits);
+        Scaleform_GFx_AS3_Class* traitsObject = Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All_2(pTraits);
+        Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_Set(&V, result, ind, value, traitsObject->pTraits->traits);
         return result;
     }
 
-    void* vmPtr = vm->vm;
+    void* vmPtr = pTraits->pVM;
     void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorState, Scaleform::GFx::AS3::VM_ErrorID::eWriteSealedError, vmPtr);
     Scaleform_GFx_AS3_VM_ThrowReferenceError(vmPtr, error);
 
-    RefNode* node = errorState.node;
-    if (--node->refCount == 0)
+    Scaleform_GFx_ASStringNode* node = errorState.Message;
+    if (--node->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(node);
 
-    result->value = 0;
+    result->Result = 0;
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_SetProperty
@@ -10686,7 +10686,7 @@ CheckResult GetVectorInd(const Multiname& prop_name, unsigned long& ind);
 class VM_SP {
 public:
     uint64_t f00[65];
-    const ClassTraits::Traits* pElemTraits;
+    const ClassTraits::Traits* TraitsUint;
 };
 
 struct InstTraits_SP {
@@ -10720,7 +10720,7 @@ CheckResult VectorObj_SP::Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_SetProp
 {
     unsigned long ind;
     if (GetVectorInd(prop_name, ind)) {
-        return V.Set(ind, value, *pTraits->pVM->pElemTraits);
+        return V.Set(ind, value, *pTraits->pVM->TraitsUint);
     }
     return Object::SetProperty(prop_name, value);
 }
@@ -10733,11 +10733,11 @@ CheckResult VectorObj_SP::Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_SetProp
 // @f4 0x1422cecb0  Scaleform/gfx/as3/abc/as3_abc_type.h:250
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_Vector_String {
 struct Vector_String { char pad00[0x20]; unsigned long RefCount; };   // the members used here
-struct SPtr_Vector_String { Vector_String* pObject; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr { Vector_String* pObject; };   // the members used here
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-SPtr_Vector_String* Scaleform_GFx_AS3_SPtr_SetPtr_Vector_String(SPtr_Vector_String* self, Vector_String* p)
+Scaleform_GFx_AS3_SPtr* Scaleform_GFx_AS3_SPtr_SetPtr_Vector_String(Scaleform_GFx_AS3_SPtr* self, Vector_String* p)
 {
     Vector_String* value1;
     if (p != self->pObject) {
@@ -10762,11 +10762,11 @@ SPtr_Vector_String* Scaleform_GFx_AS3_SPtr_SetPtr_Vector_String(SPtr_Vector_Stri
 // @f4 0x1422ced30  Scaleform/gfx/as3/abc/as3_abc_type.h:250
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_Vector_object {
 struct Vector_object { char pad00[0x20]; unsigned long RefCount; };   // the members used here
-struct SPtr_Vector_object { Vector_object* pObject; };   // the members used here
+struct Scaleform_GFx_AS3_SPtr { Vector_object* pObject; };   // the members used here
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-SPtr_Vector_object* Scaleform_GFx_AS3_SPtr_SetPtr_Vector_object(SPtr_Vector_object* self, Vector_object* p)
+Scaleform_GFx_AS3_SPtr* Scaleform_GFx_AS3_SPtr_SetPtr_Vector_object(Scaleform_GFx_AS3_SPtr* self, Vector_object* p)
 {
     Vector_object* value1;
     if (p != self->pObject) {
@@ -10791,27 +10791,27 @@ SPtr_Vector_object* Scaleform_GFx_AS3_SPtr_SetPtr_Vector_object(SPtr_Vector_obje
 // @f4 0x1422cedd0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:1016
 namespace ns_Scaleform_GFx_AS3_VectorBase_SetUnsafe {
 
-struct SlotArray
+struct Scaleform_GFx_AS3_VectorBase
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    ASStringNode** items;
+    uint64_t VMRef;
+    ASStringNode** ValueA_Data_Data;
 };
 
 struct Value
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Bonus;
     ASStringNode* value;
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
-void Scaleform_GFx_AS3_VectorBase_SetUnsafe(SlotArray* array, uint32_t ind, Value* v)
+void Scaleform_GFx_AS3_VectorBase_SetUnsafe(Scaleform_GFx_AS3_VectorBase* array, uint32_t ind, Value* v)
 {
     ASStringNode* incoming = v->value;
-    ASStringNode** slot = &array->items[ind];
+    ASStringNode** slot = &array->ValueA_Data_Data[ind];
 
     if (incoming != 0)
         ++incoming->RefCount;
@@ -10829,13 +10829,13 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedGet {
 struct Vector_String
 {
     unsigned char unknown[0x48];
-    unsigned char value;
+    unsigned char V_Fixed;
     void fixedGet(unsigned char* result) const;
 };
 
 void Vector_String::fixedGet(unsigned char* result) const
 {
-    *result = value;
+    *result = V_Fixed;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedGet
 
@@ -10844,13 +10844,13 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedGet {
 struct Vector_double
 {
     unsigned char unknown[0x48];
-    unsigned char value;
+    unsigned char V_Fixed;
     void fixedGet(unsigned char* result) const;
 };
 
 void Vector_double::fixedGet(unsigned char* result) const
 {
-    *result = value;
+    *result = V_Fixed;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedGet
 
@@ -10859,13 +10859,13 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedGet {
 struct Vector_int
 {
     unsigned char unknown[0x48];
-    unsigned char value;
+    unsigned char V_Fixed;
     void fixedGet(unsigned char* result) const;
 };
 
 void Vector_int::fixedGet(unsigned char* result) const
 {
-    *result = value;
+    *result = V_Fixed;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedGet
 
@@ -10874,13 +10874,13 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedGet {
 struct Vector_object
 {
     unsigned char unknown[0x48];
-    unsigned char value;
+    unsigned char V_Fixed;
     void fixedGet(unsigned char* result) const;
 };
 
 void Vector_object::fixedGet(unsigned char* result) const
 {
-    *result = value;
+    *result = V_Fixed;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedGet
 
@@ -10889,83 +10889,83 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedGet {
 struct Vector_uint
 {
     unsigned char unknown[0x48];
-    unsigned char value;
+    unsigned char V_Fixed;
     void fixedGet(unsigned char* result) const;
 };
 
 void Vector_uint::fixedGet(unsigned char* result) const
 {
-    *result = value;
+    *result = V_Fixed;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedGet
 
 // @f4 0x1422cfaf0  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_string.cpp:162
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedSet {
-struct Record
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_String
 {
     unsigned char unknown[0x48];
-    unsigned char value;
+    unsigned char V_Fixed;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedSet(Record* self, void*, bool f)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedSet(Scaleform_GFx_AS3_Instances_fl_vec_Vector_String* self, void*, bool f)
 {
-    self->value = f;
+    self->V_Fixed = f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedSet
 
 // @f4 0x1422cfb00  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_double.cpp:162
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedSet {
-struct Record
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_double
 {
     unsigned char unknown[0x48];
-    unsigned char value;
+    unsigned char V_Fixed;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedSet(Record* self, void*, bool f)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedSet(Scaleform_GFx_AS3_Instances_fl_vec_Vector_double* self, void*, bool f)
 {
-    self->value = f;
+    self->V_Fixed = f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedSet
 
 // @f4 0x1422cfb10  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_int.cpp:162
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedSet {
-struct Record
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_int
 {
     unsigned char unknown[0x48];
-    unsigned char value;
+    unsigned char V_Fixed;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedSet(Record* self, void*, bool f)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedSet(Scaleform_GFx_AS3_Instances_fl_vec_Vector_int* self, void*, bool f)
 {
-    self->value = f;
+    self->V_Fixed = f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedSet
 
 // @f4 0x1422cfb20  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_object.cpp:163
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedSet {
-struct Record
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_object
 {
     unsigned char unknown[0x48];
-    unsigned char value;
+    unsigned char V_Fixed;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedSet(Record* self, void*, bool f)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedSet(Scaleform_GFx_AS3_Instances_fl_vec_Vector_object* self, void*, bool f)
 {
-    self->value = f;
+    self->V_Fixed = f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedSet
 
 // @f4 0x1422cfb30  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vector_uint.cpp:162
 namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedSet {
-struct Record
+struct Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint
 {
     unsigned char unknown[0x48];
-    unsigned char value;
+    unsigned char V_Fixed;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedSet(Record* self, void*, bool f)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedSet(Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint* self, void*, bool f)
 {
-    self->value = f;
+    self->V_Fixed = f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedSet
 

@@ -17,21 +17,21 @@ public:
 	void NiBlendColorInterpolator_CopyMembers(ClonedObject* pkDest, NiCloningProcess& kCloning);
 
 	uint8_t  unk00[0x48];
-	float    value48;  // 48
-	float    value4C;  // 4C
-	float    value50;  // 50
-	float    value54;  // 54
-	bool     flag58;   // 58
+	float    m_kColorValue_r;  // 48
+	float    m_kColorValue_g;  // 4C
+	float    m_kColorValue_b;  // 50
+	float    m_kColorValue_a;  // 54
+	bool     m_bValidValue;   // 58
 };
 
 void ClonedObject::NiBlendColorInterpolator_CopyMembers(ClonedObject* pkDest, NiCloningProcess& kCloning)
 {
 	NiBlendInterpolator_CopyMembers(pkDest, kCloning);
-	pkDest->value48 = value48;
-	pkDest->value4C = value4C;
-	pkDest->value50 = value50;
-	pkDest->value54 = value54;
-	pkDest->flag58 = flag58;
+	pkDest->m_kColorValue_r = m_kColorValue_r;
+	pkDest->m_kColorValue_g = m_kColorValue_g;
+	pkDest->m_kColorValue_b = m_kColorValue_b;
+	pkDest->m_kColorValue_a = m_kColorValue_a;
+	pkDest->m_bValidValue = m_bValidValue;
 }
 
 // @f4 0x141c31b80  gamebryo/corelibs/nianimation/NiBlendColorInterpolator.cpp:171
@@ -104,13 +104,13 @@ class NiBlendColorInterpolator : public NiBlendInterpolator
 public:
     void NiBlendColorInterpolator_SaveBinary(NiStream& stream);
 
-    NiColorA value;
+    NiColorA m_kColorValue;
 };
 
 void NiBlendColorInterpolator::NiBlendColorInterpolator_SaveBinary(NiStream& kStream)
 {
     NiBlendInterpolator::NiBlendInterpolator_SaveBinary(kStream);
-    value.NiColorA_SaveBinary(kStream);
+    m_kColorValue.NiColorA_SaveBinary(kStream);
 }
 }   // namespace ns_NiBlendColorInterpolator_SaveBinary
 

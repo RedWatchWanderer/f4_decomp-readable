@@ -137,40 +137,40 @@ template <class T>
 class Matrix2x4
 {
 public:
-    __declspec(align(16)) T unknown000[8];
+    __declspec(align(16)) T M[8];
 
     Matrix2x4()
     {
-        unknown000[0] = 1;
-        unknown000[1] = 0;
-        unknown000[2] = 0;
-        unknown000[3] = 0;
-        unknown000[4] = 0;
-        unknown000[5] = 1;
-        unknown000[6] = 0;
-        unknown000[7] = 0;
+        M[0] = 1;
+        M[1] = 0;
+        M[2] = 0;
+        M[3] = 0;
+        M[4] = 0;
+        M[5] = 1;
+        M[6] = 0;
+        M[7] = 0;
     }
     Matrix2x4(const Matrix2x4& other)
     {
-        unknown000[0] = other.unknown000[0];
-        unknown000[1] = other.unknown000[1];
-        unknown000[2] = other.unknown000[2];
-        unknown000[3] = other.unknown000[3];
-        unknown000[4] = other.unknown000[4];
-        unknown000[5] = other.unknown000[5];
-        unknown000[6] = other.unknown000[6];
-        unknown000[7] = other.unknown000[7];
+        M[0] = other.M[0];
+        M[1] = other.M[1];
+        M[2] = other.M[2];
+        M[3] = other.M[3];
+        M[4] = other.M[4];
+        M[5] = other.M[5];
+        M[6] = other.M[6];
+        M[7] = other.M[7];
     }
     Matrix2x4& AppendScaling(T scaleX, T scaleY)
     {
-        unknown000[0] *= scaleX;
-        unknown000[1] *= scaleX;
-        unknown000[2] *= scaleX;
-        unknown000[3] *= scaleX;
-        unknown000[4] *= scaleY;
-        unknown000[5] *= scaleY;
-        unknown000[6] *= scaleY;
-        unknown000[7] *= scaleY;
+        M[0] *= scaleX;
+        M[1] *= scaleX;
+        M[2] *= scaleX;
+        M[3] *= scaleX;
+        M[4] *= scaleY;
+        M[5] *= scaleY;
+        M[6] *= scaleY;
+        M[7] *= scaleY;
         return *this;
     }
     Matrix2x4& AppendScaling(Size<T> scale)
@@ -190,14 +190,14 @@ public:
 
 struct Interfaces
 {
-    TextureManager* unknown000;
-    HAL* unknown008;
-    Renderer2D* unknown010;
-    unsigned __int64 unknown018;
+    TextureManager* pTextureManager;
+    HAL* pHAL;
+    Renderer2D* pRenderer2D;
+    unsigned __int64 RenderThreadID;
 
     Interfaces(TextureManager* pmanager, HAL* hal, Renderer2D* r2d, void* rtid)
-        : unknown000(pmanager), unknown008(hal), unknown010(r2d),
-          unknown018(reinterpret_cast<unsigned __int64>(rtid))
+        : pTextureManager(pmanager), pHAL(hal), pRenderer2D(r2d),
+          RenderThreadID(reinterpret_cast<unsigned __int64>(rtid))
     {
     }
 };
@@ -221,14 +221,14 @@ public:
     void GetRenderInterfacesRT(Interfaces* p)
     {
         unknown150->GetRenderInterfaces(p);
-        if (unknown1a0.unknown000)
-            p->unknown000 = unknown1a0.unknown000;
-        if (unknown1a0.unknown008)
-            p->unknown008 = unknown1a0.unknown008;
-        if (unknown1a0.unknown010)
-            p->unknown010 = unknown1a0.unknown010;
-        if (unknown1a0.unknown018)
-            p->unknown018 = unknown1a0.unknown018;
+        if (unknown1a0.pTextureManager)
+            p->pTextureManager = unknown1a0.pTextureManager;
+        if (unknown1a0.pHAL)
+            p->pHAL = unknown1a0.pHAL;
+        if (unknown1a0.pRenderer2D)
+            p->pRenderer2D = unknown1a0.pRenderer2D;
+        if (unknown1a0.RenderThreadID)
+            p->RenderThreadID = unknown1a0.RenderThreadID;
     }
 };
 
@@ -386,11 +386,11 @@ public:
     void applyBlendMode(BlendMode mode, bool first, bool second);
 
     uint8_t unknown008[8];
-    unsigned int unknown010;
+    unsigned int HALState;
     uint8_t unknown014[0x14];
-    MatrixState* unknown028;
+    MatrixState* Matrices;
 
-    unsigned int GetHALState() const { return unknown010; }
+    unsigned int GetHALState() const { return HALState; }
 };
 
 class DrawableImage
@@ -433,16 +433,16 @@ bool Scaleform::Render::DrawableImage::ensureRenderableRT()
 
     if (pTexture)
     {
-        pRT = *rifs.unknown008->CreateRenderTarget(pTexture, false);
+        pRT = *rifs.pHAL->CreateRenderTarget(pTexture, false);
         if (!pRT)
             return false;
     }
     else if (pDelegateImage)
     {
         imageSize = pDelegateImage->GetSize();
-        delegateTexture = pDelegateImage->GetAsImage()->GetTexture(rifs.unknown000);
+        delegateTexture = pDelegateImage->GetAsImage()->GetTexture(rifs.pTextureManager);
         pDelegateImage = 0;
-        initialize(rifs.unknown000->GetDrawableImageFormat(), imageSize, pContext);
+        initialize(rifs.pTextureManager->GetDrawableImageFormat(), imageSize, pContext);
     }
 
     if (!pRT)
@@ -450,29 +450,29 @@ bool Scaleform::Render::DrawableImage::ensureRenderableRT()
 
     if (delegateTexture)
     {
-        bool needFrame = (rifs.unknown008->GetHALState() & 2) == 0; // whether a frame must be begun: read again at the end of the copy block, after several calls
-        bool needScene = (rifs.unknown008->GetHALState() & 4) == 0; // whether a scene must be begun: read again at the end of the copy block, after several calls
+        bool needFrame = (rifs.pHAL->GetHALState() & 2) == 0; // whether a frame must be begun: read again at the end of the copy block, after several calls
+        bool needScene = (rifs.pHAL->GetHALState() & 4) == 0; // whether a scene must be begun: read again at the end of the copy block, after several calls
         if (needFrame)
-            rifs.unknown008->BeginFrame();
+            rifs.pHAL->BeginFrame();
         if (!needScene)
-            rifs.unknown008->EndScene();
-        rifs.unknown008->BeginScene();
+            rifs.pHAL->EndScene();
+        rifs.pHAL->BeginScene();
 
-        rifs.unknown008->PushRenderTarget(Rect<float>(pRT->GetSize()), pRT, 2);
-        Matrix2x4<float> mvp = rifs.unknown008->unknown028->unknown008(pRT->GetSize());
+        rifs.pHAL->PushRenderTarget(Rect<float>(pRT->GetSize()), pRT, 2);
+        Matrix2x4<float> mvp = rifs.pHAL->Matrices->unknown008(pRT->GetSize());
         Matrix2x4<float> texgen;
         texgen.AppendScaling((Size<float>)(pRT->GetSize()) / pRT->GetBufferSize());
-        rifs.unknown008->applyBlendMode(static_cast<BlendMode>(16), true, true);
-        rifs.unknown008->DrawableCopyback(delegateTexture, mvp, texgen);
-        rifs.unknown008->PopRenderTarget(2);
+        rifs.pHAL->applyBlendMode(static_cast<BlendMode>(16), true, true);
+        rifs.pHAL->DrawableCopyback(delegateTexture, mvp, texgen);
+        rifs.pHAL->PopRenderTarget(2);
 
         updateStagingTargetRT();
 
-        rifs.unknown008->EndScene();
+        rifs.pHAL->EndScene();
         if (!needScene)
-            rifs.unknown008->BeginScene();
+            rifs.pHAL->BeginScene();
         if (needFrame)
-            rifs.unknown008->EndFrame();
+            rifs.pHAL->EndFrame();
     }
     else if (oldDelegate)
     {

@@ -122,9 +122,9 @@ void hkQueue<T>::setCapacity(int n)
 struct hknpBodyId
 {
     inline hknpBodyId() {}
-    inline hknpBodyId(int v) : m_serialAndIndex(v) {}
-    inline operator int() const { return m_serialAndIndex; }
-    int m_serialAndIndex;
+    inline hknpBodyId(int v) : m_value(v) {}
+    inline operator int() const { return m_value; }
+    int m_value;
 };
 
 struct hknpMotionCinfo;
@@ -186,8 +186,8 @@ namespace
 struct ConstraintTreeNode
 {
     ~ConstraintTreeNode();
-    int m_bodyId;
-    hkArray<int, hkContainerHeapAllocator> m_constraintIndices;
+    int m_systemBodyIdx;
+    hkArray<int, hkContainerHeapAllocator> m_systemChildConstraintIdxs;
     ConstraintTreeNode* m_parent;
     hkArray<ConstraintTreeNode*, hkContainerHeapAllocator> m_children;
 };
@@ -198,8 +198,8 @@ struct ConstraintTree
     ConstraintTree(const hknpPhysicsSystemData* system);
     ~ConstraintTree();
 
-    ConstraintTreeNode* m_root;
-    hkArray<ConstraintTreeNode*, hkContainerHeapAllocator> m_nodes;
+    ConstraintTreeNode* m_rootNode;
+    hkArray<ConstraintTreeNode*, hkContainerHeapAllocator> m_storage;
 };
 }
 
@@ -215,7 +215,7 @@ hkBool reorderPhysicsSystem(hknpPhysicsSystemData* system, bool dropExtraBodies)
     if (valid)
     {
         ConstraintTree tree(system);
-        const ConstraintTreeNode* root = tree.m_root;
+        const ConstraintTreeNode* root = tree.m_rootNode;
         if (!root)
             return true;
 
@@ -228,7 +228,7 @@ hkBool reorderPhysicsSystem(hknpPhysicsSystemData* system, bool dropExtraBodies)
         {
             const ConstraintTreeNode* node;
             queue.dequeue(node);
-            if (reorderedBodyIds.indexOf(node->m_bodyId) != -1)
+            if (reorderedBodyIds.indexOf(node->m_systemBodyIdx) != -1)
             {
                 {
                     char assertBuf[512];
@@ -238,11 +238,11 @@ hkBool reorderPhysicsSystem(hknpPhysicsSystemData* system, bool dropExtraBodies)
                 }
                 return false;
             }
-            reorderedBodyIds.pushBack(node->m_bodyId);
+            reorderedBodyIds.pushBack(node->m_systemBodyIdx);
             const int prevNumConstraints = reorderedConstraintInfos.getSize();
             for (int i = 0; i < node->m_children.getSize(); ++i)
             {
-                hknpConstraintCinfo constraint = system->m_constraintCinfos[node->m_constraintIndices[i]];
+                hknpConstraintCinfo constraint = system->m_constraintCinfos[node->m_systemChildConstraintIdxs[i]];
                 constraint.m_bodyB = reorderedBodyIds.getSize() - 1;
                 constraint.m_bodyA = prevNumConstraints + 1 + i;
                 reorderedConstraintInfos.pushBack(constraint);

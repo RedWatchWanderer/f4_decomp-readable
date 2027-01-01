@@ -112,11 +112,11 @@ struct LocalHkMemoryResourceContainer
 {
     void* vtable;
     long long m_field0;
-    long long m_field1;
-    long long m_field2;
-    long long m_field3;
+    long long m_name;
+    long long m_parent;
+    long long m_resourceHandles_m_data;
     long long m_field4;
-    long long m_field5;
+    long long m_children_m_data;
 };
 
 extern "C" {
@@ -216,9 +216,9 @@ struct LocalHkMemoryResourceHandle
 {
     void* vtable;
     long long m_field0;
-    long long m_field1;
-    long long m_field2;
-    long long m_field3;
+    long long m_variant;
+    long long m_name;
+    long long m_references_m_data;
 };
 
 extern "C" {
@@ -241,14 +241,14 @@ struct ExternalLink;
 struct ExternalLink
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* m_externalId; // +0x8
 };
 
 void hkStringPtr_dtor(void*);
 
 void hkMemoryResourceHandle_ExternalLink_dtor(ExternalLink* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m8);
+    hkStringPtr_dtor(&apArg1->m_externalId);
     hkStringPtr_dtor(apArg1);
 }
 }   // namespace ns_hkMemoryResourceHandle_ExternalLink_dtor

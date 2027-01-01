@@ -160,7 +160,7 @@ struct Object
 struct Object2
 {
     int8_t pad0[24];
-    void* m18; // +0x18
+    void* pTextNode; // +0x18
     void Scaleform_GFx_DrawTextImpl_SetRect(Object* __restrict apArg2);
 };
 
@@ -178,7 +178,7 @@ void Object2::Scaleform_GFx_DrawTextImpl_SetRect(Object* __restrict apArg2)
     // /GS: the game's function checks a stack cookie at [rsp + 0x30]: a local array sits below it
     StackObj20 tmp;
     void* value2;
-    value2 = (&this->m18)[0];
+    value2 = (&this->pTextNode)[0];
     (&tmp.m0)[0] = ((&apArg2->m0)[0]) * 2e+01f;
     tmp.m4 = (((&apArg2->m4)[0])) * 2e+01f;
     (&tmp.m8)[0] = ((((&apArg2->m8)[0])) * 2e+01f);

@@ -122,7 +122,7 @@ public:
 namespace GFx {
 
 struct ASStringNode {
-    const char* Data;
+    const char* pData;
     uint8_t nodeLinks[0x10];
     int32_t RefCount;
 
@@ -151,7 +151,7 @@ public:
         return *this;
     }
 
-    const char* ToCStr() const { return Node->Data; }
+    const char* ToCStr() const { return Node->pData; }
 
 private:
     ASStringNode* Node;
@@ -188,11 +188,11 @@ private:
 
     struct ShadowParams {
         Render::Color ShadowColor;
-        ASString Style;
-        ShadowPoints Shadow;
-        ShadowPoints Text;
+        ASString ShadowStyleStr;
+        ShadowPoints ShadowOffsets;
+        ShadowPoints TextOffsets;
 
-        explicit ShadowParams(ASStringManager* manager) : Style(&manager->EmptyStringNode)
+        explicit ShadowParams(ASStringManager* manager) : ShadowStyleStr(&manager->EmptyStringNode)
         {
             Render::Color black;
             black.Channels.Red = 0;
@@ -205,30 +205,30 @@ private:
 
     Render::Text::DocView* pDocument;
     uint8_t shadowPrecedingFields[0x30];
-    ShadowParams* pShadowParams;
+    ShadowParams* pShadow;
 };
 
 // src: PC_PDB_2019 0x142299390
 bool TextField::SetShadowStyle(const char* pstr)
 {
-    if (!pShadowParams) {
+    if (!pShadow) {
         const AllocInfo info = { 323 };
         void* memory = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, sizeof(ShadowParams), &info);
-        pShadowParams = memory ? new (memory) ShadowParams(GetStringManager()) : NULL;
-        if (!pShadowParams)
+        pShadow = memory ? new (memory) ShadowParams(GetStringManager()) : NULL;
+        if (!pShadow)
             return false;
     }
 
     uint32_t rgb = pDocument->Filter.ShadowColor.Raw & 0xffffff;
-    pShadowParams->ShadowColor.Channels.Blue = static_cast<uint8_t>(rgb);
-    pShadowParams->ShadowColor.Channels.Green = static_cast<uint8_t>(rgb >> 8);
-    pShadowParams->ShadowColor.Channels.Red = static_cast<uint8_t>(rgb >> 16);
+    pShadow->ShadowColor.Channels.Blue = static_cast<uint8_t>(rgb);
+    pShadow->ShadowColor.Channels.Green = static_cast<uint8_t>(rgb >> 8);
+    pShadow->ShadowColor.Channels.Red = static_cast<uint8_t>(rgb >> 16);
     pDocument->Filter.ShadowFlags |= Render::Text::TextFilter::ShadowEnabled;
 
     char pn[24];
     for (;;) {
-        pShadowParams->Shadow.Clear();
-        pShadowParams->Text.Clear();
+        pShadow->ShadowOffsets.Clear();
+        pShadow->TextOffsets.Clear();
 
         const char* cursor = pstr;
         ShadowPoints* points = NULL;
@@ -238,10 +238,10 @@ bool TextField::SetShadowStyle(const char* pstr)
                 goto parsed;
 
             if (token == 'S' || token == 's') {
-                points = &pShadowParams->Shadow;
+                points = &pShadow->ShadowOffsets;
                 ++cursor;
             } else if (token == 'T' || token == 't') {
-                points = &pShadowParams->Text;
+                points = &pShadow->TextOffsets;
                 ++cursor;
             } else if (token == '{' && points) {
                 ++cursor;
@@ -285,12 +285,12 @@ bool TextField::SetShadowStyle(const char* pstr)
                 break;
             }
         }
-        pstr = pShadowParams->Style.ToCStr();
+        pstr = pShadow->ShadowStyleStr.ToCStr();
     }
 
 parsed:
     if (*pstr)
-        pShadowParams->Style = ASString(GetStringManager()->CreateStringNode(pstr));
+        pShadow->ShadowStyleStr = ASString(GetStringManager()->CreateStringNode(pstr));
 
     static_cast<Render::TreeText*>(GetRenderNode())->NotifyLayoutChanged();
     return true;

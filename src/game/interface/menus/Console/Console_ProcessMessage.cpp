@@ -172,8 +172,8 @@ class UIMessage {
     virtual ~UIMessage();
     virtual void Unused01();
     virtual IUIMessageData *QData(); // +0x10
-    BSFixedString menu;
-    int type; // 0x10
+    BSFixedString Menu;
+    int eType; // 0x10
 };
 
 struct StringBuffer {
@@ -266,10 +266,10 @@ class PlayerCharacter {
     void UpdateTotalPlayingTime(); // UpdateTotalPlayingTime
     void ResetPlayingTimeStart() {
         if (!(cFlags & 0x20))
-            uiPlayingTimeStart = GetTickCount64();
+            iLastPlayingTimeUpdate = GetTickCount64();
     }
     char pad_0000[0xc08];
-    unsigned __int64 uiPlayingTimeStart; // 0xc08
+    unsigned __int64 iLastPlayingTimeUpdate; // 0xc08
     char pad_0c10[0x1f2];
     unsigned char cFlags; // 0xe02
 };
@@ -363,8 +363,8 @@ class Console {
     void IMenu_SetMenuCanBeVisible(bool abMenuCanBeVisible); // IMenu::SetMenuCanBeVisible
 
     char pad_0008[0x18];
-    Scaleform::GFx::MenuValue menuObj; // 0x20
-    Scaleform::GFx::Movie *uiMovie;    // 0x40
+    Scaleform::GFx::MenuValue MenuObj; // 0x20
+    Scaleform::GFx::Movie *pUIMovie;    // 0x40
     char pad_0048[0x98];
     Rumble::AutoRumblePause *pRumbleLock; // 0xe0
     bool bMinimized;                      // 0xe8
@@ -373,13 +373,13 @@ class Console {
 // src: PC_PDB_2019 0x14125a810
 UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
     UI_MESSAGE_RESULTS returnVal = bMinimized ? UI_MESSAGE_PASS : UI_MESSAGE_HANDLED;
-    if (!uiMovie)
+    if (!pUIMovie)
         return returnVal;
 
-    switch (arMessage.type) {
+    switch (arMessage.eType) {
     case 0: {
         Scaleform::GFx::MenuValue stringArg(VertexTypeSizes_4.uValue.str);
-        menuObj.Invoke("SetCommandPrompt", 0, &stringArg, 1);
+        MenuObj.Invoke("SetCommandPrompt", 0, &stringArg, 1);
         if (arMessage.QData()) {
             ConsoleData *pData = static_cast<ConsoleData *>(arMessage.QData());
             switch (pData->eType) {
@@ -405,7 +405,7 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
                 }
                 break;
             case ConsoleData::kClearHistory:
-                menuObj.Invoke("ClearHistory");
+                MenuObj.Invoke("ClearHistory");
                 break;
             }
             returnVal = UI_MESSAGE_HANDLED;
@@ -413,15 +413,15 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
         break;
     }
     case 1: {
-        menuObj.SetMember("size", Scaleform::GFx::MenuValue(iConsoleSizeScreenPercent.uValue.u));
-        menuObj.SetMember("textColor", Scaleform::GFx::MenuValue(rConsoleTextColor.uValue.u >> 8));
-        menuObj.SetMember("textSize", Scaleform::GFx::MenuValue(iConsoleTextSize.uValue.u));
-        menuObj.SetMember("historyTextColor", Scaleform::GFx::MenuValue(rConsoleHistoryTextColor.uValue.u >> 8));
-        menuObj.SetMember("historyCharBufferSize", Scaleform::GFx::MenuValue(iConsoleHistoryCharBufferSize.uValue.u));
+        MenuObj.SetMember("size", Scaleform::GFx::MenuValue(iConsoleSizeScreenPercent.uValue.u));
+        MenuObj.SetMember("textColor", Scaleform::GFx::MenuValue(rConsoleTextColor.uValue.u >> 8));
+        MenuObj.SetMember("textSize", Scaleform::GFx::MenuValue(iConsoleTextSize.uValue.u));
+        MenuObj.SetMember("historyTextColor", Scaleform::GFx::MenuValue(rConsoleHistoryTextColor.uValue.u >> 8));
+        MenuObj.SetMember("historyCharBufferSize", Scaleform::GFx::MenuValue(iConsoleHistoryCharBufferSize.uValue.u));
         if (bMinimized) {
-            menuObj.Invoke("Minimize");
+            MenuObj.Invoke("Minimize");
         } else {
-            menuObj.Invoke("Show");
+            MenuObj.Invoke("Show");
             ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, true);
             if (pPlayer_2)
                 pPlayer_2->UpdateTotalPlayingTime();
@@ -438,10 +438,10 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
         value.SetConvertBoolean();
         if (!arMessage.QData() ||
             !IsSameString(static_cast<BSUIMessageData *>(arMessage.QData())->fixedString, InterfaceStrings_QClosingAllMenus())) {
-            if (!bMinimized && menuObj.GetMember("shown", &value) && value.GetBool()) {
-                menuObj.Invoke("Hide");
+            if (!bMinimized && MenuObj.GetMember("shown", &value) && value.GetBool()) {
+                MenuObj.Invoke("Hide");
                 returnVal = UI_MESSAGE_IGNORE;
-            } else if (menuObj.GetMember("hiding", &value) && value.GetBool()) {
+            } else if (MenuObj.GetMember("hiding", &value) && value.GetBool()) {
                 returnVal = UI_MESSAGE_IGNORE;
             }
         }
@@ -470,7 +470,7 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
                                 const size_t uiLength = strlen(pText);
                                 for (size_t i = 0; i < uiLength; ++i) {
                                     Scaleform::GFx::CharEvent virtualChar(pText[i], pCharEvent->KeyboardIndex);
-                                    uiMovie->HandleEvent(virtualChar);
+                                    pUIMovie->HandleEvent(virtualChar);
                                 }
                             }
                             GlobalUnlock(hData);
@@ -502,16 +502,16 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
                         }
                     }
                 } else if (pCharEvent->WcharCode != 0x60) {
-                    uiMovie->HandleEvent(*pevent);
+                    pUIMovie->HandleEvent(*pevent);
                 }
             } else if (pevent->Type == Scaleform::GFx::Event::KeyDown) {
                 const Scaleform::GFx::KeyEvent *pKeyEvent = static_cast<const Scaleform::GFx::KeyEvent *>(pevent);
                 if (pKeyEvent->KeyCode == Scaleform::Key::Up)
-                    menuObj.Invoke("PreviousCommand");
+                    MenuObj.Invoke("PreviousCommand");
                 else if (pKeyEvent->KeyCode == Scaleform::Key::Down)
-                    menuObj.Invoke("NextCommand");
+                    MenuObj.Invoke("NextCommand");
                 else
-                    uiMovie->HandleEvent(*pevent);
+                    pUIMovie->HandleEvent(*pevent);
             } else if (pevent->Type == Scaleform::GFx::Event::MouseDown) {
                 Console_CalculateConsolePickRefs();
                 SetCurrentPickREFR(ObjectRefHandle(GetConsolePickRef(Console_iCurrentPickIndex).iBits == Console_hPickRef.iBits
@@ -520,7 +520,7 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
             } else {
                 if (pevent->Type != Scaleform::GFx::Event::SetFocus && pevent->Type != Scaleform::GFx::Event::KillFocus &&
                     pevent->Type != Scaleform::GFx::Event::MouseUp)
-                    uiMovie->HandleEvent(*pevent);
+                    pUIMovie->HandleEvent(*pevent);
             }
         }
         break;

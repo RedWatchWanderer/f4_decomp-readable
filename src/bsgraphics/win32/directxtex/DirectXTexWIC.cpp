@@ -961,12 +961,12 @@ long DirectX_EncodeMultiframe(const DirectX::Image*, unsigned __int64, unsigned 
 template <class T>
 class ComPtr {
 public:
-    ComPtr() : ptr(0) {}
-    ~ComPtr() { if (ptr) ptr->Release(); }
-    T** operator&() { return &ptr; }
-    T* Get() const { return ptr; }
+    ComPtr() : _pointer(0) {}
+    ~ComPtr() { if (_pointer) _pointer->Release(); }
+    T** operator&() { return &_pointer; }
+    T* Get() const { return _pointer; }
 private:
-    T* ptr;
+    T* _pointer;
 };
 
 namespace DirectX {
@@ -1740,11 +1740,11 @@ int32_t DirectX_EncodeImage(void* context, uint32_t flags, WicObject* first, Wic
 
 static inline bool failed(int32_t result) { return result < 0; }
 
-struct EncoderPtr
+struct ScopedObject_IWICBitmapEncoder
 {
-    WicObject* object;
-    EncoderPtr() : object(0) {}
-    ~EncoderPtr() { if (object) object->Release(); }
+    WicObject* _pointer;
+    ScopedObject_IWICBitmapEncoder() : _pointer(0) {}
+    ~ScopedObject_IWICBitmapEncoder() { if (_pointer) _pointer->Release(); }
 };
 
 template <int kPart>
@@ -1798,18 +1798,18 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
         return 0x80004002;
 
     int32_t hr;
-    EncoderPtr encoder;
-    hr = pWIC->CreateEncoder(guidContainerFormat, 0, &encoder.object);
+    ScopedObject_IWICBitmapEncoder encoder;
+    hr = pWIC->CreateEncoder(guidContainerFormat, 0, &encoder._pointer);
     if (failed(hr))
         return hr;
 
-    hr = encoder.object->Initialize(stream, 2);
+    hr = encoder._pointer->Initialize(stream, 2);
     if (failed(hr))
         return hr;
 
     ClearingPtr<0> frame;
     ClearingPtr<1> props;
-    hr = encoder.object->CreateNewFrame(&frame.object, &props.object);
+    hr = encoder._pointer->CreateNewFrame(&frame.object, &props.object);
     if (failed(hr))
         return hr;
 
@@ -1831,7 +1831,7 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
     hr = DirectX_EncodeImage(image, flags, frame.object, props.object);
     if (failed(hr))
         return hr;
-    hr = encoder.object->Commit();
+    hr = encoder._pointer->Commit();
     if (failed(hr))
         return hr;
     hr = zero;
@@ -2021,14 +2021,14 @@ public:
 
 struct ResourceOwner
 {
-    Resource* resource;
+    Resource* _pointer;
 };
 
 void ScopedObject_IWICBitmapDecoder_dtor(ResourceOwner* owner)
 {
-    if (Resource* resource = owner->resource) {
+    if (Resource* resource = owner->_pointer) {
         resource->Release();
-        owner->resource = 0;
+        owner->_pointer = 0;
     }
 }
 
@@ -2042,15 +2042,15 @@ struct RefCounted {
 
 // Owner of a single strong reference at offset zero.
 struct RefOwner {
-    RefCounted* ref;
+    RefCounted* _pointer;
 
     void ScopedObject_IWICBitmapEncoder_dtor();
 };
 
 void RefOwner::ScopedObject_IWICBitmapEncoder_dtor() {
-    if (ref) {
-        ref->Release();
-        ref = 0;
+    if (_pointer) {
+        _pointer->Release();
+        _pointer = 0;
     }
 }
 
@@ -2162,7 +2162,7 @@ public:
 // Owning pointer to a COM-style interface.
 struct ComPointer
 {
-    ComInterface* object;
+    ComInterface* _pointer;
 
     void ScopedObject_IWICStream_dtor();
 };
@@ -2170,10 +2170,10 @@ struct ComPointer
 // Releases the interface and clears the pointer.
 void ComPointer::ScopedObject_IWICStream_dtor()
 {
-    if (object)
+    if (_pointer)
     {
-        object->Release();
-        object = 0;
+        _pointer->Release();
+        _pointer = 0;
     }
 }
 

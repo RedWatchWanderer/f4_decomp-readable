@@ -213,8 +213,8 @@ public:
     // The message's data, if any.  src: PC_PDB_2019 (bound name)
     virtual IUIMessageData* QData();
 
-    BSFixedString menu;           // +08
-    UI_MESSAGE_TYPE type;         // +10
+    BSFixedString Menu;           // +08
+    UI_MESSAGE_TYPE eType;         // +10
 };
 
 
@@ -326,7 +326,7 @@ public:
 UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& arMessage)
 {
     UI_MESSAGE_RESULTS result = kMessageResult_Handled;
-    switch (arMessage.type) {
+    switch (arMessage.eType) {
     case kMessage_Show:
         if (arMessage.QData() && menuObj.IsDisplayObject()) {
             BGSMessage* tutorial = static_cast<TutorialMessageData*>(arMessage.QData())->message;

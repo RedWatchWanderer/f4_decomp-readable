@@ -144,26 +144,26 @@ struct CombatHandlePtrProxy
 
 struct CombatHandlePtr
 {
-    NiPointer<Actor> spActor;
-    Actor* pActor;
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 
     CombatHandlePtr(const CombatHandlePtrProxy& aProxy)
-        : spActor()
+        : spObject()
     {
         if (aProxy.hHandle.uiHandle != 0)
         {
-            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aProxy.hHandle, spActor);
-            pActor = spActor.m_pObject;
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aProxy.hHandle, spObject);
+            pObject = spObject.m_pObject;
         }
         else
         {
-            pActor = aProxy.pCached;
+            pObject = aProxy.pCached;
         }
     }
 
-    Actor* const& GetPtr() const { return pActor; }
-    operator Actor*() const { return pActor; }
-    Actor* operator->() const { return pActor; }
+    Actor* const& GetPtr() const { return pObject; }
+    operator Actor*() const { return pObject; }
+    Actor* operator->() const { return pObject; }
 };
 
 class CombatController
@@ -173,20 +173,20 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAttacker;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;
     uint64_t data70[33];
-    Actor* pCachedAttacker;
-    Actor* pCachedTarget;
+    Actor* spCachedAttacker;
+    Actor* spCachedTarget;
 
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetAttackerHandle() const { return hAttacker; }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetTargetHandle() const { return hTarget; }
 
     CombatHandlePtrProxy GetAttacker() const
     {
-        return CombatHandlePtrProxy(pCachedAttacker, GetAttackerHandle());
+        return CombatHandlePtrProxy(spCachedAttacker, GetAttackerHandle());
     }
 
     CombatHandlePtrProxy GetTarget() const
     {
-        return CombatHandlePtrProxy(pCachedTarget, GetTargetHandle());
+        return CombatHandlePtrProxy(spCachedTarget, GetTargetHandle());
     }
 };
 
@@ -336,15 +336,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, const ActorHandle &h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -404,8 +404,8 @@ public:
   CombatFlagsT(const F &arFlags) : Flags(arFlags.iFlags) {}
   T Flags;
 };
-struct CombatPathFlag {
-  CombatPathFlag(__int64 aiFlags) : iFlags(aiFlags) {}
+struct CombatFlagsT_int64 {
+  CombatFlagsT_int64(__int64 aiFlags) : iFlags(aiFlags) {}
   __int64 iFlags;
 };
 class CombatPathUtilities {
@@ -421,13 +421,13 @@ public:
 // src: PC_PDB_2019 0x14115beb0
 void CombatBehaviorPursueTarget::Enter() {
   CombatController *controller = GetController();
-  ActorRef spattacker(ActorSource(controller->spCachedAttacker,
+  CombatHandlePtr_Actor spattacker(ActorSource(controller->spCachedAttacker,
                                   ActorHandle(controller->hAttacker)));
   controller = GetController();
-  ActorRef sptarget(ActorSource(controller->spCachedTarget,
+  CombatHandlePtr_Actor sptarget(ActorSource(controller->spCachedTarget,
                                 ActorHandle(controller->hTarget)));
-  spPath.Set(CombatPathUtilities::CreatePath(spattacker.actor, sptarget.actor,
-                                             -1.0f, CombatPathFlag(5)));
+  spPath.Set(CombatPathUtilities::CreatePath(spattacker.pObject, sptarget.pObject,
+                                             -1.0f, CombatFlagsT_int64(5)));
   spPath.ptr->Start();
 }
 }   // namespace ns_CombatBehaviorPursueTarget_Enter
@@ -446,7 +446,7 @@ public:
     BSFixedString(const char* text) throw();
     ~BSFixedString() throw();
     BSFixedString& BSFixedString_operator_assign_2(const BSFixedString& other) throw();
-    const char* data;
+    const char* pData;
 };
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
 
@@ -716,7 +716,7 @@ void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a_node);
 struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
-	BSFixedString m_name;         // 08
+	BSFixedString Name;         // 08
 	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
@@ -741,7 +741,7 @@ struct ValueNode : CombatBehaviorTreeNode
 // The value returned: what CombatBehaviorTree_AddNode makes of a node name and a node.
 struct TreeNodeResult
 {
-	void* m_first;   // 00
+	void* NodeArray_pBuffer;   // 00
 	void* m_second;  // 08
 
 	TreeNodeResult(const TreeNodeResult& a_other);
@@ -757,7 +757,7 @@ TreeNodeResult CombatBehaviorTree_AddValueNodeT_TESObjectREFR(const char* apName
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	ValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(ValueNode), 0, false)) ValueNode(apNode, *arValue);
 
-	apNode->m_name.BSFixedString_operator_assign_2(BSFixedString(apName));
+	apNode->Name.BSFixedString_operator_assign_2(BSFixedString(apName));
 	char pname[260];
 	FormatTextBuffer(pname, 260, "ValueNode - %s", apName);
 	return CombatBehaviorTree_AddNode(pname, node);
@@ -784,7 +784,7 @@ struct NodeBase
 struct Owner
 {
     uint8_t field_00[8];
-    uint8_t registry[8];
+    uint8_t Name[8];
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -816,7 +816,7 @@ void* CombatBehaviorTree_AddValueNodeT_CombatController(void* result, const char
     {
         node = 0;
     }
-    BSFixedString_operator_assign_2(apNode->registry, BSFixedString(apName));
+    BSFixedString_operator_assign_2(apNode->Name, BSFixedString(apName));
     char pname[0x104];
     FormatTextBuffer(pname, sizeof(pname), "ValueNode - %s", apName);
     CombatBehaviorTree_AddNode(result, pname, node);

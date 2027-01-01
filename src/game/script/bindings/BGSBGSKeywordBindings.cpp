@@ -175,13 +175,13 @@ void GameScript_mem_Keyword_SendStoryEvent(IVirtualMachine* apVM, int auiStackID
 
 // @f4 0x1413a8560  game/script/bindings/BGSBGSKeywordBindings.cpp:80
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 4 as "Keyword".  src: STRING "Keyword"
 void GameScript_BindBGSKeywordTypeToScript(Holder* holder)
 {
-    holder->sink->Report(4, "Keyword");
+    holder->pPtr->Report(4, "Keyword");
 }
 
 // @f4 0x1413a86f0  bsmain/BSQueuedResourceCollection.h:216
@@ -308,9 +308,9 @@ public: // members
 
     const void* vtable;
     char header[0x20];
-    TypeInfo latentReturnType;
+    TypeInfo kRetType;
     char unk30[0x12];
-    bool isLatent;
+    bool bLatent;
 };
 }
 
@@ -325,8 +325,8 @@ BGSKeywordLatentNativeFunction5::BGSKeywordLatentNativeFunction5(const char* asN
     BSScript_NativeFunction5_ctor_BGSKeyword_bool_BGSLocation(this, asName, asObjName, apStub, apVM);
     vtable = &BSScript_NativeLatentFunction5_vftable_BGSKeyword;
     apVM = TypeInfo(5); // the forwarded argument is dead here and holds the latent return type
-    latentReturnType = apVM;
-    isLatent = true;
+    kRetType = apVM;
+    bLatent = true;
 }
 }
 }   // namespace ns_BSScript_NativeLatentFunction5_ctor_BGSKeyword
@@ -481,9 +481,9 @@ void* UnpackScriptForm(const void* akVar) {
 // @f4 0x1413a9180  bsscript/bsscripttypetraitsobject.inl:340
 // Private stand-in for BSScript_TypeTraits_BGSLocation_GetFromStackFrame (Q5 debt until shared headers land).
 struct ElementHolder {
-    void* lookup;                // 0x00
+    void* rkParent;                // 0x00
     char pad0008[0x30];
-    unsigned int count;          // 0x38
+    unsigned int uiSize;          // 0x38
 };
 
 void* BSScript_Stack_GetStackFrameVariable(void* lookup, void* holder, unsigned int index, unsigned int extra);
@@ -493,8 +493,8 @@ void* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(void* found, void* lin
 // hands it to the shared completion step along with the caller's link.
 void* BSScript_TypeTraits_BGSLocation_GetFromStackFrame(ElementHolder* akFrame, unsigned int auiIndex, unsigned int auiPageHint, void* arVM)
 {
-    if (auiIndex < akFrame->count) {
-        return BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->lookup, akFrame, auiIndex, auiPageHint), arVM);
+    if (auiIndex < akFrame->uiSize) {
+        return BSScript_TypeTraits_BGSLocation_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(akFrame->rkParent, akFrame, auiIndex, auiPageHint), arVM);
     }
 
     return NULL;
@@ -503,30 +503,30 @@ void* BSScript_TypeTraits_BGSLocation_GetFromStackFrame(ElementHolder* akFrame, 
 // @f4 0x1413a91c0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction5_HasStub_BGSKeyword_BGSLocation_TESObjectREFR_uint {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction5 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction5_HasStub_BGSKeyword_BGSLocation_TESObjectREFR_uint(Attached12ed* self)
+bool BSScript_NativeFunction5_HasStub_BGSKeyword_BGSLocation_TESObjectREFR_uint(BSScript_NativeFunction5* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction5_HasStub_BGSKeyword_BGSLocation_TESObjectREFR_uint
 
 // @f4 0x1413a91d0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction5_HasStub_BGSKeyword_bool_BGSLocation_uint {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction5 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction5_HasStub_BGSKeyword_bool_BGSLocation_uint(Attached12ed* self)
+bool BSScript_NativeFunction5_HasStub_BGSKeyword_bool_BGSLocation_uint(BSScript_NativeFunction5* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction5_HasStub_BGSKeyword_bool_BGSLocation_uint
 
@@ -596,21 +596,21 @@ public:
 
     RawType GetRawType() const;
 
-    unsigned __int64 uiData;
+    unsigned __int64 uData;
 };
 
 // src: PC_PDB_2019 (BSScript::Variable)
 class Variable
 {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         int i;
         float f;
         bool b;
         unsigned __int64 u;
-    } value;
+    } uiValue;
 };
 
 // src: PC_PDB_2019 (BSScript::Stack)
@@ -625,7 +625,7 @@ public:
 class StackFrame
 {
 public:
-    Stack* pParent;
+    Stack* rkParent;
     StackFrame* pPreviousFrame;
     void* pOwningFunction;
     void* pOwningObjectType;
@@ -643,7 +643,7 @@ template <> struct TypeTraits<TESObjectREFR*>
     static TESObjectREFR* GetFromStackFrame(const StackFrame& akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine& arVM)
     {
         if (auiIndex < akFrame.uiSize) {
-            Variable& v = akFrame.pParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint);
+            Variable& v = akFrame.rkParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint);
             return ExtractFromVariable(v, arVM);
         }
         return 0;
@@ -656,7 +656,7 @@ template <> struct TypeTraits<BGSLocation*>
     static BGSLocation* GetFromStackFrame(const StackFrame& akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine& arVM)
     {
         if (auiIndex < akFrame.uiSize) {
-            Variable& v = akFrame.pParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint);
+            Variable& v = akFrame.rkParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint);
             return ExtractFromVariable(v, arVM);
         }
         return 0;
@@ -667,9 +667,9 @@ template <> struct TypeTraits<unsigned int>
 {
     static unsigned int ExtractFromVariable(const Variable& arVar)
     {
-        if (arVar.varType.GetRawType() == TypeInfo::kInt)
+        if (arVar.VarType.GetRawType() == TypeInfo::kInt)
         {
-            int i = arVar.value.i;
+            int i = arVar.uiValue.i;
             return i < 0 ? 0 : i;
         }
         return 0;
@@ -677,7 +677,7 @@ template <> struct TypeTraits<unsigned int>
     static unsigned int GetFromStackFrame(const StackFrame& akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine&)
     {
         if (auiIndex < akFrame.uiSize)
-            return ExtractFromVariable(akFrame.pParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint));
+            return ExtractFromVariable(akFrame.rkParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint));
         return 0;
     }
 };
@@ -694,14 +694,14 @@ protected:
     virtual bool MarshallAndDispatch(Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID, Variable& arRetVal, const StackFrame& arStackFrame) const;
 
     void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
+    void* sName;
+    void* sObjName;
+    void* sStateName;
+    void* kRetType;
+    void* kDescTable_pEntries;
     void* pUnknown38;
     void* pUnknown40;
-    void* pUnknown48;
+    void* sDocString;
     R (*pStub)(IVirtualMachine*, unsigned int, Self*, A1, A2, A3, A4, A5);
 };
 
@@ -710,7 +710,7 @@ template <>
 bool NativeFunction5<BGSKeyword, void, BGSLocation*, TESObjectREFR*, TESObjectREFR*, unsigned int, unsigned int>::MarshallAndDispatch(Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID, Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    Stack* pStack = arStackFrame.pParent;  // named local: decides arVM r14 / p3 rbp allocation (found by permuter)
+    Stack* pStack = arStackFrame.rkParent;  // named local: decides arVM r14 / p3 rbp allocation (found by permuter)
     unsigned int uipageHint = pStack->GetPageForFrame(&arStackFrame);
     BGSLocation* p1 = TypeTraits<BGSLocation*>::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
     TESObjectREFR* p2 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 1, uipageHint, arVM);
@@ -775,21 +775,21 @@ public:
 
     RawType GetRawType() const;
 
-    unsigned __int64 uiData;
+    unsigned __int64 uData;
 };
 
 // src: PC_PDB_2019 (BSScript::Variable)
 class Variable
 {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         int i;
         float f;
         bool b;
         unsigned __int64 u;
-    } value;
+    } uiValue;
 };
 
 // src: PC_PDB_2019 (BSScript::Stack)
@@ -804,7 +804,7 @@ public:
 class StackFrame
 {
 public:
-    Stack* pParent;
+    Stack* rkParent;
     StackFrame* pPreviousFrame;
     void* pOwningFunction;
     void* pOwningObjectType;
@@ -822,7 +822,7 @@ template <> struct TypeTraits<TESObjectREFR*>
     static TESObjectREFR* GetFromStackFrame(const StackFrame& akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine& arVM)
     {
         if (auiIndex < akFrame.uiSize) {
-            Variable& v = akFrame.pParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint);
+            Variable& v = akFrame.rkParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint);
             return ExtractFromVariable(v, arVM);
         }
         return 0;
@@ -835,7 +835,7 @@ template <> struct TypeTraits<BGSLocation*>
     static BGSLocation* GetFromStackFrame(const StackFrame& akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine& arVM)
     {
         if (auiIndex < akFrame.uiSize) {
-            Variable& v = akFrame.pParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint);
+            Variable& v = akFrame.rkParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint);
             return ExtractFromVariable(v, arVM);
         }
         return 0;
@@ -846,9 +846,9 @@ template <> struct TypeTraits<unsigned int>
 {
     static unsigned int ExtractFromVariable(const Variable& arVar)
     {
-        if (arVar.varType.GetRawType() == TypeInfo::kInt)
+        if (arVar.VarType.GetRawType() == TypeInfo::kInt)
         {
-            int i = arVar.value.i;
+            int i = arVar.uiValue.i;
             return i < 0 ? 0 : i;
         }
         return 0;
@@ -856,7 +856,7 @@ template <> struct TypeTraits<unsigned int>
     static unsigned int GetFromStackFrame(const StackFrame& akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine&)
     {
         if (auiIndex < akFrame.uiSize)
-            return ExtractFromVariable(akFrame.pParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint));
+            return ExtractFromVariable(akFrame.rkParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint));
         return 0;
     }
 };
@@ -873,14 +873,14 @@ protected:
     virtual bool MarshallAndDispatch(Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID, Variable& arRetVal, const StackFrame& arStackFrame) const;
 
     void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
+    void* sName;
+    void* sObjName;
+    void* sStateName;
+    void* kRetType;
+    void* kDescTable_pEntries;
     void* pUnknown38;
     void* pUnknown40;
-    void* pUnknown48;
+    void* sDocString;
     R (*pStub)(IVirtualMachine*, unsigned int, Self*, A1, A2, A3, A4, A5);
 };
 
@@ -889,7 +889,7 @@ template <>
 bool NativeFunction5<BGSKeyword, bool, BGSLocation*, TESObjectREFR*, TESObjectREFR*, unsigned int, unsigned int>::MarshallAndDispatch(Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID, Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    Stack* pStack = arStackFrame.pParent;  // named local: decides arVM r14 / p3 rbp allocation (found by permuter)
+    Stack* pStack = arStackFrame.rkParent;  // named local: decides arVM r14 / p3 rbp allocation (found by permuter)
     unsigned int uipageHint = pStack->GetPageForFrame(&arStackFrame);
     BGSLocation* p1 = TypeTraits<BGSLocation*>::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
     TESObjectREFR* p2 = TypeTraits<TESObjectREFR*>::GetFromStackFrame(arStackFrame, 1, uipageHint, arVM);

@@ -68,40 +68,40 @@ void BGSVoiceType_dtor(BGSVoiceType* apThis)
 // @f4 0x1405a1330  shared/tesforms/character/BGSVoiceType.cpp:60
 struct PluginFile
 {
-    int32_t lastError;
-    PluginFile* parent;
-    unsigned long long map00,map08,map10,map18,map20,map28;
-    void* pageCache;
-    void* lockedFile;
-    void* file;
-    void* formUserDataBits;
-    void* formVersionBits;
-    void* formIDBits;
-    char filename[260];
-    char directory[260];
-    char* buffer;
-    uint32_t bufferCapacity;
-    uint32_t firstCellOffset;
-    uint32_t currentCellOffset;
-    void* currentCell;
-    uint32_t currentReferenceOffset;
-    uint32_t formType;
-    uint32_t formSize;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint32_t versionControl;
-    uint16_t formVersion;
-    uint16_t versionControlRevision;
-    uint32_t chunkType;
-    uint32_t chunkSize;
+    int32_t m_lastError;
+    PluginFile* pThreadSafeParent;
+    unsigned long long map00,map08,map10,ThreadSafeFileMap_pTerminator,map20,ThreadSafeFileMap_pTable;
+    void* spPageCache;
+    void* m_pLockedFile;
+    void* m_pFile;
+    void* pFormUserDataBitArray;
+    void* pFormVersionBitArray;
+    void* pFormIDBitArray;
+    char m_Filename[260];
+    char m_Path[260];
+    char* m_pBuffer;
+    uint32_t m_uiBufferAllocSize;
+    uint32_t m_firstCellOffset;
+    uint32_t m_currCellOffset;
+    void* m_pCurrCell;
+    uint32_t m_currRefOffset;
+    uint32_t m_currentform_form;
+    uint32_t m_currentform_length;
+    uint32_t m_currentform_flags;
+    uint32_t m_currentform_iFormID;
+    uint32_t m_currentform_iVersionControl;
+    uint16_t m_currentform_sFormVersion;
+    uint16_t m_currentform_sVCVersion;
+    uint32_t m_currentchunkID;
+    uint32_t m_actualChunkSize;
 };
 
 
 extern __declspec(thread) int etMemContextS;
 struct AllocationContext{int previous;void Enter(int n){previous=etMemContextS;etMemContextS=n;}void Leave(){etMemContextS=previous;}};
-struct ScratchChunk{void* data;};void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*,uint64_t,uint64_t);void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
-struct VoiceData{void* owner;void* location;unsigned char rank,minimum,flags,maximum;};
-struct Voice{void** dispatch;unsigned long long unk08,unk10,unk18;VoiceData data;bool BGSVoiceType_Load(PluginFile*);};
+struct ScratchChunk{void* pPtr;};void MemoryManager_AutoScrapBuffer_ctor_uint64(ScratchChunk*,uint64_t,uint64_t);void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
+struct VoiceData{void* owner;void* cFormEditorID_pString;unsigned char rank,minimum,flags,maximum;};
+struct Voice{void** dispatch;unsigned long long SourceFiles,unk10,unk18;VoiceData data;bool BGSVoiceType_Load(PluginFile*);};
 unsigned TESFile_GetTESForm(PluginFile*);void TESForm_LoadForm(Voice*,PluginFile*);void TESForm_SetInitialized(Voice*,bool);int TESFile_GetTESChunk(PluginFile*);bool TESFile_NextChunk(PluginFile*);bool TESFile_GetChunkData_uint(PluginFile*,void*,unsigned);void TESForm_LoadVMData(Voice*,PluginFile*);void TESForm_LoadSoundTagComponent(Voice*,PluginFile*);void TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(PluginFile*,VoiceData*);void BGSMod_Template_Items_Load(void*,PluginFile*);
 // src: PC_PDB_2019 0x1405a1330
 bool Voice::BGSVoiceType_Load(PluginFile* file){
@@ -110,7 +110,7 @@ bool Voice::BGSVoiceType_Load(PluginFile* file){
  while(chunk){switch(chunk){
  case 0x44414d56:TESForm_LoadVMData(this,file);break;
  case 0x444e424f:reinterpret_cast<Read>(dispatch[43])(this,file);break;
- case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk text;MemoryManager_AutoScrapBuffer_ctor_uint64(&text,file->chunkSize,8);char* name=(char*)text.data;TESFile_GetChunkData_uint(file,name,file->chunkSize);reinterpret_cast<Name>(dispatch[59])(this,name);MemoryManager_AutoScrapBuffer_dtor(&text);context.Leave();break;}
+ case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk text;MemoryManager_AutoScrapBuffer_ctor_uint64(&text,file->m_actualChunkSize,8);char* name=(char*)text.pPtr;TESFile_GetChunkData_uint(file,name,file->m_actualChunkSize);reinterpret_cast<Name>(dispatch[59])(this,name);MemoryManager_AutoScrapBuffer_dtor(&text);context.Leave();break;}
  case 0x4d414e44:TESFile_GetChunkData_uint(file,&data,1);break;
  case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* ptemplate=reinterpret_cast<Template>(dispatch[68])(this);if(ptemplate)BGSMod_Template_Items_Load(ptemplate,file);break;}
  case 0x50435453:TESForm_LoadSoundTagComponent(this,file);break;
@@ -273,11 +273,11 @@ class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    TESFileArray* sourceFiles;
-    unsigned formFlags;
-    unsigned formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
+    TESFileArray* SourceFiles;
+    unsigned iFormFlags;
+    unsigned iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
 };
 
 template<class Char, int N> class DynamicMemoryManagementPol {};
@@ -294,7 +294,7 @@ class BGSVoiceType : public TESForm {
     unsigned char Data;
     BSStringT<char, -1, DynamicMemoryManagementPol> cFormEditorID;
 public:
-    BGSVoiceType() { formType = 101; Data = 0; }
+    BGSVoiceType() { cFormType = 101; Data = 0; }
     virtual ~BGSVoiceType();
 };
 
@@ -331,12 +331,12 @@ struct BGSVoiceType_GetFormEditorID_Object
     const char* BGSVoiceType_GetFormEditorID() const;
 
     uint8_t     unk00[0x28];
-    const char* name; // 0x28
+    const char* cFormEditorID_pString; // 0x28
 };
 
 const char* BGSVoiceType_GetFormEditorID_Object::BGSVoiceType_GetFormEditorID() const
 {
-    return (uintptr_t)name >= 1 ? name : "";
+    return (uintptr_t)cFormEditorID_pString >= 1 ? cFormEditorID_pString : "";
 }
 
 // @f4 0x1405a1810  shared/formcomponents/TESForm.h:219
@@ -355,13 +355,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSVoiceType, kVTYP>*)
 
 // @f4 0x1405a1820  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSVoiceType_101_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSVoiceType_101 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSVoiceType_101_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSVoiceType_101_GetFormName(ConcreteFormFactory_BGSVoiceType_101* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSVoiceType_101_GetFormName
 
@@ -388,13 +388,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSVoiceTypeObjectFactory*)
 
 // @f4 0x1405a1840  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSVoiceType_101_48_5_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSVoiceType_101_48_5 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSVoiceType_101_48_5_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSVoiceType_101_48_5_GetObjectName(ConcreteObjectFormFactory_BGSVoiceType_101_48_5* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSVoiceType_101_48_5_GetObjectName
 
@@ -432,9 +432,9 @@ class BSStringT
 public:
     void Set(const CharT* string, uint32_t length);   // copies the text; a length of 0 measures it
 
-    CharT* _data;
-    uint16_t _size;
-    uint16_t _capacity;
+    CharT* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 // src: RTTI (BGSVoiceType)
@@ -445,12 +445,12 @@ public:
     bool SetFormEditorID(const char* editorID);   // SetFormEditorID (src: CommonLibF4 TESForms.h, slot 0x3B)
 
     unsigned char unknown008[0x20];
-    BSStringT<char> formEditorID;
+    BSStringT<char> cFormEditorID;
 };
 
 bool BGSVoiceType::SetFormEditorID(const char* apEditorID)
 {
-    formEditorID.Set(apEditorID, 0);
+    cFormEditorID.Set(apEditorID, 0);
     return true;
 }
 }   // namespace ns_BGSVoiceType_SetFormEditorID

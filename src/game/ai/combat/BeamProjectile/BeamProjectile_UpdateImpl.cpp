@@ -96,11 +96,11 @@ class bhkCollisionQueryRequest {
 public:
     bhkCollisionQueryRequest();
     ~bhkCollisionQueryRequest() {}
-    hkVector4f from;
-    hkVector4f to;
+    hkVector4f From;
+    hkVector4f To;
     unsigned char queryOptions[0x18];
-    hkRefPtr<hkReferencedObject> spCollector;
-    unsigned filter;
+    hkRefPtr<hkReferencedObject> spShape;
+    unsigned uiFilter;
 };
 struct bhkCollisionQueryResultHandle {
     unsigned __int64 ullData;

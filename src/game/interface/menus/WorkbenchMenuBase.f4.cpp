@@ -1123,7 +1123,7 @@ public:
     char padding0[0x50];
     WorkbenchCondition condition;
     char padding1[0xa8];
-    ExtraDataList* extraDataList;
+    ExtraDataList* spExtraList;
 };
 
 class BSFixedString {
@@ -1132,15 +1132,15 @@ public:
     BSFixedString(const BSFixedString& arOther);
     ~BSFixedString();
 
-    void* data;
+    void* pData;
 };
 
 class TutorialEvent {
 public:
-    TutorialEvent(const BSFixedString& arName, void* apData) : name(arName), data(apData) {}
+    TutorialEvent(const BSFixedString& arName, void* apData) : EventName(arName), pAssocMsg(apData) {}
 
-    BSFixedString name;
-    void* data;
+    BSFixedString EventName;
+    void* pAssocMsg;
 };
 
 template <class T>
@@ -1182,7 +1182,7 @@ static bool HasWorkbenchKeyword(WorkbenchMenuBase* apMenu, TESForm* apForm)
 {
     TESObjectREFR* ref = apMenu->spWorkbenchRef;
     WorkbenchCondition* cond = &ref->condition;
-    TBO_InstanceData* data = ref->extraDataList->GetInstanceData();
+    TBO_InstanceData* data = ref->spExtraList->GetInstanceData();
     return cond->HasKeyword(apForm, data);
 }
 
@@ -1434,12 +1434,12 @@ enum SCRIPT_OUTPUT
 class TESConditionItem
 {
 public:
-    SCRIPT_OUTPUT GetFunction() const { return static_cast<SCRIPT_OUTPUT>(usFunction + 0x1000); }
+    SCRIPT_OUTPUT GetFunction() const { return static_cast<SCRIPT_OUTPUT>(Data_FunctionData_iFunction + 0x1000); }
 
     TESConditionItem* pNext;    // +0x00
     uint64_t uiUnk08;           // +0x08 (CONDITION_ITEM_DATA)
     uint64_t uiUnk10;           // +0x10
-    uint16_t usFunction;        // +0x18 FUNCTION_DATA::function
+    uint16_t Data_FunctionData_iFunction;        // +0x18 FUNCTION_DATA::function
     void* pParam1;              // +0x20 FUNCTION_DATA::param[0]
 };
 
@@ -1467,8 +1467,8 @@ public:
 class BGSConstructibleObject
 {
 public:
-    uint64_t uiUnk00, uiUnk08, uiUnk10, uiUnk18, uiUnk20, uiUnk28, uiUnk30, uiUnk38, uiUnk40, uiUnk48, uiUnk50;
-    TESCondition conditions;    // +0x58
+    uint64_t uiUnk00, SourceFiles, uiUnk10, uiUnk18, uiUnk20, pPickupSound, pPutdownSound, uiUnk38, uiUnk40, uiUnk48, pRequiredItemA;
+    TESCondition Conditions;    // +0x58
 };
 
 class WorkbenchMenuBase
@@ -1502,7 +1502,7 @@ inline bool KeepSearchingFirstRank(const BGSPerk* apCurrent, const BGSPerk* apFi
 void WorkbenchMenuBase::ModChoiceData::FillPerkRankInfo()
 {
     // Q14: the head read into a local first (written inside the for, the null-recipe jump is threaded past the loop test)
-    TESConditionItem* pHead = pRecipe ? pRecipe->conditions.pHead : 0;
+    TESConditionItem* pHead = pRecipe ? pRecipe->Conditions.pHead : 0;
     for (TESConditionItem* pItem = pHead; pItem; pItem = pItem->pNext)
     {
         if (pItem->GetFunction() == kScriptOutput_HasPerk)

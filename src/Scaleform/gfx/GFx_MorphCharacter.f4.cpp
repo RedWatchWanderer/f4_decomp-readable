@@ -34,7 +34,7 @@ struct StrokeStyleType
 {
     uint8_t unk00[0x18];
     Ptr<StrokeStyleRef> pFill;
-    Ptr<StrokeStyleRef> pImage;
+    Ptr<StrokeStyleRef> pDashes;
 };
 }
 

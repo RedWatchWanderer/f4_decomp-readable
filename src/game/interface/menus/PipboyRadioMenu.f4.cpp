@@ -20,26 +20,26 @@ public:
 
     class ObjectInterface;
 
-    Value() : objectInterface(0), type(0) {}
+    Value() : pObjectInterface(0), Type(0) {}
     ~Value();
 
-    bool IsArray() const { return (type & VTC_TypeMask) == VT_Array; }
-    bool IsDisplayObject() const { return (type & VTC_TypeMask) == VT_DisplayObject; }
-    bool IsManagedValue() const { return (type & VTC_ManagedBit) != 0; }
+    bool IsArray() const { return (Type & VTC_TypeMask) == VT_Array; }
+    bool IsDisplayObject() const { return (Type & VTC_TypeMask) == VT_DisplayObject; }
+    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
 
     bool GetMember(const char* name, Value* member) const;
     bool ClearElements();
 
-    ObjectInterface* objectInterface;
-    uint32_t type;
-    void* data;
+    ObjectInterface* pObjectInterface;
+    uint32_t Type;
+    void* mValue;
 };
 
 class Value::ObjectInterface {
 public:
     virtual ~ObjectInterface();
 
-    void* movieRoot;
+    void* pMovieRoot;
 };
 
 } // namespace GFx
@@ -54,24 +54,24 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value::ObjectInterface* o
 inline Value::~Value()
 {
     if (IsManagedValue()) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
     }
 }
 
 inline bool Value::GetMember(const char* name, Value* member) const
 {
-    return Scaleform_GFx_Value_ObjectInterface_GetMember(objectInterface, data, name, member, IsDisplayObject());
+    return Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, mValue, name, member, IsDisplayObject());
 }
 
 inline bool Value::ClearElements()
 {
-    return Scaleform_GFx_Value_ObjectInterface_RemoveElements(objectInterface, data, 0, -1);
+    return Scaleform_GFx_Value_ObjectInterface_RemoveElements(pObjectInterface, mValue, 0, -1);
 }
 
 // Adds one radio station's entry to the menu's list.
 struct RadioListBuilder {
-    void** movieRoot;
-    Value* list;
+    void** pmovie;
+    Value* radioEntryList;
 };
 
 extern char* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
@@ -101,7 +101,7 @@ void PipboyRadioMenu::UpdateData()
     dataObject->GetMember("RadioList", &radioEntryList);
     if (radioEntryList.IsArray()) {
         radioEntryList.ClearElements();
-        void* pmovie = dataObject->objectInterface->movieRoot;
+        void* pmovie = dataObject->pObjectInterface->pMovieRoot;
         RadioListBuilder builder = {&pmovie, &radioEntryList};
         PipboyRadioData_ForEachRadioStation_lambda_4e03de11(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0xA28, builder);
     }
@@ -113,12 +113,12 @@ namespace ns_PipboyRadioMenu_lambda_4e03de11_operator_call {
 // Builds a Scaleform object (text, frequency, active, enabled) for one Pipboy
 // entry that has a non-empty text and appends it to a Scaleform array.
 
-struct GFxValue;
+struct Scaleform_GFx_Value;
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
-struct FixedText
+struct BSFixedString
 {
-    const char* data;
+    const char* pData;
 };
 
 template <class T>
@@ -129,47 +129,47 @@ struct PrimitiveValue : MemberValue
     T GetValue() const { return value; }
 };
 
-struct MemberEntry
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr
 {
-    const char*  key;
-    MemberValue* value;
-    MemberEntry* next;
+    const char*  Key;
+    MemberValue* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext;
 };
 
 struct PipboyObject
 {
     uint8_t      pad00[0x24];
-    uint32_t     capacity;       // 24
+    uint32_t     MemberMap_uiSize;       // 24
     uint64_t     unk28;
-    MemberEntry* sentinel;       // 30
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTerminator;       // 30
     uint64_t     unk38;
-    MemberEntry* entries;        // 40
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTable;        // 40
 
-    MemberEntry* FindEntry(const char* key, uint32_t hash)
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* FindEntry(const char* key, uint32_t hash)
     {
-        MemberEntry* result = 0;
-        MemberEntry* entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = &MemberMap_pTable[hash & (MemberMap_uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key) {
+                if (entry->Key == key) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != MemberMap_pTerminator);
         }
         return result;
     }
 
-    MemberValue* Find(const FixedText& name)
+    MemberValue* Find(const BSFixedString& name)
     {
         MemberValue* result = 0;
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
-        if (entries) {
-            MemberEntry* entry = FindEntry(name.data, hash);
+        BSCRC32_GenerateCRC_uint64(&hash, name.pData, 0);
+        if (MemberMap_pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = FindEntry(name.pData, hash);
             if (entry)
-                result = entry->value;
+                result = entry->Value;
         }
         return result;
     }
@@ -182,15 +182,15 @@ struct ObjectWithValue28
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
-const char* BSFixedStringCS_QString(const FixedText* text);
-uint32_t BSFixedStringCS_QLength(const FixedText* text);
+const char* BSFixedStringCS_QString(const BSFixedString* text);
+uint32_t BSFixedStringCS_QLength(const BSFixedString* text);
 
-extern FixedText PipboyRadioData_StationNameKeySC;
-extern FixedText PipboyRadioData_StationFrequencyKeySC;
-extern FixedText PipboyRadioData_StationActiveKeySC;
-extern FixedText PipboyRadioData_StationInRangeKeySC;
+extern BSFixedString PipboyRadioData_StationNameKeySC;
+extern BSFixedString PipboyRadioData_StationFrequencyKeySC;
+extern BSFixedString PipboyRadioData_StationActiveKeySC;
+extern BSFixedString PipboyRadioData_StationInRangeKeySC;
 
-struct TextBase_BSFixedStringCS_dtor : FixedText
+struct TextBase_BSFixedStringCS_dtor : BSFixedString
 {
     ~TextBase_BSFixedStringCS_dtor();
 };
@@ -202,21 +202,21 @@ struct TextCopy_BSFixedStringCS_ctor_2 : TextBase_BSFixedStringCS_dtor
 
 struct TextRef_BSFixedStringCS_ctor_3 : TextBase_BSFixedStringCS_dtor
 {
-    TextRef_BSFixedStringCS_ctor_3(const FixedText& source);
+    TextRef_BSFixedStringCS_ctor_3(const BSFixedString& source);
     const char* c_str() const { return BSFixedStringCS_QString(this); }
 };
-void Scaleform_GFx_Movie_CreateObject(void* movie, GFxValue* out, const char* className, const GFxValue* args, uint32_t argCount);
-void Scaleform_GFx_Movie_CreateArray(void* movie, GFxValue* out);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const GFxValue* val, bool isDisplayObject);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
-bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const GFxValue* val);
-ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* object, FixedText* name);
+void Scaleform_GFx_Movie_CreateObject(void* movie, Scaleform_GFx_Value* out, const char* className, const Scaleform_GFx_Value* args, uint32_t argCount);
+void Scaleform_GFx_Movie_CreateArray(void* movie, Scaleform_GFx_Value* out);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const Scaleform_GFx_Value* val, bool isDisplayObject);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Scaleform_GFx_Value* val, void* data);
+bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const Scaleform_GFx_Value* val);
+ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* object, BSFixedString* name);
 uint32_t ReadValue28(const ObjectWithValue28* object);
 
-struct GFxValue
+struct Scaleform_GFx_Value
 {
     void*    pObjectInterface;
-    uint32_t type;
+    uint32_t Type;
     union {
         bool        bValue;
         int32_t     iValue;
@@ -224,52 +224,52 @@ struct GFxValue
         double      nValue;
         const char* pString;
         void*       pData;
-    } value;
-    uint64_t dataAux;            // 18
+    } mValue;
+    uint64_t DataAux;            // 18
 
-    GFxValue() : pObjectInterface(0), type(0) {}
-    GFxValue(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
-    GFxValue(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    GFxValue(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
-    GFxValue(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
-    GFxValue(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    Scaleform_GFx_Value() : pObjectInterface(0), Type(0) {}
+    Scaleform_GFx_Value(bool b) : pObjectInterface(0), Type(2) { mValue.bValue = b; }
+    Scaleform_GFx_Value(int32_t v) : pObjectInterface(0), Type(3) { mValue.iValue = v; }
+    Scaleform_GFx_Value(uint32_t v) : pObjectInterface(0), Type(4) { mValue.uValue = v; }
+    Scaleform_GFx_Value(double v) : pObjectInterface(0), Type(5) { mValue.nValue = v; }
+    Scaleform_GFx_Value(const char* s) : pObjectInterface(0), Type(6) { mValue.pString = s; }
 
-    ~GFxValue()
+    ~Scaleform_GFx_Value()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
             pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    bool IsManagedValue() const { return (type & 0x40) != 0; }
-    bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
+    bool IsManagedValue() const { return (Type & 0x40) != 0; }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0x0a; }
 
-    bool SetMember(const char* name, const GFxValue& val)
+    bool SetMember(const char* name, const Scaleform_GFx_Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.pData, name, &val, IsDisplayObject());
     }
 
-    bool PushBack(const GFxValue& val)
+    bool PushBack(const Scaleform_GFx_Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
+        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, mValue.pData, &val);
     }
 };
 
 struct EntryContext
 {
-    void**    movie;             // 00
-    GFxValue* list;              // 08
+    void**    pmovie;             // 00
+    Scaleform_GFx_Value* radioEntryList;              // 08
 };
 
-inline MemberEntry* FindEntry(PipboyObject* object, const char* key, uint32_t hash)
+inline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* FindEntry(PipboyObject* object, const char* key, uint32_t hash)
 {
-    MemberEntry* entry = &object->entries[hash & (object->capacity - 1)];
-    if (entry && entry->next) {
-        while (entry->key != key) {
-            entry = entry->next;
-            if (!entry || entry == object->sentinel) {
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = &object->MemberMap_pTable[hash & (object->MemberMap_uiSize - 1)];
+    if (entry && entry->pNext) {
+        while (entry->Key != key) {
+            entry = entry->pNext;
+            if (!entry || entry == object->MemberMap_pTerminator) {
                 entry = 0;
                 break;
             }
@@ -281,25 +281,25 @@ inline MemberEntry* FindEntry(PipboyObject* object, const char* key, uint32_t ha
 }
 
 template <class T>
-inline PrimitiveValue<T>* FindMember(PipboyObject* object, const FixedText& name)
+inline PrimitiveValue<T>* FindMember(PipboyObject* object, const BSFixedString& name)
 {
     return (PrimitiveValue<T>*)object->Find(name);
 }
 
-PrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(PipboyObject* object, FixedText* name);
-PrimitiveValue<bool>* PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(PipboyObject* object, FixedText* name);
+PrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(PipboyObject* object, BSFixedString* name);
+PrimitiveValue<bool>* PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(PipboyObject* object, BSFixedString* name);
 
 int PipboyRadioMenu_lambda_4e03de11_operator_call(EntryContext* ctx, PipboyObject* arRadioStation)
 {
     TextRef_BSFixedStringCS_ctor_3 stationName(FindMember<TextCopy_BSFixedStringCS_ctor_2>(arRadioStation, PipboyRadioData_StationNameKeySC)->GetValue());
     if (BSFixedStringCS_QLength(&stationName) != 0) {
-        GFxValue sfRadioStation;
-        Scaleform_GFx_Movie_CreateObject(*ctx->movie, &sfRadioStation, 0, 0, 0);
+        Scaleform_GFx_Value sfRadioStation;
+        Scaleform_GFx_Movie_CreateObject(*ctx->pmovie, &sfRadioStation, 0, 0, 0);
         sfRadioStation.SetMember("text", stationName.c_str());
         sfRadioStation.SetMember("frequency", (double)PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(arRadioStation, &PipboyRadioData_StationFrequencyKeySC)->value);
         sfRadioStation.SetMember("active", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(arRadioStation, &PipboyRadioData_StationActiveKeySC)->value);
         sfRadioStation.SetMember("enabled", PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(arRadioStation, &PipboyRadioData_StationInRangeKeySC)->value);
-        ctx->list->PushBack(sfRadioStation);
+        ctx->radioEntryList->PushBack(sfRadioStation);
     }
     return BSContainer::Continue;
 }
@@ -375,7 +375,7 @@ struct PipboyObject
 struct PipboyArray
 {
     uint8_t        pad00[0x18];
-    PipboyObject** items;        // 18
+    PipboyObject** Elements_pBuffer;        // 18
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
@@ -413,7 +413,7 @@ uint32_t ReadValue28(const PipboyArray* object);
 struct Value
 {
     void*    pObjectInterface;
-    uint32_t type;
+    uint32_t Type;
     union {
         bool        bValue;
         int32_t     iValue;
@@ -421,43 +421,43 @@ struct Value
         double      nValue;
         const char* pString;
         void*       pData;
-    } value;
+    } mValue;
     uint64_t DataAux;            // 18
 
-    Value() : pObjectInterface(0), type(0) {}
-    Value(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
-    Value(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    Value(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
-    Value(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
-    Value(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    Value() : pObjectInterface(0), Type(0) {}
+    Value(bool b) : pObjectInterface(0), Type(2) { mValue.bValue = b; }
+    Value(int32_t v) : pObjectInterface(0), Type(3) { mValue.iValue = v; }
+    Value(uint32_t v) : pObjectInterface(0), Type(4) { mValue.uValue = v; }
+    Value(double v) : pObjectInterface(0), Type(5) { mValue.nValue = v; }
+    Value(const char* s) : pObjectInterface(0), Type(6) { mValue.pString = s; }
 
     ~Value()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
             pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    bool IsManagedValue() const { return (type & 0x40) != 0; }
-    bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
+    bool IsManagedValue() const { return (Type & 0x40) != 0; }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0x0a; }
 
     bool SetMember(const char* name, const Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.pData, name, &val, IsDisplayObject());
     }
 
     bool PushBack(const Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
+        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, mValue.pData, &val);
     }
 };
 
 struct EntryContext
 {
-    void**    movie;             // 00
-    Value* list;              // 08
+    void**    pmovie;             // 00
+    Value* radioEntryList;              // 08
 };
 
 inline MemberEntry* FindEntry(PipboyObject* object, const char* key, uint32_t hash)
@@ -492,16 +492,16 @@ struct PipboyRadioData
 void PipboyRadioData_ForEachRadioStation_lambda_4e03de11(PipboyRadioData* self, EntryContext* arFunc)
 {
     for (uint32_t i = 0; i < ReadValue28(self->rRadioStations); ++i) {
-        PipboyObject* sub = self->rRadioStations->items[i];
+        PipboyObject* sub = self->rRadioStations->Elements_pBuffer[i];
         TextRef_BSFixedStringCS_ctor_3 text(FindMember<TextCopy_BSFixedStringCS_ctor_2>(sub, PipboyRadioData_StationNameKeySC)->GetValue());
         if (BSFixedStringCS_QLength(&text) != 0) {
             Value entry;
-            Scaleform_GFx_Movie_CreateObject(*arFunc->movie, &entry, 0, 0, 0);
+            Scaleform_GFx_Movie_CreateObject(*arFunc->pmovie, &entry, 0, 0, 0);
             entry.SetMember("text", text.c_str());
             entry.SetMember("frequency", (double)FindMember<float>(sub, PipboyRadioData_StationFrequencyKeySC)->value);
             entry.SetMember("active", FindMember<bool>(sub, PipboyRadioData_StationActiveKeySC)->value);
             entry.SetMember("enabled", FindMember<bool>(sub, PipboyRadioData_StationInRangeKeySC)->value);
-            arFunc->list->PushBack(entry);
+            arFunc->radioEntryList->PushBack(entry);
         }
     }
 }

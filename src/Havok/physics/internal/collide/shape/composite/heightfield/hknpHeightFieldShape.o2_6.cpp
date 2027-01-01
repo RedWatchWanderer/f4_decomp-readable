@@ -149,13 +149,13 @@ public:
     }
 
     hkUint64 m_unk30;
-    hkUint64 m_unk38;
+    hkUint64 m_edgeWeldingMap_m_primaryKeyToIndex_m_data;
     hkUint64 m_unk40;
-    hkUint64 m_unk48;
+    hkUint64 m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;
     hkUint64 m_unk50;
     hkUint64 m_unk58;
-    hkVector4 m_aabbMin;
-    hkVector4 m_aabbMax;
+    hkVector4 m_aabb_m_min;
+    hkVector4 m_aabb_m_max;
     hkVector4 m_floatToIntScale;
     hkVector4 m_intToFloatScale;
     int m_intSizeX;
@@ -267,7 +267,7 @@ class hknpCollisionQueryCollector
 public:
     void* m_vtable;
     hkUint64 m_unk08;
-    hkSimdReal m_earlyOutDistance;
+    hkSimdReal m_earlyOutThreshold;
 };
 
 extern "C" void hknpHeightFieldShape_getClosestPoints_1(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query,
@@ -287,7 +287,7 @@ namespace hknpHeightFieldShapeUtils
         int m_level;
         int m_x;
         int m_z;
-        hkReal m_minDistSq;
+        hkReal m_minSquaredDist;
     };
 
     // Puts the vector with the larger x component first.
@@ -356,7 +356,7 @@ namespace hknpHeightFieldShapeUtils
             {
                 const int index = distances[i].getInt16W();
                 QuadTreeWalkerStackElement& e = stack[stackSize++];
-                d.store<1, HK_IO_NATIVE_ALIGNED>(&e.m_minDistSq);
+                d.store<1, HK_IO_NATIVE_ALIGNED>(&e.m_minSquaredDist);
                 e.m_level = level;
                 e.m_x = x * 2 + (((index + 1) >> 1) & 1);
                 e.m_z = z * 2 + ((index >> 1) & 1);
@@ -372,13 +372,13 @@ namespace
     {
         void getQuadInfoAt(int x, int z)
         {
-            m_shape->getQuadInfoAt(x, z, &m_quadHeights, &m_quadShapeTag, &m_quadTriangleFlip);
+            m_obj->getQuadInfoAt(x, z, &m_heights, &m_shapeTag, &m_triangleFlip);
         }
 
-        const hknpHeightFieldShape* m_shape;
-        hkVector4 m_quadHeights;
-        hknpShapeTag m_quadShapeTag;
-        hkBool32 m_quadTriangleFlip;
+        const hknpHeightFieldShape* m_obj;
+        hkVector4 m_heights;
+        hknpShapeTag m_shapeTag;
+        hkBool32 m_triangleFlip;
     };
 
     template <int A, int B>
@@ -397,12 +397,12 @@ namespace
                 const int topLevel = top().m_level;
                 if (topLevel == 0)
                 {
-                    if (top().m_x < m_shape->m_intSizeX && top().m_z < m_shape->m_intSizeZ)
+                    if (top().m_x < m_hfShape->m_intSizeX && top().m_z < m_hfShape->m_intSizeZ)
                     {
-                        m_evaluator.getQuadInfoAt(top().m_x, top().m_z);
-                        m_quadHeights = m_evaluator.m_quadHeights;
-                        m_quadShapeTag = m_evaluator.m_quadShapeTag;
-                        m_quadTriangleFlip = m_evaluator.m_quadTriangleFlip;
+                        m_eval.getQuadInfoAt(top().m_x, top().m_z);
+                        m_cornerLeafHeights = m_eval.m_heights;
+                        m_shapeTag = m_eval.m_shapeTag;
+                        m_triangleFlip = m_eval.m_triangleFlip;
                         m_stackSize--;
                         return m_stack + m_stackSize;
                     }
@@ -410,9 +410,9 @@ namespace
                     continue;
                 }
 
-                hkSimdReal maxDist; maxDist.setMax(hkSimdReal::getConstant<HK_QUADREAL_0>(), collector->m_earlyOutDistance);
+                hkSimdReal maxDist; maxDist.setMax(hkSimdReal::getConstant<HK_QUADREAL_0>(), collector->m_earlyOutThreshold);
                 const hkSimdReal maxDistSq = maxDist * maxDist;
-                hkSimdReal minDistSq; minDistSq.load<1>(&m_stack[m_stackSize - 1].m_minDistSq);
+                hkSimdReal minDistSq; minDistSq.load<1>(&m_stack[m_stackSize - 1].m_minSquaredDist);
                 if (minDistSq > maxDistSq)
                 {
                     m_stackSize--;
@@ -439,19 +439,19 @@ namespace
 
         void calcNextMinMax(int level, int x, int z, hkVector4& minY, hkVector4& maxY)
         {
-            if (level >= m_shape->m_minMaxTreeCoarseness)
+            if (level >= m_hfShape->m_minMaxTreeCoarseness)
             {
-                m_shape->getCoarseMinMax(level, x, z, &minY, &maxY);
+                m_hfShape->getCoarseMinMax(level, x, z, &minY, &maxY);
             }
         }
 
         Element m_stack[48];
         int m_stackSize;
-        const hknpHeightFieldShape* m_shape;
-        hkVector4 m_quadHeights;
-        hknpShapeTag m_quadShapeTag;
-        hkBool32 m_quadTriangleFlip;
-        QuadEvaluator m_evaluator;
+        const hknpHeightFieldShape* m_hfShape;
+        hkVector4 m_cornerLeafHeights;
+        hknpShapeTag m_shapeTag;
+        hkBool32 m_triangleFlip;
+        QuadEvaluator m_eval;
     };
 }
 
@@ -499,12 +499,12 @@ void hknpHeightFieldShape_getClosestPointsToHeightfield<1>(hknpCollisionQueryCon
         {
             hkVector4 v;
             v.setSelect(mask[i], leaf->m_aabb.m_max, leaf->m_aabb.m_min);
-            v.setComponent<1>(quadTreeWalker.m_quadHeights.getComponent(i));
+            v.setComponent<1>(quadTreeWalker.m_cornerLeafHeights.getComponent(i));
             v.mul(intToFloatScale);
             vertices[i] = v;
         }
 
-        const hknpShapeTag queryShapeTag = quadTreeWalker.m_quadShapeTag;
+        const hknpShapeTag queryShapeTag = quadTreeWalker.m_shapeTag;
 
         hknpShapeQueryInfo queryChildShapeInfo(queryShapeInfo);
         queryChildShapeInfo.m_shapeScale.setAll(1.0f);
@@ -517,7 +517,7 @@ void hknpHeightFieldShape_getClosestPointsToHeightfield<1>(hknpCollisionQueryCon
             queryChildShapeInfo.m_shapeIsScaled = 0;
 
             hknpTriangleShape* queryTriangleShape = queryContext->m_queryTriangle;
-            hkVector4 flipVert = quadTreeWalker.m_quadTriangleFlip ? vertices[3] : vertices[2];
+            hkVector4 flipVert = quadTreeWalker.m_triangleFlip ? vertices[3] : vertices[2];
             queryTriangleShape->_setVertices(vertices[0], flipVert, vertices[1]);
             queryTriangleShape->m_convexRadius = targetHeightfieldShape->m_convexRadius;
 
@@ -558,7 +558,7 @@ void hknpHeightFieldShape_getClosestPointsToHeightfield<1>(hknpCollisionQueryCon
                 targetHeightfieldShape->shapeKeyFromCoordinates(leaf->m_x, leaf->m_z, 1), targetHeightfieldShape->m_numShapeKeyBits);
 
             hknpTriangleShape* queryTriangleShape = queryContext->m_queryTriangle;
-            hkVector4 flipVert = quadTreeWalker.m_quadTriangleFlip ? vertices[0] : vertices[1];
+            hkVector4 flipVert = quadTreeWalker.m_triangleFlip ? vertices[0] : vertices[1];
             queryTriangleShape->_setVertices(flipVert, vertices[2], vertices[3]);
             queryTriangleShape->m_convexRadius = targetHeightfieldShape->m_convexRadius;
 

@@ -412,17 +412,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class Key, class Value>
@@ -483,9 +483,9 @@ class AITimer
 {
 public:
     float fStartTime;  // name inferred
-    float fDuration;   // name inferred
+    float fTargetTime;   // name inferred
 
-    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fDuration; }
+    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 };
 
 extern CombatBlackboardKey<AITimer> MagicSummonRestrictionTimerKey;  // the blackboard key of a summon cast timer (guess)
@@ -505,11 +505,11 @@ class CombatState
 public:
     bool CheckTargetEngaged() const;
 
-    uint64_t uiUnknown00;                  // meaning unknown
+    uint64_t UnreachableTargetArray_pBuffer;                  // meaning unknown
     uint64_t uiUnknown08;                  // meaning unknown
     uint64_t uiUnknown10;                  // meaning unknown
     CombatController* pCombatController;   // +0x18
-    bool bUnknown20;                       // +0x20 meaning unknown
+    bool bTargetDetected;                       // +0x20 meaning unknown
 };
 
 class CombatController : public CombatEventSource
@@ -584,10 +584,10 @@ public:
     virtual MagicItem* GetMagic() const;  // reasoned name: returns the form of the BGSObjectInstance at +0x10
 
     uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
+    uint64_t Item_pObject;  // meaning unknown
+    uint64_t Item_spInstanceData;  // meaning unknown
     uint64_t uiUnknown20;  // meaning unknown
-    uint64_t uiUnknown28;  // meaning unknown
+    uint64_t Slot_pEquipSlot;  // meaning unknown
     uint64_t uiUnknown30;  // meaning unknown
     EffectItem* pEffect;   // +0x38
     float fDuration;       // +0x40
@@ -626,11 +626,11 @@ bool CombatMagicCasterSummon::CheckShouldEquip(const CombatController* apCombatC
         && CheckCost(apCombatController, apMagicItem))
     {
         CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(apCombatController->spCachedAttacker, apCombatController->hAttacker));
-        if (!CheckAlreadyCast(spattacker.pPointer, apMagicItem->GetMagic())
-            && CheckTargetValid(apCombatController, spattacker.pPointer, apMagicItem))
+        if (!CheckAlreadyCast(spattacker.pObject, apMagicItem->GetMagic())
+            && CheckTargetValid(apCombatController, spattacker.pObject, apMagicItem))
         {
             if (apMagicItem->fDuration > fCombatMagicDefaultLongDuration.uValue.f)
-                bEquip = apCombatController->pCombatState->bUnknown20;
+                bEquip = apCombatController->pCombatState->bTargetDetected;
             else
                 bEquip = apCombatController->pCombatState->CheckTargetEngaged();
         }
@@ -788,17 +788,17 @@ public:
     {
         if (arProxy.hHandle.uiHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class T, class Allocator>
@@ -861,9 +861,9 @@ class AITimer
 {
 public:
     float fStartTime;  // name inferred
-    float fDuration;   // name inferred
+    float fTargetTime;   // name inferred
 
-    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fDuration; }
+    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 };
 
 extern CombatBlackboardKey<AITimer> MagicSummonRestrictionTimerKey;  // the blackboard key of a summon cast timer (guess)
@@ -883,9 +883,9 @@ class CombatState
 public:
     bool CheckTargetEngaged() const;
 
-    BSTArray<class CombatUnreachableTarget, BSTArrayHeapAllocator> unreachableTargets;
+    BSTArray<class CombatUnreachableTarget, BSTArrayHeapAllocator> UnreachableTargetArray;
     CombatController* pCombatController;   // +0x18
-    bool uiUnknown20; // meaning unknown
+    bool bTargetDetected; // meaning unknown
 };
 
 class CombatController : public CombatEventSource
@@ -933,8 +933,8 @@ class CombatInventoryItemSlot
 {
 public:
     const class BGSEquipSlot* pEquipSlot;
-    unsigned short uiUnknown08; // meaning unknown
-    unsigned short uiUnknown0A; // meaning unknown
+    unsigned short Slot_usUsedSlots; // meaning unknown
+    unsigned short Slot_usRequiredSlots; // meaning unknown
 };
 
 class CombatInventoryItem : public NiRefObject
@@ -983,11 +983,11 @@ bool CombatMagicCasterSummon::CheckStartCast(const CombatController* apCombatCon
     {
         CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(
             apCombatController->spCachedAttacker, apCombatController->hAttacker));
-        if (CheckCost(apCombatController) && !CheckAlreadyCast(spattacker.pPointer, pMagic)
-            && CheckTargetValid(apCombatController, spattacker.pPointer, spMagicItem))
+        if (CheckCost(apCombatController) && !CheckAlreadyCast(spattacker.pObject, pMagic)
+            && CheckTargetValid(apCombatController, spattacker.pObject, spMagicItem))
         {
             if (spMagicItem->fDuration > fCombatMagicDefaultLongDuration.uValue.f)
-                startCast = apCombatController->pCombatState->uiUnknown20;
+                startCast = apCombatController->pCombatState->bTargetDetected;
             else
                 startCast = apCombatController->pCombatState->CheckTargetEngaged();
         }
@@ -1153,17 +1153,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class T, class Allocator>
@@ -1290,11 +1290,11 @@ public:
     virtual void UnknownVirtual98();
 
     uint64_t uiUnknown08;  // meaning unknown
-    uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-    uint32_t uiUnknown20;  // meaning unknown
-    TYPE eType;            // +0x24, the value CombatEquipment::GetItemType returns
-    uint64_t uiUnknown28;  // meaning unknown
+    uint64_t Item_pObject;  // meaning unknown
+    uint64_t Item_spInstanceData;  // meaning unknown
+    uint32_t fScore;  // meaning unknown
+    TYPE Flags;            // +0x24, the value CombatEquipment::GetItemType returns
+    uint64_t Slot_pEquipSlot;  // meaning unknown
     uint64_t uiUnknown30;  // meaning unknown
 };
 
@@ -1377,7 +1377,7 @@ bool CombatMagicCasterInvisibility::CheckShouldEquip(const CombatController* apC
 {
     bool bresult = false;
     CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(apCombatController->spCachedAttacker, apCombatController->hAttacker));
-    if (CheckCost(apCombatController, apMagicItem) && !CheckAlreadyCast(spattacker.pPointer, apMagicItem->GetMagic()))
+    if (CheckCost(apCombatController, apMagicItem) && !CheckAlreadyCast(spattacker.pObject, apMagicItem->GetMagic()))
     {
         if (apCombatController->IsFleeing())
         {
@@ -1389,7 +1389,7 @@ bool CombatMagicCasterInvisibility::CheckShouldEquip(const CombatController* apC
             if (pInventory->fEffectiveDistanceMin > fCombatMagicInvisibilityDistance.uValue.f)
             {
                 CombatInventoryItem* pitem = pInventory->GetItem(CombatInventoryItem::CATEGORY(0), 0);
-                if (pitem && (pitem->eType & 0xF0) == 0x10 && apCombatController->IsTargetReachable(0.0f))
+                if (pitem && (pitem->Flags & 0xF0) == 0x10 && apCombatController->IsTargetReachable(0.0f))
                     bresult = true;
             }
         }
@@ -1682,7 +1682,7 @@ class EffectSetting
 public:
     unsigned char pad00[0xe8];
     BGSExplosion* pExplosion;    // +0xe8 name is a guess
-    unsigned int uiPadF0;
+    unsigned int data_eCastingType;
     unsigned int eDelivery;      // +0xf4 name is a guess
 };
 
@@ -1891,7 +1891,7 @@ public:
     // src: reasoned name (the actor this controller fights for)
     CombatHandlePtr<Actor> GetAttackerPtr() const
     {
-        return CombatHandlePtr<Actor>(pAttacker, hAttacker);
+        return CombatHandlePtr<Actor>(spCachedAttacker, hAttacker);
     }
 
     uint64_t unk0;                      // 0
@@ -1900,7 +1900,7 @@ public:
     uint64_t Map_pTerminator;                     // 18
     uint64_t unk20;                     // 20
     uint64_t Map_pTable;                     // 28
-    uint64_t unk30;                     // 30
+    uint64_t Lock;                     // 30
     uint64_t unk38;                     // 38
     uint64_t pCombatGroup;                     // 40
     uint64_t pCombatState;                     // 48
@@ -1912,7 +1912,7 @@ public:
     uint64_t unk70;                     // 70
     uint64_t unk78;                     // 78
     uint64_t pCurrentCombatStyle;                     // 80
-    uint64_t unk88;                     // 88
+    uint64_t UpdateTimer;                     // 88
     uint64_t unk90;                     // 90
     uint64_t AimControllerArray_pBuffer;                     // 98
     uint64_t unka0;                     // a0
@@ -1942,7 +1942,7 @@ public:
     uint64_t unk160;                    // 160
     uint64_t BehaviorTreeMap_pTable;                    // 168
     uint64_t unk170;                    // 170
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 class CombatInventoryItemMagic;

@@ -254,8 +254,8 @@ public:
     void LoadSoundTagComponent(TESFile* apFile);
 
     uint64_t SourceFiles_pArray;
-    uint32_t formFlags;
-    uint32_t formID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
@@ -277,16 +277,16 @@ public:
     virtual ~BSLensFlareSpriteRenderData();
     virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
     void DecRefCount()
     {
-        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
         if (newRefCount == 0) {
             DeleteThis();
         }
     }
 
-    uint32_t uiRefCount;
+    uint32_t m_uiRefCount;
 };
 
 
@@ -459,9 +459,9 @@ public:
     virtual void InitItemImpl();
 
     uint8_t unknown08[8];
-    uint32_t flags;
+    uint32_t iFormFlags;
 
-    bool IsInitialized() const { return (flags >> 3) & 1; }
+    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
 };
 
 // src: PC_PDB_2019 0x1402efb50

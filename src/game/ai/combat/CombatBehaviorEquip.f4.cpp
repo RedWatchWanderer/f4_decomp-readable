@@ -35,7 +35,7 @@ class TESForm
 public:
 	virtual ~TESForm();
 	uint8_t pad08[0x1a - 0x8];
-	uint8_t ucFormType;
+	uint8_t cFormType;
 	uint8_t pad1b[0x20 - 0x1b];
 };
 
@@ -53,15 +53,15 @@ public:
 	BGSObjectInstance(const BGSObjectInstance& a);
 	~BGSObjectInstance()
 	{
-		TBO_InstanceData* p = pInstanceData;
+		TBO_InstanceData* p = spInstanceData;
 		if (p && !_InterlockedDecrement((long*)&p->uiRefCount))
 			p->Release(1);
 	}
 	BGSObjectInstance& operator=(const BGSObjectInstance& a);
-	bool operator==(const BGSObjectInstance& a) const { return pObject == a.pObject && pInstanceData == a.pInstanceData; }
+	bool operator==(const BGSObjectInstance& a) const { return pObject == a.pObject && spInstanceData == a.spInstanceData; }
 
 	TESForm* pObject;
-	TBO_InstanceData* pInstanceData;
+	TBO_InstanceData* spInstanceData;
 };
 
 class TESObjectWEAP;
@@ -180,19 +180,19 @@ struct ActorPtrOrHandle
 template <class T>
 struct ActorSmartPtr
 {
-	NiPointer<T> spPointer;
-	T* pPointer;
+	NiPointer<T> spObject;
+	T* pObject;
 	ActorSmartPtr(const ActorPtrOrHandle<T>& ar)
 	{
 		if (ar.hHandle)
 		{
-			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spPointer);
-			pPointer = spPointer;
+			BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ar.hHandle, spObject);
+			pObject = spObject;
 		}
 		else
-			pPointer = ar.pPointer;
+			pObject = ar.pPointer;
 	}
-	operator T*() const { return pPointer; }
+	operator T*() const { return pObject; }
 };
 
 struct CombatBehaviorStack
@@ -214,9 +214,9 @@ struct CombatBehaviorStack
 	struct ObjectPtr
 	{
 		CombatBehaviorStack* pStack;
-		uint32_t uiIndex;
+		uint32_t uiPosition;
 
-		template <class T> T* Get() const { return pStack->GetData<T>(uiIndex); }
+		template <class T> T* Get() const { return pStack->GetData<T>(uiPosition); }
 	};
 };
 
@@ -224,7 +224,7 @@ class CombatInventoryItem
 {
 public:
 	uint8_t pad00[0x10];
-	BGSObjectInstance kInstance;
+	BGSObjectInstance Item;
 	uint8_t pad20[0x28 - 0x20];
 	const BGSEquipSlot* pEquipSlot;
 };
@@ -249,18 +249,18 @@ class CombatController
 {
 public:
 	uint8_t pad00[0x50];
-	CombatInventory* pInventory;
+	CombatInventory* pCombatInventory;
 	uint8_t pad58[0x68 - 0x58];
 	BSPointerHandle<Actor> hAttacker;
 	BSPointerHandle<Actor> hTarget;
 	uint8_t pad70[0x178 - 0x70];
-	Actor* pCachedAttacker;
-	Actor* pCachedTarget;
+	Actor* spCachedAttacker;
+	Actor* spCachedTarget;
 
 	ActorPtrOrHandle<Actor> GetAttacker() const
 	{
 		BSPointerHandle<Actor> h(hAttacker);
-		return ActorPtrOrHandle<Actor>(pCachedAttacker, pCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
+		return ActorPtrOrHandle<Actor>(spCachedAttacker, spCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 };
 
@@ -297,8 +297,8 @@ extern const BGSEquipIndex BGSEquipIndex_INVALID;
 class CombatBehaviorEquipContext
 {
 public:
-	unsigned int uiIndex;
-	CombatInventoryItem* pItem;
+	unsigned int uiSlot;
+	CombatInventoryItem* spItem;
 	bool bEquipped;
 };
 
@@ -314,12 +314,12 @@ void CombatBehaviorEquipObject::Enter()
 	bool bresult = false;
 	ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 	CombatBehaviorEquipContext* pContext = CombatBehaviorController_pCurrentThread->GetCurrentObject().Get<CombatBehaviorEquipContext>();
-	if (!spattacker.pPointer->IsAttacking(BGSEquipIndex_INVALID))
+	if (!spattacker.pObject->IsAttacking(BGSEquipIndex_INVALID))
 	{
-		const BGSEquipSlot* pSlot = pContext->pItem->pEquipSlot;
-		BGSObjectInstance currentItem = spattacker.pPointer->pCurrentProcess->GetEquippedItem(pSlot);
-		BGSObjectInstance newItem(pContext->pItem->kInstance);
-		if (newItem.pObject->ucFormType == 0x2b && spattacker.pPointer->GetUnarmedWeapon() == newItem)
+		const BGSEquipSlot* pSlot = pContext->spItem->pEquipSlot;
+		BGSObjectInstance currentItem = spattacker.pObject->pCurrentProcess->GetEquippedItem(pSlot);
+		BGSObjectInstance newItem(pContext->spItem->Item);
+		if (newItem.pObject->cFormType == 0x2b && spattacker.pObject->GetUnarmedWeapon() == newItem)
 		{
 			BGSObjectInstance kEmpty(0, 0);
 			newItem = kEmpty;
@@ -330,22 +330,22 @@ void CombatBehaviorEquipObject::Enter()
 		}
 		else if (newItem.pObject)
 		{
-			CombatInventory* pInventory = CombatBehaviorController_pCurrentThread->pTree->pController->pInventory;
+			CombatInventory* pInventory = CombatBehaviorController_pCurrentThread->pTree->pController->pCombatInventory;
 			if (!pInventory->IsItemEquipped(newItem) || pInventory->kItemMap.GetCount(newItem) > 1)
 			{
-				unsigned int uistackID = spattacker.pPointer->GetInventoryItemStack(newItem);
+				unsigned int uistackID = spattacker.pObject->GetInventoryItemStack(newItem);
 				BGSObjectInstance kInstance(newItem.pObject, 0);
-				bresult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(spattacker.pPointer, kInstance, uistackID, 1, pSlot, true, false, true, false, false);
+				bresult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(spattacker.pObject, kInstance, uistackID, 1, pSlot, true, false, true, false, false);
 			}
 		}
 		else
 		{
-			bresult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipSlot(spattacker.pPointer, pSlot, true, false);
+			bresult = BSTSingletonSDMBase_pinstanceS_ActorEquipManager->UnequipSlot(spattacker.pObject, pSlot, true, false);
 		}
 	}
 	if (bresult)
 	{
-		CombatBehaviorController_pCurrentThread->pTree->pController->pInventory->Equip(pContext->uiIndex, pContext->pItem);
+		CombatBehaviorController_pCurrentThread->pTree->pController->pCombatInventory->Equip(pContext->uiSlot, pContext->spItem);
 		pContext->bEquipped = true;
 	}
 	else
@@ -746,19 +746,19 @@ class CombatHandlePtr {
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy) {
         if (arProxy.hHandle.m_uiHandle) {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
-            pPtr = spPtr;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         } else {
-            pPtr = arProxy.pPtr;
+            pObject = arProxy.pPtr;
         }
     }
 
-    operator T*() const { return pPtr; }
-    T* operator->() const { return pPtr; }
-    T& operator*() const { return *pPtr; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
+    T& operator*() const { return *pObject; }
 
-    NiPointer<T> spPtr;
-    T* pPtr;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 
@@ -778,51 +778,51 @@ public:
     void* pUnknown000;
     void* pUnknown008;
     void* pUnknown010;
-    void* pUnknown018;
+    void* Map_pTerminator;
     void* pUnknown020;
-    void* pUnknown028;
+    void* Map_pTable;
     void* pUnknown030;
     void* pUnknown038;
-    CombatGroup* pUnknown040;
+    CombatGroup* pCombatGroup;
     CombatState* pCombatState;                // +0x048
-    CombatInventory* pUnknown050;
-    CombatBlackboard* pUnknown058;
-    void* pUnknown060;
+    CombatInventory* pCombatInventory;
+    CombatBlackboard* pCombatBlackboard;
+    void* pBehaviorController;
     BSPointerHandle<Actor> hAttacker;         // +0x068
     BSPointerHandle<Actor> hTarget;           // +0x06c
     void* pUnknown070;
     void* pUnknown078;
-    TESCombatStyle* pUnknown080;
+    TESCombatStyle* pCurrentCombatStyle;
     void* pUnknown088;
     void* pUnknown090;
-    void* pUnknown098;
+    void* AimControllerArray_pBuffer;
     void* pUnknown0A0;
     void* pUnknown0A8;
-    CombatAimController* pUnknown0B0;
-    CombatAimController* pUnknown0B8;
-    void* pUnknown0C0;
+    CombatAimController* pActiveAimController;
+    CombatAimController* pCurrentAimController;
+    void* ViewControllerArray_pBuffer;
     void* pUnknown0C8;
     void* pUnknown0D0;
-    CombatViewController* pUnknown0D8;
-    void* pUnknown0E0;
+    CombatViewController* pActiveViewController;
+    void* CombatAreaArray_pBuffer;
     void* pUnknown0E8;
     void* pUnknown0F0;
-    CombatArea* pUnknown0F8;
-    void* pUnknown100;
+    CombatArea* pActiveCombatArea;
+    void* TargetSelectorArray_pBuffer;
     void* pUnknown108;
     void* pUnknown110;
-    CombatTargetSelector* pUnknown118;
-    CombatTargetSelector* pUnknown120;
-    void* pUnknown128;
+    CombatTargetSelector* spDefaultTargetSelector;
+    CombatTargetSelector* pActiveTargetSelector;
+    void* CombatObjectArray_pBuffer;
     void* pUnknown130;
     void* pUnknown138;
     void* pUnknown140;
     void* pUnknown148;
     void* pUnknown150;
-    void* pUnknown158;
+    void* BehaviorTreeMap_pTerminator;
     void* pUnknown160;
-    void* pUnknown168;
-    uint32_t uiCachedHandleCount;             // +0x170
+    void* BehaviorTreeMap_pTable;
+    uint32_t uiCacheCount;             // +0x170
     NiPointer<Actor> spCachedAttacker;        // +0x178
     NiPointer<Actor> spCachedTarget;          // +0x180
 };
@@ -839,16 +839,16 @@ public:
     void* pUnknown00;
     void* pUnknown08;
     void* pUnknown10;
-    void* pUnknown18;
+    void* ResourceMap_pTerminator;
     void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
+    void* ResourceMap_pTable;
+    void* ThreadArray_pBuffer;
     void* pUnknown38;
     void* pUnknown40;
-    void* pUnknown48;
+    void* CurrentThreadStack_pBuffer;
     void* pUnknown50;
     void* pUnknown58;
-    CombatBehaviorThread* pUnknown60;
+    CombatBehaviorThread* pDefaultThread;
     CombatController* pCombatController;      // +0x68
 };
 
@@ -857,7 +857,7 @@ class CombatBehaviorThread {
 public:
     void Ascend();
 
-    void* pUnknown000;
+    void* Stack_pBuffer;
     void* pUnknown008;
     void* pUnknown010;
     void* pUnknown018;
@@ -894,14 +894,14 @@ public:
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
-    CombatBehaviorThread* pUnknown128;
+    CombatBehaviorThread* ContextPtr_pThread;
     void* pUnknown130;
-    CombatBehaviorTreeNode* pUnknown138;
-    CombatBehaviorTreeNode* pUnknown140;
+    CombatBehaviorTreeNode* pCurrentNode;
+    CombatBehaviorTreeNode* pPreviousNode;
     void* pUnknown148;
     void* pUnknown150;
     CombatBehaviorController* pController;    // +0x158
-    CombatBehaviorThread* pParent;            // +0x160
+    CombatBehaviorThread* pParentThread;            // +0x160
 };
 
 inline CombatController* CombatBehaviorController::GetCurrentCombatController()
@@ -1047,16 +1047,16 @@ struct ActorSource {
   ActorSource(Actor *ptr, ActorHandle h) throw()
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  ~ActorRef() throw() {}
-  explicit ActorRef(const ActorSource &source) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  ~CombatHandlePtr_Actor() throw() {}
+  explicit CombatHandlePtr_Actor(const ActorSource &source) throw() {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -1066,7 +1066,7 @@ class SpellItem;
 class TBO_InstanceData {
 public:
   virtual void DeleteThis(unsigned int auiFlags) throw();
-  long refCount;
+  long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -1075,7 +1075,7 @@ public:
   BGSObjectInstance(const BGSObjectInstance &) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *p = spInstanceData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       p->DeleteThis(1);
   }
 };
@@ -1138,7 +1138,7 @@ struct ObjectPtr {
 };
 struct CombatBehaviorThread {
   char stack[0x128];
-  ObjectPtr current;
+  ObjectPtr ContextPtr;
   char pad[0x158 - 0x128 - sizeof(ObjectPtr)];
   CombatBehaviorController *pController;
 };
@@ -1149,7 +1149,7 @@ static inline CombatController *CurrentController() throw() {
 template <class T> class CombatBehaviorContext {
 public:
   static T *GetContext() throw() {
-    ObjectPtr current = CombatBehaviorController_pCurrentThread->current;
+    ObjectPtr current = CombatBehaviorController_pCurrentThread->ContextPtr;
     BehaviorFrames *frames = current.pThread;
     BehaviorFrame *entries =
         (frames->capacity & 0x80000000u) ? frames->local : frames->heap;
@@ -1183,15 +1183,15 @@ public:
 
 // src: PC_PDB_2019 0x1411067d0
 void CombatBehaviorEquipSpell::Enter() {
-  ActorRef spattacker(CurrentController()->Attacker());
+  CombatHandlePtr_Actor spattacker(CurrentController()->Attacker());
   CombatBehaviorEquipContext *context = CombatBehaviorEquipContext::GetContext();
-  TESForm *pEquipped = spattacker.actor->pCurrentProcess->GetEquippedItem(context->GetItem()->GetEquipSlot()).pObject;
+  TESForm *pEquipped = spattacker.pObject->pCurrentProcess->GetEquippedItem(context->GetItem()->GetEquipSlot()).pObject;
   TESForm *pSpell = context->GetItem()->GetInstance().pObject;
   if (pEquipped != pSpell)
-    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(spattacker.actor, (SpellItem *)pSpell,
-                              Actor_GetMagicCastingSource_BGSEquipSlot(spattacker.actor, context->GetItem()->GetEquipSlot()));
+    BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipSpell(spattacker.pObject, (SpellItem *)pSpell,
+                              Actor_GetMagicCastingSource_BGSEquipSlot(spattacker.pObject, context->GetItem()->GetEquipSlot()));
   CurrentController()->pCombatInventory->Equip(context->uiSlot, context->GetItem());
   context->bEquipped = true;
-  spattacker.actor->DrawWeaponMagicHands(true);
+  spattacker.pObject->DrawWeaponMagicHands(true);
 }
 }   // namespace ns_CombatBehaviorEquipSpell_Enter

@@ -207,8 +207,8 @@ struct AddedSpellArray : BSTSmallArray<SpellItem *, 1> {
 class TESRace {
 public:
   char pad[0x1a0];
-  unsigned flags;
-  bool Flies() const { return ((flags >> 7) & 1) != 0; }
+  unsigned Data_iFlags;
+  bool Flies() const { return ((Data_iFlags >> 7) & 1) != 0; }
 };
 class TESNPC {
 public:
@@ -218,7 +218,7 @@ public:
 class BGSEncounterZone {
 public:
   char pad[0x38];
-  unsigned detachTime;
+  unsigned GameData_iDetachTime;
 };
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedPointer;
 class MovementControllerNPC {
@@ -418,7 +418,7 @@ public:
     } else {
       BGSEncounterZone *zone = TESObjectREFR_GetEncounterZone(this);
       if (zone)
-        t = zone->detachTime;
+        t = zone->GameData_iDetachTime;
     }
     return t;
   }

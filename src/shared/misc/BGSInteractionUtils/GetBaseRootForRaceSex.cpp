@@ -42,7 +42,7 @@ struct BGSBehaviorGraphModel
 struct TESRace
 {
     uint8_t pad_0000[0x1d8];         // +0x0
-    uint32_t flags;                 // +0x1d8
+    uint32_t Data_uiFlags2;                 // +0x1d8
     uint8_t pad_01dc[0x2e8 - 0x1dc]; // +0x1dc
     BGSBehaviorGraphModel m0;       // +0x2e8
     uint8_t pad_02f0[0x318 - 0x2f0]; // +0x2f0
@@ -77,7 +77,7 @@ bool TESNPC_GetRootBehaviorGraphName_TESRace(const TESRace&, SEX, BSFixedString&
 bool GetBaseRootForRaceSex(const TESRace& arRace, SEX aeSex, BSScrapRootArray& arRootA)
 {
     bool result = false;
-    bool useFemale = ((arRace.flags >> 9) & 1) == 0;
+    bool useFemale = ((arRace.Data_uiFlags2 >> 9) & 1) == 0;
 
     int count = (useFemale && aeSex == kSexNone) ? 2 : 1;
     uint32_t required = arRootA.size + count;

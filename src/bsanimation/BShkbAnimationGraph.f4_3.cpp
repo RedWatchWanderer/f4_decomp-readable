@@ -31,9 +31,9 @@ class hkbAnimationBindingSet;
 class hkbSymbolIdMap : public hkReferencedObject
 {
 public:
-    uint64_t unknown010;
+    uint64_t m_internalToExternalMap_m_data;
     uint64_t unknown018;
-    uint64_t unknown020;
+    uint64_t m_externalToInternalMap_m_map_m_elem;
     uint64_t unknown028;
     uint64_t unknown030;
     uint64_t unknown038;
@@ -48,7 +48,7 @@ class hkLocalFrame : public hkReferencedObject
 };
 struct SubgraphIdentifier
 {
-    unsigned __int64 uiHolderID;
+    unsigned __int64 ulIdentifier;
 };
 
 namespace BShkbHkxDB
@@ -195,9 +195,9 @@ namespace BSResource
     public:
         uint64_t unknown000;
         uint64_t unknown008;
-        uint64_t unknown010;
-        uint64_t unknown018;
-        hkxDBData* value;
+        uint64_t pStream;
+        uint64_t pNext;
+        hkxDBData* Data;
     };
 
     template <class DBTraits, class DB>
@@ -266,14 +266,14 @@ namespace BShkbHkxDB
         class ArgsType
         {
         public:
-            ArgsType(bool* apLoadedToken, const BSFixedString& aTypeName) : pLoadedToken(apLoadedToken), typeName(aTypeName)
+            ArgsType(bool* apLoadedToken, const BSFixedString& aTypeName) : pLoadedToken(apLoadedToken), DBDataType(aTypeName)
             {
                 if (pLoadedToken)
                     *pLoadedToken = false;
             }
 
             bool* pLoadedToken;
-            BSFixedString typeName;
+            BSFixedString DBDataType;
         };
     };
 }
@@ -313,7 +313,7 @@ class BSTSmartPointer
 public:
     const BSTSmartPointer& operator=(PointerTargetType* apObject);
 
-    PointerTargetType* pData;
+    PointerTargetType* pPtr;
 };
 struct BSTSmartPointerHavokRefCount
 {
@@ -386,26 +386,26 @@ class BSTObjectArena : public ArenaStoragePolicy
 public:
     BSTObjectArena()
     {
-        unknown020 = 0;
-        unknown028 = 0;
-        unknown008 = 0;
-        unknown018 = 0;
-        unknown030 = 0;
-        unknown038 = 0;
-        unknown010 = &unknown008;
+        pAvail = 0;
+        pCurrAddPos = 0;
+        pHead = 0;
+        pCurr = 0;
+        pCurrHeadPos = 0;
+        Size = 0;
+        ppTail = &pHead;
     }
     ~BSTObjectArena();
 
     template <class ArrayAllocator>
     bool CopyTo(BSTArray<ArenaElementType, ArrayAllocator>& aArray) const;
 
-    void* unknown008;
-    void* unknown010;
-    void* unknown018;
-    void* unknown020;
-    void* unknown028;
-    void* unknown030;
-    unsigned int unknown038;
+    void* pHead;
+    void* ppTail;
+    void* pCurr;
+    void* pAvail;
+    void* pCurrAddPos;
+    void* pCurrHeadPos;
+    unsigned int Size;
     unsigned int unknown03c;
 };
 
@@ -424,7 +424,7 @@ public:
 template <class MapValueType, class MapStoragePolicy>
 class hkStringMap
 {
-    uint64_t unknown000;
+    uint64_t m_map_m_elem;
     uint64_t unknown008;
     uint64_t unknown010;
 };
@@ -434,15 +434,15 @@ class hkbSymbolLinker
 {
 public:
     hkbSymbolLinker()
-        : unknown000(0), unknown008(0), unknown00c(0x80000000), hashMap(hkStringMapOperations())
+        : m_idToNameMap_m_data(0), m_idToNameMap_m_size(0), m_idToNameMap_m_capacityAndFlags(0x80000000), m_nameToIdMap(hkStringMapOperations())
     {
     }
     ~hkbSymbolLinker();
 
-    hkStringPtr* unknown000;
-    unsigned int unknown008;
-    unsigned int unknown00c;
-    hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> hashMap;
+    hkStringPtr* m_idToNameMap_m_data;
+    unsigned int m_idToNameMap_m_size;
+    unsigned int m_idToNameMap_m_capacityAndFlags;
+    hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_nameToIdMap;
 };
 
 class hkbProjectData : public hkReferencedObject
@@ -729,30 +729,30 @@ public:
     void setAnimationBindingSet(hkbAnimationBindingSet* apBindingSet);
     void setBehavior(hkbBehaviorGraph* apBehavior);
 
-    uint64_t unknown010;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unknown018;
-    uint64_t unknown020;
+    uint64_t m_userData;
     uint64_t unknown028;
-    uint64_t unknown030;
-    uint64_t unknown038;
-    uint64_t unknown040;
+    uint64_t m_generatorOutput;
+    uint64_t m_name;
+    uint64_t m_ragdollDriver;
     hkRefPtr<hkbRagdollInterface> m_ragdollInterface;
-    uint64_t unknown050;
-    uint64_t unknown058;
-    uint64_t unknown060;
-    uint64_t unknown068;
-    uint64_t unknown070;
+    uint64_t m_characterControllerDriver;
+    uint64_t m_footIkDriver;
+    uint64_t m_handIkDriver;
+    uint64_t m_dockingDriver;
+    uint64_t m_aiControlDriver;
     hkRefPtr<hkbCharacterSetup> m_setup;
     hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
     hkRefPtr<hkbProjectData> m_projectData;
     hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;
-    uint64_t unknown098;
-    uint64_t unknown0a0;
-    uint64_t unknown0a8;
+    uint64_t m_spatialQueryInterface;
+    uint64_t m_world;
+    uint64_t m_boneAttachments_m_data;
     uint64_t unknown0b0;
-    uint64_t unknown0b8;
-    uint64_t unknown0c0;
-    uint64_t unknown0c8;
+    uint64_t m_eventQueue;
+    uint64_t m_characterLuaState;
+    uint64_t m_assetManager;
     uint64_t unknown0d0;
 };
 
@@ -816,40 +816,40 @@ public:
         const hkArray<hkStringPtr, hkContainerHeapAllocator>& aAttributeNames);
 
     uint64_t unknown088;
-    uint64_t unknown090;
+    uint64_t m_uniqueIdPool_m_data;
     uint64_t unknown098;
-    uint64_t unknown0a0;
-    uint64_t unknown0a8;
+    uint64_t m_idToStateMachineTemplateMap;
+    uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unknown0b0;
-    uint64_t unknown0b8;
-    uint64_t unknown0c0;
-    uint64_t unknown0c8;
-    uint64_t unknown0d0;
-    uint64_t unknown0d8;
-    uint64_t unknown0e0;
+    uint64_t m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator;
+    uint64_t m_data;
+    uint64_t m_template;
+    uint64_t m_rootGeneratorClone;
+    uint64_t m_activeNodes;
     hkRefPtr<BShkbGlobalTransitionData> m_globalTransitionData;
-    uint64_t unknown0f0;
-    uint64_t unknown0f8;
-    uint64_t unknown100;
-    uint64_t unknown108;
-    uint64_t unknown110;
-    uint64_t unknown118;
-    uint64_t unknown120;
-    uint64_t unknown128;
+    uint64_t m_eventIdMap;
+    uint64_t m_attributeIdMap;
+    uint64_t m_variableIdMap;
+    uint64_t m_characterPropertyIdMap;
+    uint64_t m_variableValueSet;
+    uint64_t m_nodeTemplateToCloneMap;
+    uint64_t m_stateListenerTemplateToCloneMap;
+    uint64_t m_recentlyCreatedClones_m_data;
     uint64_t unknown130;
-    uint64_t unknown138;
+    uint64_t m_nodePartitionInfo;
     uint64_t unknown140;
-    uint64_t unknown148;
+    uint64_t m_intermediateOutputSizes_m_data;
     uint64_t unknown150;
-    uint64_t unknown158;
+    uint64_t m_jobs_m_data;
     uint64_t unknown160;
-    uint64_t unknown168;
+    uint64_t m_allPartitionMemory_m_data;
     uint64_t unknown170;
-    uint64_t unknown178;
+    uint64_t m_internalToRootVariableIdMap_m_data;
     uint64_t unknown180;
-    uint64_t unknown188;
+    uint64_t m_internalToCharacterCharacterPropertyIdMap_m_data;
     uint64_t unknown190;
-    uint64_t unknown198;
+    uint64_t m_internalToRootAttributeIdMap_m_data;
     uint64_t unknown1a0;
     uint64_t unknown1a8;
 };
@@ -908,10 +908,10 @@ namespace BShkbHkxDB
         bool BeginInit(InitData& aInitData);
         void EndInit();
 
-        uint64_t unknown010;
+        uint64_t m_loadedData_m_data;
         uint64_t unknown018;
         uint64_t unknown020;
-        uint64_t unknown028;
+        uint64_t pContainer;
         BSTHashMap<unsigned short, hkbStateMachine*, BSTDefaultScatterTable> StateMachineTemplateMap;
         BSTArray<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData*, BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>, BSResource::EntryDB<DBTraits> >, BSTArrayHeapAllocator> HandleA;
         BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> mNameToVariableID;
@@ -1063,13 +1063,13 @@ private:
     uint64_t unknown1b8;
     uint64_t unknown1c0;
     hkbCharacter CharacterInstance;
-    uint64_t unknown2a0;
+    uint64_t BoneMappingA_pBuffer;
     uint64_t unknown2a8;
     uint64_t unknown2b0;
-    uint64_t unknown2b8;
+    uint64_t NonTransControllerA_pBuffer;
     uint64_t unknown2c0;
     uint64_t unknown2c8;
-    uint64_t unknown2d0;
+    uint64_t BoneLODA_pBuffer;
     uint64_t unknown2d8;
     uint64_t unknown2e0;
     uint64_t unknown2e8;
@@ -1085,20 +1085,20 @@ private:
     uint64_t unknown338;
     uint64_t unknown340;
     uint64_t unknown348;
-    uint64_t unknown350;
+    uint64_t fInterpolationTimeOffsetA;
     BSSpinLock SwapDataLock;
     BSFixedString ProjectName;
     BShkbHkxDB::AnimationHandle ProjectHandle;
     BShkbHkxDB::ProjectDBData* pProjectDBData;
     hkRefPtr<hkbBehaviorGraph> sphkbBehaviorGraph;
-    uint64_t unknown380;
-    uint64_t unknown388;
-    uint64_t unknown390;
-    uint64_t unknown398;
+    uint64_t uiHolderID;
+    uint64_t spSkeletonRoot;
+    uint64_t pOutput;
+    uint64_t pLastOutput;
     BShkbAnimationGraphSwapData* pSwapData;
     uint64_t unknown3a8;
     uint64_t unknown3b0;
-    uint64_t unknown3b8;
+    uint64_t pPhysicsWorld;
     uint64_t unknown3c0;
     uint64_t unknown3c8;
 };
@@ -1122,7 +1122,7 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
             ProjectName,
             uniqueGraphA))
     {
-    pProjectDBData = static_cast<BSAnimationDBData*>(ProjectHandle.pEntry->value)->QProjectData();
+    pProjectDBData = static_cast<BSAnimationDBData*>(ProjectHandle.pEntry->Data)->QProjectData();
 
     bool bUseProjectData = true; // Q14: set before BeginInit, cleared once the cloned graph is linked
     if (pProjectDBData->BeginInit(initData))
@@ -1156,7 +1156,7 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
                     *initData.pMNameToVariableID,
                     ProjectName);
                 pBehaviorGraph->initializeMirroredEventMapping(
-                    *reinterpret_cast<const hkStringMap<int, hkContainerHeapAllocator>*>(&hkbeventSymbolLinker.hashMap),
+                    *reinterpret_cast<const hkStringMap<int, hkContainerHeapAllocator>*>(&hkbeventSymbolLinker.m_nameToIdMap),
                     CharacterInstance.m_setup.val()->m_data.val()->pEventData->eventNames,
                     CharacterInstance.m_setup.val()->m_data.val()->pEventData->attributeNames);
 
@@ -1258,7 +1258,7 @@ bool BShkbAnimationGraph::InitImpl(const char* apHavokProjectDataFilename)
                 FormatFixedString260(
                     reinterpret_cast<FixedStringBuffer260*>(&identifierFilename),
                     "%llu.txt",
-                    initData.pIdentifier->uiHolderID);
+                    initData.pIdentifier->ulIdentifier);
                 bool bloadedToken = false;
                 BShkbHkxDB::AnimationHandle handle;
                 FilePathUtilities::Join(

@@ -467,9 +467,9 @@ template<class TTreeKey, class TTreeValue, class TTreeEntry, class TTreeAllocato
 public:
     struct Node
     {
-        unsigned int keys[8];
-        Node* children[9];
-        uint32_t count;
+        unsigned int Entries[8];
+        Node* pNodes[9];
+        uint32_t uiUsedEntries;
         unsigned int unknown06c[5];
     };
     ~BSTBTreePolicy();
@@ -479,27 +479,27 @@ public:
         Node* node = pRoot;
         while (node)
         {
-            unsigned int count = node->count;
+            unsigned int count = node->uiUsedEntries;
             unsigned int low = 0;
             unsigned int high = count;
             while (low < high)
             {
                 unsigned int mid = (low + high) / 2;
-                if (value.id <= node->keys[mid])
+                if (value.id <= node->Entries[mid])
                     high = mid;
                 else
                     low = mid + 1;
             }
-            if (high < count && node->keys[high] == value.id)
+            if (high < count && node->Entries[high] == value.id)
                 return true;
-            node = node->children[high];
+            node = node->pNodes[high];
         }
         return false;
     }
-    unsigned int unknown008;
-    unsigned int unknown00c;
+    unsigned int Map_uiActiveEntry;
+    unsigned int Map_uiAllocatedSize;
     Node* pRoot;
-    void* unknown018;
+    void* Map_pAvailNodes;
 };
 
 template<class TScrapValue> class BSTScrapSet
@@ -513,13 +513,13 @@ public:
     typedef BSTBTreePolicy<TScrapValue, TScrapValue, Entry, BSTObjectArenaScrapAlloc, 128, 0> Policy;
     BSTScrapSet()
     {
-        policy.unknown008 = 0;
-        policy.unknown00c = 8;
+        policy.Map_uiActiveEntry = 0;
+        policy.Map_uiAllocatedSize = 8;
         policy.pRoot = 0;
-        policy.unknown018 = 0;
+        policy.Map_pAvailNodes = 0;
         typename Policy::Node* node = static_cast<typename Policy::Node*>(policy.Allocate(0x80));
-        node->count = 0;
-        node->children[0] = 0;
+        node->uiUsedEntries = 0;
+        node->pNodes[0] = 0;
         policy.pRoot = node;
     }
     bool Contains(TScrapValue value) const { return policy.QContains(value); }
@@ -536,7 +536,7 @@ class bhkWorld
 {
 public:
     unsigned char unknown000[0x60];
-    hknpBSWorld* pWorld;
+    hknpBSWorld* spWorldNP;
 };
 
 class bhkNPCollisionObject
@@ -544,7 +544,7 @@ class bhkNPCollisionObject
 public:
     static bhkNPCollisionObject* Getbhk(const hknpBSWorld* pWorld, const hknpBodyId& bodyId);
     unsigned char unknown000[0x10];
-    NiAVObject* pObject;
+    NiAVObject* m_pkSceneObject;
 };
 
 namespace TESHavokUtilities
@@ -627,7 +627,7 @@ public:
     {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > hRef;
         unsigned int uiFlags;
-        float fDistanceSquared;
+        float fHitFromExplosionSqrLen;
         bool IsBit1() const { return (uiFlags >> 1) & 1; }
         bool IsProcessed() const { return (uiFlags >> 2) & 1; }
     };
@@ -676,9 +676,9 @@ void Explosion::ProcessTargets()
         if (sptargetRef && !sptargetRef->IsBit23() && !sptargetRef->IsBit11())
         {
             float fDistance;
-            if (pTarget->fDistanceSquared != 3.402823466e+38f)
+            if (pTarget->fHitFromExplosionSqrLen != 3.402823466e+38f)
             {
-                fDistance = sqrtf(pTarget->fDistanceSquared);
+                fDistance = sqrtf(pTarget->fHitFromExplosionSqrLen);
             }
             else
             {
@@ -791,7 +791,7 @@ void Explosion::ProcessTargets()
                         bhkWorld* pbhkPhysicsWorld = pParentCell->GetHavokWorld();
                         if (pbhkPhysicsWorld)
                         {
-                            hknpBSWorld* pWorld = pbhkPhysicsWorld->pWorld;
+                            hknpBSWorld* pWorld = pbhkPhysicsWorld->spWorldNP;
                             if (pWorld)
                             {
                                 for (int i = 0; i < Collector.getNumHits(); ++i)
@@ -801,9 +801,9 @@ void Explosion::ProcessTargets()
                                     {
                                         bhkNPCollisionObject* pCollisionObject = bhkNPCollisionObject::Getbhk(pWorld, pHit->GetBodyId());
                                         TESObjectREFR* pcollectorRefr = TESHavokUtilities::FindBodyIdRef(*pWorld, pHit->GetBodyId());
-                                        if (pCollisionObject && pCollisionObject->pObject && pcollectorRefr == sptargetRef)
+                                        if (pCollisionObject && pCollisionObject->m_pkSceneObject && pcollectorRefr == sptargetRef)
                                         {
-                                            pBreakable->DamageBodyHealth(fDamage, *sptargetRef, *pCollisionObject->pObject);
+                                            pBreakable->DamageBodyHealth(fDamage, *sptargetRef, *pCollisionObject->m_pkSceneObject);
                                             bodyDamageAppliedSet.Insert(pHit->GetBodyId());
                                         }
                                     }

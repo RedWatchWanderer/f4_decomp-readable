@@ -40,12 +40,12 @@ public:
 struct OperationRecord
 {
     unsigned char unused000[0xa8];
-    BSTArray<Obstacle*, BSTArrayHeapAllocator> obstacles;
+    BSTArray<Obstacle*, BSTArrayHeapAllocator> spUndercutObstaclesA;
 
     float QMaxF() const
     {
         float fValue = -FLT_MAX;
-        for (Obstacle* pObstacle : obstacles) {
+        for (Obstacle* pObstacle : spUndercutObstaclesA) {
             if (pObstacle->unk0F8 > fValue)
                 fValue = pObstacle->unk0F8;
         }
@@ -55,7 +55,7 @@ struct OperationRecord
     float QMinG() const
     {
         float fValue = FLT_MAX;
-        for (Obstacle* pObstacle : obstacles) {
+        for (Obstacle* pObstacle : spUndercutObstaclesA) {
             if (!(pObstacle->unk0E8 >= fValue))
                 fValue = pObstacle->unk0E8;
         }
@@ -66,7 +66,7 @@ struct OperationRecord
 // One navmesh waiting to be injected into the navigation mesh
 struct NavmeshInjection
 {
-    const OperationRecord* record;
+    const OperationRecord* pParentRecord;
 
     static int CompareScores(const NavmeshInjection& arInjectionA, const NavmeshInjection& arInjectionB);
 };
@@ -74,11 +74,11 @@ struct NavmeshInjection
 // src: PC_PDB_2019 0x1424e0690
 int NavmeshInjection::CompareScores(const NavmeshInjection& arInjectionA, const NavmeshInjection& arInjectionB)
 {
-    const float fMaxA = arInjectionA.record->QMaxF();
-    const float fMaxB = arInjectionB.record->QMaxF();
+    const float fMaxA = arInjectionA.pParentRecord->QMaxF();
+    const float fMaxB = arInjectionB.pParentRecord->QMaxF();
     if (fabsf(fMaxA - fMaxB) > 1.0f)
         return fMaxA > fMaxB ? 1 : -1;
-    const float fMinA = arInjectionA.record->QMinG();
-    const float fMinB = arInjectionB.record->QMinG();
+    const float fMinA = arInjectionA.pParentRecord->QMinG();
+    const float fMinB = arInjectionB.pParentRecord->QMinG();
     return fMinA > fMinB ? 1 : -1;
 }

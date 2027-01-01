@@ -366,7 +366,7 @@ struct BSNavmeshTriangle
 {
     unsigned short Vertices[3];   // 0x00
     unsigned short Triangles[3];  // 0x06
-    unsigned int uiExtraInfo;     // 0x0c
+    unsigned int fHeight;     // 0x0c
     unsigned int uiFlags;         // 0x10
     unsigned int uiCover;         // 0x14
 
@@ -433,17 +433,17 @@ public:
     void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
-    int iState;                                                      // 0x10
+    int eState;                                                      // 0x10
     NiPointer<BSNavmeshObstacleData> spObstacle;                     // 0x18
-    unsigned int uiVertexCountBefore;                                // 0x20
-    unsigned int uiVertexCountAdded;                                 // 0x24
-    int iTriangleCountBefore;                                        // 0x28
-    unsigned int uiTriangleCountAdded;                               // 0x2c
-    unsigned int uiCoverEdgeCountBefore;                             // 0x30
-    unsigned int uiCoverEdgeCountAdded;                              // 0x34
-    BSTArray<unsigned short, BSTArrayHeapAllocator> DisabledTriangles;   // 0x38
-    BSTArray<unsigned short, BSTArrayHeapAllocator> BoundingTriangles;   // 0x50
-    ObstacleMap PreviousObstacles;                                   // 0x68
+    unsigned int iFirstAddedVertexIndex;                                // 0x20
+    unsigned int iAddedVertexCount;                                 // 0x24
+    int iFirstAddedTriangleIndex;                                        // 0x28
+    unsigned int iAddedTriangleCount;                               // 0x2c
+    unsigned int iFirstAddedCoverEdgeIndex;                             // 0x30
+    unsigned int iAddedCoverEdgeCount;                              // 0x34
+    BSTArray<unsigned short, BSTArrayHeapAllocator> DisabledTrianglesA;   // 0x38
+    BSTArray<unsigned short, BSTArrayHeapAllocator> BoundsTrianglesA;   // 0x50
+    ObstacleMap RemovedTriangleToObstacleMap;                                   // 0x68
     uint64_t unk98;                                                  // 0x98
     uint64_t unka0;
     uint64_t unka8;
@@ -526,7 +526,7 @@ public:
     struct Plane   // src: reasoned
     {
         NiPoint3 Normal;   // 0x0
-        float fDist;       // 0xc
+        float fDistance;       // 0xc
 
         bool GetIntersection(const Segment& arSegment, NiPoint3& arPoint) const;
     };
@@ -601,12 +601,12 @@ bool BSNavmeshObstacleCutter::Plane::GetIntersection(const Segment& arSegment, N
     const NiPoint3 kDirection = arSegment.End - arSegment.Start;
     const float fStart = Normal * arSegment.Start;
     const float fEnd = Normal * arSegment.End;
-    if ((fStart < fDist && fEnd > fDist) || (fEnd < fDist && fStart > fDist))
+    if ((fStart < fDistance && fEnd > fDistance) || (fEnd < fDistance && fStart > fDistance))
     {
         const float fDirection = Normal.x * kDirection.x + Normal.y * kDirection.y + Normal.z * kDirection.z;
         if (fabsf(fDirection) > 0.01f)
         {
-            const float fRatio = (fDist - fStart) / fDirection;
+            const float fRatio = (fDistance - fStart) / fDirection;
             if (fRatio >= 0.0f && fRatio <= 1.0f)
             {
                 arPoint.x = arSegment.Start.x + kDirection.x * fRatio;
@@ -649,7 +649,7 @@ bool BSNavmeshObstacleCutter::ClipTriangle(BSNavmesh& arNavmesh, unsigned short 
     int iOnPlane = 0;   // corners that lie on the plane
     for (int i = 0; i < 3; ++i)
     {
-        fDistances[i] = arPlane.Normal * kVertices[i] - arPlane.fDist;
+        fDistances[i] = arPlane.Normal * kVertices[i] - arPlane.fDistance;
         bOnPlane[i] = fDistances[i] >= -7.5f && fDistances[i] <= 0.1f;
         if (fDistances[i] < 0.1f)
             ++iInside;
@@ -718,11 +718,11 @@ bool BSNavmeshObstacleCutter::CutNavmesh(BSNavmesh& arNavmesh, const NiPointer<B
     bool bResult = OverlappedTriangles.GetSize() != 0;
     if (bResult)
     {
-        pUndoData->iState = 1;
+        pUndoData->eState = 1;
         pUndoData->spObstacle = arBox;
-        pUndoData->uiVertexCountBefore = arNavmesh.Vertices.GetSize();
-        pUndoData->iTriangleCountBefore = arNavmesh.Triangles.GetSize();
-        pUndoData->uiCoverEdgeCountBefore = arNavmesh.QCoverEdgeCount();
+        pUndoData->iFirstAddedVertexIndex = arNavmesh.Vertices.GetSize();
+        pUndoData->iFirstAddedTriangleIndex = arNavmesh.Triangles.GetSize();
+        pUndoData->iFirstAddedCoverEdgeIndex = arNavmesh.QCoverEdgeCount();
 
         AlignedPoint3A xdir;
         GetRow(arBox->Orientation, 0, xdir);
@@ -741,18 +741,18 @@ bool BSNavmeshObstacleCutter::CutNavmesh(BSNavmesh& arNavmesh, const NiPointer<B
 
         Plane testPlanes[4];
         testPlanes[0].Normal = xdir;
-        testPlanes[0].fDist = Dot(boxMinX, xdir);
+        testPlanes[0].fDistance = Dot(boxMinX, xdir);
         AlignedPoint3A negXdir = -xdir;
         testPlanes[1].Normal = negXdir;
-        testPlanes[1].fDist = -Dot(boxMaxX, xdir);
+        testPlanes[1].fDistance = -Dot(boxMaxX, xdir);
         testPlanes[2].Normal = ydir;
-        testPlanes[2].fDist = Dot(boxMinY, ydir);
+        testPlanes[2].fDistance = Dot(boxMinY, ydir);
         AlignedPoint3A negYdir = -ydir;
         testPlanes[3].Normal = negYdir;
-        testPlanes[3].fDist = -Dot(boxMaxY, ydir);
+        testPlanes[3].fDistance = -Dot(boxMaxY, ydir);
 
         const unsigned int uiOverlappedCount = OverlappedTriangles.GetSize();
-        const unsigned int uiTriangleCountBefore = pUndoData->iTriangleCountBefore;
+        const unsigned int uiTriangleCountBefore = pUndoData->iFirstAddedTriangleIndex;
 
         // Q14: split every triangle that holds a corner of the box floor, in a block of its own
         {
@@ -823,7 +823,7 @@ bool BSNavmeshObstacleCutter::CutNavmesh(BSNavmesh& arNavmesh, const NiPointer<B
                 {
                     for (int j = 0; j < 3; ++j)
                     {
-                        if (testPlanes[iPlane].Normal * arNavmesh.Vertices[usvertIndex[j]].Location - testPlanes[iPlane].fDist >= -7.5f)
+                        if (testPlanes[iPlane].Normal * arNavmesh.Vertices[usvertIndex[j]].Location - testPlanes[iPlane].fDistance >= -7.5f)
                             ++ibeforePlaneCount[j];
                     }
                 }
@@ -854,8 +854,8 @@ bool BSNavmeshObstacleCutter::CutNavmesh(BSNavmesh& arNavmesh, const NiPointer<B
                     BSNavmeshTriangle& kDisabled = arNavmesh.Triangles[usdisabledTriIndex];
                     if (!kDisabled.IsDisabled())
                     {
-                        if (pUndoData && usdisabledTriIndex < pUndoData->iTriangleCountBefore)
-                            pUndoData->DisabledTriangles.Add(usdisabledTriIndex);
+                        if (pUndoData && usdisabledTriIndex < pUndoData->iFirstAddedTriangleIndex)
+                            pUndoData->DisabledTrianglesA.Add(usdisabledTriIndex);
                         kDisabled.uiFlags |= 0x20;
                     }
                 }
@@ -865,37 +865,37 @@ bool BSNavmeshObstacleCutter::CutNavmesh(BSNavmesh& arNavmesh, const NiPointer<B
         if (abAddUndoData)
             CreateCoverEdges(arNavmesh);
 
-        pUndoData->uiVertexCountAdded = arNavmesh.Vertices.GetSize() - pUndoData->uiVertexCountBefore;
-        pUndoData->uiTriangleCountAdded = arNavmesh.Triangles.GetSize() - pUndoData->iTriangleCountBefore;
-        pUndoData->uiCoverEdgeCountAdded = arNavmesh.QCoverEdgeCount() - pUndoData->uiCoverEdgeCountBefore;
-        EnumerateBoundingTriangles(arNavmesh, pUndoData->DisabledTriangles, pUndoData->BoundingTriangles);
+        pUndoData->iAddedVertexCount = arNavmesh.Vertices.GetSize() - pUndoData->iFirstAddedVertexIndex;
+        pUndoData->iAddedTriangleCount = arNavmesh.Triangles.GetSize() - pUndoData->iFirstAddedTriangleIndex;
+        pUndoData->iAddedCoverEdgeCount = arNavmesh.QCoverEdgeCount() - pUndoData->iFirstAddedCoverEdgeIndex;
+        EnumerateBoundingTriangles(arNavmesh, pUndoData->DisabledTrianglesA, pUndoData->BoundsTrianglesA);
 
-        for (unsigned short usdisabledTriIndex : pUndoData->DisabledTriangles)
+        for (unsigned short usdisabledTriIndex : pUndoData->DisabledTrianglesA)
         {
             NiPointer<BSNavmeshObstacleData> sppreviousObstacle;
             if (arNavmesh.pTriangleToObstacleMap->GetAt(usdisabledTriIndex, sppreviousObstacle))
             {
-                pUndoData->PreviousObstacles.SetAt(usdisabledTriIndex, sppreviousObstacle);
+                pUndoData->RemovedTriangleToObstacleMap.SetAt(usdisabledTriIndex, sppreviousObstacle);
                 arNavmesh.pTriangleToObstacleMap->RemoveAt(usdisabledTriIndex);
             }
         }
 
-        unsigned short usnewTriIndex = static_cast<unsigned short>(pUndoData->iTriangleCountBefore);
-        unsigned short usNewTriEnd = static_cast<unsigned short>(usnewTriIndex + static_cast<unsigned short>(pUndoData->uiTriangleCountAdded));
+        unsigned short usnewTriIndex = static_cast<unsigned short>(pUndoData->iFirstAddedTriangleIndex);
+        unsigned short usNewTriEnd = static_cast<unsigned short>(usnewTriIndex + static_cast<unsigned short>(pUndoData->iAddedTriangleCount));
         for (; usnewTriIndex < usNewTriEnd; ++usnewTriIndex)
         {
             arNavmesh.pTriangleToObstacleMap->SetAt(usnewTriIndex, spObstacle);
             arNavmesh.Triangles[usnewTriIndex].IncrementObstacleCount();
         }
 
-        for (unsigned short usBounding : pUndoData->BoundingTriangles)
+        for (unsigned short usBounding : pUndoData->BoundsTrianglesA)
         {
             arNavmesh.Triangles[usBounding].IncrementObstacleCount();
             arNavmesh.Triangles[usBounding].uiFlags |= 0x100;
         }
 
-        if (pUndoData->uiTriangleCountAdded)
-            arNavmesh.AddTrianglesToGrid(static_cast<unsigned short>(pUndoData->iTriangleCountBefore), static_cast<unsigned short>(pUndoData->iTriangleCountBefore - 1 + pUndoData->uiTriangleCountAdded));
+        if (pUndoData->iAddedTriangleCount)
+            arNavmesh.AddTrianglesToGrid(static_cast<unsigned short>(pUndoData->iFirstAddedTriangleIndex), static_cast<unsigned short>(pUndoData->iFirstAddedTriangleIndex - 1 + pUndoData->iAddedTriangleCount));
 
         if (abAddUndoData)
         {

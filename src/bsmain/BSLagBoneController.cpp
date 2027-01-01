@@ -114,29 +114,29 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSLagBoneController@@); the fields this function streams
@@ -148,15 +148,15 @@ struct BSLagBoneControllerStreamView {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
+    void* m_pkTarget;
+    void* m_spNext;
     void* unk48;
     void* unk50;
     void* unk58;
-    uint32_t unk60;
-    uint32_t value64;  // 64
-    uint32_t value68;  // 68
-    uint32_t value6C;  // 6C
+    uint32_t LocalPosition_z;
+    uint32_t fLinVelocity;  // 64
+    uint32_t fRotVelocity;  // 68
+    uint32_t fMaxDistance;  // 6C
 };
 
 void NiTimeController_SaveBinary(BSLagBoneControllerStreamView* object, PairStream& stream);  // the base class's SaveBinary
@@ -166,9 +166,9 @@ void NiTimeController_SaveBinary(BSLagBoneControllerStreamView* object, PairStre
 void SaveBinary(BSLagBoneControllerStreamView* object, PairStream& stream)
 {
     NiTimeController_SaveBinary(object, stream);
-    PairSaveBinary(stream, object->value64);
-    PairSaveBinary(stream, object->value68);
-    PairSaveBinary(stream, object->value6C);
+    PairSaveBinary(stream, object->fLinVelocity);
+    PairSaveBinary(stream, object->fRotVelocity);
+    PairSaveBinary(stream, object->fMaxDistance);
 }
 
 // @f4 0x141cfec90  bsmain/BSLagBoneController.cpp:36
@@ -187,25 +187,25 @@ class BSLagBoneController
 {
 public:
     // The base class constructor has no name to call it by yet, so this constructor installs the vtable and members.
-    BSLagBoneController() : lastRotation(NiQuaternion_IDENTITY)
+    BSLagBoneController() : LocalRotation(NiQuaternion_IDENTITY)
     {
-        lastPosition[0] = NiPoint3_ZERO;
-        lastPosition[1] = NiPoint3_ZERO_y;
-        lastPosition[2] = NiPoint3_ZERO_z;
-        linearVelocity = 10.0f;
-        maxDistance = 1.57f;
-        rotationalVelocity = -1.0f;
+        LocalPosition[0] = NiPoint3_ZERO;
+        LocalPosition[1] = NiPoint3_ZERO_y;
+        LocalPosition[2] = NiPoint3_ZERO_z;
+        fLinVelocity = 10.0f;
+        fRotVelocity = 1.57f;
+        fMaxDistance = -1.0f;
     }
     virtual void unk00();
 
     BSLagBoneController* BSLagBoneController_ctor();
 
     uint8_t      unk08[0x40];
-    NiQuaternion lastRotation;      // 0x48
-    float        lastPosition[3];   // 0x58
-    float        linearVelocity;    // 0x64
-    float        maxDistance;       // 0x68
-    float        rotationalVelocity; // 0x6C
+    NiQuaternion LocalRotation;      // 0x48
+    float        LocalPosition[3];   // 0x58
+    float        fLinVelocity;    // 0x64
+    float        fRotVelocity;       // 0x68
+    float        fMaxDistance; // 0x6C
 };
 
 // Constructor.
@@ -230,7 +230,7 @@ struct Child
 struct Object
 {
     uint8_t unknown000[0x38];
-    Child* unknown038;
+    Child* m_pkTarget;
 };
 
 struct Node
@@ -243,7 +243,7 @@ extern Node NiAVObject_ms_RTTI;
 
 bool BSLagBoneController_TargetIsRequiredType(Object* object)
 {
-    Child* child = object->unknown038;
+    Child* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
     Node* node = child->GetRTTI();

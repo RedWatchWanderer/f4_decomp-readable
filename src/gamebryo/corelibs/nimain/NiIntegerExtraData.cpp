@@ -60,12 +60,12 @@ public:
 class NiIntegerExtraData : public NiExtraData_ctor_
 {
 public:
-    NiIntegerExtraData() throw() : value(0) {}
+    NiIntegerExtraData() throw() : m_iValue(0) {}
     virtual ~NiIntegerExtraData() throw();
 
     NiIntegerExtraData* NiIntegerExtraData_CreateClone(NiCloningProcess& cloning);   // CreateClone
 
-    int value;      // 0x18
+    int m_iValue;      // 0x18
 };
 
 NiIntegerExtraData* NiIntegerExtraData::NiIntegerExtraData_CreateClone(NiCloningProcess& kCloning)
@@ -73,7 +73,7 @@ NiIntegerExtraData* NiIntegerExtraData::NiIntegerExtraData_CreateClone(NiCloning
     ScopedMemoryContext_141bb5460 context(0x3c);
     NiIntegerExtraData* pkObject = new NiIntegerExtraData;
     NiExtraData_CopyMembers(pkObject, kCloning);
-    pkObject->value = value;
+    pkObject->m_iValue = m_iValue;
     return pkObject;
 }
 }   // namespace ns_NiIntegerExtraData_CreateClone
@@ -93,7 +93,7 @@ struct NiIntegerExtraData
 struct Arg1
 {
 	char pad00[0x18];
-	unsigned int u18;
+	unsigned int m_iValue;
 };
 
 void NiExtraData_CopyMembers();
@@ -102,7 +102,7 @@ void NiIntegerExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
 	unsigned int u182 = m_iValue;
-	pDest->u18 = u182;
+	pDest->m_iValue = u182;
 }
 }   // namespace ns_NiIntegerExtraData_CopyMembers
 
@@ -118,7 +118,7 @@ public:
     virtual void GetBufferInfo() throw();
     virtual size_t DoRead(void* buffer, size_t size) throw();
 
-    uint64_t bytesRead;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream {
@@ -238,7 +238,7 @@ public:
     uint64_t m_kFixedStrings_m_pBase;
     uint64_t unk388;
     uint64_t unk390;
-    NiBinaryStream* binary;
+    NiBinaryStream* m_pkIstr;
 };
 
 class NiExtraData {
@@ -252,15 +252,15 @@ class NiIntegerExtraData : public NiExtraData {
 public:
     void NiIntegerExtraData_LoadBinary(NiStream& stream) throw();
 
-    int32_t value;
+    int32_t m_iValue;
 };
 
 // Loads the base data and then the integer from the stream.
 void NiIntegerExtraData::NiIntegerExtraData_LoadBinary(NiStream& kStream) throw()
 {
     NiExtraData::LoadBinary(kStream);
-    NiBinaryStream* reader = kStream.binary;
-    reader->bytesRead += reader->DoRead(&value, 4);
+    NiBinaryStream* reader = kStream.m_pkIstr;
+    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&m_iValue, 4);
 }
 }   // namespace ns_NiIntegerExtraData_LoadBinary
 
@@ -408,10 +408,10 @@ public:
     NiIntegerExtraData();
     virtual ~NiIntegerExtraData();
 
-    uint32_t value;  // 18
+    uint32_t m_iValue;  // 18
 };
 
-NiIntegerExtraData::NiIntegerExtraData() : value(0)
+NiIntegerExtraData::NiIntegerExtraData() : m_iValue(0)
 {
 }
 }   // namespace ns_NiIntegerExtraData_ctor

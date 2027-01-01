@@ -229,15 +229,15 @@ struct Entry {
 
 struct Table {
     char pad[0x20];
-    Entry* entries;
+    Entry* m_bodyManager_m_bodies_m_data;
     char pad28[0x668];
     char lock[8];
 };
 
 struct Selector {
-    Table* table;
+    Table* m_world;
     char pad[0x18];
-    int side;
+    int m_bodiesAreReversed;
 };
 
 struct IdPair {
@@ -253,11 +253,11 @@ void bhkTelekinesisListener_onContactImpulseEvent(Selector* selector, IdPair* pa
 {
     if (pair->ids[0] == 0x7FFFFFFF || pair->ids[1] == 0x7FFFFFFF)
         return;
-    Table* table = selector->table;
-    unsigned int which = 1 - selector->side;
+    Table* table = selector->m_world;
+    unsigned int which = 1 - selector->m_bodiesAreReversed;
     __int64 id = pair->ids[which];
     hknpThreadSafetyCheck_acquireReadAccess(table->lock);
-    Entry* entry = &table->entries[id];
+    Entry* entry = &table->m_bodyManager_m_bodies_m_data[id];
     hknpThreadSafetyCheck_releaseReadAccess(table->lock);
     Link* link = entry->link;
     void* owner = link ? link->GetOwner() : 0;

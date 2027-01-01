@@ -80,9 +80,9 @@ public:
   BSInputEventReceiver() : currInputTimeCount(~0u) {}
 };
 struct MenuMapEntry;
-struct MenuAtomicCounter {
-  unsigned value;
-  MenuAtomicCounter(unsigned n = 0) : value(n) {}
+struct BSTAtomicValue_unsigned_int {
+  unsigned Value;
+  BSTAtomicValue_unsigned_int(unsigned n = 0) : Value(n) {}
 };
 extern const char BSTScatterTableKernel_deadbeef_UIMenuEntry;
 struct MenuMap {
@@ -97,8 +97,8 @@ struct MenuMap {
 };
 struct BSTimer {
   __int64 iHighPrecisionInitTime;
-  float clamp, clampRemainder, delta, realTimeDelta;
-  unsigned __int64 lastTime, firstTime, disabledLastTime, disabledFirstTime;
+  float fClamp, fClampRemainder, fDelta, fRealTimeDelta;
+  unsigned __int64 uiLastTime, uiFirstTime, uiDisabledLastTime, uiDisabledFirstTime;
   unsigned uiDisableCounter;
   bool bUseGlobalTimeMultiplierTarget;
   BSTimer(bool start);
@@ -125,24 +125,24 @@ public:
   UI();
   virtual void PerformInputProcessing(const InputEvent *);
   virtual ~UI();
-  UIArray releasedMovies, menuStack;
+  UIArray ReleasedMoviesA, MenuStack;
   MenuMap menuMap;
-  UILock processMessagesLock;
-  unsigned menuMode;
-  MenuAtomicCounter itemMenuMode, pauseMenuDisableCt;
-  unsigned freezeFrameMenuBG, freezeFramePause;
-  unsigned savingDisabled, disablesCompanion, largeCacheRenderModeCount,
-      movementToDirectionalCount;
-  BSTimer timer;
-  bool menuSystemVisible, closingAllMenus, freezeFrameScreenshotReady;
+  UILock ProcessMessagesLock;
+  unsigned uiMenuMode;
+  BSTAtomicValue_unsigned_int uiItemMenuMode, _PauseMenuDisableCt;
+  unsigned uiFreezeFrameMenuBG, uiFreezeFramePause;
+  unsigned uiSavingDisabled, uiDisablesCompanion, uiLargeCacheRenderModeCount,
+      MovementToDirectionalCount;
+  BSTimer UITimer;
+  bool bMenuSystemVisible, bClosingAllMenus, bFreezeFrameScreenshotReady;
 };
 inline UISingleton::UISingleton() { BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = static_cast<UI *>(this); }
 UI::UI()
-    : menuMode(0), itemMenuMode(0), pauseMenuDisableCt(0), freezeFrameMenuBG(0),
-      freezeFramePause(0), savingDisabled(0), disablesCompanion(0),
-      largeCacheRenderModeCount(0), movementToDirectionalCount(0), timer(false),
-      menuSystemVisible(true), closingAllMenus(false),
-      freezeFrameScreenshotReady(false) {
+    : uiMenuMode(0), uiItemMenuMode(0), _PauseMenuDisableCt(0), uiFreezeFrameMenuBG(0),
+      uiFreezeFramePause(0), uiSavingDisabled(0), uiDisablesCompanion(0),
+      uiLargeCacheRenderModeCount(0), MovementToDirectionalCount(0), UITimer(false),
+      bMenuSystemVisible(true), bClosingAllMenus(false),
+      bFreezeFrameScreenshotReady(false) {
   UIMemoryContext context;
   if (!BSTSingletonSDMBase_pinstanceS_UIMessageQueue)
     BSTSingletonSDMBase_pinstanceS_UIMessageQueue = UIMessageQueue_ctor(&BSTSingletonSDMOpStaticBuffer_UIMessageQueue_QBuffer_cBuffer);
@@ -247,18 +247,18 @@ bool IsDwordAt1E4Positive(const uint32_t* fields) {
 struct UI_OnEnterExitItemMenu_Struct
 {
     uint8_t unk00[0x1e4];
-    volatile long refCount;
+    volatile long uiItemMenuMode;
 };
 
 extern "C" void UI_OnEnterExitItemMenu(UI_OnEnterExitItemMenu_Struct* self, uint8_t flag)
 {
     if (flag != 0)
     {
-        _InterlockedIncrement(&self->refCount);
+        _InterlockedIncrement(&self->uiItemMenuMode);
         return;
     }
 
-    _InterlockedDecrement(&self->refCount);
+    _InterlockedDecrement(&self->uiItemMenuMode);
 }
 
 // @f4 0x142042070  bsmenu/UI.cpp:1121
@@ -285,7 +285,7 @@ public:
     uint8_t kMovieData[0x48];   // movie view, menu object and depth data
     uint32_t uiMenuFlags;       // 0x58
     uint8_t kInputData[0x5];
-    bool bMenuVisible;          // 0x61
+    bool bMenuCanBeVisible;          // 0x61
 };
 
 struct UIMenuEntry {
@@ -359,7 +359,7 @@ bool UI::IsMenuVisible(const BSFixedString& aMenuName)
     }
     MenuMapRWLock.UnlockRead();
 
-    bool bVisible = pMenu && (pMenu->uiMenuFlags & 0x40) > 0 && pMenu->bMenuVisible;
+    bool bVisible = pMenu && (pMenu->uiMenuFlags & 0x40) > 0 && pMenu->bMenuCanBeVisible;
     if (pMenu)
         pMenu->Release();
     return bVisible;
@@ -372,41 +372,41 @@ struct Item {
     char pad00[0x58];
     unsigned char flags; // +0x58
 };
-struct Entry {
-    __int64 key;      // +0x00
-    Item* value;      // +0x08
+struct BSTScatterTableEntry_BSFixedString_UIMenuEntry {
+    __int64 Key;      // +0x00
+    Item* Value_spMenu;      // +0x08
     char pad10[0x10];
-    Entry* next;      // +0x20
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pNext;      // +0x20
 };
 struct UI {
     char pad000[0x1B4];
     unsigned int MenuMap_uiSize; // +0x1B4 (power of two)
     char pad1B8[0x08];
-    Entry* MenuMap_pTerminator;       // +0x1C0 end-of-chain sentinel
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* MenuMap_pTerminator;       // +0x1C0 end-of-chain sentinel
     char pad1C8[0x08];
-    Entry* MenuMap_pTable;        // +0x1D0 bucket array
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* MenuMap_pTable;        // +0x1D0 bucket array
     int GetMenuOpen(__int64* keyArg);
 };
-struct It { Entry* e; Entry* end; };
+struct It { BSTScatterTableEntry_BSFixedString_UIMenuEntry* e; BSTScatterTableEntry_BSFixedString_UIMenuEntry* end; };
 
 extern unsigned char MenuMapRWLock_global[]; // lock guarding the map
 void BSCRC32_GenerateCRC_uint64(int* outHash, __int64 key, int seed);
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
-void Scaleform_RefCountImpl_AddRef(Item* item, Entry* entries);
+void Scaleform_RefCountImpl_AddRef(Item* item, BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries);
 void Scaleform_RefCountImpl_Release(Item* item);
 
 inline It Find(UI* owner, const __int64* keyPtr, unsigned int hash)
 {
     It r; r.e = 0; r.end = 0;
-    Entry* entries = owner->MenuMap_pTable;
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries = owner->MenuMap_pTable;
     if (!entries) return r;
-    Entry* e = &entries[(owner->MenuMap_uiSize - 1) & hash];
-    if (!e || !e->next) return r;
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* e = &entries[(owner->MenuMap_uiSize - 1) & hash];
+    if (!e || !e->pNext) return r;
     __int64 key = *keyPtr; // Q14: key is re-read here, after the empty-bucket checks
     do {
-        if (e->key == key) { r.e = e; return r; }
-        e = e->next;
+        if (e->Key == key) { r.e = e; return r; }
+        e = e->pNext;
     } while (e && e != owner->MenuMap_pTerminator);
     return r;
 }
@@ -422,8 +422,8 @@ int UI::GetMenuOpen(__int64* aMenuName)
     BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
     It it = Find(owner, keyPtr, hash);
     if (it.e) {
-        if (it.e->value) Scaleform_RefCountImpl_AddRef(it.e->value, owner->MenuMap_pTable);
-        item = it.e->value;
+        if (it.e->Value_spMenu) Scaleform_RefCountImpl_AddRef(it.e->Value_spMenu, owner->MenuMap_pTable);
+        item = it.e->Value_spMenu;
     }
     BSReadWriteLock_UnlockRead(MenuMapRWLock_global);
 
@@ -445,8 +445,8 @@ struct UI {
 };
 
 struct Args {
-    void* unk00;
-    void* unk08;
+    void* bmenuOpen;
+    void* arMenusNamesA;
 };
 
 extern "C" uint8_t UI_GetMenuOpen_BSTArray(UI* self, void* arMenusNamesA)
@@ -454,8 +454,8 @@ extern "C" uint8_t UI_GetMenuOpen_BSTArray(UI* self, void* arMenusNamesA)
     BSReadWriteLock_LockForRead(&MenuStackRWLock);
     uint8_t flag = 0;
     Args searchFunc;
-    searchFunc.unk00 = &flag;
-    searchFunc.unk08 = arMenusNamesA;
+    searchFunc.bmenuOpen = &flag;
+    searchFunc.arMenusNamesA = arMenusNamesA;
     BSTArray_ForEach_Scaleform(&self->unk00[0x190], &searchFunc);
     uint8_t result = flag;
     BSReadWriteLock_UnlockRead(&MenuStackRWLock);
@@ -477,12 +477,12 @@ struct CountedState
     bool UI_UseFreezeFrameDuringGamePause() const;
 
     unsigned char pad00[0x1f0];
-    unsigned int count;
+    unsigned int uiFreezeFramePause;
 };
 
 bool CountedState::UI_UseFreezeFrameDuringGamePause() const
 {
-    return count > 0;
+    return uiFreezeFramePause > 0;
 }
 
 // @f4 0x142042300  bsmenu/UI.cpp:1324
@@ -662,9 +662,9 @@ void BSScaleformRenderer_SetCurrentRenderTarget(void* inner) throw();
 
 struct Capture
 {
-    bool* result;
-    bool* flag;
-    void* arg;
+    bool* bFoundAtLeastOneMovieToRender;
+    bool* abRenderMenu;
+    void* arCustomRenderName;
 };
 
 void UI_EnumerateMenuStack_lambda_98c18928(void* self, Capture* capture) throw();
@@ -880,53 +880,53 @@ public:
 };
 
 
-struct MenuMapEntry
+struct BSTScatterTableEntry_BSFixedString_UIMenuEntry
 {
-    uint64_t m_key;
-    IMenu* m_menu;
+    uint64_t Key;
+    IMenu* Value_spMenu;
     uint64_t m_pad10[2];
-    MenuMapEntry* m_next;
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pNext;
 };
 
-static bool IsEmptySlot(const MenuMapEntry* cur, const MenuMapEntry* last)
+static bool IsEmptySlot(const BSTScatterTableEntry_BSFixedString_UIMenuEntry* cur, const BSTScatterTableEntry_BSFixedString_UIMenuEntry* last)
 {
-    return cur < last && cur->m_next == 0;
+    return cur < last && cur->pNext == 0;
 }
 
 class MenuMapIterator
 {
 public:
-    MenuMapIterator(MenuMapEntry* cur, MenuMapEntry* last) : m_cur(cur), m_last(last) {}
+    MenuMapIterator(BSTScatterTableEntry_BSFixedString_UIMenuEntry* cur, BSTScatterTableEntry_BSFixedString_UIMenuEntry* last) : m_cur(cur), m_last(last) {}
     bool operator!=(const MenuMapIterator& other) const { return m_cur != other.m_cur; }
-    MenuMapEntry& operator*() const { return *m_cur; }
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry& operator*() const { return *m_cur; }
     MenuMapIterator& operator++()
     {
         do
         {
             ++m_cur;
-        } while (m_cur < m_last && m_cur->m_next == 0);
+        } while (m_cur < m_last && m_cur->pNext == 0);
         return *this;
     }
 
-    MenuMapEntry* m_cur;
-    MenuMapEntry* m_last;
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* m_cur;
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* m_last;
 };
 
-struct MenuMap
+struct BSTHashMap_BSFixedString_UIMenuEntry_BSTDefaultScatterTable
 {
     uint8_t m_pad00[0xc];
-    uint32_t m_capacity;
+    uint32_t uiSize;
     uint8_t m_pad10[0x18];
-    MenuMapEntry* m_entries;
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pTable;
 
     MenuMapIterator begin()
     {
-        MenuMapEntry* first = 0;
-        MenuMapEntry* last = 0;
-        if (m_entries)
+        BSTScatterTableEntry_BSFixedString_UIMenuEntry* first = 0;
+        BSTScatterTableEntry_BSFixedString_UIMenuEntry* last = 0;
+        if (pTable)
         {
-            first = m_entries;
-            last = m_entries + m_capacity;
+            first = pTable;
+            last = pTable + uiSize;
             while (IsEmptySlot(first, last))
                 ++first;
         }
@@ -935,9 +935,9 @@ struct MenuMap
 
     MenuMapIterator end()
     {
-        MenuMapEntry* last = 0;
-        if (m_entries)
-            last = m_entries + m_capacity;
+        BSTScatterTableEntry_BSFixedString_UIMenuEntry* last = 0;
+        if (pTable)
+            last = pTable + uiSize;
         return MenuMapIterator(last, last);
     }
 };
@@ -948,7 +948,7 @@ public:
     void BeginMenuStateChange();
 
     uint8_t m_pad00[0x1a8];
-    MenuMap MenuMap;
+    BSTHashMap_BSFixedString_UIMenuEntry_BSTDefaultScatterTable BSTHashMap_BSFixedString_UIMenuEntry_BSTDefaultScatterTable;
 };
 
 extern BSReadWriteLock MenuMapRWLock;
@@ -986,10 +986,10 @@ void UI::BeginMenuStateChange()
     {
         MenuMapRWLock.LockForRead();
 
-        for (MenuMapEntry& entry : MenuMap)
+        for (BSTScatterTableEntry_BSFixedString_UIMenuEntry& entry : BSTHashMap_BSFixedString_UIMenuEntry_BSTDefaultScatterTable)
         {
-            if (entry.m_menu)
-                entry.m_menu->SetCaptureThreadID();
+            if (entry.Value_spMenu)
+                entry.Value_spMenu->SetCaptureThreadID();
         }
 
         currCaptureThreadId = GetCurrentThreadId();
@@ -1093,39 +1093,39 @@ class IMenu : public Scaleform::RefCountVImpl
 // src: PC_PDB_2019 (UIMenuEntry, reduced)
 struct UIMenuEntry
 {
-    Scaleform::Ptr<IMenu> menu;
-    void* create;
+    Scaleform::Ptr<IMenu> spMenu;
+    void* pfCreate;
     void* pfStaticUpdate;
 
-    UIMenuEntry() : create(0), pfStaticUpdate(0) {}
+    UIMenuEntry() : pfCreate(0), pfStaticUpdate(0) {}
 };
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<BSFixedString, UIMenuEntry>)
-struct MenuMapEntry
+struct BSTScatterTableEntry_BSFixedString_UIMenuEntry
 {
-    BSFixedString key;      // 00
-    UIMenuEntry value;      // 08
-    MenuMapEntry* next;     // 20
+    BSFixedString Key;      // 00
+    UIMenuEntry Value;      // 08
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pNext;     // 20
 };
 
 // src: PC_PDB_2019 (BSTHashMap<BSFixedString, UIMenuEntry, BSTDefaultScatterTable>, reduced)
-struct MenuMap
+struct BSTHashMap_BSFixedString_UIMenuEntry_BSTDefaultScatterTable
 {
-    __forceinline MenuMapEntry* find(const BSFixedString& key) const
+    __forceinline BSTScatterTableEntry_BSFixedString_UIMenuEntry* find(const BSFixedString& key) const
     {
         unsigned int hash;
         BSCRC32::GenerateCRC(hash, (unsigned __int64)key.pData, 0);
-        MenuMapEntry* pResult = 0;
-        if (entries) {
-            MenuMapEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_UIMenuEntry* pResult = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_UIMenuEntry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key.pData == key.pData) {
+                    if (e->Key.pData == key.pData) {
                         pResult = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return pResult;
@@ -1133,19 +1133,19 @@ struct MenuMap
 
     __forceinline bool GetAt(const BSFixedString& key, UIMenuEntry& arEntry) const
     {
-        MenuMapEntry* pEntry = find(key);
+        BSTScatterTableEntry_BSFixedString_UIMenuEntry* pEntry = find(key);
         bool bFound = pEntry != 0;
         if (bFound)
-            arEntry.menu = pEntry->value.menu;
+            arEntry.spMenu = pEntry->Value.spMenu;
         return bFound;
     }
 
     char unk00[0xc];
-    unsigned int capacity;       // 0c
+    unsigned int uiSize;       // 0c
     char pfStaticUpdate[0x8];
-    MenuMapEntry* sentinel;      // 18
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pTerminator;      // 18
     char unk20[0x8];
-    MenuMapEntry* entries;       // 28
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pTable;       // 28
 };
 
 extern BSReadWriteLock MenuMapRWLock;   // the menu map's lock
@@ -1157,7 +1157,7 @@ public:
     bool IsMenuRegistered(const BSFixedString& aMenuName) throw();
 
     char unk000[0x1a8];
-    MenuMap MenuMap;             // 1a8
+    BSTHashMap_BSFixedString_UIMenuEntry_BSTDefaultScatterTable BSTHashMap_BSFixedString_UIMenuEntry_BSTDefaultScatterTable;             // 1a8
 };
 
 bool UI::IsMenuRegistered(const BSFixedString& aMenuName) throw()
@@ -1166,7 +1166,7 @@ bool UI::IsMenuRegistered(const BSFixedString& aMenuName) throw()
     bool bRegistered;
     {
         BSAutoReadLock lock(MenuMapRWLock);
-        bRegistered = MenuMap.GetAt(aMenuName, entry);
+        bRegistered = BSTHashMap_BSFixedString_UIMenuEntry_BSTDefaultScatterTable.GetAt(aMenuName, entry);
     }
     return bRegistered;
 }
@@ -1265,22 +1265,22 @@ public:
     void CloseAllMenus();
 
     uint64_t base00[50];
-    UIMenuArray<void*> menuStack;
-    UIMenuMap menuMap;
-    BSSpinLock processMessagesLock;
-    uint32_t menuMode;
-    uint32_t itemMenuMode;
-    uint32_t pauseMenuDisableCount;
-    uint32_t freezeFrameMenuBG;
-    uint32_t freezeFramePause;
-    uint32_t savingDisabled;
-    uint32_t disablesCompanion;
-    uint32_t largeCacheRenderModeCount;
-    uint32_t movementToDirectionalCount;
-    uint64_t uiTimer[8];
-    bool menuSystemVisible;
-    bool closingAllMenus;
-    bool freezeFrameScreenshotReady;
+    UIMenuArray<void*> MenuStack;
+    UIMenuMap MenuMap;
+    BSSpinLock ProcessMessagesLock;
+    uint32_t uiMenuMode;
+    uint32_t uiItemMenuMode;
+    uint32_t _PauseMenuDisableCt;
+    uint32_t uiFreezeFrameMenuBG;
+    uint32_t uiFreezeFramePause;
+    uint32_t uiSavingDisabled;
+    uint32_t uiDisablesCompanion;
+    uint32_t uiLargeCacheRenderModeCount;
+    uint32_t MovementToDirectionalCount;
+    uint64_t UITimer[8];
+    bool bMenuSystemVisible;
+    bool bClosingAllMenus;
+    bool bFreezeFrameScreenshotReady;
 };
 
 static inline bool IsEmptySlot(const UIMenuEntry* entry, const UIMenuEntry* end) {
@@ -1290,27 +1290,27 @@ static inline bool IsEmptySlot(const UIMenuEntry* entry, const UIMenuEntry* end)
 // src: PC_PDB_2019 0x142043f30
 void UI::CloseAllMenus() {
     BSReadWriteLock_LockForRead(&MenuStackRWLock);
-    closingAllMenus = true;
+    bClosingAllMenus = true;
     BSReadWriteLock_LockForRead(&MenuMapRWLock);
 
     UIMenuEntry* entry = nullptr;
     UIMenuEntry* afterLast = nullptr;
-    if (menuMap.entries != nullptr) {
-        entry = menuMap.entries;
-        afterLast = menuMap.entries + menuMap.capacity;
+    if (MenuMap.entries != nullptr) {
+        entry = MenuMap.entries;
+        afterLast = MenuMap.entries + MenuMap.capacity;
         while (IsEmptySlot(entry, afterLast)) {
             ++entry;
         }
     }
 
-    UIMenuEntry* end = menuMap.entries != nullptr ? (menuMap.entries + menuMap.capacity) : nullptr;
+    UIMenuEntry* end = MenuMap.entries != nullptr ? (MenuMap.entries + MenuMap.capacity) : nullptr;
     while (entry != end) {
         if (entry->key.pData != InterfaceStrings_QHUDMenu().pData
             && entry->key.pData != InterfaceStrings_QPowerArmorHUDMenu().pData
             && entry->key.pData != InterfaceStrings_QDebugTextMenu().pData
             && entry->key.pData != InterfaceStrings_QCursorMenu().pData
             && entry->key.pData != InterfaceStrings_QButtonBarMenu().pData) {
-            if (menuStack.Find(entry->menu) != 0xFFFFFFFFu
+            if (MenuStack.Find(entry->menu) != 0xFFFFFFFFu
                 || UIMessageQueue_HasMessage(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, entry->key, UIMT_SHOW)) {
                 const BSFixedString& closing = InterfaceStrings_QClosingAllMenus();
                 BSUIMessageData_SendUIStringMessage(entry->key, UIMT_HIDE, closing);
@@ -1408,8 +1408,8 @@ public:
 // src: PC_PDB_2019 (class and member names).  Reasoned layout.
 struct UIMenuEntry {
     Scaleform::Ptr<IMenu> spMenu;  // 00
-    void* pCreateFunc;             // 08
-    void* pStaticUpdateFunc;       // 10
+    void* pfCreate;             // 08
+    void* pfStaticUpdate;       // 10
 };
 
 // The engine's hash map (BSTScatterTable): buckets of { key, value, next }, chains end at a sentinel.
@@ -1462,16 +1462,16 @@ class MenuModeChangeEvent {
 public:
     MenuModeChangeEvent(const BSFixedString& arMenuName, bool abEnteringMenuMode) throw()
     {
-        BSFixedString_ctor_2(&sMenuName, (__int64*)&arMenuName);
+        BSFixedString_ctor_2(&MenuName, (__int64*)&arMenuName);
         bEnteringMenuMode = abEnteringMenuMode;
     }
 
     ~MenuModeChangeEvent() throw()
     {
-        BSFixedString_dtor(&sMenuName);
+        BSFixedString_dtor(&MenuName);
     }
 
-    BSFixedString sMenuName;
+    BSFixedString MenuName;
     bool bEnteringMenuMode;
 };
 
@@ -1706,33 +1706,33 @@ struct ItemBase {
     void** vtbl;
 };
 
-struct Item {
-    ItemBase* base;
+struct Scaleform_Ptr_IMenu {
+    ItemBase* pObject;
 };
 
 struct UI {
     uint8_t data[0x190];
     uint8_t* MenuStack_pBuffer;
-    bool RemoveFromMenuStack(Item* item);
+    bool RemoveFromMenuStack(Scaleform_Ptr_IMenu* item);
 };
 
-bool UI::RemoveFromMenuStack(Item* item)
+bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* item)
 {
     void* found;
-    bool bMenuWasOpen = UI_GetMenuOpen_BSTArrayIterator(this, item->base, &found);
+    bool bMenuWasOpen = UI_GetMenuOpen_BSTArrayIterator(this, item->pObject, &found);
     if (bMenuWasOpen)
     {
         BSReadWriteLock_LockForWrite(&MenuStackRWLock);
         uint8_t** arr = &MenuStack_pBuffer;
         BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(arr, ((uint8_t*)found - *arr) >> 3, 1);
         MenuStackRWLock.UnlockWrite();
-        ItemBase* b = item->base;
+        ItemBase* b = item->pObject;
         ((void(*)(ItemBase*))b->vtbl[12])(b);
         UI_OnMenuStackChanged(this);
     }
-    if (item->base)
+    if (item->pObject)
     {
-        Scaleform_RefCountImpl_Release(item->base);
+        Scaleform_RefCountImpl_Release(item->pObject);
     }
     return bMenuWasOpen;
 }
@@ -1761,8 +1761,8 @@ extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 aui
 
 class BSFixedString {
 public:
-    const char *pString;
-    bool operator==(const BSFixedString &arRhs) const throw() { return pString == arRhs.pString; }
+    const char *pData;
+    bool operator==(const BSFixedString &arRhs) const throw() { return pData == arRhs.pData; }
 };
 
 namespace Scaleform {
@@ -1810,10 +1810,10 @@ public:
 };
 
 struct UIMenuEntry {
-    UIMenuEntry() throw() : pCreate(0), pMovie(0) {}
+    UIMenuEntry() throw() : pfCreate(0), pfStaticUpdate(0) {}
     Scaleform::Ptr<IMenu> spMenu;
-    void *pCreate;
-    void *pMovie;
+    void *pfCreate;
+    void *pfStaticUpdate;
 };
 
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
@@ -1952,13 +1952,13 @@ void UI::RemoveMenuEntry(const BSFixedString &arMenuName) {
 
 // @f4 0x1420450e0  bsmenu/UI.cpp:108
 namespace ns_UI_lambda_9442a515_operator_call {
-struct Arg1;
+struct Scaleform_Ptr_IMenu;
 class IMenu;
 struct Arg2;
 
-struct Arg1
+struct Scaleform_Ptr_IMenu
 {
-	IMenu* p0;
+	IMenu* pObject;
 };
 
 class IMenu
@@ -1985,9 +1985,9 @@ struct Arg2
 	unsigned char u0;
 };
 
-unsigned int UI_lambda_9442a515_operator_call(void*, Arg1* aspMenu, Arg2* abRemove)
+unsigned int UI_lambda_9442a515_operator_call(void*, Scaleform_Ptr_IMenu* aspMenu, Arg2* abRemove)
 {
-	aspMenu->p0->OnRemovedFromMenuStack();
+	aspMenu->pObject->OnRemovedFromMenuStack();
 	abRemove->u0 = 1;
 	return BSContainer::Continue;
 }
@@ -2011,11 +2011,11 @@ struct VirtualObject {
 };
 
 struct ObjectHandle {
-    VirtualObject* object;
+    VirtualObject* pObject;
 };
 
 int UI_lambda_9442a515_helper_func_cdecl(ObjectHandle* aspMenu, bool* abRemove) {
-    VirtualObject* object = aspMenu->object;
+    VirtualObject* object = aspMenu->pObject;
     object->OnRemovedFromMenuStack();
     *abRemove = true;
     return 1;
@@ -2026,14 +2026,14 @@ namespace ns_MenuStackCompare {
 struct ValueData
 {
     uint8_t unknown000[0x64];
-    uint8_t unknown064;
+    uint8_t ucDepthPriority;
 };
 
 int MenuStackCompare_Scaleform_Ptr(ValueData** aLhs, ValueData** aRhs)
 {
     int iret = 0;
-    uint8_t firstValue = (*aLhs)->unknown064;
-    uint8_t secondValue = (*aRhs)->unknown064;
+    uint8_t firstValue = (*aLhs)->ucDepthPriority;
+    uint8_t secondValue = (*aRhs)->ucDepthPriority;
     if (firstValue > secondValue)
         return 1;
     if (secondValue > firstValue)
@@ -2167,14 +2167,14 @@ extern "C" {
     typedef void (*VFn)();
 }
 
-struct TargetObject {
+struct UIMenuEntry {
     uint8_t unk00[0x10];
-    VFn callback;
+    VFn pfStaticUpdate;
 };
 
-int32_t UI_lambda_9d0c2f59_operator_call(void* param_rcx, void* parameter0, TargetObject* arEntry) {
-    if (arEntry->callback != nullptr) {
-        arEntry->callback();
+int32_t UI_lambda_9d0c2f59_operator_call(void* param_rcx, void* parameter0, UIMenuEntry* arEntry) {
+    if (arEntry->pfStaticUpdate != nullptr) {
+        arEntry->pfStaticUpdate();
     }
 
     return BSContainer::Continue;
@@ -2189,12 +2189,12 @@ extern "C" {
 
 struct UIMenuEntry {
     uint8_t unk00[0x10];
-    VFn func;
+    VFn pfStaticUpdate;
 };
 
 int32_t UI_lambda_9d0c2f59_helper_func_cdecl(void* parameter0, UIMenuEntry* arEntry) {
-    if (arEntry->func != nullptr) {
-        arEntry->func();
+    if (arEntry->pfStaticUpdate != nullptr) {
+        arEntry->pfStaticUpdate();
     }
 
     return BSContainer::Continue;
@@ -2274,17 +2274,17 @@ struct Finder
 {
     bool UI_lambda_b9571ee6_operator_call(IMenu* item);
 
-    bool* found; // 0x00
-    void* key;   // 0x08
+    bool* bFoundAtLeastOneMovieToRender; // 0x00
+    void* arCustomRenderName;   // 0x08
 };
 
 bool Finder::UI_lambda_b9571ee6_operator_call(IMenu* arMenu)
 {
-    if (arMenu->PassesRenderConditionText(3, key))
+    if (arMenu->PassesRenderConditionText(3, arCustomRenderName))
     {
-        *found = true;
+        *bFoundAtLeastOneMovieToRender = true;
     }
-    return *found == false;
+    return *bFoundAtLeastOneMovieToRender == false;
 }
 }   // namespace ns_UI_lambda_b9571ee6_operator_call
 
@@ -2323,21 +2323,21 @@ bool UI_lambda_b5de1dde_operator_call(uint64_t self, uint64_t arMenu)
 // @f4 0x142045490  bsmenu/UI.cpp:950
 namespace ns_UI_lambda_cac9fe86_operator_call {
 struct Cls {
-    uint8_t* unk00;
-    void* unk08;
+    uint8_t* bFoundAtLeastOneMovieToRender;
+    void* arCustomRenderName;
 };
 
 extern "C" int UI_lambda_cac9fe86_operator_call(Cls* self, void* arMenu)
 {
     void** vtable = *reinterpret_cast<void***>(arMenu);
-    void* r8 = self->unk08;
+    void* r8 = self->arCustomRenderName;
     typedef bool (*Fn38)(void*, int, void*);
     bool ok = reinterpret_cast<Fn38>(vtable[7])(arMenu, 3, r8);
     if (ok) {
-        *self->unk00 = 1;
+        *self->bFoundAtLeastOneMovieToRender = 1;
         void** vt2 = *reinterpret_cast<void***>(arMenu);
         typedef void (*Fn88)(void*, void*);
-        reinterpret_cast<Fn88>(vt2[17])(arMenu, self->unk08);
+        reinterpret_cast<Fn88>(vt2[17])(arMenu, self->arCustomRenderName);
     }
     return BSContainer::Continue;
 }
@@ -2373,22 +2373,22 @@ void BSScaleformRenderer_EndScene(void* lock);
 
 struct NodeStateVisitor
 {
-    bool* anyActive;
-    bool* enable;
-    void* context;
+    bool* bFoundAtLeastOneMovieToRender;
+    bool* abRenderMenu;
+    void* arCustomRenderName;
 
     int UI_lambda_98c18928_operator_call(IMenu* node);
 };
 
 int NodeStateVisitor::UI_lambda_98c18928_operator_call(IMenu* arMenu)
 {
-    if (arMenu->PassesRenderConditionText(4, context))
+    if (arMenu->PassesRenderConditionText(4, arCustomRenderName))
     {
         bool bDisplayEnabled = IMenu_IsMenuDisplayEnabled(arMenu);
         if (bDisplayEnabled)
-            *anyActive = true;
+            *bFoundAtLeastOneMovieToRender = true;
         BSScaleformRenderer_BeginScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->lock);
-        IMenu_DisplayMenu(arMenu, *enable && bDisplayEnabled);
+        IMenu_DisplayMenu(arMenu, *abRenderMenu && bDisplayEnabled);
         BSScaleformRenderer_EndScene(BSTSingletonSDMBase_pinstanceS_BSScaleformManager->lock);
     }
     return BSContainer::Continue;
@@ -2617,8 +2617,8 @@ enum ForEachResult
 
 struct FindEntryKeyFunctor
 {
-    bool* found;
-    BSTArray<void*>* keys;
+    bool* bmenuOpen;
+    BSTArray<void*>* arMenusNamesA;
 
     ForEachResult operator()(UIEntry* const& entry) const;
 };
@@ -2626,8 +2626,8 @@ struct FindEntryKeyFunctor
 ForEachResult FindEntryKeyFunctor::operator()(UIEntry* const& entry) const
 {
     void* const& key = entry->key;
-    *found = keys->Find(key) != -1;
-    return *found ? kStop : kContinue;
+    *bmenuOpen = arMenusNamesA->Find(key) != -1;
+    return *bmenuOpen ? kStop : kContinue;
 }
 }   // namespace ns_UI_lambda_6c28e7ae_operator_call
 
@@ -2769,46 +2769,46 @@ struct IMenu : Scaleform::RefCountVImpl {
     bool IsMenuDisplayEnabled() const;
 };
 
-struct MenuEntry {
-    IMenu* menu;
+struct Scaleform_Ptr_IMenu {
+    IMenu* pObject;
 };
-struct MenuArray {
-    MenuEntry* data;
+struct BSTArray_Scaleform_Ptr_IMenu {
+    Scaleform_Ptr_IMenu* pBuffer;
     char pad[8];
-    unsigned int size;
-    MenuEntry* begin() const { return size == 0 ? 0 : data; }
-    MenuEntry* end() const { return size == 0 ? 0 : data + size; }
+    unsigned int iSize;
+    Scaleform_Ptr_IMenu* begin() const { return iSize == 0 ? 0 : pBuffer; }
+    Scaleform_Ptr_IMenu* end() const { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 struct UI {
     char pad0[0x190];
-    MenuArray MenuStack;
+    BSTArray_Scaleform_Ptr_IMenu MenuStack;
 };
 struct RenderLambda {
-    unsigned char* first;
-    unsigned char* second;
-    void* callback;
+    unsigned char* bFoundAtLeastOneMovieToRender;
+    unsigned char* abRenderMenu;
+    void* arCustomRenderName;
 };
 
 extern "C" void UI_EnumerateMenuStack_lambda_98c18928(UI* self, RenderLambda const& apfRenderFunc)
 {
     ((BSReadWriteLock *) & Scaleform_System_HasMemoryLeaks[0x10])->LockForRead();
-    for (MenuEntry& entry : self->MenuStack)
+    for (Scaleform_Ptr_IMenu& entry : self->MenuStack)
     {
-        if ((entry.menu))
+        if ((entry.pObject))
         {
-            entry.menu->AddRef();
+            entry.pObject->AddRef();
         }
-        IMenu * menu = entry.menu;
-        if (menu->PassesRenderConditionText(4, apfRenderFunc.callback))
+        IMenu * menu = entry.pObject;
+        if (menu->PassesRenderConditionText(4, apfRenderFunc.arCustomRenderName))
         {
             uint8_t displayEnabled;
             displayEnabled =(menu->IsMenuDisplayEnabled());
             if (!((displayEnabled) == 0))
             {
-                * apfRenderFunc.first = 1;
+                * apfRenderFunc.bFoundAtLeastOneMovieToRender = 1;
             }
             (*(BSScaleformManager * *) & vBS2HkScaleSC_LocalMap[0x10])->renderer->BeginScene();
-            menu->DisplayMenu(* apfRenderFunc.second && displayEnabled);
+            menu->DisplayMenu(* apfRenderFunc.abRenderMenu && displayEnabled);
             (*(BSScaleformManager * *) & vBS2HkScaleSC_LocalMap[0x10])->renderer->EndScene();
         }
         menu->Release();
@@ -2843,8 +2843,8 @@ struct IMenu
 // What the visit is asked and where the answer goes.
 struct QueryContext
 {
-	bool* m_found;
-	void* m_argument;
+	bool* bFoundAtLeastOneMovieToRender;
+	void* arCustomRenderName;
 };
 
 // The array of listeners: a BSTArray of Listener pointers.
@@ -2908,7 +2908,7 @@ struct UI
 	uint64_t ReleasedMoviesA_pBuffer;
 	uint64_t m_unk180;
 	uint64_t m_unk188;
-	ListenerArray m_listeners;
+	ListenerArray MenuStack;
 
 	void UI_EnumerateMenuStack_lambda_b9571ee6(QueryContext* a_context);
 };
@@ -2917,16 +2917,16 @@ struct UI
 void UI::UI_EnumerateMenuStack_lambda_b9571ee6(QueryContext* apfRenderFunc)
 {
 	BSReadWriteLock_LockForRead(&MenuStackRWLock);
-	IMenu** it = m_listeners.begin();
-	IMenu** end = m_listeners.end();
+	IMenu** it = MenuStack.begin();
+	IMenu** end = MenuStack.end();
 	for (; it != end; ++it)
 	{
 		if (*it)
 			(*it)->Scaleform_RefCountImpl_AddRef();
 		IMenu* listener = *it;
-		if (listener->Query(3, apfRenderFunc->m_argument))
-			*apfRenderFunc->m_found = true;
-		if (*apfRenderFunc->m_found)
+		if (listener->Query(3, apfRenderFunc->arCustomRenderName))
+			*apfRenderFunc->bFoundAtLeastOneMovieToRender = true;
+		if (*apfRenderFunc->bFoundAtLeastOneMovieToRender)
 		{
 			listener->Scaleform_RefCountImpl_Release();
 			break;
@@ -2983,8 +2983,8 @@ struct HeldListener
 
 struct Event
 {
-    bool* handled;      // 0x00
-    void* data;         // 0x08
+    bool* bFoundAtLeastOneMovieToRender;      // 0x00
+    void* arCustomRenderName;         // 0x08
 };
 
 class UI
@@ -3011,10 +3011,10 @@ void UI::UI_EnumerateMenuStack_lambda_cac9fe86(Event* apfRenderFunc)
         if (*it)
             Scaleform_RefCountImpl_AddRef(*it);
         IMenu* listener = *it;
-        if (listener->Accepts(3, apfRenderFunc->data))
+        if (listener->Accepts(3, apfRenderFunc->arCustomRenderName))
         {
-            *apfRenderFunc->handled = true;
-            listener->Notify(apfRenderFunc->data);
+            *apfRenderFunc->bFoundAtLeastOneMovieToRender = true;
+            listener->Notify(apfRenderFunc->arCustomRenderName);
         }
         Scaleform_RefCountImpl_Release(listener);
     }
@@ -3543,9 +3543,9 @@ struct ArrayElementDeleter {
 class MenuTable {
 public:
     struct Entry {
-        BSFixedString key;
-        UIMenuEntry value;
-        Entry* next;
+        BSFixedString Key;
+        UIMenuEntry Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<`anonymous_namespace'::CloseAllMenusFunctor>  // src: modding community (Buffout 4 PDB)
@@ -3553,9 +3553,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_UIMenuEntry(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 namespace {
@@ -3574,25 +3574,25 @@ void MenuTable::BSTScatterTableBase_ForEachImpl_UIMenuEntry<CloseAllMenusFunctor
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_CloseAllMenusFunctor
@@ -3751,17 +3751,17 @@ bool IsInArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Scaleform_Ptr_IMenu(BST
 
 // @f4 0x1420468f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_UIMenuEntry {
-struct Object;
+struct BSTScatterTableBase;
 struct Object2;
 
-struct Object
+struct BSTScatterTableBase
 {
     uint8_t pad0[0x4];
-    int m4;
-    int m8;
-    int mc;
+    int uiSize;
+    int uiFree;
+    int uiLastFree;
     uint8_t pad10[0x10];
-    void* m20;
+    void* pTable;
 };
 
 struct Object2
@@ -3779,13 +3779,13 @@ void MemoryManager_Deallocate(void*, void*, int);
 void BSFixedString_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void BSTScatterTableBase_KillTable_UIMenuEntry(Object* apArg1, void* aFunctor, unsigned char abFreeMemory)
+void BSTScatterTableBase_KillTable_UIMenuEntry(BSTScatterTableBase* apArg1, void* aFunctor, unsigned char abFreeMemory)
 {
-    Object2* pTable = (Object2*)apArg1->m20;
+    Object2* pTable = (Object2*)apArg1->pTable;
     void* zero = nullptr;
     if (pTable != nullptr)
     {
-        uint32_t uisize = (uint32_t)apArg1->m4;
+        uint32_t uisize = (uint32_t)apArg1->uiSize;
         if (uisize != 0)
         {
             do
@@ -3806,23 +3806,23 @@ void BSTScatterTableBase_KillTable_UIMenuEntry(Object* apArg1, void* aFunctor, u
         }
         if (abFreeMemory != 0)
         {
-            Object2* block = (Object2*)apArg1->m20;
+            Object2* block = (Object2*)apArg1->pTable;
             if (MemoryManager_Instance_uiinitFence != 2)
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
-            apArg1->m4 = 0;
-            apArg1->m20 = zero;
+            apArg1->uiSize = 0;
+            apArg1->pTable = zero;
         }
     }
     else
     {
-        apArg1->m4 = 0;
+        apArg1->uiSize = 0;
     }
-    int value = apArg1->m4;
-    apArg1->m8 = value;
-    apArg1->mc = value;
+    int value = apArg1->uiSize;
+    apArg1->uiFree = value;
+    apArg1->uiLastFree = value;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_UIMenuEntry
 
@@ -4083,18 +4083,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists142046EB0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_MenuModeChangeEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists142046EB0();
+    BSTEventSource_MenuModeChangeEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists142046EB0::LockedLists142046EB0() : flag(false)
+BSTEventSource_MenuModeChangeEvent::BSTEventSource_MenuModeChangeEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_MenuModeChangeEvent_ctor
@@ -4126,18 +4126,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists142046F20 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_MenuModeCounterChangedEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists142046F20();
+    BSTEventSource_MenuModeCounterChangedEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists142046F20::LockedLists142046F20() : flag(false)
+BSTEventSource_MenuModeCounterChangedEvent::BSTEventSource_MenuModeCounterChangedEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_MenuModeCounterChangedEvent_ctor
@@ -4169,18 +4169,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists142046F90 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_MenuOpenCloseEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists142046F90();
+    BSTEventSource_MenuOpenCloseEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists142046F90::LockedLists142046F90() : flag(false)
+BSTEventSource_MenuOpenCloseEvent::BSTEventSource_MenuOpenCloseEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_MenuOpenCloseEvent_ctor
@@ -4212,18 +4212,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_TutorialEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists();
+    BSTEventSource_TutorialEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists::LockedLists() : flag(false)
+BSTEventSource_TutorialEvent::BSTEventSource_TutorialEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_TutorialEvent_ctor
@@ -4280,8 +4280,8 @@ struct MenuPtr
 struct UIMenuEntry
 {
     MenuPtr spMenu;
-    void* pCreateFunc;
-    void* pData;
+    void* pfCreate;
+    void* pfStaticUpdate;
 };
 
 
@@ -4290,14 +4290,14 @@ template <class K, class V, class S> class BSTScatterTableEntry
 public:
     BSTScatterTableEntry(BSTScatterTableEntry* apNext, const K& aKey, const V& aValue);
 
-    K kKey;
-    V kValue;
+    K Key;
+    V Value;
     BSTScatterTableEntry* pNext;
 };
 
 // src: PC_PDB_2019 0x142047140
 template <class K, class V, class S> BSTScatterTableEntry<K, V, S>::BSTScatterTableEntry(BSTScatterTableEntry* apNext, const K& aKey, const V& aValue)
-    : kKey(aKey), kValue(aValue), pNext(apNext)
+    : Key(aKey), Value(aValue), pNext(apNext)
 {
 }
 
@@ -4393,20 +4393,20 @@ struct Resource;
 
 void Scaleform_RefCountImpl_AddRef(Resource* resource);
 
-struct ResourcePtr
+struct Scaleform_Ptr_IMenu
 {
-    Resource* resource;
+    Resource* pObject;
 
-    ResourcePtr* Scaleform_Ptr_IMenu_ctor_UI_2(const ResourcePtr& source);
+    Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu_ctor_UI_2(const Scaleform_Ptr_IMenu& source);
 };
 
-ResourcePtr* ResourcePtr::Scaleform_Ptr_IMenu_ctor_UI_2(const ResourcePtr& src)
+Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu::Scaleform_Ptr_IMenu_ctor_UI_2(const Scaleform_Ptr_IMenu& src)
 {
-    if (src.resource)
+    if (src.pObject)
     {
-        Scaleform_RefCountImpl_AddRef(src.resource);
+        Scaleform_RefCountImpl_AddRef(src.pObject);
     }
-    resource = src.resource;
+    pObject = src.pObject;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_IMenu_ctor_UI_2
@@ -4417,18 +4417,18 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_IMenu {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_IMenu_ctor_UI_3(Object* other);
+    Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu_ctor_UI_3(Object* other);
 };
 
 // Takes a reference to the new object.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_IMenu_ctor_UI_3(Object* pobj)
+Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu::Scaleform_Ptr_IMenu_ctor_UI_3(Object* pobj)
 {
     if (pobj)
         Scaleform_RefCountImpl_AddRef(pobj);
-    object = pobj;
+    pObject = pobj;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_IMenu_ctor_UI_3
@@ -4440,13 +4440,13 @@ extern "C" {
 }
 
 struct BSFixedString {
-    uint64_t unk_field_0;
-    uint8_t unk_field_8;
+    uint64_t MenuName;
+    uint8_t bEnteringMenuMode;
 };
 
 BSFixedString* MenuModeChangeEvent_ctor(BSFixedString* self, void* arName, bool abEnteringMenuMode) {
     BSFixedString_ctor_2(self);
-    self->unk_field_8 = abEnteringMenuMode;
+    self->bEnteringMenuMode = abEnteringMenuMode;
     return self;
 }
 }   // namespace ns_MenuModeChangeEvent_ctor
@@ -4458,13 +4458,13 @@ extern "C" {
 }
 
 struct BSFixedString {
-    uint64_t unk_field_0;
-    uint8_t unk_field_8;
+    uint64_t MenuName;
+    uint8_t bOpening;
 };
 
 BSFixedString* MenuOpenCloseEvent_ctor(BSFixedString* self, void* arName, bool abOpening) {
     BSFixedString_ctor_2(self);
-    self->unk_field_8 = abOpening;
+    self->bOpening = abOpening;
     return self;
 }
 }   // namespace ns_MenuOpenCloseEvent_ctor
@@ -4493,35 +4493,35 @@ UIMenuEntry* UIMenuEntry_ctor(UIMenuEntry* self, const UIMenuEntry& aMenuEntry)
 
 // @f4 0x142047410
 namespace ns_BSScrapArray_Scaleform_Ptr_IMenu_dtor {
-struct Entry
+struct Scaleform_Ptr_IMenu
 {
-    void* pointer;
+    void* pObject;
 };
 
-struct Object
+struct BSScrapArray_Scaleform_Ptr_IMenu
 {
     uint8_t unknown000[8];
-    Entry* entries;
+    Scaleform_Ptr_IMenu* pBuffer;
     uint8_t unknown010[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 void Scaleform_RefCountImpl_Release(void* value);
-void BSScrapArrayAllocator_Deallocate(Object* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_Scaleform_Ptr_IMenu* object);
 void BSTArrayBase_dtor(uint32_t* count);
 
-void BSScrapArray_Scaleform_Ptr_IMenu_dtor(Object* object)
+void BSScrapArray_Scaleform_Ptr_IMenu_dtor(BSScrapArray_Scaleform_Ptr_IMenu* object)
 {
-    Entry* entry = object->entries;
+    Scaleform_Ptr_IMenu* entry = object->pBuffer;
     if (entry != NULL)
     {
-        uint32_t count = object->count;
+        uint32_t count = object->iSize;
         if (count != 0)
         {
             uint64_t remaining = count;
             do
             {
-                void* value = entry->pointer;
+                void* value = entry->pObject;
                 if (value != NULL)
                 {
                     Scaleform_RefCountImpl_Release(value);
@@ -4531,9 +4531,9 @@ void BSScrapArray_Scaleform_Ptr_IMenu_dtor(Object* object)
             } while (remaining != 0);
         }
         BSScrapArrayAllocator_Deallocate(object);
-        object->count = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->count);
+    BSTArrayBase_dtor(&object->iSize);
 }
 }   // namespace ns_BSScrapArray_Scaleform_Ptr_IMenu_dtor
 
@@ -4639,35 +4639,35 @@ void BSTEventSinkTutorialEventPtrArray::BSTArray_BSTEventSink_TutorialEvent_BSTA
 
 // @f4 0x142047580  bscore/BSTArray.inl:155
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_dtor {
-struct Entry
+struct Scaleform_Ptr_IMenu
 {
-    void* pointer;
+    void* pObject;
 };
 
-struct Object
+struct BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator
 {
     uint8_t unknown000[8];
-    Entry* entries;
+    Scaleform_Ptr_IMenu* pBuffer;
     uint8_t unknown010[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 void Scaleform_RefCountImpl_Release(void* value);
-void BSScrapArrayAllocator_Deallocate(Object* object);
+void BSScrapArrayAllocator_Deallocate(BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator* object);
 void BSTArrayBase_dtor(uint32_t* count);
 
-void BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_dtor(Object* object)
+void BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_dtor(BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator* object)
 {
-    Entry* entry = object->entries;
+    Scaleform_Ptr_IMenu* entry = object->pBuffer;
     if (entry != NULL)
     {
-        uint32_t count = object->count;
+        uint32_t count = object->iSize;
         if (count != 0)
         {
             uint64_t remaining = count;
             do
             {
-                void* value = entry->pointer;
+                void* value = entry->pObject;
                 if (value != NULL)
                 {
                     Scaleform_RefCountImpl_Release(value);
@@ -4677,9 +4677,9 @@ void BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_dtor(Object* object)
             } while (remaining != 0);
         }
         BSScrapArrayAllocator_Deallocate(object);
-        object->count = 0;
+        object->iSize = 0;
     }
-    BSTArrayBase_dtor(&object->count);
+    BSTArrayBase_dtor(&object->iSize);
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_dtor
 
@@ -4795,20 +4795,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_MenuModeChangeEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_MenuModeChangeEvent_dtor(Object* object) {
+void BSTEventSource_MenuModeChangeEvent_dtor(BSTEventSource_MenuModeChangeEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4818,7 +4818,7 @@ void BSTEventSource_MenuModeChangeEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4828,7 +4828,7 @@ void BSTEventSource_MenuModeChangeEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4846,20 +4846,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_MenuModeCounterChangedEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_MenuModeCounterChangedEvent_dtor(Object* object) {
+void BSTEventSource_MenuModeCounterChangedEvent_dtor(BSTEventSource_MenuModeCounterChangedEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4869,7 +4869,7 @@ void BSTEventSource_MenuModeCounterChangedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4879,7 +4879,7 @@ void BSTEventSource_MenuModeCounterChangedEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4897,20 +4897,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_MenuOpenCloseEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_MenuOpenCloseEvent_dtor(Object* object) {
+void BSTEventSource_MenuOpenCloseEvent_dtor(BSTEventSource_MenuOpenCloseEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4920,7 +4920,7 @@ void BSTEventSource_MenuOpenCloseEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4930,7 +4930,7 @@ void BSTEventSource_MenuOpenCloseEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4948,20 +4948,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_TutorialEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_TutorialEvent_dtor(Object* object) {
+void BSTEventSource_TutorialEvent_dtor(BSTEventSource_TutorialEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4971,7 +4971,7 @@ void BSTEventSource_TutorialEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4981,7 +4981,7 @@ void BSTEventSource_TutorialEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -5011,18 +5011,18 @@ namespace ns_BSTScatterTableEntry_dtor_UIMenuEntry {
 void Scaleform_RefCountImpl_Release(void* object);
 void BSFixedString_dtor(void* object);
 
-struct Object
+struct BSTScatterTableEntry_BSFixedString_UIMenuEntry
 {
     uint8_t unknown000[0x08];
-    void* unknown008;
+    void* Value_spMenu;
     uint8_t unknown010[0x10];
-    void* unknown020;
+    void* pNext;
 };
 
-void BSTScatterTableEntry_dtor_UIMenuEntry(Object* object)
+void BSTScatterTableEntry_dtor_UIMenuEntry(BSTScatterTableEntry_BSFixedString_UIMenuEntry* object)
 {
-    object->unknown020 = 0;
-    void* value = object->unknown008;
+    object->pNext = 0;
+    void* value = object->Value_spMenu;
     if (value)
         Scaleform_RefCountImpl_Release(value);
     BSFixedString_dtor(object);
@@ -5065,20 +5065,20 @@ struct Object;
 void Scaleform_RefCountImpl_AddRef(Object* object);
 void Scaleform_RefCountImpl_Release(Object* object);
 // A reference-counted pointer.  src: reasoned name
-struct ObjectPtr {
-    Object* object;
+struct Scaleform_Ptr_IMenu {
+    Object* pObject;
 
-    ObjectPtr* Scaleform_Ptr_IMenu_operator_assign_UI_3(Object* other);
+    Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu_operator_assign_UI_3(Object* other);
 };
 
 // Takes a reference to the new object and drops the old one.
-ObjectPtr* ObjectPtr::Scaleform_Ptr_IMenu_operator_assign_UI_3(Object* psrc)
+Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu::Scaleform_Ptr_IMenu_operator_assign_UI_3(Object* psrc)
 {
     if (psrc)
         Scaleform_RefCountImpl_AddRef(psrc);
-    if (object)
-        Scaleform_RefCountImpl_Release(object);
-    object = psrc;
+    if (pObject)
+        Scaleform_RefCountImpl_Release(pObject);
+    pObject = psrc;
     return this;
 }
 }   // namespace ns_Scaleform_Ptr_IMenu_operator_assign_UI_3
@@ -5088,23 +5088,23 @@ namespace ns_UIMenuEntry_operator_assign {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* ptr);
 extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
 
-struct Cls {
-    void* ptr00;
-    void* ptr08;
-    void* ptr10;
+struct UIMenuEntry {
+    void* spMenu;
+    void* pfCreate;
+    void* pfStaticUpdate;
 };
 
-extern "C" Cls* UIMenuEntry_operator_assign(Cls* self, Cls* aMenuEntry)
+extern "C" UIMenuEntry* UIMenuEntry_operator_assign(UIMenuEntry* self, UIMenuEntry* aMenuEntry)
 {
-    if (aMenuEntry->ptr00 != nullptr) {
-        Scaleform_RefCountImpl_AddRef(aMenuEntry->ptr00);
+    if (aMenuEntry->spMenu != nullptr) {
+        Scaleform_RefCountImpl_AddRef(aMenuEntry->spMenu);
     }
-    if (self->ptr00 != nullptr) {
-        Scaleform_RefCountImpl_Release(self->ptr00);
+    if (self->spMenu != nullptr) {
+        Scaleform_RefCountImpl_Release(self->spMenu);
     }
-    self->ptr00 = aMenuEntry->ptr00;
-    self->ptr08 = aMenuEntry->ptr08;
-    self->ptr10 = aMenuEntry->ptr10;
+    self->spMenu = aMenuEntry->spMenu;
+    self->pfCreate = aMenuEntry->pfCreate;
+    self->pfStaticUpdate = aMenuEntry->pfStaticUpdate;
     return self;
 }
 }   // namespace ns_UIMenuEntry_operator_assign
@@ -5164,14 +5164,14 @@ int32_t SetCaptureThreadIDFunc_operator_call(void* param_rcx, void* param_rdx, v
 
 // @f4 0x142048050
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_UIMenuEntry {
-struct Object;
+struct BSTScatterTableEntry_BSFixedString_UIMenuEntry;
 
-struct Object
+struct BSTScatterTableEntry_BSFixedString_UIMenuEntry
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* Value_spMenu; // +0x8
     uint8_t pad10[0x10];
-    void* m20; // +0x20
+    void* pNext; // +0x20
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -5181,12 +5181,12 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* Scaleform_RefCountImpl_Release(void*, int);
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_UIMenuEntry(Object* apArg1, int apArg2)
+void* BSTScatterTableEntry_scalar_deleting_dtor_UIMenuEntry(BSTScatterTableEntry_BSFixedString_UIMenuEntry* apArg1, int apArg2)
 {
-    apArg1->m20 = 0;
-    if (apArg1->m8 != 0)
+    apArg1->pNext = 0;
+    if (apArg1->Value_spMenu != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m8, apArg2);
+        Scaleform_RefCountImpl_Release(apArg1->Value_spMenu, apArg2);
     }
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -5209,13 +5209,13 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct Cls {
-    void* ptr;
+struct Scaleform_Ptr_IMenu {
+    void* pObject;
 };
 
-extern "C" Cls* Scaleform_Ptr_IMenu_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu_scalar_deleting_dtor(Scaleform_Ptr_IMenu* self, uint32_t flags)
 {
-    void* p = self->ptr;
+    void* p = self->pObject;
     if (p != nullptr) {
         Scaleform_RefCountImpl_Release(p);
     }
@@ -5296,7 +5296,7 @@ struct Object
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pObject;
 };
 
 struct Elem2_8
@@ -5317,12 +5317,12 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Add(Object* apTh
 	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
-	unsigned __int64 v3 = aValue->u0;
+	unsigned __int64 v3 = aValue->pObject;
 	if (v3)
 	{
 	Scaleform_RefCountImpl_AddRef(v3);
 	}
-	v2->u0 = aValue->u0;
+	v2->u0 = aValue->pObject;
 	}
 	}
 	return v1;
@@ -5343,7 +5343,7 @@ struct Object
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pObject;
 };
 
 struct Elem2_0
@@ -5364,12 +5364,12 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add(Object* apTh
 	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
-	unsigned __int64 v3 = aValue->u0;
+	unsigned __int64 v3 = aValue->pObject;
 	if (v3)
 	{
 	Scaleform_RefCountImpl_AddRef(v3);
 	}
-	v2->u0 = aValue->u0;
+	v2->u0 = aValue->pObject;
 	}
 	}
 	return v1;
@@ -5497,19 +5497,19 @@ namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Clear {
 extern "C" void Scaleform_RefCountImpl_Release(void* obj);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* self);
 
-struct Container {
-    uint64_t unk00;
-    void** data;
+struct BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    void** pBuffer;
     uint64_t unk10;
-    uint32_t size;
+    uint32_t iSize;
     uint32_t pad1c;
 };
 
-extern "C" void BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Clear(Container* self, uint8_t abFreeMemory)
+extern "C" void BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Clear(BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator* self, uint8_t abFreeMemory)
 {
-    void** data = self->data;
+    void** data = self->pBuffer;
     if (data != nullptr) {
-        uint32_t size = self->size;
+        uint32_t size = self->iSize;
         if (size != 0) {
             void** p = data;
             for (uint32_t i = 0; i < size; ++i) {
@@ -5523,7 +5523,7 @@ extern "C" void BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Clear(Contain
         if (abFreeMemory != 0) {
             BSScrapArrayAllocator_Deallocate(self);
         }
-        self->size = 0;
+        self->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Clear
@@ -5575,15 +5575,15 @@ void ObjectPtrArray::BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Clear(bo
 namespace ns_BSTArray_Clear_UIMessage {
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 
-struct Cls {
+struct BSTArray {
     uint32_t flags;
     uint32_t unk04;
     void* data;
     uint8_t unk10[0x1f8];
-    uint32_t unk208;
+    uint32_t iSize;
 };
 
-extern "C" void BSTArray_Clear_UIMessage(Cls* self, uint8_t abFreeMemory)
+extern "C" void BSTArray_Clear_UIMessage(BSTArray* self, uint8_t abFreeMemory)
 {
     uint32_t eax = self->flags >> 0x1f;
     void** rbx = &self->data;
@@ -5596,7 +5596,7 @@ extern "C" void BSTArray_Clear_UIMessage(Cls* self, uint8_t abFreeMemory)
     if (rcx == nullptr) {
         return;
     }
-    uint32_t count = self->unk208;
+    uint32_t count = self->iSize;
     if (eax == 0) {
         rbx = static_cast<void**>(*rbx);
     }
@@ -5613,7 +5613,7 @@ extern "C" void BSTArray_Clear_UIMessage(Cls* self, uint8_t abFreeMemory)
     if (abFreeMemory != 0) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(self);
     }
-    self->unk208 = 0;
+    self->iSize = 0;
 }
 }   // namespace ns_BSTArray_Clear_UIMessage
 
@@ -5641,18 +5641,18 @@ namespace ns_BSTScatterTableKernel_DestructEntry_UIMenuEntry {
 void Scaleform_RefCountImpl_Release(void* object);
 void BSFixedString_dtor(void* object);
 
-struct Object
+struct BSTScatterTableEntry_BSFixedString_UIMenuEntry
 {
     uint8_t unknown000[0x08];
-    void* unknown008;
+    void* Value_spMenu;
     uint8_t unknown010[0x10];
-    void* unknown020;
+    void* pNext;
 };
 
-void BSTScatterTableKernel_DestructEntry_UIMenuEntry(Object* apEntry)
+void BSTScatterTableKernel_DestructEntry_UIMenuEntry(BSTScatterTableEntry_BSFixedString_UIMenuEntry* apEntry)
 {
-    apEntry->unknown020 = 0;
-    void* value = apEntry->unknown008;
+    apEntry->pNext = 0;
+    void* value = apEntry->Value_spMenu;
     if (value)
         Scaleform_RefCountImpl_Release(value);
     BSFixedString_dtor(apEntry);
@@ -5663,15 +5663,15 @@ void BSTScatterTableKernel_DestructEntry_UIMenuEntry(Object* apEntry)
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_DestructItems {
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct PointerList
+struct BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator
 {
-    void* unk00;
-    void** items;
+    void* pScrapHeap;
+    void** pBuffer;
 };
 
-void BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_DestructItems(PointerList* list, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_DestructItems(BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator* list, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    void** ploc = &list->items[aiStartIndex];
+    void** ploc = &list->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (*ploc != 0)
@@ -5685,14 +5685,14 @@ void BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_DestructItems(PointerLis
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_DestructItems {
 void Scaleform_RefCountImpl_Release(void* object);
 
-struct PointerArrayOwner
+struct BSTArray_Scaleform_Ptr_IMenu
 {
-    void** items;
+    void** pBuffer;
 };
 
-void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_DestructItems(PointerArrayOwner* owner, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_DestructItems(BSTArray_Scaleform_Ptr_IMenu* owner, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    void** ploc = &owner->items[aiStartIndex];
+    void** ploc = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (*ploc)
@@ -5770,21 +5770,21 @@ bool BSTHashMapBase_GetAt_UIMenuEntry(TableOwner* owner, void* const& aKey, void
 // 40-byte stride; the key lives at offset 0 and the chain link at offset 0x20.
 struct LookupNode
 {
-    uint64_t key;        // +0x00
-    uint64_t unk08;      // +0x08
-    uint64_t unk10;      // +0x10
-    uint64_t unk18;      // +0x18
-    LookupNode* next;    // +0x20
+    uint64_t Key;        // +0x00
+    uint64_t Value_spMenu;      // +0x08
+    uint64_t Value_pfCreate;      // +0x10
+    uint64_t Value_pfStaticUpdate;      // +0x18
+    LookupNode* pNext;    // +0x20
 };
 
 // Header of the hash table: the bucket count and the end sentinel.
 struct LookupTable
 {
     uint32_t unk00;          // +0x00
-    uint32_t bucketCount;    // +0x04
-    uint32_t unk08;          // +0x08
-    uint32_t unk0c;          // +0x0c
-    LookupNode* end;         // +0x10
+    uint32_t uiSize;    // +0x04
+    uint32_t uiFree;          // +0x08
+    uint32_t uiLastFree;          // +0x0c
+    LookupNode* pTerminator;         // +0x10
 };
 
 // Looks up keyPtr in the table, returning the matching bucket or null.
@@ -5793,20 +5793,20 @@ LookupNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_UIMe
     LookupNode* found = nullptr;
     if (buckets)
     {
-        uint32_t index = (table->bucketCount - 1) & hash;
+        uint32_t index = (table->uiSize - 1) & hash;
         LookupNode* node = &buckets[index];
-        if (node && node->next != found)
+        if (node && node->pNext != found)
         {
             uint64_t key = *keyPtr;
             do
             {
-                if (node->key == key)
+                if (node->Key == key)
                 {
                     found = node;
                     break;
                 }
-                node = node->next;
-            } while (node && node != table->end);
+                node = node->pNext;
+            } while (node && node != table->pTerminator);
         }
     }
     return found;
@@ -5852,37 +5852,37 @@ void* UI_GetMenuOpen_IMenu(void* a, void* apMenu)
 
 // @f4 0x142048a80  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_UIMenuEntry {
-class ScatterTable
+class BSTScatterTableKernel
 {
 public:
     struct Entry
     {
         unsigned char unknown000[0x20];
-        Entry* next;
+        Entry* pNext;
     };
 
     Entry* BSTScatterTableKernel_GetNewEntry_UIMenuEntry(Entry* entries);
 
     unsigned char unknown000[4];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
 };
 
-ScatterTable::Entry* ScatterTable::BSTScatterTableKernel_GetNewEntry_UIMenuEntry(Entry* apTable)
+BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_UIMenuEntry(Entry* apTable)
 {
     Entry* presult = 0;
-    if (freeCount != 0)
+    if (uiFree != 0)
     {
-        uint32_t mask = capacity - 1;
+        uint32_t mask = uiSize - 1;
         do
         {
-            freeIndex = (freeIndex - 1) & mask;
-            Entry* pentry = &apTable[freeIndex];
-            if (pentry->next == 0)
+            uiLastFree = (uiLastFree - 1) & mask;
+            Entry* pentry = &apTable[uiLastFree];
+            if (pentry->pNext == 0)
                 presult = pentry;
         } while (presult == 0);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -5895,9 +5895,9 @@ extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
 
 struct Src {
     uint8_t unk00[8];
-    void* p08;
-    uint64_t v10;
-    uint64_t v18;
+    void* Value_spMenu;
+    uint64_t Value_pfCreate;
+    uint64_t Value_pfStaticUpdate;
 };
 
 class IMenu;
@@ -5911,15 +5911,15 @@ extern "C" void BSTHashMapBase_GetValue_UIMenuEntry(void* a, Src** aWhere, UIMen
 {
     Src* s = *aWhere;
     if (s != nullptr) {
-        if (s->p08 != nullptr) {
-            Scaleform_RefCountImpl_AddRef(s->p08);
+        if (s->Value_spMenu != nullptr) {
+            Scaleform_RefCountImpl_AddRef(s->Value_spMenu);
         }
         if (aValue->spMenu != nullptr) {
             Scaleform_RefCountImpl_Release(aValue->spMenu);
         }
-        aValue->spMenu = s->p08;
-        aValue->pfCreate = s->v10;
-        aValue->pfStaticUpdate = s->v18;
+        aValue->spMenu = s->Value_spMenu;
+        aValue->pfCreate = s->Value_pfCreate;
+        aValue->pfStaticUpdate = s->Value_pfStaticUpdate;
     }
 }
 }   // namespace ns_BSTHashMapBase_GetValue_UIMenuEntry
@@ -5931,9 +5931,9 @@ extern "C" void Scaleform_RefCountImpl_Release(void* ptr);
 
 struct Src {
     uint8_t unk00[8];
-    void* p08;
-    uint64_t v10;
-    uint64_t v18;
+    void* Value_spMenu;
+    uint64_t Value_pfCreate;
+    uint64_t Value_pfStaticUpdate;
 };
 
 class IMenu;
@@ -5947,15 +5947,15 @@ extern "C" void BSTScatterTableBase_GetValueImpl_UIMenuEntry(void* a, Src** aWhe
 {
     Src* s = *aWhere;
     if (s != nullptr) {
-        if (s->p08 != nullptr) {
-            Scaleform_RefCountImpl_AddRef(s->p08);
+        if (s->Value_spMenu != nullptr) {
+            Scaleform_RefCountImpl_AddRef(s->Value_spMenu);
         }
         if (aValue->spMenu != nullptr) {
             Scaleform_RefCountImpl_Release(aValue->spMenu);
         }
-        aValue->spMenu = s->p08;
-        aValue->pfCreate = s->v10;
-        aValue->pfStaticUpdate = s->v18;
+        aValue->spMenu = s->Value_spMenu;
+        aValue->pfCreate = s->Value_pfCreate;
+        aValue->pfStaticUpdate = s->Value_pfStaticUpdate;
     }
 }
 }   // namespace ns_BSTScatterTableBase_GetValueImpl_UIMenuEntry
@@ -6182,59 +6182,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BlurEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BlurEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BlurEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BlurEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BlurEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BlurEvent::BSTEventSource_BlurEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BlurEvent_Notify
 
@@ -6324,59 +6324,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_UIAdvanceMenusFunctionCompleteEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_UIAdvanceMenusFunctionCompleteEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_UIAdvanceMenusFunctionCompleteEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_UIAdvanceMenusFunctionCompleteEvent::BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_Notify
 
@@ -6466,59 +6466,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_MenuModeChangeEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MenuModeChangeEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_MenuModeChangeEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_MenuModeChangeEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_MenuModeChangeEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MenuModeChangeEvent::BSTEventSource_MenuModeChangeEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_MenuModeChangeEvent_Notify
 
@@ -6608,59 +6608,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_MenuModeCounterChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MenuModeCounterChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_MenuModeCounterChangedEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_MenuModeCounterChangedEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_MenuModeCounterChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MenuModeCounterChangedEvent::BSTEventSource_MenuModeCounterChangedEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_MenuModeCounterChangedEvent_Notify
 
@@ -6750,59 +6750,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_MenuOpenCloseEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MenuOpenCloseEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_MenuOpenCloseEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_MenuOpenCloseEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_MenuOpenCloseEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MenuOpenCloseEvent::BSTEventSource_MenuOpenCloseEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_MenuOpenCloseEvent_Notify
 
@@ -6820,11 +6820,11 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_UIMenuEntry
+struct BSTScatterTableEntry_BSFixedString_UIMenuEntry
 {
-    unsigned __int64 key;
-    void* value[3];
-    Entry_BSTScatterTableBase_Rehash_UIMenuEntry* next;
+    unsigned __int64 Key;
+    void* Value[3];
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_UIMenuEntry
@@ -6835,20 +6835,20 @@ struct Table_BSTScatterTableBase_Rehash_UIMenuEntry
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_UIMenuEntry* entries;
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries;
 };
 
-void BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_UIMenuEntry* table, Entry_BSTScatterTableBase_Rehash_UIMenuEntry* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_UIMenuEntry* source);
+void BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_UIMenuEntry* table, BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries, unsigned int hash, BSTScatterTableEntry_BSFixedString_UIMenuEntry* source);
 
 void BSTScatterTableBase_Rehash_UIMenuEntry(Table_BSTScatterTableBase_Rehash_UIMenuEntry* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_UIMenuEntry* poldTable = table->entries;
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_UIMenuEntry* entries = (Entry_BSTScatterTableBase_Rehash_UIMenuEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_UIMenuEntry), 0, false);
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries = (BSTScatterTableEntry_BSFixedString_UIMenuEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_BSFixedString_UIMenuEntry), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -6858,21 +6858,21 @@ void BSTScatterTableBase_Rehash_UIMenuEntry(Table_BSTScatterTableBase_Rehash_UIM
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_UIMenuEntry* pentry = poldTable;
+        BSTScatterTableEntry_BSFixedString_UIMenuEntry* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
                 BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -6888,17 +6888,17 @@ void BSTScatterTableBase_Rehash_UIMenuEntry(Table_BSTScatterTableBase_Rehash_UIM
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove {
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 
-struct Cls {
-    void** data;
+struct BSTArray_Scaleform_Ptr_IMenu {
+    void** pBuffer;
     uint8_t unk08[8];
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern "C" void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(Cls* self, uint32_t aiIndex, uint32_t aiHowMany)
+extern "C" void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(BSTArray_Scaleform_Ptr_IMenu* self, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t n = self->size;
+    uint32_t n = self->iSize;
     if (aiHowMany == n) {
-        void** p = self->data;
+        void** p = self->pBuffer;
         if (p != nullptr) {
             if (n != 0) {
                 uint64_t i = n;
@@ -6911,12 +6911,12 @@ extern "C" void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(Cls* s
                     --i;
                 } while (i != 0);
             }
-            self->size = 0;
+            self->iSize = 0;
         }
         return;
     }
 
-    void** p = self->data + aiIndex;
+    void** p = self->pBuffer + aiIndex;
     if (aiHowMany != 0) {
         uint64_t i = aiHowMany;
         do {
@@ -6929,10 +6929,10 @@ extern "C" void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(Cls* s
         } while (i != 0);
     }
 
-    uint32_t tail = self->size - aiIndex - aiHowMany;
+    uint32_t tail = self->iSize - aiIndex - aiHowMany;
     uint32_t dest = aiIndex + aiHowMany;
-    reinterpret_cast<BSTArrayBase*>(&self->size)->MoveItems(self->data, aiIndex, dest, tail, 8);
-    self->size -= aiHowMany;
+    reinterpret_cast<BSTArrayBase*>(&self->iSize)->MoveItems(self->pBuffer, aiIndex, dest, tail, 8);
+    self->iSize -= aiHowMany;
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove
 
@@ -6954,11 +6954,11 @@ template <class T>
 class BSTArrayIterator
 {
 public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
+    BSTArrayIterator(T* item) : pCurrent(item) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
     ~BSTArrayIterator() {}
 
-    T* ptr;
+    T* pCurrent;
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
@@ -6969,7 +6969,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->data)); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -6993,14 +6993,14 @@ namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveAt {
 // src: reasoned from PC_PDB_2019 0x140fdee10 (BSTArray<BSPointerHandleSmartPointer<Projectile handle>,BSTArrayHeapAllocator>::RemoveFast)
 
 
-class Iterator
+class BSTArrayIterator_BSFixedString
 {
 public:
-    Iterator() : pItem(0) {}
-    Iterator(BSFixedString* apItem) : pItem(apItem) {}
-    Iterator(const Iterator& arOther) : pItem(arOther.pItem) {}
+    BSTArrayIterator_BSFixedString() : pCurrent(0) {}
+    BSTArrayIterator_BSFixedString(BSFixedString* apItem) : pCurrent(apItem) {}
+    BSTArrayIterator_BSFixedString(const BSTArrayIterator_BSFixedString& arOther) : pCurrent(arOther.pCurrent) {}
 
-    BSFixedString* pItem;
+    BSFixedString* pCurrent;
 };
 
 class Array
@@ -7008,20 +7008,20 @@ class Array
 public:
     bool empty() const { return uiSize == 0; }
 
-    unsigned int IndexOf(Iterator aWhere)
+    unsigned int IndexOf(BSTArrayIterator_BSFixedString aWhere)
     {
-        return static_cast<unsigned int>(aWhere.pItem - pData);
+        return static_cast<unsigned int>(aWhere.pCurrent - pData);
     }
 
-    Iterator At(unsigned int auiIndex)
+    BSTArrayIterator_BSFixedString At(unsigned int auiIndex)
     {
         if (empty())
-            return Iterator();
-        return Iterator(pData + auiIndex);
+            return BSTArrayIterator_BSFixedString();
+        return BSTArrayIterator_BSFixedString(pData + auiIndex);
     }
 
     void BSTArray_BSFixedString_BSTArrayHeapAllocator_Remove(unsigned int auiIndex, unsigned int auiHowMany);
-    Iterator BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere);
+    BSTArrayIterator_BSFixedString BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_BSFixedString aWhere);
 
     BSFixedString* pData;   // 00
     uint32_t uiCapacity;     // 08
@@ -7029,7 +7029,7 @@ public:
     uint32_t uiSize;         // 10
 };
 
-Iterator Array::BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveAt(Iterator aWhere)
+BSTArrayIterator_BSFixedString Array::BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator_BSFixedString aWhere)
 {
     unsigned int uiIndex = IndexOf(aWhere);
     BSTArray_BSFixedString_BSTArrayHeapAllocator_Remove(uiIndex, 1);
@@ -7044,17 +7044,17 @@ namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_BSTAr
 
 struct Item
 {
-    uint64_t ptr;
+    uint64_t pObject;
 };
 
-class Iterator
+class BSTArrayIterator_Scaleform_Ptr_IMenu
 {
 public:
-    Iterator() : pItem(0) {}
-    Iterator(Item* apItem) : pItem(apItem) {}
-    Iterator(const Iterator& arOther) : pItem(arOther.pItem) {}
+    BSTArrayIterator_Scaleform_Ptr_IMenu() : pCurrent(0) {}
+    BSTArrayIterator_Scaleform_Ptr_IMenu(Item* apItem) : pCurrent(apItem) {}
+    BSTArrayIterator_Scaleform_Ptr_IMenu(const BSTArrayIterator_Scaleform_Ptr_IMenu& arOther) : pCurrent(arOther.pCurrent) {}
 
-    Item* pItem;
+    Item* pCurrent;
 };
 
 class Array
@@ -7062,20 +7062,20 @@ class Array
 public:
     bool empty() const { return uiSize == 0; }
 
-    unsigned int IndexOf(Iterator aWhere)
+    unsigned int IndexOf(BSTArrayIterator_Scaleform_Ptr_IMenu aWhere)
     {
-        return static_cast<unsigned int>(aWhere.pItem - pData);
+        return static_cast<unsigned int>(aWhere.pCurrent - pData);
     }
 
-    Iterator At(unsigned int auiIndex)
+    BSTArrayIterator_Scaleform_Ptr_IMenu At(unsigned int auiIndex)
     {
         if (empty())
-            return Iterator();
-        return Iterator(pData + auiIndex);
+            return BSTArrayIterator_Scaleform_Ptr_IMenu();
+        return BSTArrayIterator_Scaleform_Ptr_IMenu(pData + auiIndex);
     }
 
     void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_uint(unsigned int auiIndex, unsigned int auiHowMany);
-    Iterator BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere);
+    BSTArrayIterator_Scaleform_Ptr_IMenu BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_Scaleform_Ptr_IMenu aWhere);
 
     Item* pData;   // 00
     uint32_t uiCapacity;     // 08
@@ -7083,7 +7083,7 @@ public:
     uint32_t uiSize;         // 10
 };
 
-Iterator Array::BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(Iterator aWhere)
+BSTArrayIterator_Scaleform_Ptr_IMenu Array::BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(BSTArrayIterator_Scaleform_Ptr_IMenu aWhere)
 {
     unsigned int uiIndex = IndexOf(aWhere);
     BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_uint(uiIndex, 1);
@@ -7093,22 +7093,22 @@ Iterator Array::BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_BS
 
 // @f4 0x14204a100  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_uint {
-struct PtrArray
+struct BSTArray_Scaleform_Ptr_IMenu
 {
-    void** data;
-    uint32_t unk08;
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
-    uint32_t size;
+    uint32_t iSize;
     uint32_t unk14;
 };
 
 void Scaleform_RefCountImpl_Release(void* object);
 
-void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_uint(PtrArray* array, uint32_t aiIndex, uint32_t aiHowMany)
+void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_uint(BSTArray_Scaleform_Ptr_IMenu* array, uint32_t aiIndex, uint32_t aiHowMany)
 {
-    uint32_t tail = array->size - aiIndex - aiHowMany;
+    uint32_t tail = array->iSize - aiIndex - aiHowMany;
     uint32_t moved = tail < aiHowMany ? tail : aiHowMany;
-    void** item = array->data + aiIndex;
+    void** item = array->pBuffer + aiIndex;
     for (uint32_t i = 0; i < aiHowMany; ++i)
     {
         void* object = *item;
@@ -7116,9 +7116,9 @@ void BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_uint(PtrArray
             Scaleform_RefCountImpl_Release(object);
         ++item;
     }
-    uint32_t source = array->size - moved;
-    ((BSTArrayBase*)&array->size)->MoveItems(array->data, aiIndex, source, moved, sizeof(void*));
-    array->size -= aiHowMany;
+    uint32_t source = array->iSize - moved;
+    ((BSTArrayBase*)&array->iSize)->MoveItems(array->pBuffer, aiIndex, source, moved, sizeof(void*));
+    array->iSize -= aiHowMany;
 }
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_RemoveFast_uint
 
@@ -7127,23 +7127,23 @@ namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveFast {
 class BSFixedString {
 public:
     ~BSFixedString();
-    uint64_t data;
+    uint64_t pData;
 };
 
-struct Arr {
-    BSFixedString* data;
-    uint32_t capacity;
+struct BSTArray_BSFixedString {
+    BSFixedString* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0C;
     BSTArrayBase base;
 };
 
-void BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveFast(Arr* arr, uint32_t aiIndex, uint32_t aiHowMany) {
+void BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveFast(BSTArray_BSFixedString* arr, uint32_t aiIndex, uint32_t aiHowMany) {
     uint32_t moveCount = aiHowMany;
     uint32_t tail = arr->base.size - aiIndex - aiHowMany;
     if (tail < moveCount) {
         moveCount = tail;
     }
-    BSFixedString* it = arr->data + aiIndex;
+    BSFixedString* it = arr->pBuffer + aiIndex;
     if (aiHowMany) {
         size_t i = aiHowMany;
         do {
@@ -7153,60 +7153,60 @@ void BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveFast(Arr* arr, uint32_t 
         } while (i);
     }
     uint32_t src = arr->base.size - moveCount;
-    arr->base.MoveItems(arr->data, aiIndex, src, moveCount, sizeof(BSFixedString));
+    arr->base.MoveItems(arr->pBuffer, aiIndex, src, moveCount, sizeof(BSFixedString));
     arr->base.size -= aiHowMany;
 }
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x14204a270  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator {
-struct HashEntry
+struct BSTScatterTableEntry_BSFixedString_UIMenuEntry
 {
-    uint64_t key;
-    uint64_t field_08;
-    uint64_t field_10;
-    uint64_t field_18;
-    HashEntry* next;
+    uint64_t Key;
+    uint64_t Value_spMenu;
+    uint64_t Value_pfCreate;
+    uint64_t Value_pfStaticUpdate;
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_UIMenuEntry(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_BSFixedString_UIMenuEntry* BSTScatterTableKernel_GetNewEntry_UIMenuEntry(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts an entry into a chained scatter table, moving the resident entry when it is not in its home bucket.
-bool BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry_BSFixedString_UIMenuEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
+        BSTScatterTableEntry_BSFixedString_UIMenuEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->pNext = table->pTerminator;
+            --table->uiFree;
         } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_UIMenuEntry(table, entries);
+            BSTScatterTableEntry_BSFixedString_UIMenuEntry* pentry = BSTScatterTableKernel_GetNewEntry_UIMenuEntry(table, entries);
             uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+            BSTScatterTableEntry_BSFixedString_UIMenuEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead)
+                    pcoll = pcoll->pNext;
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
+                pcoll->pNext = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->pNext = table->pTerminator;
             }
         }
         inserted = true;
@@ -7235,11 +7235,11 @@ namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_SetValue 
 extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 
-struct Cls {
-    uint64_t unk00;
-    void* ptr08;
-    uint64_t unk10;
-    uint64_t unk18;
+struct BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry {
+    uint64_t Key;
+    void* Value_spMenu;
+    uint64_t Value_pfCreate;
+    uint64_t Value_pfStaticUpdate;
 };
 
 class IMenu;
@@ -7249,19 +7249,19 @@ struct UIMenuEntry {
     uint64_t pfStaticUpdate;
 };
 
-extern "C" void BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_SetValue(Cls* self, UIMenuEntry* aValue)
+extern "C" void BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_SetValue(BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry* self, UIMenuEntry* aValue)
 {
     void* p = aValue->spMenu;
     if (p != nullptr) {
         Scaleform_RefCountImpl_AddRef(p);
     }
-    void* q = self->ptr08;
+    void* q = self->Value_spMenu;
     if (q != nullptr) {
         Scaleform_RefCountImpl_Release(q);
     }
-    self->ptr08 = aValue->spMenu;
-    self->unk10 = aValue->pfCreate;
-    self->unk18 = aValue->pfStaticUpdate;
+    self->Value_spMenu = aValue->spMenu;
+    self->Value_pfCreate = aValue->pfCreate;
+    self->Value_pfStaticUpdate = aValue->pfStaticUpdate;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_SetValue
 
@@ -7270,11 +7270,11 @@ namespace ns_BSTScatterTableEntry_SetValue_UIMenuEntry {
 extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 
-struct Cls {
-    uint64_t unk00;
-    void* ptr08;
-    uint64_t unk10;
-    uint64_t unk18;
+struct BSTScatterTableEntry_BSFixedString_UIMenuEntry {
+    uint64_t Key;
+    void* Value_spMenu;
+    uint64_t Value_pfCreate;
+    uint64_t Value_pfStaticUpdate;
 };
 
 class IMenu;
@@ -7284,19 +7284,19 @@ struct UIMenuEntry {
     uint64_t pfStaticUpdate;
 };
 
-extern "C" void BSTScatterTableEntry_SetValue_UIMenuEntry(Cls* self, UIMenuEntry* aValue)
+extern "C" void BSTScatterTableEntry_SetValue_UIMenuEntry(BSTScatterTableEntry_BSFixedString_UIMenuEntry* self, UIMenuEntry* aValue)
 {
     void* p = aValue->spMenu;
     if (p != nullptr) {
         Scaleform_RefCountImpl_AddRef(p);
     }
-    void* q = self->ptr08;
+    void* q = self->Value_spMenu;
     if (q != nullptr) {
         Scaleform_RefCountImpl_Release(q);
     }
-    self->ptr08 = aValue->spMenu;
-    self->unk10 = aValue->pfCreate;
-    self->unk18 = aValue->pfStaticUpdate;
+    self->Value_spMenu = aValue->spMenu;
+    self->Value_pfCreate = aValue->pfCreate;
+    self->Value_pfStaticUpdate = aValue->pfStaticUpdate;
 }
 }   // namespace ns_BSTScatterTableEntry_SetValue_UIMenuEntry
 

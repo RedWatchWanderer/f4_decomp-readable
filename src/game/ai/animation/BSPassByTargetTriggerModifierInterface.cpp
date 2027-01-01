@@ -98,7 +98,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (TESObjectREFR: its BSHandleRefObject base at +0x20)
@@ -110,15 +110,15 @@ struct PassByReference {
 extern PassByReference* pPlayer_2;  // the player's reference
 
 // src: modding community (an NiPointer to a reference: releasing it drops the handle reference count)
-struct PassByReferencePointer {
-    PassByReference* object;
+struct NiPointer_Actor {
+    PassByReference* m_pObject;
 
-    PassByReferencePointer() : object(0) {}
-    ~PassByReferencePointer()
+    NiPointer_Actor() : m_pObject(0) {}
+    ~NiPointer_Actor()
     {
-        if (object) {
-            NiRefObject* ref = &object->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if (m_pObject) {
+            NiRefObject* ref = &m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
         }
@@ -126,15 +126,15 @@ struct PassByReferencePointer {
 };
 
 // src: reasoned layout from this function: a form whose type byte (+0x1A) is 0x41
-struct PassByForm {
+struct Actor {
     uint8_t unk00[0x1a];
-    uint8_t formType;  // 1A
+    uint8_t cFormType;  // 1A
 };
 
 // src: reasoned layout from this function
 struct PassByObjectData {
     uint8_t unk000[0x380];
-    PassByForm* form;  // 380
+    Actor* form;  // 380
 };
 
 // src: reasoned layout from this function
@@ -146,16 +146,16 @@ struct hkbBehaviorGraph {
 // src: reasoned layout from this function
 struct hkbCharacter {
     uint8_t unk00[0x80];
-    hkbBehaviorGraph* object;  // 80
+    hkbBehaviorGraph* m_behaviorGraph;  // 80
 };
 
 // src: reasoned layout from this function: the trigger arguments (an owner, and the object that passed by)
 struct hkbContext {
-    hkbCharacter* owner;    // 00
-    hkbBehaviorGraph* object;  // 08
+    hkbCharacter* m_character;    // 00
+    hkbBehaviorGraph* m_rootBehavior;  // 08
 };
 
-bool Actor_GetRider(PassByForm* form, PassByReferencePointer& reference) throw();  // the reference the form stands for
+bool Actor_GetRider(Actor* form, NiPointer_Actor& reference) throw();  // the reference the form stands for
 
 class BSPassByTargetTriggerModifierInterface;
 
@@ -164,14 +164,14 @@ class BSPassByTargetTriggerModifierInterface;
 bool BSPassByTargetTriggerModifierInterface_GetEnabledImpl(BSPassByTargetTriggerModifierInterface* modifier, const hkbContext& arguments)
 {
     bool result = true;
-    hkbBehaviorGraph* object = arguments.object ? arguments.object : arguments.owner->object;
+    hkbBehaviorGraph* object = arguments.m_rootBehavior ? arguments.m_rootBehavior : arguments.m_character->m_behaviorGraph;
     if (object && object->data) {
-        PassByForm* form = object->data->form;
-        form = form->formType == 0x41 ? form : 0;
+        Actor* form = object->data->form;
+        form = form->cFormType == 0x41 ? form : 0;
         if (form) {
-            PassByReferencePointer reference;
+            NiPointer_Actor reference;
             if (Actor_GetRider(form, reference)) {
-                result = reference.object != pPlayer_2;
+                result = reference.m_pObject != pPlayer_2;
             }
         }
     }
@@ -219,12 +219,12 @@ struct Owner {
 
 struct IndirectRef {
     char     pad0[0x80];
-    Owner*   owner;
+    Owner*   m_behaviorGraph;
 };
 
 struct SourceRef {
-    IndirectRef* direct;
-    Owner*       indirect;
+    IndirectRef* m_character;
+    Owner*       m_rootBehavior;
 };
 
 // BSPassByTargetTriggerModifierInterface, virtual function slot 2.  src: RTTI
@@ -239,7 +239,7 @@ void BSPassByTargetTriggerModifierInterface_GetInfoImpl(void* self, SourceRef* s
     out->y = tmp.y;
     out->z = tmp.z;
 
-    Owner* owner = source->indirect ? source->indirect : source->direct->owner;
+    Owner* owner = source->m_rootBehavior ? source->m_rootBehavior : source->m_character->m_behaviorGraph;
     if (!owner)
         return;
     MidNode* node = owner->child;

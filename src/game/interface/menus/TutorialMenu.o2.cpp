@@ -66,8 +66,8 @@ void DestroyNiPtrArray() {
 namespace ns_atexit_TutorialMenu_TutorialsShownA {
 struct ArrayStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 extern ArrayStorage TutorialMenu_TutorialsShownA;
@@ -80,7 +80,7 @@ void BSTArrayHeapAllocator_dtor(ArrayStorage* storage);
 
 void atexit_TutorialMenu_TutorialsShownA()
 {
-    if (TutorialMenu_TutorialsShownA.entries)
+    if (TutorialMenu_TutorialsShownA.pBuffer)
     {
         BSTArray_DEFAULT_OBJECT_BSTArrayHeapAllocator_DestructItems(&TutorialMenu_TutorialsShownA, 0, TutorialMenu_TutorialsShownA_iSize);
         BSTArrayHeapAllocator_Deallocate(&TutorialMenu_TutorialsShownA);

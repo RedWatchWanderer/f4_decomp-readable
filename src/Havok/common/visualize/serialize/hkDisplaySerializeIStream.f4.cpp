@@ -37,9 +37,9 @@ struct ErrorDetails;
 
 // src: PC_PDB_2019 hkSerializeUtil::LoadOptions
 struct LoadOptions {
-    LoadOptions() : unk00(0), m_classNameReg(0), m_typeInfoReg(0) {}
+    LoadOptions() : m_storage(0), m_classNameReg(0), m_typeInfoReg(0) {}
 
-    int unk00;
+    int m_storage;
     void* m_classNameReg;
     void* m_typeInfoReg;
 };

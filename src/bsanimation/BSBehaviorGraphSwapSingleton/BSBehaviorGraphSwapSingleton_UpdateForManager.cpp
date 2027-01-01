@@ -74,7 +74,7 @@ public:
 struct BehaviorGraphSwapData {
     SubgraphHandle SubgraphHandle;
     const SharedBehaviorGraphData* pSharedData;
-    char cSymbolMap[0x30];
+    char SymbolMapA[0x30];
     unsigned char ucUseCount;
     bool bWaitingForRemove;
     bool IsInUse() const { return ucUseCount > 0 || bWaitingForRemove; } // src: reasoned (inline test the code repeats)
@@ -85,7 +85,7 @@ template <class T, class Allocator, unsigned int Count>
 class BSTObjectArena : public Allocator {
 public:
     struct Page {
-        T Buffer[Count];
+        T cBuffer[Count];
         Page* pNext;
     };
     struct iterator {
@@ -94,10 +94,10 @@ public:
         T& operator*() const { return *pCurrPos; }
         iterator& operator++() {
             ++pCurrPos;
-            if (pCurrPos >= pCurrPage->Buffer + Count) {
+            if (pCurrPos >= pCurrPage->cBuffer + Count) {
                 pCurrPage = pCurrPage->pNext;
                 if (pCurrPage)
-                    pCurrPos = pCurrPage->Buffer;
+                    pCurrPos = pCurrPage->cBuffer;
             }
             return *this;
         }
@@ -107,15 +107,15 @@ public:
 
     BSTObjectArena()
         : pHead(nullptr), ppTail(&pHead), pCurr(nullptr), pAvail(nullptr),
-          pCurrAddPos(nullptr), pCurrHeadPos(nullptr), uiSize(0) {}
+          pCurrAddPos(nullptr), pCurrHeadPos(nullptr), Size(0) {}
     ~BSTObjectArena();
 
     T* Fixup(T* apPos) const {
         T* pPos = apPos;
-        if (pCurr && apPos >= pCurr->Buffer + Count) {
+        if (pCurr && apPos >= pCurr->cBuffer + Count) {
             Page* pNext = pCurr->pNext;
             if (pNext)
-                pPos = pNext->Buffer;
+                pPos = pNext->cBuffer;
         }
         return pPos;
     }
@@ -131,11 +131,11 @@ public:
     Page* pAvail;
     T* pCurrAddPos;
     T* pCurrHeadPos;
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 struct lambda_9f609f42a18d705985ccca5b40baa3d7 {
-    BSTObjectArena<BShkbAnimationGraph*, BSTObjectArenaScrapAlloc, 32>* pGraphToUpdateForA;
+    BSTObjectArena<BShkbAnimationGraph*, BSTObjectArenaScrapAlloc, 32>* graphToUpdateForA;
 };
 
 struct BShkbAnimationGraphSwapData {

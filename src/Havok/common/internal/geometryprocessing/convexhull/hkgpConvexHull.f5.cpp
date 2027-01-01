@@ -1733,7 +1733,7 @@ struct hkgpConvexHullImplList
     unsigned int m_uid;
 };
 
-struct hkgpConvexHullImplMesh : public hkReferencedObject
+struct hkgpAbstractMesh : public hkReferencedObject
 {
     hkgpConvexHullImplList m_vertices;
     hkgpConvexHullImplList m_triangles;
@@ -1750,7 +1750,7 @@ class hkgpConvexHullImpl
 public:
     hkgpConvexHull::BuildConfig m_config;
     hkgpConvexHull* m_hull;
-    hkgpConvexHullImplMesh m_mesh;
+    hkgpAbstractMesh m_mesh;
     hkArray<hkVector4f, hkContainerHeapAllocator> m_pendings;
     hkArray<hkVector4f, hkContainerHeapAllocator> m_planes;
     hkArray<hkFourTransposedPointsf, hkContainerHeapAllocator> m_supportCache;
@@ -3408,29 +3408,29 @@ class hkgpConvexHullImpl
                 prev->m_next = next;
             else
                 m_used = next;
-            --m_size;
+            --m_numUsed;
             VertexBlock *block = static_cast<PooledVertex *>(v)->m_block;
             if (--block->m_used == 0)
             {
                 if (block->m_prev)
                     block->m_prev->m_next = block->m_next;
                 else
-                    m_blocks = block->m_next;
+                    m_allocator = block->m_next;
                 if (block->m_next)
                     block->m_next->m_prev = block->m_prev;
                 hkContainerHeapAllocator().get(this).blockFree(block, sizeof(VertexBlock));
             }
         }
-        VertexBlock *m_blocks;
+        VertexBlock *m_allocator;
         Vertex *m_used;
-        int m_size;
+        int m_numUsed;
     };
 
     struct TrianglePool
     {
-        void *m_blocks;
+        void *m_allocator;
         Triangle *m_used;
-        int m_size;
+        int m_numUsed;
     };
 
     struct Mesh
@@ -3450,7 +3450,7 @@ class hkgpConvexHullImpl
 
     __forceinline void getVertexPositions(hkArray<hkVector4f, hkContainerHeapAllocator> &out) const
     {
-        hkVector4f *p = out.expandBy(m_mesh.m_vertices.m_size);
+        hkVector4f *p = out.expandBy(m_mesh.m_vertices.m_numUsed);
         for (const Vertex *v = m_mesh.m_vertices.m_used; v; v = v->m_next)
         {
             *p++ = v->m_source;
@@ -3550,15 +3550,15 @@ __forceinline void hkgpConvexHullImpl::decimate3D(int &numVerticesToKeep, bool c
         }
         numVerticesToKeep = 4;
     }
-    if (m_mesh.m_vertices.m_size > numVerticesToKeep)
+    if (m_mesh.m_vertices.m_numUsed > numVerticesToKeep)
     {
         const bool hasIndexing = m_hasIndexing;
         hkArray<hkVector4f, hkContainerHeapAllocator> backupVertices;
         const bool hasMassProperties = m_hasMassProperties;
-        const hkResult r0 = backupVertices.reserve(m_mesh.m_vertices.m_size);
+        const hkResult r0 = backupVertices.reserve(m_mesh.m_vertices.m_numUsed);
         hkArray<SortedEdge, hkContainerHeapAllocator> edges;
-        const hkResult r1 = edges.reserveExactly(m_mesh.m_vertices.m_size);
-        while (m_mesh.m_vertices.m_size > numVerticesToKeep)
+        const hkResult r1 = edges.reserveExactly(m_mesh.m_vertices.m_numUsed);
+        while (m_mesh.m_vertices.m_numUsed > numVerticesToKeep)
         {
             backupVertices.clear();
             getVertexPositions(backupVertices);
@@ -3603,7 +3603,7 @@ __forceinline void hkgpConvexHullImpl::decimate3D(int &numVerticesToKeep, bool c
                 v->m_scratch = 0.0f;
             }
             hkAlgorithm::quickSort(edges.begin(), edges.getSize());
-            const int numToRemove = m_mesh.m_vertices.m_size - numVerticesToKeep;
+            const int numToRemove = m_mesh.m_vertices.m_numUsed - numVerticesToKeep;
             int numRemoved;
             for (numRemoved = 0; numRemoved < numToRemove; ++numRemoved)
             {
@@ -3679,7 +3679,7 @@ __forceinline void hkgpConvexHullImpl::decimate2D(int &numVerticesToKeep, bool c
         }
         numVerticesToKeep = 3;
     }
-    if (m_mesh.m_vertices.m_size > numVerticesToKeep)
+    if (m_mesh.m_vertices.m_numUsed > numVerticesToKeep)
     {
         const bool hasMassProperties = m_hasMassProperties;
         const bool hasIndexing = m_hasIndexing;
@@ -3711,7 +3711,7 @@ __forceinline void hkgpConvexHullImpl::decimate2D(int &numVerticesToKeep, bool c
             }
             m_mesh.m_vertices.hkgpAbstractMeshDefinitions_List_release_hkgpConvexHullImpl(vertices[best]);
             vertices.clear();
-        } while (m_mesh.m_vertices.m_size > numVerticesToKeep);
+        } while (m_mesh.m_vertices.m_numUsed > numVerticesToKeep);
         refitDomainFromSources();
         if (result && containment)
         {

@@ -310,9 +310,9 @@ public:
     void *other[6];
     Enchantments *(*enchantments)(TBO_InstanceData *);
   } *methods;
-  long refs;
+  long uiRefCount;
   void release() {
-    if (!_InterlockedDecrement(&refs))
+    if (!_InterlockedDecrement(&uiRefCount))
       methods->destroy(this, 1);
   }
 };
@@ -343,17 +343,17 @@ public:
 class BGSExplosion {
 public:
   char formAndModel[0x120];
-  float damage, innerRadius, outerRadius;
+  float Data_fDamage, Data_fInnerRadius, Data_fOuterRadius;
 };
 class BGSProjectile {
 public:
   char form[0xc0];
-  unsigned flags;
+  unsigned Data_iFlags;
   char projectileData[0x24];
-  BGSExplosion *explosion;
-  bool isExplosive() const { return hasFlag(1) && explosion; }
-  BGSExplosion *getExplosion() const { return explosion; }
-  bool hasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+  BGSExplosion *Data_pExplosionType;
+  bool isExplosive() const { return hasFlag(1) && Data_pExplosionType; }
+  BGSExplosion *getExplosion() const { return Data_pExplosionType; }
+  bool hasFlag(unsigned bit) const { return ((Data_iFlags >> bit) & 1) != 0; }
 };
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -365,12 +365,12 @@ struct NiRefObject {
       DeleteThis();
   }
 };
-struct NiReference {
-  NiRefObject *ptr;
-  NiReference(NiRefObject *value = 0) : ptr(value) {}
-  ~NiReference() {
-    if (ptr)
-      ptr->release();
+struct NiPointer_BGSAttackData {
+  NiRefObject *m_pObject;
+  NiPointer_BGSAttackData(NiRefObject *value = 0) : m_pObject(value) {}
+  ~NiPointer_BGSAttackData() {
+    if (m_pObject)
+      m_pObject->release();
   }
 };
 struct DamageImpactData {
@@ -415,7 +415,7 @@ class HitData {
 public:
   DamageImpactData ImpactData;
   unsigned hAggressor, hTarget, hSourceRef;
-  NiReference spAttackData;
+  NiPointer_BGSAttackData spAttackData;
   BGSObjectInstance Weapon;
   void *pCriticalEffect, *pHitEffect;
   VATSCommand *spVATSCommand;
@@ -466,10 +466,10 @@ float HitData::PredictBaseDamage(Actor *apAggressor, Actor *apTarget,
     HitData secondaryHitData;
     secondaryHitData.uiFlags |= HitData_Flag::HD_PREDICT_BASE_DAMAGE;
     float fexplosionPower =
-        CombatFormulas_CalcExplosionPower(explosion->innerRadius, explosion->outerRadius,
+        CombatFormulas_CalcExplosionPower(explosion->Data_fInnerRadius, explosion->Data_fOuterRadius,
                       projectile->hasFlag(2) ? fCombatPredictDamageExplosionAltDistance_uValue_str : fCombatPredictDamageExplosionDistance_uValue_str);
     HitData_InitializeExplosionData_BGSObjectInstanceT(&secondaryHitData, apAggressor, apTarget, arWeapon,
-                  *explosion, explosion->damage, fexplosionPower);
+                  *explosion, explosion->Data_fDamage, fexplosionPower);
     fsecondaryDamage = secondaryHitData.fHealthDamage;
   }
   DamageVisitor visitor = {fsecondaryDamage};
@@ -726,26 +726,26 @@ typedef BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal> DamageTypePair;   /
 struct TESObjectWEAP::InstanceData : public TBO_InstanceData
 {
     uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
-    uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
-    uint64_t uiUnknown40;   // meaning unknown
-    uint64_t uiUnknown48;   // meaning unknown
-    uint64_t uiUnknown50;   // meaning unknown
-    uint64_t uiUnknown58;   // meaning unknown
-    uint64_t uiUnknown60;   // meaning unknown
-    uint64_t uiUnknown68;   // meaning unknown
-    uint64_t uiUnknown70;   // meaning unknown
-    uint64_t uiUnknown78;   // meaning unknown
-    uint64_t uiUnknown80;   // meaning unknown
-    uint64_t uiUnknown88;   // meaning unknown
-    uint64_t uiUnknown90;   // meaning unknown
-    uint64_t uiUnknown98;   // meaning unknown
-    uint64_t uiUnknownA0;   // meaning unknown
-    uint64_t uiUnknownA8;   // meaning unknown
+    uint64_t pAttackSound;   // meaning unknown
+    uint64_t pAttackSound2D;   // meaning unknown
+    uint64_t pAttackLoop;   // meaning unknown
+    uint64_t pAttackFailSound;   // meaning unknown
+    uint64_t pIdleSound;   // meaning unknown
+    uint64_t pEquipSound;   // meaning unknown
+    uint64_t pUnEquipSound;   // meaning unknown
+    uint64_t pFastEquipSound;   // meaning unknown
+    uint64_t pBlockBashData;   // meaning unknown
+    uint64_t pImpactDataSet;   // meaning unknown
+    uint64_t pNPCAddAmmoList;   // meaning unknown
+    uint64_t pAmmo;   // meaning unknown
+    uint64_t pEquipSlot;   // meaning unknown
+    uint64_t pEffect;   // meaning unknown
+    uint64_t pKeywords;   // meaning unknown
+    uint64_t pAimModel;   // meaning unknown
+    uint64_t pZoomData;   // meaning unknown
+    uint64_t pRangedData;   // meaning unknown
+    uint64_t pEnchantments;   // meaning unknown
+    uint64_t pMaterialSwapA;   // meaning unknown
     BSTArray<DamageTypePair>* pDamageTypesA;   // +0xb0
 };
 
@@ -820,7 +820,7 @@ public:
     uint64_t uiUnknown18;   // meaning unknown
     uint64_t uiUnknown20;   // meaning unknown
     uint64_t uiUnknown28;   // meaning unknown
-    uint64_t uiUnknown30;   // meaning unknown
+    uint64_t ImpactData_spColObj;   // meaning unknown
     uint64_t uiUnknown38;   // meaning unknown
     BSPointerHandle<Actor> hAggressor;   // +0x40
     BSPointerHandle<Actor> hTarget;      // +0x44
@@ -865,9 +865,9 @@ public:
   struct Methods {
     void (*destroy)(TBO_InstanceData *, unsigned);
   } *methods;
-  long references;
+  long uiRefCount;
   void Release() throw() {
-    if (!_InterlockedDecrement(&references))
+    if (!_InterlockedDecrement(&uiRefCount))
       methods->destroy(this, 1);
   }
 };
@@ -916,18 +916,18 @@ struct ActorState {
 };
 struct CombatController {
   char state[0x88];
-  float lastCombatTime;
+  float UpdateTimer_fStartTime;
 };
 struct CombatGroup {
   char state[0x98];
-  unsigned targetCount;
+  unsigned uiSearchCount;
   char data[0x110 - 0x9c];
-  unsigned detectedCount;
+  unsigned uiInitializedMemberCount;
 };
 struct TESRace {
   char raceData[0x1d8];
-  unsigned flags;
-  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
+  unsigned Data_uiFlags2;
+  bool HasFlag(unsigned bit) const { return (Data_uiFlags2 >> bit) & 1; }
 };
 class Actor : public TESForm, public BSHandleRefObject {
 public:
@@ -942,7 +942,7 @@ public:
   char refState[0x110 - 0x60];
   ActorState state;
   char actorState[0x328 - 0x118];
-  CombatController *combatController;
+  CombatController *pCombatController;
   char processData[0x418 - 0x330];
   TESRace *pRace;
   bool IsDead(bool check) throw() {
@@ -1035,13 +1035,13 @@ public:
   char data[0x2cf];
   unsigned char type;
 };
-struct WeaponInstance {
+struct BGSObjectInstanceT_TESObjectWEAP {
   TESObjectWEAP *pObject;
   TBO_InstanceData *spInstanceData;
 };
 struct VATSCommand {
   char data[0x118];
-  float damageMult;
+  float fDamageMult;
   char target[6];
   unsigned char flags;
 };
@@ -1054,7 +1054,7 @@ class HitData {
   char ImpactData[0x40];
   ActorHandle hAggressor, hTarget;
   char sourceAndAttack[0x10];
-  WeaponInstance Weapon;
+  BGSObjectInstanceT_TESObjectWEAP Weapon;
   void *pCriticalEffect, *pHitEffect;
   VATSCommand *spVATSCommand;
   void *pAmmo, *pDamageTypesA;
@@ -1107,15 +1107,15 @@ void HitData::AdjustAttackDamage() {
       aggressor == TESObjectREFR_pPlayerRefr && target &&
       (target->formType == 0x41 ? target : 0) && !target->IsDead(false) &&
       Actor_IsSneaking(aggressor)) {
-    CombatController *pcombatController = target->combatController;
+    CombatController *pcombatController = target->pCombatController;
     CombatGroup *pcombatGroup = target->GetCombatGroup();
-    bool hasTargets = pcombatGroup && pcombatGroup->targetCount > 0;
+    bool hasTargets = pcombatGroup && pcombatGroup->uiSearchCount > 0;
     bool inCombat =
         pcombatController &&
-        AITimer_fTimer - pcombatController->lastCombatTime >= fCombatSneakAttackCombatTimeThreshold_uValue_str &&
+        AITimer_fTimer - pcombatController->UpdateTimer_fStartTime >= fCombatSneakAttackCombatTimeThreshold_uValue_str &&
         Actor_IsInCombatWithActor(target, aggressor);
     if (hasTargets || !inCombat ||
-        (pcombatGroup && !(pcombatGroup->detectedCount > 0u) &&
+        (pcombatGroup && !(pcombatGroup->uiInitializedMemberCount > 0u) &&
          Actor_RequestDetectionLevel(target, aggressor, DETECTION_PRIORITY_VERY_LOW) <= 0)) {
       bool ranged = Weapon.pObject && Weapon.pObject->type >= 7 &&
                     Weapon.pObject->type <= 9;
@@ -1145,7 +1145,7 @@ void HitData::AdjustAttackDamage() {
     fdamageMult *= count > 1 ? fCombatDamageMeleeCrippledMultipleMult_uValue_str : count ? fCombatDamageMeleeCrippledSingleMult_uValue_str : 1.0f;
   }
   if (spVATSCommand)
-    fdamageMult *= spVATSCommand->damageMult;
+    fdamageMult *= spVATSCommand->fDamageMult;
   fdamageMult *= fBonusHealthDamageMult;
   fHealthDamage *= fdamageMult;
   fPhysicalDamage *= fdamageMult;
@@ -1401,9 +1401,9 @@ public:
   struct Methods {
     void (*destroy)(TBO_InstanceData *, unsigned);
   } *methods;
-  long refs;
+  long uiRefCount;
   void release() {
-    if (!_InterlockedDecrement(&refs))
+    if (!_InterlockedDecrement(&uiRefCount))
       methods->destroy(this, 1);
   }
 };
@@ -1411,7 +1411,7 @@ class TESForm {
 public:
   virtual ~TESForm();
   char formData[0x12];
-  unsigned char formType;
+  unsigned char cFormType;
 };
 class ActorValue {
 public:
@@ -1496,7 +1496,7 @@ struct lambda_86cde3556b99907f66e79f12c3ac3a61 {
 // src: PC_PDB_2019 0x140fc2110
 int lambda_86cde3556b99907f66e79f12c3ac3a61::operator()(TESForm *apForm,
                                                          unsigned auiValue) const {
-  if (apForm && auiValue && apForm->formType == 0xc) {
+  if (apForm && auiValue && apForm->cFormType == 0xc) {
     BGSDamageType *damageType = static_cast<BGSDamageType *>(apForm);
     if (!apTarget || !Actor_IsImmune(apTarget, *damageType)) {
       float one = 1.0f;

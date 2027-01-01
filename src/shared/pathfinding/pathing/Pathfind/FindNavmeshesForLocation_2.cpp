@@ -242,26 +242,26 @@ public:
     uint32_t GetLinkedNavmeshID(uint16_t ausLink) const
     {
         uint32_t uiID = 0;
-        if (ausLink < usConnectionCount) {
-            if (pConnections)
-                uiID = pConnections[ausLink];
+        if (ausLink < usAdjacentMeshCount) {
+            if (pAdjacentMeshesA)
+                uiID = pAdjacentMeshesA[ausLink];
         } else {
-            uint16_t usOverlap = ausLink - usConnectionCount;
-            if (usOverlap < Overlaps.size)
-                uiID = static_cast<const uint32_t*>(Overlaps.QBuffer())[usOverlap];
+            uint16_t usOverlap = ausLink - usAdjacentMeshCount;
+            if (usOverlap < AdjacentDynamicMeshesA.size)
+                uiID = static_cast<const uint32_t*>(AdjacentDynamicMeshesA.QBuffer())[usOverlap];
         }
         return uiID;
     }
-    uint16_t GetLinkCount() const { return usConnectionCount + static_cast<uint16_t>(Overlaps.size); }
+    uint16_t GetLinkCount() const { return usAdjacentMeshCount + static_cast<uint16_t>(AdjacentDynamicMeshesA.size); }
 
-    uint32_t uiNavmeshID;   // 0x00
-    uint32_t unresolved_04;
+    uint32_t NavMeshID;   // 0x00
+    uint32_t ApproxLocation_x;
     void* unresolved_08;
-    void* unresolved_10;
-    const uint32_t* pConnections;   // 0x18
-    BSTArray<uint32_t> Overlaps;   // 0x20
-    uint16_t unresolved_38;
-    uint16_t usConnectionCount;   // 0x3a
+    void* pConnectedDoorsA;
+    const uint32_t* pAdjacentMeshesA;   // 0x18
+    BSTArray<uint32_t> AdjacentDynamicMeshesA;   // 0x20
+    uint16_t usConnectedDoorCount;
+    uint16_t usAdjacentMeshCount;   // 0x3a
 };
 
 // The map of every navmesh info.  src: PC_PDB_2019 (class key); slot names reasoned

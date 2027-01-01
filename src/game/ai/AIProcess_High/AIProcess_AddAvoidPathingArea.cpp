@@ -23,9 +23,9 @@ struct BSPathingAvoidNode
 // One avoid area of an actor's high process.  // src: PDB 1.10.155
 struct AvoidAreaStruct
 {
-    BSPathingAvoidNode kData;             // 0x00
-    float fTimeToExpire;             // 0x24
-    TESObjectREFR* pRef;             // 0x28  the reference the area is centred on
+    BSPathingAvoidNode AvoidNode;             // 0x00
+    float fTimeExpire;             // 0x24
+    TESObjectREFR* pRefObj;             // 0x28  the reference the area is centred on
     AvoidAreaStruct* pNext;          // 0x30  newest area of the chain
 };
 
@@ -56,8 +56,8 @@ void AIProcess_AddAvoidPathingArea(AIProcess* this_, Actor* apActor, NiPoint3 co
     AvoidAreaStruct* pavoidstruct = static_cast<AvoidAreaStruct*>(MemoryManager::Instance().Allocate(sizeof(AvoidAreaStruct), 0, false));
     if (pavoidstruct != nullptr)
     {
-        pavoidstruct->fTimeToExpire = FLT_MAX;
-        pavoidstruct->pRef = nullptr;
+        pavoidstruct->fTimeExpire = FLT_MAX;
+        pavoidstruct->pRefObj = nullptr;
         pavoidstruct->pNext = nullptr;
     }
     else
@@ -71,9 +71,9 @@ void AIProcess_AddAvoidPathingArea(AIProcess* this_, Actor* apActor, NiPoint3 co
     kData.fCost = 50.0f;
     kData.eType = 0.0f;
 
-    pavoidstruct->kData = kData;
-    pavoidstruct->pRef = apRef;
-    pavoidstruct->fTimeToExpire = afTimeToExpire;
+    pavoidstruct->AvoidNode = kData;
+    pavoidstruct->pRefObj = apRef;
+    pavoidstruct->fTimeExpire = afTimeToExpire;
 
     TESObjectREFR_SetTargeted(apRef, true);
 

@@ -139,16 +139,16 @@ public:
     NiCloningProcess()
         : pkCloneMap(BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256)
         , pkProcessMap(BSTScatterTableKernel_deadbeef_NiObject_bool_256)
-        , eCopyType(NiObjectNET_ms_eCopyType)
-        , cAppendChar(NiObjectNET_ms_cAppendCharacter)
+        , m_eCopyType(NiObjectNET_ms_eCopyType)
+        , m_cAppendChar(NiObjectNET_ms_cAppendCharacter)
     {}
 
     void* pCloneMapPrefix;
     CloneMapTable pkCloneMap;
     void* pProcessMapPrefix;
     ProcessMapTable pkProcessMap;
-    uint32_t eCopyType;
-    uint8_t cAppendChar;
+    uint32_t m_eCopyType;
+    uint8_t m_cAppendChar;
     NiPoint3 Scale;
 };
 
@@ -286,7 +286,7 @@ namespace ns_BGSTypedKeywordValueArray_4_LoadData {
 class TESFile {
 public:
     uint8_t unk00[0x2b8];
-    uint32_t uiChunkSize;
+    uint32_t m_actualChunkSize;
     bool GetChunkData(void* apBuffer, uint32_t auiMaxSize);
 };
 
@@ -307,13 +307,13 @@ public:
 class MemoryManager {
 public:
     struct AutoScrapBuffer {
-        void* pBuffer;
+        void* pPtr;
         AutoScrapBuffer(size_t auiSize, size_t auiAlign);
         ~AutoScrapBuffer();
     };
 protected:
     static void UpdateInitState(char* apMem, uint32_t* apState);
-    friend struct TypedKeywordValue;
+    friend struct BGSTypedKeywordValue_4;
 public:
     void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAlign);
 };
@@ -321,9 +321,9 @@ public:
 extern "C" char MemoryManager_Instance_cbuffer[1];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
-struct TypedKeywordValue {
-    uint16_t usKeywordIndex;
-    __forceinline TypedKeywordValue() : usKeywordIndex(0xFFFF) {}
+struct BGSTypedKeywordValue_4 {
+    uint16_t KeywordIndex;
+    __forceinline BGSTypedKeywordValue_4() : KeywordIndex(0xFFFF) {}
     void* operator new[](size_t auiSize) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -343,7 +343,7 @@ static __forceinline BGSKeyword* ResolveKeyword(uint32_t auiFormID, TESForm* apF
 template <int N>
 class BGSTypedKeywordValueArray {
 public:
-    TypedKeywordValue* pArray;
+    BGSTypedKeywordValue_4* pArray;
     uint32_t uiSize;
 
     void LoadData(TESFile* apFile, TESForm* apForm);
@@ -352,17 +352,17 @@ public:
 // src: PC_PDB_2019 0x1402f6bc0
 template <>
 void BGSTypedKeywordValueArray<4>::LoadData(TESFile* apFile, TESForm* apOwner) {
-    uiSize = apFile->uiChunkSize >> 2;
+    uiSize = apFile->m_actualChunkSize >> 2;
     if (uiSize) {
-        pArray = new TypedKeywordValue[uiSize];
+        pArray = new BGSTypedKeywordValue_4[uiSize];
         MemoryManager::AutoScrapBuffer buff(static_cast<size_t>(uiSize) * 4, 8);
-        uint32_t* pIDs = static_cast<uint32_t*>(buff.pBuffer);
+        uint32_t* pIDs = static_cast<uint32_t*>(buff.pPtr);
         apFile->GetChunkData(pIDs, uiSize * 4);
         for (uint32_t i = 0; i < uiSize; ++i) {
-            TypedKeywordValue* pDst = &pArray[i];
+            BGSTypedKeywordValue_4* pDst = &pArray[i];
             BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
             if (pKw) {
-                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::InstantiationFilter));
+                pDst->KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::InstantiationFilter));
             }
         }
     }
@@ -374,7 +374,7 @@ namespace ns_BGSTypedKeywordValueArray_5_LoadData {
 class TESFile {
 public:
     uint8_t unk00[0x2b8];
-    uint32_t uiChunkSize;
+    uint32_t m_actualChunkSize;
     bool GetChunkData(void* apBuffer, uint32_t auiMaxSize);
 };
 
@@ -395,13 +395,13 @@ public:
 class MemoryManager {
 public:
     struct AutoScrapBuffer {
-        void* pBuffer;
+        void* pPtr;
         AutoScrapBuffer(size_t auiSize, size_t auiAlign);
         ~AutoScrapBuffer();
     };
 protected:
     static void UpdateInitState(char* apMem, uint32_t* apState);
-    friend struct TypedKeywordValue;
+    friend struct BGSTypedKeywordValue_5;
 public:
     void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAlign);
 };
@@ -409,9 +409,9 @@ public:
 extern "C" char MemoryManager_Instance_cbuffer[1];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
-struct TypedKeywordValue {
-    uint16_t usKeywordIndex;
-    __forceinline TypedKeywordValue() : usKeywordIndex(0xFFFF) {}
+struct BGSTypedKeywordValue_5 {
+    uint16_t KeywordIndex;
+    __forceinline BGSTypedKeywordValue_5() : KeywordIndex(0xFFFF) {}
     void* operator new[](size_t auiSize) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -431,7 +431,7 @@ static __forceinline BGSKeyword* ResolveKeyword(uint32_t auiFormID, TESForm* apF
 template <int N>
 class BGSTypedKeywordValueArray {
 public:
-    TypedKeywordValue* pArray;
+    BGSTypedKeywordValue_5* pArray;
     uint32_t uiSize;
 
     void LoadData(TESFile* apFile, TESForm* apForm);
@@ -440,17 +440,17 @@ public:
 // src: PC_PDB_2019 0x1402f6d60
 template <>
 void BGSTypedKeywordValueArray<5>::LoadData(TESFile* apFile, TESForm* apOwner) {
-    uiSize = apFile->uiChunkSize >> 2;
+    uiSize = apFile->m_actualChunkSize >> 2;
     if (uiSize) {
-        pArray = new TypedKeywordValue[uiSize];
+        pArray = new BGSTypedKeywordValue_5[uiSize];
         MemoryManager::AutoScrapBuffer buff(static_cast<size_t>(uiSize) * 4, 8);
-        uint32_t* pIDs = static_cast<uint32_t*>(buff.pBuffer);
+        uint32_t* pIDs = static_cast<uint32_t*>(buff.pPtr);
         apFile->GetChunkData(pIDs, uiSize * 4);
         for (uint32_t i = 0; i < uiSize; ++i) {
-            TypedKeywordValue* pDst = &pArray[i];
+            BGSTypedKeywordValue_5* pDst = &pArray[i];
             BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
             if (pKw) {
-                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::ModAssociation));
+                pDst->KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::ModAssociation));
             }
         }
     }

@@ -63,7 +63,7 @@ class TESForm {
 public:
     virtual void Unk00();
     char pad08[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 class TESBoundObject : public TESForm {};
 class TESNPC : public TESForm {};
@@ -79,12 +79,12 @@ public:
 class BGSInventoryList {
 public:
     char pad00[0x58];
-    BGSInventoryItem *pItems;
-    unsigned int uiCapacity;
+    BGSInventoryItem *DataA_pBuffer;
+    unsigned int DataA_iAllocSize;
     char pad64[4];
-    unsigned int uiSize;
+    unsigned int DataA_iSize;
     char pad6c[0x78 - 0x6c];
-    BSReadWriteLock lock;
+    BSReadWriteLock RWLock;
 };
 
 class TESObjectREFR;
@@ -94,10 +94,10 @@ struct ObjectRefHandle {
 
 struct RemoveItemData {
     RemoveItemData(TESBoundObject *apObject, int aiCount, TESObjectREFR *apOtherContainer) throw()
-        : pObject(apObject), iCount(aiCount), eReason(0), pOtherContainer(apOtherContainer), pDropLoc(0), pRotate(0) {}
-    SmallUIntArray StackData;
+        : pObject(apObject), iNumber(aiCount), eReason(0), pOtherContainer(apOtherContainer), pDropLoc(0), pRotate(0) {}
+    SmallUIntArray StackDataA;
     TESBoundObject *pObject;
-    int iCount;
+    int iNumber;
     unsigned int eReason;
     TESObjectREFR *pOtherContainer;
     void *pDropLoc;
@@ -390,7 +390,7 @@ static __forceinline bool IsFactionOrContainerOwner(TESForm *owner, Actor *actor
     return (actor && actor->IsInFaction(static_cast<TESFaction *>(owner))) || apOtherContainer->GetOwner() == owner;
 }
 static __forceinline bool IsStolen(TESForm *owner, Actor *actor, TESObjectREFR *apOtherContainer) {
-    if (owner->formType == 0x2d) {
+    if (owner->cFormType == 0x2d) {
         if (actor)
             return owner == actor->GetNPC();
         return IsFactionOrContainerOwner(owner, actor, apOtherContainer);
@@ -404,11 +404,11 @@ void TESObjectREFR::RemoveStolenItems(TESObjectREFR *apOtherContainer) {
         return;
     if (!apOtherContainer || !MakeInventoryChanges())
         return;
-    BSAutoWriteLock lock(&pInventoryList->lock);
+    BSAutoWriteLock lock(&pInventoryList->RWLock);
     unsigned int i = 0;
     BGSInventoryList *list = pInventoryList;
-    BGSInventoryItem *item = i < list->uiSize ? &list->pItems[i] : 0;
-    Actor *actor = apOtherContainer->formType == 0x41 ? static_cast<Actor *>(apOtherContainer) : 0;
+    BGSInventoryItem *item = i < list->DataA_iSize ? &list->DataA_pBuffer[i] : 0;
+    Actor *actor = apOtherContainer->cFormType == 0x41 ? static_cast<Actor *>(apOtherContainer) : 0;
     while (item) {
         TESForm *owner = item->GetOwnerForm();
         if (owner && IsStolen(owner, actor, apOtherContainer)) {
@@ -418,7 +418,7 @@ void TESObjectREFR::RemoveStolenItems(TESObjectREFR *apOtherContainer) {
             ++i;
         }
         list = pInventoryList;
-        item = i < list->uiSize ? &list->pItems[i] : 0;
+        item = i < list->DataA_iSize ? &list->DataA_pBuffer[i] : 0;
     }
 }
 }   // namespace ns_TESObjectREFR_RemoveStolenItems
@@ -718,15 +718,15 @@ public:
 class BGSInventoryList {
 public:
   char pad00[0x58];
-  BSTArray<BGSInventoryItem> Data;
+  BSTArray<BGSInventoryItem> DataA;
   char pad70[0x8];
-  BSReadWriteLock Lock;
+  BSReadWriteLock RWLock;
 };
 class TESForm {
 public:
   virtual ~TESForm();
   char pad08[0xc];
-  unsigned formID;
+  unsigned iFormID;
 };
 class BGSOutfit : public TESForm {};
 extern BaseFormComponent *TESForm_GetFormComponent_2(TESForm *self, unsigned auiComponentType);
@@ -774,8 +774,8 @@ public:
 };
 
 struct ContainerVisitor {
-  BGSInventoryItem &rItem;
-  TESObjectREFR::HandleOutfitItemsFunctor &rFunctor;
+  BGSInventoryItem &ritem;
+  TESObjectREFR::HandleOutfitItemsFunctor &arFunctor;
 };
 extern void TESContainer_ForEachContainerObject_lambda_de77710d(TESContainer *apContainer, ContainerVisitor &arVisitor);
 extern bool bSkipRemovePart;
@@ -784,11 +784,11 @@ extern bool bSkipRemovePart;
 void TESObjectREFR::RemoveOutfitItems(BGSOutfit *apOutfit) {
   if (apOutfit) {
     bSkipRemovePart = true;
-    RemoveOutfitItemsFunctor visit(this, apOutfit->formID);
+    RemoveOutfitItemsFunctor visit(this, apOutfit->iFormID);
     BGSInventoryList *list = pInventoryList;
     if (list) {
-      BSAutoReadLock lock(&list->Lock);
-      list->Data.ForEach(visit);
+      BSAutoReadLock lock(&list->RWLock);
+      list->DataA.ForEach(visit);
     } else if (pObjectReference) {
       TESContainer *container = (TESContainer *)TESForm_GetFormComponent_2(pObjectReference, 'TNCC');
       if (container) {
@@ -887,15 +887,15 @@ public:
     BSTArrayHeapAllocator items;
     BSTArrayBase itemsBase;
     char pad6c[0x78 - 0x6c];
-    BSReadWriteLock lock;
+    BSReadWriteLock RWLock;
 };
 
 class TESForm {
 public:
     char pad00[0x14];
-    unsigned formID;
+    unsigned iFormID;
     char pad18[2];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 
 class TESBoundObject : public TESForm {
@@ -905,28 +905,28 @@ public:
 };
 
 struct RemoveItemData {
-    RemoveItemData(TESBoundObject* object, int count) : object(object), count(count), reason(0), pOtherContainer(0), pDropLoc(0), pRotate(0) {}
-    SmallUIntArray stackData;
-    TESBoundObject* object;
-    int count;
-    unsigned reason;
+    RemoveItemData(TESBoundObject* object, int count) : pObject(object), iNumber(count), eReason(0), pOtherContainer(0), pDropLoc(0), pRotate(0) {}
+    SmallUIntArray StackDataA;
+    TESBoundObject* pObject;
+    int iNumber;
+    unsigned eReason;
     void* pOtherContainer;
     void* pDropLoc;
     void* pRotate;
 };
 
 struct FindLeveledItemObjectFunctor {
-    FindLeveledItemObjectFunctor(unsigned formID) : formID(formID), pObject(0), pCurrentItem(0), stackID(0xffffffffu), count(0) {}
-    unsigned formID;
-    TESBoundObject* pObject;
+    FindLeveledItemObjectFunctor(unsigned formID) : iLevItemFormID(formID), pFoundObj(0), pCurrentItem(0), uiStackID(0xffffffffu), uiCount(0) {}
+    unsigned iLevItemFormID;
+    TESBoundObject* pFoundObj;
     void* pCurrentItem;
-    unsigned stackID;
-    int count;
+    unsigned uiStackID;
+    int uiCount;
 };
 
 struct ContainerCallback {
-    BGSInventoryItem* item;
-    FindLeveledItemObjectFunctor* functor;
+    BGSInventoryItem* ritem;
+    FindLeveledItemObjectFunctor* arFunctor;
 };
 
 class TESObjectREFR {
@@ -1045,7 +1045,7 @@ public:
     void RemoveAllFromLeveledItem(TESForm* apLeveledItem);
 
     char pad08[0xe0 - 8];
-    TESBoundObject* objectReference;
+    TESBoundObject* data_pObjectReference;
     char padE8[0xf8 - 0xe8];
     BGSInventoryList* pInventoryList;
 };
@@ -1055,42 +1055,42 @@ void TESObjectREFR::RemoveAllFromLeveledItem(TESForm* apLeveledItem)
 {
     if (!apLeveledItem)
         return;
-    FindLeveledItemObjectFunctor findLevItem(apLeveledItem->formID);
+    FindLeveledItemObjectFunctor findLevItem(apLeveledItem->iFormID);
     do {
         BGSInventoryList* list = pInventoryList;
         if (list) {
-            BSAutoReadLock lock(&list->lock);
+            BSAutoReadLock lock(&list->RWLock);
             BSTArray_ForEach_FindLeveledItemObjectFunctor(&list->items, &findLevItem);
-        } else if (objectReference) {
-            BaseFormComponent* container = TESForm_GetFormComponent_2(objectReference, 0x544e4343);
+        } else if (data_pObjectReference) {
+            BaseFormComponent* container = TESForm_GetFormComponent_2(data_pObjectReference, 0x544e4343);
             if (container) {
                 ContainerCallback callback;
-                callback.item = &BGSInventoryItem_GetScratchItem();
-                callback.functor = &findLevItem;
+                callback.ritem = &BGSInventoryItem_GetScratchItem();
+                callback.arFunctor = &findLevItem;
                 TESContainer_ForEachContainerObject_lambda_d0eca752(container, &callback);
             }
         }
-        if (findLevItem.pObject) {
-            if (findLevItem.pObject->formType == 0x2b) {
+        if (findLevItem.pFoundObj) {
+            if (findLevItem.pFoundObj->cFormType == 0x2b) {
                 TBO_InstanceData* instance = 0;
                 if (pInventoryList) {
-                    unsigned index = BGSInventoryList_FindItemIndex(pInventoryList, findLevItem.pObject);
+                    unsigned index = BGSInventoryList_FindItemIndex(pInventoryList, findLevItem.pFoundObj);
                     BGSInventoryItem* item = 0;
                     if (index < pInventoryList->itemsBase.size)
                         item = reinterpret_cast<BGSInventoryItem*>(static_cast<char*>(pInventoryList->items.data) + (unsigned long long)index * 16);
                     if (item)
                         instance = BGSInventoryItem_GetInstanceData(item, 0);
                 }
-                RemoveAllFromLeveledItem(instance ? instance->ammo : findLevItem.pObject->ammo);
+                RemoveAllFromLeveledItem(instance ? instance->ammo : findLevItem.pFoundObj->ammo);
             }
-            unsigned stackID = findLevItem.stackID;
-            RemoveItemData removeData(findLevItem.pObject, findLevItem.count);
+            unsigned stackID = findLevItem.uiStackID;
+            RemoveItemData removeData(findLevItem.pFoundObj, findLevItem.uiCount);
             if (stackID != 0xffffffffu)
-                removeData.stackData.Push(stackID);
+                removeData.StackDataA.Push(stackID);
             unsigned dropped;
             RemoveItem(&dropped, removeData);
         }
-    } while (findLevItem.pObject);
+    } while (findLevItem.pFoundObj);
 }
 }   // namespace ns_TESObjectREFR_RemoveAllFromLeveledItem
 
@@ -1278,7 +1278,7 @@ public:
         };
     };
     uint8_t pad14[0x06];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t pad1B[0x05];
     bool IsDeleted() const { return (formFlags & 0x20) != 0; }
 };
@@ -1316,12 +1316,12 @@ public:
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
-    void* pData;
-    uint32_t uiCapacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad14;
 
-    BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiCapacity(0) {}
-    bool HasData() const { return pData != 0; }
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
+    bool HasData() const { return pBuffer != 0; }
     void Deallocate();
 };
 
@@ -1370,29 +1370,29 @@ public:
     bool CopyTo(BSTArray<U, OtherAllocator>& a_dest) const;
 };
 
-struct BGSInventoryItemLayout {
-    TESBoundObject* object;
+struct BGSInventoryItem {
+    TESBoundObject* pObject;
 };
 
 struct BGSInventoryList {
     uint8_t pad00[0x58];
     uint8_t data[0x20];
-    BSReadWriteLock rwLock;
+    BSReadWriteLock RWLock;
 };
 
 struct RemoveItemData {
-    BSTArray<uint32_t, BSTSmallArrayHeapAllocator<16> > stackIDs;
-    TESBoundObject* object;
-    int32_t count;
-    int32_t reason;
-    TESObjectREFR* moveToRef;
+    BSTArray<uint32_t, BSTSmallArrayHeapAllocator<16> > StackDataA;
+    TESBoundObject* pObject;
+    int32_t iNumber;
+    int32_t eReason;
+    TESObjectREFR* pOtherContainer;
     void* pDropLoc;
     void* pRotate;
 };
 
 struct LambdaCapture {
     BGSKeyword** apIgnoreKeyword;
-    BGSInventoryItemLayout** pbestItem;
+    BGSInventoryItem** pbestItem;
     int32_t* ibestVal;
     BSTArray<uint32_t, BSScrapArrayAllocator>* bestStackIDA;
 };
@@ -1404,7 +1404,7 @@ extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a
 class TESObjectREFR : public TESForm {
 public:
     uint8_t pad20[0xC0];
-    TESForm* baseObject;
+    TESForm* data_pObjectReference;
     uint8_t padE8[0x10];
     BGSInventoryList* pInventoryList;
     ExtraDataList* spExtraList;
@@ -1419,7 +1419,7 @@ TESBoundObject* TESObjectREFR::RemoveMostValuableItem(TESObjectREFR* apOtherCont
     spExtraList->GetDroppedWeapon(spdroppedWeapon, 0);
 
     if (apOtherContainer) {
-        TESObjectREFR* pActor = (apOtherContainer->formType == 0x41) ? apOtherContainer : 0;
+        TESObjectREFR* pActor = (apOtherContainer->cFormType == 0x41) ? apOtherContainer : 0;
         if (spdroppedWeapon.m_pObject && !spdroppedWeapon.m_pObject->IsDeleted() && pActor && !abDog) {
             typedef void (*PickUpObjectFn)(TESObjectREFR*, TESObjectREFR*, int32_t, bool);
             (*reinterpret_cast<PickUpObjectFn**>(pActor))[0x760 / 8](pActor, spdroppedWeapon.m_pObject, 1, true);
@@ -1430,7 +1430,7 @@ TESBoundObject* TESObjectREFR::RemoveMostValuableItem(TESObjectREFR* apOtherCont
         return 0;
     }
     if (!pInventoryList) {
-        TESForm* pBase = baseObject;
+        TESForm* pBase = data_pObjectReference;
         if (pBase) {
             void* pContainer = TESForm_GetFormComponent_2(pBase, 0x544E4343);
             if (pContainer) {
@@ -1443,7 +1443,7 @@ TESBoundObject* TESObjectREFR::RemoveMostValuableItem(TESObjectREFR* apOtherCont
     }
     {
         {
-            BGSInventoryItemLayout* pbestItem = 0;
+            BGSInventoryItem* pbestItem = 0;
             BSTArray<uint32_t, BSScrapArrayAllocator> bestStackIDA;
             int32_t ibestVal = 0;
             {
@@ -1453,20 +1453,20 @@ TESBoundObject* TESObjectREFR::RemoveMostValuableItem(TESObjectREFR* apOtherCont
                 capture.pbestItem = &pbestItem;
                 capture.ibestVal = &ibestVal;
                 capture.bestStackIDA = &bestStackIDA;
-                BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(pInv->rwLock);
+                BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(pInv->RWLock);
                 BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_aa46ac5a(pInv->data, &capture);
             }
 
             if (pbestItem) {
-                pResult = pbestItem->object;
+                pResult = pbestItem->pObject;
                 RemoveItemData rem;
-                rem.object = pResult;
-                rem.count = 0x7FFFFFFF;
-                rem.moveToRef = apOtherContainer;
+                rem.pObject = pResult;
+                rem.iNumber = 0x7FFFFFFF;
+                rem.pOtherContainer = apOtherContainer;
                 rem.pDropLoc = 0;
                 rem.pRotate = 0;
-                rem.reason = abOwner ? 1 : 0;
-                bestStackIDA.CopyTo(rem.stackIDs);
+                rem.eReason = abOwner ? 1 : 0;
+                bestStackIDA.CopyTo(rem.StackDataA);
                 uint32_t handle;
                 typedef void (*RemoveItemFn)(TESObjectREFR*, uint32_t*, RemoveItemData*);
                 (*reinterpret_cast<RemoveItemFn**>(this))[0x368 / 8](this, &handle, &rem);
@@ -1558,14 +1558,14 @@ typedef BSTArray<TBO_InstanceData*, BSTSmallArrayHeapAllocator<512> > InstanceDa
 // The lambda that collects each stack's instance data.
 struct CollectLambda
 {
-    InstanceDataArray* pInstances;
+    InstanceDataArray* instanceDataArray;
 };
 
 // The lambda that scores each collected instance.
 struct ScoreLambda
 {
-    InventoryScoringFunctor* pFunctor;
-    const class BGSInventoryItem* pItem;
+    InventoryScoringFunctor* __this;
+    const class BGSInventoryItem* arItem;
 };
 
 // BSTArray<TBO_InstanceData*, BSTSmallArrayHeapAllocator<512> >::ForEach<lambda>

@@ -24,13 +24,13 @@ public:
 // fields at +0x00..+0x14; this function hands the 4-byte field at +0x18 to the
 // accumulator.
 struct State {
-    int field00;   // 0x00
-    int field04;   // 0x04
-    int field08;   // 0x08
-    int field0c;   // 0x0C
-    int field10;   // 0x10
-    int field14;   // 0x14
-    int field18;   // 0x18
+    int m_kSegment_m_kOrigin_x;   // 0x00
+    int m_kSegment_m_kOrigin_y;   // 0x04
+    int m_kSegment_m_kOrigin_z;   // 0x08
+    int m_kSegment_m_kDirection_x;   // 0x0C
+    int m_kSegment_m_kDirection_y;   // 0x10
+    int m_kSegment_m_kDirection_z;   // 0x14
+    int m_fRadius;   // 0x18
 };
 
 // Stand-in for parameter 2: only the pointer at +0x398 is read.
@@ -43,7 +43,7 @@ void NiCapsule_LoadBinary(State* self, NiStream& kStream)
 {
     NiSegment_LoadBinary(self, &kStream);
     NiBinaryStream* acc = kStream.m_pkIstr;
-    acc->m_uiAbsoluteCurrentPos += acc->DoRead(&self->field18, 4);
+    acc->m_uiAbsoluteCurrentPos += acc->DoRead(&self->m_fRadius, 4);
 }
 
 // @f4 0x141bfe400  gamebryo/corelibs/nicollision/NiCapsule.cpp:39
@@ -56,13 +56,13 @@ struct Stream {
     virtual void GetBufferInfo();
     virtual void DoRead();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The file's stream sits at +0x3a0.  src: reasoned name
 struct File {
     char unknown000[0x3a0];
-    Stream* stream;
+    Stream* m_pkOstr;
 };
 
 // A record with a 4-byte field at +0x18.  src: reasoned name
@@ -79,6 +79,6 @@ void NiSegment_SaveBinary(NiCapsule* record, File* file);
 void NiCapsule::NiCapsule_SaveBinary(File* kStream)
 {
     NiSegment_SaveBinary(this, kStream);
-    Stream* s = kStream->stream;
-    s->position += s->Read(&m_fRadius, 4);
+    Stream* s = kStream->m_pkOstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(&m_fRadius, 4);
 }

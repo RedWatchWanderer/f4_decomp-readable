@@ -167,12 +167,12 @@ class CombatController
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtr<Actor>(hAttacker, pAttacker);
+        return CombatHandlePtr<Actor>(hAttacker, spCachedAttacker);
     }
     uint8_t pad00[0x68];
     BSPointerHandle<Actor> hAttacker;   // 68
     uint8_t pad6c[0x10c];
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 class CombatBehaviorController
@@ -313,7 +313,7 @@ class CombatController
 public:
     CombatHandlePtrProxy<Actor> GetTarget() const
     {
-        return CombatHandlePtr<Actor>(hTarget, pTarget);
+        return CombatHandlePtr<Actor>(hTarget, spCachedTarget);
     }
     uint8_t unknown00[0x40];
     class CombatGroup* pCombatGroup;
@@ -321,8 +321,8 @@ public:
     BSPointerHandle<Actor> hAttacker;
     BSPointerHandle<Actor> hTarget;     // 6c
     uint8_t unknown70[0x108];
-    Actor* pCachedAttacker;
-    Actor* pTarget;                     // 180
+    Actor* spCachedAttacker;
+    Actor* spCachedTarget;                     // 180
 };
 
 class CombatBehaviorController

@@ -271,9 +271,9 @@ public:
             uint16_t unk0e;
         };
 
-        uint32_t unk00;
+        uint32_t m_masterHeader_m_numBytes;
         int m_numTracks;
-        uint64_t unk08;
+        uint64_t m_masterHeader_m_unused;
         TrackInfo m_trackInfos[6];
     };
 

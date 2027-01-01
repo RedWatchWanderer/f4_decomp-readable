@@ -163,7 +163,7 @@ class BSUIMessageData : public IUIMessageData
 {
 public:
     char pad08[0x20 - 0x08];
-    BSFixedString fixedData;   // 20
+    BSFixedString FixedString;   // 20
     bool bData;                // 28
 };
 
@@ -215,14 +215,14 @@ UI_MESSAGE_RESULTS TerminalMenuButtons::ProcessMessage(UIMessage& arMessage)
         const BSUIMessageData* pmessage = static_cast<const BSUIMessageData*>(arMessage.QData());
         if (pmessage)
         {
-            if (pmessage->fixedData == "SetExitButtonText")
+            if (pmessage->FixedString == "SetExitButtonText")
             {
                 BSString strbuttonText(pmessage->bData ? sBack.uValue.str : sExit.uValue.str);
                 Scaleform::GFx::Value buttonText(strbuttonText.c_str());
                 MenuObj.Invoke("SetExitButtonText", 0, &buttonText, 1);
                 eResult = UI_MESSAGE_RESULT_HANDLED;
             }
-            else if (pmessage->fixedData == "SetHolotapeButtonText")
+            else if (pmessage->FixedString == "SetHolotapeButtonText")
             {
                 BSString strbuttonText;
                 Scaleform::GFx::Value buttonText;
@@ -243,7 +243,7 @@ UI_MESSAGE_RESULTS TerminalMenuButtons::ProcessMessage(UIMessage& arMessage)
                 MenuObj.Invoke("SetHolotapeButtonText", 0, &buttonText, 1);
                 eResult = UI_MESSAGE_RESULT_HANDLED;
             }
-            else if (pmessage->fixedData == "ToggleHolotapeButtonState")
+            else if (pmessage->FixedString == "ToggleHolotapeButtonState")
             {
                 MenuObj.Invoke("ToggleHolotapeButtonState");
                 TerminalMenuUtils_bHolotapeButtonVisible = true;

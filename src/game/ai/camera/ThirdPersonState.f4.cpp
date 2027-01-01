@@ -223,19 +223,19 @@ public:
     uint64_t uiUnknownA0;   // meaning unknown
     uint64_t uiUnknownA8;   // meaning unknown
     uint64_t uiUnknownB0;   // meaning unknown
-    uint64_t uiUnknownB8;   // meaning unknown
+    uint64_t pParentCell;   // meaning unknown
     uint64_t uiUnknownC0;   // meaning unknown
     uint64_t uiUnknownC8;   // meaning unknown
     uint64_t uiUnknownD0;   // meaning unknown
     uint64_t uiUnknownD8;   // meaning unknown
-    uint64_t uiUnknownE0;   // meaning unknown
+    uint64_t data_pObjectReference;   // meaning unknown
     uint64_t uiUnknownE8;   // meaning unknown
-    uint64_t uiUnknownF0;   // meaning unknown
-    uint64_t uiUnknownF8;   // meaning unknown
-    uint64_t uiUnknown100;   // meaning unknown
+    uint64_t pLoadedData;   // meaning unknown
+    uint64_t pInventoryList;   // meaning unknown
+    uint64_t spExtraList;   // meaning unknown
     uint64_t uiUnknown108;   // meaning unknown
     uint64_t uiUnknown110;   // meaning unknown
-    uint64_t uiUnknown118;   // meaning unknown
+    uint64_t pPostUpdateDispelList;   // meaning unknown
     uint64_t uiUnknown120;   // meaning unknown
     uint64_t uiUnknown128;   // meaning unknown
     uint64_t uiUnknown130;   // meaning unknown
@@ -294,23 +294,23 @@ public:
     uint64_t uiUnknown2D8;   // meaning unknown
     uint64_t uiUnknown2E0;   // meaning unknown
     uint64_t uiUnknown2E8;   // meaning unknown
-    uint64_t uiUnknown2F0;   // meaning unknown
-    uint64_t uiUnknown2F8;   // meaning unknown
-    uint64_t uiUnknown300;   // meaning unknown
-    uint64_t uiUnknown308;   // meaning unknown
-    uint64_t uiUnknown310;   // meaning unknown
-    uint64_t uiUnknown318;   // meaning unknown
-    uint64_t uiUnknown320;   // meaning unknown
-    uint64_t uiUnknown328;   // meaning unknown
-    uint64_t uiUnknown330;   // meaning unknown
-    uint64_t uiUnknown338;   // meaning unknown
+    uint64_t pEditorLocForm;   // meaning unknown
+    uint64_t pEditorLocation;   // meaning unknown
+    uint64_t pCurrentProcess;   // meaning unknown
+    uint64_t pActorMover;   // meaning unknown
+    uint64_t pSpeakingAnimArchType;   // meaning unknown
+    uint64_t spMovementController;   // meaning unknown
+    uint64_t pInitialPackage;   // meaning unknown
+    uint64_t pCombatController;   // meaning unknown
+    uint64_t pVendorFaction;   // meaning unknown
+    uint64_t AVStorage_BaseValuesA_pBuffer;   // meaning unknown
     uint64_t uiUnknown340;   // meaning unknown
     uint64_t uiUnknown348;   // meaning unknown
-    uint64_t uiUnknown350;   // meaning unknown
+    uint64_t AVStorage_ModifiersA_pBuffer;   // meaning unknown
     uint64_t uiUnknown358;   // meaning unknown
     uint64_t uiUnknown360;   // meaning unknown
-    uint64_t uiUnknown368;   // meaning unknown
-    uint64_t uiUnknown370;   // meaning unknown
+    uint64_t AVStorage_AVLock;   // meaning unknown
+    uint64_t pExclusiveBranch;   // meaning unknown
     uint64_t uiUnknown378;   // meaning unknown
     uint64_t uiUnknown380;   // meaning unknown
     uint64_t uiUnknown388;   // meaning unknown
@@ -329,11 +329,11 @@ public:
     uint64_t uiUnknown3F0;   // meaning unknown
     uint64_t uiUnknown3F8;   // meaning unknown
     uint64_t uiUnknown400;   // meaning unknown
-    uint64_t uiUnknown408;   // meaning unknown
-    uint64_t uiUnknown410;   // meaning unknown
-    uint64_t uiUnknown418;   // meaning unknown
-    uint64_t uiUnknown420;   // meaning unknown
-    uint64_t uiUnknown428;   // meaning unknown
+    uint64_t pCastPowerItems;   // meaning unknown
+    uint64_t pSelectedPower;   // meaning unknown
+    uint64_t pRace;   // meaning unknown
+    uint64_t pPerks;   // meaning unknown
+    uint64_t spBiped;   // meaning unknown
     uint64_t uiUnknown430;   // meaning unknown
     uint64_t uiUnknown438;   // meaning unknown
     uint64_t uiUnknown440;   // meaning unknown
@@ -397,20 +397,20 @@ public:
     uint64_t uiUnknown610;   // meaning unknown
     uint64_t uiUnknown618;   // meaning unknown
     uint64_t uiUnknown620;   // meaning unknown
-    uint64_t uiUnknown628;   // meaning unknown
-    uint64_t uiUnknown630;   // meaning unknown
+    uint64_t ActorToDisplayOnHUDLock;   // meaning unknown
+    uint64_t QuestTargetLock;   // meaning unknown
     uint64_t uiUnknown638;   // meaning unknown
     uint64_t uiUnknown640;   // meaning unknown
     uint64_t uiUnknown648;   // meaning unknown
-    uint64_t uiUnknown650;   // meaning unknown
+    uint64_t CrimeGoldMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown658;   // meaning unknown
-    uint64_t uiUnknown660;   // meaning unknown
+    uint64_t CrimeGoldMap_pTable;   // meaning unknown
     uint64_t uiUnknown668;   // meaning unknown
     uint64_t uiUnknown670;   // meaning unknown
     uint64_t uiUnknown678;   // meaning unknown
-    uint64_t uiUnknown680;   // meaning unknown
+    uint64_t StolenItemValueMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown688;   // meaning unknown
-    uint64_t uiUnknown690;   // meaning unknown
+    uint64_t StolenItemValueMap_pTable;   // meaning unknown
     uint64_t uiUnknown698;   // meaning unknown
     uint64_t uiUnknown6A0;   // meaning unknown
     uint64_t uiUnknown6A8;   // meaning unknown
@@ -420,9 +420,9 @@ public:
     uint64_t uiUnknown6C8;   // meaning unknown
     uint64_t uiUnknown6D0;   // meaning unknown
     uint64_t uiUnknown6D8;   // meaning unknown
-    uint64_t uiUnknown6E0;   // meaning unknown
+    uint64_t FactionOwnerFriendsMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown6E8;   // meaning unknown
-    uint64_t uiUnknown6F0;   // meaning unknown
+    uint64_t FactionOwnerFriendsMap_pTable;   // meaning unknown
     uint64_t uiUnknown6F8;   // meaning unknown
     uint64_t uiUnknown700;   // meaning unknown
     uint64_t uiUnknown708;   // meaning unknown
@@ -431,105 +431,105 @@ public:
     uint64_t uiUnknown720;   // meaning unknown
     uint64_t uiUnknown728;   // meaning unknown
     uint64_t uiUnknown730;   // meaning unknown
-    uint64_t uiUnknown738;   // meaning unknown
+    uint64_t CurrentMapMarkers_pBuffer;   // meaning unknown
     uint64_t uiUnknown740;   // meaning unknown
     uint64_t uiUnknown748;   // meaning unknown
-    uint64_t uiUnknown750;   // meaning unknown
+    uint64_t VelocityArray_pBuffer;   // meaning unknown
     uint64_t uiUnknown758;   // meaning unknown
     uint64_t uiUnknown760;   // meaning unknown
-    uint64_t uiUnknown768;   // meaning unknown
+    uint64_t RunesCast_pBuffer;   // meaning unknown
     uint64_t uiUnknown770;   // meaning unknown
     uint64_t uiUnknown778;   // meaning unknown
-    uint64_t uiUnknown780;   // meaning unknown
+    uint64_t pAnimationImageSpaceModifierA_pBuffer;   // meaning unknown
     uint64_t uiUnknown788;   // meaning unknown
     uint64_t uiUnknown790;   // meaning unknown
-    uint64_t uiUnknown798;   // meaning unknown
+    uint64_t pAnimationImageSpaceInstanceA_pBuffer;   // meaning unknown
     uint64_t uiUnknown7A0;   // meaning unknown
     uint64_t uiUnknown7A8;   // meaning unknown
-    uint64_t uiUnknown7B0;   // meaning unknown
+    uint64_t PlayerLights_pBuffer;   // meaning unknown
     uint64_t uiUnknown7B8;   // meaning unknown
     uint64_t uiUnknown7C0;   // meaning unknown
-    uint64_t uiUnknown7C8;   // meaning unknown
-    uint64_t uiUnknown7D0;   // meaning unknown
-    uint64_t uiUnknown7D8;   // meaning unknown
+    uint64_t listQuestLog_m_item;   // meaning unknown
+    uint64_t listQuestLog_m_pkNext;   // meaning unknown
+    uint64_t listObjectives_pBuffer;   // meaning unknown
     uint64_t uiUnknown7E0;   // meaning unknown
     uint64_t uiUnknown7E8;   // meaning unknown
     uint64_t uiUnknown7F0;   // meaning unknown
     uint64_t uiUnknown7F8;   // meaning unknown
     uint64_t uiUnknown800;   // meaning unknown
-    uint64_t uiUnknown808;   // meaning unknown
+    uint64_t QuestTargets_pTerminator;   // meaning unknown
     uint64_t uiUnknown810;   // meaning unknown
-    uint64_t uiUnknown818;   // meaning unknown
+    uint64_t QuestTargets_pTable;   // meaning unknown
     uint64_t uiUnknown820;   // meaning unknown
     uint64_t uiUnknown828;   // meaning unknown
     uint64_t uiUnknown830;   // meaning unknown
-    uint64_t uiUnknown838;   // meaning unknown
+    uint64_t CurrentSayOnceInfosMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown840;   // meaning unknown
-    uint64_t uiUnknown848;   // meaning unknown
+    uint64_t CurrentSayOnceInfosMap_pTable;   // meaning unknown
     uint64_t uiUnknown850;   // meaning unknown
     uint64_t uiUnknown858;   // meaning unknown
     uint64_t uiUnknown860;   // meaning unknown
-    uint64_t uiUnknown868;   // meaning unknown
+    uint64_t CurrentSpeechRepeatMap_pTerminator;   // meaning unknown
     uint64_t uiUnknown870;   // meaning unknown
-    uint64_t uiUnknown878;   // meaning unknown
+    uint64_t CurrentSpeechRepeatMap_pTable;   // meaning unknown
     uint64_t uiUnknown880;   // meaning unknown
-    uint64_t uiUnknown888;   // meaning unknown
+    uint64_t DroppedRefList_m_pkNext;   // meaning unknown
     uint64_t uiUnknown890;   // meaning unknown
     uint64_t uiUnknown898;   // meaning unknown
-    uint64_t uiUnknown8A0;   // meaning unknown
+    uint64_t RandomDoorSpaceMap_m_ppkHashTable;   // meaning unknown
     uint64_t uiUnknown8A8;   // meaning unknown
-    uint64_t uiUnknown8B0;   // meaning unknown
+    uint64_t pCachedWorldspace;   // meaning unknown
     uint64_t uiUnknown8B8;   // meaning unknown
     uint64_t uiUnknown8C0;   // meaning unknown
     uint64_t uiUnknown8C8;   // meaning unknown
     uint64_t uiUnknown8D0;   // meaning unknown
     uint64_t uiUnknown8D8;   // meaning unknown
     uint64_t uiUnknown8E0;   // meaning unknown
-    uint64_t uiUnknown8E8;   // meaning unknown
-    uint64_t uiUnknown8F0;   // meaning unknown
-    uint64_t uiUnknown8F8;   // meaning unknown
+    uint64_t kQueuedTargetLoc_pWorld;   // meaning unknown
+    uint64_t kQueuedTargetLoc_pInterior;   // meaning unknown
+    uint64_t kQueuedTargetLoc_pTransitionTel;   // meaning unknown
     uint64_t uiUnknown900;   // meaning unknown
     uint64_t uiUnknown908;   // meaning unknown
     uint64_t uiUnknown910;   // meaning unknown
-    uint64_t uiUnknown918;   // meaning unknown
-    uint64_t uiUnknown920;   // meaning unknown
-    uint64_t uiUnknown928;   // meaning unknown
+    uint64_t kQueuedTargetLoc_pWalkThroughDoor;   // meaning unknown
+    uint64_t kQueuedTargetLoc_pfnArrivalFunc;   // meaning unknown
+    uint64_t kQueuedTargetLoc_iArrivalFuncData;   // meaning unknown
     uint64_t uiUnknown930;   // meaning unknown
     uint64_t uiUnknown938;   // meaning unknown
     uint64_t uiUnknown940;   // meaning unknown
-    uint64_t uiUnknown948;   // meaning unknown
-    uint64_t uiUnknown950;   // meaning unknown
-    uint64_t uiUnknown958;   // meaning unknown
+    uint64_t QueuedFlightLoc_pWorld;   // meaning unknown
+    uint64_t QueuedFlightLoc_pInterior;   // meaning unknown
+    uint64_t QueuedFlightLoc_pTransitionTel;   // meaning unknown
     uint64_t uiUnknown960;   // meaning unknown
     uint64_t uiUnknown968;   // meaning unknown
     uint64_t uiUnknown970;   // meaning unknown
-    uint64_t uiUnknown978;   // meaning unknown
-    uint64_t uiUnknown980;   // meaning unknown
-    uint64_t uiUnknown988;   // meaning unknown
+    uint64_t QueuedFlightLoc_pWalkThroughDoor;   // meaning unknown
+    uint64_t QueuedFlightLoc_pfnArrivalFunc;   // meaning unknown
+    uint64_t QueuedFlightLoc_iArrivalFuncData;   // meaning unknown
     uint64_t uiUnknown990;   // meaning unknown
     uint64_t uiUnknown998;   // meaning unknown
     uint64_t uiUnknown9A0;   // meaning unknown
     uint64_t uiUnknown9A8;   // meaning unknown
     uint64_t uiUnknown9B0;   // meaning unknown
     uint64_t uiUnknown9B8;   // meaning unknown
-    uint64_t uiUnknown9C0;   // meaning unknown
-    uint64_t uiUnknown9C8;   // meaning unknown
-    uint64_t uiUnknown9D0;   // meaning unknown
-    uint64_t uiUnknown9D8;   // meaning unknown
+    uint64_t pFlightMountPathingSolution;   // meaning unknown
+    uint64_t pFlightMountPreloadCell;   // meaning unknown
+    uint64_t MagicFailureSound;   // meaning unknown
+    uint64_t RumorTopicInfoList_pBuffer;   // meaning unknown
     uint64_t uiUnknown9E0;   // meaning unknown
     uint64_t uiUnknown9E8;   // meaning unknown
     uint64_t uiUnknown9F0;   // meaning unknown
-    uint64_t uiUnknown9F8;   // meaning unknown
-    uint64_t uiUnknownA00;   // meaning unknown
+    uint64_t pClosestConversation;   // meaning unknown
+    uint64_t pAIConversationRunning;   // meaning unknown
     uint64_t uiUnknownA08;   // meaning unknown
     uint64_t uiUnknownA10;   // meaning unknown
     uint64_t uiUnknownA18;   // meaning unknown
-    uint64_t uiUnknownA20;   // meaning unknown
-    uint64_t uiUnknownA28;   // meaning unknown
+    uint64_t spIronsightsDOFInstance;   // meaning unknown
+    uint64_t pCurrentPrisonFaction;   // meaning unknown
     uint64_t uiUnknownA30;   // meaning unknown
-    uint64_t uiUnknownA38;   // meaning unknown
-    uint64_t uiUnknownA40;   // meaning unknown
-    uint64_t uiUnknownA48;   // meaning unknown
+    uint64_t spAutoAimDebugSphere;   // meaning unknown
+    uint64_t pCurrHolotape;   // meaning unknown
+    uint64_t soundHand;   // meaning unknown
     uint64_t uiUnknownA50;   // meaning unknown
     uint64_t uiUnknownA58;   // meaning unknown
     uint64_t uiUnknownA60;   // meaning unknown
@@ -557,19 +557,19 @@ public:
     uint64_t uiUnknownB10;   // meaning unknown
     uint64_t uiUnknownB18;   // meaning unknown
     uint64_t uiUnknownB20;   // meaning unknown
-    uint64_t uiUnknownB28;   // meaning unknown
-    uint64_t uiUnknownB30;   // meaning unknown
-    uint64_t uiUnknownB38;   // meaning unknown
+    uint64_t PlayerCurrentCommandType_OptionalValue;   // meaning unknown
+    uint64_t PlayerCurrentCommandType_DataLock;   // meaning unknown
+    uint64_t GrabSpringA_pBuffer;   // meaning unknown
     uint64_t uiUnknownB40;   // meaning unknown
     uint64_t uiUnknownB48;   // meaning unknown
     uint64_t uiUnknownB50;   // meaning unknown
     uint64_t uiUnknownB58;   // meaning unknown
     uint64_t uiUnknownB60;   // meaning unknown
     uint64_t uiUnknownB68;   // meaning unknown
-    uint64_t uiUnknownB70;   // meaning unknown
-    uint64_t uiUnknownB78;   // meaning unknown
-    uint64_t uiUnknownB80;   // meaning unknown
-    uint64_t uiUnknownB88;   // meaning unknown
+    uint64_t sp1stPersonBipedAnim;   // meaning unknown
+    uint64_t sp1stPerson3D;   // meaning unknown
+    uint64_t p1stPersonTorso;   // meaning unknown
+    uint64_t p1stPersonEye;   // meaning unknown
     uint64_t uiUnknownB90;   // meaning unknown
     uint64_t uiUnknownB98;   // meaning unknown
     uint64_t uiUnknownBA0;   // meaning unknown
@@ -577,71 +577,71 @@ public:
     uint64_t uiUnknownBB0;   // meaning unknown
     uint64_t uiUnknownBB8;   // meaning unknown
     uint64_t uiUnknownBC0;   // meaning unknown
-    uint64_t uiUnknownBC8;   // meaning unknown
+    uint64_t pPlayerMarkerPath;   // meaning unknown
     uint64_t uiUnknownBD0;   // meaning unknown
-    uint64_t uiUnknownBD8;   // meaning unknown
+    uint64_t pDefaultClass;   // meaning unknown
     uint64_t uiUnknownBE0;   // meaning unknown
     uint64_t uiUnknownBE8;   // meaning unknown
     uint64_t uiUnknownBF0;   // meaning unknown
     uint64_t uiUnknownBF8;   // meaning unknown
-    uint64_t uiUnknownC00;   // meaning unknown
-    uint64_t uiUnknownC08;   // meaning unknown
-    uint64_t uiUnknownC10;   // meaning unknown
+    uint64_t pPendingPoison;   // meaning unknown
+    uint64_t iLastPlayingTimeUpdate;   // meaning unknown
+    uint64_t iTotalPlayingTime;   // meaning unknown
     uint64_t uiUnknownC18;   // meaning unknown
-    uint64_t uiUnknownC20;   // meaning unknown
-    uint64_t uiUnknownC28;   // meaning unknown
-    uint64_t uiUnknownC30;   // meaning unknown
-    uint64_t uiUnknownC38;   // meaning unknown
-    uint64_t uiUnknownC40;   // meaning unknown
+    uint64_t pLastKnownGoodLocation;   // meaning unknown
+    uint64_t sp1stPersonLight;   // meaning unknown
+    uint64_t sp3rdPersonLight;   // meaning unknown
+    uint64_t spPipboyLight;   // meaning unknown
+    uint64_t spNiPipboyLight;   // meaning unknown
     uint64_t uiUnknownC48;   // meaning unknown
     uint64_t uiUnknownC50;   // meaning unknown
-    uint64_t uiUnknownC58;   // meaning unknown
-    uint64_t uiUnknownC60;   // meaning unknown
+    uint64_t hAutoAimActor_OptionalValue;   // meaning unknown
+    uint64_t hAutoAimActor_DataLock;   // meaning unknown
     uint64_t uiUnknownC68;   // meaning unknown
-    uint64_t uiUnknownC70;   // meaning unknown
-    uint64_t uiUnknownC78;   // meaning unknown
-    uint64_t uiUnknownC80;   // meaning unknown
+    uint64_t spTargeted3D;   // meaning unknown
+    uint64_t pCombatGroup;   // meaning unknown
+    uint64_t ActorsToDisplayOnTheHUDArray_pBuffer;   // meaning unknown
     uint64_t uiUnknownC88;   // meaning unknown
     uint64_t uiUnknownC90;   // meaning unknown
-    uint64_t uiUnknownC98;   // meaning unknown
+    uint64_t LastOneHandItemArray_pBuffer;   // meaning unknown
     uint64_t uiUnknownCA0;   // meaning unknown
     uint64_t uiUnknownCA8;   // meaning unknown
     uint64_t uiUnknownCB0;   // meaning unknown
     uint64_t uiUnknownCB8;   // meaning unknown
     uint64_t uiUnknownCC0;   // meaning unknown
-    uint64_t uiUnknownCC8;   // meaning unknown
+    uint64_t pCurrentLocation;   // meaning unknown
     uint64_t uiUnknownCD0;   // meaning unknown
     uint64_t uiUnknownCD8;   // meaning unknown
     uint64_t uiUnknownCE0;   // meaning unknown
     uint64_t uiUnknownCE8;   // meaning unknown
     uint64_t uiUnknownCF0;   // meaning unknown
-    uint64_t uiUnknownCF8;   // meaning unknown
-    uint64_t uiUnknownD00;   // meaning unknown
-    uint64_t uiUnknownD08;   // meaning unknown
-    uint64_t uiUnknownD10;   // meaning unknown
-    uint64_t uiUnknownD18;   // meaning unknown
-    uint64_t uiUnknownD20;   // meaning unknown
-    uint64_t uiUnknownD28;   // meaning unknown
-    uint64_t uiUnknownD30;   // meaning unknown
+    uint64_t pResistArrestCrime;   // meaning unknown
+    uint64_t pTintingData;   // meaning unknown
+    uint64_t pComplexion;   // meaning unknown
+    uint64_t pCharGenRace;   // meaning unknown
+    uint64_t pCurrentAlchemyEffect;   // meaning unknown
+    uint64_t pCurrentTemperingInventoryItem;   // meaning unknown
+    uint64_t pCommandTarget;   // meaning unknown
+    uint64_t pWalkThroughDoor;   // meaning unknown
     uint64_t uiUnknownD38;   // meaning unknown
-    uint64_t uiUnknownD40;   // meaning unknown
+    uint64_t pStimpakTarget;   // meaning unknown
     uint64_t uiUnknownD48;   // meaning unknown
     uint64_t uiUnknownD50;   // meaning unknown
     uint64_t uiUnknownD58;   // meaning unknown
     uint64_t uiUnknownD60;   // meaning unknown
     uint64_t uiUnknownD68;   // meaning unknown
-    uint64_t uiUnknownD70;   // meaning unknown
+    uint64_t pAllowDialogueCameraScene;   // meaning unknown
     uint64_t uiUnknownD78;   // meaning unknown
-    uint64_t uiUnknownD80;   // meaning unknown
+    uint64_t pWeaponAmmoRef;   // meaning unknown
     uint64_t uiUnknownD88;   // meaning unknown
     uint64_t uiUnknownD90;   // meaning unknown
-    uint64_t uiUnknownD98;   // meaning unknown
-    uint64_t uiUnknownDA0;   // meaning unknown
-    uint64_t uiUnknownDA8;   // meaning unknown
-    uint64_t uiUnknownDB0;   // meaning unknown
+    uint64_t pLastUsedPowerArmorMarkerPath;   // meaning unknown
+    uint64_t pLastUsedThrownWeapon;   // meaning unknown
+    uint64_t hPowerArmorInteriorSoundHandle;   // meaning unknown
+    uint64_t LockedTerminalsA_pBuffer;   // meaning unknown
     uint64_t uiUnknownDB8;   // meaning unknown
     uint64_t uiUnknownDC0;   // meaning unknown
-    uint64_t uiUnknownDC8;   // meaning unknown
+    uint64_t BoneMapping1stTo3rdA_pBuffer;   // meaning unknown
     uint64_t uiUnknownDD0;   // meaning unknown
     uint64_t uiUnknownDD8;   // meaning unknown
     uint64_t uiUnknownDE0;   // meaning unknown
@@ -788,23 +788,23 @@ struct LocalTESObjectREFR {
     bool Actor_UseScreenSpaceMovement();
 
     uint64_t          unk00;     // 00
-    uint64_t          unk08;     // 08
+    uint64_t          SourceFiles;     // 08
     uint64_t          unk10;     // 10
     uint64_t          unk18;     // 18
     BSHandleRefObject handleRef; // 20
 };
 
 // A counted pointer to a reference (NiPointer<TESObjectREFR>).  src: modding community
-struct RefPointer {
-    RefPointer() : object(0) {}
-    ~RefPointer()
+struct NiPointer_Actor {
+    NiPointer_Actor() : m_pObject(0) {}
+    ~NiPointer_Actor()
     {
-        if (object) {
-            object->handleRef.DecRefCount();
+        if (m_pObject) {
+            m_pObject->handleRef.DecRefCount();
         }
     }
 
-    LocalTESObjectREFR* object;  // 00
+    LocalTESObjectREFR* m_pObject;  // 00
 };
 
 // A reference-counted object that deletes itself (BSIntrusiveRefCounted with a virtual delete).  src: modding community
@@ -813,28 +813,28 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // A counted pointer to such an object (BSTSmartPointer).  src: modding community
-struct StatePointer {
+struct NiPointer_NiAVObject {
     void reset()
     {
-        if (object) {
-            NiAVObject* old = object;
-            object = 0;
-            uint32_t newRefCount = _InterlockedDecrement(&old->refCount);
+        if (m_pObject) {
+            NiAVObject* old = m_pObject;
+            m_pObject = 0;
+            uint32_t newRefCount = _InterlockedDecrement(&old->m_uiRefCount);
             if (newRefCount == 0) {
                 old->DeleteThis();
             }
         }
     }
 
-    NiAVObject* object;  // 00
+    NiAVObject* m_pObject;  // 00
 };
 
 struct TESCamera {
-    bool PlayerCamera_GetCameraTarget(RefPointer& a_target);  // the camera's current target reference (reasoned)
+    bool PlayerCamera_GetCameraTarget(NiPointer_Actor& a_target);  // the camera's current target reference (reasoned)
 };
 
 extern uint64_t NiPoint2_ZERO;
@@ -846,7 +846,7 @@ public:
 
     uint64_t                 unk08;      // 08
     uint64_t                 unk10;      // 10
-    TESCamera*     camera;     // 18
+    TESCamera*     rCamera;     // 18
     uint64_t                 unk020;     // 020
     uint64_t                 unk028;     // 028
     uint64_t                 unk030;     // 030
@@ -867,16 +867,16 @@ public:
     uint64_t                 unk0A8;     // 0A8
     uint64_t                 unk0B0;     // 0B0
     uint64_t                 unk0B8;     // 0B8
-    uint64_t                 savedC0;    // 0C0 (reasoned)
+    uint64_t                 FreeRotation;    // 0C0 (reasoned)
     uint64_t                 AnimatedBoneName_pData;     // 0C8
     uint64_t                 p3rdPersonCameraObj;     // 0D0
     uint64_t                 p3rdPersonFOVControl;     // 0D8
-    StatePointer   heldState;  // 0E0 (reasoned)
+    NiPointer_NiAVObject   spAnimatedBone;  // 0E0 (reasoned)
     uint64_t                 unk0E8;     // 0E8
     uint64_t                 unk0F0;     // 0F0
     uint64_t                 unk0F8;     // 0F8
     uint64_t                 unk100;     // 100
-    uint64_t                 unk108;     // 108
+    uint64_t                 _StartTogglePOVFreeRot;     // 108
     uint64_t                 unk110;     // 110
     uint32_t                 fAnimationBlend;     // 118
     uint32_t                 fAnimationBlendDirection;     // 11C
@@ -884,19 +884,19 @@ public:
     uint8_t                  bFreeRotationEnabled;     // 128
     uint8_t                  bZoomingInto1st;     // 129
     uint8_t                  bShow3rdPersonModel;     // 12A
-    bool                     keepC0;     // 12B (reasoned)
+    bool                     bPreserveRotation;     // 12B (reasoned)
 };
 
 void ThirdPersonState::End()
 {
-    RefPointer sptarget;
-    if (!keepC0) {
-        if (!camera->PlayerCamera_GetCameraTarget(sptarget) || !sptarget.object->Actor_UseScreenSpaceMovement()) {
-            savedC0 = NiPoint2_ZERO;
+    NiPointer_Actor sptarget;
+    if (!bPreserveRotation) {
+        if (!rCamera->PlayerCamera_GetCameraTarget(sptarget) || !sptarget.m_pObject->Actor_UseScreenSpaceMovement()) {
+            FreeRotation = NiPoint2_ZERO;
         }
     }
-    keepC0 = false;
-    heldState.reset();
+    bPreserveRotation = false;
+    spAnimatedBone.reset();
     fAnimationBlend = 0;
 }
 }   // namespace ns_ThirdPersonState_End
@@ -1099,26 +1099,26 @@ public:
     TBO_InstanceData* GetInstanceData() const { return spExtraList->GetInstanceData(); }
 
     uint64_t uiUnk58;   // 0x58
-    uint64_t uiUnk60;   // 0x60
-    uint64_t uiUnk68;   // 0x68
+    uint64_t mLock;   // 0x60
+    uint64_t pSinksA_pBuffer;   // 0x68
     uint64_t uiUnk70;   // 0x70
     uint64_t uiUnk78;   // 0x78
-    uint64_t uiUnk80;   // 0x80
+    uint64_t pPendingRegistersA_pBuffer;   // 0x80
     uint64_t uiUnk88;   // 0x88
     uint64_t uiUnk90;   // 0x90
-    uint64_t uiUnk98;   // 0x98
+    uint64_t pPendingUnregistersA_pBuffer;   // 0x98
     uint64_t uiUnkA0;   // 0xa0
     uint64_t uiUnkA8;   // 0xa8
     uint64_t uiUnkB0;   // 0xb0
-    uint64_t uiUnkB8;   // 0xb8
+    uint64_t pParentCell;   // 0xb8
     NiPoint3 kAngle;      // 0xc0 (data.angle)
     float fPadCC;         // 0xcc
     NiPoint3 kLocation;   // 0xd0 (data.location)
     float fPadDC;         // 0xdc
-    uint64_t uiUnkE0;   // 0xe0
+    uint64_t data_pObjectReference;   // 0xe0
     uint64_t uiUnkE8;   // 0xe8
-    uint64_t uiUnkF0;   // 0xf0
-    uint64_t uiUnkF8;   // 0xf8
+    uint64_t pLoadedData;   // 0xf0
+    uint64_t pInventoryList;   // 0xf8
     ExtraDataList* spExtraList;   // 0x100 (BSTSmartPointer<ExtraDataList>)
 };
 
@@ -1136,12 +1136,12 @@ class AIProcess {
 public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetCurrentFurniture() const;   // AIProcess::GetOccupiedFurniture
 
-    uint64_t uiUnk00;   // 0x0
+    uint64_t pMiddleLow;   // 0x0
     uint64_t uiUnk08;   // 0x8
-    uint64_t uiUnk10;   // 0x10
-    uint64_t uiUnk18;   // 0x18
-    uint64_t uiUnk20;   // 0x20
-    uint64_t uiUnk28;   // 0x28
+    uint64_t pHigh;   // 0x10
+    uint64_t CurrentPackage_PackageLock;   // 0x18
+    uint64_t CurrentPackage_pPackage;   // 0x20
+    uint64_t CurrentPackage_pData;   // 0x28
     uint64_t uiUnk30;   // 0x30
     uint64_t uiUnk38;   // 0x38
     uint64_t uiUnk40;   // 0x40
@@ -1158,7 +1158,7 @@ public:
 
     uint64_t uiUnk108;   // 0x108
     uint64_t uiUnk110;   // 0x110
-    uint64_t uiUnk118;   // 0x118
+    uint64_t pPostUpdateDispelList;   // 0x118
     uint64_t uiUnk120;   // 0x120
     uint64_t uiUnk128;   // 0x128
     uint64_t uiUnk130;   // 0x130
@@ -1217,8 +1217,8 @@ public:
     uint64_t uiUnk2D8;   // 0x2d8
     uint64_t uiUnk2E0;   // 0x2e0
     uint64_t uiUnk2E8;   // 0x2e8
-    uint64_t uiUnk2F0;   // 0x2f0
-    uint64_t uiUnk2F8;   // 0x2f8
+    uint64_t pEditorLocForm;   // 0x2f0
+    uint64_t pEditorLocation;   // 0x2f8
     AIProcess* pCurrentProcess;   // 0x300
 };
 
@@ -1450,7 +1450,7 @@ namespace ns_ThirdPersonState_UpdateRotation {
 class NiAVObject {
 public:
   char sceneObject[0x70];
-  NiMatrix3 worldRotation;
+  NiMatrix3 m_kWorld_m_Rotate;
 };
 class BSHandleRefObject : public NiRefObject {
 public:
@@ -1580,7 +1580,7 @@ void ThirdPersonState::UpdateRotation() {
       NiAVObject *p3d = (*reinterpret_cast<ActorMethods **>(sptarget.ptr))
                              ->Get3D(sptarget.ptr, false);
       if (p3d)
-        Rotation.FromRotation(p3d->worldRotation);
+        Rotation.FromRotation(p3d->m_kWorld_m_Rotate);
       sptarget.ptr->SetLooking(0.0f);
     } else {
       float fpitch = 0.0f;
@@ -1676,7 +1676,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -1689,7 +1689,7 @@ public:
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 30-byte block: a 16-byte rotation, a 16-byte position
     // and the base object)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     NiPoint3 angle;                         // c0
     float unkcc;                            // cc
     NiPoint3 location;                      // d0

@@ -572,10 +572,10 @@ public:
   }
 };
 struct LEVELED_OBJECT {
-  TESForm *form;
-  struct ContainerItemExtra *itemExtra;
-  unsigned short count, level;
-  signed char chanceNone;
+  TESForm *pForm;
+  struct ContainerItemExtra *pItemExtra;
+  unsigned short sCount, sLevel;
+  signed char cChanceNone;
 };
 class TESLeveledList {
 public:
@@ -623,8 +623,8 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool,
   LEVELED_OBJECT *objects = entries;
   for (unsigned ui = 0; ui < entryCount; ++ui) {
     LEVELED_OBJECT &obj = objects[ui];
-    MagicItem *pmagicItem = dynamic_cast<MagicItem *>(obj.form);
-    unsigned short usthislevel = obj.level;
+    MagicItem *pmagicItem = dynamic_cast<MagicItem *>(obj.pForm);
+    unsigned short usthislevel = obj.sLevel;
     if (usthislevel > asLevel ||
         (pmagicItem && MagicSystem_MagicSkillToSchool(pmagicItem->GetAssociatedSkill()) != aeSchool))
       break;
@@ -639,8 +639,8 @@ void TESLevSpell::CalculateCurrentForm(MagicSystem::School aeSchool,
   if (uifirstvalid > 255)
     return;
   LEVELED_OBJECT &choice = objects[uifirstvalid + BSRandom_UnsignedInt_uint(-1) % ucvalidcount];
-  TESForm *poutform = choice.form;
-  unsigned short count = choice.count;
+  TESForm *poutform = choice.pForm;
+  unsigned short count = choice.sCount;
   TESLevSpell *plevlist = dynamic_cast<TESLevSpell *>(poutform);
   if (plevlist && abRecurse) {
     TESForm *psubform = 0;
@@ -1126,13 +1126,13 @@ ENUM_FORM_ID GetTESLevSpellFactoryFormID(const IFormFactory*)
 
 // @f4 0x14031f850  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESLevSpell_85_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESLevSpell_85 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESLevSpell_85_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESLevSpell_85_GetFormName(ConcreteFormFactory_TESLevSpell_85* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESLevSpell_85_GetFormName
 
@@ -1142,13 +1142,13 @@ void* BSSimpleList_SpellItem_GetItem(void* self) { return self; }
 
 // @f4 0x14031f870  bscore/BSSimpleList.inl:86
 namespace ns_BSSimpleList_SpellItem_GetNext {
-struct UnkObject {
-    uint64_t unk00;
-    void* unk08;
+struct BSSimpleList_SpellItem_ptr {
+    uint64_t m_item;
+    void* m_pkNext;
 };
 
-void* BSSimpleList_SpellItem_GetNext(UnkObject* self) {
-    return self->unk08;
+void* BSSimpleList_SpellItem_GetNext(BSSimpleList_SpellItem_ptr* self) {
+    return self->m_pkNext;
 }
 }   // namespace ns_BSSimpleList_SpellItem_GetNext
 
@@ -1166,13 +1166,13 @@ OBJECT_CATEGORY_TYPE GetTESLevSpellFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14031f890  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESLevSpell_85_27_2 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectName(ConcreteObjectFormFactory_TESLevSpell_85_27_2* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectName
 
@@ -1190,16 +1190,16 @@ OBJECT_TYPE GetTESLevSpellFactoryObjectType(const IFormFactory*)
 
 // @f4 0x14031f8b0  bscore/BSSimpleList.inl:52
 namespace ns_BSSimpleList_SpellItem_IsInList {
-struct ListNode
+struct BSSimpleList_SpellItem_ptr
 {
-    uint64_t value;
-    ListNode* next;
+    uint64_t m_item;
+    BSSimpleList_SpellItem_ptr* m_pkNext;
 };
 
-bool BSSimpleList_SpellItem_IsInList(ListNode* node, const uint64_t& item)
+bool BSSimpleList_SpellItem_IsInList(BSSimpleList_SpellItem_ptr* node, const uint64_t& item)
 {
-    while (node != NULL && node->value != item)
-        node = node->next;
+    while (node != NULL && node->m_item != item)
+        node = node->m_pkNext;
     return node != NULL;
 }
 }   // namespace ns_BSSimpleList_SpellItem_IsInList
@@ -1207,10 +1207,10 @@ bool BSSimpleList_SpellItem_IsInList(ListNode* node, const uint64_t& item)
 // @f4 0x14031f8d0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_SpellItem_RemoveAll {
 
-struct ItemList
+struct BSSimpleList_SpellItem_ptr
 {
-    void* current;
-    ListNode* head;
+    void* m_item;
+    ListNode* m_pkNext;
 };
 
 typedef void (*NodeCallback)(ListNode* node, void* context);
@@ -1218,19 +1218,19 @@ typedef void (*NodeCallback)(ListNode* node, void* context);
 void* BSSimpleList_SpellItem_scalar_deleting_dtor(ListNode* node, unsigned int flags);  // the node's deleting destructor
 
 // Unlinks every node, handing each to the callback or deleting it, and leaves the list empty.
-void BSSimpleList_SpellItem_RemoveAll(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
+void BSSimpleList_SpellItem_RemoveAll(BSSimpleList_SpellItem_ptr* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    while (list->head != NULL)
+    while (list->m_pkNext != NULL)
     {
-        ListNode* pkSave = list->head->next;
-        list->head->next = NULL;
+        ListNode* pkSave = list->m_pkNext->next;
+        list->m_pkNext->next = NULL;
         if (apDeallocateFn != NULL)
-            apDeallocateFn(list->head, apArg);
-        else if (list->head != NULL)
-            BSSimpleList_SpellItem_scalar_deleting_dtor(list->head, 1);
-        list->head = pkSave;
+            apDeallocateFn(list->m_pkNext, apArg);
+        else if (list->m_pkNext != NULL)
+            BSSimpleList_SpellItem_scalar_deleting_dtor(list->m_pkNext, 1);
+        list->m_pkNext = pkSave;
     }
-    list->current = NULL;
+    list->m_item = NULL;
 }
 }   // namespace ns_BSSimpleList_SpellItem_RemoveAll
 

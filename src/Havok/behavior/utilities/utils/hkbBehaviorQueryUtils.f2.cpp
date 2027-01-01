@@ -29,7 +29,7 @@ public:
 struct hkbClipTrigger {
     float m_localTime;            // 0x00
     uint32_t pad_04;              // 0x04
-    int m_eventId;                // 0x08
+    int m_event_m_id;                // 0x08
     uint32_t pad_0C;              // 0x0C
     hkbEventPayload* m_payload;              // 0x10
     uint8_t m_relativeToEndOfClip;// 0x18
@@ -112,7 +112,7 @@ bool hkbBehaviorQueryUtils::isClipInRange(
 
             for (int i = 0; i < numTriggers; ++i) {
                 const hkbClipTrigger& trigger = clip->m_triggers->m_data[i];
-                int externalEventId = behavior->m_eventIdMap->m_internalToExternalMap[trigger.m_eventId];
+                int externalEventId = behavior->m_eventIdMap->m_internalToExternalMap[trigger.m_event_m_id];
                 if (externalEventId == externalStartEventId) {
                     float t;
                     if (trigger.m_acyclic) {

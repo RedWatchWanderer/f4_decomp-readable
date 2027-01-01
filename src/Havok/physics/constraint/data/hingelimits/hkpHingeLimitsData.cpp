@@ -180,7 +180,7 @@ extern const __m128 hkMath_hkSse_floatHalf;
 
 struct hkVector4f
 {
-    __m128 data;
+    __m128 m_quad;
 };
 
 static inline __m128 normalize(__m128 value, __m128 zero)
@@ -217,44 +217,44 @@ void hkpHingeLimitsData::setInBodySpace(const hkVector4f& axisA,
                    const hkVector4f& axisB, const hkVector4f& axisAPerp,
                    const hkVector4f& axisBPerp)
 {
-    __m128 a = axisA.data;
+    __m128 a = axisA.m_quad;
     __m128 zero = _mm_setzero_ps();
-    m_atoms_m_rotations_m_rotationA.data = a;
+    m_atoms_m_rotations_m_rotationA.m_quad = a;
     a = normalize(a, zero);
-    m_atoms_m_rotations_m_rotationA.data = a;
+    m_atoms_m_rotations_m_rotationA.m_quad = a;
 
-    __m128 b = axisAPerp.data;
-    m_atoms_m_rotations_m_rotationA_m_col1.data = b;
+    __m128 b = axisAPerp.m_quad;
+    m_atoms_m_rotations_m_rotationA_m_col1.m_quad = b;
     b = normalize(b, zero);
-    m_atoms_m_rotations_m_rotationA_m_col1.data = b;
+    m_atoms_m_rotations_m_rotationA_m_col1.m_quad = b;
 
-    __m128 bv = axisAPerp.data;
-    __m128 av = axisA.data;
+    __m128 bv = axisAPerp.m_quad;
+    __m128 av = axisA.m_quad;
     __m128 shufA = _mm_shuffle_ps(av, av, 0xc9);
     __m128 termA = _mm_mul_ps(shufA, bv);
     __m128 shufB = _mm_shuffle_ps(bv, bv, 0xc9);
     __m128 termB = _mm_mul_ps(shufB, av);
     __m128 crossAB = _mm_sub_ps(termB, termA);
-    m_atoms_m_rotations_m_rotationA_m_col2.data = _mm_shuffle_ps(crossAB, crossAB, 0xc9);
+    m_atoms_m_rotations_m_rotationA_m_col2.m_quad = _mm_shuffle_ps(crossAB, crossAB, 0xc9);
 
-    __m128 c = axisB.data;
-    m_atoms_m_rotations_m_rotationB.data = c;
+    __m128 c = axisB.m_quad;
+    m_atoms_m_rotations_m_rotationB.m_quad = c;
     c = normalize(c, zero);
-    m_atoms_m_rotations_m_rotationB.data = c;
+    m_atoms_m_rotations_m_rotationB.m_quad = c;
 
-    __m128 d = axisBPerp.data;
-    m_atoms_m_rotations_m_rotationB_m_col1.data = d;
+    __m128 d = axisBPerp.m_quad;
+    m_atoms_m_rotations_m_rotationB_m_col1.m_quad = d;
     d = normalize(d, zero);
-    m_atoms_m_rotations_m_rotationB_m_col1.data = d;
+    m_atoms_m_rotations_m_rotationB_m_col1.m_quad = d;
 
-    __m128 cv = axisB.data;
-    __m128 dv = axisBPerp.data;
+    __m128 cv = axisB.m_quad;
+    __m128 dv = axisBPerp.m_quad;
     __m128 shufD = _mm_shuffle_ps(dv, dv, 0xc9);
     __m128 termD = _mm_mul_ps(shufD, cv);
     __m128 shufC = _mm_shuffle_ps(cv, cv, 0xc9);
     __m128 termC = _mm_mul_ps(shufC, dv);
     __m128 crossCD = _mm_sub_ps(termD, termC);
-    m_atoms_m_rotations_m_rotationB_m_col2.data = _mm_shuffle_ps(crossCD, crossCD, 0xc9);
+    m_atoms_m_rotations_m_rotationB_m_col2.m_quad = _mm_shuffle_ps(crossCD, crossCD, 0xc9);
 }
 }   // namespace ns_hkpHingeLimitsData_setInBodySpace
 
@@ -341,7 +341,7 @@ struct Object
 
 struct Object2
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 unsigned char hkRotationf_isOrthonormal(void*, float);
@@ -352,11 +352,11 @@ void* hkpHingeLimitsData_isValid(Object* apArg1, Object2* apArg2)
     {
         if ((hkRotationf_isOrthonormal(&apArg1->m60, 1e-05f)) != 0)
         {
-            apArg2->m0 = 1;
+            apArg2->m_bool = 1;
             return apArg2;
         }
     }
-    apArg2->m0 = 0;
+    apArg2->m_bool = 0;
     return apArg2;
 }
 

@@ -175,21 +175,21 @@ struct Element
     uint8_t unk00[0x38];
 };
 
-struct Container
+struct Scaleform_ArrayLH
 {
-    Element* data;
+    Element* Data_Data;
 };
 
 typedef int (*Compare)(Element* element, void* context);
 
-int64_t Scaleform_Alg_LowerBoundSliced_DocView(Container* arr, int64_t start, int64_t end, void* val, Compare less)
+int64_t Scaleform_Alg_LowerBoundSliced_DocView(Scaleform_ArrayLH* arr, int64_t start, int64_t end, void* val, Compare less)
 {
     int64_t count = end - start;
     while (count > 0)
     {
         int64_t half = count >> 1;
         int64_t mid = half + start;
-        Element* element = &arr->data[mid];
+        Element* element = &arr->Data_Data[mid];
         if (less(element, val))
         {
             start = mid + 1;
@@ -218,26 +218,26 @@ struct Table
     Object entries[1];
 };
 
-struct Holder
+struct Scaleform_HashSetBase
 {
-    Table* table;
+    Table* pTable;
 };
 
-struct Source
+struct Scaleform_HashNode_NodeRef
 {
-    uint64_t* value;
-    uint64_t* binding;
+    uint64_t* pFirst;
+    uint64_t* pSecond;
 };
 
-int64_t Scaleform_HashSetBase_findIndexCore_HashNode_Render_Text_Text_DocView_2(Holder* holder, Source* source, uint64_t filter);
+int64_t Scaleform_HashSetBase_findIndexCore_HashNode_Render_Text_Text_DocView_2(Scaleform_HashSetBase* holder, Scaleform_HashNode_NodeRef* source, uint64_t filter);
 void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_RefCountImpl_Release(void*);
-void Scaleform_HashSetBase_add_TextFormat_FontHandle(Holder* holder, uint64_t context, Source* source, uint64_t value);
+void Scaleform_HashSetBase_add_TextFormat_FontHandle(Scaleform_HashSetBase* holder, uint64_t context, Scaleform_HashNode_NodeRef* source, uint64_t value);
 
-void Scaleform_HashSetBase_Set_TextFormat(Holder* holder, uint64_t pmemAddr, Source* key)
+void Scaleform_HashSetBase_Set_TextFormat(Scaleform_HashSetBase* holder, uint64_t pmemAddr, Scaleform_HashNode_NodeRef* key)
 {
-    uint64_t value = *key->value;
-    Table* table = holder->table;
+    uint64_t value = *key->pFirst;
+    Table* table = holder->pTable;
 
     if (table)
     {
@@ -245,7 +245,7 @@ void Scaleform_HashSetBase_Set_TextFormat(Holder* holder, uint64_t pmemAddr, Sou
         if (index >= 0)
         {
             table->entries[index + 1].unk00 = value;
-            uint64_t* binding = key->binding;
+            uint64_t* binding = key->pSecond;
             Object* slot = &table->entries[index + 1];
             uint64_t owner = *binding;
             if (owner)
@@ -275,13 +275,13 @@ struct Table {
     Object entries[1];
 };
 
-struct HashMap {
-    Table* table;
+struct Scaleform_HashSetBase {
+    Table* pTable;
 };
 
-int64_t Scaleform_HashSetBase_findIndexCore_HashNode_Render_Text_Text_DocView(HashMap* self, uint64_t* key, int64_t hashValue)
+int64_t Scaleform_HashSetBase_findIndexCore_HashNode_Render_Text_Text_DocView(Scaleform_HashSetBase* self, uint64_t* key, int64_t hashValue)
 {
-    Table* table = self->table;
+    Table* table = self->pTable;
     int64_t index = hashValue;
     Object* entry = &table->entries[index];
     if (entry->next != -2 && (entry->hash & table->mask) == hashValue)
@@ -461,7 +461,7 @@ class FontHandle;
 // A counted handle to a font; one pointer, no other state.
 class Ptr {
 public:
-    FontHandle* p;
+    FontHandle* pObject;
 };
 
 typedef const TextFormat* Key;
@@ -476,15 +476,15 @@ void Scaleform_RefCountImpl_AddRef(Scaleform::Render::Text::FontHandle* apFont);
 struct HashNode {
     HashNode(HashNode const& src);
 
-    Scaleform::Render::Text::Key key;
-    Scaleform::Render::Text::Ptr value;
+    Scaleform::Render::Text::Key First;
+    Scaleform::Render::Text::Ptr Second;
 };
 
 HashNode::HashNode(HashNode const& src) {
-    key = src.key;
-    if (src.value.p)
-        Scaleform_RefCountImpl_AddRef(src.value.p);
-    value.p = src.value.p;
+    First = src.First;
+    if (src.Second.pObject)
+        Scaleform_RefCountImpl_AddRef(src.Second.pObject);
+    Second.pObject = src.Second.pObject;
 }
 
 // @f4 0x142281cd0  Scaleform/kernel/sf_hash.h:1148
@@ -496,60 +496,60 @@ struct HandleSlot
     void* value;
 };
 
-struct Object
+struct Scaleform_HashNode_NodeRef
 {
-    HandleSlot* first;
-    HandleSlot* second;
+    HandleSlot* pFirst;
+    HandleSlot* pSecond;
 };
 
-struct Result
+struct Scaleform_HashNode
 {
-    void* first;
-    void* second;
+    void* First;
+    void* Second;
 };
 
-Result* Scaleform_HashNode_ctor_TextFormat(Result* destination, Object* src)
+Scaleform_HashNode* Scaleform_HashNode_ctor_TextFormat(Scaleform_HashNode* destination, Scaleform_HashNode_NodeRef* src)
 {
-    destination->first = src->first->value;
+    destination->First = src->pFirst->value;
 
-    HandleSlot* second = src->second;
+    HandleSlot* second = src->pSecond;
     if (second->value != nullptr)
         Scaleform_RefCountImpl_AddRef(second->value);
 
-    destination->second = second->value;
+    destination->Second = second->value;
     return destination;
 }
 }   // namespace ns_Scaleform_HashNode_ctor_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_NodeRef
 
 // @f4 0x142281d40  Scaleform/kernel/sf_hash.h:1199
 namespace ns_Scaleform_HashsetNodeEntry_ctor_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_int64 {
-struct Object;
-struct Object2;
+struct Scaleform_HashsetNodeEntry;
+struct Scaleform_HashNode;
 
-struct Object
+struct Scaleform_HashsetNodeEntry
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* NextInChain; // +0x0
+    void* Value_First; // +0x8
+    void* Value_Second; // +0x10
 };
 
-struct Object2
+struct Scaleform_HashNode
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* First; // +0x0
+    void* Second; // +0x8
 };
 
-void Scaleform_RefCountImpl_AddRef(void*, Object2*, void*);
+void Scaleform_RefCountImpl_AddRef(void*, Scaleform_HashNode*, void*);
 
-Object* Scaleform_HashsetNodeEntry_ctor_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_int64(Object* apArg1, Object2* key, void* next)
+Scaleform_HashsetNodeEntry* Scaleform_HashsetNodeEntry_ctor_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_int64(Scaleform_HashsetNodeEntry* apArg1, Scaleform_HashNode* key, void* next)
 {
-    apArg1->m0 = next;
-    apArg1->m8 = key->m0;
-    if (key->m8 != 0)
+    apArg1->NextInChain = next;
+    apArg1->Value_First = key->First;
+    if (key->Second != 0)
     {
-        Scaleform_RefCountImpl_AddRef(key->m8, key, next);
+        Scaleform_RefCountImpl_AddRef(key->Second, key, next);
     }
-    apArg1->m10 = key->m8;
+    apArg1->Value_Second = key->Second;
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_int64
@@ -563,29 +563,29 @@ struct Slot
     void* value;
 };
 
-struct Source
+struct Scaleform_HashNode_NodeRef
 {
-    Slot* first;
-    Slot* second;
+    Slot* pFirst;
+    Slot* pSecond;
 };
 
-struct Result
+struct Scaleform_HashsetNodeEntry
 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* NextInChain;
+    void* Value_First;
+    void* Value_Second;
 };
 
-Result* Scaleform_HashsetNodeEntry_ctor_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_NodeRef(Result* result, Source* keyRef, void* next)
+Scaleform_HashsetNodeEntry* Scaleform_HashsetNodeEntry_ctor_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_NodeRef(Scaleform_HashsetNodeEntry* result, Scaleform_HashNode_NodeRef* keyRef, void* next)
 {
-    result->unk00 = next;
-    result->unk08 = keyRef->first->value;
+    result->NextInChain = next;
+    result->Value_First = keyRef->pFirst->value;
 
-    Slot* second = keyRef->second;
+    Slot* second = keyRef->pSecond;
     if (second->value != nullptr)
         Scaleform_RefCountImpl_AddRef(second->value);
 
-    result->unk10 = second->value;
+    result->Value_Second = second->value;
     return result;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_NodeRef
@@ -594,21 +594,21 @@ Result* Scaleform_HashsetNodeEntry_ctor_Render_Text_TextFormat_Ptr_FontHandle_Id
 namespace ns_Scaleform_HashsetNodeEntry_ctor_Text_DocView {
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct ObjectSlotPair
+struct Scaleform_HashsetNodeEntry
 {
-    ObjectSlot first;
-    ObjectSlot second;
-    void* pointer;
+    ObjectSlot NextInChain;
+    ObjectSlot Value_First;
+    void* Value_Second;
 };
 
-ObjectSlotPair* Scaleform_HashsetNodeEntry_ctor_Text_DocView(ObjectSlotPair* destination, ObjectSlotPair* e)
+Scaleform_HashsetNodeEntry* Scaleform_HashsetNodeEntry_ctor_Text_DocView(Scaleform_HashsetNodeEntry* destination, Scaleform_HashsetNodeEntry* e)
 {
-    destination->first = e->first;
-    destination->second = e->second;
-    void* pointer = e->pointer;
+    destination->NextInChain = e->NextInChain;
+    destination->Value_First = e->Value_First;
+    void* pointer = e->Value_Second;
     if (pointer)
         Scaleform_RefCountImpl_AddRef(pointer);
-    destination->pointer = e->pointer;
+    destination->Value_Second = e->Value_Second;
     return destination;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_ctor_Text_DocView
@@ -726,7 +726,7 @@ struct FontSearchPathInfo
 {
     int Indent; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    unsigned char Info[0x30]; // +0x8
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -735,7 +735,7 @@ void Scaleform_StringBuffer_ctor_SF_String_2(void*, void*);
 FontSearchPathInfo* Scaleform_Render_Text_FontManagerBase_FontSearchPathInfo_ctor(FontSearchPathInfo* apArg1, int indent)
 {
     apArg1->Indent = indent;
-    Scaleform_StringBuffer_ctor_SF_String_2(&apArg1->m8, Scaleform_Memory_pGlobalHeap);
+    Scaleform_StringBuffer_ctor_SF_String_2(apArg1->Info, Scaleform_Memory_pGlobalHeap);
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_FontManagerBase_FontSearchPathInfo_ctor
@@ -746,16 +746,16 @@ struct GFxLineCursor;
 
 struct GFxLineCursor
 {
-    void* __restrict m0;
-    void* m8;
+    void* __restrict pPrevGrec;
+    void* pLastFont;
     void* m10;
     void* m18;
     void* m20;
     void* pComposStr;
-    __int64 m30;
-    void* __restrict m38;
+    __int64 ComposStrPosition;
+    void* __restrict ComposStrLength;
     void* ComposStrCurPos;
-    void* m48;
+    void* pDocView;
     void* pParagraph;
     void* m58;
     void* m60;
@@ -763,49 +763,49 @@ struct GFxLineCursor
     uint8_t m70;
     uint8_t pad71[0x3fu];
     void* mb0;
-    void* mb8;
-    unsigned short mc0;
+    void* CharInfoHolder_Index;
+    unsigned short CharInfoHolder_Character;
     uint8_t padc2[0x6];
     void* mc8;
-    int md0;
+    int RightMargin;
     char padd4[0x4];
     void* md8;
-    void* me0;
+    void* GlyphIns_pNextFormatData;
     void* me8;
-    int32_t mf0;
+    int32_t GlyphIns_FormatDataIndex;
     uint8_t padf4[0x4];
     void* mf8;
-    uint32_t m100;
+    uint32_t FontScaleFactor;
     bool pad104[0x4];
     void* m108;
-    void* m110;
-    void* m118;
-    void* m120;
-    int m128;
-    unsigned int m12c;
-    int m130;
+    void* RLCharIter_ParaText;
+    void* RLCharIter_IndexMap;
+    void* RLCharIter_MirroredBits;
+    int RLCharIter_ParaLen;
+    unsigned int RLCharIter_Index;
+    int RLCharIter_VIndex;
     uint8_t pad134[0x4];
     void* m138;
-    void* m140;
-    unsigned short m148;
+    void* RLCharIter_PlaceHolder_Index;
+    unsigned short RLCharIter_PlaceHolder_Character;
     bool pad14a[0x6];
-    unsigned char m150;
+    unsigned char RightToLeft;
     uint8_t pad151[0x7u];
-    void* m158;
+    void* NumChars;
 };
 
 void Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(void*, void*, int) throw();
 void* Scaleform_Render_Text_GFxLineCursor_ctor_DocView(GFxLineCursor* apArg1, void* pview, void* ppara)
 {
-    apArg1->m0 = 0;
-    (&apArg1->m8)[0] = 0;
+    apArg1->pPrevGrec = 0;
+    (&apArg1->pLastFont)[0] = 0;
     (&apArg1->m10)[0] = 0;
     (&apArg1->m18)[0] = 0;
     (&apArg1->m20)[0] = 0;
     apArg1->pComposStr = 0;
-    (&apArg1->m48)[0] = pview;
-    (&apArg1->m30)[0] = -1;
-    (&apArg1->m38)[0] = 0;
+    (&apArg1->pDocView)[0] = pview;
+    (&apArg1->ComposStrPosition)[0] = -1;
+    (&apArg1->ComposStrLength)[0] = 0;
     (&apArg1->ComposStrCurPos)[0] = 0;
     (&apArg1->pParagraph)[0] = ppara;
     (&apArg1->m58)[0] = 0;
@@ -813,29 +813,29 @@ void* Scaleform_Render_Text_GFxLineCursor_ctor_DocView(GFxLineCursor* apArg1, vo
     (&apArg1->m68)[0] = 0;
     Scaleform_Render_Text_Paragraph_CharactersIterator_ctor(&apArg1->m70, ppara, (0));
     (&apArg1->mb0)[0] = 0;
-    (&apArg1->mb8)[0] = 0;
-    (&apArg1->mc0)[0] = 0;
+    (&apArg1->CharInfoHolder_Index)[0] = 0;
+    (&apArg1->CharInfoHolder_Character)[0] = 0;
     (&apArg1->mc8)[0] = 0;
-    apArg1->md0 = 0;
+    apArg1->RightMargin = 0;
     (&apArg1->md8)[0] = 0;
-    (&apArg1->me0)[0] = 0;
+    (&apArg1->GlyphIns_pNextFormatData)[0] = 0;
     (&apArg1->me8)[0] = 0;
-    (&apArg1->mf0)[0] = 0;
+    (&apArg1->GlyphIns_FormatDataIndex)[0] = 0;
     (&apArg1->mf8)[0] = 0;
-    (&apArg1->m100)[0] = 0x3f800000;
+    (&apArg1->FontScaleFactor)[0] = 0x3f800000;
     (&apArg1->m108)[0] = 0;
-    (&apArg1->m110)[0] = 0;
-    (&apArg1->m118)[0] = 0;
-    (&apArg1->m120)[0] = 0;
-    (&apArg1->m128)[0] = 0;
-    (&apArg1->m12c)[0] = 0xffffffff;
-    (&apArg1->m130)[0] = 0;
+    (&apArg1->RLCharIter_ParaText)[0] = 0;
+    (&apArg1->RLCharIter_IndexMap)[0] = 0;
+    (&apArg1->RLCharIter_MirroredBits)[0] = 0;
+    (&apArg1->RLCharIter_ParaLen)[0] = 0;
+    (&apArg1->RLCharIter_Index)[0] = 0xffffffff;
+    (&apArg1->RLCharIter_VIndex)[0] = 0;
     (&apArg1->m138)[0] = 0;
-    (&apArg1->m140)[0] = 0;
-    (&apArg1->m148)[0] = 0;
+    (&apArg1->RLCharIter_PlaceHolder_Index)[0] = 0;
+    (&apArg1->RLCharIter_PlaceHolder_Character)[0] = 0;
     *(unsigned short*)(((((uint8_t*)apArg1))) + 0x151) = 0;
     *(void**)((((uint8_t*)apArg1)) + 0x158) = 0;
-    apArg1->m150 = 0;
+    apArg1->RightToLeft = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_GFxLineCursor_ctor_DocView
@@ -911,34 +911,34 @@ GlyphEntry* Scaleform_Render_Text_LineBuffer_GlyphEntry_ctor(GlyphEntry* h) { me
 // @f4 0x142282470  Scaleform/render/text/Text_LineBuffer.h:387
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_Text_DocView {
 struct GlyphInserter;
-struct Object2;
+struct Scaleform_Render_Text_LineBuffer_GlyphInserter;
 
 struct GlyphInserter
 {
     void* pGlyphs; // +0x0
     void* pNextFormatData; // +0x8
     int GlyphIndex; // +0x10
-    int m14; // +0x14
+    int GlyphsCount; // +0x14
     int FormatDataIndex; // +0x18
 };
 
-struct Object2
+struct Scaleform_Render_Text_LineBuffer_GlyphInserter
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
+    void* pGlyphs; // +0x0
+    void* pNextFormatData; // +0x8
+    int GlyphIndex; // +0x10
+    int GlyphsCount; // +0x14
+    int FormatDataIndex; // +0x18
 };
 
 
-Object2* Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_Text_DocView(Object2* apArg1, GlyphInserter* gi)
+Scaleform_Render_Text_LineBuffer_GlyphInserter* Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_Text_DocView(Scaleform_Render_Text_LineBuffer_GlyphInserter* apArg1, GlyphInserter* gi)
 {
-    apArg1->m0 = gi->pGlyphs;
-    apArg1->m8 = gi->pNextFormatData;
-    apArg1->m10 = gi->GlyphIndex;
-    apArg1->m14 = gi->m14;
-    apArg1->m18 = gi->FormatDataIndex;
+    apArg1->pGlyphs = gi->pGlyphs;
+    apArg1->pNextFormatData = gi->pNextFormatData;
+    apArg1->GlyphIndex = gi->GlyphIndex;
+    apArg1->GlyphsCount = gi->GlyphsCount;
+    apArg1->FormatDataIndex = gi->FormatDataIndex;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_Text_DocView
@@ -949,21 +949,21 @@ struct GlyphInserter;
 
 struct GlyphInserter
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
+    void* pGlyphs; // +0x0
+    void* pNextFormatData; // +0x8
+    int GlyphIndex; // +0x10
+    int GlyphsCount; // +0x14
+    int FormatDataIndex; // +0x18
 };
 
 
 GlyphInserter* Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_GlyphEntry(GlyphInserter* apArg1, void* pglyphs, unsigned int glyphsCount, void* pfmtData)
 {
-    apArg1->m0 = pglyphs;
-    apArg1->m8 = pfmtData;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m14 = glyphsCount;
+    apArg1->pGlyphs = pglyphs;
+    apArg1->pNextFormatData = pfmtData;
+    apArg1->GlyphIndex = 0;
+    apArg1->FormatDataIndex = 0;
+    apArg1->GlyphsCount = glyphsCount;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_GlyphEntry
@@ -974,19 +974,19 @@ struct GlyphInserter;
 
 struct GlyphInserter
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* pGlyphs; // +0x0
+    void* pNextFormatData; // +0x8
     void* m10; // +0x10
-    int m18; // +0x18
+    int FormatDataIndex; // +0x18
 };
 
 
 GlyphInserter* Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_Text_DocView_2(GlyphInserter* apArg1)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->pGlyphs = 0;
+    apArg1->pNextFormatData = 0;
     apArg1->m10 = 0;
-    apArg1->m18 = 0;
+    apArg1->FormatDataIndex = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_Text_DocView_2
@@ -997,49 +997,49 @@ struct GlyphIterator;
 
 struct GlyphIterator
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* pGlyphs; // +0x0
+    void* pEndGlyphs; // +0x8
+    void* pNextFormatData; // +0x10
     uint8_t pad18[0x8];
-    void* m20; // +0x20
-    void* m28; // +0x28
-    __int64 m30; // +0x30
-    void* m38; // +0x38
-    __int64 m40; // +0x40
-    void* m48; // +0x48
-    void* m50; // +0x50
+    void* HighlighterIter_CurAdjStartPos; // +0x20
+    void* HighlighterIter_NumGlyphs; // +0x28
+    __int64 HighlighterIter_CurDesc_StartPos; // +0x30
+    void* HighlighterIter_CurDesc_Length; // +0x38
+    __int64 HighlighterIter_CurDesc_Offset; // +0x40
+    void* HighlighterIter_CurDesc_AdjStartPos; // +0x48
+    void* HighlighterIter_CurDesc_GlyphNum; // +0x50
     void* m58; // +0x58
     void* m60; // +0x60
-    unsigned char m68; // +0x68
+    unsigned char HighlighterIter_CurDesc_Info_Flags; // +0x68
     uint8_t pad69[0x7];
     void* m70; // +0x70
     void* m78; // +0x78
-    void* m80; // +0x80
-    void* m88; // +0x88
+    void* pFontHandle; // +0x80
+    void* pImage; // +0x88
     void* m90; // +0x90
 };
 
 void Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(GlyphIterator*, void*, int, void*) throw();
 GlyphIterator* Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Text_DocView(GlyphIterator* apArg1, void* pglyphs, unsigned int glyphsCount, void* pfmtData)
 {
-    apArg1->m30 = -1;
-    (&apArg1->m40)[0] = -1;
-    apArg1->m38 = 0;
-    apArg1->m48 = 0;
-    apArg1->m50 = 0;
+    apArg1->HighlighterIter_CurDesc_StartPos = -1;
+    (&apArg1->HighlighterIter_CurDesc_Offset)[0] = -1;
+    apArg1->HighlighterIter_CurDesc_Length = 0;
+    apArg1->HighlighterIter_CurDesc_AdjStartPos = 0;
+    apArg1->HighlighterIter_CurDesc_GlyphNum = 0;
     apArg1->m58 = 0;
     apArg1->m60 = 0;
-    apArg1->m68 = 0;
-    apArg1->m28 = 0;
-    apArg1->m20 = 0;
+    apArg1->HighlighterIter_CurDesc_Info_Flags = 0;
+    apArg1->HighlighterIter_NumGlyphs = 0;
+    apArg1->HighlighterIter_CurAdjStartPos = 0;
     apArg1->m70 = 0;
     apArg1->m78 = 0;
-    apArg1->m80 = 0;
-    (&apArg1->m88)[0] = 0;
+    apArg1->pFontHandle = 0;
+    (&apArg1->pImage)[0] = 0;
     apArg1->m90 = 0;
-    apArg1->m0 = pglyphs;
-    apArg1->m8 = ((uint8_t*)pglyphs + ((unsigned __int64)(unsigned int)glyphsCount) * 8);
-    apArg1->m10 = pfmtData;
+    apArg1->pGlyphs = pglyphs;
+    apArg1->pEndGlyphs = ((uint8_t*)pglyphs + ((unsigned __int64)(unsigned int)glyphsCount) * 8);
+    apArg1->pNextFormatData = pfmtData;
     Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(apArg1, pglyphs, glyphsCount, pfmtData);
     return apArg1;
 }
@@ -1052,9 +1052,9 @@ struct HighlightDescLoc;
 struct HighlightDescLoc
 {
     uint8_t pad0[0x38];
-    unsigned int m38; // +0x38
-    unsigned int m3c; // +0x3c
-    unsigned short m40; // +0x40
+    unsigned int HScrollOffset; // +0x38
+    unsigned int VScrollOffset; // +0x3c
+    unsigned short FormatCounter; // +0x40
 };
 
 void Scaleform_Render_Text_Highlighter_ctor(void*);
@@ -1062,9 +1062,9 @@ void Scaleform_Render_Text_Highlighter_ctor(void*);
 void* Scaleform_Render_Text_DocView_HighlightDescLoc_ctor(HighlightDescLoc* apArg1)
 {
     Scaleform_Render_Text_Highlighter_ctor(apArg1);
-    apArg1->m40 = 0;
-    apArg1->m38 = 0xbf800000;
-    apArg1->m3c = 0xbf800000;
+    apArg1->FormatCounter = 0;
+    apArg1->HScrollOffset = 0xbf800000;
+    apArg1->VScrollOffset = 0xbf800000;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_HighlightDescLoc_ctor
@@ -1073,25 +1073,25 @@ void* Scaleform_Render_Text_DocView_HighlightDescLoc_ctor(HighlightDescLoc* apAr
 namespace ns_Scaleform_Render_Text_ParagraphFormatter_ctor {
 struct ParagraphFormatter;
 struct DocView;
-struct Object3;
+struct Scaleform_Render_Text_DocView_DocumentText;
 struct MemoryHeap;
-struct Object5;
-struct Object6;
+struct Scaleform_Render_Text_Allocator;
+struct Scaleform_HashIdentityDH;
 
 struct ParagraphFormatter
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* pDocView; // +0x0
+    void* pParagraph; // +0x8
+    void* pParaFormat; // +0x10
+    void* pTempLine; // +0x18
     unsigned char m20; // +0x20
     uint8_t pad21[0x15f];
     unsigned char m180; // +0x180
     uint8_t pad181[0xf];
-    void* m190; // +0x190
-    void* m198; // +0x198
-    void* m1a0; // +0x1a0
-    void* m1a8; // +0x1a8
+    void* FindFontInfo_pFontCache; // +0x190
+    void* FindFontInfo_pCurrentFormat; // +0x198
+    void* FindFontInfo_pPrevFormat; // +0x1a0
+    void* FindFontInfo_pCurrentFont; // +0x1a8
     unsigned char m1b0; // +0x1b0
     uint8_t pad1b1[0x15f];
     unsigned char m310; // +0x310
@@ -1099,15 +1099,15 @@ struct ParagraphFormatter
     unsigned char m470; // +0x470
     uint8_t pad471[0x38f];
     void* m800; // +0x800
-    void* m808; // +0x808
-    void* m810; // +0x810
-    void* m818; // +0x818
+    void* NewParaText; // +0x808
+    void* IndexMap; // +0x810
+    void* MirroredBits; // +0x818
     uint8_t pad820[0x8];
-    void* m828; // +0x828
+    void* pFontHandle; // +0x828
     uint8_t pad830[0x430];
-    void* mc60; // +0xc60
+    void* pDynLine; // +0xc60
     void* mc68; // +0xc68
-    void* mc70; // +0xc70
+    void* pLog; // +0xc70
     uint8_t padc78[0xc];
     unsigned short mc84; // +0xc84
 };
@@ -1115,13 +1115,13 @@ struct ParagraphFormatter
 struct DocView
 {
     uint8_t pad0[0x10];
-    Object3* m10; // +0x10
+    Scaleform_Render_Text_DocView_DocumentText* pDocument; // +0x10
 };
 
-struct Object3
+struct Scaleform_Render_Text_DocView_DocumentText
 {
     uint8_t pad0[0x10];
-    Object5* m10; // +0x10
+    Scaleform_Render_Text_Allocator* pTextAllocator; // +0x10
 };
 
 struct MemoryHeap
@@ -1144,16 +1144,16 @@ struct MemoryHeap
     virtual void* GetAllocHeap(void*);
 };
 
-struct Object5
+struct Scaleform_Render_Text_Allocator
 {
     uint8_t pad0[0x30];
-    void* m30; // +0x30
+    void* pHeap; // +0x30
 };
 
-struct Object6
+struct Scaleform_HashIdentityDH
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* mHash_pTable; // +0x0
+    void* mHash_pHeap; // +0x8
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -1162,46 +1162,46 @@ void* Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(void*);
 
 void* Scaleform_Render_Text_ParagraphFormatter_ctor(ParagraphFormatter* apArg1, DocView* pdoc, void* plog)
 {
-    apArg1->m0 = pdoc;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
+    apArg1->pDocView = pdoc;
+    apArg1->pParagraph = 0;
+    apArg1->pParaFormat = 0;
+    apArg1->pTempLine = 0;
     Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(&apArg1->m20);
     void* value4;
-    if (!pdoc->m10->m10)
+    if (!pdoc->pDocument->pTextAllocator)
     {
-        void* result2 = Scaleform_Memory_pGlobalHeap->GetAllocHeap(pdoc->m10);
+        void* result2 = Scaleform_Memory_pGlobalHeap->GetAllocHeap(pdoc->pDocument);
         value4 = result2;
     }
     else
     {
-        value4 = pdoc->m10->m10->m30;
+        value4 = pdoc->pDocument->pTextAllocator->pHeap;
     }
-    Object6* sub = (Object6*)&apArg1->m180;
-    sub->m0 = 0;
-    sub->m8 = value4;
-    apArg1->m190 = sub;
-    (&apArg1->m1a8)[0] = 0;
-    (&apArg1->m1a0)[0] = 0;
-    apArg1->m198 = 0;
-    if ((&apArg1->m1a8)[0] != 0)
+    Scaleform_HashIdentityDH* sub = (Scaleform_HashIdentityDH*)&apArg1->m180;
+    sub->mHash_pTable = 0;
+    sub->mHash_pHeap = value4;
+    apArg1->FindFontInfo_pFontCache = sub;
+    (&apArg1->FindFontInfo_pCurrentFont)[0] = 0;
+    (&apArg1->FindFontInfo_pPrevFormat)[0] = 0;
+    apArg1->FindFontInfo_pCurrentFormat = 0;
+    if ((&apArg1->FindFontInfo_pCurrentFont)[0] != 0)
     {
-        auto t1 = apArg1->m1a8;
+        auto t1 = apArg1->FindFontInfo_pCurrentFont;
         Scaleform_RefCountImpl_Release(t1);
     }
-    apArg1->m1a8 = 0;
+    apArg1->FindFontInfo_pCurrentFont = 0;
     Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(&apArg1->m1b0);
     Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(&apArg1->m310);
     Scaleform_Render_Text_GFxLineCursor_ctor_Text_DocView(&apArg1->m470);
-    apArg1->m828 = 0;
-    apArg1->mc60 = 0;
+    apArg1->pFontHandle = 0;
+    apArg1->pDynLine = 0;
     apArg1->mc68 = 0;
     apArg1->mc84 = 0;
-    apArg1->mc70 = plog;
+    apArg1->pLog = plog;
     apArg1->m800 = 0;
-    apArg1->m808 = 0;
-    apArg1->m810 = 0;
-    apArg1->m818 = 0;
+    apArg1->NewParaText = 0;
+    apArg1->IndexMap = 0;
+    apArg1->MirroredBits = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormatter_ctor
@@ -1388,18 +1388,18 @@ struct DocView
     ~DocView();
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
-    Object3* m28; // +0x28
-    void* m30; // +0x30
+    void* pDocument; // +0x10
+    void* pFontManager; // +0x18
+    void* pDocumentListener; // +0x20
+    Object3* pHighlight; // +0x28
+    void* pImageSubstitutor; // +0x30
     uint8_t pad38[0x18];
     unsigned char m50; // +0x50
     uint8_t pad51[0x87];
-    void* md8; // +0xd8
+    void* pEditorKit; // +0xd8
     unsigned char me0; // +0xe0
     uint8_t pade1[0x4f];
-    void* m130; // +0x130
+    void* pLog; // +0x130
 };
 
 struct Object2
@@ -1421,7 +1421,7 @@ struct Object2
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* HighlightManager_Highlighters_Data_Data; // +0x0
 };
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
@@ -1439,42 +1439,42 @@ DocView::~DocView()
 {
     this->m0 = Scaleform_Render_Text_DocView_vftable;
     Scaleform_Render_Text_DocView_Close(this);
-    void* value5 = this->m30;
-    if (this->m30 != 0)
+    void* value5 = this->pImageSubstitutor;
+    if (this->pImageSubstitutor != 0)
     {
-        void* value2 = this->m30;
-        Scaleform_ArrayDataBase_dtor_DocView(this->m30);
+        void* value2 = this->pImageSubstitutor;
+        Scaleform_ArrayDataBase_dtor_DocView(this->pImageSubstitutor);
         Scaleform_Memory_pGlobalHeap->Free(value2);
         value5 = value2;
     }
-    Object3* value6 = this->m28;
-    this->m30 = 0;
+    Object3* value6 = this->pHighlight;
+    this->pImageSubstitutor = 0;
     if (value6 != 0)
     {
-        Scaleform_Memory_pGlobalHeap->Free(value6->m0);
+        Scaleform_Memory_pGlobalHeap->Free(value6->HighlightManager_Highlighters_Data_Data);
         Scaleform_Memory_pGlobalHeap->Free(value6);
     }
-    if (this->m130 != 0)
+    if (this->pLog != 0)
     {
-        Scaleform_RefCountImpl_Release(this->m130);
+        Scaleform_RefCountImpl_Release(this->pLog);
     }
     Scaleform_RefCountNTSImplCore_dtor(&this->me0);
-    if (this->md8 != 0)
+    if (this->pEditorKit != 0)
     {
-        Scaleform_RefCountImpl_Release(this->md8);
+        Scaleform_RefCountImpl_Release(this->pEditorKit);
     }
     Scaleform_Render_Text_LineBuffer_dtor(&this->m50);
-    if (this->m20 != 0)
+    if (this->pDocumentListener != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(this->m20);
+        Scaleform_RefCountNTSImpl_Release(this->pDocumentListener);
     }
-    if (this->m18 != 0)
+    if (this->pFontManager != 0)
     {
-        Scaleform_RefCountImpl_Release(this->m18);
+        Scaleform_RefCountImpl_Release(this->pFontManager);
     }
-    if (this->m10 != 0)
+    if (this->pDocument != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(this->m10);
+        Scaleform_RefCountNTSImpl_Release(this->pDocument);
     }
     Scaleform_RefCountImplCore_dtor(this);
 }
@@ -1594,11 +1594,11 @@ public:
     char pad1[0x28 - 0x10];
     Ptr<CompositionStringBase> pComposStr;      // 0x28
     char pad2[0x70 - 0x30];
-    Ptr<TextFormat> pCharIterFormat;            // 0x70
+    Ptr<TextFormat> CharIter_PlaceHolder_pFormat;            // 0x70
     char pad3[0xb0 - 0x78];
-    Ptr<TextFormat> pCharInfoFormat;            // 0xb0
+    Ptr<TextFormat> CharInfoHolder_pFormat;            // 0xb0
     char pad4[0x138 - 0xb8];
-    Ptr<TextFormat> pRLFormat;                  // 0x138
+    Ptr<TextFormat> RLCharIter_PlaceHolder_pFormat;                  // 0x138
     char pad5[352 - 0x140];
 };
 
@@ -1620,16 +1620,16 @@ void Scaleform_RefCountImpl_Release(void* ptr);
 struct GlyphIterator
 {
     uint8_t unk00[0x80];
-    void* unk80;
-    void* unk88;
+    void* pFontHandle;
+    void* pImage;
 };
 
 void Scaleform_Render_Text_LineBuffer_GlyphIterator_dtor(GlyphIterator* self)
 {
-    if (self->unk88)
-        Scaleform_RefCountNTSImpl_Release(self->unk88);
-    if (self->unk80)
-        Scaleform_RefCountImpl_Release(self->unk80);
+    if (self->pImage)
+        Scaleform_RefCountNTSImpl_Release(self->pImage);
+    if (self->pFontHandle)
+        Scaleform_RefCountImpl_Release(self->pFontHandle);
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphIterator_dtor
 
@@ -1641,32 +1641,32 @@ struct MemoryHeap;
 
 struct ParagraphFormatter
 {
-    DocView* m0; // +0x0
+    DocView* pDocView; // +0x0
     uint8_t pad8[0x18];
     unsigned char m20; // +0x20
     uint8_t pad21[0x15f];
     unsigned char m180; // +0x180
     uint8_t pad181[0x27];
-    void* m1a8; // +0x1a8
+    void* FindFontInfo_pCurrentFont; // +0x1a8
     unsigned char m1b0; // +0x1b0
     uint8_t pad1b1[0x15f];
     unsigned char m310; // +0x310
     uint8_t pad311[0x15f];
     unsigned char m470; // +0x470
     uint8_t pad471[0x397];
-    void* m808; // +0x808
-    void* m810; // +0x810
-    void* m818; // +0x818
+    void* NewParaText; // +0x808
+    void* IndexMap; // +0x810
+    void* MirroredBits; // +0x818
     uint8_t pad820[0x8];
-    void* m828; // +0x828
+    void* pFontHandle; // +0x828
     uint8_t pad830[0x430];
-    void* mc60; // +0xc60
+    void* pDynLine; // +0xc60
 };
 
 struct DocView
 {
     uint8_t pad0[0xa0];
-    unsigned char ma0; // +0xa0
+    unsigned char mLineBuffer_LineAllocator; // +0xa0
 };
 
 struct MemoryHeap
@@ -1694,23 +1694,23 @@ void Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine(void*, void*);
 
 void Scaleform_Render_Text_ParagraphFormatter_dtor(ParagraphFormatter* apArg1)
 {
-    if (apArg1->mc60 != 0)
+    if (apArg1->pDynLine != 0)
     {
-        Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine(&apArg1->m0->ma0, apArg1->mc60);
+        Scaleform_Render_Text_LineBuffer_TextLineAllocator_FreeLine(&apArg1->pDocView->mLineBuffer_LineAllocator, apArg1->pDynLine);
     }
-    Scaleform_Memory_pGlobalHeap->Free(apArg1->m808);
-    Scaleform_Memory_pGlobalHeap->Free(apArg1->m810);
-    Scaleform_Memory_pGlobalHeap->Free(apArg1->m818);
-    if (apArg1->m828 != 0)
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->NewParaText);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->IndexMap);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->MirroredBits);
+    if (apArg1->pFontHandle != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m828);
+        Scaleform_RefCountImpl_Release(apArg1->pFontHandle);
     }
     Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->m470);
     Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->m310);
     Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->m1b0);
-    if (apArg1->m1a8 != 0)
+    if (apArg1->FindFontInfo_pCurrentFont != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m1a8);
+        Scaleform_RefCountImpl_Release(apArg1->FindFontInfo_pCurrentFont);
     }
     Scaleform_HashSetBase_dtor_FontHandle(&apArg1->m180);
     Scaleform_Render_Text_GFxLineCursor_dtor(&apArg1->m20);
@@ -1778,36 +1778,36 @@ void Scaleform_NewOverrideBase_74_operator_new(void* sz, void* adr)
 
 // @f4 0x142282e40
 namespace ns_Scaleform_HashNode_operator_assign_Text_DocView {
-struct Object;
+struct Scaleform_HashNode;
 struct Object2;
 
-struct Object
+struct Scaleform_HashNode
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* First; // +0x0
+    void* Second; // +0x8
 };
 
 struct Object2
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* First; // +0x0
+    void* Second; // +0x8
 };
 
-void Scaleform_RefCountImpl_AddRef(void*, Object*);
+void Scaleform_RefCountImpl_AddRef(void*, Scaleform_HashNode*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_HashNode_operator_assign_Text_DocView(Object2* apArg1, Object* apArg2)
+void* Scaleform_HashNode_operator_assign_Text_DocView(Object2* apArg1, Scaleform_HashNode* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    if (apArg2->m8 != 0)
+    apArg1->First = apArg2->First;
+    if (apArg2->Second != 0)
     {
-        Scaleform_RefCountImpl_AddRef(apArg2->m8, apArg2);
+        Scaleform_RefCountImpl_AddRef(apArg2->Second, apArg2);
     }
-    if (apArg1->m8 != 0)
+    if (apArg1->Second != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m8);
+        Scaleform_RefCountImpl_Release(apArg1->Second);
     }
-    apArg1->m8 = apArg2->m8;
+    apArg1->Second = apArg2->Second;
     return apArg1;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_Text_DocView
@@ -1821,108 +1821,108 @@ struct RefSlot {
     void* object;
 };
 
-struct Source {
-    RefSlot* first;
-    RefSlot* second;
+struct Scaleform_HashNode_NodeRef {
+    RefSlot* pFirst;
+    RefSlot* pSecond;
 };
 
-struct Dest {
-    void* field0;
-    void* field1;
+struct Scaleform_HashNode {
+    void* First;
+    void* Second;
 };
 
-void* Scaleform_HashNode_operator_assign_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_NodeRef(Dest* self, const Source* src)
+void* Scaleform_HashNode_operator_assign_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_NodeRef(Scaleform_HashNode* self, const Scaleform_HashNode_NodeRef* src)
 {
-    self->field0 = src->first->object;
-    RefSlot* second = src->second;
+    self->First = src->pFirst->object;
+    RefSlot* second = src->pSecond;
     if (second->object)
         Scaleform_RefCountImpl_AddRef(second->object);
-    if (self->field1)
-        Scaleform_RefCountImpl_Release(self->field1);
-    return self->field1 = second->object;
+    if (self->Second)
+        Scaleform_RefCountImpl_Release(self->Second);
+    return self->Second = second->object;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_Render_Text_TextFormat_Ptr_FontHandle_IdentityHash_NodeRef
 
 // @f4 0x142282ee0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_Text_DocView {
 
-struct Holder
+struct Scaleform_Ptr_Scaleform_Render_Text_ImageDesc
 {
-    RefCounted* object;
+    RefCounted* pObject;
 };
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_Text_DocView(Holder* holder, RefCounted* psrc)
+Scaleform_Ptr_Scaleform_Render_Text_ImageDesc* Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_Text_DocView(Scaleform_Ptr_Scaleform_Render_Text_ImageDesc* holder, RefCounted* psrc)
 {
     if (psrc != NULL)
         ++psrc->refCount;
 
-    RefCounted* previous = holder->object;
+    RefCounted* previous = holder->pObject;
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    holder->object = psrc;
+    holder->pObject = psrc;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_ImageDesc_operator_assign_Text_DocView
 
 // @f4 0x142282f30  Scaleform/kernel/SF_RefCount.h:447
 namespace ns_Scaleform_Ptr_operator_assign_Text_CompositionStringBase_Text_DocView {
-struct Object;
+struct Scaleform_Ptr_Scaleform_Render_Text_CompositionStringBase;
 struct Object2;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_Render_Text_CompositionStringBase
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
-void Scaleform_RefCountImpl_AddRef(void*, Object*);
+void Scaleform_RefCountImpl_AddRef(void*, Scaleform_Ptr_Scaleform_Render_Text_CompositionStringBase*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_operator_assign_Text_CompositionStringBase_Text_DocView(Object2* apArg1, Object* src)
+void* Scaleform_Ptr_operator_assign_Text_CompositionStringBase_Text_DocView(Object2* apArg1, Scaleform_Ptr_Scaleform_Render_Text_CompositionStringBase* src)
 {
-    if (src->m0 != 0)
+    if (src->pObject != 0)
     {
-        Scaleform_RefCountImpl_AddRef(src->m0, src);
+        Scaleform_RefCountImpl_AddRef(src->pObject, src);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = src->m0;
+    apArg1->pObject = src->pObject;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_operator_assign_Text_CompositionStringBase_Text_DocView
 
 // @f4 0x142282f70  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_operator_assign_Text_CompositionStringBase_Text_DocView_2 {
-struct Object;
+struct Scaleform_Ptr_Scaleform_Render_Text_CompositionStringBase;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_Render_Text_CompositionStringBase
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_operator_assign_Text_CompositionStringBase_Text_DocView_2(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_operator_assign_Text_CompositionStringBase_Text_DocView_2(Scaleform_Ptr_Scaleform_Render_Text_CompositionStringBase* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_operator_assign_Text_CompositionStringBase_Text_DocView_2
@@ -1930,23 +1930,23 @@ void* Scaleform_Ptr_operator_assign_Text_CompositionStringBase_Text_DocView_2(Ob
 // @f4 0x142282fb0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_operator_assign_DocView {
 
-struct Holder
+struct Scaleform_Ptr_Scaleform_Render_Text_DocView_DocumentListener
 {
-    RefCounted* object;
+    RefCounted* pObject;
 };
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_operator_assign_DocView(Holder* holder, RefCounted* psrc)
+Scaleform_Ptr_Scaleform_Render_Text_DocView_DocumentListener* Scaleform_Ptr_operator_assign_DocView(Scaleform_Ptr_Scaleform_Render_Text_DocView_DocumentListener* holder, RefCounted* psrc)
 {
     if (psrc != NULL)
         ++psrc->refCount;
 
-    RefCounted* previous = holder->object;
+    RefCounted* previous = holder->pObject;
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    holder->object = psrc;
+    holder->pObject = psrc;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_operator_assign_DocView
@@ -1985,50 +1985,50 @@ const Ptr<Render::Text::DocView::DocumentText>& Ptr<Render::Text::DocView::Docum
 // @f4 0x142283040  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_DocumentText_operator_assign_2 {
 
-struct Holder
+struct Scaleform_Ptr_Scaleform_Render_Text_DocView_DocumentText
 {
-    RefCounted* object;
+    RefCounted* pObject;
 };
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_Render_Text_DocView_DocumentText_operator_assign(Holder* holder, RefCounted* psrc)
+Scaleform_Ptr_Scaleform_Render_Text_DocView_DocumentText* Scaleform_Ptr_Scaleform_Render_Text_DocView_DocumentText_operator_assign(Scaleform_Ptr_Scaleform_Render_Text_DocView_DocumentText* holder, RefCounted* psrc)
 {
     if (psrc != NULL)
         ++psrc->refCount;
 
-    RefCounted* previous = holder->object;
+    RefCounted* previous = holder->pObject;
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    holder->object = psrc;
+    holder->pObject = psrc;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_DocView_DocumentText_operator_assign_2
 
 // @f4 0x142283090  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_EditorKitBase_operator_assign {
-struct Object;
+struct Scaleform_Ptr_Scaleform_Render_Text_EditorKitBase;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_Render_Text_EditorKitBase
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_Text_EditorKitBase_operator_assign(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_Scaleform_Render_Text_EditorKitBase_operator_assign(Scaleform_Ptr_Scaleform_Render_Text_EditorKitBase* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_EditorKitBase_operator_assign
@@ -2149,18 +2149,18 @@ public:
         GlyphInserter& operator=(const GlyphInserter& src)
         {
             pGlyphs = src.pGlyphs;
-            pLine = src.pLine;
+            pNextFormatData = src.pNextFormatData;
             GlyphIndex = src.GlyphIndex;
             GlyphsCount = src.GlyphsCount;
-            NextGlyphIndex = src.NextGlyphIndex;
+            FormatDataIndex = src.FormatDataIndex;
             return *this;
         }
 
         GlyphEntry* pGlyphs;
-        void* pLine;
+        void* pNextFormatData;
         unsigned GlyphIndex;
         unsigned GlyphsCount;
-        unsigned NextGlyphIndex;
+        unsigned FormatDataIndex;
     };
 };
 
@@ -2467,34 +2467,34 @@ public:
         void operator+=(uint64_t n);
     };
 
-    uint64_t pVtableOrBase;
-    uint64_t Field08;
-    uint64_t Field10;
-    uint64_t Field18;
-    uint64_t Field20;
-    uint64_t Field28;
-    uint64_t Field30;
+    uint64_t Text_pText;
+    uint64_t Text_Size;
+    uint64_t Text_Allocated;
+    uint64_t pFormat;
+    uint64_t FormatInfo_Ranges_Data_Data;
+    uint64_t FormatInfo_Ranges_Data_Size;
+    uint64_t FormatInfo_Ranges_Data_Policy;
     uint64_t StartIndex;
 };
 
 class RightToLeftIterator {
 public:
-    uint64_t Field00;
-    uint64_t Field08;
-    uint64_t Field10;
-    uint64_t Field18;
-    uint32_t Field20;
-    int32_t CurIndex;
-    uint32_t CurOffset;
+    uint64_t pParagraph;
+    uint64_t ParaText;
+    uint64_t IndexMap;
+    uint64_t MirroredBits;
+    uint32_t ParaLen;
+    int32_t Index;
+    uint32_t VIndex;
     uint32_t Field2C;
-    uint64_t Field30;
-    uint64_t Field38;
+    uint64_t PlaceHolder_pFormat;
+    uint64_t PlaceHolder_Index;
     uint64_t Field40;
 
     void operator+=(unsigned int n) {
-        if (CurIndex >= 0) {
-            CurIndex -= static_cast<int32_t>(n);
-            CurOffset += n;
+        if (Index >= 0) {
+            Index -= static_cast<int32_t>(n);
+            VIndex += n;
         }
     }
 };
@@ -2655,22 +2655,22 @@ void* Scaleform_Render_Text_ParagraphFormatter_TreatBidirectionalTextInLine_Form
 
 // @f4 0x142283ba0
 namespace ns_Scaleform_HashNode_scalar_deleting_dtor_TextFormat {
-struct Object;
+struct Scaleform_HashNode;
 
-struct Object
+struct Scaleform_HashNode
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* Second; // +0x8
 };
 
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
-void* Scaleform_HashNode_scalar_deleting_dtor_TextFormat(Object* apArg1, int apArg2)
+void* Scaleform_HashNode_scalar_deleting_dtor_TextFormat(Scaleform_HashNode* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->Second != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m8, apArg2);
+        Scaleform_RefCountImpl_Release(apArg1->Second, apArg2);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -2844,14 +2844,14 @@ struct MemoryHeap
 
 struct HighlightDescLoc
 {
-    void* m0; // +0x0
+    void* HighlightManager_Highlighters_Data_Data; // +0x0
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_Render_Text_DocView_HighlightDescLoc_scalar_deleting_dtor(HighlightDescLoc* apArg1, int apArg2)
 {
-    Scaleform_Memory_pGlobalHeap->Free(apArg1->m0);
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->HighlightManager_Highlighters_Data_Data);
     if ((apArg2 & 1) != 0)
     {
         Scaleform_Memory_pGlobalHeap->Free(apArg1);
@@ -2939,7 +2939,7 @@ struct Object3;
 struct DocView
 {
     uint8_t pad0[0x28];
-    void* m28; // +0x28
+    void* pHighlight; // +0x28
     bool AddHighlight(void* apArg2);
 };
 
@@ -2977,7 +2977,7 @@ void* Scaleform_Render_Text_Highlighter_CreateNewHighlighter(void*, void*);
 bool DocView::AddHighlight(void* pdesc)
 {
     int tmp;
-    if (m28 == 0)
+    if (pHighlight == 0)
     {
         tmp = 0x4a;
         Object3* result = (Object3*)(Scaleform_Memory_pGlobalHeap->vf14(this, 0 + 0x48, &tmp));
@@ -2994,9 +2994,9 @@ bool DocView::AddHighlight(void* pdesc)
         {
             value4 = 0;
         }
-        m28 = value4;
+        pHighlight = value4;
     }
-    void* result3 = Scaleform_Render_Text_Highlighter_CreateNewHighlighter(m28, pdesc);
+    void* result3 = Scaleform_Render_Text_Highlighter_CreateNewHighlighter(pHighlight, pdesc);
     return (result3 != 0);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_AddHighlight
@@ -3082,9 +3082,9 @@ public:
 };
 
 struct DocView::ImageSubstitutor::Element {
-    wchar_t Text[20];
-    Ptr<ImageDesc> Image;
-    unsigned char Length;
+    wchar_t SubString[20];
+    Ptr<ImageDesc> pImageDesc;
+    unsigned char SubStringLen;
 };
 
 class ImageSubstCmp {
@@ -3120,15 +3120,15 @@ public:
 
     static int InsLess(const DocView::ImageSubstitutor::Element& element, const Comparable& value)
     {
-        return -StrCompare(value.Text, value.Length, element.Text, element.Length, true) < 0;
+        return -StrCompare(value.Text, value.Length, element.SubString, element.SubStringLen, true) < 0;
     }
 };
 
 // src: PC_PDB_2019 0x142283f10
 void DocView::ImageSubstitutor::AddImageDesc(const Element& elem)
 {
-    if (!FindImageDesc(elem.Text, elem.Length, nullptr)) {
-        const ImageSubstCmp::Comparable comparable = {elem.Text, elem.Length};
+    if (!FindImageDesc(elem.SubString, elem.SubStringLen, nullptr)) {
+        const ImageSubstCmp::Comparable comparable = {elem.SubString, elem.SubStringLen};
         const size_t index = Alg::LowerBound(Elements, comparable, ImageSubstCmp::InsLess);
         Elements.InsertAt(index, elem);
     }
@@ -3253,9 +3253,9 @@ struct DispatchObject
     virtual void unk00();
     virtual void OnDocumentChanged(int code);
     uint64_t field08;
-    void* target;
+    void* pDocument;
     uint8_t unk18[0x130];
-    uint8_t flags;
+    uint8_t Flags;
 };
 
 int64_t Scaleform_SFwcslen(void* source);
@@ -3266,8 +3266,8 @@ void Scaleform_Render_Text_DocView_AppendHtml_wchar_t(DispatchObject* object, vo
     if (index == -1)
         index = Scaleform_SFwcslen(source);
 
-    uint8_t bit = (uint8_t)(object->flags >> 2) & 1;
-    Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(object->target, source, index, pimgInfoArr, bit, flag, 0, 0, 0);
+    uint8_t bit = (uint8_t)(object->Flags >> 2) & 1;
+    Scaleform_Render_Text_StyledText_ParseHtml_wchar_t(object->pDocument, source, index, pimgInfoArr, bit, flag, 0, 0, 0);
     object->OnDocumentChanged(6);
 }
 
@@ -3468,29 +3468,29 @@ LineBuffer::GlyphIterator LineBuffer::Line::Begin() const {
 
 // @f4 0x1422843a0  Scaleform/kernel/sf_hash.h:414
 namespace ns_Scaleform_HashSetBase_CheckExpand_TextFormat {
-struct Data
+struct Scaleform_HashSetBase_TableType
 {
-    uint64_t count;
-    uint64_t capacity;
+    uint64_t EntryCount;
+    uint64_t SizeMask;
 };
 
-struct Container
+struct Scaleform_HashSetBase
 {
-    Data* data;
+    Scaleform_HashSetBase_TableType* pTable;
 };
 
-void Scaleform_HashSetBase_setRawCapacity_FontHandle(Container* object, void* context, uint64_t size);
+void Scaleform_HashSetBase_setRawCapacity_FontHandle(Scaleform_HashSetBase* object, void* context, uint64_t size);
 
-void Scaleform_HashSetBase_CheckExpand_TextFormat(Container* object, void* pmemAddr)
+void Scaleform_HashSetBase_CheckExpand_TextFormat(Scaleform_HashSetBase* object, void* pmemAddr)
 {
-    Data* data = object->data;
+    Scaleform_HashSetBase_TableType* data = object->pTable;
     if (data == NULL)
     {
         Scaleform_HashSetBase_setRawCapacity_FontHandle(object, pmemAddr, 8);
         return;
     }
-    uint64_t capacity = data->capacity;
-    uint64_t count = data->count;
+    uint64_t capacity = data->SizeMask;
+    uint64_t count = data->EntryCount;
     if (count * 5 <= capacity * 4 + 4)
         return;
     Scaleform_HashSetBase_setRawCapacity_FontHandle(object, pmemAddr, capacity * 2 + 2);
@@ -3643,24 +3643,24 @@ void HashSetBase<SetC, SetHashF, SetAltHashF, SetAllocator, SetEntry>::Clear()
 
 // @f4 0x1422846f0  Scaleform/kernel/sf_hash.h:1209
 namespace ns_Scaleform_HashsetNodeEntry_Clear_TextFormat {
-struct Object;
+struct Scaleform_HashsetNodeEntry;
 
-struct Object
+struct Scaleform_HashsetNodeEntry
 {
-    __int64 m0; // +0x0
+    __int64 NextInChain; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* Value_Second; // +0x10
 };
 
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_HashsetNodeEntry_Clear_TextFormat(Object* apArg1)
+void Scaleform_HashsetNodeEntry_Clear_TextFormat(Scaleform_HashsetNodeEntry* apArg1)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->Value_Second != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m10);
+        Scaleform_RefCountImpl_Release(apArg1->Value_Second);
     }
-    apArg1->m0 = -2;
+    apArg1->NextInChain = -2;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_Clear_TextFormat
 
@@ -3902,10 +3902,10 @@ namespace Scaleform
 			class Format
 			{
 			public:
-				bool IsNonLeftAligned() const { return (m_usFlags & 0x600) != 0; }
+				bool IsNonLeftAligned() const { return (PresentMask & 0x600) != 0; }
 
 				unsigned char m_unk0[0x22];     // 0x0
-				unsigned short m_usFlags;       // 0x22
+				unsigned short PresentMask;       // 0x22
 			};
 
 			class Line
@@ -3921,10 +3921,10 @@ namespace Scaleform
 				class DocumentText
 				{
 				public:
-					Line* GetLine(unsigned int i) const { return (i < m_uiLineCount) ? m_pLines[i] : 0; }
+					Line* GetLine(unsigned int i) const { return (i < m_uiLineCount) ? Paragraphs_Data_Data[i] : 0; }
 
 					unsigned char m_unk0[0x18];     // 0x0
-					Line** m_pLines;                // 0x18
+					Line** Paragraphs_Data_Data;                // 0x18
 					unsigned int m_uiLineCount;     // 0x20
 				};
 
@@ -3959,7 +3959,7 @@ namespace Scaleform
 
 // @f4 0x1422849d0  Scaleform/render/render_types2d.h:492
 namespace ns_Scaleform_Render_Rect_float_Contract_Text_DocView {
-struct Object
+struct Scaleform_Render_Rect_float
 {
     float left;
     float top;
@@ -3967,7 +3967,7 @@ struct Object
     float bottom;
 };
 
-Object* Scaleform_Render_Rect_float_Contract(Object* rect, float val)
+Scaleform_Render_Rect_float* Scaleform_Render_Rect_float_Contract(Scaleform_Render_Rect_float* rect, float val)
 {
     rect->left = rect->left + val;
     rect->right = rect->right - val;
@@ -4311,14 +4311,14 @@ void DocView::CreateVisibleTextLayout(TextLayout::Builder& bld)
 
 // @f4 0x1422853e0  Scaleform/render/text/Text_DocView.cpp:111
 namespace ns_Scaleform_Render_Text_ImageSubstCmp_Equals {
-struct FixedWStr {
+struct Scaleform_Render_Text_DocView_ImageSubstitutor_Element {
     unsigned short Data[24]; // +0x00
-    unsigned char Len;       // +0x30
+    unsigned char SubStringLen;       // +0x30
 };
 
-struct WStrRef {
-    const unsigned short* pStr; // +0x00
-    unsigned __int64 Len;       // +0x08
+struct Scaleform_Render_Text_ImageSubstCmp_Comparable {
+    const unsigned short* Str; // +0x00
+    unsigned __int64 MaxSize;       // +0x08
 };
 
 static inline int CompareWStr2(const unsigned short* s1, unsigned __int64 len1, const unsigned short* s2, unsigned __int64 len2) {
@@ -4338,8 +4338,8 @@ static inline int CompareWStr2(const unsigned short* s1, unsigned __int64 len1, 
     return -static_cast<int>(len2);
 }
 
-int EqualWStr(const FixedWStr& p1, const WStrRef& p2) {
-    return CompareWStr2(p2.pStr, p2.Len, p1.Data, p1.Len) == 0;
+int EqualWStr(const Scaleform_Render_Text_DocView_ImageSubstitutor_Element& p1, const Scaleform_Render_Text_ImageSubstCmp_Comparable& p2) {
+    return CompareWStr2(p2.Str, p2.MaxSize, p1.Data, p1.SubStringLen) == 0;
 }
 }   // namespace ns_Scaleform_Render_Text_ImageSubstCmp_Equals
 
@@ -4453,24 +4453,24 @@ bool DocView::ForceReformat()
 
 // @f4 0x1422885d0  Scaleform/kernel/sf_hash.h:1215
 namespace ns_Scaleform_HashsetNodeEntry_Free_TextFormat {
-struct Object;
+struct Scaleform_HashsetNodeEntry;
 
-struct Object
+struct Scaleform_HashsetNodeEntry
 {
-    __int64 m0; // +0x0
+    __int64 NextInChain; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* Value_Second; // +0x10
 };
 
 void Scaleform_RefCountImpl_Release(void*);
 
-void Scaleform_HashsetNodeEntry_Free_TextFormat(Object* apArg1)
+void Scaleform_HashsetNodeEntry_Free_TextFormat(Scaleform_HashsetNodeEntry* apArg1)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->Value_Second != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m10);
+        Scaleform_RefCountImpl_Release(apArg1->Value_Second);
     }
-    apArg1->m0 = -2;
+    apArg1->NextInChain = -2;
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_Free_TextFormat
 
@@ -4619,41 +4619,41 @@ LoadedInfo* Hash<MovieDefKey, LoadedInfo, IdentityHash<MovieDefKey>, AllocatorDH
 struct SubA_142288660
 {
     uint8_t unk00[0x46];
-    uint16_t unk46;
+    uint16_t FontSize;
 };
 
 struct SubB_142288660
 {
     uint8_t unk00[0x28];
-    float unk28;
+    float FontScaleFactor;
 };
 
 struct SubC_142288660
 {
     uint8_t unk00[0x142];
-    uint16_t unk142;
+    uint16_t FontScaleFactor;
     uint8_t unk144[0x14b - 0x144];
-    uint8_t unk14b;
+    uint8_t RTFlags;
 };
 
 struct Obj_142288660
 {
-    SubC_142288660* unk00;
+    SubC_142288660* pDocView;
     uint8_t unk08[0x198 - 0x08];
-    SubA_142288660* unk198;
+    SubA_142288660* FindFontInfo_pCurrentFormat;
     uint8_t unk1a0[0x1a8 - 0x1a0];
-    SubB_142288660* unk1a8;
+    SubB_142288660* FindFontInfo_pCurrentFont;
 };
 
 float Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(Obj_142288660* obj)
 {
     float scale = 0.05f;
-    float result = (float)(int)obj->unk198->unk46 * scale;
-    float factor = obj->unk1a8->unk28;
+    float result = (float)(int)obj->FindFontInfo_pCurrentFormat->FontSize * scale;
+    float factor = obj->FindFontInfo_pCurrentFont->FontScaleFactor;
     if (factor != 1.0f)
         result *= factor;
-    if ((obj->unk00->unk14b & 4) != 0)
-        result *= (float)(int)obj->unk00->unk142 * scale;
+    if ((obj->pDocView->RTFlags & 4) != 0)
+        result *= (float)(int)obj->pDocView->FontScaleFactor * scale;
     return result;
 }
 
@@ -4701,25 +4701,25 @@ struct DocView;
 struct DocView
 {
     uint8_t pad0[0x149];
-    unsigned char m149; // +0x149
+    unsigned char AlignProps; // +0x149
     int GetAlignment();
 };
 
 
 int DocView::GetAlignment()
 {
-    return m149 & 3;
+    return AlignProps & 3;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetAlignment
 
 // @f4 0x1422886f0  Scaleform/render/text/Text_LineBuffer.h:695
 struct UnkObject_1422886f0 {
-    uint32_t flags;
+    uint32_t MemSize;
 };
 
 uint32_t Scaleform_Render_Text_LineBuffer_Line_GetAlignment(UnkObject_1422886f0* obj)
 {
-    return (obj->flags >> 0x1b) & 3;
+    return (obj->MemSize >> 0x1b) & 3;
 }
 
 // @f4 0x142288700  Scaleform/render/text/Text_DocView.h:317
@@ -4729,7 +4729,7 @@ struct DocView;
 struct DocView
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* pDocument; // +0x10
     void GetAllocator();
 };
 
@@ -4737,7 +4737,7 @@ void Scaleform_Render_Text_StyledText_GetAllocator(void*);
 
 void DocView::GetAllocator()
 {
-    Scaleform_Render_Text_StyledText_GetAllocator(m10);
+    Scaleform_Render_Text_StyledText_GetAllocator(pDocument);
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetAllocator
 
@@ -4758,7 +4758,7 @@ float Scaleform_Render_Font_GetAscent(const FontFields* thisPtr)
 // @f4 0x142288720  Scaleform/render/text/Text_LineBuffer.h:715
 struct ValueState_142288720
 {
-    uint32_t flags;
+    uint32_t MemSize;
     uint8_t unk04[0x1a - 0x04];
     uint16_t valueA;
     uint8_t unk1c[0x26 - 0x1c];
@@ -4767,7 +4767,7 @@ struct ValueState_142288720
 
 float Scaleform_Render_Text_LineBuffer_Line_GetAscent(const ValueState_142288720* state)
 {
-    uint32_t shifted = state->flags >> 31;
+    uint32_t shifted = state->MemSize >> 31;
     if ((uint8_t)shifted & 1)
         return (float)(int)state->valueA;
     return (float)(int)state->valueB;
@@ -4838,7 +4838,7 @@ namespace Scaleform
 // @f4 0x142288790  Scaleform/render/text/Text_LineBuffer.h:713
 struct ValueState_142288790
 {
-    uint32_t flags;
+    uint32_t MemSize;
     uint8_t unk04[0x1a - 0x04];
     uint16_t valueA;
     uint8_t unk1c[0x26 - 0x1c];
@@ -4847,7 +4847,7 @@ struct ValueState_142288790
 
 float Scaleform_Render_Text_LineBuffer_Line_GetBaseLineOffset(const ValueState_142288790* state)
 {
-    uint32_t shifted = state->flags >> 31;
+    uint32_t shifted = state->MemSize >> 31;
     if ((uint8_t)shifted & 1)
         return (float)(int)state->valueA;
     return (float)(int)state->valueB;
@@ -4856,23 +4856,23 @@ float Scaleform_Render_Text_LineBuffer_Line_GetBaseLineOffset(const ValueState_1
 // @f4 0x1422887c0  Scaleform/render/text/Text_LineBuffer.h:507
 struct Rec1422887c0_1422887c0 {
     uint8_t unk00[0x22];
-    uint16_t unk22;
+    uint16_t BaseLineOffset;
 };
 
 float Scaleform_Render_Text_LineBuffer_LineData32_GetBaseLineOffset(Rec1422887c0_1422887c0* self)
 {
-    return (float)self->unk22;
+    return (float)self->BaseLineOffset;
 }
 
 // @f4 0x1422887d0  Scaleform/render/text/Text_LineBuffer.h:600
 struct Rec1422887d0_1422887d0 {
     uint8_t unk00[0x16];
-    uint16_t unk16;
+    uint16_t BaseLineOffset;
 };
 
 float Scaleform_Render_Text_LineBuffer_LineData8_GetBaseLineOffset(Rec1422887d0_1422887d0* self)
 {
-    return (float)self->unk16;
+    return (float)self->BaseLineOffset;
 }
 
 // @f4 0x1422887e0  Scaleform/render/text/Text_Core.h:126
@@ -4907,25 +4907,25 @@ namespace Scaleform { namespace Render { namespace Text {
 class LineBuffer {
 public:
     class Line;
-    Line** lines;
-    size_t count;
+    Line** Lines_Data_Data;
+    size_t Lines_Data_Size;
     uint8_t pad10[0x10];
-    unsigned int firstVisibleLine;
+    unsigned int Geom_FirstVisibleLinePos;
     uint8_t pad24[0x20];
-    uint8_t geometryFlags;
+    uint8_t Geom_Flags;
     unsigned int GetVScrollOffsetInFixp() const;
     bool IsLineVisible(unsigned int lineIndex, float offset) const;
 
     class Iterator {
     public:
         Iterator(const LineBuffer* owner, unsigned int n, float dy)
-            : buffer(owner), context(0), index(n), offset(dy), isStatic((owner->geometryFlags & 4) != 0) {}
+            : buffer(owner), context(0), index(n), offset(dy), isStatic((owner->Geom_Flags & 4) != 0) {}
         bool IsFinished() const {
-            return !buffer || index >= buffer->count || static_cast<int>(index) < 0;
+            return !buffer || index >= buffer->Lines_Data_Size || static_cast<int>(index) < 0;
         }
         bool IsVisible() const { return isStatic || buffer->IsLineVisible(index, offset); }
         Iterator& operator++() {
-            if (index < buffer->count) ++index;
+            if (index < buffer->Lines_Data_Size) ++index;
             return *this;
         }
         const LineBuffer* buffer;
@@ -4935,7 +4935,7 @@ public:
         bool isStatic;
     };
     Iterator BeginVisible() const {
-        return Iterator(this, firstVisibleLine, -static_cast<float>(GetVScrollOffsetInFixp()));
+        return Iterator(this, Geom_FirstVisibleLinePos, -static_cast<float>(GetVScrollOffsetInFixp()));
     }
 };
 
@@ -5107,7 +5107,7 @@ public:
     uint8_t unknown000[0x58];
     uint32_t unknown058;
     uint8_t unknown05c[0xef];
-    uint8_t unknown14b;
+    uint8_t RTFlags;
 
 protected:
     unsigned __int64 GetCursorPosInLineByOffset(unsigned int offset, float scale);
@@ -5121,10 +5121,10 @@ unsigned __int64 Scaleform_Render_Text_DocView_GetCursorPosInLine(Scaleform::Ren
 {
     if (lineIndex >= object->unknown058)
         return -1;
-    if ((object->unknown14b & 3) != 0)
+    if ((object->RTFlags & 3) != 0)
     {
         object->Format();
-        object->unknown14b &= 0xfc;
+        object->RTFlags &= 0xfc;
     }
     return object->GetCursorPosInLineByOffset(lineIndex, x);
 }
@@ -5146,22 +5146,22 @@ struct Object
     int32_t count;
 };
 
-struct LookupResult
+struct Scaleform_ArrayBase_Iterator
 {
-    Object* entry;
-    int64_t index;
+    Object* pArray;
+    int64_t CurIndex;
 };
 
-void Scaleform_Render_Text_StyledText_GetParagraphByIndex(void* data, LookupResult* result, void* key, int64_t* outOffset);
+void Scaleform_Render_Text_StyledText_GetParagraphByIndex(void* data, Scaleform_ArrayBase_Iterator* result, void* key, int64_t* outOffset);
 
 int64_t DocView::GetFirstCharInParagraph(void* indexOfChar)
 {
-    LookupResult pit;
+    Scaleform_ArrayBase_Iterator pit;
     int64_t indexInPara = -1;
 
     Scaleform_Render_Text_StyledText_GetParagraphByIndex(data, &pit, indexOfChar, &indexInPara);
 
-    if (pit.entry == 0 || pit.index < 0 || pit.index >= (int64_t)pit.entry->count)
+    if (pit.pArray == 0 || pit.CurIndex < 0 || pit.CurIndex >= (int64_t)pit.pArray->count)
         return -1;
 
     return (int64_t)indexOfChar - indexInPara;
@@ -5173,9 +5173,9 @@ namespace ns_Scaleform_Render_Text_DocView_GetHScrollOffset {
 struct DocView
 {
     char unk00[0x90];
-    uint32_t value;
+    uint32_t mLineBuffer_Geom_HScrollOffset;
     char unk94[0x14b - 0x94];
-    uint8_t flags;
+    uint8_t RTFlags;
     uint32_t GetHScrollOffset();
 };
 
@@ -5183,12 +5183,12 @@ void Scaleform_Render_Text_DocView_Format(DocView* object);
 
 uint32_t DocView::GetHScrollOffset()
 {
-    if ((flags & 3) != 0)
+    if ((RTFlags & 3) != 0)
     {
         Scaleform_Render_Text_DocView_Format(this);
-        flags &= 0xfc;
+        RTFlags &= 0xfc;
     }
-    return value;
+    return mLineBuffer_Geom_HScrollOffset;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetHScrollOffset
 
@@ -5196,7 +5196,7 @@ uint32_t DocView::GetHScrollOffset()
 namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetHeight {
 struct Line
 {
-    uint32_t flags;
+    uint32_t MemSize;
     uint8_t unk04[0x16 - 0x04];
     uint16_t shortValue;
     uint32_t longValue;
@@ -5205,7 +5205,7 @@ struct Line
 
 uint32_t Line::GetHeight() const
 {
-    if ((uint8_t)(flags >> 31) & 1)
+    if ((uint8_t)(MemSize >> 31) & 1)
         return shortValue;
     return longValue;
 }
@@ -5245,34 +5245,34 @@ public:
     unsigned int OffsetX;
     unsigned short unk0C;
     unsigned short unk0E;
-    unsigned short unk10;
-    unsigned short unk12;
+    unsigned short Width;
+    unsigned short Height;
 };
 
-static_assert(offsetof(LineData8, unk12) == 0x12, "field offset");
+static_assert(offsetof(LineData8, Height) == 0x12, "field offset");
 
 // Returns the 16-bit field at offset 0x12, zero-extended.
 unsigned short LineData8::Scaleform_Render_Text_LineBuffer_LineData8_GetHeight() const
 {
-    return unk12;
+    return Height;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetHeight
 
 // @f4 0x142289940  Scaleform/render/text/Text_DocView.cpp:448
 namespace ns_Scaleform_Render_Text_DocView_GetHtml {
-struct Object;
+struct Scaleform_Render_Text_DocView;
 
-struct Object
+struct Scaleform_Render_Text_DocView
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* pDocument; // +0x10
 };
 
 void Scaleform_Render_Text_StyledText_GetHtml(void*, void*);
 
-void* Scaleform_Render_Text_DocView_GetHtml(Object* apArg1, void* apArg2)
+void* Scaleform_Render_Text_DocView_GetHtml(Scaleform_Render_Text_DocView* apArg1, void* apArg2)
 {
-    Scaleform_Render_Text_StyledText_GetHtml(apArg1->m10, apArg2);
+    Scaleform_Render_Text_StyledText_GetHtml(apArg1->pDocument, apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetHtml
@@ -5292,7 +5292,7 @@ public:
     {
     public:
         Iterator() throw() : pLineBuffer(0), pLine(0), Index(0) {}
-        bool IsFinished() const { return !pLineBuffer || Index >= pLineBuffer->LinesSize; }
+        bool IsFinished() const { return !pLineBuffer || Index >= pLineBuffer->Lines_Data_Size; }
         unsigned GetIndex() const { return Index; }
         LineBuffer* pLineBuffer;
         Line* pLine;
@@ -5302,8 +5302,8 @@ public:
     Iterator FindLineAtYOffset(float yoffset) throw();
     unsigned GetVScrollOffsetInFixp() const throw();
 
-    Line** LinesData;       // 0x00
-    uint64_t LinesSize;     // 0x08
+    Line** Lines_Data_Data;       // 0x00
+    uint64_t Lines_Data_Size;     // 0x08
 };
 
 class DocView
@@ -5350,7 +5350,7 @@ namespace Scaleform { namespace Render { namespace Text {
 struct Line
 {
     uint8_t unknown000[8];
-    uint64_t count;
+    uint64_t Lines_Data_Size;
 };
 
 class LineBuffer
@@ -5359,9 +5359,9 @@ public:
     class Iterator
     {
     public:
-        Line* line;
+        Line* pLineBuffer;
         uint8_t unknown008[8];
-        uint32_t index;
+        uint32_t CurrentPos;
         uint8_t unknown014[0xc];
     };
     Iterator FindLineByTextPos(uint64_t textPos);
@@ -5375,23 +5375,23 @@ public:
     uint8_t unknown000[0x50];
     LineBuffer lineBuffer;
     uint8_t unknown0a0[0xab];
-    uint8_t flags014b;
+    uint8_t RTFlags;
 };
 
 }}}
 
 uint32_t Scaleform_Render_Text_DocView_GetLineIndexOfChar(Scaleform::Render::Text::DocView* object, uint64_t indexOfChar)
 {
-    if ((object->flags014b & 3) != 0)
+    if ((object->RTFlags & 3) != 0)
     {
         object->Format();
-        object->flags014b &= 0xfc;
+        object->RTFlags &= 0xfc;
     }
     Scaleform::Render::Text::LineBuffer::Iterator it = object->lineBuffer.FindLineByTextPos(indexOfChar);
-    if (it.line != NULL)
+    if (it.pLineBuffer != NULL)
     {
-        uint32_t index = it.index;
-        if ((uint64_t)index < it.line->count)
+        uint32_t index = it.CurrentPos;
+        if ((uint64_t)index < it.pLineBuffer->Lines_Data_Size)
         {
             if ((int32_t)index >= 0)
                 return index;
@@ -5410,34 +5410,34 @@ namespace Text {
 class LineBuffer {
 public:
     struct Line {
-        uint32_t sizeAndFlags;
+        uint32_t MemSize;
         union {
             struct { uint8_t pad[7]; uint8_t length; } shortLine;
             struct { uint8_t pad[28]; uint32_t length; } longLine;
         };
         enum { Compact = 1 };
-        uint8_t HeaderFlags() const { return static_cast<uint8_t>(sizeAndFlags >> 31); }
+        uint8_t HeaderFlags() const { return static_cast<uint8_t>(MemSize >> 31); }
         bool HasNewLine() const;
         unsigned int GetLength() const {
             return (HeaderFlags() & Compact) ? shortLine.length : longLine.length;
         }
     };
-    Line** lines;
-    size_t count;
+    Line** Lines_Data_Data;
+    size_t Lines_Data_Size;
     uint8_t bufferPadding[0x34];
-    uint8_t geometryFlags;
+    uint8_t Geom_Flags;
 
     class Iterator {
     public:
         Iterator(LineBuffer* owner, unsigned int lineIndex)
             : buffer(owner), context(0), index(lineIndex), offset(0),
-              isStatic(owner && (owner->geometryFlags & 4) != 0)
+              isStatic(owner && (owner->Geom_Flags & 4) != 0)
         {}
         bool IsFinished() const
         {
-            return !buffer || index >= buffer->count || static_cast<int>(index) < 0;
+            return !buffer || index >= buffer->Lines_Data_Size || static_cast<int>(index) < 0;
         }
-        Line* operator->() const { return buffer->lines[index]; }
+        Line* operator->() const { return buffer->Lines_Data_Data[index]; }
         LineBuffer* buffer;
         const void* context;
         unsigned int index;
@@ -5565,7 +5565,7 @@ class LineBuffer
 {
 public:
     Line** Lines;
-    UPInt  LinesSize;
+    UPInt  Lines_Data_Size;
     char   pad[80];
     LineBufferIterator Begin();
     Line& operator[](unsigned i) { return *Lines[i]; }
@@ -5576,7 +5576,7 @@ inline LineBufferIterator::LineBufferIterator(LineBuffer& lb, unsigned pos, floa
 inline LineBufferIterator LineBuffer::Begin() { return LineBufferIterator(*this, 0); }
 inline bool LineBufferIterator::IsFinished() const
 {
-    return !pLineBuffer || CurrentPos >= pLineBuffer->LinesSize || (int)CurrentPos < 0;
+    return !pLineBuffer || CurrentPos >= pLineBuffer->Lines_Data_Size || (int)CurrentPos < 0;
 }
 inline Line& LineBufferIterator::operator*() const
 {
@@ -5631,7 +5631,7 @@ class LineBuffer {
 public:
     class Line {
     public:
-        bool IsData8() const { return ((Flags >> 31) & 1) != 0; }
+        bool IsData8() const { return ((MemSize >> 31) & 1) != 0; }
         unsigned GetTextPos() const {
             if (IsData8()) {
                 unsigned pos = TextPos & 0xffffff;
@@ -5639,7 +5639,7 @@ public:
             }
             return TextPos;
         }
-        unsigned Flags;
+        unsigned MemSize;
         unsigned pad04;
         unsigned TextPos;   // 08
     };
@@ -5656,16 +5656,16 @@ public:
     void ClearReformatReq() { RTFlags &= ~3; }
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pDocument;
+    uint64_t pFontManager;
+    uint64_t pDocumentListener;
+    uint64_t pHighlight;
+    uint64_t pImageSubstitutor;
+    uint64_t BeginSelection;
+    uint64_t EndSelection;
     uint64_t unk48;
     LineBuffer mLineBuffer;   // 50
-    uint64_t unk60;
+    uint64_t mLineBuffer_Lines_Data_Policy;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
@@ -5680,7 +5680,7 @@ public:
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
-    uint64_t unkd8;
+    uint64_t pEditorKit;
     uint64_t unke0;
     uint64_t unke8;
     uint64_t unkf0;
@@ -5688,14 +5688,14 @@ public:
     uint64_t unk100;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t Filter_ShadowParams_Colors;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t pLog;
     uint64_t unk138;
     uint64_t unk140;
     uint16_t unk148;
-    uint8_t unk14a;
+    uint8_t FlagsEx;
     uint8_t RTFlags;          // 14b
 };
 }}}
@@ -5811,7 +5811,7 @@ class LineBuffer
 {
 public:
     Line** Lines;
-    UPInt  LinesSize;
+    UPInt  Lines_Data_Size;
     char   pad[80];
     LineBufferIterator Begin();
     Line& operator[](unsigned i) { return *Lines[i]; }
@@ -5822,7 +5822,7 @@ inline LineBufferIterator::LineBufferIterator(LineBuffer& lb, unsigned pos, floa
 inline LineBufferIterator LineBuffer::Begin() { return LineBufferIterator(*this, 0); }
 inline bool LineBufferIterator::IsFinished() const
 {
-    return !pLineBuffer || CurrentPos >= pLineBuffer->LinesSize || (int)CurrentPos < 0;
+    return !pLineBuffer || CurrentPos >= pLineBuffer->Lines_Data_Size || (int)CurrentPos < 0;
 }
 inline Line& LineBufferIterator::operator*() const
 {
@@ -5854,11 +5854,11 @@ public:
 class ParagraphArray
 {
 public:
-    ParagraphPtrWrapper* pData;
+    ParagraphPtrWrapper* Data_Data;
     UPInt Size;
     UPInt Capacity;
     UPInt GetSize() const { return Size; }
-    ParagraphPtrWrapper& operator[](UPInt i) { return pData[i]; }
+    ParagraphPtrWrapper& operator[](UPInt i) { return Data_Data[i]; }
 };
 
 class ParagraphsIterator
@@ -5937,7 +5937,7 @@ public:
     uint8_t unknown000[0x58];
     uint32_t linesCount058;
     uint8_t unknown05c[0x14b - 0x5c];
-    uint8_t flags014b;
+    uint8_t RTFlags;
 };
 
 }
@@ -5946,10 +5946,10 @@ public:
 
 unsigned int Scaleform::Render::Text::DocView::GetLinesCount(void)
 {
-    if ((flags014b & 3) != 0)
+    if ((RTFlags & 3) != 0)
     {
         Format();
-        flags014b &= 0xfc;
+        RTFlags &= 0xfc;
     }
     return linesCount058;
 }
@@ -5992,7 +5992,7 @@ struct RectF {
 class DocView {
 public:
     uint8_t pad00[0x80];
-    RectF visibleRect;
+    RectF mLineBuffer_Geom_VisibleRect;
     uint8_t pad90[0x30];
     unsigned int TextWidth;
     uint8_t padC4[0x14];
@@ -6011,7 +6011,7 @@ unsigned int DocView::GetMaxHScrollValue() const {
 
     int extra = (pEditorKit && !pEditorKit->IsReadOnly()) ? 1200 : 0;
     float textWidth = (TextWidth != 0) ? static_cast<float>(TextWidth) : 0.0f;
-    float maxHScroll = textWidth - (visibleRect.x2 - visibleRect.x1) + static_cast<float>(extra);
+    float maxHScroll = textWidth - (mLineBuffer_Geom_VisibleRect.x2 - mLineBuffer_Geom_VisibleRect.x1) + static_cast<float>(extra);
     return static_cast<unsigned int>((maxHScroll < 0.0f) ? 0.0f : maxHScroll);
 }
 
@@ -6268,7 +6268,7 @@ public:
 class Paragraph
 {
 public:
-    void*   pVtbl;
+    void*   Text_pText;
     void*   Pad08;
     void*   Pad10;
     void*   Pad18;
@@ -6837,7 +6837,7 @@ unsigned DocView::GetMaxVScroll()
 // @f4 0x14228a170  Scaleform/render/text/Text_LineBuffer.h:720
 struct CountSource
 {
-    uint32_t flags00;
+    uint32_t MemSize;
     uint8_t unk04[0x1d - 0x04];
     uint8_t count1d;
     uint8_t unk1e[0x28 - 0x1e];
@@ -6846,7 +6846,7 @@ struct CountSource
 
 int Scaleform_Render_Text_LineBuffer_Line_GetNonNegLeading(CountSource* source)
 {
-    if ((uint8_t)(source->flags00 >> 31) & 1)
+    if ((uint8_t)(source->MemSize >> 31) & 1)
     {
         int8_t count = (int8_t)source->count1d;
         if (count > 0)
@@ -6866,13 +6866,13 @@ namespace ns_Scaleform_Render_Text_LineBuffer_LineData32_GetNonNegLeading {
 struct LineData32
 {
     uint8_t unk00[0x24];
-    int16_t count;
+    int16_t Leading;
     int GetNonNegLeading();
 };
 
 int LineData32::GetNonNegLeading()
 {
-    int16_t value = count;
+    int16_t value = Leading;
     if (value > 0)
         return value;
     return 0;
@@ -6917,7 +6917,7 @@ int Scaleform_Render_Text_LineBuffer_LineData8_GetNonNegLeading(const Scaleform:
 namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetNumGlyphs {
 struct Line
 {
-    uint32_t flags;
+    uint32_t MemSize;
     uint32_t value04;
     uint8_t unk08[0x1c - 0x08];
     uint8_t byte1c;
@@ -6926,7 +6926,7 @@ struct Line
 
 uint32_t Line::GetNumGlyphs() const
 {
-    uint32_t flags = this->flags;
+    uint32_t flags = this->MemSize;
     if ((uint8_t)(flags >> 31) & 1)
         return byte1c;
     return value04;
@@ -6948,12 +6948,12 @@ struct LineData8
     unsigned __int64 unk00;
     unsigned __int64 unk08;
     unsigned __int64 unk10;
-    unsigned char value;
+    unsigned char GlyphsCount;
     unsigned char GetNumGlyphs() const;
 };
 unsigned char LineData8::GetNumGlyphs() const
 {
-    return value;
+    return GlyphsCount;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetNumGlyphs
 
@@ -6961,14 +6961,14 @@ unsigned char LineData8::GetNumGlyphs() const
 // The shift of the flag word at offset 0 is computed into a local; the flag
 // read is observable, so the sequence is never dropped.
 struct Scaleform_Render_Text_LineBuffer_Line_GetOffsetX_Holder {
-    volatile unsigned int flag;
+    volatile unsigned int MemSize;
     int unk04;
     int unk08;
     int result;
 };
 
 int Scaleform_Render_Text_LineBuffer_Line_GetOffsetX(Scaleform_Render_Text_LineBuffer_Line_GetOffsetX_Holder* self) {
-    unsigned int v = self->flag >> 31;
+    unsigned int v = self->MemSize >> 31;
     return (v & 1) ? self->result : self->result;
 }
 
@@ -6999,12 +6999,12 @@ namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetOffsetX {
 struct LineData8
 {
     unsigned __int64 unk00;
-    int value;
+    int OffsetX;
     int GetOffsetX() const;
 };
 int LineData8::GetOffsetX() const
 {
-    return value;
+    return OffsetX;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetOffsetX
 
@@ -7012,7 +7012,7 @@ int LineData8::GetOffsetX() const
 namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetOffsetY {
 struct Line
 {
-    uint32_t flags;
+    uint32_t MemSize;
     uint32_t unk04;
     uint32_t unk08;
     uint32_t unk0c;
@@ -7022,7 +7022,7 @@ struct Line
 
 uint32_t Line::GetOffsetY()
 {
-    uint32_t shifted = flags >> 31;
+    uint32_t shifted = MemSize >> 31;
     if ((uint8_t)shifted & 1)
         return value;
     return value;
@@ -7056,13 +7056,13 @@ namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetOffsetY {
 struct LineData8
 {
     unsigned __int64 unk00;
-    unsigned int unk08;
-    int value;
+    unsigned int OffsetX;
+    int OffsetY;
     int GetOffsetY() const;
 };
 int LineData8::GetOffsetY() const
 {
-    return value;
+    return OffsetY;
 }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_LineData8_GetOffsetY
 
@@ -7073,14 +7073,14 @@ struct DocView;
 struct DocView
 {
     uint8_t pad0[0x144];
-    float m144; // +0x144
+    float Outline; // +0x144
     float GetOutline();
 };
 
 
 float DocView::GetOutline()
 {
-    return m144;
+    return Outline;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetOutline
 
@@ -7098,7 +7098,7 @@ class StyledText
 {
 public:
     uint8_t unknown000[0x18];
-    Paragraph* const* paragraphs;
+    Paragraph* const* Paragraphs_Data_Data;
     uint32_t paragraphCount;
 };
 
@@ -7109,7 +7109,7 @@ public:
 const Scaleform::Render::Text::Paragraph* Scaleform_Render_Text_StyledText_GetParagraph(const Scaleform::Render::Text::StyledText* object, uint32_t paragraphIndex)
 {
     if (paragraphIndex < object->paragraphCount) {
-        return object->paragraphs[paragraphIndex];
+        return object->Paragraphs_Data_Data[paragraphIndex];
     }
     return 0;
 }
@@ -7119,7 +7119,7 @@ const Scaleform::Render::Text::Paragraph* Scaleform_Render_Text_StyledText_GetPa
 namespace ns_Scaleform_Render_Text_LineBuffer_Line_GetParagraphId {
 struct Line
 {
-    uint32_t flags;
+    uint32_t MemSize;
     uint32_t value04;
     uint32_t unk08;
     uint32_t unk0c;
@@ -7132,7 +7132,7 @@ struct Line
 
 uint32_t Line::GetParagraphId() const
 {
-    if ((uint8_t)(flags >> 31) & 1)
+    if ((uint8_t)(MemSize >> 31) & 1)
         return value04;
     return value1c;
 }
@@ -7175,9 +7175,9 @@ struct Object;
 
 struct DocView {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* pDocument;
     uint8_t unk18[0x133];
-    uint8_t flags;
+    uint8_t RTFlags;
     int64_t GetParagraphLength(void* arg);
 };
 
@@ -7196,15 +7196,15 @@ int64_t Scaleform_Render_Text_Paragraph_GetLength(void* item);
 
 int64_t DocView::GetParagraphLength(void* charIndex)
 {
-    if ((flags & 3) != 0)
+    if ((RTFlags & 3) != 0)
     {
         Scaleform_Render_Text_DocView_Format((Object*)this);
-        flags &= 0xfc;
+        RTFlags &= 0xfc;
     }
 
     Handle pit;
     void* indexInPara = 0;
-    Scaleform_Render_Text_StyledText_GetParagraphByIndex(unk10, (LookupResult*)&pit, charIndex, (int64_t*)&indexInPara);
+    Scaleform_Render_Text_StyledText_GetParagraphByIndex(pDocument, (LookupResult*)&pit, charIndex, (int64_t*)&indexInPara);
 
     LocalObject* array = pit.array;
     if (array != 0)
@@ -7356,10 +7356,10 @@ namespace Text {
 
 struct HighlightInfo
 {
-    unsigned int BackColor;
-    unsigned int Color;
-    unsigned int Style;
-    unsigned char Type;
+    unsigned int BackgroundColor;
+    unsigned int TextColor;
+    unsigned int UnderlineColor;
+    unsigned char Flags;
 };
 
 struct HighlightDesc
@@ -7408,13 +7408,13 @@ HighlightDesc* DocView::GetSelectionHighlighterDesc() const
     newDesc.Offset = -1;
     newDesc.AdjStartPos = 0;
     newDesc.GlyphNum = 0;
-    newDesc.Info.Style = 0;
+    newDesc.Info.UnderlineColor = 0;
     newDesc.StartPos = 0;
     newDesc.Length = 0;
     newDesc.Id = 0x7fffffffu;
-    newDesc.Info.BackColor = 0xff000000u;
-    newDesc.Info.Color = 0xffffffffu;
-    newDesc.Info.Type = 0x18;
+    newDesc.Info.BackgroundColor = 0xff000000u;
+    newDesc.Info.TextColor = 0xffffffffu;
+    newDesc.Info.Flags = 0x18;
     return pHighlight->CreateHighlighter(newDesc);
 }
 
@@ -7488,19 +7488,19 @@ unsigned long DocView::GetSelectionTextColor() const
 
 // @f4 0x14228a650  Scaleform/render/text/Text_DocView.cpp:438
 namespace ns_Scaleform_Render_Text_DocView_GetText {
-struct Object;
+struct Scaleform_Render_Text_DocView;
 
-struct Object
+struct Scaleform_Render_Text_DocView
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* pDocument; // +0x10
 };
 
 void Scaleform_Render_Text_StyledText_GetText(void*, void*);
 
-void* Scaleform_Render_Text_DocView_GetText(Object* apArg1, void* apArg2)
+void* Scaleform_Render_Text_DocView_GetText(Scaleform_Render_Text_DocView* apArg1, void* apArg2)
 {
-    Scaleform_Render_Text_StyledText_GetText(apArg1->m10, apArg2);
+    Scaleform_Render_Text_StyledText_GetText(apArg1->pDocument, apArg2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetText
@@ -7528,13 +7528,13 @@ void DocView::GetText()
 namespace ns_Scaleform_Render_Text_DocView_GetTextAutoSize {
 struct DocView {
     uint8_t unk00[0x149];
-    uint8_t unk149;
+    uint8_t AlignProps;
     uint32_t GetTextAutoSize() const;
 };
 
 uint32_t DocView::GetTextAutoSize() const
 {
-    return (unk149 >> 4) & 3;
+    return (AlignProps >> 4) & 3;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetTextAutoSize
 
@@ -7626,9 +7626,9 @@ namespace Text
 struct DocView
 {
     uint8_t unknown000[0x70];
-    uint32_t unknown070;
+    uint32_t mLineBuffer_Geom_FirstVisibleLinePos;
     uint8_t unknown074[0xd7];
-    uint8_t unknown14b;
+    uint8_t RTFlags;
 
     void Format();
     unsigned int GetVScrollOffset();
@@ -7639,12 +7639,12 @@ struct DocView
 
 unsigned int Scaleform::Render::Text::DocView::GetVScrollOffset()
 {
-    if (this->unknown14b & 3)
+    if (this->RTFlags & 3)
     {
         this->Format();
-        this->unknown14b &= 0xfc;
+        this->RTFlags &= 0xfc;
     }
-    return this->unknown070;
+    return this->mLineBuffer_Geom_FirstVisibleLinePos;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_GetVScrollOffset
 
@@ -7656,16 +7656,16 @@ struct DocView {
     uint8_t unk00[0xb0];
     uint8_t data;
     uint8_t unk_b1[0x14b - 0xb1];
-    uint8_t flags;
+    uint8_t RTFlags;
     uint8_t* GetViewRect();
 };
 void Scaleform_Render_Text_DocView_Format(Object*);
 
 uint8_t* DocView::GetViewRect()
 {
-    if (flags & 3) {
+    if (RTFlags & 3) {
         Scaleform_Render_Text_DocView_Format((Object*)this);
-        flags &= 0xfc;
+        RTFlags &= 0xfc;
     }
     return &data;
 }
@@ -8616,14 +8616,14 @@ namespace Scaleform
 
 // @f4 0x14228b980  Scaleform/render/text/Text_DocView.cpp:103
 namespace ns_Scaleform_Render_Text_ImageSubstCmp_InsLess {
-struct FixedWStr {
+struct Scaleform_Render_Text_DocView_ImageSubstitutor_Element {
     unsigned short Data[24]; // +0x00
-    unsigned char Len;       // +0x30
+    unsigned char SubStringLen;       // +0x30
 };
 
-struct WStrRef {
-    const unsigned short* pStr; // +0x00
-    unsigned __int64 Len;       // +0x08
+struct Scaleform_Render_Text_ImageSubstCmp_Comparable {
+    const unsigned short* Str; // +0x00
+    unsigned __int64 MaxSize;       // +0x08
 };
 
 static inline int CompareWStr(const unsigned short* s1, unsigned __int64 len1, const unsigned short* s2, unsigned __int64 len2) {
@@ -8643,8 +8643,8 @@ static inline int CompareWStr(const unsigned short* s1, unsigned __int64 len1, c
     return -static_cast<int>(len2);
 }
 
-int LessWStr(const FixedWStr& p1, const WStrRef& p2) {
-    return (-CompareWStr(p2.pStr, p2.Len, p1.Data, p1.Len)) < 0;
+int LessWStr(const Scaleform_Render_Text_DocView_ImageSubstitutor_Element& p1, const Scaleform_Render_Text_ImageSubstCmp_Comparable& p2) {
+    return (-CompareWStr(p2.Str, p2.MaxSize, p1.Data, p1.SubStringLen)) < 0;
 }
 }   // namespace ns_Scaleform_Render_Text_ImageSubstCmp_InsLess
 
@@ -8743,24 +8743,24 @@ template struct ArrayBase<ArrayData<Render::Text::DocView::ImageSubstitutor::Ele
 // @f4 0x14228bb10  Scaleform/render/text/Text_LineBuffer.h:1007
 struct Counter
 {
-    void* target;
+    void* pLineBuffer;
     uint32_t unk08;
     uint32_t unk0c;
-    int32_t count;
+    int32_t CurrentPos;
 };
 
 void Scaleform_Render_Text_LineBuffer_InsertNewLine(void* target, int32_t index, int32_t a, int32_t b, int32_t c);
 
 void Scaleform_Render_Text_LineBuffer_Iterator_InsertNewLine(Counter* counter, int32_t a, int32_t b, int32_t c)
 {
-    int32_t index = counter->count;
+    int32_t index = counter->CurrentPos;
     if (index < 0)
-        index = *(int32_t*)((uint8_t*)counter->target + 8);
+        index = *(int32_t*)((uint8_t*)counter->pLineBuffer + 8);
     else if (index == -1)
-        index = *(int32_t*)((uint8_t*)counter->target + 8);
+        index = *(int32_t*)((uint8_t*)counter->pLineBuffer + 8);
 
-    Scaleform_Render_Text_LineBuffer_InsertNewLine(counter->target, index, a, b, c);
-    ++counter->count;
+    Scaleform_Render_Text_LineBuffer_InsertNewLine(counter->pLineBuffer, index, a, b, c);
+    ++counter->CurrentPos;
 }
 
 // @f4 0x14228bb50  Scaleform/render/text/Text_DocView.cpp:527
@@ -8838,13 +8838,13 @@ namespace ns_Scaleform_Render_Text_DocView_IsAutoFit {
 struct DocView
 {
     uint8_t unk000[0x148];
-    uint8_t flags;
+    uint8_t Flags;
     uint32_t IsAutoFit();
 };
 
 uint32_t DocView::IsAutoFit()
 {
-    return flags >> 7;
+    return Flags >> 7;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_IsAutoFit
 
@@ -8855,14 +8855,14 @@ struct DocView;
 struct DocView
 {
     uint8_t pad0[0x148];
-    unsigned char m148; // +0x148
+    unsigned char Flags; // +0x148
     int IsAutoSizeX();
 };
 
 
 int DocView::IsAutoSizeX()
 {
-    return m148 & 1;
+    return Flags & 1;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_IsAutoSizeX
 
@@ -8870,13 +8870,13 @@ int DocView::IsAutoSizeX()
 namespace ns_Scaleform_Render_Text_DocView_IsAutoSizeY {
 struct DocView {
     uint8_t unk00[0x148];
-    uint8_t flags;
+    uint8_t Flags;
     uint32_t IsAutoSizeY() const;
 };
 
 uint32_t DocView::IsAutoSizeY() const
 {
-    return (flags >> 1) & 1;
+    return (Flags >> 1) & 1;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_IsAutoSizeY
 
@@ -8884,23 +8884,23 @@ uint32_t DocView::IsAutoSizeY() const
 struct Inner
 {
     uint8_t unk00[0x10];
-    uint8_t flags10;
+    uint8_t HandlersMask;
 };
 
 struct Outer
 {
     uint8_t unk00[0x20];
-    Inner* inner;
+    Inner* pDocumentListener;
     uint8_t unk28[0x122];
-    uint8_t flags14a;
+    uint8_t FlagsEx;
 };
 
 bool Scaleform_Render_Text_DocView_IsBidirectionalTextEnabled(Outer* outer)
 {
-    if ((outer->flags14a & 4) != 0)
+    if ((outer->FlagsEx & 4) != 0)
     {
-        Inner* inner = outer->inner;
-        if (inner != 0 && (inner->flags10 & 0x10) != 0)
+        Inner* inner = outer->pDocumentListener;
+        if (inner != 0 && (inner->HandlersMask & 0x10) != 0)
             return true;
     }
     return false;
@@ -8910,13 +8910,13 @@ bool Scaleform_Render_Text_DocView_IsBidirectionalTextEnabled(Outer* outer)
 namespace ns_Scaleform_Render_Text_DocView_IsBidirectionalTextRTFlagSet {
 struct DocView {
     uint8_t unk00[0x14b];
-    uint8_t unk14b;
+    uint8_t RTFlags;
     uint32_t IsBidirectionalTextRTFlagSet();
 };
 
 uint32_t DocView::IsBidirectionalTextRTFlagSet()
 {
-    return (unk14b >> 6) & 1;
+    return (RTFlags >> 6) & 1;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_IsBidirectionalTextRTFlagSet
 
@@ -9018,13 +9018,13 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* NextInChain; // +0x0
 };
 
 
 bool Scaleform_HashsetNodeEntry_IsEmpty_Render(Object* apArg1)
 {
-    return ((unsigned __int64)apArg1->m0 == -2);
+    return ((unsigned __int64)apArg1->NextInChain == -2);
 }
 }   // namespace ns_Scaleform_HashsetNodeEntry_IsEmpty_Render
 
@@ -9032,30 +9032,30 @@ bool Scaleform_HashsetNodeEntry_IsEmpty_Render(Object* apArg1)
 struct Target
 {
     uint8_t unk00[0xa0];
-    void* unkA0;
-    uint64_t unkA8;
+    void* CharIter_pText;
+    uint64_t CharIter_CurTextIndex;
     uint8_t unkB0[0x12c - 0xb0];
-    int32_t unk12C;
+    int32_t RLCharIter_Index;
     uint8_t unk130[0x150 - 0x130];
-    uint8_t unk150;
+    uint8_t RightToLeft;
 };
 
 bool Scaleform_Render_Text_GFxLineCursor_IsFinished(Target* target)
 {
-    if (target->unk150 == 0)
+    if (target->RightToLeft == 0)
     {
-        void* block = target->unkA0;
+        void* block = target->CharIter_pText;
         if (block != 0)
         {
             void* end = *(void**)((char*)block + 8);
-            if (target->unkA8 < (uint64_t)end)
+            if (target->CharIter_CurTextIndex < (uint64_t)end)
                 return false;
         }
 
         return true;
     }
 
-    if (target->unk12C < 0)
+    if (target->RLCharIter_Index < 0)
         return true;
 
     return false;
@@ -9083,13 +9083,13 @@ bool GlyphInserter::IsFinished()
 // @f4 0x14228bd80  Scaleform/render/text/Text_LineBuffer.h:342
 struct UnknownData
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
+    uint64_t pGlyphs;
+    uint64_t pEndGlyphs;
 };
 
 bool Scaleform_Render_Text_LineBuffer_GlyphIterator_IsFinished(const UnknownData* object)
 {
-    if (object->unknown000 == 0 || object->unknown000 >= object->unknown008)
+    if (object->pGlyphs == 0 || object->pGlyphs >= object->pEndGlyphs)
         return true;
     return false;
 }
@@ -9105,23 +9105,23 @@ namespace Text {
 struct LineBuffer
 {
     uint8_t unknown000[8];
-    uint64_t length;
+    uint64_t Lines_Data_Size;
 };
 
 struct LineBufferIterator
 {
-    LineBuffer* buffer;
+    LineBuffer* pLineBuffer;
     uint8_t unknown008[8];
-    uint32_t position;
+    uint32_t CurrentPos;
 };
 
 bool Scaleform_Render_Text_LineBuffer_Iterator_IsFinished(const LineBufferIterator* object)
 {
-    LineBuffer* buffer = object->buffer;
+    LineBuffer* buffer = object->pLineBuffer;
     if (buffer != NULL)
     {
-        uint64_t position = object->position;
-        if (position < buffer->length && (int32_t)position >= 0)
+        uint64_t position = object->CurrentPos;
+        if (position < buffer->Lines_Data_Size && (int32_t)position >= 0)
             return false;
     }
     return true;
@@ -9155,18 +9155,18 @@ namespace ns_Scaleform_Render_Text_GFxLineCursor_IsInsideComposStr {
 struct GFxLineCursor;
 struct CompositionStringBase;
 struct Paragraph;
-struct Object4;
+struct Scaleform_Render_Text_Paragraph_CharacterInfo;
 
 struct GFxLineCursor
 {
     uint8_t pad0[0x28];
-    CompositionStringBase* m28;
+    CompositionStringBase* pComposStr;
     uint8_t pad30[0x10];
-    void* m40;
+    void* ComposStrCurPos;
     uint8_t pad48[0x8];
-    Paragraph* m50;
+    Paragraph* pParagraph;
     uint8_t pad58[0x18];
-    unsigned char m70;
+    unsigned char CharIter[0x40];
     bool IsInsideComposStr();
 };
 
@@ -9183,25 +9183,25 @@ struct Paragraph
     void* m38;
 };
 
-struct Object4
+struct Scaleform_Render_Text_Paragraph_CharacterInfo
 {
     uint8_t pad0[0x8];
-    __int64 m8;
+    __int64 Index;
 };
 
-Object4* Scaleform_Render_Text_Paragraph_CharactersIterator_operator_mul(void*);
+Scaleform_Render_Text_Paragraph_CharacterInfo* Scaleform_Render_Text_Paragraph_CharactersIterator_operator_mul(void*);
 
 bool GFxLineCursor::IsInsideComposStr()
 {
-    if (m28 != 0)
+    if (pComposStr != 0)
     {
-        if (m28->GetLength() != 0)
+        if (pComposStr->GetLength() != 0)
         {
-            Object4* value = Scaleform_Render_Text_Paragraph_CharactersIterator_operator_mul(&m70);
-            void* rbx = (uint8_t*)m50->m38 + value->m8;
-            if (rbx >= m28->GetPosition())
+            Scaleform_Render_Text_Paragraph_CharacterInfo* value = Scaleform_Render_Text_Paragraph_CharactersIterator_operator_mul(CharIter);
+            void* rbx = (uint8_t*)pParagraph->m38 + value->Index;
+            if (rbx >= pComposStr->GetPosition())
             {
-                if (m40 < m28->GetLength())
+                if (ComposStrCurPos < pComposStr->GetLength())
                 {
                     return true;
                 }
@@ -9315,13 +9315,13 @@ struct EditorKitBase
 struct DocView
 {
     uint8_t unknown000[0xd8];
-    EditorKitBase* unknown0d8;
+    EditorKitBase* pEditorKit;
     bool IsReadOnly() const;
 };
 
 bool DocView::IsReadOnly() const
 {
-    EditorKitBase* iface = unknown0d8;
+    EditorKitBase* iface = pEditorKit;
     if (iface != NULL && !iface->IsReadOnly())
         return false;
     return true;
@@ -9332,7 +9332,7 @@ bool DocView::IsReadOnly() const
 namespace ns_Scaleform_Render_Text_ImageSubstCmp_Less {
 struct Element {
     unsigned short Data[24]; // +0x00
-    unsigned char Len;       // +0x30
+    unsigned char SubStringLen;       // +0x30
 };
 
 struct Comparable {
@@ -9358,7 +9358,7 @@ static inline int CompareWStr2(const unsigned short* s1, unsigned __int64 len1, 
 }
 
 int LessWStr(const Element& p1, const Comparable& p2) {
-    return (-CompareWStr2(p2.Str, p2.MaxSize, p1.Data, p1.Len)) < 0;
+    return (-CompareWStr2(p2.Str, p2.MaxSize, p1.Data, p1.SubStringLen)) < 0;
 }
 }   // namespace ns_Scaleform_Render_Text_ImageSubstCmp_Less
 
@@ -9472,12 +9472,12 @@ struct Paragraph
 
 struct Line
 {
-    uint32_t Flags;
+    uint32_t MemSize;
     uint32_t ParagraphId;
     uint32_t Invalid;
     char pad[0x10];
     uint32_t ParaId2;
-    bool IsData() const { return (Flags >> 31) & 1; }
+    bool IsData() const { return (MemSize >> 31) & 1; }
     uint32_t GetParagraphId() const { return IsData() ? ParagraphId : ParaId2; }
     void Invalidate() { if (IsData()) Invalid |= 0xffffff; else Invalid = 0xffffffff; }
 };
@@ -10262,7 +10262,7 @@ void DocView::ImageSubstitutor::RemoveImageDesc(ImageDesc* pimgDesc)
 struct BufferOwner {
     uint64_t unk00;
     uint64_t unk08;
-    char* buffer;
+    char* pDocument;
 };
 
 void Scaleform_Render_Text_StyledText_Remove(char* buffer, const char* begin, size_t length);
@@ -10271,8 +10271,8 @@ void* Scaleform_Render_Text_StyledText_InsertString(char* buffer, const char* ar
 void* Scaleform_Render_Text_DocView_ReplaceTextA(BufferOwner* owner, const char* pstr, const char* begin, const char* end, void* strLen)
 {
     size_t length = end >= begin ? (size_t)(end - begin) : 0;
-    Scaleform_Render_Text_StyledText_Remove(owner->buffer, begin, length);
-    return Scaleform_Render_Text_StyledText_InsertString(owner->buffer, pstr, begin, strLen, Scaleform::Render::Text::StyledText_NewLinePolicy::NLP_ReplaceCRLF);
+    Scaleform_Render_Text_StyledText_Remove(owner->pDocument, begin, length);
+    return Scaleform_Render_Text_StyledText_InsertString(owner->pDocument, pstr, begin, strLen, Scaleform::Render::Text::StyledText_NewLinePolicy::NLP_ReplaceCRLF);
 }
 
 // @f4 0x14228cc20  Scaleform/kernel/sf_array.h:114
@@ -10421,19 +10421,19 @@ struct Element {
     uint64_t unk30;
 };
 
-struct Object {
-    Element* elements;
-    uint64_t count;
+struct Scaleform_ArrayData {
+    Element* Data;
+    uint64_t Size;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_DocView(Object* collection, Object* other, uint64_t newCount);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_DocView(Scaleform_ArrayData* collection, Scaleform_ArrayData* other, uint64_t newCount);
 
-void Scaleform_ArrayData_Resize_DocView(Object* collection, uint64_t newSize)
+void Scaleform_ArrayData_Resize_DocView(Scaleform_ArrayData* collection, uint64_t newSize)
 {
-    uint64_t oldCount = collection->count;
+    uint64_t oldCount = collection->Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_DocView(collection, collection, newSize);
     if (newSize > oldCount) {
-        Element* element = collection->elements + oldCount;
+        Element* element = collection->Data + oldCount;
         uint64_t remaining = newSize - oldCount;
         while (remaining != 0) {
             if (element)
@@ -10461,7 +10461,7 @@ struct Element {
     }
 };
 
-struct ArrBase {
+struct Scaleform_ArrayDataBase {
     Element* Data;
     size_t Size;
     size_t Capacity;
@@ -10469,7 +10469,7 @@ struct ArrBase {
     void ResizeNoConstruct(const void* pheapAddr, size_t newSize);
 };
 
-void ArrBase::ResizeNoConstruct(const void* pheapAddr, size_t newSize) {
+void Scaleform_ArrayDataBase::ResizeNoConstruct(const void* pheapAddr, size_t newSize) {
     size_t oldSize = Size;
     if (newSize < oldSize) {
         size_t count = oldSize - newSize;
@@ -10793,17 +10793,17 @@ void Scaleform_Render_Text_DocView_SetAutoSizeX(layout::Text_DocView* object)
 namespace ns_Scaleform_Render_Text_DocView_SetAutoSizeY {
 struct DocView {
     char pad00[0x148];
-    uint8_t flags148;
+    uint8_t Flags;
     char pad149[0x14b - 0x149];
-    uint8_t flags14b;
+    uint8_t RTFlags;
     void SetAutoSizeY();
 };
 
 void DocView::SetAutoSizeY()
 {
-    if ((flags148 & 2) == 0) {
-        flags148 |= 2;
-        flags14b |= 2;
+    if ((Flags & 2) == 0) {
+        Flags |= 2;
+        RTFlags |= 2;
     }
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetAutoSizeY
@@ -10811,16 +10811,16 @@ void DocView::SetAutoSizeY()
 // @f4 0x14228d060  Scaleform/render/text/Text_Highlight.h:115
 struct FlaggedValue
 {
-    uint32_t value;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint8_t flags;
+    uint32_t BackgroundColor;
+    uint32_t TextColor;
+    uint32_t UnderlineColor;
+    uint8_t Flags;
 };
 
 void Scaleform_Render_Text_HighlightInfo_SetBackgroundColor(FlaggedValue* target, const uint32_t* source)
 {
-    target->flags |= 8;
-    target->value = *source;
+    target->Flags |= 8;
+    target->BackgroundColor = *source;
 }
 
 // @f4 0x14228d070  Scaleform/render/text/Text_LineBuffer.h:712
@@ -10913,12 +10913,12 @@ void LineData32::SetBaseLineOffset(float baseLine) // src: PDB 1.10.155
 struct FloatHolder
 {
     uint8_t unk00[0x16];
-    uint16_t value;
+    uint16_t BaseLineOffset;
 };
 
 void Scaleform_Render_Text_LineBuffer_LineData8_SetBaseLineOffset(FloatHolder* holder, float value)
 {
-    holder->value = (uint16_t)(int64_t)value;
+    holder->BaseLineOffset = (uint16_t)(int64_t)value;
 }
 
 // @f4 0x14228d0b0  Scaleform/render/text/Text_DocView.h:356
@@ -11744,7 +11744,7 @@ namespace ns_Scaleform_Render_Text_DocView_SetDocumentListener {
 struct DocView
 {
     char unk00[0x20];
-    RefCounted* object;
+    RefCounted* pDocumentListener;
     void SetDocumentListener(RefCounted* object);
 };
 void Scaleform_RefCountNTSImpl_Release(void*);
@@ -11754,11 +11754,11 @@ void DocView::SetDocumentListener(RefCounted* pdocumentListener)
     if (pdocumentListener != 0)
         ++pdocumentListener->refCount;
 
-    RefCounted* previous = this->object;
+    RefCounted* previous = this->pDocumentListener;
     if (previous != 0)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    this->object = pdocumentListener;
+    this->pDocumentListener = pdocumentListener;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetDocumentListener
 
@@ -11778,23 +11778,23 @@ struct DocView
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    DocumentListener* listener;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pDocument;
+    uint64_t pFontManager;
+    DocumentListener* pDocumentListener;
+    uint64_t pHighlight;
+    uint64_t pImageSubstitutor;
+    uint64_t BeginSelection;
+    uint64_t EndSelection;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLineBuffer_Lines_Data_Size;
+    uint64_t mLineBuffer_Lines_Data_Policy;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
-    uint32_t value;
+    uint32_t mLineBuffer_Geom_HScrollOffset;
     uint32_t unk94;
     uint64_t unk98;
     uint64_t unka0;
@@ -11804,7 +11804,7 @@ struct DocView
     uint64_t unkc0;
     uint64_t unkc8;
     uint64_t unkd0;
-    uint64_t unkd8;
+    uint64_t pEditorKit;
     uint64_t unke0;
     uint64_t unke8;
     uint64_t unkf0;
@@ -11812,16 +11812,16 @@ struct DocView
     uint64_t unk100;
     uint64_t unk108;
     uint64_t unk110;
-    uint64_t unk118;
+    uint64_t Filter_ShadowParams_Colors;
     uint64_t unk120;
     uint64_t unk128;
-    uint64_t unk130;
+    uint64_t pLog;
     uint64_t unk138;
     uint64_t unk140;
-    uint8_t unk148;
-    uint8_t unk149;
-    uint8_t unk14a;
-    uint8_t flags;
+    uint8_t Flags;
+    uint8_t AlignProps;
+    uint8_t FlagsEx;
+    uint8_t RTFlags;
     bool SetHScrollOffset(uint32_t value);
 };
 void Scaleform_Render_Text_DocView_Format(Object*);
@@ -11830,21 +11830,21 @@ void Scaleform_Render_Text_LineBuffer_SetHScrollOffset(void* target, uint32_t va
 
 bool DocView::SetHScrollOffset(uint32_t hscroll)
 {
-    if ((flags & 3) != 0)
+    if ((RTFlags & 3) != 0)
     {
         Scaleform_Render_Text_DocView_Format((Object*)this);
-        flags &= 0xfc;
+        RTFlags &= 0xfc;
     }
 
     uint32_t maxValue = Scaleform_Render_Text_DocView_GetMaxHScrollValue(this);
     if (hscroll > maxValue)
         hscroll = maxValue;
 
-    if (this->value != hscroll)
+    if (this->mLineBuffer_Geom_HScrollOffset != hscroll)
     {
         Scaleform_Render_Text_LineBuffer_SetHScrollOffset(&unk50, hscroll);
 
-        DocumentListener* listener = this->listener;
+        DocumentListener* listener = this->pDocumentListener;
         if (listener != 0)
             listener->View_OnHScroll(this, hscroll);
 
@@ -11888,12 +11888,12 @@ struct HighlightDescLoc;
 struct DocView
 {
     uint8_t pad0[0x28];
-    HighlightDescLoc* m28;
+    HighlightDescLoc* pHighlight;
     uint8_t pad30[0x8];
-    void* m38;
-    void* m40;
+    void* BeginSelection;
+    void* EndSelection;
     uint8_t pad48[0x103];
-    unsigned char m14b;
+    unsigned char RTFlags;
     void SetSelection(void* apArg2, void* apArg3, bool highlightSelection);
 };
 
@@ -11943,11 +11943,11 @@ Object3* Scaleform_Render_Text_Highlighter_ctor(Object3*);
 void DocView::SetSelection(void* startPos, void* endPos, bool highlightSelection)
 {
     int tmp;
-    m38 = startPos;
-    m40 = endPos;
+    BeginSelection = startPos;
+    EndSelection = endPos;
     if (highlightSelection)
     {
-        if (m28 == 0)
+        if (pHighlight == 0)
         {
             tmp = 0x4a;
             Object3* result = Scaleform_Memory_pGlobalHeap->vf14(this, 0 + 0x48, &tmp);
@@ -11964,7 +11964,7 @@ void DocView::SetSelection(void* startPos, void* endPos, bool highlightSelection
             {
                 value4 = 0;
             }
-            m28 = (HighlightDescLoc*)value4;
+            pHighlight = (HighlightDescLoc*)value4;
         }
         if (endPos < startPos)
         {
@@ -11972,9 +11972,9 @@ void DocView::SetSelection(void* startPos, void* endPos, bool highlightSelection
             endPos = startPos;
             startPos = value;
         }
-        if ((m14b & 0x40) == 0)
+        if ((RTFlags & 0x40) == 0)
         {
-            if (m28 == 0)
+            if (pHighlight == 0)
             {
                 tmp = 0x4a;
                 Object3* result3 = Scaleform_Memory_pGlobalHeap->vf14(this, 0x48, &tmp);
@@ -11991,7 +11991,7 @@ void DocView::SetSelection(void* startPos, void* endPos, bool highlightSelection
                 {
                     value10 = 0;
                 }
-                m28 = (HighlightDescLoc*)value10;
+                pHighlight = (HighlightDescLoc*)value10;
             }
             Object4* result5 = Scaleform_Render_Text_DocView_GetSelectionHighlighterDesc(this);
             uint64_t length = (uint8_t*)endPos - (uint8_t*)startPos;
@@ -11999,7 +11999,7 @@ void DocView::SetSelection(void* startPos, void* endPos, bool highlightSelection
             {
                 result5->m0 = startPos;
                 result5->m8 = (void*)length;
-                m28->m30 = 0;
+                pHighlight->m30 = 0;
             }
         }
     }
@@ -12437,9 +12437,9 @@ class LineBuffer {
 public:
     unsigned GetVScrollOffset() const { return FirstVisibleLinePos; }
     void SetFirstVisibleLine(unsigned line);
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Lines_Data_Data;
+    uint64_t Lines_Data_Size;
+    uint64_t Lines_Data_Policy;
     uint64_t unk18;
     unsigned FirstVisibleLinePos;   // 20
 };
@@ -12449,13 +12449,13 @@ public:
     bool SetVScrollOffset(unsigned vscroll);
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pDocument;
+    uint64_t pFontManager;
     DocumentListener* pDocumentListener;   // 20
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
+    uint64_t pHighlight;
+    uint64_t pImageSubstitutor;
+    uint64_t BeginSelection;
+    uint64_t EndSelection;
     uint64_t unk48;
     LineBuffer mLineBuffer;                // 50
 };
@@ -13162,9 +13162,9 @@ namespace Scaleform
 // @f4 0x14228dfd0  Scaleform/render/text/Text_LineBuffer.h:269
 namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_SetWordWrapSeparator {
 namespace Scaleform { namespace Render { namespace Text {
-class LineBuffer { public: class GlyphEntry { public: unsigned int field00; unsigned short field04; unsigned short flags; void SetWordWrapSeparator(); }; };
+class LineBuffer { public: class GlyphEntry { public: unsigned int field00; unsigned short LenAndFontSize; unsigned short Flags; void SetWordWrapSeparator(); }; };
 // src: PC_PDB_2019 0x14228dfd0
-void LineBuffer::GlyphEntry::SetWordWrapSeparator() { flags |= 8; }
+void LineBuffer::GlyphEntry::SetWordWrapSeparator() { Flags |= 8; }
 } } }
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_GlyphEntry_SetWordWrapSeparator
 
@@ -13304,10 +13304,10 @@ namespace Text {
 // NewOverrideBase<74> is empty and Highlighters starts at offset 0.
 class Highlighter {
     // Scaleform::ArrayLH<HighlightDesc,2,ArrayDefaultPolicy> Highlighters (24 bytes)
-    void* HighlightersData;
+    void* Highlighters_Data_Data;
     uint32_t HighlightersCount;
     uint32_t HighlightersCapacity;
-    uint64_t unk10;
+    uint64_t Highlighters_Data_Policy;
     uint32_t LastId;
     uint32_t unk1C;
     uint64_t CorrectionPos;
@@ -13347,9 +13347,9 @@ public:
     void Validate();
 
     // Scaleform::ArrayLH<HighlightDesc> Highlighters; // offset 0, 24 bytes
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t Highlighters_Data_Data;
+    uint64_t Highlighters_Data_Size;
+    uint64_t Highlighters_Data_Policy;
     uint32_t LastId;        // 24
     uint32_t unk1C;         // 28
     uint64_t CorrectionPos; // 32

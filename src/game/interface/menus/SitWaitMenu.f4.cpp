@@ -238,10 +238,10 @@ public:
 };
 
 template <class T> struct NiPointer {
-    T *p;
-    NiPointer() : p(0) {}
-    explicit NiPointer(T *o) : p(o) {}
-    ~NiPointer() { if (p) p->DecRefCount(); }
+    T *m_pObject;
+    NiPointer() : m_pObject(0) {}
+    explicit NiPointer(T *o) : m_pObject(o) {}
+    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
 };
 
 template <class T, class H> class BSPointerHandle : public H {
@@ -303,11 +303,11 @@ void SitWaitMenu::OnEnterFurniture(ObjectRefHandle ahFurniture) {
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahFurniture, pOut);
         NiPointer<TESObjectREFR> spFurnitureRef(pOut);
         {
-            if (spFurnitureRef.p) {
-                TESForm *pBase = spFurnitureRef.p->pBaseObject;
+            if (spFurnitureRef.m_pObject) {
+                TESForm *pBase = spFurnitureRef.m_pObject->pBaseObject;
                 if (pBase && pBase->cFormType == FURN_ID) {
                     TESFurniture *pFurniture = static_cast<TESFurniture *>(pBase);
-                    if (!pFurniture->IsWorkbench(0) && pFurniture->CanSitOn() && !pFurniture->CanSleepOn() && pPlayer_2->CanPassTime(spFurnitureRef.p, false, true)) {
+                    if (!pFurniture->IsWorkbench(0) && pFurniture->CanSitOn() && !pFurniture->CanSleepOn() && pPlayer_2->CanPassTime(spFurnitureRef.m_pObject, false, true)) {
                         BGSKeyword *pKeyword = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pFurnitureKeyword;
                         BGSKeyword *pOther = CantWaitKeyword_DO_pForm;
                         if (pFurniture->keywords.HasKeyword(pKeyword, 0) || pFurniture->keywords.HasKeyword(pOther, 0))

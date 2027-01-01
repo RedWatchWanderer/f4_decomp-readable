@@ -204,7 +204,7 @@ public:
     void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
 
     uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;  // +90
     uint8_t padA8[0x8];
 };
 
@@ -255,8 +255,8 @@ HUDFatigueWarning::HUDFatigueWarning(const Scaleform::GFx::Value& arFlashObject,
       FatigueHead_mc(*GetChildElement(this, GFxValue(), "FatigueHead_mc"))
 {
     SetDisplayWarningColor(true);
-    shaderFXObjects.Add(&FatigueWarning_tf);
-    shaderFXObjects.Add(&FatigueHead_mc);
+    ShaderFXObjectsA.Add(&FatigueWarning_tf);
+    ShaderFXObjectsA.Add(&FatigueHead_mc);
     FatigueWarning_tf.SetText(sFatigueWarningString.uValue.str);
 }
 }   // namespace ns_HUDFatigueWarning_ctor

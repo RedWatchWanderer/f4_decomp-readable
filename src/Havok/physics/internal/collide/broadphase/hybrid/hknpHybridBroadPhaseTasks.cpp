@@ -114,15 +114,15 @@ public:
 // Finds the overlapping pairs between two trees.  src: PC_PDB_2019 (class name); fields src: reasoned
 class hknpHBPTreeVsTreeTask : public hkTask {
 public:
-    HK_FORCE_INLINE hknpHBPTreeVsTreeTask(hknpHybridBroadPhaseTaskContext* context, int taskIndex) : m_context(context), m_taskIndex(taskIndex) {}
+    HK_FORCE_INLINE hknpHBPTreeVsTreeTask(hknpHybridBroadPhaseTaskContext* context, int taskIndex) : m_context(context), m_treePairIndex(taskIndex) {}
     // src: PC_PDB_2019 (bound name)
     virtual ~hknpHBPTreeVsTreeTask();
     // src: PC_PDB_2019 (bound name)
     virtual void process();
     hknpHybridBroadPhaseTaskContext* m_context;    // +10
-    int m_taskIndex;                               // +18
+    int m_treePairIndex;                               // +18
     unsigned char pad1c[0x24];
-    hkInplaceArrayAligned16<hknpBodyIdPair, 24> m_newPairs;    // +40
+    hkInplaceArrayAligned16<hknpBodyIdPair, 24> m_bodyPairsStream_m_blocks;    // +40
 };
 // Finishes the broad phase update.  src: PC_PDB_2019 (class name); fields src: reasoned
 class hknpHBPFinishUpdateTask : public hkTask {
@@ -234,7 +234,7 @@ struct Object
 struct hknpHBPUpdateDirtyBodiesTask
 {
     uint8_t pad0[0x10];
-    hknpHybridBroadPhaseTaskContext* m10;
+    hknpHybridBroadPhaseTaskContext* m_context;
 };
 
 class hknpHybridBroadPhase;
@@ -242,10 +242,10 @@ class hknpBodyManager;
 struct hknpHybridBroadPhaseTaskContext
 {
     uint8_t pad0[0x8];
-    hknpHybridBroadPhase* m8;
-    hknpBody* m10;
+    hknpHybridBroadPhase* m_broadPhase;
+    hknpBody* m_bodies;
     uint8_t pad18[0x8];
-    hknpBodyManager* m20;
+    hknpBodyManager* m_bodyManager;
 };
 
 extern int hkMonitorStream_m_instance;
@@ -282,8 +282,8 @@ void hknpHBPUpdateDirtyBodiesTask_process(hknpHBPUpdateDirtyBodiesTask* apArg1)
         value5->m8 = (int)__rdtsc();
         result2->m8 = (Object2*)&value5->m10;
     }
-    hknpBodyManager_prefetchActiveBodies(apArg1->m10->m20);
-    hknpHybridBroadPhase_updateDirtyBodies(apArg1->m10->m8, apArg1->m10->m10);
+    hknpBodyManager_prefetchActiveBodies(apArg1->m_context->m_bodyManager);
+    hknpHybridBroadPhase_updateDirtyBodies(apArg1->m_context->m_broadPhase, apArg1->m_context->m_bodies);
     Object2* cur = result2->m8;
     void* end = result2->m18;
     if (cur < end)
@@ -548,7 +548,7 @@ struct hknpHybridBroadPhase  // src: PDB 1.10.155
 {
     virtual ~hknpHybridBroadPhase();
 
-    const hknpBroadPhaseConfig* m_config;
+    const hknpBroadPhaseConfig* m_broadPhaseConfig;
     hknpHybridAabbTreeUI* m_trees[8];      // 0x10
     hkBool m_isTreeVolatile[8];            // 0x50
     hkBool m_isTreeDirty[8];               // 0x58
@@ -804,10 +804,10 @@ namespace ns_hkAlgorithm_quickSortRecursive_TreePairState {
 // src: PC_PDB_2019 0x14191bd60
 namespace {
 struct TreePairState {
-    int first;
-    int second;
-    int third;
-    int key;
+    int m_pairIndex;
+    int m_treeIndexA;
+    int m_treeIndexB;
+    int m_cost;
 };
 }
 namespace hkAlgorithm {
@@ -823,8 +823,8 @@ begin:
     j = d;
     str = pArr[(d + h) >> 1];
     do {
-        while (pArr[j].key > str.key) { j++; }
-        while (str.key > pArr[i].key) { i--; }
+        while (pArr[j].m_cost > str.m_cost) { j++; }
+        while (str.m_cost > pArr[i].m_cost) { i--; }
         if (i >= j) {
             if (i != j) {
                 __declspec(align(16)) TreePairState zal;
@@ -858,10 +858,10 @@ namespace
     // src: PC_PDB_2019 (TreeState, reduced: an id and the priority it is sorted by, highest first)
     struct TreeState
     {
-        bool operator<(const TreeState& arOther) const { return m_priority > arOther.m_priority; }
+        bool operator<(const TreeState& arOther) const { return m_cost > arOther.m_cost; }
 
-        int m_id;           // 00
-        int m_priority;     // 04
+        int m_treeIndex;           // 00
+        int m_cost;     // 04
     };
 }
 
@@ -1138,11 +1138,11 @@ struct hknpHBPTreeVsTreeTask {
     uint64_t unk08;
     uint64_t m_context;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_bodyPairsStream_m_allocator;
     uint64_t unk28;
     uint64_t m_bodyPairsStream_m_blockStreamPpu;
     uint64_t unk38;
-    void* data;
+    void* m_bodyPairsStream_m_blocks_m_data;
     uint32_t m_bodyPairsStream_m_blocks_m_size;
     int32_t m_bodyPairsStream_m_blocks_m_capacityAndFlags;
 };
@@ -1155,9 +1155,9 @@ void hknpHBPTreeVsTreeTask_dtor(hknpHBPTreeVsTreeTask* buffer)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_bodyPairsStream_m_blocks_m_data, bytes);
     }
-    buffer->data = 0;
+    buffer->m_bodyPairsStream_m_blocks_m_data = 0;
     buffer->m_bodyPairsStream_m_blocks_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = hkBaseObject_vftable;
 }
@@ -1649,14 +1649,14 @@ namespace ns_hkArrayBase_TreePairState_getSize {
 // src: PC_PDB_2019 0x14191cb00  int hkArrayBase<`anonymous namespace'::TreeState>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_TreePairState_getSize
 
@@ -1665,14 +1665,14 @@ namespace ns_hkArrayBase_TreeState_getSize {
 // src: PC_PDB_2019 0x14191cb10  int hkArrayBase<`anonymous namespace'::TreeState>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_TreeState_getSize
 
@@ -1721,8 +1721,8 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern void* hkContainerTempAllocator_s_alloc;
@@ -1730,7 +1730,7 @@ void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
 HashSlot* hkArray_TreeState_hkContainerTempAllocator_reserve(HashTable* table, HashSlot* slot, int size)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < size)
     {
         const int doubled = count * 2;

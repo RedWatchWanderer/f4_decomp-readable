@@ -82,9 +82,9 @@ public:
     NiRefObject handleRef;
 };
 struct ActorOwner {
-    Actor *ptr;
-    ActorOwner() : ptr(0) {}
-    ~ActorOwner() { if (ptr) ptr->handleRef.Release(); }
+    Actor *m_pObject;
+    ActorOwner() : m_pObject(0) {}
+    ~ActorOwner() { if (m_pObject) m_pObject->handleRef.Release(); }
 };
 class MagicItem;
 struct MagicItemMethods {
@@ -103,7 +103,7 @@ struct EffectSetting {
 class ActiveEffect {
 public:
     virtual ~ActiveEffect();
-    long refCount;
+    long uiRefCount;
     char controller[0x2c];
     unsigned hCaster;
     char sourceNode[12];
@@ -113,8 +113,8 @@ public:
 };
 struct EffectOwner {
     ActiveEffect *ptr;
-    explicit EffectOwner(ActiveEffect *p) : ptr(p) { _InterlockedIncrement(&ptr->refCount); }
-    ~EffectOwner() { if (!_InterlockedDecrement(&ptr->refCount)) delete ptr; }
+    explicit EffectOwner(ActiveEffect *p) : ptr(p) { _InterlockedIncrement(&ptr->uiRefCount); }
+    ~EffectOwner() { if (!_InterlockedDecrement(&ptr->uiRefCount)) delete ptr; }
 };
 class DispelEffect : public ActiveEffect {
 public:
@@ -130,7 +130,7 @@ void DispelEffect::Start()
         unsigned handle = hCaster;
         ActorOwner spcasterActor;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&handle, &spcasterActor);
-        caster = spcasterActor.ptr;
+        caster = spcasterActor.m_pObject;
     }
     EffectOwner keepAlive(this);
     ActiveEffectList *list = pTarget->GetActiveEffectList();

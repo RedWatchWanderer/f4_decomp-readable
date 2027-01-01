@@ -13,7 +13,7 @@ namespace ns_hkbAlignBoneModifier_modify {
 
 class __declspec(align(16)) hkQuaternionf {
 public:
-    float m_v[4];
+    float m_vec[4];
     hkQuaternionf() {}
     void setSlerp(const hkQuaternionf& a, const hkQuaternionf& b, const hkSimdFloat32& t);
 };
@@ -74,11 +74,11 @@ void hkbAlignBoneModifier::modify(const hkbContext& context, hkbGeneratorOutput&
     {
         char* tracks = (char*)inOut.m_tracks;
         short idx = *(short*)(tracks + 0x14);
-        _mm_store_ps(alignFrom.m_v, _mm_load_ps((const float*)(tracks + 0x10 + idx)));
+        _mm_store_ps(alignFrom.m_vec, _mm_load_ps((const float*)(tracks + 0x10 + idx)));
     }
     if (m_alignTargetMode == 3)
     {
-        _mm_store_ps(alignTarget.m_v, _mm_load_ps(m_frameOfReference.m_v));
+        _mm_store_ps(alignTarget.m_vec, _mm_load_ps(m_frameOfReference.m_vec));
     }
     if (m_alignSingleAxis)
     {
@@ -90,7 +90,7 @@ void hkbAlignBoneModifier::modify(const hkbContext& context, hkbGeneratorOutput&
         alignTo.setSlerp(alignFrom, alignTarget, hkSimdFloat32(weight));
     }
 
-    __m128 result = _mm_load_ps(alignTo.m_v);
+    __m128 result = _mm_load_ps(alignTo.m_vec);
     char* tracks = (char*)inOut.m_tracks;
     short idx = *(short*)(tracks + 0x14);
     _mm_store_ps((float*)(tracks + 0x10 + idx), result);

@@ -372,14 +372,14 @@ namespace ns_Scaleform_Alg_UpperBound {
 struct Object
 {
     uint8_t unknown000[8];
-    void* unknown008;
+    void* Data_Size;
 };
 
 void Scaleform_Alg_UpperBoundSliced(void* object, void* reserved, void* data, void* source, void* context);
 
 void Scaleform_Alg_UpperBound(Object* arr, void* val, void* less)
 {
-    Scaleform_Alg_UpperBoundSliced(arr, 0, arr->unknown008, val, less);
+    Scaleform_Alg_UpperBoundSliced(arr, 0, arr->Data_Size, val, less);
 }
 }   // namespace ns_Scaleform_Alg_UpperBound
 
@@ -477,14 +477,14 @@ struct String
     uintptr_t heapTypeBits;
 };
 
-struct StringKey_142314440
+struct Scaleform_StringLH_HashNode_NodeRef
 {
-    const String* string;
+    const String* pFirst;
 };
 
-inline bool operator==(const String& value, const StringKey_142314440& key)
+inline bool operator==(const String& value, const Scaleform_StringLH_HashNode_NodeRef& key)
 {
-    return strcmp(value.ToCStr(), key.string->ToCStr()) == 0;
+    return strcmp(value.ToCStr(), key.pFirst->ToCStr()) == 0;
 }
 
 struct Entry_142314440
@@ -506,16 +506,16 @@ struct TableType_142314440
 };
 
 // Scaleform HashSetBase::findIndexCore over a string-keyed set.
-struct HashSet_142314440
+struct Scaleform_HashSetBase
 {
     Entry_142314440& E(uint64_t index) const { return pTable->entries[index]; }
 
-    int64_t Scaleform_HashSetBase_findIndexCore_uint_NodeRef(const StringKey_142314440& key, uint64_t hashValue) const;
+    int64_t Scaleform_HashSetBase_findIndexCore_uint_NodeRef(const Scaleform_StringLH_HashNode_NodeRef& key, uint64_t hashValue) const;
 
     TableType_142314440* pTable;
 };
 
-int64_t HashSet_142314440::Scaleform_HashSetBase_findIndexCore_uint_NodeRef(const StringKey_142314440& key, uint64_t hashValue) const
+int64_t Scaleform_HashSetBase::Scaleform_HashSetBase_findIndexCore_uint_NodeRef(const Scaleform_StringLH_HashNode_NodeRef& key, uint64_t hashValue) const
 {
     uint64_t index = hashValue;
     const Entry_142314440* e = &E(index);
@@ -557,13 +557,13 @@ inline const char* GetText(uintptr_t name) {
     return reinterpret_cast<const char*>(name & ~static_cast<uintptr_t>(3)) + 0xC;
 }
 
-struct NameTableRef {
-    NameTable* table;
+struct Scaleform_HashSetBase {
+    NameTable* pTable;
 };
 
 // Returns the slot that holds name in the chain starting at home, or -1.
-int64_t Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint(NameTableRef* ref, const uintptr_t* key, int64_t hashValue) {
-    NameTable* table = ref->table;
+int64_t Scaleform_HashSetBase_findIndexCore_StringLH_HashNode_uint(Scaleform_HashSetBase* ref, const uintptr_t* key, int64_t hashValue) {
+    NameTable* table = ref->pTable;
     NameSlot* slot = &table->slots[hashValue];
     int64_t index = hashValue;
     if (slot->next == -2 || slot->home != hashValue) {
@@ -587,13 +587,13 @@ namespace ns_Scaleform_GFx_PlaceObjectTag_ctor {
 struct PlaceObjectTag
 {
 	void** pVtable;
-	unsigned char u8;
+	unsigned char HasCxForm;
 };
 extern void* Scaleform_GFx_PlaceObjectTag_vftable[];
 
 PlaceObjectTag* Scaleform_GFx_PlaceObjectTag_ctor(PlaceObjectTag* apThis)
 {
-	apThis->u8 = 0;
+	apThis->HasCxForm = 0;
 	apThis->pVtable = Scaleform_GFx_PlaceObjectTag_vftable;
 	return apThis;
 }
@@ -603,37 +603,37 @@ PlaceObjectTag* Scaleform_GFx_PlaceObjectTag_ctor(PlaceObjectTag* apThis)
 // The initialised object.  src: reasoned name
 struct InitialisedObject {
     uint8_t m_pad000[0x10];
-    int32_t m_nField10;    // +0x10
-    uint64_t m_uField18;   // +0x18
-    uint64_t m_uField20;   // +0x20
-    uint64_t m_uField28;   // +0x28
-    uint64_t m_uField30;   // +0x30
-    uint64_t m_uField38;   // +0x38
-    uint64_t m_uField40;   // +0x40
-    uint64_t m_uField48;   // +0x48
-    uint64_t m_uField50;   // +0x50
-    uint64_t m_uField58;   // +0x58
-    uint64_t m_uField60;   // +0x60
-    uint8_t m_ucField68;   // +0x68
-    uint8_t m_ucField69;   // +0x69
+    int32_t CreateFrame;    // +0x10
+    uint64_t Tags_pMainTag;   // +0x18
+    uint64_t Tags_pMatrixTag;   // +0x20
+    uint64_t Tags_pCxFormTag;   // +0x28
+    uint64_t Tags_pFiltersTag;   // +0x30
+    uint64_t Tags_pBlendModeTag;   // +0x38
+    uint64_t Tags_pDepthTag;   // +0x40
+    uint64_t Tags_pClipDepthTag;   // +0x48
+    uint64_t Tags_pRatioTag;   // +0x50
+    uint64_t Tags_pCharIdTag;   // +0x58
+    uint64_t Tags_pClassNameTag;   // +0x60
+    uint8_t PlaceType;   // +0x68
+    uint8_t Flags;   // +0x69
 };
 
 // Initialises the object's counters and pointers.  src: reasoned name
 InitialisedObject* Scaleform_GFx_TimelineSnapshot_SnapshotElement_ctor(InitialisedObject* self)
 {
-    self->m_nField10 = -1;
-    self->m_uField18 = 0;
-    self->m_uField20 = 0;
-    self->m_uField28 = 0;
-    self->m_uField30 = 0;
-    self->m_uField38 = 0;
-    self->m_uField40 = 0;
-    self->m_uField48 = 0;
-    self->m_uField50 = 0;
-    self->m_uField58 = 0;
-    self->m_uField60 = 0;
+    self->CreateFrame = -1;
+    self->Tags_pMainTag = 0;
+    self->Tags_pMatrixTag = 0;
+    self->Tags_pCxFormTag = 0;
+    self->Tags_pFiltersTag = 0;
+    self->Tags_pBlendModeTag = 0;
+    self->Tags_pDepthTag = 0;
+    self->Tags_pClipDepthTag = 0;
+    self->Tags_pRatioTag = 0;
+    self->Tags_pCharIdTag = 0;
+    self->Tags_pClassNameTag = 0;
 
-    uint8_t* pucFlags = &self->m_ucField68;
+    uint8_t* pucFlags = &self->PlaceType;
     pucFlags[0] = 0xff;
     pucFlags[1] = 0;
 
@@ -672,17 +672,17 @@ struct CounterView_142314690
 struct SpriteDef
 {
     void* vfptr;
-    uint32_t refCount;
-    uint64_t unk10;
-    uint32_t flags;
-    void* source;
-    uint64_t unk28;
+    uint32_t RefCount;
+    uint64_t pLib;
+    uint32_t Id;
+    void* pMovieDef;
+    uint64_t NamedFrames;
     uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint8_t unk58;
+    uint64_t Playlist_Data_Data;
+    uint64_t Playlist_Data_Size;
+    uint64_t Playlist_Data_Policy;
+    uint64_t pScale9Grid;
+    uint8_t Flags;
 };
 
 // src: placeholder name; the PDB names this Scaleform::GFx::SpriteDef::SpriteDef
@@ -696,18 +696,18 @@ SpriteDef* Scaleform_GFx_SpriteDef_ctor(SpriteDef* object, void* pmd)
     second = view->counter.lockCount;
     view->counter.lockCount = 1;
 
-    object->unk10 = 0;
-    object->flags = 262144;
-    (&object->source)[0] = pmd;
+    object->pLib = 0;
+    object->Id = 262144;
+    (&object->pMovieDef)[0] = pmd;
 
     (&object->vfptr)[0] = (void*)Scaleform_GFx_SpriteDef_vftable;
-    object->unk28 = 0;
+    object->NamedFrames = 0;
     (&object->unk30)[0] = 0;
-    object->unk38 = 0;
-    object->unk40 = 0;
-    object->unk48 = 0;
-    object->unk50 = 0;
-    object->unk58 = 0;
+    object->Playlist_Data_Data = 0;
+    object->Playlist_Data_Size = 0;
+    object->Playlist_Data_Policy = 0;
+    object->pScale9Grid = 0;
+    object->Flags = 0;
 
     return object;
 }
@@ -719,18 +719,18 @@ struct StreamContext;
 
 struct StreamContext
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned __int64 pData;
+	unsigned __int64 DataSize;
+	unsigned __int64 CurByteIndex;
+	unsigned int CurBitIndex;
 };
 
 StreamContext* Scaleform_GFx_StreamContext_ctor(StreamContext* apThis, unsigned __int64 pdata, unsigned __int64 sz)
 {
-	apThis->u0 = pdata;
-	apThis->u8 = sz;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
+	apThis->pData = pdata;
+	apThis->DataSize = sz;
+	apThis->CurByteIndex = 0;
+	apThis->CurBitIndex = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_StreamContext_ctor
@@ -741,18 +741,18 @@ extern uint8_t Scaleform_GFx_Resource_vftable[];   // vtable of the base papyrus
 extern uint8_t Scaleform_GFx_TimelineIODef_vftable[];   // vtable of this type
 
 // A papyrus VM type: vtable, a state word shared with the VM, the owning object and its flags.  src: reasoned name
-struct VMType {
+struct Scaleform_GFx_TimelineIODef {
     void* vtable;             // 0x00
     volatile int32_t state;   // 0x08
-    void* owner;              // 0x10
-    uint32_t flags;           // 0x18
+    void* pLib;              // 0x10
+    uint32_t Id;           // 0x18
 };
 
 typedef volatile int32_t StateWord;
 
 // Initialises the type: installs the base vtable, seeds the state word and then the derived vtable.
 // src: reasoned name (RTTI: "[class ThunkClosure]" beside the base vtable)
-VMType* initializeVMType(VMType* self)
+Scaleform_GFx_TimelineIODef* initializeVMType(Scaleform_GFx_TimelineIODef* self)
 {
     void** vtable = &self->vtable;
     StateWord* state = &self->state;
@@ -760,8 +760,8 @@ VMType* initializeVMType(VMType* self)
     (void)*state;
     (void)*state;
     *state = 1;
-    self->owner = 0;
-    self->flags = 0x40000;
+    self->pLib = 0;
+    self->Id = 0x40000;
     *vtable = Scaleform_GFx_TimelineIODef_vftable;
     return self;
 }
@@ -782,14 +782,14 @@ struct Settings_142314750
     uint32_t unk34;
     uint32_t unk38;
     uint32_t unk3c;
-    uint64_t unk40;
+    uint64_t Pos_pFilters;
     uint64_t unk48;
-    uint32_t unk50;
+    uint32_t Pos_CharacterId;
     uint32_t unk54;
-    uint64_t unk58;
+    uint64_t Pos_ClassName;
     uint32_t unk60;
-    uint8_t unk64;
-    uint8_t unk64_hi;
+    uint8_t Pos_BlendMode;
+    uint8_t Pos_Visible;
 };
 
 Settings_142314750* Scaleform_GFx_GFxPlaceObjectBase_UnpackedData_ctor(Settings_142314750* self)
@@ -799,14 +799,14 @@ Settings_142314750* Scaleform_GFx_GFxPlaceObjectBase_UnpackedData_ctor(Settings_
     self->unk28 = 0;
     self->unk30 = 0;
     self->unk3c = 0;
-    self->unk40 = 0;
+    self->Pos_pFilters = 0;
     self->unk20 = 0x3f800000;
     *(uint64_t*)&self->unk34 = 0x3f800000;
-    (&self->unk50)[0] = 0x40000;
+    (&self->Pos_CharacterId)[0] = 0x40000;
     self->unk60 = 0;
     self->unk48 = 0;
-    self->unk58 = 0;
-    self->unk64 = 0x0; self->unk64_hi = 0x1;
+    self->Pos_ClassName = 0;
+    self->Pos_BlendMode = 0x0; self->Pos_Visible = 0x1;
 
     return self;
 }
@@ -1217,7 +1217,7 @@ struct PlaceObjectVtblBase {
 
 struct CharPosInfo {
     unsigned char gap[0x4c];
-    __int32 key;
+    __int32 Depth;
 };
 
 class TimelineSnapshot {
@@ -1249,9 +1249,9 @@ public:
     };
 
     SnapshotElement* Add(int key);
-    unsigned char snapshotHeap[0x28];
-    SnapshotElement** sortedData;
-    __int64 sortedCount;
+    unsigned char SnapshotHeap[0x28];
+    SnapshotElement** SnapshotSortedArray_Data_Data;
+    __int64 SnapshotSortedArray_Data_Size;
 };
 
 typedef TimelineSnapshot::SnapshotElement SnapshotElement;
@@ -1266,14 +1266,14 @@ void GFxPlaceObjectUnpacked::AddToTimelineSnapshot(TimelineSnapshot* psnapshot, 
 {
     tag7("\n");
 
-    const __int32 key = Pos.key;
-    __int64 count = psnapshot->sortedCount;
+    const __int32 key = Pos.Depth;
+    __int64 count = psnapshot->SnapshotSortedArray_Data_Size;
     __int64 low = 0;
 
     while (count > 0) {
         __int64 half = count >> 1;
         __int64 idx = low + half;
-        SnapshotElement* mid = psnapshot->sortedData[idx];
+        SnapshotElement* mid = psnapshot->SnapshotSortedArray_Data_Data[idx];
         if (key < mid->sortKey) {
             count = half;
         } else {
@@ -1284,8 +1284,8 @@ void GFxPlaceObjectUnpacked::AddToTimelineSnapshot(TimelineSnapshot* psnapshot, 
 
     SnapshotElement* pse = 0;
     if (low != 0) {
-        SnapshotElement* element = psnapshot->sortedData[low - 1];
-        if (psnapshot->sortedData[low-1]->sortKey == key && psnapshot->sortedData[low-1] && !(element->Tags.flags & 2))
+        SnapshotElement* element = psnapshot->SnapshotSortedArray_Data_Data[low - 1];
+        if (psnapshot->SnapshotSortedArray_Data_Data[low-1]->sortKey == key && psnapshot->SnapshotSortedArray_Data_Data[low-1] && !(element->Tags.flags & 2))
             pse = element;
     }
     if (!pse) {
@@ -2722,29 +2722,29 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_TimelineSnapshot(Object* object)
+void Scaleform_ArrayBase_Clear_TimelineSnapshot(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_TimelineSnapshot
 
@@ -2772,16 +2772,16 @@ namespace ns_Scaleform_GFx_PlaceObject3Tag_ComputeDataSize {
 struct Stream
 {
     uint8_t unknown000[0x4c];
-    uint32_t field04c;
-    uint32_t field050;
-    uint32_t field054;
+    uint32_t Pos;
+    uint32_t DataSize;
+    uint32_t FilePos;
 };
 
 int32_t Scaleform_GFx_Stream_GetTagEndPosition();
 
 int64_t Scaleform_GFx_PlaceObject3Tag_ComputeDataSize(Stream* pin)
 {
-    int32_t value = pin->field054 - pin->field050 + pin->field04c;
+    int32_t value = pin->FilePos - pin->DataSize + pin->Pos;
     return Scaleform_GFx_Stream_GetTagEndPosition() - value;
 }
 }   // namespace ns_Scaleform_GFx_PlaceObject3Tag_ComputeDataSize
@@ -2791,16 +2791,16 @@ namespace ns_Scaleform_GFx_PlaceObjectTag_ComputeDataSize {
 struct Stream
 {
     uint8_t unknown000[0x4c];
-    uint32_t field04c;
-    uint32_t field050;
-    uint32_t field054;
+    uint32_t Pos;
+    uint32_t DataSize;
+    uint32_t FilePos;
 };
 
 int32_t Scaleform_GFx_Stream_GetTagEndPosition();
 
 int64_t Scaleform_GFx_PlaceObjectTag_ComputeDataSize(Stream* pin)
 {
-    int32_t value = pin->field054 - pin->field050 + pin->field04c;
+    int32_t value = pin->FilePos - pin->DataSize + pin->Pos;
     return Scaleform_GFx_Stream_GetTagEndPosition() - value;
 }
 }   // namespace ns_Scaleform_GFx_PlaceObjectTag_ComputeDataSize
@@ -2816,11 +2816,11 @@ bool Scaleform_GFx_SpriteDef_DefPointTestLocal()
 namespace ns_Scaleform_GFx_TimelineSnapshot_DepthLess {
 struct SnapshotElement {
     char pad[0x14];
-    int value;
+    int Depth;
 };
 
 int Scaleform_GFx_TimelineSnapshot_DepthLess(int depth, const SnapshotElement* pse) {
-    return depth < pse->value;
+    return depth < pse->Depth;
 }
 }   // namespace ns_Scaleform_GFx_TimelineSnapshot_DepthLess
 
@@ -2837,16 +2837,16 @@ struct LoadProcess;
 struct LoadProcess
 {
 	char pad00[0x3b8];
-	unsigned int u3b8;
+	unsigned int LoadState;
 	char pad3bc[0x4];
-	unsigned __int64 u3c0;
+	unsigned __int64 pTimelineDef;
     void EnterSpriteDef(unsigned __int64 auiArg1);
 };
 
 void LoadProcess::EnterSpriteDef(unsigned __int64 psprite)
 {
-	u3b8 = 1;
-	u3c0 = psprite;
+	LoadState = 1;
+	pTimelineDef = psprite;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_EnterSpriteDef
 
@@ -2991,7 +2991,7 @@ public:
 struct GFxPlaceObjectUnpacked {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    unsigned char Pos[0x70];
 };
 
 ASStringManager* Scaleform_GFx_InteractiveObject_GetStringManager(DisplayObjContainer* obj);
@@ -3001,7 +3001,7 @@ void Scaleform_GFx_GFxPlaceObjectUnpacked_Execute(GFxPlaceObjectUnpacked* self, 
 {
     ASStringNode* held = &Scaleform_GFx_InteractiveObject_GetStringManager(m)->EmptyStringNode;
     ++held->RefCount;
-    m->AddDisplayObject(&self->unk10, &held, 0, 0, -1, 4, 0, 0);
+    m->AddDisplayObject(self->Pos, &held, 0, 0, -1, 4, 0, 0);
     ASStringNode* part = held;
     if (--part->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(part);
@@ -3025,17 +3025,17 @@ namespace ns_Scaleform_GFx_RemoveObjectTag_Execute {
 struct RemoveObjectTag
 {
     uint8_t unknown000[8];
-    uint16_t unknown008;
+    uint16_t Depth;
     uint8_t unknown00a[6];
-    uint16_t unknown010;
+    uint16_t Id;
 };
 
 void Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(uint64_t object, uint16_t first, uint32_t* out);
 
 void Scaleform_GFx_RemoveObjectTag_Execute(RemoveObjectTag* object, uint64_t m)
 {
-    uint32_t result = object->unknown010;
-    Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, object->unknown008, &result);
+    uint32_t result = object->Id;
+    Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, object->Depth, &result);
 }
 }   // namespace ns_Scaleform_GFx_RemoveObjectTag_Execute
 
@@ -3226,7 +3226,7 @@ struct LoadTaskData;
 struct SpriteDef
 {
 	char pad00[0x20];
-	MovieDataDef* p20;
+	MovieDataDef* pMovieDef;
 };
 
 struct MovieDataDef
@@ -3244,7 +3244,7 @@ struct LoadTaskData
 unsigned int Scaleform_GFx_SpriteDef_GetFileBytes(SpriteDef* apThis)
 {
 
-	return apThis->p20->pData->Header_FileLength;
+	return apThis->pMovieDef->pData->Header_FileLength;
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetFileBytes
 
@@ -3256,7 +3256,7 @@ struct LoadTaskData;
 struct LoadProcess
 {
 	char pad00[0x38];
-	LoadTaskData* p38;
+	LoadTaskData* pLoadData;
     unsigned __int64 GetFileURL();
 };
 
@@ -3269,7 +3269,7 @@ struct LoadTaskData
 unsigned __int64 LoadProcess::GetFileURL()
 {
 
-	return (p38->FileURL & 0xfffffffffffffffc) + 0xc;
+	return (pLoadData->FileURL & 0xfffffffffffffffc) + 0xc;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_GetFileURL
 
@@ -3290,13 +3290,13 @@ struct RecordHolder
 struct RecordLink
 {
     uint8_t pad00[0x40];
-    RecordHolder* holder;  // 0x40
+    RecordHolder* pData;  // 0x40
 };
 
 struct RecordOwner
 {
     uint8_t pad00[0x20];
-    RecordLink* link;  // 0x20
+    RecordLink* pMovieDef;  // 0x20
 
     uint32_t* Scaleform_GFx_SpriteDef_GetFileURL();
 };
@@ -3304,7 +3304,7 @@ struct RecordOwner
 // Returns the address of the value in the holder's record, with the pointer's tag bits cleared.
 uint32_t* RecordOwner::Scaleform_GFx_SpriteDef_GetFileURL()
 {
-    TaggedRecord* record = (TaggedRecord*)(link->holder->taggedRecord & ~(uintptr_t)3);
+    TaggedRecord* record = (TaggedRecord*)(pMovieDef->pData->taggedRecord & ~(uintptr_t)3);
     return &record->value;
 }
 
@@ -3411,12 +3411,12 @@ CharPosInfoFlags PlaceObject3Tag::GetFlags() const
 // @f4 0x142316580  Scaleform/gfx/GFx_SpriteDef.cpp:578
 struct Settings {
     uint8_t pad0[0x8];
-    uint8_t enabled;
+    uint8_t HasCxForm;
 };
 
 uint16_t* Scaleform_GFx_PlaceObjectTag_GetFlags(Settings* settings, uint16_t* result)
 {
-    uint8_t mask = settings->enabled != 0 ? 0xFF : 0x00;
+    uint8_t mask = settings->HasCxForm != 0 ? 0xFF : 0x00;
     *result = (uint16_t)((mask & 8) | 7);
     return result;
 }
@@ -3427,21 +3427,21 @@ struct SpriteDef
 {
     int unk00;
     int unk04;
-    int unk08;
+    int RefCount;
     int unk0c;
     int unk10;
     int unk14;
-    int unk18;
+    int Id;
     int unk1c;
     int unk20;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
+    int FrameCount;
 };
 int Scaleform_GFx_SpriteDef_GetFrameCount(const SpriteDef* record)
 {
-    return record->unk30;
+    return record->FrameCount;
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetFrameCount
 
@@ -3472,7 +3472,7 @@ struct LoadTaskData;
 struct SpriteDef
 {
 	char pad00[0x20];
-	MovieDataDef* p20;
+	MovieDataDef* pMovieDef;
 };
 
 struct MovieDataDef
@@ -3490,7 +3490,7 @@ struct LoadTaskData
 float Scaleform_GFx_SpriteDef_GetFrameRate(SpriteDef* apThis)
 {
 
-	return apThis->p20->pData->Header_FPS;
+	return apThis->pMovieDef->pData->Header_FPS;
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetFrameRate
 
@@ -3548,22 +3548,22 @@ struct SpriteDef
 {
     int unk00;
     int unk04;
-    int unk08;
+    int RefCount;
     int unk0c;
     int unk10;
     int unk14;
-    int unk18;
+    int Id;
     int unk1c;
     int unk20;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
-    int unk34;
+    int FrameCount;
+    int LoadingFrame;
 };
 int Scaleform_GFx_SpriteDef_GetLoadingFrame(const SpriteDef* record)
 {
-    return record->unk34;
+    return record->LoadingFrame;
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetLoadingFrame
 
@@ -3684,23 +3684,23 @@ Scaleform::GFx::PlaceObject3Tag::GetPlaceType() const
 
 // @f4 0x1423167f0  Scaleform/gfx/GFx_SpriteDef.h:154
 namespace ns_Scaleform_GFx_SpriteDef_GetPlaylist {
-struct Entry
+struct Scaleform_GFx_TimelineDef_Frame
 {
-    uint64_t value;
-    uint32_t tag;
+    uint64_t pTagPtrList;
+    uint32_t TagCount;
 };
 
-struct Object
+struct Scaleform_GFx_SpriteDef
 {
     uint8_t unknown000[0x38];
-    Entry* entries;
+    Scaleform_GFx_TimelineDef_Frame* Playlist_Data_Data;
 };
 
-Entry* Scaleform_GFx_SpriteDef_GetPlaylist(Object* object, Entry* result, int32_t frameNumber)
+Scaleform_GFx_TimelineDef_Frame* Scaleform_GFx_SpriteDef_GetPlaylist(Scaleform_GFx_SpriteDef* object, Scaleform_GFx_TimelineDef_Frame* result, int32_t frameNumber)
 {
-    Entry* entry = &object->entries[frameNumber];
-    result->value = entry->value;
-    result->tag = entry->tag;
+    Scaleform_GFx_TimelineDef_Frame* entry = &object->Playlist_Data_Data[frameNumber];
+    result->pTagPtrList = entry->pTagPtrList;
+    result->TagCount = entry->TagCount;
     return result;
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetPlaylist
@@ -3732,37 +3732,37 @@ struct MovieDataDef {
 };
 struct SpriteDef {
     char m_pad[0x20];
-    MovieDataDef* m_obj;
+    MovieDataDef* pMovieDef;
 };
 
-void Scaleform_GFx_SpriteDef_GetSWFFlags(SpriteDef* self) { self->m_obj->GetSWFFlags(); }
+void Scaleform_GFx_SpriteDef_GetSWFFlags(SpriteDef* self) { self->pMovieDef->GetSWFFlags(); }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetSWFFlags
 
 // @f4 0x142316830  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_TimelineDef {
 // Scaleform_ArrayBase_GetSize_TimelineDef: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
-struct Self {
-    long long unk00;
-    long long value;
+struct Scaleform_ArrayBase {
+    long long Data_Data;
+    long long Data_Size;
 };
 
-long long Scaleform_ArrayBase_GetSize_TimelineDef(Self* self)
+long long Scaleform_ArrayBase_GetSize_TimelineDef(Scaleform_ArrayBase* self)
 {
-    return self->value;
+    return self->Data_Size;
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_TimelineDef
 
 // @f4 0x142316840  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_TimelineSnapshot {
 // Scaleform_ArrayBase_GetSize_TimelineSnapshot: getter at offset 0x8 (src: reasoned from mov rax,[rcx+0x8]; ret).
-struct Self {
-    long long unk00;
-    long long value;
+struct Scaleform_ArrayBase {
+    long long Data_Data;
+    long long Data_Size;
 };
 
-long long Scaleform_ArrayBase_GetSize_TimelineSnapshot(Self* self)
+long long Scaleform_ArrayBase_GetSize_TimelineSnapshot(Scaleform_ArrayBase* self)
 {
-    return self->value;
+    return self->Data_Size;
 }
 }   // namespace ns_Scaleform_ArrayBase_GetSize_TimelineSnapshot
 
@@ -3794,16 +3794,16 @@ public:
 struct SpriteDef {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t pLib;  // 10
     uint64_t unk18;  // 18
-    MovieDataDef* inner;  // 20
+    MovieDataDef* pMovieDef;  // 20
 
     void Scaleform_GFx_SpriteDef_GetVersion();
 };
 
 void SpriteDef::Scaleform_GFx_SpriteDef_GetVersion()
 {
-    inner->GetVersion();
+    pMovieDef->GetVersion();
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetVersion
 
@@ -3826,14 +3826,14 @@ struct CharPosInfoFlags;
 
 struct CharPosInfoFlags
 {
-	unsigned short u0;
+	unsigned short Flags;
     unsigned int HasClipDepth();
 };
 
 unsigned int CharPosInfoFlags::HasClipDepth()
 {
 
-	return (u0 >> 6) & 1;
+	return (Flags >> 6) & 1;
 }
 }   // namespace ns_Scaleform_GFx_CharPosInfoFlags_HasClipDepth
 
@@ -3846,13 +3846,13 @@ unsigned int Scaleform_GFx_CharPosInfoFlags_HasDepth(const unsigned short* value
 // @f4 0x1423168c0  Scaleform/gfx/GFx_SpriteDef.cpp:831
 struct ByteStreamReader {
     char pad0[0x29];
-    bool pendingBits;
+    bool UnusedBits;
     char pad2a[0x22];
-    uint32_t position;
-    uint32_t bufferEnd;
-    uint32_t streamEnd;
+    uint32_t Pos;
+    uint32_t DataSize;
+    uint32_t FilePos;
     char pad58[8];
-    uint8_t* buffer;
+    uint8_t* pBuffer;
 };
 
 void Scaleform_GFx_Stream_PopulateBuffer1(ByteStreamReader* reader);
@@ -3862,13 +3862,13 @@ void Scaleform_GFx_Stream_SetPosition(ByteStreamReader* reader, uint32_t offset)
 // src: reasoned name
 uint32_t Scaleform_GFx_PlaceObject2Tag_HasEventHandlers(ByteStreamReader* reader)
 {
-    reader->pendingBits = false;
-    if (static_cast<int>(reader->bufferEnd - reader->position) < 1) {
+    reader->UnusedBits = false;
+    if (static_cast<int>(reader->DataSize - reader->Pos) < 1) {
         Scaleform_GFx_Stream_PopulateBuffer1(reader);
     }
-    uint8_t value = reader->buffer[reader->position];
-    reader->position++;
-    Scaleform_GFx_Stream_SetPosition(reader, reader->position + (reader->streamEnd - reader->bufferEnd - 1));
+    uint8_t value = reader->pBuffer[reader->Pos];
+    reader->Pos++;
+    Scaleform_GFx_Stream_SetPosition(reader, reader->Pos + (reader->FilePos - reader->DataSize - 1));
     return value >> 7;
 }
 
@@ -3879,7 +3879,7 @@ struct SpriteDef;
 struct SpriteDef
 {
 	char pad00[0x30];
-	unsigned int u30;
+	unsigned int FrameCount;
 	char pad34[0x4];
 	Member38_Object k38;
     void InitEmptyClipDef();
@@ -3889,7 +3889,7 @@ void Scaleform_ArrayData_Resize_TimelineDef_264(void*, unsigned int);
 
 void SpriteDef::InitEmptyClipDef()
 {
-	u30 = 1;
+	FrameCount = 1;
 	Scaleform_ArrayData_Resize_TimelineDef_264(&k38, 1);
 }
 }   // namespace ns_Scaleform_GFx_SpriteDef_InitEmptyClipDef
@@ -3899,22 +3899,22 @@ namespace ns_Scaleform_ArrayBase_InsertAt_TimelineSnapshot {
 // The executable's own statically linked memmove (not the DLL import).
 void* memmove_2(void* destination, const void* source, size_t size);
 
-struct PointerVector;
-void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(PointerVector* vector, size_t size);
+struct Scaleform_ArrayBase;
+void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(Scaleform_ArrayBase* vector, size_t size);
 
-struct PointerVector {
-    void** data;
-    size_t size;
+struct Scaleform_ArrayBase {
+    void** Data_Data;
+    size_t Data_Size;
 };
 
 // Inserts item at index, shifting the tail up by one.
-void Scaleform_ArrayBase_InsertAt_TimelineSnapshot(PointerVector* vector, size_t index, void* const& val) {
-    Scaleform_ArrayDataDH_Resize_TimelineSnapshot(vector, vector->size + 1);
-    size_t size = vector->size;
+void Scaleform_ArrayBase_InsertAt_TimelineSnapshot(Scaleform_ArrayBase* vector, size_t index, void* const& val) {
+    Scaleform_ArrayDataDH_Resize_TimelineSnapshot(vector, vector->Data_Size + 1);
+    size_t size = vector->Data_Size;
     if (index < size - 1) {
-        memmove_2(&vector->data[index + 1], &vector->data[index], (size - index - 1) * sizeof(void*));
+        memmove_2(&vector->Data_Data[index + 1], &vector->Data_Data[index], (size - index - 1) * sizeof(void*));
     }
-    vector->data[index] = val;
+    vector->Data_Data[index] = val;
 }
 }   // namespace ns_Scaleform_ArrayBase_InsertAt_TimelineSnapshot
 
@@ -4130,12 +4130,12 @@ struct StateOwner
     uint64_t field00;     // +0x00
     uint64_t field08;     // +0x08
     uint64_t field10;     // +0x10
-    uint64_t field18;     // +0x18
+    uint64_t pLoadStates;     // +0x18
     uint64_t traceStream; // +0x20
     uint8_t gap28[0x28];  // +0x28
     uint64_t defaultSink; // +0x50
     uint8_t gap58[0x3c0]; // +0x58
-    uint64_t* sink;       // +0x418
+    uint64_t* pAltStream;       // +0x418
 };
 
 void Scaleform_GFx_Stream_ReadRgb(uint64_t* sink, const ColorBgr* color);
@@ -4146,7 +4146,7 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(void* stream, cons
 // src: STRING "  SetBackgroundColor: (%d %d %d)\n"
 void TraceSetBackgroundColor(ColorOperation* operation, StateOwner* owner)
 {
-    uint64_t* sink = owner->sink;
+    uint64_t* sink = owner->pAltStream;
     if (sink == 0) {
         sink = &owner->defaultSink;
     }
@@ -4173,10 +4173,10 @@ struct SnapshotElement  // src: PDB 1.10.155
 struct TimelineSnapshot  // src: PDB 1.10.155
 {
     char snapshotHeap[0x18];          // +0x00
-    SnapshotElement* firstEmptySlot;  // +0x18
-    char heapTail[8];                 // +0x20
-    SnapshotElement** sortedData;     // +0x28
-    int64_t sortedCount;              // +0x30
+    SnapshotElement* SnapshotHeap_FirstEmptySlot;  // +0x18
+    char SnapshotHeap_pHeapOrPtr[8];                 // +0x20
+    SnapshotElement** SnapshotSortedArray_Data_Data;     // +0x28
+    int64_t SnapshotSortedArray_Data_Size;              // +0x30
     char tail[0x30];                  // +0x38
 
     void Remove(int depth);  // src: PC_PDB_2019 0x142317070
@@ -4189,11 +4189,11 @@ void Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(Scaleform::GFx::SnapshotEleme
 
 void Scaleform::GFx::TimelineSnapshot::Remove(int depth)  // src: PC_PDB_2019 0x142317070
 {
-    int64_t size = sortedCount;
+    int64_t size = SnapshotSortedArray_Data_Size;
     int64_t low = 0;
     if (size > 0)
     {
-        SnapshotElement** data = sortedData;
+        SnapshotElement** data = SnapshotSortedArray_Data_Data;
         do
         {
             int64_t half = size >> 1;
@@ -4218,9 +4218,9 @@ void Scaleform::GFx::TimelineSnapshot::Remove(int depth)  // src: PC_PDB_2019 0x
                 {
                     found->prev->next = found->next;
                     found->next->prev = found->prev;
-                    Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(&sortedData, index);
-                    found->prev = firstEmptySlot;
-                    firstEmptySlot = found;
+                    Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(&SnapshotSortedArray_Data_Data, index);
+                    found->prev = SnapshotHeap_FirstEmptySlot;
+                    SnapshotHeap_FirstEmptySlot = found;
                 }
             }
         }
@@ -4513,42 +4513,42 @@ namespace Scaleform {
 namespace ns_Scaleform_ArrayData_Resize_TimelineDef_264 {
 // Stand-in for the engine's dynamic array: 16-byte elements, data/size/capacity at 0/8/0x10.
 struct Frame {
-    uint64_t field0;
-    uint32_t field1;
+    uint64_t pTagPtrList;
+    uint32_t TagCount;
 };
 
-struct Array {
-    Frame* data;   // 0x00
-    size_t size;          // 0x08
-    size_t capacity;      // 0x10
+struct Scaleform_ArrayData {
+    Frame* Data;   // 0x00
+    size_t Size;          // 0x08
+    size_t Policy;      // 0x10
 
     void Scaleform_ArrayData_Resize_TimelineDef_264(size_t newSize);
 };
 
-void Scaleform_ArrayDataBase_Reserve_TimelineDef_264(Array* array, Array* owner, size_t newCapacity);
+void Scaleform_ArrayDataBase_Reserve_TimelineDef_264(Scaleform_ArrayData* array, Scaleform_ArrayData* owner, size_t newCapacity);
 
 // Resize the array to newSize, zero-initialising any new elements.
-void Array::Scaleform_ArrayData_Resize_TimelineDef_264(size_t newSize) {
-    size_t size = this->size;
+void Scaleform_ArrayData::Scaleform_ArrayData_Resize_TimelineDef_264(size_t newSize) {
+    size_t size = this->Size;
     if (newSize < size) {
-        if (newSize < this->capacity / 2) {
+        if (newSize < this->Policy / 2) {
             size_t newCap = newSize;
             Scaleform_ArrayDataBase_Reserve_TimelineDef_264(this, this, newCap);
         }
     } else {
-        if (newSize > this->capacity) {
+        if (newSize > this->Policy) {
             size_t newCap = newSize + newSize / 4;
             Scaleform_ArrayDataBase_Reserve_TimelineDef_264(this, this, newCap);
         }
     }
-    this->size = newSize;
+    this->Size = newSize;
     if (newSize > size) {
-        Frame* p = this->data + size;
+        Frame* p = this->Data + size;
         size_t count = newSize - size;
         while (count != 0) {
             if (p != nullptr) {
-                p->field0 = 0;
-                p->field1 = 0;
+                p->pTagPtrList = 0;
+                p->TagCount = 0;
             }
             ++p;
             --count;
@@ -4587,25 +4587,25 @@ void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(uint64_t self, uint64_t newSi
 // @f4 0x142317440  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineSnapshot {
 // Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
-struct GrowBuffer
+struct Scaleform_ArrayDataBase
 {
-    void* data;
-    unsigned long long size;
-    unsigned long long capacity;
+    void* Data;
+    unsigned long long Size;
+    unsigned long long Policy;
 };
 
-void Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(GrowBuffer* buffer, void* context, unsigned long long newCapacity);
+void Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(Scaleform_ArrayDataBase* buffer, void* context, unsigned long long newCapacity);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineSnapshot(GrowBuffer* buffer, void* pheapAddr, unsigned long long newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineSnapshot(Scaleform_ArrayDataBase* buffer, void* pheapAddr, unsigned long long newSize)
 {
-    if (newSize < buffer->size) {
-        if (newSize < (buffer->capacity >> 1)) {
+    if (newSize < buffer->Size) {
+        if (newSize < (buffer->Policy >> 1)) {
             Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(buffer, pheapAddr, newSize);
         }
-    } else if (newSize > buffer->capacity) {
+    } else if (newSize > buffer->Policy) {
         Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(buffer, pheapAddr, newSize + (newSize >> 2));
     }
-    buffer->size = newSize;
+    buffer->Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineSnapshot
 
@@ -4614,27 +4614,27 @@ namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef_Frame_264 {
 // Container of 0x10-byte items: the item block at +0, the item count at +8 and the
 // allocated capacity (in items, rounded up to a multiple of four by the allocator)
 // at +0x10.
-struct Container {
-    void* data;         // +0x00
-    uint64_t size;      // +0x08
-    uint64_t capacity;  // +0x10
+struct Scaleform_ArrayDataBase {
+    void* Data;         // +0x00
+    uint64_t Size;      // +0x08
+    uint64_t Policy;  // +0x10
 };
 
 // Grows or frees the item block to hold `count` items.
-void Scaleform_ArrayDataBase_Reserve_TimelineDef_264(Container* self, void* allocator, uint64_t count);
+void Scaleform_ArrayDataBase_Reserve_TimelineDef_264(Scaleform_ArrayDataBase* self, void* allocator, uint64_t count);
 
 // Sets the item count, reallocating the block when the new count leaves too little
 // room (below half the capacity) or does not fit (above the capacity; the block then
 // grows by 25%).
-void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef(Container* self, void* pheapAddr, uint64_t newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef(Scaleform_ArrayDataBase* self, void* pheapAddr, uint64_t newSize)
 {
-    if (newSize < self->size) {
-        if (newSize < (self->capacity >> 1))
+    if (newSize < self->Size) {
+        if (newSize < (self->Policy >> 1))
             Scaleform_ArrayDataBase_Reserve_TimelineDef_264(self, pheapAddr, newSize);
-    } else if (newSize > self->capacity) {
+    } else if (newSize > self->Policy) {
         Scaleform_ArrayDataBase_Reserve_TimelineDef_264(self, pheapAddr, newSize + (newSize >> 2));
     }
-    self->size = newSize;
+    self->Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TimelineDef_Frame_264
 
@@ -4779,23 +4779,23 @@ public:
     void* NamedFrames;                      // 0x28
     int FrameCount;                         // 0x30
     int LoadingFrame;                       // 0x34
-    TimelineDef::Frame* PlaylistData;       // 0x38
-    uint64_t PlaylistSize;                  // 0x40
+    TimelineDef::Frame* Playlist_Data_Data;       // 0x38
+    uint64_t Playlist_Data_Size;                  // 0x40
 };
 
 // src: PC_PDB_2019 0x142317610
 void SpriteDef::SetLoadingPlaylistFrame(const TimelineDef::Frame& frame, LogState* plog)
 {
-    if ((int)PlaylistSize <= LoadingFrame)
+    if ((int)Playlist_Data_Size <= LoadingFrame)
     {
         if (plog && plog->GetLog())
         {
-            uint64_t count = PlaylistSize;
+            uint64_t count = Playlist_Data_Size;
             plog->GetLog()->LogError("Invalid SWF file: failed to load sprite's frame #%d since total frames counter is %d", LoadingFrame + 1, (unsigned int)count);
         }
         return;
     }
-    TimelineDef::Frame& dst = PlaylistData[LoadingFrame];
+    TimelineDef::Frame& dst = Playlist_Data_Data[LoadingFrame];
     dst.pTagPtrList = frame.pTagPtrList;
     dst.TagCount = frame.TagCount;
 }
@@ -5524,43 +5524,43 @@ struct SnapshotElement
 	uint8_t data[0x70];
 };
 
-struct PoolPage
+struct Scaleform_ListAllocBase_PageType
 {
-	SnapshotElement elements[50];  // 0000
-	PoolPage*   next;          // 15E0
+	SnapshotElement Data[50];  // 0000
+	Scaleform_ListAllocBase_PageType*   pNext;          // 15E0
 };
 
-struct PagedPool
+struct Scaleform_ListAllocBase
 {
 	SnapshotElement* Scaleform_ListAllocBase_allocate_GFx();
 
-	PoolPage*    firstPage;          // 00
-	PoolPage*    lastPage;           // 08
-	uint32_t     numElementsInPage;  // 10
+	Scaleform_ListAllocBase_PageType*    FirstPage;          // 00
+	Scaleform_ListAllocBase_PageType*    LastPage;           // 08
+	uint32_t     NumElementsInPage;  // 10
 	uint32_t     pad14;              // 14
-	SnapshotElement* freeList;           // 18
-	MemoryHeap*  heap;               // 20
+	SnapshotElement* FirstEmptySlot;           // 18
+	MemoryHeap*  pHeapOrPtr;               // 20
 };
 
-SnapshotElement* PagedPool::Scaleform_ListAllocBase_allocate_GFx()
+SnapshotElement* Scaleform_ListAllocBase::Scaleform_ListAllocBase_allocate_GFx()
 {
-	SnapshotElement* element = freeList;
+	SnapshotElement* element = FirstEmptySlot;
 	if (element) {
-		freeList = *reinterpret_cast<SnapshotElement**>(element);
+		FirstEmptySlot = *reinterpret_cast<SnapshotElement**>(element);
 		return element;
 	}
-	if (numElementsInPage < 50)
-		return &lastPage->elements[numElementsInPage++];
+	if (NumElementsInPage < 50)
+		return &LastPage->Data[NumElementsInPage++];
 
-	PoolPage* page = static_cast<PoolPage*>(heap->AllocWithInfo(sizeof(PoolPage), 2));
-	page->next = 0;
-	if (lastPage)
-		lastPage->next = page;
+	Scaleform_ListAllocBase_PageType* page = static_cast<Scaleform_ListAllocBase_PageType*>(pHeapOrPtr->AllocWithInfo(sizeof(Scaleform_ListAllocBase_PageType), 2));
+	page->pNext = 0;
+	if (LastPage)
+		LastPage->pNext = page;
 	else
-		firstPage = page;
-	lastPage = page;
-	numElementsInPage = 1;
-	return page->elements;
+		FirstPage = page;
+	LastPage = page;
+	NumElementsInPage = 1;
+	return page->Data;
 }
 }   // namespace ns_Scaleform_ListAllocBase_allocate_GFx
 

@@ -519,13 +519,13 @@ void scePadClose(int count);
 // src: reasoned layout: a count at +0xc
 struct BSPCOrbisGamepadDevice {
     char unk00[0xc];
-    int count;  // 0c
+    int _DeviceID;  // 0c
 };
 
 // src: reasoned; scePadClose with the count when it is positive. Name unknown.
 void BSPCOrbisGamepadDevice_Shutdown(BSPCOrbisGamepadDevice* object)
 {
-    int count = object->count;
+    int count = object->_DeviceID;
     if (count > 0) {
         scePadClose(count);
     }
@@ -571,10 +571,10 @@ struct ColorInput
 
 struct PadColor
 {
-    uint8_t red;
-    uint8_t green;
-    uint8_t blue;
-    uint8_t unknown03;
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
+    uint8_t reserve;
 };
 
 void scePadSetLightBar(int32_t deviceID, PadColor* color);
@@ -587,16 +587,16 @@ public:
     void SetDeviceLight(const ColorInput* color);
 
     uint8_t unknown000[0xC];
-    int32_t deviceID;   // 0C
+    int32_t _DeviceID;   // 0C
 };
 
 void BSPCOrbisGamepadDevice::SetDeviceLight(const ColorInput* aiColorA)
 {
     PadColor lightColor = {};
-    lightColor.red = static_cast<uint8_t>(aiColorA->red);
-    lightColor.green = static_cast<uint8_t>(aiColorA->green);
-    lightColor.blue = static_cast<uint8_t>(aiColorA->blue);
-    scePadSetLightBar(deviceID, &lightColor);
+    lightColor.r = static_cast<uint8_t>(aiColorA->red);
+    lightColor.g = static_cast<uint8_t>(aiColorA->green);
+    lightColor.b = static_cast<uint8_t>(aiColorA->blue);
+    scePadSetLightBar(_DeviceID, &lightColor);
 }
 }   // namespace ns_BSPCOrbisGamepadDevice_SetDeviceLight
 

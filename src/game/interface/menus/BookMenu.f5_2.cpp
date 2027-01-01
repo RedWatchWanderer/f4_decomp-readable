@@ -80,15 +80,15 @@ class NiNode;
 class NiUpdateData {
 public:
     NiUpdateData(float afTime = 0.0f, unsigned int auiFlags = 0)
-        : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0)
+        : fTime(afTime), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0)
     {
     }
 
     float fTime;                    // 0x0
     NiCamera* pCamera;              // 0x8
-    unsigned int uiFlags;           // 0x10
-    unsigned int uiRenderObjects;   // 0x14
-    unsigned int uiFadeNodeDepth;   // 0x18
+    unsigned int Flags;           // 0x10
+    unsigned int RenderObjects;   // 0x14
+    unsigned int FadeNodeDepth;   // 0x18
 };
 
 
@@ -313,15 +313,15 @@ class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 public:
     virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage& arMessage);
 
-    Scaleform::GFx::Value menuObj;     // 0x20
-    Scaleform::GFx::Movie* uiMovie;    // 0x40
+    Scaleform::GFx::Value MenuObj;     // 0x20
+    Scaleform::GFx::Movie* pUIMovie;    // 0x40
     BSFixedString CustomRendererName;  // 0x48
     BSFixedString MenuName;            // 0x50
     unsigned int uiMenuFlags;          // 0x58
-    unsigned int uiAdvanceWithoutRenderCount;   // 0x5c
+    unsigned int AdvanceWithoutRenderCount;   // 0x5c
     bool bPassesTopMenuTest;           // 0x60
     bool bMenuCanBeVisible;            // 0x61
-    bool bHasQuadsForCumulativeMode;   // 0x62
+    bool bHasQuadsForCumstomRenderer;   // 0x62
     bool bHasDoneFirstAdvanceMovie;    // 0x63
     unsigned int eDepthPriority;       // 0x64
     unsigned int eInputContext;        // 0x68
@@ -333,15 +333,15 @@ public:
     BSTArrayHeapAllocator ShaderFXObjectsAllocator;   // 0x70
     BSTArrayBase ShaderFXObjectsBase;                 // 0x80
     BSGFxShaderFXTarget* pFilterHolder;                              // 0x88
-    ButtonHintBar* pShaderFXObject;                            // 0x90
-    void* pMenuSoundHandle;                           // 0x98
+    ButtonHintBar* pButtonHintBar_mc;                            // 0x90
+    void* CachedColorFXInfosA_pBuffer;                           // 0x98
     unsigned long long uiUnkA0;                       // 0xa0
     unsigned long long uiUnkA8;                       // 0xa8
-    unsigned long long uiUnkB0;                       // 0xb0
+    unsigned long long CachedBackgroundFXInfosA_pBuffer;                       // 0xb0
     unsigned long long uiUnkB8;                       // 0xb8
     unsigned long long uiUnkC0;                       // 0xc0
-    unsigned long long uiUnkC8;                       // 0xc8
-    unsigned long long uiUnkD0;                       // 0xd0
+    unsigned long long CachedQuadsLock;                       // 0xc8
+    unsigned long long MenuHUDMode_AlignedBuffer;                       // 0xd0
     unsigned long long uiUnkD8;                       // 0xd8
 };
 
@@ -353,7 +353,7 @@ public:
     bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_float(float afTimeDelta);
 
     BSAnimationGraphManager* spAnimationGraphManager;
-    SimpleAnimationGraphManagerLoadingTask* spAnimationLoadingTask;
+    SimpleAnimationGraphManagerLoadingTask* spLoadingTask;
 };
 
 
@@ -695,7 +695,7 @@ UI_MESSAGE_RESULTS BookMenu::ProcessMessage(UIMessage& arMessage)
         LoadBook();
 
     if (spBookModel && arMessage.eType == kUpdate && !bBookInitialized) {
-        menuObj.SetMember("language", sLanguage.uValue.str);
+        MenuObj.SetMember("language", sLanguage.uValue.str);
         SetButtonVisibility(-1, !BookMenu_bFromInventory, -1);
         SetBookText();
     }

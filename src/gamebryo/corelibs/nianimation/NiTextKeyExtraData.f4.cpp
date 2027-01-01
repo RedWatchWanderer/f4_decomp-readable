@@ -36,7 +36,7 @@ public:
     BSFixedString();
     ~BSFixedString();
 private:
-    const char* data;
+    const char* pData;
 };
 
 class NiTextKey
@@ -48,8 +48,8 @@ public:
     }
 
     void SetText(const BSFixedString& value); // NiTextKey::SetText
-    float time;
-    BSFixedString text;
+    float m_fTime;
+    BSFixedString m_kText;
 };
 
 struct NiRTTI;
@@ -85,8 +85,8 @@ void NiTextKeyExtraData::CopyMembers(NiTextKeyExtraData* pDest, NiCloningProcess
         pDest->m_pKeys = new NiTextKey[m_uiNumKeys];
         for (unsigned int i = 0; i < m_uiNumKeys; ++i)
         {
-            pDest->m_pKeys[i].time = m_pKeys[i].time;
-            pDest->m_pKeys[i].SetText(m_pKeys[i].text);
+            pDest->m_pKeys[i].m_fTime = m_pKeys[i].m_fTime;
+            pDest->m_pKeys[i].SetText(m_pKeys[i].m_kText);
         }
     }
     else
@@ -252,7 +252,7 @@ public:
     uint64_t unk388;
     uint64_t unk390;
 
-    NiBinaryStream* input;  // src: reasoned name
+    NiBinaryStream* m_pkIstr;  // src: reasoned name
 };
 
 // One named time point of an animation.  src: PC_PDB_2019 (class name)
@@ -265,8 +265,8 @@ public:
 
     static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
-    float time;
-    BSFixedString text;
+    float m_fTime;
+    BSFixedString m_kText;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -284,8 +284,8 @@ class NiTextKeyExtraData : public NiExtraData {
 public:
     virtual void LoadBinary(NiStream& stream);
 
-    uint32_t numKeys;  // src: reasoned name
-    NiTextKey* keys;   // src: reasoned name
+    uint32_t m_uiNumKeys;  // src: reasoned name
+    NiTextKey* m_pKeys;   // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x141c469d0
@@ -294,14 +294,14 @@ void NiTextKeyExtraData::LoadBinary(NiStream& stream)
     NiExtraData::LoadBinary(stream);
 
     uint32_t uiCount;
-    stream.input->Read(&uiCount, sizeof(uiCount));
+    stream.m_pkIstr->Read(&uiCount, sizeof(uiCount));
     if (uiCount) {
         NiTextKey* pTextKeys = new NiTextKey[uiCount];
         for (uint32_t i = 0; i < uiCount; ++i) {
             pTextKeys[i].LoadBinary(stream);
         }
-        keys = pTextKeys;
-        numKeys = uiCount;
+        m_pKeys = pTextKeys;
+        m_uiNumKeys = uiCount;
     }
 }
 }   // namespace ns_NiTextKeyExtraData_LoadBinary

@@ -92,9 +92,9 @@ public:
 // sets a script variable on each object it is called with
 struct SetPapyrusVarFunctor
 {
-    VMReference kValue;
-    BSFixedString kVarName;
-    const char* pValueText;
+    VMReference pvm;
+    BSFixedString strVar;
+    const char* pValue;
 };
 
 // vftable of the _Func_impl holding the lambda

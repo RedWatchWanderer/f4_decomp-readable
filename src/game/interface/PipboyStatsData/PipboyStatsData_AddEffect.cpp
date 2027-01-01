@@ -150,9 +150,9 @@ public:
 };
 
 struct Entry {
-    const void *key;
-    PipboyObject *value;
-    Entry *next;
+    const void *Key;
+    PipboyObject *Value;
+    Entry *pNext;
 };
 // Each map passes its kernel as the receiver, followed by the entries and hash.
 struct Kernel;
@@ -176,13 +176,13 @@ struct Kernel {
         Entry *match = 0;
         if (entries) {
             Entry *e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) {
+                    if (e->Key == key) {
                         match = e;
                         break;
                     }
-                    e = e->next;
+                    e = e->pNext;
                 } while (e && e != sentinel);
             }
         }
@@ -249,7 +249,7 @@ void PipboyStatsData::AddEffect(const ActiveEffectPointer &arspEffect) {
     {
         MagicItem *key = peffectSource;
         Entry *found = ActiveEffectsMap.kernel.Find(key);
-        PipboyObject *sourceEntry = found ? found->value : 0;
+        PipboyObject *sourceEntry = found ? found->Value : 0;
         if (sourceEntry) {
             effects = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(sourceEntry, PipboyStatsData_ActiveEffectsArrayKeySC);
         } else {

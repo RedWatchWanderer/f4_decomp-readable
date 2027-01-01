@@ -22,12 +22,12 @@ struct Track { TrackVtable* methods; };
 struct ChildVtable {
     void* base[42]; void (*SetProperty)(Child*,void*); void* update[2]; void (*SetHidden)(Child*,bool);
 };
-struct Appearance { Color color; float alpha;
- void Assign(const Appearance& other) { float opacity=other.alpha; color=other.color; float* pAlpha=&alpha; *pAlpha=opacity; }
- void CopyFrom(const Appearance& other) { float opacity=other.alpha; color=other.color; alpha=opacity; } };
-struct Child { ChildVtable* methods; void* properties[35]; Appearance tint; };
-struct Instance { void* data; void* channel; void* settings[4]; Appearance tint; };
-struct BSProceduralLightningTasklet { virtual ~BSProceduralLightningTasklet(); void Release() { if(!_InterlockedDecrement(&references)) delete this; } void* header[3]; Instance sequence; void* state[11]; unsigned kind; volatile long references; bool ready; };
+struct Appearance { Color m_kCenter; float alpha;
+ void Assign(const Appearance& other) { float opacity=other.alpha; m_kCenter=other.m_kCenter; float* pAlpha=&alpha; *pAlpha=opacity; }
+ void CopyFrom(const Appearance& other) { float opacity=other.alpha; m_kCenter=other.m_kCenter; alpha=opacity; } };
+struct Child { ChildVtable* methods; void* properties[35]; Appearance kModelBound; };
+struct Instance { void* data; void* Resources_Verts; void* settings[4]; Appearance Resources_Bound; };
+struct BSProceduralLightningTasklet { virtual ~BSProceduralLightningTasklet(); void Release() { if(!_InterlockedDecrement(&uiRefCount)) delete this; } void* header[3]; Instance sequence; void* state[11]; unsigned kind; volatile long uiRefCount; bool bComplete; };
 struct Template { void* properties[38]; void* property; void* material; };
 struct Flags { unsigned short bits; bool active() const { return (bits >> 3) & 1; } bool reset() const { return (bits >> 5) & 1; } bool scaled() const { return (bits >> 6) & 1; } bool dirty() const { return (bits >> 7) & 1; } };
 struct BSProceduralLightningController {
@@ -81,7 +81,7 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
         BSProceduralLightningController_UpdateProcessParams(controller,controller->time);
         BSProceduralLightningController_AddTasklet(controller);
     }
-    if(controller->pending && controller->pending->ready) {
+    if(controller->pending && controller->pending->bComplete) {
         BSProceduralLightningTasklet_GetShape(controller->pending,&child);
         BSProceduralGeometry_Lightning_Instance_operator_assign(&controller->sequence,&controller->pending->sequence);
         if(controller->pending) {
@@ -108,8 +108,8 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
                 BSProceduralLightningController_UpdateProcessParams(controller,controller->time);
                 controller->changed=true;
                 BSProceduralGeometry_Lightning_Process(controller->state,&controller->sequence);
-                BSDynamicTriShape_UpdateDynamicPositions(child,controller->sequence.channel,0);
-                child->tint.CopyFrom(controller->sequence.tint);
+                BSDynamicTriShape_UpdateDynamicPositions(child,controller->sequence.Resources_Verts,0);
+                child->kModelBound.CopyFrom(controller->sequence.Resources_Bound);
                 Child* current=child;
                 BSTEventSource_BSProceduralGeomEvent_Notify(controller->children,&current);
             } else if(controller->animated) {
@@ -119,10 +119,10 @@ void BSProceduralLightningController_Update(BSProceduralLightningController* con
                     Child* activeChild=child;
                     controller->ratio=controller->weight/last;
                     controller->changed=false;
-                    controller->sequence.tint.Assign(activeChild->tint);
+                    controller->sequence.Resources_Bound.Assign(activeChild->kModelBound);
                     BSProceduralGeometry_Lightning_Process(controller->state,&controller->sequence);
-                    child->tint.CopyFrom(controller->sequence.tint);
-                    BSDynamicTriShape_UpdateDynamicPositions(child,controller->sequence.channel,0);
+                    child->kModelBound.CopyFrom(controller->sequence.Resources_Bound);
+                    BSDynamicTriShape_UpdateDynamicPositions(child,controller->sequence.Resources_Verts,0);
                 }
             }
         }

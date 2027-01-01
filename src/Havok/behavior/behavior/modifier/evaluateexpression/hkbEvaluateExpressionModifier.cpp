@@ -291,8 +291,8 @@ struct hkbExpressionData
     uint64_t m_expression_m_stringAndFlag;                  // 0x00
     uint64_t unk08;                  // 0x08
     uint8_t m_eventMode_m_storage;                   // 0x10
-    uint8_t m_assignmentType;        // 0x11
-    uint8_t m_falloffType;           // 0x12
+    uint8_t m_raisedEvent;        // 0x11
+    uint8_t m_wasTrueInPreviousFrame;           // 0x12
     uint8_t unk13;                   // 0x13
     uint32_t unk14;                  // 0x14
 };
@@ -302,9 +302,9 @@ struct hkbExpressionDataArray
 {
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
-    hkbExpressionData* m_pData;      // 0x10
-    uint32_t m_uiSize;               // 0x18
-    uint32_t m_uiCapacity;           // 0x1c
+    hkbExpressionData* m_expressionsData_m_data;      // 0x10
+    uint32_t m_expressionsData_m_size;               // 0x18
+    uint32_t m_expressionsData_m_capacityAndFlags;           // 0x1c
 };
 
 // src: PC_PDB_2019 0x141ed0f90 (Havok/Behavior/Behavior/Modifier/EvaluateExpression/hkbEvaluateExpressionModifier.cpp)
@@ -323,19 +323,19 @@ public:
     uint64_t unk40;                  // 0x40
     uint64_t m_nodeInfo;                  // 0x48
     uint64_t unk50;                  // 0x50
-    hkbExpressionDataArray* m_pExpressions;   // 0x58
+    hkbExpressionDataArray* m_expressions;   // 0x58
 };
 
 // Every expression starts out with no assignment type and no falloff type.
 void hkbEvaluateExpressionModifier::activate(hkbContext const& context)
 {
-    if (!m_pExpressions)
+    if (!m_expressions)
         return;
-    const int iCount = m_pExpressions->m_uiSize;
+    const int iCount = m_expressions->m_expressionsData_m_size;
     for (int i = 0; i < iCount; ++i) {
-        hkbExpressionData& expr = m_pExpressions->m_pData[i];
-        expr.m_assignmentType = 0;
-        expr.m_falloffType = 0;
+        hkbExpressionData& expr = m_expressions->m_expressionsData_m_data[i];
+        expr.m_raisedEvent = 0;
+        expr.m_wasTrueInPreviousFrame = 0;
     }
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_activate
@@ -345,18 +345,18 @@ namespace ns_hkbEvaluateExpressionModifier_precompute {
 extern hkContainerTempAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() throw() { return hkContainerTempAllocator_s_alloc; }
 
-class StrBuf;
-extern void hkStringBuf_ctor_hkStringPtr(StrBuf *self, const hkStringPtr &s) throw();
-class StrBuf {
+class hkStringBuf;
+extern void hkStringBuf_ctor_hkStringPtr(hkStringBuf *self, const hkStringPtr &s) throw();
+class hkStringBuf {
 public:
-  StrBuf() throw() {
-    m_data = m_inplace;
+  hkStringBuf() throw() {
+    m_data = m_string_m_storage;
     m_capacityAndFlags = 0x80000080;
     m_size = 1;
-    m_inplace[0] = 0;
+    m_string_m_storage[0] = 0;
   }
-  explicit StrBuf(const hkStringPtr &s) throw() { hkStringBuf_ctor_hkStringPtr(this, s); }
-  ~StrBuf() throw() {
+  explicit hkStringBuf(const hkStringPtr &s) throw() { hkStringBuf_ctor_hkStringPtr(this, s); }
+  ~hkStringBuf() throw() {
     m_size = 0;
     if (m_capacityAndFlags >= 0) {
       getTempAllocator().bufFree(m_data, m_capacityAndFlags & 0x3fffffff);
@@ -368,7 +368,7 @@ public:
   char *m_data;
   int m_size;
   int m_capacityAndFlags;
-  char m_inplace[128];
+  char m_string_m_storage[128];
 };
 
 template <class Ops, class A> class hkCachedHashMap {
@@ -386,11 +386,11 @@ public:
 };
 
 class hkbContext;
-extern bool hkbEvaluateExpressionModifier_parseLHS(StrBuf &expression, StrBuf &errorStr, int &assignmentEventIndex,
+extern bool hkbEvaluateExpressionModifier_parseLHS(hkStringBuf &expression, hkStringBuf &errorStr, int &assignmentEventIndex,
                           int &assignmentVariableIndex, const hkbContext *context,
                           const hkStringMap<int, hkContainerHeapAllocator> *varNameToIdMap) throw();
 extern bool hkbCompiledExpressionSet_addExpression(void *self, const char *expression, void *varNameToIdMap, void *characterPropertyNameToIdMap,
-                          StrBuf &errorStr) throw();
+                          hkStringBuf &errorStr) throw();
 
 class hkbCompiledExpressionSet : public hkReferencedObject {
 public:
@@ -399,7 +399,7 @@ public:
   }
   hkbCompiledExpressionSet() throw();
   bool addExpression(const char *expression, hkStringMap<int, hkContainerHeapAllocator> *varNameToIdMap,
-                     hkStringMap<int, hkContainerHeapAllocator> *characterPropertyNameToIdMap, StrBuf &errorStr) throw() {
+                     hkStringMap<int, hkContainerHeapAllocator> *characterPropertyNameToIdMap, hkStringBuf &errorStr) throw() {
     return hkbCompiledExpressionSet_addExpression(this, expression, varNameToIdMap, characterPropertyNameToIdMap, errorStr);
   }
   char m_pad[0x38 - 0x10];
@@ -464,9 +464,9 @@ void hkbEvaluateExpressionModifier::precompute(const hkbContext &context) throw(
         for (int i = 0; i < numProperties; i++)
           characterPropertyNameToIdMap.insert(stringData->m_characterPropertyNames[i].cString(), i);
       }
-      StrBuf errorStr;
+      hkStringBuf errorStr;
       for (int i = 0; i < m_expressions->m_expressionsData.getSize(); i++) {
-        StrBuf expression(m_expressions->m_expressionsData[i].m_expression);
+        hkStringBuf expression(m_expressions->m_expressionsData[i].m_expression);
         hkbEvaluateExpressionModifier_parseLHS(expression, errorStr, m_expressions->m_expressionsData[i].m_assignmentEventIndex,
                       m_expressions->m_expressionsData[i].m_assignmentVariableIndex, &context, &varNameToIdMap);
         m_compiledExpressionSet->addExpression(expression.cString(), &varNameToIdMap,
@@ -752,17 +752,17 @@ class hkbEvaluateExpressionModifier : public hkbModifier {
 public:
   virtual ~hkbEvaluateExpressionModifier();
   char pad3[0x10];
-  void* m_wasActiveData; // 0x68
-  int m_wasActiveSize;   // 0x70
-  uint32_t m_wasActiveCap; // 0x74
+  void* m_internalExpressionsData_m_data; // 0x68
+  int m_internalExpressionsData_m_size;   // 0x70
+  uint32_t m_internalExpressionsData_m_capacityAndFlags; // 0x74
   hkbEvaluateExpressionModifier(hkFinishLoadedObjectFlag f);
 };
 hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier(hkFinishLoadedObjectFlag f)
   : hkbModifier(f)
 {
-  m_wasActiveData = 0;
-  m_wasActiveSize = 0;
-  m_wasActiveCap = 0x80000000;
+  m_internalExpressionsData_m_data = 0;
+  m_internalExpressionsData_m_size = 0;
+  m_internalExpressionsData_m_capacityAndFlags = 0x80000000;
   if (f.m_finishing) m_flagByte = 0x49;
   m_flags |= 2;
 }
@@ -771,23 +771,23 @@ hkbEvaluateExpressionModifier::hkbEvaluateExpressionModifier(hkFinishLoadedObjec
 namespace ns_hkbEvaluateExpressionModifier_copyResultToVariable_signed_char {
 // src: reasoned hkbEvaluateExpressionModifier::copyResultToVariable<signed char>
 struct Range { signed char min; char pad[3]; signed char max; char pad2[3]; };
-struct VarInfos { char pad[0x50]; Range* data; int size; };
-struct VarValues { char pad[0x10]; int* words; };
+struct hkbBehaviorGraphData { char pad[0x50]; Range* m_variableBounds_m_data; int m_variableBounds_m_size; };
+struct hkbVariableValueSet { char pad[0x10]; int* m_wordVariableValues_m_data; };
 struct hkbBehaviorGraph {
-  char pad0[0xc8]; VarInfos* infos;
-  char pad1[0x110 - 0xd0]; VarValues* values;
+  char pad0[0xc8]; hkbBehaviorGraphData* m_data;
+  char pad1[0x110 - 0xd0]; hkbVariableValueSet* m_variableValueSet;
 };
 void hkbEvaluateExpressionModifier_copyResultToVariable_signed_char(float variableValue, int rootVariableIndex, hkbBehaviorGraph& rootBehavior)
 {
   signed char v = (signed char)(int)variableValue;
-  VarInfos* infos = rootBehavior.infos;
-  if (infos->size) {
-    signed char lo = infos->data[rootVariableIndex].min;
-    signed char hi = infos->data[rootVariableIndex].max;
+  hkbBehaviorGraphData* infos = rootBehavior.m_data;
+  if (infos->m_variableBounds_m_size) {
+    signed char lo = infos->m_variableBounds_m_data[rootVariableIndex].min;
+    signed char hi = infos->m_variableBounds_m_data[rootVariableIndex].max;
     if (v < lo) v = lo;
     else if (v > hi) v = hi;
   }
-  rootBehavior.values->words[rootVariableIndex] = v;
+  rootBehavior.m_variableValueSet->m_wordVariableValues_m_data[rootVariableIndex] = v;
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_copyResultToVariable_signed_char
 
@@ -795,23 +795,23 @@ void hkbEvaluateExpressionModifier_copyResultToVariable_signed_char(float variab
 namespace ns_hkbEvaluateExpressionModifier_copyResultToVariable_short {
 // src: reasoned hkbEvaluateExpressionModifier::copyResultToVariable<short>
 struct Range { short min; short pad; short max; short pad2; };
-struct VarInfos { char pad[0x50]; Range* data; int size; };
-struct VarValues { char pad[0x10]; int* words; };
+struct hkbBehaviorGraphData { char pad[0x50]; Range* m_variableBounds_m_data; int m_variableBounds_m_size; };
+struct hkbVariableValueSet { char pad[0x10]; int* m_wordVariableValues_m_data; };
 struct hkbBehaviorGraph {
-  char pad0[0xc8]; VarInfos* infos;
-  char pad1[0x110 - 0xd0]; VarValues* values;
+  char pad0[0xc8]; hkbBehaviorGraphData* m_data;
+  char pad1[0x110 - 0xd0]; hkbVariableValueSet* m_variableValueSet;
 };
 void hkbEvaluateExpressionModifier_copyResultToVariable_short(float variableValue, int rootVariableIndex, hkbBehaviorGraph& rootBehavior)
 {
   short v = (short)(int)variableValue;
-  VarInfos* infos = rootBehavior.infos;
-  if (infos->size) {
-    short lo = infos->data[rootVariableIndex].min;
-    short hi = infos->data[rootVariableIndex].max;
+  hkbBehaviorGraphData* infos = rootBehavior.m_data;
+  if (infos->m_variableBounds_m_size) {
+    short lo = infos->m_variableBounds_m_data[rootVariableIndex].min;
+    short hi = infos->m_variableBounds_m_data[rootVariableIndex].max;
     if (v < lo) v = lo;
     else if (v > hi) v = hi;
   }
-  rootBehavior.values->words[rootVariableIndex] = v;
+  rootBehavior.m_variableValueSet->m_wordVariableValues_m_data[rootVariableIndex] = v;
 }
 }   // namespace ns_hkbEvaluateExpressionModifier_copyResultToVariable_short
 
@@ -833,11 +833,11 @@ struct hkbExpressionData
 struct Object2
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
-    int mc; // +0xc
-    unsigned char m10; // +0x10
-    unsigned char m11; // +0x11
-    unsigned char m12; // +0x12
+    int m_assignmentVariableIndex; // +0x8
+    int m_assignmentEventIndex; // +0xc
+    unsigned char m_eventMode; // +0x10
+    unsigned char m_raisedEvent; // +0x11
+    unsigned char m_wasTrueInPreviousFrame; // +0x12
 };
 
 void hkStringPtr_ctor_2(void*, void*);
@@ -845,11 +845,11 @@ void hkStringPtr_ctor_2(void*, void*);
 void* hkbExpressionData_ctor_hkbEvaluateExpressionModifier(Object2* apArg1, hkbExpressionData* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
-    apArg1->m8 = apArg2->m_assignmentVariableIndex;
-    apArg1->mc = apArg2->m_assignmentEventIndex;
-    apArg1->m10 = apArg2->m_eventMode_m_storage;
-    apArg1->m11 = apArg2->m_raisedEvent_m_bool;
-    apArg1->m12 = apArg2->m_wasTrueInPreviousFrame_m_bool;
+    apArg1->m_assignmentVariableIndex = apArg2->m_assignmentVariableIndex;
+    apArg1->m_assignmentEventIndex = apArg2->m_assignmentEventIndex;
+    apArg1->m_eventMode = apArg2->m_eventMode_m_storage;
+    apArg1->m_raisedEvent = apArg2->m_raisedEvent_m_bool;
+    apArg1->m_wasTrueInPreviousFrame = apArg2->m_wasTrueInPreviousFrame_m_bool;
     return apArg1;
 }
 }   // namespace ns_hkbExpressionData_ctor_hkbEvaluateExpressionModifier
@@ -1012,38 +1012,38 @@ void hkbEvaluateExpressionModifier_operator_delete(GameObject* object, uint64_t 
 // @f4 0x141ed2530
 namespace ns_hkbExpressionData_operator_assign {
 struct Object;
-struct Object2;
+struct hkbExpressionData;
 
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
-    int mc; // +0xc
-    unsigned char m10; // +0x10
-    unsigned char m11; // +0x11
-    unsigned char m12; // +0x12
+    int m_assignmentVariableIndex; // +0x8
+    int m_assignmentEventIndex; // +0xc
+    unsigned char m_eventMode; // +0x10
+    unsigned char m_raisedEvent; // +0x11
+    unsigned char m_wasTrueInPreviousFrame; // +0x12
 };
 
-struct Object2
+struct hkbExpressionData
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
-    int mc; // +0xc
-    unsigned char m10; // +0x10
-    unsigned char m11; // +0x11
-    unsigned char m12; // +0x12
+    int m_assignmentVariableIndex; // +0x8
+    int m_assignmentEventIndex; // +0xc
+    unsigned char m_eventMode; // +0x10
+    unsigned char m_raisedEvent; // +0x11
+    unsigned char m_wasTrueInPreviousFrame; // +0x12
 };
 
 void hkStringPtr_operator_assign(void*, void*);
 
-void* hkbExpressionData_operator_assign(Object2* apArg1, Object* apArg2)
+void* hkbExpressionData_operator_assign(hkbExpressionData* apArg1, Object* apArg2)
 {
     hkStringPtr_operator_assign(apArg1, apArg2);
-    apArg1->m8 = apArg2->m8;
-    apArg1->mc = apArg2->mc;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m11 = apArg2->m11;
-    apArg1->m12 = apArg2->m12;
+    apArg1->m_assignmentVariableIndex = apArg2->m_assignmentVariableIndex;
+    apArg1->m_assignmentEventIndex = apArg2->m_assignmentEventIndex;
+    apArg1->m_eventMode = apArg2->m_eventMode;
+    apArg1->m_raisedEvent = apArg2->m_raisedEvent;
+    apArg1->m_wasTrueInPreviousFrame = apArg2->m_wasTrueInPreviousFrame;
     return apArg1;
 }
 }   // namespace ns_hkbExpressionData_operator_assign
@@ -1079,24 +1079,24 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ed2640  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve {
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve(hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1106,7 +1106,7 @@ LocalHashSlot* hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1117,18 +1117,18 @@ namespace ns_hkArrayBase_hkbExpressionData_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArrayBase_hkbExpressionData
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hkbExpressionData_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkbExpressionData_reserve(hkArrayBase_hkbExpressionData* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;

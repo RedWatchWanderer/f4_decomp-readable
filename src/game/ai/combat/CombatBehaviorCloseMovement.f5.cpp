@@ -91,15 +91,15 @@ struct ActorSource {
     handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits;
   }
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held.ptr;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -181,17 +181,17 @@ class CombatTargetLocation {
 public:
   virtual ~CombatTargetLocation();
   virtual void DeleteThis();
-  long refCount;
-  void AddRef() { _InterlockedIncrement(&refCount); }
+  long m_uiRefCount;
+  void AddRef() { _InterlockedIncrement(&m_uiRefCount); }
   void Release() {
-    if (!_InterlockedDecrement(&refCount))
+    if (!_InterlockedDecrement(&m_uiRefCount))
       DeleteThis();
   }
 };
 class CombatTrackTargetAimController;
 class CombatBehaviorContextCloseMovement {
 public:
-  CombatTrackTargetAimController* state;
+  CombatTrackTargetAimController* spAimController;
   CombatTargetLocation *spTargetLocation;
   void SetLocation(CombatTargetLocation *value) {
     CombatTargetLocation *old = spTargetLocation;
@@ -205,7 +205,7 @@ public:
   }
 };
 struct CombatTargetLocationAngle {
-  float angle, width, start, end;
+  float fAngle, fWidth, fStart, fEnd;
 };
 extern CombatTargetMap *BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
 extern float DEG_60_CombatBehaviorCloseMovement, fCombatCircleViewConeAngle_uValue_str, DEG_1_CombatBehaviorCloseMovement, fCombatCircleMinMovementDistance_uValue_str,
@@ -235,17 +235,17 @@ public:
 // src: PC_PDB_2019 0x1410f9cc0
 void CombatBehaviorCircle::Enter() {
   CombatController *c = CurrentController();
-  ActorRef spattacker(ActorSource(c->spCachedAttacker, ActorHandle(c->hAttacker)));
+  CombatHandlePtr_Actor spattacker(ActorSource(c->spCachedAttacker, ActorHandle(c->hAttacker)));
   c = CurrentController();
-  ActorRef sptarget(ActorSource(c->spCachedTarget, ActorHandle(c->hTarget)));
-  Actor *attacker = spattacker.actor;
-  Actor *target = sptarget.actor;
+  CombatHandlePtr_Actor sptarget(ActorSource(c->spCachedTarget, ActorHandle(c->hTarget)));
+  Actor *attacker = spattacker.pObject;
+  Actor *target = sptarget.pObject;
   const NiPoint3 &targetLoc = target->data.Location;
   if (!Actor_IsMovementAnimationDriven(attacker) &&
       Actor_IsPointInAimCone(attacker, targetLoc, DEG_60_CombatBehaviorCloseMovement)) {
     c = CurrentController();
     if (c->pCombatState->bTargetKnown) {
-      NiPoint3 vec = spattacker.actor->data.Location - target->data.Location;
+      NiPoint3 vec = spattacker.pObject->data.Location - target->data.Location;
       const float squared = vec.x * vec.x + vec.y * vec.y + vec.z * vec.z;
       const float foptimalDistance = CurrentController()->pCombatInventory->fOptimalMinRange;
       if (squared < foptimalDistance * foptimalDistance)
@@ -274,17 +274,17 @@ void CombatBehaviorCircle::Enter() {
         float distance = newLocationOffset.Length();
         float width = CombatTargetLocationSearch_CalculateActorWidth(CombatTargetLocationSearch_CalculateActorSize(attacker), distance);
         CombatTargetLocationAngle arc;
-        arc.angle = WrapAngle(heading);
-        arc.width = width;
-        arc.start = WrapAngle(arc.angle - 0.5f * width);
-        arc.end = WrapAngle(arc.angle + 0.5f * width);
+        arc.fAngle = WrapAngle(heading);
+        arc.fWidth = width;
+        arc.fStart = WrapAngle(arc.fAngle - 0.5f * width);
+        arc.fEnd = WrapAngle(arc.fAngle + 0.5f * width);
         CombatTargetLocation *reservation = CombatTargetMap_ReserveTarget_uint(
-            BSTSingletonSDMBase_pinstanceS_CombatTargetMap, sptarget.actor->GetFormID(),
+            BSTSingletonSDMBase_pinstanceS_CombatTargetMap, sptarget.pObject->GetFormID(),
             ActorHandle(CurrentController()->hAttacker), arc, newLocationOffset);
         if (reservation) {
           reservation->AddRef();
           NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath,
-                        CombatPathUtilities_CreateStraightPath(spattacker.actor, newLocation, -1.0f, 2));
+                        CombatPathUtilities_CreateStraightPath(spattacker.pObject, newLocation, -1.0f, 2));
           spPath.ptr->Start();
           CombatBehaviorContextChild_GetContext_CombatBehaviorContextCloseMovement(this)->SetLocation(reservation);
           CheckPathTimer.fStartTime = AITimer_fTimer;
@@ -376,15 +376,15 @@ struct ActorSource {
     handle.iBits = (ptr ? BSUntypedPointerHandle_21_5_hNull : h).iBits;
   }
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.iBits) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, held);
-      actor = held.ptr;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -392,12 +392,12 @@ struct ActorRef {
 class CombatInventory {
 public:
   char inventoryState[0x1b4];
-  float reach;
+  float fOptimalMinRange;
 };
 class CombatState {
 public:
   char trackingState[0x22];
-  bool melee;
+  bool bTargetKnown;
 };
 template <class T> class CombatFlagsT;
 class CombatController {
@@ -413,7 +413,7 @@ public:
 };
 class CombatRange {
 public:
-  float min, max;
+  float fMinRange, fMaxRange;
 };
 
 class CombatBehaviorController {
@@ -490,25 +490,25 @@ extern NiPointer<CombatPath> &NiPointer_CombatPath_operator_assign_CombatBehavio
 // src: PC_PDB_2019 0x1410fa710
 void CombatBehaviorBackoff::Enter() {
   CombatController *controller = CurrentController();
-  ActorRef spattacker(
+  CombatHandlePtr_Actor spattacker(
       ActorSource(controller->spCachedAttacker, controller->hAttacker));
   controller = CurrentController();
-  ActorRef sptarget(
+  CombatHandlePtr_Actor sptarget(
       ActorSource(controller->spCachedTarget, controller->hTarget));
-  Actor *attacker = spattacker.actor;
-  Actor *target = sptarget.actor;
+  Actor *attacker = spattacker.pObject;
+  Actor *target = sptarget.pObject;
   const NiPoint3 &targetPos = target->data.Location;
 
   if (!CombatUtilities::IsActorMovingAway(target, attacker) &&
       !Actor_IsMovementAnimationDriven(attacker) &&
       Actor_IsPointInAimCone(attacker, targetPos, DEG_60_CombatBehaviorCloseMovement) &&
-      CurrentController()->pCombatState->melee) {
-    float reach = CurrentController()->pCombatInventory->reach;
+      CurrentController()->pCombatState->bTargetKnown) {
+    float reach = CurrentController()->pCombatInventory->fOptimalMinRange;
     CombatRange advanceRanges = {0, 0};
     CombatAIFormulas::CalcAdvanceRanges(attacker, target, advanceRanges);
     NiPoint3 pos = attacker->data.Location;
     NiPoint3 vec = pos - targetPos;
-    reach += advanceRanges.min;
+    reach += advanceRanges.fMinRange;
     float threshold = fCombatBackoffMinDistanceMult_uValue_str * reach;
     if (vec.x * vec.x + vec.y * vec.y + vec.z * vec.z < threshold * threshold) {
       reach -= vec.UnitizeGetLength();

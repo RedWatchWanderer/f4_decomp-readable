@@ -46,30 +46,30 @@ public:
     virtual void Unk04();
     virtual ResultFlag Accept(RefObject* buffer);  // +0x28
     uint64_t unk08;
-    uint64_t m_name_m_stringAndFlag;
-    int32_t type;    // +0x18
-    int32_t index;   // +0x1c
+    uint64_t m_name;
+    int32_t m_type;    // +0x18
+    int32_t m_subType;   // +0x1c
 };
 
-struct BufferDefList {
+struct hclClothData {
     uint8_t unk00[0x28];
-    BufferDef** defs;  // +0x28
-    int32_t count;     // +0x30
+    BufferDef** m_bufferDefinitions_m_data;  // +0x28
+    int32_t m_bufferDefinitions_m_size;     // +0x30
 };
 
-struct SourceArray {
-    void** items;
-    int32_t size;
-    int32_t capacityAndFlags;
-    void* operator[](int i) const { return items[i]; }
+struct hkArray_hclSimClothInstance_ptr {
+    void** m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+    void* operator[](int i) const { return m_data[i]; }
 };
 
-struct ClothData {
+struct hclClothInstance {
     uint64_t unk00;
     uint64_t unk08;
-    BufferDefList* setup;  // +0x10
+    hclClothData* m_clothData;  // +0x10
     uint64_t unk18;
-    SourceArray sources;   // +0x20
+    hkArray_hclSimClothInstance_ptr m_simClothInstances;   // +0x20
 };
 
 class hkMemoryAllocator {
@@ -99,7 +99,7 @@ public:
     virtual void Missing(int i);                                 // +0x58
 
     uint64_t unk08;
-    ClothData** m_input;   // +0x10
+    hclClothInstance** m_input;   // +0x10
     int32_t* m_output;    // +0x18
 public:
     void instantiateBuffers();
@@ -142,15 +142,15 @@ static inline void* AllocBlock(int size)
 void hclInstantiationUtil::instantiateBuffers()
 {
     Begin();
-    ClothData* data = *m_input;
-    BufferDefList* setup = data->setup;
+    hclClothInstance* data = *m_input;
+    hclClothData* setup = data->m_clothData;
     *m_output = 0;
-    for (int i = 0; i < setup->count; ++i) {
-        BufferDef* def = setup->defs[i];
+    for (int i = 0; i < setup->m_bufferDefinitions_m_size; ++i) {
+        BufferDef* def = setup->m_bufferDefinitions_m_data[i];
         RefObject* buffer;
-        switch (def->type) {
+        switch (def->m_type) {
         case 1:
-            buffer = hclSimClothInstance_createCurrentPositionsPlug(data->sources[def->index]);
+            buffer = hclSimClothInstance_createCurrentPositionsPlug(data->m_simClothInstances[def->m_subType]);
             if (def->Accept(buffer).value) {
                 hclInstantiationUtil_addCurrentPositionsBuffer(this, i, buffer);
             } else {
@@ -159,7 +159,7 @@ void hclInstantiationUtil::instantiateBuffers()
             }
             break;
         case 2:
-            buffer = hclSimClothInstance_createPreviousPositionsPlug(data->sources[def->index]);
+            buffer = hclSimClothInstance_createPreviousPositionsPlug(data->m_simClothInstances[def->m_subType]);
             if (def->Accept(buffer).value) {
                 hclInstantiationUtil_addCurrentPositionsBuffer(this, i, buffer);
             } else {
@@ -261,7 +261,7 @@ struct hclClothInstance
 
 struct hclInstantiationInput
 {
-    hclClothInstance* target;
+    hclClothInstance* m_clothInstance;
 };
 
 struct hclInstantiationUtil
@@ -274,7 +274,7 @@ struct hclInstantiationUtil
 
 void hclInstantiationUtil::hclInstantiationUtil_addDisplayBuffer(unsigned int bufferIndex, hkReferencedObject* displayBuffer)
 {
-    m_input->target->hclClothInstance_setBuffer(bufferIndex, displayBuffer);
+    m_input->m_clothInstance->hclClothInstance_setBuffer(bufferIndex, displayBuffer);
     displayBuffer->removeReference();
 }
 }   // namespace ns_hclInstantiationUtil_addDisplayBuffer
@@ -298,7 +298,7 @@ struct hclClothInstance
 
 struct hclInstantiationInput
 {
-    hclClothInstance* target;
+    hclClothInstance* m_clothInstance;
 };
 
 struct hclInstantiationUtil
@@ -311,7 +311,7 @@ struct hclInstantiationUtil
 
 void hclInstantiationUtil::hclInstantiationUtil_addStaticBuffer(unsigned int bufferIndex, hkReferencedObject* staticBuffer)
 {
-    m_input->target->hclClothInstance_setBuffer(bufferIndex, staticBuffer);
+    m_input->m_clothInstance->hclClothInstance_setBuffer(bufferIndex, staticBuffer);
     staticBuffer->removeReference();
 }
 }   // namespace ns_hclInstantiationUtil_addStaticBuffer
@@ -663,7 +663,7 @@ public:
 class hclClothInstance;
 struct hclInstantiationInput
 {
-    hclClothInstance* data;
+    hclClothInstance* m_clothInstance;
 };
 
 struct hclInstantiationUtil
@@ -679,7 +679,7 @@ void hclClothInstance_setBuffer(void* data);
 // Notifies the context, then drops one reference from an owned object, destroying it on the last one.
 void hclInstantiationUtil::hclInstantiationUtil_addScratchBuffer(void* bufferIndex, hclBuffer* scratchBuffer)
 {
-    hclClothInstance_setBuffer(m_input->data);
+    hclClothInstance_setBuffer(m_input->m_clothInstance);
     if (scratchBuffer->ownerCount != 0)
     {
         long oldCounts;
@@ -723,7 +723,7 @@ struct hclClothInstance
 
 struct hclInstantiationInput
 {
-    hclClothInstance* m_instance;
+    hclClothInstance* m_clothInstance;
 };
 
 struct hclInstantiationOutput;
@@ -740,7 +740,7 @@ protected:
 // src: PC_PDB_2019 0x141e19750
 void hclInstantiationUtil::addCurrentPositionsBuffer(unsigned int bufferIndex, hclBuffer* positionsBuffer)
 {
-    hclClothInstance* instance = m_input->m_instance;
+    hclClothInstance* instance = m_input->m_clothInstance;
     positionsBuffer->m_worldFromMesh.setIdentity();
     positionsBuffer->m_meshFromWorld.setIdentity();
     instance->setBuffer(bufferIndex, positionsBuffer);
@@ -807,7 +807,7 @@ struct hclClothInstance
 
 struct hclInstantiationInput
 {
-    hclClothInstance* target;
+    hclClothInstance* m_clothInstance;
 };
 
 struct hclInstantiationUtil
@@ -820,7 +820,7 @@ struct hclInstantiationUtil
 
 void hclInstantiationUtil::hclInstantiationUtil_addShadowBuffer(unsigned int bufferIndex, hkReferencedObject* shadowBuffer)
 {
-    m_input->target->hclClothInstance_setBuffer(bufferIndex, shadowBuffer);
+    m_input->m_clothInstance->hclClothInstance_setBuffer(bufferIndex, shadowBuffer);
     shadowBuffer->removeReference();
 }
 }   // namespace ns_hclInstantiationUtil_addShadowBuffer
@@ -844,7 +844,7 @@ struct hclClothInstance
 
 struct hclInstantiationInput
 {
-    hclClothInstance* target;
+    hclClothInstance* m_clothInstance;
 };
 
 struct hclInstantiationUtil
@@ -857,7 +857,7 @@ struct hclInstantiationUtil
 
 void hclInstantiationUtil::hclInstantiationUtil_addStaticShadowBuffer(unsigned int bufferIndex, hkReferencedObject* staticShadowBuffer)
 {
-    m_input->target->hclClothInstance_setBuffer(bufferIndex, staticShadowBuffer);
+    m_input->m_clothInstance->hclClothInstance_setBuffer(bufferIndex, staticShadowBuffer);
     staticShadowBuffer->removeReference();
 }
 }   // namespace ns_hclInstantiationUtil_addStaticShadowBuffer

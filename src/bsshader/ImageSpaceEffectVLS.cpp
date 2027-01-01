@@ -18,10 +18,10 @@ extern uint8_t ImageSpaceEffectVLSLight_vftable[];                  // ??_7Image
 struct ImageSpaceEffectVLSLight
 {
     uint64_t         vptr;    // 0x00
-    volatile uint8_t f08;     // 0x08
+    volatile uint8_t bIsActive;     // 0x08
     char             pad[0x37]; // 0x09 .. 0x3f
     char             array[0x70]; // 0x40 .. 0xaf
-    volatile uint64_t fB0;    // 0xb0
+    volatile uint64_t spNoiseLUT;    // 0xb0
     uint64_t pLight;    // 0xb8
 };
 
@@ -31,10 +31,10 @@ ImageSpaceEffectVLSLight* ImageSpaceEffectVLSLight_ctor(ImageSpaceEffectVLSLight
     ImageSpaceEffect_ctor(self);
     self->vptr = (uint64_t)ImageSpaceEffectVLSLight_vftable;
     uint64_t z = 0;
-    self->fB0 = z;
+    self->spNoiseLUT = z;
     *tail = z;
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(self->array, 10);
-    self->f08 = 1;
+    self->bIsActive = 1;
     return self;
 }
 }   // namespace ns_ImageSpaceEffectVLSLight_ctor
@@ -129,19 +129,19 @@ struct ShaderBank {
     char precedingShaders[0x538];
     ShaderInterface *first,*second,*other,*finalShader;
 };
-struct ImageSpaceManager { char renderState[0x18]; ShaderBank* shaders; };
+struct ImageSpaceManager { char renderState[0x18]; ShaderBank* pEffectList_m_pBase; };
 struct ImageSpaceEffectVLSLight {
     char effectState[0x30];
-    LightPass** passes;
-    unsigned short capacity, size, used;
+    LightPass** pEffectParamList_m_pBase;
+    unsigned short pEffectParamList_m_usMaxSize, pEffectParamList_m_usSize, pEffectParamList_m_usESize;
     void setAt(unsigned short index,LightPass* pass) {
-        if(index>=size) {
-            size=index+1;
-            if(pass) ++used;
+        if(index>=pEffectParamList_m_usSize) {
+            pEffectParamList_m_usSize=index+1;
+            if(pass) ++pEffectParamList_m_usESize;
         } else if(pass) {
-            if(!passes[index]) ++used;
-        } else if(passes[index]) --used;
-        passes[index]=pass;
+            if(!pEffectParamList_m_pBase[index]) ++pEffectParamList_m_usESize;
+        } else if(pEffectParamList_m_pBase[index]) --pEffectParamList_m_usESize;
+        pEffectParamList_m_pBase[index]=pass;
     }
 };
 extern void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectVLSLight*,unsigned);
@@ -151,21 +151,21 @@ extern void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectVLSLight*,unsigned,
 void ImageSpaceEffectVLSLight_Setup(ImageSpaceEffectVLSLight* effect,ImageSpaceManager* apManager) {
     ImageSpaceEffect_SetEffectCount(effect,9);
     LightPass* pparam=createLightPass();
-    LightShader* pshader=static_cast<LightShader*>(apManager->shaders->first);
+    LightShader* pshader=static_cast<LightShader*>(apManager->pEffectList_m_pBase->first);
     ImageSpaceShaderParam_ResizeConstantGroup(pparam,pshader->stages-1,pshader->textures);
     ImageSpaceEffect_SetEffect(effect,7,pshader,pparam,0);
     effect->setAt(7,pparam);
     ImageSpaceEffect_SetEffectInputs(effect,7,0,BSGraphics::TEXTURE_FILTER_MODE_BILERP);
 
     pparam=createLightPass();
-    pshader=static_cast<LightShader*>(apManager->shaders->second);
+    pshader=static_cast<LightShader*>(apManager->pEffectList_m_pBase->second);
     ImageSpaceShaderParam_ResizeConstantGroup(pparam,pshader->stages-1,pshader->textures);
     ImageSpaceEffect_SetEffect(effect,8,pshader,pparam,0);
     effect->setAt(8,pparam);
     ImageSpaceEffect_SetEffectInputs(effect,8,0,BSGraphics::TEXTURE_FILTER_MODE_BILERP);
 
     pparam=createLightPass();
-    pshader=static_cast<LightShader*>(apManager->shaders->finalShader);
+    pshader=static_cast<LightShader*>(apManager->pEffectList_m_pBase->finalShader);
     ImageSpaceShaderParam_ResizeConstantGroup(pparam,pshader->stages-1,pshader->textures);
     ImageSpaceEffect_SetEffect(effect,0,pshader,pparam,0);
     effect->setAt(0,pparam);
@@ -175,23 +175,23 @@ void ImageSpaceEffectVLSLight_Setup(ImageSpaceEffectVLSLight* effect,ImageSpaceM
 
 // @f4 0x1428d8190  bsshader/ImageSpaceEffectVLS.cpp:68
 struct LightTriple {
-    float x, y, z;
+    float r, g, z;
     void scale(float factor) {
-        x *= factor;
-        y *= factor;
+        r *= factor;
+        g *= factor;
         z *= factor;
     }
     LightTriple linear() const {
         LightTriple result;
-        result.x = powf(x, 2.2f);
-        result.y = powf(y, 2.2f);
+        result.r = powf(r, 2.2f);
+        result.g = powf(g, 2.2f);
         result.z = powf(z, 2.2f);
         return result;
     }
 };
 struct ShaderVector {
     float x, y, z, w;
-    void set(const LightTriple &v, float a) { set(v.x, v.y, v.z, a); }
+    void set(const LightTriple &v, float a) { set(v.r, v.g, v.z, a); }
     void set(const float *v) { set(v[0], v[1], v[2], v[3]); }
     void set(float a, float b, float c, float d) {
         x = a;
@@ -252,16 +252,16 @@ struct __declspec(align(16)) StoredMatrix {
 };
 struct LightShape {
     char header[0x30];
-    ShaderMatrix projection;
+    ShaderMatrix m_kLocal;
     LightTriple direction;
     float directionW;
     LightTriple coefficients;
     float coefficientW;
     char settings[0x12c - 0x90];
-    LightTriple color;
-    float radius;
+    LightTriple m_kDiff;
+    float m_kSpec_r;
     float attenuation[2];
-    float intensity;
+    float m_fDimmer;
 };
 
 struct LightVolume;
@@ -276,11 +276,11 @@ struct LightVolume {
     __m128 position;
     float settings[2];
     char geometry[0x10];
-    LightShape *shape;
+    LightShape *spLight;
     char lightData[0x1d8 - 0xc0];
-    float alpha;
+    float fVolumetricLightIntensity;
     char falloff[0x200 - 0x1dc];
-    float rangeEnd, rangeStart;
+    float fNearClip, fFarClip;
 };
 
 struct ColorChannels {
@@ -307,12 +307,12 @@ extern ScatterRenderContext *BSGraphics_pDefaultContext;
 struct ScatterPlane;
 extern void NiPlane_ctor(ScatterPlane *);
 struct ScatterPlane {
-    float x, y, z, distance;
+    float x, y, z, m_fConstant;
     ScatterPlane() { NiPlane_ctor(this); }
 };
 struct ClipVolume {
-    ScatterPlane planes[6];
-    unsigned active, mask;
+    ScatterPlane m_akCullingPlanes[6];
+    unsigned m_uiActivePlanes, m_uiBasePlaneStates;
 };
 extern void BSShadowLight_QClipPlanes(LightVolume *, unsigned, ClipVolume *);
 
@@ -324,15 +324,15 @@ extern float vlsshadowpower;
 
 struct LightParameters {
     char header[0xc0];
-    ShaderVector relative, positionType, reserved, coefficients, samplingMode, direction, range;
-    ShaderVector projected[4], sampling, transform[4], color;
+    ShaderVector LightCenter, LightPosition, reserved, LightRightDir, LightSpecularScale, LightSpotDir, VLSNumSamplesZFarZNearZScale;
+    ShaderVector projected[4], VLSAttenuationScale, transform[4], LightColor;
 };
 
 void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, LightVolume *light) {
     StoredMatrix storage;
     light->methods->getTransform(light, 0, &storage);
     StoredMatrix projected;
-    projected.store(light->shape->projection);
+    projected.store(light->spLight->m_kLocal);
     CameraPosition position;
     position.simd = light->position;
     ShaderMatrix view = drawState().view.transpose();
@@ -349,19 +349,19 @@ void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, LightVolume *
     const float x = position.simd.m128_f32[0] - eye.x;
     const float y = position.simd.m128_f32[1] - eye.y;
     const float z = position.simd.m128_f32[2] - eye.z;
-    out->relative.set(x, y, z, 0.0f);
-    out->relative.w = light->shape->radius;
-    out->positionType.set(x, y, z, 0.0f);
-    out->positionType.w = 2.0f;
-    const LightShape *shape = light->shape;
-    ShaderVector coefficients = {shape->coefficients.x, shape->coefficients.y, shape->coefficients.z,
+    out->LightCenter.set(x, y, z, 0.0f);
+    out->LightCenter.w = light->spLight->m_kSpec_r;
+    out->LightPosition.set(x, y, z, 0.0f);
+    out->LightPosition.w = 2.0f;
+    const LightShape *shape = light->spLight;
+    ShaderVector coefficients = {shape->coefficients.r, shape->coefficients.g, shape->coefficients.z,
                                  light->settings[1]};
-    out->coefficients = coefficients;
-    shape = light->shape;
-    ShaderVector direction = {shape->direction.x, shape->direction.y, shape->direction.z, 0.0f};
-    out->direction = direction;
-    out->direction.w = 1.0f;
-    out->samplingMode.set(1.0f, 1.0f, 0.0f, 2.0f);
+    out->LightRightDir = coefficients;
+    shape = light->spLight;
+    ShaderVector direction = {shape->direction.r, shape->direction.g, shape->direction.z, 0.0f};
+    out->LightSpotDir = direction;
+    out->LightSpotDir.w = 1.0f;
+    out->LightSpecularScale.set(1.0f, 1.0f, 0.0f, 2.0f);
     out->projected[0].set(projected.cells[0]);
     out->projected[1].set(projected.cells[1]);
     out->projected[2].set(projected.cells[2]);
@@ -372,28 +372,28 @@ void ImageSpaceEffectVLSLight_SetShadowLight(LightParameters *out, LightVolume *
     out->transform[2].set(transposed.rows[2].m128_f32);
     out->transform[3].set(transposed.rows[3].m128_f32);
     ClipVolume clip;
-    clip.active = 63;
-    clip.mask = 63;
+    clip.m_uiActivePlanes = 63;
+    clip.m_uiBasePlaneStates = 63;
     BSShadowLight_QClipPlanes(light, 0, &clip);
-    const float nearPlane = light->rangeStart;
-    const float farPlane = light->rangeEnd;
-    out->range.x = 32.0f;
-    out->range.w = 1250000.0f;
-    out->range.y = nearPlane;
+    const float nearPlane = light->fFarClip;
+    const float farPlane = light->fNearClip;
+    out->VLSNumSamplesZFarZNearZScale.x = 32.0f;
+    out->VLSNumSamplesZFarZNearZScale.w = 1250000.0f;
+    out->VLSNumSamplesZFarZNearZScale.y = nearPlane;
     const float density = vlsshadowpower;
-    out->range.z = farPlane;
-    out->sampling.x = 0.01f;
-    out->sampling.y = density;
-    out->sampling.z = 0.0f;
-    out->sampling.w = 0.0f;
-    shape = light->shape;
-    const float intensity = shape->intensity;
-    const LightTriple &source = shape->color;
+    out->VLSNumSamplesZFarZNearZScale.z = farPlane;
+    out->VLSAttenuationScale.x = 0.01f;
+    out->VLSAttenuationScale.y = density;
+    out->VLSAttenuationScale.z = 0.0f;
+    out->VLSAttenuationScale.w = 0.0f;
+    shape = light->spLight;
+    const float intensity = shape->m_fDimmer;
+    const LightTriple &source = shape->m_kDiff;
     ColorChannels &converted = position.channels;
     converted.rgb = source.linear();
     converted.rgb.scale(intensity);
-    out->color.set(converted.rgb, converted.alpha);
-    out->transform[3].set(converted.rgb, light->alpha);
+    out->LightColor.set(converted.rgb, converted.alpha);
+    out->transform[3].set(converted.rgb, light->fVolumetricLightIntensity);
 }
 
 // @f4 0x1428d8870  bsshader/ImageSpaceEffectVLS.cpp:56
@@ -437,7 +437,7 @@ public:
 };
 
 // NiTArray<ImageSpaceEffectItem*> (Gamebryo array: base, max size, size, used size, grow-by).  src: reasoned (layout)
-struct ImageSpaceEffectItemArray {
+struct NiTPrimitiveArray_ImageSpaceEffectParam_ptr {
     void SetAt(uint16_t index, ImageSpaceEffectParam* element)
     {
         if (index >= m_usSize) {
@@ -460,10 +460,10 @@ struct ImageSpaceEffectItemArray {
 };
 
 // ImageSpaceEffectVLS over its ImageSpaceEffect base.  src: RTTI
-struct ImageSpaceEffectVLS_Object {
+struct ImageSpaceEffectVLS {
     const void* const* vtable;
     uint8_t base[0x20];
-    ImageSpaceEffectItemArray items;
+    NiTPrimitiveArray_ImageSpaceEffectParam_ptr pEffectParamList;
 };
 
 // vtable of ImageSpaceEffectVLS (src: RTTI)
@@ -472,12 +472,12 @@ extern const void* const ImageSpaceEffectVLS_vftable[];
 void ImageSpaceEffect_dtor(void* effect);
 
 // src: RTTI (ImageSpaceEffectVLS vtable): its destructor
-void DestroyImageSpaceEffectVLS(ImageSpaceEffectVLS_Object* effect)
+void DestroyImageSpaceEffectVLS(ImageSpaceEffectVLS* effect)
 {
     effect->vtable = ImageSpaceEffectVLS_vftable;
-    if (ImageSpaceEffectParam* item = effect->items.m_pBase[0]) {
+    if (ImageSpaceEffectParam* item = effect->pEffectParamList.m_pBase[0]) {
         delete item;
-        effect->items.SetAt(0, nullptr);
+        effect->pEffectParamList.SetAt(0, nullptr);
     }
     ImageSpaceEffect_dtor(effect);
 }

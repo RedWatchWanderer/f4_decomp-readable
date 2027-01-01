@@ -40,13 +40,13 @@ class Arg3;
 
 struct Arg1
 {
-	Type1_0* p0;
+	Type1_0* pPtr;
 };
 
 struct Type1_0
 {
 	char pad00[0x8];
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 struct Member10_Object
@@ -58,24 +58,24 @@ struct Object
 {
 	char pad00[0x10];
 	Member10_Object k10;
-	Type1_0* p20;
-	Type4_0* p28;
-	Arg3* p30;
-	unsigned __int64 u38;
-	unsigned __int64 u40;
-	float f48;
-	float f4c;
-	float f50;
+	Type1_0* spRequest;
+	Type4_0* spPath;
+	Arg3* rMovementState;
+	unsigned __int64 pRegisterInterface;
+	unsigned __int64 rCurrentPointOnPath;
+	float fCurrentParameter;
+	float fDistanceToGoal;
+	float fTimeDelta;
 };
 
 struct Arg2
 {
-	Type4_0* p0;
+	Type4_0* pPtr;
 };
 
 struct Type4_0
 {
-	volatile long u0;
+	volatile long uiRefCount;
 };
 
 class Arg3
@@ -91,26 +91,26 @@ public:
 
 Object* PathFollowerStateUpdateData_ctor(Object* apThis, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, float afArg6, float afArg7, float afArg8)
 {
-	apThis->p20 = apArg1->p0;
-	Type1_0* v0 = apArg1->p0;
+	apThis->spRequest = apArg1->pPtr;
+	Type1_0* v0 = apArg1->pPtr;
 	if (v0)
 	{
-	_InterlockedIncrement(&v0->u8);
+	_InterlockedIncrement(&v0->uiRefCount);
 	}
-	apThis->p28 = apArg2->p0;
-	Type4_0* v1 = apArg2->p0;
+	apThis->spPath = apArg2->pPtr;
+	Type4_0* v1 = apArg2->pPtr;
 	if (v1)
 	{
-	_InterlockedIncrement(&v1->u0);
+	_InterlockedIncrement(&v1->uiRefCount);
 	}
-	apThis->u38 = auiArg4;
-	apThis->p30 = apArg3;
-	apThis->f48 = afArg6;
-	apThis->f4c = afArg7;
-	apThis->u40 = auiArg5;
-	apThis->f50 = afArg8;
+	apThis->pRegisterInterface = auiArg4;
+	apThis->rMovementState = apArg3;
+	apThis->fCurrentParameter = afArg6;
+	apThis->fDistanceToGoal = afArg7;
+	apThis->rCurrentPointOnPath = auiArg5;
+	apThis->fTimeDelta = afArg8;
 	apArg3->DoGetLocation(apThis);
-	apThis->p30->DoGetEulerAngles(&apThis->k10);
+	apThis->rMovementState->DoGetEulerAngles(&apThis->k10);
 	return apThis;
 }
 

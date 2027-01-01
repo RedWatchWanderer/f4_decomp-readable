@@ -218,8 +218,8 @@ class bhkPhysicsSystem;
 // src: reasoned layout (a physics system and the indices of its bodies to recalculate, 0x28 bytes)
 struct SystemIndex
 {
-    bhkPhysicsSystem* pSystem;
-    BSScrapArray<uint32_t> indexA;
+    bhkPhysicsSystem* pOldSystem;
+    BSScrapArray<uint32_t> BodyIdxA;
 };
 
 // The visitor that collects the physics systems under a node (it captures the collection array).

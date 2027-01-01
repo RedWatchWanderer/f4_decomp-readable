@@ -44,8 +44,8 @@ struct Mid : public Base {
 };
 
 struct LocalOp : public Mid {
-    Arr a1;
-    Arr a2;
+    Arr m_localPNs;
+    Arr m_localUnpackedPNs;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
@@ -62,10 +62,10 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
+struct ArrayStorage {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern void* hclObjectSpaceSkinPNOperator_vftable[];
-struct hclObjectSpaceSkinPNOperator {void* vtable;unsigned long long unk008; unsigned long long unk010; unsigned long long unk018; unsigned long long unk020; unsigned long long unk028; unsigned long long unk030; unsigned long long unk038; unsigned long long unk040; unsigned long long unk048; unsigned long long unk050; unsigned long long unk058; unsigned long long unk060; unsigned long long unk068; unsigned long long unk070; unsigned long long unk078; unsigned long long unk080; unsigned long long unk088; unsigned long long unk090; unsigned long long unk098;ArrayStorage first,second;void hclObjectSpaceSkinOperator_dtor();void hclObjectSpaceSkinPNOperator_dtor();};
-void hclObjectSpaceSkinPNOperator::hclObjectSpaceSkinPNOperator_dtor(){vtable=hclObjectSpaceSkinPNOperator_vftable;second.release(512);first.release(256);hclObjectSpaceSkinOperator_dtor();}
+struct hclObjectSpaceSkinPNOperator {void* vtable;unsigned long long unk008; unsigned long long m_name; unsigned long long unk018; unsigned long long m_boneFromSkinMeshTransforms_m_data; unsigned long long unk028; unsigned long long m_transformSubset_m_data; unsigned long long unk038; unsigned long long unk040; unsigned long long m_objectSpaceDeformer_m_fourBlendEntries_m_data; unsigned long long unk050; unsigned long long m_objectSpaceDeformer_m_threeBlendEntries_m_data; unsigned long long unk060; unsigned long long m_objectSpaceDeformer_m_twoBlendEntries_m_data; unsigned long long unk070; unsigned long long m_objectSpaceDeformer_m_oneBlendEntries_m_data; unsigned long long unk080; unsigned long long m_objectSpaceDeformer_m_controlBytes_m_data; unsigned long long unk090; unsigned long long unk098;ArrayStorage m_localPNs,m_localUnpackedPNs;void hclObjectSpaceSkinOperator_dtor();void hclObjectSpaceSkinPNOperator_dtor();};
+void hclObjectSpaceSkinPNOperator::hclObjectSpaceSkinPNOperator_dtor(){vtable=hclObjectSpaceSkinPNOperator_vftable;m_localUnpackedPNs.release(512);m_localPNs.release(256);hclObjectSpaceSkinOperator_dtor();}
 }   // namespace ns_hclObjectSpaceSkinPNOperator_dtor
 
 // @f4 0x141e89550  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNOperatorCpu.cpp:32
@@ -94,7 +94,7 @@ struct Member48_Object
 struct Object
 {
 	char pad00[0x40];
-	unsigned int u40;
+	unsigned int m_outputBufferIndex;
 	char pad44[0x4];
 	Member48_Object k48;
 };
@@ -103,8 +103,8 @@ void hclObjectSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigne
 
 void hclObjectSpaceSkinPNOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
 {
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->u40, 0);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->u40, 1);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->m_outputBufferIndex, 0);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k48, auiArg1, apThis->m_outputBufferIndex, 1);
 }
 
 // @f4 0x141e895c0  Havok/cloth/cloth/operator/objectspaceskin/hclObjectSpaceSkinPNOperatorCpu.cpp:42
@@ -280,7 +280,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -331,7 +331,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPN_PackedBlockData_FloatCom
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -381,7 +381,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -432,7 +432,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPN_PackedBlockData_SIMDComp
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -482,7 +482,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -533,7 +533,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockPN_PackedBlockData_SIMDComp
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -583,7 +583,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -634,7 +634,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPN_UnpackedBlockDat
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -684,7 +684,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -735,7 +735,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPN_UnpackedBlockDat
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -785,7 +785,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -836,7 +836,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedPN_UnpackedBlockDat
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)

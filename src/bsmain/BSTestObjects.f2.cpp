@@ -275,20 +275,20 @@ struct NiPropertyMethods {
 };
 struct NiProperty {
   const NiPropertyMethods *methods;
-  long refCount;
+  long m_uiRefCount;
 };
 struct BSEffectShaderProperty : NiProperty {};
 
-struct NiPropertyPtr {
-  NiProperty *value;
+struct NiPointer_NiProperty {
+  NiProperty *m_pObject;
 
-  NiPropertyPtr &operator=(NiProperty *next) {
-    NiProperty *old = value;
+  NiPointer_NiProperty &operator=(NiProperty *next) {
+    NiProperty *old = m_pObject;
     if (old != next) {
       if (next)
-        _InterlockedIncrement(&next->refCount);
-      value = next;
-      if (old && _InterlockedDecrement(&old->refCount) == 0)
+        _InterlockedIncrement(&next->m_uiRefCount);
+      m_pObject = next;
+      if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
         old->methods->deleteThis(old);
     }
     return *this;
@@ -296,7 +296,7 @@ struct NiPropertyPtr {
 };
 struct BSTriShape {
   char geometryData[0x130];
-  NiPropertyPtr properties[2];
+  NiPointer_NiProperty spProperties[2];
 };
 
 struct BSShaderResourceManager;
@@ -389,7 +389,7 @@ BSTriShape *BSTestObjects_CreateTexturedBox(const NiPoint3 &arLeftCorner, const 
       IRendererResourceManager_pInstance->methods->createEffectProperty(IRendererResourceManager_pInstance, false, false);
   if (property)
     property->methods->attach(property, ptrishape);
-  ptrishape->properties[1] = property;
+  ptrishape->spProperties[1] = property;
   return ptrishape;
 }
 }   // namespace ns_BSTestObjects_CreateTexturedBox

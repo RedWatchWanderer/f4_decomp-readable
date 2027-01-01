@@ -23,7 +23,7 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
 
-    const void* data;
+    const void* pData;
 };
 
 enum CHUNK_ID {

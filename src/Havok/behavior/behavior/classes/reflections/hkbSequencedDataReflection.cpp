@@ -709,23 +709,23 @@ public:
     ~hkbIntVariableSequencedData();
     void* vtable;
     uint8_t pad8[0x8];
-    Sample* m_samplesData; // hkArray<Sample> m_samples
-    int m_samplesSize;
-    int m_samplesCapacityAndFlags;
+    Sample* m_samples_m_data; // hkArray<Sample> m_samples
+    int m_samples_m_size;
+    int m_samples_m_capacityAndFlags;
     int m_variableIndex;
 };
 
 // src: PC_PDB_2019 0x1419cc580
 hkbIntVariableSequencedData::~hkbIntVariableSequencedData()
 {
-    int capacityAndFlags = m_samplesCapacityAndFlags;
-    m_samplesSize = 0;
+    int capacityAndFlags = m_samples_m_capacityAndFlags;
+    m_samples_m_size = 0;
     if (capacityAndFlags >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_samplesData, (capacityAndFlags & 0x3fffffff) * 8);
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_samples_m_data, (capacityAndFlags & 0x3fffffff) * 8);
     }
-    m_samplesData = 0;
-    m_samplesCapacityAndFlags = 0x80000000;
+    m_samples_m_data = 0;
+    m_samples_m_capacityAndFlags = 0x80000000;
     vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hkbIntVariableSequencedData_dtor

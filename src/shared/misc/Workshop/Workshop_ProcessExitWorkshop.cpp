@@ -69,7 +69,7 @@ extern NiPointer<PlayerCharacter> pPlayer;   // 0x145aa4388
 
 
 struct ExtraDataVisitor {
-    bool* pbFound;
+    bool* aVisible;
 };
 
 namespace Workshop {

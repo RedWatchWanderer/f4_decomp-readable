@@ -13,7 +13,7 @@ public:
     BSFixedStringCS& operator=(const BSFixedStringCS&) throw();
     const char* QString() const throw();
 
-    void* data;
+    void* pData;
 };
 
 inline void* operator new(size_t, void* p) throw() { return p; }
@@ -64,16 +64,16 @@ class BSTOptional
 {
 public:
     BSTOptional() {}
-    bool has_value() const { return _active; }
+    bool has_value() const { return hasValue; }
     T& value() { return _value; }
     const T& value() const { return _value; }
     BSTOptional& operator=(const BSTOptional& a_rhs)
     {
-        _active = false;
-        if (a_rhs._active)
+        hasValue = false;
+        if (a_rhs.hasValue)
         {
             _value = a_rhs._value;
-            _active = true;
+            hasValue = true;
         }
         return *this;
     }
@@ -84,7 +84,7 @@ private:
         T _value;
         unsigned char _buffer[sizeof(T)];
     };
-    bool _active;
+    bool hasValue;
 };
 
 class PlayerCrosshairModeEvent
@@ -102,12 +102,12 @@ public:
     class BSTEventValueData
     {
     public:
-        BSTOptional<typename T::value_type> optionalValue;
-        bool eventReceived;
+        BSTOptional<typename T::value_type> OptionalValue;
+        bool EventReceived;
     };
 
-    BSTEventValueData eventDataStruct;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 class HUDCrosshair
@@ -146,14 +146,14 @@ void HUDCrosshair::UpdateReticleState() throw()
 
     BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData crosshairModeData;
     {
-        BSAutoLock<BSSpinLock> autoLock(CrosshairModeEvent.dataLock);
-        crosshairModeData = CrosshairModeEvent.eventDataStruct;
+        BSAutoLock<BSSpinLock> autoLock(CrosshairModeEvent.DataLock);
+        crosshairModeData = CrosshairModeEvent.EventDataStruct;
     }
 
-    if (crosshairModeData.optionalValue.has_value())
+    if (crosshairModeData.OptionalValue.has_value())
     {
         bool hasState = true;
-        switch (crosshairModeData.optionalValue.value())
+        switch (crosshairModeData.OptionalValue.value())
         {
         case kCrosshairModeNone:
             hasState = false;
@@ -187,7 +187,7 @@ void HUDCrosshair::UpdateReticleState() throw()
         }
     }
 
-    if (CurrentReticleState.data != requestedState.data)
+    if (CurrentReticleState.pData != requestedState.pData)
     {
         CurrentReticleState = requestedState;
         const char* currentState = CurrentReticleState.QString();

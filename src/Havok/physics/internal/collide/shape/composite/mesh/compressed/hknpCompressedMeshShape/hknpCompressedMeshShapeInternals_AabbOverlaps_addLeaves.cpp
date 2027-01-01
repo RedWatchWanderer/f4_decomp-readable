@@ -671,7 +671,7 @@ namespace hknpCompressedMeshShapeInternals
 
 			hknpShapeKey key = (hknpShapeKey(m_sectionIndex) << 8) | (primitiveIndex << 1);
 			int numShapes = 1;
-			if (type == Primitive::QUAD && (!m_shape->m_quadIsFlat.getSize() || !m_shape->m_quadIsFlat.get(key >> 1)))
+			if (type == Primitive::QUAD && (!m_targetShape->m_quadIsFlat.getSize() || !m_targetShape->m_quadIsFlat.get(key >> 1)))
 			{
 				numShapes = 2;
 			}
@@ -690,7 +690,7 @@ namespace hknpCompressedMeshShapeInternals
 					const hkUint16 shapeTag = getPrimitiveData(primitiveIndex)->m_value;
 					hknpQueryFilterData targetShapeFilterData = *m_targetShapeFilterData;
 					m_shapeTagCodec->decode(shapeTag, hknpCollisionQueryType::QUERY_AABB, m_targetShapeInfo->m_body,
-						m_targetShapeInfo->m_rootShape, m_shape, shapeKey, 0, &targetShapeFilterData);
+						m_targetShapeInfo->m_rootShape, m_targetShape, shapeKey, 0, &targetShapeFilterData);
 
 					if (m_query->m_filter)
 					{
@@ -706,7 +706,7 @@ namespace hknpCompressedMeshShapeInternals
 						targetInput.m_filterData = targetShapeFilterData;
 						targetInput.m_body = m_targetShapeInfo->m_body;
 						targetInput.m_rootShape = m_targetShapeInfo->m_rootShape;
-						targetInput.m_parentShape = m_shape;
+						targetInput.m_parentShape = m_targetShape;
 						targetInput.m_shapeKey = shapeKey;
 						targetInput.m_shape = 0;
 
@@ -716,11 +716,11 @@ namespace hknpCompressedMeshShapeInternals
 						}
 					}
 
-					addHit(m_result, shapeKey, targetShapeFilterData);
+					addHit(m_collector, shapeKey, targetShapeFilterData);
 				}
 				else
 				{
-					addHit(m_result, shapeKey);
+					addHit(m_collector, shapeKey);
 				}
 			}
 			return 1;
@@ -745,11 +745,11 @@ namespace hknpCompressedMeshShapeInternals
 		hknpCollisionQueryContext* m_queryContext;
 		const hknpAabbQuery* m_query;
 		const hknpShapeQueryInfo* m_queryShapeInfo;
-		const hknpCompressedMeshShape* m_shape;
+		const hknpCompressedMeshShape* m_targetShape;
 		const hknpShapeQueryInfo* m_targetShapeInfo;
 		const hknpShapeTagCodec* m_shapeTagCodec;
 		const hknpQueryFilterData* m_targetShapeFilterData;
-		RESULT* m_result;
+		RESULT* m_collector;
 	};
 
 	template <typename RESULT>

@@ -265,10 +265,10 @@ public:
     virtual bool GetAllowPromoteToPersistent();
 
     uint8_t unk08[0x10 - 0x08];
-    uint32_t uiFormFlags;  // 10
-    uint32_t uiFormID;     // 14
+    uint32_t iFormFlags;  // 10
+    uint32_t iFormID;     // 14
     uint8_t unk18[0x1A - 0x18];
-    uint8_t ucFormType;    // 1A
+    uint8_t cFormType;    // 1A
 };
 
 enum {
@@ -284,7 +284,7 @@ public:
     void EnsureStartingPosition();
 
     uint8_t unk20[0x100 - 0x20];
-    ExtraDataList* pExtraList;  // 100
+    ExtraDataList* spExtraList;  // 100
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -360,15 +360,15 @@ bool BGSDynamicPersistenceManager::PromoteReference(TESObjectREFR* apRef, TESFor
         if (!TESObjectREFR_GetPersistFlagValue(apRef)) {
             apRef->SetRefPersists(true);
         }
-        apRef->pExtraList->AddPromotedRefOwner(apOwner);
+        apRef->spExtraList->AddPromotedRefOwner(apOwner);
         if (!apRef->GetPermanentlyPersistent() && !pSaveLoadGame->LoadForm(apRef)) {
-            apRef->uiFormFlags &= ~0x200000u;
+            apRef->iFormFlags &= ~0x200000u;
         }
-        if (!BGSLargeRefData::IsLargeRef(apRef) || (apOwner && apOwner->ucFormType != kFormType_QUST)) {
+        if (!BGSLargeRefData::IsLargeRef(apRef) || (apOwner && apOwner->cFormType != kFormType_QUST)) {
             NotifyRegisteredManager(apRef, 0x2000000);
             apRef->EnsureStartingPosition();
         }
-        Actor* pActor = apRef->ucFormType == kFormType_ACHR ? static_cast<Actor*>(apRef) : nullptr;
+        Actor* pActor = apRef->cFormType == kFormType_ACHR ? static_cast<Actor*>(apRef) : nullptr;
         if (pActor) {
             const ActorHandle haref = pActor->GetActorHandle();
             int iCount = static_cast<int>(QueuedActorDemoteA.size);
@@ -578,12 +578,12 @@ public:
     virtual void* Get3D() const;
 
     uint8_t unk08[0x10 - 0x08];
-    uint32_t uiFormFlags;  // 10
-    uint32_t uiFormID;     // 14
-    uint16_t usInGameFormFlags;  // 18
-    uint8_t ucFormType;    // 1A
+    uint32_t iFormFlags;  // 10
+    uint32_t iFormID;     // 14
+    uint16_t sInGameFormFlags;  // 18
+    uint8_t cFormType;    // 1A
 
-    bool IsCreated() const { return usInGameFormFlags & 1; }
+    bool IsCreated() const { return sInGameFormFlags & 1; }
 };
 
 enum {
@@ -603,7 +603,7 @@ public:
     uint8_t unk20[0xB8 - 0x20];
     TESObjectCELL* pParentCell;  // B8
     uint8_t unkC0[0x100 - 0xC0];
-    ExtraDataList* pExtraList;   // 100
+    ExtraDataList* spExtraList;   // 100
     uint8_t unk108[0x10A - 0x108];
     uint8_t eModelState;         // 10A
 };
@@ -627,11 +627,11 @@ public:
     bool LoadForm(TESForm* apForm);
     void UnloadForm(TESForm* apForm, bool abForce);
 
-    bool GetBit1() const { return (uiGlobalFlags >> 1) & 1; }
-    bool GetBit3() const { return (uiGlobalFlags >> 3) & 1; }
+    bool GetBit1() const { return (iGlobalFlags >> 1) & 1; }
+    bool GetBit3() const { return (iGlobalFlags >> 3) & 1; }
 
     uint8_t unk000[0x360];
-    uint32_t uiGlobalFlags;  // 360
+    uint32_t iGlobalFlags;  // 360
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -669,10 +669,10 @@ bool BGSDynamicPersistenceManager::DemoteReference(TESObjectREFR* apRef, TESForm
     if (apRef && apRef->GetAllowPromoteToPersistent()) {
         ScopedMemoryContext context(100);
         BSAutoLock<BSSpinLock> kLocker(PromoteLock);
-        Actor* pActor = apRef->ucFormType == kFormType_ACHR ? static_cast<Actor*>(apRef) : nullptr;
+        Actor* pActor = apRef->cFormType == kFormType_ACHR ? static_cast<Actor*>(apRef) : nullptr;
         if (pActor && !abAllowActors && (!pSaveLoadGame->GetBit1() || pSaveLoadGame->GetBit3())) {
             BSTArray_Add_QueuedDemote(&QueuedActorDemoteA, pActor->GetActorHandle(), apOwner);
-        } else if (apRef->pExtraList->RemovePromotedRefOwner(apOwner)) {
+        } else if (apRef->spExtraList->RemovePromotedRefOwner(apOwner)) {
             apRef->RemoveChange(0x2000000);
             bool bDelete = false;
             if (!apRef->GetPermanentlyPersistent()) {
@@ -879,25 +879,25 @@ extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, void *, unsigned, unsigned);
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], BSTArrayBase_IAllocatorFunctor_vftable[];
 class QueuedPromoteReferencesTask : public IOTask {};
-struct TaskPtr {
+struct NiPointer_QueuedPromoteReferencesTask {
   QueuedPromoteReferencesTask *ptr;
-  TaskPtr(const TaskPtr &other) : ptr(other.ptr) {
+  NiPointer_QueuedPromoteReferencesTask(const NiPointer_QueuedPromoteReferencesTask &other) : ptr(other.ptr) {
     QueuedPromoteReferencesTask *task = other.ptr;
     if (task)
       _InterlockedIncrement(&task->iRefCount);
     ptr = task;
   }
-  ~TaskPtr() {
+  ~NiPointer_QueuedPromoteReferencesTask() {
     QueuedPromoteReferencesTask *task = ptr;
     if (task)
       task->DecRef();
   }
 };
 struct HeapTasks : BSTArrayHeapAllocator, BSTArrayBase {};
-extern unsigned BSTArray_NiPointer_QueuedPromoteReferencesTask_BSTArrayHeapAllocator_Add(HeapTasks *, const TaskPtr &);
+extern unsigned BSTArray_NiPointer_QueuedPromoteReferencesTask_BSTArrayHeapAllocator_Add(HeapTasks *, const NiPointer_QueuedPromoteReferencesTask &);
 struct BSScrapArrayAllocator {
   ScrapHeap* heap;
-  TaskPtr *data;
+  NiPointer_QueuedPromoteReferencesTask *data;
   unsigned capacity;
   void Deallocate();
 };
@@ -934,11 +934,11 @@ struct ScrapTasks : BSScrapArrayAllocator, BSTArrayBase {
   ScrapTasks(const HeapTasks &array) { BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(this, array); }
   ~ScrapTasks() {
     if (data) {
-      TaskPtr *p = data;
+      NiPointer_QueuedPromoteReferencesTask *p = data;
       if (size) {
         size_t n = size;
         do {
-          p->~TaskPtr();
+          p->~NiPointer_QueuedPromoteReferencesTask();
           ++p;
         } while (--n);
       }
@@ -947,24 +947,24 @@ struct ScrapTasks : BSScrapArrayAllocator, BSTArrayBase {
     }
     BSTArrayBase_dtor(this);
   }
-  ArrayIterator<TaskPtr> begin() const {
-    TaskPtr *start = data;
+  ArrayIterator<NiPointer_QueuedPromoteReferencesTask> begin() const {
+    NiPointer_QueuedPromoteReferencesTask *start = data;
     if (!size)
       start = 0;
     return start;
   }
-  TaskPtr *end() const {
+  NiPointer_QueuedPromoteReferencesTask *end() const {
     if (!size)
       return 0;
     return data + size;
   }
-  void add(const TaskPtr &value) {
+  void add(const NiPointer_QueuedPromoteReferencesTask &value) {
     Functor f = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
     unsigned i =
         AddUninitialized(reinterpret_cast<IAllocatorFunctor &>(f), capacity, 8);
     f.table = BSTArrayBase_IAllocatorFunctor_vftable;
     if (i != ~0u)
-      new (data + i) TaskPtr(value);
+      new (data + i) NiPointer_QueuedPromoteReferencesTask(value);
   }
 };
 class BGSDynamicPersistenceManager {
@@ -984,9 +984,9 @@ void BGSDynamicPersistenceManager::Pause() {
     ScrapTasks currentTaskArray(TaskArray);
     TaskArrayLock.Unlock();
     auto it = currentTaskArray.begin();
-    TaskPtr *end = currentTaskArray.end();
+    NiPointer_QueuedPromoteReferencesTask *end = currentTaskArray.end();
     for (; it != end; ++it) {
-      TaskPtr &task = *it;
+      NiPointer_QueuedPromoteReferencesTask &task = *it;
       if (IOManager_TryCancelTask(pIOManager_2, task.ptr, 0)) {
         IOTask *current = task.ptr;
         BS_TASK_STATE state = current->eState;
@@ -1002,7 +1002,7 @@ void BGSDynamicPersistenceManager::Pause() {
     }
   }
   auto wait = runningTaskArray.begin();
-  TaskPtr *last = runningTaskArray.end();
+  NiPointer_QueuedPromoteReferencesTask *last = runningTaskArray.end();
   for (; wait != last; ++wait)
     IOManager_WaitForTask(pIOManager_2, wait->ptr);
 }

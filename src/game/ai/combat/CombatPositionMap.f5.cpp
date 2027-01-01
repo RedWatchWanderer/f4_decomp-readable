@@ -322,13 +322,13 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   return spSmartPointerOut != 0;
 }
 
-class ResolvedActor {
+class CombatHandlePtr_Actor {
 public:
-  NiPointer<Actor> owner;
-  Actor *actor;
-  explicit ResolvedActor(ActorHandle handle) {
-    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, owner);
-    actor = owner;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(ActorHandle handle) {
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, spObject);
+    pObject = spObject;
   }
 };
 
@@ -349,24 +349,24 @@ struct CombatPosition {
   }
 };
 struct Key {
-  ActorHandle hActor;
-  unsigned int ePosition;
-  Key() : hActor(BSUntypedPointerHandle_21_5_hNull), ePosition(0) {}
+  ActorHandle First;
+  unsigned int Second;
+  Key() : First(BSUntypedPointerHandle_21_5_hNull), Second(0) {}
   Key &operator=(const Key &other) {
     if (&other != this)
-      hActor = other.hActor;
-    ePosition = other.ePosition;
+      First = other.First;
+    Second = other.Second;
     return *this;
   }
 };
-struct PositionEntry {
+struct BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition {
   Key key;
-  CombatPosition value;
-  PositionEntry *pNext;
+  CombatPosition Value;
+  BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition *pNext;
 };
 struct PositionIterator {
-  PositionEntry *pCurrent, *pLimit;
-  PositionIterator(PositionEntry *apFirst, PositionEntry *apEnd) : pCurrent(apFirst), pLimit(apEnd) {}
+  BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition *pCurrent, *pLimit;
+  PositionIterator(BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition *apFirst, BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition *apEnd) : pCurrent(apFirst), pLimit(apEnd) {}
   ~PositionIterator() {}
   bool IsEmpty() const { return pCurrent < pLimit && !pCurrent->pNext; }
   void SkipEmpty() {
@@ -376,7 +376,7 @@ struct PositionIterator {
   void Get(Key &arKey, CombatPosition &arValue) const {
     if (pCurrent) {
       arKey = pCurrent->key;
-      arValue.Copy(pCurrent->value);
+      arValue.Copy(pCurrent->Value);
     }
   }
   void Advance() {
@@ -386,22 +386,22 @@ struct PositionIterator {
   }
   bool operator!=(const PositionIterator &arOther) const { return pCurrent != arOther.pCurrent; }
 };
-struct PositionTable {
+struct BSTHashMap {
   char allocatorAndPolicy[12];
-  unsigned int uiCapacity;
+  unsigned int uiSize;
   char allocationState[24];
-  PositionEntry *pEntries;
+  BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition *pTable;
   PositionIterator begin() const {
     PositionIterator it(0, 0);
-    if (pEntries) {
-      it.pCurrent = pEntries;
-      it.pLimit = pEntries + uiCapacity;
+    if (pTable) {
+      it.pCurrent = pTable;
+      it.pLimit = pTable + uiSize;
       it.SkipEmpty();
     }
     return PositionIterator(it.pCurrent, it.pLimit);
   }
   PositionIterator end() const {
-    PositionEntry *pFinish = pEntries ? pEntries + uiCapacity : 0;
+    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition *pFinish = pTable ? pTable + uiSize : 0;
     return PositionIterator(pFinish, pFinish);
   }
 };
@@ -422,15 +422,15 @@ extern unsigned CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeTy
 namespace CombatMathUtilities {
 class Capsule {
 public:
-  unsigned short type;
-  unsigned char category, flags;
-  NiPoint3 origin, direction;
-  float lengthSquared, radius;
+  unsigned short usID;
+  unsigned char ucType, Flags;
+  NiPoint3 Segment_Start, Segment_Vector;
+  float Segment_fSquaredLength, fRadius;
   Capsule()
-      : type(0), category(static_cast<unsigned char>(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType)), flags(0),
-        lengthSquared(0), radius(0) {
-    origin = NiPoint3::ZERO;
-    direction = NiPoint3::ZERO;
+      : usID(0), ucType(static_cast<unsigned char>(CombatMathUtilities_ShapeT_CombatMathUtilities_Capsule_uiShapeType)), Flags(0),
+        Segment_fSquaredLength(0), fRadius(0) {
+    Segment_Start = NiPoint3::ZERO;
+    Segment_Vector = NiPoint3::ZERO;
   }
 };
 void CreateCapsule(Actor *, const NiPoint3 &, Capsule &, float);
@@ -439,7 +439,7 @@ void CreateCapsule(Actor *, const NiPoint3 &, Capsule &, float);
 extern bool CombatMathUtilities_CheckIntersection_Capsule(const CombatMathUtilities::Capsule &,
                           const CombatMathUtilities::Capsule &);
 class CombatPositionMap : public BSTSingletonSDM<CombatPositionMap, BSTSingletonSDMOpStaticBuffer> {
-  PositionTable Map;
+  BSTHashMap Map;
   mutable BSReadWriteLock Lock;
 
 protected:
@@ -467,8 +467,8 @@ bool CombatPositionMap::CheckAllyLOF(Actor *apActor,
     CombatPosition reservedPosition;
     it.Get(positionKey, reservedPosition);
     it.Advance();
-    ResolvedActor spreservedActor(positionKey.hActor);
-    Actor *other = spreservedActor.actor;
+    CombatHandlePtr_Actor spreservedActor(positionKey.First);
+    Actor *other = spreservedActor.pObject;
     if (other && other != apActor && !Actor_IsInCombatWithActor(apActor, other)) {
       struct SphereOverlap {
         float distanceSquared;

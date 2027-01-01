@@ -14,44 +14,44 @@ struct LocalMemoryManager {
 };
 
 struct LocalResult {
-    uint32_t unk00;
-    float unk04;
-    float unk08;
-    float unk0c;
-    unsigned int unk10;
-    unsigned int unk14;
+    uint32_t iActionValue;
+    float Location_x;
+    float Location_y;
+    float Location_z;
+    unsigned int fTimeStamp;
+    unsigned int hRef;
 
 
-    LocalResult() : unk10(0xff7fffff) {
-        unk14 = 0;
-        unk00 = 0;
-        unk04 = NiPoint3_ZERO;
-        unk08 = NiPoint3_ZERO_y;
-        (&unk0c)[0] = NiPoint3_ZERO_z;
-        unk10 = 0xff7fffff;
-        unk14 = BSUntypedPointerHandle_21_5_hNull;
+    LocalResult() : fTimeStamp(0xff7fffff) {
+        hRef = 0;
+        iActionValue = 0;
+        Location_x = NiPoint3_ZERO;
+        Location_y = NiPoint3_ZERO_y;
+        (&Location_z)[0] = NiPoint3_ZERO_z;
+        fTimeStamp = 0xff7fffff;
+        hRef = BSUntypedPointerHandle_21_5_hNull;
     }
 };
 
 struct Holder {
     uint8_t unk00[0x4b8];
-    LocalResult* result;
+    LocalResult* pActorsGeneratedDetectionEvent;
 };
 
 struct Self {
     uint8_t unk00[0x10];
-    Holder* holder;
+    Holder* pHigh;
 };
 
 struct Arg3 {
-    float unk00;
-    float unk04;
-    float unk08;
+    float x;
+    float y;
+    float z;
 };
 
 struct Extra {
     uint8_t unk00[0x28];
-    uint32_t unk28;
+    uint32_t m_uiRefCount;
 };
 
 
@@ -68,11 +68,11 @@ inline void operator delete(void*, void*) {}
 // src: PC_PDB_2019 0x140e37ec0
 void AIProcess_SetActorsDetectionEvent(Self* self, void* unused, Arg3* arLocation, int aiSoundLevel, Extra* apRef)
 {
-    Holder* holder = self->holder;
+    Holder* holder = self->pHigh;
     if (holder == 0)
         return;
 
-    LocalResult* result = holder->result;
+    LocalResult* result = holder->pActorsGeneratedDetectionEvent;
     if (result == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -82,22 +82,22 @@ void AIProcess_SetActorsDetectionEvent(Self* self, void* unused, Arg3* arLocatio
         result = mem ? new (mem) LocalResult() : 0;
     }
 
-    result->unk00 = aiSoundLevel;
-    result->unk04 = arLocation->unk00;
-    result->unk08 = arLocation->unk04;
-    result->unk0c = arLocation->unk08;
+    result->iActionValue = aiSoundLevel;
+    result->Location_x = arLocation->x;
+    result->Location_y = arLocation->y;
+    result->Location_z = arLocation->z;
 
     unsigned int value;
     *(float*)&value = AITimer_fTimer;
-    result->unk10 = value;
+    result->fTimeStamp = value;
 
-    if (apRef != 0 && (apRef->unk28 & 0x3ff) == 0)
-        result->unk14 = BSUntypedPointerHandle_21_5_hNull;
+    if (apRef != 0 && (apRef->m_uiRefCount & 0x3ff) == 0)
+        result->hRef = BSUntypedPointerHandle_21_5_hNull;
     else
     {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((unsigned int*)&value, apRef);
-        result->unk14 = value;
+        result->hRef = value;
     }
 
-    self->holder->result = result;
+    self->pHigh->pActorsGeneratedDetectionEvent = result;
 }

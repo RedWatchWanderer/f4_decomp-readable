@@ -153,7 +153,7 @@ struct hkFreeListArray
 {
     hknpShapeInstance* m_data;
     int m_size;
-    int m_capacityAllocated;
+    int m_instances_m_elements_m_capacityAndFlags;
     long long m_freeList[2];
 };
 
@@ -368,14 +368,14 @@ struct hknpShapeKeyPath
         // The mask keeps the high bits of the path. The new suffix ends in all ones.
         // Q14: Saving both fields before composing the child keeps the width loads in order.
         const unsigned int oldKey = m_key;
-        const int oldLen = m_numBits;
+        const int oldLen = m_size;
         const unsigned char shift = static_cast<unsigned char>(sizeof(unsigned int) * 8 - (numSubKeyBits + oldLen));
         const unsigned int child = ((instanceIndex + 1) << shift) - 1;
         m_key = (oldKey & hknpShapeKeyPath_usedBitsMaskTable[oldLen]) | child;
-        m_numBits = numSubKeyBits + oldLen;
+        m_size = numSubKeyBits + oldLen;
     }
     unsigned int m_key;
-    int m_numBits;
+    int m_size;
 };
 struct hknpShapeTagPathEntry
 {
@@ -782,7 +782,7 @@ namespace ns_hknpCompoundShape_selectLevelOfDetail {
 
 struct hknpCdBody
 {
-    const hknpBody* m_shape;
+    const hknpBody* m_body;
 };
 
 extern const hkSimdFloat32 g_vectorfConstants_18_m128_f32_0;
@@ -807,7 +807,7 @@ int hknpCompoundShape::selectLevelOfDetail(const hknpSolverInfo& si, const hknpC
     comparison.m_real = _mm_load_ss((const float*)&(const float&)0.3f);
     comparison.m_real = _mm_shuffle_ps(comparison.m_real, comparison.m_real, 0);
 
-    factor.m_real = _mm_cvtsi32_ss(factor.m_real, (int)partner.m_shape->m_maxContactDistance);
+    factor.m_real = _mm_cvtsi32_ss(factor.m_real, (int)partner.m_body->m_maxContactDistance);
     factor.m_real = _mm_shuffle_ps(factor.m_real, factor.m_real, 0);
     factor.m_real = _mm_mul_ps(factor.m_real, si.m_linearTimToDistance.m_real);
     factor.m_real = _mm_mul_ps(factor.m_real, threshold.m_real);
@@ -1361,19 +1361,19 @@ void hkSignal0_fire_hknpCompoundShape(hkSignal0* head)
 
 // @f4 0x14165bc00  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_reserveExactly {
-struct HashTable
+struct hkArrayBase_hkFreeListArrayElement_hknpShapeInstance
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkFreeListArrayElement_hknpShapeInstance* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_reserveExactly(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkFreeListArrayElement_hknpShapeInstance_reserveExactly(hkArrayBase_hkFreeListArrayElement_hknpShapeInstance* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         hkArrayUtil_reserve(slot, alloc, table, n, 0x80);
@@ -1406,9 +1406,9 @@ struct Node
 
 struct Pool
 {
-    Node* nodes;
+    Node* m_elements_m_data;
     uint64_t unk08;
-    int32_t freeHead;
+    int32_t m_firstFree;
 };
 
 void hkFreeListArray_grow_hknpShapeInstance(Pool* pool, int32_t size);
@@ -1416,12 +1416,12 @@ void hknpShapeInstance_ctor_hknpCompoundShape(Node* node, void* arg);
 
 uint16_t* hkFreeListArray_allocate_hknpShapeInstance(Pool* pool, uint16_t* outIndex, void* arg)
 {
-    if (pool->freeHead < 0)
+    if (pool->m_firstFree < 0)
         hkFreeListArray_grow_hknpShapeInstance(pool, 8);
 
-    int32_t index = pool->freeHead;
-    Node* node = (Node*)((char*)pool->nodes + ((int64_t)(int16_t)index << 7));
-    pool->freeHead = node->nextFree;
+    int32_t index = pool->m_firstFree;
+    Node* node = (Node*)((char*)pool->m_elements_m_data + ((int64_t)(int16_t)index << 7));
+    pool->m_firstFree = node->nextFree;
     hknpShapeInstance_ctor_hknpCompoundShape(node, arg);
     *outIndex = (uint16_t)index;
     return outIndex;
@@ -1444,19 +1444,19 @@ hkResult hkGeometry::appendGeometry(const hkGeometry& geometry, const hkTransfor
 // @f4 0x14165bd70  Havok/common/base/container/freelistarray/hkfreelistarray.inl:41
 namespace ns_hkFreeListArray_clear_hknpCompoundShape {
 
-struct ShapeEntry
+struct hkFreeListArrayElement_hknpShapeInstance
 {
 	char m_pad0[0x50];
-	hkReferencedObject* m_pShape;
+	hkReferencedObject* m_pod_m_shape;
 	char m_pad1[8];
 	bool m_bOwnedShape;
 	char m_pad2[0x1f];
 };
 
-class ShapeList
+class hkFreeListArray
 {
 public:
-	ShapeEntry* m_data;
+	hkFreeListArrayElement_hknpShapeInstance* m_data;
 	int m_size;
 	int m_capacityAndFlags;
 
@@ -1464,16 +1464,16 @@ public:
 };
 
 // src: PC_PDB_2019 0x14165bd70
-void ShapeList::clear()
+void hkFreeListArray::clear()
 {
 	for (int i = 0; i < m_size; ++i)
 	{
-		ShapeEntry& entry = m_data[i];
+		hkFreeListArrayElement_hknpShapeInstance& entry = m_data[i];
 		if (!entry.m_bOwnedShape)
 		{
-			if (entry.m_pShape != 0)
-				entry.m_pShape->removeReference();
-			entry.m_pShape = 0;
+			if (entry.m_pod_m_shape != 0)
+				entry.m_pod_m_shape->removeReference();
+			entry.m_pod_m_shape = 0;
 		}
 	}
 	m_size = 0;
@@ -1557,7 +1557,7 @@ struct SignalSlot {
 };
 
 struct Signal {
-    uintptr_t slots;
+    uintptr_t m_slots;
 
     void Fire(bool arg);
 };
@@ -1565,10 +1565,10 @@ struct Signal {
 // Fires a Havok signal, invoking active slots and unlinking/deleting marked ones.
 // src: PC_PDB_2019 0x14165bf20
 void Signal::Fire(bool arg) {
-    slots &= ~2ull;
-    slots |= 1ull;
-    uintptr_t* prev = &slots;
-    SignalSlot* cur = reinterpret_cast<SignalSlot*>(slots & ~3ull);
+    m_slots &= ~2ull;
+    m_slots |= 1ull;
+    uintptr_t* prev = &m_slots;
+    SignalSlot* cur = reinterpret_cast<SignalSlot*>(m_slots & ~3ull);
     while (cur) {
         SignalSlot* next = reinterpret_cast<SignalSlot*>(cur->next & ~3ull);
         if (cur->flags & 3) {
@@ -1585,7 +1585,7 @@ void Signal::Fire(bool arg) {
         }
         cur = next;
     }
-    slots &= ~3ull;
+    m_slots &= ~3ull;
 }
 
 // @f4 0x14165bff0  Havok/common/base/types/hkSignalSlots.hxx:120
@@ -1637,19 +1637,19 @@ void hkSignal0_fire_hknpCompoundShape_2(hkSignal0* head)
 // @f4 0x14165c240  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_reserveExactly_hknpShapeInstance {
 
-struct SourceStruct
+struct hkArray_hkFreeListArrayElement_hknpShapeInstance
 {
-    uint64_t unk00;
-    uint32_t unk08;
-    int field;
+    uint64_t m_data;
+    uint32_t m_size;
+    int m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-uint32_t* hkArray_reserveExactly_hknpShapeInstance(SourceStruct* src, uint32_t* out, int size)
+uint32_t* hkArray_reserveExactly_hknpShapeInstance(hkArray_hkFreeListArrayElement_hknpShapeInstance* src, uint32_t* out, int size)
 {
-    if ((src->field & 0x3fffffff) < size)
+    if ((src->m_capacityAndFlags & 0x3fffffff) < size)
         hkArrayUtil_reserve((HashSlot*)out, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)src, size, 0x80);
     else
         *out = 0;

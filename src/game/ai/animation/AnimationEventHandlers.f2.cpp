@@ -33,10 +33,10 @@ struct Actor
     ActorValueOwner mAVOwner;
 };
 
-struct AVHolder
+struct ActorValue
 {
     uint8_t pad0[0x68];
-    void* m68;
+    void* pBOW_SPEED_BONUS;
 };
 
 struct TBO_InstanceData
@@ -65,7 +65,7 @@ extern GlobalB* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern void* pPlayer_2;
 
-AVHolder* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 void BSTimer_SetGlobalTimeMultiplier(void*, float, uint32_t);
 uint32_t* GetEquipIndexFromPayload(uint32_t*, Actor*, const BSFixedString*);
 void Actor_GetCurrentWeapon(Actor*, EquipInst*, uint32_t);
@@ -79,8 +79,8 @@ bool BowZoomStartHandler::executeHandler(Actor& arActor, const BSFixedString& ar
     GlobalA* ga = BSTSingletonSDMBase_pinstanceS_VATS;
     if (ga->m40 == 0 && 0.0f == ga->m84)
     {
-        AVHolder* avh = BSTSingletonImplicit_ActorValue_QInstance();
-        float av = arActor.mAVOwner.GetActorValue(avh->m68);
+        ActorValue* avh = BSTSingletonImplicit_ActorValue_QInstance();
+        float av = arActor.mAVOwner.GetActorValue(avh->pBOW_SPEED_BONUS);
         BSTimer_SetGlobalTimeMultiplier(appTimer, av, 0);
 
         float fbowZoom = 0.0f;

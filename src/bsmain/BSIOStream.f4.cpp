@@ -19,22 +19,22 @@ extern void* BSIStream_vftable;
 struct Stream {
     virtual void Delete(int32_t flags);
     virtual int32_t DoOpen(); // +0x08
-    uint32_t unk08;
-    volatile long flags;    // +0x0C
+    uint32_t uiTotalSize;
+    volatile long uiFlags;    // +0x0C
 };
 
-struct StreamPtr {
-    Stream* ptr;
-    __forceinline StreamPtr() : ptr(0) {}
-    __forceinline ~StreamPtr() {
-        Stream* s = ptr;
+struct BSTSmartPointer_BSResource_Stream {
+    Stream* pPtr;
+    __forceinline BSTSmartPointer_BSResource_Stream() : pPtr(0) {}
+    __forceinline ~BSTSmartPointer_BSResource_Stream() {
+        Stream* s = pPtr;
         if (s) {
-            long cur = s->flags;
+            long cur = s->uiFlags;
             long prev, next;
             do {
                 prev = cur;
                 next = cur - 0x1000;
-                cur = _InterlockedCompareExchange(&s->flags, next, cur);
+                cur = _InterlockedCompareExchange(&s->uiFlags, next, cur);
             } while (cur != prev);
             if ((next & 0xFFFFF000) == 0) {
                 s->Delete(1);
@@ -46,16 +46,16 @@ struct StreamPtr {
 void BSFixedString_ctor_char(void* str);
 void BSFixedString_ctor_2(void* dst, const void* src);
 void BSFixedString_dtor(void* str);
-int32_t BSResource_GetOrCreateStream(const char* name, StreamPtr* out, uint32_t unk, void* loc);
+int32_t BSResource_GetOrCreateStream(const char* name, BSTSmartPointer_BSResource_Stream* out, uint32_t unk, void* loc);
 
 struct FixedStr {
-    void* p;
+    void* pData;
     __forceinline FixedStr() { BSFixedString_ctor_char(this); }
     __forceinline ~FixedStr() { BSFixedString_dtor(this); }
 };
 
 struct InitObj {
-    StreamPtr sp; // +0x00
+    BSTSmartPointer_BSResource_Stream sp; // +0x00
     bool openOk;            // +0x08
     uint8_t pad09[7];
     FixedStr fs;  // +0x10
@@ -64,10 +64,10 @@ struct InitObj {
 
 struct BSIStream {
     void* vtbl;                // +0x00
-    Stream* stream;  // +0x08
-    bool isOpen;               // +0x10
+    Stream* spStream;  // +0x08
+    bool bValid;               // +0x10
     uint8_t pad11[7];
-    void* name;                // +0x18
+    void* FileName;                // +0x18
 
     BSIStream* Ctor(const char* fileName, void* loc, bool flag);
 };
@@ -78,28 +78,28 @@ BSIStream* BSIStream::Ctor(const char* apNameText, void* apOptionalStart, bool a
         InitObj init;
 
         if (BSResource_GetOrCreateStream(apNameText, &init.sp, 0, apOptionalStart) == BSResource::EC_NONE) {
-            Stream* s = init.sp.ptr;
+            Stream* s = init.sp.pPtr;
             bool b = (abFullReadHint && true);
             long mask = b ? 0xE : 0xA;
             long cur;
             do {
-                cur = s->flags;
-            } while (_InterlockedCompareExchange(&s->flags, cur | mask, cur) != cur);
+                cur = s->uiFlags;
+            } while (_InterlockedCompareExchange(&s->uiFlags, cur | mask, cur) != cur);
             init.openOk = (s->DoOpen() == 0);
         }
 
-        Stream* s = init.sp.ptr;
-        stream = s;
+        Stream* s = init.sp.pPtr;
+        spStream = s;
         if (s) {
-            long cur = s->flags;
+            long cur = s->uiFlags;
             long prev;
             do {
                 prev = cur;
-                cur = _InterlockedCompareExchange(&s->flags, cur + 0x1000, cur);
+                cur = _InterlockedCompareExchange(&s->uiFlags, cur + 0x1000, cur);
             } while (cur != prev);
         }
-        isOpen = init.openOk;
-        BSFixedString_ctor_2(&name, &init.fs);
+        bValid = init.openOk;
+        BSFixedString_ctor_2(&FileName, &init.fs);
         vtbl = &BSTIOStream_TIStream_BSIOStreamTraits_vftable;
     }
     vtbl = &BSIStream_vftable;
@@ -141,29 +141,29 @@ namespace BSResource
         virtual void DoGetName(BSFixedString& arName) const;
 
         uint32_t uiTotalSize;
-        long iFlagsAndRefCount;
+        long uiFlags;
 
         void IncRef()
         {
-            long iOld = iFlagsAndRefCount;
+            long iOld = uiFlags;
             long iPrev;
             do
             {
                 iPrev = iOld;
-                iOld = _InterlockedCompareExchange(&iFlagsAndRefCount, iOld + 0x1000, iOld);
+                iOld = _InterlockedCompareExchange(&uiFlags, iOld + 0x1000, iOld);
             } while (iOld != iPrev);
         }
 
         void DecRef()
         {
-            long iOld = iFlagsAndRefCount;
+            long iOld = uiFlags;
             long iPrev;
             long iNew;
             do
             {
                 iPrev = iOld;
                 iNew = iOld - 0x1000;
-                iOld = _InterlockedCompareExchange(&iFlagsAndRefCount, iNew, iOld);
+                iOld = _InterlockedCompareExchange(&uiFlags, iNew, iOld);
             } while (iOld != iPrev);
 
             if ((iNew & 0xfffff000) == 0)
@@ -206,14 +206,14 @@ struct BSIOStreamBase
         long iOld;
         do
         {
-            iOld = apStream->iFlagsAndRefCount;
-        } while (_InterlockedCompareExchange(&apStream->iFlagsAndRefCount, iOld | iBits, iOld) != iOld);
+            iOld = apStream->uiFlags;
+        } while (_InterlockedCompareExchange(&apStream->uiFlags, iOld | iBits, iOld) != iOld);
         return apStream->DoOpen();
     }
     BSIOStreamBase(const BSTSmartPointer<BSResource::Stream>& arspStream, bool abRead, bool abFullReadHint)
         : spStream(arspStream)
     {
-        if (spStream.pPtr && !(spStream.pPtr->iFlagsAndRefCount & 1))
+        if (spStream.pPtr && !(spStream.pPtr->uiFlags & 1))
         {
             uint32_t uiErr = Open(spStream.pPtr, abRead, abFullReadHint);
             bValid = true;
@@ -322,11 +322,11 @@ class BSTSmartPointer
 public:
 	~BSTSmartPointer()
 	{
-		if (pObject)
-			pObject->DecRef();
+		if (pPtr)
+			pPtr->DecRef();
 	}
 
-	T* pObject;
+	T* pPtr;
 };
 
 namespace BSTIOStream
@@ -352,7 +352,7 @@ public:
 // src: PC_PDB_2019 0x141cc5dc0
 BSIStream::~BSIStream()
 {
-	BSResource::Stream* pstream = spStream.pObject;
+	BSResource::Stream* pstream = spStream.pPtr;
 	if (pstream)
 	{
 		pstream->ClearOpenFlags();
@@ -415,15 +415,15 @@ struct BSTSmartPointerIntrusiveRefCount {
 };
 template <class T, class Policy> class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pointer(0) {}
-    BSTSmartPointer(const BSTSmartPointer& other) : pointer(other.pointer) {
-        if (other.pointer)
-            Policy::Acquire(other.pointer);
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(other.pPtr) {
+        if (other.pPtr)
+            Policy::Acquire(other.pPtr);
     }
-    ~BSTSmartPointer() { if (pointer) Policy::Release(pointer); }
-    T* operator->() const { return pointer; }
+    ~BSTSmartPointer() { if (pPtr) Policy::Release(pPtr); }
+    T* operator->() const { return pPtr; }
 private:
-    T* pointer;
+    T* pPtr;
 };
 namespace BSResource {
 ErrorCode GetOrCreateStream(const char*, BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount>&,
@@ -556,7 +556,7 @@ struct BSIOStreamTraits
 {
     BSTSmartPointer<BSResource::StreamBase> spStream;   // +00
     uint64_t uiPosition;               // +08
-    BSFixedString strFileName;         // +10
+    BSFixedString FileName;         // +10
 };
 
 namespace BSTIOStream

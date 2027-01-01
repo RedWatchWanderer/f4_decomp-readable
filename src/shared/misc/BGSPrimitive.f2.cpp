@@ -104,15 +104,15 @@ struct Vec {
 
 struct Source {
     uint64_t pad;
-    uint32_t field8;
-    Vec vec;
+    uint32_t eType;
+    Vec Radii;
 };
 
 bool BGSPrimitive_Compare(Source* a, Source* b)
 {
-    Vec v = a->vec;
-    if (b->vec.x != v.x || b->vec.y != v.y || b->vec.z != v.z) return true;
-    uint32_t d0 = a->field8, d1 = b->field8;
+    Vec v = a->Radii;
+    if (b->Radii.x != v.x || b->Radii.y != v.y || b->Radii.z != v.z) return true;
+    uint32_t d0 = a->eType, d1 = b->eType;
     if (d0 != d1) return true;
     return false;
 }
@@ -121,31 +121,31 @@ bool BGSPrimitive_Compare(Source* a, Source* b)
 // Stand-in for the source record; the function reads two floats, at +0 and +8.
 struct SourcePair
 {
-    float first;
+    float x;
     float unused04;
-    float second;
+    float z;
 };
 
 // Stand-in for the destination record; the three written fields are at +0xc, +0x10 and +0x14.
 struct DestinationPair
 {
     unsigned char unused00[0xc];
-    float firstAbs;
-    unsigned int cleared;
-    float secondAbs;
+    float Radii_x;
+    unsigned int Radii_y;
+    float Radii_z;
 };
 
 // Copies the absolute values of two source floats into the destination and clears the
 // dword slot between them.  // src: layout from the two loads and three stores
 void BGSPrimitivePlane_SetRadii(DestinationPair* destination, const SourcePair* source)
 {
-    float a = source->first;
-    float b = source->second;
+    float a = source->x;
+    float b = source->z;
     float aa = fabsf(a);
     float bb = fabsf(b);
-    destination->cleared = 0;
-    destination->firstAbs = aa;
-    destination->secondAbs = bb;
+    destination->Radii_y = 0;
+    destination->Radii_x = aa;
+    destination->Radii_z = bb;
 }
 
 // @f4 0x1401bc3a0  shared/misc/BGSPrimitive.cpp:304

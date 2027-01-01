@@ -14,13 +14,13 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* m_state; // +0x8
 };
 
 
 Object* hkMT19937RandomGenerator_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0;
+    apArg1->m_state = 0;
     return apArg1;
 }
 

@@ -24,7 +24,7 @@ struct ThreadScrapSTLAllocator_311cc0 {
 
 struct TopicInfoEventArguments {
     uint8_t pad00[0x28];
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct TopicInfoEventArgumentsFuncImpl {
@@ -69,7 +69,7 @@ std::_Func_impl<std::_Callable_obj<int, 0>, ThreadScrapSTLAllocator_311cc0, bool
         copy->capture0 = capture0;
         capture0 = ((TopicInfoEventArgumentsFuncImpl*)this)->capture0;
         if (capture0) {
-            _InterlockedIncrement(&capture0->refCount);
+            _InterlockedIncrement(&capture0->m_uiRefCount);
         }
         copy->capture0 = capture0;
         copy->capture1 = ((TopicInfoEventArgumentsFuncImpl*)this)->capture1;

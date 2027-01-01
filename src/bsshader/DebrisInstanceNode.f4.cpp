@@ -14,7 +14,7 @@ public:
 	BSFixedString(const char*);
 	~BSFixedString();
 
-	void* data;
+	void* pData;
 };
 
 struct DebrisInstanceNode
@@ -195,8 +195,8 @@ public:
   char pad38[0xf8];
   EffectState *effect;
   ShaderProperty *shaderProperty;
-  void *skin;
-  unsigned __int64 id;
+  void *spSkinInstance;
+  unsigned __int64 pRendererData;
 };
 
 struct UIPropCRC {
@@ -230,7 +230,7 @@ private:
 NiPointer<DebrisInstanceNode> DebrisInstanceNode::Interpose(BSGeometry *geom) {
   if (!geom)
     return NiPointer<DebrisInstanceNode>();
-  if (geom->skin)
+  if (geom->spSkinInstance)
     return NiPointer<DebrisInstanceNode>();
   ShaderProperty *prop = geom->shaderProperty;
   if (!prop || prop->GetRTTI() != &BSLightingShaderProperty_ms_RTTI || (prop->flags & 0x2000000000000000) > 0)
@@ -257,7 +257,7 @@ NiPointer<DebrisInstanceNode> DebrisInstanceNode::Interpose(BSGeometry *geom) {
   db.b1 = (prop->flags & 0x1000) > 0;
   unsigned uipropCRC = 0;
   BSCRC32_GenerateCRC(uipropCRC, &db, 0x20, 0);
-  unsigned __int64 key = ((unsigned __int64)uipropCRC << 32) | geom->id;
+  unsigned __int64 key = ((unsigned __int64)uipropCRC << 32) | geom->pRendererData;
   DebrisInstanceNode *node = new DebrisInstanceNode(key, geom);
   if (geom->parent)
     geom->parent->AttachChild(node, true);

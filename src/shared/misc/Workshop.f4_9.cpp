@@ -42,7 +42,7 @@ public:
         MemoryManager::Instance().Deallocate(apMem, false);
     }
 
-    long iRefCount;
+    long uiRefCount;
 };
 
 // Intrusive ref-counted pointer for ExtraDataList inside NEW_REFR_DATA.
@@ -51,7 +51,7 @@ struct ExtraDataListSmartPtr {
     __forceinline ~ExtraDataListSmartPtr()
     {
         ExtraDataList* p = pPtr;
-        if (p && _InterlockedDecrement(&p->iRefCount) == 0) {
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }
@@ -66,42 +66,42 @@ class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
     NEW_REFR_DATA(const NiPoint3& arLocation, const NiPoint3& arAngle, TESBoundObject* apObject, TESObjectCELL* apInterior, TESWorldSpace* apWorld)
         : kLocation(arLocation)
-        , kAngle(arAngle)
+        , kDirection(arAngle)
         , pObject(apObject)
         , pInterior(apInterior)
         , pWorld(apWorld)
         , pReference(nullptr)
         , pAddMarker(nullptr)
-        , pUnk48(nullptr)
+        , pAdditionalData(nullptr)
         , spExtra()
-        , pUnk58(nullptr)
-        , pUnk60(nullptr)
+        , pInstanceFilter(nullptr)
+        , pModExtra(nullptr)
         , bForcePersist(false)
         , bClearStillLoading(false)
         , bInitiallyDisabled(false)
-        , bIsTemp(true)
-        , bUnk6C(false)
+        , bClearStillLoadingFlag(true)
+        , bInitializeScripts(false)
         , bUnk6D(false)
     {}
 
     virtual void HandleExterior();
 
     NiPoint3 kLocation;             // 0x08
-    NiPoint3 kAngle;                // 0x14
+    NiPoint3 kDirection;                // 0x14
     TESBoundObject* pObject;        // 0x20
     TESObjectCELL* pInterior;       // 0x28
     TESWorldSpace* pWorld;          // 0x30
     TESObjectREFR* pReference;      // 0x38
     BGSPrimitive* pAddMarker;               // 0x40
-    void* pUnk48;                   // 0x48
+    void* pAdditionalData;                   // 0x48
     ExtraDataListSmartPtr spExtra;  // 0x50
-    INSTANCE_FILTER* pUnk58;                   // 0x58
-    BGSObjectInstanceExtra* pUnk60;                   // 0x60
+    INSTANCE_FILTER* pInstanceFilter;                   // 0x58
+    BGSObjectInstanceExtra* pModExtra;                   // 0x60
     bool bForcePersist;             // 0x68
     bool bClearStillLoading;        // 0x69
     bool bInitiallyDisabled;        // 0x6a
-    bool bIsTemp;                   // 0x6b
-    bool bUnk6C;                    // 0x6c
+    bool bClearStillLoadingFlag;                   // 0x6b
+    bool bInitializeScripts;                    // 0x6c
     bool bUnk6D;                    // 0x6d
 };
 
@@ -121,10 +121,10 @@ namespace Workshop {
 
 // src: PC_PDB_2019 (struct name). Reasoned layout of camera look origin/direction and cell/worldspace pointers.
 struct ContextData {
-    NiPoint3 kLookPos;          // 0x00
-    NiPoint3 kLookDir;          // 0x0c
+    NiPoint3 LookPos;          // 0x00
+    NiPoint3 LookDir;          // 0x0c
     uint64_t uiUnk18;           // 0x18
-    TESObjectCELL* pCell;       // 0x20
+    TESObjectCELL* pParentCell;       // 0x20
     TESWorldSpace* pWorldSpace; // 0x28
 };
 
@@ -132,11 +132,11 @@ struct ContextData {
 void InitializePlacementReference(const ContextData& arContext, TESBoundObject& arBaseObject)
 {
     NiPoint3 kPos = (arBaseObject.GetBoundXYSize() > 0.0f)
-        ? (arContext.kLookPos + arContext.kLookDir * arBaseObject.GetBoundXYSize())
-        : (arContext.kLookPos + arContext.kLookDir * Workshop_PlacementItemTranslLS_y);
+        ? (arContext.LookPos + arContext.LookDir * arBaseObject.GetBoundXYSize())
+        : (arContext.LookPos + arContext.LookDir * Workshop_PlacementItemTranslLS_y);
     kPos.z -= 1000.0f;
 
-    NEW_REFR_DATA refData(kPos, NiPoint3_ZERO, &arBaseObject, arContext.pCell, arContext.pWorldSpace);
+    NEW_REFR_DATA refData(kPos, NiPoint3_ZERO, &arBaseObject, arContext.pParentCell, arContext.pWorldSpace);
     Workshop_hPlacementItem = BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
 }
 

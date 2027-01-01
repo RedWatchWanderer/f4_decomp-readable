@@ -179,13 +179,13 @@ namespace ns_GuideEffect_lambda_c81bac20_operator_call {
 struct Asset
 {
     void* vtable;
-    uint32_t resourceMetadata;
-    volatile uint32_t referenceState;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 struct AssetRegistry
 {
-    void* registryState;
+    void* pRootLocation;
 };
 
 struct AssetManager
@@ -203,12 +203,12 @@ bool GuideEffect_lambda_c81bac20_operator_call(const void*, Asset* const& aHandl
     AssetManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     const uint32_t kindMask = 0x70000000u;
     const uint32_t kindStep = 0x10000000u;
-    const uint32_t kind = asset->referenceState & kindMask;
+    const uint32_t kind = asset->Ctrl & kindMask;
     // Apply the registry operation to the first two asset kinds.
     if (((kind - kindStep) & ~kindStep) == 0)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&manager->registry, asset);
-        (void)asset->referenceState;
+        (void)asset->Ctrl;
     }
     return true;
 }
@@ -237,7 +237,7 @@ namespace ns_GuideEffect_lambda_b27ff77c_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -249,11 +249,11 @@ bool GuideEffect_lambda_b27ff77c_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -300,18 +300,18 @@ struct Iterator {
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
+    uint32_t uiSize;
     uint8_t pad[0x18];
-    Entry* entries;
+    Entry* pTable;
 
     Iterator begin()
     {
         Iterator it = { 0, 0 };
-        if (entries) {
-            it.current = entries;
-            it.limit = entries + count;
+        if (pTable) {
+            it.current = pTable;
+            it.limit = pTable + uiSize;
             it.Skip();
         }
         return it;
@@ -319,8 +319,8 @@ struct Table {
 
     Entry* end()
     {
-        if (entries)
-            return entries + count;
+        if (pTable)
+            return pTable + uiSize;
         return 0;
     }
 };
@@ -328,7 +328,7 @@ struct Table {
 extern int FindNearestObjectiveFunctor_operator_call(void* visitor, Entry* entry, void* value);
 
 // Calls a visitor on each used entry of a hash table until it returns something other than 1.
-void BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor(Table* table, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor(BSTScatterTableBase* table, void* aFunctor)
 {
     Iterator it = table->begin();
     Entry* end = table->end();
@@ -382,7 +382,7 @@ public:
     void PlayerCharacter_ForEachQuestTarget_FindNearestObjectiveFunctor(TableVisitor& visitor);
 
     char unk000[0x630];
-    BSSpinLock lock;  // 630
+    BSSpinLock QuestTargetLock;  // 630
     char unk638[0x7f8 - 0x638];
     GuardedTable table;  // 7f8
 };
@@ -390,7 +390,7 @@ public:
 // Visits the table while holding the spin lock.
 void GuardedTableOwner::PlayerCharacter_ForEachQuestTarget_FindNearestObjectiveFunctor(TableVisitor& visitor)
 {
-    BSAutoSpinLock locker(&lock);
+    BSAutoSpinLock locker(&QuestTargetLock);
     table.BSTScatterTableBase_ForEachImpl_FindNearestObjectiveFunctor(visitor);
 }
 
@@ -416,7 +416,7 @@ namespace ns_BGSLoadGameBuffer_LoadFormID_Hazard_BSUntypedPointerHandle_21_5 {
 struct TESObjectREFR
 {
     char unk00[0x28];
-    unsigned int flags28;
+    unsigned int m_uiRefCount;
 };
 
 // The game's own type descriptors: TESForm (the source type) and the target type.
@@ -439,7 +439,7 @@ bool BGSLoadGameBuffer_LoadFormID_Hazard_BSUntypedPointerHandle_21_5(void* a_obj
     bool ok = BGSLoadGameBuffer_LoadFormID(a_object, &id);
     TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast(
         TESForm_GetFormByNumericID(id), 0, TESForm_RTTI_Type_Descriptor, Hazard_RTTI_Type_Descriptor, 0);
-    if (ref && (ref->flags28 & 0x3ff) == 0) {
+    if (ref && (ref->m_uiRefCount & 0x3ff) == 0) {
         dst->iBits = BSUntypedPointerHandle_21_5_hNull_address;
         return ok;
     }
@@ -526,14 +526,14 @@ extern void* GuideEffect_vftable[];
 
 // src: BSTArray.h note
 struct ArrayHeap {
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
     ArrayHeap() { BSTArrayHeapAllocator_ctor(this); }
 };
 
 // src: BSTArray.h note
 struct ArrayCount {
-    uint32_t size;
+    uint32_t iSize;
     ArrayCount() { BSTArrayBase_ctor(this); }
 };
 
@@ -730,7 +730,7 @@ public:
     GuideEffect* GuideEffect_scalar_deleting_dtor(uint32_t flags);
 
     uint8_t            base[0xB0]; // the ActiveEffect part
-    LocalBSTArray targets;    // 0xB0
+    LocalBSTArray hazardsA;    // 0xB0
 };
 
 void ActiveEffect_dtor(GuideEffect* effect) throw(); // ActiveEffect destructor
@@ -739,7 +739,7 @@ void ActiveEffect_dtor(GuideEffect* effect) throw(); // ActiveEffect destructor
 // when asked.
 GuideEffect* GuideEffect::GuideEffect_scalar_deleting_dtor(uint32_t flags)
 {
-    targets.Destroy();
+    hazardsA.Destroy();
     ActiveEffect_dtor(this);
     if (flags & 1)
     {
@@ -874,13 +874,13 @@ struct HandleEntry {
 
 struct BSHandleRefObject {
     uint8_t pad00[0x08];
-    uint32_t uiRefCount;
+    uint32_t m_uiRefCount;
 
-    bool IsHandleValid() const { return ((uiRefCount >> 10) & 1) != 0; }
-    uint32_t GetHandleEntryIndex() const { return uiRefCount >> 11; }
+    bool IsHandleValid() const { return ((m_uiRefCount >> 10) & 1) != 0; }
+    uint32_t GetHandleEntryIndex() const { return m_uiRefCount >> 11; }
     void SetHandleEntryIndex(uint32_t idx) {
-        uiRefCount &= 0x3FFu;
-        uiRefCount |= (idx << 11) | 0x400u;
+        m_uiRefCount &= 0x3FFu;
+        m_uiRefCount |= (idx << 11) | 0x400u;
     }
 };
 
@@ -956,25 +956,25 @@ BSPointerHandle __fastcall CreateHandle(Hazard* apPtr) {
 
 // @f4 0x140c5f0a0  bsmain/bspointerhandlemanager.h:534
 namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_GetHandle {
-struct Source
+struct Hazard
 {
     uint8_t unknown000[0x28];
-    uint32_t unknown028;
+    uint32_t m_uiRefCount;
 };
 
-struct Object
+struct BSPointerHandle_Hazard
 {
-    uint32_t unknown000;
+    uint32_t iBits;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-Object* BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(Object* object, const Source* source);
+BSPointerHandle_Hazard* BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(BSPointerHandle_Hazard* object, const Hazard* source);
 
-Object* BSPointerHandleManagerInterface_Hazard_HandleManager_GetHandle(Object* object, const Source* apPtr)
+BSPointerHandle_Hazard* BSPointerHandleManagerInterface_Hazard_HandleManager_GetHandle(BSPointerHandle_Hazard* object, const Hazard* apPtr)
 {
-    if (apPtr && (apPtr->unknown028 & 0x3ff) == 0) {
-        object->unknown000 = BSUntypedPointerHandle_21_5_hNull;
+    if (apPtr && (apPtr->m_uiRefCount & 0x3ff) == 0) {
+        object->iBits = BSUntypedPointerHandle_21_5_hNull;
         return object;
     }
     BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(object, apPtr);

@@ -37,17 +37,17 @@ struct DestructibleObjectStage
     uint8_t cHealthPercentage;
     uint8_t cFlags;
     uint8_t pad03;
-    uint32_t uiSelfDamagePerSecond;
+    uint32_t iSelfDamagePerSecond;
     BGSExplosion* pExplosion;
 };
 
 struct DestructibleObjectData
 {
-    uint32_t uiHealth;
+    uint32_t iHealth;
     uint8_t cNumStages;
     uint8_t cFlags;
     uint8_t pad06[2];
-    DestructibleObjectStage** pStages;
+    DestructibleObjectStage** pStagesArray;
 };
 
 class BGSDestructibleObjectForm
@@ -82,7 +82,7 @@ bool BGSDestructibleObjectForm::CalculateDangerousExplosionResults(
             }
             else
             {
-                ucHealthPercent = static_cast<uint8_t>(FloatCeil((fcurrentHealth * 100.0f) / static_cast<float>(pdata->uiHealth)));
+                ucHealthPercent = static_cast<uint8_t>(FloatCeil((fcurrentHealth * 100.0f) / static_cast<float>(pdata->iHealth)));
             }
 
             if (ucHealthPercent != 0)
@@ -91,13 +91,13 @@ bool BGSDestructibleObjectForm::CalculateDangerousExplosionResults(
                 DestructibleObjectStage* pPrevStage = nullptr;
                 for (uint32_t i = 0; i < pdata->cNumStages && ftotalTime < afTime; ++i)
                 {
-                    DestructibleObjectStage* pstage = pdata->pStages[i];
+                    DestructibleObjectStage* pstage = pdata->pStagesArray[i];
                     uint8_t ucStagePct = pstage->cHealthPercentage;
                     if (ucStagePct < ucHealthPercent)
                     {
                         uint32_t uiPctDiff = pPrevStage ? (pPrevStage->cHealthPercentage - ucStagePct) : (ucHealthPercent - ucStagePct);
-                        float fdamage = static_cast<float>(pdata->uiHealth * uiPctDiff) * 0.01f;
-                        uint32_t uiSelfDPS = pPrevStage ? pPrevStage->uiSelfDamagePerSecond : 0;
+                        float fdamage = static_cast<float>(pdata->iHealth * uiPctDiff) * 0.01f;
+                        uint32_t uiSelfDPS = pPrevStage ? pPrevStage->iSelfDamagePerSecond : 0;
                         ftotalTime += fdamage / (static_cast<float>(uiSelfDPS) + afDPS);
 
                         BGSExplosion* pExplosion = pstage->pExplosion;

@@ -47,7 +47,7 @@ class TESForm
 public:
     static TESForm* GetFormByNumericID(uint32_t aFormID);
     uint8_t pad08[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 class TESIdleForm : public TESForm {};
 struct IdleMovementData;
@@ -130,7 +130,7 @@ bool MovementControllerNPC::RetrieveIdleData(uint32_t aIdleFormIDC, BSFixedStrin
 {
     bool result = false;
     TESForm* form = TESForm::GetFormByNumericID(aIdleFormIDC);
-    TESIdleForm* idle = (form && form->formType == 0x51) ? (TESIdleForm*)form : 0;
+    TESIdleForm* idle = (form && form->cFormType == 0x51) ? (TESIdleForm*)form : 0;
     BSTArray<InteractionUtils::InteractionData, BSScrapArrayAllocator> interactionData(32);
     if (idle && InteractionUtils_GetInteractionDataForIdle(pActor, *idle, arDynamicIdleNameC, interactionData) && interactionData.size)
         result = MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(pActor, (InteractionUtils::InteractionData*)interactionData.QBuffer(), arResultData, arMovementType != IMovementSelectIdle::kPrimary);
@@ -161,7 +161,7 @@ public:
     TESObjectREFR* spTargetRef;
     BGSAction* pAction;
     ACTIONPRIORITY ePriority;
-    Data actionData;
+    Data ActionData;
 };
 class ActionOutput {
 public:
@@ -474,7 +474,7 @@ class PathingStreamSaveGame : public BSPathingStreamWrite {
 public:
   PathingStreamSaveGame(BGSSaveGameBuffer *apBuffer);
   virtual ~PathingStreamSaveGame();
-  BGSSaveGameBuffer *pBuffer;
+  BGSSaveGameBuffer *apSaveGameBuffer;
 };
 
 class MovementMessage : public BSIntrusiveRefCounted {
@@ -573,10 +573,10 @@ struct OptWarpToMessage {
 
 namespace {
 struct SaveArbiter {
-  BSPathingStreamWrite *pStream;
+  BSPathingStreamWrite *rWriteBuffer;
 };
 struct SaveAgent {
-  BSPathingStreamWrite *pStream;
+  BSPathingStreamWrite *rWriteBuffer;
 };
 }
 
@@ -689,11 +689,11 @@ void MovementControllerNPC::SaveGame(BGSSaveFormBuffer &arStream) const {
 
   saveStream.Write(spArbitersA.size);
   SaveArbiter saveArbiters;
-  saveArbiters.pStream = &saveStream;
+  saveArbiters.rWriteBuffer = &saveStream;
   BSTArray_ForEach_ActiveArbiterSmartPtr(&spArbitersA, saveArbiters);
   saveStream.Write(spAgentsA.size);
   SaveAgent saveAgents;
-  saveAgents.pStream = &saveStream;
+  saveAgents.rWriteBuffer = &saveStream;
   BSTArray_ForEach_SaveAgent(&spAgentsA, saveAgents);
 
   if (psavingActor && Actor_ShouldSaveAnimationData(psavingActor)) {
@@ -833,10 +833,10 @@ private:
   void ForceCurrentMovementType(MOVEMENT_TYPE);
 };
 struct LoadAgent {
-  MovementControllerNPC *pController;
+  MovementControllerNPC *rController;
 };
 struct LoadArbiter {
-  MovementControllerNPC *pController;
+  MovementControllerNPC *rController;
 };
 template <class T, template <class> class Policy, unsigned N>
 class BSTPathingFactoryManager {
@@ -987,7 +987,7 @@ public:
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
-    IMovementControllerDataTracker* pUnknown118;
+    IMovementControllerDataTracker* pDataTracker;
     void* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
@@ -1030,7 +1030,7 @@ class BSPathingLocation {
 public:
     BSPathingLocation(const BSPathingLocation& arLocation);
 
-    NiPoint3 Position;
+    NiPoint3 Location;
     uint32_t unk0c;
     const BSNavmeshInfo* pNavMesh;
     void* pNavMeshes;
@@ -1122,7 +1122,7 @@ class BSFixedString {
 public:
     ~BSFixedString();
 
-    const char* data;
+    const char* pData;
 };
 
 void BSFixedString_ctor(BSFixedString* string);
@@ -1165,24 +1165,24 @@ public:
 };
 
 // Holds a reference to an Unknown_Object.
-class Unknown_Ptr {
+class BSTSmartPointer_MovementArbiter {
 public:
-    Unknown_Ptr() : object(nullptr) {}
-    ~Unknown_Ptr()
+    BSTSmartPointer_MovementArbiter() : pPtr(nullptr) {}
+    ~BSTSmartPointer_MovementArbiter()
     {
-        MovementArbiter* held = object;
+        MovementArbiter* held = pPtr;
         if (held && !_InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount))) {
             delete held;
         }
     }
-    Unknown_Ptr& operator=(MovementArbiter* other)
+    BSTSmartPointer_MovementArbiter& operator=(MovementArbiter* other)
     {
-        if (other != object) {
-            MovementArbiter* old = object;
+        if (other != pPtr) {
+            MovementArbiter* old = pPtr;
             if (other) {
                 _InterlockedIncrement(reinterpret_cast<long*>(&other->uiRefCount));
             }
-            object = other;
+            pPtr = other;
             if (old && !_InterlockedDecrement(reinterpret_cast<long*>(&old->uiRefCount))) {
                 delete old;
             }
@@ -1190,7 +1190,7 @@ public:
         return *this;
     }
 
-    MovementArbiter* object;
+    MovementArbiter* pPtr;
 };
 
 class Unknown_Value {
@@ -1199,32 +1199,32 @@ public:
     virtual MovementArbiter* Create();
 };
 
-struct Unknown_Entry {
-    const char* key;
-    Unknown_Value* value;
-    Unknown_Entry* next;
+struct BSTScatterTableEntry {
+    const char* Key;
+    Unknown_Value* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 
 // A manager holding a hash table of values keyed by name, its entries in a buffer of its own.
-class LocalUnknown {
+class BSTFactoryManager {
 public:
-    Unknown_Entry* Find(const BSFixedString& key) const
+    BSTScatterTableEntry* Find(const BSFixedString& key) const
     {
-        Unknown_Entry* result = nullptr;
+        BSTScatterTableEntry* result = nullptr;
         uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
-        if (entries) {
-            Unknown_Entry* entry = &entries[hash & (capacity - 1)];
-            if (entry && entry->next) {
+        BSCRC32_GenerateCRC_uint64(&hash, key.pData, 0);
+        if (Factories_pTable) {
+            BSTScatterTableEntry* entry = &Factories_pTable[hash & (Factories_uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key.data) {
+                    if (entry->Key == key.pData) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != Factories_pTerminator);
             }
         }
         return result;
@@ -1232,22 +1232,22 @@ public:
 
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t unk14;
-    Unknown_Entry* sentinel;
-    Unknown_Entry buffer[32];
-    Unknown_Entry* entries;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry* Factories_pTerminator;
+    BSTScatterTableEntry Factories_Buffer[32];
+    BSTScatterTableEntry* Factories_pTable;
 };
 
-LocalUnknown* BSTSingletonImplicit_QInstance_MovementArbiter();
+BSTFactoryManager* BSTSingletonImplicit_QInstance_MovementArbiter();
 
 class UnknownCopy;
-bool MovementControllerAI_GetMovementArbiter(UnknownCopy* owner, BSFixedString* name, Unknown_Ptr* out);
+bool MovementControllerAI_GetMovementArbiter(UnknownCopy* owner, BSFixedString* name, BSTSmartPointer_MovementArbiter* out);
 
 class Unknown {
 public:
-    UnknownCopy* unk00;
+    UnknownCopy* rController;
 
     int LoadArbiter_operator_call(BSPathingStreamRead* arg);
 };
@@ -1262,20 +1262,20 @@ int Unknown::LoadArbiter_operator_call(BSPathingStreamRead* arReadBuffer)
     bool ucarbiterType;
     arReadBuffer->DoRead(&ucarbiterType);
     MovementArbiter_GetTypeFromSaveType(ucarbiterType, &arbiterType);
-    Unknown_Ptr sparbiter;
-    if (!MovementControllerAI_GetMovementArbiter(unk00, &arbiterType, &sparbiter)) {
+    BSTSmartPointer_MovementArbiter sparbiter;
+    if (!MovementControllerAI_GetMovementArbiter(rController, &arbiterType, &sparbiter)) {
         MovementArbiter* found = nullptr;
-        Unknown_Entry* entry = BSTSingletonImplicit_QInstance_MovementArbiter()->Find(arbiterType);
+        BSTScatterTableEntry* entry = BSTSingletonImplicit_QInstance_MovementArbiter()->Find(arbiterType);
         if (entry) {
-            Unknown_Value* value = entry->value;
+            Unknown_Value* value = entry->Value;
             if (value) {
                 found = value->Create();
             }
         }
         sparbiter = found;
     }
-    if (sparbiter.object) {
-        sparbiter.object->LoadGame(arReadBuffer);
+    if (sparbiter.pPtr) {
+        sparbiter.pPtr->LoadGame(arReadBuffer);
     } else {
         result = 0;
     }

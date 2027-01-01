@@ -82,7 +82,7 @@ public:
     void SetKillQueued(bool abQueued);
 
     uint64_t uiUnknown110;   // meaning unknown
-    uint64_t uiUnknown118;   // meaning unknown
+    uint64_t pPostUpdateDispelList;   // meaning unknown
     uint64_t uiUnknown120;   // meaning unknown
     uint64_t uiUnknown128;   // meaning unknown
     uint64_t uiUnknown130;   // meaning unknown

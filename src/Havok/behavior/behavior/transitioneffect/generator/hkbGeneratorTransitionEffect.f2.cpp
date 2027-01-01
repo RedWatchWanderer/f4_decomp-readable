@@ -284,7 +284,7 @@ public:
   float m_duration, m_localTime, m_playbackSpeed;
   hkInt8 m_numSyncPoints;
   hkBool m_isCyclic, m_isMirrored, m_isAdditive;
-  char m_syncPointsOfInterval[0x10];
+  char m_activeInterval_m_syncPoints[0x10];
   float m_fraction;
   float m_nativePlaybackSpeed;
 };

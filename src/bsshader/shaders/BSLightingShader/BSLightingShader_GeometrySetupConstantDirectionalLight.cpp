@@ -54,7 +54,7 @@ class RenderTargetManager {
 public:
     void SetTextureDepth(unsigned int uiIndex, int iDepth);
 
-    RenderTargetData RenderTargets[100];
+    RenderTargetData pRenderTargetDataA[100];
     DepthStencilTargetData DepthStencilTargets[13];
 };
 

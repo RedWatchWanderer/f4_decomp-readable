@@ -4,10 +4,10 @@
 // @f4 0x14126f930  game/interface/menus/FavoritesMenu.cpp:113
 class BSFixedString {
 public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 class InputEvent {
@@ -32,11 +32,11 @@ class IDInputEvent : public InputEvent {
 
 class ButtonEvent : public IDInputEvent {
 public:
-    bool IsUp() const { return 0.0f == value && 0.0f <= heldDownSecs; }
+    bool IsUp() const { return 0.0f == fValue && 0.0f <= fHeldDownSecs; }
 
 private:
-    float value;
-    float heldDownSecs;
+    float fValue;
+    float fHeldDownSecs;
 };
 
 namespace UserEvents {

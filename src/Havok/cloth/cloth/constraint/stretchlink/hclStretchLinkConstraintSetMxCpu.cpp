@@ -16,22 +16,22 @@ void hclConstraintSet_ctor_hclConstraintSetType(void* object, int type); // base
 // A Havok hkArray header: data, size, capacity with the 'not owned' bit.
 struct LocalHkArray
 {
-    void*    data;     // 0x00
-    int32_t  size;     // 0x08
-    uint32_t capacity; // 0x0c
+    void*    m_data;     // 0x00
+    int32_t  m_size;     // 0x08
+    uint32_t m_capacityAndFlags; // 0x0c
 
     void InitCapacityFirst()
     {
-        capacity = 0x80000000;
-        data = NULL;
-        size = 0;
+        m_capacityAndFlags = 0x80000000;
+        m_data = NULL;
+        m_size = 0;
     }
 
     void Init()
     {
-        data = NULL;
-        size = 0;
-        capacity = 0x80000000;
+        m_data = NULL;
+        m_size = 0;
+        m_capacityAndFlags = 0x80000000;
     }
 };
 
@@ -42,16 +42,16 @@ struct ConstraintSet
 
     void**       vtable; // 0x00
     uint8_t      unk08[0x18];
-    LocalHkArray   links;  // 0x20
-    LocalHkArray   extra;  // 0x30
+    LocalHkArray   m_batches;  // 0x20
+    LocalHkArray   m_singles;  // 0x30
 };
 
 ConstraintSet* ConstraintSet::hclStretchLinkConstraintSetMx_ctor()
 {
     hclConstraintSet_ctor_hclConstraintSetType(this, HCL_CONSTRAINTSET_STRETCH_LINK_MX);
     vtable = hclStretchLinkConstraintSetMx_vftable;
-    links.InitCapacityFirst();
-    extra.Init();
+    m_batches.InitCapacityFirst();
+    m_singles.Init();
     return this;
 }
 

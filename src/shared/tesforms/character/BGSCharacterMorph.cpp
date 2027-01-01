@@ -20,12 +20,12 @@
 
 // @f4 0x1402a2c30  shared/tesforms/character/BGSCharacterMorph.cpp:69
 namespace ns_BGSCharacterMorph_Transform_operator_assign {
-struct LocalS { uint32_t f0,f1,f2,f3,f4,f5,f6,f7,f8; };
+struct LocalS { uint32_t kPosition_x,kPosition_y,kPosition_z,kRotation_x,kRotation_y,kRotation_z,kScale_x,kScale_y,kScale_z; };
 void BGSCharacterMorph_Transform_operator_assign(LocalS* self, LocalS* arCopy)
 {
-    self->f0 = arCopy->f0; self->f1 = arCopy->f1; self->f2 = arCopy->f2;
-    self->f3 = arCopy->f3; self->f4 = arCopy->f4; self->f5 = arCopy->f5;
-    self->f6 = arCopy->f6; self->f7 = arCopy->f7; self->f8 = arCopy->f8;
+    self->kPosition_x = arCopy->kPosition_x; self->kPosition_y = arCopy->kPosition_y; self->kPosition_z = arCopy->kPosition_z;
+    self->kRotation_x = arCopy->kRotation_x; self->kRotation_y = arCopy->kRotation_y; self->kRotation_z = arCopy->kRotation_z;
+    self->kScale_x = arCopy->kScale_x; self->kScale_y = arCopy->kScale_y; self->kScale_z = arCopy->kScale_z;
 }
 }   // namespace ns_BGSCharacterMorph_Transform_operator_assign
 
@@ -44,18 +44,18 @@ struct Row {
 };
 
 struct Mat3x3 {
-    Row r0;
-    Row r1;
-    Row r2;
+    Row kPosition;
+    Row kRotation;
+    Row kScale;
 
     void BGSCharacterMorph_Transform_operator_add_assign(Mat3x3* arAddend);
 };
 
 void Mat3x3::BGSCharacterMorph_Transform_operator_add_assign(Mat3x3* arAddend)
 {
-    r0 += arAddend->r0;
-    r1 += arAddend->r1;
-    r2 += arAddend->r2;
+    kPosition += arAddend->kPosition;
+    kRotation += arAddend->kRotation;
+    kScale += arAddend->kScale;
 }
 
 // @f4 0x1402a2d70  shared/tesforms/character/BGSCharacterMorph.cpp:60
@@ -111,15 +111,15 @@ struct FaceMorphValues {
 };
 
 struct MorphWriter {
-  unsigned char *begin;
-  unsigned length;
-  unsigned char *cursor;
+  unsigned char *BufferA;
+  unsigned uiSize;
+  unsigned char *pLoc;
 
   void write(float value) {
     const unsigned char *bytes = reinterpret_cast<const unsigned char *>(&value);
     for (unsigned i = 0; i < sizeof(value); ++i) {
-      *cursor = bytes[i];
-      ++cursor;
+      *pLoc = bytes[i];
+      ++pLoc;
     }
   }
 };
@@ -435,14 +435,14 @@ void* BGSCharacterMorph_lambda_8bf1454f_ctor(void** self, void* value) { *self =
 
 // @f4 0x1402a3840  bssystem/BSBasicStreamer.h:141
 namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float {
-struct LocalS { char pad0[0x10]; char* p; };
-LocalS* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float(LocalS* self, float aValue)
+struct BSStreamer_BaseT_BSStreamer_ScrapAllocator { char pad0[0x10]; char* pLoc; };
+BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float(BSStreamer_BaseT_BSStreamer_ScrapAllocator* self, float aValue)
 {
     char* b = (char*)&aValue;
-    *self->p++ = b[0];
-    *self->p++ = b[1];
-    *self->p++ = b[2];
-    *self->p++ = b[3];
+    *self->pLoc++ = b[0];
+    *self->pLoc++ = b[1];
+    *self->pLoc++ = b[2];
+    *self->pLoc++ = b[3];
     return self;
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_float
@@ -661,11 +661,11 @@ namespace ns_BSTScatterTableKernel_GetAt_BGSCharacterMorph {
 struct Key;
 struct Value;
 
-struct HashEntry
+struct BSTScatterTableEntry
 {
     const Key* key;
     Value* value;
-    HashEntry* next;
+    BSTScatterTableEntry* pNext;
 };
 
 struct HashTable
@@ -673,15 +673,15 @@ struct HashTable
     uint32_t freeCount;
     uint32_t capacity;
     uint32_t freeSearchIndex;
-    HashEntry* chainEnd;
+    BSTScatterTableEntry* chainEnd;
 
-    HashEntry* Find(HashEntry* entries, uint32_t hash, const Key* const* key) const
+    BSTScatterTableEntry* Find(BSTScatterTableEntry* entries, uint32_t hash, const Key* const* key) const
     {
-        HashEntry* found = 0;
+        BSTScatterTableEntry* found = 0;
         if (entries)
         {
-            HashEntry* entry = entries + (hash & (capacity - 1));
-            if (entry && entry->next)
+            BSTScatterTableEntry* entry = entries + (hash & (capacity - 1));
+            if (entry && entry->pNext)
             {
                 const Key* wanted = *key;
                 do
@@ -691,7 +691,7 @@ struct HashTable
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
                 while (entry && entry != chainEnd);
             }
@@ -700,10 +700,10 @@ struct HashTable
     }
 };
 
-bool BSTScatterTableKernel_GetAt_BGSCharacterMorph(const HashTable* table, HashEntry* apTable, uint32_t auiHashValue,
+bool BSTScatterTableKernel_GetAt_BGSCharacterMorph(const HashTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue,
     const Key* const* aKey, Value** aValue)
 {
-    HashEntry* entry = table->Find(apTable, auiHashValue, aKey);
+    BSTScatterTableEntry* entry = table->Find(apTable, auiHashValue, aKey);
     const bool found = entry != 0;
     if (found)
         *aValue = entry->value;
@@ -719,19 +719,19 @@ class BSFixedString
 public:
 	BSFixedString(const BSFixedString& a_other) throw();
 
-	const char* m_data;
+	const char* pData;
 };
 
 // One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
 // null marks a free slot).
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	BSFixedString m_key;           // 00
-	void* m_value;                 // 08
-	ScatterEntry* m_next;     // 10
+	BSFixedString Key;           // 00
+	void* Value;                 // 08
+	BSTScatterTableEntry* pNext;     // 10
 
-	ScatterEntry(const BSFixedString& a_key, void* const& a_value, ScatterEntry* a_next) :
-		m_key(a_key), m_value(a_value), m_next(a_next)
+	BSTScatterTableEntry(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry* a_next) :
+		Key(a_key), Value(a_value), pNext(a_next)
 	{
 	}
 };
@@ -740,7 +740,7 @@ struct ScatterEntry
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_TransformMinMax(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_TransformMinMax(BSTScatterTableEntry* a_entry, BSTScatterTableEntry* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -748,56 +748,56 @@ struct ScatterTable
 	uint32_t m_size;               // 04
 	uint32_t m_free;               // 08
 	uint32_t m_lastFree;           // 0C
-	ScatterEntry* m_eolPtr;   // 10
+	BSTScatterTableEntry* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_TransformMinMax(ScatterEntry* a_entries);
+	BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TransformMinMax(BSTScatterTableEntry* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
-	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
+	BSTScatterTableEntry* Find(BSTScatterTableEntry* a_start, const BSFixedString& a_key) const
 	{
-		ScatterEntry* iter = a_start;
+		BSTScatterTableEntry* iter = a_start;
 		do {
-			if (iter->m_key.m_data == a_key.m_data) {
+			if (iter->Key.pData == a_key.pData) {
 				return iter;
 			}
-			iter = iter->m_next;
+			iter = iter->pNext;
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSCharacterMorph_TransformMinMax_NoOpPreviousValueFunctor(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->m_next) {
-			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
+		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
+		if (!entry->pNext) {
+			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, aKey);
+			BSTScatterTableEntry* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = aValue;
+				found->Value = aValue;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TransformMinMax(a_entries);
+				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TransformMinMax(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
-					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
+					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_TransformMinMax(freeEntry, entry->m_next, aKey, aValue);
-						entry->m_next = freeEntry;
+						BSTScatterTableKernel_ConstructEntry_TransformMinMax(freeEntry, entry->pNext, aKey, aValue);
+						entry->pNext = freeEntry;
 					} else {
-						ScatterEntry* prev = home;
-						while (prev->m_next != entry) {
-							prev = prev->m_next;
+						BSTScatterTableEntry* prev = home;
+						while (prev->pNext != entry) {
+							prev = prev->pNext;
 						}
-						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-						prev->m_next = freeEntry;
+						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
+						prev->pNext = freeEntry;
 						BSTScatterTableKernel_ConstructEntry_TransformMinMax(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
@@ -896,7 +896,7 @@ void BSTScatterTableKernel_NoOpPreviousValueFunctor_operator_assign_BSFixedStrin
 // An object holding one pointer at +0x0.
 struct PointerHolder
 {
-	void* m_pointer;  // 00
+	void* pCurr;  // 00
 
 	bool BSTScatterTableBase_ConstIterator_operator_ne_BGSCharacterMorph(const PointerHolder& aRhs) const;
 };
@@ -904,18 +904,18 @@ struct PointerHolder
 // True when the two hold different pointers.
 bool PointerHolder::BSTScatterTableBase_ConstIterator_operator_ne_BGSCharacterMorph(const PointerHolder& aRhs) const
 {
-	return m_pointer != aRhs.m_pointer;
+	return pCurr != aRhs.pCurr;
 }
 
 // @f4 0x1402a3dd0  bscore/BSTScatterTable.h:829
-struct Elem { char pad0[0x10]; void* p; };
-struct LocalIt { Elem* cur; Elem* end; };
+struct Elem { char pad0[0x10]; void* pNext; };
+struct LocalIt { Elem* pCurr; Elem* pEnd; };
 LocalIt* BSTScatterTableBase_ConstIterator_operator_inc_BGSCharacterMorph(LocalIt* it)
 {
-    Elem* end = it->end;
+    Elem* end = it->pEnd;
     do {
-        it->cur = (Elem*)((char*)it->cur + 0x18);
-    } while (it->cur < end && it->cur->p == 0);
+        it->pCurr = (Elem*)((char*)it->pCurr + 0x18);
+    } while (it->pCurr < end && it->pCurr->pNext == 0);
     return it;
 }
 
@@ -993,19 +993,19 @@ void BSTScatterTableHeapAllocator_Deallocate_TransformMinMax(void*, void* apBloc
 
 // @f4 0x1402a3f50  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSCharacterMorph_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSCharacterMorph_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSCharacterMorph_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSCharacterMorph_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -1014,7 +1014,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSCharacterMorph_2(TableEntr
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -1026,49 +1026,49 @@ namespace ns_BSTScatterTableBase_GetAtImpl_TransformMinMax {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
-struct HashEntry {
-    const void *key;    // +0x00
-    uint64_t value;     // +0x08
-    HashEntry *next;    // +0x10
+struct BSTScatterTableEntry {
+    const void *Key;    // +0x00
+    uint64_t Value;     // +0x08
+    BSTScatterTableEntry *pNext;    // +0x10
 };
 
 // The map: a bucket array of chained entries plus the end marker it stops at.
-struct HashTable {
+struct BSTScatterTableBase {
     uint32_t unk000;      // +0x00
-    uint32_t mask;        // +0x04
-    uint32_t unk008;      // +0x08
-    uint32_t unk00c;      // +0x0c
-    HashEntry *end;       // +0x10
+    uint32_t uiSize;        // +0x04
+    uint32_t uiFree;      // +0x08
+    uint32_t uiLastFree;      // +0x0c
+    BSTScatterTableEntry *pTerminator;       // +0x10
     uint64_t unk018;      // +0x18
-    HashEntry *buckets;   // +0x20
+    BSTScatterTableEntry *pTable;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_TransformMinMax(HashTable *table, const BSFixedString* aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_TransformMinMax(BSTScatterTableBase *table, const BSFixedString* aKey, uint64_t *aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
 
-    HashEntry *found = 0;
-    HashEntry *buckets = table->buckets;
+    BSTScatterTableEntry *found = 0;
+    BSTScatterTableEntry *buckets = table->pTable;
     if (buckets) {
-        uint64_t index = (table->mask - 1) & (uint64_t)hash;
-        HashEntry *entry = &buckets[index];
-        if (entry && entry->next) {
+        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
+        BSTScatterTableEntry *entry = &buckets[index];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == reinterpret_cast<void*>(aKey->pData)) {
+                if (entry->Key == reinterpret_cast<void*>(aKey->pData)) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
                 if (!entry)
                     break;
-            } while (entry != table->end);
+            } while (entry != table->pTerminator);
         }
     }
 
     bool result = found != 0;
     if (result)
-        *aValue = found->value;
+        *aValue = found->Value;
 
     return result;
 }
@@ -1077,36 +1077,36 @@ bool BSTScatterTableBase_GetAtImpl_TransformMinMax(HashTable *table, const BSFix
 // @f4 0x1402a4050  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TransformMinMax {
 // BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::TransformMinMax*>: one slot of the hash table.
-struct BSFixedStringBGSCharacterMorph_TransformMinMaxEntry {
-    void* key;
-    void* value;
-    BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* next;
+struct BSTScatterTableEntry {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys BSFixedString and values BGSCharacterMorph::TransformMinMax*: the counts of a hash table.
-struct BSFixedStringBGSCharacterMorph_TransformMinMaxEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* BSTScatterTableKernel_GetNewEntry_TransformMinMax(BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* entries);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TransformMinMax(BSTScatterTableEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* BSFixedStringBGSCharacterMorph_TransformMinMaxEntryKernel::BSTScatterTableKernel_GetNewEntry_TransformMinMax(BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* apTable)
+BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_TransformMinMax(BSTScatterTableEntry* apTable)
 {
-    BSFixedStringBGSCharacterMorph_TransformMinMaxEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }

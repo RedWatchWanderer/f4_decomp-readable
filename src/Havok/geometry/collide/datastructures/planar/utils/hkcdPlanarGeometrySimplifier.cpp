@@ -327,7 +327,7 @@ namespace hkndPlanarSimplificationImpl
     struct EdgePolyPair
     {
         int m_edgeId;   // 00
-        int m_polyId;   // 04
+        int m_vPolyIdx;   // 04
     };
 
     // src: PC_PDB_2019 (Simplifier, reduced)
@@ -659,15 +659,15 @@ template struct hkArray<Elem>;
 
 // @f4 0x141ff0770
 namespace ns_hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection {
-struct Object;
+struct hkcdConvexCellsTree;
 
-struct Object
+struct hkcdConvexCellsTree
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* m_debugger; // +0x10
+    void* m_cells; // +0x18
+    void* m_mesh; // +0x20
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -691,23 +691,23 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection(Object* apArg1)
+void* hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection(hkcdConvexCellsTree* apArg1)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->m_mesh != 0)
     {
-        HkRemoveReference(apArg1->m20);
+        HkRemoveReference(apArg1->m_mesh);
     }
-    (&apArg1->m20)[0] = 0;
-    if (apArg1->m18 != 0)
+    (&apArg1->m_mesh)[0] = 0;
+    if (apArg1->m_cells != 0)
     {
-        HkRemoveReference(apArg1->m18);
+        HkRemoveReference(apArg1->m_cells);
     }
-    (&apArg1->m18)[0] = 0;
-    if (apArg1->m10 != 0)
+    (&apArg1->m_cells)[0] = 0;
+    if (apArg1->m_debugger != 0)
     {
-        HkRemoveReference(apArg1->m10);
+        HkRemoveReference(apArg1->m_debugger);
     }
-    apArg1->m10 = 0;
+    apArg1->m_debugger = 0;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -939,22 +939,22 @@ template class hkArrayBase<hkndPlanarSimplificationImpl::PolyMtlPair>;
 namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack {
 struct QwordArray;
 
-struct PtrArray {
-    void** items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair {
+    void** m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack(PtrArray* array, void* alloc, void** t)
+void hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack(hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair* array, void* alloc, void** t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (QwordArray*)array, 8);
 
-    void** slot = &array->items[array->size];
+    void** slot = &array->m_data[array->m_size];
     if (slot != 0)
         *slot = *t;
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack
 
@@ -1009,24 +1009,24 @@ hkResult hkArrayBase<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonColle
 
 // @f4 0x141ff0bf0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_reserve {
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_reserve(hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1036,7 +1036,7 @@ LocalHashSlot* hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_reserve(Loc
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1173,23 +1173,23 @@ bool hkndPlanarSimplificationImpl_EdgePolyPair_edgeLess(const unsigned* left, co
 
 // @f4 0x141ff0e30  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_EdgePolyPair {
-struct QwordArray {
-    uint64_t* data;
-    int32_t size;
-    uint32_t flags;
+struct hkArray_hkndPlanarSimplificationImpl_EdgePolyPair {
+    uint64_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lockBase, QwordArray* array, uint32_t itemSize);
+void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkndPlanarSimplificationImpl_EdgePolyPair* array, uint32_t itemSize);
 
-uint64_t* hkArray_expandOne_EdgePolyPair(QwordArray* array)
+uint64_t* hkArray_expandOne_EdgePolyPair(hkArray_hkndPlanarSimplificationImpl_EdgePolyPair* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
 
-    uint64_t* slot = &array->data[array->size];
-    array->size++;
+    uint64_t* slot = &array->m_data[array->m_size];
+    array->m_size++;
     return slot;
 }
 }   // namespace ns_hkArray_expandOne_EdgePolyPair
@@ -1198,43 +1198,43 @@ uint64_t* hkArray_expandOne_EdgePolyPair(QwordArray* array)
 namespace ns_hkArray_expandOne_PolyMtlPair {
 struct QwordArray;
 
-struct LocalQwordArray {
-    uint64_t* data;
-    int32_t size;
-    uint32_t flags;
+struct hkArray_hkndPlanarSimplificationImpl_PolyMtlPair {
+    uint64_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-uint64_t* hkArray_expandOne_PolyMtlPair(LocalQwordArray* array)
+uint64_t* hkArray_expandOne_PolyMtlPair(hkArray_hkndPlanarSimplificationImpl_PolyMtlPair* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 8);
 
-    uint64_t* slot = &array->data[array->size];
-    array->size++;
+    uint64_t* slot = &array->m_data[array->m_size];
+    array->m_size++;
     return slot;
 }
 }   // namespace ns_hkArray_expandOne_PolyMtlPair
 
 // @f4 0x141ff0f50  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometrySimplifier.cpp:57
 namespace ns_hkndPlanarSimplificationImpl_PolyMtlPair_less {
-struct PolyMtlPair { unsigned key, index; };
+struct PolyMtlPair { unsigned m_materialId, m_vPolyId; };
 
 bool hkndPlanarSimplificationImpl_PolyMtlPair_less(const PolyMtlPair* pairA, const PolyMtlPair* pairB)
 {
-    return pairA->key < pairB->key || (pairA->key == pairB->key && pairA->index < pairB->index);
+    return pairA->m_materialId < pairB->m_materialId || (pairA->m_materialId == pairB->m_materialId && pairA->m_vPolyId < pairB->m_vPolyId);
 }
 }   // namespace ns_hkndPlanarSimplificationImpl_PolyMtlPair_less
 
 // @f4 0x141ff0f70  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometrySimplifier.cpp:75
 namespace ns_hkndPlanarSimplificationImpl_EdgePolyPair_polyLess {
-struct EdgePolyPair { unsigned char unknown[4]; unsigned key; };
+struct EdgePolyPair { unsigned char unknown[4]; unsigned m_vPolyIdx; };
 
 bool hkndPlanarSimplificationImpl_EdgePolyPair_polyLess(const EdgePolyPair* pairA, const EdgePolyPair* pairB)
 {
-    return pairA->key < pairB->key;
+    return pairA->m_vPolyIdx < pairB->m_vPolyIdx;
 }
 }   // namespace ns_hkndPlanarSimplificationImpl_EdgePolyPair_polyLess
 
@@ -1242,24 +1242,24 @@ bool hkndPlanarSimplificationImpl_EdgePolyPair_polyLess(const EdgePolyPair* pair
 namespace ns_hkArray_pushBack_hkndPlanarSimplificationImpl {
 struct QwordArray;
 
-struct EntryArray {
-    uint64_t* items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArray_hkndPlanarSimplificationImpl_EdgePolyPair {
+    uint64_t* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
 
-void hkArray_pushBack_hkndPlanarSimplificationImpl(EntryArray* array, const uint64_t* e)
+void hkArray_pushBack_hkndPlanarSimplificationImpl(hkArray_hkndPlanarSimplificationImpl_EdgePolyPair* array, const uint64_t* e)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 8);
 
-    uint64_t* slot = &array->items[array->size];
+    uint64_t* slot = &array->m_data[array->m_size];
     if (slot != 0)
         *slot = *e;
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_pushBack_hkndPlanarSimplificationImpl
 
@@ -1268,19 +1268,19 @@ namespace ns_hkArray_reserve_hkcdVertexGeometry {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArray
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_reserve_hkcdVertexGeometry(HashTable* table, HashSlot* slot, int size)
+HashSlot* hkArray_reserve_hkcdVertexGeometry(hkArray* table, HashSlot* slot, int size)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < size)
     {
         const int doubled = count * 2;

@@ -138,7 +138,7 @@ struct MagicEquipParams {
 struct EmptySlotVisitor {};
 struct CrippledSlotVisitor {
   bool *bcrippled;
-  Actor **ppEquipper;
+  Actor **apEquipper;
 };
 
 // Only this thread tracks the slot being replaced during the equipment change.

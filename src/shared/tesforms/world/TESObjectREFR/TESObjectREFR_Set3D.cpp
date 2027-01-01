@@ -106,10 +106,10 @@ public:
 class NiCamera;
 class NiUpdateData {
 public:
-    NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
     float fTime;
     NiCamera* pCamera;
-    unsigned int uiFlags, uiRenderObjects, uiFadeNodeDepth;
+    unsigned int Flags, RenderObjects, FadeNodeDepth;
 };
 
 class NiObject : public NiRefObject {
@@ -195,9 +195,9 @@ class BGSSaveLoadGame {
 public:
     // const in the PDB; the listing calls the non-const decorated name
     bool GetChange(TESForm* apForm, BGSChangeFlags aiChanges);
-    bool QSaving() const { return (uiGlobalFlags >> 1) & 1; }
+    bool QSaving() const { return (iGlobalFlags >> 1) & 1; }
     char pad_0000[0x360];
-    unsigned int uiGlobalFlags;  // 0x360
+    unsigned int iGlobalFlags;  // 0x360
 };
 class BGSSaveLoadBuffer {
 public:
@@ -243,9 +243,9 @@ public:
 class BSXFlags {
 public:
     static BSXFlags* Find(class NiObjectNET* apObject);
-    bool QFlag(unsigned int auiBit) const { return (iValue >> auiBit) & 1; }
+    bool QFlag(unsigned int auiBit) const { return (m_iValue >> auiBit) & 1; }
     char pad_0000[0x18];
-    unsigned int iValue;  // 0x18
+    unsigned int m_iValue;  // 0x18
 };
 class BipedAnim {
 public:

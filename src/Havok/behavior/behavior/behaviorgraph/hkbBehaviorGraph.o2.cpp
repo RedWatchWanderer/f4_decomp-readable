@@ -205,20 +205,20 @@ void hkbBehaviorGraph::setData(hkbBehaviorGraphData* data)
 // @f4 0x14173ccc0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1720
 struct SubObj {
     uint8_t pad00[0x18];
-    uint32_t value;
+    uint32_t m_attributeDefaults_m_size;
 };
 
 struct MainObj {
     uint8_t pad00[0xc8];
-    SubObj* sub;
+    SubObj* m_data;
 };
 
 uint32_t hkbBehaviorGraph_getNumAttributes(MainObj* self) {
-    SubObj* sub = self->sub;
+    SubObj* sub = self->m_data;
     if (!sub) {
         return 0;
     }
-    return sub->value;
+    return sub->m_attributeDefaults_m_size;
 }
 
 // @f4 0x14173cce0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1725
@@ -226,20 +226,20 @@ class Holder
 {
 public:
     uint8_t unknown000[0xc8];
-    struct Entry* entry;
+    struct Entry* m_data;
 };
 
 struct Entry
 {
     uint8_t unknown000[0x28];
-    uint32_t value;
+    uint32_t m_variableInfos_m_size;
 };
 
 uint32_t hkbBehaviorGraph_getNumVariables(const Holder* object)
 {
-    if (object->entry == NULL)
+    if (object->m_data == NULL)
         return 0;
-    return object->entry->value;
+    return object->m_data->m_variableInfos_m_size;
 }
 
 // @f4 0x14173cd00  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:1730
@@ -253,7 +253,7 @@ public:
     int getNumCharacterProperties() const;
 
     uint8_t unknown000[0xc8];
-    hkbBehaviorGraphData* characterPropertyData;
+    hkbBehaviorGraphData* m_data;
 };
 
 class hkbCharacterPropertyData
@@ -265,9 +265,9 @@ public:
 
 int hkbBehaviorGraph::getNumCharacterProperties() const
 {
-    if (characterPropertyData == NULL)
+    if (m_data == NULL)
         return 0;
-    return ((hkbCharacterPropertyData*)characterPropertyData)->numCharacterProperties;
+    return ((hkbCharacterPropertyData*)m_data)->numCharacterProperties;
 }
 }   // namespace ns_hkbBehaviorGraph_getNumCharacterProperties
 
@@ -480,7 +480,7 @@ namespace ns_hkbBehaviorGraph_getMirroredExternalEventId {
 struct hkbBehaviorGraph {
     unsigned char pad00[0xa8];    // +0x00 .. +0xa7
     int* m_mirroredExternalIdMap; // +0xa8
-    int m_mirroredExternalIdCount; // +0xb0
+    int m_mirroredExternalIdMap_m_size; // +0xb0
     unsigned char padB4[0x1c];    // +0xb4 .. +0xcf
     hkbBehaviorGraph* m_template; // +0xd0
     int getMirroredExternalEventId(int externalEventId) const;
@@ -490,7 +490,7 @@ struct hkbBehaviorGraph {
 int hkbBehaviorGraph::getMirroredExternalEventId(int externalEventId) const
 {
     const hkbBehaviorGraph* graph = m_template != 0 ? m_template : this;
-    if (graph->m_mirroredExternalIdCount != 0) {
+    if (graph->m_mirroredExternalIdMap_m_size != 0) {
         return graph->m_mirroredExternalIdMap[externalEventId];
     }
     return externalEventId;
@@ -524,7 +524,7 @@ public:
     {
         int m_numBytes;
         int m_numTracks;
-        char m_headerTail[8];
+        char m_masterHeader_m_unused[8];
         TrackHeader m_tracks[3];
     };
 
@@ -566,7 +566,7 @@ public:
 class hkbCharacterSetup : public hkReferencedObject
 {
 public:
-    char m_setupData[16];
+    char m_retargetingSkeletonMappers[16];
     hkRefPtr<const hkaSkeleton> m_animationSkeleton;
 };
 
@@ -611,9 +611,9 @@ public:
         hkbContext* m_context;
         hkbGeneratorOutput* m_output;
         char m_nodeState[16];
-        void* m_poseBuffer;
+        void* m_timeOffsets;
         char m_poseState[18];
-        bool m_writePoseToCharacter;
+        bool m_setCharacterPose;
     };
 
     void postGenerate(GenerateWorkingData& data);
@@ -632,7 +632,7 @@ void hkbBehaviorGraph::postGenerate(GenerateWorkingData& data)
             pose[bone].m_rotation.normalize();
         }
     }
-    if (data.m_writePoseToCharacter && numPoseBones > 0) {
+    if (data.m_setCharacterPose && numPoseBones > 0) {
         hkbGeneratorOutput& characterOutput = *data.m_context->m_character->m_generatorOutput;
         hkbGeneratorOutput& output = *data.m_output;
         const int numBones = skeleton->m_bones.getSize();
@@ -651,10 +651,10 @@ void hkbBehaviorGraph::postGenerate(GenerateWorkingData& data)
         hkbLodUtils::initPoseFromPartialPoseLocal(output, skeleton, partitionInfo, characterPose, numBones);
     }
     data.m_context->m_generateWorkingData = 0;
-    void* buffer = data.m_poseBuffer;
+    void* buffer = data.m_timeOffsets;
     if (buffer) {
         hkMemoryRouter::easyFree(hkMemoryRouter::getInstance().heap(), buffer);
-        data.m_poseBuffer = 0;
+        data.m_timeOffsets = 0;
     }
 }
 }   // namespace ns_hkbBehaviorGraph_postGenerate
@@ -667,7 +667,7 @@ class hkbGenerator;
 struct hkbNode;
 
 
-struct hkbNodeInfoArray
+struct hkArray_hkbNodeInfo_ptr
 {
     hkbNodeInfo** m_data;
     int m_size;
@@ -678,7 +678,7 @@ class hkbBehaviorGraph
 {
 public:
     uint8_t pad00[224];
-    hkbNodeInfoArray* m_activeNodes;
+    hkArray_hkbNodeInfo_ptr* m_activeNodes;
 
     hkbNode* getNodeClone(hkbGenerator* generatorTemplate) const;
     void setActiveGeneratorLocalTime(hkbContext const& context, hkbGenerator* generatorTemplate, float localTime);
@@ -691,7 +691,7 @@ extern "C" void hkbBehaviorGraph_setActiveGeneratorLocalTimeInternal(hkbBehavior
 // src: PC_PDB_2019 0x14173d450
 void hkbBehaviorGraph::setActiveGeneratorLocalTime(hkbContext const& context, hkbGenerator* generatorTemplate, float localTime)
 {
-    hkbNodeInfoArray* activeNodes;
+    hkArray_hkbNodeInfo_ptr* activeNodes;
     activeNodes = m_activeNodes;
     int index;
     index = 0;
@@ -1031,7 +1031,7 @@ union Object {
 struct hkbBehaviorGraph {
     uint8_t unk00[0x90];
     uint16_t* m_uniqueIdPool_m_data;
-    Object count;
+    Object m_uniqueIdPool_m_size;
     uint8_t unk9c[0x10c];
     uint16_t m_nextUniqueId;
     uint16_t getUniqueIdForTransitionEffect();
@@ -1039,14 +1039,14 @@ struct hkbBehaviorGraph {
 
 uint16_t hkbBehaviorGraph::getUniqueIdForTransitionEffect()
 {
-    if (count.fast == 0) {
+    if (m_uniqueIdPool_m_size.fast == 0) {
         return m_nextUniqueId++;
     }
 
-    int index = count.shared;
+    int index = m_uniqueIdPool_m_size.shared;
     uint16_t* list = m_uniqueIdPool_m_data;
     uint16_t result = list[index - 1];
-    count.shared = index - 1;
+    m_uniqueIdPool_m_size.shared = index - 1;
     return result;
 }
 }   // namespace ns_hkbBehaviorGraph_getUniqueIdForTransitionEffect
@@ -1587,8 +1587,8 @@ namespace ns_hkStringMap_int_hkContainerHeapAllocator_get {
 
 struct hkResult
 {
-    uint32_t value;
-    explicit hkResult(uint32_t status) : value(status) {}
+    uint32_t m_enum;
+    explicit hkResult(uint32_t status) : m_enum(status) {}
 };
 
 template <typename T, typename Allocator>
@@ -1607,7 +1607,7 @@ struct hkStringMap
 hkResult hkStringMap<int, hkContainerHeapAllocator>::get(char const* key, int* out) const
 {
     uint64_t tmp;
-    if (map.get((uint64_t)key, &tmp).value == 0)
+    if (map.get((uint64_t)key, &tmp).m_enum == 0)
     {
         hkResult result(0);
         *out = (int)tmp;
@@ -1619,25 +1619,25 @@ hkResult hkStringMap<int, hkContainerHeapAllocator>::get(char const* key, int* o
 
 // @f4 0x141747b70  Havok/common/base/container/pointermap/hkpointermap.h:179
 namespace ns_hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey {
-struct Object;
-struct Object2;
+struct hkPointerMap_hkbGenerator_ptr_int;
+struct hkBool;
 
-struct Object
+struct hkPointerMap_hkbGenerator_ptr_int
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_map_m_hashMod; // +0xc
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 int hkMapBase_findKey_uint64(void*, void*, void*);
 
-void* hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey(Object* apArg1, Object2* apArg2, void* key)
+void* hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey(hkPointerMap_hkbGenerator_ptr_int* apArg1, hkBool* apArg2, void* key)
 {
-    apArg2->m0 = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->mc);
+    apArg2->m_bool = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->m_map_m_hashMod);
     return apArg2;
 }
 }   // namespace ns_hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey

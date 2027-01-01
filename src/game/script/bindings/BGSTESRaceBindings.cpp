@@ -48,13 +48,13 @@ bool BGSTESRaceBindings_lambda_4b841932_operator_call(void* context, ManagedObje
 
 // @f4 0x14144d270  game/script/bindings/BGSTESRaceBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 17 as "Race".  src: STRING "Race"
 void GameScript_BindTESRaceTypeToScript(Holder* holder)
 {
-    holder->sink->Report(17, "Race");
+    holder->pPtr->Report(17, "Race");
 }
 
 // @f4 0x14144d290  bsmain/BSQueuedResourceCollection.h:216

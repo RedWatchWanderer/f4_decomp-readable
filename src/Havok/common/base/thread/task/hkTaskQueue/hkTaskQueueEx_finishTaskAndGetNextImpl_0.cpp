@@ -59,8 +59,8 @@ public:
     unsigned __int64 m_ownerThreadId;
   };
   struct TaskHeap {
-    PrioritizedTask *data;
-    int size, capacity;
+    PrioritizedTask *m_contents_m_data;
+    int m_contents_m_size, m_contents_m_capacityAndFlags;
   };
   GraphInfo *m_graphInfos;
   char graphFreeList[16];
@@ -114,7 +114,7 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl<0>(
         }
         if (graph.m_ownerWaitingMode != NoWait &&
             (total > 1 ||
-             (total == 1 && m_queue.data[0].m_graphId != graphId))) {
+             (total == 1 && m_queue.m_contents_m_data[0].m_graphId != graphId))) {
           graph.m_ownerWaitingMode = NoWait;
           m_graphSignals[graphId.value()].release(1);
           --total;
@@ -139,8 +139,8 @@ hkTaskQueue::GetNextTaskResult hkTaskQueueEx::finishTaskAndGetNextImpl<0>(
       result = NoTask;
       break;
     }
-    if (m_queue.size) {
-      PrioritizedTask &top = m_queue.data[0];
+    if (m_queue.m_contents_m_size) {
+      PrioritizedTask &top = m_queue.m_contents_m_data[0];
       *nextTask = top;
       if (top.m_reaminingMultiplicity == 1) {
         --m_numRemainingTasks;

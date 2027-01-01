@@ -23,8 +23,8 @@ struct Arg1;
 struct NiPSysModifier
 {
 	char pad00[0x10];
-	Member10_Object k10;
-	unsigned int u18;
+	Member10_Object m_kName;
+	unsigned int m_uiOrder;
 	char pad1c[0xc];
 	unsigned char m_bActive;
     void CopyMembers(Arg1* apArg1);
@@ -34,10 +34,10 @@ struct NiPSysModifier
 struct Arg1
 {
 	char pad00[0x10];
-	BSFixedString k10;
-	unsigned int u18;
+	BSFixedString m_kName;
+	unsigned int m_uiOrder;
 	char pad1c[0xc];
-	unsigned char u28;
+	unsigned char m_bActive;
 };
 
 void NiObject_CopyMembers();
@@ -46,10 +46,10 @@ void BSFixedString_operator_assign(void*, void*);
 void NiPSysModifier::CopyMembers(Arg1* pkDest)
 {
 	NiObject_CopyMembers();
-	BSFixedString_operator_assign(&pkDest->k10, &k10);
-	pkDest->u18 = u18;
+	BSFixedString_operator_assign(&pkDest->m_kName, &m_kName);
+	pkDest->m_uiOrder = m_uiOrder;
 	unsigned char u282 = m_bActive;
-	pkDest->u28 = (unsigned char)u282;
+	pkDest->m_bActive = (unsigned char)u282;
 }
 }   // namespace ns_NiPSysModifier_CopyMembers
 
@@ -66,21 +66,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -89,10 +89,10 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysModifier
 {
 	char pad00[0x10];
-	BSFixedString name;  // +0x10
-	uint32_t order;      // +0x18
+	BSFixedString m_kName;  // +0x10
+	uint32_t m_uiOrder;      // +0x18
 	char pad1C[0x28 - 0x1C];
-	bool active;         // +0x28
+	bool m_bActive;         // +0x28
 };
 
 void NiObject_LoadBinary(NiPSysModifier* self, NiStream* stream);
@@ -102,15 +102,15 @@ void NiStream_LoadCStringAsFixedString(NiStream* stream, BSFixedString* str);
 void NiPSysModifier_LoadBinary(NiPSysModifier* self, NiStream& kStream)
 {
 	NiObject_LoadBinary(self, &kStream);
-	if (kStream.fileVersion < 0x14010001)
-		NiStream_LoadCStringAsFixedString(&kStream, &self->name);
+	if (kStream.m_uiNifFileVersion < 0x14010001)
+		NiStream_LoadCStringAsFixedString(&kStream, &self->m_kName);
 	else
-		NiStream_LoadFixedString(&kStream, &self->name);
-	StreamRead(&kStream, &self->order, 4);
+		NiStream_LoadFixedString(&kStream, &self->m_kName);
+	StreamRead(&kStream, &self->m_uiOrder, 4);
 	NiStream_ReadLinkID(&kStream);
 	char value;
 	StreamRead(&kStream, &value, 1);
-	self->active = value != 0;
+	self->m_bActive = value != 0;
 }
 }   // namespace ns_NiPSysModifier_LoadBinary
 
@@ -219,7 +219,7 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiPSysModifier); the name field as the NIF format names it (NifTools nif.xml).
@@ -228,14 +228,14 @@ class NiPSysModifier : public NiObject
 public:
     bool NiPSysModifier_RegisterStreamables(NiStream& stream);
 
-    BSFixedString name;
+    BSFixedString m_kName;
 };
 
 bool NiPSysModifier::NiPSysModifier_RegisterStreamables(NiStream& kStream)
 {
     if (!NiObject::NiObject_RegisterStreamables(kStream))
         return false;
-    kStream.RegisterFixedString(name);
+    kStream.RegisterFixedString(m_kName);
     return true;
 }
 }   // namespace ns_NiPSysModifier_RegisterStreamables
@@ -347,14 +347,14 @@ void NiPSysModifier_HandleReset(NiPSysMeshEmitter*)
 struct C {
     long long unk00;
     long long unk08;
-    long long unk10;
+    long long m_kName;
     long long unk18;
-    void* unk20;
+    void* m_pkTarget;
 };
 
 void NiPSysModifier_SetSystemPointer(C* self, void* pkTarget)
 {
-    self->unk20 = pkTarget;
+    self->m_pkTarget = pkTarget;
 }
 
 // @f4 0x141c65080  gamebryo/corelibs/niparticle/NiPSysModifier.cpp:74
@@ -410,19 +410,19 @@ public:
 
 struct CloneEntry
 {
-    void* key;                          // 0x00
-    LocalNiObject* value;          // 0x08
-    CloneEntry* next;         // 0x10
+    void* Key;                          // 0x00
+    LocalNiObject* Value;          // 0x08
+    CloneEntry* pNext;         // 0x10
 };
 
 struct CloningProcess
 {
     char pad00[0xc];
-    uint32_t capacity;                  // 0x0C
+    uint32_t m_kCloneMap_uiSize;                  // 0x0C
     char pad10[0x8];
-    CloneEntry* sentinel;     // 0x18
+    CloneEntry* m_kCloneMap_pTerminator;     // 0x18
     char pad20[0x8];
-    CloneEntry* entries;      // 0x28
+    CloneEntry* m_kCloneMap_pTable;      // 0x28
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
@@ -432,18 +432,18 @@ static inline CloneEntry* Find(CloningProcess* map, CloneEntry* entries, uint32_
     CloneEntry* result = 0;
     if (entries)
     {
-        CloneEntry* entry = &entries[hash & (map->capacity - 1)];
-        if (entry && entry->next)
+        CloneEntry* entry = &entries[hash & (map->m_kCloneMap_uiSize - 1)];
+        if (entry && entry->pNext)
         {
             do
             {
-                if (entry->key == key)
+                if (entry->Key == key)
                 {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != map->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != map->m_kCloneMap_pTerminator);
         }
     }
     return result;
@@ -453,10 +453,10 @@ static inline bool GetAt(CloningProcess* map, void* key, LocalNiObject*& value)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    CloneEntry* entry = Find(map, map->entries, hash, key);
+    CloneEntry* entry = Find(map, map->m_kCloneMap_pTable, hash, key);
     if (!entry)
         return false;
-    value = entry->value;
+    value = entry->Value;
     return true;
 }
 
@@ -465,7 +465,7 @@ class NiPSysEmitter
 {
 public:
     char pad00[0x20];
-    LocalNiObject* emitterObject;  // 0x20
+    LocalNiObject* m_pkTarget;  // 0x20
 
     void NiPSysModifier_ProcessClone(CloningProcess* cloning);
 };
@@ -479,7 +479,7 @@ void NiPSysEmitter::NiPSysModifier_ProcessClone(CloningProcess* cloning)
     LocalNiObject* clone = 0;
     GetAt(cloning, this, clone);
     LocalNiObject* destination = clone;
-    GetAt(cloning, emitterObject, clone);
+    GetAt(cloning, m_pkTarget, clone);
     destination->SetEmitterObject(clone);
 }
 
@@ -526,7 +526,7 @@ class NiParticleSystem;
 struct NiPSysModifier {
     const void* const* vftable;  // 00
     char pad08[8];
-    FixedString name;   // 10
+    FixedString m_kName;   // 10
     uint32_t m_uiOrder;              // 18
     char pad1c[4];
     NiParticleSystem* m_pkTarget;                // 20
@@ -542,11 +542,11 @@ NiPSysModifier* NiPSysModifier::NiPSysModifier_ctor_BSFixedString(const char* kN
 {
     NiObject_ctor(this);
     vftable = NiPSysModifier_vftable;
-    BSFixedString_ctor(&name);
+    BSFixedString_ctor(&m_kName);
     m_uiOrder = uiOrder;
     m_pkTarget = NULL;
     m_bActive = true;
-    BSFixedString_operator_assign(&name, kName);
+    BSFixedString_operator_assign(&m_kName, kName);
     return this;
 }
 }   // namespace ns_NiPSysModifier_ctor_BSFixedString
@@ -575,7 +575,7 @@ struct NiPSysModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    void* m_kName; // +0x10
 };
 
 
@@ -591,7 +591,7 @@ void* BSFixedString_dtor(void*, int);
 void* NiPSysModifier_scalar_deleting_dtor(NiPSysModifier* apArg1, int apArg2)
 {
     apArg1->m0 = NiPSysModifier_vftable;
-    BSFixedString_dtor(&apArg1->m10, apArg2);
+    BSFixedString_dtor(&apArg1->m_kName, apArg2);
     apArg1->m0 = NiRefObject_vftable;
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)

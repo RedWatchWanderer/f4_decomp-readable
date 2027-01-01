@@ -60,11 +60,11 @@ float MovementParameters::hknpTyremarkPoint_getTyremarkStrength() {
 // hknpTyremarksWheel: refcounted tyre-mark container.  src: PC_PDB_2019 0x141f946a0
 struct Wheel {
     void* volatile vptr;             // +0x00
-    volatile uint32_t refCount;      // +0x08
+    volatile uint32_t m_memSizeAndRefCount;      // +0x08
     volatile uint64_t positions;     // +0x10
-    volatile uint64_t points;        // +0x18
-    volatile uint32_t size;          // +0x20
-    volatile uint32_t capacity;      // +0x24
+    volatile uint64_t m_tyremarkPoints_m_data;        // +0x18
+    volatile uint32_t m_tyremarkPoints_m_size;          // +0x20
+    volatile uint32_t m_tyremarkPoints_m_capacityAndFlags;      // +0x24
 };
 
 extern unsigned char hknpTyremarksWheel_vftable[];
@@ -72,12 +72,12 @@ extern unsigned char hknpTyremarksWheel_vftable[];
 // src: PC_PDB_2019 0x141f946a0
 Wheel* hknpTyremarksWheel_ctor_hknpTyremarksInfo(Wheel* self)
 {
-    self->refCount = 0xffff0001;
+    self->m_memSizeAndRefCount = 0xffff0001;
     self->vptr = hknpTyremarksWheel_vftable;
-    self->capacity = 0x80000000;
-    self->points = 0;
+    self->m_tyremarkPoints_m_capacityAndFlags = 0x80000000;
+    self->m_tyremarkPoints_m_data = 0;
     self->positions = 0;
-    self->size = 0;
+    self->m_tyremarkPoints_m_size = 0;
     return self;
 }
 
@@ -91,11 +91,11 @@ struct hknpTyremarkPoint
     __m128 data1;
 };
 
-struct hkTyremarkPointArray
+struct hkArray_hknpTyremarkPoint
 {
-    hknpTyremarkPoint* data;
-    int size;
-    int capacityAndFlags;
+    hknpTyremarkPoint* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 class hknpTyremarksWheel : public hkReferencedObject
@@ -105,7 +105,7 @@ public:
 
     int m_currentPosition;
     int m_numPoints;
-    hkTyremarkPointArray m_tyremarkPoints;
+    hkArray_hknpTyremarkPoint m_tyremarkPoints;
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -119,17 +119,17 @@ void hknpTyremarksWheel::setNumPoints(int num_points)
     if (num_points <= 0)
         return;
 
-    hkTyremarkPointArray* arr = &m_tyremarkPoints;
+    hkArray_hknpTyremarkPoint* arr = &m_tyremarkPoints;
     int index = 0;
     do
     {
         hknpTyremarkPoint tyrePoint;
         hknpTyremarkPoint_ctor_hknpTyremarksInfo(&tyrePoint);
 
-        if (arr->size == (arr->capacityAndFlags & 0x3fffffff))
+        if (arr->m_size == (arr->m_capacityAndFlags & 0x3fffffff))
             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, arr, sizeof(hknpTyremarkPoint));
 
-        hknpTyremarkPoint* dest = arr->data + arr->size;
+        hknpTyremarkPoint* dest = arr->m_data + arr->m_size;
         if (dest != nullptr)
         {
             __m128 data02 = tyrePoint.data0;
@@ -138,7 +138,7 @@ void hknpTyremarksWheel::setNumPoints(int num_points)
             _mm_store_ps(reinterpret_cast<float*>(dest) + 4, data12);
         }
 
-        ++arr->size;
+        ++arr->m_size;
         ++index;
     } while (index < m_numPoints);
 }
@@ -157,17 +157,17 @@ struct hknpTyremarkPoint
 struct hknpTyremarksWheel
 {
     uint8_t unknown000[0x10];
-    int32_t currentEntry;
-    int32_t numEntries;
-    hknpTyremarkPoint* entries;
+    int32_t m_currentPosition;
+    int32_t m_numPoints;
+    hknpTyremarkPoint* m_tyremarkPoints_m_data;
     void addTyremarkPoint(hknpTyremarkPoint& point);
 };
 
 void hknpTyremarksWheel::addTyremarkPoint(hknpTyremarkPoint& point)
 {
-    int32_t count = numEntries;
-    int32_t index = currentEntry;
-    hknpTyremarkPoint* entries = this->entries;
+    int32_t count = m_numPoints;
+    int32_t index = m_currentPosition;
+    hknpTyremarkPoint* entries = this->m_tyremarkPoints_m_data;
     __m128 zero = _mm_setzero_ps();
     int32_t slot = ((count - 1) + index) % count;
     hknpTyremarkPoint& previous = entries[slot];
@@ -183,7 +183,7 @@ void hknpTyremarksWheel::addTyremarkPoint(hknpTyremarkPoint& point)
     hknpTyremarkPoint& destination = entries[index];
     destination.unknown000 = point.unknown000;
     destination.unknown010 = point.unknown010;
-    currentEntry = (currentEntry + 1) % numEntries;
+    m_currentPosition = (m_currentPosition + 1) % m_numPoints;
 }
 }   // namespace ns_hknpTyremarksWheel_addTyremarkPoint
 
@@ -289,26 +289,26 @@ struct hknpTyremarkPoint
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArrayBase_hknpTyremarkPoint
 {
-    hknpTyremarkPoint* data;
-    int32_t size;
-    uint32_t sizeAndFlags;
+    hknpTyremarkPoint* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayBase_hknpTyremarkPoint_pushBack(EntryArray* array, hkMemoryAllocator& alloc, const hknpTyremarkPoint* t)
+void hkArrayBase_hknpTyremarkPoint_pushBack(hkArrayBase_hknpTyremarkPoint* array, hkMemoryAllocator& alloc, const hknpTyremarkPoint* t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(alloc, array, 0x20);
 
-    hknpTyremarkPoint* slot = array->data + array->size;
+    hknpTyremarkPoint* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = t->unk00;
         slot->unk10 = t->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_hknpTyremarkPoint_pushBack
 
@@ -317,15 +317,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hknpTyremarksWheel_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -399,17 +399,17 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
+    int m_bodyId; // +0x18
     uint8_t pad1c[0x4];
-    Object2* m20; // +0x20
+    Object2* m_world; // +0x20
 };
 
 struct Object2
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_bodyManager_m_bodies_m_data; // +0x20
     uint8_t pad28[0x668];
-    unsigned char m690; // +0x690
+    unsigned char m_threadSafetyCheck[0x38]; // +0x690
 };
 
 void hknpThreadSafetyCheck_acquireReadAccess(void*);
@@ -417,11 +417,11 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
 void* hknpVehicleInstance_getChassisTransform(Object* apArg1)
 {
-    Object2* value = apArg1->m20;
-    __int64 value2 = (__int64)apArg1->m18;
-    hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m20->m690);
-    void* value3 = (uint8_t*)value->m20 + (value2 * 144);
-    hknpThreadSafetyCheck_releaseReadAccess(&value->m690);
+    Object2* value = apArg1->m_world;
+    __int64 value2 = (__int64)apArg1->m_bodyId;
+    hknpThreadSafetyCheck_acquireReadAccess(apArg1->m_world->m_threadSafetyCheck);
+    void* value3 = (uint8_t*)value->m_bodyManager_m_bodies_m_data + (value2 * 144);
+    hknpThreadSafetyCheck_releaseReadAccess(value->m_threadSafetyCheck);
     return value3;
 }
 
@@ -436,29 +436,29 @@ struct hknpTyremarkPoint
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArray_hknpTyremarkPoint
 {
-    hknpTyremarkPoint* data;
-    int32_t size;
-    uint32_t capacity;
+    hknpTyremarkPoint* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack(EntryArray* array, const hknpTyremarkPoint* e)
+void hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack(hkArray_hknpTyremarkPoint* array, const hknpTyremarkPoint* e)
 {
-    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
 
-    hknpTyremarkPoint* slot = array->data + array->size;
+    hknpTyremarkPoint* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
         slot->unk10 = e->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack
 

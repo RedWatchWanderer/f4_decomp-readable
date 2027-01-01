@@ -80,56 +80,56 @@ public:
 };
 
 // One slot of a member map: the name, the value and the next slot of the chain.
-struct Unknown_Entry {
-    const char* key;
-    PipboyValue* value;
-    Unknown_Entry* next;
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr {
+    const char* Key;
+    PipboyValue* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext;
 };
 
 // A position in the map, or nowhere.
 struct Unknown_Iterator {
-    explicit Unknown_Iterator(Unknown_Entry* entry) : entry(entry) {}
+    explicit Unknown_Iterator(BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry) : entry(entry) {}
 
-    Unknown_Entry* entry;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry;
 };
 
 // A BSTHashMap<BSFixedString, PipboyValue*>.  src: PC_PDB_2019 (PipboyObject::MemberMap), modding community (BSTScatterTable layout)
-struct Unknown_MemberMap {
-    Unknown_Entry* GetBucket(uint32_t hash) { return &entries[hash & (capacity - 1)]; }
+struct BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable {
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* GetBucket(uint32_t hash) { return &pTable[hash & (uiSize - 1)]; }
 
     bool GetAt(const BSFixedString& key, PipboyValue*& value)
     {
         uint32_t hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.pString), 0);
-        Unknown_Entry* found = nullptr;
-        if (entries) {
-            Unknown_Entry* entry = GetBucket(hash);
-            if (entry && entry->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* found = nullptr;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = GetBucket(hash);
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key.pString) {
+                    if (entry->Key == key.pString) {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != pTerminator);
             }
         }
         Unknown_Iterator it(found);
         bool result = it.entry != nullptr;
         if (result) {
-            value = it.entry->value;
+            value = it.entry->Value;
         }
         return result;
     }
 
     void* unk00;
     uint32_t unk08;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t good;
-    Unknown_Entry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     void* unk20;
-    Unknown_Entry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 };
 
 // src: PC_PDB_2019 PipboyObject
@@ -143,7 +143,7 @@ public:
         return static_cast<T*>(value);
     }
 
-    Unknown_MemberMap MemberMap;
+    BSTHashMap_BSFixedString_PipboyValue_ptr_BSTDefaultScatterTable MemberMap;
 };
 
 // src: PC_PDB_2019 PipboyArray
@@ -376,10 +376,10 @@ public:
     virtual ~TESBoundObject();
 
     uint64_t SourceFiles_pArray;
-    uint32_t formFlags;
-    uint32_t formID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 // src: PC_PDB_2019 BGSInventoryItem
@@ -390,7 +390,7 @@ public:
     public:
         virtual ~Stack();
 
-        uint32_t refCount;
+        uint32_t uiRefCount;
         Stack* spNextStack;
         void* spExtra;
         uint32_t uiCount;
@@ -446,7 +446,7 @@ void PipboyInventoryMenu::DropCurrentItem(int aiSelectedIndex, uint32_t auiCount
     }
     DropItem(handleID, stackIDs, auiCount);
     uint32_t uiRemaining = uiTotal - auiCount;
-    if (uiRemaining == 0 || (apItem->pObject && apItem->pObject->formType == 0x2c && uiRemaining == 1)) {
+    if (uiRemaining == 0 || (apItem->pObject && apItem->pObject->cFormType == 0x2c && uiRemaining == 1)) {
         UpdateItem3D(aiSelectedIndex);
     }
 }
@@ -457,7 +457,7 @@ namespace ns_PipboyInventoryMenu_DropItem {
 // src: PC_PDB_2019 0x140b8f370
 class TESForm { public: char formData[0x1a]; unsigned char formType; };
 class TESBoundObject : public TESForm {};
-class BGSInventoryItem { public: TESBoundObject* object; };
+class BGSInventoryItem { public: TESBoundObject* pObject; };
 class TBO_InstanceData { public: virtual ~TBO_InstanceData(); long refCount; };
 class BGSObjectInstance {
 public:
@@ -524,7 +524,7 @@ void PipboyInventoryMenu::DropItem(unsigned handleID,StackIDs& stackIDs,unsigned
                 StackData stackDataA;
                 StackVisitor visitor = {stackDataA};
                 BSTArray_unsigned_int_BSTArrayHeapAllocator_ForEach_lambda_c9117b68(stackIDs,visitor);
-                BGSObjectInstance instance(item->object,0);
+                BGSObjectInstance instance(item->pObject,0);
                 DropHandle result;
                 pPlayer_2->methods->Drop(pPlayer_2,&result,instance,stackDataA,auiCount,0,0);
             }

@@ -27,14 +27,14 @@ public:
     virtual int Read(unsigned __int64, unsigned char*) const = 0;
     virtual BSStorageDefs::ErrorCode Write(unsigned __int64 aSize, const unsigned char* apData) = 0;
     struct Buffer {
-        char* start;
+        char* Capacity;
         char* end;
-        char* cursor;
+        char* pHead;
     };
-    unsigned references;
+    unsigned uiRefCount;
     unsigned char streamFlags[4];
-    Buffer* buffer;
-    bool buffered;
+    Buffer* upStreamBuffer;
+    bool UseStreamBuffer;
 
 protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64 aSize);
@@ -44,12 +44,12 @@ public:
     template <class T> BSStorageDefs::ErrorCode Write(T akValue);
     template <class T> __forceinline BSStorageDefs::ErrorCode WriteData(T aValue) {
         BSStorageDefs::ErrorCode error;
-        if (buffered && buffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             error = PrepareStreamBuffer(sizeof(T));
             if (!error) {
-                Buffer* active = buffer;
-                *reinterpret_cast<T*>(active->cursor) = aValue;
-                active->cursor += sizeof(T);
+                Buffer* active = upStreamBuffer;
+                *reinterpret_cast<T*>(active->pHead) = aValue;
+                active->pHead += sizeof(T);
             }
         } else {
             error = Write(sizeof(T), reinterpret_cast<const unsigned char*>(&aValue));
@@ -116,15 +116,15 @@ struct TimerEventHandler::WaitingTimer {
 };
 
 struct WaitSave {
-    bool& result;
-    const TimerEventHandler* handler;
-    BSStorage& storage;
+    bool& bretVal;
+    const TimerEventHandler* __this;
+    BSStorage& arStorage;
 };
 struct TimerSave {
-    bool& result;
-    const TimerEventHandler* handler;
-    BSStorage& storage;
-    const BSScript::IVMSaveLoadInterface& interfaceRef;
+    bool& bretVal;
+    const TimerEventHandler* __this;
+    BSStorage& arStorage;
+    const BSScript::IVMSaveLoadInterface& aSaveLoadInterface;
 };
 
 extern int BGSGameScriptTimerEventHandler_lambda_a06b4dd0_operator_call(const WaitSave*, const TimerEventHandler::WaitingTimer*, unsigned, unsigned);

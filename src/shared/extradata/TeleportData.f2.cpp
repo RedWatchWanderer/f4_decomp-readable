@@ -9,7 +9,7 @@
 template <unsigned int A, unsigned int B>
 class BSUntypedPointerHandle {
 public:
-    uint32_t iPtr;
+    uint32_t iBits;
 };
 
 template <class T, class H>
@@ -32,7 +32,7 @@ public:
 // src: PC_PDB_2019 0x1400e0660
 bool DoorTeleportData::Compare(DoorTeleportData* apCompare)
 {
-    if (hLinkedDoor.handle.iPtr != apCompare->hLinkedDoor.handle.iPtr
+    if (hLinkedDoor.handle.iBits != apCompare->hLinkedDoor.handle.iBits
         || pTransitionCell != apCompare->pTransitionCell
         || position.x != apCompare->position.x
         || position.y != apCompare->position.y

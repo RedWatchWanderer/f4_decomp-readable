@@ -82,7 +82,7 @@ namespace ns_MovementHandlerAgentSprintActionTrigger_lambda_4b841932_operator_ca
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -94,11 +94,11 @@ bool MovementHandlerAgentSprintActionTrigger_lambda_4b841932_operator_call(void*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -326,9 +326,9 @@ void MovementHandlerAgentSprintActionTrigger_Init(MovementHandlerAgentSprintActi
 namespace ns_MovementHandlerAgentSprintActionTrigger_Activate {
 struct MovementHandlerAgentSprintActionTrigger;
 class IMovementState;
-struct Result1;
+struct TESForm;
 struct Local8;
-struct Result2;
+struct BSPointerHandle_Actor;
 
 struct MovementHandlerAgentSprintActionTrigger
 {
@@ -347,10 +347,10 @@ public:
 	virtual unsigned int DoGetNumericID();
 };
 
-struct Result1
+struct TESForm
 {
 	char pad00[0x1a];
-	unsigned char u1a;
+	unsigned char cFormType;
 };
 
 struct Local8
@@ -358,13 +358,13 @@ struct Local8
 	char pad00[0x8];
 };
 
-struct Result2
+struct BSPointerHandle_Actor
 {
-	unsigned int u0;
+	unsigned int iBits;
 };
 
-Result1* TESForm_GetFormByNumericID(unsigned int);
-Result2* Actor_GetActorHandle(Result1*, void*);
+TESForm* TESForm_GetFormByNumericID(unsigned int);
+BSPointerHandle_Actor* Actor_GetActorHandle(TESForm*, void*);
 
 void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprintActionTrigger* apThis)
 {
@@ -372,13 +372,13 @@ void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprint
 	unsigned int r0 = apThis->pMovementState->DoGetNumericID();
 	unsigned int v0 = (unsigned int)r0;
 	apThis->MyID = (unsigned int)r0;
-	Result1* pform = TESForm_GetFormByNumericID(v0);
+	TESForm* pform = TESForm_GetFormByNumericID(v0);
 	if (pform)
 	{
-	if (pform->u1a == 0x41)
+	if (pform->cFormType == 0x41)
 	{
-	Result2* actorHandle = Actor_GetActorHandle(pform, &kLocal8);
-	apThis->hActor = actorHandle->u0;
+	BSPointerHandle_Actor* actorHandle = Actor_GetActorHandle(pform, &kLocal8);
+	apThis->hActor = actorHandle->iBits;
 	}
 	}
 }
@@ -476,14 +476,14 @@ public:
 struct MovementHandlerAgentSprintActionTrigger {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    IMovementState* inner;  // 10
+    IMovementState* pMovementState;  // 10
 
     void MovementHandlerAgentSprintActionTrigger_GetIsSprinting();
 };
 
 void MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger_GetIsSprinting()
 {
-    inner->DoGetSprinting();
+    pMovementState->DoGetSprinting();
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_GetIsSprinting
 
@@ -516,19 +516,19 @@ struct VTable {
 
 struct Obj {
     uint64_t unk_field_3[7];
-    uint32_t field38;
-    uint8_t field3c;
-    uint8_t field3d;
+    uint32_t eState;
+    uint8_t bWantSprinting;
+    uint8_t bCrippled;
 };
 
 extern "C" void MovementHandlerAgentSprintActionTrigger_SaveGame(Obj* self, void* arStream)
 {
     VTable* vtbl = *reinterpret_cast<VTable**>(arStream);
-    vtbl->func20(arStream, self->field38);
+    vtbl->func20(arStream, self->eState);
     VTable* vtbl2 = *reinterpret_cast<VTable**>(arStream);
-    vtbl2->func50(arStream, self->field3c);
+    vtbl2->func50(arStream, self->bWantSprinting);
     VTable* vtbl3 = *reinterpret_cast<VTable**>(arStream);
-    vtbl3->func50(arStream, self->field3d);
+    vtbl3->func50(arStream, self->bCrippled);
 }
 
 // @f4 0x140f39e50  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:261
@@ -554,9 +554,9 @@ public:
 // src: RTTI (.?AVMovementHandlerAgentSprintActionTrigger@@); fields from this function
 struct SprintActionTriggerLoadView {
     uint8_t unk00[0x38];
-    uint32_t unk38;   // 38
-    bool unk3C;       // 3C
-    bool unk3D;       // 3D
+    uint32_t eState;   // 38
+    bool bWantSprinting;       // 3C
+    bool bCrippled;       // 3D
 };
 
 // src: RTTI (slot 12 of MovementHandlerAgentSprintActionTrigger's vtable); the function's name is not known. Reads
@@ -566,13 +566,13 @@ void MovementHandlerAgentSprintActionTrigger_LoadGame(SprintActionTriggerLoadVie
     {
         uint32_t value;
         arStream->ReadUInt32(&value);
-        agent->unk38 = value;
-        arStream->ReadBool(&agent->unk3C);
+        agent->eState = value;
+        arStream->ReadBool(&agent->bWantSprinting);
         if (arStream->GetVersion() < 0x24) {
             arStream->ReadBool(reinterpret_cast<bool*>(&value));   // the old flag, read into the spent value and dropped
         }
     }
-    arStream->ReadBool(&agent->unk3D);
+    arStream->ReadBool(&agent->bCrippled);
 }
 
 // @f4 0x140f39ec0  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:319
@@ -621,7 +621,7 @@ struct TESActionData
     uint64_t pAction;
     uint64_t unk20;
     FixedString name1;
-    FixedString name2;
+    FixedString TargetAnimEvent;
     uint32_t iResult;
     uint32_t unk3c;
     __m128i unk40;
@@ -664,7 +664,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
 
             ActionInput_ctor(&actionData, ActionInput::AP_TRY, result, selected, 0, input);
             BSFixedString_ctor(&actionData.name1);
-            BSFixedString_ctor(&actionData.name2);
+            BSFixedString_ctor(&actionData.TargetAnimEvent);
 
             actionData.iResult = 0;
             actionData.unk40 = _mm_setzero_si128();
@@ -675,7 +675,7 @@ void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool abSprint)
             TESActionData_DoIt(&actionData);
 
             actionData.vtable = &BGSActionData_vftable;
-            BSFixedString_dtor(&actionData.name2);
+            BSFixedString_dtor(&actionData.TargetAnimEvent);
             BSFixedString_dtor(&actionData.name1);
             ActionInput_dtor(&actionData);
         }

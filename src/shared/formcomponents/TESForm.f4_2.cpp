@@ -31,9 +31,9 @@ public:
         AutoScrapBuffer(uint64_t auiSize, uint64_t auiAlignment);
         ~AutoScrapBuffer();
 
-        void* GetPtr() const { return pData; }
+        void* GetPtr() const { return pPtr; }
 
-        void* pData;
+        void* pPtr;
     };
 
 protected:
@@ -74,10 +74,10 @@ struct FORM
     uint32_t form;            // 00
     uint32_t length;          // 04
     uint32_t flags;           // 08
-    uint32_t formID;          // 0C
-    uint32_t versionControl;  // 10
-    uint16_t formVersion;     // 14
-    uint16_t vcVersion;       // 16
+    uint32_t iFormID;          // 0C
+    uint32_t iVersionControl;  // 10
+    uint16_t sFormVersion;     // 14
+    uint16_t sVCVersion;       // 16
 };
 
 class TESFile
@@ -126,7 +126,7 @@ void BGSTypedFormValuePair::Load(ValueArray*& arpPairs, TESFile* apFile)
 {
     Clear(arpPairs);
     uint32_t count = apFile->m_actualChunkSize / sizeof(FileData);
-    if (apFile->m_currentform.formVersion >= 0x5E)
+    if (apFile->m_currentform.sFormVersion >= 0x5E)
     {
         if (count)
         {
@@ -180,9 +180,9 @@ class TESForm {
 public:
   void *methods;
   struct Files {
-    TESFile **data;
-    int count;
-  } *sourceFiles;
+    TESFile **pElements;
+    int uiNumElements;
+  } *SourceFiles;
 };
 extern TESFile *TESFile_GetIndexFile(TESFile *, unsigned);
 extern void TESFile_AdjustFormIDFileIndex(const TESFile *, unsigned &);
@@ -262,9 +262,9 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 static inline TESForm *resolve(unsigned &uitempint, TESForm *apOwner) {
-  TESFile *file = apOwner->sourceFiles && apOwner->sourceFiles->count > 0
-                      ? apOwner->sourceFiles
-                            ->data[unsigned(apOwner->sourceFiles->count) - 1]
+  TESFile *file = apOwner->SourceFiles && apOwner->SourceFiles->uiNumElements > 0
+                      ? apOwner->SourceFiles
+                            ->pElements[unsigned(apOwner->SourceFiles->uiNumElements) - 1]
                       : 0;
   if (uitempint > 0x7ff && file) {
     TESFile *indexed = TESFile_GetIndexFile(file, (uitempint >> 24) + 1);

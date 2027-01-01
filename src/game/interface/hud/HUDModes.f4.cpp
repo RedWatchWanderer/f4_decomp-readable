@@ -18,7 +18,7 @@ public:
 
     const char* QString() const;
 
-    const char* pString;
+    const char* pData;
 };
 
 // A HUD mode: its name.  src: PC_PDB_2019 (HUDModeType layout)
@@ -122,7 +122,7 @@ public:
 
     const char* QString() const;
 
-    const char* data;
+    const char* pData;
 };
 
 // A named HUD mode.  src: PC_PDB_2019 (HUDModeType layout)

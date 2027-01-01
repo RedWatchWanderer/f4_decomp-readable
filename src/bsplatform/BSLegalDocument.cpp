@@ -83,18 +83,18 @@ public:
 
     bool Set(const char* string, size_t length);
 
-    char* m_data;
-    uint16_t m_dataLen;
-    uint16_t m_bufLen;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 // The owning pointer of the document's body.
-struct BodyPtr
+struct std_unique_ptr_char_0
 {
-    BodyPtr() : m_data(nullptr) {}
-    ~BodyPtr();
+    std_unique_ptr_char_0() : _Myptr(nullptr) {}
+    ~std_unique_ptr_char_0();
 
-    char* m_data;
+    char* _Myptr;
 };
 
 namespace BSPlatform
@@ -115,7 +115,7 @@ namespace BSPlatform
         BSStringT<char, -1, DynamicMemoryManagementPol> sInternalName;
         BSStringT<char, -1, DynamicMemoryManagementPol> sInternalType;
         BSStringT<char, -1, DynamicMemoryManagementPol> sInternalURL;
-        BodyPtr upBody;
+        std_unique_ptr_char_0 upBody;
     };
 }
 
@@ -123,8 +123,8 @@ namespace BSPlatform
 template <typename T, int Size, typename Policy>
 BSStringT<T, Size, Policy>::BSStringT()
 {
-    m_data = 0;
-    *(uint32_t*)&m_dataLen = 0;
+    pString = 0;
+    *(uint32_t*)&sLen = 0;
     Set("", 0);
 }
 
@@ -160,15 +160,15 @@ struct BSStringT {
 };
 
 // The owning pointer of the document's body.
-struct BodyPtr {
-    char* pText;
+struct std_unique_ptr_char_0 {
+    char* _Myptr;
 
-    BodyPtr() : pText(0) {}
-    ~BodyPtr();
+    std_unique_ptr_char_0() : _Myptr(0) {}
+    ~std_unique_ptr_char_0();
     void Reset(char* apNew) {
-        if (apNew != pText) {
-            ::operator delete[](pText);
-            pText = apNew;
+        if (apNew != _Myptr) {
+            ::operator delete[](_Myptr);
+            _Myptr = apNew;
         }
     }
 };
@@ -182,7 +182,7 @@ public:
     BSStringT sInternalName;
     BSStringT sInternalType;
     BSStringT sInternalURL;
-    BodyPtr upBody;
+    std_unique_ptr_char_0 upBody;
 };
 }
 
@@ -190,11 +190,11 @@ BSPlatform::BSLegalDocument::BSLegalDocument(const BSLegalDocument& rhs)
     : iDocumentId(rhs.iDocumentId), eType(rhs.eType), sInternalName(rhs.sInternalName),
       sInternalType(rhs.sInternalType), sInternalURL(rhs.sInternalURL), upBody()
 {
-    if (rhs.upBody.pText && rhs.upBody.pText[0]) {
-        size_t length = strlen(rhs.upBody.pText) + 1;
+    if (rhs.upBody._Myptr && rhs.upBody._Myptr[0]) {
+        size_t length = strlen(rhs.upBody._Myptr) + 1;
         char* pNew = (char*)::operator new[](length);
         upBody.Reset(pNew);
-        strcpy_s(upBody.pText, length, rhs.upBody.pText);
+        strcpy_s(upBody._Myptr, length, rhs.upBody._Myptr);
     }
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_ctor_2
@@ -330,7 +330,7 @@ uint32_t * BSPlatform_BSLegalDocument_ctor_3(uint32_t *self,uint32_t *rhs)
 // @f4 0x14256c630  bsplatform/BSLegalDocument.cpp:126
 namespace ns_BSPlatform_BSLegalDocument_operator_assign_2 {
 struct Object;
-struct Object2;
+struct BSPlatform_BSLegalDocument;
 struct Object3;
 struct Object4;
 
@@ -353,21 +353,21 @@ struct Object
     unsigned char m38; // +0x38
 };
 
-struct Object2
+struct BSPlatform_BSLegalDocument
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    void* m8; // +0x8
-    unsigned short m10; // +0x10
-    unsigned short m12; // +0x12
+    int iDocumentId; // +0x0
+    int eType; // +0x4
+    void* sInternalName_pString; // +0x8
+    unsigned short sInternalName_sLen; // +0x10
+    unsigned short sInternalName_sMaxLen; // +0x12
     uint8_t pad14[0x4];
     void* m18; // +0x18
-    unsigned short m20; // +0x20
-    unsigned short m22; // +0x22
+    unsigned short sInternalType_sLen; // +0x20
+    unsigned short sInternalType_sMaxLen; // +0x22
     uint8_t pad24[0x4];
-    void* m28; // +0x28
-    unsigned short m30; // +0x30
-    unsigned short m32; // +0x32
+    void* sInternalURL_pString; // +0x28
+    unsigned short sInternalURL_sLen; // +0x30
+    unsigned short sInternalURL_sMaxLen; // +0x32
     uint8_t pad34[0x4];
     unsigned char m38; // +0x38
 };
@@ -384,39 +384,39 @@ struct Object4
 
 void* operator_delete_array(void*, Object3*, void*);
 
-void* BSPlatform_BSLegalDocument_operator_assign(Object2* rhs, Object* apArg1)
+void* BSPlatform_BSLegalDocument_operator_assign(BSPlatform_BSLegalDocument* rhs, Object* apArg1)
 {
     if (rhs != (void*)apArg1)
     {
-        rhs->m0 = apArg1->m0;
-        rhs->m4 = apArg1->m4;
+        rhs->iDocumentId = apArg1->m0;
+        rhs->eType = apArg1->m4;
         void* value = apArg1->m8;
-        apArg1->m8 = rhs->m8;
-        rhs->m8 = value;
+        apArg1->m8 = rhs->sInternalName_pString;
+        rhs->sInternalName_pString = value;
         int value3 = (&apArg1->m10)[0];
-        (&apArg1->m10)[0] = (&rhs->m10)[0];
-        (&rhs->m10)[0] = value3;
+        (&apArg1->m10)[0] = (&rhs->sInternalName_sLen)[0];
+        (&rhs->sInternalName_sLen)[0] = value3;
         int value5 = apArg1->m12;
-        apArg1->m12 = rhs->m12;
-        rhs->m12 = value5;
+        apArg1->m12 = rhs->sInternalName_sMaxLen;
+        rhs->sInternalName_sMaxLen = value5;
         void* value7 = (&apArg1->m18)[0];
         (&apArg1->m18)[0] = (&rhs->m18)[0];
         (&rhs->m18)[0] = value7;
         int value9 = apArg1->m20;
-        apArg1->m20 = rhs->m20;
-        rhs->m20 = value9;
+        apArg1->m20 = rhs->sInternalType_sLen;
+        rhs->sInternalType_sLen = value9;
         int value11 = (&apArg1->m22)[0];
-        (&apArg1->m22)[0] = (&rhs->m22)[0];
-        (&rhs->m22)[0] = value11;
+        (&apArg1->m22)[0] = (&rhs->sInternalType_sMaxLen)[0];
+        (&rhs->sInternalType_sMaxLen)[0] = value11;
         void* value13 = apArg1->m28;
-        apArg1->m28 = rhs->m28;
-        rhs->m28 = value13;
+        apArg1->m28 = rhs->sInternalURL_pString;
+        rhs->sInternalURL_pString = value13;
         int value15 = (&apArg1->m30)[0];
-        (&apArg1->m30)[0] = (&rhs->m30)[0];
-        (&rhs->m30)[0] = value15;
+        (&apArg1->m30)[0] = (&rhs->sInternalURL_sLen)[0];
+        (&rhs->sInternalURL_sLen)[0] = value15;
         int value17 = apArg1->m32;
-        apArg1->m32 = rhs->m32;
-        rhs->m32 = value17;
+        apArg1->m32 = rhs->sInternalURL_sMaxLen;
+        rhs->sInternalURL_sMaxLen = value17;
         if ((void*)&rhs->m38 != (void*)&apArg1->m38)
         {
             Object3* sub = (Object3*)&apArg1->m38;
@@ -446,32 +446,32 @@ void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT* apThis, const ch
 
 namespace bnet {
 struct FixedString70 {
-    const char* pData;
-    unsigned __int64 unk08;
-    const char* pLimit;
-    unsigned __int64 unk18;
-    char acBuffer[70];
-    const char* c_str() const { return pLimit == pData ? acBuffer : pData; }
+    const char* m_dynamicBuffer__Myfirst;
+    unsigned __int64 m_dynamicBuffer__Mylast;
+    const char* m_dynamicBuffer__Myend;
+    unsigned __int64 m_length;
+    char m_buffer[70];
+    const char* c_str() const { return m_dynamicBuffer__Myend == m_dynamicBuffer__Myfirst ? m_buffer : m_dynamicBuffer__Myfirst; }
 };
 struct FixedString32 {
-    const char* pData;
-    unsigned __int64 unk08;
-    const char* pLimit;
-    unsigned __int64 unk18;
-    char acBuffer[32];
-    const char* c_str() const { return pLimit == pData ? acBuffer : pData; }
+    const char* m_dynamicBuffer__Myfirst;
+    unsigned __int64 m_dynamicBuffer__Mylast;
+    const char* m_dynamicBuffer__Myend;
+    unsigned __int64 m_length;
+    char m_buffer[32];
+    const char* c_str() const { return m_dynamicBuffer__Myend == m_dynamicBuffer__Myfirst ? m_buffer : m_dynamicBuffer__Myfirst; }
 };
 struct FixedString40 {
-    const char* pData;
-    unsigned __int64 unk08;
-    const char* pLimit;
-    unsigned __int64 unk18;
-    char acBuffer[40];
-    const char* c_str() const { return pLimit == pData ? acBuffer : pData; }
+    const char* m_dynamicBuffer__Myfirst;
+    unsigned __int64 m_dynamicBuffer__Mylast;
+    const char* m_dynamicBuffer__Myend;
+    unsigned __int64 m_length;
+    char m_buffer[40];
+    const char* c_str() const { return m_dynamicBuffer__Myend == m_dynamicBuffer__Myfirst ? m_buffer : m_dynamicBuffer__Myfirst; }
 };
 struct LegalDocumentContent {
-    unsigned __int64 unk00;
-    const char* pText;
+    unsigned __int64 m_buffer_m_pool;
+    const char* m_buffer_m_buffer;
 };
 class LegalDocument {
 public:
@@ -480,7 +480,7 @@ public:
     FixedString32 m_type;
     FixedString40 m_name;
     LegalDocumentContent* m_docContent;
-    unsigned __int64 unk100;
+    unsigned __int64 m_docContent_m_deleter;
     bool m_contentDownloaded;
 };
 }
@@ -512,14 +512,14 @@ void BSPlatform::BSLegalDocument::SetDocument(const bnet::LegalDocument& arLegal
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&sInternalURL, arLegalDocument.m_url.c_str(), 0);
     if (arLegalDocument.m_contentDownloaded) {
         const bnet::LegalDocumentContent* pcontent = arLegalDocument.m_docContent;
-        if (pcontent && pcontent->pText && pcontent->pText[0]) {
-            size_t length = strlen(pcontent->pText) + 1;
+        if (pcontent && pcontent->m_buffer_m_buffer && pcontent->m_buffer_m_buffer[0]) {
+            size_t length = strlen(pcontent->m_buffer_m_buffer) + 1;
             char* pNew = (char*)::operator new[](length);
             if (pNew != upBody) {
                 ::operator delete[](upBody);
                 upBody = pNew;
             }
-            strcpy_s(upBody, length, pcontent->pText);
+            strcpy_s(upBody, length, pcontent->m_buffer_m_buffer);
         }
     }
 }
@@ -529,34 +529,34 @@ void BSPlatform::BSLegalDocument::SetDocument(const bnet::LegalDocument& arLegal
 namespace ns_BSPlatform_BSLegalDocument_Clear {
 // Two reference-counted words, the pair that forms an engine string.  src: reasoned name
 struct String16 {
-    uint64_t first;    // 0x00
+    uint64_t pString;    // 0x00
     uint64_t second;   // 0x08
 };
 
 // The object this reset runs on.  src: reasoned name
-struct ResetTarget {
-    int32_t field00;   // 0x00
-    int32_t field04;   // 0x04
-    String16 string08; // 0x08
-    String16 string18; // 0x18
-    String16 string28; // 0x28
-    void* pointer38;   // 0x38
+struct BSPlatform_BSLegalDocument {
+    int32_t iDocumentId;   // 0x00
+    int32_t eType;   // 0x04
+    String16 sInternalName; // 0x08
+    String16 sInternalType; // 0x18
+    String16 sInternalURL; // 0x28
+    void* upBody;   // 0x38
 };
 
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* string, const char* text, void* allocator);
 extern "C" void operator_delete_array(void* object);
 
 // Clears the object back to its default state.  src: reasoned name
-void ResetTarget_Reset(ResetTarget* target)
+void ResetTarget_Reset(BSPlatform_BSLegalDocument* target)
 {
-    target->field00 = -1;
-    target->field04 = 5;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&target->string08, "", 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&target->string18, "", 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&target->string28, "", 0);
-    if (target->pointer38 != 0) {
-        operator_delete_array(target->pointer38);
-        target->pointer38 = 0;
+    target->iDocumentId = -1;
+    target->eType = 5;
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&target->sInternalName, "", 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&target->sInternalType, "", 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&target->sInternalURL, "", 0);
+    if (target->upBody != 0) {
+        operator_delete_array(target->upBody);
+        target->upBody = 0;
     }
 }
 }   // namespace ns_BSPlatform_BSLegalDocument_Clear

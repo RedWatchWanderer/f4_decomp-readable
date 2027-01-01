@@ -79,7 +79,7 @@ public:
     void* unk78;
     void* unk80;
     void* unk88;
-    ShaderFXObjectArray shaderFXObjects;
+    ShaderFXObjectArray ShaderFXObjectsA;
 };
 
 // src: PC_PDB_2019 0x1420f16d0
@@ -207,15 +207,15 @@ struct BSGFxShaderFXTarget_EnableVerticalGradient_Object
     void BSGFxShaderFXTarget_EnableVerticalGradient();
 
     uint8_t  unk00[0x8c];
-    uint32_t flags; // 0x8c
+    uint32_t ShaderFX_EnabledStates; // 0x8c
     uint8_t  unk90[0x1c];
-    int32_t  state; // 0xac
+    int32_t  eBackgroundColorType; // 0xac
 };
 
 void BSGFxShaderFXTarget_EnableVerticalGradient_Object::BSGFxShaderFXTarget_EnableVerticalGradient()
 {
-    flags |= 4;
-    if (state != 4)
+    ShaderFX_EnabledStates |= 4;
+    if (eBackgroundColorType != 4)
         BSGFxShaderFXTarget_ApplyBackgroundColorFromType();
 }
 
@@ -498,10 +498,10 @@ namespace ns_BSGFxShaderFXTarget_GetBackgroundQuads {
 struct UIShaderColors
 {
     NiColorA kColor;            // 0x00
-    NiColorA kBackgroundColor;  // 0x10
-    NiColorA kColorAdd;         // 0x20
-    float fBrightness;          // 0x30
-    unsigned int uiFlags;       // 0x34 (bit 0: the target draws a background)
+    NiColorA BackgroundColor;  // 0x10
+    NiColorA ColorMultipliers;         // 0x20
+    float ColorBrightness;          // 0x30
+    unsigned int EnabledStates;       // 0x34 (bit 0: the target draws a background)
 };
 
 // src: PC_PDB_2019 (struct UIShaderFXInfo, 0x50 bytes, 16-byte aligned like its array's allocator)
@@ -583,10 +583,10 @@ void BSGFxShaderFXTarget::GetBackgroundQuads(BSTArray<UIShaderFXInfo, BSTAligned
 {
     if (!ShouldProvideQuads())
         return;
-    if (ShaderFX.uiFlags & 1)
+    if (ShaderFX.EnabledStates & 1)
     {
         UIShaderColors copyShaderFX = ShaderFX;
-        copyShaderFX.kBackgroundColor.a = GetAlphaNormalized();
+        copyShaderFX.BackgroundColor.a = GetAlphaNormalized();
         arBackgroundFXInfosA.Add(GetScreenSpaceBounds(), copyShaderFX);
     }
     else
@@ -610,13 +610,13 @@ extern "C" float BSGFxShaderFXTarget_GameColors_GameplayHUDBackgroundColor_g;
 extern "C" float BSGFxShaderFXTarget_GameColors_GameplayHUDBackgroundColor_b;
 
 struct BSGFxShaderFXTarget {
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38,
-             unk40, unk48, unk50, unk58, unk60;
+    uint64_t unk00, pObjectInterface, unk10, mValue, DataAux, pFunctionsA_pBuffer, unk30, unk38,
+             pParentDisplayObject, InitialState, unk50, unk58, unk60;
     float ShaderFX_BackgroundColor_r;
     float ShaderFX_BackgroundColor_g;
     float ShaderFX_BackgroundColor_b;
     uint32_t ShaderFX_BackgroundColor_a;
-    uint64_t unk78, unk80, unk88, unk90, unk98, unka0;
+    uint64_t unk78, unk80, unk88, ShaderFXObjectsA_pBuffer, unk98, unka0;
     uint32_t eHUDColorType;
     uint32_t eBackgroundColorType;
     void ApplyBackgroundColorFromType();
@@ -657,7 +657,7 @@ typedef struct {
     unsigned int z;
 } Result;
 #pragma pack(pop)
-struct Obj { char pad[0xa8]; int kind; };
+struct BSGFxShaderFXTarget { char pad[0xa8]; int eHUDColorType; };
 extern "C" {
 extern const unsigned int NiColor_WHITE, NiColor_WHITE_g, NiColor_WHITE_b;
 extern const Result BSGFxShaderFXTarget_GameColors;
@@ -668,10 +668,10 @@ extern const Result BSGFxShaderFXTarget_GameColors_HUDAltWarningColor_r;
 extern const unsigned int BSGFxShaderFXTarget_GameColors_HUDAltWarningColor_b;
 }
 // src: reasoned from switch table and field layout.
-Result* BSGFxShaderFXTarget_GetColorMultipliersFromType(Obj* self, Result* out)
+Result* BSGFxShaderFXTarget_GetColorMultipliersFromType(BSGFxShaderFXTarget* self, Result* out)
 {
     out->x = 0; out->y = 0; out->z = 0;
-    switch ((int)self->kind) {
+    switch ((int)self->eHUDColorType) {
     case 0: out->x = out->x; break;
     case 1: out->x=NiColor_WHITE; out->y=NiColor_WHITE_g; out->z=NiColor_WHITE_b; break;
     case 2: out->xy=BSGFxShaderFXTarget_GameColors.xy; out->z=BSGFxShaderFXTarget_GameColors_GameplayHUDColor_b; break;
@@ -690,18 +690,18 @@ Result* BSGFxShaderFXTarget_GetColorMultipliersFromType(Obj* self, Result* out)
 // src: modding community (NiRect<float>)
 struct NiRectF
 {
-    NiRectF(float l, float r, float t, float b) : left(l), right(r), top(t), bottom(b) {}
+    NiRectF(float l, float r, float t, float b) : m_left(l), m_right(r), m_top(t), m_bottom(b) {}
 
-    float left;   // 0x00
-    float right;  // 0x04
-    float top;    // 0x08
-    float bottom; // 0x0C
+    float m_left;   // 0x00
+    float m_right;  // 0x04
+    float m_top;    // 0x08
+    float m_bottom; // 0x0C
 };
 
 // Offsets the rectangle (x by dx, y by dy) and scales the result (x by sx, y by sy).
 NiRectF ShaderFXUtils_TransformQuad(const NiRectF& arQuad, float afLeft, float afTop, float afScaleX, float afScaleY)
 {
-    return NiRectF((afLeft + arQuad.left) * afScaleX, (afLeft + arQuad.right) * afScaleX, (afTop + arQuad.top) * afScaleY, (afTop + arQuad.bottom) * afScaleY);
+    return NiRectF((afLeft + arQuad.m_left) * afScaleX, (afLeft + arQuad.m_right) * afScaleX, (afTop + arQuad.m_top) * afScaleY, (afTop + arQuad.m_bottom) * afScaleY);
 }
 
 // @f4 0x1420f2de0  bscore/BSTObjectArena.h:207
@@ -719,17 +719,17 @@ struct ArenaEntry
 };
 
 // The arena the entries are allocated from.  src: reasoned name
-struct Arena
+struct BSTObjectArena
 {
     uint8_t m_auUnk000[0x38];
-    int32_t m_iCount;      // 0x38
+    int32_t Size;      // 0x38
 };
 
 // Allocates one entry slot and advances the arena cursor.  src: reasoned name
-extern "C" ArenaEntry* BSTObjectArena_Reserve_BSGFxShaderFXTarget(Arena* pArena);
+extern "C" ArenaEntry* BSTObjectArena_Reserve_BSGFxShaderFXTarget(BSTObjectArena* pArena);
 
 // Appends one entry and returns its index.  src: reasoned name
-int32_t BSTObjectArena_Add_BSGFxShaderFXTarget(Arena* pArena, const ArenaEntry* aP0, float aP1)
+int32_t BSTObjectArena_Add_BSGFxShaderFXTarget(BSTObjectArena* pArena, const ArenaEntry* aP0, float aP1)
 {
     ArenaEntry* pNew = BSTObjectArena_Reserve_BSGFxShaderFXTarget(pArena);
     if (pNew != NULL)
@@ -737,7 +737,7 @@ int32_t BSTObjectArena_Add_BSGFxShaderFXTarget(Arena* pArena, const ArenaEntry* 
         pNew->m_kData = aP0->m_kData;
         pNew->m_fValue = aP1;
     }
-    return pArena->m_iCount - 1;
+    return pArena->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_Add_BSGFxShaderFXTarget
 
@@ -861,23 +861,23 @@ void BSTSingletonSDMBase_InitSDM_ApplyColorUpdateEvent(void* apArg1)
 // @f4 0x1420f30d0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor {
 // Private type for IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor (shared headers do not define it yet — Q5 debt).
-struct PointerArray {
-    void** items;              // 0x000
+struct BSTArray_BSTEventSink_ApplyColorUpdateEvent__ptr {
+    void** pBuffer;              // 0x000
     char pad0008[8];
-    unsigned int count;        // 0x010
+    unsigned int iSize;        // 0x010
 };
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue)
+bool IsInArray_ApplyColorUpdateEvent_ArrayEqualFunctor(BSTArray_BSTEventSink_ApplyColorUpdateEvent__ptr* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < arArray->count; ++i) {
+    for (unsigned int i = 0; i < arArray->iSize; ++i) {
         if (found != -1) {
             break;
         }
-        if (arArray->items[i] == *arValue) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = i;
         }
     }
@@ -976,18 +976,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists1420F32A0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_ApplyColorUpdateEvent {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists1420F32A0();
+    BSTEventSource_ApplyColorUpdateEvent();
 };
 
 // Starts unlocked with empty lists.
-LockedLists1420F32A0::LockedLists1420F32A0() : flag(false)
+BSTEventSource_ApplyColorUpdateEvent::BSTEventSource_ApplyColorUpdateEvent() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_ApplyColorUpdateEvent_ctor
@@ -1055,20 +1055,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_ApplyColorUpdateEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_ApplyColorUpdateEvent_dtor(Object* object) {
+void BSTEventSource_ApplyColorUpdateEvent_dtor(BSTEventSource_ApplyColorUpdateEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1078,7 +1078,7 @@ void BSTEventSource_ApplyColorUpdateEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1088,7 +1088,7 @@ void BSTEventSource_ApplyColorUpdateEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1109,58 +1109,58 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
-struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        head = next;
+        pHead = next;
     }
 
-    ~ChunkQueue();
+    ~BSTObjectArena();
 };
 
 // Drains remaining 20-byte items and releases active and free-list pages.
 // src: reasoned name
-ChunkQueue::~ChunkQueue() {
-    while (count != 0) {
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next);
+BSTObjectArena::~BSTObjectArena() {
+    while (Size != 0) {
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
-    while (freeList != NULL) {
-        Page* next = freeList->next;
-        BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-        freeList = next;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
+    while (pAvail != NULL) {
+        Page* next = pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+        pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
@@ -1381,25 +1381,25 @@ uint64_t* BuildChunkIteratorAtBoundary280(const uintptr_t* fields, uint64_t* res
 namespace ns_BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Clear {
 struct ArrayStorage
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-struct Array
+struct BSTArray_BSTEventSink_ApplyColorUpdateEvent__ptr
 {
     ArrayStorage storage;
-    uint32_t count;
+    uint32_t iSize;
 };
 
 void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
 
-void BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Clear(Array* array, bool abFreeMemory)
+void BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Clear(BSTArray_BSTEventSink_ApplyColorUpdateEvent__ptr* array, bool abFreeMemory)
 {
-    if (array->storage.entries)
+    if (array->storage.pBuffer)
     {
         if (abFreeMemory)
             BSTArrayHeapAllocator_Deallocate(&array->storage);
-        array->count = 0;
+        array->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BSTEventSink_ApplyColorUpdateEvent_BSTArrayHeapAllocator_Clear
@@ -1416,76 +1416,76 @@ public:
     };
 
     struct Page {
-        Elem items[32];
-        Page* next;
+        Elem cBuffer[32];
+        Page* pNext;
     };
 
-    void* vftable;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Elem* cur;
-    Elem* end;
-    uint32_t count;
+    void* pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Elem* pCurrAddPos;
+    Elem* pCurrHeadPos;
+    uint32_t Size;
 
     void Clear(bool freePages);
 };
 
 void BSTObjectArena::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        ++end;
-        Page* h = head;
-        if (end >= h->items + 32) {
-            Page* nextPage = h->next;
-            if (h == tail) {
-                cur = nullptr;
-                end = nullptr;
-                tailNext = &head;
-                tail = nullptr;
+    while (Size != 0) {
+        ++pCurrHeadPos;
+        Page* h = pHead;
+        if (pCurrHeadPos >= h->cBuffer + 32) {
+            Page* nextPage = h->pNext;
+            if (h == pCurr) {
+                pCurrAddPos = nullptr;
+                pCurrHeadPos = nullptr;
+                ppTail = &pHead;
+                pCurr = nullptr;
             } else {
-                end = nextPage->items;
+                pCurrHeadPos = nextPage->cBuffer;
             }
             if (abFreeMemory) {
                 BSTObjectArenaScrapAlloc_Deallocate(this, h);
             } else {
-                h->next = freeList;
-                freeList = head;
+                h->pNext = pAvail;
+                pAvail = pHead;
             }
-            head = nextPage;
+            pHead = nextPage;
         }
-        --count;
+        --Size;
     }
 
-    while (head != nullptr) {
-        Page* nextPage = head->next;
-        if (head == tail) {
-            cur = nullptr;
-            end = nullptr;
-            tailNext = &head;
-            tail = nullptr;
+    while (pHead != nullptr) {
+        Page* nextPage = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = nullptr;
+            pCurrHeadPos = nullptr;
+            ppTail = &pHead;
+            pCurr = nullptr;
         } else {
-            end = nextPage->items;
+            pCurrHeadPos = nextPage->cBuffer;
         }
         if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, head);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
         } else {
-            head->next = freeList;
-            freeList = head;
+            pHead->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = nextPage;
+        pHead = nextPage;
     }
 
-    tail = nullptr;
-    cur = nullptr;
-    end = nullptr;
-    tailNext = &head;
+    pCurr = nullptr;
+    pCurrAddPos = nullptr;
+    pCurrHeadPos = nullptr;
+    ppTail = &pHead;
 
     if (abFreeMemory) {
-        while (freeList != nullptr) {
-            Page* nextFree = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = nextFree;
+        while (pAvail != nullptr) {
+            Page* nextFree = pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+            pAvail = nextFree;
         }
     }
 }
@@ -1515,20 +1515,20 @@ class BSTObjectArena : public Allocator {
 public:
     // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
     struct Page {
-        T items[N];
-        Page* next;
+        T cBuffer[N];
+        Page* pNext;
     };
 
     void ClearFront(bool freePage);
 
     // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // Drops the front item (it needs no destructor); past the end of the first page, removes that page (RemoveHeadPage,
@@ -1536,29 +1536,29 @@ public:
 template <>
 void BSTObjectArena<BSGFxShaderFXTarget_ShaderFXBoundsItem, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool abFreeMemory)
 {
-    ++front;
-    Page* page = head;
-    Page** link = &page->next;
-    if (front >= reinterpret_cast<BSGFxShaderFXTarget_ShaderFXBoundsItem*>(link)) {
+    ++pCurrHeadPos;
+    Page* page = pHead;
+    Page** link = &page->pNext;
+    if (pCurrHeadPos >= reinterpret_cast<BSGFxShaderFXTarget_ShaderFXBoundsItem*>(link)) {
         Page* next = *link;
-        if (page == last) {
-            tail = &head;
-            back = 0;
-            front = 0;
-            last = 0;
+        if (page == pCurr) {
+            ppTail = &pHead;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            pCurr = 0;
         } else {
-            front = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(page);
-            head = next;
+            pHead = next;
         } else {
-            *link = freePages;
-            freePages = head;
-            head = next;
+            *link = pAvail;
+            pAvail = pHead;
+            pHead = next;
         }
     }
-    --size;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_BSGFxShaderFXTarget
 
@@ -1716,59 +1716,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ApplyColorUpdateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ApplyColorUpdateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ApplyColorUpdateEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ApplyColorUpdateEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ApplyColorUpdateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ApplyColorUpdateEvent::BSTEventSource_ApplyColorUpdateEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ApplyColorUpdateEvent_Notify
 
@@ -1866,29 +1866,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_ApplyColorUpdateEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_ApplyColorUpdateEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_ApplyColorUpdateEvent_RegisterSink(BSTEventSource_ApplyColorUpdateEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ApplyColorUpdateEvent_RegisterSink
 
@@ -1916,82 +1916,82 @@ struct Block {
     Block* next;
 };
 
-struct BlockQueue {
-    uint64_t unk00;
-    Block* head;
-    Block** tailPtr;
-    Block* tail;
-    Block* freeList;
-    uint64_t unk28;
-    Block* cur;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    Block* pHead;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    uint64_t pCurrAddPos;
+    Block* pCurrHeadPos;
 
     void BSTObjectArenaScrapAlloc_Deallocate(Block* blk);
     void BSTObjectArena_RemoveHeadPage_BSGFxShaderFXTarget(bool freeBlock);
 };
 
 // src: reasoned name (pop head block from queue and free or recycle)
-void BlockQueue::BSTObjectArena_RemoveHeadPage_BSGFxShaderFXTarget(bool abFreeMemory) {
-    Block* blk = head;
+void BSTObjectArena::BSTObjectArena_RemoveHeadPage_BSGFxShaderFXTarget(bool abFreeMemory) {
+    Block* blk = pHead;
     Block* next = blk->next;
-    if (blk == tail) {
-        tailPtr = &head;
-        unk28 = 0;
-        cur = 0;
-        tail = 0;
+    if (blk == pCurr) {
+        ppTail = &pHead;
+        pCurrAddPos = 0;
+        pCurrHeadPos = 0;
+        pCurr = 0;
     } else {
-        cur = next;
+        pCurrHeadPos = next;
     }
     if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(blk);
-        head = next;
+        pHead = next;
         return;
     }
-    blk->next = freeList;
-    freeList = head;
-    head = next;
+    blk->next = pAvail;
+    pAvail = pHead;
+    pHead = next;
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSGFxShaderFXTarget
 
 // @f4 0x1420f44a0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSGFxShaderFXTarget {
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct Block {
-    char data[0x280];
-    Block* next;
+struct BSTObjectArena_Page {
+    char cBuffer[0x280];
+    BSTObjectArena_Page* pNext;
 };
-struct Queue {
-    uint64_t u0;
-    Block* head;
-    Block** tailLink;
-    Block* tail;
-    Block* freeList;
-    char* cur;
-    char* first;
-    uint32_t count;
+struct BSTObjectArena {
+    uint64_t pScrapHeap;
+    BSTObjectArena_Page* pHead;
+    BSTObjectArena_Page** ppTail;
+    BSTObjectArena_Page* pCurr;
+    BSTObjectArena_Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    uint32_t Size;
 };
-void* BSTObjectArena_Reserve_BSGFxShaderFXTarget(Queue* q) {
-    Block* t = q->tail;
-    if (!t || q->cur == (char*)t + 0x280) {
-        Block* blk = q->freeList;
+void* BSTObjectArena_Reserve_BSGFxShaderFXTarget(BSTObjectArena* q) {
+    BSTObjectArena_Page* t = q->pCurr;
+    if (!t || q->pCurrAddPos == (char*)t + 0x280) {
+        BSTObjectArena_Page* blk = q->pAvail;
         if (blk) {
-            q->freeList = blk->next;
+            q->pAvail = blk->pNext;
         } else {
-            blk = (Block*)BSTObjectArenaScrapAlloc_Allocate(q, 0x288);
+            blk = (BSTObjectArena_Page*)BSTObjectArenaScrapAlloc_Allocate(q, 0x288);
         }
         if (blk) {
-            blk->next = 0;
-            *q->tailLink = blk;
-            q->tailLink = &blk->next;
+            blk->pNext = 0;
+            *q->ppTail = blk;
+            q->ppTail = &blk->pNext;
         }
-        q->tail = blk;
-        q->cur = (char*)blk;
-        if (!q->first) {
-            q->first = (char*)blk;
+        q->pCurr = blk;
+        q->pCurrAddPos = (char*)blk;
+        if (!q->pCurrHeadPos) {
+            q->pCurrHeadPos = (char*)blk;
         }
     }
-    void* slot = q->cur;
-    q->count++;
-    q->cur += 0x14;
+    void* slot = q->pCurrAddPos;
+    q->Size++;
+    q->pCurrAddPos += 0x14;
     return slot;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSGFxShaderFXTarget
@@ -2024,27 +2024,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_ApplyColorUpdateEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_ApplyColorUpdateEvent(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_ApplyColorUpdateEvent_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_ApplyColorUpdateEvent_UnregisterSink(BSTEventSource_ApplyColorUpdateEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2063,10 +2063,10 @@ void BSTEventSource_ApplyColorUpdateEvent_UnregisterSink(EventSinkLists* source,
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_ApplyColorUpdateEvent(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingRegistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ApplyColorUpdateEvent_UnregisterSink
 

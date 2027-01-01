@@ -33,7 +33,7 @@ struct UIMessageQueue {
     int32_t unused208;                               // +0x208
     int32_t unused20C;                               // +0x20c
     BSTArrayBase items;                              // +0x210
-    __declspec(align(8)) LockState lockState;        // +0x218
+    __declspec(align(8)) LockState UIMessagesLock;        // +0x218
 };
 
 UIMessageQueue* UIMessageQueue_ctor(UIMessageQueue* self)
@@ -41,9 +41,9 @@ UIMessageQueue* UIMessageQueue_ctor(UIMessageQueue* self)
     BSTSingletonSDMBase_pinstanceS_UIMessageQueue = self;
     self->state = 0x80000000;
     BSTArrayBase_ctor(&self->items);
-    self->lockState.lock.owningThread = 0;
-    self->lockState.lock.lockCount = 0;
-    (void)self->lockState.combined;
+    self->UIMessagesLock.lock.owningThread = 0;
+    self->UIMessagesLock.lock.lockCount = 0;
+    (void)self->UIMessagesLock.combined;
     return self;
 }
 }   // namespace ns_UIMessageQueue_ctor
@@ -94,9 +94,9 @@ struct BSAutoLock
 
 struct Request
 {
-    void* source;
-    uint32_t value;
-    bool result;
+    void* rMenuName;
+    uint32_t eType;
+    bool bFound;
 };
 
 struct Queue
@@ -109,7 +109,7 @@ struct UIMessageQueue
     char pad00[8];
     Queue queue;      // 0x08
     char pad09[0x218 - 9];
-    BSSpinLock lock;            // 0x218
+    BSSpinLock UIMessagesLock;            // 0x218
 
     bool UIMessageQueue_HasMessage(void* source, uint32_t value);
 };
@@ -118,13 +118,13 @@ bool UIMessageQueue::UIMessageQueue_HasMessage(void* arMenuName, uint32_t aeType
 {
     Request findFunc;
     {
-        BSAutoLock guard(&lock);
-        findFunc.source = arMenuName;
-        findFunc.value = aeType;
-        findFunc.result = false;
+        BSAutoLock guard(&UIMessagesLock);
+        findFunc.rMenuName = arMenuName;
+        findFunc.eType = aeType;
+        findFunc.bFound = false;
         queue.BSTArray_ForEach_UIMessage(&findFunc);
     }
-    return findFunc.result;
+    return findFunc.bFound;
 }
 }   // namespace ns_UIMessageQueue_HasMessage
 
@@ -133,20 +133,20 @@ namespace ns_UIMessageQueue_lambda_87a3a50d_operator_call {
 extern "C" void BSTArray_ForEach_UIMessage(void* self, void* key);
 
 struct Key {
-    void* ptr;
-    uint32_t value;
-    uint8_t flag;
+    void* rMenuName;
+    uint32_t eType;
+    uint8_t bFound;
 };
 
 extern "C" bool UIMessageQueue_lambda_87a3a50d_operator_call(uint8_t** self, void* arMenuName)
 {
     uint32_t* src = *reinterpret_cast<uint32_t**>(reinterpret_cast<uint8_t*>(self) + 0x10);
     Key findFunc;
-    findFunc.ptr = arMenuName;
-    findFunc.value = *src;
-    findFunc.flag = 0;
+    findFunc.rMenuName = arMenuName;
+    findFunc.eType = *src;
+    findFunc.bFound = 0;
     BSTArray_ForEach_UIMessage(self[3] + 8, &findFunc);
-    *self[0] = findFunc.flag;
+    *self[0] = findFunc.bFound;
     return *self[0] == 0;
 }
 }   // namespace ns_UIMessageQueue_lambda_87a3a50d_operator_call
@@ -246,10 +246,10 @@ struct UIMessageQueue
 // The lambda ForEach is instantiated on: it records whether the named message is queued.
 struct MatchMessage
 {
-    bool* pResult;                    // +0x00
-    void* pArray;                     // +0x08
-    unsigned int* pType;              // +0x10
-    UIMessageQueue* pQueue;             // +0x18
+    bool* bHasMessage;                    // +0x00
+    void* arMenusNamesA;                     // +0x08
+    unsigned int* aeType;              // +0x10
+    UIMessageQueue* __this;             // +0x18
 };
 
 struct ArrayLayout : BSTArrayHeapAllocator, BSTArrayBase
@@ -275,10 +275,10 @@ extern "C" int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a
     BSContainer::ForEachResult result = BSContainer::kForEachResultContinue;
     for (; it != stop; ++it)
     {
-        unsigned int type = *functor.pType;
+        unsigned int type = *functor.aeType;
         bool found = false;
 
-        UIMessageQueue const* store = functor.pQueue;
+        UIMessageQueue const* store = functor.__this;
         QueuedMessage** cur = store->begin();
         QueuedMessage** curEnd = store->end();
         for (; cur != curEnd; ++cur)
@@ -295,8 +295,8 @@ extern "C" int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_87a3a
             }
         }
 
-        *functor.pResult = found;
-        result = *functor.pResult
+        *functor.bHasMessage = found;
+        result = *functor.bHasMessage
             ? BSContainer::kForEachResultStop : BSContainer::kForEachResultContinue;
         if (result != BSContainer::kForEachResultContinue)
             break;
@@ -411,11 +411,11 @@ BSTArray<std::unique_ptr<UIMessage>, BSTSmallArrayHeapAllocator<512> >::ForEach<
 // @f4 0x14204d350  bsmenu/UIMessageQueue.cpp:34
 namespace ns_FindUIMessageFunc_operator_call {
 struct FindUIMessageFunc { const BSFixedString* rMenuName; int eType; bool bFound; };   // the members used here
-struct unique_ptr_UIMessage { UIMessage* _Myptr; };   // the members used here
+struct std_unique_ptr_UIMessage { UIMessage* _Myptr; };   // the members used here
 
 uint64_t BSFixedString_QLength(uint64_t);
 
-uint64_t FindUIMessageFunc_operator_call(FindUIMessageFunc* argument1,unique_ptr_UIMessage* apMessage)
+uint64_t FindUIMessageFunc_operator_call(FindUIMessageFunc* argument1,std_unique_ptr_UIMessage* apMessage)
 
 {
   int length;

@@ -56,10 +56,10 @@ void flipY(unsigned char*& data, hkImage::Descriptor& textureInfo) {
 }
 
 struct TgaHeader {
-    unsigned char idLength, colorMapType, imageType;
-    unsigned char colorMapSpec[5];
-    unsigned short xOrigin, yOrigin, width, height;
-    unsigned char pixelDepth, descriptor;
+    unsigned char IDLength, ColormapType, ImageType;
+    unsigned char ColormapSpecification[5];
+    unsigned short XOrigin, YOrigin, ImageWidth, ImageHeight;
+    unsigned char PixelDepth, ImageDescriptor;
 };
 class hkTgaImageDecoder {
 public:
@@ -71,17 +71,17 @@ hkImage* hkTgaImageDecoder::load(hkIstream& s) {
     if (!s.isOk()) return 0;
     TgaHeader tga;
     s.read(&tga, sizeof(tga));
-    if (tga.colorMapType || (tga.imageType != 2 && tga.imageType != 10)) return 0;
-    if (tga.idLength) {
+    if (tga.ColormapType || (tga.ImageType != 2 && tga.ImageType != 10)) return 0;
+    if (tga.IDLength) {
         char dummy[256];
-        s.read(dummy, tga.idLength);
+        s.read(dummy, tga.IDLength);
     }
 
     hkImage::Descriptor imgInfo;
-    imgInfo.m_imageWidth = tga.width;
-    imgInfo.m_imageHeight = tga.height;
-    bool hasAlpha = tga.pixelDepth == 32;
-    int stride = tga.pixelDepth / 8;
+    imgInfo.m_imageWidth = tga.ImageWidth;
+    imgInfo.m_imageHeight = tga.ImageHeight;
+    bool hasAlpha = tga.PixelDepth == 32;
+    int stride = tga.PixelDepth / 8;
     int pitch = stride * imgInfo.m_imageWidth;
     imgInfo.m_channelInfos.expandOne().set(0, pitch, stride, hkImage::TYPE_UINT8, hkImage::USAGE_COLOR_R);
     imgInfo.m_channelInfos.expandOne().set(1, pitch, stride, hkImage::TYPE_UINT8, hkImage::USAGE_COLOR_G);
@@ -94,7 +94,7 @@ hkImage* hkTgaImageDecoder::load(hkIstream& s) {
     unsigned char bgr[3];
     for (unsigned row = 0; row < imgInfo.m_imageHeight; ++row) {
         for (unsigned column = 0; column < imgInfo.m_imageWidth;) {
-            if (tga.imageType == 10) {
+            if (tga.ImageType == 10) {
                 unsigned char PacketInfo;
                 s.read(&PacketInfo, 1);
                 unsigned short count = (PacketInfo & 127) + 1;
@@ -137,6 +137,6 @@ hkImage* hkTgaImageDecoder::load(hkIstream& s) {
             }
         }
     }
-    if (tga.descriptor & 32) hkTgaDecoderImpl::flipY(data, imgInfo);
+    if (tga.ImageDescriptor & 32) hkTgaDecoderImpl::flipY(data, imgInfo);
     return image;
 }

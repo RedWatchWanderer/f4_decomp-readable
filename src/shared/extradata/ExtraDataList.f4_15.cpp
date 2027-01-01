@@ -38,7 +38,7 @@ enum EXTRA_DATA_TYPE {
 template <class T, int MAX, class Policy>
 class BSStringT {
 public:
-    BSStringT() : pString(nullptr), sLen(0), sMax(0) {}
+    BSStringT() : pString(nullptr), sLen(0), sMaxLen(0) {}
     ~BSStringT()
     {
         T* pData = pString;
@@ -51,7 +51,7 @@ public:
 
     T* pString;            // 00
     unsigned short sLen;   // 08
-    unsigned short sMax;   // 0A
+    unsigned short sMaxLen;   // 0A
 };
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
@@ -66,7 +66,7 @@ public:
 
     BSExtraData* pNext;  // 08
     uint16_t usFlags;    // 10
-    uint8_t ucType;      // 12
+    uint8_t cEtype;      // 12
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned fields.
@@ -77,10 +77,10 @@ public:
     virtual ~ExtraTextDisplayData();
 
     // A name set by the player or a quest wins over a generated one.
-    bool HasCustomName() const { return (usFlags & 1) || pDisplayName || pOwnerQuest; }
+    bool HasCustomName() const { return (usFlags & 1) || pDisplayNameText || pOwnerQuest; }
 
     char pad18[0x20 - 0x18];
-    const char* pDisplayName;  // 20
+    const char* pDisplayNameText;  // 20
     TESQuest* pOwnerQuest;         // 28
     char pad30[0x48 - 0x30];
 };

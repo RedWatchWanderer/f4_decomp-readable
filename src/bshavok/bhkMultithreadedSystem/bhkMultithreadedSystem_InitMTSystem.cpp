@@ -48,17 +48,17 @@ public:
 struct hkJobQueueHwSetup {
     hkJobQueueHwSetup();
     ~hkJobQueueHwSetup();
-    unsigned uiUnknown00; // meaning unknown
-    bool uiUnknown04; // meaning unknown
-    unsigned uiUnknown08; // meaning unknown
-    unsigned uiUnknown0C; // meaning unknown
-    void* uiUnknown10; // meaning unknown
-    int uiUnknown18; // meaning unknown
-    unsigned uiUnknown1C; // meaning unknown
+    unsigned m_cellRules; // meaning unknown
+    bool m_noSpu; // meaning unknown
+    unsigned m_spuSchedulePolicy; // meaning unknown
+    unsigned m_numCpuThreads; // meaning unknown
+    void* m_threadIdsSharingCaches_m_data; // meaning unknown
+    int m_threadIdsSharingCaches_m_size; // meaning unknown
+    unsigned m_threadIdsSharingCaches_m_capacityAndFlags; // meaning unknown
 };
 struct hkJobQueueCinfo {
-    hkJobQueueHwSetup uiUnknown00; // meaning unknown
-    unsigned uiUnknown20; // meaning unknown
+    hkJobQueueHwSetup m_jobQueueHwSetup; // meaning unknown
+    unsigned m_maxNumJobTypes; // meaning unknown
 };
 class hkJobQueue {
 public:
@@ -106,9 +106,9 @@ void bhkMultithreadedSystem::InitMTSystem(unsigned const& arIdToAcquireFor, bool
     pJobThreadPool = pool;
 
     hkJobQueueCinfo jobQueueInfo;
-    jobQueueInfo.uiUnknown00.uiUnknown0C = iNumThreads.uValue.i;
-    jobQueueInfo.uiUnknown20 = 15;
-    jobQueueInfo.uiUnknown00.uiUnknown00 = 1;
+    jobQueueInfo.m_jobQueueHwSetup.m_numCpuThreads = iNumThreads.uValue.i;
+    jobQueueInfo.m_maxNumJobTypes = 15;
+    jobQueueInfo.m_jobQueueHwSetup.m_cellRules = 1;
     void* queueMemory = hkMemoryRouter::getInstance().heap().blockAlloc(0x350);
     pJobQueue = queueMemory ? new (queueMemory) hkJobQueue(jobQueueInfo) : 0;
     hkbBehaviorJobQueueUtils::registerWithJobQueue(pJobQueue);

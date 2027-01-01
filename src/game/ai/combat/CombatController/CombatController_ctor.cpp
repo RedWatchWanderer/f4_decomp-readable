@@ -302,10 +302,10 @@ class TESRace
 {
 public:
     // src: reasoned name (race data flag bit 15, probably "uses head track anims" in the race records)
-    bool QUsesHeadTrackAnims() const { return ((uiDataFlags >> 15) & 1) != 0; }
+    bool QUsesHeadTrackAnims() const { return ((Data_iFlags >> 15) & 1) != 0; }
 
     unsigned char pad_0000[0x1a0];
-    unsigned int uiDataFlags;   // 0x1a0
+    unsigned int Data_iFlags;   // 0x1a0
 };
 
 // src: PC_PDB_2019 (MagicTarget, 0x18 bytes)

@@ -19,16 +19,16 @@ class BSReadWriteLock
 public:
 	BSReadWriteLock* BSReadWriteLock_ctor();
 
-	volatile long writerThread;  // 00
-	volatile long lockCount;     // 04
+	volatile long uiWriterThread;  // 00
+	volatile long uiLock;     // 04
 };
 
 // Sets the lock up free (no writer, count 0) and returns it; it sits with the lock's other functions
 // (TryLockWrite at 0x141b10ba0, UnlockWrite at 0x141b10c00) and does what its constructor does.
 BSReadWriteLock* BSReadWriteLock::BSReadWriteLock_ctor()
 {
-	writerThread = 0;
-	lockCount = 0;
+	uiWriterThread = 0;
+	uiLock = 0;
 	return this;
 }
 }   // namespace ns_BSReadWriteLock_ctor
@@ -131,18 +131,18 @@ extern "C" void (*imp_Sleep)(unsigned long);
 
 struct BSReadWriteLock {
     void LockForReadAndWrite();
-    unsigned int owningThread;
-    long lockCount;
+    unsigned int uiWriterThread;
+    long uiLock;
 };
 
 // src: PC_PDB_2019 0x141b10a40
 void BSReadWriteLock::LockForReadAndWrite()
 {
-    if (owningThread == imp_GetCurrentThreadId()) {
-        _InterlockedIncrement(&lockCount);
+    if (uiWriterThread == imp_GetCurrentThreadId()) {
+        _InterlockedIncrement(&uiLock);
     } else {
         unsigned int uiSpins = 0;
-        long uiwitness = _InterlockedCompareExchange(&lockCount, 1, 0);
+        long uiwitness = _InterlockedCompareExchange(&uiLock, 1, 0);
         while (uiwitness != 0) {
             if (uiSpins < 10000) {
                 ++uiSpins;
@@ -150,7 +150,7 @@ void BSReadWriteLock::LockForReadAndWrite()
             } else {
                 imp_Sleep(1);
             }
-            uiwitness = _InterlockedCompareExchange(&lockCount, 1, 0);
+            uiwitness = _InterlockedCompareExchange(&uiLock, 1, 0);
         }
     }
 }
@@ -227,21 +227,21 @@ class BSReadWriteLock {
 public:
     bool TryLockWrite();
 
-    uint32_t threadID;
-    volatile long lockValue;
+    uint32_t uiWriterThread;
+    volatile long uiLock;
 };
 
 // Takes the lock for writing if it is free (or already this thread's), without waiting.  src: modding community (CommonLibF4 + Address Library, try_lock_write)
 bool BSReadWriteLock::TryLockWrite()
 {
     uint32_t thread = GetCurrentThreadId();
-    if (threadID == thread) {
-        _InterlockedIncrement(&lockValue);
+    if (uiWriterThread == thread) {
+        _InterlockedIncrement(&uiLock);
         return true;
     }
-    bool locked = _InterlockedCompareExchange(&lockValue, static_cast<long>(0x80000001), 0) == 0;
+    bool locked = _InterlockedCompareExchange(&uiLock, static_cast<long>(0x80000001), 0) == 0;
     if (locked) {
-        threadID = thread;
+        uiWriterThread = thread;
         _mm_mfence();
     }
     return locked;
@@ -251,14 +251,14 @@ bool BSReadWriteLock::TryLockWrite()
 // @f4 0x141b10bf0  bscore/BSReadWriteLock.cpp:224
 // Object with a reference count at offset 4.
 struct BSReadWriteLock_UnlockRead_Object {
-    uint32_t unk00;
-    long refCount;
+    uint32_t uiWriterThread;
+    long uiLock;
 };
 
 // Atomically decrement the object's reference count.
 void BSReadWriteLock_UnlockRead(BSReadWriteLock_UnlockRead_Object* obj)
 {
-    _InterlockedDecrement(&obj->refCount);
+    _InterlockedDecrement(&obj->uiLock);
 }
 
 // @f4 0x141b10c00  bscore/BSReadWriteLock.cpp:240
@@ -267,19 +267,19 @@ class BSReadWriteLock {
 public:
     void UnlockWrite();
 
-    volatile uint32_t threadID;
-    volatile long lockValue;
+    volatile uint32_t uiWriterThread;
+    volatile long uiLock;
 };
 
 // Releases one write hold: the last one clears the owner and the count, others just count down.  src: modding community (F4SE 0.6.23)
 void BSReadWriteLock::UnlockWrite()
 {
-    if (lockValue - 1 == 0x80000000) {
-        threadID = 0;
+    if (uiLock - 1 == 0x80000000) {
+        uiWriterThread = 0;
         _mm_mfence();
-        _InterlockedExchange(&lockValue, 0);
+        _InterlockedExchange(&uiLock, 0);
     } else {
-        _InterlockedDecrement(&lockValue);
+        _InterlockedDecrement(&uiLock);
     }
 }
 

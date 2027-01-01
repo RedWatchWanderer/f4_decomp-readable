@@ -70,8 +70,8 @@ public:
         , pImageSpaceMod(apMod)
         , pLastImageSpaceMod(nullptr)
         , fLastStrength(0)
-        , spField40(nullptr)
-        , uiField48(0) {}
+        , spLastTarget(nullptr)
+        , fTransitionTime(0) {}
 
     virtual ~ImageSpaceModifierInstanceForm();
 
@@ -80,8 +80,8 @@ public:
     TESImageSpaceModifier* pImageSpaceMod;       // 0x28
     TESImageSpaceModifier*                  pLastImageSpaceMod;   // 0x30
     uint32_t               fLastStrength;        // 0x38
-    NiPointer<NiAVObject>  spField40;            // 0x40
-    uint32_t               uiField48;            // 0x48
+    NiPointer<NiAVObject>  spLastTarget;            // 0x40
+    uint32_t               fTransitionTime;            // 0x48
 };
 
 // Creates an ImageSpaceModifierInstanceForm matching the given editor ID.

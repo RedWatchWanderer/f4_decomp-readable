@@ -55,7 +55,7 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x1b8];
-	unsigned __int64 u1c0;
+	unsigned __int64 HideFilter;
 };
 
 extern void* BSNavmeshSearchHideFilter_vftable[];
@@ -65,7 +65,7 @@ Object* BSNavmeshSearchHideFilter_ctor(Object* apThis, void*, void*, void*, unsi
 {
 	BSNavmeshSearchFilters_ctor();
 	apThis->pVtable = BSNavmeshSearchHideFilter_vftable;
-	apThis->u1c0 = auiArg4;
+	apThis->HideFilter = auiArg4;
 	return apThis;
 }
 

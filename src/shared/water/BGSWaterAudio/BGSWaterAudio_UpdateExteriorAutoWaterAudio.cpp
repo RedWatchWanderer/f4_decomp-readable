@@ -15,13 +15,13 @@ public:
 };
 
 struct COORD_DATA {
-    float fX, fY, fBlockX, fBlockY;
-    int iBlockX, iBlockY, iBlockIndex;
-    float fFracX, fFracY;
-    int iCellX, iCellY, iCellBlockIndex;
-    NiPoint3 kPoint;
-    int iClosestVertex, aiVertex[3];
-    bool bUpperTriangle, bSwapAxes;
+    float Cellpoint_x, Cellpoint_y, Blockpoint_x, Blockpoint_y;
+    int Block_x, Block_y, iBlock;
+    float Tilepoint_x, Tilepoint_y;
+    int Tile_x, Tile_y, iShape;
+    NiPoint3 Vertcoord;
+    int iVertidx, iTrivertidx[3];
+    bool bTriright, bTriupper;
 };
 
 
@@ -106,7 +106,7 @@ struct SampleFilter {
     NiPoint3& location;
     float& radiusSquared;
 };
-struct FarthestFilter { NiPoint3*& farthest; };
+struct FarthestFilter { NiPoint3*& pmaxPnt; };
 // ConditionalRemove receives each set of captures by address.
 extern void BSTArray_ConditionalRemove_lambda_65388e11(WaterSamples*, const SampleFilter&, bool);
 extern void BSTArray_ConditionalRemove_lambda_aa0ff58c(WaterSamples*, const FarthestFilter&, bool);
@@ -165,7 +165,7 @@ void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
             TESObjectLAND* pland = pcurrentCell->GetLand();
             COORD_DATA coord;
             if (pland && pland->GetCoordData(&coord, samplePoint, 0) &&
-                pland->GetLandHeight(coord.iBlockIndex, coord.iClosestVertex, samplePoint.z) &&
+                pland->GetLandHeight(coord.iBlock, coord.iVertidx, samplePoint.z) &&
                 samplePoint.z <= pcurrentCell->GetExteriorWaterHeight())
                 WaterPointsA.Add(samplePoint);
 

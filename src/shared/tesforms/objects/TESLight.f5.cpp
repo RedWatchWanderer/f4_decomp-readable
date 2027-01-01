@@ -190,7 +190,7 @@ public:
     void SetFireOff(bool abOff);
     bool GetFormFlag(unsigned int auiBit) const { return (iFormFlags >> auiBit) & 1; }
 
-    TESFileArray* pSourceFiles;               // 0x08
+    TESFileArray* SourceFiles;               // 0x08
     unsigned int iFormFlags;          // 0x10
     unsigned int iFormID;             // 0x14
     unsigned short sInGameFormFlags;  // 0x18
@@ -293,7 +293,7 @@ public:
 class BGSGodRays : public TESForm {
 public:
     unsigned char pad20[0x44 - 0x20];
-    float fIntensity;   // 0x44
+    float Data_Intensity;   // 0x44
 };
 
 struct TESTexture {
@@ -513,7 +513,7 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
             params.bIsGodrayEmitter = pGodRays != 0;
             float fGodrayIntensity = 0.0f;
             if (pGodRays)
-                fGodrayIntensity = pGodRays->fIntensity;
+                fGodrayIntensity = pGodRays->Data_Intensity;
             params.fGodrayIntensity = fGodrayIntensity;
             params.fGodrayNearClipDistance = data.GodrayNearClipDistance;
             params.uiGodrayGridResolution = 16;

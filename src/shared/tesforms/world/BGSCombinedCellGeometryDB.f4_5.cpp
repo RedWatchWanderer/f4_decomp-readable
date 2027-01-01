@@ -25,15 +25,15 @@ public:
 namespace BGSCombinedCellGeometryDB {
 
 struct CDXInfoKey {
-    uint64_t a;
-    uint64_t b;
+    uint64_t HighBits;
+    uint64_t LowBits;
 };
 
 struct LoadTask {
     uint8_t pad0[0x100];
-    BSTArray<uint32_t> refrKeys;
+    BSTArray<uint32_t> KeyA;
     uint8_t pad1[0x1c];
-    uint32_t cellId;
+    uint32_t CellID;
 };
 
 struct CDX {
@@ -45,25 +45,25 @@ struct CDX {
 
 void CDX::GetRefrKeys(void* aCursor, const CDXInfoKey& aCellKey, LoadTask* apTask)
 {
-    if (apTask->refrKeys.size == 0) {
-        uint64_t keyPrefix = (aCellKey.a & 0xffffffffffffff86ULL) | 6;
+    if (apTask->KeyA.size == 0) {
+        uint64_t keyPrefix = (aCellKey.HighBits & 0xffffffffffffff86ULL) | 6;
         CDXInfoKey workingKey;
         {
             CDXInfoKey startRefrKey;
-            startRefrKey.b = 0;
-            workingKey.a = 0;
-            workingKey.b = 0;
-            startRefrKey.a = keyPrefix;
+            startRefrKey.LowBits = 0;
+            workingKey.HighBits = 0;
+            workingKey.LowBits = 0;
+            startRefrKey.HighBits = keyPrefix;
             BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(&Tr, aCursor, &startRefrKey);
         }
-        if (BSBTreeFile_BPTree_CursorNext_BGSCombinedCellGeometryDB(&Tr, aCursor, &workingKey) && workingKey.a == keyPrefix) {
-            uint32_t prev = apTask->cellId & 0xff000000;
-            apTask->cellId = (uint32_t)(workingKey.b >> 32);
-            *((uint8_t*)&apTask->cellId + 3) = 0;
-            apTask->cellId |= prev;
+        if (BSBTreeFile_BPTree_CursorNext_BGSCombinedCellGeometryDB(&Tr, aCursor, &workingKey) && workingKey.HighBits == keyPrefix) {
+            uint32_t prev = apTask->CellID & 0xff000000;
+            apTask->CellID = (uint32_t)(workingKey.LowBits >> 32);
+            *((uint8_t*)&apTask->CellID + 3) = 0;
+            apTask->CellID |= prev;
             do {
-                apTask->refrKeys.push_back((uint32_t)workingKey.b);
-            } while (BSBTreeFile_BPTree_CursorNext_BGSCombinedCellGeometryDB(&Tr, aCursor, &workingKey) && workingKey.a == keyPrefix);
+                apTask->KeyA.push_back((uint32_t)workingKey.LowBits);
+            } while (BSBTreeFile_BPTree_CursorNext_BGSCombinedCellGeometryDB(&Tr, aCursor, &workingKey) && workingKey.HighBits == keyPrefix);
         }
     }
 }

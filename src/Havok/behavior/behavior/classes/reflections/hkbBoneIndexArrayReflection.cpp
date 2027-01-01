@@ -91,23 +91,23 @@ void hkbBindable_dtor(void* object);
 
 struct Object2 {
     uint8_t field00[0x30];
-    void* data;
-    uint32_t unk38;
-    int32_t count;
+    void* m_boneIndices_m_data;
+    uint32_t m_boneIndices_m_size;
+    int32_t m_boneIndices_m_capacityAndFlags;
 };
 
 void hkbBoneIndexArray_dtor(Object2* object)
 {
-    int32_t count = object->count;
-    object->unk38 = 0;
+    int32_t count = object->m_boneIndices_m_capacityAndFlags;
+    object->m_boneIndices_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 2;
         LocalObject* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(object->data, bytes);
+        allocator->bufFree(object->m_boneIndices_m_data, bytes);
     }
-    object->data = 0;
-    object->count = static_cast<int32_t>(0x80000000u);
+    object->m_boneIndices_m_data = 0;
+    object->m_boneIndices_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     return hkbBindable_dtor(object);
 }
 

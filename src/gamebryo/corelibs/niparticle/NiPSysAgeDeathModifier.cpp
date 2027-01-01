@@ -22,9 +22,9 @@ struct NiPSysAgeDeathModifier
 {
 	void* vtbl;
 	char pad08[0x28];
-	bool spawnOnDeath;      // +0x30
+	bool m_bSpawnOnDeath;      // +0x30
 	char pad31[7];
-	NiPSysSpawnModifier* spawnModifier;    // +0x38
+	NiPSysSpawnModifier* m_pkSpawnModifier;    // +0x38
 };
 
 extern void* NiPSysAgeDeathModifier_vftable;  // NiPSysAgeDeathModifier vtable
@@ -54,13 +54,13 @@ NiObject* NiPSysAgeDeathModifier_CreateClone(NiPSysAgeDeathModifier* self, NiClo
 	if (memory) {
 		NiPSysModifier_ctor(memory);
 		clone = (NiPSysAgeDeathModifier*)memory;
-		clone->spawnOnDeath = false;
+		clone->m_bSpawnOnDeath = false;
 		clone->vtbl = &NiPSysAgeDeathModifier_vftable;
-		clone->spawnModifier = 0;
+		clone->m_pkSpawnModifier = 0;
 	} else
 		clone = 0;
 	NiPSysModifier_CopyMembers(self, clone, &kCloning);
-	clone->spawnOnDeath = self->spawnOnDeath;
+	clone->m_bSpawnOnDeath = self->m_bSpawnOnDeath;
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -81,7 +81,7 @@ struct NiPSysAgeDeathModifier
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned char u30;
+	unsigned char m_bSpawnOnDeath;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -90,7 +90,7 @@ void NiPSysAgeDeathModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
 	unsigned char u302 = m_bSpawnOnDeath;
-	pkDest->u30 = (unsigned char)u302;
+	pkDest->m_bSpawnOnDeath = (unsigned char)u302;
 }
 }   // namespace ns_NiPSysAgeDeathModifier_CopyMembers
 
@@ -107,21 +107,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -129,9 +129,9 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysAgeDeathModifier
 {
 	char pad00[0x18];
-	uint32_t order;           // +0x18
+	uint32_t m_uiOrder;           // +0x18
 	char pad1C[0x30 - 0x1C];
-	bool spawnOnDeath;        // +0x30
+	bool m_bSpawnOnDeath;        // +0x30
 };
 
 void NiPSysModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream* stream);
@@ -141,9 +141,9 @@ void NiPSysAgeDeathModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream& k
 	NiPSysModifier_LoadBinary(self, &kStream);
 	char value;
 	StreamRead(&kStream, &value, 1);
-	self->spawnOnDeath = value != 0;
+	self->m_bSpawnOnDeath = value != 0;
 	NiStream_ReadLinkID(&kStream);
-	self->order = 0;
+	self->m_uiOrder = 0;
 }
 }   // namespace ns_NiPSysAgeDeathModifier_LoadBinary
 
@@ -198,7 +198,7 @@ public:
     virtual void Unk05();
     virtual uint64_t DoWrite(const void* data, uint64_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 class SaveContext {
@@ -217,7 +217,7 @@ public:
     virtual void SaveLinkID(void* object);
 
     uint8_t unk008[0x398];
-    OutputStream* stream;
+    OutputStream* m_pkOstr;
 };
 
 struct SavedNode;
@@ -227,20 +227,20 @@ struct SavedNode {
     void NiPSysAgeDeathModifier_SaveBinary(SaveContext* kStream);
 
     uint8_t unk00[0x30];
-    uint8_t mode;
+    uint8_t m_bSpawnOnDeath;
     uint8_t unk31[7];
-    void* child;
+    void* m_pkSpawnModifier;
 };
 
 // Saves the node: base data, the mode byte, then the child link.
 void SavedNode::NiPSysAgeDeathModifier_SaveBinary(SaveContext* context) {
     NiPSysModifier_SaveBinary(this, context);
     {
-        uint8_t value = mode;
-        OutputStream* stream = context->stream;
-        stream->position += stream->DoWrite(&value, 1);
+        uint8_t value = m_bSpawnOnDeath;
+        OutputStream* stream = context->m_pkOstr;
+        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&value, 1);
     }
-    context->SaveLinkID(child);
+    context->SaveLinkID(m_pkSpawnModifier);
 }
 
 // @f4 0x141c6a120  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:175
@@ -251,9 +251,9 @@ namespace ns_NiPSysAgeDeathModifier_IsEqual {
 struct NiPSysAgeDeathModifier
 {
 	char pad00[0x30];
-	bool spawnOnDeath;        // +0x30
+	bool m_bSpawnOnDeath;        // +0x30
 	char pad31[7];
-	NiObject* spawnModifier;  // +0x38
+	NiObject* m_pkSpawnModifier;  // +0x38
 };
 
 bool NiPSysModifier_IsEqual(NiPSysAgeDeathModifier* self, NiPSysAgeDeathModifier* other);
@@ -262,11 +262,11 @@ bool NiPSysAgeDeathModifier_IsEqual(NiPSysAgeDeathModifier* self, NiPSysAgeDeath
 {
 	if (!NiPSysModifier_IsEqual(self, pkObject))
 		return false;
-	if (pkObject->spawnOnDeath != self->spawnOnDeath)
+	if (pkObject->m_bSpawnOnDeath != self->m_bSpawnOnDeath)
 		return false;
-	if (pkObject->spawnModifier && !self->spawnModifier || !pkObject->spawnModifier && self->spawnModifier)
+	if (pkObject->m_pkSpawnModifier && !self->m_pkSpawnModifier || !pkObject->m_pkSpawnModifier && self->m_pkSpawnModifier)
 		return false;
-	if (pkObject->spawnModifier && self->spawnModifier && !pkObject->spawnModifier->IsEqual(self->spawnModifier))
+	if (pkObject->m_pkSpawnModifier && self->m_pkSpawnModifier && !pkObject->m_pkSpawnModifier->IsEqual(self->m_pkSpawnModifier))
 		return false;
 	return true;
 }
@@ -358,11 +358,11 @@ namespace ns_NiPSysAgeDeathModifier_ProcessClone {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
-struct CloneMap {
+struct NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -370,36 +370,36 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
     void* pad00;
-    CloneMap cloneMap;  // +0x08
+    NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr cloneMap;  // +0x08
 };
 
 struct NiPSysAgeDeathModifier {
@@ -494,13 +494,13 @@ const NiRTTI* NiPSysAgeDeathModifier::GetRTTI() const
 // @f4 0x141c6a650  gamebryo/corelibs/niparticle/NiParticleInfo.h:66
 struct Self {
     void* f000; void* f008;
-    float value;
+    float m_fLifeSpan;
 };
 
 // src: reasoned - float accessor at offset 0x10
 float NiParticleInfo_QLifeSpan(Self* self)
 {
-    return self->value;
+    return self->m_fLifeSpan;
 }
 
 // @f4 0x142af2f10  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:22

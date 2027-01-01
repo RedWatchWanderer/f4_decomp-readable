@@ -331,7 +331,7 @@ struct InputEvent {
     virtual void HasIDCode();
     virtual const FixedString* QUserEvent();
     char pad08[8];
-    uint32_t eventType;  // 10
+    uint32_t eEventType;  // 10
 };
 
 struct MenuCursor {
@@ -341,7 +341,7 @@ struct MenuCursor {
 // src: RTTI - MenuCursor, virtual function slot 1: handle mouse-move events (type 2) and the "Cursor" user event.
 bool MenuCursor::MenuCursor_ShouldHandleEvent(InputEvent* apEvent)
 {
-    if (apEvent->eventType != bnet::EventLogType::UserLogin)
+    if (apEvent->eEventType != bnet::EventLogType::UserLogin)
     {
         if ((UserEvents_QCursor_local_static_guard & 1) == 0)
         {
@@ -370,10 +370,10 @@ bool BSInputDeviceManager_IsGamepadConnected(BSInputDeviceManager* manager);    
 void MenuCursor_SetCursorPos(MenuCursor* cursor, int x, int y);      // moves the cursor to the position
 
 // src: reasoned layout from this function: the mouse-move event (its position at +0x38)
-struct CursorMouseMoveEvent {
+struct CursorMoveEvent {
     uint8_t unk00[0x38];
-    int x;  // 38
-    int y;  // 3C
+    int iCursorPosX;  // 38
+    int iCursorPosY;  // 3C
 };
 
 // src: RTTI (.?AVMenuCursor@@: its BSInputEventUser part is at +0x10); fields from this function
@@ -390,17 +390,17 @@ struct MenuCursorInputView {
 
 // src: modding community (BSInputEventUser::OnMouseMoveEvent, slot 5) and RTTI (MenuCursor). Moves the cursor to
 // the event's position unless the move is filtered and stays within the dead zone on both axes.
-void OnMouseMoveEvent(MenuCursorInputView* input, CursorMouseMoveEvent* apCursorEvent)
+void OnMouseMoveEvent(MenuCursorInputView* input, CursorMoveEvent* apCursorEvent)
 {
     if (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         if (!input->filterSmallMoves) {
             return;
         }
-        if (abs(apCursorEvent->x - input->x) <= iGamepadCursorMouseOverride_uValue_str && abs(apCursorEvent->y - input->y) <= iGamepadCursorMouseOverride_uValue_str) {
+        if (abs(apCursorEvent->iCursorPosX - input->x) <= iGamepadCursorMouseOverride_uValue_str && abs(apCursorEvent->iCursorPosY - input->y) <= iGamepadCursorMouseOverride_uValue_str) {
             return;
         }
     }
-    MenuCursor_SetCursorPos(reinterpret_cast<MenuCursor*>(reinterpret_cast<char*>(input) - 0x10), apCursorEvent->x, apCursorEvent->y);
+    MenuCursor_SetCursorPos(reinterpret_cast<MenuCursor*>(reinterpret_cast<char*>(input) - 0x10), apCursorEvent->iCursorPosX, apCursorEvent->iCursorPosY);
 }
 }   // namespace ns_MenuCursor_HandleEvent_CursorMoveEvent
 
@@ -440,7 +440,7 @@ public:
     char pad08[8];
     BSInputEventUser inputUser;     // 0x10 (x/y live at 0x24/0x28)
     char pad30[0x4c - 0x30];
-    float sensitivity;              // 0x4C
+    float fGamepadCursorSpeed;              // 0x4C
 
 protected:
     void SetCursorPos(int x, int y);
@@ -456,8 +456,8 @@ void BSInputEventUser::MenuCursor_HandleEvent(const ThumbstickEvent* apThumbstic
         dx = 0.0f;
     if (!((dy < 0.0f ? -dy : dy) >= fGamepadCursorDeadzone_uValue_str))
         dy = 0.0f;
-    float newX = appTimer_fDelta * dx * cursor->sensitivity + (float)x;
-    float newY = appTimer_fDelta * dy * cursor->sensitivity + (float)y;
+    float newX = appTimer_fDelta * dx * cursor->fGamepadCursorSpeed + (float)x;
+    float newY = appTimer_fDelta * dy * cursor->fGamepadCursorSpeed + (float)y;
     cursor->SetCursorPos((int)newX, (int)newY);
 }
 }   // namespace ns_MenuCursor_HandleEvent_ThumbstickEvent

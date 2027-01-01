@@ -85,7 +85,7 @@ public:
     void ClearDataComponent();
     void CopyComponent(BaseFormComponent* copy);   // src: CommonLibF4 FormComponents.h (BaseFormComponent slot 06; vtable from the f4decomp symbol map)
 
-    int32_t value;   // 08
+    int32_t iValue;   // 08
 };
 
 void TESValueForm::CopyComponent(BaseFormComponent* apCopyFC)
@@ -93,7 +93,7 @@ void TESValueForm::CopyComponent(BaseFormComponent* apCopyFC)
     TESValueForm* pCopy = dynamic_cast<TESValueForm*>(apCopyFC);
     if (pCopy)
     {
-        value = pCopy->value;
+        iValue = pCopy->iValue;
         TESForm* form = dynamic_cast<TESForm*>(this);
         if (form)
             form->AddChange(kBaseObjectValue);
@@ -446,7 +446,7 @@ struct Entries : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct Sum {
-    int32_t* total;
+    int32_t* iretval;
     void BGSTypedFormValuePair_ForEachPair_lambda_829165e5(Entries* entries);
 };
 
@@ -461,7 +461,7 @@ void Sum::BGSTypedFormValuePair_ForEachPair_lambda_829165e5(Entries* apPairs)
     for (; it != end; ++it) {
         int32_t count = it->count;
         auto t1 = it->object;
-        int32_t* sum = total;
+        int32_t* sum = iretval;
         uint32_t value = TESValueForm_GetFormValue(t1, 0);
         *sum += value * count;
     }

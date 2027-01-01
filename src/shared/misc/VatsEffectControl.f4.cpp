@@ -249,14 +249,14 @@ class BSTSmallArray {
 public:
     T *GetData() { return (uiCapacity & 0x80000000) ? reinterpret_cast<T *>(aLocal) : pHeap; }
     T &operator[](unsigned auiIndex) { return GetData()[auiIndex]; }
-    unsigned size() const { return uiSize; }
+    unsigned size() const { return iSize; }
 
     unsigned uiCapacity;
     union {
         T *pHeap;
         char aLocal[N * sizeof(void *)];
     };
-    unsigned uiSize;
+    unsigned iSize;
 };
 
 class VatsEffectTarget {
@@ -264,7 +264,7 @@ public:
     ~VatsEffectTarget();
 
     void DecRef() {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             this->~VatsEffectTarget();
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
@@ -272,12 +272,12 @@ public:
         }
     }
 
-    volatile long refCount;
-    BSTSmallArray<NiPointer<BSGeometry>, 4> Geometry;
+    volatile long uiRefCount;
+    BSTSmallArray<NiPointer<BSGeometry>, 4> Objects;
     char pad038[0x88 - 0x38];
-    BSGraphics::OcclusionQuery *pQueries[2];
-    unsigned uiQueryResults[2];
-    bool bHighlighted;
+    BSGraphics::OcclusionQuery *OcclusionQueries[2];
+    unsigned QueryResults[2];
+    bool bPartiallyLit;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -414,11 +414,11 @@ static __forceinline RenderState &CurrentRenderState() {
 }
 
 static __forceinline void SetVatsFlags(VatsEffectTarget &arTarget) {
-    for (unsigned i = 0; i < arTarget.Geometry.size(); ++i) {
-        NiPointer<BSGeometry> &spGeometry = arTarget.Geometry[i];
+    for (unsigned i = 0; i < arTarget.Objects.size(); ++i) {
+        NiPointer<BSGeometry> &spGeometry = arTarget.Objects[i];
         if (spGeometry) {
             BSShaderProperty_SetFlagRecurse(spGeometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET, true, false, BSShaderProperty::BSSP_FLAG_COUNT);
-            BSShaderProperty_SetFlagRecurse(spGeometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET_DRAW_ALL, !arTarget.bHighlighted, false, BSShaderProperty::BSSP_FLAG_COUNT);
+            BSShaderProperty_SetFlagRecurse(spGeometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET_DRAW_ALL, !arTarget.bPartiallyLit, false, BSShaderProperty::BSSP_FLAG_COUNT);
             spGeometry->UpdateShaderProperty();
             VatsEffectControl_EnableVatsSegments(arTarget, *spGeometry);
         }
@@ -426,8 +426,8 @@ static __forceinline void SetVatsFlags(VatsEffectTarget &arTarget) {
 }
 
 static __forceinline void ClearVatsFlags(VatsEffectTarget &arTarget) {
-    for (unsigned i = 0; i < arTarget.Geometry.size(); ++i) {
-        NiPointer<BSGeometry> &spGeometry = arTarget.Geometry[i];
+    for (unsigned i = 0; i < arTarget.Objects.size(); ++i) {
+        NiPointer<BSGeometry> &spGeometry = arTarget.Objects[i];
         if (spGeometry) {
             BSShaderProperty_SetFlagRecurse(spGeometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET, false, false, BSShaderProperty::BSSP_FLAG_COUNT);
             BSShaderProperty_SetFlagRecurse(spGeometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET_DRAW_ALL, false, false, BSShaderProperty::BSSP_FLAG_COUNT);
@@ -464,11 +464,11 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
     for (BSTSmartPointer<VatsEffectTarget> &spTarget : VatsEffectControl_RenderedOcclusionTargets) {
         VatsEffectTarget *target = spTarget;
         for (unsigned i = 0; i < 2; ++i) {
-            if (target->pQueries[i])
-                target->uiQueryResults[i] = BSGraphics_Renderer_GetOcclusionQueryResults(&BSGraphics_gRenderer, target->pQueries[i], false, false);
-            if (target->uiQueryResults[i] < 0xffffffff) {
-                BSGraphics_Renderer_DestroyOcclusionQuery(&BSGraphics_gRenderer, target->pQueries[i]);
-                target->pQueries[i] = 0;
+            if (target->OcclusionQueries[i])
+                target->QueryResults[i] = BSGraphics_Renderer_GetOcclusionQueryResults(&BSGraphics_gRenderer, target->OcclusionQueries[i], false, false);
+            if (target->QueryResults[i] < 0xffffffff) {
+                BSGraphics_Renderer_DestroyOcclusionQuery(&BSGraphics_gRenderer, target->OcclusionQueries[i]);
+                target->OcclusionQueries[i] = 0;
             }
         }
     }
@@ -485,7 +485,7 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
         bool bDepthSet = false;
         for (unsigned i = 0; i < VatsEffectControl_OcclusionQueryTargets.size; ++i) {
             VatsEffectTarget *target = VatsEffectControl_OcclusionQueryTargets[i];
-            BSGraphics::OcclusionQuery *query = target->pQueries[1];
+            BSGraphics::OcclusionQuery *query = target->OcclusionQueries[1];
             if (query) {
                 if (!bDepthSet) {
                     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, ::BSGraphics::SRTM_NO_CLEAR, 0, false);
@@ -503,7 +503,7 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
 
         for (unsigned i = 0; i < VatsEffectControl_OcclusionQueryTargets.size; ++i) {
             VatsEffectTarget *target = VatsEffectControl_OcclusionQueryTargets[i];
-            BSGraphics::OcclusionQuery *query = target->pQueries[0];
+            BSGraphics::OcclusionQuery *query = target->OcclusionQueries[0];
             if (query) {
                 BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 4, ::BSGraphics::SRTM_CLEAR, 0, false);
                 BSCullingProcess culler(0);
@@ -531,8 +531,8 @@ namespace ns_VatsEffectControl_RenderMask {
 class BSShaderAccumulator {
 public:
     char pad000[0x558];
-    void* pShadowSceneNode;    // 558
-    uint32_t uiRenderMode;     // 560
+    void* pActiveShadowSceneNode;    // 558
+    uint32_t eRenderMode;     // 560
 };
 struct BSGeometry {
     uint32_t UpdateShaderProperty();
@@ -680,9 +680,9 @@ void VatsEffectControl::RenderMask(NiCamera* apCamera)
             BSGraphics_gRenderer.Flush();
             BSCullingProcess culler(0);
             culler.SetAccumulator((NiAccumulator*)spAccumulator);
-            spAccumulator->pShadowSceneNode = BSShaderManager_St;
+            spAccumulator->pActiveShadowSceneNode = BSShaderManager_St;
             BSShaderManager::SetRenderMode(0x23);
-            spAccumulator->uiRenderMode = 0x23;
+            spAccumulator->eRenderMode = 0x23;
             rs = GetState();
             if (rs->f_c0 != 1) {
                 rs->dirty |= 8;
@@ -694,7 +694,7 @@ void VatsEffectControl::RenderMask(NiCamera* apCamera)
                 AccumulateSceneWithoutSkinnedDecals(pcamera, ((VatsEffectTarget**)VatsEffectControl_EffectOccluders.alloc.data)[i], &culler);
             BSShaderUtil::RenderScene(pcamera, spAccumulator, true);
             BSShaderManager::SetRenderMode(0x21);
-            spAccumulator->uiRenderMode = 0x21;
+            spAccumulator->eRenderMode = 0x21;
             Lambda2 lb = { &pcamera, &culler };
             VatsEffectControl_Targets.ForEach(lb);
             BSShaderUtil::RenderScene(pcamera, spAccumulator, true);
@@ -820,8 +820,8 @@ public:
     void SetAllSegmentBoneNames(const BSFixedString& arName);
     void SetSegmentBoneName(unsigned int auiKey, const BSFixedString& arName);
 
-    SegmentBoneMapHolder SegmentMap;
-    BSFixedString sDefaultBoneName;
+    SegmentBoneMapHolder SegmentDeltas;
+    BSFixedString BaseBoneName;
 };
 
 class BSShaderProperty {
@@ -881,54 +881,54 @@ public:
 class VatsEffectTarget {
 public:
     void ResetSegmentVisibility() {
-        SegData.SetAllSegmentBoneNames(BSGeometrySegmentFlagData_SegmentBoneDisabledC);
-        bUseSegmentVisibility = false;
+        Parts.SetAllSegmentBoneNames(BSGeometrySegmentFlagData_SegmentBoneDisabledC);
+        bPartiallyLit = false;
     }
 
     void EnableSegment(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex) {
-        if (!bUseSegmentVisibility) {
-            SegData.SetAllSegmentBoneNames(BSGeometrySegmentFlagData_SegmentBoneDisabledC);
+        if (!bPartiallyLit) {
+            Parts.SetAllSegmentBoneNames(BSGeometrySegmentFlagData_SegmentBoneDisabledC);
         }
-        SegData.SetSegmentBoneName(
+        Parts.SetSegmentBoneName(
             ((static_cast<uint32_t>(static_cast<uint8_t>(auiSegmentIndex)) << 8) |
              static_cast<uint8_t>(auiSubSegmentIndex)) << 8,
             BSGeometrySegmentFlagData_SegmentBoneDefaultC);
-        bUseSegmentVisibility = true;
+        bPartiallyLit = true;
     }
 
     uint64_t uiTargetField00;
-    BSTSmallArray<NiAVObject*, 4> Nodes;
-    BSGeometrySegmentFlagData SegData;
-    uint64_t uiTargetField70;
+    BSTSmallArray<NiAVObject*, 4> Objects;
+    BSGeometrySegmentFlagData Parts;
+    uint64_t SavedSegmentStates_pBuffer;
     uint64_t uiTargetField78;
     uint64_t uiTargetField80;
     uint64_t uiTargetField88;
     uint64_t uiTargetField90;
-    uint64_t uiTargetField98;
-    bool bUseSegmentVisibility;
+    uint64_t QueryResults;
+    bool bPartiallyLit;
 };
 
 class VatsSegmentRenderFunctor {
 public:
     void operator()(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex) const;
 
-    VatsEffectTarget* pTarget;
+    VatsEffectTarget* rtarget;
     NiCamera** ppCamera;
-    BSCullingProcess* pCullingProcess;
+    BSCullingProcess* culler;
 };
 
 // src: PC_PDB_2019 0x1401ea820
 void VatsSegmentRenderFunctor::operator()(unsigned int auiSegmentIndex, unsigned int auiSubSegmentIndex) const {
-    BSGeometrySegmentFlagData prevVisData(pTarget->SegData);
-    bool bPrevUse = pTarget->bUseSegmentVisibility;
+    BSGeometrySegmentFlagData prevVisData(rtarget->Parts);
+    bool bPrevUse = rtarget->bPartiallyLit;
 
-    pTarget->ResetSegmentVisibility();
-    pTarget->EnableSegment(auiSegmentIndex, auiSubSegmentIndex);
+    rtarget->ResetSegmentVisibility();
+    rtarget->EnableSegment(auiSegmentIndex, auiSubSegmentIndex);
 
-    VatsEffectTarget* pTgt = pTarget;
+    VatsEffectTarget* pTgt = rtarget;
     uint32_t uiEnabledCount = 0;
-    for (uint32_t i = 0; i < pTgt->Nodes.uiSize; ++i) {
-        NiAVObject*& rpObj = pTgt->Nodes[i];
+    for (uint32_t i = 0; i < pTgt->Objects.uiSize; ++i) {
+        NiAVObject*& rpObj = pTgt->Objects[i];
         if (rpObj != NULL) {
             BSShaderProperty::SetFlagRecurse(
                 rpObj,
@@ -939,7 +939,7 @@ void VatsSegmentRenderFunctor::operator()(unsigned int auiSegmentIndex, unsigned
             BSShaderProperty::SetFlagRecurse(
                 rpObj,
                 BSShaderProperty::kFlag3B,
-                !pTgt->bUseSegmentVisibility,
+                !pTgt->bPartiallyLit,
                 false,
                 BSShaderProperty::kFlag40);
             static_cast<BSGeometry*>(rpObj)->UpdateShaderProperty();
@@ -948,13 +948,13 @@ void VatsSegmentRenderFunctor::operator()(unsigned int auiSegmentIndex, unsigned
     }
 
     if (uiEnabledCount != 0) {
-        AccumulateVatsTarget(*ppCamera, *pTarget, *pCullingProcess);
+        AccumulateVatsTarget(*ppCamera, *rtarget, *culler);
         BSShaderUtil::RenderScene(*ppCamera, spAccumulator, true);
     }
 
-    VatsEffectTarget* pTgt2 = pTarget;
-    for (uint32_t i = 0; i < pTgt2->Nodes.uiSize; ++i) {
-        NiAVObject*& rpObj = pTgt2->Nodes[i];
+    VatsEffectTarget* pTgt2 = rtarget;
+    for (uint32_t i = 0; i < pTgt2->Objects.uiSize; ++i) {
+        NiAVObject*& rpObj = pTgt2->Objects[i];
         if (rpObj != NULL) {
             BSShaderProperty::SetFlagRecurse(
                 rpObj,
@@ -973,8 +973,8 @@ void VatsSegmentRenderFunctor::operator()(unsigned int auiSegmentIndex, unsigned
         }
     }
 
-    pTarget->SegData = prevVisData;
-    pTarget->bUseSegmentVisibility = bPrevUse;
+    rtarget->Parts = prevVisData;
+    rtarget->bPartiallyLit = bPrevUse;
 }
 }   // namespace ns_VatsEffectControl_lambda_f4b82b16_operator_call
 

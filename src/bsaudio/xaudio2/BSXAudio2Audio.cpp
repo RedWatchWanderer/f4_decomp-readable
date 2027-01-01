@@ -348,13 +348,13 @@ extern "C" __declspec(dllimport) long __stdcall X3DAudioInitialize(unsigned int 
 // src: reasoned layout: the X3DAudio instance handle at +0x18
 struct BSXAudio2Audio {
     char unk00[0x18];
-    unsigned char handle[20];  // 18
+    unsigned char X3DInstance[20];  // 18
 };
 
 // src: XAudio2 import (X3DAudioInitialize); initializes the 3D audio handle for the global channel mask. Name unknown.
 long BSXAudio2Audio_SetSpeedOfSound(BSXAudio2Audio* listener, float afSpeedUnitsPerSec)
 {
-    return X3DAudioInitialize(spMainGraph->channelMask, afSpeedUnitsPerSec, listener->handle);
+    return X3DAudioInitialize(spMainGraph->channelMask, afSpeedUnitsPerSec, listener->X3DInstance);
 }
 }   // namespace ns_BSXAudio2Audio_SetSpeedOfSound
 
@@ -411,7 +411,7 @@ void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 struct AudioEngine
 {
     char pad000[0x131];
-    bool ready;     // 0x131
+    bool Valid;     // 0x131
     char pad132[6];
 
     static void* operator new(size_t size) throw()
@@ -444,7 +444,7 @@ bool CreateGraphs() throw()
     void* memory = AudioEngine::operator new(0x138);
     AudioEngine* created = memory ? BSXAudio2Graph_ctor(memory, 0) : 0;
     Reset(spMainGraph, created);
-    return spMainGraph && spMainGraph->ready && (!spProtectedGraph || spProtectedGraph->ready);
+    return spMainGraph && spMainGraph->Valid && (!spProtectedGraph || spProtectedGraph->Valid);
 }
 }   // namespace ns_CreateGraphs
 
@@ -598,19 +598,19 @@ class BSFixedString
 public:
 	BSFixedString(const BSFixedString& a_other) throw();
 
-	const char* m_data;
+	const char* pData;
 };
 
 // One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
 // null marks a free slot).
-struct ScatterEntry
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr
 {
-	BSFixedString m_key;           // 00
-	void* m_value;                 // 08
-	ScatterEntry* m_next;     // 10
+	BSFixedString Key;           // 00
+	void* Value;                 // 08
+	BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* pNext;     // 10
 
-	ScatterEntry(const BSFixedString& a_key, void* const& a_value, ScatterEntry* a_next) :
-		m_key(a_key), m_value(a_value), m_next(a_next)
+	BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* a_next) :
+		Key(a_key), Value(a_value), pNext(a_next)
 	{
 	}
 };
@@ -619,7 +619,7 @@ struct ScatterEntry
 void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
 
 // Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_BSAudio(ScatterEntry* a_entry, ScatterEntry* a_next, const BSFixedString& a_key, void* const& a_value);
+void BSTScatterTableKernel_ConstructEntry_BSAudio(BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* a_entry, BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* a_next, const BSFixedString& a_key, void* const& a_value);
 
 struct ScatterTable
 {
@@ -627,56 +627,56 @@ struct ScatterTable
 	uint32_t m_size;               // 04
 	uint32_t m_free;               // 08
 	uint32_t m_lastFree;           // 0C
-	ScatterEntry* m_eolPtr;   // 10
+	BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* m_eolPtr;   // 10
 
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudio(ScatterEntry* a_entries);
+	BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* BSTScatterTableKernel_GetNewEntry_BSAudio(BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* a_entries);
 
 	// The entry holding the key in the chain that starts at a_start, or null.
-	ScatterEntry* Find(ScatterEntry* a_start, const BSFixedString& a_key) const
+	BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* Find(BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* a_start, const BSFixedString& a_key) const
 	{
-		ScatterEntry* iter = a_start;
+		BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* iter = a_start;
 		do {
-			if (iter->m_key.m_data == a_key.m_data) {
+			if (iter->Key.pData == a_key.pData) {
 				return iter;
 			}
-			iter = iter->m_next;
+			iter = iter->pNext;
 		} while (iter != m_eolPtr);
 		return 0;
 	}
-	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(ScatterEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
+	bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
 };
 
 // Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(ScatterEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
+bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
 {
 	bool inserted = false;
 	if (a_entries) {
-		ScatterEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->m_next) {
-			new (entry) ScatterEntry(aKey, aValue, m_eolPtr);
+		BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
+		if (!entry->pNext) {
+			new (entry) BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr(aKey, aValue, m_eolPtr);
 			--m_free;
 			inserted = true;
 		} else {
-			ScatterEntry* found = Find(entry, aKey);
+			BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* found = Find(entry, aKey);
 			if (found) {
-				found->m_value = aValue;
+				found->Value = aValue;
 				inserted = true;
 			} else {
-				ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudio(a_entries);
+				BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAudio(a_entries);
 				if (freeEntry) {
 					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->m_key.m_data, 0);
-					ScatterEntry* home = &a_entries[hash & (m_size - 1)];
+					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
+					BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* home = &a_entries[hash & (m_size - 1)];
 					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_BSAudio(freeEntry, entry->m_next, aKey, aValue);
-						entry->m_next = freeEntry;
+						BSTScatterTableKernel_ConstructEntry_BSAudio(freeEntry, entry->pNext, aKey, aValue);
+						entry->pNext = freeEntry;
 					} else {
-						ScatterEntry* prev = home;
-						while (prev->m_next != entry) {
-							prev = prev->m_next;
+						BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* prev = home;
+						while (prev->pNext != entry) {
+							prev = prev->pNext;
 						}
-						memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-						prev->m_next = freeEntry;
+						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr), entry, sizeof(BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr));
+						prev->pNext = freeEntry;
 						BSTScatterTableKernel_ConstructEntry_BSAudio(entry, m_eolPtr, aKey, aValue);
 					}
 					inserted = true;
@@ -698,7 +698,7 @@ void BSTScatterTableBase_Rehash_BSAudio(void* self);
 struct EntryOwner
 {
     char pad_0[0xd8];
-    void* entryList_d8;
+    void* pTable;
 };
 
 // src: reasoned name
@@ -710,11 +710,11 @@ unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void*
 
     BSCRC32_GenerateCRC_uint64(&slot, item->pData, 0);
     index = slot;
-    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->entryList_d8, index, item, arg3, arg4);
+    bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->pTable, index, item, arg3, arg4);
     while (bresult == 0)
     {
         BSTScatterTableBase_Rehash_BSAudio(self);
-        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->entryList_d8, index, item, arg3, arg4);
+        bresult = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->pTable, index, item, arg3, arg4);
     }
     return bresult;
 }
@@ -859,17 +859,17 @@ namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
 
-struct PointerListB {
-    void* unk00;                      // 0x00
+struct BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator {
+    void* pScrapHeap;                      // 0x00
     BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
     BSTArrayBase base;                // 0x18 size
 };
 
 void* BSTArrayBase_ctor(BSTArrayBase* base);
 
-PointerListB* BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor(PointerListB* self)
+BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator* BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor(BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator* self)
 {
-    self->unk00 = 0;
+    self->pScrapHeap = 0;
     self->allocator.data = 0;
     self->allocator.capacity = 0;
     BSTArrayBase_ctor(&self->base);
@@ -930,16 +930,16 @@ void BSFixedString_ctor_2(void* dst, const void* src);
 
 struct PairItem {
     const char* name;
-    uint64_t val;
-    uint64_t unk10;
+    uint64_t Value;
+    uint64_t pNext;
 
     PairItem* BSTScatterTableEntry_ctor_BSAudio(uint64_t apNext, const void* aKey, const uint64_t& aValue);
 };
 
 PairItem* PairItem::BSTScatterTableEntry_ctor_BSAudio(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
     BSFixedString_ctor_2(&name, aKey);
-    val = aValue;
-    unk10 = apNext;
+    Value = aValue;
+    pNext = apNext;
     return this;
 }
 
@@ -989,12 +989,12 @@ namespace
     // Entry and graph field names are inferred from audio setup and monitor use.
     struct ReverbEntry
     {
-        XAUDIO2FX_REVERB_I3DL2_PARAMETERS startParams;
-        XAUDIO2FX_REVERB_I3DL2_PARAMETERS targetParams;
-        IUnknown* effect;
-        IXAudio2SubmixVoice* voice;
-        UINT64 startTime;
-        UINT64 endTime;
+        XAUDIO2FX_REVERB_I3DL2_PARAMETERS CurrentParams;
+        XAUDIO2FX_REVERB_I3DL2_PARAMETERS TargetParams;
+        IUnknown* pEffectAPO;
+        IXAudio2SubmixVoice* pReverbVoice;
+        UINT64 uiTransitionStart;
+        UINT64 uiTransitionEnd;
     };
 
     class BSXAudio2Graph : public IXAudio2EngineCallback
@@ -1005,14 +1005,14 @@ namespace
         STDMETHOD_(void, OnProcessingPassEnd)();
         STDMETHOD_(void, OnCriticalError)(HRESULT);
     private:
-        IXAudio2* engine;
-        IXAudio2MasteringVoice* masteringVoice;
-        ReverbEntry entries[2];
-        DWORD channelMask;
-        UINT32 channels;
-        bool callbacksRegistered;
-        bool valid;
-        bool monitorEnabled;
+        IXAudio2* pXAudio2;
+        IXAudio2MasteringVoice* pMasteringVoice;
+        ReverbEntry ReverbSendA[2];
+        DWORD uiMasterChannelMask;
+        UINT32 uiOutputChannels;
+        bool bReverbInitialized;
+        bool Valid;
+        bool CanMonitor;
     };
 }
 
@@ -1021,25 +1021,25 @@ bool BSXAudio2Graph_SetupReverb(BSXAudio2Graph*);
 
 // src: PC_PDB_2019 0x141af2610
 BSXAudio2Graph::BSXAudio2Graph(bool aProtected)
-    : engine(NULL), masteringVoice(NULL)
+    : pXAudio2(NULL), pMasteringVoice(NULL)
 {
-    for (unsigned i = 0; i < _countof(entries); ++i)
+    for (unsigned i = 0; i < _countof(ReverbSendA); ++i)
     {
-        entries[i].startParams = DefaultReverbParamsC;
-        entries[i].targetParams = DefaultReverbParamsC;
-        entries[i].effect = NULL;
-        entries[i].voice = NULL;
-        entries[i].startTime = 0;
-        entries[i].endTime = 0;
+        ReverbSendA[i].CurrentParams = DefaultReverbParamsC;
+        ReverbSendA[i].TargetParams = DefaultReverbParamsC;
+        ReverbSendA[i].pEffectAPO = NULL;
+        ReverbSendA[i].pReverbVoice = NULL;
+        ReverbSendA[i].uiTransitionStart = 0;
+        ReverbSendA[i].uiTransitionEnd = 0;
     }
 
-    channelMask = 0;
-    channels = 0;
-    callbacksRegistered = false;
-    valid = false;
-    monitorEnabled = !aProtected;
+    uiMasterChannelMask = 0;
+    uiOutputChannels = 0;
+    bReverbInitialized = false;
+    Valid = false;
+    CanMonitor = !aProtected;
 
-    valid = XAudio2Create(&engine, 0, AllProcessors) >= 0
+    Valid = XAudio2Create(&pXAudio2, 0, AllProcessors) >= 0
         && BSXAudio2Graph_SetupMasteringVoice(this, aProtected) && BSXAudio2Graph_SetupReverb(this);
 }
 }   // namespace ns_BSXAudio2Graph_ctor
@@ -1136,23 +1136,23 @@ ReverbSendData::ReverbSendData()
 
 // @f4 0x141af28d0
 namespace ns_BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_XAUDIO2_SEND_DESCRIPTOR {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_XAUDIO2_SEND_DESCRIPTOR* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_dtor()
+void BSScrapArray_XAUDIO2_SEND_DESCRIPTOR::BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1162,23 +1162,23 @@ void AllocatorArray::BSScrapArray_XAUDIO2_SEND_DESCRIPTOR_dtor()
 
 // @f4 0x141af2900  bscore/BSTArray.inl:155
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor()
+void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator::BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1224,14 +1224,14 @@ void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 struct SmallArray {
     void BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 88
 };
 
 void SmallArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -1276,14 +1276,14 @@ void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
 struct SmallArray {
     void BSTSmallArray_XAudio2Monitor_8_dtor();
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 88
 };
 
 void SmallArray::BSTSmallArray_XAudio2Monitor_8_dtor()
 {
-    if (allocator.Data()) {
-        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+    if (ExtendedBuffer.Data()) {
+        ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         base.size = 0;
     }
     BSTArrayBase_dtor(&base);
@@ -1365,8 +1365,8 @@ public:
     ~BSXAudio2Graph();
 
     void* vtable;                   // +0x00 ??_7BSXAudio2Graph@?A0x10161111@@6B@
-    IXAudio2* engine;               // +0x08 the engine, driven through its own vtable
-    IXAudio2Voice* masteringVoice;  // +0x10 destroyed before the engine is released
+    IXAudio2* pXAudio2;               // +0x08 the engine, driven through its own vtable
+    IXAudio2Voice* pMasteringVoice;  // +0x10 destroyed before the engine is released
     AudioFormatDesc formatsA[2];    // +0x18
     void* unk80;                    // +0x80
     void* unk88;                    // +0x88
@@ -1378,9 +1378,9 @@ public:
     void* unk118;                   // +0x118
     void* unk120;                   // +0x120
     void* unk128;                   // +0x128
-    bool callbacksRegistered;       // +0x130 the callbacks are still registered
-    bool ready;                     // +0x131
-    bool initialised;               // +0x132
+    bool bReverbInitialized;       // +0x130 the callbacks are still registered
+    bool Valid;                     // +0x131
+    bool CanMonitor;               // +0x132
 };
 
 // The graph's vtable, kept as data because the class is not re-created here.
@@ -1392,16 +1392,16 @@ BSXAudio2Graph::~BSXAudio2Graph()
 {
     vtable = &BSXAudio2Graph_vftable;
 
-    if (masteringVoice) {
-        masteringVoice->DestroyVoice();
-        masteringVoice = 0;
+    if (pMasteringVoice) {
+        pMasteringVoice->DestroyVoice();
+        pMasteringVoice = 0;
     }
 
-    if (engine) {
-        if (callbacksRegistered)
-            engine->UnregisterForCallbacks(reinterpret_cast<IXAudio2EngineCallback*>(this));
-        engine->Release();
-        engine = 0;
+    if (pXAudio2) {
+        if (bReverbInitialized)
+            pXAudio2->UnregisterForCallbacks(reinterpret_cast<IXAudio2EngineCallback*>(this));
+        pXAudio2->Release();
+        pXAudio2 = 0;
     }
 }
 }   // namespace ns_BSXAudio2Graph_dtor
@@ -1411,15 +1411,15 @@ namespace ns_BSTSmartPointer_BSXAudio2Graph_BSTSmartPointerAutoPtr_operator_assi
 void BSXAudio2Graph_scalar_deleting_dtor(void* object, unsigned int flags);
 
 struct Owner {
-    void* object;  // 00
+    void* pPtr;  // 00
 };
 
 // src: reasoned; takes the new object and deletes the old one (BSXAudio2Graph_scalar_deleting_dtor with 1); returns the holder. Name unknown.
 Owner* BSTSmartPointer_BSXAudio2Graph_BSTSmartPointerAutoPtr_operator_assign(Owner* owner, void* apRhs)
 {
-    void* ptmp = owner->object;
+    void* ptmp = owner->pPtr;
     if (apRhs != ptmp) {
-        owner->object = apRhs;
+        owner->pPtr = apRhs;
         if (ptmp) {
             BSXAudio2Graph_scalar_deleting_dtor(ptmp, 1);
         }
@@ -1454,16 +1454,16 @@ struct VirtualObject
 
 struct ObjectHolder
 {
-    VirtualObject* unknown000;
-    VirtualObject* unknown008;
+    VirtualObject* pDSP;
+    VirtualObject* pSubmixVoice;
 };
 
 int MonitorReleaser_operator_call(void* self, ObjectHolder* arMonitor)
 {
-    if (arMonitor->unknown008 != NULL)
-        arMonitor->unknown008->DestroyVoice();
-    if (arMonitor->unknown000 != NULL)
-        arMonitor->unknown000->unknown070(1);
+    if (arMonitor->pSubmixVoice != NULL)
+        arMonitor->pSubmixVoice->DestroyVoice();
+    if (arMonitor->pDSP != NULL)
+        arMonitor->pDSP->unknown070(1);
     return BSContainer::Continue;
 }
 
@@ -1726,10 +1726,10 @@ struct IXAudio2;
 struct BSXAudio2Graph
 {
     void* m0; // +0x0
-    IXAudio2* m8; // +0x8
-    IXAudio2MasteringVoice* m10; // +0x10
+    IXAudio2* pXAudio2; // +0x8
+    IXAudio2MasteringVoice* pMasteringVoice; // +0x10
     uint8_t pad18[0x118];
-    unsigned char m130; // +0x130
+    unsigned char bReverbInitialized; // +0x130
 };
 
 struct IXAudio2MasteringVoice
@@ -1776,19 +1776,19 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSXAudio2Graph_scalar_deleting_dtor(BSXAudio2Graph* apArg1, int apArg2)
 {
     apArg1->m0 = BSXAudio2Graph_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->pMasteringVoice != 0)
     {
-        apArg1->m10->DestroyVoice(apArg2);
-        apArg1->m10 = 0;
+        apArg1->pMasteringVoice->DestroyVoice(apArg2);
+        apArg1->pMasteringVoice = 0;
     }
-    if (apArg1->m8 != 0)
+    if (apArg1->pXAudio2 != 0)
     {
-        if (apArg1->m130 != 0)
+        if (apArg1->bReverbInitialized != 0)
         {
-            apArg1->m8->UnregisterForCallbacks(apArg1);
+            apArg1->pXAudio2->UnregisterForCallbacks(apArg1);
         }
-        apArg1->m8->Release();
-        apArg1->m8 = 0;
+        apArg1->pXAudio2->Release();
+        apArg1->pXAudio2 = 0;
     }
     if ((apArg2 & 1) != 0)
     {
@@ -1829,13 +1829,13 @@ void* MonitorAPO_scalar_deleting_dtor(void* apArg1, int apArg2)
 // src: reasoned layout: a reference count at +0x2c
 struct Counted {
     char unk00[0x2c];
-    volatile long refCount;  // 2c
+    volatile long m_lReferenceCount;  // 2c
 };
 
 // src: reasoned; atomically increments the reference count and returns the new value. Name unknown.
 long CXAPOBase_AddRef(Counted* object)
 {
-    return _InterlockedIncrement(&object->refCount);
+    return _InterlockedIncrement(&object->m_lReferenceCount);
 }
 
 // @f4 0x141af3040  bsaudio/xaudio2/BSXAudio2Audio.cpp:593
@@ -1879,15 +1879,15 @@ struct ReverbSendData {
     float TargetParams_HFReference;
     uint64_t pEffectAPO;
     uint64_t pReverbVoice;
-    uint64_t startTick;
-    uint64_t endTick;
+    uint64_t uiTransitionStart;
+    uint64_t uiTransitionEnd;
 };
 
 struct BSXAudio2Graph {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    ReverbSendData channels[2];
+    uint64_t pXAudio2;
+    uint64_t pMasteringVoice;
+    ReverbSendData ReverbSendA[2];
 
     void BSXAudio2Graph_ApplyReverbType(uint8_t index, BSIReverbType* source, uint64_t duration);
 };
@@ -1898,12 +1898,12 @@ void BSXAudio2Graph::BSXAudio2Graph_ApplyReverbType(uint8_t aucReverbIndex, BSIR
         return;
     if (aucReverbIndex >= 2)
         return;
-    ReverbSendData* c = &channels[aucReverbIndex];
+    ReverbSendData* c = &ReverbSendA[aucReverbIndex];
     uint64_t uicurTick = GetTickCount64();
     c->TargetParams_WetDryMix = 100.0f;
-    c->startTick = uicurTick;
+    c->uiTransitionStart = uicurTick;
     c->TargetParams_RoomRolloffFactor = 0;
-    c->endTick = uicurTick + auiTransitionMS;
+    c->uiTransitionEnd = uicurTick + auiTransitionMS;
     c->TargetParams_Room = apReverb->DoGetRoomLevel();
     c->TargetParams_RoomHF = apReverb->DoGetRoomHFLevel();
     c->TargetParams_DecayTime = apReverb->DoGetDecayTime();
@@ -2003,15 +2003,15 @@ struct SmallArrayAllocator {
 struct SmallArray {
     void BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Clear(bool a_freeMemory);
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 88
 };
 
 void SmallArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Clear(bool abFreeMemory)
 {
-    if (allocator.Data()) {
+    if (ExtendedBuffer.Data()) {
         if (abFreeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
     }
@@ -2090,12 +2090,12 @@ struct Handler
 struct Source
 {
     uint8_t unknown000[8];
-    Handler* handler;
+    Handler* pXAudio2;
 };
 
 bool BSXAudio2Graph_CreateMonitorSubmix(Source* source, uint64_t arpOutVoice, uint64_t aMonitorChannels, uint64_t aSampleRate, uint64_t apMonitorEffect)
 {
-    Handler* target = source->handler;
+    Handler* target = source->pXAudio2;
     return target->unknown048(arpOutVoice, aMonitorChannels, aSampleRate, 0, 0xffffffff, 0, apMonitorEffect) >= 0;
 }
 
@@ -2142,18 +2142,18 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 struct DeviceData
 {
-    char name[0x200];
+    char DisplayName[0x200];
     union {
         uint32_t flags;
         uint8_t flagBits;
     };
     uint8_t unk204[2];
-    uint16_t unk206;
-    uint32_t unk208;
+    uint16_t OutputFormat_Format_nChannels;
+    uint32_t OutputFormat_Format_nSamplesPerSec;
     uint8_t unk20c[6];
-    uint16_t unk212;
+    uint16_t OutputFormat_Format_wBitsPerSample;
     uint8_t unk214[4];
-    uint32_t unk218;
+    uint32_t OutputFormat_dwChannelMask;
     uint8_t unk21c[0x10];
 };
 
@@ -2176,7 +2176,7 @@ struct IXAudio2
 struct BSXAudio2Graph
 {
     void* unk00;
-    IXAudio2* devices;
+    IXAudio2* pXAudio2;
     void GetDeviceInfo(void* output);
 };
 
@@ -2188,7 +2188,7 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
     char clocalBufA[0x400];
     int selected = -1;
     uint32_t uidevices = 0;
-    devices->GetDeviceCount(&uidevices);
+    pXAudio2->GetDeviceCount(&uidevices);
 
     for (uint32_t ui = 0; ui < uidevices; ++ui)
     {
@@ -2196,14 +2196,14 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
         memset(testDetails.unk02, 0, sizeof(testDetails.unk02));
         memset(&testDetails.data, 0, sizeof(testDetails.data));
 
-        devices->GetDeviceDetails(ui, &testDetails);
+        pXAudio2->GetDeviceDetails(ui, &testDetails);
 
         if (selected == -1 && (testDetails.data.flagBits & 8))
             selected = (int)ui;
 
-        FormatTextBuffer(clocalBufA, 0x400, "Index %u: Name: %ls, Channels: %hu, ChannelMask: 0x%X, SampleRate: %u, BitRate: %hu, Role: 0x%X\n", ui, testDetails.data.name,
-                         testDetails.data.unk206, testDetails.data.unk218, testDetails.data.unk208,
-                         testDetails.data.unk212, testDetails.data.flags);
+        FormatTextBuffer(clocalBufA, 0x400, "Index %u: Name: %ls, Channels: %hu, ChannelMask: 0x%X, SampleRate: %u, BitRate: %hu, Role: 0x%X\n", ui, testDetails.data.DisplayName,
+                         testDetails.data.OutputFormat_Format_nChannels, testDetails.data.OutputFormat_dwChannelMask, testDetails.data.OutputFormat_Format_nSamplesPerSec,
+                         testDetails.data.OutputFormat_Format_wBitsPerSample, testDetails.data.flags);
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arInfoString, clocalBufA);
     }
 
@@ -2218,17 +2218,17 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
 // @f4 0x141af39e0  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio>*>: one slot of the hash table.
 struct BSFixedStringIBSTCreatorBSAudioEntry {
-    void* key;
-    void* value;
+    void* Key;
+    void* Value;
     BSFixedStringIBSTCreatorBSAudioEntry* next;
 };
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<BSAudio>*: the counts of a hash table.
 struct BSFixedStringIBSTCreatorBSAudioEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BSFixedStringIBSTCreatorBSAudioEntry* GetNewEntry(BSFixedStringIBSTCreatorBSAudioEntry* apTable);
@@ -2238,15 +2238,15 @@ struct BSFixedStringIBSTCreatorBSAudioEntryKernel {
 BSFixedStringIBSTCreatorBSAudioEntry* BSFixedStringIBSTCreatorBSAudioEntryKernel::GetNewEntry(BSFixedStringIBSTCreatorBSAudioEntry* apTable)
 {
     BSFixedStringIBSTCreatorBSAudioEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].next) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -2265,18 +2265,18 @@ int CXAPOBase_Initialize(const BSCXAPOWrapper*)
 struct ArrayObject
 {
     int32_t unk0;
-    int32_t count;
+    int32_t uiSize;
 };
 
 void BSTScatterTableKernel_InitializeTable_BSAudio(ArrayObject* obj, void** apTable)
 {
     if (!apTable)
         return;
-    if (obj->count == 0)
+    if (obj->uiSize == 0)
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->count;
+    int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -2344,26 +2344,26 @@ void BSXAudio2Graph_OnCriticalError()
 namespace ns_BSXAudio2Graph_OnProcessingPassEnd {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
-struct I3DL2Reverb {
-  float wetDryMix;
-  int room, roomHF;
-  float roomRolloffFactor, decayTime, decayHFRatio;
-  int reflections;
-  float reflectionsDelay;
-  int reverb;
-  float reverbDelay, diffusion, density, hfReference;
+struct XAUDIO2FX_REVERB_I3DL2_PARAMETERS {
+  float WetDryMix;
+  int Room, RoomHF;
+  float RoomRolloffFactor, DecayTime, DecayHFRatio;
+  int Reflections;
+  float ReflectionsDelay;
+  int Reverb;
+  float ReverbDelay, Diffusion, Density, HFReference;
 };
 struct NativeReverb {
-  float wetDryMix;
-  unsigned reflectionsDelay;
-  unsigned char reverbDelay, rearDelay, positionLeft, positionRight;
-  unsigned char positionMatrixLeft, positionMatrixRight, earlyDiffusion,
-      lateDiffusion;
-  unsigned char lowEQGain, lowEQCutoff, highEQGain, highEQCutoff;
-  float roomFilterFrequency, roomFilterMain, roomFilterHF;
-  float reflectionsGain, reverbGain, decayTime, density, roomSize;
+  float WetDryMix;
+  unsigned ReflectionsDelay;
+  unsigned char ReverbDelay, RearDelay, PositionLeft, PositionRight;
+  unsigned char PositionMatrixLeft, PositionMatrixRight, EarlyDiffusion,
+      LateDiffusion;
+  unsigned char LowEQGain, LowEQCutoff, HighEQGain, HighEQCutoff;
+  float RoomFilterFreq, RoomFilterMain, RoomFilterHF;
+  float ReflectionsGain, ReverbGain, DecayTime, Density, RoomSize;
 };
-extern void ReverbConvertI3DL2ToNative(const I3DL2Reverb *, NativeReverb *);
+extern void ReverbConvertI3DL2ToNative(const XAUDIO2FX_REVERB_I3DL2_PARAMETERS *, NativeReverb *);
 struct AudioVoice;
 struct VoiceMethods {
   void *voiceMethods[6];
@@ -2379,46 +2379,46 @@ template <class T> static inline T mix(T start, T end, float t) {
   return static_cast<T>(a + (b - a) * t);
 }
 struct ReverbTransition {
-  I3DL2Reverb start, target;
+  XAUDIO2FX_REVERB_I3DL2_PARAMETERS start, target;
   void *effect;
   AudioVoice *voice;
   unsigned __int64 startTime, endTime;
 };
 struct BSXAudio2Graph {
   char graphState[0x18];
-  ReverbTransition reverbs[2];
+  ReverbTransition ReverbSendA[2];
   void UpdateReverb();
 };
 // src: BSXAudio2Graph virtual slot and its two reverb transitions
 void BSXAudio2Graph::UpdateReverb() {
-  for (ReverbTransition &reverb : reverbs) {
+  for (ReverbTransition &reverb : ReverbSendA) {
     if (!reverb.voice || reverb.endTime <= 0)
       continue;
     unsigned __int64 uicurrTime = GetTickCount64();
-    I3DL2Reverb transReverbC;
+    XAUDIO2FX_REVERB_I3DL2_PARAMETERS transReverbC;
     NativeReverb nativeParams;
     if (uicurrTime < reverb.endTime) {
       float t = float(uicurrTime - reverb.startTime) /
                 float(reverb.endTime - reverb.startTime);
 
-      transReverbC.wetDryMix = 100.0f;
-      transReverbC.room = mix(reverb.start.room, reverb.target.room, t);
-      transReverbC.roomHF = mix(reverb.start.roomHF, reverb.target.roomHF, t);
-      transReverbC.roomRolloffFactor = 0.0f;
-      transReverbC.decayTime = mix(reverb.start.decayTime, reverb.target.decayTime, t);
-      transReverbC.decayHFRatio =
-          mix(reverb.start.decayHFRatio, reverb.target.decayHFRatio, t);
-      transReverbC.reflections =
-          mix(reverb.start.reflections, reverb.target.reflections, t);
-      transReverbC.reflectionsDelay =
-          mix(reverb.start.reflectionsDelay, reverb.target.reflectionsDelay, t);
-      transReverbC.reverb = mix(reverb.start.reverb, reverb.target.reverb, t);
-      transReverbC.reverbDelay =
-          mix(reverb.start.reverbDelay, reverb.target.reverbDelay, t);
-      transReverbC.diffusion = mix(reverb.start.diffusion, reverb.target.diffusion, t);
-      transReverbC.density = mix(reverb.start.density, reverb.target.density, t);
-      transReverbC.hfReference =
-          mix(reverb.start.hfReference, reverb.target.hfReference, t);
+      transReverbC.WetDryMix = 100.0f;
+      transReverbC.Room = mix(reverb.start.Room, reverb.target.Room, t);
+      transReverbC.RoomHF = mix(reverb.start.RoomHF, reverb.target.RoomHF, t);
+      transReverbC.RoomRolloffFactor = 0.0f;
+      transReverbC.DecayTime = mix(reverb.start.DecayTime, reverb.target.DecayTime, t);
+      transReverbC.DecayHFRatio =
+          mix(reverb.start.DecayHFRatio, reverb.target.DecayHFRatio, t);
+      transReverbC.Reflections =
+          mix(reverb.start.Reflections, reverb.target.Reflections, t);
+      transReverbC.ReflectionsDelay =
+          mix(reverb.start.ReflectionsDelay, reverb.target.ReflectionsDelay, t);
+      transReverbC.Reverb = mix(reverb.start.Reverb, reverb.target.Reverb, t);
+      transReverbC.ReverbDelay =
+          mix(reverb.start.ReverbDelay, reverb.target.ReverbDelay, t);
+      transReverbC.Diffusion = mix(reverb.start.Diffusion, reverb.target.Diffusion, t);
+      transReverbC.Density = mix(reverb.start.Density, reverb.target.Density, t);
+      transReverbC.HFReference =
+          mix(reverb.start.HFReference, reverb.target.HFReference, t);
       ReverbConvertI3DL2ToNative(&transReverbC, &nativeParams);
     } else {
       reverb.startTime = reverb.endTime = 0;
@@ -2675,11 +2675,11 @@ struct UnknownRecord
     int unk04;
     int unk08;
     int unk0c;
-    int unk10;
+    int uiOutputChannels;
 };
 int BSAudio_QOutputChannels(const UnknownRecord* record)
 {
-    return record->unk10;
+    return record->uiOutputChannels;
 }
 
 // @f4 0x141af4290  bsaudio/xaudio2/BSXAudio2Audio.cpp:496
@@ -2819,11 +2819,11 @@ namespace ns_BSTScatterTableBase_Rehash_BSAudio {
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 // One slot of the hash map; a slot is free while its chain link is null.
-struct HashEntry
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr
 {
-    uint64_t key;
-    uint64_t value;
-    HashEntry* chain;
+    uint64_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* pNext;
 };
 
 struct HashMap
@@ -2832,11 +2832,11 @@ struct HashMap
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t freeIndex;
-    HashEntry* endOfChain;
-    HashEntry inlineEntries[8];
-    HashEntry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* endOfChain;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr inlineEntries[8];
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* entries;
 
-    void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio_2(HashEntry* table, uint32_t hash, HashEntry* source);
+    void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio_2(BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* table, uint32_t hash, BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* source);
     void BSTScatterTableBase_Rehash_BSAudio();
 };
 
@@ -2844,33 +2844,33 @@ struct HashMap
 void HashMap::BSTScatterTableBase_Rehash_BSAudio()
 {
     uint32_t oldCapacity = capacity;
-    HashEntry* oldEntries = entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* oldEntries = entries;
     uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 
-    HashEntry* newEntries = inlineEntries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* newEntries = inlineEntries;
     capacity = newCapacity;
     freeCount = newCapacity;
     entries = newEntries;
     freeIndex = newCapacity;
     if (newEntries)
     {
-        HashEntry* slot = newEntries;
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* slot = newEntries;
         for (uint32_t remaining = newCapacity; remaining; --remaining)
         {
-            slot->chain = 0;
+            slot->pNext = 0;
             ++slot;
         }
     }
 
     if (oldEntries)
     {
-        HashEntry* entry = oldEntries;
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_BSAudio__ptr* entry = oldEntries;
         while (oldCapacity--)
         {
-            if (entry->chain)
+            if (entry->pNext)
             {
                 uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->key, 0);
+                BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio_2(entries, hash, entry);
             }
             ++entry;
@@ -2898,13 +2898,13 @@ public:
     virtual void Slot13();
     virtual void DeletingDestructor(unsigned int flags);
     char unk08[0x24];
-    volatile long refCount;  // 2c
+    volatile long m_lReferenceCount;  // 2c
 };
 
 // src: reasoned; drops a reference, deleting the object (slot 14) at zero; returns the new count. Name unknown.
 long CXAPOBase_Release(Counted_141af4480* object)
 {
-    long uTmpReferenceCount = _InterlockedDecrement(&object->refCount);
+    long uTmpReferenceCount = _InterlockedDecrement(&object->m_lReferenceCount);
     if (uTmpReferenceCount == 0 && object) {
         object->DeletingDestructor(1);
     }
@@ -2938,48 +2938,48 @@ void CXAPOBase_Reset(BSCXAPOWrapper*)
 struct Fade_141af4530 {
     char unk00[0x30];
     void* unk30;     // 30
-    unsigned int unk38; // 38
-    float duration;  // 3c
+    unsigned int fPeakDecayScalar; // 38
+    float fPeakDecayHalflife;  // 3c
 };
 
 // src: reasoned; resets the fade and stores its duration (at least 0.001). Name unknown.
 void MonitorAPO_Reset(Fade_141af4530* fade, float afDecayHalflife)
 {
     fade->unk30 = 0;
-    fade->unk38 = 0;
-    fade->duration = afDecayHalflife > 0.001f ? afDecayHalflife : 0.001f;
+    fade->fPeakDecayScalar = 0;
+    fade->fPeakDecayHalflife = afDecayHalflife > 0.001f ? afDecayHalflife : 0.001f;
 }
 
 // @f4 0x141af47a0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio_2 {
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudio(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAudio(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio_2(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSAudio(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -2991,7 +2991,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -3010,26 +3010,26 @@ struct Hash {
     unsigned int value;
 };
 
-struct Container {
+struct BSTScatterTableBase {
     char padding[0xd8];
-    void* field_d8;
+    void* pTable;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(Hash* out, void* value, int flag);
-extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(Container* self, void* table, unsigned int hash, void** key, void* extra, Result* result);
-extern void BSTScatterTableBase_Rehash_BSAudio(Container* self);
+extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(BSTScatterTableBase* self, void* table, unsigned int hash, void** key, void* extra, Result* result);
+extern void BSTScatterTableBase_Rehash_BSAudio(BSTScatterTableBase* self);
 
 // Looks a key up, refreshing the container until the lookup succeeds.
-bool BSTScatterTableBase_SetAtImpl_BSAudio(Container* self, void** aKey, void* aValue)
+bool BSTScatterTableBase_SetAtImpl_BSAudio(BSTScatterTableBase* self, void** aKey, void* aValue)
 {
     Hash hashed;
     Result result;
     BSCRC32_GenerateCRC_uint64(&hashed, *aKey, 0);
     unsigned int hash = hashed.value;
-    bool found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->field_d8, hash, aKey, aValue, &result);
+    bool found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->pTable, hash, aKey, aValue, &result);
     while (!found) {
         BSTScatterTableBase_Rehash_BSAudio(self);
-        found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->field_d8, hash, aKey, aValue, &result);
+        found = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BSXAudio2Audio(self, self->pTable, hash, aKey, aValue, &result);
     }
     return found;
 }

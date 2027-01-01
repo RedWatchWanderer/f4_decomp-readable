@@ -643,7 +643,7 @@ protected:
 
     void* m_kName;          // +0x10
     NiTimeController* m_spControllers;  // +0x18
-    NiExtraDataContainer* m_ppkExtra;       // +0x20
+    NiExtraDataContainer* pExtra;       // +0x20
 };
 
 class NiAlphaProperty : public NiObjectNET {
@@ -686,7 +686,7 @@ public:
     static void InitSDM();
 
     char pad10[0x108 - 0x10];
-    uint64_t uiFlags;  // +0x108 (NiAVObject flags)
+    uint64_t m_uFlags;  // +0x108 (NiAVObject flags)
     char pad110[0x1a0 - 0x110];
     float fCurrentFade;       // +0x1a0
     float fCurrentDecalFade;  // +0x1a4
@@ -716,7 +716,7 @@ void BSFadeNode::InitSDM() {
 
     BSFadeNode_spNullFadeNode = new BSFadeNode;
     BSFadeNode* pFadeNode = BSFadeNode_spNullFadeNode.m_pObject;
-    pFadeNode->uiFlags |= 0x8000;
+    pFadeNode->m_uFlags |= 0x8000;
     pFadeNode->fCurrentFade = 1.0f;
     BSFadeNode_spNullFadeNode->fCurrentFade = 1.0f;
     BSFadeNode_spNullFadeNode->fCurrentDecalFade = 1.0f;
@@ -766,9 +766,9 @@ public:
   ObjectMethods *methods;
   long refs;
   char transform[164];
-  NiBound WorldBound;
+  NiBound m_kWorldBound;
   char controllers[72];
-  unsigned __int64 flags;
+  unsigned __int64 m_uFlags;
 };
 class NiNode : public NiAVObject {
 public:
@@ -824,8 +824,8 @@ struct BSFadeNode::FlattenedGeometryData {
   NiPointer<BSGeometry> geometry;
   unsigned flags;
   explicit FlattenedGeometryData(BSGeometry *g) : geometry(g), flags(0) {
-    bound.m_kCenter = g->WorldBound.m_kCenter;
-    bound.m_fRadius = g->WorldBound.m_fRadius;
+    bound.m_kCenter = g->m_kWorldBound.m_kCenter;
+    bound.m_fRadius = g->m_kWorldBound.m_fRadius;
   }
   void set(unsigned mask, bool value) {
     if (value)
@@ -858,7 +858,7 @@ void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
 
   MemoryContext context(24);
   if (BSGeometry *pgeom = apAVObject->methods->asGeometry(apAVObject)) {
-    pgeom->flags &= ~(1ull << 29);
+    pgeom->m_uFlags &= ~(1ull << 29);
     BSShaderProperty *prop = pgeom->spProperties[1];
     if (prop && prop->fadeNode != pTopFadeNode) {
       prop->fadeNode = pTopFadeNode;
@@ -867,8 +867,8 @@ void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
     if (BSMultiIndexTriShape *multi = pgeom->methods->asMultiIndex(pgeom))
       BSMultiIndexTriShape_SetFadeNode(multi, pTopFadeNode);
     FlattenedGeometryData kgd(pgeom);
-    kgd.set(2, (pgeom->flags >> 11) & 1);
-    kgd.set(1, ((aStates >> 1) | pgeom->flags) & 1);
+    kgd.set(2, (pgeom->m_uFlags >> 11) & 1);
+    kgd.set(1, ((aStates >> 1) | pgeom->m_uFlags) & 1);
     kgd.set(4, bFirstGroupedAlpha);
     bFirstGroupedAlpha = false;
     kgd.set(8, bOpenGroupedAlpha && !(aStates & 1));
@@ -879,12 +879,12 @@ void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
     ++uiSize;
   } else if (NiNode *node = apAVObject->methods->asNode(apAVObject)) {
     unsigned states = aStates;
-    if (static_cast<unsigned char>(node->flags) & 1)
+    if (static_cast<unsigned char>(node->m_uFlags) & 1)
       states |= 2;
     if (node != pTopFadeNode) {
-      node->flags &= ~(1ull << 29);
+      node->m_uFlags &= ~(1ull << 29);
       if (BSFadeNode *pfn = node->methods->asFade(node))
-        pfn->flags &= ~(1ull << 14);
+        pfn->m_uFlags &= ~(1ull << 14);
     }
     if (NiSwitchNode *pswitch = apAVObject->methods->asSwitch(apAVObject))
       Recurse(NiSwitchNode_GetActiveChild(pswitch), states);

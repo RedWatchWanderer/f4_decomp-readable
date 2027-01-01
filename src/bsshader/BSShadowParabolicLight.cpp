@@ -179,7 +179,7 @@ public:
     void* fSpotParam;
     void* unk0A8;
     void* unk0B0;
-    NiLight* params;   // B8
+    NiLight* spLight;   // B8
     void* lFadeNodeList_m_pkHead;
     void* lFadeNodeList_m_pkTail;
     void* unk0D0;
@@ -206,9 +206,9 @@ public:
     void* unk178;
     void* unk180;
     BSLensFlareRenderData* pLensFlare;
-    uint32_t mapCount;               // 190
+    uint32_t uiShadowMapCount;               // 190
     uint32_t unk194;
-    ShadowMapData* maps;        // 198
+    ShadowMapData* lShadowMapData_pBuffer;        // 198
 };
 
 void BSShadowLight_RenderShadowMap(BSShadowParabolicLight* light, ShadowMapData* map);  // renders one shadow map
@@ -217,14 +217,14 @@ void BSShadowLight_RenderShadowMap(BSShadowParabolicLight* light, ShadowMapData*
 // the second facing backwards, with the light's range published for the shaders while each is drawn.
 void RenderShadowMaps(BSShadowParabolicLight* light, uint32_t auiIndexFlags)
 {
-    for (uint32_t isplit = 0; isplit < light->mapCount; ++isplit) {
+    for (uint32_t isplit = 0; isplit < light->uiShadowMapCount; ++isplit) {
         if (auiIndexFlags & (1 << isplit)) {
             BSShadowParabolicLight_fCurrentDir = -1.0f;
             if (isplit != 1) {
                 BSShadowParabolicLight_fCurrentDir = 1.0f;
             }
-            BSShadowParabolicLight_fCurrentRenderRadius = light->params->m_kSpec_r;
-            BSShadowLight_RenderShadowMap(light, &light->maps[isplit]);
+            BSShadowParabolicLight_fCurrentRenderRadius = light->spLight->m_kSpec_r;
+            BSShadowLight_RenderShadowMap(light, &light->lShadowMapData_pBuffer[isplit]);
             BSShadowParabolicLight_fCurrentRenderRadius = -1.0f;
         }
     }
@@ -292,24 +292,24 @@ void* BSShadowParabolicLight_scalar_deleting_dtor(void* apArg1, int apArg2)
 struct Light
 {
     char pad[0x190];
-    int mode;
+    int uiShadowMapCount;
 };
 
 bool BSShadowParabolicLight_GetIsDualParabolicLight(Light* self)
 {
-    return self->mode == 2;
+    return self->uiShadowMapCount == 2;
 }
 
 // @f4 0x1428db940  bsshader/BSShadowParabolicLight.h:69
 struct Object {
     char pad00[0x190];
-    uint32_t state;  // 190
+    uint32_t uiShadowMapCount;  // 190
 };
 
 // True when the state at +0x190 is 2.
 bool BSShadowParabolicLight_GetIsOmniLight(Object* object)
 {
-    return object->state == 2;
+    return object->uiShadowMapCount == 2;
 }
 
 // @f4 0x1428db950  bsshader/BSShadowParabolicLight.h:52

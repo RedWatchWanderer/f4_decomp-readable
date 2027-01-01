@@ -60,7 +60,7 @@ public:
     virtual void close();
     bool openForRead(const std::string&, const StreamPtr&);
 private:
-    BSResourceNiBinaryStream* stream; // name inferred
+    BSResourceNiBinaryStream* pStream; // name inferred
 };
 
 namespace BSFaceGenDB {

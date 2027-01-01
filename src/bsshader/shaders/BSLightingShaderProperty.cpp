@@ -142,13 +142,13 @@ class BSShaderProperty;
 
 class BSStreamHeader {
 public:
-    unsigned int version;
+    unsigned int uiVersion;
 
 private:
-    char author[64];
-    char processScript[64];
-    char exportScript[64];
-    char sourceFile[260];
+    char pAuthor[64];
+    char pProcessScript[64];
+    char pExportScript[64];
+    char pMaxFilePath[260];
 };
 
 template <class T, size_t N> struct BSTSmallArrayHeapAllocator {
@@ -177,7 +177,7 @@ public:
     virtual ~NiStream();
     void ReadLinkID();
     void LoadFixedString(BSFixedString& value);
-    unsigned int GetBSVersion() const { return m_BSStreamHeader.version; }
+    unsigned int GetBSVersion() const { return m_BSStreamHeader.uiVersion; }
 
     template <class T> void Load(T& value) { m_pkIstr->Read(&value, sizeof(value)); }
 
@@ -257,7 +257,7 @@ protected:
     BSShaderMaterial* pMaterial;
     unsigned int uiLastAccumTime;
     float fLODFade;
-    unsigned int clearRenderPassesLock;
+    unsigned int ClearRenderPassesLock;
 };
 
 class BSLightingShaderProperty : public BSShaderProperty {
@@ -265,11 +265,11 @@ public:
     void LoadBinary(NiStream& stream) override;
 
 private:
-    float refractionAndLighting[4];
-    float debugTint[4];
-    RenderPassArray shadowRenderPassLists[3];
-    BSRenderPass* depthRenderPass;
-    RenderPassArray auxiliaryRenderPasses;
+    float kProjectedUVParams[4];
+    float kProjectedUVColor[4];
+    RenderPassArray kDepthMapRenderPassListA[3];
+    BSRenderPass* pDepthRenderPass;
+    RenderPassArray kForwardPassList;
     NiColor* pEmitColor;
     BSFixedString rootName;
     float fEmitColorScale;
@@ -380,7 +380,7 @@ class BSFixedString
 {
 public:
     unsigned int QLength() const throw();
-    const char* pString;
+    const char* pData;
 };
 
 class BSShaderMaterial
@@ -406,11 +406,11 @@ class BSShaderProperty
 public:
     virtual ~BSShaderProperty();
     void SetMaterial(BSShaderMaterial* apMaterial, bool abUnique) throw();
-    bool GetFlag(unsigned __int64 auiFlag) const throw() { return (Flags & auiFlag) > 0; }
+    bool GetFlag(unsigned __int64 auiFlag) const throw() { return (ulFlags & auiFlag) > 0; }
     volatile long m_uiRefCount;
     BSFixedString m_kName;
     char pad018[0x18];
-    unsigned __int64 Flags;
+    unsigned __int64 ulFlags;
     char pad038[0x20];
     BSShaderMaterial* pMaterial;
 };
@@ -450,9 +450,9 @@ extern "C" bool BSShaderProperty_RegisterStreamables(void* self, void* arg);
 
 struct Cls {
     uint8_t unk00[0x58];
-    void* unk58;
+    void* pMaterial;
     uint8_t unk60[0x60];
-    uint8_t unk_c0;
+    void* rootName;
 };
 
 struct Vtbl {
@@ -470,7 +470,7 @@ extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* ar
     if (!BSShaderProperty_RegisterStreamables(self, arg)) {
         return false;
     }
-    void* p = self->unk58;
+    void* p = self->pMaterial;
     if (p != nullptr) {
         void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x78);
         if (q != nullptr) {
@@ -479,7 +479,7 @@ extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* ar
         }
     }
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arg);
-    vtbl->fn38(arg, &self->unk_c0);
+    vtbl->fn38(arg, &self->rootName);
     return true;
 }
 
@@ -500,14 +500,14 @@ public:
     // Writes size bytes from buffer and returns the count written.  src: reasoned name
     virtual uint64_t WriteBytes(const void* buffer, uint32_t size);
 
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // Appends count values to the stream.  src: PC_PDB_2019 (template name)
 template <class T>
 inline void NiBinaryStreamSave(NiBinaryStream& stream, const T* data, uint32_t count)
 {
-    stream.position += stream.WriteBytes(data, count * sizeof(T));
+    stream.m_uiAbsoluteCurrentPos += stream.WriteBytes(data, count * sizeof(T));
 }
 
 // src: PC_PDB_2019 (class name)
@@ -531,7 +531,7 @@ public:
     // src: PC_PDB_2019 0x141bb9af0
     void SaveFixedString(const BSFixedString& string);
 
-    uint32_t version;
+    uint32_t m_BSStreamHeader_uiVersion;
     uint32_t unk0C;
     uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038;
     uint64_t unk040; uint64_t unk048; uint64_t unk050; uint64_t unk058; uint64_t unk060; uint64_t spLookupTexture_m_pObject;
@@ -549,18 +549,18 @@ public:
     uint64_t unk280; uint64_t unk288; uint64_t unk290; uint64_t unk298; uint64_t unk2A0; uint64_t unk2A8;
     uint64_t unk2B0; uint64_t unk2B8; uint64_t unk2C0; uint64_t unk2C8; uint64_t unk2D0; uint64_t unk2D8;
     uint64_t unk2E0; uint64_t unk2E8; uint64_t unk2F0; uint64_t unk2F8; uint64_t unk300; uint64_t unk308;
-    uint64_t m_pkSearchPath; uint64_t unk318; uint64_t unk320; uint64_t unk328; uint64_t unk330; uint64_t unk338;
-    uint64_t m_kObjectSizes_m_pBase; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t unk360; uint64_t unk368;
-    uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388; uint64_t unk390;
-    NiBinaryStream* istr;
-    NiBinaryStream* ostr;
+    uint64_t m_pkSearchPath; uint64_t unk318; uint64_t m_kObjects_m_pBase; uint64_t unk328; uint64_t unk330; uint64_t unk338;
+    uint64_t m_kObjectSizes_m_pBase; uint64_t unk348; uint64_t unk350; uint64_t unk358; uint64_t m_kTopObjects_m_pBase; uint64_t unk368;
+    uint64_t unk370; uint64_t unk378; uint64_t m_kFixedStrings_m_pBase; uint64_t unk388; uint64_t unk390;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Appends one value to the stream's output.  src: PC_PDB_2019 (template name)
 template <class T>
 inline void NiStreamSaveBinary(NiStream& stream, const T& value)
 {
-    NiBinaryStreamSave(*stream.ostr, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 // src: PC_PDB_2019 (class name)
@@ -622,10 +622,10 @@ public:
     virtual void SaveBinary(NiStream& stream);
 
     uint64_t unk060; uint64_t spLookupTexture_m_pObject; uint64_t unk070; uint64_t unk078; uint64_t unk080; uint64_t unk088;
-    uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t unk0A8; uint64_t unk0B0;
-    NiColor* emitColor;
+    uint64_t unk090; uint64_t unk098; uint64_t unk0A0; uint64_t pDepthRenderPass; uint64_t kForwardPassList;
+    NiColor* pEmitColor;
     BSFixedString rootName;
-    float emitColorScale;
+    float fEmitColorScale;
 };
 
 // src: PC_PDB_2019 0x1427cc6d0
@@ -634,15 +634,15 @@ void BSLightingShaderProperty::SaveBinary(NiStream& kStream)
     NiStreamSaveBinary(kStream, material->GetFeature());
     BSShaderProperty::SaveBinary(kStream);
     kStream.SaveLinkID(material->textureSet);
-    if (emitColor) {
-        emitColor->SaveBinary(kStream);
+    if (pEmitColor) {
+        pEmitColor->SaveBinary(kStream);
     } else {
         NiStreamSaveBinary(kStream, 0.0f);
         NiStreamSaveBinary(kStream, 0.0f);
         NiStreamSaveBinary(kStream, 0.0f);
     }
-    NiStreamSaveBinary(kStream, emitColorScale);
-    if (kStream.version >= 0x7D) {
+    NiStreamSaveBinary(kStream, fEmitColorScale);
+    if (kStream.m_BSStreamHeader_uiVersion >= 0x7D) {
         kStream.SaveFixedString(rootName);
     }
     material->SaveBinary(kStream);
@@ -685,22 +685,22 @@ struct BSLightingShaderProperty
     uint8_t pad8[0x68];
     void* volatile m70;
     void* volatile m78;
-    int volatile m80;
-    int volatile m84;
-    int volatile m88;
-    int volatile m8c;
+    int volatile kProjectedUVColor_r;
+    int volatile kProjectedUVColor_g;
+    int volatile kProjectedUVColor_b;
+    int volatile kProjectedUVColor_a;
     void* volatile m90;
     void* volatile m98;
     void* volatile ma0;
-    void* volatile ma8;
-    void* volatile mb0;
-    void* volatile mb8;
+    void* volatile pDepthRenderPass;
+    void* volatile kForwardPassList;
+    void* volatile pEmitColor;
     unsigned char mc0;
     uint8_t padc1[0x7];
     uint64_t volatile mc8;
-    int volatile md0;
-    int volatile md4;
-    uint32_t volatile md8;
+    int volatile fSpecularLODFade;
+    int volatile fEnvmapLODFade;
+    uint32_t volatile uiBaseTechniqueID;
     uint8_t paddc[0x4];
     int volatile me0;
 };
@@ -737,17 +737,17 @@ void* BSLightingShaderProperty_ctor(BSLightingShaderProperty* apArg1)
     apArg1->m90 = 0;
     apArg1->m98 = 0;
     apArg1->ma0 = 0;
-    apArg1->m80 = 0x3f19999a;
-    apArg1->m84 = 0x3f333333;
-    apArg1->m88 = 0x3f4ccccd;
-    apArg1->m8c = 0x3f800000;
-    apArg1->ma8 = 0;
-    apArg1->mb0 = 0;
+    apArg1->kProjectedUVColor_r = 0x3f19999a;
+    apArg1->kProjectedUVColor_g = 0x3f333333;
+    apArg1->kProjectedUVColor_b = 0x3f4ccccd;
+    apArg1->kProjectedUVColor_a = 0x3f800000;
+    apArg1->pDepthRenderPass = 0;
+    apArg1->kForwardPassList = 0;
     BSFixedString_ctor(&apArg1->mc0);
     apArg1->mc8 = 0x3f800000;
-    apArg1->md0 = 0x3f800000;
-    apArg1->md4 = 0x3f800000;
-    apArg1->md8 = 0xffffffff;
+    apArg1->fSpecularLODFade = 0x3f800000;
+    apArg1->fEnvmapLODFade = 0x3f800000;
+    apArg1->uiBaseTechniqueID = 0xffffffff;
     apArg1->me0 = 0xffff;
     BSShaderProperty_SetMaterial(apArg1, BSLightingShaderMaterialBase_pLightingDefault, 0);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -767,7 +767,7 @@ void* BSLightingShaderProperty_ctor(BSLightingShaderProperty* apArg1)
     {
         value6 = 0;
     }
-    apArg1->mb8 = value6;
+    apArg1->pEmitColor = value6;
     BSShaderProperty_SetFlag(apArg1, 0x16, 1);
     BSShaderProperty_SetFlag(apArg1, 0x1f, 1);
     BSShaderProperty_SetFlag(apArg1, 0x20, 1);
@@ -894,15 +894,15 @@ public:
     void LoadTextureSet(uint32_t unk1);
 
     char unk00[0x30];
-    uint64_t flags;
+    uint64_t ulFlags;
     char unk38[0x20];
-    BSShaderMaterial* shaderMaterial;
+    BSShaderMaterial* pMaterial;
 };
 
 // Loads the material's textures (callers usually pass 0).  src: modding community (F4SE 0.6.23)
 void BSLightingShaderProperty::LoadTextureSet(uint32_t apcfilename)
 {
-    BSLightingShaderMaterialBase_LoadTextureSet(shaderMaterial, apcfilename, 0, (flags & 0x1000) <= 0);
+    BSLightingShaderMaterialBase_LoadTextureSet(pMaterial, apcfilename, 0, (ulFlags & 0x1000) <= 0);
 }
 }   // namespace ns_BSLightingShaderProperty_LoadTextureSet
 
@@ -1087,7 +1087,7 @@ public:
     NiAVObject* GetAt(unsigned int auiIndex) const { return m_kChildren.GetAt(auiIndex); }
 
     NiTObjectArray m_kChildren;
-    uint32_t uiDirtyState;
+    uint32_t DirtyState;
     float fMeshLODFadeAmount;
 };
 
@@ -1150,10 +1150,10 @@ BSLightingShaderProperty* BSLightingShaderProperty_GetRootName(const BSLightingS
 // @f4 0x1427cd3f0  bsshader/shaders/BSLightingShaderProperty.cpp:2697
 namespace ns_BSLightingShaderProperty_SetRefractionRecurse {
 struct Type;extern Type BSLightingShaderProperty_ms_RTTI;struct Node;struct Object;
-struct Property{virtual void v0();virtual void DeleteThis();virtual Type* GetType();void* p8;void* p10;void* p18;void* p20;void* p28;unsigned __int64 flags:32;void BSShaderProperty_SetFlag(unsigned,bool);void BSShaderProperty_MakeUnique();void BSLightingShaderProperty_SetRefractionPower(float);unsigned __int64 GetFlags(){return flags;}};
-struct Object{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* AsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual Object* AsGeometry();void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;void* p128;void* p130;Property* property;};
-struct Node{void* p0;void* p8;void* p10;void* p18;void* p20;void* p28;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* p100;void* p108;void* p110;void* p118;void* p120;Object** children;unsigned short capacity,count;};
-void BSLightingShaderProperty_SetRefractionRecurse(Object*apObject,bool abEnable,float afRefractionPower,bool abTinted){if(!apObject)return;if(apObject->AsGeometry()){Property*pproperty=apObject->AsGeometry()->property;if(pproperty){pproperty->BSShaderProperty_SetFlag(2,abEnable);if(pproperty->GetType()==&BSLightingShaderProperty_ms_RTTI&&(pproperty->GetFlags()&0x8000ui64)<=0){pproperty->BSShaderProperty_MakeUnique();pproperty->BSShaderProperty_SetFlag(13,abEnable);pproperty->BSLightingShaderProperty_SetRefractionPower(afRefractionPower);}}}else{Node*pnode=apObject->AsNode();if(pnode){unsigned ucount=pnode->count;for(unsigned i=0;i<ucount;++i){Object*pchild=pnode->children[i];if(pchild)BSLightingShaderProperty_SetRefractionRecurse(pchild,abEnable,afRefractionPower,abTinted);}}}}
+struct Property{virtual void v0();virtual void DeleteThis();virtual Type* GetType();void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* p28;unsigned __int64 flags:32;void BSShaderProperty_SetFlag(unsigned,bool);void BSShaderProperty_MakeUnique();void BSLightingShaderProperty_SetRefractionPower(float);unsigned __int64 GetFlags(){return flags;}};
+struct Object{virtual void v0();virtual void DeleteThis();virtual void GetRTTI();virtual void v3();virtual Node* AsNode();virtual void IsSwitchNode();virtual void IsFadeNode();virtual void IsMultiBoundNode();virtual void IsGeometry();virtual void IsTriStrips();virtual Object* AsGeometry();void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* p118;void* p120;void* p128;void* p130;Property* property;};
+struct Node{void* p0;void* p8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* p30;void* p38;void* p40;void* p48;void* p50;void* p58;void* p60;void* p68;void* p70;void* p78;void* p80;void* p88;void* p90;void* p98;void* pa0;void* pa8;void* pb0;void* pb8;void* pc0;void* pc8;void* pd0;void* pd8;void* pe0;void* pe8;void* pf0;void* pf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* p118;void* p120;Object** m_kChildren_m_pBase;unsigned short m_kChildren_m_usMaxSize,m_kChildren_m_usSize;};
+void BSLightingShaderProperty_SetRefractionRecurse(Object*apObject,bool abEnable,float afRefractionPower,bool abTinted){if(!apObject)return;if(apObject->AsGeometry()){Property*pproperty=apObject->AsGeometry()->property;if(pproperty){pproperty->BSShaderProperty_SetFlag(2,abEnable);if(pproperty->GetType()==&BSLightingShaderProperty_ms_RTTI&&(pproperty->GetFlags()&0x8000ui64)<=0){pproperty->BSShaderProperty_MakeUnique();pproperty->BSShaderProperty_SetFlag(13,abEnable);pproperty->BSLightingShaderProperty_SetRefractionPower(afRefractionPower);}}}else{Node*pnode=apObject->AsNode();if(pnode){unsigned ucount=pnode->m_kChildren_m_usSize;for(unsigned i=0;i<ucount;++i){Object*pchild=pnode->m_kChildren_m_pBase[i];if(pchild)BSLightingShaderProperty_SetRefractionRecurse(pchild,abEnable,afRefractionPower,abTinted);}}}}
 }   // namespace ns_BSLightingShaderProperty_SetRefractionRecurse
 
 // @f4 0x1427cd520  bsshader/shaders/BSLightingShaderProperty.cpp:1117
@@ -1165,13 +1165,13 @@ class BSGeometry;
 class BSLightingShaderProperty {
 public:
     uint8_t unk00[0x30];
-    uint64_t flags;
+    uint64_t ulFlags;
 
     uint32_t DetermineBaseTechnique(BSGeometry* apGeom) const;
 };
 
 uint32_t BSLightingShaderProperty::DetermineBaseTechnique(BSGeometry*) const {
-    uint64_t f = flags;
+    uint64_t f = ulFlags;
     bool b01 = (f & 0x2ULL) > 0;
     bool b12 = (f & 0x1000ULL) > 0;
     bool b61 = (f & 0x2000000000000000ULL) > 0;
@@ -1252,13 +1252,13 @@ uint32_t BSLightingShaderProperty::DetermineBaseTechnique(BSGeometry*) const {
 struct FlagOwner
 {
     uint8_t m_auGap00[0x30];
-    uint64_t m_uFlags;  // 0x30
+    uint64_t ulFlags;  // 0x30
 };
 
 // src: reasoned name — maps the flag word to a small feature mask.
 uint32_t BSLightingShaderProperty_DetermineUtilityShaderDecl(FlagOwner* self)
 {
-    uint64_t flags = self->m_uFlags;
+    uint64_t flags = self->ulFlags;
     uint32_t uitechniqueID = ((flags & 0x1000) <= 0) ? 0x1a : 2;
 
     if ((flags & 2) > 0)
@@ -1375,14 +1375,14 @@ public:
 
 private:
     char m_kUnused00[0x30];        // +0x00
-    unsigned long long m_uiFlags;  // +0x30
+    unsigned long long ulFlags;  // +0x30
 };
 
 bool BSLightingShaderProperty::AcceptsEffectData() const
 {
     bool bAccept = true;
 
-    if ((m_uiFlags & 0x8000) > 0 || (m_uiFlags & 4) > 0)
+    if ((ulFlags & 0x8000) > 0 || (ulFlags & 4) > 0)
         bAccept = false;
 
     return bAccept;
@@ -1422,17 +1422,17 @@ public:
 struct ExtraTextures
 {
     uint8_t headerData[0x10];
-    ShaderTexture* first;   // 0x10
-    ShaderTexture* second;  // 0x18
-    ShaderTexture* third;   // 0x20
+    ShaderTexture* spBaseTexture;   // 0x10
+    ShaderTexture* spPaletteTexture;  // 0x18
+    ShaderTexture* spBlockOutTexture;   // 0x20
 };
 
 // BSLightingShaderProperty: the extra textures at 0x50 and the material at 0x58.
 struct LightingShaderProperty
 {
     uint8_t headerData[0x50];
-    ExtraTextures* extraTextures;  // 0x50
-    ShaderMaterial* material;      // 0x58
+    ExtraTextures* pEffectData;  // 0x50
+    ShaderMaterial* pMaterial;      // 0x58
 };
 
 // Visits the material's textures and then the extra ones; stops at the first result <= 0 and returns it.
@@ -1440,7 +1440,7 @@ int BSLightingShaderProperty_ForEachTexture(LightingShaderProperty* property, Te
 {
     int ires = 1;
     ShaderTexture* ptex[20];
-    uint32_t uicount = property->material->GetTextures(ptex, 20);
+    uint32_t uicount = property->pMaterial->GetTextures(ptex, 20);
     for (uint32_t i = 0; i < uicount; ++i)
     {
         ires = visitor->Visit(ptex[i]);
@@ -1448,24 +1448,24 @@ int BSLightingShaderProperty_ForEachTexture(LightingShaderProperty* property, Te
             return ires;
     }
 
-    ExtraTextures* pesd = property->extraTextures;
+    ExtraTextures* pesd = property->pEffectData;
     if (pesd)
     {
-        if (pesd->first)
+        if (pesd->spBaseTexture)
         {
-            ires = visitor->Visit(pesd->first);
+            ires = visitor->Visit(pesd->spBaseTexture);
             if (ires <= 0)
                 return ires;
         }
-        if (pesd->second)
+        if (pesd->spPaletteTexture)
         {
-            ires = visitor->Visit(pesd->second);
+            ires = visitor->Visit(pesd->spPaletteTexture);
             if (ires <= 0)
                 return ires;
         }
-        if (pesd->third)
+        if (pesd->spBlockOutTexture)
         {
-            ires = visitor->Visit(pesd->third);
+            ires = visitor->Visit(pesd->spBlockOutTexture);
             if (ires <= 0)
                 return ires;
         }
@@ -1490,7 +1490,7 @@ struct FlagBits {
     uint16_t unk05 : 4;
     uint16_t unk09 : 1;
     uint16_t unk0a : 3;
-    uint8_t unk02;
+    uint8_t m_ucAlphaTestRef;
 };
 
 struct FlagsObject {
@@ -1528,28 +1528,28 @@ struct MainObject {
 };
 
 struct Data {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0c;
-    float unk10;
-    float unk14;
-    float unk18;
-    float unk1c;
-    float unk20;
-    float unk24;
-    float unk28;
-    float unk2c;
-    float unk30;
-    float unk34;
-    float unk38;
-    uint8_t unk3c;
-    uint8_t unk3d;
+    float fEmitColorScale;
+    float fForcedDarkness;
+    float fSpecularLODFade;
+    float fEnvmapLODFade;
+    float kEmitColor_r;
+    float kEmitColor_g;
+    float kEmitColor_b;
+    float kProjectedUVParams_r;
+    float kProjectedUVParams_g;
+    float kProjectedUVParams_b;
+    float kProjectedUVParams_a;
+    float kProjectedUVColor_r;
+    float kProjectedUVColor_g;
+    float kProjectedUVColor_b;
+    float kProjectedUVColor_a;
+    uint8_t m_ucAlphaTestRef;
+    uint8_t bAlphaTesting;
     uint16_t pad3e;
-    uint32_t unk40;
-    uint32_t unk44;
-    uint32_t unk48;
-    uint8_t unk4c;
+    uint32_t kAlphaTest;
+    uint32_t kSrcAlpha;
+    uint32_t kDstAlpha;
+    uint8_t bAlphaBlending;
     uint8_t pad4d[3];
 };
 
@@ -1557,46 +1557,46 @@ struct Data {
 unsigned int BSLightingShaderProperty::ComputeCRC32(NiAlphaProperty* apAlphaProperty) const
 {
     Data db;
-    db.unk10 = 0.0f;
-    db.unk14 = 0.0f;
-    db.unk18 = 0.0f;
-    db.unk1c = 0.0f;
-    db.unk20 = 0.0f;
-    db.unk24 = 0.0f;
-    db.unk28 = 0.0f;
-    db.unk2c = 0.0f;
-    db.unk30 = 0.0f;
-    db.unk34 = 0.0f;
-    db.unk38 = 0.0f;
+    db.kEmitColor_r = 0.0f;
+    db.kEmitColor_g = 0.0f;
+    db.kEmitColor_b = 0.0f;
+    db.kProjectedUVParams_r = 0.0f;
+    db.kProjectedUVParams_g = 0.0f;
+    db.kProjectedUVParams_b = 0.0f;
+    db.kProjectedUVParams_a = 0.0f;
+    db.kProjectedUVColor_r = 0.0f;
+    db.kProjectedUVColor_g = 0.0f;
+    db.kProjectedUVColor_b = 0.0f;
+    db.kProjectedUVColor_a = 0.0f;
 
     MainObject* self = (MainObject*)this;
     BSShaderMaterial* vobj = self->unk58;
     uint32_t CRC = vobj->ComputeCRC32(vobj->uiUniqueCode, false);
     NiColorA* source = self->pEmitColor;
 
-    db.unk00 = self->unkC8;
-    db.unk04 = self->unkCC;
-    db.unk08 = self->unkD0;
-    db.unk0c = self->unkD4;
-    db.unk10 = source->r;
-    db.unk14 = source->g;
-    db.unk18 = source->b;
-    db.unk20 = self->kProjectedUVParams.g;
-    db.unk1c = self->kProjectedUVParams.r;
-    db.unk28 = self->kProjectedUVParams.a;
-    db.unk24 = self->kProjectedUVParams.b;
-    db.unk30 = self->kProjectedUVColor.g;
-    db.unk2c = self->kProjectedUVColor.r;
-    db.unk38 = self->kProjectedUVColor.a;
-    db.unk34 = self->kProjectedUVColor.b;
+    db.fEmitColorScale = self->unkC8;
+    db.fForcedDarkness = self->unkCC;
+    db.fSpecularLODFade = self->unkD0;
+    db.fEnvmapLODFade = self->unkD4;
+    db.kEmitColor_r = source->r;
+    db.kEmitColor_g = source->g;
+    db.kEmitColor_b = source->b;
+    db.kProjectedUVParams_g = self->kProjectedUVParams.g;
+    db.kProjectedUVParams_r = self->kProjectedUVParams.r;
+    db.kProjectedUVParams_a = self->kProjectedUVParams.a;
+    db.kProjectedUVParams_b = self->kProjectedUVParams.b;
+    db.kProjectedUVColor_g = self->kProjectedUVColor.g;
+    db.kProjectedUVColor_r = self->kProjectedUVColor.r;
+    db.kProjectedUVColor_a = self->kProjectedUVColor.a;
+    db.kProjectedUVColor_b = self->kProjectedUVColor.b;
 
     FlagsObject* palpha = apAlphaProperty ? (FlagsObject*)apAlphaProperty : NiAlphaProperty_ms_spDefault;
-    db.unk3c = palpha->flags.unk02;
-    db.unk3d = palpha->flags.unk09;
-    db.unk40 = palpha->flags.unk0a;
-    db.unk44 = palpha->flags.unk01;
-    db.unk48 = palpha->flags.unk05;
-    db.unk4c = palpha->flags.unk00;
+    db.m_ucAlphaTestRef = palpha->flags.m_ucAlphaTestRef;
+    db.bAlphaTesting = palpha->flags.unk09;
+    db.kAlphaTest = palpha->flags.unk0a;
+    db.kSrcAlpha = palpha->flags.unk01;
+    db.kDstAlpha = palpha->flags.unk05;
+    db.bAlphaBlending = palpha->flags.unk00;
 
     uint32_t result;
     BSCRC32_GenerateCRC(&result, &db, 0x50, CRC);
@@ -1846,13 +1846,13 @@ struct BSLightingShaderProperty
     void* BSLightingShaderProperty_GetBaseTexture() const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* pMaterial; // 0x58
 };
 
 // Returns the inner object's value.
 void* BSLightingShaderProperty::BSLightingShaderProperty_GetBaseTexture() const
 {
-    return inner->value;
+    return pMaterial->value;
 }
 }   // namespace ns_BSLightingShaderProperty_GetBaseTexture
 
@@ -1923,18 +1923,18 @@ struct ScaledNode
     float scale;         // 8c
 };
 
-struct NodeOwner
+struct BSLightingShaderProperty
 {
     NiPoint3 GetScaledPosition() const;
 
     char unk00[0x58];
-    ScaledNode* node;   // 58
+    ScaledNode* pMaterial;   // 58
 };
 
-NiPoint3 NodeOwner::GetScaledPosition() const
+NiPoint3 BSLightingShaderProperty::GetScaledPosition() const
 {
-    NiPoint3 result = node->position;
-    result *= node->scale;
+    NiPoint3 result = pMaterial->position;
+    result *= pMaterial->scale;
     return result;
 }
 }   // namespace ns_BSLightingShaderProperty_GetSpecularColor
@@ -1979,8 +1979,8 @@ int BSEffectShaderData::QAlphaDestBlend() {
 // An object with an unsigned count at +0x4.
 struct Counted
 {
-	unsigned int unk00;
-	unsigned int m_count;  // 04
+	unsigned int uiLightListFence;
+	unsigned int uiShadowAccumFlags;  // 04
 
 	int BSShaderPropertyLightData_QAnyShadowAccumFlag();
 };
@@ -1988,7 +1988,7 @@ struct Counted
 // Is the count above zero?
 int Counted::BSShaderPropertyLightData_QAnyShadowAccumFlag()
 {
-	return m_count > 0;
+	return uiShadowAccumFlags > 0;
 }
 
 // @f4 0x1427d01e0  bsshader/shaders/BSEffectShaderData.h:320
@@ -2040,10 +2040,10 @@ NiTexture* BSLightingShaderMaterialEnvmap::QEnvTexture() { return spEnvTexture; 
 // Stand-in for the object whose byte at +0x7e is read.
 struct ByteTarget {
     void* unk00;    // +0x00
-    void* unk08;    // +0x08
-    void* unk10;    // +0x10
-    void* unk18;    // +0x18
-    void* unk20;    // +0x20
+    void* pNodeFilterFunction;    // +0x08
+    void* spBaseTexture;    // +0x10
+    void* spPaletteTexture;    // +0x18
+    void* spBlockOutTexture;    // +0x20
     void* unk28;    // +0x28
     void* unk30;    // +0x30
     void* unk38;    // +0x38
@@ -2058,25 +2058,25 @@ struct ByteTarget {
     uint8_t unk79;  // +0x79
     uint8_t unk7a;  // +0x7a
     uint8_t unk7b;  // +0x7b
-    uint8_t unk7c;  // +0x7c
-    uint8_t unk7d;  // +0x7d
-    uint8_t unk7e;  // +0x7e
-    uint8_t unk7f;  // +0x7f
+    uint8_t ucAlphaTestRef;  // +0x7c
+    uint8_t bGrayscaleToColor;  // +0x7d
+    uint8_t bGrayscaleToAlpha;  // +0x7e
+    uint8_t bIgnoreTextureAlpha;  // +0x7f
 };
 
 uint8_t BSEffectShaderData_QGrayscaleToAlpha(ByteTarget* self)
 {
-    return self->unk7e;
+    return self->bGrayscaleToAlpha;
 }
 
 // @f4 0x1427d0240  bsshader/shaders/BSEffectShaderData.h:290
 // Stand-in for the object whose byte at +0x7d is read.
 struct ByteView7d {
     void* unk00;    // +0x00
-    void* unk08;    // +0x08
-    void* unk10;    // +0x10
-    void* unk18;    // +0x18
-    void* unk20;    // +0x20
+    void* pNodeFilterFunction;    // +0x08
+    void* spBaseTexture;    // +0x10
+    void* spPaletteTexture;    // +0x18
+    void* spBlockOutTexture;    // +0x20
     void* unk28;    // +0x28
     void* unk30;    // +0x30
     void* unk38;    // +0x38
@@ -2091,15 +2091,15 @@ struct ByteView7d {
     uint8_t unk79;  // +0x79
     uint8_t unk7a;  // +0x7a
     uint8_t unk7b;  // +0x7b
-    uint8_t unk7c;  // +0x7c
-    uint8_t unk7d;  // +0x7d
-    uint8_t unk7e;  // +0x7e
-    uint8_t unk7f;  // +0x7f
+    uint8_t ucAlphaTestRef;  // +0x7c
+    uint8_t bGrayscaleToColor;  // +0x7d
+    uint8_t bGrayscaleToAlpha;  // +0x7e
+    uint8_t bIgnoreTextureAlpha;  // +0x7f
 };
 
 uint8_t BSEffectShaderData_QGrayscaleToColor(ByteView7d* self)
 {
-    return self->unk7d;
+    return self->bGrayscaleToColor;
 }
 
 // @f4 0x1427d0250  bsshader/shaders/BSEffectShaderData.h:327
@@ -2112,10 +2112,10 @@ uint32_t BSEffectShaderData_QIgnoreBaseGeometryTextureAlpha(const BSEffectShader
 // Stand-in for the object whose byte at +0x7f is read.
 struct ByteView7f {
     void* unk00;    // +0x00
-    void* unk08;    // +0x08
-    void* unk10;    // +0x10
-    void* unk18;    // +0x18
-    void* unk20;    // +0x20
+    void* pNodeFilterFunction;    // +0x08
+    void* spBaseTexture;    // +0x10
+    void* spPaletteTexture;    // +0x18
+    void* spBlockOutTexture;    // +0x20
     void* unk28;    // +0x28
     void* unk30;    // +0x30
     void* unk38;    // +0x38
@@ -2130,15 +2130,15 @@ struct ByteView7f {
     uint8_t unk79;  // +0x79
     uint8_t unk7a;  // +0x7a
     uint8_t unk7b;  // +0x7b
-    uint8_t unk7c;  // +0x7c
-    uint8_t unk7d;  // +0x7d
-    uint8_t unk7e;  // +0x7e
-    uint8_t unk7f;  // +0x7f
+    uint8_t ucAlphaTestRef;  // +0x7c
+    uint8_t bGrayscaleToColor;  // +0x7d
+    uint8_t bGrayscaleToAlpha;  // +0x7e
+    uint8_t bIgnoreTextureAlpha;  // +0x7f
 };
 
 uint8_t BSEffectShaderData_QIgnoreTextureAlpha(ByteView7f* self)
 {
-    return self->unk7f;
+    return self->bIgnoreTextureAlpha;
 }
 
 // @f4 0x1427d0270  bsshader/shaders/BSEffectShaderData.h:331
@@ -2164,7 +2164,7 @@ struct Inner {
 };
 
 struct BSLightingShaderProperty {
-    long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
+    long long unk00, unk08, m_kName, m_spControllers, pExtra, unk28, ulFlags, kRenderPassList, kDebugRenderPassList, pFadeNode, pEffectData;
     Inner* pMaterial; // 0x58
 };
 
@@ -2214,7 +2214,7 @@ struct Inner {
 };
 
 struct BSLightingShaderProperty {
-    long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
+    long long unk00, unk08, m_kName, m_spControllers, pExtra, unk28, ulFlags, kRenderPassList, kDebugRenderPassList, pFadeNode, pEffectData;
     Inner* pMaterial; // 0x58
     float QSmoothness();
 };
@@ -2278,7 +2278,7 @@ struct Inner {
 };
 
 struct BSLightingShaderProperty {
-    long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
+    long long unk00, unk08, m_kName, m_spControllers, pExtra, unk28, ulFlags, kRenderPassList, kDebugRenderPassList, pFadeNode, pEffectData;
     Inner* pMaterial; // 0x58
 };
 

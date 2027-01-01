@@ -28,7 +28,7 @@ uint64_t BSCompanionDirectListener_dtor(uint64_t self)
 namespace ns_BSCompanionDirectListener_Accept {
 struct BSCompanionDirectListener;
 struct Local10;
-struct Local8;
+struct BSSocketError;
 struct Arg1;
 
 struct BSCompanionDirectListener
@@ -42,9 +42,9 @@ struct Local10
 	unsigned __int64 u0;
 };
 
-struct Local8
+struct BSSocketError
 {
-	unsigned int u0;
+	unsigned int PlatformCode;
 };
 
 struct Arg1
@@ -63,11 +63,11 @@ void BSListenSocket_Renew(void*);
 
 unsigned int BSCompanionDirectListener_Accept(BSCompanionDirectListener* apThis, Arg1* apArg1)
 {
-	Local8 kLocal8;
+	BSSocketError kLocal8;
 	Local10 kLocal10;
 	kLocal10.u0 = 0xffffffffffffffff;
 	BSListenSocket_Accept(&apThis->k8, &kLocal8, &kLocal10);
-	unsigned int v0 = kLocal8.u0;
+	unsigned int v0 = kLocal8.PlatformCode;
 	apArg1->u0 = 0;
 	if (BSSocketError_NONE == v0)
 	{
@@ -101,7 +101,7 @@ struct BSCompanionDirectListener
     void* m0; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0xf];
-    unsigned char m18; // +0x18
+    void* ListenSocket_Name; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -119,7 +119,7 @@ void* BSCompanionDirectListener_scalar_deleting_dtor(BSCompanionDirectListener* 
     apArg1->m0 = BSCompanionDirectListener_vftable;
     BSSocket_Disconnect(&apArg1->m8, apArg2);
     BSSocket_Close(&apArg1->m8);
-    BSFixedString_dtor(&apArg1->m18);
+    BSFixedString_dtor(&apArg1->ListenSocket_Name);
     BSCompanionIListener_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

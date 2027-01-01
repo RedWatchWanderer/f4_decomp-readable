@@ -49,23 +49,23 @@ extern "C" void BSFixedString_ctor_2(void* destination, const void* source);
 
 // A cached pair of interned engine names, guarded by a validity flag.
 // src: reasoned name
-struct NameRecord
+struct BSTOptional_SaveLoadMessageStringData
 {
     uint8_t m_auFirst[8];   // 0x00
     uint8_t m_auSecond[8];  // 0x08
-    bool m_bValid;          // 0x10
+    bool hasValue;          // 0x10
 };
 
 // src: reasoned name — copies the names of a valid record into an empty one.
-NameRecord* BSTOptional_SaveLoadMessageStringData_ctor_ButtonBarMenu(NameRecord* self, const NameRecord* arRHS)
+BSTOptional_SaveLoadMessageStringData* BSTOptional_SaveLoadMessageStringData_ctor_ButtonBarMenu(BSTOptional_SaveLoadMessageStringData* self, const BSTOptional_SaveLoadMessageStringData* arRHS)
 {
-    self->m_bValid = false;
+    self->hasValue = false;
 
-    if (arRHS->m_bValid)
+    if (arRHS->hasValue)
     {
         BSFixedStringCS_ctor_2(self->m_auFirst, arRHS->m_auFirst);
         BSFixedString_ctor_2(self->m_auSecond, arRHS->m_auSecond);
-        self->m_bValid = true;
+        self->hasValue = true;
     }
 
     return self;
@@ -89,12 +89,12 @@ public: // members
     BSTValueEventSink_SaveLoadMessageStringEvent();
 
     SinkVtableSlot vtable;
-    uint8_t value[16];
+    uint8_t EventDataStruct_OptionalValue_AlignedBuffer[16];
     SinkFlag hasValue;
     uint8_t pad19[7];
-    SinkFlag pending;
+    SinkFlag EventDataStruct_EventReceived;
     uint8_t pad21[7];
-    SinkLock lock;
+    SinkLock DataLock;
 };
 
 // the value event source and the value request source this sink registers with, created on first use
@@ -158,23 +158,23 @@ extern "C" void BSFixedStringCS_ctor_2(void* self);
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 
-struct Obj {
+struct BSTValueEventSink_SaveLoadMessageStringEvent_BSTEventValueData {
     uint8_t unk00[8];
     BSFixedString str;
-    uint8_t hasStr;
+    uint8_t OptionalValue_hasValue;
     uint8_t unk11[7];
-    uint8_t flag18;
+    uint8_t EventReceived;
 };
 
-extern "C" Obj* BSTValueEventSink_BSTEventValueData_ctor_SaveLoadMessageStringEvent(Obj* self, Obj* other)
+extern "C" BSTValueEventSink_SaveLoadMessageStringEvent_BSTEventValueData* BSTValueEventSink_BSTEventValueData_ctor_SaveLoadMessageStringEvent(BSTValueEventSink_SaveLoadMessageStringEvent_BSTEventValueData* self, BSTValueEventSink_SaveLoadMessageStringEvent_BSTEventValueData* other)
 {
-    self->hasStr = 0;
-    if (other->hasStr != 0) {
+    self->OptionalValue_hasValue = 0;
+    if (other->OptionalValue_hasValue != 0) {
         BSFixedStringCS_ctor_2(self);
         BSFixedString_ctor_2(&self->str, &other->str);
-        self->hasStr = 1;
+        self->OptionalValue_hasValue = 1;
     }
-    self->flag18 = other->flag18;
+    self->EventReceived = other->EventReceived;
     return self;
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_ctor_SaveLoadMessageStringEvent
@@ -232,20 +232,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_ButtonBarMenuUpdateEvent {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_ButtonBarMenuUpdateEvent_dtor(Object* object) {
+void BSTEventSource_ButtonBarMenuUpdateEvent_dtor(BSTEventSource_ButtonBarMenuUpdateEvent* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -255,7 +255,7 @@ void BSTEventSource_ButtonBarMenuUpdateEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -265,7 +265,7 @@ void BSTEventSource_ButtonBarMenuUpdateEvent_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -702,18 +702,18 @@ struct ButtonHintDataWithClone
 };
 
 // src: reasoned - scalar deleting destructor: frees the owned part set, then itself when bit 0 of a_flags is set.
-struct PartSetOwner
+struct std_unique_ptr_ButtonHintDataWithClone
 {
-	~PartSetOwner() { delete parts; }
+	~std_unique_ptr_ButtonHintDataWithClone() { delete _Myptr; }
 
-	PartSetOwner* std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWithClone(uint32_t a_flags);
+	std_unique_ptr_ButtonHintDataWithClone* std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWithClone(uint32_t a_flags);
 
-	ButtonHintDataWithClone* parts;  // 00
+	ButtonHintDataWithClone* _Myptr;  // 00
 };
 
-PartSetOwner* PartSetOwner::std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWithClone(uint32_t a_flags)
+std_unique_ptr_ButtonHintDataWithClone* std_unique_ptr_ButtonHintDataWithClone::std_unique_ptr_scalar_deleting_dtor_ButtonHintDataWithClone(uint32_t a_flags)
 {
-	this->~PartSetOwner();
+	this->~std_unique_ptr_ButtonHintDataWithClone();
 	if (a_flags & 1)
 		MemoryManager::GetSingleton().Deallocate(this, false);
 	return this;
@@ -882,21 +882,21 @@ struct UnkMaskHolder
     uint64_t unk008; // 008
     uint64_t unk010; // 010
     uint64_t unk018; // 018
-    uint64_t unk020; // 020
+    uint64_t MenuObj_pObjectInterface; // 020
     uint64_t unk028; // 028
-    uint64_t unk030; // 030
-    uint64_t unk038; // 038
-    uint64_t unk040; // 040
-    uint64_t unk048; // 048
-    uint64_t unk050; // 050
+    uint64_t MenuObj_mValue; // 030
+    uint64_t MenuObj_DataAux; // 038
+    uint64_t pUIMovie; // 040
+    uint64_t CustomRendererName; // 048
+    uint64_t MenuName; // 050
 
-    uint32_t unk058; // 058
+    uint32_t uiMenuFlags; // 058
 };
 
 // Whether any of the given bits is set in the object's mask word.
 bool IMenu_CheckFlags(UnkMaskHolder* holder, uint32_t auiFlags)
 {
-    return (holder->unk058 & auiFlags) > 0;
+    return (holder->uiMenuFlags & auiFlags) > 0;
 }
 
 // @f4 0x140b08080  bscore/BSTArray.inl:1188
@@ -999,14 +999,14 @@ struct Object
     uint64_t unk98;
 };
 
-struct Container
+struct BSTArray
 {
-    Object** objects;
+    Object** pBuffer;
 };
 
-void BSTArray_DestructItems_ButtonHintDataWithClone(Container* container, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_DestructItems_ButtonHintDataWithClone(BSTArray* container, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Object** slot = &container->objects[aiStartIndex];
+    Object** slot = &container->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         Object* object = *slot;
@@ -1177,59 +1177,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent::BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_SaveLoadMessageStringEvent_Notify
 
@@ -1319,59 +1319,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_ButtonBarMenuUpdateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ButtonBarMenuUpdateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_ButtonBarMenuUpdateEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_ButtonBarMenuUpdateEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_ButtonBarMenuUpdateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ButtonBarMenuUpdateEvent::BSTEventSource_ButtonBarMenuUpdateEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_Notify
 
@@ -1481,11 +1481,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::RegisterSink  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void RegisterSink(BSTEventSink* sink);
 };
@@ -1495,24 +1495,24 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_RegisterSink
 
@@ -1560,29 +1560,29 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_SaveLoadMessageStringEvent
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_SaveLoadMessageStringEvent_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_SaveLoadMessageStringEvent_RegisterSink(BSTEventSource_SaveLoadMessageStringEvent* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	lists->lock.Unlock();
+		lists->pPendingUnregistersA.RemoveAt(index);
+	lists->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_SaveLoadMessageStringEvent_RegisterSink
 
@@ -1695,11 +1695,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -1710,25 +1710,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_ButtonBarMenuUpdateEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_ButtonBarMenuUpdateEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_ButtonBarMenuUpdateEvent_UnregisterSink
 
@@ -1797,11 +1797,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -1812,25 +1812,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_SaveLoadMessageStringEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_SaveLoadMessageStringEvent_UnregisterSink
 
@@ -1889,14 +1889,14 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct std_unique_ptr_reset_ButtonHintDataVector_Struct
+struct std_unique_ptr_ButtonHintDataVector
 {
-    void* unk00;
+    void* _Myptr;
 };
 
-extern "C" void std_unique_ptr_reset_ButtonHintDataVector(std_unique_ptr_reset_ButtonHintDataVector_Struct* self, void* _Ptr)
+extern "C" void std_unique_ptr_reset_ButtonHintDataVector(std_unique_ptr_ButtonHintDataVector* self, void* _Ptr)
 {
-    void* rbx = self->unk00;
+    void* rbx = self->_Myptr;
     if (_Ptr == rbx) {
         return;
     }
@@ -1907,7 +1907,7 @@ extern "C" void std_unique_ptr_reset_ButtonHintDataVector(std_unique_ptr_reset_B
         }
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
     }
-    self->unk00 = _Ptr;
+    self->_Myptr = _Ptr;
 }
 }   // namespace ns_std_unique_ptr_reset_ButtonHintDataVector
 

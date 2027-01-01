@@ -113,10 +113,10 @@ struct BSTDefaultScatterTable {
     bool Remove(const Key& arKey, Value* apOutValue) {
         unsigned int uiCRC;
         BSCRC32::GenerateCRC(uiCRC, arKey.iBits, 0);
-        if (!pEntries) {
+        if (!pTable) {
             return false;
         }
-        Entry* pEntry = &pEntries[uiCRC & (uiSize - 1)];
+        Entry* pEntry = &pTable[uiCRC & (uiSize - 1)];
         if (!pEntry->pNext) {
             return false;
         }
@@ -127,9 +127,9 @@ struct BSTDefaultScatterTable {
                 if (apOutValue) {
                     *apOutValue = pEntry->value;
                 }
-                if (pNext == pSentinel) {
+                if (pNext == pTerminator) {
                     if (pPrev) {
-                        pPrev->pNext = pSentinel;
+                        pPrev->pNext = pTerminator;
                     }
                     pEntry->pNext = 0;
                 } else {
@@ -137,33 +137,33 @@ struct BSTDefaultScatterTable {
                     memcpy_s(pEntry, sizeof(Entry), pNext, sizeof(Entry));
                     pNext->pNext = 0;
                 }
-                ++uiFreeCount;
+                ++uiFree;
                 return true;
             }
             pPrev = pEntry;
             pEntry = pEntry->pNext;
-        } while (pEntry != pSentinel);
+        } while (pEntry != pTerminator);
         return false;
     }
 
     unsigned char pad_00[0x0c];
     unsigned int uiSize;        // 0x0c
-    unsigned int uiFreeCount;   // 0x10
+    unsigned int uiFree;   // 0x10
     unsigned int pad_14;        // 0x14
-    Entry* pSentinel;           // 0x18
+    Entry* pTerminator;           // 0x18
     unsigned char pad_20[0x08]; // 0x20
-    Entry* pEntries;            // 0x28
+    Entry* pTable;            // 0x28
 };
 
 class BGSDismembermentManager : public BSTSingletonSDM<BGSDismembermentManager, BSTSingletonSDMOpStaticBuffer> {
 public:
     struct DismemberStateRing {
         unsigned char pad_00[0x7a00];
-        DISMEMBERMENT_CREATION_DATA* pEntries[256]; // 0x7a00 (this + 0x7a80)
+        DISMEMBERMENT_CREATION_DATA* PendingA[256]; // 0x7a00 (this + 0x7a80)
         unsigned char pad_8200[0x40];
-        volatile uint64_t uiWriteIndex;             // 0x8240 (this + 0x82c0)
+        volatile uint64_t Committed;             // 0x8240 (this + 0x82c0)
         unsigned char pad_8248[0x78];
-        uint64_t uiReadIndex;                       // 0x82c0 (this + 0x8340)
+        uint64_t PostProcessCursor;                       // 0x82c0 (this + 0x8340)
         unsigned char pad_82c8[0xb8];
     };
 
@@ -194,12 +194,12 @@ void BGSDismembermentManager::FinalizeDismemberment(
     NiPointer<NiNode>& aspPrevLimb)
 {
     bool bPending = false;
-    uint64_t uiIdx = StateRing.uiReadIndex;
+    uint64_t uiIdx = StateRing.PostProcessCursor;
     do {
-        if (uiIdx == StateRing.uiWriteIndex) {
+        if (uiIdx == StateRing.Committed) {
             break;
         }
-        bPending = (StateRing.pEntries[uiIdx & 0xFF]->hActor == arInput.hActor);
+        bPending = (StateRing.PendingA[uiIdx & 0xFF]->hActor == arInput.hActor);
         ++uiIdx;
     } while (!bPending);
 

@@ -43,7 +43,7 @@ class BGSPrimitive
 {
 public:
     char padding_0[0xc];
-    NiPoint3 kRadii;
+    NiPoint3 Radii;
 };
 
 class ExtraDataList
@@ -83,7 +83,7 @@ bool BGSLargeRefData::IsLargeRef(TESObjectREFR* apRef)
         float frad;
         BGSPrimitive* pprim = apRef->spExtraList->GetPrimitive();
         if (pprim)
-            frad = pprim->kRadii.Length();
+            frad = pprim->Radii.Length();
         else
             frad = apRef->data.pObjectReference->GetBoundSize() * apRef->GetScale();
 

@@ -43,10 +43,10 @@ struct ConstantGroup {
 };
 class PixelShader {
 public:
-  unsigned id;
-  ID3D11PixelShader *shader;
-  ConstantGroup constantBuffers[3];
-  signed char constantTable[32];
+  unsigned uiID;
+  ID3D11PixelShader *pShader;
+  ConstantGroup ConstantBuffers[3];
+  signed char ConstantTable[32];
 };
 PixelShader *CreatePixelShader();
 
@@ -89,7 +89,7 @@ PixelShader *CreatePixelShaderFromCache(const char *apFilename,
           if (ReadFile(cache, pbuffer, uisize, &uibytesRead, 0) &&
               uibytesRead == uisize)
             BSGraphics_pDevice->CreatePixelShader(pbuffer, uisize, 0,
-                                             &result->shader);
+                                             &result->pShader);
           else
             result = 0;
           MemoryManager_Instance().GetThreadScrapHeap()->Deallocate(pbuffer);

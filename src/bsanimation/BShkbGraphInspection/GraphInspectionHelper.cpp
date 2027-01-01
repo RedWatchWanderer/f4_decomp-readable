@@ -117,32 +117,32 @@ public:
     hkbNode* getNodeTemplate(const hkbNode* nodeClone) const;
 
     hkUint64 unk88;
-    hkUint64 unk90;
+    hkUint64 m_uniqueIdPool_m_data;
     hkUint64 unk98;
-    hkUint64 unkA0;
-    hkUint64 unkA8;
+    hkUint64 m_idToStateMachineTemplateMap;
+    hkUint64 m_mirroredExternalIdMap_m_data;
     hkUint64 unkB0;
-    hkUint64 unkB8;
+    hkUint64 m_pseudoRandomGenerator;
     hkRefPtr<hkbGenerator> m_rootGenerator;
 };
 
 class hkbCharacter : public hkReferencedObject
 {
 public:
-    hkUint64 unk10;
+    hkUint64 m_nearbyCharacters_m_data;
     hkUint64 unk18;
-    hkUint64 unk20;
+    hkUint64 m_userData;
     hkUint64 unk28;
-    hkUint64 unk30;
-    hkUint64 unk38;
-    hkUint64 unk40;
-    hkUint64 unk48;
-    hkUint64 unk50;
-    hkUint64 unk58;
-    hkUint64 unk60;
-    hkUint64 unk68;
-    hkUint64 unk70;
-    hkUint64 unk78;
+    hkUint64 m_generatorOutput;
+    hkUint64 m_name;
+    hkUint64 m_ragdollDriver;
+    hkUint64 m_ragdollInterface;
+    hkUint64 m_characterControllerDriver;
+    hkUint64 m_footIkDriver;
+    hkUint64 m_handIkDriver;
+    hkUint64 m_dockingDriver;
+    hkUint64 m_aiControlDriver;
+    hkUint64 m_setup;
     hkbBehaviorGraph* m_behaviorGraph;
 };
 
@@ -283,9 +283,9 @@ public:
     int getStateIndex(int stateId) const;
 
     hkUint64 unk88;
-    hkUint64 unk90;
-    hkUint64 unk98;
-    hkUint64 unkA0;
+    hkUint64 m_eventToSendWhenStateOrTransitionChanges_m_payload;
+    hkUint64 m_eventToSendWhenStateOrTransitionChanges_m_sender;
+    hkUint64 m_startStateIdSelector;
     int m_startStateId;
     int m_returnToPreviousStateEventId;
     int m_randomTransitionEventId;
@@ -438,9 +438,9 @@ public:
     };
 
     hkUint64 unk88;
-    hkUint64 unk90;
-    hkUint64 unk98;
-    hkUint64 unkA0;
+    hkUint64 m_patchedBindingInfo;
+    hkUint64 m_fromGenerator;
+    hkUint64 m_toGenerator;
     float m_duration;
     float m_toGeneratorStartTimeFraction;
     hkUint16 m_flags;
@@ -459,7 +459,7 @@ public:
     hkUint64 unk108;
     hkUint64 unk110;
     hkUint64 unk118;
-    hkUint64 unk120;
+    hkUint64 m_characterPoseAtBeginningOfTransition_m_data;
     hkUint64 unk128;
     float m_timeRemaining;
     float m_timeInTransition;

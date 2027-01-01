@@ -18,7 +18,7 @@ struct LoadingModelEntry {
   char NameID[12];
   volatile unsigned Ctrl;
   char streamData[16];
-  NiPointer<NiNode> model;
+  NiPointer<NiNode> Data;
 
   bool ready() const {
     unsigned stage = Ctrl & 0x70000000;
@@ -62,7 +62,7 @@ static inline NiPoint2 operator*(const NiPoint2 &point, float scale) {
 void LoadingMenu::AdjustPan(const NiPoint2 &arDelta) {
   Interface3D::Renderer *renderer = BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel->GetRenderer();
   NiPointer<NiNode> model = getEntry() && getEntry()->ready()
-                                ? NiPointer<NiNode>(getEntry()->model)
+                                ? NiPointer<NiNode>(getEntry()->Data)
                                 : NiPointer<NiNode>();
   if (renderer && model) {
     const NiPoint3 &position = model->m_kLocal.m_Translate;

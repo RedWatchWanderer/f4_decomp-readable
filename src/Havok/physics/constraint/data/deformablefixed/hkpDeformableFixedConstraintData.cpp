@@ -111,19 +111,19 @@ struct AtomBase_b2de {
     HK_FORCE_INLINE AtomBase_b2de(AtomType type) : m_type(type) {}
     SmallEnum_b2de<AtomType, unsigned short> m_type;
 };
-struct __declspec(align(16)) SetLocalTransformsAtom_b2de : public AtomBase_b2de {
-    HK_FORCE_INLINE SetLocalTransformsAtom_b2de() : AtomBase_b2de(TYPE_SET_LOCAL_TRANSFORMS) {}
+struct __declspec(align(16)) hkpSetLocalTransformsConstraintAtom : public AtomBase_b2de {
+    HK_FORCE_INLINE hkpSetLocalTransformsConstraintAtom() : AtomBase_b2de(TYPE_SET_LOCAL_TRANSFORMS) {}
     Transform_b2de m_transformA;       // +10
     Transform_b2de m_transformB;       // +50
 };
-struct __declspec(align(16)) DeformableLinAtom_b2de : public AtomBase_b2de {
-    HK_FORCE_INLINE DeformableLinAtom_b2de() : AtomBase_b2de(TYPE_DEFORMABLE_3D_LIN) { m_offset.setZero(); }
+struct __declspec(align(16)) hkpDeformableLinConstraintAtom : public AtomBase_b2de {
+    HK_FORCE_INLINE hkpDeformableLinConstraintAtom() : AtomBase_b2de(TYPE_DEFORMABLE_3D_LIN) { m_offset.setZero(); }
     Vec4_b2de m_offset;                       // +10
     SymMat3_b2de m_yieldStrength;       // +20
     SymMat3_b2de m_ultimateStrength;    // +40
 };
-struct __declspec(align(16)) DeformableAngAtom_b2de : public AtomBase_b2de {
-    HK_FORCE_INLINE DeformableAngAtom_b2de() : AtomBase_b2de(TYPE_DEFORMABLE_3D_ANG) { m_offset.setIdentity(); }
+struct __declspec(align(16)) hkpDeformableAngConstraintAtom : public AtomBase_b2de {
+    HK_FORCE_INLINE hkpDeformableAngConstraintAtom() : AtomBase_b2de(TYPE_DEFORMABLE_3D_ANG) { m_offset.setIdentity(); }
     Quat_b2de m_offset;                    // +10
     SymMat3_b2de m_yieldStrength;       // +20
     SymMat3_b2de m_ultimateStrength;    // +40
@@ -141,9 +141,9 @@ class hkpDeformableFixedConstraintData : public ConstraintDataBase_b2de {
 public:
     // The atoms, in solver order.  src: PC_PDB_2019 (struct name); members src: modding community (Havok headers)
     struct __declspec(align(16)) Atoms {
-        SetLocalTransformsAtom_b2de m_transforms;   // +00
-        DeformableLinAtom_b2de m_lin;               // +90
-        DeformableAngAtom_b2de m_ang;               // +F0
+        hkpSetLocalTransformsConstraintAtom m_transforms;   // +00
+        hkpDeformableLinConstraintAtom m_lin;               // +90
+        hkpDeformableAngConstraintAtom m_ang;               // +F0
     };
 
     hkpDeformableFixedConstraintData();
@@ -175,28 +175,28 @@ hkpDeformableFixedConstraintData::hkpDeformableFixedConstraintData()
 // @f4 0x14192bbb0  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.cpp:45
 struct Matrix
 {
-    __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
-    __m128 unk30;
+    __m128 m_rotation_m_col0;
+    __m128 m_rotation_m_col1;
+    __m128 m_rotation_m_col2;
+    __m128 m_translation;
 };
 
 struct Transform
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_userData;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    Matrix unk30;
-    Matrix unk70;
+    Matrix m_atoms_m_transforms_m_transformA;
+    Matrix m_atoms_m_transforms_m_transformB;
 };
 
 void hkpDeformableFixedConstraintData_setInBodySpace(Transform* transform, const Matrix* first, const Matrix* second)
 {
-    transform->unk30 = *first;
-    transform->unk70 = *second;
+    transform->m_atoms_m_transforms_m_transformA = *first;
+    transform->m_atoms_m_transforms_m_transformB = *second;
 }
 
 // @f4 0x14192bc10  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.cpp:27
@@ -216,9 +216,9 @@ public:
     hkTransformf m_transformA;     // 0x30
     hkTransformf m_transformB;     // 0x70
     char m_pad1[0x10];
-    hkVector4f m_linOffset;       // 0xc0
+    hkVector4f m_atoms_m_lin_m_offset;       // 0xc0
     char m_pad2[0x50];
-    hkQuaternionf m_angOffset;     // 0x120
+    hkQuaternionf m_atoms_m_ang_m_offset;     // 0x120
 };
 
 __forceinline void SetMulInverseMul(hkTransformf& t, const hkTransformf& a, const hkTransformf& b) { t._setMulInverseMul(a, b); }
@@ -232,8 +232,8 @@ void hkpDeformableFixedConstraintData::setInWorldSpace(const hkTransformf& bodyA
     hkRotationf relRotAB;
     relRotAB.setMulInverseMul(pivotA.getRotation(), pivotB.getRotation());
     hkQuaternionf q; q.setAndNormalize(relRotAB);
-    m_linOffset.setXYZ_W(l, m_linOffset.getComponent<3>());
-    m_angOffset = q;
+    m_atoms_m_lin_m_offset.setXYZ_W(l, m_atoms_m_lin_m_offset.getComponent<3>());
+    m_atoms_m_ang_m_offset = q;
 }
 }   // namespace ns_hkpDeformableFixedConstraintData_setInWorldSpace
 #pragma pop_macro("hkSse_floatHalf")
@@ -287,21 +287,21 @@ void hkpDeformableFixedConstraintData_getConstraintInfo(hkpDeformableFixedConstr
 // @f4 0x14192c060  Havok/physics/constraint/data/deformablefixed/hkpDeformableFixedConstraintData.cpp:56
 struct Result
 {
-    uint32_t unk00;
-    uint32_t unk04;
+    uint32_t m_sizeOfExternalRuntime;
+    uint32_t m_numSolverResults;
 };
 
 void hkpDeformableFixedConstraintData_getRuntimeInfo(void* unused, uint8_t flag, Result* result)
 {
     if (flag)
     {
-        result->unk04 = 6;
-        result->unk00 = 0x30;
+        result->m_numSolverResults = 6;
+        result->m_sizeOfExternalRuntime = 0x30;
     }
     else
     {
-        result->unk00 = 0;
-        result->unk04 = 0;
+        result->m_sizeOfExternalRuntime = 0;
+        result->m_numSolverResults = 0;
     }
 }
 
@@ -313,11 +313,11 @@ struct Atoms
     uint8_t unk02[0x8e];
     uint16_t m_lin_m_type;
     uint8_t unk92[0xe];
-    __m128 unka0;
+    __m128 m_lin_m_offset;
     uint8_t unkb0[0x40];
     uint16_t m_ang_m_type;
     uint8_t unkf2[0xe];
-    __m128 unk100;
+    __m128 m_ang_m_offset;
 };
 
 extern __m128 g_vectorfConstants_32_m128_f32_0;
@@ -326,9 +326,9 @@ Atoms* hkpDeformableFixedConstraintData_Atoms_ctor(Atoms* object)
 {
     object->m_transforms_m_type = 2;
     object->m_lin_m_type = 0x19;
-    object->unka0 = _mm_setzero_ps();
+    object->m_lin_m_offset = _mm_setzero_ps();
     object->m_ang_m_type = 0x1a;
-    object->unk100 = g_vectorfConstants_32_m128_f32_0;
+    object->m_ang_m_offset = g_vectorfConstants_32_m128_f32_0;
     return object;
 }
 }   // namespace ns_hkpDeformableFixedConstraintData_Atoms_ctor

@@ -112,11 +112,11 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() : VarType(TypeInfo::NONE) { Value.ui64 = 0; }
+        Variable() : VarType(TypeInfo::NONE) { uiValue.ui64 = 0; }
         ~Variable() { Cleanup(); }
 
         const TypeInfo& GetType() const { return VarType; }
-        int GetInt() const { return VarType.GetRawType() == TypeInfo::INT ? Value.i : 0; }
+        int GetInt() const { return VarType.GetRawType() == TypeInfo::INT ? uiValue.i : 0; }
 
         const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount>& AsArrayReference() const;
 
@@ -129,7 +129,7 @@ namespace BSScript
         {
             int i;
             unsigned __int64 ui64;
-        } Value;            // +0x08
+        } uiValue;            // +0x08
     };
 
     class Array
@@ -190,13 +190,13 @@ namespace BSScript
             }
             ~Argument()
             {
-                if (eType == kIdentifier || eType == kString || eType == kStackSelf)
+                if (kType == kIdentifier || kType == kString || kType == kStackSelf)
                     reinterpret_cast<BSFixedString*>(cValBuffer)->~BSFixedString();
             }
 
             static bool ReadBitStream(Argument& arArgument, BSBitReader& arReader, unsigned int auiLocalBits, unsigned int auiMemberBits);
 
-            Type eType;            // +0x00
+            Type kType;            // +0x00
             char cValBuffer[8];    // +0x04
         };
     }

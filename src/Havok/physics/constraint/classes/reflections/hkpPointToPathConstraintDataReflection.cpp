@@ -13,11 +13,11 @@ struct ConstructedObject;
 
 extern void* hkpPointToPathConstraintData_vftable[];
 
-struct ConstraintPart
+struct hkpBridgeConstraintAtom
 {
     uint64_t unk00;
-    uint64_t unk08;
-    void* target;
+    uint64_t m_buildJacobianFunc;
+    void* m_constraintData;
 };
 
 struct ConstraintData
@@ -26,10 +26,10 @@ struct ConstraintData
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    ConstraintPart part;
+    hkpBridgeConstraintAtom part;
 };
 void hkpConstraintData_ctor(ConstructedObject*);
-void hkpBridgeConstraintAtom_init(ConstraintPart* part, void* target);
+void hkpBridgeConstraintAtom_init(hkpBridgeConstraintAtom* part, void* target);
 
 void finishLoadedObjecthkpPointToPathConstraintData(ConstraintData* p, int finishing)
 {
@@ -37,9 +37,9 @@ void finishLoadedObjecthkpPointToPathConstraintData(ConstraintData* p, int finis
         return;
     hkpConstraintData_ctor((ConstructedObject*)p);
     p->vtable = hkpPointToPathConstraintData_vftable;
-    ConstraintPart* part = &p->part;
+    hkpBridgeConstraintAtom* part = &p->part;
     if (finishing != 0)
-        hkpBridgeConstraintAtom_init(part, part->target);
+        hkpBridgeConstraintAtom_init(part, part->m_constraintData);
 }
 }   // namespace ns_finishLoadedObjecthkpPointToPathConstraintData
 

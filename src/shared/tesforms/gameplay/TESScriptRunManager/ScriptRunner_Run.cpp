@@ -77,9 +77,9 @@ public:
     CExpression();
 
 private:
-    EXPRESSION_ERROR m_expressionError;
-    char m_infix[512];
-    char m_postfix[512];
+    EXPRESSION_ERROR m_ExpressionError;
+    char m_Infix[512];
+    char m_Postfix[512];
     struct
     {
         int items[64];

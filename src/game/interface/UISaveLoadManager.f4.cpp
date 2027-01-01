@@ -84,13 +84,13 @@ public:
     void ChangeDisplayPlayerID(unsigned __int64 auiPlayerID);
 
     uint8_t unk00[0x18];
-    unsigned int uiNumSaveGames;
+    unsigned int SaveGameListA_iSize;
     uint8_t unk1C[0x20 - 0x1c];
-    bool bSaveGameListBuilt;
+    bool bIsSaveListBuilt;
     uint8_t unk21[0x30 - 0x21];
-    unsigned __int64 uiSaveGameListPlayerID;
+    unsigned __int64 SaveGameListBuildID;
     uint8_t unk38[0xd8 - 0x38];
-    unsigned __int64 uiDisplayPlayerID;
+    unsigned __int64 DisplayPlayerID;
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager;   // the BGSSaveLoadManager singleton
@@ -126,13 +126,13 @@ void UISaveLoadManager::StartSaveLoadListLoading(Scaleform::GFx::Movie* apMovie,
             }
         }
         BGSSaveLoadManager* pManager = pSaveLoadManager;
-        if (!pManager->bSaveGameListBuilt || pManager->uiSaveGameListPlayerID != pManager->uiDisplayPlayerID) {
-            pManager->BuildSaveGameList(pManager->uiDisplayPlayerID);
+        if (!pManager->bIsSaveListBuilt || pManager->SaveGameListBuildID != pManager->DisplayPlayerID) {
+            pManager->BuildSaveGameList(pManager->DisplayPlayerID);
         }
 
         // One placeholder entry per save; the batches fill them in.
         SaveLoadEntryList.ClearElements();
-        for (unsigned int i = 0; i < pSaveLoadManager->uiNumSaveGames; ++i) {
+        for (unsigned int i = 0; i < pSaveLoadManager->SaveGameListA_iSize; ++i) {
             Scaleform::GFx::Value newObj;
             Scaleform_GFx_Movie_CreateObject(apMovie, &newObj, nullptr, nullptr, 0);
             SaveLoadEntryList.PushBack(newObj);
@@ -235,7 +235,7 @@ struct BGSSaveLoadFileEntry
 {
     bool GetNeedsSync() const;
     char pad00[0x64];
-    bool bLoaded64;
+    bool bLoaded;
 };
 
 struct BGSSaveLoadManager
@@ -287,7 +287,7 @@ void UISaveLoadManager::UpdateSaveLoadListLoading(Scaleform::GFx::Movie&, Scalef
         if (pEntry && SaveLoadEntryList.GetElement(uiCurrIndex, &currObj))
         {
             SetLocationName(currObj, pEntry);
-            currObj.SetMember("loaded", Scaleform::GFx::Value(pEntry->bLoaded64 || !pEntry->GetNeedsSync()));
+            currObj.SetMember("loaded", Scaleform::GFx::Value(pEntry->bLoaded || !pEntry->GetNeedsSync()));
             SetPlayTime(currObj, pEntry);
         }
         ++uiCurrIndex;
@@ -758,10 +758,10 @@ void Scaleform_GFx_Movie_CreateObject(void* pMovie, Value* pValue, const char* p
 
 struct SaveLoadLambda
 {
-    void* pMovie;
-    Value* pObject;
+    void* arMovie;
+    Value* obj;
     double* pID;
-    Value* pArray;
+    Value* arEntryList;
 
     // src: PC_PDB_2019 0x1412bd5a0
     int UISaveLoadManager_lambda_1f2d4251_operator_call(CharacterID aID, const BSFixedString& arName) const;
@@ -772,12 +772,12 @@ int SaveLoadLambda::UISaveLoadManager_lambda_1f2d4251_operator_call(CharacterID 
     if (arName.QLength())
     {
 
-        Scaleform_GFx_Movie_CreateObject(pMovie, pObject, 0, 0, 0);
-        pObject->SetMember("text", Value(arName.QString()));
+        Scaleform_GFx_Movie_CreateObject(arMovie, obj, 0, 0, 0);
+        obj->SetMember("text", Value(arName.QString()));
         double id = aID.id;
         *pID = id;
-        pObject->SetMember("id", Value(id));
-        pArray->PushBack(*pObject);
+        obj->SetMember("id", Value(id));
+        arEntryList->PushBack(*obj);
 
     }
     return BSContainer::Continue;

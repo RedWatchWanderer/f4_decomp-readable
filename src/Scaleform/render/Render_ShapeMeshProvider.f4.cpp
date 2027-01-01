@@ -109,7 +109,7 @@ struct StrokeStyleType
     float Miter;                // 0x0c
     unsigned __int64 uiPad10;   // 0x10 (not an array: the game has no security cookie for this local)
     Ptr<ComplexFill> pFill;     // 0x18
-    Ptr<Image> pImage;          // 0x20
+    Ptr<Image> pDashes;          // 0x20
 };
 
 // src: PC_PDB_2019 (Scaleform::Render::ShapeDataInterface, 16 bytes; slot 5 reads a stroke style)
@@ -2210,14 +2210,14 @@ struct ParentObj {
 class Obj {
 public:
     char pad00[0x10];
-    Ptr<RefCountVImpl> pBag; // +0x10
-    ParentObj* pParent; // +0x18
+    Ptr<RefCountVImpl> pShapeData; // +0x10
+    ParentObj* pMorphData; // +0x18
 
     void* LocalGetVal();
 };
 
 void* Obj::LocalGetVal() {
-    RefCountVImpl* p = pParent ? Ptr<RefCountVImpl>(&pParent->Bag) : pBag;
+    RefCountVImpl* p = pMorphData ? Ptr<RefCountVImpl>(&pMorphData->Bag) : pShapeData;
     return p->GetVal();
 }
 
@@ -2675,7 +2675,7 @@ struct StrokeStyleType
 {
     uint8_t unk00[0x18];
     Ptr<StrokeStyleRef> pFill;
-    Ptr<StrokeStyleRef> pImage;
+    Ptr<StrokeStyleRef> pDashes;
 };
 }
 

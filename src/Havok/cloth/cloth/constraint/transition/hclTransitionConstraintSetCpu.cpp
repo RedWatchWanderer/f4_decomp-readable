@@ -30,7 +30,7 @@ struct hkReferencedObject {
     }
 };
 
-struct hkArrayFloat {
+struct hkArray_float {
     float* m_data;
     int m_size;
     int m_capacityAndFlags;
@@ -60,13 +60,13 @@ struct hkArrayFloat {
 
 struct hclSimClothInstance {
     uint8_t pad0[0x20];
-    int m_numParticles;
+    int m_particlePositions_m_size;
 };
 
 struct hclTransitionConstraintSet;
 
 struct hclTransitionConstraintInstanceData : public hkReferencedObject {
-    hkArrayFloat m_maxDistance;
+    hkArray_float m_maxDistance;
     int m_state;
     float m_time;
     const hclTransitionConstraintSet* m_owner;
@@ -80,7 +80,7 @@ hclTransitionConstraintInstanceData* hclTransitionConstraintInstanceData::hclTra
     ((void**)this)[0] = hclTransitionConstraintInstanceData_vftable;
     m_maxDistance.init();
     m_owner = owner;
-    m_maxDistance.setSize(simClothInstance->m_numParticles, 3.40282e38f);
+    m_maxDistance.setSize(simClothInstance->m_particlePositions_m_size, 3.40282e38f);
     m_state = ::hclTransitionConstraintInstanceData::STATE_SIMULATED;
     m_time = 0.0f;
     return this;
@@ -133,21 +133,21 @@ void LocalHkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, const T& fil
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-struct Owner
+struct hclTransitionConstraintInstanceData
 {
     void Reset();
 
     char unk00[0x10];
-    LocalHkArrayBase<float> values;   // 10
-    int32_t state;                        // 20
-    int32_t stateData;                    // 24
+    LocalHkArrayBase<float> m_maxDistance;   // 10
+    int32_t m_state;                        // 20
+    int32_t m_time;                    // 24
 };
 
-void Owner::Reset()
+void hclTransitionConstraintInstanceData::Reset()
 {
-    state = 2;
-    stateData = 0;
-    values._setSize(hkContainerHeapAllocator_s_alloc, values.m_size, 3.40282e+38f);
+    m_state = 2;
+    m_time = 0;
+    m_maxDistance._setSize(hkContainerHeapAllocator_s_alloc, m_maxDistance.m_size, 3.40282e+38f);
 }
 }   // namespace ns_hclTransitionConstraintInstanceData_transitionToAnimation
 
@@ -197,21 +197,21 @@ void LocalHkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, const T& fil
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
 
-struct Owner
+struct hclTransitionConstraintInstanceData
 {
     void Reset();
 
     char unk00[0x10];
-    LocalHkArrayBase<float> values;   // 10
-    int32_t state;                        // 20
-    int32_t stateData;                    // 24
+    LocalHkArrayBase<float> m_maxDistance;   // 10
+    int32_t m_state;                        // 20
+    int32_t m_time;                    // 24
 };
 
-void Owner::Reset()
+void hclTransitionConstraintInstanceData::Reset()
 {
-    state = 0;
-    stateData = 0;
-    values._setSize(hkContainerHeapAllocator_s_alloc, values.m_size, 3.40282e+38f);
+    m_state = 0;
+    m_time = 0;
+    m_maxDistance._setSize(hkContainerHeapAllocator_s_alloc, m_maxDistance.m_size, 3.40282e+38f);
 }
 }   // namespace ns_hclTransitionConstraintInstanceData_forceSimulate
 
@@ -297,20 +297,20 @@ struct PerParticle {
     void* destination;
 };
 
-struct TransitionArray {
-    PerParticle* values;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hclTransitionConstraintSet_PerParticle {
+    PerParticle* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void Release() {
-        const int32_t storage = capacityAndFlags;
-        size = 0;
+        const int32_t storage = m_capacityAndFlags;
+        m_size = 0;
         if (storage >= 0) {
             const int32_t capacity = storage & 0x3fffffff;
-            hkContainerHeapAllocator_s_alloc.dispatch->FreeBuffer(&hkContainerHeapAllocator_s_alloc, values, capacity * sizeof(*values));
+            hkContainerHeapAllocator_s_alloc.dispatch->FreeBuffer(&hkContainerHeapAllocator_s_alloc, m_data, capacity * sizeof(*m_data));
         }
-        values = 0;
-        capacityAndFlags = INT32_MIN;
+        m_data = 0;
+        m_capacityAndFlags = INT32_MIN;
     }
 };
 
@@ -321,7 +321,7 @@ struct hclTransitionConstraintSet {
     void* m_name;
     uint32_t m_type;
     uint32_t constraintCapacity;
-    TransitionArray transitions;
+    hkArray_hclTransitionConstraintSet_PerParticle transitions;
     void hclTransitionConstraintSet_dtor();
 };
 
@@ -403,8 +403,8 @@ unsigned int hclTransitionConstraintSet_spuElfsSupported(const hclTransitionCons
 namespace ns_hclTransitionConstraintSet_getBufferUsage {
 // getBufferUsage: hclTransitionConstraintSet, virtual function slot 7.
 struct PerParticle {
-    uint16_t a;
-    uint16_t index;
+    uint16_t m_particleIndex;
+    uint16_t m_referenceVertex;
     uint8_t pad[12];
 };
 
@@ -422,16 +422,16 @@ public:
     virtual void getBufferUsage(void* target);
 
     char pad8[0x18];
-    PerParticle* entries;
-    int count;
+    PerParticle* m_perParticleData_m_data;
+    int m_perParticleData_m_size;
     char pad2c[0x14];
-    int value;
+    int m_referenceMeshBufferIdx;
 };
 
 void hclTransitionConstraintSet::getBufferUsage(void* tracker)
 {
-    for (int i = 0; i < count; ++i) {
-        hclBufferUsageTracker_flagVertexRead(tracker, value, entries[i].index, 0);
+    for (int i = 0; i < m_perParticleData_m_size; ++i) {
+        hclBufferUsageTracker_flagVertexRead(tracker, m_referenceMeshBufferIdx, m_perParticleData_m_data[i].m_referenceVertex, 0);
     }
 }
 }   // namespace ns_hclTransitionConstraintSet_getBufferUsage
@@ -444,7 +444,7 @@ public:
     char pad00[0x20];
     uint32_t m_flags;               // 0x20
     char pad24[0xdc];
-    int m_bufferIdx;                // 0x100
+    int m_currentShadowIndex;                // 0x100
 };
 
 class hclSimClothInstance
@@ -452,12 +452,12 @@ class hclSimClothInstance
 public:
     struct ConstraintInstanceData
     {
-        int m_constraintOrigin;
+        int m_constraintSetIndex;
         void* m_data;
     };
     char pad00[0xb0];
     ConstraintInstanceData* m_constraintInstanceDatas;   // 0xb0
-    int m_constraintInstanceDatasSize;                   // 0xb8
+    int m_constraintInstanceDatas_m_size;                   // 0xb8
 };
 
 class hclClothInstance
@@ -465,7 +465,7 @@ class hclClothInstance
 public:
     char pad00[0x30];
     hclBuffer** m_buffers;          // 0x30
-    int m_buffersSize;
+    int m_buffers_m_size;
 };
 
 
@@ -501,12 +501,12 @@ private:
 void hclTransitionConstraintSet::apply(hclSimClothInstance* simClothInstance, hclClothInstance const* clothInstance, int index, float constraintStiffness, bool preserveVelocity) const
 {
     const hclBuffer* ref = clothInstance->m_buffers[m_referenceMeshBufferIdx];
-    const hclBuffer& buffer = *clothInstance->m_buffers[ref->m_bufferIdx];
+    const hclBuffer& buffer = *clothInstance->m_buffers[ref->m_currentShadowIndex];
 
     void* data = 0;
-    for (int i = 0; i < simClothInstance->m_constraintInstanceDatasSize; i++)
+    for (int i = 0; i < simClothInstance->m_constraintInstanceDatas_m_size; i++)
     {
-        if (simClothInstance->m_constraintInstanceDatas[i].m_constraintOrigin == index)
+        if (simClothInstance->m_constraintInstanceDatas[i].m_constraintSetIndex == index)
         {
             data = simClothInstance->m_constraintInstanceDatas[i].m_data;
             break;
@@ -1198,7 +1198,7 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
+struct hkArray_float {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct hclTransitionConstraintInstanceData{void* vtable;unsigned short field08,size;unsigned field0c;ArrayStorage array;void* field20;void* field28;hclTransitionConstraintInstanceData* hclTransitionConstraintInstanceData_scalar_deleting_dtor(unsigned);};hclTransitionConstraintInstanceData* hclTransitionConstraintInstanceData::hclTransitionConstraintInstanceData_scalar_deleting_dtor(unsigned flags){array.release(4);vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};extern void* hkBaseObject_vftable[];struct hclTransitionConstraintInstanceData{void* vtable;unsigned short field08,size;unsigned field0c;hkArray_float m_maxDistance;void* field20;void* m_owner;hclTransitionConstraintInstanceData* hclTransitionConstraintInstanceData_scalar_deleting_dtor(unsigned);};hclTransitionConstraintInstanceData* hclTransitionConstraintInstanceData::hclTransitionConstraintInstanceData_scalar_deleting_dtor(unsigned flags){m_maxDistance.release(4);vtable=hkBaseObject_vftable;if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_hclTransitionConstraintInstanceData_scalar_deleting_dtor

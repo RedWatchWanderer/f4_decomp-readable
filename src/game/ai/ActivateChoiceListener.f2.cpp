@@ -145,7 +145,7 @@ public:
 
 class BGSObjectInstance {
 public:
-  TESForm *object;
+  TESForm *pObject;
   BSTSmartPointer<TBO_InstanceData> spInstanceData;
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData) throw();
 };
@@ -174,8 +174,8 @@ public:
     T *pHeap;
     T local[N];
   };
-  unsigned int uiSize;
-  unsigned int size() const throw() { return uiSize; }
+  unsigned int iSize;
+  unsigned int size() const throw() { return iSize; }
   T &operator[](unsigned int i) throw() {
     return ((uiCapacityFlags & 0x80000000) ? local : pHeap)[i];
   }
@@ -189,8 +189,8 @@ class MultiActivateManager {
 public:
   enum BUTTON_INDEX {};
   struct ButtonInfo {
-    BSString strText;
-    BSTSmartPointer<IMultiActivateUser> spUser;
+    BSString TextStr;
+    BSTSmartPointer<IMultiActivateUser> spCallbackObj;
   };
 };
 
@@ -216,15 +216,15 @@ void ActivateChoiceListener::PopulateData(MultiActivateManager::BUTTON_INDEX aIn
       BGSObjectInstance pickRefInstance(sppickRef, 0);
       unsigned int uiIndex = SkipDefaultChoice == 0.0f ? aIndex - 1 : aIndex;
       if (aIndex == ::MultiActivateManager::BTN_A && SkipDefaultChoice == 0.0f) {
-        sppickRef->GetActivateText(aData.strText);
-        unsigned __int64 newlinePos = BSStrrchr(aData.strText, '\n');
+        sppickRef->GetActivateText(aData.TextStr);
+        unsigned __int64 newlinePos = BSStrrchr(aData.TextStr, '\n');
         if (newlinePos != (unsigned __int64)-1)
-          aData.strText.Set(aData.strText.c_str() + 1 + newlinePos, 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ACTIVATE, pPlayer_2, &pickRefInstance, &aData.strText);
-        aData.spUser = this;
+          aData.TextStr.Set(aData.TextStr.c_str() + 1 + newlinePos, 0);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::ACTIVATE, pPlayer_2, &pickRefInstance, &aData.TextStr);
+        aData.spCallbackObj = this;
       } else if (uiIndex < ActivateChoiceListA.size()) {
-        aData.strText.Set(ActivateChoiceListA[uiIndex]->ButtonLabel.QString(), 0);
-        aData.spUser = this;
+        aData.TextStr.Set(ActivateChoiceListA[uiIndex]->ButtonLabel.QString(), 0);
+        aData.spCallbackObj = this;
       }
     }
   }
@@ -253,35 +253,35 @@ public:
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
-  NiPointer(T *p) throw() : ptr(p) {
-    if (ptr)
-      ptr->IncRef();
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
+  NiPointer(T *p) throw() : m_pObject(p) {
+    if (m_pObject)
+      m_pObject->IncRef();
   }
   explicit NiPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &h) throw();
-  NiPointer(const NiPointer &other) throw() : ptr(other.ptr) {
-    T *object = other.ptr;
+  NiPointer(const NiPointer &other) throw() : m_pObject(other.m_pObject) {
+    T *object = other.m_pObject;
     if (object)
       object->IncRef();
-    ptr = object;
+    m_pObject = object;
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (value != old) {
       if (value)
         value->IncRef();
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->DecRef();
     }
   }
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRef();
+    if (m_pObject)
+      m_pObject->DecRef();
   }
-  operator T *() const throw() { return ptr; }
-  T *operator->() const throw() { return ptr; }
+  operator T *() const throw() { return m_pObject; }
+  T *operator->() const throw() { return m_pObject; }
 };
 
 class ExtraDataList;
@@ -290,7 +290,7 @@ class MagicItem;
 class BGSPerk {
 public:
   char pad[0x14];
-  unsigned int formID;
+  unsigned int iFormID;
 };
 
 
@@ -329,11 +329,11 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index)
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 extern short ExtraDataList_GetCount(const ExtraDataList *self) throw();
@@ -361,8 +361,8 @@ public:
     T *pHeap;
     T local[N];
   };
-  unsigned int uiSize;
-  unsigned int size() const throw() { return uiSize; }
+  unsigned int iSize;
+  unsigned int size() const throw() { return iSize; }
   T &operator[](unsigned int i) throw() {
     return ((uiCapacityFlags & 0x80000000) ? local : pHeap)[i];
   }
@@ -386,7 +386,7 @@ public:
   virtual void OnButtonRelease(MultiActivateManager::BUTTON_INDEX aIndex);
 };
 
-template <class T> NiPointer<T>::NiPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &h) throw() : ptr(0) {
+template <class T> NiPointer<T>::NiPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &h) throw() : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
 
@@ -403,7 +403,7 @@ void ActivateChoiceListener::OnButtonRelease(MultiActivateManager::BUTTON_INDEX 
       unsigned short usEntryID = BGSEntryPointFunctionData_GetID(pChoice);
       BGSPerk *pPerk = BGSEntryPointFunctionData_GetParentPerk(pChoice);
       if (usEntryID != 0xffff && pPerk)
-        TESObjectREFR_Events::SendPerkEntryRun(pPerk->formID, usEntryID, NiPointer<TESObjectREFR>(sppickRef),
+        TESObjectREFR_Events::SendPerkEntryRun(pPerk->iFormID, usEntryID, NiPointer<TESObjectREFR>(sppickRef),
                                                NiPointer<TESObjectREFR>(pPlayer_2));
       if (pChoice->pSpell)
         pPlayer_2->QuickRelease(pChoice->pSpell, sppickRef, 0);

@@ -161,26 +161,26 @@ extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
 extern const float NiQuatTransform_INVALID_SCALE;
 struct NiAVObject {
   char sceneGraphData[0x30];
-  NiMatrix3 rotate;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_kLocal_m_Rotate;
+  NiPoint3 m_kLocal_m_Translate;
+  float m_kLocal_m_fScale;
   char worldState[0x98];
-  unsigned __int64 flags;
-  bool selective() const { return (flags & 2) != 0; }
+  unsigned __int64 m_uFlags;
+  bool selective() const { return (m_uFlags & 2) != 0; }
 };
 struct NiQuatTransform {
-  NiPoint3 translate;
-  NiQuaternion rotate;
-  float scale;
+  NiPoint3 m_kTranslate;
+  NiQuaternion m_kRotate;
+  float m_fScale;
   NiQuatTransform()
-      : translate(NiQuatTransform_INVALID_TRANSLATE), rotate(NiQuatTransform_INVALID_ROTATE), scale(NiQuatTransform_INVALID_SCALE) {}
+      : m_kTranslate(NiQuatTransform_INVALID_TRANSLATE), m_kRotate(NiQuatTransform_INVALID_ROTATE), m_fScale(NiQuatTransform_INVALID_SCALE) {}
   void apply(NiAVObject &target) const {
-    if (translate.x != -FLT_MAX)
-      target.translate = translate;
-    if (rotate.x != -FLT_MAX)
-      rotate.ToRotation(target.rotate);
-    if (scale != -FLT_MAX)
-      target.scale = fabsf(scale);
+    if (m_kTranslate.x != -FLT_MAX)
+      target.m_kLocal_m_Translate = m_kTranslate;
+    if (m_kRotate.x != -FLT_MAX)
+      m_kRotate.ToRotation(target.m_kLocal_m_Rotate);
+    if (m_fScale != -FLT_MAX)
+      target.m_kLocal_m_fScale = fabsf(m_fScale);
   }
 };
 struct NiBlendTransformInterpolator;

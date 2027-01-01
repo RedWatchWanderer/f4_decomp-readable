@@ -106,7 +106,7 @@ struct CALCED_OBJECT {
     TESBoundObject* pObject;
     const char* pOverrideName;
     int iCount;
-    ContainerItemExtra Extra;
+    ContainerItemExtra ItemExtra;
     INSTANCE_FILTER InstanceFilter;
 };
 
@@ -379,7 +379,7 @@ public:
 
 class BGSEntryPointFunctionDataLeveledList : public BGSEntryPointFunctionData {
 public:
-    BGSPerk* pUnk08;
+    BGSPerk* pParent;
     void* pUnk10;
     TESLevItem* pLeveledList;
 };
@@ -513,7 +513,7 @@ bool TESFile_GetChunkData_char(void*, char*) throw();
 struct TESFile
 {
     uint8_t pad0[0x2b8];
-    uint32_t uiChunkSize;
+    uint32_t m_actualChunkSize;
 };
 
 struct MemoryContextScope
@@ -540,7 +540,7 @@ struct BGSEntryPointFunctionDataBooleanGraphVariable
 bool BGSEntryPointFunctionDataBooleanGraphVariable::BGSEntryPointFunctionDataBooleanGraphVariable_LoadImpl(TESFile* apFile)
 {
     MemoryContextScope scope(0x62);
-    MemoryManager::AutoScrapBuffer buffer(apFile->uiChunkSize, 8);
+    MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
     char* pBuffer = static_cast<char*>(buffer.pPtr);
     TESFile_GetChunkData_char(apFile, pBuffer);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(this + 0x18, pBuffer, 0);
@@ -564,41 +564,41 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct SmallArr_563000 {
+struct BSTSmallArray {
     uint32_t capacity;
     uint32_t unk04;
     union {
         void** ptr;
         void* inlineBuf[1];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     void** Data() { return (capacity & 0x80000000) ? inlineBuf : ptr; }
 };
 
 struct Fn_563000 {
-    void* actor;
-    uint32_t ep;
+    void* pOwner;
+    uint32_t eEntryPoint;
 };
 
-struct Obj {
+struct BSAnimationGraphManager {
     uint8_t unk00[0x40];
-    SmallArr_563000 arr40;
+    BSTSmallArray spGraphA;
     uint8_t unk54[0x70];
-    BSSpinLock lock_c8;
+    BSSpinLock slUpdateLock;
 
     void TargetFunc(Fn_563000* fn);
 };
 
 extern "C" bool BGSEntryPoint_HandleEntryPoint(uint32_t ep, void* actor, void* graph);
 
-void Obj::TargetFunc(Fn_563000* arFunctor) {
+void BSAnimationGraphManager::TargetFunc(Fn_563000* arFunctor) {
     MemTagGuard tag(0x73);
-    LockGuard guard(&lock_c8);
-    for (uint32_t i = 0; i < arr40.size; ++i) {
-        void* graph = arr40.Data()[i];
+    LockGuard guard(&slUpdateLock);
+    for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
+        void* graph = spGraphA.Data()[i];
         if (graph) {
-            BGSEntryPoint_HandleEntryPoint(arFunctor->ep, arFunctor->actor, graph);
+            BGSEntryPoint_HandleEntryPoint(arFunctor->eEntryPoint, arFunctor->pOwner, graph);
         }
     }
 }

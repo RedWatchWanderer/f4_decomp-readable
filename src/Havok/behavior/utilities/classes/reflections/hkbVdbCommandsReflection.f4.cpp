@@ -94,7 +94,7 @@ public:
     hkStringPtr(hkFinishLoadedObjectFlag);
     ~hkStringPtr();
 
-    uint8_t data[0x8];
+    uint8_t m_stringAndFlag[0x8];
 };
 
 namespace hkbBehaviorInfo {
@@ -367,10 +367,10 @@ class __declspec(novtable) hkbBehaviorGraphInternalStateInfo : public hkReferenc
 public:
     virtual ~hkbBehaviorGraphInternalStateInfo();
     uint64_t m_characterId;                                   // +0x10
-    hkRefPtr<hkReferencedObject> m_unk18;             // +0x18
-    hkObjArray<hkRefPtr<hkReferencedObject> > m_unk20; // +0x20
-    hkPodArray<uint16_t> m_unk30;                     // +0x30
-    hkPodArray<uint16_t> m_unk40;                     // +0x40
+    hkRefPtr<hkReferencedObject> m_internalState;             // +0x18
+    hkObjArray<hkRefPtr<hkReferencedObject> > m_auxiliaryNodeInfo; // +0x20
+    hkPodArray<uint16_t> m_activeEventIds;                     // +0x30
+    hkPodArray<uint16_t> m_activeVariableIds;                     // +0x40
 };
 
 hkbBehaviorGraphInternalStateInfo::~hkbBehaviorGraphInternalStateInfo() {
@@ -523,9 +523,9 @@ class __declspec(novtable) hkbSetBehaviorCommand : public hkReferencedObject {
 public:
     virtual ~hkbSetBehaviorCommand();
     uint64_t m_characterId;                                   // +0x10
-    hkRefPtr<hkReferencedObject> m_unk18;             // +0x18
-    hkRefPtr<hkReferencedObject> m_unk20;             // +0x20
-    hkObjArray<hkRefPtr<hkReferencedObject> > m_unk28; // +0x28
+    hkRefPtr<hkReferencedObject> m_behavior;             // +0x18
+    hkRefPtr<hkReferencedObject> m_rootGenerator;             // +0x20
+    hkObjArray<hkRefPtr<hkReferencedObject> > m_referencedBehaviors; // +0x28
 };
 
 hkbSetBehaviorCommand::~hkbSetBehaviorCommand() {
@@ -631,7 +631,7 @@ public:
     void* hkbBehaviorEventsInfo_scalar_deleting_dtor(unsigned int auiFlags);
 
     uint8_t unk10[0x18 - 0x10];
-    hkArray<Element_18, hkContainerHeapAllocator> m_array18;
+    hkArray<Element_18, hkContainerHeapAllocator> m_externalEventIds;
     uint8_t unk28[0x30 - 0x28];
 };
 

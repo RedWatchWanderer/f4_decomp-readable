@@ -89,7 +89,7 @@ class InputEvent
 {
 public:
     InputEvent()
-        : eDevice(ID_NONE), deviceID(0), eEventType(IET_NONE), pNext(0), uiTimeCode(0xFFFFFFFF),
+        : eDevice(ID_NONE), _DeviceID(0), eEventType(IET_NONE), pNext(0), uiTimeCode(0xFFFFFFFF),
           eHandled(HR_UNHANDLED)
     {
     }
@@ -100,7 +100,7 @@ public:
     void SetHandled(HANDLED_RESULT aeResult) const { eHandled = aeResult; }   // src: reasoned
 
     int eDevice;                       // 0x08
-    int deviceID;                      // 0x0C
+    int _DeviceID;                      // 0x0C
     int eEventType;                    // 0x10
     InputEvent* pNext;                 // 0x18
     unsigned int uiTimeCode;           // 0x20
@@ -306,9 +306,9 @@ public:
 
     uint64_t uiUnknown08;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint32_t uiUnknown20;   // meaning unknown
-    uint32_t uiUnknown24;   // set to 2 once the event is handled (meaning is a guess)
+    uint64_t pNext;   // meaning unknown
+    uint32_t uiTimeCode;   // meaning unknown
+    uint32_t eHandled;   // set to 2 once the event is handled (meaning is a guess)
     BSFixedString strUserEvent;
     uint64_t uiUnknown30;   // meaning unknown
 };
@@ -323,10 +323,10 @@ public:
 class TutorialEvent
 {
 public:
-    TutorialEvent(const BSFixedString& arEventName) : strEventName(arEventName), uiUnknown08(0) {}
+    TutorialEvent(const BSFixedString& arEventName) : EventName(arEventName), pAssocMsg(0) {}
 
-    BSFixedString strEventName;
-    uint64_t uiUnknown08;   // meaning unknown
+    BSFixedString EventName;
+    uint64_t pAssocMsg;   // meaning unknown
 };
 
 template <class T>
@@ -470,7 +470,7 @@ void SneakHandler::HandleEvent(const ButtonEvent* apEvent)
             BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->kTutorialEventSource.Notify(TutorialEvent(BSFixedString(pPlayer_2->IsSneaking() ? "SneakModeExited" : "SneakModeEntered")));
         }
     }
-    const_cast<ButtonEvent*>(apEvent)->uiUnknown24 = 2;
+    const_cast<ButtonEvent*>(apEvent)->eHandled = 2;
 }
 }   // namespace ns_SneakHandler_HandleEvent
 
@@ -486,7 +486,7 @@ public:
     enum HandledResult { HR_UNHANDLED, HR_HANDLED_CONTINUE, HR_HANDLED_STOP };
 
     unsigned eDevice;
-    int deviceID;
+    int _DeviceID;
     unsigned eEventType;
     InputEvent* pNext;
     unsigned uiTimeCode;

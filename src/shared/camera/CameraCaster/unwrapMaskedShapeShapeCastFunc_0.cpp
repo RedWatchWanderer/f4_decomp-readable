@@ -242,7 +242,7 @@ public:
 class hknpMaskedShape : public hknpShape
 {
 public:
-    __declspec(align(16)) const hknpShape* m_shape;
+    __declspec(align(16)) const hknpShape* m_coreShape;
     const void* m_maskOwner; // not read by these functions
     const hknpShapeKeyMask* m_mask;
 };
@@ -308,7 +308,7 @@ void unwrapMaskedShapeShapeCastFunc<0>(hknpCollisionQueryContext* queryContext, 
     hknpShapeQueryInfo updatedTargetShapeInfo(targetShapeInfo);
     const hknpMaskedShape* maskedQueryShape = static_cast<const hknpMaskedShape*>(updatedQuery.m_shape.val());
     updatedQueryShapeInfo.m_shapeKeyMask = maskedQueryShape->m_mask;
-    updatedQuery.m_shape = maskedQueryShape->m_shape;
+    updatedQuery.m_shape = maskedQueryShape->m_coreShape;
 
     _dispatchShapeCastQuery(queryContext->m_dispatcher->m_shapeCastDispatchTable, queryContext, updatedQuery,
                             updatedQueryShapeInfo, targetShape, targetShapeFilterData, updatedTargetShapeInfo,

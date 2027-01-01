@@ -33,9 +33,9 @@ struct ModelEntry {
   NiPointer<NiAVObject> model;
 };
 struct ModelQueue {
-  unsigned lock;
-  ModelEntry *head;
-  ModelEntry **tail;
+  unsigned Lock;
+  ModelEntry *pHead;
+  ModelEntry **ppTail;
 };
 // The queue receives the bucket as its object and the entry as its sole argument.
 extern void BSResource_EntryQueue_Push_NiNode(ModelQueue *, ModelEntry *);
@@ -58,15 +58,15 @@ extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_BSModelDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(ModelEntry *);
 
 struct ModelHandle {
-  ModelEntry *entry;
-  ModelHandle() : entry(0) {}
+  ModelEntry *pEntry;
+  ModelHandle() : pEntry(0) {}
   ModelHandle(ModelHandle &&other) {
-    ModelEntry *current = other.entry;
-    other.entry = 0;
-    entry = current;
+    ModelEntry *current = other.pEntry;
+    other.pEntry = 0;
+    pEntry = current;
   }
   ~ModelHandle() {
-    ModelEntry *current = entry;
+    ModelEntry *current = pEntry;
     if (current) {
       ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
       if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(current))
@@ -195,18 +195,18 @@ void BGSStaticCollection::Clone3D(TESObjectREFR *apRequester,
                      ModelArgs(TES_GetLODMult(this))) == BSResource::EC_NOT_EXIST) &&
       BGSStaticCollection_GetOrCreateBaseModel(this, hmodel, bCombineStaticCollectionArtOnClone_uValue_str, false) && scale == 1.0f &&
       !pSwapForm && !ExtraDataList_GetMaterialSwap(apRequester->spExtraList.pPtr)) {
-    arsp3d = hmodel.entry->model;
+    arsp3d = hmodel.pEntry->model;
   } else {
     NiCloningProcess proc(scale);
     NiAVObject *clone =
-        hmodel.entry->model
-            ? static_cast<NiAVObject *>(hmodel.entry->model->Clone(proc))
+        hmodel.pEntry->model
+            ? static_cast<NiAVObject *>(hmodel.pEntry->model->Clone(proc))
             : 0;
     if (clone) {
       clone->m_fScale = fabsf(scale);
       if (clone->GetRTTI() == BGSStaticCollection_RootFacade_ms_RTTI) {
         BSFadeNode *node = static_cast<BSFadeNode *>(clone);
-        ModelEntry *entry = hmodel.entry;
+        ModelEntry *entry = hmodel.pEntry;
         _InterlockedIncrement(&entry->refCount);
         ModelEntry *old = node->modelEntry;
         if (entry != old) {

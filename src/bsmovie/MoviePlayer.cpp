@@ -100,19 +100,19 @@ struct Object;
 
 struct Object
 {
-	unsigned int u0;
+	unsigned int PreferredAudioTrack;
 	char pad04[0x4];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned char u18;
+	unsigned __int64 pFilename;
+	unsigned __int64 pSuffix;
+	unsigned char Options;
 };
 
 Object* Movie_PlaybackSettings_Create(Object* apThis, unsigned __int64 apFilename, unsigned char aOptions, unsigned __int64 apSuffix, unsigned int aPreferredAudioTrack)
 {
-	apThis->u8 = apFilename;
-	apThis->u10 = apSuffix;
-	apThis->u0 = (unsigned int)aPreferredAudioTrack;
-	apThis->u18 = (unsigned char)aOptions;
+	apThis->pFilename = apFilename;
+	apThis->pSuffix = apSuffix;
+	apThis->PreferredAudioTrack = (unsigned int)aPreferredAudioTrack;
+	apThis->Options = (unsigned char)aOptions;
 	return apThis;
 }
 
@@ -243,7 +243,7 @@ struct Movie {
 
 struct PlaybackSettings {
     uint8_t unk00[0x18];
-    uint8_t field18;
+    uint8_t Options;
 };
 
 extern "C" bool Movie_PlayBackground(Movie* self, PlaybackSettings* aSettings)
@@ -254,7 +254,7 @@ extern "C" bool Movie_PlayBackground(Movie* self, PlaybackSettings* aSettings)
     if (!result) {
         return false;
     }
-    uint8_t v = aSettings->field18;
+    uint8_t v = aSettings->Options;
     self->ePlayingState = Movie_PLAYING_STATE::MOVIE_PLAYING_BACKGROUND;
     self->Loop = (v >> 1) & 1;
     return true;
@@ -410,13 +410,13 @@ struct Movie;
 
 extern "C" __declspec(dllimport) void BinkSetVolume(BinkMovie*, uint32_t track, int32_t volume);
 
-struct AudioSettings {
+struct BSAudioManager {
     uint8_t otherSettings[0x210];
-    float movieVolume;
+    float fMasterVolume;
 };
 
-AudioSettings* BSAudioManager_QInstance();
-void BSAudioManager_MasterVolumeChangedSinkRegistrar(AudioSettings*, bool, Movie*);
+BSAudioManager* BSAudioManager_QInstance();
+void BSAudioManager_MasterVolumeChangedSinkRegistrar(BSAudioManager*, bool, Movie*);
 float BSAudioUtil_AudioVolumeToSlider(float);
 
 struct Movie {
@@ -432,7 +432,7 @@ void Movie::Movie_SetupAudioHandler(uint32_t aTrackID)
 {
     PreferredAudioTrack = aTrackID;
     BSAudioManager_MasterVolumeChangedSinkRegistrar(BSAudioManager_QInstance(), true, this);
-    const float volume = BSAudioUtil_AudioVolumeToSlider(BSAudioManager_QInstance()->movieVolume);
+    const float volume = BSAudioUtil_AudioVolumeToSlider(BSAudioManager_QInstance()->fMasterVolume);
     return BinkSetVolume(pBink, PreferredAudioTrack, static_cast<int32_t>(volume * 32768.0f));
 }
 }   // namespace ns_Movie_SetupAudioHandler
@@ -489,20 +489,20 @@ public:
     MoviePlayer();
 
     virtual ~MoviePlayer();
-    void* movie;
-    void* texture;
-    Movie* sound;
-    Movie* file;
-    Movie* callback;
-    bool playing;
-    void* name;
+    void* hMovieLoadingThreadHandle;
+    void* hSequenceThreadHandle;
+    Movie* pCurrentMovie;
+    Movie* pPausedMovie;
+    Movie* pThreadLoadedMovie;
+    bool bUseThreadLoadedMovie;
+    void* fpThreadLoadCallback;
     void* thread;
-    void* semaphore;
+    void* OpenBinkSema;
     PlayFlags flags;
 };
 
 // src: modding community (Buffout 4 PDB)
-MoviePlayer::MoviePlayer() : movie(0), texture(0), sound(0), file(0), callback(0), playing(false), name(0), thread(0), semaphore(CreateSemaphoreA(0, 0, 1, 0))
+MoviePlayer::MoviePlayer() : hMovieLoadingThreadHandle(0), hSequenceThreadHandle(0), pCurrentMovie(0), pPausedMovie(0), pThreadLoadedMovie(0), bUseThreadLoadedMovie(false), fpThreadLoadCallback(0), thread(0), OpenBinkSema(CreateSemaphoreA(0, 0, 1, 0))
 {
 }
 }   // namespace ns_MoviePlayer_ctor
@@ -521,13 +521,13 @@ public:
 
     void**  vtable; // 0x00
     uint8_t unk08[0x40];
-    void*   handle; // 0x48
+    void*   OpenBinkSema; // 0x48
 };
 
 void MoviePlayer::MoviePlayer_dtor()
 {
     vtable = MoviePlayer_vftable;
-    CloseHandle(handle);
+    CloseHandle(OpenBinkSema);
 }
 }   // namespace ns_MoviePlayer_dtor
 
@@ -630,10 +630,10 @@ struct Movie
 struct MoviePlayer
 {
     void* dispatch;
-    void* playbackContext;
-    void* movieName;
-    Movie* playing;
-    Movie* queued;
+    void* hMovieLoadingThreadHandle;
+    void* hSequenceThreadHandle;
+    Movie* pCurrentMovie;
+    Movie* pPausedMovie;
     void Stop();
 };
 
@@ -641,20 +641,20 @@ extern "C" __declspec(dllimport) void BinkPause(BinkMovie* movie, int32_t pause)
 
 void MoviePlayer::Stop()
 {
-    Movie* playing = this->playing;
+    Movie* playing = this->pCurrentMovie;
     if (playing)
     {
         typedef void (*ReleaseMovie)(Movie*, uint32_t);
         reinterpret_cast<ReleaseMovie>(playing->dispatch[0])(playing, 1);
-        this->playing = 0;
+        this->pCurrentMovie = 0;
     }
-    if (!this->playing)
+    if (!this->pCurrentMovie)
     {
-        Movie* queued = this->queued;
+        Movie* queued = this->pPausedMovie;
         if (queued)
         {
-            this->playing = queued;
-            this->queued = 0;
+            this->pCurrentMovie = queued;
+            this->pPausedMovie = 0;
             BinkPause(queued->pBink, 0);
         }
     }
@@ -717,19 +717,19 @@ void MoviePlayer::Pause()
 // @f4 0x142484530  bsmovie/MoviePlayer.cpp:508
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t hMovieLoadingThreadHandle;
+    uint64_t hSequenceThreadHandle;
+    uint64_t pCurrentMovie;
+    uint64_t pPausedMovie;
+    uint64_t pThreadLoadedMovie;
     uint64_t unk30;
-    uint64_t unk38;
-    uint8_t unk40;
-    uint8_t unk41;
+    uint64_t fpThreadLoadCallback;
+    uint8_t bWaitingForSequenceToEnd;
+    uint8_t bStopSequence;
 };
 
 void MoviePlayer_StopSequence(UnkObject* self) {
-    self->unk41 = 1;
+    self->bStopSequence = 1;
 }
 
 // @f4 0x142484540  bsmovie/MoviePlayer.cpp:514
@@ -737,15 +737,15 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
 
 struct MoviePlayer_WaitForSequenceToBegin_Struct {
     uint64_t unk00;
-    uint64_t unk08;
-    void* unk10;
-    uint8_t* unk18;
+    uint64_t hMovieLoadingThreadHandle;
+    void* hSequenceThreadHandle;
+    uint8_t* pCurrentMovie;
 };
 
 extern "C" void MoviePlayer_WaitForSequenceToBegin(MoviePlayer_WaitForSequenceToBegin_Struct* self)
 {
-    while (self->unk10 != nullptr) {
-        uint8_t* p = self->unk18;
+    while (self->hSequenceThreadHandle != nullptr) {
+        uint8_t* p = self->pCurrentMovie;
         if (p != nullptr && p[0x34] == 0) {
             break;
         }
@@ -975,10 +975,10 @@ public:
     // src: PC_PDB_2019 (Movie::PlaybackSettings)
     struct PlaybackSettings
     {
-        unsigned int uiID;          // 00
-        const char* pFileName;      // 08
-        void* pUserData;            // 10
-        unsigned char ucFlags;      // 18
+        unsigned int PreferredAudioTrack;          // 00
+        const char* pFilename;      // 08
+        void* pSuffix;            // 10
+        unsigned char Options;      // 18
     };
 
     Movie()
@@ -1034,11 +1034,11 @@ unsigned long MoviePlayer::MovieLoadingThreadWithSettings(void* apSettings)
     const Movie::PlaybackSettings* pSettings = (const Movie::PlaybackSettings*)apSettings;
     Movie* pmovie = new Movie;
     Movie::PlaybackSettings settings = {};
-    settings.ucFlags = pSettings->ucFlags;
-    settings.uiID = pSettings->uiID;
-    settings.pFileName = pSettings->pFileName;
-    settings.pUserData = pSettings->pUserData;
-    settings.ucFlags |= 0x75;
+    settings.Options = pSettings->Options;
+    settings.PreferredAudioTrack = pSettings->PreferredAudioTrack;
+    settings.pFilename = pSettings->pFilename;
+    settings.pSuffix = pSettings->pSuffix;
+    settings.Options |= 0x75;
     pmovie->OpenBink(settings);
     MoviePlayer* pPlayer = pMoviePlayer;
     pPlayer->pThreadLoadedMovie = pmovie;
@@ -1061,7 +1061,7 @@ struct MoviePlayer
     void* pThreadLoadedMovie;
     bool bUseThreadLoadedMovie;
     uint8_t unknown031[0x7];
-    void (*callback)(MoviePlayer* object);
+    void (*fpThreadLoadCallback)(MoviePlayer* object);
     void SetThreadLoadedMovie(Movie* source);
 };
 
@@ -1070,8 +1070,8 @@ void MoviePlayer::SetThreadLoadedMovie(Movie* apMovie)
     pThreadLoadedMovie = apMovie;
     bUseThreadLoadedMovie = apMovie != nullptr;
     hMovieLoadingThreadHandle = 0;
-    callback(this);
-    callback = nullptr;
+    fpThreadLoadCallback(this);
+    fpThreadLoadCallback = nullptr;
 }
 }   // namespace ns_MoviePlayer_SetThreadLoadedMovie
 
@@ -1090,27 +1090,27 @@ public:
     void* pBink;   // 08
 };
 
-class BinkMovieQueue
+class MoviePlayer
 {
 public:
     void Clear();
 
     char unk00[0x18];
-    Movie* current;   // 18
-    Movie* next;      // 20
+    Movie* pCurrentMovie;   // 18
+    Movie* pPausedMovie;      // 20
 };
 
-void BinkMovieQueue::Clear()
+void MoviePlayer::Clear()
 {
-    while (current) {
-        if (current) {
-            delete current;
-            current = 0;
+    while (pCurrentMovie) {
+        if (pCurrentMovie) {
+            delete pCurrentMovie;
+            pCurrentMovie = 0;
         }
-        if (next) {
-            current = next;
-            next = 0;
-            BinkPause(current->pBink, 0);
+        if (pPausedMovie) {
+            pCurrentMovie = pPausedMovie;
+            pPausedMovie = 0;
+            BinkPause(pCurrentMovie->pBink, 0);
         }
     }
 }
@@ -1398,59 +1398,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BinkMovieStoppedPlayingEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BinkMovieStoppedPlayingEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BinkMovieStoppedPlayingEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BinkMovieStoppedPlayingEvent::BSTEventSource_BinkMovieStoppedPlayingEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BinkMovieStoppedPlayingEvent_Notify
 

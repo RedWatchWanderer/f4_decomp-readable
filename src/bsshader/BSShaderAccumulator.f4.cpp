@@ -74,12 +74,12 @@ namespace BSShaderManager {
 
 struct SunOcclusionTest {
     SunOcclusionTest() { Reset(); }
-    void Reset() { pQuery = 0; bActive = false; pGeometry = 0; uiPixels = 0; }
+    void Reset() { pOcclusionQuery = 0; bWaiting = false; pGeometry = 0; uiFrameCount = 0; }
 
-    void* pQuery;        // 0x0
+    void* pOcclusionQuery;        // 0x0
     void* pGeometry;     // 0x8
-    unsigned int uiPixels;   // 0x10
-    bool bActive;        // 0x14
+    unsigned int uiFrameCount;   // 0x10
+    bool bWaiting;        // 0x14
 };
 
 class BSShaderAccumulator : public NiAlphaAccumulator {

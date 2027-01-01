@@ -9,13 +9,13 @@
 
 // @f4 0x1413e8f40  game/script/bindings/BGSTESAmmoBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 44 as "Ammo".  src: STRING "Ammo"
 void GameScript_BindTESAmmoTypeToScript(Holder* holder)
 {
-    holder->sink->Report(44, "Ammo");
+    holder->pPtr->Report(44, "Ammo");
 }
 
 // @f4 0x142ad9fa0  bsscript/bsscriptconstants.h:46

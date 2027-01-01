@@ -611,10 +611,10 @@ extern unsigned BSFixedString_QLength(const void *self);
 
 struct BSFixedString {
 public:
-  bool operator==(const BSFixedString &rhs) const { return data == rhs.data; }
+  bool operator==(const BSFixedString &rhs) const { return pData == rhs.pData; }
   const char *QString() const { return BSFixedString_QString(this); }
   unsigned QLength() const { return BSFixedString_QLength(this); }
-  const char *data;
+  const char *pData;
 };
 
 enum UI_MESSAGE_RESULTS { kHandled = 0, kIgnore = 1, kPassOn = 2 };
@@ -638,7 +638,7 @@ public:
   virtual void Unk_01();
   virtual UIMessageData *QData();
   uint64_t pad08;
-  UI_MESSAGE_TYPE type;
+  UI_MESSAGE_TYPE eType;
 };
 
 class UIMessageQueue {
@@ -753,7 +753,7 @@ public:
 UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
   MemoryContext context(0x42);
   UI_MESSAGE_RESULTS returnVal = StartMenuBase::ProcessMessage(arMessage);
-  switch (arMessage.type) {
+  switch (arMessage.eType) {
   case kUpdate: {
     if (arMessage.QData()) {
       UIMessageData *data = arMessage.QData();
@@ -881,7 +881,7 @@ public:
     BSFixedString& operator=(const BSFixedString& other);
 
 private:
-    const char* entry;
+    const char* pData;
 };
 
 enum UI_MESSAGE_TYPE { kShow = 1, kHide = 3, kUserEvent = 6 };
@@ -936,11 +936,11 @@ public:
 class UI {
 public:
     bool GetMenuOpen(const BSFixedString& menu);
-    bool IsPauseMenuDisabled() const { return pauseMenuDisableCount > 0; }
+    bool IsPauseMenuDisabled() const { return _PauseMenuDisableCt > 0; }
 
 private:
     char beforePauseMenuDisableCount[0x1e8];
-    unsigned int pauseMenuDisableCount;
+    unsigned int _PauseMenuDisableCt;
 };
 
 class PlayerCharacter {
@@ -1186,7 +1186,7 @@ public:
     void InitMainList();
 
     uint8_t pad00[0x20];
-    Scaleform::GFx::Value menuObj;   // +20
+    Scaleform::GFx::Value MenuObj;   // +20
 };
 
 // Fills the pause menu's main list: which entries are enabled (saving only when the game allows it and the
@@ -1204,8 +1204,8 @@ void PauseMenu::InitMainList()
         && pPlayer_2->GetDifficultyLevel() != kDifficultySurvival);
     propsList[5].SetBoolean(pSaveLoadManager && pSaveLoadManager->IsLoadingAllowed());
     propsList[6].SetBoolean(true);
-    if (!menuObj.IsUndefined()) {
-        menuObj.Invoke("InitList", 0, propsList, 7);
+    if (!MenuObj.IsUndefined()) {
+        MenuObj.Invoke("InitList", 0, propsList, 7);
     }
 }
 }   // namespace ns_PauseMenu_InitMainList
@@ -1266,7 +1266,7 @@ struct SmallArray {
 struct UIMessageQueue {
     char field_000[8];
     SmallArray MessagesA;
-    BSSpinLock lock;
+    BSSpinLock UIMessagesLock;
     void AddMessage(void* source, int count, UIMessage** objectSlot);
 };
 
@@ -1287,7 +1287,7 @@ struct SpinLockGuard {
 // Hands an object to a helper, then appends it to the container's array under the lock.
 void UIMessageQueue::AddMessage(void* arMenu, int aeType, UIMessage** aspMessage)
 {
-    SpinLockGuard guard(&lock);
+    SpinLockGuard guard(&UIMessagesLock);
     UIMessage_SetMenuAndType(*aspMessage, arMenu, aeType);
     UIMessage* object = *aspMessage;
     *aspMessage = 0;

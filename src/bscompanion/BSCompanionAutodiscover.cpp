@@ -31,7 +31,7 @@ struct BSCompanionAutodiscover {
     void* vtable;
     uint64_t unk08;
     uint64_t Socket_Socket;
-    uint64_t unk18[12];
+    uint64_t Thread[12];
     uint8_t bShouldRun;
 };
 
@@ -183,7 +183,7 @@ void BSCompanionAutodiscover_sRun();
 // src: reasoned layout: the discovery object (thread at +0x18, running flag at +0x78)
 struct BSCompanionAutodiscover {
     char unk00[0x18];
-    char thread[0x60];  // 18
+    char Thread[0x60];  // 18
     bool bShouldRun;       // 78
     void* Initialize();
 };
@@ -192,7 +192,7 @@ struct BSCompanionAutodiscover {
 void* BSCompanionAutodiscover::Initialize()
 {
     bShouldRun = true;
-    return BSCompanionThread_Start(thread, BSCompanionAutodiscover_sRun, this, "Auto-discover");
+    return BSCompanionThread_Start(Thread, BSCompanionAutodiscover_sRun, this, "Auto-discover");
 }
 }   // namespace ns_BSCompanionAutodiscover_Initialize
 
@@ -203,7 +203,7 @@ void BSCompanionThread_Close(void* thread);
 // src: reasoned layout: the discovery object (thread at +0x18, running flag at +0x78)
 struct BSCompanionAutodiscover {
     char unk00[0x18];
-    char thread[0x60];  // 18
+    char Thread[0x60];  // 18
     bool bShouldRun;       // 78
     void Shutdown();
 };
@@ -212,7 +212,7 @@ struct BSCompanionAutodiscover {
 void BSCompanionAutodiscover::Shutdown()
 {
     bShouldRun = false;
-    BSCompanionThread_Close(thread);
+    BSCompanionThread_Close(Thread);
 }
 }   // namespace ns_BSCompanionAutodiscover_Shutdown
 
@@ -234,7 +234,7 @@ struct BSCompanionAutodiscover {
     void* vftable;     // 00
     char pad08[8];
     char queue[0x68];  // 10
-    bool running;      // 78
+    bool bShouldRun;      // 78
 
     void BSCompanionAutodiscover_WaitForRequest();
 };
@@ -251,7 +251,7 @@ void BSCompanionAutodiscover::BSCompanionAutodiscover_WaitForRequest()
         char bufA[0x80];
         Message clientAddr;
         uint32_t id = *BSUDPSocket_Receive(queue, &key, bufA, sizeof(bufA), &uiBytesReceived, &clientAddr);
-        if (!running)
+        if (!bShouldRun)
         {
             return;
         }
@@ -259,7 +259,7 @@ void BSCompanionAutodiscover::BSCompanionAutodiscover_WaitForRequest()
         {
             continue;
         }
-        if (running)
+        if (bShouldRun)
         {
             BSCompanionAutodiscover_RespondToRequest(this, &clientAddr);
         }
@@ -314,15 +314,15 @@ extern "C" void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);
 extern "C" void BSUDPSocket_Send(const void* socket, void* error, const char* data, int length, sockaddr_in address);
 
 // Short replies live inline; long ones come from the game heap.
-struct ReplyString
+struct std_basic_string_char
 {
     union
     {
         char buffer[16];
         char* ptr;
     };
-    unsigned __int64 length;
-    unsigned __int64 capacity;
+    unsigned __int64 _Mysize;
+    unsigned __int64 _Myres;
 };
 
 
@@ -343,7 +343,7 @@ private:
 void BSCompanionAutodiscover::RespondToRequest(const sockaddr_in& clientAddr) const
 {
     JsonValue jsonReply;
-    ReplyString reply;
+    std_basic_string_char reply;
     JsonValue busyValue;
     JsonValue machineValue;
     sockaddr_in remoteAddr;
@@ -368,18 +368,18 @@ void BSCompanionAutodiscover::RespondToRequest(const sockaddr_in& clientAddr) co
     Json_StyledWriter_dtor(&writer);
 
     remoteAddr = clientAddr;
-    char* data = reply.capacity >= 16 ? reply.ptr : reply.buffer;
-    BSUDPSocket_Send(&Socket, &error, data, static_cast<int>(reply.length), remoteAddr);
+    char* data = reply._Myres >= 16 ? reply.ptr : reply.buffer;
+    BSUDPSocket_Send(&Socket, &error, data, static_cast<int>(reply._Mysize), remoteAddr);
 
-    if (reply.capacity >= 16)
+    if (reply._Myres >= 16)
     {
         char* block = reply.ptr;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, false);
     }
-    reply.capacity = 15;
-    reply.length = 0;
+    reply._Myres = 15;
+    reply._Mysize = 0;
     reply.buffer[0] = 0;
 
     Json_Value_dtor(&jsonReply);
@@ -405,7 +405,7 @@ private:
     void* m_vftable;            // 0x00
     char m_singleton[8];        // 0x08
     BSUDPSocket Socket;         // 0x10
-    char m_thread[0x60];        // 0x18
+    char Thread[0x60];        // 0x18
     bool bShouldRun;            // 0x78
     volatile bool bIsBusy;      // 0x79
 };

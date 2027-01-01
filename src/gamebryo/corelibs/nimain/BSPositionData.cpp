@@ -75,7 +75,7 @@ namespace ns_BSPositionData_SaveBinary {
 class NiStream {
 public:
     uint8_t unknown00[0x3a0];
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkOstr;
 };
 
 class NiExtraData {
@@ -86,9 +86,9 @@ public:
 
 class BSPositionData : public NiExtraData {
 public:
-    uint16_t* positions;        // 0x18
+    uint16_t* pData;        // 0x18
     uint8_t pad20[8];
-    uint32_t count;             // 0x28
+    uint32_t uiSize;             // 0x28
 
     void SaveBinary(NiStream& stream);
 };
@@ -96,12 +96,12 @@ public:
 void BSPositionData::SaveBinary(NiStream& arStream)
 {
     NiExtraData::SaveBinary(arStream);
-    arStream.output->Write(&count, sizeof(count));
-    uint32_t n = count;
+    arStream.m_pkOstr->Write(&uiSize, sizeof(uiSize));
+    uint32_t n = uiSize;
     if (n)
     {
         uint32_t bytes = n * sizeof(uint16_t);
-        arStream.output->Write(positions, bytes);
+        arStream.m_pkOstr->Write(pData, bytes);
     }
 }
 }   // namespace ns_BSPositionData_SaveBinary
@@ -356,16 +356,16 @@ struct HalfPoint {
   unsigned short x, y, z;
 };
 struct VertexDescInfo {
-  unsigned stride, position, normal, skin;
+  unsigned VertexSize, PositionOffset, NormalOffset, SkinDataOffset;
 };
 struct SkinVertex {
   unsigned short weights[4];
   unsigned char indices[4];
 };
 struct BSPositionData : NiExtraData {
-  unsigned short *data;
-  SkinVertex *skin;
-  unsigned dataLength, skinLength, flags;
+  unsigned short *pData;
+  SkinVertex *pSkinningData;
+  unsigned uiSize, uiSkinningDataSize, uiUsers;
 };
 extern BSPositionData *BSPositionData_ctor_uint(void *, unsigned, unsigned);
 
@@ -385,15 +385,15 @@ BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *ap
         MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSPositionData), 0, false);
     result = storage ? BSPositionData_ctor_uint(storage, totalWords + 2, skinWords) : 0;
 
-    unsigned short *data = result->data;
-    const unsigned stride = arVertexDesc.stride;
+    unsigned short *data = result->pData;
+    const unsigned stride = arVertexDesc.VertexSize;
     for (unsigned i = 0; i < aNumVertex; ++i) {
-      const unsigned char *source = apVertexData + i * stride + arVertexDesc.position;
+      const unsigned char *source = apVertexData + i * stride + arVertexDesc.PositionOffset;
       memcpy(data + 3u * i, source, sizeof(HalfPoint));
     }
     for (unsigned i = 0; i < aNumVertex; ++i) {
       unsigned short *dest = data + aNumVertex * 3u + 3u * i;
-      const unsigned char *normal = apVertexData + i * stride + arVertexDesc.normal;
+      const unsigned char *normal = apVertexData + i * stride + arVertexDesc.NormalOffset;
       dest[0] = FloatToHalf(
           normal[0] * (2.0f / 255.0f) - 1.0f);
       dest[1] = FloatToHalf(
@@ -403,8 +403,8 @@ BSPositionData *BSPositionData_CreateFromVertexIndexData(const unsigned char *ap
     }
     memcpy(data + vertexWords, apIndexData, sizeof(*apIndexData) * aNumIndices);
     if (aHasSkinData) {
-      const unsigned char *skin = apVertexData + arVertexDesc.skin;
-      SkinVertex *output = result->skin;
+      const unsigned char *skin = apVertexData + arVertexDesc.SkinDataOffset;
+      SkinVertex *output = result->pSkinningData;
       for (unsigned i = 0; i < aNumVertex; ++i) {
         const unsigned char *source = skin + i * stride;
         memcpy(output + i, source, sizeof(*output));
@@ -421,8 +421,8 @@ namespace ns_NiStreamLoadBinary_unsigned_short_uint {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -442,32 +442,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Reads count values from the object file's input stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamLoadBinary<uint16_t>(NiStream& kStream, uint16_t* pValue, uint32_t uiNumEls)
 {
-    NiBinaryStreamLoad(*kStream.input, pValue, uiNumEls);
+    NiBinaryStreamLoad(*kStream.m_pkIstr, pValue, uiNumEls);
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_short_uint
 
@@ -477,8 +477,8 @@ namespace ns_NiStreamSaveBinary_unsigned_short_uint {
 class NiStream {
 public:
     uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
@@ -498,32 +498,32 @@ void NiBinaryStreamLoad(NiBinaryStream& stream, T* values, uint32_t count)
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamSave(*stream.output, values, count);
+    NiBinaryStreamSave(*stream.m_pkOstr, values, count);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T* values, uint32_t count)
 {
-    NiBinaryStreamLoad(*stream.input, values, count);
+    NiBinaryStreamLoad(*stream.m_pkIstr, values, count);
 }
 
 template <class T>
 void NiStreamSaveBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamSave(*stream.output, &value, 1);
+    NiBinaryStreamSave(*stream.m_pkOstr, &value, 1);
 }
 
 template <class T>
 void NiStreamLoadBinary(NiStream& stream, T& value)
 {
-    NiBinaryStreamLoad(*stream.input, &value, 1);
+    NiBinaryStreamLoad(*stream.m_pkIstr, &value, 1);
 }
 
 // Writes count values to the object file's output stream.  src: modding community (Buffout 4 PDB)
 template <>
 void NiStreamSaveBinary<uint16_t>(NiStream& arStream, uint16_t* apValue, uint32_t auiNumEls)
 {
-    NiBinaryStreamSave(*arStream.output, apValue, auiNumEls);
+    NiBinaryStreamSave(*arStream.m_pkOstr, apValue, auiNumEls);
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_short_uint
 

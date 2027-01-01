@@ -54,16 +54,16 @@ struct hkbGetWorldFromModelModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
+    __m128 m_translationOut; // +0x60
+    __m128 m_rotationOut; // +0x70
 };
 
 struct Object2
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
 };
 
 
@@ -77,10 +77,10 @@ void* hkbGetWorldFromModelModifier_ctor(hkbGetWorldFromModelModifier* apArg1, Ob
 {
     hkbNode_ctor(apArg1, that);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = that->m50;
+    apArg1->m_enable = that->m_enable;
     apArg1->m0 = hkbGetWorldFromModelModifier_vftable;
-    apArg1->m60 = g_vectorfConstants_2_m128_f32_0;
-    apArg1->m70 = g_vectorfConstants_32_m128_f32_0;
+    apArg1->m_translationOut = g_vectorfConstants_2_m128_f32_0;
+    apArg1->m_rotationOut = g_vectorfConstants_32_m128_f32_0;
     return apArg1;
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_ctor_2
@@ -126,7 +126,7 @@ struct Tracks
 class hkbGeneratorOutput
 {
 public:
-    Tracks* m_pPose; // 0x00
+    Tracks* m_tracks; // 0x00
 };
 
 class hkbGetWorldFromModelModifier
@@ -136,17 +136,17 @@ public:
 
 private:
     unsigned char unknown_08[0x58]; // 0x00: state after the vfptr
-    PoseBlock m_world;              // 0x60
-    PoseBlock m_model;              // 0x70
+    PoseBlock m_translationOut;              // 0x60
+    PoseBlock m_rotationOut;              // 0x70
 };
 
 // Takes the world and model blocks the pose points at.
 void hkbGetWorldFromModelModifier::modify(const hkbContext& context, hkbGeneratorOutput& inOut)
 {
-    _mm_store_ps(m_world.m_values,
-                 _mm_load_ps(reinterpret_cast<float const*>(reinterpret_cast<char const*>(inOut.m_pPose) + inOut.m_pPose->m_blockOffset)));
-    _mm_store_ps(m_model.m_values,
-                 _mm_load_ps(reinterpret_cast<float const*>(reinterpret_cast<char const*>(inOut.m_pPose) + inOut.m_pPose->m_blockOffset + 0x10)));
+    _mm_store_ps(m_translationOut.m_values,
+                 _mm_load_ps(reinterpret_cast<float const*>(reinterpret_cast<char const*>(inOut.m_tracks) + inOut.m_tracks->m_blockOffset)));
+    _mm_store_ps(m_rotationOut.m_values,
+                 _mm_load_ps(reinterpret_cast<float const*>(reinterpret_cast<char const*>(inOut.m_tracks) + inOut.m_tracks->m_blockOffset + 0x10)));
 }
 }   // namespace ns_hkbGetWorldFromModelModifier_modify
 

@@ -201,17 +201,17 @@ struct NiBound {
 
     void SetDefault()
     {
-        center.Set(NiPoint3_ZERO);
+        m_kCenter.Set(NiPoint3_ZERO);
         radius = 0.0f;
     }
 
     void Set(const NiPoint3& newCenter, float newRadius)
     {
-        center = newCenter;
+        m_kCenter = newCenter;
         radius = newRadius;
     }
 
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float radius;
 };
 
@@ -275,8 +275,8 @@ public:
     virtual const NiRTTI* GetRTTI() const;
 
 private:
-    NiBound alphaSortBound;
-    bool staticBound;
+    NiBound StaticBound;
+    bool bHasStaticBound;
 };
 
 // src: RTTI and initialization of the ordered node's sorting bound
@@ -284,12 +284,12 @@ BSOrderedNode::BSOrderedNode(uint16_t apNode, const NiBound* apStaticBound)
     : NiNode(apNode, true)
 {
     if (apStaticBound) {
-        alphaSortBound.Set(apStaticBound->center, apStaticBound->radius);
+        StaticBound.Set(apStaticBound->m_kCenter, apStaticBound->radius);
     } else {
-        alphaSortBound.SetDefault();
+        StaticBound.SetDefault();
     }
 
-    staticBound = apStaticBound != 0;
-    SetFixedBound(flags, staticBound && 0.0f != alphaSortBound.radius);
+    bHasStaticBound = apStaticBound != 0;
+    SetFixedBound(flags, bHasStaticBound && 0.0f != StaticBound.radius);
 }
 }   // namespace ns_BSOrderedNode_ctor_NiNode

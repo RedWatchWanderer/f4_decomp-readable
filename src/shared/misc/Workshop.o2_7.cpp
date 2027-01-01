@@ -45,8 +45,8 @@ struct ReferencePointer
 
 struct VisitContext
 {
-    Item* item;
-    uint32_t* result;
+    Item* apForm;
+    uint32_t* count;
 };
 
 extern uint32_t Workshop_hCurrentWorkshop;

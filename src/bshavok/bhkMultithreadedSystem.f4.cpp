@@ -18,11 +18,11 @@ public:
 
 	uint64_t pad00;                              // 0x00
 	SettingT<INISettingCollection> iNumThreads;  // 0x08
-	uint32_t field20;                            // 0x20
-	uint64_t field28;                            // 0x28
-	uint64_t field30;                            // 0x30
-	void* event;                                 // 0x38
-	uint64_t field40;                            // 0x40
+	uint32_t uiMTResourceOwner;                            // 0x20
+	uint64_t pJobQueue;                            // 0x28
+	uint64_t pJobThreadPool;                            // 0x30
+	void* JobsComplete;                                 // 0x38
+	uint64_t pJobList;                            // 0x40
 };
 
 extern ThreadPool* BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem;
@@ -31,11 +31,11 @@ ThreadPool* ThreadPool::bhkMultithreadedSystem_ctor()
 {
 	BSTSingletonSDMBase_pinstanceS_bhkMultithreadedSystem = this;
 	iNumThreads.SettingT<INISettingCollection>::SettingT("iNumThreads:HAVOK", 7);
-	field20 = 0;
-	field28 = 0;
-	field30 = 0;
-	event = CreateEventA(0, 0, 0, 0);
-	field40 = 0;
+	uiMTResourceOwner = 0;
+	pJobQueue = 0;
+	pJobThreadPool = 0;
+	JobsComplete = CreateEventA(0, 0, 0, 0);
+	pJobList = 0;
 	return this;
 }
 
@@ -56,7 +56,7 @@ public:
     MemoryManager::Instance().Deallocate(apMem, false);
   }
   ~JobList();
-  void *impl;
+  void *pJob;
 };
 }
 

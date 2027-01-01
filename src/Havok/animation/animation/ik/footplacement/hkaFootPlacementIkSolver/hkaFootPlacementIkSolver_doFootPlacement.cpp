@@ -80,7 +80,7 @@ public:
 		hkVector4f m_hingeAxisLS;
 		float m_cosineMaxHingeAngle;
 		float m_cosineMinHingeAngle;
-		float m_maxKneeAngleDifference;
+		float m_maxHingeAngleDifference;
 		float m_firstJointIkGain;
 		float m_secondJointIkGain;
 		float m_endJointIkGain;
@@ -100,7 +100,7 @@ public:
 			m_hingeAxisLS(hkVector4f::getZero()),
 			m_cosineMaxHingeAngle(-1),
 			m_cosineMinHingeAngle(1),
-			m_maxKneeAngleDifference(0.0f),
+			m_maxHingeAngleDifference(0.0f),
 			m_firstJointIkGain(1),
 			m_secondJointIkGain(1),
 			m_endJointIkGain(1),
@@ -402,7 +402,7 @@ void hkaFootPlacementIkSolver::doFootPlacement(const Input& input, Output& outpu
 		ikSetup.m_endTargetMS = footTargetPosMS;
 		ikSetup.m_cosineMinHingeAngle = m_setup.m_cosineMinKneeAngle;
 		ikSetup.m_cosineMaxHingeAngle = m_setup.m_cosineMaxKneeAngle;
-		ikSetup.m_maxKneeAngleDifference = input.m_maxKneeAngleDifference;
+		ikSetup.m_maxHingeAngleDifference = input.m_maxKneeAngleDifference;
 		ikSetup.m_firstJointIkGain = m_currentWeight;
 		ikSetup.m_secondJointIkGain = m_currentWeight;
 		ikSetup.m_endJointIkGain = m_currentWeight;

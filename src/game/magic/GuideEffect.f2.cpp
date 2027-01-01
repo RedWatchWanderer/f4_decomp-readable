@@ -18,8 +18,8 @@ namespace ns_GuideEffect_lambda_536608b6_operator_call {
 template<unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {};
 template<class T, class Base> class BSPointerHandle {
 public:
-    unsigned id;
-    BSPointerHandle() : id(0) {}
+    unsigned iBits;
+    BSPointerHandle() : iBits(0) {}
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > TrackingHandle;
 class TESQuestTarget {
@@ -37,18 +37,18 @@ struct PathChoice {
     float length;
 };
 struct ShortestPathVisitor {
-    PathChoice& best;
-    void* const& origin;
-    void* const& destination;
+    PathChoice& __this;
+    void* const& arQuest;
+    void* const& ptarget;
     unsigned GuideEffect_lambda_536608b6_operator_call(TeleportPath& path);
 };
 unsigned ShortestPathVisitor::GuideEffect_lambda_536608b6_operator_call(TeleportPath& apData) {
     float fdistance = apData.ComputeLength();
-    if (fdistance < best.length) {
-        best.origin = origin;
-        best.destination = destination;
-        best.tracking = apData.GetTrackingRef();
-        best.length = fdistance;
+    if (fdistance < __this.length) {
+        __this.origin = arQuest;
+        __this.destination = ptarget;
+        __this.tracking = apData.GetTrackingRef();
+        __this.length = fdistance;
     }
     return BSContainer::Continue;
 }
@@ -66,20 +66,20 @@ enum ForEachResult {
 struct REF_DATA;
 
 struct Handle {
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 struct FindNearestObjectiveFunctor {
-    void* pField00;
-    void* pField08;
-    Handle kHandle;
-    float fBestLength;
+    void* pClosestQuest;
+    void* pClosestQuestTarget;
+    Handle hClosestTrackingRef;
+    float fClosestDistance;
 };
 
 struct TargetFunctor {
-    FindNearestObjectiveFunctor* pBest;
-    void** ppField08;
-    void** ppField10;
+    FindNearestObjectiveFunctor* __this;
+    void** arQuest;
+    void** ptarget;
 };
 
 float TeleportPath_ComputeLength(REF_DATA* apRefData);
@@ -102,12 +102,12 @@ BSContainer::ForEachResult BSTArray_ForEach_lambda_536608b6(const RefDataArray* 
     for (; pIt != pEnd; ++pIt) {
         REF_DATA* pRefData = *pIt;
         float fLength = TeleportPath_ComputeLength(pRefData);
-        if (fLength < functor.pBest->fBestLength) {
-            functor.pBest->pField00 = *functor.ppField08;
-            functor.pBest->pField08 = *functor.ppField10;
+        if (fLength < functor.__this->fClosestDistance) {
+            functor.__this->pClosestQuest = *functor.arQuest;
+            functor.__this->pClosestQuestTarget = *functor.ptarget;
             Handle kTemp;
-            functor.pBest->kHandle = *TESQuestTarget_REF_DATA_GetTrackingRef(pRefData, &kTemp);
-            functor.pBest->fBestLength = fLength;
+            functor.__this->hClosestTrackingRef = *TESQuestTarget_REF_DATA_GetTrackingRef(pRefData, &kTemp);
+            functor.__this->fClosestDistance = fLength;
         }
     }
     return BSContainer::kContinue;
@@ -167,7 +167,7 @@ public:
     struct REF_DATA
     {
         BSPointerHandle<TESObjectREFR> GetTrackingRef() const;
-        TeleportPath path;
+        TeleportPath _TeleportPath;
     };
 
     uint8_t uiUnknown00; // meaning unknown
@@ -202,7 +202,7 @@ BSContainer::ForEachResult FindNearestObjectiveFunctor::operator()(TESQuest* con
         {
             for (TESQuestTarget::REF_DATA* ref : target->references)
             {
-                float length = ref->path.ComputeLength();
+                float length = ref->_TeleportPath.ComputeLength();
                 if (length < nearestLength)
                 {
                     pQuest = arQuest;
@@ -262,8 +262,8 @@ class TESWorldSpace;
 class TESObjectREFR {
   public:
     char referenceData[0xb8];
-    TESObjectCELL *parentCell;
-    char angles[0x10];
+    TESObjectCELL *pParentCell;
+    char data_Angle[0x10];
     NiPoint3 location;
 };
 class Actor : public TESObjectREFR {};
@@ -325,7 +325,7 @@ class BGSHazard;
 class EffectSetting {
   public:
     char effectData[0x78];
-    BGSHazard *pHazard;
+    BGSHazard *data_pAssociatedForm;
 };
 class ActiveEffect {
   public:
@@ -346,22 +346,22 @@ struct SpawnData {
 };
 struct Hazard {
     char data[0x28];
-    long count;
+    long m_uiRefCount;
 };
 extern Hazard *Hazard_Spawn(const SpawnData &) throw();
-struct HazardHandle {
-    unsigned value;
-    HazardHandle(unsigned id) : value(id) {}
-    HazardHandle(const HazardHandle &h) : value(h.value) {}
+struct BSPointerHandle_Hazard {
+    unsigned iBits;
+    BSPointerHandle_Hazard(unsigned id) : iBits(id) {}
+    BSPointerHandle_Hazard(const BSPointerHandle_Hazard &h) : iBits(h.iBits) {}
 };
-extern HazardHandle BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(Hazard *) throw();
+extern BSPointerHandle_Hazard BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(Hazard *) throw();
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-inline HazardHandle GetHandle(Hazard *spawned) {
-    if (!(spawned->count & 0x3ff))
-        return HazardHandle(BSUntypedPointerHandle_21_5_hNull);
+inline BSPointerHandle_Hazard GetHandle(Hazard *spawned) {
+    if (!(spawned->m_uiRefCount & 0x3ff))
+        return BSPointerHandle_Hazard(BSUntypedPointerHandle_21_5_hNull);
     return BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(spawned);
 }
-extern unsigned BSTArray_Add_GuideEffect(void *, const HazardHandle &) throw();
+extern unsigned BSTArray_Add_GuideEffect(void *, const BSPointerHandle_Hazard &) throw();
 extern unsigned iMagicGuideWaypoints_uValue_str;
 extern float fMagicGuideSpacing_uValue_str;
 class GuideEffect : public ActiveEffect {
@@ -373,12 +373,12 @@ class GuideEffect : public ActiveEffect {
 // src: PC_PDB_2019 0x140c5e910
 bool GuideEffect::CreateGuide(TESObjectREFR *apTarget) {
     bool success = false;
-    BGSHazard *hazard = QEffectSetting()->pHazard;
+    BGSHazard *hazard = QEffectSetting()->data_pAssociatedForm;
     if (hazard && apTarget) {
         BSTSmartPointer<PathingRequest> request(new PathingRequest);
         {
             BSTSmartPointer<BSPathingRequest> argument(request);
-            TESObjectCELL *cell = apTarget->parentCell;
+            TESObjectCELL *cell = apTarget->pParentCell;
             Actor *player = pPlayer_2;
             Actor_BuildRequest_TESObjectCELL(player, argument, apTarget->location, cell, TESObjectREFR_GetWorldSpace(apTarget),
                           -1.0f, 0, false);
@@ -402,7 +402,7 @@ bool GuideEffect::CreateGuide(TESObjectREFR *apTarget) {
                 SpawnData spawnData;
                 previous = location;
                 spawnData.pHazard = hazard;
-                spawnData.pCell = pPlayer_2->parentCell;
+                spawnData.pCell = pPlayer_2->pParentCell;
                 spawnData.Location = location;
                 spawnData.ForwardVector = tangent;
                 spawnData.bMustSpawn = true;

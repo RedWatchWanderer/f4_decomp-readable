@@ -299,8 +299,8 @@ public:
 };
 class BSTriShape : public BSGeometry {
 public:
-  unsigned numTriangles;
-  unsigned short numVertices;
+  unsigned TriangleCount;
+  unsigned short VertexCount;
 };
 class BSDynamicTriShape : public BSTriShape {
 public:
@@ -378,7 +378,7 @@ void ApplySkinningToGeometry(BSTriShape *apTriShape, XMVECTOR *apVerticesOut,
         XMMatrixTranslationFromVector(_mm_sub_ps(_mm_setzero_ps(), xmposadj));
     boneTransforms[i] = XMMatrixMultiplyTranspose(kbonetransf, offset);
   }
-  unsigned numVertices = apTriShape->numVertices;
+  unsigned numVertices = apTriShape->VertexCount;
   for (unsigned v = 0; v < numVertices; ++v) {
     // The vertex buffers are walked by the byte strides from the vertex descriptor.
     unsigned positionOffset = v * positionStride;

@@ -3,7 +3,7 @@
 
 struct Entry
 {
-    uint32_t unknown000;
+    uint32_t iParentIndex;
     uint64_t unknown004;
 };
 
@@ -11,13 +11,13 @@ struct Entry
 
 struct Object
 {
-    Entry* entries;
+    Entry* pBuffer;
 };
 
 void BSTArray_ConstructDefaultItems_BSProceduralGeometry(Object* object, uint32_t aiStartIndex, uint32_t aiCount)
 {
     uint64_t elementIndex = aiStartIndex;
-    Entry* ploc = object->entries + elementIndex;
+    Entry* ploc = object->pBuffer + elementIndex;
     if (aiCount != 0)
     {
         uint64_t remaining = aiCount;
@@ -26,7 +26,7 @@ void BSTArray_ConstructDefaultItems_BSProceduralGeometry(Object* object, uint32_
         {
             if (ploc != nullptr)
             {
-                ploc->unknown000 = 0xffffffff;
+                ploc->iParentIndex = 0xffffffff;
                 ploc->unknown004 = zero;
             }
             ++ploc;

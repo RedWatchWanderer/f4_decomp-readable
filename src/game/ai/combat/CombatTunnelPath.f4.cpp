@@ -77,13 +77,13 @@ class BSPathingSolution {
 public:
     void DecRefCount()
     {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             BSPathingSolution_dtor(this);
             MemoryManager::Instance().Deallocate(this, false);
         }
     }
     static void BSPathingSolution_dtor(BSPathingSolution* self);
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class P> class BSTSmartPointer {
@@ -397,8 +397,8 @@ class AITimer {
 public:
     AITimer() {}
     float fStartTime;  // inferred
-    float fDuration;   // inferred
-    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fDuration; }
+    float fTargetTime;   // inferred
+    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 };
 
 class CombatBlackboard {
@@ -763,8 +763,8 @@ private:
 
 class CombatPtr {
 public:
-    void* pObject;  // inferred
-    uint32_t uiUnknown08;  // meaning unknown
+    void* pPointer;  // inferred
+    uint32_t uiOffset;  // meaning unknown
 };
 
 class CombatTunnelPathController;
@@ -1105,14 +1105,14 @@ struct BGSLoadGameBuffer
 
 struct PathingSolutionRef
 {
-    void* object;
+    void* pPtr;
 };
 
 struct CombatObject
 {
     virtual void unk00() = 0;
     virtual void DeleteThis() = 0;
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct NiRefObject
@@ -1129,7 +1129,7 @@ struct EventSource
     void CombatEventSource_Register(uint32_t event, const CombatDelegate* delegate);
 };
 
-struct LocalActor
+struct Actor
 {
     uint8_t unk00[0x20];
     NiRefObject pathRef;
@@ -1161,25 +1161,25 @@ struct PathingStreamLoadGame
     }
 };
 
-struct CombatFlagsObj
+struct CombatFlagsT_int
 {
-    uint32_t flags;
+    uint32_t Flags;
 };
 
-__declspec(noalias) void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* handle, LocalActor** actor);
+__declspec(noalias) void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* handle, Actor** actor);
 
-struct ActorPtr
+struct CombatHandlePtr_Actor
 {
-    LocalActor* p;
-    LocalActor* cached;
+    Actor* spObject;
+    Actor* pObject;
 
-    ActorPtr(uint32_t handle)
+    CombatHandlePtr_Actor(uint32_t handle)
     {
-        p = 0;
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &p);
+        spObject = 0;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &spObject);
     }
 
-    ~ActorPtr() throw() {}
+    ~CombatHandlePtr_Actor() throw() {}
 };
 
 struct CombatTunnelPathController
@@ -1191,9 +1191,9 @@ struct CombatTunnelPathController
     uint32_t unk1c;
     PathingSolutionRef spPath;
     CombatObject* spTargetSelector;
-    uint64_t tunnelTimer;
-    uint64_t updateTimer;
-    CombatFlagsObj Flags;
+    uint64_t TunnelTimer;
+    uint64_t UpdateTimer;
+    CombatFlagsT_int Flags;
 };
 
 extern uint32_t CombatEventT_CombatPathTeleportEvent_uiEventID;
@@ -1202,7 +1202,7 @@ extern uint32_t CombatEventT_CombatPathStartedEvent_uiEventID;
 void CombatPathController_LoadGame(CombatTunnelPathController* controller, BGSLoadGameBuffer* buffer);
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* buffer, uint32_t* handle);
 void AITimer_LoadGame(uint64_t* timer, BGSLoadGameBuffer* buffer);
-void CombatFlagsT_int_LoadGame(CombatFlagsObj* flags, BGSLoadGameBuffer* buffer);
+void CombatFlagsT_int_LoadGame(CombatFlagsT_int* flags, BGSLoadGameBuffer* buffer);
 void PathingStreamLoadGame_ctor(PathingStreamLoadGame* stream, BGSLoadGameBuffer* buffer);
 void PathingStreamLoadGame_dtor(PathingStreamLoadGame* stream);
 CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* buffer);
@@ -1217,13 +1217,13 @@ void CombatTunnelPathController::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
     CombatPathController_LoadGame(this, stream);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, &hActor);
-    AITimer_LoadGame(&tunnelTimer, stream);
-    AITimer_LoadGame(&updateTimer, stream);
+    AITimer_LoadGame(&TunnelTimer, stream);
+    AITimer_LoadGame(&UpdateTimer, stream);
 
     if (stream->GetVersion() >= 0x1a)
         CombatFlagsT_int_LoadGame(&Flags, stream);
     else
-        Flags.flags |= 1;
+        Flags.Flags |= 1;
 
     PathingStreamLoadGame pathStream;
     PathingStreamLoadGame_ctor(&pathStream, stream);
@@ -1234,33 +1234,33 @@ void CombatTunnelPathController::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     if (previous != loaded)
     {
         if (loaded)
-            _InterlockedIncrement(&loaded->refCount);
+            _InterlockedIncrement(&loaded->m_uiRefCount);
         spTargetSelector = loaded;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0)
+        if (previous && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
             previous->DeleteThis();
     }
 
-    ActorPtr spactor(hActor);
+    CombatHandlePtr_Actor spactor(hActor);
 
-    if (Flags.flags & 1)
+    if (Flags.Flags & 1)
     {
-        if (spactor.p && spactor.p->pCombatController)
+        if (spactor.spObject && spactor.spObject->pCombatController)
         {
             CombatDelegate first;
             CombatPtr_ctor(&first, this);
             first.pFunction = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatPathTeleportEvent;
-            spactor.p->pCombatController->CombatEventSource_Register(CombatEventT_CombatPathTeleportEvent_uiEventID, &first);
+            spactor.spObject->pCombatController->CombatEventSource_Register(CombatEventT_CombatPathTeleportEvent_uiEventID, &first);
 
             CombatDelegate second;
             CombatPtr_ctor(&second, this);
             second.pFunction = &CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTunnelPathController;
-            spactor.p->pCombatController->CombatEventSource_Register(CombatEventT_CombatPathStartedEvent_uiEventID, &second);
+            spactor.spObject->pCombatController->CombatEventSource_Register(CombatEventT_CombatPathStartedEvent_uiEventID, &second);
         }
     }
 
-    if (spactor.p)
+    if (spactor.spObject)
     {
-        NiRefObject* obj = &spactor.p->pathRef;
+        NiRefObject* obj = &spactor.spObject->pathRef;
         if ((_InterlockedDecrement(&obj->m_uiRefCount) & 0x3ff) == 0)
             obj->DeleteThis();
     }
@@ -1368,12 +1368,12 @@ class CombatHandlePtr
 public:
     explicit CombatHandlePtr(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > aHandle)
     {
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aHandle, spUnknown00);
-        pUnknown08 = spUnknown00.m_pObject;
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aHandle, spObject);
+        pObject = spObject.m_pObject;
     }
 
-    NiPointer<T> spUnknown00;  // meaning unknown
-    T* pUnknown08;  // meaning unknown
+    NiPointer<T> spObject;  // meaning unknown
+    T* pObject;  // meaning unknown
 };
 
 class MovementMessage;
@@ -1564,7 +1564,7 @@ void CombatTunnelPathController::EnterTunnel(Actor* apActor, CombatPath* apPath)
         apPath->UnknownVirtual88()->Flags.Flags |= 0xc0000000;
 
         CombatHandlePtr<Actor> sptarget(apActor->hCurrentCombatTarget);
-        Actor* pTarget = sptarget.pUnknown08;
+        Actor* pTarget = sptarget.pObject;
         if (pTarget && apActor->pCombatController)
         {
             Actor_ForceDetect(apActor, pTarget, false, fTime);

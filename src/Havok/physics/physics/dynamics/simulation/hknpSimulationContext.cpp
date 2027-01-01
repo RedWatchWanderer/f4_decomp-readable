@@ -38,10 +38,10 @@ int hknpSimulationContext::getCurrentThreadNumber()
 // @f4 0x141774f50  Havok/physics/physics/dynamics/simulation/hknpSimulationContext.cpp:30
 struct Entry
 {
-    uint64_t m0;
+    uint64_t m_startBlock;
     uint32_t m8;
-    uint32_t mc;
-    uint64_t m10;
+    uint32_t m_numElements;
+    uint64_t m_next;
     uint64_t m18;
 };
 
@@ -72,8 +72,8 @@ struct CommandGrid
             Entry* elem = p + i;
             if (elem != 0)
             {
-                elem->mc = 0;
-                elem->m10 = 0;
+                elem->m_numElements = 0;
+                elem->m_next = 0;
             }
         }
         m_size = newSize;
@@ -84,9 +84,9 @@ struct CommandGrid
         for (int i = 0; i < m_size; ++i)
         {
             Entry* e = &m_data[i];
-            e->m0 = 0;
-            e->mc = 0;
-            e->m10 = 0;
+            e->m_startBlock = 0;
+            e->m_numElements = 0;
+            e->m_next = 0;
         }
     }
 };
@@ -94,7 +94,7 @@ struct CommandGrid
 struct SpaceSplitter
 {
     uint8_t pad0[0x20];
-    int m20;
+    int m_numLinks;
 };
 
 struct World
@@ -140,7 +140,7 @@ void SimulationContext::hknpSimulationContext_init(World* world, const StepInput
     m_numSpuThreads = stepInfo.m_numSpuThreads;
     m_taskGraph = 0;
 
-    int numCells = world->m_spaceSplitter->m20;
+    int numCells = world->m_spaceSplitter->m_numLinks;
     int totalThreads = numSpu + numCpu;
     m_commandGrid.setSize(numCells);
     m_commandGrid.clearCells();
@@ -183,22 +183,22 @@ namespace hkBlockStreamBase {
 class hknpSimulationThreadContext {
 public:
     uint8_t unk00[0x270];
-    hkThreadLocalBlockStreamAllocator* m_alloc1; // +0x270 (+0x280 in simCtx)
-    hkThreadLocalBlockStreamAllocator* m_alloc2; // +0x278 (+0x288 in simCtx)
+    hkThreadLocalBlockStreamAllocator* m_tempAllocator; // +0x270 (+0x280 in simCtx)
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator; // +0x278 (+0x288 in simCtx)
     uint8_t unk280[0x160];
     void shutdownThreadContext(hkThreadLocalBlockStreamAllocator* a1, hkThreadLocalBlockStreamAllocator* a2);
 };
 
 class hknpSimulationContext {
 public:
-    uint64_t m_unk00;                                  // +0x00
-    int32_t m_num1;                                    // +0x08
-    int32_t m_num2;                                    // +0x0c
+    uint64_t m_taskGraph;                                  // +0x00
+    int32_t m_numCpuThreads;                                    // +0x08
+    int32_t m_numSpuThreads;                                    // +0x0c
     hknpSimulationThreadContext m_threadContexts[12];  // +0x10 (12 * 0x3e0 = 0x2e80 -> +0x2e90)
     uint8_t unk2E90[0x10];                             // +0x2e90
     hkBlockStreamBase::Stream m_stream;                // +0x2ea0
     uint8_t unk2EA1[0xff];                             // +0x2ea1
-    hkThreadLocalBlockStreamAllocator* m_unk2FA0;      // +0x2fa0
+    hkThreadLocalBlockStreamAllocator* m_deferredCommandStreamAllocator;      // +0x2fa0
 
     static int getCurrentThreadNumber();
     void clear();
@@ -207,20 +207,20 @@ public:
 void hknpSimulationContext::clear() {
     int cur = getCurrentThreadNumber();
     hknpSimulationThreadContext* curCtx = &m_threadContexts[cur];
-    for (int i = 0; i < m_num1 + m_num2; ++i) {
+    for (int i = 0; i < m_numCpuThreads + m_numSpuThreads; ++i) {
         if (i != cur) {
-            m_threadContexts[i].shutdownThreadContext(curCtx->m_alloc1, curCtx->m_alloc2);
+            m_threadContexts[i].shutdownThreadContext(curCtx->m_tempAllocator, curCtx->m_heapAllocator);
         }
     }
-    if (m_unk2FA0) {
-        m_stream.clear(m_unk2FA0);
-        delete m_unk2FA0;
-        m_unk2FA0 = 0;
+    if (m_deferredCommandStreamAllocator) {
+        m_stream.clear(m_deferredCommandStreamAllocator);
+        delete m_deferredCommandStreamAllocator;
+        m_deferredCommandStreamAllocator = 0;
     }
-    curCtx->shutdownThreadContext(curCtx->m_alloc1, curCtx->m_alloc2);
-    m_num1 = 0;
-    m_num2 = 0;
-    m_unk00 = 0;
+    curCtx->shutdownThreadContext(curCtx->m_tempAllocator, curCtx->m_heapAllocator);
+    m_numCpuThreads = 0;
+    m_numSpuThreads = 0;
+    m_taskGraph = 0;
 }
 }   // namespace ns_hknpSimulationContext_clear
 
@@ -426,9 +426,9 @@ public:
         void setToRange(const Range* range);
 
         const Block* m_currentBlock;
-        const unsigned char* m_currentPtr;
-        int m_numElementsRemaining;
-        int m_numElementsInBlock;
+        const unsigned char* m_currentByteLocation;
+        int m_numElementsToReadInOtherBlocks;
+        int m_numElementsToReadInThisBlock;
 
     protected:
         const void* advanceToNewBlock();
@@ -436,9 +436,9 @@ public:
     public:
         const void* advanceAndAccessNext(int bytes)
         {
-            if (--m_numElementsInBlock > 0) {
-                const unsigned char* next = bytes + m_currentPtr;
-                m_currentPtr = next;
+            if (--m_numElementsToReadInThisBlock > 0) {
+                const unsigned char* next = bytes + m_currentByteLocation;
+                m_currentByteLocation = next;
                 return next;
             }
             return advanceToNewBlock();
@@ -492,8 +492,8 @@ class hkThreadLocalBlockStreamAllocator
 public:
     hkThreadLocalBlockStreamAllocator(hkBlockStreamAllocator* allocator)
     {
-        m_allocator = allocator;
-        m_numCachedBlocks = 0;
+        m_blockStreamAllocator = allocator;
+        m_numFreeBlocks = 0;
         m_threadId = -1;
     }
 
@@ -507,13 +507,13 @@ public:
         hkMemoryRouter::getInstance().heap().blockFree(memory, static_cast<int>(bytes));
     }
 
-    hkBlockStreamAllocator* getAllocator() const { return m_allocator; }
+    hkBlockStreamAllocator* getAllocator() const { return m_blockStreamAllocator; }
 
 private:
     int m_threadId;
-    hkBlockStreamAllocator* m_allocator;
-    int m_numCachedBlocks;
-    hkBlockStreamBase::Block* m_cachedBlocks[8];
+    hkBlockStreamAllocator* m_blockStreamAllocator;
+    int m_numFreeBlocks;
+    hkBlockStreamBase::Block* m_freeBlocks[8];
 };
 
 // src: Reasoned names for the command header and its post-collision dispatch bit.
@@ -548,8 +548,8 @@ public:
                                      hkThreadLocalBlockStreamAllocator* tempAllocator);
 
     std::aligned_storage<0x270, 16>::type m_simulationState;
-    hkThreadLocalBlockStreamAllocator* m_blockStreamAllocator;
-    hkThreadLocalBlockStreamAllocator* m_tempBlockStreamAllocator;
+    hkThreadLocalBlockStreamAllocator* m_tempAllocator;
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator;
     std::aligned_storage<0x120, 16>::type m_commandStreamState;
     hkBlockStreamCommandWriter* m_commandWriter;
     std::aligned_storage<0x38, 8>::type m_threadState;
@@ -596,7 +596,7 @@ void hknpSimulationContext::dispatchPostCollideCommands(hkPrimaryCommandDispatch
     }
 
     if (!m_deferredCommandStreamAllocator) {
-        hkBlockStreamAllocator* allocator = threadContext->m_blockStreamAllocator->getAllocator();
+        hkBlockStreamAllocator* allocator = threadContext->m_tempAllocator->getAllocator();
         hkThreadLocalBlockStreamAllocator* deferredAllocator = new hkThreadLocalBlockStreamAllocator(allocator);
         m_deferredCommandStreamAllocator = deferredAllocator;
         m_deferredCommandStream.initBlockStream(deferredAllocator, false);
@@ -615,7 +615,7 @@ void hknpSimulationContext::dispatchPostCollideCommands(hkPrimaryCommandDispatch
         if (range->m_numElements != 0) {
             do {
                 reader.setToRange(range);
-                const hkCommand* command = reinterpret_cast<const hkCommand*>(reader.m_currentPtr);
+                const hkCommand* command = reinterpret_cast<const hkCommand*>(reader.m_currentByteLocation);
                 while (command) {
                     if (command->m_dispatchFlags & hkCommand::DISPATCH_POST_COLLIDE) {
                         hkPrimaryCommandDispatcher_exec(dispatcher, *command);
@@ -644,8 +644,8 @@ void hknpSimulationContext::dispatchPostCollideCommands(hkPrimaryCommandDispatch
     }
 
     for (; threadIndex < m_numSpuThreads + m_numCpuThreads; ++threadIndex) {
-        m_threadContexts[threadIndex].resetCommandStreamAndWriter(threadContext->m_blockStreamAllocator,
-                                                                 threadContext->m_tempBlockStreamAllocator);
+        m_threadContexts[threadIndex].resetCommandStreamAndWriter(threadContext->m_tempAllocator,
+                                                                 threadContext->m_heapAllocator);
     }
 }
 }   // namespace ns_hknpSimulationContext_dispatchPostCollideCommands

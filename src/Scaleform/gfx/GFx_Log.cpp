@@ -71,7 +71,7 @@ public:
 class MsgFormat {
 public:
     char pad00[0x09];
-    unsigned char DataSize; // +0x09
+    unsigned char FirstArgNum; // +0x09
     char pad0a[0x1d6];
     StackMemPool MemPool;   // +0x1e0
 
@@ -87,7 +87,7 @@ void MsgFormat::FormatD1(const float& v) {
     while (NextFormatter()) {
         Bind(new (MemPool) DoubleFormatter(*this, v), true);
     }
-    ++DataSize;
+    ++FirstArgNum;
 }
 
 }
@@ -209,7 +209,7 @@ struct LogState
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
-    void* m20; // +0x20
+    void* pLog; // +0x20
 };
 
 struct MemoryHeap
@@ -241,9 +241,9 @@ void* Scaleform_GFx_LogState_scalar_deleting_dtor(LogState* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_GFx_LogState_vftable_State;
     apArg1->m18 = Scaleform_GFx_LogState_vftable_LogBase;
-    if (apArg1->m20 != 0)
+    if (apArg1->pLog != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m20, apArg2);
+        Scaleform_RefCountImpl_Release(apArg1->pLog, apArg2);
     }
     apArg1->m18 = Scaleform_GFx_LogBase_Scaleform_GFx_LogState_vftable;
     apArg1->m0 = Scaleform_GFx_State_vftable;
@@ -265,7 +265,7 @@ namespace MsgFormat
     class Sink
     {
     public:
-        int Kind;
+        int Type;
         char* pBuffer;
         uint64_t BufferSize;
     };
@@ -291,7 +291,7 @@ namespace GFx {
 char* Format(char* buf, uint64_t bufSize, const Render::Cxform& cxform)
 {
     MsgFormat::Sink sink;
-    sink.Kind = 2;
+    sink.Type = 2;
     sink.pBuffer = buf;
     sink.BufferSize = bufSize;
     Scaleform::Format(sink, "    *         +\n| {0:4.4} {1:4.4}|\n| {2:4.4} {3:4.4}|\n| {4:4.4} {5:4.4}|\n| {6:4.4} {7:4.4}|\n", cxform.M[0][0], cxform.M[1][0], cxform.M[0][1], cxform.M[1][1],
@@ -341,7 +341,7 @@ LAB:
 // @f4 0x14212a020  Scaleform/gfx/GFx_Log.cpp:52
 namespace ns_Scaleform_GFx_StateBag_GetLogState {
 struct StateBag;
-struct Object2;
+struct Scaleform_Ptr_Scaleform_GFx_LogState;
 
 struct StateBag
 {
@@ -351,15 +351,15 @@ struct StateBag
     virtual void* GetStateAddRef(int);
 };
 
-struct Object2
+struct Scaleform_Ptr_Scaleform_GFx_LogState
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 
-void* Scaleform_GFx_StateBag_GetLogState(StateBag* apArg1, Object2* apArg2)
+void* Scaleform_GFx_StateBag_GetLogState(StateBag* apArg1, Scaleform_Ptr_Scaleform_GFx_LogState* apArg2)
 {
-    apArg2->m0 = apArg1->GetStateAddRef(2);
+    apArg2->pObject = apArg1->GetStateAddRef(2);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_StateBag_GetLogState

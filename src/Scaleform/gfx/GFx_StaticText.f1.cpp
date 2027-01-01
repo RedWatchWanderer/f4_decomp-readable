@@ -28,7 +28,7 @@ class Matrix2x4
 public:
     void EncloseTransform(Rect<T>* pResult, const Rect<T>& arRect) const;
 
-    T m_afEntry[8];   // +0x00
+    T M[8];   // +0x00
 };
 
 }
@@ -58,13 +58,13 @@ public:
     virtual Rect<float> GetBounds(const Matrix2x4<float>& transform) const;
 
     unsigned char m_pad[0x88];     // +0x08
-    TextFieldObject* m_pText;      // +0x90
+    TextFieldObject* pDef;      // +0x90
 };
 
 Rect<float> StaticTextCharacter::GetBounds(const Matrix2x4<float>& transform) const
 {
     Rect<float> kBounds;
-    Rect<float>& rObjectBounds = m_pText->GetObjectBounds(&kBounds, 0.0f);
+    Rect<float>& rObjectBounds = pDef->GetObjectBounds(&kBounds, 0.0f);
 
     Rect<float> kResult;
     transform.EncloseTransform(&kResult, rObjectBounds);
@@ -82,7 +82,7 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x90];
-    Object2* m90; // +0x90
+    Object2* pDef; // +0x90
 };
 
 struct Object2
@@ -104,7 +104,7 @@ void* Scaleform_GFx_StaticTextCharacter_GetRectBounds(Object* apArg1, void* apAr
 {
     // /GS: the game's function checks a stack cookie at [rsp + 0x30]: a local array sits below it
     unsigned char tmp[16];
-    void* result = apArg1->m90->GetRectBoundsLocal(tmp, 0.0f);
+    void* result = apArg1->pDef->GetRectBoundsLocal(tmp, 0.0f);
     Scaleform_Render_Matrix2x4_float_EncloseTransform(apArg3, apArg2, result);
     return apArg2;
 }

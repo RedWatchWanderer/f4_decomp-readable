@@ -127,9 +127,9 @@ struct SuspendedStack {
 // BSTLocklessQueue::ObjMultiProdCons<SuspendedStack,128,0>: the listing reads two ring indices (low bytes) at +0x1000 and +0x1100.
 struct SuspendedStackLocklessQueue {
   unsigned char pad_0000[0x1000];
-  volatile unsigned int uiReadIndex;     // 0x1000 (volatile: the listing loads both whole words and truncates afterwards)
+  volatile unsigned int Queued_uiQueueStart;     // 0x1000 (volatile: the listing loads both whole words and truncates afterwards)
   unsigned char pad_1004[0xfc];
-  volatile unsigned int uiWriteIndex;    // 0x1100
+  volatile unsigned int Queued_uiQueueEnd;    // 0x1100
 };
 
 // BSTCommonStaticMessageQueue<SuspendedStack,128>, 0x1d00 bytes; the lockless queue pointer is at +0x1c80.
@@ -140,8 +140,8 @@ public:
   unsigned char pad_1c88[0x78];
   unsigned int QSize() const {
     SuspendedStackLocklessQueue *pRing = pLLQueue;
-    const unsigned int uiWrite = pRing->uiWriteIndex;
-    const unsigned int uiRead = pRing->uiReadIndex;
+    const unsigned int uiWrite = pRing->Queued_uiQueueEnd;
+    const unsigned int uiRead = pRing->Queued_uiQueueStart;
     const int ucRead = static_cast<unsigned char>(uiRead);
     const int ucWrite = static_cast<unsigned char>(uiWrite);
     const unsigned int uiSize = ucWrite >= ucRead ? ucWrite - ucRead : ucWrite - ucRead + 256;

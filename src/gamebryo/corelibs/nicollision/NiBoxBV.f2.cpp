@@ -16,9 +16,9 @@
 namespace ns_NiBoxBV_BoxSphereTestIntersect {
 // A box with a center, three unit axes and the half extent along each axis.
 struct NiBox {
-    Vector3 center;   // 00
-    Vector3 axes[3];  // 0C
-    float extents[3]; // 30
+    Vector3 m_kCenter;   // 00
+    Vector3 m_akAxis[3];  // 0C
+    float m_afExtent[3]; // 30
 };
 
 struct BoxShape {
@@ -59,14 +59,14 @@ bool NiBoxBV_BoxSphereTestIntersect(float fTime, BoxShape* kBV0, const Vector3* 
     float centerX = kBV1->sphere.center.x;
     float centerY = kBV1->sphere.center.y;
     float centerZ = kBV1->sphere.center.z;
-    float dx = centerX - kBV0->box.center.x;
-    float dy = centerY - kBV0->box.center.y;
-    float dz = centerZ - kBV0->box.center.z;
+    float dx = centerX - kBV0->box.m_kCenter.x;
+    float dy = centerY - kBV0->box.m_kCenter.y;
+    float dz = centerZ - kBV0->box.m_kCenter.z;
     // Inside when the offset from the box center projects within the half extent on every axis.
     const NiBox* box = &kBV0->box;
-    if (fabsf(dx * box->axes[0].x + dy * box->axes[0].y + dz * box->axes[0].z) <= box->extents[0] &&
-        fabsf(dx * box->axes[1].x + dy * box->axes[1].y + dz * box->axes[1].z) <= box->extents[1] &&
-        fabsf(dx * box->axes[2].x + dy * box->axes[2].y + dz * box->axes[2].z) <= box->extents[2]) {
+    if (fabsf(dx * box->m_akAxis[0].x + dy * box->m_akAxis[0].y + dz * box->m_akAxis[0].z) <= box->m_afExtent[0] &&
+        fabsf(dx * box->m_akAxis[1].x + dy * box->m_akAxis[1].y + dz * box->m_akAxis[1].z) <= box->m_afExtent[1] &&
+        fabsf(dx * box->m_akAxis[2].x + dy * box->m_akAxis[2].y + dz * box->m_akAxis[2].z) <= box->m_afExtent[2]) {
         return true;
     }
 
@@ -4316,7 +4316,7 @@ extern const NiPoint3 NiPoint3_ZERO;
 extern float NiPoint3_Unitize(NiPoint3 *);
 struct NiBoxBV {
   void *dispatch;
-  NiPoint3 center, axis[3];
+  NiPoint3 m_kBox_m_kCenter, m_kBox_m_akAxis[3];
   NiPoint3 NiBoxBV_GetNormal(int xSide, int ySide, int zSide,
                          const NiPoint3 &direction) const;
 };
@@ -4325,30 +4325,30 @@ NiPoint3 NiBoxBV::NiBoxBV_GetNormal(int iSign0, int iSign1, int iSign2,
   NiPoint3 result(NiPoint3_ZERO);
   unsigned uiAxisCount = 0;
   bool bZeroVelocity = (kVelocity == NiPoint3_ZERO) != 0;
-  if (bZeroVelocity || fabsf(axis[0].Dot(kVelocity)) > FLT_EPSILON) {
+  if (bZeroVelocity || fabsf(m_kBox_m_akAxis[0].Dot(kVelocity)) > FLT_EPSILON) {
     if (iSign0 == 1) {
-      result += axis[0];
+      result += m_kBox_m_akAxis[0];
       ++uiAxisCount;
     } else if (iSign0 == -1) {
-      result -= axis[0];
+      result -= m_kBox_m_akAxis[0];
       ++uiAxisCount;
     }
   }
-  if (bZeroVelocity || fabsf(axis[1].Dot(kVelocity)) > FLT_EPSILON) {
+  if (bZeroVelocity || fabsf(m_kBox_m_akAxis[1].Dot(kVelocity)) > FLT_EPSILON) {
     if (iSign1 == 1) {
-      result += axis[1];
+      result += m_kBox_m_akAxis[1];
       ++uiAxisCount;
     } else if (iSign1 == -1) {
-      result -= axis[1];
+      result -= m_kBox_m_akAxis[1];
       ++uiAxisCount;
     }
   }
-  if (bZeroVelocity || fabsf(axis[2].Dot(kVelocity)) > FLT_EPSILON) {
+  if (bZeroVelocity || fabsf(m_kBox_m_akAxis[2].Dot(kVelocity)) > FLT_EPSILON) {
     if (iSign2 == 1) {
-      result += axis[2];
+      result += m_kBox_m_akAxis[2];
       ++uiAxisCount;
     } else if (iSign2 == -1) {
-      result -= axis[2];
+      result -= m_kBox_m_akAxis[2];
       ++uiAxisCount;
     }
   }

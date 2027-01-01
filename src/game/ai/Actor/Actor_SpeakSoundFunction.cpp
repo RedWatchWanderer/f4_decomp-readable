@@ -95,7 +95,7 @@ static inline TESActorBase *actorBase(Actor *actor)
 class ResourceEntry
 {
   public:
-    unsigned id, type, extension, state;
+    unsigned NameID_uiFile, NameID_uiExt, NameID_uiDir, Ctrl;
 };
 // The queue receives its own address and the released entry, both by pointer.
 extern void BSResource_EntryQueue_Push_LipSynchAnim(void *queue, void *entry);
@@ -107,7 +107,7 @@ struct ResourceDB
         struct EntryQueue
         {
             size_t lock;
-            ResourceEntry *head, **tail;
+            ResourceEntry *pHead, **ppTail;
         } queues[2];
         volatile unsigned currentQueue;
         void enqueue(ResourceEntry *released, unsigned bucket) { BSResource_EntryQueue_Push_LipSynchAnim(&queues[bucket % 2], released); }
@@ -139,7 +139,7 @@ namespace BSResource
 {
 struct ID
 {
-    unsigned file, extension, uiDir;
+    unsigned uiFile, uiExt, uiDir;
     ID(const char *);
 };
 } // namespace BSResource
@@ -215,11 +215,11 @@ struct SoundPath
 };
 struct LipHandle
 {
-    ResourceEntry *entry;
-    explicit LipHandle(void *source) : entry(0) { BSResource_Replicate_LipSynchAnim(this, source); }
+    ResourceEntry *pEntry;
+    explicit LipHandle(void *source) : pEntry(0) { BSResource_Replicate_LipSynchAnim(this, source); }
     ~LipHandle()
     {
-        ResourceEntry *released = entry;
+        ResourceEntry *released = pEntry;
         if (released)
         {
             ResourceDB *db = BSTSingletonSDMBase_pinstanceS_LipSynchAnimDB;
@@ -346,7 +346,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
         if (player)
             priority = 0x40;
         ResourceEntry *entry = *static_cast<ResourceEntry **>(AIProcess_GetLipAnimHandle(actor->pCurrentProcess));
-        if (!entry || entry->type != LipSynchAnimDB_LipVoiceID_uiExt)
+        if (!entry || entry->NameID_uiExt != LipSynchAnimDB_LipVoiceID_uiExt)
             useLip = 0;
         SoundPath path(apSoundFile);
         BSResource::ID fileID(path.name);
@@ -375,7 +375,7 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
             ResourceEntry **handle = static_cast<ResourceEntry **>(AIProcess_GetLipAnimHandle(actor->pCurrentProcess));
             if (*handle)
             {
-                unsigned state = (*handle)->state & 0x70000000;
+                unsigned state = (*handle)->Ctrl & 0x70000000;
                 if (state == 0x30000000 || state == 0x40000000)
                 {
                     LipHandle hanim(handle);

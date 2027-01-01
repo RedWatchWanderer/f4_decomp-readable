@@ -43,10 +43,10 @@ namespace ns_TESLoadScreen_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -56,10 +56,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESLoadScreen_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -192,7 +192,7 @@ namespace ns_TESLoadScreen_Load {
 struct TESFile
 {
     uint64_t unk000[87];
-    uint32_t chunkSize;          // +0x2b8
+    uint32_t m_actualChunkSize;          // +0x2b8
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -206,7 +206,7 @@ struct ContextSave
 
 struct ScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 struct TESModel
@@ -225,11 +225,11 @@ struct ExtraRange
 
 struct LoadNIFData
 {
-    uint64_t   linkedID;         // +0x00
-    ExtraRange range;            // +0x08
+    uint64_t   pLoadNIF;         // +0x00
+    ExtraRange pRotationConstraintsA;            // +0x08
     uint32_t   unk0c;
-    TESModel model;            // +0x10
-    uint64_t   targetID;         // +0x40
+    TESModel CameraPath;            // +0x10
+    uint64_t   pTransform;         // +0x40
     float      lower;            // +0x48
     float      upper;            // +0x4c
 };
@@ -263,8 +263,8 @@ class TESLoadScreen : public TESForm
 public:
     bool TESLoadScreen_Load(TESFile* file);
 
-    uint8_t    conditions[8];    // +0x20
-    LoadNIFData* extra;            // +0x28
+    uint8_t    Conditions[8];    // +0x20
+    LoadNIFData* pLoadNIFData;            // +0x28
     uint8_t    keywords[0x10];   // +0x30
 };
 
@@ -299,16 +299,16 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
             BGSLocalizedString_LoadChunk(keywords, apFile);
             break;
         case 0x41445443:
-            TESCondition_Load(conditions, apFile);
+            TESCondition_Load(Conditions, apFile);
             break;
         case 0x32444f4d:
-            if (apFile->chunkSize != 0) {
-                if (!extra) {
+            if (apFile->m_actualChunkSize != 0) {
+                if (!pLoadNIFData) {
                     void* mem = AllocateDefaultAlignedBytes(0x50);
-                    extra = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
+                    pLoadNIFData = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
                 TESFile_GetChunkData_char(apFile, &pfilename);
-                extra->model.SetModel(&pfilename);
+                pLoadNIFData->CameraPath.SetModel(&pfilename);
             }
             break;
         case 0x44414d56:
@@ -318,9 +318,9 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
-                char* text = buffer.data;
-                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
+                char* text = buffer.pPtr;
+                TESFile_GetChunkData_uint(apFile, text, apFile->m_actualChunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -342,56 +342,56 @@ bool TESLoadScreen::TESLoadScreen_Load(TESFile* apFile)
             {
                 uint32_t uitempint = 0;
                 TESFile_GetChunkData_uint(apFile, &uitempint, 4);
-                if (!extra) {
+                if (!pLoadNIFData) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     void* mem = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
-                    extra = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
+                    pLoadNIFData = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
-                extra->linkedID = uitempint;
+                pLoadNIFData->pLoadNIF = uitempint;
             }
             break;
         case 0x4d414e4f:
-            if (!extra) {
+            if (!pLoadNIFData) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     void* mem = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
-                    extra = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
+                    pLoadNIFData = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
-            TESFile_GetChunkData_uint(apFile, &extra->range, 4);
+            TESFile_GetChunkData_uint(apFile, &pLoadNIFData->pRotationConstraintsA, 4);
             break;
         case 0x4d414e54:
             {
                 uint32_t uitempint = 0;
                 TESFile_GetChunkData_uint(apFile, &uitempint, 4);
-                if (!extra) {
+                if (!pLoadNIFData) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     void* mem = MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
-                    extra = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
+                    pLoadNIFData = mem ? TESLoadScreen_LoadNIFData_ctor(mem) : 0;
                 }
-                extra->targetID = uitempint;
+                pLoadNIFData->pTransform = uitempint;
             }
             break;
         case 0x4d414e5a:
-            if (!extra) {
+            if (!pLoadNIFData) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 LoadNIFData* created = (LoadNIFData*)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
                 if (created) {
-                    created->linkedID = 0;
-                    TESModel_ctor(&created->model);
-                    created->targetID = 0;
-                    created->range.minValue = -180;
-                    created->range.maxValue = 180;
+                    created->pLoadNIF = 0;
+                    TESModel_ctor(&created->CameraPath);
+                    created->pTransform = 0;
+                    created->pRotationConstraintsA.minValue = -180;
+                    created->pRotationConstraintsA.maxValue = 180;
                     created->lower = -1.0f;
                     created->upper = 1.0f;
                 } else {
                     created = 0;
                 }
-                extra = created;
+                pLoadNIFData = created;
             }
-            TESFile_GetChunkData_uint(apFile, &extra->lower, 8);
+            TESFile_GetChunkData_uint(apFile, &pLoadNIFData->lower, 8);
             break;
         case 0x4e525450:
             LoadPattern(apFile);
@@ -485,7 +485,7 @@ public:
             unsigned int iObjectID;       // 00, while loading
         };
         void* pCameraData;                // 08
-        TESModel Model;                   // 10
+        TESModel CameraPath;                   // 10
         union
         {
             BGSTransform* pTransform;     // 40
@@ -582,7 +582,7 @@ struct TESLoadScreen;
 struct TESLoadScreen
 {
     uint8_t pad0[0x30];
-    unsigned char m30; // +0x30
+    void* LoadingText; // +0x30
     void GetLoadingText();
 };
 
@@ -590,7 +590,7 @@ void BGSLocalizedString_QString(void*);
 
 void TESLoadScreen::GetLoadingText()
 {
-    BGSLocalizedString_QString(&m30);
+    BGSLocalizedString_QString(&LoadingText);
 }
 
 // @f4 0x1404dffb0  bsmain/BSQueuedResourceCollection.h:216
@@ -661,10 +661,10 @@ namespace ns_TESLoadScreen_lambda_10e2142b_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -674,10 +674,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESLoadScreen_lambda_10e2142b_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -939,12 +939,12 @@ struct Result1;
 
 struct Member20_Result1
 {
-	char data[0x8];
+	char pHead[0x8];
 };
 
 struct Member30_Result1
 {
-	char data[0x8];
+	char StringData[0x8];
 };
 
 struct Result1
@@ -1003,13 +1003,13 @@ ENUM_FORM_ID GetTESLoadScreenFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404e05a0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESLoadScreen_84_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESLoadScreen_84 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESLoadScreen_84_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESLoadScreen_84_GetFormName(ConcreteFormFactory_TESLoadScreen_84* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESLoadScreen_84_GetFormName
 
@@ -1025,13 +1025,13 @@ OBJECT_CATEGORY_TYPE GetTESLoadScreenFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1404e05c0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESLoadScreen_84_26_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESLoadScreen_84_26_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESLoadScreen_84_26_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESLoadScreen_84_26_4_GetObjectName(ConcreteObjectFormFactory_TESLoadScreen_84_26_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLoadScreen_84_26_4_GetObjectName
 

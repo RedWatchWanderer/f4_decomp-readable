@@ -151,17 +151,17 @@ struct hkMemorySnapshot;
 
 struct hkMemorySnapshot
 {
-    void* m0; // +0x0
+    void* m_mem; // +0x0
     uint8_t pad8[0x48];
-    void* m50; // +0x50
+    void* m_callTree_m_allocator; // +0x50
     void setAllocator(hkMemoryAllocator* apArg2);
 };
 
 
 void hkMemorySnapshot::setAllocator(hkMemoryAllocator* a)
 {
-    m0 = a;
-    m50 = a;
+    m_mem = a;
+    m_callTree_m_allocator = a;
 }
 }   // namespace ns_hkMemorySnapshot_setAllocator
 
@@ -174,43 +174,43 @@ struct SubObject {
 };
 
 struct State {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
+    uint64_t m_mem;
+    uint64_t m_allocations_m_data;
+    uint32_t m_allocations_m_size;
+    uint32_t m_allocations_m_capacityAndFlags;
+    uint64_t m_providers_m_data;
+    uint32_t m_providers_m_size;
+    uint32_t m_providers_m_capacityAndFlags;
     uint8_t unk28[0x14];
     SubObject unk40;
 };
 
 void hkMemorySnapshot_swap(State* dest, State* source)
 {
-    dest->unk00 = source->unk00;
-    uint64_t saved08 = source->unk08;
-    uint32_t saved14 = source->unk14;
-    uint32_t saved10 = source->unk10;
-    source->unk00 = 0;
-    dest->unk08 = saved08;
-    dest->unk14 = saved14;
-    dest->unk10 = saved10;
-    source->unk08 = 0;
-    source->unk10 = 0;
-    source->unk14 = 0x80000000;
+    dest->m_mem = source->m_mem;
+    uint64_t saved08 = source->m_allocations_m_data;
+    uint32_t saved14 = source->m_allocations_m_capacityAndFlags;
+    uint32_t saved10 = source->m_allocations_m_size;
+    source->m_mem = 0;
+    dest->m_allocations_m_data = saved08;
+    dest->m_allocations_m_capacityAndFlags = saved14;
+    dest->m_allocations_m_size = saved10;
+    source->m_allocations_m_data = 0;
+    source->m_allocations_m_size = 0;
+    source->m_allocations_m_capacityAndFlags = 0x80000000;
 
-    uint32_t saved24 = (&source->unk24)[0];
-    uint32_t saved20 = source->unk20;
-    uint64_t saved18 = (&source->unk18)[0];
-    dest->unk18 = saved18;
-    dest->unk20 = saved20;
-    dest->unk24 = saved24;
+    uint32_t saved24 = (&source->m_providers_m_capacityAndFlags)[0];
+    uint32_t saved20 = source->m_providers_m_size;
+    uint64_t saved18 = (&source->m_providers_m_data)[0];
+    dest->m_providers_m_data = saved18;
+    dest->m_providers_m_size = saved20;
+    dest->m_providers_m_capacityAndFlags = saved24;
 
     SubObject* srcSub = &source->unk40;
     SubObject* dstSub = &dest->unk40;
-    source->unk18 = 0;
-    source->unk20 = 0;
-    source->unk24 = 0x80000000;
+    source->m_providers_m_data = 0;
+    source->m_providers_m_size = 0;
+    source->m_providers_m_capacityAndFlags = 0x80000000;
     hkStackTracer_CallTree_swap(dstSub, srcSub);
 
     uint8_t* srcArray = source->unk28;
@@ -333,7 +333,7 @@ struct hkMemorySnapshot;
 struct hkMemorySnapshot
 {
     uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+    unsigned char m_callTree[0x20]; // +0x40
 };
 
 void hkStackTracer_CallTree_dtor(void*);
@@ -342,7 +342,7 @@ void hkMemorySnapshot_clear(void*);
 void hkMemorySnapshot_dtor(hkMemorySnapshot* apArg1)
 {
     hkMemorySnapshot_clear(apArg1);
-    hkStackTracer_CallTree_dtor(&apArg1->m40);
+    hkStackTracer_CallTree_dtor(apArg1->m_callTree);
 }
 }   // namespace ns_hkMemorySnapshot_dtor
 
@@ -479,18 +479,18 @@ class hkMemoryAllocator;
 struct hkStackTracer { class CallTree { public: char pad[0x20]; int insertCallStack(const unsigned long long* addresses, int numAddresses); }; };
 class hkMemorySnapshot {
 public:
-    struct Allocation { unsigned long long start; unsigned long long size; int callStackId; int pad; };
+    struct Allocation { unsigned long long m_start; unsigned long long size; int m_traceId; int pad; };
     struct Provider { char pad[0x20]; };
     hkMemoryAllocator* m_mem;
-    Allocation* m_allocData; int m_allocSize; int m_allocCap;
-    Provider* m_provData; int m_provSize; int m_provCap;
+    Allocation* m_allocations_m_data; int m_allocations_m_size; int m_allocations_m_capacityAndFlags;
+    Provider* m_providers_m_data; int m_providers_m_size; int m_providers_m_capacityAndFlags;
     int m_routerWiring[6];
     hkStackTracer::CallTree m_callTree;
     void setCallStack(int id, const unsigned long long* addresses, int numAddresses);
 };
 void hkMemorySnapshot::setCallStack(int id, const unsigned long long* addresses, int numAddresses) {
-    Allocation* a = &m_allocData[id];
-    a->callStackId = m_callTree.insertCallStack(addresses, numAddresses);
+    Allocation* a = &m_allocations_m_data[id];
+    a->m_traceId = m_callTree.insertCallStack(addresses, numAddresses);
 }
 }   // namespace ns_hkMemorySnapshot_setCallStack
 
@@ -619,11 +619,11 @@ void hkMemorySnapshot::dumpAllocation(const Allocation& alloc, hkOstream& stream
 
 // @f4 0x141a7d020  Havok/common/base/memory/system/util/hkMemorySnapshot.cpp:119
 namespace ns_compareAllocations {
-struct Entry { uint64_t key; int priority; };
+struct hkMemorySnapshot_Allocation { uint64_t m_start; int m_size; };
 
-int compareAllocations(const Entry* a, const Entry* b)
+int compareAllocations(const hkMemorySnapshot_Allocation* a, const hkMemorySnapshot_Allocation* b)
 {
-    return a->key < b->key || (a->key == b->key && a->priority > b->priority);
+    return a->m_start < b->m_start || (a->m_start == b->m_start && a->m_size > b->m_size);
 }
 }   // namespace ns_compareAllocations
 
@@ -631,7 +631,7 @@ int compareAllocations(const Entry* a, const Entry* b)
 namespace ns_hkAlgorithm_quickSortRecursive_hkMemorySnapshot {
 // src: PDB 1.10.155
 
-struct Alloc { uint64_t a; uint64_t b; uint64_t c; };
+struct Alloc { uint64_t m_start; uint64_t b; uint64_t c; };
 
 template <class T>
 static __forceinline void hkSwapB(T& a, T& b) {
@@ -872,20 +872,20 @@ struct Provider
     uint32_t m_parentIndices_m_capacityAndFlags;
 };
 
-struct EntryArray
+struct hkArrayBase_hkMemorySnapshot_Provider
 {
-    Provider* data;
-    int32_t size;
-    uint32_t flags;
+    Provider* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,LocalEntryArray*,int32_t);
 
-Provider* hkArrayBase_hkMemorySnapshot_Provider_expandOne(EntryArray* array, void* alloc)
+Provider* hkArrayBase_hkMemorySnapshot_Provider_expandOne(hkArrayBase_hkMemorySnapshot_Provider* array, void* alloc)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (LocalEntryArray*)array, 0x30);
 
-    Provider* entry = array->data + array->size;
+    Provider* entry = array->m_data + array->m_size;
     if (entry != 0)
     {
         entry->m_parentIndices_m_capacityAndFlags = 0x80000000;
@@ -893,21 +893,21 @@ Provider* hkArrayBase_hkMemorySnapshot_Provider_expandOne(EntryArray* array, voi
         entry->m_parentIndices_m_size = 0;
     }
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkMemorySnapshot_Provider_expandOne
 
 // @f4 0x141a7d710  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_pushBack {
-struct Object;
+struct hkArrayBase_hkMemorySnapshot_Allocation;
 struct Allocation;
 struct Object3;
 
-struct Object
+struct hkArrayBase_hkMemorySnapshot_Allocation
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct Allocation
@@ -924,22 +924,22 @@ struct Object3
     void* m10; // +0x10
 };
 
-void* hkArrayUtil_reserveMore(void*, Object*, int);
+void* hkArrayUtil_reserveMore(void*, hkArrayBase_hkMemorySnapshot_Allocation*, int);
 
-void hkArrayBase_hkMemorySnapshot_Allocation_pushBack(Object* apArg1, void* alloc, Allocation* t)
+void hkArrayBase_hkMemorySnapshot_Allocation_pushBack(hkArrayBase_hkMemorySnapshot_Allocation* apArg1, void* alloc, Allocation* t)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 0x18);
     }
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24);
         sub->m0 = t->m0;
         sub->m8 = t->m8;
         sub->m10 = t->m10;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArrayBase_hkMemorySnapshot_Allocation_pushBack
 
@@ -951,14 +951,14 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
 HashSlot* hkArrayBase_hkMemorySnapshot_Allocation_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;

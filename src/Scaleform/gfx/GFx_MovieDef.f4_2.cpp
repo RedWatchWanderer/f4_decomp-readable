@@ -113,7 +113,7 @@ class CharacterDef : public Resource {
 class TimelineDef : public CharacterDef {
 protected:
     struct Frame {
-        ExecuteTag** pTags;
+        ExecuteTag** pTagPtrList;
         unsigned int TagCount;
     };
 };
@@ -2215,9 +2215,9 @@ public:
 
 private:
     uint8_t pad0[0xe4];
-    int32_t loadState; // 0xe4
+    int32_t LoadState; // 0xe4
     uint8_t pad1[0x190 - 0xe4 - 4];
-    mutable CRITICAL_SECTION playlistLock; // 0x190
+    mutable CRITICAL_SECTION PlaylistLock; // 0x190
     uint8_t pad2[0x1f0 - 0x190 - sizeof(CRITICAL_SECTION)];
     NamedFramesMap namedFrames; // 0x1f0
 };
@@ -2225,10 +2225,10 @@ private:
 // src: PC_PDB_2019 0x1421fade0
 bool LoadTaskData::GetLabeledFrame(char const* label, unsigned int* frameNumber, bool translateNumbers) const
 {
-    if (loadState >= 2)
+    if (LoadState >= 2)
         return Scaleform_GFx_MovieDataDef_TranslateFrameString(&namedFrames, label, frameNumber, translateNumbers);
 
-    ScopedLock lock(&playlistLock);
+    ScopedLock lock(&PlaylistLock);
     return Scaleform_GFx_MovieDataDef_TranslateFrameString(&namedFrames, label, frameNumber, translateNumbers);
 }
 
@@ -2606,14 +2606,14 @@ public:
             GetResourceData_Locked(pdata, index);
     }
     void GetResourceData_Locked(ResourceBindData* pdata, unsigned index) const;
-    uint64_t unk00;
+    uint64_t pHeap;
     volatile unsigned ResourceCount; // 08
     ResourceBindData* volatile pResources;   // 10
-    uint64_t unk18;
+    uint64_t ResourceLock_cs_DebugInfo;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t ResourceLock_cs_OwningThread;
+    uint64_t ResourceLock_cs_LockSemaphore;
+    uint64_t ResourceLock_cs_SpinCount;
     volatile bool Frozen;            // 40
 };
 class ResourceHandle {
@@ -3428,7 +3428,7 @@ public:
     ~Ptr() { if (pObject) pObject->refSupport.vtbl->release(&pObject->refSupport); }
 };
 
-struct CriticalSection { char opaque[40]; };
+struct CriticalSection { char cs[40]; };
 
 extern "C" __declspec(dllimport) void EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(CriticalSection*);
@@ -3446,9 +3446,9 @@ class MovieDefImpl {
 public:
     class BindTaskData {
         char beforeLock[0x98];
-        CriticalSection importSourceLock;
-        char betweenLockAndProviders[0xd8 - 0x98 - sizeof(CriticalSection)];
-        unsigned char* nodes;
+        CriticalSection ImportSourceLock;
+        char ResourceImports[0xd8 - 0x98 - sizeof(CriticalSection)];
+        unsigned char* BoundShapeMeshProviders;
         char providerTail[0x20];
 
     public:
@@ -3473,9 +3473,9 @@ extern "C" long long Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(unsign
 // src: PC_PDB_2019 0x1421fb780
 Ptr<Render::ShapeMeshProvider> GFx::MovieDefImpl::BindTaskData::GetShapeMeshProvider(Render::ShapeMeshProvider* defMeshProv)
 {
-    ScopeLock locker(&importSourceLock);
-    long long index = Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(&nodes, defMeshProv);
-    HashNode* node = index >= 0 ? &((HashNode*)nodes)[index + 1] : 0;
+    ScopeLock locker(&ImportSourceLock);
+    long long index = Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(&BoundShapeMeshProviders, defMeshProv);
+    HashNode* node = index >= 0 ? &((HashNode*)BoundShapeMeshProviders)[index + 1] : 0;
     Ptr<Render::ShapeMeshProvider>* entry = node ? (Ptr<Render::ShapeMeshProvider>*)&node->key : 0;
     Ptr<Render::ShapeMeshProvider> result = entry ? *entry : Ptr<Render::ShapeMeshProvider>();
     return result;
@@ -5246,11 +5246,11 @@ public:
     };
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pLib;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t mResourceKey_pKeyInterface;
+    uint64_t mResourceKey_hKeyData;
     uint64_t unk38;
     LoadTaskData* pData;   // 40
 };
@@ -5262,9 +5262,9 @@ public:
         MovieDataDef* GetDataDef() const { return pDataDef; }
         uint64_t unk00;
         uint64_t unk08;
-        uint64_t unk10;
+        uint64_t pHeap;
         MovieDataDef* pDataDef;          // 18
-        uint64_t unk20;
+        uint64_t pDefImpl_Unsafe;
         uint64_t unk28;
         ResourceBinding ResourceBinding;  // 30
     };
@@ -5471,7 +5471,7 @@ class WaitCondition
 {
 public:
     bool Wait(Mutex* pmutex, unsigned delay);
-    char data[8];
+    char pImpl[8];
 };
 
 namespace GFx {
@@ -5481,7 +5481,7 @@ class LoadUpdateSync
 public:
     char pad[0x10];
     Mutex mutex;
-    WaitCondition cond;
+    WaitCondition WC;
 };
 
 class MovieDefImpl
@@ -5506,7 +5506,7 @@ bool MovieDefImpl::BindTaskData::WaitForBindStateFlags(unsigned int flags)
     {
         Mutex::Locker lock(&sync->mutex);
         while ((int)(BindState & 0xF) < 3 && !(BindState & flags))
-            pBindUpdate->cond.Wait(&pBindUpdate->mutex, 0xFFFFFFFF);
+            pBindUpdate->WC.Wait(&pBindUpdate->mutex, 0xFFFFFFFF);
     }
     return (BindState & flags) != 0;
 }
@@ -5735,8 +5735,8 @@ struct BindWait
 {
     char pad[0x10];
     Mutex BindingFrameLock;
-    WaitCondition BindingFrameCond;
-    bool BindingFinished;
+    WaitCondition WC;
+    bool LoadFinished;
 };
 
 class MovieDefImpl
@@ -5748,7 +5748,7 @@ public:
         char pad[0x18];
         MovieDataDef* pDataDef;
         char pad2[0xc8];
-        BindWait* pWait;
+        BindWait* pBindUpdate;
     };
     void* vtbl;
     char pad[0x30];
@@ -5767,10 +5767,10 @@ void MovieDefImpl::WaitForLoadFinish(bool cancel) const
             pld->LoadingCanceled = true;
     }
     pdataDef->pData->WaitForLoadFinish();
-    BindWait* pw = pBindData->pWait;
+    BindWait* pw = pBindData->pBindUpdate;
     Mutex::Locker lock(&pw->BindingFrameLock);
-    while (!pw->BindingFinished)
-        pw->BindingFrameCond.Wait(&pw->BindingFrameLock);
+    while (!pw->LoadFinished)
+        pw->WC.Wait(&pw->BindingFrameLock);
 }
 
 }

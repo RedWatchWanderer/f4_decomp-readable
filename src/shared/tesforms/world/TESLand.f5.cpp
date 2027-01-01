@@ -126,9 +126,9 @@ extern void* ourMalloc(unsigned __int64 aSize);
 extern void ourFree(void* apPtr);
 extern TESLandTexture* pDefText; // the default land texture
 
-struct HEIGHT_DATA {
-    float fOffset;
-    signed char cData[33 * 33];
+struct HGT_STRUCT {
+    float fOrigin;
+    signed char pVdelta[33 * 33];
     char pad[3];
 };
 // Q14: union with uint64_t gives 8-byte alignment so memset zeros with one qword store and lets tempdata share ilayer's slot.
@@ -278,13 +278,13 @@ bool TESObjectLAND::LoadVerticesIntoArrays()
             break;
         case CHUNK_VHGT:
             if (Data.iFlags & 1) {
-                HEIGHT_DATA hgts;
+                HGT_STRUCT hgts;
                 pfile->GetChunkData(&hgts, sizeof(hgts));
                 pLoadedData->HeightExtents = NiPoint2(FLT_MAX, -FLT_MAX);
                 float verts[33 * 33];
-                float fcurrent = hgts.fOffset;
+                float fcurrent = hgts.fOrigin;
                 for (int i = 0; i < 33 * 33; ++i) {
-                    verts[i] = hgts.cData[i] + fcurrent;
+                    verts[i] = hgts.pVdelta[i] + fcurrent;
                     fcurrent = verts[i];
                     if ((i + 1) % 33 == 0)
                         fcurrent = verts[i - 32];
@@ -466,7 +466,7 @@ public:
     BSLightingShaderMaterialLandscape();
     virtual ~BSLightingShaderMaterialLandscape();
     unsigned char unknown008[0x158];
-    NiPointer<NiTexture> spTexture;
+    NiPointer<NiTexture> spLandscapeNoiseTexture;
     unsigned char unknown168[0x28];
 };
 class BSShaderProperty : public NiRefObject
@@ -533,7 +533,7 @@ public:
     static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 16, true); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, true); }
     unsigned char unknown010[0x110];
-    NiBound ModelBound;
+    NiBound kModelBound;
     unsigned char unknown130[8];
     NiPointer<BSLightingShaderProperty> spShaderProperty;
     unsigned char unknown140[0x30];
@@ -558,9 +558,9 @@ extern TESLandTexture* pDefText;              // the default land texture
 class BGSTerrainManager
 {
 public:
-    bool QHasNormals() const { return bHasNormals; }
+    bool QHasNormals() const { return bHasLOD; }
     unsigned char unknown000[0x3d];
-    bool bHasNormals;
+    bool bHasLOD;
 };
 class TESWorldSpace { public: BGSTerrainManager* GetTerrainManager(bool abCreate); };
 class TES { public: TESWorldSpace* GetWorldSpace() const; };
@@ -578,7 +578,7 @@ public:
         signed char pNormals[4][867];
         unsigned char unknown6378[0x18];
         NiPointer<BSTriShape> spGeom[4];
-        BSTriShape* pBorder;
+        BSTriShape* spBorder;
         NiPoint2 HeightExtents;
         TESLandTexture* pDefQuadTexture[4];
         TESLandTexture* pQuadTextureArray[4][12];
@@ -811,11 +811,11 @@ void TESObjectLAND::CreateGeometry(LoadedLandData* apLoadedData, unsigned auiBlo
         apLoadedData->spGeom[auiBlock]->BSGeometry_SetRendererData(prendererData);
         pgeom = apLoadedData->spGeom[auiBlock];
     }
-    pgeom->ModelBound.ComputeFromData(uiVertexCount, ppositions);
+    pgeom->kModelBound.ComputeFromData(uiVertexCount, ppositions);
 
     BSLightingShaderProperty* const pproperty = new BSLightingShaderProperty;
     BSLightingShaderMaterialLandscape mat;
-    mat.spTexture = BSGraphics_gState_pDefaultHeightMap_m_pObject;
+    mat.spLandscapeNoiseTexture = BSGraphics_gState_pDefaultHeightMap_m_pObject;
     pproperty->SetMaterial(reinterpret_cast<BSShaderMaterial*>(&mat), true);
     if (!bDisableLandTextureLoad_uValue_str) {
         const unsigned uiprevLoadLevel = NiTexture::QLoadLevel();

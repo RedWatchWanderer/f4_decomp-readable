@@ -31,12 +31,12 @@ class ExtraHavok : public BSExtraData
 public:
     virtual ~ExtraHavok();
 
-    NiPointer<bhkWorld>     world; // 0x18
-    NiPointer<bhkRigidBody> body;  // 0x20
+    NiPointer<bhkWorld>     spWorld; // 0x18
+    NiPointer<bhkRigidBody> spCellHfCollision;  // 0x20
 };
 
 ExtraHavok::~ExtraHavok()
 {
-    body = nullptr;
-    world = nullptr;
+    spCellHfCollision = nullptr;
+    spWorld = nullptr;
 }

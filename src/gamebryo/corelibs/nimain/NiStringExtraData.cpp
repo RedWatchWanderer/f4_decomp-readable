@@ -53,7 +53,7 @@ struct NiStringExtraData
 struct Arg1
 {
 	char pad00[0x18];
-	BSFixedString k18;
+	BSFixedString m_kString;
 };
 
 void NiExtraData_CopyMembers();
@@ -62,7 +62,7 @@ void BSFixedString_operator_assign(void*, void*);
 void NiStringExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
-	BSFixedString_operator_assign(&pDest->k18, &k18);
+	BSFixedString_operator_assign(&pDest->m_kString, &k18);
 }
 }   // namespace ns_NiStringExtraData_CopyMembers
 
@@ -93,13 +93,13 @@ class NiStringExtraData : public NiExtraData
 public:
     void NiStringExtraData_LoadBinary(NiStream& stream);
 
-    BSFixedString stringData;
+    BSFixedString m_kString;
 };
 
 void NiStringExtraData::NiStringExtraData_LoadBinary(NiStream& stream)
 {
     NiExtraData::LoadBinary(stream);
-    stream.NiStream_LoadFixedString(stringData);
+    stream.NiStream_LoadFixedString(m_kString);
 }
 }   // namespace ns_NiStringExtraData_LoadBinary
 
@@ -141,14 +141,14 @@ public:
     bool NiStringExtraData_RegisterStreamables(NiStream& stream);
 
     unsigned char unknown010[0x8];
-    BSFixedString stringData;
+    BSFixedString m_kString;
 };
 
 bool NiStringExtraData::NiStringExtraData_RegisterStreamables(NiStream& stream)
 {
     if (!NiExtraData::NiExtraData_RegisterStreamables(stream))
         return false;
-    stream.RegisterFixedString(stringData);
+    stream.RegisterFixedString(m_kString);
     return true;
 }
 }   // namespace ns_NiStringExtraData_RegisterStreamables
@@ -194,7 +194,7 @@ namespace ns_NiStringExtraData_ctor_BSFixedString {
 // src: PDB 1.10.155
 struct NiExtraData {
     void* vtable;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     uint32_t pad0C;
     BSFixedString m_kName;
 };
@@ -235,7 +235,7 @@ extern "C" void BSFixedString_ctor(void* member);
 struct NiStringExtraData {
     void* m_vptr;            // 0x00
     uint8_t m_pad08[0x10];   // 0x08
-    void* m_pString;         // 0x18
+    void* m_kString;         // 0x18
 };
 
 // Builds the extra-data block and its string member.  src: reasoned name
@@ -243,7 +243,7 @@ NiStringExtraData* NiStringExtraData_ctor(NiStringExtraData* self)
 {
     NiExtraData_ctor(self);
     self->m_vptr = NiStringExtraData_vftable;
-    BSFixedString_ctor(&self->m_pString);
+    BSFixedString_ctor(&self->m_kString);
     return self;
 }
 }   // namespace ns_NiStringExtraData_ctor
@@ -257,7 +257,7 @@ void NiExtraData_dtor(void* extraData) throw();
 struct BSFixedString {
     ~BSFixedString() throw() { BSFixedString_dtor(this); }
 
-    const char* data;
+    const char* pData;
 };
 
 
@@ -290,16 +290,16 @@ extern const void* const NiStringExtraData_vftable[]; // NiStringExtraData::`vft
 // src: RTTI NiStringExtraData
 struct NiStringExtraData {
     const void* const* vtable;
-    uint32_t refCount;
-    void* name;
-    void* value;
+    uint32_t m_uiRefCount;
+    void* m_kName;
+    void* m_kString;
 };
 
 // src: RTTI NiStringExtraData (scalar deleting destructor)
 NiStringExtraData* NiStringExtraData_ScalarDelete(NiStringExtraData* data, unsigned int flags)
 {
     data->vtable = NiStringExtraData_vftable;
-    BSFixedString_dtor(&data->value);
+    BSFixedString_dtor(&data->m_kString);
     NiExtraData_dtor(data);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)

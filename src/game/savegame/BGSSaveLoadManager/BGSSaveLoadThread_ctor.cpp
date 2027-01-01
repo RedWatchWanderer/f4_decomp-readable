@@ -40,26 +40,26 @@ public:
     BGSSaveLoadThread() throw();
     virtual ~BGSSaveLoadThread() throw() {}
 
-    bool active;                    // 0x50
-    bool busy;                      // 0x51
+    bool IsRunnning;                    // 0x50
+    bool IsBusy;                      // 0x51
     char pad52[6];
-    void* event;                    // 0x58
+    void* HaveTask;                    // 0x58
     char pad60[0x80 - 0x60];
     BSTCommonStaticMessageQueue<AsyncRequest, 8> queue;   // 0x80
-    char requests[0x600];    // 0x100
+    char AsyncSaveLoadOperationQueue_QueueBuffer[0x600];    // 0x100
 
-    SaveLoad::RequestQueue* requestPtr; // 0x700
+    SaveLoad::RequestQueue* AsyncSaveLoadOperationQueue_pLLQueue; // 0x700
 };
 
 BGSSaveLoadThread::BGSSaveLoadThread() throw()
-    : active(true), busy(false), event(CreateEventA(0, 0, 0, 0)), queue()
+    : IsRunnning(true), IsBusy(false), HaveTask(CreateEventA(0, 0, 0, 0)), queue()
 {
-    SaveLoad::RequestQueue* p = (SaveLoad::RequestQueue*)requests;
+    SaveLoad::RequestQueue* p = (SaveLoad::RequestQueue*)AsyncSaveLoadOperationQueue_QueueBuffer;
     if (p)
     {
         new (p) SaveLoad::RequestQueue();
-        requestPtr = p;
+        AsyncSaveLoadOperationQueue_pLLQueue = p;
     }
     else
-        requestPtr = 0;
+        AsyncSaveLoadOperationQueue_pLLQueue = 0;
 }

@@ -241,18 +241,18 @@ public:
 class TESTopic
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18, unk20, unk28;
-    uint8_t cTopicFlags;
+    uint64_t unk00, SourceFiles, unk10, unk18, unk20, strFullName;
+    uint8_t m_Data_cFlags;
 };
 
 class TESTopicInfo
 {
 public:
-    uint64_t unk00, unk08, unk10, unk18;
+    uint64_t unk00, SourceFiles, unk10, unk18;
     TESTopic* pParentTopic;
-    uint64_t unk28, unk30, unk38;
+    uint64_t pResetGlobal, pDataInfo, objConditions;
     uint32_t unk40;
-    uint16_t usDataFlags;
+    uint16_t m_Data_usFlags;
 };
 
 class TESObjectREFR
@@ -260,7 +260,7 @@ class TESObjectREFR
 public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 
-    uint64_t unk00, unk08, unk10;
+    uint64_t unk00, SourceFiles, unk10;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
@@ -277,30 +277,30 @@ public:
             : hActor()
             , hTarget()
         {
-            pMatchingInfos = apMatchingInfos;
-            bUnk10 = false;
+            pDialogueTopicInfoArray = apMatchingInfos;
+            bIsConversation = false;
             pPrevTopic = 0;
-            pUnk20 = 0;
-            bUnk28 = false;
+            pInfo = 0;
+            bDipFailure = false;
             eType = DIALOGUE_TYPE_NONE;
             eSubtype = DST_COUNT;
             pBranch = apBranch;
             pKeyword = 0;
-            bUnk48 = false;
+            bDone = false;
         }
 
-        BSTArray<TESTopicInfo*>* pMatchingInfos;
+        BSTArray<TESTopicInfo*>* pDialogueTopicInfoArray;
         BSPointerHandle<TESObjectREFR> hActor;
         BSPointerHandle<TESObjectREFR> hTarget;
-        bool bUnk10;
+        bool bIsConversation;
         TESTopic* pPrevTopic;
-        void* pUnk20;
-        bool bUnk28;
+        void* pInfo;
+        bool bDipFailure;
         DIALOGUE_TYPE eType;
         DIALOGUE_SUBTYPE eSubtype;
         BGSDialogueBranch* pBranch;
         BGSKeyword* pKeyword;
-        bool bUnk48;
+        bool bDone;
     };
 
     bool GetAllMatchingInfos(GetAllMatchingInfosFunctor& arFunctor);
@@ -364,15 +364,15 @@ class GetRunningQuestTopicInfoFunctor
 {
 public:
     explicit GetRunningQuestTopicInfoFunctor(BGSDialogueBranch* apBranch)
-        : MatchingInfosA()
-        , pSelectedInfo(0)
-        , Functor(&MatchingInfosA, apBranch)
+        : DialogueTopicInfoArray()
+        , pTopicInfo(0)
+        , Matcher(&DialogueTopicInfoArray, apBranch)
     {
     }
 
-    BSTArray<TESTopicInfo*> MatchingInfosA;
-    TESTopicInfo* pSelectedInfo;
-    TESQuest::GetAllMatchingInfosFunctor Functor;
+    BSTArray<TESTopicInfo*> DialogueTopicInfoArray;
+    TESTopicInfo* pTopicInfo;
+    TESQuest::GetAllMatchingInfosFunctor Matcher;
 };
 
 class BGSStoryTeller
@@ -412,33 +412,33 @@ TESTopicInfo* BGSStoryTeller::GetRunningQuestTopicInfo(
     BGSKeyword* pGoodbyeKw = IdleSubtypeKeyword_DO_pForm;
 
     GetRunningQuestTopicInfoFunctor dos(apBranch);
-    dos.Functor.hActor = apActor->GetHandle();
-    dos.Functor.hTarget = apTarget->GetHandle();
-    dos.Functor.pPrevTopic = apPrevTopic;
+    dos.Matcher.hActor = apActor->GetHandle();
+    dos.Matcher.hTarget = apTarget->GetHandle();
+    dos.Matcher.pPrevTopic = apPrevTopic;
 
     if (pHelloKw && apKeyword == pHelloKw)
     {
-        dos.Functor.eSubtype = DIALOGUE_SUBTYPE_HELLO;
-        dos.Functor.eType = DIALOGUE_TYPE_MISC;
-        dos.Functor.pKeyword = 0;
+        dos.Matcher.eSubtype = DIALOGUE_SUBTYPE_HELLO;
+        dos.Matcher.eType = DIALOGUE_TYPE_MISC;
+        dos.Matcher.pKeyword = 0;
     }
     else if (pGoodbyeKw && apKeyword == pGoodbyeKw)
     {
-        dos.Functor.eSubtype = DST_MISC_IDLE;
-        dos.Functor.eType = DIALOGUE_TYPE_MISC;
-        dos.Functor.pKeyword = 0;
+        dos.Matcher.eSubtype = DST_MISC_IDLE;
+        dos.Matcher.eType = DIALOGUE_TYPE_MISC;
+        dos.Matcher.pKeyword = 0;
     }
     else
     {
-        dos.Functor.eSubtype = aeSubtype;
-        dos.Functor.eType = aeType;
-        dos.Functor.pKeyword = apKeyword;
+        dos.Matcher.eSubtype = aeSubtype;
+        dos.Matcher.eType = aeType;
+        dos.Matcher.pKeyword = apKeyword;
     }
 
     Actor* pActor = (apActor->cFormType == ACHR_ID) ? static_cast<Actor*>(apActor) : 0;
     if (pActor && pActor->pCurrentProcess->pExclusiveQuest)
     {
-        pActor->pCurrentProcess->pExclusiveQuest->GetAllMatchingInfos(dos.Functor);
+        pActor->pCurrentProcess->pExclusiveQuest->GetAllMatchingInfos(dos.Matcher);
     }
     else
     {
@@ -458,11 +458,11 @@ TESTopicInfo* BGSStoryTeller::GetRunningQuestTopicInfo(
 
     GetRunningQuestTopicInfoFunctor_PickRandomTopic(&dos);
 
-    if (dos.pSelectedInfo && (dos.pSelectedInfo->pParentTopic->cTopicFlags & 1))
+    if (dos.pTopicInfo && (dos.pTopicInfo->pParentTopic->m_Data_cFlags & 1))
     {
-        dos.pSelectedInfo->usDataFlags |= 0x8000;
+        dos.pTopicInfo->m_Data_usFlags |= 0x8000;
     }
 
-    return dos.pSelectedInfo;
+    return dos.pTopicInfo;
 }
 }   // namespace ns_BGSStoryTeller_GetRunningQuestTopicInfo

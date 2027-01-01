@@ -27,7 +27,7 @@ public:
         return invInertia.getComponent<3>();
     }
 
-    hkVector4f       m_centerOfMass;      // 0x00
+    hkVector4f       m_centerOfMassAndMassFactor;      // 0x00
     hkQuaternionf    m_orientation;       // 0x10
     hkHalf           m_inverseInertia[4]; // 0x20
     unsigned char    unk28[0x18];
@@ -85,7 +85,7 @@ class hknpVehicleInstance : public hkReferencedObject
 {
 public:
     hkUlong          m_userData;             // 0x10 (hknpAction)
-    hknpBodyId       m_body;                 // 0x18
+    hknpBodyId       m_bodyId;                 // 0x18
     hknpWorld*       m_world;                // 0x20
     hknpVehicleData* m_data;                 // 0x28
 };
@@ -147,7 +147,7 @@ void hknpVehicleDefaultSuspension::calcSuspension(const hkReal deltaTime, const 
     const hknpVehicleWheelCollide::CollisionDetectionWheelOutput* cdInfo, hkReal* suspensionForceOut)
 {
     // Q14: the body of hknpVehicleInstance::getChassisMotion written out, as in the verified sibling 0x141f957f0
-    const hknpBody& chassis = vehicle->m_world->getBody(vehicle->m_body);
+    const hknpBody& chassis = vehicle->m_world->getBody(vehicle->m_bodyId);
     const hknpMotion& motion = vehicle->m_world->getMotion(chassis.m_motionId);
     hkSimdFloat32 mass;
     mass.setReciprocal<HK_ACC_23_BIT, HK_DIV_SET_ZERO>(motion.getInverseMass());

@@ -50,13 +50,13 @@ public:
     NiPointer() {}
     ~NiPointer()
     {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
 
-    T* pObject;
+    T* m_pObject;
 };
 
 
@@ -71,7 +71,7 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleM
 
 static __forceinline bool ResolveHandle(ObjectRefHandle& arHandle, NiPointer<TESObjectREFR>& arOut)
 {
-    arOut.pObject = 0;
+    arOut.m_pObject = 0;
     return RefHandleManager::GetSmartPointer(arHandle, arOut);
 }
 

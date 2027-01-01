@@ -1927,8 +1927,8 @@ public:
     // BSTValueEventSource<HUDEnemyHealthDisplayEvent>::ClearValue  // src: modding community (Buffout 4 PDB)
     void BSTValueEventSource_HUDEnemyHealthDisplayEvent_ClearValue();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // The global source of value requests for HUDEnemyHealthDisplayEvent, when it exists.  src: reasoned
@@ -1963,7 +1963,7 @@ struct PooledStringB
 {
 	~PooledStringB() { BSFixedStringCS_dtor(this); }
 
-	const char* m_data;
+	const char* pData;
 };
 
 // The value this source holds: two one-pointer strings (layout from this destructor).
@@ -2004,7 +2004,7 @@ class BSTValueEventSource : public BSTEventSink<BSTValueRequestEvent<T> >
 public:
 	virtual ~BSTValueEventSource();
 
-	BSTOptional<T> m_value;
+	BSTOptional<T> OptionalValue;
 	void* m_lock;
 };
 
@@ -2453,10 +2453,10 @@ public:
     void BroadcastEvent();
 
     uint64_t unk00;
-    ConditionBoyData value;   // +0x08
+    ConditionBoyData OptionalValue_AlignedBuffer;   // +0x08
     bool hasValue;               // +0x10
     uint8_t pad11[3];
-    BSSpinLock lock;             // +0x14
+    BSSpinLock DataLock;             // +0x14
 };
 
 // src: PC_PDB_2019 0x140a5c180
@@ -2464,9 +2464,9 @@ public:
 template <>
 void BSTValueEventSource<ConditionBoyEvent>::BroadcastEvent()
 {
-    BSAutoLock<BSSpinLock> guard(lock);
+    BSAutoLock<BSSpinLock> guard(DataLock);
     if (hasValue) {
-        GetEventSource()->Notify(ConditionBoyEvent(value));
+        GetEventSource()->Notify(ConditionBoyEvent(OptionalValue_AlignedBuffer));
     } else {
         GetEventSource()->Notify(ConditionBoyEvent());
     }
@@ -2491,7 +2491,7 @@ void BSFixedStringCS_dtor(SDMName* name);
 // Counted name string with its own copy and release.
 struct SDMName
 {
-    void* data;
+    void* pData;
 
     SDMName(const SDMName& other) { BSFixedStringCS_ctor_2(this, other); }
     ~SDMName() { BSFixedStringCS_dtor(this); }
@@ -2506,33 +2506,33 @@ struct KillSDMEventData
 };
 
 // Event payload that is either empty or holds the name and text.
-struct KillSDMEvent
+struct SaveLoadMessageStringEvent
 {
     union
     {
         uint64_t align;
         char storage[sizeof(KillSDMEventData)];
     };
-    bool valid;
+    bool OptionalValue_hasValue;
 
-    KillSDMEvent() : valid(false) {}
+    SaveLoadMessageStringEvent() : OptionalValue_hasValue(false) {}
 
-    KillSDMEvent(const SDMName& name, const BSFixedString& text) : valid(false)
+    SaveLoadMessageStringEvent(const SDMName& name, const BSFixedString& text) : OptionalValue_hasValue(false)
     {
         new (storage) KillSDMEventData(name, text);
-        valid = true;
+        OptionalValue_hasValue = true;
     }
 
-    ~KillSDMEvent()
+    ~SaveLoadMessageStringEvent()
     {
-        if (valid)
+        if (OptionalValue_hasValue)
             reinterpret_cast<KillSDMEventData*>(storage)->~KillSDMEventData();
     }
 };
 
 struct KillSDMEventSource
 {
-    void BSTEventSource_SaveLoadMessageStringEvent_Notify(const KillSDMEvent* event);
+    void BSTEventSource_SaveLoadMessageStringEvent_Notify(const SaveLoadMessageStringEvent* event);
 };
 
 struct KillSDMEventHolder
@@ -2578,29 +2578,29 @@ struct SpinLockGuard
     }
 };
 
-struct SDMTracker
+struct BSTValueEventSource_SaveLoadMessageStringEvent
 {
     uint64_t unk00;
     SDMName name;
     BSFixedString text;
-    bool active;
+    bool OptionalValue_hasValue;
     uint32_t unk1c;
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 
     void BSTValueEventSource_SaveLoadMessageStringEvent_BroadcastEvent();
 };
 
-void SDMTracker::BSTValueEventSource_SaveLoadMessageStringEvent_BroadcastEvent()
+void BSTValueEventSource_SaveLoadMessageStringEvent::BSTValueEventSource_SaveLoadMessageStringEvent_BroadcastEvent()
 {
-    SpinLockGuard guard(&lock);
-    if (active)
+    SpinLockGuard guard(&DataLock);
+    if (OptionalValue_hasValue)
     {
-        KillSDMEvent event(name, text);
+        SaveLoadMessageStringEvent event(name, text);
         GetKillSDMEventHolder()->source.BSTEventSource_SaveLoadMessageStringEvent_Notify(&event);
     }
     else
     {
-        KillSDMEvent event;
+        SaveLoadMessageStringEvent event;
         GetKillSDMEventHolder()->source.BSTEventSource_SaveLoadMessageStringEvent_Notify(&event);
     }
 }
@@ -2738,16 +2738,16 @@ public:
     // BSTValueEventSource<SaveLoadMessageStringEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BSTValueEventSource_SaveLoadMessageStringEvent_BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Drops the held value and announces that there is none.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSource<SaveLoadMessageStringEvent>::ClearValue()
 {
-    BSAutoLock locker(dataLock);
-    optionalValue.Reset();
+    BSAutoLock locker(DataLock);
+    OptionalValue.Reset();
     BSTValueEventSource_SaveLoadMessageStringEvent_BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_ClearValue
@@ -2778,16 +2778,16 @@ struct SaveLoadMessageStringData {
 };
 
 // An optional pair: storage and a "set" flag.
-struct OptionalPair {
+struct BSTOptional_SaveLoadMessageStringData {
     SaveLoadMessageStringData value;   // 00
-    bool set;                  // 10
+    bool hasValue;                  // 10
 };
 
 // Copy-construct the pair into the optional's storage and mark it set.
-void BSTOptional_SaveLoadMessageStringData_Create(OptionalPair* optional, const SaveLoadMessageStringData* arValue)
+void BSTOptional_SaveLoadMessageStringData_Create(BSTOptional_SaveLoadMessageStringData* optional, const SaveLoadMessageStringData* arValue)
 {
     new (&optional->value) SaveLoadMessageStringData(*arValue);
-    optional->set = true;
+    optional->hasValue = true;
 }
 }   // namespace ns_BSTOptional_SaveLoadMessageStringData_Create
 
@@ -2919,7 +2919,7 @@ public:
 // Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
+    BSTEventSink<BSTValueEvent<Event> >* rValueEventSink;
 };
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
@@ -2930,18 +2930,18 @@ public:
 
     BSEventNotifyControl ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event> >* source);
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
 BSEventNotifyControl BSTValueEventSource<HUDEnemyHealthDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent> >* source)
 {
-    BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<HUDEnemyHealthDisplayEvent> >* requester = arEvent.requester;
-    if (optionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<HUDEnemyHealthDisplayEvent>(optionalValue.GetValue()), 0);
+    BSAutoLock locker(DataLock);
+    BSTEventSink<BSTValueEvent<HUDEnemyHealthDisplayEvent> >* requester = arEvent.rValueEventSink;
+    if (OptionalValue.HasValue()) {
+        requester->ProcessEvent(BSTValueEvent<HUDEnemyHealthDisplayEvent>(OptionalValue.GetValue()), 0);
     } else {
         requester->ProcessEvent(BSTValueEvent<HUDEnemyHealthDisplayEvent>(), 0);
     }
@@ -3048,7 +3048,7 @@ public:
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
-    void* data;
+    void* pData;
 };
 
 // The value of SaveLoadMessageStringEvent: two strings.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (a
@@ -3091,7 +3091,7 @@ public:
 // Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
+    BSTEventSink<BSTValueEvent<Event> >* rValueEventSink;
 };
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
@@ -3104,18 +3104,18 @@ public:
     // BSTValueEventSource<SaveLoadMessageStringEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BSTValueEventSource_SaveLoadMessageStringEvent_BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
 BSEventNotifyControl BSTValueEventSource<SaveLoadMessageStringEvent>::ProcessEvent(const BSTValueRequestEvent<SaveLoadMessageStringEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<SaveLoadMessageStringEvent> >* source)
 {
-    BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<SaveLoadMessageStringEvent> >* requester = arEvent.requester;
-    if (optionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<SaveLoadMessageStringEvent>(optionalValue.GetValue()), 0);
+    BSAutoLock locker(DataLock);
+    BSTEventSink<BSTValueEvent<SaveLoadMessageStringEvent> >* requester = arEvent.rValueEventSink;
+    if (OptionalValue.HasValue()) {
+        requester->ProcessEvent(BSTValueEvent<SaveLoadMessageStringEvent>(OptionalValue.GetValue()), 0);
     } else {
         requester->ProcessEvent(BSTValueEvent<SaveLoadMessageStringEvent>(), 0);
     }
@@ -3220,7 +3220,7 @@ public:
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
-    void* data;
+    void* pData;
 };
 
 // The value of SaveLoadMessageStringEvent: two strings.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (a
@@ -3255,16 +3255,16 @@ public:
     // BSTValueEventSource<SaveLoadMessageStringEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Stores the value and sends it.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSource<SaveLoadMessageStringEvent>::SetValue(ValueType& arValue)
 {
-    BSAutoLock locker(dataLock);
-    optionalValue = arValue;
+    BSAutoLock locker(DataLock);
+    OptionalValue = arValue;
     BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_SetValue
@@ -3273,19 +3273,19 @@ void BSTValueEventSource<SaveLoadMessageStringEvent>::SetValue(ValueType& arValu
 namespace ns_BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent {
 template <class T>
 struct BSTValueOptional {
-    bool operator==(const T& a_value) const { return hasValue && value == a_value; }
+    bool operator==(const T& a_value) const { return hasValue && AlignedBuffer == a_value; }
     BSTValueOptional& operator=(const T& a_value)
     {
         if (hasValue) {
-            value = a_value;
+            AlignedBuffer = a_value;
         } else {
-            value = a_value;
+            AlignedBuffer = a_value;
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -3308,8 +3308,8 @@ public:
     bool SetValueIfDifferent(const nsStatsMenuUtils::ConditionBoyFunctor& arValue);
 
     uint64_t unk00;
-    BSTValueOptional<nsStatsMenuUtils::ConditionBoyFunctor> value;   // +0x08
-    BSSpinLock lock;                            // +0x14
+    BSTValueOptional<nsStatsMenuUtils::ConditionBoyFunctor> OptionalValue;   // +0x08
+    BSSpinLock DataLock;                            // +0x14
 };
 
 // src: PC_PDB_2019 0x140a628e0
@@ -3317,10 +3317,10 @@ public:
 template <>
 bool BSTValueEventSource<ConditionBoyEvent>::SetValueIfDifferent(const nsStatsMenuUtils::ConditionBoyFunctor& arValue)
 {
-    BSAutoLock<BSSpinLock> guard(lock);
-    const bool changed = !(value == arValue);
+    BSAutoLock<BSSpinLock> guard(DataLock);
+    const bool changed = !(OptionalValue == arValue);
     if (changed & changed) {
-        value = arValue;
+        OptionalValue = arValue;
         BroadcastEvent();
     }
     return changed;

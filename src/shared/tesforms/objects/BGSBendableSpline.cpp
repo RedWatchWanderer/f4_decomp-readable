@@ -98,9 +98,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -253,7 +253,7 @@ public:
 
     uint8_t pad20[0x68 - 0x20];
     SplineData m_data;              // 68 DNAM
-    BGSTextureSet* m_textureSet;    // 88 TNAM
+    BGSTextureSet* pTextureSet;    // 88 TNAM
 };
 
 // src: symbol map (BGSBendableSpline::Load)
@@ -270,9 +270,9 @@ bool BGSBendableSpline::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -290,7 +290,7 @@ bool BGSBendableSpline::Load(TESFile* apFile)
             break;
         }
         case CHUNK_DNAM:
-            if (apFile->m_formVersion < 0x83)
+            if (apFile->m_currentform_sFormVersion < 0x83)
                 apFile->GetChunkData(&m_data, 0x14);
             else
                 apFile->GetChunkData(&m_data, sizeof(m_data));
@@ -298,7 +298,7 @@ bool BGSBendableSpline::Load(TESFile* apFile)
         case CHUNK_TNAM: {
             uint32_t uiid = 0;
             apFile->GetChunkData(&uiid, sizeof(uiid));
-            m_textureSet = (BGSTextureSet*)(uintptr_t)uiid;
+            pTextureSet = (BGSTextureSet*)(uintptr_t)uiid;
             break;
         }
         case CHUNK_STCP:
@@ -626,13 +626,13 @@ ENUM_FORM_ID GetBGSBendableSplineFactoryFormID(const IFormFactory*)
 
 // @f4 0x1402e7480  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSBendableSpline_53_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSBendableSpline_53 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSBendableSpline_53_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSBendableSpline_53_GetFormName(ConcreteFormFactory_BGSBendableSpline_53* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSBendableSpline_53_GetFormName
 
@@ -650,13 +650,13 @@ OBJECT_CATEGORY_TYPE GetBGSBendableSplineFactoryObjectCategory(const IFormFactor
 
 // @f4 0x1402e74a0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSBendableSpline_53_105_4 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectName(ConcreteObjectFormFactory_BGSBendableSpline_53_105_4* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectName
 

@@ -23,18 +23,18 @@ struct Value {
         ManagedBit = 0x40,
         TypeMask = 0x8f
     };
-    ValueType type;
+    ValueType Type;
     union {
         bool boolean;
         uint32_t integer;
         double number;
         void* object;
         const char* text;
-    } data;
+    } mValue;
     void* DataAux;
 
-    bool IsDisplayObject() const { return (type & TypeMask) == DisplayObject; }
-    bool IsManaged() const { return (type & ManagedBit) != 0; }
+    bool IsDisplayObject() const { return (Type & TypeMask) == DisplayObject; }
+    bool IsManaged() const { return (Type & ManagedBit) != 0; }
     void Release();
 };
 
@@ -45,7 +45,7 @@ bool Scaleform_GFx_Value_ObjectInterface_GetElement(MovieObjectInterface*, void*
 inline void Value::Release()
 {
     if (IsManaged())
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, data.object);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
 }
 
 struct OptionList {
@@ -54,14 +54,14 @@ struct OptionList {
 
     void Read(const Value* args, uint32_t index)
     {
-        Scaleform_GFx_Value_ObjectInterface_GetElement(args->pObjectInterface, args->data.object, index, &option);
+        Scaleform_GFx_Value_ObjectInterface_GetElement(args->pObjectInterface, args->mValue.object, index, &option);
     }
 
     void Set(const char* name, const char* text)
     {
         property.pObjectInterface = nullptr;
-        property.type = Value::String;
-        property.data.text = text;
+        property.Type = Value::String;
+        property.mValue.text = text;
         SetProperty(name);
     }
 
@@ -74,30 +74,30 @@ struct OptionList {
     void Set(const char* name, uint32_t number)
     {
         property.pObjectInterface = nullptr;
-        property.type = Value::UInt;
-        property.data.integer = number;
+        property.Type = Value::UInt;
+        property.mValue.integer = number;
         SetProperty(name);
     }
 
     void Set(const char* name, double number)
     {
         property.pObjectInterface = nullptr;
-        property.type = Value::Number;
-        property.data.number = number;
+        property.Type = Value::Number;
+        property.mValue.number = number;
         SetProperty(name);
     }
 
     void Set(const char* name, bool enabled)
     {
         property.pObjectInterface = nullptr;
-        property.type = Value::Boolean;
-        property.data.boolean = enabled;
+        property.Type = Value::Boolean;
+        property.mValue.boolean = enabled;
         SetProperty(name);
     }
 
     void SetProperty(const char* name)
     {
-        Scaleform_GFx_Value_ObjectInterface_SetMember(option.pObjectInterface, option.data.object, name, &property, option.IsDisplayObject());
+        Scaleform_GFx_Value_ObjectInterface_SetMember(option.pObjectInterface, option.mValue.object, name, &property, option.IsDisplayObject());
         property.Release();
     }
 };
@@ -130,7 +130,7 @@ void StartMenuBase_SendGameplayOptions(StartMenuBase* menu, const Value* arOptio
 {
     OptionList optionObj;
     optionObj.option.pObjectInterface = nullptr;
-    optionObj.option.type = Value::Undefined;
+    optionObj.option.Type = Value::Undefined;
     uint32_t difficulty = StartMenuBase_GetMenuDifficultyLevel(menu);
     optionObj.Get(arOptionArray, 0, 0);
     optionObj.Set("value", difficulty);
@@ -198,8 +198,8 @@ namespace ns_StartMenuBase_SendDisplayOptions {
 struct MovieObjectInterface;
 struct PipboySettings;
 
-struct MovieValue {
-    MovieObjectInterface* objectInterface;
+struct Scaleform_GFx_Value {
+    MovieObjectInterface* pObjectInterface;
     enum ValueType {
         Undefined = 0,
         Boolean = 2,
@@ -209,67 +209,67 @@ struct MovieValue {
         ManagedBit = 0x40,
         TypeMask = 0x8f
     };
-    ValueType type;
+    ValueType Type;
     union {
         bool boolean;
         uint32_t integer;
         double number;
         void* object;
-    } data;
-    void* movie;
+    } mValue;
+    void* DataAux;
 
-    bool IsDisplayObject() const { return (type & TypeMask) == DisplayObject; }
-    bool IsManaged() const { return (type & ManagedBit) != 0; }
+    bool IsDisplayObject() const { return (Type & TypeMask) == DisplayObject; }
+    bool IsManaged() const { return (Type & ManagedBit) != 0; }
     void Release();
 };
 
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieObjectInterface*, MovieValue* reference, void* object);
-bool Scaleform_GFx_Value_ObjectInterface_SetMember(MovieObjectInterface*, void* object, const char* name, MovieValue*, bool isDisplayObject);
-bool Scaleform_GFx_Value_ObjectInterface_GetElement(MovieObjectInterface*, void* array, uint32_t index, MovieValue*);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieObjectInterface*, Scaleform_GFx_Value* reference, void* object);
+bool Scaleform_GFx_Value_ObjectInterface_SetMember(MovieObjectInterface*, void* object, const char* name, Scaleform_GFx_Value*, bool isDisplayObject);
+bool Scaleform_GFx_Value_ObjectInterface_GetElement(MovieObjectInterface*, void* array, uint32_t index, Scaleform_GFx_Value*);
 
-inline void MovieValue::Release()
+inline void Scaleform_GFx_Value::Release()
 {
     if (IsManaged())
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
 }
 
 struct OptionList {
-    MovieValue option;
-    MovieValue property;
+    Scaleform_GFx_Value option;
+    Scaleform_GFx_Value property;
 
-    void Get(const MovieValue* args, uint32_t index, uint32_t id)
+    void Get(const Scaleform_GFx_Value* args, uint32_t index, uint32_t id)
     {
-        Scaleform_GFx_Value_ObjectInterface_GetElement(args->objectInterface, args->data.object, index, &option);
+        Scaleform_GFx_Value_ObjectInterface_GetElement(args->pObjectInterface, args->mValue.object, index, &option);
         Set("ID", id);
     }
 
     void Set(const char* name, uint32_t number)
     {
-        property.objectInterface = nullptr;
-        property.type = MovieValue::UInt;
-        property.data.integer = number;
+        property.pObjectInterface = nullptr;
+        property.Type = Scaleform_GFx_Value::UInt;
+        property.mValue.integer = number;
         SetProperty(name);
     }
 
     void Set(const char* name, double number)
     {
-        property.objectInterface = nullptr;
-        property.type = MovieValue::Number;
-        property.data.number = number;
+        property.pObjectInterface = nullptr;
+        property.Type = Scaleform_GFx_Value::Number;
+        property.mValue.number = number;
         SetProperty(name);
     }
 
     void Set(const char* name, bool enabled)
     {
-        property.objectInterface = nullptr;
-        property.type = MovieValue::Boolean;
-        property.data.boolean = enabled;
+        property.pObjectInterface = nullptr;
+        property.Type = Scaleform_GFx_Value::Boolean;
+        property.mValue.boolean = enabled;
         SetProperty(name);
     }
 
     void SetProperty(const char* name)
     {
-        Scaleform_GFx_Value_ObjectInterface_SetMember(option.objectInterface, option.data.object, name, &property, option.IsDisplayObject());
+        Scaleform_GFx_Value_ObjectInterface_SetMember(option.pObjectInterface, option.mValue.object, name, &property, option.IsDisplayObject());
         property.Release();
     }
 
@@ -303,11 +303,11 @@ inline float Normalize(float current, float min, float max)
     return result;
 }
 
-void StartMenuBase_SendDisplayOptions(void*, const MovieValue* arOptionArray)
+void StartMenuBase_SendDisplayOptions(void*, const Scaleform_GFx_Value* arOptionArray)
 {
     OptionList optionObj;
-    optionObj.option.objectInterface = nullptr;
-    optionObj.option.type = MovieValue::Undefined;
+    optionObj.option.pObjectInterface = nullptr;
+    optionObj.option.Type = Scaleform_GFx_Value::Undefined;
 
     optionObj.Get(arOptionArray, 0, 10);
     optionObj.Set("value", static_cast<double>(Normalize(fLODFadeOutMultActors_uValue_str, fActorLODMin_uValue_str, fActorLODMax_uValue_str)));
@@ -380,8 +380,8 @@ namespace ns_StartMenuBase_OnSettingsValueChange {
 class BSInputDeviceManager {
 public:
     char pad[0x33];
-    bool bGamepadFlagA;
-    bool bGamepadFlagB;
+    bool bQueuedGamepadEnableValue;
+    bool bValueQueued;
 };
 class BSAudioManager {
 public:
@@ -391,7 +391,7 @@ class TESForm {
 public:
     static TESForm *GetFormByNumericID(unsigned int aiSearchID);
     char pad[0x1a];
-    unsigned char formType;
+    unsigned char cFormType;
     char pad2[0x30 - 0x1b];
     char category[8];
 };
@@ -497,8 +497,8 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
     case 4: {
         bool b = adNewValue == 1.0;
         BSInputDeviceManager *m = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-        m->bGamepadFlagA = b;
-        m->bGamepadFlagB = true;
+        m->bQueuedGamepadEnableValue = b;
+        m->bValueQueued = true;
         if (adNewValue == 1.0) Rumble::SetRumble(bGamePadRumble_G_uValue_str);
         else Rumble::SetRumble(false);
         break;
@@ -655,7 +655,7 @@ void StartMenuBase::OnSettingsValueChange(unsigned int auiSettingID, double adNe
     }
     default: {
         TESForm *form = TESForm::GetFormByNumericID(auiSettingID);
-        if (form && form->formType == 0x86) {
+        if (form && form->cFormType == 0x86) {
             BSSoundCategoryHandle catHandle;
             BSSoundCategoryHandle_ctor(&catHandle, (BSISoundCategory *)form->category);
             catHandle.SetVolume(BSAudioUtil::AudioSliderToVolume((float)adNewValue));

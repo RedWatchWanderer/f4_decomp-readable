@@ -59,15 +59,15 @@ public:
 
 class BSImagespaceShader : public BSShader, public ImageSpaceEffect {
 public:
-    const char* name1;
-    const char* name2;
+    const char* pTechniqueName;
+    const char* pFXFilename;
     uint32_t uiVersion;
     uint8_t ucMinTempRegisters;
     uint8_t unk1dd[3];
-    ShaderList<const char*> arr1e0;
-    ShaderList<const char*> arr1f8;
-    ShaderList<const char*> arr210;
-    ShaderList<const char*> arr228;
+    ShaderList<const char*> VertexConstantNamesA;
+    ShaderList<const char*> PixelConstantNamesA;
+    ShaderList<const char*> TextureNamesA;
+    ShaderList<const char*> VSTextureNamesA;
 
     BSImagespaceShader(const char* name);
 };
@@ -77,9 +77,9 @@ BSImagespaceShader::BSImagespaceShader(const char* apFXPFilename)
     , ImageSpaceEffect()
 {
     shaderType = 12;
-    name2 = 0;
-    arr1e0.Push("GeometryOffset");
-    name1 = "ImagespaceShader";
+    pFXFilename = 0;
+    VertexConstantNamesA.Push("GeometryOffset");
+    pTechniqueName = "ImagespaceShader";
     uiVersion = 0;
     ucMinTempRegisters = 0;
 }
@@ -221,17 +221,17 @@ public:
 // src: PC_PDB_2019 constructor signature and the render-pass state.
 class BSRenderPass {
 private:
-    BSShader* shader;
+    BSShader* pCommandBuffer;
     BSShaderProperty* shaderProperty;
     BSGeometry* geometry;
     unsigned int technique;
     unsigned char lightCount;
     unsigned char maxLights;
-    BSLight** lights;
+    BSLight** pInstanceGroupPass;
     BSRenderPass* next;
-    BSRenderPass* nextInGroup;
-    BSRenderPass* commandBuffer;
-    BSRenderPass* vertexConstants;
+    BSRenderPass* ppSceneLights;
+    BSRenderPass* pNext;
+    BSRenderPass* pPassGroupNext;
     void* pixelConstants;
     unsigned int flags;
 };

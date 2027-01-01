@@ -92,8 +92,8 @@ class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 public:
     virtual ~IMenu();
 
-    Scaleform::GFx::Value uiMovieClip;          // 20
-    Scaleform::Ptr<Scaleform::GFx::Movie> uiMovie;  // 40
+    Scaleform::GFx::Value MenuObj;          // 20
+    Scaleform::Ptr<Scaleform::GFx::Movie> pUIMovie;  // 40
     BSFixedString CustomRendererName;          // 48
     BSFixedString MenuName;                    // 50
     unsigned int uiMenuFlags;                  // 58
@@ -183,16 +183,16 @@ FaderMenu::FaderMenu(const UIMessage&)
 
     if (!(NiAbs(1.6f - (float)BSGraphics_gState_uiBackBufferWidth / (float)BSGraphics_gState_uiBackBufferHeight) > 0.0001f))
     {
-        BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "FaderMenu16x10", "root1.Menu_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
+        BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "FaderMenu16x10", "root1.Menu_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
     }
     else
     {
-        BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, uiMovie, "FaderMenu", "root1.Menu_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
+        BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "FaderMenu", "root1.Menu_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
     }
 
-    BSGFxObject::make_unique_ptr(filterHolder, uiMovieClip);
-    BSGFxObject::make_unique_ptr(FadeRect_mc, uiMovieClip, "FadeRect_mc");
-    BSGFxObject::make_unique_ptr(LoadingIcon, uiMovieClip, "SpinnerIcon_mc");
+    BSGFxObject::make_unique_ptr(filterHolder, MenuObj);
+    BSGFxObject::make_unique_ptr(FadeRect_mc, MenuObj, "FadeRect_mc");
+    BSGFxObject::make_unique_ptr(LoadingIcon, MenuObj, "SpinnerIcon_mc");
     LoadingIcon->CreateAndSetFiltersToHUD(PLAYER_SET_COLOR, 1.0f);
 
     BSGFxShaderFXTarget* pLoadingIcon = LoadingIcon.get();
@@ -608,19 +608,19 @@ namespace ns_BSTValueEventSource_FaderMenuDisplayState_BroadcastEvent {
 template <class T> class BSTOptional {
 public:
     bool HasValue() const { return hasValue; }
-    const T& GetValue() const { return value; }
+    const T& GetValue() const { return AlignedBuffer; }
 
-    T value;       // +0x00
+    T AlignedBuffer;       // +0x00
     bool hasValue; // +0x10
 };
 
 class FaderMenuDisplayState {
 public:
-    FaderMenuDisplayState() : hasColor(false) {}
-    explicit FaderMenuDisplayState(const NiColorA& fadeColor) : color(fadeColor), hasColor(true) {}
+    FaderMenuDisplayState() : OptionalValue_hasValue(false) {}
+    explicit FaderMenuDisplayState(const NiColorA& fadeColor) : color(fadeColor), OptionalValue_hasValue(true) {}
 
     NiColorA color; // +0x00
-    bool hasColor;  // +0x10
+    bool OptionalValue_hasValue;  // +0x10
 };
 
 template <class T> class BSTEventSource {
@@ -699,21 +699,21 @@ struct BSAutoLock {
 // A value that may be absent.  src: modding community (Buffout 4 PDB)
 template <class T>
 struct BSTOptional {
-    bool operator==(const T& other) const { return HasValue() && value == other; }
+    bool operator==(const T& other) const { return HasValue() && AlignedBuffer == other; }
     bool HasValue() const { return hasValue; }
 
     BSTOptional& operator=(const T& other)
     {
         if (HasValue()) {
-            value = other;
+            AlignedBuffer = other;
         } else {
-            new (&value) T(other);
+            new (&AlignedBuffer) T(other);
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -756,17 +756,17 @@ public:
     // BSTValueEventSource<FaderMenuDisplayState>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Drops the held value and announces it, when there is one.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSource<FaderMenuDisplayState>::ClearValueIfHasValue()
 {
-    BSAutoLock locker(dataLock);
-    if (optionalValue.HasValue()) {
-        optionalValue.hasValue = false;
+    BSAutoLock locker(DataLock);
+    if (OptionalValue.HasValue()) {
+        OptionalValue.hasValue = false;
         BroadcastEvent();
     }
 }
@@ -868,21 +868,21 @@ struct BSAutoLock {
 // A value that may be absent.  src: modding community (Buffout 4 PDB)
 template <class T>
 struct BSTOptional {
-    bool operator==(const T& other) const { return HasValue() && value == other; }
+    bool operator==(const T& other) const { return HasValue() && AlignedBuffer == other; }
     bool HasValue() const { return hasValue; }
 
     BSTOptional& operator=(const T& other)
     {
         if (HasValue()) {
-            value = other;
+            AlignedBuffer = other;
         } else {
-            new (&value) T(other);
+            new (&AlignedBuffer) T(other);
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -914,7 +914,7 @@ struct BSTValueEvent {
     BSTValueEvent() { optionalValue.hasValue = false; }
     explicit BSTValueEvent(const ValueType& value)
     {
-        optionalValue.value = value;
+        optionalValue.AlignedBuffer = value;
         optionalValue.hasValue = true;
     }
 
@@ -939,7 +939,7 @@ public:
 // Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
+    BSTEventSink<BSTValueEvent<Event> >* rValueEventSink;
 };
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
@@ -950,18 +950,18 @@ public:
 
     BSEventNotifyControl ProcessEvent(const BSTValueRequestEvent<Event>& event, BSTEventSource<BSTValueRequestEvent<Event> >* source);
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
 BSEventNotifyControl BSTValueEventSource<FaderMenuDisplayState>::ProcessEvent(const BSTValueRequestEvent<FaderMenuDisplayState>& arEvent, BSTEventSource<BSTValueRequestEvent<FaderMenuDisplayState> >* source)
 {
-    BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<FaderMenuDisplayState> >* requester = arEvent.requester;
-    if (optionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<FaderMenuDisplayState>(optionalValue.value), 0);
+    BSAutoLock locker(DataLock);
+    BSTEventSink<BSTValueEvent<FaderMenuDisplayState> >* requester = arEvent.rValueEventSink;
+    if (OptionalValue.HasValue()) {
+        requester->ProcessEvent(BSTValueEvent<FaderMenuDisplayState>(OptionalValue.AlignedBuffer), 0);
     } else {
         requester->ProcessEvent(BSTValueEvent<FaderMenuDisplayState>(), 0);
     }

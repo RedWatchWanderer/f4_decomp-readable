@@ -177,7 +177,7 @@ struct ShaderPair
     const VertexShaderDesc* VertexDesc;
     const ShaderDesc* PixelDesc;
     VertexShader* Vertex;
-    PixelShader* Pixel;
+    PixelShader* pFDesc;
     ID3D11InputLayout* Layout;
 };
 
@@ -234,11 +234,11 @@ public:
         memset(AppliedTextures, 0, sizeof(AppliedTextures));
     }
 
-    const ShaderPair& GetCurrentShaders() const { return CurrentShaders; }
+    const ShaderPair& GetCurrentShaders() const { return CurShaders; }
 
 private:
-    HAL* RenderHAL;
-    ShaderPair CurrentShaders;
+    HAL* pHal;
+    ShaderPair CurShaders;
     ID3D11SamplerState* AppliedSamplers[3];
 };
 }
@@ -1640,20 +1640,20 @@ namespace ns_Scaleform_Render_ShaderInterfaceBase_SetMatrix_MatrixPoolImpl {
 // src: PC_PDB_2019 0x142151290
 extern const unsigned char Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[16][5];
 namespace Scaleform { namespace Render {
-template<class T> class Matrix2x4 { public: T rows[2][4]; void SetToAppend(const Matrix2x4&,const Matrix2x4&,const Matrix2x4&); };
-template<class T> class Matrix3x4 { public: T rows[3][4]; void MultiplyMatrix(const Matrix3x4&,const Matrix2x4<T>&); };
-template<class T> class Matrix4x4 { public: T rows[4][4]; void MultiplyMatrix(const Matrix4x4&,const Matrix3x4<T>&); };
-class MatrixState { public: char matrixData[0x1e0]; Matrix2x4<float> viewport; const Matrix4x4<float>& GetUVP() const; };
+template<class T> class Matrix2x4 { public: T M[2][4]; void SetToAppend(const Matrix2x4&,const Matrix2x4&,const Matrix2x4&); };
+template<class T> class Matrix3x4 { public: T M[3][4]; void MultiplyMatrix(const Matrix3x4&,const Matrix2x4<T>&); };
+template<class T> class Matrix4x4 { public: T M[4][4]; void MultiplyMatrix(const Matrix4x4&,const Matrix3x4<T>&); };
+class MatrixState { public: char matrixData[0x1e0]; Matrix2x4<float> UserView; const Matrix4x4<float>& GetUVP() const; };
 namespace MatrixPoolImpl {
 struct DataHeader { void* owner; unsigned refs; unsigned short size; unsigned char units,format; };
 class HMatrix {
-public: DataHeader** handle;
+public: DataHeader** pHandle;
     template<class M> const M& Get() const {
-        DataHeader* data=*handle;
+        DataHeader* data=*pHandle;
         int offset = Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable[data->format&15][4]*16;
         return *reinterpret_cast<const M*>(reinterpret_cast<const char*>(data+1)+offset);
     }
-    bool Has3D() const { return ((*handle)->format & 16)!=0; }
+    bool Has3D() const { return ((*pHandle)->format & 16)!=0; }
 };
 }
 namespace D3D1x { struct Uniform; struct ShaderPair; }
@@ -1668,11 +1668,11 @@ template<> void ShaderInterfaceBase<D3D1x::Uniform,D3D1x::ShaderPair>::SetMatrix
         model.MultiplyMatrix(m2.Get<Matrix3x4<float> >(),m1);
         __declspec(align(16)) Matrix4x4<float> m;
         m.MultiplyMatrix(Matrices->GetUVP(),model);
-        SetUniform(sd,var,m.rows[0],16,index,batch);
+        SetUniform(sd,var,m.M[0],16,index,batch);
     } else {
         __declspec(align(16)) Matrix2x4<float> m;
-        m.SetToAppend(m1,m2.Get<Matrix2x4<float> >(),Matrices->viewport);
-        SetUniform(sd,var,m.rows[0],8,index*2,batch);
+        m.SetToAppend(m1,m2.Get<Matrix2x4<float> >(),Matrices->UserView);
+        SetUniform(sd,var,m.M[0],8,index*2,batch);
     }
 }
 }}
@@ -2330,7 +2330,7 @@ struct RenderTarget {
     virtual void Release() = 0;
 
     uint8_t unk08[0x18];
-    RenderTargetState* state;
+    RenderTargetState* pRenderTargetData;
 };
 
 struct ID3D11DeviceContext {
@@ -2376,28 +2376,28 @@ struct RefCountImpl {
 
 struct MatrixState {
     uint8_t unk00[0x288];
-    RefCountImpl* refCount;
+    RefCountImpl* S3DImpl;
 };
 
 struct RenderTargetEntry {
     RenderTargetEntry()
     {
-        target = 0;
+        pRenderTarget = 0;
         Scaleform_Render_MatrixState_ctor_Render_HAL(&matrixState);
     }
 
-    RenderTarget* target;
+    RenderTarget* pRenderTarget;
     uint64_t unk08;
     MatrixState matrixState;
     uint8_t unk2a0[0x30];
     __m128i unk2d0;
     uint64_t unk2e0;
     uint64_t unk2e8;
-    uint32_t unk2f0;
-    uint32_t unk2f4;
+    uint32_t OldViewport_Width;
+    uint32_t OldViewport_Height;
     uint64_t unk2f8;
     uint64_t unk300;
-    uint32_t unk308;
+    uint32_t OldViewport_Flags;
     uint8_t unk30c[4];
 };
 
@@ -2422,7 +2422,7 @@ struct HAL {
     uint8_t unk11[0x267];
     RenderTargetArray renderTargets;
     uint8_t unk288[0x38408];
-    ID3D11DeviceContext* context;
+    ID3D11DeviceContext* pDeviceContext;
 };
 
 // src: PC_PDB_2019 0x142151cf0
@@ -2436,30 +2436,30 @@ bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* ptarget,
 
     RenderTargetEntry entry;
 
-    RenderTargetState* state = ptarget->state;
+    RenderTargetState* state = ptarget->pRenderTargetData;
 
     entry.unk2d0 = _mm_setzero_si128();
     entry.unk2e0 = 0;
     entry.unk2e8 = 0;
     entry.unk300 = 0;
     entry.unk2f8 = 0;
-    entry.unk308 = 0;
-    entry.unk2f4 = 1;
-    entry.unk2f0 = 1;
+    entry.OldViewport_Flags = 0;
+    entry.OldViewport_Height = 1;
+    entry.OldViewport_Width = 1;
 
     void* prtView = state->object;
 
     if (setState) {
         void* extra = state->unk28;
-        hal->context->OMSetRenderTargets(1, &prtView, extra);
+        hal->pDeviceContext->OMSetRenderTargets(1, &prtView, extra);
     }
 
     ptarget->AddRef();
 
-    if (entry.target)
-        entry.target->Release();
+    if (entry.pRenderTarget)
+        entry.pRenderTarget->Release();
 
-    entry.target = ptarget;
+    entry.pRenderTarget = ptarget;
 
     if (hal->renderTargets.size > 0) {
         Scaleform_Render_HAL_RenderTargetEntry_operator_assign(&hal->renderTargets.data[0], &entry);
@@ -2471,13 +2471,13 @@ bool Scaleform_Render_D3D1x_HAL_SetRenderTarget(HAL* hal, RenderTarget* ptarget,
             Scaleform_Render_HAL_RenderTargetEntry_ctor_D3D1x_HAL(dst, &entry);
     }
 
-    if (entry.matrixState.refCount)
-        Scaleform_RefCountImpl_Release(entry.matrixState.refCount);
+    if (entry.matrixState.S3DImpl)
+        Scaleform_RefCountImpl_Release(entry.matrixState.S3DImpl);
 
     Scaleform_RefCountImplCore_dtor(&entry.matrixState);
 
-    if (entry.target)
-        entry.target->Release();
+    if (entry.pRenderTarget)
+        entry.pRenderTarget->Release();
 
     return true;
 }
@@ -2631,7 +2631,7 @@ class HAL {
     unsigned char renderState[0x38688];
     ID3D11Device* pDevice;
     unsigned char shaderState[0x4d8];
-    ID3D11Buffer* pConstantBuffers[8];
+    ID3D11Buffer* ConstantBuffers[8];
 
 public:
     bool createConstantBuffers();
@@ -2640,14 +2640,14 @@ public:
 // src: PC_PDB_2019 0x142153120
 bool HAL::createConstantBuffers() {
     // CreateBuffer stores its owned references directly in the slots used by teardown.
-    memset(pConstantBuffers, 0, sizeof(pConstantBuffers));
+    memset(ConstantBuffers, 0, sizeof(ConstantBuffers));
     D3D11_BUFFER_DESC desc = {};
     for (unsigned index = 0; index < 8; ++index) {
         desc.ByteWidth = 0x40c0;
         desc.Usage = D3D11_USAGE_DYNAMIC;
         desc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
         desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-        if (FAILED(pDevice->CreateBuffer(&desc, nullptr, &pConstantBuffers[index])))
+        if (FAILED(pDevice->CreateBuffer(&desc, nullptr, &ConstantBuffers[index])))
             return false;
     }
     return true;
@@ -2776,12 +2776,12 @@ protected:
         SetMethods(methods);
         Type = type;
         pManager = manager;
-        pData = nullptr;
+        pRenderTargetData = nullptr;
         BufferSize = Size<unsigned long>(size.Width, size.Height);
     }
 
     RenderBuffer(RenderBufferType type, unsigned long width, unsigned long height)
-        : Type(type), pManager(nullptr), pData(nullptr), BufferSize(width, height)
+        : Type(type), pManager(nullptr), pRenderTargetData(nullptr), BufferSize(width, height)
     {
     }
 
@@ -2804,7 +2804,7 @@ protected:
 
     RenderBufferType Type;
     RenderBufferManager* pManager;
-    class RenderTargetData* pData;
+    class RenderTargetData* pRenderTargetData;
     Size<unsigned long> BufferSize;
 };
 

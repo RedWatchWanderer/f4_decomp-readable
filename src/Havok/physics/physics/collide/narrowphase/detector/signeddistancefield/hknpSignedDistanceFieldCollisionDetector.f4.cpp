@@ -89,7 +89,7 @@ public:
     {
     public:
         Block* m_startBlock;                // 00
-        hkUint16 m_startByteOffset;         // 08
+        hkUint16 m_startByteLocation;         // 08
         hkUint16 m_startBlockNumElements;   // 0a
         int m_numElements;                  // 0c
     };

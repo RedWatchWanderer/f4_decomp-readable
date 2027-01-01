@@ -98,14 +98,14 @@ namespace Scaleform
             {
             public:
                 const Highlighter* pManager;
-                size_t CurTextPos;
+                size_t CurAdjStartPos;
                 size_t NumGlyphs;
                 HighlightDesc CurDesc;
 
                 HighlighterPosIterator()
                 {
                     NumGlyphs = 0;
-                    CurTextPos = 0;
+                    CurAdjStartPos = 0;
                 }
 
                 void operator+=(size_t p);

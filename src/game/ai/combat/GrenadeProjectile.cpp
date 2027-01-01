@@ -84,7 +84,7 @@ struct GrenadeProjectile
 	void** pVtable50;
 	void** pVtable58;
 	char pad60[0x210];
-	unsigned __int64 u270;
+	unsigned __int64 pDecalGroup;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -112,12 +112,12 @@ void GrenadeProjectile_dtor(GrenadeProjectile* apThis)
 	apThis->pVtable48 = GrenadeProjectile_vftable_IAnimationGraphManagerHolder;
 	apThis->pVtable50 = GrenadeProjectile_vftable_IKeywordFormBase;
 	apThis->pVtable58 = GrenadeProjectile_vftable_ActorValueOwner;
-	unsigned __int64 u2702 = apThis->u270;
+	unsigned __int64 u2702 = apThis->pDecalGroup;
 	if (u2702)
 	{
 	BGSDecalGroup_RemoveAllDecals(u2702);
 	}
-	unsigned __int64 u2703 = apThis->u270;
+	unsigned __int64 u2703 = apThis->pDecalGroup;
 	if (u2703)
 	{
 	BGSDecalGroup_dtor(u2703);
@@ -335,13 +335,13 @@ class GrenadeProjectile : public Projectile
 public:
     void OnKill();   // src: CommonLibF4 Projectiles.h (Projectile slot CC; vtable from the f4decomp symbol map)
 
-    BGSDecalGroup* decalGroup;   // 270
+    BGSDecalGroup* pDecalGroup;   // 270
 };
 
 void GrenadeProjectile::OnKill()
 {
-    if (decalGroup)
-        decalGroup->BGSDecalGroup_RemoveAllDecals();
+    if (pDecalGroup)
+        pDecalGroup->BGSDecalGroup_RemoveAllDecals();
     Set3D(NULL, true);
 }
 }   // namespace ns_GrenadeProjectile_OnKill
@@ -404,20 +404,20 @@ struct hknpContactSolverEvent : public hknpBinaryBodyEvent
 {
     __forceinline hknpShapeKey getShapeKeyA() const
     {
-        if (m_isSingleManifold == 1)
+        if (m_contactSolverType == 1)
             return m_contactJacobian->m_manifolds[m_manifoldIndex].m_shapeKeyA;
         return hknpStreamContactJacobianUtil::getJacModMfoldData(hknpStreamContactJacobianUtil::getJacModHdr(m_contactJacobian))->m_shapeKeyA;
     }
     __forceinline hknpShapeKey getShapeKeyB() const
     {
-        if (m_isSingleManifold == 1)
+        if (m_contactSolverType == 1)
             return m_contactJacobian->m_manifolds[m_manifoldIndex].m_shapeKeyB;
         return hknpStreamContactJacobianUtil::getJacModMfoldData(hknpStreamContactJacobianUtil::getJacModHdr(m_contactJacobian))->m_shapeKeyB;
     }
 
     const hknpStreamContactJacobian* m_contactJacobian;   // 10
     hkUint8 m_manifoldIndex;                              // 18
-    hkUint8 m_isSingleManifold;                           // 19
+    hkUint8 m_contactSolverType;                           // 19
 };
 
 struct hknpContactImpulseEvent : public hknpContactSolverEvent
@@ -481,7 +481,7 @@ class bhkWorld
 {
 public:
     hkUint8 pad00[0x60];
-    hknpBSWorld* pWorld;   // 60
+    hknpBSWorld* spWorldNP;   // 60
 };
 
 class TESObjectCELL
@@ -545,18 +545,18 @@ public:
 
     struct __declspec(align(16)) ImpactCreation
     {
-        NiPoint3A kLocation;            // 00
-        NiPoint3A kNormal;              // 10
+        NiPoint3A ContactPoint;            // 00
+        NiPoint3A ContactNormal;              // 10
         TESObjectREFR* pCollidee;       // 20
-        hkUint32 uiBodyData;            // 28
-        hknpBodyId kBodyId;             // 2C
-        hknpShapeKey uiShapeKey;        // 30
-        bool bUnk34;                // 34
-        bool bUnk35;                // 35
-        bool bUnk36;                // 36
+        hkUint32 CollisionFilter;            // 28
+        hknpBodyId CollisionBodyId;             // 2C
+        hknpShapeKey iCollisionShapeKey;        // 30
+        bool bSpellCast;                // 34
+        bool bBackface;                // 35
+        bool bTrigger;                // 36
 
         ImpactCreation(const NiPoint3A& arLocation, const NiPoint3A& arNormal, TESObjectREFR* apCollidee, hkUint32 auiBodyData, const hknpBodyId& aBodyId, hknpShapeKey auiShapeKey)
-            : kLocation(arLocation), kNormal(arNormal), pCollidee(apCollidee), uiBodyData(auiBodyData), kBodyId(aBodyId), uiShapeKey(auiShapeKey), bUnk34(false), bUnk35(false), bUnk36(false)
+            : ContactPoint(arLocation), ContactNormal(arNormal), pCollidee(apCollidee), CollisionFilter(auiBodyData), CollisionBodyId(aBodyId), iCollisionShapeKey(auiShapeKey), bSpellCast(false), bBackface(false), bTrigger(false)
         {
         }
     };
@@ -583,13 +583,13 @@ void GrenadeProjectile::ReportCollision(const hknpContactImpulseEvent& arEvent, 
     if (kImpacts.size == 0 && pWorld && arEvent.m_status == hknpContactImpulseEvent::STATUS_STARTED)
     {
         unsigned int uibodyIndex = 1;
-        TESObjectREFR* pref = TESHavokUtilities::FindBodyIdRef(*pWorld->pWorld, arEvent.m_bodyIds[1]);
+        TESObjectREFR* pref = TESHavokUtilities::FindBodyIdRef(*pWorld->spWorldNP, arEvent.m_bodyIds[1]);
         if (pref == this)
         {
             uibodyIndex = 0;
-            pref = TESHavokUtilities::FindBodyIdRef(*pWorld->pWorld, arEvent.m_bodyIds[0]);
+            pref = TESHavokUtilities::FindBodyIdRef(*pWorld->spWorldNP, arEvent.m_bodyIds[0]);
         }
-        const hknpBody& kBody = pWorld->pWorld->getBody(arEvent.m_bodyIds[uibodyIndex]);
+        const hknpBody& kBody = pWorld->spWorldNP->getBody(arEvent.m_bodyIds[uibodyIndex]);
         hknpShapeKey uiShapeKey = uibodyIndex == 1 ? arEvent.getShapeKeyB() : arEvent.getShapeKeyA();
         ImpactCreation impactCData(arContactPoint, uibodyIndex == 1 ? arContactNormal : -arContactNormal, pref, kBody.m_44, arEvent.m_bodyIds[uibodyIndex], uiShapeKey);
         AddImpact(impactCData);
@@ -692,18 +692,18 @@ class Projectile {
 public:
     // What a projectile hit and where.
     struct ImpactCreation {
-        NiPoint3A location;          // 0x00
-        NiPoint3A normal;            // 0x10
-        TESObjectREFR* collidee;     // 0x20
-        CFilter collideeFilter;      // 0x28
+        NiPoint3A ContactPoint;          // 0x00
+        NiPoint3A ContactNormal;            // 0x10
+        TESObjectREFR* pCollidee;     // 0x20
+        CFilter CollisionFilter;      // 0x28
         CFilter sourceFilter;        // 0x2C
-        uint32_t bodyID;             // 0x30
-        uint8_t unk34;
-        uint8_t unk35;
-        uint8_t unk36;
+        uint32_t iCollisionShapeKey;             // 0x30
+        uint8_t bSpellCast;
+        uint8_t bBackface;
+        uint8_t bTrigger;
 
         ImpactCreation(const NiPoint3A& point, const NiPoint3A& direction, TESObjectREFR* ref, CFilter refFilter, CFilter filter)
-            : location(point), normal(direction), collidee(ref), collideeFilter(refFilter), sourceFilter(filter), bodyID(0xFFFFFFFF), unk34(0), unk35(0), unk36(0) {}
+            : ContactPoint(point), ContactNormal(direction), pCollidee(ref), CollisionFilter(refFilter), sourceFilter(filter), iCollisionShapeKey(0xFFFFFFFF), bSpellCast(0), bBackface(0), bTrigger(0) {}
     };
 
     virtual void v000();
@@ -1492,7 +1492,7 @@ public:
 
     void GrenadeProjectile_HitBackToShooter();
 
-    uint64_t unk08;
+    uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -1503,29 +1503,29 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    uint64_t unk80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unk88;
     uint64_t unk90;
-    uint64_t unk98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t unkD8;
-    uint64_t unkE0;
+    uint64_t data_pObjectReference;
     uint64_t unkE8;
-    uint64_t unkF0;
-    uint64_t unkF8;
-    uint64_t unk100;
+    uint64_t pLoadedData;
+    uint64_t pInventoryList;
+    uint64_t spExtraList;
     uint64_t unk108;
-    uint64_t unk110;
+    uint64_t ImpactsA_pBuffer;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
@@ -1537,21 +1537,21 @@ public:
     uint64_t unk158;
     uint64_t unk160;
     uint64_t unk168;
-    uint64_t unk170;
-    uint64_t unk178;
+    uint64_t spCollisionObject;
+    uint64_t spDroppedRefr;
     uint64_t unk180;
     uint64_t unk188;
     uint64_t unk190;
-    uint64_t unk198;
-    uint64_t unk1A0;
-    uint32_t unk1A8;
+    uint64_t spLight;
+    uint64_t spActorCause;
+    uint32_t hShooter;
 };
 
 // When the count at 0x1A8 is non-zero and the reference has a body, sets the body's value to the zero point and
 // refreshes the reference.
 void Reference::GrenadeProjectile_HitBackToShooter()
 {
-    if (unk1A8 != 0 && GetBody()) {
+    if (hShooter != 0 && GetBody()) {
         bhkUtilFunctions_AddVelocity_NiPoint3(GetBody(), NiPoint3_ZERO, true);
         UpdateBody();
     }
@@ -1840,13 +1840,13 @@ class GrenadeProjectile : public Projectile
 public:
     void GrenadeProjectile_SaveGame(BGSSaveFormBuffer* buffer);
 
-    BGSDecalGroup* decalGroup;
+    BGSDecalGroup* pDecalGroup;
 };
 
 void GrenadeProjectile::GrenadeProjectile_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     Projectile::Projectile_SaveGame(apSaveGameBuffer);
-    decalGroup->BGSDecalGroup_SaveDecalGroup(apSaveGameBuffer);
+    pDecalGroup->BGSDecalGroup_SaveDecalGroup(apSaveGameBuffer);
 }
 }   // namespace ns_GrenadeProjectile_SaveGame
 
@@ -1946,14 +1946,14 @@ class GrenadeProjectile : public Projectile
 public:
     void GrenadeProjectile_Revert(BGSLoadFormBuffer* buffer);
 
-    BGSDecalGroup* decalGroup;
-    bool collisionGroupReset;
+    BGSDecalGroup* pDecalGroup;
+    bool bCollisionGroupReset;
 };
 
 void GrenadeProjectile::GrenadeProjectile_Revert(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Projectile::Projectile_Revert(apLoadGameBuffer);
-    collisionGroupReset = false;
+    bCollisionGroupReset = false;
 }
 }   // namespace ns_GrenadeProjectile_Revert
 

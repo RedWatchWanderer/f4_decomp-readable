@@ -60,9 +60,9 @@ public:
     class Error {
     public:
         int ID;
-        ASStringNode* Msg;
+        ASStringNode* Message;
         Error(ErrorID id, VM& vm) throw();
-        ~Error() throw() { Msg->Release(); }
+        ~Error() throw() { Message->Release(); }
     };
     void ThrowSecurityError(const Error& e) throw();
 };
@@ -92,7 +92,7 @@ class ArrayBase {
 public:
     void* vfptr;
     unsigned char Fixed;
-    void* pClass;
+    void* VMRef;
 };
 
 template <class T>
@@ -116,7 +116,7 @@ public:
         InstanceTraits::Traits::ClassInfo* info = t.pClass;
         void* owner = info->pOwner;
         V.Fixed = 0;
-        V.pClass = info;
+        V.VMRef = info;
         V.vfptr = Scaleform_GFx_AS3_VectorBase_Scaleform_GFx_AS3_Value_vftable;
         V.pData = 0;
         V.Size = 0;
@@ -126,7 +126,7 @@ public:
     void PushBack(const Value& v) throw()
     {
         if (V.Fixed) {
-            VM* vm = (VM*)V.pClass;
+            VM* vm = (VM*)V.VMRef;
             vm->ThrowSecurityError(VM::Error(VM::eSecurityError, *vm));
         }
         if (!V.Fixed)

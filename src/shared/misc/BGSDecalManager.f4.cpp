@@ -282,13 +282,13 @@ extern SettingT<GameSettingCollection> fDecalLODStart;   // the decal distance
 namespace {
     struct DoAddDecal {
         DoAddDecal(DECAL_CREATION_DATA& arData, unsigned int auiCount, bool abForce, bool abSceneGraph)
-            : pData(&arData), uiCount(auiCount), uiAdded(0), bForce(abForce), bSceneGraph(abSceneGraph) {}
+            : rDecalData(&arData), uiSkinnedDecalsThisFrame(auiCount), uiCurrTriIndex(0), bForceAdd(abForce), bUseTriIndex(abSceneGraph) {}
 
-        DECAL_CREATION_DATA* pData;
-        unsigned int uiCount;
-        unsigned int uiAdded;
-        bool bForce;
-        bool bSceneGraph;
+        DECAL_CREATION_DATA* rDecalData;
+        unsigned int uiSkinnedDecalsThisFrame;
+        unsigned int uiCurrTriIndex;
+        bool bForceAdd;
+        bool bUseTriIndex;
     };
 }
 
@@ -403,8 +403,8 @@ class BGSDecalManager
 public:
 	struct PendingSkinnedDecal
 	{
-		NiPointer<BSTempEffectGeometryDecal> spDecal;
-		NiPointer<NiAVObject> spTarget;
+		NiPointer<BSTempEffectGeometryDecal> spTempEffect;
+		NiPointer<NiAVObject> spTargetGeom;
 		unsigned __int64 uiUnk10;   // 0x10, not touched here (an 8-byte field sizes the local to 0x18, the frame to 0x40)
 	};
 
@@ -427,15 +427,15 @@ void BGSDecalManager::ProcessQueuedSkinnedDecals()
 	while (uiCount && PendingSkinnedDecalAttachQueue.TryPop(decal))
 	{
 		--uiCount;
-		if (decal.spTarget->GetRefCount() > 1)
+		if (decal.spTargetGeom->GetRefCount() > 1)
 		{
-			decal.spDecal->DecalProjection();
-			decal.spDecal->Attach();
+			decal.spTempEffect->DecalProjection();
+			decal.spTempEffect->Attach();
 		}
 		else
 		{
-			decal.spDecal = 0;
-			decal.spTarget = 0;
+			decal.spTempEffect = 0;
+			decal.spTargetGeom = 0;
 		}
 	}
 }
@@ -478,7 +478,7 @@ public:
     void SetName(const BSFixedString& arName) { NiObjectNET_SetName(arName); }
 
     char pad10[0x108 - 0x10];
-    uint64_t uiFlags;
+    uint64_t m_uFlags;
 };
 
 class NiNode : public NiAVObject
@@ -665,9 +665,9 @@ private:
     void UpdateDecalLighting(NiAVObject& arObject, uint16_t& arIndex);
 public:
     char pad00[0x10];
-    uint32_t uiDecalNodeCount;
+    uint32_t uiSkinnedDecalCount;
     char pad14[0x21b8 - 0x14];
-    DecalArrayT DecalArray;
+    DecalArrayT kDecalA;
 };
 
 extern BSFixedString FixedStrings_strSkinnedDecalNode;
@@ -694,9 +694,9 @@ void BGSDecalManager::LoadAllDecals(BGSLoadGameBuffer* apLoadGameBuffer)
             BSFadeNode* pparent = BSFadeNode::FindParentFadeNode(pEffect->GetGeometry());
             if (pparent) {
                 pparent->IncRefCount();
-                pparent->uiFlags &= ~0x40000000ull;
+                pparent->m_uFlags &= ~0x40000000ull;
             }
-            DecalArray.push_back(pEffect);
+            kDecalA.push_back(pEffect);
             if (pparent)
                 pparent->DecRefCount();
         } else {
@@ -719,7 +719,7 @@ void BGSDecalManager::LoadAllDecals(BGSLoadGameBuffer* apLoadGameBuffer)
                     NiNode* pChild = new NiNode(0);
                     pChild->SetName(FixedStrings_strSkinnedDecalNode);
                     pDecalNode->AttachChild(pChild, true);
-                    ++uiDecalNodeCount;
+                    ++uiSkinnedDecalCount;
                 }
             }
         }
@@ -863,8 +863,8 @@ public:
 
 	hkUint64 unknown000;
 	hkUint64 unknown008;
-	hkUint64 unknown010;
-	hkUint64 unknown018;
+	hkUint64 m_bodyManager_m_world;
+	hkUint64 m_bodyManager_m_motionManager;
 	hkArray<hknpBody> m_bodies;       // 0x20
 	hkUint64 unknown030[0xcc];
 	hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
@@ -877,7 +877,7 @@ public:
 	bool PickObject(class bhkPickData& arPickData);
 
 	hkUint64 unknown000[0xc];
-	hknpBSWorld* pWorld;   // 0x60
+	hknpBSWorld* spWorldNP;   // 0x60
 };
 
 class TESObjectCELL
@@ -1084,7 +1084,7 @@ public:
 	float fSpecular;                        // 0xb0
 	float fDecalEpsilon;                    // 0xb4
 	float fPlacementRadius;                 // 0xb8
-	NiColor kVertexColor;                   // 0xbc
+	NiColor fVertexColor;                   // 0xbc
 	int iBodyParts;                         // 0xc8
 	unsigned char cSubTex;                  // 0xcc
 	bool bPermanent;                        // 0xcd
@@ -1281,14 +1281,14 @@ void BGSDecalEmitter::Update()
 			for (unsigned int i = 0; !bdecalApplied && i < uiNumHits; ++i)
 			{
 				const hknpCollisionResult& rHit = collector.getHits()[i];
-				hknpBSWorld* pHkWorld = pw->pWorld;
+				hknpBSWorld* pHkWorld = pw->spWorldNP;
 				const hknpBody& rBody = pHkWorld->getBody(rHit.m_hitBodyInfo.m_bodyId);
 
 				AlignedPoint3A hitpos(_mm_mul_ps(rHit.m_position.m_quad, vHk2BSScaleSC_BGSDecalManager));
 				AlignedPoint3A hitnormal(rHit.m_normal.m_quad);
 				bool bIsCharacter = (rBody.m_qualityId == 1 || (&rBody.m_qualityId)[0] == 7);
 
-				NiPointer<TESObjectREFR> spReference = TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions::GetAVObjectFromBodyID(*pw->pWorld, rHit.m_hitBodyInfo.m_bodyId));
+				NiPointer<TESObjectREFR> spReference = TESObjectREFR_FindReferenceFor3D(bhkUtilFunctions::GetAVObjectFromBodyID(*pw->spWorldNP, rHit.m_hitBodyInfo.m_bodyId));
 
 				if (!bIsCharacter && (!spReference || !BGSDecalManager::IsValidDecalImpact(spReference)))
 					continue;
@@ -1324,7 +1324,7 @@ void BGSDecalEmitter::Update()
 				data.fSpecular = pDecalImpactData->DData.fShininess;
 				data.fDecalEpsilon = pDecalImpactData->fAngleThreshold;
 				data.fPlacementRadius = pDecalImpactData->fPlacementRadius;
-				data.kVertexColor = NiColor(pDecalImpactData->DData.ucColorR * (1.0f / 255.0f), pDecalImpactData->DData.ucColorG * (1.0f / 255.0f),
+				data.fVertexColor = NiColor(pDecalImpactData->DData.ucColorR * (1.0f / 255.0f), pDecalImpactData->DData.ucColorG * (1.0f / 255.0f),
 					(&pDecalImpactData->DData.ucColorB)[0] * (1.0f / 255.0f));
 
 				pHitCell->AddDecal(data, false);
@@ -1382,19 +1382,19 @@ public:
 class BSMultiBoundOBB : public BSMultiBoundShape
 {
 public:
-    NiPoint3A m_kCenter;
-    NiPoint3A m_kSize;
-    NiMatrix3 m_kRotation;
+    NiPoint3A Center;
+    NiPoint3A HalfExtents;
+    NiMatrix3 Axis;
 
     BSMultiBoundOBB(const NiPoint3& center, const NiPoint3& size, const NiMatrix3& rotation)
     {
-        m_kCenter.x = center.x;
-        m_kCenter.y = center.y;
-        m_kCenter.z = center.z;
-        m_kSize.x = size.x;
-        m_kSize.y = size.y;
-        m_kSize.z = size.z;
-        m_kRotation = rotation;
+        Center.x = center.x;
+        Center.y = center.y;
+        Center.z = center.z;
+        HalfExtents.x = size.x;
+        HalfExtents.y = size.y;
+        HalfExtents.z = size.z;
+        Axis = rotation;
     }
 
     virtual ~BSMultiBoundOBB() {}
@@ -1435,7 +1435,7 @@ public:
 
     uint64_t refCount;
     uint64_t lifetime;
-    uint64_t cellPtr;
+    uint64_t pCell;
     uint64_t ageAndState;
     uint64_t flags;
     uint64_t ownerData;
@@ -1455,7 +1455,7 @@ namespace BSContainer
 struct DecalRemoveFunctor
 {
     const BSMultiBound* pMultiBound;
-    const NiAVObject* pObject;
+    const NiAVObject* pAVObject;
 
     BSContainer::ForEachResult BGSDecalManager_lambda_b048149b_operator_call(BSTempEffect* peffect, bool& abRemove) const;
 };
@@ -1477,7 +1477,7 @@ BSContainer::ForEachResult DecalRemoveFunctor::BGSDecalManager_lambda_b048149b_o
             if (pMultiBound)
                 res = decalObb.CheckBound(*pMultiBound);
             else
-                res = decalObb.CheckBound(pObject->m_kWorldBound);
+                res = decalObb.CheckBound(pAVObject->m_kWorldBound);
 
             if (res != BSMultiBoundShape::kNoIntersect)
                 abRemove = true;
@@ -2686,8 +2686,8 @@ public:
 typedef RHandleType<TextureEntry,TextureDB> TextureHandle;
 struct FileID { unsigned file, ext; FileID(unsigned, unsigned); };
 struct ID : FileID {
-    unsigned dir;
-    ID(unsigned d, unsigned f, unsigned e) : FileID(f,e), dir(d) {}
+    unsigned uiDir;
+    ID(unsigned d, unsigned f, unsigned e) : FileID(f,e), uiDir(d) {}
 };
 }
 extern int BSTextureDB_Request_ID(const BSResource::ID &, BSResource::TextureHandle &, bool, unsigned, unsigned, bool, bool, bool);

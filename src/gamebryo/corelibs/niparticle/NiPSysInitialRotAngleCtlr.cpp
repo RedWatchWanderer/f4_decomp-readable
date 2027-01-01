@@ -158,7 +158,7 @@ struct Arg2 {
 
 struct Host {
     uint64_t unk00[10];
-    uint64_t unk50;
+    uint64_t m_kModifierName;
 };
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
@@ -171,7 +171,7 @@ bool NiPSysInitialRotAngleCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTar
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
-        if (item && item->unk10 == self->unk50) {
+        if (item && item->unk10 == self->m_kModifierName) {
             for (RTTI* r = item->GetRTTI(); r; r = r->base) {
                 if (r == (RTTI*)NiPSysRotationModifier_ms_RTTI) {
                     return true;
@@ -196,13 +196,13 @@ struct NiPSysInitialRotAngleCtlr
     void NiPSysInitialRotAngleCtlr_GetTargetFloatValue(uint32_t* value) const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* m_pkModifier; // 0x58
 };
 
 // Copies the inner object's value out.
 void NiPSysInitialRotAngleCtlr::NiPSysInitialRotAngleCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *fValue = inner->value;
+    *fValue = m_pkModifier->value;
 }
 }   // namespace ns_NiPSysInitialRotAngleCtlr_GetTargetFloatValue
 
@@ -213,9 +213,9 @@ namespace ns_NiPSysInitialRotAngleCtlr_SetTargetFloatValue {
 struct Inner {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t m_kName;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t m_pkTarget;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
     float    value;  // 38
@@ -233,14 +233,14 @@ struct NiPSysInitialRotAngleCtlr {
     uint64_t m_spNext;  // 40
     uint64_t m_spInterpolator;  // 48
     uint64_t m_kModifierName;  // 50
-    Inner* inner;  // 58
+    Inner* m_pkModifier;  // 58
 
     void NiPSysInitialRotAngleCtlr_SetTargetFloatValue(float a_value);
 };
 
 void NiPSysInitialRotAngleCtlr::NiPSysInitialRotAngleCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = fValue;
+    m_pkModifier->value = fValue;
 }
 }   // namespace ns_NiPSysInitialRotAngleCtlr_SetTargetFloatValue
 
@@ -301,14 +301,14 @@ const NiRTTI* NiPSysInitialRotAngleCtlr::GetRTTI() const
 
 // @f4 0x141c742e0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.inl:53
 struct Self {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030;
-    float value;
+    void* f000; void* f008; void* m_kName; void* f018; void* m_pkTarget; void* f028; void* f030;
+    float m_fInitialRotAngle;
 };
 
 // src: reasoned - float accessor at offset 0x38
 void NiPSysRotationModifier_SetInitialRotAngle(Self* self, float fInitialRotAngle)
 {
-    self->value = fInitialRotAngle;
+    self->m_fInitialRotAngle = fInitialRotAngle;
 }
 
 // @f4 0x142af3860  gamebryo/corelibs/niparticle/NiPSysInitialRotAngleCtlr.cpp:20

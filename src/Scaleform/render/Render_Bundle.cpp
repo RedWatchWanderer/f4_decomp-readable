@@ -40,53 +40,53 @@ struct MemoryHeap
     virtual void Free(void* pointer);
 };
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* pointer;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    void* Data_Data;
+    uint64_t Data_Size;
+    uint64_t Data_Policy;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayBase_Clear_BundleEntry(Object* object)
+void Scaleform_ArrayBase_Clear_BundleEntry(Scaleform_ArrayBase* object)
 {
-    if (object->unknown008 <= 0ull || (object->unknown010 & ~1ull) <= 0ull)
+    if (object->Data_Size <= 0ull || (object->Data_Policy & ~1ull) <= 0ull)
     {
-        object->unknown008 = 0ull;
+        object->Data_Size = 0ull;
         return;
     }
-    if (object->pointer != NULL)
+    if (object->Data_Data != NULL)
     {
-        Scaleform_Memory_pGlobalHeap->Free(object->pointer);
-        object->pointer = NULL;
+        Scaleform_Memory_pGlobalHeap->Free(object->Data_Data);
+        object->Data_Data = NULL;
     }
-    object->unknown010 = 0ull;
-    object->unknown008 = 0ull;
+    object->Data_Policy = 0ull;
+    object->Data_Size = 0ull;
 }
 }   // namespace ns_Scaleform_ArrayBase_Clear_BundleEntry
 
 // @f4 0x14239bd80  Scaleform/kernel/sf_array.h:597
 namespace ns_Scaleform_ArrayBase_InsertAt_BundleEntry {
-struct Buffer
+struct Scaleform_ArrayBase
 {
-    void** items;
-    uint64_t count;
+    void** Data_Data;
+    uint64_t Data_Size;
 };
 
-extern "C" void Scaleform_ArrayData_Resize_BundleEntry(Buffer* object, uint64_t count);
+extern "C" void Scaleform_ArrayData_Resize_BundleEntry(Scaleform_ArrayBase* object, uint64_t count);
 extern "C" void memmove_2(void* destination, const void* source, uint64_t size);
 
-void Scaleform_ArrayBase_InsertAt_BundleEntry(Buffer* object, uint64_t index, void* const& val)
+void Scaleform_ArrayBase_InsertAt_BundleEntry(Scaleform_ArrayBase* object, uint64_t index, void* const& val)
 {
-    Scaleform_ArrayData_Resize_BundleEntry(object, object->count + 1);
-    uint64_t count = object->count;
+    Scaleform_ArrayData_Resize_BundleEntry(object, object->Data_Size + 1);
+    uint64_t count = object->Data_Size;
     if (index < count - 1)
     {
-        void** items = object->items;
+        void** items = object->Data_Data;
         memmove_2(&items[index + 1], &items[index], (count - index - 1) * 8);
     }
-    void** slot = &object->items[index];
+    void** slot = &object->Data_Data[index];
     if (slot != NULL)
         *slot = val;
 }
@@ -750,7 +750,7 @@ void Bundle::RemoveEntries(UPInt index, UPInt count)
 struct Item
 {
     char unk00[0x12];
-    uint16_t index;   // 12
+    uint16_t IndexHint;   // 12
 };
 
 class Container
@@ -763,23 +763,23 @@ public:
     void Remove(Item* item);
 
     char unk08[0x10 - 0x08];
-    Item** data;   // 10
-    size_t size;            // 18
+    Item** Entries_Data_Data;   // 10
+    size_t Entries_Data_Size;            // 18
 };
 
 void Container::Remove(Item* item)
 {
-    size_t index = item->index;
-    if (index >= size || data[index] != item) {
+    size_t index = item->IndexHint;
+    if (index >= Entries_Data_Size || Entries_Data_Data[index] != item) {
         index = 0;
         for (;;) {
-            if (index >= size)
+            if (index >= Entries_Data_Size)
                 return;
-            if (data[index] == item)
+            if (Entries_Data_Data[index] == item)
                 break;
             ++index;
         }
-        item->index = (uint16_t)index;
+        item->IndexHint = (uint16_t)index;
     }
     RemoveAt(index, 1);
 }
@@ -975,102 +975,102 @@ void ArrayDataBase<Scaleform::Render::BundleEntry*, AllocatorLH<Scaleform::Rende
 
 // @f4 0x14239c3c0  Scaleform/kernel/sf_array.h:234
 namespace ns_Scaleform_ArrayData_Resize_BundleEntry {
-struct UnkArray
+struct Scaleform_ArrayData
 {
-    void* data;            // 00
-    unsigned __int64 size;     // 08
-    unsigned __int64 capacity; // 10
+    void* Data;            // 00
+    unsigned __int64 Size;     // 08
+    unsigned __int64 Policy; // 10
 };
 
-void Scaleform_ArrayDataBase_Reserve_BundleEntry(UnkArray* a_this, UnkArray* a_array, unsigned __int64 a_capacity);
+void Scaleform_ArrayDataBase_Reserve_BundleEntry(Scaleform_ArrayData* a_this, Scaleform_ArrayData* a_array, unsigned __int64 a_capacity);
 
-void Scaleform_ArrayData_Resize_BundleEntry(UnkArray* a_this, unsigned __int64 newSize)
+void Scaleform_ArrayData_Resize_BundleEntry(Scaleform_ArrayData* a_this, unsigned __int64 newSize)
 {
-    if (newSize < a_this->size) {
-        if (newSize < a_this->capacity / 2) {
+    if (newSize < a_this->Size) {
+        if (newSize < a_this->Policy / 2) {
             Scaleform_ArrayDataBase_Reserve_BundleEntry(a_this, a_this, newSize);
         }
-    } else if (newSize > a_this->capacity) {
+    } else if (newSize > a_this->Policy) {
         Scaleform_ArrayDataBase_Reserve_BundleEntry(a_this, a_this, newSize + newSize / 4);
     }
-    a_this->size = newSize;
+    a_this->Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_BundleEntry
 
 // @f4 0x14239c440  Scaleform/kernel/sf_array.h:176
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry {
 // Sets the element count of a growable buffer, reallocating when it outgrows or shrinks well below its capacity.
-struct GrowBuffer
+struct Scaleform_ArrayDataBase
 {
-    void* data;
-    unsigned long long size;
-    unsigned long long capacity;
+    void* Data;
+    unsigned long long Size;
+    unsigned long long Policy;
 };
 
-void Scaleform_ArrayDataBase_Reserve_BundleEntry(GrowBuffer* buffer, void* context, unsigned long long newCapacity);
+void Scaleform_ArrayDataBase_Reserve_BundleEntry(Scaleform_ArrayDataBase* buffer, void* context, unsigned long long newCapacity);
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry(GrowBuffer* buffer, void* pheapAddr, unsigned long long newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry(Scaleform_ArrayDataBase* buffer, void* pheapAddr, unsigned long long newSize)
 {
-    if (newSize < buffer->size) {
-        if (newSize < (buffer->capacity >> 1)) {
+    if (newSize < buffer->Size) {
+        if (newSize < (buffer->Policy >> 1)) {
             Scaleform_ArrayDataBase_Reserve_BundleEntry(buffer, pheapAddr, newSize);
         }
-    } else if (newSize > buffer->capacity) {
+    } else if (newSize > buffer->Policy) {
         Scaleform_ArrayDataBase_Reserve_BundleEntry(buffer, pheapAddr, newSize + (newSize >> 2));
     }
-    buffer->size = newSize;
+    buffer->Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_BundleEntry
 
 // @f4 0x14239c4e0  Scaleform/render/Render_Bundle.cpp:65
 struct TrackInfo {
     uint8_t pad[0x48];
-    uint16_t limit;         // +0x48
+    uint16_t Depth;         // +0x48
 };
 
 struct NodeFlags {
     uint8_t pad[0x30];
-    uint8_t dirty;          // +0x30
+    uint8_t NeedUpdate;          // +0x30
 };
 
 struct TrackNode {
-    TrackNode* next;        // +0
-    TrackNode* child;       // +8
-    uint16_t key;           // +0x10
+    TrackNode* pNextPattern;        // +0
+    TrackNode* pChain;       // +8
+    uint16_t ChainHeight;           // +0x10
     uint8_t pad12[0x28 - 0x12];
-    NodeFlags* flags;       // +0x28
+    NodeFlags* pBundle;       // +0x28
     uint8_t pad30[8];
-    TrackInfo* info;        // +0x38
+    TrackInfo* pSourceNode;        // +0x38
 };
 
 struct TrackList {
-    TrackNode* head;        // +0
-    TrackNode* tail;        // +8
+    TrackNode* pFirst;        // +0
+    TrackNode* pLast;        // +8
 };
 
 void Scaleform_Render_BundleEntryRange_StripChainsByDepth(TrackList* list, uint32_t offset)
 {
-    TrackNode* node = list->head;
+    TrackNode* node = list->pFirst;
     if (!node)
         return;
     for (;;) {
         TrackNode* cur = node;
-        if (node->flags)
-            node->flags->dirty = 1;
-        TrackNode** link = &node->child;
-        if (node->child) {
+        if (node->pBundle)
+            node->pBundle->NeedUpdate = 1;
+        TrackNode** link = &node->pChain;
+        if (node->pChain) {
             do {
-                if (cur->key > (uint32_t)cur->info->limit - offset)
+                if (cur->ChainHeight > (uint32_t)cur->pSourceNode->Depth - offset)
                     break;
                 cur = *link;
-                link = &cur->child;
-            } while (cur->child);
+                link = &cur->pChain;
+            } while (cur->pChain);
         }
-        cur->child = 0;
-        cur->key = 0;
-        if (node == list->tail)
+        cur->pChain = 0;
+        cur->ChainHeight = 0;
+        if (node == list->pLast)
             break;
-        node = node->next;
+        node = node->pNextPattern;
     }
 }
 
@@ -1149,7 +1149,7 @@ class BundleEntry
 {
 public:
     virtual void Release(bool freeMemory);      // 0x00
-    BundleEntry* pNext;                         // 0x08
+    BundleEntry* pChain;                         // 0x08
 
     void SetBundle(Bundle* pbundle, uint64_t index);
 
@@ -1171,33 +1171,33 @@ public:
 
 private:
     uint8_t unk08[8];               // 0x08
-    BundleEntry** mEntries;         // 0x10
-    uint64_t mEntryCount;           // 0x18
+    BundleEntry** Entries_Data_Data;         // 0x10
+    uint64_t Entries_Data_Size;           // 0x18
     uint8_t unk20[8];               // 0x20
-    BundleEntry* mTop;              // 0x28
-    bool mChainChanged;             // 0x30
+    BundleEntry* pTop;              // 0x28
+    bool NeedUpdate;             // 0x30
 };
 
 void Bundle::UpdateChain(BundleEntry* newTop)
 {
-    mChainChanged = false;
+    NeedUpdate = false;
 
     uint64_t index = 0;
-    for (BundleEntry* pentry = newTop; pentry != 0; pentry = pentry->pNext, ++index)
+    for (BundleEntry* pentry = newTop; pentry != 0; pentry = pentry->pChain, ++index)
     {
-        if (index < mEntryCount && pentry == mEntries[index])
+        if (index < Entries_Data_Size && pentry == Entries_Data_Data[index])
             continue;
 
         if (pentry->pBundle == this)
         {
             uint64_t found = index;
-            while (found < mEntryCount && mEntries[found] != pentry)
+            while (found < Entries_Data_Size && Entries_Data_Data[found] != pentry)
                 ++found;
 
             if (found > index)
                 RemoveEntries(index, found - index);
 
-            if (index < mEntryCount && pentry == mEntries[index])
+            if (index < Entries_Data_Size && pentry == Entries_Data_Data[index])
                 continue;
         }
 
@@ -1205,10 +1205,10 @@ void Bundle::UpdateChain(BundleEntry* newTop)
         InsertEntry(index, pentry);
     }
 
-    if (index < mEntryCount)
-        RemoveEntries(index, mEntryCount - index);
+    if (index < Entries_Data_Size)
+        RemoveEntries(index, Entries_Data_Size - index);
 
-    mTop = newTop;
+    pTop = newTop;
 }
 
 }
@@ -1224,28 +1224,28 @@ void Scaleform_Render_Bundle_UpdateMesh()
 // @f4 0x14239c710  Scaleform/render/Render_Bundle.cpp:46
 struct Node
 {
-    Node* next;
-    Node* value;
+    Node* pNextPattern;
+    Node* pChain;
 };
 
 struct Wrapper
 {
-    Node* current;
-    Node* end;
+    Node* pFirst;
+    Node* pLast;
 };
 
 void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Wrapper* wrapper)
 {
-    Node* node = wrapper->current;
-    Node* end = wrapper->end;
+    Node* node = wrapper->pFirst;
+    Node* end = wrapper->pLast;
     while (true)
     {
-        Node* item = node->value;
+        Node* item = node->pChain;
         while (item != 0)
-            item = item->value;
+            item = item->pChain;
         if (node == end)
             return;
-        node = node->next;
+        node = node->pNextPattern;
     }
 }
 
@@ -1287,33 +1287,33 @@ struct Scaleform_Render_BundleEntryRangeMatcher_getLastEntry_List
     void* Scaleform_Render_BundleEntryRangeMatcher_getLastEntry(uint64_t index) const;
 
     uint8_t  unk00[0x18];
-    void*    items[8]; // 0x18
-    uint64_t count;    // 0x58
+    void*    pLastEntries[8]; // 0x18
+    uint64_t LastEntryCount;    // 0x58
 };
 
 void* Scaleform_Render_BundleEntryRangeMatcher_getLastEntry_List::Scaleform_Render_BundleEntryRangeMatcher_getLastEntry(uint64_t index) const
 {
-    if (index < count)
-        return items[index];
+    if (index < LastEntryCount)
+        return pLastEntries[index];
     return NULL;
 }
 
 // @f4 0x14239c7a0  Scaleform/render/Render_Bundle.cpp:150
 struct SlotArray {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pFirst;
+    uint64_t pLast;
     uint64_t unk10;
-    uint64_t slots[8];
-    uint64_t count;
+    uint64_t pLastEntries[8];
+    uint64_t LastEntryCount;
 };
 
 void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(SlotArray* array, uint64_t index, uint64_t value)
 {
-    uint64_t count = array->count;
+    uint64_t count = array->LastEntryCount;
 
     if (index < count)
     {
-        array->slots[index] = value;
+        array->pLastEntries[index] = value;
         return;
     }
 
@@ -1324,13 +1324,13 @@ void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(SlotArray* array, uin
     {
         do
         {
-            array->slots[array->count] = 0;
-            ++array->count;
-        } while (array->count < index);
+            array->pLastEntries[array->LastEntryCount] = 0;
+            ++array->LastEntryCount;
+        } while (array->LastEntryCount < index);
     }
 
-    ++array->count;
-    array->slots[index] = value;
+    ++array->LastEntryCount;
+    array->pLastEntries[index] = value;
 }
 
 // @f4 0x142b319f0  Scaleform/kernel/sf_array.h:61

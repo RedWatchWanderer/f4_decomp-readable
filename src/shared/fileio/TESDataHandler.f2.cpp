@@ -60,9 +60,9 @@ class ExtraDataList;
 extern void ExtraDataList_dtor(ExtraDataList*) throw();
 class ExtraDataList {
 public:
-    long refCount;
+    long uiRefCount;
     void release() throw() {
-        if (!_InterlockedDecrement(&refCount)) {
+        if (!_InterlockedDecrement(&uiRefCount)) {
             ExtraDataList_dtor(this);
             MemoryManager::Instance().Deallocate(this, false);
         }

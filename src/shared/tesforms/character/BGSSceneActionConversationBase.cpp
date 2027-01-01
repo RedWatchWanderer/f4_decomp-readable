@@ -172,9 +172,9 @@ public:
     bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);              // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class ScrapHeap
@@ -239,10 +239,10 @@ class BGSSceneActionConversationBase : public BGSSceneAction
 public:
     bool LoadConversationChunk(TESFile* file);              // reads one chunk shared by the conversation actions
 
-    TESTopic* m_topics[4];                  // 20 PTOP NTOP NETO QTOP
-    BGSKeyword* m_keywords[4];              // 40 VENC PLVD JOUT DALC
+    TESTopic* pResponseTopicsA[4];                  // 20 PTOP NTOP NETO QTOP
+    BGSKeyword* pResponseSubtypeKeywordsA[4];              // 40 VENC PLVD JOUT DALC
     TESTopic* m_onam;                       // 60 ONAM
-    DialogueTargetIDArray m_dialogueTargets; // 68 DTID
+    DialogueTargetIDArray iHeadTrackTargetA; // 68 DTID
 };
 
 // src: reasoned name (loads the chunks shared by the conversation scene actions; called from their Load)
@@ -254,12 +254,12 @@ bool BGSSceneActionConversationBase::LoadConversationChunk(TESFile* apFile)
         if (chunk == pResponseTopicChunksA[i]) {
             uint32_t formID = 0;
             apFile->TESFile_GetChunkData_uint(&formID, 4);
-            m_topics[i] = (TESTopic*)(uintptr_t)formID;
+            pResponseTopicsA[i] = (TESTopic*)(uintptr_t)formID;
             handled = true;
         } else if (chunk == pResponseSubtypeChunksA[i]) {
             uint32_t formID = 0;
             apFile->TESFile_GetChunkData_uint(&formID, 4);
-            m_keywords[i] = (BGSKeyword*)(uintptr_t)(formID == 2 ? 0 : formID);
+            pResponseSubtypeKeywordsA[i] = (BGSKeyword*)(uintptr_t)(formID == 2 ? 0 : formID);
             handled = true;
         }
     }
@@ -269,14 +269,14 @@ bool BGSSceneActionConversationBase::LoadConversationChunk(TESFile* apFile)
         if (apFile->TESFile_GetChunkData_uint(&formID, 4))
             m_onam = (TESTopic*)(uintptr_t)formID;
             handled = true;
-        } else if (apFile->TESFile_GetTESChunk() == CHUNK_DTID && (apFile->m_formVersion >= 0x42 || GetType() == 5)) {
-        const uint32_t count = apFile->m_chunkSize >> 2;
+        } else if (apFile->TESFile_GetTESChunk() == CHUNK_DTID && (apFile->m_currentform_sFormVersion >= 0x42 || GetType() == 5)) {
+        const uint32_t count = apFile->m_actualChunkSize >> 2;
         if (count) {
             uint32_t* pids = (uint32_t*)GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Allocate(count * sizeof(uint32_t), 8);
             apFile->TESFile_GetChunkData_uint(pids, count * sizeof(uint32_t));
-            m_dialogueTargets.BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(count);
+            iHeadTrackTargetA.BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(count);
             for (uint32_t i = 0; i < count; ++i)
-                m_dialogueTargets.data_()[i] = pids[i];
+                iHeadTrackTargetA.data_()[i] = pids[i];
             GetMemoryManager().GetThreadScrapHeap()->ScrapHeap_Deallocate(pids);
         }
             handled = true;
@@ -308,7 +308,7 @@ class BGSScene : public TESForm
 {
 public:
     uint8_t pad20[0xa8 - 0x20];
-    TESQuest* m_parentQuest;    // a8
+    TESQuest* pParentQuest;    // a8
 };
 
 class TESTopic : public TESForm
@@ -317,7 +317,7 @@ public:
     void TESTopic_SetSceneforTopic(BGSScene* scene);                          // registers the scene with the topic
 
     uint8_t pad20[0x40 - 0x20];
-    TESQuest* m_ownerQuest;     // 40
+    TESQuest* pOwnerQuest;     // 40
 };
 
 
@@ -351,9 +351,9 @@ class BGSSceneActionConversationBase : public BGSSceneAction
 public:
     virtual void InitItem(BGSScene* scene);                       // slot 2
 
-    TESTopic* m_topics[4];                  // 20 PTOP NTOP NETO QTOP
-    BGSKeyword* m_keywords[4];              // 40 VENC PLVD JOUT DALC
-    BGSSoundOutput* m_soundOutput;          // 60 ONAM
+    TESTopic* pResponseTopicsA[4];                  // 20 PTOP NTOP NETO QTOP
+    BGSKeyword* pResponseSubtypeKeywordsA[4];              // 40 VENC PLVD JOUT DALC
+    BGSSoundOutput* pOutputModel;          // 60 ONAM
 };
 
 // src: RTTI (vtable slot 2 of BGSSceneActionConversationBase)
@@ -362,20 +362,20 @@ void BGSSceneActionConversationBase::InitItem(BGSScene* apParentScene)
     uint32_t tmpID;
     BGSSceneAction_InitItem(apParentScene);
     for (uint32_t i = 0; i < 4; ++i) {
-        if (FixupForm(m_topics[i], apParentScene) && m_topics[i]) {
-            m_topics[i]->m_ownerQuest = apParentScene->m_parentQuest;
-            m_topics[i]->TESTopic_SetSceneforTopic(apParentScene);
+        if (FixupForm(pResponseTopicsA[i], apParentScene) && pResponseTopicsA[i]) {
+            pResponseTopicsA[i]->pOwnerQuest = apParentScene->pParentQuest;
+            pResponseTopicsA[i]->TESTopic_SetSceneforTopic(apParentScene);
         }
-        FixupForm(m_keywords[i], apParentScene);
+        FixupForm(pResponseSubtypeKeywordsA[i], apParentScene);
     }
-    BGSSoundOutput* output = m_soundOutput;
+    BGSSoundOutput* output = pOutputModel;
     if (output) {
         tmpID = (uint32_t)(uintptr_t)output;
         if (tmpID && apParentScene) {
             TESForm::AddCompileIndex(tmpID, apParentScene->GetFile(-1));
             output = dynamic_cast<BGSSoundOutput*>(TESForm_GetFormByNumericID(tmpID));
         }
-        m_soundOutput = output;
+        pOutputModel = output;
     }
 }
 }   // namespace ns_BGSSceneActionConversationBase_InitItem
@@ -446,10 +446,10 @@ public:
 
     void BGSSceneActionConversationBase_CopyHeadTrackArray(DialogueTargetIDArray& targets) const;     // copies the dialogue target IDs into targets
 
-    TESTopic* m_topics[4];                  // 20 PTOP NTOP NETO QTOP
-    BGSKeyword* m_keywords[4];              // 40 VENC PLVD JOUT DALC
-    BGSSoundOutput* m_soundOutput;          // 60 ONAM
-    DialogueTargetIDArray m_dialogueTargets; // 68 DTID
+    TESTopic* pResponseTopicsA[4];                  // 20 PTOP NTOP NETO QTOP
+    BGSKeyword* pResponseSubtypeKeywordsA[4];              // 40 VENC PLVD JOUT DALC
+    BGSSoundOutput* pOutputModel;          // 60 ONAM
+    DialogueTargetIDArray iHeadTrackTargetA; // 68 DTID
 };
 
 // src: reasoned name (vtable slot 5 of BGSSceneActionConversationBase: copies another action's data)
@@ -457,12 +457,12 @@ void BGSSceneActionConversationBase::Copy(const BGSSceneActionConversationBase& 
 {
     BGSSceneAction_Copy(apCopy);
     for (uint32_t i = 0; i < 4; ++i) {
-        m_topics[i] = apCopy.m_topics[i];
-        m_keywords[i] = apCopy.m_keywords[i];
+        pResponseTopicsA[i] = apCopy.pResponseTopicsA[i];
+        pResponseSubtypeKeywordsA[i] = apCopy.pResponseSubtypeKeywordsA[i];
     }
-    m_dialogueTargets.Clear();
-    apCopy.BGSSceneActionConversationBase_CopyHeadTrackArray(m_dialogueTargets);
-    m_soundOutput = apCopy.m_soundOutput;
+    iHeadTrackTargetA.Clear();
+    apCopy.BGSSceneActionConversationBase_CopyHeadTrackArray(iHeadTrackTargetA);
+    pOutputModel = apCopy.pOutputModel;
 }
 }   // namespace ns_BGSSceneActionConversationBase_Copy
 
@@ -529,11 +529,11 @@ void BGSSceneActionConversationBase::CopyHeadTrackArray(Unknown1402c1220Array& a
 // @f4 0x1402c12d0  shared/tesforms/character/BGSSceneActionConversationBase.cpp:258
 namespace ns_BGSSceneActionConversationBase_QFaceHeadTrackTarget {
 // stand-in: ObjectRefHandle (a reference handle)
-struct ObjectRefHandle {
-    ObjectRefHandle() : m_handle(0) {}
-    ObjectRefHandle(const ObjectRefHandle& other) : m_handle(other.m_handle) {}
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 
-    uint32_t m_handle;                  // 00
+    uint32_t iBits;                  // 00
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;          // the invalid handle
@@ -573,7 +573,7 @@ public:
 
 class AIProcess {
 public:
-    ObjectRefHandle AIProcess_GetOccupiedFurniture();    // handle of the occupied furniture
+    BSPointerHandle_TESObjectREFR AIProcess_GetOccupiedFurniture();    // handle of the occupied furniture
 };
 
 // stand-in: Actor
@@ -583,9 +583,9 @@ public:
     AIProcess* m_currentProcess;        // 300
 };
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle& handle, TESObjectREFR*& ref);  // looks up a reference by handle (adds a reference)
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR& handle, TESObjectREFR*& ref);  // looks up a reference by handle (adds a reference)
 
-inline TESObjectREFR* LookupReference(const ObjectRefHandle& handle)
+inline TESObjectREFR* LookupReference(const BSPointerHandle_TESObjectREFR& handle)
 {
     TESObjectREFR* ref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, ref);
@@ -594,13 +594,13 @@ inline TESObjectREFR* LookupReference(const ObjectRefHandle& handle)
 
 class TESQuest {
 public:
-    ObjectRefHandle TESQuest_GetAliasedRef(uint32_t aliasID);              // handle of the reference filling the alias
+    BSPointerHandle_TESObjectREFR TESQuest_GetAliasedRef(uint32_t aliasID);              // handle of the reference filling the alias
 };
 
 class BGSScene {
 public:
     uint8_t pad00[0xa8];
-    TESQuest* m_parentQuest;            // a8
+    TESQuest* pParentQuest;            // a8
 };
 
 class BGSSceneAction
@@ -628,10 +628,10 @@ bool BGSSceneActionConversationBase::ShouldFaceTarget(BGSScene* apParentScene)
     if (m_flags & 0x8000)
         result = true;
     if (apParentScene) {
-        TESObjectREFR* ref = LookupReference(apParentScene->m_parentQuest->TESQuest_GetAliasedRef(m_actorID));
+        TESObjectREFR* ref = LookupReference(apParentScene->pParentQuest->TESQuest_GetAliasedRef(m_actorID));
         if (ref) {
             Actor* actor = ref->m_formType == 0x41 ? (Actor*)ref : 0;
-            if (actor && actor->m_currentProcess && actor->m_currentProcess->AIProcess_GetOccupiedFurniture().m_handle != BSUntypedPointerHandle_21_5_hNull) {
+            if (actor && actor->m_currentProcess && actor->m_currentProcess->AIProcess_GetOccupiedFurniture().iBits != BSUntypedPointerHandle_21_5_hNull) {
                 TESObjectREFR* furniture = LookupReference(actor->m_currentProcess->AIProcess_GetOccupiedFurniture());
                 if (!((TESFurniture*)furniture->m_baseForm)->QMustExitToTalk())
                     result = false;
@@ -765,8 +765,8 @@ namespace ns_BGSSceneActionConversationBase_lambda_85403fa4_operator_call {
 class TESForm;
 class FormEntryArray;
 
-struct FormEntry1402c1850 {
-    TESForm* form;
+struct EquippedItem {
+    TESForm* Item_pObject;
 };
 
 struct FormTypeCollector1402c1850 {
@@ -774,13 +774,13 @@ struct FormTypeCollector1402c1850 {
     FormEntryArray** output;
 };
 
-uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry1402c1850* entry);
+uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const EquippedItem* entry);
 
 // src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_1402c1850(FormTypeCollector1402c1850* collector, const FormEntry1402c1850& arEquippedItem)
+int CollectMatchingFormType_1402c1850(FormTypeCollector1402c1850* collector, const EquippedItem& arEquippedItem)
 {
     const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.form)[0x1a];
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(arEquippedItem.Item_pObject)[0x1a];
     if (entryType == wantedType) {
         BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &arEquippedItem);
     }
@@ -1039,20 +1039,20 @@ struct _1402c1da0_Arr {
     }
 };
 
-struct _1402c1da0_ExtraObj {
+struct BGSSceneActionConversationBase {
     void* vtbl;
     uint64_t pad08[12];
-    _1402c1da0_Arr arr;
+    _1402c1da0_Arr iHeadTrackTargetA;
 
     // Releases array storage and restores the base vtable.
     // src: reasoned name
-    ~_1402c1da0_ExtraObj();
+    ~BGSSceneActionConversationBase();
 };
 
-_1402c1da0_ExtraObj::~_1402c1da0_ExtraObj() {
-    arr.Clear();
-    BSTArrayBase_dtor(&arr.base);
-    BSTArrayHeapAllocator_dtor(&arr.alloc);
+BGSSceneActionConversationBase::~BGSSceneActionConversationBase() {
+    iHeadTrackTargetA.Clear();
+    BSTArrayBase_dtor(&iHeadTrackTargetA.base);
+    BSTArrayHeapAllocator_dtor(&iHeadTrackTargetA.alloc);
     vtbl = BGSSceneAction_vftable;
 }
 }   // namespace ns_BGSSceneActionConversationBase_dtor
@@ -1106,19 +1106,19 @@ inline MemoryManager& GetMemoryManager()
 }
 
 // BSTScatterTableEntry<TESTopic*, BGSScene*>: one slot of the hash table.
-struct TESTopicBGSSceneEntry {
-    void* key;
-    void* value;
-    TESTopicBGSSceneEntry* next;
+struct BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* pNext;
 
     // BSTScatterTableEntry::`scalar deleting destructor'  // src: modding community (Buffout 4 PDB)
-    TESTopicBGSSceneEntry* BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BGSScene(uint32_t flags);
+    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BGSScene(uint32_t flags);
 };
 
 // Destroys the entry (it only clears its link) and frees it when bit 0 of flags is set.
-TESTopicBGSSceneEntry* TESTopicBGSSceneEntry::BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BGSScene(uint32_t flags)
+BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr::BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BGSScene(uint32_t flags)
 {
-    next = nullptr;
+    pNext = nullptr;
     if (flags & 1) {
         GetMemoryManager().MemoryManager_Deallocate(this, false);
     }
@@ -1268,36 +1268,36 @@ float BGSSceneAction_GetActionPercentDone()
 // @f4 0x1402c2070  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene {
 // BSTScatterTableEntry<TESTopic*, BGSScene*>: one slot of the hash table.
-struct TESTopicBGSSceneEntry {
-    void* key;
-    void* value;
-    TESTopicBGSSceneEntry* next;
+struct BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* pNext;
 };
 
 // BSTScatterTableKernel for keys TESTopic* and values BGSScene*: the counts of a hash table.
-struct TESTopicBGSSceneEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    TESTopicBGSSceneEntry* BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(TESTopicBGSSceneEntry* entries);
+    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-TESTopicBGSSceneEntry* TESTopicBGSSceneEntryKernel::BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(TESTopicBGSSceneEntry* apTable)
+BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* apTable)
 {
-    TESTopicBGSSceneEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1409,44 +1409,44 @@ void* Object_1402c2220::BGSSceneActionConversationBase_QResponseTopic(int32_t ae
 struct Object_1402c2230
 {
     uint8_t unk00[0x60];
-    uint64_t value; // 0x60
+    uint64_t pOutputModel; // 0x60
 };
 
 // Returns the 64-bit field at offset 0x60.
 uint64_t BGSSceneActionConversationBase_QSoundOutputModel(const Object_1402c2230* object)
 {
-    return object->value;
+    return object->pOutputModel;
 }
 
 // @f4 0x1402c2240  shared/tesforms/character/BGSScene.h:343
 struct Obj {
     char m_pad_0x0[0xb0];
-    void* m_value;
+    void* pTemplateScene;
 };
 
-void* BGSScene_QTemplateScene(Obj* self) { return self->m_value; }
+void* BGSScene_QTemplateScene(Obj* self) { return self->pTemplateScene; }
 
 // @f4 0x1402c2250  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_BGSScene_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_TESTopic_BGSScene_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_BGSScene_QValue
 
 // @f4 0x1402c2260  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSScene {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BGSScene(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSScene
 
@@ -1457,35 +1457,35 @@ extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
 
 // Private stand-ins (Q5 debt): scatter table cells — 24 bytes, the chain
 // link at +0x10, the entry stored tagged in the first word.
-struct ScatterCell {
-    unsigned long long entry;    // 0x00
+struct BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr {
+    unsigned long long Key;    // 0x00
     char pad0008[0x08];
-    ScatterCell* next;           // 0x10
+    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* pNext;           // 0x10
 };
 
 // Private stand-in (Q5 debt): scatter table header.
-struct ScatterMap {
+struct BSTScatterTableBase {
     char pad0000[4];
-    unsigned int bucketCount;   // 0x04
-    unsigned int field8;        // 0x08
-    unsigned int growAt;        // 0x0C
+    unsigned int uiSize;   // 0x04
+    unsigned int uiFree;        // 0x08
+    unsigned int uiLastFree;        // 0x0C
     char pad0010[0x10];
-    ScatterCell* buckets;       // 0x20
+    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* pTable;       // 0x20
 };
 
 void  MemoryManager_UpdateInitState(void* lock, void* state);
 void* MemoryManager_Allocate(void* lock, unsigned long long size, void* a3, void* a4);
 void  MemoryManager_Deallocate(void* lock, void* data, unsigned int flags);
-void  BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator(ScatterMap* self, ScatterCell* table,
-                    unsigned long long key, ScatterCell* cell);
+void  BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator(BSTScatterTableBase* self, BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* table,
+                    unsigned long long key, BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* cell);
 
 // Doubles the bucket table (minimum 8 cells of 24 bytes), taking it from the
 // guarded pool, clears the chain links, re-inserts the still-linked cells of
 // the old table under their untagged key, then hands the old block back.
-void BSTScatterTableBase_Rehash_TESTopic_BGSScene(ScatterMap* self)
+void BSTScatterTableBase_Rehash_TESTopic_BGSScene(BSTScatterTableBase* self)
 {
-    unsigned int uioldsize = self->bucketCount;
-    ScatterCell* poldTable = self->buckets;
+    unsigned int uioldsize = self->uiSize;
+    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* poldTable = self->pTable;
     unsigned int newCount;
     if (uioldsize != 0) {
         newCount = uioldsize + uioldsize;
@@ -1497,31 +1497,31 @@ void BSTScatterTableBase_Rehash_TESTopic_BGSScene(ScatterMap* self)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
 
-    ScatterCell* newTable = (ScatterCell*)MemoryManager_Allocate(
+    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* newTable = (BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr*)MemoryManager_Allocate(
         &MemoryManager_Instance_cbuffer, static_cast<unsigned long long>(newCount) * 0x18,
         NULL, NULL);
 
-    self->bucketCount = newCount;
-    self->field8 = newCount;
-    self->buckets = newTable;
-    self->growAt = newCount;
+    self->uiSize = newCount;
+    self->uiFree = newCount;
+    self->pTable = newTable;
+    self->uiLastFree = newCount;
 
     if (newTable != NULL && newCount != 0) {
-        ScatterCell* cell = newTable;
+        BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* cell = newTable;
         do {
-            cell->next = NULL;
+            cell->pNext = NULL;
             ++cell;
             --newCount;
         } while (newCount != 0);
     }
 
     if (poldTable != NULL) {
-        ScatterCell* pentry = poldTable;
+        BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* pentry = poldTable;
         if (uioldsize != 0) {
             while (uioldsize != 0) {
                 --uioldsize;
-                if (pentry->next != NULL) {
-                    BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator(self, self->buckets, pentry->entry >> 3, pentry);
+                if (pentry->pNext != NULL) {
+                    BSTScatterTableKernel_SetAt_TESTopic_BGSScene_BSTScatterTableHeapAllocator(self, self->pTable, pentry->Key >> 3, pentry);
                 }
                 ++pentry;
             }
@@ -1557,19 +1557,19 @@ uintptr_t BSTScatterTableKernel_Remove_TESTopic_BGSScene(void* self, void* apTab
 
 // @f4 0x1402c23d0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene {
-struct Holder
+struct BSTScatterTableBase
 {
     uint8_t unknown000[0x20];
-    void* unknown020;
+    void* pTable;
 };
 
-void BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(Holder* object, void* source, uint32_t index, const uint64_t& key, uint64_t* result);
+void BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(BSTScatterTableBase* object, void* source, uint32_t index, const uint64_t& key, uint64_t* result);
 
-void BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene(Holder* object, const uint64_t& aKey)
+void BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene(BSTScatterTableBase* object, const uint64_t& aKey)
 {
     uint32_t index = static_cast<uint32_t>(aKey >> 3);
     uint64_t result;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(object, object->unknown020, index, aKey, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_TESTopic_BGSScene(object, object->pTable, index, aKey, &result);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_BGSScene
 
@@ -1581,9 +1581,9 @@ struct Item_1402c2410 {
 };
 
 struct Entry_1402c2410 {
-    uint64_t key;
-    uint64_t val;
-    Entry_1402c2410* next;
+    uint64_t Key;
+    uint64_t Value;
+    Entry_1402c2410* pNext;
 };
 
 extern "C" {
@@ -1592,10 +1592,10 @@ extern "C" {
 
 struct Table_1402c2410 {
     uint32_t f00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t f0c;
-    Entry_1402c2410* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    Entry_1402c2410* pTerminator;
 
     // Inserts a 24-byte scatter-table entry indexed by shifted pointer key.
     // src: reasoned name
@@ -1605,29 +1605,29 @@ struct Table_1402c2410 {
 bool Table_1402c2410::Insert_1402c2410(Entry_1402c2410* entries, uint32_t hash, const Item_1402c2410& item) {
     bool inserted = false;
     if (entries) {
-        Entry_1402c2410* phead = &entries[(capacity - 1) & hash];
-        if (!phead->next) {
+        Entry_1402c2410* phead = &entries[(uiSize - 1) & hash];
+        if (!phead->pNext) {
             memcpy_s(phead, sizeof(Entry_1402c2410), &item, sizeof(Item_1402c2410));
-            phead->next = sentinel;
-            --freeCount;
+            phead->pNext = pTerminator;
+            --uiFree;
             inserted = true;
         } else {
             Entry_1402c2410* pentry = BSTScatterTableKernel_GetNewEntry_TESTopic_BGSScene(this, entries);
-            uint32_t homeHash = (uint32_t)(phead->key >> 3);
-            Entry_1402c2410* home = &entries[homeHash & (capacity - 1)];
+            uint32_t homeHash = (uint32_t)(phead->Key >> 3);
+            Entry_1402c2410* home = &entries[homeHash & (uiSize - 1)];
             if (phead == home) {
                 memcpy_s(pentry, sizeof(Entry_1402c2410), &item, sizeof(Item_1402c2410));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
                 Entry_1402c2410* prev = home;
-                while (prev->next != phead) {
-                    prev = prev->next;
+                while (prev->pNext != phead) {
+                    prev = prev->pNext;
                 }
                 memcpy_s(pentry, sizeof(Entry_1402c2410), phead, sizeof(Entry_1402c2410));
-                prev->next = pentry;
+                prev->pNext = pentry;
                 memcpy_s(phead, sizeof(Entry_1402c2410), &item, sizeof(Item_1402c2410));
-                phead->next = sentinel;
+                phead->pNext = pTerminator;
             }
             inserted = true;
         }
@@ -1637,20 +1637,20 @@ bool Table_1402c2410::Insert_1402c2410(Entry_1402c2410* entries, uint32_t hash, 
 
 // @f4 0x1402c2560  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableHeapAllocator {
-struct Table {
+struct BSTScatterTableBase {
     char header[0x20];
-    void* entries;
+    void* pTable;
 };
 
-bool BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(Table* table, void* entries, uint32_t hash, const uint64_t* key, void* value, void** slot);
-void BSTScatterTableBase_Rehash_TESTopic_BGSScene(Table* table);
+bool BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(BSTScatterTableBase* table, void* entries, uint32_t hash, const uint64_t* key, void* value, void** slot);
+void BSTScatterTableBase_Rehash_TESTopic_BGSScene(BSTScatterTableBase* table);
 
 // Inserts a keyed value, growing the table until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableHeapAllocator(Table* table, const uint64_t* aKey, void* aValue)
+void BSTScatterTableBase_SetAtImpl_TESTopic_BGSScene_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, const uint64_t* aKey, void* aValue)
 {
     void* slot;
     uint32_t hash = (uint32_t)(*aKey >> 3);
-    while (!BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(table, table->entries, hash, aKey, aValue, &slot)) {
+    while (!BSTScatterTableKernel_SetAt_TESTopic_BGSScene_NoOpPreviousValueFunctor(table, table->pTable, hash, aKey, aValue, &slot)) {
         BSTScatterTableBase_Rehash_TESTopic_BGSScene(table);
     }
 }

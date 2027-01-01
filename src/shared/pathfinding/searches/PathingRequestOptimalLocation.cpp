@@ -52,10 +52,10 @@ struct PathingRequestOptimalLocation
 struct Source
 {
 	char pad00[0x140];
-	unsigned int u140;
-	unsigned int u144;
-	unsigned int u148;
-	unsigned int u14c;
+	unsigned int fMinDistance;
+	unsigned int fMaxDistance;
+	unsigned int fAbsoluteMinDistance;
+	unsigned int fAbsoluteMaxDistance;
 };
 
 void PathingRequest_ctor_2(PathingRequestOptimalLocation* apThis, Source* apOther);
@@ -65,10 +65,10 @@ PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor_2(PathingReque
 {
 	PathingRequest_ctor_2(apThis, aRequest);
 	apThis->pVtable = PathingRequestOptimalLocation_vftable;
-	apThis->fMinDistance = aRequest->u140;
-	apThis->fMaxDistance = aRequest->u144;
-	apThis->fAbsoluteMinDistance = aRequest->u148;
-	apThis->fAbsoluteMaxDistance = aRequest->u14c;
+	apThis->fMinDistance = aRequest->fMinDistance;
+	apThis->fMaxDistance = aRequest->fMaxDistance;
+	apThis->fAbsoluteMinDistance = aRequest->fAbsoluteMinDistance;
+	apThis->fAbsoluteMaxDistance = aRequest->fAbsoluteMaxDistance;
 	return apThis;
 }
 }   // namespace ns_PathingRequestOptimalLocation_ctor_2
@@ -354,7 +354,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingReque
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -381,7 +381,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestOptimalLocati
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestOptimalLocation;

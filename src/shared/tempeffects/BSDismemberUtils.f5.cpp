@@ -101,8 +101,8 @@ public:
 static inline __m128 Splat(float f) { return _mm_load_ps1(&f); }
 class NiPlane {
 public:
-  NiPoint3 normal;
-  float constant;
+  NiPoint3 m_kNormal;
+  float m_fConstant;
 };
 
 class NiColorA {
@@ -172,19 +172,19 @@ public:
 
 namespace BSDismember {
 struct VertexData {
-  NiColorA color;
-  float boneWeights[4];
-  NiPoint3A position;
-  NiPoint3A normal;
-  NiPoint3A tangent;
-  NiPoint3A bitangent;
-  NiPoint2 uv;
+  NiColorA Color;
+  float BoneWeights[4];
+  NiPoint3A Position;
+  NiPoint3A Normal;
+  NiPoint3A Binormal;
+  NiPoint3A Tangent;
+  NiPoint2 TexCoord0;
   NiPoint2 pad68;
-  NiPoint2 uv2;
+  NiPoint2 TexCoord1;
   NiPoint2 pad78;
-  unsigned char boneIndices[4];
+  unsigned char uiBoneIndex[4];
   char pad84[0x2c];
-  float fade;
+  float fEyeData;
 };
 struct SortedBoneData {
   unsigned char bone;
@@ -215,14 +215,14 @@ static __forceinline void AddBoneWeight(BSScrapArray<BSDismember::SortedBoneData
   const BSDismember::VertexData *pv = &vert;
   unsigned found = ~0u;
   for (unsigned j = 0; j < bonedataA.size() && found == ~0u; ++j) {
-    if (pv->boneIndices[i] == bonedataA[j].bone)
+    if (pv->uiBoneIndex[i] == bonedataA[j].bone)
       found = j;
   }
   if (found != ~0u) {
     bonedataA[found].weight += weight;
   } else {
     BSDismember::SortedBoneData entry;
-    entry.bone = pv->boneIndices[i];
+    entry.bone = pv->uiBoneIndex[i];
     entry.weight = weight;
     bonedataA.Add(entry);
   }
@@ -234,44 +234,44 @@ float BSDismember::EdgePlaneIntersect(const NiPlane &arPlane, const VertexData &
   float boneWeightsEnd[4];
   total = 0.0f;
   float result = 3.402823466e38F;
-  const NiPoint3 normal = arPlane.normal;
-  NiPoint3 planePoint = normal * arPlane.constant;
-  NiPoint3A dir = arEdgeEnd.position - arEdgeStart.position;
+  const NiPoint3 normal = arPlane.m_kNormal;
+  NiPoint3 planePoint = normal * arPlane.m_fConstant;
+  NiPoint3A dir = arEdgeEnd.Position - arEdgeStart.Position;
   float denom = dir.Dot(normal);
   float t;
   if (fabsf(denom) <= 0.000001f) {
     t = 0.5f;
   } else {
-    t = (planePoint - arEdgeStart.position).Dot(normal) / denom;
+    t = (planePoint - arEdgeStart.Position).Dot(normal) / denom;
     result = t;
     if (t < 0.0f || t > 1.0f) {
       t = 0.5f;
-      arIntersection.fade = (arEdgeEnd.fade - arEdgeStart.fade) * t + arEdgeStart.fade;
+      arIntersection.fEyeData = (arEdgeEnd.fEyeData - arEdgeStart.fEyeData) * t + arEdgeStart.fEyeData;
     }
   }
   const __m128 tv = Splat(t);
-  arIntersection.position = (arEdgeEnd.position - arEdgeStart.position) * tv + arEdgeStart.position;
-  arIntersection.normal = (arEdgeEnd.normal - arEdgeStart.normal) * tv + arEdgeStart.normal;
-  arIntersection.tangent = (arEdgeEnd.tangent - arEdgeStart.tangent) * tv + arEdgeStart.tangent;
-  arIntersection.bitangent = (arEdgeEnd.bitangent - arEdgeStart.bitangent) * tv + arEdgeStart.bitangent;
-  arIntersection.uv = arEdgeStart.uv + (arEdgeEnd.uv - arEdgeStart.uv) * t;
-  arIntersection.uv2 = arEdgeStart.uv2 + (arEdgeEnd.uv2 - arEdgeStart.uv2) * t;
-  auto t2 = arEdgeStart.color;
-  arIntersection.color = t2 + (arEdgeEnd.color - t2) * t;
-  arIntersection.normal.Unitize();
-  arIntersection.tangent.UnitizeB();
-  arIntersection.bitangent.Unitize();
+  arIntersection.Position = (arEdgeEnd.Position - arEdgeStart.Position) * tv + arEdgeStart.Position;
+  arIntersection.Normal = (arEdgeEnd.Normal - arEdgeStart.Normal) * tv + arEdgeStart.Normal;
+  arIntersection.Binormal = (arEdgeEnd.Binormal - arEdgeStart.Binormal) * tv + arEdgeStart.Binormal;
+  arIntersection.Tangent = (arEdgeEnd.Tangent - arEdgeStart.Tangent) * tv + arEdgeStart.Tangent;
+  arIntersection.TexCoord0 = arEdgeStart.TexCoord0 + (arEdgeEnd.TexCoord0 - arEdgeStart.TexCoord0) * t;
+  arIntersection.TexCoord1 = arEdgeStart.TexCoord1 + (arEdgeEnd.TexCoord1 - arEdgeStart.TexCoord1) * t;
+  auto t2 = arEdgeStart.Color;
+  arIntersection.Color = t2 + (arEdgeEnd.Color - t2) * t;
+  arIntersection.Normal.Unitize();
+  arIntersection.Binormal.UnitizeB();
+  arIntersection.Tangent.Unitize();
   BSScrapArray<SortedBoneData> bonedataA;
   float boneWeightsStart[4];
 
-  boneWeightsStart[0] = arEdgeStart.boneWeights[0];
-  boneWeightsStart[1] = arEdgeStart.boneWeights[1];
-  boneWeightsStart[2] = arEdgeStart.boneWeights[2];
-  boneWeightsStart[3] = arEdgeStart.boneWeights[3];
-  boneWeightsEnd[0] = arEdgeEnd.boneWeights[0];
-  boneWeightsEnd[1] = arEdgeEnd.boneWeights[1];
-  boneWeightsEnd[2] = arEdgeEnd.boneWeights[2];
-  boneWeightsEnd[3] = arEdgeEnd.boneWeights[3];
+  boneWeightsStart[0] = arEdgeStart.BoneWeights[0];
+  boneWeightsStart[1] = arEdgeStart.BoneWeights[1];
+  boneWeightsStart[2] = arEdgeStart.BoneWeights[2];
+  boneWeightsStart[3] = arEdgeStart.BoneWeights[3];
+  boneWeightsEnd[0] = arEdgeEnd.BoneWeights[0];
+  boneWeightsEnd[1] = arEdgeEnd.BoneWeights[1];
+  boneWeightsEnd[2] = arEdgeEnd.BoneWeights[2];
+  boneWeightsEnd[3] = arEdgeEnd.BoneWeights[3];
   for (unsigned i = 0; i < 4; ++i) {
     if (boneWeightsStart[i] > 0.0f)
       AddBoneWeight(bonedataA, arEdgeStart, i, boneWeightsStart[i] * t);
@@ -282,32 +282,32 @@ float BSDismember::EdgePlaneIntersect(const NiPlane &arPlane, const VertexData &
   for (unsigned i = 0; i < bonedataA.size(); ++i) {
     switch (i) {
     case 0:
-      arIntersection.boneIndices[0] = bonedataA[0].bone;
+      arIntersection.uiBoneIndex[0] = bonedataA[0].bone;
       if (i == bonedataA.size() - 1)
-        arIntersection.boneWeights[0] = 1.0f - total;
+        arIntersection.BoneWeights[0] = 1.0f - total;
       else
-        arIntersection.boneWeights[0] = bonedataA[0].weight;
+        arIntersection.BoneWeights[0] = bonedataA[0].weight;
       break;
     case 1:
-      arIntersection.boneIndices[1] = bonedataA[1].bone;
+      arIntersection.uiBoneIndex[1] = bonedataA[1].bone;
       if (i == bonedataA.size() - 1)
-        arIntersection.boneWeights[1] = 1.0f - total;
+        arIntersection.BoneWeights[1] = 1.0f - total;
       else
-        arIntersection.boneWeights[1] = bonedataA[1].weight;
+        arIntersection.BoneWeights[1] = bonedataA[1].weight;
       break;
     case 2:
-      arIntersection.boneIndices[2] = bonedataA[2].bone;
+      arIntersection.uiBoneIndex[2] = bonedataA[2].bone;
       if (i == bonedataA.size() - 1)
-        arIntersection.boneWeights[2] = 1.0f - total;
+        arIntersection.BoneWeights[2] = 1.0f - total;
       else
-        arIntersection.boneWeights[2] = bonedataA[2].weight;
+        arIntersection.BoneWeights[2] = bonedataA[2].weight;
       break;
     case 3:
-      arIntersection.boneIndices[3] = bonedataA[3].bone;
+      arIntersection.uiBoneIndex[3] = bonedataA[3].bone;
       if (i == bonedataA.size() - 1)
-        arIntersection.boneWeights[3] = 1.0f - total;
+        arIntersection.BoneWeights[3] = 1.0f - total;
       else
-        arIntersection.boneWeights[3] = bonedataA[3].weight;
+        arIntersection.BoneWeights[3] = bonedataA[3].weight;
       break;
     }
     total += bonedataA[i].weight;

@@ -217,7 +217,7 @@ public:
 template <class T>
 class BSScrapArray {
 public:
-    void* pHeap;
+    void* pScrapHeap;
     BSTArrayHeapAllocator kAllocator;
     BSTArrayBase kBase;
 
@@ -291,30 +291,30 @@ enum BNetResult {
 
 class BSCreation {
 public:
-    bool bOwned;
-    bool bPurchased;
-    bool bBundled;
-    BSString strTitle;
-    BSString strDescription;
-    BSString strAuthor;
-    BSString strSummary;
-    BSString strDisplayName;
-    uint64_t uiTimestamp;
-    BSTArray<BSString, BSTArrayHeapAllocator> kGallery;
-    uint32_t uiCategory;
-    BSTArray<BSString, BSTArrayHeapAllocator> kDownloads;
+    bool bIsBrief;
+    bool bIsOwned;
+    bool bIsBundle;
+    BSString sTitle;
+    BSString sDescription;
+    BSString sAuthorName;
+    BSString sAuthorEmail;
+    BSString PreviewImage_sImageURL;
+    uint64_t PreviewImage_uiImageSize;
+    BSTArray<BSString, BSTArrayHeapAllocator> DetailedImages;
+    uint32_t Platform;
+    BSTArray<BSString, BSTArrayHeapAllocator> Categories;
     BSString strContentID;
     uint64_t uiFileSize;
-    BSString strThumbnail;
+    BSString sCatalogItemId;
     uint16_t usSettings;
-    BSString strPlatform;
+    BSString sLastUpdated;
     uint64_t uiRequestID;
     int32_t iVersion;
     uint64_t uiDownloadSize;
-    bool bAvailable;
-    uint32_t uiState;
-    uint64_t uiInstalledSize;
-    uint64_t uiUpdatedAt;
+    bool bOnSale;
+    uint32_t uiPriceId;
+    uint64_t uiOriginalPrice;
+    uint64_t uiCurrentPrice;
 
     BSCreation();
     BSCreation(const BSCreation& arOther);
@@ -327,14 +327,14 @@ public:
 
 class BSSearchParams {
 public:
-    uint32_t uiPage;
-    uint32_t uiPageSize;
-    uint32_t uiCategory;
-    BSString strFilter;
-    BSString strSort;
+    uint32_t iPage;
+    uint32_t iCount;
+    uint32_t eSearchOrder;
+    BSString sSearchText;
+    BSString sSearchAuthor;
     BSTArray<BSString, BSTArrayHeapAllocator> kTags;
 
-    BSSearchParams() : uiPage(1), uiPageSize(500), uiCategory(0) {
+    BSSearchParams() : iPage(1), iCount(500), eSearchOrder(0) {
         BSTArrayHeapAllocator_ctor(&kTags);
         BSTArrayBase_ctor(&kTags);
     }
@@ -403,11 +403,11 @@ struct BundleChildrenRequest : public AsyncModRequest {
 };
 
 struct DownloadImageRequest : public AsyncModRequest {
-    BSString _ImageName;
+    BSString _ImageURL;
     uint32_t _Unknown1;
     uint32_t _Unknown2;
-    uint32_t _Unknown3;
-    uint32_t _ImageState;
+    uint32_t _ImageSize;
+    uint32_t _LoadState;
 };
 
 struct EulaRequest : public AsyncModRequest {
@@ -631,8 +631,8 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                 }
             }
             BSPlatform::BSSearchParams params;
-            params.uiCategory = CreationClub_DefaultSortOrder;
-            params.uiPageSize = CreationClub_DefaultNumResults > 0 ? CreationClub_DefaultNumResults : 1;
+            params.eSearchOrder = CreationClub_DefaultSortOrder;
+            params.iCount = CreationClub_DefaultNumResults > 0 ? CreationClub_DefaultNumResults : 1;
             id = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetPurchasedCreationsListAsync(params, &BnetCreationListCallbackFn);
             if (id != ~uint64_t(0)) {
                 CategorySearchRequest* listReq = static_cast<CategorySearchRequest*>(AddAsyncRequest(ASYNC_REQUEST_TYPE(9), id, 0));
@@ -646,7 +646,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             }
             Scaleform::GFx::Value CurrModObj;
             CreationClub_CreationDataMap.GetMember(req->_Name.c_str(), &CurrModObj);
-            if (!req->_Creation.bBundled) {
+            if (!req->_Creation.bIsBundle) {
                 QueueCreationDownload(CurrModObj);
             } else {
                 QueueBundleDownload(CurrModObj);
@@ -659,7 +659,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
     case ::CreationClub::ART_UPDATE_MOD_AFTER_PURCHASE:
         if (apRequest->_Result == ::BSPlatform::BNET_SUCCESS) {
             PurchaseRequest* req = static_cast<PurchaseRequest*>(apRequest);
-            req->_Creation.bPurchased = true;
+            req->_Creation.bIsOwned = true;
             AddCreationInfoToMap(req->_Creation);
             CreationClub_ManagerObj.Invoke("OnModPurchase");
         } else {
@@ -678,11 +678,11 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             Scaleform::GFx::Value newModObj, newValue, newArray, contentId;
             if (CreationClub_CreationDataMap.GetMember(creation.strContentID.c_str(), &newModObj)) {
                 newModObj.GetMember("contentId", &contentId);
-                UIUtils::CreateManagedString(*CreationClub_ManagerObj.pObjectInterface->pMovieRoot, &newValue, creation.strDescription.c_str());
+                UIUtils::CreateManagedString(*CreationClub_ManagerObj.pObjectInterface->pMovieRoot, &newValue, creation.sDescription.c_str());
                 newModObj.SetMember("description", newValue);
                 CreationClub_ManagerObj.pObjectInterface->pMovieRoot->CreateArray(&newArray);
                 newModObj.SetMember("gallery", newArray);
-                for (uint32_t i = 0; i < creation.kGallery.size; ++i) {
+                for (uint32_t i = 0; i < creation.DetailedImages.size; ++i) {
                     Scaleform::GFx::Value arrayChild;
                     BSString strdetailImageName;
                     Scaleform_GFx_Movie_CreateObject(CreationClub_ManagerObj.pObjectInterface->pMovieRoot, &arrayChild, 0, 0, 0);
@@ -696,8 +696,8 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                     LoadGalleryImage(arrayChild, contentId.GetString());
                 }
             }
-            if (creation.bBundled) {
-                uint64_t requestId = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetBundleChildCreationsAsync(creation.strThumbnail.c_str(), &BnetCreationListCallbackFn);
+            if (creation.bIsBundle) {
+                uint64_t requestId = BSTSingletonSDMBase_pinstanceS_BSPlatform->GetBundleChildCreationsAsync(creation.sCatalogItemId.c_str(), &BnetCreationListCallbackFn);
                 if (requestId != ~uint64_t(0)) {
                     BundleChildrenRequest* bundleReq = static_cast<BundleChildrenRequest*>(AddAsyncRequest(ASYNC_REQUEST_TYPE(13), requestId, 0));
                     if (bundleReq) {
@@ -745,7 +745,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             CreationClub_HandleAsyncRequests_data = true;
             {
                 DownloadImageRequest* pdlReq = static_cast<DownloadImageRequest*>(apRequest);
-                if (static_cast<DownloadImageRequest*>(apRequest)->_ImageState == 0) {
+                if (static_cast<DownloadImageRequest*>(apRequest)->_LoadState == 0) {
                     CreationClub_LoadImageLock.LockForWrite();
                     int32_t found = -1;
                     uint32_t count = CreationClub_PendingImageLoads.size;
@@ -760,14 +760,14 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                         } while (i < count);
                     }
                     if (found == -1) CreationClub_PendingImageLoads.Add(pdlReq);
-                    static_cast<DownloadImageRequest*>(apRequest)->_ImageState = 1;
+                    static_cast<DownloadImageRequest*>(apRequest)->_LoadState = 1;
                     arShouldRemoveRequest = false;
                     CreationClub_LoadImageLock.UnlockWrite();
                     break;
                 }
             }
-            if (static_cast<DownloadImageRequest*>(apRequest)->_ImageState == 2 || static_cast<DownloadImageRequest*>(apRequest)->_ImageState == 3) {
-                arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(static_cast<double>(static_cast<DownloadImageRequest*>(apRequest)->_ImageState == 2 ? 2U : 0U)));
+            if (static_cast<DownloadImageRequest*>(apRequest)->_LoadState == 2 || static_cast<DownloadImageRequest*>(apRequest)->_LoadState == 3) {
+                arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(static_cast<double>(static_cast<DownloadImageRequest*>(apRequest)->_LoadState == 2 ? 2U : 0U)));
                 CreationClub_ManagerObj.Invoke("onDataObjectChange", 0, &arDataObj, 1);
             }
         } else if (apRequest->_Result == ::BSPlatform::BNET_UNKNOWN_ERROR || apRequest->_Result == ::BSPlatform::BNET_FILE_ERROR) {
@@ -784,7 +784,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             retryImageAfterError_CreationClubMenu = true;
             {
                 DownloadImageRequest* pdlReq = static_cast<DownloadImageRequest*>(apRequest);
-                if (static_cast<DownloadImageRequest*>(apRequest)->_ImageState == 0) {
+                if (static_cast<DownloadImageRequest*>(apRequest)->_LoadState == 0) {
                     CreationClub_LoadImageLock.LockForWrite();
                     int32_t found = -1;
                     uint32_t count = CreationClub_PendingImageLoads.size;
@@ -799,13 +799,13 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                         } while (i < count);
                     }
                     if (found == -1) CreationClub_PendingImageLoads.Add(pdlReq);
-                    static_cast<DownloadImageRequest*>(apRequest)->_ImageState = 1;
+                    static_cast<DownloadImageRequest*>(apRequest)->_LoadState = 1;
                     arShouldRemoveRequest = false;
                     CreationClub_LoadImageLock.UnlockWrite();
                     break;
                 }
             }
-            if (static_cast<DownloadImageRequest*>(apRequest)->_ImageState == 2 || static_cast<DownloadImageRequest*>(apRequest)->_ImageState == 3) {
+            if (static_cast<DownloadImageRequest*>(apRequest)->_LoadState == 2 || static_cast<DownloadImageRequest*>(apRequest)->_LoadState == 3) {
                 Scaleform::GFx::Value detailImagesArray, detailImagesData;
                 // Q14: flag set before the gallery lookup (decides the saved-register seats)
                 bool ready = true;
@@ -815,8 +815,8 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                     Scaleform::GFx::Value tempVal;
                     detailImagesArray.GetElement(i, &detailImagesData);
                     detailImagesData.GetMember("imageTextureName", &tempVal);
-                    if (!_stricmp(tempVal.GetString(), static_cast<DownloadImageRequest*>(apRequest)->_ImageName.c_str())) {
-                        detailImagesData.SetMember("imageLoadState", Scaleform::GFx::Value(static_cast<double>(static_cast<DownloadImageRequest*>(apRequest)->_ImageState == 2 ? 2U : 0U)));
+                    if (!_stricmp(tempVal.GetString(), static_cast<DownloadImageRequest*>(apRequest)->_ImageURL.c_str())) {
+                        detailImagesData.SetMember("imageLoadState", Scaleform::GFx::Value(static_cast<double>(static_cast<DownloadImageRequest*>(apRequest)->_LoadState == 2 ? 2U : 0U)));
                     }
                     if (detailImagesData.GetMember("imageLoadState", &tempVal) && tempVal.GetNumber() != 2.0) {
                         ready = false;
@@ -838,7 +838,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                         Scaleform::GFx::Value tempVal;
                         detailImagesArray.GetElement(i, &detailImagesData);
                         detailImagesData.GetMember("imageTextureName", &tempVal);
-                        if (!_stricmp(tempVal.GetString(), pdlReq2->_ImageName.c_str())) {
+                        if (!_stricmp(tempVal.GetString(), pdlReq2->_ImageURL.c_str())) {
                             LoadGalleryImage(detailImagesData, apRequest->_AffectedContentID);
                         }
                     }
@@ -917,7 +917,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
                 if (manifestFile.IsGood()) {
                     newModObj.SetMember("downloaded", Scaleform::GFx::Value(true));
                     BSScrapArray<BSFixedString> pluginFiles;
-                    pluginFiles.pHeap = 0;
+                    pluginFiles.pScrapHeap = 0;
                     pluginFiles.kAllocator.data = 0;
                     pluginFiles.kAllocator.capacity = 0;
                     BSTArrayBase_ctor(&pluginFiles.kBase);
@@ -932,7 +932,7 @@ void CreationClub::HandleAsyncRequests(AsyncModRequest* apRequest, Scaleform::GF
             }
             if (newModObj.IsObject()) {
                 Scaleform::GFx::Value descVal;
-                UIUtils::CreateManagedString(*CreationClub_ManagerObj.pObjectInterface->pMovieRoot, &descVal, rCreation.strDescription.c_str());
+                UIUtils::CreateManagedString(*CreationClub_ManagerObj.pObjectInterface->pMovieRoot, &descVal, rCreation.sDescription.c_str());
                 newModObj.SetMember("description", descVal);
             }
         } else if (apRequest->_Result == ::BSPlatform::BNET_UGC_CONTENT_DOES_NOT_EXIST || apRequest->_Result == ::BSPlatform::BNET_UGC_USER_NOT_ALLOWED_TO_ACCESS_CONTENT) {
@@ -1124,16 +1124,16 @@ public:
     uint16_t sMaxLen;
 };
 
-class BSFixedLengthString260 {
+class BSStaticStringT_260 {
 public:
-    BSFixedLengthString260() : pString(0), sLen(0), sMaxLen(0) {}
+    BSStaticStringT_260() : pString(0), sLen(0), sMaxLen(0) {}
     const char* c_str() const { return pString ? pString : ""; }
-    char cBuffer[260];
+    char pMemberString[260];
     char* pString;
     uint16_t sLen;
     uint16_t sMaxLen;
 };
-extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSFixedLengthString260* self, const char* apFormat, ...);
+extern int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* self, const char* apFormat, ...);
 
 class BSSystemFileStorage {
 public:
@@ -1170,10 +1170,10 @@ public:
 namespace CreationClub {
 struct AsyncModRequest {
     virtual ~AsyncModRequest();
-    unsigned __int64 uiRequestId;
-    int eType;
-    int eResult;
-    const char* pContentId;
+    unsigned __int64 _ID;
+    int _Type;
+    int _Result;
+    const char* _AffectedContentID;
     BSString strFilePath;
     char requestData[0xc];
     int eImageState;
@@ -1228,19 +1228,19 @@ void CreationClub::HandleAsyncCallbackResults() {
         bool shouldShowError = showError;
         bool shouldRemoveRequest;
         if (request) {
-            CreationClub_CreationDataMap.GetMember(request->pContentId, &dataObj);
-            if (request->eResult != 0x145 && (!request->pContentId || !dataObj.IsUndefined())) {
+            CreationClub_CreationDataMap.GetMember(request->_AffectedContentID, &dataObj);
+            if (request->_Result != 0x145 && (!request->_AffectedContentID || !dataObj.IsUndefined())) {
                 shouldRemoveRequest = true;
                 CreationClub_HandleAsyncRequests(request, dataObj, shouldRemoveRequest, shouldShowError);
                 removeRequest = shouldRemoveRequest;
                 showError = shouldShowError;
             }
-            if (request->eType == 0x12 && !dataObj.IsUndefined()) {
-                if (request->eResult == 0x145) {
+            if (request->_Type == 0x12 && !dataObj.IsUndefined()) {
+                if (request->_Result == 0x145) {
                     Value prevProgress;
                     dataObj.GetMember("downloadProgress", &prevProgress);
                     unsigned int progress =
-                        static_cast<unsigned int>(floorf(BSTSingletonSDMBase_pinstanceS_BSPlatform->GetRequestProgress(request->uiRequestId) * 1.0526316f));
+                        static_cast<unsigned int>(floorf(BSTSingletonSDMBase_pinstanceS_BSPlatform->GetRequestProgress(request->_ID) * 1.0526316f));
                     progress = Min(Max(progress, 0u), 100u);
                     if (!prevProgress.IsUInt() || progress > prevProgress.GetUInt()) {
                         Value owner;
@@ -1253,7 +1253,7 @@ void CreationClub::HandleAsyncCallbackResults() {
                         dataObj.SetMember("downloadProgress", Value(progress));
                     }
                     CreationClub_ManagerObj.Invoke("onDataObjectChange", 0, &dataObj, 1);
-                } else if (request->eResult == 0) {
+                } else if (request->_Result == 0) {
                     Value owner;
                     if (dataObj.GetMember("bundleDownloadOwnerID", &owner)) {
                         Value numDownloads;
@@ -1279,7 +1279,7 @@ void CreationClub::HandleAsyncCallbackResults() {
                         BSSystemFileStorage manifestFile(strmanifestName.QString(), 1, 2);
                         if (sourceFile.IsGood() && manifestFile.IsGood()) {
                             const char* dataFolder = sCreationsInstallDirectory_uValue_str;
-                            BSFixedLengthString260 strExtractPath;
+                            BSStaticStringT_260 strExtractPath;
                             BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&strExtractPath, "%s%s", BSGameDataSystemUtility::QInstance().cDataPath, dataFolder);
                             extractResult = BTar_Extract(sourceFile, strExtractPath.c_str(), 0, &manifestFile);
                         }
@@ -1320,7 +1320,7 @@ void CreationClub::HandleAsyncCallbackResults() {
                         CreationClub_bChangedPluginOrder = true;
                     }
                 } else {
-                    switch (request->eResult) {
+                    switch (request->_Result) {
                     case 0xf:
                         break;
                     case 0x10d:
@@ -1330,7 +1330,7 @@ void CreationClub::HandleAsyncCallbackResults() {
                         CreationClub_ShowDetailsPageError("$DetailsPageError_ModDownloadFail", ::CreationClub::ART_NONE, ::BSPlatform::BNET_NONE);
                         break;
                     default:
-                        CreationClub_ShowDetailsPageError("$DetailsPageError_Generic", ::CreationClub::ART_DOWNLOAD_CREATION, request->eResult);
+                        CreationClub_ShowDetailsPageError("$DetailsPageError_Generic", ::CreationClub::ART_DOWNLOAD_CREATION, request->_Result);
                         break;
                     }
                     BSSystemFile_DeleteFileA(request->strFilePath.c_str());
@@ -1341,10 +1341,10 @@ void CreationClub::HandleAsyncCallbackResults() {
                     showError = false;
                     removeRequest = true;
                 }
-            } else if ((request->eType == 0xe || request->eType == 0xf) && request->eImageState == 4) {
-                if (request->eType == 0xe && dataObj.IsObject()) {
+            } else if ((request->_Type == 0xe || request->_Type == 0xf) && request->eImageState == 4) {
+                if (request->_Type == 0xe && dataObj.IsObject()) {
                     dataObj.SetMember("imageLoadState", Value(0.0));
-                } else if (request->eType == 0xf) {
+                } else if (request->_Type == 0xf) {
                     Value detailImagesArray;
                     Value detailImagesData;
                     dataObj.GetMember("detailedImages", &detailImagesArray);
@@ -1364,8 +1364,8 @@ void CreationClub::HandleAsyncCallbackResults() {
         } else {
             removeRequest = true;
         }
-        if (request && showError && request->eResult != 0 && request->eResult != 0x145) {
-            CreationClub_ReturnToLoginAfterFailure(request->eResult, request->eType);
+        if (request && showError && request->_Result != 0 && request->_Result != 0x145) {
+            CreationClub_ReturnToLoginAfterFailure(request->_Result, request->_Type);
             it = CreationClub_AsyncRequestLog.end();
         } else if (removeRequest) {
             delete request;

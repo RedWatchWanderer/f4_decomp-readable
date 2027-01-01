@@ -34,12 +34,12 @@ namespace Scaleform
                 void ObjectRelease(Value* value, void* object);
             };
 
-            bool IsManagedValue() const { return ((type >> 6) & 1) != 0; }
+            bool IsManagedValue() const { return ((Type >> 6) & 1) != 0; }
 
             void ReleaseManagedValue()
             {
-                objectInterface->ObjectRelease(this, object);
-                objectInterface = 0;
+                pObjectInterface->ObjectRelease(this, mValue);
+                pObjectInterface = 0;
             }
 
             void SetUndefined()
@@ -48,14 +48,14 @@ namespace Scaleform
                 {
                     ReleaseManagedValue();
                 }
-                type = 0;
+                Type = 0;
             }
 
         private:
-            ObjectInterface* objectInterface;   // 0x00
-            uint32_t type;                      // 0x08
-            void* object;                       // 0x10
-            uint64_t dataAux;                   // 0x18
+            ObjectInterface* pObjectInterface;   // 0x00
+            uint32_t Type;                      // 0x08
+            void* mValue;                       // 0x10
+            uint64_t DataAux;                   // 0x18
         };
     }
 }
@@ -273,21 +273,21 @@ public:
     void ResetSaveList();
 
     uint8_t pad000[0x28];  // src: reasoned (the list value starts at +0x28)
-    Scaleform::GFx::Value saveList;
-    uint32_t saveCount;  // src: reasoned (+0x48)
-    void* selectedSave;  // src: reasoned (+0x50)
-    bool listBuilt;
-    bool listChanged;  // src: reasoned (+0x59)
+    Scaleform::GFx::Value SaveLoadEntryList;
+    uint32_t uiCurrIndex;  // src: reasoned (+0x48)
+    void* uiLastBatchUpdateTime;  // src: reasoned (+0x50)
+    bool byBatchSize;
+    bool bLoadingSaves;  // src: reasoned (+0x59)
 };
 
 // Drops the list of saved games and the movie's copy of it.
 void UISaveLoadManager::ResetSaveList()
 {
     pSaveLoadManager->DeleteSaveGameList();
-    saveList.SetUndefined();
-    saveCount = 0;
-    selectedSave = 0;
-    listChanged = false;
+    SaveLoadEntryList.SetUndefined();
+    uiCurrIndex = 0;
+    uiLastBatchUpdateTime = 0;
+    bLoadingSaves = false;
 }
 }   // namespace ns_UISaveLoadManager_ResetSaveList
 
@@ -367,14 +367,14 @@ int UISaveLoadManager_CanSaveOnCurrentDevice()
 struct State
 {
     uint8_t unk00[0x28];
-    void* unk28;
-    uint32_t unk30;
+    void* SaveLoadEntryList_pObjectInterface;
+    uint32_t SaveLoadEntryList_Type;
     uint8_t unk34[4];
-    void* unk38;
+    void* SaveLoadEntryList_mValue;
     uint8_t unk40[0x18];
-    uint8_t unk58;
+    uint8_t byBatchSize;
     uint8_t unk59[2];
-    uint8_t unk5b;
+    uint8_t bSaveLoadEntryListInitialized;
 };
 
 void Scaleform_GFx_Value_operator_assign(void** slot, void* context);
@@ -382,14 +382,14 @@ int Scaleform_GFx_Value_ObjectInterface_GetArraySize(void* first, void* second);
 
 void UISaveLoadManager_SetSaveLoadListParams(State* state, void* arEntryList, uint8_t abyBatchSize)
 {
-    Scaleform_GFx_Value_operator_assign(&state->unk28, arEntryList);
-    if ((state->unk30 & 0x8f) == 9) {
-        int result = Scaleform_GFx_Value_ObjectInterface_GetArraySize(state->unk28, state->unk38);
-        state->unk58 = abyBatchSize;
+    Scaleform_GFx_Value_operator_assign(&state->SaveLoadEntryList_pObjectInterface, arEntryList);
+    if ((state->SaveLoadEntryList_Type & 0x8f) == 9) {
+        int result = Scaleform_GFx_Value_ObjectInterface_GetArraySize(state->SaveLoadEntryList_pObjectInterface, state->SaveLoadEntryList_mValue);
+        state->byBatchSize = abyBatchSize;
         if (result == 0)
-            state->unk5b = (uint8_t)result;
+            state->bSaveLoadEntryListInitialized = (uint8_t)result;
     } else {
-        state->unk58 = abyBatchSize;
+        state->byBatchSize = abyBatchSize;
     }
 }
 
@@ -411,11 +411,11 @@ public:
 
 class Value {
 public:
-    void* object;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    GfxPayload payload;
-    uint64_t dataAux;
+    GfxPayload mValue;
+    uint64_t DataAux;
 };
 
 }
@@ -423,24 +423,24 @@ public:
 
 typedef Scaleform::GFx::Value GfxValue;
 
-struct SaveEntry {
-    uint64_t id;
-    BSFixedString name;
-    SaveEntry* next;
+struct BSTScatterTableEntry_unsigned___int64_BSFixedString {
+    uint64_t Key;
+    BSFixedString Value;
+    BSTScatterTableEntry_unsigned___int64_BSFixedString* pNext;
 };
 
 struct BGSSaveLoadManager {
     uint8_t unk00[0x7c];
     uint32_t PlayerIDNameMap_uiSize;
     uint8_t unk80[0x18];
-    SaveEntry* PlayerIDNameMap_pTable;
+    BSTScatterTableEntry_unsigned___int64_BSFixedString* PlayerIDNameMap_pTable;
 };
 
 struct CallbackContext {
-    Scaleform::GFx::Movie* movie;
-    GfxValue* value;
+    Scaleform::GFx::Movie* arMovie;
+    GfxValue* obj;
     double* id;
-    GfxValue* list;
+    GfxValue* arEntryList;
 };
 
 class UISaveLoadManager {
@@ -470,9 +470,9 @@ void BGSSaveLoadManager_FillPlayerIDNameMap(BGSSaveLoadManager* manager);
 int UISaveLoadManager_lambda_1f2d4251_operator_call(CallbackContext* context, uint64_t id, void* data);
 
 struct SaveEntryIter {
-    SaveEntry* cur;
-    SaveEntry* end;
-    bool atEmpty() const { return cur < end && cur->next == 0; }
+    BSTScatterTableEntry_unsigned___int64_BSFixedString* cur;
+    BSTScatterTableEntry_unsigned___int64_BSFixedString* end;
+    bool atEmpty() const { return cur < end && cur->pNext == 0; }
 };
 
 static inline bool HasBit(uint32_t value, unsigned int bit)
@@ -482,57 +482,57 @@ static inline bool HasBit(uint32_t value, unsigned int bit)
 
 static inline void ReleaseValue(GfxValue& value)
 {
-    if (HasBit(value.flags, 6))
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.object, &value, value.payload.pointer);
+    if (HasBit(value.Type, 6))
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.mValue.pointer);
 }
 
 static inline void SetMemberAndRelease(GfxValue& owner, const char* name, GfxValue& value)
 {
-    bool flag = (owner.flags & 0x8f) == 0xa;
-    Scaleform_GFx_Value_ObjectInterface_SetMember(owner.object, owner.payload.pointer, name, &value, flag);
+    bool flag = (owner.Type & 0x8f) == 0xa;
+    Scaleform_GFx_Value_ObjectInterface_SetMember(owner.pObjectInterface, owner.mValue.pointer, name, &value, flag);
     ReleaseValue(value);
 }
 
 // src: PC_PDB_2019 0x1412bc7a0
 void UISaveLoadManager::FillCharacterList(Scaleform::GFx::Movie& arMovie, Scaleform::GFx::Value& arEntryList)
 {
-    Scaleform_GFx_Value_ObjectInterface_RemoveElements(arEntryList.object, arEntryList.payload.pointer, 0, -1);
+    Scaleform_GFx_Value_ObjectInterface_RemoveElements(arEntryList.pObjectInterface, arEntryList.mValue.pointer, 0, -1);
 
     GfxValue obj;
-    obj.object = 0;
-    obj.flags = 0;
+    obj.pObjectInterface = 0;
+    obj.Type = 0;
     double id = 0.0;
     Scaleform_GFx_Movie_CreateObject(&arMovie, &obj, 0, 0, 0);
 
     {
         GfxValue value;
-        value.payload.pointer = const_cast<char*>("$Show All Saves");
-        value.object = 0;
-        value.flags = 6;
+        value.mValue.pointer = const_cast<char*>("$Show All Saves");
+        value.pObjectInterface = 0;
+        value.Type = 6;
         SetMemberAndRelease(obj, "text", value);
     }
     {
         GfxValue value;
-        value.payload.number = id;
-        value.object = 0;
-        value.flags = 5;
+        value.mValue.number = id;
+        value.pObjectInterface = 0;
+        value.Type = 5;
         SetMemberAndRelease(obj, "id", value);
     }
 
-    Scaleform_GFx_Value_ObjectInterface_PushBack(arEntryList.object, arEntryList.payload.pointer, &obj);
+    Scaleform_GFx_Value_ObjectInterface_PushBack(arEntryList.pObjectInterface, arEntryList.mValue.pointer, &obj);
 
     BGSSaveLoadManager_FillPlayerIDNameMap(pSaveLoadManager);
 
     {
-    SaveEntry* begin = pSaveLoadManager->PlayerIDNameMap_pTable;
+    BSTScatterTableEntry_unsigned___int64_BSFixedString* begin = pSaveLoadManager->PlayerIDNameMap_pTable;
     CallbackContext context;
-    context.movie = &arMovie;
-    context.value = &obj;
+    context.arMovie = &arMovie;
+    context.obj = &obj;
     context.id = &id;
-    context.list = &arEntryList;
+    context.arEntryList = &arEntryList;
 
-    SaveEntry* it = 0;
-    SaveEntry* end = 0;
+    BSTScatterTableEntry_unsigned___int64_BSFixedString* it = 0;
+    BSTScatterTableEntry_unsigned___int64_BSFixedString* end = 0;
     if (begin) {
         SaveEntryIter i;
         i.cur = begin;
@@ -542,17 +542,17 @@ void UISaveLoadManager::FillCharacterList(Scaleform::GFx::Movie& arMovie, Scalef
         it = i.cur;
         end = i.end;
     }
-    SaveEntry* stop = 0;
+    BSTScatterTableEntry_unsigned___int64_BSFixedString* stop = 0;
     if (begin)
         stop = begin + pSaveLoadManager->PlayerIDNameMap_uiSize;
     int result = 1;
     while (it != stop) {
         if (result != 1)
             break;
-        result = UISaveLoadManager_lambda_1f2d4251_operator_call(&context, it->id, &it->name);
+        result = UISaveLoadManager_lambda_1f2d4251_operator_call(&context, it->Key, &it->Value);
         do {
             ++it;
-        } while (it < end && it->next == 0);
+        } while (it < end && it->pNext == 0);
     }
     }
 
@@ -575,30 +575,30 @@ namespace Scaleform
                 void ObjectRelease(Value* value, void* object);
             };
 
-            bool IsManagedValue() const { return (type >> 6) & 1; }
+            bool IsManagedValue() const { return (Type >> 6) & 1; }
 
             void ReleaseManagedValue()
             {
-                objectInterface->ObjectRelease(this, object);
-                objectInterface = 0;
+                pObjectInterface->ObjectRelease(this, mValue);
+                pObjectInterface = 0;
             }
 
             void ChangeType(uint32_t newType)
             {
                 if (IsManagedValue())
                     ReleaseManagedValue();
-                type = newType;
+                Type = newType;
             }
 
             void SetUndefined() { ChangeType(0); }
 
         private:
-            ObjectInterface* objectInterface;   // 0x00
+            ObjectInterface* pObjectInterface;   // 0x00
         public:
-            uint32_t type;                      // 0x08
+            uint32_t Type;                      // 0x08
         private:
-            void* object;                       // 0x10
-            uint64_t dataAux;                   // 0x18
+            void* mValue;                       // 0x10
+            uint64_t DataAux;                   // 0x18
         };
     }
 }
@@ -722,7 +722,7 @@ void UISaveLoadManager::UISaveLoadManager_OverwriteSave(int auiSaveIndex)
 // @f4 0x1412bcaf0  game/interface/UISaveLoadManager.cpp:362
 namespace ns_UISaveLoadManager_LoadSavedGame {
 struct Object;
-struct Object2;
+struct BGSSaveLoadFileEntry;
 
 struct Object
 {
@@ -736,11 +736,11 @@ struct Object
     void* __restrict m48; // +0x48
 };
 
-struct Object2
+struct BGSSaveLoadFileEntry
 {
     int8_t pad0[0x3c];
-    float m3c; // +0x3c
-    float m40; // +0x40
+    float fLevelProgress; // +0x3c
+    float fLevelThreshold; // +0x40
 };
 
 extern Object* __restrict pSaveLoadManager;
@@ -759,16 +759,16 @@ void UISaveLoadManager_LoadSavedGame(void* __restrict apArg1, int auiSaveIndex)
         void* __restrict value4 = (t3)[(unsigned int)((t7 - auiSaveIndex) - 1)];
         if (0 != (((void**)pSaveLoadManager->m8)[(unsigned int)((pSaveLoadManager->m18 - auiSaveIndex) - 1)]))
         {
-            Object2* value;
+            BGSSaveLoadFileEntry* value;
             auto t5 = (&pSaveLoadManager->m18)[0];
             auto t2 = (void**)pSaveLoadManager->m8;
             auto t1 = pSaveLoadManager->m18;
-            value = (Object2*)(((t2))[(unsigned int)((((t5)) - auiSaveIndex) - 1)]);
+            value = (BGSSaveLoadFileEntry*)(((t2))[(unsigned int)((((t5)) - auiSaveIndex) - 1)]);
             auto t6 = (void**)pSaveLoadManager->m8;
             BGSSaveLoadFileEntry_LoadData((t6)[(unsigned int)((t1 - auiSaveIndex) - 1)], auiSaveIndex, pSaveLoadManager);
-            float value2 = value->m40;
+            float value2 = value->fLevelThreshold;
             float value3;
-            value3 = value->m3c;
+            value3 = value->fLevelProgress;
             LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(value);
             LoadingMenu_fLoadGameLevelProgress = value3;
             LoadingMenu_fLoadGameLevelThreshold = value2;
@@ -806,15 +806,15 @@ public:
     void BuildSaveGameList(uint64_t auiTime);
 
     // 08: the save-game list (BSTArray of entries: data, capacity, size)
-    BGSSaveLoadFileEntry** ppSaveGames;     // 08
-    uint32_t uiSaveGamesCapacity;           // 10
+    BGSSaveLoadFileEntry** SaveGameListA_pBuffer;     // 08
+    uint32_t SaveGameListA_iAllocSize;           // 10
     uint32_t uiPad14;                       // 14
-    uint32_t uiNumSaveGames;                // 18
+    uint32_t SaveGameListA_iSize;                // 18
     uint32_t uiPad1C;                       // 1c
-    bool bSaveGameListBuilt;                // 20
-    uint32_t uiNumSaves;                    // 24
+    bool bIsSaveListBuilt;                // 20
+    uint32_t iSaveGameCount;                    // 24
     uint8_t unk028[0xd8 - 0x28];
-    uint64_t uiListTime;                    // d8
+    uint64_t DisplayPlayerID;                    // d8
 };
 
 extern BGSSaveLoadManager* pSaveLoadManager;
@@ -835,14 +835,14 @@ protected:
 bool UISaveLoadManager::ContinueLastSavedGame()
 {
     bool bResult = false;
-    if (pSaveLoadManager->uiNumSaves > 0)
+    if (pSaveLoadManager->iSaveGameCount > 0)
     {
-        if (!pSaveLoadManager->bSaveGameListBuilt)
+        if (!pSaveLoadManager->bIsSaveListBuilt)
         {
-            pSaveLoadManager->BuildSaveGameList(pSaveLoadManager->uiListTime);
+            pSaveLoadManager->BuildSaveGameList(pSaveLoadManager->DisplayPlayerID);
         }
 
-        BGSSaveLoadFileEntry* psave = pSaveLoadManager->ppSaveGames[pSaveLoadManager->uiNumSaveGames - 1];
+        BGSSaveLoadFileEntry* psave = pSaveLoadManager->SaveGameListA_pBuffer[pSaveLoadManager->SaveGameListA_iSize - 1];
         if (!psave)
         {
             BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateOKMessage("", sSaveNotAvailable_uValue_str, 0, kWarningType6, false);
@@ -1144,7 +1144,7 @@ namespace ns_UISaveLoadManager_lambda_2899106d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1156,11 +1156,11 @@ bool UISaveLoadManager_lambda_2899106d_operator_call(void* context, Entry** aHan
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1253,9 +1253,9 @@ struct ArrayElementDeleter {
 class StringTable {
 public:
     struct Entry {
-        uint64_t key;
-        BSFixedString value;
-        Entry* next;
+        uint64_t Key;
+        BSFixedString Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_1f2d4251e3d5752285bb7ed3bee06bcd_>  // src: modding community (Buffout 4 PDB)
@@ -1263,9 +1263,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_lambda_1f2d4251(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_1f2d4251e3d5752285bb7ed3bee06bcd_: the work done on each entry (its type has no name in C++).
@@ -1282,25 +1282,25 @@ void StringTable::BSTScatterTableBase_ForEachImpl_lambda_1f2d4251<Work1f2d4251>(
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 

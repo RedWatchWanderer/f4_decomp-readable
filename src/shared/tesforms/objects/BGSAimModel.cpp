@@ -323,9 +323,9 @@ public:
     bool TESFile_GetChunkData_uint(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -462,9 +462,9 @@ bool BGSAimModel::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -508,22 +508,22 @@ class BGSAimModel : public TESForm  // src: RTTI
 public:
 	struct Data
 	{
-		float coneOfFireMinAngle;         // 00
-		float coneOfFireMaxAngle;         // 04
-		float coneOfFireIncreasePerShot;  // 08
-		float coneOfFireDecreasePerSec;   // 0C
-		uint32_t coneOfFireDecreaseDelay; // 10
-		float coneOfFireSneakMult;        // 14
-		float recoilDiminishSpringForce;  // 18
-		float recoilDiminishSightsMult;   // 1C
-		float recoilMaxPerShot;           // 20
-		float recoilMinPerShot;           // 24
-		float recoilHipMult;              // 28
-		uint32_t runawayRecoilShots;      // 2C
-		float recoilArc;                  // 30
-		float recoilArcRotate;            // 34
-		float coneOfFireIronSightsMult;   // 38
-		float baseStability;              // 3C
+		float fAimModelMinConeDegrees;         // 00
+		float fAimModelMaxConeDegrees;         // 04
+		float fAimModelConeIncreasePerShot;  // 08
+		float fAimModelConeDecreasePerSec;   // 0C
+		uint32_t uAimModelConeDecreaseDelayMs; // 10
+		float fAimModelConeSneakMultiplier;        // 14
+		float fAimModelRecoilDiminishSpringForce;  // 18
+		float fAimModelRecoilDiminishSightsMult;   // 1C
+		float fAimModelRecoilMaxDegPerShot;           // 20
+		float fAimModelRecoilMinDegPerShot;           // 24
+		float fAimModelRecoilHipMult;              // 28
+		uint32_t uAimModelRecoilShotsForRunaway;      // 2C
+		float fAimModelRecoilArcDeg;                  // 30
+		float fAimModelRecoilArcRotateDeg;            // 34
+		float fAimModelConeIronSightsMultiplier;   // 38
+		float fAimModelBaseStability;              // 3C
 	};
 
 	void TESForm_CopyAllComponents(TESForm* a_source);
@@ -544,64 +544,64 @@ void BGSAimModel::BGSAimModel_Copy(TESForm* apCopy)
 
 // @f4 0x1402e4dd0  shared/tesforms/objects/BGSAimModel.cpp:37
 struct TuningParameters_1402e4dd0 {
-    float unk00;
-    float unk04;
-    float unk08;
-    float unk0c;
-    int unk10;
-    float unk14;
-    float unk18;
-    float unk1c;
-    float unk20;
-    float unk24;
-    float unk28;
-    int unk2c;
-    float unk30;
-    float unk34;
-    uint32_t unk38;
-    float unk3c;
+    float fAimModelMinConeDegrees;
+    float fAimModelMaxConeDegrees;
+    float fAimModelConeIncreasePerShot;
+    float fAimModelConeDecreasePerSec;
+    int uAimModelConeDecreaseDelayMs;
+    float fAimModelConeSneakMultiplier;
+    float fAimModelRecoilDiminishSpringForce;
+    float fAimModelRecoilDiminishSightsMult;
+    float fAimModelRecoilMaxDegPerShot;
+    float fAimModelRecoilMinDegPerShot;
+    float fAimModelRecoilHipMult;
+    int uAimModelRecoilShotsForRunaway;
+    float fAimModelRecoilArcDeg;
+    float fAimModelRecoilArcRotateDeg;
+    uint32_t fAimModelConeIronSightsMultiplier;
+    float fAimModelBaseStability;
 };
 
 TuningParameters_1402e4dd0* BGSAimModel_Data_ctor(TuningParameters_1402e4dd0* params)
 {
-    params->unk00 = 2.0f;
-    params->unk04 = 8.0f;
-    params->unk08 = 0.3f;
-    params->unk0c = 2.0f;
-    params->unk10 = 60;
-    params->unk14 = 0.8f;
-    params->unk18 = 125.0f;
-    params->unk1c = 1.0f;
-    params->unk20 = 2.0f;
-    params->unk24 = 0.25f;
-    params->unk28 = 1.0f;
-    params->unk2c = 10;
-    params->unk30 = 60.0f;
-    params->unk34 = 0.0f;
-    params->unk38 = 0;
-    params->unk3c = 1.0f;
+    params->fAimModelMinConeDegrees = 2.0f;
+    params->fAimModelMaxConeDegrees = 8.0f;
+    params->fAimModelConeIncreasePerShot = 0.3f;
+    params->fAimModelConeDecreasePerSec = 2.0f;
+    params->uAimModelConeDecreaseDelayMs = 60;
+    params->fAimModelConeSneakMultiplier = 0.8f;
+    params->fAimModelRecoilDiminishSpringForce = 125.0f;
+    params->fAimModelRecoilDiminishSightsMult = 1.0f;
+    params->fAimModelRecoilMaxDegPerShot = 2.0f;
+    params->fAimModelRecoilMinDegPerShot = 0.25f;
+    params->fAimModelRecoilHipMult = 1.0f;
+    params->uAimModelRecoilShotsForRunaway = 10;
+    params->fAimModelRecoilArcDeg = 60.0f;
+    params->fAimModelRecoilArcRotateDeg = 0.0f;
+    params->fAimModelConeIronSightsMultiplier = 0;
+    params->fAimModelBaseStability = 1.0f;
     return params;
 }
 
 // @f4 0x1402e4e50  shared/tesforms/objects/BGSAimModel.cpp:40
 struct Copy64
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int unk38;
-    int unk3c;
+    int fAimModelMinConeDegrees;
+    int fAimModelMaxConeDegrees;
+    int fAimModelConeIncreasePerShot;
+    int fAimModelConeDecreasePerSec;
+    int uAimModelConeDecreaseDelayMs;
+    int fAimModelConeSneakMultiplier;
+    int fAimModelRecoilDiminishSpringForce;
+    int fAimModelRecoilDiminishSightsMult;
+    int fAimModelRecoilMaxDegPerShot;
+    int fAimModelRecoilMinDegPerShot;
+    int fAimModelRecoilHipMult;
+    int uAimModelRecoilShotsForRunaway;
+    int fAimModelRecoilArcDeg;
+    int fAimModelRecoilArcRotateDeg;
+    int fAimModelConeIronSightsMultiplier;
+    int fAimModelBaseStability;
 };
 
 Copy64* BGSAimModel_Data_ctor_2(Copy64* dst, const Copy64* arCopy)
@@ -874,11 +874,11 @@ ENUM_FORM_ID GetBGSAimModelFactoryFormID(const IFormFactory*)
 // @f4 0x1402e51c0  shared/formcomponents/TESForm.h:215
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
 void* ConcreteFormFactory_BGSAimModel_141_GetFormName(UnkObject* self) {
-    return self->unk08;
+    return self->pName;
 }
 
 // @f4 0x1402e51d0  shared/formcomponents/TESForm.h:235
@@ -897,13 +897,13 @@ OBJECT_CATEGORY_TYPE GetBGSAimModelFactoryObjectCategory(const IFormFactory*)
 struct Object
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pName; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
 uint64_t ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectName(const Object* object)
 {
-    return object->value;
+    return object->pName;
 }
 
 // @f4 0x1402e51f0  shared/formcomponents/TESForm.h:234

@@ -102,7 +102,7 @@ struct TextureHandle {
     }
   }
 };
-struct BSEventFlag { void *handle; ~BSEventFlag() { CloseHandle(handle); } };
+struct BSEventFlag { void *hEvent; ~BSEventFlag() { CloseHandle(hEvent); } };
 namespace BSBTreeFile { class MemoryPager { unsigned uiPageSize; protected: ~MemoryPager(); }; }
 namespace BSResource {
 class Stream {
@@ -180,21 +180,21 @@ public:
 class Pager : public BSBTreeFile::MemoryPager { unsigned pageState; };
 struct TextureIndex {
   void *pager;
-  struct IndexTable { unsigned *entries; ~IndexTable() { BSTSmallIndexScatterTableUtil_DeleteTable(entries); } } table;
+  struct IndexTable { unsigned *entries; ~IndexTable() { BSTSmallIndexScatterTableUtil_DeleteTable(entries); } } NameTable_pTableA;
   char dataFiles[0x10];
   struct StreamArray : BSTArrayHeapAllocator, BSTArrayBase {
     ~StreamArray() { BSTArray_dtor_Stream(this); }
-  } streams;
+  } DataFileA;
   char tree[3168-56];
   bool GetStream(unsigned i, BSTSmartPointer<BSResource::Stream> &stream) {
-    bool found = i < streams.size;
-    if (found) stream = static_cast<BSTSmartPointer<BSResource::Stream> *>(streams.data)[i];
+    bool found = i < DataFileA.size;
+    if (found) stream = static_cast<BSTSmartPointer<BSResource::Stream> *>(DataFileA.data)[i];
     return found;
   }
 };
 struct LooseTextureSet { void *policy; char table[40]; ~LooseTextureSet() { BSTScatterTableBase_dtor_BSResource_ID(table); } };
 struct ChunkDesc {
-  unsigned __int64 uiOffset;
+  unsigned __int64 uiDataFileOffset;
   unsigned uiSize;
   char chunkState[12];
   ~ChunkDesc();
@@ -265,10 +265,10 @@ public:
 Manager::~Manager() {
   if (bRun) {
     bRun = false;
-    SetEvent(HasWork.handle);
+    SetEvent(HasWork.hEvent);
     while (bThreadActive == true) Sleep(16);
   }
-  for (unsigned i = 0; i < Tr.streams.size; ++i) {
+  for (unsigned i = 0; i < Tr.DataFileA.size; ++i) {
     BSTSmartPointer<BSResource::Stream> stream;
     if (Tr.GetStream(i, stream)) stream->Close();
   }

@@ -26,16 +26,16 @@ public:
     BSFixedString& operator=(const BSFixedString&);
 
 private:
-    const char* text;
+    const char* pData;
 };
 
 struct HUDEnemyHealthDisplayData {
-    BSFixedString name;
-    float healthPercent;
-    float actualHealthPercent;
-    bool hostile;
-    bool legendary;
-    bool highLevel;
+    BSFixedString TargetName;
+    float EnemyHealth;
+    float BackgroundHealth;
+    bool UseHUDWarningColor;
+    bool ShowLegendaryIcon;
+    bool ShowSkullIcon;
 };
 
 template <class Event>
@@ -79,7 +79,7 @@ extern EventSmartPointer* BSPointerHandleSmartPointer_scalar_deleting_dtor_TESOb
 
 struct EventSmartPointer {
     ~EventSmartPointer() { BSPointerHandleSmartPointer_scalar_deleting_dtor_TESObjectREFR(this, 0); }
-    TESObjectREFR* pointer;
+    TESObjectREFR* m_pObject;
 };
 
 template <class T>
@@ -181,7 +181,7 @@ struct AutoAimClearedCapture {
 typedef Deferred<bool, AutoAimClearedCapture> AutoAimClearedTest;
 
 struct ClearOldTargetCapture {
-    HUDTargetHealthModel* model;
+    HUDTargetHealthModel* __this;
     ModelTest* graceExpired;
     VATSReleasedTest* vatsReleased;
     bool operator()() const;
@@ -270,7 +270,7 @@ struct CandidateHandleCapture {
 
 struct ReplaceTargetCapture {
     PreferCandidateTest* preferCandidate;
-    HUDTargetHealthModel* model;
+    HUDTargetHealthModel* __this;
     CandidateHandleCapture* handle;
     bool operator()() const;
 };
@@ -350,7 +350,7 @@ typedef Deferred<bool, HostilityCapture> Hostility;
 struct DisplayHostilityCapture {
     RecomputeHostilityTest* recomputeHostility;
     Hostility* hostility;
-    HUDTargetHealthModel* model;
+    HUDTargetHealthModel* __this;
     bool operator()() const;
 };
 
@@ -388,7 +388,7 @@ struct ActualHealthCapture {
 struct ClearGraceCapture {
     ShowTargetTest* showTarget;
     ModelTest* vatsSelected;
-    HUDTargetHealthModel* model;
+    HUDTargetHealthModel* __this;
     EventRefTest* validAutoAim;
     RefEventTest* autoAimChanged;
     bool operator()() const;
@@ -436,16 +436,16 @@ public:
 private:
     friend struct PreferCandidateCapture;
     unsigned char targetEventSinks[0x80];
-    uint64_t graceStart;
-    uint64_t graceEnd;
-    bool graceActive;
+    uint64_t HealthDisplayTimer_StartTime;
+    uint64_t HealthDisplayTimer_EndTime;
+    bool HealthDisplayTimer_IsActive;
     unsigned char gracePadding[7];
-    DeferredValue<RefHandle> target;
-    TargetSource targetSource;
+    DeferredValue<RefHandle> hCurrentHealthTarget;
+    TargetSource eCurrentTargetType;
     BSTValueEventSource<HUDEnemyHealthDisplayEvent> displayEvent;
 };
 
-inline bool PreferCandidateCapture::operator()() const { return candidate->Get() <= model->targetSource; }
+inline bool PreferCandidateCapture::operator()() const { return candidate->Get() <= model->eCurrentTargetType; }
 
 #define DEFER(Type, name, ...) const Type::Capture name##Capture = { __VA_ARGS__ }; Type name(name##Capture)
 
@@ -461,9 +461,9 @@ void HUDTargetHealthModel::UpdateHUDModel()
     DEFER(AutoAimClearedTest, autoAimTargetCleared, this, &receivedAutoAimEvent, &haveAutoAimHandle);
     DEFER(OldTargetQuery, clearCurrentHealthTarget, this, &currentHealthTargetExpired, &vatsTargetCleared);
     if (clearCurrentHealthTarget.evaluate()) {
-        target.Clear();
-        targetSource = kNoTarget;
-        graceActive = false;
+        hCurrentHealthTarget.Clear();
+        eCurrentTargetType = kNoTarget;
+        HealthDisplayTimer_IsActive = false;
     }
 
     DEFER(RefEvent, copyActivateEvent, this);
@@ -493,7 +493,7 @@ void HUDTargetHealthModel::UpdateHUDModel()
     DEFER(PreferCandidateTest, updateHealthTarget, &nextPossibleType, this);
     CandidateHandleCapture getNextHealthTarget = { &nextPossibleType, &hVatsTarget, &hAutoAimTarget, &hActivateTarget };
     if (updateHealthTarget.Get()) {
-        targetSource = nextPossibleType.Get();
+        eCurrentTargetType = nextPossibleType.Get();
     }
 
     DEFER(ReplaceTargetTest, healthTargetChanged, &updateHealthTarget, this, &getNextHealthTarget);
@@ -535,27 +535,27 @@ void HUDTargetHealthModel::UpdateHUDModel()
     if (refreshTimer.evaluate()) {
         const uint64_t start = appTimer_uiLastTime;
         const uint32_t duration = static_cast<uint32_t>(iEnemyHealthDisplayTime.uValue.i);
-        graceStart = start;
-        graceEnd = appTimer_uiLastTime + duration;
-        graceActive = true;
-    } else if (graceActive && deactivateTimer.Get()) {
-        graceActive = false;
+        HealthDisplayTimer_StartTime = start;
+        HealthDisplayTimer_EndTime = appTimer_uiLastTime + duration;
+        HealthDisplayTimer_IsActive = true;
+    } else if (HealthDisplayTimer_IsActive && deactivateTimer.Get()) {
+        HealthDisplayTimer_IsActive = false;
     }
 
     typedef OneShotQuery<bool, SelectedActorCapture> HighLevelQuery;
     DEFER(HighLevelQuery, showSkullIcon, &pactor);
     if (enableWidget.Get()) {
         HUDEnemyHealthDisplayData nextHealthData;
-        nextHealthData.name = BSTCachedCalculation_lambda_db3130bb_operator_call(&nextTargetName);
-        nextHealthData.healthPercent = nextEnemyHealth.evaluate();
-        nextHealthData.actualHealthPercent = nextBackgroundHealth.evaluate();
-        nextHealthData.hostile = nextColor.evaluate();
-        nextHealthData.legendary = ActorUtils::IsLegendaryNPC(*pactor.Get());
-        nextHealthData.highLevel = HUDTargetHealthModel_lambda_c802a36f_operator_call(&showSkullIcon.evaluate);
+        nextHealthData.TargetName = BSTCachedCalculation_lambda_db3130bb_operator_call(&nextTargetName);
+        nextHealthData.EnemyHealth = nextEnemyHealth.evaluate();
+        nextHealthData.BackgroundHealth = nextBackgroundHealth.evaluate();
+        nextHealthData.UseHUDWarningColor = nextColor.evaluate();
+        nextHealthData.ShowLegendaryIcon = ActorUtils::IsLegendaryNPC(*pactor.Get());
+        nextHealthData.ShowSkullIcon = HUDTargetHealthModel_lambda_c802a36f_operator_call(&showSkullIcon.evaluate);
         displayEvent.SetValueIfDifferent(nextHealthData);
     } else {
-        target.Clear();
-        targetSource = kNoTarget;
+        hCurrentHealthTarget.Clear();
+        eCurrentTargetType = kNoTarget;
         displayEvent.ClearValueIfHasValue();
     }
 }

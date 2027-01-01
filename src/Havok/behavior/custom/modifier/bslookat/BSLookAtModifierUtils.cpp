@@ -641,21 +641,21 @@ void GetTotalBoneLimits(const BSLookAtModifier& arModifierC, const hkaPose& arPo
 
 // @f4 0x14200bff0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:245
 namespace ns_GetTargetAngles {
-struct Object
+struct BSLookAtModifier
 {
     uint8_t pad0[0x290];
-    unsigned char m290; // +0x290
+    unsigned char m_useIndividualLimitAngles; // +0x290
 };
 
 struct Object2
 {
-    __m128 m0; // +0x0
+    __m128 m_quad; // +0x0
 };
 
 struct TargetAngles
 {
-    float m0; // +0x0
-    float m4; // +0x4
+    float ForwardPlane; // +0x0
+    float VerticalPlane; // +0x4
 };
 
 extern __m128 hkMath_hkSse_signMask;
@@ -708,20 +708,20 @@ static __forceinline float acosApprox(float r)
     return _mm_cvtss_f32(_mm_sub_ps(hkMath_hkSse_piOver2, zz));
 }
 
-void GetTargetAngles(Object* arModifierC, void* arSourceBoneC, void* arSourceBoneMS, Object2* arVecToTargetMSC, TargetAngles* arTargetAnglesTotal)
+void GetTargetAngles(BSLookAtModifier* arModifierC, void* arSourceBoneC, void* arSourceBoneMS, Object2* arVecToTargetMSC, TargetAngles* arTargetAnglesTotal)
 {
     __m128 sourceBoneFwdMS;
     __m128 sourceBoneUpMS;
     __m128 sourceBoneSideMS;
 
     BSLookAtModifierBoneData_GetFwdAxisMS(arSourceBoneC, arSourceBoneMS, &sourceBoneFwdMS);
-    if (arModifierC->m290 != 0)
+    if (arModifierC->m_useIndividualLimitAngles != 0)
     {
         BSLookAtModifierBoneData_GetUpAxisMS(arSourceBoneC, arSourceBoneMS, &sourceBoneUpMS);
         BSLookAtModifierBoneData_GetSideAxisMS(arSourceBoneC, arSourceBoneMS, &sourceBoneSideMS);
         float first = GetFwdPlaneAngleToTarget_hkVector4f(&sourceBoneFwdMS, &sourceBoneUpMS, &sourceBoneSideMS, arVecToTargetMSC);
-        arTargetAnglesTotal->m0 = first;
-        arTargetAnglesTotal->m4 = GetVerticalPlaneAngleToTarget_hkVector4f(&sourceBoneUpMS, arVecToTargetMSC);
+        arTargetAnglesTotal->ForwardPlane = first;
+        arTargetAnglesTotal->VerticalPlane = GetVerticalPlaneAngleToTarget_hkVector4f(&sourceBoneUpMS, arVecToTargetMSC);
     }
     else
     {
@@ -731,7 +731,7 @@ void GetTargetAngles(Object* arModifierC, void* arSourceBoneC, void* arSourceBon
         __m128 y = _mm_shuffle_ps(prod, prod, 0x55);
         __m128 z = _mm_shuffle_ps(prod, prod, 0xaa);
         __m128 sum = _mm_add_ps(_mm_add_ps(y, x), z);
-        arTargetAnglesTotal->m0 = acosApprox(_mm_cvtss_f32(sum));
+        arTargetAnglesTotal->ForwardPlane = acosApprox(_mm_cvtss_f32(sum));
     }
 }
 }   // namespace ns_GetTargetAngles

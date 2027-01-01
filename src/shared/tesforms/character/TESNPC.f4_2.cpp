@@ -1372,13 +1372,13 @@ struct HeadParts : Allocation, Count {
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, n, 0, false);
   }
 };
-struct Entry {
-  const TESNPC *key;
-  HeadParts *value;
-  Entry *next;
+struct BSTScatterTableEntry {
+  const TESNPC *Key;
+  HeadParts *Value;
+  BSTScatterTableEntry *pNext;
 };
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
-__declspec(noalias) extern bool BSTScatterTableKernel_SetAt_TESNPC_BSTArray_BGSHeadPart_NoOpPreviousValueFunctor(void *, Entry *, unsigned, const TESNPC *const &,
+__declspec(noalias) extern bool BSTScatterTableKernel_SetAt_TESNPC_BSTArray_BGSHeadPart_NoOpPreviousValueFunctor(void *, BSTScatterTableEntry *, unsigned, const TESNPC *const &,
                           HeadParts *const &, void *);
 extern void BSTScatterTableBase_Rehash_TESNPC_BGSHeadPart(void *);
 extern void *BSTArray_BGSHeadPart_BSTArrayHeapAllocator_scalar_deleting_dtor(HeadParts *, unsigned);
@@ -1387,9 +1387,9 @@ struct HeadPartTable {
   struct Availability {
     unsigned freeCount, freeIndex;
   } availability;
-  Entry *sentinel;
+  BSTScatterTableEntry *sentinel;
   void *context;
-  Entry *entries;
+  BSTScatterTableEntry *entries;
   static unsigned Hash(const TESNPC *key) {
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<unsigned __int64>(key), 0);
@@ -1397,12 +1397,12 @@ struct HeadPartTable {
   }
   bool Get(const TESNPC *key, HeadParts *&value) const {
     unsigned hash = Hash(key);
-    Entry *found = 0;
+    BSTScatterTableEntry *found = 0;
     if (entries) {
-      Entry *e = entries + (hash & (capacity - 1));
-      if (e && e->next) {
-        while (e && e->key != key) {
-          e = e->next;
+      BSTScatterTableEntry *e = entries + (hash & (capacity - 1));
+      if (e && e->pNext) {
+        while (e && e->Key != key) {
+          e = e->pNext;
           if (!e)
             break;
           if (e == sentinel) {
@@ -1415,7 +1415,7 @@ struct HeadPartTable {
     }
     bool exists = found != 0;
     if (exists)
-      value = found->value;
+      value = found->Value;
     return exists;
   }
 };
@@ -1463,27 +1463,27 @@ void TESNPC::SetAlternateHeadPartList(const TESNPC *apNPC, BGSHeadPart **apList,
   } else if (parray) {
     unsigned hash = HeadPartTable::Hash(npc);
     if (table.entries) {
-      Entry *cursor = table.entries + (hash & (table.capacity - 1));
-      if (cursor->next) {
-        Entry *previous = 0;
+      BSTScatterTableEntry *cursor = table.entries + (hash & (table.capacity - 1));
+      if (cursor->pNext) {
+        BSTScatterTableEntry *previous = 0;
         do {
-          if (cursor->key == npc) {
-            parray = cursor->value;
-            Entry *next = cursor->next;
+          if (cursor->Key == npc) {
+            parray = cursor->Value;
+            BSTScatterTableEntry *next = cursor->pNext;
             if (next == table.sentinel) {
               if (previous)
-                previous->next = table.sentinel;
-              cursor->next = 0;
+                previous->pNext = table.sentinel;
+              cursor->pNext = 0;
             } else {
-              cursor->next = 0;
+              cursor->pNext = 0;
               memcpy_s(cursor, sizeof(*cursor), next, sizeof(*next));
-              next->next = 0;
+              next->pNext = 0;
             }
             ++table.availability.freeCount;
             break;
           }
           previous = cursor;
-          cursor = cursor->next;
+          cursor = cursor->pNext;
         } while (cursor != table.sentinel);
       }
     }
@@ -1529,13 +1529,13 @@ public:
     {
         BSTArrayHeapAllocator_ctor(&kSoundsAlloc);
         BSTArrayBase_ctor(&kSoundsBase);
-        bInheritedSounds = false;
+        StopLoopWhenUnconscious = false;
     }
 
     BSTArrayHeapAllocator kSoundsAlloc;
     BSTArrayBase kSoundsBase;
     uint32_t pad14;
-    bool bInheritedSounds;
+    bool StopLoopWhenUnconscious;
 };
 
 class TESActorBaseData

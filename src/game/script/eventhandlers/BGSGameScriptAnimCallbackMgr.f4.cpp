@@ -140,25 +140,25 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer(const BSTSmartPointer& other) : ptr(nullptr)
+    BSTSmartPointer(const BSTSmartPointer& other) : pPtr(nullptr)
     {
-        if (other.ptr) {
-            ptr = other.ptr;
-            _InterlockedIncrement(&ptr->refCount);
+        if (other.pPtr) {
+            pPtr = other.pPtr;
+            _InterlockedIncrement(&pPtr->refCount);
         }
     }
 
     ~BSTSmartPointer()
     {
-        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0) {
-            delete ptr;
+        if (pPtr && _InterlockedDecrement(&pPtr->refCount) == 0) {
+            delete pPtr;
         }
     }
 
-    T* get() const { return ptr; }
+    T* get() const { return pPtr; }
 
 private:
-    T* ptr;
+    T* pPtr;
 };
 
 class GameVM {
@@ -181,14 +181,14 @@ class StreamBuffer {
 public:
     template <class T> void Write(const T& value)
     {
-        memcpy(current, &value, sizeof(value));
-        current += sizeof(value);
+        memcpy(pHead, &value, sizeof(value));
+        pHead += sizeof(value);
     }
 
 private:
-    size_t capacity;
-    void* buffer;
-    unsigned char* current;
+    size_t Capacity;
+    void* Buffer;
+    unsigned char* pHead;
 };
 }
 
@@ -201,14 +201,14 @@ public:
     virtual BSStorageDefs::ErrorCode Read(size_t size, unsigned char* data) const = 0;
     virtual BSStorageDefs::ErrorCode Write(size_t size, const unsigned char* data) = 0;
 
-    bool UsesStreamBuffer() const { return useStreamBuffer && streamBuffer; }
+    bool UsesStreamBuffer() const { return UseStreamBuffer && upStreamBuffer; }
 
     template <class T> bool WriteBuffered(const T& value)
     {
         if (PrepareStreamBuffer(sizeof(value)) != ::BSStorageDefs::NONE) {
             return false;
         }
-        streamBuffer->Write(value);
+        upStreamBuffer->Write(value);
         return true;
     }
 
@@ -219,8 +219,8 @@ public:
 
 protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(size_t size);
-    BSStorageDefs::StreamBuffer* streamBuffer;
-    bool useStreamBuffer;
+    BSStorageDefs::StreamBuffer* upStreamBuffer;
+    bool UseStreamBuffer;
 };
 
 namespace GameScript {
@@ -230,8 +230,8 @@ public:
     bool Save(BSStorage& storage) const;
 
 private:
-    unsigned int pendingEvents;
-    unsigned int stackID;
+    unsigned int uiRemainingEvents;
+    unsigned int uiStackID;
     GameVM::VMPtr pVM;
 };
 
@@ -243,7 +243,7 @@ bool LatentAnimationCallback::Save(BSStorage& arkStorage) const
         return false;
     }
 
-    const unsigned int events = pendingEvents;
+    const unsigned int events = uiRemainingEvents;
     if (arkStorage.UsesStreamBuffer()) {
         if (!arkStorage.WriteBuffered(events)) {
             return false;
@@ -252,7 +252,7 @@ bool LatentAnimationCallback::Save(BSStorage& arkStorage) const
         return false;
     }
 
-    const unsigned int id = stackID;
+    const unsigned int id = uiStackID;
     if (arkStorage.UsesStreamBuffer()) {
         if (!arkStorage.WriteBuffered(id)) {
             return false;
@@ -275,8 +275,8 @@ extern __declspec(thread) int etMemContextS;
 class BSFixedString
 {
 public:
-    const char* data;
-    BSFixedString() : data(nullptr) {}
+    const char* pData;
+    BSFixedString() : pData(nullptr) {}
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
 };
@@ -285,7 +285,7 @@ class IVirtualMachine
 {
 public:
     void** vftable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 class GameVM
@@ -315,11 +315,11 @@ public:
     }
 };
 
-class StdFunctionResult
+class std_function_bool_BSScrapArray_BSScript_Variable
 {
 public:
-    uint8_t storage[0x18];
-    void* impl;
+    uint8_t _Space[0x18];
+    void* _Impl;
 };
 
 class RefCountedCallback
@@ -345,7 +345,7 @@ struct TagScope
     int saved;
 };
 
-extern "C" void BSCore_CreateThreadScrapFunction_AnimationEventArguments(StdFunctionResult* result, AnimationEventArguments* args);
+extern "C" void BSCore_CreateThreadScrapFunction_AnimationEventArguments(std_function_bool_BSScrapArray_BSScript_Variable* result, AnimationEventArguments* args);
 
 namespace GameScript { namespace Internal {
 
@@ -353,7 +353,7 @@ namespace GameScript { namespace Internal {
 class AnimationEventCallback
 {
 public:
-    uint32_t refCount;
+    uint32_t uiRefCount;
     uint8_t pad0[4];
     void* pTargetObj;
     uint32_t uiSenderFormID;
@@ -370,7 +370,7 @@ void AnimationEventCallback::Send() const  // src: PC_PDB_2019 0x1412c8e20
     if (ptr != nullptr)
     {
         vm.ptr = ptr;
-        _InterlockedIncrement(&ptr->refCount);
+        _InterlockedIncrement(&ptr->uiRefCount);
     }
 
     TESForm* pform = TESForm::GetFormByNumericID(uiSenderFormID);
@@ -383,30 +383,30 @@ void AnimationEventCallback::Send() const  // src: PC_PDB_2019 0x1412c8e20
             etMemContextS = 0x12;
             {
                 AnimationEventArguments args(sender, sEventName, vm.ptr);
-                StdFunctionResult result;
+                std_function_bool_BSScrapArray_BSScript_Variable result;
                 BSCore_CreateThreadScrapFunction_AnimationEventArguments(&result, &args);
 
                 CallbackSmartPtr callback = { nullptr };
                 void** vt = vm.ptr->vftable;
-                ((void (__fastcall *)(IVirtualMachine*, void*, const void*, const StdFunctionResult*, CallbackSmartPtr*))vt[0x168 / 8])(
+                ((void (__fastcall *)(IVirtualMachine*, void*, const void*, const std_function_bool_BSScrapArray_BSScript_Variable*, CallbackSmartPtr*))vt[0x168 / 8])(
                     vm.ptr, (void*)&pTargetObj, (const void*)&sOnAnimationEventC, &result, &callback);
 
                 RefCountedCallback* callbackObj = (RefCountedCallback*)callback.ptr;
                 if (callbackObj != nullptr && _InterlockedDecrement(&callbackObj->refCount) == 0)
                     ((void (**)(void*, int))*(void***)callbackObj)[0](callbackObj, 1);
 
-                void* impl = result.impl;
+                void* impl = result._Impl;
                 if (impl != nullptr)
                 {
                     ((void (**)(void*, bool))*(void***)impl)[0x20 / 8](impl, impl != &result);
-                    result.impl = nullptr;
+                    result._Impl = nullptr;
                 }
             }
             etMemContextS = tag.saved;
         }
     }
 
-    if (vm.ptr != nullptr && _InterlockedDecrement(&vm.ptr->refCount) == 0)
+    if (vm.ptr != nullptr && _InterlockedDecrement(&vm.ptr->uiRefCount) == 0)
         ((void (**)(void*, int))*(void***)vm.ptr)[0](vm.ptr, 1);
 }
 
@@ -617,7 +617,7 @@ namespace GameScript
         public:
             TESObjectREFR* pSender;
             BSFixedString sEventName;
-            BSScript::IVirtualMachine* pVM;
+            BSScript::IVirtualMachine* rVM;
         };
     }
 
@@ -904,11 +904,11 @@ namespace BSScript
     class Variable
     {
     public:
-        Variable() : type(TypeInfo::kNone), value(0) {}
+        Variable() : VarType(TypeInfo::kNone), uiValue(0) {}
         ~Variable() { BSScript_Variable_Cleanup(this); }
 
-        TypeInfo type;
-        uint64_t value;
+        TypeInfo VarType;
+        uint64_t uiValue;
     };
 }
 
@@ -1047,12 +1047,12 @@ class Unknown_Table
 {
 public:
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    uint64_t unk10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
     uint64_t unk18;
-    Unknown_Entry* entries;
+    Unknown_Entry* pTable;
 };
 
 int GameScript_GraphDeadFunctor(uint32_t key, Unknown_Value** value);
@@ -1062,7 +1062,7 @@ void BSTScatterTableKernel_NoOpFunctor_AnimationEventCallback(Unknown_Entry* ent
 struct CallbackList
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t sEventName;
     BSTArrayHeapAllocator calls;
     BSTArrayBase callCount;
     uint32_t pad24;
@@ -1080,7 +1080,7 @@ void CallbackList::ReceivedGraphDead()
             --call->waiters;
         }
         if (call->waiters == 0) {
-            BSScript::Variable result; result.type = BSScript::TypeInfo(BSScript::TypeInfo::kBool);
+            BSScript::Variable result; result.VarType = BSScript::TypeInfo(BSScript::TypeInfo::kBool);
             call->vm->Unk31(call->stackID, &result);
         }
     }
@@ -1095,9 +1095,9 @@ void CallbackList::ReceivedGraphDead()
     }
     Unknown_Table* table = &this->table;
     BSTScatterTableBase_ForEachImpl_AnimationEventCallback_ForEachResult(table, GameScript_GraphDeadFunctor);
-    Unknown_Entry* entry = table->entries;
+    Unknown_Entry* entry = table->pTable;
     if (entry) {
-        uint32_t i = table->capacity;
+        uint32_t i = table->uiSize;
         while (i) {
             --i;
             if (entry->next) {
@@ -1112,10 +1112,10 @@ void CallbackList::ReceivedGraphDead()
             ++entry;
         }
     } else {
-        table->capacity = 0;
+        table->uiSize = 0;
     }
-    table->free = table->capacity;
-    table->lastFree = table->capacity;
+    table->uiFree = table->uiSize;
+    table->uiLastFree = table->uiSize;
 }
 }   // namespace ns_GameScript_Internal_CallbackList_ReceivedGraphDead
 
@@ -1432,12 +1432,12 @@ public:
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
-    LatentAnimationCallback() : uiEventCount(0), uiStackID(0) {}
+    LatentAnimationCallback() : uiRemainingEvents(0), uiStackID(0) {}
     bool Load(const BSStorage& aStorage);
 
-    unsigned int uiEventCount;
+    unsigned int uiRemainingEvents;
     unsigned int uiStackID;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
 };
 
 class AnimationEventCallback : public BSIntrusiveRefCounted {
@@ -2447,7 +2447,7 @@ void GameScript::Internal::AnimationCallbacks::RemoveEvent(BSFixedString const& 
 namespace ns_GameScript_Internal_AnimationCallbacks_ReceivedEvent {
 class BSFixedString {
 public:
-  const char *data;
+  const char *pData;
   ~BSFixedString();
 };
 void BSFixedString_operator_assign(BSFixedString *, const BSFixedString &);
@@ -2492,10 +2492,10 @@ struct CallbackPointer {
 };
 struct CallbackMap {
   struct Entry {
-    BSFixedString key;
-    CallbackPointer value;
-    Entry *next;
-    ~Entry() { next = 0; }
+    BSFixedString Key;
+    CallbackPointer Value;
+    Entry *pNext;
+    ~Entry() { pNext = 0; }
   };
   void *policy;
   unsigned flags, capacity, freeCount, lastFree;
@@ -2505,11 +2505,11 @@ struct CallbackMap {
 
   static unsigned Hash(const BSFixedString &name) {
     unsigned hash;
-    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<size_t>(name.data), 0);
+    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<size_t>(name.pData), 0);
     return hash;
   }
   Entry *End() const { return entries ? entries + capacity : 0; }
-  static bool Empty(Entry *it, Entry *limit) { return it < limit && !it->next; }
+  static bool Empty(Entry *it, Entry *limit) { return it < limit && !it->pNext; }
   static Entry *Seek(Entry *it, Entry *end) {
     while (Empty(it, end))
       ++it;
@@ -2531,7 +2531,7 @@ struct CallbackMap {
 void BSTHashMapBase_Remove_CallbackList(CallbackMap *, const BSFixedString &);
 struct AnimationCallbacks {
   void *sink;
-  long refCount;
+  long uiRefCount;
   unsigned uiFormID;
   CallbackMap kCallbackList;
   void ReceivedEvent(const BSFixedString &asName);
@@ -2544,7 +2544,7 @@ struct MemoryContext {
 
 // src: PC_PDB_2019 0x1412ca700
 void AnimationCallbacks::ReceivedEvent(const BSFixedString &asName) {
-  if (asName.data == FixedStrings_strGraphDeleting.data) {
+  if (asName.pData == FixedStrings_strGraphDeleting.pData) {
     CallbackMap::Iterator first(kCallbackList);
     CallbackMap::Iterator iter;
     iter.current = first.current;
@@ -2553,7 +2553,7 @@ void AnimationCallbacks::ReceivedEvent(const BSFixedString &asName) {
     MemoryContext context;
     while (iter.current != kCallbackList.End()) {
       if (iter.current) {
-        CallbackList *list = iter.current->value.value;
+        CallbackList *list = iter.current->Value.value;
         if (list != kcurrItem.value) {
           CallbackList *old = kcurrItem.value;
           kcurrItem.value = list;
@@ -2567,23 +2567,23 @@ void AnimationCallbacks::ReceivedEvent(const BSFixedString &asName) {
       CallbackMap::Entry *&slot = iter.current;
       CallbackMap::Entry *following = slot;
       if (slot) {
-        CallbackMap::Entry *next = slot->next;
+        CallbackMap::Entry *next = slot->pNext;
         if (next) {
           CallbackMap::Entry *removed;
           if (next == kCallbackList.sentinel) {
             CallbackMap::Entry *chain =
                 kCallbackList.entries +
-                (CallbackMap::Hash(slot->key) & (kCallbackList.capacity - 1));
+                (CallbackMap::Hash(slot->Key) & (kCallbackList.capacity - 1));
             if (chain != slot) {
-              while (chain->next != slot)
-                chain = chain->next;
-              chain->next = kCallbackList.sentinel;
+              while (chain->pNext != slot)
+                chain = chain->pNext;
+              chain->pNext = kCallbackList.sentinel;
             }
             removed = slot;
           } else {
-            BSFixedString_operator_assign(&slot->key, next->key);
-            slot->value.Set(next->value.value);
-            slot->next = next->next;
+            BSFixedString_operator_assign(&slot->Key, next->Key);
+            slot->Value.Set(next->Value.value);
+            slot->pNext = next->pNext;
             removed = next;
             if (next >= slot)
               goto clearEntry;
@@ -2604,19 +2604,19 @@ void AnimationCallbacks::ReceivedEvent(const BSFixedString &asName) {
     if (kCallbackList.entries) {
       CallbackMap::Entry *entry =
           kCallbackList.entries + (hash & (kCallbackList.capacity - 1));
-      if (entry && entry->next) {
+      if (entry && entry->pNext) {
         do {
-          if (entry->key.data == asName.data) {
+          if (entry->Key.pData == asName.pData) {
             found = entry;
             break;
           }
-          entry = entry->next;
+          entry = entry->pNext;
         } while (entry && entry != kCallbackList.sentinel);
       }
     }
     bool valid = found != 0;
     if (valid)
-      kcurrItem.Set(found->value.value);
+      kcurrItem.Set(found->Value.value);
     if (valid && kcurrItem.value) {
       GameScript_Internal_CallbackList_ReceivedEvent(kcurrItem.value);
       if (!kcurrItem.value->latentCount && !kcurrItem.value->EventCount()) {
@@ -3164,11 +3164,11 @@ namespace Internal {
 class LatentAnimationCallback {
 public:
     LatentAnimationCallback(uint32_t auiWaitingCount, uint32_t auiStackID, BSScript::IVirtualMachine* apVM)
-        : uiRefCount(0), uiWaitingCount(auiWaitingCount), uiStackID(auiStackID), spVM(apVM) {
-        if (spVM.pPtr) BSTSmartPointerIntrusiveRefCount<BSScript::IVirtualMachine>::Acquire(spVM.pPtr);
+        : uiRefCount(0), uiRemainingEvents(auiWaitingCount), uiStackID(auiStackID), pVM(apVM) {
+        if (pVM.pPtr) BSTSmartPointerIntrusiveRefCount<BSScript::IVirtualMachine>::Acquire(pVM.pPtr);
     }
     ~LatentAnimationCallback() {
-        BSTSmartPointerIntrusiveRefCount<BSScript::IVirtualMachine>::Release(spVM.pPtr);
+        BSTSmartPointerIntrusiveRefCount<BSScript::IVirtualMachine>::Release(pVM.pPtr);
     }
 
     static void* operator new(size_t auiSize) {
@@ -3179,9 +3179,9 @@ public:
     }
 
     uint32_t uiRefCount;
-    uint32_t uiWaitingCount;
+    uint32_t uiRemainingEvents;
     uint32_t uiStackID;
-    struct VMPtr { BSScript::IVirtualMachine* pPtr; explicit VMPtr(BSScript::IVirtualMachine* p) : pPtr(p) {} } spVM;
+    struct VMPtr { BSScript::IVirtualMachine* pPtr; explicit VMPtr(BSScript::IVirtualMachine* p) : pPtr(p) {} } pVM;
 };
 
 // src: PC_PDB_2019 (GameScript::Internal::AnimationCallbacks)
@@ -3568,7 +3568,7 @@ namespace GameScript
             }
 
             volatile long uiRefCount;   // +08
-            BSTHashMap<BSFixedString, BSTSmartPointer<CallbackList>, BSTDefaultScatterTable> kEventCallbacks;   // +10, name is a guess
+            BSTHashMap<BSFixedString, BSTSmartPointer<CallbackList>, BSTDefaultScatterTable> kCallbackList;   // +10, name is a guess
         };
     }
 
@@ -3600,7 +3600,7 @@ namespace GameScript
             if (kWaitingObjects.GetAt(aEvent.uiFormID, spCallbacks) && spCallbacks.pPtr)
             {
                 spCallbacks.pPtr->RemoveEvent(aEvent.sEventName, aspTargetObj);
-                if (spCallbacks.pPtr->kEventCallbacks.size() == 0)
+                if (spCallbacks.pPtr->kCallbackList.size() == 0)
                     kWaitingObjects.Remove(aEvent.uiFormID);
             }
         }
@@ -3614,23 +3614,23 @@ namespace ns_GameScript_AnimCallbackMgr_RemoveAllEvents {
 struct UpdateState;
 struct ReferencedResource;
 
-struct ResourceHandle {
-    ReferencedResource* resource;
+struct BSTSmartPointer_BSScript_Object {
+    ReferencedResource* pPtr;
 };
 
 struct UpdateBuffer {
     void* allocator;
-    void* inlineStorage;
-    void** storage;
-    void* overflow;
+    void* RemovedCallbacks_pHead;
+    void** RemovedCallbacks_ppTail;
+    void* RemovedCallbacks_pCurr;
     __m128i bounds;
-    void* entries;
-    uint32_t count;
-    ReferencedResource* resource;
+    void* RemovedCallbacks_pCurrHeadPos;
+    uint32_t RemovedCallbacks_Size;
+    ReferencedResource* spTargetObj;
 };
 
 struct UpdateTarget {
-    void UpdateResourceState(const ResourceHandle& source);
+    void UpdateResourceState(const BSTSmartPointer_BSScript_Object& source);
 
     uint32_t flags;
     BSSpinLock lock;
@@ -3687,29 +3687,29 @@ private:
 };
 
 // src: reasoned name from the locked state update and reference management.
-void UpdateTarget::UpdateResourceState(const ResourceHandle& apTargetObj)
+void UpdateTarget::UpdateResourceState(const BSTSmartPointer_BSScript_Object& apTargetObj)
 {
     ScopedMemoryContext memoryContext(0x12);
 
     UpdateBuffer functor;
     BSTObjectArenaScrapAllocBase_ctor(&functor.allocator);
     functor.bounds = _mm_setzero_si128();
-    ReferencedResource* incomingResource = apTargetObj.resource;
-    functor.inlineStorage = nullptr;
-    functor.overflow = nullptr;
-    functor.entries = nullptr;
-    functor.storage = &functor.inlineStorage;
-    functor.count = 0;
-    functor.resource = incomingResource;
-    if (functor.resource)
-        BSScript_Object_IncRef(functor.resource);
+    ReferencedResource* incomingResource = apTargetObj.pPtr;
+    functor.RemovedCallbacks_pHead = nullptr;
+    functor.RemovedCallbacks_pCurr = nullptr;
+    functor.RemovedCallbacks_pCurrHeadPos = nullptr;
+    functor.RemovedCallbacks_ppTail = &functor.RemovedCallbacks_pHead;
+    functor.RemovedCallbacks_Size = 0;
+    functor.spTargetObj = incomingResource;
+    if (functor.spTargetObj)
+        BSScript_Object_IncRef(functor.spTargetObj);
 
     {
         ScopedStateLock stateLock(&lock);
         BSTScatterTableBase_ConditionalRemoveImpl_AnimationCallbacks(&state, &functor);
     }
 
-    ReferencedResource* resource = functor.resource;
+    ReferencedResource* resource = functor.spTargetObj;
     if (resource && BSScript_Object_DecRef(resource) == 0) {
         BSScript_Object_dtor(resource);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3732,9 +3732,9 @@ enum ErrorCode {
 class BSStorage {
 public:
     struct StreamBuffer {
-        uint64_t uiData00;
-        uint64_t uiData08;
-        char* pCurrent;  // +0x10
+        uint64_t Capacity;
+        uint64_t Buffer;
+        char* pHead;  // +0x10
     };
 
     virtual ~BSStorage();
@@ -3748,12 +3748,12 @@ public:
     BSStorageDefs::ErrorCode SaveData(const T& arData)
     {
         BSStorageDefs::ErrorCode eCode;
-        if (bStreamBuffer && pStreamBuffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             eCode = PrepareStreamBuffer(sizeof(T));
             if (eCode == BSStorageDefs::kSuccess) {
-                StreamBuffer* pBuffer = pStreamBuffer;
-                *reinterpret_cast<T*>(pBuffer->pCurrent) = arData;
-                pBuffer->pCurrent += sizeof(T);
+                StreamBuffer* pBuffer = upStreamBuffer;
+                *reinterpret_cast<T*>(pBuffer->pHead) = arData;
+                pBuffer->pHead += sizeof(T);
             }
         } else {
             eCode = Write(sizeof(T), &arData);
@@ -3766,8 +3766,8 @@ protected:
 
 public:
     uint64_t uiData08;
-    StreamBuffer* pStreamBuffer;  // +0x10
-    bool bStreamBuffer;           // +0x18
+    StreamBuffer* upStreamBuffer;  // +0x10
+    bool UseStreamBuffer;           // +0x18
 };
 
 namespace BSScript {
@@ -3791,9 +3791,9 @@ public:
     };
 
     struct SaveFunctor {
-        bool bResult;
-        BSStorage* pStorage;
-        const BSScript::IVMSaveLoadInterface* pInterface;
+        bool bSuccess;
+        BSStorage* rkStorage;
+        const BSScript::IVMSaveLoadInterface* kSaveLoadInterface;
     };
 
     bool SaveGame(const BSScript::IVMSaveLoadInterface& akSaveLoadInterface, BSStorage& arkStorage) const;
@@ -3816,11 +3816,11 @@ bool GameScript::AnimCallbackMgr::SaveGame(const BSScript::IVMSaveLoadInterface&
     bool bResult = arkStorage.SaveData(uiCount) == BSStorageDefs::kSuccess;
     if (bResult) {
         SaveFunctor kfunctor;
-        kfunctor.bResult = true;
-        kfunctor.pStorage = &arkStorage;
-        kfunctor.pInterface = &akSaveLoadInterface;
+        kfunctor.bSuccess = true;
+        kfunctor.rkStorage = &arkStorage;
+        kfunctor.kSaveLoadInterface = &akSaveLoadInterface;
         BSTScatterTableBase_ForEachImpl_AnimationCallbacks_SaveMapFunctor(&kEvents, kfunctor);
-        bResult = kfunctor.bResult;
+        bResult = kfunctor.bSuccess;
     }
     return bResult;
 }
@@ -4238,16 +4238,16 @@ template <class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {
 public:
     struct Page {
-        char data[N * sizeof(T)];
+        char cBuffer[N * sizeof(T)];
         Page* pNext;
     };
 
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), unk20(_mm_setzero_si128()), pCurrHeadPos(0), uiSize(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), unk20(_mm_setzero_si128()), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
     void* Reserve()
     {
-        if (!pCurr || pCurrAddPos == pCurr->data + sizeof(pCurr->data)) {
+        if (!pCurr || pCurrAddPos == pCurr->cBuffer + sizeof(pCurr->cBuffer)) {
             Page* pPage = pAvail;
             if (pPage)
                 pAvail = pPage->pNext;
@@ -4259,10 +4259,10 @@ public:
                 ppTail = &pPage->pNext;
             }
             pCurr = pPage;
-            pCurrAddPos = pPage->data;
-            pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : pPage->data;
+            pCurrAddPos = pPage->cBuffer;
+            pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : pPage->cBuffer;
         }
-        ++uiSize;
+        ++Size;
         char* pRet = pCurrAddPos;
         pCurrAddPos += sizeof(T);
         return pRet;
@@ -4286,7 +4286,7 @@ public:
         };
     };
     char* pCurrHeadPos;
-    unsigned int uiSize;
+    unsigned int Size;
 };
 
 namespace GameScript {
@@ -4389,15 +4389,15 @@ public:
 template <class T, class Allocator, int N>
 class BSTObjectArena : public Allocator {
 public:
-    BSTObjectArena() : unk08(0), unk10(&unk08), unk18(0), unk20(_mm_setzero_si128()), unk30(0), unk38(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), unk20(_mm_setzero_si128()), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
-    uint64_t unk08;
-    uint64_t* unk10;
-    uint64_t unk18;
+    uint64_t pHead;
+    uint64_t* ppTail;
+    uint64_t pCurr;
     __m128i unk20;   // Q14: a 16-byte field the game zeroes in one SSE store; its real type is not known
-    uint64_t unk30;
-    uint32_t unk38;
+    uint64_t pCurrHeadPos;
+    uint32_t Size;
 };
 
 namespace GameScript {
@@ -4416,44 +4416,44 @@ public:
 
 typedef BSTSmartPointer<GameScript::Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount> CallbacksPointer;
 
-struct CallbacksEntry {
-    unsigned int first;
-    CallbacksPointer second;
-    CallbacksEntry* next;
+struct BSTScatterTableEntry {
+    unsigned int Key;
+    CallbacksPointer Value;
+    BSTScatterTableEntry* pNext;
 
-    ~CallbacksEntry() { next = 0; }
+    ~BSTScatterTableEntry() { pNext = 0; }
 };
 
 extern "C" void BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks(const unsigned int& key, CallbacksPointer& value);
 
-struct CallbacksTable {
+struct BSTDefaultScatterTable {
     __forceinline void Clear()
     {
-        CallbacksEntry* entry = entries;
+        BSTScatterTableEntry* entry = pTable;
         if (entry) {
-            uint32_t count = size;
+            uint32_t count = uiSize;
             while (count) {
                 --count;
-                if (entry->next) {
-                    BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks(entry->first, entry->second);
-                    entry->~CallbacksEntry();
+                if (entry->pNext) {
+                    BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks(entry->Key, entry->Value);
+                    entry->~BSTScatterTableEntry();
                 }
                 ++entry;
             }
         } else {
-            size = 0;
+            uiSize = 0;
         }
-        freeCount = size;
-        lastFree = size;
+        uiFree = uiSize;
+        uiLastFree = uiSize;
     }
 
     uint32_t unk00;
-    uint32_t size;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    CallbacksEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry* pTerminator;
     uint64_t unk18;
-    CallbacksEntry* entries;
+    BSTScatterTableEntry* pTable;
 };
 
 namespace GameScript {
@@ -4464,7 +4464,7 @@ struct DropAllRunningDataFunctor {
 
 }
 
-extern "C" void BSTScatterTableBase_ForEachImpl_lambda_ebcbc740(const CallbacksTable* table, const GameScript::DropAllRunningDataFunctor& functor);
+extern "C" void BSTScatterTableBase_ForEachImpl_lambda_ebcbc740(const BSTDefaultScatterTable* table, const GameScript::DropAllRunningDataFunctor& functor);
 
 namespace GameScript {
 
@@ -4475,7 +4475,7 @@ public:
     uint32_t unk00;
     BSSpinLock kWaitingObjectsLock;
     uint64_t unk10;
-    CallbacksTable kWaitingObjects;
+    BSTDefaultScatterTable kWaitingObjects;
 };
 
 // src: PC_PDB_2019 0x1412cba80
@@ -5113,7 +5113,7 @@ public:
     virtual int ProcessEvent(const BSAnimationGraphEvent& aEvent, BSTEventSource<BSAnimationGraphEvent>* apSource);
 
     unsigned int uiFormID;
-    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> unk10;
+    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> kCallbackList;
 };
 
 }
@@ -5176,11 +5176,11 @@ struct ObjectTypeInfo {
     long uiRefCount;
 };
 
-struct TypePtr {
-    ObjectTypeInfo* ptr;
-    TypePtr() : ptr(0) {}
-    ~TypePtr() {
-        ObjectTypeInfo* p = ptr;
+struct BSTSmartPointer_BSScript_ObjectTypeInfo {
+    ObjectTypeInfo* pPtr;
+    BSTSmartPointer_BSScript_ObjectTypeInfo() : pPtr(0) {}
+    ~BSTSmartPointer_BSScript_ObjectTypeInfo() {
+        ObjectTypeInfo* p = pPtr;
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             p->DeleteThis(1);
         }
@@ -5189,7 +5189,7 @@ struct TypePtr {
 
 struct Variable {
     VarType type;
-    uint64_t value;
+    uint64_t uiValue;
 };
 
 struct IObjectHandlePolicy {
@@ -5222,7 +5222,7 @@ struct IVirtualMachine {
 extern "C" {
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, TypePtr* ptr, bool arr);
+VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
 void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptAnimCallbackMgr(void** objPtr, void* obj, IObjectHandlePolicy* pol, IVirtualMachine* vm);
@@ -5263,8 +5263,8 @@ static inline void ResetVar(Variable* v, const VarType& t) {
     Variable old;
     old.type = v->type;
     v->type = t;
-    old.value = v->value;
-    v->value = 0;
+    old.uiValue = v->uiValue;
+    v->uiValue = 0;
     BSScript_Variable_Cleanup(&old);
 }
 
@@ -5272,15 +5272,15 @@ static inline void ResetVar(Variable* v, const VarType& t) {
 // src: reasoned name
 Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
     InitType(&out->type);
-    out->value = 0;
+    out->uiValue = 0;
     if (obj) {
         VarType vt;
         {
-            TypePtr tp;
+            BSTSmartPointer_BSScript_ObjectTypeInfo tp;
             VarType tmp;
             VarType def;
             VarType* p;
-            if (arVM->ResolveType(0x40, &tp.ptr)) {
+            if (arVM->ResolveType(0x40, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -5330,11 +5330,11 @@ struct SmartPtr {
     }
 };
 
-struct ScatterEntry {
-    BSFixedString key;
-    SmartPtr value;
-    ScatterEntry* next;
-    __forceinline ~ScatterEntry() { next = 0; }
+struct BSTScatterTableEntry {
+    BSFixedString Key;
+    SmartPtr Value;
+    BSTScatterTableEntry* pNext;
+    __forceinline ~BSTScatterTableEntry() { pNext = 0; }
 };
 
 struct ScatterTable {
@@ -5342,33 +5342,33 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred);
+    BSTScatterTableEntry* sentinel;
+    bool ConditionalRemoveAt(BSTScatterTableEntry* entries, uint32_t hash, const BSFixedString* key, AlwaysMatch* pred);
 };
 
 // src: PC_PDB_2019 0x1412cd030
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, AlwaysMatch* arFunctor) {
+bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const BSFixedString* arKey, AlwaysMatch* arFunctor) {
     bool removed = false;
     if (apTable) {
-        ScatterEntry* cur = &apTable[auiHashValue & (capacity - 1)];
-        if (cur->next) {
-            ScatterEntry* prev = 0;
+        BSTScatterTableEntry* cur = &apTable[auiHashValue & (capacity - 1)];
+        if (cur->pNext) {
+            BSTScatterTableEntry* prev = 0;
             do {
-                if (cur->key.pData == arKey->pData) {
-                    ScatterEntry* next = cur->next;
+                if (cur->Key.pData == arKey->pData) {
+                    BSTScatterTableEntry* next = cur->pNext;
                     removed = true;
                     if (next == sentinel) {
-                        if (prev) prev->next = sentinel;
-                        cur->~ScatterEntry();
+                        if (prev) prev->pNext = sentinel;
+                        cur->~BSTScatterTableEntry();
                     } else {
-                        cur->~ScatterEntry();
-                        memcpy_s(cur, sizeof(ScatterEntry), next, sizeof(ScatterEntry));
-                        next->next = 0;
+                        cur->~BSTScatterTableEntry();
+                        memcpy_s(cur, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
+                        next->pNext = 0;
                     }
                     ++freeCount;
                 } else {
                     prev = cur;
-                    cur = cur->next;
+                    cur = cur->pNext;
                 }
             } while (!removed && cur != sentinel);
         }
@@ -5411,8 +5411,8 @@ public:
 
 // What the containment visitor looks for, and whether it found it.
 struct ContainsVisitor {
-    void* target;
-    bool found;
+    void* rEventSourceA;
+    bool bSuccessful;
 };
 
 void BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(CountedObject* object, ContainsVisitor* visitor);
@@ -5430,7 +5430,7 @@ bool AnimationSystemUtils_GetEventSourcePointersFromGraph_TESObjectREFR(VisitorO
     if (object) {
         ContainsVisitor visitor = { target, found };
         BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(object, &visitor);
-        found = visitor.found;
+        found = visitor.bSuccessful;
     }
     return found;
 }
@@ -5775,12 +5775,12 @@ public:
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
-    LatentAnimationCallback() : uiEventCount(0), uiStackID(0) {}
+    LatentAnimationCallback() : uiRemainingEvents(0), uiStackID(0) {}
     bool Load(const BSStorage& aStorage);
 
-    unsigned int uiEventCount;
+    unsigned int uiRemainingEvents;
     unsigned int uiStackID;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
 };
 
 class AnimationEventCallback : public BSIntrusiveRefCounted {
@@ -5789,11 +5789,11 @@ public:
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     AnimationEventCallback(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& apObject, unsigned int auiSenderFormID, const BSFixedString& asEventName)
-        : spObject(apObject), uiSenderFormID(auiSenderFormID), sEventName(asEventName) {}
+        : pTargetObj(apObject), uiSenderFormID(auiSenderFormID), sEventName(asEventName) {}
     ~AnimationEventCallback();
     bool Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSStorage& aStorage, bool& arValidObject);
 
-    BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> spObject;
+    BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> pTargetObj;
     unsigned int uiSenderFormID;
     BSFixedString sEventName;
 };
@@ -5973,14 +5973,14 @@ class AnimationEventCallback;
 
 // src: PC_PDB_2019 (BSTScatterTableEntry<BSScript::Object*, BSTSmartPointer<AnimationEventCallback>, BSTScatterTableDefaultKVStorage>:
 // key, value, then the next slot of its chain)
-struct CallbackEntry {
-    BSScript::Object* pKey;                                                         // 0x00
-    BSTSmartPointer<GameScript::Internal::AnimationEventCallback, BSTSmartPointerIntrusiveRefCount> spValue;  // 0x08
-    CallbackEntry* pNext;                                                           // 0x10
+struct BSTScatterTableEntry {
+    BSScript::Object* Key;                                                         // 0x00
+    BSTSmartPointer<GameScript::Internal::AnimationEventCallback, BSTSmartPointerIntrusiveRefCount> Value;  // 0x08
+    BSTScatterTableEntry* pNext;                                                           // 0x10
 };
 
 // the entry's scatter-table destruction (in the map as the entry's scalar deleting destructor; called with flags 0)
-void* BSTScatterTableEntry_scalar_deleting_dtor_AnimationEventCallback(CallbackEntry* apEntry, unsigned int auiFlags);
+void* BSTScatterTableEntry_scalar_deleting_dtor_AnimationEventCallback(BSTScatterTableEntry* apEntry, unsigned int auiFlags);
 
 namespace GameScript {
 namespace Internal {
@@ -5998,12 +5998,12 @@ public:
     // its scatter table starts at 0x30
     unsigned __int64 uiPad28;
     unsigned int uiPad30;
-    unsigned int uiCapacity;        // 0x34
+    unsigned int kEventCallbacks_uiSize;        // 0x34
     unsigned int uiFree;            // 0x38
-    unsigned int uiPad3c;
-    CallbackEntry* pSentinel;       // 0x40
+    unsigned int kEventCallbacks_uiLastFree;
+    BSTScatterTableEntry* kEventCallbacks_pTerminator;       // 0x40
     unsigned __int64 uiPad48;
-    CallbackEntry* pEntries;        // 0x50
+    BSTScatterTableEntry* kEventCallbacks_pTable;        // 0x50
 };
 
 // src: PC_PDB_2019 0x1412d36d0
@@ -6015,21 +6015,21 @@ void CallbackList::RemoveEvent(const BSTSmartPointer<BSScript::Object, BSTSmartP
     unsigned int uiHash;
     BSCRC32::GenerateCRC(uiHash, reinterpret_cast<unsigned __int64>(pKey), 0);
     bool bRemoved = false;
-    if (pEntries) {
-        CallbackEntry* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+    if (kEventCallbacks_pTable) {
+        BSTScatterTableEntry* pEntry = &kEventCallbacks_pTable[uiHash & (kEventCallbacks_uiSize - 1)];
         if (pEntry->pNext) {
-            CallbackEntry* pPrev = 0;
+            BSTScatterTableEntry* pPrev = 0;
             do {
-                if (pEntry->pKey == pKey) {
+                if (pEntry->Key == pKey) {
                     bRemoved = true;
-                    CallbackEntry* pNext = pEntry->pNext;
-                    if (pNext == pSentinel) {
+                    BSTScatterTableEntry* pNext = pEntry->pNext;
+                    if (pNext == kEventCallbacks_pTerminator) {
                         if (pPrev)
-                            pPrev->pNext = pSentinel;
+                            pPrev->pNext = kEventCallbacks_pTerminator;
                         BSTScatterTableEntry_scalar_deleting_dtor_AnimationEventCallback(pEntry, 0);
                     } else {
                         BSTScatterTableEntry_scalar_deleting_dtor_AnimationEventCallback(pEntry, 0);
-                        memcpy_s(pEntry, sizeof(CallbackEntry), pNext, sizeof(CallbackEntry));
+                        memcpy_s(pEntry, sizeof(BSTScatterTableEntry), pNext, sizeof(BSTScatterTableEntry));
                         pNext->pNext = 0;
                     }
                     ++uiFree;
@@ -6037,7 +6037,7 @@ void CallbackList::RemoveEvent(const BSTSmartPointer<BSScript::Object, BSTSmartP
                     pPrev = pEntry;
                     pEntry = pEntry->pNext;
                 }
-            } while (!bRemoved && pEntry != pSentinel);
+            } while (!bRemoved && pEntry != kEventCallbacks_pTerminator);
         }
     }
 }

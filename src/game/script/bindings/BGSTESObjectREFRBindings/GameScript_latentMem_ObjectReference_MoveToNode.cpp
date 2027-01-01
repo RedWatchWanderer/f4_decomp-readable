@@ -141,13 +141,13 @@ struct MoveToFunctor : MoveToBaseFunctor {
   }
 };
 struct QueuedFunctor {
-  MoveToFunctor *ptr;
-  explicit QueuedFunctor(MoveToFunctor *f) : ptr(f) {
+  MoveToFunctor *pPtr;
+  explicit QueuedFunctor(MoveToFunctor *f) : pPtr(f) {
     if (f)
       _InterlockedIncrement(reinterpret_cast<long *>(&f->uiRefCount));
   }
   ~QueuedFunctor() {
-    MoveToFunctor *f = ptr;
+    MoveToFunctor *f = pPtr;
     if (f && !_InterlockedDecrement(reinterpret_cast<long *>(&f->uiRefCount)))
       delete f;
   }

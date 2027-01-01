@@ -16,16 +16,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TESTrackedStats_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -49,8 +49,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t TESTrackedStats_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -58,7 +58,7 @@ struct Callback {
 uint32_t Callback::TESTrackedStats_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -5013,8 +5013,8 @@ namespace ns_atexit_TESTrackedEvents_sMiscStatCriticalStrikes {
 struct GameSetting
 {
     const void* const* dispatch;
-    uint64_t value;
-    const char* name;
+    uint64_t uValue;
+    const char* pKey;
 };
 
 class GameSettingCollection

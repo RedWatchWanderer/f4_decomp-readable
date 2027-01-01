@@ -17,7 +17,7 @@ namespace BSStorageDefs
     struct StreamBuffer
     {
         char pad00[0x10];
-        char* pPos;
+        char* pHead;
     };
 }
 
@@ -41,8 +41,8 @@ public:
             if (eResult == BSStorageDefs::kSuccess)
             {
                 BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
-                *reinterpret_cast<T*>(pBuffer->pPos) = aValue;
-                pBuffer->pPos += sizeof(aValue);
+                *reinterpret_cast<T*>(pBuffer->pHead) = aValue;
+                pBuffer->pHead += sizeof(aValue);
             }
         }
         else

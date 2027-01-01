@@ -185,7 +185,7 @@ private:
     FormIDTable formIDToIndex;
     char precedingIndexToFormID[8];
     FormIDTable indexToFormID;
-    unsigned int nextIndex;
+    unsigned int iCurrentIndex;
 };
 
 // src: PC_PDB_2019 0x140cdafe0
@@ -193,7 +193,7 @@ void BGSSaveLoadFormIDMap::Clear()
 {
     formIDToIndex.Clear(FormIDTable::NoOpFunctor, true);
     indexToFormID.Clear(FormIDTable::NoOpFunctor, true);
-    nextIndex = 0;
+    iCurrentIndex = 0;
     AddFormID(0);
 }
 }   // namespace ns_BGSSaveLoadFormIDMap_Clear
@@ -387,19 +387,19 @@ void BSCRC32_GenerateCRC_2(unsigned int*, unsigned int, unsigned int);
 
 struct HashEntry0
 {
-	unsigned int key;
+	unsigned int Key;
 	unsigned int value;
-	HashEntry0* next;
+	HashEntry0* pNext;
 };
 
-struct HashTable0
+struct BSTHashMap_unsigned_int_unsigned_int_BSTDefaultScatterTable
 {
 	char pad00[0xc];
-	unsigned int capacity;
+	unsigned int uiSize;
 	char pad10[0x8];
-	HashEntry0* sentinel;
+	HashEntry0* pTerminator;
 	char pad20[0x8];
-	HashEntry0* entries;
+	HashEntry0* pTable;
 };
 
 struct HashIter0
@@ -409,32 +409,32 @@ struct HashIter0
 	HashEntry0* operator->() const { return entry; }
 };
 
-inline HashIter0 Find(HashTable0& aTable, const unsigned int& arKey)
+inline HashIter0 Find(BSTHashMap_unsigned_int_unsigned_int_BSTDefaultScatterTable& aTable, const unsigned int& arKey)
 {
 	unsigned int hash;
 	BSCRC32_GenerateCRC_2(&hash, arKey, 0);
 	HashEntry0* result = 0;
-	if (aTable.entries)
+	if (aTable.pTable)
 	{
-		HashEntry0* entry = &aTable.entries[hash & (aTable.capacity - 1)];
-		if (entry && entry->next)
+		HashEntry0* entry = &aTable.pTable[hash & (aTable.uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == arKey)
+				if (entry->Key == arKey)
 				{
 					result = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != aTable.sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != aTable.pTerminator);
 		}
 	}
 	HashIter0 it = { result };
 	return it;
 }
 
-inline bool Get(HashTable0& aTable, const unsigned int& arKey, unsigned int& arValue)
+inline bool Get(BSTHashMap_unsigned_int_unsigned_int_BSTDefaultScatterTable& aTable, const unsigned int& arKey, unsigned int& arValue)
 {
 	HashIter0 it = Find(aTable, arKey);
 	HashIter0 end = { 0 };
@@ -447,7 +447,7 @@ inline bool Get(HashTable0& aTable, const unsigned int& arKey, unsigned int& arV
 struct BGSSaveLoadFormIDMap
 {
 	char pad00[0x30];
-	HashTable0 IndexToFormIDMap;
+	BSTHashMap_unsigned_int_unsigned_int_BSTDefaultScatterTable IndexToFormIDMap;
     unsigned int GetFormID(unsigned int auiArg1);
 };
 
@@ -481,11 +481,11 @@ bool TESDataHandler_IsFormIDCreated(DataHandler* handler, uint32_t formId);
 void SaveGameDataToFileFunction(SaveWriter* writer, const void* data, uint32_t bytes);
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct FormIdEntry
+struct BSTScatterTableEntry_unsigned_int_unsigned_int
 {
-    uint32_t id;
-    uint32_t mappedId;
-    FormIdEntry* next;
+    uint32_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* pNext;
 };
 
 struct BGSSaveLoadFormIDMap
@@ -495,27 +495,27 @@ struct BGSSaveLoadFormIDMap
     uint32_t IndexToFormIDMap_uiSize;
     uint32_t IndexToFormIDMap_uiFree;
     uint32_t IndexToFormIDMap_uiLastFree;
-    FormIdEntry* IndexToFormIDMap_pTerminator;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* IndexToFormIDMap_pTerminator;
     void* allocator;
-    FormIdEntry* IndexToFormIDMap_pTable;
+    BSTScatterTableEntry_unsigned_int_unsigned_int* IndexToFormIDMap_pTable;
     uint32_t iCurrentIndex;
 
-    void FindEntry(FormIdEntry*& found, uint32_t id, uint32_t hash) const
+    void FindEntry(BSTScatterTableEntry_unsigned_int_unsigned_int*& found, uint32_t id, uint32_t hash) const
     {
         found = 0;
         if (IndexToFormIDMap_pTable)
         {
-            FormIdEntry* entry = IndexToFormIDMap_pTable + (size_t(IndexToFormIDMap_uiSize - 1) & size_t(hash));
-            if (entry && entry->next)
+            BSTScatterTableEntry_unsigned_int_unsigned_int* entry = IndexToFormIDMap_pTable + (size_t(IndexToFormIDMap_uiSize - 1) & size_t(hash));
+            if (entry && entry->pNext)
             {
                 do
                 {
-                    if (entry->id == id)
+                    if (entry->Key == id)
                     {
                         found = entry;
                         break;
                     }
-                    entry = entry->next;
+                    entry = entry->pNext;
                 } while (entry && entry != IndexToFormIDMap_pTerminator);
             }
         }
@@ -525,11 +525,11 @@ struct BGSSaveLoadFormIDMap
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, id, 0);
-        FormIdEntry* found;
+        BSTScatterTableEntry_unsigned_int_unsigned_int* found;
         FindEntry(found, id, hash);
         const bool exists = found != 0;
         if (exists)
-            output = found->mappedId;
+            output = found->Value;
         return exists;
     }
 

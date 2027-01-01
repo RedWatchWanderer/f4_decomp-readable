@@ -26,10 +26,10 @@ extern void *hkStringPtr_ctor_char(void *self, const char *string) throw();
 extern void *hkStringPtr_ctor_2(void *self, const void *other) throw();
 extern void hkStringPtr_dtor(void *self) throw();
 
-struct hkbNamePtr {
-  hkbNamePtr(const char *name) throw() { hkStringPtr_ctor_char(this, name); }
-  hkbNamePtr(const hkbNamePtr &other) throw() { hkStringPtr_ctor_2(this, &other); }
-  ~hkbNamePtr() throw() { hkStringPtr_dtor(this); }
+struct hkStringPtr {
+  hkStringPtr(const char *name) throw() { hkStringPtr_ctor_char(this, name); }
+  hkStringPtr(const hkStringPtr &other) throw() { hkStringPtr_ctor_2(this, &other); }
+  ~hkStringPtr() throw() { hkStringPtr_dtor(this); }
   const char *cString() const { return reinterpret_cast<const char *>(reinterpret_cast<hkUlong>(m_stringAndFlag) & ~static_cast<hkUlong>(1)); }
   const char *m_stringAndFlag;
 };
@@ -55,7 +55,7 @@ public:
 class hkbSymbolLinker {
 public:
   hkbSymbolIdMap *link(const char *const *symbolNames, int numSymbolNames);
-  hkArray<hkbNamePtr> m_idToNameMap;
+  hkArray<hkStringPtr> m_idToNameMap;
   hkbStringMapIntMap m_nameToIdMap;
 };
 
@@ -68,7 +68,7 @@ hkbSymbolIdMap *hkbSymbolLinker::link(const char *const *symbolNames, int numSym
     if (id == -1) {
       id = m_idToNameMap.getSize();
       {
-        hkbNamePtr nameString(name);
+        hkStringPtr nameString(name);
         m_idToNameMap.pushBack(nameString);
       }
       m_nameToIdMap.insert(m_idToNameMap[id].cString(), id);

@@ -160,10 +160,10 @@ public:
     virtual const BSFixedString& QType() const;
     virtual TESQuest* GetExternalQuest() const;
 
-    BSFixedString aliasName;
-    TESQuest* owningQuest;
-    uint32_t aliasID;
-    uint32_t flags;
+    BSFixedString AliasName;
+    TESQuest* pOwningQuest;
+    uint32_t uiAliasID;
+    uint32_t uiFlags;
     uint16_t fillType;
     char pad22[0x30 - 0x22];
     uint32_t uiExternalAliasID;
@@ -209,9 +209,9 @@ public:
     {
         uint32_t uiIndex = GetAliasIndex(auiAliasID);
         if (uiIndex != 0xffffffff) {
-            BGSBaseAlias* pAlias = aliases[uiIndex];
+            BGSBaseAlias* pAlias = pAliasesA_pBuffer[uiIndex];
             if (pAlias && pAlias->QType() == BGSRefAlias_CollType)
-                refCollections[uiIndex].ForEach(afunctor);
+                hAliasedHandlesA_pBuffer[uiIndex].ForEach(afunctor);
         }
     }
 
@@ -220,13 +220,13 @@ private:
 
 public:
     char pad00[0x70];
-    BGSBaseAlias** aliases;
+    BGSBaseAlias** pAliasesA_pBuffer;
     char pad78[0xb8 - 0x78];
-    RefCollection_BSTArray* refCollections;
+    RefCollection_BSTArray* hAliasedHandlesA_pBuffer;
     char padC0[0xf4 - 0xc0];
     uint8_t cFlags;
     char padF5[0x2d0 - 0xf5];
-    QueuedPromoteQuestTask* pRunningInstance;
+    QueuedPromoteQuestTask* spPromoteTask;
 };
 
 class BGSRefAlias : public BGSBaseAlias {};
@@ -242,27 +242,27 @@ public:
 // src: PC_PDB_2019 0x1402abd90
 void BGSRefCollectionAlias::UpdateFromExternalAlias() const
 {
-    if (owningQuest && owningQuest->IsInitialized()) {
+    if (pOwningQuest && pOwningQuest->IsInitialized()) {
         TESQuest* pExternalQuest = GetExternalQuest();
-        if (pExternalQuest && pExternalQuest->IsInitialized() && !pExternalQuest->pRunningInstance) {
+        if (pExternalQuest && pExternalQuest->IsInitialized() && !pExternalQuest->spPromoteTask) {
             BSScrapArray<ObjectRefHandle> addrefA(16);
             pExternalQuest->ForEachRefInCollection(fillType == 5 ? uiExternalAliasID : 0xffffffff, AddExternalRefs(addrefA));
 
             BSScrapArray<ObjectRefHandle> removerefA(16);
-            owningQuest->ForEachRefInCollection(aliasID, SortOwnRefs(addrefA, removerefA));
+            pOwningQuest->ForEachRefInCollection(uiAliasID, SortOwnRefs(addrefA, removerefA));
 
             if (!addrefA.empty() || !removerefA.empty()) {
             for (ObjectRefHandle href : removerefA) {
                 NiPointer<TESObjectREFR> spremove;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spremove);
                 if (spremove)
-                    owningQuest->RemoveRefFromCollectionAlias(*this, *spremove);
+                    pOwningQuest->RemoveRefFromCollectionAlias(*this, *spremove);
             }
             for (ObjectRefHandle href : addrefA) {
                 NiPointer<TESObjectREFR> spadd;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spadd);
                 if (spadd)
-                    owningQuest->AddRefToCollectionAlias(*this, *spadd);
+                    pOwningQuest->AddRefToCollectionAlias(*this, *spadd);
             }
             }
         }

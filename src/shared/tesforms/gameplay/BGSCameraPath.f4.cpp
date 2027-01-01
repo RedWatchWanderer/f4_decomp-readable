@@ -32,7 +32,7 @@ class NiFormArray {
 public:
     virtual ~NiFormArray();
     char storage[12];
-    unsigned size;
+    unsigned m_uiSize;
 };
 class TESCondition {
 public:
@@ -82,7 +82,7 @@ BGSCameraPath::~BGSCameraPath()
         }
     }
     if (pChildPaths) {
-        unsigned count = pChildPaths->size;
+        unsigned count = pChildPaths->m_uiSize;
         if (count) {
             for (unsigned i = 0; i < count; ++i) {
                 BGSCameraPath* child = pChildPaths ?
@@ -280,15 +280,15 @@ public:
 class NiFormArray {
 public:
     virtual ~NiFormArray();
-    TESForm **data;
-    unsigned capacity, size, count;
-    TESForm * GetAt(unsigned i) const { return data[i]; }
+    TESForm **m_pBase;
+    unsigned m_uiMaxSize, m_uiSize, m_uiESize;
+    TESForm * GetAt(unsigned i) const { return m_pBase[i]; }
     void ClearAt(unsigned index) {
-        if (index >= size)
-            size = index + 1;
-        else if (data[index])
-            --count;
-        data[index] = 0;
+        if (index >= m_uiSize)
+            m_uiSize = index + 1;
+        else if (m_pBase[index])
+            --m_uiESize;
+        m_pBase[index] = 0;
     }
 };
 class BGSCameraPath : public TESForm {
@@ -316,7 +316,7 @@ void BGSCameraPath::FixNextPaths(NiFormArray *apArray) {
 
     unsigned invalidCount = 0;
     unsigned currentIndex = ~0u;
-    const unsigned size = apArray->size;
+    const unsigned size = apArray->m_uiSize;
     unsigned nextIndex = ~0u;
     BGSCameraPath *nextPath = 0;
     for (unsigned i = 0; i < size; ++i) {
@@ -406,15 +406,15 @@ extern unsigned BSRandom_UnsignedInt_uint(unsigned);
 class TESForm {
 public:
     virtual ~TESForm();
-    char header[8];
-    unsigned formFlags;
+    char SourceFiles[8];
+    unsigned iFormFlags;
     char rest[12];
-    bool IsDeleted() const { return static_cast<unsigned char>(formFlags >> 5) & 1; }
+    bool IsDeleted() const { return static_cast<unsigned char>(iFormFlags >> 5) & 1; }
 };
 class NiFormArray {
 public:
     char header[0x14];
-    unsigned count;
+    unsigned m_uiSize;
 };
 extern TESForm* NiFormArray_GetFormAt(NiFormArray const*, unsigned);
 typedef BSSimpleList<BGSCameraShot*> ShotNode;
@@ -434,7 +434,7 @@ BGSCameraPath* BGSCameraPath::GetCameraPathToPlay(TESObjectREFR* apActionRef, TE
     if (!IsDeleted() && TESCondition_IsTrue_TESObjectREFR(&Conditions, apActionRef, apTargetRef)) {
         if ((data & 0x80) || !IsEmpty(ShotList))
             result = this;
-        unsigned count = pChildPaths ? pChildPaths->count : 0;
+        unsigned count = pChildPaths ? pChildPaths->m_uiSize : 0;
         if (count) {
             BGSCameraPath* descendant = 0;
             BSScrapArray<unsigned> CameraPathsA;

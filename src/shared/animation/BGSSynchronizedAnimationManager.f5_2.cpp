@@ -149,7 +149,7 @@ struct CharacterData
     uint64_t unk18;                                 // 18
     uint64_t unk20;                                 // 20
     uint64_t unk28;                                 // 28
-    NiPoint3 MarkPosition;                          // 30
+    NiPoint3 InitialMarkMS_m_Translate;                          // 30
     float InitialMarkMS_m_fScale;                                    // 3c
     uint64_t unk40;                                 // 40
     uint64_t unk48;                                 // 48
@@ -176,7 +176,7 @@ struct CharacterData
     uint64_t unkf0;                                 // f0
     uint64_t unkf8;                                 // f8
     uint64_t sEventName_pData;                                // 100
-    BSPointerHandle<TESObjectREFR> hCharacter;      // 108
+    BSPointerHandle<TESObjectREFR> hRefr;      // 108
     uint32_t unk10c;                                // 10c
     uint64_t DeltaTransformSourceA_pBuffer;                                // 110
     uint64_t unk118;                                // 118
@@ -184,7 +184,7 @@ struct CharacterData
     uint64_t AnimationName_pData;                                // 128
     uint64_t unk130;                                // 130
     uint64_t unk138;                                // 138
-    bool bAtMark;                                   // 140
+    bool bMarkComputed;                                   // 140
     uint8_t bLead;                                 // 141
     uint16_t unk142;                                // 142
     uint32_t unk144;                                // 144
@@ -215,9 +215,9 @@ bool BGSSynchronizedAnimationInstance::getCharactersAtMarksImpl()
     {
         CharacterData& rData = *it;
         // Look the character up by its handle; the reference is dropped at the end of the step.
-        BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(rData.hCharacter));
+        BSScopedHandleRef<TESObjectREFR> spref(LookupRefByHandle(rData.hRefr));
         // The character counts when it exists, has reached its mark and stands exactly on it.
-        bResult = spref && rData.bAtMark && rData.MarkPosition == spref->location;
+        bResult = spref && rData.bMarkComputed && rData.InitialMarkMS_m_Translate == spref->location;
         if (bResult)
             break;
     }

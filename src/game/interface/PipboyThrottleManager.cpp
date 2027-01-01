@@ -240,50 +240,50 @@ uint32_t PipboyThrottleManager_lambda_e0892cdc_helper_func_cdecl(void* parameter
 
 // @f4 0x140c46d10  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue {
-struct ScatterTableEntry
+struct BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr
 {
-    uint32_t key;
-    uint64_t value;
-    ScatterTableEntry* next;
+    uint32_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* pTerminator;
 };
 
 // src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
+bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
 {
     bool removed = false;
     if (apTable) {
-        ScatterTableEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry->next) {
-            ScatterTableEntry* previous = 0;
+        BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Key == *arKey) {
                     removed = true;
-                    **arFunctor = entry->value;
-                    ScatterTableEntry* next = entry->next;
-                    if (next == table->sentinel) {
+                    **arFunctor = entry->Value;
+                    BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* next = entry->pNext;
+                    if (next == table->pTerminator) {
                         if (previous)
-                            previous->next = table->sentinel;
-                        entry->next = 0;
+                            previous->pNext = table->pTerminator;
+                        entry->pNext = 0;
                     } else {
-                        entry->next = 0;
+                        entry->pNext = 0;
                         memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
-                        next->next = 0;
+                        next->pNext = 0;
                     }
-                    ++table->free;
+                    ++table->uiFree;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
-            } while (!removed && entry != table->sentinel);
+            } while (!removed && entry != table->pTerminator);
         }
     }
     return removed;
@@ -399,75 +399,75 @@ void BSTScatterTableBase_KillTable_IPipboyThrottledValue(PoolOwner* owner, void 
 
 // @f4 0x140c46f40  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr
 {
-    uint32_t key;
-    uintptr_t value;
-    HashEntry* next;
+    uint32_t Key;
+    uintptr_t Value;
+    BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_IPipboyThrottledValue(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* BSTScatterTableKernel_GetNewEntry_IPipboyThrottledValue(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
-inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+inline void Fill(BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* entry, BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* next, const uint32_t* key, const uintptr_t* value)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+inline BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* start, const uint32_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
+bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Fill(phead, table->chainEnd, aKey, aValue);
-            --table->freeCount;
+        BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Fill(phead, table->pTerminator, aKey, aValue);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_IPipboyThrottledValue(table, entries);
+                BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* pentry = BSTScatterTableKernel_GetNewEntry_IPipboyThrottledValue(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Fill(pentry, phead->next, aKey, aValue);
-                        phead->next = pentry;
+                        Fill(pentry, phead->pNext, aKey, aValue);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Fill(phead, table->chainEnd, aKey, aValue);
+                        home->pNext = pentry;
+                        Fill(phead, table->pTerminator, aKey, aValue);
                     }
                     inserted = true;
                 }
@@ -484,22 +484,22 @@ struct Key {
     uint32_t value;
 };
 
-struct Object {
+struct BSTScatterTableBase {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_IPipboyThrottledValue(Object* object);
+bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_IPipboyThrottledValue(BSTScatterTableBase* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
     BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_IPipboyThrottledValue(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableKernel
@@ -620,17 +620,17 @@ void BSTScatterTableHeapAllocator_Deallocate_IPipboyThrottledValue(void*, void* 
 // @f4 0x140c47570  bscore/BSTScatterTable.h:236
 // BSTScatterTableEntry<uint, IPipboyThrottledValue*>: one slot of the hash table.
 struct UintIPipboyThrottledValueEntry {
-    uint32_t key;
-    void* value;
-    UintIPipboyThrottledValueEntry* next;
+    uint32_t Key;
+    void* Value;
+    UintIPipboyThrottledValueEntry* pNext;
 };
 
 // BSTScatterTableKernel for keys uint and values IPipboyThrottledValue*: the counts of a hash table.
 struct UintIPipboyThrottledValueEntryKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     UintIPipboyThrottledValueEntry* GetNewEntry(UintIPipboyThrottledValueEntry* apTable);
@@ -640,15 +640,15 @@ struct UintIPipboyThrottledValueEntryKernel {
 UintIPipboyThrottledValueEntry* UintIPipboyThrottledValueEntryKernel::GetNewEntry(UintIPipboyThrottledValueEntry* apTable)
 {
     UintIPipboyThrottledValueEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -695,11 +695,11 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_IP
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_IPipboyThrottledValue {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_IPipboyThrottledValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_IPipboyThrottledValue
 
@@ -707,11 +707,11 @@ void* BSTScatterTableDefaultKVStorage_QValue_IPipboyThrottledValue(UnkObject* se
 namespace ns_BSTScatterTableEntry_QValue_IPipboyThrottledValue {
 struct UnkObject {
     uint64_t unk00;
-    uint8_t unk08;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_IPipboyThrottledValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_IPipboyThrottledValue
 
@@ -729,12 +729,12 @@ void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bo
 void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
-struct Entry_BSTScatterTableBase_Rehash_IPipboyThrottledValue
+struct BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr
 {
-    unsigned int key;
+    unsigned int Key;
     unsigned int pad04;
-    void* value;
-    Entry_BSTScatterTableBase_Rehash_IPipboyThrottledValue* next;
+    void* Value;
+    BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* pNext;
 };
 
 struct Table_BSTScatterTableBase_Rehash_IPipboyThrottledValue
@@ -745,20 +745,20 @@ struct Table_BSTScatterTableBase_Rehash_IPipboyThrottledValue
     unsigned int freeIndex;
     void* pad10;
     void* sentinel;
-    Entry_BSTScatterTableBase_Rehash_IPipboyThrottledValue* entries;
+    BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* entries;
 };
 
-void BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_IPipboyThrottledValue* table, Entry_BSTScatterTableBase_Rehash_IPipboyThrottledValue* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_IPipboyThrottledValue* source);
+void BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_IPipboyThrottledValue* table, BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* entries, unsigned int hash, BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* source);
 
 void BSTScatterTableBase_Rehash_IPipboyThrottledValue(Table_BSTScatterTableBase_Rehash_IPipboyThrottledValue* table)
 {
     unsigned int uioldsize = table->capacity;
-    Entry_BSTScatterTableBase_Rehash_IPipboyThrottledValue* poldTable = table->entries;
+    BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* poldTable = table->entries;
     unsigned int newCapacity = uioldsize ? uioldsize * 2 : 8;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Entry_BSTScatterTableBase_Rehash_IPipboyThrottledValue* entries = (Entry_BSTScatterTableBase_Rehash_IPipboyThrottledValue*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_IPipboyThrottledValue), 0, false);
+    BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* entries = (BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr), 0, false);
     table->capacity = newCapacity;
     table->freeCount = newCapacity;
     table->entries = entries;
@@ -768,21 +768,21 @@ void BSTScatterTableBase_Rehash_IPipboyThrottledValue(Table_BSTScatterTableBase_
     {
         for (unsigned int n = newCapacity; n; --n)
         {
-            entries->next = 0;
+            entries->pNext = 0;
             ++entries;
         }
     }
 
     if (poldTable)
     {
-        Entry_BSTScatterTableBase_Rehash_IPipboyThrottledValue* pentry = poldTable;
+        BSTScatterTableEntry_unsigned_int_IPipboyThrottledValue_ptr* pentry = poldTable;
         while (uioldsize)
         {
             --uioldsize;
-            if (pentry->next)
+            if (pentry->pNext)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
+                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
                 BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -837,7 +837,7 @@ struct RegistryValue;
 
 struct RemovedValue
 {
-    RegistryValue** output;
+    RegistryValue** pValueStore;
 };
 
 bool BSTScatterTableKernel_ConditionalRemoveAt_IPipboyThrottledValue(Registry* registry, RegistryEntry* entries, uint32_t hash,
@@ -883,34 +883,34 @@ void Table::BSTScatterTableBase_RemoveAtImpl_IPipboyThrottledValue(const uint32_
 // @f4 0x140c478b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAllocator {
 
-struct ScatterTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    ScatterEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    ScatterEntry* pTerminator;
 };
 
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IPipboyThrottledValue(ScatterTable* table, ScatterEntry* entries);
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_IPipboyThrottledValue(BSTScatterTableKernel* table, ScatterEntry* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
 
 // Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
+bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
 {
     bool inserted = false;
     if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
+        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
         if (!phead->next) {
             memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
+            phead->next = table->pTerminator;
+            --table->uiFree;
             inserted = true;
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_IPipboyThrottledValue(table, entries);
             uint32_t residentHash;
             BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
+            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
                 pentry->next = phead->next;
@@ -922,7 +922,7 @@ bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_BSTScatterTableHeapAlloca
                 memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
                 pcoll->next = pentry;
                 memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
+                phead->next = table->pTerminator;
             }
             inserted = true;
         }
@@ -938,27 +938,27 @@ bool BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(
 void BSTScatterTableBase_Rehash_IPipboyThrottledValue(void* table);
 
 // Open-addressed class map owned by the pathing factory manager.  src: RTTI
-struct ClassMapTable
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t bucketCount;
-    uint32_t freeCount;
-    uint32_t unk0C;
-    void* unk10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     void* unk18;
-    void* nodes;
+    void* pTable;
 };
 
-__forceinline void InsertWithGrow(ClassMapTable* table, uint32_t hash, uint32_t* key, void** value)
+__forceinline void InsertWithGrow(BSTScatterTableBase* table, uint32_t hash, uint32_t* key, void** value)
 {
     bool slot;
-    while (!BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(table, table->nodes, hash, key, value, &slot))
+    while (!BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValueFunctor(table, table->pTable, hash, key, value, &slot))
     {
         BSTScatterTableBase_Rehash_IPipboyThrottledValue(table);
     }
 }
 
-void BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableHeapAllocator(ClassMapTable* table, uint32_t* aKey, void** aValue)
+void BSTScatterTableBase_SetAtImpl_uint_IPipboyThrottledValue_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, uint32_t* aKey, void** aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, *aKey, 0);

@@ -125,15 +125,15 @@ public:
 	{
 		if (arProxy.hHandle)
 		{
-			BSPointerHandleManagerInterface<ActorType, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-			pPointer = spPointer;
+			BSPointerHandleManagerInterface<ActorType, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+			pObject = spObject;
 		}
 		else
-			pPointer = arProxy.pPointer;
+			pObject = arProxy.pPointer;
 	}
 
-	NiPointer<ActorType> spPointer;
-	ActorType* pPointer;
+	NiPointer<ActorType> spObject;
+	ActorType* pObject;
 };
 
 class CombatState
@@ -156,13 +156,13 @@ public:
 	CombatHandlePtrProxy<Actor> GetAttacker() const
 	{
 		BSPointerHandle<Actor> h(hAttacker);
-		return CombatHandlePtrProxy<Actor>(pCachedAttacker, pCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
+		return CombatHandlePtrProxy<Actor>(spCachedAttacker, spCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 
 	CombatHandlePtrProxy<Actor> GetTarget() const
 	{
 		BSPointerHandle<Actor> h(hTarget);
-		return CombatHandlePtrProxy<Actor>(pCachedTarget, pCachedTarget ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
+		return CombatHandlePtrProxy<Actor>(spCachedTarget, spCachedTarget ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 
 	uint8_t pSearch[0x48];
@@ -172,8 +172,8 @@ public:
 	BSPointerHandle<Actor> hAttacker;
 	BSPointerHandle<Actor> hTarget;
 	uint8_t unknown070[0x178 - 0x70];
-	Actor* pCachedAttacker;
-	Actor* pCachedTarget;
+	Actor* spCachedAttacker;
+	Actor* spCachedTarget;
 };
 
 class CombatBehaviorController
@@ -541,7 +541,7 @@ public:
 
 	uint64_t pSearch;
 	BSFastNavmeshTriLocation unknown008;
-	NiPoint3 TargetLocation;
+	NiPoint3 Goal_Location;
 	NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;
 };
 
@@ -625,16 +625,16 @@ void CombatBehaviorFlank::Enter()
 		CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
 		CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
 		float foptimalRange = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatInventory->fOptimalMinRange;   // read back after calls; with this local 1585 bytes, without it 1649 bytes on the final text
-		float fFlankDistance = CombatAIFormulas::CalcFlankDistance(spattacker.pPointer, sptarget.pPointer) + foptimalRange;
-		spTargetLocationSearch = new CombatTargetLocationSearch(spattacker.pPointer, sptarget.pPointer, foptimalRange);
+		float fFlankDistance = CombatAIFormulas::CalcFlankDistance(spattacker.pObject, sptarget.pObject) + foptimalRange;
+		spTargetLocationSearch = new CombatTargetLocationSearch(spattacker.pObject, sptarget.pObject, foptimalRange);
 		spTargetLocationSearchResult = new CombatTargetLocationSearchResult(spTargetLocationSearch);
 		NiPointer<CombatFlankingSearchData> spSearchData = new CombatFlankingSearchData(fFlankDistance, foptimalRange);
-		CombatPathDestinationActor destination(sptarget.pPointer, foptimalRange);
+		CombatPathDestinationActor destination(sptarget.pObject, foptimalRange);
 		CombatPathingGoalPolicyFlank goalPolicy(spSearchData, spTargetLocationSearch);
 		CombatPathingSearchPolicyFlank searchPolicy(spSearchData, spTargetLocationSearch);
-		spPath = CombatPathUtilities::CreateGenericPath<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank, CombatPathDestinationActor>(spattacker.pPointer, goalPolicy, searchPolicy, destination, 0xd0004);
+		spPath = CombatPathUtilities::CreateGenericPath<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlank, CombatPathDestinationActor>(spattacker.pObject, goalPolicy, searchPolicy, destination, 0xd0004);
 		spPath->AddPathController(new CombatApproachTargetPathController(CombatBehaviorController_pCurrentThread->pController->pCombatController->hTarget, foptimalRange, fCombatFlankingStalkRange_uValue_str));
-		spPath->AddAvoidNode(CombatPathUtilities::CreateActorAvoidNode(*sptarget.pPointer, -FLT_MAX));
+		spPath->AddAvoidNode(CombatPathUtilities::CreateActorAvoidNode(*sptarget.pObject, -FLT_MAX));
 		spPath->Start();
 		spAimController = new CombatDisableAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController, static_cast<CombatAimController::PRIORITY>(5), 0xc0000000);
 		spAimController->SetUpdateTimer(AITimer_fTimer, fCombatFlankingDisableAttackTime_uValue_str);

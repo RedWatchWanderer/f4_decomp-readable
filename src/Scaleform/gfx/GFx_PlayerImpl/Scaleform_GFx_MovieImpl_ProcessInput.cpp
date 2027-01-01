@@ -645,8 +645,8 @@ private:
 public:
     char pad_20_50[0x30];
     InteractiveObject*  pMainMovie;            // 0x50
-    LevelInfo*          MovieLevelsData;       // 0x58
-    UPInt               MovieLevelsSize;       // 0x60
+    LevelInfo*          MovieLevels_Data_Data;       // 0x58
+    UPInt               MovieLevels_Data_Size;       // 0x60
     char pad_68_268[0x200];
     InputEventsQueue    InputEventsQueue;      // 0x268
     UInt32              BackgroundColor;       // 0x21c8
@@ -784,9 +784,9 @@ void MovieImpl::ProcessMouse(const InputEventsQueue::QueueEntry* qe, UInt32* mic
             EventId::Event_MouseDown : EventId::Event_MouseUp;
     }
 
-    for (unsigned movieIndex = (unsigned)MovieLevelsSize; movieIndex > 0; movieIndex--)
+    for (unsigned movieIndex = (unsigned)MovieLevels_Data_Size; movieIndex > 0; movieIndex--)
     {
-        InteractiveObject* pmovie = MovieLevelsData[movieIndex-1].pSprite;
+        InteractiveObject* pmovie = MovieLevels_Data_Data[movieIndex-1].pSprite;
         ButtonEventId evt(buttonEvent, mi);
         evt.MouseWheelDelta = qe->GetMouseEntry().WheelScrollDelta;
 

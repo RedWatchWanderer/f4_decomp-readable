@@ -122,7 +122,7 @@ public:
   char form[0x68];
   BGSTextureSet *pDecalTextureSet;
   char impact[0x28];
-  float minWidth, maxWidth;
+  float DData_Data_fDecalMinWidth, DData_Data_fDecalMaxWidth;
 };
 class TESObjectWEAP {
 public:
@@ -132,7 +132,7 @@ public:
     BGSImpactDataSet *impactSet;
   };
   char weaponData[0x1f0];
-  BGSImpactDataSet *impactSet;
+  BGSImpactDataSet *WeaponData_pImpactDataSet;
 };
 template <class T> class BGSObjectInstanceT {
 public:
@@ -214,7 +214,7 @@ static __forceinline BGSImpactData *GetImpact(TESObjectREFR *apRefObject,
         TESRace_GetBloodImpactMaterial(Methods(apRefObject)->GetRace(apRefObject), BGSBodyPartDefs::NoLimb);
     if (weapon.object) {
       BGSImpactDataSet *set =
-          weapon.instance ? weapon.instance->impactSet : weapon.object->impactSet;
+          weapon.instance ? weapon.instance->impactSet : weapon.object->WeaponData_pImpactDataSet;
       if (set)
         return BGSImpactDataSet_GetImpactData_BGSMaterialType(set, material);
     }
@@ -273,7 +273,7 @@ bool Script::AddDecal(const SCRIPT_PARAMETER *apParameters, const char *apCompil
       data.kProjection = multiply(rot, kzrot);
       data.cSubTex = static_cast<unsigned char>(floorf(BSRandom_Float(0, 4)));
       data.fDecalWidth = data.fDecalHeight =
-          BSRandom_Float(impact ? impact->minWidth : 1.0f, impact ? impact->maxWidth : 1.0f);
+          BSRandom_Float(impact ? impact->DData_Data_fDecalMinWidth : 1.0f, impact ? impact->DData_Data_fDecalMaxWidth : 1.0f);
       data.pDirection = direction;
       data.fDecalDepth = 1000.0f;
       data.fDecalEpsilon = 90.0f;

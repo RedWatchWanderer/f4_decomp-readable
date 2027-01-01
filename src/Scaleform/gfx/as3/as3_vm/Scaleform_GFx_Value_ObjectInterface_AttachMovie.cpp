@@ -1586,9 +1586,9 @@ struct MemberValue
 class MemberValueSet
 {
 public:
-  const MemberValue& operator[](unsigned int index) const { return pData[index]; }
+  const MemberValue& operator[](unsigned int index) const { return Data_Data[index]; }
   unsigned long long GetSize() const { return Size; }
-  MemberValue* pData; unsigned long long Size;
+  MemberValue* Data_Data; unsigned long long Size;
 };
 namespace AS3
 {

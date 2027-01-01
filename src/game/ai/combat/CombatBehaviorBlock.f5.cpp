@@ -136,12 +136,12 @@ class CombatController
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtr<Actor>(hAttacker, pAttacker);
+        return CombatHandlePtr<Actor>(hAttacker, spCachedAttacker);
     }
     uint8_t pad00[0x68];
     BSPointerHandle<Actor> hAttacker;   // 68
     uint8_t pad6c[0x10c];
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 class CombatBehaviorController
@@ -308,12 +308,12 @@ class CombatController
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const
     {
-        return CombatHandlePtr<Actor>(hAttacker, pAttacker);
+        return CombatHandlePtr<Actor>(hAttacker, spCachedAttacker);
     }
     uint8_t pad00[0x68];
     BSPointerHandle<Actor> hAttacker;   // 68
     uint8_t pad6c[0x10c];
-    Actor* pAttacker;                   // 178
+    Actor* spCachedAttacker;                   // 178
 };
 
 class CombatBehaviorController
@@ -351,13 +351,13 @@ class CombatBehaviorBlockThreat
 {
 public:
     void Exit();
-    AITimer BlockTimer;
-    AITimer BashTimer;
+    AITimer UpdateTimer;
+    AITimer CooldownTimer;
 };
 // src: PC_PDB_2019 0x1410f2430
 void CombatBehaviorBlockThreat::Exit()
 {
-    if (BlockTimer.fTargetTime > -FLT_MAX) {
+    if (UpdateTimer.fTargetTime > -FLT_MAX) {
         ActionInput::Data aData;
         Actor* pAttacker = CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker();
         CombatAnimation::Execute(pAttacker, (CombatAnimation::ANIM)::CombatAnimation::STOP_BLOCK, aData);
@@ -432,7 +432,7 @@ struct OBJ_REFR
     uint64_t uiUnknown00;               // meaning unknown
     uint64_t uiUnknown08;               // meaning unknown
     NiPoint3A Location;                 // +10 name guessed
-    TESBoundObject* pUnknown20;         // meaning unknown
+    TESBoundObject* pObjectReference;         // meaning unknown
 };
 
 class BSTSmartPointerIntrusiveRefCount;
@@ -585,17 +585,17 @@ public:
     {
         if (arProxy.hHandle.iHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 template <class Key, class Value>
@@ -667,15 +667,15 @@ class CombatEventSource
 class CombatState
 {
 public:
-    uint64_t uiUnknown00;  // meaning unknown
+    uint64_t UnreachableTargetArray_pBuffer;  // meaning unknown
     uint64_t uiUnknown08;  // meaning unknown
     uint64_t uiUnknown10;  // meaning unknown
-    uint64_t uiUnknown18;  // meaning unknown
-    bool bUnknown20;       // meaning unknown
-    bool bUnknown21;       // meaning unknown
+    uint64_t pCombatController;  // meaning unknown
+    bool bTargetDetected;       // meaning unknown
+    bool bTargetLost;       // meaning unknown
     uint16_t usUnknown22;  // meaning unknown
     uint16_t usUnknown24;  // meaning unknown
-    bool bUnknown26;       // meaning unknown; a block starts only when it is set
+    bool bTargetLOS;       // meaning unknown; a block starts only when it is set
 };
 
 enum COMBAT_STANCE : int;
@@ -687,12 +687,12 @@ class AITimer
 {
 public:
     float fStartTime;  // guess
-    float fDuration;   // guess
+    float fTargetTime;   // guess
 
     void Start(float afDuration)
     {
         fStartTime = AITimer_fTimer;
-        fDuration = afDuration;
+        fTargetTime = afDuration;
     }
 };
 
@@ -753,8 +753,8 @@ class CombatBehaviorStack
 {
 public:
     char* pBuffer;        // name inferred
-    unsigned uiCapacity;  // name inferred
-    unsigned uiUsed;      // name inferred
+    unsigned uiBufferSize;  // name inferred
+    unsigned uiSize;      // name inferred
 };
 
 template <class T, class U>
@@ -776,7 +776,7 @@ public:
     struct ObjectPtr
     {
         CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackPosition;   // name inferred
+        unsigned int uiStackIndex;   // name inferred
     };
     enum STATUS : int;
     enum STATE : int;
@@ -863,22 +863,22 @@ void CombatBehaviorBlock::Enter()
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
     CombatHandlePtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTarget());
-    if (CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->bUnknown26
-        && !sptarget.pPointer->GetBlocking()
-        && CombatUtilities::IsActorUsingMelee(sptarget.pPointer)
-        && CombatUtilities::IsTargetWithinStrikeAngle(sptarget.pPointer, spattacker.pPointer, 0, 1.0f, 0, false))
+    if (CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->bTargetLOS
+        && !sptarget.pObject->GetBlocking()
+        && CombatUtilities::IsActorUsingMelee(sptarget.pObject)
+        && CombatUtilities::IsTargetWithinStrikeAngle(sptarget.pObject, spattacker.pObject, 0, 1.0f, 0, false))
     {
         float fMaxRetreatVelocity = fCombatBlockMaxTargetRetreatVelocity.uValue.f;
-        if (CombatUtilities::CalculateRelativeVelocity(sptarget.pPointer, spattacker.pPointer->data.Location)
+        if (CombatUtilities::CalculateRelativeVelocity(sptarget.pObject, spattacker.pObject->data.Location)
             > -fMaxRetreatVelocity)
         {
             float fDistanceSquared = CombatUtilities::CalculateAnticipatedDistanceSquared(
-                spattacker.pPointer, sptarget.pPointer, fCombatAnticipateTime.uValue.f);
-            float fStartDistance = CombatAIFormulas::CalcBlockStartDistance(spattacker.pPointer, sptarget.pPointer);
+                spattacker.pObject, sptarget.pObject, fCombatAnticipateTime.uValue.f);
+            float fStartDistance = CombatAIFormulas::CalcBlockStartDistance(spattacker.pObject, sptarget.pObject);
             if (fDistanceSquared <= fStartDistance * fStartDistance)
             {
-                CombatAnimation::Execute(spattacker.pPointer, CombatAnimation::kBlock, ActionInput::Data(0.0f));
-                BlockTimer.Start(CombatAIFormulas::CalcBlockTime(spattacker.pPointer));
+                CombatAnimation::Execute(spattacker.pObject, CombatAnimation::kBlock, ActionInput::Data(0.0f));
+                BlockTimer.Start(CombatAIFormulas::CalcBlockTime(spattacker.pObject));
                 BashTimer.Start(0.25f);
                 CheckDistanceTimer.Start(1.0f);
                 return;

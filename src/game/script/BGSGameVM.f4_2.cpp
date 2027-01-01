@@ -119,18 +119,18 @@ public:
 
 class Variable {
 public:
-    Variable() : varType(TypeInfo::kNone), uiValue(0) {}
+    Variable() : VarType(TypeInfo::kNone), uiValue(0) {}
     ~Variable() { Cleanup(this); }
     static void Cleanup(Variable* apThis);
-    TypeInfo varType;
+    TypeInfo VarType;
     uint64_t uiValue;
 };
 
 class BSScrapArrayAllocator {
 public:
-    ScrapHeap* pHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* apThis);
 void BSTArrayBase_ctor(BSTArrayBase* apArray);
@@ -141,9 +141,9 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
     BSScrapArray()
     {
-        pHeap = 0;
+        pScrapHeap = 0;
         pBuffer = 0;
-        uiBufferSize = 0;
+        uiAllocSize = 0;
         BSTArrayBase_ctor(this);
     }
     ~BSScrapArray()
@@ -312,7 +312,7 @@ class IVirtualMachine;
 // The type of a script value.
 class TypeInfo {
 public:
-    uint64_t uiRawType;
+    uint64_t uData;
 };
 
 class Variable {
@@ -326,8 +326,8 @@ public:
     // Moves by swapping, so the temporary releases what this held.
     Variable& operator=(Variable&& arRHS)
     {
-        std::swap(arRHS.kType, kType);
-        std::swap(arRHS.kValue, kValue);
+        std::swap(arRHS.VarType, VarType);
+        std::swap(arRHS.uiValue, uiValue);
         return *this;
     }
 
@@ -337,8 +337,8 @@ private:
     void Cleanup();
     void Assign(const Variable& arRHS);
 
-    TypeInfo kType;
-    uint64_t kValue;   // the value union
+    TypeInfo VarType;
+    uint64_t uiValue;   // the value union
 };
 
 }
@@ -349,12 +349,12 @@ BSScript::Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameVM(
 // The scrap-heap block of a BSScrapArray.  src: symbol map (BSScrapArrayAllocator::Deallocate)
 class BSScrapArrayAllocator {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), data(0), uiAllocSize(0) {}
     void Deallocate();
 
     ScrapHeap* pScrapHeap;   // guessed name
     void* data;
-    uint32_t capacity;
+    uint32_t uiAllocSize;
 };
 
 template <class T, class Allocator>

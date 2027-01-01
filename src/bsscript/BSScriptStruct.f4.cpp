@@ -20,7 +20,7 @@ class MemoryManager {
 public:
     class AutoScrapBuffer {
     public:
-        void* pMemory;
+        void* pPtr;
         AutoScrapBuffer(size_t aSize, size_t aAlign = 8);
         ~AutoScrapBuffer();
     };
@@ -28,7 +28,7 @@ public:
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     BSFixedString();
     ~BSFixedString();
     unsigned int QLength() const;
@@ -47,7 +47,7 @@ public:
 class StructTypeInfo {
 public:
     uint64_t m_header[6];
-    unsigned int m_uiNumVars;
+    unsigned int VariablesA_iSize;
     bool GetNameForVariable(BSFixedString& arName, unsigned int auiIndex) const;
 };
 
@@ -75,9 +75,9 @@ void Struct::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abObj
         *asBuffer = '\0';
 
         MemoryManager::AutoScrapBuffer valueBufferMemory(auiBufferSize, 8);
-        char* pValueBuf = static_cast<char*>(valueBufferMemory.pMemory);
+        char* pValueBuf = static_cast<char*>(valueBufferMemory.pPtr);
 
-        unsigned int uiNumVars = pType->m_uiNumVars;
+        unsigned int uiNumVars = pType->VariablesA_iSize;
         bool bTruncated = false;
 
         for (unsigned int i = 0; i < uiNumVars && !bTruncated; ++i) {
@@ -141,7 +141,7 @@ public:
 
     const char* QString() const;
 
-    const char* data;
+    const char* pData;
 };
 
 namespace BSStorageDefs {
@@ -153,9 +153,9 @@ enum ErrorCode {
 class BSStorage {
 public:
     struct StreamBuffer {
-        char* buffer;
-        uint64_t size;
-        char* current;
+        char* Capacity;
+        uint64_t Buffer;
+        char* pHead;
     };
 
     virtual ~BSStorage();
@@ -168,12 +168,12 @@ public:
     template <class T>
     BSStorageDefs::ErrorCode Write(T value) {
         BSStorageDefs::ErrorCode result;
-        if (useStreamBuffer && streamBuffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             result = PrepareStreamBuffer(sizeof(T));
             if (result == BSStorageDefs::kSuccess) {
-                StreamBuffer* buffer = streamBuffer;
-                *reinterpret_cast<T*>(buffer->current) = value;
-                buffer->current += sizeof(T);
+                StreamBuffer* buffer = upStreamBuffer;
+                *reinterpret_cast<T*>(buffer->pHead) = value;
+                buffer->pHead += sizeof(T);
             }
         } else {
             result = Write(sizeof(T), reinterpret_cast<const char*>(&value));
@@ -185,8 +185,8 @@ protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(uint64_t size);
 
     uint64_t unknown08;
-    StreamBuffer* streamBuffer;
-    bool useStreamBuffer;
+    StreamBuffer* upStreamBuffer;
+    bool UseStreamBuffer;
 };
 
 template <>
@@ -195,10 +195,10 @@ BSStorageDefs::ErrorCode BSStorage::Write<uint32_t>(uint32_t value);
 template <class T>
 class BSTSmartPointer {
 public:
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
 
-    T* ptr;
+    T* pPtr;
 };
 
 namespace BSScript {
@@ -377,10 +377,10 @@ struct Variable
     char pad00[0x10];
 };
 
-struct Header
+struct BSScript_StructTypeInfo
 {
     char pad00[0x30];
-    uint32_t count;     // 0x30
+    uint32_t VariablesA_iSize;     // 0x30
 };
 
 uint32_t BSScript_Variable_CountRefsToRef(Variable* child, void* a, void* b, uint32_t depth);
@@ -401,7 +401,7 @@ public:
     uint32_t pad00;
     BSSpinLock lock;                // 0x04
     char pad0c[0x10 - 0xc];
-    Header* header;       // 0x10
+    BSScript_StructTypeInfo* header;       // 0x10
     char pad18[0x20 - 0x18];
     Variable children[1];    // 0x20
 };
@@ -412,7 +412,7 @@ uint32_t Node::BSScript_Struct_CountRefsToRef(void* auiRef, void* arCountedRefs,
     if (auiRecursionLeft != 0)
     {
         BSAutoLock guard(&lock);
-        uint32_t n = header->count;
+        uint32_t n = header->VariablesA_iSize;
         for (uint32_t i = 0; i < n; ++i)
             total += BSScript_Variable_CountRefsToRef(&children[i], auiRef, arCountedRefs, auiRecursionLeft - 1);
     }
@@ -445,17 +445,17 @@ template <class Char, unsigned int Capacity, class Policy>
 class BSStringT
 {
 public:
-    BSStringT() : pString(nullptr), length(0), capacity(0) {}
+    BSStringT() : pString(nullptr), sLen(0), sMaxLen(0) {}
     ~BSStringT() { pString = nullptr; }
 
     int SPrintF(const Char* format, ...);
     const Char* QString() const { return pString ? pString : ""; }
 
 private:
-    Char storage[Capacity];
+    Char pMemberString[Capacity];
     const Char* pString;
-    unsigned short length;
-    unsigned short capacity;
+    unsigned short sLen;
+    unsigned short sMaxLen;
 };
 
 namespace BSScript
@@ -469,15 +469,15 @@ namespace BSScript
     struct Struct
     {
         char header[0x10];
-        const StructTypeInfo* typeInfo;
+        const StructTypeInfo* pType;
     };
 }
 
 struct lambda_7f4e4e03826a9abe37163875e4a1e5f3
 {
-    const BSScript::Struct* instance;
-    const unsigned int& varIndex;
-    const std::function<void(BSFixedString&)>& getNamePrefix;
+    const BSScript::Struct* __this;
+    const unsigned int& curVar;
+    const std::function<void(BSFixedString&)>& aNameGenerator;
 
     void operator()(BSFixedString& arName) const;
 };
@@ -486,10 +486,10 @@ struct lambda_7f4e4e03826a9abe37163875e4a1e5f3
 void lambda_7f4e4e03826a9abe37163875e4a1e5f3::operator()(BSFixedString& arName) const
 {
     BSFixedString namePrefix;
-    getNamePrefix(namePrefix);
+    aNameGenerator(namePrefix);
 
     BSFixedString varName;
-    instance->typeInfo->GetNameForVariable(varName, varIndex);
+    __this->pType->GetNameForVariable(varName, curVar);
 
     BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
     const char* name = varName.QString();

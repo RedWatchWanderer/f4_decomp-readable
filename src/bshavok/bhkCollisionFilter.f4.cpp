@@ -15,7 +15,7 @@ public:
     BSFixedString& operator=(BSFixedString&& other);
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 class hknpCollisionFilter : public hkReferencedObject {

@@ -128,7 +128,7 @@ public:
     void* lResponses_pBuffer;
     void* unk08;
     void* unk10;
-    TESTopicInfo* pCurrentTopicInfo;
+    TESTopicInfo* pInfo;
     TESTopic* pTopic;
     TESQuest* pQuest;
     TESObjectREFR* pSpeaker;
@@ -316,7 +316,7 @@ struct PackageSchedule {
 
 struct TESPackage {
     uint8_t pad00[0x24];
-    uint8_t type;
+    uint8_t PackData_cPackType;
     uint8_t pad25[0x50 - 0x25];
     PackageSchedule idles;
     PackageSchedule* GetIdles() { return &idles; }
@@ -586,17 +586,17 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
             AIProcess_SetTalkingtoPC(At<void*>(target, 0x300), false);
             if (started && greetDialogue.FirstResponse() && DialogueItem_NextResponse(&greetDialogue)) {
                 if (target == pPlayer) {
-                    Actor_StartGreetingPlayer(activator, greetDialogue.pCurrentTopicInfo, true);
+                    Actor_StartGreetingPlayer(activator, greetDialogue.pInfo, true);
                 } else {
                     Actor_ForceDetect(target, pPlayer, 0, -1.0f);
-                    Actor_StartGreetingPlayer(target, greetDialogue.pCurrentTopicInfo, true);
+                    Actor_StartGreetingPlayer(target, greetDialogue.pInfo, true);
                 }
             } else if (activator == pPlayer) {
                 if (!Actor_IsPointSubmergedMoreThan(target, &At<uint8_t>(target, 0xd0), At<void*>(target, 0xb8), 0.875f)) {
                     Actor_InterruptAttack(activator);
                     Actor_InterruptAttack(target);
                     NiPointer<TESObjectREFR> sptarget = ResolveHandle(At<AIProcess*>(target, 0x300)->GetTarget());
-                    if (sptarget == pPlayer && potherpackage && potherpackage->type == 0) {
+                    if (sptarget == pPlayer && potherpackage && potherpackage->PackData_cPackType == 0) {
                         if (potherpackage->GetIdles() && potherpackage->GetIdles()->size == 0)
                             AIProcess_AddToProcedureIndexRunning(process, activator, 2);
                         else

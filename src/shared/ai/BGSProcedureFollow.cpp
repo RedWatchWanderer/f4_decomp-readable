@@ -128,7 +128,7 @@ namespace ns_BGSProcedureFollow_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -140,11 +140,11 @@ bool BGSProcedureFollow_lambda_4b841932_operator_call(void* context, Entry** aHa
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -188,13 +188,13 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class LocalBSFixedString
+class BSFixedString
 {
 public:
-    LocalBSFixedString() { BSFixedString_ctor(this); }
-    ~LocalBSFixedString() { BSFixedString_dtor(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
+    ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* m_pData;
+    const char* pData;
 };
 
 class IProcedureTreeExecState
@@ -218,7 +218,7 @@ struct LocalIBSTCreator
 
 struct FactoryEntry
 {
-    LocalBSFixedString key;
+    BSFixedString key;
     LocalIBSTCreator* value;
     FactoryEntry* next;
 };
@@ -226,9 +226,9 @@ struct FactoryEntry
 class LocalBSTFactoryManager
 {
 public:
-    const FactoryEntry* FindEntry(const LocalBSFixedString& arKey, unsigned int& uiHash) const
+    const FactoryEntry* FindEntry(const BSFixedString& arKey, unsigned int& uiHash) const
     {
-        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.m_pData, 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.pData, 0);
         const FactoryEntry* pEntry = 0;
         if (m_pTable)
         {
@@ -239,7 +239,7 @@ public:
                 {
                     do
                     {
-                        if (pEntry->key.m_pData == arKey.m_pData)
+                        if (pEntry->key.pData == arKey.pData)
                             return pEntry;
                         pEntry = pEntry->next;
                     }
@@ -267,7 +267,7 @@ public:
 // BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IProcedureTreeExecState>,256,BSTSingletonImplicit>>::QInstance
 LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
-extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureFollowExecState;
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
 struct BGSProcedureFollow { void* pad[7]; IProcedureTreeExecState* BGSProcedureFollow_CreateExecState(); };
 IProcedureTreeExecState* BGSProcedureFollow::BGSProcedureFollow_CreateExecState()
@@ -348,8 +348,8 @@ public:
 
 class BGSProcessContext {
 public:
-    const BGSProcessParams& params;
-    IProcedureTreeExecState* execState;
+    const BGSProcessParams& rParams;
+    IProcedureTreeExecState* rExecState;
 };
 
 class BGSPackageDataBool : public BGSNamedPackageData<IPackageData> {
@@ -391,11 +391,11 @@ private:
 // src: PC_PDB_2019 0x1406da7c0
 void BGSProcedureFollow::InitActorAnimPose(BGSProcessContext& arContext) const
 {
-    const BGSProcessParams& params = arContext.params;
+    const BGSProcessParams& params = arContext.rParams;
     const BGSPackageDataBool* useMount = GetParam<BGSPackageDataBool>(params.packageData, kUseMount);
     const bool shouldRide = useMount ? useMount->GetValue() : false;
     if (shouldRide) {
-        Actor& ractor = arContext.params.actor;
+        Actor& ractor = arContext.rParams.actor;
         if (ractor.CanUseMount())
             ractor.FindHorsetoRideOnLoad();
     }
@@ -420,28 +420,28 @@ struct HandleEntry {
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-struct ObjectRefHandle {
-    unsigned int uiHandle;
-    ObjectRefHandle(const ObjectRefHandle& a) : uiHandle(a.uiHandle) {}
+struct BSPointerHandle_TESObjectREFR {
+    unsigned int iBits;
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& a) : iBits(a.iBits) {}
     bool IsValid() const {
-        unsigned int idx = uiHandle & 0x1fffff;
+        unsigned int idx = iBits & 0x1fffff;
         HandleEntry& e = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
         unsigned int bits = e.uiBits;
-        if ((bits & 0x4000000) && !((bits ^ uiHandle) & 0x3e00000)) {
+        if ((bits & 0x4000000) && !((bits ^ iBits) & 0x3e00000)) {
             return (e.pObject->uiHandleBits >> 11) == idx;
         }
         return false;
     }
 };
 
-struct FollowData {
+struct BGSProcedureFollowExecState {
     void* vtbl;
-    ObjectRefHandle hTarget;
+    BSPointerHandle_TESObjectREFR hTarget;
 };
 
 struct BGSProcessContext {
     void* rParams;
-    FollowData* rExecState;
+    BGSProcedureFollowExecState* rExecState;
 };
 
 class BGSProcedureFollow {
@@ -456,11 +456,11 @@ public:
     virtual void ValidateExecState();
     virtual void CreateExecState();
     virtual void UpdateTarget(BGSProcessContext& arContext);
-    ObjectRefHandle BGSProcedureFollow_GetFollowTarget(BGSProcessContext& arContext);
+    BSPointerHandle_TESObjectREFR BGSProcedureFollow_GetFollowTarget(BGSProcessContext& arContext);
 };
 
-ObjectRefHandle BGSProcedureFollow::BGSProcedureFollow_GetFollowTarget(BGSProcessContext& arContext) {
-    FollowData* rfollowExecState = arContext.rExecState;
+BSPointerHandle_TESObjectREFR BGSProcedureFollow::BGSProcedureFollow_GetFollowTarget(BGSProcessContext& arContext) {
+    BGSProcedureFollowExecState* rfollowExecState = arContext.rExecState;
     if (!rfollowExecState->hTarget.IsValid()) {
         UpdateTarget(arContext);
     }
@@ -477,16 +477,16 @@ struct Data
     unsigned char field6a;
     unsigned char value;
 };
-struct Record
+struct BGSProcessContext
 {
-    unsigned __int64 field00;
-    Data* data;
+    unsigned __int64 rParams;
+    Data* rExecState;
 };
 
 // src: reasoned - reads the byte value from the record's data object.
-unsigned char GetDataByteValue(const void*, const Record* arContext)
+unsigned char GetDataByteValue(const void*, const BGSProcessContext* arContext)
 {
-    return arContext->data->value;
+    return arContext->rExecState->value;
 }
 }   // namespace ns_BGSProcedureFollow_GetWarningToLeave
 
@@ -528,7 +528,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -579,7 +579,7 @@ void RegisterProcedureFollowFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -625,13 +625,13 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(LocalBGSLoadGameBuffer* apBuffe
 // BSCRC32::GenerateCRC
 void BSCRC32_GenerateCRC_uint64(unsigned int& arHash, unsigned __int64 auiData, unsigned int auiSeed) throw();
 
-class LocalBSFixedString
+class BSFixedString
 {
 public:
-    LocalBSFixedString() { BSFixedString_ctor(this); }
-    ~LocalBSFixedString() { BSFixedString_dtor(this); }
+    BSFixedString() { BSFixedString_ctor(this); }
+    ~BSFixedString() { BSFixedString_dtor(this); }
 
-    const char* m_pData;
+    const char* pData;
 };
 
 class IProcedureTreeExecState
@@ -655,7 +655,7 @@ struct LocalIBSTCreator
 
 struct FactoryEntry
 {
-    LocalBSFixedString key;
+    BSFixedString key;
     LocalIBSTCreator* value;
     FactoryEntry* next;
 };
@@ -663,9 +663,9 @@ struct FactoryEntry
 class LocalBSTFactoryManager
 {
 public:
-    const FactoryEntry* FindEntry(const LocalBSFixedString& arKey, unsigned int& uiHash) const
+    const FactoryEntry* FindEntry(const BSFixedString& arKey, unsigned int& uiHash) const
     {
-        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.m_pData, 0);
+        BSCRC32_GenerateCRC_uint64(uiHash, (unsigned __int64)arKey.pData, 0);
         const FactoryEntry* pEntry = 0;
         if (m_pTable)
         {
@@ -676,7 +676,7 @@ public:
                 {
                     do
                     {
-                        if (pEntry->key.m_pData == arKey.m_pData)
+                        if (pEntry->key.pData == arKey.pData)
                             return pEntry;
                         pEntry = pEntry->next;
                     }
@@ -704,7 +704,7 @@ public:
 // BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IProcedureTreeExecState>,256,BSTSingletonImplicit>>::QInstance
 LocalBSTFactoryManager& BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 
-extern LocalBSFixedString BGSTypedItem_TypeName_BGSProcedureFollowExecState;
+extern BSFixedString BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
 struct BGSProcedureFollowTo { void* pad[7]; IProcedureTreeExecState* BGSProcedureFollowTo_CreateExecState(); };
 IProcedureTreeExecState* BGSProcedureFollowTo::BGSProcedureFollowTo_CreateExecState()
@@ -787,28 +787,28 @@ struct HandleEntry {
 
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-struct ObjectRefHandle {
-    unsigned int uiHandle;
-    ObjectRefHandle(const ObjectRefHandle& a) : uiHandle(a.uiHandle) {}
+struct BSPointerHandle_TESObjectREFR {
+    unsigned int iBits;
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& a) : iBits(a.iBits) {}
     bool IsValid() const {
-        unsigned int idx = uiHandle & 0x1fffff;
+        unsigned int idx = iBits & 0x1fffff;
         HandleEntry& e = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
         unsigned int bits = e.uiBits;
-        if ((bits & 0x4000000) && !((bits ^ uiHandle) & 0x3e00000)) {
+        if ((bits & 0x4000000) && !((bits ^ iBits) & 0x3e00000)) {
             return (e.pObject->uiHandleBits >> 11) == idx;
         }
         return false;
     }
 };
 
-struct FollowData {
+struct BGSProcedureFollowExecState {
     void* vtbl;
-    ObjectRefHandle hTarget;
+    BSPointerHandle_TESObjectREFR hTarget;
 };
 
 struct BGSProcessContext {
     void* rParams;
-    FollowData* rExecState;
+    BGSProcedureFollowExecState* rExecState;
 };
 
 class BGSProcedureFollow {
@@ -823,11 +823,11 @@ public:
     virtual void ValidateExecState();
     virtual void CreateExecState();
     virtual void UpdateTarget(BGSProcessContext& arContext);
-    ObjectRefHandle BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext);
+    BSPointerHandle_TESObjectREFR BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext);
 };
 
-ObjectRefHandle BGSProcedureFollow::BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext) {
-    FollowData* rfollowExecState = arContext.rExecState;
+BSPointerHandle_TESObjectREFR BGSProcedureFollow::BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext) {
+    BGSProcedureFollowExecState* rfollowExecState = arContext.rExecState;
     if (!rfollowExecState->hTarget.IsValid()) {
         UpdateTarget(arContext);
     }
@@ -873,7 +873,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -924,7 +924,7 @@ void RegisterProcedureFollowToFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -988,7 +988,7 @@ struct BGSProcedureFollowExecState
 
 struct BSPathingSolution
 {
-	volatile long u0;
+	volatile long uiRefCount;
 };
 
 class PathingRequest
@@ -996,12 +996,12 @@ class PathingRequest
 
 public:
 	virtual ~PathingRequest();
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 struct BSActorPathingMessageQueue
 {
-	volatile long u0;
+	volatile long uiRefCount;
 };
 
 class Type4_28
@@ -1009,7 +1009,7 @@ class Type4_28
 
 public:
 	virtual ~Type4_28();
-	volatile long u8;
+	volatile long uiRefCount;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1028,7 +1028,7 @@ void BGSProcedureFollowExecState_dtor(BGSProcedureFollowExecState* apThis)
 	BSPathingSolution* p402 = apThis->spTargetNotFollowingPathNextPath;
 	if (p402)
 	{
-	if (!_InterlockedDecrement(&p402->u0))
+	if (!_InterlockedDecrement(&p402->uiRefCount))
 	{
 	BSPathingSolution_dtor(p402);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -1041,7 +1041,7 @@ void BGSProcedureFollowExecState_dtor(BGSProcedureFollowExecState* apThis)
 	PathingRequest* p382 = apThis->spTargetNotFollowingPathRequest;
 	if (p382)
 	{
-	if (!_InterlockedDecrement(&p382->u8))
+	if (!_InterlockedDecrement(&p382->uiRefCount))
 	{
 	delete p382;
 	}
@@ -1049,7 +1049,7 @@ void BGSProcedureFollowExecState_dtor(BGSProcedureFollowExecState* apThis)
 	BSActorPathingMessageQueue* p302 = apThis->spTargetNotFollowingPathBuildingQueue;
 	if (p302)
 	{
-	if (!_InterlockedDecrement(&p302->u0))
+	if (!_InterlockedDecrement(&p302->uiRefCount))
 	{
 	BSActorPathingMessageQueue_scalar_deleting_dtor(p302, 1);
 	}
@@ -1057,7 +1057,7 @@ void BGSProcedureFollowExecState_dtor(BGSProcedureFollowExecState* apThis)
 	Type4_28* p282 = apThis->spRequest;
 	if (p282)
 	{
-	if (!_InterlockedDecrement(&p282->u8))
+	if (!_InterlockedDecrement(&p282->uiRefCount))
 	{
 	delete p282;
 	}
@@ -1069,7 +1069,7 @@ void BGSProcedureFollowExecState_dtor(BGSProcedureFollowExecState* apThis)
 // @f4 0x1406db2b0  shared/ai/BGSProcedureFollow.cpp:1959
 namespace ns_BGSProcedureFollowExecState_CleanUp {
 struct BGSProcedureCleanUpContext;
-struct Object2_6db2b0;
+struct BSTSmartPointer_MovementControllerNPC;
 struct MovementControllerNPC;
 struct Actor;
 struct Object6_6db2b0;
@@ -1080,9 +1080,9 @@ struct BGSProcedureCleanUpContext
     Actor* rActor;
 };
 
-struct Object2_6db2b0
+struct BSTSmartPointer_MovementControllerNPC
 {
-    MovementControllerNPC* m0;
+    MovementControllerNPC* pPtr;
 };
 
 struct MovementControllerNPC
@@ -1113,45 +1113,45 @@ struct NiRefObject
     int m_uiRefCount;
 };
 
-struct StackObj48_6db2b0
+struct NiPointer_Actor
 {
-    Object6_6db2b0* m0;
+    Object6_6db2b0* m_pObject;
 };
 
 extern "C" int BSUntypedPointerHandle_21_5_hNull;
 extern "C" void TESObjectCELL_SetWarnToLeave(void*, int);
-extern "C" Object2_6db2b0* Actor_QMovementControllerNPC(void*);
+extern "C" BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(void*);
 extern "C" void* Actor_GetMount(void*, void*);
 extern "C" void AIProcess_SetFollowTarget(void*, void*);
 extern "C" void MovementControllerNPC_SetSprinting(void*, int);
 
 void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BGSProcedureCleanUpContext& apArg2)
 {
-    StackObj48_6db2b0 tmp;
+    NiPointer_Actor tmp;
     int tmp2;
     Actor* ractor = apArg2.rActor;
-    tmp.m0 = 0;
+    tmp.m_pObject = 0;
     Actor_GetMount(ractor, &tmp);
-    Object2_6db2b0* result2 = Actor_QMovementControllerNPC(ractor);
-    MovementControllerNPC* value6 = result2->m0;
-    if (result2->m0 != 0)
+    BSTSmartPointer_MovementControllerNPC* result2 = Actor_QMovementControllerNPC(ractor);
+    MovementControllerNPC* value6 = result2->pPtr;
+    if (result2->pPtr != 0)
     {
-        void* value4 = result2->m0;
-        _InterlockedIncrement((long*)&result2->m0->uiRefCount);
+        void* value4 = result2->pPtr;
+        _InterlockedIncrement((long*)&result2->pPtr->uiRefCount);
         if (value4 != 0)
         {
             MovementControllerNPC_SetSprinting(value4, 0);
         }
         value6 = (MovementControllerNPC*)value4;
     }
-    if (tmp.m0 != 0)
+    if (tmp.m_pObject != 0)
     {
-        Object2_6db2b0* result4 = Actor_QMovementControllerNPC(tmp.m0);
-        void* value11 = result4->m0;
-        if (result4->m0 != 0)
+        BSTSmartPointer_MovementControllerNPC* result4 = Actor_QMovementControllerNPC(tmp.m_pObject);
+        void* value11 = result4->pPtr;
+        if (result4->pPtr != 0)
         {
-            MovementControllerNPC* value8 = result4->m0;
-            _InterlockedIncrement((long*)&result4->m0->uiRefCount);
+            MovementControllerNPC* value8 = result4->pPtr;
+            _InterlockedIncrement((long*)&result4->pPtr->uiRefCount);
             if (value8 != 0)
             {
                 MovementControllerNPC_SetSprinting(value8, 0);
@@ -1181,9 +1181,9 @@ void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BG
         }
     }
     int value19 = -1;
-    if (tmp.m0 != 0)
+    if (tmp.m_pObject != 0)
     {
-        NiRefObject* sub = (NiRefObject*)&tmp.m0->m20;
+        NiRefObject* sub = (NiRefObject*)&tmp.m_pObject->m20;
         value19 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1) - 1;
         if ((value19 & 0x3ff) == 0)
         {
@@ -1288,18 +1288,18 @@ struct Local10;
 
 struct BGSProcessContext
 {
-	BGSProcessParams* p0;
+	BGSProcessParams* rParams;
 };
 
 struct BGSProcessParams
 {
-	Actor* p0;
+	Actor* rProcessingActor;
 };
 
 struct Actor
 {
 	char pad00[0x300];
-	unsigned __int64 u300;
+	unsigned __int64 pCurrentProcess;
 };
 
 struct BGSProcedureFollowExecState
@@ -1327,8 +1327,8 @@ void AIProcess_SetLastTimeProcessed(unsigned __int64, float, unsigned char);
 void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool abRideHorse)
 {
 	Local10 kLocal10;
-	Actor* ractor = apArg1.p0->p0;
-	unsigned __int64 u3002 = apArg1.p0->p0->u300;
+	Actor* ractor = apArg1.rParams->rProcessingActor;
+	unsigned __int64 u3002 = apArg1.rParams->rProcessingActor->pCurrentProcess;
 	if (u3002)
 	{
 	kLocal10.u0 = hTarget;
@@ -1366,19 +1366,19 @@ extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *, unsigned);
 class BGSSaveGameBuffer {
 public:
   virtual ~BGSSaveGameBuffer();
-  char *data;
-  unsigned capacity, position;
+  char *Buffer;
+  unsigned iBufferSize, iBufferPosition;
   void BGSSaveGameBuffer_SaveDataEndian(const void *source, unsigned bytes, unsigned elementSize,
                      unsigned flags);
   template <class T>
   void SaveData(const T *source, unsigned bytes, unsigned flags = 0) {
     if (bytes == sizeof(T)) {
       T value = *source;
-      unsigned end = position + sizeof(T);
-      if (end > capacity)
+      unsigned end = iBufferPosition + sizeof(T);
+      if (end > iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(this, end);
-      *reinterpret_cast<T *>(data + position) = value;
-      position = end;
+      *reinterpret_cast<T *>(Buffer + iBufferPosition) = value;
+      iBufferPosition = end;
     } else {
       BGSSaveGameBuffer_SaveDataEndian(source, bytes, sizeof(T), flags);
     }
@@ -1441,31 +1441,31 @@ struct PathingStreamSaveGame {
     void (*writePath)(PathingStreamSaveGame *, PathingRequest **);
     void (*writeLocation)(PathingStreamSaveGame *, const void *);
   } *methods;
-  BGSSaveFormBuffer *buffer;
+  BGSSaveFormBuffer *apSaveGameBuffer;
 };
 extern void PathingStreamSaveGame_ctor(PathingStreamSaveGame *, BGSSaveFormBuffer *);
 extern void PathingStreamSaveGame_dtor(PathingStreamSaveGame *);
 
 struct BGSProcedureFollowExecState {
   void *methods;
-  ReferenceHandle followHandle;
-  IAIWorldLocation *target, *location, *destination;
-  PathingRequest *path;
-  BSActorPathingMessageQueue* followData;
-  PathingRequest *previousPath;
+  ReferenceHandle hTarget;
+  IAIWorldLocation *pEndWhenFollowerAtLocation, *pEndWhenLeaderAtLocation, *pEndWhenLeaderLeavesLocation;
+  PathingRequest *spRequest;
+  BSActorPathingMessageQueue* spTargetNotFollowingPathBuildingQueue;
+  PathingRequest *spTargetNotFollowingPathRequest;
   char savedLocation[0x14];
-  float delay, distance, speed, timer;
-  char followState[4];
+  float SpliceParameter, fPursueTimer, fFollowRadiusMin, fFollowRadiusMax;
+  char fDelayUntilMove[4];
   bool flags[6];
   void SaveGame(BGSSaveFormBuffer *out, void *context) const;
 };
 // src: RTTI BGSProcedureFollowExecState, save virtual
 void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
                                            void *) const {
-  bool bhasEndWhenFollowerAtLocation = target != 0, bhasEndWhenLeaderAtLocation = location != 0,
-       bhasEndWhenLeaderLeavesLocation = destination != 0;
+  bool bhasEndWhenFollowerAtLocation = pEndWhenFollowerAtLocation != 0, bhasEndWhenLeaderAtLocation = pEndWhenLeaderAtLocation != 0,
+       bhasEndWhenLeaderLeavesLocation = pEndWhenLeaderLeavesLocation != 0;
   {
-    ReferenceHandle handle = followHandle;
+    ReferenceHandle handle = hTarget;
     ObjectReference *ref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref);
     ResolvedReference resolved(ref);
@@ -1474,26 +1474,26 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
   }
   apSaveGameBuffer->SaveData(&bhasEndWhenFollowerAtLocation, sizeof(bhasEndWhenFollowerAtLocation));
   if (bhasEndWhenFollowerAtLocation) {
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(target->methods->type(target)), false);
-    target->methods->save(target, apSaveGameBuffer);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenFollowerAtLocation->methods->type(pEndWhenFollowerAtLocation)), false);
+    pEndWhenFollowerAtLocation->methods->save(pEndWhenFollowerAtLocation, apSaveGameBuffer);
   }
   apSaveGameBuffer->SaveData(&bhasEndWhenLeaderAtLocation, sizeof(bhasEndWhenLeaderAtLocation));
   if (bhasEndWhenLeaderAtLocation) {
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(location->methods->type(location)), false);
-    location->methods->save(location, apSaveGameBuffer);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenLeaderAtLocation->methods->type(pEndWhenLeaderAtLocation)), false);
+    pEndWhenLeaderAtLocation->methods->save(pEndWhenLeaderAtLocation, apSaveGameBuffer);
   }
   apSaveGameBuffer->SaveData(&bhasEndWhenLeaderLeavesLocation, sizeof(bhasEndWhenLeaderLeavesLocation));
   if (bhasEndWhenLeaderLeavesLocation) {
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(destination->methods->type(destination)),
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, BSFixedString_QString(pEndWhenLeaderLeavesLocation->methods->type(pEndWhenLeaderLeavesLocation)),
                   false);
-    destination->methods->save(destination, apSaveGameBuffer);
+    pEndWhenLeaderLeavesLocation->methods->save(pEndWhenLeaderLeavesLocation, apSaveGameBuffer);
   }
-  apSaveGameBuffer->SaveData(&distance, sizeof(distance));
-  apSaveGameBuffer->SaveData(&speed, sizeof(speed));
-  apSaveGameBuffer->SaveData(&timer, sizeof(timer));
+  apSaveGameBuffer->SaveData(&fPursueTimer, sizeof(fPursueTimer));
+  apSaveGameBuffer->SaveData(&fFollowRadiusMin, sizeof(fFollowRadiusMin));
+  apSaveGameBuffer->SaveData(&fFollowRadiusMax, sizeof(fFollowRadiusMax));
   PathingStreamSaveGame stream;
   PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
-  PathingRequest *sprequest = path;
+  PathingRequest *sprequest = spRequest;
   if (sprequest)
     _InterlockedIncrement(&sprequest->uiRefCount);
   stream.methods->writePath(&stream, &sprequest);
@@ -1502,13 +1502,13 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
   apSaveGameBuffer->SaveData(&flags[2], sizeof(flags[2]));
   apSaveGameBuffer->SaveData(&flags[3], sizeof(flags[3]));
   apSaveGameBuffer->SaveData(&flags[4], sizeof(flags[4]));
-  PathingRequest *previous = previousPath;
+  PathingRequest *previous = spTargetNotFollowingPathRequest;
   if (previous)
     _InterlockedIncrement(&previous->uiRefCount);
   stream.methods->writePath(&stream, &previous);
   PathingRequest::release(previous);
   stream.methods->writeLocation(&stream, &savedLocation);
-  apSaveGameBuffer->SaveData(&delay, sizeof(delay));
+  apSaveGameBuffer->SaveData(&SpliceParameter, sizeof(SpliceParameter));
   apSaveGameBuffer->SaveData(&flags[5], sizeof(flags[5]));
   PathingRequest::release(sprequest);
   PathingStreamSaveGame_dtor(&stream);
@@ -1939,7 +1939,7 @@ class Actor
 {
 public:
     unsigned char actorState[0x300];
-    ActorProcess* currentProcess;
+    ActorProcess* pCurrentProcess;
 };
 class BGSLoadFormData
 {
@@ -2016,10 +2016,10 @@ void BGSProcedureFollowExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuff
     if (!apLoadGameBuffer->SkipActorInitialization())
     {
         Actor* pactor = apLoadGameBuffer->GetActor();
-        if (pactor && pactor->currentProcess)
+        if (pactor && pactor->pCurrentProcess)
         {
             ReferenceHandle target = hTarget;
-            AIProcess_SetFollowTarget(pactor->currentProcess, target);
+            AIProcess_SetFollowTarget(pactor->pCurrentProcess, target);
         }
     }
     WarpUtil.Initialize(uFollowingCompanionFailsBeforeWarpAttempt_uValue_str, fFollowingCompanionFailsAtDistanceRatio_uValue_str, 150, true);
@@ -2061,7 +2061,7 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct RefCounted8 {
@@ -2087,7 +2087,7 @@ extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(BGSP
     if (p30 != nullptr) {
         self->spTargetNotFollowingPathBuildingQueue = nullptr;
         RefCounted* rc = static_cast<RefCounted*>(p30);
-        if (_InterlockedDecrement(&rc->refCount) == 0) {
+        if (_InterlockedDecrement(&rc->uiRefCount) == 0) {
             BSActorPathingMessageQueue_scalar_deleting_dtor(p30, 1);
         }
     }
@@ -2105,7 +2105,7 @@ extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(BGSP
     if (p40 != nullptr) {
         self->spTargetNotFollowingPathNextPath = nullptr;
         RefCounted* rc = static_cast<RefCounted*>(p40);
-        if (_InterlockedDecrement(&rc->refCount) == 0) {
+        if (_InterlockedDecrement(&rc->uiRefCount) == 0) {
             BSPathingSolution_dtor(p40);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2207,57 +2207,57 @@ public:
 };
 
 // One registry entry (24 bytes): its key, factory and chain link.
-struct DF700Entry {
-    const void* key;            // 00
-    DF700Factory* factory;      // 08
-    DF700Entry* next;           // 10
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const void* Key;            // 00
+    DF700Factory* Value;      // 08
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;           // 10
 };
 
 // The factory registry.
-struct DF700Registry {
+struct BSTFactoryManager {
     char unk0000[0x0C];          // 0000
-    uint32_t capacity;           // 000C
+    uint32_t Factories_uiSize;           // 000C
     char unk0010[0x08];          // 0010
-    DF700Entry* sentinel;        // 0018
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;        // 0018
     char unk0020[0x1800];        // 0020
-    DF700Entry* entries;         // 1820
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;         // 1820
 };
 
 extern DF700Name BGSProcedureTyped_ProcedureTypeName_kProcedureFollowParamTypes;   // the first registered type name
 extern DF700Name BGSProcedureTyped_ProcedureTypeName_kProcedureFollowToParamTypes;   // the second registered type name
 
-DF700Registry* BSTSingletonImplicit_QInstance_IProcedure();                                        // the factory registry
+BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();                                        // the factory registry
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);  // hashes a key
 
 // The registry entry filed under a key, or NULL.
-__forceinline DF700Entry* DF700Find(DF700Registry* registry, const DF700Name& key)
+__forceinline BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* DF700Find(BSTFactoryManager* registry, const DF700Name& key)
 {
-    DF700Entry* found = NULL;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = NULL;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
-    DF700Entry* entries = registry->entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* entries = registry->Factories_pTable;
     if (entries) {
-        DF700Entry* entry = &entries[hash & (registry->capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* entry = &entries[hash & (registry->Factories_uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key.data) {
+                if (entry->Key == key.data) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != registry->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != registry->Factories_pTerminator);
         }
     }
     return found;
 }
 
 // Makes an object through the factory registered under a name, or returns NULL.
-__forceinline IProcedure* DF700Make(DF700Registry* registry, const DF700Name& name)
+__forceinline IProcedure* DF700Make(BSTFactoryManager* registry, const DF700Name& name)
 {
     IProcedure* object = NULL;
-    DF700Entry* entry = DF700Find(registry, name);
-    if (entry && entry->factory) {
-        object = entry->factory->Create();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* entry = DF700Find(registry, name);
+    if (entry && entry->Value) {
+        object = entry->Value->Create();
     }
     return object;
 }
@@ -2425,9 +2425,9 @@ struct Item;
 
 struct Container {
     uint8_t pad0[0x10];
-    Item** items;
+    Item** CombatGroups_m_pBase;
     uint8_t pad18[0x2];
-    uint16_t count;
+    uint16_t CombatGroups_m_usSize;
 };
 
 bool CombatGroup_IsTarget(Item* item, void* arg);
@@ -2436,13 +2436,13 @@ int EnterIntoCombatToProtectLeaderFunctor_operator_call(void* visitor, Item* ite
 int CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor(Container* self, void* arFunctor, void* apTarget)
 {
     int result = 1;
-    for (uint32_t i = 0; i < self->count; i++)
+    for (uint32_t i = 0; i < self->CombatGroups_m_usSize; i++)
     {
         if (result != 1)
         {
             break;
         }
-        Item* pgroup = self->items[i];
+        Item* pgroup = self->CombatGroups_m_pBase[i];
         if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
             result = EnterIntoCombatToProtectLeaderFunctor_operator_call(arFunctor, pgroup);
@@ -2676,7 +2676,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2704,8 +2704,8 @@ struct ProcedureParameter;
 
 struct ConditionList
 {
-    ProcedureCondition* entries;
-    uint32_t count;
+    ProcedureCondition* pBuffer;
+    uint32_t iAllocSize;
 
     ConditionList() throw();
 };
@@ -2939,7 +2939,7 @@ class CombatGroup
 public:
 	unsigned int uiGroupID;                                          // 0x00
 	unsigned int uiGroupNum;                                         // 0x04
-	unsigned long long unk08;                                        // 0x08
+	unsigned long long TargetArray_pBuffer;                                        // 0x08
 	unsigned long long unk10;                                        // 0x10
 	unsigned long long unk18;                                        // 0x18
 	CombatMemberArray MemberArray;                                   // 0x20
@@ -3423,18 +3423,18 @@ const uint64_t* GetQwordArrayEntryAt0Stride18(const uint64_t* const* fields, uin
 
 // @f4 0x1406e0880  gamebryo/corelibs/nimain/NiTArray.inl:144
 namespace ns_NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetAt {
-struct Object
+struct NiTArray_CombatGroup_ptr_NiTMallocInterface_CombatGroup
 {
     uint64_t* NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetAt(uint32_t index) const;
 
     uint8_t unk00[0x8];
-    uint64_t* items; // 0x08
+    uint64_t* m_pBase; // 0x08
 };
 
 // The address of the item at the index.
-uint64_t* Object::NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetAt(uint32_t uiIndex) const
+uint64_t* NiTArray_CombatGroup_ptr_NiTMallocInterface_CombatGroup::NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetAt(uint32_t uiIndex) const
 {
-    return &items[uiIndex];
+    return &m_pBase[uiIndex];
 }
 }   // namespace ns_NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetAt
 
@@ -3521,13 +3521,13 @@ void BSPathingRequest_GetGoalAngleToFace_Owner::BSPathingRequest_GetGoalAngleToF
 // A 32-bit id (copied by its own constructor, so it is returned through memory).
 struct CombatGroup_GetMember_Id
 {
-    CombatGroup_GetMember_Id(const CombatGroup_GetMember_Id& o) : value(o.value) {}
-    uint32_t value;
+    CombatGroup_GetMember_Id(const CombatGroup_GetMember_Id& o) : iBits(o.iBits) {}
+    uint32_t iBits;
 };
 
 struct CombatGroup_GetMember_Entry
 {
-    CombatGroup_GetMember_Id id;
+    CombatGroup_GetMember_Id hActor;
     uint8_t          unk04[0x14];
 };
 
@@ -3537,12 +3537,12 @@ struct CombatGroup_GetMember_Table
     CombatGroup_GetMember_Id CombatGroup_GetMember(uint32_t index) const;
 
     uint8_t              unk00[0x20];
-    CombatGroup_GetMember_Entry* entries; // 0x20
+    CombatGroup_GetMember_Entry* MemberArray_pBuffer; // 0x20
 };
 
 CombatGroup_GetMember_Id CombatGroup_GetMember_Table::CombatGroup_GetMember(uint32_t index) const
 {
-    return entries[index].id;
+    return MemberArray_pBuffer[index].hActor;
 }
 
 // @f4 0x1406e0900  game/ai/ActorState.h:100
@@ -3577,13 +3577,13 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFollowToParamTypes(const vo
 // @f4 0x1406e0950  gamebryo/corelibs/nimain/NiTArray.inl:53
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint16_t unk10;
-    uint16_t unk12;
+    uint64_t m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
 };
 
 unsigned int NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_GetSize(UnkObject* self) {
-    return self->unk12;
+    return self->m_usSize;
 }
 
 // @f4 0x1406e0960  bspathfinding/BSPathingRequest.h:203
@@ -3888,20 +3888,20 @@ void BSPathingStream_Trait_Read_BSPathingSolution(__int64 arStream)
 struct Transform
 {
     char pad00[0x10];
-    Point3 position;
-    float rotationX;
-    float rotationY;
-    float rotationZ;
-    float scale;
+    Point3 MaxRotationSpeedMult;
+    float fMaxSpeed;
+    float fAcceleration;
+    float fDeceleration;
+    float fAngleAcceleration;
 };
 
 void MovementParameters_SetParameters(Transform* transform, float rotX, float rotY, float rotZ, const Point3* position, float scale)
 {
-    transform->rotationX = rotX;
-    transform->rotationY = rotY;
-    transform->rotationZ = rotZ;
-    transform->position = *position;
-    transform->scale = scale;
+    transform->fMaxSpeed = rotX;
+    transform->fAcceleration = rotY;
+    transform->fDeceleration = rotZ;
+    transform->MaxRotationSpeedMult = *position;
+    transform->fAngleAcceleration = scale;
 }
 
 // @f4 0x1406e0c00  bspathfinding/bspathingstream.h:330

@@ -209,8 +209,8 @@ struct Quaternion
 // Each collision object owns a range of bodies and a range of geometries.
 struct CollisionObjectInfo
 {
-    int numGeometries;  // 00
-    int numBodies;      // 04
+    int ng;  // 00
+    int ns;      // 04
     int geometryOffset; // 08
     int bodyOffset;     // 0C
 };
@@ -248,8 +248,8 @@ void getMeshShape(const hknpShape& s, FlexTriangleMesh* mesh, const hkTransformf
 {
     Timer<timer::CPU> t("NVFlex::getMeshShape");
 
-    int bodyIndex = objectInfo.bodyOffset + objectInfo.numBodies;
-    int geometryIndex = objectInfo.geometryOffset + objectInfo.numGeometries;
+    int bodyIndex = objectInfo.bodyOffset + objectInfo.ns;
+    int geometryIndex = objectInfo.geometryOffset + objectInfo.ng;
 
     if (!bodyIsInCache)
     {
@@ -279,7 +279,7 @@ void getMeshShape(const hknpShape& s, FlexTriangleMesh* mesh, const hkTransformf
     upperPoint.z = hkVector4f(high).getComponent(2).getReal() * fHk2BSScaleSC_utility;
     SetPoint(At(aabbMins, bodyIndex), lowerPoint.x, lowerPoint.y, lowerPoint.z, 0.0f);
     SetPoint(At(aabbMaxs, bodyIndex), upperPoint.x, upperPoint.y, upperPoint.z, 0.0f);
-    objectInfo.numBodies++;
+    objectInfo.ns++;
 
     if (bodyIsInCache)
     {
@@ -292,7 +292,7 @@ void getMeshShape(const hknpShape& s, FlexTriangleMesh* mesh, const hkTransformf
     {
         Add(geometries);
         Add(flags);
-        objectInfo.numGeometries++;
+        objectInfo.ng++;
 
         FlexCollisionGeometry g;
         g.triangleMesh.mesh = mesh;

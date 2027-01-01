@@ -21,11 +21,11 @@ struct hknpWorld
 
 struct hknpBodyQueue
 {
-    int* m0;
-    int m8;
-    int mc;
+    int* m_data;
+    int m_capacity;
+    int m_head;
     uint8_t pad10[4];
-    int m14;
+    int m_elementsInUse;
 };
 
 struct hknpBallBody
@@ -52,17 +52,17 @@ struct hknpBallGun
 void hknpBallGun::reset(hknpWorld* world)
 {
     hknpBodyQueue* queue = m_addedBodyIds;
-    if (queue->m14 == 0)
+    if (queue->m_elementsInUse == 0)
         return;
 
     int bodyId;
     do
     {
-        bodyId = queue->m0[queue->mc];
-        ++queue->mc;
-        if (queue->mc == queue->m8)
-            queue->mc = 0;
-        --queue->m14;
+        bodyId = queue->m_data[queue->m_head];
+        ++queue->m_head;
+        if (queue->m_head == queue->m_capacity)
+            queue->m_head = 0;
+        --queue->m_elementsInUse;
 
         int lastBody = m_listeners_m_size - 1;
         int64_t bodyIndex = lastBody;
@@ -78,7 +78,7 @@ void hknpBallGun::reset(hknpWorld* world)
 
         hknpWorld_removeBodies(world, &bodyId, 1, hknpActivationMode::ACTIVATE);
         queue = m_addedBodyIds;
-    } while (queue->m14 != 0);
+    } while (queue->m_elementsInUse != 0);
 }
 
 // @f4 0x141f8b3c0  Havok/common/base/memory/router/hkMemoryRouter.h:320
@@ -168,10 +168,10 @@ hknpFirstPersonGun::SweepSphereOut::SweepSphereOut() {
 
 // @f4 0x141f8b460  Havok/common/base/container/queue/hkqueue.inl:34
 namespace ns_hkQueue_hknpBodyId_dtor {
-struct Object
+struct hkQueue_hknpBodyId
 {
-    void* data;
-    uint32_t size;
+    void* m_data;
+    uint32_t m_capacity;
 };
 
 struct TlsHolder
@@ -189,13 +189,13 @@ struct Vtable
 
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
-void hkQueue_hknpBodyId_dtor(Object* array)
+void hkQueue_hknpBodyId_dtor(hkQueue_hknpBodyId* array)
 {
-    uint32_t count = array->size;
+    uint32_t count = array->m_capacity;
     if (count == 0)
         return;
 
-    void* data = array->data;
+    void* data = array->m_data;
     TlsHolder* holder = (TlsHolder*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* target = holder->unk58;
     Vtable* vt = *(Vtable**)target;
@@ -368,38 +368,38 @@ void hknpFirstPersonGun_initGun() {
 
 // @f4 0x141f8b720  Havok/common/base/container/queue/hkqueue.inl:42
 namespace ns_hkQueue_hknpBodyId_isEmpty {
-struct Object;
-struct Object2;
+struct hkQueue_hknpBodyId;
+struct hkBool;
 
-struct Object
+struct hkQueue_hknpBodyId
 {
     uint8_t pad0[0x14];
-    int m14; // +0x14
+    int m_elementsInUse; // +0x14
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkQueue_hknpBodyId_isEmpty(Object* apArg1, Object2* apArg2)
+hkBool* hkQueue_hknpBodyId_isEmpty(hkQueue_hknpBodyId* apArg1, hkBool* apArg2)
 {
-    apArg2->m0 = (apArg1->m14 == 0);
+    apArg2->m_bool = (apArg1->m_elementsInUse == 0);
     return apArg2;
 }
 }   // namespace ns_hkQueue_hknpBodyId_isEmpty
 
 // @f4 0x141f8b730  Havok/common/base/container/queue/hkqueue.inl:84
 namespace ns_hkQueue_hknpBodyId_releaseMemory {
-struct Object;
+struct hkQueue_hknpBodyId;
 struct Object2;
 struct hkMemoryAllocator;
 
-struct Object
+struct hkQueue_hknpBodyId
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* m_data; // +0x0
+    int m_capacity; // +0x8
 };
 
 struct Object2
@@ -418,13 +418,13 @@ struct hkMemoryAllocator
 extern int hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void hkQueue_hknpBodyId_releaseMemory(Object* apArg1)
+void hkQueue_hknpBodyId_releaseMemory(hkQueue_hknpBodyId* apArg1)
 {
-    int value3 = apArg1->m8;
-    if (apArg1->m8 != 0)
+    int value3 = apArg1->m_capacity;
+    if (apArg1->m_capacity != 0)
     {
-        int value = apArg1->m8;
-        void* value2 = apArg1->m0;
+        int value = apArg1->m_capacity;
+        void* value2 = apArg1->m_data;
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(value2, value * 4);
         value3 = value;
     }

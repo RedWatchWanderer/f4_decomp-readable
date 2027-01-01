@@ -73,12 +73,12 @@ template <typename Key, typename Value, typename Ops = void, typename Alloc = vo
 class hkMap
 {
 public:
-    void* m_table;
+    void* m_elem;
     int m_numElems;
     int m_hashMod;
 
     inline hkMap() throw()
-        : m_table(0), m_numElems(0), m_hashMod(-1)
+        : m_elem(0), m_numElems(0), m_hashMod(-1)
     {
     }
 };
@@ -120,13 +120,13 @@ public:
     uint8_t pad08[0x10];
 };
 
-struct hkMap_hknpPairCollisionFilter_Key_unsigned_int_h_335d
+struct hkMap
 {
-    hkMap_hknpPairCollisionFilter_Key_unsigned_int_h_335d() : unk00(0), unk08(0), unk0C((uint32_t)0xffffffff) {}
+    hkMap() : m_elem(0), m_numElems(0), m_hashMod((uint32_t)0xffffffff) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_elem;   // 00
+    uint32_t m_numElems;   // 08
+    uint32_t m_hashMod;   // 0C
 };
 
 class hknpPairCollisionFilter : public hknpCollisionFilter
@@ -134,7 +134,7 @@ class hknpPairCollisionFilter : public hknpCollisionFilter
 public:
     hknpPairCollisionFilter(hkFinishLoadedObjectFlag);
 
-    hkMap_hknpPairCollisionFilter_Key_unsigned_int_h_335d m_disabledPairs;   // 18 hkMap<hknpPairCollisionFilter::Key,unsigned int,hknpPairCollisionFilter::MapOperations,hkContainerHeapAllocator>
+    hkMap m_disabledPairs;   // 18 hkMap<hknpPairCollisionFilter::Key,unsigned int,hknpPairCollisionFilter::MapOperations,hkContainerHeapAllocator>
     uint8_t m_childFilter[0x8];   // 28 hkRefPtr<hknpCollisionFilter const >
 };
 
@@ -224,18 +224,18 @@ public:
         {
             if (bodyA.m_value < bodyB.m_value)
             {
-                m_bodyA = bodyA;
-                m_bodyB = bodyB;
+                m_bodyIdA = bodyA;
+                m_bodyIdB = bodyB;
             }
             else
             {
-                m_bodyA = bodyB;
-                m_bodyB = bodyA;
+                m_bodyIdA = bodyB;
+                m_bodyIdB = bodyA;
             }
         }
 
-        hknpBodyId m_bodyA;             // +0x00
-        hknpBodyId m_bodyB;             // +0x04
+        hknpBodyId m_bodyIdA;             // +0x00
+        hknpBodyId m_bodyIdB;             // +0x04
     };
 
     struct MapOperations
@@ -309,12 +309,12 @@ struct hknpBodyId : hkHandle<hkUint32, 0x7fffffff, hknpBodyIdBaseDiscriminant>
 struct hknpBodyIdPair
 {
     hknpBodyIdPair(const hknpBodyId& bodyIdA, const hknpBodyId& bodyIdB) :
-        m_bodyIdA(bodyIdA), m_bodyIdB(bodyIdB)
+        m_bodyA(bodyIdA), m_bodyB(bodyIdB)
     {
     }
 
-    hknpBodyId m_bodyIdA;
-    hknpBodyId m_bodyIdB;
+    hknpBodyId m_bodyA;
+    hknpBodyId m_bodyB;
 };
 
 // src: reasoned names for the body transform and allocation flags
@@ -586,7 +586,7 @@ bool hknpPairCollisionFilter::isCollisionEnabled(hknpCollisionQueryType::Enum qu
 
 // @f4 0x1418ebf30  Havok/physics/physics/collide/filter/pair/hknpPairCollisionFilter.cpp:148
 namespace ns_hknpPairCollisionFilter_isCollisionEnabled_hknpCollisionQueryType_hknpBodyId {
-struct hknpBodyId { uint32_t m_serialAndIndex; };
+struct hknpBodyId { uint32_t m_value; };
 struct hknpCollisionQueryType { enum Enum { QUERY_DEFAULT }; };
 
 class hknpCollisionFilter
@@ -621,8 +621,8 @@ bool hknpPairCollisionFilter::isCollisionEnabled(hknpCollisionQueryType::Enum qu
     if (m_childFilter && !m_childFilter->isCollisionEnabled(queryType, bodyIdA, bodyIdB))
         return false;
     Key key;
-    if (bodyIdA.m_serialAndIndex < bodyIdB.m_serialAndIndex) { key.m_a = bodyIdA.m_serialAndIndex; key.m_b = bodyIdB.m_serialAndIndex; }
-    else { key.m_a = bodyIdB.m_serialAndIndex; key.m_b = bodyIdA.m_serialAndIndex; }
+    if (bodyIdA.m_value < bodyIdB.m_value) { key.m_a = bodyIdA.m_value; key.m_b = bodyIdB.m_value; }
+    else { key.m_a = bodyIdB.m_value; key.m_b = bodyIdA.m_value; }
     return !m_disabledPairs.isValid(m_disabledPairs.findKey(key));
 }
 }   // namespace ns_hknpPairCollisionFilter_isCollisionEnabled_hknpCollisionQueryType_hknpBodyId
@@ -700,12 +700,12 @@ struct hknpCollisionFilter
 struct hknpPairCollisionFilter
 {
     uint8_t unknown000[0x28];
-    const hknpCollisionFilter* childFilter;
+    const hknpCollisionFilter* m_childFilter;
 };
 
 bool hknpPairCollisionFilter_isCollisionEnabled_bool(const hknpPairCollisionFilter* object, hknpCollisionQueryType::Enum queryType, bool targetShapeIsB, const hknpCollisionFilter::FilterInput& shapeInputA, const hknpCollisionFilter::FilterInput& shapeInputB)
 {
-    const hknpCollisionFilter* child = object->childFilter;
+    const hknpCollisionFilter* child = object->m_childFilter;
     if (child != NULL)
     {
         if (!child->isCollisionEnabled(queryType, targetShapeIsB, shapeInputA, shapeInputB))
@@ -721,18 +721,18 @@ extern char hkContainerHeapAllocator_s_alloc;
 
 void hkMapBase_reserve_hknpPairCollisionFilter(void* self, const char* name, uint32_t length);
 
-struct State
+struct hkMap
 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
+    void* m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
-State* hkMap_ctor_hknpPairCollisionFilter(State* self, uint32_t nelem)
+hkMap* hkMap_ctor_hknpPairCollisionFilter(hkMap* self, uint32_t nelem)
 {
-    self->unk0C = 0xffffffff;
-    self->unk00 = 0;
-    self->unk08 = 0;
+    self->m_hashMod = 0xffffffff;
+    self->m_elem = 0;
+    self->m_numElems = 0;
 
     if (nelem != 0)
         hkMapBase_reserve_hknpPairCollisionFilter(self, &hkContainerHeapAllocator_s_alloc, nelem);
@@ -862,19 +862,19 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hknpPairCollisionFilter_isCollisionEnabled_hknpBodyId {
 struct hknpBodyId
 {
-    uint32_t value;
+    uint32_t m_value;
 };
 
-struct hknpPairCollisionFilterKey
+struct hknpPairCollisionFilter_Key
 {
-    uint32_t bodyIdA;
-    uint32_t bodyIdB;
+    uint32_t m_bodyIdA;
+    uint32_t m_bodyIdB;
 };
 
 struct hknpPairCollisionFilterMap
 {
     uint8_t pad00[0x0c];
-    int32_t count;
+    int32_t m_hashMod;
 };
 
 struct hknpCollisionFilter
@@ -899,70 +899,70 @@ private:
 // src: PC_PDB_2019 0x1418ec2c0
 bool hknpPairCollisionFilter::_isCollisionEnabled(hknpBodyId bodyIdA, hknpBodyId bodyIdB) const
 {
-    hknpPairCollisionFilterKey key;
-    if (bodyIdA.value < bodyIdB.value) {
-        key.bodyIdA = bodyIdA.value;
-        key.bodyIdB = bodyIdB.value;
+    hknpPairCollisionFilter_Key key;
+    if (bodyIdA.m_value < bodyIdB.m_value) {
+        key.m_bodyIdA = bodyIdA.m_value;
+        key.m_bodyIdB = bodyIdB.m_value;
     }
     else {
-        key.bodyIdA = bodyIdB.value;
-        key.bodyIdB = bodyIdA.value;
+        key.m_bodyIdA = bodyIdB.m_value;
+        key.m_bodyIdB = bodyIdA.m_value;
     }
     const hknpPairCollisionFilterMap* map = &m_disabledPairs;
-    return (int32_t)hkMapBase_findKey_hknpPairCollisionFilter(map, *(uint64_t*)&key) > map->count;
+    return (int32_t)hkMapBase_findKey_hknpPairCollisionFilter(map, *(uint64_t*)&key) > map->m_hashMod;
 }
 }   // namespace ns_hknpPairCollisionFilter_isCollisionEnabled_hknpBodyId
 
 // @f4 0x1418ec320  Havok/common/base/container/pointermap/hkMap.cxx:56
 namespace ns_hkMapBase_clear_hknpPairCollisionFilter {
-struct Object
+struct hkMapBase
 {
-    void* data;
-    uint32_t flags;
-    uint32_t count;
+    void* m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
-void hkMapBase_clear_hknpPairCollisionFilter(Object* array)
+void hkMapBase_clear_hknpPairCollisionFilter(hkMapBase* array)
 {
-    int32_t count = (int32_t)array->count + 1;
+    int32_t count = (int32_t)array->m_hashMod + 1;
     int64_t remaining = count;
     if (count > 0)
     {
         int32_t offset = 0;
         do
         {
-            uint8_t* base = (uint8_t*)array->data;
+            uint8_t* base = (uint8_t*)array->m_elem;
             offset += 0xc;
             *(int32_t*)(base + offset - 0xc) = 0x7fffffff;
             *(int32_t*)(base + offset - 8) = 0x7fffffff;
             --remaining;
         } while (remaining != 0);
     }
-    array->flags &= 0x80000000;
+    array->m_numElems &= 0x80000000;
 }
 }   // namespace ns_hkMapBase_clear_hknpPairCollisionFilter
 
 // @f4 0x1418ec360  Havok/common/base/container/pointermap/hkMap.cxx:67
 namespace ns_hkMapBase_clearAndDeallocate_hknpPairCollisionFilter {
 
-struct Buffer {
-    void* data;
-    uint32_t flags;
-    uint32_t count;
+struct hkMapBase {
+    void* m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
-void hkMapBase_clear_hknpPairCollisionFilter(Buffer* buffer, hkMemoryAllocator* allocator);
+void hkMapBase_clear_hknpPairCollisionFilter(hkMapBase* buffer, hkMemoryAllocator* allocator);
 
-void hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(Buffer* buffer, hkMemoryAllocator* alloc)
+void hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(hkMapBase* buffer, hkMemoryAllocator* alloc)
 {
     hkMapBase_clear_hknpPairCollisionFilter(buffer, alloc);
-    if ((buffer->flags & 0x80000000u) == 0) {
-        uint32_t count = buffer->count;
-        alloc->blockFree(buffer->data, (count + 1) * 12);
+    if ((buffer->m_numElems & 0x80000000u) == 0) {
+        uint32_t count = buffer->m_hashMod;
+        alloc->blockFree(buffer->m_elem, (count + 1) * 12);
     }
-    buffer->count = 0xffffffff;
-    buffer->data = 0;
-    buffer->flags = 0;
+    buffer->m_hashMod = 0xffffffff;
+    buffer->m_elem = 0;
+    buffer->m_numElems = 0;
 }
 }   // namespace ns_hkMapBase_clearAndDeallocate_hknpPairCollisionFilter
 
@@ -1048,25 +1048,25 @@ template hkResult hkMapBase<hknpPairCollisionFilter::Key, unsigned int, hknpPair
 
 // @f4 0x1418ec720  Havok/common/base/container/pointermap/hkMap.h:125
 namespace ns_hkMapBase_hasKey_hknpPairCollisionFilter {
-struct Object;
-struct Object2;
+struct hkMapBase;
+struct hkBool;
 
-struct Object
+struct hkMapBase
 {
     uint8_t pad0[0xc];
-    int mc; // +0xc
+    int m_hashMod; // +0xc
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 int hkMapBase_findKey_hknpPairCollisionFilter(void*, void*, void*);
 
-void* hkMapBase_hasKey_hknpPairCollisionFilter(Object* apArg1, Object2* apArg2, void* key)
+void* hkMapBase_hasKey_hknpPairCollisionFilter(hkMapBase* apArg1, hkBool* apArg2, void* key)
 {
-    apArg2->m0 = (hkMapBase_findKey_hknpPairCollisionFilter(apArg1, key, key) <= apArg1->mc);
+    apArg2->m_bool = (hkMapBase_findKey_hknpPairCollisionFilter(apArg1, key, key) <= apArg1->m_hashMod);
     return apArg2;
 }
 }   // namespace ns_hkMapBase_hasKey_hknpPairCollisionFilter
@@ -1216,18 +1216,18 @@ namespace ns_hkMapBase_remove_hknpPairCollisionFilter {
 extern "C" void* hkMapBase_findKey_hknpPairCollisionFilter(void* self, void* key);
 extern "C" void hkMapBase_remove_hknpPairCollisionFilter_Key_uint_MapOperations_Dummy(void* self, void* item);
 
-struct Map
+struct hkMapBase
 {
     char m_pad[0xc];
-    unsigned int m_count;
+    unsigned int m_hashMod;
 };
 
 // src: PC_PDB_2019 0x1418ec9a0
 // hkMapBase<Key,unsigned int,MapOperations>::remove: look up a key, erase it, report success
-int* hkMapBase_remove_hknpPairCollisionFilter(Map* self, int* result, void* key)
+int* hkMapBase_remove_hknpPairCollisionFilter(hkMapBase* self, int* result, void* key)
 {
     void* found = hkMapBase_findKey_hknpPairCollisionFilter(self, key);
-    if ((int)(unsigned __int64)found <= (int)self->m_count)
+    if ((int)(unsigned __int64)found <= (int)self->m_hashMod)
     {
         hkMapBase_remove_hknpPairCollisionFilter_Key_uint_MapOperations_Dummy(self, found);
         *result = 0;

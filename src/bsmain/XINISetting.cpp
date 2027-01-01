@@ -24,7 +24,7 @@ bool INISettingCollection::INISettingCollection_Open()
 // Stand-in for INISettingCollection.
 struct SettingCollection {
     char pad000[0x110];
-    void* handle;  // 110
+    void* pHandle;  // 110
 
     bool INISettingCollection_Close();
 };
@@ -32,7 +32,7 @@ struct SettingCollection {
 // src: RTTI - INISettingCollection, virtual function slot 6: close (forget the file handle); always succeeds.
 bool SettingCollection::INISettingCollection_Close()
 {
-    handle = NULL;
+    pHandle = NULL;
     return true;
 }
 

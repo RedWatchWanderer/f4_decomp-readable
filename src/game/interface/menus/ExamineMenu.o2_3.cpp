@@ -55,10 +55,10 @@ public:
     public:
         virtual ~Stack();
 
-        const Stack* QNext() const { return pNextStack; }
+        const Stack* QNext() const { return spNextStack; }
         unsigned int QCount() const { return uiCount; }
 
-        Stack* pNextStack;
+        Stack* spNextStack;
         BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtra;
         unsigned int uiCount;
         unsigned short usFlags;
@@ -68,13 +68,13 @@ public:
     BSContainer::ForEachResult ForEachStack(const TFunctor& arFunctor) const
     {
         BSContainer::ForEachResult result = BSContainer::Continue;
-        for (const Stack* pStack = pStackData; result == BSContainer::Continue && pStack; pStack = pStack->QNext())
+        for (const Stack* pStack = spStackData; result == BSContainer::Continue && pStack; pStack = pStack->QNext())
             result = arFunctor(*pStack);
         return result;
     }
 
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 };
 
 // Closure of the nested inventory-item lambda in ExamineMenu::CreateAutoBuildArray.

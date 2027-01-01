@@ -72,10 +72,10 @@ public:
     virtual void SetDefaultMaterialNeedsUpdateFlag();
     virtual void SetAppCulled(bool abAppCulled);   // slot 45 (+0x168), NiAVObject::SetAppCulled 0x141ba3d30
 
-    bool GetAppCulled() const { return (uiFlags & 1) != 0; }   // src: reasoned (flag bit 0, the one SetAppCulled sets)
+    bool GetAppCulled() const { return (m_uFlags & 1) != 0; }   // src: reasoned (flag bit 0, the one SetAppCulled sets)
 
     void* unk008[32];        // 0x008-0x107, not read here
-    unsigned __int64 uiFlags;   // 0x108
+    unsigned __int64 m_uFlags;   // 0x108
 };
 
 
@@ -100,9 +100,9 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 class EquippedItem   // src: PDB 1.10.155
 {
 public:
-    BGSObjectInstanceT<TESObjectWEAP> item;   // 0x00
+    BGSObjectInstanceT<TESObjectWEAP> Item;   // 0x00
     BGSEquipSlot* pEquipSlot;                         // 0x10
-    BGSEquipIndex equipIndex;                 // 0x18
+    BGSEquipIndex EquipIndex;                 // 0x18
     EquippedItemData* spData;                             // 0x20
 };
 
@@ -120,10 +120,10 @@ public:
 // src: PC_PDB_2019 (<lambda_98c64b435ef062dc6877ba5f1b28b06c>, AIProcess_MiddleHigh.cpp: shows or hides the weapon bone in each root)
 struct lambda_98c64b435ef062dc6877ba5f1b28b06c
 {
-    BSScrapArray<NiAVObject*>& rRoots;   // 0x00
-    Actor& rActor;                       // 0x08
-    const bool& rbHide;                  // 0x10
-    bool& rbChanged;                     // 0x18
+    BSScrapArray<NiAVObject*>& actor3DA;   // 0x00
+    Actor& arActor;                       // 0x08
+    const bool& abCullStateToSet;                  // 0x10
+    bool& breturnVal;                     // 0x18
 
     BSContainer::ForEachResult operator()(const EquippedItem& arEquippedWeapon) const;
 };
@@ -131,16 +131,16 @@ struct lambda_98c64b435ef062dc6877ba5f1b28b06c
 // src: PC_PDB_2019 0x140e87890
 BSContainer::ForEachResult lambda_98c64b435ef062dc6877ba5f1b28b06c::operator()(const EquippedItem& arEquippedWeapon) const
 {
-    for (NiAVObject* pRoot : rRoots)
+    for (NiAVObject* pRoot : actor3DA)
     {
         if (pRoot)
         {
-            const TESRace* pRace = rActor.pRace;   // Q14: the race read into a local (an inline Actor::GetRace() gives the same bytes; reading rActor.pRace in the call puts it in rcx, 2 rows)
-            NiAVObject* pweaponBone = BSUtilities::GetObjectByName(pRoot, ActorUtils::GetWeaponBoneName(*pRace, arEquippedWeapon.equipIndex), true, true);
-            if (pweaponBone && pweaponBone->GetAppCulled() != rbHide)
+            const TESRace* pRace = arActor.pRace;   // Q14: the race read into a local (an inline Actor::GetRace() gives the same bytes; reading rActor.pRace in the call puts it in rcx, 2 rows)
+            NiAVObject* pweaponBone = BSUtilities::GetObjectByName(pRoot, ActorUtils::GetWeaponBoneName(*pRace, arEquippedWeapon.EquipIndex), true, true);
+            if (pweaponBone && pweaponBone->GetAppCulled() != abCullStateToSet)
             {
-                pweaponBone->SetAppCulled(rbHide);
-                rbChanged = true;
+                pweaponBone->SetAppCulled(abCullStateToSet);
+                breturnVal = true;
             }
         }
     }

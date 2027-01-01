@@ -20,7 +20,7 @@
 
 // @f4 0x141943cb0  Havok/common/serialize/util/xml/hkXmlParser.cpp:15
 struct Slot {
-    uint64_t key;
+    uint64_t name;
     uint64_t value;
 };
 
@@ -28,19 +28,19 @@ struct SlotArray {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    Slot* items;
-    int32_t unk28;
-    uint32_t unk2c;
+    uint64_t name;
+    Slot* attributes_m_data;
+    int32_t attributes_m_size;
+    uint32_t attributes_m_capacityAndFlags;
 };
 
 int hkString_strCmp(uint64_t key, void* context);
 
 void* hkXmlParser_StartElement_getAttribute(SlotArray* array, void* context, void* defaultValue)
 {
-    for (int index = 0; index < array->unk28; ++index)
+    for (int index = 0; index < array->attributes_m_size; ++index)
     {
-        uint64_t key = array->items[index].key & ~(uint64_t)1;
+        uint64_t key = array->attributes_m_data[index].name & ~(uint64_t)1;
         int result;
         if (key != 0)
         {
@@ -53,7 +53,7 @@ void* hkXmlParser_StartElement_getAttribute(SlotArray* array, void* context, voi
             result = context ? -1 : 0;
         }
         if (result == 0)
-            return (void*)(array->items[index].value & ~(uint64_t)1);
+            return (void*)(array->attributes_m_data[index].value & ~(uint64_t)1);
     }
     return defaultValue;
 }
@@ -442,26 +442,26 @@ void hkArrayUtil_destruct_hkXmlParser_Attribute(Attribute* t, int n)
 // @f4 0x141945330
 namespace ns_hkXmlParser_Attribute_ctor {
 struct Attribute;
-struct Object2;
+struct hkXmlParser_Attribute;
 
 struct Attribute
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* value; // +0x8
 };
 
-struct Object2
+struct hkXmlParser_Attribute
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* value; // +0x8
 };
 
 void hkStringPtr_ctor_2(void*, void*);
 
-void* hkXmlParser_Attribute_ctor(Object2* apArg1, Attribute* apArg2)
+void* hkXmlParser_Attribute_ctor(hkXmlParser_Attribute* apArg1, Attribute* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
-    hkStringPtr_ctor_2(&apArg1->m8, &apArg2->m8);
+    hkStringPtr_ctor_2(&apArg1->value, &apArg2->value);
     return apArg1;
 }
 }   // namespace ns_hkXmlParser_Attribute_ctor
@@ -473,7 +473,7 @@ struct Attribute;
 struct Attribute
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* value; // +0x8
 };
 
 void hkStringPtr_ctor(void*);
@@ -481,7 +481,7 @@ void hkStringPtr_ctor(void*);
 void* hkXmlParser_Attribute_ctor_2(Attribute* apArg1)
 {
     hkStringPtr_ctor(apArg1);
-    hkStringPtr_ctor(&apArg1->m8);
+    hkStringPtr_ctor(&apArg1->value);
     return apArg1;
 }
 }   // namespace ns_hkXmlParser_Attribute_ctor_2
@@ -677,14 +677,14 @@ struct Attribute;
 struct Attribute
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* value; // +0x8
 };
 
 void hkStringPtr_dtor(void*);
 
 void hkXmlParser_Attribute_dtor(Attribute* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m8);
+    hkStringPtr_dtor(&apArg1->value);
     hkStringPtr_dtor(apArg1);
 }
 }   // namespace ns_hkXmlParser_Attribute_dtor
@@ -697,7 +697,7 @@ struct Characters
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    unsigned char m18; // +0x18
+    void* text; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -705,7 +705,7 @@ void hkStringPtr_dtor(void*);
 
 void* hkXmlParser_Characters_dtor(Characters* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m18);
+    hkStringPtr_dtor(&apArg1->text);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -719,7 +719,7 @@ struct EndElement
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    unsigned char m18; // +0x18
+    void* name; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -727,7 +727,7 @@ void hkStringPtr_dtor(void*);
 
 void* hkXmlParser_EndElement_dtor(EndElement* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m18);
+    hkStringPtr_dtor(&apArg1->name);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -1172,7 +1172,7 @@ struct hkXmlParserEndElement
     uint8_t pad8[0x2];
     unsigned short m_memSize; // +0xa, upper half of m_memSizeAndRefCount
     uint8_t padc[0xc];
-    unsigned char m18; // +0x18
+    void* name; // +0x18
 };
 
 struct hkMemoryRouter
@@ -1190,7 +1190,7 @@ extern "C" __declspec(dllimport) hkMemoryRouter* __stdcall TlsGetValue(int);
 // src: PC_PDB_2019 0x141945c00 (hkXmlParser::EndElement vector deleting destructor)
 void* hkXmlParserEndElement_VectorDeletingDestructor(hkXmlParserEndElement* self, int flags)
 {
-    hkStringPtr_dtor(&self->m18, flags);
+    hkStringPtr_dtor(&self->name, flags);
     self->m0 = hkBaseObject_vftable;
     int value5 = flags;
     if ((flags & 1) != 0)
@@ -1210,14 +1210,14 @@ void* hkXmlParserEndElement_VectorDeletingDestructor(hkXmlParserEndElement* self
 
 // @f4 0x141945c70
 namespace ns_hkTree_Node_scalar_deleting_dtor {
-struct Object;
+struct hkTree_hkRefPtr_hkXmlParser_Node_Node;
 struct Object2;
 struct hkMemoryAllocator;
 
-struct Object
+struct hkTree_hkRefPtr_hkXmlParser_Node_Node
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_value; // +0x18
 };
 
 struct Object2
@@ -1230,7 +1230,7 @@ struct hkMemoryAllocator
 {
     virtual void vf0();
     virtual void blockAlloc();
-    virtual void blockFree(Object*, int);
+    virtual void blockFree(hkTree_hkRefPtr_hkXmlParser_Node_Node*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -1255,13 +1255,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-Object* hkTree_Node_scalar_deleting_dtor(Object* apArg1, int apArg2)
+hkTree_hkRefPtr_hkXmlParser_Node_Node* hkTree_Node_scalar_deleting_dtor(hkTree_hkRefPtr_hkXmlParser_Node_Node* apArg1, int apArg2)
 {
-    if (apArg1->m18 != 0)
+    if (apArg1->m_value != 0)
     {
-        HkRemoveReference(apArg1->m18);
+        HkRemoveReference(apArg1->m_value);
     }
-    apArg1->m18 = 0;
+    apArg1->m_value = 0;
     if ((apArg2 & 1) != 0)
     {
         TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->blockFree(apArg1, 0x20);
@@ -1442,28 +1442,28 @@ struct Attribute
     uint64_t value;
 };
 
-struct PairEntryArray
+struct hkArrayBase_hkXmlParser_Attribute
 {
-    Attribute* data;
-    int32_t size;
-    uint32_t capacityBits;
+    Attribute* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,PointerArray*,uint32_t);
 void hkStringPtr_ctor_2(void* dest, const void* src);
 
-void hkArrayBase_hkXmlParser_Attribute_pushBack(PairEntryArray* array, void* alloc, const Attribute* t)
+void hkArrayBase_hkXmlParser_Attribute_pushBack(hkArrayBase_hkXmlParser_Attribute* array, void* alloc, const Attribute* t)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (PointerArray*)array, 0x10);
 
-    Attribute* slot = array->data + array->size;
+    Attribute* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         hkStringPtr_ctor_2(&slot->name, &t->name);
         hkStringPtr_ctor_2(&slot->value, &t->value);
     }
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkXmlParser_Attribute_pushBack
 
@@ -1479,36 +1479,36 @@ namespace hkXmlParser
     };
 }
 
-struct TreeListNode
+struct hkTree_hkRefPtr_hkXmlParser_Node_Node
 {
-    TreeListNode* m_firstChild;    // +0x00
-    TreeListNode* m_nextSibling;   // +0x08
-    TreeListNode* m_parent;        // +0x10
+    hkTree_hkRefPtr_hkXmlParser_Node_Node* m_firstChild;    // +0x00
+    hkTree_hkRefPtr_hkXmlParser_Node_Node* m_nextSibling;   // +0x08
+    hkTree_hkRefPtr_hkXmlParser_Node_Node* m_parent;        // +0x10
     hkRefPtr<hkXmlParser::Node> m_value; // +0x18
 
-    TreeListNode(const hkRefPtr<hkXmlParser::Node>& value)
+    hkTree_hkRefPtr_hkXmlParser_Node_Node(const hkRefPtr<hkXmlParser::Node>& value)
         : m_firstChild(0), m_nextSibling(0), m_parent(0), m_value(value)
     {
     }
 };
 
-struct TreeHolder
+struct hkTree_hkRefPtr_hkXmlParser_Node
 {
-    TreeListNode* m_root;          // +0x00
+    hkTree_hkRefPtr_hkXmlParser_Node_Node* m_root;          // +0x00
 };
 
-extern "C" TreeListNode* hkTree_hkRefPtr_hkXmlParser_Node_appendChild(TreeHolder* self, TreeListNode* iter, const hkRefPtr<hkXmlParser::Node>& value)
+extern "C" hkTree_hkRefPtr_hkXmlParser_Node_Node* hkTree_hkRefPtr_hkXmlParser_Node_appendChild(hkTree_hkRefPtr_hkXmlParser_Node* self, hkTree_hkRefPtr_hkXmlParser_Node_Node* iter, const hkRefPtr<hkXmlParser::Node>& value)
 {
-    void* mem = hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(TreeListNode));
-    TreeListNode* n = ::new (mem) TreeListNode(value);
+    void* mem = hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(hkTree_hkRefPtr_hkXmlParser_Node_Node));
+    hkTree_hkRefPtr_hkXmlParser_Node_Node* n = ::new (mem) hkTree_hkRefPtr_hkXmlParser_Node_Node(value);
     n->m_parent = iter;
 
     if (iter)
     {
-        TreeListNode* child = iter->m_firstChild;
+        hkTree_hkRefPtr_hkXmlParser_Node_Node* child = iter->m_firstChild;
         if (child)
         {
-            TreeListNode* next = child->m_nextSibling;
+            hkTree_hkRefPtr_hkXmlParser_Node_Node* next = child->m_nextSibling;
             while (next)
             {
                 child = next;
@@ -1523,10 +1523,10 @@ extern "C" TreeListNode* hkTree_hkRefPtr_hkXmlParser_Node_appendChild(TreeHolder
     }
     else
     {
-        TreeListNode* child = self->m_root;
+        hkTree_hkRefPtr_hkXmlParser_Node_Node* child = self->m_root;
         if (child)
         {
-            TreeListNode* next = child->m_nextSibling;
+            hkTree_hkRefPtr_hkXmlParser_Node_Node* next = child->m_nextSibling;
             while (next)
             {
                 child = next;
@@ -1545,21 +1545,21 @@ extern "C" TreeListNode* hkTree_hkRefPtr_hkXmlParser_Node_appendChild(TreeHolder
 
 // @f4 0x141946180  Havok/common/base/container/tree/hktree.inl:23
 namespace ns_hkTree_hkRefPtr_hkXmlParser_Node_clear {
-struct Object;
+struct hkTree_hkRefPtr_hkXmlParser_Node;
 
-struct Object
+struct hkTree_hkRefPtr_hkXmlParser_Node
 {
-    void* m0; // +0x0
+    void* m_root; // +0x0
 };
 
-void hkTree_hkRefPtr_hkXmlParser_Node_remove(Object*, void*);
+void hkTree_hkRefPtr_hkXmlParser_Node_remove(hkTree_hkRefPtr_hkXmlParser_Node*, void*);
 
-void hkTree_hkRefPtr_hkXmlParser_Node_clear(Object* apArg1)
+void hkTree_hkRefPtr_hkXmlParser_Node_clear(hkTree_hkRefPtr_hkXmlParser_Node* apArg1)
 {
-    if (apArg1->m0 != 0)
+    if (apArg1->m_root != 0)
     {
-        hkTree_hkRefPtr_hkXmlParser_Node_remove(apArg1, apArg1->m0);
-        apArg1->m0 = 0;
+        hkTree_hkRefPtr_hkXmlParser_Node_remove(apArg1, apArg1->m_root);
+        apArg1->m_root = 0;
     }
 }
 }   // namespace ns_hkTree_hkRefPtr_hkXmlParser_Node_clear
@@ -1783,9 +1783,9 @@ void hkTree::remove(Node* iter)
 // @f4 0x141946520  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap {
 struct Attribute;
-struct hkArray_Attribute { Attribute* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct hkArray_hkXmlParser_Attribute { Attribute* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
 
-void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(hkArray_Attribute* self,hkArray_Attribute* a)
+void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(hkArray_hkXmlParser_Attribute* self,hkArray_hkXmlParser_Attribute* a)
 {
   uint32_t value1;
   Attribute* value2;
@@ -1807,11 +1807,11 @@ void hkArray_hkXmlParser_Attribute_hkContainerHeapAllocator_swap(hkArray_Attribu
 // src: PC_PDB_2019 0x141946550  hkXmlParser::Node* hkRefPtr<hkXmlParser::Node>::val() const
 struct hkRefPtr_hkXmlParser_Node_val
 {
-    void* ptr;                // 0x00
+    void* m_pntr;                // 0x00
     void* getPtr() const;
 };
 
 void* hkRefPtr_hkXmlParser_Node_val::getPtr() const
 {
-    return ptr;
+    return m_pntr;
 }

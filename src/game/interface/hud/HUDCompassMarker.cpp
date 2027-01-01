@@ -135,12 +135,12 @@ struct MemoryHeap
     virtual void Free(void*);
 };
 
-struct GFxValue
+struct Scaleform_GFx_Value
 {
-    void* m0;
-    uint32_t m8;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t padc;
-    void* m10;
+    void* mValue;
 };
 
 struct DisplayObjectInit
@@ -172,7 +172,7 @@ bool BSGFxDisplayObject_SetText(void*, void*);
 HUDCompassDirectionMarker* HUDCompassDirectionMarker_ctor(HUDCompassDirectionMarker* apThis, void* arParentObject, float afDirection, void* apLocalizationString)
 {
     DisplayObjectInit init;
-    GFxValue direction;
+    Scaleform_GFx_Value direction;
     void* pInit = BSGFxDisplayObject_DisplayObjectInit_ctor_char(&init, "DirectionMarkerWidget");
     BSGFxShaderFXTarget_ctor_BSGFxDisplayObject(apThis, arParentObject, pInit);
     apThis->m0 = HUDCompassMarkerBase_vftable_BSGFxDisplayObject;
@@ -190,10 +190,10 @@ HUDCompassDirectionMarker* HUDCompassDirectionMarker_ctor(HUDCompassDirectionMar
     apThis->m50 = HUDCompassDirectionMarker_vftable_BSTEventSink;
     void* result = BSGFxObject_GetMember((uint8_t*)apThis + 8, &direction, "Direction_tf");
     BSGFxDisplayObject_ctor_Scaleform_Value(&apThis->mb8, result);
-    uint32_t flags = direction.m8;
+    uint32_t flags = direction.Type;
     if (((uint8_t)(flags >> 6) & 1) != 0)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(direction.m0, &direction, direction.m10);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(direction.pObjectInterface, &direction, direction.mValue);
     }
     apThis->fHeading = afDirection;
     BSGFxObject_SetMemberString(&apThis->mc0, "autoSize", "center");
@@ -370,13 +370,13 @@ class BSFixedString {
 public:
     BSFixedString& BSFixedStringCS_operator_assign(const BSFixedString& other);  // takes the other's entry
 
-    void* data;
+    void* pData;
 };
 
 // src: reasoned name. Points the string at the other's entry; returns whether it changed.
 bool UIUtils_IfDifferentThenUpdate_BSFixedStringCS(BSFixedString* arOld, const BSFixedString* arNew)
 {
-    if (arOld->data != arNew->data) {
+    if (arOld->pData != arNew->pData) {
         arOld->BSFixedStringCS_operator_assign(*arNew);
         return true;
     }
@@ -387,8 +387,8 @@ bool UIUtils_IfDifferentThenUpdate_BSFixedStringCS(BSFixedString* arOld, const B
 extern "C" void __fastcall Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(void* p, void* dst, uint64_t f10);
 
 struct Tail {
-    uint64_t f10;
-    uint64_t f18;
+    uint64_t mValue;
+    uint64_t DataAux;
 };
 
 struct Obj {
@@ -411,7 +411,7 @@ Obj::Obj(const Obj& src) {
     tail = src.tail;
     if (src.IsOwned()) {
         void* p = src.ptr;
-        uint64_t a3 = tail.f10;
+        uint64_t a3 = tail.mValue;
         ptr = p;
         Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(p, this, a3);
     }
@@ -429,15 +429,15 @@ struct BSGFxDisplayObject {
 
 struct HUDCompassDirectionMarker {
     uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
+    uint64_t pObjectInterface;  // 08
     uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t mValue;  // 18
+    uint64_t DataAux;  // 20
+    uint64_t pFunctionsA_pBuffer;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
+    uint64_t pParentDisplayObject;  // 40
+    uint64_t InitialState;  // 48
     uint64_t unk50;  // 50
     uint64_t unk58;  // 58
     uint64_t unk60;  // 60
@@ -446,7 +446,7 @@ struct HUDCompassDirectionMarker {
     uint64_t unk78;  // 78
     uint64_t unk80;  // 80
     uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
+    uint64_t ShaderFXObjectsA_pBuffer;  // 90
     uint64_t unk98;  // 98
     uint64_t unkA0;  // A0
     uint64_t unkA8;  // A8
@@ -473,8 +473,8 @@ struct HUDCompassMarker
     uint8_t baseState[0xf0];
     BSFixedStringCS MajorFrameLabel;
     BSFixedStringCS MinorFrameLabel;
-    BSGFxDisplayObject* primary;
-    BSGFxDisplayObject* secondary;
+    BSGFxDisplayObject* spLocationIcon_mc;
+    BSGFxDisplayObject* spMarkerShape_mc;
 
     void HUDCompassMarker_dtor();
 };
@@ -484,8 +484,8 @@ void BSGFxShaderFXTarget_dtor(HUDCompassMarker* resources);
 
 void HUDCompassMarker::HUDCompassMarker_dtor()
 {
-    delete secondary;
-    delete primary;
+    delete spMarkerShape_mc;
+    delete spLocationIcon_mc;
     BSFixedStringCS_dtor(&MinorFrameLabel);
     BSFixedStringCS_dtor(&MajorFrameLabel);
     BSGFxShaderFXTarget_dtor(this);
@@ -498,7 +498,7 @@ struct Base {
 };
 
 struct Ptr {
-    Base* p;
+    Base* _Myptr;
 
     // src: reasoned name
     Ptr* __fastcall MoveAssign(Ptr* rhs);
@@ -506,14 +506,14 @@ struct Ptr {
 
 Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
     if (this != rhs) {
-        Base* np = rhs->p;
-        rhs->p = 0;
-        Base* cur = p;
+        Base* np = rhs->_Myptr;
+        rhs->_Myptr = 0;
+        Base* cur = _Myptr;
         if (np != cur) {
             if (cur) {
                 delete cur;
             }
-            p = np;
+            _Myptr = np;
         }
     }
     return this;
@@ -769,13 +769,13 @@ bool HUDCompassDirectionMarker_CanStickToSides(const HUDCompassDirectionMarker*)
 // src: reasoned name. An object with a 32-bit kind at +0xdc.
 struct KindAtdc {
     char unk00[0xdc];
-    uint32_t kind;  // dc
+    uint32_t CompassMarkerData_eMarkerIconType;  // dc
 };
 
 // src: reasoned name (one instance of a test template). Whether the kind is between 1 and 2.
 bool HUDCompassMarker_CanStickToSides(const KindAtdc* object)
 {
-    return object->kind - 1 <= 1;
+    return object->CompassMarkerData_eMarkerIconType - 1 <= 1;
 }
 
 // @f4 0x140a22520  bscore/bsstring.h:607
@@ -785,18 +785,18 @@ struct Buffer
     int BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t auiDestOffset, const char* apSrcStart, size_t auiElemCount);
 
     uint8_t  unk00[0x20];
-    char*    data;     // 0x20
+    char*    pString;     // 0x20
     uint8_t  unk28[2];
-    uint16_t capacity; // 0x2a
+    uint16_t sMaxLen; // 0x2a
 };
 
 // Copies into the buffer at offset, clamped to the space left; memmove when the ranges overlap.
 int Buffer::BSStringT_char_32_FixedLengthMemoryManagementPol_CopyFrom(size_t auiDestOffset, const char* apSrcStart, size_t auiElemCount)
 {
-    size_t available = capacity - auiDestOffset;
+    size_t available = sMaxLen - auiDestOffset;
     size_t uidestElem = available < auiElemCount ? available : auiElemCount;
-    char* pdestStart = data + auiDestOffset;
-    if (apSrcStart + auiElemCount > pdestStart && data + uidestElem > apSrcStart)
+    char* pdestStart = pString + auiDestOffset;
+    if (apSrcStart + auiElemCount > pdestStart && pString + uidestElem > apSrcStart)
     {
         return memmove_s(pdestStart, uidestElem, apSrcStart, auiElemCount);
     }
@@ -814,27 +814,27 @@ void FixedLengthMemoryManagementPol_char_32_Deallocate(void* context, int64_t* a
 // src: reasoned name. An object with a 32-bit kind at +0x24.
 struct KindAt24 {
     char unk00[0x24];
-    uint32_t kind;  // 24
+    uint32_t eMarkerIconType;  // 24
 };
 
 // src: reasoned name (one instance of a test template). Whether the kind is between 1 and 3.
 bool HUDMarkerData_DisplaysMarkerDistance(const KindAt24* object)
 {
-    return object->kind - 1 <= 2;
+    return object->eMarkerIconType - 1 <= 2;
 }
 
 // @f4 0x140a22580  bscore/bsstring.h:910
 // src: reasoned name. The fields this function touches.
 struct Record {
     char unk0[0x20];
-    void* pointer;  // 20
+    void* pString;  // 20
     uint32_t count;  // 28
 };
 
 // src: reasoned name. Clears the pointer and the count.
 void BSStringT_char_32_FixedLengthMemoryManagementPol_Init(Record* record)
 {
-    record->pointer = 0;
+    record->pString = 0;
     record->count = 0;
 }
 
@@ -883,65 +883,65 @@ bool HUDMarkerData::HUDMarkerData_IsTargetTypeValid()
 // src: reasoned name. An object with a float field at +0x108.
 struct FieldHolder_f32_108 {
     char unk00[0x108];
-    float field;  // 108
+    float fHeading;  // 108
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 float HUDCompassDirectionMarker_QHeading(const FieldHolder_f32_108* holder)
 {
-    return holder->field;
+    return holder->fHeading;
 }
 
 // @f4 0x140a225d0  game/interface/hud/HUDCompassMarker.h:70
 // src: reasoned name. An object with a float field at +0xd0.
 struct FieldHolder_f32_d0 {
     char unk00[0xd0];
-    float field;  // d0
+    float CompassMarkerData_fHeading;  // d0
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 float HUDCompassMarker_QHeading(const FieldHolder_f32_d0* holder)
 {
-    return holder->field;
+    return holder->CompassMarkerData_fHeading;
 }
 
 // @f4 0x140a225e0  game/interface/hud/HUDMarkerData.h:110
 // src: reasoned name. An object with a uint8_t field at +0x35.
 struct FieldHolder_u8_35 {
     char unk00[0x35];
-    uint8_t field;  // 35
+    uint8_t bHostile;  // 35
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 uint8_t HUDMarkerData_QIsHostile(const FieldHolder_u8_35* holder)
 {
-    return holder->field;
+    return holder->bHostile;
 }
 
 // @f4 0x140a225f0  bscore/bsstring.h:516
 // src: reasoned name. An object with a uint16_t field at +0x2a.
 struct FieldHolder_u16_2a {
     char unk00[0x2a];
-    uint16_t field;  // 2a
+    uint16_t sMaxLen;  // 2a
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 uint16_t BSStringT_char_32_FixedLengthMemoryManagementPol_QMaxLength(const FieldHolder_u16_2a* holder)
 {
-    return holder->field;
+    return holder->sMaxLen;
 }
 
 // @f4 0x140a22600  game/interface/hud/HUDMarkerData.h:96
 // src: reasoned name. An object with a float field at +0x20.
 struct FieldHolder_f32_20 {
     char unk00[0x20];
-    float field;  // 20
+    float fMarkerDisplayDistance;  // 20
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
 float HUDMarkerData_QQuestMarkerDisplayDistance(const FieldHolder_f32_20* holder)
 {
-    return holder->field;
+    return holder->fMarkerDisplayDistance;
 }
 
 // @f4 0x140a22610  bscore/bsstring.h:698
@@ -949,13 +949,13 @@ float HUDMarkerData_QQuestMarkerDisplayDistance(const FieldHolder_f32_20* holder
 // src: reasoned name. An object with an optional name at +0x20.
 struct NamedAt20 {
     char unk00[0x20];
-    const char* name;  // 20
+    const char* pString;  // 20
 };
 
 // src: reasoned name. Returns the name, or the empty text when there is none.
 const char* BSStringT_char_32_FixedLengthMemoryManagementPol_QString(const NamedAt20* object)
 {
-    const char* name = object->name;
+    const char* name = object->pString;
     const char* result = "";
     if (name) {
         result = name;
@@ -1052,18 +1052,18 @@ bool BSString::Set(char const* apString, unsigned __int64 auiMaxLen)
 
 // @f4 0x140a227b0  bscore/bsstring.h:779
 namespace ns_BSStringT_char_32_FixedLengthMemoryManagementPol_VSPrintF {
-struct BSString {
-    uint8_t inlineBuf[0x20];
-    char* data;
-    uint16_t len;
-    uint16_t cap;
+struct BSStringT_char_32_FixedLengthMemoryManagementPol {
+    uint8_t pMemberString[0x20];
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     // Formats into a stack buffer, truncating oversized format strings, and assigns into inline or heap storage.
     // src: reasoned name
     int Format(char* fmt, va_list args);
 };
 
-int BSString::Format(char* apFormat, va_list aList) {
+int BSStringT_char_32_FixedLengthMemoryManagementPol::Format(char* apFormat, va_list aList) {
     char pstring[0x1000];
     if (strlen(apFormat) > 0x1000) {
         apFormat[0xfff] = '\0';
@@ -1071,10 +1071,10 @@ int BSString::Format(char* apFormat, va_list aList) {
     int r = vsprintf_s(pstring, 0x1000, apFormat, aList);
     size_t slen = strlen(pstring);
     size_t needed = slen + 1;
-    if (needed > cap) {
+    if (needed > sMaxLen) {
         size_t target = 0x20;
-        data = (char*)this;
-        cap = (uint16_t)target;
+        pString = (char*)this;
+        sMaxLen = (uint16_t)target;
         if (needed > target) {
             needed = target;
         }
@@ -1082,18 +1082,18 @@ int BSString::Format(char* apFormat, va_list aList) {
     if (needed <= slen) {
         slen = needed - 1;
     }
-    if (data) {
-        if (cap >= 1) {
-            size_t dstSize = (cap < slen) ? cap : slen;
-            if (pstring + slen > data && data + dstSize > pstring) {
-                memmove_s(data, dstSize, pstring, slen);
+    if (pString) {
+        if (sMaxLen >= 1) {
+            size_t dstSize = (sMaxLen < slen) ? sMaxLen : slen;
+            if (pstring + slen > pString && pString + dstSize > pstring) {
+                memmove_s(pString, dstSize, pstring, slen);
             } else {
-                memcpy_s(data, dstSize, pstring, slen);
+                memcpy_s(pString, dstSize, pstring, slen);
             }
-            data[slen] = '\0';
-            len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
+            pString[slen] = '\0';
+            sLen = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
         } else {
-            len = 0;
+            sLen = 0;
         }
     }
     return r;

@@ -270,7 +270,7 @@ public:
 };
 
 struct BGSProcedureCleanUpContext {
-  Actor *pActor;
+  Actor *rActor;
 };
 
 
@@ -290,11 +290,11 @@ protected:
 
 // src: PC_PDB_2019 0x1406d0960
 void BGSProcedureEscortExecState::CleanUp(BGSProcedureCleanUpContext &arContext) {
-  NiPointer<TESObjectREFR> spactor(arContext.pActor);
+  NiPointer<TESObjectREFR> spactor(arContext.rActor);
   if (bWaitingForEscortedActors)
     TESObjectREFR_Events::SendEscortWaitStop(spactor);
-  if (arContext.pActor->currentProcess)
-    arContext.pActor->currentProcess->SetUpdateEditorDeadActorModel(false);
+  if (arContext.rActor->currentProcess)
+    arContext.rActor->currentProcess->SetUpdateEditorDeadActorModel(false);
   for (const BSPointerHandle<Actor> &hActor : EscortedActorsA) {
     NiPointer<Actor> spescortedActor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spescortedActor);
@@ -302,7 +302,7 @@ void BGSProcedureEscortExecState::CleanUp(BGSProcedureCleanUpContext &arContext)
       AIProcess *pProcess = spescortedActor->currentProcess;
       if (pProcess) {
         TESPackage *pescortedActorPack = pProcess->GetPackageThatIsRunning();
-        if (pescortedActorPack && pescortedActorPack->GetIsCreated() && spescortedActor->IsFollowing(arContext.pActor))
+        if (pescortedActorPack && pescortedActorPack->GetIsCreated() && spescortedActor->IsFollowing(arContext.rActor))
           pProcess->ClearCurrentPackage(*spescortedActor);
       }
     }
@@ -354,7 +354,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray unk08;
+    ParameterArray Parameters;
     uint32_t uiFlags;
     uint64_t pFlagOverrides;
 };

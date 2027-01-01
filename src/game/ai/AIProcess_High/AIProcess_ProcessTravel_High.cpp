@@ -618,14 +618,14 @@ class NiNode : public NiAVObject
 class TESObjectWEAP
 {
 public:
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058;
-    uint64_t unk060, unk068, unk070, unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
-    uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118;
-    uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
-    uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;
-    uint64_t unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238;
-    uint64_t unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298;
-    uint64_t unk2a0, unk2a8, unk2b0, unk2b8, unk2c0;
+    uint64_t unk000, SourceFiles, unk010, unk018, unk020, unk028, unk030, ObjectTemplate_ItemA_pBuffer, unk040, unk048, unk050, PreviewTransform_pTransform;
+    uint64_t SoundTagComponent, unk068, strFullName, unk078, cModel, pTexturesA, pMaterialsA, pAddonsA, unk0a0, pSwapForm, unk0b0, unk0b8;
+    uint64_t TextureName, unk0c8, pFormEnchanting, unk0d8, unk0e0, pData, unk0f0, pEquipSlot, unk100, unk108, unk110, Icon_TextureName;
+    uint64_t unk120, pPickupSound, pPutdownSound, unk138, pBlockBashImpactDataSet, pAltBlockMaterialType, unk150, unk158, pKeywordsA, unk168, unk170, unk178;
+    uint64_t unk180, unk188, pInstanceNamingRules, unk198, unk1a0, WeaponData_pAttackSound, WeaponData_pAttackSound2D, WeaponData_pAttackLoop, WeaponData_pAttackFailSound, WeaponData_pIdleSound, WeaponData_pEquipSound, WeaponData_pUnEquipSound;
+    uint64_t WeaponData_pFastEquipSound, WeaponData_pBlockBashData, WeaponData_pImpactDataSet, WeaponData_pNPCAddAmmoList, WeaponData_pAmmo, WeaponData_pEquipSlot, WeaponData_pEffect, WeaponData_pKeywords, WeaponData_pAimModel, WeaponData_pZoomData, WeaponData_pRangedData, WeaponData_pEnchantments;
+    uint64_t WeaponData_pMaterialSwapA, WeaponData_pDamageTypesA, WeaponData_pActorValuesA, unk258, unk260, unk268, unk270, unk278, unk280, unk288, unk290, unk298;
+    uint64_t unk2a0, unk2a8, unk2b0, WeaponData_pSkill, WeaponData_pResistance;
     uint32_t unk2c8;
     uint16_t WeaponData_usRank;
     uint8_t WeaponData_cAccuracyBonus;
@@ -1179,26 +1179,26 @@ public:
     TESObjectREFR* GetLocationReference(Actor* apActor);
     float GetPackageRadiusActorToLocation(Actor* apActor, bool abSecondLoc);
 
-    int GetPackageType() const { return cPackageType; }
+    int GetPackageType() const { return PackData_cPackType; }
     PackageLocation* GetPackageLocation() const { return pPackLoc; }
-    PACKAGE_PROCEDURE_TYPE GetProcedureType() const { return eProcedureType; }
-    bool IsMustComplete() const { return ((uiPackageFlags >> 1) & 1) != 0; }
-    bool IsMaintainSpeed() const { return ((uiPackageFlags >> 2) & 1) != 0; }
+    PACKAGE_PROCEDURE_TYPE GetProcedureType() const { return ePROCEDURE_TYPE; }
+    bool IsMustComplete() const { return ((PackData_iPackFlags >> 1) & 1) != 0; }
+    bool IsMaintainSpeed() const { return ((PackData_iPackFlags >> 2) & 1) != 0; }
     const PackageSchedule* GetSchedule() const { return &Schedule; }
 
-    unsigned int uiPackageFlags;        // 0x20
-    char cPackageType;                  // 0x24
+    unsigned int PackData_iPackFlags;        // 0x20
+    char PackData_cPackType;                  // 0x24
     uint64_t unk28;
     uint64_t pPackData;
     PackageLocation* pPackLoc;          // 0x38
-    PackageTarget* pPackTarget;                  // 0x40
+    PackageTarget* pPackTarg;                  // 0x40
     uint64_t pIdleCollection;
     PackageSchedule Schedule;           // 0x50
     uint64_t unk60[12];
-    PACKAGE_PROCEDURE_TYPE eProcedureType;   // 0xc0
+    PACKAGE_PROCEDURE_TYPE ePROCEDURE_TYPE;   // 0xc0
 };
 static_assert(offsetof(TESPackage, pPackLoc) == 0x38, "package location");
-static_assert(offsetof(TESPackage, eProcedureType) == 0xc0, "package procedure type");
+static_assert(offsetof(TESPackage, ePROCEDURE_TYPE) == 0xc0, "package procedure type");
 
 class Procedure
 {
@@ -1263,34 +1263,34 @@ struct PathingAngles
 {
     void SetGoal(float afAngle, float afTolerance)
     {
-        fGoal = afAngle;
+        Goal_TargetPoint_x = afAngle;
         if (afTolerance != FLT_MIN)
-            fGoalTolerance = afTolerance;
+            Goal_fTargetAngleTolerance = afTolerance;
     }
 
-    float fStart;
+    float Start_Tangent;
     unsigned int unk04;
-    float fGoal;                        // 0x08
-    unsigned int unk0c;
-    unsigned int unk10;
-    float fGoalTolerance;               // 0x14
+    float Goal_TargetPoint_x;                        // 0x08
+    unsigned int Goal_TargetPoint_y;
+    unsigned int Goal_TargetPoint_z;
+    float Goal_fTargetAngleTolerance;               // 0x14
 };
 static_assert(sizeof(PathingAngles) == 0x18, "pathing angles");
 
 // What the search for a path may use
 struct PathfindingParameters
 {
-    void ClearFlag(unsigned short ausFlag) { usFlags &= ~ausFlag; }
-    void SetTraversalFlag(unsigned int auiFlag) { uiTraversalFlags |= auiFlag; }
-    void SetAvoidance(unsigned int auiAvoidance) { uiAvoidance = auiAvoidance; }
+    void ClearFlag(unsigned short ausFlag) { SearchParameters_uiFlags &= ~ausFlag; }
+    void SetTraversalFlag(unsigned int auiFlag) { ActorAttributes_uiData |= auiFlag; }
+    void SetAvoidance(unsigned int auiAvoidance) { SearchParameters_fTangentSmoothingFactor = auiAvoidance; }
 
-    unsigned int unk00;
-    unsigned int uiAvoidance;           // 0x04
-    unsigned short unk08;
-    unsigned short usFlags;             // 0x0a
+    unsigned int SearchParameters_fPreferredCostFactor;
+    unsigned int SearchParameters_fTangentSmoothingFactor;           // 0x04
+    unsigned short SearchParameters_uiRetryCount;
+    unsigned short SearchParameters_uiFlags;             // 0x0a
     unsigned int unk0c;
     uint64_t unk10[3];
-    unsigned int uiTraversalFlags;      // 0x28
+    unsigned int ActorAttributes_uiData;      // 0x28
     unsigned int unk2c;
 };
 static_assert(sizeof(PathfindingParameters) == 0x30, "pathfinding parameters");
@@ -1313,37 +1313,37 @@ public:
 
     void SetGoalAngleToFace(float afAngle, float afTolerance)
     {
-        GoalLocation.ClearClientData(CLIENT_DATA_ANGLE_RANGE);
-        GoalLocation.SetClientData(CLIENT_DATA_ANGLE);
+        Goal_Location.ClearClientData(CLIENT_DATA_ANGLE_RANGE);
+        Goal_Location.SetClientData(CLIENT_DATA_ANGLE);
         Angles.SetGoal(afAngle, afTolerance);
     }
-    void ClearGoalAngle() { GoalLocation.ClearClientData(CLIENT_DATA_ANGLE | CLIENT_DATA_ANGLE_RANGE); }
+    void ClearGoalAngle() { Goal_Location.ClearClientData(CLIENT_DATA_ANGLE | CLIENT_DATA_ANGLE_RANGE); }
     void SetStartAngle(float afAngle)
     {
-        Angles.fStart = afAngle;
-        StartLocation.ClearClientData(CLIENT_DATA_WALK);
-        StartLocation.SetClientData(CLIENT_DATA_RUN);
+        Angles.Start_Tangent = afAngle;
+        Start_Location.ClearClientData(CLIENT_DATA_WALK);
+        Start_Location.SetClientData(CLIENT_DATA_RUN);
     }
     void SetGoalExact()
     {
-        GoalLocation.ClearClientData(CLIENT_DATA_WALK);
-        GoalLocation.SetClientData(CLIENT_DATA_RUN);
+        Goal_Location.ClearClientData(CLIENT_DATA_WALK);
+        Goal_Location.SetClientData(CLIENT_DATA_RUN);
     }
     void SetGoalLoose()
     {
-        GoalLocation.ClearClientData(CLIENT_DATA_RUN);
-        GoalLocation.SetClientData(CLIENT_DATA_WALK);
+        Goal_Location.ClearClientData(CLIENT_DATA_RUN);
+        Goal_Location.SetClientData(CLIENT_DATA_WALK);
     }
     void ClearAllowPartialPath() { Parameters.ClearFlag(1); }
     void SetTraversalFlag(unsigned int auiFlag) { Parameters.SetTraversalFlag(auiFlag); }
     void SetAvoidance(unsigned int auiAvoidance) { Parameters.SetAvoidance(auiAvoidance); }
 
-    BSPathingLocation StartLocation;    // 0x10
+    BSPathingLocation Start_Location;    // 0x10
     PathingAngles Angles;               // 0x40
-    BSPathingLocation GoalLocation;     // 0x58
+    BSPathingLocation Goal_Location;     // 0x58
     uint64_t unk88[5];
     PathfindingParameters Parameters;   // 0xb0
-    uint64_t unke0[4];
+    uint64_t ActorAvoidanceParameters[4];
     BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> spMovementParameters;   // 0x100
     uint64_t unk108[7];
 };
@@ -1405,13 +1405,13 @@ struct BSPathingFaceTarget
     };
 
     BSPathingFaceTarget(FaceTargetType aeType, const NiPoint3& arPoint, float afAngle, float afToleranceLeft, float afToleranceRight)
-        : eType(aeType), Point(arPoint), fAngle(afAngle), fToleranceLeft(afToleranceLeft), fToleranceRight(afToleranceRight) {}
+        : eType(aeType), Point(arPoint), fAngle(afAngle), fAngleToleranceCCW(afToleranceLeft), fAngleToleranceCW(afToleranceRight) {}
 
     FaceTargetType eType;
     NiPoint3 Point;
     float fAngle;
-    float fToleranceLeft;
-    float fToleranceRight;
+    float fAngleToleranceCCW;
+    float fAngleToleranceCW;
 };
 
 class IMovementPlannerDirectControl
@@ -1503,9 +1503,9 @@ struct DisableNodeCollision
 struct MiddleHighProcessData
 {
     uint64_t unk00[26];
-    NiPoint3 MountPosition;             // 0xd0
-    NiPoint3 FurnitureEntryPoint;       // 0xdc
-    NiPoint3 LastFollowPosition;        // 0xe8
+    NiPoint3 ActorMountPosition;             // 0xd0
+    NiPoint3 FurniturePathPoint;       // 0xdc
+    NiPoint3 lastSeenPosition;        // 0xe8
     unsigned int hBleedoutAttacker_iBits;
     uint64_t unkf8[85];
     unsigned int fHeadHeightOffset;
@@ -1516,17 +1516,17 @@ struct MiddleHighProcessData
     float fPackageIdleTimer;            // 0x420
     unsigned int fEquippedWeight;
     uint64_t unk428[10];
-    int iFurnitureMarkerID;             // 0x478
+    int iCurrentFurnitureMarkerId;             // 0x478
     unsigned int iOccupiedFurnitureMarkerId;
     uint64_t unk480[2];
     unsigned int eUseItem;
-    short sAnimActionSuccess;           // 0x494
+    short iAnimActionSuccess;           // 0x494
     unsigned short usUpdate3DModel;
     unsigned int unk498;
-    bool bClothesChanged;               // 0x49c
+    bool bDoneClothesChange;               // 0x49c
 };
 static_assert(offsetof(MiddleHighProcessData, hCurrentFurniture) == 0x3a4, "current furniture");
-static_assert(offsetof(MiddleHighProcessData, bClothesChanged) == 0x49c, "clothes changed");
+static_assert(offsetof(MiddleHighProcessData, bDoneClothesChange) == 0x49c, "clothes changed");
 
 enum COMMAND_TYPE
 {
@@ -1693,7 +1693,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                 {
                     if ((spcurrentFurniture == pRef && eSitSleepState == SITTING) || eSitSleepState == SLEEPING)
                     {
-                        if (pPackage->IsMustComplete() && !pPackage->pPackTarget)
+                        if (pPackage->IsMustComplete() && !pPackage->pPackTarg)
                             pHigh->fPackageEvalTimer = 0.0f;
                         // Q14: each way out has its own return; writing them out separately is our choice of form
                         if (!abInterateindex)
@@ -1722,7 +1722,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
 
             if (pRef && pRef->IsFurniture() && !bNotPathing && !spcurrentFurniture)
             {
-                if (pMiddleHigh->iFurnitureMarkerID != -1)
+                if (pMiddleHigh->iCurrentFurnitureMarkerId != -1)
                     ClearFurniture(*apActor, SIT_SLEEP_COUNT);
             }
 
@@ -1741,7 +1741,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                             pMiddleHigh->hCurrentFurniture = GetReferenceHandle(pRef);
                             spcurrentFurniture = pMiddleHigh->hCurrentFurniture;
                         }
-                        if (pMiddleHigh->iFurnitureMarkerID == -1)
+                        if (pMiddleHigh->iCurrentFurnitureMarkerId == -1)
                         {
                             spcurrentFurniture = pMiddleHigh->hCurrentFurniture;
                             TESObjectCELL* pActorCell = apActor->GetParentCell();
@@ -1754,14 +1754,14 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                 }
                                 if (spcurrentFurniture && CalculateFurnitureEntryPointandAnimation(*apActor, false))
                                 {
-                                    if (pMiddleHigh->FurnitureEntryPoint != NiPoint3::ZERO)
+                                    if (pMiddleHigh->FurniturePathPoint != NiPoint3::ZERO)
                                     {
                                         if (apActor == TESObjectREFR_pPlayerRefr && !TESFurniture_ShouldPlayerPathTo(spcurrentFurniture))
                                         {
                                             GetPlayer()->StopMoving(1.0f);
                                             bAtLocation = true;
                                             bNotPathing = true;
-                                            GetPlayer()->SetPosition(pMiddleHigh->FurnitureEntryPoint, true);
+                                            GetPlayer()->SetPosition(pMiddleHigh->FurniturePathPoint, true);
                                             GetPlayer()->SetHeading(pMiddleHigh->fFurnitureAngle);
                                             BSVisit_TraverseScenegraphNPCollision_lambda_f0f7eb1d(GetPlayer()->Get3D(false), DisableNodeCollision());
                                         }
@@ -1769,7 +1769,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                         {
                                             const float fSpeed = fNormalizedSpeedForPlayerToPathToFurnitureS_uValue_str;
                                             PathingRequestPtr spRequest(new PathingRequest());
-                                            Actor_BuildRequest_TESObjectCELL(apActor, spRequest, pMiddleHigh->FurnitureEntryPoint, spcurrentFurniture->GetParentCell(),
+                                            Actor_BuildRequest_TESObjectCELL(apActor, spRequest, pMiddleHigh->FurniturePathPoint, spcurrentFurniture->GetParentCell(),
                                                 spcurrentFurniture->GetWorldSpace(), fAIMarkerDestinationRadius_uValue_str, 0, false);
                                             const float fAngleTolerance = DEG_TO_RAD_AIProcess_High * fFurnitureMarkerAngleTolerance_uValue_str;
                                             spRequest->SetGoalAngleToFace(pMiddleHigh->fFurnitureAngle, fAngleTolerance);
@@ -1778,7 +1778,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                             {
                                                 spRequest->SetTraversalFlag(0x100);
                                                 spRequest->SetAvoidance(0);
-                                                NiPoint3 vectorToFurniture = pMiddleHigh->FurnitureEntryPoint;
+                                                NiPoint3 vectorToFurniture = pMiddleHigh->FurniturePathPoint;
                                                 vectorToFurniture -= apActor->data.Location;
                                                 float fHeading;
                                                 if (vectorToFurniture.x == 0.0f && vectorToFurniture.y == 0.0f)
@@ -1825,7 +1825,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                                                         NiMatrix3 offsetMatrix;
                                                         offsetMatrix.MakeZRotation(pMiddleHigh->fFurnitureAngle);
                                                         __declspec(align(16)) NiPoint3A entryPoint;
-                                                        entryPoint = pMiddleHigh->FurnitureEntryPoint;
+                                                        entryPoint = pMiddleHigh->FurniturePathPoint;
                                                         __declspec(align(16)) NiPoint3A kOffset;
                                                         Rotate(offsetMatrix, NiPoint3(0.0f, 75.0f, 0.0f), kOffset);
                                                         __declspec(align(16)) NiPoint3A kPoint;
@@ -1888,14 +1888,14 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                             {
                                 bAtLocation = true;
                             }
-                            else if (pMiddleHigh->iFurnitureMarkerID != -1 && spcurrentFurniture->GetMarkerUsed(pMiddleHigh->iFurnitureMarkerID, true) &&
+                            else if (pMiddleHigh->iCurrentFurnitureMarkerId != -1 && spcurrentFurniture->GetMarkerUsed(pMiddleHigh->iCurrentFurnitureMarkerId, true) &&
                                 !apActor->IsPathingComplete())
                             {
                                 ClearFurniture(*apActor, SIT_SLEEP_COUNT);
                                 AddToProcedureIndexRunning(apActor, 1);
                                 bDone = true;
                             }
-                            else if (apActor->GetDistanceSqFromPoint(pMiddleHigh->FurnitureEntryPoint) <= fAIMarkerDestinationRadius_uValue_str * fAIMarkerDestinationRadius_uValue_str)
+                            else if (apActor->GetDistanceSqFromPoint(pMiddleHigh->FurniturePathPoint) <= fAIMarkerDestinationRadius_uValue_str * fAIMarkerDestinationRadius_uValue_str)
                             {
                                 bAtLocation = true;
                             }
@@ -1904,11 +1904,11 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     else if ((!Actor_GetCommandState(apActor) || (pHigh && pHigh->eCommandType == COMMAND_RIDE)) && pRefActor && pRefActor->IsMountable() &&
                         !pRefActor->IsDead(false))
                     {
-                        const NiPoint3 kToMount = pMiddleHigh->MountPosition - apActor->data.Location;
+                        const NiPoint3 kToMount = pMiddleHigh->ActorMountPosition - apActor->data.Location;
                         if (apActor != GetPlayer() && kToMount.XYLength() > fAIMarkerDestinationRadius_uValue_str && !apActor->DidPathingFail())
                         {
                             PathingRequestPtr spRequest(new PathingRequest());
-                            Actor_BuildRequest_TESObjectCELL(apActor, spRequest, pMiddleHigh->MountPosition, pRefActor->GetParentCell(), pRefActor->GetWorldSpace(),
+                            Actor_BuildRequest_TESObjectCELL(apActor, spRequest, pMiddleHigh->ActorMountPosition, pRefActor->GetParentCell(), pRefActor->GetWorldSpace(),
                                 fAIMarkerDestinationRadius_uValue_str, 0, false);
                             spRequest->SetGoalAngleToFace(pMiddleHigh->fFurnitureAngle, DEG_TO_RAD_AIProcess_High * fFurnitureMarkerAngleTolerance_uValue_str);
                             spRequest->ClearAllowPartialPath();
@@ -1919,7 +1919,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         else
                         {
                             apActor->StopMoving(1.0f);
-                            apActor->SetPosition(pMiddleHigh->MountPosition, true);
+                            apActor->SetPosition(pMiddleHigh->ActorMountPosition, true);
                             apActor->SetHeading(pMiddleHigh->fFurnitureAngle);
                             SetFurniture(*apActor, pRefActor->GetHandle());
                             bAtLocation = true;
@@ -1947,12 +1947,12 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                 }
             }
 
-            if (apActor == GetPlayer() && bNotPathing && !bAtLocation && pMiddleHigh->FurnitureEntryPoint != NiPoint3::ZERO)
+            if (apActor == GetPlayer() && bNotPathing && !bAtLocation && pMiddleHigh->FurniturePathPoint != NiPoint3::ZERO)
             {
                 GetPlayer()->StopMoving(1.0f);
                 bNotPathing = true;
                 bAtLocation = true;
-                GetPlayer()->SetPosition(pMiddleHigh->FurnitureEntryPoint, true);
+                GetPlayer()->SetPosition(pMiddleHigh->FurniturePathPoint, true);
                 GetPlayer()->SetHeading(pMiddleHigh->fFurnitureAngle);
                 GetPlayer()->SetAIControlledPackage(false);
                 if (Actor_QMovementControllerNPC(apActor).pPtr)
@@ -2002,18 +2002,18 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         {
                             if (eSitSleepState != SITTING && eSitSleepState != SLEEPING)
                             {
-                                if (pMiddleHigh->sAnimActionSuccess == 0)
+                                if (pMiddleHigh->iAnimActionSuccess == 0)
                                 {
                                     AddToProcedureIndexRunning(apActor, 1);
                                     hGenericLocation = ObjectRefHandle();
-                                    pMiddleHigh->sAnimActionSuccess = 1;
+                                    pMiddleHigh->iAnimActionSuccess = 1;
                                     return;
                                 }
                                 AlignToFurnitureAndAddPostAnimSitSleep(*apActor);
                             }
                             else
                             {
-                                if (pPackage->IsMustComplete() && !pPackage->pPackTarget)
+                                if (pPackage->IsMustComplete() && !pPackage->pPackTarg)
                                     pHigh->fPackageEvalTimer = 0.0f;
                                 if (abInterateindex)
                                     AddToProcedureIndexRunning(apActor, 1);
@@ -2044,7 +2044,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     else if (abInterateindex)
                         AddToProcedureIndexRunning(apActor, 1);
 
-                    if (pPackage->IsMustComplete() && !pPackage->GetOncePerDay() && !pPackage->pPackTarget)
+                    if (pPackage->IsMustComplete() && !pPackage->GetOncePerDay() && !pPackage->pPackTarg)
                         pHigh->fPackageEvalTimer = 0.0f;
                     if (pPackage->GetOncePerDay() && (!pPackage->GetSchedule() || pPackage->GetSchedule()->iDuration == 0) &&
                         pPackage->GetPackageType() == PACKAGE_TRAVEL)
@@ -2053,9 +2053,9 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     }
 
                     ActorPackage* pActorPackage = CurrentPackage.pPackage ? &CurrentPackage : 0;
-                    if (!pMiddleHigh->bClothesChanged && pActorPackage && IsModifiedPackageFlagSet(*pActorPackage, 21))
+                    if (!pMiddleHigh->bDoneClothesChange && pActorPackage && IsModifiedPackageFlagSet(*pActorPackage, 21))
                     {
-                        pMiddleHigh->bClothesChanged = true;
+                        pMiddleHigh->bDoneClothesChange = true;
                         BSScrapArray<EquippedItem> itemArray;
                         AIProcess_ForEachEquippedItem_lambda_953a2414(apActor->pCurrentProcess, 0x2b, CollectEquippedItem(itemArray));
                         AIProcess_ForEachEquippedItem_lambda_953a2414(apActor->pCurrentProcess, 0x2c, CollectEquippedItem(itemArray));
@@ -2105,7 +2105,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     {
                         pMiddleHigh->hCurrentFurniture = GetReferenceHandle(pRef);
                         PathingRequestPtr spRequest(new PathingRequest());
-                        Actor_BuildRequest_TESObjectCELL(apActor, spRequest, pMiddleHigh->FurnitureEntryPoint, TESPackage_GetLocationCell(pPackage, apActor),
+                        Actor_BuildRequest_TESObjectCELL(apActor, spRequest, pMiddleHigh->FurniturePathPoint, TESPackage_GetLocationCell(pPackage, apActor),
                             pPackage->GetLocationWorld(apActor), fAIMarkerDestinationRadius_uValue_str, 0, false);
                         spRequest->SetGoalAngleToFace(pMiddleHigh->fFurnitureAngle, DEG_TO_RAD_AIProcess_High * fFurnitureMarkerAngleTolerance_uValue_str);
                         spRequest->ClearAllowPartialPath();
@@ -2227,9 +2227,9 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                     {
                         const NiPoint3& rTargetLocation = splocactor->data.Location;
                         __declspec(align(16)) NiPoint3A kMoved;
-                        kMoved.x = pMiddleHigh->LastFollowPosition.x - rTargetLocation.x;
-                        kMoved.y = pMiddleHigh->LastFollowPosition.y - rTargetLocation.y;
-                        kMoved.z = pMiddleHigh->LastFollowPosition.z - rTargetLocation.z;
+                        kMoved.x = pMiddleHigh->lastSeenPosition.x - rTargetLocation.x;
+                        kMoved.y = pMiddleHigh->lastSeenPosition.y - rTargetLocation.y;
+                        kMoved.z = pMiddleHigh->lastSeenPosition.z - rTargetLocation.z;
                         if (SqrLength(kMoved) > fAIMoveDistanceToRecalcFollowPath_uValue_str * fAIMoveDistanceToRecalcFollowPath_uValue_str ||
                             (fDistanceSq > fRadius * fRadius && bNotPathing))
                         {
@@ -2239,7 +2239,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                             bNotPathing = !Actor_SetPathfindingGoal_BSTSmartPointer(apActor, spRequest);
                             if (bNotPathing)
                                 return;
-                            pMiddleHigh->LastFollowPosition = rTargetLocation;
+                            pMiddleHigh->lastSeenPosition = rTargetLocation;
                         }
                     }
 
@@ -2270,7 +2270,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         // Q14: nothing in this function reads it afterwards
                         NiPoint3 goalLocation = pPackage->GetLocationCoord(apActor);
                         if (pRef && pRef->IsFurniture())
-                            goalLocation = pMiddleHigh->FurnitureEntryPoint;
+                            goalLocation = pMiddleHigh->FurniturePathPoint;
                     }
                     else if (!pRef || !pRef->IsFurniture())
                     {

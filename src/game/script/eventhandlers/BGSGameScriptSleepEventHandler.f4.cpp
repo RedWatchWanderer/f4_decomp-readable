@@ -158,16 +158,16 @@ public:
         BSTThreadScrapSTLAllocator<SleepStartArgumentsFuncImpl> al;
         void* pWhere = al.allocate(1);
         SleepStartArgumentsFuncImpl* ptr = ::new (pWhere) SleepStartArgumentsFuncImpl(func);
-        pImpl = reinterpret_cast<Impl*>(ptr);
+        Functor__Impl = reinterpret_cast<Impl*>(ptr);
     }
     ~BSTThreadScrapFunction()
     {
-        if (pImpl)
-            pImpl->_Delete_this(pImpl != reinterpret_cast<Impl*>(this));
+        if (Functor__Impl)
+            Functor__Impl->_Delete_this(Functor__Impl != reinterpret_cast<Impl*>(this));
     }
 
-    void* space[3];   // small-object storage
-    Impl* pImpl;      // 18
+    void* Functor__Space[3];   // small-object storage
+    Impl* Functor__Impl;      // 18
 };
 
 namespace GameScript
@@ -371,16 +371,16 @@ public:
         BSTThreadScrapSTLAllocator<SleepStopArgumentsFuncImpl> al;
         void* pWhere = al.allocate(1);
         SleepStopArgumentsFuncImpl* ptr = ::new (pWhere) SleepStopArgumentsFuncImpl(func);
-        pImpl = reinterpret_cast<Impl*>(ptr);
+        Functor__Impl = reinterpret_cast<Impl*>(ptr);
     }
     ~BSTThreadScrapFunction()
     {
-        if (pImpl)
-            pImpl->_Delete_this(pImpl != reinterpret_cast<Impl*>(this));
+        if (Functor__Impl)
+            Functor__Impl->_Delete_this(Functor__Impl != reinterpret_cast<Impl*>(this));
     }
 
-    void* space[3];   // small-object storage
-    Impl* pImpl;      // 18
+    void* Functor__Space[3];   // small-object storage
+    Impl* Functor__Impl;      // 18
 };
 
 namespace GameScript
@@ -455,21 +455,21 @@ public:
 
 	void SetBool(bool abValue)
 	{
-		kType = TypeInfo(TypeInfo::kBool);
+		VarType = TypeInfo(TypeInfo::kBool);
 		uiValue = 0;
-		if (kType.GetRawType() == TypeInfo::kBool)
+		if (VarType.GetRawType() == TypeInfo::kBool)
 			uiValue = abValue ? 1 : 0;
 	}
 
 	void Swap(Variable& arOther)
 	{
-		std::swap(kType, arOther.kType);
+		std::swap(VarType, arOther.VarType);
 		std::swap(uiValue, arOther.uiValue);
 	}
 
 	void Cleanup();
 
-	TypeInfo kType;
+	TypeInfo VarType;
 	uint64_t uiValue;
 };
 
@@ -490,21 +490,21 @@ public:
 	uint32_t uiSize;
 };
 
-struct SleepEvent {
+struct TESSleepStopEvent {
 	bool bInterrupted;
-	TESObjectREFR* pRef;
+	TESObjectREFR* hBed;
 };
 
-struct SleepHandlerData {
+struct GameScript_SleepEventHandler {
 	uint64_t unk00;
 	uint64_t unk08;
 	uint64_t unk10;
-	const void* pVM;
+	const void* spVM;
 };
 
 struct SleepLambda {
-	const SleepEvent* pEvent;
-	const SleepHandlerData* pData;
+	const TESSleepStopEvent* arEvt;
+	const GameScript_SleepEventHandler* __this;
 
 	bool BGSGameScriptSleepEventHandler_lambda_54a6f70c_operator_call(BSTArray<BSScript::Variable, BSScrapArrayAllocator>& arArgs) const;
 };
@@ -515,12 +515,12 @@ bool SleepLambda::BGSGameScriptSleepEventHandler_lambda_54a6f70c_operator_call(B
 	arArgs.SetSize(2);
 	{
 		BSScript::Variable kVar;
-		kVar.SetBool(pEvent->bInterrupted);
+		kVar.SetBool(arEvt->bInterrupted);
 		kVar.Swap(arArgs.pData[0]);
 	}
 	{
 		BSScript::Variable kVar;
-		BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEventHandler(kVar, pEvent->pRef, pData->pVM);
+		BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptSleepEventHandler(kVar, arEvt->hBed, __this->spVM);
 		kVar.Swap(arArgs.pData[1]);
 	}
 	return true;

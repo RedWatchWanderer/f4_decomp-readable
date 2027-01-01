@@ -50,10 +50,10 @@ struct NiBSplinePoint3Interpolator
 struct Arg1
 {
 	char pad00[0x30];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
+	unsigned int m_kPoint3Value_x;
+	unsigned int m_kPoint3Value_y;
+	unsigned int m_kPoint3Value_z;
+	unsigned int m_kPoint3CPHandle;
 };
 
 void NiBSplineInterpolator_CopyMembers();
@@ -61,11 +61,11 @@ void NiBSplineInterpolator_CopyMembers();
 void NiBSplinePoint3Interpolator::CopyMembers(Arg1* pkDest)
 {
 	NiBSplineInterpolator_CopyMembers();
-	pkDest->u30 = u30;
-	pkDest->u34 = u34;
-	pkDest->u38 = u38;
+	pkDest->m_kPoint3Value_x = u30;
+	pkDest->m_kPoint3Value_y = u34;
+	pkDest->m_kPoint3Value_z = u38;
 	unsigned int u3c2 = u3c;
-	pkDest->u3c = u3c2;
+	pkDest->m_kPoint3CPHandle = u3c2;
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_CopyMembers
 
@@ -88,25 +88,25 @@ struct NiBinaryStream {
 };
 
 // The data object handed to the interpolator.  src: executable offsets
-struct SplineDataSource {
+struct NiStream {
     char _pad[0x398];
-    NiBinaryStream* basis; // +0x398
+    NiBinaryStream* m_pkIstr; // +0x398
 };
 
 // The point-3 spline interpolator.  src: RTTI (owner)
 struct NiBSplinePoint3Interpolator {
     char _base[0x30];
-    char _controlPoints[0x0c]; // +0x30
-    float m_value;             // +0x3c
+    char m_kPoint3Value[0x0c]; // +0x30
+    float m_kPoint3CPHandle;             // +0x3c
 };
 
-void NiBSplinePoint3Interpolator__Update(NiBSplinePoint3Interpolator* self, SplineDataSource* kStream)
+void NiBSplinePoint3Interpolator__Update(NiBSplinePoint3Interpolator* self, NiStream* kStream)
 {
     NiBSplineInterpolator_LoadBinary(self, kStream);
-    NiPoint3_LoadBinary(self->_controlPoints, kStream);
+    NiPoint3_LoadBinary(self->m_kPoint3Value, kStream);
 
-    NiBinaryStream* basis = kStream->basis;
-    basis->m_uiAbsoluteCurrentPos += basis->AccumulateControlPoints(&self->m_value, 4);
+    NiBinaryStream* basis = kStream->m_pkIstr;
+    basis->m_uiAbsoluteCurrentPos += basis->AccumulateControlPoints(&self->m_kPoint3CPHandle, 4);
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_LoadBinary
 
@@ -165,7 +165,7 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiBSplineInterpolator)
@@ -193,15 +193,15 @@ public:
     void NiBSplinePoint3Interpolator_SaveBinary(NiStream& stream);
 
     unsigned char unknown010[0x20];
-    NiPoint3 value;
-    uint32_t handle;
+    NiPoint3 m_kPoint3Value;
+    uint32_t m_kPoint3CPHandle;
 };
 
 void NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_SaveBinary(NiStream& kStream)
 {
     NiBSplineInterpolator::NiBSplineInterpolator_SaveBinary(kStream);
-    value.NiPoint3_SaveBinary(kStream);
-    kStream.ostr->Write(&handle, sizeof(handle));
+    m_kPoint3Value.NiPoint3_SaveBinary(kStream);
+    kStream.m_pkOstr->Write(&m_kPoint3CPHandle, sizeof(m_kPoint3CPHandle));
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_SaveBinary
 
@@ -331,17 +331,17 @@ struct NiBSplinePoint3Interpolator
         }
         void*    unk00; // 0x30
         uint32_t m_uiRefCount; // 0x38
-    } cache;
+    } m_kPoint3Value;
 #pragma pack(pop)
-    uint32_t handle; // 0x3c
+    uint32_t m_kPoint3CPHandle; // 0x3c
 };
 
 NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_ctor_NiBSplineData(NiBSplineData* pkData, uint32_t kPoint3CPHandle, NiBSplineBasisData* pkBasisData)
 {
     NiBSplineInterpolator_ctor(this, pkData, pkBasisData);
     vtable = NiBSplinePoint3Interpolator_vftable;
-    cache.Clear();
-    handle = kPoint3CPHandle;
+    m_kPoint3Value.Clear();
+    m_kPoint3CPHandle = kPoint3CPHandle;
     return this;
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_ctor_NiBSplineData
@@ -355,10 +355,10 @@ struct NiBSplinePoint3Interpolator
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned int u30;
-	unsigned int u34;
-	unsigned int u38;
-	unsigned int u3c;
+	unsigned int m_kPoint3Value_x;
+	unsigned int m_kPoint3Value_y;
+	unsigned int m_kPoint3Value_z;
+	unsigned int m_kPoint3CPHandle;
 };
 
 struct NiPoint3
@@ -375,10 +375,10 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSpline
 {
 	NiBSplineInterpolator_ctor(apThis, 0, 0);
 	apThis->pVtable = NiBSplinePoint3Interpolator_vftable;
-	apThis->u30 = kPoseValue.x;
-	apThis->u34 = kPoseValue.y;
-	apThis->u38 = kPoseValue.z;
-	apThis->u3c = 0xffff;
+	apThis->m_kPoint3Value_x = kPoseValue.x;
+	apThis->m_kPoint3Value_y = kPoseValue.y;
+	apThis->m_kPoint3Value_z = kPoseValue.z;
+	apThis->m_kPoint3CPHandle = 0xffff;
 	return apThis;
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_ctor_NiPoint3
@@ -400,30 +400,30 @@ public:
     virtual void Dummy() {}
     virtual void DeleteThis() {}
 
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct Holder
 {
     char pad[0x20];
-    Refd* object;
+    Refd* m_spData;
     uint64_t pad2;
-    Vec3 pos;
-    uint32_t index;
+    Vec3 m_kPoint3Value;
+    uint32_t m_kPoint3CPHandle;
 
     void NiBSplinePoint3Interpolator_SetPoseValue(const Vec3* rkPoseValue);
 };
 
 void Holder::NiBSplinePoint3Interpolator_SetPoseValue(const Vec3* rkPoseValue)
 {
-    pos.x = rkPoseValue->x;
-    pos.y = rkPoseValue->y;
-    pos.z = rkPoseValue->z;
-    Refd* o = object;
+    m_kPoint3Value.x = rkPoseValue->x;
+    m_kPoint3Value.y = rkPoseValue->y;
+    m_kPoint3Value.z = rkPoseValue->z;
+    Refd* o = m_spData;
     if (o) {
-        index = 0xffff;
-        object = 0;
-        if (_InterlockedDecrement((long*)&o->refCount) == 0)
+        m_kPoint3CPHandle = 0xffff;
+        m_spData = 0;
+        if (_InterlockedDecrement((long*)&o->m_uiRefCount) == 0)
             o->DeleteThis();
     }
 }
@@ -558,14 +558,14 @@ public:
     uint32_t GetControlHandle(uint16_t channel) const;
 
     unsigned char unknown008[0x34];
-    uint32_t handle;    // 03C
+    uint32_t m_kPoint3CPHandle;    // 03C
 };
 
 uint32_t NiBSplinePoint3Interpolator::GetControlHandle(uint16_t usChannel) const
 {
     if (usChannel != 0)
         return 0xFFFF;
-    return handle;
+    return m_kPoint3CPHandle;
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_GetControlHandle
 
@@ -583,13 +583,13 @@ public:
     void SetControlHandle(uint32_t kControlHandle, uint16_t usChannel);
 
     unsigned char unknown008[0x34];
-    uint32_t handle;    // 03C
+    uint32_t m_kPoint3CPHandle;    // 03C
 };
 
 void NiBSplinePoint3Interpolator::SetControlHandle(uint32_t kControlHandle, uint16_t usChannel)
 {
     if (usChannel == 0)
-        handle = kControlHandle;
+        m_kPoint3CPHandle = kControlHandle;
 }
 
 // @f4 0x141c391b0  gamebryo/corelibs/nianimation/NiBSplinePoint3Interpolator.cpp:159

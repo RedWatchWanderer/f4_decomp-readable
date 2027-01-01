@@ -14,7 +14,7 @@ namespace ns_hclWorld_ctor {
 class hkCriticalSection {
 public:
     hkCriticalSection(int spinCount);
-    char m_data[0x28];
+    char m_section[0x28];
 };
 
 class hkArrayT {
@@ -135,11 +135,11 @@ public:
     hkArray<void*, hkContainerHeapAllocator> m_buffers;
     hkArray<bool, hkContainerHeapAllocator> m_bufferInUse;
     // m_buffersCriticalSection (0x70, 40 bytes): its type is not in the shared headers
-    hkUint64 uiUnknown70;   // meaning unknown
+    hkUint64 m_buffersCriticalSection_m_section_DebugInfo;   // meaning unknown
     hkUint64 uiUnknown78;   // meaning unknown
-    hkUint64 uiUnknown80;   // meaning unknown
-    hkUint64 uiUnknown88;   // meaning unknown
-    hkUint64 uiUnknown90;   // meaning unknown
+    hkUint64 m_buffersCriticalSection_m_section_OwningThread;   // meaning unknown
+    hkUint64 m_buffersCriticalSection_m_section_LockSemaphore;   // meaning unknown
+    hkUint64 m_buffersCriticalSection_m_section_SpinCount;   // meaning unknown
     hkBool m_useLockedCache;
     hkBool m_onTheFlyNotifications;
 
@@ -158,15 +158,15 @@ class hclClothData : public hkReferencedObject
 {
 public:
     hkStringPtr m_name;
-    hkUint64 uiUnknown18;   // meaning unknown
+    hkUint64 m_simClothDatas_m_data;   // meaning unknown
     hkUint64 uiUnknown20;   // meaning unknown
-    hkUint64 uiUnknown28;   // meaning unknown
+    hkUint64 m_bufferDefinitions_m_data;   // meaning unknown
     hkUint64 uiUnknown30;   // meaning unknown
-    hkUint64 uiUnknown38;   // meaning unknown
+    hkUint64 m_transformSetDefinitions_m_data;   // meaning unknown
     hkUint64 uiUnknown40;   // meaning unknown
-    hkUint64 uiUnknown48;   // meaning unknown
+    hkUint64 m_operators_m_data;   // meaning unknown
     hkUint64 uiUnknown50;   // meaning unknown
-    hkArray<hclClothState*, hkContainerHeapAllocator> clothStates;   // name is a guess
+    hkArray<hclClothState*, hkContainerHeapAllocator> m_clothStateDatas;   // name is a guess
 };
 
 class hclOperatorExecutionData
@@ -195,19 +195,19 @@ class hclOperatorSequenceJob
 public:
     hclOperatorSequenceJob(const hclOperatorExecutionData& executionData);
 
-    hkUint8 uiUnknown00;                        // meaning unknown
-    hkUint8 uiUnknown01;                        // meaning unknown
-    hkUint8 uiUnknown02;                        // meaning unknown
+    hkUint8 m_jobSubType;                        // meaning unknown
+    hkUint8 m_jobType;                        // meaning unknown
+    hkUint8 m_jobSpuType;                        // meaning unknown
     hkUint8 uiUnknown03;                        // meaning unknown
-    hkUint16 uiUnknown04;                       // meaning unknown
-    hkInt16 iUnknown06;                         // meaning unknown
+    hkUint16 m_size;                       // meaning unknown
+    hkInt16 m_threadAffinity;                         // meaning unknown
     hkUint64 uiUnknown08;                       // meaning unknown
-    hclOperatorExecutionData executionData;     // name is a guess
+    hclOperatorExecutionData m_executionData;     // name is a guess
     hkUint64 uiUnknown38;                       // meaning unknown
-    hkInt32 iUnknown40;                         // meaning unknown
+    hkInt32 m_currentOperator;                         // meaning unknown
     hkUint32 uiUnknown44;                       // meaning unknown
-    hkUint64 uiUnknown48;                       // meaning unknown
-    const char* pUnknown50;                     // meaning unknown
+    hkUint64 m_runtimeSequence;                       // meaning unknown
+    const char* m_clothNamePpu;                     // meaning unknown
     hkUint64 uiUnknown58;                       // meaning unknown
 };
 
@@ -232,7 +232,7 @@ void hclWorld::_operatorSequenceInitStep(hkJobQueue* jobQueue, float timestep, b
             continue;
         }
 
-        const hclClothState* state = clothInstance->m_clothData->clothStates[clothInstance->m_currentState];
+        const hclClothState* state = clothInstance->m_clothData->m_clothStateDatas[clothInstance->m_currentState];
         if (state->operatorIndices.getSize() == 0)
         {
             clothInstance->m_stateTiming = 0.0f;

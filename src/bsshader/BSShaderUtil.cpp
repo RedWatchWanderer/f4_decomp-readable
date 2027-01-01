@@ -60,8 +60,8 @@ struct NiAVObject;
 // The arguments passed on by value.
 struct Arguments
 {
-    float value; // 0x00
-    bool  flag;  // 0x04
+    float afAlpha; // 0x00
+    bool  abOnlyFade;  // 0x04
 };
 
 void BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(NiAVObject* target, const Arguments* arguments);
@@ -78,8 +78,8 @@ void BSShaderUtil_SetMaterialAlpha(NiAVObject* apAVObj, float afAlpha, bool abOn
     if (apAVObj && apAVObj->m_kWorldBound_m_fRadius)
     {
         Arguments alphaFunc;
-        alphaFunc.value = afAlpha;
-        alphaFunc.flag = abOnlyFade;
+        alphaFunc.afAlpha = afAlpha;
+        alphaFunc.abOnlyFade = abOnlyFade;
         BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(apAVObj, &alphaFunc);
     }
 }
@@ -134,8 +134,8 @@ namespace ns_BSShaderUtil_SetShadowFlags {
 
 struct ShadowFlagResult
 {
-    uint8_t found;
-    uint8_t blocked;
+    uint8_t bShadowReceiverFound;
+    uint8_t bShadowCasterFound;
 };
 
 extern "C" void BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(NiAVObject* apObject, ShadowFlagResult* result);
@@ -151,10 +151,10 @@ void BSShaderUtil::SetShadowFlags(NiAVObject* apObject)
 {
     NiAVObject* const object = apObject;
     ShadowFlagResult shadowFlagFunctor;
-    shadowFlagFunctor.found = 0;
-    shadowFlagFunctor.blocked = 0;
+    shadowFlagFunctor.bShadowReceiverFound = 0;
+    shadowFlagFunctor.bShadowCasterFound = 0;
     BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(object, &shadowFlagFunctor);
-    if (!shadowFlagFunctor.blocked)
+    if (!shadowFlagFunctor.bShadowCasterFound)
         apObject->m_uFlags |= 0x10000000000ull;
     else
         apObject->m_uFlags &= 0xfffffeffffffffffull;
@@ -198,9 +198,9 @@ public:
 class NiFrustumPlanes
 {
 public:
-    NiPlane aPlanes[6]; // One plane per frustum face.
-    unsigned int uiUnknown60; // meaning unknown
-    unsigned int uiUnknown64; // meaning unknown
+    NiPlane m_akCullingPlanes[6]; // One plane per frustum face.
+    unsigned int m_uiActivePlanes; // meaning unknown
+    unsigned int m_uiBasePlaneStates; // meaning unknown
     unsigned int uiUnknown68; // meaning unknown
     unsigned int uiUnknown6C; // meaning unknown
 };
@@ -256,8 +256,8 @@ public:
 
     NiPoint3 kCenter; // Name inferred from the constructor parameter.
     NiMatrix3 kRotation; // Name inferred from the constructor parameter.
-    unsigned int uiCullState; // name is a guess: 0 = not tested yet, 1 = active, 2 = culled
-    bool bUnknown54; // meaning unknown
+    unsigned int kCullResult; // name is a guess: 0 = not tested yet, 1 = active, 2 = culled
+    bool bDirtyVertices; // meaning unknown
 };
 
 class BSOcclusionPlane : public BSOcclusionShape
@@ -366,12 +366,12 @@ bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(const NiPoint3& ak
         if (poccluder->IsPlane())
         {
             BSOcclusionPlane* pPlane = static_cast<BSOcclusionPlane*>(poccluder);
-            bool bvis = pPlane->uiCullState != 2;
-            if (pPlane->uiCullState == 0)
+            bool bvis = pPlane->kCullResult != 2;
+            if (pPlane->kCullResult == 0)
             {
                 bvis = pPlane->WithinAdjustedFrustum(akCuller.m_pkCamera->m_kWorld.m_Translate);
                 bvis &= pPlane->ViewerOnCorrectSide(akViewPoint);
-                pPlane->uiCullState = bvis ? 1 : 2;
+                pPlane->kCullResult = bvis ? 1 : 2;
             }
             if (bvis)
             {
@@ -383,13 +383,13 @@ bool BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(const NiPoint3& ak
         else
         {
             BSOcclusionBox* pBox = static_cast<BSOcclusionBox*>(poccluder);
-            bool bvis = pBox->uiCullState != 2;
-            if (pBox->uiCullState == 0)
+            bool bvis = pBox->kCullResult != 2;
+            if (pBox->kCullResult == 0)
             {
                 bvis = pBox->WithinFrustum(*akCuller.m_pkCamera, akCuller.m_kPlanes);
                 if (bvis)
                     bvis = pBox->UpdateFrustumPlanes(*akCuller.m_pkCamera);
-                pBox->uiCullState = bvis ? 1 : 2;
+                pBox->kCullResult = bvis ? 1 : 2;
             }
             if (bvis && apMultiBoundShape->CompletelyWithinFrustum(pBox->kCachedPlanes[0])
                 && apMultiBoundShape->CompletelyWithinFrustum(pBox->kCachedPlanes[1]))
@@ -722,18 +722,18 @@ class NiAVObject;
 extern "C" void* GeomTestFuncs_IsDecal;
 extern "C" void BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(void* self, void* param);
 
-struct BSShaderUtil_SetWeaponBloodAmount_Struct {
-    void* unk00;
-    uint32_t unk08;
-    uint8_t unk0c;
+struct DoSetAlphaTestRef {
+    void* fpGeometryTest;
+    uint32_t uiRef;
+    uint8_t BlendedGeomOnly;
 };
 
 extern "C" void BSShaderUtil_SetWeaponBloodAmount(NiAVObject* apRoot, float afAmount)
 {
-    BSShaderUtil_SetWeaponBloodAmount_Struct setAlphaTestRefFunctor;
-    setAlphaTestRefFunctor.unk00 = &GeomTestFuncs_IsDecal;
-    setAlphaTestRefFunctor.unk08 = static_cast<uint32_t>(static_cast<int64_t>((1.0f - afAmount) * 255.0f));
-    setAlphaTestRefFunctor.unk0c = 1;
+    DoSetAlphaTestRef setAlphaTestRefFunctor;
+    setAlphaTestRefFunctor.fpGeometryTest = &GeomTestFuncs_IsDecal;
+    setAlphaTestRefFunctor.uiRef = static_cast<uint32_t>(static_cast<int64_t>((1.0f - afAmount) * 255.0f));
+    setAlphaTestRefFunctor.BlendedGeomOnly = 1;
     BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(apRoot, &setAlphaTestRefFunctor);
 }
 }   // namespace ns_BSShaderUtil_SetWeaponBloodAmount
@@ -905,7 +905,7 @@ public:
 
 // Closure handed to the scene-graph walk: captures the visitor by reference.
 struct CanDegradeClosure {
-    CanDegradeVisitor* visitor;
+    CanDegradeVisitor* f;
 };
 
 int BSVisit_TraverseScenegraphGeometries_lambda_d171ebc8(NiAVObject* root, CanDegradeClosure& closure);
@@ -1166,7 +1166,7 @@ struct BSTriShapeMethods {
 struct BSTriShape {
     const BSTriShapeMethods* methods;
     char geometryData[0x128];
-    NiProperty* properties[2];
+    NiProperty* spProperties[2];
 };
 extern BSTriShape* BSGraphics_Utility_CreateTriShape(unsigned, const unsigned short*, unsigned, const NiPoint3*,
                                void*, void*, void*, void*, void*, const NiColorA*,
@@ -1293,10 +1293,10 @@ BSTriShape* BSShaderUtil_GenerateHemisphere(float afRadius, const NiColorA& akSp
     BSShaderProperty_SetFlag(property, 31, true);
     BSShaderProperty_SetFlag(property, 32, false);
     if (property) property->methods->attach(property, ptrishape);
-    NiProperty* old = ptrishape->properties[1];
+    NiProperty* old = ptrishape->spProperties[1];
     if (old != property) {
         if (property) _InterlockedIncrement(&property->refCount);
-        ptrishape->properties[1] = property;
+        ptrishape->spProperties[1] = property;
         if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->deleteThis(old);
     }
     return ptrishape;
@@ -1370,7 +1370,7 @@ struct BSTriShapeMethods {
 struct BSTriShape {
     const BSTriShapeMethods* methods;
     char geometryData[0x128];
-    NiProperty* properties[2];
+    NiProperty* spProperties[2];
 };
 extern BSTriShape* BSGraphics_Utility_CreateTriShape(unsigned, const unsigned short*, unsigned, const NiPoint3*,
                                void*, void*, void*, void*, void*, const NiColorA*,
@@ -1420,10 +1420,10 @@ BSTriShape* BSShaderUtil_GenerateBox(float afLength, float afWidth, float afHeig
     BSShaderProperty_SetFlag(property, 32, false);
     if (abWireframe) BSShaderProperty_SetFlag(property, 48, true);
     if (property) property->methods->attach(property, ptrishape);
-    NiProperty* old = ptrishape->properties[1];
+    NiProperty* old = ptrishape->spProperties[1];
     if (old != property) {
         if (property) _InterlockedIncrement(&property->refCount);
-        ptrishape->properties[1] = property;
+        ptrishape->spProperties[1] = property;
         if (old && _InterlockedDecrement(&old->refCount) == 0) old->methods->deleteThis(old);
     }
     return ptrishape;
@@ -1498,7 +1498,7 @@ class BSGeometry {};
 struct BSTriShape : BSGeometry {
   const BSTriShapeMethods *methods;
   char geometryData[0x128];
-  NiProperty *properties[2];
+  NiProperty *spProperties[2];
 };
 extern BSTriShape *BSGraphics_Utility_CreateTriShape(unsigned, const unsigned short *, unsigned,
                                  const NiPoint3 *, void *, void *, void *,
@@ -1543,11 +1543,11 @@ BSGeometry *BSShaderUtil::GenerateUnscaledBox() {
   BSShaderProperty_SetFlag(property, 32, false);
   if (property)
     property->methods->attach(property, ptrishape);
-  NiProperty *old = ptrishape->properties[1];
+  NiProperty *old = ptrishape->spProperties[1];
   if (old != property) {
     if (property)
       _InterlockedIncrement(&property->refCount);
-    ptrishape->properties[1] = property;
+    ptrishape->spProperties[1] = property;
     if (old) {
       long remaining = _InterlockedDecrement(&old->refCount);
       if (!remaining)
@@ -1599,14 +1599,14 @@ private:
 class NiMatrix3
 {
 public:
-    float entry[3][4];
+    float m_pEntry[3][4];
 
     NiPoint3A RotatePoint(const NiPoint3& point) const
     {
         NiPoint3A rotated;
-        rotated.x = entry[0][0] * point.x + entry[1][0] * point.y + entry[2][0] * point.z;
-        rotated.y = entry[0][1] * point.x + entry[1][1] * point.y + entry[2][1] * point.z;
-        rotated.z = entry[0][2] * point.x + entry[1][2] * point.y + entry[2][2] * point.z;
+        rotated.x = m_pEntry[0][0] * point.x + m_pEntry[1][0] * point.y + m_pEntry[2][0] * point.z;
+        rotated.y = m_pEntry[0][1] * point.x + m_pEntry[1][1] * point.y + m_pEntry[2][1] * point.z;
+        rotated.z = m_pEntry[0][2] * point.x + m_pEntry[1][2] * point.y + m_pEntry[2][2] * point.z;
         return rotated;
     }
 };
@@ -1614,15 +1614,15 @@ public:
 class NiTransform
 {
 public:
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 
     NiPoint3A operator*(const NiPoint3& point) const
     {
-        NiPoint3A translation(translate);
-        NiPoint3A rotated = rotate.RotatePoint(point);
-        rotated *= _mm_set1_ps(scale);
+        NiPoint3A translation(m_Translate);
+        NiPoint3A rotated = m_Rotate.RotatePoint(point);
+        rotated *= _mm_set1_ps(m_fScale);
         translation += rotated;
         return translation;
     }
@@ -1635,26 +1635,26 @@ public:
 
     NiPlane& operator=(const NiPlane& other)
     {
-        normal.x = other.normal.x;
-        normal.y = other.normal.y;
-        normal.z = other.normal.z;
-        constant = other.constant;
+        m_kNormal.x = other.m_kNormal.x;
+        m_kNormal.y = other.m_kNormal.y;
+        m_kNormal.z = other.m_kNormal.z;
+        m_fConstant = other.m_fConstant;
         return *this;
     }
 
-    NiPoint3 normal;
-    float constant;
+    NiPoint3 m_kNormal;
+    float m_fConstant;
 };
 
 class NiFrustumPlanes
 {
 public:
-    void SetPlane(unsigned index, const NiPlane& plane) { planes[index] = plane; }
-    void EnableAllPlanes() { activePlanes = (1u << 6) - 1; }
+    void SetPlane(unsigned index, const NiPlane& plane) { m_akCullingPlanes[index] = plane; }
+    void EnableAllPlanes() { m_uiActivePlanes = (1u << 6) - 1; }
 
 private:
-    NiPlane planes[6];
-    unsigned activePlanes;
+    NiPlane m_akCullingPlanes[6];
+    unsigned m_uiActivePlanes;
 };
 
 class BSShaderUtil
@@ -1692,18 +1692,18 @@ void BSShaderUtil::MakePlanesForMinMaxBox(NiFrustumPlanes& akPlanes, NiPoint3 aB
 namespace ns_BSShaderUtil_RecursiveSetProjectedData {
 class NiAVObject;
 // src: reasoned; a two-word value passed by value
-struct Pair {
-    void* first;
-    void* second;
-    Pair(void* first, void* second) : first(first), second(second) {}
+struct DoSetProjectedUVData {
+    void* rParams;
+    void* rColor;
+    DoSetProjectedUVData(void* first, void* second) : rParams(first), rColor(second) {}
 };
 
-void* BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(void* object, const Pair& pair);
+void* BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(void* object, const DoSetProjectedUVData& pair);
 
 // src: reasoned; BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData with the two values packed into a pair. Name unknown.
 void* BSShaderUtil_RecursiveSetProjectedData(NiAVObject* apObject, void* arParams, void* arColor)
 {
-    return BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(apObject, Pair(arParams, arColor));
+    return BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(apObject, DoSetProjectedUVData(arParams, arColor));
 }
 }   // namespace ns_BSShaderUtil_RecursiveSetProjectedData
 
@@ -1773,7 +1773,7 @@ public:
     NiFrustum(bool bOrtho = false);
 };
 
-struct NiRectF {
+struct NiRect_float {
     float m_left, m_right, m_top, m_bottom;
 };
 
@@ -1782,7 +1782,7 @@ public:
     float fTime;
     NiCamera* pCamera;
     void* pCuller;
-    int uiFlags;
+    int FadeNodeDepth;
 };
 
 class NiAVObject {
@@ -1806,7 +1806,7 @@ public:
     NiFrustum m_kViewFrustum;
     float m_fMinNearPlaneDist;
     float m_fMaxFarNearRatio;
-    NiRectF m_kPort;
+    NiRect_float m_kPort;
     float m_fLODAdjust;
     void SetViewFrustum(const NiFrustum& kFrustum);
 };
@@ -1833,9 +1833,9 @@ void BSShaderUtil::SetCameraFOV(NiCamera* apCamera, float afFOV, float afFar, fl
 
     NiFrustum fr;
     fr.m_fNear = afNear;
-    NiRectF rect = {0, 1, 1, 0};
+    NiRect_float rect = {0, 1, 1, 0};
     {
-        NiRectF* __restrict view = &apCamera->m_kPort;
+        NiRect_float* __restrict view = &apCamera->m_kPort;
         *view = rect;
     }
     fr.m_fFar = afFar;
@@ -1865,7 +1865,7 @@ void BSShaderUtil::SetCameraFOV(NiCamera* apCamera, float afFOV, float afFar, fl
 // @f4 0x1428205d0  bsshader/BSShaderUtil.cpp:3068
 namespace ns_BSShaderUtil_GetD3DFromNi {
 struct NiMatrix3 {
-    float entry[3][4];
+    float m_pEntry[3][4];
 };
 
 struct XMFLOAT4X4 {
@@ -1891,17 +1891,17 @@ inline uint8_t* GetShadowState()
 // Builds a scaled world matrix whose translation is relative to the camera position.
 void BSShaderUtil_GetD3DFromNi(XMFLOAT4X4* kD3D, const NiMatrix3* kNiRot, const NiPoint3* kNiTrans, float fNiScale)
 {
-    kD3D->m[0][0] = fNiScale * kNiRot->entry[0][0];
-    kD3D->m[0][1] = fNiScale * kNiRot->entry[0][1];
-    kD3D->m[0][2] = fNiScale * kNiRot->entry[0][2];
+    kD3D->m[0][0] = fNiScale * kNiRot->m_pEntry[0][0];
+    kD3D->m[0][1] = fNiScale * kNiRot->m_pEntry[0][1];
+    kD3D->m[0][2] = fNiScale * kNiRot->m_pEntry[0][2];
     kD3D->m[0][3] = 0.0f;
-    kD3D->m[1][0] = fNiScale * kNiRot->entry[1][0];
-    kD3D->m[1][1] = fNiScale * kNiRot->entry[1][1];
-    kD3D->m[1][2] = fNiScale * kNiRot->entry[1][2];
+    kD3D->m[1][0] = fNiScale * kNiRot->m_pEntry[1][0];
+    kD3D->m[1][1] = fNiScale * kNiRot->m_pEntry[1][1];
+    kD3D->m[1][2] = fNiScale * kNiRot->m_pEntry[1][2];
     kD3D->m[1][3] = 0.0f;
-    kD3D->m[2][0] = fNiScale * kNiRot->entry[2][0];
-    kD3D->m[2][1] = fNiScale * kNiRot->entry[2][1];
-    kD3D->m[2][2] = fNiScale * kNiRot->entry[2][2];
+    kD3D->m[2][0] = fNiScale * kNiRot->m_pEntry[2][0];
+    kD3D->m[2][1] = fNiScale * kNiRot->m_pEntry[2][1];
+    kD3D->m[2][2] = fNiScale * kNiRot->m_pEntry[2][2];
     kD3D->m[2][3] = 0.0f;
     const NiPoint3& camera = *reinterpret_cast<const NiPoint3*>(GetShadowState() + 0x6b0);
     kD3D->m[3][0] = kNiTrans->x - camera.x;
@@ -1944,15 +1944,15 @@ struct ScaledTransform {
     float r21;
     float r22;
     float unk2c;
-    float t0;
-    float t1;
-    float t2;
-    float scale;
+    float m_Translate_x;
+    float m_Translate_y;
+    float m_Translate_z;
+    float m_fScale;
 };
 
 void BSShaderUtil_GetD3DFromNiNoAdjust_NiTransform(Matrix4x4* kD3D, const ScaledTransform* kNi)
 {
-    float s = kNi->scale;
+    float s = kNi->m_fScale;
     kD3D->m00 = kNi->r00 * s;
     kD3D->m01 = kNi->r01 * s;
     kD3D->m02 = kNi->r02 * s;
@@ -1965,9 +1965,9 @@ void BSShaderUtil_GetD3DFromNiNoAdjust_NiTransform(Matrix4x4* kD3D, const Scaled
     kD3D->m21 = kNi->r21 * s;
     kD3D->m22 = kNi->r22 * s;
     kD3D->m23 = 0.0f;
-    kD3D->m30 = kNi->t0;
-    kD3D->m31 = kNi->t1;
-    kD3D->m32 = kNi->t2;
+    kD3D->m30 = kNi->m_Translate_x;
+    kD3D->m31 = kNi->m_Translate_y;
+    kD3D->m32 = kNi->m_Translate_z;
     kD3D->m33 = 1.0f;
 }
 
@@ -2041,7 +2041,7 @@ void BSShaderUtil_GetD3DFromNiNoAdjust_NiMatrix3(Matrix4x3Scaled* kD3D, const Ma
 namespace ns_BSShaderUtil_GetD3DTransposeFromNi_NiTransform {
 struct NiTransform {
     char pad00[0x30];
-    char point[0xc];  // 30
+    char m_Translate[0xc];  // 30
     float m_fScale;     // 3C
 };
 void* BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(void* a, NiTransform* source, void* point, float radius);
@@ -2049,7 +2049,7 @@ void* BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(void* a, NiTransform* source,
 // Calls BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3 with the source's point (+0x30) and radius (+0x3c).
 void* BSShaderUtil_GetD3DTransposeFromNi_NiTransform(void* kD3D, NiTransform* kNi)
 {
-    return BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(kD3D, kNi, kNi->point, kNi->m_fScale);
+    return BSShaderUtil_GetD3DTransposeFromNi_NiMatrix3(kD3D, kNi, kNi->m_Translate, kNi->m_fScale);
 }
 }   // namespace ns_BSShaderUtil_GetD3DTransposeFromNi_NiTransform
 
@@ -2198,14 +2198,14 @@ struct Geometry {
   char sceneState[0x138];
   ShaderProperty *property;
 };
-struct GeometryList {
-  void *allocation;
-  Geometry **objects;
+struct BSScrapArray_BSTriShape_ptr {
+  void *pScrapHeap;
+  Geometry **pBuffer;
 };
 struct MaterialKey {
-  unsigned textureWidth[5], textureHeight[5], textureFormat[5];
+  unsigned uiWidth[5], uiHeight[5], uiFormat[5];
   unsigned char options[6];
-  unsigned __int64 flags;
+  unsigned __int64 uiVertexDecl;
 };
 extern void BSGraphics_FillCanMergeStruct(MaterialKey *, Geometry *);
 extern void BSCRC32_GenerateCRC(unsigned *, const void *, unsigned, unsigned);
@@ -2322,7 +2322,7 @@ struct GroupDispatcher {
 };
 extern void BSTObjectArena_BSTriShape_BSTObjectArenaScrapAlloc_32_dtor(ScratchQueue<Geometry *> *);
 extern void BSTObjectArena_dtor_BSShaderUtil(ScratchQueue<GeometryGroup> *);
-void BSShaderUtil_CombineObjects(GeometryBatcher *apParent, GeometryList *apGeoms, unsigned auiCount,
+void BSShaderUtil_CombineObjects(GeometryBatcher *apParent, BSScrapArray_BSTriShape_ptr *apGeoms, unsigned auiCount,
                    bool aDetachGeometries, unsigned start) {
   while (auiCount > 512) {
     ScratchQueue<Geometry *> sublist;
@@ -2334,7 +2334,7 @@ void BSShaderUtil_CombineObjects(GeometryBatcher *apParent, GeometryList *apGeom
   ScratchQueue<GeometryGroup> buckets;
   new (buckets.allocate()) GeometryGroup;
   for (unsigned i = start; i < auiCount; ++i) {
-    Geometry *geometry = apGeoms->objects[i];
+    Geometry *geometry = apGeoms->pBuffer[i];
     if (geometry &&
         geometry->property->methods->getType(geometry->property) == 8) {
       MaterialKey key;
@@ -2560,13 +2560,13 @@ struct SetGeometryAlphaFunctor
 	uint32_t BSShaderUtil_lambda_053cdb09_operator_call(BSGeometry* apGeometry);
 
 	float fAlpha;          // 00
-	bool bOnlyIfLower;     // 04
+	bool abOnlyFade;     // 04
 };
 
 uint32_t SetGeometryAlphaFunctor::BSShaderUtil_lambda_053cdb09_operator_call(BSGeometry* apGeometry)
 {
 	BSShaderProperty* pshaderProp = apGeometry->pShaderProperty;
-	if (pshaderProp && (!bOnlyIfLower || pshaderProp->QMaterialAlpha() > fAlpha)) {
+	if (pshaderProp && (!abOnlyFade || pshaderProp->QMaterialAlpha() > fAlpha)) {
 		if (pshaderProp->pMaterial->uiRefCount == 0)
 			pshaderProp->SetMaterial(pshaderProp->pMaterial, true);
 		pshaderProp->SetMaterialAlpha(fAlpha);
@@ -2585,17 +2585,17 @@ struct AlphaPropertyData
         return (highestFlag & 1) != 0;
     }
 
-    uint64_t unk00, unk08, unk10, unk18, unk20;
+    uint64_t unk00, unk08, m_kName, m_spControllers, pExtra;
     uint16_t flags;   // 0x28
 };
 
 struct BSGeometry
 {
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
+    uint64_t unk000, unk008, m_kName, m_spControllers, pExtra, m_pkParent, unk030, unk038;
     uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
     uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
     uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128;
+    uint64_t m_spCollisionObject, m_uFlags, uiUserData, unk118, unk120, unk128;
     AlphaPropertyData* alphaProperty;   // 0x130
 };
 
@@ -2640,23 +2640,23 @@ bool GeomTestFuncs_IsDecal(BSGeometry& arGeom)
 
 // @f4 0x1428228b0  bsshader/BSShaderUtil.cpp:2524
 namespace ns_BSShaderUtil_SetTexturesCanDegrade_functor_operator_call {
-struct Target {
+struct NiTexture {
     char pad00[0x18];
-    uint32_t flags;  // 18
+    uint32_t uiFlags;  // 18
 };
 struct Object {
     char pad00[8];
-    bool enabled;  // 08
+    bool CanDegrade;  // 08
 };
 
 // Copies the object's flag into bit 6 of the target's flags; answers 1.
-uint32_t BSShaderUtil_SetTexturesCanDegrade_functor_operator_call(Object* object, Target* apTexture)
+uint32_t BSShaderUtil_SetTexturesCanDegrade_functor_operator_call(Object* object, NiTexture* apTexture)
 {
     if (apTexture) {
-        if (object->enabled) {
-            apTexture->flags |= 0x40;
+        if (object->CanDegrade) {
+            apTexture->uiFlags |= 0x40;
         } else {
-            apTexture->flags &= ~0x40u;
+            apTexture->uiFlags &= ~0x40u;
         }
     }
     return 1;
@@ -2811,7 +2811,7 @@ struct Container
 
 struct Holder
 {
-    void* value;
+    void* f;
 };
 
 int BSShaderUtil_lambda_d171ebc8_operator_call(Holder* holder, Container* apGeometry)
@@ -2819,7 +2819,7 @@ int BSShaderUtil_lambda_d171ebc8_operator_call(Holder* holder, Container* apGeom
     BSShaderProperty* psp = apGeometry->object;
     if (psp != NULL)
     {
-        psp->ForEachTexture(holder->value);
+        psp->ForEachTexture(holder->f);
     }
     return BSVisit::Continue;
 }
@@ -2870,11 +2870,11 @@ struct ShaderPropertyData
 
 struct GeometryProperties
 {
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
+    uint64_t unk000, unk008, m_kName, m_spControllers, pExtra, m_pkParent, unk030, unk038;
     uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
     uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
     uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130;
+    uint64_t m_spCollisionObject, m_uFlags, uiUserData, unk118, unk120, unk128, unk130;
     ShaderPropertyData* shaderProperty;   // 0x138
 };
 
@@ -3032,11 +3032,11 @@ public:
 class BSShaderProperty {
 public:
   char pad00[0x30];
-  unsigned __int64 uiFlags;
+  unsigned __int64 ulFlags;
   char pad38[0x58 - 0x38];
   BSShaderMaterial *pMaterial;
   bool GetFlag(unsigned __int64 auiFlag) const {
-    return (uiFlags & auiFlag) > 0;
+    return (ulFlags & auiFlag) > 0;
   }
 };
 
@@ -3053,14 +3053,14 @@ namespace BSGraphics {
 struct CanMergeStruct {
   unsigned int uiWidth[5];
   unsigned int uiHeight[5];
-  Format eFormat[5];
-  bool b3c;
-  bool b3d;
-  bool b3e;
-  bool b3f;
-  bool b40;
-  bool b41;
-  unsigned __int64 uiVertexDesc;
+  Format uiFormat[5];
+  bool bDecal;
+  bool bTwoSided;
+  bool bGlowMap;
+  bool bEnvMap;
+  bool bVertexColor;
+  bool bLookUpTexture;
+  unsigned __int64 uiVertexDecl;
 };
 
 void FillCanMergeStruct(CanMergeStruct &arData, const BSTriShape &arGeom);
@@ -3081,20 +3081,20 @@ void BSGraphics::FillCanMergeStruct(CanMergeStruct &arData,
       Texture *ptex = pnitex[j]->pRendererTexture;
       BSGraphics_gRenderer.GetTextureDimensions(ptex, arData.uiWidth[j],
                                          arData.uiHeight[j]);
-      arData.eFormat[j] = BSGraphics_gRenderer.GetTextureFormat(ptex);
+      arData.uiFormat[j] = BSGraphics_gRenderer.GetTextureFormat(ptex);
     } else {
-      arData.eFormat[j] = FORMAT_UNKNOWN;
+      arData.uiFormat[j] = FORMAT_UNKNOWN;
       arData.uiHeight[j] = 0;
       arData.uiWidth[j] = 0;
     }
   }
-  arData.b3c = pShaderProp->GetFlag(0x4000000);
-  arData.b3d = pShaderProp->GetFlag(0x1000000000);
-  arData.b3e = pShaderProp->GetFlag(0x4000000000) && pnitex[3];
-  arData.b40 = pShaderProp->GetFlag(0x2000000000);
-  arData.b41 = pShaderProp->GetFlag(0x10);
-  arData.uiVertexDesc = arGeom.GetVertexDesc() & 0xf7fdfffff0ffff00;
-  arData.b3f = pMaterial->GetDetailTexture() != 0;
+  arData.bDecal = pShaderProp->GetFlag(0x4000000);
+  arData.bTwoSided = pShaderProp->GetFlag(0x1000000000);
+  arData.bGlowMap = pShaderProp->GetFlag(0x4000000000) && pnitex[3];
+  arData.bVertexColor = pShaderProp->GetFlag(0x2000000000);
+  arData.bLookUpTexture = pShaderProp->GetFlag(0x10);
+  arData.uiVertexDecl = arGeom.GetVertexDesc() & 0xf7fdfffff0ffff00;
+  arData.bEnvMap = pMaterial->GetDetailTexture() != 0;
 }
 }   // namespace ns_BSGraphics_FillCanMergeStruct
 
@@ -3114,8 +3114,8 @@ struct Buffer {
     uint32_t used;  // 1000
 };
 struct Context {
-    void** target;  // 00
-    uint8_t* flag;  // 08
+    void** apParent;  // 00
+    uint8_t* aDetachGeometries;  // 08
 };
 void BSShaderUtil_CombineSortedObjects(void* target, Buffer* buffer, uint32_t used, uint8_t flag);
 
@@ -3124,7 +3124,7 @@ uint32_t BSShaderUtil_lambda_e5d2ff3f_operator_call(Context* context, Buffer* ar
 {
     uint32_t used = arBucket->used;
     if (used) {
-        BSShaderUtil_CombineSortedObjects(*context->target, arBucket, used, *context->flag);
+        BSShaderUtil_CombineSortedObjects(*context->apParent, arBucket, used, *context->aDetachGeometries);
     }
     return BSContainer::Continue;
 }
@@ -3236,20 +3236,20 @@ void lambda_b27fa9bdf2ab79b38a35d3cda3a059c4::operator()(unsigned int aeTexType)
 // @f4 0x142822e70  bsshader/BSShaderUtil.cpp:3657
 // Twelve-byte key: a 64-bit id kept as two 32-bit halves, plus a tag.
 struct SplitKey {
-    unsigned int low;
-    unsigned int high;
-    unsigned int tag;
+    unsigned int uiFile;
+    unsigned int uiExt;
+    unsigned int uiDir;
 
-    unsigned __int64 Id() const { return ((unsigned __int64)high << 32) | low; }
+    unsigned __int64 Id() const { return ((unsigned __int64)uiExt << 32) | uiFile; }
     void SetId(unsigned __int64 id)
     {
-        low = (unsigned int)id;
-        high = (unsigned int)(id >> 32);
+        uiFile = (unsigned int)id;
+        uiExt = (unsigned int)(id >> 32);
     }
     bool operator==(const SplitKey& other) const
     {
         bool sameId = Id() == other.Id();
-        bool sameTag = tag == other.tag;
+        bool sameTag = uiDir == other.uiDir;
         return sameId & sameTag;
     }
 };
@@ -3287,7 +3287,7 @@ void KeyCollector::BSShaderUtil_lambda_2eb45f00_operator_call(unsigned int group
     KeyGroup* target = &groups[group];
     SplitKey key;
     key.SetId(0);
-    key.tag = 0;
+    key.uiDir = 0;
     BSTextureSet_GetTextureFileID(context, ids[group], &key);
     unsigned int index = 0;
     for (; index < target->count; ++index) {
@@ -3298,7 +3298,7 @@ void KeyCollector::BSShaderUtil_lambda_2eb45f00_operator_call(unsigned int group
     target->slots[slot] = index;
     if (index == target->count) {
         KeyEntry* entry = &target->entries[index];
-        entry->key.tag = key.tag;
+        entry->key.uiDir = key.uiDir;
         entry->key.SetId(key.Id());
         entry->index = index;
         entry->uses = 0;
@@ -3455,7 +3455,7 @@ class BSTObjectArena : public BSTObjectArenaScrapAlloc
 public:
     struct Page
     {
-        BSTObjectArenaBucket aBuckets[32];   // 0x00000: 32 buckets of 0x1008 bytes
+        BSTObjectArenaBucket cBuffer[32];   // 0x00000: 32 buckets of 0x1008 bytes
         Page* pNext;                         // 0x20100
     };
 
@@ -3478,7 +3478,7 @@ BSContainer::ForEachResult BSTObjectArena::ForEach(Functor const& aFunctor) cons
     Page* pPage = pHead;
     unsigned int uinumObj = Size;
     BSTObjectArenaBucket* pCurr = reinterpret_cast<BSTObjectArenaBucket*>(pCurrHeadPos);
-    BSTObjectArenaBucket* pEnd = pPage->aBuckets + 32;
+    BSTObjectArenaBucket* pEnd = pPage->cBuffer + 32;
 
     while (uinumObj != 0)
     {
@@ -3494,7 +3494,7 @@ BSContainer::ForEachResult BSTObjectArena::ForEach(Functor const& aFunctor) cons
             pPage = pPage->pNext;
             if (pPage)
             {
-                pCurr = pPage->aBuckets;
+                pCurr = pPage->cBuffer;
                 pEnd = pCurr + 32;
             }
         }
@@ -3517,45 +3517,45 @@ struct UnkShapeBucket
 
 struct UnkShapeBlock
 {
-    UnkShapeBucket buckets[0x20];
-    UnkShapeBlock* next;
+    UnkShapeBucket cBuffer[0x20];
+    UnkShapeBlock* pNext;
 };
 
 struct UnkShapeBucketList
 {
-    void* unk00;
-    UnkShapeBlock* firstBlock;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    UnkShapeBucket* first;
-    uint32_t size;
+    void* pScrapHeap;
+    UnkShapeBlock* pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
+    UnkShapeBucket* pCurrHeadPos;
+    uint32_t Size;
 };
 
 struct UnkCombineContext
 {
-    NiNode** root;
-    bool* flag;
+    NiNode** apParent;
+    bool* aDetachGeometries;
 };
 
 uint32_t BSTObjectArena_ForEach_BSShaderUtil(UnkShapeBucketList* a_list, UnkCombineContext* a_context)
 {
-    UnkShapeBlock* block = a_list->firstBlock;
-    uint32_t uinumObj = a_list->size;
-    UnkShapeBucket* it = a_list->first;
-    UnkShapeBucket* end = block->buckets + 0x20;
+    UnkShapeBlock* block = a_list->pHead;
+    uint32_t uinumObj = a_list->Size;
+    UnkShapeBucket* it = a_list->pCurrHeadPos;
+    UnkShapeBucket* end = block->cBuffer + 0x20;
     while (uinumObj) {
         --uinumObj;
         if (it->count) {
-            BSShaderUtil::CombineSortedObjects(*a_context->root, it->shapes, it->count, *a_context->flag);
+            BSShaderUtil::CombineSortedObjects(*a_context->apParent, it->shapes, it->count, *a_context->aDetachGeometries);
         }
         ++it;
         if (it >= end) {
-            block = block->next;
+            block = block->pNext;
             if (block) {
-                it = block->buckets;
-                end = block->buckets + 0x20;
+                it = block->cBuffer;
+                end = block->cBuffer + 0x20;
             }
         }
     }
@@ -3629,17 +3629,17 @@ struct Intermediate
     BSShaderProperty* unknown138;
 };
 
-struct Entry
+struct BSFadeNode_FlattenedGeometryData
 {
     uint8_t unknown000[0x10];
-    Intermediate* unknown010;
+    Intermediate* spGeometry;
     uint8_t unknown018[0x8];
 };
 
 struct BSFadeNode
 {
     uint8_t unknown000[0x168];
-    Entry* kGeomArray_pBuffer;
+    BSFadeNode_FlattenedGeometryData* kGeomArray_pBuffer;
     uint8_t CreateVatsMaskRenderPass[0x8];
     uint32_t kGeomArray_iSize;
     void ForEachGeometry(const uint64_t& value);
@@ -3648,16 +3648,16 @@ struct BSFadeNode
 void BSFadeNode::ForEachGeometry(const uint64_t& aFunc)
 {
     uint32_t count = kGeomArray_iSize;
-    Entry* last = 0;
-    Entry* first = last;
+    BSFadeNode_FlattenedGeometryData* last = 0;
+    BSFadeNode_FlattenedGeometryData* first = last;
     if (count != 0)
     {
         first = kGeomArray_pBuffer;
         last = first + count;
     }
-    for (Entry* entry = first; entry != last; ++entry)
+    for (BSFadeNode_FlattenedGeometryData* entry = first; entry != last; ++entry)
     {
-        BSShaderProperty* target = entry->unknown010->unknown138;
+        BSShaderProperty* target = entry->spGeometry->unknown138;
         if (target != 0)
             target->ForEachTexture(aFunc);
     }
@@ -3673,7 +3673,7 @@ struct ReleaseEntry {
 
 // One bucket: a non-reentrant spin lock and a singly linked queue.  src: PDB 1.10.155
 struct EntryQueue {
-    volatile long lock;
+    volatile long Lock;
     unsigned int reserved;
     ReleaseEntry* pHead;
     ReleaseEntry** ppTail;
@@ -3681,7 +3681,7 @@ struct EntryQueue {
 
 // 512 buckets followed by the rotating step counter.  src: PDB 1.10.155
 struct EntryBucketQueue {
-    EntryQueue buckets[512];
+    EntryQueue Buckets[512];
     volatile long uiStep;
 };
 
@@ -3703,7 +3703,7 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_096f9708(E
             break;
     }
 
-    EntryQueue* bucket = &queue->buckets[step];
+    EntryQueue* bucket = &queue->Buckets[step];
     ReleaseEntry* entry = nullptr;
     ReleaseEntry** head = &bucket->pHead;
 
@@ -3711,7 +3711,7 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_096f9708(E
     for (;;)
     {
         spin = 0;
-        while (_InterlockedCompareExchange(&bucket->lock, 1L, 0L) != 0L)
+        while (_InterlockedCompareExchange(&bucket->Lock, 1L, 0L) != 0L)
         {
             if (spin < 10000)
             {
@@ -3737,7 +3737,7 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_096f9708(E
                 bucket->ppTail = head;
         }
         _mm_mfence();
-        _InterlockedExchange(&bucket->lock, 0L);
+        _InterlockedExchange(&bucket->Lock, 0L);
 
         if (tookEntry == 0)
             break;
@@ -3748,34 +3748,34 @@ extern "C" void __fastcall BSResource_EntryBucketQueue_Process_lambda_096f9708(E
 
 // @f4 0x1428234e0  bsresource/bsresourceentryqueue.h:275
 namespace ns_BSResource_EntryBucketQueue_Process_lambda_8c53fafb {
-struct PoolNode {
+struct BSResource_Entry {
     uint64_t field_00;
     uint64_t field_08;
-    uint64_t field_10;
-    PoolNode* next;
+    uint64_t pStream;
+    BSResource_Entry* pNext;
 };
 
-struct PoolBucket {
-    uint32_t lock;
+struct BSResource_EntryQueue {
+    uint32_t Lock;
     uint32_t field_04;
-    PoolNode* head;
-    PoolNode** tail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 
-    bool PopHead(PoolNode*& node) {
-        PoolNode* first = head;
+    bool PopHead(BSResource_Entry*& node) {
+        BSResource_Entry* first = pHead;
         if (first == 0) {
             return false;
         }
         node = first;
-        head = first->next;
-        first->next = 0;
+        pHead = first->pNext;
+        first->pNext = 0;
         return true;
     }
 };
 
-struct BucketPool {
-    PoolBucket buckets[64];
-    uint32_t cursor;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[64];
+    uint32_t uiStep;
 };
 
 struct PoolOwner {
@@ -3783,20 +3783,20 @@ struct PoolOwner {
 };
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t milliseconds);
-void BSResource_EntryDBBase_ReleaseEntry_BSTextureDB(void* target, PoolNode* node, uint32_t index);
+void BSResource_EntryDBBase_ReleaseEntry_BSTextureDB(void* target, BSResource_Entry* node, uint32_t index);
 
 // Takes the next bucket in round-robin order, then drains its list one node at a time.
-void BSResource_EntryBucketQueue_Process_lambda_8c53fafb(BucketPool* pool, PoolOwner* aFunctor) {
+void BSResource_EntryBucketQueue_Process_lambda_8c53fafb(BSResource_EntryBucketQueue* pool, PoolOwner* aFunctor) {
     uint32_t index;
     do {
-        index = pool->cursor;
-    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&pool->cursor), (index + 1) & 0x3f, index) != index);
+        index = pool->uiStep;
+    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&pool->uiStep), (index + 1) & 0x3f, index) != index);
 
-    PoolBucket* bucket = &pool->buckets[index];
-    PoolNode* node = 0;
+    BSResource_EntryQueue* bucket = &pool->Buckets[index];
+    BSResource_Entry* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&bucket->Lock), 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -3807,12 +3807,12 @@ void BSResource_EntryBucketQueue_Process_lambda_8c53fafb(BucketPool* pool, PoolO
         _mm_mfence();
 
         bool popped = bucket->PopHead(node);
-        if (popped && bucket->head == 0) {
-            bucket->tail = &bucket->head;
+        if (popped && bucket->pHead == 0) {
+            bucket->ppTail = &bucket->pHead;
         }
 
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&bucket->lock), 0);
+        _InterlockedExchange(reinterpret_cast<long*>(&bucket->Lock), 0);
 
         if (!popped) {
             break;
@@ -3883,13 +3883,13 @@ struct Leaf {
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;
-    uint16_t capacity;
-    uint16_t count;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 struct DoSetAlphaTestRef {
-    bool (*callback)(Leaf* leaf);
+    bool (*fpGeometryTest)(Leaf* leaf);
     uint8_t byte08;
     uint8_t unk09;
     uint8_t unk0a;
@@ -3903,7 +3903,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(NiAVObject* apAVObject
     if (apAVObject) {
         if (Leaf* leaf = apAVObject->IsGeometry()) {
             if (Flags* flags = leaf->flags) {
-                if (visitor->callback(leaf)) {
+                if (visitor->fpGeometryTest(leaf)) {
                     if (visitor->BlendedGeomOnly == 0 || (flags->flags & 1)) {
                         flags->flags |= 0x200;
                         flags->value = visitor->byte08;
@@ -3912,11 +3912,11 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(NiAVObject* apAVObject
             }
         }
         if (Node* pnode = apAVObject->unk20()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 result = BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(child, visitor);
             }
         }
@@ -3972,7 +3972,7 @@ public:
 template <class T>
 class NiPointer { // src: RTTI
 public:
-    T* pointer;
+    T* m_pObject;
 };
 
 template <class T>
@@ -3980,16 +3980,16 @@ class NiTObjectArray { // src: RTTI
 public:
     virtual ~NiTObjectArray();
 
-    T* data;
-    uint16_t capacity;
-    uint16_t size;
-    uint16_t activeCount;
-    uint16_t growBy;
+    T* m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 };
 
 class NiNode : public NiAVObject { // src: RTTI
 public:
-    NiTObjectArray<NiPointer<NiAVObject> > children;
+    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
 };
 
 class BSShaderProperty : public NiObjectNET { // src: RTTI
@@ -4035,12 +4035,12 @@ VisitResult FindGeometryByShaderFlags(NiAVObject* apAVObject, NiAVObject*& visit
         } else {
             NiNode* pnode = apAVObject->AsNode();
             if (pnode) {
-                const uint32_t icount = pnode->children.size;
+                const uint32_t icount = pnode->m_kChildren.m_usSize;
                 for (uint32_t childIndex = 0; childIndex < icount; ++childIndex) {
                     if (econtrol == kStop) {
                         break;
                     }
-                    NiAVObject* child = pnode->children.data[childIndex].pointer;
+                    NiAVObject* child = pnode->m_kChildren.m_pBase[childIndex].m_pObject;
                     econtrol = FindGeometryByShaderFlags(child, visitor);
                 }
             }
@@ -4072,19 +4072,19 @@ struct NiAVObject
 
 struct SceneObjectArray
 {
-	NiAVObject** m_data;
-	unsigned short m_capacity;
-	unsigned short m_size;
+	NiAVObject** m_pBase;
+	unsigned short m_usMaxSize;
+	unsigned short m_usSize;
 };
 
 struct SceneNode
 {
 	void* m_vtable;
 	unsigned long long m_unk008;
-	unsigned long long m_unk010;
-	unsigned long long m_unk018;
-	unsigned long long m_unk020;
-	unsigned long long m_unk028;
+	unsigned long long m_kName;
+	unsigned long long m_spControllers;
+	unsigned long long pExtra;
+	unsigned long long m_pkParent;
 	unsigned long long m_unk030;
 	unsigned long long m_unk038;
 	unsigned long long m_unk040;
@@ -4111,9 +4111,9 @@ struct SceneNode
 	unsigned long long m_unk0E8;
 	unsigned long long m_unk0F0;
 	unsigned long long m_unk0F8;
-	unsigned long long m_unk100;
-	unsigned long long m_unk108;
-	unsigned long long m_unk110;
+	unsigned long long m_spCollisionObject;
+	unsigned long long m_uFlags;
+	unsigned long long uiUserData;
 	unsigned long long m_unk118;
 	unsigned long long m_unk120;
 	SceneObjectArray m_children;
@@ -4137,10 +4137,10 @@ int BSVisit_TraverseScenegraphGeometries_BSVisitControl(NiAVObject* apAVObject, 
 			SceneNode* pnode = apAVObject->IsNode();
 			if (pnode)
 			{
-				unsigned int icount = pnode->m_children.m_size;
+				unsigned int icount = pnode->m_children.m_usSize;
 				for (unsigned int i = 0; i < icount && econtrol != BSVisit::Stop; ++i)
 				{
-					NiAVObject* child = pnode->m_children.m_data[i];
+					NiAVObject* child = pnode->m_children.m_pBase[i];
 					econtrol = BSVisit_TraverseScenegraphGeometries_BSVisitControl(child, visitor);
 				}
 			}
@@ -4171,9 +4171,9 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
+    NiAVObject** m_kChildren_m_pBase;    // 0x128
+    uint16_t m_kChildren_m_usMaxSize;              // 0x130
+    uint16_t m_kChildren_m_usSize;                 // 0x132
 };
 
 // Visits one leaf; 1 stops the walk.
@@ -4187,11 +4187,11 @@ int BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(NiAVObject* apAVObject,
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSShaderUtil_lambda_053cdb09_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == BSVisit::Stop)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(child, visitor);
             }
         }
@@ -4225,7 +4225,7 @@ class NiObjectNET : public NiObject {
 public:
     BSFixedString m_kName;
     NiPointer<NiTimeController> m_spControllers;
-    NiExtraDataContainer* m_pExtra;
+    NiExtraDataContainer* pExtra;
 };
 
 class NiAVObject : public NiObjectNET {
@@ -4310,7 +4310,7 @@ public:
 
 class BSGeometry : public NiAVObject {
 public:
-    NiBound m_kModelBound;
+    NiBound kModelBound;
     NiPointer<NiShadeProperty> m_spEffectState;
     NiPointer<NiShadeProperty> m_spShaderProperty;
 };
@@ -4323,12 +4323,12 @@ enum BSVisitControl {
 };
 
 struct GeometryVisitor {
-    void* pData;
+    void* f;
     BSVisitControl operator()(BSGeometry* apGeometry) const
     {
         NiShadeProperty* pProperty = apGeometry->m_spShaderProperty;
         if (pProperty)
-            pProperty->Apply(pData);
+            pProperty->Apply(f);
         return BSVISIT_CONTINUE;
     }
 };
@@ -4475,9 +4475,9 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
+    NiAVObject** m_kChildren_m_pBase;    // 0x128
+    uint16_t m_kChildren_m_usMaxSize;              // 0x130
+    uint16_t m_kChildren_m_usSize;                 // 0x132
 };
 
 // Visits one leaf; 1 stops the walk.
@@ -4491,11 +4491,11 @@ int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(NiAVObject* apAVO
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = DoSetProjectedUVColor_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == BSVisit::Stop)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(child, visitor);
             }
         }
@@ -4525,9 +4525,9 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
+    NiAVObject** m_kChildren_m_pBase;    // 0x128
+    uint16_t m_kChildren_m_usMaxSize;              // 0x130
+    uint16_t m_kChildren_m_usSize;                 // 0x132
 };
 
 // Visits one leaf; 1 stops the walk.
@@ -4541,11 +4541,11 @@ int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(NiAVObject* apAVOb
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = DoSetProjectedUVData_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == BSVisit::Stop)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(child, visitor);
             }
         }
@@ -4575,9 +4575,9 @@ public:
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;    // 0x128
-    uint16_t capacity;              // 0x130
-    uint16_t count;                 // 0x132
+    NiAVObject** m_kChildren_m_pBase;    // 0x128
+    uint16_t m_kChildren_m_usMaxSize;              // 0x130
+    uint16_t m_kChildren_m_usSize;                 // 0x132
 };
 
 // Visits one leaf; 1 stops the walk.
@@ -4591,11 +4591,11 @@ int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(NiAVObject* apAV
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = DoSetProjectedUVParams_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
                 if (econtrol == BSVisit::Stop)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(child, visitor);
             }
         }
@@ -4625,9 +4625,9 @@ public:
 struct FlagsHolder {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
     uint64_t unk28;
     uint64_t flags;
 };
@@ -4639,9 +4639,9 @@ struct Geometry {
 
 struct Node {
     uint8_t unk00[0x128];
-    NiAVObject** children;
-    uint16_t capacity;
-    uint16_t count;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 struct RetrieveShadowFlagFunctor {
@@ -4663,12 +4663,12 @@ int BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(NiAVObject* a
             if (visitor->bShadowReceiverFound != 0 && visitor->bShadowCasterFound != 0)
                 return BSVisit::Stop;
         } else if (Node* pnode = apAVObject->IsNode()) {
-            uint32_t icount = pnode->count;
+            uint32_t icount = pnode->m_kChildren_m_usSize;
             uint32_t i = 0;
             for (; i < icount; ++i) {
                 if (result == 1)
                     break;
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 result = BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(child, visitor);
             }
         }
@@ -4819,37 +4819,37 @@ struct QueueItem {
 
 // A block of 32 elements; the link to the next block is stored right after the last element.
 struct QueueBlock {
-    QueueItem items[32];
+    QueueItem cBuffer[32];
 
-    QueueItem* End() { return items + 32; }
+    QueueItem* End() { return cBuffer + 32; }
     QueueBlock*& Next() { return *(QueueBlock**)End(); }
 };
 
 // A FIFO queue stored in a chain of blocks, with a list of spare blocks.
 struct BlockQueue {
-    void* unk00;
-    QueueBlock* first;
-    QueueBlock** tail;
-    QueueBlock* last;
-    QueueBlock* spare;
-    QueueItem* back;
-    QueueItem* front;
-    uint32_t count;
+    void* pScrapHeap;
+    QueueBlock* pHead;
+    QueueBlock** ppTail;
+    QueueBlock* pCurr;
+    QueueBlock* pAvail;
+    QueueItem* pCurrAddPos;
+    QueueItem* pCurrHeadPos;
+    uint32_t Size;
 
     // Unlinks and frees the first block; the next block's start becomes the front.
     void PopBlock()
     {
-        QueueBlock* next = first->Next();
-        if (first == last) {
-            back = 0;
-            front = 0;
-            tail = &first;
-            last = 0;
+        QueueBlock* next = pHead->Next();
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            front = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
-        BSTObjectArenaScrapAlloc_Deallocate(first);
-        first = next;
+        BSTObjectArenaScrapAlloc_Deallocate(pHead);
+        pHead = next;
     }
 
     void BSTObjectArenaScrapAlloc_Deallocate(QueueBlock* block);
@@ -4860,35 +4860,35 @@ struct BlockQueue {
 // Empties the queue: drops every element, frees the used blocks and the spare ones, then finishes with BSTObjectArenaScrapAllocBase_dtor.
 void BlockQueue::BSTObjectArena_dtor_BSShaderUtil()
 {
-    while (count != 0) {
-        QueueBlock* block = first;
-        ++front;
+    while (Size != 0) {
+        QueueBlock* block = pHead;
+        ++pCurrHeadPos;
         QueueItem* end = block->End();
-        if (front >= end) {
+        if (pCurrHeadPos >= end) {
             QueueBlock* next = *(QueueBlock**)end;
-            if (block == last) {
-                back = 0;
-                front = 0;
-                tail = &first;
-                last = 0;
+            if (block == pCurr) {
+                pCurrAddPos = 0;
+                pCurrHeadPos = 0;
+                ppTail = &pHead;
+                pCurr = 0;
             } else {
-                front = next->items;
+                pCurrHeadPos = next->cBuffer;
             }
             BSTObjectArenaScrapAlloc_Deallocate(block);
-            first = next;
+            pHead = next;
         }
-        --count;
+        --Size;
     }
-    while (first)
+    while (pHead)
         PopBlock();
-    last = 0;
-    back = 0;
-    front = 0;
-    tail = &first;
-    while (spare) {
-        QueueBlock* next = spare->Next();
-        BSTObjectArenaScrapAlloc_Deallocate(spare);
-        spare = next;
+    pCurr = 0;
+    pCurrAddPos = 0;
+    pCurrHeadPos = 0;
+    ppTail = &pHead;
+    while (pAvail) {
+        QueueBlock* next = pAvail->Next();
+        BSTObjectArenaScrapAlloc_Deallocate(pAvail);
+        pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor();
 }
@@ -5309,20 +5309,20 @@ struct Geometry
 };
 
 // src: reasoned
-struct ColorVisitor
+struct DoSetProjectedUVParams
 {
     int32_t DoSetProjectedUVParams_operator_call(Geometry* geometry);
 
-    const NiColorA* color; // 0x00
+    const NiColorA* rParams; // 0x00
 };
 
 // Sets the colour on the geometry's property when it is one of the two matching classes. Always continues.
-int32_t ColorVisitor::DoSetProjectedUVParams_operator_call(Geometry* apAVObject)
+int32_t DoSetProjectedUVParams::DoSetProjectedUVParams_operator_call(Geometry* apAVObject)
 {
     Property_14282464* pprop = apAVObject->property;
     if (pprop && (pprop->GetRTTI() == &BSLightingShaderProperty_ms_RTTI || pprop->GetRTTI() == &BSGrassShaderProperty_ms_RTTI))
     {
-        pprop->color = *color;
+        pprop->color = *rParams;
     }
     return BSVisit::Continue;
 }
@@ -5421,8 +5421,8 @@ Bucket* BSTObjectArena_Allocate_BSShaderUtil()
 // @f4 0x1428247e0  bscore/BSTObjectArena.h:554
 // src: reasoned name. A block of a chunked queue: 0x20100 bytes of items, then the link to the next block.
 struct QueueBlock200 {
-    char items[0x20100];    // 000
-    QueueBlock200* next;  // 20100
+    char cBuffer[0x20100];    // 000
+    QueueBlock200* pNext;  // 20100
 };
 
 // src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
@@ -5454,9 +5454,9 @@ public:
     {
         char* item = readPosition;
         if (last) {
-            char* end = last->items + sizeof(last->items);
-            if (item >= end && last->next) {
-                item = reinterpret_cast<char*>(last->next);
+            char* end = last->cBuffer + sizeof(last->cBuffer);
+            if (item >= end && last->pNext) {
+                item = reinterpret_cast<char*>(last->pNext);
             }
         }
         return item;
@@ -5507,36 +5507,36 @@ struct Item {
 };
 
 struct Page {
-    Item items[32];
-    Page* next;
+    Item cBuffer[32];
+    Page* pNext;
 };
 
 struct ChunkQueue {
-    void* alloc;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    Item* headPtr;
-    Item* curItem;
-    uint32_t count;
+    void* pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    Item* pCurrAddPos;
+    Item* pCurrHeadPos;
+    uint32_t Size;
 
     void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == tail) {
-            headPtr = NULL;
-            curItem = NULL;
-            tailNext = &head;
-            tail = NULL;
+        if (cur == pCurr) {
+            pCurrAddPos = NULL;
+            pCurrHeadPos = NULL;
+            ppTail = &pHead;
+            pCurr = NULL;
         } else {
-            curItem = next->items;
+            pCurrHeadPos = next->cBuffer;
         }
         if (freePages) {
             BSTObjectArenaScrapAlloc_Deallocate(this, cur);
         } else {
-            cur->next = freeList;
-            freeList = head;
+            cur->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
 
     void Clear(bool freePages);
@@ -5545,26 +5545,26 @@ struct ChunkQueue {
 // Clears all active arena entries and either returns pages to free list or frees them.
 // src: PC_PDB_2019 0x142824880
 void ChunkQueue::Clear(bool abFreeMemory) {
-    while (count != 0) {
-        Page* cur = head;
-        ++curItem;
-        if (curItem >= &cur->items[32]) {
-            PopFrontPage(cur, cur->next, abFreeMemory);
+    while (Size != 0) {
+        Page* cur = pHead;
+        ++pCurrHeadPos;
+        if (pCurrHeadPos >= &cur->cBuffer[32]) {
+            PopFrontPage(cur, cur->pNext, abFreeMemory);
         }
-        --count;
+        --Size;
     }
-    while (head != NULL) {
-        PopFrontPage(head, head->next, abFreeMemory);
+    while (pHead != NULL) {
+        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
     }
-    tail = NULL;
-    headPtr = NULL;
-    curItem = NULL;
-    tailNext = &head;
+    pCurr = NULL;
+    pCurrAddPos = NULL;
+    pCurrHeadPos = NULL;
+    ppTail = &pHead;
     if (abFreeMemory) {
-        while (freeList != NULL) {
-            Page* next = freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(this, freeList);
-            freeList = next;
+        while (pAvail != NULL) {
+            Page* next = pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
+            pAvail = next;
         }
     }
 }
@@ -5630,9 +5630,9 @@ public:
 };
 
 struct DepthStencilExtraState {
-    uint32_t flags;       // +0x00
+    uint32_t uiDirty;       // +0x00
     uint8_t  pad[0xb0 - 0x04];  // +0x04
-    uint32_t extraMode;   // +0xb0
+    uint32_t eDepthStencilExMode;   // +0xb0
 };
 
 // The depth-stencil state block sits 0x1b70 bytes past the current-state
@@ -5649,9 +5649,9 @@ void Renderer::DepthStencilStateSetExMode(DepthStencilExtraMode aeMode)
         rshadowState = reinterpret_cast<DepthStencilExtraState*>(BSGraphics_pDefaultContext + 0x1b70);
 
     const uint32_t value = static_cast<uint32_t>(aeMode);
-    if (rshadowState->extraMode != value) {
-        rshadowState->flags |= 4u;
-        rshadowState->extraMode = value;
+    if (rshadowState->eDepthStencilExMode != value) {
+        rshadowState->uiDirty |= 4u;
+        rshadowState->eDepthStencilExMode = value;
     }
 }
 
@@ -5667,24 +5667,24 @@ void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_DestructItems()
 // @f4 0x142824ad0  bscore/BSTObjectArena.h:535
 struct ResultPair
 {
-    uint64_t value;
-    uint64_t unk08;
+    uint64_t pCurrPos;
+    uint64_t pCurrPage;
 };
 
 struct SourceObject
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pScrapHeap;
+    uint64_t pHead;
+    uint64_t ppTail;
+    uint64_t pCurr;
+    uint64_t pAvail;
+    uint64_t pCurrAddPos;
 };
 
 ResultPair* BSTObjectArena_End_BSShaderUtil(SourceObject* source, ResultPair* result)
 {
-    uint64_t base = source->unk18;
-    uint64_t pcurrPos = source->unk28;
+    uint64_t base = source->pCurr;
+    uint64_t pcurrPos = source->pCurrAddPos;
 
     if (base != 0)
     {
@@ -5697,8 +5697,8 @@ ResultPair* BSTObjectArena_End_BSShaderUtil(SourceObject* source, ResultPair* re
         }
     }
 
-    result->value = pcurrPos;
-    result->unk08 = 0;
+    result->pCurrPos = pcurrPos;
+    result->pCurrPage = 0;
     return result;
 }
 
@@ -5712,7 +5712,7 @@ unsigned int BSShaderManager_GetDebugMode()
 // @f4 0x142824b20  bsshader/shaders/BSLightingShaderProperty.h:561
 struct NiColor
 {
-    float x, y, z;
+    float r, g, b;
 };
 
 struct BSLightingShaderProperty
@@ -5730,9 +5730,9 @@ NiColor* BSLightingShaderProperty::BSLightingShaderProperty_GetEmitColor(NiColor
 {
     float s = fEmitColorScale;
     *out = *pEmitColor;
-    out->x *= s;
-    out->y *= s;
-    out->z *= s;
+    out->r *= s;
+    out->g *= s;
+    out->b *= s;
     return out;
 }
 
@@ -5741,17 +5741,17 @@ NiColor* BSLightingShaderProperty::BSLightingShaderProperty_GetEmitColor(NiColor
 struct Unk142824B70 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint16_t unk28;
+    uint64_t m_kName;
+    uint64_t m_spControllers;
+    uint64_t pExtra;
+    uint16_t m_uFlags;
 };
 
-static_assert(offsetof(Unk142824B70, unk28) == 0x28, "flag word offset");
+static_assert(offsetof(Unk142824B70, m_uFlags) == 0x28, "flag word offset");
 
 // Returns bit 15 of the flag word.
 unsigned int NiAlphaProperty_GetEnableEditorAlphaRef(const Unk142824B70* obj) {
-    return obj->unk28 >> 15;
+    return obj->m_uFlags >> 15;
 }
 
 // @f4 0x142824b80  bsshader/BSBatchRenderer.h:479
@@ -5821,13 +5821,13 @@ bool ScrapPointerArray::BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Initi
 
 // @f4 0x142824bf0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup {
-struct BSTArray_TriShape { char pad00[0x18]; unsigned int iSize; };   // the members used here
+struct BSTArray_BSGraphics_TriShape_ptr_BSScrapArrayAllocator { char pad00[0x18]; unsigned int iSize; };   // the members used here
 
 uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
-void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup(BSTArray_TriShape* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
+void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup(BSTArray_BSGraphics_TriShape_ptr_BSScrapArrayAllocator* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -5861,14 +5861,14 @@ class NiAVObject {
 public:
     bool IsHidden();
 
-    void* vtable;
+    void* pScrapHeap;
     uint8_t pad8[0x30];
-    uint32_t flags;
+    uint32_t Size;
 };
 
 bool NiAVObject::IsHidden()
 {
-    return flags == 0;
+    return Size == 0;
 }
 }   // namespace ns_BSTObjectArena_QEmpty_BSShaderUtil
 
@@ -6070,10 +6070,10 @@ struct Record {
     __int64 unk28;
     __int64 unk30;
     __int64 unk38;
-    __int64 unk40;
-    __int64 unk48;
-    int value;  // 0x50
-    int unk54;
+    __int64 spCamera;
+    __int64 spAccumulator;
+    int iShadowMap;  // 0x50
+    int iShadowMapIndex;
     int unk58;
     int unk5C;
     int unk60;
@@ -6098,16 +6098,16 @@ struct Record {
     int unkAC;
     int unkB0;
     int unkB4;
-    int unkB8;
-    int unkBC;
+    int kClipPlanes_m_uiActivePlanes;
+    int kClipPlanes_m_uiBasePlaneStates;
     int unkC0;
     int unkC4;
-    int unkC8;
-    int unkCC;
-    int unkD0;
-    int unkD4;
-    int unkD8;
-    int unkDC;
+    int fUnitsPerTexel;
+    int iUnitsPerTexel;
+    int kShadowMapRect_m_left;
+    int kShadowMapRect_m_right;
+    int kShadowMapRect_m_top;
+    int kShadowMapRect_m_bottom;
     int unkE0;
     int unkE4;
     int unkE8;
@@ -6173,7 +6173,7 @@ struct BSShadowLight {
 
 // Returns the value field of the indexed record.  src: indexed table, stride 0xf0.
 int BSShadowLight::QShadowMap(uint32_t index) {
-    return lShadowMapData_pBuffer[index].value;
+    return lShadowMapData_pBuffer[index].iShadowMap;
 }
 
 // @f4 0x142824d70  bsshader/shaders/BSDFLightShader.h:63
@@ -6190,40 +6190,40 @@ namespace ns_BSTObjectArena_RemoveHeadPage_BSShaderUtil {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
 
 struct Page {
-    uint8_t items[0x20100];
-    Page* next;
+    uint8_t cBuffer[0x20100];
+    Page* pNext;
 };
 
 struct ChunkQueue {
-    uint64_t unk00;
-    Page* head;
-    Page** tailNext;
-    Page* tail;
-    Page* freeList;
-    uint8_t* headPtr;
-    uint8_t* curItem;
-    uint32_t count;
+    uint64_t pScrapHeap;
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    uint8_t* pCurrAddPos;
+    uint8_t* pCurrHeadPos;
+    uint32_t Size;
 };
 
 // src: reasoned name
 void PopFrontPage(ChunkQueue* queue, bool abFreeMemory) {
-    Page* cur = queue->head;
-    Page* next = cur->next;
-    if (cur == queue->tail) {
-        queue->tailNext = &queue->head;
-        queue->headPtr = 0;
-        queue->curItem = 0;
-        queue->tail = 0;
+    Page* cur = queue->pHead;
+    Page* next = cur->pNext;
+    if (cur == queue->pCurr) {
+        queue->ppTail = &queue->pHead;
+        queue->pCurrAddPos = 0;
+        queue->pCurrHeadPos = 0;
+        queue->pCurr = 0;
     } else {
-        queue->curItem = next->items;
+        queue->pCurrHeadPos = next->cBuffer;
     }
     if (abFreeMemory) {
         BSTObjectArenaScrapAlloc_Deallocate(queue, cur);
     } else {
-        cur->next = queue->freeList;
-        queue->freeList = queue->head;
+        cur->pNext = queue->pAvail;
+        queue->pAvail = queue->pHead;
     }
-    queue->head = next;
+    queue->pHead = next;
 }
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSShaderUtil
 
@@ -6242,24 +6242,24 @@ struct Block
 struct Pool
 {
     unsigned char pad_0[0x10];
-    Block** tail;
-    Block* current;
-    Block* recycled;
-    unsigned char* cursor;
-    Block* first;
-    unsigned int allocCount;
+    Block** ppTail;
+    Block* pCurr;
+    Block* pAvail;
+    unsigned char* pCurrAddPos;
+    Block* pCurrHeadPos;
+    unsigned int Size;
 };
 
 // src: reasoned name
 void* PoolAlloc(Pool* pool)
 {
-    Block* block = pool->current;
-    if (block == 0 || pool->cursor == block->data + 0x20100)
+    Block* block = pool->pCurr;
+    if (block == 0 || pool->pCurrAddPos == block->data + 0x20100)
     {
-        Block* fresh = pool->recycled;
+        Block* fresh = pool->pAvail;
         if (fresh != 0)
         {
-            pool->recycled = fresh->next;
+            pool->pAvail = fresh->next;
         }
         else
         {
@@ -6269,20 +6269,20 @@ void* PoolAlloc(Pool* pool)
         {
             Block** link = &fresh->next;
             *link = 0;
-            Block** oldTail = pool->tail;
+            Block** oldTail = pool->ppTail;
             *oldTail = fresh;
-            pool->tail = link;
+            pool->ppTail = link;
         }
-        pool->current = fresh;
-        pool->cursor = fresh->data;
-        if (pool->first == 0)
+        pool->pCurr = fresh;
+        pool->pCurrAddPos = fresh->data;
+        if (pool->pCurrHeadPos == 0)
         {
-            pool->first = fresh;
+            pool->pCurrHeadPos = fresh;
         }
     }
-    unsigned char* result = pool->cursor;
-    ++pool->allocCount;
-    pool->cursor = result + 0x1008;
+    unsigned char* result = pool->pCurrAddPos;
+    ++pool->Size;
+    pool->pCurrAddPos = result + 0x1008;
     return result;
 }
 }   // namespace ns_BSTObjectArena_Reserve_BSShaderUtil

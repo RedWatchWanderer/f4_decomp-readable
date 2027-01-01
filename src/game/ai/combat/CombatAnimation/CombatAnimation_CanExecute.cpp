@@ -44,11 +44,11 @@ protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData);
 
 public:
-    NiPointer<TESObjectREFR> spSource;
-    NiPointer<TESObjectREFR> spTarget;
+    NiPointer<TESObjectREFR> spRef;
+    NiPointer<TESObjectREFR> spTargetRef;
     BGSAction* pAction;
     ACTIONPRIORITY ePriority;
-    Data kData;
+    Data ActionData;
 };
 
 // The two names of a BGSActionData; a base (not members) because the game builds them before the vtable store.
@@ -202,7 +202,7 @@ CombatAnimation::CombatAnimation(Actor* apActor, ANIM aeAnim, ActionInput::Data 
 
 bool CombatAnimation::CanExecute() const
 {
-    return BSTSingletonSDMBase_pinstanceS_TESIdleManager->HasAction(ActionData.spSource.m_pObject, ActionData.pAction);
+    return BSTSingletonSDMBase_pinstanceS_TESIdleManager->HasAction(ActionData.spRef.m_pObject, ActionData.pAction);
 }
 
 // src: PC_PDB_2019 0x140ffa350

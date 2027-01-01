@@ -121,13 +121,13 @@ namespace GameScript {
 class CombatEventHandler;
 // The callback keeps the handler and target by value and borrows the hit details.
 struct DispatchFunctor {
-  CombatEventHandler *handler;
-  TESObjectREFR *target;
-  TESObjectREFR *&cause;
-  TESForm *&source;
-  TESForm *&projectile;
-  bool &powerHit, &sneakHit, &bashHit, &hitBlocked;
-  const TESHitEvent &event;
+  CombatEventHandler *__this;
+  TESObjectREFR *rtarget;
+  TESObjectREFR *&pcause;
+  TESForm *&psource;
+  TESForm *&pprojectile;
+  bool &bpowerHit, &bsneakHit, &bbashHit, &bhitBlocked;
+  const TESHitEvent &arEvt;
 };
 class FuncBase {
 public:
@@ -148,28 +148,28 @@ struct FuncImpl : FuncImplBase {
       : functor(capture), allocator(a) {}
 };
 struct Function {
-  char space[0x18];
-  FuncBase *impl;
+  char Functor__Space[0x18];
+  FuncBase *Functor__Impl;
   __forceinline Function(const DispatchFunctor &capture) {
     void *mem = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(sizeof(FuncImpl), 8);
-    impl = reinterpret_cast<FuncBase *>(
+    Functor__Impl = reinterpret_cast<FuncBase *>(
         mem ? new (mem) FuncImpl(capture, BSTThreadScrapSTLAllocator<void>()) : 0);
   }
   ~Function() {
-    if (impl)
-      impl->Delete_this(impl != reinterpret_cast<FuncBase *>(space));
+    if (Functor__Impl)
+      Functor__Impl->Delete_this(Functor__Impl != reinterpret_cast<FuncBase *>(Functor__Space));
   }
 };
 template <class T> class DispatchAndClean : public IAliasFunctor {
 public:
   __forceinline DispatchAndClean(IObjectHandlePolicy &arPolicy, RegistrationMap &arMap,
                                  const DispatchFunctor &capture)
-      : pHandlePolicy(&arPolicy), pMap(&arMap), kCallback(capture) {}
+      : HandlePolicy(&arPolicy), rMap(&arMap), Functor(capture) {}
   ~DispatchAndClean() {}
   virtual BSContainer::ForEachResult operator()(const BGSRefAlias &arRefAlias);
-  IObjectHandlePolicy *pHandlePolicy;
-  RegistrationMap *pMap;
-  Function kCallback;
+  IObjectHandlePolicy *HandlePolicy;
+  RegistrationMap *rMap;
+  Function Functor;
 };
 } // namespace GameScript
 
@@ -259,10 +259,10 @@ static inline void DispatchHits(FilterTable &table, BSScript::IVirtualMachine *v
 // @f4-second-body 0x1412f0af0
 void BGSGameScriptCombatEventHandler_lambda_7afa60fa_operator_call(const GameScript::DispatchFunctor *self, const RegistrationPtr &apHitList) {
   GameScript::Internal::HitRegistrationList *list = apHitList.ptr;
-  BSScript::IVirtualMachine *vm = self->handler->pVM;
-  DispatchHits(list->registrations, vm, self->target, self->cause, self->source, self->projectile,
-               self->powerHit, self->sneakHit, self->bashHit, self->hitBlocked,
-               TESHitEvent_GetMaterial(&self->event));
+  BSScript::IVirtualMachine *vm = self->__this->pVM;
+  DispatchHits(list->registrations, vm, self->rtarget, self->pcause, self->psource, self->pprojectile,
+               self->bpowerHit, self->bsneakHit, self->bbashHit, self->bhitBlocked,
+               TESHitEvent_GetMaterial(&self->arEvt));
 }
 
 // The registration lookup takes the hit map, key and callback by reference.

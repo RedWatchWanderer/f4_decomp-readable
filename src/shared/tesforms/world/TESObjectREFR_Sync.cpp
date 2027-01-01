@@ -52,10 +52,10 @@ namespace ns_TESObjectREFR_Sync_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -65,10 +65,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESObjectREFR_Sync_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -764,10 +764,10 @@ namespace ns_TESObjectREFR_Sync_lambda_73c503c4_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -777,10 +777,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESObjectREFR_Sync_lambda_73c503c4_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -858,7 +858,7 @@ class NiObjectNET : public NiObject
 public:
     const char* m_kName;
     NiPointer<NiTimeController> m_spControllers;
-    NiExtraData** m_ppkExtra;
+    NiExtraData** pExtra;
 };
 
 
@@ -941,8 +941,8 @@ struct REFRSyncController
     uint64_t base3;
     uint64_t base4;
     uint64_t base5;
-    uint64_t base6;
-    uint64_t base7;
+    uint64_t m_pkTarget;
+    uint64_t m_spNext;
     uint32_t hTarget;
     uint32_t hSource;
     void* spSourceObject;
@@ -997,11 +997,11 @@ struct NiTimeControllerBase
     uint8_t unk08[0x48 - 0x08];
 };
 
-struct Handle
+struct BSPointerHandle_TESObjectREFR
 {
-    Handle(const Handle& rhs) : iHandle(rhs.iHandle) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& rhs) : iBits(rhs.iBits) {}
 
-    uint32_t iHandle;
+    uint32_t iBits;
 };
 
 struct LocalNiRefObject
@@ -1037,26 +1037,26 @@ struct NiTransform
     __m128 m_Translate;
 };
 
-struct LocalREFRSyncController
+struct TESObjectREFRSync_REFRSyncController
 {
-    LocalREFRSyncController(Handle ahSource, LocalNiRefObject* apSourceObject,
-                                 LocalNiRefObject* apSource, Handle ahTarget,
+    TESObjectREFRSync_REFRSyncController(BSPointerHandle_TESObjectREFR ahSource, LocalNiRefObject* apSourceObject,
+                                 LocalNiRefObject* apSource, BSPointerHandle_TESObjectREFR ahTarget,
                                  NiObjectNET* apTarget, const NiTransform& arTrans,
                                  bool abSyncTranslation);
 
     NiTimeControllerBase kController;
-    Handle hTarget;
-    Handle hSource;
+    BSPointerHandle_TESObjectREFR hTarget;
+    BSPointerHandle_TESObjectREFR hSource;
     NiPointer spSourceObject;
     NiPointer spSource;
     NiTransform ExtraTrans;
     bool bSyncTranslation;
 };
 
-LocalREFRSyncController::LocalREFRSyncController(Handle ahSource,
+TESObjectREFRSync_REFRSyncController::TESObjectREFRSync_REFRSyncController(BSPointerHandle_TESObjectREFR ahSource,
                                                            LocalNiRefObject* apSourceObject,
                                                            LocalNiRefObject* apSource,
-                                                           Handle ahTarget,
+                                                           BSPointerHandle_TESObjectREFR ahTarget,
                                                            NiObjectNET* apTarget,
                                                            const NiTransform& arTrans,
                                                            bool abSyncTranslation)

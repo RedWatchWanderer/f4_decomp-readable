@@ -37,12 +37,12 @@ void hkVisualDebugger_createClient(uint8_t *, uint8_t *, uint8_t *, uint8_t *);
 extern "C" __declspec(dllimport) uint8_t * __stdcall TlsGetValue(uint32_t);
 
 inline bool IsOk(uint8_t *s) { uint8_t r[8]; return *(char *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)s + 0x20)))(s,r) != 0; }
-struct StrArr {
+struct hkStringBuf {
     char *m_data; int m_size; int m_capacityAndFlags;
-    StrArr(char *p, int size, int cap) : m_data(p), m_size(size), m_capacityAndFlags(cap | 0x80000000) {}
+    hkStringBuf(char *p, int size, int cap) : m_data(p), m_size(size), m_capacityAndFlags(cap | 0x80000000) {}
 };
 struct StrBuf {
-    StrArr m_string; char m_storage[128];
+    hkStringBuf m_string; char m_storage[128];
     StrBuf() : m_string(m_storage, 0, 128) { m_string.m_size = 1; m_storage[0] = 0; }
 };
 void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *incommingMemory)
@@ -133,10 +133,10 @@ class hkServerProcessHandler;
 struct hkVisualDebugger {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_server;
     uint64_t unk18;
-    hkVisualDebuggerClient* slots;
-    uint32_t count;
+    hkVisualDebuggerClient* m_clients_m_data;
+    uint32_t m_clients_m_size;
     void endCapture();
 };
 
@@ -144,10 +144,10 @@ void hkVisualDebugger_deleteClient(hkVisualDebugger* container, int index);
 
 void hkVisualDebugger::endCapture()
 {
-    int index = static_cast<int>(count) - 1;
+    int index = static_cast<int>(m_clients_m_size) - 1;
     for (; index >= 0; --index)
     {
-        if (slots[index].m_socket == 0)
+        if (m_clients_m_data[index].m_socket == 0)
             hkVisualDebugger_deleteClient(this, index);
     }
 }
@@ -323,32 +323,32 @@ void hkArrayUtil_reserveMore(void*,ElementArray*,uint32_t);
 void hkStringPtr_ctor(Element*);
 void hkStringPtr_operator_assign_char(void* item, void* source);
 
-struct Object {
-    void* items;
-    int32_t size;
-    uint32_t capacityBits;
+struct hkArray_hkStringPtr {
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct hkVisualDebugger {
     uint8_t unk00[0x88];
-    Object array;
+    hkArray_hkStringPtr array;
     void addRequiredProcess(void* source);
 };
 
 void hkVisualDebugger::addRequiredProcess(void* processName)
 {
-    Object* array = &this->array;
+    hkArray_hkStringPtr* array = &this->array;
 
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ElementArray*)array, 8);
 
-    void** slot = (void**)((char*)array->items + (int64_t)array->size * 8);
+    void** slot = (void**)((char*)array->m_data + (int64_t)array->m_size * 8);
     if (slot != 0)
         hkStringPtr_ctor((Element*)slot);
 
-    void** target = (void**)((char*)array->items + (int64_t)array->size * 8);
-    int32_t newSize = array->size + 1;
-    array->size = newSize;
+    void** target = (void**)((char*)array->m_data + (int64_t)array->m_size * 8);
+    int32_t newSize = array->m_size + 1;
+    array->m_size = newSize;
     hkStringPtr_operator_assign_char(target, processName);
 }
 }   // namespace ns_hkVisualDebugger_addRequiredProcess
@@ -1195,25 +1195,25 @@ struct hkStringPtr {
     uint64_t m_stringAndFlag;
 };
 
-struct ElementArray {
-    hkStringPtr* items;
-    int32_t count;
-    uint32_t capacityBits;
+struct hkArrayBase_hkStringPtr {
+    hkStringPtr* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(void* lock, ElementArray* array, uint32_t itemSize);
+void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkStringPtr* array, uint32_t itemSize);
 void hkStringPtr_ctor(hkStringPtr* element);
 
-hkStringPtr* hkArrayBase_hkStringPtr_expandOne(ElementArray* array, void* alloc)
+hkStringPtr* hkArrayBase_hkStringPtr_expandOne(hkArrayBase_hkStringPtr* array, void* alloc)
 {
-    if (array->count == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 8);
 
-    hkStringPtr* slot = &array->items[array->count];
+    hkStringPtr* slot = &array->m_data[array->m_size];
     if (slot != 0)
         hkStringPtr_ctor(slot);
 
-    return &array->items[array->count++];
+    return &array->m_data[array->m_size++];
 }
 }   // namespace ns_hkArrayBase_hkStringPtr_expandOne
 
@@ -1359,21 +1359,21 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 LocalHashSlot* hkArrayBase_hkProcess_reserve(LocalHashTable* table, LocalHashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -1383,7 +1383,7 @@ LocalHashSlot* hkArrayBase_hkProcess_reserve(LocalHashTable* table, LocalHashSlo
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }

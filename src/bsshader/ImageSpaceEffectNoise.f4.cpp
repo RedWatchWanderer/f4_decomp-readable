@@ -51,7 +51,7 @@ public:
     void SetEffectInputs(int aiIndex, int aiInputs, BSGraphics::TextureFilterMode aeFilter);
 
     uint8_t unk08[0x28 - 0x08];
-    NiTPrimitiveArray<ImageSpaceShaderParam*> kEffectParams;
+    NiTPrimitiveArray<ImageSpaceShaderParam*> pEffectParamList;
     NiTPrimitiveArray<void*> kTextures;
 };
 
@@ -64,13 +64,13 @@ public:
     ImageSpaceEffect* AsEffect() { return reinterpret_cast<ImageSpaceEffect*>(reinterpret_cast<char*>(this) + 0x118); }
 
     uint8_t unk000[0x120];
-    bool bEnabled;
+    bool bIsActive;
     uint8_t unk121[0x1c0 - 0x121];
-    bool bUpdated;
+    bool bUseDynamicResolution;
     uint8_t unk1C1[0x1f0 - 0x1c1];
-    int iConstantGroups;
+    int VertexConstantNamesA_iSize;
     uint8_t unk1F4[0x208 - 0x1f4];
-    int iConstantCount;
+    int PixelConstantNamesA_iSize;
 
     static ImageSpaceShader* FromEffect(ImageSpaceEffect* apEffect)
     {
@@ -96,7 +96,7 @@ public:
     void InitializeUtilityBuffers();
 
     uint8_t unk58[0x370 - 0x58];
-    bool bUtilityBuffersInitialized;
+    bool bIsLoaded;
 };
 
 // src: PC_PDB_2019 0x1428d5360
@@ -104,18 +104,18 @@ void ImageSpaceEffectNoise::Setup(ImageSpaceManager* apManager, ImageSpaceEffect
 {
     SetEffectCount(2);
     NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&kTextures, 4);
-    if (!bUtilityBuffersInitialized) {
+    if (!bIsLoaded) {
         InitializeUtilityBuffers();
     }
     ImageSpaceShaderParam* pparam = new ImageSpaceShaderParam();
     ImageSpaceShader* pshader = ImageSpaceShader::FromEffect(apManager->GetEffect(150));
-    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
-    kEffectParams.SetAt(0, pparam);
+    pparam->ResizeConstantGroup(pshader->VertexConstantNamesA_iSize - 1, pshader->PixelConstantNamesA_iSize);
+    pEffectParamList.SetAt(0, pparam);
     SetEffect(0, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
 
     pparam = new ImageSpaceShaderParam();
     pshader = ImageSpaceShader::FromEffect(apManager->GetEffect(151));
-    pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
-    kEffectParams.SetAt(1, pparam);
+    pparam->ResizeConstantGroup(pshader->VertexConstantNamesA_iSize - 1, pshader->PixelConstantNamesA_iSize);
+    pEffectParamList.SetAt(1, pparam);
     SetEffect(1, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
 }

@@ -71,7 +71,7 @@ public:
   virtual void LoadPreviewTransform();
   virtual bool IsBoundObject() const;
   uint8_t unk08[0x12];
-  uint8_t formType;
+  uint8_t cFormType;
 };
 
 struct BSReadLockedList {
@@ -104,34 +104,34 @@ struct ReadLock {
   }
 };
 
-struct ItemTuple {
-  TESBoundObject *first;
-  uint32_t second;
-  ItemTuple(TESBoundObject *f, uint32_t s) : first(f), second(s) {}
-  ItemTuple &operator=(const ItemTuple &o) {
+struct BSTTuple_TESBoundObject_ptr_unsigned_int {
+  TESBoundObject *First;
+  uint32_t Second;
+  BSTTuple_TESBoundObject_ptr_unsigned_int(TESBoundObject *f, uint32_t s) : First(f), Second(s) {}
+  BSTTuple_TESBoundObject_ptr_unsigned_int &operator=(const BSTTuple_TESBoundObject_ptr_unsigned_int &o) {
     if (&o != this) {
-      first = o.first;
-      second = o.second;
+      First = o.First;
+      Second = o.Second;
     }
     return *this;
   }
 };
 
-struct ItemTupleArray {
-  void *allocator;
-  ItemTuple *data;
-  uint32_t capacity;
+struct BSScrapArray_BSTTuple_TESBoundObject_unsigned_int {
+  void *pScrapHeap;
+  BSTTuple_TESBoundObject_ptr_unsigned_int *pBuffer;
+  uint32_t uiAllocSize;
   uint32_t pad;
-  uint32_t size;
+  uint32_t iSize;
 };
 
 struct ComponentFinder {
-  TESForm *form;
-  ItemTupleArray *outItems;
-  void *requiredItems;
-  uint32_t count;
-  uint32_t needed;
-  bool firstPass;
+  TESForm *pSearchComp;
+  BSScrapArray_BSTTuple_TESBoundObject_unsigned_int *pOutItemsA;
+  void *pRequiredItemsA;
+  uint32_t uiRequiredCount;
+  uint32_t uiStillNeeded;
+  bool EvaluatingScrapItems;
 };
 
 static __forceinline void Scan(BGSInventoryList &list, ComponentFinder &invfunc, uint32_t &needed) {
@@ -144,26 +144,26 @@ static __forceinline void Scan(BGSInventoryList &list, ComponentFinder &invfunc,
       if (ComponentFinder_operator_call(&invfunc, *it) != BSContainer::Continue)
         break;
     }
-    needed = invfunc.needed;
+    needed = invfunc.uiStillNeeded;
   }
 }
 
 // src: PC_PDB_2019 0x1402e8810
 bool ListHasItem(BGSInventoryList &arList, TESForm *apForm, uint32_t auiCount,
-                 ItemTupleArray *apOutItemA, uint32_t *apiOutNeedsMore,
+                 BSScrapArray_BSTTuple_TESBoundObject_unsigned_int *apOutItemA, uint32_t *apiOutNeedsMore,
                  void *apRequiredItemsA) {
   bool result = false;
-  if (apForm->formType == 8) {
+  if (apForm->cFormType == 8) {
     ComponentFinder invfunc;
-    invfunc.form = apForm;
-    invfunc.outItems = apOutItemA;
-    invfunc.requiredItems = apRequiredItemsA;
-    invfunc.count = auiCount;
-    invfunc.needed = auiCount;
-    invfunc.firstPass = true;
+    invfunc.pSearchComp = apForm;
+    invfunc.pOutItemsA = apOutItemA;
+    invfunc.pRequiredItemsA = apRequiredItemsA;
+    invfunc.uiRequiredCount = auiCount;
+    invfunc.uiStillNeeded = auiCount;
+    invfunc.EvaluatingScrapItems = true;
     uint32_t needed = auiCount;
     Scan(arList, invfunc, needed);
-    invfunc.firstPass = false;
+    invfunc.EvaluatingScrapItems = false;
     Scan(arList, invfunc, needed);
     result = needed == 0;
     if (!result && apiOutNeedsMore)
@@ -175,17 +175,17 @@ bool ListHasItem(BGSInventoryList &arList, TESForm *apForm, uint32_t auiCount,
       result = true;
       if (apOutItemA) {
         uint32_t idx = 0xFFFFFFFFu;
-        uint32_t n = apOutItemA->size;
+        uint32_t n = apOutItemA->iSize;
         for (uint32_t i = 0; i < n; ++i) {
           if (idx != 0xFFFFFFFFu)
             break;
-          if (obj == apOutItemA->data[i].first)
+          if (obj == apOutItemA->pBuffer[i].First)
             idx = i;
         }
         if (idx != 0xFFFFFFFFu) {
-          ItemTuple &e = apOutItemA->data[idx];
-          ItemTuple updated(apOutItemA->data[idx].first, auiCount);
-          if (e.second < auiCount)
+          BSTTuple_TESBoundObject_ptr_unsigned_int &e = apOutItemA->pBuffer[idx];
+          BSTTuple_TESBoundObject_ptr_unsigned_int updated(apOutItemA->pBuffer[idx].First, auiCount);
+          if (e.Second < auiCount)
             e = updated;
         } else {
           BSTArray_Add_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator(apOutItemA, obj, auiCount);
@@ -280,7 +280,7 @@ namespace ns_BGSTypedKeywordValueArray_9_LoadData {
 class TESFile {
 public:
     uint8_t unk00[0x2b8];
-    uint32_t uiChunkSize;
+    uint32_t m_actualChunkSize;
     bool GetChunkData(void* apBuffer, uint32_t auiMaxSize);
 };
 
@@ -301,13 +301,13 @@ public:
 class MemoryManager {
 public:
     struct AutoScrapBuffer {
-        void* pBuffer;
+        void* pPtr;
         AutoScrapBuffer(size_t auiSize, size_t auiAlign);
         ~AutoScrapBuffer();
     };
 protected:
     static void UpdateInitState(char* apMem, uint32_t* apState);
-    friend struct TypedKeywordValue;
+    friend struct BGSTypedKeywordValue_9;
 public:
     void* Allocate(size_t auiSize, uint32_t auiAlign, bool abAlign);
 };
@@ -315,9 +315,9 @@ public:
 extern "C" char MemoryManager_Instance_cbuffer[1];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
-struct TypedKeywordValue {
-    uint16_t usKeywordIndex;
-    __forceinline TypedKeywordValue() : usKeywordIndex(0xFFFF) {}
+struct BGSTypedKeywordValue_9 {
+    uint16_t KeywordIndex;
+    __forceinline BGSTypedKeywordValue_9() : KeywordIndex(0xFFFF) {}
     void* operator new[](size_t auiSize) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -337,7 +337,7 @@ static __forceinline BGSKeyword* ResolveKeyword(uint32_t auiFormID, TESForm* apF
 template <int N>
 class BGSTypedKeywordValueArray {
 public:
-    TypedKeywordValue* pArray;
+    BGSTypedKeywordValue_9* pArray;
     uint32_t uiSize;
 
     void LoadData(TESFile* apFile, TESForm* apForm);
@@ -346,17 +346,17 @@ public:
 // src: PC_PDB_2019 0x1402ea4f0
 template <>
 void BGSTypedKeywordValueArray<9>::LoadData(TESFile* apFile, TESForm* apOwner) {
-    uiSize = apFile->uiChunkSize >> 2;
+    uiSize = apFile->m_actualChunkSize >> 2;
     if (uiSize) {
-        pArray = new TypedKeywordValue[uiSize];
+        pArray = new BGSTypedKeywordValue_9[uiSize];
         MemoryManager::AutoScrapBuffer buff(static_cast<size_t>(uiSize) * 4, 8);
-        uint32_t* pIDs = static_cast<uint32_t*>(buff.pBuffer);
+        uint32_t* pIDs = static_cast<uint32_t*>(buff.pPtr);
         apFile->GetChunkData(pIDs, uiSize * 4);
         for (uint32_t i = 0; i < uiSize; ++i) {
-            TypedKeywordValue* pDst = &pArray[i];
+            BGSTypedKeywordValue_9* pDst = &pArray[i];
             BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
             if (pKw) {
-                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::RecipeFilter));
+                pDst->KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::RecipeFilter));
             }
         }
     }

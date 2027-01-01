@@ -86,18 +86,18 @@ struct Entry;
 struct BSBethesdaPlatform
 {
     char pad00[0x148];
-    std::map<uint64_t, Entry*> entries;   // 0x148
-    char lock[0x28];                                 // 0x158
+    std::map<uint64_t, Entry*> AsyncRequests;   // 0x148
+    char AsyncRequestsCS[0x28];                                 // 0x158
 
     Entry* BSPlatform_BSBethesdaPlatform_GetRequest(uint64_t key);
 };
 
 Entry* BSBethesdaPlatform::BSPlatform_BSBethesdaPlatform_GetRequest(uint64_t auiRequestId)
 {
-    CriticalSectionGuard guard(lock);
+    CriticalSectionGuard guard(AsyncRequestsCS);
     Entry* prequest = 0;
-    std::map<uint64_t, Entry*>::iterator it = entries.find(auiRequestId);
-    if (it != entries.end())
+    std::map<uint64_t, Entry*>::iterator it = AsyncRequests.find(auiRequestId);
+    if (it != AsyncRequests.end())
         prequest = it->second;
     return prequest;
 }
@@ -294,7 +294,7 @@ namespace bnet
 	public:
 		~UniquePtr();
 
-		T* pObject;
+		T* m_ptr;
 	};
 
 	namespace _impl
@@ -478,52 +478,52 @@ UniquePtr bnet_impl_UniquePtrFactory_Create_BSPlatform_BSTerminatedCallback(void
 // @f4 0x142577600  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackFactory.h:112
 namespace ns_bnet_CallbackFactory_Create_BSTerminatedCallback {
 struct Object;
-struct Object2;
+struct BSPlatform_BSTerminatedCallback;
 
 struct Object
 {
     void* m0; // +0x0
 };
 
-struct Object2
+struct BSPlatform_BSTerminatedCallback
 {
     void* m0; // +0x0
-    __int64 m8; // +0x8
-    uint8_t m10; // +0x10
+    __int64 m_operationId; // +0x8
+    uint8_t m_dataSet; // +0x10
     uint8_t pad11[0xf];
-    void* m20; // +0x20
+    void* m_error; // +0x20
     __int64 m28; // +0x28
     uint8_t pad30[0x8];
-    void* m38; // +0x38
+    void* m_status_m_serverMessage_m_length; // +0x38
     unsigned char m40; // +0x40
     uint8_t pad41[0x207u];
-    void* m248; // +0x248
+    void* m_status_m_additionalInformation_m_length; // +0x248
     unsigned char m250; // +0x250
     int8_t pad251[0x1ff];
-    void* m450; // +0x450
+    void* pBethesdaPlatform; // +0x450
 };
 
 extern uint8_t BSPlatform_BSTerminatedCallback_vftable[];
-extern Object2* (*bnet_impl_Memory_s_allocator)(int, void*, void*, void*, int32_t);
-void* bnet_impl_UniquePtrFactory_Create_BSPlatform_BSTerminatedCallback(void*, Object2*);
+extern BSPlatform_BSTerminatedCallback* (*bnet_impl_Memory_s_allocator)(int, void*, void*, void*, int32_t);
+void* bnet_impl_UniquePtrFactory_Create_BSPlatform_BSTerminatedCallback(void*, BSPlatform_BSTerminatedCallback*);
 
 void* bnet_CallbackFactory_Create_BSTerminatedCallback(void* apArg1, Object* arg1, void* apArg3, void* apArg4)
 {
-    Object2* result;
-    result = (Object2*)(bnet_impl_Memory_s_allocator(0x458, arg1, apArg3, apArg4, 0));
-    Object2* value4;
+    BSPlatform_BSTerminatedCallback* result;
+    result = (BSPlatform_BSTerminatedCallback*)(bnet_impl_Memory_s_allocator(0x458, arg1, apArg3, apArg4, 0));
+    BSPlatform_BSTerminatedCallback* value4;
     if (0 != result) {
         void* value2 = (&arg1->m0)[0];
-        result->m8 = -1;
-        (&result->m10)[0] = 0;
-        result->m20 = 0;
+        result->m_operationId = -1;
+        (&result->m_dataSet)[0] = 0;
+        result->m_error = 0;
         (&result->m28)[0] = -1;
-        result->m38 = 0;
+        result->m_status_m_serverMessage_m_length = 0;
         result->m40 = 0;
-        result->m248 = 0;
+        result->m_status_m_additionalInformation_m_length = 0;
         result->m250 = 0;
         (&result->m0)[0] = BSPlatform_BSTerminatedCallback_vftable;
-        (&result->m450)[0] = value2;
+        (&result->pBethesdaPlatform)[0] = value2;
         value4 = result;
     } else {
         value4 = 0;
@@ -542,10 +542,10 @@ void bnet_impl_detail_FixedString_Append_char_256_0_uint64(bnet::FixedString* ap
 namespace bnet {
 
 struct FixedString {
-    FixedString& operator=(const FixedString& arOther) { uiLength = 0; acBuffer[0] = 0; bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, arOther.acBuffer, arOther.uiLength); return *this; }
+    FixedString& operator=(const FixedString& arOther) { m_length = 0; m_buffer[0] = 0; bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, arOther.m_buffer, arOther.m_length); return *this; }
     uint64_t unk00;
-    uint64_t uiLength;
-    char acBuffer[256];
+    uint64_t m_length;
+    char m_buffer[256];
 };
 
 struct BNetErrorResult {
@@ -553,8 +553,8 @@ struct BNetErrorResult {
     FixedString kMessage;
     BNetErrorResult() : uiCode(0)
     {
-        kMessage.uiLength = 0;
-        kMessage.acBuffer[0] = 0;
+        kMessage.m_length = 0;
+        kMessage.m_buffer[0] = 0;
     }
     BNetErrorResult& operator=(const BNetErrorResult& arOther)
     {
@@ -1161,9 +1161,9 @@ Item* std_Allocate_pair(size_t _Count)
 // @f4 0x142578180  VC/xtree:1147
 namespace ns_std_Tree_insert_uint64 {
 struct Localm18;
-struct Result0;
+struct std__Tree_node;
 struct Result1;
-struct Arg1;
+struct std_pair;
 
 struct Localm18
 {
@@ -1175,7 +1175,7 @@ struct Member20_Result0
 	char data[0x8];
 };
 
-struct Result0
+struct std__Tree_node
 {
 	char pad00[0x20];
 	Member20_Result0 k20;
@@ -1183,27 +1183,27 @@ struct Result0
 
 struct Result1
 {
-	unsigned __int64 u0;
-	unsigned char u8;
+	unsigned __int64 first;
+	unsigned char second;
 };
 
-struct Arg1
+struct std_pair
 {
-	unsigned __int64 u0;
-	unsigned char u8;
+	unsigned __int64 first;
+	unsigned char second;
 };
 
-Result0* std_Tree_buy_Buynode_uint64(unsigned __int64, unsigned __int64);
-Result1* std_Tree_Insert_nohint_uint64(unsigned __int64, void*, unsigned int, void*, Result0*);
+std__Tree_node* std_Tree_buy_Buynode_uint64(unsigned __int64, unsigned __int64);
+Result1* std_Tree_Insert_nohint_uint64(unsigned __int64, void*, unsigned int, void*, std__Tree_node*);
 
-Arg1* std_Tree_insert_uint64(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 _Val)
+std_pair* std_Tree_insert_uint64(unsigned __int64 auiArg0, std_pair* apArg1, unsigned __int64 _Val)
 {
 	Localm18 kLocalm18;
-	Result0* uint = std_Tree_buy_Buynode_uint64(auiArg0, _Val);
+	std__Tree_node* uint = std_Tree_buy_Buynode_uint64(auiArg0, _Val);
 	Result1* uint2 = std_Tree_Insert_nohint_uint64(auiArg0, &kLocalm18, 0, &uint->k20, uint);
-	unsigned __int64 v0 = uint2->u0;
-	apArg1->u8 = (unsigned char)uint2->u8;
-	apArg1->u0 = v0;
+	unsigned __int64 v0 = uint2->first;
+	apArg1->second = (unsigned char)uint2->second;
+	apArg1->first = v0;
 	return apArg1;
 }
 }   // namespace ns_std_Tree_insert_uint64
@@ -1223,11 +1223,11 @@ namespace _impl {
         template <class C, int N, int A, int B, class Alloc>
         class FixedString {
         public:
-            FixedString() : m_length(0) { m_data[0] = 0; }
+            FixedString() : m_length(0) { m_buffer[0] = 0; }
             FixedString(FixedString&& other) : m_length(0)
             {
-                m_data[0] = 0;
-                Append(other.m_data, other.m_length);
+                m_buffer[0] = 0;
+                Append(other.m_buffer, other.m_length);
                 other.Clear();
             }
             ~FixedString() {}
@@ -1235,15 +1235,15 @@ namespace _impl {
             void Clear()
             {
                 m_length = 0;
-                m_data[0] = 0;
+                m_buffer[0] = 0;
             }
 
         private:
             void Append(const C* apData, unsigned __int64 auiLength);
 
-            Alloc m_allocator;            // 00
+            Alloc m_dynamicBuffer;            // 00
             unsigned __int64 m_length;    // 08
-            C m_data[N];                  // 10
+            C m_buffer[N];                  // 10
         };
 
     }  // namespace _detail
@@ -1252,9 +1252,9 @@ namespace _impl {
 // src: PC_PDB_2019 (class names).  Reasoned layouts.
 class BNetErrorResult {
 public:
-    BNetErrorResult(BNetErrorResult&& other) : m_code(other.m_code), m_message(static_cast<_impl::_detail::FixedString<char, 256, 0, 0, _impl::StdAllocator<char> >&&>(other.m_message)) {}
+    BNetErrorResult(BNetErrorResult&& other) : m_error(other.m_error), m_message(static_cast<_impl::_detail::FixedString<char, 256, 0, 0, _impl::StdAllocator<char> >&&>(other.m_message)) {}
 
-    unsigned __int64 m_code;                                                                // 00
+    unsigned __int64 m_error;                                                                // 00
     _impl::_detail::FixedString<char, 256, 0, 0, _impl::StdAllocator<char> > m_message;     // 08
 };
 
@@ -1324,11 +1324,11 @@ namespace _impl {
         template <class C, int N, int A, int B, class Alloc>
         class FixedString {
         public:
-            FixedString() : m_length(0) { m_data[0] = 0; }
+            FixedString() : m_length(0) { m_buffer[0] = 0; }
             FixedString(FixedString&& other) : m_length(0)
             {
-                m_data[0] = 0;
-                Append(other.m_data, other.m_length);
+                m_buffer[0] = 0;
+                Append(other.m_buffer, other.m_length);
                 other.Clear();
             }
             ~FixedString() {}
@@ -1336,15 +1336,15 @@ namespace _impl {
             void Clear()
             {
                 m_length = 0;
-                m_data[0] = 0;
+                m_buffer[0] = 0;
             }
 
         private:
             void Append(const C* apData, unsigned __int64 auiLength);
 
-            Alloc m_allocator;            // 00
+            Alloc m_dynamicBuffer;            // 00
             unsigned __int64 m_length;    // 08
-            C m_data[N];                  // 10
+            C m_buffer[N];                  // 10
         };
 
     }  // namespace _detail
@@ -1353,10 +1353,10 @@ namespace _impl {
 // src: PC_PDB_2019 (class names).  Reasoned layouts.
 class BNetErrorResult {
 public:
-    BNetErrorResult() : m_code(0) {}
-    BNetErrorResult(BNetErrorResult&& other) : m_code(other.m_code), m_message(static_cast<_impl::_detail::FixedString<char, 256, 0, 0, _impl::StdAllocator<char> >&&>(other.m_message)) {}
+    BNetErrorResult() : m_error(0) {}
+    BNetErrorResult(BNetErrorResult&& other) : m_error(other.m_error), m_message(static_cast<_impl::_detail::FixedString<char, 256, 0, 0, _impl::StdAllocator<char> >&&>(other.m_message)) {}
 
-    unsigned __int64 m_code;                                                                // 00
+    unsigned __int64 m_error;                                                                // 00
     _impl::_detail::FixedString<char, 256, 0, 0, _impl::StdAllocator<char> > m_message;     // 08
 };
 
@@ -1408,13 +1408,13 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x138];
-	unsigned __int64 u140;
+	unsigned __int64 m_fct;
 };
 
 struct Source
 {
 	char pad00[0x140];
-	unsigned __int64 u140;
+	unsigned __int64 m_fct;
 };
 
 void bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform(Object* apThis, Source* apOther);
@@ -1424,7 +1424,7 @@ Object* bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaP
 {
 	bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform(apThis, other);
 	apThis->pVtable = bnet_CallbackWrapper_vftable_BNetErrorResult;
-	apThis->u140 = other->u140;
+	apThis->m_fct = other->m_fct;
 	return apThis;
 }
 }   // namespace ns_bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform
@@ -1435,13 +1435,13 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x138];
-	unsigned __int64 u140;
+	unsigned __int64 m_fct;
 };
 
 struct Source
 {
 	char pad00[0x140];
-	unsigned __int64 u140;
+	unsigned __int64 m_fct;
 };
 
 void bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform_2(Object* apThis, Source* apOther);
@@ -1451,7 +1451,7 @@ Object* bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaP
 {
 	bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_ctor_BSBethesdaPlatform_2(apThis, other);
 	apThis->pVtable = bnet_CallbackWrapper_vftable_BNetErrorResult;
-	apThis->u140 = other->u140;
+	apThis->m_fct = other->m_fct;
 	return apThis;
 }
 }   // namespace ns_bnet_CallbackWrapper_ctor_BNetErrorResult_EmptyStatus_uint64_BSBethesdaPlatform_2
@@ -1489,27 +1489,27 @@ extern "C" void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* out,
 
 // The moved-from holder: an offset/token at +0x08 and a subobject at +0x10.
 // src: reasoned name
-struct Holder {
+struct bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char {
     uint8_t pad00[8];       // 0x00
-    uint64_t field8;        // 0x08
+    uint64_t m_length;        // 0x08
     volatile uint8_t field10; // 0x10
 };
 
 // The destination: the same shape.  src: reasoned name
 struct Destination {
     uint8_t pad00[8];    // 0x00
-    uint64_t field8;     // 0x08
+    uint64_t m_length;     // 0x08
     uint8_t field10;     // 0x10
 };
 
 // Transfers the source's subobject into the destination, clearing the source.
 // src: reasoned name
-Destination* bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform(Destination* out, Holder* other)
+Destination* bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform(Destination* out, bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char* other)
 {
-    out->field8 = 0;
+    out->m_length = 0;
     out->field10 = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_uint64(out, (uint8_t*)other + 0x10, other->field8);
-    other->field8 = 0;
+    bnet_impl_detail_FixedString_Append_char_256_0_uint64(out, (uint8_t*)other + 0x10, other->m_length);
+    other->m_length = 0;
     other->field10 = 0;
     return out;
 }
@@ -1627,14 +1627,14 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
 
-struct Pair {
-    void* a;
-    void* b;
+struct bnet_UniquePtr {
+    void* m_ptr;
+    void* m_deleter;
 };
 
-Pair* bnet_UniquePtr_ctor_CallbackWrapper(Pair* self, void* ptr, void* deleter) {
-    self->a = ptr;
-    self->b = deleter;
+bnet_UniquePtr* bnet_UniquePtr_ctor_CallbackWrapper(bnet_UniquePtr* self, void* ptr, void* deleter) {
+    self->m_ptr = ptr;
+    self->m_deleter = deleter;
     if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
@@ -1649,14 +1649,14 @@ extern "C" {
     bool bnet_impl_OnAssertFail(const char* a, const char* b, const char* c, int line);
 }
 
-struct Pair {
-    void* a;
-    void* b;
+struct bnet_UniquePtr_BSPlatform_BSTerminatedCallback {
+    void* m_ptr;
+    void* m_deleter;
 };
 
-Pair* bnet_UniquePtr_BSPlatform_BSTerminatedCallback_ctor(Pair* self, void* ptr, void* deleter) {
-    self->a = ptr;
-    self->b = deleter;
+bnet_UniquePtr_BSPlatform_BSTerminatedCallback* bnet_UniquePtr_BSPlatform_BSTerminatedCallback_ctor(bnet_UniquePtr_BSPlatform_BSTerminatedCallback* self, void* ptr, void* deleter) {
+    self->m_ptr = ptr;
+    self->m_deleter = deleter;
     if (ptr && !deleter && bnet_impl_OnAssertFail("m_ptr == nullptr || m_deleter != nullptr", "Expected no deleter with null pointer", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_2, 0x5a)) {
         __debugbreak();
     }
@@ -2203,7 +2203,7 @@ struct Owner;
 // A short buffer with inline storage.  src: reasoned name
 struct Buffer {
     void* data;
-    uint64_t size;
+    uint64_t m_length;
     char storage[8];
     void MoveFrom(Buffer* other);
 };
@@ -2212,23 +2212,23 @@ void bnet_impl_detail_FixedString_Append_char_256_0_uint64(Buffer* buffer, const
 
 inline void Buffer::MoveFrom(Buffer* other)
 {
-    size = 0;
+    m_length = 0;
     storage[0] = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, other->storage, other->size);
-    other->size = 0;
+    bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, other->storage, other->m_length);
+    other->m_length = 0;
     other->storage[0] = 0;
 }
 
 // src: reasoned name
 struct BNetErrorResult {
-    Owner* owner;
+    Owner* m_error;
     Buffer buffer;
 };
 
 // Moves the other object's owner and buffer into this one, leaving the other empty.
 BNetErrorResult* bnet_BNetErrorResult_ctor_BSBethesdaPlatform(BNetErrorResult* object, BNetErrorResult* other)
 {
-    object->owner = other->owner;
+    object->m_error = other->m_error;
     object->buffer.MoveFrom(&other->buffer);
     return object;
 }
@@ -2320,22 +2320,22 @@ bnet::Product::Product(const char* beamKey, const char* name, const char* versio
 
 // @f4 0x142579040
 namespace ns_BSStaticStringT_40_dtor {
-struct Obj {
+struct BSStaticStringT_40 {
     char m_pad_0x0[0x28];
-    void* m_value;
+    void* pString;
 };
 
-void BSStaticStringT_40_dtor(Obj* self) { if (self->m_value) self->m_value = 0; }
+void BSStaticStringT_40_dtor(BSStaticStringT_40* self) { if (self->pString) self->pString = 0; }
 }   // namespace ns_BSStaticStringT_40_dtor
 
 // @f4 0x142579060  bscore/bsstring.h:670
 namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_dtor {
-struct Obj {
+struct BSStringT_char_40_FixedLengthMemoryManagementPol {
     char m_pad_0x0[0x28];
-    void* m_value;
+    void* pString;
 };
 
-void BSStringT_char_40_FixedLengthMemoryManagementPol_dtor(Obj* self) { if (self->m_value) self->m_value = 0; }
+void BSStringT_char_40_FixedLengthMemoryManagementPol_dtor(BSStringT_char_40_FixedLengthMemoryManagementPol* self) { if (self->pString) self->pString = 0; }
 }   // namespace ns_BSStringT_char_40_FixedLengthMemoryManagementPol_dtor
 
 // @f4 0x142579080  bscore/bstsingleton.h:179
@@ -2411,85 +2411,85 @@ void FixedLengthMemoryManagementPol_char_40_dtor()
 // @f4 0x1425790f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:138
 namespace ns_bnet_impl_FixedVector_int_32_0_bnet_impl_StdAllocator_int_dtor {
 struct Obj {
-    void* m_value;
+    void* m_size;
 };
 
-void bnet_impl_FixedVector_int_32_0_bnet_impl_StdAllocator_int_dtor(Obj* self) { self->m_value = 0; }
+void bnet_impl_FixedVector_int_32_0_bnet_impl_StdAllocator_int_dtor(Obj* self) { self->m_size = 0; }
 }   // namespace ns_bnet_impl_FixedVector_int_32_0_bnet_impl_StdAllocator_int_dtor
 
 // @f4 0x142579100  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:138
 namespace ns_bnet_impl_FixedVector_dtor_uint64_0 {
 struct Obj {
-    void* m_value;
+    void* m_size;
 };
 
-void bnet_impl_FixedVector_dtor_uint64_0(Obj* self) { self->m_value = 0; }
+void bnet_impl_FixedVector_dtor_uint64_0(Obj* self) { self->m_size = 0; }
 }   // namespace ns_bnet_impl_FixedVector_dtor_uint64_0
 
 // @f4 0x142579110
 namespace ns_bnet_Optional_std_chrono_duration_int64_std_ratio_1_1000_1_dtor {
 // An object with a flag at +0x8.  src: reasoned name
-struct Object {
+struct bnet_Optional_std_chrono_duration___int64_std_ratio_1_1000_1 {
     char unknown000[0x8];
-    bool flag;
+    bool m_hasData;
 
     void bnet_Optional_std_chrono_duration_int64_std_ratio_1_1000_1_dtor();
 };
 
 // Clears the flag if it is set.
-void Object::bnet_Optional_std_chrono_duration_int64_std_ratio_1_1000_1_dtor()
+void bnet_Optional_std_chrono_duration___int64_std_ratio_1_1000_1::bnet_Optional_std_chrono_duration_int64_std_ratio_1_1000_1_dtor()
 {
-    if (flag)
-        flag = false;
+    if (m_hasData)
+        m_hasData = false;
 }
 }   // namespace ns_bnet_Optional_std_chrono_duration_int64_std_ratio_1_1000_1_dtor
 
 // @f4 0x142579120  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:166
 namespace ns_bnet_detail_Optional_std_chrono_duration_int64_std_ratio_1_1000_dtor {
 // An object with a flag at +0x8.  src: reasoned name
-struct Object {
+struct bnet_detail_Optional {
     char unknown000[0x8];
-    bool flag;
+    bool m_hasData;
 
     void bnet_detail_Optional_std_chrono_duration_int64_std_ratio_1_1000_dtor();
 };
 
 // Clears the flag if it is set.
-void Object::bnet_detail_Optional_std_chrono_duration_int64_std_ratio_1_1000_dtor()
+void bnet_detail_Optional::bnet_detail_Optional_std_chrono_duration_int64_std_ratio_1_1000_dtor()
 {
-    if (flag)
-        flag = false;
+    if (m_hasData)
+        m_hasData = false;
 }
 }   // namespace ns_bnet_detail_Optional_std_chrono_duration_int64_std_ratio_1_1000_dtor
 
 // @f4 0x142579130
 namespace ns_bnet_Optional_bnet_ServerInfo_Protocol_1_dtor {
-struct StandInStruct {
+struct bnet_Optional_bnet_ServerInfo_Protocol_1 {
     uint8_t pad0[0x4];
-    uint8_t field4;
+    uint8_t m_hasData;
 };
 
-void bnet_Optional_bnet_ServerInfo_Protocol_1_dtor(StandInStruct* obj)
+void bnet_Optional_bnet_ServerInfo_Protocol_1_dtor(bnet_Optional_bnet_ServerInfo_Protocol_1* obj)
 {
-    if (obj->field4 != 0)
+    if (obj->m_hasData != 0)
     {
-        obj->field4 = 0;
+        obj->m_hasData = 0;
     }
 }
 }   // namespace ns_bnet_Optional_bnet_ServerInfo_Protocol_1_dtor
 
 // @f4 0x142579140  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:166
 namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_dtor {
-struct StandInStruct {
+struct bnet_detail_Optional_bnet_ServerInfo_Protocol {
     uint8_t pad0[0x4];
-    uint8_t field4;
+    uint8_t m_hasData;
 };
 
-void bnet_detail_Optional_bnet_ServerInfo_Protocol_dtor(StandInStruct* obj)
+void bnet_detail_Optional_bnet_ServerInfo_Protocol_dtor(bnet_detail_Optional_bnet_ServerInfo_Protocol* obj)
 {
-    if (obj->field4 != 0)
+    if (obj->m_hasData != 0)
     {
-        obj->field4 = 0;
+        obj->m_hasData = 0;
     }
 }
 }   // namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_dtor
@@ -2558,20 +2558,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform
@@ -2591,20 +2591,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSTArray_uint(OwnerBlock239D* self)
+void std_Func_class_dtor_BSTArray_uint(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSTArray_uint
@@ -2624,20 +2624,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform
@@ -2657,20 +2657,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform
@@ -2690,20 +2690,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSEntitlement(OwnerBlock239D* self)
+void std_Func_class_dtor_BSEntitlement(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSEntitlement
@@ -2723,20 +2723,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform
@@ -2756,20 +2756,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform
@@ -2789,20 +2789,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform
@@ -2822,20 +2822,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform
@@ -2855,20 +2855,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform
@@ -2888,20 +2888,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform
@@ -2921,20 +2921,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform
@@ -2951,21 +2951,21 @@ struct ListNode {
     ListNode* next;
 };
 
-struct ListIter {
-    ListNode* ptr;
-    ListIter(ListNode* p) : ptr(p) {}
+struct std__Tree_iterator {
+    ListNode* _Ptr;
+    std__Tree_iterator(ListNode* p) : _Ptr(p) {}
 };
 
-struct ListHead {
-    ListNode* first;
-    ListIter std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(ListNode* firstNode, ListNode* lastNode);
+struct std__Tree {
+    ListNode* _Myhead;
+    std__Tree_iterator std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(ListNode* firstNode, ListNode* lastNode);
 };
 
-void* std_Tree_dtor_uint64(ListHead* head)
+void* std_Tree_dtor_uint64(std__Tree* head)
 {
-    ListNode* node = head->first;
+    ListNode* node = head->_Myhead;
     head->std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(node->next, node);
-    node = head->first;
+    node = head->_Myhead;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3039,58 +3039,58 @@ void std_Tree_comp_dtor_uint64(void* const* storage)
 
 // @f4 0x1425795f0  VC/functional:637
 namespace ns_std_function_dtor_uint {
-struct ObjectStub
+struct std_function
 {
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_dtor_uint();
 };
 
-void ObjectStub::std_function_dtor_uint()
+void std_function::std_function_dtor_uint()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 }   // namespace ns_std_function_dtor_uint
 
 // @f4 0x142579640  VC/functional:637
 namespace ns_std_function_dtor_BSEntitlement {
-struct ObjectStub
+struct std_function
 {
     void *unk00;
     void *unk08;
     void *unk10;
-    RefStub *ref;
+    RefStub *_Impl;
 
     // src: reasoned name - releases the stored reference twice, clearing it after each release.
     void std_function_dtor_BSEntitlement();
 };
 
-void ObjectStub::std_function_dtor_BSEntitlement()
+void std_function::std_function_dtor_BSEntitlement()
 {
-    RefStub *held = this->ref;
+    RefStub *held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 
-    held = this->ref;
+    held = this->_Impl;
     if (held != 0) {
         held->Release(held != (RefStub *)this);
-        this->ref = 0;
+        this->_Impl = 0;
     }
 }
 }   // namespace ns_std_function_dtor_BSEntitlement
@@ -3107,21 +3107,21 @@ struct ListNode {
     ListNode* next;
 };
 
-struct ListIter {
-    ListNode* ptr;
-    ListIter(ListNode* p) : ptr(p) {}
+struct std__Tree_iterator {
+    ListNode* _Ptr;
+    std__Tree_iterator(ListNode* p) : _Ptr(p) {}
 };
 
-struct ListHead {
-    ListNode* first;
-    ListIter std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(ListNode* firstNode, ListNode* lastNode);
+struct std_map {
+    ListNode* _Myhead;
+    std__Tree_iterator std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(ListNode* firstNode, ListNode* lastNode);
 };
 
-void* std_map_dtor_uint64(ListHead* head)
+void* std_map_dtor_uint64(std_map* head)
 {
-    ListNode* node = head->first;
+    ListNode* node = head->_Myhead;
     head->std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(node->next, node);
-    node = head->first;
+    node = head->_Myhead;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3215,8 +3215,8 @@ namespace bnet {
         // src: PC_PDB_2019 0x142579710
         ~BNetOption();
 
-        uint64_t m_allocator0;
-        uint64_t m_allocator1;
+        uint64_t m_allocator_allocate;
+        uint64_t m_allocator_deallocate;
         uint32_t m_userActivationSettings;
         uint32_t m_systemActivationSettings;
         void* m_logFct;
@@ -3447,21 +3447,21 @@ bnet_impl_FixedString_operator_assign_BSBethesdaPlatform::bnet_impl_FixedString_
 
 // @f4 0x142579a30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedString.h:94
 namespace ns_bnet_impl_FixedString_operator_assign_256_0_BSBethesdaPlatform {
-struct Str {
-    Str(Str& other);
+struct bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char {
+    bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char(bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char& other);
     void* unknown00;
-    size_t length;      // 0x08
+    size_t m_length;      // 0x08
     char buffer[1];     // 0x10
 };
 
-void bnet_impl_detail_FixedString_Append_char_256_0_uint64(Str* dest, char* source, size_t length);
+void bnet_impl_detail_FixedString_Append_char_256_0_uint64(bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char* dest, char* source, size_t length);
 
-Str::Str(Str& other)
+bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char::bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char(bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char& other)
 {
-    length = 0;
+    m_length = 0;
     buffer[0] = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, other.buffer, other.length);
-    other.length = 0;
+    bnet_impl_detail_FixedString_Append_char_256_0_uint64(this, other.buffer, other.m_length);
+    other.m_length = 0;
     other.buffer[0] = 0;
 }
 }   // namespace ns_bnet_impl_FixedString_operator_assign_256_0_BSBethesdaPlatform
@@ -4043,28 +4043,28 @@ inline const T& Min(const T& a, const T& b)
     return a < b ? a : b;
 }
 
-struct LocalFixedString
+struct bnet__impl__detail_FixedString
 {
     void* unknown00;            // 0x00
-    size_t length;              // 0x08
-    char text[0x100];           // 0x10
+    size_t m_length;              // 0x08
+    char m_buffer[0x100];           // 0x10
 
     void bnet_impl_detail_FixedString_Append_char_256_0_uint64(const char* pSrc, size_t count);
 };
 
 // Appends up to count characters, clamped to the 255-character capacity
 // (src: STRING "Appending FixedString with nullptr").
-void LocalFixedString::bnet_impl_detail_FixedString_Append_char_256_0_uint64(const char* pSrc, size_t count)
+void bnet__impl__detail_FixedString::bnet_impl_detail_FixedString_Append_char_256_0_uint64(const char* pSrc, size_t count)
 {
     if (pSrc)
     {
         if (count)
         {
-            size_t space = 0xff - length;
+            size_t space = 0xff - m_length;
             size_t countToAppend = Min(count, space);
-            memcpy(text + length, pSrc, countToAppend);
-            length += countToAppend;
-            text[length] = 0;
+            memcpy(m_buffer + m_length, pSrc, countToAppend);
+            m_length += countToAppend;
+            m_buffer[m_length] = 0;
         }
     }
     else if (count && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
@@ -4232,43 +4232,43 @@ bnet::UniquePtr<bnet::BaseCallback> Callback::BaseClone() const
 
 // @f4 0x14257a910  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:130
 namespace ns_bnet_CallbackWrapper_Call_BNetErrorResult {
-struct ResultText
+struct bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char
 {
     size_t capacity;
-    size_t length;
-    char text[256];
+    size_t m_length;
+    char m_buffer[256];
 
     void Clear()
     {
-        length = 0;
-        text[0] = '\0';
+        m_length = 0;
+        m_buffer[0] = '\0';
     }
 };
 
 struct BNetErrorResult
 {
-    uint64_t status;
-    ResultText message;
+    uint64_t m_error;
+    bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char m_message;
 };
 
 typedef void (*OperationCallback)(uint64_t operationId, const BNetErrorResult& result,
     void* userData, const uint64_t& requestToken);
 
-struct OnlineOperation
+struct bnet_CallbackWrapper
 {
     const void* dispatch;
-    uint64_t operationId;
-    bool hasResult;
-    BNetErrorResult result;
-    void* userData;
+    uint64_t m_operationId;
+    bool m_dataSet;
+    BNetErrorResult m_data;
+    void* m_error;
     struct Request
     {
         uint64_t token;
-        OperationCallback callback;
+        OperationCallback m_fct;
 
         void Notify(uint64_t id, const BNetErrorResult& result, void* context) const
         {
-            return callback(id, result, context, token);
+            return m_fct(id, result, context, token);
         }
     } request;
 
@@ -4277,28 +4277,28 @@ struct OnlineOperation
 
 extern const char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3[];
 bool bnet_impl_OnAssertFail(const char* expression, const char* message, const char* filename, int line);
-void bnet_impl_detail_FixedString_Append_char_256_0_uint64(ResultText* destination, const char* text, size_t length);
+void bnet_impl_detail_FixedString_Append_char_256_0_uint64(bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char* destination, const char* text, size_t length);
 
-void OnlineOperation::bnet_CallbackWrapper_Call_BNetErrorResult()
+void bnet_CallbackWrapper::bnet_CallbackWrapper_Call_BNetErrorResult()
 {
-    if (operationId == static_cast<uint64_t>(-1) &&
+    if (m_operationId == static_cast<uint64_t>(-1) &&
         bnet_impl_OnAssertFail("this->GetOperationId() != INVALID_OPERATION_ID",
             "OperationId not set.", str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s_3, 131))
     {
         __debugbreak();
     }
 
-    void* context = userData;
-    if (!hasResult)
+    void* context = m_error;
+    if (!m_dataSet)
     {
         BNetErrorResult empty;
-        result.status = 0;
-        result.message.Clear();
-        empty.status = 0;
-        empty.message.Clear();
-        bnet_impl_detail_FixedString_Append_char_256_0_uint64(&result.message, empty.message.text, empty.message.length);
+        m_data.m_error = 0;
+        m_data.m_message.Clear();
+        empty.m_error = 0;
+        empty.m_message.Clear();
+        bnet_impl_detail_FixedString_Append_char_256_0_uint64(&m_data.m_message, empty.m_message.m_buffer, empty.m_message.m_length);
     }
-    return request.Notify(operationId, result, context);
+    return request.Notify(m_operationId, m_data, context);
 }
 }   // namespace ns_bnet_CallbackWrapper_Call_BNetErrorResult
 
@@ -4307,13 +4307,13 @@ namespace ns_BSPlatform_BSTerminatedCallback_Call {
 // The part's setting at +0xa.  src: reasoned name
 struct BSBethesdaPlatform {
     char unknown000[0xa];
-    uint8_t setting;
+    uint8_t bInitialized;
 };
 
 // An object with an optional part at +0x450.  src: reasoned name
 struct BSTerminatedCallback {
     char unknown000[0x450];
-    BSBethesdaPlatform* part;
+    BSBethesdaPlatform* pBethesdaPlatform;
 
     void BSPlatform_BSTerminatedCallback_Call();
 };
@@ -4321,8 +4321,8 @@ struct BSTerminatedCallback {
 // Sets the part's setting to 0, if there is a part.
 void BSTerminatedCallback::BSPlatform_BSTerminatedCallback_Call()
 {
-    if (part)
-        part->setting = 0;
+    if (pBethesdaPlatform)
+        pBethesdaPlatform->bInitialized = 0;
 }
 }   // namespace ns_BSPlatform_BSTerminatedCallback_Call
 
@@ -4333,7 +4333,7 @@ struct BSAsyncRequestBase;
 struct BSAsyncRequestBase
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char asyncProxy[0x20]; // +0x8
     void CancelRequest();
 };
 
@@ -4341,7 +4341,7 @@ void bnet_AsyncOperationProxy_Cancel(void*);
 
 void BSAsyncRequestBase::CancelRequest()
 {
-    bnet_AsyncOperationProxy_Cancel(&m8);
+    bnet_AsyncOperationProxy_Cancel(asyncProxy);
 }
 }   // namespace ns_BSPlatform_BSAsyncRequestBase_CancelRequest
 
@@ -4361,18 +4361,18 @@ void bnet_impl_FixedVector_ClearStaticBuffer_uint64()
 namespace ns_bnet_CallbackWrapper_Clone_BNetErrorResult {
 struct LocalCb {};
 struct bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor {
-    LocalCb* ptr;
-    void (*deleter)(LocalCb*);
+    LocalCb* m_ptr;
+    void (*m_deleter)(LocalCb*);
     ~bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor();
 };
 struct Wrapper {
     typedef bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor UniquePtrCb;
     struct UniquePtrWrap {
-        Wrapper* ptr;
-        void (*deleter)(Wrapper*);
+        Wrapper* m_ptr;
+        void (*m_deleter)(Wrapper*);
         ~UniquePtrWrap() {
-            if (deleter) {
-                deleter(ptr);
+            if (m_deleter) {
+                m_deleter(m_ptr);
             }
         }
     };
@@ -4517,29 +4517,29 @@ namespace ns_bnet_detail_Optional_DestroyData_chrono {
 extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
 extern "C" char str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
 
-struct Cls {
+struct bnet_detail_Optional {
     uint8_t unk00[8];
-    uint8_t hasData;
+    uint8_t m_hasData;
 };
 
-extern "C" void bnet_detail_Optional_DestroyData_chrono(Cls* self)
+extern "C" void bnet_detail_Optional_DestroyData_chrono(bnet_detail_Optional* self)
 {
-    if (self->hasData == 0) {
+    if (self->m_hasData == 0) {
         if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x156)) {
             __debugbreak();
         }
     }
-    if (self->hasData == 0) {
+    if (self->m_hasData == 0) {
         if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
             __debugbreak();
         }
     }
-    if (self->hasData == 0) {
+    if (self->m_hasData == 0) {
         if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
             __debugbreak();
         }
     }
-    self->hasData = 0;
+    self->m_hasData = 0;
 }
 }   // namespace ns_bnet_detail_Optional_DestroyData_chrono
 
@@ -4548,29 +4548,29 @@ namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_DestroyData {
 extern "C" bool bnet_impl_OnAssertFail(const char* a, const char* b, void* c, uint32_t d);
 extern "C" void* str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s;
 
-struct Cls {
+struct bnet_detail_Optional_bnet_ServerInfo_Protocol {
     uint8_t unk00[4];
-    uint8_t hasData;
+    uint8_t m_hasData;
 };
 
-extern "C" void bnet_detail_Optional_bnet_ServerInfo_Protocol_DestroyData(Cls* self)
+extern "C" void bnet_detail_Optional_bnet_ServerInfo_Protocol_DestroyData(bnet_detail_Optional_bnet_ServerInfo_Protocol* self)
 {
-    if (self->hasData == 0) {
+    if (self->m_hasData == 0) {
         if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x156)) {
             __debugbreak();
         }
     }
-    if (self->hasData == 0) {
+    if (self->m_hasData == 0) {
         if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x142)) {
             __debugbreak();
         }
-        if (self->hasData == 0) {
+        if (self->m_hasData == 0) {
             if (bnet_impl_OnAssertFail("HasData()", "Optional did not have valid data, fix the implementation!", &str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 0x147)) {
                 __debugbreak();
             }
         }
     }
-    self->hasData = 0;
+    self->m_hasData = 0;
 }
 }   // namespace ns_bnet_detail_Optional_bnet_ServerInfo_Protocol_DestroyData
 
@@ -4578,26 +4578,26 @@ extern "C" void bnet_detail_Optional_bnet_ServerInfo_Protocol_DestroyData(Cls* s
 namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_GetError {
 struct Obj {
     char m_pad_0x0[0x130];
-    void* m_value;
+    void* m_error;
 };
 
-void* bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_GetError(Obj* self) { return self->m_value; }
+void* bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_GetError(Obj* self) { return self->m_error; }
 }   // namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_GetError
 
 // @f4 0x14257acb0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h:136
 // A node with four leading pointers and a payload pointer at offset 0x20.
 struct PayloadHolderE {
     void* unk00;
-    void* unk08;
+    void* m_operationId;
     void* unk10;
-    void* unk18;
-    void* payload;
+    void* m_data;
+    void* m_error;
 };
 
 // Returns the payload pointer stored in the node.
 void* bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_GetError(PayloadHolderE* self)
 {
-    return self->payload;
+    return self->m_error;
 }
 
 // @f4 0x14257acc0  sdk/bethesdanet/bnet-sdk-cpp/include/callback/BaseCallback.h:34
@@ -4620,12 +4620,12 @@ extern "C" {
 
 struct BSBethesdaPlatform {
     uint8_t unk00[0x90];
-    void* unk90;
+    void* sLanguageCode_pString;
 };
 
 extern "C" void* BSPlatform_BSBethesdaPlatform_GetLanguageCode(BSBethesdaPlatform* self)
 {
-    void* p = self->unk90;
+    void* p = self->sLanguageCode_pString;
     void* fallback = (void*)&str_empty;
 
     if (p != nullptr)
@@ -4650,13 +4650,13 @@ void* bnet_BdkMemoryLogT_GetName()
 // A node whose payload pointer sits at offset 8.
 struct PayloadHolderF {
     void* unk00;
-    void* payload;
+    void* m_operationId;
 };
 
 // Returns the payload pointer stored in the node.
 void* bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_GetOperationId(PayloadHolderF* self)
 {
-    return self->payload;
+    return self->m_operationId;
 }
 
 // @f4 0x14257ad10  sdk/bethesdanet/bnet-sdk-cpp/include/Optional.h:321
@@ -4962,10 +4962,10 @@ public:
 };
 
 // bnet::UniquePtr of the concrete callback.
-class CallbackWrapper_Ptr
+class bnet_UniquePtr
 {
 public:
-    ~CallbackWrapper_Ptr()
+    ~bnet_UniquePtr()
     {
         if (m_deleter)
             m_deleter(m_ptr);
@@ -4975,8 +4975,8 @@ public:
     void (*m_deleter)(LocalCallbackWrapper*);
 };
 
-CallbackWrapper_Ptr bnet_CallbackFactory_Create_CallbackWrapper_Callback_BNetErrorResult_BSBethesdaPlatform_2(LocalCallbackWrapper& source);
-bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor bnet_impl_UniquePtrFactory_StaticCast_BNetErrorResult(CallbackWrapper_Ptr&& source);
+bnet_UniquePtr bnet_CallbackFactory_Create_CallbackWrapper_Callback_BNetErrorResult_BSBethesdaPlatform_2(LocalCallbackWrapper& source);
+bnet_UniquePtr_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_dtor bnet_impl_UniquePtrFactory_StaticCast_BNetErrorResult(bnet_UniquePtr&& source);
 
 // bnet::CallbackWrapper, the instance whose MakePtr is at 0x14257b0e0.
 class LocalCallbackWrapper
@@ -5093,51 +5093,51 @@ namespace bnet
 namespace ns_std_Tree_buy_Buynode0_uint64 {
 namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(); }
 
-struct TreeNode
+struct std__Tree_node
 {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    char color;
-    char isNil;
-    uint64_t key;
-    void* request;
+    std__Tree_node* _Left;
+    std__Tree_node* _Parent;
+    std__Tree_node* _Right;
+    char _Color;
+    char _Isnil;
+    uint64_t _Myval_first;
+    void* _Myval_second;
 };
 
 struct NodeAllocator
 {
-    static TreeNode* allocate(size_t count)
+    static std__Tree_node* allocate(size_t count)
     {
-        void* memory = MemoryManager::Instance().Allocate(count * sizeof(TreeNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(count * sizeof(std__Tree_node), 0, false);
         if (memory == 0)
             std::_Xbad_alloc();
-        return static_cast<TreeNode*>(memory);
+        return static_cast<std__Tree_node*>(memory);
     }
-    static __forceinline void deallocate(TreeNode* node, size_t)
+    static __forceinline void deallocate(std__Tree_node* node, size_t)
     {
         MemoryManager::Instance().Deallocate(node, false);
     }
-    static void construct(TreeNode** where, TreeNode* const& value)
+    static void construct(std__Tree_node** where, std__Tree_node* const& value)
     {
-        ::new (where) TreeNode*(value);
+        ::new (where) std__Tree_node*(value);
     }
 };
 
-struct TreeBuy : NodeAllocator
+struct std__Tree_buy : NodeAllocator
 {
-    TreeNode* myhead;
+    std__Tree_node* _Myhead;
 
-    TreeNode* std_Tree_buy_Buynode0_uint64();
+    std__Tree_node* std_Tree_buy_Buynode0_uint64();
 };
 
-TreeNode* TreeBuy::std_Tree_buy_Buynode0_uint64()
+std__Tree_node* std__Tree_buy::std_Tree_buy_Buynode0_uint64()
 {
-    TreeNode* node = allocate(1);
+    std__Tree_node* node = allocate(1);
     try
     {
-        construct(&node->left, myhead);
-        construct(&node->parent, myhead);
-        construct(&node->right, myhead);
+        construct(&node->_Left, _Myhead);
+        construct(&node->_Parent, _Myhead);
+        construct(&node->_Right, _Myhead);
     }
     catch (...)
     {
@@ -5169,12 +5169,12 @@ void std_Tree_Destroy_if_not_nil_uint64(void*, void* _Newnode)
 
 // @f4 0x14257b560  VC/xtree:2060
 namespace ns_std_Tree_Erase_uint64 {
-struct AsyncRequestNode {
-    AsyncRequestNode* Left;
-    AsyncRequestNode* Parent;
-    AsyncRequestNode* Right;
-    uint8_t Color;
-    uint8_t Isnil;
+struct std__Tree_node {
+    std__Tree_node* _Left;
+    std__Tree_node* _Parent;
+    std__Tree_node* _Right;
+    uint8_t _Color;
+    uint8_t _Isnil;
     uint8_t pad[0x16];
 };
 
@@ -5183,23 +5183,23 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* pool, unsigned* initState);
 void MemoryManager_Deallocate(void* pool, void* block, bool releaseNode);
-void std_Tree_Erase_uint64(void* map, AsyncRequestNode* root);
+void std_Tree_Erase_uint64(void* map, std__Tree_node* root);
 }
 
 // Erases a whole subtree, freeing each node once its children are gone.
-void std_Tree_Erase_uint64(void* map, AsyncRequestNode* _Rootnode)
+void std_Tree_Erase_uint64(void* map, std__Tree_node* _Rootnode)
 {
-    AsyncRequestNode* last = _Rootnode;
-    AsyncRequestNode* node = _Rootnode;
-    if (node->Isnil == 0) {
+    std__Tree_node* last = _Rootnode;
+    std__Tree_node* node = _Rootnode;
+    if (node->_Isnil == 0) {
         do {
-            std_Tree_Erase_uint64(map, node->Right);
-            node = node->Left;
+            std_Tree_Erase_uint64(map, node->_Right);
+            node = node->_Left;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, last, false);
             last = node;
-        } while (node->Isnil == 0);
+        } while (node->_Isnil == 0);
     }
 }
 }   // namespace ns_std_Tree_Erase_uint64
@@ -5244,63 +5244,63 @@ void std_Tree_buy_Freenode0_uint64(void*, void* _Pnode)
 
 // @f4 0x14257b7f0  VC/xtree:2113
 namespace ns_std_Tree_Lrotate_uint64 {
-struct Node {
-    Node* left;
-    Node* parent;
-    Node* right;
-    uint8_t unk18;
-    uint8_t color;
+struct std__Tree_node {
+    std__Tree_node* _Left;
+    std__Tree_node* _Parent;
+    std__Tree_node* _Right;
+    uint8_t _Color;
+    uint8_t _Isnil;
 };
 
-struct Tree {
-    Node* root;
+struct std__Tree {
+    std__Tree_node* _Myhead;
 };
 
-extern "C" void std_Tree_Lrotate_uint64(Tree* self, Node* _Wherenode)
+extern "C" void std_Tree_Lrotate_uint64(std__Tree* self, std__Tree_node* _Wherenode)
 {
-    Node* successor = _Wherenode->right;
-    _Wherenode->right = successor->left;
-    Node* child = successor->left;
-    if (child->color == 0) {
-        child->parent = _Wherenode;
+    std__Tree_node* successor = _Wherenode->_Right;
+    _Wherenode->_Right = successor->_Left;
+    std__Tree_node* child = successor->_Left;
+    if (child->_Isnil == 0) {
+        child->_Parent = _Wherenode;
     }
-    successor->parent = _Wherenode->parent;
-    Node* root = self->root;
-    if (_Wherenode == root->parent) {
-        root->parent = successor;
-        successor->left = _Wherenode;
-        _Wherenode->parent = successor;
+    successor->_Parent = _Wherenode->_Parent;
+    std__Tree_node* root = self->_Myhead;
+    if (_Wherenode == root->_Parent) {
+        root->_Parent = successor;
+        successor->_Left = _Wherenode;
+        _Wherenode->_Parent = successor;
         return;
     }
-    Node* parent = _Wherenode->parent;
-    if (_Wherenode == parent->left) {
-        parent->left = successor;
-        successor->left = _Wherenode;
-        _Wherenode->parent = successor;
+    std__Tree_node* parent = _Wherenode->_Parent;
+    if (_Wherenode == parent->_Left) {
+        parent->_Left = successor;
+        successor->_Left = _Wherenode;
+        _Wherenode->_Parent = successor;
         return;
     }
-    parent->right = successor;
-    successor->left = _Wherenode;
-    _Wherenode->parent = successor;
+    parent->_Right = successor;
+    successor->_Left = _Wherenode;
+    _Wherenode->_Parent = successor;
 }
 }   // namespace ns_std_Tree_Lrotate_uint64
 
 // @f4 0x14257b850  VC/xtree:612
 namespace ns_std_Tree_val_Max_uint64 {
 // src: reasoned (std::_Tree node: left, parent, right, colour, isnil at +0x19)
-struct Node {
-    Node* left;    // 00
-    Node* parent;  // 08
-    Node* right;   // 10
-    char color;              // 18
-    bool isnil;              // 19
+struct std__Tree_node {
+    std__Tree_node* _Left;    // 00
+    std__Tree_node* _Parent;  // 08
+    std__Tree_node* _Right;   // 10
+    char _Color;              // 18
+    bool _Isnil;              // 19
 };
 
 // src: reasoned (std::_Tree::_Max); the rightmost node below the given one. Name unknown.
-Node* std_Tree_val_Max_uint64(Node* _Pnode)
+std__Tree_node* std_Tree_val_Max_uint64(std__Tree_node* _Pnode)
 {
-    while (!_Pnode->right->isnil) {
-        _Pnode = _Pnode->right;
+    while (!_Pnode->_Right->_Isnil) {
+        _Pnode = _Pnode->_Right;
     }
     return _Pnode;
 }
@@ -5309,19 +5309,19 @@ Node* std_Tree_val_Max_uint64(Node* _Pnode)
 // @f4 0x14257b880  VC/xtree:619
 namespace ns_std_Tree_val_Min_uint64 {
 // src: reasoned (std::_Tree node: left, parent, right, colour, isnil at +0x19)
-struct Node {
-    Node* left;    // 00
-    Node* parent;  // 08
-    Node* right;   // 10
-    char color;              // 18
-    bool isnil;              // 19
+struct std__Tree_node {
+    std__Tree_node* _Left;    // 00
+    std__Tree_node* _Parent;  // 08
+    std__Tree_node* _Right;   // 10
+    char _Color;              // 18
+    bool _Isnil;              // 19
 };
 
 // src: reasoned (std::_Tree::_Min); the leftmost node below the given one. Name unknown.
-Node* std_Tree_val_Min_uint64(Node* _Pnode)
+std__Tree_node* std_Tree_val_Min_uint64(std__Tree_node* _Pnode)
 {
-    while (!_Pnode->left->isnil) {
-        _Pnode = _Pnode->left;
+    while (!_Pnode->_Left->_Isnil) {
+        _Pnode = _Pnode->_Left;
     }
     return _Pnode;
 }
@@ -5337,9 +5337,9 @@ __int64 std_Tree_unchecked_const_iterator_Mynode_uint64(const __int64* value)
 namespace ns_std_Tree_val_Myval_uint64 {
 // A node whose pointer block starts at offset 0x20.
 struct PayloadHolderG {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    void* _Left;
+    void* _Parent;
+    void* _Right;
     void* unk18;
     void* block;
 };
@@ -5354,14 +5354,14 @@ void** std_Tree_val_Myval_uint64(PayloadHolderG* _Pnode)
 // @f4 0x14257b8c0  VC/xtree:597
 // A node whose pointer block starts at offset 8.
 struct PayloadHolderH {
-    void* unk00;
-    void* block;
+    void* _Left;
+    void* _Parent;
 };
 
 // Returns the address of the node's pointer block.
 void** std_Tree_val_Parent_uint64(PayloadHolderH* self)
 {
-    return &self->block;
+    return &self->_Parent;
 }
 
 // @f4 0x14257b8d0  VC/functional:516
@@ -5630,37 +5630,37 @@ void std_Func_class_Reset_BSPlatform_Func_class(Node* dst, Node* _Right) {
 
 // @f4 0x14257bcc0  VC/xtree:2143
 namespace ns_std_Tree_Rrotate_uint64 {
-struct TreeNode
+struct std__Tree_node
 {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    uint8_t color;
-    bool sentinel;
+    std__Tree_node* _Left;
+    std__Tree_node* _Parent;
+    std__Tree_node* _Right;
+    uint8_t _Color;
+    bool _Isnil;
 };
 
-struct OrderedTree
+struct std__Tree
 {
-    TreeNode* header;
+    std__Tree_node* _Myhead;
 
-    void std_Tree_Rrotate_uint64(TreeNode* pivot);
+    void std_Tree_Rrotate_uint64(std__Tree_node* pivot);
 };
 
-void OrderedTree::std_Tree_Rrotate_uint64(TreeNode* _Wherenode)
+void std__Tree::std_Tree_Rrotate_uint64(std__Tree_node* _Wherenode)
 {
-    TreeNode* promoted = _Wherenode->left;
-    _Wherenode->left = promoted->right;
-    if (!promoted->right->sentinel)
-        promoted->right->parent = _Wherenode;
-    promoted->parent = _Wherenode->parent;
-    if (_Wherenode == header->parent)
-        header->parent = promoted;
-    else if (_Wherenode == _Wherenode->parent->right)
-        _Wherenode->parent->right = promoted;
+    std__Tree_node* promoted = _Wherenode->_Left;
+    _Wherenode->_Left = promoted->_Right;
+    if (!promoted->_Right->_Isnil)
+        promoted->_Right->_Parent = _Wherenode;
+    promoted->_Parent = _Wherenode->_Parent;
+    if (_Wherenode == _Myhead->_Parent)
+        _Myhead->_Parent = promoted;
+    else if (_Wherenode == _Wherenode->_Parent->_Right)
+        _Wherenode->_Parent->_Right = promoted;
     else
-        _Wherenode->parent->left = promoted;
-    promoted->right = _Wherenode;
-    _Wherenode->parent = promoted;
+        _Wherenode->_Parent->_Left = promoted;
+    promoted->_Right = _Wherenode;
+    _Wherenode->_Parent = promoted;
 }
 }   // namespace ns_std_Tree_Rrotate_uint64
 
@@ -5673,12 +5673,12 @@ public:
     void* unk00;
     void* unk08;
     void* unk10;
-    void* unk18;
+    void* _Impl;
 };
 
 // Stores the object pointer without taking a reference.
 void RefPtrHandle::std_Func_class_Set_BSExternalServerStatusInfo(void* object) {
-    unk18 = object;
+    _Impl = object;
 }
 
 // @f4 0x14257bd30  VC/functional:516
@@ -5687,29 +5687,29 @@ struct PayloadHolderI {
     void* unk00;
     void* unk08;
     void* unk10;
-    void* payload;
+    void* _Impl;
 };
 
 // Stores a new payload pointer in the node.
 void std_Func_class_Set_uint(PayloadHolderI* self, void* value)
 {
-    self->payload = value;
+    self->_Impl = value;
 }
 
 // @f4 0x14257bd40  VC/functional:516
 namespace ns_std_Func_class_Set_BSStringT {
 // A node whose payload pointer sits at offset 0x18.
-struct PayloadHolderJ {
+struct std__Func_class {
     void* unk00;
     void* unk08;
     void* unk10;
-    void* payload;
+    void* _Impl;
 };
 
 // Stores a new payload pointer in the node.
-void std_Func_class_Set_BSStringT(PayloadHolderJ* self, void* _Ptr)
+void std_Func_class_Set_BSStringT(std__Func_class* self, void* _Ptr)
 {
-    self->payload = _Ptr;
+    self->_Impl = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSStringT
 
@@ -5719,124 +5719,124 @@ struct PayloadHolderK {
     void* unk00;
     void* unk08;
     void* unk10;
-    void* payload;
+    void* _Impl;
 };
 
 // Stores a new payload pointer in the node.
 void std_Func_class_Set_BSTArray_BSCreation(PayloadHolderK* self, void* value)
 {
-    self->payload = value;
+    self->_Impl = value;
 }
 
 // @f4 0x14257bd60  VC/functional:516
 namespace ns_std_Func_class_Set_BSEntitlement {
-struct Setter {
+struct std__Func_class {
     void* f00;
     void* f08;
     void* f10;
-    void* value18;
+    void* _Impl;
 };
 
-void std_Func_class_Set_BSEntitlement(Setter* self, void* _Ptr) {
-    self->value18 = _Ptr;
+void std_Func_class_Set_BSEntitlement(std__Func_class* self, void* _Ptr) {
+    self->_Impl = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSEntitlement
 
 // @f4 0x14257bd70  VC/functional:516
 namespace ns_std_Func_class_Set_BSLegalDocument {
-struct Setter {
+struct std__Func_class {
     void* f00;
     void* f08;
     void* f10;
-    void* value18;
+    void* _Impl;
 };
 
-void std_Func_class_Set_BSLegalDocument(Setter* self, void* _Ptr) {
-    self->value18 = _Ptr;
+void std_Func_class_Set_BSLegalDocument(std__Func_class* self, void* _Ptr) {
+    self->_Impl = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSLegalDocument
 
 // @f4 0x14257bd80  VC/functional:516
 namespace ns_std_Func_class_Set_BSTArray_BSUserContent {
-struct Setter {
+struct std__Func_class {
     void* f00;
     void* f08;
     void* f10;
-    void* value18;
+    void* _Impl;
 };
 
-void std_Func_class_Set_BSTArray_BSUserContent(Setter* self, void* _Ptr) {
-    self->value18 = _Ptr;
+void std_Func_class_Set_BSTArray_BSUserContent(std__Func_class* self, void* _Ptr) {
+    self->_Impl = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSTArray_BSUserContent
 
 // @f4 0x14257bd90  VC/functional:516
 namespace ns_std_Func_class_Set_BSCreation {
-struct Setter {
+struct std__Func_class {
     void* f00;
     void* f08;
     void* f10;
-    void* value18;
+    void* _Impl;
 };
 
-void std_Func_class_Set_BSCreation(Setter* self, void* _Ptr) {
-    self->value18 = _Ptr;
+void std_Func_class_Set_BSCreation(std__Func_class* self, void* _Ptr) {
+    self->_Impl = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSCreation
 
 // @f4 0x14257bda0  VC/functional:516
 namespace ns_std_Func_class_Set_BSUserContent {
-struct Setter {
+struct std__Func_class {
     void* f00;
     void* f08;
     void* f10;
-    void* value18;
+    void* _Impl;
 };
 
-void std_Func_class_Set_BSUserContent(Setter* self, void* _Ptr) {
-    self->value18 = _Ptr;
+void std_Func_class_Set_BSUserContent(std__Func_class* self, void* _Ptr) {
+    self->_Impl = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSUserContent
 
 // @f4 0x14257bdb0  VC/functional:516
 namespace ns_std_Func_class_Set_int {
-struct Setter {
+struct std__Func_class {
     void* f00;
     void* f08;
     void* f10;
-    void* value18;
+    void* _Impl;
 };
 
-void std_Func_class_Set_int(Setter* self, void* _Ptr) {
-    self->value18 = _Ptr;
+void std_Func_class_Set_int(std__Func_class* self, void* _Ptr) {
+    self->_Impl = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_int
 
 // @f4 0x14257bdc0  VC/functional:516
 namespace ns_std_Func_class_Set_char {
-struct Setter {
+struct std__Func_class {
     void* f00;
     void* f08;
     void* f10;
-    void* value18;
+    void* _Impl;
 };
 
-void std_Func_class_Set_char(Setter* self, void* _Ptr) {
-    self->value18 = _Ptr;
+void std_Func_class_Set_char(std__Func_class* self, void* _Ptr) {
+    self->_Impl = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_char
 
 // @f4 0x14257bdd0  VC/functional:516
 namespace ns_std_Func_class_Set_BSBethesdaPlatform {
-struct Setter {
+struct std__Func_class {
     void* f00;
     void* f08;
     void* f10;
-    void* value18;
+    void* _Impl;
 };
 
-void std_Func_class_Set_BSBethesdaPlatform(Setter* self, void* _Ptr) {
-    self->value18 = _Ptr;
+void std_Func_class_Set_BSBethesdaPlatform(std__Func_class* self, void* _Ptr) {
+    self->_Impl = _Ptr;
 }
 }   // namespace ns_std_Func_class_Set_BSBethesdaPlatform
 
@@ -5855,20 +5855,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform
@@ -5888,20 +5888,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSTArray_uint(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSTArray_uint(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSTArray_uint
@@ -5921,20 +5921,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform
@@ -5954,20 +5954,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform
@@ -5987,20 +5987,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSEntitlement(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSEntitlement(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSEntitlement
@@ -6020,20 +6020,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform
@@ -6053,20 +6053,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform
@@ -6083,14 +6083,14 @@ struct SubordinateLink {
 struct SubordinateHolder : SubordinateLink {
     uint64_t field_8;
     uint64_t field_10;
-    SubordinateLink* subordinate;
+    SubordinateLink* _Impl;
 };
 
 void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform(SubordinateHolder* object) {
-    SubordinateLink* subordinate = object->subordinate;
+    SubordinateLink* subordinate = object->_Impl;
     if (subordinate) {
         subordinate->SetDetachedState(subordinate != object);
-        object->subordinate = nullptr;
+        object->_Impl = nullptr;
     }
 }
 
@@ -6109,20 +6109,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform
@@ -6142,20 +6142,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform
@@ -6175,20 +6175,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform
@@ -6208,20 +6208,20 @@ struct OwnedBlock239D {
     unsigned long long f20;
 };
 
-struct OwnerBlock239D {
+struct std__Func_class {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(OwnerBlock239D* self)
+void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(std__Func_class* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->releaseOwner(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform
@@ -6229,21 +6229,21 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(OwnerBl
 // @f4 0x14257c020  VC/xtree:2215
 namespace ns_std_Tree_Tidy_uint64 {
 // src: reasoned layout: a list whose head node starts with its first-node pointer
-struct Node {
-    Node* next;  // 00
+struct std__Tree_node {
+    std__Tree_node* _Left;  // 00
 };
 
-struct List {
-    Node* head;  // 00
+struct std__Tree {
+    std__Tree_node* _Myhead;  // 00
 };
 
-void std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(List* list, void** result, Node* first, Node* last);
+void std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(std__Tree* list, void** result, std__Tree_node* first, std__Tree_node* last);
 
 // src: reasoned; std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform over [head->next, head) into a discarded result (like clear() via erase(begin, end)). Name unknown.
-void std_Tree_Tidy_uint64(List* list)
+void std_Tree_Tidy_uint64(std__Tree* list)
 {
     void* result;
-    std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(list, &result, list->head->next, list->head);
+    std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(list, &result, list->_Myhead->_Left, list->_Myhead);
 }
 }   // namespace ns_std_Tree_Tidy_uint64
 
@@ -6258,12 +6258,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up s
 void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
 
 struct Item {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t _Left;  // 00
+    uint64_t _Parent;  // 08
+    uint64_t _Right;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t _Myval_first;  // 20
+    uint64_t _Myval_second;  // 28
 };
 
 // The engine's allocation: start the heap if needed, then take the block from it.
@@ -6303,12 +6303,12 @@ extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up s
 void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
 
 struct Item {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t _Left;  // 00
+    uint64_t _Parent;  // 08
+    uint64_t _Right;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t _Myval_first;  // 20
+    uint64_t _Myval_second;  // 28
 };
 
 // The engine's allocation: start the heap if needed, then take the block from it.
@@ -6341,22 +6341,22 @@ Item* Allocator::std_allocator_allocate_BSAsyncRequestBase(size_t _Count)
 namespace ns_std_Tree_clear_uint64 {
 extern "C" void std_Tree_Erase_uint64(void* self, void* node);
 
-struct List {
-    void* head;
-    uint64_t count;
+struct std__Tree {
+    void* _Myhead;
+    uint64_t _Mysize;
 };
 
-extern "C" void std_Tree_clear_uint64(List* self)
+extern "C" void std_Tree_clear_uint64(std__Tree* self)
 {
-    void* node = self->head;
+    void* node = self->_Myhead;
     std_Tree_Erase_uint64(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8));
-    void* head = self->head;
+    void* head = self->_Myhead;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 8) = head;
-    head = self->head;
+    head = self->_Myhead;
     *reinterpret_cast<void**>(head) = head;
-    head = self->head;
+    head = self->_Myhead;
     *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 0x10) = head;
-    self->count = 0;
+    self->_Mysize = 0;
 }
 }   // namespace ns_std_Tree_clear_uint64
 
@@ -6400,21 +6400,21 @@ void std_allocator_deallocate_BSAsyncRequestBase(void*, void* _Ptr)
 
 // @f4 0x14257c3b0  VC/xtree:1508
 namespace ns_std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform {
-struct TreeNode
+struct std__Tree_node
 {
-    TreeNode* left;
-    TreeNode* parent;
-    TreeNode* right;
-    char color;
-    char isNil;
+    std__Tree_node* _Left;
+    std__Tree_node* _Parent;
+    std__Tree_node* _Right;
+    char _Color;
+    char _Isnil;
 };
 
 struct TreeIterator
 {
-    TreeNode* node;
+    std__Tree_node* node;
 
     TreeIterator() : node(0) {}
-    TreeIterator(TreeNode* value) : node(value) {}
+    TreeIterator(std__Tree_node* value) : node(value) {}
 
     bool operator==(const TreeIterator& other) const
     {
@@ -6428,26 +6428,26 @@ struct TreeIterator
 
     TreeIterator& operator++()
     {
-        if (node->isNil)
+        if (node->_Isnil)
             return *this;
-        if (!node->right->isNil)
+        if (!node->_Right->_Isnil)
         {
-            node = leftmost(node->right);
+            node = leftmost(node->_Right);
         }
         else
         {
-            TreeNode* parent;
-            while (!(parent = node->parent)->isNil && node == parent->right)
+            std__Tree_node* parent;
+            while (!(parent = node->_Parent)->_Isnil && node == parent->_Right)
                 node = parent;
             node = parent;
         }
         return *this;
     }
 
-    static TreeNode* leftmost(TreeNode* start)
+    static std__Tree_node* leftmost(std__Tree_node* start)
     {
-        while (!start->left->isNil)
-            start = start->left;
+        while (!start->_Left->_Isnil)
+            start = start->_Left;
         return start;
     }
     TreeIterator operator++(int)
@@ -6458,27 +6458,27 @@ struct TreeIterator
     }
 };
 
-struct Tree
+struct std__Tree
 {
-    TreeNode* head;
-    size_t count;
+    std__Tree_node* _Myhead;
+    size_t _Mysize;
 
-    void std_Tree_Erase_uint64(TreeNode* node);
+    void std_Tree_Erase_uint64(std__Tree_node* node);
     TreeIterator std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2(TreeIterator position);
     TreeIterator std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(TreeIterator first, TreeIterator last);
 };
 
 // Erases the range [first, last) of a tree and returns the iterator after it.
-TreeIterator Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(TreeIterator _First, TreeIterator _Last)
+TreeIterator std__Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform(TreeIterator _First, TreeIterator _Last)
 {
-    if (_First.node == head->left && _Last.node == head)
+    if (_First.node == _Myhead->_Left && _Last.node == _Myhead)
     {
-        std_Tree_Erase_uint64(head->parent);
-        head->parent = head;
-        head->left = head;
-        head->right = head;
-        count = 0;
-        return TreeIterator(head->left);
+        std_Tree_Erase_uint64(_Myhead->_Parent);
+        _Myhead->_Parent = _Myhead;
+        _Myhead->_Left = _Myhead;
+        _Myhead->_Right = _Myhead;
+        _Mysize = 0;
+        return TreeIterator(_Myhead->_Left);
     }
     while (_First != _Last)
         std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2(_First++);
@@ -6492,11 +6492,11 @@ namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(co
 extern int MemoryManager_Instance_uiinitFence;
 struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
 extern Allocator MemoryManager_Instance_cbuffer;
-struct EraseNode{EraseNode* _Left;EraseNode* _Parent;EraseNode* _Right;char _Color;char _Isnil;};
+struct std__Tree_node{std__Tree_node* _Left;std__Tree_node* _Parent;std__Tree_node* _Right;char _Color;char _Isnil;};
 template<class T> void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
-struct EraseTree{
- typedef EraseNode* _Nodeptr;
- EraseNode* _Myhead;size_t _Mysize;
+struct std__Tree{
+ typedef std__Tree_node* _Nodeptr;
+ std__Tree_node* _Myhead;size_t _Mysize;
  enum {_Red,_Black};
     static char& _Color(_Nodeptr _Pnode)
     {
@@ -6545,16 +6545,16 @@ struct EraseTree{
 
  struct const_iterator {
   _Nodeptr _Ptr;
-  const_iterator():_Ptr(0){} const_iterator(_Nodeptr p,const EraseTree*):_Ptr(p){}
+  const_iterator():_Ptr(0){} const_iterator(_Nodeptr p,const std__Tree*):_Ptr(p){}
   _Nodeptr _Mynode()const{return _Ptr;}
   void Increment(){if(!_Isnil(_Right(_Ptr)))_Ptr=_Min(_Right(_Ptr));else{_Nodeptr p;while(!_Isnil(p=_Parent(_Ptr))&&_Ptr==_Right(p))_Ptr=p;_Ptr=p;}}
  };
- struct iterator:const_iterator{iterator(_Nodeptr p,const EraseTree* t):const_iterator(p,t){}};
+ struct iterator:const_iterator{iterator(_Nodeptr p,const std__Tree* t):const_iterator(p,t){}};
  iterator _Make_iter(const_iterator p)const{return iterator(p._Ptr,this);}
  void std_Tree_Lrotate_uint64(_Nodeptr);void std_Tree_Rrotate_uint64(_Nodeptr);
  iterator std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2(const_iterator);
 };
-EraseTree::iterator EraseTree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2(const_iterator _Where)
+std__Tree::iterator std__Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2(const_iterator _Where)
 
 {  // erase element at _Where
 

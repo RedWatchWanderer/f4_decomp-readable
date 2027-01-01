@@ -24,7 +24,7 @@ public:
   };
   struct Tracks {
     int m_numBytes, m_numTracks;
-    char masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   bool hasTrack(int id) const {
@@ -44,8 +44,8 @@ public:
   };
   char base[0x60];
   struct ControlData {
-    float gains[12];
-    float legFlags[8];
+    float m_gains[12];
+    float m_enabled[8];
   } m_controlData;
   hkArray<Leg> m_legs;
 };
@@ -66,11 +66,11 @@ void hkbFootIkControlsModifierUtils::modifyInternal(hkbFootIkControlsModifier &m
     float *data = reinterpret_cast<float *>(reinterpret_cast<char *>(tracks) + tracks->m_trackHeaders[20].m_dataOffset);
     if (tracks->m_trackHeaders[20].m_numData > 0) {
       for (int i = mod.m_legs.getSize(); i < numInternalLegData; ++i) {
-        mod.m_controlData.legFlags[i] = 1.0f;
+        mod.m_controlData.m_enabled[i] = 1.0f;
       }
       for (int i = 0; i < mod.m_legs.getSize() && i < 8; ++i) {
         bool planted = mod.m_legs[i].m_isPlantedMS != 0;
-        mod.m_controlData.legFlags[i] = (float)planted;
+        mod.m_controlData.m_enabled[i] = (float)planted;
       }
       hkString::memCpy4(data, &mod.m_controlData, 20);
       tracks->m_trackHeaders[20].m_onFraction = 1.0f;
@@ -111,9 +111,9 @@ struct hkbFootIkControlsModifier
     };
 
     char pad00[0xb0];
-    Leg* m_legsData;            // 0xb0
-    int m_legsSize;             // 0xb8
-    int m_legsCapacity;         // 0xbc
+    Leg* m_legs_m_data;            // 0xb0
+    int m_legs_m_size;             // 0xb8
+    int m_legs_m_capacityAndFlags;         // 0xbc
 };
 
 struct hkbFootIkControlsModifierUtils
@@ -124,10 +124,10 @@ struct hkbFootIkControlsModifierUtils
 
 void hkbFootIkControlsModifierUtils::setLegOutputProperties(hkbFootIkControlsModifier& mod, const hkbFootIkDriver::InternalLegData* internalLegData, int numInternalLegData)
 {
-    const int numLegs = mod.m_legsSize;
+    const int numLegs = mod.m_legs_m_size;
     for (int i = 0; i < numLegs; i++)
     {
-        hkbFootIkControlsModifier::Leg& leg = mod.m_legsData[i];
+        hkbFootIkControlsModifier::Leg& leg = mod.m_legs_m_data[i];
         if (i < numInternalLegData)
         {
             leg.m_groundPosition = internalLegData[i].m_groundPosition;

@@ -8,7 +8,7 @@ struct BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
 struct BSFixedString {
-  const char *entry;
+  const char *pData;
   BSFixedString() { BSFixedString_ctor(this); }
   ~BSFixedString() { BSFixedString_dtor(this); }
 };
@@ -50,13 +50,13 @@ private:
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
 public:
-  BSTSmartPointer() : ptr(0) {}
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    T *object = ptr;
+    T *object = pPtr;
     if (object && _InterlockedDecrement(&object->refCount) == 0)
       delete object;
   }
-  T *ptr;
+  T *pPtr;
 };
 
 namespace GameScript {
@@ -64,7 +64,7 @@ class DelayFunctor {
 public:
   virtual ~DelayFunctor();
   long refCount;
-  unsigned uiID;
+  unsigned uiStackID;
   virtual bool v1();
   virtual bool IsLatent();
   static bool LoadAndCreate(const BSStorage &aStorage, unsigned aScriptSaveVersion,
@@ -130,8 +130,8 @@ bool GameVM::LoadDelayFunctorQueue(
         BSScript::Internal::CachedErrorMessageImpl<const char *> kMessage("Failed to load delayed functor - call will be aborted");
         kLogger.PostCachedError(kMessage, BSScript::ErrorLogger::kError);
       }
-      if (spfunctor.ptr->IsLatent()) {
-        unsigned uiLatentID = spfunctor.ptr->uiID;
+      if (spfunctor.pPtr->IsLatent()) {
+        unsigned uiLatentID = spfunctor.pPtr->uiStackID;
         arFailedLatents.Push(uiLatentID);
       }
     }

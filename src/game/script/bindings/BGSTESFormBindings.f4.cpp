@@ -61,7 +61,7 @@ public:
         Page* pNext;
     };
 
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pAllocPage(0), pFreeEntry(0), pNextEntry(0), pFirstPage(0), uiSize(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
     void push_back(const T& arItem)
@@ -74,7 +74,7 @@ public:
     T* AllocateEntry()
     {
         T* pEntry;
-        if (pNextEntry == pFreeEntry)
+        if (pCurrAddPos == pAvail)
         {
             Page* pPage = static_cast<Page*>(this->Allocate(sizeof(Page)));
             if (pPage)
@@ -87,27 +87,27 @@ public:
             {
                 pPage = 0;
             }
-            pAllocPage = pPage;
-            if (!pFirstPage)
-                pFirstPage = pPage;
+            pCurr = pPage;
+            if (!pCurrHeadPos)
+                pCurrHeadPos = pPage;
             pEntry = pPage->kItems;
         }
         else
         {
-            pEntry = pNextEntry;
+            pEntry = pCurrAddPos;
         }
-        ++uiSize;
-        pNextEntry = pEntry + 1;
+        ++Size;
+        pCurrAddPos = pEntry + 1;
         return pEntry;
     }
 
     Page* pHead;
     Page** ppTail;
-    Page* pAllocPage;
-    T* pFreeEntry;
-    T* pNextEntry;
-    Page* pFirstPage;
-    unsigned int uiSize;
+    Page* pCurr;
+    T* pAvail;
+    T* pCurrAddPos;
+    Page* pCurrHeadPos;
+    unsigned int Size;
 };
 
 namespace BSScript
@@ -253,16 +253,16 @@ public:
         Page* pNext;
     };
 
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pAllocPage(0), pFreeEntry(0), pNextEntry(0), pFirstPage(0), uiSize(0) {}
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     ~BSTObjectArena();
 
     Page* pHead;
     Page** ppTail;
-    Page* pAllocPage;
-    T* pFreeEntry;
-    T* pNextEntry;
-    Page* pFirstPage;
-    unsigned int uiSize;
+    Page* pCurr;
+    T* pAvail;
+    T* pCurrAddPos;
+    Page* pCurrHeadPos;
+    unsigned int Size;
 };
 
 namespace BSScript
@@ -366,7 +366,7 @@ public:
 // Collects the keywords of a form list into an arena.
 struct CollectKeywordsFunctor
 {
-    BSTObjectArena<const BGSKeyword*, BSTObjectArenaScrapAlloc, 32>* pKeywords;
+    BSTObjectArena<const BGSKeyword*, BSTObjectArenaScrapAlloc, 32>* keywords;
 };
 
 void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* apList, CollectKeywordsFunctor& arFunctor);
@@ -382,9 +382,9 @@ bool mem_Form_HasKeywordInFormList(BSScript::IVirtualMachine* apVM, unsigned int
     {
         BSTObjectArena<const BGSKeyword*, BSTObjectArenaScrapAlloc, 32> keywords;
         CollectKeywordsFunctor kCollector;
-        kCollector.pKeywords = &keywords;
+        kCollector.keywords = &keywords;
         BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(arg1, kCollector);
-        bResult = keywords.uiSize > 0 && GameScript_HasKeywordsImpl_TESForm(*apSelf, keywords);
+        bResult = keywords.Size > 0 && GameScript_HasKeywordsImpl_TESForm(*apSelf, keywords);
     }
     else
     {
@@ -399,7 +399,7 @@ bool mem_Form_HasKeywordInFormList(BSScript::IVirtualMachine* apVM, unsigned int
 namespace ns_BSScript_IVirtualMachine_PostErrorToLogger_char_32_uint {
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
     ~BSFixedString();
 };
 
@@ -541,8 +541,8 @@ public:
 
 template <class T1, class T2>
 struct BSTTuple {
-    T1 first;
-    T2 second;
+    T1 First;
+    T2 Second;
 };
 
 struct BSAutoMemContext {
@@ -757,7 +757,7 @@ public:
     {
         BSAutoMemContext kMemCtx(0x12);
         kRetType = GetRawType<RetT>::Get(apVM);
-        kDescTable.pEntries[0].second = GetRawType<Arg0>::Get(apVM);
+        kDescTable.pEntries[0].Second = GetRawType<Arg0>::Get(apVM);
     }
 
     virtual ~NativeFunction1();
@@ -810,17 +810,17 @@ static ScriptTypeInfo ObjectParameterType(ScriptVirtualMachine* a_vm, unsigned i
 // A native function of one object parameter (BSScript::NativeFunction1, template arguments VTESForm@@_NPEAVBGSListForm@@);
 // returns raw type 5 (Bool), the parameter is an object of form type 0x5e.
 // src: PC_PDB_2019 0x1413eeff0
-struct ScriptNativeFunction1 : ScriptNativeFunctionBase
+struct BSScript_NativeFunction1_TESForm_bool_BGSListForm_ptr : ScriptNativeFunctionBase
 {
-	void* m_callback;
+	void* pStub;
 
-	ScriptNativeFunction1* BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
+	BSScript_NativeFunction1_TESForm_bool_BGSListForm_ptr* BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor(const char* a_name, const char* a_objectName, void* a_callback, ScriptVirtualMachine** a_vm);
 };
 
-ScriptNativeFunction1* ScriptNativeFunction1::BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
+BSScript_NativeFunction1_TESForm_bool_BGSListForm_ptr* BSScript_NativeFunction1_TESForm_bool_BGSListForm_ptr::BSScript_NativeFunction1_TESForm_bool_BGSListForm_ctor(const char* asName, const char* asObjName, void* apStub, ScriptVirtualMachine** apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(asName, asObjName, false, 1);
-	m_callback = apStub;
+	pStub = apStub;
 	m_vtable = &BSScript_NativeFunction1_TESForm_bool_BGSListForm_vftable;
 	ScriptStateScope stateScope;
 	m_returnType = RawParameterType(5, false);
@@ -915,7 +915,7 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union ValueUnion {
         int32_t i;
         uint32_t u;
@@ -923,25 +923,25 @@ public:
         bool b;
         uint64_t raw;
         void* p;
-    } value;
+    } uiValue;
 
     Variable()
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
     }
 
-    explicit Variable(TypeInfo aType) : varType(aType)
+    explicit Variable(TypeInfo aType) : VarType(aType)
     {
-        value.raw = 0;
+        uiValue.raw = 0;
     }
 
     Variable(const Variable& arRhs)
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
         Assign(arRhs);
     }
 
@@ -952,27 +952,27 @@ public:
 
     Variable& operator=(Variable&& arRhs)
     {
-        TypeInfo rhsType = arRhs.varType;
-        arRhs.varType = varType;
-        varType = rhsType;
-        uint64_t oldVal = value.raw;
-        uint64_t rhsVal = arRhs.value.raw;
-        arRhs.value.raw = oldVal;
-        value.raw = rhsVal;
+        TypeInfo rhsType = arRhs.VarType;
+        arRhs.VarType = VarType;
+        VarType = rhsType;
+        uint64_t oldVal = uiValue.raw;
+        uint64_t rhsVal = arRhs.uiValue.raw;
+        arRhs.uiValue.raw = oldVal;
+        uiValue.raw = rhsVal;
         return *this;
     }
 
     void SetSInt(int32_t aiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = static_cast<uint32_t>(aiVal);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = static_cast<uint32_t>(aiVal);
         }
     }
 
     void SetUInt(uint32_t auiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = auiVal;
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = auiVal;
         }
     }
 
@@ -980,15 +980,15 @@ public:
     {
         union { float f; uint32_t u; } conv;
         conv.f = afVal;
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.raw = conv.u;
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.raw = conv.u;
         }
     }
 
     void SetBool(bool abVal)
     {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.raw = abVal ? 1ULL : 0ULL;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.raw = abVal ? 1ULL : 0ULL;
         }
     }
 
@@ -1224,7 +1224,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     typedef GameScript::RefrOrInventoryObj StorageType;
     static __forceinline bool Unpack(const Variable& arSelf, IVirtualMachine&, StorageType& arOut)
     {
-        if (arSelf.varType.GetRawType() == TypeInfo::kObject) {
+        if (arSelf.VarType.GetRawType() == TypeInfo::kObject) {
             Object* pObj = arSelf.AsObjectReference().get();
             if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();
@@ -1364,7 +1364,7 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union ValueUnion {
         int32_t i;
         uint32_t u;
@@ -1372,25 +1372,25 @@ public:
         bool b;
         uint64_t raw;
         void* p;
-    } value;
+    } uiValue;
 
     Variable()
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
     }
 
-    explicit Variable(TypeInfo aType) : varType(aType)
+    explicit Variable(TypeInfo aType) : VarType(aType)
     {
-        value.raw = 0;
+        uiValue.raw = 0;
     }
 
     Variable(const Variable& arRhs)
     {
-        varType.uData.pComplexType = 0;
-        varType.uData.eRawType = TypeInfo::kNone;
-        value.raw = 0;
+        VarType.uData.pComplexType = 0;
+        VarType.uData.eRawType = TypeInfo::kNone;
+        uiValue.raw = 0;
         Assign(arRhs);
     }
 
@@ -1401,27 +1401,27 @@ public:
 
     Variable& operator=(Variable&& arRhs)
     {
-        TypeInfo rhsType = arRhs.varType;
-        arRhs.varType = varType;
-        varType = rhsType;
-        uint64_t oldVal = value.raw;
-        uint64_t rhsVal = arRhs.value.raw;
-        arRhs.value.raw = oldVal;
-        value.raw = rhsVal;
+        TypeInfo rhsType = arRhs.VarType;
+        arRhs.VarType = VarType;
+        VarType = rhsType;
+        uint64_t oldVal = uiValue.raw;
+        uint64_t rhsVal = arRhs.uiValue.raw;
+        arRhs.uiValue.raw = oldVal;
+        uiValue.raw = rhsVal;
         return *this;
     }
 
     void SetSInt(int32_t aiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = static_cast<uint32_t>(aiVal);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = static_cast<uint32_t>(aiVal);
         }
     }
 
     void SetUInt(uint32_t auiVal)
     {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.raw = auiVal;
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.raw = auiVal;
         }
     }
 
@@ -1429,15 +1429,15 @@ public:
     {
         union { float f; uint32_t u; } conv;
         conv.f = afVal;
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.raw = conv.u;
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.raw = conv.u;
         }
     }
 
     void SetBool(bool abVal)
     {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.raw = abVal ? 1ULL : 0ULL;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.raw = abVal ? 1ULL : 0ULL;
         }
     }
 
@@ -1673,7 +1673,7 @@ struct SelfUnpacker<GameScript::RefrOrInventoryObj> {
     typedef GameScript::RefrOrInventoryObj StorageType;
     static __forceinline bool Unpack(const Variable& arSelf, IVirtualMachine&, StorageType& arOut)
     {
-        if (arSelf.varType.GetRawType() == TypeInfo::kObject) {
+        if (arSelf.VarType.GetRawType() == TypeInfo::kObject) {
             Object* pObj = arSelf.AsObjectReference().get();
             if (pObj && BSScript_Object_pHandlePolicy->IsType(0x40, pObj->GetHandle())) {
                 Object* pObj2 = arSelf.AsObjectReference().get();

@@ -29,8 +29,8 @@ void* Umbra_QueryState_ctor_caller(void* basePtr, uint64_t size, uint64_t unused
 struct PointerList {
     uint64_t unk00;
     uint64_t unk08;
-    void** items;
-    uint32_t unk18;
+    void** lLightList_pBuffer;
+    uint32_t lLightList_iAllocSize;
     uint32_t unk1c;
     uint32_t size;
 };
@@ -40,7 +40,7 @@ bool BSShaderPropertyLightData_IsAttachedToLight(PointerList* list, void* value,
     uint32_t count = list->size;
     uint32_t index = ~0u;
     for (uint32_t i = 0; i < count && index == ~0u; ++i) {
-        if (list->items[i] == value)
+        if (list->lLightList_pBuffer[i] == value)
             index = i;
     }
     *outIndex = index;
@@ -53,21 +53,21 @@ float BSLight_GetLuminanceToBound(Track* track, void* time);
 
 
 struct TrackSet {
-    uint32_t count;
-    uint32_t unk04;
+    uint32_t uiLightListFence;
+    uint32_t uiShadowAccumFlags;
     uint64_t unk08;
-    Track** tracks;
+    Track** lLightList_pBuffer;
     uint64_t unk18;
-    uint32_t limit;
+    uint32_t lLightList_iSize;
 };
 
 // True when the last two present tracks decrease at time (or when fewer than two are present).
 bool BSShaderPropertyLightData_AreLightsSorted(TrackSet* set, void* time) {
-    uint32_t count = set->limit < set->count ? set->limit : set->count;
+    uint32_t count = set->lLightList_iSize < set->uiLightListFence ? set->lLightList_iSize : set->uiLightListFence;
     float previous = -1000.0f;
     bool decreasing = true;
     for (uint32_t i = 0; i < count; ++i) {
-        Track* track = set->tracks[i];
+        Track* track = set->lLightList_pBuffer[i];
         if (track) {
             float value = BSLight_GetLuminanceToBound(track, time);
             decreasing = previous > value;
@@ -131,13 +131,13 @@ struct Cls {
     uint8_t unk00[0x10];
     void** data;
     uint8_t unk18[8];
-    uint32_t count;
+    uint32_t lLightList_iSize;
 };
 
 extern "C" float BSShaderPropertyLightData_GetTotaledLuminanceAtPoint(Cls* self, void* b, void* c, uint32_t start)
 {
     float ftotaledLuminance = 0.0f;
-    for (uint32_t ui = start; ui < self->count; ++ui) {
+    for (uint32_t ui = start; ui < self->lLightList_iSize; ++ui) {
         void** data = self->data;
         ftotaledLuminance += BSLight_GetLuminanceAtPoint(data[ui], b, c);
     }
@@ -236,7 +236,7 @@ struct BSShaderPropertyLightData {
     int uiShadowAccumFlags;
     int uiLightListChanged;
     int unk0C;
-    ItemArray items;
+    ItemArray lLightList;
 
     void BSShaderPropertyLightData_RemoveLight(Item* item);
 };
@@ -245,7 +245,7 @@ struct BSShaderPropertyLightData {
 void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveLight(Item* apSSLight)
 {
     if (uiLightListFence == -1) {
-        items.RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight(apSSLight);
+        lLightList.RemoveFirstEqual_BSLight_BSTArrayHeapAllocator_BSLight(apSSLight);
         uiLightListChanged = BSShaderManager_St_uiFrameCount;
     }
 }
@@ -255,13 +255,13 @@ void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveLight(Item* apSS
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t lLightList_pBuffer;
     uint64_t unk18;
-    int unk20;
+    int lLightList_iSize;
 };
 
 int BSShaderPropertyLightData_GetNumberofLights(UnkObject* self) {
-    return self->unk20;
+    return self->lLightList_iSize;
 }
 
 // @f4 0x1428b9ba0  bsshader/BSShaderPropertyLightData.cpp:166
@@ -277,18 +277,18 @@ struct Entry {
 };
 struct List {
     char pad00[0x10];
-    Entry** entries;  // 10
+    Entry** lLightList_pBuffer;  // 10
     char pad18[8];
-    uint32_t count;             // 20
+    uint32_t lLightList_iSize;             // 20
 };
 
 // The number of entries that are set, not of kind 0xff, and whose owner lacks flag bit 0.
 uint32_t BSShaderPropertyLightData_GetNumberofActiveLights(List* list)
 {
-    uint32_t count = list->count;
+    uint32_t count = list->lLightList_iSize;
     uint32_t result = 0;
     if (count) {
-        Entry** entry = list->entries;
+        Entry** entry = list->lLightList_pBuffer;
         size_t n = count;
         do {
             Entry* e = *entry;
@@ -309,10 +309,10 @@ int BSShaderPropertyLightData_GetNumberofShadowLights()
 
 // @f4 0x1428b9c00  bsshader/BSShaderPropertyLightData.cpp:224
 struct Obj {
-    int m_value;
+    int uiLightListFence;
 };
 
-void BSShaderPropertyLightData_FenceAllLights(Obj* self) { self->m_value = 0; }
+void BSShaderPropertyLightData_FenceAllLights(Obj* self) { self->uiLightListFence = 0; }
 
 // @f4 0x1428b9c10  bsshader/BSShaderPropertyLightData.cpp:236
 namespace ns_BSShaderPropertyLightData_RemoveFencedLights {
@@ -352,7 +352,7 @@ struct BSShaderPropertyLightData
     uint32_t uiShadowAccumFlags;
     uint32_t uiLightListChanged;
     uint32_t unk0c;
-    ItemArray items;
+    ItemArray lLightList;
 
     void BSShaderPropertyLightData_RemoveFencedLights(BSFadeNode* context);
 };
@@ -361,17 +361,17 @@ void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveFencedLights(BSF
 {
     if (uiLightListFence != 0xffffffff)
         uiLightListChanged = BSShaderManager_St_uiFrameCount;
-    uint32_t ui = items.base.size - 1;
-    if (items.base.size)
+    uint32_t ui = lLightList.base.size - 1;
+    if (lLightList.base.size)
     {
         do
         {
             if (ui < uiLightListFence || ui == 0xffffffff)
                 break;
-            BSLight_RemoveFadeNode(((Item**)items.allocator.data)[ui], apFadeNode);
-            items.RemoveAt(ui);
+            BSLight_RemoveFadeNode(((Item**)lLightList.allocator.data)[ui], apFadeNode);
+            lLightList.RemoveAt(ui);
             --ui;
-        } while (items.base.size > 0);
+        } while (lLightList.base.size > 0);
     }
     uiLightListFence = 0xffffffff;
 }
@@ -389,7 +389,7 @@ class BSLight
 {
 public:
 	uint8_t unk00[0xB8];
-	NiLight* pLight;  // B8
+	NiLight* spLight;  // B8
 };
 
 class ShadowSceneNode
@@ -398,7 +398,7 @@ public:
 	uint8_t unk000[0x1F8];
 	BSLight* pSunLight;        // 1F8
 	uint64_t pCloudSunLight;           // 200
-	BSLight* pShadowDirLight;  // 208
+	BSLight* pSunShadowLight;  // 208
 };
 
 class BSShaderPropertyLightData
@@ -407,19 +407,19 @@ public:
 	unsigned CreateActiveLightList(BSLight** const apLights, unsigned auiLightArraySize, ShadowSceneNode* apSSN, bool abShadowDir);
 
 	uint8_t unk00[0x10];
-	BSLight** pLights;     // 10
+	BSLight** lLightList_pBuffer;     // 10
 	uint64_t unk18;        // 18
-	unsigned uiNumLights;  // 20
+	unsigned lLightList_iSize;  // 20
 };
 
 // src: PC_PDB_2019 0x1428b9cf0
 unsigned BSShaderPropertyLightData::CreateActiveLightList(BSLight** const apLights, unsigned auiLightArraySize, ShadowSceneNode* apSSN, bool abShadowDir)
 {
-	apLights[0] = !abShadowDir ? apSSN->pSunLight : apSSN->pShadowDirLight;
+	apLights[0] = !abShadowDir ? apSSN->pSunLight : apSSN->pSunShadowLight;
 	unsigned uiCount = 1;
-	for (unsigned i = 0; i < uiNumLights && uiCount < auiLightArraySize; ++i) {
-		BSLight* pLight = pLights[i];
-		if (!pLight || !(pLight->pLight->ucFlags & 1))
+	for (unsigned i = 0; i < lLightList_iSize && uiCount < auiLightArraySize; ++i) {
+		BSLight* pLight = lLightList_pBuffer[i];
+		if (!pLight || !(pLight->spLight->ucFlags & 1))
 			apLights[uiCount++] = pLight;
 	}
 	return uiCount;

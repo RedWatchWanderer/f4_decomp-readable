@@ -39,15 +39,15 @@ void ConstructGridArray(GridArray* object)
 struct Object
 {
 	char pad00[0x8];
-	unsigned int u8;
-	unsigned int uc;
+	unsigned int iCenterX;
+	unsigned int iCenterY;
 };
 
 
 void GridArray_Init(Object* apThis)
 {
-	apThis->uc = 0xffffd8f0;
-	apThis->u8 = 0xffffd8f0;
+	apThis->iCenterY = 0xffffd8f0;
+	apThis->iCenterX = 0xffffd8f0;
 }
 
 // @f4 0x1401d2770  shared/misc/GridArray.cpp:42
@@ -71,14 +71,14 @@ public:
     void GridArray_DetachAll();
 
     unsigned char unknown008[0x8];
-    uint32_t sideLength;                 // cells along each side of the square grid
+    uint32_t iDimension;                 // cells along each side of the square grid
 };
 
 void GridArray::GridArray_DetachAll()
 {
-    for (uint32_t x = 0; x < sideLength; ++x)
+    for (uint32_t x = 0; x < iDimension; ++x)
     {
-        for (uint32_t y = 0; y < sideLength; ++y)
+        for (uint32_t y = 0; y < iDimension; ++y)
             Detach(x, y);
     }
 }
@@ -154,9 +154,9 @@ class GridArray
     virtual void SwapTileExtraPair(unsigned int, unsigned int, unsigned int, unsigned int) = 0;
 
   protected:
-    int iHorizontalPixelCenterObj;
-    int iCenterPixelY;
-    unsigned int uiDimension;
+    int iCenterX;
+    int iCenterY;
+    unsigned int iDimension;
 };
 
 void GridArray::GridArray_Shift(int aiCols, int aiRows)
@@ -167,11 +167,11 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
     unsigned int i = 0;
 
-    iHorizontalPixelCenterObj += aiCols;
+    iCenterX += aiCols;
 
-    iCenterPixelY += aiRows;
+    iCenterY += aiRows;
 
-    if ((unsigned int)abs(aiCols) >= uiDimension || (unsigned int)abs(aiRows) >= uiDimension)
+    if ((unsigned int)abs(aiCols) >= iDimension || (unsigned int)abs(aiRows) >= iDimension)
 
     {
 
@@ -189,11 +189,11 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
         {
 
-            for (i = 0; i < uiDimension; ++i)
+            for (i = 0; i < iDimension; ++i)
 
             {
 
-                j = uiDimension - 1;
+                j = iDimension - 1;
 
                 Detach(j, i);
 
@@ -213,7 +213,7 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
         {
 
-            for (i = 0; i < uiDimension; ++i)
+            for (i = 0; i < iDimension; ++i)
 
             {
 
@@ -221,7 +221,7 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
                 Detach(j, i);
 
-                for (; j < uiDimension - 1; ++j)
+                for (; j < iDimension - 1; ++j)
 
                     MoveItem(j + 1, i, j, i);
 
@@ -243,11 +243,11 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
         {
 
-            for (j = 0; j < uiDimension; ++j)
+            for (j = 0; j < iDimension; ++j)
 
             {
 
-                i = uiDimension - 1;
+                i = iDimension - 1;
 
                 Detach(j, i);
 
@@ -267,7 +267,7 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
         {
 
-            for (j = 0; j < uiDimension; ++j)
+            for (j = 0; j < iDimension; ++j)
 
             {
 
@@ -275,7 +275,7 @@ void GridArray::GridArray_Shift(int aiCols, int aiRows)
 
                 Detach(j, i);
 
-                for (; i < uiDimension - 1; ++i)
+                for (; i < iDimension - 1; ++i)
 
                     MoveItem(j, i + 1, j, i);
 

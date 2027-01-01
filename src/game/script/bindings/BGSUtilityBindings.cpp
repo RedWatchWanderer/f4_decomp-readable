@@ -20,15 +20,15 @@
 namespace ns_BGSUtilityBindings_lambda_ac92e720_operator_call {
 struct Holder
 {
-    void* unknown000;
-    void* unknown008;
+    void* arg3;
+    void* apVM;
 };
 
 void BSScript_ArrayWrapper_GetArrayCopy(void* first, void* second, void* third);
 
 bool BGSUtilityBindings_lambda_ac92e720_operator_call(Holder* holder, void* arArgs)
 {
-    BSScript_ArrayWrapper_GetArrayCopy(holder->unknown000, arArgs, holder->unknown008);
+    BSScript_ArrayWrapper_GetArrayCopy(holder->arg3, arArgs, holder->apVM);
     return true;
 }
 }   // namespace ns_BGSUtilityBindings_lambda_ac92e720_operator_call
@@ -37,15 +37,15 @@ bool BGSUtilityBindings_lambda_ac92e720_operator_call(Holder* holder, void* arAr
 namespace ns_BGSUtilityBindings_lambda_322960b9_operator_call {
 struct Holder
 {
-    void* unknown000;
-    void* unknown008;
+    void* arg3;
+    void* apVM;
 };
 
 void BSScript_ArrayWrapper_GetArrayCopy(void* first, void* second, void* third);
 
 bool BGSUtilityBindings_lambda_322960b9_operator_call(Holder* holder, void* arArgs)
 {
-    BSScript_ArrayWrapper_GetArrayCopy(holder->unknown000, arArgs, holder->unknown008);
+    BSScript_ArrayWrapper_GetArrayCopy(holder->arg3, arArgs, holder->apVM);
     return true;
 }
 }   // namespace ns_BGSUtilityBindings_lambda_322960b9_operator_call
@@ -60,28 +60,28 @@ struct Owner
 };
 
 // Text buffer the formatting helper writes into; its result pointer follows the text.
-struct FormatBuffer
+struct BSStaticStringT_1024
 {
-    char text[0x400];
-    const char* result;
+    char pMemberString[0x400];
+    const char* pString;
     uint32_t length;
-    FormatBuffer() : result(0), length(0) {}
+    BSStaticStringT_1024() : pString(0), length(0) {}
 };
 
 
 void* BSFixedString_QString(void* object);
 
 void BSFixedString_operator_shl(BSFixedString* target, const char* text);
-void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormatBuffer* buffer, const char* format, void* second, void* first);
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_1024* buffer, const char* format, void* second, void* first);
 
 // Generic: format a name from two looked-up objects, falling back to a fixed text when the result is empty.
 void BGSUtilityBindings_lambda_2c634954_operator_call(Owner* owner, BSFixedString* arError, void* unusedContext)
 {
-    FormatBuffer buffer;
+    BSStaticStringT_1024 buffer;
     void* first = BSFixedString_QString(owner->second);
     void* second = BSFixedString_QString(owner->first);
     BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(&buffer, "Failed to call global function %s.%s - script or function name likely invalid", second, first);
-    const char* text = buffer.result ? buffer.result : "";
+    const char* text = buffer.pString ? buffer.pString : "";
     BSFixedString_operator_shl(arError, text);
 }
 }   // namespace ns_BGSUtilityBindings_lambda_2c634954_operator_call
@@ -889,7 +889,7 @@ public:
     BSFixedString() { BSFixedString_ctor(this); }
     ~BSFixedString() throw();
 
-    const char* data;
+    const char* pData;
 };
 
 namespace BSScript
@@ -1069,10 +1069,10 @@ struct ScriptType
     }
 };
 
-struct ScriptParameter
+struct BSTTuple_BSFixedString_BSScript_TypeInfo
 {
-    const char* name;
-    ScriptType type;
+    const char* First;
+    ScriptType Second;
 };
 
 typedef void (*NativeCallback)();
@@ -1086,7 +1086,7 @@ struct NativeFunction
     const char* scriptClass;
     const char* stateName;
     ScriptType returnType;
-    ScriptParameter* parameters;
+    BSTTuple_BSFixedString_BSScript_TypeInfo* parameters;
     uint16_t parameterCount;
     uint16_t parameterCapacity;
     uint32_t parameterFlags;
@@ -1210,7 +1210,7 @@ inline NativeFunction* ConstructFunction1(NativeFunction* function, const char* 
     AllocationContext context;
     context.Enter(0x12);
     function->returnType = ScriptType(result);
-    function->parameters[0].type = ScriptType(first);
+    function->parameters[0].Second = ScriptType(first);
     context.Leave();
     return function;
 }
@@ -1236,8 +1236,8 @@ inline NativeFunction* ConstructFunction2(NativeFunction* function, const char* 
     AllocationContext context;
     context.Enter(0x12);
     function->returnType = ScriptType(result);
-    function->parameters[0].type = ScriptType(first);
-    function->parameters[1].type = ScriptType(second);
+    function->parameters[0].Second = ScriptType(first);
+    function->parameters[1].Second = ScriptType(second);
     context.Leave();
     return function;
 }
@@ -1466,13 +1466,13 @@ struct ForwardVisitor
 {
     bool std_Callable_obj_ApplyX_lambda_322960b9(void* a_item);
 
-    VisitTarget* target;
-    void* context;
+    VisitTarget* _Object_arg3;
+    void* _Object_apVM;
 };
 
 bool ForwardVisitor::std_Callable_obj_ApplyX_lambda_322960b9(void* _V0)
 {
-    target->BSScript_ArrayWrapper_GetArrayCopy(_V0, context);
+    _Object_arg3->BSScript_ArrayWrapper_GetArrayCopy(_V0, _Object_apVM);
     return true;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_322960b9
@@ -1481,15 +1481,15 @@ bool ForwardVisitor::std_Callable_obj_ApplyX_lambda_322960b9(void* _V0)
 namespace ns_std_Callable_obj_ApplyX_lambda_ac92e720 {
 struct Holder
 {
-    void* unknown000;
-    void* unknown008;
+    void* _Object_arg3;
+    void* _Object_apVM;
 };
 
 void BSScript_ArrayWrapper_GetArrayCopy(void* first, void* second, void* third);
 
 bool std_Callable_obj_ApplyX_lambda_ac92e720(Holder* holder, void* _V0)
 {
-    BSScript_ArrayWrapper_GetArrayCopy(holder->unknown000, _V0, holder->unknown008);
+    BSScript_ArrayWrapper_GetArrayCopy(holder->_Object_arg3, _V0, holder->_Object_apVM);
     return true;
 }
 }   // namespace ns_std_Callable_obj_ApplyX_lambda_ac92e720
@@ -1578,16 +1578,16 @@ void BSFixedString_ctor(void* object);
 
 struct CachedErrorMessageImpl {
     void* vtable;
-    void* lambda;
-    void* cachedMessage;
+    void* Functor;
+    void* sCachedValue;
 };
 
 void* BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_ctor(CachedErrorMessageImpl* object, void* aFunctor)
 {
     BSScript_ICachedErrorMessage_ctor(object);
-    object->lambda = aFunctor;
+    object->Functor = aFunctor;
     object->vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_vftable;
-    BSFixedString_ctor(&object->cachedMessage);
+    BSFixedString_ctor(&object->sCachedValue);
     return object;
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_ctor
@@ -1643,17 +1643,17 @@ extern const void* BSScript_NativeFunction1_vftable_BSFixedString_uint[];
 struct NativeFunction1StringUInt
 {
     const void* const* vtable;
-    uint32_t unk08;
-    BSFixedString functionName;
-    BSFixedString objectName;
-    BSFixedString stateName;
-    TypeInfo returnType;
-    VDescTable params;
-    uint8_t isStatic;
-    uint8_t unk41;
+    uint32_t uiRefCount;
+    BSFixedString sName;
+    BSFixedString sObjName;
+    BSFixedString sStateName;
+    TypeInfo kRetType;
+    VDescTable kDescTable;
+    uint8_t bStatic;
+    uint8_t bCallableFromTasklet;
     uint16_t unk42;
-    uint32_t unk44;
-    BSFixedString docString;
+    uint32_t uiUserFlags;
+    BSFixedString sDocString;
     NativeStringCallback callback;
 
     NativeFunction1StringUInt* BSScript_NativeFunction1_ctor_BGSUtilityBindings(const char* name, const char* className, NativeStringCallback function);
@@ -1670,8 +1670,8 @@ NativeFunction1StringUInt* NativeFunction1StringUInt::BSScript_NativeFunction1_c
     callback = apStub;
     vtable = BSScript_NativeFunction1_vftable_BSFixedString_uint;
     MemoryContextScope scope(0x12);
-    returnType = TypeInfo(2);
-    params.data[0].type = TypeInfo(3);
+    kRetType = TypeInfo(2);
+    kDescTable.data[0].type = TypeInfo(3);
     return this;
 }
 }   // namespace ns_BSScript_NativeFunction1_ctor_BGSUtilityBindings
@@ -1706,7 +1706,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -1719,7 +1719,7 @@ NativeFunction* BSScript_NativeFunction1_ctor_BSFixedString_float(NativeFunction
 	apThis->vptr = BSScript_NativeFunction1_vftable_BSFixedString_float;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(2);
+		apThis->kRetType = TypeInfo(2);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(4);
 	}
@@ -1757,7 +1757,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -1770,7 +1770,7 @@ NativeFunction* BSScript_NativeFunction1_ctor_StaticFunctionTag_bool(NativeFunct
 	apThis->vptr = BSScript_NativeFunction1_vftable_bool_uint;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(5);
+		apThis->kRetType = TypeInfo(5);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 	}
@@ -1808,7 +1808,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -1821,7 +1821,7 @@ NativeFunction* BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_
 	apThis->vptr = BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_vftable;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(3);
+		apThis->kRetType = TypeInfo(3);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 		kArray[1].kType = TypeInfo(3);
@@ -1860,7 +1860,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -1873,7 +1873,7 @@ NativeFunction* BSScript_NativeFunction2_ctor_BGSUtilityBindings(NativeFunction*
 	apThis->vptr = BSScript_NativeFunction2_vftable_StaticFunctionTag_BSFixedString;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(0);
+		apThis->kRetType = TypeInfo(0);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 		kArray[1].kType = TypeInfo(2);
@@ -1912,7 +1912,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -1925,7 +1925,7 @@ NativeFunction* BSScript_NativeFunction2_ctor_StaticFunctionTag_BSFixedString_bo
 	apThis->vptr = BSScript_NativeFunction2_vftable_StaticFunctionTag_BSFixedString_bool;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(0);
+		apThis->kRetType = TypeInfo(0);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 		kArray[1].kType = TypeInfo(5);
@@ -1970,8 +1970,8 @@ struct VDescTable {
 struct NativeFunction {
     void*     vtbl;        // +0x00
     char      pad08[0x20];
-    TypeInfo returnType;  // +0x28
-    VDescTable params;      // +0x30
+    TypeInfo kRetType;  // +0x28
+    VDescTable kDescTable;      // +0x30
     char      pad40[0x10];
     void*     fn;          // +0x50
 };
@@ -2008,20 +2008,20 @@ NativeFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_BSFixedString_Ar
     TypeInfo ret;
     ret.uData = 0;
     ret.type = 0;
-    TypeInfo& retType = self->returnType;
+    TypeInfo& retType = self->kRetType;
     retType = ret;
 
     // First parameter: a string.
     TypeInfo first;
     first.uData = 0;
     first.type = 2;
-    self->params.pEntries->entries[0].type = first;
+    self->kDescTable.pEntries->entries[0].type = first;
 
     // Second parameter: a string.
     TypeInfo second;
     second.uData = 0;
     second.type = 2;
-    self->params.pEntries->entries[1].type = second;
+    self->kDescTable.pEntries->entries[1].type = second;
 
     // Third parameter: an array of variables.
     TypeInfo third;
@@ -2029,7 +2029,7 @@ NativeFunction* BSScript_NativeFunction3_ctor_StaticFunctionTag_BSFixedString_Ar
     third.type = 6;
     TypeInfo thirdType = third;
     thirdType.type = 0x10;
-    self->params.pEntries->entries[2].type = thirdType;
+    self->kDescTable.pEntries->entries[2].type = thirdType;
 
     return self;
 }
@@ -2123,8 +2123,8 @@ namespace BSScript
 
     struct ParameterInfo
     {
-        const char* name;
-        TypeInfo type;
+        const char* First;
+        TypeInfo Second;
     };
 
     class IVirtualMachine
@@ -2191,7 +2191,7 @@ namespace BSScript
         virtual bool MarshallAndDispatch(Variable& self, IVirtualMachine& vm, uint32_t stackID, Variable& result,
                                          const StackFrame& frame) const;
 
-        Callback callback;
+        Callback pStub;
     };
 
     // src: PC_PDB_2019 0x141455050
@@ -2200,15 +2200,15 @@ namespace BSScript
                                                          const BSTSmartPointer<IVirtualMachine>& vm)
         : NativeFunctionBase(name, className, true, 3)
     {
-        callback = function;
+        pStub = function;
         MemoryContextScope scope(18);
         TypeInfo* result = &returnType;
         *result = MakeType(5);
-        TypeInfo* paramType = &params[0].type;
+        TypeInfo* paramType = &params[0].Second;
         *paramType = MakeType(2);
-        paramType = &params[1].type;
+        paramType = &params[1].Second;
         *paramType = MakeType(2);
-        paramType = &params[2].type;
+        paramType = &params[2].Second;
         *paramType = MakeArrayType(MakeType(6));
     }
 }
@@ -2244,7 +2244,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -2257,7 +2257,7 @@ NativeFunction* BSScript_NativeFunction5_ctor_StaticFunctionTag_BSFixedString(Na
 	apThis->vptr = BSScript_NativeFunction5_vftable_StaticFunctionTag_BSFixedString;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(0);
+		apThis->kRetType = TypeInfo(0);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(2);
 		kArray[1].kType = TypeInfo(2);
@@ -2337,33 +2337,33 @@ struct TypeInfo {
 };
 
 // src: PDB 1.10.155
-struct NativeLatentFunction {
+struct BSScript_NativeLatentFunction1 {
     void* vftable;
-    unsigned int refCount;
+    unsigned int uiRefCount;
     unsigned int reserved;
-    const char* name;
-    const char* objName;
-    const char* stateName;
-    TypeInfo retType;
-    unsigned char descTable[0x10];
-    bool isStatic;
-    bool callableFromTasklet;
-    bool latent;
+    const char* sName;
+    const char* sObjName;
+    const char* sStateName;
+    TypeInfo kRetType;
+    unsigned char kDescTable[0x10];
+    bool bStatic;
+    bool bCallableFromTasklet;
+    bool bLatent;
 
     // BSScript::NativeLatentFunction1<BSScript::StaticFunctionTag,void,float>::NativeLatentFunction1 // src: PDB 1.10.155
-    NativeLatentFunction* BSScript_NativeLatentFunction1_ctor(const char* name, const char* objName, void* stub, TypeInfo retType);
+    BSScript_NativeLatentFunction1* BSScript_NativeLatentFunction1_ctor(const char* name, const char* objName, void* stub, TypeInfo retType);
 };
 
-extern "C" void BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_ctor(NativeLatentFunction* self, const char* name, const char* objName, void* stub, TypeInfo retType);
+extern "C" void BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_ctor(BSScript_NativeLatentFunction1* self, const char* name, const char* objName, void* stub, TypeInfo retType);
 
-NativeLatentFunction* NativeLatentFunction::BSScript_NativeLatentFunction1_ctor(const char* asName, const char* asObjName, void* apStub, TypeInfo apVM)
+BSScript_NativeLatentFunction1* BSScript_NativeLatentFunction1::BSScript_NativeLatentFunction1_ctor(const char* asName, const char* asObjName, void* apStub, TypeInfo apVM)
 {
     BSScript_NativeFunction1_BSScript_StaticFunctionTag_bool_float_ctor(this, asName, asObjName, apStub, apVM);
     this->vftable = (void*)BSScript_NativeLatentFunction1_vftable_StaticFunctionTag;
     apVM.data.complexTypeInfo = nullptr;
     apVM.data.rawType = 0;
-    this->retType = apVM;
-    bool* latent = &this->latent;
+    this->kRetType = apVM;
+    bool* latent = &this->bLatent;
     *latent = true;
     return this;
 }
@@ -2404,9 +2404,9 @@ public:
 
     const void* vtable;
     char header[0x20];
-    TypeInfo latentReturnType;
+    TypeInfo kRetType;
     char unk30[0x12];
-    bool isLatent;
+    bool bLatent;
 };
 }
 
@@ -2421,8 +2421,8 @@ StaticFunctionTagLatentNativeFunction3::StaticFunctionTagLatentNativeFunction3(c
     BSScript_NativeFunction3_ctor_StaticFunctionTag_bool_BSFixedString(this, asName, asObjName, apStub, apVM);
     vtable = &BSScript_NativeLatentFunction3_vftable_StaticFunctionTag;
     apVM = TypeInfo(6); // the forwarded argument is dead here and holds the latent return type
-    latentReturnType = apVM;
-    isLatent = true;
+    kRetType = apVM;
+    bLatent = true;
 }
 }
 }   // namespace ns_BSScript_NativeLatentFunction3_ctor_StaticFunctionTag
@@ -2432,7 +2432,7 @@ namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_dtor {
 
 struct Holder {
     char unknown000[0x10];
-    BSFixedString member;
+    BSFixedString sCachedValue;
 
     void BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_dtor();
 };
@@ -2443,7 +2443,7 @@ void BSScript_ICachedErrorMessage_dtor(Holder* holder);
 // Tears down the member, then the object itself.
 void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_dtor()
 {
-    BSFixedString_dtor(&member);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_dtor
@@ -2459,8 +2459,8 @@ void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_2c634954 {
     const void* const* vtable;
-    void* capture;
-    void* message;
+    void* Functor;
+    void* sCachedValue;
 
     CachedErrorMessageImpl_2c634954* ScalarDeletingDestructor(uint32_t flags);
 };
@@ -2471,7 +2471,7 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageImpl_2c634954* error); 
 // src: RTTI BSScript::Internal::CachedErrorMessageImpl<lambda>, virtual slot 0 (scalar deleting destructor)
 CachedErrorMessageImpl_2c634954* CachedErrorMessageImpl_2c634954::ScalarDeletingDestructor(uint32_t flags)
 {
-    BSFixedString_dtor(&message);
+    BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2892,34 +2892,34 @@ struct TypeInfo
     union { uint64_t raw; uint32_t type; };
 };
 
-struct Variant
+struct BSScript_Variable
 {
-    Variant(TypeInfo t) throw() : info(t), value(0) {}
-    TypeInfo info;
+    BSScript_Variable(TypeInfo t) throw() : VarType(t), value(0) {}
+    TypeInfo VarType;
     union { int64_t value; int32_t i; };
 };
 
-void BSScript_Variable_FromString(Variant* v, BSFixedString* s) throw();
-void BSScript_Variable_Cleanup(Variant* v) throw();
+void BSScript_Variable_FromString(BSScript_Variable* v, BSFixedString* s) throw();
+void BSScript_Variable_Cleanup(BSScript_Variable* v) throw();
 
 typedef BSFixedString* (*Callback)(BSFixedString* result, void* b, uint32_t c, uint32_t zero, uint32_t a);
 
-struct Variable { uint64_t type; int64_t value; };
+struct Variable { uint64_t VarType; int64_t uiValue; };
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSUtilityBindings(void* unused, Callback apStub, uint32_t p1, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     BSFixedString s;
     BSFixedString* r = apStub(&s, apVM, auiStackID, 0, p1);
-    Variant v(TypeInfo(2));
+    BSScript_Variable v(TypeInfo(2));
     BSScript_Variable_FromString(&v, r);
     Variable* o = arRetValue;
-    uint64_t t = o->type;
-    o->type = v.info.raw;
-    int64_t ov = o->value;
-    v.info.raw = t;
+    uint64_t t = o->VarType;
+    o->VarType = v.VarType.raw;
+    int64_t ov = o->uiValue;
+    v.VarType.raw = t;
     int64_t nv = v.value;
     v.value = ov;
-    o->value = nv;
+    o->uiValue = nv;
     BSScript_Variable_Cleanup(&v);
     BSFixedString_dtor(&s);
     return true;
@@ -2937,34 +2937,34 @@ struct TypeInfo
     union { uint64_t raw; uint32_t type; };
 };
 
-struct Variant
+struct BSScript_Variable
 {
-    Variant(TypeInfo t) throw() : info(t), value(0) {}
-    TypeInfo info;
+    BSScript_Variable(TypeInfo t) throw() : VarType(t), value(0) {}
+    TypeInfo VarType;
     union { int64_t value; int32_t i; };
 };
 
-void BSScript_Variable_FromString(Variant* v, BSFixedString* s) throw();
-void BSScript_Variable_Cleanup(Variant* v) throw();
+void BSScript_Variable_FromString(BSScript_Variable* v, BSFixedString* s) throw();
+void BSScript_Variable_Cleanup(BSScript_Variable* v) throw();
 
 typedef BSFixedString* (*Callback)(BSFixedString* result, void* b, uint32_t c, uint32_t zero, float a);
 
-struct Variable { uint64_t type; int64_t value; };
+struct Variable { uint64_t VarType; int64_t uiValue; };
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BSFixedString_float(void* unused, Callback apStub, float p1, void* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     BSFixedString s;
     BSFixedString* r = apStub(&s, apVM, auiStackID, 0, p1);
-    Variant v(TypeInfo(2));
+    BSScript_Variable v(TypeInfo(2));
     BSScript_Variable_FromString(&v, r);
     Variable* o = arRetValue;
-    uint64_t t = o->type;
-    o->type = v.info.raw;
-    int64_t ov = o->value;
-    v.info.raw = t;
+    uint64_t t = o->VarType;
+    o->VarType = v.VarType.raw;
+    int64_t ov = o->uiValue;
+    v.VarType.raw = t;
     int64_t nv = v.value;
     v.value = ov;
-    o->value = nv;
+    o->uiValue = nv;
     BSScript_Variable_Cleanup(&v);
     BSFixedString_dtor(&s);
     return true;
@@ -2989,10 +2989,10 @@ public:
 
     union D
     {
-        D() : complexTypeInfo(0) {}
+        D() : uData(0) {}
 
         uint32_t rawType;
-        void* complexTypeInfo;
+        void* uData;
     } data;
 };
 
@@ -3003,25 +3003,25 @@ void BSScript_Variable_Cleanup(Variable* variable);                          // 
 class Variable
 {
 public:
-    Variable() : varType(0) { value.p = 0; }
-    Variable(const Variable& source) : varType(0) { value.p = 0; BSScript_Variable_Assign(this, &source); }
+    Variable() : VarType(0) { uiValue.p = 0; }
+    Variable(const Variable& source) : VarType(0) { uiValue.p = 0; BSScript_Variable_Assign(this, &source); }
     ~Variable() { BSScript_Variable_Cleanup(this); }
 
     void Swap(Variable& other)
     {
-        TypeInfo type = varType;
-        varType = other.varType;
-        other.varType = type;
-        void* p = value.p;
-        value.p = other.value.p;
-        other.value.p = p;
+        TypeInfo type = VarType;
+        VarType = other.VarType;
+        other.VarType = type;
+        void* p = uiValue.p;
+        uiValue.p = other.uiValue.p;
+        other.uiValue.p = p;
     }
 
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         void* p;
-    } value;
+    } uiValue;
 };
 
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;   // guard bit of the empty value
@@ -3193,7 +3193,7 @@ namespace BSScript {
 union TypeInfo {
 public:
     enum RawType : unsigned int { RawType_None = 0, RawType_Bool = 5 };
-    uint64_t value;
+    uint64_t uData;
     struct {
         RawType rawType;
         unsigned int unused;
@@ -3225,7 +3225,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_bool(BSScri
                    unsigned int auiStackID, BSScript::Variable& arRetValue)
 {
     BSScript::Variable temp;
-    temp.VarType.value = 0;
+    temp.VarType.uData = 0;
     temp.VarType.fields.rawType = BSScript::TypeInfo::RawType_None;
     temp.uiValue = 0;
     temp.CopyFrom(*p3);
@@ -3249,11 +3249,11 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_bool(BSScri
     else
         newValue = out.uiValue;
 
-    uint64_t newType = out.VarType.value;
-    uint64_t oldType = arRetValue.VarType.value;
-    arRetValue.VarType.value = newType;
+    uint64_t newType = out.VarType.uData;
+    uint64_t oldType = arRetValue.VarType.uData;
+    arRetValue.VarType.uData = newType;
     out.uiValue = arRetValue.uiValue;
-    out.VarType.value = oldType;
+    out.VarType.uData = oldType;
     arRetValue.uiValue = newValue;
     out.Dispose();
     p3->Dispose();
@@ -3330,135 +3330,135 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_2c634954_GetErrorMsg(Messa
 // @f4 0x141456180  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_HasStub_BSFixedString_uint {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_HasStub_BSFixedString_uint(Attached12ed* self)
+bool BSScript_NativeFunction1_HasStub_BSFixedString_uint(BSScript_NativeFunction1* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_HasStub_BSFixedString_uint
 
 // @f4 0x141456190  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_HasStub_BSFixedString_float {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_HasStub_BSFixedString_float(Attached12ed* self)
+bool BSScript_NativeFunction1_HasStub_BSFixedString_float(BSScript_NativeFunction1* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_HasStub_BSFixedString_float
 
 // @f4 0x1414561a0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_HasStub_bool_uint {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_HasStub_bool_uint(Attached12ed* self)
+bool BSScript_NativeFunction1_HasStub_bool_uint(BSScript_NativeFunction1* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_HasStub_bool_uint
 
 // @f4 0x1414561b0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_HasStub {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_HasStub(Attached12ed* self)
+bool BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_HasStub(BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction2_BSScript_StaticFunctionTag_int_int_int_HasStub
 
 // @f4 0x1414561c0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction2 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString(Attached12ed* self)
+bool BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString(BSScript_NativeFunction2* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString
 
 // @f4 0x1414561d0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString_bool {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction2 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString_bool(Attached12ed* self)
+bool BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString_bool(BSScript_NativeFunction2* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_StaticFunctionTag_BSFixedString_bool
 
 // @f4 0x1414561e0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_HasStub_StaticFunctionTag_BSFixedString {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction3 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction3_HasStub_StaticFunctionTag_BSFixedString(Attached12ed* self)
+bool BSScript_NativeFunction3_HasStub_StaticFunctionTag_BSFixedString(BSScript_NativeFunction3* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction3_HasStub_StaticFunctionTag_BSFixedString
 
 // @f4 0x1414561f0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_HasStub_StaticFunctionTag_bool_BSFixedString {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction3 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction3_HasStub_StaticFunctionTag_bool_BSFixedString(Attached12ed* self)
+bool BSScript_NativeFunction3_HasStub_StaticFunctionTag_bool_BSFixedString(BSScript_NativeFunction3* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction3_HasStub_StaticFunctionTag_bool_BSFixedString
 
 // @f4 0x141456200  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction5_HasStub_StaticFunctionTag_BSFixedString {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction5 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction5_HasStub_StaticFunctionTag_BSFixedString(Attached12ed* self)
+bool BSScript_NativeFunction5_HasStub_StaticFunctionTag_BSFixedString(BSScript_NativeFunction5* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction5_HasStub_StaticFunctionTag_BSFixedString
 
@@ -3474,7 +3474,7 @@ class Stack;
 
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
@@ -3482,20 +3482,20 @@ public:
         bool b;
         void* p;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class StackFrame {
 public:
-    Stack* parent;
-    void* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
+    Stack* rkParent;
+    void* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
     void* instructions;
     uint32_t instructionCount;
     uint32_t ip;
-    uint64_t extra;
-    uint32_t size;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 } // namespace BSScript
@@ -3508,7 +3508,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedStri
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->uiValue.i < 0 ? 0 : v->uiValue.i) : 0;
 }
 
 namespace BSScript {
@@ -3520,7 +3520,7 @@ public:
     bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
     uint64_t vtable_placeholder[9];
-    void* callback;
+    void* pStub;
 };
 
 } // namespace BSScript
@@ -3533,9 +3533,9 @@ bool BSScript::NativeFunction1<BSScript::StaticFunctionTag, BSFixedString, unsig
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t p1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSUtilityBindings(arSelf, callback, p1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    uint32_t p1 = 0 < arStackFrame.uiSize ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : 0u;
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSUtilityBindings(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BSFixedString_BGSUtilityBindings
 
@@ -3551,13 +3551,13 @@ namespace BSScript {
 // A script value: its raw type, then the value.  src: modding community (CommonLibF4 BSScript::Variable layout)
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
         float f;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class IVirtualMachine;
@@ -3565,14 +3565,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with 1 argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
@@ -3586,15 +3586,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -3605,7 +3605,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline float UnpackFloat(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->uiValue.f : 0.0f;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BSFixedString_float(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::StaticFunctionTag, BSFixedString, float>::Callback callback, float arg1,
@@ -3618,9 +3618,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 p1 = 0 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BSFixedString_float(arSelf, callback, p1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.uiSize ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BSFixedString_float(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BSScript::StaticFunctionTag, BSFixedString, float>::MarshallAndDispatch(
@@ -3639,7 +3639,7 @@ class Stack;
 
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
@@ -3647,20 +3647,20 @@ public:
         bool b;
         void* p;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class StackFrame {
 public:
-    Stack* parent;
-    void* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
+    Stack* rkParent;
+    void* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
     void* instructions;
     uint32_t instructionCount;
     uint32_t ip;
-    uint64_t extra;
-    uint32_t size;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 } // namespace BSScript
@@ -3673,7 +3673,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BGSUti
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->uiValue.i < 0 ? 0 : v->uiValue.i) : 0;
 }
 
 namespace BSScript {
@@ -3685,7 +3685,7 @@ public:
     bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
     uint64_t vtable_placeholder[9];
-    void* callback;
+    void* pStub;
 };
 
 } // namespace BSScript
@@ -3698,9 +3698,9 @@ bool BSScript::NativeFunction1<BSScript::StaticFunctionTag, bool, unsigned int>:
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
-    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BGSUtilityBindings(arSelf, callback, arg1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    uint32_t arg1 = 0 < arStackFrame.uiSize ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : 0u;
+    return BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BGSUtilityBindings(arSelf, pStub, arg1, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_bool_BGSUtilityBindings
 
@@ -3745,7 +3745,7 @@ public:
 
     RawType GetRawType() const;
 
-    unsigned __int64 uiData;
+    unsigned __int64 uData;
 };
 
 // src: PC_PDB_2019 (BSScript::Variable)
@@ -3756,15 +3756,15 @@ public:
 
     void Swap(Variable& arOther)
     {
-        TypeInfo kType = varType;
-        varType = arOther.varType;
-        arOther.varType = kType;
+        TypeInfo kType = VarType;
+        VarType = arOther.VarType;
+        arOther.VarType = kType;
         unsigned __int64 uiValue = value.u;
         value.u = arOther.value.u;
         arOther.value.u = uiValue;
     }
 
-    TypeInfo varType;
+    TypeInfo VarType;
     union
     {
         int i;
@@ -3788,7 +3788,7 @@ public:
 class StackFrame
 {
 public:
-    Stack* pParent;
+    Stack* rkParent;
     StackFrame* pPreviousFrame;
     void* pOwningFunction;
     void* pOwningObjectType;
@@ -3804,14 +3804,14 @@ template <> struct TypeTraits<int>
 {
     static int ExtractFromVariable(const Variable& arVar)
     {
-        if (arVar.varType.GetRawType() == TypeInfo::kInt)
+        if (arVar.VarType.GetRawType() == TypeInfo::kInt)
             return arVar.value.i;
         return 0;
     }
     static int GetFromStackFrame(const StackFrame& akFrame, unsigned int auiIndex, unsigned int auiPageHint, IVirtualMachine&)
     {
         if (auiIndex < akFrame.uiSize)
-            return ExtractFromVariable(akFrame.pParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint));
+            return ExtractFromVariable(akFrame.rkParent->GetStackFrameVariable(&akFrame, auiIndex, auiPageHint));
         return 0;
     }
 };
@@ -3837,14 +3837,14 @@ protected:
     virtual bool MarshallAndDispatch(Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID, Variable& arRetVal, const StackFrame& arStackFrame) const;
 
     void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
-    void* pUnknown30;
+    void* sName;
+    void* sObjName;
+    void* sStateName;
+    void* kRetType;
+    void* kDescTable_pEntries;
     void* pUnknown38;
     void* pUnknown40;
-    void* pUnknown48;
+    void* sDocString;
     R (*pStub)(IVirtualMachine*, unsigned int, void*, A1, A2);
 };
 
@@ -3852,7 +3852,7 @@ protected:
 template <>
 bool NativeFunction2<StaticFunctionTag, int, int, int>::MarshallAndDispatch(Variable& arSelf, Internal::VirtualMachine& arVM, unsigned int auiStackID, Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    unsigned int uipageHint = arStackFrame.pParent->GetPageForFrame(&arStackFrame);
+    unsigned int uipageHint = arStackFrame.rkParent->GetPageForFrame(&arStackFrame);
     int p1 = TypeTraits<int>::GetFromStackFrame(arStackFrame, 0, uipageHint, arVM);
     int p2 = TypeTraits<int>::GetFromStackFrame(arStackFrame, 1, uipageHint, arVM);
     return Handler::CallStub(arSelf, pStub, p1, p2, &arVM, auiStackID, arRetVal);
@@ -3876,10 +3876,10 @@ struct StackFrame
 };
 
 // What this handler wraps.  Only the function pointer is read here.
-struct NativeFunctionHandler
+struct BSScript_NativeFunction2
 {
     char pad0000[0x50];           // 0x00
-    void* function;               // 0x50
+    void* pStub;               // 0x50
 };
 
 extern "C" {
@@ -3902,7 +3902,7 @@ void BSScript_NativeFunction2_StubHandler_CallStub_BGSUtilityBindings(void* call
                    unsigned int argumentCount, void* result);
 }
 
-void BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings(NativeFunctionHandler* self, void* arSelf, void* arVM,
+void BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings(BSScript_NativeFunction2* self, void* arSelf, void* arVM,
                    unsigned int auiStackID, void* arRetVal, const StackFrame* arStackFrame)
 {
     const BSFixedString* firstName;
@@ -3939,7 +3939,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings(NativeFunct
         p2 = &BSFixedString_QEmptyString_empty;
     }
 
-    BSScript_NativeFunction2_StubHandler_CallStub_BGSUtilityBindings(arSelf, self->function, firstName, p2, arVM, auiStackID,
+    BSScript_NativeFunction2_StubHandler_CallStub_BGSUtilityBindings(arSelf, self->pStub, firstName, p2, arVM, auiStackID,
                   arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSUtilityBindings
@@ -3958,9 +3958,9 @@ struct StackFrame {
     uint32_t uiSize;
 };
 
-struct Source {
+struct BSScript_NativeFunction2 {
     uint8_t unk00[0x50];
-    void* unk50;
+    void* pStub;
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -3975,7 +3975,7 @@ void atexit_atonexit(void* obj);
 uint32_t BSScript_TypeInfo_GetRawType(Item* item);
 void BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_bool_1(void* a, void* b, BSFixedString* name, bool flag, void* c, uint32_t d, void* e);
 
-void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedString_bool(Source* source, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
+void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedString_bool(BSScript_NativeFunction2* source, void* arSelf, void* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
 
@@ -4007,7 +4007,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedStrin
     else
         flag = false;
 
-    BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_bool_1(arSelf, source->unk50, p1, flag, arVM, auiStackID, arRetVal);
+    BSScript_NativeFunction2_StubHandler_CallStub_StaticFunctionTag_BSFixedString_bool_1(arSelf, source->pStub, p1, flag, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedString_bool
 
@@ -4024,14 +4024,14 @@ struct Variable {
 };
 
 struct StackFrame {
-    void* parent;
+    void* rkParent;
     uint8_t pad8[0x30];
-    uint32_t size;
+    uint32_t uiSize;
 };
 
-struct NativeFunction {
+struct BSScript_NativeFunction3 {
     uint8_t pad0[0x50];
-    void* callback;
+    void* pStub;
 
     bool MarshallAndDispatch(
         Variable& self,
@@ -4057,8 +4057,8 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_BSFixedStri
 }
 
 static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
-    if (idx < frame.size) {
-        return BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, idx, baseIdx));
+    if (idx < frame.uiSize) {
+        return BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(frame.rkParent, &frame, idx, baseIdx));
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -4070,14 +4070,14 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
 
 // Marshals script arguments from the stack frame and dispatches to the native function stub.
 // src: PC_PDB_2019 0x141456760
-bool NativeFunction::MarshallAndDispatch(
+bool BSScript_NativeFunction3::MarshallAndDispatch(
     Variable& arSelf,
     void* arVM,
     uint32_t auiStackID,
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
     const BSFixedString* a0 = UnpackString(arStackFrame, 0, uipageHint);
     const BSFixedString* p2 = UnpackString(arStackFrame, 1, uipageHint);
     Variable p3;
@@ -4087,7 +4087,7 @@ bool NativeFunction::MarshallAndDispatch(
     copyArr2.raw = 0;
     *reinterpret_cast<uint32_t*>(&copyArr2.type) = 0;
     BSScript_Variable_Assign(&copyArr2, &p3);
-    bool ok = BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_BSFixedString(&arSelf, this->callback, a0, p2, &copyArr2, arVM, auiStackID, &arRetVal);
+    bool ok = BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_BSFixedString(&arSelf, this->pStub, a0, p2, &copyArr2, arVM, auiStackID, &arRetVal);
     BSScript_Variable_Cleanup(&p3);
     return ok;
 }
@@ -4106,14 +4106,14 @@ struct Variable {
 };
 
 struct StackFrame {
-    void* parent;
+    void* rkParent;
     uint8_t pad8[0x30];
-    uint32_t size;
+    uint32_t uiSize;
 };
 
-struct NativeFunction {
+struct BSScript_NativeFunction3 {
     uint8_t pad0[0x50];
-    void* callback;
+    void* pStub;
 
     bool MarshallAndDispatch(
         Variable& self,
@@ -4139,8 +4139,8 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_bool(Variab
 }
 
 static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
-    if (idx < frame.size) {
-        return BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, idx, baseIdx));
+    if (idx < frame.uiSize) {
+        return BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(frame.rkParent, &frame, idx, baseIdx));
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -4152,14 +4152,14 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
 
 // Marshals script arguments from the stack frame and dispatches to the native function stub.
 // src: PC_PDB_2019 0x141456900
-bool NativeFunction::MarshallAndDispatch(
+bool BSScript_NativeFunction3::MarshallAndDispatch(
     Variable& arSelf,
     void* arVM,
     uint32_t auiStackID,
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
     const BSFixedString* a0 = UnpackString(arStackFrame, 0, uipageHint);
     const BSFixedString* p2 = UnpackString(arStackFrame, 1, uipageHint);
     Variable p3;
@@ -4169,7 +4169,7 @@ bool NativeFunction::MarshallAndDispatch(
     copyArr2.raw = 0;
     *reinterpret_cast<uint32_t*>(&copyArr2.type) = 0;
     BSScript_Variable_Assign(&copyArr2, &p3);
-    bool ok = BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_bool(&arSelf, this->callback, a0, p2, &copyArr2, arVM, auiStackID, &arRetVal);
+    bool ok = BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_bool(&arSelf, this->pStub, a0, p2, &copyArr2, arVM, auiStackID, &arRetVal);
     BSScript_Variable_Cleanup(&p3);
     return ok;
 }
@@ -4179,7 +4179,7 @@ bool NativeFunction::MarshallAndDispatch(
 namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_StaticFunctionTag_BSFixedString {
 
 struct Variable {
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t intVal;
         float floatVal;
@@ -4189,14 +4189,14 @@ struct Variable {
 };
 
 struct StackFrame {
-    void* parent;
+    void* rkParent;
     uint8_t pad8[0x30];
-    uint32_t size;
+    uint32_t uiSize;
 };
 
-struct NativeFunction {
+struct BSScript_NativeFunction5 {
     uint8_t pad0[0x50];
-    void* callback;
+    void* pStub;
 
     bool MarshallAndDispatch(
         Variable& self,
@@ -4219,8 +4219,8 @@ bool BSScript_NativeFunction5_StubHandler_CallStub_StaticFunctionTag_BSFixedStri
 }
 
 static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
-    if (idx < frame.size) {
-        return BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, idx, baseIdx));
+    if (idx < frame.uiSize) {
+        return BSScript_Variable_AsStringReference(BSScript_Stack_GetStackFrameVariable(frame.rkParent, &frame, idx, baseIdx));
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -4232,20 +4232,20 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
 
 // Marshals script arguments from the stack frame and dispatches to the native function stub.
 // src: PC_PDB_2019 0x141456aa0
-bool NativeFunction::MarshallAndDispatch(
+bool BSScript_NativeFunction5::MarshallAndDispatch(
     Variable& arSelf,
     void* arVM,
     uint32_t auiStackID,
     Variable& arRetVal,
     const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
     const BSFixedString* a0 = UnpackString(arStackFrame, 0, uipageHint);
     const BSFixedString* a1 = UnpackString(arStackFrame, 1, uipageHint);
     const BSFixedString* a2 = UnpackString(arStackFrame, 2, uipageHint);
     const BSFixedString* a3 = UnpackString(arStackFrame, 3, uipageHint);
     const BSFixedString* p5 = UnpackString(arStackFrame, 4, uipageHint);
-    return BSScript_NativeFunction5_StubHandler_CallStub_StaticFunctionTag_BSFixedString(&arSelf, this->callback, a0, a1, a2, a3, p5, arVM, auiStackID, &arRetVal);
+    return BSScript_NativeFunction5_StubHandler_CallStub_StaticFunctionTag_BSFixedString(&arSelf, this->pStub, a0, a1, a2, a3, p5, arVM, auiStackID, &arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction5_MarshallAndDispatch_StaticFunctionTag_BSFixedString
 
@@ -4266,8 +4266,8 @@ void* ScrapHeap_Allocate(void*, unsigned int, unsigned int);
 
 struct CallableImpl {
     void* vtable;
-    void* first;
-    void* second;
+    void* _Callee__Object_arg3;
+    void* _Callee__Object_apVM;
 };
 
 // std_Func_impl_Copy_lambda_322960b9: clone the callable into fresh (or caller-provided) storage.  src: RTTI.
@@ -4283,8 +4283,8 @@ CallableImpl* std_Func_impl_Copy_lambda_322960b9(CallableImpl* self, void* stora
     if (storage) {
         *(void**)storage = &std_Func_impl_vftable_lambda_322960b9;
         CallableImpl* copy = (CallableImpl*)storage;
-        copy->first = self->first;
-        copy->second = self->second;
+        copy->_Callee__Object_arg3 = self->_Callee__Object_arg3;
+        copy->_Callee__Object_apVM = self->_Callee__Object_apVM;
     }
     return (CallableImpl*)storage;
 }
@@ -4318,8 +4318,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arg3;
+    void* _Callee__Object_apVM;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -4335,8 +4335,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ac92e720_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ac92e720;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arg3 = impl->_Callee__Object_arg3;
+        copy->_Callee__Object_apVM = impl->_Callee__Object_apVM;
     }
     return copy;
 }
@@ -4379,7 +4379,7 @@ struct Lambda322960b9FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda322960b9FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_arg3;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -4429,7 +4429,7 @@ struct Lambdaac92e720FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdaac92e720FuncImpl() {}
 
-    void* callee;
+    void* _Callee__Object_arg3;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -4447,8 +4447,8 @@ namespace ns_std_Func_impl_Do_call_lambda_322960b9 {
 // src: RTTI (std::_Func_impl of a lambda returning bool and taking BSScrapArray<BSScript::Variable>&); the captures
 struct LambdaImpl {
     void* vtable;     // 00
-    void* capture0;   // 08
-    void* capture1;   // 10
+    void* _Callee__Object_arg3;   // 08
+    void* _Callee__Object_apVM;   // 10
 };
 
 void BSScript_ArrayWrapper_GetArrayCopy(void* a, void* arguments, void* b);
@@ -4456,7 +4456,7 @@ void BSScript_ArrayWrapper_GetArrayCopy(void* a, void* arguments, void* b);
 // src: RTTI (slot 2, _Do_call, of std::_Func_impl<lambda, ..., bool, BSScrapArray<BSScript::Variable>&>); runs the body, returns true.
 bool std_Func_impl_Do_call_lambda_322960b9(LambdaImpl* impl, void* _V0)
 {
-    BSScript_ArrayWrapper_GetArrayCopy(impl->capture0, _V0, impl->capture1);
+    BSScript_ArrayWrapper_GetArrayCopy(impl->_Callee__Object_arg3, _V0, impl->_Callee__Object_apVM);
     return true;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_322960b9
@@ -4466,8 +4466,8 @@ namespace ns_std_Func_impl_Do_call_lambda_ac92e720 {
 // src: RTTI (std::_Func_impl of a lambda returning bool and taking BSScrapArray<BSScript::Variable>&); the captures
 struct LambdaImpl {
     void* vtable;     // 00
-    void* capture0;   // 08
-    void* capture1;   // 10
+    void* _Callee__Object_arg3;   // 08
+    void* _Callee__Object_apVM;   // 10
 };
 
 void BSScript_ArrayWrapper_GetArrayCopy(void* a, void* arguments, void* b);
@@ -4475,7 +4475,7 @@ void BSScript_ArrayWrapper_GetArrayCopy(void* a, void* arguments, void* b);
 // src: RTTI (slot 2, _Do_call, of a second such std::_Func_impl); runs the body, returns true.
 bool std_Func_impl_Do_call_lambda_ac92e720(LambdaImpl* impl, void* _V0)
 {
-    BSScript_ArrayWrapper_GetArrayCopy(impl->capture0, _V0, impl->capture1);
+    BSScript_ArrayWrapper_GetArrayCopy(impl->_Callee__Object_arg3, _V0, impl->_Callee__Object_apVM);
     return true;
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_ac92e720
@@ -4532,8 +4532,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arg3;
+    void* _Callee__Object_apVM;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -4549,8 +4549,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_322960b9_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_322960b9;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arg3 = impl->_Callee__Object_arg3;
+        copy->_Callee__Object_apVM = impl->_Callee__Object_apVM;
     }
     return copy;
 }
@@ -4584,8 +4584,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_arg3;
+    void* _Callee__Object_apVM;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -4601,8 +4601,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ac92e720_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ac92e720;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_arg3 = impl->_Callee__Object_arg3;
+        copy->_Callee__Object_apVM = impl->_Callee__Object_apVM;
     }
     return copy;
 }

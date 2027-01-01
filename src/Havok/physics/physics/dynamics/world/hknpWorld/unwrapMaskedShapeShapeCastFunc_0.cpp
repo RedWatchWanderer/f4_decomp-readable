@@ -29,8 +29,8 @@ struct hknpQueryFilterData
 
 struct hknpShapeKeyPath
 {
-    unsigned int uiUnknown00;  // meaning unknown
-    int uiUnknown04;  // meaning unknown
+    unsigned int m_key;  // meaning unknown
+    int m_size;  // meaning unknown
 };
 
 struct hknpShapeQueryInfo
@@ -100,7 +100,7 @@ public:
 
 struct __declspec(align(16)) hknpCollisionQuery
 {
-    hkPadSpu<const hknpCollisionFilter*> uiUnknown00;  // meaning unknown
+    hkPadSpu<const hknpCollisionFilter*> m_filter;  // meaning unknown
     hknpQueryFilterData m_filterData;             // 08
     hkPadSpu<unsigned char> m_levelOfDetail;      // 18
 };
@@ -192,14 +192,14 @@ void unwrapMaskedShapeShapeCastFunc<0>(hknpCollisionQueryContext* queryContext, 
 
     const hknpCollisionQueryDispatcherBase* dispatcher = queryContext->m_dispatcher;
 
-    if (updatedQuery.uiUnknown00.val())
+    if (updatedQuery.m_filter.val())
     {
         hknpCollisionFilter::FilterInput shapeInputA;
         shapeInputA.uiUnknown00 = updatedQuery.m_filterData;
         shapeInputA.uiUnknown10 = updatedQueryShapeInfo.m_body;
         shapeInputA.uiUnknown18 = updatedQueryShapeInfo.m_rootShape;
         shapeInputA.uiUnknown20 = updatedQueryShapeInfo.m_parentShape;
-        shapeInputA.uiUnknown28 = updatedQueryShapeInfo.m_shapeKeyPath.uiUnknown00;
+        shapeInputA.uiUnknown28 = updatedQueryShapeInfo.m_shapeKeyPath.m_key;
         shapeInputA.uiUnknown30 = coreShape;
 
         hknpCollisionFilter::FilterInput shapeInputB;
@@ -207,10 +207,10 @@ void unwrapMaskedShapeShapeCastFunc<0>(hknpCollisionQueryContext* queryContext, 
         shapeInputB.uiUnknown10 = updatedTargetShapeInfo.m_body;
         shapeInputB.uiUnknown18 = updatedTargetShapeInfo.m_rootShape;
         shapeInputB.uiUnknown20 = updatedTargetShapeInfo.m_parentShape;
-        shapeInputB.uiUnknown28 = updatedTargetShapeInfo.m_shapeKeyPath.uiUnknown00;
+        shapeInputB.uiUnknown28 = updatedTargetShapeInfo.m_shapeKeyPath.m_key;
         shapeInputB.uiUnknown30 = targetShape;
 
-        if (!updatedQuery.uiUnknown00->isCollisionEnabled(
+        if (!updatedQuery.m_filter->isCollisionEnabled(
                 static_cast<hknpCollisionQueryType::Enum>(2), !queryAndTargetSwapped, shapeInputA, shapeInputB))
         {
             return;

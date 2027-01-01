@@ -158,11 +158,11 @@ extern void BSFixedString_dtor(void *);
 
 class BSFixedString {
 public:
-  const char *data;
+  const char *pData;
   unsigned __int64 hashValue() const {
-    return reinterpret_cast<unsigned __int64>(data);
+    return reinterpret_cast<unsigned __int64>(pData);
   }
-  bool equals(const BSFixedString &rhs) const { return data == rhs.data; }
+  bool equals(const BSFixedString &rhs) const { return pData == rhs.pData; }
 
 public:
   BSFixedString() { BSFixedString_ctor(this); }
@@ -171,31 +171,31 @@ public:
 };
 
 struct SubgraphIdentifier {
-  unsigned __int64 identifier;
-  unsigned __int64 hashValue() const { return identifier; }
+  unsigned __int64 ulIdentifier;
+  unsigned __int64 hashValue() const { return ulIdentifier; }
   bool equals(const SubgraphIdentifier &rhs) const {
-    return identifier == rhs.identifier;
+    return ulIdentifier == rhs.ulIdentifier;
   }
 };
 
 struct NiTransform;
 extern const NiTransform NiTransform_IDENTITY;
 struct NiTransform {
-  NiMatrix3 rotation;
-  NiPoint3 translate;
-  float scale;
+  NiMatrix3 m_Rotate;
+  NiPoint3 m_Translate;
+  float m_fScale;
   NiTransform(const NiTransform &other)
-      : rotation(other.rotation), scale(1.0f) {
-    _mm_store_ps(&translate.x, _mm_load_ps(&other.translate.x));
+      : m_Rotate(other.m_Rotate), m_fScale(1.0f) {
+    _mm_store_ps(&m_Translate.x, _mm_load_ps(&other.m_Translate.x));
   }
 };
 
 struct SceneEventData {
-  NiTransform transform;
+  NiTransform Offset;
   unsigned uiLinkCRC;
   BSFixedString BehaviorGraphName;
 
-  SceneEventData() : transform(NiTransform_IDENTITY), uiLinkCRC(0) {}
+  SceneEventData() : Offset(NiTransform_IDENTITY), uiLinkCRC(0) {}
 };
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
@@ -239,15 +239,15 @@ extern EventMap<SubgraphIdentifier, SyncData *> SyncAnimData_at_8;
 inline EventMap<SubgraphIdentifier, SyncData *> *GetSyncDataTable() {
   return &SyncAnimData_at_8;
 }
-struct GraphInfo {
-  BSFixedString graph, name;
-  SubgraphIdentifier id;
+struct BGSBehaviorRootData {
+  BSFixedString IdleManagerRootToUse, BehaviorRootFilename;
+  SubgraphIdentifier Identifier;
   unsigned __int64 flags;
 };
 class BSScrapArrayAllocator {
 public:
   ScrapHeap* heap;
-  GraphInfo *data;
+  BGSBehaviorRootData *data;
   unsigned capacity;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
@@ -262,16 +262,16 @@ struct GraphArray : BSScrapArrayAllocator, BSTArrayBase {
     capacity = 0;
     BSTArrayBase_ctor(this);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> f(this);
-    BSTArrayBase_InitialReserve(this, f, 5, sizeof(GraphInfo));
+    BSTArrayBase_InitialReserve(this, f, 5, sizeof(BGSBehaviorRootData));
   }
   ~GraphArray() {
     if (data) {
-      GraphInfo *p = data;
+      BGSBehaviorRootData *p = data;
       unsigned n = size;
       if (n) {
         size_t remaining = n;
         do {
-          p->~GraphInfo();
+          p->~BGSBehaviorRootData();
           ++p;
         } while (--remaining);
       }
@@ -309,7 +309,7 @@ bool GetMatchingSyncEvent(const SubgraphIdentifier &arGraphIdentifier,
     GraphArray behaviorRootA;
     apTargetRef->methods->graphs(apTargetRef, 0, behaviorRootA);
     for (unsigned i = 0; i < behaviorRootA.size && !matched; ++i)
-      matched = GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(behaviorRootA.data[i].id, eventData, arFoundEvent);
+      matched = GetMatchingSyncEvent_SubgraphIdentifier_BGSSynchronizedAnimationManager(behaviorRootA.data[i].Identifier, eventData, arFoundEvent);
     result = true;
   }
   return result;
@@ -587,7 +587,7 @@ namespace ns_BSTArray_ConstructItems_CharacterData {
 class BSFixedString;
 extern void BSFixedString_ctor_2(BSFixedString*, const BSFixedString&);
 class BSFixedString {
-    const char* data;
+    const char* pData;
 public:
     BSFixedString(const BSFixedString& rhs) { BSFixedString_ctor_2(this, rhs); }
 };

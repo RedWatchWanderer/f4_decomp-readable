@@ -36,9 +36,9 @@ public:
         const void* freeAndAdvanceToNewBlock();
 
     public:
-        uint64_t unk00;
+        uint64_t m_currentBlock;
         const void* m_currentByteLocation;     // src: reasoned name
-        uint32_t unk10;
+        uint32_t m_numElementsToReadInOtherBlocks;
         int32_t m_numElementsToReadInThisBlock;  // src: reasoned name
     };
 };
@@ -91,7 +91,7 @@ struct hknpCdBodyBase {
     const hknpBody* m_body;  // src: reasoned name
     uint64_t m_quality;
     uint64_t m_motion;
-    const hknpShape* m_leafShape;     // src: reasoned name
+    const hknpShape* m_rootShape;     // src: reasoned name
     const hknpMaterial* m_material;  // src: reasoned name
     uint32_t m_shapeKey;             // src: reasoned name
 };
@@ -101,10 +101,10 @@ struct hknpCdBody : public hknpCdBodyBase {
 };
 
 // The body properties a shape tag is decoded against.  src: reasoned name
-struct ShapeTagContext {
-    uint16_t materialId;
-    uint32_t collisionFilterInfo;
-    uint64_t userData;
+struct hknpQueryFilterData {
+    uint16_t m_materialId;
+    uint32_t m_collisionFilterInfo;
+    uint64_t m_userData;
 };
 
 // The shape tag codec of the world.  src: reasoned name
@@ -114,8 +114,8 @@ public:
     virtual void Unk01();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void overrideInitialFilterData(int type, const hknpBody* body, const hknpShape* shape, ShapeTagContext* context);
-    virtual void decode(uint16_t shapeTag, int type, const hknpBody* body, const hknpShape* shape, const hknpShape* leafShape, uint32_t shapeKey, void* unused, ShapeTagContext* context);
+    virtual void overrideInitialFilterData(int type, const hknpBody* body, const hknpShape* shape, hknpQueryFilterData* context);
+    virtual void decode(uint16_t shapeTag, int type, const hknpBody* body, const hknpShape* shape, const hknpShape* leafShape, uint32_t shapeKey, void* unused, hknpQueryFilterData* context);
 };
 
 // src: PC_PDB_2019 (class name)
@@ -149,7 +149,7 @@ public:
 
     uint64_t unk00;
     uint8_t m_type_m_storage;
-    uint8_t m_sizeInQuads;  // src: reasoned name
+    uint8_t m_sizeDiv16;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 (class name)
@@ -157,29 +157,29 @@ class hknpCachedVertexReader {
 public:
     void consumeRemaining(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, hknpCdBody* __restrict cdBodyA, hknpCdBody* __restrict cdBodyB, uint16_t shapeTag);
 
-    hknpManifoldCollisionCache* m_cache;  // src: reasoned name
-    hkBool m_consumed;                   // src: reasoned name
-    hkBlockStreamBase::Consumer* m_consumer;  // src: reasoned name
+    hknpManifoldCollisionCache* m_currentCache;  // src: reasoned name
+    hkBool m_cacheWasCopied;                   // src: reasoned name
+    hkBlockStreamBase::Consumer* m_srcChildCacheConsumer;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x141788830
 void hknpCachedVertexReader::consumeRemaining(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, hknpCdBody* __restrict cdBodyA, hknpCdBody* __restrict cdBodyB, uint16_t shapeTagB)
 {
-    while (m_cache) {
-        if (!m_consumed) {
+    while (m_currentCache) {
+        if (!m_cacheWasCopied) {
             const hknpBody* body = cdBodyB->m_body;
-            const hknpShape* leafShape = cdBodyB->m_leafShape;
-            ShapeTagContext decodedShapeTagDataB;
-            decodedShapeTagDataB.materialId = body->m_materialId;
-            decodedShapeTagDataB.collisionFilterInfo = body->m_collisionFilterInfo;
-            decodedShapeTagDataB.userData = body->m_userData;
+            const hknpShape* leafShape = cdBodyB->m_rootShape;
+            hknpQueryFilterData decodedShapeTagDataB;
+            decodedShapeTagDataB.m_materialId = body->m_materialId;
+            decodedShapeTagDataB.m_collisionFilterInfo = body->m_collisionFilterInfo;
+            decodedShapeTagDataB.m_userData = body->m_userData;
             tl.m_shapeTagCodec->overrideInitialFilterData(5, body, leafShape, &decodedShapeTagDataB);
-            tl.m_shapeTagCodec->decode(shapeTagB, 5, cdBodyB->m_body, cdBodyB->m_leafShape, leafShape, cdBodyB->m_shapeKey, 0, &decodedShapeTagDataB);
-            cdBodyB->m_material = &tl.m_materials[decodedShapeTagDataB.materialId];
-            m_cache->fireManifoldDestroyed(tl, sharedData, *cdBodyA, *cdBodyB, hknpCollisionCacheDestructReason::REASON_CONSUMED);
+            tl.m_shapeTagCodec->decode(shapeTagB, 5, cdBodyB->m_body, cdBodyB->m_rootShape, leafShape, cdBodyB->m_shapeKey, 0, &decodedShapeTagDataB);
+            cdBodyB->m_material = &tl.m_materials[decodedShapeTagDataB.m_materialId];
+            m_currentCache->fireManifoldDestroyed(tl, sharedData, *cdBodyA, *cdBodyB, hknpCollisionCacheDestructReason::REASON_CONSUMED);
         }
-        m_consumed = false;
-        m_cache = static_cast<hknpManifoldCollisionCache*>(const_cast<void*>(m_consumer->consume(m_cache->m_sizeInQuads << 4)));
+        m_cacheWasCopied = false;
+        m_currentCache = static_cast<hknpManifoldCollisionCache*>(const_cast<void*>(m_srcChildCacheConsumer->consume(m_currentCache->m_sizeDiv16 << 4)));
     }
 }
 }   // namespace ns_hknpCachedVertexReader_consumeRemaining

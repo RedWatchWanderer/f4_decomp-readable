@@ -64,21 +64,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -86,9 +86,9 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysBoxEmitter
 {
 	char pad00[0x78];
-	float width;   // +0x78
-	float height;  // +0x7C
-	float depth;   // +0x80
+	float m_fEmitterWidth;   // +0x78
+	float m_fEmitterHeight;  // +0x7C
+	float m_fEmitterDepth;   // +0x80
 };
 
 void NiPSysVolumeEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream* stream);
@@ -96,9 +96,9 @@ void NiPSysVolumeEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream* stream);
 void NiPSysBoxEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream& kStream)
 {
 	NiPSysVolumeEmitter_LoadBinary(self, &kStream);
-	StreamRead(&kStream, &self->width, 4);
-	StreamRead(&kStream, &self->height, 4);
-	StreamRead(&kStream, &self->depth, 4);
+	StreamRead(&kStream, &self->m_fEmitterWidth, 4);
+	StreamRead(&kStream, &self->m_fEmitterHeight, 4);
+	StreamRead(&kStream, &self->m_fEmitterDepth, 4);
 }
 }   // namespace ns_NiPSysBoxEmitter_LoadBinary
 
@@ -132,38 +132,38 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiPSysBoxEmitter@@); the fields this function streams
 struct NiPSysBoxEmitterStreamView {
     void* vtable;
     void* unk08;
-    void* unk10;
+    void* m_kName;
     void* unk18;
-    void* unk20;
+    void* m_pkTarget;
     void* unk28;
     void* unk30;
     void* unk38;
@@ -173,10 +173,10 @@ struct NiPSysBoxEmitterStreamView {
     void* unk58;
     void* unk60;
     void* unk68;
-    void* unk70;
-    uint32_t value78;  // 78
-    uint32_t value7C;  // 7C
-    uint32_t value80;  // 80
+    void* m_pkEmitterObj;
+    uint32_t m_fEmitterWidth;  // 78
+    uint32_t m_fEmitterHeight;  // 7C
+    uint32_t m_fEmitterDepth;  // 80
 };
 
 void NiPSysVolumeEmitter_SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& stream);  // the base class's SaveBinary
@@ -186,9 +186,9 @@ void NiPSysVolumeEmitter_SaveBinary(NiPSysBoxEmitterStreamView* object, PairStre
 void SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& kStream)
 {
     NiPSysVolumeEmitter_SaveBinary(object, kStream);
-    PairSaveBinary(kStream, object->value78);
-    PairSaveBinary(kStream, object->value7C);
-    PairSaveBinary(kStream, object->value80);
+    PairSaveBinary(kStream, object->m_fEmitterWidth);
+    PairSaveBinary(kStream, object->m_fEmitterHeight);
+    PairSaveBinary(kStream, object->m_fEmitterDepth);
 }
 
 // @f4 0x141c6cd10  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:34

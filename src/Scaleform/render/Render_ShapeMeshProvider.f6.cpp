@@ -1707,7 +1707,7 @@ private:
     Ptr<MorphShapeData> pMorphData;
     float MorphRatio;
     mutable ShapePosInfo Pos;
-    ShapePosInfo StartPos;
+    ShapePosInfo Pos2s;
 };
 
 template <class Transformer>
@@ -3293,7 +3293,7 @@ struct FillStyleType {
 struct ShapePosInfo {
     explicit ShapePosInfo(unsigned pos)
         : Pos(pos), StartX(0), StartY(0), LastX(0), LastY(0), FillBase(0), StrokeBase(0),
-          NumFillBits(0), NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Scale(1.0f), Initialized(false)
+          NumFillBits(0), NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false)
     {}
 
     unsigned Pos;
@@ -3302,7 +3302,7 @@ struct ShapePosInfo {
     unsigned FillBase, StrokeBase;
     unsigned NumFillBits, NumStrokeBits;
     unsigned Fill0, Fill1, Stroke;
-    float Scale;
+    float Sfactor;
     bool Initialized;
 };
 
@@ -3391,7 +3391,7 @@ private:
     Ptr<MorphShapeData> pMorphData;
     float MorphRatio;
     mutable ShapePosInfo Pos2;
-    mutable ShapePosInfo SavedPos2;
+    mutable ShapePosInfo Pos2s;
 };
 
 class TransformerBase {
@@ -3550,7 +3550,7 @@ struct StrokeStyleType {
 struct ShapePosInfo {
     explicit ShapePosInfo(unsigned pos)
         : Pos(pos), StartX(0), StartY(0), LastX(0), LastY(0), FillBase(0), StrokeBase(0),
-          NumFillBits(0), NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Scale(1.0f), Initialized(false)
+          NumFillBits(0), NumStrokeBits(0), Fill0(0), Fill1(0), Stroke(0), Sfactor(1.0f), Initialized(false)
     {}
 
     unsigned Pos;
@@ -3559,7 +3559,7 @@ struct ShapePosInfo {
     unsigned FillBase, StrokeBase;
     unsigned NumFillBits, NumStrokeBits;
     unsigned Fill0, Fill1, Stroke;
-    float Scale;
+    float Sfactor;
     bool Initialized;
 };
 
@@ -3648,7 +3648,7 @@ private:
     Ptr<MorphShapeData> pMorphData;
     float MorphRatio;
     mutable ShapePosInfo Pos2;
-    mutable ShapePosInfo SavedPos2;
+    mutable ShapePosInfo Pos2s;
 };
 
 class TransformerBase {

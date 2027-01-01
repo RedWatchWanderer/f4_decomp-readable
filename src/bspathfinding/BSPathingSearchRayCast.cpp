@@ -31,14 +31,14 @@ class BSPrecisionTimer
 {
 public:
     BSPrecisionTimer()
-        : iStart(0)
-        , iLimit(0)
+        : iStartTime(0)
+        , iTargetTime(0)
     {
     }
 
     static long long GetTimer();
-    long long iStart;
-    long long iLimit;
+    long long iStartTime;
+    long long iTargetTime;
 };
 
 class bhkWorld;
@@ -78,8 +78,8 @@ BSPathingSearchRayCast::BSPathingSearchRayCast(float afUpdateTime)
     {
         return;
     }
-    UpdateTimer.iStart = BSPrecisionTimer::GetTimer();
-    UpdateTimer.iLimit = (long long)(BSPrecisionTimer_fFrequencyMS * afUpdateTime);
+    UpdateTimer.iStartTime = BSPrecisionTimer::GetTimer();
+    UpdateTimer.iTargetTime = (long long)(BSPrecisionTimer_fFrequencyMS * afUpdateTime);
 }
 }   // namespace ns_BSPathingSearchRayCast_ctor
 
@@ -314,11 +314,11 @@ public:
 
 private:
     unsigned char searchState[0x98];
-    bhkWorld* world;
-    bhkPickData* pickData;
-    int64_t startTime;
-    int64_t timeout;
-    float maxDropDistance;
+    bhkWorld* pHavokWorld;
+    bhkPickData* pPickData;
+    int64_t UpdateTimer_iStartTime;
+    int64_t UpdateTimer_iTargetTime;
+    float fMaxDrop;
 };
 
 // src: PC_PDB_2019 0x1425566a0
@@ -329,19 +329,19 @@ bool BSPathingSearchRayCast::RayCast(const NiPoint3& aStart, const NiPoint3& aGo
     const NiPoint3 horizontalPickStart = offset + aStart;
     const NiPoint3 horizontalPickEnd = offset + aGoal;
 
-    pickData->Reset();
+    pPickData->Reset();
     bool breturnVal = false;
-    pickData->SetStartEnd(horizontalPickStart, horizontalPickEnd);
-    if (!world->PickObject(*pickData)) {
-        const NiPoint3 verticalPickEnd = horizontalPickEnd - NiPoint3_UNIT_Z * (afStepHeight + maxDropDistance);
-        pickData->Reset();
-        pickData->SetStartEnd(horizontalPickEnd, verticalPickEnd);
-        if (world->PickObject(*pickData)) {
-            aRetLoc = horizontalPickEnd + (verticalPickEnd - horizontalPickEnd) * pickData->GetHitFraction();
+    pPickData->SetStartEnd(horizontalPickStart, horizontalPickEnd);
+    if (!pHavokWorld->PickObject(*pPickData)) {
+        const NiPoint3 verticalPickEnd = horizontalPickEnd - NiPoint3_UNIT_Z * (afStepHeight + fMaxDrop);
+        pPickData->Reset();
+        pPickData->SetStartEnd(horizontalPickEnd, verticalPickEnd);
+        if (pHavokWorld->PickObject(*pPickData)) {
+            aRetLoc = horizontalPickEnd + (verticalPickEnd - horizontalPickEnd) * pPickData->GetHitFraction();
             breturnVal = true;
         }
     }
-    pickData->Reset();
+    pPickData->Reset();
     return breturnVal;
 }
 }   // namespace ns_BSPathingSearchRayCast_RayCast
@@ -469,21 +469,21 @@ extern "C" void* BSPathingSearchRayCast_spRootDrawNode;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSNavmeshRender;
 extern "C" void NiAVObject_Update(void* a, void* b);
 
-struct Cls {
-    float x;
+struct NiUpdateData {
+    float fTime;
     uint32_t unk04;
-    uint64_t unk08;
+    uint64_t pCamera;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t FadeNodeDepth;
 };
 
 extern "C" void BSPathingSearchRayCast_UpdateAndAttachDebugGeometry()
 {
-    Cls updata;
-    updata.x = 0.0f;
-    updata.unk08 = 0;
+    NiUpdateData updata;
+    updata.fTime = 0.0f;
+    updata.pCamera = 0;
     updata.unk10 = 0;
-    updata.unk18 = 0;
+    updata.FadeNodeDepth = 0;
     NiAVObject_Update(BSPathingSearchRayCast_spRootDrawNode, &updata);
     void* obj = *reinterpret_cast<void**>(static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSNavmeshRender) + 8);
     void** vtbl = *reinterpret_cast<void***>(obj);
@@ -498,11 +498,11 @@ struct PairRecord {
 };
 
 struct SourceRecord {
-    void* owner;
-    uint16_t kind;
+    void* pNavMesh;
+    uint16_t usTriangle;
     uint16_t field_0a;
     uint32_t field_0c;
-    uint32_t flags;
+    uint32_t iEdgeIndex;
 };
 
 int BSNavmesh_GetEdgeVertices_NiPoint3(void* owner, uint16_t kind, uint32_t flags, PairRecord* first, PairRecord* second);
@@ -511,7 +511,7 @@ void BSPathingSearchRayCast_DrawEdge(void* context, SourceRecord* aEdge)
 {
     PairRecord point2;
     PairRecord second;
-    BSNavmesh_GetEdgeVertices_NiPoint3(aEdge->owner, aEdge->kind, aEdge->flags, &second, &point2);
+    BSNavmesh_GetEdgeVertices_NiPoint3(aEdge->pNavMesh, aEdge->usTriangle, aEdge->iEdgeIndex, &second, &point2);
 }
 
 // @f4 0x142557080  bscore/bstarrayalg.inl:404
@@ -539,17 +539,17 @@ struct SmallAllocator
     }
 };
 
-struct Array
+struct BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576
 {
-    SmallAllocator alloc;
+    SmallAllocator ExtendedBuffer;
 
     Node& operator[](uint32_t index)
     {
-        return alloc.GetData()[index];
+        return ExtendedBuffer.GetData()[index];
     }
 };
 
-void ArrayReverse_BSPathingNode_BSTSmallArrayHeapAllocator_576(Array& arArray, uint32_t auiStart, uint32_t auiEnd)
+void ArrayReverse_BSPathingNode_BSTSmallArrayHeapAllocator_576(BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576& arArray, uint32_t auiStart, uint32_t auiEnd)
 {
     if (auiStart >= auiEnd)
         return;
@@ -621,11 +621,11 @@ public:
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
-    T* ptr;
+    T* pPtr;
 public:
     BSTSmartPointer(const BSTSmartPointer&);
     ~BSTSmartPointer() {
-        T* object = ptr;
+        T* object = pPtr;
         if (object && _InterlockedDecrement(&object->refCount) == 0)
             delete object;
     }
@@ -798,7 +798,7 @@ private:
 class BSPathingNode {
 public:
     BSPathingLocation Location;
-    BSTSmartPointer<MovementMessage> spMessage;
+    BSTSmartPointer<MovementMessage> spActionAtNode;
     NiPoint3 Tangent;
 };
 
@@ -908,7 +908,7 @@ struct SmallArr {
         void* buf;
         uint8_t inlineBuf[576];
     };
-    uint32_t size;
+    uint32_t iSize;
 
     void* Data() { return local ? inlineBuf : buf; }
     void Clear();
@@ -918,15 +918,15 @@ struct SmallArr {
 // src: reasoned name
 void SmallArr::Clear() {
     if (Data()) {
-        uint32_t n = size;
+        uint32_t n = iSize;
         Elem* p = (Elem*)Data();
         for (uint32_t i = 0; i < n; ++i) {
             BSPathingNode_dtor(&p[i]);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate(this);
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
 }
 
 // @f4 0x1425575c0  bshavok/bhkWorld.h:668
@@ -1088,13 +1088,13 @@ uint32_t Array::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUniniti
 
 // @f4 0x142557790  bscore/BSTArray.h:838
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate {
-struct Obj {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576 {
     char m_pad_0x0[0x8];
-    void* m_value;
+    void* pAllocator;
 };
 
 extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
-void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, auiSize, auiElemSize, 576); }
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 576); }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate
 
 // @f4 0x1425577a0  bscore/BSTSmallArray.inl:36
@@ -1127,11 +1127,11 @@ namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear {
 struct LargeItem {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t Location_pNavMesh;
+    uint64_t Location_pNavMeshes;
+    uint64_t Location_spCell;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t spActionAtNode;
     uint64_t unk38;
     uint64_t unk40;
 };
@@ -1175,19 +1175,19 @@ namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate 
 class PinnedArrayAllocator;
 void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
 
-class PinnedArrayAllocatorFunctor
+class BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576
 {
 public:
     void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate();
 
 private:
     const void* vtable;
-    PinnedArrayAllocator* allocator;
+    PinnedArrayAllocator* pAllocator;
 };
 
-void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate()
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate()
 {
-    BSTSmallArrayHeapAllocatorCore_Deallocate(allocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate
 
@@ -1251,14 +1251,14 @@ void BSNavmeshEdgeLocationArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcI
 namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate {
 void BSTSmallArrayHeapAllocatorCore_Reallocate(void* heap, void* a, void* b, void* c, uint32_t d, uint32_t e, uint32_t f) throw();
 
-struct Functor {
+struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576 {
     char pad[8];
-    void* heap;
+    void* pAllocator;
     void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate(void* a, void* b, void* c, uint32_t d, uint32_t e);
 };
 
-void Functor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate(void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize) {
-    BSTSmallArrayHeapAllocatorCore_Reallocate(heap, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x240);
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate(void* auiMinNewSizeInItems, void* auiFrontCopyCount, void* auiShiftCount, uint32_t auiBackCopyCount, uint32_t auiElemSize) {
+    BSTSmallArrayHeapAllocatorCore_Reallocate(pAllocator, auiMinNewSizeInItems, auiFrontCopyCount, auiShiftCount, auiBackCopyCount, auiElemSize, 0x240);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate
 

@@ -149,7 +149,7 @@ public:
     public:
         bool UsesCellVisibilityData(uint32_t aCellID) const;
 
-        uint32_t refCount;                       // 0x00
+        uint32_t uiRefCount;                       // 0x00
         void* pUmbraTomeCollection;              // 0x08
         BSTArrayHeapAllocator dataAllocator;     // 0x10
         BSTArrayBase dataSize;                   // 0x20
@@ -406,10 +406,10 @@ class BSTSmartPointer {
 public:
     void reset()
     {
-        T* p = ptr;
+        T* p = pPtr;
         if (p)
         {
-            ptr = 0;
+            pPtr = 0;
             if (_InterlockedDecrement(&p->uiRefCount) == 0)
             {
                 p->~T();
@@ -418,7 +418,7 @@ public:
         }
     }
 
-    T* ptr;
+    T* pPtr;
 };
 
 namespace BSPrecomputedVisibility {
@@ -461,7 +461,7 @@ struct Object3;
 struct NiRefObject;
 struct IOTask;
 struct TomeCollection;
-struct Object7;
+struct BSPrecomputedVisibility_TomeCollection;
 
 struct MultiCellVisibilityData
 {
@@ -481,7 +481,7 @@ struct MultiCellVisibilityData
     IOTask* spTomeCollectionBuildTask;
     uint8_t padd8[0x8];
     TomeCollection* spUmbraTomeCollection;
-    Object7* spPendingUmbraTomeCollection;
+    BSPrecomputedVisibility_TomeCollection* spPendingUmbraTomeCollection;
     void ClearAllData();
 };
 
@@ -515,9 +515,9 @@ struct TomeCollection
     int uiRefCount;
 };
 
-struct Object7
+struct BSPrecomputedVisibility_TomeCollection
 {
-    int m0;
+    int uiRefCount;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -616,9 +616,9 @@ void MultiCellVisibilityData::ClearAllData()
     void* value33 = spPendingUmbraTomeCollection;
     if (value33 != 0)
     {
-        Object7* value29 = (Object7*)value33;
+        BSPrecomputedVisibility_TomeCollection* value29 = (BSPrecomputedVisibility_TomeCollection*)value33;
         (&spPendingUmbraTomeCollection)[0] = 0;
-        long count3 = _InterlockedDecrement((long*)&value29->m0);
+        long count3 = _InterlockedDecrement((long*)&value29->uiRefCount);
         if (count3 == 0)
         {
             BSPrecomputedVisibility_TomeCollection_dtor(value29);

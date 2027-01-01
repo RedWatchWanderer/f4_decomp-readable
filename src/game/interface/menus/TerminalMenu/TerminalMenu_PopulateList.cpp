@@ -12,7 +12,7 @@ class BSFixedString {
 public:
     BSFixedString(const char *apString);
     ~BSFixedString();
-    const char *pString;
+    const char *pData;
 };
 
 namespace Scaleform { namespace GFx {
@@ -72,9 +72,9 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct BGSTerminal {
     struct MenuItem {
         unsigned char pad_0000[0x10];
-        void *pUnk10;               // 0x10
+        void *unSelectionResult;               // 0x10
         unsigned char pad_0018[0xa];
-        unsigned char cFlags;       // 0x22
+        unsigned char ucFlags;       // 0x22
     };
     char noteData[0x1b8];
     ItemArray<MenuItem> MenuItemA;  // 0x1b8
@@ -86,7 +86,7 @@ public:
     struct ListItem;
 
     char base[0x20];
-    Scaleform::GFx::Value menuObj;                  // 0x20
+    Scaleform::GFx::Value MenuObj;                  // 0x20
     char gameMenuBase[0xe0 - 0x40];
     Scaleform::GFx::Value gfxMenuElements[6];       // 0xe0
     ItemArray<ListItem> MenuItemList;               // 0x1a0
@@ -101,7 +101,7 @@ public:
 
 class ExtraDataList {
 public:
-    long iRefCount;
+    long uiRefCount;
     BaseExtraList ExtraData;        // 0x8
     BSReadWriteLock ExtraRWLock;    // 0x20
 };
@@ -124,7 +124,7 @@ public:
 };
 
 struct PopulateFunc {
-    TerminalMenu *pThis;
+    TerminalMenu *__this;
     Scaleform::GFx::Value &entryList;
     BGSTerminal *&psourceTerminal;
 };
@@ -132,22 +132,22 @@ struct PopulateFunc {
 struct TerminalAlreadyAddedFunc {};
 
 struct Visitor {
-    TerminalMenu *pThis;
+    TerminalMenu *__this;
     TerminalAlreadyAddedFunc &terminalAlreadyAddedFunc;
     BGSTerminal *&psourceTerminal;
     PopulateFunc &populateFunc;
 };
 
 struct LinkedRefFunctor {
-    Visitor &func;
-    ExtraLinkedRef *pExtra;
-    bool &bContinue;
+    Visitor &arFunc;
+    ExtraLinkedRef *__this;
+    bool &abWarn;
 };
 
 // Q14: stands in for TESObjectREFRDef::NativeLinkFunctor<lambda>; the vtable is stored as data.
 struct NativeLinkFunctor {
     void *pvftable;
-    Visitor &func;
+    Visitor &rFunc;
 };
 
 extern int TerminalMenu_lambda_592d46bb_operator_call(PopulateFunc *self, const BGSTerminal::MenuItem &arItem);
@@ -214,7 +214,7 @@ void TerminalMenu::PopulateList()
             ExtraDataList_ForEachLinkedRefChild_TESObjectREFRDef(TerminalMenuUtils_spTerminalRef->spExtraList.pPtr, visitor);
 
             BGSTerminal *pterminal = TerminalMenuUtils_pTerminalObj;
-            if (pterminal && (TerminalMenuUtils_holotapeMenuItemHandler.cFlags & 0x20) && TerminalMenuUtils_holotapeMenuItemHandler.pUnk10) {
+            if (pterminal && (TerminalMenuUtils_holotapeMenuItemHandler.ucFlags & 0x20) && TerminalMenuUtils_holotapeMenuItemHandler.unSelectionResult) {
                 psourceTerminal = pterminal;
                 TerminalMenu_lambda_592d46bb_operator_call(&populateFunc, TerminalMenuUtils_holotapeMenuItemHandler);
             }
@@ -222,6 +222,6 @@ void TerminalMenu::PopulateList()
 
         gfxMenuElements[ELEMENT_MENU_LIST].Invoke("InvalidateData");
         SetElementVisibility(ELEMENT_MENU_LIST, true);
-        menuObj.Invoke("StartTimer");
+        MenuObj.Invoke("StartTimer");
     }
 }

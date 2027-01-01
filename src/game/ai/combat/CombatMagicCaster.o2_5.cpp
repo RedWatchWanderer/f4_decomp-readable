@@ -96,9 +96,9 @@ void CombatInventoryItemMagicT_GetObjectType_CombatInventoryItemStaff_CombatMagi
 namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster {
 struct Entry18
 {
-	void* pA;
-	void* pB;
-	void* pC;
+	void* Key;
+	void* Value;
+	void* pNext;
 };
 
 Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster(layout::BSTScatterTableKernel_unsigned_int64_CombatMagicEffectData* apThis, Entry18* apTable, unsigned int auiHashValue)
@@ -111,9 +111,9 @@ Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster(layout::BSTScatterT
 namespace ns_BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2 {
 struct Entry18
 {
-	void* pA;
-	void* pB;
-	void* pC;
+	void* Key;
+	void* Value;
+	void* pNext;
 };
 
 Entry18* BSTScatterTableKernel_HashToEntry_CombatMagicCaster_2(layout::BSTScatterTableKernel_unsigned_int64_CombatMagicEffectData* apThis, Entry18* apTable, unsigned int auiHashValue)
@@ -133,18 +133,18 @@ unsigned int BSTScatterTableKernel_HashToIndex_CombatMagicEffectData(layout::BST
 struct ArrayObject
 {
     int32_t unk0;
-    int32_t count;
+    int32_t uiSize;
 };
 
 void BSTScatterTableKernel_InitializeTable_CombatMagicEffectData(ArrayObject* obj, void** apTable)
 {
     if (!apTable)
         return;
-    if (obj->count == 0)
+    if (obj->uiSize == 0)
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->count;
+    int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -189,7 +189,7 @@ CombatController* CombatAimController::QCombatController() {
 // @f4 0x141083630  game/ai/combat/CombatInventoryItem.h:371
 namespace ns_CombatInventoryItemMagic_QCost {
 struct CombatInventoryItemMagic {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040;
+    void* f000; void* f008; void* Item_pObject; void* Item_spInstanceData; void* f020; void* Slot_pEquipSlot; void* f030; void* pEffect; void* f040;
     float fCost;
     float QCost();
 };
@@ -326,12 +326,12 @@ struct CombatMagicItemData {
     uint64_t pMagic;
     uint64_t pCombatController;
     uint64_t spAttacker;
-    uint8_t unk28;
+    void* spTarget;
     void* QTarget();
 };
 
 void* CombatMagicItemData::QTarget() {
-    return &unk28;
+    return &spTarget;
 }
 }   // namespace ns_CombatMagicItemData_QTarget
 
@@ -371,59 +371,59 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Co
 struct Self {
     void* f00;
     void* f08;
-    int f10;
-    int value;
+    int iThreatID;
+    int hThreatRef;
 };
 
 // src: reasoned - copies the field at 0x14 through an out pointer
 int* CombatThreat_QThreatRef(Self* self, int* out)
 {
-    *out = self->value;
+    *out = self->hThreatRef;
     return out;
 }
 
 // @f4 0x141083720  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatMagicEffectData {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_CombatMagicEffectData(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_CombatMagicEffectData
 
 // @f4 0x141083730  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_CombatMagicEffectData {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_CombatMagicEffectData(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_CombatMagicEffectData
 
 // @f4 0x141083740  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CombatMagicEffectData {
-struct ScatterEntry
+struct BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -433,43 +433,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* entries, uint32_t hash, BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_CombatMagicEffectData(ScatterTable* table)
+void BSTScatterTableBase_Rehash_CombatMagicEffectData(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* entries = static_cast<BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -676,8 +676,8 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCaste
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterRestore {
 // src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
 struct ComputedFloatPair {
-    float first;    // 00
-    float second;   // 04
+    float fStartTime;    // 00
+    float fTargetTime;   // 04
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
@@ -694,9 +694,9 @@ struct EffectItem {
 };
 
 // src: reasoned layout from this function: the owner (the middle object at +0x38)
-struct ComputedFloatOwner {
+struct CombatInventoryItemMagicT {
     uint8_t unk00[0x38];
-    EffectItem* middle;   // 38
+    EffectItem* pEffect;   // 38
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
@@ -709,9 +709,9 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* apCombatController)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemMagic_CombatMagicCasterRestore(CombatInventoryItemMagicT* owner, CombatController* apCombatController)
 {
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
+    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->pEffect->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
     CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
@@ -929,8 +929,8 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCast
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterRestore {
 // src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
 struct ComputedFloatPair {
-    float first;    // 00
-    float second;   // 04
+    float fStartTime;    // 00
+    float fTargetTime;   // 04
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
@@ -947,9 +947,9 @@ struct EffectItem {
 };
 
 // src: reasoned layout from this function: the owner (the middle object at +0x38)
-struct ComputedFloatOwner {
+struct CombatInventoryItemMagicT {
     uint8_t unk00[0x38];
-    EffectItem* middle;   // 38
+    EffectItem* pEffect;   // 38
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
@@ -961,9 +961,9 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* apCombatController)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemPotion_CombatMagicCasterRestore(CombatInventoryItemMagicT* owner, CombatController* apCombatController)
 {
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
+    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->pEffect->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
     CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
@@ -1181,8 +1181,8 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCast
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterRestore {
 // src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
 struct ComputedFloatPair {
-    float first;    // 00
-    float second;   // 04
+    float fStartTime;    // 00
+    float fTargetTime;   // 04
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
@@ -1199,9 +1199,9 @@ struct EffectItem {
 };
 
 // src: reasoned layout from this function: the owner (the middle object at +0x38)
-struct ComputedFloatOwner {
+struct CombatInventoryItemMagicT {
     uint8_t unk00[0x38];
-    EffectItem* middle;   // 38
+    EffectItem* pEffect;   // 38
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
@@ -1213,9 +1213,9 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* apCombatController)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemScroll_CombatMagicCasterRestore(CombatInventoryItemMagicT* owner, CombatController* apCombatController)
 {
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
+    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->pEffect->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
     CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
@@ -1433,8 +1433,8 @@ void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCaste
 namespace ns_CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore {
 // src: reasoned layout from this function: the pair passed on (the fixed first value, then the computed one)
 struct ComputedFloatPair {
-    float first;    // 00
-    float second;   // 04
+    float fStartTime;    // 00
+    float fTargetTime;   // 04
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
@@ -1451,9 +1451,9 @@ struct EffectItem {
 };
 
 // src: reasoned layout from this function: the owner (the middle object at +0x38)
-struct ComputedFloatOwner {
+struct CombatInventoryItemMagicT {
     uint8_t unk00[0x38];
-    EffectItem* middle;   // 38
+    EffectItem* pEffect;   // 38
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
@@ -1465,9 +1465,9 @@ extern uint8_t MagicRestoreRestrictionTimerKey;   // the key
 
 // src: the function's name is not known. Passes {AITimer_fTimer, CombatAIFormulas_CalcRestoreRestrictTime(the owner's source)} under the key MagicRestoreRestrictionTimerKey to
 // the event's target.
-void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore(ComputedFloatOwner* owner, CombatController* apCombatController)
+void CombatInventoryItemMagicT_Unequip_CombatInventoryItemStaff_CombatMagicCasterRestore(CombatInventoryItemMagicT* owner, CombatController* apCombatController)
 {
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->middle->pEffectSetting->data_pPrimaryAV);
+    float value = CombatAIFormulas_CalcRestoreRestrictTime(owner->pEffect->pEffectSetting->data_pPrimaryAV);
     ComputedFloatPair pair = { AITimer_fTimer, value };
     CombatBlackboard_Set_AITimer(apCombatController->pCombatBlackboard, &MagicRestoreRestrictionTimerKey, &pair);
 }
@@ -1599,9 +1599,9 @@ struct Setting;
 class TESFileArray;
 struct ActorValueInfo {
     void* dispatch;
-    TESFileArray* sourceFiles;
-    unsigned flags;
-    unsigned formId;
+    TESFileArray* SourceFiles;
+    unsigned iFormFlags;
+    unsigned iFormID;
 };
 extern ActorValueInfo** BSTSingletonImplicit_ActorValue_QInstance();
 
@@ -1652,7 +1652,7 @@ extern void CreateMagicItem_CombatMagicCasterArmor();
 extern void CreateMagicItem_CombatMagicCasterReanimate();
 
 void init_CombatMagicEffectDataArray() {
-    CombatMagicEffectDataArray[0].formId = BSTSingletonImplicit_ActorValue_QInstance()[27]->formId;
+    CombatMagicEffectDataArray[0].formId = BSTSingletonImplicit_ActorValue_QInstance()[27]->iFormID;
     CombatMagicEffectDataArray[0].inverted = false;
     CombatMagicEffectDataArray[0].enabled = true;
     CombatMagicEffectDataArray[0].scale = 1.0f;
@@ -1662,7 +1662,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[0].end = GetEffectScoreStandard;
 
     CombatMagicEffectDataArray[1].kind = 0;
-    CombatMagicEffectDataArray[1].formId = BSTSingletonImplicit_ActorValue_QInstance()[1]->formId;
+    CombatMagicEffectDataArray[1].formId = BSTSingletonImplicit_ActorValue_QInstance()[1]->iFormID;
     CombatMagicEffectDataArray[1].inverted = false;
     CombatMagicEffectDataArray[1].enabled = true;
     CombatMagicEffectDataArray[1].scale = 0.5f;
@@ -1672,7 +1672,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[1].end = GetEffectScoreDamageStaminaMagicka;
 
     CombatMagicEffectDataArray[2].kind = 0;
-    CombatMagicEffectDataArray[2].formId = BSTSingletonImplicit_ActorValue_QInstance()[72]->formId;
+    CombatMagicEffectDataArray[2].formId = BSTSingletonImplicit_ActorValue_QInstance()[72]->iFormID;
     CombatMagicEffectDataArray[2].inverted = false;
     CombatMagicEffectDataArray[2].enabled = true;
     CombatMagicEffectDataArray[2].scale = 0.33f;
@@ -1722,7 +1722,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[6].end = GetEffectScoreStandard;
 
     CombatMagicEffectDataArray[7].kind = 0x2a;
-    CombatMagicEffectDataArray[7].formId = BSTSingletonImplicit_ActorValue_QInstance()[19]->formId;
+    CombatMagicEffectDataArray[7].formId = BSTSingletonImplicit_ActorValue_QInstance()[19]->iFormID;
     CombatMagicEffectDataArray[7].inverted = false;
     CombatMagicEffectDataArray[7].enabled = true;
     CombatMagicEffectDataArray[7].scale = 5.0f;
@@ -1732,7 +1732,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[7].end = GetEffectScoreStandard;
 
     CombatMagicEffectDataArray[8].kind = 0x18;
-    CombatMagicEffectDataArray[8].formId = BSTSingletonImplicit_ActorValue_QInstance()[19]->formId;
+    CombatMagicEffectDataArray[8].formId = BSTSingletonImplicit_ActorValue_QInstance()[19]->iFormID;
     CombatMagicEffectDataArray[8].inverted = false;
     CombatMagicEffectDataArray[8].enabled = true;
     CombatMagicEffectDataArray[8].scale = 3.0f;
@@ -1742,7 +1742,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[8].end = GetEffectScoreStandard;
 
     CombatMagicEffectDataArray[9].kind = 0x15;
-    CombatMagicEffectDataArray[9].formId = BSTSingletonImplicit_ActorValue_QInstance()[100]->formId;
+    CombatMagicEffectDataArray[9].formId = BSTSingletonImplicit_ActorValue_QInstance()[100]->iFormID;
     CombatMagicEffectDataArray[9].inverted = false;
     CombatMagicEffectDataArray[9].enabled = true;
     CombatMagicEffectDataArray[9].scale = 2e+01f;
@@ -1762,7 +1762,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[10].end = GetEffectScoreScript;
 
     CombatMagicEffectDataArray[11].kind = 0;
-    CombatMagicEffectDataArray[11].formId = BSTSingletonImplicit_ActorValue_QInstance()[27]->formId;
+    CombatMagicEffectDataArray[11].formId = BSTSingletonImplicit_ActorValue_QInstance()[27]->iFormID;
     CombatMagicEffectDataArray[11].inverted = true;
     CombatMagicEffectDataArray[11].enabled = false;
     CombatMagicEffectDataArray[11].scale = 1.0f;
@@ -1772,7 +1772,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[11].end = GetEffectScoreStandard;
 
     CombatMagicEffectDataArray[12].kind = 0;
-    CombatMagicEffectDataArray[12].formId = BSTSingletonImplicit_ActorValue_QInstance()[1]->formId;
+    CombatMagicEffectDataArray[12].formId = BSTSingletonImplicit_ActorValue_QInstance()[1]->iFormID;
     CombatMagicEffectDataArray[12].inverted = true;
     CombatMagicEffectDataArray[12].enabled = false;
     CombatMagicEffectDataArray[12].scale = 0.33f;
@@ -1782,7 +1782,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[12].end = GetEffectScoreStandard;
 
     CombatMagicEffectDataArray[13].kind = 0;
-    CombatMagicEffectDataArray[13].formId = BSTSingletonImplicit_ActorValue_QInstance()[72]->formId;
+    CombatMagicEffectDataArray[13].formId = BSTSingletonImplicit_ActorValue_QInstance()[72]->iFormID;
     CombatMagicEffectDataArray[13].inverted = true;
     CombatMagicEffectDataArray[13].enabled = false;
     CombatMagicEffectDataArray[13].scale = 0.1f;
@@ -1792,7 +1792,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[13].end = GetEffectScoreStandard;
 
     CombatMagicEffectDataArray[14].kind = 0;
-    CombatMagicEffectDataArray[14].formId = BSTSingletonImplicit_ActorValue_QInstance()[78]->formId;
+    CombatMagicEffectDataArray[14].formId = BSTSingletonImplicit_ActorValue_QInstance()[78]->iFormID;
     CombatMagicEffectDataArray[14].inverted = true;
     CombatMagicEffectDataArray[14].enabled = false;
     CombatMagicEffectDataArray[14].scale = 1.0f;
@@ -1802,7 +1802,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[14].end = GetEffectScoreStandard;
 
     CombatMagicEffectDataArray[15].kind = 0x1f;
-    CombatMagicEffectDataArray[15].formId = BSTSingletonImplicit_ActorValue_QInstance()[27]->formId;
+    CombatMagicEffectDataArray[15].formId = BSTSingletonImplicit_ActorValue_QInstance()[27]->iFormID;
     CombatMagicEffectDataArray[15].inverted = true;
     CombatMagicEffectDataArray[15].enabled = false;
     CombatMagicEffectDataArray[15].scale = 1.0f;
@@ -1852,7 +1852,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[19].end = GetEffectScoreStandard;
 
     CombatMagicEffectDataArray[20].kind = 0xb;
-    CombatMagicEffectDataArray[20].formId = BSTSingletonImplicit_ActorValue_QInstance()[33]->formId;
+    CombatMagicEffectDataArray[20].formId = BSTSingletonImplicit_ActorValue_QInstance()[33]->iFormID;
     CombatMagicEffectDataArray[20].inverted = true;
     CombatMagicEffectDataArray[20].enabled = false;
     CombatMagicEffectDataArray[20].scale = 1.0f;
@@ -1862,7 +1862,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[20].end = GetEffectScoreStandard;
 
     CombatMagicEffectDataArray[21].kind = 0x31;
-    CombatMagicEffectDataArray[21].formId = BSTSingletonImplicit_ActorValue_QInstance()[33]->formId;
+    CombatMagicEffectDataArray[21].formId = BSTSingletonImplicit_ActorValue_QInstance()[33]->iFormID;
     CombatMagicEffectDataArray[21].inverted = true;
     CombatMagicEffectDataArray[21].enabled = false;
     CombatMagicEffectDataArray[21].scale = 1.0f;
@@ -1882,7 +1882,7 @@ void init_CombatMagicEffectDataArray() {
     CombatMagicEffectDataArray[22].end = GetEffectScoreStandard;
 
     CombatMagicEffectDataArray[23].kind = 0;
-    CombatMagicEffectDataArray[23].formId = BSTSingletonImplicit_ActorValue_QInstance()[21]->formId;
+    CombatMagicEffectDataArray[23].formId = BSTSingletonImplicit_ActorValue_QInstance()[21]->iFormID;
     CombatMagicEffectDataArray[23].inverted = true;
     CombatMagicEffectDataArray[23].enabled = false;
     CombatMagicEffectDataArray[23].scale = 1.0f;

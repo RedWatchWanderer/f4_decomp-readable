@@ -265,21 +265,21 @@ class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
 struct hkElemStub { char bytes[4]; };
-struct hkArrayStub {
-    hkElemStub *data; int size; int capacityAndFlags;
+struct hkArray_int {
+    hkElemStub *m_data; int m_size; int m_capacityAndFlags;
     hkElemStub *hkArray_int_hkContainerHeapAllocator_expandBy(int n);
 };
-hkElemStub *hkArrayStub::hkArray_int_hkContainerHeapAllocator_expandBy(int n)
+hkElemStub *hkArray_int::hkArray_int_hkContainerHeapAllocator_expandBy(int n)
 {
-    int oldSize = size;
+    int oldSize = m_size;
     int newSize = oldSize + n;
-    int cap = capacityAndFlags & 0x3fffffff;
+    int cap = m_capacityAndFlags & 0x3fffffff;
     if (cap < newSize) {
         int want = cap * 2;
         hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newSize < want ? want : newSize, 4);
     }
-    hkElemStub *p = data + oldSize;
-    size += n;
+    hkElemStub *p = m_data + oldSize;
+    m_size += n;
     return p;
 }
 }   // namespace ns_hkArray_int_hkContainerHeapAllocator_expandBy
@@ -290,23 +290,23 @@ extern void* hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reduce(void* lock, void* array, uint32_t itemSize, uint32_t unused, uint32_t minCount);
 
-struct GrowableArray
+struct hkArray_int
 {
-    void* data;
-    uint32_t size;
-    uint32_t capacityBits;
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArray_int_hkContainerHeapAllocator_optimizeCapacity(GrowableArray* array, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
+void hkArray_int_hkContainerHeapAllocator_optimizeCapacity(hkArray_int* array, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
 {
     uint32_t required;
     if (shrinkExact != 0)
     {
-        required = numFreeElemsLeft + array->size;
+        required = numFreeElemsLeft + array->m_size;
     }
     else
     {
-        uint32_t v = numFreeElemsLeft - 1 + array->size;
+        uint32_t v = numFreeElemsLeft - 1 + array->m_size;
         v |= v >> 16;
         v |= v >> 8;
         v |= v >> 4;
@@ -315,7 +315,7 @@ void hkArray_int_hkContainerHeapAllocator_optimizeCapacity(GrowableArray* array,
         required = v + 1;
     }
 
-    uint32_t capacity = array->capacityBits & 0x3fffffff;
+    uint32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
     if ((int32_t)required < (int32_t)capacity)
     {
         hkArrayUtil_reduce(&hkContainerHeapAllocator_s_alloc, array, 4, 0, required);

@@ -130,11 +130,11 @@ class NiCollisionObject;
 struct NiAVObject
 {
 	void* m_vtable;  // 000
-	uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040;  // 008-047
+	uint64_t unk008, m_kName, m_spControllers, pExtra, m_pkParent, unk030, unk038, unk040;  // 008-047
 	uint64_t unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080;  // 048-087
 	uint64_t unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8, unk0C0;  // 088-0C7
 	uint64_t unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;          // 0C8-0FF
-	NiCollisionObject* m_collisionObject;  // 100
+	NiCollisionObject* m_spCollisionObject;  // 100
 };
 
 // A collision object: reference counted (count at +8, deletion through the second virtual), its scene object at
@@ -186,15 +186,15 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&m_uiRefCount);
 		if (count == 0) {
 			DeleteThis();
 		}
 		return count;
 	}
 
-	volatile long m_refCount;   // 08
-	NiAVObject* m_sceneObject;  // 10
+	volatile long m_uiRefCount;   // 08
+	NiAVObject* m_pkSceneObject;  // 10
 
 	NiCollisionObject* NiCollisionObject_ctor_NiAVObject(NiAVObject* a_sceneObject);
 	void NiObject_ctor();
@@ -206,17 +206,17 @@ NiCollisionObject* NiCollisionObject::NiCollisionObject_ctor_NiAVObject(NiAVObje
 {
 	NiObject_ctor();
 	*reinterpret_cast<const void**>(this) = &NiCollisionObject_vftable;
-	m_sceneObject = pkSceneObject;
+	m_pkSceneObject = pkSceneObject;
 	if (pkSceneObject) {
-		NiCollisionObject* old = pkSceneObject->m_collisionObject;
+		NiCollisionObject* old = pkSceneObject->m_spCollisionObject;
 		if (old != this) {
-			_InterlockedIncrement(&m_refCount);
-			pkSceneObject->m_collisionObject = this;
+			_InterlockedIncrement(&m_uiRefCount);
+			pkSceneObject->m_spCollisionObject = this;
 			if (old) {
 				old->DecRefCount();
 			}
-			NiCollisionObject* collision = pkSceneObject->m_collisionObject;
-			if (collision && collision->m_sceneObject != pkSceneObject) {
+			NiCollisionObject* collision = pkSceneObject->m_spCollisionObject;
+			if (collision && collision->m_pkSceneObject != pkSceneObject) {
 				collision->SetSceneGraphObject(pkSceneObject);
 			}
 		}
@@ -252,36 +252,36 @@ struct SelfVtbl {
 // The ref-counted object that is registered with a user.  src: reasoned name
 struct SelfObject {
     SelfVtbl* vtbl;          // +0x00
-    volatile long refCount;  // +0x08
+    volatile long m_uiRefCount;  // +0x08
     char pad0c[4];
-    UserObject* owner;       // +0x10
+    UserObject* m_pkSceneObject;       // +0x10
 };
 
 // The user object: the object it currently uses.  src: reasoned name
 struct UserObject {
     char pad00[0x100];
-    SelfObject* self;  // +0x100
+    SelfObject* m_spCollisionObject;  // +0x100
 };
 
 // Registers this object with the user, releasing the object it used before.
 void NiCollisionObject_SetSceneGraphObject(SelfObject* self, UserObject* user)
 {
-    self->owner = user;
+    self->m_pkSceneObject = user;
     if (user == NULL)
         return;
 
-    SelfObject* previous = user->self;
+    SelfObject* previous = user->m_spCollisionObject;
     if (previous == self)
         return;
 
-    _InterlockedIncrement(&self->refCount);
-    user->self = self;
+    _InterlockedIncrement(&self->m_uiRefCount);
+    user->m_spCollisionObject = self;
 
-    if (previous != NULL && _InterlockedDecrement(&previous->refCount) == 0)
+    if (previous != NULL && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
         previous->vtbl->release(previous);
 
-    if (user->self != NULL && user->self->owner != user)
-        return user->self->vtbl->adopted(user->self, user);
+    if (user->m_spCollisionObject != NULL && user->m_spCollisionObject->m_pkSceneObject != user)
+        return user->m_spCollisionObject->vtbl->adopted(user->m_spCollisionObject, user);
 }
 
 // @f4 0x142971eb0  gamebryo/corelibs/nimain/NiCollisionObject.cpp:30

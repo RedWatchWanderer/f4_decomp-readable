@@ -21,7 +21,7 @@ public:
     }
     static void operator delete(void*, size_t) {}
 
-    char cs[0x28];
+    char m_section[0x28];
 };
 
 

@@ -241,13 +241,13 @@ struct NiColorExtraDataController
     char pad00[0x10];
     uint16_t m_uFlags;
     char pad12[0x1e];
-    float time;
+    float m_fScaledTime;
     char pad34[4];
-    NiObjectNET* shape;
+    NiObjectNET* m_pkTarget;
     char pad40[8];
-    NiInterpolator* query;
+    NiInterpolator* m_spInterpolator;
     char pad50[8];
-    NiExtraData* listener;
+    NiExtraData* m_spExtraData;
 
     void NiColorExtraDataController_Update(const NiUpdateData* delta);
     bool IsForced() const { return ((m_uFlags >> 5) & 1) != 0; }
@@ -260,17 +260,17 @@ void NiColorExtraData_SetValue_NiColorA(void* listener, NiColorA result);
 void NiColorExtraDataController::NiColorExtraDataController_Update(const NiUpdateData* UpdateData)
 {
     if (IsForced()) {
-        time = NiInterpController_INVALID_TIME;
+        m_fScaledTime = NiInterpController_INVALID_TIME;
     } else if (NiTimeController_DontDoUpdate(this, UpdateData->fTime)) {
 
-        if (!query || !query->AlwaysUpdate())
+        if (!m_spInterpolator || !m_spInterpolator->AlwaysUpdate())
             return;
     }
 
-    if (query) {
+    if (m_spInterpolator) {
         NiColorA kValue;
-        if (query->Update( time, shape, &kValue) && listener)
-            NiColorExtraData_SetValue_NiColorA(listener, kValue);
+        if (m_spInterpolator->Update( m_fScaledTime, m_pkTarget, &kValue) && m_spExtraData)
+            NiColorExtraData_SetValue_NiColorA(m_spExtraData, kValue);
     }
 }
 }   // namespace ns_NiColorExtraDataController_Update
@@ -278,8 +278,8 @@ void NiColorExtraDataController::NiColorExtraDataController_Update(const NiUpdat
 // @f4 0x141c3a030  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:39
 namespace ns_NiColorExtraDataController_CreatePoseInterpolator {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);typedef __m128 Value;struct Retained{void* field0;void* field8;void* field10;float x,y,z,w;Value GetValue()const{return _mm_loadu_ps(&x); }};struct Interpolator_NiColorInterpolator_ctor_NiColorA{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;Interpolator_NiColorInterpolator_ctor_NiColorA(const Value&) throw();};
-struct NiColorExtraDataController{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;Retained* retained;Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController_CreatePoseInterpolator(unsigned short);};
-Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController::NiColorExtraDataController_CreatePoseInterpolator(unsigned short usIndex){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Interpolator_NiColorInterpolator_ctor_NiColorA),0,false);if(memory)return new(memory)Interpolator_NiColorInterpolator_ctor_NiColorA(retained->GetValue());return 0;}
+struct NiColorExtraDataController{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* m_pkTarget;void* m_spNext;void* m_spInterpolator;void* m_kExtraDataName;Retained* m_spExtraData;Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController_CreatePoseInterpolator(unsigned short);};
+Interpolator_NiColorInterpolator_ctor_NiColorA* NiColorExtraDataController::NiColorExtraDataController_CreatePoseInterpolator(unsigned short usIndex){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Interpolator_NiColorInterpolator_ctor_NiColorA),0,false);if(memory)return new(memory)Interpolator_NiColorInterpolator_ctor_NiColorA(m_spExtraData->GetValue());return 0;}
 }   // namespace ns_NiColorExtraDataController_CreatePoseInterpolator
 
 // @f4 0x141c3a0a0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:48
@@ -305,7 +305,7 @@ public:
 struct ColorExtraDataView {
     void* unk00;
     void* unk08;
-    void* unk10;
+    void* m_kName;
     NiColorA color;  // 18
 };
 

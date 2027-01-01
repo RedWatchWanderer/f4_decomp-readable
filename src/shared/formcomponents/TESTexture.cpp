@@ -58,7 +58,7 @@ namespace ns_TESTexture_InitializeDataComponent {
 // AlchemyItem, virtual function slot 2 (src: RTTI).
 struct BSFixedString {
     void BSFixedString_ctor_char(const char* text);   // BSFixedString::BSFixedString(char const*)
-    void* data;
+    void* pData;
 };
 
 // Stand-in for the subobject at offset 8 of the item.
@@ -109,7 +109,7 @@ namespace ns_TESTexture_CopyComponent {
 class TESTexture : public BaseFormComponent
 {
 public:
-    FixedString path;
+    FixedString TextureName;
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -136,7 +136,7 @@ void TESTexture_CopyComponent(TESTexture* destination, const BaseFormComponent* 
     AllocationContextScope scope;
     scope.Enter(0x62);
     if (const TESTexture* texture = dynamic_cast<const TESTexture*>(apCopyFC))
-        BSFixedString_operator_assign(&destination->path, texture->path);
+        BSFixedString_operator_assign(&destination->TextureName, texture->TextureName);
     scope.Leave();
 }
 }   // namespace ns_TESTexture_CopyComponent
@@ -176,14 +176,14 @@ void TESTexture_GetAsNormalFile(unsigned __int64 auiArg0, unsigned __int64 aOutF
 namespace ns_TESTexture_GetAsNormalFile_BSStringT_1_DynamicMemoryManagementPol_2 {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-struct StringHolder {
-    char* data;
+struct BSStringT_char_1 {
+    char* pString;
 };
 
 
-void BSStringT_char_1_DynamicMemoryManagementPol_Set(StringHolder* holder, const char* text, int flags);
+void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1* holder, const char* text, int flags);
 
-const char* TESTexture_GetAsNormalFile_2(StringHolder* aOutFilename, const char* apTextureName)
+const char* TESTexture_GetAsNormalFile_2(BSStringT_char_1* aOutFilename, const char* apTextureName)
 {
     if (!apTextureName)
         return 0;
@@ -202,7 +202,7 @@ const char* TESTexture_GetAsNormalFile_2(StringHolder* aOutFilename, const char*
 
     BSStringT_char_1_DynamicMemoryManagementPol_Set(aOutFilename, pfinalFilename, 0);
 
-    char* result = aOutFilename->data;
+    char* result = aOutFilename->pString;
     const char* fallback = "";
     return result ? result : fallback;
 }
@@ -221,17 +221,17 @@ void BuildNormalMapPath(const char* apTextureName, char* apNormalTextureName)
 
 // @f4 0x140169430  shared/formcomponents/TESTexture.cpp:259
 namespace ns_TESTexture_NormalFileToRegularFile {
-struct BSString {
+struct BSStringT_char_1 {
     char* pString;
     uint16_t sLen;
     uint16_t sMaxLen;
 };
 
-extern "C" int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSString* out, const char* format, ...);
+extern "C" int BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSStringT_char_1* out, const char* format, ...);
 
 // addr: 0x140169430
 // src: public PC_PDB_2019 0x140169430
-const char* TESTexture_NormalFileToRegularFile(BSString& aOutFilename, const char* apTextureName)
+const char* TESTexture_NormalFileToRegularFile(BSStringT_char_1& aOutFilename, const char* apTextureName)
 {
     if (!apTextureName)
         return 0;
@@ -275,7 +275,7 @@ void MemoryManager_AutoScrapBuffer_dtor(void*) throw();
 
 struct AutoScrapBuffer
 {
-    char* ptr;
+    char* pPtr;
     AutoScrapBuffer(size_t size, size_t align) { MemoryManager_AutoScrapBuffer_ctor_uint64(this, size, align); }
     ~AutoScrapBuffer() { MemoryManager_AutoScrapBuffer_dtor(this); }
 };
@@ -314,7 +314,7 @@ void TESTexture_LoadTextureChunk(TESTexture* apTexture, TESFile* apFile)
             if (size != 0)
             {
                 AutoScrapBuffer buff(size, 8);
-                char* ptr = buff.ptr;
+                char* ptr = buff.pPtr;
                 TESFile_GetChunkData_char(apFile, ptr);
                 TESTexture_SetTextureName(apTexture, ptr);
                 return;
@@ -351,7 +351,7 @@ class TESObjectREFR;
 struct BSFixedString {
     const char* BSFixedString_QString() const;
 
-    void* data;
+    void* pData;
 };
 
 // Form component holding a texture path.  src: RTTI (class name)
@@ -359,7 +359,7 @@ class TESTexture {
 public:
     virtual ~TESTexture();
 
-    BSFixedString textureName;
+    BSFixedString TextureName;
 };
 
 const char* TESBipedModelForm_GetIcon_TESForm(TESForm* form, void* owner);
@@ -372,7 +372,7 @@ const char* TESTexture_GetTextureName_TESForm(TESForm* apObj, TESObjectREFR* apR
         const char* piconFilename = TESBipedModelForm_GetIcon_TESForm(apObj, apRef);
         return piconFilename ? piconFilename : "";
     }
-    return ptexture->textureName.BSFixedString_QString();
+    return ptexture->TextureName.BSFixedString_QString();
 }
 }   // namespace ns_TESTexture_GetTextureName_TESForm
 

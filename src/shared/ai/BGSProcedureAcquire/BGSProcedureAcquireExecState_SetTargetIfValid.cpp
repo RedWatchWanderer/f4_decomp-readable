@@ -183,12 +183,12 @@ public:
     uint64_t uiUnknown20;   // meaning unknown
     uint64_t uiUnknown28;   // meaning unknown
     uint64_t uiUnknown30;   // meaning unknown
-    uint64_t uiUnknown38;   // meaning unknown
+    uint64_t ObjectTemplate_ItemA_pBuffer;   // meaning unknown
     uint64_t uiUnknown40;   // meaning unknown
     uint64_t uiUnknown48;   // meaning unknown
     uint64_t uiUnknown50;   // meaning unknown
-    uint64_t uiUnknown58;   // meaning unknown
-    uint64_t uiUnknown60;   // meaning unknown
+    uint64_t PreviewTransform_pTransform;   // meaning unknown
+    uint64_t SoundTagComponent;   // meaning unknown
 };
 
 class TESBoundAnimObject : public TESBoundObject {};
@@ -200,7 +200,7 @@ class TESGlobal;
 // src: PC_PDB_2019 TESActorBaseData (size 0x68; actorData is an ACTOR_BASE_DATA of 0x14 bytes, members not used here)
 class TESActorBaseData : public BaseFormComponent {
 public:
-    unsigned int uiUnknownActorData08;   // meaning unknown
+    unsigned int actorData_iActorBaseFlags;   // meaning unknown
     unsigned int uiUnknownActorData0C;   // meaning unknown
     unsigned int uiUnknownActorData10;   // meaning unknown
     unsigned int uiUnknownActorData14;   // meaning unknown
@@ -301,8 +301,8 @@ public:
 
 class BGSPackageDataRef : public IAIWorldLocationHandle, public IPackageData {
 public:
-    const char *pName;   // 0x10: name inferred
-    PackageTarget *pTarget;   // 0x18: name inferred
+    const char *NameAndFlags;   // 0x10: name inferred
+    PackageTarget *Pointer;   // 0x18: name inferred
 };
 
 class PackageLocation;
@@ -444,7 +444,7 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
             hAcquireRef = hRef;
             pAcquireObject = arAcquireItem.GetObjectA(arTargContext);
             uiAcquireType = acquireType;
-            PackageTarget *pTarget = TargetWrapper.pTarget;
+            PackageTarget *pTarget = TargetWrapper.Pointer;
             pTarget->SetTargType(static_cast<PACK_TARG_TYPE>(0));
             pTarget->SetTargReference(hRef);
         }

@@ -148,10 +148,10 @@ namespace InventoryInterface
 class InventoryUserUIInterfaceEntry
 {
 public:
-    InventoryInterface::Handle invHandle;
+    InventoryInterface::Handle hInvHandle;
     void RemoveStackID(unsigned int auiStackID);
 
-    BSTSmallArray<unsigned int, 2> stackIndex;   // 0x08
+    BSTSmallArray<unsigned int, 2> usStackIndexA;   // 0x08
 };
 
 class TESBoundObject;
@@ -172,10 +172,10 @@ class lambda_43a0c523f7231f874fb6efc64b264a3c
 public:
     BSContainer::ForEachResult operator()(InventoryUserUIInterfaceEntry& arEntry, bool& rbRemove) const
     {
-        if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.invHandle.uiID) == pItem)
+        if (BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle.uiID) == pItem)
         {
             arEntry.RemoveStackID(*puiStackID);
-            rbRemove = arEntry.stackIndex.size == 0;
+            rbRemove = arEntry.usStackIndexA.size == 0;
             *pbChanged = true;
         }
         return BSContainer::Continue;

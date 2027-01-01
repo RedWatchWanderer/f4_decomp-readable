@@ -29,7 +29,7 @@ public:
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b;
 };
 
@@ -80,7 +80,7 @@ public:
 
 BGSLensFlare::BGSLensFlare()
 {
-    formType = 0x9b;
+    cFormType = 0x9b;
     fadeDistRadiusScale = 1.0f;
     colorInfluence = 0.0f;
 }
@@ -174,26 +174,26 @@ public:
     virtual void BGSLensFlare_ClearData();
 
     char unk08[0x28 - 0x08];
-    SpriteArray sprites;
+    SpriteArray Sprites;
 };
 
 void BGSLensFlare::BGSLensFlare_ClearData()
 {
-    sprites.Clear();
+    Sprites.Clear();
 }
 }   // namespace ns_BGSLensFlare_ClearData
 
 // @f4 0x1402efc20  bscore/BSTArray.inl:629
 struct RefCounted {
     void* field_00;
-    unsigned int refCount;
+    unsigned int m_uiRefCount;
 };
 
 struct RefPointer {
     RefPointer(RefCounted* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->m_uiRefCount));
         }
     }
     RefCounted* object;
@@ -273,25 +273,25 @@ public:
     BSLensFlareRenderData();
 
     uint64_t unknown00;
-    BSTArray sprites;
+    BSTArray Sprites;
     BSReadWriteLock lock;
-    uint32_t count;
+    uint32_t uiRefCount;
 };
 
 // src: modding community (Buffout 4 PDB)
-BSLensFlareRenderData::BSLensFlareRenderData() : count(0)
+BSLensFlareRenderData::BSLensFlareRenderData() : uiRefCount(0)
 {
 }
 }   // namespace ns_BSLensFlareRenderData_ctor
 
 // @f4 0x1402efdb0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSLensFlareSpriteRenderData {
-struct Elem { RefBase* obj; };
+struct NiPointer_BSLensFlareSpriteRenderData { RefBase* m_pObject; };
 
-struct ScrapArr {
-    Elem* data;
+struct BSTArray_NiPointer_BSLensFlareSpriteRenderData {
+    NiPointer_BSLensFlareSpriteRenderData* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArrayHeapAllocator_dtor();
@@ -301,23 +301,23 @@ struct ScrapArr {
 void BSTArrayBase_dtor(uint32_t* pSize);
 
 // src: reasoned name (clear refcounted scrap array and release allocator)
-void ScrapArr::BSTArray_dtor_BSLensFlareSpriteRenderData() {
-    Elem* p = data;
+void BSTArray_NiPointer_BSLensFlareSpriteRenderData::BSTArray_dtor_BSLensFlareSpriteRenderData() {
+    NiPointer_BSLensFlareSpriteRenderData* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
             } while (i);
         }
         BSTArrayHeapAllocator_Deallocate();
-        size = 0;
+        iSize = 0;
     }
-    BSTArrayBase_dtor(&size);
+    BSTArrayBase_dtor(&iSize);
     BSTArrayHeapAllocator_dtor();
 }
 }   // namespace ns_BSTArray_dtor_BSLensFlareSpriteRenderData
@@ -431,14 +431,14 @@ class NiRefObject {
 public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 #endif
 
 NiRefObject** NiPointer_BSLensFlareSpriteRenderData_scalar_deleting_dtor(NiRefObject** object, unsigned int flags)
 {
     NiRefObject* referenced = *object;
-    if (referenced && _InterlockedDecrement(&referenced->refCount) == 0) {
+    if (referenced && _InterlockedDecrement(&referenced->m_uiRefCount) == 0) {
         referenced->DeleteThis();
     }
     if (flags & 1) {
@@ -494,32 +494,32 @@ uint32_t BSTArray_AddUninitialized_BSLensFlareSpriteRenderData(BhkNPCollisionObj
 
 // @f4 0x1402f00b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSLensFlareSpriteRenderData {
-struct Elem8 {
-    RefBase* obj;
+struct NiPointer_BSLensFlareSpriteRenderData {
+    RefBase* m_pObject;
 };
 struct Elem16 {
     RefBase* obj;
     uint64_t unk08;
 };
 
-struct ScrapArr {
-    Elem8* data;
+struct BSTArray_NiPointer_BSLensFlareSpriteRenderData {
+    NiPointer_BSLensFlareSpriteRenderData* pBuffer;
     uint64_t cap;
-    uint32_t size;
+    uint32_t iSize;
 
     void BSTArrayHeapAllocator_Deallocate();
     void BSTArray_Clear_BSLensFlareSpriteRenderData(bool freeMem);
 };
 
 // src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void ScrapArr::BSTArray_Clear_BSLensFlareSpriteRenderData(bool abFreeMemory) {
-    Elem8* p = data;
+void BSTArray_NiPointer_BSLensFlareSpriteRenderData::BSTArray_Clear_BSLensFlareSpriteRenderData(bool abFreeMemory) {
+    NiPointer_BSLensFlareSpriteRenderData* p = pBuffer;
     if (p) {
-        if (size) {
-            size_t i = size;
+        if (iSize) {
+            size_t i = iSize;
             do {
-                if (p->obj) {
-                    p->obj->DecRefCount();
+                if (p->m_pObject) {
+                    p->m_pObject->DecRefCount();
                 }
                 ++p;
                 --i;
@@ -528,7 +528,7 @@ void ScrapArr::BSTArray_Clear_BSLensFlareSpriteRenderData(bool abFreeMemory) {
         if (abFreeMemory) {
             BSTArrayHeapAllocator_Deallocate();
         }
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_BSLensFlareSpriteRenderData
@@ -625,7 +625,7 @@ struct RefObject {
 
 // An array-like holder whose first field points at the element array.
 struct ArrayHolder {
-    RefObject** data;
+    RefObject** pBuffer;
     uint32_t capacity;
 };
 
@@ -633,7 +633,7 @@ struct ArrayHolder {
 // src: reasoned name - BSTArray-style release of a half-open index range
 void BSTArray_DestructItems_BSLensFlareSpriteRenderData(ArrayHolder* holder, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    RefObject** items = holder->data + aiStartIndex;
+    RefObject** items = holder->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
         RefObject* obj = items[i];
         if (obj && _InterlockedDecrement(&obj->refCount) == 0)
@@ -655,13 +655,13 @@ ENUM_FORM_ID GetBGSLensFlareFactoryFormID(const IFormFactory*)
 
 // @f4 0x1402f0230  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSLensFlare_155_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSLensFlare_155 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSLensFlare_155_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSLensFlare_155_GetFormName(ConcreteFormFactory_BGSLensFlare_155* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSLensFlare_155_GetFormName
 
@@ -677,13 +677,13 @@ OBJECT_CATEGORY_TYPE GetBGSLensFlareFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1402f0250  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSLensFlare_155_123_6_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSLensFlare_155_123_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSLensFlare_155_123_6_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSLensFlare_155_123_6_GetObjectName(ConcreteObjectFormFactory_BGSLensFlare_155_123_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSLensFlare_155_123_6_GetObjectName
 
@@ -708,7 +708,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -719,7 +719,7 @@ struct Object {
 
 void Object::NiPointer_BSLensFlareSpriteRenderData_Release(Inner* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }

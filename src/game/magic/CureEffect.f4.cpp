@@ -132,7 +132,7 @@ public:
 class CureEffect : public ActiveEffect {
 public:
     CureEffect(Actor* target, MagicItem* item, EffectItem* effect, uint32_t cureType)
-        : ActiveEffect(target, item, effect), eSpellType(0), cureType(cureType) {}
+        : ActiveEffect(target, item, effect), eSpellType(0), eArchetypeID(cureType) {}
 
     // src: PC_PDB_2019 0x140c59080
     static ActiveEffect* InstantiateCureDisease(Actor* target, MagicItem* item, EffectItem* effect);
@@ -142,7 +142,7 @@ public:
     static ActiveEffect* InstantiateCurePoison(Actor* target, MagicItem* item, EffectItem* effect);
 
     uint32_t eSpellType;
-    uint32_t cureType;  // src: reasoned name
+    uint32_t eArchetypeID;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x140c59160
@@ -226,7 +226,7 @@ public:
 class CureEffect : public ActiveEffect {
 public:
     CureEffect(Actor* target, MagicItem* item, EffectItem* effect, uint32_t value98, uint32_t cureType)
-        : ActiveEffect(target, item, effect), eSpellType(value98), cureType(cureType) {}
+        : ActiveEffect(target, item, effect), eSpellType(value98), eArchetypeID(cureType) {}
 
     // src: PC_PDB_2019 0x140c59080
     static ActiveEffect* InstantiateCureDisease(Actor* target, MagicItem* item, EffectItem* effect);
@@ -236,7 +236,7 @@ public:
     static ActiveEffect* InstantiateCurePoison(Actor* target, MagicItem* item, EffectItem* effect);
 
     uint32_t eSpellType;
-    uint32_t cureType;  // src: reasoned name
+    uint32_t eArchetypeID;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x140c59320

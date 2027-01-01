@@ -28,7 +28,7 @@ public:
     uint64_t unk58;
     uint64_t pFilterValidationFunction;
     uint64_t pFilterValidationItem;
-    uint32_t flags;        // +0x70
+    uint32_t data_iFlags;        // +0x70
     uint32_t data_fBaseCost;
     uint64_t data_pAssociatedForm;
     uint64_t data_pAssociatedSkill;
@@ -40,11 +40,11 @@ public:
     uint64_t data_pEnchantEffect;
     uint64_t unkB8;
     uint64_t unkC0;
-    float taperDuration;   // +0xC8
+    float data_fTaperDuration;   // +0xC8
 
     bool IsDetrimental() const
     {
-        return ((flags >> 2) & 1) != 0;
+        return ((data_iFlags >> 2) & 1) != 0;
     }
 };
 
@@ -53,7 +53,7 @@ class EffectItem
 public:
     uint64_t unk00;
     uint64_t unk08;
-    EffectSetting* effectSetting; // +0x10
+    EffectSetting* pEffectSetting; // +0x10
 
     int GetDuration() const;
 };
@@ -92,21 +92,21 @@ static inline uint32_t GetHUDActiveEffectWidgetMode()
 
 struct PlayerActiveEffectData
 {
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spActiveEffect;
-    int32_t iIcon;
-    int32_t iColorGroup;
+    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;
+    int32_t eEffectID;
+    int32_t eColor;
 
     float GetEffectDuration() const
     {
         float duration = 0.0f;
-        ActiveEffect* active = spActiveEffect.pPtr;
+        ActiveEffect* active = spEffect.pPtr;
         if (active)
         {
             EffectItem* item = active->effect;
             if (item)
             {
-                EffectSetting* setting = item->effectSetting;
-                float taper = (setting->flags & 0x600) == 0 ? setting->taperDuration : 0.0f;
+                EffectSetting* setting = item->pEffectSetting;
+                float taper = (setting->data_iFlags & 0x600) == 0 ? setting->data_fTaperDuration : 0.0f;
                 duration = float(item->GetDuration()) + taper;
             }
         }
@@ -115,18 +115,18 @@ struct PlayerActiveEffectData
 
     bool CanDisplayOnPipboy() const
     {
-        return nsPipboyStatsData::ShouldDisplayEffect(spActiveEffect, GetEffectDuration());
+        return nsPipboyStatsData::ShouldDisplayEffect(spEffect, GetEffectDuration());
     }
 
     bool IsDetrimentalEffect() const
     {
-        ActiveEffect* active = spActiveEffect.pPtr;
-        return active && active->effect && active->effect->effectSetting && active->effect->effectSetting->IsDetrimental();
+        ActiveEffect* active = spEffect.pPtr;
+        return active && active->effect && active->effect->pEffectSetting && active->effect->pEffectSetting->IsDetrimental();
     }
 
     bool ShouldDisplayOnHUD() const
     {
-        if (iIcon == 49)
+        if (eEffectID == 49)
             return false;
         switch (GetHUDActiveEffectWidgetMode())
         {
@@ -142,14 +142,14 @@ struct PlayerActiveEffectData
 
 static inline void SetIconBit(uint64_t* apGroups, const PlayerActiveEffectData& arData)
 {
-    int32_t bit = arData.iIcon;
+    int32_t bit = arData.eEffectID;
     if (bit > 63)
         bit = 63;
     else if (bit < 0)
         bit = 0;
 
     uint64_t mask = uint64_t(1) << bit;
-    int32_t group = arData.iColorGroup;
+    int32_t group = arData.eColor;
     if (group > 3)
         group = 3;
     else if (group < 0)
@@ -160,7 +160,7 @@ static inline void SetIconBit(uint64_t* apGroups, const PlayerActiveEffectData& 
 
 struct lambda_f09adf5ee9c8e1133c65616dc07da57a
 {
-    uint64_t* pGroups;
+    uint64_t* nextIcons;
     // src: PC_PDB_2019 0x140a0aaa0
     BSContainer::ForEachResult operator()(const PlayerActiveEffectData& arData, bool& abRemove) const;
 };
@@ -168,11 +168,11 @@ struct lambda_f09adf5ee9c8e1133c65616dc07da57a
 // src: PC_PDB_2019 0x140a0aaa0
 BSContainer::ForEachResult lambda_f09adf5ee9c8e1133c65616dc07da57a::operator()(const PlayerActiveEffectData& arData, bool& abRemove) const
 {
-    int32_t icon = arData.iIcon;
+    int32_t icon = arData.eEffectID;
     abRemove = !arData.CanDisplayOnPipboy() || icon >= 59;
     if (!abRemove && arData.ShouldDisplayOnHUD())
     {
-        SetIconBit(pGroups, arData);
+        SetIconBit(nextIcons, arData);
     }
     return BSContainer::kContinue;
 }

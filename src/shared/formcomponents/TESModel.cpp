@@ -57,7 +57,7 @@ struct BSFixedString
 {
     ~BSFixedString();
 
-    const char* text; // +0x00
+    const char* pData; // +0x00
 };
 
 // A vtable, insofar as this function knows about one: it only ever stores the address of one.
@@ -76,7 +76,7 @@ extern const Vftable BaseFormComponent_vftable;
 struct TESModel
 {
     const Vftable* vftable; // +0x00
-    BSFixedString modelPath; // +0x08
+    BSFixedString cModel; // +0x08
 };
 
 extern void TESModel_ClearDataComponent(TESModel* model);
@@ -85,7 +85,7 @@ void TESModel_dtor(TESModel* model)
 {
     model->vftable = &TESModel_vftable;
     TESModel_ClearDataComponent(model);
-    model->modelPath.~BSFixedString();
+    model->cModel.~BSFixedString();
     model->vftable = &BaseFormComponent_vftable;
 }
 }   // namespace ns_TESModel_dtor
@@ -259,7 +259,7 @@ namespace ns_TESModel_SetModel {
 struct TESModel
 {
     void* vtable;
-    FixedString modelPath;
+    FixedString cModel;
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -286,7 +286,7 @@ void TESModel_SetModel(TESModel* model, const char* apModel)
 {
     AllocationContextScope scope;
     scope.Enter(0x62);
-    BSFixedString_operator_shl(&model->modelPath, apModel);
+    BSFixedString_operator_shl(&model->cModel, apModel);
     scope.Leave();
 }
 }   // namespace ns_TESModel_SetModel
@@ -629,22 +629,22 @@ struct QueuedFile {
     uint8_t kind;
 };
 
-struct RecordData {
+struct TESObjectLIGH {
     unsigned char data[0x198];
-    void* path;
+    void* kGoboTexture_TextureName;
 };
 
-struct ModelSource {
+struct BGSAddonNode {
     unsigned char base[0x68];
     unsigned char model[0x50];
-    RecordData* detail;
-    unsigned char state[2];
-    uint8_t flags;
+    TESObjectLIGH* pLight;
+    unsigned char Data_usMasterParticleCap[2];
+    uint8_t Data_cFlags;
 };
 
-struct ModelQueueOptions {
-    uint32_t attributes;
-    uint32_t index;
+struct BSModelDB_DBTraits_ArgsType {
+    uint32_t eLODFadeMult;
+    uint32_t uiLoadLevel;
     uint8_t stream : 1;
     uint8_t preload : 1;
     uint8_t queue : 1;
@@ -656,10 +656,10 @@ struct ModelQueueOptions {
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 ResourceBatch** BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(TextureQueue*) throw();
-ModelSource* TESDataHandler_GetAddonNode(void*, uint32_t) throw();
+BGSAddonNode* TESDataHandler_GetAddonNode(void*, uint32_t) throw();
 void TESModel_QueueTextures(void*, TextureQueue*, uint32_t) throw();
 ResourceBatch** BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(ModelQueue*) throw();
-void TESModelDB_TESQueuedHandles_AddRequest(ResourceBatch*, void*, ModelQueueOptions*) throw();
+void TESModelDB_TESQueuedHandles_AddRequest(ResourceBatch*, void*, BSModelDB_DBTraits_ArgsType*) throw();
 uint32_t BSFixedString_QLength(void**) throw();
 void* BSFixedString_QString(void**) throw();
 void BSTextureDB_QueuedHandles_AddRequest_char(ResourceBatch*, void*, bool, bool, uint32_t, bool, bool, bool) throw();
@@ -669,9 +669,9 @@ void TESModel_QueueAddons(const TESModel& list, QueuedFile* apParent, uint32_t a
         return;
 
     const uint32_t kind = apParent->kind;
-    ModelQueueOptions args;
-    args.attributes = 1;
-    args.index = auiLoadLevel;
+    BSModelDB_DBTraits_ArgsType args;
+    args.eLODFadeMult = 1;
+    args.uiLoadLevel = auiLoadLevel;
     args.stream = 1;
     args.preload = 0;
     args.queue = 1;
@@ -683,14 +683,14 @@ void TESModel_QueueAddons(const TESModel& list, QueuedFile* apParent, uint32_t a
 
     (*BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&queuedtex))->defer = false;
     for (uint32_t i = 0; i < list.uiNumAddons; ++i) {
-        ModelSource* model = TESDataHandler_GetAddonNode(BSTSingletonSDMBase_pinstanceS_TESDataHandler, list.pAddonsA[i]);
-        if (model && !(model->flags & 2)) {
+        BGSAddonNode* model = TESDataHandler_GetAddonNode(BSTSingletonSDMBase_pinstanceS_TESDataHandler, list.pAddonsA[i]);
+        if (model && !(model->Data_cFlags & 2)) {
             TESModel_QueueTextures(model->model, &queuedtex, auiLoadLevel);
             ResourceBatch* modelBatch = *BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils(&queuedmodel);
             TESModelDB_TESQueuedHandles_AddRequest(modelBatch, model->model, &args);
-            RecordData* detail = model->detail;
-            if (detail && BSFixedString_QLength(&detail->path)) {
-                void* path = BSFixedString_QString(&detail->path);
+            TESObjectLIGH* detail = model->pLight;
+            if (detail && BSFixedString_QLength(&detail->kGoboTexture_TextureName)) {
+                void* path = BSFixedString_QString(&detail->kGoboTexture_TextureName);
                 BSTextureDB_QueuedHandles_AddRequest_char(*BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&queuedtex), path, true, false, 0, false, false, true);
             }
         }
@@ -710,16 +710,16 @@ struct IOTask
 {
     virtual ~IOTask();  // vtable slot 0
     char pad08[0x28];
-    volatile long m_refCount;  // +0x30
+    volatile long iRefCount;  // +0x30
 };
 
 // The context the elements are built from.  src: reasoned name
-struct BuildContext
+struct BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles
 {
     char pad0[8];
-    IOTask* m_pCached;  // +0x08
-    void* m_pField10;         // +0x10
-    int m_iField18;           // +0x18
+    IOTask* spCollection;  // +0x08
+    void* pParent;         // +0x10
+    int ePriority;           // +0x18
 };
 
 // The owner of the element data.  src: reasoned name
@@ -729,7 +729,7 @@ struct TESModel
     void* pMaterialsA;             // +0x18
     char pad20[0x0B];
     unsigned char NumMaterials;   // +0x2B
-    void QueueMaterials(BuildContext* ctx);
+    void QueueMaterials(BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles* ctx);
 };
 
 void* BSMaterialDB_QueuedHandles_ctor(void* aObject, int aValue, void* aSource);
@@ -743,34 +743,34 @@ void BSMaterialDB_QueuedHandles_AddRequest(void* aObject, void* aElement, bool a
 
 // Builds one cached object for each entry and feeds it the element.
 // src: reasoned name
-void TESModel::QueueMaterials(BuildContext* arQueuedTask)
+void TESModel::QueueMaterials(BSAutoQueuedResourceCollection_BSMaterialDB_QueuedHandles* arQueuedTask)
 {
     for (unsigned int i = 0; i < NumMaterials; ++i)
     {
-        if (!arQueuedTask->m_pCached)
+        if (!arQueuedTask->spCollection)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
             IOTask* created = (IOTask*)MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
             if (created)
-                created = (IOTask*)BSMaterialDB_QueuedHandles_ctor(created, arQueuedTask->m_iField18, arQueuedTask->m_pField10);
+                created = (IOTask*)BSMaterialDB_QueuedHandles_ctor(created, arQueuedTask->ePriority, arQueuedTask->pParent);
 
-            IOTask* old = arQueuedTask->m_pCached;
+            IOTask* old = arQueuedTask->spCollection;
             if (created != old)
             {
                 if (created)
-                    _InterlockedIncrement(&created->m_refCount);
-                arQueuedTask->m_pCached = created;
+                    _InterlockedIncrement(&created->iRefCount);
+                arQueuedTask->spCollection = created;
                 if (old)
                 {
-                    long count = _InterlockedDecrement(&old->m_refCount);
+                    long count = _InterlockedDecrement(&old->iRefCount);
                     if (count == 0)
                         delete old;
                 }
             }
         }
-        BSMaterialDB_QueuedHandles_AddRequest(arQueuedTask->m_pCached, &((Element12*)pMaterialsA)[i], 1);
+        BSMaterialDB_QueuedHandles_AddRequest(arQueuedTask->spCollection, &((Element12*)pMaterialsA)[i], 1);
     }
 }
 }   // namespace ns_TESModel_QueueMaterials
@@ -913,8 +913,8 @@ namespace ns_AllocateSufficient_unsigned_int_BSScrapArrayAllocator {
 #define F4_SCRAP_ARRAY_GROWTH_TYPES
 struct ScrapHeap;
 
-struct ScrapArray : BSScrapArrayAllocator {
-    uint32_t size;
+struct BSTArray_unsigned_int_BSScrapArrayAllocator : BSScrapArrayAllocator {
+    uint32_t iSize;
 };
 
 struct ScrapAllocatorView {
@@ -928,13 +928,13 @@ bool BSTArrayBase_SetAllocSize(uint32_t* size, ScrapAllocatorView* allocator,
 
 #endif
 
-void AllocateSufficient_unsigned_int_BSScrapArrayAllocator(ScrapArray* arArray, uint32_t auiNumToAdd)
+void AllocateSufficient_unsigned_int_BSScrapArrayAllocator(BSTArray_unsigned_int_BSScrapArrayAllocator* arArray, uint32_t auiNumToAdd)
 {
     const uint32_t elementSize = 4;
-    const uint32_t requested = arArray->size + auiNumToAdd;
+    const uint32_t requested = arArray->iSize + auiNumToAdd;
     if (requested > arArray->capacity) {
         ScrapAllocatorView allocator = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, arArray };
-        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, arArray->capacity, requested, elementSize);
+        BSTArrayBase_SetAllocSize(&arArray->iSize, &allocator, arArray->capacity, requested, elementSize);
     }
 }
 }   // namespace ns_AllocateSufficient_unsigned_int_BSScrapArrayAllocator
@@ -946,23 +946,23 @@ struct WordArrayStorage {
     uint32_t* data;
     uint32_t capacity;
 };
-struct WordArray : WordArrayStorage {
-    uint32_t size;
+struct BSTArray_unsigned_int : WordArrayStorage {
+    uint32_t iSize;
 };
 struct HeapAllocatorView {
     const void* dispatch;
-    WordArray* array;
+    BSTArray_unsigned_int* array;
 };
 extern "C" const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern "C" bool BSTArrayBase_SetAllocSize(uint32_t* size, HeapAllocatorView* allocator,
                               uint32_t capacity, uint32_t requested, uint32_t elementSize);
 
-extern "C" void AllocateSufficient_unsigned_int_BSTArrayHeapAllocator(WordArray* arArray, uint32_t auiNumToAdd)
+extern "C" void AllocateSufficient_unsigned_int_BSTArrayHeapAllocator(BSTArray_unsigned_int* arArray, uint32_t auiNumToAdd)
 {
-    const uint32_t requested = arArray->size + auiNumToAdd;
+    const uint32_t requested = arArray->iSize + auiNumToAdd;
     if (requested > arArray->capacity) {
         HeapAllocatorView allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, arArray };
-        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, arArray->capacity, requested, sizeof(uint32_t));
+        BSTArrayBase_SetAllocSize(&arArray->iSize, &allocator, arArray->capacity, requested, sizeof(uint32_t));
     }
 }
 }   // namespace ns_AllocateSufficient_unsigned_int_BSTArrayHeapAllocator
@@ -974,8 +974,8 @@ namespace ns_AllocateSufficient_BSResource_ID_BSScrapArrayAllocator {
 #define F4_SCRAP_ARRAY_GROWTH_TYPES
 struct ScrapHeap;
 
-struct ScrapArray : BSScrapArrayAllocator {
-    uint32_t size;
+struct BSTArray_BSResource_ID_BSScrapArrayAllocator : BSScrapArrayAllocator {
+    uint32_t iSize;
 };
 
 struct ScrapAllocatorView {
@@ -989,13 +989,13 @@ bool BSTArrayBase_SetAllocSize(uint32_t* size, ScrapAllocatorView* allocator,
 
 #endif
 
-void AllocateSufficient_BSResource_ID_BSScrapArrayAllocator(ScrapArray* arArray, uint32_t auiNumToAdd)
+void AllocateSufficient_BSResource_ID_BSScrapArrayAllocator(BSTArray_BSResource_ID_BSScrapArrayAllocator* arArray, uint32_t auiNumToAdd)
 {
     const uint32_t elementSize = 12;
-    const uint32_t requested = arArray->size + auiNumToAdd;
+    const uint32_t requested = arArray->iSize + auiNumToAdd;
     if (requested > arArray->capacity) {
         ScrapAllocatorView allocator = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, arArray };
-        BSTArrayBase_SetAllocSize(&arArray->size, &allocator, arArray->capacity, requested, elementSize);
+        BSTArrayBase_SetAllocSize(&arArray->iSize, &allocator, arArray->capacity, requested, elementSize);
     }
 }
 }   // namespace ns_AllocateSufficient_BSResource_ID_BSScrapArrayAllocator
@@ -1008,7 +1008,7 @@ struct BSTArrayBase {
         const void* dispatch;
     };
 
-    uint32_t size;
+    uint32_t iSize;
     bool BSTArrayBase_SetAllocSize(IAllocatorFunctor& allocator, uint32_t capacity,
                        uint32_t requested, uint32_t elementSize);
 };
@@ -1028,7 +1028,7 @@ extern "C" const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vfta
 
 extern "C" void AllocateSufficient_BSResource_ID_BSTArrayHeapAllocator(HeapArrayStorage& arArray, uint32_t auiNumToAdd)
 {
-    const uint32_t requested = arArray.elements.size + auiNumToAdd;
+    const uint32_t requested = arArray.elements.iSize + auiNumToAdd;
     if (requested > arArray.allocator.capacity) {
         HeapArrayAllocatorFunctor allocator = { { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable }, &arArray.allocator };
         arArray.elements.BSTArrayBase_SetAllocSize(allocator.dispatch, arArray.allocator.capacity, requested, 12);
@@ -1039,24 +1039,24 @@ extern "C" void AllocateSufficient_BSResource_ID_BSTArrayHeapAllocator(HeapArray
 // @f4 0x140161830  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSResource_ID_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_BSResource_ID {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_BSResource_ID_ctor();
+    BSScrapArray_BSResource_ID* BSScrapArray_BSResource_ID_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_BSResource_ID_ctor()
+BSScrapArray_BSResource_ID* BSScrapArray_BSResource_ID::BSScrapArray_BSResource_ID_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -1065,24 +1065,24 @@ Cls* Cls::BSScrapArray_BSResource_ID_ctor()
 // @f4 0x140161860  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray_BSResource_ID_BSScrapArrayAllocator {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor();
+    BSTArray_BSResource_ID_BSScrapArrayAllocator* BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor()
+BSTArray_BSResource_ID_BSScrapArrayAllocator* BSTArray_BSResource_ID_BSScrapArrayAllocator::BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -1114,23 +1114,23 @@ void BSResource_IDArrayScrap::BSScrapArray_BSResource_ID_dtor()
 
 // @f4 0x1401618f0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_BSResource_ID_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_BSResource_ID_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor()
+void BSTArray_BSResource_ID_BSScrapArrayAllocator::BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1174,14 +1174,14 @@ namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Add {
 struct ID {
     ID(const ID& other)
     {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
+        uiFile = other.uiFile;
+        uiExt = other.uiExt;
+        uiDir = other.uiDir;
     }
 
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 };
 class ScrapHeap;
 
@@ -1209,14 +1209,14 @@ namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add_TESModel {
 struct ID {
     ID(const ID& other)
     {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
+        uiFile = other.uiFile;
+        uiExt = other.uiExt;
+        uiDir = other.uiDir;
     }
 
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 };
 
 // BSTArray<BSResource::ID, BSTArrayHeapAllocator>

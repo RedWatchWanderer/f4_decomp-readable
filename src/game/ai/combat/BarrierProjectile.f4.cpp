@@ -244,7 +244,7 @@ public:
     virtual void unresolved_vfunc_122();
     virtual void unresolved_vfunc_123();
     virtual void unresolved_vfunc_124();
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -330,7 +330,7 @@ class BarrierProjectile : public Projectile {
 public:
     struct CollisionData {
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
-        unsigned int uiPad;
+        unsigned int iCount;
     };
     void OnLeaveBarrier(unsigned int aiArrayIndex);
 

@@ -142,16 +142,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int BGSConstructibleObject_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -173,15 +173,15 @@ struct Checker {
 
 // A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
 struct CheckAll {
-    bool* result;
-    Checker* checker;
+    bool* bres;
+    Checker* __this;
 };
 
 // Folds the checker's answer for the item into the result; always continues.
 int BGSConstructibleObject_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Item* apSetting)
 {
     if (apSetting)
-        *state->result &= state->checker->Check(apSetting);
+        *state->bres &= state->__this->Check(apSetting);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSConstructibleObject_lambda_8070c6ed_operator_call
@@ -203,7 +203,7 @@ public:
     virtual void Slot0();
 
     char unknown8[0x12];
-    uint8_t formType;
+    uint8_t cFormType;
     char unknown1B[5];
 };
 
@@ -274,7 +274,7 @@ public:
 // src: RTTI
 BGSConstructibleObject::BGSConstructibleObject() throw()
 {
-    formType = 0x8f;
+    cFormType = 0x8f;
 }
 }   // namespace ns_BGSConstructibleObject_ctor
 
@@ -383,17 +383,17 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0x50];
-    void* requiredItems;
+    void* pRequiredItemA;
     unsigned char unknown058[0x8];
-    TESForm* createdItem;
-    BGSKeyword* benchKeyword;
+    TESForm* pCreatedItem;
+    BGSKeyword* pBenchKeyword;
 };
 
 void BGSConstructibleObject::InitializeData()
 {
-    createdItem = 0;
-    benchKeyword = 0;
-    requiredItems = 0;
+    pCreatedItem = 0;
+    pBenchKeyword = 0;
+    pRequiredItemA = 0;
 }
 }   // namespace ns_BGSConstructibleObject_InitializeData
 
@@ -409,8 +409,8 @@ struct BGSConstructibleObject {
     uint8_t unk00[0x50];
     uint8_t member50[8];
     uint8_t member58[0x20];
-    void* buffer;
-    uint32_t bufferCapacity;
+    void* FilterKeywordA_pArray;
+    uint32_t FilterKeywordA_uiSize;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -458,13 +458,13 @@ void BGSConstructibleObject_ClearData(BGSConstructibleObject* object)
             } while (entry != sentinel);
         }
     }
-    void* buffer = object->buffer;
+    void* buffer = object->FilterKeywordA_pArray;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
-    object->buffer = 0;
-    object->bufferCapacity = 0;
+    object->FilterKeywordA_pArray = 0;
+    object->FilterKeywordA_uiSize = 0;
 }
 }   // namespace ns_BGSConstructibleObject_ClearData
 
@@ -508,9 +508,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -611,9 +611,9 @@ public:
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
     uint8_t pad08[0x14 - 0x08];
-    uint32_t m_formID;      // 14
+    uint32_t iFormID;      // 14
     uint8_t pad18[0x1a - 0x18];
-    uint8_t m_formType;     // 1a
+    uint8_t cFormType;     // 1a
     uint8_t pad1b[0x20 - 0x1b];
 };
 
@@ -680,7 +680,7 @@ struct TESCondition
 {
     void Load(TESFile* file);                           // loads CTDA
 
-    TESConditionItem* m_head;
+    TESConditionItem* pHead;
 };
 
 // The category keywords (FNAM).  src: reasoned name
@@ -697,12 +697,12 @@ public:
     bool Load(TESFile* file);
     void BGSConstructibleObject_SetMenuArt(BGSArtObject* menuArtObject);             // sets the menu art object
 
-    ConstructibleComponents m_components;       // 50
-    TESCondition m_conditions;                  // 58
-    TESForm* m_createdItem;                     // 60
-    BGSKeyword* m_benchKeyword;                 // 68
+    ConstructibleComponents pRequiredItemA;       // 50
+    TESCondition Conditions;                  // 58
+    TESForm* pCreatedItem;                     // 60
+    BGSKeyword* pBenchKeyword;                 // 68
     uint32_t m_data;                            // 70
-    ConstructibleFilterKeywords m_filterKeywords;   // 78
+    ConstructibleFilterKeywords FilterKeywordA_pArray;   // 78
 };
 
 // src: RTTI (BGSConstructibleObject vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -719,9 +719,9 @@ bool BGSConstructibleObject::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -754,21 +754,21 @@ bool BGSConstructibleObject::Load(TESFile* apFile)
             static_cast<TESDescription*>(this)->LoadDescriptionData(apFile);
             break;
         case CHUNK_FVPA:
-            m_components.BGSTypedFormValuePair_Load(apFile);
+            pRequiredItemA.BGSTypedFormValuePair_Load(apFile);
             break;
         case CHUNK_CTDA:
-            m_conditions.Load(apFile);
+            Conditions.Load(apFile);
             break;
         case CHUNK_CNAM: {
             uint32_t formID = 0;
             apFile->GetChunkData(&formID, 4);
-            m_createdItem = (TESForm*)(uintptr_t)formID;
+            pCreatedItem = (TESForm*)(uintptr_t)formID;
             break;
         }
         case CHUNK_BNAM: {
             uint32_t formID = 0;
             apFile->GetChunkData(&formID, 4);
-            m_benchKeyword = (BGSKeyword*)(uintptr_t)formID;
+            pBenchKeyword = (BGSKeyword*)(uintptr_t)formID;
             break;
         }
         case CHUNK_ANAM: {
@@ -780,7 +780,7 @@ bool BGSConstructibleObject::Load(TESFile* apFile)
             break;
         }
         case CHUNK_FNAM:
-            m_filterKeywords.BGSTypedKeywordValueArray_9_LoadData(apFile, this);
+            FilterKeywordA_pArray.BGSTypedKeywordValueArray_9_LoadData(apFile, this);
             break;
         case CHUNK_INTV:
             apFile->GetChunkData(&m_data, 4);
@@ -814,12 +814,12 @@ class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned formFlags, formID;
-  unsigned short changeFlags;
-  unsigned char formType;
-  bool IsInitialized() const { return ((formFlags >> 3) & 1) != 0; }
-  bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags, iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
+  bool IsInitialized() const { return ((iFormFlags >> 3) & 1) != 0; }
+  bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
 };
 class BGSArtObject : public TESForm {};
 class BGSListForm : public TESForm {
@@ -875,7 +875,7 @@ void BGSConstructibleObject::InitItemImpl() {
       BGSConstructibleObject_SetMenuArt(this, pMenuArt);
     }
     if (pCreatedItem && !IsDeleted()) {
-      if (pCreatedItem->formType == 0x5e) {
+      if (pCreatedItem->cFormType == 0x5e) {
         BGSListForm *pList = static_cast<BGSListForm *>(pCreatedItem);
         for (TESForm **it = pList->begin(), **last = pList->end(); it != last; ++it)
           if (*it)
@@ -1278,37 +1278,37 @@ namespace ns_BGSConstructibleObject_CalcRequiredItemListForTier {
 struct Form;
 struct CollectedForms;
 
-struct LeveledEntry
+struct BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal
 {
-    Form* form;
-    uint32_t entryInfo;
+    Form* First;
+    uint32_t Second;
 };
 
-struct LeveledEntries
+struct BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal
 {
-    LeveledEntry* entries;
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* pBuffer;
     size_t capacity;
-    uint32_t count;
+    uint32_t iSize;
 
-    LeveledEntry* Iterator(uint32_t index) const
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* Iterator(uint32_t index) const
     {
-        LeveledEntry* iterator = 0;
-        if (count)
-            iterator = entries + index;
+        BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* iterator = 0;
+        if (iSize)
+            iterator = pBuffer + index;
         return iterator;
     }
 };
 
 struct CollectionContext
 {
-    CollectedForms* result;
-    uint32_t request;
+    CollectedForms* arpRequiredItemA;
+    uint32_t auiTier;
 };
 
 struct BGSConstructibleObject
 {
     uint8_t formState[0x50];
-    LeveledEntries* pRequiredItemA;
+    BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* pRequiredItemA;
 
     void BGSConstructibleObject_CalcRequiredItemListForTier(CollectedForms* result, uint32_t request);
 };
@@ -1319,15 +1319,15 @@ uint32_t BGSConstructibleObject_lambda_8bb27b98_operator_call(CollectionContext*
 void BGSConstructibleObject::BGSConstructibleObject_CalcRequiredItemListForTier(CollectedForms* arpRequiredItemA, uint32_t auiTier)
 {
     BGSTypedFormValuePair_Clear(arpRequiredItemA);
-    LeveledEntries* list = pRequiredItemA;
+    BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* list = pRequiredItemA;
     CollectionContext context = { arpRequiredItemA, auiTier };
     if (list)
     {
-        LeveledEntry* current = list->Iterator(0);
-        LeveledEntry* end = list->Iterator(list->count);
+        BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* current = list->Iterator(0);
+        BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* end = list->Iterator(list->iSize);
         for (; current != end; ++current)
         {
-            if (!BGSConstructibleObject_lambda_8bb27b98_operator_call(&context, current->form, current->entryInfo))
+            if (!BGSConstructibleObject_lambda_8bb27b98_operator_call(&context, current->First, current->Second))
                 break;
         }
     }
@@ -1362,11 +1362,11 @@ struct Node {
 };
 
 struct CallArgs {
-    bool* flagArg;
-    bool* result;
-    void* value;
-    Node** node;
-    void** context;
+    bool* aRepairing;
+    bool* bhasall;
+    void* arList;
+    Node** apOutItemA;
+    void** apRequiredItemA;
 };
 
 void BSScrapArrayAllocator_Deallocate(Node* node);
@@ -1382,11 +1382,11 @@ bool BGSConstructibleObject_ListHasRequiredItems(void* apRequiredItemA, void* ar
     }
     if (apRequiredItemA != 0) {
         CallArgs args;
-        args.flagArg = &aRepairing;
-        args.result = &bhasall;
-        args.value = arList;
-        args.node = &apOutItemA;
-        args.context = &apRequiredItemA;
+        args.aRepairing = &aRepairing;
+        args.bhasall = &bhasall;
+        args.arList = arList;
+        args.apOutItemA = &apOutItemA;
+        args.apRequiredItemA = &apRequiredItemA;
         BGSTypedFormValuePair_ForEachPair_lambda_b5ffa131(&args, apRequiredItemA);
     }
     return bhasall;
@@ -1570,7 +1570,7 @@ class BGSConstructibleObject :
 public:
     struct ConstructibleObjectData {
         uint16_t usNumConstructed;
-        uint16_t usWorkbenchKeywordIndex;
+        uint16_t WorkshopPriority;
     };
 
     static BGSConstructibleObject* FindRecipe(const TESForm* apForm);
@@ -1700,7 +1700,7 @@ void BGSTypedFormValuePair_SetFormValue(ValueArray*&, const TESForm*, uint32_t);
 
 struct Lambda
 {
-    ValueArray** pArray;
+    ValueArray** arpRequiredItemA;
     uint16_t level;
 
     BSContainer::ForEachResult BGSConstructibleObject_lambda_8bb27b98_operator_call(TESForm* apForm, unsigned int auiValue) const;
@@ -1748,9 +1748,9 @@ BSContainer::ForEachResult Lambda::BGSConstructibleObject_lambda_8bb27b98_operat
 
             CALCED_OBJECT_operator_assign(&item, current);
             BGSTypedFormValuePair_SetFormValue(
-                *pArray,
+                *arpRequiredItemA,
                 item.pObject,
-                BGSTypedFormValuePair_GetFormValue(*pArray, item.pObject) + (uint32_t)item.iCount);
+                BGSTypedFormValuePair_GetFormValue(*arpRequiredItemA, item.pObject) + (uint32_t)item.iCount);
 
             if (item.InstanceFilter.KeywordChanceA.allocator.data != 0)
             {
@@ -1789,7 +1789,7 @@ BSContainer::ForEachResult Lambda::BGSConstructibleObject_lambda_8bb27b98_operat
     }
     else
     {
-        BGSTypedFormValuePair_SetFormValue(*pArray, apForm, (BGSTypedFormValuePair_GetFormValue(*pArray, apForm)) + auiValue);
+        BGSTypedFormValuePair_SetFormValue(*arpRequiredItemA, apForm, (BGSTypedFormValuePair_GetFormValue(*arpRequiredItemA, apForm)) + auiValue);
     }
 
     return BSContainer::Continue;
@@ -1802,18 +1802,18 @@ unsigned GetWorkshopComponentCount(bool flag, unsigned id);
 bool ListHasItem(void* owner, void* item, unsigned count, void* extra, uint64_t zero, void* other);
 
 struct ComponentCheckClosure {
-    bool* flag;
-    bool* result;
-    void* owner;
-    void** extra;
-    void** other;
+    bool* aRepairing;
+    bool* bhasall;
+    void* arList;
+    void** apOutItemA;
+    void** apRequiredItemA;
 
     uint32_t BGSConstructibleObject_lambda_b5ffa131_operator_call(void* item, unsigned id);
 };
 
 uint32_t ComponentCheckClosure::BGSConstructibleObject_lambda_b5ffa131_operator_call(void* apForm, unsigned auiCount) {
-    unsigned neededCount = GetWorkshopComponentCount(*flag, auiCount);
-    *result = ListHasItem(owner, apForm, neededCount, *extra, 0, *other) && *result;
+    unsigned neededCount = GetWorkshopComponentCount(*aRepairing, auiCount);
+    *bhasall = ListHasItem(arList, apForm, neededCount, *apOutItemA, 0, *apRequiredItemA) && *bhasall;
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSConstructibleObject_lambda_b5ffa131_operator_call
@@ -2094,8 +2094,8 @@ struct ItemVisitor;
 struct Item;
 struct ItemEntry
 {
-    Item* item;
-    void* metadata;
+    Item* pObject;
+    void* spStackData;
 };
 
 enum VisitResult
@@ -2152,7 +2152,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_ComponentFinder(void* argument);
 };
@@ -2162,7 +2162,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_ComponentFinder(voi
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_ComponentFinder on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_ComponentFinder(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_ComponentFinder(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_ComponentFinder
@@ -2235,27 +2235,27 @@ void BGSListForm::ForEachInList()
 // @f4 0x1402e9330  shared/formcomponents/TESForm.h:1571
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_8bb27b98 {
 extern "C" int BGSConstructibleObject_lambda_8bb27b98_operator_call(void* self, void* a, uint32_t b);
-struct Pair {
-    void* first;
-    uint32_t second;
+struct BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal {
+    void* First;
+    uint32_t Second;
 };
-struct Arr {
-    Pair* data;
-    uint32_t cap;
+struct BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal {
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk;
-    uint32_t size;
+    uint32_t iSize;
 };
-void BGSTypedFormValuePair_ForEachPair_lambda_8bb27b98(void* arFunc, Arr* apPairs) {
+void BGSTypedFormValuePair_ForEachPair_lambda_8bb27b98(void* arFunc, BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal* apPairs) {
     if (!apPairs) return;
-    Pair* end = 0;
-    Pair* begin = 0;
-    uint32_t n = apPairs->size;
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* end = 0;
+    BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* begin = 0;
+    uint32_t n = apPairs->iSize;
     if (n) {
-        begin = apPairs->data;
+        begin = apPairs->pBuffer;
         end = begin + n;
     }
-    for (Pair* it = begin; it != end; ++it) {
-        if (!BGSConstructibleObject_lambda_8bb27b98_operator_call(arFunc, it->first, it->second)) break;
+    for (BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal* it = begin; it != end; ++it) {
+        if (!BGSConstructibleObject_lambda_8bb27b98_operator_call(arFunc, it->First, it->Second)) break;
     }
 }
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_8bb27b98
@@ -2303,38 +2303,38 @@ void ForEachPair<WorkshopInventoryVisitor>(const WorkshopInventoryVisitor& arFun
 
 // @f4 0x1402e9470  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSConstructibleObject {
-struct Node {
-    uint64_t key;
-    uint64_t val;
-    Node* next;
+struct BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr {
+    uint64_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* pNext;
 };
 
-struct Map {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t unk08;
-    Node* end;
+    BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* pTerminator;
 
-    bool BSTScatterTableKernel_GetAt_BGSConstructibleObject(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+    bool BSTScatterTableKernel_GetAt_BGSConstructibleObject(BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
 };
 
-bool Map::BSTScatterTableKernel_GetAt_BGSConstructibleObject(Node* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
-    Node* found = 0;
+bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSConstructibleObject(BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
+    BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* found = 0;
     if (apTable) {
-        Node* nd = &apTable[(capacity - 1) & auiHashValue];
-        if (nd && nd->next) {
+        BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* nd = &apTable[(uiSize - 1) & auiHashValue];
+        if (nd && nd->pNext) {
             do {
-                if (nd->key == *aKey) {
+                if (nd->Key == *aKey) {
                     found = nd;
                     break;
                 }
-                nd = nd->next;
-            } while (nd && nd != end);
+                nd = nd->pNext;
+            } while (nd && nd != pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->val;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -2492,24 +2492,24 @@ void BSTScatterTableBase_SetAtImpl_BGSConstructibleObject_BGSArtObject_BSTScatte
 // @f4 0x1402e9830  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_CALCED_OBJECT_ctor_BGSConstructibleObject {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSScrapArray_CALCED_OBJECT {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSScrapArray_CALCED_OBJECT_ctor_BGSConstructibleObject();
+    BSScrapArray_CALCED_OBJECT* BSScrapArray_CALCED_OBJECT_ctor_BGSConstructibleObject();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSScrapArray_CALCED_OBJECT_ctor_BGSConstructibleObject()
+BSScrapArray_CALCED_OBJECT* BSScrapArray_CALCED_OBJECT::BSScrapArray_CALCED_OBJECT_ctor_BGSConstructibleObject()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -2518,24 +2518,24 @@ Cls* Cls::BSScrapArray_CALCED_OBJECT_ctor_BGSConstructibleObject()
 // @f4 0x1402e9860  bscore/BSTArray.inl:43
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ctor_BGSConstructibleObject {
 // Stand-in (Q5 flagged until include/ has the class).
-class Cls {
+class BSTArray_CALCED_OBJECT_BSScrapArrayAllocator {
 public:
-    void* f00;          // +0x00
-    void* f08;          // +0x08
-    uint32_t f10;       // +0x10
+    void* pScrapHeap;          // +0x00
+    void* pBuffer;          // +0x08
+    uint32_t uiAllocSize;       // +0x10
     char pad[4];        // +0x14 .. +0x17 (Q4 debt)
     void* f18;          // +0x18
 
-    Cls* BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ctor_BGSConstructibleObject();
+    BSTArray_CALCED_OBJECT_BSScrapArrayAllocator* BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ctor_BGSConstructibleObject();
 };
 
 extern void BSTArrayBase_ctor(void*);
 
-Cls* Cls::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ctor_BGSConstructibleObject()
+BSTArray_CALCED_OBJECT_BSScrapArrayAllocator* BSTArray_CALCED_OBJECT_BSScrapArrayAllocator::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_ctor_BGSConstructibleObject()
 {
-    f00 = 0;
-    f08 = 0;
-    f10 = 0;
+    pScrapHeap = 0;
+    pBuffer = 0;
+    uiAllocSize = 0;
     BSTArrayBase_ctor(&f18);
     return this;
 }
@@ -2568,10 +2568,10 @@ ConcreteFormFactory<BGSConstructibleObject, 143>::ConcreteFormFactory(const char
 
 // @f4 0x1402e9a80  shared/tesforms/character/BGSKeyword.h:377
 namespace ns_BGSTypedKeywordValueArray_9_dtor {
-struct Object
+struct BGSTypedKeywordValueArray_9
 {
-    void* link;
-    uint32_t unknown008;
+    void* pArray;
+    uint32_t uiSize;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2580,14 +2580,14 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
 void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
 
-void BGSTypedKeywordValueArray_9_dtor(Object* object)
+void BGSTypedKeywordValueArray_9_dtor(BGSTypedKeywordValueArray_9* object)
 {
-    void* link = object->link;
+    void* link = object->pArray;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, link, NULL);
-    object->link = NULL;
-    object->unknown008 = 0;
+    object->pArray = NULL;
+    object->uiSize = 0;
 }
 }   // namespace ns_BGSTypedKeywordValueArray_9_dtor
 
@@ -2717,12 +2717,12 @@ struct OwnedItemArray : BSScrapArrayAllocator, BSTArrayBase {
 namespace BSContainer { enum ForEachResult : int { kStop, kContinue }; }
 
 class ComponentFinder {
-  BGSComponent *pComponent;
-  OwnedItemArray *pOut;
-  void *pPairs;
-  unsigned int requested;
-  unsigned int remaining;
-  bool bMatch;
+  BGSComponent *pSearchComp;
+  OwnedItemArray *pOutItemsA;
+  void *pRequiredItemsA;
+  unsigned int uiRequiredCount;
+  unsigned int uiStillNeeded;
+  bool EvaluatingScrapItems;
 
 public:
   BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
@@ -2739,27 +2739,27 @@ extern unsigned int BSTArray_Add_BSTTuple_TESBoundObject_uint_BSScrapArrayAlloca
 BSContainer::ForEachResult ComponentFinder::operator()(const BGSInventoryItem &arItem) {
   if (arItem.GetObject() && arItem.GetObject()->cFormType == 0x23 &&
       !ExtraDataList_HasQuestObjectAlias(BGSInventoryItem_GetExtraDataAt(&arItem, 0)) &&
-      bMatch == (pComponent->pScrapItem == arItem.GetObject())) {
+      EvaluatingScrapItems == (pSearchComp->pScrapItem == arItem.GetObject())) {
     unsigned int uiScale = BGSTypedFormValuePair_GetFormValue(
-        static_cast<TESObjectMISC *>(arItem.GetObject())->GetComponentData(), pComponent);
+        static_cast<TESObjectMISC *>(arItem.GetObject())->GetComponentData(), pSearchComp);
     if (uiScale) {
       unsigned int alreadyCounted;
       unsigned int &itemCredit = alreadyCounted;
       unsigned int uiCount = BGSInventoryItem_SumStackCounts(&arItem);
       itemCredit = 0;
-      if (pPairs)
-        itemCredit = BGSTypedFormValuePair_GetFormValue(pPairs, arItem.GetObject());
+      if (pRequiredItemsA)
+        itemCredit = BGSTypedFormValuePair_GetFormValue(pRequiredItemsA, arItem.GetObject());
       uiCount -= alreadyCounted;
       unsigned int uiNeeded = uiCount * uiScale;
-      if (remaining > uiNeeded) {
-        remaining -= uiNeeded;
+      if (uiStillNeeded > uiNeeded) {
+        uiStillNeeded -= uiNeeded;
       } else {
-        uiCount = remaining / uiScale;
-        if (remaining % uiScale)
+        uiCount = uiStillNeeded / uiScale;
+        if (uiStillNeeded % uiScale)
           ++uiCount;
-        remaining = 0;
+        uiStillNeeded = 0;
       }
-      OwnedItemArray *items = pOut;
+      OwnedItemArray *items = pOutItemsA;
       if (items) {
         TESBoundObject *pFind = arItem.GetObject();
         unsigned int uiIndex = 0xffffffff;
@@ -2777,7 +2777,7 @@ BSContainer::ForEachResult ComponentFinder::operator()(const BGSInventoryItem &a
       }
     }
   }
-  return static_cast<BSContainer::ForEachResult>(remaining > 0);
+  return static_cast<BSContainer::ForEachResult>(uiStillNeeded > 0);
 }
 }   // namespace ns_ComponentFinder_operator_call
 
@@ -2786,8 +2786,8 @@ namespace ns_RecipeFinder_operator_call {
 extern "C" int BGSListForm_GetItemIndex(void* a, void* b);
 
 struct Cls {
-    void* unk00;
-    void* unk08;
+    void* pSearch;
+    void* pFound;
 };
 
 extern "C" bool RecipeFinder_operator_call(Cls* self, TESForm* apForm)
@@ -2795,19 +2795,19 @@ extern "C" bool RecipeFinder_operator_call(Cls* self, TESForm* apForm)
     if (apForm != nullptr) {
         if (apForm->cFormType == 0x8f) {
             BGSListForm* plist = reinterpret_cast<BGSListForm*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apForm) + 0x60));
-            void* q = self->unk00;
+            void* q = self->pSearch;
             if (plist == q) {
-                self->unk08 = apForm;
+                self->pFound = apForm;
             } else if (plist != nullptr) {
                 if (plist->cFormType == 0x5e) {
                     if (BGSListForm_GetItemIndex(plist, q) >= 0) {
-                        self->unk08 = apForm;
+                        self->pFound = apForm;
                     }
                 }
             }
         }
     }
-    return self->unk08 == nullptr;
+    return self->pFound == nullptr;
 }
 }   // namespace ns_RecipeFinder_operator_call
 
@@ -3022,10 +3022,10 @@ void* BGSConstructibleObjectBGSArtObjectEntryAllocator::BSTScatterTableHeapAlloc
 
 // @f4 0x1402ea0e0  shared/tesforms/character/BGSKeyword.h:383
 namespace ns_BGSTypedKeywordValueArray_9_Clear {
-struct Object
+struct BGSTypedKeywordValueArray_9
 {
-    void* link;
-    uint32_t unknown008;
+    void* pArray;
+    uint32_t uiSize;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -3034,14 +3034,14 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
 void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
 
-void BGSTypedKeywordValueArray_9_Clear(Object* object)
+void BGSTypedKeywordValueArray_9_Clear(BGSTypedKeywordValueArray_9* object)
 {
-    void* link = object->link;
+    void* link = object->pArray;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, link, NULL);
-    object->link = NULL;
-    object->unknown008 = 0;
+    object->pArray = NULL;
+    object->uiSize = 0;
 }
 }   // namespace ns_BGSTypedKeywordValueArray_9_Clear
 
@@ -3104,19 +3104,19 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSArtObject(void*, void* apBlock)
 
 // @f4 0x1402ea220  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSConstructibleObject_2 {
-struct HashTable {
+struct BSTScatterTableKernel {
     uint32_t unk00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint64_t m_next;
-    TableEntry* sentinel;
+    TableEntry* pTerminator;
 
     TableEntry* BSTScatterTableKernel_GetAt_BGSConstructibleObject_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
 };
 
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructibleObject_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
+TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSConstructibleObject_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
     TableEntry* res = 0;
     if (apTable) {
-        TableEntry* entry = &apTable[aHashValue & (capacity - 1)];
+        TableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
         if (entry && entry->next) {
             uint64_t k = aKey;
             do {
@@ -3125,7 +3125,7 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructibleObject_2(Tabl
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != sentinel);
+            } while (entry && entry != pTerminator);
         }
     }
     return res;
@@ -3136,24 +3136,24 @@ TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSConstructibleObject_2(Tabl
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSArtObject {
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-struct HashMap
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t unk08;
-    uint32_t unk0C;
-    HashEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    HashEntry* pTerminator;
     uint64_t unk18;
-    HashEntry* entries;
+    HashEntry* pTable;
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSConstructibleObject(HashMap* map, const uint64_t* aKey, uint64_t* aValue)
+bool BSTScatterTableBase_GetAtImpl_BGSConstructibleObject(BSTScatterTableBase* map, const uint64_t* aKey, uint64_t* aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     HashEntry* found = nullptr;
-    if (map->entries) {
-        HashEntry* entry = &map->entries[hash & (map->capacity - 1)];
+    if (map->pTable) {
+        HashEntry* entry = &map->pTable[hash & (map->uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == *aKey) {
@@ -3161,7 +3161,7 @@ bool BSTScatterTableBase_GetAtImpl_BGSConstructibleObject(HashMap* map, const ui
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != map->sentinel);
+            } while (entry && entry != map->pTerminator);
         }
     }
     bool result = found != nullptr;
@@ -3189,49 +3189,49 @@ namespace ns_ConcreteFormFactory_BGSConstructibleObject_143_GetFormName {
 struct Object
 {
     uint8_t unk00[0x8];
-    uint64_t value; // 0x08
+    uint64_t pName; // 0x08
 };
 
 // Returns the 64-bit field at offset 0x8.
 uint64_t ConcreteFormFactory_BGSConstructibleObject_143_GetFormName(const Object* object)
 {
-    return object->value;
+    return object->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSConstructibleObject_143_GetFormName
 
 // @f4 0x1402ea340  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSArtObject {
 // BSTScatterTableEntry<BGSConstructibleObject*, BGSArtObject*>: one slot of the hash table.
-struct BGSConstructibleObjectBGSArtObjectEntry {
-    void* key;
-    void* value;
-    BGSConstructibleObjectBGSArtObjectEntry* next;
+struct BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr {
+    void* Key;
+    void* Value;
+    BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* pNext;
 };
 
 // BSTScatterTableKernel for keys BGSConstructibleObject* and values BGSArtObject*: the counts of a hash table.
-struct BGSConstructibleObjectBGSArtObjectEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BGSConstructibleObjectBGSArtObjectEntry* BSTScatterTableKernel_GetNewEntry_BGSArtObject(BGSConstructibleObjectBGSArtObjectEntry* entries);
+    BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* BSTScatterTableKernel_GetNewEntry_BGSArtObject(BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BGSConstructibleObjectBGSArtObjectEntry* BGSConstructibleObjectBGSArtObjectEntryKernel::BSTScatterTableKernel_GetNewEntry_BGSArtObject(BGSConstructibleObjectBGSArtObjectEntry* apTable)
+BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BGSArtObject(BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* apTable)
 {
-    BGSConstructibleObjectBGSArtObjectEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    BSTScatterTableEntry_BGSConstructibleObject_ptr_BGSArtObject_ptr* presult = nullptr;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].pNext) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -3251,13 +3251,13 @@ OBJECT_CATEGORY_TYPE GetBGSConstructibleObjectFactoryObjectCategory(const IFormF
 
 // @f4 0x1402ea3b0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_GetObjectName(ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_GetObjectName
 
@@ -3306,14 +3306,14 @@ void TESForm_AddCompileIndex(uint32_t* a_formID, void* a_fileInfo);
 TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
 uint16_t BGSKeyword_GetIndexForTypedKeyword(BGSKeyword* a_keyword, uint32_t a_type);
 
-struct KeywordIndexRecord
+struct BGSTypedKeywordValue_9
 {
     void BGSTypedKeywordValue_9_Load(uint32_t a_formID, TESFile* a_file);
 
-    uint16_t index;
+    uint16_t KeywordIndex;
 };
 
-void KeywordIndexRecord::BGSTypedKeywordValue_9_Load(uint32_t a_formID, TESFile* apOwner)
+void BGSTypedKeywordValue_9::BGSTypedKeywordValue_9_Load(uint32_t a_formID, TESFile* apOwner)
 {
     BGSKeyword* keyword = reinterpret_cast<BGSKeyword*>(static_cast<uint64_t>(a_formID));
     uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uint64_t>(keyword));
@@ -3322,7 +3322,7 @@ void KeywordIndexRecord::BGSTypedKeywordValue_9_Load(uint32_t a_formID, TESFile*
         keyword = dynamic_cast<BGSKeyword*>(TESForm_GetFormByNumericID(formID));
     }
     if (keyword) {
-        index = BGSKeyword_GetIndexForTypedKeyword(keyword, BGSKeyword::RecipeFilter);
+        KeywordIndex = BGSKeyword_GetIndexForTypedKeyword(keyword, BGSKeyword::RecipeFilter);
     }
 }
 }   // namespace ns_BGSTypedKeywordValue_9_Load
@@ -3351,10 +3351,10 @@ void* RecipeFinder::QFound() {
 // @f4 0x1402ea6b0  shared/tesforms/objects/BGSConstructibleObject.cpp:479
 struct Obj {
     char m_pad_0x0[0x1c];
-    int m_value;
+    int uiStillNeeded;
 };
 
-bool ComponentFinder_QHasRequired(Obj* self) { return self->m_value == 0; }
+bool ComponentFinder_QHasRequired(Obj* self) { return self->uiStillNeeded == 0; }
 
 // @f4 0x1402ea6c0  bscore/BSTScatterTable.h:1615
 // Returns the pointer it is given, unchanged.
@@ -3374,11 +3374,11 @@ void* BSTScatterTableEntry_QKey_BGSConstructibleObject(void* object)
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
     uint8_t unknown0[28];
-    int value;
+    int uiStillNeeded;
 };
 
 // Reads the value through argument 1.
-int ComponentFinder_QStillNeeded(Owner* p) { return p->value; }
+int ComponentFinder_QStillNeeded(Owner* p) { return p->uiStillNeeded; }
 
 // @f4 0x1402ea6f0  bscore/BSTScatterTable.h:163
 // src: reasoned name
@@ -3393,24 +3393,24 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSConstructibleObject()
 // @f4 0x1402ea700  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSConstructibleObject {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_QValue_BGSConstructibleObject(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSConstructibleObject
 
 // @f4 0x1402ea710  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BGSConstructibleObject {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    void* Value;
 };
 
 void* BSTScatterTableEntry_QValue_BGSConstructibleObject(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_BGSConstructibleObject
 
@@ -3528,20 +3528,20 @@ void BSCRC32_GenerateCRC_uint64(uint64_t* out, uint64_t value, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_BGSArtObject(void* self, void* buckets, uint32_t hash, const uint64_t* key, void* out);
 
 // Layout of the map-like object: the bucket array lives at offset 0x20.
-struct MapLike {
+struct BSTScatterTableBase {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pTerminator;
     uint64_t unk18;
-    void* buckets;
+    void* pTable;
 };
 
 // Removes the entry for a key and reports whether it was present.
-bool BSTScatterTableBase_RemoveImpl_BGSArtObject(MapLike* self, const uint64_t* aKey) {
+bool BSTScatterTableBase_RemoveImpl_BGSArtObject(BSTScatterTableBase* self, const uint64_t* aKey) {
     uint32_t removed;
     uint64_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSArtObject(self, self->buckets, (uint32_t)hash, aKey, &removed);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSArtObject(self, self->pTable, (uint32_t)hash, aKey, &removed);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSArtObject
 

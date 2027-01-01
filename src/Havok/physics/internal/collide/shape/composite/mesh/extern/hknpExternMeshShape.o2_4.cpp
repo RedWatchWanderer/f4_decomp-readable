@@ -313,7 +313,7 @@ namespace hknpExternMeshShapeInternals
 	template <typename COLLECTOR>
 	struct AabbOverlaps
 	{
-		const hknpExternMeshShape* m_shape;
+		const hknpExternMeshShape* m_targetShape;
 		hknpCollisionQueryContext* m_queryContext;
 		const hknpAabbQuery* m_query;
 		const hknpShapeQueryInfo* m_queryShapeInfo;
@@ -324,17 +324,17 @@ namespace hknpExternMeshShapeInternals
 
 		__forceinline void processSimdTreeLeaf(hkUint32 leafKey)
 		{
-			hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(leafKey, m_shape->m_numShapeKeyBits);
+			hkUint32 shapeKey = m_targetShapeInfo->m_shapeKeyPath.makeKey(leafKey, m_targetShape->m_numShapeKeyBits);
 			if (m_queryContext->m_shapeTagCodec != 0)
 			{
 				hknpQueryFilterData filterData = *m_targetShapeFilterData;
-				hkUint16 shapeTag = m_shape->m_geometry->getShapeTag(leafKey);
+				hkUint16 shapeTag = m_targetShape->m_geometry->getShapeTag(leafKey);
 				m_shapeTagCodec->decode(
 					shapeTag,
 					hknpCollisionQueryType::AABB_QUERY,
 					m_targetShapeInfo->m_body,
 					m_targetShapeInfo->m_rootShape,
-					reinterpret_cast<const hknpShape*>(m_shape),
+					reinterpret_cast<const hknpShape*>(m_targetShape),
 					shapeKey,
 					0,
 					&filterData);
@@ -352,7 +352,7 @@ namespace hknpExternMeshShapeInternals
 					inputB.m_filterData = filterData;
 					inputB.m_body = m_targetShapeInfo->m_body;
 					inputB.m_rootShape = m_targetShapeInfo->m_rootShape;
-					inputB.m_parentShape = reinterpret_cast<const hknpShape*>(m_shape);
+					inputB.m_parentShape = reinterpret_cast<const hknpShape*>(m_targetShape);
 					inputB.m_shapeKey = shapeKey;
 					inputB.m_shape = 0;
 
@@ -723,7 +723,7 @@ struct hknpCollisionResult
 	BodyInfo m_queryBodyInfo;
 	BodyInfo m_hitBodyInfo;
 	hknpCollisionQueryType::Enum m_queryType;
-	int m_hitStatus;
+	int m_hitResult;
 
 	__forceinline hknpCollisionResult()
 	{
@@ -738,7 +738,7 @@ struct hknpCollisionResult
 		m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
 		m_hitBodyInfo.m_shapeUserData = 0;
 		m_queryType = hknpCollisionQueryType::AABB_QUERY;
-		m_hitStatus = 0;
+		m_hitResult = 0;
 	}
 };
 

@@ -376,10 +376,10 @@ extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
 // src: modding community (Gamebryo NiSphere: center and radius)
 struct NiSphere {
-    NiPoint3 center;  // 00
-    float radius;         // 0C
+    NiPoint3 m_kCenter;  // 00
+    float m_fRadius;         // 0C
 
-    NiSphere() : center(NiPoint3_ZERO), radius(0.0f) {}
+    NiSphere() : m_kCenter(NiPoint3_ZERO), m_fRadius(0.0f) {}
 };
 
 // src: RTTI (.?AVNiSphereBV@@); its sphere at +8 (modding community: Gamebryo NiSphereBV)
@@ -397,7 +397,7 @@ public:
     NiSphereBV() {}
     virtual ~NiSphereBV();
 
-    NiSphere sphere;  // 08
+    NiSphere m_kSphere;  // 08
 };
 
 // src: modding community (NiBoundingVolume::Clone, slot 7, here NiSphereBV's) and RTTI. A new sphere volume on the
@@ -406,8 +406,8 @@ NiSphereBV* Clone(const NiSphereBV* volume)
 {
     NiSphereBV* pkClone = new NiSphereBV;
     if (pkClone) {
-        pkClone->sphere.center = volume->sphere.center;
-        pkClone->sphere.radius = volume->sphere.radius;
+        pkClone->m_kSphere.m_kCenter = volume->m_kSphere.m_kCenter;
+        pkClone->m_kSphere.m_fRadius = volume->m_kSphere.m_fRadius;
     }
     return pkClone;
 }
@@ -555,8 +555,8 @@ extern "C" void MemoryManager_UpdateInitState(void* manager, int* initState);
 extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 struct NiSphere {
-    float center[3];
-    float radius;
+    float m_kCenter[3];
+    float m_fRadius;
 };
 
 class NiSphereBV : public NiBoundingVolume {
@@ -574,14 +574,14 @@ NiBoundingVolume* NiSphereBV::Create() const
         MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false));
     if (sphereBV) {
         *reinterpret_cast<const void* const**>(sphereBV) = NiSphereBV_vftable;
-        sphereBV->m_kSphere.center[0] = NiPoint3_ZERO[0];
-        sphereBV->m_kSphere.center[1] = NiPoint3_ZERO[1];
-        sphereBV->m_kSphere.center[2] = NiPoint3_ZERO[2];
-        sphereBV->m_kSphere.radius = 0.0f;
-        sphereBV->m_kSphere.center[0] = NiPoint3_ZERO[0];
-        sphereBV->m_kSphere.center[1] = NiPoint3_ZERO[1];
-        sphereBV->m_kSphere.center[2] = NiPoint3_ZERO[2];
-        sphereBV->m_kSphere.radius = 1.0f;
+        sphereBV->m_kSphere.m_kCenter[0] = NiPoint3_ZERO[0];
+        sphereBV->m_kSphere.m_kCenter[1] = NiPoint3_ZERO[1];
+        sphereBV->m_kSphere.m_kCenter[2] = NiPoint3_ZERO[2];
+        sphereBV->m_kSphere.m_fRadius = 0.0f;
+        sphereBV->m_kSphere.m_kCenter[0] = NiPoint3_ZERO[0];
+        sphereBV->m_kSphere.m_kCenter[1] = NiPoint3_ZERO[1];
+        sphereBV->m_kSphere.m_kCenter[2] = NiPoint3_ZERO[2];
+        sphereBV->m_kSphere.m_fRadius = 1.0f;
         return sphereBV;
     }
     return 0;

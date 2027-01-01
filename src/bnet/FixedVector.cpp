@@ -1480,12 +1480,12 @@ struct Item {
 
 extern "C" void __fastcall std_vector_int_bnet_impl_StdAllocator_int_Reallocate(void* v, size_t n);
 
-struct Vec {
-    Item* first;
-    Item* last;
-    Item* end;
+struct std_vector_int_bnet__impl_StdAllocator_int {
+    Item* _Myfirst;
+    Item* _Mylast;
+    Item* _Myend;
 
-    size_t Cap() const { return static_cast<size_t>(end - first); }
+    size_t Cap() const { return static_cast<size_t>(_Myend - _Myfirst); }
     void Reserve(size_t n) {
         if (Cap() < n) {
             if (n > 0x3fffffffffffffffull) {
@@ -1495,7 +1495,7 @@ struct Vec {
         }
     }
     void EnsureCap(size_t n) {
-        size_t minCap = (first != last) ? Cap() : 4;
+        size_t minCap = (_Myfirst != _Mylast) ? Cap() : 4;
         if (n > minCap) {
             Reserve(n);
         }
@@ -1505,12 +1505,12 @@ struct Vec {
 
 struct Helper {
     // src: reasoned name
-    static void EnsureVecCap(Vec* v, size_t n);
+    static void EnsureVecCap(std_vector_int_bnet__impl_StdAllocator_int* v, size_t n);
 };
 
 
 // Ensures vector capacity exceeds minimum threshold before reserving n elements.
-void Helper::EnsureVecCap(Vec* v, size_t n) {
+void Helper::EnsureVecCap(std_vector_int_bnet__impl_StdAllocator_int* v, size_t n) {
     v->EnsureCap(n);
 }
 }   // namespace ns_bnet_impl_FixedVector_int_4_1_bnet_impl_StdAllocator_int_reserve
@@ -5212,11 +5212,11 @@ void PairVector::bnet_impl_FixedVector_reserve_JsonSubString_8(size_t requested)
 // @f4 0x1426349e0
 // src: reasoned name from the inline storage and heap range
 struct SmallUIntArray {
-    uint32_t* heapBegin;
-    uint32_t* heapEnd;
-    uint32_t* heapCapacityEnd;
-    size_t size;
-    uint32_t inlineItems[10];
+    uint32_t* _Myfirst;
+    uint32_t* _Mylast;
+    uint32_t* _Myend;
+    size_t m_size;
+    uint32_t m_buffer[10];
 
     void Resize(size_t newSize);
 };
@@ -5227,35 +5227,35 @@ void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_resize(SmallU
 // src: reasoned name from changing the size and initializing new elements
 void SmallUIntArray::Resize(size_t newSize)
 {
-    if (heapBegin == heapEnd) {
-        const size_t oldSize = size;
+    if (_Myfirst == _Mylast) {
+        const size_t oldSize = m_size;
         if (newSize > oldSize) {
             if (newSize > 10) {
                 bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(this, newSize);
             } else {
                 if (oldSize < newSize) {
-                    uint32_t* item = inlineItems + oldSize;
+                    uint32_t* item = m_buffer + oldSize;
                     size_t remaining = newSize - oldSize;
                     do {
                         new (item) uint32_t();
                         ++item;
                     } while (--remaining != 0);
                 }
-                size = newSize;
+                m_size = newSize;
                 return;
             }
         } else {
-            size = newSize;
+            m_size = newSize;
             return;
         }
     } else {
         std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_resize(this, newSize);
-        size = heapEnd - heapBegin;
+        m_size = _Mylast - _Myfirst;
         return;
     }
 
     std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_resize(this, newSize);
-    size = heapEnd - heapBegin;
+    m_size = _Mylast - _Myfirst;
 }
 
 // @f4 0x142635910
@@ -5263,19 +5263,19 @@ namespace ns_bnet_impl_FixedVector_dtor_128_8 {
 // A std::vector-based container (bnet): its destructor empties the vector, clears the count, then destroys the vector.
 void std_vector_Tidy_FixedString_128(void* v); // std::vector::~vector
 
-struct Vector
+struct std_vector
 {
-    void* first;
-    void* last;
-    void* end;
-    bool empty() const { return first == last; }
+    void* _Myfirst;
+    void* _Mylast;
+    void* _Myend;
+    bool empty() const { return _Myfirst == _Mylast; }
     void std_vector_clear_FixedString_128(); // std::vector::clear
-    ~Vector() { std_vector_Tidy_FixedString_128(this); }
+    ~std_vector() { std_vector_Tidy_FixedString_128(this); }
 };
 
 struct Obj
 {
-    Vector items;
+    std_vector items;
     unsigned __int64 count;
     ~Obj();
 };
@@ -10712,17 +10712,17 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const cha
 struct Element {
     char data[0x4];
 };
-struct Vector {
-    Element* first;
-    Element* last;
-    Element* end;
+struct std_vector_int_bnet__impl_StdAllocator_int {
+    Element* _Myfirst;
+    Element* _Mylast;
+    Element* _Myend;
 };
-void std_vector_int_bnet_impl_StdAllocator_int_Reallocate(Vector* vector, size_t count);
+void std_vector_int_bnet_impl_StdAllocator_int_Reallocate(std_vector_int_bnet__impl_StdAllocator_int* vector, size_t count);
 
 // Reserves room for count 0x4-byte elements.
-inline void Reserve(Vector* vector, size_t count)
+inline void Reserve(std_vector_int_bnet__impl_StdAllocator_int* vector, size_t count)
 {
-    if (static_cast<size_t>(vector->end - vector->first) < count) {
+    if (static_cast<size_t>(vector->_Myend - vector->_Myfirst) < count) {
         if (count > 0x3FFFFFFFFFFFFFFF) {
             std::_Xlength_error("vector<T> too long");
         }
@@ -10731,9 +10731,9 @@ inline void Reserve(Vector* vector, size_t count)
 }
 
 // Grows the vector when count exceeds its capacity (32 when empty).
-void bnet_impl_FixedVector_int_32_1_bnet_impl_StdAllocator_int_reserve(Vector* vector, size_t count)
+void bnet_impl_FixedVector_int_32_1_bnet_impl_StdAllocator_int_reserve(std_vector_int_bnet__impl_StdAllocator_int* vector, size_t count)
 {
-    size_t capacity = vector->first != vector->last ? vector->end - vector->first : 32;
+    size_t capacity = vector->_Myfirst != vector->_Mylast ? vector->_Myend - vector->_Myfirst : 32;
     if (count > capacity) {
         Reserve(vector, count);
     }

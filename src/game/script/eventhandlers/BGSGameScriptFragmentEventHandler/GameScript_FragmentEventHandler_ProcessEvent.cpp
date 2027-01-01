@@ -13,7 +13,7 @@ class IEventCallback;
 }
 struct TerminalMenuItemRunEvent {
   struct Callback {
-    REFREventCallbacks::IEventCallback *pObject;
+    REFREventCallbacks::IEventCallback *pPtr;
   } spCallback;
   TESObjectREFR &rTargetRef;
   unsigned uiTerminalFormID;

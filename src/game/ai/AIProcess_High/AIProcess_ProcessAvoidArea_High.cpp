@@ -67,14 +67,14 @@ public:
 };
 struct BSPathingStart {
   BSPathingLocation Location;
-  float fHeading;
+  float Tangent;
   void SetLocation(const BSPathingLocation &loc) {
     unsigned char data = Location.uiClientData;
     Location = loc;
     Location.uiClientData = data;
   }
   void SetHeading(float angle) {
-    fHeading = angle;
+    Tangent = angle;
     Location.ClearAlternateTangent();
     Location.MarkStartTangent();
   }
@@ -194,21 +194,21 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   void Assign(T *p) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != p) {
       if (p)
         p->IncRefCount();
-      ptr = p;
+      m_pObject = p;
       if (old)
         old->DecRefCount();
     }
   }
   ~NiPointer() {
-    if (ptr)
-      ptr->DecRefCount();
+    if (m_pObject)
+      m_pObject->DecRefCount();
   }
 };
 struct HandleEntry {
@@ -228,21 +228,21 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Assign(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
         handle.value = 0;
         out.Assign(0);
       }
     } else
       out.Assign(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 
 class TESRace : public TESForm {
 public:
   char raceData[0x1a0 - 0x20];
-  unsigned dataFlags;
-  bool HasFlag(unsigned bit) const { return (dataFlags >> bit) & 1; }
+  unsigned Data_iFlags;
+  bool HasFlag(unsigned bit) const { return (Data_iFlags >> bit) & 1; }
 };
 struct BSPathingSolution : PathingRefCounted {};
 class Actor : public TESObjectREFR {
@@ -379,7 +379,7 @@ void AIProcess::ProcessAvoidArea_High(Actor *apActor) {
   NiPointer<TESObjectREFR> sptarget;
   typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> Handles;
   Handles::GetSmartPointer(hTarget, sptarget);
-  if (sptarget.ptr && sptarget.ptr->OutsideRadius(apActor, fAvoidPlayerDistance_uValue_str)) {
+  if (sptarget.m_pObject && sptarget.m_pObject->OutsideRadius(apActor, fAvoidPlayerDistance_uValue_str)) {
     if (!Actor_IsPathing(apActor) || Actor_DidPathingFail(apActor))
       WaitForAvoidance(apActor);
   } else {
@@ -387,7 +387,7 @@ void AIProcess::ProcessAvoidArea_High(Actor *apActor) {
     Handles::GetSmartPointer(hTarget, sptarget);
     BSTSmartPointer<BSPathingSolution> spcurrentrequest;
     Actor_GetCurrentPathingRequest(apActor, spcurrentrequest);
-    if (sptarget.ptr &&
+    if (sptarget.m_pObject &&
         pHigh->spRequest.ptr !=
             static_cast<PathingRefCounted *>(spcurrentrequest.ptr)) {
       BSTSmartPointer<PathingRequestFlee> request(new PathingRequestFlee);

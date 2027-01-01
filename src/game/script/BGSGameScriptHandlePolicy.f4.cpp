@@ -226,10 +226,10 @@ struct Alias {
   unsigned short id;
 };
 struct FindUniqueIDVisitor {
-  TESObjectREFR *reference;
+  TESObjectREFR *pRefr;
   enum Result { Stop, Continue };
-  Result result;
-  unsigned short id;
+  Result eResult;
+  unsigned short usUniqueID;
 };
 struct StackCompare {
   const void *methods;
@@ -239,10 +239,10 @@ struct StackWrite {
   bool bShouldSplitStack, bTransferEquippedToSplitStack;
 };
 struct AddUniqueIDVisitor : StackCompare, StackWrite {
-  TESObjectREFR *reference;
-  unsigned containerID;
-  unsigned short id;
-  bool wrote;
+  TESObjectREFR *pRefr;
+  unsigned uiNewBaseID;
+  unsigned short usNewUniqueID;
+  bool bSuccess;
 };
 namespace GameScript {
 class HandlePolicy {
@@ -284,8 +284,8 @@ unsigned __int64 HandlePolicy::GetHandleForObject(unsigned auiType,
                     reference, FindUniqueIDVisitor::Continue, 0};
                 BGSInventoryItem_ForEachExtraList_GameScript_FindUniqueIDVisitor(const_cast<BGSInventoryItem *>(pinvItem),
                               &kfindFunctor);
-                if (kfindFunctor.id)
-                  uiretVal = PackHandle(container->formID, kfindFunctor.id, 1);
+                if (kfindFunctor.usUniqueID)
+                  uiretVal = PackHandle(container->formID, kfindFunctor.usUniqueID, 1);
                 else {
                   unsigned short id = TESObjectREFR_FindNextUniqueID(container);
                   unsigned containerID = container->formID;
@@ -294,10 +294,10 @@ unsigned __int64 HandlePolicy::GetHandleForObject(unsigned auiType,
                   kcompareAndWriteFunc.StackWrite::methods = GameScript_AddUniqueIDVisitor_vftable_StackDataWriteFunctor;
                   kcompareAndWriteFunc.bShouldSplitStack = true;
                   kcompareAndWriteFunc.bTransferEquippedToSplitStack = false;
-                  kcompareAndWriteFunc.reference = reference;
-                  kcompareAndWriteFunc.containerID = containerID;
-                  kcompareAndWriteFunc.id = id;
-                  kcompareAndWriteFunc.wrote = false;
+                  kcompareAndWriteFunc.pRefr = reference;
+                  kcompareAndWriteFunc.uiNewBaseID = containerID;
+                  kcompareAndWriteFunc.usNewUniqueID = id;
+                  kcompareAndWriteFunc.bSuccess = false;
                   TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject(
                       container, reference->pObjectReference,
                       &kcompareAndWriteFunc,
@@ -305,7 +305,7 @@ unsigned __int64 HandlePolicy::GetHandleForObject(unsigned auiType,
                       reinterpret_cast<void *>(
                           &BGSInventoryList::StandardObjectCompareCallbackFn),
                       false);
-                  if (kcompareAndWriteFunc.wrote) {
+                  if (kcompareAndWriteFunc.bSuccess) {
                     TESForm_SetFormRetainsID(reference, true);
                     uiretVal = PackHandle(containerID, id, 1);
                   }
@@ -346,9 +346,9 @@ namespace BSCRC32 {
 
 namespace GameScript {
     struct FormIDRemapEntry {
-        unsigned int savedFormID;
-        unsigned int loadedFormID;
-        FormIDRemapEntry* next;
+        unsigned int Key;
+        unsigned int Value;
+        FormIDRemapEntry* pNext;
     };
 
     class FormIDRemapTable {
@@ -357,10 +357,10 @@ namespace GameScript {
         {
             unsigned int crc;
             BSCRC32::GenerateCRC(crc, savedFormID, 0);
-            const FormIDRemapEntry* entry = FindEntry(entries, crc, savedFormID);
+            const FormIDRemapEntry* entry = FindEntry(pTable, crc, savedFormID);
             const bool found = entry != nullptr;
             if (found)
-                loadedFormID = entry->loadedFormID;
+                loadedFormID = entry->Value;
             return found;
         }
 
@@ -370,27 +370,27 @@ namespace GameScript {
         {
             const FormIDRemapEntry* result = nullptr;
             if (table) {
-                const FormIDRemapEntry* entry = &table[crc & (capacity - 1)];
-                if (entry && entry->next) {
+                const FormIDRemapEntry* entry = &table[crc & (uiSize - 1)];
+                if (entry && entry->pNext) {
                     do {
-                        if (entry->savedFormID == savedFormID) {
+                        if (entry->Key == savedFormID) {
                             result = entry;
                             break;
                         }
-                        entry = entry->next;
-                    } while (entry && entry != terminator);
+                        entry = entry->pNext;
+                    } while (entry && entry != pTerminator);
                 }
             }
             return result;
         }
 
         char precedingCapacity[0xc];
-        unsigned int capacity;
-        unsigned int freeEntries;
-        unsigned int lastFree;
-        FormIDRemapEntry* terminator;
+        unsigned int uiSize;
+        unsigned int uiFree;
+        unsigned int uiLastFree;
+        FormIDRemapEntry* pTerminator;
         char precedingEntries[8];
-        FormIDRemapEntry* entries;
+        FormIDRemapEntry* pTable;
     };
 
     class HandlePolicy {
@@ -410,8 +410,8 @@ namespace GameScript {
 
     private:
         char precedingSaveRemapLock[0x68];
-        mutable BSSpinLock saveRemapLock;
-        FormIDRemapTable saveRemap;
+        mutable BSSpinLock RemapLock;
+        FormIDRemapTable ChangedFormIDs;
     };
 }
 
@@ -423,8 +423,8 @@ uint64_t GameScript::HandlePolicy::GetSaveRemappedHandle(uint64_t aSaveHandle) c
         unsigned int remappedFormID = 0;
         bool found;
         {
-            BSAutoLock<BSSpinLock> guard(saveRemapLock);
-            found = saveRemap.GetAt(static_cast<unsigned int>(aSaveHandle), remappedFormID);
+            BSAutoLock<BSSpinLock> guard(RemapLock);
+            found = ChangedFormIDs.GetAt(static_cast<unsigned int>(aSaveHandle), remappedFormID);
         }
         if (found)
             remappedHandle = (static_cast<uint64_t>(static_cast<uint16_t>(aSaveHandle >> 32)) << 32) | remappedFormID;
@@ -536,15 +536,15 @@ namespace
 class FindActiveEffectFunctor
 {
 public:
-    explicit FindActiveEffectFunctor(unsigned short ausUniqueID) : usUniqueID(ausUniqueID) {}
+    explicit FindActiveEffectFunctor(unsigned short ausUniqueID) : usEffectID(ausUniqueID) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect>& arspEffect)
     {
-        if (arspEffect.pPtr && arspEffect.pPtr->usUniqueID == usUniqueID)
+        if (arspEffect.pPtr && arspEffect.pPtr->usUniqueID == usEffectID)
             spEffect = arspEffect;
         return spEffect.pPtr == 0 ? BSContainer::kContinue : BSContainer::kStop;
     }
 
-    unsigned short usUniqueID;              // 0x00
+    unsigned short usEffectID;              // 0x00
     BSTSmartPointer<ActiveEffect> spEffect; // 0x08
 };
 }
@@ -1128,19 +1128,19 @@ public:
     virtual TESObjectREFR* IsReference();
 };
 
-class ObjectRefHandle
+class BSPointerHandle_TESObjectREFR
 {
 public:
-    uint32_t handle;
-    ObjectRefHandle(const ObjectRefHandle& other) : handle(other.handle) {}
+    uint32_t iBits;
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& other) : iBits(other.iBits) {}
 };
 
-extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
+extern BSPointerHandle_TESObjectREFR BSUntypedPointerHandle_21_5_hNull;
 
 class ExtraDataList
 {
 public:
-    ObjectRefHandle GetContainerReferenceHandle();
+    BSPointerHandle_TESObjectREFR GetContainerReferenceHandle();
 };
 
 class BSHandleRefObject
@@ -1148,10 +1148,10 @@ class BSHandleRefObject
 public:
     virtual ~BSHandleRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
     void DecRef()
     {
-        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -1164,43 +1164,43 @@ public:
     uint64_t unk18;
     BSHandleRefObject handleRef;
     uint8_t pad30[0xb0];
-    TESForm* baseObject;        // +0xe0
+    TESForm* data_pObjectReference;        // +0xe0
     uint8_t padE8[0x18];
-    ExtraDataList* extraList;   // +0x100
+    ExtraDataList* spExtraList;   // +0x100
 };
 
-struct RawRefPtr
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* object;
-    RawRefPtr() : object(0) {}
+    TESObjectREFR* m_pObject;
+    NiPointer_TESObjectREFR() : m_pObject(0) {}
 };
 
-struct ReferencePointer
+struct BSPointerHandleSmartPointer
 {
-    TESObjectREFR* object;
-    ReferencePointer(TESObjectREFR* p = 0) : object(p) {}
-    ~ReferencePointer() { if (object) object->handleRef.DecRef(); }
+    TESObjectREFR* m_pObject;
+    BSPointerHandleSmartPointer(TESObjectREFR* p = 0) : m_pObject(p) {}
+    ~BSPointerHandleSmartPointer() { if (m_pObject) m_pObject->handleRef.DecRef(); }
 };
 
 class InventoryItem;
 struct FindStackFunctor
 {
-    TESObjectREFR* reference;
-    uint32_t unk08;
-    uint16_t stackID;
-    FindStackFunctor(TESObjectREFR* r) : reference(r), unk08(1), stackID(0) {}
+    TESObjectREFR* pRefr;
+    uint32_t eResult;
+    uint16_t usUniqueID;
+    FindStackFunctor(TESObjectREFR* r) : pRefr(r), eResult(1), usUniqueID(0) {}
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle& handle, RawRefPtr& reference);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR& handle, NiPointer_TESObjectREFR& reference);
 InventoryItem* TESObjectREFR_GetInventoryItem(TESObjectREFR* container, TESForm* object);
 void BGSInventoryItem_ForEachExtraList_GameScript_FindUniqueIDVisitor(InventoryItem* item, FindStackFunctor& functor);
 
-static inline TESObjectREFR* ResolveHandle(const ObjectRefHandle& handle)
+static inline TESObjectREFR* ResolveHandle(const BSPointerHandle_TESObjectREFR& handle)
 {
-    RawRefPtr tmp;
+    NiPointer_TESObjectREFR tmp;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, tmp);
-    return tmp.object;
+    return tmp.m_pObject;
 }
 
 namespace GameScript
@@ -1247,19 +1247,19 @@ void GameScript::HandlePolicy::GetInventoryObjOrFormFromHandle(uint64_t ahCObj, 
     TESForm* handleObject = GetObjectForHandle(0, ahCObj);
     arpForm = handleObject;
     TESObjectREFR* reference = handleObject ? handleObject->IsReference() : 0;
-    ObjectRefHandle ownerHandle = reference ? ObjectRefHandle(reference->extraList->GetContainerReferenceHandle()) : BSUntypedPointerHandle_21_5_hNull;
-    ReferencePointer spcontainer(ResolveHandle(ownerHandle));
-    if (spcontainer.object && reference)
+    BSPointerHandle_TESObjectREFR ownerHandle = reference ? BSPointerHandle_TESObjectREFR(reference->spExtraList->GetContainerReferenceHandle()) : BSUntypedPointerHandle_21_5_hNull;
+    BSPointerHandleSmartPointer spcontainer(ResolveHandle(ownerHandle));
+    if (spcontainer.m_pObject && reference)
     {
-        InventoryItem* item = TESObjectREFR_GetInventoryItem(spcontainer.object, reference->baseObject);
+        InventoryItem* item = TESObjectREFR_GetInventoryItem(spcontainer.m_pObject, reference->data_pObjectReference);
         if (item)
         {
             FindStackFunctor findFunctor(reference);
             BGSInventoryItem_ForEachExtraList_GameScript_FindUniqueIDVisitor(item, findFunctor);
-            arusUniqueID = findFunctor.stackID;
-            if (findFunctor.stackID)
+            arusUniqueID = findFunctor.usUniqueID;
+            if (findFunctor.usUniqueID)
             {
-                arpContainer = spcontainer.object;
+                arpContainer = spcontainer.m_pObject;
                 arpForm = 0;
             }
         }
@@ -1400,7 +1400,7 @@ public:
     char cData030[0xb0];
     TESBoundObject* pObjectReference;   // 0xe0
     char cData0E8[0x18];
-    ExtraDataList* pExtraList;          // 0x100
+    ExtraDataList* spExtraList;          // 0x100
 };
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle<TESObjectREFR>& arHandle, NiPointer<TESObjectREFR>& arspRefr) throw();
@@ -1476,7 +1476,7 @@ namespace GameScript
                 arpInWorldREFR = static_cast<TESObjectREFR*>(GetObjectForHandle(0x40, ahCObj));
                 if (arpInWorldREFR)
                 {
-                    NiPointer<TESObjectREFR> spcontainer(GetSmartPointer(arpInWorldREFR->pExtraList->GetContainerReferenceHandle()));
+                    NiPointer<TESObjectREFR> spcontainer(GetSmartPointer(arpInWorldREFR->spExtraList->GetContainerReferenceHandle()));
                     if (spcontainer)
                     {
                         const BGSInventoryItem* pItem = spcontainer->GetInventoryItem(arpInWorldREFR->GetObjectReference());
@@ -2315,8 +2315,8 @@ namespace GameScript
 
         void* pVtable;                                              // 00
         unsigned char ucUnk08[0x70 - 0x08];                         // 08
-        BSSpinLock kRemapLock;                                      // 70
-        BSTHashMap<unsigned int, unsigned int> kSaveLoadRemap;      // 78 (table at 80)
+        BSSpinLock RemapLock;                                      // 70
+        BSTHashMap<unsigned int, unsigned int> ChangedFormIDs;      // 78 (table at 80)
     };
 }
 
@@ -2324,8 +2324,8 @@ namespace GameScript
 void GameScript::HandlePolicy::HandleSaveLoadRemap(unsigned int aOldFormID, unsigned int aNewFormID)
 {
     MemoryContextScope kContext(0x12);
-    BSAutoLock<BSSpinLock> kLock(kRemapLock);
-    kSaveLoadRemap.SetAt(aOldFormID, aNewFormID);
+    BSAutoLock<BSSpinLock> kLock(RemapLock);
+    ChangedFormIDs.SetAt(aOldFormID, aNewFormID);
 }
 }   // namespace ns_GameScript_HandlePolicy_HandleSaveLoadRemap
 
@@ -2555,8 +2555,8 @@ namespace GameScript
         // The container lambda: visits the base container's objects through the scratch item.
         struct ContainerObjectVisitor
         {
-            BGSInventoryItem& rScratchItem;
-            InventoryObjectRefrVisitor& rFunctor;
+            BGSInventoryItem& ritem;
+            InventoryObjectRefrVisitor& arFunctor;
         };
     }
 
@@ -2985,8 +2985,8 @@ public:
     struct Stack {
         uint64_t m_field00;
         uint64_t m_field08;
-        Stack* pNextStack;
-        ExtraDataList* pExtra;
+        Stack* spNextStack;
+        ExtraDataList* spExtra;
     };
 
     TESBoundObject* pObject;
@@ -3002,8 +3002,8 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<GameScript::FindUn
     BSContainer::ForEachResult eResult = BSContainer::kContinue;
     Stack* pStack = spStackData;
     while (eResult == BSContainer::kContinue && pStack) {
-        eResult = arFunctor(pStack->pExtra);
-        pStack = pStack->pNextStack;
+        eResult = arFunctor(pStack->spExtra);
+        pStack = pStack->spNextStack;
     }
     return eResult;
 }
@@ -3021,8 +3021,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -3059,8 +3059,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_2cbcd039(manager, &pair);
         }
     }
@@ -3079,8 +3079,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -3117,8 +3117,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_3c69f32d(manager, &pair);
         }
     }
@@ -3152,9 +3152,9 @@ class BSPointerHandle
 {
 public:
 	BSPointerHandle() {}
-	BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle.Handle) {}
+	BSPointerHandle(const BSPointerHandle& arHandle) : iBits(arHandle.iBits) {}
 
-	HANDLE Handle;
+	HANDLE iBits;
 };
 
 
@@ -3191,9 +3191,9 @@ namespace GameScript
 		{
 			BSContainer::ForEachResult operator()(const ExtraDataList& arExtra);
 
-			TESObjectREFR* pRef;
+			TESObjectREFR* pFoundRef;
 			BSContainer::ForEachResult eResult;
-			unsigned short usInventoryID;
+			unsigned short usTargetInventoryID;
 		};
 
 		// src: PC_PDB_2019 0x1412e6fb0
@@ -3202,11 +3202,11 @@ namespace GameScript
 			unsigned short usinventoryID = 0;
 			unsigned int uicontainerID = 0;
 			arExtra.GetUniqueID(usinventoryID, uicontainerID);
-			if (usinventoryID == usInventoryID)
+			if (usinventoryID == usTargetInventoryID)
 			{
 				RefLookup spref(arExtra.GetOriginalReferenceHandle());
 				eResult = BSContainer::kStop;
-				pRef = spref.spRef;
+				pFoundRef = spref.spRef;
 			}
 			return eResult;
 		}
@@ -3227,10 +3227,10 @@ public:
 struct BSHandleRefObject {
     virtual ~BSHandleRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 
     void DecRef() {
-        if ((_InterlockedDecrement(&refCount) & 0x3FF) == 0) {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0) {
             DeleteThis();
         }
     }
@@ -3238,17 +3238,17 @@ struct BSHandleRefObject {
 
 struct TESForm {
     uint8_t pad0[0x14];
-    uint32_t formID;
+    uint32_t iFormID;
     uint8_t pad18[0x8];
     BSHandleRefObject refObj;
 };
 
 struct SmartPtr {
-    TESForm* ptr;
-    SmartPtr() : ptr(nullptr) {}
+    TESForm* m_pObject;
+    SmartPtr() : m_pObject(nullptr) {}
     ~SmartPtr() {
-        if (ptr) {
-            ptr->refObj.DecRef();
+        if (m_pObject) {
+            m_pObject->refObj.DecRef();
         }
     }
 };
@@ -3287,8 +3287,8 @@ extern "C" bool GameScript_AddUniqueIDVisitor_CompareData(AddUniqueIDVisitor* se
     bool result = false;
     if (self->bSuccess == 0) {
         SmartPtr sprefInWorld = akStack->spExtra->GetOriginalReferenceHandle().get();
-        if (sprefInWorld.ptr) {
-            if (sprefInWorld.ptr->formID == self->pRefr->formID) {
+        if (sprefInWorld.m_pObject) {
+            if (sprefInWorld.m_pObject->iFormID == self->pRefr->iFormID) {
                 result = true;
             }
         }

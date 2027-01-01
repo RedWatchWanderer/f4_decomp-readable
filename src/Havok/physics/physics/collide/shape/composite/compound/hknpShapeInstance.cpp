@@ -145,27 +145,27 @@ namespace ns_hknpShapeInstance_getFullTransform {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 struct hkTransformf {
-    __m128 unknown000;
-    __m128 unknown010;
-    __m128 unknown020;
-    __m128 unknown030;
+    __m128 m_rotation_m_col0;
+    __m128 m_rotation_m_col1;
+    __m128 m_rotation_m_col2;
+    __m128 m_translation;
 };
 
 struct hknpShapeInstance {
-    __m128 unknown000;
-    __m128 unknown010;
-    __m128 unknown020;
-    __m128 unknown030;
-    __m128 unknown040;
+    __m128 m_transform_m_rotation_m_col0;
+    __m128 m_transform_m_rotation_m_col1;
+    __m128 m_transform_m_rotation_m_col2;
+    __m128 m_transform_m_translation;
+    __m128 m_scale;
     void getFullTransform(hkTransformf& transform) const;
 };
 
 void hknpShapeInstance::getFullTransform(hkTransformf& transformOut) const
 {
-    transformOut.unknown000 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0), unknown000);
-    transformOut.unknown010 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0x55), unknown010);
-    transformOut.unknown020 = _mm_mul_ps(_mm_shuffle_ps(unknown040, unknown040, 0xaa), unknown020);
-    transformOut.unknown030 = unknown030;
+    transformOut.m_rotation_m_col0 = _mm_mul_ps(_mm_shuffle_ps(m_scale, m_scale, 0), m_transform_m_rotation_m_col0);
+    transformOut.m_rotation_m_col1 = _mm_mul_ps(_mm_shuffle_ps(m_scale, m_scale, 0x55), m_transform_m_rotation_m_col1);
+    transformOut.m_rotation_m_col2 = _mm_mul_ps(_mm_shuffle_ps(m_scale, m_scale, 0xaa), m_transform_m_rotation_m_col2);
+    transformOut.m_translation = m_transform_m_translation;
 }
 }   // namespace ns_hknpShapeInstance_getFullTransform
 

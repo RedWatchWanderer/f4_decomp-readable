@@ -50,13 +50,13 @@ struct NiPSysGravityModifier
 {
 	void* vtbl;
 	char pad08[0x30];
-	NiPoint3 gravityAxis;  // +0x38
-	float decay;                       // +0x44
-	float strength;                    // +0x48
-	uint32_t forceType;                // +0x4C
-	float turbulence;                  // +0x50
-	float scale;                       // +0x54
-	bool worldAligned;                 // +0x58
+	NiPoint3 m_kGravityAxis;  // +0x38
+	float m_fDecay;                       // +0x44
+	float m_fStrength;                    // +0x48
+	uint32_t m_eType;                // +0x4C
+	float m_fTurbulence;                  // +0x50
+	float m_fScale;                       // +0x54
+	bool m_bWorldAligned;                 // +0x58
 };
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
@@ -86,13 +86,13 @@ NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloni
 	else
 		pkObject = 0;
 	NiPSysModifier_CopyMembers(self, pkObject, &kCloning);
-	pkObject->gravityAxis = self->gravityAxis;
-	pkObject->decay = self->decay;
-	pkObject->strength = self->strength;
-	pkObject->forceType = self->forceType;
-	pkObject->turbulence = self->turbulence;
-	pkObject->scale = self->scale;
-	pkObject->worldAligned = self->worldAligned;
+	pkObject->m_kGravityAxis = self->m_kGravityAxis;
+	pkObject->m_fDecay = self->m_fDecay;
+	pkObject->m_fStrength = self->m_fStrength;
+	pkObject->m_eType = self->m_eType;
+	pkObject->m_fTurbulence = self->m_fTurbulence;
+	pkObject->m_fScale = self->m_fScale;
+	pkObject->m_bWorldAligned = self->m_bWorldAligned;
 	save.Restore();
 	return (NiObject*)pkObject;
 }
@@ -106,14 +106,14 @@ struct Arg1;
 struct NiPSysGravityModifier
 {
 	char pad00[0x38];
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned int u54;
+	unsigned int m_kGravityAxis_x;
+	unsigned int m_kGravityAxis_y;
+	unsigned int m_kGravityAxis_z;
+	unsigned int m_fDecay;
+	unsigned int m_fStrength;
+	unsigned int m_eType;
+	unsigned int m_fTurbulence;
+	unsigned int m_fScale;
 	unsigned char m_bWorldAligned;
     void CopyMembers(Arg1* apArg1);
 };
@@ -121,15 +121,15 @@ struct NiPSysGravityModifier
 struct Arg1
 {
 	char pad00[0x38];
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
-	unsigned int u50;
-	unsigned int u54;
-	unsigned char u58;
+	unsigned int m_kGravityAxis_x;
+	unsigned int m_kGravityAxis_y;
+	unsigned int m_kGravityAxis_z;
+	unsigned int m_fDecay;
+	unsigned int m_fStrength;
+	unsigned int m_eType;
+	unsigned int m_fTurbulence;
+	unsigned int m_fScale;
+	unsigned char m_bWorldAligned;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -137,16 +137,16 @@ void NiPSysModifier_CopyMembers();
 void NiPSysGravityModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->u38 = u38;
-	pkDest->u3c = u3c;
-	pkDest->u40 = u40;
-	pkDest->u44 = u44;
-	pkDest->u48 = u48;
-	pkDest->u4c = u4c;
-	pkDest->u50 = u50;
-	pkDest->u54 = u54;
+	pkDest->m_kGravityAxis_x = m_kGravityAxis_x;
+	pkDest->m_kGravityAxis_y = m_kGravityAxis_y;
+	pkDest->m_kGravityAxis_z = m_kGravityAxis_z;
+	pkDest->m_fDecay = m_fDecay;
+	pkDest->m_fStrength = m_fStrength;
+	pkDest->m_eType = m_eType;
+	pkDest->m_fTurbulence = m_fTurbulence;
+	pkDest->m_fScale = m_fScale;
 	unsigned char u582 = m_bWorldAligned;
-	pkDest->u58 = (unsigned char)u582;
+	pkDest->m_bWorldAligned = (unsigned char)u582;
 }
 }   // namespace ns_NiPSysGravityModifier_CopyMembers
 
@@ -164,21 +164,21 @@ struct NiBinaryStream
 	virtual void v03();
 	virtual void v04();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -186,13 +186,13 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysGravityModifier
 {
 	char pad00[0x38];
-	NiPoint3 gravityAxis;   // +0x38
-	float decay;            // +0x44
-	float strength;         // +0x48
-	uint32_t forceType;     // +0x4C
-	float turbulence;       // +0x50
-	float turbulenceScale;  // +0x54
-	bool worldAligned;      // +0x58
+	NiPoint3 m_kGravityAxis;   // +0x38
+	float m_fDecay;            // +0x44
+	float m_fStrength;         // +0x48
+	uint32_t m_eType;     // +0x4C
+	float m_fTurbulence;       // +0x50
+	float m_fScale;  // +0x54
+	bool m_bWorldAligned;      // +0x58
 };
 
 void NiPSysModifier_LoadBinary(NiPSysGravityModifier* self, NiStream* stream);
@@ -201,15 +201,15 @@ void NiPSysGravityModifier_LoadBinary(NiPSysGravityModifier* self, NiStream& kSt
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
 	NiStream_ReadLinkID(&kStream);
-	NiPoint3_LoadBinary(&self->gravityAxis, &kStream);
-	StreamRead(&kStream, &self->decay, 4);
-	StreamRead(&kStream, &self->strength, 4);
-	StreamRead(&kStream, &self->forceType, 4);
-	if (kStream.fileVersion >= 0x0A00010E) {
-		StreamRead(&kStream, &self->turbulence, 4);
-		StreamRead(&kStream, &self->turbulenceScale, 4);
+	NiPoint3_LoadBinary(&self->m_kGravityAxis, &kStream);
+	StreamRead(&kStream, &self->m_fDecay, 4);
+	StreamRead(&kStream, &self->m_fStrength, 4);
+	StreamRead(&kStream, &self->m_eType, 4);
+	if (kStream.m_uiNifFileVersion >= 0x0A00010E) {
+		StreamRead(&kStream, &self->m_fTurbulence, 4);
+		StreamRead(&kStream, &self->m_fScale, 4);
 	}
-	StreamRead(&kStream, &self->worldAligned, 1);
+	StreamRead(&kStream, &self->m_bWorldAligned, 1);
 }
 }   // namespace ns_NiPSysGravityModifier_LoadBinary
 
@@ -249,7 +249,7 @@ public:
     NiObject* GetObjectFromLinkID();   // the next linked object of the stream being loaded
 
     unsigned char unknown008[0x398];
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiPSysModifier)
@@ -266,13 +266,13 @@ public:
     void LinkObject(NiStream& kStream);
 
     unsigned char unknown010[0x20];
-    NiAVObject* gravityObject;
+    NiAVObject* m_pkGravityObj;
 };
 
 void NiPSysGravityModifier::LinkObject(NiStream& kStream)
 {
     NiPSysModifier::LinkObject(kStream);
-    gravityObject = static_cast<NiAVObject*>(kStream.GetObjectFromLinkID());
+    m_pkGravityObj = static_cast<NiAVObject*>(kStream.GetObjectFromLinkID());
 }
 
 // @f4 0x141c5f160  gamebryo/corelibs/niparticle/NiPSysGravityModifier.cpp:381
@@ -369,8 +369,8 @@ public:
 
     NiPSysGravityModifier(SceneObject* object, const NiPoint3& axis, float decay,
                           float strength, GravityForceType force, float turbulence, float scale)
-        : gravityObject(object), gravityAxis(axis), decay(decay), strength(strength),
-          force(force), turbulence(turbulence), scale(scale), worldAligned(false)
+        : m_pkGravityObj(object), m_kGravityAxis(axis), m_fDecay(decay), m_fStrength(strength),
+          m_eType(force), m_fTurbulence(turbulence), m_fScale(scale), m_bWorldAligned(false)
     {
     }
 
@@ -384,14 +384,14 @@ private:
     void* particleSystem;
     bool active;
     void* modifierState;
-    SceneObject* gravityObject;
-    NiPoint3 gravityAxis;
-    float decay;
-    float strength;
-    GravityForceType force;
-    float turbulence;
-    float scale;
-    bool worldAligned;
+    SceneObject* m_pkGravityObj;
+    NiPoint3 m_kGravityAxis;
+    float m_fDecay;
+    float m_fStrength;
+    GravityForceType m_eType;
+    float m_fTurbulence;
+    float m_fScale;
+    bool m_bWorldAligned;
 };
 
 NiPSysGravityModifier* NiPSysGravityModifier::NiPSysGravityModifier_ctor_char(
@@ -416,11 +416,11 @@ namespace ns_NiPSysGravityModifier_ProcessClone {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
-struct CloneMap {
+struct NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -428,41 +428,41 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
     void* pad00;
-    CloneMap cloneMap;  // +0x08
+    NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr cloneMap;  // +0x08
 };
 
 struct NiPSysGravityModifier {
     char pad00[0x30];
-    NiObject* fieldObj; // +0x30
+    NiObject* m_pkGravityObj; // +0x30
 };
 
 void NiPSysGravityModifier_ProcessClone(NiPSysGravityModifier* self, NiCloningProcess& kCloning)
@@ -471,10 +471,10 @@ void NiPSysGravityModifier_ProcessClone(NiPSysGravityModifier* self, NiCloningPr
     NiObject* clone = 0;
     kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysGravityModifier* dest = (NiPSysGravityModifier*)clone;
-    if (self->fieldObj) {
+    if (self->m_pkGravityObj) {
         NiObject* fieldClone;
-        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
-        dest->fieldObj = cloned ? fieldClone : self->fieldObj;
+        bool cloned = kCloning.cloneMap.Lookup(self->m_pkGravityObj, fieldClone);
+        dest->m_pkGravityObj = cloned ? fieldClone : self->m_pkGravityObj;
     }
 }
 }   // namespace ns_NiPSysGravityModifier_ProcessClone
@@ -495,11 +495,11 @@ protected:
 
 struct NiPoint3
 {
-    NiPoint3(const NiPoint3& a) : unk00(a.unk00), unk04(a.unk04), unk08(a.unk08) {}
+    NiPoint3(const NiPoint3& a) : x(a.x), y(a.y), z(a.z) {}
 
-    float unk00;
-    float unk04;
-    float unk08;
+    float x;
+    float y;
+    float z;
 };
 
 struct NiPSysGravityModifier_ForceType
@@ -569,14 +569,14 @@ struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
     const Transfer* dispatch;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
 void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
     const size_t transferred = os->dispatch[6](os, value, 4);
-    os->position += transferred;
+    os->m_uiAbsoluteCurrentPos += transferred;
 }
 
 // @f4 0x141c603a0  gamebryo/corelibs/nimain/NiStream.inl:42
@@ -653,13 +653,13 @@ const NiRTTI* NiPSysGravityModifier::GetRTTI() const
 
 // @f4 0x141c60480  gamebryo/corelibs/niparticle/NiPSysGravityModifier.h:73
 struct C {
-    long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
-    unsigned char unk58;
+    long long unk00, unk08, m_kName, unk18, m_pkTarget, unk28, m_pkGravityObj, unk38, unk40, unk48, unk50;
+    unsigned char m_bWorldAligned;
 };
 
 unsigned char NiPSysGravityModifier_GetWorldAligned(C* self)
 {
-    return self->unk58;
+    return self->m_bWorldAligned;
 }
 
 // @f4 0x141c60490  gamebryo/corelibs/nimain/win32/NiMath.inl:70

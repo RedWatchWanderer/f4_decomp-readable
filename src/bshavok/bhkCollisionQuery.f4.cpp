@@ -846,7 +846,7 @@ public:
     void* hknpFixedClosestHitCollector_scalar_deleting_dtor(unsigned int auiFlags);
 
     uint8_t unk10[0x20 - 0x10];
-    hkArray<Element_20, hkContainerHeapAllocator> m_array20;
+    hkArray<Element_20, hkContainerHeapAllocator> Results;
     uint8_t unk30[0x40 - 0x30];
 };
 

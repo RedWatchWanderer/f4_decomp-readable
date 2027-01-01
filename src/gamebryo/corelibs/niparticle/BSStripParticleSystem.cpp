@@ -178,7 +178,7 @@ struct BSStripParticleSystem {
     uint64_t unk158;  // 158
     uint64_t m_spModelData;  // 160
     uint64_t unk168;  // 168
-    Inner part;  // 170
+    Inner m_kModifierList_m_pkHead;  // 170
 
     void NiParticles_dtor();
     void BSStripParticleSystem_dtor();
@@ -186,7 +186,7 @@ struct BSStripParticleSystem {
 
 void BSStripParticleSystem::BSStripParticleSystem_dtor()
 {
-    part.NiTPointerListBase_RemoveAll_NiPSysModifier();
+    m_kModifierList_m_pkHead.NiTPointerListBase_RemoveAll_NiPSysModifier();
     NiParticles_dtor();
 }
 }   // namespace ns_BSStripParticleSystem_dtor

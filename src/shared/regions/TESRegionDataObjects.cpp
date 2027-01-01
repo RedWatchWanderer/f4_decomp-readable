@@ -63,14 +63,14 @@ public:
     TESRegionDataObjects();
     virtual ~TESRegionDataObjects();
 
-    TESRegionObjectList* objects;   // 10
+    TESRegionObjectList* pObjects;   // 10
     bool bGeneratedObjects;                  // 18
 };
 
 TESRegionDataObjects::TESRegionDataObjects()
 {
     void* block = TESRegionObjectList::operator new(sizeof(TESRegionObjectList));
-    objects = block ? TESRegionObjectList_ctor((TESRegionObjectList*)block, true) : 0;
+    pObjects = block ? TESRegionObjectList_ctor((TESRegionObjectList*)block, true) : 0;
     bGeneratedObjects = false;
 }
 }   // namespace ns_TESRegionDataObjects_ctor
@@ -116,8 +116,8 @@ class TESRegionDataObjects {
 public:
     virtual ~TESRegionDataObjects() {}
     char pad08[8];
-    void* ptr10;
-    uint8_t flag18;
+    void* pObjects;
+    uint8_t bGeneratedObjects;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -134,8 +134,8 @@ TESRegionDataObjects* TESRegionDataObjects_ctor_TESRegionData(TESRegionDataObjec
     TESRegionData_ctor_2(self);
     self->TESRegionDataObjects::TESRegionDataObjects();
     if (aData->GetID() == 2) {
-        self->ptr10 = TESRegionObjectList_Copy(aData->ptr10, 0);
-        self->flag18 = aData->flag18;
+        self->pObjects = TESRegionObjectList_Copy(aData->ptr10, 0);
+        self->bGeneratedObjects = aData->flag18;
         return self;
     }
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -143,8 +143,8 @@ TESRegionDataObjects* TESRegionDataObjects_ctor_TESRegionData(TESRegionDataObjec
     void* ptr = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
     if (ptr)
         ptr = TESRegionObjectList_ctor(ptr, 1);
-    self->ptr10 = ptr;
-    self->flag18 = 0;
+    self->pObjects = ptr;
+    self->bGeneratedObjects = 0;
     return self;
 }
 }   // namespace ns_TESRegionDataObjects_ctor_TESRegionData
@@ -215,15 +215,15 @@ class TESRegionDataObjects : public TESRegionData
 public:
     TESRegionDataObjects(const TESRegionDataObjects& other) throw() : TESRegionData(other)
     {
-        objects = TESRegionObjectList_Copy(other.objects, 0);
-        flag = other.flag;
+        pObjects = TESRegionObjectList_Copy(other.pObjects, 0);
+        bGeneratedObjects = other.bGeneratedObjects;
     }
     virtual ~TESRegionDataObjects();
 
     TESRegionData* Copy() const;
 
-    void* objects;      // 0x10
-    uint8_t flag;       // 0x18
+    void* pObjects;      // 0x10
+    uint8_t bGeneratedObjects;       // 0x18
 };
 
 TESRegionData* TESRegionDataObjects::Copy() const
@@ -338,7 +338,7 @@ class TESRegionDataObjects
 public:
     const void* const* vtable;     // 00
     uint64_t unk08;                // 08
-    TESRegionObjectList* objects;  // 10
+    TESRegionObjectList* pObjects;  // 10
 
     void* ScalarDeletingDestructor(unsigned int flags);
 };
@@ -347,7 +347,7 @@ public:
 void* TESRegionDataObjects::ScalarDeletingDestructor(unsigned int flags)  // src: RTTI
 {
     vtable = TESRegionDataObjects_vftable;
-    delete objects;
+    delete pObjects;
     TESRegionData_dtor(this);
     if (flags & 1)
     {
@@ -363,12 +363,12 @@ void* TESRegionDataObjects::ScalarDeletingDestructor(unsigned int flags)  // src
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+    uint64_t pObjects;
+    uint8_t bGeneratedObjects;
 };
 
 unsigned int TESRegionDataObjects_GetGeneratedObjects(UnkObject* self) {
-    return self->unk18;
+    return self->bGeneratedObjects;
 }
 
 // @f4 0x14028f680  shared/regions/TESRegionDataObjects.h:55
@@ -398,8 +398,8 @@ uint64_t TESRegionDataObjects_GetObjectList(TESRegionDataObjects* object)
 // Stand-in for the owner class until include/ defines it.
 struct Owner {
     uint8_t unknown0[24];
-    bool value;
+    bool bGeneratedObjects;
 };
 
 // Stores the incoming value into the object's field.
-void TESRegionDataObjects_SetGeneratedObjects(Owner* p, bool abGeneratedObjects) { p->value = abGeneratedObjects; }
+void TESRegionDataObjects_SetGeneratedObjects(Owner* p, bool abGeneratedObjects) { p->bGeneratedObjects = abGeneratedObjects; }

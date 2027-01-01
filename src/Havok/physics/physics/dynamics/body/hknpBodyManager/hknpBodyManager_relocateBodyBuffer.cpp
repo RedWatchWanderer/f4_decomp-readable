@@ -78,14 +78,14 @@ private:
     hknpWorld* m_world;
     hknpMotionManager* m_motionManager;
     hkArray<hknpBody> m_bodies;
-    hkBool m_isUserBodyBuffer;
+    hkBool m_bodyBufferIsUserOwned;
     hknpBodyId m_firstFreeBodyId;
     hkArray<hkAabb16> m_previousAabbs;
     hkUint8 m_bodyBookkeeping[48];
     hkArray<hknpBodyId> m_activeBodyIds;
-    hkArray<hkUint8> m_bodyIdToCellIndex;
+    hkArray<hkUint8> m_bodyIdToCellIndexMap;
     hkUint8 m_scheduledBodyChanges[16];
-    hkArray<int> m_bodyIdToScheduledChangeIndex;
+    hkArray<int> m_scheduledBodyChangeIndices;
 };
 
 static_assert(sizeof(hknpBody) == 144, "Unexpected body stride");
@@ -119,7 +119,7 @@ hkBool hknpBodyManager::relocateBodyBuffer(hknpBody* buffer, unsigned int capaci
     if (oldBodyBuffer)
     {
         const unsigned int copyCapacity = hkMath::min2(oldCapacity, capacity);
-        if (!m_isUserBodyBuffer)
+        if (!m_bodyBufferIsUserOwned)
         {
             hkString_memCpy(buffer, oldBodyBuffer, copyCapacity * sizeof(hknpBody));
             hkAlignedDeallocate(oldBodyBuffer);
@@ -131,10 +131,10 @@ hkBool hknpBodyManager::relocateBodyBuffer(hknpBody* buffer, unsigned int capaci
     }
 
     m_bodies.setDataUserFree(buffer, static_cast<int>(capacity), static_cast<int>(capacity));
-    m_isUserBodyBuffer = userBodyBuffer != 0;
+    m_bodyBufferIsUserOwned = userBodyBuffer != 0;
     m_previousAabbs.setSize(static_cast<int>(capacity));
-    m_bodyIdToCellIndex.setSize(static_cast<int>(capacity));
-    m_bodyIdToScheduledChangeIndex.setSize(static_cast<int>(capacity));
+    m_bodyIdToCellIndexMap.setSize(static_cast<int>(capacity));
+    m_scheduledBodyChangeIndices.setSize(static_cast<int>(capacity));
     m_activeBodyIds.reserve(static_cast<int>(capacity) + 4);
 
     if (capacity > oldCapacity)
@@ -146,8 +146,8 @@ hkBool hknpBodyManager::relocateBodyBuffer(hknpBody* buffer, unsigned int capaci
             body.m_flags = 0;
             body.m_broadPhaseId = hknpBody::INVALID_BROAD_PHASE_ID;
             m_previousAabbs[static_cast<int>(bodyIndex)].setEmpty();
-            m_bodyIdToCellIndex[static_cast<int>(bodyIndex)] = 0xff;
-            m_bodyIdToScheduledChangeIndex[static_cast<int>(bodyIndex)] = hknpBodyId::INVALID;
+            m_bodyIdToCellIndexMap[static_cast<int>(bodyIndex)] = 0xff;
+            m_scheduledBodyChangeIndices[static_cast<int>(bodyIndex)] = hknpBodyId::INVALID;
         }
         m_bodies[static_cast<int>(capacity - 1)].m_nextFreeBodyId.m_value = hknpBodyId::INVALID;
 

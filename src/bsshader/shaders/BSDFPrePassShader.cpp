@@ -271,10 +271,10 @@ struct ShaderLayout {
   unsigned char offset[48];
 };
 struct ConstantGroup {
-  void *buffer;
-  float *data;
+  void *pBuffer;
+  float *pData;
   Vec4 &at(unsigned char offset) {
-    return *reinterpret_cast<Vec4 *>(data + offset);
+    return *reinterpret_cast<Vec4 *>(pData + offset);
   }
 };
 struct SceneData {
@@ -382,20 +382,20 @@ inline void setFilterMode(RendererShadowState &filterState, unsigned slot, unsig
 }
 inline void applyGroup(ConstantGroup *group, unsigned level, bool vertex) {
   BSGraphics::CheckCurrentThread();
-  if (group->buffer)
-    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group->buffer, 0);
+  if (group->pBuffer)
+    BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, group->pBuffer, 0);
   BSGraphics::CheckCurrentThread();
   RendererShadowState &s = currentState();
   void *&bound =
       vertex ? s.pVertexConstantBuffer[level] : s.pPixelConstantBuffer[level];
-  if (group->buffer != bound) {
+  if (group->pBuffer != bound) {
     if (vertex)
       BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, level, 1,
-                                                   &group->buffer);
+                                                   &group->pBuffer);
     else
       BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, level, 1,
-                                                   &group->buffer);
-    bound = group->buffer;
+                                                   &group->pBuffer);
+    bound = group->pBuffer;
   }
 }
 
@@ -608,13 +608,13 @@ inline TexturePipelineState &CurrentTextureState() {
 
 struct BSDFPrePassShader {
     unsigned char shaderData[0x118];
-    unsigned flags;
+    unsigned uiCurrentTechniqueID;
     void SetupMaterial(const MaterialTextures *material);
 };
 
 // src: RTTI BSDFPrePassShader, material texture bindings in virtual slot 6
 void BSDFPrePassShader::SetupMaterial(const MaterialTextures *apMaterial) {
-    if ((flags & (1u << 21)) || (flags & (1u << 22))) {
+    if ((uiCurrentTechniqueID & (1u << 21)) || (uiCurrentTechniqueID & (1u << 22))) {
         {
             const TextureResource *resource = apMaterial->slot9 ? apMaterial->slot9->resource : 0;
             void *view = resource ? resource->view : 0;
@@ -700,7 +700,7 @@ extern void BSGraphics_Renderer_VSSetBufferSR_IndexBuffer(BSGraphics::Renderer* 
 class BSShaderProperty {
 public:
     unsigned char propertyData[0x30];
-    unsigned __int64 Flags;
+    unsigned __int64 ulFlags;
 };
 
 class BSRenderPass {
@@ -709,9 +709,9 @@ public:
     void* pShader;
     BSShaderProperty* pShaderProperty;
     void* pGeometry;
-    void* pInstanceData;
+    void* pInstanceGroupPass;
     unsigned char passState[0x24];
-    unsigned char ucPassType;
+    unsigned char eAccumulationHint;
 };
 
 
@@ -725,7 +725,7 @@ public:
 // src: PC_PDB_2019 0x142867750
 void BSDFPrePassShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 {
-    if ((apCurrentPass->pShaderProperty->Flags & 0x2000000000000ull) > 0) {
+    if ((apCurrentPass->pShaderProperty->ulFlags & 0x2000000000000ull) > 0) {
         RenderPassState& state = CurrentPassState();
         if (state.blendMode != 0) {
             state.dirty |= 16;
@@ -739,7 +739,7 @@ void BSDFPrePassShader::RestoreGeometry(BSRenderPass* apCurrentPass)
             state.blendMode = 0;
         }
     }
-    if (apCurrentPass->ucPassType == 10) {
+    if (apCurrentPass->eAccumulationHint == 10) {
         RenderPassState& state = CurrentPassState();
         if (state.stencilMode != 0 || state.stencilReference != 255) {
             state.dirty |= 4;
@@ -747,14 +747,14 @@ void BSDFPrePassShader::RestoreGeometry(BSRenderPass* apCurrentPass)
             state.stencilReference = 255;
         }
     }
-    if ((apCurrentPass->pShaderProperty->Flags & 0x1000000000ull) > 0) {
+    if ((apCurrentPass->pShaderProperty->ulFlags & 0x1000000000ull) > 0) {
         RenderPassState& state = CurrentPassState();
         if (state.cullMode != 1) {
             state.dirty |= 8;
             state.cullMode = 1;
         }
     }
-    if (apCurrentPass->pInstanceData && (uiCurrentTechniqueID & 0x20)) {
+    if (apCurrentPass->pInstanceGroupPass && (uiCurrentTechniqueID & 0x20)) {
         BSGraphics_gRenderer.VSSetStructuredBufferSR(6, 0);
         BSGraphics_gRenderer.VSSetStructuredBufferSR(5, 0);
         BSGraphics_gRenderer.PSSetStructuredBufferSR(6, 0);

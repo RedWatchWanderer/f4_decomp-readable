@@ -65,23 +65,23 @@ void* hkBsdSocket_dtor(hkBsdSocket* apArg1)
 // @f4 0x141a60570  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:112
 namespace ns_hkBsdSocket_isOk {
 struct Object;
-struct Object2;
+struct hkBool;
 
 struct Object
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* m_socket; // +0x40
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 
-Object2* hkBsdSocket_isOk(Object* apArg1, Object2* apArg2)
+hkBool* hkBsdSocket_isOk(Object* apArg1, hkBool* apArg2)
 {
-    apArg2->m0 = ((unsigned __int64)apArg1->m40 != -1);
+    apArg2->m_bool = ((unsigned __int64)apArg1->m_socket != -1);
     return apArg2;
 }
 }   // namespace ns_hkBsdSocket_isOk
@@ -150,8 +150,8 @@ int hkBsdSocket::write(const void* buf, int nbytes)
 // @f4 0x141a60660  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:255
 namespace ns_hkBsdSocket_connect {
 struct Object;
-struct Object2;
-struct Object3;
+struct hkBool;
+struct hkResult;
 struct Object4;
 struct Object5;
 struct hkBsdSocket;
@@ -162,14 +162,14 @@ struct Object
     signed char m0;
 };
 
-struct Object2
+struct hkBool
 {
-    unsigned char m0;
+    unsigned char m_bool;
 };
 
-struct Object3
+struct hkResult
 {
-    int m0;
+    int m_enum;
 };
 
 struct Object4
@@ -194,15 +194,15 @@ struct hkBsdSocket
     virtual void isOk();
     virtual void close();
     uint8_t pad8[0x38];
-    unsigned long long m40;
+    unsigned long long m_socket;
 };
 
 struct Object7
 {
-    int m0;
+    int m_enum;
 };
 
-struct SockAddrIn
+struct sockaddr_in
 {
     unsigned short sin_family;
     unsigned short sin_port;
@@ -214,7 +214,7 @@ struct SockAddrIn
 extern "C" void hkString_memSet(void*, int, int);
 void hkString_memCpy(void*, void*, int);
 extern "C" Object7* hkBsdSocket_createSocket(void*, void*);
-Object2* hkIsDigit(void*, int);
+hkBool* hkIsDigit(void*, int);
 
 extern "C" __declspec(dllimport) unsigned short __stdcall htons(unsigned short);
 extern "C" __declspec(dllimport) unsigned int __stdcall inet_addr(const char*);
@@ -222,12 +222,12 @@ extern "C" __declspec(dllimport) Object4* __stdcall gethostbyname(const char*);
 extern "C" __declspec(dllimport) int __stdcall connect(unsigned long long, void*, int);
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
-void* hkBsdSocket_connect(hkBsdSocket* self, Object3* ret, Object* servername, int portNumber)
+void* hkBsdSocket_connect(hkBsdSocket* self, hkResult* ret, Object* servername, int portNumber)
 {
-    SockAddrIn server;
+    sockaddr_in server;
     char scratch;
     Object7* cr;
-    Object2* rr;
+    hkBool* rr;
     Object4* host;
     Object5* hp;
     unsigned short port;
@@ -241,7 +241,7 @@ void* hkBsdSocket_connect(hkBsdSocket* self, Object3* ret, Object* servername, i
     first = servername->m0;
     (&server.sin_port)[0] = port;
     rr = hkIsDigit(&scratch, first);
-    if (rr->m0 != 0)
+    if (rr->m_bool != 0)
     {
         server.sin_addr = inet_addr((const char*)servername);
     }
@@ -255,32 +255,32 @@ void* hkBsdSocket_connect(hkBsdSocket* self, Object3* ret, Object* servername, i
         hp = host->m18;
         hkString_memCpy(&server.sin_addr, hp->m0, host->m12);
     }
-    if (self->m40 != ~(unsigned long long)0)
+    if (self->m_socket != ~(unsigned long long)0)
     {
         goto doconnect;
     }
     cr = hkBsdSocket_createSocket(self, &scratch);
-    if (cr->m0 != 0)
+    if (cr->m_enum != 0)
     {
-        ret->m0 = 1;
+        ret->m_enum = 1;
         return ret;
     }
 doconnect:
-    cres = connect(self->m40, &server, 0x10);
+    cres = connect(self->m_socket, &server, 0x10);
     if (cres < 0)
     {
         cerr = WSAGetLastError();
         if (cerr == 0x2733)
         {
-            ret->m0 = 0;
+            ret->m_enum = 0;
             return ret;
         }
         self->close();
         tail_p2:
-        ret->m0 = 1;
+        ret->m_enum = 1;
     return ret;
 }
-    (*(decltype(ret->m0)*)(ret + 0x0)) = 0;
+    (*(decltype(ret->m_enum)*)(ret + 0x0)) = 0;
     return ret;
 }
 }   // namespace ns_hkBsdSocket_connect
@@ -288,29 +288,29 @@ doconnect:
 // @f4 0x141a60760  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:322
 namespace ns_hkBsdSocket_asyncSelect {
 struct Object;
-struct Object2;
+struct hkResult;
 
 struct Object
 {
     uint8_t pad0[0x40];
-    void* m40; // +0x40
+    void* m_socket; // +0x40
 };
 
-struct Object2
+struct hkResult
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 extern "C" __declspec(dllimport) int __stdcall WSAAsyncSelect(void*, void*, int, int);
 
-void* hkBsdSocket_asyncSelect(Object* apArg1, Object2* apArg2, void* notificationHandle, int message, int events)
+void* hkBsdSocket_asyncSelect(Object* apArg1, hkResult* apArg2, void* notificationHandle, int message, int events)
 {
-    if ((WSAAsyncSelect(apArg1->m40, notificationHandle, message, ((events & 0xc) * 4) | (events & 3))) != 0)
+    if ((WSAAsyncSelect(apArg1->m_socket, notificationHandle, message, ((events & 0xc) * 4) | (events & 3))) != 0)
     {
-        apArg2->m0 = 1;
+        apArg2->m_enum = 1;
         return apArg2;
     }
-    apArg2->m0 = 0;
+    apArg2->m_enum = 0;
     return apArg2;
 }
 }   // namespace ns_hkBsdSocket_asyncSelect
@@ -453,13 +453,13 @@ void hkBsdGetAddressString(void* object)
 
 // @f4 0x141a60f00  Havok/common/base/system/io/platform/bsd/hkBsdSocket.cpp:250
 namespace ns_hkIsDigit {
-struct CharClass {
-    bool isDigit;
+struct hkBool {
+    bool m_bool;
 };
 
-CharClass* hkIsDigit(CharClass* self, uint32_t c)
+hkBool* hkIsDigit(hkBool* self, uint32_t c)
 {
-    self->isDigit = (uint32_t)(c - 0x30) <= 9;
+    self->m_bool = (uint32_t)(c - 0x30) <= 9;
     return self;
 }
 }   // namespace ns_hkIsDigit

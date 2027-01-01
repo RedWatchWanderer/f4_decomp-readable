@@ -36,11 +36,11 @@ template <class T>
 class NiTFlags
 {
 public:
-    unsigned short m_usFlags;       // 0x00
+    unsigned short Flags;       // 0x00
 
     bool GetBit(unsigned int uiBit) const
     {
-        return ((m_usFlags >> uiBit) & 1) != 0;
+        return ((Flags >> uiBit) & 1) != 0;
     }
 };
 
@@ -134,13 +134,13 @@ struct NiPoint3 {
   }
 };
 struct NiQuatTransform {
-  NiPoint3 translation;
-  NiQuaternion rotation;
-  float scale;
+  NiPoint3 m_kTranslate;
+  NiQuaternion m_kRotate;
+  float m_fScale;
   void invalidate() {
-    translation.x = -FLT_MAX;
-    rotation.x = -FLT_MAX;
-    scale = -FLT_MAX;
+    m_kTranslate.x = -FLT_MAX;
+    m_kRotate.x = -FLT_MAX;
+    m_fScale = -FLT_MAX;
   }
 };
 extern const NiPoint3 NiInterpolator_INVALID_POINT3;
@@ -183,9 +183,9 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* pkInterpTarget,
       kValue.invalidate();
       return false;
     }
-    kValue.translation = position;
+    kValue.m_kTranslate = position;
     if (follow())
-      kValue.rotation = rotation;
+      kValue.m_kRotate = rotation;
     return true;
   }
   if (!percent)
@@ -221,9 +221,9 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* pkInterpTarget,
   NiAnimationKey_ms_interps_6[type](fNormTime.fraction, keys + ui1 * stride,
                       keys + second * stride, fNormTime.point);
   position = fNormTime.point;
-  kValue.translation = position;
+  kValue.m_kTranslate = position;
   if (follow())
-    kValue.rotation = rotation;
+    kValue.m_kRotate = rotation;
   lastUpdate = sampleTime;
   return true;
 }

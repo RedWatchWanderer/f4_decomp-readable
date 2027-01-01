@@ -320,20 +320,20 @@ public:
     virtual ~MemoryHeap();
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t SelfSize;
     uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t OwnerThreadId;
+    uint64_t pAutoRelease;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
+    uint64_t Info_Desc_MinAlign;
+    uint64_t Info_Desc_Granularity;
+    uint64_t Info_Desc_Reserve;
+    uint64_t Info_Desc_Threshold;
+    uint64_t Info_Desc_Limit;
+    uint64_t Info_Desc_HeapId;
+    uint64_t Info_Desc_Arena;
+    uint64_t Info_pParent;
+    uint64_t Info_pName;
     uint64_t unk88;
     uint64_t unk90;
     Lock HeapLock;           // 98
@@ -1076,7 +1076,7 @@ public:
     virtual unsigned __int64 GetFootprint() const;
 
     unsigned char m_pad_0008[0x98 - 0x08];                   // +0x008
-    mutable CRITICAL_SECTION m_Lock;                        // +0x098
+    mutable CRITICAL_SECTION HeapLock;                        // +0x098
     unsigned char m_pad_00C0[0xC8 - 0xC0];                  // +0x0C0
     HeapPT::AllocEngine* pEngine;                           // +0x0C8
 };
@@ -1085,7 +1085,7 @@ public:
 // src: PC_PDB_2019 0x1421207f0
 unsigned __int64 Scaleform::MemoryHeapPT::GetFootprint() const
 {
-    CriticalSectionGuard kGuard(m_Lock);
+    CriticalSectionGuard kGuard(HeapLock);
 
     return pEngine->GetFootprint();
 }
@@ -1548,7 +1548,7 @@ public:
     virtual unsigned __int64 GetUsedSpace() const;
 
     unsigned char m_pad_0008[0x98 - 0x08];                   // +0x008
-    mutable CRITICAL_SECTION m_Lock;                        // +0x098
+    mutable CRITICAL_SECTION HeapLock;                        // +0x098
     unsigned char m_pad_00C0[0xC8 - 0xC0];                  // +0x0C0
     HeapPT::AllocEngine* pEngine;                           // +0x0C8
 };
@@ -1557,7 +1557,7 @@ public:
 // src: PC_PDB_2019 0x142120c30
 unsigned __int64 Scaleform::MemoryHeapPT::GetUsedSpace() const
 {
-    CriticalSectionGuard kGuard(m_Lock);
+    CriticalSectionGuard kGuard(HeapLock);
 
     return pEngine->GetUsedSpace();
 }
@@ -1840,7 +1840,7 @@ struct Locker
 struct HeapRoot
 {
     uint8_t pad0[0x888];
-    Lock lock;
+    Lock RootLock;
 };
 
 extern HeapRoot* Scaleform_HeapPT_GlobalRoot;
@@ -1887,21 +1887,21 @@ struct MemoryHeapPT
     MemoryHeapPT* pPrev;
     MemoryHeapPT* pNext;
     uint8_t pad18[0x8];
-    volatile uint32_t refCount;
+    volatile uint32_t RefCount;
     uint8_t pad24[0x54];
-    MemoryHeapPT* pOwner;
+    MemoryHeapPT* Info_pParent;
     uint8_t pad80[0x18];
-    Lock lock;
+    Lock HeapLock;
 };
 
 void MemoryHeapPT::Release()
 {
-    MemoryHeapPT* owner = pOwner;
+    MemoryHeapPT* owner = Info_pParent;
     if (owner)
     {
-        Locker lock1(&owner->lock);
-        Locker lock2(&Scaleform_HeapPT_GlobalRoot->lock);
-        if (--refCount == 0)
+        Locker lock1(&owner->HeapLock);
+        Locker lock2(&Scaleform_HeapPT_GlobalRoot->RootLock);
+        if (--RefCount == 0)
         {
             vf32();
             pPrev->pNext = pNext;
@@ -1915,8 +1915,8 @@ void MemoryHeapPT::Release()
     }
     else
     {
-        Locker lock2(&Scaleform_HeapPT_GlobalRoot->lock);
-        --refCount;
+        Locker lock2(&Scaleform_HeapPT_GlobalRoot->RootLock);
+        --RefCount;
     }
     if (owner)
     {
@@ -2084,7 +2084,7 @@ struct MemoryHeap {
     virtual void v32(); virtual void checkIntegrity();
 };
 struct ItemBase { void* vt; ListNode node; };
-struct Timer { char pad[0x28]; void* arg; char pad2[8]; char clock[8]; void Scaleform_HeapPT_FreeBin_CheckIntegrity(void*); };
+struct Timer { char pad[0x28]; void* Allocator_MinAlignShift; char pad2[8]; char Allocator_Bin_ListBin1_Mask[8]; void Scaleform_HeapPT_FreeBin_CheckIntegrity(void*); };
 inline MemoryHeap* ToItem(ListNode* n) { return n ? (MemoryHeap*)((char*)n - 8) : 0; }
 struct Locker {
     CRITICAL_SECTION* cs;
@@ -2092,13 +2092,13 @@ struct Locker {
     ~Locker() throw() { LeaveCriticalSection(cs); }
 };
 struct MemoryHeapPT {
-    char pad[0x88]; ListNode root; CRITICAL_SECTION cs; void* pad3; Timer* timer;
+    char pad[0x88]; ListNode root; CRITICAL_SECTION cs; void* pad3; Timer* pEngine;
     void Scaleform_MemoryHeapPT_checkIntegrity();
 };
 void Scaleform_HeapPT_FreeBin_CheckIntegrity(void*, void*);
 void MemoryHeapPT::Scaleform_MemoryHeapPT_checkIntegrity() {
     Locker lock(&cs);
-    Scaleform_HeapPT_FreeBin_CheckIntegrity(timer->clock, timer->arg);
+    Scaleform_HeapPT_FreeBin_CheckIntegrity(pEngine->Allocator_Bin_ListBin1_Mask, pEngine->Allocator_MinAlignShift);
     for (MemoryHeap* p = (MemoryHeap*)root.next; p != ToItem(&root); p = (MemoryHeap*)((ItemBase*)p)->node.next) p->checkIntegrity();
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_checkIntegrity
@@ -2133,7 +2133,7 @@ struct AllocEngine
 
 struct CriticalSection
 {
-    uint64_t opaque[5];
+    uint64_t cs[5];
 };
 
 extern "C" __declspec(dllimport) void EnterCriticalSection(CriticalSection* section);
@@ -2162,26 +2162,26 @@ struct MemoryHeapPT
     virtual void getUserDebugStats(MemoryHeap::RootStats* stats) const;
 
     uint64_t pad08[6];
-    uint32_t flags;
+    uint32_t Info_Desc_Flags;
     uint32_t pad3c;
     uint64_t pad40[8];
-    uint64_t endSentinel;
+    uint64_t Info_pName;
     uint64_t marker;
     DebugNode* head;
-    CriticalSection criticalSection;
+    CriticalSection HeapLock;
     uint64_t padC0;
-    HeapPT::AllocEngine* engine;
+    HeapPT::AllocEngine* pEngine;
 };
 }
 
 void Scaleform::MemoryHeapPT::getUserDebugStats(MemoryHeap::RootStats* stats) const // src: PC_PDB_2019 0x142121250
 {
-    Scaleform::ScopedLock lock(&const_cast<MemoryHeapPT*>(this)->criticalSection);
+    Scaleform::ScopedLock lock(&const_cast<MemoryHeapPT*>(this)->HeapLock);
 
-    if (this->flags & 0x1000)
+    if (this->Info_Desc_Flags & 0x1000)
     {
-        stats->UserDebugFootprint += Scaleform_HeapPT_AllocEngine_GetFootprint(this->engine);
-        stats->UserDebugUsedSpace += Scaleform_HeapPT_AllocEngine_GetUsedSpace(this->engine);
+        stats->UserDebugFootprint += Scaleform_HeapPT_AllocEngine_GetFootprint(this->pEngine);
+        stats->UserDebugUsedSpace += Scaleform_HeapPT_AllocEngine_GetUsedSpace(this->pEngine);
     }
 
     Scaleform::DebugNode* node = this->head;

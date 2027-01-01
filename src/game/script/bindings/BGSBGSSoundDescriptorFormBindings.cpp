@@ -36,7 +36,7 @@ PairB220* BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_ctor(PairB220* self,
 // @f4 0x14144d440  bsmain/BSModelDB.h:365
 // An intrusive handle whose first word holds the controlled object, or null when empty.
 struct RefHandle {
-    void* object;
+    void* hHandle;
 };
 
 struct HandleOwner {
@@ -53,13 +53,13 @@ bool BGSBGSSoundDescriptorFormBindings_lambda_3763db3e_operator_call(HandleOwner
 {
     NotifyFn otherFn = &BSTSmartPointerPrivate_IfHelperDummy;
     NotifyFn pendingFn = otherFn;
-    if (!owner->pending->object)
+    if (!owner->pending->hHandle)
         pendingFn = nullptr;
-    if (!other->object)
+    if (!other->hHandle)
         otherFn = nullptr;
     if (otherFn == pendingFn)
-        owner->current->object = other;
-    return owner->current->object == nullptr;
+        owner->current->hHandle = other;
+    return owner->current->hHandle == nullptr;
 }
 
 // @f4 0x14144d620  game/script/bindings/BGSBGSSoundDescriptorFormBindings.cpp:67
@@ -234,14 +234,14 @@ public:
 
 class BSSoundHandle {
 public:
-    BSSoundHandle() : soundID(0xffffffff), assumeSuccess(false), state(0) {}
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
 
     void SetObjectToFollow(NiAVObject* object) throw();
     bool Play() throw();
 
-    uint32_t soundID;
-    bool assumeSuccess;
-    int8_t state;
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    int8_t eState;
 };
 
 class TESFormBase {
@@ -467,9 +467,9 @@ class IVirtualMachine;
 }
 
 struct BSSoundHandle {
-    uint32_t id;
+    uint32_t iSoundID;
     uint8_t bAssumeSuccess;
-    uint8_t field04_hi;
+    uint8_t eState;
 };
 
 struct CachedErrorMessage {
@@ -495,8 +495,8 @@ void st_Sound_StopInstance(BSScript::IVirtualMachine* apVM, unsigned int auiStac
     void* message;
 
     if (arg1 != 0) {
-        hsoundHandle.id = arg1;
-        hsoundHandle.bAssumeSuccess = 0x0; hsoundHandle.field04_hi = 0x0;
+        hsoundHandle.iSoundID = arg1;
+        hsoundHandle.bAssumeSuccess = 0x0; hsoundHandle.eState = 0x0;
         BSSoundHandle_Stop(&hsoundHandle);
         return;
     }
@@ -541,7 +541,7 @@ namespace GameScript {
 namespace {
 
 struct SoundHandle {
-    uint32_t handle;
+    uint32_t iSoundID;
     uint8_t pad04;
     uint8_t pad04_hi;
 };
@@ -558,7 +558,7 @@ void st_Sound_SetInstanceVolume(BSScript::IVirtualMachine* apVM, unsigned int au
     unsigned int stackId = auiStackID;
     if (arg1 != 0) {
         SoundHandle hsoundHandle;
-        hsoundHandle.handle = arg1;
+        hsoundHandle.iSoundID = arg1;
         hsoundHandle.pad04 = 0x0; hsoundHandle.pad04_hi = 0x0;
         BSSoundHandle_SetVolume(&hsoundHandle, arg2);
         return;
@@ -580,13 +580,13 @@ void st_Sound_SetInstanceVolume(BSScript::IVirtualMachine* apVM, unsigned int au
 
 // @f4 0x14144d960  game/script/bindings/BGSBGSSoundDescriptorFormBindings.cpp:141
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 132 as "Sound".  src: STRING "Sound"
 void GameScript_BindBGSSoundDescriptorFormTypeToScript(Holder* holder)
 {
-    holder->sink->Report(132, "Sound");
+    holder->pPtr->Report(132, "Sound");
 }
 
 // @f4 0x14144d980  game/script/bindings/BGSBGSSoundDescriptorFormBindings.cpp:148
@@ -658,16 +658,16 @@ public:
 
 struct NativeFunctionBase {
   const NativeDispatch *dispatch;
-  unsigned references;
-  const char *functionName;
-  const char *objectName;
-  const char *stateName;
-  ParameterType result;
-  ParameterList parameters;
-  bool isStatic;
-  bool callableFromTasklets, isLatent;
-  unsigned userFlags;
-  const char *documentation;
+  unsigned uiRefCount;
+  const char *sName;
+  const char *sObjName;
+  const char *sStateName;
+  ParameterType kRetType;
+  ParameterList kDescTable;
+  bool bStatic;
+  bool bCallableFromTasklet, bLatent;
+  unsigned uiUserFlags;
+  const char *sDocString;
   NativeFunctionBase() {}
   static void *operator new(size_t size) throw() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -696,12 +696,12 @@ extern void BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_c
 
 struct PlayNative : NativeFunctionBase { PlayCallback callback; };
 struct WaitNative : NativeFunctionBase {
-    WaitCallback callback;
+    WaitCallback pStub;
     WaitNative(PapyrusVM** machine) throw() {
         BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(this, "PlayAndWait", "Sound", GameScript_latentMem_Sound_PlayAndWait, machine);
         dispatch = &BSScript_NativeLatentFunction1_vftable_BGSSoundDescriptorForm;
-        result = ParameterType(5);
-        isLatent = true;
+        kRetType = ParameterType(5);
+        bLatent = true;
     }
 };
 
@@ -712,9 +712,9 @@ template<class Callback> struct StaticSoundNative : NativeFunctionBase {
         dispatch = &table;
         callback = cb;
         MemoryContext context(ScriptTypes);
-        result = ParameterType(0);
-        parameters.entries[0].type = ParameterType(3);
-        if (arity == 2) parameters.entries[1].type = ParameterType(4);
+        kRetType = ParameterType(0);
+        kDescTable.entries[0].type = ParameterType(3);
+        if (arity == 2) kDescTable.entries[1].type = ParameterType(4);
         context.restore();
     }
 };
@@ -889,7 +889,7 @@ struct NativeFunction
 {
 	void** vptr;
 	char pad08[0x20];
-	TypeInfo kReturn;
+	TypeInfo kRetType;
 	VDescTable kParams;
 	char pad38[0x18];
 	void* pCallback;
@@ -902,7 +902,7 @@ NativeFunction* BSScript_NativeFunction2_ctor_BGSBGSSoundDescriptorFormBindings(
 	apThis->vptr = BSScript_NativeFunction2_vftable_uint_float;
 	{
 		ContextScope kScope(0x12);
-		apThis->kReturn = TypeInfo(0);
+		apThis->kRetType = TypeInfo(0);
 		VDescTable& kArray = apThis->kParams;
 		kArray[0].kType = TypeInfo(3);
 		kArray[1].kType = TypeInfo(4);
@@ -946,9 +946,9 @@ public: // members
 
     const void* vtable;
     char header[0x20];
-    TypeInfo latentReturnType;
+    TypeInfo kRetType;
     char unk30[0x12];
-    bool isLatent;
+    bool bLatent;
 };
 }
 
@@ -963,8 +963,8 @@ BGSSoundDescriptorFormLatentNativeFunction1::BGSSoundDescriptorFormLatentNativeF
     BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(this, asName, asObjName, apStub, apVM);
     vtable = &BSScript_NativeLatentFunction1_vftable_BGSSoundDescriptorForm;
     apVM = TypeInfo(5); // the forwarded argument is dead here and holds the latent return type
-    latentReturnType = apVM;
-    isLatent = true;
+    kRetType = apVM;
+    bLatent = true;
 }
 }
 }   // namespace ns_BSScript_NativeLatentFunction1_ctor_BGSSoundDescriptorForm
@@ -1068,49 +1068,49 @@ void* BSScript_NativeLatentFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm
 // @f4 0x14144e4c0  bsscript/bsscriptnativefunctionimpl.inl:130
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings {
 union NodeHead {
-    uint64_t whole;
+    uint64_t uData;
     uint32_t low;
 };
 
-struct SwapNode {
-    NodeHead head;
-    uint64_t tail;
+struct BSScript_Variable {
+    NodeHead VarType;
+    uint64_t uiValue;
 };
 
-extern SwapNode BSScript_Variable_QNoneValue_noneVar;
+extern BSScript_Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
-extern void BSScript_Variable_Assign(SwapNode* destination, SwapNode* source);
-extern void BSScript_Variable_Cleanup(SwapNode* node);
+extern void BSScript_Variable_Assign(BSScript_Variable* destination, BSScript_Variable* source);
+extern void BSScript_Variable_Cleanup(BSScript_Variable* node);
 extern void atexit_atonexit(void* cleanup);
 extern void atexit_BSScript_Variable_QNoneValue_noneVar_address();
 
 bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(void* arg1, void (*apStub)(void*, int, int, int, float),
-                   int p1, float p2, void* apVM, int auiStackID, SwapNode* arRetValue)
+                   int p1, float p2, void* apVM, int auiStackID, BSScript_Variable* arRetValue)
 {
     apStub(apVM, auiStackID, 0, p1, p2);
 
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
-        BSScript_Variable_QNoneValue_noneVar.head.whole = 0;
-        BSScript_Variable_QNoneValue_noneVar.head.low = 0;
-        BSScript_Variable_QNoneValue_noneVar.tail = 0;
+        BSScript_Variable_QNoneValue_noneVar.VarType.uData = 0;
+        BSScript_Variable_QNoneValue_noneVar.VarType.low = 0;
+        BSScript_Variable_QNoneValue_noneVar.uiValue = 0;
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
         atexit_atonexit(&atexit_BSScript_Variable_QNoneValue_noneVar_address);
     }
 
-    SwapNode local;
-    local.head.whole = 0;
-    local.head.low = 0;
-    local.tail = 0;
+    BSScript_Variable local;
+    local.VarType.uData = 0;
+    local.VarType.low = 0;
+    local.uiValue = 0;
     BSScript_Variable_Assign(&local, &BSScript_Variable_QNoneValue_noneVar);
 
-    uint64_t oldFirst = arRetValue->head.whole;
-    arRetValue->head.whole = local.head.whole;
-    local.head.whole = oldFirst;
+    uint64_t oldFirst = arRetValue->VarType.uData;
+    arRetValue->VarType.uData = local.VarType.uData;
+    local.VarType.uData = oldFirst;
 
-    uint64_t incoming = arRetValue->tail;
-    uint64_t outgoing = local.tail;
-    local.tail = incoming;
-    arRetValue->tail = outgoing;
+    uint64_t incoming = arRetValue->uiValue;
+    uint64_t outgoing = local.uiValue;
+    local.uiValue = incoming;
+    arRetValue->uiValue = outgoing;
 
     BSScript_Variable_Cleanup(&local);
     return true;
@@ -1150,36 +1150,36 @@ struct TypeInfo
 };
 
 // A script variable: a type word and a value word. Releases its contents when it goes out of scope.
-struct LocalVariable
+struct BSScript_Variable
 {
 	enum { kRawTypeBool = 5 };
 
 	// Builds a boolean variable.
-	explicit LocalVariable(int abValue)
+	explicit BSScript_Variable(int abValue)
 	{
 		uiValue = 0;
-		kType = TypeInfo(kRawTypeBool);
+		VarType = TypeInfo(kRawTypeBool);
 		SetBool(static_cast<uint8_t>(abValue));
 	}
 
-	~LocalVariable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+	~BSScript_Variable() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
 
 	// Stores a boolean when the variable has the boolean type.
 	void SetBool(uint8_t abValue)
 	{
-		if (kType.BSScript_TypeInfo_GetRawType() == kRawTypeBool)
+		if (VarType.BSScript_TypeInfo_GetRawType() == kRawTypeBool)
 			uiValue = abValue != 0;
 	}
 
 	// Takes over the other variable's contents by exchanging them with its own.
-	LocalVariable& operator=(LocalVariable&& arOther)
+	BSScript_Variable& operator=(BSScript_Variable&& arOther)
 	{
-		std::swap(arOther.kType, kType);
+		std::swap(arOther.VarType, VarType);
 		std::swap(arOther.uiValue, uiValue);
 		return *this;
 	}
 
-	TypeInfo kType;  // 00
+	TypeInfo VarType;  // 00
 	uint64_t uiValue;          // 08
 };
 
@@ -1188,15 +1188,15 @@ void* BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable(const void*
 
 // Resolves the bound object, calls the native stub on it with the one argument and stores the boolean
 // result in arRetValue. Returns false when the object cannot be resolved.
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_bool_TESObjectREFR(LocalVariable& arSelf,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_bool_TESObjectREFR(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine*, unsigned int, Self*, const Param&), const Param& p1,
-	VirtualMachine* apVM, unsigned int auiStackID, LocalVariable& arRetValue)
+	VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self* self = static_cast<Self*>(BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable(&arSelf, apVM));
 	bool bSuccess = false;
 	if (self) {
 		bSuccess = true;
-		LocalVariable kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self, p1));
+		BSScript_Variable kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, self, p1));
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;
@@ -1206,45 +1206,45 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_bool_T
 // @f4 0x14144e660  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_HasStub_BGSSoundDescriptorForm_TESObjectREFR {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_HasStub_BGSSoundDescriptorForm_TESObjectREFR(Attached12ed* self)
+bool BSScript_NativeFunction1_HasStub_BGSSoundDescriptorForm_TESObjectREFR(BSScript_NativeFunction1* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_HasStub_BGSSoundDescriptorForm_TESObjectREFR
 
 // @f4 0x14144e670  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_HasStub_BGSSoundDescriptorForm_bool {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction1 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction1_HasStub_BGSSoundDescriptorForm_bool(Attached12ed* self)
+bool BSScript_NativeFunction1_HasStub_BGSSoundDescriptorForm_bool(BSScript_NativeFunction1* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction1_HasStub_BGSSoundDescriptorForm_bool
 
 // @f4 0x14144e680  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_uint_float {
 // Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
+struct BSScript_NativeFunction2 {
     unsigned long long f0000[10];
-    void* attached;              // 0x50
+    void* pStub;              // 0x50
 };
 
 // True while the attached resource is live.
-bool BSScript_NativeFunction2_HasStub_uint_float(Attached12ed* self)
+bool BSScript_NativeFunction2_HasStub_uint_float(BSScript_NativeFunction2* self)
 {
-    return self->attached != NULL;
+    return self->pStub != NULL;
 }
 }   // namespace ns_BSScript_NativeFunction2_HasStub_uint_float
 
@@ -1345,14 +1345,14 @@ class Stack;
 
 // One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
 struct StackFrame {
-    Stack* parent;
-    StackFrame* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
-    uint32_t ip;
-    uint64_t selfType;
-    uint64_t selfValue;
-    uint32_t size;
+    Stack* rkParent;
+    StackFrame* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
+    uint32_t uiIP;
+    uint64_t kSelf_VarType;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 // A native Papyrus function with one argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
@@ -1366,15 +1366,15 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t sName;
+    uint64_t sObjName;
+    uint64_t sStateName;
+    uint64_t kRetType;
+    uint64_t kDescTable_pEntries;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    Callback callback;
+    uint64_t sDocString;
+    Callback pStub;
 };
 
 }  // namespace BSScript
@@ -1392,9 +1392,9 @@ template <class Base, class R, class A1>
 bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& arSelf, IVirtualMachine& arVM, uint32_t auiStackID,
                                                        Variable& arRetVal, const StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    A1 p1 = 0 < arStackFrame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint), arVM) : A1();
-    return BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_TESObjectREFR_0(arSelf, callback, p1, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    A1 p1 = 0 < arStackFrame.uiSize ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint), arVM) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundDescriptorForm_TESObjectREFR_0(arSelf, pStub, p1, arVM, auiStackID, arRetVal);
 }
 
 template bool NativeFunction1<BGSSoundDescriptorForm, unsigned int, TESObjectREFR*>::MarshallAndDispatch(
@@ -1447,7 +1447,7 @@ struct NativeFunction
     unsigned int unk38;
     unsigned int unk3c;
     unsigned int unk40;
-    unsigned int unk44;
+    unsigned int uiUserFlags;
     unsigned int unk48;
     unsigned int unk4c;
     __int64 pStub;         // src: PDB 1.10.155
@@ -1482,7 +1482,7 @@ class Stack;
 
 class Variable {
 public:
-    uint64_t type;
+    uint64_t VarType;
     union {
         int32_t i;
         uint32_t u;
@@ -1490,20 +1490,20 @@ public:
         bool b;
         void* p;
         uint64_t raw;
-    } value;
+    } uiValue;
 };
 
 class StackFrame {
 public:
-    Stack* parent;
-    void* previousFrame;
-    void* owningFunction;
-    void* owningObjectType;
+    Stack* rkParent;
+    void* pPreviousFrame;
+    void* pOwningFunction;
+    void* pOwningObjectType;
     void* instructions;
     uint32_t instructionCount;
     uint32_t ip;
-    uint64_t extra;
-    uint32_t size;
+    uint64_t kSelf_uiValue;
+    uint32_t uiSize;
 };
 
 } // namespace BSScript
@@ -1516,11 +1516,11 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBind
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->uiValue.f : 0.0f;
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->uiValue.i < 0 ? 0 : v->uiValue.i) : 0;
 }
 
 namespace BSScript {
@@ -1532,7 +1532,7 @@ public:
     bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
 
     uint64_t vtable_placeholder[9];
-    void* callback;
+    void* pStub;
 };
 
 } // namespace BSScript
@@ -1545,10 +1545,10 @@ bool BSScript::NativeFunction2<BSScript::StaticFunctionTag, void, unsigned int, 
     BSScript::Variable& arRetVal,
     const BSScript::StackFrame& arStackFrame) const
 {
-    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.parent, &arStackFrame);
-    uint32_t arg1 = 0 < arStackFrame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 0, uipageHint)) : 0u;
-    float arg2 = 1 < arStackFrame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.parent, &arStackFrame, 1, uipageHint)) : 0.0f;
-    return BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(arSelf, callback, arg1, arg2, arVM, auiStackID, arRetVal);
+    uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
+    uint32_t arg1 = 0 < arStackFrame.uiSize ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 0, uipageHint)) : 0u;
+    float arg2 = 1 < arStackFrame.uiSize ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(arStackFrame.rkParent, &arStackFrame, 1, uipageHint)) : 0.0f;
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(arSelf, pStub, arg1, arg2, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSSoundDescriptorFormBindings
 

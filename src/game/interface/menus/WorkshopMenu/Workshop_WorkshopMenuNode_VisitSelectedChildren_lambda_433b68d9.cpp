@@ -23,8 +23,8 @@ class BGSKeywordForm : public BaseFormComponent {
 
     // The art object passes the secondary subobject directly, without a nullable base conversion.
     IKeywordFormBase keywordInterface;
-    BGSKeyword **ppKeywords;
-    unsigned int numKeywords;
+    BGSKeyword **pKeywordsA;
+    unsigned int uiNumKeywords;
 };
 
 class BGSArtObject : public TESForm {
@@ -54,34 +54,34 @@ extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 struct SelectItem;
 extern int WorkshopMenu_lambda_433b68d9_operator_call(const SelectItem *, TESForm *, unsigned short, unsigned short, unsigned, bool);
 struct WireVisitor {
-    SelectItem &add;
-    WorkshopMenuNode *&node;
-    bool &visible;
-    unsigned short &column;
+    SelectItem &arForEachFunc;
+    WorkshopMenuNode *&pnode;
+    bool &abVisible;
+    unsigned short &uicolumn;
 };
 extern void TESDataHandler_ForEachFormOfType_lambda_bd00ecd3(TESDataHandler *, int, const WireVisitor &);
 struct RecipeVisitor {
-    WorkshopMenuNode *&parent;
-    SelectItem &add;
-    WorkshopMenuNode *owner;
-    unsigned &index;
-    unsigned short &column;
-    bool &visible;
-    bool &found;
+    WorkshopMenuNode *&pnode;
+    SelectItem &arForEachFunc;
+    WorkshopMenuNode *__this;
+    unsigned &uiindex;
+    unsigned short &uicolumn;
+    bool &abVisible;
+    bool &bfound;
 };
 extern int WorkshopMenu_lambda_6287f404_operator_call(const RecipeVisitor *, TESForm *);
 struct KeywordVisitor {
-    BGSArtObject *&art;
-    bool &special;
-    SelectItem &add;
-    TESForm *&form;
-    WorkshopMenuNode *const &owner;
-    unsigned &index;
-    bool &visible;
-    unsigned short &column;
-    unsigned short &row;
-    bool &found;
-    int &result;
+    BGSArtObject *&partObj;
+    bool &biconSpecialCase;
+    SelectItem &arForEachFunc;
+    TESForm *&apForm;
+    WorkshopMenuNode *const &__this;
+    unsigned &uiindex;
+    bool &abVisible;
+    unsigned short &uicolumn;
+    unsigned short &auiRow;
+    bool &bfound;
+    int &eresult;
 };
 extern void BGSKeywordForm_ForEachKeyword_lambda_000af948(const BGSKeywordForm *, const KeywordVisitor &);
 

@@ -114,7 +114,7 @@ struct NiUpdateData
     float fTime;            // 0x00
     NiCamera* pCamera;          // 0x08
     void* pUpdateParent;    // 0x10
-    unsigned int uiFlags;   // 0x18
+    unsigned int FadeNodeDepth;   // 0x18
 };
 
 void ProcessForwardableRequest(void* apObject, void* apData);

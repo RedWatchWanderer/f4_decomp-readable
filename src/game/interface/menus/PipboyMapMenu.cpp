@@ -53,7 +53,7 @@ namespace ns_PipboyMapMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -65,11 +65,11 @@ bool PipboyMapMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -250,11 +250,11 @@ struct PipboyMapMenu
 {
     void* m_pVtable;              // +0x00
     uint8_t m_auGap08[0x10];
-    BSScaleformExternalTexture m_sink;       // +0x18
-    void* m_pOverflowList;        // +0x30
-    uint32_t m_uiFlags;           // +0x38
+    BSScaleformExternalTexture WorldMapTexture;       // +0x18
+    void* MapPageObj_pObjectInterface;        // +0x30
+    uint32_t MapPageObj_Type;           // +0x38
     uint8_t m_auGap3c[0x04];
-    void* m_pOverflowExtra;       // +0x40
+    void* MapPageObj_mValue;       // +0x40
 };
 
 extern "C" void nsPipboy_LocalMap_DestroyRenderer(void* self);
@@ -278,7 +278,7 @@ void PipboyMapMenu_Destroy(PipboyMapMenu* self)
     *(void**)self = PipboyMapMenu_vftable;
 
     nsPipboy_LocalMap_DestroyRenderer(self);
-    BSScaleformExternalTexture_ReleaseTexture(&self->m_sink);
+    BSScaleformExternalTexture_ReleaseTexture(&self->WorldMapTexture);
 
     if (nsPipboy_LocalMap_LocalMapTexture)
     {
@@ -294,15 +294,15 @@ void PipboyMapMenu_Destroy(PipboyMapMenu* self)
         nsPipboy_LocalMap_LocalMapTexture = 0;
     }
 
-    bool bFreeOverflow = (self->m_uiFlags >> 6) & 1;
+    bool bFreeOverflow = (self->MapPageObj_Type >> 6) & 1;
     if (bFreeOverflow)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(self->m_pOverflowList, &self->m_pOverflowList, self->m_pOverflowExtra);
-        self->m_pOverflowList = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(self->MapPageObj_pObjectInterface, &self->MapPageObj_pObjectInterface, self->MapPageObj_mValue);
+        self->MapPageObj_pObjectInterface = 0;
     }
 
-    self->m_uiFlags = 0;
-    BSScaleformExternalTexture_dtor(&self->m_sink);
+    self->MapPageObj_Type = 0;
+    BSScaleformExternalTexture_dtor(&self->WorldMapTexture);
     *(void**)self = BSTEventSink_PipboyValueChangedEvent_vftable;
 }
 }   // namespace ns_PipboyMapMenu_dtor
@@ -393,10 +393,10 @@ union SubFlags
 // The sub-record.  src: reasoned name
 struct Value
 {
-    void* m_p0;           // 0x00
-    SubFlags m_flags;     // 0x08
+    void* pObjectInterface;           // 0x00
+    SubFlags Type;     // 0x08
     char pad00c[0x04];
-    void* m_p10;          // 0x10
+    void* mValue;          // 0x10
 };
 
 // The object being reset.  src: reasoned name
@@ -412,14 +412,14 @@ struct PipboyMapMenu
 void PipboyMapMenu::ClearMapPageObj()
 {
     Value* sub = &MapPageObj;
-    bool release = sub->m_flags.b6;
+    bool release = sub->Type.b6;
     if (release)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->m_p0, sub, sub->m_p10);
-        sub->m_p0 = NULL;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->pObjectInterface, sub, sub->mValue);
+        sub->pObjectInterface = NULL;
     }
 
-    sub->m_flags.m_uValue = 1;
+    sub->Type.m_uValue = 1;
 }
 }   // namespace ns_PipboyMapMenu_ClearMapPageObj
 
@@ -608,9 +608,9 @@ public:
 class PipboyMapMenu : public PipboySubMenu
 {
 public:
-    uint64_t worldMapTexture00;
+    uint64_t WorldMapTexture_spGamebryoTexture;
     uint64_t worldMapTexture08;
-    uint64_t worldMapTexture10;
+    uint64_t WorldMapTexture_TexturePath;
     Scaleform::GFx::Value MapPageObj;
 
     void CheckPlayerMarker();
@@ -642,9 +642,9 @@ struct ContextSave {
 };
 
 struct Value {
-    void* data;
+    void* pObjectInterface;
     void* unk08;
-    void* range;
+    void* mValue;
 };
 
 struct PipboyMapMenu {
@@ -662,8 +662,8 @@ void PipboyMapMenu_UpdatePowerArmorMarker(PipboyMapMenu* self, Value* source, vo
 void PipboyMapMenu::PipboyMapMenu_UpdateMarkers(Value* arMarkerArray, int32_t aeScope)
 {
     ContextSave context(0x44);
-    Scaleform_GFx_Value_ObjectInterface_RemoveElements(arMarkerArray->data, arMarkerArray->range, 0, -1);
-    void* pmovie = ((void**)arMarkerArray->data)[1];
+    Scaleform_GFx_Value_ObjectInterface_RemoveElements(arMarkerArray->pObjectInterface, arMarkerArray->mValue, 0, -1);
+    void* pmovie = ((void**)arMarkerArray->pObjectInterface)[1];
     switch (aeScope) {
     case MapMarker::MS_WORLD:
         PipboyMapMenu_UpdateTravelLocationMarkers(this, arMarkerArray, pmovie);
@@ -701,41 +701,41 @@ struct GlobalMgr {
 
 extern GlobalMgr* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
-struct Result {
-    void* target;
-    uint32_t flags;
+struct Scaleform_GFx_Value {
+    void* pObjectInterface;
+    uint32_t Type;
     uint8_t padc[0x4];
-    void* extra;
+    void* mValue;
     uint8_t pad18[0x10];
 };
 
 struct Ctx {
-    void** pArg3;
-    Result* pRes;
-    void* arg2;
+    void** apMovie;
+    Scaleform_GFx_Value* sfDoorMarker;
+    void* arMarkerArray;
 };
 
 int PipboyMapMenu_lambda_8c8900bb_operator_call(Ctx* ctx, Entry* entry);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* target, Result* res, void* extra);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* target, Scaleform_GFx_Value* res, void* extra);
 
 void PipboyMapMenu_UpdateDoorMarkers(PipboyMapMenu* self, void* arMarkerArray, void* apMovie)
 {
-    Result sfDoorMarker;
+    Scaleform_GFx_Value sfDoorMarker;
     Ctx ctx;
-    sfDoorMarker.target = 0;
-    sfDoorMarker.flags = 0;
+    sfDoorMarker.pObjectInterface = 0;
+    sfDoorMarker.Type = 0;
 
-    ctx.pArg3 = &apMovie;
-    ctx.pRes = &sfDoorMarker;
-    ctx.arg2 = arMarkerArray;
+    ctx.apMovie = &apMovie;
+    ctx.sfDoorMarker = &sfDoorMarker;
+    ctx.arMarkerArray = arMarkerArray;
 
     for (Entry* entry : BSTSingletonSDMBase_pinstanceS_PipboyDataManager->entries) {
         if (PipboyMapMenu_lambda_8c8900bb_operator_call(&ctx, entry) != 1)
             break;
     }
 
-    if ((uint8_t)(sfDoorMarker.flags >> 6) & 1) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sfDoorMarker.target, &sfDoorMarker, sfDoorMarker.extra);
+    if ((uint8_t)(sfDoorMarker.Type >> 6) & 1) {
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sfDoorMarker.pObjectInterface, &sfDoorMarker, sfDoorMarker.mValue);
     }
 }
 }   // namespace ns_PipboyMapMenu_UpdateDoorMarkers
@@ -804,9 +804,9 @@ struct MarkerData {
 extern MarkerData* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 struct QuestMarkerLambda {
-    Scaleform::GFx::Movie** ppMovie;
-    Scaleform::GFx::Value* pQuestMarker;
-    Scaleform::GFx::Value* pArray;
+    Scaleform::GFx::Movie** apMovie;
+    Scaleform::GFx::Value* sfQuestMarker;
+    Scaleform::GFx::Value* arMarkerArray;
 };
 
 int PipboyMapMenu_lambda_de7ec03b_operator_call(QuestMarkerLambda* self, MapMarker::MARKER_SCOPE* apScope, void* apValue) throw();
@@ -1001,12 +1001,12 @@ struct EventSinkArray {
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
 class LocalBSTEventSource {
 public:
-    LocalBSTEventSource() : notifying(false) {}
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    LocalBSTEventSource() : cNotifying(false) {}
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 extern uint32_t S20_PipboyMapMenu;
@@ -1041,12 +1041,12 @@ struct EventSinkArray {
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
 class LocalBSTEventSource {
 public:
-    LocalBSTEventSource() : notifying(false) {}
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    LocalBSTEventSource() : cNotifying(false) {}
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 extern uint32_t S21_PipboyMapMenu;
@@ -1081,12 +1081,12 @@ struct EventSinkArray {
 // BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
 class LocalBSTEventSource {
 public:
-    LocalBSTEventSource() : notifying(false) {}
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
+    LocalBSTEventSource() : cNotifying(false) {}
+    EventSourceSpinLock mLock;
+    EventSinkArray pSinksA;
+    EventSinkArray pPendingRegistersA;
+    EventSinkArray pPendingUnregistersA;
+    bool cNotifying;
 };
 
 extern uint32_t S22_PipboyMapMenu;
@@ -1111,11 +1111,11 @@ namespace ns_nsPipboy_LocalMap_GetLoadedAreaExtents_bool {
 class TESWorldSpace : public TESForm {
 public:
     void AdjustMapMarkerCoord(NiPoint3& position, bool toWorld);
-    bool HasOwnMapData() const { return (worldFlags & 0x40) != 0; }
+    bool HasOwnMapData() const { return (cFlags & 0x40) != 0; }
 
 private:
     unsigned char worldData[0x68];
-    unsigned char worldFlags;
+    unsigned char cFlags;
 };
 
 class TESObjectREFR : public TESForm {
@@ -1175,16 +1175,16 @@ void nsPipboy_LocalMap_GetLoadedAreaExtents_PipboyMapMenu(void* arMinExtent, voi
 
 // @f4 0x140b88c00  game/interface/menus/PipboyMapMenu.cpp:224
 namespace ns_nsPipboy_LocalMap_InitRenderer {
-struct Object2;
+struct NiPoint3;
 struct Object3;
 struct Object4;
 
 
-struct Object2
+struct NiPoint3
 {
-    float m0;
-    float m4;
-    float m8;
+    float x;
+    float y;
+    float z;
 };
 
 struct Object3
@@ -1220,19 +1220,19 @@ extern "C" void* LocalMapRenderer_ctor(void*, bool);
 extern "C" bool TESObjectREFR_GetInterior(void*);
 extern "C" void* TESObjectREFR_GetWorldSpace(void*);
 extern "C" void TESWorldSpace_AdjustMapMarkerCoord(void*, void*, bool);
-extern "C" void LocalMapCamera_SetInitialPosition(void*, Object2*);
+extern "C" void LocalMapCamera_SetInitialPosition(void*, NiPoint3*);
 extern "C" void LocalMapCamera_SetMinFrustum(void*, float, float);
-extern "C" void nsPipboy_LocalMap_GetLoadedAreaExtents_bool(Object2*, Object2*, int);
-extern "C" void LocalMapCamera_SetExtents(void*, Object2*, Object2*);
+extern "C" void nsPipboy_LocalMap_GetLoadedAreaExtents_bool(NiPoint3*, NiPoint3*, int);
+extern "C" void LocalMapCamera_SetExtents(void*, NiPoint3*, NiPoint3*);
 extern "C" float TESObjectCELL_GetNorthRotation(void*);
 extern "C" void LocalMapCamera_SetZRotation(void*, float);
 
 LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
 {
     LocalMapRenderer* renderer;
-    Object2 playerLoc;
-    Object2 minExtent;
-    Object2 maxExtent;
+    NiPoint3 playerLoc;
+    NiPoint3 minExtent;
+    NiPoint3 maxExtent;
     float minFrustum;
 
     if (2 != MemoryManager_Instance_uiinitFence)
@@ -1271,9 +1271,9 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
         }
     }
     Object3* player = (Object3*)pPlayer_2;
-    playerLoc.m0 = player->md0;
-    playerLoc.m4 = player->md4;
-    playerLoc.m8 = player->md8;
+    playerLoc.x = player->md0;
+    playerLoc.y = player->md4;
+    playerLoc.z = player->md8;
     void* worldspace = TESObjectREFR_GetWorldSpace(pPlayer_2);
     if (worldspace != 0)
     {
@@ -1375,7 +1375,7 @@ namespace ns_nsPipboy_LocalMap_RenderLocalMap {
 struct NiTexture
 {
     uint8_t unk00[0x10];
-    FixedString name;
+    FixedString m_kName;
 };
 
 
@@ -1416,7 +1416,7 @@ void nsPipboy_LocalMap_RenderLocalMap()
                 BSFixedString_ctor_char(&localMapTextureID, "LocalMap");
                 atexit_atonexit(&atexit_nsPipboy_LocalMap_RenderLocalMap_localMapTextureID);
             }
-            BSFixedString_operator_assign(&preturnTexture->name, &localMapTextureID);
+            BSFixedString_operator_assign(&preturnTexture->m_kName, &localMapTextureID);
 
             BSScaleformExternalTexture* manager = nsPipboy_LocalMap_LocalMapTexture;
             if (manager == 0) {
@@ -1462,13 +1462,13 @@ public:
 
     bool PushBack(const Value& value)
     {
-        return objectInterface->PushBack(object, value);
+        return pObjectInterface->PushBack(mValue, value);
     }
 
 private:
-    ObjectInterface* objectInterface;
-    unsigned type;
-    void* object;
+    ObjectInterface* pObjectInterface;
+    unsigned Type;
+    void* mValue;
 };
 
 } // namespace GFx
@@ -1496,9 +1496,9 @@ public:
 
 class PipboyObject : public PipboyValue {
     struct Entry {
-        BSFixedString key;
+        BSFixedString Key;
         PipboyValue* value;
-        Entry* next;
+        Entry* pNext;
     };
 
 public:
@@ -1508,7 +1508,7 @@ public:
         PipboyValue* member = nullptr;
         unsigned hash;
         BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key.data), 0);
-        GetAt(entries, hash, key, member);
+        GetAt(MemberMap_pTable, hash, key, member);
         return static_cast<const PipboyPrimitiveValue<T>*>(member);
     }
 
@@ -1528,25 +1528,25 @@ private:
         if (!buckets) {
             return nullptr;
         }
-        const unsigned bucket = hash & (capacity - 1);
+        const unsigned bucket = hash & (MemberMap_uiSize - 1);
         return &buckets[bucket];
     }
 
     const Entry* GetAt(const Entry* buckets, unsigned hash, const BSFixedString& key) const
     {
         const Entry* entry = HashToEntry(buckets, hash);
-        if (!entry || !entry->next) {
+        if (!entry || !entry->pNext) {
             return nullptr;
         }
         do {
-            if (entry->key.data == key.data) {
+            if (entry->Key.data == key.data) {
                 goto found;
             }
-            entry = entry->next;
+            entry = entry->pNext;
             if (!entry) {
                 goto found;
             }
-        } while (entry != end);
+        } while (entry != MemberMap_pTerminator);
 
         return nullptr;
 
@@ -1556,12 +1556,12 @@ private:
 
     uint64_t tableGeneration;
     unsigned tableFlags;
-    unsigned capacity;
-    unsigned freeCount;
-    unsigned lastFree;
-    Entry* end;
+    unsigned MemberMap_uiSize;
+    unsigned MemberMap_uiFree;
+    unsigned MemberMap_uiLastFree;
+    Entry* MemberMap_pTerminator;
     void* allocator;
-    Entry* entries;
+    Entry* MemberMap_pTable;
 };
 
 // src: PC_PDB_2019 0x141b0f450
@@ -1625,9 +1625,9 @@ void Scaleform_GFx_Movie_CreateObject(Scaleform::GFx::MovieRoot* movie, Scalefor
 
 // src: reasoned names for the map menu callback captures
 struct QuestMarkerCallback {
-    Scaleform::GFx::MovieRoot** movie;
-    Scaleform::GFx::Value* marker;
-    Scaleform::GFx::Value* markers;
+    Scaleform::GFx::MovieRoot** apMovie;
+    Scaleform::GFx::Value* sfQuestMarker;
+    Scaleform::GFx::Value* arMarkerArray;
 
     unsigned PipboyMapMenu_lambda_de7ec03b_operator_call(unsigned index, const PipboyObject& questMarker) const;
 };
@@ -1635,7 +1635,7 @@ struct QuestMarkerCallback {
 // src: PC_PDB_2019 0x140b89cd0
 unsigned QuestMarkerCallback::PipboyMapMenu_lambda_de7ec03b_operator_call(unsigned, const PipboyObject& apQuestMarker) const
 {
-    Scaleform_GFx_Movie_CreateObject(*movie, marker, nullptr, nullptr, 0);
+    Scaleform_GFx_Movie_CreateObject(*apMovie, sfQuestMarker, nullptr, nullptr, 0);
 
     const bool alternate = apQuestMarker.GetPrimitiveMember<bool>(PipboyMapData_QuestMarkerSharedFlagSC)->value;
     const bool selected = apQuestMarker.GetPrimitiveMember<bool>(PipboyMapData_QuestMarkerOnDoorFlagSC)->value;
@@ -1644,12 +1644,12 @@ unsigned QuestMarkerCallback::PipboyMapMenu_lambda_de7ec03b_operator_call(unsign
     const char* label = apQuestMarker.GetPrimitiveMember<BSFixedString>(PipboyMapData_MarkerNameKeySC)->value.data;
     BSStringT<char, -1, DynamicMemoryManagementPol> markerLabel(label ? label : "");
     char* const labelBuffer = markerLabel.GetData();
-    PipboyMapMenu::UpdateMarker(*marker, apQuestMarker, labelBuffer ? labelBuffer : "", type);
+    PipboyMapMenu::UpdateMarker(*sfQuestMarker, apQuestMarker, labelBuffer ? labelBuffer : "", type);
     if (labelBuffer) {
         MemoryManager::GetSingleton()->Deallocate(labelBuffer, false);
     }
 
-    markers->PushBack(*marker);
+    arMarkerArray->PushBack(*sfQuestMarker);
     return BSContainer::Continue;
 }
 }   // namespace ns_PipboyMapMenu_lambda_de7ec03b_operator_call
@@ -1934,16 +1934,16 @@ class PipboyArray : public PipboyValue
 public:
     unsigned int GetSize() const;
 
-    PipboyValue** pElements;    // 18
+    PipboyValue** Elements_pBuffer;    // 18
 };
 
 // the array member searched
 extern BSFixedString PipboyMapData_QuestMarkerQuestIdSC;
 
-struct SearchTarget
+struct PipboyMapMenu
 {
     char cPad00[0x50];
-    unsigned int uiValue;   // 50
+    unsigned int CenteredQuestMarkerID;   // 50
 };
 
 // Finds the object whose array holds an element matching the target.
@@ -1954,11 +1954,11 @@ public:
 
     bool KeepSearching(const PipboyArray* apArray, unsigned int auiIndex) const
     {
-        return *puiID == 0xFFFFFFFF && auiIndex < apArray->GetSize();
+        return *uiresult == 0xFFFFFFFF && auiIndex < apArray->GetSize();
     }
 
-    unsigned int* puiID;    // 00
-    SearchTarget* pTarget;  // 08
+    unsigned int* uiresult;    // 00
+    PipboyMapMenu* __this;  // 08
 };
 
 BSContainer::ForEachResult FindArrayElementFunctor::PipboyMapMenu_lambda_8f66fd66_operator_call(unsigned int auiIndex, PipboyObject* apQuestMarker)
@@ -1969,11 +1969,11 @@ BSContainer::ForEachResult FindArrayElementFunctor::PipboyMapMenu_lambda_8f66fd6
     {
         for (; KeepSearching(pArray, i); ++i)
         {
-            if (static_cast<PipboyPrimitiveValue<unsigned int>*>(pArray->pElements[i])->Value == pTarget->uiValue)
-                *puiID = apQuestMarker->GetId();
+            if (static_cast<PipboyPrimitiveValue<unsigned int>*>(pArray->Elements_pBuffer[i])->Value == __this->CenteredQuestMarkerID)
+                *uiresult = apQuestMarker->GetId();
         }
     }
-    return (BSContainer::ForEachResult)(*puiID == 0xFFFFFFFF);
+    return (BSContainer::ForEachResult)(*uiresult == 0xFFFFFFFF);
 }
 }   // namespace ns_PipboyMapMenu_lambda_8f66fd66_operator_call
 
@@ -2260,10 +2260,10 @@ class FindFormElementFunctor
 public:
     BSContainer::ForEachResult PipboyMapMenu_lambda_90dd128d_operator_call(unsigned int auiIndex, PipboyObject* apElement);
 
-    void SetFound(unsigned int auiID) { *puiID = auiID; }
+    void SetFound(unsigned int auiID) { *uiresult = auiID; }
 
     TESForm* pForm;         // 00
-    unsigned int* puiID;    // 08
+    unsigned int* uiresult;    // 08
 };
 
 BSContainer::ForEachResult FindFormElementFunctor::PipboyMapMenu_lambda_90dd128d_operator_call(unsigned int auiIndex, PipboyObject* apTravelLocationMarker)
@@ -2287,16 +2287,16 @@ class Closure
 public:
     int PipboyMapMenu_lambda_e1e330ed_operator_call(void* unused, void* object);
 
-    uint32_t* id;       // 0x00
-    bool* found;        // 0x08
+    uint32_t* auiMarkerId;       // 0x00
+    bool* isTravelMarker;        // 0x08
 };
 
 int Closure::PipboyMapMenu_lambda_e1e330ed_operator_call(void* unused, void* apTravelLocationMarker)
 {
-    uint32_t wanted = *id;
+    uint32_t wanted = *auiMarkerId;
     if (PipboyValue_GetId(apTravelLocationMarker) == wanted || wanted == 0xffffffff)
     {
-        *found = true;
+        *isTravelMarker = true;
         return BSContainer::Stop;
     }
     return BSContainer::Continue;
@@ -2418,17 +2418,17 @@ int32_t Find_LocalMapCameraUpdate_Event_ArrayEqualFunctor(BSTPointerArray* arArr
 
 // @f4 0x140b8a550  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_LocalMapCameraUpdate_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_LocalMapCameraUpdate_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_LocalMapCameraUpdate_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_LocalMapCameraUpdate_Event(BSTArray_BSTEventSink_LocalMapCameraUpdate_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2456,17 +2456,17 @@ int32_t Find_LocalMapPostRendered_Event_ArrayEqualFunctor(BSTPointerArray* arArr
 
 // @f4 0x140b8a5f0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_LocalMapPostRendered_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_LocalMapPostRendered_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_LocalMapPostRendered_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_LocalMapPostRendered_Event(BSTArray_BSTEventSink_LocalMapPostRendered_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2494,17 +2494,17 @@ int32_t Find_LocalMapRendered_Event_ArrayEqualFunctor(BSTPointerArray* arArray, 
 
 // @f4 0x140b8a690  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_LocalMapRendered_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_LocalMapRendered_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_LocalMapRendered_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_LocalMapRendered_Event(BSTArray_BSTEventSink_LocalMapRendered_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -2547,30 +2547,30 @@ uint32_t BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_8c8900bb(Ite
 // @f4 0x140b8a7c0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8f66fd66 {
 // One 24-byte slot of the entry array. A null link marks a free slot.
-struct VisitEntry {
+struct BSTScatterTableEntry {
     uint64_t kind;
-    void*    payload;
-    uint64_t link;
+    void*    Value;
+    uint64_t pNext;
 };
 
 struct VisitArray {
     uint32_t objectId;
     uint32_t count;
     uint64_t reserved[3];
-    VisitEntry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 int PipboyMapMenu_lambda_8f66fd66_operator_call(void* context, void* out, void* payload);
 
-static bool IsEmpty(const VisitEntry* cur, const VisitEntry* end)
+static bool IsEmpty(const BSTScatterTableEntry* cur, const BSTScatterTableEntry* end)
 {
-    return cur < end && cur->link == 0;
+    return cur < end && cur->pNext == 0;
 }
 
 int BSTScatterTableBase_ForEachImpl_lambda_8f66fd66(VisitArray* list, void* aFunctor)
 {
-    VisitEntry* it = 0;
-    VisitEntry* last = 0;
+    BSTScatterTableEntry* it = 0;
+    BSTScatterTableEntry* last = 0;
 
     if (list->entries != 0)
     {
@@ -2581,18 +2581,18 @@ int BSTScatterTableBase_ForEachImpl_lambda_8f66fd66(VisitArray* list, void* aFun
             ++it;
     }
 
-    VisitEntry* end = list->entries != 0 ? list->entries + list->count : 0;
+    BSTScatterTableEntry* end = list->entries != 0 ? list->entries + list->count : 0;
 
     int result = 1;
     while (it != end && result == 1)
     {
         uint64_t out;
-        result = PipboyMapMenu_lambda_8f66fd66_operator_call(aFunctor, &out, it->payload);
+        result = PipboyMapMenu_lambda_8f66fd66_operator_call(aFunctor, &out, it->Value);
 
         do
         {
             ++it;
-        } while (it < last && it->link == 0);
+        } while (it < last && it->pNext == 0);
     }
 
     return result;
@@ -2603,23 +2603,23 @@ int BSTScatterTableBase_ForEachImpl_lambda_8f66fd66(VisitArray* list, void* aFun
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_90dd128d {
 extern "C" uint32_t PipboyMapMenu_lambda_90dd128d_operator_call(void* visitor, uint64_t key, uint64_t val);
 
-struct Entry {
-    uint64_t key;
-    uint64_t val;
-    Entry* next;
+struct BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr {
+    uint64_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* cur;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -2631,33 +2631,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied key/value hash-table entries until visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void* aFunctor) {
+void TraverseEntries(BSTScatterTableBase* table, void* aFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = PipboyMapMenu_lambda_90dd128d_operator_call(aFunctor, it.cur->key, it.cur->val);
+        cont = PipboyMapMenu_lambda_90dd128d_operator_call(aFunctor, it.cur->Key, it.cur->Value);
         it.Advance();
     }
 }
@@ -2667,23 +2667,23 @@ void TraverseEntries(Table* table, void* aFunctor) {
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ccbe45fa {
 extern "C" uint32_t PipboyMapMenu_lambda_ccbe45fa_operator_call(void* visitor, uint64_t key, uint64_t val);
 
-struct Entry {
-    uint64_t key;
-    uint64_t val;
-    Entry* next;
+struct BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr {
+    uint64_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* cur;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -2695,33 +2695,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied key/value hash-table entries until visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void* aFunctor) {
+void TraverseEntries(BSTScatterTableBase* table, void* aFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = PipboyMapMenu_lambda_ccbe45fa_operator_call(aFunctor, it.cur->key, it.cur->val);
+        cont = PipboyMapMenu_lambda_ccbe45fa_operator_call(aFunctor, it.cur->Key, it.cur->Value);
         it.Advance();
     }
 }
@@ -2730,30 +2730,30 @@ void TraverseEntries(Table* table, void* aFunctor) {
 // @f4 0x140b8a9a0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_de7ec03b {
 // One 24-byte slot of the entry array. A null link marks a free slot.
-struct VisitEntry {
+struct BSTScatterTableEntry {
     uint64_t kind;
-    void*    payload;
-    uint64_t link;
+    void*    Value;
+    uint64_t pNext;
 };
 
 struct VisitArray {
     uint32_t objectId;
     uint32_t count;
     uint64_t reserved[3];
-    VisitEntry* entries;
+    BSTScatterTableEntry* entries;
 };
 
 int PipboyMapMenu_lambda_de7ec03b_operator_call(void* context, void* out, void* payload);
 
-static bool IsEmpty(const VisitEntry* cur, const VisitEntry* end)
+static bool IsEmpty(const BSTScatterTableEntry* cur, const BSTScatterTableEntry* end)
 {
-    return cur < end && cur->link == 0;
+    return cur < end && cur->pNext == 0;
 }
 
 int BSTScatterTableBase_ForEachImpl_lambda_de7ec03b(VisitArray* list, void* aFunctor)
 {
-    VisitEntry* it = 0;
-    VisitEntry* last = 0;
+    BSTScatterTableEntry* it = 0;
+    BSTScatterTableEntry* last = 0;
 
     if (list->entries != 0)
     {
@@ -2764,18 +2764,18 @@ int BSTScatterTableBase_ForEachImpl_lambda_de7ec03b(VisitArray* list, void* aFun
             ++it;
     }
 
-    VisitEntry* end = list->entries != 0 ? list->entries + list->count : 0;
+    BSTScatterTableEntry* end = list->entries != 0 ? list->entries + list->count : 0;
 
     int result = 1;
     while (it != end && result == 1)
     {
         uint64_t out;
-        result = PipboyMapMenu_lambda_de7ec03b_operator_call(aFunctor, &out, it->payload);
+        result = PipboyMapMenu_lambda_de7ec03b_operator_call(aFunctor, &out, it->Value);
 
         do
         {
             ++it;
-        } while (it < last && it->link == 0);
+        } while (it < last && it->pNext == 0);
     }
 
     return result;
@@ -2840,12 +2840,12 @@ class PipboyObject : public PipboyValue {
 
 // A hash table: map markers to their Pipboy objects.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
-class MarkerTable {
+class BSTScatterTableBase {
 public:
     struct Entry {
-        MapMarkerData* key;
-        PipboyObject* value;
-        Entry* next;
+        MapMarkerData* Key;
+        PipboyObject* Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_e1e330edd353cdaa6b073f5fcf6bc5cb_>  // src: modding community (Buffout 4 PDB)
@@ -2853,9 +2853,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_MapMarkerData(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_e1e330edd353cdaa6b073f5fcf6bc5cb_: looks for the marker with the wanted id, or for any marker when the id is -1 (its type has no name in C++).
@@ -2876,29 +2876,29 @@ struct FindMarker {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void MarkerTable::BSTScatterTableBase_ForEachImpl_MapMarkerData<FindMarker>(FindMarker& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_MapMarkerData<FindMarker>(FindMarker& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e1e330ed
@@ -2907,23 +2907,23 @@ void MarkerTable::BSTScatterTableBase_ForEachImpl_MapMarkerData<FindMarker>(Find
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_f1f1bb7a {
 extern "C" uint32_t PipboyMapMenu_lambda_f1f1bb7a_operator_call(void* visitor, uint64_t key, uint64_t val);
 
-struct Entry {
-    uint64_t key;
-    uint64_t val;
-    Entry* next;
+struct BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr {
+    uint64_t Key;
+    uint64_t Value;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* pNext;
 };
 
 struct Iter {
-    Entry* cur;
-    Entry* end;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* cur;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* end;
 
-    Iter(Entry* entries, uint32_t cap) : cur(0), end(0) {
+    Iter(BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* entries, uint32_t cap) : cur(0), end(0) {
         if (entries) {
             cur = entries;
             end = entries + cap;
             bool go = true;
             while (go) {
-                if (cur >= end || cur->next) {
+                if (cur >= end || cur->pNext) {
                     go = false;
                 } else {
                     ++cur;
@@ -2935,33 +2935,33 @@ struct Iter {
     void Advance() {
         do {
             ++cur;
-        } while (cur < end && !cur->next);
+        } while (cur < end && !cur->pNext);
     }
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     uint8_t pad1[0x18];
-    Entry* entries;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* pTable;
 
     Iter Begin() const {
-        return Iter(entries, cap);
+        return Iter(pTable, uiSize);
     }
 
-    Entry* End() const {
-        return entries ? entries + cap : 0;
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* End() const {
+        return pTable ? pTable + uiSize : 0;
     }
 };
 
 // Iterates occupied key/value hash-table entries until visitor returns 0.
 // src: reasoned name
-void TraverseEntries(Table* table, void* aFunctor) {
+void TraverseEntries(BSTScatterTableBase* table, void* aFunctor) {
     Iter it = table->Begin();
-    Entry* end = table->End();
+    BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* end = table->End();
     uint32_t cont = 1;
     while (it.cur != end && cont == 1) {
-        cont = PipboyMapMenu_lambda_f1f1bb7a_operator_call(aFunctor, it.cur->key, it.cur->val);
+        cont = PipboyMapMenu_lambda_f1f1bb7a_operator_call(aFunctor, it.cur->Key, it.cur->Value);
         it.Advance();
     }
 }
@@ -2971,28 +2971,28 @@ void TraverseEntries(Table* table, void* aFunctor) {
 namespace ns_PipboyObject_GetPrimitiveMember_unsigned_char_PipboyMapMenu {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr { uint64_t Key; void* Value; BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext; };
 
-struct ScatterTable {
+struct BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 
-    __forceinline ScatterEntry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -3001,16 +3001,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x20];
-    ScatterTable table;
+    BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_PipboyObject_GetPrimitiveMember_unsigned_char_PipboyMapMenu
@@ -3019,28 +3019,28 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 namespace ns_PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr { uint64_t Key; void* Value; BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext; };
 
-struct ScatterTable {
+struct BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 
-    __forceinline ScatterEntry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -3049,16 +3049,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x20];
-    ScatterTable table;
+    BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu
@@ -3067,28 +3067,28 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 namespace ns_PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2 {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr { uint64_t Key; void* Value; BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext; };
 
-struct ScatterTable {
+struct BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 
-    __forceinline ScatterEntry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -3097,16 +3097,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x20];
-    ScatterTable table;
+    BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2
@@ -3115,28 +3115,28 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 namespace ns_PipboyObject_GetPrimitiveMember_PipboyMapMenu {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr { uint64_t Key; void* Value; BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext; };
 
-struct ScatterTable {
+struct BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 
-    __forceinline ScatterEntry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -3145,16 +3145,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x20];
-    ScatterTable table;
+    BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_PipboyObject_GetPrimitiveMember_PipboyMapMenu
@@ -3163,28 +3163,28 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 namespace ns_PipboyObject_GetPrimitiveMember_BGSLocalizedString {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr { uint64_t Key; void* Value; BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext; };
 
-struct ScatterTable {
+struct BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pTable;
 
-    __forceinline ScatterEntry* find(const uint64_t& key)
+    __forceinline BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -3193,16 +3193,16 @@ struct ScatterTable {
 
 struct Owner {
     uint8_t pad0[0x20];
-    ScatterTable table;
+    BSTDefaultScatterTable_BSFixedString_PipboyValue_ptr table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 {
     void* value = 0;
-    ScatterEntry* e = self->table.find(arName);
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* e = self->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_PipboyObject_GetPrimitiveMember_BGSLocalizedString
@@ -3308,23 +3308,23 @@ bool IsInArray(BSTEventSinkLocalMapPostRendered_EventPtrArray& arArray, BSTEvent
 // @f4 0x140b8b0b0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_LocalMapRendered_Event_ArrayEqualFunctor {
 // Private type for IsInArray_LocalMapRendered (shared headers do not define it yet — Q5 debt).
-struct PointerArray {
-    void** items;              // 0x000
+struct BSTArray_BSTEventSink_LocalMapRendered_Event__ptr {
+    void** pBuffer;              // 0x000
     char pad0008[8];
-    unsigned int count;        // 0x010
+    unsigned int iSize;        // 0x010
 };
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_LocalMapRendered(PointerArray* arArray, void* const* arValue)
+bool IsInArray_LocalMapRendered(BSTArray_BSTEventSink_LocalMapRendered_Event__ptr* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < arArray->count; ++i) {
+    for (unsigned int i = 0; i < arArray->iSize; ++i) {
         if (found != -1) {
             break;
         }
-        if (arArray->items[i] == *arValue) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = i;
         }
     }
@@ -3424,18 +3424,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140B8B240 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_LocalMapCameraUpdate_Event {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140B8B240();
+    BSTEventSource_LocalMapCameraUpdate_Event();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140B8B240::LockedLists140B8B240() : flag(false)
+BSTEventSource_LocalMapCameraUpdate_Event::BSTEventSource_LocalMapCameraUpdate_Event() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_LocalMapCameraUpdate_Event_ctor
@@ -3467,18 +3467,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140B8B2B0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_LocalMapPostRendered_Event {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140B8B2B0();
+    BSTEventSource_LocalMapPostRendered_Event();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140B8B2B0::LockedLists140B8B2B0() : flag(false)
+BSTEventSource_LocalMapPostRendered_Event::BSTEventSource_LocalMapPostRendered_Event() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_LocalMapPostRendered_Event_ctor
@@ -3510,18 +3510,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140B8B320 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_LocalMapRendered_Event {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140B8B320();
+    BSTEventSource_LocalMapRendered_Event();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140B8B320::LockedLists140B8B320() : flag(false)
+BSTEventSource_LocalMapRendered_Event::BSTEventSource_LocalMapRendered_Event() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_LocalMapRendered_Event_ctor
@@ -3608,20 +3608,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_LocalMapCameraUpdate_Event {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_LocalMapCameraUpdate_Event_dtor(Object* object) {
+void BSTEventSource_LocalMapCameraUpdate_Event_dtor(BSTEventSource_LocalMapCameraUpdate_Event* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -3631,7 +3631,7 @@ void BSTEventSource_LocalMapCameraUpdate_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -3641,7 +3641,7 @@ void BSTEventSource_LocalMapCameraUpdate_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -3659,20 +3659,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_LocalMapPostRendered_Event {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_LocalMapPostRendered_Event_dtor(Object* object) {
+void BSTEventSource_LocalMapPostRendered_Event_dtor(BSTEventSource_LocalMapPostRendered_Event* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -3682,7 +3682,7 @@ void BSTEventSource_LocalMapPostRendered_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -3692,7 +3692,7 @@ void BSTEventSource_LocalMapPostRendered_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -3710,20 +3710,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_LocalMapRendered_Event {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_LocalMapRendered_Event_dtor(Object* object) {
+void BSTEventSource_LocalMapRendered_Event_dtor(BSTEventSource_LocalMapRendered_Event* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -3733,7 +3733,7 @@ void BSTEventSource_LocalMapRendered_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -3743,7 +3743,7 @@ void BSTEventSource_LocalMapRendered_Event_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -4153,18 +4153,18 @@ namespace ns_BSTScatterTableKernel_GetOccupied_MapMarkerData {
 // addr: 0x140cd2190
 // src: reasoned name
 
-struct Node {
+struct BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr {
     char pad[0x10];
-    void* field10;
+    void* pNext;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_MapMarkerData(Node* apStart, Node* apEnd)
+BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* BSTScatterTableKernel_GetOccupied_MapMarkerData(BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* apStart, BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* apEnd)
 {
-    auto keepGoing = [](Node* c, Node* e) {
-        return c < e && c->field10 == nullptr;
+    auto keepGoing = [](BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* c, BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr* e) {
+        return c < e && c->pNext == nullptr;
     };
     while (keepGoing(apStart, apEnd))
-        apStart = (Node*)((char*)apStart + 0x18);
+        apStart = (BSTScatterTableEntry_MapMarkerData_ptr_PipboyObject_ptr*)((char*)apStart + 0x18);
     return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_MapMarkerData
@@ -4174,18 +4174,18 @@ namespace ns_BSTScatterTableKernel_GetOccupied_BSPointerHandle_PipboyObject {
 // addr: 0x140cd2190
 // src: reasoned name
 
-struct Node {
+struct BSTScatterTableEntry {
     char pad[0x10];
-    void* field10;
+    void* pNext;
 };
 
-Node* BSTScatterTableKernel_GetOccupied_BSPointerHandle_PipboyObject(Node* apStart, Node* apEnd)
+BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_BSPointerHandle_PipboyObject(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
 {
-    auto keepGoing = [](Node* c, Node* e) {
-        return c < e && c->field10 == nullptr;
+    auto keepGoing = [](BSTScatterTableEntry* c, BSTScatterTableEntry* e) {
+        return c < e && c->pNext == nullptr;
     };
     while (keepGoing(apStart, apEnd))
-        apStart = (Node*)((char*)apStart + 0x18);
+        apStart = (BSTScatterTableEntry*)((char*)apStart + 0x18);
     return apStart;
 }
 }   // namespace ns_BSTScatterTableKernel_GetOccupied_BSPointerHandle_PipboyObject
@@ -4336,59 +4336,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_LocalMapCameraUpdate_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocalMapCameraUpdate_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_LocalMapCameraUpdate_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_LocalMapCameraUpdate_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_LocalMapCameraUpdate_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocalMapCameraUpdate_Event::BSTEventSource_LocalMapCameraUpdate_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_LocalMapCameraUpdate_Event_Notify
 
@@ -4478,59 +4478,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_LocalMapPostRendered_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocalMapPostRendered_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_LocalMapPostRendered_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_LocalMapPostRendered_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_LocalMapPostRendered_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocalMapPostRendered_Event::BSTEventSource_LocalMapPostRendered_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_LocalMapPostRendered_Event_Notify
 
@@ -4620,59 +4620,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_LocalMapRendered_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocalMapRendered_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_LocalMapRendered_Event {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_LocalMapRendered_Event_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_LocalMapRendered_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocalMapRendered_Event::BSTEventSource_LocalMapRendered_Event_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_LocalMapRendered_Event_Notify
 
@@ -4735,11 +4735,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void RegisterSink(BSTEventSink* sink);
@@ -4750,24 +4750,24 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_LocalMapCameraUpdate_Event_RegisterSink
 
@@ -4830,11 +4830,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void RegisterSink(BSTEventSink* sink);
@@ -4845,24 +4845,24 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_LocalMapPostRendered_Event_RegisterSink
 
@@ -4925,11 +4925,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void RegisterSink(BSTEventSink* sink);
@@ -4940,24 +4940,24 @@ void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_LocalMapRendered_Event_RegisterSink
 
@@ -5077,11 +5077,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -5092,25 +5092,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_LocalMapCameraUpdate(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_LocalMapCameraUpdate(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_LocalMapCameraUpdate_Event_UnregisterSink
 
@@ -5179,11 +5179,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -5194,25 +5194,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_LocalMapPostRendered(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_LocalMapPostRendered(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_LocalMapPostRendered_Event_UnregisterSink
 
@@ -5281,11 +5281,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -5296,25 +5296,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_LocalMapRendered(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_LocalMapRendered(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_LocalMapRendered_Event_UnregisterSink
 
@@ -5687,8 +5687,8 @@ void atexit_LocalMapPostRendered_anonymous_namespace_QEventSource_evtSource() {
 namespace ns_atexit_LocalMapRendered_anonymous_namespace_QEventSource_evtSource {
 struct EntryBuffer
 {
-    void* entries;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
 extern EntryBuffer evtSource_pPendingUnregistersA_pBuffer_PipboyMapMenu_2;
@@ -5705,7 +5705,7 @@ void BSTArrayHeapAllocator_dtor(EntryBuffer* buffer);
 
 __forceinline void DestroyEntryBuffer(EntryBuffer& buffer, uint32_t& count)
 {
-    if (buffer.entries)
+    if (buffer.pBuffer)
     {
         BSTArray_DestructItems_LocalMapRendered(&buffer, 0, count);
         BSTArrayHeapAllocator_Deallocate(&buffer);

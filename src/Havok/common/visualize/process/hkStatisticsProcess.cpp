@@ -365,7 +365,7 @@ struct hkMemoryAllocator;
 struct StringMap
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* m_string; // +0x8
 };
 
 struct Object2
@@ -387,7 +387,7 @@ extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
 void* hkMonitorStreamStringMap_StringMap_scalar_deleting_dtor(StringMap* apArg1, int apArg2)
 {
-    hkStringPtr_dtor(&apArg1->m8, apArg2);
+    hkStringPtr_dtor(&apArg1->m_string, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (apArg1 != 0)
@@ -515,31 +515,31 @@ struct Item16;
 
 struct StringMap
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_id;
+    uint64_t m_string;
 };
 
-struct EntryArray
+struct hkArrayBase_hkMonitorStreamStringMap_StringMap
 {
-    StringMap* data;
-    int32_t size;
-    uint32_t flags;
+    StringMap* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(void* lock, EntryArray* array, uint32_t count);
+void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkMonitorStreamStringMap_StringMap* array, uint32_t count);
 void hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(Item16*);
 
-StringMap* hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne(EntryArray* array, void* alloc)
+StringMap* hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne(hkArrayBase_hkMonitorStreamStringMap_StringMap* array, void* alloc)
 {
-    uint32_t limit = array->flags & 0x3fffffff;
-    if (array->size == (int32_t)limit)
+    uint32_t limit = array->m_capacityAndFlags & 0x3fffffff;
+    if (array->m_size == (int32_t)limit)
         hkArrayUtil_reserveMore(alloc, array, 0x10);
 
-    StringMap* entry = array->data + array->size;
+    StringMap* entry = array->m_data + array->m_size;
     if (entry != 0)
         hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer((Item16*)entry);
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne
 
@@ -722,27 +722,27 @@ struct StringMap
     uint64_t m_string;
 };
 
-struct LocalEntryArray
+struct hkArray_hkMonitorStreamStringMap_StringMap
 {
-    StringMap* data;
-    int32_t size;
-    uint32_t flags;
+    StringMap* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,EntryArray*,uint32_t);
 void hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer(Item16*);
 
-StringMap* hkArray_expandOne_hkMonitorStreamStringMap(LocalEntryArray* array)
+StringMap* hkArray_expandOne_hkMonitorStreamStringMap(hkArray_hkMonitorStreamStringMap_StringMap* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray*)array, 0x10);
 
-    StringMap* entry = array->data + array->size;
+    StringMap* entry = array->m_data + array->m_size;
     if (entry != 0)
         hkMonitorStreamStringMap_StringMap_ctor_hkMonitorStreamAnalyzer((Item16*)entry);
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArray_expandOne_hkMonitorStreamStringMap
 

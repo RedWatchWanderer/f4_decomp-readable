@@ -160,7 +160,7 @@ namespace BSScript
 
         long refCount;
         char pad0C[4];
-        BSFixedString name;
+        BSFixedString sName;
     };
 
     class Object
@@ -170,7 +170,7 @@ namespace BSScript
         unsigned int DecRef() throw();
 
         char pad00[8];
-        ObjectTypeInfo* type;
+        ObjectTypeInfo* pType;
         long refCount;
     };
 
@@ -220,7 +220,7 @@ namespace BSScript
     public:
         Variable(const Variable& rhs) throw()
         {
-            value = 0;
+            uiValue = 0;
             Assign(rhs);
         }
         ~Variable() throw() { Cleanup(); }
@@ -228,8 +228,8 @@ namespace BSScript
         void FromObject(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& obj,
             const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& type) throw();
 
-        TypeInfo varType;
-        unsigned __int64 value;
+        TypeInfo VarType;
+        unsigned __int64 uiValue;
 
     private:
         void Assign(const Variable& rhs) throw();
@@ -240,19 +240,19 @@ namespace BSScript
     {
     public:
         PropertyTypeInfo() throw()
-            : mode(0), autoVarIndex(0xFFFFFFFFu), userFlags(0), sourceName(BSShaderDataEmptyPath())
+            : ePermissions(0), uiAutoVarIndex(0xFFFFFFFFu), uiUserFlags(0), sDocString(BSShaderDataEmptyPath())
         {
         }
 
-        BSFixedString name;
-        BSFixedString docString;
-        TypeInfo type;
-        int mode;
-        BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> getFunction;
-        BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> setFunction;
-        unsigned int autoVarIndex;
-        int userFlags;
-        BSFixedString sourceName;
+        BSFixedString sParentObjName;
+        BSFixedString sPropertyName;
+        TypeInfo kType;
+        int ePermissions;
+        BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> kGetFunction;
+        BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> kSetFunction;
+        unsigned int uiAutoVarIndex;
+        int uiUserFlags;
+        BSFixedString sDocString;
     };
 
     class ICachedErrorMessage
@@ -422,7 +422,7 @@ namespace BSScript
                 const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>& callback) throw();
 
             char pad08[0x78];
-            ErrorLogger& errorLogger;
+            ErrorLogger& rkErrorLogger;
         };
     }
 }
@@ -441,7 +441,7 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
     {
         (void)(apSelf.pPtr ? Z0() : Z0());
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pobjType;
-        pobjType.Attach(apSelf.pPtr->type);
+        pobjType.Attach(apSelf.pPtr->pType);
         PropertyTypeInfo kpropInfo;
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> kactualObjType;
         BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>* apObj[1] = { &kactualObjType };
@@ -449,29 +449,29 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
         {
             char serrorText[1024];
             FormatTextBuffer(serrorText, sizeof(serrorText), "%s does not have a property named %s.",
-                pobjType.pPtr->name.QString(), asPropName);
-            errorLogger.PostError(serrorText, ErrorLogger::kError);
+                pobjType.pPtr->sName.QString(), asPropName);
+            rkErrorLogger.PostError(serrorText, ErrorLogger::kError);
         }
-        else if (kpropInfo.mode == 1)
+        else if (kpropInfo.ePermissions == 1)
         {
             char serrorText[1024];
             FormatTextBuffer(serrorText, sizeof(serrorText), "Property %s on object %s is read-only, cannot set a value.", asPropName,
-                pobjType.pPtr->name.QString());
-            errorLogger.PostError(serrorText, ErrorLogger::kError);
+                pobjType.pPtr->sName.QString());
+            rkErrorLogger.PostError(serrorText, ErrorLogger::kError);
         }
-        else if (kpropInfo.autoVarIndex != 0xFFFFFFFFu && kactualObjType.pPtr->GetVariableIsConst(kpropInfo.autoVarIndex, true))
+        else if (kpropInfo.uiAutoVarIndex != 0xFFFFFFFFu && kactualObjType.pPtr->GetVariableIsConst(kpropInfo.uiAutoVarIndex, true))
         {
             ConstPropLambda kLambda = { asPropName, &pobjType };
-            errorLogger.PostConstError(kLambda, ErrorLogger::kError);
+            rkErrorLogger.PostConstError(kLambda, ErrorLogger::kError);
         }
         else
         {
-            TypeInfo kpropType(kpropInfo.type);
-            bool bOK = akNewValue.varType.data.complexType == kpropInfo.type.data.complexType;
+            TypeInfo kpropType(kpropInfo.kType);
+            bool bOK = akNewValue.VarType.data.complexType == kpropInfo.kType.data.complexType;
             Variable ksetVar(akNewValue);
             if (!bOK)
             {
-                if (kpropType.GetRawType() == TypeInfo::kObject && akNewValue.varType.GetRawType() == TypeInfo::kObject)
+                if (kpropType.GetRawType() == TypeInfo::kObject && akNewValue.VarType.GetRawType() == TypeInfo::kObject)
                 {
                     const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& kobj = akNewValue.AsObjectReference();
                     BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> kdestObj;
@@ -489,8 +489,8 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
             {
                 char serrorText[1024];
                 FormatTextBuffer(serrorText, sizeof(serrorText), "The type of property %s on object %s does not match the passed-in type.", asPropName,
-                    pobjType.pPtr->name.QString());
-                errorLogger.PostError(serrorText, ErrorLogger::kError);
+                    pobjType.pPtr->sName.QString());
+                rkErrorLogger.PostError(serrorText, ErrorLogger::kError);
             }
         }
     }
@@ -499,7 +499,7 @@ bool BSScript::Internal::VirtualMachine::SetPropertyValue(
         char serrorText[1024];
         FormatTextBuffer(serrorText, sizeof(serrorText), "Cannot set property \"%s\" on a None object.",
             asPropName);
-        errorLogger.PostError(serrorText, ErrorLogger::kError);
+        rkErrorLogger.PostError(serrorText, ErrorLogger::kError);
     }
     return result;
 }

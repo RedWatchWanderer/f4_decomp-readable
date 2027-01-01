@@ -210,7 +210,7 @@ public:
     // src: PC_PDB_2019 (bound names)
     BSFixedStringCS(const char* text);
     ~BSFixedStringCS();
-    const char* data;
+    const char* pData;
 };
 class UsesBSGFXFunctionHandler {
 public:

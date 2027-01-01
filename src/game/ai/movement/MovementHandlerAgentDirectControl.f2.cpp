@@ -28,23 +28,23 @@ public:
     char pad00[0x44];
     float State_fMovementRotationSpeedMultTimeLeft;               // 0x44
     char pad48[0x50 - 0x48];
-    BSReadWriteLock lock;       // 0x50
+    BSReadWriteLock Lock;       // 0x50
     char pad58[0x68 - 0x58];
-    NiPoint3 stored;      // 0x68
+    NiPoint3 TargetMovementRotationSpeedMult;      // 0x68
 };
 
 void MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_RampToRotationSpeed(const NiPoint3& arRotationSpeedMult, float afTime)
 {
-    BSAutoWriteLock guard(&lock);
+    BSAutoWriteLock guard(&Lock);
     if (afTime < 0.01f)
     {
         MovementHandlerAgentDirectControl_SetRotationSpeed(&arRotationSpeedMult);
     }
     else
     {
-        stored.x = arRotationSpeedMult.x;
-        stored.y = arRotationSpeedMult.y;
-        stored.z = arRotationSpeedMult.z;
+        TargetMovementRotationSpeedMult.x = arRotationSpeedMult.x;
+        TargetMovementRotationSpeedMult.y = arRotationSpeedMult.y;
+        TargetMovementRotationSpeedMult.z = arRotationSpeedMult.z;
         State_fMovementRotationSpeedMultTimeLeft = afTime;
     }
 }

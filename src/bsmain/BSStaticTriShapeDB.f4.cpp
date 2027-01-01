@@ -47,14 +47,14 @@ namespace BSResource {
         // Reads unless the stream is flagged unreadable; 0 on success.
         int ReadAt(void* buffer, uint64_t bytes, uint64_t offset, uint64_t& read) const
         {
-            if (flags & 1) {
+            if (uiFlags & 1) {
                 return 1;
             }
             return DoReadAt(buffer, bytes, offset, read);
         }
 
-        uint32_t totalSize;
-        uint32_t flags;   // bit 0 set: the stream cannot be read
+        uint32_t uiTotalSize;
+        uint32_t uiFlags;   // bit 0 set: the stream cannot be read
     };
 }
 
@@ -259,14 +259,14 @@ public:
   struct Dispatch {
     void (*destroy)(Stream *, unsigned);
   } *vtable;
-  unsigned totalSize;
-  volatile long flags;
+  unsigned uiTotalSize;
+  volatile long uiFlags;
   bool release() {
-    long before, after, observed = flags;
+    long before, after, observed = uiFlags;
     do {
       before = observed;
       after = before - 0x1000;
-      observed = _InterlockedCompareExchange(&flags, after, before);
+      observed = _InterlockedCompareExchange(&uiFlags, after, before);
     } while (observed != before);
     return !(after & 0xfffff000);
   }
@@ -274,14 +274,14 @@ public:
 } // namespace BSResource
 namespace BSStaticTriShapeDB {
 struct ShapeID {
-  unsigned dir, file;
+  unsigned FileID, Offset;
 };
 struct CpuBuffer;
 struct DBTraits {
   struct ArgsType {
-    uint64_t vertexDesc;
-    unsigned offset, vertexCount, indexCount;
-    bool createSRV;
+    uint64_t VertexDesc;
+    unsigned Offset, VertexCount, IndexCount;
+    bool bCreateSRV;
   };
 };
 namespace Index {
@@ -322,38 +322,38 @@ struct ShapeIndex {
 };
 extern ShapeIndex *BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager;
 
-struct Cursor {
+struct BSStaticTriShapeDB_Reader {
   struct Level {
-    PageView *node;
-    uint64_t page;
-    Level() : node(0), page(0) {}
+    PageView *pPage;
+    uint64_t uiPageIndex;
+    Level() : pPage(0), uiPageIndex(0) {}
   };
-  Level levels[3];
-  unsigned positions[3], depth;
-  Cursor() : depth(0) { memset(positions, 0, sizeof(positions)); }
+  Level PageA[3];
+  unsigned uiPosA[3], uiDepth;
+  BSStaticTriShapeDB_Reader() : uiDepth(0) { memset(uiPosA, 0, sizeof(uiPosA)); }
 };
 
-struct Reader : Cursor {
-  BSStaticTriShapeDB::Index::Entry entry;
-  Tree &tree;
-  Reader(Tree *&searchTree, PageView *&currentRoot) : tree(BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager->tree) {
-    searchTree = &tree;
-    currentRoot = levels[0].node;
+struct Reader : BSStaticTriShapeDB_Reader {
+  BSStaticTriShapeDB::Index::Entry E;
+  Tree &pIndex;
+  Reader(Tree *&searchTree, PageView *&currentRoot) : pIndex(BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager->tree) {
+    searchTree = &pIndex;
+    currentRoot = PageA[0].pPage;
 
-    tree.lock.LockForRead();
+    pIndex.lock.LockForRead();
   }
   ~Reader() {
-    unsigned n = depth;
+    unsigned n = uiDepth;
     if (n) {
       --n;
       do {
-        levels[n].page = 0;
-        positions[n] = 0;
+        PageA[n].uiPageIndex = 0;
+        uiPosA[n] = 0;
       } while (n--);
     }
-    tree.lock.UnlockRead();
-    if (entry.Stream && entry.Stream->release())
-      entry.Stream->vtable->destroy(entry.Stream, 1);
+    pIndex.lock.UnlockRead();
+    if (E.Stream && E.Stream->release())
+      E.Stream->vtable->destroy(E.Stream, 1);
   }
 };
 struct ResourceEntry {
@@ -364,8 +364,8 @@ struct ResourceEntry {
 };
 struct EntryQueue {
   uint64_t lock;
-  ResourceEntry *head;
-  ResourceEntry **tail;
+  ResourceEntry *pHead;
+  ResourceEntry **ppTail;
 };
 // Push receives the address of a 24-byte queue followed by the entry pointer.
 extern void BSResource_EntryQueue_Push_BSStaticTriShapeDB(EntryQueue *, ResourceEntry *);
@@ -426,18 +426,18 @@ static __forceinline BSResource::ErrorCode Request(Handle &handle, const BSResou
 }
 namespace BSStaticTriShapeDB {
 
-static __forceinline bool CursorGoto(const Tree &tree, Cursor &rdr, const BSResource::ID &id,
+static __forceinline bool CursorGoto(const Tree &tree, BSStaticTriShapeDB_Reader &rdr, const BSResource::ID &id,
                                      PageView *currentRoot) {
   unsigned depth = 0;
   bool found = false;
   if (currentRoot != tree.root) {
-    rdr.levels[0].node = tree.root;
-    rdr.levels[0].page = uint64_t(tree.rootPage);
+    rdr.PageA[0].pPage = tree.root;
+    rdr.PageA[0].uiPageIndex = uint64_t(tree.rootPage);
   }
   do {
     unsigned level = depth;
-    const Cursor::Level &current = rdr.levels[level];
-    PageView *page = current.node;
+    const BSStaticTriShapeDB_Reader::Level &current = rdr.PageA[level];
+    PageView *page = current.pPage;
     const BranchPage *branch = page->isLeaf() ? 0 : reinterpret_cast<const BranchPage *>(page);
     if (branch) {
       unsigned lo = 0, hi = branch->countAndFlags;
@@ -455,29 +455,29 @@ static __forceinline bool CursorGoto(const Tree &tree, Cursor &rdr, const BSReso
         else
           lo = mid + 1;
       }
-      rdr.positions[depth++] = hi;
-      PageView *next = branch->children[rdr.positions[level]];
-      if (rdr.levels[depth].page != uint64_t(next)) {
-        rdr.levels[depth].node = next;
-        rdr.levels[depth].page = uint64_t(next);
+      rdr.uiPosA[depth++] = hi;
+      PageView *next = branch->children[rdr.uiPosA[level]];
+      if (rdr.PageA[depth].uiPageIndex != uint64_t(next)) {
+        rdr.PageA[depth].pPage = next;
+        rdr.PageA[depth].uiPageIndex = uint64_t(next);
       }
     } else {
-      found = BSBTreeFile_PGFSEDL_Search_BSStaticTriShapeDB(current.node, id, rdr.positions[depth++]);
+      found = BSBTreeFile_PGFSEDL_Search_BSStaticTriShapeDB(current.pPage, id, rdr.uiPosA[depth++]);
     }
   } while (depth < tree.depth);
-  rdr.depth = depth;
+  rdr.uiDepth = depth;
   return found;
 }
 
 static __forceinline bool ReadEntry(Reader &rdr) {
   bool valid = false;
-  if (rdr.depth == rdr.tree.depth) {
-    unsigned last = rdr.tree.depth - 1;
-    PageView *leaf = rdr.levels[last].node;
-    unsigned index = rdr.positions[last];
+  if (rdr.uiDepth == rdr.pIndex.depth) {
+    unsigned last = rdr.pIndex.depth - 1;
+    PageView *leaf = rdr.PageA[last].pPage;
+    unsigned index = rdr.uiPosA[last];
     valid = index < leaf->count();
     if (valid)
-      rdr.entry = reinterpret_cast<const LeafPage *>(leaf->payload)->records[index];
+      rdr.E = reinterpret_cast<const LeafPage *>(leaf->payload)->records[index];
   }
   return valid;
 }
@@ -487,7 +487,7 @@ BSResource::ErrorCode Demand(const ShapeID &aID, CpuBuffer *&aOutTriShape, bool 
   Tree *tree;
   PageView *currentRoot;
   Reader rdr(tree, currentRoot);
-  BSResource::ID id(aID.dir, aID.file, BSStaticTriShapeDB_ExtC_uiExt);
+  BSResource::ID id(aID.FileID, aID.Offset, BSStaticTriShapeDB_ExtC_uiExt);
   BSResource::ErrorCode result = BSResource::NotExist;
   bool found = CursorGoto(*tree, rdr, id, currentRoot);
   if (found && ReadEntry(rdr)) {
@@ -495,14 +495,14 @@ BSResource::ErrorCode Demand(const ShapeID &aID, CpuBuffer *&aOutTriShape, bool 
     result = Request(handle, id);
     if (result == BSResource::NotExist || result == BSResource::Busy) {
       DBTraits::ArgsType args;
-      args.vertexDesc = rdr.entry.VertexDesc;
-      args.offset = aID.file + rdr.entry.BaseOffset;
-      args.vertexCount = rdr.entry.VertexCount;
-      args.indexCount = rdr.entry.IndexCount;
-      args.createSRV = abCreateSRV;
+      args.VertexDesc = rdr.E.VertexDesc;
+      args.Offset = aID.Offset + rdr.E.BaseOffset;
+      args.VertexCount = rdr.E.VertexCount;
+      args.IndexCount = rdr.E.IndexCount;
+      args.bCreateSRV = abCreateSRV;
       if (handle.entry && BSResource_EntryDBBaseUtil_DemandUserCreateAction(handle.entry) == ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
         CpuBuffer *buffer;
-        BSStaticTriShapeDB_DBTraits_Create(&rdr.entry.Stream, 0, args, buffer);
+        BSStaticTriShapeDB_DBTraits_Create(&rdr.E.Stream, 0, args, buffer);
         handle.entry->Data = buffer;
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(handle.entry);
       }
@@ -537,29 +537,29 @@ namespace BSResource {
         virtual unsigned int DoRead(void* apBuf, uint64_t auiBytes, uint64_t auiOffset, uint64_t& aruiRead);
         void IncRef()
         {
-            long iOld = iRefCount;
+            long iOld = uiFlags;
             long iExpected;
             long iNew;
             do {
                 iExpected = iOld;
                 iNew = iExpected + 0x1000;
-                iOld = _InterlockedCompareExchange(&iRefCount, iNew, iExpected);
+                iOld = _InterlockedCompareExchange(&uiFlags, iNew, iExpected);
             } while (iOld != iExpected);
         }
         bool DecRef()
         {
-            long iOld = iRefCount;
+            long iOld = uiFlags;
             long iExpected;
             long iNew;
             do {
                 iExpected = iOld;
                 iNew = iExpected - 0x1000;
-                iOld = _InterlockedCompareExchange(&iRefCount, iNew, iExpected);
+                iOld = _InterlockedCompareExchange(&uiFlags, iNew, iExpected);
             } while (iOld != iExpected);
             return (iNew & 0xfffff000) == 0;
         }
-        uint32_t uiUnknown08;
-        long iRefCount;
+        uint32_t uiTotalSize;
+        long uiFlags;
     };
 
     struct FileID {
@@ -601,14 +601,14 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCountPolicy>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        if (pObject && pObject->DecRef())
-            delete pObject;
+        if (pPtr && pPtr->DecRef())
+            delete pPtr;
     }
     const BSTSmartPointer& operator=(const BSTSmartPointer& arRHS);
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSStaticTriShapeDB {
@@ -629,21 +629,21 @@ namespace BSStaticTriShapeDB {
     public:
         struct Entry {
             BSResource::ID kID;
-            unsigned int uiOffset;
+            unsigned int BaseOffset;
             BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
-            unsigned __int64 uiVertexDesc;
-            unsigned int uiVertexCount;
-            unsigned int uiIndexCount;
+            unsigned __int64 VertexDesc;
+            unsigned int VertexCount;
+            unsigned int IndexCount;
             const Entry& operator=(const Entry& arRHS);
         };
     };
 
     struct DBTraits {
         struct ArgsType {
-            unsigned __int64 uiVertexDesc;
-            unsigned int uiOffset;
-            unsigned int uiVertexCount;
-            unsigned int uiIndexCount;
+            unsigned __int64 VertexDesc;
+            unsigned int Offset;
+            unsigned int VertexCount;
+            unsigned int IndexCount;
             bool bCreateSRV;
         };
         static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arStream, const char* apName, const ArgsType& arArgs, CpuBuffer*& arpOut);
@@ -692,39 +692,39 @@ namespace BSStaticTriShapeDB {
     typedef IndexTraits::LeafNode LeafNode;
 
     struct Page {
-        Page() : pNode(0), uiPageID(0) {}
-        InteriorNode* pNode;
-        unsigned __int64 uiPageID;
+        Page() : pPage(0), uiPageIndex(0) {}
+        InteriorNode* pPage;
+        unsigned __int64 uiPageIndex;
     };
 
     struct Cursor {
         Cursor() : uiDepth(0)
         {
-            memset(uiPos, 0, sizeof(uiPos));
+            memset(uiPosA, 0, sizeof(uiPosA));
         }
-        Page kPages[3];
-        unsigned int uiPos[3];
+        Page PageA[3];
+        unsigned int uiPosA[3];
         unsigned int uiDepth;
     };
 
     struct Tree {
-        void* pPager;
+        void* Tr_pFPol;
         InteriorNode* pRoot;
-        unsigned __int64 uiRootPageID;
-        unsigned int uiUnknown18;
+        unsigned __int64 Tr_uiRootPageIndex;
+        unsigned int Tr_uiActive;
         unsigned int uiDepth;
         bool CursorGetEntry(const Cursor& arCursor, Index::Entry& arOut) const
         {
             if (arCursor.uiDepth != uiDepth)
                 return false;
-            LeafNode* pLeaf = reinterpret_cast<LeafNode*>(arCursor.kPages[uiDepth - 1].pNode);
-            unsigned int uiIndex = arCursor.uiPos[uiDepth - 1];
+            LeafNode* pLeaf = reinterpret_cast<LeafNode*>(arCursor.PageA[uiDepth - 1].pPage);
+            unsigned int uiIndex = arCursor.uiPosA[uiDepth - 1];
             bool bValid = uiIndex < (pLeaf->uiCount & 0x7fffffff);
             if (bValid)
                 arOut = pLeaf->kEntries[uiIndex];
             return bValid;
         }
-        BSReadWriteLock kLock;
+        BSReadWriteLock Lock;
     };
 
     struct Manager {
@@ -738,33 +738,33 @@ extern BSStaticTriShapeDB::Manager* BSTSingletonSDMBase_pinstanceS_BSStaticTriSh
 
 namespace BSStaticTriShapeDB {
     struct Reader {
-        Reader() : pTree(&BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager->kTree) { pTree->kLock.LockForRead(); }
+        Reader() : pIndex(&BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager->kTree) { pIndex->Lock.LockForRead(); }
         ~Reader()
         {
             if (kCursor.uiDepth) {
                 unsigned int i = kCursor.uiDepth - 1;
                 do {
-                    kCursor.kPages[i].uiPageID = 0;
-                    kCursor.uiPos[i] = 0;
+                    kCursor.PageA[i].uiPageIndex = 0;
+                    kCursor.uiPosA[i] = 0;
                 } while (i-- != 0);
             }
-            pTree->kLock.UnlockRead();
+            pIndex->Lock.UnlockRead();
         }
 
         bool ReadCurrent()
         {
-            return pTree->CursorGetEntry(kCursor, kEntry);
+            return pIndex->CursorGetEntry(kCursor, E);
         }
         Cursor kCursor;
-        Index::Entry kEntry;
-        Tree* pTree;
+        Index::Entry E;
+        Tree* pIndex;
     };
 }
 
 struct EntryQueue {
     void* pUnknown00;
-    void* pUnknown08;
-    void* pUnknown10;
+    void* pHead;
+    void* ppTail;
 };
 
 void BSResource_EntryQueue_Push_BSStaticTriShapeDB(EntryQueue* apQueue, BSStaticTriShapeDB::TriShapeEntry* apEntry);
@@ -837,15 +837,15 @@ BSResource::ErrorCode BSStaticTriShapeDB::Demand(const ShapeID& aID, CpuBuffer*&
     TriShapeEntry* pEntry = kHandle.pEntry;
 
     if (eResult == BSResource::kNotFound || eResult == BSResource::kBusy) {
-        Tree* pTree = rdr.pTree;
+        Tree* pTree = rdr.pIndex;
         unsigned int uiLevel = 0;
         bool bFound = false;
-        if (rdr.kCursor.kPages[0].pNode != pTree->pRoot) {
-            rdr.kCursor.kPages[0].pNode = pTree->pRoot;
-            rdr.kCursor.kPages[0].uiPageID = pTree->uiRootPageID;
+        if (rdr.kCursor.PageA[0].pPage != pTree->pRoot) {
+            rdr.kCursor.PageA[0].pPage = pTree->pRoot;
+            rdr.kCursor.PageA[0].uiPageIndex = pTree->Tr_uiRootPageIndex;
         }
         do {
-            InteriorNode* pNode = rdr.kCursor.kPages[uiLevel].pNode;
+            InteriorNode* pNode = rdr.kCursor.PageA[uiLevel].pPage;
             const unsigned __int64 uiIdx = uiLevel;
             InteriorNode* pInterior = (pNode->uiCount & 0x80000000) ? 0 : pNode;
             if (pInterior) {
@@ -865,16 +865,16 @@ BSResource::ErrorCode BSStaticTriShapeDB::Demand(const ShapeID& aID, CpuBuffer*&
                             uiLow = uiMid + 1;
                     } while (uiLow < uiHigh);
                 }
-                rdr.kCursor.uiPos[uiIdx] = uiHigh;
+                rdr.kCursor.uiPosA[uiIdx] = uiHigh;
                 ++uiLevel;
                 unsigned __int64 uiChild = pInterior->pChildren[uiHigh];
-                if (rdr.kCursor.kPages[uiLevel].uiPageID != uiChild) {
-                    rdr.kCursor.kPages[uiLevel].pNode = reinterpret_cast<InteriorNode*>(uiChild);
-                    rdr.kCursor.kPages[uiLevel].uiPageID = uiChild;
+                if (rdr.kCursor.PageA[uiLevel].uiPageIndex != uiChild) {
+                    rdr.kCursor.PageA[uiLevel].pPage = reinterpret_cast<InteriorNode*>(uiChild);
+                    rdr.kCursor.PageA[uiLevel].uiPageIndex = uiChild;
                 }
             } else {
                 const LeafNode* pLeaf = reinterpret_cast<const LeafNode*>(pNode);
-                bFound = IndexTraits::Search(pLeaf, id, rdr.kCursor.uiPos[uiIdx]);
+                bFound = IndexTraits::Search(pLeaf, id, rdr.kCursor.uiPosA[uiIdx]);
                 ++uiLevel;
             }
         } while (uiLevel < pTree->uiDepth);
@@ -882,14 +882,14 @@ BSResource::ErrorCode BSStaticTriShapeDB::Demand(const ShapeID& aID, CpuBuffer*&
 
         if (bFound && rdr.ReadCurrent()) {
             DBTraits::ArgsType args;
-            args.uiVertexDesc = rdr.kEntry.uiVertexDesc;
-            args.uiOffset = aID.Offset + rdr.kEntry.uiOffset;
-            args.uiVertexCount = rdr.kEntry.uiVertexCount;
-            args.uiIndexCount = rdr.kEntry.uiIndexCount;
+            args.VertexDesc = rdr.E.VertexDesc;
+            args.Offset = aID.Offset + rdr.E.BaseOffset;
+            args.VertexCount = rdr.E.VertexCount;
+            args.IndexCount = rdr.E.IndexCount;
             args.bCreateSRV = abCreateSRV;
             if (pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction(pEntry) == ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
                 CpuBuffer* pBuffer;
-                DBTraits::Create(rdr.kEntry.spStream, 0, args, pBuffer);
+                DBTraits::Create(rdr.E.spStream, 0, args, pBuffer);
                 pEntry->pData = pBuffer;
                 BSResource::EntryDBBaseUtil::PostDemandEntryAction(pEntry);
             }
@@ -919,12 +919,12 @@ BSResource::ErrorCode BSStaticTriShapeDB::Demand(const ShapeID& aID, CpuBuffer*&
 template <class T, class RefCountPolicy>
 const BSTSmartPointer<T, RefCountPolicy>& BSTSmartPointer<T, RefCountPolicy>::operator=(const BSTSmartPointer& arRHS)
 {
-    T* pNew = arRHS.pObject;
-    T* pOld = pObject;
+    T* pNew = arRHS.pPtr;
+    T* pOld = pPtr;
     if (pNew != pOld) {
         if (pNew)
             pNew->IncRef();
-        pObject = pNew;
+        pPtr = pNew;
         if (pOld && pOld->DecRef())
             delete pOld;
     }
@@ -955,10 +955,10 @@ const BSStaticTriShapeDB::Index::Entry& BSStaticTriShapeDB::Index::Entry::operat
     kID.uiFile = static_cast<unsigned int>(q);
     kID.uiExt = static_cast<unsigned int>(q >> 32);
     spStream = arRHS.spStream;
-    uiOffset = arRHS.uiOffset;
-    uiVertexDesc = arRHS.uiVertexDesc;
-    uiVertexCount = arRHS.uiVertexCount;
-    uiIndexCount = arRHS.uiIndexCount;
+    BaseOffset = arRHS.BaseOffset;
+    VertexDesc = arRHS.VertexDesc;
+    VertexCount = arRHS.VertexCount;
+    IndexCount = arRHS.IndexCount;
     return *this;
 }
 
@@ -969,14 +969,14 @@ void BSStaticTriShapeDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BS
     (void)apName;
     unsigned int uiOldCtx = g_uiMemCtx;
     g_uiMemCtx = 0x2b;
-    unsigned int uiVertexBytes = static_cast<unsigned int>((arArgs.uiVertexDesc << 2) & 0x3c) * arArgs.uiVertexCount;
-    unsigned int uiIndexBytes = arArgs.uiIndexCount * 2;
+    unsigned int uiVertexBytes = static_cast<unsigned int>((arArgs.VertexDesc << 2) & 0x3c) * arArgs.VertexCount;
+    unsigned int uiIndexBytes = arArgs.IndexCount * 2;
     unsigned int uiTotal = uiVertexBytes + uiIndexBytes;
     MemoryManager::AutoScrapBuffer kBuf(uiTotal, 8);
-    BSResource::Stream* pStream = arStream.pObject;
+    BSResource::Stream* pStream = arStream.pPtr;
     uint64_t uiRead = 0;
-    if ((pStream->iRefCount & 1) == 0 && pStream->DoRead(kBuf.pPtr, uiTotal, arArgs.uiOffset, uiRead) == 0) {
-        CpuBuffer* pOut = CreateCpuBuffer(arArgs.uiVertexDesc, uiVertexBytes, uiIndexBytes);
+    if ((pStream->uiFlags & 1) == 0 && pStream->DoRead(kBuf.pPtr, uiTotal, arArgs.Offset, uiRead) == 0) {
+        CpuBuffer* pOut = CreateCpuBuffer(arArgs.VertexDesc, uiVertexBytes, uiIndexBytes);
         memcpy_s(pOut->pVertexData, uiVertexBytes, kBuf.pPtr, uiVertexBytes);
         memcpy_s(pOut->pIndexData, uiIndexBytes, static_cast<unsigned char*>(kBuf.pPtr) + uiVertexBytes, uiIndexBytes);
         arpOut = pOut;
@@ -1064,13 +1064,13 @@ public:
     virtual void DoPrefetchAt(uint64_t auiBytes, uint64_t auiOffset, uint32_t auiPriority);
 
     uint32_t uiTotalSize;
-    uint32_t iFlags;
+    uint32_t uiFlags;
 };
 
 struct EntryBase
 {
-    ID Name;
-    long uiRefCount;
+    ID NameID;
+    long Ctrl;
 };
 }
 
@@ -1078,25 +1078,25 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static void Acquire(BSResource::Stream* apStream)
     {
-        uint32_t uiCount = apStream->iFlags;
+        uint32_t uiCount = apStream->uiFlags;
         uint32_t uiOld;
         do
         {
             uiOld = uiCount;
-            uiCount = _InterlockedCompareExchange((long*)&apStream->iFlags, uiOld + 0x1000, uiOld);
+            uiCount = _InterlockedCompareExchange((long*)&apStream->uiFlags, uiOld + 0x1000, uiOld);
         } while (uiCount != uiOld);
     }
 
     static void Release(BSResource::Stream* apStream)
     {
-        uint32_t uiCount = apStream->iFlags;
+        uint32_t uiCount = apStream->uiFlags;
         uint32_t uiOld;
         uint32_t uiNew;
         do
         {
             uiOld = uiCount;
             uiNew = uiOld - 0x1000;
-            uiCount = _InterlockedCompareExchange((long*)&apStream->iFlags, uiNew, uiOld);
+            uiCount = _InterlockedCompareExchange((long*)&apStream->uiFlags, uiNew, uiOld);
         } while (uiCount != uiOld);
         if ((uiNew & 0xfffff000) == 0)
             delete apStream;
@@ -1107,15 +1107,15 @@ template <class T, class TRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        if (pObject)
-            TRefCount::Release(pObject);
+        if (pPtr)
+            TRefCount::Release(pPtr);
     }
     const BSTSmartPointer& operator=(const BSTSmartPointer& arPointer);   // out of line
 
-    T* pObject;
+    T* pPtr;
 };
 
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> StreamPointer;
@@ -1139,9 +1139,9 @@ struct DBTraits
     struct ArgsType
     {
         uint64_t VertexDesc;
-        uint32_t uiBaseOffset;
-        uint32_t uiVertexCount;
-        uint32_t uiIndexCount;
+        uint32_t Offset;
+        uint32_t VertexCount;
+        uint32_t IndexCount;
         bool bCreateSRV;
     };
 };
@@ -1186,8 +1186,8 @@ class EntryDBBase : public BSResource::EntryDBBaseUtil
 public:
     BSResource::ErrorCode QueueToStreamer(const char* apName, Entry* apEntry, unsigned int auiPriority, const DBTraits::ArgsType& arArgs);
 
-    uint64_t unk000;
-    uint32_t uiPrefetchFlags;
+    uint64_t pRootLocation;
+    uint32_t ResourcePriorityBase;
     uint32_t unk00c;
     uint64_t unk010, unk018, unk020, unk028, unk030, unk038;
     uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
@@ -1329,12 +1329,12 @@ class Index
 public:
     struct Entry
     {
-        BSResource::ID Name;
-        uint32_t uiBaseOffset;
-        StreamPointer spStream;
+        BSResource::ID NameID;
+        uint32_t BaseOffset;
+        StreamPointer Stream;
         uint64_t VertexDesc;
-        uint32_t uiVertexCount;
-        uint32_t uiIndexCount;
+        uint32_t VertexCount;
+        uint32_t IndexCount;
     };
 
     // The page pointer of the B-tree file.
@@ -1348,10 +1348,10 @@ public:
 
     struct PageEntry
     {
-        PageEntry() : pPage(0), uiPageID(0) {}
+        PageEntry() : pPage(0), uiPageIndex(0) {}
 
         PagePtr pPage;
-        uint64_t uiPageID;
+        uint64_t uiPageIndex;
     };
 
     struct Cursor
@@ -1368,10 +1368,10 @@ public:
         Entry E;
     };
 
-    uint64_t unk00;
+    uint64_t Tr_pFPol;
     Page* pRoot;
-    uint64_t uiRootID;
-    uint32_t unk18;
+    uint64_t Tr_uiRootPageIndex;
+    uint32_t Tr_uiActive;
     uint32_t uiDepth;
     BSReadWriteLock Lock;
 };
@@ -1400,7 +1400,7 @@ public:
             uint32_t uiLevel = uiDepth - 1;
             do
             {
-                PageA[uiLevel].uiPageID = 0;
+                PageA[uiLevel].uiPageIndex = 0;
                 uiPosA[uiLevel] = 0;
             } while (uiLevel--);
             uiDepth = 0;
@@ -1434,7 +1434,7 @@ class QueuedHandles
 public:
     void BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV);
     // Q14: helper ensures the default BSFixedString temporary is built before the null check
-    __forceinline void AddEntry(HandleType& arHandle, bool abBusy, BSFixedString&& arName = BSFixedString()) { if (arHandle.pEntry) { const uint32_t uiIndex = HandlesA.BSTArray_Add_BSStaticTriShapeDB(HandleEntry(static_cast<HandleType&&>(arHandle), static_cast<BSFixedString&&>(arName))); if (abBusy) { ++uiBusyCount; HandlesA[uiIndex].uiNextBusy = uiBusyList; uiBusyList = uiIndex; } } }
+    __forceinline void AddEntry(HandleType& arHandle, bool abBusy, BSFixedString&& arName = BSFixedString()) { if (arHandle.pEntry) { const uint32_t uiIndex = HandlesA.BSTArray_Add_BSStaticTriShapeDB(HandleEntry(static_cast<HandleType&&>(arHandle), static_cast<BSFixedString&&>(arName))); if (abBusy) { ++uiBusyCount; HandlesA[uiIndex].uiNextBusy = BusyList; BusyList = uiIndex; } } }
 
     uint32_t unk00;
     uint32_t unk04;
@@ -1443,12 +1443,12 @@ public:
     uint8_t unk0d;
     uint8_t unk0e;
     uint8_t ucPriority;
-    uint64_t unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70;
+    uint64_t pLeft, pRight, ppRoot, uiParentAndBlack, unk30, unk38, unk40, spParent, pChildren, unk58, unk60, unk68, pNext;
     uint32_t uiBusyCount;
-    uint32_t unk7c;
+    uint32_t ePreviousPriority;
     uint64_t unk80;
     HandleArray HandlesA;
-    uint32_t uiBusyList;
+    uint32_t BusyList;
     uint32_t unkcc;
 };
 
@@ -1462,7 +1462,7 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
     uint32_t uiEnd = 0;
     uint32_t uiPrefetchDir = 0;
     StreamPointer spPrefetch;
-    uint32_t uiPriority = (uint32_t)ucPriority << 8 | BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->Base.uiPrefetchFlags;
+    uint32_t uiPriority = (uint32_t)ucPriority << 8 | BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->Base.ResourcePriorityBase;
     while (aIter.Next(id))
     {
         Index* pIndex = rdr.pIndex;   // Q14: the index read once per id for the walk down the tree
@@ -1471,7 +1471,7 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
         if (rdr.PageA[0].pPage.pV != pIndex->pRoot)
         {
             rdr.PageA[0].pPage.pV = pIndex->pRoot;
-            rdr.PageA[0].uiPageID = pIndex->uiRootID;
+            rdr.PageA[0].uiPageIndex = pIndex->Tr_uiRootPageIndex;
         }
         do
         {
@@ -1499,10 +1499,10 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
                 rdr.uiPosA[uiLevel] = uiHigh;
                 ++uiLevel;
                 Page* pChild = pInternal->Internal.ChildrenA[uiHigh];
-                if (rdr.PageA[uiLevel].uiPageID != (uint64_t)pChild)
+                if (rdr.PageA[uiLevel].uiPageIndex != (uint64_t)pChild)
                 {
                     rdr.PageA[uiLevel].pPage.pV = pChild;
-                    rdr.PageA[uiLevel].uiPageID = (uint64_t)pInternal->Internal.ChildrenA[uiHigh];
+                    rdr.PageA[uiLevel].uiPageIndex = (uint64_t)pInternal->Internal.ChildrenA[uiHigh];
                 }
             }
             else
@@ -1518,32 +1518,32 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
             continue;
 
         const IndexEntry& rSource = pLeaf->Leaf.EntriesA[uiPos];
-        rdr.E.Name.uiDir = rSource.Name.uiDir;
+        rdr.E.NameID.uiDir = rSource.Name.uiDir;
         uint64_t uiKey = (uint64_t)rSource.Name.uiExt << 32 | rSource.Name.uiFile;
-        rdr.E.Name.uiFile = (uint32_t)uiKey;
-        rdr.E.Name.uiExt = (uint32_t)(uiKey >> 32);
-        rdr.E.spStream = reinterpret_cast<const StreamPointer&>(rSource.pStream);   // Q14: the page stores the smart pointer's word
-        rdr.E.uiBaseOffset = rSource.uiBaseOffset;
+        rdr.E.NameID.uiFile = (uint32_t)uiKey;
+        rdr.E.NameID.uiExt = (uint32_t)(uiKey >> 32);
+        rdr.E.Stream = reinterpret_cast<const StreamPointer&>(rSource.pStream);   // Q14: the page stores the smart pointer's word
+        rdr.E.BaseOffset = rSource.uiBaseOffset;
         rdr.E.VertexDesc = rSource.VertexDesc;
-        rdr.E.uiVertexCount = rSource.uiVertexCount;
-        rdr.E.uiIndexCount = rSource.uiIndexCount;
+        rdr.E.VertexCount = rSource.uiVertexCount;
+        rdr.E.IndexCount = rSource.uiIndexCount;
 
-        uint32_t uiOffset = id.uiFile + rdr.E.uiBaseOffset;
+        uint32_t uiOffset = id.uiFile + rdr.E.BaseOffset;
         uint32_t uiNewStart = uiOffset >> 16;
-        uint32_t uiNewEnd = ((uint32_t)((rdr.E.VertexDesc << 2) & 0x3c) * rdr.E.uiVertexCount + 0xffff + uiOffset + rdr.E.uiIndexCount * 2) >> 16;   // Q14: 64-bit shift before 32-bit mask
+        uint32_t uiNewEnd = ((uint32_t)((rdr.E.VertexDesc << 2) & 0x3c) * rdr.E.VertexCount + 0xffff + uiOffset + rdr.E.IndexCount * 2) >> 16;   // Q14: 64-bit shift before 32-bit mask
         if (id.uiDir != uiPrefetchDir)
         {
-            if (uiStart && uiEnd && !(spPrefetch.pObject->iFlags & 1))
-                spPrefetch.pObject->DoPrefetchAt((uint64_t)(uiEnd - uiStart) << 16, (uint64_t)uiStart << 16, uiPriority);
+            if (uiStart && uiEnd && !(spPrefetch.pPtr->uiFlags & 1))
+                spPrefetch.pPtr->DoPrefetchAt((uint64_t)(uiEnd - uiStart) << 16, (uint64_t)uiStart << 16, uiPriority);
             uiPrefetchDir = id.uiDir;
             uiStart = uiNewStart;
             uiEnd = uiNewEnd;
             // Q14: the smart pointer's assignment, inlined at this site (the game calls it out of line above)
-            BSResource::Stream* pNew = rdr.E.spStream.pObject;
-            if (pNew != spPrefetch.pObject)
+            BSResource::Stream* pNew = rdr.E.Stream.pPtr;
+            if (pNew != spPrefetch.pPtr)
             {
-                BSResource::Stream* pOld = spPrefetch.pObject;
-                spPrefetch.pObject = pNew;
+                BSResource::Stream* pOld = spPrefetch.pPtr;
+                spPrefetch.pPtr = pNew;
                 if (pNew)
                     BSTSmartPointerIntrusiveRefCount::Acquire(pNew);
                 if (pOld)
@@ -1553,10 +1553,10 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
 
         DBTraits::ArgsType args;
         args.VertexDesc = rdr.E.VertexDesc;
-        args.uiVertexCount = rdr.E.uiVertexCount;
-        args.uiIndexCount = rdr.E.uiIndexCount;
+        args.VertexCount = rdr.E.VertexCount;
+        args.IndexCount = rdr.E.IndexCount;
         args.bCreateSRV = abCreateSRV;
-        args.uiBaseOffset = uiOffset;
+        args.Offset = uiOffset;
         BSResource::ErrorCode eResult = BSResource::EC_INVALID;
         EntryDBBase* pDB = &BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB->Base;
         const uint8_t ucQueuePriority = ucPriority;   // Q14: the queue priority read before the cache lookup
@@ -1565,10 +1565,10 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
         {
             if (handle.pEntry == pEntry)
                 handle.Reset();
-            eResult = BSResource::EntryDBBaseUtil::RequestUserCreateAction(pEntry, rdr.E.spStream);
+            eResult = BSResource::EntryDBBaseUtil::RequestUserCreateAction(pEntry, rdr.E.Stream);
             if (eResult == BSResource::EC_QUEUE)
             {
-                _InterlockedIncrement(&pEntry->uiRefCount);
+                _InterlockedIncrement(&pEntry->Ctrl);
                 eResult = pDB->QueueToStreamer(0, pEntry, ucQueuePriority, args);
             }
         }
@@ -1585,8 +1585,8 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
                 }
                 else
                 {
-                    if (!(spPrefetch.pObject->iFlags & 1))
-                        spPrefetch.pObject->DoPrefetchAt((uint64_t)(uiEnd - uiStart) << 16, (uint64_t)uiStart << 16, uiPriority);
+                    if (!(spPrefetch.pPtr->uiFlags & 1))
+                        spPrefetch.pPtr->DoPrefetchAt((uint64_t)(uiEnd - uiStart) << 16, (uint64_t)uiStart << 16, uiPriority);
                     uiEnd = uiNewEnd;
                     uiStart = uiNewStart;
                 }
@@ -1601,8 +1601,8 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
         else
             AddEntry(handle, false);
     }
-    if (uiPrefetchDir && uiStart && uiEnd && !(spPrefetch.pObject->iFlags & 1))
-        spPrefetch.pObject->DoPrefetchAt((uint64_t)(uiEnd - uiStart) << 16, (uint64_t)uiStart << 16, uiPriority);
+    if (uiPrefetchDir && uiStart && uiEnd && !(spPrefetch.pPtr->uiFlags & 1))
+        spPrefetch.pPtr->DoPrefetchAt((uint64_t)(uiEnd - uiStart) << 16, (uint64_t)uiStart << 16, uiPriority);
 }
 }
 }   // namespace ns_BSStaticTriShapeDB_QueuedHandles_BatchRequest
@@ -1645,14 +1645,14 @@ namespace BSSHA1 {
 class Value {
 public:
     Value() {
-        memset(cHash, 0, sizeof(cHash));
+        memset(MD, 0, sizeof(MD));
     }
     Value(const void* apData, uint64_t auiSize);
     Value& operator=(const Value& arOther) {
-        memcpy_s(cHash, sizeof(cHash), arOther.cHash, sizeof(cHash));
+        memcpy_s(MD, sizeof(MD), arOther.MD, sizeof(MD));
         return *this;
     }
-    uint8_t cHash[0x14];
+    uint8_t MD[0x14];
 };
 }
 
@@ -1661,14 +1661,14 @@ template <class T, class Alloc, uint32_t PageSize>
 class BSTObjectArena : public Alloc {
 public:
     BSTObjectArena()
-        : pHead(0), ppTailNext(&pHead), pCurPage(0), pFreePages(0), pNextFree(0), pFirst(0), uiCount(0) {}
+        : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     void* pHead;
-    void** ppTailNext;
-    void* pCurPage;
-    void* pFreePages;
-    T* pNextFree;
-    T* pFirst;
-    uint32_t uiCount;
+    void** ppTail;
+    void* pCurr;
+    void* pAvail;
+    T* pCurrAddPos;
+    T* pCurrHeadPos;
+    uint32_t Size;
 };
 
 template <class Key, class Value, class Entry, class Alloc, uint32_t PageSize, uint32_t Mode>
@@ -1683,22 +1683,22 @@ public:
 
     struct EntryAccum {
         Entry kEntry;
-        Node* pRight;
-        EntryAccum() : kEntry(), pRight(0) {}
+        Node* pNode;
+        EntryAccum() : kEntry(), pNode(0) {}
     };
 
     struct ExtractValueFunctor {
-        Value* pOut;
-        explicit ExtractValueFunctor(Value* apOut) : pOut(apOut) {}
+        Value* rValueStore;
+        explicit ExtractValueFunctor(Value* apOut) : rValueStore(apOut) {}
     };
 
     struct NoOpFunctor {};
 
     template <class F>
     struct PreviousValueInvokedDetect {
-        F* pInner;
-        uint32_t uiDelta;
-        explicit PreviousValueInvokedDetect(F* apInner) : pInner(apInner), uiDelta(1) {}
+        F* rHandler;
+        uint32_t uiUniqueKey;
+        explicit PreviousValueInvokedDetect(F* apInner) : rHandler(apInner), uiUniqueKey(1) {}
     };
 
 private:
@@ -1709,7 +1709,7 @@ private:
     bool InsertEntry(Node* apNode, uint32_t& aruiSplit, EntryAccum& arAccum, const Key& arKey, const Value& arVal, F& arFunc, bool abReplace);
 
 public:
-    BSTBTreePolicy() : uiCount(0), uiCapacity(20), pRoot(0), pFreeNodes(0) {
+    BSTBTreePolicy() : uiActiveEntry(0), uiAllocatedSize(20), pRoot(0), pAvailNodes(0) {
         Node* pNew = static_cast<Node*>(Alloc::Allocate(sizeof(Node)));
         pNew->uiNumEntries = 0;
         pNew->pChildren[0] = 0;
@@ -1731,12 +1731,12 @@ public:
 
     Node* AllocNode() {
         Node* pNew;
-        if (pFreeNodes) {
-            pNew = pFreeNodes;
-            pFreeNodes = pFreeNodes->pChildren[0];
+        if (pAvailNodes) {
+            pNew = pAvailNodes;
+            pAvailNodes = pAvailNodes->pChildren[0];
         } else {
             pNew = static_cast<Node*>(Alloc::Allocate(sizeof(Node)));
-            uiCapacity += 20;
+            uiAllocatedSize += 20;
         }
         return pNew;
     }
@@ -1760,10 +1760,10 @@ public:
             pNewRoot->uiNumEntries = 1;
             pNewRoot->pChildren[0] = pOldRoot;
             pNewRoot->kEntries[0] = kAccum.kEntry;
-            pNewRoot->pChildren[1] = kAccum.pRight;
+            pNewRoot->pChildren[1] = kAccum.pNode;
             arpRoot = pNewRoot;
         }
-        uiCount += kDetect.uiDelta;
+        uiActiveEntry += kDetect.uiUniqueKey;
     }
 
     template <class F>
@@ -1782,37 +1782,37 @@ public:
         InsertEntryAtRoot(arKey, arVal, kNoOp, abReplace);
     }
 
-    uint32_t uiCount;
-    uint32_t uiCapacity;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
     Node* pRoot;
-    Node* pFreeNodes;
+    Node* pAvailNodes;
 };
 
 namespace BSStaticTriShapeDB {
 class Builder {
 public:
     struct FileRecord {
-        uint32_t uiField0;
-        uint32_t uiField4;
-        uint32_t uiField8;
-        uint32_t uiNumVerts;
-        uint32_t uiNumIndices;
+        uint32_t Offset;
+        uint32_t VertexDescLow;
+        uint32_t VertexDescHigh;
+        uint32_t VertexCount;
+        uint32_t IndexCount;
     };
 
     struct DataListElem {
         DataListElem* pNext;
-        FileRecord kRec;
-        uint32_t uiField1C;
-        uint32_t uiDataSize;
+        FileRecord Psg;
+        uint32_t FileOffset;
+        uint32_t DataSize;
     };
 
     struct DataList {
-        DataListElem* pHead;
-        uint32_t uiCount;
-        DataList() : pHead(0), uiCount(0) {}
+        DataListElem* pList;
+        uint32_t Count;
+        DataList() : pList(0), Count(0) {}
         DataList& operator=(const DataList& arOther) {
-            pHead = arOther.pHead;
-            uiCount = arOther.uiCount;
+            pList = arOther.pList;
+            Count = arOther.Count;
             return *this;
         }
     };
@@ -1831,30 +1831,30 @@ public:
     virtual ~Builder();
     Builder(const BSResource::ID& arID, BSSystemFile&& arFile, bool abFlag);
 
-    BSTObjectArena<DataListElem*, BSTObjectArenaHeapAlloc, 1024> kArena; // 0x08
+    BSTObjectArena<DataListElem*, BSTObjectArenaHeapAlloc, 1024> OutputDataA; // 0x08
     uint64_t pad_0040;                                                 // 0x40
     BSTBTreePolicy<BSSHA1::Value, DataList, BTEntry, BSTObjectArenaHeapAlloc, 1024, 0> kTree; // 0x48
-    BSResource::ID kID;                                                // 0x60
-    uint64_t uiTotalBytes;                                             // 0x70
-    uint32_t uiUniqueBytes;                                            // 0x78
-    uint32_t uiUniqueCount;                                            // 0x7c
-    uint32_t uiTotalCount;                                             // 0x80
-    uint32_t uiDataBytes;                                              // 0x84
-    bool bFlag88;                                                      // 0x88
-    bool bFlag89;                                                      // 0x89
+    BSResource::ID OutFileID;                                                // 0x60
+    uint64_t TotalBytes;                                             // 0x70
+    uint32_t UniqueBytes;                                            // 0x78
+    uint32_t TotalShapes;                                            // 0x7c
+    uint32_t UniqueShapes;                                             // 0x80
+    uint32_t CurrOffset;                                              // 0x84
+    bool bLockedRenderer;                                                      // 0x88
+    bool bReadOnly;                                                      // 0x89
 };
 
 Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool abLockRenderer)
-    : kArena()
+    : OutputDataA()
     , kTree()
-    , kID(arID)
-    , uiTotalBytes(0)
-    , uiUniqueBytes(0)
-    , uiUniqueCount(0)
-    , uiTotalCount(0)
-    , uiDataBytes(0)
-    , bFlag88(abLockRenderer)
-    , bFlag89(true)
+    , OutFileID(arID)
+    , TotalBytes(0)
+    , UniqueBytes(0)
+    , TotalShapes(0)
+    , UniqueShapes(0)
+    , CurrOffset(0)
+    , bLockedRenderer(abLockRenderer)
+    , bReadOnly(true)
 {
     uint64_t nread = 0;
     if (!amSourceFile.IsGood()) {
@@ -1884,13 +1884,13 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
         if (amSourceFile.Read(b.pPtr, static_cast<uint64_t>(uiBatch) * sizeof(FileRecord), nread) == ::BSSystemFile::EC_NONE) {
             FileRecord* pRecs = static_cast<FileRecord*>(b.pPtr);
             for (uint32_t i = 0; i < uiBatch; ++i) {
-                uint32_t uiDataSize = pRecs[i].uiNumIndices * 2u;
-                uiDataSize += pRecs[i].uiNumVerts * static_cast<uint32_t>((static_cast<uint64_t>(pRecs[i].uiField4) << 2) & 0x3cull);
+                uint32_t uiDataSize = pRecs[i].IndexCount * 2u;
+                uiDataSize += pRecs[i].VertexCount * static_cast<uint32_t>((static_cast<uint64_t>(pRecs[i].VertexDescLow) << 2) & 0x3cull);
                 DataListElem* pElem = static_cast<DataListElem*>(MemoryManager::Instance().Allocate(static_cast<uint64_t>(uiDataSize) + 0x28, 0, false));
                 pElem->pNext = 0;
-                pElem->kRec = pRecs[i];
-                pElem->uiField1C = pRecs[0].uiField0;
-                pElem->uiDataSize = uiDataSize;
+                pElem->Psg = pRecs[i];
+                pElem->FileOffset = pRecs[0].Offset;
+                pElem->DataSize = uiDataSize;
                 *ppListTail = pElem;
                 ppListTail = &pElem->pNext;
             }
@@ -1901,21 +1901,21 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
 
     if (amSourceFile.IsGood()) {
         for (DataListElem* pElem = phead; phead != 0; pElem = phead) {
-            if (amSourceFile.Read(pElem + 1, pElem->uiDataSize, nread) != ::BSSystemFile::EC_NONE) {
+            if (amSourceFile.Read(pElem + 1, pElem->DataSize, nread) != ::BSSystemFile::EC_NONE) {
                 break;
             }
-            BSSHA1::Value key(pElem + 1, pElem->uiDataSize);
+            BSSHA1::Value key(pElem + 1, pElem->DataSize);
             phead = pElem->pNext;
             DataList list;
             kTree.Find(key, list);
-            pElem->pNext = list.pHead;
-            list.pHead = pElem;
+            pElem->pNext = list.pList;
+            list.pList = pElem;
             kTree.Insert(key, list, false);
-            ++uiTotalCount;
-            uiUniqueBytes += pElem->uiDataSize;
-            uiDataBytes += pElem->uiDataSize;
-            ++uiUniqueCount;
-            uiTotalBytes += pElem->uiDataSize;
+            ++UniqueShapes;
+            UniqueBytes += pElem->DataSize;
+            CurrOffset += pElem->DataSize;
+            ++TotalShapes;
+            TotalBytes += pElem->DataSize;
         }
     }
 }
@@ -1936,7 +1936,7 @@ public:
         AutoScrapBuffer(unsigned __int64 aSize, unsigned __int64 aAlignment);
         ~AutoScrapBuffer();
 
-        void* pData;
+        void* pPtr;
     };
 };
 
@@ -1944,18 +1944,18 @@ namespace BSGraphics
 {
     struct VertexBuffer
     {
-        void* pUnk00;
+        void* pBuffer;
         void* pData;            // 0x08
         char pad10[0x24];
-        unsigned int uiSize;    // 0x34
+        unsigned int uiDataSize;    // 0x34
     };
 
     struct IndexBuffer
     {
-        void* pUnk00;
+        void* pBuffer;
         void* pData;            // 0x08
         char pad10[0x24];
-        unsigned int uiSize;    // 0x34
+        unsigned int uiDataSize;    // 0x34
     };
 
     struct VertexDesc
@@ -1976,16 +1976,16 @@ namespace BSGraphics
     public:
         const void* GetIndexData() const
         {
-            if (pCombined)
-                return pVertexData + uiIndexOffset;
-            return pIndexData;
+            if (pQuery)
+                return pVertexData + uiVBSize;
+            return pIndices;
         }
 
-        void* pCombined;        // 0x00
+        void* pQuery;        // 0x00
         char pad08[0x18];
-        unsigned int uiIndexOffset;   // 0x20
+        unsigned int uiVBSize;   // 0x20
         char* pVertexData;      // 0x28
-        const void* pIndexData; // 0x30
+        const void* pIndices; // 0x30
     };
 
     class Renderer
@@ -2027,10 +2027,10 @@ bool BSStaticTriShapeDB::Builder::AddShape(BSGraphics::TriShape* apShape, unsign
     unsigned int indexBufferSize = aTotalIndexes * 2;
     unsigned int uiTotalBytes = vertexDataSize + indexBufferSize;
     MemoryManager::AutoScrapBuffer buff(uiTotalBytes, 8);
-    char* pData = static_cast<char*>(buff.pData);
+    char* pData = static_cast<char*>(buff.pPtr);
 
-    if (apShape->pVB && apShape->pVB->pData && apShape->pVB->uiSize == vertexDataSize
-        && apShape->pIB && apShape->pIB->pData && apShape->pIB->uiSize == indexBufferSize)
+    if (apShape->pVB && apShape->pVB->pData && apShape->pVB->uiDataSize == vertexDataSize
+        && apShape->pIB && apShape->pIB->pData && apShape->pIB->uiDataSize == indexBufferSize)
     {
         memcpy_s(pData, vertexDataSize, apShape->pVB->pData, vertexDataSize);
         memcpy_s(pData + vertexDataSize, indexBufferSize, apShape->pIB->pData, indexBufferSize);
@@ -2111,7 +2111,7 @@ namespace BSStaticTriShapeDB {
     using BSResource::Stream;
     typedef BSTSmartPointer<Stream> StreamPtr;
     typedef BSResource::FilePosition FilePosition;
-    struct CsgPageEntry { unsigned offset, size; };
+    struct CsgPageEntry { unsigned CompressedSize, FileOffset; };
     class CsgStream : public Stream {
     public:
         char CacheProt[40];
@@ -2128,8 +2128,8 @@ namespace BSStaticTriShapeDB {
     struct PsgRegistrationCaptures {
         FilePosition& pos;
         FilePosition& read;
-        const StreamPtr& stream;
-        const BSResource::ID& id;
+        const StreamPtr& aStream;
+        const BSResource::ID& aID;
     };
     // Both calls pass the captured state as the first argument of the registration operator.
     extern void BSStaticTriShapeDB_lambda_d4be7055_operator_call(const PsgRegistrationCaptures*, unsigned, unsigned, const StreamPtr&);
@@ -2308,10 +2308,10 @@ namespace BSStaticTriShapeDB
     struct PSGRegisteredEvent
     {
         PSGRegisteredEvent(const BSTSmartPointer<BSResource::Stream>& aStream, const char* apName)
-            : spStream(aStream), pName(apName) {}
+            : spSource(aStream), pNameText(apName) {}
 
-        BSTSmartPointer<BSResource::Stream> spStream;
-        const char* pName;
+        BSTSmartPointer<BSResource::Stream> spSource;
+        const char* pNameText;
     };
 }
 
@@ -2356,9 +2356,9 @@ namespace BSBTreeFile
         __declspec(noalias) bool CursorInsertAt(Cursor& arCursor, const typename Traits::EntryType& arEntry,
                                                 typename Traits::EntryType& arReplaced, bool abFound);
 
-        Pager* pPager;
-        uint64_t uiRoot;
-        uint64_t uiPageCount;
+        Pager* pFPol;
+        uint64_t pRoot;
+        uint64_t uiRootPageIndex;
         uint64_t uiHeight;
     };
 }
@@ -2401,8 +2401,8 @@ namespace BSStaticTriShapeDB
             Entry E;
         };
 
-        Tree kTree;
-        BSReadWriteLock kLock;
+        Tree Tr;
+        BSReadWriteLock Lock;
     };
 
     class Manager : public BSTSingletonSDM<Manager, BSTSingletonSDMOpStaticBuffer>
@@ -2419,7 +2419,7 @@ namespace BSStaticTriShapeDB
     public:
         Writer() : pIndex(&BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager->kIndex)
         {
-            pIndex->kLock.LockForWrite();
+            pIndex->Lock.LockForWrite();
         }
         ~Writer()
         {
@@ -2431,7 +2431,7 @@ namespace BSStaticTriShapeDB
                 } while (i-- != 0);
                 uiDepth = 0;
             }
-            pIndex->kLock.UnlockWrite();
+            pIndex->Lock.UnlockWrite();
         }
 
         Index* pIndex;
@@ -2478,7 +2478,7 @@ void lambda_d4be7055fa439260259132f8bd5d18e8::operator()(unsigned int aEntryCoun
                 uint64_t uiVertexDesc = (static_cast<uint64_t>(precord->uiVertexDescHigh) << 32) | precord->uiVertexDescLow;
                 Index::Entry entry(BSResource::ID(aID.uiFile, precord->uiNameHash, BSStaticTriShapeDB_ExtC_uiExt), aBaseOffset, aSource,
                                    uiVertexDesc, precord->uiVertexCount, precord->uiIndexCount);
-                Index::Tree* ptree = &wrtr.pIndex->kTree;
+                Index::Tree* ptree = &wrtr.pIndex->Tr;
                 ptree->CursorInsertAt(wrtr, entry, wrtr.E, ptree->CursorGoto(wrtr, entry.NameID));
             }
         }
@@ -2595,13 +2595,13 @@ namespace BSBTreeFile {
     class PageCache {
     public:
         PageCache(char* apPages, unsigned int aPageCount, PageInfo** apTable, unsigned int aTableSize, PageInfo* apInfos) :
-            Table(apTable, aTableSize, apInfos, aPageCount), pPages(apPages), PageCount(aPageCount)
+            Table(apTable, aTableSize, apInfos, aPageCount), pMemory(apPages), uiPageCount(aPageCount)
         {
         }
 
         PageInfoTable Table;
-        char* pPages;
-        unsigned int PageCount;
+        char* pMemory;
+        unsigned int uiPageCount;
     };
 }
 
@@ -3261,7 +3261,7 @@ public:
 template <class T, class AllocT>
 class BSTArray : public AllocT {
 public:
-    uint32_t uiSize;
+    uint32_t iSize;
     void Clear(bool abDeallocate);
 };
 typedef BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2>::HandleEntry TargetHE;
@@ -3270,7 +3270,7 @@ typedef BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTra
 template <>
 void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemory) {
     if (GetData()) {
-        uint32_t uiCount = uiSize;
+        uint32_t uiCount = iSize;
         TargetHE* pData = static_cast<TargetHE*>(GetData());
         for (uint32_t i = 0; i < uiCount; ++i) {
             pData[i].~TargetHE();
@@ -3278,7 +3278,7 @@ void BSTArray<TargetHE, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFreeMemor
         if (abFreeMemory) {
             Deallocate();
         }
-        uiSize = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_BSStaticTriShapeDB_48
@@ -3293,8 +3293,8 @@ namespace BSResource {
 }
 struct ReleaseQueue {
     unsigned __int64 lock;
-    BSResource::EntryBase* head;
-    BSResource::EntryBase** tail;
+    BSResource::EntryBase* pHead;
+    BSResource::EntryBase** ppTail;
 };
 void BSResource_EntryQueue_Push_BSStaticTriShapeDB(ReleaseQueue* queue, BSResource::EntryBase* entry);
 struct ReleaseState {
@@ -3382,7 +3382,7 @@ template <class DBTraitsT, class EntryDBT>
 struct EntryDBTraits {
     struct CArgs {
         uint8_t unk00[0x18];
-        BSFixedString name;
+        BSFixedString NameText;
     };
 };
 
@@ -3417,11 +3417,11 @@ public:
 
 template <class EntryT, unsigned int N>
 struct EntryBucketQueue {
-    EntryQueue<EntryT> buckets[N];
+    EntryQueue<EntryT> Buckets[N];
     volatile uint32_t uiStep;
     __forceinline void Push(EntryT* pEntry) {
         uint32_t s = uiStep + (N - 1U);
-        buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
+        Buckets[static_cast<size_t>(s) & (N - 1U)].Push(pEntry);
     }
 };
 
@@ -3540,17 +3540,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -3592,12 +3592,12 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint64_t f0;
-    uint32_t f8;
-    uint32_t fc;
-    uint32_t f10;
-    uint8_t f14;
-    BSFixedString str;
+    uint64_t UserArgs_VertexDesc;
+    uint32_t UserArgs_Offset;
+    uint32_t UserArgs_VertexCount;
+    uint32_t UserArgs_IndexCount;
+    uint8_t UserArgs_bCreateSRV;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -3620,12 +3620,12 @@ struct Streamer {
     uint8_t pad00[0x40000];
     StreamRequest aRequests[1];
     uint8_t padMid[0x1803c0];
-    CArgs aArgs[16384];
-    LightLock kLock;
+    CArgs CArgsA[16384];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopBestRequest(CArgs* apArgs);
 };
@@ -3639,13 +3639,13 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSStaticTriShapeDB(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -3655,24 +3655,24 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 UnlinkRBNode(reinterpret_cast<Node*>(pReq));
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -3696,17 +3696,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -3748,12 +3748,12 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint64_t f0;
-    uint32_t f8;
-    uint32_t fc;
-    uint32_t f10;
-    uint8_t f14;
-    BSFixedString str;
+    uint64_t UserArgs_VertexDesc;
+    uint32_t UserArgs_Offset;
+    uint32_t UserArgs_VertexCount;
+    uint32_t UserArgs_IndexCount;
+    uint8_t UserArgs_bCreateSRV;
+    BSFixedString NameText;
 };
 
 } // namespace BSResource
@@ -3776,12 +3776,12 @@ struct Streamer {
     uint8_t pad00[0x40000];
     StreamRequest aRequests[1];
     uint8_t padMid[0x1803c0];
-    CArgs aArgs[16384];
-    LightLock kLock;
+    CArgs CArgsA[16384];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopRequestIfSameOrBetter(uint32_t auiPriority, CArgs* apArgs);
 };
@@ -3795,13 +3795,13 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
     BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_BSStaticTriShapeDB(this, &pdead);
-            if (pReq && (uint32_t)(pReq->uiKey >> 32) <= aPriority) {
+            if (pReq && (uint32_t)(pReq->KeyHigh >> 32) <= aPriority) {
                 pResult = pReq->pEntry;
-                *arArgsResult = aArgs[(uint32_t)(pReq - aRequests)];
+                *arArgsResult = CArgsA[(uint32_t)(pReq - aRequests)];
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -3811,24 +3811,24 @@ Entry* Streamer::PopRequestIfSameOrBetter(uint32_t aPriority, CArgs* arArgsResul
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 UnlinkRBNode(reinterpret_cast<Node*>(pReq));
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }
@@ -3874,7 +3874,7 @@ struct EntryBase {
     uint32_t Ctrl;
     void* pStream;
 };
-template <class T, class ArgsT> class Entry : public EntryBase { public: T data; };
+template <class T, class ArgsT> class Entry : public EntryBase { public: T pNext; };
 template <class TraitsT> class EntryDB {};
 template <class TraitsT, class DBT>
 struct EntryDBTraits {
@@ -3891,14 +3891,14 @@ public:
 template <class HandleT, uint32_t M>
 struct StreamerTraits {
     struct StreamRequestKey {
-        uint64_t uiHigh;
-        uint64_t uiLow;
+        uint64_t KeyHigh;
+        uint64_t KeyLow;
     };
     struct StreamRequest {
         StreamRequestKey kKey;
         uint8_t unk10[0x20];
-        uint64_t uiFlags;
-        HandleT hEntry;
+        uint64_t ppTableSlot;
+        HandleT pEntry;
     };
 };
 typedef Entry<BSStaticTriShapeDB::CpuBuffer*, EntryDBTraits<BSStaticTriShapeDB::DBTraits, EntryDB<BSStaticTriShapeDB::DBTraits> >::CArgs> TargetEntry;
@@ -3921,12 +3921,12 @@ class Streamer {
 public:
     typedef typename StreamerTraits<HandleT, M>::StreamRequest ReqT;
     uint8_t unk00[0x40000];
-    ReqT aRequests[M];
-    BSTLocklessQueue::PtrMultiProdCons<ReqT, M * 2, 0> kPendingQueue;
-    BSTLocklessQueue::PtrMultiProdCons<ReqT, M * 2, 0> kFreeQueue;
-    TargetArgs aArgs[M];
+    ReqT Queue_ObjectA[M];
+    BSTLocklessQueue::PtrMultiProdCons<ReqT, M * 2, 0> Queue_Queued;
+    BSTLocklessQueue::PtrMultiProdCons<ReqT, M * 2, 0> Queue_Free;
+    TargetArgs CArgsA[M];
     uint8_t unk240400[0x80];
-    volatile long uiSeq;
+    volatile long IDGen;
 
     bool Request(TargetEntry* apEntry, uint32_t auiPriority, const TargetArgs& arArgs);
 };
@@ -3938,19 +3938,19 @@ bool BSResource::Streamer<BSResource::TargetHandle, 16384>::Request(
     BSResource::TargetEntry* apEntry, uint32_t aPriority, const BSResource::TargetArgs& arArgs)
 {
     typedef BSResource::StreamerTraits<BSResource::TargetHandle, 16384>::StreamRequest ReqT;
-    ReqT* pReq = static_cast<ReqT*>(RingQueuePop(reinterpret_cast<RingQueue*>(&kFreeQueue)));
+    ReqT* pReq = static_cast<ReqT*>(RingQueuePop(reinterpret_cast<RingQueue*>(&Queue_Free)));
     if (!pReq) {
         return false;
     }
-    uint32_t uiIdx = static_cast<uint32_t>(pReq - aRequests);
-    new (&aArgs[uiIdx]) BSResource::TargetArgs(arArgs);
-    uint32_t uiOrder = static_cast<uint32_t>(_InterlockedIncrement(&uiSeq));
+    uint32_t uiIdx = static_cast<uint32_t>(pReq - Queue_ObjectA);
+    new (&CArgsA[uiIdx]) BSResource::TargetArgs(arArgs);
+    uint32_t uiOrder = static_cast<uint32_t>(_InterlockedIncrement(&IDGen));
     uint64_t uiId = (static_cast<uint64_t>(apEntry->NameID.uiDir) << 32) | apEntry->NameID.uiFile;
-    pReq->hEntry.pEntry = apEntry;
-    pReq->uiFlags = 0;
-    pReq->kKey.uiHigh = (static_cast<uint64_t>(aPriority) << 32) | (uiId >> 32);
-    pReq->kKey.uiLow = (uiId << 32) | uiOrder;
-    kPendingQueue.Add(pReq);
+    pReq->pEntry.pEntry = apEntry;
+    pReq->ppTableSlot = 0;
+    pReq->kKey.KeyHigh = (static_cast<uint64_t>(aPriority) << 32) | (uiId >> 32);
+    pReq->kKey.KeyLow = (uiId << 32) | uiOrder;
+    Queue_Queued.Add(pReq);
     return true;
 }
 }   // namespace ns_BSResource_Streamer_Request_BSStaticTriShapeDB
@@ -3977,12 +3977,12 @@ public:
     struct Entry {
         Entry(const Entry& entry);
 
-        BSResource::ID id;
-        uint32_t flags;
+        BSResource::ID NameID;
+        uint32_t BaseOffset;
         BSTSmartPointer<BSResource::Stream> stream;
-        uint64_t offset;
-        uint32_t dataSize;
-        uint32_t unpackedSize;
+        uint64_t VertexDesc;
+        uint32_t VertexCount;
+        uint32_t IndexCount;
     };
 };
 }

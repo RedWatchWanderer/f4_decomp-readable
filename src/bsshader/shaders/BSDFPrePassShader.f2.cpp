@@ -348,7 +348,7 @@ public:
     uint8_t unknown038[0x10];
     NiPointer<NiTexture> spDiffuseTexture;             // 48
     NiPointer<NiTexture> spNormalTexture;              // 50
-    uint8_t VSSetShader[8];
+    uint8_t spRimSoftLightingTexture[8];
     NiPointer<NiTexture> spSmoothnessSpecMaskTexture;  // 60
     NiPointer<NiTexture> spLookupTexture;              // 68
     BSGraphics::TextureAddressMode eTextureClampMode;  // 70

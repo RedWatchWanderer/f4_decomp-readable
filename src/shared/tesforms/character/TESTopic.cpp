@@ -85,10 +85,10 @@ namespace ns_TESTopic_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -98,10 +98,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool TESTopic_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -117,16 +117,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int TESTopic_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* apSetting)
 {
     if (apSetting != NULL) {
         void* a = apSetting;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -152,8 +152,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t TESTopic_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -161,7 +161,7 @@ struct Callback {
 uint32_t Callback::TESTopic_lambda_8070c6ed_operator_call(void* a_key, Item* apSetting)
 {
     if (apSetting) {
-        *result &= checker->ReadSetting(apSetting);
+        *bres &= __this->ReadSetting(apSetting);
     }
     return BSContainer::Continue;
 }
@@ -193,12 +193,12 @@ public:
     // src: symbol map (TESForm::InitItem)
     void InitItem();
 
-    bool IsInitialized() const { return (m_flags >> 3) & 1; }
+    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
 
     uint8_t pad08[0x10 - 0x08];
-    uint32_t m_flags;       // 10
+    uint32_t iFormFlags;       // 10
     uint8_t pad14[0x1a - 0x14];
-    uint8_t m_formType;     // 1a
+    uint8_t cFormType;     // 1a
     uint8_t pad1b[0x20 - 0x1b];
 };
 
@@ -230,8 +230,8 @@ public:
 struct DIALOGUE_DATA
 {
     uint8_t cFlags;     // 00
-    uint8_t eType;      // 01
-    uint16_t eSubtype;  // 02
+    uint8_t type;      // 01
+    uint16_t iSubtype;  // 02
 };
 
 // src: reasoned name (the topic -> owner quest form ID table filled while the topics load)
@@ -337,7 +337,7 @@ void TESTopic::InitItemImpl()
         uiid = (uint32_t)(uintptr_t)pOwnerBranch;
         AddCompileIndex(uiid, GetFile(-1));
         TESForm* form = GetFormByNumericID(uiid);
-        if (form && form->m_formType == 0x77)
+        if (form && form->cFormType == 0x77)
             pOwnerBranch = static_cast<BGSDialogueBranch*>(form);
         else
             pOwnerBranch = 0;
@@ -358,7 +358,7 @@ void TESTopic::InitItemImpl()
         AddCompileIndex(tempID, GetFile(-1));
         pSubtypeKeyword = dynamic_cast<BGSKeyword*>(GetFormByNumericID(tempID));
     }
-    if (pSubtypeKeyword && m_Data.eSubtype != DST_PLAYERDIALOGUE_CUSTOM)
+    if (pSubtypeKeyword && m_Data.iSubtype != DST_PLAYERDIALOGUE_CUSTOM)
         pSubtypeKeyword = 0;
 }
 }   // namespace ns_TESTopic_InitItemImpl
@@ -374,14 +374,14 @@ struct TESForm {
     virtual void v40(); virtual void SetAltered(bool);
 };
 struct TESTopic {
-    void* vt; char pad[8]; unsigned int flags; char pad2[0x2c]; TESForm* owner;
+    void* vt; char pad[8]; unsigned int iFormFlags; char pad2[0x2c]; TESForm* pOwnerQuest;
     void TESForm_SetAltered(bool);
     void SetAltered(bool deleted);
 };
 void TESTopic::SetAltered(bool abVal) {
-    unsigned int f = flags;
-    if (!(static_cast<unsigned char>(f >> 14) & 1) && abVal && (static_cast<unsigned char>(f >> 3) & 1) && owner)
-        owner->SetAltered(true);
+    unsigned int f = iFormFlags;
+    if (!(static_cast<unsigned char>(f >> 14) & 1) && abVal && (static_cast<unsigned char>(f >> 3) & 1) && pOwnerQuest)
+        pOwnerQuest->SetAltered(true);
     TESForm_SetAltered(abVal);
 }
 }   // namespace ns_TESTopic_SetAltered
@@ -440,10 +440,10 @@ struct FORM
     uint32_t form;             // 00
     uint32_t length;           // 04
     uint32_t flags;            // 08
-    uint32_t formID;           // 0C
-    uint32_t versionControl;   // 10
-    uint16_t formVersion;      // 14
-    uint16_t vcVersion;        // 16
+    uint32_t iFormID;           // 0C
+    uint32_t iVersionControl;   // 10
+    uint16_t sFormVersion;      // 14
+    uint16_t sVCVersion;        // 16
 };
 
 // FORM_GROUP (CommonLibF4 TESFile.h names the type only); its fields are named by their offset.
@@ -486,7 +486,7 @@ public:
     void CreateGroupData(FORM* header, FORM_GROUP* group);   // CreateGroupData
 
     unsigned char unknown020[0x20];
-    TESQuest* ownerQuest;   // 040
+    TESQuest* pOwnerQuest;   // 040
 };
 
 void TESTopic::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup)
@@ -496,14 +496,14 @@ void TESTopic::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup)
         apOutGroupFORM->form = 0;
         if (apParentGroup)
         {
-            TESQuest* powner = ownerQuest;
+            TESQuest* powner = pOwnerQuest;
             if (powner && apParentGroup->GroupData_iFormID == 0 && apParentGroup->GroupData_flags == formEnumString_0_iFormString[0x50].recordCode)
             {
                 apOutGroupFORM->form = formEnumString_0_iFormString[2].recordCode;
-                apOutGroupFORM->formID = 10;
+                apOutGroupFORM->iFormID = 10;
                 apOutGroupFORM->flags = powner->formID;
                 apOutGroupFORM->length = 0;
-                apOutGroupFORM->versionControl = 0;
+                apOutGroupFORM->iVersionControl = 0;
             }
         }
     }
@@ -640,7 +640,7 @@ struct TESTopic // src: reasoned
     uint64_t              pOwnerQuest;   // src: reasoned
     uint64_t              pSubtypeKeyword;   // src: reasoned
     BSTArrayHeapAllocator allocator; // src: reasoned
-    BSTArrayBase          arrayBase; // src: reasoned
+    BSTArrayBase          uiNumTopicInfos; // src: reasoned
 
     TESTopicInfo* TESTopic_GetValidInfoByIndex( uint32_t targetIndex ); // src: reasoned
 };
@@ -649,7 +649,7 @@ TESTopicInfo* TESTopic::TESTopic_GetValidInfoByIndex( uint32_t auiInfoIndex ) //
 {
     TESTopicInfo* result      = nullptr;
     uint32_t   uiinfoCursor = 0;
-    uint32_t   totalCount  = arrayBase.size;
+    uint32_t   totalCount  = uiNumTopicInfos.size;
 
     for ( uint32_t i = 0; result == nullptr && i < totalCount; ++i )
     {
@@ -829,13 +829,13 @@ struct TESTopic {
   char topicData[0x50];
   InfoSlot *pTopicInfosA;
   void *pInfoTree;
-  unsigned count, capacity;
+  unsigned uiNumTopicInfos, uiTopicInfoAllocSize;
     bool InsertInfo(TESTopicInfo *info, unsigned after);
 };
 static TESTopicInfo *findForm(TESTopic *topic, unsigned formID) {
   TESTopicInfo *previous = 0;
-  if (topic->count) {
-    for (unsigned i = topic->count; i; --i) {
+  if (topic->uiNumTopicInfos) {
+    for (unsigned i = topic->uiNumTopicInfos; i; --i) {
       TESTopicInfo *item = topic->pTopicInfosA[i - 1].info;
       if (item && item->iFormID == formID) {
         previous = item;
@@ -854,10 +854,10 @@ static unsigned insertionPoint(TESTopic *topic, TESTopicInfo *previous) {
   unsigned position = ~0u;
   if (previous) {
     if (previous->iInfoIndex == 0xffff) {
-      for (unsigned i = 0; i < topic->count; ++i) {
+      for (unsigned i = 0; i < topic->uiNumTopicInfos; ++i) {
         if (topic->pTopicInfosA[i].info == previous) {
           position = i + 1;
-          i = topic->count;
+          i = topic->uiNumTopicInfos;
         }
       }
     } else
@@ -878,40 +878,40 @@ bool TESTopic::InsertInfo(TESTopicInfo *apInfo, unsigned auiPrevInfoID) {
   case ~0u: {
     if (apInfo->iInfoIndex == 0xffff) {
 
-      if (capacity) {
-        unsigned lastspot = count;
+      if (uiTopicInfoAllocSize) {
+        unsigned lastspot = uiNumTopicInfos;
         while (lastspot &&
-               (lastspot - 1 >= count || !pTopicInfosA[lastspot - 1].info))
+               (lastspot - 1 >= uiNumTopicInfos || !pTopicInfosA[lastspot - 1].info))
           --lastspot;
         TESTopicInfo_SetInfoIndex(apInfo, static_cast<unsigned short>(lastspot));
-        if (lastspot < count)
+        if (lastspot < uiNumTopicInfos)
           pTopicInfosA[lastspot].info = apInfo;
-        else if (lastspot < capacity) {
-          pTopicInfosA[count].info = apInfo;
-          ++count;
+        else if (lastspot < uiTopicInfoAllocSize) {
+          pTopicInfosA[uiNumTopicInfos].info = apInfo;
+          ++uiNumTopicInfos;
         } else {
-          unsigned doubled = capacity * 2;
-          capacity = doubled > 2 ? doubled : 2;
-          InfoSlot *grown = new InfoSlot[capacity];
-          for (unsigned i = 0; i < count; ++i)
+          unsigned doubled = uiTopicInfoAllocSize * 2;
+          uiTopicInfoAllocSize = doubled > 2 ? doubled : 2;
+          InfoSlot *grown = new InfoSlot[uiTopicInfoAllocSize];
+          for (unsigned i = 0; i < uiNumTopicInfos; ++i)
             grown[i].info = pTopicInfosA[i].info;
-          grown[count].info = apInfo;
+          grown[uiNumTopicInfos].info = apInfo;
           operator_delete_array(pTopicInfosA);
-          ++count;
+          ++uiNumTopicInfos;
           pTopicInfosA = grown;
         }
       } else {
         pTopicInfosA = new InfoSlot[1];
         pTopicInfosA[0].info = apInfo;
         TESTopicInfo_SetInfoIndex(apInfo, 0);
-        capacity = 1;
-        count = 1;
+        uiTopicInfoAllocSize = 1;
+        uiNumTopicInfos = 1;
       }
     }
     break;
   }
   default: {
-    if (apInfo->iInfoIndex < count)
+    if (apInfo->iInfoIndex < uiNumTopicInfos)
       pTopicInfosA[apInfo->iInfoIndex].info = 0;
     TESTopicInfo *previous = findForm(this, auiPrevInfoID);
     if (previous) {
@@ -923,7 +923,7 @@ bool TESTopic::InsertInfo(TESTopicInfo *apInfo, unsigned auiPrevInfoID) {
     break;
   }
   }
-  for (unsigned short i = 0; i < count; ++i) {
+  for (unsigned short i = 0; i < uiNumTopicInfos; ++i) {
     if (pTopicInfosA[i].info)
       TESTopicInfo_SetInfoIndex(pTopicInfosA[i].info, i);
   }
@@ -1001,52 +1001,52 @@ struct SortedItem;
 
 bool TESTopic_CompareTopics(SortedItem* current, SortedItem* item, bool flag);
 
-struct SortedItemList {
-    SortedItem* item;
-    SortedItemList* next;
+struct BSSimpleList_TESTopic_ptr {
+    SortedItem* m_item;
+    BSSimpleList_TESTopic_ptr* m_pkNext;
 
-    bool IsEmpty() const { return !next && !item; }
+    bool IsEmpty() const { return !m_pkNext && !m_item; }
 
-    void BSSimpleList_TESTopic_AddTail(SortedItem* const& value, SortedItemList* (*create)(SortedItem*, void*), void* context);
+    void BSSimpleList_TESTopic_AddTail(SortedItem* const& value, BSSimpleList_TESTopic_ptr* (*create)(SortedItem*, void*), void* context);
 };
 
-void TESTopic_AddTopicToSortedList(SortedItem* apTopic, SortedItemList* apTopicList, bool abUsePriority)
+void TESTopic_AddTopicToSortedList(SortedItem* apTopic, BSSimpleList_TESTopic_ptr* apTopicList, bool abUsePriority)
 {
     SortedItem* value = apTopic;
     if (!value || !apTopicList)
         return;
     if (apTopicList->IsEmpty()) {
-        apTopicList->item = value;
+        apTopicList->m_item = value;
         return;
     }
-    SortedItemList* plist = apTopicList;
+    BSSimpleList_TESTopic_ptr* plist = apTopicList;
     while (!plist->IsEmpty()) {
-        if (plist->item == value)
+        if (plist->m_item == value)
             return;
-        if (TESTopic_CompareTopics(plist->item, value, abUsePriority)) {
-            if (plist->item) {
+        if (TESTopic_CompareTopics(plist->m_item, value, abUsePriority)) {
+            if (plist->m_item) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(SortedItemList), 0, false);
-                SortedItemList* moved;
+                void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(BSSimpleList_TESTopic_ptr), 0, false);
+                BSSimpleList_TESTopic_ptr* moved;
                 if (memory) {
-                    moved = static_cast<SortedItemList*>(memory);
-                    moved->item = plist->item;
-                    moved->next = 0;
+                    moved = static_cast<BSSimpleList_TESTopic_ptr*>(memory);
+                    moved->m_item = plist->m_item;
+                    moved->m_pkNext = 0;
                 } else {
                     moved = 0;
                 }
-                moved->next = plist->next;
-                plist->next = moved;
+                moved->m_pkNext = plist->m_pkNext;
+                plist->m_pkNext = moved;
             }
-            plist->item = value;
+            plist->m_item = value;
             return;
         }
-        if (!plist->next) {
+        if (!plist->m_pkNext) {
             plist->BSSimpleList_TESTopic_AddTail(apTopic, 0, 0);
             return;
         }
-        plist = plist->next;
+        plist = plist->m_pkNext;
     }
 }
 }   // namespace ns_TESTopic_AddTopicToSortedList
@@ -1152,18 +1152,18 @@ class TESFileArray;
 class TESForm {
 public:
     TESFormMethods* methods;
-    TESFileArray* sourceFiles;
+    TESFileArray* SourceFiles;
     unsigned iFormFlags;
     bool IsDeleted() const { return (iFormFlags & 0x20) != 0; }
 };
 class TESQuest : public TESForm {
     char questState[0xdc];
 public:
-    unsigned short flags;
+    unsigned short data_usFlags;
     char runningState[0x1da];
     QueuedPromoteQuestTask* spPromoteTask;
-    bool IsEnabled() const { return (flags & 1) != 0; }
-    bool IsStopping() const { return (flags & 0x80) != 0; }
+    bool IsEnabled() const { return (data_usFlags & 1) != 0; }
+    bool IsStopping() const { return (data_usFlags & 0x80) != 0; }
     bool IsRunning() const { return IsEnabled() && !IsStopping() && !spPromoteTask; }
 };
 struct ConditionCheckParams {
@@ -1172,7 +1172,7 @@ struct ConditionCheckParams {
     unsigned uiExtraFormCount;
     bool bOutDispFailure;
 };
-struct DIALOGUE_DATA { unsigned char flags, category; unsigned short subtype; };
+struct DIALOGUE_DATA { unsigned char cFlags, type; unsigned short iSubtype; };
 class TESTopic : public TESForm {
     char topicState[0x18];
     DIALOGUE_DATA m_Data;
@@ -1196,7 +1196,7 @@ TESTopicInfo* TESTopic::GetMatchingInfo(bool& abDispositionFailure, TESObjectREF
         TESQuest* pquest = pOwnerQuest;
         if (pquest && pquest->IsRunning()) {
             ConditionCheckParams conditionParams(apSpeaker, apTarget, pquest);
-            if (m_Data.subtype == 17 || TESCondition_IsTrue_ConditionCheckParams(pquest->methods->GetConditions(pquest), conditionParams))
+            if (m_Data.iSubtype == 17 || TESCondition_IsTrue_ConditionCheckParams(pquest->methods->GetConditions(pquest), conditionParams))
                 result = TESTopic_GetMatchingInfoHelper(this, pquest, abDispositionFailure, apSpeaker, apTarget,
                                        abIsConversation, apPreviousTopic, apConversationList, apAllowedInfoGroup);
         }
@@ -1315,18 +1315,18 @@ struct TESTopic_ResetTopics_Sub {
 
 struct TESTopic_ResetTopics_Obj {
     uint8_t unk00[0x34];
-    uint32_t flags;
+    uint32_t m_uiPriorityAndJournalIndex;
     uint8_t unk38[0x18];
-    TESTopic_ResetTopics_Sub** items;
+    TESTopic_ResetTopics_Sub** pTopicInfosA;
     uint8_t unk58[0x08];
-    uint32_t count;
+    uint32_t uiNumTopicInfos;
 };
 
 extern "C" void TESTopic_ResetTopics(TESTopic_ResetTopics_Obj* self)
 {
-    self->flags &= 0xFF000000U;
-    for (uint32_t i = 0; i < self->count; ++i) {
-        TESTopic_ResetTopics_Sub* item = self->items[i];
+    self->m_uiPriorityAndJournalIndex &= 0xFF000000U;
+    for (uint32_t i = 0; i < self->uiNumTopicInfos; ++i) {
+        TESTopic_ResetTopics_Sub* item = self->pTopicInfosA[i];
         item->TESTopic_ResetTopics_vf41(0);
     }
 }
@@ -1364,7 +1364,7 @@ public:
     static void AddCompileIndex(unsigned int& aIndex, TESFile* apFile);
 
     char m_pad00[0x10];
-    unsigned int m_flags;
+    unsigned int iFormFlags;
     char m_pad14[0x2C];
     union {
         TESFile* m_pCompileFile;
@@ -1375,7 +1375,7 @@ public:
 bool TESTopic_GetHasSameOwnerQuest(TESForm* pSelf, TESForm* apTopic)
 {
     unsigned int imyQuestID = 0;
-    if (((unsigned char)(pSelf->m_flags >> 3)) & 1)
+    if (((unsigned char)(pSelf->iFormFlags >> 3)) & 1)
     {
         TESFile* pFile = pSelf->m_pCompileFile;
         unsigned int uiIndex = pFile ? pFile->m_compileIndex : 0;
@@ -1388,7 +1388,7 @@ bool TESTopic_GetHasSameOwnerQuest(TESForm* pSelf, TESForm* apTopic)
     }
 
     unsigned int iyourQuestID = 0;
-    if (((unsigned char)(apTopic->m_flags >> 3)) & 1)
+    if (((unsigned char)(apTopic->iFormFlags >> 3)) & 1)
     {
         TESFile* pFile = apTopic->m_pCompileFile;
         iyourQuestID = pFile ? pFile->m_compileIndex : 0;
@@ -1763,10 +1763,10 @@ namespace ns_TESTopic_lambda_81c0c0d4_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1776,10 +1776,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool TESTopic_lambda_81c0c0d4_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1949,36 +1949,36 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 
 // @f4 0x14061ca80  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_TESTopic {
-struct Entry {
-    uint64_t key;
-    uint32_t value;
+struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int {
+    uint64_t Key;
+    uint32_t Value;
     uint32_t pad;
-    Entry* next;
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext;
 };
-struct Table {
+struct BSTScatterTableKernel {
     uint32_t pad0;
-    uint32_t cap;
+    uint32_t uiSize;
     void* pad8;
-    Entry* sentinel;
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pTerminator;
 };
-bool BSTScatterTableKernel_GetAt_TESTopic(Table* t, Entry* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    Entry* found = 0;
+bool BSTScatterTableKernel_GetAt_TESTopic(BSTScatterTableKernel* t, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* found = 0;
     if (apTable) {
-        Entry* e = &apTable[auiHashValue & (t->cap - 1)];
-        if (e && e->next) {
+        BSTScatterTableEntry_TESTopic_ptr_unsigned_int* e = &apTable[auiHashValue & (t->uiSize - 1)];
+        if (e && e->pNext) {
             uint64_t k = *aKey;
             do {
-                if (e->key == k) {
+                if (e->Key == k) {
                     found = e;
                     break;
                 }
-                e = e->next;
-            } while (e && e != t->sentinel);
+                e = e->pNext;
+            } while (e && e != t->pTerminator);
         }
     }
     bool ok = (found != 0);
     if (ok) {
-        *aValue = found->value;
+        *aValue = found->Value;
     }
     return ok;
 }
@@ -2039,24 +2039,24 @@ static inline void PoolFree(void* a_memory)
 
 typedef void (*EntryDestroyer)(uint64_t& a_key, uint64_t& a_value);
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	void BSTScatterTableBase_KillTable_TESTopic_uint(EntryDestroyer a_destroy, bool a_release);
 
 	uint32_t unk00;        // 00
-	uint32_t capacity;     // 04
-	uint32_t freeCount;    // 08
-	uint32_t freeOffset;   // 0C
-	TableEntry* eolPtr;    // 10
+	uint32_t uiSize;     // 04
+	uint32_t uiFree;    // 08
+	uint32_t uiLastFree;   // 0C
+	TableEntry* pTerminator;    // 10
 	uint64_t unk18;        // 18
-	TableEntry* entries;   // 20
+	TableEntry* pTable;   // 20
 };
 
-void ScatterTable::BSTScatterTableBase_KillTable_TESTopic_uint(EntryDestroyer aFunctor, bool abFreeMemory)
+void BSTScatterTableBase::BSTScatterTableBase_KillTable_TESTopic_uint(EntryDestroyer aFunctor, bool abFreeMemory)
 {
-	if (entries) {
-		TableEntry* pentry = entries;
-		uint32_t uisize = capacity;
+	if (pTable) {
+		TableEntry* pentry = pTable;
+		uint32_t uisize = uiSize;
 		while (uisize) {
 			--uisize;
 			if (pentry->next) {
@@ -2066,15 +2066,15 @@ void ScatterTable::BSTScatterTableBase_KillTable_TESTopic_uint(EntryDestroyer aF
 			++pentry;
 		}
 		if (abFreeMemory) {
-			PoolFree(entries);
-			capacity = 0;
-			entries = 0;
+			PoolFree(pTable);
+			uiSize = 0;
+			pTable = 0;
 		}
 	} else {
-		capacity = 0;
+		uiSize = 0;
 	}
-	freeCount = capacity;
-	freeOffset = capacity;
+	uiFree = uiSize;
+	uiLastFree = uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_TESTopic_uint
 
@@ -2120,75 +2120,75 @@ void BSTScatterTableBase_KillTable_TESTopic_BGSScene(PoolOwner* owner, void (*aF
 
 // @f4 0x14061cd10  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int
 {
-    uint64_t key;
-    uint32_t value;
-    HashEntry* next;
+    uint64_t Key;
+    uint32_t Value;
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t unknown;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeCursor;
-    HashEntry* chainEnd;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pTerminator;
 };
 
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESTopic_uint(HashTable* table, HashEntry* entries);
+extern BSTScatterTableEntry_TESTopic_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_TESTopic_uint(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
 
-inline void Construct(HashEntry* entry, const uint64_t* key, const uint32_t* value, HashEntry* next)
+inline void Construct(BSTScatterTableEntry_TESTopic_ptr_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* next)
 {
-    entry->key = *key;
-    entry->value = *value;
-    entry->next = next;
+    entry->Key = *key;
+    entry->Value = *value;
+    entry->pNext = next;
 }
 
-inline HashEntry* Find(HashTable* table, HashEntry* start, const uint64_t* key)
+inline BSTScatterTableEntry_TESTopic_ptr_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* start, const uint64_t* key)
 {
-    HashEntry* entry = start;
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* entry = start;
     do {
-        if (entry->key == *key) {
+        if (entry->Key == *key) {
             return entry;
         }
-        entry = entry->next;
-    } while (entry != table->chainEnd);
+        entry = entry->pNext;
+    } while (entry != table->pTerminator);
     return 0;
 }
 
 // Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
+bool BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
 {
     bool inserted = false;
     if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            Construct(phead, aKey, aValue, table->chainEnd);
-            --table->freeCount;
+        BSTScatterTableEntry_TESTopic_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
+        if (!phead->pNext) {
+            Construct(phead, aKey, aValue, table->pTerminator);
+            --table->uiFree;
             inserted = true;
         } else {
-            HashEntry* found = Find(table, phead, aKey);
+            BSTScatterTableEntry_TESTopic_ptr_unsigned_int* found = Find(table, phead, aKey);
             if (found) {
-                found->value = *aValue;
+                found->Value = *aValue;
                 inserted = true;
             } else {
-                HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESTopic_uint(table, entries);
+                BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_TESTopic_uint(table, entries);
                 if (pentry) {
                     uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
+                    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* home = &entries[size_t(residentHash) & (table->uiSize - 1)];
                     if (phead == home) {
-                        Construct(pentry, aKey, aValue, phead->next);
-                        phead->next = pentry;
+                        Construct(pentry, aKey, aValue, phead->pNext);
+                        phead->pNext = pentry;
                     } else {
-                        while (home->next != phead) {
-                            home = home->next;
+                        while (home->pNext != phead) {
+                            home = home->pNext;
                         }
                         memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        home->next = pentry;
-                        Construct(phead, aKey, aValue, table->chainEnd);
+                        home->pNext = pentry;
+                        Construct(phead, aKey, aValue, table->pTerminator);
                     }
                     inserted = true;
                 }
@@ -2622,7 +2622,7 @@ void* BSSimpleList_TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14061d960
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableDefaultKVStorage {
-struct BSTScatterTableEntry_TESTopic { char pad00[0x10]; BSTScatterTableEntry_TESTopic* pNext; };   // the members used here
+struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext; };   // the members used here
 
 extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -2638,7 +2638,7 @@ static inline void HeapFree(void* ptr) {
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
-void* BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_TESTopic* self, uint32_t flags) {
+void* BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_TESTopic_ptr_unsigned_int* self, uint32_t flags) {
     self->pNext = nullptr;
     if (flags & 1) {
         HeapFree(reinterpret_cast<void**>(self));
@@ -2797,48 +2797,48 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // BSSimpleList<T*> node: the item and the next node.
-struct ListNode {
-    explicit ListNode(void* const& value)
+struct BSSimpleList_TESTopic_ptr {
+    explicit BSSimpleList_TESTopic_ptr(void* const& value)
     {
         void* copy = value;
-        next = NULL;
-        item = copy;
+        m_pkNext = NULL;
+        m_item = copy;
     }
 
-    void* item;               // 00
-    ListNode* next;  // 08
+    void* m_item;               // 00
+    BSSimpleList_TESTopic_ptr* m_pkNext;  // 08
 
-    void BSSimpleList_TESTopic_AddTail(void* const& value, ListNode* (*createNode)(void* value, void* context), void* context);
+    void BSSimpleList_TESTopic_AddTail(void* const& value, BSSimpleList_TESTopic_ptr* (*createNode)(void* value, void* context), void* context);
 };
 
 // BSSimpleList::push_back: store `item` in the empty head, or append a node (from `createNode` when given).
-void ListNode::BSSimpleList_TESTopic_AddTail(void* const& item, ListNode* (*apAllocateFn)(void* item, void* apArg), void* apArg)
+void BSSimpleList_TESTopic_ptr::BSSimpleList_TESTopic_AddTail(void* const& item, BSSimpleList_TESTopic_ptr* (*apAllocateFn)(void* item, void* apArg), void* apArg)
 {
     if (item == NULL)
     {
         return;
     }
-    ListNode* pkCur = this;
-    while (pkCur->next != NULL)
+    BSSimpleList_TESTopic_ptr* pkCur = this;
+    while (pkCur->m_pkNext != NULL)
     {
-        pkCur = pkCur->next;
+        pkCur = pkCur->m_pkNext;
     }
-    if (pkCur->item != NULL)
+    if (pkCur->m_item != NULL)
     {
         if (apAllocateFn != NULL)
         {
-            pkCur->next = apAllocateFn(item, apArg);
+            pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ListNode), 0, false);
-        pkCur->next = memory ? new (memory) ListNode(item) : NULL;
+        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESTopic_ptr), 0, false);
+        pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESTopic_ptr(item) : NULL;
         return;
     }
-    pkCur->item = item;
+    pkCur->m_item = item;
 }
 }   // namespace ns_BSSimpleList_TESTopic_AddTail
 
@@ -2914,69 +2914,69 @@ Cursor* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Begin(Container*
 
 // @f4 0x14061ddd0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Clear {
-struct Block {
-    void* items[32];
-    Block* next;
+struct BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page {
+    void* cBuffer[32];
+    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pNext;
 };
 
-struct BlockList {
-    uint64_t field_00;
-    Block* head;
-    Block** headSlot;
-    Block* current;
-    Block* freeList;
-    void** field_28;
-    void** cursor;
-    uint32_t count;
+struct BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32 {
+    uint64_t pScrapHeap;
+    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pHead;
+    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page** ppTail;
+    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pCurr;
+    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pAvail;
+    void** pCurrAddPos;
+    void** pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(BlockList* list, Block* block);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* block);
 
-inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool release)
+inline void DiscardBlock(BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* block, BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* next, bool release)
 {
-    if (block == list->current) {
-        list->field_28 = 0;
-        list->cursor = 0;
-        list->headSlot = &list->head;
-        list->current = 0;
+    if (block == list->pCurr) {
+        list->pCurrAddPos = 0;
+        list->pCurrHeadPos = 0;
+        list->ppTail = &list->pHead;
+        list->pCurr = 0;
     } else {
-        list->cursor = reinterpret_cast<void**>(next);
+        list->pCurrHeadPos = reinterpret_cast<void**>(next);
     }
     if (release) {
         BSTObjectArenaScrapAlloc_Deallocate(list, block);
     } else {
-        block->next = list->freeList;
-        list->freeList = list->head;
+        block->pNext = list->pAvail;
+        list->pAvail = list->pHead;
     }
-    list->head = next;
+    list->pHead = next;
 }
 
 // Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Clear(BlockList* list, bool abFreeMemory)
+void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
 {
-    if (list->count != 0) {
+    if (list->Size != 0) {
         do {
-            Block* block = list->head;
-            list->cursor += 1;
-            if (list->cursor >= block->items + 32)
-                DiscardBlock(list, block, block->next, abFreeMemory);
-            --list->count;
-        } while (list->count != 0);
+            BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* block = list->pHead;
+            list->pCurrHeadPos += 1;
+            if (list->pCurrHeadPos >= block->cBuffer + 32)
+                DiscardBlock(list, block, block->pNext, abFreeMemory);
+            --list->Size;
+        } while (list->Size != 0);
     }
-    if (list->head != 0) {
+    if (list->pHead != 0) {
         do {
-            DiscardBlock(list, list->head, list->head->next, abFreeMemory);
-        } while (list->head != 0);
+            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
+        } while (list->pHead != 0);
     }
-    list->current = 0;
-    list->field_28 = 0;
-    list->cursor = 0;
-    list->headSlot = &list->head;
+    list->pCurr = 0;
+    list->pCurrAddPos = 0;
+    list->pCurrHeadPos = 0;
+    list->ppTail = &list->pHead;
     if (abFreeMemory) {
-        while (list->freeList != 0) {
-            Block* next = list->freeList->next;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->freeList);
-            list->freeList = next;
+        while (list->pAvail != 0) {
+            BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* next = list->pAvail->pNext;
+            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
+            list->pAvail = next;
         }
     }
 }
@@ -2988,57 +2988,57 @@ namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ClearFront 
 // used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
 // when that block was also the last. The pool is a private stand-in.
 
-struct SlotBlock
+struct BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page
 {
-    void* slots[32];
-    SlotBlock* next;
+    void* cBuffer[32];
+    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pNext;
 };
 
-struct SlotPool
+struct BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32
 {
     void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ClearFront(bool releaseBlock);
 
     uint8_t unknown000[8];
-    SlotBlock* head;
-    SlotBlock** tail;
-    SlotBlock* current;
-    SlotBlock* freeBlocks;
-    void** writeCursor;
-    void** readCursor;
-    uint32_t count;
+    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pHead;
+    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page** ppTail;
+    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pCurr;
+    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pAvail;
+    void** pCurrAddPos;
+    void** pCurrHeadPos;
+    uint32_t Size;
 };
 
-void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* pool, BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* block);
 
-void SlotPool::BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ClearFront(bool abFreeMemory)
+void BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ClearFront(bool abFreeMemory)
 {
-    ++readCursor;
-    if (readCursor >= head->slots + 32)
+    ++pCurrHeadPos;
+    if (pCurrHeadPos >= pHead->cBuffer + 32)
     {
-        SlotBlock* next = head->next;
-        if (head == current)
+        BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* next = pHead->pNext;
+        if (pHead == pCurr)
         {
-            tail = &head;
-            writeCursor = 0;
-            readCursor = 0;
-            current = 0;
+            ppTail = &pHead;
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            pCurr = 0;
         }
         else
         {
-            readCursor = next->slots;
+            pCurrHeadPos = next->cBuffer;
         }
         if (abFreeMemory)
         {
-            BSTObjectArenaScrapAlloc_Deallocate(this, head);
+            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
         }
         else
         {
-            head->next = freeBlocks;
-            freeBlocks = head;
+            pHead->pNext = pAvail;
+            pAvail = pHead;
         }
-        head = next;
+        pHead = next;
     }
-    --count;
+    --Size;
 }
 }   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ClearFront
 
@@ -3083,41 +3083,41 @@ void BSTScatterTableHeapAllocator_Deallocate_TESTopic_uint(void*, void* apBlock)
 // @f4 0x14061e0c0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_TESTopic_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t key;          // 00
+struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int {
+    uint64_t Key;          // 00
     uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
 };
 
 // Header of the table (only the members these functions touch).
-struct ScatterTable24 {
+struct BSTScatterTableKernel {
     uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+    uint32_t uiSize;         // 04  power of two
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pTerminator;  // 10  end-of-chain marker
 };
 
 // The slot a hash maps to.
-inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entries, uint32_t hash)
+inline BSTScatterTableEntry_TESTopic_ptr_unsigned_int* SlotFor(const BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* entries, uint32_t hash)
 {
-    return &entries[hash & (table->capacity - 1)];
+    return &entries[hash & (table->uiSize - 1)];
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_TESTopic_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
+BSTScatterTableEntry_TESTopic_ptr_unsigned_int* BSTScatterTableKernel_GetAt_TESTopic_2(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    ScatterEntry24* result = NULL;
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* result = NULL;
     if (apTable) {
-        ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->next) {
+        BSTScatterTableEntry_TESTopic_ptr_unsigned_int* entry = SlotFor(table, apTable, aHashValue);
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != table->pTerminator);
         }
     }
     return result;
@@ -3164,14 +3164,14 @@ struct TESTopic;
 struct TESTopic
 {
     uint8_t pad0[0x70];
-    unsigned char m70; // +0x70
+    void* cFormEditorID; // +0x70
 };
 
 int BSFixedString_QLength(void*);
 
 void TESTopic_GetFormEditorIDLength(TESTopic* apArg1)
 {
-    BSFixedString_QLength(&apArg1->m70);
+    BSFixedString_QLength(&apArg1->cFormEditorID);
 }
 }   // namespace ns_TESTopic_GetFormEditorIDLength
 
@@ -3193,13 +3193,13 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<TESTopic, kDIAL>*)
 
 // @f4 0x14061e1e0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESTopic_78_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESTopic_78 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESTopic_78_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESTopic_78_GetFormName(ConcreteFormFactory_TESTopic_78* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESTopic_78_GetFormName
 
@@ -3236,36 +3236,36 @@ void* BSSimpleList_TESTopic_GetItem(void* self) { return self; }
 // @f4 0x14061e220  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopic_uint {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t key;          // 00
+struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int {
+    uint64_t Key;          // 00
     uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
 };
 
 // Header of the table (only the members these functions touch).
-struct ScatterTable24 {
+struct BSTScatterTableKernel {
     uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+    uint32_t uiSize;         // 04  power of two
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pTerminator;  // 10  end-of-chain marker
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_TESTopic_uint(ScatterTable24* table, ScatterEntry24* apTable)
+BSTScatterTableEntry_TESTopic_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_TESTopic_uint(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* apTable)
 {
-    ScatterEntry24* presult = NULL;
-    const uint32_t freeCount = table->freeCount;
+    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* presult = NULL;
+    const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t mask = table->uiSize - 1;
         do {
-            table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* pentry = &apTable[table->freeIndex];
-            if (!pentry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pentry = &apTable[table->uiLastFree];
+            if (!pentry->pNext) {
                 presult = pentry;
             }
         } while (!presult);
-        table->freeCount = freeCount - 1;
+        table->uiFree = freeCount - 1;
     }
     return presult;
 }
@@ -3491,28 +3491,28 @@ class NiAVObject {
 public:
     bool BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QEmpty();
 
-    void* vtable;
+    void* pScrapHeap;
     uint8_t pad8[0x30];
-    uint32_t flags;
+    uint32_t Size;
 };
 
 bool NiAVObject::BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QEmpty()
 {
-    return flags == 0;
+    return Size == 0;
 }
 
 // @f4 0x14061e540  shared/tesforms/character/TESTopic.cpp:204
 namespace ns_TESTopic_InfoTree_QFirstChild {
-struct Entry
+struct TESTopic_InfoTree
 {
-    unsigned short first;
-    unsigned short second;
+    unsigned short Roots_usLeft;
+    unsigned short Roots_usRight;
 };
 
 // src: reasoned - reads the second 16-bit field after the leading entry.
-unsigned short GetEntrySecondValue(const Entry* entries, unsigned short ausNode)
+unsigned short GetEntrySecondValue(const TESTopic_InfoTree* entries, unsigned short ausNode)
 {
-    return entries[static_cast<unsigned __int64>(ausNode) + 1].second;
+    return entries[static_cast<unsigned __int64>(ausNode) + 1].Roots_usRight;
 }
 }   // namespace ns_TESTopic_InfoTree_QFirstChild
 
@@ -3652,31 +3652,31 @@ unsigned int Node::QRight() {
 
 // @f4 0x14061e600  shared/tesforms/character/TESTopic.cpp:207
 namespace ns_TESTopic_InfoTree_QSibling {
-struct Entry
+struct TESTopic_InfoTree
 {
-    unsigned short first;
-    unsigned short second;
+    unsigned short Roots_usLeft;
+    unsigned short Roots_usRight;
 };
 
 // src: reasoned - reads the first 16-bit field after the leading entry.
-unsigned short GetEntryFirstValue(const Entry* entries, unsigned short ausNode)
+unsigned short GetEntryFirstValue(const TESTopic_InfoTree* entries, unsigned short ausNode)
 {
-    return entries[static_cast<unsigned __int64>(ausNode) + 1].first;
+    return entries[static_cast<unsigned __int64>(ausNode) + 1].Roots_usLeft;
 }
 }   // namespace ns_TESTopic_InfoTree_QSibling
 
 // @f4 0x14061e610  bscore/BSTObjectArena.h:154
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QSize {
-struct Object
+struct BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32
 {
     uint8_t unk00[0x38];
-    uint32_t value; // 0x38
+    uint32_t Size; // 0x38
 };
 
 // Returns the 32-bit field at offset 0x38.
-uint32_t BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QSize(const Object* object)
+uint32_t BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QSize(const BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* object)
 {
-    return object->value;
+    return object->Size;
 }
 }   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QSize
 
@@ -3703,24 +3703,24 @@ void* BSTScatterTableKernel_QTerminatorAddr_BGSScene()
 // @f4 0x14061e640  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QValue {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QValue(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QValue
 
 // @f4 0x14061e650  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_TESTopic_uint {
 struct UnkObject {
-    uint64_t unk00;
-    uint8_t unk08;
+    uint64_t Key;
+    uint32_t Value;
 };
 
 void* BSTScatterTableEntry_QValue_TESTopic_uint(UnkObject* self) {
-    return &self->unk08;
+    return &self->Value;
 }
 }   // namespace ns_BSTScatterTableEntry_QValue_TESTopic_uint
 
@@ -3827,43 +3827,43 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_TESTopic_uint() {
 
 // @f4 0x14061e780  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_TESTopic_Remove {
-struct ListNode {
-    void* item;
-    ListNode* next;
+struct BSSimpleList_TESTopic_ptr {
+    void* m_item;
+    BSSimpleList_TESTopic_ptr* m_pkNext;
 };
 
-void BSSimpleList_TESTopic_dtor(ListNode* node);
+void BSSimpleList_TESTopic_dtor(BSSimpleList_TESTopic_ptr* node);
 void MemoryManager_UpdateInitState(void* heap, void* state);
 void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-typedef void (*NodeCallback)(ListNode* node, void* context);
+typedef void (*NodeCallback)(BSSimpleList_TESTopic_ptr* node, void* context);
 
 // Removes the first node holding the given item from a singly linked list whose head node is embedded.
-void BSSimpleList_TESTopic_Remove(ListNode* list, void** itemPointer, NodeCallback apDeallocateFn, void* apArg)
+void BSSimpleList_TESTopic_Remove(BSSimpleList_TESTopic_ptr* list, void** itemPointer, NodeCallback apDeallocateFn, void* apArg)
 {
     void* item = *itemPointer;
     if (item == 0)
         return;
-    ListNode* second = list->next;
-    if (second == 0 && list->item == 0)
+    BSSimpleList_TESTopic_ptr* second = list->m_pkNext;
+    if (second == 0 && list->m_item == 0)
         return;
-    ListNode* previous = list;
-    ListNode* pkFirst = list;
+    BSSimpleList_TESTopic_ptr* previous = list;
+    BSSimpleList_TESTopic_ptr* pkFirst = list;
     do {
-        if (pkFirst->item == item)
+        if (pkFirst->m_item == item)
             break;
         previous = pkFirst;
-        pkFirst = pkFirst->next;
+        pkFirst = pkFirst->m_pkNext;
     } while (pkFirst);
     if (pkFirst == 0)
         return;
     if (pkFirst == list) {
         if (second) {
-            list->next = second->next;
-            list->item = second->item;
-            second->next = 0;
+            list->m_pkNext = second->m_pkNext;
+            list->m_item = second->m_item;
+            second->m_pkNext = 0;
             if (apDeallocateFn) {
                 apDeallocateFn(second, apArg);
                 return;
@@ -3873,10 +3873,10 @@ void BSSimpleList_TESTopic_Remove(ListNode* list, void** itemPointer, NodeCallba
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, second, false);
         } else {
-            list->item = 0;
+            list->m_item = 0;
         }    } else {
-        previous->next = pkFirst->next;
-        pkFirst->next = 0;
+        previous->m_pkNext = pkFirst->m_pkNext;
+        pkFirst->m_pkNext = 0;
         if (apDeallocateFn) {
             apDeallocateFn(pkFirst, apArg);
             return;
@@ -3933,10 +3933,10 @@ uintptr_t BSTScatterTableKernel_Remove_TESTopic_BSTScatterTableDefaultKVStorage(
 // @f4 0x14061e920  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESTopic_RemoveAll {
 
-struct ItemList
+struct BSSimpleList_TESTopic_ptr
 {
-    void* current;
-    ListNode* head;
+    void* m_item;
+    ListNode* m_pkNext;
 };
 
 typedef void (*NodeCallback)(ListNode* node, void* context);
@@ -3944,19 +3944,19 @@ typedef void (*NodeCallback)(ListNode* node, void* context);
 void* BSSimpleList_TESTopic_scalar_deleting_dtor(ListNode* node, unsigned int flags);  // the node's deleting destructor
 
 // Unlinks every node, handing each to the callback or deleting it, and leaves the list empty.
-void BSSimpleList_TESTopic_RemoveAll(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
+void BSSimpleList_TESTopic_RemoveAll(BSSimpleList_TESTopic_ptr* list, NodeCallback apDeallocateFn, void* apArg)
 {
-    while (list->head != NULL)
+    while (list->m_pkNext != NULL)
     {
-        ListNode* pkSave = list->head->next;
-        list->head->next = NULL;
+        ListNode* pkSave = list->m_pkNext->next;
+        list->m_pkNext->next = NULL;
         if (apDeallocateFn != NULL)
-            apDeallocateFn(list->head, apArg);
-        else if (list->head != NULL)
-            BSSimpleList_TESTopic_scalar_deleting_dtor(list->head, 1);
-        list->head = pkSave;
+            apDeallocateFn(list->m_pkNext, apArg);
+        else if (list->m_pkNext != NULL)
+            BSSimpleList_TESTopic_scalar_deleting_dtor(list->m_pkNext, 1);
+        list->m_pkNext = pkSave;
     }
-    list->current = NULL;
+    list->m_item = NULL;
 }
 }   // namespace ns_BSSimpleList_TESTopic_RemoveAll
 
@@ -3973,17 +3973,17 @@ struct Node {
     Node* prev;
 };
 
-struct List {
-    Node* head;
-    Node* tail;
+struct BSSimpleList_TESTopic_ptr {
+    Node* m_item;
+    Node* m_pkNext;
 };
 
-extern "C" void BSSimpleList_TESTopic_RemoveHead(List* self, void (*apDeallocateFn)(void*, void*), void* apArg)
+extern "C" void BSSimpleList_TESTopic_RemoveHead(BSSimpleList_TESTopic_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg)
 {
-    Node* pkNext = self->tail;
+    Node* pkNext = self->m_pkNext;
     if (pkNext != nullptr) {
-        self->tail = pkNext->prev;
-        self->head = pkNext->next;
+        self->m_pkNext = pkNext->prev;
+        self->m_item = pkNext->next;
         pkNext->prev = nullptr;
         if (apDeallocateFn != nullptr) {
             apDeallocateFn(pkNext, apArg);
@@ -3996,7 +3996,7 @@ extern "C" void BSSimpleList_TESTopic_RemoveHead(List* self, void (*apDeallocate
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
         return;
     }
-    self->head = nullptr;
+    self->m_item = nullptr;
 }
 }   // namespace ns_BSSimpleList_TESTopic_RemoveHead
 

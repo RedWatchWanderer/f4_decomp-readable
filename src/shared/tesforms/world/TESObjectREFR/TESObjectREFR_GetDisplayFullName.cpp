@@ -94,19 +94,19 @@ class ExtraTextDisplayData : public BSExtraData {
 };
 class ExtraDataList {
   public:
-    long refCount;
-    BaseExtraList list;
-    BSReadWriteLock lock;
+    long uiRefCount;
+    BaseExtraList ExtraData;
+    BSReadWriteLock ExtraRWLock;
     ObjectHandle GetContainerReferenceHandle() const;
     ObjectHandle GetOriginalReferenceHandle() const;
     float GetHealthPerc() const;
     bool HasType(unsigned char type) {
-        BSAutoLock<BSReadWriteLock, ReadPolicy> guard(lock);
-        return list.HasExtra(type);
+        BSAutoLock<BSReadWriteLock, ReadPolicy> guard(ExtraRWLock);
+        return ExtraData.HasExtra(type);
     }
     void AddExtra(BSExtraData *extra) {
-        BSAutoLock<BSReadWriteLock, WritePolicy> guard(lock);
-        list.AddExtra(extra);
+        BSAutoLock<BSReadWriteLock, WritePolicy> guard(ExtraRWLock);
+        ExtraData.AddExtra(extra);
     }
 };
 extern ExtraTextDisplayData *ExtraDataList_GetTextData(const ExtraDataList *);
@@ -149,8 +149,8 @@ class BGSInventoryList {
 };
 class FindTextDataFunctor;
 struct ContainerVisitor {
-    BGSInventoryItem &scratch;
-    FindTextDataFunctor &findTextData;
+    BGSInventoryItem &ritem;
+    FindTextDataFunctor &arFunctor;
 };
 // The container iteration call takes both captured references in a single argument.
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
@@ -168,16 +168,16 @@ static __forceinline ObjectHandle GetHandle(TESObjectREFR *ref) {
 }
 class FindTextDataFunctor {
   public:
-    TESObjectREFR *pRef;
-    ExtraTextDisplayData *text;
-    int result;
+    TESObjectREFR *rExtraRef;
+    ExtraTextDisplayData *pExtraTextDisplayData;
+    int eResult;
     __forceinline int operator()(ExtraDataList *extra) {
-        unsigned handle = GetHandle(pRef).iBits;
+        unsigned handle = GetHandle(rExtraRef).iBits;
         if (extra->GetOriginalReferenceHandle().iBits == handle) {
-            text = ExtraDataList_GetTextData(extra);
-            result = 0;
+            pExtraTextDisplayData = ExtraDataList_GetTextData(extra);
+            eResult = 0;
         }
-        return result;
+        return eResult;
     }
 };
 static inline bool AlmostEqual(float a, float b) {
@@ -198,7 +198,7 @@ const char *GetDisplayFullName(TESObjectREFR *self) {
                 BSAutoLock<BSReadWriteLock, ReadPolicy> guard(inventory->RWLock);
                 for (auto &item : inventory->DataA) {
                     item.ForEachExtraList(findTextData);
-                    if (findTextData.result != 1)
+                    if (findTextData.eResult != 1)
                         break;
                 }
             } else if (spref->data.pObjectReference) {
@@ -210,7 +210,7 @@ const char *GetDisplayFullName(TESObjectREFR *self) {
                     TESContainer_ForEachContainerObject_lambda_d1d17f16(container, visit);
                 }
             }
-            text = findTextData.text;
+            text = findTextData.pExtraTextDisplayData;
         }
     }
     float fitemhealth = 1.0f;

@@ -477,11 +477,11 @@ struct hkGeometry
     void* m_vtable;
     unsigned __int64 m_referenceCount;
     hkVector4f* m_vertices;
-    int m_vertexCount;
-    int m_vertexCapacity;
+    int m_vertices_m_size;
+    int m_vertices_m_capacityAndFlags;
     Triangle* m_triangles;
-    int m_triangleCount;
-    int m_triangleCapacity;
+    int m_triangles_m_size;
+    int m_triangles_m_capacityAndFlags;
 };
 
 extern const hkQuadFloat32 g_vectorfConstants_22_m128_f32_0;
@@ -495,7 +495,7 @@ void hkGeometryUtils::computeVolume(const hkGeometry& geometry, hkSimdFloat32& v
 {
     int triangleIndex = 0;
     volume.m_real = _mm_setzero_ps();
-    if (geometry.m_triangleCount > 0)
+    if (geometry.m_triangles_m_size > 0)
     {
         do
         {
@@ -515,7 +515,7 @@ void hkGeometryUtils::computeVolume(const hkGeometry& geometry, hkSimdFloat32& v
                                           volume.m_real);
             volume.m_real = sum;
             ++triangleIndex;
-        } while (triangleIndex < geometry.m_triangleCount);
+        } while (triangleIndex < geometry.m_triangles_m_size);
     }
     const hkQuadFloat32 total = volume.m_real;
     volume.m_real = _mm_mul_ps(total, g_vectorfConstants_22_m128_f32_0);
@@ -527,13 +527,13 @@ namespace ns_hkGeometryUtils_Node_ctor_uint {
 // src: PC_PDB_2019 0x141834560 (class layout from the same build; stand-in types are named after the
 // field types, their members after offsets)
 
-struct hkArray_hkGeometryUtils_Node_Edge_hkContainerHea_d564
+struct hkArray_hkGeometryUtils_Node_Edge
 {
-    hkArray_hkGeometryUtils_Node_Edge_hkContainerHea_d564() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkGeometryUtils_Node_Edge() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 namespace hkGeometryUtils {
@@ -543,7 +543,7 @@ public:
     Node(unsigned int);
 
     unsigned int m_vertexIndex;   // 00
-    hkArray_hkGeometryUtils_Node_Edge_hkContainerHea_d564 m_edges;   // 08 hkArray<hkGeometryUtils::Node::Edge,hkContainerHeapAllocator>
+    hkArray_hkGeometryUtils_Node_Edge m_edges;   // 08 hkArray<hkGeometryUtils::Node::Edge,hkContainerHeapAllocator>
 };
 }
 
@@ -624,9 +624,9 @@ private:
     int m_capacityAndFlags;
 };
 
-class IntArray {
+class hkArray_unsigned_int {
 public:
-    IntArray() : m_capacityAndFlags(0x80000000), m_data(0), m_size(0) {}
+    hkArray_unsigned_int() : m_capacityAndFlags(0x80000000), m_data(0), m_size(0) {}
 
     __forceinline void pushBack(unsigned int value) {
         if (m_size == (m_capacityAndFlags & 0x3fffffff))
@@ -656,7 +656,7 @@ namespace hkGeometryUtils {
         private:
             unsigned int m_endpointIndex;
             LocalArray<Triangle> m_triangles;
-            IntArray m_triangleIndices;
+            hkArray_unsigned_int m_triangleIndices;
             int m_numIncoming;
             int m_numOutgoing;
             bool m_nonManifold;
@@ -855,7 +855,7 @@ struct hkGeometryUtils
         struct Triangle
         {
             unsigned int m_indices[3];
-            unsigned int m_edgeIndices[3];
+            unsigned int m_sortedIndices[3];
         };
 
         struct Edge
@@ -969,27 +969,27 @@ bool hkGeometryUtils::Node::Edge::hasTriangleIgnoreWinding(const Triangle& trian
 // @f4 0x141835140  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:205
 namespace ns_hkGeometryUtils_Node_findEdge {
 struct Edge {
-    int32_t key;
+    int32_t m_endpointIndex;
     uint8_t unk04[0x34];
 };
 
 struct Node {
     uint8_t unk00[8];
-    Edge* items;
-    int32_t count;
+    Edge* m_edges_m_data;
+    int32_t m_edges_m_size;
     Edge* findEdge(unsigned int key);
 };
 
 Edge* Node::findEdge(unsigned int endpointIndex)
 {
-    int64_t count = this->count;
+    int64_t count = this->m_edges_m_size;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
-        Edge* item = items;
+        Edge* item = m_edges_m_data;
         do {
-            if (item->key == endpointIndex)
-                return &items[index];
+            if (item->m_endpointIndex == endpointIndex)
+                return &m_edges_m_data[index];
             ++i;
             ++index;
             item = (Edge*)((uint8_t*)item + 0x38);
@@ -1004,26 +1004,26 @@ namespace ns_hkGeometryUtils_Node_checkForNonManifoldGeometry {
 struct Edge
 {
     char unk00[0x30];
-    uint8_t flag;
+    uint8_t m_nonManifold;
     char unk31[7];
 };
 
 struct Node
 {
     char unk00[8];
-    Edge* entries;
-    int count;
+    Edge* m_edges_m_data;
+    int m_edges_m_size;
     bool checkForNonManifoldGeometry();
 };
 
 bool Node::checkForNonManifoldGeometry()
 {
-    int64_t count = this->count;
+    int64_t count = this->m_edges_m_size;
     int64_t index = 0;
     if (count > 0) {
-        Edge* entry = entries;
+        Edge* entry = m_edges_m_data;
         do {
-            if (entry->flag != 0)
+            if (entry->m_nonManifold != 0)
                 return false;
             ++index;
             ++entry;
@@ -1180,36 +1180,36 @@ namespace
 
 // @f4 0x1418355a0  Havok/common/geometryutilities/misc/hkGeometryUtils.cpp:447
 namespace ns_sameTriangleConsideringWinding {
-struct Object {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+struct hkGeometry_Triangle {
+    uint32_t m_a;
+    uint32_t m_b;
+    uint32_t m_c;
 };
 
-bool sameTriangleConsideringWinding(const Object* triA, const Object* triB)
+bool sameTriangleConsideringWinding(const hkGeometry_Triangle* triA, const hkGeometry_Triangle* triB)
 {
-    uint32_t lhsA = triA->a;
-    uint32_t rhsA = triB->a;
+    uint32_t lhsA = triA->m_a;
+    uint32_t rhsA = triB->m_a;
     bool result;
 
     if (lhsA == rhsA
-        && triA->b == triB->b
-        && triA->c == triB->c)
+        && triA->m_b == triB->m_b
+        && triA->m_c == triB->m_c)
     {
         result = true;
     }
     else
     {
-        uint32_t rhsB = triB->b;
+        uint32_t rhsB = triB->m_b;
         if (lhsA == rhsB
-            && triA->b == triB->c
-            && triA->c == rhsA)
+            && triA->m_b == triB->m_c
+            && triA->m_c == rhsA)
         {
             result = true;
         }
-        else if (lhsA == triB->c
-            && triA->b == rhsA
-            && triA->c == rhsB)
+        else if (lhsA == triB->m_c
+            && triA->m_b == rhsA
+            && triA->m_c == rhsB)
         {
             result = true;
         }
@@ -1227,16 +1227,16 @@ bool sameTriangleConsideringWinding(const Object* triA, const Object* triB)
 namespace ns_hashTriangle {
 namespace hkGeometry {
 struct Triangle {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+    uint32_t m_a;
+    uint32_t m_b;
+    uint32_t m_c;
 };
 }
 
 // src: PC_PDB_2019 0x1418355f0
 unsigned __int64 hashTriangle(const hkGeometry::Triangle& t1)
 {
-    return (((unsigned __int64)(t1.a & 0x1fffff) << 21) | (t1.b & 0x1fffff)) << 21 | (t1.c & 0x1fffff);
+    return (((unsigned __int64)(t1.m_a & 0x1fffff) << 21) | (t1.m_b & 0x1fffff)) << 21 | (t1.m_c & 0x1fffff);
 }
 }   // namespace ns_hashTriangle
 
@@ -1244,18 +1244,18 @@ unsigned __int64 hashTriangle(const hkGeometry::Triangle& t1)
 namespace ns_determinant3x3 {
 struct Object
 {
-    __m128 v;
+    __m128 m_quad;
 };
 
 __m128* determinant3x3(__m128* output, const Object* col0, const Object* col1, const Object* col2)
 {
     __m128* result = output;
-    __m128 x = col1->v;
-    __m128 y = col2->v;
+    __m128 x = col1->m_quad;
+    __m128 y = col2->m_quad;
     __m128 s = _mm_mul_ps(_mm_shuffle_ps(x, x, 0xc9), y);
     y = _mm_mul_ps(_mm_shuffle_ps(y, y, 0xc9), x);
     __m128 d = _mm_shuffle_ps(_mm_sub_ps(y, s), _mm_sub_ps(y, s), 0xc9);
-    d = _mm_mul_ps(d, col0->v);
+    d = _mm_mul_ps(d, col0->m_quad);
     __m128 r = _mm_shuffle_ps(d, d, 0x55);
     r = _mm_add_ps(r, _mm_shuffle_ps(d, d, 0));
     r = _mm_add_ps(r, _mm_shuffle_ps(d, d, 0xaa));
@@ -1596,15 +1596,15 @@ namespace ns_hkAlgorithm_quickSortRecursive_weldVerticesVirtualNs {
 // src: PDB 1.10.155
 
 struct __declspec(align(16)) VertexRef {
-    __m128 pos;
-    uint32_t idx;
+    __m128 m_value;
+    uint32_t m_index;
     __forceinline VertexRef() {}
-    __forceinline VertexRef(const VertexRef& o) : pos(o.pos), idx(o.idx) {}
-    __forceinline VertexRef& operator=(const VertexRef& o) { pos = o.pos; idx = o.idx; return *this; }
+    __forceinline VertexRef(const VertexRef& o) : m_value(o.m_value), m_index(o.m_index) {}
+    __forceinline VertexRef& operator=(const VertexRef& o) { m_value = o.m_value; m_index = o.m_index; return *this; }
 };
 struct LessVRef {
     __forceinline bool operator()(const VertexRef& a, const VertexRef& b) const {
-        return _mm_ucomilt_ss(a.pos, b.pos) != 0;
+        return _mm_ucomilt_ss(a.m_value, b.m_value) != 0;
     }
 };
 
@@ -1772,7 +1772,7 @@ struct AabbInt {
     char bytes[0x20];
 };
 
-struct Array {
+struct hkArray_hk1AxisSweep_AabbInt {
     AabbInt* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
@@ -1780,7 +1780,7 @@ struct Array {
 
 // src: PC_PDB_2019 0x141835f10 (hkArray<hk1AxisSweep::AabbInt,hkContainerHeapAllocator>::hkArray<hk1AxisSweep::AabbInt,hkContainerHeapAllocator>)
 // An array of n elements: a buffer from the container allocator (its capacity is what the allocator gave), or empty for 0.
-Array* hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_ctor(Array* array, int n)
+hkArray_hk1AxisSweep_AabbInt* hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_ctor(hkArray_hk1AxisSweep_AabbInt* array, int n)
 {
     array->m_data = 0;
     array->m_size = 0;
@@ -1820,7 +1820,7 @@ struct VertexRef {
     char bytes[0x20];
 };
 
-struct Array {
+struct hkArray_weldVerticesVirtualNs_VertexRef {
     VertexRef* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
@@ -1828,7 +1828,7 @@ struct Array {
 
 // src: PC_PDB_2019 0x141836070 (hkArray<weldVerticesVirtualNs::VertexRef,hkContainerHeapAllocator>::hkArray<weldVerticesVirtualNs::VertexRef,hkContainerHeapAllocator>)
 // An array of n elements: a buffer from the container allocator (its capacity is what the allocator gave), or empty for 0.
-Array* hkArray_weldVerticesVirtualNs_VertexRef_hkContainerHeapAllocator_ctor(Array* array, int n)
+hkArray_weldVerticesVirtualNs_VertexRef* hkArray_weldVerticesVirtualNs_VertexRef_hkContainerHeapAllocator_ctor(hkArray_weldVerticesVirtualNs_VertexRef* array, int n)
 {
     array->m_data = 0;
     array->m_size = 0;
@@ -1865,7 +1865,7 @@ inline hkMemoryAllocator& getAllocator()
 }
 
 
-struct Array {
+struct hkArray_triInfo_hkContainerTempAllocator {
     triInfo* m_data;   // 00
     int m_size;              // 08
     int m_capacityAndFlags;  // 0c
@@ -1873,7 +1873,7 @@ struct Array {
 
 // src: PC_PDB_2019 0x1418360f0 (hkArray<triInfo,hkContainerTempAllocator>::hkArray<triInfo,hkContainerTempAllocator>)
 // An array of n elements: a buffer from the container allocator (its capacity is what the allocator gave), or empty for 0.
-Array* hkArray_triInfo_hkContainerTempAllocator_ctor(Array* array, int n)
+hkArray_triInfo_hkContainerTempAllocator* hkArray_triInfo_hkContainerTempAllocator_ctor(hkArray_triInfo_hkContainerTempAllocator* array, int n)
 {
     array->m_data = 0;
     array->m_size = 0;
@@ -2033,8 +2033,8 @@ namespace hkGeometryUtils
     struct Node
     {
         float m_position[4];
-        uint32_t m_flags;
-        uint32_t m_index;
+        uint32_t m_edges_m_size;
+        uint32_t m_edges_m_capacityAndFlags;
 
         ~Node();
     };
@@ -2721,76 +2721,76 @@ struct LocalItemArray;
 struct Edge
 {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_triangles_m_data;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_triangleIndices_m_data;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
 };
 
-struct ItemArray
+struct hkArrayBase_hkGeometryUtils_Node_Edge
 {
-    Edge* data;
-    int32_t size;
-    uint32_t capacityBits;
+    Edge* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,LocalItemArray*,int);
 void hkGeometryUtils_Node_Edge_ctor(void*,void*);
 
-void hkArrayBase_hkGeometryUtils_Node_Edge_pushBack(ItemArray* array, void* alloc, const Edge* t)
+void hkArrayBase_hkGeometryUtils_Node_Edge_pushBack(hkArrayBase_hkGeometryUtils_Node_Edge* array, void* alloc, const Edge* t)
 {
-    uint32_t capacity = array->capacityBits & 0x3fffffff;
-    if (array->size == (int32_t)capacity)
+    uint32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
+    if (array->m_size == (int32_t)capacity)
         hkArrayUtil_reserveMore(alloc, (LocalItemArray*)array, 0x38);
 
-    Edge* slot = array->data + array->size;
+    Edge* slot = array->m_data + array->m_size;
     if (slot != 0)
         hkGeometryUtils_Node_Edge_ctor(slot, (void*)t);
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_pushBack
 
 // @f4 0x141836f40  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkGeometryUtils_Node_pushBack {
-struct Object;
+struct hkArrayBase_hkGeometryUtils_Node;
 
-struct Object
+struct hkArrayBase_hkGeometryUtils_Node
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
-void* hkArrayUtil_reserveMore(void*, Object*, int);
+void* hkArrayUtil_reserveMore(void*, hkArrayBase_hkGeometryUtils_Node*, int);
 void* hkGeometryUtils_Node_ctor(void*, void*);
 
-void hkArrayBase_hkGeometryUtils_Node_pushBack(Object* apArg1, void* alloc, void* t)
+void hkArrayBase_hkGeometryUtils_Node_pushBack(hkArrayBase_hkGeometryUtils_Node* apArg1, void* alloc, void* t)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 0x18);
     }
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24) != 0)
     {
-        hkGeometryUtils_Node_ctor((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24, t);
+        hkGeometryUtils_Node_ctor((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24, t);
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_pushBack
 
 // @f4 0x141836fa0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack {
-struct Object;
+struct hkArrayBase_hkGeometryUtils_Node_Triangle;
 struct Triangle;
 struct Object3;
 
-struct Object
+struct hkArrayBase_hkGeometryUtils_Node_Triangle
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct Triangle
@@ -2813,17 +2813,17 @@ struct Object3
     int m14; // +0x14
 };
 
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArrayBase_hkGeometryUtils_Node_Triangle*, int);
 
-void hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack(Object* apArg1, void* alloc, Triangle* t)
+void hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack(hkArrayBase_hkGeometryUtils_Node_Triangle* apArg1, void* alloc, Triangle* t)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 0x18);
     }
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24);
         sub->m0 = t->m0;
         sub->m4 = t->m4;
         sub->m8 = t->m8;
@@ -2831,7 +2831,7 @@ void hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack(Object* apArg1, void* al
         sub->m10 = t->m10;
         sub->m14 = t->m14;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack
 
@@ -2881,24 +2881,24 @@ void hkArrayBase<hkGeometry::Triangle>::_pushBack(hkMemoryAllocator& alloc, cons
 
 // @f4 0x141837080  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_reserve {
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkGeometryUtils_Node_Edge
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(LocalHashSlot* slot, void* key, LocalHashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hkGeometryUtils_Node_Edge* table, int capacity, int mode);
 
-LocalHashSlot* hkArrayBase_hkGeometryUtils_Node_Edge_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkGeometryUtils_Node_Edge_reserve(hkArrayBase_hkGeometryUtils_Node_Edge* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2908,7 +2908,7 @@ LocalHashSlot* hkArrayBase_hkGeometryUtils_Node_Edge_reserve(LocalHashTable* tab
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -2919,18 +2919,18 @@ namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArrayBase_hkGeometryUtils_Node_Triangle
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hkGeometryUtils_Node_Triangle_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkGeometryUtils_Node_Triangle_reserve(hkArrayBase_hkGeometryUtils_Node_Triangle* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -3352,59 +3352,59 @@ hkArrayBase<hkGeometryUtils::Node::Triangle>::copyFromArray(
 
 // @f4 0x141837b90  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_pushBack {
-struct Object;
+struct hkArray_hkGeometryUtils_Node_Edge;
 
-struct Object
+struct hkArray_hkGeometryUtils_Node_Edge
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArray_hkGeometryUtils_Node_Edge*, int);
 void hkGeometryUtils_Node_Edge_ctor(void*, void*);
 
-void hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_pushBack(Object* apArg1, void* e)
+void hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_pushBack(hkArray_hkGeometryUtils_Node_Edge* apArg1, void* e)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 0x38);
     }
-    if (((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 0x38)) != 0)
+    if (((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 0x38)) != 0)
     {
-        hkGeometryUtils_Node_Edge_ctor((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 * 0x38), e);
+        hkGeometryUtils_Node_Edge_ctor((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 0x38), e);
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArray_hkGeometryUtils_Node_Edge_hkContainerHeapAllocator_pushBack
 
 // @f4 0x141837bf0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_pushBack {
-struct Object;
+struct hkArray_hkGeometryUtils_Node_hkContainerTempAllocator;
 
-struct Object
+struct hkArray_hkGeometryUtils_Node_hkContainerTempAllocator
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, Object*, int);
+void hkArrayUtil_reserveMore(void*, hkArray_hkGeometryUtils_Node_hkContainerTempAllocator*, int);
 void hkGeometryUtils_Node_ctor(void*, void*);
 
-void hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_pushBack(Object* apArg1, void* e)
+void hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_pushBack(hkArray_hkGeometryUtils_Node_hkContainerTempAllocator* apArg1, void* e)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerTempAllocator_s_alloc, apArg1, 0x18);
     }
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24) != 0)
     {
-        hkGeometryUtils_Node_ctor((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24, e);
+        hkGeometryUtils_Node_ctor((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24, e);
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArray_hkGeometryUtils_Node_hkContainerTempAllocator_pushBack
 
@@ -3470,37 +3470,37 @@ struct Triangle
     uint32_t m_material;
 };
 
-struct ItemArray
+struct hkArray_hkGeometry_Triangle
 {
-    Triangle* data;
-    int32_t size;
-    uint32_t capacity;
+    Triangle* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, ItemArray*, int);
+void hkArrayUtil_reserveMore(void*, hkArray_hkGeometry_Triangle*, int);
 
-void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack(ItemArray* array, const Triangle* e)
+void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack(hkArray_hkGeometry_Triangle* array, const Triangle* e)
 {
-    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x10);
 
-    Triangle* slot = array->data + array->size;
+    Triangle* slot = array->m_data + array->m_size;
     slot->m_a = e->m_a;
     slot->m_b = e->m_b;
     slot->m_c = e->m_c;
     slot->m_material = e->m_material;
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_pushBack
 
 // @f4 0x141837dd0  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap {
 struct Triangle;
-struct hkArray_Triangle { Triangle* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
+struct hkArray_hkGeometry_Triangle { Triangle* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
 
-void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(hkArray_Triangle* self,hkArray_Triangle* a)
+void hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_swap(hkArray_hkGeometry_Triangle* self,hkArray_hkGeometry_Triangle* a)
 {
   uint32_t value1;
   Triangle* value2;

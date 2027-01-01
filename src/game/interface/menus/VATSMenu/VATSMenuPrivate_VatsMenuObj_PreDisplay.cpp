@@ -56,7 +56,7 @@ public:
 class NiAVObject : public NiRefObject {
 public:
     char objectData[0x90];
-    NiPoint3 worldTranslate;
+    NiPoint3 m_kWorld_m_Translate;
 };
 
 class TESObjectCELL {
@@ -82,7 +82,7 @@ public:
 class BGSProjectile {
 public:
     char projectileData[0xc0];
-    unsigned int uiFlags;
+    unsigned int Data_iFlags;
     char projectileData2[8];
     float fRange;
 };
@@ -251,20 +251,20 @@ public:
 namespace VATSMenuPrivate {
 struct PartInfo {
     bool ProcessOcclusionQueries();
-    const BGSBodyPart* pBodyPart;
+    const BGSBodyPart* pPart;
     NiAVObject* spPartObj;
     char data10[8];
-    __int64 iQueryResult;
+    __int64 OcclusionResults;
     char data20[8];
     float fPercentVisible;
     float fChanceToHit;
-    float fChanceAdjust;
-    bool bChanceDirty;
-    bool bTargetable;
+    float fChanceToHitMod;
+    bool bChanceUIDirty;
+    bool bRaycastSuccess;
 };
 struct ActionInfo {
-    TESObjectREFR* pTarget;
-    const BGSBodyPart* pBodyPart;
+    TESObjectREFR* spTarget;
+    const BGSBodyPart* pPart;
     char data10[8];
     int eAction;
     char data1c[0x1c];
@@ -277,7 +277,7 @@ private:
     bool GetCurrentTarget(NiPointer<TESObjectREFR>& aspTarget);
 
     char data0[0x210];
-    NiPoint3 SavedCameraTranslation;
+    NiPoint3 SavedCameraState_Translation;
     char data21c[0xf4];
     BSTSmallArray<PartInfo, 16> TargetBodyPartsA;
     BSTSmallArray<BSTSmallArray<ActionInfo, 3>, 16> QueuedActions;
@@ -343,7 +343,7 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
             if (pweaponProjectile) {
                 float fweaponRange = pweaponProjectile->fRange;
                 fweaponRangeSq = fweaponRange * fweaponRange;
-                if (static_cast<unsigned char>(pweaponProjectile->uiFlags >> 11) & 1)
+                if (static_cast<unsigned char>(pweaponProjectile->Data_iFlags >> 11) & 1)
                     BGSEntryPoint_HandleEntryPoint(0x69, pPlayer_2, &weapon, &fminPartVisibility);
             }
         }
@@ -352,14 +352,14 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
         PartInfo& rPart = TargetBodyPartsA[uiPart];
         float fprevVisible = rPart.fPercentVisible;
         if (rPart.ProcessOcclusionQueries())
-            rPart.iQueryResult = -1;
+            rPart.OcclusionResults = -1;
         bool binRange = true;
         if (!bMeleeAttacking && rPart.spPartObj) {
-            NiPoint3 delta = rPart.spPartObj->worldTranslate - SavedCameraTranslation;
+            NiPoint3 delta = rPart.spPartObj->m_kWorld_m_Translate - SavedCameraState_Translation;
             binRange = fweaponRangeSq > delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
         }
         float fchance = -1.0f;
-        if (bvalidMeleeTarget && binRange && spcurrentTarget && rPart.fPercentVisible >= 0.0f && rPart.bTargetable) {
+        if (bvalidMeleeTarget && binRange && spcurrentTarget && rPart.fPercentVisible >= 0.0f && rPart.bRaycastSuccess) {
             float fadjust = 0.0f;
             if (!bMeleeAttacking) {
                 BGSObjectInstanceT<TESObjectWEAP> weapon(
@@ -391,8 +391,8 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
                     for (unsigned int uiAction = 0; uiAction < rqueue.size() && iprevCount == iattackCount;
                          ++uiAction) {
                         ActionInfo& rAction = rqueue[uiAction];
-                        if (ActionPoints_IsAttackAction(rAction.eAction) && rAction.pTarget == spcurrentTarget.m_pObject) {
-                            if (rAction.pBodyPart == rPart.pBodyPart)
+                        if (ActionPoints_IsAttackAction(rAction.eAction) && rAction.spTarget == spcurrentTarget.m_pObject) {
+                            if (rAction.pPart == rPart.pPart)
                                 ++iattackCount;
                             else
                                 iattackCount = 0;
@@ -406,20 +406,20 @@ void VATSMenuPrivate::VatsMenuObj::PreDisplay() {
                         fadjust += fchanceAdjust * 0.01f * static_cast<float>(iattackCount);
                 }
             }
-            if (rPart.fChanceAdjust != fadjust) {
-                rPart.fChanceAdjust = fadjust;
-                rPart.bChanceDirty = true;
+            if (rPart.fChanceToHitMod != fadjust) {
+                rPart.fChanceToHitMod = fadjust;
+                rPart.bChanceUIDirty = true;
             }
             float fvisible = NiMax(fminPartVisibility, rPart.fPercentVisible);
-            const BGSBodyPart* pbodyPart = rPart.pBodyPart;
+            const BGSBodyPart* pbodyPart = rPart.pPart;
             fchance = CombatFormulas_GetVATSChanceToHit(*spcurrentTarget, pPlayer_2->Calls()->GetCurrentWeapon(), pbodyPart, fvisible) +
                       fadjust;
         }
         float fprevChance = rPart.fChanceToHit;
         rPart.fChanceToHit = NiClamp(fchance, 0.0f, 1.0f);
         bool bdirty = (fprevChance > 0.0f && fchance <= 0.0f) || (fprevChance == 0.0f && fchance > 0.0f);
-        bdirty = rPart.bChanceDirty || (bupdateChance && fchance >= 0.0f) ||
+        bdirty = rPart.bChanceUIDirty || (bupdateChance && fchance >= 0.0f) ||
                  (fprevVisible < 0.0f && rPart.fPercentVisible >= 0.0f) || bdirty;
-        rPart.bChanceDirty = bdirty;
+        rPart.bChanceUIDirty = bdirty;
     }
 }

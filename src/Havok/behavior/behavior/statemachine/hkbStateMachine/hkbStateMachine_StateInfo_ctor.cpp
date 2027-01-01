@@ -48,7 +48,7 @@ public:
 class hkStringPtr
 {
 public:
-    char const* m_ptr;
+    char const* m_stringAndFlag;
     hkStringPtr(char const* text) throw();
 };
 

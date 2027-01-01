@@ -102,7 +102,7 @@ class BSPathingLocation
 public:
     const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& GetCell() const;
 
-    NiPoint3 pos;
+    NiPoint3 Location;
     uint32_t unk0C;
     uint64_t pNavMesh;
     uint64_t pNavMeshes;
@@ -125,7 +125,7 @@ class PathingRequestFly
 public:
     uint64_t unk00;
     uint64_t unk08;
-    BSPathingLocation startLocation;
+    BSPathingLocation Start_Location;
 };
 
 class BSPathingSolution
@@ -177,8 +177,8 @@ namespace PathBuilderFlight
         {
             BSPathingSolution* solution = aspSolution.pPtr;
             const BSPathingNode* nodes = static_cast<const BSPathingNode*>(solution->nodes.data);
-            NiPoint3 lastPos = nodes[solution->nodes.size - 1].location.pos;
-            const NiPoint3& prevPos = nodes[solution->nodes.size - 2].location.pos;
+            NiPoint3 lastPos = nodes[solution->nodes.size - 1].location.Location;
+            const NiPoint3& prevPos = nodes[solution->nodes.size - 2].location.Location;
 
             float dx = lastPos.x - prevPos.x;
             float dy = lastPos.y - prevPos.y;
@@ -208,7 +208,7 @@ namespace PathBuilderFlight
 
             BSPathingSolution* destSolution = aspSolution.pPtr;
             const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& cell =
-                aspRequest.pPtr->startLocation.GetCell();
+                aspRequest.pPtr->Start_Location.GetCell();
             BSPathingLocation padLoc;
             BSPathingLocation* createdLoc = BSPathingLocation_ctor_BSTSmartPointer(&padLoc, pos, cell);
             NiPoint3 zeroTangent;
@@ -260,19 +260,19 @@ struct PathPoints : BSTArrayHeapAllocator, BSTArrayBase {
 
 struct PathData {
     unsigned char pathData[0x90];
-    PathPoints points;
+    PathPoints CurrentPathingNodes;
 };
 
 void PathBuilderFlight_CalculateTangents(PathData* const* aspSolution) {
-    const unsigned count = (*aspSolution)->points.size;
+    const unsigned count = (*aspSolution)->CurrentPathingNodes.size;
     if (count < 2)
         return;
     for (unsigned i = 0; i < count; ++i) {
-        PathPoint& point = (*aspSolution)->points[i];
+        PathPoint& point = (*aspSolution)->CurrentPathingNodes[i];
         if (point.tangent == NiPoint3_ZERO) {
             unsigned before = i == 0 ? 0 : i - 1;
             unsigned after = i == count - 1 ? count - 1 : i + 1;
-            point.tangent = (*aspSolution)->points[after].position - (*aspSolution)->points[before].position;
+            point.tangent = (*aspSolution)->CurrentPathingNodes[after].position - (*aspSolution)->CurrentPathingNodes[before].position;
         }
     }
 }

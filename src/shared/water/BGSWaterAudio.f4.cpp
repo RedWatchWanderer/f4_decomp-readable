@@ -438,18 +438,18 @@ template <class T>
 class BSTArrayIterator : public BSTIteratorBase
 {
 public:
-    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
+    explicit BSTArrayIterator(T* apEntry) : pCurrent(apEntry) {}
     // A copy of its own: an iterator passed by value goes out as a copy in memory (the call to RemoveFast shows it).
-    BSTArrayIterator(const BSTArrayIterator& arOther) : pEntry(arOther.pEntry) {}
-    T& operator*() const { return *pEntry; }
+    BSTArrayIterator(const BSTArrayIterator& arOther) : pCurrent(arOther.pCurrent) {}
+    T& operator*() const { return *pCurrent; }
     BSTArrayIterator& operator++()
     {
-        ++pEntry;
+        ++pCurrent;
         return *this;
     }
-    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
 
-    T* pEntry;
+    T* pCurrent;
 };
 
 // A heap allocator with a local buffer of N bytes, used until the array outgrows it.  src: PC_PDB_2019 (size N + 8)
@@ -496,7 +496,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(const iterator& aIter)
     {
-        const unsigned int uiIndex = static_cast<unsigned int>(aIter.pEntry - static_cast<T*>(this->QBuffer()));
+        const unsigned int uiIndex = static_cast<unsigned int>(aIter.pCurrent - static_cast<T*>(this->QBuffer()));
         Remove(uiIndex, 1);
         return iterator(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + uiIndex);
     }

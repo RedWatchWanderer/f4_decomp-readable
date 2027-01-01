@@ -39,12 +39,12 @@ struct Crime {
     uint8_t unk04[0x24];
     PendingArrayView pActorsknowofCrime;
     uint8_t unk40[0x3c];
-    BSReadWriteLock lock;
+    BSReadWriteLock Lock;
 };
 
 void AddtoActorKnowList(Crime* registry, const ActorHandle& ahActor)
 {
-    BSWriteLocker locker(&registry->lock);
+    BSWriteLocker locker(&registry->Lock);
 
     PendingArrayView* array = &registry->pActorsknowofCrime;
     const uint32_t count = array->size;
@@ -134,13 +134,13 @@ class Crime {
 public:
     void RemoveActorKnowList(BSPointerHandle<Actor> actor);
 
-    uint32_t knowCount;  // src: reasoned name
+    uint32_t iRefCount;  // src: reasoned name
     uint32_t ecrime;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t pObjectStolen;
     uint64_t unk20;
-    BSTArray<BSPointerHandle<Actor> > actorKnowList;  // src: reasoned name
+    BSTArray<BSPointerHandle<Actor> > pActorsknowofCrime;  // src: reasoned name
     uint64_t pOwnership;
     uint64_t unk48;
     uint64_t unk50;
@@ -149,17 +149,17 @@ public:
     uint64_t unk68;
     uint64_t unk70;
     uint32_t iCrimeDay;
-    BSReadWriteLock lock;  // src: reasoned name
+    BSReadWriteLock Lock;  // src: reasoned name
 };
 
 // src: PC_PDB_2019 0x140f504f0
 void Crime::RemoveActorKnowList(BSPointerHandle<Actor> ahActor)
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> guard(lock);
-    uint32_t found = actorKnowList.Find(ahActor);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> guard(Lock);
+    uint32_t found = pActorsknowofCrime.Find(ahActor);
     if (found != 0xFFFFFFFF) {
-        actorKnowList.RemoveAt(found);
-        --knowCount;
+        pActorsknowofCrime.RemoveAt(found);
+        --iRefCount;
     }
 }
 }   // namespace ns_Crime_RemoveActorKnowList
@@ -344,10 +344,10 @@ public:
     bool breported;
     TESBoundObject* pObjectStolen;
     uint32_t iNumberstolen;
-    BSPointerHandle<Actor>* pActorsknowofCrimeData;
-    uint32_t uiActorsknowofCrimeCapacity;
+    BSPointerHandle<Actor>* pActorsknowofCrime_pBuffer;
+    uint32_t pActorsknowofCrime_iAllocSize;
     uint32_t uiActorsknowofCrimeAllocatorPad;
-    uint32_t uiActorsknowofCrimeSize;
+    uint32_t pActorsknowofCrime_iSize;
     TESForm* pOwnership;
     uint32_t iCrimeNumber;
     bool bguardrespond;
@@ -388,14 +388,14 @@ bool Crime::ShouldCrimeBeRemoved()
                 if (uiCrimeDay + uiDaysToExpire <= Calendar_GetDaysPassed(BSTSingletonSDMBase_pinstanceS_Calendar))
                     bflag = true;
             }
-        } else if (uiActorsknowofCrimeSize < 1) {
+        } else if (pActorsknowofCrime_iSize < 1) {
             bflag = true;
         } else {
             bool bNoneReacting = true;
             BSAutoReadLock locker(&Lock);
-            for (uint32_t i = 0; i < uiActorsknowofCrimeSize && bNoneReacting; ++i) {
+            for (uint32_t i = 0; i < pActorsknowofCrime_iSize && bNoneReacting; ++i) {
                 NiPointer<Actor> spact;
-                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pActorsknowofCrimeData[i], spact);
+                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pActorsknowofCrime_pBuffer[i], spact);
                 if (!spact || !spact->vtable->IsInCombatOrAlarmState(spact, true)
                     || (spact->pCurrentProcess && AIProcess_GetCrimeReaction(spact->pCurrentProcess) == this))
                     bNoneReacting = false;

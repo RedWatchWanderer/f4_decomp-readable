@@ -58,7 +58,7 @@ struct StringMgrHolder {
 
 struct LocalVM {
     char pad00[0x10];
-    StringMgrHolder* pHolder; // +0x10
+    StringMgrHolder* StringManagerRef; // +0x10
     char pad18[0x2B8];
     MovieRoot* pMovieRoot;    // +0x2D0
 };
@@ -95,7 +95,7 @@ void Stage::deviceOrientationGet(ASString& result) {
         s = "unknown";
         break;
     }
-    result = vm->pHolder->pStringManager->CreateConstString(s);
+    result = vm->StringManagerRef->pStringManager->CreateConstString(s);
 }
 
 }

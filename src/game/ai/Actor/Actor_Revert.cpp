@@ -1332,13 +1332,13 @@ public:
 class bhkCharacterController
 {
 public:
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
+    uint64_t unk000, unk008, m_pkSceneObject, unk018, spSystem, unk028, unk030, unk038, unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
     uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
     uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178;
     uint64_t unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8;
-    uint64_t unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278;
-    uint64_t unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;
-    unsigned int uiFlags;
+    uint64_t CollisionBound_m_kName, unk208, unk210, unk218, unk220, unk228, BumperCollisionBound_m_kName, unk238, unk240, unk248, unk250, unk258, unk260, pOrientationCtrl, unk270, unk278;
+    uint64_t unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, Context_m_stateManager, unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8;
+    unsigned int iFlags;
 };
 
 enum
@@ -1435,7 +1435,7 @@ void Actor::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
     {
         bhkCharacterController* pcharController = pCurrentProcess->GetCharController();
         if (pcharController)
-            pcharController->uiFlags &= ~0x800;
+            pcharController->iFlags &= ~0x800;
     }
 
     m_uFlags = 0;

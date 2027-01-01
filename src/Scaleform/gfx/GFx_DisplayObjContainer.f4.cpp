@@ -762,7 +762,7 @@ namespace Scaleform
         void* operator new(UPInt size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
         void operator delete(void* p, MemoryHeap* heap);
 
-        StringLH Name;
+        StringLH Description;
         ArrayLH<Ptr<AmpMovieObjectDesc> > Children;
     };
 
@@ -829,11 +829,11 @@ namespace Scaleform
         class DisplayList
         {
         public:
-            UPInt GetCount() const { return Count; }
-            DisplayObjectBase* GetDisplayObject(UPInt index) const { return Entries[index].pCharacter; }
+            UPInt GetCount() const { return DisplayObjectArray_Data_Size; }
+            DisplayObjectBase* GetDisplayObject(UPInt index) const { return DisplayObjectArray_Data_Data[index].pCharacter; }
 
-            DisplayEntry* Entries;
-            UPInt Count;
+            DisplayEntry* DisplayObjectArray_Data_Data;
+            UPInt DisplayObjectArray_Data_Size;
         };
 
         // stand-in: only the display list is reached here
@@ -855,9 +855,9 @@ namespace Scaleform
                 AmpMovieObjectDesc* childDesc = new (heap) AmpMovieObjectDesc();
                 DisplayObject* pdo = pch->CharToDisplayObject();
                 if (pdo)
-                    childDesc->Name = pdo->GetName().ToCStr();
+                    childDesc->Description = pdo->GetName().ToCStr();
                 else
-                    childDesc->Name = "Unnamed";
+                    childDesc->Description = "Unnamed";
                 parent->Children.PushBack(*childDesc);
                 if (pch->IsDisplayObjContainer())
                     reinterpret_cast<DisplayObjContainer*>(pch)->GetChildDescTree(childDesc, heap);

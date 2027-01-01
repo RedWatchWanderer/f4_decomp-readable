@@ -90,10 +90,10 @@ extern BGSMusicType *BGSAudio_QBattleMusic();
 
 struct BSMusicEvent {
     BSMusicEvent(BSIMusicType *apMusicType, unsigned int auiEventType)
-        : pMusicType(apMusicType), uiEventType(auiEventType), pName("") {}
+        : pMusicType(apMusicType), eMsgType(auiEventType), pDebugMessage("") {}
     BSIMusicType *pMusicType;
-    unsigned int uiEventType;
-    const char *pName;
+    unsigned int eMsgType;
+    const char *pDebugMessage;
     static void ProcessEvent(const BSMusicEvent &arEvt);
 };
 
@@ -432,11 +432,11 @@ BGSMusicType* BGSAudio_QBattleMusic();   // BGSAudio::QBattleMusic
 
 struct BSMusicEvent {
     enum MUSIC_MESSAGE_TYPE { MUSIC_MESSAGE_STOP = 2 };
-    BSMusicEvent(BSIMusicType* apType, MUSIC_MESSAGE_TYPE aeMessage) : pMusicType(apType), eMessage(aeMessage), pName("") {}
+    BSMusicEvent(BSIMusicType* apType, MUSIC_MESSAGE_TYPE aeMessage) : pMusicType(apType), eMsgType(aeMessage), pDebugMessage("") {}
     static void ProcessEvent(const BSMusicEvent& arEvent);
     BSIMusicType* pMusicType;      // 00
-    MUSIC_MESSAGE_TYPE eMessage;   // 08
-    const char* pName;             // 10
+    MUSIC_MESSAGE_TYPE eMsgType;   // 08
+    const char* pDebugMessage;             // 10
 };
 
 inline BSIMusicType* AsMusicType(BGSMusicType* apMusic) {

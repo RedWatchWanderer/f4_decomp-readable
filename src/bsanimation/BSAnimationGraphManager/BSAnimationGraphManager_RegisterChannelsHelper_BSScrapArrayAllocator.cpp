@@ -165,7 +165,7 @@ struct GraphArray {
     BShkbAnimationGraph *one;
     BShkbAnimationGraph **many;
   };
-  unsigned size;
+  unsigned iSize;
   BShkbAnimationGraph *&operator[](unsigned i) { return ((capacity >> 31) ? &one : many)[i]; }
 };
 
@@ -183,8 +183,8 @@ template <>
 bool BSAnimationGraphManager::RegisterChannelsHelper<BSScrapArrayAllocator>(
     const BSTArray<ChannelPtr, BSScrapArrayAllocator> &aspGraphChanA, Channels *apBumpedChannelA) {
   bool success = true;
-  BSScrapArray<Names> graphChanNameA(spGraphA.size, spGraphA.size);
-  for (unsigned i = 0; i < spGraphA.size; ++i) {
+  BSScrapArray<Names> graphChanNameA(spGraphA.iSize, spGraphA.iSize);
+  for (unsigned i = 0; i < spGraphA.iSize; ++i) {
     const unsigned graphIndex = i;
     if (spGraphA[graphIndex])
       BShkbAnimationGraph_PublishChannelsImpl(spGraphA[graphIndex], graphChanNameA[i]);
@@ -199,7 +199,7 @@ bool BSAnimationGraphManager::RegisterChannelsHelper<BSScrapArrayAllocator>(
 
     if (At(aspGraphChanA, i).pPtr && index == ~0u) {
       bool found = false;
-      for (unsigned j = 0; j < spGraphA.size; ++j) {
+      for (unsigned j = 0; j < spGraphA.iSize; ++j) {
         unsigned match = graphChanNameA[j].Find(At(aspGraphChanA, i).pPtr->name);
         found = found || match != ~0u;
       }

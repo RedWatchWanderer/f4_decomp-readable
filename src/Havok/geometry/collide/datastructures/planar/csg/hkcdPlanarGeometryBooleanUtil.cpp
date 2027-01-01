@@ -126,7 +126,7 @@ void hkcdPlanarGeometryBooleanUtil_finalizeInPlaceMerge(int64_t bState)
 // @f4 0x141feb810  Havok/geometry/collide/datastructures/planar/csg/hkcdPlanarGeometryBooleanUtil.cpp:699
 namespace ns_hkcdBspBooleanImpl_finalizeInPlaceMerge {
 struct hkcdBspBooleanImpl;
-struct Object2;
+struct hkcdPlanarCsgOperand;
 
 class hkcdConvexCellsTree3D;
 struct hkcdBspBooleanImpl
@@ -134,14 +134,14 @@ struct hkcdBspBooleanImpl
     uint8_t pad0[0x8];
     hkcdConvexCellsTree3D* m_regions; // +0x8
     uint8_t pad10[0x10];
-    Object2* m20; // +0x20
+    hkcdPlanarCsgOperand* m20; // +0x20
     void finalizeInPlaceMerge(void* apArg2, bool apArg3);
 };
 
-struct Object2
+struct hkcdPlanarCsgOperand
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_solid; // +0x20
 };
 
 void hkcdPlanarSolid_collapseIdenticalLabels(void*);
@@ -171,7 +171,7 @@ static inline void HkRemoveReference(void* p)
 
 void hkcdBspBooleanImpl::finalizeInPlaceMerge(void* operandInOut, bool collapse)
 {
-    void* value5 = m20->m20;
+    void* value5 = m20->m_solid;
     if (collapse != 0)
     {
         void* value = value5;
@@ -936,22 +936,22 @@ void call(hkRefPtr* a, const hkRefPtr& b) {
 // @f4 0x141fedc60
 namespace ns_hkcdPlanarCsgOperand_GeomSource_operator_assign {
 struct Object;
-struct Object2;
+struct hkcdPlanarCsgOperand_GeomSource;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
+    void* m_geometry; // +0x0
+    int m_materialOffset; // +0x8
+    int m_numMaterialIds; // +0xc
+    int m_flipPolygons; // +0x10
 };
 
-struct Object2
+struct hkcdPlanarCsgOperand_GeomSource
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
+    void* m_geometry; // +0x0
+    int m_materialOffset; // +0x8
+    int m_numMaterialIds; // +0xc
+    int m_flipPolygons; // +0x10
 };
 
 static inline void HkAddReference(void* p)
@@ -988,20 +988,20 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkcdPlanarCsgOperand_GeomSource_operator_assign(Object2* apArg1, Object* apArg2)
+void* hkcdPlanarCsgOperand_GeomSource_operator_assign(hkcdPlanarCsgOperand_GeomSource* apArg1, Object* apArg2)
 {
-    if (apArg2->m0 != 0)
+    if (apArg2->m_geometry != 0)
     {
-        HkAddReference(apArg2->m0);
+        HkAddReference(apArg2->m_geometry);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->m_geometry != 0)
     {
-        HkRemoveReference(apArg1->m0);
+        HkRemoveReference(apArg1->m_geometry);
     }
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    apArg1->mc = apArg2->mc;
-    apArg1->m10 = apArg2->m10;
+    apArg1->m_geometry = apArg2->m_geometry;
+    apArg1->m_materialOffset = apArg2->m_materialOffset;
+    apArg1->m_numMaterialIds = apArg2->m_numMaterialIds;
+    apArg1->m_flipPolygons = apArg2->m_flipPolygons;
     return apArg1;
 }
 }   // namespace ns_hkcdPlanarCsgOperand_GeomSource_operator_assign
@@ -1035,9 +1035,9 @@ public:
         GeomSource& operator=(const GeomSource& other);
 
         hkRefPtr<hkcdPlanarGeometry> m_geometry;
-        int m_unk08;   // the three remaining fields' names are not known
-        int m_unk0C;
-        int m_unk10;
+        int m_materialOffset;   // the three remaining fields' names are not known
+        int m_numMaterialIds;
+        int m_flipPolygons;
     };
 
     hkcdPlanarCsgOperand& operator=(const hkcdPlanarCsgOperand& other);
@@ -1217,14 +1217,14 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
 HashSlot* hkArrayBase_hkcdBspBooleanImpl_StackEntry_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -1647,14 +1647,14 @@ protected:
 
 private:
     unsigned char m_head[0x10];
-    hkcdConvexCellsTree2D* m_pTree;   // +0x10
+    hkcdConvexCellsTree2D* m_regions2d;   // +0x10
 };
 
 // src: PC_PDB_2019 0x141fee770
 void hkcdBspBooleanImpl::mergeInPlace2d(const hkcdPlanarCsgOperand* operandToMergeWith, hkcdPlanarGeometryBooleanUtil::Operation op,
                                        bool collapse)
 {
-    mergeInPlace<hkcdConvexCellsTree2D>(m_pTree, operandToMergeWith, op, collapse);
+    mergeInPlace<hkcdConvexCellsTree2D>(m_regions2d, operandToMergeWith, op, collapse);
 }
 }   // namespace ns_hkcdBspBooleanImpl_mergeInPlace2d
 
@@ -1680,7 +1680,7 @@ public:
 
 private:
     unsigned char unknown_00[8];    // 0x00
-    hkcdConvexCellsTree3D* m_pTree; // 0x08
+    hkcdConvexCellsTree3D* m_regions; // 0x08
 };
 
 // The typed merge, called by its original address.
@@ -1691,7 +1691,7 @@ extern void hkcdBspBooleanImpl_mergeInPlace_hkcdConvexCellsTree3D(hkcdBspBoolean
 void hkcdBspBooleanImpl::mergeInPlace(hkcdPlanarCsgOperand const* operandToMergeWith, Operation op,
                                       bool collapse)
 {
-    hkcdBspBooleanImpl_mergeInPlace_hkcdConvexCellsTree3D(this, m_pTree, operandToMergeWith, op, collapse);
+    hkcdBspBooleanImpl_mergeInPlace_hkcdConvexCellsTree3D(this, m_regions, operandToMergeWith, op, collapse);
 }
 }   // namespace ns_hkcdBspBooleanImpl_mergeInPlace
 
@@ -1781,7 +1781,7 @@ public:
 
 private:
     unsigned char m_pad0[0x18];
-    hkcdPlanarGeometry* m_geometry;          // +0x18
+    hkcdPlanarGeometry* m_cells;          // +0x18
     unsigned char m_pad1[0x08];
     PlaneId m_supportPlaneId;                // +0x28
     unsigned char m_pad2[0x04];
@@ -1790,7 +1790,7 @@ private:
 void hkcdConvexCellsTree2D::splitCell(hkcdPlanarSolid* solid, PolygonId cellId, PlaneId splitPlaneId,
                                       PolygonId& insideCellIdOut, PolygonId& outsideCellIdOut)
 {
-    hkcdPlanarGeometryPredicates::Orientation orientation = m_geometry->classify(cellId, splitPlaneId);
+    hkcdPlanarGeometryPredicates::Orientation orientation = m_cells->classify(cellId, splitPlaneId);
 
     switch (orientation)
     {
@@ -1807,7 +1807,7 @@ void hkcdConvexCellsTree2D::splitCell(hkcdPlanarSolid* solid, PolygonId cellId, 
         outsideCellIdOut.m_value = 0;
         break;
     default:
-        m_geometry->split(cellId, splitPlaneId, insideCellIdOut, outsideCellIdOut);
+        m_cells->split(cellId, splitPlaneId, insideCellIdOut, outsideCellIdOut);
         break;
     }
 }

@@ -42,10 +42,10 @@ public:
     void init(hkpConstraintData* data, bool wantsRuntime);
 
     int m_unk00;
-    int m_unk04;
+    int m_numSolverResults;
     int m_unk08;
     int m_unk0C;
-    int m_unk10;
+    int m_padding;
     int m_unk14;
 };
 

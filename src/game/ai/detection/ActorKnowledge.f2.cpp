@@ -9,12 +9,12 @@ namespace ns_ActorKnowledge_RequestDetectionState {
 // minimum age for this kind (fPriorityThresholds[kind].minAge). A result older than the kind's maximum age is not
 // returned. Real names unknown.
 
-struct Time
+struct AITimeStamp
 {
-    Time() {}
-    Time(float value) : seconds(value) {}
+    AITimeStamp() {}
+    AITimeStamp(float value) : fTimeStamp(value) {}
 
-    float seconds;
+    float fTimeStamp;
 };
 
 struct AgeLimits
@@ -23,47 +23,47 @@ struct AgeLimits
     float maxAge;   // 04
 };
 
-struct Result
+struct DetectionState
 {
     char unk00[0x48];
-    Time time;   // 48
+    AITimeStamp fDetectionRunTimeStamp;   // 48
 };
 
-struct Request;
+struct ActorKnowledge;
 struct Manager
 {
-    void DetectionManager_QueueDetectionRequest(Request* request, Time now);
+    void DetectionManager_QueueDetectionRequest(ActorKnowledge* request, AITimeStamp now);
 };
 
 extern float AITimer_fTimer;                    // current time
 extern AgeLimits fPriorityThresholds[];     // per-kind age limits
 extern Manager* pDetectionManager;
 
-struct Request
+struct ActorKnowledge
 {
-    Result* GetResult(int kind);
+    DetectionState* GetResult(int kind);
 
     char unk00[0x28];
-    Result* result;   // 28
+    DetectionState* spDetectionState;   // 28
     char unk30[0x4c - 0x30];
-    float fixedTime;           // 4c
+    float fDetectionQueuedTimeStamp;           // 4c
 };
 
-Result* Request::GetResult(int aePriority)
+DetectionState* ActorKnowledge::GetResult(int aePriority)
 {
-    Result* pdetectionState = result;
+    DetectionState* pdetectionState = spDetectionState;
     float now = AITimer_fTimer;
     if (pdetectionState) {
-        if (fixedTime != -FLT_MAX)
+        if (fDetectionQueuedTimeStamp != -FLT_MAX)
             return pdetectionState;
-        Time stamp = pdetectionState->time;
-        float age = now - stamp.seconds;
+        AITimeStamp stamp = pdetectionState->fDetectionRunTimeStamp;
+        float age = now - stamp.fTimeStamp;
         if (age > fPriorityThresholds[aePriority].maxAge)
             pdetectionState = 0;
         else if (!(age > fPriorityThresholds[aePriority].minAge))
             return pdetectionState;
     }
-    pDetectionManager->DetectionManager_QueueDetectionRequest(this, Time(now));
+    pDetectionManager->DetectionManager_QueueDetectionRequest(this, AITimeStamp(now));
     return pdetectionState;
 }
 }   // namespace ns_ActorKnowledge_RequestDetectionState

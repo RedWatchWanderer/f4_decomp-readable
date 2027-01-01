@@ -568,7 +568,7 @@ namespace bnet
 	struct ResponseDetail
 	{
 		unsigned __int64 m_length;
-		char m_text[0x200];
+		char m_buffer[0x200];
 	};
 
 	class HttpResponseInfo
@@ -580,7 +580,7 @@ namespace bnet
 			m_message.m_length = 0;
 			m_message.m_text[0] = 0;
 			m_detail.m_length = 0;
-			m_detail.m_text[0] = 0;
+			m_detail.m_buffer[0] = 0;
 		}
 
 		int m_status;
@@ -952,7 +952,7 @@ void AuthenticationFlow::OnGameAccountAuthenticated(unsigned __int64 requestId, 
 		status.m_status = emptyInfo.m_status;
 		status.m_code = emptyInfo.m_code;
 		status.m_message.Assign(emptyInfo.m_message.m_text);
-		status.m_detail.Assign(emptyInfo.m_detail.m_text);
+		status.m_detail.Assign(emptyInfo.m_detail.m_buffer);
 		status.m_state = 1;
 	}
 }
@@ -1131,7 +1131,7 @@ namespace bnet
 	struct ResponseDetail
 	{
 		unsigned __int64 m_length;
-		char m_text[0x200];
+		char m_buffer[0x200];
 	};
 
 	class HttpResponseInfo
@@ -1143,7 +1143,7 @@ namespace bnet
 			m_message.m_length = 0;
 			m_message.m_text[0] = 0;
 			m_detail.m_length = 0;
-			m_detail.m_text[0] = 0;
+			m_detail.m_buffer[0] = 0;
 		}
 
 		int m_status;
@@ -1554,7 +1554,7 @@ void AuthenticationFlow::OnSessionAuthenticated(unsigned __int64 requestId, Sess
 		status.m_status = emptyInfo.m_status;
 		status.m_code = emptyInfo.m_code;
 		status.m_message.Assign(emptyInfo.m_message.m_text);
-		status.m_detail.Assign(emptyInfo.m_detail.m_text);
+		status.m_detail.Assign(emptyInfo.m_detail.m_buffer);
 		status.m_state = 1;
 	}
 }

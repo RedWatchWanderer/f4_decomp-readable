@@ -131,17 +131,17 @@ public:
 
 	void*                  unk00;     // 00
 	void*                  unk08;     // 08
-	void*                  unk10;     // 10
+	void*                  m_kName;     // 10
 	void*                  unk18;     // 18
-	void*                  unk20;     // 20
+	void*                  m_pkTarget;     // 20
 	void*                  unk28;     // 28
-	NiPointer<NiRefObject> m_object;  // 30
+	NiPointer<NiRefObject> m_spColliders;  // 30
 };
 
 void LoadedObject_141c6d270::NiPSysColliderManager_LinkObject(LoadSource* kStream)
 {
 	NiPSysModifier_LinkObject(this, kStream);
-	m_object = NiStream_GetObjectFromLinkID(kStream);
+	m_spColliders = NiStream_GetObjectFromLinkID(kStream);
 }
 
 // @f4 0x141c6d2d0  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:148
@@ -153,7 +153,7 @@ struct InnerObject {
 // The owner: its state up to the pointer to the inner object.  src: reasoned name
 struct OwnerObject {
     unsigned char field00[0x30];  // 0x00
-    InnerObject* inner;           // 0x30
+    InnerObject* m_spColliders;           // 0x30
 };
 
 extern "C" bool NiPSysModifier_RegisterStreamables(OwnerObject* self);
@@ -163,7 +163,7 @@ bool NiPSysColliderManager_RegisterStreamables(OwnerObject* self, void* arg)
 {
     if (!NiPSysModifier_RegisterStreamables(self))
         return false;
-    InnerObject* inner = self->inner;
+    InnerObject* inner = self->m_spColliders;
     if (inner) {
         typedef void (__fastcall* Method)(InnerObject*, void*);
         ((Method)inner->vtbl[0x1d])(inner, arg);
@@ -482,7 +482,7 @@ struct NiPSysColliderManager
 {
 	void** pVtable;
 	char pad08[0x28];
-	volatile unsigned __int64 uiValue;
+	volatile unsigned __int64 m_spColliders;
 };
 extern void* NiPSysColliderManager_vftable[];
 void NiPSysModifier_ctor(NiPSysColliderManager* apThis);
@@ -491,7 +491,7 @@ NiPSysColliderManager* NiPSysColliderManager_ctor(NiPSysColliderManager* apThis)
 {
 	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysColliderManager_vftable;
-	apThis->uiValue = 0;
+	apThis->m_spColliders = 0;
 	return apThis;
 }
 }   // namespace ns_NiPSysColliderManager_ctor
@@ -540,26 +540,26 @@ void NiPSysColliderManager_dtor(NiPSysColliderManager* apThis)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiPSysCollider_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -574,7 +574,7 @@ namespace ns_NiPSysColliderManager_scalar_deleting_dtor {
 struct NiRefObject {
     virtual void Unused00();
     virtual void DeleteThis();
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
 };
 
 // Particle-system collider manager: one reference-counted collider at 0x30.
@@ -585,7 +585,7 @@ struct NiPSysColliderManager {
     uint64_t unk18;
     uint64_t m_pkTarget;
     uint64_t unk28;
-    NiRefObject* collider;
+    NiRefObject* m_spColliders;
 
     NiPSysColliderManager* ScalarDeletingDestructor(unsigned int flags);
 };
@@ -601,9 +601,9 @@ void MemoryManager_Deallocate(void* heap, void* mem, bool aligned);
 // src: RTTI (NiPSysColliderManager) and its vtable slot 0: the flag-and-free shape of the deleting destructor.
 NiPSysColliderManager* NiPSysColliderManager::ScalarDeletingDestructor(unsigned int flags)
 {
-    NiRefObject* heldCollider = collider;
+    NiRefObject* heldCollider = m_spColliders;
     if (heldCollider) {
-        if (_InterlockedDecrement((long*)&heldCollider->refCount) == 0)
+        if (_InterlockedDecrement((long*)&heldCollider->m_uiRefCount) == 0)
             heldCollider->DeleteThis();
     }
     NiPSysModifier_dtor(this);
@@ -642,7 +642,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object_141c6d8b0 {
@@ -653,7 +653,7 @@ struct Object_141c6d8b0 {
 
 void Object_141c6d8b0::NiPointer_NiPSysCollider_Release(Inner_141c6d8b0* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }
@@ -663,15 +663,15 @@ struct C {
     long long unk00;
     long long unk08;
     long long unk10;
-    long long unk18;
+    long long m_pkSpawnModifier;
     long long unk20;
     long long unk28;
-    void* unk30;
+    void* m_pkManager;
 };
 
 void NiPSysCollider_SetManager(C* self, void* pkManager)
 {
-    self->unk30 = pkManager;
+    self->m_pkManager = pkManager;
 }
 
 // @f4 0x141c6d8e0  gamebryo/corelibs/niparticle/NiPSysCollider.inl:67
@@ -680,7 +680,7 @@ struct RefCounted
 {
     virtual void unknown000();
     virtual void DeleteThis();
-    long refCount;
+    long m_uiRefCount;
 };
 
 struct NiPSysCollider
@@ -697,12 +697,12 @@ void NiPSysCollider::SetNext(RefCounted* pkNext)
     {
         if (pkNext != NULL)
         {
-            _InterlockedIncrement(&pkNext->refCount);
+            _InterlockedIncrement(&pkNext->m_uiRefCount);
         }
         m_spNext = pkNext;
         if (previous != NULL)
         {
-            if (_InterlockedDecrement(&previous->refCount) == 0)
+            if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
             {
                 previous->DeleteThis();
             }

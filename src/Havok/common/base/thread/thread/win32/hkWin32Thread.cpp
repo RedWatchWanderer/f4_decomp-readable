@@ -11,13 +11,13 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_thread; // +0x0
 };
 
 
 Object* hkThread_ctor(Object* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_thread = 0;
     return apArg1;
 }
 
@@ -35,27 +35,27 @@ void hkThread_dtor(void)
 // @f4 0x14174e1d0  Havok/common/base/thread/thread/win32/hkWin32Thread.cpp:47
 struct ThreadState
 {
-    void* handle;
-    uint64_t threadId;
+    void* m_thread;
+    uint64_t m_threadId;
 };
 
 struct ThreadStatus
 {
-    int32_t code;
+    int32_t m_enum;
 };
 
 ThreadStatus* hkThread_startThread(ThreadState* state, ThreadStatus* status, LPTHREAD_START_ROUTINE startAddress, void* parameter, uint32_t reserved, int32_t stackSize)
 {
     HANDLE handle = CreateThread(0, (SIZE_T)stackSize, startAddress, parameter, 0, (LPDWORD)&stackSize);
-    state->handle = handle;
+    state->m_thread = handle;
     if (handle == 0)
     {
-        status->code = 1;
+        status->m_enum = 1;
     }
     else
     {
-        status->code = 0;
-        state->threadId = (uint32_t)stackSize;
+        status->m_enum = 0;
+        state->m_threadId = (uint32_t)stackSize;
     }
     return status;
 }

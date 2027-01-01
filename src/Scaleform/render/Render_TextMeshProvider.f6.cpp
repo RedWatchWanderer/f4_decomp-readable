@@ -4005,7 +4005,7 @@ struct TmpTextMeshEntry {
     unsigned EntryIdx;
     unsigned long mColor;
     PrimitiveFill *pFill;
-    struct GlyphTextureEnt { RectF Coords; const TextureGlyph *pGlyph; } PackedData;
+    struct GlyphTextureEnt { RectF Coord; const TextureGlyph *pGlyph; } PackedData;
 };
 struct EntryArray {
     void *pHeap;
@@ -4056,10 +4056,10 @@ void TextMeshProvider::addTextureGlyph(TmpTextStorage &storage, const TextureGly
         PrimitiveFillData fillData(11,tgl->pImage->GetTexture(pCache->GetTextureManager()),Scaleform_Render_ImageGlyphVertex_Format);
         e.pFill = pCache->GetFillManager()->CreateFill(fillData);
     }
-    e.PackedData.Coords.x1 = x1;
-    e.PackedData.Coords.y1 = y1;
-    e.PackedData.Coords.x2 = x2;
-    e.PackedData.Coords.y2 = y2;
+    e.PackedData.Coord.x1 = x1;
+    e.PackedData.Coord.y1 = y1;
+    e.PackedData.Coord.x2 = x2;
+    e.PackedData.Coord.y2 = y2;
     e.PackedData.pGlyph = tgl;
     storage.Entries.PushBack(e);
 }

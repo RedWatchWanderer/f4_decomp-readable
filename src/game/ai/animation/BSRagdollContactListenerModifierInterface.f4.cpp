@@ -122,10 +122,10 @@ namespace
     // src: PC_PDB_2019 (`anonymous namespace'::ContactListenerData, 88 bytes: an object at 0x30, the owner it belongs to at 0x38)
     struct ContactListenerData
     {
-        char cData00[0x30];
-        void* pObject;   // 0x30
-        void* pOwner;    // 0x38
-        char cData40[0x18];
+        char SystemSet[0x30];
+        void* spRagdoll;   // 0x30
+        void* spModifier;    // 0x38
+        char ManifoldProcessedFlagSet[0x18];
     };
 
 }
@@ -155,10 +155,10 @@ class lambda_ef047d217904173c4d6b9bc3181264e2
 public:
     BSContainer::ForEachResult operator()(ContactListenerData& arEntry, bool& rbRemove) const
     {
-        rbRemove = arEntry.pOwner == pOwner;
+        rbRemove = arEntry.spModifier == pOwner;
         if (rbRemove)
         {
-            if (arEntry.pObject)
+            if (arEntry.spRagdoll)
                 RevertRagdollState_ContactListenerData_NiAVObject(arEntry, 0);
             else
                 RevertRagdollState_ContactListenerData_NiAVObject(arEntry, GetTarget(*pContext));
@@ -312,11 +312,11 @@ public:
     void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany);  // RemoveFast (src: PDB 1.10.155)
 };
 
-struct BSTScrapSetNode
+struct BSTBTreePolicy_Node
 {
-    bhkPhysicsSystem* values[6];
-    BSTScrapSetNode* children[7];
-    unsigned int count;
+    bhkPhysicsSystem* Entries[6];
+    BSTBTreePolicy_Node* pNodes[7];
+    unsigned int uiUsedEntries;
     uint32_t unknown06c;
 };
 
@@ -325,27 +325,27 @@ struct BSTScrapSetNode
 struct ScrapSetWalkFunctor
 {
     bool& releasedRagdoll;
-    bool& bshouldDelete;
-    ContactListenerData& data;
+    bool& arbRemove;
+    ContactListenerData& arContactListenerData;
     NiAVObject* ap3d;
 
     int BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(bhkPhysicsSystem* apPhysicsSystem);  // its call operator (src: PDB 1.10.155)
 };
 
-int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(BSTScrapSetNode* apNode, ScrapSetWalkFunctor*& aFunctor);  // IterateNode (src: PDB 1.10.155)
+int BSTBTreePolicy_IterateNode_bhkPhysicsSystem(BSTBTreePolicy_Node* apNode, ScrapSetWalkFunctor*& aFunctor);  // IterateNode (src: PDB 1.10.155)
 
 struct BSTScrapSet
 {
     void ForEach(ScrapSetWalkFunctor& aFunctor) const
     {
         ScrapSetWalkFunctor* pFunctor = &aFunctor;
-        BSTScrapSetNode* node = pRootNode;
-        if (node == 0 || node->count == 0)
+        BSTBTreePolicy_Node* node = pRootNode;
+        if (node == 0 || node->uiUsedEntries == 0)
             return;
 
-        unsigned int count = node->count;
-        BSTScrapSetNode** entry = node->children;
-        bhkPhysicsSystem** value = node->values;
+        unsigned int count = node->uiUsedEntries;
+        BSTBTreePolicy_Node** entry = node->pNodes;
+        bhkPhysicsSystem** value = node->Entries;
         do
         {
             if (*entry != 0 && BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*entry, pFunctor) != BSContainer::Continue)
@@ -362,7 +362,7 @@ struct BSTScrapSet
     }
 
     uint8_t unknown000[0x10];
-    BSTScrapSetNode* pRootNode;
+    BSTBTreePolicy_Node* pRootNode;
 };
 
 // src: PDB 1.10.155 (the captures, in offset order)

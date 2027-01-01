@@ -56,13 +56,13 @@ struct ConnectionState {
   WireSet &disconnected;
 };
 struct PowerNode {
-  unsigned formID;
+  unsigned uiFormID;
 };
 struct CollectPowerNode {
-  ConnectionState &state;
-  void *generators;
-  void *interrupted;
-  NetworkInputs &network;
+  ConnectionState &interruptsPowerFn;
+  void *nodeQueue;
+  void *processedNodeSet;
+  NetworkInputs &logicGatesA;
   unsigned operator()(const PowerNode &arNode) const;
 };
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
@@ -94,11 +94,11 @@ inline float RequiredInputs(TESObjectREFR &ref) {
 // src: PC_PDB_2019 0x140202550
 unsigned CollectPowerNode::operator()(const PowerNode &arNode) const {
   TESObjectREFR *prefr =
-      static_cast<TESObjectREFR *>(TESForm_GetFormByNumericID(arNode.formID));
+      static_cast<TESObjectREFR *>(TESForm_GetFormByNumericID(arNode.uiFormID));
   TESObjectREFR *found = prefr;
   if (found) {
     if (GeneratedPower(*found) > 0) {
-      ConnectionState &changes = state;
+      ConnectionState &changes = interruptsPowerFn;
       TESObjectREFR *source = prefr;
       bool interrupts =
           changes.changedReference &&
@@ -106,9 +106,9 @@ unsigned CollectPowerNode::operator()(const PowerNode &arNode) const {
               ? changes.interrupts
               : PowerUtils_ItemInterruptsPower(*source);
       if (!interrupts && !Workshop_lambda_58352a7c_operator_call(&changes.disconnected, source))
-        AddUnique_TESObjectREFR_BSScrapArrayAllocator(generators, prefr);
+        AddUnique_TESObjectREFR_BSScrapArrayAllocator(nodeQueue, prefr);
       else
-        BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(interrupted, prefr, prefr);
+        BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(processedNodeSet, prefr, prefr);
     }
     TESObjectREFR *nodeRef = prefr;
     if (nodeRef && static_cast<int>(RequiredInputs(*nodeRef))) {
@@ -117,7 +117,7 @@ unsigned CollectPowerNode::operator()(const PowerNode &arNode) const {
         ExtraDataList *extra = prefr->spExtraList.pPtr;
         ExtraDataList_ForEachPowerLink_lambda_8ba356db(extra, VisitPowerInputs(prefr, pinputsA));
         if (pinputsA->size) {
-          InputMap &map = network.inputs;
+          InputMap &map = logicGatesA.inputs;
           unsigned hash = HashReference(prefr);
           IgnoreOldInputs handler;
           while (

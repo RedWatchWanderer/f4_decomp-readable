@@ -111,13 +111,13 @@ public:
     BGSObjectInstance(TESForm* base, TBO_InstanceData* data);
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* data = instanceData;
+        TBO_InstanceData* data = spInstanceData;
         if (data && !data->DecRef())
             delete data;
     }
 
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 class TESObjectWEAP : public TESBoundObject {
@@ -137,10 +137,10 @@ public:
 template<class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 public:
-    T* GetObject() const { return static_cast<T*>(object); }
+    T* GetObject() const { return static_cast<T*>(pObject); }
     const typename T::InstanceData* GetInstanceData() const
     {
-        return static_cast<const typename T::InstanceData*>(instanceData);
+        return static_cast<const typename T::InstanceData*>(spInstanceData);
     }
 
     TESAmmo* GetAmmo() const
@@ -353,7 +353,7 @@ class BGSProjectile;
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  volatile long refCount;
+  volatile long uiRefCount;
 };
 
 class BGSObjectInstance {
@@ -361,7 +361,7 @@ public:
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData);
   ~BGSObjectInstance() {
     TBO_InstanceData *p = spInstanceData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
   TESForm *pObject;
@@ -373,10 +373,10 @@ public:
 };
 
 struct AMMO_DATA {
-  BGSProjectile *projectile;
-  unsigned int health;
-  char flags;
-  float damage;
+  BGSProjectile *pProjectile;
+  unsigned int uiHealth;
+  char cFlags;
+  float fDamage;
 };
 class TESAmmo {
 public:
@@ -440,7 +440,7 @@ bool Actor::EquipAmmo(BGSEquipIndex aEquipIndex) {
                            : weapon.GetObject()->weaponData.pAmmo;
       if (pAmmo) {
         unsigned int uiequipStackID = 0;
-        if (pAmmo->data.health > 0) {
+        if (pAmmo->data.uiHealth > 0) {
           const BGSInventoryItem *pinvItem = GetInventoryItem(reinterpret_cast<TESBoundObject *>(pAmmo));
           if (pinvItem) {
             unsigned int uiiterStackID = 0;
@@ -507,7 +507,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -520,7 +520,7 @@ public:
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 30-byte block: a 16-byte rotation, a 16-byte position
     // and the base object)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     NiPoint3 angle;                         // c0
     float unkcc;                            // cc
     NiPoint3 location;                      // d0
@@ -951,10 +951,10 @@ class Actor : public TESObjectREFR {
 public:
     ActorValueOwner avOwner;
     char pad60[0x320];
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> combatTargetHandle;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hCurrentCombatTarget;
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> GetCombatTargetHandle() const {
-        return combatTargetHandle;
+        return hCurrentCombatTarget;
     }
 
     void NotifyCombatStateChanged(ACTOR_COMBAT_STATE aeState);
@@ -1008,9 +1008,9 @@ public:
     void UpdateLow();
 
     char beforeTargetHandle[0x6c];
-    uint32_t targetHandle;
+    uint32_t hTarget;
     char beforePaused[0x18b - 0x70];
-    bool paused;
+    bool bPaused;
 };
 
 
@@ -1043,16 +1043,16 @@ private:
     };
 
     const Dispatch& GetDispatch() const { return **reinterpret_cast<const Dispatch* const*>(this); }
-    bool SkipsCombatUpdate() const { return (formFlags >> 21) & 1; }
+    bool SkipsCombatUpdate() const { return (iFormFlags >> 21) & 1; }
 
-    char beforeFormFlags[0x10 - sizeof(void*)];
-    uint32_t formFlags;
+    char SourceFiles[0x10 - sizeof(void*)];
+    uint32_t iFormFlags;
     char beforeLifeState[0x130 - 0x14];
     uint32_t lifeState;
     char beforeProcess[0x300 - 0x134];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
     char beforeController[0x328 - 0x308];
-    CombatController* combatController;
+    CombatController* pCombatController;
 };
 
 class PlayerCharacter : public Actor {};
@@ -1063,18 +1063,18 @@ void Actor::UpdateCombat()
     if (SkipsCombatUpdate())
         return;
 
-    CombatController* controller = combatController;
+    CombatController* controller = pCombatController;
     bool bstopCombat = true;
-    if (!GetDispatch().isDead(this, true) && currentProcess && (!IsBeingRidden() || QMountCanEnterCombat())) {
+    if (!GetDispatch().isDead(this, true) && pCurrentProcess && (!IsBeingRidden() || QMountCanEnterCombat())) {
         if (controller) {
             AutoMemContext context(kCombatUpdateContext);
             controller->CacheActorHandles();
             controller->UpdateTarget();
             bstopCombat = controller->ShouldStopCombat();
             if (!bstopCombat && (lifeState & kLifeStateMask) != kRestrained &&
-                (controller->targetHandle != hPlayer_2 || !pPlayer_2->IsIgnoringCombat())) {
-                if (IsInSittingSleepingState(true) && GetDispatch().isInCombat(this) && !controller->paused &&
-                    !currentProcess->IsInCombatFurniture()) {
+                (controller->hTarget != hPlayer_2 || !pPlayer_2->IsIgnoringCombat())) {
+                if (IsInSittingSleepingState(true) && GetDispatch().isInCombat(this) && !controller->bPaused &&
+                    !pCurrentProcess->IsInCombatFurniture()) {
                     GetDispatch().initiateGetUpPackage(this);
                 }
                 if (Actor_GetProcessLevel(this) == kHighProcess)
@@ -1496,9 +1496,9 @@ class bhkCharacterController
 {
 public:
     char pad000[0x300];
-    uint32_t uiFlags;
-    bool GetFlag28() const { return (uiFlags >> 28) & 1; }
-    void ClearFlag14() { uiFlags &= ~0x4000; }
+    uint32_t iFlags;
+    bool GetFlag28() const { return (iFlags >> 28) & 1; }
+    void ClearFlag14() { iFlags &= ~0x4000; }
 
 };
 
@@ -1529,14 +1529,14 @@ public:
 
     bool GetIgnoreEssential() const { return (uiFlags >> 5) & 1; }
 
-    bool GetArrestFlag() const { return (uiActorFlags2d0 >> 30) & 1; }
+    bool GetArrestFlag() const { return (m_uFlags >> 30) & 1; }
     ACTOR_LIFE_STATE GetLifeState() const { return (ACTOR_LIFE_STATE)((uiStateFlags >> 17) & 0xf); }
     bool IsBleedingOut() const { return GetLifeState() == ACTOR_LIFE_STATE_ESSENTIAL_DOWN || GetLifeState() == ACTOR_LIFE_STATE_BLEEDOUT; }
 
     char pad110[0x130 - 0x110];
     uint32_t uiStateFlags;
     char pad134[0x2d0 - 0x134];
-    uint32_t uiActorFlags2d0;
+    uint32_t m_uFlags;
     char pad2d4[0x300 - 0x2d4];
     AIProcess* pCurrentProcess;
     char pad308[0x328 - 0x308];
@@ -1616,14 +1616,14 @@ public:
     BGSObjectInstance(TESForm* object = nullptr, TBO_InstanceData* data = nullptr);
     BGSObjectInstance(const BGSObjectInstance& other);
     ~BGSObjectInstance() {
-        TBO_InstanceData* data = instanceData;
+        TBO_InstanceData* data = spInstanceData;
         if (data && data->DecRef() == 0)
             delete data;
     }
 
 private:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 
@@ -1631,22 +1631,22 @@ private:
 
 class BGSEquipIndex {
 public:
-    BGSEquipIndex() : index(uint32_t(-1)) {}
+    BGSEquipIndex() : uiIndex(uint32_t(-1)) {}
 
 private:
-    uint32_t index;
+    uint32_t uiIndex;
 };
 
 class EquippedItem {
 public:
-    EquippedItem() : item(), equipSlot(nullptr), equipIndex(), equippedData() {}
+    EquippedItem() : Item(), pEquipSlot(nullptr), EquipIndex(), spData() {}
 
-    BGSObjectInstance item;
+    BGSObjectInstance Item;
 
 private:
-    BGSEquipSlot* equipSlot;
-    BGSEquipIndex equipIndex;
-    NiPointer<EquippedItemData> equippedData;
+    BGSEquipSlot* pEquipSlot;
+    BGSEquipIndex EquipIndex;
+    NiPointer<EquippedItemData> spData;
 };
 
 class AIProcess {
@@ -1666,7 +1666,7 @@ private:
 // src: PC_PDB_2019 0x140dff9a0
 BGSObjectInstance Actor::GetEquippedItem(BGSEquipIndex aEquipIndex) const {
     EquippedItem item;
-    return pCurrentProcess && pCurrentProcess->GetEquippedItem(aEquipIndex, item) ? item.item : BGSObjectInstance();
+    return pCurrentProcess && pCurrentProcess->GetEquippedItem(aEquipIndex, item) ? item.Item : BGSObjectInstance();
 }
 }   // namespace ns_Actor_GetEquippedItem
 
@@ -1700,9 +1700,9 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    ~BSTSmartPointer() { RefManager::Release(pObject); }
+    ~BSTSmartPointer() { RefManager::Release(pPtr); }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // An object form and its instance data.
@@ -1934,10 +1934,10 @@ BGSEquipIndex Actor::GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP>
     {
         BGSObjectInstanceT<TESObjectWEAP> kUnarmed(Actor_GetVisualsRace()->QUnarmedWeapon(), 0);
         bool bUnarmed = kUnarmed.pObject &&
-                        (!arWeapon.pObject || (kUnarmed.pObject == arWeapon.pObject && kUnarmed.spInstanceData.pObject == arWeapon.spInstanceData.pObject)) &&
-                        QCurrentProcess()->GetEquippedItem(static_cast<TESObjectWEAP*>(kUnarmed.pObject)->QEquipType()->GetEquipSlot(kUnarmed.spInstanceData.pObject)).pObject == 0;
+                        (!arWeapon.pObject || (kUnarmed.pObject == arWeapon.pObject && kUnarmed.spInstanceData.pPtr == arWeapon.spInstanceData.pPtr)) &&
+                        QCurrentProcess()->GetEquippedItem(static_cast<TESObjectWEAP*>(kUnarmed.pObject)->QEquipType()->GetEquipSlot(kUnarmed.spInstanceData.pPtr)).pObject == 0;
         if (bUnarmed)
-            kIndex = GetEquipIndex(static_cast<TESObjectWEAP*>(kUnarmed.pObject)->QEquipType()->GetEquipSlot(kUnarmed.spInstanceData.pObject));
+            kIndex = GetEquipIndex(static_cast<TESObjectWEAP*>(kUnarmed.pObject)->QEquipType()->GetEquipSlot(kUnarmed.spInstanceData.pPtr));
         else
             QCurrentProcess()->AIProcess_ForEachEquippedWeapon_lambda_442f7f95(WeaponEquipIndexLambda(kIndex, arWeapon));
     }
@@ -1966,8 +1966,8 @@ struct LockGuard_140dfff60 {
 };
 
 struct Pair_140dfff60 {
-    uint8_t* m_tag;
-    uint32_t*** m_ptr;
+    uint8_t* aeFormType;
+    uint32_t*** arFunctor;
 };
 
 class Sub_140dfff60 {
@@ -1981,17 +1981,17 @@ public:
     Sub_140dfff60* AIProcess_GetEquippedItemArray();
 };
 
-class Host_140dfff60 {
+class Actor {
 public:
     uint32_t* Get_140dfff60(uint32_t* a_out);
 
     uint8_t m_unk00[0x300];
-    Inner_140dfff60* m_inner;
+    Inner_140dfff60* pCurrentProcess;
 };
 
-uint32_t* Host_140dfff60::Get_140dfff60(uint32_t* a_out) {
+uint32_t* Actor::Get_140dfff60(uint32_t* a_out) {
     *a_out = BGSEquipIndex_INVALID;
-    Inner_140dfff60* inner = m_inner;
+    Inner_140dfff60* inner = pCurrentProcess;
     if (inner) {
         uint32_t* val = a_out;
         uint32_t** localPtr = &val;
@@ -2000,8 +2000,8 @@ uint32_t* Host_140dfff60::Get_140dfff60(uint32_t* a_out) {
         Sub_140dfff60* sub = inner->AIProcess_GetEquippedItemArray();
         if (sub) {
             Pair_140dfff60 p;
-            p.m_tag = &tag;
-            p.m_ptr = &localPtr;
+            p.aeFormType = &tag;
+            p.arFunctor = &localPtr;
             sub->BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6d3f1e98(p);
         }
     }
@@ -2259,13 +2259,13 @@ public:
     CombatController* pCombatController;     // +328
     TESFaction* pVendorFaction;              // +330
     // +338 AVStorage (56 bytes, ActorValueStorage)
-    uint64_t uiUnknown338;  // meaning unknown
+    uint64_t AVStorage_BaseValuesA_pBuffer;  // meaning unknown
     uint64_t uiUnknown340;  // meaning unknown
     uint64_t uiUnknown348;  // meaning unknown
-    uint64_t uiUnknown350;  // meaning unknown
+    uint64_t AVStorage_ModifiersA_pBuffer;  // meaning unknown
     uint64_t uiUnknown358;  // meaning unknown
     uint64_t uiUnknown360;  // meaning unknown
-    uint64_t uiUnknown368;  // meaning unknown
+    uint64_t AVStorage_AVLock;  // meaning unknown
     BGSDialogueBranch* pExclusiveBranch;     // +370
     uint32_t eCriticalStage;                 // +378 ACTOR_CRITICAL_STAGE, simplified to its 4 bytes
     BSPointerHandle<TESObjectREFR> hDialogueItemTarget;  // +37C
@@ -2610,7 +2610,7 @@ private:
     bool IsInCombat() const { return GetVTable().isInCombat(this); }
 
     uint8_t precedingCurrentProcess[0x300 - sizeof(TESObjectREFR)];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 namespace ActorUtils {
@@ -2631,7 +2631,7 @@ Actor* Actor::FindMeleeTarget(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon)
                         ? (forcedTarget->IsActorReference() ? static_cast<Actor*>(forcedTarget.get()) : nullptr)
                         : ActorUtils::GetSynchronizedAnimationPartner(*this);
     if (!target) {
-        BGSAttackData* attackData = (currentProcess ? currentProcess->GetAttackData() : BGSAttackData_spNull).get();
+        BGSAttackData* attackData = (pCurrentProcess ? pCurrentProcess->GetAttackData() : BGSAttackData_spNull).get();
         target = CombatUtilities::GetFacingTarget(this, GetAttackReach(arWeapon), attackData);
     }
     return target;
@@ -2705,7 +2705,7 @@ public:
     BSPointerHandle<Actor> GetMyKiller() const { return hMyKiller; }
 
     void* pUnknown110;
-    void* pUnknown118;
+    void* pPostUpdateDispelList;
     void* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
@@ -2764,23 +2764,23 @@ public:
     void* pUnknown2D8;
     void* pUnknown2E0;
     void* pUnknown2E8;
-    TESForm* pUnknown2F0;
-    BGSLocation* pUnknown2F8;
+    TESForm* pEditorLocForm;
+    BGSLocation* pEditorLocation;
     AIProcess* pCurrentProcess;
-    ActorMover* pUnknown308;
-    BGSKeyword* pUnknown310;
-    MovementControllerNPC* pUnknown318;
-    TESPackage* pUnknown320;
-    CombatController* pUnknown328;
-    TESFaction* pUnknown330;
-    void* pUnknown338;
+    ActorMover* pActorMover;
+    BGSKeyword* pSpeakingAnimArchType;
+    MovementControllerNPC* spMovementController;
+    TESPackage* pInitialPackage;
+    CombatController* pCombatController;
+    TESFaction* pVendorFaction;
+    void* AVStorage_BaseValuesA_pBuffer;
     void* pUnknown340;
     void* pUnknown348;
-    void* pUnknown350;
+    void* AVStorage_ModifiersA_pBuffer;
     void* pUnknown358;
     void* pUnknown360;
     void* pUnknown368;
-    BGSDialogueBranch* pUnknown370;
+    BGSDialogueBranch* pExclusiveBranch;
     uint32_t eCriticalStage;
     BSPointerHandle<TESObjectREFR> hDialogueItemTarget;
     BSPointerHandle<Actor> hCurrentCombatTarget;
@@ -2802,13 +2802,13 @@ public:
     void* pUnknown3F0;
     void* pUnknown3F8;
     void* pUnknown400;
-    CastPowerItem* pUnknown408;
-    TESForm* pUnknown410;
-    TESRace* pUnknown418;
-    Perks* pUnknown420;
-    BipedAnim* pUnknown428;
+    CastPowerItem* pCastPowerItems;
+    TESForm* pSelectedPower;
+    TESRace* pRace;
+    Perks* pPerks;
+    BipedAnim* spBiped;
     void* pUnknown430;
-    uint32_t uiUnknown438;
+    uint32_t PerkArrayLock_uiLock;
     uint32_t uiFlags;
 };
 
@@ -3308,10 +3308,10 @@ public:
   virtual void Form255(); virtual void Form256(); virtual void Form257(); virtual void Form258();
   virtual void Form259(); virtual void Form260(); virtual void Form261(); virtual void Form262();
   virtual void SetBeenAttacked(bool abFlag);
-  char formData8[8];
+  char SourceFiles[8];
   unsigned iFormFlags;
   unsigned iFormID;
-  char formData18[2];
+  char sInGameFormFlags[2];
   unsigned char cFormType;
 };
 class TESObjectREFR : public TESForm {
@@ -3347,8 +3347,8 @@ public:
 class TESRace {
 public:
   char raceData[0x1d8];
-  unsigned flags;
-  bool GetFlag(unsigned auiBit) const { return (flags >> auiBit) & 1; }
+  unsigned Data_uiFlags2;
+  bool GetFlag(unsigned auiBit) const { return (Data_uiFlags2 >> auiBit) & 1; }
 };
 class TESActorBase {
 public:
@@ -3375,7 +3375,7 @@ public:
   bool GetFormFlag(unsigned auiBit) const { return (iFormFlags >> auiBit) & 1; }
   ActorHandle GetCommandingActor() const;
   void AttackedBy(Actor *apAttacker,
-                  const struct BGSObjectInstanceWEAP &arWeapon,
+                  const struct BGSObjectInstanceT_TESObjectWEAP &arWeapon,
                   EffectItem *apEffectItem);
 };
 template <class T> class NiPointer {
@@ -3451,7 +3451,7 @@ struct TESObjectWEAP {
   char formData[0x198];
   WeaponInstanceData weaponData;
 };
-struct BGSObjectInstanceWEAP {
+struct BGSObjectInstanceT_TESObjectWEAP {
   TESObjectWEAP *pObject;
   WeaponInstanceData *spInstanceData;
   bool GetFlag(unsigned auiBit) const {
@@ -3474,7 +3474,7 @@ extern int iFriendHitCombatAllowed_uValue_str;
 extern int iAllyHitNonCombatAllowed_uValue_str;
 extern int iAllyHitCombatAllowed_uValue_str;
 // src: PC_PDB_2019 0x140e05300
-void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
+void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceT_TESObjectWEAP &arWeapon,
                        EffectItem *apEffectItem) {
   bool bAlarmSent = false;
   if (IsDead(true) || Actor_GetGhost(this))
@@ -3965,8 +3965,8 @@ class ExtraDataList
 {
 public:
     virtual ~ExtraDataList();
-    BaseExtraList kExtraData; // +0x08
-    BSReadWriteLock kLock;    // +0x20
+    BaseExtraList ExtraData; // +0x08
+    BSReadWriteLock ExtraRWLock;    // +0x20
 };
 
 class BGSInventoryItem
@@ -3977,7 +3977,7 @@ public:
     public:
         virtual ~Stack();
         char pad08[0x10];
-        ExtraDataList* pExtra; // +0x18
+        ExtraDataList* spExtra; // +0x18
         unsigned int uiCount;  // +0x20
         unsigned short usFlags; // +0x24
     };
@@ -3985,30 +3985,30 @@ public:
 
 struct Lambda
 {
-    float* pfBestHealth;
-    unsigned int* puiBestIndex;
-    unsigned int* puiIndex;
-    unsigned int* puiEquippedIndex;
+    float* fmaxAmmoHealth;
+    unsigned int* uimaxHealthStackID;
+    unsigned int* uicurrentStackID;
+    unsigned int* uiequippedStackID;
     BSContainer::ForEachResult operator()(BGSInventoryItem::Stack* apStack) const;
 };
 
 BSContainer::ForEachResult Lambda::operator()(BGSInventoryItem::Stack* apStack) const
 {
-    ExtraDataList* pExtra = apStack->pExtra;
+    ExtraDataList* pExtra = apStack->spExtra;
     BSExtraData* pHealth;
     {
-        BSAutoReadLock lock(&pExtra->kLock);
-        pHealth = pExtra->kExtraData.GetExtraData(0x25);
+        BSAutoReadLock lock(&pExtra->ExtraRWLock);
+        pHealth = pExtra->ExtraData.GetExtraData(0x25);
     }
     float fstackHealth = pHealth ? pHealth->fValue : 1.0f;
-    if (fstackHealth > *pfBestHealth)
+    if (fstackHealth > *fmaxAmmoHealth)
     {
-        *pfBestHealth = fstackHealth;
-        *puiBestIndex = *puiIndex;
+        *fmaxAmmoHealth = fstackHealth;
+        *uimaxHealthStackID = *uicurrentStackID;
     }
     if (apStack->usFlags & 7)
-        *puiEquippedIndex = *puiIndex;
-    ++*puiIndex;
+        *uiequippedStackID = *uicurrentStackID;
+    ++*uicurrentStackID;
     return BSContainer::kContinue;
 }
 }   // namespace ns_Actor_Combat_lambda_1460b8cc_operator_call
@@ -4019,11 +4019,11 @@ namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
-struct TBO_InstanceData { virtual ~TBO_InstanceData(); mutable long lRefCount; };
+struct TBO_InstanceData { virtual ~TBO_InstanceData(); mutable long uiRefCount; };
 struct BGSObjectInstance {
     ~BGSObjectInstance() {
         TBO_InstanceData* pData = spInstanceData;
-        if (pData && _InterlockedDecrement(&pData->lRefCount) == 0) delete pData;
+        if (pData && _InterlockedDecrement(&pData->uiRefCount) == 0) delete pData;
     }
     TESForm* pObject;
     TBO_InstanceData* spInstanceData;
@@ -4033,7 +4033,7 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* apProcess);
 EquippedItemArray* AIProcess_GetEquippedItemArray(const AIProcess* apProcess);
 struct AttackStateFunctor { char kPad[1]; };
 struct AttackStateCheck { bool* pFoundMeleeAttackState; const AttackStateFunctor* pFunctor; };
-struct EquippedItemVisitor { char* pAttackState; AttackStateCheck** ppCheck; };
+struct EquippedItemVisitor { char* aeFormType; AttackStateCheck** arFunctor; };
 struct Actor {
     char kPad0[0x130];
     unsigned int uiActorStateFlags;
@@ -4104,8 +4104,8 @@ struct EntryFilter {
 };
 
 struct EntryVisitor {
-    uint8_t* kind;
-    EntryFilter** filter;
+    uint8_t* aeFormType;
+    EntryFilter** arFunctor;
 };
 
 struct EntryList;
@@ -4327,7 +4327,7 @@ struct EquippedItem
     TESForm* pObject;
     TBO_InstanceData* spInstanceData;
     const BGSEquipSlot* pEquipSlot;
-    BGSEquipIndex kEquipIndex;
+    BGSEquipIndex EquipIndex;
     EquippedItemData* spData;
 };
 
@@ -4356,7 +4356,7 @@ public:
     {
         const FindEquipIndexCaptures& rCapture = rCaptures;
         if (arItem.spData->uiValue >= 1 && arItem.spData->uiValue <= 6)
-            rCapture.rEquipIndex = arItem.kEquipIndex;
+            rCapture.rEquipIndex = arItem.EquipIndex;
         return rCapture.rEquipIndex == BGSEquipIndex_INVALID ? BSContainer::Continue : BSContainer::Stop;
     }
 
@@ -4465,9 +4465,9 @@ uint32_t AIProcess_ForEachEquippedItem_lambda_5eaa2077(Owner* owner, Visitor& ar
 
 // @f4 0x140e0ba90  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_be16747a {
-struct Flagged {
+struct TESForm {
     uint8_t unk00[0x1a];
-    uint8_t kind;              // +0x1a
+    uint8_t cFormType;              // +0x1a
 };
 
 struct Target {
@@ -4475,10 +4475,10 @@ struct Target {
     uint32_t state;            // +0x38
 };
 
-struct Entry {
-    Flagged* owner;  // +0x00
+struct EquippedItem {
+    TESForm* Item_pObject;  // +0x00
     uint8_t unk08[0x18];
-    Target* target;  // +0x20
+    Target* spData;  // +0x20
 };
 
 template <class T>
@@ -4497,37 +4497,37 @@ public:
     T* ptr;
 };
 
-struct EntryArray {
-    Iter<Entry> begin()
+struct BSTArray_EquippedItem {
+    Iter<EquippedItem> begin()
     {
-        Entry* first = 0;
-        if (size) {
-            first = data;
+        EquippedItem* first = 0;
+        if (iSize) {
+            first = pBuffer;
         }
-        return Iter<Entry>(first);
+        return Iter<EquippedItem>(first);
     }
-    Iter<Entry> end()
+    Iter<EquippedItem> end()
     {
-        Entry* last;
-        if (!size) {
+        EquippedItem* last;
+        if (!iSize) {
             last = 0;
         } else {
-            last = data + size;
+            last = pBuffer + iSize;
         }
-        return Iter<Entry>(last);
+        return Iter<EquippedItem>(last);
     }
 
-    Entry* data;
-    uint32_t capacity;
+    EquippedItem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;             // +0x10
+    uint32_t iSize;             // +0x10
 };
 
 struct Functor {
-    uint32_t operator()(Entry& a_entry) const
+    uint32_t operator()(EquippedItem& a_entry) const
     {
         bool*& found = *flag;
-        const uint32_t state = a_entry.target->state;
+        const uint32_t state = a_entry.spData->state;
         *found = *found || (state - 1 <= 5);
         return state == 0;
     }
@@ -4537,7 +4537,7 @@ struct Functor {
 class AIProcess {
 public:
     BSSpinLock* AIProcess_GetEquippedItemArrayLock();
-    EntryArray* AIProcess_GetEquippedItemArray();
+    BSTArray_EquippedItem* AIProcess_GetEquippedItemArray();
     uint32_t ForEachEquippedItem(uint8_t a_kind, const Functor& a_functor);
 };
 
@@ -4547,11 +4547,11 @@ public:
 uint32_t AIProcess::ForEachEquippedItem(uint8_t aeFormType, const Functor& arFunctor)
 {
     BSAutoLock<BSSpinLock> guard(AIProcess_GetEquippedItemArrayLock());
-    EntryArray* entries = AIProcess_GetEquippedItemArray();
+    BSTArray_EquippedItem* entries = AIProcess_GetEquippedItemArray();
     uint32_t result = 1;
     if (entries) {
-        for (Entry& entry : *entries) {
-            if (entry.owner->kind == aeFormType && arFunctor(entry) != 1) {
+        for (EquippedItem& entry : *entries) {
+            if (entry.Item_pObject->cFormType == aeFormType && arFunctor(entry) != 1) {
                 result = 0;
                 break;
             }
@@ -4742,15 +4742,15 @@ public:
     {
         const ExtraHealth* pHealth;
         {
-            UnkAutoReadLock kLock(const_cast<BSReadWriteLock&>(kExtraRWLock));
-            pHealth = reinterpret_cast<const ExtraHealth*>(kExtraData.GetExtraData(EXTRA_HEALTH));
+            UnkAutoReadLock kLock(const_cast<BSReadWriteLock&>(ExtraRWLock));
+            pHealth = reinterpret_cast<const ExtraHealth*>(ExtraData.GetExtraData(EXTRA_HEALTH));
         }
         return pHealth ? pHealth->fHealth : 1.0f;
     }
 
     void* pVtable;                 // 0x00
-    BaseExtraList kExtraData;      // 0x08
-    BSReadWriteLock kExtraRWLock;  // 0x20
+    BaseExtraList ExtraData;      // 0x08
+    BSReadWriteLock ExtraRWLock;  // 0x20
 };
 
 // One item in an inventory: the base object and its chain of stacks.
@@ -4764,9 +4764,9 @@ public:
 
         void* pVtable;             // 0x00
         unsigned int uiRefCount;   // 0x08
-        Stack* pNextStack;         // 0x10
-        ExtraDataList* pExtra;     // 0x18
-        int iCount;                // 0x20
+        Stack* spNextStack;         // 0x10
+        ExtraDataList* spExtra;     // 0x18
+        int uiCount;                // 0x20
         unsigned short usFlags;    // 0x24
     };
 
@@ -4774,7 +4774,7 @@ public:
     BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_1460b8cc(const F& arFunctor) const;
 
     TESBoundObject* pObject;  // 0x00
-    Stack* pStackData;        // 0x08
+    Stack* spStackData;        // 0x08
 };
 
 // Finds the healthiest stack and the equipped stack of an item, counting stacks as it goes.
@@ -4787,7 +4787,7 @@ struct FindBestStack
 
     bool operator()(const BGSInventoryItem::Stack* apStack) const
     {
-        const float fHealth = apStack->pExtra->GetHealthPercent();
+        const float fHealth = apStack->spExtra->GetHealthPercent();
         if (fHealth > rfBestHealth)
         {
             rfBestHealth = fHealth;
@@ -4805,7 +4805,7 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_1460b8cc<FindBestStack>(const FindBestStack& arFunctor) const
 {
     BSContainer::ForEachResult eResult = BSContainer::FER_CONTINUE;
-    for (const Stack* pStack = pStackData; eResult == BSContainer::FER_CONTINUE && pStack; pStack = pStack->pNextStack)
+    for (const Stack* pStack = spStackData; eResult == BSContainer::FER_CONTINUE && pStack; pStack = pStack->spNextStack)
         eResult = arFunctor(pStack) ? BSContainer::FER_CONTINUE : BSContainer::FER_STOP;
     return eResult;
 }
@@ -4908,14 +4908,14 @@ public:
     BGSObjectInstance(TESForm* form, TBO_InstanceData* data);
     ~BGSObjectInstance()
     {
-        TBO_InstanceData* data = instanceData;
+        TBO_InstanceData* data = spInstanceData;
         if (data && data->DecRef() == 0)
             delete data;
     }
 
 private:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 class BGSEquipType {
@@ -4930,39 +4930,39 @@ public:
     float GetHealthPerc() const;
     bool HasExtra(unsigned char type) const
     {
-        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(extraDataLock);
-        return extraData.HasExtra(type);
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(ExtraRWLock);
+        return ExtraData.HasExtra(type);
     }
 
 private:
     char precedingExtraData[8];
-    BaseExtraList extraData;
-    mutable BSReadWriteLock extraDataLock;
+    BaseExtraList ExtraData;
+    mutable BSReadWriteLock ExtraRWLock;
 };
 
 class BGSInventoryItem {
 public:
     class Stack {
     public:
-        const Stack* GetNext() const { return next; }
-        const ExtraDataList* GetExtraData() const { return extraData; }
-        bool IsEquipped() const { return (flags & kEquipMask) != 0; }
-        bool IsEquippedInSlot(unsigned int slot) const { return (flags & (1u << slot)) != 0; }
+        const Stack* GetNext() const { return spNextStack; }
+        const ExtraDataList* GetExtraData() const { return spExtra; }
+        bool IsEquipped() const { return (usFlags & kEquipMask) != 0; }
+        bool IsEquippedInSlot(unsigned int slot) const { return (usFlags & (1u << slot)) != 0; }
 
     private:
         enum { kEquipMask = 7 };
         char precedingNext[0x10];
-        Stack* next;
-        ExtraDataList* extraData;
-        unsigned int count;
-        uint16_t flags;
+        Stack* spNextStack;
+        ExtraDataList* spExtra;
+        unsigned int uiCount;
+        uint16_t usFlags;
     };
 
     template <class Visitor> BSContainer::ForEachResult ForEachStack(Visitor& visitor) const;
 
 private:
-    TESForm* object;
-    Stack* stacks;
+    TESForm* pObject;
+    Stack* spStackData;
 };
 
 enum { kExtraHealth = 0x25 };
@@ -5004,7 +5004,7 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack(GetCurrentWeaponHealthPctFunctor& arFunctor) const
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    const Stack* pstack = stacks;
+    const Stack* pstack = spStackData;
     do {
         if (!pstack)
             break;
@@ -5163,13 +5163,13 @@ namespace ns_Actor_GetCurrentItem_TESObjectLIGH_34 {
 struct TESForm
 {
     uint8_t pad0[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
 };
 
 struct TBO_InstanceData
 {
     virtual void vf0(int) throw();
-    long refCount;
+    long uiRefCount;
 };
 
 struct BGSObjectInstance;
@@ -5189,18 +5189,18 @@ struct BGSObjectInstance
     }
     ~BGSObjectInstance() throw()
     {
-        TBO_InstanceData* inst = instanceData;
+        TBO_InstanceData* inst = spInstanceData;
         if (inst != 0)
         {
-            if (_InterlockedDecrement(&inst->refCount) == 0)
+            if (_InterlockedDecrement(&inst->uiRefCount) == 0)
             {
                 inst->vf0(1);
             }
         }
     }
 
-    TESForm* form;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 struct Actor
@@ -5213,8 +5213,8 @@ BGSObjectInstance* Actor::GetCurrentItem(BGSObjectInstance* apResult, int aEquip
 {
     BGSObjectInstance equippedObj = GetEquippedItem(aEquipIndex);
     BGSObjectInstance_ctor(apResult,
-        (equippedObj.form != 0 && equippedObj.form->formType == 0x22)
-            ? BGSObjectInstance(equippedObj.form, equippedObj.instanceData)
+        (equippedObj.pObject != 0 && equippedObj.pObject->cFormType == 0x22)
+            ? BGSObjectInstance(equippedObj.pObject, equippedObj.spInstanceData)
             : BGSObjectInstance(0, 0));
     return apResult;
 }
@@ -5228,14 +5228,14 @@ enum ENUM_FORM_ID { kWeapon = 0x2b };
 class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
-    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(formType); }
+    ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
 
 private:
-    const TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    const TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 class TESBoundObject : public TESForm {};
@@ -5259,17 +5259,17 @@ public:
     BGSObjectInstance(TESForm* object, TBO_InstanceData* instanceData);
     BGSObjectInstance(const BGSObjectInstance& other);
     ~BGSObjectInstance() {
-        TBO_InstanceData* data = instanceData;
+        TBO_InstanceData* data = spInstanceData;
         if (data && data->DecRefCount() == 0)
             delete data;
     }
 
-    TESForm* GetObject() const { return object; }
-    TBO_InstanceData* GetInstanceData() const { return instanceData; }
+    TESForm* GetObject() const { return pObject; }
+    TBO_InstanceData* GetInstanceData() const { return spInstanceData; }
 
 private:
-    TESForm* object;
-    TBO_InstanceData* instanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {

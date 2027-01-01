@@ -79,7 +79,7 @@ struct hkContainerHeapAllocator {
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
 // An hkArray of 12-byte elements.  // src: PDB 1.10.155
-struct hclStretchLinkConstraintSet_LinkArray {
+struct hkArray_hclStretchLinkConstraintSet_Link {
     void* m_data;
     uint32_t m_size;
     int32_t m_capacityAndFlags;
@@ -87,7 +87,7 @@ struct hclStretchLinkConstraintSet_LinkArray {
 
 // bufFree(allocator, data, byteCount) is vtable slot 4 (offset 0x20).
 
-void hkArray_hclStretchLinkConstraintSet_Link_hkContainerHeapAllocator_dtor(hclStretchLinkConstraintSet_LinkArray* array)
+void hkArray_hclStretchLinkConstraintSet_Link_hkContainerHeapAllocator_dtor(hkArray_hclStretchLinkConstraintSet_Link* array)
 {
     int capacity = array->m_capacityAndFlags;
     array->m_size = 0;
@@ -166,9 +166,9 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
+struct hkArray_hclStretchLinkConstraintSet_Link {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 extern unsigned hkMemoryRouter_s_memoryRouter;extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct hclStretchLinkConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* field10;void* field18;ArrayStorage array;void hclConstraintSet_dtor();hclStretchLinkConstraintSet* hclStretchLinkConstraintSet_scalar_deleting_dtor(unsigned);};hclStretchLinkConstraintSet* hclStretchLinkConstraintSet::hclStretchLinkConstraintSet_scalar_deleting_dtor(unsigned flags){array.release(12);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
+struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual void blockFree(void*,unsigned);};struct ThreadData{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;hkMemoryAllocator* callback;};struct hclStretchLinkConstraintSet{void* vtable;unsigned short field08,size;unsigned field0c;void* m_name;void* field18;hkArray_hclStretchLinkConstraintSet_Link m_links;void hclConstraintSet_dtor();hclStretchLinkConstraintSet* hclStretchLinkConstraintSet_scalar_deleting_dtor(unsigned);};hclStretchLinkConstraintSet* hclStretchLinkConstraintSet::hclStretchLinkConstraintSet_scalar_deleting_dtor(unsigned flags){m_links.release(12);hclConstraintSet_dtor();if(flags&1){unsigned bytes=size==0xffff?0x30:size;ThreadData* thread=(ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);thread->callback->blockFree(this,bytes);}return this;}
 }   // namespace ns_hclStretchLinkConstraintSet_scalar_deleting_dtor
 
 // @f4 0x141e03160  Havok/common/base/container/array/hkarray.inl:169
@@ -184,39 +184,39 @@ public:
 
 struct Point3Element {
     float x;
-    float y;
-    float z;
+    float m_restLength;
+    float m_stiffness;
 };
 
 // An array of 12-byte elements; the capacity's top bit marks storage the array does not own.
 struct Point3Array {
-    Point3Element* data;
-    uint32_t size;
-    uint32_t capacity;
+    Point3Element* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 // src: reasoned name (empties the array and returns an owned block to the allocator)
 void Point3Array_Free(Point3Array* array, SizedBlockAllocator* allocator)
 {
-    array->size = 0;
-    if (!(array->capacity & 0x80000000)) {
-        allocator->bufFree(array->data, (array->capacity & 0x3FFFFFFF) * sizeof(Point3Element));
+    array->m_size = 0;
+    if (!(array->m_capacityAndFlags & 0x80000000)) {
+        allocator->bufFree(array->m_data, (array->m_capacityAndFlags & 0x3FFFFFFF) * sizeof(Point3Element));
     }
-    array->data = nullptr;
-    array->capacity = 0x80000000;
+    array->m_data = nullptr;
+    array->m_capacityAndFlags = 0x80000000;
 }
 
 // @f4 0x141e031c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSet {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclStretchLinkConstraintSet_Link {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclStretchLinkConstraintSet(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclStretchLinkConstraintSet(hkArray_hclStretchLinkConstraintSet_Link* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;

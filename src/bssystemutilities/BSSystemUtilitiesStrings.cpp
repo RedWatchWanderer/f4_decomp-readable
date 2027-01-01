@@ -72,20 +72,20 @@ void MemoryManager_Deallocate(void*, void*, bool);
 struct BSSystemUtilitiesStrings
 {
     uint64_t unk00;
-    void* slots[16];
+    void* pcStrings[16];
 };
 
 void BSSystemUtilitiesStrings_Destroy(BSSystemUtilitiesStrings* array)
 {
     for (uint32_t i = 0; i < 16; ++i)
     {
-        void* item = array->slots[i];
+        void* item = array->pcStrings[i];
         if (item != nullptr)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, item, false);
-            array->slots[i] = nullptr;
+            array->pcStrings[i] = nullptr;
         }
     }
 }

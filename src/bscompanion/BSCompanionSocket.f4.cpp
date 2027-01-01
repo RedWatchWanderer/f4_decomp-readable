@@ -49,7 +49,7 @@ struct EventSource
 struct BSSocket
 {
     void* vtable;
-    uint64_t socket;
+    uint64_t Socket;
     BSSocket()
     {
         BSSocket_ctor(this);
@@ -69,6 +69,6 @@ BSCompanionSocket::BSCompanionSocket(uint64_t socket)
     : onDisconnectedEventSource()
 {
     bisConnected = (socket != (uint64_t)-1);
-    this->socket = socket;
+    this->Socket = socket;
 }
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

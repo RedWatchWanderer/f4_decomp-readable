@@ -164,14 +164,14 @@ public:
     virtual void v00(); virtual void v01(); virtual void Seek(); virtual void GetPosition();
     virtual void GetBufferInfo(); virtual void DoRead();
     virtual unsigned __int64 DoWrite(const void* apBuffer, unsigned __int64 auiBytes);
-    unsigned __int64 uiAbsoluteCurrentPos;
-    void Write(const void* apBuffer, unsigned int auiBytes) { uiAbsoluteCurrentPos += DoWrite(apBuffer, auiBytes); }
+    unsigned __int64 m_uiAbsoluteCurrentPos;
+    void Write(const void* apBuffer, unsigned int auiBytes) { m_uiAbsoluteCurrentPos += DoWrite(apBuffer, auiBytes); }
 };
 
 class NiStream {
 public:
     unsigned char pad00[0x3a0];
-    NiBinaryStream* pOstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 extern unsigned int CurrentLayout;
@@ -205,14 +205,14 @@ unsigned int bhkStream::SaveBinary(NiStream& arStream, const void* apData, const
         hkOstream out(tempPackfileBuffer);
         hkSerializeUtil::savePackfile(apData, arClass, out.getStreamWriter(), opt);
         uisizeOfPackfile = tempPackfileBuffer.getSize();
-        arStream.pOstr->Write(&uisizeOfPackfile, 4);
+        arStream.m_pkOstr->Write(&uisizeOfPackfile, 4);
         uitotalSize += 4;
         if (uisizeOfPackfile) {
-            arStream.pOstr->Write(tempPackfileBuffer.begin(), uisizeOfPackfile);
+            arStream.m_pkOstr->Write(tempPackfileBuffer.begin(), uisizeOfPackfile);
             uitotalSize += uisizeOfPackfile;
         }
     } else {
-        arStream.pOstr->Write(&uitotalSize, 4);
+        arStream.m_pkOstr->Write(&uitotalSize, 4);
         uitotalSize += 4;
     }
     return uitotalSize;
@@ -609,8 +609,8 @@ public:
     virtual void v00(); virtual void v01(); virtual void Seek(); virtual void GetPosition();
     virtual void GetBufferInfo(); virtual void DoRead();
     virtual unsigned __int64 DoWrite(const void* apBuffer, unsigned __int64 auiBytes);
-    unsigned __int64 uiAbsoluteCurrentPos;
-    void Write(const void* apBuffer, unsigned int auiBytes) { uiAbsoluteCurrentPos += DoWrite(apBuffer, auiBytes); }
+    unsigned __int64 m_uiAbsoluteCurrentPos;
+    void Write(const void* apBuffer, unsigned int auiBytes) { m_uiAbsoluteCurrentPos += DoWrite(apBuffer, auiBytes); }
 };
 
 class hkRootLevelContainer {
@@ -623,7 +623,7 @@ extern const hkClass& hkRootLevelContainer_staticClass();  // hkRootLevelContain
 class NiStream {
 public:
     unsigned char pad00[0x3a0];
-    NiBinaryStream* pOstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 extern unsigned int CurrentLayout;
@@ -657,14 +657,14 @@ unsigned int bhkStream::SaveBinary(NiStream& arStream, const hkRootLevelContaine
         hkOstream out(tempPackfileBuffer);
         hkSerializeUtil::savePackfile(&arRootContainer, hkRootLevelContainer_staticClass(), out.getStreamWriter(), opt);
         uisizeOfPackfile = tempPackfileBuffer.getSize();
-        arStream.pOstr->Write(&uisizeOfPackfile, 4);
+        arStream.m_pkOstr->Write(&uisizeOfPackfile, 4);
         uitotalSize += 4;
         if (uisizeOfPackfile) {
-            arStream.pOstr->Write(tempPackfileBuffer.begin(), uisizeOfPackfile);
+            arStream.m_pkOstr->Write(tempPackfileBuffer.begin(), uisizeOfPackfile);
             uitotalSize += uisizeOfPackfile;
         }
     } else {
-        arStream.pOstr->Write(&uitotalSize, 4);
+        arStream.m_pkOstr->Write(&uitotalSize, 4);
         uitotalSize += 4;
     }
     return uitotalSize;

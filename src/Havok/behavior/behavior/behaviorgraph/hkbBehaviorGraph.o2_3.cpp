@@ -151,9 +151,9 @@ class hkLifoAllocator
 {
 public:
     char pad00[0x10];
-    int slabSize;           // 0x10
-    char* cur;              // 0x18
-    char* end;              // 0x20
+    int m_slabSize;           // 0x10
+    char* m_cur;              // 0x18
+    char* m_end;              // 0x20
 
 protected:
     void* allocateFromNewSlab(int size);
@@ -181,8 +181,8 @@ class hkLocalPointerMap : public hkMap64
 public:
     hkLocalPointerMap(int numKeys);
 
-    void* buffer;           // 0x10
-    int sizeInBytes;        // 0x18
+    void* m_data;           // 0x10
+    int m_numData;        // 0x18
 };
 
 // src: PC_PDB_2019 0x141744430
@@ -190,21 +190,21 @@ template <typename K, typename V, typename A>
 hkLocalPointerMap<K, V, A>::hkLocalPointerMap(int numKeys)
 {
     int size = getSizeInBytesFor(numKeys);
-    sizeInBytes = size;
+    m_numData = size;
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int bytes = (size + 127) & ~127;
-    char* p = allocator->cur;
+    char* p = allocator->m_cur;
     char* next = p + bytes;
     void* memory;
-    if (bytes > allocator->slabSize || next > allocator->end)
+    if (bytes > allocator->m_slabSize || next > allocator->m_end)
         memory = allocator->allocateFromNewSlab(bytes);
     else
     {
-        allocator->cur = next;
+        allocator->m_cur = next;
         memory = p;
     }
-    buffer = memory;
-    init(buffer, sizeInBytes);
+    m_data = memory;
+    init(m_data, m_numData);
 }
 
 template hkLocalPointerMap<short, const hkbNodeInternalStateInfo*, hkContainerHeapAllocator>::hkLocalPointerMap(int);
@@ -239,7 +239,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // TLS slot of the memory router  s
 struct hkLocalPointerMap {
     char pad[0x10];
     void* m_storage;
-    int m_sizeInBytes;
+    int m_numData;
 
     void* init(void* buf, int bytes);   // src: reasoned
     hkLocalPointerMap* hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_ctor(int numKeys);
@@ -250,10 +250,10 @@ void hkMapBase_init_uint64(void* self, void* buf, int bytes);
 hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_ctor(int numKeys)
 {
     int bytes = hkMapBase_getSizeInBytesFor(numKeys);
-    m_sizeInBytes = bytes;
+    m_numData = bytes;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     m_storage = stack->fastBlockAlloc(bytes);
-    hkMapBase_init_uint64(this, m_storage, m_sizeInBytes);
+    hkMapBase_init_uint64(this, m_storage, m_numData);
     return this;
 }
 }   // namespace ns_hkLocalPointerMap_hkbGenerator_int_hkContainerHeapAllocator_ctor
@@ -272,18 +272,18 @@ struct Manager {
 extern Manager* hkSingleton_hkError_s_instance;
 
 struct Result {
-    unsigned int id;
-    uint8_t flag;
+    unsigned int m_id;
+    uint8_t m_wasEnabled;
 };
 
 Result* hkDisableError_ctor(Result* result, unsigned int id)
 {
     Manager* manager = hkSingleton_hkError_s_instance;
-    result->id = id;
+    result->m_id = id;
 
     unsigned int out;
     uint8_t* value = manager->isEnabled(&out, id);
-    result->flag = *value;
+    result->m_wasEnabled = *value;
 
     manager->setEnabled(id, 0);
     return result;
@@ -318,25 +318,25 @@ public:
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkbNodeInfo_ptr {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_hkbNodeInfo_hkContainerHeapAllocator_dtor(PointerArray* array)
+void hkArray_hkbNodeInfo_hkContainerHeapAllocator_dtor(hkArray_hkbNodeInfo_ptr* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkbNodeInfo_hkContainerHeapAllocator_dtor
 
@@ -386,25 +386,25 @@ public:
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkbGenerateNodesJob_ptr {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_hkbGenerateNodesJob_hkContainerHeapAllocator_dtor(PointerArray* array)
+void hkArray_hkbGenerateNodesJob_hkContainerHeapAllocator_dtor(hkArray_hkbGenerateNodesJob_ptr* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkbGenerateNodesJob_hkContainerHeapAllocator_dtor
 
@@ -454,25 +454,25 @@ public:
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkbNode_ptr {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_hkbNode_hkContainerHeapAllocator_dtor(PointerArray* array)
+void hkArray_hkbNode_hkContainerHeapAllocator_dtor(hkArray_hkbNode_ptr* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkbNode_hkContainerHeapAllocator_dtor
 
@@ -537,25 +537,25 @@ public:
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_void_ptr {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_void_hkContainerHeapAllocator_dtor(PointerArray* array)
+void hkArray_void_hkContainerHeapAllocator_dtor(hkArray_void_ptr* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_void_hkContainerHeapAllocator_dtor_hkbBehaviorGraph
 

@@ -182,7 +182,7 @@ struct BSEventEveryNEventsModifier {
     uint8_t pad5c[0xc];
     int m_eventToSend_m_id;                  // 0x68
     uint8_t pad6c[4];
-    uint64_t data;              // 0x70
+    uint64_t m_eventToSend_m_payload;              // 0x70
     uint8_t pad78[2];
     uint8_t m_randomizeNumberOfEvents;             // 0x7a
     uint8_t pad7b;
@@ -212,7 +212,7 @@ void BSEventEveryNEventsModifier::BSEventEveryNEventsModifier_handleEvent(hkbCon
         Message msg;
         msg.sequence = this;
         msg.value = v;
-        msg.data = data;
+        msg.data = m_eventToSend_m_payload;
         if (owner)
             msg.value = owner->getExternal(v);
         hkQueue_hkbEvent_enqueue(target, &msg);
@@ -248,39 +248,39 @@ struct Object;
 struct Object
 {
 	char pad00[0x58];
-	unsigned int u58;
+	unsigned int m_eventToCheckFor_m_id;
 	char pad5c[0xc];
-	unsigned int u68;
+	unsigned int m_eventToSend_m_id;
 	char pad6c[0xc];
-	unsigned char u78;
-	unsigned char u79;
+	unsigned char m_numberOfEventsBeforeSend;
+	unsigned char m_minimumNumberOfEventsBeforeSend;
 };
 
 void hkStringPtr_operator_assign_char(unsigned __int64, void*);
 
 unsigned char BSEventEveryNEventsModifier_isValid(Object* apThis, void*, unsigned __int64 auiArg2)
 {
-	if ((signed char)((unsigned char)apThis->u78) <= 0)
+	if ((signed char)((unsigned char)apThis->m_numberOfEventsBeforeSend) <= 0)
 	{
 	hkStringPtr_operator_assign_char(auiArg2, "m_numberOfEventsBeforeSend has to be greater than zero.");
 	return 0;
 	}
-	if ((signed char)((unsigned char)apThis->u79) <= 0)
+	if ((signed char)((unsigned char)apThis->m_minimumNumberOfEventsBeforeSend) <= 0)
 	{
 	hkStringPtr_operator_assign_char(auiArg2, "m_minimumNumberOfEventsBeforeSend has to be greater than zero.");
 	return 0;
 	}
-	if ((signed char)((unsigned char)apThis->u79) > (signed char)((unsigned char)apThis->u78))
+	if ((signed char)((unsigned char)apThis->m_minimumNumberOfEventsBeforeSend) > (signed char)((unsigned char)apThis->m_numberOfEventsBeforeSend))
 	{
 	hkStringPtr_operator_assign_char(auiArg2, "m_minimumNumberOfEventsBeforeSend has to be less than or equal to m_numberOfEventsBeforeSend.");
 	return 0;
 	}
-	if (apThis->u58 == 0xffffffff)
+	if (apThis->m_eventToCheckFor_m_id == 0xffffffff)
 	{
 	hkStringPtr_operator_assign_char(auiArg2, "Event to check for has to be valid.");
 	return 0;
 	}
-	if (apThis->u68 == 0xffffffff)
+	if (apThis->m_eventToSend_m_id == 0xffffffff)
 	{
 	hkStringPtr_operator_assign_char(auiArg2, "Event to send has to be valid.");
 	return 0;

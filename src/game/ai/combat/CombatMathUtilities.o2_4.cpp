@@ -1783,7 +1783,7 @@ public:
 
 class Shape {
 public:
-    uint16_t usUnk00;
+    uint16_t usID;
     uint8_t ucType;
     union {
         char cFlags;
@@ -1794,7 +1794,7 @@ public:
     };
 
     Shape() {}
-    explicit Shape(uint32_t a_type) : usUnk00(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
+    explicit Shape(uint32_t a_type) : usID(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
     bool IsMoved() const { return ((static_cast<uint32_t>(cFlags) >> 1) & 1) != 0; }
 };
 
@@ -1887,10 +1887,10 @@ template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t
 class Parallelogram {
 public:
     LineSegment Segment;
-    NiPoint3 Translation;
+    NiPoint3 Vector;
 
     Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Translation(arTrans) {}
+        : Segment(arSeg), Vector(arTrans) {}
 };
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
@@ -2655,7 +2655,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_AABB_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -2671,13 +2671,13 @@ struct InnerA {
     float f1c;
     float f20;
     float f24;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[24];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -2692,23 +2692,23 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -2721,26 +2721,26 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius = arShape1->inner.f24;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_AABB_5(arShape1, arShape2);
@@ -2751,7 +2751,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Box_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -2767,13 +2767,13 @@ struct InnerA {
     float f1c;
     float f20;
     float f24;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[92];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -2789,23 +2789,23 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -2818,26 +2818,26 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius = arShape1->inner.f24;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Box_5(arShape1, arShape2);
@@ -2848,7 +2848,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Cone_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -2864,13 +2864,13 @@ struct InnerA {
     float f1c;
     float f20;
     float f24;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[36];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -2885,23 +2885,23 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -2914,26 +2914,26 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius = arShape1->inner.f24;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Cone_5(arShape1, arShape2);
@@ -2944,7 +2944,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_HalfSpace_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -2960,13 +2960,13 @@ struct InnerA {
     float f1c;
     float f20;
     float f24;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[28];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -2981,23 +2981,23 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -3010,26 +3010,26 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Capsule_address;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius = arShape1->inner.f24;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_HalfSpace_5(arShape1, arShape2);
@@ -3040,7 +3040,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Capsule_Point_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Capsule;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -3056,13 +3056,13 @@ struct InnerA {
     float f1c;
     float f20;
     float f24;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[12];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -3077,23 +3077,23 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -3106,26 +3106,26 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Capsule;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Capsule;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius = arShape1->inner.f24;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Capsule_Point_5(arShape1, arShape2);
@@ -3167,12 +3167,12 @@ namespace CombatMathUtilities {
 
 struct LineSegment {
     NiPoint3 Start;
-    NiPoint3 Delta;
-    float fLengthSquared;
+    NiPoint3 Vector;
+    float fSquaredLength;
 
     LineSegment() {}
     LineSegment(const NiPoint3& arStart, const NiPoint3& arEnd)
-        : Start(arStart), Delta(arEnd - arStart), fLengthSquared(Delta.SqrLength()) {}
+        : Start(arStart), Vector(arEnd - arStart), fSquaredLength(Vector.SqrLength()) {}
 };
 
 } // namespace CombatMathUtilities
@@ -3348,7 +3348,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_4 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -3365,13 +3365,13 @@ struct InnerA {
     float f20;
     float f24;
     float f28;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[36];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -3386,24 +3386,24 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius1;
+    float mShape_fRadius2;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_5(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_5(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_3(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -3416,27 +3416,27 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Cone;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Cone q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Cone;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.f28 = arShape1->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius1 = arShape1->inner.f24;
+        q.mShape_fRadius2 = arShape1->inner.f28;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_Cone_5(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Cone_3(arShape1, arShape2);
@@ -3952,13 +3952,13 @@ struct Point3
     }
 };
 
-struct ShapeHeader
+struct CombatMathUtilities_Shape
 {
-    uint16_t category;
-    uint8_t mode;
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;
+    int8_t Flags;
 
-    bool HasLocalOrigin() const { return (flags & 2) ? true : false; }
+    bool HasLocalOrigin() const { return (Flags & 2) ? true : false; }
 };
 
 struct Basis
@@ -3983,7 +3983,7 @@ struct Basis
 
 struct Query
 {
-    ShapeHeader header;
+    CombatMathUtilities_Shape header;
     uint32_t filter;
     Basis basis;
     Point3 position;
@@ -4000,7 +4000,7 @@ struct TargetGeometry
 
 struct Target
 {
-    ShapeHeader header;
+    CombatMathUtilities_Shape header;
     TargetGeometry geometry;
 };
 
@@ -4015,9 +4015,9 @@ bool CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
         const TargetGeometry& targetGeometry = arShape2->geometry;
         const Point3 relativePosition = arShape1->position.RelativeTo(targetGeometry.position);
         Query localQuery;
-        localQuery.header.category = 0;
-        localQuery.header.mode = CombatMathUtilities_ShapeT_uiShapeType_Cone;
-        localQuery.header.flags = 0;
+        localQuery.header.usID = 0;
+        localQuery.header.ucType = CombatMathUtilities_ShapeT_uiShapeType_Cone;
+        localQuery.header.Flags = 0;
         localQuery.filter = arShape1->filter;
         localQuery.basis.CopyFrom(arShape1->basis);
         localQuery.position = relativePosition;
@@ -4130,7 +4130,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_AABB_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -4147,13 +4147,13 @@ struct InnerA {
     float f20;
     float f24;
     float f28;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[24];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -4168,24 +4168,24 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius1;
+    float mShape_fRadius2;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -4198,27 +4198,27 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Cone;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Cone q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Cone;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.f28 = arShape1->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius1 = arShape1->inner.f24;
+        q.mShape_fRadius2 = arShape1->inner.f28;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Cone_AABB_5(arShape1, arShape2);
@@ -4229,7 +4229,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Box_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -4246,13 +4246,13 @@ struct InnerA {
     float f20;
     float f24;
     float f28;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[92];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -4268,24 +4268,24 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius1;
+    float mShape_fRadius2;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_5(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_5(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -4298,27 +4298,27 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Cone;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Cone q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Cone;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.f28 = arShape1->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius1 = arShape1->inner.f24;
+        q.mShape_fRadius2 = arShape1->inner.f28;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_5(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Box_4(arShape1, arShape2);
@@ -4329,7 +4329,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Capsule_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -4346,13 +4346,13 @@ struct InnerA {
     float f20;
     float f24;
     float f28;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[32];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -4367,24 +4367,24 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius1;
+    float mShape_fRadius2;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -4397,27 +4397,27 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Cone;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Cone q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Cone;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.f28 = arShape1->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius1 = arShape1->inner.f24;
+        q.mShape_fRadius2 = arShape1->inner.f28;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Capsule_5(arShape1, arShape2);
@@ -4428,7 +4428,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_HalfSpace_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -4445,13 +4445,13 @@ struct InnerA {
     float f20;
     float f24;
     float f28;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[28];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -4466,24 +4466,24 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius1;
+    float mShape_fRadius2;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -4496,27 +4496,27 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Cone;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Cone q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Cone;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.f28 = arShape1->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius1 = arShape1->inner.f24;
+        q.mShape_fRadius2 = arShape1->inner.f28;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_5(arShape1, arShape2);
@@ -4527,7 +4527,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Point_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -4544,13 +4544,13 @@ struct InnerA {
     float f20;
     float f24;
     float f28;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[12];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -4565,24 +4565,24 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius1;
+    float mShape_fRadius2;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -4595,27 +4595,27 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Cone;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Cone q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Cone;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.f28 = arShape1->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius1 = arShape1->inner.f24;
+        q.mShape_fRadius2 = arShape1->inner.f28;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_5(arShape1, arShape2);
@@ -4626,7 +4626,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Cone_Sphere_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Cone;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -4643,13 +4643,13 @@ struct InnerA {
     float f20;
     float f24;
     float f28;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[16];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -4664,24 +4664,24 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    Vec3 pos;
+    float mShape_Segment_Start_x;
+    float mShape_Segment_Start_y;
+    float mShape_Segment_Start_z;
+    float mShape_Segment_Vector_x;
+    float mShape_Segment_Vector_y;
+    float mShape_Segment_Vector_z;
+    float mShape_Segment_fSquaredLength;
+    float mShape_fRadius1;
+    float mShape_fRadius2;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere_2(CombatMathUtilities_SweptShape_CombatMathUtilities_Cone* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -4694,27 +4694,27 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Cone;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Cone q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Cone;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.f24 = arShape1->inner.f24;
-        q.f28 = arShape1->inner.f28;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_Segment_Start_x = f08;
+        q.mShape_Segment_Start_y = f0c;
+        q.mShape_Segment_Start_z = arShape1->inner.f10;
+        q.mShape_Segment_Vector_x = arShape1->inner.f14;
+        q.mShape_Segment_Vector_y = arShape1->inner.f18;
+        q.mShape_Segment_Vector_z = arShape1->inner.f1c;
+        q.mShape_Segment_fSquaredLength = arShape1->inner.f20;
+        q.mShape_fRadius1 = arShape1->inner.f24;
+        q.mShape_fRadius2 = arShape1->inner.f28;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_Cone_Sphere_2(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Cone_Sphere_2(arShape1, arShape2);
@@ -4805,7 +4805,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_4 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -4820,13 +4820,13 @@ struct InnerA {
     float f18;
     float f1c;
     float f20;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[28];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -4841,22 +4841,22 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    Vec3 pos;
+    float mShape_m_Plane_Normal_x;
+    float mShape_m_Plane_Normal_y;
+    float mShape_m_Plane_Normal_z;
+    float mShape_m_Plane_fPosition;
+    float mShape_Point_x;
+    float mShape_Point_y;
+    float mShape_Point_z;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -4869,25 +4869,25 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_m_Plane_Normal_x = f08;
+        q.mShape_m_Plane_Normal_y = f0c;
+        q.mShape_m_Plane_Normal_z = arShape1->inner.f10;
+        q.mShape_m_Plane_fPosition = arShape1->inner.f14;
+        q.mShape_Point_x = arShape1->inner.f18;
+        q.mShape_Point_y = arShape1->inner.f1c;
+        q.mShape_Point_z = arShape1->inner.f20;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_4(arShape1, arShape2);
@@ -5550,7 +5550,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_AABB_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -5565,13 +5565,13 @@ struct InnerA {
     float f18;
     float f1c;
     float f20;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[24];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -5586,22 +5586,22 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    Vec3 pos;
+    float mShape_m_Plane_Normal_x;
+    float mShape_m_Plane_Normal_y;
+    float mShape_m_Plane_Normal_z;
+    float mShape_m_Plane_fPosition;
+    float mShape_Point_x;
+    float mShape_Point_y;
+    float mShape_Point_z;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -5614,25 +5614,25 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_m_Plane_Normal_x = f08;
+        q.mShape_m_Plane_Normal_y = f0c;
+        q.mShape_m_Plane_Normal_z = arShape1->inner.f10;
+        q.mShape_m_Plane_fPosition = arShape1->inner.f14;
+        q.mShape_Point_x = arShape1->inner.f18;
+        q.mShape_Point_y = arShape1->inner.f1c;
+        q.mShape_Point_z = arShape1->inner.f20;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_AABB_5(arShape1, arShape2);
@@ -5643,7 +5643,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Box_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -5658,13 +5658,13 @@ struct InnerA {
     float f18;
     float f1c;
     float f20;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[92];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -5680,22 +5680,22 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    Vec3 pos;
+    float mShape_m_Plane_Normal_x;
+    float mShape_m_Plane_Normal_y;
+    float mShape_m_Plane_Normal_z;
+    float mShape_m_Plane_fPosition;
+    float mShape_Point_x;
+    float mShape_Point_y;
+    float mShape_Point_z;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -5708,25 +5708,25 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_m_Plane_Normal_x = f08;
+        q.mShape_m_Plane_Normal_y = f0c;
+        q.mShape_m_Plane_Normal_z = arShape1->inner.f10;
+        q.mShape_m_Plane_fPosition = arShape1->inner.f14;
+        q.mShape_Point_x = arShape1->inner.f18;
+        q.mShape_Point_y = arShape1->inner.f1c;
+        q.mShape_Point_z = arShape1->inner.f20;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Box_5(arShape1, arShape2);
@@ -5737,7 +5737,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Capsule_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -5752,13 +5752,13 @@ struct InnerA {
     float f18;
     float f1c;
     float f20;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[32];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -5773,22 +5773,22 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    Vec3 pos;
+    float mShape_m_Plane_Normal_x;
+    float mShape_m_Plane_Normal_y;
+    float mShape_m_Plane_Normal_z;
+    float mShape_m_Plane_fPosition;
+    float mShape_Point_x;
+    float mShape_Point_y;
+    float mShape_Point_z;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -5801,25 +5801,25 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_m_Plane_Normal_x = f08;
+        q.mShape_m_Plane_Normal_y = f0c;
+        q.mShape_m_Plane_Normal_z = arShape1->inner.f10;
+        q.mShape_m_Plane_fPosition = arShape1->inner.f14;
+        q.mShape_Point_x = arShape1->inner.f18;
+        q.mShape_Point_y = arShape1->inner.f1c;
+        q.mShape_Point_z = arShape1->inner.f20;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Capsule_5(arShape1, arShape2);
@@ -5830,7 +5830,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Cone_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -5845,13 +5845,13 @@ struct InnerA {
     float f18;
     float f1c;
     float f20;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[36];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -5866,22 +5866,22 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    Vec3 pos;
+    float mShape_m_Plane_Normal_x;
+    float mShape_m_Plane_Normal_y;
+    float mShape_m_Plane_Normal_z;
+    float mShape_m_Plane_fPosition;
+    float mShape_Point_x;
+    float mShape_Point_y;
+    float mShape_Point_z;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -5894,25 +5894,25 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_m_Plane_Normal_x = f08;
+        q.mShape_m_Plane_Normal_y = f0c;
+        q.mShape_m_Plane_Normal_z = arShape1->inner.f10;
+        q.mShape_m_Plane_fPosition = arShape1->inner.f14;
+        q.mShape_Point_x = arShape1->inner.f18;
+        q.mShape_Point_y = arShape1->inner.f1c;
+        q.mShape_Point_z = arShape1->inner.f20;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Cone_5(arShape1, arShape2);
@@ -5923,7 +5923,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Point_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -5938,13 +5938,13 @@ struct InnerA {
     float f18;
     float f1c;
     float f20;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[12];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -5959,22 +5959,22 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    Vec3 pos;
+    float mShape_m_Plane_Normal_x;
+    float mShape_m_Plane_Normal_y;
+    float mShape_m_Plane_Normal_z;
+    float mShape_m_Plane_fPosition;
+    float mShape_Point_x;
+    float mShape_Point_y;
+    float mShape_Point_z;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_6(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -5987,25 +5987,25 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_m_Plane_Normal_x = f08;
+        q.mShape_m_Plane_Normal_y = f0c;
+        q.mShape_m_Plane_Normal_z = arShape1->inner.f10;
+        q.mShape_m_Plane_fPosition = arShape1->inner.f14;
+        q.mShape_Point_x = arShape1->inner.f18;
+        q.mShape_Point_y = arShape1->inner.f1c;
+        q.mShape_Point_z = arShape1->inner.f20;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_5(arShape1, arShape2);
@@ -6016,7 +6016,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_Sphere_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -6031,13 +6031,13 @@ struct InnerA {
     float f18;
     float f1c;
     float f20;
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[16];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -6052,22 +6052,22 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
-    float f18;
-    float f1c;
-    float f20;
-    Vec3 pos;
+    float mShape_m_Plane_Normal_x;
+    float mShape_m_Plane_Normal_y;
+    float mShape_m_Plane_Normal_z;
+    float mShape_m_Plane_fPosition;
+    float mShape_Point_x;
+    float mShape_Point_y;
+    float mShape_Point_z;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere_2(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere_2(CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere_2(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -6080,25 +6080,25 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
         float f08 = arShape1->inner.f08;
         float f0c = arShape1->inner.f0c;
-        Vec3 diff;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_HalfSpace;
         q.u04 = arShape1->inner.u04;
-        q.f08 = f08;
-        q.f0c = f0c;
-        q.f10 = arShape1->inner.f10;
-        q.f14 = arShape1->inner.f14;
-        q.f18 = arShape1->inner.f18;
-        q.f1c = arShape1->inner.f1c;
-        q.f20 = arShape1->inner.f20;
-        q.pos.x = diff.x;
-        q.pos.y = diff.y;
-        q.pos.z = diff.z;
+        q.mShape_m_Plane_Normal_x = f08;
+        q.mShape_m_Plane_Normal_y = f0c;
+        q.mShape_m_Plane_Normal_z = arShape1->inner.f10;
+        q.mShape_m_Plane_fPosition = arShape1->inner.f14;
+        q.mShape_Point_x = arShape1->inner.f18;
+        q.mShape_Point_y = arShape1->inner.f1c;
+        q.mShape_Point_z = arShape1->inner.f20;
+        q.Translation.x = diff.x;
+        q.Translation.y = diff.y;
+        q.Translation.z = diff.z;
         return CombatMathUtilities_CheckIntersectionDispatcher2_CheckIntersection_SweptShape_HalfSpace_Sphere_2(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_HalfSpace_Sphere_2(arShape1, arShape2);
@@ -6189,7 +6189,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_4 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -6197,8 +6197,8 @@ struct Vec3 {
 
 struct InnerA {
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 v08;
+    NiPoint3 pos;
 };
 
 struct InnerB;
@@ -6212,7 +6212,7 @@ struct ShapeA {
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[12];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeB {
@@ -6221,16 +6221,16 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 mShape_m_Point;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_4(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -6241,18 +6241,18 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
-        Vec3 v082 = arShape1->inner.v08;
-        Vec3 diff;
+        NiPoint3 v082 = arShape1->inner.v08;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Point q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = arShape1->inner.u04;
-        q.v08 = v082;
-        q.pos = diff;
+        q.mShape_m_Point = v082;
+        q.Translation = diff;
         return CombatMathUtilities_CheckIntersection_SweptShape_Point_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Point_4(arShape1, arShape2);
@@ -6782,7 +6782,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_AABB_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_address;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -6790,8 +6790,8 @@ struct Vec3 {
 
 struct InnerA {
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 v08;
+    NiPoint3 pos;
 };
 
 struct InnerB;
@@ -6805,7 +6805,7 @@ struct ShapeA {
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[24];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeB {
@@ -6814,16 +6814,16 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 mShape_m_Point;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -6834,18 +6834,18 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
-        Vec3 v082 = arShape1->inner.v08;
-        Vec3 diff;
+        NiPoint3 v082 = arShape1->inner.v08;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_address;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Point q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Point_address;
         q.u04 = arShape1->inner.u04;
-        q.v08 = v082;
-        q.pos = diff;
+        q.mShape_m_Point = v082;
+        q.Translation = diff;
         return CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Point_AABB_5(arShape1, arShape2);
@@ -6856,7 +6856,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Box_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_address;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -6864,8 +6864,8 @@ struct Vec3 {
 
 struct InnerA {
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 v08;
+    NiPoint3 pos;
 };
 
 struct InnerB;
@@ -6879,7 +6879,7 @@ struct ShapeA {
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[92];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeB {
@@ -6889,16 +6889,16 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 mShape_m_Point;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -6909,18 +6909,18 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
-        Vec3 v082 = arShape1->inner.v08;
-        Vec3 diff;
+        NiPoint3 v082 = arShape1->inner.v08;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_address;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Point q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Point_address;
         q.u04 = arShape1->inner.u04;
-        q.v08 = v082;
-        q.pos = diff;
+        q.mShape_m_Point = v082;
+        q.Translation = diff;
         return CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Point_Box_5(arShape1, arShape2);
@@ -6931,7 +6931,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Capsule_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -6939,14 +6939,14 @@ struct Vec3 {
 
 struct InnerA {
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 v08;
+    NiPoint3 pos;
 };
 
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[32];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeA {
@@ -6961,16 +6961,16 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 mShape_m_Point;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -6981,18 +6981,18 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
-        Vec3 v082 = arShape1->inner.v08;
-        Vec3 diff;
+        NiPoint3 v082 = arShape1->inner.v08;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Point q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Point;
         q.u04 = arShape1->inner.u04;
-        q.v08 = v082;
-        q.pos = diff;
+        q.mShape_m_Point = v082;
+        q.Translation = diff;
         return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Point_Capsule_5(arShape1, arShape2);
@@ -7003,7 +7003,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_Cone_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_address;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -7011,8 +7011,8 @@ struct Vec3 {
 
 struct InnerA {
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 v08;
+    NiPoint3 pos;
 };
 
 struct InnerB;
@@ -7026,7 +7026,7 @@ struct ShapeA {
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[36];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeB {
@@ -7035,16 +7035,16 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 mShape_m_Point;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -7055,18 +7055,18 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
-        Vec3 v082 = arShape1->inner.v08;
-        Vec3 diff;
+        NiPoint3 v082 = arShape1->inner.v08;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_address;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Point q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Point_address;
         q.u04 = arShape1->inner.u04;
-        q.v08 = v082;
-        q.pos = diff;
+        q.mShape_m_Point = v082;
+        q.Translation = diff;
         return CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Point_Cone_5(arShape1, arShape2);
@@ -7077,7 +7077,7 @@ uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShap
 namespace ns_CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_Point_HalfSpace_5 {
 extern "C" uint8_t CombatMathUtilities_ShapeT_uiShapeType_Point_address;
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -7085,8 +7085,8 @@ struct Vec3 {
 
 struct InnerA {
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 v08;
+    NiPoint3 pos;
 };
 
 struct InnerB;
@@ -7100,7 +7100,7 @@ struct ShapeA {
 struct InnerB {
     uint32_t u00;
     uint8_t pad04[28];
-    Vec3 pos;
+    NiPoint3 pos;
 };
 
 struct ShapeB {
@@ -7109,16 +7109,16 @@ struct ShapeB {
     InnerB inner;
 };
 
-struct Query {
-    uint16_t u00;
-    uint8_t u02;
-    uint8_t u03;
+struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
+    uint16_t usID;
+    uint8_t ucType;
+    uint8_t Flags;
     uint32_t u04;
-    Vec3 v08;
-    Vec3 pos;
+    NiPoint3 mShape_m_Point;
+    NiPoint3 Translation;
 };
 
-extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_6(Query* q, const InnerB* bInner);
+extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_6(CombatMathUtilities_SweptShape_CombatMathUtilities_Point* q, const InnerB* bInner);
 extern "C" uint64_t CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_5(const ShapeA* a, const ShapeB* b);
 
 inline bool IsPairFlagSet(int8_t f) {
@@ -7129,18 +7129,18 @@ inline bool IsPairFlagSet(int8_t f) {
 // src: reasoned name
 uint64_t DispatchRelativeShapeQuery(const ShapeA* arShape1, const ShapeB* arShape2) {
     if (IsPairFlagSet(arShape1->flags) && IsPairFlagSet(arShape2->flags)) {
-        Vec3 v082 = arShape1->inner.v08;
-        Vec3 diff;
+        NiPoint3 v082 = arShape1->inner.v08;
+        NiPoint3 diff;
         diff.x = arShape1->inner.pos.x - arShape2->inner.pos.x;
         diff.y = arShape1->inner.pos.y - arShape2->inner.pos.y;
         diff.z = arShape1->inner.pos.z - arShape2->inner.pos.z;
-        Query q;
-        q.u03 = 0;
-        q.u00 = 0;
-        q.u02 = CombatMathUtilities_ShapeT_uiShapeType_Point_address;
+        CombatMathUtilities_SweptShape_CombatMathUtilities_Point q;
+        q.Flags = 0;
+        q.usID = 0;
+        q.ucType = CombatMathUtilities_ShapeT_uiShapeType_Point_address;
         q.u04 = arShape1->inner.u04;
-        q.v08 = v082;
-        q.pos = diff;
+        q.mShape_m_Point = v082;
+        q.Translation = diff;
         return CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_6(&q, &arShape2->inner);
     }
     return CombatMathUtilities_CheckIntersection_SweptShape_Point_HalfSpace_5(arShape1, arShape2);
@@ -7178,21 +7178,21 @@ namespace CombatMathUtilities {
 
 class LineSegment {
 public:
-    NiPoint3 Point;
-    NiPoint3 Direction;
-    float fLengthSquared;
+    NiPoint3 Start;
+    NiPoint3 Vector;
+    float fSquaredLength;
 
     LineSegment() {}
-    LineSegment(const LineSegment& r) : Point(r.Point), Direction(r.Direction), fLengthSquared(r.fLengthSquared) {}
+    LineSegment(const LineSegment& r) : Start(r.Start), Vector(r.Vector), fSquaredLength(r.fSquaredLength) {}
     LineSegment(const NiPoint3& arP1, const NiPoint3& arP2)
-        : Point(arP1), Direction(arP2 - arP1) {
-        fLengthSquared = Direction.SqrLength();
+        : Start(arP1), Vector(arP2 - arP1) {
+        fSquaredLength = Vector.SqrLength();
     }
 };
 
 class Shape {
 public:
-    uint16_t usUnk00;
+    uint16_t usID;
     uint8_t ucType;
     union {
         char cFlags;
@@ -7203,7 +7203,7 @@ public:
     };
 
     Shape() {}
-    explicit Shape(uint32_t a_type) : usUnk00(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
+    explicit Shape(uint32_t a_type) : usID(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
     bool IsMoved() const { return ((static_cast<uint32_t>(cFlags) >> 1) & 1) != 0; }
 };
 
@@ -7296,10 +7296,10 @@ template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t
 class Parallelogram {
 public:
     LineSegment Segment;
-    NiPoint3 Translation;
+    NiPoint3 Vector;
 
     Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Translation(arTrans) {}
+        : Segment(arSeg), Vector(arTrans) {}
 };
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
@@ -7500,21 +7500,21 @@ namespace CombatMathUtilities {
 
 class LineSegment {
 public:
-    NiPoint3 Point;
-    NiPoint3 Direction;
-    float fLengthSquared;
+    NiPoint3 Start;
+    NiPoint3 Vector;
+    float fSquaredLength;
 
     LineSegment() {}
-    LineSegment(const LineSegment& r) : Point(r.Point), Direction(r.Direction), fLengthSquared(r.fLengthSquared) {}
+    LineSegment(const LineSegment& r) : Start(r.Start), Vector(r.Vector), fSquaredLength(r.fSquaredLength) {}
     LineSegment(const NiPoint3& arP1, const NiPoint3& arP2)
-        : Point(arP1), Direction(arP2 - arP1) {
-        fLengthSquared = Direction.SqrLength();
+        : Start(arP1), Vector(arP2 - arP1) {
+        fSquaredLength = Vector.SqrLength();
     }
 };
 
 class Shape {
 public:
-    uint16_t usUnk00;
+    uint16_t usID;
     uint8_t ucType;
     union {
         char cFlags;
@@ -7525,7 +7525,7 @@ public:
     };
 
     Shape() {}
-    explicit Shape(uint32_t a_type) : usUnk00(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
+    explicit Shape(uint32_t a_type) : usID(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
     bool IsMoved() const { return ((static_cast<uint32_t>(cFlags) >> 1) & 1) != 0; }
 };
 
@@ -7618,10 +7618,10 @@ template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t
 class Parallelogram {
 public:
     LineSegment Segment;
-    NiPoint3 Translation;
+    NiPoint3 Vector;
 
     Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Translation(arTrans) {}
+        : Segment(arSeg), Vector(arTrans) {}
 };
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
@@ -8330,21 +8330,21 @@ namespace CombatMathUtilities {
 
 class LineSegment {
 public:
-    NiPoint3 Point;
-    NiPoint3 Direction;
-    float fLengthSquared;
+    NiPoint3 Start;
+    NiPoint3 Vector;
+    float fSquaredLength;
 
     LineSegment() {}
-    LineSegment(const LineSegment& r) : Point(r.Point), Direction(r.Direction), fLengthSquared(r.fLengthSquared) {}
+    LineSegment(const LineSegment& r) : Start(r.Start), Vector(r.Vector), fSquaredLength(r.fSquaredLength) {}
     LineSegment(const NiPoint3& arP1, const NiPoint3& arP2)
-        : Point(arP1), Direction(arP2 - arP1) {
-        fLengthSquared = Direction.SqrLength();
+        : Start(arP1), Vector(arP2 - arP1) {
+        fSquaredLength = Vector.SqrLength();
     }
 };
 
 class Shape {
 public:
-    uint16_t usUnk00;
+    uint16_t usID;
     uint8_t ucType;
     union {
         char cFlags;
@@ -8355,7 +8355,7 @@ public:
     };
 
     Shape() {}
-    explicit Shape(uint32_t a_type) : usUnk00(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
+    explicit Shape(uint32_t a_type) : usID(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
     bool IsMoved() const { return ((static_cast<uint32_t>(cFlags) >> 1) & 1) != 0; }
 };
 
@@ -8448,10 +8448,10 @@ template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t
 class Parallelogram {
 public:
     LineSegment Segment;
-    NiPoint3 Translation;
+    NiPoint3 Vector;
 
     Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Translation(arTrans) {}
+        : Segment(arSeg), Vector(arTrans) {}
 };
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
@@ -8562,17 +8562,17 @@ struct NiPoint3
 };
 
 // A line segment: start, direction (end - start) and the direction's squared length.
-struct SegmentShape
+struct CombatMathUtilities_LineSegment
 {
-	NiPoint3 m_start;
-	NiPoint3 m_direction;
-	float m_lengthSquared;
+	NiPoint3 Start;
+	NiPoint3 Vector;
+	float fSquaredLength;
 
-	SegmentShape(const NiPoint3& a_start, const NiPoint3& a_end)
+	CombatMathUtilities_LineSegment(const NiPoint3& a_start, const NiPoint3& a_end)
 	{
-		m_direction = a_end - a_start;
-		m_lengthSquared = m_direction.SqrLength();
-		m_start = a_start;
+		Vector = a_end - a_start;
+		fSquaredLength = Vector.SqrLength();
+		Start = a_start;
 	}
 };
 
@@ -8589,13 +8589,13 @@ struct ShapeHeader
 };
 
 // A capsule built on the stack: the header, the segment and the radius.
-struct CapsuleShape : ShapeHeader
+struct CombatMathUtilities_Capsule : ShapeHeader
 {
-	SegmentShape m_segment;
-	float m_radius;
+	CombatMathUtilities_LineSegment Segment;
+	float fRadius;
 
-	CapsuleShape(const NiPoint3& a_start, const NiPoint3& a_end, float a_radius) :
-		m_segment(a_start, a_end), m_radius(a_radius)
+	CombatMathUtilities_Capsule(const NiPoint3& a_start, const NiPoint3& a_end, float a_radius) :
+		Segment(a_start, a_end), fRadius(a_radius)
 	{
 	}
 };
@@ -8619,12 +8619,12 @@ struct QueryTarget70Part
 	int m_unk34;  // 44 in the target
 	int m_unk38;  // 48 in the target
 	int m_unk3C;  // 4C in the target
-	int m_unk40;  // 50 in the target
-	int m_unk44;  // 54 in the target
-	int m_unk48;  // 58 in the target
-	int m_unk4C;  // 5C in the target
-	int m_unk50;  // 60 in the target
-	int m_unk54;  // 64 in the target
+	int Center_x;  // 50 in the target
+	int Center_y;  // 54 in the target
+	int Center_z;  // 58 in the target
+	int HalfExtents_x;  // 5C in the target
+	int HalfExtents_y;  // 60 in the target
+	int HalfExtents_z;  // 64 in the target
 	int m_unk58;  // 68 in the target
 	int m_unk5C;  // 6C in the target
 };
@@ -8668,7 +8668,7 @@ struct CapsuleQuery
 	bool IsActive() const { return (((unsigned int)m_bits >> 1) & 1) != 0; }
 };
 
-void CombatMathUtilities_CheckIntersection_Capsule_Box(CapsuleShape* a_capsule, QueryTarget70Part* a_target);
+void CombatMathUtilities_CheckIntersection_Capsule_Box(CombatMathUtilities_Capsule* a_capsule, QueryTarget70Part* a_target);
 void CombatMathUtilities_CheckIntersectionDispatcher3_CheckIntersection_SweptShape_Sphere_Box_2(CapsuleQuery* a_shape, QueryTarget70* a_target);
 
 // When both are active, queries a capsule from the shape's start to its end placed relative to the target (header
@@ -8678,7 +8678,7 @@ void CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShap
 	if (arShape1->IsActive() && arShape2->IsActive())
 	{
 		NiBound bound = arShape1->m_bound;
-		CapsuleShape capsule(bound.m_center, bound.m_center + (arShape1->m_end - arShape2->m_position), bound.m_radius);
+		CombatMathUtilities_Capsule capsule(bound.m_center, bound.m_center + (arShape1->m_end - arShape2->m_position), bound.m_radius);
 		CombatMathUtilities_CheckIntersection_Capsule_Box(&capsule, &arShape2->m_part);
 	}
 	else
@@ -8719,21 +8719,21 @@ namespace CombatMathUtilities {
 
 class LineSegment {
 public:
-    NiPoint3 Point;
-    NiPoint3 Direction;
-    float fLengthSquared;
+    NiPoint3 Start;
+    NiPoint3 Vector;
+    float fSquaredLength;
 
     LineSegment() {}
-    LineSegment(const LineSegment& r) : Point(r.Point), Direction(r.Direction), fLengthSquared(r.fLengthSquared) {}
+    LineSegment(const LineSegment& r) : Start(r.Start), Vector(r.Vector), fSquaredLength(r.fSquaredLength) {}
     LineSegment(const NiPoint3& arP1, const NiPoint3& arP2)
-        : Point(arP1), Direction(arP2 - arP1) {
-        fLengthSquared = Direction.SqrLength();
+        : Start(arP1), Vector(arP2 - arP1) {
+        fSquaredLength = Vector.SqrLength();
     }
 };
 
 class Shape {
 public:
-    uint16_t usUnk00;
+    uint16_t usID;
     uint8_t ucType;
     union {
         char cFlags;
@@ -8744,7 +8744,7 @@ public:
     };
 
     Shape() {}
-    explicit Shape(uint32_t a_type) : usUnk00(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
+    explicit Shape(uint32_t a_type) : usID(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
     bool IsMoved() const { return ((static_cast<uint32_t>(cFlags) >> 1) & 1) != 0; }
 };
 
@@ -8837,10 +8837,10 @@ template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t
 class Parallelogram {
 public:
     LineSegment Segment;
-    NiPoint3 Translation;
+    NiPoint3 Vector;
 
     Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Translation(arTrans) {}
+        : Segment(arSeg), Vector(arTrans) {}
 };
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
@@ -8961,21 +8961,21 @@ namespace CombatMathUtilities {
 
 class LineSegment {
 public:
-    NiPoint3 Point;
-    NiPoint3 Direction;
-    float fLengthSquared;
+    NiPoint3 Start;
+    NiPoint3 Vector;
+    float fSquaredLength;
 
     LineSegment() {}
-    LineSegment(const LineSegment& r) : Point(r.Point), Direction(r.Direction), fLengthSquared(r.fLengthSquared) {}
+    LineSegment(const LineSegment& r) : Start(r.Start), Vector(r.Vector), fSquaredLength(r.fSquaredLength) {}
     LineSegment(const NiPoint3& arP1, const NiPoint3& arP2)
-        : Point(arP1), Direction(arP2 - arP1) {
-        fLengthSquared = Direction.SqrLength();
+        : Start(arP1), Vector(arP2 - arP1) {
+        fSquaredLength = Vector.SqrLength();
     }
 };
 
 class Shape {
 public:
-    uint16_t usUnk00;
+    uint16_t usID;
     uint8_t ucType;
     union {
         char cFlags;
@@ -8986,7 +8986,7 @@ public:
     };
 
     Shape() {}
-    explicit Shape(uint32_t a_type) : usUnk00(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
+    explicit Shape(uint32_t a_type) : usID(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
     bool IsMoved() const { return ((static_cast<uint32_t>(cFlags) >> 1) & 1) != 0; }
 };
 
@@ -9025,11 +9025,11 @@ public:
 
 class Cone : public ShapeT<Cone> {
 public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
-    float fLength;
+    NiPoint3 Segment_Start;
+    NiPoint3 Segment_Vector;
+    float Segment_fSquaredLength;
+    float fRadius1;
+    float fRadius2;
 };
 
 class HalfSpace : public ShapeT<HalfSpace> {
@@ -9079,10 +9079,10 @@ template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t
 class Parallelogram {
 public:
     LineSegment Segment;
-    NiPoint3 Translation;
+    NiPoint3 Vector;
 
     Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Translation(arTrans) {}
+        : Segment(arSeg), Vector(arTrans) {}
 };
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
@@ -9222,7 +9222,7 @@ public:
 
 class Shape {
 public:
-    uint16_t usUnk00;
+    uint16_t usID;
     uint8_t ucType;
     union {
         char cFlags;
@@ -9233,7 +9233,7 @@ public:
     };
 
     Shape() {}
-    explicit Shape(uint32_t a_type) : usUnk00(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
+    explicit Shape(uint32_t a_type) : usID(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
     bool IsMoved() const { return ((static_cast<uint32_t>(cFlags) >> 1) & 1) != 0; }
 };
 
@@ -9282,7 +9282,7 @@ public:
 class HalfSpace : public ShapeT<HalfSpace> {
 public:
     NiPoint3 Normal;
-    float fConstant;
+    float m_Plane_fPosition;
     NiPoint3 PointOnPlane;
 };
 
@@ -9326,10 +9326,10 @@ template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t
 class Parallelogram {
 public:
     LineSegment Segment;
-    NiPoint3 Translation;
+    NiPoint3 Vector;
 
     Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Translation(arTrans) {}
+        : Segment(arSeg), Vector(arTrans) {}
 };
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
@@ -9455,21 +9455,21 @@ namespace CombatMathUtilities {
 
 class LineSegment {
 public:
-    NiPoint3 Point;
-    NiPoint3 Direction;
-    float fLengthSquared;
+    NiPoint3 Start;
+    NiPoint3 Vector;
+    float fSquaredLength;
 
     LineSegment() {}
-    LineSegment(const LineSegment& r) : Point(r.Point), Direction(r.Direction), fLengthSquared(r.fLengthSquared) {}
+    LineSegment(const LineSegment& r) : Start(r.Start), Vector(r.Vector), fSquaredLength(r.fSquaredLength) {}
     LineSegment(const NiPoint3& arP1, const NiPoint3& arP2)
-        : Point(arP1), Direction(arP2 - arP1) {
-        fLengthSquared = Direction.SqrLength();
+        : Start(arP1), Vector(arP2 - arP1) {
+        fSquaredLength = Vector.SqrLength();
     }
 };
 
 class Shape {
 public:
-    uint16_t usUnk00;
+    uint16_t usID;
     uint8_t ucType;
     union {
         char cFlags;
@@ -9480,7 +9480,7 @@ public:
     };
 
     Shape() {}
-    explicit Shape(uint32_t a_type) : usUnk00(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
+    explicit Shape(uint32_t a_type) : usID(0), ucType(static_cast<uint8_t>(a_type)), cFlags(0) {}
     bool IsMoved() const { return ((static_cast<uint32_t>(cFlags) >> 1) & 1) != 0; }
 };
 
@@ -9573,10 +9573,10 @@ template <> struct SweptTypeID<SweptShape<Box> > { static __forceinline uint32_t
 class Parallelogram {
 public:
     LineSegment Segment;
-    NiPoint3 Translation;
+    NiPoint3 Vector;
 
     Parallelogram(const LineSegment& arSeg, const NiPoint3& arTrans)
-        : Segment(arSeg), Translation(arTrans) {}
+        : Segment(arSeg), Vector(arTrans) {}
 };
 
 float CalculateDistanceSquared(const LineSegment& arSeg1, const LineSegment& arSeg2);
@@ -9744,9 +9744,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class AABB : public Shape
@@ -10994,9 +10994,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class Point : public Shape
@@ -11044,9 +11044,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class Sphere : public Shape
@@ -11288,9 +11288,9 @@ namespace CombatMathUtilities {
 class Shape
 {
 public:
-    uint16_t identifier;
-    uint8_t type;    // index into the table of shape functions
-    int8_t flags;
+    uint16_t usID;
+    uint8_t ucType;    // index into the table of shape functions
+    int8_t Flags;
 };
 
 class Sphere : public Shape
@@ -11616,35 +11616,35 @@ void EraseOrderedInlineRangeOfItemSizeC(uint8_t* fields, uint32_t first, uint32_
 // @f4 0x1409b38e0  game/ai/combat/CombatMathUtilities.h:286
 // Reference: saved FNV nicollisiontraversals.cpp InverseRotate; target additionally subtracts padded transform translation.
 struct Vector {float x,y,z;Vector(){}Vector(float a,float b,float c):x(a),y(b),z(c){}Vector& operator=(const Vector& b){x=b.x;y=b.y;z=b.z;return *this;}};
-struct Transform {void* field0;void* field8;float m00,m10,m20,field1c,m01,m11,m21,field2c,m02,m12,m22,field3c;Vector translation;Vector CombatMathUtilities_Box_TransformPoint(const Vector&)const;};
-Vector Transform::CombatMathUtilities_Box_TransformPoint(const Vector& input)const{float x=input.x-translation.x;float y=input.y-translation.y;float z=input.z-translation.z;Vector result;result.x=y*m10+m00*x+m20*z;result.y=x*m01+y*m11+m21*z;result.z=m02*x+m12*y+z*m22;return result;}
+struct Transform {void* field0;void* field8;float m00,m10,m20,field1c,m01,m11,m21,field2c,m02,m12,m22,field3c;Vector Center;Vector CombatMathUtilities_Box_TransformPoint(const Vector&)const;};
+Vector Transform::CombatMathUtilities_Box_TransformPoint(const Vector& input)const{float x=input.x-Center.x;float y=input.y-Center.y;float z=input.z-Center.z;Vector result;result.x=y*m10+m00*x+m20*z;result.y=x*m01+y*m11+m21*z;result.z=m02*x+m12*y+z*m22;return result;}
 
 // @f4 0x1409b3980  game/ai/combat/CombatMathUtilities.h:287
 namespace ns_CombatMathUtilities_Box_TransformVector {
 
 struct NiMatrix3
 {
-    float m[3][4];
+    float m_pEntry[3][4];
 
     NiPoint3 operator*(const NiPoint3& v) const
     {
-        return NiPoint3(*(m + 0)[0] * v.x + m[0][1] * v.y + m[0][0x2] * v.z,
-                             *(1 + m)[0] * v.x + m[1][1u] * v.y + m[1][2u] * v.z,
-                             m[2][0] * v.x + m[2][1] * v.y + m[0x2][2] * v.z);
+        return NiPoint3(*(m_pEntry + 0)[0] * v.x + m_pEntry[0][1] * v.y + m_pEntry[0][0x2] * v.z,
+                             *(1 + m_pEntry)[0] * v.x + m_pEntry[1][1u] * v.y + m_pEntry[1][2u] * v.z,
+                             m_pEntry[2][0] * v.x + m_pEntry[2][1] * v.y + m_pEntry[0x2][2] * v.z);
     }
 };
 
 struct Box
 {
     uint8_t pad0[0x10]; // +0x0
-    NiMatrix3 Rotation; // +0x10
+    NiMatrix3 Orientation; // +0x10
 
     NiPoint3 CombatMathUtilities_Box_TransformVector(const NiPoint3& arVector) const;
 };
 
 NiPoint3 Box::CombatMathUtilities_Box_TransformVector(const NiPoint3& arVector) const
 {
-    return Rotation * arVector;
+    return Orientation * arVector;
 }
 }   // namespace ns_CombatMathUtilities_Box_TransformVector
 

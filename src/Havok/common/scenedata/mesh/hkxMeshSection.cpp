@@ -13,16 +13,16 @@ int hkxIndexBuffer_getNumTriangles(void* item);
 struct ItemList {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    void** items;
-    uint32_t unk20;
+    uint64_t m_vertexBuffer;
+    void** m_indexBuffers_m_data;
+    uint32_t m_indexBuffers_m_size;
 };
 
 int hkxMeshSection_getNumTriangles(ItemList* list)
 {
     int total = 0;
-    for (int i = 0; i < (int)list->unk20; ++i) {
-        void** items = list->items;
+    for (int i = 0; i < (int)list->m_indexBuffers_m_size; ++i) {
+        void** items = list->m_indexBuffers_m_data;
         void* item = items[i];
         total += hkxIndexBuffer_getNumTriangles(item);
     }
@@ -503,7 +503,7 @@ struct hkxVertexDescription {
   struct ElementDecl { char pad[6]; unsigned short m_usage; char pad2[16]; };
   ElementDecl* m_data;
   int m_size;
-  int m_cap;
+  int m_decls_m_capacityAndFlags;
   ElementDecl* getElementDecl(unsigned short usage, int index);
 };
 hkxVertexDescription::ElementDecl* hkxVertexDescription::getElementDecl(unsigned short usage, int index)

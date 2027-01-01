@@ -8406,35 +8406,35 @@ struct NonscalarPtrTag { };               // src: reasoned
 inline NonscalarPtrTag PtrCat(FixedString64*&, FixedString64*&) { NonscalarPtrTag cat; return cat; }  // src: reasoned (VC11 _Ptr_cat)
 inline FixedString64* ValType(FixedString64*) { return 0; }  // src: reasoned (VC11 _Val_type)
 struct FixedStringIter { FixedString64* ptr; };  // src: reasoned (vector iterator)
-struct FixedStringVector { FixedString64* first; FixedString64* last; FixedString64* end; };
+struct std_vector { FixedString64* _Myfirst; FixedString64* _Mylast; FixedString64* _Myend; };
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-size_t std_vector_Grow_to_FixedString_10(FixedStringVector* self, size_t count);
+size_t std_vector_Grow_to_FixedString_10(std_vector* self, size_t count);
 FixedString64* std_Uninit_move_FixedString_10(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
 FixedString64* std_Uninit_copy_FixedString_10(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
 void std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(FixedString64* first, FixedString64* mid, FixedString64* last);
-void std_vector_Destroy_FixedString_10(FixedStringVector* self, FixedString64* first, FixedString64* last);
+void std_vector_Destroy_FixedString_10(std_vector* self, FixedString64* first, FixedString64* last);
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_FixedString_10(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
+void std_vector_Insert_FixedString_10(std_vector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
     ;
-  else if ((size_t)(self->end - self->last) < count)
+  else if ((size_t)(self->_Myend - self->_Mylast) < count)
   {
-    if (0x555555555555555ull - (size_t)(self->last - self->first) < count)
+    if (0x555555555555555ull - (size_t)(self->_Mylast - self->_Myfirst) < count)
       std::_Xlength_error("vector<T> too long");
-    size_t capacity = std_vector_Grow_to_FixedString_10(self, (size_t)(self->last - self->first) + count);
+    size_t capacity = std_vector_Grow_to_FixedString_10(self, (size_t)(self->_Mylast - self->_Myfirst) + count);
     FixedString64* newvec = (FixedString64*)bnet_impl_Memory_s_allocator(capacity * sizeof(FixedString64));
     FixedString64* ptr = newvec;
     try
     {
       FixedStringAlloc al;
-      ptr = std_Uninit_move_FixedString_10(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
+      ptr = std_Uninit_move_FixedString_10(self->_Myfirst, where.ptr, newvec, al, ValType(self->_Myfirst), PtrCat(self->_Myfirst, newvec));
       ptr = std_Uninit_copy_FixedString_10(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_FixedString_10(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
+      std_Uninit_move_FixedString_10(where.ptr, self->_Mylast, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
     }
     catch (...)
     {
@@ -8442,22 +8442,22 @@ void std_vector_Insert_FixedString_10(FixedStringVector* self, FixedStringIter w
       bnet_impl_detail_ToValue_ctor_helper(newvec);
       throw;
     }
-    count += self->last - self->first;
-    if (self->first != 0)
+    count += self->_Mylast - self->_Myfirst;
+    if (self->_Myfirst != 0)
     {
-      std_vector_Destroy_FixedString_10(self, self->first, self->last);
-      bnet_impl_detail_ToValue_ctor_helper(self->first);
+      std_vector_Destroy_FixedString_10(self, self->_Myfirst, self->_Mylast);
+      bnet_impl_detail_ToValue_ctor_helper(self->_Myfirst);
     }
-    self->end = newvec + capacity;
-    self->last = newvec + count;
-    self->first = newvec;
+    self->_Myend = newvec + capacity;
+    self->_Mylast = newvec + count;
+    self->_Myfirst = newvec;
   }
   else
   {
     FixedStringAlloc al;
-    std_Uninit_copy_FixedString_10(first, last, self->last, al, PtrCat(first.ptr, self->last));
-    std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(where.ptr, self->last, self->last + count);
-    self->last += count;
+    std_Uninit_copy_FixedString_10(first, last, self->_Mylast, al, PtrCat(first.ptr, self->_Mylast));
+    std_rotate_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char(where.ptr, self->_Mylast, self->_Mylast + count);
+    self->_Mylast += count;
   }
 }
 }   // namespace ns_std_vector_Insert_FixedString_10
@@ -8471,35 +8471,35 @@ struct NonscalarPtrTag { };               // src: reasoned
 inline NonscalarPtrTag PtrCat(FixedString64*&, FixedString64*&) { NonscalarPtrTag cat; return cat; }  // src: reasoned (VC11 _Ptr_cat)
 inline FixedString64* ValType(FixedString64*) { return 0; }  // src: reasoned (VC11 _Val_type)
 struct FixedStringIter { FixedString64* ptr; };  // src: reasoned (vector iterator)
-struct FixedStringVector { FixedString64* first; FixedString64* last; FixedString64* end; };
+struct std_vector { FixedString64* _Myfirst; FixedString64* _Mylast; FixedString64* _Myend; };
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-size_t std_vector_Grow_to_FixedString_64(FixedStringVector* self, size_t count);
+size_t std_vector_Grow_to_FixedString_64(std_vector* self, size_t count);
 FixedString64* std_Uninit_move_FixedString_64(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
 FixedString64* std_Uninit_copy_FixedString_64(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
 void std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(FixedString64* first, FixedString64* mid, FixedString64* last);
-void std_vector_Destroy_FixedString_64(FixedStringVector* self, FixedString64* first, FixedString64* last);
+void std_vector_Destroy_FixedString_64(std_vector* self, FixedString64* first, FixedString64* last);
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_FixedString_64(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
+void std_vector_Insert_FixedString_64(std_vector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
     ;
-  else if ((size_t)(self->end - self->last) < count)
+  else if ((size_t)(self->_Myend - self->_Mylast) < count)
   {
-    if (0x2aaaaaaaaaaaaaaull - (size_t)(self->last - self->first) < count)
+    if (0x2aaaaaaaaaaaaaaull - (size_t)(self->_Mylast - self->_Myfirst) < count)
       std::_Xlength_error("vector<T> too long");
-    size_t capacity = std_vector_Grow_to_FixedString_64(self, (size_t)(self->last - self->first) + count);
+    size_t capacity = std_vector_Grow_to_FixedString_64(self, (size_t)(self->_Mylast - self->_Myfirst) + count);
     FixedString64* newvec = (FixedString64*)bnet_impl_Memory_s_allocator(capacity * sizeof(FixedString64));
     FixedString64* ptr = newvec;
     try
     {
       FixedStringAlloc al;
-      ptr = std_Uninit_move_FixedString_64(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
+      ptr = std_Uninit_move_FixedString_64(self->_Myfirst, where.ptr, newvec, al, ValType(self->_Myfirst), PtrCat(self->_Myfirst, newvec));
       ptr = std_Uninit_copy_FixedString_64(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_FixedString_64(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
+      std_Uninit_move_FixedString_64(where.ptr, self->_Mylast, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
     }
     catch (...)
     {
@@ -8507,22 +8507,22 @@ void std_vector_Insert_FixedString_64(FixedStringVector* self, FixedStringIter w
       bnet_impl_detail_ToValue_ctor_helper(newvec);
       throw;
     }
-    count += self->last - self->first;
-    if (self->first != 0)
+    count += self->_Mylast - self->_Myfirst;
+    if (self->_Myfirst != 0)
     {
-      std_vector_Destroy_FixedString_64(self, self->first, self->last);
-      bnet_impl_detail_ToValue_ctor_helper(self->first);
+      std_vector_Destroy_FixedString_64(self, self->_Myfirst, self->_Mylast);
+      bnet_impl_detail_ToValue_ctor_helper(self->_Myfirst);
     }
-    self->end = newvec + capacity;
-    self->last = newvec + count;
-    self->first = newvec;
+    self->_Myend = newvec + capacity;
+    self->_Mylast = newvec + count;
+    self->_Myfirst = newvec;
   }
   else
   {
     FixedStringAlloc al;
-    std_Uninit_copy_FixedString_64(first, last, self->last, al, PtrCat(first.ptr, self->last));
-    std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(where.ptr, self->last, self->last + count);
-    self->last += count;
+    std_Uninit_copy_FixedString_64(first, last, self->_Mylast, al, PtrCat(first.ptr, self->_Mylast));
+    std_rotate_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char(where.ptr, self->_Mylast, self->_Mylast + count);
+    self->_Mylast += count;
   }
 }
 }   // namespace ns_std_vector_Insert_FixedString_64
@@ -8536,35 +8536,35 @@ struct NonscalarPtrTag { };               // src: reasoned
 inline NonscalarPtrTag PtrCat(FixedString64*&, FixedString64*&) { NonscalarPtrTag cat; return cat; }  // src: reasoned (VC11 _Ptr_cat)
 inline FixedString64* ValType(FixedString64*) { return 0; }  // src: reasoned (VC11 _Val_type)
 struct FixedStringIter { FixedString64* ptr; };  // src: reasoned (vector iterator)
-struct FixedStringVector { FixedString64* first; FixedString64* last; FixedString64* end; };
+struct std_vector { FixedString64* _Myfirst; FixedString64* _Mylast; FixedString64* _Myend; };
 extern void* (*bnet_impl_Memory_s_allocator)(size_t);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 
-size_t std_vector_Grow_to_FixedString_128(FixedStringVector* self, size_t count);
+size_t std_vector_Grow_to_FixedString_128(std_vector* self, size_t count);
 FixedString64* std_Uninit_move_FixedString_128(FixedString64* first, FixedString64* last, FixedString64* dest, FixedStringAlloc& al, FixedString64* valType, NonscalarPtrTag tag);
 FixedString64* std_Uninit_copy_FixedString_128(FixedStringIter first, FixedStringIter last, FixedString64* dest, FixedStringAlloc& al, NonscalarPtrTag tag);
 void std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(FixedString64* first, FixedString64* mid, FixedString64* last);
-void std_vector_Destroy_FixedString_128(FixedStringVector* self, FixedString64* first, FixedString64* last);
+void std_vector_Destroy_FixedString_128(std_vector* self, FixedString64* first, FixedString64* last);
 namespace std { __declspec(noreturn) __declspec(dllimport) void __cdecl _Xlength_error(const char*); }
 
-void std_vector_Insert_FixedString_128(FixedStringVector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
+void std_vector_Insert_FixedString_128(std_vector* self, FixedStringIter where, FixedStringIter first, FixedStringIter last)
 {
   size_t count = last.ptr - first.ptr;
   if (count == 0)
     ;
-  else if ((size_t)(self->end - self->last) < count)
+  else if ((size_t)(self->_Myend - self->_Mylast) < count)
   {
-    if (0x199999999999999ull - (size_t)(self->last - self->first) < count)
+    if (0x199999999999999ull - (size_t)(self->_Mylast - self->_Myfirst) < count)
       std::_Xlength_error("vector<T> too long");
-    size_t capacity = std_vector_Grow_to_FixedString_128(self, (size_t)(self->last - self->first) + count);
+    size_t capacity = std_vector_Grow_to_FixedString_128(self, (size_t)(self->_Mylast - self->_Myfirst) + count);
     FixedString64* newvec = (FixedString64*)bnet_impl_Memory_s_allocator(capacity * sizeof(FixedString64));
     FixedString64* ptr = newvec;
     try
     {
       FixedStringAlloc al;
-      ptr = std_Uninit_move_FixedString_128(self->first, where.ptr, newvec, al, ValType(self->first), PtrCat(self->first, newvec));
+      ptr = std_Uninit_move_FixedString_128(self->_Myfirst, where.ptr, newvec, al, ValType(self->_Myfirst), PtrCat(self->_Myfirst, newvec));
       ptr = std_Uninit_copy_FixedString_128(first, last, ptr, al, PtrCat(first.ptr, ptr));
-      std_Uninit_move_FixedString_128(where.ptr, self->last, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
+      std_Uninit_move_FixedString_128(where.ptr, self->_Mylast, ptr, al, ValType(where.ptr), PtrCat(where.ptr, ptr));
     }
     catch (...)
     {
@@ -8572,22 +8572,22 @@ void std_vector_Insert_FixedString_128(FixedStringVector* self, FixedStringIter 
       bnet_impl_detail_ToValue_ctor_helper(newvec);
       throw;
     }
-    count += self->last - self->first;
-    if (self->first != 0)
+    count += self->_Mylast - self->_Myfirst;
+    if (self->_Myfirst != 0)
     {
-      std_vector_Destroy_FixedString_128(self, self->first, self->last);
-      bnet_impl_detail_ToValue_ctor_helper(self->first);
+      std_vector_Destroy_FixedString_128(self, self->_Myfirst, self->_Mylast);
+      bnet_impl_detail_ToValue_ctor_helper(self->_Myfirst);
     }
-    self->end = newvec + capacity;
-    self->last = newvec + count;
-    self->first = newvec;
+    self->_Myend = newvec + capacity;
+    self->_Mylast = newvec + count;
+    self->_Myfirst = newvec;
   }
   else
   {
     FixedStringAlloc al;
-    std_Uninit_copy_FixedString_128(first, last, self->last, al, PtrCat(first.ptr, self->last));
-    std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(where.ptr, self->last, self->last + count);
-    self->last += count;
+    std_Uninit_copy_FixedString_128(first, last, self->_Mylast, al, PtrCat(first.ptr, self->_Mylast));
+    std_rotate_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(where.ptr, self->_Mylast, self->_Mylast + count);
+    self->_Mylast += count;
   }
 }
 }   // namespace ns_std_vector_Insert_FixedString_128

@@ -56,13 +56,13 @@ public:
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy> class BSTSmartPointer {
 public:
-  T *ptr;
+  T *pPtr;
   void assign(T *next) {
-    T *old = ptr;
+    T *old = pPtr;
     if (next != old) {
       if (next)
         _InterlockedIncrement(&next->geometry.refCount);
-      ptr = next;
+      pPtr = next;
       if (old && !_InterlockedDecrement(&old->geometry.refCount))
         delete old;
     }
@@ -71,7 +71,7 @@ public:
 typedef BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> NavMeshPtr;
 struct NavMeshList : BSTArrayHeapAllocator, BSTArrayBase {
   NavMesh *at(unsigned i) const {
-    return static_cast<NavMeshPtr *>(data)[i].ptr;
+    return static_cast<NavMeshPtr *>(data)[i].pPtr;
   }
 };
 struct ReferenceLock {

@@ -76,12 +76,12 @@ struct LocalSubBehaviorLoadedQueryFunctor
 {
     LocalSubBehaviorLoadedQueryFunctor(const BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16> >& arHandles,
                                            const IO_TASK_PRIORITY& arePriority)
-        : HandlesA(arHandles), ePriority(arePriority), bResult(true)
+        : HandleContainer(arHandles), ePriorityC(arePriority), bResult(true)
     {
     }
 
-    BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16> > HandlesA;   // 00
-    IO_TASK_PRIORITY ePriority;                                            // 20
+    BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16> > HandleContainer;   // 00
+    IO_TASK_PRIORITY ePriorityC;                                            // 20
     bool bResult;                                                          // 24
 };
 
@@ -89,7 +89,7 @@ struct LocalSubBehaviorLoadedQueryFunctor
 template <class F>
 struct VisithkbGraphFunctor
 {
-    F* pFunctor;
+    F* rFunctor;
 };
 
 // src: PC_PDB_2019 (BSAnimationGraphManager)

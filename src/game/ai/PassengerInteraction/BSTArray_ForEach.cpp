@@ -69,7 +69,7 @@ public:
 
 struct FindOccupiedSeat
 {
-    TESForm**& ppFurniture;
+    TESForm**& arFunctor;
 };
 
 TESForm* TESForm_GetFormByEditorID_BSFixedString(const BSFixedString& editorID) throw();

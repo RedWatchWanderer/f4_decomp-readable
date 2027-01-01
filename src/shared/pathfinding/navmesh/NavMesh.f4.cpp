@@ -343,7 +343,7 @@ extern TES* tes_2;
 
 class NavMesh {
     unsigned char meshState[0x210];
-    NavMeshInfo* meshInfo;
+    NavMeshInfo* pNavmeshInfo;
 
 public:
     bool UpdateNavMeshInfo();
@@ -352,17 +352,17 @@ public:
 // src: PC_PDB_2019 0x14073e3f0
 bool NavMesh::UpdateNavMeshInfo()
 {
-    if (!meshInfo) {
+    if (!pNavmeshInfo) {
         void* storage = MemoryManager::GetSingleton()->Allocate(sizeof(NavMeshInfo), 0, false);
         NavMeshInfo* pnavInfo = storage ? new (storage) NavMeshInfo : nullptr;
         pnavInfo->CreateFromNavMesh(*this);
         pnavInfo->SetNavMesh(this);
         tes_2->GetNavMeshInfoMap()->AddNavMeshInfo(pnavInfo);
-        meshInfo = pnavInfo;
+        pNavmeshInfo = pnavInfo;
     } else {
-        meshInfo->CreateFromNavMesh(*this);
+        pNavmeshInfo->CreateFromNavMesh(*this);
     }
-    return !meshInfo->IsIsolated();
+    return !pNavmeshInfo->IsIsolated();
 }
 }   // namespace ns_NavMesh_UpdateNavMeshInfo
 
@@ -580,9 +580,9 @@ public:
 
 struct BSNavmeshTriangleEdgePortal
 {
-    uint32_t NavMeshID;
+    uint32_t OtherMeshID;
     uint16_t sTriangle;
-    uint8_t cEdgeIndex;
+    uint8_t EdgeIndex;
 };
 
 struct BSNavmeshEdgeExtraInfo
@@ -661,7 +661,7 @@ void NavMesh::FixPortalsFromTriangleRemoval(BSTSmartPointer<NavMesh, BSTSmartPoi
 
     for (uint16_t i = 0; i < apNavmesh->ExtraEdgeInfo.size; ++i) {
         BSNavmeshEdgeExtraInfo& edge = apNavmesh->ExtraEdgeInfo[i];
-        if (edge.Portal.NavMeshID == apNavmesh->GetNavMeshID() && edge.Portal.sTriangle != 0xFFFF) {
+        if (edge.Portal.OtherMeshID == apNavmesh->GetNavMeshID() && edge.Portal.sTriangle != 0xFFFF) {
             if (aTriIndex == edge.Portal.sTriangle) {
                 apNavmesh->DeleteExtraEdgeInfo(i);
                 --i;
@@ -690,7 +690,7 @@ void NavMesh::FixPortalsFromTriangleRemoval(BSTSmartPointer<NavMesh, BSTSmartPoi
                 NavMesh* pOther = 0;
                 for (uint16_t e = 0; e < pOther->ExtraEdgeInfo.size; ++e) {
                     BSNavmeshEdgeExtraInfo& edge = pOther->ExtraEdgeInfo[e];
-                    if (edge.Portal.NavMeshID == apNavmesh->GetNavMeshID() && edge.Portal.sTriangle != 0xFFFF) {
+                    if (edge.Portal.OtherMeshID == apNavmesh->GetNavMeshID() && edge.Portal.sTriangle != 0xFFFF) {
                         if (aTriIndex == edge.Portal.sTriangle) {
                             pOther->DeleteExtraEdgeInfo(e);
                             --e;
@@ -715,7 +715,7 @@ namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_ForEach_Transformer 
 
 class NiMatrix3 {
 public:
-    float entry[3][4];
+    float m_pEntry[3][4];
     static void TransformVertices(const NiMatrix3&, const NiPoint3&, unsigned, const NiPoint3*, NiPoint3*);
 };
 class NiTransform { public: NiMatrix3 rotate; NiPoint3 translate; float scale; };

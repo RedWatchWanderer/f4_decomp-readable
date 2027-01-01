@@ -118,11 +118,11 @@ struct LOADED_REF_DATA
 {
     // src: reasoned names: bit 6 is set while the reference is in its cell's animated-reference queue; bit 13 (meaning
     // unknown) keeps it queued while the setting bUseAttachRefController_uValue_str is on
-    bool IsAnimated() const { return (usFlags >> 6) & 1; }
-    bool IsFlag13Set() const { return (usFlags >> 13) & 1; }
+    bool IsAnimated() const { return (iFlags >> 6) & 1; }
+    bool IsFlag13Set() const { return (iFlags >> 13) & 1; }
 
     char cPad00[0x20];
-    unsigned short usFlags;   // 0x20
+    unsigned short iFlags;   // 0x20
 };
 
 // src: PC_PDB_2019 (TESObjectREFR, 0x110 bytes); the virtual functions after TESForm's are numbered up to the one used

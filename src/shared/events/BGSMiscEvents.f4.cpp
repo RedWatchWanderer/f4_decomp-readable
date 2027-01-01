@@ -206,7 +206,7 @@ struct Unknown_Entry {
     Unknown_Entry(uint32_t kind, const char* name, const char* text);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 
@@ -327,7 +327,7 @@ struct Unknown_Entry {
     Unknown_Entry(uint32_t kind, const char* name, const char* text);
 
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t Name_pString;
     uint64_t unk10;
 };
 

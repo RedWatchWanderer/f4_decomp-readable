@@ -96,13 +96,13 @@ extern bool TESFile_NextChunk(TESFile *self);
 
 struct KeywordEntry {
   void Set(const BGSScene *const &aKey, BGSKeywordForm *const &aValue, KeywordEntry *link) {
-    key = aKey;
-    value = aValue;
-    next = link;
+    Key = aKey;
+    Value = aValue;
+    pNext = link;
   }
-  const BGSScene *key;
-  BGSKeywordForm *value;
-  KeywordEntry *next;
+  const BGSScene *Key;
+  BGSKeywordForm *Value;
+  KeywordEntry *pNext;
 };
 struct KeywordTable;
 // Rehash takes the same table object as the insertion it retries.
@@ -118,13 +118,13 @@ struct KeywordTable {
     KeywordEntry *match = 0;
     if (entries) {
       KeywordEntry *e = &entries[hash & (capacity - 1)];
-      if (e && e->next) {
+      if (e && e->pNext) {
         do {
-          if (e->key == key) {
+          if (e->Key == key) {
             match = e;
             break;
           }
-          e = e->next;
+          e = e->pNext;
         } while (e && e != sentinel);
       }
     }
@@ -143,34 +143,34 @@ bool BSTScatterTableKernel_SetAt_BGSScene_BGSKeywordForm_NoOpPreviousValueFuncto
   bool result = false;
   if (apTable) {
     KeywordEntry *slot = &apTable[(self->capacity - 1) & size_t(auiHashValue)];
-    if (!slot->next) {
+    if (!slot->pNext) {
       slot->Set(aKey, aValue, self->sentinel);
       --self->freeCount;
       result = true;
     } else {
       KeywordEntry *current = slot;
       do {
-        if (current->key == aKey) {
-          current->value = aValue;
+        if (current->Key == aKey) {
+          current->Value = aValue;
           result = true;
           break;
         }
-        current = current->next;
+        current = current->pNext;
       } while (current != self->sentinel);
       if (!result) {
         KeywordEntry *available = BSTScatterTableKernel_GetNewEntry_BGSScene_BGSKeywordForm(self, apTable);
         if (available) {
           unsigned hash;
-          BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(slot->key), 0);
+          BSCRC32_GenerateCRC_uint64(hash, reinterpret_cast<size_t>(slot->Key), 0);
           KeywordEntry *head = &apTable[(self->capacity - 1) & size_t(hash)];
           if (slot == head) {
-            available->Set(aKey, aValue, slot->next);
-            slot->next = available;
+            available->Set(aKey, aValue, slot->pNext);
+            slot->pNext = available;
           } else {
-            while (head->next != slot)
-              head = head->next;
+            while (head->pNext != slot)
+              head = head->pNext;
             memcpy_s(available, sizeof(KeywordEntry), slot, sizeof(KeywordEntry));
-            head->next = available;
+            head->pNext = available;
             slot->Set(aKey, aValue, self->sentinel);
           }
           result = true;
@@ -185,8 +185,8 @@ extern unsigned uiActorProgressionFlagDefaults;
 extern const unsigned short TESQuestStage_usInvalidStageIndexC;
 
 struct QuestStages {
-  unsigned short usBegin, usEnd;
-  QuestStages() : usBegin(TESQuestStage_usInvalidStageIndexC), usEnd(TESQuestStage_usInvalidStageIndexC) {}
+  unsigned short usBeginStageID, usEndStageID;
+  QuestStages() : usBeginStageID(TESQuestStage_usInvalidStageIndexC), usEndStageID(TESQuestStage_usInvalidStageIndexC) {}
 };
 
 enum SceneChunk {
@@ -224,7 +224,7 @@ bool BGSScene::Load(TESFile *apFile) {
   BGSKeywordForm *pKeywordData = 0;
   KeywordEntry *pEntry = BGSScene_AllKeywordDataMap_at_8.Find(this);
   if (pEntry)
-    pKeywordData = pEntry->value;
+    pKeywordData = pEntry->Value;
   do {
     int chunk = TESFile_GetTESChunk(apFile);
     if (!chunk)
@@ -349,7 +349,7 @@ bool BGSScene::Load(TESFile *apFile) {
     case kSCQS: {
       QuestStages kdata;
       TESFile_GetChunkData_uint(apFile, &kdata, 4);
-      BGSScene_SetQuestStages(this, kdata.usBegin, kdata.usEnd);
+      BGSScene_SetQuestStages(this, kdata.usBeginStageID, kdata.usEndStageID);
       break;
     }
     case kNEXT:

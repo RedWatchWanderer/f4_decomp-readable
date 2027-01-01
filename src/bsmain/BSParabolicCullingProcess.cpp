@@ -129,12 +129,12 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 // src: RTTI (??_7BSParabolicCullingProcess@@6B@ at BSParabolicCullingProcess_vftable, the vtable this teardown installs).
@@ -145,16 +145,16 @@ extern const void* BSParabolicCullingProcess_vftable;
 struct BSParabolicCullingProcess
 {
 	const void* m_vtable;  // 000
-	uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040;  // 008-047
+	uint64_t unk008, m_pkVisibleSet, m_pkCamera, unk020, unk028, unk030, unk038, unk040;  // 008-047
 	uint64_t unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080;  // 048-087
 	uint64_t unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8, unk0C0;  // 088-0C7
 	uint64_t unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, unk100;  // 0C8-107
-	uint64_t unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140;  // 108-147
-	uint64_t unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180;  // 148-187
-	uint64_t unk188, unk190, unk198, unk1A0;                                  // 188-1A7
-	NiPointer<NiRefObject> m_object1A8;  // 1A8
+	uint64_t unk108, unk110, unk118, unk120, unk128, unk130, kRoomSharedMap_pTerminator, unk140;  // 108-147
+	uint64_t kRoomSharedMap_pTable, pPortalGraphEntry, unk158, unk160, unk168, unk170, unk178, unk180;  // 148-187
+	uint64_t pCompoundFrustum, spAccumulator, unk198, unk1A0;                                  // 188-1A7
+	NiPointer<NiRefObject> spBackAccumulator;  // 1A8
 	uint64_t unk1B0, unk1B8, unk1C0, unk1C8, unk1D0;  // 1B0-1D7
-	NiPointer<NiRefObject> m_object1D8;  // 1D8
+	NiPointer<NiRefObject> spOwnedCamera;  // 1D8
 
 	void BSParabolicCullingProcess_dtor();
 	void BSCullingProcess_dtor();
@@ -165,8 +165,8 @@ struct BSParabolicCullingProcess
 void BSParabolicCullingProcess::BSParabolicCullingProcess_dtor()
 {
 	m_vtable = &BSParabolicCullingProcess_vftable;
-	m_object1D8.Release();
-	m_object1A8.Release();
+	spOwnedCamera.Release();
+	spBackAccumulator.Release();
 	BSCullingProcess_dtor();
 }
 }   // namespace ns_BSParabolicCullingProcess_dtor
@@ -288,27 +288,27 @@ void BSParabolicCullingProcess::Process(NiAVObject *apObject) {
 }   // namespace ns_BSParabolicCullingProcess_Process
 
 // @f4 0x142977510  bsmain/BSParabolicCullingProcess.cpp:194
-struct Worker { char fields[0x160]; char view; };
+struct Worker { char fields[0x160]; unsigned char m_kViewFrustum[0x1c]; };
 struct Hook { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void StartAccumulating(Worker*); };
 struct Context;
 struct Handler { void NiAVObject_Cull(Context*); };
 struct Context {
- void* p0; void* p8; void* temporary; Worker* worker;
- char fields20[0x7c]; unsigned count; char fieldsa0[0xf0]; Hook* hook;
+ void* p0; void* p8; void* m_pkVisibleSet; Worker* m_pkCamera;
+ char fields20[0x7c]; unsigned m_kPlanes_m_uiActivePlanes; char fieldsa0[0xf0]; Hook* spAccumulator;
  void NiCullingProcess_SetFrustum(void*);
  void BSParabolicCullingProcess_Process(Worker* current,Handler* handler,void* replacement);
 };
 // src: ordered context save/invoke/restore structure corroborated by NiCullingProcess reference.
 void Context::BSParabolicCullingProcess_Process(Worker* current,Handler* handler,void* replacement) {
  if(current && handler) {
-  worker=current;
-  NiCullingProcess_SetFrustum(&current->view);
+  m_pkCamera=current;
+  NiCullingProcess_SetFrustum(current->m_kViewFrustum);
   void* pkSaveVisibleSet=0;
-  count=0;
-  if(replacement) { pkSaveVisibleSet=temporary; temporary=replacement; }
-  if(!temporary && hook)hook->StartAccumulating(current);
+  m_kPlanes_m_uiActivePlanes=0;
+  if(replacement) { pkSaveVisibleSet=m_pkVisibleSet; m_pkVisibleSet=replacement; }
+  if(!m_pkVisibleSet && spAccumulator)spAccumulator->StartAccumulating(current);
   handler->NiAVObject_Cull(this);
-  if(replacement)temporary=pkSaveVisibleSet;
+  if(replacement)m_pkVisibleSet=pkSaveVisibleSet;
  }
 }
 
@@ -330,14 +330,14 @@ public:
 class NiMatrix3
 {
 public:
-    float m_pfEntries[3][4];
+    float m_pEntry[3][4];
 };
 
 class NiTransform
 {
 public:
-    NiMatrix3 m_kRotate;
-    NiPoint3 m_kTranslate;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
     float m_fScale;
 };
 
@@ -410,8 +410,8 @@ public:
 
     unsigned long long unk00;
     unsigned long long unk08;
-    unsigned long long unk10;
-    NiCamera* spCamera;
+    unsigned long long m_pkVisibleSet;
+    NiCamera* m_pkCamera;
     unsigned long long unk20;
     unsigned long long unk28;
     unsigned long long unk30;
@@ -448,18 +448,18 @@ public:
     unsigned long long unk120;
     unsigned long long unk128;
     unsigned long long unk130;
-    unsigned long long unk138;
+    unsigned long long kRoomSharedMap_pTerminator;
     unsigned long long unk140;
-    unsigned long long unk148;
-    unsigned long long unk150;
+    unsigned long long kRoomSharedMap_pTable;
+    unsigned long long pPortalGraphEntry;
     unsigned long long unk158;
     unsigned long long unk160;
     unsigned long long unk168;
     unsigned long long unk170;
     unsigned long long unk178;
     unsigned long long unk180;
-    unsigned long long unk188;
-    unsigned long long unk190;
+    unsigned long long pCompoundFrustum;
+    unsigned long long spAccumulator;
     unsigned long long unk198;
     float fCameraRadius;
     unsigned long long spBackAccumulator;
@@ -472,20 +472,20 @@ public:
 
 void BSParabolicCullingProcess::SetCamera(NiCamera* apCamera, float afRadius, bool abOwnCamera)
 {
-    spCamera = apCamera;
+    m_pkCamera = apCamera;
 
     if (abOwnCamera && spOwnedCamera.m_pObject == 0)
         spOwnedCamera = apCamera;
 
-    kCameraPlane = NiPlane(NiPoint3(apCamera->m_kWorld.m_kRotate.m_pfEntries[0][0],
-                                    apCamera->m_kWorld.m_kRotate.m_pfEntries[0][1],
-                                    apCamera->m_kWorld.m_kRotate.m_pfEntries[0][2]),
-                           apCamera->m_kWorld.m_kTranslate);
-    kCameraBound.m_kCenter = apCamera->m_kWorld.m_kTranslate;
+    kCameraPlane = NiPlane(NiPoint3(apCamera->m_kWorld.m_Rotate.m_pEntry[0][0],
+                                    apCamera->m_kWorld.m_Rotate.m_pEntry[0][1],
+                                    apCamera->m_kWorld.m_Rotate.m_pEntry[0][2]),
+                           apCamera->m_kWorld.m_Translate);
+    kCameraBound.m_kCenter = apCamera->m_kWorld.m_Translate;
     (&kCameraBound.m_fRadius)[0] = afRadius;
     fCameraRadius = afRadius;
     m_kPlanes_m_uiActivePlanes = 0;
-    (void)apCamera->m_kWorld.m_kRotate.m_pfEntries[0][3];
+    (void)apCamera->m_kWorld.m_Rotate.m_pEntry[0][3];
 }
 }   // namespace ns_BSParabolicCullingProcess_SetCamera
 
@@ -494,13 +494,13 @@ void BSParabolicCullingProcess::SetCamera(NiCamera* apCamera, float afRadius, bo
 struct RefObject {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 // An object holding a counted pointer at +0x1a8.  src: reasoned name
 struct Holder {
     char unknown000[0x1a8];
-    RefObject* object;
+    RefObject* spBackAccumulator;
 
     void BSParabolicCullingProcess_SetBackAccumulator(RefObject* other);
 };
@@ -508,12 +508,12 @@ struct Holder {
 // Takes a reference to the new object and releases the old one.
 void Holder::BSParabolicCullingProcess_SetBackAccumulator(RefObject* other)
 {
-    RefObject* old = object;
+    RefObject* old = spBackAccumulator;
     if (old != other) {
         if (other)
-            _InterlockedIncrement(&other->refCount);
-        object = other;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            _InterlockedIncrement(&other->m_uiRefCount);
+        spBackAccumulator = other;
+        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
             old->DeleteThis();
     }
 }
@@ -631,29 +631,29 @@ public:
     void* unk178;
     void* unk180;
     BSCompoundFrustum* pCompoundFrustum;
-    NiAccumulator* frontCuller;   // 190
+    NiAccumulator* spAccumulator;   // 190
     void* unk198;
     void* unk1A0;
-    NiAccumulator* backCuller;    // 1A8
+    NiAccumulator* spBackAccumulator;    // 1A8
     void* unk1B0;
     void* unk1B8;
     void* unk1C0;
     void* unk1C8;
-    uint32_t hemispheres;                     // 1D0 (1 front, 2 back, 3 both)
+    uint32_t uiAppendState;                     // 1D0 (1 front, 2 back, 3 both)
 };
 
 // src: RTTI (slot 27 of BSParabolicCullingProcess's vtable) and a reasoned name. Hands the object to the front and/or
 // back hemisphere culler, as the process is set up.
 void Process(BSParabolicCullingProcess* process, NiAVObject* kVisible)
 {
-    if (process->hemispheres == 1 || process->hemispheres == 3) {
-        if (process->frontCuller) {
-            process->frontCuller->RegisterObject(kVisible);
+    if (process->uiAppendState == 1 || process->uiAppendState == 3) {
+        if (process->spAccumulator) {
+            process->spAccumulator->RegisterObject(kVisible);
         }
     }
-    if (process->hemispheres == 2 || process->hemispheres == 3) {
-        if (process->backCuller) {
-            process->backCuller->RegisterObject(kVisible);
+    if (process->uiAppendState == 2 || process->uiAppendState == 3) {
+        if (process->spBackAccumulator) {
+            process->spBackAccumulator->RegisterObject(kVisible);
         }
     }
 }
@@ -684,25 +684,25 @@ extern "C" void BSParabolicCullingProcess_DoParabolicCulling(BSParabolicCullingP
 // @f4 0x142977870  bsmain/BSParabolicCullingProcess.cpp:343
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSOcclusionPlane {
 // The two-float extent pair stored at offset 0x60 of the input record.
-struct Extents { float first, second; };
+struct NiPoint2 { float x, y; };
 
 // Input record, reconstructed from the field offsets this function reads.
-struct CullInput {
+struct BSOcclusionPlane {
     char reserved0[0x10];
     float position[3];       // 0x10
     char reserved1[0x44];    // up to 0x60
-    Extents extents;         // 0x60
+    NiPoint2 kHalfExtents;         // 0x60
 };
 
 // The bounding sphere handed to the next culling stage.
-struct CullSphere {
+struct NiBound {
     float x, y, z;
     float radius;
 };
 
 struct CullVtable {
     void* slots[31];
-    void (*accept)(void*, const CullSphere&);
+    void (*accept)(void*, const NiBound&);
 };
 
 // BSParabolicCullingProcess.  src: RTTI (class key ??_R0?AVBSParabolicCullingProcess@@@8,
@@ -710,18 +710,18 @@ struct CullVtable {
 struct BSParabolicCullingProcess {
     CullVtable* vtable;
 
-    void Process(const CullInput* input);
+    void Process(const BSOcclusionPlane* input);
 };
 
 // Take the larger of the two extents as the sphere radius.
-static inline float largerExtent(Extents e) {
-    return e.first > e.second ? e.first : e.second;
+static inline float largerExtent(NiPoint2 e) {
+    return e.x > e.y ? e.x : e.y;
 }
 
-void BSParabolicCullingProcess::Process(const CullInput* aPlane) {
-    float radius = largerExtent(aPlane->extents);
+void BSParabolicCullingProcess::Process(const BSOcclusionPlane* aPlane) {
+    float radius = largerExtent(aPlane->kHalfExtents);
 
-    CullSphere kbound;
+    NiBound kbound;
     kbound.x = aPlane->position[0];
     kbound.y = aPlane->position[1];
     kbound.z = aPlane->position[2];
@@ -734,18 +734,18 @@ void BSParabolicCullingProcess::Process(const CullInput* aPlane) {
 // @f4 0x1429778e0  bsmain/BSParabolicCullingProcess.cpp:357
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound {
 // src: modding community (NiPoint3); the query block is a reasoned layout (a point and a zeroed word)
-struct ParabolicPoint3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
 };
 
-struct ParabolicQuery {
-    ParabolicPoint3 center;  // 00
+struct NiBound {
+    NiPoint3 m_kCenter;  // 00
     uint32_t unk0C;          // 0C (zeroed)
 };
 
-extern ParabolicPoint3 NiPoint3_ZERO;  // the point every query starts from
+extern NiPoint3 NiPoint3_ZERO;  // the point every query starts from
 
 // src: modding community (NiAVObject: slot 46 fills the query block)
 class BSMultiBoundShape {
@@ -796,7 +796,7 @@ public:
     virtual void Slot43();
     virtual void WithinFrustum();
     virtual void CompletelyWithinFrustum();
-    virtual void GetNiBound(ParabolicQuery& query);  // slot 46
+    virtual void GetNiBound(NiBound& query);  // slot 46
 };
 
 // src: reasoned layout from this function: the argument, its object at +0x18
@@ -839,18 +839,18 @@ public:
     virtual void AppendNonAccum();
     virtual void Slot29();
     virtual void Slot30();
-    virtual bool TestBaseVisibility(ParabolicQuery& query);  // slot 31
+    virtual bool TestBaseVisibility(NiBound& query);  // slot 31
 };
 
 // src: RTTI (slot 29 of BSParabolicCullingProcess's vtable); the function's name is not known. Builds the argument
 // object's query block from the start point (slot 46) and hands it to the process's slot 31.
 void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(BSParabolicCullingProcess* process, BSMultiBound& aBound)
 {
-    ParabolicQuery kbound;
+    NiBound kbound;
     kbound.unk0C = 0;
-    kbound.center.x = NiPoint3_ZERO.x;
-    kbound.center.y = NiPoint3_ZERO.y;
-    kbound.center.z = NiPoint3_ZERO.z;
+    kbound.m_kCenter.x = NiPoint3_ZERO.x;
+    kbound.m_kCenter.y = NiPoint3_ZERO.y;
+    kbound.m_kCenter.z = NiPoint3_ZERO.z;
     aBound.spShape->GetNiBound(kbound);
     process->TestBaseVisibility(kbound);
 }

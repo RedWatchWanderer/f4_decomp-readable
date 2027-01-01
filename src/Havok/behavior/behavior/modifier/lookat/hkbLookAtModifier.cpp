@@ -47,7 +47,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -148,7 +148,7 @@ struct Object2;
 struct hkbLookAtModifier
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
     unsigned char m60; // +0x60
 };
@@ -157,14 +157,14 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
     unsigned char m60; // +0x60
     uint8_t pad61[0x75];
-    unsigned char md6; // +0xd6
+    unsigned char m_isTargetInsideLimitCone; // +0xd6
     uint8_t padd7[0x9];
-    __m128 me0; // +0xe0
-    int mf0; // +0xf0
+    __m128 m_lookAtLastTargetWS; // +0xe0
+    int m_lookAtWeight; // +0xf0
 };
 
 
@@ -178,11 +178,11 @@ void* hkbLookAtModifier_ctor(Object2* apArg1, hkbLookAtModifier* mod)
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = mod->m50;
+    apArg1->m_enable = mod->m_enable;
     apArg1->m0 = hkbLookAtModifier_vftable;
-    (&apArg1->md6)[0] = 0;
-    apArg1->me0 = g_vectorfConstants_2_m128_f32_0;
-    (&apArg1->mf0)[0] = 0;
+    (&apArg1->m_isTargetInsideLimitCone)[0] = 0;
+    apArg1->m_lookAtLastTargetWS = g_vectorfConstants_2_m128_f32_0;
+    (&apArg1->m_lookAtWeight)[0] = 0;
     hkString_memCpy(&apArg1->m60, &mod->m60, 0x76);
     return apArg1;
 }

@@ -580,7 +580,7 @@ public:
     bool CheckActivateParentLoop();
 
     unsigned char pad_0030[0xd0];
-    ExtraDataList* pExtraList; // +0x100
+    ExtraDataList* spExtraList; // +0x100
 };
 
 static inline TESObjectREFR* LookupRefByFormID(unsigned int auiFormID)
@@ -602,7 +602,7 @@ bool TESObjectREFR::CheckActivateParentLoop()
     BSTScrapHashMap<unsigned int, bool> checkedmap;
     BSSimpleList<TESObjectREFR*> todoList;
 
-    BSSimpleList<REF_ACTIVATE_DATA*>* pList = pExtraList->GetActivateParentList();
+    BSSimpleList<REF_ACTIVATE_DATA*>* pList = spExtraList->GetActivateParentList();
     if (pList)
     {
         BSSimpleList<REF_ACTIVATE_DATA*>* pIter = pList;
@@ -637,7 +637,7 @@ bool TESObjectREFR::CheckActivateParentLoop()
         else
         {
             checkedmap.SetAt(pCurr->GetFormID(), true);
-            BSSimpleList<REF_ACTIVATE_DATA*>* pParentList = pCurr->pExtraList->GetActivateParentList();
+            BSSimpleList<REF_ACTIVATE_DATA*>* pParentList = pCurr->spExtraList->GetActivateParentList();
             if (pParentList)
             {
                 BSSimpleList<REF_ACTIVATE_DATA*>* pIter = pParentList;

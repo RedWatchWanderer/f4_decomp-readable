@@ -98,10 +98,10 @@ typedef hkHandle<hkUint16, 0xffff, hkTaskGraph::TaskIdDiscriminant> hkTaskId;
 
 struct hknpIdxRange
 {
-    __forceinline void setEmpty() { m_start = -1; m_size = 0; }
+    __forceinline void setEmpty() { m_start = -1; m_numElements = 0; }
 
     int m_start;
-    int m_size;
+    int m_numElements;
 };
 
 template <typename T>
@@ -198,8 +198,8 @@ class hknpDeactivationState;
 class hknpDeactivationManager
 {
 public:
-    hknpWorld* m_data0;
-    hknpDeactivationState* m_solverVelOkToDeactivate;
+    hknpWorld* m_world;
+    hknpDeactivationState* m_deactivationStates_m_data;
     hkUint8 m_data1[0x38 - 0x10];
     hkUint8 m_bodyLinks[0x10];
 };
@@ -208,7 +208,7 @@ class hknpSpaceSplitter
 {
 public:
     hkUint8 m_data[0x1c];
-    int m_numCells;
+    int m_numGridCells;
 };
 
 class hknpThreadSafetyCheck
@@ -260,7 +260,7 @@ public:
     __forceinline hknpSpaceSplitter* getSpaceSplitter() { hknpThreadSafetyReadScope scope(m_threadSafetyCheck); return m_spaceSplitter; }
     __forceinline hkBool32 isDeactivationEnabled() { hknpThreadSafetyReadScope scope(m_threadSafetyCheck); return m_deactivationEnabled ? 1 : 0; }
     __forceinline hknpBodyQualityLibrary* getEventDispatcher() { hknpThreadSafetyReadScope scope(m_threadSafetyCheck); return m_eventDispatcher; }
-    __forceinline hknpMotionPropertiesLibrary* getShapeInfo() { hknpThreadSafetyReadScope scope(m_threadSafetyCheck); return m_shapeInfo; }
+    __forceinline hknpMotionPropertiesLibrary* getShapeInfo() { hknpThreadSafetyReadScope scope(m_threadSafetyCheck); return m_motionPropertiesLibrary; }
     __forceinline const hkArray<hknpBodyId>& getActiveBodies() { hknpThreadSafetyWriteScope scope(m_threadSafetyCheck); return m_bodyManager.getActiveBodies(); }
 
     hkUint8 m_data0[0x10];
@@ -272,20 +272,20 @@ public:
     hkUint8 m_data3[0xe0 - 0xd9];
     hknpMotion* m_motions;
     hkUint8 m_data4[0x128 - 0xe8];
-    hknpConstraint* m_constraints;
+    hknpConstraint* m_constraintManager_m_constraintBuffer;
     hkUint8 m_data5[0x170 - 0x130];
     hknpSpaceSplitter* m_spaceSplitter;
-    hkUint8 m_data6[0x180 - 0x178];
+    hkUint8 m_broadPhase[0x180 - 0x178];
     hkUint8 m_intSpaceUtil[0x330 - 0x180];
     hknpSolverInfo m_solverInfo;
-    hkBool m_solveInOrder;
+    hkBool m_enableSolverDynamicScheduling;
     hkUint8 m_data7[0x478 - 0x471];
     hkArray<hknpSolverVelocity> m_solverVelocities;
     hkArray<hknpSolverSumVelocity> m_solverSumVelocities;
     hkBool m_deactivationEnabled;
     hknpDeactivationManager* m_deactivationManager;
     hkUint8 m_data8[0x5d0 - 0x4a8];
-    hknpMotionPropertiesLibrary* m_shapeInfo;
+    hknpMotionPropertiesLibrary* m_motionPropertiesLibrary;
     hknpBodyQualityLibrary* m_eventDispatcher;
     hkUint8 m_data9[0x690 - 0x5e0];
     hknpThreadSafetyCheck m_threadSafetyCheck;
@@ -303,9 +303,9 @@ class hknpCsAbstractJacGrid
 public:
     __forceinline hknpCsAbstractJacGrid() : m_size(0) {}
 
-    int m_data;
+    int m_stride;
     int m_size;
-    void* m_entries;
+    void* m_ranges;
 };
 
 class hknpCsJacGridSchedulerInfo
@@ -342,27 +342,27 @@ public:
     hkBlockStreamAllocator* m_heapAllocator;
     hknpSimulationContext* m_simulationContext;
     hknpSolverData* m_solverData;
-    hkBool m_ready;
+    hkBool m_updateBodiesOnLastSubIntegrationStep;
     hknpSolverInfo* m_solverInfo;
     hknpSpaceSplitter* m_spaceSplitter;
     void* m_intSpaceUtil;
-    hknpIdxRange* m_cellIdxToGlobalSolverId;
+    hknpIdxRange* m_motionGridEntriesStart;
     hknpBody* m_bodies;
     hknpMotion* m_motions;
-    void* m_eventDispatcher;
+    void* m_qualities;
     hknpSolverVelocity* m_solverVelocities;
     hknpConstraint* m_constraints;
     hknpCsAbstractJacGrid* m_movingJacGrid;
     hknpCsAbstractJacGrid* m_fixedJacGrid;
     hknpCsAbstractJacGrid* m_constraintJacGrid;
     hknpSolverSumVelocity* m_solverSumVelocities;
-    hknpDeactivationState* m_solverVelOkToDeactivate;
-    void* m_shapeData;
-    int m_shapeCapacity;
-    const hknpBodyId* m_activeBodyIds;
-    int m_numActiveBodyIds;
-    int* m_nextTaskIndexPtr;
-    int m_nextTaskIndex;
+    hknpDeactivationState* m_deactivationStates;
+    void* m_motionProperties;
+    int m_numMotionProperties;
+    const hknpBodyId* m_dynamicBodyIds;
+    int m_numDynamicBodyIds;
+    int* m_numBodyChunksUpdated;
+    int m_numBodyChunksUpdatedVar;
     hkUint8 m_padding[0xd0 - 0xc4];
 };
 
@@ -442,10 +442,10 @@ struct hknpSpaceSplitterData
     {
         for (int i = 0; i < 16; i++)
         {
-            m_cells[i].m_a = 0;
-            m_cells[i].m_b = 0;
-            m_cells[i].m_c = 0;
-            m_cells[i].m_d = 0;
+            m_cellCenter[i].m_a = 0;
+            m_cellCenter[i].m_b = 0;
+            m_cellCenter[i].m_c = 0;
+            m_cellCenter[i].m_d = 0;
         }
     }
 
@@ -457,7 +457,7 @@ struct hknpSpaceSplitterData
         hkUint64 m_d;
     };
 
-    Cell m_cells[16];
+    Cell m_cellCenter[16];
 };
 
 class hkSimpleSchedulerTaskBuilder;
@@ -503,7 +503,7 @@ hknpSolverTask::hknpSolverTask(hknpSimulationContext& simulationContext, hknpSol
     {
     hkArray<hknpMotionId> globalSolverIdToMotion;
 
-    m_cellIdxToGlobalSolverId.init(spaceSplitter->m_numCells);
+    m_cellIdxToGlobalSolverId.init(spaceSplitter->m_numGridCells);
     world->m_motionManager.buildSolverIdToMotionIdMap(m_cellIdxToGlobalSolverId, globalSolverIdToMotion);
 
     hkMonitorStream::getInstance().timerCommand("StSetupSolverVelocities");
@@ -551,7 +551,7 @@ hknpSolverTask::hknpSolverTask(hknpSimulationContext& simulationContext, hknpSol
 
     timerStream.timerCommand("StSetupScheduler");
     hkTaskGraph* taskGraph = simulationContext.m_taskGraph;
-    const int numCells = spaceSplitter->m_numCells;
+    const int numCells = spaceSplitter->m_numGridCells;
     hkLocalArray<hkTaskId> lastTaskInCell(numCells);
     lastTaskInCell.setSize(numCells, hkTaskId::invalid());
 
@@ -572,8 +572,8 @@ hknpSolverTask::hknpSolverTask(hknpSimulationContext& simulationContext, hknpSol
     const int numThreads = simulationContext.getNumThreads();
     hknpSolverScheduler::addSolverTasks(lastTaskInCell, taskGraph, m_subTasks, solverInfo->m_numSteps,
         solverInfo->m_numMicroSteps, spaceSplitter, m_jacobianGridInfos, m_jacobianGrids, 3, &m_cellIdxToGlobalSolverId,
-        world->m_solveInOrder ? hknpSolverScheduler::SCHEDULE_IN_ORDER : hknpSolverScheduler::SCHEDULE_DEFAULT, m_solverStepInfo);
-    m_solverStepInfo->m_ready = true;
+        world->m_enableSolverDynamicScheduling ? hknpSolverScheduler::SCHEDULE_IN_ORDER : hknpSolverScheduler::SCHEDULE_DEFAULT, m_solverStepInfo);
+    m_solverStepInfo->m_updateBodiesOnLastSubIntegrationStep = true;
 
     timerStream.timerCommand("StSetupSolverStepInfo");
     threadContext->m_solverStepInfo = m_solverStepInfo;
@@ -586,24 +586,24 @@ hknpSolverTask::hknpSolverTask(hknpSimulationContext& simulationContext, hknpSol
         info->m_solverInfo = solverInfo;
         info->m_spaceSplitter = world->m_spaceSplitter;
         info->m_intSpaceUtil = &world->m_intSpaceUtil;
-        info->m_cellIdxToGlobalSolverId = m_cellIdxToGlobalSolverId.m_entries.begin();
+        info->m_motionGridEntriesStart = m_cellIdxToGlobalSolverId.m_entries.begin();
         info->m_bodies = world->m_bodies;
         info->m_motions = world->m_motions;
-        info->m_eventDispatcher = &world->getEventDispatcher()->m_data20;
+        info->m_qualities = &world->getEventDispatcher()->m_data20;
         info->m_solverVelocities = world->m_solverVelocities.begin();
-        info->m_constraints = world->m_constraints;
+        info->m_constraints = world->m_constraintManager_m_constraintBuffer;
         info->m_movingJacGrid = &m_jacobianGrids[0];
         info->m_fixedJacGrid = &m_jacobianGrids[1];
         info->m_constraintJacGrid = &m_jacobianGrids[2];
         info->m_solverSumVelocities = world->m_solverSumVelocities.begin();
-        info->m_solverVelOkToDeactivate = world->m_deactivationManager->m_solverVelOkToDeactivate;
-        info->m_shapeData = world->getShapeInfo()->m_entries_m_elements_m_data;
-        info->m_shapeCapacity = world->getShapeInfo()->m_capacityAndFlags & 0x3fffffff;
+        info->m_deactivationStates = world->m_deactivationManager->m_deactivationStates_m_data;
+        info->m_motionProperties = world->getShapeInfo()->m_entries_m_elements_m_data;
+        info->m_numMotionProperties = world->getShapeInfo()->m_capacityAndFlags & 0x3fffffff;
         const hkArray<hknpBodyId>& activeBodies = world->getActiveBodies();
-        info->m_activeBodyIds = activeBodies.begin();
-        info->m_numActiveBodyIds = HK_NEXT_MULTIPLE_OF(4, activeBodies.getSize());
-        info->m_nextTaskIndex = 0;
-        info->m_nextTaskIndexPtr = &info->m_nextTaskIndex;
+        info->m_dynamicBodyIds = activeBodies.begin();
+        info->m_numDynamicBodyIds = HK_NEXT_MULTIPLE_OF(4, activeBodies.getSize());
+        info->m_numBodyChunksUpdatedVar = 0;
+        info->m_numBodyChunksUpdated = &info->m_numBodyChunksUpdatedVar;
     }
 
     m_numThreadsToRun = numThreads;

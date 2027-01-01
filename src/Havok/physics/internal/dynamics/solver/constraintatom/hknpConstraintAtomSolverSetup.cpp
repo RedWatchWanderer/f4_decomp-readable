@@ -34,18 +34,18 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    unsigned int m_capacityAndFlags; // +0xc
     void* m10; // +0x10
 };
 
 
 Object* hknpConstraintAtomSolverSetup_ConstraintStates_ctor(Object* apArg1)
 {
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
+    apArg1->m_capacityAndFlags = 0x80000000;
+    apArg1->m_data = 0;
+    apArg1->m_size = 0;
     apArg1->m10 = 0;
     return apArg1;
 }
@@ -71,8 +71,8 @@ public:
 
     private:
         hkArray<ConstraintState, hkContainerHeapAllocator> m_states;
-        int m_numActiveConstraints;
-        int m_numInactiveConstraints;
+        int m_numActive;
+        int m_numReactivated;
     };
 };
 
@@ -80,8 +80,8 @@ public:
 void hknpConstraintAtomSolverSetup::ConstraintStates::clearAndDeallocate()
 {
     m_states._clearAndDeallocate(hkContainerHeapAllocator_s_alloc);
-    m_numActiveConstraints = 0;
-    m_numInactiveConstraints = 0;
+    m_numActive = 0;
+    m_numReactivated = 0;
 }
 }   // namespace ns_hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate
 
@@ -112,7 +112,7 @@ typedef hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> hknpIslandId;
 struct hknpBodyManager
 {
     char pad[0x78];
-    unsigned char* m_bodyFlags;   // per-body class byte, indexed by body id
+    unsigned char* m_bodyIdToCellIndexMap_m_data;   // per-body class byte, indexed by body id
 };
 
 class hknpWorld
@@ -186,7 +186,7 @@ void hknpConstraintAtomSolverSetup::ConstraintStates::sortReactivated(
         {
             ConstraintState& s = (*this)[i];
             const hknpConstraint& c = constraints[s.m_constraintIndex];
-            unsigned char* flags = world->m_bodyManager.m_bodyFlags;
+            unsigned char* flags = world->m_bodyManager.m_bodyIdToCellIndexMap_m_data;
                                     i++;
             s.m_sortKey = sortKeyFor((flags[c.m_bodyIdB] + 1) & 0xff, (flags[c.m_bodyIdA] + 1) & 0xff);
             s.m_islandId = 0xffff;
@@ -251,7 +251,7 @@ namespace hknpConstraintAtomSolverSetup
 {
     struct ConstraintState
     {
-        unsigned short m_flags;
+        unsigned short m_islandIndex;
         unsigned short m_linkIndex;
         unsigned int m_constraintId;
     };
@@ -1359,40 +1359,40 @@ namespace hknpConstraintAtomSolverSetup
 namespace ns_hkAlgorithm_explicitStackQuickSort_hknpConstraintAtomSolverSetup {
 // src: PC_PDB_2019 0x1418f85f0
 
-struct Elem {
-    unsigned int a;
-    unsigned int b;
-    unsigned int key;
+struct hknpConstraintAtomSolverSetup_ConstraintGroup {
+    unsigned int m_firstStateIndex;
+    unsigned int m_lastStateIndex;
+    unsigned int m_cost;
 };
 
-void LocalFn(Elem* base, int numMem) {
+void LocalFn(hknpConstraintAtomSolverSetup_ConstraintGroup* base, int numMem) {
     if (numMem <= 1) {
         return;
     }
-    Elem* lbStack[64];
-    Elem* ubStack[64];
+    hknpConstraintAtomSolverSetup_ConstraintGroup* lbStack[64];
+    hknpConstraintAtomSolverSetup_ConstraintGroup* ubStack[64];
     int stackPos = 0;
     lbStack[0] = base;
     ubStack[0] = &base[numMem - 1];
     do {
-        Elem* lb = lbStack[stackPos];
-        Elem* ub = ubStack[stackPos];
+        hknpConstraintAtomSolverSetup_ConstraintGroup* lb = lbStack[stackPos];
+        hknpConstraintAtomSolverSetup_ConstraintGroup* ub = ubStack[stackPos];
         while (true) {
-            Elem* j = lb;
-            Elem* i = ub;
-            Elem pivot = lb[(ub - lb) >> 1];
+            hknpConstraintAtomSolverSetup_ConstraintGroup* j = lb;
+            hknpConstraintAtomSolverSetup_ConstraintGroup* i = ub;
+            hknpConstraintAtomSolverSetup_ConstraintGroup pivot = lb[(ub - lb) >> 1];
             do {
-                while (j->key > pivot.key) {
+                while (j->m_cost > pivot.m_cost) {
                     j++;
                 }
-                while (pivot.key > i->key) {
+                while (pivot.m_cost > i->m_cost) {
                     i--;
                 }
                 if (i < j) {
                     break;
                 }
                 if (i != j) {
-                    Elem swap = *i;
+                    hknpConstraintAtomSolverSetup_ConstraintGroup swap = *i;
                     *i = *j;
                     *j = swap;
                 }
@@ -1563,40 +1563,40 @@ void hkAlgorithm::_explicitStackQuickSort<hknpConstraintAtomSolverSetup::Constra
 namespace ns_hkAlgorithm_explicitStackQuickSort_hknpConstraintAtomSolverSetup_3 {
 // src: PC_PDB_2019 0x1418f89a0
 
-struct Elem {
-    unsigned int a;
-    unsigned int b;
-    unsigned int key;
+struct hknpConstraintAtomSolverSetup_ConstraintGroup {
+    unsigned int m_firstStateIndex;
+    unsigned int m_lastStateIndex;
+    unsigned int m_cost;
 };
 
-void LocalFn(Elem* base, int numMem) {
+void LocalFn(hknpConstraintAtomSolverSetup_ConstraintGroup* base, int numMem) {
     if (numMem <= 1) {
         return;
     }
-    Elem* loStack[64];
-    Elem* hiStack[64];
+    hknpConstraintAtomSolverSetup_ConstraintGroup* loStack[64];
+    hknpConstraintAtomSolverSetup_ConstraintGroup* hiStack[64];
     int sp = 0;
     loStack[0] = base;
     hiStack[0] = &base[numMem - 1];
     do {
-        Elem* lo = loStack[sp];
-        Elem* hi = hiStack[sp];
+        hknpConstraintAtomSolverSetup_ConstraintGroup* lo = loStack[sp];
+        hknpConstraintAtomSolverSetup_ConstraintGroup* hi = hiStack[sp];
         while (true) {
-            Elem* l = lo;
-            Elem* r = hi;
-            Elem pivot = lo[(hi - lo) >> 1];
+            hknpConstraintAtomSolverSetup_ConstraintGroup* l = lo;
+            hknpConstraintAtomSolverSetup_ConstraintGroup* r = hi;
+            hknpConstraintAtomSolverSetup_ConstraintGroup pivot = lo[(hi - lo) >> 1];
             do {
-                while (l->key > pivot.key) {
+                while (l->m_cost > pivot.m_cost) {
                     l++;
                 }
-                while (pivot.key > r->key) {
+                while (pivot.m_cost > r->m_cost) {
                     r--;
                 }
                 if (r < l) {
                     break;
                 }
                 if (r != l) {
-                    Elem tmp = *r;
+                    hknpConstraintAtomSolverSetup_ConstraintGroup tmp = *r;
                     *r = *l;
                     *l = tmp;
                 }
@@ -1801,23 +1801,23 @@ struct HashTable;
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashSlotCopy
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct HashTableCopy
+struct hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-HashSlotCopy* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve(HashTableCopy* table, HashSlotCopy* slot, void* alloc, int n)
+hkResult* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve(hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup* table, hkResult* slot, void* alloc, int n)
 {
-    const int capacity = table->count & 0x3FFFFFFF;
+    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         const int cap2 = capacity * 2;
@@ -1827,7 +1827,7 @@ HashSlotCopy* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve(
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1838,18 +1838,18 @@ namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve(hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState* table, HashSlot* slot, void* alloc, int n)
 {
-    const int capacity = table->count & 0x3FFFFFFF;
+    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         const int cap2 = capacity * 2;
@@ -2001,20 +2001,20 @@ namespace ns_hkArray_reserve_ConstraintGroup {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArray_hknpConstraintAtomSolverSetup_ConstraintGroup
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_reserve_ConstraintGroup(HashTable* table, HashSlot* slot, int size)
+HashSlot* hkArray_reserve_ConstraintGroup(hkArray_hknpConstraintAtomSolverSetup_ConstraintGroup* table, HashSlot* slot, int size)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < size)
     {
         const int doubled = count * 2;
@@ -2035,20 +2035,20 @@ namespace ns_hkArray_reserve_ConstraintState {
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArray
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern void* hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
 
-HashSlot* hkArray_reserve_ConstraintState(HashTable* table, HashSlot* slot, int size)
+HashSlot* hkArray_reserve_ConstraintState(hkArray* table, HashSlot* slot, int size)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < size)
     {
         const int doubled = count * 2;

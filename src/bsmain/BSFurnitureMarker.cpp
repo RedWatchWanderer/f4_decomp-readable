@@ -139,13 +139,13 @@ BSFurnitureMarkerNode* BSFurnitureMarkerNode_CreateClone(BSFurnitureMarkerNode* 
 
 // @f4 0x141cc6980  bsmain/BSFurnitureMarker.cpp:124
 namespace ns_BSFurnitureMarkerNode_LoadBinary {
-struct Object_141cc6980 {
-    float unk00;
-    float unk04;
-    float unk08;
-    uint64_t unk10;
-    float unk18;
-    uint32_t unk1c;
+struct BSFurnitureMarker {
+    float Position_x;
+    float Position_y;
+    float Position_z;
+    uint64_t pActorMustHaveKeyword;
+    float Heading;
+    uint32_t AllowedAnimations;
 };
 
 struct NiBinaryStream {
@@ -167,7 +167,7 @@ struct BSFurnitureMarkerNode {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_kName;
-    Object_141cc6980* MarkersA_pBuffer;
+    BSFurnitureMarker* MarkersA_pBuffer;
 };
 
 extern float NiPoint3_ZERO;
@@ -175,8 +175,8 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 void NiExtraData_LoadBinary(void* object, void* stream);
-void BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(Object_141cc6980** entries, uint32_t count);
-void NiPoint3_LoadBinary(Object_141cc6980* entry, NiStream* stream);
+void BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(BSFurnitureMarker** entries, uint32_t count);
+void NiPoint3_LoadBinary(BSFurnitureMarker* entry, NiStream* stream);
 
 void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& stream)
 {
@@ -191,32 +191,32 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
 
     BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(&self->MarkersA_pBuffer, count);
 
-    Object_141cc6980 loadedMarker;
-    loadedMarker.unk1c = -1;
-    loadedMarker.unk00 = NiPoint3_ZERO;
-    loadedMarker.unk04 = NiPoint3_ZERO_y;
-    loadedMarker.unk08 = NiPoint3_ZERO_z;
-    loadedMarker.unk10 = 0;
-    loadedMarker.unk18 = 0.0f;
+    BSFurnitureMarker loadedMarker;
+    loadedMarker.AllowedAnimations = -1;
+    loadedMarker.Position_x = NiPoint3_ZERO;
+    loadedMarker.Position_y = NiPoint3_ZERO_y;
+    loadedMarker.Position_z = NiPoint3_ZERO_z;
+    loadedMarker.pActorMustHaveKeyword = 0;
+    loadedMarker.Heading = 0.0f;
 
     uint32_t index = 0;
     while (index < count) {
         NiPoint3_LoadBinary(&loadedMarker, &stream);
 
         reader = stream.m_pkIstr;
-        reader->m_uiAbsoluteCurrentPos += reader->DoRead(&loadedMarker.unk18, 4);
+        reader->m_uiAbsoluteCurrentPos += reader->DoRead(&loadedMarker.Heading, 4);
 
         uint32_t skipped = 0;
         reader = stream.m_pkIstr;
         reader->m_uiAbsoluteCurrentPos += reader->DoRead(&skipped, 4);
 
-        Object_141cc6980* dest = &self->MarkersA_pBuffer[index];
-        dest->unk00 = loadedMarker.unk00;
-        dest->unk04 = loadedMarker.unk04;
-        dest->unk08 = loadedMarker.unk08;
-        dest->unk18 = loadedMarker.unk18;
-        dest->unk10 = loadedMarker.unk10;
-        dest->unk1c = loadedMarker.unk1c;
+        BSFurnitureMarker* dest = &self->MarkersA_pBuffer[index];
+        dest->Position_x = loadedMarker.Position_x;
+        dest->Position_y = loadedMarker.Position_y;
+        dest->Position_z = loadedMarker.Position_z;
+        dest->Heading = loadedMarker.Heading;
+        dest->pActorMustHaveKeyword = loadedMarker.pActorMustHaveKeyword;
+        dest->AllowedAnimations = loadedMarker.AllowedAnimations;
 
         ++index;
     }
@@ -283,12 +283,12 @@ public:
     uint64_t unk2a0, unk2a8, unk2b0, unk2b8;
     uint64_t unk2c0, unk2c8, unk2d0, unk2d8;
     uint64_t unk2e0, unk2e8, unk2f0, unk2f8;
-    uint64_t unk300, unk308, unk310, unk318;
-    uint64_t unk320, unk328, unk330, unk338;
-    uint64_t unk340, unk348, unk350, unk358;
-    uint64_t unk360, unk368, unk370, unk378;
-    uint64_t unk380, unk388, unk390, unk398;
-    NiBinaryStream* writer;
+    uint64_t unk300, unk308, m_pkSearchPath, unk318;
+    uint64_t m_kObjects_m_pBase, unk328, unk330, unk338;
+    uint64_t m_kObjectSizes_m_pBase, unk348, unk350, unk358;
+    uint64_t m_kTopObjects_m_pBase, unk368, unk370, unk378;
+    uint64_t m_kFixedStrings_m_pBase, unk388, unk390, m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 struct Marker_141cc6b10 {
@@ -309,7 +309,7 @@ public:
 
 static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t size)
 {
-    NiBinaryStream* writer = stream->writer;
+    NiBinaryStream* writer = stream->m_pkOstr;
     writer->m_uiAbsoluteCurrentPos += writer->Write(buffer, size);
 }
 
@@ -321,9 +321,9 @@ static inline void WriteValue(NiStream* stream, uint32_t value)
 // src: RTTI
 class BSFurnitureMarkerNode : public NiExtraData {
 public:
-    Marker_141cc6b10* markers;
+    Marker_141cc6b10* MarkersA_pBuffer;
     uint64_t unk20;
-    uint32_t markerCount;
+    uint32_t MarkersA_iSize;
 
     void BSFurnitureMarkerNode_SaveBinary(NiStream& stream);
 };
@@ -331,10 +331,10 @@ public:
 void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream& aStream)
 {
     SaveBinary(aStream);
-    uint32_t uimarks = markerCount;
+    uint32_t uimarks = MarkersA_iSize;
     WriteBytes(&aStream, &uimarks, 4);
     for (uint32_t ui = 0; ui < uimarks; ui++) {
-        Marker_141cc6b10* marker = &markers[ui];
+        Marker_141cc6b10* marker = &MarkersA_pBuffer[ui];
         NiPoint3_SaveBinary(marker, &aStream);
         WriteBytes(&aStream, &marker->value18, 4);
         WriteValue(&aStream, 0);
@@ -512,7 +512,7 @@ public:
         ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
     }
 
-    LocalBSTArray<void*> markers;   // 0x18
+    LocalBSTArray<void*> MarkersA;   // 0x18
 };
 
 void* BSFurnitureMarkerNode::BSFurnitureMarkerNode_scalar_deleting_dtor(uint32_t flags)
@@ -530,20 +530,20 @@ namespace ns_BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_Add {
 struct BSFurnitureMarker {
     BSFurnitureMarker(const BSFurnitureMarker& other)
     {
-        value0 = other.value0;
-        value1 = other.value1;
-        value2 = other.value2;
-        value3 = other.value3;
-        value4 = other.value4;
-        value5 = other.value5;
+        Position_x = other.Position_x;
+        Position_y = other.Position_y;
+        Position_z = other.Position_z;
+        pActorMustHaveKeyword = other.pActorMustHaveKeyword;
+        Heading = other.Heading;
+        AllowedAnimations = other.AllowedAnimations;
     }
 
-    uint32_t value0;
-    uint32_t value1;
-    uint32_t value2;
-    uint64_t value3;
-    uint32_t value4;
-    uint32_t value5;
+    uint32_t Position_x;
+    uint32_t Position_y;
+    uint32_t Position_z;
+    uint64_t pActorMustHaveKeyword;
+    uint32_t Heading;
+    uint32_t AllowedAnimations;
 };
 
 // BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>
@@ -622,24 +622,24 @@ struct UnknownRecord
 {
     int unk00;
     int unk04;
-    int unk08;
+    int iAllocSize;
 };
 int BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_QAllocSize(const UnknownRecord* record)
 {
-    return record->unk08;
+    return record->iAllocSize;
 }
 
 // @f4 0x141cc71e0  bsmain/BSFurnitureMarker.h:153
 struct Object
 {
     uint8_t unk00[0x28];
-    uint32_t value; // 0x28
+    uint32_t MarkersA_iSize; // 0x28
 };
 
 // Returns the 32-bit field at offset 0x28.
 uint32_t BSFurnitureMarkerNode_QNumMarkers(const Object* object)
 {
-    return object->value;
+    return object->MarkersA_iSize;
 }
 
 // @f4 0x141cc71f0  bscore/BSTArray.inl:451

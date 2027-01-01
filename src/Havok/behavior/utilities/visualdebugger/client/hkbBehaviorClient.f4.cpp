@@ -33,12 +33,12 @@ struct hkMemoryRouter {
 
 
 
-struct hkbClientSub16 {
-    void* m_ptr;
-    int m_a;
-    int m_b;
+struct hkPointerMap_unsigned_short_hkReferencedObject_ptr {
+    void* m_map_m_elem;
+    int m_map_m_numElems;
+    int m_map_m_hashMod;
 
-    __forceinline hkbClientSub16() : m_ptr(0), m_a(0), m_b(-1) {}
+    __forceinline hkPointerMap_unsigned_short_hkReferencedObject_ptr() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod(-1) {}
     static void* operator new(size_t sz) {
         return hkMemoryRouter::getInstance().m_heap->blockAlloc((int)sz);
     }
@@ -49,30 +49,30 @@ class hkbBehaviorGraphInternalState;
 class hkaSkeleton;
 class hkbClientCharacterState : public hkReferencedObject {
 public:
-    hkArray<void*> m_a10;
-    hkArray<void*> m_a20;
-    hkArray<void*> m_a30;
-    hkArray<void*> m_a40;
-    hkArray<void*> m_a50;
-    hkArray<void*> m_a60;
+    hkArray<void*> m_deformableSkinIds;
+    hkArray<void*> m_rigidSkinIds;
+    hkArray<void*> m_externalEventIds;
+    hkArray<void*> m_auxiliaryInfo;
+    hkArray<void*> m_activeEventIds;
+    hkArray<void*> m_activeVariableIds;
     unsigned long long m_characterId;
-    hkStringPtr m_s78;
-    hkStringPtr m_s80;
-    hkStringPtr m_s88;
-    hkStringPtr m_s90;
-    hkStringPtr m_s98;
-    hkbBehaviorGraphData* m_pA0;
-    hkbBehaviorGraphInternalState* m_pA8;
-    hkbClientSub16* m_pB0;
+    hkStringPtr m_instanceName;
+    hkStringPtr m_templateName;
+    hkStringPtr m_fullPathToProject;
+    hkStringPtr m_localScriptsPath;
+    hkStringPtr m_remoteScriptsPath;
+    hkbBehaviorGraphData* m_behaviorData;
+    hkbBehaviorGraphInternalState* m_behaviorInternalState;
+    hkPointerMap_unsigned_short_hkReferencedObject_ptr* m_nodeIdToInternalStateMap;
     bool m_visible_m_bool;
-    int m_iBC;
-    hkaSkeleton* m_pC0;
+    int m_elapsedSimulationTime;
+    hkaSkeleton* m_skeleton;
     unsigned long long m_uC8;
-    __m128 m_vD0;
-    __m128 m_vE0;
-    __m128 m_vF0;
-    hkArray<void*> m_a100;
-    hkArray<void*> m_a110;
+    __m128 m_worldFromModel_m_translation;
+    __m128 m_worldFromModel_m_rotation;
+    __m128 m_worldFromModel_m_scale;
+    hkArray<void*> m_poseModelSpace;
+    hkArray<void*> m_rigidAttachmentTransforms;
 
     hkbClientCharacterState(unsigned long long characterId);
     virtual ~hkbClientCharacterState() {}
@@ -80,16 +80,16 @@ public:
 
 hkbClientCharacterState::hkbClientCharacterState(unsigned long long characterId)
     : m_characterId(characterId),
-      m_pA0(0),
-      m_pA8(0),
-      m_pB0(0),
+      m_behaviorData(0),
+      m_behaviorInternalState(0),
+      m_nodeIdToInternalStateMap(0),
       m_visible_m_bool(false),
-      m_iBC(0),
-      m_pC0(0) {
-    m_pB0 = new hkbClientSub16();
-    m_vD0 = _mm_setzero_ps();
-    m_vE0 = g_vectorfConstants_32_m128_f32_0;
-    m_vF0 = g_vectorfConstants_3_m128_f32_0;
+      m_elapsedSimulationTime(0),
+      m_skeleton(0) {
+    m_nodeIdToInternalStateMap = new hkPointerMap_unsigned_short_hkReferencedObject_ptr();
+    m_worldFromModel_m_translation = _mm_setzero_ps();
+    m_worldFromModel_m_rotation = g_vectorfConstants_32_m128_f32_0;
+    m_worldFromModel_m_scale = g_vectorfConstants_3_m128_f32_0;
 }
 }   // namespace ns_hkbClientCharacterState_ctor_uint64
 
@@ -432,8 +432,8 @@ public:
     hkStringPtr m_variableName;
     uint64_t m_reserved20;
     hkVector4f m_value;
-    uint8_t m_variableType;
-    bool m_forAllCharacters;
+    uint8_t m_type;
+    bool m_global;
 };
 
 
@@ -446,10 +446,10 @@ public:
 void hkbBehaviorClient::setVariableValueQuadForAll(char const* variableName, hkVector4f const& value, hkbVariableInfo::VariableType type)
 {
     hkbSetWordVariableCommand cmd;
-    cmd.m_forAllCharacters = true;
+    cmd.m_global = true;
     cmd.m_variableName = variableName;
     cmd.m_value.m_quad = value.m_quad;
-    cmd.m_variableType = type;
+    cmd.m_type = type;
     sendObject(reinterpret_cast<hkReferencedObject*>(&cmd));
 }
 }   // namespace ns_hkbBehaviorClient_setVariableValueQuadForAll
@@ -498,9 +498,9 @@ public:
     hkbCameraVariablesChangedCommand() : hkReferencedObject(0xffff0001) {}
     virtual ~hkbCameraVariablesChangedCommand();
 
-    hkArray<hkStringPtr, hkContainerHeapAllocator> m_cameraFloatNames;
+    hkArray<hkStringPtr, hkContainerHeapAllocator> m_cameraVariableFloatNames;
     hkArray<float, hkContainerHeapAllocator> m_cameraFloatValues;
-    hkArray<hkStringPtr, hkContainerHeapAllocator> m_cameraVectorNames;
+    hkArray<hkStringPtr, hkContainerHeapAllocator> m_cameraVariableVectorNames;
     hkArray<hkVector4f, hkContainerHeapAllocator> m_cameraVectorValues;
 };
 
@@ -519,9 +519,9 @@ void hkbBehaviorClient::updateCameraVariables(const hkArray<hkStringPtr, hkConta
 {
     hkbCameraVariablesChangedCommand cmd;
     cmd.m_cameraFloatValues._append(hkContainerHeapAllocator_s_alloc, cameraFloatValues.m_data, cameraFloatValues.m_size);
-    cmd.m_cameraFloatNames._append(hkContainerHeapAllocator_s_alloc, cameraFloatNames.m_data, cameraFloatNames.m_size);
+    cmd.m_cameraVariableFloatNames._append(hkContainerHeapAllocator_s_alloc, cameraFloatNames.m_data, cameraFloatNames.m_size);
     cmd.m_cameraVectorValues._append(hkContainerHeapAllocator_s_alloc, cameraVectorValues.m_data, cameraVectorValues.m_size);
-    cmd.m_cameraVectorNames._append(hkContainerHeapAllocator_s_alloc, cameraVectorNames.m_data, cameraVectorNames.m_size);
+    cmd.m_cameraVariableVectorNames._append(hkContainerHeapAllocator_s_alloc, cameraVectorNames.m_data, cameraVectorNames.m_size);
     sendObject(&cmd);
 }
 }   // namespace ns_hkbBehaviorClient_updateCameraVariables
@@ -619,7 +619,7 @@ public:
 class hkbAiControlPathToCommand : public hkReferencedObject
 {
 public:
-    unsigned __int64 m_id;
+    unsigned __int64 m_characterId;
     unsigned char m_padding18_20[8];
     hkVector4f m_goalPoint;
 };
@@ -635,7 +635,7 @@ void hkbBehaviorClient::aiControlPathTo(unsigned __int64 id, const hkVector4f& g
 {
     hkbAiControlPathToCommand cmd;
     cmd.m_memSizeAndRefCount = 0xffff0001;
-    cmd.m_id = id;
+    cmd.m_characterId = id;
     _mm_store_ps(reinterpret_cast<float*>(&cmd.m_goalPoint), goalPoint.m_quad);
     hkRemoteObjectClientSideListener::sendObject(&cmd);
 }
@@ -759,7 +759,7 @@ extern int hkError_messageWarning(int, const char *, const char *, int);
 class hkbBehaviorClient : public hkReferencedObject {
 public:
   char clientState[16];
-  hkArray<hkRefPtr<hkbClientCharacterState>> m_characterStates;
+  hkArray<hkRefPtr<hkbClientCharacterState>> m_characters;
   hkArray<hkbBehaviorClientListener *> m_listeners;
   hkbClientCharacterState *getCharacterStateById(hkUint64) const;
   void handleCharacterInfo(const hkbCharacterInfo &);
@@ -771,7 +771,7 @@ void hkbBehaviorClient::handleCharacterInfo(const hkbCharacterInfo &info) {
     hkbClientCharacterState *state = getCharacterStateById(info.m_characterId);
     if (state) {
       hkStringPtr instanceName(state->m_instanceName);
-      m_characterStates.removeAt(m_characterStates.indexOf(state));
+      m_characters.removeAt(m_characters.indexOf(state));
       for (int i = 0; i < m_listeners.getSize(); ++i)
         m_listeners[i]->onCharacterRemoved(this, info.m_characterId,
                                            instanceName);
@@ -885,7 +885,7 @@ extern int hkError_messageWarning(int, const char *, const char *, int);
 class hkbBehaviorClient : public hkReferencedObject {
 public:
   char clientState[16];
-  hkArray<hkRefPtr<hkbClientCharacterState>> m_characterStates;
+  hkArray<hkRefPtr<hkbClientCharacterState>> m_characters;
   hkArray<hkbBehaviorClientListener *> m_listeners;
   hkbClientCharacterState *getCharacterStateById(hkUint64) const;
 
@@ -991,7 +991,7 @@ public:
 
     void handleEventRaisedInfo(const hkbEventRaisedInfo& info);
 
-    hkArray<hkbClientCharacterState*, hkContainerHeapAllocator> m_characterStates;  // src: reasoned name
+    hkArray<hkbClientCharacterState*, hkContainerHeapAllocator> m_characters;  // src: reasoned name
     hkArray<hkbBehaviorClientListener*, hkContainerHeapAllocator> m_listeners;      // src: reasoned name
 };
 
@@ -1297,7 +1297,7 @@ private:
     void handleBehaviorGraphInternalStateInfo(const hkbBehaviorGraphInternalStateInfo& info);
 
     void* m_remoteListenerVtable;   // 10: the remote-object listener base
-    void* m_remoteListenerOwner;    // 18
+    void* m_sendFunc;    // 18
 public:
     hkArray<hkRefPtr<hkbClientCharacterState> > m_characters;          // 20
     hkArray<hkbBehaviorClientListener*> m_listeners;                   // 30

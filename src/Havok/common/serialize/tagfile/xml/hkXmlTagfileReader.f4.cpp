@@ -84,22 +84,22 @@ extern "C" void ReferenceInfo_dtor(PendingEntry* p);
 
 struct XmlTagfileReader {
     hkXmlStreamParser m_parser;
-    hkArray<void*> m_a1;
-    hkArray<void*> m_a2;
+    hkArray<void*> m_classes;
+    hkArray<void*> m_prevStrings;
     hkUint64 m_padE0;
-    StringPool m_stringCache;
-    hkArray<void*> m_a3;
-    hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_pendingMap;
-    hkArray<hkDataObject> m_objects;
+    StringPool m_stringMap;
+    hkArray<void*> m_blockStack;
+    hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_referenceMap;
+    hkArray<hkDataObject> m_tmpObjects;
 
     ~XmlTagfileReader();
 };
 
 XmlTagfileReader::~XmlTagfileReader() {
-    for (Dummy* it = m_pendingMap.getIterator(); ; it = m_pendingMap.getNext(it)) {
-        hkBool valid = m_pendingMap.isValid(it);
+    for (Dummy* it = m_referenceMap.getIterator(); ; it = m_referenceMap.getNext(it)) {
+        hkBool valid = m_referenceMap.isValid(it);
         if (!valid) break;
-        PendingEntry* p = (PendingEntry*)m_pendingMap.getValue(it);
+        PendingEntry* p = (PendingEntry*)m_referenceMap.getValue(it);
         if (p) {
             ReferenceInfo_dtor(p);
             hkMemoryRouter::getInstance().heap().blockFree(p, sizeof(PendingEntry));
@@ -112,10 +112,10 @@ XmlTagfileReader::~XmlTagfileReader() {
 namespace ns_Reader_readHeader_hkXmlTagfile {
 struct hkSubString
 {
-    hkSubString() : begin(0), end(0) {}
+    hkSubString() : m_start(0), m_end(0) {}
 
-    const char* begin;
-    const char* end;
+    const char* m_start;
+    const char* m_end;
     hkBool operator==(const char* text) const;
 };
 
@@ -177,8 +177,8 @@ hkResult Reader::readHeader(hkXmlTagfile::Header& out)
             hkSubString sdkVersionStr;
             if (parser.getValue("sdkversion", sdkVersionStr) == HK_SUCCESS)
             {
-                const char* begin = sdkVersionStr.begin;
-                out.m_sdkVersion.set(begin + 1, static_cast<int>(sdkVersionStr.end - begin) - 2);
+                const char* begin = sdkVersionStr.m_start;
+                out.m_sdkVersion.set(begin + 1, static_cast<int>(sdkVersionStr.m_end - begin) - 2);
             }
 
             if (out.m_version >= 2 &&
@@ -252,21 +252,21 @@ struct Reader
 };
 
 // src: PDB 1.10.155 - hkInplaceArray<char, 128, hkContainerHeapAllocator>
-struct hkCharBuffer
+struct hkInplaceArray_char_128
 {
     char* m_data;
     int m_size;
     int m_capacityAndFlags;
     char m_storage[128];
 
-    hkCharBuffer()
+    hkInplaceArray_char_128()
     {
         m_data = m_storage;
         m_size = 0;
         m_capacityAndFlags = (int)0x80000000 | 128;
     }
 
-    ~hkCharBuffer()
+    ~hkInplaceArray_char_128()
     {
         m_size = 0;
         if ((m_capacityAndFlags & (int)0x80000000) == 0)
@@ -289,7 +289,7 @@ struct hkCharBuffer
 
 const char* Reader_getString(Reader* self, const hkSubString& text)
 {
-    hkCharBuffer buffer;
+    hkInplaceArray_char_128 buffer;
     union
     {
         hkResult reserveResult;
@@ -348,12 +348,12 @@ struct CinfoMember {
     const void* m_valuePtr;
 };
 
-struct ClassCinfo {
-    const char* m_name;
-    int m_version;
+struct hkDataClass_Cinfo {
+    const char* name;
+    int version;
     int m_padC;
-    const char* m_parent;
-    hkArray<CinfoMember> m_members;
+    const char* parent;
+    hkArray<CinfoMember> members;
 };
 
 class hkDataWorld {
@@ -362,7 +362,7 @@ public:
     virtual void v1();
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
-    virtual void newClass(const ClassCinfo& cinfo);
+    virtual void newClass(const hkDataClass_Cinfo& cinfo);
     virtual void newObject();
     virtual void newArray();
     virtual void getType();
@@ -417,10 +417,10 @@ hkResult Reader::readClass() {
     getIntAttribute("version", version);
     const char* parent = Reader_getAttribute(this, "parent");
 
-    ClassCinfo cinfo;
-    cinfo.m_name = name;
-    cinfo.m_version = version;
-    cinfo.m_parent = parent;
+    hkDataClass_Cinfo cinfo;
+    cinfo.name = name;
+    cinfo.version = version;
+    cinfo.parent = parent;
 
     hkTypeManager* tm = m_world->getTypeManager();
     advance();
@@ -447,7 +447,7 @@ hkResult Reader::readClass() {
         if (tupleCount > 0) {
             t = tm->makeTuple(t, tupleCount);
         }
-        CinfoMember& m = cinfo.m_members.expandOne();
+        CinfoMember& m = cinfo.members.expandOne();
         m.m_name = mname;
         m.m_type = t;
         m.m_valuePtr = 0;
@@ -1463,11 +1463,11 @@ public:
     static hkResult __cdecl decodeString(const hkSubString& s, hkStringBuf& out);
 
 public:
-    hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_entities;
-    hkArray<void*> m_unknown1;
-    hkArray<char> m_unknown2;
+    hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_attribMap;
+    hkArray<void*> m_keys;
+    hkArray<char> m_keyStorage;
     char m_lex[0x58];
-    hkArray<hkSubString> m_attrs;
+    hkArray<hkSubString> m_lexemes;
     Token m_token;
 };
 

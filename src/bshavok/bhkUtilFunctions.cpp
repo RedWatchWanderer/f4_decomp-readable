@@ -381,8 +381,8 @@ void bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena(void)
 namespace ns_bhkUtilFunctions_CalculateTotalCenterOfMass {
 class NiAVObject;
 struct Arguments {
-    uint32_t* count;
-    __m128* sum;
+    uint32_t* afMass;
+    __m128* arCenter;
 };
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_b4a1bce6(void* object, Arguments* arguments);
@@ -392,8 +392,8 @@ void bhkUtilFunctions_CalculateTotalCenterOfMass(NiAVObject* apObject, __m128* a
 {
     *afMass = 0;
     Arguments arguments;
-    arguments.sum = arCenter;
-    arguments.count = afMass;
+    arguments.arCenter = arCenter;
+    arguments.afMass = afMass;
     *arCenter = _mm_setzero_ps();
     BSVisit_TraverseScenegraphNPCollision_lambda_b4a1bce6(apObject, &arguments);
 }
@@ -441,8 +441,8 @@ namespace ns_bhkUtilFunctions_AddVelocity_hkVector4f {
 struct ActionContext;
 
 struct ActionParams {
-    uint64_t handle;
-    bool* flag;
+    uint64_t aVelocity;
+    bool* abReset;
 };
 
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_e1fd6e01(ActionContext* context, const ActionParams& params);
@@ -452,8 +452,8 @@ extern void BSVisit_TraverseScenegraphNPCollision_lambda_e1fd6e01(ActionContext*
 void bhkUtilFunctions_AddVelocity_hkVector4f(ActionContext* apObject, uint64_t aVelocity, bool abReset)
 {
     ActionParams params;
-    params.handle = aVelocity;
-    params.flag = &abReset;
+    params.aVelocity = aVelocity;
+    params.abReset = &abReset;
     BSVisit_TraverseScenegraphNPCollision_lambda_e1fd6e01(apObject, params);
 }
 }   // namespace ns_bhkUtilFunctions_AddVelocity_hkVector4f
@@ -492,8 +492,8 @@ void bhkUtilFunctions_AddVelocity_NiPoint3(NiAVObject* apObject, Vector3* aVeloc
 namespace ns_bhkUtilFunctions_AddAngularVelocity_hkVector4f {
 class NiAVObject;
 struct Arguments {
-    void* value;
-    bool* flag;
+    void* aVelocity;
+    bool* abReset;
 };
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_e0993463(void* object, Arguments* arguments);
@@ -502,8 +502,8 @@ void BSVisit_TraverseScenegraphNPCollision_lambda_e0993463(void* object, Argumen
 void bhkUtilFunctions_AddAngularVelocity_hkVector4f(NiAVObject* apObject, void* aVelocity, bool abReset)
 {
     Arguments arguments;
-    arguments.value = aVelocity;
-    arguments.flag = &abReset;
+    arguments.aVelocity = aVelocity;
+    arguments.abReset = &abReset;
     BSVisit_TraverseScenegraphNPCollision_lambda_e0993463(apObject, &arguments);
 }
 }   // namespace ns_bhkUtilFunctions_AddAngularVelocity_hkVector4f
@@ -592,7 +592,7 @@ char* bhkUtilFunctions_FindRootCollisionObject(layout::NiAVObject* apPickObj, ch
 // @f4 0x141d8d080  bshavok/bhkUtilFunctions.cpp:563
 namespace ns_bhkUtilFunctions_MoveCollisionToNewObject {
 struct NiAVObject;
-struct ShapeArray;
+struct NiNode;
 
 struct NiCollisionObject
 {
@@ -648,7 +648,7 @@ struct NiAVObject
     virtual void LocalUnk08();
     virtual void LocalUnk10();
     virtual void LocalUnk18();
-    virtual ShapeArray* IsNode();
+    virtual NiNode* IsNode();
 
     void* unk08;
     void* m_kName;
@@ -656,12 +656,12 @@ struct NiAVObject
     NiCollisionObject* m_spCollisionObject;
 };
 
-struct ShapeArray
+struct NiNode
 {
     uint8_t unk00[0x128];
-    NiAVObject** shapes;
-    uint16_t unk130;
-    uint16_t count;
+    NiAVObject** m_kChildren_m_pBase;
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;
 };
 
 void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* apTo)
@@ -707,15 +707,15 @@ void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* apT
             linked->SetSceneGraphObject(apTo);
     }
 
-    ShapeArray* fromShapes = from->IsNode();
-    ShapeArray* ptoNode = apTo->IsNode();
+    NiNode* fromShapes = from->IsNode();
+    NiNode* ptoNode = apTo->IsNode();
 
     if (fromShapes && ptoNode)
     {
-        for (uint32_t index = 0; fromShapes->count > index; ++index)
+        for (uint32_t index = 0; fromShapes->m_kChildren_m_usSize > index; ++index)
         {
-            NiAVObject* left = fromShapes->count <= index ? 0 : fromShapes->shapes[index];
-            NiAVObject* right = ptoNode->count <= index ? 0 : ptoNode->shapes[index];
+            NiAVObject* left = fromShapes->m_kChildren_m_usSize <= index ? 0 : fromShapes->m_kChildren_m_pBase[index];
+            NiAVObject* right = ptoNode->m_kChildren_m_usSize <= index ? 0 : ptoNode->m_kChildren_m_pBase[index];
             if (left && right)
                 bhkUtilFunctions_MoveCollisionToNewObject(left, right);
         }
@@ -1338,7 +1338,7 @@ struct hknpShapeCollector {
     enum Flags { IS_IDENTITY = 1, ROTATION_IDENTITY = 4, SCALE_IDENTITY = 8, TRIANGLES = 0x10 };
 
     hknpShapeCollector(hknpTriangleShape *prototype)
-        : m_triangleShapePrototype(prototype), m_numShapeTags(0) {}
+        : m_triangleShapePrototype(prototype), m_shapeTagPath_m_size(0) {}
 
     __forceinline void reset(const hkTransformf &transform, int numShapes) {
         m_shapeOut = 0;
@@ -1346,7 +1346,7 @@ struct hknpShapeCollector {
         m_parentShapeKeyPath.reset();
         m_transformOut = transform;
         m_scaleOut = hkVector4f::getConstant<HK_QUADREAL_1>();
-        m_numShapeTags = 0;
+        m_shapeTagPath_m_size = 0;
         m_flags.setAll(SCALE_IDENTITY);
         if (transform.getRotation().isApproximatelyEqualSimd(
                 hkRotationf::getIdentity(), hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
@@ -1398,7 +1398,7 @@ struct hknpShapeCollector {
     const hknpShape *m_parentShape;
     hknpShapeKeyPath m_parentShapeKeyPath;
     char m_shapeTagPath[0x100];
-    int m_numShapeTags;
+    int m_shapeTagPath_m_size;
     hkVector4f m_vertices[40];
     hkUint16 m_shapeTags[10];
     hkUint16 m_trianglesFlags[10];
@@ -1409,9 +1409,9 @@ struct hknpShapeCollector {
 
 struct hknpShapeCollectorWithInplaceTriangle : hknpShapeCollector {
     hknpShapeCollectorWithInplaceTriangle()
-        : hknpShapeCollector(reinterpret_cast<hknpTriangleShape *>(&m_inplaceTriangle)),
-          m_inplaceTriangle(0.01f) {}
-    hknpInplaceTriangleShape m_inplaceTriangle;
+        : hknpShapeCollector(reinterpret_cast<hknpTriangleShape *>(&m_inplaceTriangleShape)),
+          m_inplaceTriangleShape(0.01f) {}
+    hknpInplaceTriangleShape m_inplaceTriangleShape;
 };
 
 struct hknpBody {
@@ -1521,8 +1521,8 @@ namespace ns_bhkUtilFunctions_SetLayerAndGroup {
 class NiAVObject;
 struct Pair
 {
-    uint32_t first;
-    uint32_t second;
+    uint32_t aeLayer;
+    uint32_t aiGroup;
 };
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_65a5f2f2(void* self, Pair* pair);
@@ -1532,8 +1532,8 @@ void bhkUtilFunctions_SetLayerAndGroup(NiAVObject* apObject, uint32_t aeLayer, u
     if (aeLayer || aiGroup)
     {
         Pair pair;
-        pair.first = aeLayer;
-        pair.second = aiGroup;
+        pair.aeLayer = aeLayer;
+        pair.aiGroup = aiGroup;
         BSVisit_TraverseScenegraphNPCollision_lambda_65a5f2f2(apObject, &pair);
     }
 }
@@ -1543,8 +1543,8 @@ void bhkUtilFunctions_SetLayerAndGroup(NiAVObject* apObject, uint32_t aeLayer, u
 namespace ns_bhkUtilFunctions_SetLayerAndSync {
 class NiAVObject;
 struct Pair {
-    uint32_t value;
-    bool flag;
+    uint32_t aeLayer;
+    bool abSync;
 };
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_a6a52f4f(void* object, const Pair* pair);
@@ -1553,8 +1553,8 @@ void BSVisit_TraverseScenegraphNPCollision_lambda_a6a52f4f(void* object, const P
 void bhkUtilFunctions_SetLayerAndSync(NiAVObject* apObject, uint32_t aeLayer, bool abSync)
 {
     Pair pair;
-    pair.value = aeLayer;
-    pair.flag = abSync;
+    pair.aeLayer = aeLayer;
+    pair.abSync = abSync;
     BSVisit_TraverseScenegraphNPCollision_lambda_a6a52f4f(apObject, &pair);
 }
 }   // namespace ns_bhkUtilFunctions_SetLayerAndSync
@@ -1596,9 +1596,9 @@ struct hknpBodyId {
     int m_value;
 };
 
-struct Items {
-    void* data;
-    uint32_t size;
+struct hkLocalArray_hknpBodyId {
+    void* m_data;
+    uint32_t m_size;
 };
 
 struct hknpBSWorld {
@@ -1607,7 +1607,7 @@ struct hknpBSWorld {
     char pad28[0x690 - 0x28];
     hknpThreadSafetyCheck m_threadSafetyCheck;        // 0x690
 
-    void bhkUtilFunctions_AttachBodies(hknpBodyId index, Items* items);
+    void bhkUtilFunctions_AttachBodies(hknpBodyId index, hkLocalArray_hknpBodyId* items);
 };
 
 void hknpBSWorld_attachBodies(hknpBSWorld* w, int index, void* data, uint32_t size, int mode);
@@ -1615,10 +1615,10 @@ float bhkUtilFunctions_ComputeAttachedBodySystemMass(hknpBSWorld* w, int index);
 void hknpWorld_rebuildMotionMassProperties(hknpBSWorld* w, uint32_t value, int arg);
 void hknpBSWorld_setBodyMass(hknpBSWorld* w, int index, float v);
 
-void hknpBSWorld::bhkUtilFunctions_AttachBodies(hknpBodyId aParentBodyId, Items* arAttachBodiesA) {
-    if (arAttachBodiesA->size == 0)
+void hknpBSWorld::bhkUtilFunctions_AttachBodies(hknpBodyId aParentBodyId, hkLocalArray_hknpBodyId* arAttachBodiesA) {
+    if (arAttachBodiesA->m_size == 0)
         return;
-    hknpBSWorld_attachBodies(this, aParentBodyId.m_value, arAttachBodiesA->data, arAttachBodiesA->size, hknpWorld::KEEP_MASS_PROPERTIES);
+    hknpBSWorld_attachBodies(this, aParentBodyId.m_value, arAttachBodiesA->m_data, arAttachBodiesA->m_size, hknpWorld::KEEP_MASS_PROPERTIES);
     hknpBody* e;
     {
         Guard g(&m_threadSafetyCheck);
@@ -1755,21 +1755,21 @@ struct __declspec(align(16)) NiPoint4 {
 
 class NiMatrix3 {
 public:
-    NiPoint4 row[3];
+    NiPoint4 m_pEntry[3];
     NiMatrix3& operator=(const NiMatrix3& other)
     {
         for (int i = 0; i < 3; ++i) {
-            const NiPoint4& source = other.row[i];
-            row[i].Set(source.x, source.y, source.z, source.w);
+            const NiPoint4& source = other.m_pEntry[i];
+            m_pEntry[i].Set(source.x, source.y, source.z, source.w);
         }
         return *this;
     }
 };
 
 struct NiTransform {
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 class NiNode;
@@ -1875,7 +1875,7 @@ extern const NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 extern const NiMatrix3 NiMatrix3_IDENTITY;     // NiMatrix3::IDENTITY
 
 struct FindFirstCollisionObject {
-    NiCollisionObject** ppCollisionObject;
+    NiCollisionObject** pfirstColObj;
 };
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(NiAVObject*, FindFirstCollisionObject&);
 
@@ -1896,8 +1896,8 @@ void MoveFirstCollisionObjectToRoot(NiAVObject& arRootObj, NiAVObject* apRootToP
             if (apRootNode->m_spCollisionObject && apRootNode->m_spCollisionObject->GetSceneGraphObject() != apRootNode)
                 apRootNode->m_spCollisionObject->SetSceneGraphObject(apRootNode);
             pnodeWithCollision->SetCollisionObject(0);
-            pnodeWithCollision->m_kLocal.rotate = NiMatrix3_IDENTITY;
-            pnodeWithCollision->m_kLocal.translate = NiPoint3_ZERO;
+            pnodeWithCollision->m_kLocal.m_Rotate = NiMatrix3_IDENTITY;
+            pnodeWithCollision->m_kLocal.m_Translate = NiPoint3_ZERO;
             pnodeWithCollision->SetBit(true, 2);
             pnodeWithCollision->SetBit(true, 4);
             pnodeWithCollision->SetBit(false, 0x10);
@@ -2088,7 +2088,7 @@ public:
 
 // An object waiting in the search queue and its depth.  src: PC_PDB_2019 AVLevel
 struct Unknown_Level {
-    NiAVObject* pObject;
+    NiAVObject* pObj;
     uint32_t uiLevel;
 };
 
@@ -2145,7 +2145,7 @@ bhkNPCollisionObject* FindCollisionObjectBFSRec(NiAVObject* apObject, Unknown_Qu
                 NiAVObject* child = node->m_children.m_pBase[i];
                 if (child) {
                     Unknown_Level avchild;
-                    avchild.pObject = child;
+                    avchild.pObj = child;
                     avchild.uiLevel = auiCurLevel + 1;
                     apQueue.Insert(0, avchild);
                 }
@@ -2156,7 +2156,7 @@ bhkNPCollisionObject* FindCollisionObjectBFSRec(NiAVObject* apObject, Unknown_Qu
         uint32_t index = apQueue.base.size - 1;
         Unknown_Level next = apQueue.Data()[index];
         apQueue.base.size = index;
-        pnpcol = FindCollisionObjectBFSRec(next.pObject, apQueue, auiMaxLevel, next.uiLevel);
+        pnpcol = FindCollisionObjectBFSRec(next.pObj, apQueue, auiMaxLevel, next.uiLevel);
     }
     return pnpcol;
 }
@@ -2167,14 +2167,14 @@ namespace ns_bhkUtilFunctions_lambda_93666d3a_operator_call {
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, uint32_t* out);
 
 struct bhkUtilFunctions_lambda_93666d3a_operator_call_Struct {
-    uint32_t unk00;
+    uint32_t aeLayer;
 };
 
 extern "C" int32_t bhkUtilFunctions_lambda_93666d3a_operator_call(bhkUtilFunctions_lambda_93666d3a_operator_call_Struct* self, void* apColObj)
 {
     uint32_t value;
     bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &value);
-    uint32_t mixed = (self->unk00 ^ value) & 0x7F;
+    uint32_t mixed = (self->aeLayer ^ value) & 0x7F;
     value ^= mixed;
     void** vtable = *reinterpret_cast<void***>(apColObj);
     typedef void (*VFunc)(void*, uint32_t);
@@ -2250,18 +2250,18 @@ void bhkNPCollisionObject_GetCollisionFilterInfo(bhkNPCollisionObject* target, P
 
 // Overrides the target's layer and group with the non-zero values given.
 struct FlagOverride {
-    uint32_t layer;
-    uint32_t group;
+    uint32_t aeLayer;
+    uint32_t aiGroup;
 };
 
 int32_t bhkUtilFunctions_lambda_65a5f2f2_operator_call(const FlagOverride* override, bhkNPCollisionObject* apColObj) {
     PackedFlags flags;
     bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &flags);
-    if (override->layer) {
-        flags.layer = override->layer;
+    if (override->aeLayer) {
+        flags.layer = override->aeLayer;
     }
-    if (override->group) {
-        flags.group = override->group;
+    if (override->aiGroup) {
+        flags.group = override->aiGroup;
     }
     apColObj->SetCollisionFilterInfo(flags);
     return BSVisit::Continue;
@@ -2273,30 +2273,30 @@ namespace ns_bhkUtilFunctions_lambda_a6a52f4f_operator_call {
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
 
 struct Cls {
-    uint32_t unk00;
-    uint8_t unk04;
+    uint32_t aeLayer;
+    uint8_t abSync;
 };
 
-struct Cls_b {
+struct bhkNPCollisionObject {
     uint8_t unk00[0x18];
-    uint16_t flags;
+    uint16_t m_uFlags;
 };
 
-extern "C" int bhkUtilFunctions_lambda_a6a52f4f_operator_call(Cls* self, Cls_b* apColObj)
+extern "C" int bhkUtilFunctions_lambda_a6a52f4f_operator_call(Cls* self, bhkNPCollisionObject* apColObj)
 {
-    if (self->unk00 != 0) {
+    if (self->aeLayer != 0) {
         uint32_t out;
         bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &out);
-        uint32_t eax = self->unk00 ^ out;
+        uint32_t eax = self->aeLayer ^ out;
         eax &= 0x7f;
         out ^= eax;
         void** vtbl = *reinterpret_cast<void***>(apColObj);
         reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x30])(apColObj, out);
     }
-    if (self->unk04 != 0) {
-        apColObj->flags |= 0x80;
+    if (self->abSync != 0) {
+        apColObj->m_uFlags |= 0x80;
     } else {
-        apColObj->flags &= 0xff7f;
+        apColObj->m_uFlags &= 0xff7f;
     }
     return BSVisit::Continue;
 }
@@ -2382,7 +2382,7 @@ void** BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve(void* target)
 
 struct Owner
 {
-    void* target; // 0x00
+    void* arBodyA; // 0x00
     int bhkUtilFunctions_lambda_cbe814fe_operator_call(void* obj);
 };
 
@@ -2390,7 +2390,7 @@ int Owner::bhkUtilFunctions_lambda_cbe814fe_operator_call(void* apColObj)
 {
     if (bhkNPCollisionObject_GetBody(apColObj)) {
         void* value = bhkNPCollisionObject_GetBody(apColObj);
-        void** slot = BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve(target);
+        void** slot = BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve(arBodyA);
         if (slot)
             *slot = value;
     }
@@ -2445,19 +2445,19 @@ struct ScrapAllocatorFunctor
 };
 
 // src: modding community
-struct SourceRecord
+struct bhkNPCollisionObject
 {
     char     pad[0x28];
-    uint32_t value;
+    uint32_t uiSystemBodyIdx;
 };
 
 // BSTArrayBase::AddUninitialized  // src: modding community
 uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, const ScrapAllocatorFunctor& allocator,
                        uint32_t capacity, uint32_t itemSize);
 
-uint32_t bhkUtilFunctions_lambda_55b07c92_operator_call(BSScrapArray<uint32_t>* const* owner, const SourceRecord* apColObj)
+uint32_t bhkUtilFunctions_lambda_55b07c92_operator_call(BSScrapArray<uint32_t>* const* owner, const bhkNPCollisionObject* apColObj)
 {
-    uint32_t value = apColObj->value;
+    uint32_t value = apColObj->uiSystemBodyIdx;
     BSScrapArray<uint32_t>* array = *owner;
 
     uint32_t index = BSTArrayBase_AddUninitialized(&array->base, ScrapAllocatorFunctor(&array->allocator),
@@ -2474,14 +2474,14 @@ uint32_t bhkUtilFunctions_lambda_55b07c92_operator_call(BSScrapArray<uint32_t>* 
 namespace ns_bhkUtilFunctions_lambda_78fd6051_operator_call {
 struct Object;
 struct Object2;
-struct Object3;
-struct Object4;
+struct bhkNPCollisionObject;
+struct NiAVObject;
 struct NiCollisionObject;
 
 struct Object
 {
-    Object2* m0;
-    void* m8;
+    Object2* uicurrentBodyIdx;
+    void* pnewSystem;
 };
 
 struct Object2
@@ -2489,16 +2489,16 @@ struct Object2
     int m0;
 };
 
-struct Object3
+struct bhkNPCollisionObject
 {
     uint8_t pad0[0x10];
-    Object4* m10;
+    NiAVObject* m_pkSceneObject;
 };
 
-struct Object4
+struct NiAVObject
 {
     uint8_t pad0[0x100];
-    NiCollisionObject* m100;
+    NiCollisionObject* m_spCollisionObject;
 };
 
 struct NiCollisionObject
@@ -2555,7 +2555,7 @@ extern "C" void* MemoryManager_Allocate(void*, int, int, int);
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void* bhkNPCollisionObject_ctor(void*, unsigned int, void*);
 
-int bhkUtilFunctions_lambda_78fd6051_operator_call(Object* apArg1, Object3* apColObj)
+int bhkUtilFunctions_lambda_78fd6051_operator_call(Object* apArg1, bhkNPCollisionObject* apColObj)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -2564,17 +2564,17 @@ int bhkUtilFunctions_lambda_78fd6051_operator_call(Object* apArg1, Object3* apCo
     void* ptr = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
     if (ptr != 0)
     {
-        ptr = bhkNPCollisionObject_ctor(ptr, (unsigned int)apArg1->m0->m0, apArg1->m8);
+        ptr = bhkNPCollisionObject_ctor(ptr, (unsigned int)apArg1->uicurrentBodyIdx->m0, apArg1->pnewSystem);
     }
-    Object4* owner = apColObj->m10;
-    if (owner->m100 != ptr)
+    NiAVObject* owner = apColObj->m_pkSceneObject;
+    if (owner->m_spCollisionObject != ptr)
     {
-        NiCollisionObject* old = owner->m100;
+        NiCollisionObject* old = owner->m_spCollisionObject;
         if (ptr != 0)
         {
             _InterlockedIncrement((long*)&((NiCollisionObject*)ptr)->m_uiRefCount);
         }
-        owner->m100 = (NiCollisionObject*)ptr;
+        owner->m_spCollisionObject = (NiCollisionObject*)ptr;
         if (old != 0)
         {
             long count0 = _InterlockedDecrement((long*)&old->m_uiRefCount);
@@ -2584,12 +2584,12 @@ int bhkUtilFunctions_lambda_78fd6051_operator_call(Object* apArg1, Object3* apCo
             }
         }
     }
-    NiCollisionObject* cur = owner->m100;
+    NiCollisionObject* cur = owner->m_spCollisionObject;
     if (cur != 0 && cur->m_pkSceneObject != owner)
     {
         cur->SetSceneGraphObject(owner);
     }
-    ++apArg1->m0->m0;
+    ++apArg1->uicurrentBodyIdx->m0;
     return BSVisit::Continue;
 }
 }   // namespace ns_bhkUtilFunctions_lambda_78fd6051_operator_call
@@ -2603,32 +2603,32 @@ struct IntArray {
 };
 
 struct Outer {
-    void* unk00;
-    void* key;
+    void* bodyIdA;
+    void* psystem;
 };
 
-struct Source {
+struct bhkNPCollisionObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_pkSceneObject;
     uint64_t unk18;
-    void* key;
+    void* spSystem;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(uint8_t* lock, IntArray* array, int32_t itemSize);
-int* bhkNPCollisionObject_GetBodyId(Source* source, void** out);
+int* bhkNPCollisionObject_GetBodyId(bhkNPCollisionObject* source, void** out);
 
-int bhkUtilFunctions_lambda_f19d660e_operator_call(Outer* outer, Source* apColObj)
+int bhkUtilFunctions_lambda_f19d660e_operator_call(Outer* outer, bhkNPCollisionObject* apColObj)
 {
-    if (apColObj->key != outer->key)
+    if (apColObj->spSystem != outer->psystem)
         return BSVisit::Continue;
 
     void* local;
     int* value = bhkNPCollisionObject_GetBodyId(apColObj, &local);
 
-    IntArray* array = (IntArray*)outer->unk00;
+    IntArray* array = (IntArray*)outer->bodyIdA;
     if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
@@ -2656,18 +2656,18 @@ struct ItemArray {
 };
 
 struct Holder {
-    ItemArray* array;
+    ItemArray* systemA;
 };
 
-struct Item {
+struct bhkNPCollisionObject {
     char field00[0x20];
-    void* value;
+    void* spSystem;
 };
 
-int bhkUtilFunctions_lambda_4187f77e_operator_call(Holder* holder, Item* apColObj)
+int bhkUtilFunctions_lambda_4187f77e_operator_call(Holder* holder, bhkNPCollisionObject* apColObj)
 {
-    ItemArray* array = holder->array;
-    void* value = apColObj->value;
+    ItemArray* array = holder->systemA;
+    void* value = apColObj->spSystem;
     uint32_t found = 0xffffffff;
     for (uint32_t i = 0; i < array->base.size && found == 0xffffffff; ++i) {
         if (array->allocator.data[i] == value)
@@ -2696,13 +2696,13 @@ public:
     hknpBodyId GetBodyId() const;
 
     char pad_00[0x20];
-    bhkPhysicsSystem* m_collidable;     // 0x20
+    bhkPhysicsSystem* spSystem;     // 0x20
 };
 
 extern void hkArrayUtil_reserveMore(void* allocator, void* array, int elementSize);
 extern char hkContainerHeapAllocator_s_alloc;
 
-struct hknpBodyIdArray
+struct hkLocalArray_hknpBodyId
 {
     hknpBodyId* m_data;
     int m_size;
@@ -2721,18 +2721,18 @@ struct hknpBodyIdArray
 
 struct BodyIdCollector
 {
-    void* const* m_target;
-    bhkNPCollisionObject** m_found;
-    hknpBodyIdArray* m_ids;
+    void* const* psystem;
+    bhkNPCollisionObject** pfirstCO;
+    hkLocalArray_hknpBodyId* bodyIdA;
 };
 
 int bhkUtilFunctions_lambda_e0a6c0a9_operator_call(const BodyIdCollector* self, bhkNPCollisionObject* apColObj)
 {
-    if (apColObj->m_collidable != *self->m_target)
+    if (apColObj->spSystem != *self->psystem)
         return BSVisit::Continue;
 
-    *self->m_found = apColObj;
-    self->m_ids->pushBack(apColObj->GetBodyId());
+    *self->pfirstCO = apColObj;
+    self->bodyIdA->pushBack(apColObj->GetBodyId());
 
     return BSVisit::Continue;
 }
@@ -2750,7 +2750,7 @@ struct Vector4 {
 
 // The id of a body in the physics world; 0x7FFFFFFF means none.
 struct BodyId {
-    uint32_t value;
+    uint32_t m_value;
 };
 
 // What is known about a body's motion; the flags at +0x40 are tested here.
@@ -2777,16 +2777,16 @@ struct Body {
 struct SetVelocityFunctor {
     uint32_t bhkUtilFunctions_lambda_e1fd6e01_operator_call(Body* body);
 
-    const Vector4* velocity;
-    const bool* absolute;
+    const Vector4* aVelocity;
+    const bool* abReset;
 };
 
 uint32_t SetVelocityFunctor::bhkUtilFunctions_lambda_e1fd6e01_operator_call(Body* apColObj)
 {
-    if (apColObj->bhkNPCollisionObject_GetBodyId().value != 0x7FFFFFFF) {
+    if (apColObj->bhkNPCollisionObject_GetBodyId().m_value != 0x7FFFFFFF) {
         if (!(apColObj->bhkNPCollisionObject_GetBody()->flags & 5)) {
-            Vector4 result = *velocity;
-            if (!*absolute) {
+            Vector4 result = *aVelocity;
+            if (!*abReset) {
                 Vector4 bodyLinVel;
                 if (apColObj->bhkNPCollisionObject_GetLinearVelocity(&bodyLinVel)) {
                     result.quad = _mm_add_ps(result.quad, bodyLinVel.quad);
@@ -2819,8 +2819,8 @@ struct hknpBody {
 // Captures of the visitor that drives the angular velocities of NPC collision
 // objects. // src: PDB 1.10.155
 struct SetNPCollisionAngularVelocityVisitor {
-    const hkVector4f* velocity; // target angular velocity
-    const bool* absolute;       // when false, the body's current angular velocity is added
+    const hkVector4f* aVelocity; // target angular velocity
+    const bool* abReset;       // when false, the body's current angular velocity is added
 };
 
 hknpBodyId* bhkNPCollisionObject_GetBodyId(bhkNPCollisionObject* object, hknpBodyId* bodyId); // bhkNPCollisionObject::GetBodyId // src: PDB 1.10.155
@@ -2836,9 +2836,9 @@ int bhkUtilFunctions_lambda_e0993463_operator_call(const SetNPCollisionAngularVe
     hknpBodyId bodyId;
     if (bhkNPCollisionObject_GetBodyId(apColObj, &bodyId)->m_value != 0x7FFFFFFF
         && (bhkNPCollisionObject_GetBody(apColObj)->m_flags & 5) == 0) {
-        hkVector4f velocity = *visitor->velocity;
+        hkVector4f velocity = *visitor->aVelocity;
         hkVector4f bodyAngVel;
-        if (!*visitor->absolute && bhkNPCollisionObject_GetAngularVelocity(apColObj, &bodyAngVel))
+        if (!*visitor->abReset && bhkNPCollisionObject_GetAngularVelocity(apColObj, &bodyAngVel))
             velocity.m_quad = _mm_add_ps(velocity.m_quad, bodyAngVel.m_quad);
         bhkNPCollisionObject_SetAngularVelocity(apColObj, &velocity);
     }
@@ -2993,7 +2993,7 @@ struct NiCollisionObject {
     virtual void IsNiControllerManager();
     virtual void SetSceneGraphObject(NiAVObject* obj);
 
-    volatile long refCount;
+    volatile long m_uiRefCount;
     uint32_t unk0c;
     NiAVObject* m_pkSceneObject;
 };
@@ -3008,7 +3008,7 @@ extern "C" uint32_t bhkUtilFunctions_lambda_a13dde30_helper_func_cdecl(NiAVObjec
     NiCollisionObject* p = apAvObj->m_spCollisionObject;
     if (p != nullptr) {
         apAvObj->m_spCollisionObject = nullptr;
-        if (_InterlockedDecrement(&p->refCount) == 0) {
+        if (_InterlockedDecrement(&p->m_uiRefCount) == 0) {
             p->DeleteThis();
         }
     }
@@ -3035,19 +3035,19 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAll
 
 struct Lambda
 {
-    hkArray<hknpBodyId>& rBodies;
-    const bhkPhysicsSystem* pSystem;
-    hknpBodyId kExclude;
+    hkArray<hknpBodyId>& arConstrainedBodiesA;
+    const bhkPhysicsSystem* pphysicsSystem;
+    hknpBodyId aBodyId;
     BSContainer::ForEachResult operator()(unsigned int auiIndex) const;
 };
 
 BSContainer::ForEachResult Lambda::operator()(unsigned int auiSystemBodyIdx) const
 {
-    hknpBodyId bodyId = pSystem->GetBodyId(auiSystemBodyIdx);
-    if (bodyId.isValid() && kExclude != bodyId)
+    hknpBodyId bodyId = pphysicsSystem->GetBodyId(auiSystemBodyIdx);
+    if (bodyId.isValid() && aBodyId != bodyId)
     {
-        if (rBodies.indexOf(bodyId) == -1)
-            rBodies.pushBack(bodyId);
+        if (arConstrainedBodiesA.indexOf(bodyId) == -1)
+            arConstrainedBodiesA.pushBack(bodyId);
     }
     return BSContainer::kContinue;
 }
@@ -3323,21 +3323,21 @@ int32_t Owner::Find_bhkPhysicsSystem(void* const& arValue, uint32_t aiStartIndex
 
 // @f4 0x141d90d90  bscore/bstarrayalg.h:220
 namespace ns_Find_bhkPhysicsSystem_BSScrapArrayAllocator_bhkPhysicsSystem {
-struct PointerArray {
-    void* vtbl;
-    const void** items;
+struct BSTArray_bhkPhysicsSystem_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    const void** pBuffer;
     signed char pad10[8];
-    uint32_t size;
+    uint32_t iSize;
 };
 
-int Find_bhkPhysicsSystem_BSScrapArrayAllocator_bhkPhysicsSystem(PointerArray* arArray, LookupKey* arValue)
+int Find_bhkPhysicsSystem_BSScrapArrayAllocator_bhkPhysicsSystem(BSTArray_bhkPhysicsSystem_ptr_BSScrapArrayAllocator* arArray, LookupKey* arValue)
 {
     int found = -1;
-    for (unsigned int index = 0; index < arArray->size; ++index)
+    for (unsigned int index = 0; index < arArray->iSize; ++index)
     {
         if (found != -1)
             break;
-        const void** slot = arArray->items + index;
+        const void** slot = arArray->pBuffer + index;
         if (*slot == arValue->object)
             found = index;
     }
@@ -3419,33 +3419,33 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
 
 // @f4 0x141d90ea0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_523791d3 {
-struct SlotRecord
+struct hknpBSMaterial
 {
     uint32_t unk00;
     uint32_t unk04;
     void* unk08;
-    uint32_t first;
-    uint32_t second;
+    uint32_t m_uiFilterInfo;
+    uint32_t m_uiMaterialCRC;
 };
 
 struct SlotRecordArray
 {
     void* unk00;
     void* unk08;
-    SlotRecord* data;
+    hknpBSMaterial* m_MaterialA_m_data;
 };
 
 struct SlotValue
 {
-    uint32_t first;
-    uint32_t second;
-    uint16_t index;
+    uint32_t Key_FilterInfo;
+    uint32_t Key_MaterialCRC;
+    uint16_t Value;
 };
 
 struct SlotEntry
 {
     SlotValue value;
-    SlotEntry* next;
+    SlotEntry* pNext;
 };
 
 // Scatter table of 0x18-byte entries (empty slots have a null next link).
@@ -3464,34 +3464,34 @@ struct SlotTable
             do
             {
                 ++entry;
-            } while (entry < last && !entry->next);
+            } while (entry < last && !entry->pNext);
             return *this;
         }
         bool operator!=(const iterator& other) const { return entry != other.entry; }
     };
 
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    SlotEntry* sentinel;
-    void* allocator;
-    SlotEntry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    SlotEntry* pTerminator;
+    void* pThreadScrapHeap;
+    SlotEntry* pTable;
 
     iterator begin()
     {
         SlotEntry* first = 0;
         SlotEntry* last = 0;
-        if (entries)
+        if (pTable)
         {
-            last = entries + capacity;
-            first = entries;
+            last = pTable + uiSize;
+            first = pTable;
             bool found = false;
-            while (!found && first < last) { if (first->next) found = true; else ++first; }
+            while (!found && first < last) { if (first->pNext) found = true; else ++first; }
         }
         return iterator(first, last);
     }
-    iterator end() { SlotEntry* last = 0; if (entries) last = entries + capacity; return iterator(last); }
+    iterator end() { SlotEntry* last = 0; if (pTable) last = pTable + uiSize; return iterator(last); }
 
     void BSTScatterTableBase_ForEachImpl_lambda_523791d3(SlotRecordArray** records);
 };
@@ -3501,42 +3501,42 @@ void SlotTable::BSTScatterTableBase_ForEachImpl_lambda_523791d3(SlotRecordArray*
 {
     for (SlotValue& value : *this)
     {
-        uint16_t index = value.index;
-        (*aFunctor)->data[index].first = value.first;
-        (*aFunctor)->data[index].second = value.second;
+        uint16_t index = value.Value;
+        (*aFunctor)->m_MaterialA_m_data[index].m_uiFilterInfo = value.Key_FilterInfo;
+        (*aFunctor)->m_MaterialA_m_data[index].m_uiMaterialCRC = value.Key_MaterialCRC;
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_523791d3
 
 // @f4 0x141d90f40  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c9247df6 {
-struct SlotRecord
+struct hknpBSMaterial
 {
     uint32_t unk00;
     uint32_t unk04;
     void* unk08;
-    uint32_t first;
-    uint32_t second;
+    uint32_t m_uiFilterInfo;
+    uint32_t m_uiMaterialCRC;
 };
 
 struct SlotRecordArray
 {
     void* unk00;
     void* unk08;
-    SlotRecord* data;
+    hknpBSMaterial* m_MaterialA_m_data;
 };
 
 struct SlotValue
 {
-    uint32_t first;
-    uint32_t second;
-    uint16_t index;
+    uint32_t Key_FilterInfo;
+    uint32_t Key_MaterialCRC;
+    uint16_t Value;
 };
 
 struct SlotEntry
 {
     SlotValue value;
-    SlotEntry* next;
+    SlotEntry* pNext;
 };
 
 // Scatter table of 0x18-byte entries (empty slots have a null next link).
@@ -3555,34 +3555,34 @@ struct SlotTable
             do
             {
                 ++entry;
-            } while (entry < last && !entry->next);
+            } while (entry < last && !entry->pNext);
             return *this;
         }
         bool operator!=(const iterator& other) const { return entry != other.entry; }
     };
 
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t lastFree;
-    SlotEntry* sentinel;
-    void* allocator;
-    SlotEntry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    SlotEntry* pTerminator;
+    void* pThreadScrapHeap;
+    SlotEntry* pTable;
 
     iterator begin()
     {
         SlotEntry* first = 0;
         SlotEntry* last = 0;
-        if (entries)
+        if (pTable)
         {
-            last = entries + capacity;
-            first = entries;
+            last = pTable + uiSize;
+            first = pTable;
             bool found = false;
-            while (!found && first < last) { if (first->next) found = true; else ++first; }
+            while (!found && first < last) { if (first->pNext) found = true; else ++first; }
         }
         return iterator(first, last);
     }
-    iterator end() { SlotEntry* last = 0; if (entries) last = entries + capacity; return iterator(last); }
+    iterator end() { SlotEntry* last = 0; if (pTable) last = pTable + uiSize; return iterator(last); }
 
     void BSTScatterTableBase_ForEachImpl_lambda_c9247df6(SlotRecordArray** records);
 };
@@ -3592,9 +3592,9 @@ void SlotTable::BSTScatterTableBase_ForEachImpl_lambda_c9247df6(SlotRecordArray*
 {
     for (SlotValue& value : *this)
     {
-        uint16_t index = value.index;
-        (*aFunctor)->data[index].first = value.first;
-        (*aFunctor)->data[index].second = value.second;
+        uint16_t index = value.Value;
+        (*aFunctor)->m_MaterialA_m_data[index].m_uiFilterInfo = value.Key_FilterInfo;
+        (*aFunctor)->m_MaterialA_m_data[index].m_uiMaterialCRC = value.Key_MaterialCRC;
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_c9247df6
@@ -3604,40 +3604,40 @@ namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_MaterialData_usho
 struct MaterialData { unsigned int FilterInfo; unsigned int MaterialCRC; };   // the members used here
 
 struct HashEntry {
-    uint32_t key0;
-    uint32_t key1;
-    uint16_t value;
+    uint32_t Key_FilterInfo;
+    uint32_t Key_MaterialCRC;
+    uint16_t Value;
     uint16_t unk0a;
     uint32_t unk0c;
-    HashEntry* next;
+    HashEntry* pNext;
 };
 
 struct HashTable {
     uint32_t unk00;
-    uint32_t bucketCount;
-    uint32_t unk08;
-    uint32_t unk0c;
-    HashEntry* end;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    HashEntry* pTerminator;
 };
 
 bool BSTScatterTableKernel_GetAt_MaterialData(HashTable* table, HashEntry* apTable, uint32_t auiHashValue, const MaterialData* aKey, uint16_t* aValue)
 {
     HashEntry* found = 0;
     if (apTable != 0) {
-        HashEntry* entry = &apTable[(table->bucketCount - 1) & auiHashValue];
-        if (entry != 0 && entry->next != 0) {
+        HashEntry* entry = &apTable[(table->uiSize - 1) & auiHashValue];
+        if (entry != 0 && entry->pNext != 0) {
             do {
-                if (entry->key0 == aKey->FilterInfo && entry->key1 == aKey->MaterialCRC) {
+                if (entry->Key_FilterInfo == aKey->FilterInfo && entry->Key_MaterialCRC == aKey->MaterialCRC) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry != 0 && entry != table->end);
+                entry = entry->pNext;
+            } while (entry != 0 && entry != table->pTerminator);
         }
     }
     bool ok = found != 0;
     if (ok)
-        *aValue = found->value;
+        *aValue = found->Value;
     return ok;
 }
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions
@@ -3647,7 +3647,7 @@ namespace ns_BSTBTreePolicy_IterateNode_lambda_352b0f28 {
 int bhkUtilFunctions_lambda_352b0f28_operator_call(void* a, uint32_t b);
 
 struct Node {
-    uint32_t items[8];
+    uint32_t Entries[8];
     Node* kids[1];
 };
 
@@ -3688,40 +3688,40 @@ extern "C" void ScrapHeap_Deallocate(void* alloc, void* ptr);
 struct Entry {
     uint64_t key;
     uint64_t val;
-    Entry* next;
+    Entry* pNext;
 };
 struct Map {
     uint32_t u0;
-    uint32_t cap;
-    uint32_t freeCount;
-    uint32_t cursor;
-    uint64_t u10;
-    void* alloc;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint64_t pTerminator;
+    void* pThreadScrapHeap;
+    Entry* pTable;
 };
 typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_MaterialData(Map* m, DestroyFn aFunctor, bool abFreeMemory) {
-    Entry* pentry = m->entries;
+    Entry* pentry = m->pTable;
     if (pentry) {
-        uint32_t uisize = m->cap;
+        uint32_t uisize = m->uiSize;
         while (uisize) {
             --uisize;
-            if (pentry->next) {
+            if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->val);
-                pentry->next = 0;
+                pentry->pNext = 0;
             }
             ++pentry;
         }
         if (abFreeMemory) {
-            ScrapHeap_Deallocate(m->alloc, m->entries);
-            m->cap = 0;
-            m->entries = 0;
+            ScrapHeap_Deallocate(m->pThreadScrapHeap, m->pTable);
+            m->uiSize = 0;
+            m->pTable = 0;
         }
     } else {
-        m->cap = 0;
+        m->uiSize = 0;
     }
-    m->freeCount = m->cap;
-    m->cursor = m->cap;
+    m->uiFree = m->uiSize;
+    m->uiLastFree = m->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_MaterialData
 
@@ -3746,7 +3746,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_MaterialData_ushort_bhk
 // @f4 0x141d91ef0  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30 {
 struct NiAVObject;
-struct SceneNode;
+struct NiNode;
 
 // Reference-counted base: the count follows the vtable and slot 1 frees the object.
 struct NiRefObject
@@ -3813,30 +3813,30 @@ struct NiAVObject : NiRefObject
 {
     virtual void GetRTTI();
     virtual void Slot18();
-    virtual SceneNode* IsNode();
+    virtual NiNode* IsNode();
 
     void ClearAttached()
     {
-        NiCollisionObject* old = attached;
+        NiCollisionObject* old = m_spCollisionObject;
         if (old != NULL)
         {
-            attached = NULL;
+            m_spCollisionObject = NULL;
             old->DecRefCount();
         }
-        if (attached != NULL && attached->m_pkSceneObject != this)
-            attached->SetSceneGraphObject(this);
+        if (m_spCollisionObject != NULL && m_spCollisionObject->m_pkSceneObject != this)
+            m_spCollisionObject->SetSceneGraphObject(this);
     }
 
     uint8_t unknown010[0xF0];
-    NiCollisionObject* attached;
+    NiCollisionObject* m_spCollisionObject;
 };
 
-struct SceneNode : NiAVObject
+struct NiNode : NiAVObject
 {
     uint8_t unknown108[0x20];
-    NiAVObject** children;
-    unsigned short capacity;
-    unsigned short childCount;
+    NiAVObject** m_kChildren_m_pBase;
+    unsigned short m_kChildren_m_usMaxSize;
+    unsigned short m_kChildren_m_usSize;
 };
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(NiAVObject* apAVObject, void* visitor)
@@ -3846,13 +3846,13 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(NiAVObject* apAVObject, 
     {
         apAVObject->ClearAttached();
 
-        SceneNode* pnode = apAVObject->IsNode();
+        NiNode* pnode = apAVObject->IsNode();
         if (pnode != NULL)
         {
-            unsigned int icount = pnode->childCount;
+            unsigned int icount = pnode->m_kChildren_m_usSize;
             for (unsigned int i = 0; i < icount && result != 1; ++i)
             {
-                NiAVObject* child = pnode->children[i];
+                NiAVObject* child = pnode->m_kChildren_m_pBase[i];
                 result = BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(child, visitor);
             }
         }
@@ -4285,7 +4285,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a(Node* apAVObject, Cont
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7 {
 struct Context
 {
-    void* registry;
+    void* arColObjA;
 };
 
 class NiObject
@@ -4328,7 +4328,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(Node* apAVObject, Cont
         {
             if (pcolObj->IsbhkNPCollisionObject())
             {
-                void** slot = BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(visitor->registry);
+                void** slot = BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(visitor->arColObjA);
                 if (slot)
                     *slot = pcolObj;
             }
@@ -4638,12 +4638,12 @@ public:
 // Visitor that records the first collision object it is shown and stops the traversal there.
 struct FindNPCollisionVisitor
 {
-    NiCollisionObject** ppCollisionObject;
+    NiCollisionObject** pfirstColObj;
 
     BSVisit::BSVisitControl operator()(NiCollisionObject* apCollisionObject) const
     {
-        *ppCollisionObject = apCollisionObject;
-        return *ppCollisionObject != 0 ? BSVisit::kStop : BSVisit::kContinue;
+        *pfirstColObj = apCollisionObject;
+        return *pfirstColObj != 0 ? BSVisit::kStop : BSVisit::kContinue;
     }
 };
 
@@ -4961,102 +4961,102 @@ bool BSTArrayBase_InitialReserve(void* self, BSTArrayBase::IAllocatorFunctor& fu
 // A scrap-allocated array: data pointer at +0, a second pointer at +8, a
 // flag at +0x10 and the element count (BSTArrayBase) at +0x18.
 struct ScrapArray {
-    void* data;
-    void* end;
-    uint32_t field10;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 // Constructs a scrap array with room for the larger of the two counts and
 // seeds its element count from the second.  src: RTTI (functor vtable).
 ScrapArray* BSTArray_AVLevel_BSScrapArrayAllocator_ctor(ScrapArray* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
-    self->data = nullptr;
-    self->end = nullptr;
-    self->field10 = 0;
-    BSTArrayBase_ctor(&self->size);
-    self->size = 0;
+    self->pScrapHeap = nullptr;
+    self->pBuffer = nullptr;
+    self->uiAllocSize = 0;
+    BSTArrayBase_ctor(&self->iSize);
+    self->iSize = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor((BSScrapArrayAllocator*)self);
     uint32_t want = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    if (BSTArrayBase_InitialReserve(&self->size, functor, want, 16) && aiInitialSize)
-        self->size = aiInitialSize;
+    if (BSTArrayBase_InitialReserve(&self->iSize, functor, want, 16) && aiInitialSize)
+        self->iSize = aiInitialSize;
     return self;
 }
 }   // namespace ns_BSTArray_AVLevel_BSScrapArrayAllocator_ctor
 
 // @f4 0x141d931a0  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_hknpBodyId_BSTScrapSet {
-struct Result
+struct BSTBTreePolicy_Node
 {
     uint8_t unknown000[0x20];
     void* unknown020;
     uint8_t unknown028[0x40];
-    uint32_t unknown068;
+    uint32_t uiUsedEntries;
 };
 
-struct Object
+struct BSTBTree
 {
     uint8_t unknown000[0x8];
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    Result* unknown010;
-    void* unknown018;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    BSTBTreePolicy_Node* pRoot;
+    void* pAvailNodes;
 };
 
-void BSTObjectArenaScrapAllocBase_ctor(Object* object);
-Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
+void BSTObjectArenaScrapAllocBase_ctor(BSTBTree* object);
+BSTBTreePolicy_Node* BSTObjectArenaScrapAlloc_Allocate(BSTBTree* object, uint32_t size);
 
-Object* BSTBTree_ctor_hknpBodyId_BSTScrapSet(Object* object)
+BSTBTree* BSTBTree_ctor_hknpBodyId_BSTScrapSet(BSTBTree* object)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
-    object->unknown00c = 8;
-    object->unknown008 = 0;
-    object->unknown010 = nullptr;
-    object->unknown018 = nullptr;
-    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
-    result->unknown068 = 0;
+    object->uiAllocatedSize = 8;
+    object->uiActiveEntry = 0;
+    object->pRoot = nullptr;
+    object->pAvailNodes = nullptr;
+    BSTBTreePolicy_Node* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
+    result->uiUsedEntries = 0;
     result->unknown020 = nullptr;
-    object->unknown010 = result;
+    object->pRoot = result;
     return object;
 }
 }   // namespace ns_BSTBTree_ctor_hknpBodyId_BSTScrapSet
 
 // @f4 0x141d931f0  bscore/bstbtree.h:212
 namespace ns_BSTBTreePolicy_ctor_hknpBodyId_BSTScrapSet {
-struct StackNode
+struct BSTBTreePolicy_Node
 {
-    uint64_t savedRegisters[4];
-    StackNode* next;
+    uint64_t Entries[4];
+    BSTBTreePolicy_Node* next;
     uint64_t savedState[8];
-    uint32_t usedCount;
+    uint32_t uiUsedEntries;
 };
 
-struct StackPool
+struct BSTBTreePolicy
 {
-    void* allocator;
-    uint32_t count;
-    uint32_t capacity;
-    StackNode* first;
-    StackNode* spare;
+    void* pScrapHeap;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    BSTBTreePolicy_Node* pRoot;
+    BSTBTreePolicy_Node* pAvailNodes;
 
-    StackPool* BSTBTreePolicy_ctor_hknpBodyId_BSTScrapSet();
+    BSTBTreePolicy* BSTBTreePolicy_ctor_hknpBodyId_BSTScrapSet();
 };
 
-void BSTObjectArenaScrapAllocBase_ctor(StackPool* pool);
-StackNode* BSTObjectArenaScrapAlloc_Allocate(StackPool* pool, size_t size);
+void BSTObjectArenaScrapAllocBase_ctor(BSTBTreePolicy* pool);
+BSTBTreePolicy_Node* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy* pool, size_t size);
 
-StackPool* StackPool::BSTBTreePolicy_ctor_hknpBodyId_BSTScrapSet()
+BSTBTreePolicy* BSTBTreePolicy::BSTBTreePolicy_ctor_hknpBodyId_BSTScrapSet()
 {
     BSTObjectArenaScrapAllocBase_ctor(this);
-    capacity = 8;
-    count = 0;
-    first = 0;
-    spare = 0;
-    StackNode* node = BSTObjectArenaScrapAlloc_Allocate(this, 128);
-    node->usedCount = 0;
+    uiAllocatedSize = 8;
+    uiActiveEntry = 0;
+    pRoot = 0;
+    pAvailNodes = 0;
+    BSTBTreePolicy_Node* node = BSTObjectArenaScrapAlloc_Allocate(this, 128);
+    node->uiUsedEntries = 0;
     node->next = 0;
-    first = node;
+    pRoot = node;
     return this;
 }
 }   // namespace ns_BSTBTreePolicy_ctor_hknpBodyId_BSTScrapSet
@@ -5070,25 +5070,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
 struct Entry {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
 Entry* BSTDefaultScrapScatterTable_MaterialData_unsigned_short_ctor(Entry* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_MaterialData;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_MaterialData;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -5127,37 +5127,37 @@ InitObject* BSTHashMapBase_ctor_MaterialData(InitObject* self)
 
 // @f4 0x141d93300  bscore/bsthashmap.h:151
 namespace ns_BSTHashMapBase_ctor_bhkUtilFunctions {
-struct Result
+struct BSTBTreePolicy_Node
 {
     uint8_t unknown000[0x20];
     void* unknown020;
     uint8_t unknown028[0x40];
-    uint32_t unknown068;
+    uint32_t uiUsedEntries;
 };
 
-struct Object
+struct BSTHashMapBase
 {
     uint8_t unknown000[0x8];
-    uint32_t unknown008;
-    uint32_t unknown00c;
-    Result* unknown010;
-    void* unknown018;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
+    BSTBTreePolicy_Node* pRoot;
+    void* pAvailNodes;
 };
 
-void BSTObjectArenaScrapAllocBase_ctor(Object* object);
-Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
+void BSTObjectArenaScrapAllocBase_ctor(BSTHashMapBase* object);
+BSTBTreePolicy_Node* BSTObjectArenaScrapAlloc_Allocate(BSTHashMapBase* object, uint32_t size);
 
-Object* BSTHashMapBase_ctor_bhkUtilFunctions(Object* object)
+BSTHashMapBase* BSTHashMapBase_ctor_bhkUtilFunctions(BSTHashMapBase* object)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
-    object->unknown00c = 8;
-    object->unknown008 = 0;
-    object->unknown010 = nullptr;
-    object->unknown018 = nullptr;
-    Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
-    result->unknown068 = 0;
+    object->uiAllocatedSize = 8;
+    object->uiActiveEntry = 0;
+    object->pRoot = nullptr;
+    object->pAvailNodes = nullptr;
+    BSTBTreePolicy_Node* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
+    result->uiUsedEntries = 0;
     result->unknown020 = nullptr;
-    object->unknown010 = result;
+    object->pRoot = result;
     return object;
 }
 }   // namespace ns_BSTHashMapBase_ctor_bhkUtilFunctions
@@ -5171,25 +5171,25 @@ void MemoryManager_UpdateInitState(char* storage, int* flag);
 uint64_t MemoryManager_GetThreadScrapHeap(char* storage);
 
 struct Handle {
-    uint64_t value;
-    uint64_t extra;
+    uint64_t pThreadScrapHeap;
+    uint64_t pTable;
 };
 
 struct Entry {
     int field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    uint32_t field_0c;
-    const void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    const void* pTerminator;
     Handle handle;
 };
 
 Entry* BSTScatterTableBase_ctor_MaterialData(Entry* entry)
 {
-    entry->field_10 = BSTScatterTableKernel_deadbeef_MaterialData;
-    entry->field_04 = 0;
-    entry->field_08 = 0;
-    entry->field_0c = 0;
+    entry->pTerminator = BSTScatterTableKernel_deadbeef_MaterialData;
+    entry->uiSize = 0;
+    entry->uiFree = 0;
+    entry->uiLastFree = 0;
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
@@ -5250,34 +5250,34 @@ void BSTObjectArenaScrapAllocBase_ctor(void* object);
 void* BSTObjectArenaScrapAlloc_Allocate(void* object, uint32_t bytes);
 
 // A 128-byte heap record owned by the collection.
-struct OwnedRecord {
-    char prefix[0x20];
+struct BSTBTreePolicy_Node {
+    char Entries[0x20];
     uint64_t handle;       // +0x20
     char middle[0x68 - 0x28];
-    uint32_t flags;        // +0x68
+    uint32_t uiUsedEntries;        // +0x68
     char suffix[0x80 - 0x6c];
 };
 
 // The collection header: allocator, element count, stride, record and spare link.
-struct Collection {
-    void* allocator;       // +0x00
-    uint32_t count;        // +0x08
-    uint32_t stride;       // +0x0c
-    OwnedRecord* record;   // +0x10
-    void* spare;           // +0x18
+struct BSTScrapSet_hknpBodyId {
+    void* Map_pScrapHeap;       // +0x00
+    uint32_t Map_uiActiveEntry;        // +0x08
+    uint32_t Map_uiAllocatedSize;       // +0x0c
+    BSTBTreePolicy_Node* Map_pRoot;   // +0x10
+    void* Map_pAvailNodes;           // +0x18
 };
 
 // src: reasoned name — constructs a collection with one freshly allocated record.
-Collection* ConstructCollection(Collection* self) {
+BSTScrapSet_hknpBodyId* ConstructCollection(BSTScrapSet_hknpBodyId* self) {
     BSTObjectArenaScrapAllocBase_ctor(self);
-    self->stride = 8;
-    self->count = 0;
-    self->record = nullptr;
-    self->spare = nullptr;
-    OwnedRecord* record = static_cast<OwnedRecord*>(BSTObjectArenaScrapAlloc_Allocate(self, 0x80));
-    record->flags = 0;
+    self->Map_uiAllocatedSize = 8;
+    self->Map_uiActiveEntry = 0;
+    self->Map_pRoot = nullptr;
+    self->Map_pAvailNodes = nullptr;
+    BSTBTreePolicy_Node* record = static_cast<BSTBTreePolicy_Node*>(BSTObjectArenaScrapAlloc_Allocate(self, 0x80));
+    record->uiUsedEntries = 0;
     record->handle = 0;
-    self->record = record;
+    self->Map_pRoot = record;
     return self;
 }
 }   // namespace ns_BSTScrapSet_hknpBodyId_ctor_bhkUtilFunctions
@@ -5289,26 +5289,26 @@ struct CombinedData;
 struct CombinedData
 {
     void* m0;
-    uint32_t m8;
+    uint32_t Geometry_m_memSizeAndRefCount;
     uint32_t mc;
     void* m10;
-    uint32_t m18;
-    uint32_t m1c;
+    uint32_t Geometry_m_vertices_m_size;
+    uint32_t Geometry_m_vertices_m_capacityAndFlags;
     void* m20;
-    uint32_t m28;
-    uint32_t m2c;
+    uint32_t Geometry_m_triangles_m_size;
+    uint32_t Geometry_m_triangles_m_capacityAndFlags;
     void* m30;
-    uint32_t m38;
-    uint32_t m3c;
+    uint32_t ConvexShapesA_m_size;
+    uint32_t ConvexShapesA_m_capacityAndFlags;
     uint32_t m40;
     uint32_t m44;
     uint32_t m48;
-    uint32_t m4c;
-    uint32_t m50;
-    uint32_t m54;
-    void* m58;
+    uint32_t MaterialMap_uiSize;
+    uint32_t MaterialMap_uiFree;
+    uint32_t MaterialMap_uiLastFree;
+    void* MaterialMap_pTerminator;
     void* m60;
-    void* m68;
+    void* MaterialMap_pTable;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -5321,30 +5321,30 @@ void MemoryManager_UpdateInitState(void*, void*);
 CombinedData* CombinedData_ctor(CombinedData* apArg1)
 {
     uint32_t zero = 0;
-    apArg1->m8 = 0xffff0001;
+    apArg1->Geometry_m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkGeometry_vftable;
     (&apArg1->m10)[0] = (void*)zero;
     zero = 0;
-    (&apArg1->m18)[0] = zero;
-    apArg1->m1c = 0x80000000;
+    (&apArg1->Geometry_m_vertices_m_size)[0] = zero;
+    apArg1->Geometry_m_vertices_m_capacityAndFlags = 0x80000000;
     (&apArg1->m20)[0] = (void*)zero;
-    (&apArg1->m28)[0] = zero;
-    auto t1 = apArg1->m2c;
+    (&apArg1->Geometry_m_triangles_m_size)[0] = zero;
+    auto t1 = apArg1->Geometry_m_triangles_m_capacityAndFlags;
     (*(decltype(t1)*)(0x2c + (char*)apArg1)) = 0x80000000;
     (&apArg1->m30)[0] = (void*)zero;
-    (&apArg1->m38)[0] = zero;
-    apArg1->m3c = 0x80000000;
-    (&apArg1->m4c)[0] = zero;
-    (&apArg1->m50)[0] = zero;
-    (&apArg1->m54)[0] = zero;
-    (&apArg1->m58)[0] = BSTScatterTableKernel_deadbeef_MaterialData;
+    (&apArg1->ConvexShapesA_m_size)[0] = zero;
+    apArg1->ConvexShapesA_m_capacityAndFlags = 0x80000000;
+    (&apArg1->MaterialMap_uiSize)[0] = zero;
+    (&apArg1->MaterialMap_uiFree)[0] = zero;
+    (&apArg1->MaterialMap_uiLastFree)[0] = zero;
+    (&apArg1->MaterialMap_pTerminator)[0] = BSTScatterTableKernel_deadbeef_MaterialData;
     if (2 != MemoryManager_Instance_uiinitFence)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     auto* fieldPtr1 = &apArg1->m60;
     (fieldPtr1)[0] = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    (&apArg1->m68)[0] = (void*)zero;
+    (&apArg1->MaterialMap_pTable)[0] = (void*)zero;
     return apArg1;
 }
 }   // namespace ns_CombinedData_ctor
@@ -5445,23 +5445,23 @@ hknpShapeInstance::hknpShapeInstance(const hknpShape* shape, const hkTransformf&
 
 // @f4 0x141d93740
 namespace ns_BSScrapArray_bhkPhysicsSystem_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSScrapArray_bhkPhysicsSystem_ptr {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSScrapArray_bhkPhysicsSystem_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_bhkPhysicsSystem_ptr* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_bhkPhysicsSystem_dtor()
+void BSScrapArray_bhkPhysicsSystem_ptr::BSScrapArray_bhkPhysicsSystem_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -5472,9 +5472,9 @@ void AllocatorArray::BSScrapArray_bhkPhysicsSystem_dtor()
 // @f4 0x141d93770
 namespace ns_BSScrapArray_AVLevel_dtor {
 struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
@@ -5487,7 +5487,7 @@ void BSTArrayBase_dtor(ArrayCount* count);
 // Frees the array's block, empties it and destroys the count.
 void AllocatorArray::BSScrapArray_AVLevel_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -5497,23 +5497,23 @@ void AllocatorArray::BSScrapArray_AVLevel_dtor()
 
 // @f4 0x141d937a0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_bhkPhysicsSystem_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_bhkPhysicsSystem_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_dtor()
+void BSTArray_bhkPhysicsSystem_ptr_BSScrapArrayAllocator::BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -5524,9 +5524,9 @@ void AllocatorArray::BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_dtor()
 // @f4 0x141d937d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_AVLevel_BSScrapArrayAllocator_dtor {
 struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
@@ -5539,7 +5539,7 @@ void BSTArrayBase_dtor(ArrayCount* count);
 // Frees the array's block, empties it and destroys the count.
 void AllocatorArray::BSTArray_AVLevel_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -5557,12 +5557,12 @@ struct Entry {
 
 struct Table {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    void* field_10;
-    void* allocator;
-    Entry* entries;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
+    void* pThreadScrapHeap;
+    Entry* pTable;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_MaterialData(void* entry, void* field);
@@ -5571,9 +5571,9 @@ void ScrapHeap_Deallocate(void* allocator, void* memory);
 // Generic: releases the entries of a table and its storage, then clears the table.
 void BSTScatterTableBase_dtor_MaterialData(Table* table)
 {
-    Entry* entry = table->entries;
+    Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->count;
+        uint32_t remaining = table->uiSize;
         if (remaining != 0) {
             do {
                 --remaining;
@@ -5584,16 +5584,16 @@ void BSTScatterTableBase_dtor_MaterialData(Table* table)
                 ++entry;
             } while (remaining != 0);
         }
-        ScrapHeap_Deallocate(table->allocator, table->entries);
-        table->count = 0;
-        table->field_08 = 0;
-        table->entries = 0;
-        table->field_0c = 0;
+        ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
+        table->uiSize = 0;
+        table->uiFree = 0;
+        table->pTable = 0;
+        table->uiLastFree = 0;
         return;
     }
-    table->count = 0;
-    table->field_08 = 0;
-    table->field_0c = 0;
+    table->uiSize = 0;
+    table->uiFree = 0;
+    table->uiLastFree = 0;
 }
 }   // namespace ns_BSTScatterTableBase_dtor_MaterialData
 
@@ -6172,27 +6172,27 @@ uint32_t BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_AddUninitialized(ItemAr
 
 // @f4 0x141d94a40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_Clear {
-struct Object;
+struct BSTArray_bhkPhysicsSystem_ptr_BSScrapArrayAllocator;
 
-struct Object
+struct BSTArray_bhkPhysicsSystem_ptr_BSScrapArrayAllocator
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* pBuffer; // +0x8
     uint8_t pad10[0x8];
-    int m18; // +0x18
+    int iSize; // +0x18
 };
 
-void BSScrapArrayAllocator_Deallocate(Object*, unsigned char);
+void BSScrapArrayAllocator_Deallocate(BSTArray_bhkPhysicsSystem_ptr_BSScrapArrayAllocator*, unsigned char);
 
-void BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_Clear(Object* apArg1, unsigned char abFreeMemory)
+void BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_Clear(BSTArray_bhkPhysicsSystem_ptr_BSScrapArrayAllocator* apArg1, unsigned char abFreeMemory)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->pBuffer != 0)
     {
         if (abFreeMemory != 0)
         {
             BSScrapArrayAllocator_Deallocate(apArg1, abFreeMemory);
         }
-        apArg1->m18 = 0;
+        apArg1->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_Clear
@@ -6204,22 +6204,22 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* pBuffer; // +0x8
     uint8_t pad10[0x8];
-    int m18; // +0x18
+    int iSize; // +0x18
 };
 
 void BSScrapArrayAllocator_Deallocate(Object*, unsigned char);
 
 void BSTArray_AVLevel_BSScrapArrayAllocator_Clear(Object* apArg1, unsigned char abFreeMemory)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->pBuffer != 0)
     {
         if (abFreeMemory != 0)
         {
             BSScrapArrayAllocator_Deallocate(apArg1, abFreeMemory);
         }
-        apArg1->m18 = 0;
+        apArg1->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_AVLevel_BSScrapArrayAllocator_Clear
@@ -6298,9 +6298,9 @@ namespace BSCRC32 { void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiDa
 
 struct MaterialData
 {
-    unsigned int uiA;
-    unsigned int uiB;
-    bool operator==(const MaterialData& rhs) const { return uiA == rhs.uiA && uiB == rhs.uiB; }
+    unsigned int FilterInfo;
+    unsigned int MaterialCRC;
+    bool operator==(const MaterialData& rhs) const { return FilterInfo == rhs.FilterInfo && MaterialCRC == rhs.MaterialCRC; }
 };
 
 struct Entry
@@ -6506,9 +6506,9 @@ struct MaterialData
 // bucket chain; a zero link marks a slot that was never used or was freed.
 struct LocalBSTScatterTableEntry
 {
-    MaterialData            key;     // 0x00
-    unsigned short                    value;   // 0x08
-    LocalBSTScatterTableEntry*   next;    // 0x10  null while the slot is free
+    MaterialData            Key;     // 0x00
+    unsigned short                    Value;   // 0x08
+    LocalBSTScatterTableEntry*   pNext;    // 0x10  null while the slot is free
 };
 
 struct MaterialScatterTableKernel
@@ -6531,7 +6531,7 @@ LocalBSTScatterTableEntry* MaterialScatterTableKernel::GetNewEntry(LocalBSTScatt
         do
         {
             uiLastFree = (uiLastFree - 1) & uiMask;
-            if (apTable[uiLastFree].next == 0)
+            if (apTable[uiLastFree].pNext == 0)
                 presult = &apTable[uiLastFree];
         }
         while (presult == 0);
@@ -6756,16 +6756,16 @@ BSTScatterTableEntry_QKey_MaterialData::BSTScatterTableEntry_QKey_MaterialData()
 // @f4 0x141d95080  bscore/bsthashmap.h:309
 namespace ns_BSTHashMapBase_QSize_BSTBTreePolicy {
 // src: PC_PDB_2019 0x141d95080
-struct hkArrayBase
+struct BSTHashMapBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** pScrapHeap;              // 0x00
+    int uiActiveEntry;                 // 0x08
     int BSTHashMapBase_QSize_BSTBTreePolicy() const;
 };
 
-int hkArrayBase::BSTHashMapBase_QSize_BSTBTreePolicy() const
+int BSTHashMapBase::BSTHashMapBase_QSize_BSTBTreePolicy() const
 {
-    return size;
+    return uiActiveEntry;
 }
 }   // namespace ns_BSTHashMapBase_QSize_BSTBTreePolicy
 
@@ -6776,72 +6776,72 @@ struct Record
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
+    unsigned int uiSize;
+    unsigned int uiFree;
 };
 unsigned int BSTHashMapBase_QSize_MaterialData(const Record* record)
 {
-    return record->unk0c - record->unk10;
+    return record->uiSize - record->uiFree;
 }
 }   // namespace ns_BSTHashMapBase_QSize_MaterialData
 
 // @f4 0x141d950a0  bscore/BSTObjectArena.h:154
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_QSize {
 // src: PC_PDB_2019 0x141d950a0
-struct BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_QSize
+struct BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32
 {
     uint8_t pad0[0x38];   // 0x00
-    int value;                // 0x38
+    int Size;                // 0x38
     int get() const;
 };
 
-int BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_QSize::get() const
+int BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32::get() const
 {
-    return value;
+    return Size;
 }
 }   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_QSize
 
 // @f4 0x141d950b0  bscore/bstscrapset.h:78
 namespace ns_BSTScrapSet_unsigned_int_QSize {
 // src: PC_PDB_2019 0x141d950b0  unsigned int BSTScrapSet<unsigned int>::QSize() const
-struct hkArrayBase
+struct BSTScrapSet_unsigned_int
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** Map_pScrapHeap;              // 0x00
+    int Map_uiActiveEntry;                 // 0x08
     int BSTScrapSet_unsigned_int_QSize() const;
 };
 
-int hkArrayBase::BSTScrapSet_unsigned_int_QSize() const
+int BSTScrapSet_unsigned_int::BSTScrapSet_unsigned_int_QSize() const
 {
-    return size;
+    return Map_uiActiveEntry;
 }
 }   // namespace ns_BSTScrapSet_unsigned_int_QSize
 
 // @f4 0x141d950c0  bscore/bstbtree.h:406
 namespace ns_BSTBTreePolicy_QSizeImpl {
 // src: PC_PDB_2019 0x141d950c0  unsigned int BSTBTreePolicy<unsigned int,unsigned int,BSTScrapSet<unsigned int>::Entry,BSTObjectArenaScrapAlloc,128,0>::QSizeImpl() const
-struct hkArrayBase
+struct BSTBTreePolicy
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** pScrapHeap;              // 0x00
+    int uiActiveEntry;                 // 0x08
     int BSTBTreePolicy_QSizeImpl() const;
 };
 
-int hkArrayBase::BSTBTreePolicy_QSizeImpl() const
+int BSTBTreePolicy::BSTBTreePolicy_QSizeImpl() const
 {
-    return size;
+    return uiActiveEntry;
 }
 }   // namespace ns_BSTBTreePolicy_QSizeImpl
 
 // @f4 0x141d950d0  bscore/BSTScatterTable.h:1243
 struct Unk {
     int unk00;
-    int unk04;
-    int unk08;
+    int uiSize;
+    int uiFree;
 };
 
 int BSTScatterTableBase_QSizeImpl_MaterialData(Unk* self) {
-    return self->unk04 - self->unk08;
+    return self->uiSize - self->uiFree;
 }
 
 // @f4 0x141d950e0  bscore/BSTScatterTable.h:163
@@ -6903,20 +6903,20 @@ namespace ns_BSTScatterTableBase_Rehash_MaterialData {
 struct Node {
     void* key;
     void* f08;
-    void* f10;
+    void* pNext;
 };
 
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
 public:
     uint32_t unk00;         // +0x00
-    uint32_t f04;           // +0x04 count
-    uint32_t f08;           // +0x08
-    uint32_t f0c;           // +0x0c
+    uint32_t uiSize;           // +0x04 count
+    uint32_t uiFree;           // +0x08
+    uint32_t uiLastFree;           // +0x0c
     uint32_t unk10;         // +0x10
     uint32_t unk14;         // +0x14
-    void* f18;              // +0x18 allocator context
-    Node* f20;     // +0x20 data
+    void* pThreadScrapHeap;              // +0x18 allocator context
+    Node* pTable;     // +0x20 data
 
     void BSTScatterTableBase_Rehash_MaterialData();
 };
@@ -6928,18 +6928,18 @@ extern void ScrapHeap_Deallocate(void*, void*);
 
 void Cls::BSTScatterTableBase_Rehash_MaterialData()
 {
-    uint32_t count = f04;
-    Node* old = f20;
+    uint32_t count = uiSize;
+    Node* old = pTable;
     uint32_t cap = count ? count * 2 : 8;
-    Node* data = (Node*)ScrapHeap_Allocate(f18, (uint64_t)cap * sizeof(Node), 16);
-    f04 = cap;
-    f08 = cap;
-    f20 = data;
-    f0c = cap;
+    Node* data = (Node*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)cap * sizeof(Node), 16);
+    uiSize = cap;
+    uiFree = cap;
+    pTable = data;
+    uiLastFree = cap;
     if (data) {
         Node* q = data;
         for (uint32_t i = cap; i != 0; --i) {
-            q->f10 = 0;
+            q->pNext = 0;
             ++q;
         }
     }
@@ -6948,14 +6948,14 @@ void Cls::BSTScatterTableBase_Rehash_MaterialData()
         uint32_t i = count;
         while (i != 0) {
             --i;
-            if (p->f10) {
+            if (p->pNext) {
                 int h;
                 BSCRC32_GenerateCRC_uint64(&h, p->key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions_2(this, f20, h, p);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions_2(this, pTable, h, p);
             }
             ++p;
         }
-        ScrapHeap_Deallocate(f18, old);
+        ScrapHeap_Deallocate(pThreadScrapHeap, old);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_MaterialData
@@ -6970,7 +6970,7 @@ class BSTObjectArena : public Allocator
 public:
     struct Page
     {
-        char data[N * sizeof(T)];
+        char cBuffer[N * sizeof(T)];
         Page* pNext;
     };
 
@@ -7021,9 +7021,9 @@ namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_usho
 class BSTScatterTable {
 public:
     struct Entry {
-        uint64_t key;
+        uint64_t Key;
         uint64_t value;
-        Entry* next;
+        Entry* pNext;
     };
 
     uint32_t tableFlags;
@@ -7044,27 +7044,27 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_Material
     bool result = false;
     if (entries) {
         Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
+        if (!phead->pNext) {
             memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->next = sentinel;
+            phead->pNext = sentinel;
             --freeCount;
         } else {
             Entry* pentry = BSTScatterTableKernel_GetNewEntry_MaterialData(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
+            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
             Entry* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
-                pentry->next = phead->next;
-                phead->next = pentry;
+                pentry->pNext = phead->pNext;
+                phead->pNext = pentry;
             } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
+                while (pcoll->pNext != phead) {
+                    pcoll = pcoll->pNext;
                 }
                 memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->next = pentry;
+                pcoll->pNext = pentry;
                 memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->next = sentinel;
+                phead->pNext = sentinel;
             }
         }
         result = true;
@@ -7097,9 +7097,9 @@ class ScatterTable
 public:
     struct Entry
     {
-        uint64_t key;
+        uint64_t Key;
         uint64_t value;
-        Entry* next;
+        Entry* pNext;
     };
 
     // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag that
@@ -7109,14 +7109,14 @@ public:
     void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions_2(const uint64_t& key, const uint64_t& value);
 
     unsigned char unknown000[0x20];
-    Entry* entries;
+    Entry* pTable;
 };
 
 void ScatterTable::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions_2(const uint64_t& aKey, const uint64_t& aValue)
 {
     uint32_t hash = HashKey(aKey);
     bool functor;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions(entries, hash, aKey, aValue, functor))
+    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions(pTable, hash, aKey, aValue, functor))
         BSTScatterTableBase_Rehash_MaterialData();
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions_2
@@ -7177,44 +7177,44 @@ hknpBSMaterial& hkArrayBase<hknpBSMaterial>::_expandOne(hkMemoryAllocator& alloc
 
 // @f4 0x141d95510  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpShapeInstance_pushBack {
-struct BigEntryArray
+struct hkArrayBase_hknpShapeInstance
 {
-    void* data;
-    int32_t size;
-    uint32_t capacityBits;
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(void* lock, BigEntryArray* array, int itemSize);
+void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hknpShapeInstance* array, int itemSize);
 void hknpShapeInstance_ctor_hknpCompoundShape(void* dest, const void* src);
 
-void hkArrayBase_hknpShapeInstance_pushBack(BigEntryArray* array, void* alloc, const void* t)
+void hkArrayBase_hknpShapeInstance_pushBack(hkArrayBase_hknpShapeInstance* array, void* alloc, const void* t)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 0x80);
 
-    char* slot = (char*)array->data + ((int64_t)array->size << 7);
+    char* slot = (char*)array->m_data + ((int64_t)array->m_size << 7);
     if (slot != 0)
         hknpShapeInstance_ctor_hknpCompoundShape(slot, t);
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hknpShapeInstance_pushBack
 
 // @f4 0x141d95570  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpBSMaterial_reserve {
-struct HashTable
+struct hkArrayBase_hknpBSMaterial
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hknpBSMaterial* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hknpBSMaterial_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hknpBSMaterial_reserve(hkArrayBase_hknpBSMaterial* table, HashSlot* slot, void* alloc, int n)
 {
-    const int capacity = table->count & 0x3FFFFFFF;
+    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         const int cap2 = capacity * 2;
@@ -7276,14 +7276,14 @@ namespace ns_hkArrayBase_hknpBSMaterial_getSize {
 // src: PC_PDB_2019 0x141d957c0  int hkArrayBase<hknpBSMaterial>::getSize() const
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     int getSize() const;
 };
 
 int hkArrayBase::getSize() const
 {
-    return size;
+    return m_size;
 }
 }   // namespace ns_hkArrayBase_hknpBSMaterial_getSize
 
@@ -7309,19 +7309,19 @@ struct BoolResult
 };
 
 // An object holding a 32-bit count at +8.
-struct CountedObject
+struct hkArrayBase_hkGeometry_Triangle
 {
-	void* unk00;
-	unsigned int m_count;  // 08
+	void* m_data;
+	unsigned int m_size;  // 08
 
 	BoolResult hkArrayBase_hkGeometry_Triangle_isEmpty() const;
 };
 
 // Returns whether the count is zero.
-BoolResult CountedObject::hkArrayBase_hkGeometry_Triangle_isEmpty() const
+BoolResult hkArrayBase_hkGeometry_Triangle::hkArrayBase_hkGeometry_Triangle_isEmpty() const
 {
 	BoolResult result;
-	result.m_value = m_count == 0;
+	result.m_value = m_size == 0;
 	return result;
 }
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_isEmpty
@@ -7330,14 +7330,14 @@ BoolResult CountedObject::hkArrayBase_hkGeometry_Triangle_isEmpty() const
 // Stand-in for the object whose first dword is a flags word.
 class FlagObject {
 public:
-    int flags;
+    int m_value;
     int hkcdRayCastResult_isInsideHit();
 };
 
 // Returns the flags word masked with bit 2 (value 4).
 int FlagObject::hkcdRayCastResult_isInsideHit()
 {
-    return flags & 4;
+    return m_value & 4;
 }
 
 // @f4 0x141d95800  Havok/common/base/container/array/hkarray.h:345
@@ -7347,35 +7347,35 @@ struct HavokReferencedObject;
 
 struct hknpShapeInstance
 {
-    __m128 firstTransformColumn;
-    __m128 secondTransformColumn;
-    __m128 thirdTransformColumn;
-    __m128 translation;
-    __m128 bounds;
+    __m128 m_transform_m_rotation_m_col0;
+    __m128 m_transform_m_rotation_m_col1;
+    __m128 m_transform_m_rotation_m_col2;
+    __m128 m_transform_m_translation;
+    __m128 m_scale;
     HavokReferencedObject* m_shape;
     std::aligned_storage<0x28, 8>::type shapeState;
 };
 
-struct CollisionEntries
+struct hkArray_hknpShapeInstance
 {
-    hknpShapeInstance* entries;
-    int32_t count;
-    uint32_t capacityAndFlags;
+    hknpShapeInstance* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern HavokAllocator hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(HavokAllocator* allocator, CollisionEntries* array, int32_t entrySize);
+void hkArrayUtil_reserveMore(HavokAllocator* allocator, hkArray_hknpShapeInstance* array, int32_t entrySize);
 void hknpShapeInstance_ctor_hknpCompoundShape(hknpShapeInstance* destination, const hknpShapeInstance& source);
 
-void hkArray_hknpShapeInstance_hkContainerHeapAllocator_pushBack(CollisionEntries* array, const hknpShapeInstance& e)
+void hkArray_hknpShapeInstance_hkContainerHeapAllocator_pushBack(hkArray_hknpShapeInstance* array, const hknpShapeInstance& e)
 {
-    if (static_cast<uint32_t>(array->count) == (array->capacityAndFlags & 0x3fffffffu))
+    if (static_cast<uint32_t>(array->m_size) == (array->m_capacityAndFlags & 0x3fffffffu))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, sizeof(hknpShapeInstance));
 
-    hknpShapeInstance* destination = array->entries + array->count;
+    hknpShapeInstance* destination = array->m_data + array->m_size;
     if (destination)
         hknpShapeInstance_ctor_hknpCompoundShape(destination, e);
-    ++array->count;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_pushBack
 

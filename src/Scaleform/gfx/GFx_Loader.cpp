@@ -64,21 +64,21 @@ void GFx_ValidateEvaluation(void* object);
 void* Scaleform_GFx_LoaderImpl_ctor(void* object, void* arg);
 void Scaleform_RefCountImpl_AddRef(void* object);
 
-struct Source
+struct Scaleform_GFx_Loader
 {
     uint64_t unk00;
-    void* unk08;
-    void* unk10;
+    void* pImpl;
+    void* pStrongResourceLib;
 };
 
 struct Loader
 {
     const void* const* vtable;
-    void* unk08;
-    void* unk10;
+    void* pImpl;
+    void* pStrongResourceLib;
 };
 
-Loader* Scaleform_GFx_Loader_ctor(Loader* result, Source* src)
+Loader* Scaleform_GFx_Loader_ctor(Loader* result, Scaleform_GFx_Loader* src)
 {
     result->vtable = &Scaleform_GFx_Loader_vftable;
     GFx_ValidateEvaluation(result);
@@ -87,13 +87,13 @@ Loader* Scaleform_GFx_Loader_ctor(Loader* result, Source* src)
     void* allocated = (*(void* (__fastcall**)(void*, int, int))(*(uint64_t*)manager + 0x50))(manager, 0x78, 0);
 
     if (allocated != 0)
-        allocated = Scaleform_GFx_LoaderImpl_ctor(allocated, src->unk08);
+        allocated = Scaleform_GFx_LoaderImpl_ctor(allocated, src->pImpl);
 
-    result->unk08 = allocated;
-    result->unk10 = src->unk10;
+    result->pImpl = allocated;
+    result->pStrongResourceLib = src->pStrongResourceLib;
 
-    if (result->unk10 != 0)
-        Scaleform_RefCountImpl_AddRef(result->unk10);
+    if (result->pStrongResourceLib != 0)
+        Scaleform_RefCountImpl_AddRef(result->pStrongResourceLib);
 
     return result;
 }
@@ -112,19 +112,19 @@ struct RefPtr
     void* ptr;
 };
 
-struct Args
+struct Scaleform_GFx_Loader_LoaderConfig
 {
-    int unk00;
-    RefPtr first;
-    RefPtr second;
+    int DefLoadFlags;
+    RefPtr pFileOpener;
+    RefPtr pZLibSupport;
 };
 
 void* Scaleform_GFx_Loader_ctor_Ptr(void* self, RefPtr* pfileOpener, RefPtr* pzlib)
 {
     *(void**)self = &Scaleform_GFx_Loader_vftable;
 
-    Args config;
-    config.unk00 = 0;
+    Scaleform_GFx_Loader_LoaderConfig config;
+    config.DefLoadFlags = 0;
 
     void* firstPtr = pfileOpener->ptr;
     if (firstPtr != 0)
@@ -132,13 +132,13 @@ void* Scaleform_GFx_Loader_ctor_Ptr(void* self, RefPtr* pfileOpener, RefPtr* pzl
 
     void* secondPtr = pzlib->ptr;
     void* savedFirst = pfileOpener->ptr;
-    config.first.ptr = savedFirst;
+    config.pFileOpener.ptr = savedFirst;
 
     if (secondPtr != 0)
         Scaleform_RefCountImpl_AddRef(secondPtr);
 
     void* savedSecond = pzlib->ptr;
-    config.second.ptr = savedSecond;
+    config.pZLibSupport.ptr = savedSecond;
 
     Scaleform_GFx_Loader_InitLoader(self, &config);
 
@@ -246,8 +246,8 @@ struct Loader;
 struct Loader
 {
     void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* pImpl; // +0x8
+    void* pStrongResourceLib; // +0x10
 };
 
 extern unsigned char Scaleform_GFx_StateBag_vftable[];
@@ -257,13 +257,13 @@ void Scaleform_RefCountImpl_Release(void*);
 void* Scaleform_GFx_Loader_dtor(Loader* apArg1)
 {
     apArg1->m0 = Scaleform_GFx_Loader_vftable;
-    if (apArg1->m8 != 0)
+    if (apArg1->pImpl != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m8);
+        Scaleform_RefCountImpl_Release(apArg1->pImpl);
     }
-    if (apArg1->m10 != 0)
+    if (apArg1->pStrongResourceLib != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m10);
+        Scaleform_RefCountImpl_Release(apArg1->pStrongResourceLib);
     }
     apArg1->m0 = Scaleform_GFx_StateBag_vftable;
     return Scaleform_GFx_StateBag_vftable;
@@ -296,27 +296,27 @@ void Scaleform_GFx_Loader_LoaderConfig_dtor(LoaderConfig* object)
 
 // @f4 0x142040df0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_Loader {
-struct Object;
+struct Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_Loader(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_Loader(Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_GFx_ResourceWeakLib_operator_assign_GFx_Loader
@@ -367,19 +367,19 @@ extern void* Scaleform_GFx_StateBag_vftable;
 struct Loader
 {
     void* vftable;
-    void* unk08;
-    void* unk10;
+    void* pImpl;
+    void* pStrongResourceLib;
 };
 
 Loader* Scaleform_GFx_Loader_scalar_deleting_dtor(Loader* object, int flags)
 {
     object->vftable = &Scaleform_GFx_Loader_vftable;
 
-    if (object->unk08 != 0)
-        Scaleform_RefCountImpl_Release(object->unk08);
+    if (object->pImpl != 0)
+        Scaleform_RefCountImpl_Release(object->pImpl);
 
-    if (object->unk10 != 0)
-        Scaleform_RefCountImpl_Release(object->unk10);
+    if (object->pStrongResourceLib != 0)
+        Scaleform_RefCountImpl_Release(object->pStrongResourceLib);
 
     object->vftable = &Scaleform_GFx_StateBag_vftable;
 
@@ -515,12 +515,12 @@ public:
 
 private:
     const void* vtable;
-    PinnedArrayAllocator* allocator;
+    PinnedArrayAllocator* pImpl;
 };
 
 void PinnedArrayAllocatorFunctor::Scaleform_GFx_Loader_CancelLoading()
 {
-    Scaleform_GFx_LoaderImpl_CancelLoading(allocator);
+    Scaleform_GFx_LoaderImpl_CancelLoading(pImpl);
 }
 
 // @f4 0x142041060  Scaleform/gfx/GFx_Loader.cpp:340
@@ -603,9 +603,9 @@ public:
     MovieDef* CreateMovie(const char* filename, uint32_t loadConstants, uint64_t memoryArena);
 
     void* vtable;
-    LoaderImpl* impl;
-    uint64_t unk10;
-    uint32_t defLoadFlags;
+    LoaderImpl* pImpl;
+    uint64_t pStrongResourceLib;
+    uint32_t DefLoadFlags;
 };
 
 }
@@ -619,10 +619,10 @@ namespace GFx {
 // Loads a movie from a file name with the loader's default flags added; none for an empty name.  src: modding community (CommonLibF4 + Address Library)
 MovieDef* Loader::CreateMovie(const char* pfilename, uint32_t loadConstants, uint64_t memoryArena)
 {
-    if (!pfilename || !*pfilename || !impl) {
+    if (!pfilename || !*pfilename || !pImpl) {
         return 0;
     }
-    return Scaleform_GFx_LoaderImpl_CreateMovie(impl, pfilename, loadConstants | defLoadFlags, memoryArena);
+    return Scaleform_GFx_LoaderImpl_CreateMovie(pImpl, pfilename, loadConstants | DefLoadFlags, memoryArena);
 }
 
 }
@@ -777,13 +777,13 @@ uint8_t Loader::GetMovieInfo(const char* pfilename, void* pinfo, void* getTagCou
 // @f4 0x142041350  Scaleform/gfx/GFx_Loader.cpp:359
 struct C {
     long long unk00;
-    long long unk08;
-    void* unk10;
+    long long pImpl;
+    void* pStrongResourceLib;
 };
 
 void* Scaleform_GFx_Loader_GetResourceLib(C* self)
 {
-    return self->unk10;
+    return self->pStrongResourceLib;
 }
 
 // @f4 0x142041360  Scaleform/kernel/SF_String.h:118
@@ -792,14 +792,14 @@ struct DataDesc;
 
 struct DataDesc
 {
-	unsigned __int64 u0;
+	unsigned __int64 Size;
     unsigned __int64 GetSize();
 };
 
 unsigned __int64 DataDesc::GetSize()
 {
 
-	return u0 & 0x7fffffffffffffff;
+	return Size & 0x7fffffffffffffff;
 }
 }   // namespace ns_Scaleform_String_DataDesc_GetSize
 
@@ -857,7 +857,7 @@ struct LoaderImpl {
 // An object with an optional part at +0x8.  src: reasoned name
 struct Loader {
     char unknown000[0x8];
-    LoaderImpl* part;
+    LoaderImpl* pImpl;
 
     StateBag* Scaleform_GFx_Loader_GetStateBagImpl() const;
 };
@@ -865,7 +865,7 @@ struct Loader {
 // The part's member, or the default when there is no part.
 StateBag* Loader::Scaleform_GFx_Loader_GetStateBagImpl() const
 {
-    return part ? &part->member : 0;
+    return pImpl ? &pImpl->member : 0;
 }
 }   // namespace ns_Scaleform_GFx_Loader_GetStateBagImpl
 

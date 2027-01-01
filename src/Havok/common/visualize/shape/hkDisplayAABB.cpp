@@ -79,11 +79,11 @@ extern unsigned char hkGeometry_vftable[], hkContainerHeapAllocator_s_alloc[];
 extern int hkMemoryRouter_s_memoryRouter;
 struct Triangle { int a,b,c,material; };
 struct hkGeometry {
-    hkGeometry() : reference(0xffff0001), vtable(hkGeometry_vftable) {}
+    hkGeometry() : m_memSizeAndRefCount(0xffff0001), vtable(hkGeometry_vftable) {}
     void* vtable; // +0x00
-    unsigned reference; // +0x08
-    hkArray<hkVector4f> vertices; // +0x10
-    hkArray<Triangle> triangles; // +0x20
+    unsigned m_memSizeAndRefCount; // +0x08
+    hkArray<hkVector4f> m_vertices; // +0x10
+    hkArray<Triangle> m_triangles; // +0x20
 };
 struct Router {
     void* m_stack[11]; // +0x00
@@ -108,70 +108,70 @@ void hkDisplayAABB::buildGeometry() {
     Router* router=static_cast<Router*>(TlsGetValue(static_cast<unsigned long>(hkMemoryRouter_s_memoryRouter)));
     hkGeometry* geometry=new (router->heap->blockAlloc(sizeof(hkGeometry))) hkGeometry;
     m_geometry=geometry;
-    append(geometry->vertices).set(m_minExtent(0),m_minExtent(1),m_minExtent(2),0.0f);
-    append(m_geometry->vertices).set(m_minExtent(0),m_minExtent(1),m_maxExtent(2),0.0f);
-    append(m_geometry->vertices).set(m_maxExtent(0),m_minExtent(1),m_maxExtent(2),0.0f);
-    append(m_geometry->vertices).set(m_maxExtent(0),m_minExtent(1),m_minExtent(2),0.0f);
-    append(m_geometry->vertices).set(m_minExtent(0),m_maxExtent(1),m_minExtent(2),0.0f);
-    append(m_geometry->vertices).set(m_minExtent(0),m_maxExtent(1),m_maxExtent(2),0.0f);
-    append(m_geometry->vertices).set(m_maxExtent(0),m_maxExtent(1),m_maxExtent(2),0.0f);
-    append(m_geometry->vertices).set(m_maxExtent(0),m_maxExtent(1),m_minExtent(2),0.0f);
-    Triangle& face0=append(m_geometry->triangles);
+    append(geometry->m_vertices).set(m_minExtent(0),m_minExtent(1),m_minExtent(2),0.0f);
+    append(m_geometry->m_vertices).set(m_minExtent(0),m_minExtent(1),m_maxExtent(2),0.0f);
+    append(m_geometry->m_vertices).set(m_maxExtent(0),m_minExtent(1),m_maxExtent(2),0.0f);
+    append(m_geometry->m_vertices).set(m_maxExtent(0),m_minExtent(1),m_minExtent(2),0.0f);
+    append(m_geometry->m_vertices).set(m_minExtent(0),m_maxExtent(1),m_minExtent(2),0.0f);
+    append(m_geometry->m_vertices).set(m_minExtent(0),m_maxExtent(1),m_maxExtent(2),0.0f);
+    append(m_geometry->m_vertices).set(m_maxExtent(0),m_maxExtent(1),m_maxExtent(2),0.0f);
+    append(m_geometry->m_vertices).set(m_maxExtent(0),m_maxExtent(1),m_minExtent(2),0.0f);
+    Triangle& face0=append(m_geometry->m_triangles);
     face0.a=0;
     face0.b=3;
     face0.c=1;
     face0.material=-1;
-    Triangle& face1=append(m_geometry->triangles);
+    Triangle& face1=append(m_geometry->m_triangles);
     face1.a=1;
     face1.b=3;
     face1.c=2;
     face1.material=-1;
-    Triangle& face2=append(m_geometry->triangles);
+    Triangle& face2=append(m_geometry->m_triangles);
     face2.a=2;
     face2.b=6;
     face2.c=5;
     face2.material=-1;
-    Triangle& face3=append(m_geometry->triangles);
+    Triangle& face3=append(m_geometry->m_triangles);
     face3.a=5;
     face3.b=1;
     face3.c=2;
     face3.material=-1;
-    Triangle& face4=append(m_geometry->triangles);
+    Triangle& face4=append(m_geometry->m_triangles);
     face4.a=5;
     face4.b=6;
     face4.c=4;
     face4.material=-1;
-    Triangle& face5=append(m_geometry->triangles);
+    Triangle& face5=append(m_geometry->m_triangles);
     face5.a=4;
     face5.b=6;
     face5.c=7;
     face5.material=-1;
-    Triangle& face6=append(m_geometry->triangles);
+    Triangle& face6=append(m_geometry->m_triangles);
     face6.a=7;
     face6.b=3;
     face6.c=0;
     face6.material=-1;
-    Triangle& face7=append(m_geometry->triangles);
+    Triangle& face7=append(m_geometry->m_triangles);
     face7.a=0;
     face7.b=4;
     face7.c=7;
     face7.material=-1;
-    Triangle& face8=append(m_geometry->triangles);
+    Triangle& face8=append(m_geometry->m_triangles);
     face8.a=0;
     face8.b=1;
     face8.c=4;
     face8.material=-1;
-    Triangle& face9=append(m_geometry->triangles);
+    Triangle& face9=append(m_geometry->m_triangles);
     face9.a=4;
     face9.b=1;
     face9.c=5;
     face9.material=-1;
-    Triangle& face10=append(m_geometry->triangles);
+    Triangle& face10=append(m_geometry->m_triangles);
     face10.a=2;
     face10.b=3;
     face10.c=6;
     face10.material=-1;
-    Triangle& face11=append(m_geometry->triangles);
+    Triangle& face11=append(m_geometry->m_triangles);
     face11.a=6;
     face11.b=3;
     face11.c=7;

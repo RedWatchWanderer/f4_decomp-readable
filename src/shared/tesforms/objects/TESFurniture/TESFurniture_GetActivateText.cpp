@@ -40,8 +40,8 @@ public:
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
 {
 public:
-    BGSKeyword** pKeywords;
-    uint32_t iNumKeywords;
+    BGSKeyword** pKeywordsA;
+    uint32_t uiNumKeywords;
 };
 
 enum LOCK_LEVEL
@@ -59,7 +59,7 @@ class TESKey : public TESForm
 public:
     uint8_t aObjectBaseData[0x48];
     void* pFullNameVTable;
-    BGSLocalizedString cFullName;
+    BGSLocalizedString strFullName;
 };
 
 struct REFR_LOCK
@@ -177,7 +177,7 @@ bool TESFurniture::GetActivateText(
             const char* pLockName;
             if (pLock->pKey && pPlayer_2->HasObjectId(pLock->pKey->iFormID, true))
             {
-                pLockName = pLock->pKey->cFullName.QString();
+                pLockName = pLock->pKey->strFullName.QString();
             }
             else
             {

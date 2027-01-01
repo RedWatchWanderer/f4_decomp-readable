@@ -23,8 +23,8 @@ struct ExtraDataList;
 
 struct ExtraDataListLambda
 {
-    BSFixedString kName;
-    void* pContext;
+    BSFixedString arg1;
+    void* arg2;
 };
 
 struct FuncBase
@@ -75,7 +75,7 @@ struct ExtraDataListFunction
     void* pStorage0;
     void* pStorage1;
     void* pStorage2;
-    FuncBase* pImpl;
+    FuncBase* _Impl;
 };
 
 // Allocates and constructs a std::_Func_impl for an ExtraDataList lambda using the thread scrap heap.
@@ -88,6 +88,6 @@ ExtraDataListFunction* std_function_void_cdecl_ExtraDataList_ctor_lambda_d82ec40
 {
     BSTThreadScrapSTLAllocator kAlloc;
     void* pMem = kAlloc.allocate(sizeof(FuncImpl<CallableObj<ExtraDataListLambda>, BSTThreadScrapSTLAllocator>));
-    apThis->pImpl = new (pMem) FuncImpl<CallableObj<ExtraDataListLambda>, BSTThreadScrapSTLAllocator>(_Func, BSTThreadScrapSTLAllocator());
+    apThis->_Impl = new (pMem) FuncImpl<CallableObj<ExtraDataListLambda>, BSTThreadScrapSTLAllocator>(_Func, BSTThreadScrapSTLAllocator());
     return apThis;
 }

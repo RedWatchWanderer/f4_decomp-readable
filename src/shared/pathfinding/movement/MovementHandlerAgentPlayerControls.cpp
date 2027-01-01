@@ -60,14 +60,14 @@ PlayerControlsMovementData::PlayerControlsMovementData() throw()
 }   // namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls
 
 // @f4 0x140283630  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:43
-struct Blk40 { __m128 a, b; uint32_t c; uint32_t pad[3]; __m128 d; };
-Blk40* CopyVectorBlock(Blk40* dst, const Blk40* arData) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&arData->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&arData->b)); dst->c = arData->c; _mm_store_ps((float*)&dst->d, _mm_load_ps((const float*)&arData->d)); return dst; }
+struct Blk40 { __m128 a, b; uint32_t fMovementSpeed; uint32_t pad[3]; __m128 d; };
+Blk40* CopyVectorBlock(Blk40* dst, const Blk40* arData) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&arData->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&arData->b)); dst->fMovementSpeed = arData->fMovementSpeed; _mm_store_ps((float*)&dst->d, _mm_load_ps((const float*)&arData->d)); return dst; }
 
 // @f4 0x140283660  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:48
 struct PlayerControlsMovementData_operator_assign_Struct {
     __m128 unk00;
     __m128 unk10;
-    uint32_t unk20;
+    uint32_t fMovementSpeed;
     uint8_t unk24[0x0c];
     __m128 unk30;
 };
@@ -77,7 +77,7 @@ extern "C" PlayerControlsMovementData_operator_assign_Struct* PlayerControlsMove
     _mm_store_ps(reinterpret_cast<float*>(&self->unk00), v0);
     __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(&arData->unk10));
     _mm_store_ps(reinterpret_cast<float*>(&self->unk10), v1);
-    self->unk20 = arData->unk20;
+    self->fMovementSpeed = arData->fMovementSpeed;
     __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(&arData->unk30));
     _mm_store_ps(reinterpret_cast<float*>(&self->unk30), v2);
     return self;
@@ -169,27 +169,27 @@ public:
 
 private:
     Slots slots;
-    BSReadWriteLock lock;
+    BSReadWriteLock Lock;
     void* pointer68;
-    uint8_t flag70;
-    float scale74;
-    float zero78;
-    float zero7c;
-    float zero80;
-    float value84;
-    float value88;
+    uint8_t DampenOutput;
+    float DampenAccelerationMultiplier;
+    float StartMovementDelayTime;
+    float DampenTimeReducedTime;
+    float LastFrozenTime;
+    float TimeUntilRun;
+    float TimeSinceRun;
     uint16_t word8c;
 };
 
 MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls() {
     pointer68 = 0;
-    flag70 = 0;
-    scale74 = 1.0f;
-    zero78 = 0.0f;
-    zero7c = 0.0f;
-    zero80 = 0.0f;
-    value84 = fLockToWalkTimeSC_uValue_str;
-    value88 = fLockCooldownFromRunTimeSC_uValue_str;
+    DampenOutput = 0;
+    DampenAccelerationMultiplier = 1.0f;
+    StartMovementDelayTime = 0.0f;
+    DampenTimeReducedTime = 0.0f;
+    LastFrozenTime = 0.0f;
+    TimeUntilRun = fLockToWalkTimeSC_uValue_str;
+    TimeSinceRun = fLockCooldownFromRunTimeSC_uValue_str;
     word8c = 0;
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_ctor
@@ -648,16 +648,16 @@ struct ScopedLock
 struct Owner
 {
     char pad00[0x60];
-    void* unk60;        // 0x60 lock taken around the write
-    int unk68;          // 0x68 value written under the lock
+    void* Lock;        // 0x60 lock taken around the write
+    int eInputType;          // 0x68 value written under the lock
 };
 
 // Stores a value under the object's lock.
 void MovementHandlerAgentPlayerControls_SetInputType(Owner* self, int aeInputType)
 {
-    ScopedLock writeLock((void*)&self->unk60);
+    ScopedLock writeLock((void*)&self->Lock);
 
-    self->unk68 = aeInputType;
+    self->eInputType = aeInputType;
 }
 
 // @f4 0x140284700  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:650
@@ -711,25 +711,25 @@ void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *arOutEule
 
 // @f4 0x140284760  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:663
 namespace ns_MovementHandlerAgentPlayerControls_GetDesiredAngle {
-struct Arg1;
+struct NiPoint3;
 
-struct Arg1
+struct NiPoint3
 {
-	float f0;
-	float f4;
-	float f8;
+	float x;
+	float y;
+	float z;
 };
 
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
-void MovementHandlerAgentPlayerControls_GetDesiredAngle(void*, Arg1* arOutEuler)
+void MovementHandlerAgentPlayerControls_GetDesiredAngle(void*, NiPoint3* arOutEuler)
 {
-	arOutEuler->f0 = NiPoint3_ZERO;
-	arOutEuler->f4 = NiPoint3_ZERO_y;
+	arOutEuler->x = NiPoint3_ZERO;
+	arOutEuler->y = NiPoint3_ZERO_y;
 	float v0 = NiPoint3_ZERO_z;
-	arOutEuler->f8 = v0;
+	arOutEuler->z = v0;
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredAngle
 
@@ -1008,12 +1008,12 @@ IdleSelectionMovementData* __fastcall IdleSelectionMovementData_ctor(IdleSelecti
 // @f4 0x140285370  bspathfinding/MovementDefines.h:87
 struct Block
 {
-    uint32_t words[28];
+    uint32_t Speeds[28];
 };
 
 Block* Movement_MaxSpeeds_ctor(Block* self)
 {
-    for (int i = 0; i < 28; ++i) self->words[i] = 0;
+    for (int i = 0; i < 28; ++i) self->Speeds[i] = 0;
     return self;
 }
 
@@ -1509,17 +1509,17 @@ void* IMovementSetPlayerControls_QClassType()
 // @f4 0x140285a40  bspathfinding/MovementLargeDelta.h:211
 struct TargetStruct
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t FromState_eFromSpeed;
+    uint32_t FromState_eFromDirection;
+    uint32_t ToState_eToSpeed;
+    uint32_t ToState_eToDirection;
 };
 
 extern "C" bool MovementLargeDelta_IdleSelectionData_QHasChange(TargetStruct* self)
 {
-    if (self->unk00 == self->unk08)
+    if (self->FromState_eFromSpeed == self->ToState_eToSpeed)
     {
-        if (self->unk04 == self->unk0c)
+        if (self->FromState_eFromDirection == self->ToState_eToDirection)
         {
             return false;
         }

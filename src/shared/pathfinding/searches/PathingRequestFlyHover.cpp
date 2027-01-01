@@ -34,9 +34,9 @@ struct Member170_Arg1
 struct Arg1
 {
 	char pad00[0x160];
-	unsigned int u160;
-	unsigned int u164;
-	unsigned int u168;
+	unsigned int HoverLocation_x;
+	unsigned int HoverLocation_y;
+	unsigned int HoverLocation_z;
 	char pad16c[0x4];
 	Member170_Arg1 k170;
 };
@@ -65,9 +65,9 @@ PathingRequestFlyHover* PathingRequestFlyHover_ctor_2(PathingRequestFlyHover* ap
 {
 	PathingRequestFly_ctor_2();
 	apThis->pVtable = PathingRequestFlyHover_vftable;
-	apThis->HoverLocation_x = arRequest->u160;
-	apThis->HoverLocation_y = arRequest->u164;
-	apThis->HoverLocation_z = arRequest->u168;
+	apThis->HoverLocation_x = arRequest->HoverLocation_x;
+	apThis->HoverLocation_y = arRequest->HoverLocation_y;
+	apThis->HoverLocation_z = arRequest->HoverLocation_z;
 	BSTArray_BSPathingGoal_BSTArrayHeapAllocator_ctor_PathingRequestFlyHover(&apThis->ProspectiveGoalsA, &arRequest->k170);
 	return apThis;
 }
@@ -100,16 +100,16 @@ struct Member170_Object
 struct PathingRequestFlyHover
 {
 	char pad00[0x160];
-	unsigned int u160;
-	unsigned int u164;
-	unsigned int u168;
+	unsigned int HoverLocation_x;
+	unsigned int HoverLocation_y;
+	unsigned int HoverLocation_z;
 	char pad16c[0x4];
 	Member170_Object ProspectiveGoalsA;
 };
 
 struct Member170_Arg1
 {
-	char data[0x8];
+	char pBuffer[0x8];
 };
 
 struct Arg1
@@ -127,9 +127,9 @@ void PathingRequestFly_CopyTo(PathingRequestFlyHover*, Arg1*);
 
 void PathingRequestFlyHover_CopyTo(PathingRequestFlyHover* apThis, Arg1* apDest)
 {
-	apDest->u160 = apThis->u160;
-	apDest->u164 = apThis->u164;
-	apDest->u168 = apThis->u168;
+	apDest->u160 = apThis->HoverLocation_x;
+	apDest->u164 = apThis->HoverLocation_y;
+	apDest->u168 = apThis->HoverLocation_z;
 	BSTArray_CopyTo_BSPathingGoal(&apThis->ProspectiveGoalsA, &apDest->k170);
 	PathingRequestFly_CopyTo(apThis, apDest);
 }
@@ -228,8 +228,8 @@ struct PathingRequestFlyHover  // src: PDB 1.10.155
 {
     char inherited[0x160];
     float HoverX;
-    float HoverY;
-    float HoverZ;
+    float HoverLocation_y;
+    float HoverLocation_z;
     char pad[4];
     void* ProspectiveGoalsA;
 };
@@ -257,12 +257,12 @@ class BSPathingLocation {
 public:
     BSPathingLocation(const BSPathingLocation& other) { BSPathingLocation_ctor_2(this, other); }
 private:
-    float position[3];
-    BSNavmeshInfo* world;
-    void* cell;
-    BSPathingCell* navmesh;
-    unsigned short triangle;
-    unsigned char locationType, flags;
+    float Location[3];
+    BSNavmeshInfo* pNavMesh;
+    void* pNavMeshes;
+    BSPathingCell* spCell;
+    unsigned short usTriangle;
+    unsigned char uiFlags, uiClientData;
 };
 
 
@@ -525,7 +525,7 @@ extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_PathingReque
 
 struct FactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct FactoryInstance {
@@ -552,7 +552,7 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyHover(Fact
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyHover;
@@ -621,14 +621,14 @@ struct BSPathingGoal;
 
 struct Arg1
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	BSPathingLocation k10;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
+	unsigned int TargetPoint_x;
+	unsigned int TargetPoint_y;
+	unsigned int TargetPoint_z;
+	unsigned int fTargetAngleTolerance;
+	BSPathingLocation Location;
+	unsigned int fZDelta;
+	unsigned int fGoalRadius;
+	unsigned int fNormalizedSpeedAtGoal;
 };
 
 struct BSPathingLocation
@@ -652,14 +652,14 @@ void BSPathingLocation_ctor_2(void*, void*);
 
 BSPathingGoal* BSPathingGoal_ctor_PathingRequestFlyHover(BSPathingGoal* apThis, Arg1* arGoal)
 {
-	apThis->TargetPoint_x = arGoal->u0;
-	apThis->TargetPoint_y = arGoal->u4;
-	apThis->TargetPoint_z = arGoal->u8;
-	apThis->fTargetAngleTolerance = arGoal->uc;
-	BSPathingLocation_ctor_2(&apThis->Location, &arGoal->k10);
-	apThis->fZDelta = arGoal->u40;
-	apThis->fGoalRadius = arGoal->u44;
-	apThis->fNormalizedSpeedAtGoal = arGoal->u48;
+	apThis->TargetPoint_x = arGoal->TargetPoint_x;
+	apThis->TargetPoint_y = arGoal->TargetPoint_y;
+	apThis->TargetPoint_z = arGoal->TargetPoint_z;
+	apThis->fTargetAngleTolerance = arGoal->fTargetAngleTolerance;
+	BSPathingLocation_ctor_2(&apThis->Location, &arGoal->Location);
+	apThis->fZDelta = arGoal->fZDelta;
+	apThis->fGoalRadius = arGoal->fGoalRadius;
+	apThis->fNormalizedSpeedAtGoal = arGoal->fNormalizedSpeedAtGoal;
 	return apThis;
 }
 }   // namespace ns_BSPathingGoal_ctor_PathingRequestFlyHover
@@ -820,7 +820,7 @@ struct PathingRequestFlyHover {
     uint64_t unk158;  // 158
     uint64_t unk160;  // 160
     uint64_t unk168;  // 168
-    Inner part;  // 170
+    Inner ProspectiveGoalsA_pBuffer;  // 170
 
     void PathingRequest_dtor();
     void PathingRequestFlyHover_dtor();
@@ -828,7 +828,7 @@ struct PathingRequestFlyHover {
 
 void PathingRequestFlyHover::PathingRequestFlyHover_dtor()
 {
-    part.BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor();
+    ProspectiveGoalsA_pBuffer.BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor();
     PathingRequest_dtor();
 }
 }   // namespace ns_PathingRequestFlyHover_dtor
@@ -836,7 +836,7 @@ void PathingRequestFlyHover::PathingRequestFlyHover_dtor()
 // @f4 0x140794680  bspathfinding/BSPathingGoal.h:93
 namespace ns_BSPathingGoal_operator_assign {
 struct Arg1;
-struct Object;
+struct BSPathingGoal;
 
 struct Member10_Arg1
 {
@@ -845,14 +845,14 @@ struct Member10_Arg1
 
 struct Arg1
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	Member10_Arg1 k10;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
+	unsigned int TargetPoint_x;
+	unsigned int TargetPoint_y;
+	unsigned int TargetPoint_z;
+	unsigned int fTargetAngleTolerance;
+	Member10_Arg1 Location;
+	unsigned int fZDelta;
+	unsigned int fGoalRadius;
+	unsigned int fNormalizedSpeedAtGoal;
 };
 
 struct Member10_Object
@@ -860,30 +860,30 @@ struct Member10_Object
 	char data[0x30];
 };
 
-struct Object
+struct BSPathingGoal
 {
-	unsigned int u0;
-	unsigned int u4;
-	unsigned int u8;
-	unsigned int uc;
-	Member10_Object k10;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
+	unsigned int TargetPoint_x;
+	unsigned int TargetPoint_y;
+	unsigned int TargetPoint_z;
+	unsigned int fTargetAngleTolerance;
+	Member10_Object Location;
+	unsigned int fZDelta;
+	unsigned int fGoalRadius;
+	unsigned int fNormalizedSpeedAtGoal;
 };
 
 void BSPathingLocation_operator_assign(void*, void*);
 
-Object* BSPathingGoal_operator_assign(Object* apThis, Arg1* arGoal)
+BSPathingGoal* BSPathingGoal_operator_assign(BSPathingGoal* apThis, Arg1* arGoal)
 {
-	BSPathingLocation_operator_assign(&apThis->k10, &arGoal->k10);
-	apThis->u40 = arGoal->u40;
-	apThis->u44 = arGoal->u44;
-	apThis->u0 = arGoal->u0;
-	apThis->u4 = arGoal->u4;
-	apThis->u8 = arGoal->u8;
-	apThis->uc = arGoal->uc;
-	apThis->u48 = arGoal->u48;
+	BSPathingLocation_operator_assign(&apThis->Location, &arGoal->Location);
+	apThis->fZDelta = arGoal->fZDelta;
+	apThis->fGoalRadius = arGoal->fGoalRadius;
+	apThis->TargetPoint_x = arGoal->TargetPoint_x;
+	apThis->TargetPoint_y = arGoal->TargetPoint_y;
+	apThis->TargetPoint_z = arGoal->TargetPoint_z;
+	apThis->fTargetAngleTolerance = arGoal->fTargetAngleTolerance;
+	apThis->fNormalizedSpeedAtGoal = arGoal->fNormalizedSpeedAtGoal;
 	return apThis;
 }
 }   // namespace ns_BSPathingGoal_operator_assign
@@ -1190,14 +1190,14 @@ struct BSPathingLocation;
 extern void BSPathingLocation_dtor(BSPathingLocation* location);
 
 struct BSPathingLocation {
-    float position[3];
+    float Location[3];
     unsigned char locationData[36];
     ~BSPathingLocation() { BSPathingLocation_dtor(this); }
 };
 
 class BSPathingGoal {
     unsigned char goalData[16];
-    BSPathingLocation location;
+    BSPathingLocation Location;
     unsigned char remainingData[16];
 };
 
@@ -1254,17 +1254,17 @@ struct Entry {
 };
 
 // The entry array: the data block at +0x00.  src: reasoned name
-struct EntryArray {
-    Entry* m_pData;   // +0x00
+struct BSTArray_BSPathingGoal {
+    Entry* pBuffer;   // +0x00
 };
 
 // Prepares the array for the requested entry count.  src: traced callee
-extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(EntryArray* pArray, uint32_t uiCount);
+extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(BSTArray_BSPathingGoal* pArray, uint32_t uiCount);
 // Builds one entry.  src: traced callee
 extern "C" void BSPathingGoal_Read(Entry* pEntry, BSPathingStreamRead* pSource);
 
 // Rebuilds every entry from the source.  src: reasoned name
-bool BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(BSPathingStreamRead* pSource, EntryArray* arRetVal)
+bool BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(BSPathingStreamRead* pSource, BSTArray_BSPathingGoal* arRetVal)
 {
     uint32_t isize;
     pSource->DoRead(&isize);
@@ -1272,7 +1272,7 @@ bool BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(BSP
     BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
 
     for (uint32_t i = 0; i < isize; ++i)
-        BSPathingGoal_Read(&arRetVal->m_pData[i], pSource);
+        BSPathingGoal_Read(&arRetVal->pBuffer[i], pSource);
 
     return true;
 }

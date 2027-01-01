@@ -17,7 +17,7 @@ public:
     BSFixedString& operator=(const char* text) throw();
     ~BSFixedString() throw();
 
-    void* data;
+    void* pData;
 };
 
 // Initialises an empty string.  src: reasoned name
@@ -36,8 +36,8 @@ struct Source {
 
 // The context: the object and the index that goes with it.  src: reasoned name
 struct Context {
-    Source* source;   // 0x00
-    int32_t* index;   // 0x08
+    Source* aErrorFunctor;   // 0x00
+    int32_t* aSeverity;   // 0x08
 };
 
 // Builds the display text of the object.  src: reasoned name
@@ -46,11 +46,11 @@ void Context_BuildText(Context* self, BSFixedString* arsError)
     BSFixedString soriginalError;
     BSFixedString_ctor(&soriginalError);
 
-    self->source->vtable->GetText(self->source, &soriginalError);
+    self->aErrorFunctor->vtable->GetText(self->aErrorFunctor, &soriginalError);
 
     const char* text = BSFixedString_QString(&soriginalError);
     char serrorText[0x400];
-    BSScript_FormatError_BSScriptErrorLogger(text, *self->index, serrorText, 0x400);
+    BSScript_FormatError_BSScriptErrorLogger(text, *self->aSeverity, serrorText, 0x400);
 
     *arsError = serrorText;
 }

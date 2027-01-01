@@ -37,7 +37,7 @@ public:
     NiObject* NiBoundingVolume_CreateFromStream();
 
     uint8_t                unk000[0x398];
-    NiBinaryStream* input; // 0x398
+    NiBinaryStream* m_pkIstr; // 0x398
 };
 
 typedef NiObject* (*LoadFunction)(NiStream* stream);
@@ -47,7 +47,7 @@ extern LoadFunction NiBoundingVolume_ms_apfnLoaders[6]; // one loader per stored
 // Reads the kind and calls its loader; unknown kinds give NULL.
 NiObject* NiStream::NiBoundingVolume_CreateFromStream()
 {
-    NiBinaryStream* in = input;
+    NiBinaryStream* in = m_pkIstr;
     int32_t kind;
     in->m_uiAbsoluteCurrentPos += in->Read(&kind, 4);
     if (static_cast<uint32_t>(kind) <= 5)
@@ -95,8 +95,8 @@ public:
     virtual void SaveLinkID(const NiObject* object);
 
     unsigned char unknown008[0x390];
-    NiBinaryStream* istr;        // src: CommonLibF4 NiStream.h
-    NiBinaryStream* ostr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkIstr;        // src: CommonLibF4 NiStream.h
+    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
 };
 
 // src: RTTI (NiBoundingVolume); slots no allowed source names by their offset.
@@ -114,7 +114,7 @@ public:
 void NiBoundingVolume::SaveBinary(NiStream& kStream)
 {
     uint32_t type = unknownVirtual018();
-    kStream.ostr->Write(&type, sizeof(type));
+    kStream.m_pkOstr->Write(&type, sizeof(type));
 }
 }   // namespace ns_NiBoundingVolume_SaveBinary
 
@@ -288,13 +288,13 @@ struct Stream {
     virtual void Unknown03();
     virtual void Unknown04();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t position;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
 struct Reader {
     char unknown000[0x398];
-    Stream* stream;
+    Stream* m_pkIstr;
 
     void NiStreamLoadEnum_int(void* value);
 };
@@ -302,6 +302,6 @@ struct Reader {
 // Reads 4 bytes and moves the stream on by what was read.
 void Reader::NiStreamLoadEnum_int(void* value)
 {
-    Stream* s = stream;
-    s->position += s->Read(value, 4);
+    Stream* s = m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->Read(value, 4);
 }

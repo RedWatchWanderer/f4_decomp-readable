@@ -315,7 +315,7 @@ namespace BGSCombinedCellGeometryDB {
 class LoadTask {
   public:
     char queueState[0x34];
-    unsigned state;
+    unsigned eState;
     void ProcessTriShape(BSTriShape *);
     char handles[0xd0 - 0x38];
     struct {
@@ -347,7 +347,7 @@ void BGSCombinedCellGeometryDB_LoadTask_StoreClone(BGSCombinedCellGeometryDB::Lo
 
 // src: PC_PDB_2019 0x14036cc50
 void BGSCombinedCellGeometryDB::LoadTask::ProcessTriShape(BSTriShape *apTriShape) {
-    if (state == 6 || !bUseCombinedObjects_uValue_str)
+    if (eState == 6 || !bUseCombinedObjects_uValue_str)
         return;
     MemoryContext context(0x67);
     BSPackedCombinedGeomDataExtra *extra =

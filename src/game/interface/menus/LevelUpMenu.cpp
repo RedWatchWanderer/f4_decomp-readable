@@ -64,7 +64,7 @@ namespace ns_LevelUpMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -76,11 +76,11 @@ bool LevelUpMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -93,7 +93,7 @@ struct Object2;
 struct BSGFxShaderFXTarget;
 struct Object4;
 struct Object5;
-struct Object6;
+struct Scaleform_GFx_Value;
 
 struct LevelUpMenu
 {
@@ -140,12 +140,12 @@ struct Object5
     virtual void* vf0(int);
 };
 
-struct Object6
+struct Scaleform_GFx_Value
 {
-    void* m0;
-    uint32_t m8;
+    void* pObjectInterface;
+    uint32_t Type;
     uint8_t padc[0x4];
-    void* m10;
+    void* mValue;
 };
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_PipboyManager;
@@ -159,7 +159,7 @@ void* PerkAdded_UnregisterSink(void*);
 void GameMenuBase_dtor(LevelUpMenu*);
 void* BGSSaveLoadManager_QueueSaveLoadTask(void*, int);
 int PlayerCharacter_GetDifficultyLevel(void*);
-void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, Object6*, void*);
+void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, Scaleform_GFx_Value*, void*);
 void* BSScaleformExternalTexture_dtor(void*);
 void* BSScaleformExternalTexture_ReleaseTexture(void*);
 
@@ -204,14 +204,14 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
     {
         apThis->pInfoCard_mc__Myptr->vf0(1);
     }
-    Object6* sub = (Object6*)&apThis->me8;
-    uint8_t flags = (uint8_t)(sub->m8 >> 6);
+    Scaleform_GFx_Value* sub = (Scaleform_GFx_Value*)&apThis->me8;
+    uint8_t flags = (uint8_t)(sub->Type >> 6);
     if (flags & 1)
     {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->m0, sub, sub->m10);
-        sub->m0 = 0;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->pObjectInterface, sub, sub->mValue);
+        sub->pObjectInterface = 0;
     }
-    sub->m8 = 0;
+    sub->Type = 0;
     apThis->me0 = BSTEventSink_PerkAdded_Event_vftable;
     GameMenuBase_dtor(apThis);
 }
@@ -226,8 +226,8 @@ public:
   virtual ~UIMessage();
   virtual IUIMessageData *QData();
   virtual const IUIMessageData *QData() const;
-  BSFixedString menu;
-  UI_MESSAGE_TYPE type;
+  BSFixedString Menu;
+  UI_MESSAGE_TYPE eType;
 };
 class BSUIMessageData : public IUIMessageData {
 public:
@@ -312,9 +312,9 @@ public:
 UI_MESSAGE_RESULTS LevelUpMenu::ProcessMessage(UIMessage &arMessage) {
   using namespace UserEvents;
   UI_MESSAGE_RESULTS result = kPassOn;
-  switch (arMessage.type) {
+  switch (arMessage.eType) {
   case kUpdate:
-    if (arMessage.menu.pData == InterfaceStrings::QLevelUpMenu().pData &&
+    if (arMessage.Menu.pData == InterfaceStrings::QLevelUpMenu().pData &&
         static_cast<BSUIMessageData *>(arMessage.QData())->fixedString.pData ==
             InterfaceStrings::QRefreshMenu().pData)
       menuObj.Invoke("InvalidateGrid");
@@ -450,13 +450,13 @@ extern "C" bool LevelUpMenu_ShouldHandleEvent(TargetStruct* self)
 // @f4 0x140b38c70  game/interface/menus/LevelUpMenu.cpp:505
 struct InputEvent {
     std::aligned_storage<0x24, 4>::type eventState;
-    uint32_t response;
+    uint32_t eHandled;
     uint32_t device;
     uint32_t code;
-    uint32_t type;
+    uint32_t iIDCode;
     uint32_t control;
-    float x;
-    float y;
+    float fXValue;
+    float fYValue;
 };
 
 struct InputReceiver {
@@ -479,11 +479,11 @@ inline InputController* GetController(InputReceiver* receiver)
 
 void InputReceiver::LevelUpMenu_HandleEvent(InputEvent* apEvent)
 {
-    if (apEvent->type == 12)
-        LevelUpMenu_ZoomGrid(GetController(this), apEvent->y);
-    if (apEvent->type == 11)
-        LevelUpMenu_OnLeftStickInput(GetController(this), apEvent->x, apEvent->y);
-    apEvent->response = 2;
+    if (apEvent->iIDCode == 12)
+        LevelUpMenu_ZoomGrid(GetController(this), apEvent->fYValue);
+    if (apEvent->iIDCode == 11)
+        LevelUpMenu_OnLeftStickInput(GetController(this), apEvent->fXValue, apEvent->fYValue);
+    apEvent->eHandled = 2;
 }
 
 // @f4 0x140b38f50  game/interface/menus/LevelUpMenu.cpp:553
@@ -527,18 +527,18 @@ union PerkPayload {
     void* object;      // +0x10
 };
 
-struct PerkValue {
-    void* first;       // +0x00
-    int32_t type;      // +0x08
+struct Scaleform_GFx_Value {
+    void* pObjectInterface;       // +0x00
+    int32_t Type;      // +0x08
     int32_t pad0c;     // +0x0c
-    PerkPayload payload;  // +0x10
+    PerkPayload mValue;  // +0x10
 };
 
 extern "C" void Scaleform_GFx_Value_ObjectInterface_SetMember(void* manager, void* table, const char* name,
-                              PerkValue* value, bool firstRank);
+                              Scaleform_GFx_Value* value, bool firstRank);
 
 // Releases the value's payload when it owns one.  src: traced callee
-extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* owner, PerkValue* value, uint64_t payload);
+extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* owner, Scaleform_GFx_Value* value, uint64_t payload);
 
 // Pushes a menu name to the UI.  src: traced callee
 extern "C" void UIUtils_PlayMenuSound_char(const char* menu);
@@ -565,16 +565,16 @@ void LevelUpMenu::SelectPerk(void* auiPerkID, unsigned int auiRank)
     uint8_t count = *(static_cast<char*>(ui) + 0xcf1);
     bool first = (MenuObj_Type & 0x8f) == 0xa;
 
-    PerkValue value;
-    value.first = NULL;
-    value.type = 4;
-    value.payload.value32 = count;
+    Scaleform_GFx_Value value;
+    value.pObjectInterface = NULL;
+    value.Type = 4;
+    value.mValue.value32 = count;
 
     Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj_pObjectInterface, MenuObj_mValue, "perkCount", &value, first);
 
-    uint8_t flags = static_cast<uint8_t>(static_cast<uint32_t>(value.type) >> 6);
+    uint8_t flags = static_cast<uint8_t>(static_cast<uint32_t>(value.Type) >> 6);
     if ((flags & 1) != 0)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.first, &value, value.payload.value64);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.mValue.value64);
 
     const char* menu = auiRank == 0 ? "UIPerkMenuChoosePerkFirstRank" : "UIPerkMenuChoosePerk";
     UIUtils_PlayMenuSound_char(menu);
@@ -591,7 +591,7 @@ namespace ns_LevelUpMenu_PlayPerkSound {
 struct LocalTESForm
 {
     char unk00[0x1a];
-    uint8_t formType;   // 1a
+    uint8_t cFormType;   // 1a
     char unk1b[0x88 - 0x1b];
     struct SoundData* sound;   // 88
 };
@@ -628,7 +628,7 @@ void LevelUpMenu::LevelUpMenu_PlayPerkSound(uint32_t auiFormID)
 {
     SoundData* psndDesc = 0;
     LocalTESForm* pform = TESForm_GetFormByNumericID(auiFormID);
-    if (pform && pform->formType == 0x5f)
+    if (pform && pform->cFormType == 0x5f)
         psndDesc = pform->sound;
     handle.BSSoundHandle_Stop();
     if (psndDesc) {
@@ -666,13 +666,13 @@ namespace ns_PerkAccumulatorFunc_operator_call {
 class BGSPerk {
 public:
     uint8_t pad00[0x10];
-    uint32_t formFlags;
+    uint32_t iFormFlags;
     uint8_t pad14[0x06];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t pad1b[0x41];
     uint8_t Data_bHidden;
 
-    bool IsDeleted() const { return (formFlags & 0x20) != 0; }
+    bool IsDeleted() const { return (iFormFlags & 0x20) != 0; }
     bool IsPerkAttainable(TESObjectREFR* refr) const;
     bool GetIsPlayable() const;
 };
@@ -690,7 +690,7 @@ public:
 class PerkAccumulatorFunc {
 public:
     uint8_t pad00[0x08];
-    BSTArray<const BGSPerk*, BSTArrayHeapAllocator> processed;
+    BSTArray<const BGSPerk*, BSTArrayHeapAllocator> ProcessedPerksA;
 
 protected:
     void CreatePerkObject(const BGSPerk* perk, uint32_t curRank, uint32_t maxRank, bool hasRank);
@@ -701,13 +701,13 @@ public:
 };
 
 uint32_t PerkAccumulatorFunc::Visit(const BGSPerk* form) {
-    if (!form->IsDeleted() && form->formType == 0x5f) {
+    if (!form->IsDeleted() && form->cFormType == 0x5f) {
         bool shouldAdd;
         {
             const BGSPerk* key = form;
             shouldAdd = form->IsPerkAttainable(pPlayer_2) &&
                         form->Data_bHidden == 0 &&
-                        SortedFind(this->processed, key) == static_cast<uint32_t>(-1);
+                        SortedFind(this->ProcessedPerksA, key) == static_cast<uint32_t>(-1);
         }
         if (shouldAdd) {
             uint32_t curRank = 0;
@@ -732,9 +732,9 @@ class BGSPerk : public TESForm {
 public:
   char formComponents[0x38];
   struct PerkData {
-    bool trait;
-    signed char level, numRanks;
-    bool playable, hidden;
+    bool bTrait;
+    signed char cLevel, cNumRanks;
+    bool bPlayable, bHidden;
   } Data;
   void GetSPECIALForPerk(ActorValueInfo *&, unsigned &) const;
 };
@@ -850,7 +850,7 @@ void PerkAccumulatorFunc::CreatePerkObject(const BGSPerk *apPerk, unsigned auiCu
   Value arrayElem;
   if (pSPECIALInfo) {
     PopulateItem(*movie.ptr, newItemObj, apPerk, auiCurrRank, auiMaxRank, abPlayerOwned);
-    unsigned row = bTEMPGridRowsByLevel_uValue_str ? apPerk->Data.level : specialValue;
+    unsigned row = bTEMPGridRowsByLevel_uValue_str ? apPerk->Data.cLevel : specialValue;
     rPerkObjArray.GetElement(row, arrayElem);
     if (arrayElem.GetType() <= Value::Null) {
       movie.ptr->CreateArray(&arrayElem);
@@ -876,34 +876,34 @@ void PerkAccumulatorFunc::CreatePerkObject(const BGSPerk *apPerk, unsigned auiCu
 // @f4 0x140b39f00  game/interface/menus/LevelUpMenu.cpp:709
 namespace ns_PerkAccumulatorFunc_PopulateItem {
 struct Object { const char* text; };
-struct ObjectInterface {void* methods; void* movie;};
+struct ObjectInterface {void* methods; void* pMovieRoot;};
 struct Value;
 void Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
 struct Value {
-    ObjectInterface* objectInterface;
+    ObjectInterface* pObjectInterface;
     enum Type { Int = 3, Undefined = 0, Boolean = 2, String = 6, Array = 9, UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
-    union { uint32_t integer; double floating; void* object; bool boolean; const char* text; } data;
+    union { uint32_t integer; double floating; void* object; bool boolean; const char* text; } mValue;
     void* DataAux;
-    Value() : objectInterface(0), type(Undefined) {}
-    explicit Value(bool v) : objectInterface(0), type(Boolean) { data.boolean = v; }
-    explicit Value(const char* v) : objectInterface(0), type(String) { data.text = v; }
-    explicit Value(uint32_t value) : objectInterface(0), type(UInt) { data.integer = value; }
-    explicit Value(int32_t v) : objectInterface(0), type(Int) { data.integer = v; }
-    explicit Value(float value) : objectInterface(0), type(Number) { data.floating = value; }
+    Value() : pObjectInterface(0), type(Undefined) {}
+    explicit Value(bool v) : pObjectInterface(0), type(Boolean) { mValue.boolean = v; }
+    explicit Value(const char* v) : pObjectInterface(0), type(String) { mValue.text = v; }
+    explicit Value(uint32_t value) : pObjectInterface(0), type(UInt) { mValue.integer = value; }
+    explicit Value(int32_t v) : pObjectInterface(0), type(Int) { mValue.integer = v; }
+    explicit Value(float value) : pObjectInterface(0), type(Number) { mValue.floating = value; }
     void Release() {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0)
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
     }
     void Clear() {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
-            objectInterface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
+            pObjectInterface = 0;
         }
         type = Undefined;
     }
     void Set(const char* name, Value& value) {
-        Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, (type & Mask) == Display);
+        Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.object, name, &value, (type & Mask) == Display);
     }
 };
 
@@ -915,31 +915,31 @@ struct BGSPerk;
 struct PerkMethods { void* formMethods[58]; const char* (*unk1d0)(BGSPerk*); };
 struct FullName;
 struct NameMethods { void* methods[8]; const char* (*unk40)(FullName*); };
-struct FullName { NameMethods* methods; Object name; };
-struct TESCondition { void* head; };
+struct FullName { NameMethods* methods; Object strFullName; };
+struct TESCondition { void* pHead; };
 class TESFileArray;
 struct BGSPerk {
     PerkMethods* methods;
     TESFileArray* SourceFiles;
-    uint32_t flags, formID;
+    uint32_t iFormFlags, iFormID;
     uint64_t recordType;
     FullName name;
     char perkComponents[0x29];
     int8_t Data_cLevel;
     char perkFlags[6];
     TESCondition PerkConditions;
-    char perkEntries[0x18];
+    char PerkEntries[0x18];
     BGSPerk* pNextPerk;
 };
-struct LocalString {
-    char* data;
-    uint16_t length, capacity;
-    LocalString() : data(0), length(0), capacity(0) {}
-    uint32_t Size() const { return length == 0xffff ? static_cast<uint32_t>(strlen(data)) : length; }
+struct BSStringT_char_1 {
+    char* pString;
+    uint16_t sLen, sMaxLen;
+    BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
+    uint32_t Size() const { return sLen == 0xffff ? static_cast<uint32_t>(strlen(pString)) : sLen; }
 };
 bool TESCondition_IsTrue_TESObjectREFR(TESCondition*, Player*, void*);
 uint16_t Actor_GetLevel(Player*);
-void BGSPerk_BuildDescriptionString(BGSPerk*, LocalString*);
+void BGSPerk_BuildDescriptionString(BGSPerk*, BSStringT_char_1*);
 void UIUtils_CreateManagedString(Object2*, Value*, const char*);
 
 struct Heap;
@@ -969,9 +969,9 @@ void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* arMovi
         if (!next || next == apBasePerk || i >= displayRank - 1) break;
         shown = next;
     }
-    SetProperty(*arItemObj, "clipName", apBasePerk->formID);
+    SetProperty(*arItemObj, "clipName", apBasePerk->iFormID);
     SetProperty(*arItemObj, "level", static_cast<uint32_t>(apBasePerk->Data_cLevel));
-    SetProperty(*arItemObj, "hasRequirements", shown->PerkConditions.head != 0);
+    SetProperty(*arItemObj, "hasRequirements", shown->PerkConditions.pHead != 0);
     bool available;
     if (!TESCondition_IsTrue_TESObjectREFR(&shown->PerkConditions, pPlayer_2, 0)) available = false;
     else {
@@ -979,11 +979,11 @@ void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* arMovi
         available = required <= Actor_GetLevel(pPlayer_2) && auiCurrRank < auiMaxRank;
     }
     SetProperty(*arItemObj, "available", available);
-    LocalString tmp;
+    BSStringT_char_1 tmp;
     BGSPerk_BuildDescriptionString(shown, &tmp);
     if (tmp.Size()) {
         Value tempVal;
-        UIUtils_CreateManagedString(arMovie, &tempVal, tmp.data ? tmp.data : "");
+        UIUtils_CreateManagedString(arMovie, &tempVal, tmp.pString ? tmp.pString : "");
         arItemObj->Set("description", tempVal);
         tempVal.Release();
     }
@@ -995,7 +995,7 @@ void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* arMovi
     SetProperty(*arItemObj, "displayRank", static_cast<int32_t>(auiCurrRank));
     SetProperty(*arItemObj, "displayMaxRank", static_cast<int32_t>(auiMaxRank));
     SetProperty(*arItemObj, "owned", abPlayerOwned);
-    FreeText(tmp.data);
+    FreeText(tmp.pString);
 }
 }   // namespace ns_PerkAccumulatorFunc_PopulateItem
 
@@ -1174,7 +1174,7 @@ public:
     bool GetMenuOpen(const BSFixedString& name) throw();
 
     char pad00[0x1e0];
-    uint32_t modalCount;        // 0x1e0
+    uint32_t uiMenuMode;        // 0x1e0
 };
 
 
@@ -1206,7 +1206,7 @@ extern float nsLevelUpMenu_LevelUpReminderTimer_CountdownDuration;
 void nsLevelUpMenu_OnLevelUpMessageDisplayed()
 {
     UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-    if (ui->modalCount > 0)
+    if (ui->uiMenuMode > 0)
         return;
     if (ui->GetMenuOpen(InterfaceStrings::QWorkshopMenu()))
         return;
@@ -1886,21 +1886,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1913,12 +1913,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Movie_26(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Movie_26(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_26
 
@@ -1928,21 +1928,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1955,12 +1955,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Movie_31(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Movie_31(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_31
 
@@ -1970,21 +1970,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -1997,12 +1997,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Movie_43(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Movie_43(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_43
 
@@ -2012,21 +2012,21 @@ struct BSGFxShaderFXTarget {
     virtual void* Destroy(uint32_t flags);
 };
 
-struct Holder {
-    BSGFxShaderFXTarget* object;
+struct std_unique_ptr_BSGFxShaderFXTarget {
+    BSGFxShaderFXTarget* _Myptr;
 
-    Holder(BSGFxShaderFXTarget* value) : object(value) {}
+    std_unique_ptr_BSGFxShaderFXTarget(BSGFxShaderFXTarget* value) : _Myptr(value) {}
 
-    void Replace(const Holder& other)
+    void Replace(const std_unique_ptr_BSGFxShaderFXTarget& other)
     {
         if (this != &other) {
-            if (other.object != object) {
-                if (object)
-                    object->Destroy(1);
-                object = other.object;
+            if (other._Myptr != _Myptr) {
+                if (_Myptr)
+                    _Myptr->Destroy(1);
+                _Myptr = other._Myptr;
             }
-        } else if (other.object) {
-            other.object->Destroy(1);
+        } else if (other._Myptr) {
+            other._Myptr->Destroy(1);
         }
     }
 };
@@ -2039,12 +2039,12 @@ void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
-void BSGFxObject_make_unique_ptr_Movie_14(Holder* arPointer, void* arParam1, void* arParam2)
+void BSGFxObject_make_unique_ptr_Movie_14(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    arPointer->Replace(Holder(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
+    arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_14
 
@@ -2092,7 +2092,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* string) throw();
 
-    const char* data;
+    const char* pData;
 };
 
 
@@ -2175,14 +2175,14 @@ extern void MemoryManager_Deallocate(unsigned char* buffer, void* block, bool re
 extern void IPromptMenuRequest_dtor(void* self);
 
 // Smart pointer member layout used by LevelUpPromptRequest::spInputLayer.  // src: PDB 1.10.155
-struct InputLayerRef {
+struct BSTSmartPointer_BSInputEnableLayer {
     BSInputEnableLayer* pPtr;
 };
 
 // nsLevelUpMenu::LevelUpPromptRequest  // src: PDB 1.10.155
 struct LevelUpPromptRequest {
     char pad0[0x28];
-    InputLayerRef spInputLayer;
+    BSTSmartPointer_BSInputEnableLayer spInputLayer;
 };
 
 // nsLevelUpMenu::LevelUpPromptRequest::~LevelUpPromptRequest  // src: PDB 1.10.155
@@ -2203,28 +2203,28 @@ void nsLevelUpMenu_LevelUpPromptRequest_dtor(LevelUpPromptRequest* self)
 namespace ns_PerkAccumulatorFunc_dtor {
 // The heap allocator and the element count are grouped in one subobject; the
 // enclosing object carries an unrelated pointer ahead of them.
-struct ArrayState {
+struct BSTArray_BGSPerk_ptr {
     BSTArrayHeapAllocator allocator;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-struct ArrayOwner {
-    void* ownerData;
-    ArrayState state;
+struct PerkAccumulatorFunc {
+    void* rPerkObjArray;
+    BSTArray_BGSPerk_ptr state;
 };
 
 extern "C" void BSTArrayBase_dtor(void* obj);
 extern "C" void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // src: reasoned name; releases the allocator's buffer and resets the count.
-void releaseArrayBuffer(ArrayOwner* self)
+void releaseArrayBuffer(PerkAccumulatorFunc* self)
 {
-    ArrayState* state = &self->state;
+    BSTArray_BGSPerk_ptr* state = &self->state;
     if (state->allocator.data != nullptr) {
         state->allocator.Deallocate();
-        state->count = 0;
+        state->iSize = 0;
     }
-    BSTArrayBase_dtor(&state->count);
+    BSTArrayBase_dtor(&state->iSize);
     BSTArrayHeapAllocator_dtor(&state->allocator);
 }
 }   // namespace ns_PerkAccumulatorFunc_dtor
@@ -2425,7 +2425,7 @@ class BSFixedString {
 public:
     BSFixedString(const char* string) throw();
 
-    const char* data;
+    const char* pData;
 };
 
 int atexit_atonexit(void (*handler)()) throw();

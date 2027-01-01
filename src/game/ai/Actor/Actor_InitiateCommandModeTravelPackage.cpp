@@ -18,7 +18,7 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
 class TESPackage : public TESForm {
 public:
-    unsigned int flags20;
+    unsigned int PackData_iPackFlags;
 };
 
 
@@ -132,9 +132,9 @@ void Actor_InitiateCommandModeTravelPackage(Actor* self, TESObjectREFR* apRef, C
             vtbl->SetActorValue(self, *pInfo, 0.0f);
 
         if (self->nWeaponState != 0)
-            ppack->flags20 |= 0x800000;
+            ppack->PackData_iPackFlags |= 0x800000;
         else
-            ppack->flags20 &= ~0x800000;
+            ppack->PackData_iPackFlags &= ~0x800000;
 
         ActorPackageData* pDataList = self->pCurrentProcess->CurrentPackage.pData;
         if (pDataList != 0)

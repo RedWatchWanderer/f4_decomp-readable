@@ -305,13 +305,13 @@ template <class T, class Allocator> struct SolverArray : BSTArray<T, Allocator> 
 };
 
 struct FlexExtAsset {
-    NiPoint4* particles;
-    int particleCount;
+    NiPoint4* mParticles;
+    int mNumParticles;
     unsigned char constraints[0x24];
-    int* shapeIndices;
-    int shapeIndexCount;
+    int* mShapeIndices;
+    int mNumShapeIndices;
     unsigned char shapeData[0x14];
-    NiPoint3* shapeCenters;
+    NiPoint3* mShapeCenters;
 };
 struct FlexExtInstance {
     void* instanceData;
@@ -363,8 +363,8 @@ void Simulation::updateHostSideSolverData() {
     int indexCount = 0;
     for (int64_t i = 0; i < rigidCount; ++i) {
         FlexExtAsset* asset = instances.items()[i].instance->asset;
-        numActive += asset->particleCount;
-        indexCount += asset->shapeIndexCount;
+        numActive += asset->mNumParticles;
+        indexCount += asset->mNumShapeIndices;
     }
     newParticles.resize(numActive);
     newVelocities.resize(numActive);
@@ -391,7 +391,7 @@ void Simulation::updateHostSideSolverData() {
             Instance& rigid = bodies.items()[i];
             FlexExtAsset* asset = rigid.instance->asset;
             const int particleBase = numActive;
-            const int particlesInRigid = asset->particleCount;
+            const int particlesInRigid = asset->mNumParticles;
             for (int j = 0; j < particlesInRigid; ++j) {
                 particleOutput[particleBase + j] = positions[rigid.hostIndex(j)];
                 const NiPoint3& velocity = velocities[rigid.hostIndex(j)];
@@ -402,13 +402,13 @@ void Simulation::updateHostSideSolverData() {
             rigidCoefficients.items()[i] = 1.0f;
             rigidTranslations.items()[i] = rigid.translation;
             static_cast<Quaternion*>(rigidRotations.data)[i] = rigid.rotation;
-            const int numIndices = asset->shapeIndexCount;
+            const int numIndices = asset->mNumShapeIndices;
             for (int j = 0; j < numIndices; ++j) {
-                const NiPoint3& center = asset->shapeCenters[0];
-                const NiPoint4::NiPoint4Struct& p = asset->particles[j].v;
+                const NiPoint3& center = asset->mShapeCenters[0];
+                const NiPoint4::NiPoint4Struct& p = asset->mParticles[j].v;
                 NiPoint3 relative(p.x - center.x, p.y - center.y, p.z - center.z);
                 localPositions[shapeIndex + j] = relative;
-                rigidIndices[shapeIndex + j] = particleBase + asset->shapeIndices[j];
+                rigidIndices[shapeIndex + j] = particleBase + asset->mShapeIndices[j];
             }
             shapeIndex += numIndices;
             rigidOffsets[nextShape++] = shapeIndex;

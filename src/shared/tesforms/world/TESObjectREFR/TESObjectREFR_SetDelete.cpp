@@ -24,9 +24,9 @@ public:
 	{
 	public:
 		unsigned char pad_0000[0x10];
-		Stack* pNext;
-		ExtraDataList* pExtra;
-		const ExtraDataList* QExtra() const { return pExtra; }
+		Stack* spNextStack;
+		ExtraDataList* spExtra;
+		const ExtraDataList* QExtra() const { return spExtra; }
 	};
 	class StackDataCompareFunctor
 	{
@@ -60,7 +60,7 @@ public:
 			if (!pStack)
 				break;
 			bContinue = arFunc(*pStack);
-			pStack = pStack->pNext;
+			pStack = pStack->spNextStack;
 		} while (bContinue);
 	}
 
@@ -105,16 +105,16 @@ template <class T>
 class RefPointer
 {
 public:
-	RefPointer() : pObject(0) {}
+	RefPointer() : m_pObject(0) {}
 	~RefPointer()
 	{
-		if (pObject)
-			pObject->DecRefCount();
+		if (m_pObject)
+			m_pObject->DecRefCount();
 	}
-	operator T*() const { return pObject; }
-	T* operator->() const { return pObject; }
+	operator T*() const { return m_pObject; }
+	T* operator->() const { return m_pObject; }
 
-	T* pObject;
+	T* m_pObject;
 };
 
 bool TESDataHandler_IsFormIDCreated(TESDataHandler* apDataHandler, unsigned int aiFormID) throw();

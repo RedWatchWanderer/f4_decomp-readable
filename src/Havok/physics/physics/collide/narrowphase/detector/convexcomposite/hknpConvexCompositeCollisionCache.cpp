@@ -142,7 +142,7 @@ struct hknpConvexCompositeCollisionCache {
     uint64_t m_childCacheRange_m_startBlock;
     uint8_t pad28[0x4];
     uint32_t m_childCacheRange_m_numElements;
-    uint8_t aabb[0x20];
+    uint8_t m_nmpBuffer[0x20];
 };
 
 void hknpConvexCompositeCollisionCache_init(hknpConvexCompositeCollisionCache* object) {
@@ -152,7 +152,7 @@ void hknpConvexCompositeCollisionCache_init(hknpConvexCompositeCollisionCache* o
     memset(&zero, 0, sizeof(zero));
     object->m_childCacheRange_m_startBlock = zero;
     object->m_childCacheRange_m_numElements = (uint32_t)zero;
-    hknpQueryAabbNmpUtil::clearNmp((hkAabb*)object->aabb);
+    hknpQueryAabbNmpUtil::clearNmp((hkAabb*)object->m_nmpBuffer);
     object->m_nmpTimeToLive = (uint8_t)zero;
     object->m_numHits = (uint32_t)zero;
 }

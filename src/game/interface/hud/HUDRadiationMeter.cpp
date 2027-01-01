@@ -49,9 +49,9 @@ extern "C" bool BSGFxDisplayObject_SetText(void*, void*);
 struct StaticString16
 {
     uint8_t pad0[0x10];
-    const char* m_data;
-    const char* c_str() const { return m_data ? m_data : ""; }
-    bool empty() const { return m_data == 0; }
+    const char* pString;
+    const char* c_str() const { return pString ? pString : ""; }
+    bool empty() const { return pString == 0; }
 };
 
 struct HUDRadiationMeter
@@ -190,17 +190,17 @@ int32_t Find_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(BSTPointerArray* arAr
 
 // @f4 0x140aa7c50  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CurrentRadsDisplayMagnitude {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_CurrentRadsDisplayMagnitude__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_CurrentRadsDisplayMagnitude(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_CurrentRadsDisplayMagnitude(BSTArray_BSTEventSink_CurrentRadsDisplayMagnitude__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -228,17 +228,17 @@ int32_t Find_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ArrayEqualFunctor(
 
 // @f4 0x140aa7cf0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsDisplayMagnitude(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -356,23 +356,23 @@ bool IsInArray(BSTEventSinkCurrentRadsDisplayMagnitudePtrArray& arArray, BSTEven
 // @f4 0x140aa7ec0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ArrayEqualFunctor {
 // Private type for IsInArray_CurrentRadsDisplayMagnitude (shared headers do not define it yet — Q5 debt).
-struct PointerArray {
-    void** items;              // 0x000
+struct BSTArray {
+    void** pBuffer;              // 0x000
     char pad0008[8];
-    unsigned int count;        // 0x010
+    unsigned int iSize;        // 0x010
 };
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_CurrentRadsDisplayMagnitude(PointerArray* arArray, void* const* arValue)
+bool IsInArray_CurrentRadsDisplayMagnitude(BSTArray* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < arArray->count; ++i) {
+    for (unsigned int i = 0; i < arArray->iSize; ++i) {
         if (found != -1) {
             break;
         }
-        if (arArray->items[i] == *arValue) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = i;
         }
     }
@@ -522,18 +522,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AA80D0 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_CurrentRadsDisplayMagnitude {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AA80D0();
+    BSTEventSource_CurrentRadsDisplayMagnitude();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AA80D0::LockedLists140AA80D0() : flag(false)
+BSTEventSource_CurrentRadsDisplayMagnitude::BSTEventSource_CurrentRadsDisplayMagnitude() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_ctor
@@ -565,18 +565,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140AA8140 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140AA8140();
+    BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140AA8140::LockedLists140AA8140() : flag(false)
+BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude::BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_ctor
@@ -592,7 +592,7 @@ struct CurrentRadsDisplayMagnitude {
 template <class T>
 class BSTValueRequestEvent {
 public:
-    void* sink;
+    void* rValueEventSink;
 };
 
 // Event sink interface.  src: RTTI
@@ -628,9 +628,9 @@ public:
     BSTValueEventSink();
     virtual int ProcessEvent(const T& event, void* source);
 
-    BSTValueState<T> state;
-    bool requested;
-    ValueLock lock;
+    BSTValueState<T> EventDataStruct_OptionalValue;
+    bool EventDataStruct_EventReceived;
+    ValueLock DataLock;
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
@@ -645,7 +645,7 @@ void BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink(void* source, BSTEv
 void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify(void* source, BSTValueRequestEvent<CurrentRadsDisplayMagnitude>* event);
 
 template <>
-BSTValueEventSink<CurrentRadsDisplayMagnitude>::BSTValueEventSink() : requested(false)
+BSTValueEventSink<CurrentRadsDisplayMagnitude>::BSTValueEventSink() : EventDataStruct_EventReceived(false)
 {
     GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
     if (!holder) {
@@ -655,7 +655,7 @@ BSTValueEventSink<CurrentRadsDisplayMagnitude>::BSTValueEventSink() : requested(
     BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<CurrentRadsDisplayMagnitude> request;
-    request.sink = this;
+    request.rValueEventSink = this;
     GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;
     if (!requestHolder) {
         requestHolder = BSTGlobalEvent_EventSource_ctor_CurrentRadsDisplayMagnitude(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsDisplayMagnitude, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -722,20 +722,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_CurrentRadsDisplayMagnitude {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_CurrentRadsDisplayMagnitude_dtor(Object* object) {
+void BSTEventSource_CurrentRadsDisplayMagnitude_dtor(BSTEventSource_CurrentRadsDisplayMagnitude* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -745,7 +745,7 @@ void BSTEventSource_CurrentRadsDisplayMagnitude_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -755,7 +755,7 @@ void BSTEventSource_CurrentRadsDisplayMagnitude_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -773,20 +773,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_dtor(BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -796,7 +796,7 @@ void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_dtor(Object
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -806,7 +806,7 @@ void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_dtor(Object
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -820,10 +820,10 @@ void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_dtor(Object
 // @f4 0x140aa8780  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_dtor {
 // The current-radiation-magnitude value event sink.  src: RTTI
-struct CurrentRadsSink {
+struct BSTValueEventSink_CurrentRadsDisplayMagnitude {
     void* volatile vfptr;  // 0x00
-    int unk08;             // 0x08
-    bool flag;             // 0x0c
+    int EventDataStruct_OptionalValue_AlignedBuffer;             // 0x08
+    bool EventDataStruct_OptionalValue_hasValue;             // 0x0c
 };
 
 // The two vftables this sink switches between.  src: RTTI
@@ -831,22 +831,22 @@ extern "C" char BSTValueEventSink_CurrentRadsDisplayMagnitude_vftable[];  // BST
 extern "C" char BSTEventSink_CurrentRadsDisplayMagnitude_vftable[];  // BSTEventSink<CurrentRadsDisplayMagnitude> vftable
 
 // The global dispatcher that owns the registered sink array.  src: sibling registration routine
-extern CurrentRadsSink* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
+extern BSTValueEventSink_CurrentRadsDisplayMagnitude* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
 
 // Removes a sink from a dispatcher's sink array.  src: this function's call site
-extern "C" void BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(void* dispatcher, CurrentRadsSink* sink);
+extern "C" void BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(void* dispatcher, BSTValueEventSink_CurrentRadsDisplayMagnitude* sink);
 
 // Destroys the value event sink: detaches it from the global dispatcher,
 // clears its registration flag and restores the base vftable.
-void BSTValueEventSink_CurrentRadsDisplayMagnitude_dtor(CurrentRadsSink* sink)
+void BSTValueEventSink_CurrentRadsDisplayMagnitude_dtor(BSTValueEventSink_CurrentRadsDisplayMagnitude* sink)
 {
     sink->vfptr = BSTValueEventSink_CurrentRadsDisplayMagnitude_vftable;
-    CurrentRadsSink* dispatcher = BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
+    BSTValueEventSink_CurrentRadsDisplayMagnitude* dispatcher = BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
     if (dispatcher) {
         BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink((char*)dispatcher + 0x10, sink);
     }
-    if (sink->flag) {
-        sink->flag = false;
+    if (sink->EventDataStruct_OptionalValue_hasValue) {
+        sink->EventDataStruct_OptionalValue_hasValue = false;
     }
     sink->vfptr = BSTEventSink_CurrentRadsDisplayMagnitude_vftable;
 }
@@ -960,7 +960,7 @@ struct BSStaticStringT_16 { // src: PC_PDB_2019 0x140aa8850
     unsigned short sMaxLen;
 };
 
-struct __declspec(novtable) LocalHUDRadiationMeter : HUDComponentBase { // src: PC_PDB_2019 0x140aa8850
+struct __declspec(novtable) HUDRadiationMeter : HUDComponentBase { // src: PC_PDB_2019 0x140aa8850
     BSGFxShaderFXTarget RadsNumber_tf;
     BSGFxShaderFXTarget RADS_tf;
     BSGFxShaderFXTarget RadsIcon_mc;
@@ -968,11 +968,11 @@ struct __declspec(novtable) LocalHUDRadiationMeter : HUDComponentBase { // src: 
     BSTValueEventSink_CurrentRadsDisplayMagnitude RadsCount;
     BSTValueEventSink_ShowingWideSubtitleEvent ShowingWideSubtitle;
 
-    ~LocalHUDRadiationMeter();
+    ~HUDRadiationMeter();
 };
 
 extern "C" {
-    void HUDComponentBase_dtor(LocalHUDRadiationMeter* thisPtr);
+    void HUDComponentBase_dtor(HUDRadiationMeter* thisPtr);
     void BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink(void* a, void* b);
     void BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(void* a, void* b);
     void BSGFxShaderFXTarget_dtor(void* thisPtr);
@@ -985,7 +985,7 @@ extern const unsigned char BSTValueEventSink_CurrentRadsDisplayMagnitude_vftable
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
 
-LocalHUDRadiationMeter::~LocalHUDRadiationMeter() // src: PC_PDB_2019 0x140aa8850
+HUDRadiationMeter::~HUDRadiationMeter() // src: PC_PDB_2019 0x140aa8850
 {
     this->ShowingWideSubtitle.__vftable = (void*)BSTValueEventSink_ShowingWideSubtitleEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent != 0) {
@@ -1020,16 +1020,16 @@ namespace ns_BSStaticStringT_16_operator_assign {
 void BSStringT_char_16_FixedLengthMemoryManagementPol_Set(void* object, const char* text, uint32_t flags);  // sets the text
 
 // src: reasoned name. A source with an optional text at +0x10.
-struct TextSource940 {
+struct BSStaticStringT_16 {
     char unk00[0x10];
-    const char* text;  // 10
+    const char* pString;  // 10
 };
 
 // src: reasoned name (a constructor, written out). Sets the object up from the source's text (or the empty text)
 // and returns it.
-void* BSStaticStringT_16_operator_assign(void* object, const TextSource940* arString)
+void* BSStaticStringT_16_operator_assign(void* object, const BSStaticStringT_16* arString)
 {
-    const char* text = arString->text;
+    const char* text = arString->pString;
     const char* used = "";
     if (text) {
         used = text;
@@ -1051,7 +1051,7 @@ extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char*
 template <class T, int N, class P>
 class BSStringT {
 public:
-    char inlineBuf[16];      // base FixedLengthMemoryManagementPol<char,16> storage, +0x00
+    char pMemberString[16];      // base FixedLengthMemoryManagementPol<char,16> storage, +0x00
     char* pString;           // +0x10
     unsigned short sLen;     // +0x18
     unsigned short sMaxLen;  // +0x1A
@@ -1076,14 +1076,14 @@ bool BSStringT<char, 16, FixedLengthMemoryManagementPol>::operator==(BSStringT c
 struct NamedObject
 {
     char pad00[0x10];
-    const char* name;       // 0x10
+    const char* pString;       // 0x10
 
     int Compare(const char* other) const
     {
-        const char* mine = name ? name : "";
+        const char* mine = pString ? pString : "";
         if (other)
             return _stricmp(mine, other);
-        return name != 0;
+        return pString != 0;
     }
 
     bool BSStringT_char_16_FixedLengthMemoryManagementPol_operator_ne(const NamedObject* arString) const;
@@ -1091,7 +1091,7 @@ struct NamedObject
 
 bool NamedObject::BSStringT_char_16_FixedLengthMemoryManagementPol_operator_ne(const NamedObject* arString) const
 {
-    const char* theirs = arString->name ? arString->name : "";
+    const char* theirs = arString->pString ? arString->pString : "";
     return Compare(theirs) != 0;
 }
 
@@ -1595,59 +1595,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude::BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_Notify
 
@@ -1682,10 +1682,10 @@ public:
 template <class Event>
 struct ValueEventSinkFields {
     void* vtable;                      // 00
-    OptionalEventValue<Event> value;   // 08
-    bool changed;                      // 0A
+    OptionalEventValue<Event> EventDataStruct_OptionalValue;   // 08
+    bool EventDataStruct_EventReceived;                      // 0A
     char pad0B;                        // 0B
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 // src: RTTI (CurrentRadsDisplayMagnitude): the event; its value is four bytes.
@@ -1697,9 +1697,9 @@ struct CurrentRadsDisplayMagnitude {
 // sent and marks it changed, under the sink's lock.
 void BSTValueEventSink_CurrentRadsDisplayMagnitude_OnEventReceived(ValueEventSinkFields<CurrentRadsDisplayMagnitude>* sink, const OptionalEventValue<CurrentRadsDisplayMagnitude>* arRHS)
 {
-    BSAutoSpinLock locker(&sink->lock);
-    sink->value = *arRHS;
-    sink->changed = true;
+    BSAutoSpinLock locker(&sink->DataLock);
+    sink->EventDataStruct_OptionalValue = *arRHS;
+    sink->EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_OnEventReceived
 
@@ -1829,38 +1829,38 @@ struct PointerArray
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-struct RegistrationLists
+struct BSTEventSource_CurrentRadsDisplayMagnitude
 {
-	BSSpinLock lock;
-	PointerArray inactive;
-	PointerArray active;
-	PointerArray pending;
-	uint8_t useActive;
+	BSSpinLock mLock;
+	PointerArray pSinksA;
+	PointerArray pPendingRegistersA;
+	PointerArray pPendingUnregistersA;
+	uint8_t cNotifying;
 };
 
 // Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink(RegistrationLists* lists, void* pSink)
+void BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink(BSTEventSource_CurrentRadsDisplayMagnitude* lists, void* pSink)
 {
 	if (!pSink)
 		return;
-	BSSpinLock_Lock(&lists->lock, 0);
-	if (lists->useActive > 0)
-		lists->active.AddUnique(pSink);
+	BSSpinLock_Lock(&lists->mLock, 0);
+	if (lists->cNotifying > 0)
+		lists->pPendingRegistersA.AddUnique(pSink);
 	else
-		lists->inactive.AddUnique(pSink);
-	uint32_t index = lists->pending.Find(pSink);
+		lists->pSinksA.AddUnique(pSink);
+	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
 	if (index != 0xFFFFFFFF)
-		lists->pending.RemoveAt(index);
-	uint32_t count = lists->lock.lockCount;
+		lists->pPendingUnregistersA.RemoveAt(index);
+	uint32_t count = lists->mLock.lockCount;
 	if (count - 1 == 0)
 	{
-		lists->lock.owningThread = 0;
+		lists->mLock.owningThread = 0;
 		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->lock.lockCount, 0, count);
+		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
 	}
 	else
 	{
-		_InterlockedDecrement((long*)&lists->lock.lockCount);
+		_InterlockedDecrement((long*)&lists->mLock.lockCount);
 	}
 }
 }   // namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_RegisterSink
@@ -1913,10 +1913,10 @@ void BSStringT_char_16_FixedLengthMemoryManagementPol_SPrintF(void* target, cons
 
 // @f4 0x140aa98d0  bscore/bsstring.h:717
 struct StaticString {
-    char buf[0x10];
-    char* data;
-    uint16_t len;
-    uint16_t cap;
+    char pMemberString[0x10];
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     // Copies up to maxLen characters into fixed inline buffer storage.
     // src: reasoned name
@@ -1931,9 +1931,9 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     } else {
         ++maxLen;
     }
-    if (maxLen > cap) {
-        data = buf;
-        cap = 0x10;
+    if (maxLen > sMaxLen) {
+        pString = pMemberString;
+        sMaxLen = 0x10;
         if (maxLen > 0x10) {
             maxLen = 0x10;
         }
@@ -1941,27 +1941,27 @@ bool StaticString::Set(const char* src, size_t maxLen) {
     if (maxLen <= slen) {
         slen = maxLen - 1;
     }
-    if (data) {
+    if (pString) {
         if (src) {
-            if (cap >= 1) {
-                size_t copyCap = (cap < slen) ? cap : slen;
-                if (src + slen > data && data + copyCap > src) {
-                    memmove_s(data, copyCap, src, slen);
+            if (sMaxLen >= 1) {
+                size_t copyCap = (sMaxLen < slen) ? sMaxLen : slen;
+                if (src + slen > pString && pString + copyCap > src) {
+                    memmove_s(pString, copyCap, src, slen);
                 } else {
-                    memcpy_s(data, copyCap, src, slen);
+                    memcpy_s(pString, copyCap, src, slen);
                 }
-                data[slen] = '\0';
-                len = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
+                pString[slen] = '\0';
+                sLen = (uint16_t)(slen <= 0xffff ? slen : 0xffff);
             } else {
-                len = 0;
+                sLen = 0;
             }
         } else if (maxLen) {
-            *data = '\0';
-            len = 0;
+            *pString = '\0';
+            sLen = 0;
         } else {
-            data = 0;
-            len = 0;
-            cap = 0;
+            pString = 0;
+            sLen = 0;
+            sMaxLen = 0;
         }
     }
     return slen != 0;
@@ -1995,27 +1995,27 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_CurrentRadsDisplayMagnitude
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingRegistersA;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 void BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude(SinkArray* list, uint32_t index, uint32_t count);
 
 // Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(BSTEventSource_CurrentRadsDisplayMagnitude* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
-        SinkArray* list = &source->pendingUnregisters;
-        if (source->pendingUnregisters.Find(pSink) == 0xFFFFFFFF)
+        SinkArray* list = &source->pPendingUnregistersA;
+        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
         {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
             uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
@@ -2034,38 +2034,38 @@ void BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(EventSinkLists* s
         if (found != 0xFFFFFFFF)
             BSTArray_RemoveFast_BSTEventSink_CurrentRadsDisplayMagnitude(list, found, 1);
     }
-    uint32_t index = source->pendingRegisters.Find(pSink);
+    uint32_t index = source->pPendingRegistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingRegisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingRegistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink
 
 // @f4 0x140aa9c90  bscore/bsstring.h:779
 namespace ns_BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF {
-struct FixedString {
+struct BSStringT_char_16_FixedLengthMemoryManagementPol {
     uint64_t b000;
     uint64_t b008;
-    char* data;
-    uint16_t size;
-    uint16_t capacity;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     int BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(char* fmt, va_list args);
 };
 
 // Formats a va_list string into a 4KB stack buffer and assigns it to the fixed-capacity string.
 // src: reasoned name
-int FixedString::BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(char* apFormat, va_list aList) {
+int BSStringT_char_16_FixedLengthMemoryManagementPol::BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(char* apFormat, va_list aList) {
     char pstring[4096];
     if (strlen(apFormat) > 4096) {
         apFormat[4095] = '\0';
@@ -2073,10 +2073,10 @@ int FixedString::BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(char*
     int res = vsprintf_s(pstring, sizeof(pstring), apFormat, aList);
     size_t len = strlen(pstring);
     size_t needed = len + 1;
-    size_t curCap = capacity;
+    size_t curCap = sMaxLen;
     if (needed > curCap) {
-        data = reinterpret_cast<char*>(this);
-        capacity = 16;
+        pString = reinterpret_cast<char*>(this);
+        sMaxLen = 16;
         if (needed > 16) {
             needed = 16;
         }
@@ -2084,20 +2084,20 @@ int FixedString::BSStringT_char_16_FixedLengthMemoryManagementPol_VSPrintF(char*
     if (needed <= len) {
         len = needed - 1;
     }
-    if (data) {
-        uint16_t cap16 = capacity;
+    if (pString) {
+        uint16_t cap16 = sMaxLen;
         if (cap16 >= 1) {
             size_t capSz = cap16;
             size_t copyLen = (capSz < len) ? capSz : len;
-            if (pstring + len > data && data + copyLen > pstring) {
-                memmove_s(data, copyLen, pstring, len);
+            if (pstring + len > pString && pString + copyLen > pstring) {
+                memmove_s(pString, copyLen, pstring, len);
             } else {
-                memcpy_s(data, copyLen, pstring, len);
+                memcpy_s(pString, copyLen, pstring, len);
             }
-            data[len] = '\0';
-            size = static_cast<uint16_t>(len <= 0xffff ? len : 0xffff);
+            pString[len] = '\0';
+            sLen = static_cast<uint16_t>(len <= 0xffff ? len : 0xffff);
         } else {
-            size = 0;
+            sLen = 0;
         }
     }
     return res;

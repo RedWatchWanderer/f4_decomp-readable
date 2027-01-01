@@ -75,8 +75,8 @@ public:
     public:
         char pad0[0x38];
     };
-    struct SnapshotPage { void* l0; void* l1; void* pEntryPage; void* pOlder; void* pNewer; EntryData* pData[1]; };
-    struct EntryPage { void* l0; void* l1; unsigned UseCount; void* pSnapshot; SnapshotPage* pSnapshotPage; void* d; void* t; Entry Entries[1]; };
+    struct SnapshotPage { void* l0; void* l1; void* pEntryPage; void* pOlderSnapshotPage; void* pNewerSnapshotPage; EntryData* pData[1]; };
+    struct EntryPage { void* l0; void* l1; unsigned UseCount; void* pSnapshot; SnapshotPage* pSnapshotPage; void* pDisplaySnapshotPage; void* pTempPage; Entry Entries[1]; };
     struct EntryRef {
         EntryPage* pPage;
         unsigned Index;

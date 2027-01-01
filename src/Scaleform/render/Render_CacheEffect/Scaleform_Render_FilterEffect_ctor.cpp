@@ -124,11 +124,11 @@ namespace Scaleform
         {
         public:
             SortKey(SortKeyType type, const FilterSet* filters);
-            SortKey(const SortKey& src) : pImpl(src.pImpl), pData(src.pData) { pImpl->AddRef(pData); }
-            ~SortKey() { pImpl->Release(pData); }
+            SortKey(const SortKey& src) : pImpl(src.pImpl), Data(src.Data) { pImpl->AddRef(Data); }
+            ~SortKey() { pImpl->Release(Data); }
 
             SortKeyInterface* pImpl;
-            void* pData;
+            void* Data;
         };
 
         class BundleEntry

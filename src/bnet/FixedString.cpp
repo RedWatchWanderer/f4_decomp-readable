@@ -282,20 +282,20 @@ BnetBuffer& BnetBuffer::Reset() { Clear(); bnet_impl_detail_FixedString_Append_c
 
 // @f4 0x1425f09e0
 namespace ns_bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor {
-struct Object
+struct bnet__impl__detail_FixedString
 {
     uint8_t unknown000[8];
-    uint64_t unknown008;
+    uint64_t m_length;
     uint8_t unknown010;
 };
 
-void bnet_impl_detail_FixedString_Append_char_256_0_uint64(Object* object, uint8_t* data, uint64_t value);
+void bnet_impl_detail_FixedString_Append_char_256_0_uint64(bnet__impl__detail_FixedString* object, uint8_t* data, uint64_t value);
 
-Object* bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor(Object* object, Object* source)
+bnet__impl__detail_FixedString* bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor(bnet__impl__detail_FixedString* object, bnet__impl__detail_FixedString* source)
 {
-    object->unknown008 = 0;
+    object->m_length = 0;
     object->unknown010 = 0;
-    bnet_impl_detail_FixedString_Append_char_256_0_uint64(object, &source->unknown010, source->unknown008);
+    bnet_impl_detail_FixedString_Append_char_256_0_uint64(object, &source->unknown010, source->m_length);
     return object;
 }
 }   // namespace ns_bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor
@@ -415,7 +415,7 @@ void* bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg
 struct InlineString
 {
     void* vtable;
-    uint64_t length;    // 0x08
+    uint64_t m_length;    // 0x08
     char buffer[0x10];  // 0x10
 };
 
@@ -424,9 +424,9 @@ void bnet_impl_detail_FixedString_Append_33_0_uint64(InlineString* string, const
 // Copy-constructs string from other: starts empty, then assigns other's characters.
 InlineString* bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor(InlineString* string, const InlineString* other)
 {
-    string->length = 0;
+    string->m_length = 0;
     string->buffer[0] = 0;
-    bnet_impl_detail_FixedString_Append_33_0_uint64(string, other->buffer, other->length);
+    bnet_impl_detail_FixedString_Append_33_0_uint64(string, other->buffer, other->m_length);
     return string;
 }
 
@@ -470,7 +470,7 @@ FixedVectorImpl2::FixedVectorImpl2()
 // length and the character data. src: reasoned
 struct BNetFixedBuffer {
 	void* allocator;
-	unsigned __int64 length;
+	unsigned __int64 m_length;
 	char data;
 };
 
@@ -480,9 +480,9 @@ void bnet_impl_detail_FixedString_Append_129_0_uint64(BNetFixedBuffer* target, c
 // Clears the buffer and copies in the contents of another one. src: reasoned
 BNetFixedBuffer* bnet_impl_FixedString_129_0_1_bnet_impl_StdAllocator_char_ctor(BNetFixedBuffer* target, const BNetFixedBuffer* source)
 {
-	target->length = 0;
+	target->m_length = 0;
 	target->data = 0;
-	bnet_impl_detail_FixedString_Append_129_0_uint64(target, &source->data, source->length);
+	bnet_impl_detail_FixedString_Append_129_0_uint64(target, &source->data, source->m_length);
 	return target;
 }
 
@@ -679,15 +679,15 @@ InlineString2000::InlineString2000(const InlineString2000& other) : length(0) {
 
 // @f4 0x1425ff110
 namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign {
-struct BnetBuffer;
-void bnet_impl_detail_FixedString_Append_32_uint64(BnetBuffer* self, const char* data, size_t size);
-struct BnetBuffer {
-    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
-    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
-    const char* Data() const { return (heap - begin) ? begin : inlineBuf; }
-    BnetBuffer& Assign(const BnetBuffer& o);
+struct bnet__impl__detail_FixedString;
+void bnet_impl_detail_FixedString_Append_32_uint64(bnet__impl__detail_FixedString* self, const char* data, size_t size);
+struct bnet__impl__detail_FixedString {
+    char* m_dynamicBuffer__Myfirst; char* m_dynamicBuffer__Mylast; char* m_dynamicBuffer__Myend; size_t m_length; char inlineBuf[8];
+    void Clear() { m_length = 0; inlineBuf[0] = 0; m_dynamicBuffer__Mylast = m_dynamicBuffer__Myfirst; }
+    const char* Data() const { return (m_dynamicBuffer__Myend - m_dynamicBuffer__Myfirst) ? m_dynamicBuffer__Myfirst : inlineBuf; }
+    bnet__impl__detail_FixedString& Assign(const bnet__impl__detail_FixedString& o);
 };
-BnetBuffer& BnetBuffer::Assign(const BnetBuffer& o) { Clear(); size_t n = o.size; bnet_impl_detail_FixedString_Append_32_uint64(this, o.Data(), n); return *this; }
+bnet__impl__detail_FixedString& bnet__impl__detail_FixedString::Assign(const bnet__impl__detail_FixedString& o) { Clear(); size_t n = o.m_length; bnet_impl_detail_FixedString_Append_32_uint64(this, o.Data(), n); return *this; }
 }   // namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign
 
 // @f4 0x1425ff160
@@ -1636,28 +1636,28 @@ void bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_dtor(Object* apAr
 
 // @f4 0x14263e6a0
 namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_operator_assign_2 {
-struct BnetBuffer;
-void bnet_impl_detail_FixedString_Append_10_uint64(BnetBuffer* self, const char* data, size_t size);
-struct BnetBuffer {
-    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
-    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
-    const char* Data() const { return (heap - begin) ? begin : inlineBuf; }
-    BnetBuffer& Assign(const BnetBuffer& o);
+struct bnet__impl__detail_FixedString;
+void bnet_impl_detail_FixedString_Append_10_uint64(bnet__impl__detail_FixedString* self, const char* data, size_t size);
+struct bnet__impl__detail_FixedString {
+    char* m_dynamicBuffer__Myfirst; char* m_dynamicBuffer__Mylast; char* m_dynamicBuffer__Myend; size_t m_length; char inlineBuf[8];
+    void Clear() { m_length = 0; inlineBuf[0] = 0; m_dynamicBuffer__Mylast = m_dynamicBuffer__Myfirst; }
+    const char* Data() const { return (m_dynamicBuffer__Myend - m_dynamicBuffer__Myfirst) ? m_dynamicBuffer__Myfirst : inlineBuf; }
+    bnet__impl__detail_FixedString& Assign(const bnet__impl__detail_FixedString& o);
 };
-BnetBuffer& BnetBuffer::Assign(const BnetBuffer& o) { Clear(); size_t n = o.size; bnet_impl_detail_FixedString_Append_10_uint64(this, o.Data(), n); return *this; }
+bnet__impl__detail_FixedString& bnet__impl__detail_FixedString::Assign(const bnet__impl__detail_FixedString& o) { Clear(); size_t n = o.m_length; bnet_impl_detail_FixedString_Append_10_uint64(this, o.Data(), n); return *this; }
 }   // namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_operator_assign_2
 
 // @f4 0x14263e6f0
 namespace ns_bnet_impl_FixedString_operator_assign_512_1 {
-struct BnetBuffer;
-void bnet_impl_detail_FixedString_Append_char_512_1(BnetBuffer* self, const char* data, size_t size);
-struct BnetBuffer {
-    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
-    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
-    const char* Data() const { return (heap - begin) ? begin : inlineBuf; }
-    BnetBuffer& Assign(const BnetBuffer& o);
+struct bnet__impl__detail_FixedString;
+void bnet_impl_detail_FixedString_Append_char_512_1(bnet__impl__detail_FixedString* self, const char* data, size_t size);
+struct bnet__impl__detail_FixedString {
+    char* m_dynamicBuffer__Myfirst; char* m_dynamicBuffer__Mylast; char* m_dynamicBuffer__Myend; size_t m_length; char inlineBuf[8];
+    void Clear() { m_length = 0; inlineBuf[0] = 0; m_dynamicBuffer__Mylast = m_dynamicBuffer__Myfirst; }
+    const char* Data() const { return (m_dynamicBuffer__Myend - m_dynamicBuffer__Myfirst) ? m_dynamicBuffer__Myfirst : inlineBuf; }
+    bnet__impl__detail_FixedString& Assign(const bnet__impl__detail_FixedString& o);
 };
-BnetBuffer& BnetBuffer::Assign(const BnetBuffer& o) { Clear(); size_t n = o.size; bnet_impl_detail_FixedString_Append_char_512_1(this, o.Data(), n); return *this; }
+bnet__impl__detail_FixedString& bnet__impl__detail_FixedString::Assign(const bnet__impl__detail_FixedString& o) { Clear(); size_t n = o.m_length; bnet_impl_detail_FixedString_Append_char_512_1(this, o.Data(), n); return *this; }
 }   // namespace ns_bnet_impl_FixedString_operator_assign_512_1
 
 // @f4 0x14263e740

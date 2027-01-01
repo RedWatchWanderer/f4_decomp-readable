@@ -93,33 +93,33 @@ struct ButtonRecord;
 struct ButtonAction;
 struct ButtonSoundDef;
 
-class Scaleform_GFx_ButtonDef_ctor : public LocalCharacterDef
+class Scaleform_GFx_ButtonDef : public LocalCharacterDef
 {
 public:
-    Scaleform_GFx_ButtonDef_ctor();
+    Scaleform_GFx_ButtonDef();
 
     ArrayLH<ButtonRecord> ButtonRecords;
     ArrayLH<ButtonAction> ButtonActions;
-    ButtonSoundDef* pSound;
+    ButtonSoundDef* pScale9Grid;
     bool Menu;
 };
 
-Scaleform_GFx_ButtonDef_ctor::Scaleform_GFx_ButtonDef_ctor()
+Scaleform_GFx_ButtonDef::Scaleform_GFx_ButtonDef()
 {
     vtbl = Scaleform_GFx_ButtonDef_vftable;
     ButtonRecords.Init();
     ButtonActions.Init();
-    pSound = 0;
+    pScale9Grid = 0;
     Menu = false;
 }
 }   // namespace ns_Scaleform_GFx_ButtonDef_ctor
 
 // @f4 0x14231e2b0
 namespace ns_Scaleform_GFx_ButtonRecord_ctor_GFx_ButtonDef {
-struct Arg1;
+struct Scaleform_GFx_ButtonRecord;
 struct ButtonRecord;
 
-struct Arg1
+struct Scaleform_GFx_ButtonRecord
 {
 	unsigned int u0;
 	unsigned int u4;
@@ -133,12 +133,12 @@ struct Arg1
 	unsigned __int64 u28;
 	unsigned __int64 u30;
 	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned int u48;
-	unsigned short u4c;
+	unsigned __int64 pFilters;
+	unsigned int CharacterId;
+	unsigned short Depth;
 	char pad4e[0x2];
-	unsigned int u50;
-	unsigned char u54;
+	unsigned int BlendMode;
+	unsigned char Flags;
 };
 
 struct ButtonRecord
@@ -155,17 +155,17 @@ struct ButtonRecord
 	unsigned __int64 u28;
 	unsigned __int64 u30;
 	unsigned __int64 u38;
-	unsigned __int64 u40;
-	unsigned int u48;
-	unsigned short u4c;
+	unsigned __int64 pFilters;
+	unsigned int CharacterId;
+	unsigned short Depth;
 	char pad4e[0x2];
-	unsigned int u50;
-	unsigned char u54;
+	unsigned int BlendMode;
+	unsigned char Flags;
 };
 
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
-ButtonRecord* Scaleform_GFx_ButtonRecord_ctor(ButtonRecord* apThis, Arg1* apArg1)
+ButtonRecord* Scaleform_GFx_ButtonRecord_ctor(ButtonRecord* apThis, Scaleform_GFx_ButtonRecord* apArg1)
 {
 	apThis->u0 = apArg1->u0;
 	apThis->u4 = apArg1->u4;
@@ -179,16 +179,16 @@ ButtonRecord* Scaleform_GFx_ButtonRecord_ctor(ButtonRecord* apThis, Arg1* apArg1
 	apThis->u28 = apArg1->u28;
 	apThis->u30 = apArg1->u30;
 	apThis->u38 = apArg1->u38;
-	unsigned __int64 u402 = apArg1->u40;
+	unsigned __int64 u402 = apArg1->pFilters;
 	if (u402)
 	{
 	Scaleform_RefCountImpl_AddRef(u402);
 	}
-	apThis->u40 = apArg1->u40;
-	apThis->u48 = apArg1->u48;
-	apThis->u4c = (unsigned short)apArg1->u4c;
-	apThis->u50 = apArg1->u50;
-	apThis->u54 = (unsigned char)apArg1->u54;
+	apThis->pFilters = apArg1->pFilters;
+	apThis->CharacterId = apArg1->CharacterId;
+	apThis->Depth = (unsigned short)apArg1->Depth;
+	apThis->BlendMode = apArg1->BlendMode;
+	apThis->Flags = (unsigned char)apArg1->Flags;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_ButtonRecord_ctor_GFx_ButtonDef
@@ -198,11 +198,11 @@ struct UVTransformBlock {
     float row0[4];
     float row1[4];
     uint8_t member20[0x20];
-    void* data;
-    uint32_t flags;
+    void* pFilters;
+    uint32_t CharacterId;
     uint32_t unknown4c;
-    uint32_t unknown50;
-    bool dirty;
+    uint32_t BlendMode;
+    bool Flags;
 };
 
 void Scaleform_Render_Cxform_ctor(void* member);
@@ -219,9 +219,9 @@ UVTransformBlock* UVTransformBlock_Init(UVTransformBlock* block)
     block->row1[2] = 0.0f;
     block->row1[3] = 0.0f;
     Scaleform_Render_Cxform_ctor(block->member20);
-    block->data = 0;
-    block->flags = 0x40000;
-    block->dirty = false;
+    block->pFilters = 0;
+    block->CharacterId = 0x40000;
+    block->Flags = false;
     return block;
 }
 
@@ -231,27 +231,27 @@ struct HeapInterface {
     void (**functions)(HeapInterface* heap, void* block);
 };
 
-struct RefPointerArray
+struct Scaleform_ArrayBase
 {
-    void** data;
-    size_t count;
+    void** Data_Data;
+    size_t Data_Size;
 };
 
 extern HeapInterface* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(void* object);
 
 // src: reasoned name (releases every element back to front, then frees the storage)
-void ReleaseRefPointerArray(RefPointerArray* array)
+void ReleaseRefPointerArray(Scaleform_ArrayBase* array)
 {
-    size_t count = array->count;
-    void** entry = &array->data[count - 1];
+    size_t count = array->Data_Size;
+    void** entry = &array->Data_Data[count - 1];
     while (count) {
         if (*entry)
             Scaleform_RefCountImpl_Release(*entry);
         --entry;
         --count;
     }
-    Scaleform_Memory_pGlobalHeap->functions[12](Scaleform_Memory_pGlobalHeap, array->data);
+    Scaleform_Memory_pGlobalHeap->functions[12](Scaleform_Memory_pGlobalHeap, array->Data_Data);
 }
 }   // namespace ns_Scaleform_ArrayBase_dtor_ButtonActionBase
 
@@ -261,27 +261,27 @@ struct HeapInterface {
     void (**functions)(HeapInterface* heap, void* block);
 };
 
-struct RefPointerArray
+struct Scaleform_ArrayData
 {
-    void** data;
-    size_t count;
+    void** Data;
+    size_t Size;
 };
 
 extern HeapInterface* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(void* object);
 
 // src: reasoned name (releases every element back to front, then frees the storage)
-void ReleaseRefPointerArray(RefPointerArray* array)
+void ReleaseRefPointerArray(Scaleform_ArrayData* array)
 {
-    size_t count = array->count;
-    void** entry = &array->data[count - 1];
+    size_t count = array->Size;
+    void** entry = &array->Data[count - 1];
     while (count) {
         if (*entry)
             Scaleform_RefCountImpl_Release(*entry);
         --entry;
         --count;
     }
-    Scaleform_Memory_pGlobalHeap->functions[12](Scaleform_Memory_pGlobalHeap, array->data);
+    Scaleform_Memory_pGlobalHeap->functions[12](Scaleform_Memory_pGlobalHeap, array->Data);
 }
 }   // namespace ns_Scaleform_ArrayData_dtor_ButtonActionBase
 
@@ -291,27 +291,27 @@ struct HeapInterface {
     void (**functions)(HeapInterface* heap, void* block);
 };
 
-struct RefPointerArray
+struct Scaleform_ArrayDataBase
 {
-    void** data;
-    size_t count;
+    void** Data;
+    size_t Size;
 };
 
 extern HeapInterface* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(void* object);
 
 // src: reasoned name (releases every element back to front, then frees the storage)
-void ReleaseRefPointerArray(RefPointerArray* array)
+void ReleaseRefPointerArray(Scaleform_ArrayDataBase* array)
 {
-    size_t count = array->count;
-    void** entry = &array->data[count - 1];
+    size_t count = array->Size;
+    void** entry = &array->Data[count - 1];
     while (count) {
         if (*entry)
             Scaleform_RefCountImpl_Release(*entry);
         --entry;
         --count;
     }
-    Scaleform_Memory_pGlobalHeap->functions[12](Scaleform_Memory_pGlobalHeap, array->data);
+    Scaleform_Memory_pGlobalHeap->functions[12](Scaleform_Memory_pGlobalHeap, array->Data);
 }
 }   // namespace ns_Scaleform_ArrayDataBase_dtor_ButtonActionBase
 
@@ -374,27 +374,27 @@ struct HeapInterface {
     void (**functions)(HeapInterface* heap, void* block);
 };
 
-struct RefPointerArray
+struct Scaleform_ArrayLH
 {
-    void** data;
-    size_t count;
+    void** Data_Data;
+    size_t Data_Size;
 };
 
 extern HeapInterface* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImpl_Release(void* object);
 
 // src: reasoned name (releases every element back to front, then frees the storage)
-void ReleaseRefPointerArray(RefPointerArray* array)
+void ReleaseRefPointerArray(Scaleform_ArrayLH* array)
 {
-    size_t count = array->count;
-    void** entry = &array->data[count - 1];
+    size_t count = array->Data_Size;
+    void** entry = &array->Data_Data[count - 1];
     while (count) {
         if (*entry)
             Scaleform_RefCountImpl_Release(*entry);
         --entry;
         --count;
     }
-    Scaleform_Memory_pGlobalHeap->functions[12](Scaleform_Memory_pGlobalHeap, array->data);
+    Scaleform_Memory_pGlobalHeap->functions[12](Scaleform_Memory_pGlobalHeap, array->Data_Data);
 }
 }   // namespace ns_Scaleform_ArrayLH_dtor_ButtonActionBase
 
@@ -562,18 +562,18 @@ struct GFxRefPtrArray {
     }
 };
 
-struct GFxObjectOwner {
+struct Scaleform_GFx_ButtonDef {
     char unk00[0x38];
-    GFxRefPtrArray objects;
+    GFxRefPtrArray ButtonActions;
 
     void AddObject(GFxRefCounted* object);
 };
 
 // src: reasoned name (appends a referenced object to the owner's array)
-void GFxObjectOwner::AddObject(GFxRefCounted* act)
+void Scaleform_GFx_ButtonDef::AddObject(GFxRefCounted* act)
 {
     GFxRefPtr ref(act);
-    objects.PushBack(ref);
+    ButtonActions.PushBack(ref);
 }
 }   // namespace ns_Scaleform_GFx_ButtonDef_AddButtonAction
 
@@ -581,19 +581,19 @@ void GFxObjectOwner::AddObject(GFxRefCounted* act)
 namespace ns_Scaleform_ConstructorMov_Construct_ButtonActionBase {
 void Scaleform_RefCountImpl_AddRef(void* value);
 
-struct ReferenceHolder
+struct Scaleform_Ptr_Scaleform_GFx_ButtonActionBase
 {
-    void* unknown000;
+    void* pObject;
 };
 
-void Scaleform_ConstructorMov_Construct_ButtonActionBase(ReferenceHolder* p, ReferenceHolder* source)
+void Scaleform_ConstructorMov_Construct_ButtonActionBase(Scaleform_Ptr_Scaleform_GFx_ButtonActionBase* p, Scaleform_Ptr_Scaleform_GFx_ButtonActionBase* source)
 {
     if (p == NULL)
         return;
-    void* value = source->unknown000;
+    void* value = source->pObject;
     if (value != NULL)
         Scaleform_RefCountImpl_AddRef(value);
-    p->unknown000 = source->unknown000;
+    p->pObject = source->pObject;
 }
 }   // namespace ns_Scaleform_ConstructorMov_Construct_ButtonActionBase
 
@@ -671,8 +671,8 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase(Scaleform_ArrayDat
 // @f4 0x14231e9d0  Scaleform/kernel/sf_array.h:100
 // Stand-in for the object this getter reads; only the accessed field is known.
 struct Unk {
-    void* unk00;
-    void* unk08;
+    void* Data;
+    void* Size;
     void* unk10;
 };
 
@@ -693,50 +693,50 @@ namespace ns_Scaleform_ArrayBase_PushBack_ButtonActionBase {
 void Scaleform_RefCountImpl_AddRef(RefCounted* object) throw();
 
 // Counted reference: copying it adds a reference to the target.
-struct RefPtr
+struct Scaleform_Ptr_Scaleform_GFx_ButtonActionBase
 {
-    RefCounted* object;
+    RefCounted* pObject;
 
-    RefPtr(const RefPtr& other)
+    Scaleform_Ptr_Scaleform_GFx_ButtonActionBase(const Scaleform_Ptr_Scaleform_GFx_ButtonActionBase& other)
     {
-        if (other.object)
-            Scaleform_RefCountImpl_AddRef(other.object);
-        object = other.object;
+        if (other.pObject)
+            Scaleform_RefCountImpl_AddRef(other.pObject);
+        pObject = other.pObject;
     }
 };
 
 // Growable array of counted references.
-struct RefPtrArray
+struct Scaleform_ArrayBase
 {
-    RefPtr* data;
-    uint64_t size;  // 0x08
+    Scaleform_Ptr_Scaleform_GFx_ButtonActionBase* Data_Data;
+    uint64_t Data_Size;  // 0x08
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(RefPtrArray* array, RefPtrArray* allocator, uint64_t newSize);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(Scaleform_ArrayBase* array, Scaleform_ArrayBase* allocator, uint64_t newSize);
 
 // Appends a copy of the reference to the end of the array.
-void Scaleform_ArrayBase_PushBack_ButtonActionBase(RefPtrArray* array, const RefPtr& val)
+void Scaleform_ArrayBase_PushBack_ButtonActionBase(Scaleform_ArrayBase* array, const Scaleform_Ptr_Scaleform_GFx_ButtonActionBase& val)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(array, array, array->size + 1);
-    new (&array->data[array->size - 1]) RefPtr(val);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(array, array, array->Data_Size + 1);
+    new (&array->Data_Data[array->Data_Size - 1]) Scaleform_Ptr_Scaleform_GFx_ButtonActionBase(val);
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_ButtonActionBase
 
 // @f4 0x14231eb40  Scaleform/kernel/sf_array.h:242
 namespace ns_Scaleform_ArrayData_PushBack_ButtonActionBase {
-struct Object
+struct Scaleform_ArrayData
 {
-    void** items;
-    uint64_t count;
+    void** Data;
+    uint64_t Size;
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(Object* object, Object* target, uint64_t count);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(Scaleform_ArrayData* object, Scaleform_ArrayData* target, uint64_t count);
 void Scaleform_RefCountImpl_AddRef(void* source);
 
-void Scaleform_ArrayData_PushBack_ButtonActionBase(Object* object, void* const& val)
+void Scaleform_ArrayData_PushBack_ButtonActionBase(Scaleform_ArrayData* object, void* const& val)
 {
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(object, object, object->count + 1);
-    void** last = &object->items[object->count - 1];
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(object, object, object->Size + 1);
+    void** last = &object->Data[object->Size - 1];
     if (last != NULL)
     {
         if (val != NULL)
@@ -976,24 +976,24 @@ struct ButtonRecord
     uintptr_t renderState;
 };
 
-struct DisplayEntryArray
+struct Scaleform_ArrayData
 {
-    ButtonRecord* entries;
-    size_t count;
-    size_t capacity;
+    ButtonRecord* Data;
+    size_t Size;
+    size_t Policy;
 
     void Scaleform_ArrayData_Resize_ButtonRecord(size_t newCount);
 };
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(DisplayEntryArray* array, const void* heapAddress, size_t newCount);
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(Scaleform_ArrayData* array, const void* heapAddress, size_t newCount);
 void Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_ConstructArray(ButtonRecord* first, size_t count);
 
-void DisplayEntryArray::Scaleform_ArrayData_Resize_ButtonRecord(size_t newSize)
+void Scaleform_ArrayData::Scaleform_ArrayData_Resize_ButtonRecord(size_t newSize)
 {
-    const size_t oldCount = count;
+    const size_t oldCount = Size;
     Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(this, this, newSize);
     if (newSize > oldCount)
-        Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_ConstructArray(entries + oldCount, newSize - oldCount);
+        Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_ConstructArray(Data + oldCount, newSize - oldCount);
 }
 }   // namespace ns_Scaleform_ArrayData_Resize_ButtonRecord
 
@@ -1001,43 +1001,43 @@ void DisplayEntryArray::Scaleform_ArrayData_Resize_ButtonRecord(size_t newSize)
 namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase {
 extern void Scaleform_RefCountImpl_Release(void* ptr);
 
-struct PointerArray;
-extern void Scaleform_ArrayDataBase_Reserve_ButtonActionBase(PointerArray* arr, void* allocator, size_t newCapacity);
+struct Scaleform_ArrayDataBase;
+extern void Scaleform_ArrayDataBase_Reserve_ButtonActionBase(Scaleform_ArrayDataBase* arr, void* allocator, size_t newCapacity);
 
-struct PointerItem {
-    void* ptr;
+struct Scaleform_Ptr_Scaleform_GFx_ButtonActionBase {
+    void* pObject;
 
-    ~PointerItem() {
-        if (ptr) {
-            Scaleform_RefCountImpl_Release(ptr);
+    ~Scaleform_Ptr_Scaleform_GFx_ButtonActionBase() {
+        if (pObject) {
+            Scaleform_RefCountImpl_Release(pObject);
         }
     }
 };
 
-struct PointerArray {
-    PointerItem* data;
-    size_t size;
-    size_t capacity;
+struct Scaleform_ArrayDataBase {
+    Scaleform_Ptr_Scaleform_GFx_ButtonActionBase* Data;
+    size_t Size;
+    size_t Policy;
 };
 
-static void DestructArray(PointerItem* p, size_t count) {
+static void DestructArray(Scaleform_Ptr_Scaleform_GFx_ButtonActionBase* p, size_t count) {
     p += count - 1;
     for (size_t i = 0; i < count; ++i, --p) {
-        p->~PointerItem();
+        p->~Scaleform_Ptr_Scaleform_GFx_ButtonActionBase();
     }
 }
 
-void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(PointerArray* arr, void* pheapAddr, size_t newSize) {
-    size_t oldSize = arr->size;
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase(Scaleform_ArrayDataBase* arr, void* pheapAddr, size_t newSize) {
+    size_t oldSize = arr->Size;
     if (newSize < oldSize) {
-        DestructArray(arr->data + newSize, oldSize - newSize);
-        if (newSize < (arr->capacity >> 1)) {
+        DestructArray(arr->Data + newSize, oldSize - newSize);
+        if (newSize < (arr->Policy >> 1)) {
             Scaleform_ArrayDataBase_Reserve_ButtonActionBase(arr, pheapAddr, newSize);
         }
-    } else if (newSize > arr->capacity) {
+    } else if (newSize > arr->Policy) {
         Scaleform_ArrayDataBase_Reserve_ButtonActionBase(arr, pheapAddr, newSize + (newSize >> 2));
     }
-    arr->size = newSize;
+    arr->Size = newSize;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonActionBase
 
@@ -1054,33 +1054,33 @@ struct ButtonRecord {
 };
 
 // The growable table.  src: reasoned name
-struct Table {
-    ButtonRecord* data;             // +0x00
-    size_t size;            // +0x08
-    size_t capacity;        // +0x10
+struct Scaleform_ArrayDataBase {
+    ButtonRecord* Data;             // +0x00
+    size_t Size;            // +0x08
+    size_t Policy;        // +0x10
 };
 
 // Resizes the table, tearing down the slots above the new size.  src: reasoned name
-void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(Table* self, void* pheapAddr, size_t newSize)
+void Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord(Scaleform_ArrayDataBase* self, void* pheapAddr, size_t newSize)
 {
-    size_t oldSize = self->size;
+    size_t oldSize = self->Size;
     if (newSize < oldSize) {
         size_t count = oldSize - newSize;
-        ButtonRecord* slot = self->data + count + newSize - 1;
+        ButtonRecord* slot = self->Data + count + newSize - 1;
         for (; count != 0; --count) {
             if (slot->pFilters != NULL)
                 Scaleform_RefCountImpl_Release(slot->pFilters);
             --slot;
         }
 
-        if (newSize < self->capacity / 2)
+        if (newSize < self->Policy / 2)
             Scaleform_ArrayDataBase_Reserve_ButtonRecord(self, pheapAddr, newSize);
-        self->size = newSize;
-    } else if (newSize > self->capacity) {
+        self->Size = newSize;
+    } else if (newSize > self->Policy) {
         Scaleform_ArrayDataBase_Reserve_ButtonRecord(self, pheapAddr, newSize + newSize / 4);
-        self->size = newSize;
+        self->Size = newSize;
     } else {
-        self->size = newSize;
+        self->Size = newSize;
     }
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_ButtonRecord

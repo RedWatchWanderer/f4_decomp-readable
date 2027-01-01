@@ -130,19 +130,19 @@ public:
     char pad88[0x9a - 0x88];
     short m_flags;                      // 0x9a
     char pad9c[0xa0 - 0x9c];
-    hkbBlenderGeneratorChild** m_childrenData;      // 0xa0
-    int m_childrenSize;                 // 0xa8
+    hkbBlenderGeneratorChild** m_children_m_data;      // 0xa0
+    int m_children_m_size;                 // 0xa8
 };
 
 // src: PC_PDB_2019 0x1418cbdc0
 bool hkbBlenderGenerator::isValid(const hkbCharacter* character, hkStringPtr& errorString) const
 {
-    if (m_childrenSize == 0) {
+    if (m_children_m_size == 0) {
         errorString = "A blender must have at least one child.";
         return false;
     }
-    for (int i = 0; i < m_childrenSize; ++i) {
-        hkbBlenderGeneratorChild* child = m_childrenData[i];
+    for (int i = 0; i < m_children_m_size; ++i) {
+        hkbBlenderGeneratorChild* child = m_children_m_data[i];
         if (!child || !child->m_generator) {
             errorString = "One of the children is unspecified";
             return false;
@@ -270,19 +270,19 @@ private:
     void computeEndInterval();
 
     unsigned char unk_00[0x98];             // +0x00
-    short m_syncChildIndex;                 // +0x98
+    short m_indexOfSyncMasterChild;                 // +0x98
     unsigned char m_flags;                  // +0x9a
     unsigned char unk_9b[0x0d];             // +0x9b
-    int m_numChildren;                      // +0xa8
+    int m_children_m_size;                      // +0xa8
     unsigned char unk_ac[0x04];             // +0xac
-    ChildInternalState* m_childStates;     // +0xb0
+    ChildInternalState* m_childrenInternalStates_m_data;     // +0xb0
     unsigned char unk_b8[0x1c];             // +0xb8
     int m_numActiveChildren;                // +0xd4
 };
 
 bool hkbBlenderGenerator::updateChildrenActiveFlags()
 {
-    int numChildren = m_numChildren;
+    int numChildren = m_children_m_size;
     bool changed = false;
 
     m_numActiveChildren = 0;
@@ -294,13 +294,13 @@ bool hkbBlenderGenerator::updateChildrenActiveFlags()
 
     for (int i = 0; i < numChildren; ++i)
     {
-        ChildInternalState* child = &m_childStates[i];
+        ChildInternalState* child = &m_childrenInternalStates_m_data[i];
 
         if (m_flags & 0x08)
         {
             child->m_isActive = 1;
         }
-        else if (i == m_syncChildIndex)
+        else if (i == m_indexOfSyncMasterChild)
         {
             child->m_isActive = 1;
             child->m_syncNextFrame = 0;

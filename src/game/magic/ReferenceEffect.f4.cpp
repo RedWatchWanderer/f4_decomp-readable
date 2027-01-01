@@ -29,13 +29,13 @@
 namespace ns_ReferenceEffect_ctor_ReferenceEffectController {
 class TESObjectREFR {
 public:
-    bool IsHandleValid() const { return (uiRefCount & 0x3ff) != 0; }
+    bool IsHandleValid() const { return (m_uiRefCount & 0x3ff) != 0; }
     uint64_t unk00;
     uint64_t SourceFiles_pArray;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint32_t uiRefCount;   // 28
+    uint32_t m_uiRefCount;   // 28
     uint32_t unk2c;
     uint64_t unk30;
     uint64_t unk38;
@@ -43,7 +43,7 @@ public:
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
@@ -54,7 +54,7 @@ public:
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    TESObjectCELL* parentCell;   // b8
+    TESObjectCELL* pParentCell;   // b8
 };
 template <int A, int B>
 class BSUntypedPointerHandle {
@@ -132,7 +132,7 @@ ReferenceEffect::ReferenceEffect(ReferenceEffectController& arController)
     TESObjectREFR* ptarget = arController.GetTargetReference();
     hTarget = RefrHandleMgr::GetHandle(ptarget);
     if (ptarget)
-        pCell = ptarget->parentCell;
+        pCell = ptarget->pParentCell;
     if (arController.EffectShouldFaceTarget())
         hAimAtTarget = RefrHandleMgr::GetHandle(arController.GetFacingTarget());
     fLifetime = 3.402823466e+38f;
@@ -607,16 +607,16 @@ public:
 
 template <class T> class NiPointer {
 public:
-    NiPointer() : ptr(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer()
     {
-        if (ptr)
-            ptr->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
-    T* get() const { return ptr; }
+    T* get() const { return m_pObject; }
 
 private:
-    T* ptr;
+    T* m_pObject;
 };
 
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -738,9 +738,9 @@ public:
     virtual void Unused1C0();
     virtual void Unused1C8();
 
-    uint64_t uiUnknown10;   // meaning unknown
-    uint64_t uiUnknown18;   // meaning unknown
-    uint64_t uiUnknown20;   // meaning unknown
+    uint64_t m_kName;   // meaning unknown
+    uint64_t m_spControllers;   // meaning unknown
+    uint64_t pExtra;   // meaning unknown
     NiNode* m_pkParent;     // +0x28
 };
 
@@ -775,14 +775,14 @@ public:
     uint64_t uiUnknown48;   // meaning unknown
     uint64_t uiUnknown50;   // meaning unknown
     uint64_t uiUnknown58;   // meaning unknown
-    uint64_t uiUnknown60;   // meaning unknown
-    uint64_t uiUnknown68;   // meaning unknown
+    uint64_t mLock;   // meaning unknown
+    uint64_t pSinksA_pBuffer;   // meaning unknown
     uint64_t uiUnknown70;   // meaning unknown
     uint64_t uiUnknown78;   // meaning unknown
-    uint64_t uiUnknown80;   // meaning unknown
+    uint64_t pPendingRegistersA_pBuffer;   // meaning unknown
     uint64_t uiUnknown88;   // meaning unknown
     uint64_t uiUnknown90;   // meaning unknown
-    uint64_t uiUnknown98;   // meaning unknown
+    uint64_t pPendingUnregistersA_pBuffer;   // meaning unknown
     uint64_t uiUnknownA0;   // meaning unknown
     uint64_t uiUnknownA8;   // meaning unknown
     uint64_t uiUnknownB0;   // meaning unknown
@@ -1041,13 +1041,13 @@ public:const EffectControllerDispatch* dispatch;
 typedef BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > ObjectRefHandle;
 class ReferenceEffect {
  unsigned char effectState[40];
-public:ReferenceEffectController* controller;ObjectRefHandle hTarget;
+public:ReferenceEffectController* pController;ObjectRefHandle hTarget;
  virtual NiAVObject* GetAttachRoot();
 };
 // src: PC_PDB_2019 0x140c7c630
 NiAVObject* ReferenceEffect::GetAttachRoot() {
- NiAVObject* root=controller?controller->GetAttachRoot():0;
- if(!root&&(!controller||controller->GetAllowTargetRoot())) {
+ NiAVObject* root=pController?pController->GetAttachRoot():0;
+ if(!root&&(!pController||pController->GetAllowTargetRoot())) {
   const ObjectRefHandle target(hTarget);
   NiPointer<TESObjectREFR> reference;
   BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer(target,reference);

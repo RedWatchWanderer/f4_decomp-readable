@@ -74,16 +74,16 @@ void hkOArchive_write8u(hkOArchive* archive, unsigned char value);
 // src: PC_PDB_2019 0x141a9e170
 void hkOArchive_write32u(hkOArchive* archive, unsigned int value);
 
-class hkArrayChar {
+class hkArray_char_hkContainerDebugAllocator {
 public:
     char* m_data;
     int m_size;
-    int m_capacity;
+    int m_capacityAndFlags;
 };
 
 class hkVdbCommandWriter : public hkStreamWriter {
 public:
-    hkArrayChar m_buffer;
+    hkArray_char_hkContainerDebugAllocator m_buffer;
     hkStreamWriter* m_writer;
     int m_writePos;
     unsigned char m_command;

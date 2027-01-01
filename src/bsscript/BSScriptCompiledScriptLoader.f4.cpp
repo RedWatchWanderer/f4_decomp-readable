@@ -149,10 +149,10 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
-    T* ptr;
+    T* pPtr;
 public:
-    T* operator->() const { return ptr; }
-    operator bool() const { return ptr != 0; }
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != 0; }
 };
 
 namespace BSScript {
@@ -300,7 +300,7 @@ void BSFixedString_ctor_2(BSFixedString *, const BSFixedString *);
 
 struct BSFixedString
 {
-    const char *entry;
+    const char *pData;
     BSFixedString()
     {
         BSFixedString_ctor(this);
@@ -319,9 +319,9 @@ namespace Internal
 {
 struct ReadableStringTable
 {
-    void *scrapPages;
-    void *entries;
-    int indexSize;
+    void *spScrapPages;
+    void *spEntries;
+    int IndexSize;
 };
 } // namespace Internal
 } // namespace BSScript
@@ -417,7 +417,7 @@ struct FlagMap
         FlagEntry *entry = home;
         do
         {
-            if (entry->name.entry == name.entry)
+            if (entry->name.pData == name.pData)
             {
                 entry->index = index;
                 return true;
@@ -479,7 +479,7 @@ struct FlagMap
     static unsigned hash(const BSFixedString &name)
     {
         unsigned result;
-        BSCRC32_GenerateCRC_uint64(&result, name.entry, 0);
+        BSCRC32_GenerateCRC_uint64(&result, name.pData, 0);
         return result;
     }
 };
@@ -491,8 +491,8 @@ struct Object
 struct CompiledScriptLoader
 {
     void *vtable;
-    Logger *logger;
-    Store *store;
+    Logger *rErrorHandler;
+    Store *pScriptStore;
     StringTable stringTable;
     bool ReadUserFlagInfo(Object *object);
 };
@@ -500,10 +500,10 @@ bool CompiledScriptLoader::ReadUserFlagInfo(Object *arUnlinkedClass)
 {
     bool ok = true;
     unsigned short count = 0;
-    if (!store->ReadValue(count))
+    if (!pScriptStore->ReadValue(count))
     {
-        const char *source = BSFixedString_QString(&store->GetName());
-        Logger *logger = this->logger;
+        const char *source = BSFixedString_QString(&pScriptStore->GetName());
+        Logger *logger = this->rErrorHandler;
         BSScript_ErrorLogger_PostCachedError_char(logger,
                       BSScript::Internal::CachedErrorMessageImpl<const char *>(
                           "Error reading user flag info count from store."),
@@ -513,10 +513,10 @@ bool CompiledScriptLoader::ReadUserFlagInfo(Object *arUnlinkedClass)
     for (unsigned i = 0; ok && i < count; ++i)
     {
         BSFixedString sname;
-        if (!BSScript_Internal_ReadableStringTable_ReadString(&stringTable, store, &sname))
+        if (!BSScript_Internal_ReadableStringTable_ReadString(&stringTable, pScriptStore, &sname))
         {
-            const char *source = BSFixedString_QString(&store->GetName());
-            Logger *logger = this->logger;
+            const char *source = BSFixedString_QString(&pScriptStore->GetName());
+            Logger *logger = this->rErrorHandler;
             BSScript_ErrorLogger_PostCachedError_char(logger,
                           BSScript::Internal::CachedErrorMessageImpl<const char *>(
                               "Error reading user flag name from store."),
@@ -526,10 +526,10 @@ bool CompiledScriptLoader::ReadUserFlagInfo(Object *arUnlinkedClass)
         if (ok)
         {
             unsigned char index;
-            if (!store->ReadValue(index))
+            if (!pScriptStore->ReadValue(index))
             {
-                const char *source = BSFixedString_QString(&store->GetName());
-                Logger *logger = this->logger;
+                const char *source = BSFixedString_QString(&pScriptStore->GetName());
+                Logger *logger = this->rErrorHandler;
                 BSScript_ErrorLogger_PostCachedError_char(logger,
                               BSScript::Internal::CachedErrorMessageImpl<const char *>(
                                   "Error reading user flag index from store."),
@@ -557,7 +557,7 @@ void BSFixedString_dtor(BSFixedString *);
 
 class BSFixedString {
 public:
-  const char *entry;
+  const char *pData;
   BSFixedString() { BSFixedString_ctor(this); }
   ~BSFixedString() { BSFixedString_dtor(this); }
 };
@@ -567,9 +567,9 @@ class ICachedErrorMessage;
 class ErrorLogger;
 namespace Internal {
 struct ReadableStringTable {
-  void *scrapPages;
-  void *entries;
-  int indexSize;
+  void *spScrapPages;
+  void *spEntries;
+  int IndexSize;
 };
 } // namespace Internal
 } // namespace BSScript
@@ -630,7 +630,7 @@ namespace BSScript {
 namespace UnlinkedTypes {
 struct Object {
   char classInfo[0xc0];
-  BSFixedString name;
+  BSFixedString sName;
 };
 } // namespace UnlinkedTypes
 struct NameCapture {
@@ -685,7 +685,7 @@ bool CompiledScriptLoader::FindObject(UnlinkedTypes::Object &arUnlinkedClass,
   bool bfoundObject = false;
   for (int i = 0; ok && !bfoundObject && i < count; ++i) {
     BSScript_UnlinkedTypes_Object_ClearClassInfo(&arUnlinkedClass);
-    if (!BSScript_Internal_ReadableStringTable_ReadString(&StringTable, pScriptStore, &arUnlinkedClass.name)) {
+    if (!BSScript_Internal_ReadableStringTable_ReadString(&StringTable, pScriptStore, &arUnlinkedClass.sName)) {
       const char *source = BSFixedString_QString(&pScriptStore->GetName());
       ErrorLogger &logger = rErrorHandler;
       BSScript_ErrorLogger_PostCachedError_char(&logger,
@@ -704,7 +704,7 @@ bool CompiledScriptLoader::FindObject(UnlinkedTypes::Object &arUnlinkedClass,
                           "Error reading object size from store."),
                       source, ::BSScript::ErrorLogger::ERR_FATAL);
         ok = false;
-      } else if (arUnlinkedClass.name.entry != asObjectName.entry) {
+      } else if (arUnlinkedClass.sName.pData != asObjectName.pData) {
         pScriptStore->Seek(size, 1);
       } else {
         ok = ReadObject(arUnlinkedClass);
@@ -733,7 +733,7 @@ void BSFixedString_dtor(BSFixedString *);
 
 class BSFixedString {
 public:
-  const char *entry;
+  const char *pData;
   BSFixedString() { BSFixedString_ctor(this); }
   ~BSFixedString() { BSFixedString_dtor(this); }
 };
@@ -743,9 +743,9 @@ class ICachedErrorMessage;
 class ErrorLogger;
 namespace Internal {
 struct ReadableStringTable {
-  void *scrapPages;
-  void *entries;
-  int indexSize;
+  void *spScrapPages;
+  void *spEntries;
+  int IndexSize;
 };
 } // namespace Internal
 } // namespace BSScript
@@ -804,9 +804,9 @@ extern const char *BSFixedString_QString(const BSFixedString *);
 namespace BSScript {
 namespace UnlinkedTypes {
 struct ObjVariable {
-  BSFixedString type;
-  unsigned userFlags;
-  bool isConst;
+  BSFixedString sType;
+  unsigned uiUserFlags;
+  bool bIsConst;
 };
 } // namespace UnlinkedTypes
 namespace ByteCode {
@@ -845,7 +845,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
                       "Error reading variable name from store."),
                   source, ::BSScript::ErrorLogger::ERR_FATAL);
     bvarValid = false;
-  } else if (!BSScript_Internal_ReadableStringTable_ReadString(&StringTable, pScriptStore, &arVar.type)) {
+  } else if (!BSScript_Internal_ReadableStringTable_ReadString(&StringTable, pScriptStore, &arVar.sType)) {
     const char *source = BSFixedString_QString(&pScriptStore->GetName());
     ErrorLogger &logger = rErrorHandler;
     BSScript_ErrorLogger_PostCachedError_char(&logger,
@@ -856,7 +856,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
   } else {
     unsigned flags;
     if (pScriptStore->ReadValue(flags)) {
-      arVar.userFlags = flags;
+      arVar.uiUserFlags = flags;
       if (!BSScript_ByteCode_Argument_ReadFromStorage(&arInitialValue, &StringTable, pScriptStore)) {
         const char *source = BSFixedString_QString(&pScriptStore->GetName());
         ErrorLogger &logger = rErrorHandler;
@@ -876,7 +876,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
       bvarValid = false;
     }
   }
-  arVar.isConst = false;
+  arVar.bIsConst = false;
   if (bvarValid) {
     if (ucFileMajorVersion >= 3 && (ucFileMajorVersion != 3 || ucFileMinorVersion >= 3)) {
       unsigned char isConst = 0;
@@ -886,7 +886,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
                       "Error reading variable const flag from store.", source, ::BSScript::ErrorLogger::ERR_FATAL);
         bvarValid = false;
       }
-      arVar.isConst = isConst != 0;
+      arVar.bIsConst = isConst != 0;
     }
     if (bvarValid && abHasDocString && !BSScript_CompiledScriptLoader_ReadDocString(this, &arsDocString)) {
       const char *source = BSFixedString_QString(&pScriptStore->GetName());
@@ -938,7 +938,7 @@ public:
 
     const char* QString() const;
 
-    const char* data;
+    const char* pData;
 };
 
 
@@ -946,10 +946,10 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    T* operator->() const { return pObject; }
-    T& operator*() const { return *pObject; }
+    T* operator->() const { return pPtr; }
+    T& operator*() const { return *pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 // ICachedErrorMessage's constructor and destructor (0x14270a120, 0x14270a140).
@@ -999,8 +999,8 @@ namespace Internal
 class ReadableStringTable
 {
 public:
-    void* pStringTable;
-    void* pEntries;
+    void* spScrapPages;
+    void* spEntries;
     uint64_t uiCount;
 };
 
@@ -1075,11 +1075,11 @@ public:
     void Swap(Function& arOther);
 
     char pad00[0x10];
-    bool bIsNative;
+    bool bNative;
     char pad11[0x78 - 0x11];
-    uint32_t uiInstructionCount;
+    uint32_t LocalNamesA_iSize;
     char pad7c[0xa8 - 0x7c];
-    uint32_t uiLocalCount;
+    uint32_t FunctionCode_uiNumInstructions;
     char padac[0xe8 - 0xac];
 };
 }
@@ -1116,16 +1116,16 @@ bool CompiledScriptLoader::ReadFunctionData(const BSFixedString& asName, Unlinke
                                              ((ucLoadFlags & 1) && (ucLoadFlags & 2)) ? 1 : 0, pFileName, rErrorHandler);
     if (bResult)
     {
-        if (kfunction.bIsNative)
+        if (kfunction.bNative)
         {
-            if (kfunction.uiInstructionCount > 0)
+            if (kfunction.LocalNamesA_iSize > 0)
             {
                 // The file name is fetched before the message object (and its closure) is built.
                 const char* pErrorFileName = pScriptStore->GetRelPath().QString();
                 rErrorHandler.PostCachedError(BSScript_Internal_CachedErrorMessageImpl_lambda_2581fa4f_vftable, Internal::NameCapture(asName), pErrorFileName,
                                               ErrorLogger::kError);
             }
-            if (kfunction.uiLocalCount > 0)
+            if (kfunction.FunctionCode_uiNumInstructions > 0)
             {
                 const char* pErrorFileName = pScriptStore->GetRelPath().QString();
                 rErrorHandler.PostCachedError(BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_vftable, Internal::NameCapture(asName), pErrorFileName,
@@ -1662,7 +1662,7 @@ public:
 
     ScrapHeap* pScrapHeap;
     void* pBuffer;
-    uint32_t uiBufferSize;
+    uint32_t uiAllocSize;
 };
 
 extern "C" void BSTArrayBase_dtor(BSTArrayBase* apBase);  // BSTArrayBase::~BSTArrayBase
@@ -1720,7 +1720,7 @@ class BSFixedString
 public:
     BSFixedString(const BSFixedString& a_rhs);
 
-    const char* data;
+    const char* pData;
 };
 
 struct NamedEntry
@@ -1752,7 +1752,7 @@ class BSFixedString
 public:
     BSFixedString(const BSFixedString& a_rhs);
 
-    const char* data;
+    const char* pData;
 };
 
 struct NamedEntry
@@ -1784,7 +1784,7 @@ class BSFixedString
 public:
     BSFixedString(const BSFixedString& a_rhs);
 
-    const char* data;
+    const char* pData;
 };
 
 struct NamedEntry
@@ -1819,31 +1819,31 @@ public:
 namespace BSScript { namespace UnlinkedTypes {
 struct ObjVariable
 {
-    BSFixedString kName;
-    uint32_t uiType;
-    bool bFlag;
+    BSFixedString sType;
+    uint32_t uiUserFlags;
+    bool bIsConst;
 };
 }}
 
 
-struct ObjVariableEntry
+struct BSTScatterTableEntry
 {
-    ObjVariableEntry(ObjVariableEntry* apNext, const BSFixedString& aKey, const BSScript::UnlinkedTypes::ObjVariable& aValue)
-        : kKey(aKey), kValue(aValue), pNext(apNext) {}
+    BSTScatterTableEntry(BSTScatterTableEntry* apNext, const BSFixedString& aKey, const BSScript::UnlinkedTypes::ObjVariable& aValue)
+        : Key(aKey), Value(aValue), pNext(apNext) {}
 
-    BSFixedString kKey;
-    BSScript::UnlinkedTypes::ObjVariable kValue;
-    ObjVariableEntry* pNext;
+    BSFixedString Key;
+    BSScript::UnlinkedTypes::ObjVariable Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct ObjVariableTableKernel
 {
-    static void BSTScatterTableKernel_ConstructEntry_ObjVariable(ObjVariableEntry* apEntry, ObjVariableEntry* apNext, const BSFixedString& aKey, const BSScript::UnlinkedTypes::ObjVariable& aValue);
+    static void BSTScatterTableKernel_ConstructEntry_ObjVariable(BSTScatterTableEntry* apEntry, BSTScatterTableEntry* apNext, const BSFixedString& aKey, const BSScript::UnlinkedTypes::ObjVariable& aValue);
 };
 
-void ObjVariableTableKernel::BSTScatterTableKernel_ConstructEntry_ObjVariable(ObjVariableEntry* apEntry, ObjVariableEntry* apNext, const BSFixedString& aKey, const BSScript::UnlinkedTypes::ObjVariable& aValue)
+void ObjVariableTableKernel::BSTScatterTableKernel_ConstructEntry_ObjVariable(BSTScatterTableEntry* apEntry, BSTScatterTableEntry* apNext, const BSFixedString& aKey, const BSScript::UnlinkedTypes::ObjVariable& aValue)
 {
-    new (apEntry) ObjVariableEntry(apNext, aKey, aValue);
+    new (apEntry) BSTScatterTableEntry(apNext, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_ObjVariable
 
@@ -1863,9 +1863,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -1889,14 +1889,14 @@ class Owner;
 
 struct OwnerLink
 {
-    Owner* owner;
+    Owner* asName;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    OwnerLink* link;
-    BSFixedString text;
+    OwnerLink* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -1907,14 +1907,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        Owner* owner = value->link->owner;
+        Owner* owner = value->Functor->asName;
         FormatTextBuffer(buffer, sizeof(buffer), "Native function \"%s\" cannot have code", BSFixedString_QString(owner));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_GetErrorMsg
 
@@ -1934,9 +1934,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -1960,14 +1960,14 @@ class Owner;
 
 struct OwnerLink
 {
-    Owner* owner;
+    Owner* sfuncName;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    OwnerLink* link;
-    BSFixedString text;
+    OwnerLink* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -1978,14 +1978,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        Owner* owner = value->link->owner;
+        Owner* owner = value->Functor->sfuncName;
         FormatTextBuffer(buffer, sizeof(buffer), "Duplicate static function \"%s\"", BSFixedString_QString(owner));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_495adafd_GetErrorMsg
 
@@ -2005,9 +2005,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -2031,14 +2031,14 @@ class Owner;
 
 struct OwnerLink
 {
-    Owner* owner;
+    Owner* asObjectName;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    OwnerLink* link;
-    BSFixedString text;
+    OwnerLink* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -2049,14 +2049,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_7ebb8ff6_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        Owner* owner = value->link->owner;
+        Owner* owner = value->Functor->asObjectName;
         FormatTextBuffer(buffer, sizeof(buffer), "Unable to find object \"%s\"", BSFixedString_QString(owner));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7ebb8ff6_GetErrorMsg
 
@@ -2075,15 +2075,15 @@ public:
 	BSFixedString* BSFixedString_ctor_3(BSFixedString* a_other);
 	BSFixedString* BSFixedString_operator_assign_2(BSFixedString* a_other);
 
-	const char* m_data;
+	const char* pData;
 };
 
 // A record of three strings, then 4-byte values and two pointers.
 struct PropertyGroupInfo
 {
-	BSFixedString m_name00;   // 00
-	BSFixedString m_name08;   // 08
-	BSFixedString m_name10;   // 10
+	BSFixedString sObjName;   // 00
+	BSFixedString sGroupName;   // 08
+	BSFixedString sDocString;   // 10
 	uint32_t      uiUserFlags;  // 18
 	uint32_t      unk1C;      // 1C
 	void*         PropertyNamesA_pScrapHeap;    // 20
@@ -2100,21 +2100,21 @@ void PropertyGroupInfo::BSScript_UnlinkedTypes_PropertyGroupInfo_Swap(PropertyGr
 {
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&arOther->m_name00);
-		arOther->m_name00.BSFixedString_operator_assign_2(&m_name00);
-		m_name00.BSFixedString_operator_assign_2(&temp);
+		temp.BSFixedString_ctor_3(&arOther->sObjName);
+		arOther->sObjName.BSFixedString_operator_assign_2(&sObjName);
+		sObjName.BSFixedString_operator_assign_2(&temp);
 	}
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&arOther->m_name08);
-		arOther->m_name08.BSFixedString_operator_assign_2(&m_name08);
-		m_name08.BSFixedString_operator_assign_2(&temp);
+		temp.BSFixedString_ctor_3(&arOther->sGroupName);
+		arOther->sGroupName.BSFixedString_operator_assign_2(&sGroupName);
+		sGroupName.BSFixedString_operator_assign_2(&temp);
 	}
 	{
 		BSFixedString temp;
-		temp.BSFixedString_ctor_3(&arOther->m_name10);
-		arOther->m_name10.BSFixedString_operator_assign_2(&m_name10);
-		m_name10.BSFixedString_operator_assign_2(&temp);
+		temp.BSFixedString_ctor_3(&arOther->sDocString);
+		arOther->sDocString.BSFixedString_operator_assign_2(&sDocString);
+		sDocString.BSFixedString_operator_assign_2(&temp);
 	}
 	std::swap(arOther->uiUserFlags, uiUserFlags);
 	std::swap(arOther->PropertyNamesA_iSize, PropertyNamesA_iSize);

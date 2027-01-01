@@ -43,7 +43,7 @@ namespace ns_getVtablehkaSkeletonMapper {
 class hkFinishLoadedObjectFlag
 {
 public:
-    int m_flag;
+    int m_finishing;
 };
 
 struct hkaSkeletonMapper

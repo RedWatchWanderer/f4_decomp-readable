@@ -27,20 +27,20 @@ struct RangeStream {
     void CombatBehaviorStack_CheckBuffer(uint32_t newSize);
     RangeStreamRef AppendEntry();
 
-    char* data;
-    uint32_t capacity;
-    uint32_t size;
+    char* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
 };
 
 // src: reasoned name (appends a 16-byte range entry to the stream and returns a reference to it)
 RangeStreamRef RangeStream::AppendEntry()
 {
-    uint32_t newSize = size + sizeof(RangeStreamEntry);
+    uint32_t newSize = uiSize + sizeof(RangeStreamEntry);
     CombatBehaviorStack_CheckBuffer(newSize);
     RangeStreamRef ref;
     ref.stream = this;
-    ref.offset = size;
-    size = newSize;
-    new (data + ref.offset) RangeStreamEntry;
+    ref.offset = uiSize;
+    uiSize = newSize;
+    new (pBuffer + ref.offset) RangeStreamEntry;
     return ref;
 }

@@ -42,13 +42,13 @@ struct Object4
 struct Object5
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int m_uiFilterInfo; // +0x10
 };
 
 struct Object6
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_userData; // +0x18
 };
 
 Object4* hkRefCountedProperties_accessProperty(void*, int, void*, void*);
@@ -77,11 +77,11 @@ void hknpBSShapeCodec_decode(const hknpBSShapeCodec* apArg1, unsigned short aSha
         {
             return;
         }
-        apDecodedDataOut->m_collisionFilterInfo = rmaterial->m10;
+        apDecodedDataOut->m_collisionFilterInfo = rmaterial->m_uiFilterInfo;
         return;
     }
     if (apShape != 0)
     {
-        apDecodedDataOut->m_userData = apShape->m18;
+        apDecodedDataOut->m_userData = apShape->m_userData;
     }
 }

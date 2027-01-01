@@ -217,7 +217,7 @@ class hkbNode;
 class hkbModifier {
 public:
   char m_pad[0x43];
-  unsigned char m_nodeType;
+  unsigned char m_type;
 };
 struct hkbModifierInfo {
   hkbModifier *m_modifier;
@@ -322,7 +322,7 @@ void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetup, h
       for (int i = 0; i < numModifiers; i++) {
         hkbModifier *modifier = modifiers[i];
         infos[i].m_modifier = modifier;
-        infos[i].m_modifierType = modifier->m_nodeType;
+        infos[i].m_modifierType = modifier->m_type;
       }
     }
     TIMER_INTERN("lt")
@@ -349,7 +349,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* stack, int bytes);
 
 struct hkLifoAllocator {
     uint64_t unk00[2];
-    int32_t m_maxAllocSize;
+    int32_t m_slabSize;
     uint32_t pad14;
     uint8_t* m_cur;
     uint8_t* m_end;
@@ -366,7 +366,7 @@ Elem* hkAllocateStack_hkbModifier(int n) {
     int bytes = ((n * (int)sizeof(Elem)) + 0x7f) & ~0x7f;
     uint8_t* cur = r->m_stack.m_cur;
     uint8_t* next = cur + bytes;
-    if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
+    if (bytes <= r->m_stack.m_slabSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
         return (Elem*)cur;
     }
@@ -511,14 +511,14 @@ template<class T> inline void ConstructWithCopy(T* destination, int count, const
 }
 struct Allocator;
 extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct Array {
- Element* data; int count; int capacity;
+struct hkArrayBase_hkbGenerateNodesJob_ptr {
+ Element* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_hkbGenerateNodesJob_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkbGenerateNodesJob_pushBack(Allocator& alloc, const Element& t) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(data+count,1,t);
- ++count;
+void hkArrayBase_hkbGenerateNodesJob_ptr::hkArrayBase_hkbGenerateNodesJob_pushBack(Allocator& alloc, const Element& t) {
+ if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(m_data+m_size,1,t);
+ ++m_size;
 }
 }   // namespace ns_hkArrayBase_hkbGenerateNodesJob_pushBack
 

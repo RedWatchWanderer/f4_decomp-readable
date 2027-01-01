@@ -8,10 +8,10 @@
 // @f4 0x1423b96b0  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_fl_media {
 struct Value;
-struct LocalVM;
+struct Scaleform_GFx_AS3_VM;
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Value* val, CheckResult* cr, double& out);
 extern CheckResult* Scaleform_GFx_AS3_Value_Convert2Int32(const Value* val, CheckResult* cr, int32_t& out);
-extern void Scaleform_GFx_AS3_Impl_CoerceInternal(LocalVM* vm, const void* ti, Value* dst, const Value* src);
+extern void Scaleform_GFx_AS3_Impl_CoerceInternal(Scaleform_GFx_AS3_VM* vm, const void* ti, Value* dst, const Value* src);
 extern uint8_t Scaleform_GFx_AS3_fl_media_SoundTransformTI[];
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* val);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* val);
@@ -31,14 +31,14 @@ struct VU {
 };
 
 struct Value {
-    uint32_t flags;
+    uint32_t Flags;
     uint32_t unk04;
-    void* bonus;
+    void* Bonus;
     VU value;
-    __forceinline Value() : flags(0), bonus(0) {}
-    __forceinline bool IsWeakRef() const { return (flags & 0x200u) == 0x200u; }
+    __forceinline Value() : Flags(0), Bonus(0) {}
+    __forceinline bool IsWeakRef() const { return (Flags & 0x200u) == 0x200u; }
     __forceinline ~Value() {
-        if ((int)(flags & 0x1Fu) > 9) {
+        if ((int)(Flags & 0x1Fu) > 9) {
             if (IsWeakRef()) {
                 Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
             } else {
@@ -48,9 +48,9 @@ struct Value {
     }
 };
 
-struct LocalVM {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xA8];
-    bool handleException;
+    bool HandleException;
 };
 
 struct BaseA { uint64_t a; };
@@ -61,14 +61,14 @@ typedef void (Sound::*MethodPtr)(Value&, double, int32_t, void*);
 extern MethodPtr Scaleform_GFx_AS3_ThunkFunc3_Method_fl_media;
 
 struct UnboxBase {
-    LocalVM* vm;
+    Scaleform_GFx_AS3_VM* vm;
     Value* result;
-    __forceinline UnboxBase(LocalVM& v, Value& res) : vm(&v), result(&res) {}
+    __forceinline UnboxBase(Scaleform_GFx_AS3_VM& v, Value& res) : vm(&v), result(&res) {}
 };
 struct UnboxArgV1 : UnboxBase {
     double a1;
 
-    __forceinline UnboxArgV1(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1)
+    __forceinline UnboxArgV1(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1)
         : UnboxBase(v, res), a1(d1) {
         if (argc > 0) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Number(&argv[0], &cr, a1);
@@ -78,9 +78,9 @@ struct UnboxArgV1 : UnboxBase {
 struct UnboxArgV2 : UnboxArgV1 {
     int32_t a2;
 
-    __forceinline UnboxArgV2(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, int32_t d2)
+    __forceinline UnboxArgV2(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1, int32_t d2)
         : UnboxArgV1(v, res, argc, argv, d1), a2(d2) {
-        if (!v.handleException && argc > 1) {
+        if (!v.HandleException && argc > 1) {
             CheckResult cr; Scaleform_GFx_AS3_Value_Convert2Int32(&argv[1], &cr, a2);
         }
     }
@@ -88,9 +88,9 @@ struct UnboxArgV2 : UnboxArgV1 {
 struct UnboxArgV3 : UnboxArgV2 {
     void* a3;
 
-    __forceinline UnboxArgV3(LocalVM& v, Value& res, uint32_t argc, const Value* argv, double d1, int32_t d2, void* d3)
+    __forceinline UnboxArgV3(Scaleform_GFx_AS3_VM& v, Value& res, uint32_t argc, const Value* argv, double d1, int32_t d2, void* d3)
         : UnboxArgV2(v, res, argc, argv, d1, d2), a3(d3) {
-        if (!v.handleException && argc > 2) {
+        if (!v.HandleException && argc > 2) {
             Value tmp;
             Scaleform_GFx_AS3_Impl_CoerceInternal(&v, Scaleform_GFx_AS3_fl_media_SoundTransformTI, &tmp, &argv[2]);
             a3 = tmp.value.vptr.p1;
@@ -100,14 +100,14 @@ struct UnboxArgV3 : UnboxArgV2 {
 
 
 struct ThunkInfo {
-    static void Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
+    static void Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv);
 };
 
 // src: PC_PDB_2019 0x1423b96b0
-void ThunkInfo::Func(const ThunkInfo& ti, LocalVM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
+void ThunkInfo::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value& _this, Value& result, uint32_t argc, const Value* argv) {
     Sound* obj = (Sound*)_this.value.vptr.p1;
     UnboxArgV3 args(vm, result, argc, argv, 0.0, 0, 0);
-    if (!vm.handleException) {
+    if (!vm.HandleException) {
         (obj->*Scaleform_GFx_AS3_ThunkFunc3_Method_fl_media)(*args.result, args.a1, args.a2, args.a3);
     }
 }
@@ -124,20 +124,20 @@ extern char Scaleform_GFx_AS3_fl_media_SoundTransformTI;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel)(int64_t key, void* argument, void* value);
 extern int Scaleform_GFx_AS3_ThunkFunc1_Method_SoundChannel_at_8;
 
-struct Variant;
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Variant* variant);
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Variant* variant);
+struct Scaleform_GFx_AS3_Value;
+void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* variant);
+void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* variant);
 
 // Tagged value with a type code in the low bits of its flags and a release call for heavy types.
-struct Variant {
-    uint32_t flags;
-    void* field_08;
+struct Scaleform_GFx_AS3_Value {
+    uint32_t Flags;
+    void* Bonus;
     void* value;
 
-    Variant() : flags(0), field_08(0) {}
-    ~Variant()
+    Scaleform_GFx_AS3_Value() : Flags(0), Bonus(0) {}
+    ~Scaleform_GFx_AS3_Value()
     {
-        uint32_t bits = flags;
+        uint32_t bits = Flags;
         int type = bits & 0x1f;
         if (type > 9) {
             bool external = ((bits >> 9) & 1) != 0;
@@ -150,7 +150,7 @@ struct Variant {
     }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Variant* result, void* argument);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Subject* subject, void* table, Scaleform_GFx_AS3_Value* result, void* argument);
 
 // Optionally fetches a tagged value for the subject, then forwards it through a global callback.
 void Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel(void* unused, Subject* vm, Value* obj, void* argument, uint32_t argc, void* argv)
@@ -158,7 +158,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_SoundChannel(void* unused, Subject* vm, V
     int64_t base = obj->base;
     void* value = 0;
     if (argc > 0) {
-        Variant result;
+        Scaleform_GFx_AS3_Value result;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_media_SoundTransformTI, &result, argv);
         value = result.value;
     }
@@ -184,7 +184,7 @@ public:
 // An ActionScript 3 value.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
-    Value() : flags(0), bonus(0) {}  // src: reasoned (undefined: kind 0)
+    Value() : Flags(0), Bonus(0) {}  // src: reasoned (undefined: kind 0)
 
     ~Value()
     {
@@ -193,8 +193,8 @@ public:
         }
     }
 
-    bool IsRefCounted() const { return static_cast<KindType>(flags & kKindMask) > kThunkClosure; }
-    bool IsWeakRef() const { return (flags & kWeakRef) != 0; }
+    bool IsRefCounted() const { return static_cast<KindType>(Flags & kKindMask) > kThunkClosure; }
+    bool IsWeakRef() const { return (Flags & kWeakRef) != 0; }
 
     void Release()
     {
@@ -226,18 +226,18 @@ public:
         } VS;
     };
 
-    uint32_t flags;  // src: reasoned (the value is at +0x10)
-    void* bonus;
+    uint32_t Flags;  // src: reasoned (the value is at +0x10)
+    void* Bonus;
     VU value;
 };
 
 // The ActionScript 3 virtual machine.  src: RTTI
 class VM {
 public:
-    bool IsException() const { return exceptionPending; }
+    bool IsException() const { return HandleException; }
 
     uint8_t pad000[0xA8];
-    bool exceptionPending;  // src: reasoned (tested before the call)
+    bool HandleException;  // src: reasoned (tested before the call)
 };
 
 // The type of an ActionScript 3 class.  src: modding community (Buffout 4 PDB)
@@ -389,13 +389,13 @@ struct MessageOutput
 struct ScriptMachine
 {
     uint8_t unknown00[0x20];
-    MessageOutput* output;
+    MessageOutput* UI;
 };
 
 struct ScriptType
 {
     uint8_t unknown00[0x80];
-    ScriptMachine* machine;
+    ScriptMachine* pVM;
 };
 
 // A counted pointer to a script object; empty here.
@@ -412,12 +412,12 @@ struct ScriptObject
     ObjectPointer Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All();
 
     uint8_t unknown00[0x28];
-    ScriptType* type;
+    ScriptType* pTraits;
 };
 
 ObjectPointer ScriptObject::Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_AS3_Obj_Media_All()
 {
     ObjectPointer result;
-    type->machine->output->Output(2, "The method Sound::id3Get() is not implemented\n");
+    pTraits->pVM->UI->Output(2, "The method Sound::id3Get() is not implemented\n");
     return result;
 }

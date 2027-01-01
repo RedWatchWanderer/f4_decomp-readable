@@ -7,8 +7,8 @@
 // src: checked FO4 array-release reference. Derived/base identity follows target RTTI vtables; member layouts and packed reference ownership reconstructed from target.
 struct Allocator{virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void bufAlloc();virtual void bufFree(void*,unsigned);};extern Allocator hkContainerHeapAllocator_s_alloc;
 struct Ref{virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteThis();union Count{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;}count;void RemoveReference(){if(count.words.size){long before,after;do{before=count.bits;Count next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};
-struct RefPtr{Ref* value;void Reset(){if(value)value->RemoveReference();value=0;}~RefPtr(){Reset();}};
+struct RefPtr{Ref* m_pntr;void Reset(){if(m_pntr)m_pntr->RemoveReference();m_pntr=0;}~RefPtr(){Reset();}};
 template<class T>struct Array{T* data;int count;unsigned capacity;void Clear(Allocator& allocator){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)allocator.bufFree(data,(cap&0x3fffffffu)*sizeof(T));data=0;capacity=0x80000000u;}~Array(){Clear(hkContainerHeapAllocator_s_alloc);}};
 struct Entry{void* first;void* second;};struct Member{void* value;void hkStringPtr_dtor();~Member(){hkStringPtr_dtor();}};
-struct hkSkinnedRefMeshShape:hkBaseObject{unsigned short memorySizeAndFlags,referenceCount;unsigned fieldc;RefPtr shape;Array<unsigned short> indices;Array<Entry> sections;Member member;virtual ~hkSkinnedRefMeshShape();};
-hkSkinnedRefMeshShape::~hkSkinnedRefMeshShape(){shape.Reset();indices.Clear(hkContainerHeapAllocator_s_alloc);}
+struct hkSkinnedRefMeshShape:hkBaseObject{unsigned short memorySizeAndFlags,referenceCount;unsigned fieldc;RefPtr m_skinnedMeshShape;Array<unsigned short> m_bones;Array<Entry> m_localFromRootTransforms;Member m_name;virtual ~hkSkinnedRefMeshShape();};
+hkSkinnedRefMeshShape::~hkSkinnedRefMeshShape(){m_skinnedMeshShape.Reset();m_bones.Clear(hkContainerHeapAllocator_s_alloc);}

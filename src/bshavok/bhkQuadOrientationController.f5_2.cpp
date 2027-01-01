@@ -247,8 +247,8 @@ namespace
 	public:
 		hknpBSQuadOrientationCollector(bhkWorld& arWorld, float afSize);
 
-		bhkWorld* pWorld;
-		float fSize;
+		bhkWorld* rWorld;
+		float MoveMassLimit;
 	};
 }
 

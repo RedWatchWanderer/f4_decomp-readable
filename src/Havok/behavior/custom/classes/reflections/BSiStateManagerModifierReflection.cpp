@@ -83,21 +83,21 @@ namespace ns_getVtableBSIStateManagerModifier {
 struct StateManagerModifier {
     void* field00;
     void* field08;
-    void* field10;
-    void* field18;
+    void* m_variableBindingSet;
+    void* m_cachedBindables_m_data;
     void* field20;
     void* field28;
-    void* field30;
-    void* field38;
+    void* m_userData;
+    void* m_name;
     void* field40;
-    void* field48;
+    void* m_nodeInfo;
     void* field50;
     void* field58;
-    void* field60;
+    void* m_stateData_m_data;
     void* field68;
     void* field70;
     void* field78;
-    void* field80;
+    void* m_myStateListener_m_pStateManager;
     void* field88;
 };
 

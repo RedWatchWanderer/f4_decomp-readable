@@ -266,18 +266,18 @@ extern "C" const float AITimer_fTimer;
 class AITimeStamp
 {
 public:
-    float GetAge() const { return AITimer_fTimer - fTime; }
-    float fTime;
+    float GetAge() const { return AITimer_fTimer - fTimeStamp; }
+    float fTimeStamp;
 };
 
 class DetectionState
 {
 public:
     char pad00[0x44];
-    AITimeStamp kLastSeen;   // +0x44
+    AITimeStamp fLastDetectedTimeStamp;   // +0x44
     char pad48[0x4];
-    short sLevelA;           // +0x4c
-    short sLevelB;           // +0x4e
+    short DetectionLevel_sVisualLevel;           // +0x4c
+    short DetectionLevel_sSoundLevel;           // +0x4e
 };
 
 class ActorKnowledge
@@ -338,8 +338,8 @@ BSContainer::ForEachResult GuardUtils::FindActorToWarn::operator()(unsigned int,
             && (!pSuspiciousOf || CheckSuspicions(pActor))) {
             DetectionState* pstate = arspKnowledge->RequestDetectionState((DETECTION_PRIORITY)3);
             if (pstate) {
-                short sLevel = pstate->sLevelA > pstate->sLevelB ? pstate->sLevelA : pstate->sLevelB;
-                if (sLevel > 0 || !(AITimeStamp(pstate->kLastSeen).GetAge() >= fWarningTimer_uValue_str)) {
+                short sLevel = pstate->DetectionLevel_sVisualLevel > pstate->DetectionLevel_sSoundLevel ? pstate->DetectionLevel_sVisualLevel : pstate->DetectionLevel_sSoundLevel;
+                if (sLevel > 0 || !(AITimeStamp(pstate->fLastDetectedTimeStamp).GetAge() >= fWarningTimer_uValue_str)) {
                     float fDistance2;
                     bool bInLocation = false;
                     if (pWarnAttackLocation) {

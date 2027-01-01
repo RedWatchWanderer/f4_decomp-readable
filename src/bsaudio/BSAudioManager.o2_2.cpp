@@ -12,11 +12,11 @@
 // @f4 0x141ad2190  bsaudio/BSAudioManager.cpp:1318
 struct AudioThread {
     uint8_t unk00[0x40];
-    uint32_t threadID;
+    uint32_t m_ThreadID;
     uint8_t unk44[0xc];
-    HANDLE semaphore;
+    HANDLE SuspendSema;
     uint8_t unk58[9];
-    bool signal;
+    bool bSuspended;
 };
 void BSThread_Initialize(AudioThread* thread, uint32_t stackSize, const char* name);
 void BSThread_SetThreadProcessor(AudioThread* thread, uint32_t affinity);
@@ -27,26 +27,26 @@ struct AudioSystem {
     void BSAudioManager_StartAudioThread();
 
     uint8_t unk00[0x19c];
-    uint32_t threadID;
-    AudioThread* thread;
-    uint32_t unk1a8;
-    uint32_t affinity;
+    uint32_t uiAudioThreadID;
+    AudioThread* pUpdateThread;
+    uint32_t uiAudioThreadSleepTime;
+    uint32_t uiAudioHWThread;
 };
 
 // Starts the audio update thread on first use and signals it.
 void AudioSystem::BSAudioManager_StartAudioThread() {
-    if (!thread) {
+    if (!pUpdateThread) {
         return;
     }
-    if (thread->threadID == 0) {
-        BSThread_Initialize(thread, 0x8000, "LibAudioUpdate");
-        threadID = thread->threadID;
-        BSThread_SetThreadProcessor(thread, affinity);
-        BSThread_SetName(thread, "LibAudioUpdate");
-        BSThread_SetThreadPriority(thread, 2);
+    if (pUpdateThread->m_ThreadID == 0) {
+        BSThread_Initialize(pUpdateThread, 0x8000, "LibAudioUpdate");
+        uiAudioThreadID = pUpdateThread->m_ThreadID;
+        BSThread_SetThreadProcessor(pUpdateThread, uiAudioHWThread);
+        BSThread_SetName(pUpdateThread, "LibAudioUpdate");
+        BSThread_SetThreadPriority(pUpdateThread, 2);
     }
-    if (thread->signal) {
-        ReleaseSemaphore(thread->semaphore, 1, 0);
+    if (pUpdateThread->bSuspended) {
+        ReleaseSemaphore(pUpdateThread->SuspendSema, 1, 0);
     }
 }
 
@@ -267,12 +267,12 @@ public:
     {
         Node* pNext;
         Node* pPrev;
-        T Item;
+        T Data;
     };
 
     __declspec(noalias) bool AddFront(const T& arItem);
 
-    bool IsEmpty() const { return !pSentinel || pSentinel->pNext == pSentinel; }
+    bool IsEmpty() const { return !pList || pList->pNext == pList; }
 
     void RemoveNode(Node* apNode)
     {
@@ -283,7 +283,7 @@ public:
         GetMemoryManager().Deallocate(apNode, false);
     }
 
-    Node* pSentinel;
+    Node* pList;
 };
 
 class BSAudioDataSrcBase
@@ -300,10 +300,10 @@ template <class T>
 class BSTSmartPointer
 {
 public:
-    T* operator->() const { return pObject; }
-    operator T*() const { return pObject; }
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
 
-    T* pObject;
+    T* pPtr;
 };
 
 namespace BSResource
@@ -350,8 +350,8 @@ public:
     NiPoint3 vBeamEnd;
     NiPoint3 BackupPosition;
     BSResource::ID File;
-    BSSoundMessage* pQueuedMessagesHead;
-    BSSoundMessage* pQueuedMessagesTail;
+    BSSoundMessage* QueuedMessages_pHead;
+    BSSoundMessage* QueuedMessages_pTail;
     BSTSmartPointer<BSAudioDataSrcBase> spSource;
     const BSISoundCategory* pCategory;
     const BSISoundOutputModel* pOutputModel;
@@ -464,10 +464,10 @@ void BSAudioManager::AddToCache(BSGameSound* apToCache)
                 uiCurrentCacheSize += pCopy->GetCachedSize();
                 while (uiCurrentCacheSize > uiAudioCacheSize && !CachedSoundList.IsEmpty())
                 {
-                    BSTList<BSGameSound*, BSTListHeapAllocator>::Node* pNode = CachedSoundList.pSentinel->pPrev;
-                    if (pCopy == pNode->Item)
+                    BSTList<BSGameSound*, BSTListHeapAllocator>::Node* pNode = CachedSoundList.pList->pPrev;
+                    if (pCopy == pNode->Data)
                         break;
-                    BSGameSound* poldCachedSound = pNode->Item;
+                    BSGameSound* poldCachedSound = pNode->Data;
                     pNode->pPrev->pNext = pNode->pNext;
                     pNode->pNext->pPrev = pNode->pPrev;
                     pNode->pPrev = 0;

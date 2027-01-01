@@ -375,7 +375,7 @@ namespace Scaleform
             void* pStrongLib;
             Lock ResourceLock;
             ResourceHash Resources;
-            Ptr<ResourceBinding> pBinding;
+            Ptr<ResourceBinding> pImageHeap;
         };
 
         // src: PC_PDB_2019 0x1421277b0
@@ -453,7 +453,7 @@ namespace ResourceWeakLib {
 
 struct ResourceNode {
     enum NodeType { kResource, kResolver };
-    NodeType type;
+    NodeType Type;
     union {
         ResourceSlot* resolver;
         Resource* resource;
@@ -472,7 +472,7 @@ unsigned __int64 Scaleform::GFx::ResourceWeakLib::ResourceNode::HashOp::operator
     const Scaleform::GFx::ResourceWeakLib::ResourceNode& node) const
 {
     Scaleform::GFx::ResourceKey key =
-        (node.type == Scaleform::GFx::ResourceWeakLib::ResourceNode::kResource)
+        (node.Type == Scaleform::GFx::ResourceWeakLib::ResourceNode::kResource)
             ? node.resource->GetKey()
             : node.resolver->GetKey();
     return Scaleform::GFx::ResourceKey::HashOp()(key);

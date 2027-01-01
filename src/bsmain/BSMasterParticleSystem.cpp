@@ -41,7 +41,7 @@ struct BSMasterParticleSystem
 struct Arg1
 {
 	char pad00[0x17a];
-	unsigned short u17a;
+	unsigned short usMaxEmitterObj;
 };
 
 void NiNode_CopyMembers();
@@ -50,7 +50,7 @@ void BSMasterParticleSystem::CopyMembers(Arg1* apDest)
 {
 	NiNode_CopyMembers();
 	unsigned short u17a2 = usMaxEmitterObj;
-	apDest->u17a = (unsigned short)u17a2;
+	apDest->usMaxEmitterObj = (unsigned short)u17a2;
 }
 }   // namespace ns_BSMasterParticleSystem_CopyMembers
 
@@ -65,13 +65,13 @@ public:
     virtual void Slot4();
     virtual uint64_t Slot5(void*, int);
 
-    uint64_t f08;           // +0x08
+    uint64_t m_uiAbsoluteCurrentPos;           // +0x08
 };
 
 // Second param: node pointer at +0x398.
 struct P2_118 {
     char pad1[0x398];       // Q4 debt (0x00-0x397)
-    Node118* f398;          // +0x398
+    Node118* m_pkIstr;          // +0x398
 };
 
 extern void NiNode_LoadBinary(void*, void*);
@@ -81,7 +81,7 @@ extern void NiStream_ReadMultipleLinkIDs(void*);
 class Cls141cf9dc0 {
 public:
     char pad1[0x17A];       // Q4 debt (0x00-0x179)
-    char f17a;              // +0x17a (address only)
+    uint16_t usMaxEmitterObj;              // +0x17a (address only)
 
     void BSMasterParticleSystem_LoadBinary(P2_118* p2);
 };
@@ -89,9 +89,9 @@ public:
 void Cls141cf9dc0::BSMasterParticleSystem_LoadBinary(P2_118* kStream)
 {
     NiNode_LoadBinary(this, kStream);
-    Node118* n = kStream->f398;
-    uint64_t v = n->Slot5(&f17a, 2);
-    n->f08 += v;
+    Node118* n = kStream->m_pkIstr;
+    uint64_t v = n->Slot5(&usMaxEmitterObj, 2);
+    n->m_uiAbsoluteCurrentPos += v;
     NiStream_ReadMultipleLinkIDs(kStream);
 }
 
@@ -123,7 +123,7 @@ class BSMasterParticleSystem : public NiNode
 public:
     void BSMasterParticleSystem_LinkObject(NiStream& stream);
 
-    PtrArray_141cf9e20 particleSystems;     // 0x158
+    PtrArray_141cf9e20 ChildParticles_pBuffer;     // 0x158
 };
 
 void BSMasterParticleSystem::BSMasterParticleSystem_LinkObject(NiStream& kStream)
@@ -132,9 +132,9 @@ void BSMasterParticleSystem::BSMasterParticleSystem_LinkObject(NiStream& kStream
     uint32_t count = NiStream_GetNumberOfLinkIDs(&kStream);
     if (count)
     {
-        BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize(&particleSystems, count);
+        BSTArray_NiParticles_BSTArrayHeapAllocator_SetSize(&ChildParticles_pBuffer, count);
         for (uint32_t i = 0; i < count; ++i)
-            particleSystems.data[i] = NiStream_GetObjectFromLinkID(&kStream);
+            ChildParticles_pBuffer.data[i] = NiStream_GetObjectFromLinkID(&kStream);
     }
 }
 }   // namespace ns_BSMasterParticleSystem_LinkObject
@@ -190,9 +190,9 @@ public:
     void* lEmitterObjList_pBuffer;
     void* unk148;
     void* unk150;
-    NiParticleSystem** systems;  // 158 (array storage)
+    NiParticleSystem** ChildParticles_pBuffer;  // 158 (array storage)
     void* unk160;
-    uint32_t systemCount;        // 168
+    uint32_t ChildParticles_iSize;        // 168
 };
 
 bool NiNode_RegisterStreamables(BSMasterParticleSystem* system, NiStream& stream);  // NiNode::RegisterStreamables
@@ -204,9 +204,9 @@ bool RegisterStreamables(BSMasterParticleSystem* master, NiStream& kStream)
     if (!NiNode_RegisterStreamables(master, kStream)) {
         return false;
     }
-    for (uint32_t i = 0; i < master->systemCount; ++i) {
-        if (master->systems[i]) {
-            master->systems[i]->RegisterStreamables(kStream);
+    for (uint32_t i = 0; i < master->ChildParticles_iSize; ++i) {
+        if (master->ChildParticles_pBuffer[i]) {
+            master->ChildParticles_pBuffer[i]->RegisterStreamables(kStream);
         }
     }
     return true;
@@ -215,7 +215,7 @@ bool RegisterStreamables(BSMasterParticleSystem* master, NiStream& kStream)
 
 // @f4 0x141cf9f20  bsmain/BSMasterParticleSystem.cpp:507
 namespace ns_BSMasterParticleSystem_SaveBinary {
-struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual size_t Write(const void*,unsigned);size_t written;};struct NiStream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void RegisterFixedString();virtual void RegisterSaveObject();virtual void ChangeObject();virtual void GetLinkIDFromObject();virtual void SaveLinkID(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* field310;void* field318;void* field320;void* field328;void* field330;void* field338;void* field340;void* field348;void* field350;void* field358;void* field360;void* field368;void* field370;void* field378;void* field380;void* field388;void* field390;void* field398;NiBinaryStream* writer;};struct BSMasterParticleSystem{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void** objects;void* field160;unsigned count,field16c;void* field170;unsigned short field178,value;void NiNode_SaveBinary(NiStream*);void BSMasterParticleSystem_SaveBinary(NiStream*);};void BSMasterParticleSystem::BSMasterParticleSystem_SaveBinary(NiStream* kStream){NiNode_SaveBinary(kStream);NiBinaryStream* writer=kStream->writer;writer->written+=writer->Write(&value,2);unsigned uichildCount=count;writer=kStream->writer;writer->written+=writer->Write(&uichildCount,4);for(unsigned i=0;i<uichildCount;++i)kStream->SaveLinkID(objects[i]);}
+struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual size_t Write(const void*,unsigned);size_t m_uiAbsoluteCurrentPos;};struct NiStream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void RegisterFixedString();virtual void RegisterSaveObject();virtual void ChangeObject();virtual void GetLinkIDFromObject();virtual void SaveLinkID(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* m_pkSearchPath;void* field318;void* m_kObjects_m_pBase;void* field328;void* field330;void* field338;void* m_kObjectSizes_m_pBase;void* field348;void* field350;void* field358;void* m_kTopObjects_m_pBase;void* field368;void* field370;void* field378;void* m_kFixedStrings_m_pBase;void* field388;void* field390;void* m_pkIstr;NiBinaryStream* m_pkOstr;};struct BSMasterParticleSystem{void* field0;void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;void* m_kChildren_m_pBase;void* field130;void* field138;void* lEmitterObjList_pBuffer;void* field148;void* field150;void** ChildParticles_pBuffer;void* field160;unsigned ChildParticles_iSize,field16c;void* field170;unsigned short usActiveEmitterObjCount,usMaxEmitterObj;void NiNode_SaveBinary(NiStream*);void BSMasterParticleSystem_SaveBinary(NiStream*);};void BSMasterParticleSystem::BSMasterParticleSystem_SaveBinary(NiStream* kStream){NiNode_SaveBinary(kStream);NiBinaryStream* writer=kStream->m_pkOstr;writer->m_uiAbsoluteCurrentPos+=writer->Write(&usMaxEmitterObj,2);unsigned uichildCount=ChildParticles_iSize;writer=kStream->m_pkOstr;writer->m_uiAbsoluteCurrentPos+=writer->Write(&uichildCount,4);for(unsigned i=0;i<uichildCount;++i)kStream->SaveLinkID(ChildParticles_pBuffer[i]);}
 }   // namespace ns_BSMasterParticleSystem_SaveBinary
 
 // @f4 0x141cf9fd0  bsmain/BSMasterParticleSystem.cpp:524
@@ -339,9 +339,9 @@ public:
     virtual void UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
 
     void* lEmitterObjListData;          // 0x140
-    uint32_t lEmitterObjListCap;        // 0x148
+    uint32_t lEmitterObjList_iAllocSize;        // 0x148
     uint32_t pad14c;
-    uint32_t lEmitterObjListSize;       // 0x150
+    uint32_t lEmitterObjList_iSize;       // 0x150
     char pad154[0x174 - 0x154];
     float fMasterPSysTime;              // 0x174
     unsigned short usActiveEmitterObjCount;     // 0x178
@@ -356,7 +356,7 @@ void BSMasterParticleSystem::UpdateRigidDownwardPass(NiUpdateData& UpdateData, u
 {
     StalePredicate predicate;
     BSTArray_ConditionalRemove_NiAVObject(&lEmitterObjListData, &predicate, true);
-    uint32_t count = lEmitterObjListSize;
+    uint32_t count = lEmitterObjList_iSize;
     usActiveEmitterObjCount = (uint16_t)count < usMaxEmitterObj ? (uint16_t)count : usMaxEmitterObj;
     if (usActiveEmitterObjCount != 0 || ChildHasActiveParticles()) {
         float fTime = UpdateData.fTime + fMasterPSysTime;
@@ -390,7 +390,7 @@ extern uint32_t BSTArrayBase_AddUninitialized(void* pArrayBase, void* pFunctor, 
 
 struct RefObj {
     uint64_t m_o0;
-    long m_o8;
+    long m_uiRefCount;
 };
 
 struct LocalBSTArray {
@@ -431,7 +431,7 @@ void BSMasterParticleSystem_AddEmitterObj(void* pThis, RefObj* pObj) {
         if (pSlot) {
             *pSlot = pObj;
             if (pObj) {
-                _InterlockedIncrement(&pObj->m_o8);
+                _InterlockedIncrement(&pObj->m_uiRefCount);
             }
         }
     }
@@ -543,28 +543,28 @@ void BSMasterParticleSystem::ClearAllParticles()
 
 // @f4 0x141cfa560  bsmain/BSMasterParticleSystem.cpp:137
 namespace ns_BSMasterParticleSystem_UpdateParticleSystemList {
-struct Slot
+struct BSTArray_NiParticles_ptr
 {
-    void* object;           // 0x00
+    void* pBuffer;           // 0x00
     char pad08[8];
-    uint32_t state;         // 0x10
+    uint32_t iSize;         // 0x10
 };
 
 struct BSMasterParticleSystem
 {
     char pad00[0x158];
-    Slot ChildParticles;    // 0x158
+    BSTArray_NiParticles_ptr ChildParticles;    // 0x158
     void UpdateParticleSystemList();
 };
 
-void BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(BSMasterParticleSystem* owner, Slot** slot);
+void BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(BSMasterParticleSystem* owner, BSTArray_NiParticles_ptr** slot);
 
 void BSMasterParticleSystem::UpdateParticleSystemList()
 {
-    Slot* p = &ChildParticles;
-    if (p->object)
-        p->state = 0;
-    Slot* functor = p;
+    BSTArray_NiParticles_ptr* p = &ChildParticles;
+    if (p->pBuffer)
+        p->iSize = 0;
+    BSTArray_NiParticles_ptr* functor = p;
     BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(this, &functor);
 }
 }   // namespace ns_BSMasterParticleSystem_UpdateParticleSystemList
@@ -642,19 +642,19 @@ struct ObjectArray {
 };
 struct BSMasterParticleSystem {
   char state[0x140];
-  ObjectArray objects;
+  ObjectArray lEmitterObjList;
   void BSMasterParticleSystem_EmitParticles(SceneObject *renderer, float time, unsigned mode,
                      void *context, unsigned maximum);
 };
 void BSMasterParticleSystem::BSMasterParticleSystem_EmitParticles(SceneObject *apEmitter, float afTime, unsigned auiNumParticlesPerEmitter,
                               void *apfAges, unsigned auiNumEmitters) {
-  if (auiNumEmitters < objects.size) {
+  if (auiNumEmitters < lEmitterObjList.size) {
     NiPoint3 sf = BSShaderManager_spMainCamera->position;
-    objects.sort(sf);
+    lEmitterObjList.sort(sf);
   } else
-    auiNumEmitters = objects.size;
+    auiNumEmitters = lEmitterObjList.size;
   for (unsigned ui = 0; ui < auiNumEmitters; ++ui) {
-    SceneObject *pemitterObj = objects.data[ui];
+    SceneObject *pemitterObj = lEmitterObjList.data[ui];
     if (!pemitterObj || (pemitterObj->flags & 1))
       continue;
     if (pemitterObj->isKindOf(&BSValueNode_ms_RTTI) && (pemitterObj->localFlags & 2))
@@ -712,10 +712,10 @@ struct Entry
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t handleSource;        // 10
-    Node* nodes;         // 18
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_kName;        // 10
+    Node* m_spControllers;         // 18
+    uint64_t pExtra;
+    uint64_t m_pkParent;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
@@ -742,19 +742,19 @@ struct Entry
     uint64_t unkE8;
     uint64_t unkF0;
     uint64_t unkF8;
-    uint64_t unk100;
-    uint64_t unk108;
-    uint64_t unk110;
+    uint64_t m_spCollisionObject;
+    uint64_t m_uFlags;
+    uint64_t uiUserData;
     uint64_t unk118;
     uint64_t unk120;
     uint64_t unk128;
     uint64_t unk130;
     uint64_t unk138;
-    uint64_t unk140;
-    uint64_t unk148;
-    uint64_t unk150;
+    uint64_t spSkinInstance;
+    uint64_t pRendererData;
+    uint64_t uiVertexDesc;
     uint64_t unk158;
-    Info* info;          // 160
+    Info* m_spModelData;          // 160
     uint64_t unk168;
     uint64_t unk170;
     uint64_t unk178;
@@ -805,7 +805,7 @@ struct BSMasterParticleSystem
     uint64_t unk138;
     uint64_t lEmitterObjList_pBuffer;
     uint64_t unk148;
-    uint32_t id;                  // 150
+    uint32_t lEmitterObjList_iSize;                  // 150
     uint32_t unk154;
     Entry** ChildParticles_pBuffer;     // 158
     uint64_t unk160;
@@ -814,14 +814,14 @@ struct BSMasterParticleSystem
 
 struct DebugInfo
 {
-    uint32_t id;                  // 00
+    uint32_t uiEmitterCount;                  // 00
     uint32_t uiChildCount;               // 04
     uint32_t uiModifierCount;               // 08
     uint32_t unk0C;
-    void* handles[10];            // 10
-    uint32_t values[10];          // 60
-    uint32_t firsts[10];          // 88
-    uint32_t seconds[10];         // B0
+    void* pChildName[10];            // 10
+    uint32_t uiChildMaxEmitterCount[10];          // 60
+    uint32_t uiChildMaxParticleCount[10];          // 88
+    uint32_t uiChildParticleCount[10];         // B0
 };
 
 // Fills result with up to ten entries that carry a node of the wanted type.
@@ -837,21 +837,21 @@ void BSMasterParticleSystem_GetDebugInfo(const BSMasterParticleSystem* owner, De
         if (!entry)
             continue;
         Node* found = 0;
-        for (Node* node = entry->nodes; node; node = node->next)
+        for (Node* node = entry->m_spControllers; node; node = node->next)
         {
             if (node->GetType() == &BSPSysMultiTargetEmitterCtlr_ms_RTTI)
                 found = node;
         }
         if (!found)
             continue;
-        apInfo->handles[i] = BSFixedString_QString(&entry->handleSource);
-        apInfo->values[i] = found->value;
-        apInfo->firsts[i] = entry->info->first;
-        apInfo->seconds[i] = entry->info->second;
+        apInfo->pChildName[i] = BSFixedString_QString(&entry->m_kName);
+        apInfo->uiChildMaxEmitterCount[i] = found->value;
+        apInfo->uiChildMaxParticleCount[i] = entry->m_spModelData->first;
+        apInfo->uiChildParticleCount[i] = entry->m_spModelData->second;
         total += entry->weight;
     }
     apInfo->uiChildCount = count;
-    apInfo->id = owner->id;
+    apInfo->uiEmitterCount = owner->lEmitterObjList_iSize;
     apInfo->uiModifierCount = total;
 }
 }   // namespace ns_BSMasterParticleSystem_GetDebugInfo
@@ -1014,11 +1014,11 @@ public:
     virtual uint16_t GetActiveVertexCount();
 };
 
-class Element
+class NiParticles
 {
 public:
     uint8_t unknown000[0x160];
-    NiParticlesData* unknown160;
+    NiParticlesData* m_spModelData;
 };
 
 class BSMasterParticleSystem
@@ -1027,21 +1027,21 @@ public:
     bool BSMasterParticleSystem_ChildHasActiveParticles();
 
     uint8_t unknown000[0x158];
-    Element** ChildParticles_pBuffer;
+    NiParticles** ChildParticles_pBuffer;
     uint8_t unknown160[0x8];
     uint32_t ChildParticles_iSize;
 };
 
 bool BSMasterParticleSystem::BSMasterParticleSystem_ChildHasActiveParticles()
 {
-    Element** begin = ChildParticles_iSize == 0 ? 0 : ChildParticles_pBuffer;
-    Element** end = ChildParticles_iSize == 0 ? 0 : ChildParticles_pBuffer + ChildParticles_iSize;
-    for (Element** element = begin; element != end; ++element)
+    NiParticles** begin = ChildParticles_iSize == 0 ? 0 : ChildParticles_pBuffer;
+    NiParticles** end = ChildParticles_iSize == 0 ? 0 : ChildParticles_pBuffer + ChildParticles_iSize;
+    for (NiParticles** element = begin; element != end; ++element)
     {
-        Element* pparticles = *element;
+        NiParticles* pparticles = *element;
         if (pparticles != 0)
         {
-            if (pparticles->unknown160->GetActiveVertexCount())
+            if (pparticles->m_spModelData->GetActiveVertexCount())
                 return true;
         }
     }
@@ -1508,7 +1508,7 @@ const NiRTTI* BSMasterParticleSystem::GetRTTI() const
 // An object with packed flags at +0x140.  src: reasoned name
 struct Flags {
     char unknown000[0x140];
-    uint8_t bits;
+    uint8_t m_uFlags;
 
     uint32_t BSValueNode_GetUsePlayerAdjust() const;
 };
@@ -1516,7 +1516,7 @@ struct Flags {
 // The 1-bit field at bit 1.
 uint32_t Flags::BSValueNode_GetUsePlayerAdjust() const
 {
-    return (bits >> 1) & 1;
+    return (m_uFlags >> 1) & 1;
 }
 
 // @f4 0x141cfb390  bsmain/BSPSysMultiTargetEmitterCtlr.h:52
@@ -1593,11 +1593,11 @@ template <class T>
 class BSTArrayIterator
 {
 public:
-    BSTArrayIterator(T* item) : ptr(item) {}
-    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
+    BSTArrayIterator(T* item) : pCurrent(item) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : pCurrent(other.pCurrent) {}
     ~BSTArrayIterator() {}
 
-    T* ptr;
+    T* pCurrent;
 };
 
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
@@ -1608,7 +1608,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.pCurrent - static_cast<T*>(this->data)); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -1638,17 +1638,17 @@ struct ReferenceDispatch
 struct RefCounted
 {
     ReferenceDispatch* dispatch;
-    volatile long references;
+    volatile long m_uiRefCount;
 };
 
 struct EntryReference
 {
-    RefCounted* object;
+    RefCounted* m_pObject;
 
     void Release()
     {
-        RefCounted* value = object;
-        if (value && !_InterlockedDecrement(&value->references))
+        RefCounted* value = m_pObject;
+        if (value && !_InterlockedDecrement(&value->m_uiRefCount))
             value->dispatch->deleteThis(value);
     }
 };
@@ -1666,13 +1666,13 @@ void BSTArrayBase_MoveItems(uint32_t* count, EntryReference* entries, uint32_t d
 
 struct ReferenceArray
 {
-    EntryReference* entries;
+    EntryReference* pBuffer;
     size_t capacity;
-    uint32_t count;
+    uint32_t iSize;
 
     uint32_t IndexOf(EntryIterator position)
     {
-        return static_cast<uint32_t>(position.entry - entries);
+        return static_cast<uint32_t>(position.entry - pBuffer);
     }
 
     EntryIterator BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& position);
@@ -1681,14 +1681,14 @@ struct ReferenceArray
 EntryIterator ReferenceArray::BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator(const EntryIterator& position)
 {
     uint32_t index = IndexOf(position);
-    uint32_t following = count - index - 1;
+    uint32_t following = iSize - index - 1;
     uint32_t replacementCount = following < 1 ? following : 1;
-    entries[index].Release();
-    BSTArrayBase_MoveItems(&count, entries, index, count - replacementCount, replacementCount, sizeof(EntryReference));
-    --count;
-    if (!count)
+    pBuffer[index].Release();
+    BSTArrayBase_MoveItems(&iSize, pBuffer, index, iSize - replacementCount, replacementCount, sizeof(EntryReference));
+    --iSize;
+    if (!iSize)
         return EntryIterator(0);
-    return EntryIterator(entries + index);
+    return EntryIterator(pBuffer + index);
 }
 
 // @f4 0x141cfb5c0  bscore/BSTArray.inl:380

@@ -48,7 +48,7 @@ public:
 
     BSIntrusiveRefCounted kRefCount;
     BSStorageDefs::StreamBuffer* upStreamBuffer;
-    bool bUseStreamBuffer;
+    bool UseStreamBuffer;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -186,9 +186,9 @@ public:
         };
     };
 
-    Variable() : varType(), value(0) {}
+    Variable() : VarType(), uiValue(0) {}
 
-    Variable(const Variable& arOther) : varType(), value(0) {
+    Variable(const Variable& arOther) : VarType(), uiValue(0) {
         Assign(arOther);
     }
 
@@ -197,12 +197,12 @@ public:
     }
 
     void Swap(Variable& arOther) {
-        TypeInfo kType = varType;
-        varType = arOther.varType;
-        arOther.varType = kType;
-        uint64_t uiVal = value;
-        value = arOther.value;
-        arOther.value = uiVal;
+        TypeInfo kType = VarType;
+        VarType = arOther.VarType;
+        arOther.VarType = kType;
+        uint64_t uiVal = uiValue;
+        uiValue = arOther.uiValue;
+        arOther.uiValue = uiVal;
     }
 
     void SetNone() {
@@ -217,8 +217,8 @@ private:
     void Assign(const Variable& arOther);
 
 public:
-    TypeInfo varType;
-    uint64_t value;
+    TypeInfo VarType;
+    uint64_t uiValue;
 };
 
 namespace Internal {

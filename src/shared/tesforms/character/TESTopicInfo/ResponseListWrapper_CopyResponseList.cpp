@@ -10,7 +10,7 @@ public:
     TESResponse();
     void Copy(TESResponse* apCopy);
 
-    void* pResponseText;        // 0x00
+    void* ResponseText;        // 0x00
     TESResponse* pNext;         // 0x08
     unsigned int Data;          // 0x10
     unsigned int FaceArchetype; // 0x14

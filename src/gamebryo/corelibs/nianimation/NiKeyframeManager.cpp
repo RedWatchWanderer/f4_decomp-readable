@@ -201,28 +201,28 @@ namespace ns_NiTMapBase_ctor_NiPointer {
 extern "C" void *NiMalloc_uint64(unsigned int bytes);
 extern "C" char NiTMapBase_vftable_NiPointer;
 
-struct MapStub
+struct NiTMapBase
 {
     void *vtable;
-    unsigned int bucketCount;
+    unsigned int m_uiHashSize;
     unsigned int pad0c;
-    void *buckets;
-    unsigned int size;
+    void *m_ppkHashTable;
+    unsigned int m_kAllocator;
 
     // src: RTTI vtable ??_7?$NiTMapBase@V?$NiTPointerAllocator@_K@@PEBVNiObject@@I@@6B@ - stores the table vtable,
     // allocates the bucket array and clears it.
-    MapStub *NiTMapBase_ctor_NiPointer(unsigned int buckets_);
+    NiTMapBase *NiTMapBase_ctor_NiPointer(unsigned int buckets_);
 };
 
-MapStub *MapStub::NiTMapBase_ctor_NiPointer(unsigned int uiHashSize)
+NiTMapBase *NiTMapBase::NiTMapBase_ctor_NiPointer(unsigned int uiHashSize)
 {
-    this->bucketCount = uiHashSize;
+    this->m_uiHashSize = uiHashSize;
     this->vtable = &NiTMapBase_vftable_NiPointer;
-    this->size = 0;
+    this->m_kAllocator = 0;
 
     void *table = NiMalloc_uint64(uiHashSize * 8);
-    this->buckets = table;
-    memset(table, 0, (size_t)this->bucketCount * 8);
+    this->m_ppkHashTable = table;
+    memset(table, 0, (size_t)this->m_uiHashSize * 8);
 
     return this;
 }
@@ -380,12 +380,12 @@ public:
 
     virtual ~NiTStringTemplateMap();
 
-    bool copyKeys;          // 0x20
+    bool m_bCopy;          // 0x20
 };
 
 template <class Base, class Value>
 NiTStringTemplateMap<Base, Value>::NiTStringTemplateMap(uint32_t hashSize, bool copyKeys) throw()
-    : Base(hashSize), copyKeys(copyKeys)
+    : Base(hashSize), m_bCopy(copyKeys)
 {
 }
 
@@ -411,7 +411,7 @@ uint64_t NiTMapBase_dtor_NiPointer(layout::NiTMapBase_NiTPointerAllocator_unsign
 // @f4 0x141c3b8a0  gamebryo/corelibs/nimain/nitpointermap.inl:18
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_dtor {
 // NiTPointerMap<const char*, NiPointer<NiSequence>> (Gamebryo hash map; hash table at +0x10).  src: RTTI
-struct NiTPointerMap_char_NiPointer_NiSequence {
+struct NiTPointerMap_char_ptr_NiPointer_NiSequence {
     const void* const* vtable;
     uint32_t m_uiHashSize;
     void** m_ppkHashTable;
@@ -421,12 +421,12 @@ struct NiTPointerMap_char_NiPointer_NiSequence {
 extern const void* const NiTPointerMap_char_NiPointer_NiSequence_vftable[];
 extern const void* const NiTMapBase_vftable_NiPointer[];
 // RemoveAll of this map type
-void NiTMapBase_RemoveAll_NiPointer(NiTPointerMap_char_NiPointer_NiSequence* map);
+void NiTMapBase_RemoveAll_NiPointer(NiTPointerMap_char_ptr_NiPointer_NiSequence* map);
 // NiFree
 void NiFree_NiMemoryDefines(void* memory);
 
 // src: RTTI: destructor of NiTPointerMap<const char*, NiPointer<NiSequence>> (NiTMapBase destructor inlined)
-void DestroyNiTPointerMap_char_NiPointer_NiSequence(NiTPointerMap_char_NiPointer_NiSequence* map)
+void DestroyNiTPointerMap_char_NiPointer_NiSequence(NiTPointerMap_char_ptr_NiPointer_NiSequence* map)
 {
     map->vtable = NiTPointerMap_char_NiPointer_NiSequence_vftable;
     NiTMapBase_RemoveAll_NiPointer(map);
@@ -442,11 +442,11 @@ namespace ns_NiTStringTemplateMap_dtor_NiPointer {
 extern void NiFree(void*);
 extern const unsigned char NiTStringTemplateMap_vftable_NiPointer[],NiTPointerMap_char_NiPointer_NiSequence_vftable[],NiTMapBase_vftable_NiPointer[];
 class NiSequence;template<class T>class NiPointer;template<class Key,class Value>class NiTPointerMap;
-struct Node {Node* next;const char* key;void* value;};
+struct NiTMapItem_char_ptr_NiPointer_NiSequence {NiTMapItem_char_ptr_NiPointer_NiSequence* m_pkNext;const char* m_key;void* m_val;};
 // src: original RTTI NiTStringTemplateMap<NiTPointerMap<const char*,NiPointer<NiSequence>>,NiPointer<NiSequence>>.
 // Explicit ABI storage view; node value and unknown map fields are not otherwise interpreted.
-template<class Base,class Value>class NiTStringTemplateMap {public:const void* vtable;unsigned bucketCount,fieldc;Node** table;unsigned elementCount,field1c;bool copy;void NiTMapBase_RemoveAll_NiPointer();~NiTStringTemplateMap();};
-template<> NiTStringTemplateMap<NiTPointerMap<const char*,NiPointer<NiSequence>>,NiPointer<NiSequence>>::~NiTStringTemplateMap(){vtable=NiTStringTemplateMap_vftable_NiPointer;if(copy){for(unsigned i=0;i<bucketCount;++i){Node* item=table[i];while(item){Node* old=item;item=item->next;NiFree((void*)old->key);}}}vtable=NiTPointerMap_char_NiPointer_NiSequence_vftable;NiTMapBase_RemoveAll_NiPointer();vtable=NiTMapBase_vftable_NiPointer;NiTMapBase_RemoveAll_NiPointer();NiFree(table);}
+template<class Base,class Value>class NiTStringTemplateMap {public:const void* vtable;unsigned m_uiHashSize,fieldc;NiTMapItem_char_ptr_NiPointer_NiSequence** m_ppkHashTable;unsigned m_kAllocator,field1c;bool m_bCopy;void NiTMapBase_RemoveAll_NiPointer();~NiTStringTemplateMap();};
+template<> NiTStringTemplateMap<NiTPointerMap<const char*,NiPointer<NiSequence>>,NiPointer<NiSequence>>::~NiTStringTemplateMap(){vtable=NiTStringTemplateMap_vftable_NiPointer;if(m_bCopy){for(unsigned i=0;i<m_uiHashSize;++i){NiTMapItem_char_ptr_NiPointer_NiSequence* item=m_ppkHashTable[i];while(item){NiTMapItem_char_ptr_NiPointer_NiSequence* old=item;item=item->m_pkNext;NiFree((void*)old->m_key);}}}vtable=NiTPointerMap_char_NiPointer_NiSequence_vftable;NiTMapBase_RemoveAll_NiPointer();vtable=NiTMapBase_vftable_NiPointer;NiTMapBase_RemoveAll_NiPointer();NiFree(m_ppkHashTable);}
 }   // namespace ns_NiTStringTemplateMap_dtor_NiPointer
 
 // @f4 0x141c3b990
@@ -508,26 +508,26 @@ OwnedRef** NiPointer_NiSequence_operator_assign_NiKeyframeManager(OwnedRef** des
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiSequence_operator_assign_NiKeyframeManager_2(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -708,20 +708,20 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 // An entry handed to the owner: a reference-counted pointer at +0x10.
-struct ListEntry
+struct NiTMapItem_char_ptr_NiPointer_NiSequence
 {
-	void* m_unk00;  // 00
-	void* m_unk08;  // 08
-	NiPointer<NiRefObject> m_object10;  // 10
+	void* m_pkNext;  // 00
+	void* m_key;  // 08
+	NiPointer<NiRefObject> m_val;  // 10
 };
 
 // The owner's member at +0x10 that takes the entry (BSPointerAllocator_Deallocate).
@@ -729,26 +729,26 @@ struct EntryList
 {
 	void* m_head;  // 00
 
-	void BSPointerAllocator_Deallocate(ListEntry* a_entry);
+	void BSPointerAllocator_Deallocate(NiTMapItem_char_ptr_NiPointer_NiSequence* a_entry);
 };
 
 struct EntryListOwner
 {
 	void* m_unk00;  // 00
 	void* m_unk08;  // 08
-	void* m_unk10;  // 10
+	void* m_ppkHashTable;  // 10
 	EntryList m_list;  // 18
 
-	void NiTPointerMap_char_NiPointer_NiSequence_DeleteItem(ListEntry* a_entry);
+	void NiTPointerMap_char_NiPointer_NiSequence_DeleteItem(NiTMapItem_char_ptr_NiPointer_NiSequence* a_entry);
 };
 
 // Drops the entry's pointer at +0x10 (set to null, the old object released), then hands the entry to the list at
 // +0x18.
-void EntryListOwner::NiTPointerMap_char_NiPointer_NiSequence_DeleteItem(ListEntry* pkItem)
+void EntryListOwner::NiTPointerMap_char_NiPointer_NiSequence_DeleteItem(NiTMapItem_char_ptr_NiPointer_NiSequence* pkItem)
 {
-	NiRefObject* old = pkItem->m_object10.m_object;
+	NiRefObject* old = pkItem->m_val.m_pObject;
 	if (old) {
-		pkItem->m_object10.m_object = 0;
+		pkItem->m_val.m_pObject = 0;
 		old->DecRefCount();
 	}
 	m_list.BSPointerAllocator_Deallocate(pkItem);
@@ -808,19 +808,19 @@ unsigned int NiTStringTemplateMap_KeyToHashIndex_NiPointer(unsigned int* divisor
 
 // @f4 0x141c3bd90  gamebryo/corelibs/nimain/nitpointermap.inl:27
 namespace ns_NiTPointerMap_char_NiPointer_NiSequence_NewItem {
-struct Object;
+struct NiTPointerMap_char_ptr_NiPointer_NiSequence;
 
-struct Object
+struct NiTPointerMap_char_ptr_NiPointer_NiSequence
 {
     uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+    unsigned char m_kAllocator[0x4]; // +0x18
 };
 
 void* BSPointerAllocator_Allocate(void*) throw();
 
-void NiTPointerMap_char_NiPointer_NiSequence_NewItem(Object* apArg1)
+void NiTPointerMap_char_NiPointer_NiSequence_NewItem(NiTPointerMap_char_ptr_NiPointer_NiSequence* apArg1)
 {
-    BSPointerAllocator_Allocate(&apArg1->m18);
+    BSPointerAllocator_Allocate(apArg1->m_kAllocator);
 }
 }   // namespace ns_NiTPointerMap_char_NiPointer_NiSequence_NewItem
 
@@ -834,7 +834,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -845,7 +845,7 @@ struct Object {
 
 void Object::NiPointer_NiSequence_Release(NiSequence* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }
@@ -854,27 +854,27 @@ void Object::NiPointer_NiSequence_Release(NiSequence* apObject)
 // @f4 0x141c3bdc0  gamebryo/corelibs/nimain/nitmapbase.inl:130
 namespace ns_NiTMapBase_RemoveAll_NiPointer {
 // src: New Vegas Hash-map clear / remove all entries reference.
-struct MapEntry
+struct NiTMapItem_char_ptr_NiPointer_NiSequence
 {
-    MapEntry* next;
+    NiTMapItem_char_ptr_NiPointer_NiSequence* m_pkNext;
 };
-struct PointerMap
+struct NiTMapBase
 {
     virtual void vf00();
     virtual void KeyToHashIndex();
     virtual void IsKeysEqual();
     virtual void SetValue();
-    virtual void ClearValue(MapEntry*);
+    virtual void ClearValue(NiTMapItem_char_ptr_NiPointer_NiSequence*);
     virtual void NewItem();
-    virtual void DeleteItem(MapEntry*);
+    virtual void DeleteItem(NiTMapItem_char_ptr_NiPointer_NiSequence*);
 
     unsigned int m_uiHashSize;
-    MapEntry** m_ppkHashTable;
+    NiTMapItem_char_ptr_NiPointer_NiSequence** m_ppkHashTable;
     int m_kAllocator_m_uiCount;
 
     void __thiscall NiTMapBase_RemoveAll_NiPointer();
 };
-void __thiscall PointerMap::NiTMapBase_RemoveAll_NiPointer()
+void __thiscall NiTMapBase::NiTMapBase_RemoveAll_NiPointer()
 {
     unsigned int i;
 
@@ -882,8 +882,8 @@ void __thiscall PointerMap::NiTMapBase_RemoveAll_NiPointer()
     {
         while (this->m_ppkHashTable[i] != 0)
         {
-            MapEntry* pkSave = this->m_ppkHashTable[i];
-            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->next;
+            NiTMapItem_char_ptr_NiPointer_NiSequence* pkSave = this->m_ppkHashTable[i];
+            this->m_ppkHashTable[i] = this->m_ppkHashTable[i]->m_pkNext;
             this->ClearValue(pkSave);
             this->DeleteItem(pkSave);
         }

@@ -194,12 +194,12 @@ void* hkLoader_load_hkStreamReader_hkClass(hkLoader* caller, hkStreamReader* rea
 // @f4 0x141748940  Havok/common/serialize/util/hkLoader.cpp:69
 namespace ns_hkLoader_load_char_hkClass_hkTypeInfoRegistry {
 class hkTypeInfoRegistry;
-struct Object;
+struct hkBool;
 struct hkLoader;
 
-struct Object
+struct hkBool
 {
-    unsigned char m0; // +0x0
+    unsigned char m_bool; // +0x0
 };
 
 struct hkLoader
@@ -211,26 +211,26 @@ struct hkLoader
     virtual void* load(void*, void*, void*);
 };
 
-struct StackObj28
+struct hkIstream
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_streamReader; // +0x10
 };
 
 void* hkIstream_ctor_char(void*, void*, void*, void*);
 void* hkIstream_dtor(void*);
-Object* hkIstream_isOk(void*, void*);
+hkBool* hkIstream_isOk(void*, void*);
 
 void* hkLoader_load_char_hkClass_hkTypeInfoRegistry(hkLoader* apArg1, void* filename, void* expectedClass, hkTypeInfoRegistry* finish)
 {
-    StackObj28 fileIn;
+    hkIstream fileIn;
     unsigned char tmp2[8];
     hkIstream_ctor_char(&fileIn, filename, expectedClass, finish);
-    Object* result2 = (Object*)(hkIstream_isOk(&fileIn, tmp2));
+    hkBool* result2 = (hkBool*)(hkIstream_isOk(&fileIn, tmp2));
     void* value5;
-    if (result2->m0 != 0)
+    if (result2->m_bool != 0)
     {
-        void* result3 = apArg1->load(fileIn.m10, expectedClass, finish);
+        void* result3 = apArg1->load(fileIn.m_streamReader, expectedClass, finish);
         value5 = result3;
     }
     else
@@ -249,7 +249,7 @@ struct ErrorDetails
 {
     int id; // +0x0
     uint8_t pad4[0x4];
-    unsigned char m8; // +0x8
+    void* defaultMessage; // +0x8
 };
 
 void hkStringPtr_ctor(void*);
@@ -257,7 +257,7 @@ void hkStringPtr_ctor(void*);
 void* hkSerializeUtil_ErrorDetails_ctor(ErrorDetails* apArg1)
 {
     apArg1->id = 0;
-    hkStringPtr_ctor(&apArg1->m8);
+    hkStringPtr_ctor(&apArg1->defaultMessage);
     return apArg1;
 }
 
@@ -266,15 +266,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkResource_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;

@@ -9,13 +9,13 @@ class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
-    void* pData;
-    uint32_t uiCapacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 
     BSScrapArrayAllocator()
         : pScrapHeap(0)
-        , pData(0)
-        , uiCapacity(0)
+        , pBuffer(0)
+        , uiAllocSize(0)
     {
     }
 
@@ -42,7 +42,7 @@ public:
 
     ~BSScrapArray()
     {
-        if (allocator.pData) {
+        if (allocator.pBuffer) {
             allocator.Deallocate();
             base.size = 0;
         }
@@ -75,8 +75,8 @@ public:
 };
 
 struct FindFirstCollisionVisitor {
-    bhkNPCollisionObject** ppFound;
-    explicit FindFirstCollisionVisitor(bhkNPCollisionObject** p) : ppFound(p) {}
+    bhkNPCollisionObject** pfirstColObj;
+    explicit FindFirstCollisionVisitor(bhkNPCollisionObject** p) : pfirstColObj(p) {}
 };
 
 struct CollectBodiesVisitor {
@@ -86,10 +86,10 @@ struct CollectBodiesVisitor {
 
 struct AssignBodiesVisitor {
     uint32_t* pCurrentBodyIdx;
-    bhkPhysicsSystem* pUniqueSystem;
+    bhkPhysicsSystem* pnewSystem;
     AssignBodiesVisitor(uint32_t* idx, bhkPhysicsSystem* sys)
         : pCurrentBodyIdx(idx)
-        , pUniqueSystem(sys)
+        , pnewSystem(sys)
     {
     }
 };

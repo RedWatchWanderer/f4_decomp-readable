@@ -27,9 +27,9 @@ struct Element {
     uint64_t field_38;
 };
 
-struct Source {
+struct hclBuffer {
     uint8_t pad[0x30];
-    uint32_t count;
+    uint32_t m_triangles_m_numElements;
 };
 
 struct Target {
@@ -37,33 +37,33 @@ struct Target {
     uint8_t field_c0;
 };
 
-struct Owner {
+struct hclObjectSpaceMeshMeshDeformOperator {
     uint8_t pad_00[0x38];
-    uint32_t count;
+    uint32_t m_inputTrianglesSubset_m_size;
     uint8_t pad_3c[0x14];
     uint8_t field_50;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -72,8 +72,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -82,7 +82,7 @@ struct StackAllocator {
 
 __forceinline Element* allocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * 64 + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -90,52 +90,52 @@ __forceinline Element* allocateStack(int count)
 __forceinline void deallocateStack(Element* block, int count)
 {
     int bytes = (count * 64 + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkLocalArray_hkMatrix4f {
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    Element* m_localMemory;
+    int m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkLocalArray_hkMatrix4f(int capacity)
+        : m_data(0), m_size(0), m_capacityAndFlags(0x80000000), m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_data = capacity != 0 ? allocateStack(capacity) : 0;
+        m_capacityAndFlags = capacity | 0x80000000;
+        m_localMemory = m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkLocalArray_hkMatrix4f()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_localMemory == m_data) {
+            m_size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * 64);
+        deallocateStack(m_localMemory, m_initialCapacity);
+        m_size = 0;
+        if (m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
         }
     }
 };
-void hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(Owner* owner, Source* source, void* target, LocalArray* array);
+void hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclObjectSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, hkLocalArray_hkMatrix4f* array);
 void hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent(void* owner, void* first, Element* data, Target* target);
 
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent(Owner* owner, void* currentBlendValues, Source* inputMesh, Target* outputMesh)
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent(hclObjectSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
-    uint32_t count = owner->count;
+    uint32_t count = owner->m_inputTrianglesSubset_m_size;
     if (count == 0) {
-        count = inputMesh->count;
+        count = inputMesh->m_triangles_m_numElements;
     }
-    if (inputMesh->count != 0) {
-        LocalArray triangleTransforms(count);
-        triangleTransforms.size = count;
+    if (inputMesh->m_triangles_m_numElements != 0) {
+        hkLocalArray_hkMatrix4f triangleTransforms(count);
+        triangleTransforms.m_size = count;
         hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
-        hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent(&owner->field_50, currentBlendValues, triangleTransforms.data, outputMesh);
+        hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_FloatComponent(&owner->field_50, currentBlendValues, triangleTransforms.m_data, outputMesh);
     }
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComponent
@@ -164,9 +164,9 @@ struct Element {
     uint64_t field_38;
 };
 
-struct Source {
+struct hclBuffer {
     uint8_t pad[0x30];
-    uint32_t count;
+    uint32_t m_triangles_m_numElements;
 };
 
 struct Target {
@@ -174,33 +174,33 @@ struct Target {
     uint8_t field_c0;
 };
 
-struct Owner {
+struct hclObjectSpaceMeshMeshDeformOperator {
     uint8_t pad_00[0x38];
-    uint32_t count;
+    uint32_t m_inputTrianglesSubset_m_size;
     uint8_t pad_3c[0x14];
     uint8_t field_50;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -209,8 +209,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -219,7 +219,7 @@ struct StackAllocator {
 
 __forceinline Element* allocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * 64 + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -227,52 +227,52 @@ __forceinline Element* allocateStack(int count)
 __forceinline void deallocateStack(Element* block, int count)
 {
     int bytes = (count * 64 + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkLocalArray_hkMatrix4f {
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    Element* m_localMemory;
+    int m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkLocalArray_hkMatrix4f(int capacity)
+        : m_data(0), m_size(0), m_capacityAndFlags(0x80000000), m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_data = capacity != 0 ? allocateStack(capacity) : 0;
+        m_capacityAndFlags = capacity | 0x80000000;
+        m_localMemory = m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkLocalArray_hkMatrix4f()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_localMemory == m_data) {
+            m_size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * 64);
+        deallocateStack(m_localMemory, m_initialCapacity);
+        m_size = 0;
+        if (m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
         }
     }
 };
-void hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(Owner* owner, Source* source, void* target, LocalArray* array);
+void hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclObjectSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, hkLocalArray_hkMatrix4f* array);
 void hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_SIMDComponent(void* owner, void* first, Element* data, Target* target);
 
-void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent(Owner* owner, void* currentBlendValues, Source* inputMesh, Target* outputMesh)
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent(hclObjectSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
-    uint32_t count = owner->count;
+    uint32_t count = owner->m_inputTrianglesSubset_m_size;
     if (count == 0) {
-        count = inputMesh->count;
+        count = inputMesh->m_triangles_m_numElements;
     }
-    if (inputMesh->count != 0) {
-        LocalArray triangleTransforms(count);
-        triangleTransforms.size = count;
+    if (inputMesh->m_triangles_m_numElements != 0) {
+        hkLocalArray_hkMatrix4f triangleTransforms(count);
+        triangleTransforms.m_size = count;
         hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
-        hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_SIMDComponent(&owner->field_50, currentBlendValues, triangleTransforms.data, outputMesh);
+        hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockP_PackedBlockData_SIMDComponent(&owner->field_50, currentBlendValues, triangleTransforms.m_data, outputMesh);
     }
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDComponent
@@ -303,7 +303,7 @@ struct Element {
 
 struct hclBuffer {
     uint8_t pad[0x30];
-    uint32_t count;
+    uint32_t m_triangles_m_numElements;
 };
 
 struct Target {
@@ -313,31 +313,31 @@ struct Target {
 
 struct hclObjectSpaceMeshMeshDeformOperator {
     uint8_t pad_00[0x38];
-    uint32_t count;
+    uint32_t m_inputTrianglesSubset_m_size;
     uint8_t pad_3c[0x14];
     uint8_t field_50;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -346,8 +346,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -356,7 +356,7 @@ struct StackAllocator {
 
 __forceinline Element* allocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * 64 + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -364,52 +364,52 @@ __forceinline Element* allocateStack(int count)
 __forceinline void deallocateStack(Element* block, int count)
 {
     int bytes = (count * 64 + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkLocalArray_hkMatrix4f {
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    Element* m_localMemory;
+    int m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkLocalArray_hkMatrix4f(int capacity)
+        : m_data(0), m_size(0), m_capacityAndFlags(0x80000000), m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_data = capacity != 0 ? allocateStack(capacity) : 0;
+        m_capacityAndFlags = capacity | 0x80000000;
+        m_localMemory = m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkLocalArray_hkMatrix4f()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_localMemory == m_data) {
+            m_size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * 64);
+        deallocateStack(m_localMemory, m_initialCapacity);
+        m_size = 0;
+        if (m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
         }
     }
 };
-void hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclObjectSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
+void hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclObjectSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, hkLocalArray_hkMatrix4f* array);
 void hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(void* owner, void* first, Element* data, Target* target);
 
 void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(hclObjectSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
-    uint32_t count = owner->count;
+    uint32_t count = owner->m_inputTrianglesSubset_m_size;
     if (count == 0) {
-        count = inputMesh->count;
+        count = inputMesh->m_triangles_m_numElements;
     }
-    if (inputMesh->count != 0) {
-        LocalArray triangleTransforms(count);
-        triangleTransforms.size = count;
+    if (inputMesh->m_triangles_m_numElements != 0) {
+        hkLocalArray_hkMatrix4f triangleTransforms(count);
+        triangleTransforms.m_size = count;
         hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
-        hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(&owner->field_50, currentBlendValues, triangleTransforms.data, outputMesh);
+        hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent(&owner->field_50, currentBlendValues, triangleTransforms.m_data, outputMesh);
     }
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_FloatComponent
@@ -440,7 +440,7 @@ struct Element {
 
 struct hclBuffer {
     uint8_t pad[0x30];
-    uint32_t count;
+    uint32_t m_triangles_m_numElements;
 };
 
 struct Target {
@@ -450,31 +450,31 @@ struct Target {
 
 struct hclObjectSpaceMeshMeshDeformOperator {
     uint8_t pad_00[0x38];
-    uint32_t count;
+    uint32_t m_inputTrianglesSubset_m_size;
     uint8_t pad_3c[0x14];
     uint8_t field_50;
 };
 
-struct StackAllocator;
-void* hkLifoAllocator_allocateFromNewSlab(StackAllocator* stack, int bytes);
-void hkLifoAllocator_slowBlockFree(StackAllocator* stack, void* block, int bytes);
+struct hkLifoAllocator;
+void* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator* stack, int bytes);
+void hkLifoAllocator_slowBlockFree(hkLifoAllocator* stack, void* block, int bytes);
 
 // src: Havok 2014.1.0 (names and layouts)
-struct StackAllocator {
+struct hkLifoAllocator {
     void* field_00;
-    void* field_08;
-    int slabSize;
-    char* current;
-    char* limit;
-    char* lastBlock;
+    void* m_impl;
+    int m_slabSize;
+    char* m_cur;
+    char* m_end;
+    char* m_firstNonLifoEnd;
 
     __forceinline void* fastBlockAlloc(int numBytes)
     {
         int bytes = (numBytes + 15) & ~15;
-        char* next = current + bytes;
-        if (bytes <= slabSize && next <= limit) {
-            void* result = current;
-            current = next;
+        char* next = m_cur + bytes;
+        if (bytes <= m_slabSize && next <= m_end) {
+            void* result = m_cur;
+            m_cur = next;
             return result;
         }
         return hkLifoAllocator_allocateFromNewSlab(this, bytes);
@@ -483,8 +483,8 @@ struct StackAllocator {
     __forceinline void fastBlockFree(void* block, int numBytes)
     {
         int rounded = (numBytes + 15) & ~15;
-        if (numBytes <= slabSize && static_cast<char*>(block) + rounded == current && lastBlock != block) {
-            current = static_cast<char*>(block);
+        if (numBytes <= m_slabSize && static_cast<char*>(block) + rounded == m_cur && m_firstNonLifoEnd != block) {
+            m_cur = static_cast<char*>(block);
         } else {
             hkLifoAllocator_slowBlockFree(this, block, rounded);
         }
@@ -493,7 +493,7 @@ struct StackAllocator {
 
 __forceinline Element* allocateStack(int count)
 {
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int bytes = (count * 64 + 127) & ~127;
     return static_cast<Element*>(stack->fastBlockAlloc(bytes));
 }
@@ -501,52 +501,52 @@ __forceinline Element* allocateStack(int count)
 __forceinline void deallocateStack(Element* block, int count)
 {
     int bytes = (count * 64 + 127) & ~127;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     stack->fastBlockFree(block, bytes);
 }
 
 // Array whose storage is taken from the per-thread stack allocator.
-struct LocalArray {
-    Element* data;
-    int size;
-    int capacityAndFlags;
-    Element* localMemory;
-    int initialCapacity;
+struct hkLocalArray_hkMatrix4f {
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    Element* m_localMemory;
+    int m_initialCapacity;
 
-    __forceinline LocalArray(int capacity)
-        : data(0), size(0), capacityAndFlags(0x80000000), initialCapacity(capacity)
+    __forceinline hkLocalArray_hkMatrix4f(int capacity)
+        : m_data(0), m_size(0), m_capacityAndFlags(0x80000000), m_initialCapacity(capacity)
     {
-        data = capacity != 0 ? allocateStack(capacity) : 0;
-        capacityAndFlags = capacity | 0x80000000;
-        localMemory = data;
+        m_data = capacity != 0 ? allocateStack(capacity) : 0;
+        m_capacityAndFlags = capacity | 0x80000000;
+        m_localMemory = m_data;
     }
 
-    __forceinline ~LocalArray()
+    __forceinline ~hkLocalArray_hkMatrix4f()
     {
-        if (localMemory == data) {
-            size = 0;
+        if (m_localMemory == m_data) {
+            m_size = 0;
         }
-        deallocateStack(localMemory, initialCapacity);
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            containerAllocator().Free(data, (capacityAndFlags & 0x3fffffff) * 64);
+        deallocateStack(m_localMemory, m_initialCapacity);
+        m_size = 0;
+        if (m_capacityAndFlags >= 0) {
+            containerAllocator().Free(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
         }
     }
 };
-void hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclObjectSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, LocalArray* array);
+void hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(hclObjectSpaceMeshMeshDeformOperator* owner, hclBuffer* source, void* target, hkLocalArray_hkMatrix4f* array);
 void hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(void* owner, void* first, Element* data, Target* target);
 
 void hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(hclObjectSpaceMeshMeshDeformOperator* owner, void* currentBlendValues, hclBuffer* inputMesh, Target* outputMesh)
 {
-    uint32_t count = owner->count;
+    uint32_t count = owner->m_inputTrianglesSubset_m_size;
     if (count == 0) {
-        count = inputMesh->count;
+        count = inputMesh->m_triangles_m_numElements;
     }
-    if (inputMesh->count != 0) {
-        LocalArray triangleTransforms(count);
-        triangleTransforms.size = count;
+    if (inputMesh->m_triangles_m_numElements != 0) {
+        hkLocalArray_hkMatrix4f triangleTransforms(count);
+        triangleTransforms.m_size = count;
         hclObjectSpaceMeshMeshDeformOperator_buildTriangleTransforms(owner, inputMesh, &outputMesh->field_c0, &triangleTransforms);
-        hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(&owner->field_50, currentBlendValues, triangleTransforms.data, outputMesh);
+        hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent(&owner->field_50, currentBlendValues, triangleTransforms.m_data, outputMesh);
     }
 }
 }   // namespace ns_hclObjectSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData_SIMDComponent

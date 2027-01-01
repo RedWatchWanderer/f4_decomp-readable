@@ -151,8 +151,8 @@ public:
     virtual ~BSShaderMaterial();
 
     uint32_t uiRefCount;
-    NiPoint2 texCoordOffset[2];   // 0x0c
-    NiPoint2 texCoordScale[2];    // 0x1c
+    NiPoint2 kTexCoordOffset[2];   // 0x0c
+    NiPoint2 kTexCoordScale[2];    // 0x1c
     uint32_t uiHashKey;           // 0x2c
     uint32_t uiUniqueCode;        // 0x30
     uint32_t unk34;
@@ -164,7 +164,7 @@ public:
     uint64_t unk38, unk40;
     NiPointer<NiTexture> spDiffuseTexture;   // 0x48
     NiPointer<NiTexture> spNormalTexture;    // 0x50
-    uint64_t unk58, unk60, unk68, unk70;
+    uint64_t spRimSoftLightingTexture, spSmoothnessSpecMaskTexture, spLookupTexture, unk70;
     NiPointer<BSTextureSet> spTextureSet;    // 0x78
 };
 
@@ -190,7 +190,7 @@ public:
     void LoadTextureSet(unsigned int auiIndex);
     void MakeValidForRendering(BSGeometry* apGeometry);
 
-    uint64_t unk078, unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8, unk0c0, unk0c8, unk0d0;
+    uint64_t unk078, unk080, unk088, unk090, unk098, unk0a0, pDepthRenderPass, kForwardPassList, pEmitColor, rootName, unk0c8, unk0d0;
     uint64_t unk0d8, unk0e0;
 };
 
@@ -201,8 +201,8 @@ public:
 
     uint64_t TextureFilename_pData;
     uint32_t TextureClampMode;
-    float fWaveRate;   // 0xf4
-    uint64_t unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130;
+    float fWavePeriod;   // 0xf4
+    uint64_t unk0f8, pDepthRenderPass, unk108, unk110, kLightData_lLightList_pBuffer, unk120, unk128, kDepthRenderPassList;
 };
 
 __declspec(align(16)) class NiBound
@@ -309,44 +309,44 @@ namespace BSProceduralGeometry
 class Geometry
 {
 public:
-    Geometry() : usVertices(0), usTriangles(0), pIndices(0), bOwnsData(true)
+    Geometry() : usVertices(0), usNumTris(0), pTriIndices(0), bFreeResources(true)
     {
     }
     // Q14: the engine's array delete, the counterpart of the array new that made the indices
     static void FreeIndices(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
     void Clear()
     {
-        if (bOwnsData)
+        if (bFreeResources)
         {
-            NiGeometryData::DeallocateVertices(vertAlloc);
-            NiGeometryData::DeallocateTextures(textAlloc);
-            FreeIndices(pIndices);
-            NiGeometryData::DeallocateColors(colorAlloc);
-            NiGeometryData::DeallocateNormals(normAlloc);
+            NiGeometryData::DeallocateVertices(Verts);
+            NiGeometryData::DeallocateTextures(TexCoords);
+            FreeIndices(pTriIndices);
+            NiGeometryData::DeallocateColors(VertColors);
+            NiGeometryData::DeallocateNormals(Normals);
         }
-        vertAlloc.m_pData = 0;
-        textAlloc.m_pData = 0;
-        pIndices = 0;
-        colorAlloc.m_pData = 0;
-        normAlloc.m_pData = 0;
+        Verts.m_pData = 0;
+        TexCoords.m_pData = 0;
+        pTriIndices = 0;
+        VertColors.m_pData = 0;
+        Normals.m_pData = 0;
         usVertices = 0;
-        usTriangles = 0;
-        kBound.m_kCenter = NiPoint3::ZERO;
-        kBound.m_fRadius = 0.0f;
-        bOwnsData = true;
+        usNumTris = 0;
+        Bound.m_kCenter = NiPoint3::ZERO;
+        Bound.m_fRadius = 0.0f;
+        bFreeResources = true;
     }
     ~Geometry() { Clear(); }
 
     unsigned short usVertices;                          // 0x00
-    unsigned short usTriangles;                         // 0x02
-    NiGeometryData::TPtrAllocation<NiPoint3> vertAlloc;   // 0x08
-    NiGeometryData::TPtrAllocation<NiPoint2> textAlloc;   // 0x10
-    unsigned short* pIndices;                           // 0x18
-    NiGeometryData::TPtrAllocation<NiColorA> colorAlloc;  // 0x20
-    NiGeometryData::TPtrAllocation<NiPoint3> normAlloc;   // 0x28
-    NiBound kBound;                                     // 0x30
-    bool bOwnsData;                                     // 0x40
-    bool bHasNormals;                                   // 0x41
+    unsigned short usNumTris;                         // 0x02
+    NiGeometryData::TPtrAllocation<NiPoint3> Verts;   // 0x08
+    NiGeometryData::TPtrAllocation<NiPoint2> TexCoords;   // 0x10
+    unsigned short* pTriIndices;                           // 0x18
+    NiGeometryData::TPtrAllocation<NiColorA> VertColors;  // 0x20
+    NiGeometryData::TPtrAllocation<NiPoint3> Normals;   // 0x28
+    NiBound Bound;                                     // 0x30
+    bool bFreeResources;                                     // 0x40
+    bool bTangentSpace;                                   // 0x41
 };
 
 BSDynamicTriShape* CreateDynamicTriShape(Geometry& arGeometry);
@@ -571,18 +571,18 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
         Geometry resources;
         unsigned short* pIndices = new unsigned short[ptriIndicesA.size];
         resources.usVertices = static_cast<unsigned short>(pvertsA.size);
-        resources.usTriangles = static_cast<unsigned short>(ptriIndicesA.size / 3);
-        resources.vertAlloc = vertAlloc;
-        resources.textAlloc = textAlloc;
-        resources.pIndices = pIndices;
-        resources.colorAlloc = colorAlloc;
-        resources.normAlloc = normAlloc;
+        resources.usNumTris = static_cast<unsigned short>(ptriIndicesA.size / 3);
+        resources.Verts = vertAlloc;
+        resources.TexCoords = textAlloc;
+        resources.pTriIndices = pIndices;
+        resources.VertColors = colorAlloc;
+        resources.Normals = normAlloc;
         // Q14: the loops below fill the arrays through their own copies of the handles
         NiGeometryData::TPtrAllocation<NiPoint3> verts = vertAlloc;
         NiGeometryData::TPtrAllocation<NiPoint2> texts = textAlloc;
         NiGeometryData::TPtrAllocation<NiColorA> colors = colorAlloc;
         NiGeometryData::TPtrAllocation<NiPoint3> norms = normAlloc;
-        resources.bHasNormals = true;
+        resources.bTangentSpace = true;
 
         NiColorA vertexColor(arParams.Color.r, arParams.Color.g, arParams.Color.b, 1.0f);
         if (apTextureSet)
@@ -649,7 +649,7 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
 
         NiBound splineBound;
         splineBound.ComputeFromData(iNumVerts, verts.m_pData);
-        resources.kBound = splineBound;
+        resources.Bound = splineBound;
 
         NiPoint3* pBinormals = norms.m_pData + static_cast<unsigned short>(pvertsA.size);
         NiPoint3* pTangents = norms.m_pData + static_cast<unsigned short>(2 * pvertsA.size);
@@ -688,16 +688,16 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
             NiPoint3* pShapeNormals = 0;
             NiPoint3* pShapeBinormals = 0;
             NiPoint3* pShapeTangents = 0;
-            if (resources.bHasNormals)
+            if (resources.bTangentSpace)
             {
-                pShapeNormals = resources.normAlloc.m_pData;
+                pShapeNormals = resources.Normals.m_pData;
                 pShapeBinormals = pShapeNormals + resources.usVertices;
                 pShapeTangents = pShapeNormals + 2 * resources.usVertices;
             }
-            pShape = IRendererResourceManager_pInstance->CreateTriShape(resources.usTriangles, resources.pIndices, resources.usVertices,
-                                                   resources.vertAlloc.m_pData, resources.textAlloc.m_pData, 0,
+            pShape = IRendererResourceManager_pInstance->CreateTriShape(resources.usNumTris, resources.pTriIndices, resources.usVertices,
+                                                   resources.Verts.m_pData, resources.TexCoords.m_pData, 0,
                                                    pShapeNormals, pShapeBinormals, pShapeTangents,
-                                                   resources.colorAlloc.m_pData, 0, 0, 0, 0, 0, false);
+                                                   resources.VertColors.m_pData, 0, 0, 0, 0, 0, false);
         }
         apParent->AttachChild(pShape, true);
 
@@ -722,15 +722,15 @@ void CreateInstance(NiNode* apParent, const GenerationParams& arParams, const BS
                 pMaterial->spNormalTexture = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
             }
             NiPoint2 texCoordScaleC(arParams.fNumTiles, 1.0f);
-            pShader->pMaterial->texCoordScale[0] = texCoordScaleC;
-            pShader->pMaterial->texCoordScale[1] = texCoordScaleC;
+            pShader->pMaterial->kTexCoordScale[0] = texCoordScaleC;
+            pShader->pMaterial->kTexCoordScale[1] = texCoordScaleC;
             pShader->SetFlag(37, true);
             pShader->SetFlag(9, true);
             if (bAnimated || aForceAnimatedSpline)
             {
                 pShader->SetFlag(60, true);
                 pShader->SetFlag(61, true);
-                static_cast<BSGrassShaderProperty*>(pShader)->fWaveRate = arParams.fFlexibility;
+                static_cast<BSGrassShaderProperty*>(pShader)->fWavePeriod = arParams.fFlexibility;
             }
             pShader->MakeValidForRendering(pShape);
             pShader->SetupGeometry(pShape);

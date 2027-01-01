@@ -86,7 +86,7 @@ struct Arg1;
 struct NiMeshParticleSystem
 {
 	char pad00[0x1a0];
-	unsigned int u1a0;
+	unsigned int m_fTime;
 	unsigned char m_bUpdateControllers;
     void CopyMembers(Arg1* apArg1);
 };
@@ -94,8 +94,8 @@ struct NiMeshParticleSystem
 struct Arg1
 {
 	char pad00[0x1a0];
-	unsigned int u1a0;
-	unsigned char u1a4;
+	unsigned int m_fTime;
+	unsigned char m_bUpdateControllers;
 };
 
 void NiParticleSystem_CopyMembers();
@@ -103,9 +103,9 @@ void NiParticleSystem_CopyMembers();
 void NiMeshParticleSystem::CopyMembers(Arg1* pkDest)
 {
 	NiParticleSystem_CopyMembers();
-	pkDest->u1a0 = u1a0;
+	pkDest->m_fTime = m_fTime;
 	unsigned char u1a42 = m_bUpdateControllers;
-	pkDest->u1a4 = (unsigned char)u1a42;
+	pkDest->m_bUpdateControllers = (unsigned char)u1a42;
 }
 }   // namespace ns_NiMeshParticleSystem_CopyMembers
 
@@ -202,8 +202,8 @@ extern const NiRTTI NiPSysUpdateCtlr_ms_RTTI;
 class NiUpdateData
 {
 public:
-    float m_time;
-    NiCamera* m_updateContext;
+    float fTime;
+    NiCamera* pCamera;
     union {
         unsigned int m_flags;
         struct {
@@ -228,7 +228,7 @@ class NiTimeController
     unsigned char controllerState[0x38];
 
 public:
-    NiTimeController* m_next;
+    NiTimeController* m_spNext;
     const NiRTTI* GetRTTI() const { return m_virtuals->GetRTTI(this); }
     void Update(NiUpdateData& data) { m_virtuals->Update(this, data); }
 };
@@ -244,7 +244,7 @@ class NiProperty
     unsigned char namedObjectState[0x10];
 
 public:
-    NiTimeController* m_controllers;
+    NiTimeController* m_spControllers;
     void UpdateControllers(NiUpdateData& data) { m_virtuals->UpdateControllers(this, data); }
 };
 
@@ -262,13 +262,13 @@ class NiMeshParticleSystem
     void UpdateWorldData(NiUpdateData* data) { GetVirtuals().UpdateWorldData(this, data); }
 
     unsigned char namedObjectState[0x10];
-    NiTimeController* m_controllers;
+    NiTimeController* m_spControllers;
     unsigned char geometryState[0x110];
     NiProperty* m_alphaProperty;
     NiProperty* m_shaderProperty;
     unsigned char particleSystemState[0x60];
-    float m_lastUpdateTime;
-    bool m_lastUpdateControllers;
+    float m_fTime;
+    bool m_bUpdateControllers;
 
 public:
     virtual void UpdateDownwardPass(NiUpdateData& data, unsigned int flags);
@@ -285,12 +285,12 @@ void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned
 
     NiTimeController* deferred = nullptr;
     if ((*reinterpret_cast<const unsigned char*>(&UpdateData.m_flags) & 1) != 0) {
-        if (m_shaderProperty && m_shaderProperty->m_controllers)
+        if (m_shaderProperty && m_shaderProperty->m_spControllers)
             m_shaderProperty->UpdateControllers(UpdateData);
-        if (m_alphaProperty && m_alphaProperty->m_controllers)
+        if (m_alphaProperty && m_alphaProperty->m_spControllers)
             m_alphaProperty->UpdateControllers(UpdateData);
 
-        for (NiTimeController* pkControl = m_controllers; pkControl; pkControl = pkControl->m_next) {
+        for (NiTimeController* pkControl = m_spControllers; pkControl; pkControl = pkControl->m_spNext) {
             const NiRTTI* type = pkControl->GetRTTI();
             if (type) {
                 do {
@@ -314,8 +314,8 @@ void NiMeshParticleSystem::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned
     }
 
     UpdateWorldBound();
-    m_lastUpdateTime = UpdateData.m_time;
-    m_lastUpdateControllers = UpdateData.m_updateControllers;
+    m_fTime = UpdateData.fTime;
+    m_bUpdateControllers = UpdateData.m_updateControllers;
 }
 }   // namespace ns_NiMeshParticleSystem_UpdateDownwardPass
 
@@ -337,16 +337,16 @@ uint32_t NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, NiUpdate
 
 // @f4 0x141c616f0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:128
 struct ParticleOperation {
-    uint32_t count;
+    uint32_t fTime;
     char base[0xc];
-    uint32_t flags;
+    uint32_t Flags;
 
-    bool UsesExistingMesh() const { return (flags >> 1) & 1; }
+    bool UsesExistingMesh() const { return (Flags >> 1) & 1; }
 };
 
 struct MeshParticleSystem {
     char base[0x1a0];
-    uint32_t meshCount;
+    uint32_t m_fTime;
 };
 
 extern void NiParticleSystem_UpdateRigidDownwardPass(MeshParticleSystem*, ParticleOperation*, void*);
@@ -354,12 +354,12 @@ extern void NiParticleSystem_UpdateRigidDownwardPass(MeshParticleSystem*, Partic
 void NiMeshParticleSystem_UpdateRigidDownwardPass(MeshParticleSystem* system, ParticleOperation* operation, void* context)
 {
     if (operation->UsesExistingMesh()) {
-        operation->flags |= 1u << 16;
+        operation->Flags |= 1u << 16;
         return;
     }
 
     NiParticleSystem_UpdateRigidDownwardPass(system, operation, context);
-    system->meshCount = operation->count;
+    system->m_fTime = operation->fTime;
 }
 
 // @f4 0x141c61740  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:143
@@ -514,9 +514,9 @@ public:
     Float3 m_v2;
     int    m_n2;
     Float3 m_v3;
-    int    m_n3;
-    int    m_n4;
-    int    m_n5;
+    int    m_kWorld_m_Translate_x;
+    int    m_kWorld_m_Translate_y;
+    int    m_kWorld_m_Translate_z;
     float  m_kWorld_m_fScale;
 private:
     char padTail[0xb0];
@@ -620,9 +620,9 @@ void NiMeshParticleSystem::UpdateWorldData(NiUpdateData* apData)
         pkMesh->m_v3.z = z3 * 1.0f;
     }
 
-    pkMesh->m_kLocal_m_Translate_x = m_n3;
-    pkMesh->m_kLocal_m_Translate_y = m_n4;
-    pkMesh->m_kLocal_m_Translate_z = m_n5;
+    pkMesh->m_kLocal_m_Translate_x = m_kWorld_m_Translate_x;
+    pkMesh->m_kLocal_m_Translate_y = m_kWorld_m_Translate_y;
+    pkMesh->m_kLocal_m_Translate_z = m_kWorld_m_Translate_z;
     _mm_store_ss(&pkMesh->m_kLocal_m_fScale, _mm_and_ps(_mm_load_ss(&m_kWorld_m_fScale),
         _mm_castsi128_ps(_mm_set1_epi32(0x7fffffff))));
 
@@ -716,7 +716,7 @@ struct NiMeshParticleSystem {
     uint64_t unk158;  // 158
     uint64_t m_spModelData;  // 160
     uint64_t unk168;  // 168
-    Inner part;  // 170
+    Inner m_kModifierList_m_pkHead;  // 170
 
     void NiParticles_dtor();
     void NiMeshParticleSystem_dtor();
@@ -724,7 +724,7 @@ struct NiMeshParticleSystem {
 
 void NiMeshParticleSystem::NiMeshParticleSystem_dtor()
 {
-    part.NiTPointerListBase_RemoveAll_NiPSysModifier();
+    m_kModifierList_m_pkHead.NiTPointerListBase_RemoveAll_NiPSysModifier();
     NiParticles_dtor();
 }
 }   // namespace ns_NiMeshParticleSystem_dtor

@@ -62,11 +62,11 @@ public:
 
 template <class T> class BSTSmartPointer {
 public:
-  T *ptr;
+  T *pPtr;
   void reset() throw() {
-    if (ptr) {
-      T *old = ptr;
-      ptr = 0;
+    if (pPtr) {
+      T *old = pPtr;
+      pPtr = 0;
       old->DecRefCount();
     }
   }
@@ -136,15 +136,15 @@ void Explosion::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
 
 // BSTArray_Add_Manager: appends a pair of a 32-bit value and a float to a BSTArray.
 struct PointerHandle {
-    PointerHandle() : value(0) {}
-    PointerHandle(const PointerHandle& rhs) : value(rhs.value) {}
+    PointerHandle() : iBits(0) {}
+    PointerHandle(const PointerHandle& rhs) : iBits(rhs.iBits) {}
     PointerHandle& operator=(const PointerHandle& rhs)
     {
-        value = rhs.value;
+        iBits = rhs.iBits;
         return *this;
     }
 
-    uint32_t value;
+    uint32_t iBits;
 };
 
 struct ArrayElement {

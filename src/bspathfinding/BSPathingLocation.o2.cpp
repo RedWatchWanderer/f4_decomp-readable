@@ -13,33 +13,33 @@ class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 
 void BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(void* p);
 
-class Source {
+class BSPathingLocation {
 public:
     bool Fill(ScrapArray* out);
 
     void* pad0;
     void* pad1;
-    void* item;
-    void* other;
+    void* pNavMesh;
+    void* pNavMeshes;
 };
 
-bool Source::Fill(ScrapArray* arRetInfos)
+bool BSPathingLocation::Fill(ScrapArray* arRetInfos)
 {
     if (arRetInfos->data) {
         arRetInfos->size = 0;
     }
-    if (item) {
+    if (pNavMesh) {
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(arRetInfos);
         uint32_t index = arRetInfos->AddUninitialized(functor, arRetInfos->capacity, 8);
         if (index != 0xffffffff) {
             void** slot = (void**)((uint8_t*)arRetInfos->data + (uint64_t)index * 8);
             if (slot) {
-                *slot = item;
+                *slot = pNavMesh;
             }
         }
     } else {
-        if (other) {
-            BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(other);
+        if (pNavMeshes) {
+            BSTArray_CopyTo_BSNavmeshInfo_BSPathingLocation(pNavMeshes);
         }
     }
     return arRetInfos->size != 0;

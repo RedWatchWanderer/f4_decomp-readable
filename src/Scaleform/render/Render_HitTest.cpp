@@ -329,14 +329,14 @@ template void Scaleform::Render::Math2D::SubdivideQuadCurve<Scaleform::Render::M
 
 // @f4 0x1423968c0  Scaleform/kernel/sf_arraystaticbuff.h:38
 namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Math2D_QuadCoord_32_2_dtor {
-struct Object
+struct Scaleform_ArrayStaticBuffPOD
 {
     uint8_t unknown000[0x8];
-    void* unknown008;
-    uint8_t DestroyArena[0x8];
+    void* Size;
+    uint8_t Reserved[0x8];
     void* unknown018;
     uint8_t CreateHeap[0x1f8];
-    void* unknown218;
+    void* Data;
 };
 
 struct MemoryHeap
@@ -358,20 +358,20 @@ struct MemoryHeap
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Math2D_QuadCoord_32_2_dtor(Object* object)
+void Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Math2D_QuadCoord_32_2_dtor(Scaleform_ArrayStaticBuffPOD* object)
 {
-    void* current = object->unknown218;
+    void* current = object->Data;
     void* head = &object->unknown018;
     if (current != head)
     {
         Scaleform_Memory_pGlobalHeap->Free(current);
-        object->unknown218 = head;
-        object->unknown008 = 0;
+        object->Data = head;
+        object->Size = 0;
     }
     else
     {
-        object->unknown218 = head;
-        object->unknown008 = 0;
+        object->Data = head;
+        object->Size = 0;
     }
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Scaleform_Render_Math2D_QuadCoord_32_2_dtor
@@ -382,7 +382,7 @@ struct QuadCurvePath
 {
     uint8_t unknown000[0x8];
     void* Quads_Size;
-    uint8_t DestroyArena[0x8];
+    uint8_t Quads_Reserved[0x8];
     void* unknown018;
     uint8_t CreateHeap[0x1f8];
     void* Quads_Data;
@@ -580,14 +580,14 @@ int CheckQuadraticIntersection(int styleCount, float x1, float y1, float x2, flo
 
 // @f4 0x142397180  Scaleform/kernel/sf_arraystaticbuff.h:43
 namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_Math2D {
-struct Object
+struct Scaleform_ArrayStaticBuffPOD
 {
     uint8_t unknown000[0x8];
-    void* unknown008;
-    uint8_t DestroyArena[0x8];
+    void* Size;
+    uint8_t Reserved[0x8];
     void* unknown018;
     uint8_t CreateHeap[0x1f8];
-    void* unknown218;
+    void* Data;
 };
 
 struct MemoryHeap
@@ -609,20 +609,20 @@ struct MemoryHeap
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_ArrayStaticBuffPOD_Clear_Math2D(Object* object)
+void Scaleform_ArrayStaticBuffPOD_Clear_Math2D(Scaleform_ArrayStaticBuffPOD* object)
 {
-    void* current = object->unknown218;
+    void* current = object->Data;
     void* head = &object->unknown018;
     if (current != head)
     {
         Scaleform_Memory_pGlobalHeap->Free(current);
-        object->unknown218 = head;
-        object->unknown008 = 0;
+        object->Data = head;
+        object->Size = 0;
     }
     else
     {
-        object->unknown218 = head;
-        object->unknown008 = 0;
+        object->Data = head;
+        object->Size = 0;
     }
 }
 }   // namespace ns_Scaleform_ArrayStaticBuffPOD_Clear_Math2D
@@ -975,13 +975,13 @@ struct MemoryHeap {
 
 extern "C" extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-struct QuadCoord { uint32_t a, b, c, d; };
+struct QuadCoord { uint32_t cx, cy, ax, ay; };
 
 struct ArrayStaticBuffPOD {
     MemoryHeap* pHeap;
     size_t Size;
     size_t Reserved;
-    QuadCoord StaticBuff[32];
+    QuadCoord Static[32];
     QuadCoord* Data;
 
     void PushBack(const QuadCoord& val);
@@ -990,7 +990,7 @@ struct ArrayStaticBuffPOD {
 // src: PC_PDB_2019 0x142397950
 void ArrayStaticBuffPOD::PushBack(const QuadCoord& val) {
     if (Size < 32) {
-        StaticBuff[Size++] = val;
+        Static[Size++] = val;
         return;
     }
     if (Size == 32) {
@@ -1002,7 +1002,7 @@ void ArrayStaticBuffPOD::PushBack(const QuadCoord& val) {
             newData = static_cast<QuadCoord*>(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, Reserved * sizeof(QuadCoord), 0));
         }
         Data = newData;
-        memcpy(newData, StaticBuff, sizeof(StaticBuff));
+        memcpy(newData, Static, sizeof(Static));
     } else if (Size >= Reserved) {
         Reserved *= 2;
         Data = static_cast<QuadCoord*>(Scaleform_Memory_pGlobalHeap->Realloc(Data, Reserved * sizeof(QuadCoord)));

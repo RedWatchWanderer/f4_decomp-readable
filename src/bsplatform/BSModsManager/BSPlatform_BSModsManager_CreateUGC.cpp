@@ -68,10 +68,10 @@ public:
 
 class BSModsManager {
     void CreateUGCSyncCallback(BNetResult aeRes, uint64_t auiReqId, const char* apStr, BNetResult* apOutRes, BSStringT<char, -1, DynamicMemoryManagementPol>* apOutId);
-    bool IsReady() const { return pPlatform && pPlatform->bInitialized && pAccountMgr && pAccountMgr->IsLoggedIn(true); }
+    bool IsReady() const { return pParent && pParent->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true); }
 public:
-    BSBethesdaPlatform* pPlatform;
-    BSBNetAccountManager* pAccountMgr;
+    BSBethesdaPlatform* pParent;
+    BSBNetAccountManager* pAccountManager;
 
     uint64_t CreateUGCAsync(const BSUserContent& arContent, Fn_t aCb);
     BNetResult CreateUGC(const BSUserContent& arContent, BSStringT<char, -1, DynamicMemoryManagementPol>& arOutId);
@@ -84,7 +84,7 @@ BNetResult BSModsManager::CreateUGC(const BSUserContent& arContent, BSStringT<ch
     arContentId.Clear();
     if (IsReady()) {
         uint64_t uirequestId = CreateUGCAsync(arContent, std::bind(&BSModsManager::CreateUGCSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eresult, &arContentId));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
         return eresult;
     }
     return static_cast<BNetResult>(7);

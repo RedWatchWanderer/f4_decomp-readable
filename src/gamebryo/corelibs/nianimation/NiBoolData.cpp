@@ -135,17 +135,17 @@ struct NiBinaryStream {
     }
 };
 
-struct Archive {
+struct NiStream {
     unsigned char archiveState[0x3a0];
-    NiBinaryStream* input;
+    NiBinaryStream* m_pkOstr;
 
-    void ReadUInt32(void* value) { input->ReadUInt32(value); }
+    void ReadUInt32(void* value) { m_pkOstr->ReadUInt32(value); }
 };
 
 struct SerializedBuffer {
-    uint32_t count;
-    void* entries;
-    int32_t type;
+    uint32_t m_uiNumKeys;
+    void* m_pkKeys;
+    int32_t m_eType;
 };
 
 struct NiBoolData {
@@ -155,20 +155,20 @@ struct NiBoolData {
     SerializedBuffer buffer;
 };
 
-typedef void (*BufferReader)(Archive*, void*, uint32_t);
+typedef void (*BufferReader)(NiStream*, void*, uint32_t);
 
 extern "C" {
     extern BufferReader NiAnimationKey_ms_saves_30[];
-    void NiObject_SaveBinary(NiBoolData*, Archive*);
+    void NiObject_SaveBinary(NiBoolData*, NiStream*);
 }
 
-void NiBoolData_SaveBinary(NiBoolData* record, Archive* kStream)
+void NiBoolData_SaveBinary(NiBoolData* record, NiStream* kStream)
 {
     NiObject_SaveBinary(record, kStream);
-    kStream->ReadUInt32(&record->buffer.count);
-    if (record->buffer.count > 0) {
-        kStream->ReadUInt32(&record->buffer.type);
-        NiAnimationKey_ms_saves_30[record->buffer.type](kStream, record->buffer.entries, record->buffer.count);
+    kStream->ReadUInt32(&record->buffer.m_uiNumKeys);
+    if (record->buffer.m_uiNumKeys > 0) {
+        kStream->ReadUInt32(&record->buffer.m_eType);
+        NiAnimationKey_ms_saves_30[record->buffer.m_eType](kStream, record->buffer.m_pkKeys, record->buffer.m_uiNumKeys);
     }
 }
 }   // namespace ns_NiBoolData_SaveBinary
@@ -281,7 +281,7 @@ NiBoolData* NiBoolData_CreateObject()
 
 // @f4 0x141c33890  gamebryo/corelibs/nianimation/NiBoolData.cpp:30
 namespace ns_NiBoolData_ReplaceAnim {
-typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes_30[];extern unsigned char NiAnimationKey_ms_keysizes_30[];struct NiBoolData{void* field00;void* field08;unsigned count,field14;void* keys;int type;unsigned char stride;void NiBoolData_ReplaceAnim(void*,unsigned,int);};void NiBoolData::NiBoolData_ReplaceAnim(void* pkKeys,unsigned uiNumKeys,int eType){if(keys)NiAnimationKey_ms_deletes_30[type](keys);if(pkKeys&&uiNumKeys){unsigned char s=NiAnimationKey_ms_keysizes_30[eType];stride=s;count=uiNumKeys;keys=pkKeys;type=eType;}else{count=0;keys=0;type=0;stride=0;}}
+typedef void(*DeleteKeys)(void*);extern DeleteKeys NiAnimationKey_ms_deletes_30[];extern unsigned char NiAnimationKey_ms_keysizes_30[];struct NiBoolData{void* field00;void* field08;unsigned m_uiNumKeys,field14;void* m_pkKeys;int m_eType;unsigned char m_ucKeySize;void NiBoolData_ReplaceAnim(void*,unsigned,int);};void NiBoolData::NiBoolData_ReplaceAnim(void* pkKeys,unsigned uiNumKeys,int eType){if(m_pkKeys)NiAnimationKey_ms_deletes_30[m_eType](m_pkKeys);if(pkKeys&&uiNumKeys){unsigned char s=NiAnimationKey_ms_keysizes_30[eType];m_ucKeySize=s;m_uiNumKeys=uiNumKeys;m_pkKeys=pkKeys;m_eType=eType;}else{m_uiNumKeys=0;m_pkKeys=0;m_eType=0;m_ucKeySize=0;}}
 }   // namespace ns_NiBoolData_ReplaceAnim
 
 // @f4 0x141c33960  gamebryo/corelibs/nianimation/NiBoolData.cpp:63
@@ -307,7 +307,7 @@ void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, floa
 namespace ns_NiBoolData_GetSequenceData {
 struct NiRefObject;
 struct NiBoolData;
-struct Object3;
+struct NiPointer_NiBoolData;
 struct Object4;
 struct Object5;
 
@@ -321,16 +321,16 @@ struct NiRefObject
 struct NiBoolData
 {
     uint8_t pad0[0x10];
-    int m10;
+    int m_uiNumKeys;
     uint8_t pad14[0x4];
-    void* m18;
-    int m20;
-    void GetSequenceData(float apArg2, float apArg3, Object3* apArg4);
+    void* m_pkKeys;
+    int m_eType;
+    void GetSequenceData(float apArg2, float apArg3, NiPointer_NiBoolData* apArg4);
 };
 
-struct Object3
+struct NiPointer_NiBoolData
 {
-    Object5* m0;
+    Object5* m_pObject;
 };
 
 struct Object4
@@ -351,7 +351,7 @@ extern "C" void* NiObject_CreateDeepCopy(void*, void*, float, void*);
 extern "C" void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 extern "C" void* NiBoolData_ReplaceAnim(void*, void*, int, int);
 
-void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg4)
+void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiBoolData* apArg4)
 {
     NiRefObject* spDeepCopy;
     int uiNewNumKeys;
@@ -363,26 +363,26 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, Object3* apAr
     {
         _InterlockedIncrement((long*)&value8->m_uiRefCount);
     }
-    if (m10 != 0)
+    if (m_uiNumKeys != 0)
     {
-        int value2 = m10;
-        void* value3 = m18;
-        int value4 = m20;
+        int value2 = m_uiNumKeys;
+        void* value3 = m_pkKeys;
+        int value4 = m_eType;
         (&pkNewKeys)[0] = 0;
         (&uiNewNumKeys)[0] = 0;
         NiAnimationKey_CopySequence(NiAnimationKey::BOOLKEY, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
-        NiBoolData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m20);
+        NiBoolData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
-    if (apArg4->m0 != (void*)value8)
+    if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m0;
+        Object5* value10 = apArg4->m_pObject;
         if (value8 != 0)
         {
-            void* value9 = apArg4->m0;
+            void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
             value10 = (Object5*)value9;
         }
-        (&apArg4->m0)[0] = (Object5*)value8;
+        (&apArg4->m_pObject)[0] = (Object5*)value8;
         if (value10 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
@@ -430,19 +430,19 @@ struct Base_NiObject_ctor
 };
 struct NiBoolData : Base_NiObject_ctor
 {
-    unsigned int count;
-    NiBoolKey* keys;
-    int type;
-    unsigned char typeByte;
+    unsigned int m_uiNumKeys;
+    NiBoolKey* m_pkKeys;
+    int m_eType;
+    unsigned char m_ucKeySize;
     NiBoolData() throw();
 };
 // src: RTTI vtable.
 NiBoolData::NiBoolData() throw()
 {
-    count = 0;
-    keys = 0;
-    type = 0;
-    typeByte = 0;
+    m_uiNumKeys = 0;
+    m_pkKeys = 0;
+    m_eType = 0;
+    m_ucKeySize = 0;
 }
 
 // @f4 0x141c33b70  gamebryo/corelibs/nimain/nismartpointer.h:143
@@ -548,7 +548,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -559,7 +559,7 @@ struct Object {
 
 void Object::NiPointer_NiBoolData_Release(NiBoolData* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }

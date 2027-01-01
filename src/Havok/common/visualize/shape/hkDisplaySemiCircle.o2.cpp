@@ -40,11 +40,11 @@ protected:
     float m_thetaMin;
     float m_thetaMax;
     float m_radius;
-    int m_numSteps;
+    int m_numSegments;
 };
 
 void hkDisplaySemiCircle::generatePoints(hkArray<hkVector4f, hkContainerHeapAllocator>& points) {
-    float step = (m_thetaMax - m_thetaMin) / (float)m_numSteps;
+    float step = (m_thetaMax - m_thetaMin) / (float)m_numSegments;
     hkMatrix3f rot;
     hkRotationf_setAxisAngle_float(&rot, m_normal, m_thetaMin);
 
@@ -56,7 +56,7 @@ void hkDisplaySemiCircle::generatePoints(hkArray<hkVector4f, hkContainerHeapAllo
 
     hkRotationf_setAxisAngle_float(&rot, m_normal, step);
 
-    int n = m_numSteps + 2;
+    int n = m_numSegments + 2;
     int cap = points.m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int newCap = n;
@@ -68,7 +68,7 @@ void hkDisplaySemiCircle::generatePoints(hkArray<hkVector4f, hkContainerHeapAllo
     points.m_size = n;
     points.m_data[0].m_quad = startPos.m_quad;
 
-    for (int i = 0; i <= m_numSteps; ++i) {
+    for (int i = 0; i <= m_numSegments; ++i) {
         hkVector4f next;
         next.m_quad = _mm_sub_ps(startPos.m_quad, m_center.m_quad);
         next.setRotatedDir(rot, next);

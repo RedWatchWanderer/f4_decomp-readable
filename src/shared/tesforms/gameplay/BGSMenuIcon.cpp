@@ -94,9 +94,9 @@ public:
     template <class T> bool GetChunkDataStructStream(T& data);
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -244,9 +244,9 @@ bool BGSMenuIcon::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_chunkSize);
+            apFile->TESFile_GetChunkData_uint(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -483,13 +483,13 @@ ENUM_FORM_ID GetBGSMenuIconFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404b4cf0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMenuIcon_10_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSMenuIcon_10 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSMenuIcon_10_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSMenuIcon_10_GetFormName(ConcreteFormFactory_BGSMenuIcon_10* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSMenuIcon_10_GetFormName
 
@@ -505,13 +505,13 @@ OBJECT_CATEGORY_TYPE GetBGSMenuIconFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1404b4d10  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSMenuIcon_10_37_9 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName(ConcreteObjectFormFactory_BGSMenuIcon_10_37_9* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName
 

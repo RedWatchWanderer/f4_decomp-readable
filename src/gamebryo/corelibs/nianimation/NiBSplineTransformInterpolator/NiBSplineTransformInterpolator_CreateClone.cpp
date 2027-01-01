@@ -58,12 +58,12 @@ public:
 class NiQuatTransform
 {
 public:
-    NiPoint3 kUnknown00; // meaning unknown
-    float fUnknown0C; // meaning unknown
-    float fUnknown10; // meaning unknown
-    float fUnknown14; // meaning unknown
-    float fUnknown18; // meaning unknown
-    float fUnknown1C; // meaning unknown
+    NiPoint3 m_kTranslate; // meaning unknown
+    float m_kRotate_m_fW; // meaning unknown
+    float m_kRotate_m_fX; // meaning unknown
+    float m_kRotate_m_fY; // meaning unknown
+    float m_kRotate_m_fZ; // meaning unknown
+    float m_fScale; // meaning unknown
 };
 
 

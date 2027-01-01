@@ -80,11 +80,11 @@ struct BSOcclusionBox
 struct Arg1
 {
 	char pad00[0x54];
-	unsigned char u54;
+	unsigned char bDirtyVertices;
 	char pad55[0xb];
-	unsigned int u60;
-	unsigned int u64;
-	unsigned int u68;
+	unsigned int kHalfExtents_x;
+	unsigned int kHalfExtents_y;
+	unsigned int kHalfExtents_z;
 };
 
 void BSOcclusionShape_CopyMembers();
@@ -92,11 +92,11 @@ void BSOcclusionShape_CopyMembers();
 void BSOcclusionBox::CopyMembers(Arg1* pDest)
 {
 	BSOcclusionShape_CopyMembers();
-	pDest->u60 = u60;
-	pDest->u64 = u64;
+	pDest->kHalfExtents_x = u60;
+	pDest->kHalfExtents_y = u64;
 	unsigned int u682 = kHalfExtents_z;
-	pDest->u68 = u682;
-	pDest->u54 = 1;
+	pDest->kHalfExtents_z = u682;
+	pDest->bDirtyVertices = 1;
 }
 }   // namespace ns_BSOcclusionBox_CopyMembers
 
@@ -206,7 +206,7 @@ struct BSOcclusionBox
     const void* const* dispatch;
     uint32_t m_uiRefCount;
     uint8_t occlusionState[0x1c0];
-    BSMultiBoundShape* geometry;
+    BSMultiBoundShape* pMBShape;
 
     void BSOcclusionBox_dtor();
 };
@@ -214,7 +214,7 @@ struct BSOcclusionBox
 void BSOcclusionBox::BSOcclusionBox_dtor()
 {
     dispatch = BSOcclusionBox_vftable;
-    delete geometry;
+    delete pMBShape;
     dispatch = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }

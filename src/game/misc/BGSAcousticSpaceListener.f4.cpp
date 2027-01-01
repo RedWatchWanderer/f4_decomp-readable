@@ -29,12 +29,12 @@ extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[
 // Hands out array blocks from the thread's scrap heap.
 class BSScrapArrayAllocator {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(nullptr), data(nullptr), capacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(nullptr), pBuffer(nullptr), uiAllocSize(0) {}
     void Deallocate();
 
     ScrapHeap* pScrapHeap;
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 // The scrap allocator's functor as the array code builds it: the destructor puts the base vtable back.
@@ -65,7 +65,7 @@ public:
     explicit BSScrapArray(uint32_t auiCount) { BSTArrayBase_InitialReserve(this, ScrapAllocatorFunctorBase(this), auiCount, sizeof(T)); }
     ~BSScrapArray()
     {
-        if (this->data) {
+        if (this->pBuffer) {
             BSScrapArrayAllocator::Deallocate();
             size = 0;
         }
@@ -73,10 +73,10 @@ public:
 
     void push_back(T aItem)
     {
-        uint32_t index = AddUninitialized(ScrapAllocatorFunctor(this), this->capacity, sizeof(T));
-        new (&static_cast<T*>(this->data)[index]) T(aItem);
+        uint32_t index = AddUninitialized(ScrapAllocatorFunctor(this), this->uiAllocSize, sizeof(T));
+        new (&static_cast<T*>(this->pBuffer)[index]) T(aItem);
     }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->pBuffer)[auiIndex]; }
 };
 
 template <uint32_t BufferSize>
@@ -222,7 +222,7 @@ public:
 
 struct BSHandleRefObject {
     void** m_vtable;
-    volatile long m_refCount;
+    volatile long m_uiRefCount;
 };
 
 class TESObjectREFR {
@@ -308,7 +308,7 @@ public:
 
 static inline void releaseRef(TESObjectREFR* pRef) throw() {
     BSHandleRefObject* rc = &pRef->m_refObject;
-    long prev = _InterlockedExchangeAdd(&rc->m_refCount, -1);
+    long prev = _InterlockedExchangeAdd(&rc->m_uiRefCount, -1);
     if (((prev - 1) & 0x3ff) == 0)
         ((void (*)(BSHandleRefObject*))rc->m_vtable[1])(rc);
 }

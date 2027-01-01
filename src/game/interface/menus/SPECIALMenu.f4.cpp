@@ -259,21 +259,21 @@ class IMenu;
 void GameMenuBase_dtor(IMenu* menu);
 
 struct Value {
-    bool IsManaged() const { return (flags >> 6) & 1; }
+    bool IsManaged() const { return (Type >> 6) & 1; }
     __forceinline void Clear() {
         if (IsManaged()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(data, this, allocator);
-            data = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue);
+            pObjectInterface = 0;
         }
-        flags = 0;
+        Type = 0;
     }
     __forceinline ~Value() { Clear(); }
 
-    void* data;
-    uint32_t flags;
+    void* pObjectInterface;
+    uint32_t Type;
     uint32_t unk0c;
-    void* allocator;
-    uint64_t unk18;
+    void* mValue;
+    uint64_t DataAux;
 };
 
 
@@ -319,14 +319,14 @@ class SPECIALMenu : public GameMenuBase {
 public:
     __forceinline virtual ~SPECIALMenu() {
         ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
-        BSSoundHandle_Stop(reinterpret_cast<MenuTimer*>(&timer));
+        BSSoundHandle_Stop(reinterpret_cast<MenuTimer*>(&hPerkSound));
         SendHUDMessage_PopHudMode(HUDMode_QSpecialMode());
-        texture.Clear();
+        DataArray.Clear();
     }
 
-    Value texture;
-    uint64_t timer;
-    OwnedPointer owned;
+    Value DataArray;
+    uint64_t hPerkSound;
+    OwnedPointer pBackgroundBrackets_mc;
 };
 
 // src: RTTI (SPECIALMenu dtor body, non-deleting)
@@ -605,7 +605,7 @@ void SPECIALMenu::OnVirtualKeyboardCancel()
 namespace ns_SPECIALMenu_InitMenu {
 struct Value;
 struct TESForm;
-struct BSString;
+struct BSStringT_char_1;
 
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -617,7 +617,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, Value
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* data, const char* name, const Value* val, bool isDisplayObject);
 bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const Value* val);
 const char* ActorValueInfo_GetActorValueName(TESForm* form);
-void TESDescription_GetDescription(void* description, BSString* out, TESForm* parent);
+void TESDescription_GetDescription(void* description, BSStringT_char_1* out, TESForm* parent);
 
 static inline void HeapFree(void* mem) {
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -632,75 +632,75 @@ struct ActorValueList {
 
 ActorValueList* BSTSingletonImplicit_ActorValue_QInstance();
 
-struct BSString {
-    char* data;
-    uint16_t length;
-    uint16_t capacity;
+struct BSStringT_char_1 {
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
-    BSString() : data(0), length(0), capacity(0) {}
+    BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
 
-    ~BSString() {
-        if (data) {
-            HeapFree(data);
-            data = 0;
+    ~BSStringT_char_1() {
+        if (pString) {
+            HeapFree(pString);
+            pString = 0;
         }
     }
 
     const char* c_str() const {
-        return data ? data : "";
+        return pString ? pString : "";
     }
 };
 
 struct Value {
     void* pObjectInterface;
-    uint32_t type;
+    uint32_t Type;
     union {
         const char* pString;
         void* pData;
-    } value;
-    void* dataAux;
+    } mValue;
+    void* DataAux;
 
-    Value() : pObjectInterface(0), type(0) {}
+    Value() : pObjectInterface(0), Type(0) {}
 
     ~Value() {
         if (IsManagedValue()) {
             ReleaseManagedValue();
         }
-        type = 0;
+        Type = 0;
     }
 
     bool IsManagedValue() const {
-        return (bool)((type >> 6) & 1);
+        return (bool)((Type >> 6) & 1);
     }
 
     void ReleaseManagedValue() {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
         pObjectInterface = 0;
     }
 
     bool IsArray() const {
-        return (type & 0x8F) == 9;
+        return (Type & 0x8F) == 9;
     }
 
     bool IsDisplayObject() const {
-        return (type & 0x8F) == 0x0A;
+        return (Type & 0x8F) == 0x0A;
     }
 
     Value& operator=(const char* str) {
         if (IsManagedValue()) {
             ReleaseManagedValue();
         }
-        type = 6;
-        value.pString = str;
+        Type = 6;
+        mValue.pString = str;
         return *this;
     }
 
     bool SetMember(const char* name, const Value& val) {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.pData, name, &val, IsDisplayObject());
     }
 
     bool PushBack(const Value& val) {
-        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
+        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, mValue.pData, &val);
     }
 };
 
@@ -708,7 +708,7 @@ struct SPECIALMenu {
     uint8_t pad00[0x40];
     void* pUIMovie;
     uint8_t pad48[0xA0];
-    uint8_t intro[8];
+    uint8_t DataArray_pObjectInterface[8];
     void InitMenu(Value* list);
 };
 
@@ -717,9 +717,9 @@ void SPECIALMenu::InitMenu(Value* arDataArray) {
     if (arDataArray->IsArray()) {
         Value newItemObj;
         Value tempVal;
-        BSString cdesc;
+        BSStringT_char_1 cdesc;
 
-        Scaleform_GFx_Value_operator_assign(intro);
+        Scaleform_GFx_Value_operator_assign(DataArray_pObjectInterface);
 
         Scaleform_GFx_Movie_CreateObject(pUIMovie, &newItemObj, 0, 0, 0);
         tempVal = "$SpecialIntroText";
@@ -1047,8 +1047,8 @@ public:
 namespace SPECIALMenuEvent {
 struct NameChangedEvent // src: PC_PDB_2019 0x140bbb240, with fields inferred from the notification
 {
-    const char* name;
-    bool accepted;
+    const char* pFullName;
+    bool bCommitted;
 };
 }
 
@@ -1187,8 +1187,8 @@ void SPECIALMenu::TryAccept()
     else
     {
         SPECIALMenuEvent::NameChangedEvent event;
-        event.name = pPlayer_2->GetBaseFullName();
-        event.accepted = true;
+        event.pFullName = pPlayer_2->GetBaseFullName();
+        event.bCommitted = true;
         SPECIALMenuEvent_QSource().Notify(event);
 
         UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;

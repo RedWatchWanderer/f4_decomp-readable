@@ -42,10 +42,10 @@ public:
 class __declspec(align(16)) NiFrustumPlanes
 {
 public:
-    NiFrustumPlanes() : m_uiActivePlanes(0x3f), uiUnknown64(0x3f) {}
-    NiPlane m_akPlanes[6]; // One plane per frustum face.
+    NiFrustumPlanes() : m_uiActivePlanes(0x3f), m_uiBasePlaneStates(0x3f) {}
+    NiPlane m_akCullingPlanes[6]; // One plane per frustum face.
     unsigned int m_uiActivePlanes; // Name inferred from DisablePlane.
-    unsigned int uiUnknown64; // meaning unknown
+    unsigned int m_uiBasePlaneStates; // meaning unknown
 };
 
 

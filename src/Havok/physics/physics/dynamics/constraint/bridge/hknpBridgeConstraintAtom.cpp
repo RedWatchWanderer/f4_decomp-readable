@@ -95,11 +95,11 @@ struct hknpMalleableConstraintData
 {
     uint64_t* vtable;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_userData;
+    uint64_t m_constraintData;
     hknpBridgeConstraintAtom sub;
-    uint8_t flag;
-    float value;
+    uint8_t m_wantsRuntime;
+    float m_strength;
 };
 
 void hkpWrappedConstraintData_ctor_hkpConstraintData(void* self, void* arg2);
@@ -112,8 +112,8 @@ hknpMalleableConstraintData* hknpMalleableConstraintData_ctor_hkpConstraintData(
     hkpWrappedConstraintData_ctor_hkpConstraintData(self, constraintData);
     self->vtable = hknpMalleableConstraintData_vftable;
     hknpBridgeConstraintAtom_ctor(&self->sub);
-    (&self->flag)[0] = savedFlag;
-    self->value = 0.01f;
+    (&self->m_wantsRuntime)[0] = savedFlag;
+    self->m_strength = 0.01f;
     hknpBridgeConstraintAtom_init(reinterpret_cast<Holder*>(&self->sub), reinterpret_cast<Target*>(self), savedFlag);
     return self;
 }
@@ -127,7 +127,7 @@ struct hknpMalleableConstraintData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m18; // +0x18
+    void* m_constraintData; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -155,11 +155,11 @@ static inline void HkRemoveReference(void* p)
 void* hknpMalleableConstraintData_dtor(hknpMalleableConstraintData* apArg1)
 {
     apArg1->m0 = hknpMalleableConstraintData_vftable;
-    if (apArg1->m18 != 0)
+    if (apArg1->m_constraintData != 0)
     {
-        HkRemoveReference(apArg1->m18);
+        HkRemoveReference(apArg1->m_constraintData);
     }
-    apArg1->m18 = 0;
+    apArg1->m_constraintData = 0;
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -167,10 +167,10 @@ void* hknpMalleableConstraintData_dtor(hknpMalleableConstraintData* apArg1)
 
 // @f4 0x141f93510  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:73
 namespace ns_hknpMalleableConstraintData_setStrength {
-    struct hknpMalleableConstraintData { unsigned int prefix[15]; float value;
+    struct hknpMalleableConstraintData { unsigned int prefix[15]; float m_strength;
     void setStrength(float value);
 };
-void hknpMalleableConstraintData::setStrength(float tau) { this->value = tau; }
+void hknpMalleableConstraintData::setStrength(float tau) { this->m_strength = tau; }
 }   // namespace ns_hknpMalleableConstraintData_setStrength
 
 // @f4 0x141f93520  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.cpp:78
@@ -211,7 +211,7 @@ struct ConstraintInfo;
 struct hknpMalleableConstraintData
 {
     uint8_t pad0[0x18];
-    hkpConstraintData* m18; // +0x18
+    hkpConstraintData* m_constraintData; // +0x18
     unsigned char m20; // +0x20
 };
 
@@ -228,16 +228,16 @@ struct hkpConstraintData
 struct ConstraintInfo
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    int m18; // +0x18
+    void* m_atoms; // +0x10
+    int m_sizeOfAllAtoms; // +0x18
 };
 
 
 void* hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData* apArg1, ConstraintInfo* info)
 {
-    apArg1->m18->getConstraintInfo(info);
-    info->m10 = &apArg1->m20;
-    info->m18 = 0x18;
+    apArg1->m_constraintData->getConstraintInfo(info);
+    info->m_atoms = &apArg1->m20;
+    info->m_sizeOfAllAtoms = 0x18;
     return &apArg1->m20;
 }
 }   // namespace ns_hknpMalleableConstraintData_getConstraintInfo
@@ -249,7 +249,7 @@ struct Object2;
 struct Object
 {
     uint8_t pad0[0x18];
-    Object2* m18; // +0x18
+    Object2* m_constraintData; // +0x18
 };
 
 struct Object2
@@ -266,7 +266,7 @@ struct Object2
 
 void* hknpMalleableConstraintData_isValid(Object* apArg1, void* apArg2)
 {
-    apArg1->m18->isValid(apArg2);
+    apArg1->m_constraintData->isValid(apArg2);
     return apArg2;
 }
 
@@ -338,9 +338,9 @@ class hkpConstraintRuntime;
 class hkpConstraintQueryStepInfo
 {
 public:
-    float m_substepDeltaTime;               // 00
+    float m_subStepDeltaTime;               // 00
     float m_microStepDeltaTime;             // 04
-    float m_substepInvDeltaTime;            // 08
+    float m_subStepInvDeltaTime;            // 08
     float m_frameDeltaTime;                 // 0c
     float m_frameInvDeltaTime;              // 10
     float m_invNumSteps;                    // 14
@@ -377,11 +377,11 @@ public:
     // src: Havok (hkpConstraintData::ConstraintInfo)
     struct ConstraintInfo : public hkpConstraintInfo
     {
-        ConstraintInfo() : m_extraSchemaInfo(0) {}
+        ConstraintInfo() : m_extraSchemaSize(0) {}
 
         hkpConstraintAtom* m_atoms;     // 10
         int m_sizeOfAllAtoms;           // 18
-        int m_extraSchemaInfo;          // 1c
+        int m_extraSchemaSize;          // 1c
     };
 
     virtual ~hkpConstraintData();

@@ -44,7 +44,7 @@ class BSMaterialObject {
 public:
     struct DIRECTIONAL_DATA {
         char pad00[0x10];
-        NiPoint3 kDirection;  // 10
+        NiPoint3 ProjectionDir;  // 10
         char pad1c[0x30 - 0x1c];
     };
 
@@ -91,7 +91,7 @@ bool BSMultiIndexTriShapeUtils::ProcessMultiIndexGeometry(NiNode* apNode, const 
     bool bprocessed = false;
     bool bResult;
     if (BSShaderManager_bDirectionalMaterial) {
-        NiPoint3A kWorldDir(-apMaterial->DirectionalData.kDirection);
+        NiPoint3A kWorldDir(-apMaterial->DirectionalData.ProjectionDir);
         NiPoint3A kmodelspacedir;
         BSShaderUtil::GenerateModelSpaceFromWorldSpaceVector(kWorldDir, aObjectWorldTrans.m_Rotate, kmodelspacedir);
         float fCosThreshold = cosf(DEG_TO_RAD_BSMultiIndexTriShapeUtils * afThreshold);

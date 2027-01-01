@@ -340,10 +340,10 @@ public:
 
 class BGSFormChanges {
 public:
-    BGSFormChanges() : changeFlags(), Buffer() {}
-    BGSFormChanges(const BGSFormChanges& other) : changeFlags(other.changeFlags) { Buffer.pBuffer = other.Buffer.pBuffer; }
+    BGSFormChanges() : iChangeFlags(), Buffer() {}
+    BGSFormChanges(const BGSFormChanges& other) : iChangeFlags(other.iChangeFlags) { Buffer.pBuffer = other.Buffer.pBuffer; }
 
-    BGSChangeFlags changeFlags;
+    BGSChangeFlags iChangeFlags;
     BGSUnloadedFormBuffer Buffer;
 };
 
@@ -384,11 +384,11 @@ public:
     ScrapBuffer(unsigned int auiSize);
     ~ScrapBuffer()
     {
-        if (pBuffer != cBuffer)
+        if (pBuffer != InternalBuffer)
             MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pBuffer);
     }
 
-    char cBuffer[SIZE];
+    char InternalBuffer[SIZE];
     char* pBuffer;
 };
 }
@@ -478,14 +478,14 @@ public:
 };
 
 struct ExpiredCellMapEntry {
-    __int64 key;
-    int value;
+    __int64 iKey;
+    int iValue;
 };
 
 struct ExpiredCellNode {
-    ExpiredCellMapEntry entries[4];
-    ExpiredCellNode* children[5];
-    uint32_t count;
+    ExpiredCellMapEntry Entries[4];
+    ExpiredCellNode* pNodes[5];
+    uint32_t uiUsedEntries;
 };
 
 class ExpiredCellMap : public BSTObjectArenaScrapAlloc {
@@ -493,11 +493,11 @@ public:
     struct NoOpFunctor {
     };
 
-    ExpiredCellMap() : uiSize(0), uiNodeBytes(4), pRoot(0), pFree(0)
+    ExpiredCellMap() : uiActiveEntry(0), uiAllocatedSize(4), pRoot(0), pAvailNodes(0)
     {
         ExpiredCellNode* pnode = static_cast<ExpiredCellNode*>(Allocate(128));
-        pnode->count = 0;
-        pnode->children[0] = 0;
+        pnode->uiUsedEntries = 0;
+        pnode->pNodes[0] = 0;
         pRoot = pnode;
     }
 
@@ -506,9 +506,9 @@ public:
         ExpiredCellNode* proot = pRoot;
         if (proot) {
             NoOpFunctor functor;
-            uint32_t count = proot->count;
+            uint32_t count = proot->uiUsedEntries;
             if (count) {
-                ExpiredCellNode** pchild = proot->children;
+                ExpiredCellNode** pchild = proot->pNodes;
                 do {
                     BSTBTreePolicy_ClearNode_int64(pchild, functor, true);
                     ++pchild;
@@ -516,35 +516,35 @@ public:
                 BSTBTreePolicy_ClearNode_int64(pchild, functor, true);
             }
             Deallocate(proot);
-            uiNodeBytes -= 4;
+            uiAllocatedSize -= 4;
         }
-        ExpiredCellNode* pfree = pFree;
+        ExpiredCellNode* pfree = pAvailNodes;
         pRoot = 0;
         while (pfree) {
             ExpiredCellNode* pcurrent = pfree;
-            pfree = pfree->children[0];
+            pfree = pfree->pNodes[0];
             Deallocate(pcurrent);
         }
-        uiSize = 0;
+        uiActiveEntry = 0;
     }
 
     bool Contains(const __int64& key) const
     {
         ExpiredCellNode* pnode = pRoot;
         while (pnode) {
-            uint32_t count = pnode->count;
+            uint32_t count = pnode->uiUsedEntries;
             uint32_t low = 0;
             uint32_t high = count;
             while (low < high) {
                 uint32_t mid = (high + low) >> 1;
-                if (key <= pnode->entries[mid].key)
+                if (key <= pnode->Entries[mid].iKey)
                     high = mid;
                 else
                     low = mid + 1;
             }
-            if (high < count && pnode->entries[high].key == key)
+            if (high < count && pnode->Entries[high].iKey == key)
                 return true;
-            pnode = pnode->children[high];
+            pnode = pnode->pNodes[high];
         }
         return false;
     }
@@ -554,10 +554,10 @@ public:
     // ClearNode<NoOpFunctor>
     void BSTBTreePolicy_ClearNode_int64(ExpiredCellNode** apNode, NoOpFunctor& functor, bool abFree);
 
-    uint32_t uiSize;
-    uint32_t uiNodeBytes;
+    uint32_t uiActiveEntry;
+    uint32_t uiAllocatedSize;
     ExpiredCellNode* pRoot;
-    ExpiredCellNode* pFree;
+    ExpiredCellNode* pAvailNodes;
 };
 
 struct ChangedFormData {
@@ -686,7 +686,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
         unsigned int iformID = functor.kFormIDs[i].iFormID;
         BGSFormChanges changes;
         pChangesMap->GetAt(iformID, changes);
-        if (changes.changeFlags.QFlag(30)) {
+        if (changes.iChangeFlags.QFlag(30)) {
             int idetachTime = 0;
             int icellX = 0x7fffffff;
             int icellY = 0x7fffffff;
@@ -694,7 +694,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
             if (changes.Buffer.QBuffer()) {
                 ENUM_FORM_ID eformType = changes.Buffer.GetFormType();
                 if (eformType == CELL_ID) {
-                    INITIAL_DATA_TYPE etype = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, changes.changeFlags);
+                    INITIAL_DATA_TYPE etype = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, changes.iChangeFlags);
                     if (etype) {
                         CELL_INITIAL_DATA cellData;
                         BGSSaveLoadInitialData::LoadInitialDataStruct(changes.Buffer, etype, &cellData);
@@ -749,7 +749,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                     eformType = (ENUM_FORM_ID)pform->cFormType;
                     pref = pform->IsReference();
                 } else {
-                    SaveGameWarning("During cleanup, form %08X with changeflags %08X and no unloaded form buffer could not be found", iformID, changes.changeFlags.iFlags);
+                    SaveGameWarning("During cleanup, form %08X with changeflags %08X and no unloaded form buffer could not be found", iformID, changes.iChangeFlags.iFlags);
                 }
             }
             if (!TESObjectREFR_IsReferenceFormType(eformType))
@@ -758,7 +758,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
             REFR_INITIAL_DATA refData;
             unsigned int uiLocationID = 0;
             if (changes.Buffer.QBuffer()) {
-                INITIAL_DATA_TYPE etype = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, changes.changeFlags);
+                INITIAL_DATA_TYPE etype = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, changes.iChangeFlags);
                 if (etype) {
                     BGSSaveLoadInitialData::LoadInitialDataStruct(changes.Buffer, etype, &refData);
                     uiLocationID = refData.iCellID;
@@ -788,10 +788,10 @@ void BGSSaveLoadGame::CleanupExpiredData()
             if (!ExpiredCells.Contains(ilocationKey))
                 continue;
 
-            bool bmoved = changes.changeFlags.QFlag(2);
-            if (bmoved && !changes.changeFlags.QFlag(1) && !changes.changeFlags.QFlag(25)) {
+            bool bmoved = changes.iChangeFlags.QFlag(2);
+            if (bmoved && !changes.iChangeFlags.QFlag(1) && !changes.iChangeFlags.QFlag(25)) {
                 ++uiProcessed;
-                INITIAL_DATA_TYPE etype = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, changes.changeFlags);
+                INITIAL_DATA_TYPE etype = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, changes.iChangeFlags);
                 if (changes.Buffer.QBuffer() && etype == 6) {
                     BGSSaveLoadInitialData::LoadInitialDataStruct(changes.Buffer, etype, &refData);
                     ReferencesMap.RemoveMovedReference(iformID);
@@ -801,7 +801,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                     else
                         if (iformID & 1) ReferencesMap.RemoveReference(refData.iCellID, iformID); else ReferencesMap.RemoveReference(refData.iCellID, iformID);
                 }
-                if (changes.changeFlags.iFlags == 4) {
+                if (changes.iChangeFlags.iFlags == 4) {
                     pChangesMap->RemoveAt(iformID);
                     changes.Buffer.Release();
                     ++uiRemoved;
@@ -825,13 +825,13 @@ void BGSSaveLoadGame::CleanupExpiredData()
                         }
                         ++uiHavokRemoved;
                     }
-                    changes.changeFlags.iFlags &= ~0xC;
+                    changes.iChangeFlags.iFlags &= ~0xC;
                     pChangesMap->SetAt(iformID, changes);
                 }
                 if (pref)
                     TESObjectREFR_MoveToEditorLocation(pref, 0, false);
             } else if (eformType == ACHR_ID && bmoved) {
-                INITIAL_DATA_TYPE etype = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, changes.changeFlags);
+                INITIAL_DATA_TYPE etype = BGSSaveLoadInitialData::GetInitialDataType(iformID, eformType, changes.iChangeFlags);
                 if (changes.Buffer.QBuffer() && etype) {
                     unsigned int uiSize = changes.Buffer.GetUncompressedSize();
                     if (uiSize) {
@@ -846,7 +846,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                         unsigned int uihavokDataSize = 0;
                         unsigned int uiread = LoadVariableSizedValueFromBuffer(pbuffer, uihavokDataSize);
                         if (uihavokDataSize) {
-                            changes.changeFlags.iFlags = (changes.changeFlags.iFlags & ~4) | 2;
+                            changes.iChangeFlags.iFlags = (changes.iChangeFlags.iFlags & ~4) | 2;
                             pbuffer += uihavokDataSize + uiread;
                             unsigned int uiNewSize = uiSize - (unsigned int)(pbuffer - pdest);
                             memmove_s(pdest, uiSize - (unsigned int)uiDataSize, pbuffer, uiNewSize - (unsigned int)uiDataSize);

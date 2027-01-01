@@ -68,9 +68,9 @@ struct Entry {
 };
 struct PresetTable {
   struct Slot {
-    void *key;
-    MetadataArray<Preset> *value;
-    Slot *next;
+    void *Key;
+    MetadataArray<Preset> *Value;
+    Slot *pNext;
   };
   unsigned control[3], capacity, freeCount, freeOffset;
   Slot *sentinel;
@@ -112,9 +112,9 @@ void BGSChargenUtils::ClearMetadata() {
   if (MorphPresets.entries) {
     PresetTable::Slot *slot = MorphPresets.entries;
     for (unsigned n = MorphPresets.capacity; n--; ++slot) {
-      if (slot->next) {
-        delete slot->value;
-        slot->next = 0;
+      if (slot->pNext) {
+        delete slot->Value;
+        slot->pNext = 0;
       }
     }
   } else
@@ -189,7 +189,7 @@ public:
 
     char pad08[0x60];
     TESActorBaseData actorData;                                 // 0x68
-    uint32_t formFlags;                                         // 0x84
+    uint32_t iChangeFlags;                                         // 0x84
 };
 
 class BGSChargenUtils
@@ -221,7 +221,7 @@ void BGSChargenUtils::ChangeSex(SEX aeSex)
         Initialize(0, Mode_Remake);
         pTargetNPC->AddChange(0x800);
         pTargetNPC->AddChange(0x4000);
-        if (pTargetNPC->formFlags & 0x1000000)
+        if (pTargetNPC->iChangeFlags & 0x1000000)
             pTargetNPC->RemoveChange(0x1000000);
         else
             pTargetNPC->AddChange(0x1000000);

@@ -38,11 +38,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
 };
 
 bool        DirectX_IsTypeless(DXGI_FORMAT fmt);                              // IsTypeless
@@ -149,11 +149,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
 };
 
 bool        DirectX_IsTypeless(DXGI_FORMAT fmt);                              // IsTypeless
@@ -206,13 +206,13 @@ HRESULT DirectX_Compress_uint64(const Image* srcImages, size_t nimages, const Te
     if (hr < 0)
         return hr;
 
-    if (nimages != cImages.nimages)
+    if (nimages != cImages._nimages)
     {
         DirectX_ScratchImage_Release(&cImages);
         return 0x80004005; // E_FAIL
     }
 
-    const Image* dest = cImages.image;
+    const Image* dest = cImages._image;
     if (!dest)
     {
         DirectX_ScratchImage_Release(&cImages);
@@ -282,11 +282,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
 };
 
 bool        DirectX_IsTypeless(DXGI_FORMAT fmt);                              // IsTypeless
@@ -382,11 +382,11 @@ struct Image
 
 struct ScratchImage
 {
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
+    size_t      _nimages;
+    size_t      _size;
+    TexMetadata _metadata;
+    Image*      _image;
+    uint8_t*    _memory;
 };
 
 bool        DirectX_IsTypeless(DXGI_FORMAT fmt);                              // IsTypeless
@@ -442,13 +442,13 @@ HRESULT DirectX_Decompress_uint64(const Image* cImages, size_t nimages, const Te
     if (hr < 0)
         return hr;
 
-    if (nimages != images.nimages)
+    if (nimages != images._nimages)
     {
         DirectX_ScratchImage_Release(&images);
         return 0x80004005;
     }
 
-    const Image* dest = images.image;
+    const Image* dest = images._image;
     if (!dest)
     {
         DirectX_ScratchImage_Release(&images);

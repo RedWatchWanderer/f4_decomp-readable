@@ -27,7 +27,7 @@ struct CloneContext;
 
 struct PhysicsObject {
     uint64_t objectState[9];
-    uint32_t shapeFlags;
+    uint32_t m_fRadius;
 
     void NiPSysCollider_CopyMembers(PhysicsObject* target, CloneContext* context) const;
     void NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, CloneContext* kCloning) const;
@@ -36,7 +36,7 @@ struct PhysicsObject {
 void PhysicsObject::NiPSysSphericalCollider_CopyMembers(PhysicsObject* pkDest, CloneContext* kCloning) const
 {
     NiPSysCollider_CopyMembers(pkDest, kCloning);
-    pkDest->shapeFlags = shapeFlags;
+    pkDest->m_fRadius = m_fRadius;
 }
 
 // @f4 0x141c79bf0  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:218
@@ -52,21 +52,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -74,7 +74,7 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysSphericalCollider
 {
 	char pad00[0x48];
-	float radius;  // +0x48
+	float m_fRadius;  // +0x48
 };
 
 void NiPSysCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream* stream);
@@ -83,13 +83,13 @@ void NiPSysSphericalCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream&
 {
 	NiPSysCollider_LoadBinary(self, &kStream);
 	NiStream_ReadLinkID(&kStream);
-	if (kStream.fileVersion >= 0x0A000113)
-		StreamRead(&kStream, &self->radius, 4);
+	if (kStream.m_uiNifFileVersion >= 0x0A000113)
+		StreamRead(&kStream, &self->m_fRadius, 4);
 }
 }   // namespace ns_NiPSysSphericalCollider_LoadBinary
 
 // @f4 0x141c79c50  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:229
-struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* target;void NiPSysCollider_LinkObject(Stream*);void NiPSysSphericalCollider_LinkObject(Stream*);};void Controller::NiPSysSphericalCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);target=stream->NiStream_GetObjectFromLinkID();}
+struct Stream{void* NiStream_GetObjectFromLinkID();};struct Controller{void* field0;void* field8;void* field10;void* m_pkSpawnModifier;void* field20;void* field28;void* m_pkManager;void* m_spNext;void* m_pkColliderObj;void NiPSysCollider_LinkObject(Stream*);void NiPSysSphericalCollider_LinkObject(Stream*);};void Controller::NiPSysSphericalCollider_LinkObject(Stream* stream){NiPSysCollider_LinkObject(stream);m_pkColliderObj=stream->NiStream_GetObjectFromLinkID();}
 
 // @f4 0x141c79c90  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:236
 void NiPSysCollider_RegisterStreamables();
@@ -105,14 +105,14 @@ extern "C" void NiPSysCollider_SaveBinary(void* self);
 
 struct Cls {
     uint8_t unk00[0x40];
-    void* unk40;
+    void* m_pkColliderObj;
     uint8_t unk48[0x358];
 };
 
 extern "C" void NiPSysSphericalCollider_SaveBinary(Cls* self, NiStream* kStream)
 {
     NiPSysCollider_SaveBinary(self);
-    reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(self->unk40));
+    reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(self->m_pkColliderObj));
     layout::NiBinaryStream* rbx = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
     void** vtbl2 = *reinterpret_cast<void***>(rbx);
     typedef uint64_t (*Fn30)(void*, void*, uint32_t);
@@ -195,7 +195,7 @@ struct NiPoint4 {
   }
 };
 struct NiMatrix3 {
-  NiPoint4 rows[3];
+  NiPoint4 m_pEntry[3];
 };
 struct NiTransform {
   NiMatrix3 m_Rotate;
@@ -218,10 +218,10 @@ struct NiPSysCollider : ColliderRefObject {
   NiPSysCollider *next;
 };
 struct NiPSysSphericalCollider : NiPSysCollider {
-  NiAVObject *colliderObject;
-  float radius, radiusSquared, worldRadius;
-  NiPoint3 center;
-  NiTransform previous, current;
+  NiAVObject *m_pkColliderObj;
+  float m_fRadius, m_fScaledRadius, m_fRadiusSq;
+  NiPoint3 m_kPosition;
+  NiTransform m_kLastColliderTransform, m_kLastPSysTransform;
 };
 extern const NiPoint3 NiPoint3_ZERO;
 extern const NiMatrix3 NiMatrix3_ZERO;
@@ -235,19 +235,19 @@ InitializeSphericalCollider(NiPSysSphericalCollider *sphere, float fBounce,
                             NiAVObject *pkColliderObj, float fRadius) {
   NiPSysCollider_ctor(sphere, fBounce, bSpawnOnCollide, bDieOnCollide, pkSpawnModifier);
   sphere->methods = NiPSysSphericalCollider_vftable;
-  sphere->colliderObject = pkColliderObj;
-  sphere->radius = 1.0f;
-  sphere->radiusSquared = 0.0f;
-  sphere->worldRadius = 1.0f;
-  sphere->center = NiPoint3_ZERO;
-  sphere->previous.m_fScale = 1.0f;
-  sphere->current.m_fScale = 1.0f;
+  sphere->m_pkColliderObj = pkColliderObj;
+  sphere->m_fRadius = 1.0f;
+  sphere->m_fScaledRadius = 0.0f;
+  sphere->m_fRadiusSq = 1.0f;
+  sphere->m_kPosition = NiPoint3_ZERO;
+  sphere->m_kLastColliderTransform.m_fScale = 1.0f;
+  sphere->m_kLastPSysTransform.m_fScale = 1.0f;
   if (fRadius >= 0.0f)
-    sphere->radius = fRadius;
+    sphere->m_fRadius = fRadius;
   NiPoint3 invalid = {-FLT_MAX, -FLT_MAX, -FLT_MAX};
-  sphere->previous.m_Translate = sphere->current.m_Translate = invalid;
-  sphere->previous.m_Rotate = sphere->current.m_Rotate = NiMatrix3_ZERO;
-  sphere->previous.m_fScale = sphere->current.m_fScale = -FLT_MAX;
+  sphere->m_kLastColliderTransform.m_Translate = sphere->m_kLastPSysTransform.m_Translate = invalid;
+  sphere->m_kLastColliderTransform.m_Rotate = sphere->m_kLastPSysTransform.m_Rotate = NiMatrix3_ZERO;
+  sphere->m_kLastColliderTransform.m_fScale = sphere->m_kLastPSysTransform.m_fScale = -FLT_MAX;
   return sphere;
 }
 }   // namespace ns_NiPSysSphericalCollider_ctor
@@ -575,11 +575,11 @@ namespace ns_NiPSysSphericalCollider_ProcessClone {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysCollider_ProcessClone(NiObject* self, void* cloning);
 
-struct CloneMap {
+struct NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -587,36 +587,36 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
     void* pad00;
-    CloneMap cloneMap;  // +0x08
+    NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr cloneMap;  // +0x08
 };
 
 struct NiPSysSphericalCollider {
@@ -655,20 +655,20 @@ extern "C" volatile long NiRefObject_ms_uiObjects;
 
 struct NiRefObject {
     void* vtable;
-    uint32_t refCount;
+    uint32_t m_uiRefCount;
     uint32_t pad0c;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_pkSpawnModifier;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    void* unk38;
+    uint64_t m_pkManager;
+    void* m_spNext;
 };
 
 
 extern "C" void NiPSysSphericalCollider_dtor(NiRefObject* self)
 {
-    RefCounted* obj = static_cast<RefCounted*>(self->unk38);
+    RefCounted* obj = static_cast<RefCounted*>(self->m_spNext);
     if (obj != nullptr) {
         reinterpret_cast< ::NiRefObject*>(obj)->DecRefCount();
     }
@@ -700,7 +700,7 @@ extern long NiRefObject_ms_uiObjects;
 struct NiPSysSphericalCollider
 {
     const void* const* vtable;
-    long refCount;
+    long m_uiRefCount;
     void* unk10;
     NiPSysSpawnModifier* m_pkSpawnModifier;
     void* unk20;
@@ -748,14 +748,14 @@ const NiRTTI* NiPSysSphericalCollider::GetRTTI() const
 // @f4 0x141c7ad00  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.inl:31
 struct Object {
     char unk00[0x48];
-    float value;  // 48
+    float m_fRadius;  // 48
 };
 
 // src: reasoned; stores the value unless it is negative. Name unknown.
 void NiPSysSphericalCollider_SetRadius(Object* object, float fRadius)
 {
     if (fRadius >= 0.0f) {
-        object->value = fRadius;
+        object->m_fRadius = fRadius;
     }
 }
 

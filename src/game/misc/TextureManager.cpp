@@ -159,7 +159,7 @@ class ProcessObjects : public TextureUpdateStage, public BSShaderProperty::ForEa
 };
 class ProcessObjectsLocal : public ProcessObjects {
 public:
-    NiAVObject* object;
+    NiAVObject* pRoot;
 };
 
 extern "C" volatile uint32_t LocalTag;  // Completed local texture updates.
@@ -168,20 +168,20 @@ extern "C" uint32_t LocalTagValue;  // Queued local texture updates.
 class ProcessObjectsCheck {
 public:
     void Set(NiAVObject* object) {
-        if (process)
-            process->object = object;
-        pending = false;
+        if (pProcess)
+            pProcess->pRoot = object;
+        bRunning = false;
     }
     bool CheckFinished();
 
-    ProcessObjectsLocal* process;
-    bool pending;
+    ProcessObjectsLocal* pProcess;
+    bool bRunning;
 };
 
 // src: PC_PDB_2019 0x140d698e0
 bool ProcessObjectsCheck::CheckFinished() {
-    bool bres = !pending;
-    if (!bres && process && LocalTag == LocalTagValue) {
+    bool bres = !bRunning;
+    if (!bres && pProcess && LocalTag == LocalTagValue) {
         Set(0);
         bres = true;
     }
@@ -202,29 +202,29 @@ void ProcessObjectsCheck_Run(ProcessObjectsCheck* self)
 // The node a wrapper forwards a value to.  src: reasoned name
 struct InnerNode {
     unsigned char unknown00[0x30];
-    void* value;  // +0x30
+    void* pRoot;  // +0x30
 };
 
 // A wrapper holding a node and an "active" flag.  src: reasoned name
 struct NodeWrapper {
-    InnerNode* node;  // +0x00
-    bool active;      // +0x08
+    InnerNode* pProcess;  // +0x00
+    bool bRunning;      // +0x08
 };
 
 // Publishes a value to the node (when there is one) and clears the flag.
 // src: reasoned name
 void NodeWrapper_SetValue(NodeWrapper* self, void* value)
 {
-    if (self->node)
-        self->node->value = value;
-    self->active = false;
+    if (self->pProcess)
+        self->pProcess->pRoot = value;
+    self->bRunning = false;
 }
 
 // @f4 0x140d69960  game/misc/TextureManager.cpp:1561
 struct ProcessObjectsCheck_QReady_Data
 {
     uint8_t unk00[0x30];
-    void*   object; // 0x30
+    void*   pRoot; // 0x30
 };
 
 // Reasoned: whether not disabled (0x08) and the data (0x00) holds an object.
@@ -232,13 +232,13 @@ struct ProcessObjectsCheck_QReady_Ref
 {
     bool ProcessObjectsCheck_QReady() const;
 
-    ProcessObjectsCheck_QReady_Data* data;     // 0x00
-    bool                disabled; // 0x08
+    ProcessObjectsCheck_QReady_Data* pProcess;     // 0x00
+    bool                bRunning; // 0x08
 };
 
 bool ProcessObjectsCheck_QReady_Ref::ProcessObjectsCheck_QReady() const
 {
-    if (!disabled && data && data->object)
+    if (!bRunning && pProcess && pProcess->pRoot)
         return true;
     return false;
 }
@@ -539,7 +539,7 @@ namespace BSGraphics {
 class Texture {
 public:
     char pad[0x3d];
-    unsigned char degradeLevel;
+    unsigned char uiDegradeLevel;
 };
 class Renderer {
 public:
@@ -550,19 +550,19 @@ public:
 extern BSGraphics::Renderer BSGraphics_gRenderer;
 extern BSSpinLock TextureUpdateInProgress;
 
-struct TexNode {
+struct NiTexture {
     char pad0[0x18];
-    unsigned int flags;
+    unsigned int uiFlags;
     char pad1c[0x1c];
-    BSGraphics::Texture* tex;
-    unsigned char level;
+    BSGraphics::Texture* pRendererTexture;
+    unsigned char DesiredDegradeLevel;
 };
-struct TexNode2 : TexNode {};
+struct TexNode2 : NiTexture {};
 struct TexLink {
     char pad0[0x28];
     TexLink* next;
 };
-extern TexNode* NiTexture_ms_pkHead;
+extern NiTexture* NiTexture_ms_pkHead;
 
 class Main {
 public:
@@ -581,15 +581,15 @@ void Main::ForceDegradeAllTextures()
         lk.owningThread = tid;
         _mm_mfence();
     }
-    for (TexNode* pTex = NiTexture_ms_pkHead; pTex; pTex = *(TexNode**)((char*)pTex + 0x28)) {
-        unsigned int f = pTex->flags;
+    for (NiTexture* pTex = NiTexture_ms_pkHead; pTex; pTex = *(NiTexture**)((char*)pTex + 0x28)) {
+        unsigned int f = pTex->uiFlags;
         if (((unsigned char)(f >> 6) & 1) && !((unsigned char)(f >> 4) & 1) && !((unsigned char)(f >> 10) & 1)) {
-            BSGraphics::Texture* prendererTex = pTex->tex;
+            BSGraphics::Texture* prendererTex = pTex->pRendererTexture;
             if (prendererTex) {
                 unsigned int lvl = BSGraphics_gRenderer.GetTextureMaxDegradeLevel(prendererTex);
                 if (lvl > 3) lvl = 3;
-                if (pTex->tex->degradeLevel < lvl) {
-                    pTex->level = (unsigned char)lvl;
+                if (pTex->pRendererTexture->uiDegradeLevel < lvl) {
+                    pTex->DesiredDegradeLevel = (unsigned char)lvl;
                     BSGraphics_gRenderer.TextureDegrade(prendererTex, lvl, true);
                 }
             }
@@ -637,19 +637,19 @@ struct QwordPair { __m128i v; QwordPair() : v(_mm_setzero_si128()) {} };
 class ProcessObjectsLocal : public TextureUpdateStage, public BSShaderProperty::ForEachVisitor {
 public:
     ProcessObjectsLocal() throw()
-        : unk030(), uiCount(0), uiFlags(0x01000000), uiPad(0)
+        : unk030(), uiWantState(0), uiFlags(0x01000000), AdditionalDegrade(0)
     {
     }
     virtual BSVisit::BSVisitControl Run() throw();
 
     QwordPair unk030;
-    uint32_t uiCount;
+    uint32_t uiWantState;
     uint32_t uiFlags;
-    uint32_t uiPad;
+    uint32_t AdditionalDegrade;
     NiAVObject* pRoot;
-    BSTextureStreamer::TextureModifyBatch kBatch;
-    bool bUndo;
-    bool bWait;
+    BSTextureStreamer::TextureModifyBatch Batch;
+    bool Undo;
+    bool Wait;
 };
 
 struct ThreadLock {
@@ -700,8 +700,8 @@ void Main::ForceUpgradeTextures(NiAVObject* apRoot, bool aUndo, bool aWait) thro
 {
     TextureUpdateInProgress.Lock();
     ProcessObjectsLocal pol;
-    pol.bUndo = aUndo;
-    pol.bWait = aWait;
+    pol.Undo = aUndo;
+    pol.Wait = aWait;
     pol.pRoot = apRoot;
     pol.Run();
     TextureUpdateInProgress.Unlock();
@@ -746,15 +746,15 @@ struct ProcessObjectsLocal {
 struct ProcessObjectsCheck {
     static bool Main_UpgradeTexturesAndCheck(ProcessObjectsCheck& arProcess);
 
-    ProcessObjectsLocal* pTarget;
-    bool bDone;
+    ProcessObjectsLocal* pProcess;
+    bool bRunning;
 };
 
 extern SpinLock TextureUpdateInProgress;
 
 bool ProcessObjectsCheck::Main_UpgradeTexturesAndCheck(ProcessObjectsCheck& arProcess)
 {
-    if (!arProcess.bDone && arProcess.pTarget && arProcess.pTarget->pRoot) {
+    if (!arProcess.bRunning && arProcess.pProcess && arProcess.pProcess->pRoot) {
         SpinLock& kLock = TextureUpdateInProgress;
         uint32_t tid = GetCurrentThreadId();
         if (kLock.owningThread == tid) {
@@ -767,8 +767,8 @@ bool ProcessObjectsCheck::Main_UpgradeTexturesAndCheck(ProcessObjectsCheck& arPr
             kLock.owningThread = tid;
             _mm_mfence();
         }
-        arProcess.bDone = true;
-        arProcess.pTarget->Run();
+        arProcess.bRunning = true;
+        arProcess.pProcess->Run();
         long count = kLock.lockCount;
         long remaining = count - 1;
         if (remaining == 0) {
@@ -779,7 +779,7 @@ bool ProcessObjectsCheck::Main_UpgradeTexturesAndCheck(ProcessObjectsCheck& arPr
             _InterlockedDecrement(&kLock.lockCount);
         }
     }
-    return arProcess.bDone;
+    return arProcess.bRunning;
 }
 }   // namespace ns_Main_UpgradeTexturesAndCheck
 
@@ -942,15 +942,15 @@ extern "C" void ResetAllToggles()
 // @f4 0x140d6a630  game/misc/TextureManager.cpp:705
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
-    void* first;
-    void* second;
+    void* eres;
+    void* __this;
 };
 
 // Initializes the record from the two arguments and returns it.
 PairB220* TextureManager_lambda_5c1e66f3_ctor(PairB220* self, void* first, void* second)
 {
-    self->first = first;
-    self->second = second;
+    self->eres = first;
+    self->__this = second;
     return self;
 }
 
@@ -1051,7 +1051,7 @@ namespace BSDeferredDecal
     {
     public:
         char pad000[0x10];
-        BSResource::TextureHandle hTextures[10];  // 010
+        BSResource::TextureHandle hTextureHandles[10];  // 010
         char pad060[0x40];
         NiPoint3* pPositionDummy;                  // never used; position starts at 0xa0
     };
@@ -1078,12 +1078,12 @@ public:
 };
 
 // src: PC_PDB_2019 (ProcessObjectsDecals, only what this function uses)
-struct LocalProcessObjectsDecals
+struct ProcessObjectsDecals
 {
     char pad00[0x8];
     ProcessObjects kProcessor;   // 08
     char pad10[0x10];
-    unsigned int uiDegradeLevel;   // 20
+    unsigned int uiWantState;   // 20
 };
 
 // src: PC_PDB_2019 (`ProcessObjectsDecals::Run'::`2'::DoDecal, the local functor)
@@ -1091,22 +1091,22 @@ struct LocalDoDecal
 {
     int ProcessObjectsDecals_Run_DoDecal_operator_call(BSTempEffect* apDecal) throw();
 
-    LocalProcessObjectsDecals* pProcess;  // 00
-    int iResult;                     // 08
+    ProcessObjectsDecals* pFunc;  // 00
+    int eResult;                     // 08
 };
 
 int LocalDoDecal::ProcessObjectsDecals_Run_DoDecal_operator_call(BSTempEffect* apDecal) throw()
 {
     BSDeferredDecal::LocalBSDFDecal* pDecal = BSTSingletonSDMBase_pinstanceS_BGSDecalManager->BGSDecalManager_GetDecal(apDecal);
-    pProcess->uiDegradeLevel = GetDesiredDegradeLevel(*(const NiPoint3*)((char*)pDecal + 0xa0), 0.0f);
+    pFunc->uiWantState = GetDesiredDegradeLevel(*(const NiPoint3*)((char*)pDecal + 0xa0), 0.0f);
     for (unsigned int i = 0; i < 10; ++i) {
-        if (iResult != 1)
+        if (eResult != 1)
             break;
         LocalNiPointer<NiRefObject> sptex;
-        BSTextureDB_GetTextureFromHandle(sptex, pDecal->hTextures[i]);
-        iResult = pProcess->kProcessor.Process(sptex.get());
+        BSTextureDB_GetTextureFromHandle(sptex, pDecal->hTextureHandles[i]);
+        eResult = pFunc->kProcessor.Process(sptex.get());
     }
-    return iResult;
+    return eResult;
 }
 }   // namespace ns_ProcessObjectsDecals_Run_DoDecal_operator_call
 
@@ -1179,7 +1179,7 @@ namespace ns_TextureManager_lambda_ee346209_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1191,11 +1191,11 @@ bool TextureManager_lambda_ee346209_operator_call(void* context, Entry** aHandle
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1239,17 +1239,17 @@ int32_t Find_BSResource_CacheEvent_ArrayEqualFunctor(BSTPointerArray* array, voi
 
 // @f4 0x140d6aac0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSResource_CacheEvent {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_BSResource_CacheEvent__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSResource_CacheEvent(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSResource_CacheEvent(BSTArray_BSTEventSink_BSResource_CacheEvent__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -1440,9 +1440,9 @@ struct ArrayElementDeleter {
 template <class T>
 class NiPointer {
 public:
-    T* get() const { return ptr; }
+    T* get() const { return m_pObject; }
 
-    T* ptr;
+    T* m_pObject;
 };
 
 // An array of scene-graph pointers.  src: modding community (Buffout 4 PDB, name); layout src: modding community
@@ -1452,11 +1452,11 @@ class NiTObjectArray {
 public:
     virtual ~NiTObjectArray();
 
-    T* data;
-    uint16_t capacity;
-    uint16_t freeIndex;
-    uint16_t size;
-    uint16_t growBy;
+    T* m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
 };
 
 // A scene-graph node with children.  src: RTTI; layout src: reasoned (children at +0x120)
@@ -1467,7 +1467,7 @@ public:
     BSContainer::ForEachResult NiNode_ForEachChild_lambda_a5847fce(F& functor);
 
     uint8_t pad00[0x120];
-    NiTObjectArray<NiPointer<NiAVObject> > children;
+    NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;
 };
 
 // src: modding community (Buffout 4 PDB, name)
@@ -1493,8 +1493,8 @@ template <>
 BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_a5847fce<UpdateChildA5847fce>(UpdateChildA5847fce& aFunctor)
 {
     BSContainer::ForEachResult result = BSContainer::kContinue;
-    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < children.freeIndex; ++uicurChild) {
-        NiAVObject* pchild = children.data[uicurChild].get();
+    for (uint32_t uicurChild = 0; result == BSContainer::kContinue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
         if (pchild) {
             result = aFunctor(pchild);
         }
@@ -1664,7 +1664,7 @@ namespace BSGraphics
         unsigned char : 8;
 
     public:
-        unsigned char degradeLevel;
+        unsigned char uiDegradeLevel;
     };
 
     class Renderer
@@ -1770,9 +1770,9 @@ int ProcessObjects::operator()(NiTexture* apTexture)
     if (BSGraphics::Texture* prenderTex = apTexture->pRendererTexture)
     {
         const bool allowAdditionalDegrade = (apTexture->uiFlags & kAllowAdditionalDegrade) != 0;
-        if (allowAdditionalDegrade || prenderTex->degradeLevel > 0)
+        if (allowAdditionalDegrade || prenderTex->uiDegradeLevel > 0)
         {
-            const unsigned int currentDegradeLevel = prenderTex->degradeLevel;
+            const unsigned int currentDegradeLevel = prenderTex->uiDegradeLevel;
             unsigned int wantedDegradeLevel = uiWantState;
             if (allowAdditionalDegrade)
             {
@@ -1825,7 +1825,7 @@ int ProcessObjects::operator()(NiTexture* apTexture)
 
             const bool inModifyBatch = (flags >> 4) & 1;
             if (!inModifyBatch &&
-                ((!bNoUpgrade && currentDegradeLevel > degradeLevel) || prenderTex->degradeLevel < degradeLevel))
+                ((!bNoUpgrade && currentDegradeLevel > degradeLevel) || prenderTex->uiDegradeLevel < degradeLevel))
             {
                 if (BSTextureStreamer::TryAddToBatch(*TextureUpdateStage_pCurTextureBatch, apTexture, &TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, degradeLevel))
                 {
@@ -1866,7 +1866,7 @@ namespace ns_ProcessObjectsLocal_operator_call {
 
 
 class LocalNiObject { public: virtual ~LocalNiObject(); unsigned long long refCount; };
-namespace BSGraphics { struct Texture { char pad[0x3d]; unsigned char ready; }; }
+namespace BSGraphics { struct Texture { char pad[0x3d]; unsigned char uiDegradeLevel; }; }
 
 // src: reasoned, layout from public symbols
 class NiTexture : public LocalNiObject {
@@ -1908,7 +1908,7 @@ int ProcessObjectsLocal::ProcessObjectsLocal_operator_call(NiTexture* apTexture)
         if (Undo) {
             apTexture->SetFlag(6, apTexture->GetFlag(11));
         }
-        if (apTexture->GetFlag(6) || apTexture->pRendererTexture->ready > 0) {
+        if (apTexture->GetFlag(6) || apTexture->pRendererTexture->uiDegradeLevel > 0) {
             unsigned int level = Undo ? apTexture->SavedDegradeLevel : 0;
             if (!apTexture->GetFlag(4)) {
                 if (BSTextureStreamer_TryAddToBatch(Batch, apTexture, &LocalTag, LocalTagValue, level)) {
@@ -2647,8 +2647,8 @@ namespace BSResource
 	{
 		unsigned int eType;
 		unsigned int unk04;
-		BSFixedString* pName;
-		float fProgress;
+		BSFixedString* rFileName;
+		float fValue;
 	};
 }
 
@@ -2674,7 +2674,7 @@ BSEventNotifyControl ArchiveCacheEvent::ProcessEvent(const BSResource::CacheEven
 	BSEventNotifyControl result = kContinue;
 	switch (arEvt.eType) {
 	case ::BSResource::COPIED:
-		if (100.0f > arEvt.fProgress)
+		if (100.0f > arEvt.fValue)
 			return result;
 		if (!(anonymous_namespace_ArchiveCacheEvent_ProcessEvent_local_static_guard & 1)) {
 			anonymous_namespace_ArchiveCacheEvent_ProcessEvent_local_static_guard |= 1;
@@ -2683,7 +2683,7 @@ BSEventNotifyControl ArchiveCacheEvent::ProcessEvent(const BSResource::CacheEven
 		}
 		{
 			unsigned char found = TextureUpdateStage_bEnabledS;
-			if (arEvt.pName->pData == anonymous_namespace_ArchiveCacheEvent_ProcessEvent_textures.pData)
+			if (arEvt.rFileName->pData == anonymous_namespace_ArchiveCacheEvent_ProcessEvent_textures.pData)
 				found = 1;
 			TextureUpdateStage_bEnabledS = found;
 		}
@@ -2779,22 +2779,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_BSResource_CacheEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_BSResource_CacheEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_BSResource_CacheEvent_RegisterSink(BSTEventSource_BSResource_CacheEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -2824,10 +2824,10 @@ void BSTEventSource_BSResource_CacheEvent_RegisterSink(EventSinkLists* source, v
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSResource_CacheEvent_RegisterSink
 
@@ -3105,21 +3105,21 @@ namespace BSGraphics {
 class Texture {
 public:
     char data[0x3d];
-    unsigned char ucDegradeLevel;
+    unsigned char uiDegradeLevel;
 };
 }
 
 class NiTexture {
 public:
     virtual ~NiTexture() throw();
-    unsigned int uiRefCount;
-    const char *name;
+    unsigned int m_uiRefCount;
+    const char *m_kName;
     unsigned int uiFlags;
-    NiTexture *prev;
-    NiTexture *next;
-    void *stream;
-    BSGraphics::Texture *rendererTexture;
-    signed char desiredDegradeLevel;
+    NiTexture *m_pkPrev;
+    NiTexture *m_pkNext;
+    void *spStream;
+    BSGraphics::Texture *pRendererTexture;
+    signed char DesiredDegradeLevel;
 
     enum { kQueued = 4, kVisited = 5, kWantDegrade = 6, kLocked = 10 };
     bool TestFlag(unsigned int auiBit) const throw() { return ((uiFlags >> auiBit) & 1) != 0; }
@@ -3154,28 +3154,28 @@ BSVisitControl ProcessObjectsDetached::Run() {
     BSVisitControl eres = BSVisit::Continue;
     bool ballowdegrade = TextureUpdateStage_bNoUpgradeS || BSTSingletonImplicit<MemoryLevelManager>::QInstance().bLowMemory;
     if (TextureManagerDoDetachedDegrades && bDegradeDetachedTextures_uValue_str && (ballowdegrade || bForcedUpdate)) {
-        for (NiTexture *pTex = NiTexture_ms_pkHead; pTex; pTex = pTex->next) {
-            BSGraphics::Texture *prenderer = pTex->rendererTexture;
+        for (NiTexture *pTex = NiTexture_ms_pkHead; pTex; pTex = pTex->m_pkNext) {
+            BSGraphics::Texture *prenderer = pTex->pRendererTexture;
             if (prenderer && pTex->TestFlag(NiTexture::kVisited) != TextureUpdateStage_bRoundToggleS &&
                 pTex->TestFlag(NiTexture::kWantDegrade) && !pTex->TestFlag(NiTexture::kQueued) &&
-                !pTex->TestFlag(NiTexture::kLocked) && prenderer->ucDegradeLevel < 3) {
+                !pTex->TestFlag(NiTexture::kLocked) && prenderer->uiDegradeLevel < 3) {
                 if (!BSTextureStreamer::TryAddToBatch(*TextureUpdateStage_pCurTextureBatch, pTex, &TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, 3)) {
                     TextureUpdateStage_bBatchSubmitted |= BSTextureStreamer::SubmitBatch(*TextureUpdateStage_pCurTextureBatch);
                     eres = BSVisit::Stop;
                     break;
                 }
                 if (ballowdegrade)
-                    pTex->desiredDegradeLevel = 3;
+                    pTex->DesiredDegradeLevel = 3;
                 pTex->SetFlag(NiTexture::kQueued);
             } else if (prenderer && pTex->TestFlag(NiTexture::kVisited) != TextureUpdateStage_bRoundToggleS &&
                        !pTex->TestFlag(NiTexture::kWantDegrade) && !pTex->TestFlag(NiTexture::kQueued) &&
-                       !pTex->TestFlag(NiTexture::kLocked) && prenderer->ucDegradeLevel > 0) {
+                       !pTex->TestFlag(NiTexture::kLocked) && prenderer->uiDegradeLevel > 0) {
                 if (!BSTextureStreamer::TryAddToBatch(*TextureUpdateStage_pCurTextureBatch, pTex, &TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, 0)) {
                     TextureUpdateStage_bBatchSubmitted |= BSTextureStreamer::SubmitBatch(*TextureUpdateStage_pCurTextureBatch);
                     eres = BSVisit::Stop;
                     break;
                 }
-                pTex->desiredDegradeLevel = 0;
+                pTex->DesiredDegradeLevel = 0;
                 pTex->SetFlag(NiTexture::kQueued);
             }
         }
@@ -3189,13 +3189,13 @@ namespace ns_ProcessObjectsGrass_Run {
 class NiAVObject;
 
 // src: modding community (NiNode: the child array storage at +0x128 and its size at +0x132)
-struct GrassRootNode {
+struct NiNode {
     void* unk000;
     void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    void* unk028;
+    void* m_kName;
+    void* m_spControllers;
+    void* pExtra;
+    void* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -3222,14 +3222,14 @@ struct GrassRootNode {
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
+    void* m_spCollisionObject;
+    void* m_uFlags;
+    void* uiUserData;
     void* unk118;
     void* unk120;
-    NiAVObject** children;  // 128
-    uint16_t unk130;
-    uint16_t childCount;    // 132
+    NiAVObject** m_kChildren_m_pBase;  // 128
+    uint16_t m_kChildren_m_usMaxSize;
+    uint16_t m_kChildren_m_usSize;    // 132
 };
 
 // src: reasoned layout. The scene holder whose +0x60 is the grass root node.
@@ -3246,7 +3246,7 @@ struct GrassSceneHolder {
     void* unk048;
     void* unk050;
     void* unk058;
-    GrassRootNode* root;    // 60
+    NiNode* root;    // 60
 };
 
 // src: reasoned layout. The settings object whose +0x58 switches the grass pass mode.
@@ -3276,7 +3276,7 @@ public:
     void* unk08;
     NiAVObject* pPlayer3d;
     NiAVObject* pPlayer3d1stPerson;
-    uint32_t mode;  // 20
+    uint32_t uiWantState;  // 20
 };
 
 void ProcessObjects_UpdateRec(ProcessObjectsGrass* process, NiAVObject* object);  // processes one object
@@ -3285,10 +3285,10 @@ void ProcessObjects_UpdateRec(ProcessObjectsGrass* process, NiAVObject* object);
 // child of the grass root node.
 uint32_t Run(ProcessObjectsGrass* process)
 {
-    process->mode = tes_2->override ? 3 : 0;
-    GrassRootNode* proot = BSTSingletonSDMBase_pinstanceS_BGSGrassManager->root;
-    for (uint32_t i = 0; i < proot->childCount; ++i) {
-        NiAVObject* child = proot->children[i];
+    process->uiWantState = tes_2->override ? 3 : 0;
+    NiNode* proot = BSTSingletonSDMBase_pinstanceS_BGSGrassManager->root;
+    for (uint32_t i = 0; i < proot->m_kChildren_m_usSize; ++i) {
+        NiAVObject* child = proot->m_kChildren_m_pBase[i];
         if (child) {
             ProcessObjects_UpdateRec(process, child);
         }
@@ -3316,7 +3316,7 @@ public:
     }
 
     uint8_t pad00[0x20];
-    int32_t mode;
+    int32_t uiWantState;
 };
 
 extern "C" {
@@ -3326,15 +3326,15 @@ extern NiAVObject* Main_pLandLOD;
 }
 
 extern "C" BSVisit::BSVisitControl ProcessObjectsLOD_Run(ProcessObjects* self) {
-    self->mode = -1;
+    self->uiWantState = -1;
     BSVisit::BSVisitControl eres = BSVisit::kContinue;
     if (BGSTerrainManager_bDegradeLODTextures) {
-        self->mode = 2;
+        self->uiWantState = 2;
     }
     if (BGSTerrainManager_bUpgradeLODTextures) {
-        self->mode = 0;
+        self->uiWantState = 0;
     }
-    if (self->mode != -1) {
+    if (self->uiWantState != -1) {
         eres = self->CallUpdateRec(Main_pLandLOD);
         if (eres == BSVisit::kContinue) {
             BGSTerrainManager_bUpgradeLODTextures = 0;
@@ -3362,8 +3362,8 @@ enum BSVisitControl {
 namespace BSTextureStreamer {
 struct TextureModifyBatch {
 	void* pData;
-	uint64_t unk08;
-	uint64_t unk10;
+	uint64_t pHead;
+	uint64_t ppTail;
 };
 void BeginBatch(TextureModifyBatch& arBatch);
 bool SubmitBatch(TextureModifyBatch& arBatch);
@@ -3388,7 +3388,7 @@ public:
 	BSVisit::BSVisitControl UpdateRec(NiAVObject* apObject);
 
 	char unk08[0x18];
-	unsigned int uiProcessed;
+	unsigned int uiWantState;
 	unsigned int unk24;
 	uint64_t unk28;
 	NiAVObject* pRoot;
@@ -3401,7 +3401,7 @@ public:
 BSVisit::BSVisitControl ProcessObjectsLocal::Run()
 {
 	if (pRoot) {
-		uiProcessed = 0;
+		uiWantState = 0;
 		LocalTag = 0;
 		LocalTagValue = 0;
 		BSTextureStreamer::BeginBatch(Batch);
@@ -3596,11 +3596,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -3611,25 +3611,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_CacheEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_CacheEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_BSResource_CacheEvent_UnregisterSink
 

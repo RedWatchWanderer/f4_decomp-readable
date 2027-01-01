@@ -89,18 +89,18 @@ namespace ns_TESGrass_SetDensity {
 // the density and slope bytes as unsigned).
 struct GRASS_DATA
 {
-    uint8_t density;
-    uint8_t minSlopeDegrees;
-    uint8_t maxSlopeDegrees;
+    uint8_t cDensity;
+    uint8_t cMinSlopeDegrees;
+    uint8_t cMaxSlopeDegrees;
     unsigned char unknown03[0x1];
-    uint16_t distanceFromWaterLevel;
+    uint16_t sDistanceFromWaterLevel;
     unsigned char unknown06[0x2];
-    int32_t underwater;
-    float positionRange;
-    float heightRange;
-    float colorRange;
-    float wavePeriod;
-    int8_t flags;
+    int32_t eUnderwater;
+    float fPositionRange;
+    float fHeightRange;
+    float fColorRange;
+    float fWavePeriod;
+    int8_t cFlags;
 };
 
 // src: RTTI (TESGrass); the target is its SetDensity (src: CommonLibF4 TESBoundObjects.h, slot 68).
@@ -110,14 +110,14 @@ public:
     bool SetDensity(uint8_t density);
 
     unsigned char unknown000[0x98];
-    GRASS_DATA data;
+    GRASS_DATA Data;
 };
 
 bool TESGrass::SetDensity(uint8_t acDensity)
 {
     if (acDensity <= 100)
     {
-        data.density = acDensity;
+        Data.cDensity = acDensity;
         return true;
     }
     return false;
@@ -134,18 +134,18 @@ namespace ns_TESGrass_SetMinSlopeDegrees {
 // the density and slope bytes as unsigned).
 struct GRASS_DATA
 {
-    uint8_t density;
-    uint8_t minSlopeDegrees;
-    uint8_t maxSlopeDegrees;
+    uint8_t cDensity;
+    uint8_t cMinSlopeDegrees;
+    uint8_t cMaxSlopeDegrees;
     unsigned char unknown03[0x1];
-    uint16_t distanceFromWaterLevel;
+    uint16_t sDistanceFromWaterLevel;
     unsigned char unknown06[0x2];
-    int32_t underwater;
-    float positionRange;
-    float heightRange;
-    float colorRange;
-    float wavePeriod;
-    int8_t flags;
+    int32_t eUnderwater;
+    float fPositionRange;
+    float fHeightRange;
+    float fColorRange;
+    float fWavePeriod;
+    int8_t cFlags;
 };
 
 // src: RTTI (TESGrass); the target is its SetMinSlopeDegrees (src: CommonLibF4 TESBoundObjects.h, slot 6A).
@@ -155,14 +155,14 @@ public:
     bool SetMinSlopeDegrees(uint8_t degrees);
 
     unsigned char unknown000[0x98];
-    GRASS_DATA data;
+    GRASS_DATA Data;
 };
 
 bool TESGrass::SetMinSlopeDegrees(uint8_t acMinSlopeDegrees)
 {
-    if (acMinSlopeDegrees > 90 || acMinSlopeDegrees > data.maxSlopeDegrees)
+    if (acMinSlopeDegrees > 90 || acMinSlopeDegrees > Data.cMaxSlopeDegrees)
         return false;
-    data.minSlopeDegrees = acMinSlopeDegrees;
+    Data.cMinSlopeDegrees = acMinSlopeDegrees;
     return true;
 }
 }   // namespace ns_TESGrass_SetMinSlopeDegrees
@@ -177,18 +177,18 @@ namespace ns_TESGrass_SetMaxSlopeDegrees {
 // the density and slope bytes as unsigned).
 struct GRASS_DATA
 {
-    uint8_t density;
-    uint8_t minSlopeDegrees;
-    uint8_t maxSlopeDegrees;
+    uint8_t cDensity;
+    uint8_t cMinSlopeDegrees;
+    uint8_t cMaxSlopeDegrees;
     unsigned char unknown03[0x1];
-    uint16_t distanceFromWaterLevel;
+    uint16_t sDistanceFromWaterLevel;
     unsigned char unknown06[0x2];
-    int32_t underwater;
-    float positionRange;
-    float heightRange;
-    float colorRange;
-    float wavePeriod;
-    int8_t flags;
+    int32_t eUnderwater;
+    float fPositionRange;
+    float fHeightRange;
+    float fColorRange;
+    float fWavePeriod;
+    int8_t cFlags;
 };
 
 // src: RTTI (TESGrass); the target is its SetMaxSlopeDegrees (src: CommonLibF4 TESBoundObjects.h, slot 6C).
@@ -198,14 +198,14 @@ public:
     bool SetMaxSlopeDegrees(uint8_t degrees);
 
     unsigned char unknown000[0x98];
-    GRASS_DATA data;
+    GRASS_DATA Data;
 };
 
 bool TESGrass::SetMaxSlopeDegrees(uint8_t acMaxSlopeDegrees)
 {
-    if (acMaxSlopeDegrees > 90 || acMaxSlopeDegrees < data.minSlopeDegrees)
+    if (acMaxSlopeDegrees > 90 || acMaxSlopeDegrees < Data.cMinSlopeDegrees)
         return false;
-    data.maxSlopeDegrees = acMaxSlopeDegrees;
+    Data.cMaxSlopeDegrees = acMaxSlopeDegrees;
     return true;
 }
 }   // namespace ns_TESGrass_SetMaxSlopeDegrees
@@ -225,16 +225,16 @@ public:
     bool SetPositionRange(float range);
 
     unsigned char unknown008[0x9C];
-    float positionRange;
-    float heightRange;
-    float colorRange;
+    float Data_fPositionRange;
+    float Data_fHeightRange;
+    float Data_fColorRange;
 };
 
 bool TESGrass::SetPositionRange(float afRange)
 {
     if (!(afRange >= 0.0f) || afRange > 512.0f)
         return false;
-    positionRange = afRange;
+    Data_fPositionRange = afRange;
     return true;
 }
 }   // namespace ns_TESGrass_SetPositionRange
@@ -254,16 +254,16 @@ public:
     bool SetHeightRange(float range);
 
     unsigned char unknown008[0x9C];
-    float positionRange;
-    float heightRange;
-    float colorRange;
+    float Data_fPositionRange;
+    float Data_fHeightRange;
+    float Data_fColorRange;
 };
 
 bool TESGrass::SetHeightRange(float afRange)
 {
     if (!(afRange >= 0.0f) || afRange > 1.0f)
         return false;
-    heightRange = afRange;
+    Data_fHeightRange = afRange;
     return true;
 }
 }   // namespace ns_TESGrass_SetHeightRange
@@ -283,16 +283,16 @@ public:
     bool SetColorRange(float range);
 
     unsigned char unknown008[0x9C];
-    float positionRange;
-    float heightRange;
-    float colorRange;
+    float Data_fPositionRange;
+    float Data_fHeightRange;
+    float Data_fColorRange;
 };
 
 bool TESGrass::SetColorRange(float afRange)
 {
     if (!(afRange >= 0.0f) || afRange > 1.0f)
         return false;
-    colorRange = afRange;
+    Data_fColorRange = afRange;
     return true;
 }
 }   // namespace ns_TESGrass_SetColorRange
@@ -307,18 +307,18 @@ namespace ns_TESGrass_SetWavePeriod {
 // the density and slope bytes as unsigned).
 struct GRASS_DATA
 {
-    uint8_t density;
-    uint8_t minSlopeDegrees;
-    uint8_t maxSlopeDegrees;
+    uint8_t cDensity;
+    uint8_t cMinSlopeDegrees;
+    uint8_t cMaxSlopeDegrees;
     unsigned char unknown03[0x1];
-    uint16_t distanceFromWaterLevel;
+    uint16_t sDistanceFromWaterLevel;
     unsigned char unknown06[0x2];
-    int32_t underwater;
-    float positionRange;
-    float heightRange;
-    float colorRange;
-    float wavePeriod;
-    int8_t flags;
+    int32_t eUnderwater;
+    float fPositionRange;
+    float fHeightRange;
+    float fColorRange;
+    float fWavePeriod;
+    int8_t cFlags;
 };
 
 // src: RTTI (TESGrass); the target is its SetWavePeriod (src: CommonLibF4 TESBoundObjects.h, slot 7A).
@@ -328,14 +328,14 @@ public:
     bool SetWavePeriod(float period);
 
     unsigned char unknown000[0x98];
-    GRASS_DATA data;
+    GRASS_DATA Data;
 };
 
 bool TESGrass::SetWavePeriod(float afPeriod)
 {
     if (afPeriod > 0.0f)
     {
-        data.wavePeriod = afPeriod;
+        Data.fWavePeriod = afPeriod;
         return true;
     }
     return false;
@@ -351,18 +351,18 @@ namespace ns_TESGrass_InitializeData {
 // Private stand-ins until include/ has the types; GRASS_DATA after CommonLibF4 TESBoundObjects.h.
 struct GRASS_DATA
 {
-    int8_t density;
-    int8_t minSlopeDegrees;
-    int8_t maxSlopeDegrees;
+    int8_t cDensity;
+    int8_t cMinSlopeDegrees;
+    int8_t cMaxSlopeDegrees;
     unsigned char unknown03[0x1];
-    uint16_t distanceFromWaterLevel;
+    uint16_t sDistanceFromWaterLevel;
     unsigned char unknown06[0x2];
-    int32_t underwater;
-    float positionRange;
-    float heightRange;
-    float colorRange;
-    float wavePeriod;
-    int8_t flags;
+    int32_t eUnderwater;
+    float fPositionRange;
+    float fHeightRange;
+    float fColorRange;
+    float fWavePeriod;
+    int8_t cFlags;
 };
 
 // src: RTTI (TESGrass)
@@ -372,21 +372,21 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0x98];
-    GRASS_DATA data;
+    GRASS_DATA Data;
 };
 
 void TESGrass::InitializeData()
 {
-    data.density = 30;
-    data.minSlopeDegrees = 0;
-    data.distanceFromWaterLevel = 0;
-    data.underwater = 0;
-    data.flags = 0;
-    data.maxSlopeDegrees = 90;
-    data.positionRange = 32.0f;
-    data.heightRange = 0.2f;
-    data.colorRange = 0.5f;
-    data.wavePeriod = 10.0f;
+    Data.cDensity = 30;
+    Data.cMinSlopeDegrees = 0;
+    Data.sDistanceFromWaterLevel = 0;
+    Data.eUnderwater = 0;
+    Data.cFlags = 0;
+    Data.cMaxSlopeDegrees = 90;
+    Data.fPositionRange = 32.0f;
+    Data.fHeightRange = 0.2f;
+    Data.fColorRange = 0.5f;
+    Data.fWavePeriod = 10.0f;
 }
 }   // namespace ns_TESGrass_InitializeData
 
@@ -416,7 +416,7 @@ public:
     void GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b8];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -562,9 +562,9 @@ bool TESGrass::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -861,12 +861,12 @@ struct TESGrass_GetFitToSlope_Object
     bool TESGrass_GetFitToSlope() const;
 
     uint8_t unk000[0xb4];
-    char    flags; // 0xb4
+    char    Data_cFlags; // 0xb4
 };
 
 bool TESGrass_GetFitToSlope_Object::TESGrass_GetFitToSlope() const
 {
-    return (((uint32_t)flags >> 2) & 1) ? true : false;
+    return (((uint32_t)Data_cFlags >> 2) & 1) ? true : false;
 }
 
 // @f4 0x14031b010  shared/formcomponents/TESForm.h:219
@@ -881,13 +881,13 @@ ENUM_FORM_ID GetTESGrassFactoryFormID(const IFormFactory*)
 
 // @f4 0x14031b020  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_TESGrass_39_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_TESGrass_39 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_TESGrass_39_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_TESGrass_39_GetFormName(ConcreteFormFactory_TESGrass_39* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_TESGrass_39_GetFormName
 
@@ -911,18 +911,18 @@ namespace ns_TESGrass_GetMaxSlope {
 // the density and slope bytes as unsigned).
 struct GRASS_DATA
 {
-    uint8_t density;
-    uint8_t minSlopeDegrees;
-    uint8_t maxSlopeDegrees;
+    uint8_t cDensity;
+    uint8_t cMinSlopeDegrees;
+    uint8_t cMaxSlopeDegrees;
     unsigned char unknown03[0x1];
-    uint16_t distanceFromWaterLevel;
+    uint16_t sDistanceFromWaterLevel;
     unsigned char unknown06[0x2];
-    int32_t underwater;
-    float positionRange;
-    float heightRange;
-    float colorRange;
-    float wavePeriod;
-    int8_t flags;
+    int32_t eUnderwater;
+    float fPositionRange;
+    float fHeightRange;
+    float fColorRange;
+    float fWavePeriod;
+    int8_t cFlags;
 };
 
 // src: RTTI (TESGrass); the target is its GetMaxSlope (src: CommonLibF4 TESBoundObjects.h, slot 6E).
@@ -932,12 +932,12 @@ public:
     float GetMaxSlope() const;
 
     unsigned char unknown000[0x98];
-    GRASS_DATA data;
+    GRASS_DATA Data;
 };
 
 float TESGrass::GetMaxSlope() const
 {
-    return static_cast<float>(data.maxSlopeDegrees) * 0.0174532924f;
+    return static_cast<float>(Data.cMaxSlopeDegrees) * 0.0174532924f;
 }
 }   // namespace ns_TESGrass_GetMaxSlope
 
@@ -959,18 +959,18 @@ namespace ns_TESGrass_GetMinSlope {
 // the density and slope bytes as unsigned).
 struct GRASS_DATA
 {
-    uint8_t density;
-    uint8_t minSlopeDegrees;
-    uint8_t maxSlopeDegrees;
+    uint8_t cDensity;
+    uint8_t cMinSlopeDegrees;
+    uint8_t cMaxSlopeDegrees;
     unsigned char unknown03[0x1];
-    uint16_t distanceFromWaterLevel;
+    uint16_t sDistanceFromWaterLevel;
     unsigned char unknown06[0x2];
-    int32_t underwater;
-    float positionRange;
-    float heightRange;
-    float colorRange;
-    float wavePeriod;
-    int8_t flags;
+    int32_t eUnderwater;
+    float fPositionRange;
+    float fHeightRange;
+    float fColorRange;
+    float fWavePeriod;
+    int8_t cFlags;
 };
 
 // src: RTTI (TESGrass); the target is its GetMinSlope (src: CommonLibF4 TESBoundObjects.h, slot 6D).
@@ -980,12 +980,12 @@ public:
     float GetMinSlope() const;
 
     unsigned char unknown000[0x98];
-    GRASS_DATA data;
+    GRASS_DATA Data;
 };
 
 float TESGrass::GetMinSlope() const
 {
-    return static_cast<float>(data.minSlopeDegrees) * 0.0174532924f;
+    return static_cast<float>(Data.cMinSlopeDegrees) * 0.0174532924f;
 }
 }   // namespace ns_TESGrass_GetMinSlope
 
@@ -1009,13 +1009,13 @@ OBJECT_CATEGORY_TYPE GetTESGrassFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x14031b0b0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_TESGrass_39_9_3 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName(ConcreteObjectFormFactory_TESGrass_39_9_3* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName
 
@@ -1042,30 +1042,30 @@ float TESGrass_GetPositionRange(const TESGrass* self) { return self->Data_fPosit
 // @f4 0x14031b0e0  shared/tesforms/objects/TESGrass.h:131
 struct ObjectWithValueA0 {
   void *unk00;
-  void *unk08;
+  void *SourceFiles;
   void *unk10;
   void *unk18;
   void *unk20;
   void *unk28;
   void *unk30;
-  void *unk38;
+  void *ObjectTemplate_ItemA_pBuffer;
   void *unk40;
   void *unk48;
   void *unk50;
-  void *unk58;
+  void *PreviewTransform_pTransform;
   void *unk60;
   void *unk68;
-  void *unk70;
-  void *unk78;
-  void *unk80;
-  void *unk88;
+  void *cModel;
+  void *pTexturesA;
+  void *pMaterialsA;
+  void *pAddonsA;
   void *unk90;
   void *unk98;
-  uint32_t valueA0;
+  uint32_t Data_eUnderwater;
 };
 
 uint32_t TESGrass_GetUnderwaterState(const ObjectWithValueA0 *object) {
-  return object->valueA0;
+  return object->Data_eUnderwater;
 }
 
 // @f4 0x14031b0f0  shared/tesforms/objects/TESGrass.h:164
@@ -1075,12 +1075,12 @@ struct TESGrass_GetUniformScaling_Object
     bool TESGrass_GetUniformScaling() const;
 
     uint8_t unk000[0xb4];
-    char    flags; // 0xb4
+    char    Data_cFlags; // 0xb4
 };
 
 bool TESGrass_GetUniformScaling_Object::TESGrass_GetUniformScaling() const
 {
-    return (((uint32_t)flags >> 1) & 1) ? true : false;
+    return (((uint32_t)Data_cFlags >> 1) & 1) ? true : false;
 }
 
 // @f4 0x14031b100  shared/tesforms/objects/TESGrass.h:161

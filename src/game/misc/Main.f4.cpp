@@ -697,32 +697,32 @@ extern void BGSAudio_ResolveSoundName();
 
 struct BSAudioCallbacks
 {
-    void (*pGetSoundByID)();
-    void (*pGetSoundByName)();
-    void (*pPostProcess)();
-    BSAudioCallbacks() : pGetSoundByID(0), pGetSoundByName(0), pPostProcess(BSAudioCallbacks_DoNothingPostProcessFunc) {}
+    void (*pfnIDCallback)();
+    void (*pfnNameCallback)();
+    void (*pPostProcessCallback)();
+    BSAudioCallbacks() : pfnIDCallback(0), pfnNameCallback(0), pPostProcessCallback(BSAudioCallbacks_DoNothingPostProcessFunc) {}
 };
 
 
 struct BSAudioInit
 {
-    BSAudioCallbacks Callbacks;
+    BSAudioCallbacks AudioCallbacks;
     BSFixedString SystemName;
     BSFixedString MissingAssetSoundFile;
-    void *pUserData;
+    void *pExtIOInterface;
     unsigned int uiAudioCacheSize;
     unsigned int uiMaxAudioCacheSize;
     unsigned int uiMaxSizeForCachedSound;
     unsigned int uiAudioHWThread;
     unsigned int uiStreamingThreshold;
     float fMasterVolume;
-    bool bUseNullImpl;
-    bool bDisableAudioCache;
+    bool bRunDisabled;
+    bool bEnableAudioCache;
     bool bAsyncLoads;
     BSAudioInit()
-        : pUserData(0), uiAudioCacheSize(0), uiMaxAudioCacheSize(0), uiMaxSizeForCachedSound(0),
+        : pExtIOInterface(0), uiAudioCacheSize(0), uiMaxAudioCacheSize(0), uiMaxSizeForCachedSound(0),
           uiAudioHWThread(0), uiStreamingThreshold(0xffffffff), fMasterVolume(1.0f),
-          bUseNullImpl(false), bDisableAudioCache(false), bAsyncLoads(false) {}
+          bRunDisabled(false), bEnableAudioCache(false), bAsyncLoads(false) {}
 };
 
 class BSAudioManager
@@ -776,13 +776,13 @@ void Main::Main_AudioInit()
     audioInit.uiMaxSizeForCachedSound = uMaxSizeForCachedSound.uValue.u;
     audioInit.uiStreamingThreshold = uStreamingThreshold.uValue.u;
     audioInit.fMasterVolume = fDefaultMasterVolume.uValue.f;
-    audioInit.bUseNullImpl = !bEnableAudio.uValue.b;
-    audioInit.bDisableAudioCache = !bEnableFileStreamer.uValue.b;
+    audioInit.bRunDisabled = !bEnableAudio.uValue.b;
+    audioInit.bEnableAudioCache = !bEnableFileStreamer.uValue.b;
     audioInit.MissingAssetSoundFile = BSFixedString(sMissingAssetSoundFile.uValue.str);
-    audioInit.pUserData = LipSynchAnimDB::QLipAudioInterface();
-    audioInit.Callbacks.pGetSoundByID = BGSAudio_ResolveSoundID;
-    audioInit.Callbacks.pGetSoundByName = BGSAudio_ResolveSoundName;
-    audioInit.Callbacks.pPostProcess = TESAudio_AudioThreadPostProc;
+    audioInit.pExtIOInterface = LipSynchAnimDB::QLipAudioInterface();
+    audioInit.AudioCallbacks.pfnIDCallback = BGSAudio_ResolveSoundID;
+    audioInit.AudioCallbacks.pfnNameCallback = BGSAudio_ResolveSoundName;
+    audioInit.AudioCallbacks.pPostProcessCallback = TESAudio_AudioThreadPostProc;
     BSAudioManager::InitSDM();
     BSAudioManager_QInstance().Initialize(audioInit);
     unsigned char ucMaxSounds = hAsyncReadPriorityThreshold.uValue.h < 0xff ? hAsyncReadPriorityThreshold.uValue.h : 0xff;
@@ -822,7 +822,7 @@ class BSFixedString
 public:
     BSFixedString(const char* text);
     ~BSFixedString();
-    void* data;
+    void* pData;
 };
 
 struct Flags64 { void Set(uint64_t m) { bits |= m; } uint64_t bits; };
@@ -887,11 +887,11 @@ struct ObjPtr
 
 struct UpdateData
 {
-    UpdateData() : time(0.0f), unk08(0), unk10(0), flags(0) {}
-    float    time;
-    void*    unk08;
+    UpdateData() : fTime(0.0f), pCamera(0), unk10(0), FadeNodeDepth(0) {}
+    float    fTime;
+    void*    pCamera;
     void*    unk10;
-    uint32_t flags;
+    uint32_t FadeNodeDepth;
 };
 
 extern ObjPtr Main_spWorldRoot;
@@ -1035,7 +1035,7 @@ namespace ns_Main_OnIdle_MultiBoundCulling {
 class NiCamera {
 public:
     uint64_t fields00[44];
-    NiFrustum frustum;
+    NiFrustum m_kViewFrustum;
 };
 
 class NiCullingProcess {
@@ -1099,7 +1099,7 @@ void Main::OnIdle_MultiBoundCulling() {
     if (Main_bGameSystemsShouldUpdate) {
         BSShaderManager_St->UpdateOcclusionPlaneVisibility(camera);
         culler->pCamera = camera;
-        culler->SetFrustum(camera->frustum);
+        culler->SetFrustum(camera->m_kViewFrustum);
         BSCompoundFrustum_bAllocateFromCache = true;
         tes_2->UpdateMultiBoundVisibility(culler);
         BSCompoundFrustum_bAllocateFromCache = false;
@@ -1126,18 +1126,18 @@ public:
 template <class T>
 class NiPointer {
 public:
-    T *ptr;
-    NiPointer() : ptr(0) {}
+    T *m_pObject;
+    NiPointer() : m_pObject(0) {}
     ~NiPointer() {
-        if (ptr)
-            ptr->Release();
+        if (m_pObject)
+            m_pObject->Release();
     }
     void Set(T *value) {
-        T *old = ptr;
+        T *old = m_pObject;
         if (old != value) {
             if (value)
                 _InterlockedIncrement(&value->refCount);
-            ptr = value;
+            m_pObject = value;
             if (old)
                 old->Release();
         }
@@ -1201,13 +1201,13 @@ public:
             HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
             out.Set(static_cast<T *>(entry.object));
             if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-                (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+                (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
                 out.Set(0);
                 handle.value = 0;
             }
         } else
             out.Set(0);
-        return out.ptr != 0;
+        return out.m_pObject != 0;
     }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -1216,8 +1216,8 @@ typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
 template <class T>
 struct ArenaPage {
-    T entries[32];
-    ArenaPage *next;
+    T cBuffer[32];
+    ArenaPage *pNext;
 };
 
 struct VisibleActorEntry {
@@ -1228,62 +1228,62 @@ struct VisibleActorEntry {
 template <class T>
 struct ActorArena : BSTObjectArenaScrapAlloc {
     typedef ArenaPage<T> Page;
-    Page *head;
-    Page **tailLink;
-    Page *tail;
-    Page *spare;
-    T *write;
-    T *read;
-    unsigned count;
+    Page *pHead;
+    Page **ppTail;
+    Page *pCurr;
+    Page *pAvail;
+    T *pCurrAddPos;
+    T *pCurrHeadPos;
+    unsigned Size;
     struct Iterator {
         T *entry;
         Page *block;
         Iterator(T *p, Page *b) : entry(p), block(b) {}
         Iterator(const Iterator &other) : entry(other.entry), block(other.block) {}
         void advance() {
-            if (++entry >= block->entries + 32) {
-                block = block->next;
+            if (++entry >= block->cBuffer + 32) {
+                block = block->pNext;
                 if (block)
-                    entry = block->entries;
+                    entry = block->cBuffer;
             }
         }
     };
-    __forceinline ActorArena() : head(0), tailLink(&head), tail(0), spare(0), write(0), read(0), count(0) {}
+    __forceinline ActorArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
     __forceinline void Push(const T &value) {
-        if (!tail || write == tail->entries + 32) {
-            Page *page = spare;
+        if (!pCurr || pCurrAddPos == pCurr->cBuffer + 32) {
+            Page *page = pAvail;
             if (page)
-                spare = page->next;
+                pAvail = page->pNext;
             else
                 page = static_cast<Page *>(Allocate(sizeof(Page)));
             if (page) {
-                page->next = 0;
-                *tailLink = page;
-                tailLink = &page->next;
-                tail = page;
+                page->pNext = 0;
+                *ppTail = page;
+                ppTail = &page->pNext;
+                pCurr = page;
             } else {
                 page = 0;
-                tail = 0;
+                pCurr = 0;
             }
-            write = tail->entries;
-            if (!read)
-                read = tail->entries;
+            pCurrAddPos = pCurr->cBuffer;
+            if (!pCurrHeadPos)
+                pCurrHeadPos = pCurr->cBuffer;
 
 
         }
-        T *slot = write++;
-        ++count;
+        T *slot = pCurrAddPos++;
+        ++Size;
         if (slot)
             new (slot) T(value);
     }
     __forceinline Iterator end() const {
-        T *limit = write;
-        if (tail && limit >= tail->entries + 32 && tail->next)
-            limit = tail->next->entries;
+        T *limit = pCurrAddPos;
+        if (pCurr && limit >= pCurr->cBuffer + 32 && pCurr->pNext)
+            limit = pCurr->pNext->cBuffer;
         return Iterator(limit, 0);
     }
     __forceinline Iterator begin() const {
-        return read == write ? end() : Iterator(head ? read : 0, head);
+        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
     }
 };
 
@@ -1302,7 +1302,7 @@ public:
     BSTArrayHeapAllocator sortedVisibleHighActorsAAlloc;
     BSTArrayBase sortedVisibleHighActorsABase;
     char pad1c[0x1d0 - 0x1c];
-    bool bFlag1d0;
+    bool bInMenuMode;
     void OnIdle_UpdateVegetationCollisions();
 };
 
@@ -1316,7 +1316,7 @@ extern float fVegetationCollisionPAMultiplier_uValue_str;
 
 // src: PC_PDB_2019 0x140d3a5a0
 void Main::OnIdle_UpdateVegetationCollisions() {
-    if (!Main_bGameDataLoaded || bFlag1d0 || pPlayer_2->GetInterior()) {
+    if (!Main_bGameDataLoaded || bInMenuMode || pPlayer_2->GetInterior()) {
         for (unsigned i = 0; i < 4; ++i) {
             BSShaderManager_actorVegetationCollisionsS[i].fRadius = 1.0f;
             BSShaderManager_actorVegetationCollisionsS[i].fHeight = -1.0f;
@@ -1337,10 +1337,10 @@ void Main::OnIdle_UpdateVegetationCollisions() {
     ActorArena<ActorHandle>::Iterator it = actorsA.begin();
     for (unsigned i = 0; i < 4; ++i) {
         VegetationCollisionSlot &slot = BSShaderManager_actorVegetationCollisionsS[i];
-        if (i < actorsA.count) {
+        if (i < actorsA.Size) {
             NiPointer<Actor> spActor;
             ActorManager::GetSmartPointer(*it.entry, spActor);
-            Actor *pActor = spActor.ptr;
+            Actor *pActor = spActor.m_pObject;
             if (pActor) {
                 slot.fX = pActor->fPosX;
                 slot.fY = pActor->fPosY;
@@ -1464,7 +1464,7 @@ public:
 	virtual NiNode* IsNode();
 
 	char unk08[0x20];
-	NiNode* pParent;
+	NiNode* m_pkParent;
 };
 
 class NiNode : public NiAVObject
@@ -1740,20 +1740,20 @@ public:
 
 	bool GetChangesAllowed() const
 	{
-		return !(uiFlags & 1);
+		return !(iGlobalFlags & 1);
 	}
 
 	void SetChangesBlocked(bool abBlocked)
 	{
 		if (abBlocked) {
-			uiFlags |= 1;
+			iGlobalFlags |= 1;
 		} else {
-			uiFlags &= ~1;
+			iGlobalFlags &= ~1;
 		}
 	}
 
 	char unk00[0x360];
-	unsigned int uiFlags;
+	unsigned int iGlobalFlags;
 };
 
 class TESDataHandler
@@ -1800,7 +1800,7 @@ public:
 		MemoryManager::Instance().Deallocate(apMemory, false);
 	}
 
-	BSFile::PageCache* spPageCache;   // 0x0 (held through a reference-counting smart pointer: its constructor 0x14012d650
+	BSFile::PageCache* spCache;   // 0x0 (held through a reference-counting smart pointer: its constructor 0x14012d650
 	                                  // stores it and increments the count)
 };
 
@@ -1956,8 +1956,8 @@ inline void DetachPlayer3D(NiAVObject* apObject)
 {
 	if (apObject) {
 		NiNode* pNode = apObject->IsNode();
-		if (pNode && pNode->pParent) {
-			pNode->pParent->DetachChild(apObject);
+		if (pNode && pNode->m_pkParent) {
+			pNode->m_pkParent->DetachChild(apObject);
 		}
 	}
 	TESObjectREFRSync::ClearSyncControllerFrom3D(apObject);
@@ -2140,10 +2140,10 @@ public:
 struct NiUpdateData {
   float fTime;
   NiCamera* pCamera;
-  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
   NiUpdateData()
-      : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0),
-        uiFadeNodeDepth(0) {}
+      : fTime(0), pCamera(0), Flags(0), RenderObjects(0),
+        FadeNodeDepth(0) {}
 };
 class BSMultiBoundNode;
 struct NiNodeOps {
@@ -2607,7 +2607,7 @@ class ObjectRefHandle
 public:
     ObjectRefHandle();
 
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 class PlayerCharacter : public Actor, public UnkActorSink
@@ -2998,7 +2998,7 @@ public:
 	}
 	const T* c_str() const { return pString ? pString : ""; }
 
-	T cBuffer[N];             // 000
+	T pMemberString[N];             // 000
 	T* pString;               // 108
 	unsigned short sLen;      // 110
 	unsigned short sMaxLen;   // 112
@@ -3254,23 +3254,23 @@ struct TargetRef
 
 struct Source
 {
-    void* provider;
+    void* m_pObject;
 };
 
 struct Link
 {
     uint8_t unk00[0x100];
-    Target* target;
+    Target* spDefaultParameters;
 };
 
 struct Holder
 {
-    Link* link;
+    Link* pPtr;
 };
 
 struct CountRef
 {
-    uint32_t* count;
+    uint32_t* queuedRefCount;
 };
 
 } // namespace
@@ -3289,16 +3289,16 @@ void ApplyPlayerFlyMountSpeedScaling(Source* aspMount, Holder* aspRequest)
 {
     if (bUsePlayerFlyMountSpeedScale_uValue_str != 1)
         return;
-    if (aspRequest->link == 0)
+    if (aspRequest->pPtr == 0)
         return;
 
-    float value = Actor_GetNormalizedSpeedFromMoveMode(aspMount->provider, 0, 0);
+    float value = Actor_GetNormalizedSpeedFromMoveMode(aspMount->m_pObject, 0, 0);
     if (!(value > fPlayerFlyMountMinSpeed_uValue_str))
         return;
 
     uint32_t queuedRefCount = 0;
     CountRef countRef;
-    countRef.count = &queuedRefCount;
+    countRef.queuedRefCount = &queuedRefCount;
     TES_ForEachBufferedCell_lambda_d5ea5ca5(tes_2, &countRef);
 
     int32_t maxCount = iPlayerFlyMountHighQueuedRefCount_uValue_str;
@@ -3309,7 +3309,7 @@ void ApplyPlayerFlyMountSpeedScaling(Source* aspMount, Holder* aspRequest)
     float ratio = static_cast<float>(queuedRefCount) / static_cast<float>(maxCount);
     float blend = (factor - ratio) * delta + fPlayerFlyMountMinSpeed_uValue_str;
 
-    Target* target = aspRequest->link->target;
+    Target* target = aspRequest->pPtr->spDefaultParameters;
     TargetRef targetRef(target);
     Vec3 rotSpeedMult;
     target->GetRotationSpeedMult(&rotSpeedMult);
@@ -3519,7 +3519,7 @@ enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
 struct Main_lambda_ac06c835_operator_call_lambda {
-    bool* pbResult;
+    bool* anyActorsVisible;
     BSContainer::ForEachResult Main_lambda_ac06c835_operator_call(BSPointerHandle<Actor>& aActor) const;
 };
 
@@ -3527,8 +3527,8 @@ BSContainer::ForEachResult Main_lambda_ac06c835_operator_call_lambda::Main_lambd
 {
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(aActor, spactor);
-    *pbResult = spactor.m_pObject && spactor.m_pObject->Get3D() && !spactor.m_pObject->Get3D()->IsFlagSet();
-    return *pbResult ? BSContainer::kStop : BSContainer::kContinue;
+    *anyActorsVisible = spactor.m_pObject && spactor.m_pObject->Get3D() && !spactor.m_pObject->Get3D()->IsFlagSet();
+    return *anyActorsVisible ? BSContainer::kStop : BSContainer::kContinue;
 }
 }   // namespace ns_Main_lambda_ac06c835_operator_call
 
@@ -3567,13 +3567,13 @@ struct RefIterator {
 };
 
 struct RefArray {
-    ObjectRef** data;
+    ObjectRef** pBuffer;
     uint8_t pad8[0x8];
-    uint32_t size;
+    uint32_t iSize;
 
-    bool empty() const { return size == 0; }
-    RefIterator begin() const { return RefIterator(empty() ? 0 : data); }
-    RefIterator end() const { return RefIterator(empty() ? 0 : data + size); }
+    bool empty() const { return iSize == 0; }
+    RefIterator begin() const { return RefIterator(empty() ? 0 : pBuffer); }
+    RefIterator end() const { return RefIterator(empty() ? 0 : pBuffer + iSize); }
 };
 
 static inline bool AlwaysTrue() {
@@ -3593,20 +3593,20 @@ void BSTArray_ConditionalRemove_lambda_5101354c(RefArray* arr, void*, bool remov
             }
             ++it;
         } else {
-            uint32_t index = (uint32_t)(it.ptr - arr->data);
+            uint32_t index = (uint32_t)(it.ptr - arr->pBuffer);
             if (removeFast) {
                 BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_RemoveFast_uint(arr, index, 1);
                 if (arr->empty()) {
                     it.ptr = 0;
                 } else {
-                    it.ptr = arr->data + index;
+                    it.ptr = arr->pBuffer + index;
                 }
             } else {
                 BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Remove(arr, index, 1);
                 if (arr->empty()) {
                     it.ptr = 0;
                 } else {
-                    it.ptr = arr->data + index;
+                    it.ptr = arr->pBuffer + index;
                 }
             }
         }
@@ -3776,7 +3776,7 @@ struct PooledStringB
 {
 	~PooledStringB() { BSFixedStringCS_dtor(this); }
 
-	const char* m_data;
+	const char* pData;
 };
 
 // The value this source holds: two one-pointer strings (layout from this destructor).
@@ -3817,7 +3817,7 @@ class BSTValueEventSource : public BSTEventSink<BSTValueRequestEvent<T> >
 public:
 	virtual ~BSTValueEventSource();
 
-	BSTOptional<T> m_value;
+	BSTOptional<T> OptionalValue;
 	void* m_lock;
 };
 
@@ -3867,20 +3867,20 @@ public:
     };
 };
 
-struct NamePairArray : BSTSmallArrayHeapAllocator<0x400>
+struct BSTArray : BSTSmallArrayHeapAllocator<0x400>
 {
     NamePairEntry* GetData() { return static_cast<NamePairEntry*>(IsLocal() ? static_cast<void*>(local) : heap); }
 
     void BSTArray_Clear_MovementControllerActiveSetDescription_1024(bool freeMemory);
 
-    uint32_t size;
+    uint32_t iSize;
 };
 
-void NamePairArray::BSTArray_Clear_MovementControllerActiveSetDescription_1024(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_MovementControllerActiveSetDescription_1024(bool abFreeMemory)
 {
     if (GetData())
     {
-        uint32_t count = size;
+        uint32_t count = iSize;
         NamePairEntry* item = GetData();
         for (uint32_t i = 0; i < count; ++i)
         {
@@ -3889,7 +3889,7 @@ void NamePairArray::BSTArray_Clear_MovementControllerActiveSetDescription_1024(b
         }
         if (abFreeMemory)
             BSTSmallArrayHeapAllocatorCore_Deallocate();
-        size = 0;
+        iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_Clear_MovementControllerActiveSetDescription_1024
@@ -4012,16 +4012,16 @@ public:
     // BSTValueEventSource<HUDSubtitleDisplayEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Drops the held value and announces that there is none.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSource<HUDSubtitleDisplayEvent>::ClearValue()
 {
-    BSAutoLock locker(dataLock);
-    optionalValue.Reset();
+    BSAutoLock locker(DataLock);
+    OptionalValue.Reset();
     BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_HUDSubtitleDisplayEvent_ClearValue
@@ -4111,7 +4111,7 @@ public:
     // BSFixedStringCS::~BSFixedStringCS  // src: modding community (Buffout 4 PDB)
     void BSFixedStringCS_dtor();
 
-    void* data;
+    void* pData;
 };
 
 // The value of HUDSubtitleDisplayEvent: two strings.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (a
@@ -4154,7 +4154,7 @@ public:
 // Asks a value source for its value: the sink to send it to.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueRequestEvent {
-    BSTEventSink<BSTValueEvent<Event> >* requester;
+    BSTEventSink<BSTValueEvent<Event> >* rValueEventSink;
 };
 
 // Keeps the latest value of an event and sends it to whoever asks.  src: RTTI
@@ -4167,18 +4167,18 @@ public:
     // BSTValueEventSource<HUDSubtitleDisplayEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BSTValueEventSource_HUDSubtitleDisplayEvent_BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Sends the held value (or none) to the sink that asked.  src: modding community (Buffout 4 PDB)
 template <>
 BSEventNotifyControl BSTValueEventSource<HUDSubtitleDisplayEvent>::ProcessEvent(const BSTValueRequestEvent<HUDSubtitleDisplayEvent>& arEvent, BSTEventSource<BSTValueRequestEvent<HUDSubtitleDisplayEvent> >* source)
 {
-    BSAutoLock locker(dataLock);
-    BSTEventSink<BSTValueEvent<HUDSubtitleDisplayEvent> >* requester = arEvent.requester;
-    if (optionalValue.HasValue()) {
-        requester->ProcessEvent(BSTValueEvent<HUDSubtitleDisplayEvent>(optionalValue.GetValue()), 0);
+    BSAutoLock locker(DataLock);
+    BSTEventSink<BSTValueEvent<HUDSubtitleDisplayEvent> >* requester = arEvent.rValueEventSink;
+    if (OptionalValue.HasValue()) {
+        requester->ProcessEvent(BSTValueEvent<HUDSubtitleDisplayEvent>(OptionalValue.GetValue()), 0);
     } else {
         requester->ProcessEvent(BSTValueEvent<HUDSubtitleDisplayEvent>(), 0);
     }

@@ -440,7 +440,7 @@ public:
     void* unk048;
     void* unk050;
     void* unk058;
-    CRITICAL_SECTION lock;   // 0x60
+    CRITICAL_SECTION PipboyDataMutex;   // 0x60
     void* rThrottleManager;
     void* rRootValue;
 };

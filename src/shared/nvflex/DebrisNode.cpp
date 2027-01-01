@@ -63,16 +63,16 @@ public:
     BSFixedString(const char* string) throw();
     ~BSFixedString() throw();
 
-    const char* data;
+    const char* pData;
 };
 
-struct RefCounted_265c40
+struct NVFlex_DebrisInstanceManager
 {
     void* vtable;
-    volatile int32_t refCount;
+    volatile int32_t m_uiRefCount;
 };
 
-extern RefCounted_265c40* BSTSingletonSDMBase_pinstanceS_NVFlex;
+extern NVFlex_DebrisInstanceManager* BSTSingletonSDMBase_pinstanceS_NVFlex;
 
 // Stand-in for the node base class; constructor is BSNiNode_ctor_NiNode.
 class NodeBase_BSNiNode_ctor_NiNode
@@ -83,7 +83,7 @@ public:
     void NiObjectNET_SetName_2(const BSFixedString& name) throw();
 
     char pad08[0x140 - 0x8];
-    RefCounted_265c40* shared;      // 0x140
+    NVFlex_DebrisInstanceManager* shared;      // 0x140
 };
 
 namespace NVFlex
@@ -99,7 +99,7 @@ namespace NVFlex
     {
         shared = BSTSingletonSDMBase_pinstanceS_NVFlex;
         if (shared)
-            _InterlockedIncrement((long*)&shared->refCount);
+            _InterlockedIncrement((long*)&shared->m_uiRefCount);
         NiObjectNET_SetName_2(BSFixedString("FLEX"));
     }
 }
@@ -257,8 +257,8 @@ uint32_t DebrisNode_lambda_16cc9d12_helper_func_cdecl(layout::BSGeometry* geom)
 // @f4 0x140265f00  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_e306b361 {
 class DebrisInstanceManager;
-struct NiPointer_DebrisInstanceManager { DebrisInstanceManager* m_pObject; };   // the members used here
-struct DebrisNode { char pad00[0x140]; NiPointer_DebrisInstanceManager m_instanceManager; };   // the members used here
+struct NiPointer_NVFlex_DebrisInstanceManager { DebrisInstanceManager* m_pObject; };   // the members used here
+struct DebrisNode { char pad00[0x140]; NiPointer_NVFlex_DebrisInstanceManager m_instanceManager; };   // the members used here
 struct lambda_e306b361 { DebrisNode* __this; };   // the members used here
 
 void NVFlex_DebrisInstanceManager_RemoveDebrisInstance(__int64, __int64);
@@ -471,7 +471,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -482,7 +482,7 @@ struct Object {
 
 void Object::NiPointer_NVFlex_DebrisInstanceManager_Release(DebrisInstanceManager* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }

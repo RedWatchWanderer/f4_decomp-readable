@@ -60,10 +60,10 @@ namespace ns_FOIslandActivationListener_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -73,10 +73,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool FOIslandActivationListener_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -184,11 +184,11 @@ public:
         NiNode *(*IsFadeNode)(NiAVObject *);
     } *methods;
     char pad08[0x20];
-    NiNode *parent;
+    NiNode *m_pkParent;
     char pad30[0x108 - 0x30];
-    unsigned long long flags;
+    unsigned long long m_uFlags;
     NiNode *IsFadeNode() { return methods->IsFadeNode(this); }
-    bool GetFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+    bool GetFlag(unsigned bit) const { return ((m_uFlags >> bit) & 1) != 0; }
 };
 
 class TESObjectREFR;
@@ -210,15 +210,15 @@ public:
 enum ENUM_FORM_ID { STAT_ID = 0x24, SCOL_ID = 0x25, ACHR_ID = 0x41 };
 struct TESBoundObject {
     char pad[0x1a];
-    unsigned char formType;
-    ENUM_FORM_ID GetFormType() const { return (ENUM_FORM_ID)formType; }
+    unsigned char cFormType;
+    ENUM_FORM_ID GetFormType() const { return (ENUM_FORM_ID)cFormType; }
 };
 
 struct LOADED_REF_DATA {
     char pad[0x20];
-    unsigned short flags;
-    bool GetFlag(unsigned bit) const { return (flags >> bit) & 1; }
-    void SetFlag(unsigned short mask) { flags |= mask; }
+    unsigned short iFlags;
+    bool GetFlag(unsigned bit) const { return (iFlags >> bit) & 1; }
+    void SetFlag(unsigned short mask) { iFlags |= mask; }
 };
 
 class Actor;
@@ -231,13 +231,13 @@ public:
         NiAVObject *(*Get3D)(TESObjectREFR *);
     } *methods;
     char pad08[0x12];
-    unsigned char formType;
+    unsigned char cFormType;
     char pad1b[0xb8 - 0x1b];
-    TESObjectCELL *parentCell;
+    TESObjectCELL *pParentCell;
     char padc0[0xe0 - 0xc0];
-    TESBoundObject *objectReference;
+    TESBoundObject *data_pObjectReference;
     char pade8[0xf0 - 0xe8];
-    LOADED_REF_DATA *loadedData;
+    LOADED_REF_DATA *pLoadedData;
 
     bool AddChange(unsigned changeFlags) { return methods->AddChange(this, changeFlags); }
     NiAVObject *Get3D() { return methods->Get3D(this); }
@@ -245,7 +245,7 @@ public:
     bool GetEditorDead() const;
     bool GetMotionBlur() const;
     void SetMultiBoundRef(TESObjectREFR *apRef);
-    bool IsLoadedFlag(unsigned bit) const { return loadedData ? loadedData->GetFlag(bit) : false; }
+    bool IsLoadedFlag(unsigned bit) const { return pLoadedData ? pLoadedData->GetFlag(bit) : false; }
 };
 
 class Actor : public TESObjectREFR {
@@ -256,7 +256,7 @@ public:
 };
 
 inline Actor *TESObjectREFR::AsActor() {
-    return formType == ACHR_ID ? static_cast<Actor *>(this) : 0;
+    return cFormType == ACHR_ID ? static_cast<Actor *>(this) : 0;
 }
 
 struct BSShaderManager_St_t {
@@ -274,7 +274,7 @@ void ReferenceActivated(TESObjectREFR &arRefr, bool abAddChangeToRefr);
 
 // src: PC_PDB_2019 0x140632530
 void FOIslandActivationListener::ReferenceActivated(TESObjectREFR &arRefr, bool abAddChangeToRefr) {
-    ENUM_FORM_ID eType = arRefr.objectReference->GetFormType();
+    ENUM_FORM_ID eType = arRefr.data_pObjectReference->GetFormType();
     if (eType == STAT_ID || eType == SCOL_ID)
         return;
     Actor *pActor = arRefr.AsActor();
@@ -286,18 +286,18 @@ void FOIslandActivationListener::ReferenceActivated(TESObjectREFR &arRefr, bool 
             arRefr.AddChange(4);
     }
     if (arRefr.IsLoadedFlag(5) || arRefr.IsLoadedFlag(13)) {
-        arRefr.loadedData->SetFlag(0x80);
+        arRefr.pLoadedData->SetFlag(0x80);
         return;
     }
     if (pActor && pActor->GetEditorDead() && pActor->currentProcess)
         AIProcess_SetEditorDeadActorActive(pActor->currentProcess, true);
     bool bactor = arRefr.AsActor() != 0;
     NiNode *pParent = 0;
-    if (arRefr.parentCell)
-        pParent = bactor ? arRefr.parentCell->ActorNode() : arRefr.parentCell->DynamicNode();
+    if (arRefr.pParentCell)
+        pParent = bactor ? arRefr.pParentCell->ActorNode() : arRefr.pParentCell->DynamicNode();
     NiAVObject *p3D = arRefr.Get3D();
     if (pParent && p3D) {
-        if (pParent != p3D->parent) {
+        if (pParent != p3D->m_pkParent) {
             if (!bactor && BSShaderManager_St->portalGraph)
                 BSShaderManager_St->portalGraph->DetachAlwaysRenderChild(p3D);
             TESObjectCELL::QueueAttachChild(&arRefr, pParent, true);
@@ -305,7 +305,7 @@ void FOIslandActivationListener::ReferenceActivated(TESObjectREFR &arRefr, bool 
         if (p3D->GetFlag(14)) {
             NiNode *pFade = p3D->IsFadeNode();
             if (pFade)
-                pFade->flags |= 0x10000000;
+                pFade->m_uFlags |= 0x10000000;
         }
         arRefr.SetMultiBoundRef(0);
     }
@@ -397,7 +397,7 @@ namespace BSVisit
 
     struct FindInactiveCollision
     {
-        bool* pbAllDeactivated;
+        bool* ballRefrBodiesDeactivated;
     };
 
     template <class T>
@@ -419,7 +419,7 @@ public:
 struct LOADED_REF_DATA
 {
     uint8_t aHeader[0x20];
-    uint16_t uiFlags; // +0x20
+    uint16_t iFlags; // +0x20
 };
 
 class TESObjectCELL : public TESForm
@@ -592,7 +592,7 @@ public:
 
     uint8_t aRefHeader[0x98];      // +0x20..+0xb7
     TESObjectCELL* pParentCell;    // +0xb8
-    uint8_t aRefMiddle[0x30];      // +0xc0..+0xef
+    uint8_t data[0x30];      // +0xc0..+0xef
     LOADED_REF_DATA* pLoadedData;  // +0xf0
 };
 
@@ -615,7 +615,7 @@ namespace FOIslandActivationListener
         if (apRefr)
         {
             if (apRefr->pLoadedData)
-                apRefr->pLoadedData->uiFlags &= ~0x80u;
+                apRefr->pLoadedData->iFlags &= ~0x80u;
 
             NiAVObject* pref3d = apRefr->Get3D();
             bool ballRefrBodiesDeactivated = true;
@@ -623,7 +623,7 @@ namespace FOIslandActivationListener
             if (apRefr->AsActor() || BSXFlags::GetFlag(pref3d, 8))
             {
                 BSVisit::FindInactiveCollision kVisitor;
-                kVisitor.pbAllDeactivated = &ballRefrBodiesDeactivated;
+                kVisitor.ballRefrBodiesDeactivated = &ballRefrBodiesDeactivated;
                 BSVisit::TraverseScenegraphNPCollision(pref3d, kVisitor);
             }
 
@@ -650,7 +650,7 @@ namespace FOIslandActivationListener
                 if (TaskQueueInterface_pInstance && pref3d && !apRefr->AsActor() && !apRefr->IsExplosion())
                 {
                     LOADED_REF_DATA* pLoaded = apRefr->pLoadedData;
-                    uint8_t uiFlagBit = pLoaded ? (static_cast<uint8_t>(pLoaded->uiFlags >> 5) & 1) : 0;
+                    uint8_t uiFlagBit = pLoaded ? (static_cast<uint8_t>(pLoaded->iFlags >> 5) & 1) : 0;
                     if (uiFlagBit == 0)
                     {
                         TaskQueueInterface* pTaskQueue = TaskQueueInterface_pInstance;
@@ -735,10 +735,10 @@ namespace ns_FOIslandActivationListener_lambda_83319cae_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -748,10 +748,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool FOIslandActivationListener_lambda_83319cae_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -892,7 +892,7 @@ class NiObjectNET : public NiObject {
 public:
     const char* m_kName;
     NiTimeController* m_spControllers;
-    NiExtraData** m_ppkExtra;
+    NiExtraData** pExtra;
 };
 
 
@@ -932,7 +932,7 @@ private:
     T* m_pBase;
     uint16_t m_usMaxSize;
     uint16_t m_usSize;
-    uint16_t m_usEffectiveSize;
+    uint16_t m_usESize;
     uint16_t m_usGrowBy;
 };
 
@@ -1258,13 +1258,13 @@ typedef void (*SlotFn)(void* world, uint32_t bodyId);
 struct Signal2
 {
     uint8_t pad000[0x18];
-    SlotFn  m_pSlot;   // +0x18
+    SlotFn  m_method;   // +0x18
 };
 
 // Invokes the slot with the world and body id.  src: reasoned name
 void hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_call(Signal2* self, void* world, uint32_t bodyId)
 {
-    self->m_pSlot(world, bodyId);
+    self->m_method(world, bodyId);
     goto done;
 done:
     ;
@@ -1274,12 +1274,12 @@ done:
 struct Object
 {
     uint8_t unknown000[0x18];
-    uint64_t unknown018;
+    uint64_t m_method;
 };
 
 int hkSignal2_GlobalSlot_void_cdecl_hknpWorld_hknpBodyId_matchMethod(Object* object, uint64_t* methodData, uint32_t methodLength)
 {
-    if (methodLength == 8 && *methodData == object->unknown018)
+    if (methodLength == 8 && *methodData == object->m_method)
         return 1;
     return 0;
 }

@@ -42,11 +42,11 @@ public:
 class NiUpdateData
 {
 public:
-    NiUpdateData() : fTime(0.0f), pCamera(0), pCuller(0), uiFlags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), pCuller(0), FadeNodeDepth(0) {}
     float fTime;
     NiCamera* pCamera;
     void* pCuller;
-    unsigned int uiFlags;
+    unsigned int FadeNodeDepth;
 };
 
 class NiAVObject : public NiObject
@@ -168,16 +168,16 @@ public:
     // Q14: the scale is set from its last component back, which orders the stores as in the game
     NiCloningProcess() : m_eCopyType(NiObjectNET_ms_eCopyType), m_cAppendChar(NiObjectNET_ms_cAppendCharacter)
     {
-        m_kScale.z = 1.0f;
-        m_kScale.y = 1.0f;
-        m_kScale.x = 1.0f;
+        Scale.z = 1.0f;
+        Scale.y = 1.0f;
+        Scale.x = 1.0f;
     }
 
     NiObjectCloneMap m_kCloneMap;
     NiObjectProcessMap m_kProcessMap;
     unsigned int m_eCopyType;
     char m_cAppendChar;
-    NiPoint3 m_kScale;
+    NiPoint3 Scale;
 };
 
 class TESObjectCELL
@@ -242,8 +242,8 @@ struct NoOpPreviousValueFunctor
 
 struct DebrisNodeEntry
 {
-    TESObjectCELL* key;
-    NiPointer<DebrisNode> value;
+    TESObjectCELL* Key;
+    NiPointer<DebrisNode> Value;
     DebrisNodeEntry* pNext;
 };
 
@@ -269,7 +269,7 @@ public:
         {
             do
             {
-                if (pEntry->key == apKey)
+                if (pEntry->Key == apKey)
                 {
                     arpFound = pEntry;
                     break;
@@ -285,7 +285,7 @@ public:
         const DebrisNodeEntry* pEntry;
         const bool bFound = Find(apKey, pEntry);
         if (bFound)
-            arValue = pEntry->value;
+            arValue = pEntry->Value;
         return bFound;
     }
 
@@ -322,29 +322,29 @@ bool DebrisNodeTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjec
     if (!pIdeal->pNext)
     {
         DebrisNodeEntry* pEnd = pSentinel;
-        pIdeal->key = arKey;
-        new (&pIdeal->value) NiPointer<DebrisNode>(arValue);
+        pIdeal->Key = arKey;
+        new (&pIdeal->Value) NiPointer<DebrisNode>(arValue);
         pIdeal->pNext = pEnd;
         --uiFree;
         return true;
     }
     for (DebrisNodeEntry* pEntry = pIdeal; pEntry != pSentinel; pEntry = pEntry->pNext)
     {
-        if (pEntry->key == arKey)
+        if (pEntry->Key == arKey)
         {
-            pEntry->value = arValue;
+            pEntry->Value = arValue;
             return true;
         }
     }
     DebrisNodeEntry* pFree = GetNewEntry(pIdeal);
     if (!pFree)
         return false;
-    DebrisNodeEntry* pHome = &apEntries[Hash(pIdeal->key) & (uiCapacity - 1)];
+    DebrisNodeEntry* pHome = &apEntries[Hash(pIdeal->Key) & (uiCapacity - 1)];
     if (pHome == pIdeal)
     {
         DebrisNodeEntry* pNext = pIdeal->pNext;
-        pFree->key = arKey;
-        new (&pFree->value) NiPointer<DebrisNode>(arValue);
+        pFree->Key = arKey;
+        new (&pFree->Value) NiPointer<DebrisNode>(arValue);
         pFree->pNext = pNext;
         pIdeal->pNext = pFree;
     }
@@ -356,8 +356,8 @@ bool DebrisNodeTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjec
         memcpy_s(pFree, sizeof(DebrisNodeEntry), pIdeal, sizeof(DebrisNodeEntry));
         pPrev->pNext = pFree;
         DebrisNodeEntry* pEnd = pSentinel;
-        pIdeal->key = arKey;
-        new (&pIdeal->value) NiPointer<DebrisNode>(arValue);
+        pIdeal->Key = arKey;
+        new (&pIdeal->Value) NiPointer<DebrisNode>(arValue);
         pIdeal->pNext = pEnd;
     }
     return true;
@@ -385,7 +385,7 @@ void DebrisNodeTable::BSTScatterTableBase_Rehash_DebrisNode()
         for (DebrisNodeEntry* pEntry = pOldEntries; uiOldCapacity; --uiOldCapacity, ++pEntry)
         {
             if (pEntry->pNext)
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(pEntries, Hash(pEntry->key), pEntry);
+                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESObjectCELL_NiPointer_DebrisRenderer_2(pEntries, Hash(pEntry->Key), pEntry);
         }
         MemoryManager::Instance().Deallocate(pOldEntries, false);
     }

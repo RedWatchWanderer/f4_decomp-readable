@@ -77,7 +77,7 @@ struct ResourceListNode {
 
 // Lock around a Win32 critical section.
 struct LockSafe {
-    uint8_t criticalSection[0x28];
+    uint8_t mLock[0x28];
 
     void Scaleform_Lock_ctor(uint32_t spinCount);
 };
@@ -86,19 +86,19 @@ class RootMH {
 public:
     RootMH* Scaleform_HeapMH_RootMH_ctor(void* heap);
 
-    void* heap;
-    LockSafe lock;
-    ResourceListNode root;
-    uint32_t count;
-    void* unk48;
+    void* pSysAlloc;
+    LockSafe RootLock;
+    ResourceListNode FreePages;
+    uint32_t TableCount;
+    void* HeapTree;
 };
 
 RootMH* RootMH::Scaleform_HeapMH_RootMH_ctor(void* sysAlloc) {
-    heap = sysAlloc;
-    lock.Scaleform_Lock_ctor(0);
-    root.Clear();
-    count = 0;
-    unk48 = 0;
+    pSysAlloc = sysAlloc;
+    RootLock.Scaleform_Lock_ctor(0);
+    FreePages.Clear();
+    TableCount = 0;
+    HeapTree = 0;
     Scaleform_HeapMH_GlobalEmptyPageMH.unk10 = 0;
     Scaleform_HeapMH_GlobalEmptyPageMH.unk18 = 0;
     for (int i = 0; i < 128; ++i) {
@@ -255,7 +255,7 @@ public:
     const char* pName;
     uint8_t pad88[0xc0 - 0x88];
     bool UseLocks;
-    bool ThreadSafe;
+    bool TrackDebugInfo;
     uint8_t padc2[6];
 };
 
@@ -305,7 +305,7 @@ MemoryHeapMH* RootMH::CreateHeap(const char* name, MemoryHeapMH* parent, const M
     char* nameCopy = (char*)mem + 0x330;
     heap->pName = nameCopy;
     heap->UseLocks = !(desc.Flags & 1);
-    heap->ThreadSafe = !((desc.Flags >> 4) & 1);
+    heap->TrackDebugInfo = !((desc.Flags >> 4) & 1);
     heap->pEngine = engine;
     memcpy(nameCopy, name, strlen(name) + 1);
     return heap;
@@ -334,7 +334,7 @@ public:
 
 struct RootMH
 {
-	SysAlloc* p0;
+	SysAlloc* pSysAlloc;
     void DestroyHeap(MemoryHeapMH* apArg1);
 };
 
@@ -356,7 +356,7 @@ void RootMH::DestroyHeap(MemoryHeapMH* heap)
 	unsigned __int64 u182 = heap->SelfSize;
 	Scaleform_HeapMH_AllocEngineMH_FreeAll(heap->pEngine);
 	heap->~MemoryHeapMH();
-	p0->V4(heap, u182, 8);
+	pSysAlloc->V4(heap, u182, 8);
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_DestroyHeap
 
@@ -570,12 +570,12 @@ extern "C" void Scaleform_HeapMH_RootMH_FreeTables(RootMH* self)
 // @f4 0x14211e890  Scaleform/kernel/heapmh/HeapMH_Root.cpp:35
 // The regions of a page-sized block.
 struct PageLayout {
-    uint64_t headGuard;
-    uint64_t tailGuard;
-    uint64_t header;
-    uint64_t start;
-    uint64_t end;
-    uint64_t page;
+    uint64_t Header1;
+    uint64_t Header2;
+    uint64_t BitSet;
+    uint64_t AlignedStart;
+    uint64_t AlignedEnd;
+    uint64_t Bound;
     uint64_t unused;
 };
 
@@ -584,20 +584,20 @@ void Scaleform_HeapMH_GetMagicHeaders(uint64_t base, PageLayout* layout) {
     uint64_t page = (base + 0xfff) & ~static_cast<uint64_t>(0xfff);
     uint64_t start = (base + 0xf) & ~static_cast<uint64_t>(0xf);
     uint64_t end = (base + 0x1000) & ~static_cast<uint64_t>(0xf);
-    layout->headGuard = 0;
-    layout->tailGuard = 0;
+    layout->Header1 = 0;
+    layout->Header2 = 0;
     uint64_t head = page - start;
     if (head > 0x10) {
-        layout->headGuard = page - 0x10;
+        layout->Header1 = page - 0x10;
     }
     uint64_t tail = end - page;
     if (tail > 0x10) {
-        layout->tailGuard = page;
+        layout->Header2 = page;
     }
-    layout->header = head > tail ? page - 0x50 : page + 0x10;
-    layout->start = start;
-    layout->end = end;
-    layout->page = page;
+    layout->BitSet = head > tail ? page - 0x50 : page + 0x10;
+    layout->AlignedStart = start;
+    layout->AlignedEnd = end;
+    layout->Bound = page;
     layout->unused = 0;
 }
 
@@ -608,8 +608,8 @@ struct PageMH
 {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
+    uint64_t pHeap;  // 10
+    uint64_t Start;  // 18
 };
 
 // One pool of blocks: the first block and the largest valid block index.
@@ -623,11 +623,11 @@ extern BlockPool Scaleform_HeapMH_GlobalPageTableMH[];
 
 struct RootMH
 {
-    uint64_t unk00;          // 00
-    CriticalSection lock;    // 08
+    uint64_t pSysAlloc;          // 00
+    CriticalSection RootLock;    // 08
     uint64_t unk30;          // 30
     uint64_t unk38;          // 38
-    uint32_t poolCount;      // 40
+    uint32_t TableCount;      // 40
 
     uint32_t Scaleform_HeapMH_RootMH_GetPageIndex(const PageMH* block) const;
 };
@@ -636,7 +636,7 @@ struct RootMH
 // bits) for a block address, or returns 0xFFFFFFFF when no pool holds it.
 uint32_t RootMH::Scaleform_HeapMH_RootMH_GetPageIndex(const PageMH* page) const
 {
-    for (uint32_t pool = 0; pool < poolCount; ++pool) {
+    for (uint32_t pool = 0; pool < TableCount; ++pool) {
         const BlockPool& entry = Scaleform_HeapMH_GlobalPageTableMH[pool];
         uint64_t index = static_cast<uint64_t>(page - entry.blocks);
         if (index <= entry.indexMask)
@@ -790,10 +790,10 @@ public:
 // Pool that grows by blocks of 128 << (block / 16) nodes.
 struct RootMH
 {
-    SysAlloc* allocator;
+    SysAlloc* pSysAlloc;
     uint8_t pad08[0x28];
-    ListLink freeList;    // 0x30
-    uint32_t blockCount;  // 0x40
+    ListLink FreePages;    // 0x30
+    uint32_t TableCount;  // 0x40
 
     bool Scaleform_HeapMH_RootMH_allocPagePool();
 };
@@ -807,28 +807,28 @@ inline void ForceCrash()
 // Allocates the next block and threads all of its nodes onto the free list.
 bool RootMH::Scaleform_HeapMH_RootMH_allocPagePool()
 {
-    if (blockCount >= 128)
+    if (TableCount >= 128)
     {
         ForceCrash();
         return false;
     }
-    size_t count = 128 << (blockCount >> 4);
-    PoolNode* nodes = static_cast<PoolNode*>(allocator->Alloc(count * sizeof(PoolNode), 8));
+    size_t count = 128 << (TableCount >> 4);
+    PoolNode* nodes = static_cast<PoolNode*>(pSysAlloc->Alloc(count * sizeof(PoolNode), 8));
     if (!nodes)
         return false;
-    Scaleform_HeapMH_GlobalPageTableMH[blockCount].nodes = nodes;
-    Scaleform_HeapMH_GlobalPageTableMH[blockCount].lastIndex = count - 1;
+    Scaleform_HeapMH_GlobalPageTableMH[TableCount].nodes = nodes;
+    Scaleform_HeapMH_GlobalPageTableMH[TableCount].lastIndex = count - 1;
     for (size_t i = 0; i < count; ++i)
     {
         PoolNode* node = &nodes[i];
         node->payload10 = 0;
         node->payload18 = 0;
-        node->link.next = freeList.next;
-        node->link.prev = &freeList;
-        freeList.next->prev = &node->link;
-        freeList.next = &node->link;
+        node->link.next = FreePages.next;
+        node->link.prev = &FreePages;
+        FreePages.next->prev = &node->link;
+        FreePages.next = &node->link;
     }
-    ++blockCount;
+    ++TableCount;
     return true;
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_allocPagePool

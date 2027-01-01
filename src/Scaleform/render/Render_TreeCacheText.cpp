@@ -12,9 +12,9 @@ namespace ns_Scaleform_Render_TreeCacheText_ctor {
 struct TreeCacheText {
     void* vtable;
     uint8_t unk08[0x20];
-    void* owner;
+    void* pRenderer2D;
     uint8_t unk30[0x88];
-    uint64_t unk_b8;
+    uint64_t pNextNoBatch;
     uint8_t unk_c0[0x10];
 };
 
@@ -24,8 +24,8 @@ struct Owner {
 };
 
 struct SortKey {
-    void* unk00;
-    void* unk08;
+    void* pImpl;
+    void* Data;
 };
 
 extern uint8_t Scaleform_Render_TreeCacheText_vftable;
@@ -42,14 +42,14 @@ TreeCacheText* Scaleform_Render_TreeCacheText_ctor(TreeCacheText* object, void* 
 
     Scaleform_Render_TreeCacheMeshBase_ctor(object, node, result, prenderer2D, flags);
 
-    void* tempObj = temp.unk00;
-    void* tempArg = temp.unk08;
+    void* tempObj = temp.pImpl;
+    void* tempArg = temp.Data;
     void** vtable = *(void***)tempObj;
     ((void (*)(void*, void*))vtable[2])(tempObj, tempArg);
 
-    Owner* owner = (Owner*)object->owner;
+    Owner* owner = (Owner*)object->pRenderer2D;
     object->vtable = &Scaleform_Render_TreeCacheText_vftable;
-    object->unk_b8 = 0;
+    object->pNextNoBatch = 0;
     void* src = owner->field_dd8;
     Scaleform_Render_TextMeshProvider_ctor(&object->unk_c0, src);
 
@@ -120,11 +120,11 @@ int Scaleform_Render_TreeCacheText_GetMesh()
 struct Scaleform_Render_TreeCacheText_GetMeshProvider_Object
 {
     void* Scaleform_Render_TreeCacheText_GetMeshProvider();
-    bool IsBit5() const { return ((flags >> 5) & 1) ? true : false; }
+    bool IsBit5() const { return ((TMProvider_Flags >> 5) & 1) ? true : false; }
 
     uint8_t  unk00[0xc0];
     uint8_t  part[0x20]; // 0xc0
-    uint32_t flags;      // 0xe0
+    uint32_t TMProvider_Flags;      // 0xe0
 };
 
 void* Scaleform_Render_TreeCacheText_GetMeshProvider_Object::Scaleform_Render_TreeCacheText_GetMeshProvider()
@@ -140,13 +140,13 @@ struct TreeCacheText {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
+    uint64_t pRoot;
+    void* pNode;
     void* GetNode();
 };
 
 void* TreeCacheText::GetNode() {
-    return unk20;
+    return pNode;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheText_GetNode
 
@@ -164,12 +164,12 @@ uintptr_t ReadPageEntryHandleAt20(const uintptr_t* fields) {
 struct TextLayout {
     uint64_t unk00;
     uint64_t unk08;
-    uint8_t unk10;
+    unsigned char Param[0x40];
     void* GetParam();
 };
 
 void* TextLayout::GetParam() {
-    return &unk10;
+    return Param;
 }
 
 // @f4 0x1424578b0  Scaleform/render/Render_TreeCacheText.cpp:220
@@ -234,9 +234,9 @@ struct TreeCacheContainer;
 struct TreeCacheText
 {
 	char pad00[0x18];
-	unsigned __int64 u18;
+	unsigned __int64 pRoot;
 	char pad20[0x28];
-	unsigned short u48;
+	unsigned short Depth;
     void UpdateCache(TreeCacheContainer* apArg1, unsigned short auiArg2);
 };
 
@@ -248,9 +248,9 @@ struct TreeCacheContainer
 
 void TreeCacheText::UpdateCache(TreeCacheContainer* pparent, unsigned short depth)
 {
-	u48 = (unsigned short)depth;
+	Depth = (unsigned short)depth;
 	unsigned __int64 u182 = pparent->pRoot;
-	u18 = u182;
+	pRoot = u182;
 }
 }   // namespace ns_Scaleform_Render_TreeCacheText_UpdateCache
 
@@ -342,7 +342,7 @@ namespace ns_Scaleform_Render_TreeCacheText_getMatrix4F {
 namespace Scaleform {
 namespace Render {
 template <class T> class Matrix3x4 {
-    T values[3][4];
+    T M[3][4];
 };
 
 template <class T> class Matrix4x4 {
@@ -398,7 +398,7 @@ struct MatrixHandle {
 
 class TreeCacheText {
     unsigned char cacheNodeState[0xB0];
-    const MatrixHandle* matrix;
+    const MatrixHandle* M;
 
 protected:
     void getMatrix4F(Matrix4x4<float>* result, const Matrix4x4<float>& view) const;
@@ -407,7 +407,7 @@ protected:
 // src: reasoned; combines the view with the cached matrix or the identity transform.
 void TreeCacheText::getMatrix4F(Matrix4x4<float>* m4, const Matrix4x4<float>& viewProj) const
 {
-    m4->MultiplyMatrix(viewProj, matrix->data->GetMatrix());
+    m4->MultiplyMatrix(viewProj, M->data->GetMatrix());
 }
 }
 }
@@ -864,18 +864,18 @@ void TreeCacheText::propagateEdgeAA(EdgeAAMode parentEdgeAA)
 struct Scaleform_Render_TreeCacheText_propagateMaskFlag_Target
 {
     uint8_t unk00[0x4a];
-    uint16_t value;
+    uint16_t Flags;
 };
 
 extern "C" void Scaleform_Render_TreeCacheText_propagateMaskFlag(Scaleform_Render_TreeCacheText_propagateMaskFlag_Target* self, uint32_t edx)
 {
-    uint16_t val = self->value;
+    uint16_t val = self->Flags;
     uint32_t r8d = (uint32_t)val & 0xFFFFFFBF;
     r8d |= edx;
 
     if (r8d != (uint32_t)val)
     {
-        self->value = (uint16_t)r8d;
+        self->Flags = (uint16_t)r8d;
     }
 }
 

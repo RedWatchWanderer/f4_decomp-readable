@@ -385,10 +385,10 @@ struct TexMetadata {
 };
 
 struct ScopedSubresourceArray {
-    D3D11_SUBRESOURCE_DATA* ptr;
-    __forceinline ScopedSubresourceArray(D3D11_SUBRESOURCE_DATA* p) : ptr(p) {}
+    D3D11_SUBRESOURCE_DATA* _Myptr;
+    __forceinline ScopedSubresourceArray(D3D11_SUBRESOURCE_DATA* p) : _Myptr(p) {}
     __forceinline ~ScopedSubresourceArray() {
-        MemoryManager::GetSingleton()->Deallocate(ptr, false);
+        MemoryManager::GetSingleton()->Deallocate(_Myptr, false);
     }
 };
 
@@ -408,7 +408,7 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
     }
 
     ScopedSubresourceArray initData(new D3D11_SUBRESOURCE_DATA[metadata.mipLevels * metadata.arraySize]);
-    if (!initData.ptr) {
+    if (!initData._Myptr) {
         return static_cast<long>(0x8007000Eu);
     }
 
@@ -457,9 +457,9 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
                 }
                 pSlice = timg.pixels + img.slicePitch;
             }
-            initData.ptr[idx].pSysMem = img.pixels;
-            initData.ptr[idx].SysMemPitch = static_cast<uint32_t>(img.rowPitch);
-            initData.ptr[idx].SysMemSlicePitch = static_cast<uint32_t>(img.slicePitch);
+            initData._Myptr[idx].pSysMem = img.pixels;
+            initData._Myptr[idx].SysMemPitch = static_cast<uint32_t>(img.rowPitch);
+            initData._Myptr[idx].SysMemSlicePitch = static_cast<uint32_t>(img.slicePitch);
             ++idx;
             if (depth > 1) {
                 depth >>= 1;
@@ -480,9 +480,9 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
                 if (!img.pixels) {
                     return static_cast<long>(0x80004003u);
                 }
-                initData.ptr[idx].pSysMem = img.pixels;
-                initData.ptr[idx].SysMemPitch = static_cast<uint32_t>(img.rowPitch);
-                initData.ptr[idx].SysMemSlicePitch = static_cast<uint32_t>(img.slicePitch);
+                initData._Myptr[idx].pSysMem = img.pixels;
+                initData._Myptr[idx].SysMemPitch = static_cast<uint32_t>(img.rowPitch);
+                initData._Myptr[idx].SysMemSlicePitch = static_cast<uint32_t>(img.slicePitch);
                 ++idx;
             }
         }
@@ -500,7 +500,7 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
             desc.BindFlags = 8;
             desc.CPUAccessFlags = 0;
             desc.MiscFlags = 0;
-            hr = pDevice->CreateTexture1D(&desc, initData.ptr, reinterpret_cast<ID3D11Texture1D**>(ppResource));
+            hr = pDevice->CreateTexture1D(&desc, initData._Myptr, reinterpret_cast<ID3D11Texture1D**>(ppResource));
             break;
         }
         case TEX_DIMENSION_TEXTURE2D: {
@@ -516,7 +516,7 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
             desc.BindFlags = 8;
             desc.CPUAccessFlags = 0;
             desc.MiscFlags = metadata.miscFlags & 4;
-            hr = pDevice->CreateTexture2D(&desc, initData.ptr, reinterpret_cast<ID3D11Texture2D**>(ppResource));
+            hr = pDevice->CreateTexture2D(&desc, initData._Myptr, reinterpret_cast<ID3D11Texture2D**>(ppResource));
             break;
         }
         case TEX_DIMENSION_TEXTURE3D: {
@@ -530,7 +530,7 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
             desc.BindFlags = 8;
             desc.CPUAccessFlags = 0;
             desc.MiscFlags = 0;
-            hr = pDevice->CreateTexture3D(&desc, initData.ptr, reinterpret_cast<ID3D11Texture3D**>(ppResource));
+            hr = pDevice->CreateTexture3D(&desc, initData._Myptr, reinterpret_cast<ID3D11Texture3D**>(ppResource));
             break;
         }
         default:
@@ -666,21 +666,21 @@ template <class T>
 class ScopedObject
 {
 public:
-    ScopedObject() : m_ptr(nullptr) {}
+    ScopedObject() : _pointer(nullptr) {}
     ~ScopedObject()
     {
-        if (m_ptr)
-            m_ptr->Release();
+        if (_pointer)
+            _pointer->Release();
     }
 
-    T** GetAddressOf() { return &m_ptr; }
-    T* Get() const { return m_ptr; }
+    T** GetAddressOf() { return &_pointer; }
+    T* Get() const { return _pointer; }
 
 private:
     ScopedObject(const ScopedObject&);
     ScopedObject& operator=(const ScopedObject&);
 
-    T* m_ptr;
+    T* _pointer;
 };
 
 namespace DirectX
@@ -1177,7 +1177,7 @@ enum TexDimension
 };
 
 // One image of a scratch image.  // src: PDB 1.10.155
-struct CaptureImage
+struct DirectX_Image
 {
     size_t width;
     size_t height;
@@ -1192,12 +1192,12 @@ struct CaptureImage
 struct ScratchImage
 {
     char reserved0[0x50];
-    void* memory;
+    void* _memory;
 
-    CaptureImage* GetImage(size_t level, size_t item, size_t slice) const;  // DirectX::ScratchImage::GetImage  // src: PDB 1.10.155
+    DirectX_Image* GetImage(size_t level, size_t item, size_t slice) const;  // DirectX::ScratchImage::GetImage  // src: PDB 1.10.155
 };
 
-struct MappedSubresource
+struct D3D11_MAPPED_SUBRESOURCE
 {
     void* pData;
     unsigned int RowPitch;
@@ -1220,7 +1220,7 @@ struct ID3D11DeviceContext
     virtual void PSSetSamplers() = 0;
     virtual void VSSetShader() = 0;
     virtual void DrawIndexed() = 0;
-    virtual long Map(void* source, unsigned int subresource, int mapType, unsigned int flags, MappedSubresource* mapped) = 0;
+    virtual long Map(void* source, unsigned int subresource, int mapType, unsigned int flags, D3D11_MAPPED_SUBRESOURCE* mapped) = 0;
     virtual void Unmap(void* source, unsigned int subresource) = 0;
 };
 
@@ -1247,7 +1247,7 @@ static size_t ScanlineCount(int format, size_t height)
 // DirectX::_Capture  // src: PDB 1.10.155
 extern "C" long DirectX_Capture(ID3D11DeviceContext* pContext, ID3D11Resource* pSource, const TexMetadata& metadata, const ScratchImage& result)
 {
-    if (!pContext || !pSource || !result.memory)
+    if (!pContext || !pSource || !result._memory)
         return (long)0x80004003;
 
     if (metadata.dimension == TEX_DIMENSION_TEXTURE3D)
@@ -1259,7 +1259,7 @@ extern "C" long DirectX_Capture(ID3D11DeviceContext* pContext, ID3D11Resource* p
         {
             unsigned int dindex = (unsigned int)level + 0u * (unsigned int)metadata.mipLevels;
 
-            MappedSubresource mapped;
+            D3D11_MAPPED_SUBRESOURCE mapped;
             long hr = pContext->Map(pSource, dindex, 1, 0, &mapped);
             if (hr < 0)
                 return hr;
@@ -1275,7 +1275,7 @@ extern "C" long DirectX_Capture(ID3D11DeviceContext* pContext, ID3D11Resource* p
 
             for (size_t slice = 0; slice < depth; ++slice)
             {
-                CaptureImage* img = result.GetImage(level, 0, slice);
+                DirectX_Image* img = result.GetImage(level, 0, slice);
                 if (!img)
                 {
                     pContext->Unmap(pSource, dindex);
@@ -1319,12 +1319,12 @@ extern "C" long DirectX_Capture(ID3D11DeviceContext* pContext, ID3D11Resource* p
             {
                 unsigned int dindex = (unsigned int)level + (unsigned int)item * (unsigned int)metadata.mipLevels;
 
-                MappedSubresource mapped;
+                D3D11_MAPPED_SUBRESOURCE mapped;
                 long hr = pContext->Map(pSource, dindex, 1, 0, &mapped);
                 if (hr < 0)
                     return hr;
 
-                CaptureImage* img = result.GetImage(level, item, 0);
+                DirectX_Image* img = result.GetImage(level, item, 0);
                 if (!img)
                 {
                     pContext->Unmap(pSource, dindex);
@@ -1414,14 +1414,14 @@ struct Holder
 {
 	void ScopedObject_ID3D11Texture2D_dtor();
 
-	Releasable* object;  // 00
+	Releasable* _pointer;  // 00
 };
 
 void Holder::ScopedObject_ID3D11Texture2D_dtor()
 {
-	if (object) {
-		object->Release();
-		object = 0;
+	if (_pointer) {
+		_pointer->Release();
+		_pointer = 0;
 	}
 }
 
@@ -1505,13 +1505,13 @@ __int64 ScopedObject_ID3D11Resource_Get(const __int64* value)
 // @f4 0x141d48a00  bsgraphics/win32/directxtex/scoped.h:64
 struct Object
 {
-    uint64_t value; // 0x00
+    uint64_t _pointer; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
 uint64_t ScopedObject_ID3D11Texture1D_Get(const Object* object)
 {
-    return object->value;
+    return object->_pointer;
 }
 
 // @f4 0x141d48a10  bsgraphics/win32/directxtex/scoped.h:64

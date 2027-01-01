@@ -256,7 +256,7 @@ public:
 class hkDisplaySphere : public hkDisplayGeometry {
 public:
     hkVector4f m_sphere;      // +0x70
-    int m_xRes;               // +0x80
+    int m_subdivisions;               // +0x80
 };
 
 class hkDisplayCapsule : public hkDisplayGeometry {
@@ -357,7 +357,7 @@ void hkDisplaySerializeOStream::writeDisplayGeometry(hkDisplayGeometry* dg) {
         hkVector4f pos = s->m_sphere;
         hkOArchive_writeFloat32(this, s->m_sphere.getComponent<3>().getReal());
         writeQuadVector4(pos);
-        hkOArchive_write32(this, s->m_xRes);
+        hkOArchive_write32(this, s->m_subdivisions);
         hkOArchive_write32(this, 0);
         break;
     }
@@ -490,16 +490,16 @@ int hkDisplaySerializeOStream_computeBytesRequired_hkGeometry(int64_t g)
 
 // @f4 0x141a91450  Havok/common/visualize/serialize/hkDisplaySerializeOStream.cpp:125
 namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase {
-struct Container
+struct hkArrayBase_hkVector4f
 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t count;
+    uint32_t m_size;
 };
 
-uint32_t hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase(const Container* v)
+uint32_t hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase(const hkArrayBase_hkVector4f* v)
 {
-    return v->count * 12 + 4;
+    return v->m_size * 12 + 4;
 }
 }   // namespace ns_hkDisplaySerializeOStream_computeBytesRequired_hkArrayBase
 

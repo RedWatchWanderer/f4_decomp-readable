@@ -76,8 +76,8 @@ public:
 };
 
 struct ObjectStatusAccumulator {
-    uint8_t* result;
-    ObjectStatusProcessor* processor;
+    uint8_t* bres;
+    ObjectStatusProcessor* __this;
 };
 
 // src: reasoned name; accumulates the corresponding processor status for each non-null object.
@@ -85,7 +85,7 @@ int AccumulateFirstObjectStatus(ObjectStatusAccumulator* context, const void* ke
 {
     (void)key;
     if (apSetting)
-        *context->result &= context->processor->ProcessFirst(apSetting);
+        *context->bres &= context->__this->ProcessFirst(apSetting);
     return BSContainer::Continue;
 }
 }   // namespace ns_EffectItem_lambda_b4f61d57_operator_call
@@ -102,8 +102,8 @@ public:
 };
 
 struct ObjectStatusAccumulator {
-    uint8_t* result;
-    ObjectStatusProcessor* processor;
+    uint8_t* bres;
+    ObjectStatusProcessor* __this;
 };
 
 // src: reasoned name; accumulates the corresponding processor status for each non-null object.
@@ -111,7 +111,7 @@ int AccumulateSecondObjectStatus(ObjectStatusAccumulator* context, const void* k
 {
     (void)key;
     if (apSetting)
-        *context->result &= context->processor->ProcessSecond(apSetting);
+        *context->bres &= context->__this->ProcessSecond(apSetting);
     return BSContainer::Continue;
 }
 }   // namespace ns_EffectItem_lambda_8070c6ed_operator_call
@@ -181,12 +181,12 @@ struct BlendController;
 
 struct EffectItem
 {
-    float blend;
-    int32_t firstIndex;
-    int32_t secondIndex;
-    BlendDefinition* definition;
-    float cachedWeight;
-    BlendController* controller;
+    float data_fMagnitude;
+    int32_t data_iArea;
+    int32_t data_iDuration;
+    BlendDefinition* pEffectSetting;
+    float fRawCost;
+    BlendController* Conditions;
 };
 
 void TESCondition_ctor(BlendController** controller);
@@ -195,19 +195,19 @@ void EffectItem_Copy(EffectItem* state, const EffectItem* source);
 
 EffectItem* EffectItem_ctor(EffectItem* state, const EffectItem* apEffect)
 {
-    state->blend = 0.0f;
-    state->firstIndex = 0;
-    state->secondIndex = 0;
-    state->definition = 0;
-    state->cachedWeight = 0.0f;
-    TESCondition_ctor(&state->controller);
+    state->data_fMagnitude = 0.0f;
+    state->data_iArea = 0;
+    state->data_iDuration = 0;
+    state->pEffectSetting = 0;
+    state->fRawCost = 0.0f;
+    TESCondition_ctor(&state->Conditions);
 
-    state->definition = apEffect->definition;
+    state->pEffectSetting = apEffect->pEffectSetting;
     EffectItem_RecalculateRawCost(state);
 
-    state->firstIndex = 0;
-    state->secondIndex = 0;
-    state->blend = 0.0f;
+    state->data_iArea = 0;
+    state->data_iDuration = 0;
+    state->data_fMagnitude = 0.0f;
     EffectItem_RecalculateRawCost(state);
 
     EffectItem_Copy(state, apEffect);
@@ -250,7 +250,7 @@ void* InitializeStateWithParameters(layout::EffectItem* object, void* apEffectSe
 // @f4 0x14006cd60  shared/magic/EffectItem.cpp:123
 
 class TESCondition {
-    TESConditionItem* head;
+    TESConditionItem* pHead;
 
 public:
     TESCondition();
@@ -258,22 +258,22 @@ public:
 
 struct EffectItem {
     struct Data {
-        float magnitude;
-        int area;
-        int duration;
+        float fMagnitude;
+        int iArea;
+        int iDuration;
     };
 
     Data effectData;
-    EffectSetting* baseEffect;
-    float cost;
-    TESCondition conditions;
+    EffectSetting* pEffectSetting;
+    float fRawCost;
+    TESCondition Conditions;
 
     EffectItem();
 };
 
 // src: PC_PDB_2019 0x14006cd60
 EffectItem::EffectItem()
-    : effectData(), baseEffect(nullptr), cost(0.0f), conditions()
+    : effectData(), pEffectSetting(nullptr), fRawCost(0.0f), Conditions()
 {
     std::memset(&effectData, 0, sizeof(effectData));
 }
@@ -285,21 +285,21 @@ struct ObjectBufferRange {
     uint32_t size;
 };
 struct OwnedObjectNodes {
-    void* head;
+    void* pHead;
 };
-struct DualBufferContext {
+struct EffectItem {
     ObjectBufferRange primary;
     ObjectBufferRange secondary;
-    OwnedObjectNodes nodes;
+    OwnedObjectNodes Conditions;
 };
 
 extern void TESCondition_ClearAllConditionItems(OwnedObjectNodes* nodes);
 extern void TESCondition_dtor(OwnedObjectNodes* nodes);
 
 // src: reasoned name; clears the owned nodes before destroying their list storage.
-void DestroyDualBufferContext(DualBufferContext* context)
+void DestroyDualBufferContext(EffectItem* context)
 {
-    OwnedObjectNodes* nodes = &context->nodes;
+    OwnedObjectNodes* nodes = &context->Conditions;
     TESCondition_ClearAllConditionItems(nodes);
     TESCondition_dtor(nodes);
 }
@@ -324,19 +324,19 @@ struct EffectItemData
     uint32_t iDuration;
 };
 
-struct LegacyEffectParameters
+struct EFFECT_ITEM_PRE_22
 {
-    int32_t magnitude;
-    uint32_t area;
-    uint32_t duration;
+    int32_t iMagnitude;
+    uint32_t iArea;
+    uint32_t iDuration;
 };
 
 struct EffectItem
 {
     EffectItemData parameters;
-    EffectSetting* setting;
-    float cost;
-    Condition* conditions;
+    EffectSetting* pEffectSetting;
+    float fRawCost;
+    Condition* Conditions;
 
     bool Load(TESFile* file);
 };
@@ -358,11 +358,11 @@ bool EffectItem::Load(TESFile* apFile)
         parameters.iDuration = 0;
         if (apFile->FormatVersion() < 22)
         {
-            LegacyEffectParameters odata = {};
+            EFFECT_ITEM_PRE_22 odata = {};
             TESFile_GetChunkData_uint(apFile, &odata, sizeof(odata));
-            parameters.iArea = odata.area;
-            parameters.fMagnitude = static_cast<float>(odata.magnitude);
-            parameters.iDuration = odata.duration;
+            parameters.iArea = odata.iArea;
+            parameters.fMagnitude = static_cast<float>(odata.iMagnitude);
+            parameters.iDuration = odata.iDuration;
             EffectItem_RecalculateRawCost(this);
             return true;
         }
@@ -371,7 +371,7 @@ bool EffectItem::Load(TESFile* apFile)
         return true;
     }
     case 0x41445443: // CTDA
-        TESCondition_Load(&conditions, apFile);
+        TESCondition_Load(&Conditions, apFile);
         return true;
     default:
         return false;
@@ -522,14 +522,14 @@ public:
     bool SetArea(int32_t area);
     bool SetDuration(int32_t duration);
     EffectItemData data;
-    EffectSetting* baseEffect;
+    EffectSetting* pEffectSetting;
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
 // src: reasoned name; updates the effect parameter when the base effect permits it.
 bool EffectItem::SetMagnitude(float afMagnitude)
 {
-    if (!baseEffect->HasNoMagnitude() && afMagnitude >= 0.0f) {
+    if (!pEffectSetting->HasNoMagnitude() && afMagnitude >= 0.0f) {
         data.magnitude = afMagnitude;
         EffectItem_RecalculateRawCost(this);
         return true;
@@ -579,14 +579,14 @@ public:
     bool SetArea(int32_t area);
     bool SetDuration(int32_t duration);
     EffectItemData data;
-    EffectSetting* baseEffect;
+    EffectSetting* pEffectSetting;
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
 // src: reasoned name; updates the effect parameter when the base effect permits it.
 bool EffectItem::SetArea(int32_t aiArea)
 {
-    if (!baseEffect->HasNoArea() && aiArea >= 0) {
+    if (!pEffectSetting->HasNoArea() && aiArea >= 0) {
         data.area = aiArea;
         EffectItem_RecalculateRawCost(this);
         return true;
@@ -636,14 +636,14 @@ public:
     bool SetArea(int32_t area);
     bool SetDuration(int32_t duration);
     EffectItemData data;
-    EffectSetting* baseEffect;
+    EffectSetting* pEffectSetting;
 };
 extern void EffectItem_RecalculateRawCost(EffectItem* effect);
 
 // src: reasoned name; updates the effect parameter when the base effect permits it.
 bool EffectItem::SetDuration(int32_t aiDuration)
 {
-    if (!baseEffect->HasNoDuration() && aiDuration >= 0) {
+    if (!pEffectSetting->HasNoDuration() && aiDuration >= 0) {
         data.duration = aiDuration;
         EffectItem_RecalculateRawCost(this);
         return true;
@@ -655,19 +655,19 @@ bool EffectItem::SetDuration(int32_t aiDuration)
 // @f4 0x14006d2f0  shared/magic/EffectItem.cpp:448
 namespace ns_EffectItem_IsHostile {
 class EffectSetting;
-class Effect {
+class EffectItem {
 public:
     uint32_t GetHostileFlag() const;
     bool MatchesReferenceEffectSetting() const;
     const void* GetBaseEffectNameStorage() const;
     EffectItemData data;
-    EffectSetting* baseEffect;
+    EffectSetting* pEffectSetting;
 };
 
 // src: reasoned name; returns the hostile bit from the base effect flags.
-uint32_t Effect::GetHostileFlag() const
+uint32_t EffectItem::GetHostileFlag() const
 {
-    uint32_t flags = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(baseEffect) + 0x70);
+    uint32_t flags = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(pEffectSetting) + 0x70);
     return flags & 1;
 }
 }   // namespace ns_EffectItem_IsHostile
@@ -675,21 +675,21 @@ uint32_t Effect::GetHostileFlag() const
 // @f4 0x14006d310  shared/magic/EffectItem.cpp:455
 namespace ns_EffectItem_IsUsageMonitorEffect {
 class EffectSetting;
-class Effect {
+class EffectItem {
 public:
     uint32_t GetHostileFlag() const;
     bool MatchesReferenceEffectSetting() const;
     const void* GetBaseEffectNameStorage() const;
     EffectItemData data;
-    EffectSetting* baseEffect;
+    EffectSetting* pEffectSetting;
 };
 
 extern EffectSetting* EffectSettingCollection_GetUsageMonitorEffectSetting();
 
 // src: reasoned name; compares the stored base effect with the shared reference effect.
-bool Effect::MatchesReferenceEffectSetting() const
+bool EffectItem::MatchesReferenceEffectSetting() const
 {
-    EffectSetting* effect = baseEffect;
+    EffectSetting* effect = pEffectSetting;
     return effect == EffectSettingCollection_GetUsageMonitorEffectSetting();
 }
 }   // namespace ns_EffectItem_IsUsageMonitorEffect
@@ -697,19 +697,19 @@ bool Effect::MatchesReferenceEffectSetting() const
 // @f4 0x14006d340  shared/magic/EffectItem.cpp:439
 namespace ns_EffectItem_GetEffectName {
 class EffectSetting;
-class Effect {
+class EffectItem {
 public:
     uint32_t GetHostileFlag() const;
     bool MatchesReferenceEffectSetting() const;
     const void* GetBaseEffectNameStorage() const;
     EffectItemData data;
-    EffectSetting* baseEffect;
+    EffectSetting* pEffectSetting;
 };
 
 // src: reasoned name; returns the address of the base effect's embedded name storage.
-const void* Effect::GetBaseEffectNameStorage() const
+const void* EffectItem::GetBaseEffectNameStorage() const
 {
-    return reinterpret_cast<const uint8_t*>(baseEffect) + 0x28;
+    return reinterpret_cast<const uint8_t*>(pEffectSetting) + 0x28;
 }
 }   // namespace ns_EffectItem_GetEffectName
 
@@ -787,12 +787,12 @@ struct FormatVariable;
 
 struct GameString
 {
-    char* text;
-    uint16_t length;
-    uint16_t capacity;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
-struct MessageData
+struct EffectSetting
 {
     void* vtable;
     uint32_t formFlags;
@@ -802,14 +802,14 @@ struct MessageData
     uint16_t formState;
     void* owner;
     uint8_t messageFields[0x178];
-    LocalizedString* description;
+    LocalizedString* strMagicItemDescription;
 };
 
 struct Message
 {
     void* vtable;
     void* form;
-    MessageData* data;
+    EffectSetting* data;
 };
 
 struct MessageFormatContext
@@ -863,7 +863,7 @@ void EffectItem_GetDescription(Message* message, GameString* arBuffer, const For
     AllocationContextScope scope;
     scope.Enter(0x5c);
     MessageFormatContext func(message, apBeginTagFormat, apEndTagFormat, aCalcedMagnitude, aCalcedDuration);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(arBuffer, BGSLocalizedString_QString(&message->data->description), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(arBuffer, BGSLocalizedString_QString(&message->data->strMagicItemDescription), 0);
     ReplaceTagsWithText_EffectItemReplaceTagsFunc(arBuffer, &func);
     if (void* scratch = func.scratch)
     {
@@ -1277,15 +1277,15 @@ extern "C" Coll* SettingT_GameSettingCollection_pCollection;
 
 struct Setting {
     void* vtbl;
-    void* name;
-    void* defVal;
+    void* uValue;
+    void* pKey;
 
     // src: reasoned name
     Setting(void* a2, void* a3);
 };
 
 Setting::Setting(void* a2, void* a3)
-    : defVal(a2), name(a3), vtbl(SettingT_GameSettingCollection_vftable)
+    : pKey(a2), uValue(a3), vtbl(SettingT_GameSettingCollection_vftable)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x63;
@@ -1296,9 +1296,9 @@ Setting::Setting(void* a2, void* a3)
 
 // @f4 0x14006de70  bscore/bsstring.h:670
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_dtor {
-struct Object
+struct BSStringT_char_1
 {
-    void* resource;
+    void* pString;
 };
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1307,15 +1307,15 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
 void MemoryManager_Deallocate(unsigned char* manager, void* resource, void* context);
 
-void BSStringT_char_1_DynamicMemoryManagementPol_dtor(Object* object)
+void BSStringT_char_1_DynamicMemoryManagementPol_dtor(BSStringT_char_1* object)
 {
-    void* resource = object->resource;
+    void* resource = object->pString;
     if (resource != NULL)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, resource, NULL);
-        object->resource = NULL;
+        object->pString = NULL;
     }
 }
 }   // namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_dtor
@@ -1358,15 +1358,15 @@ bool __fastcall BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, cons
 }
 
 struct LocalBSStringT {
-    char* pData;
-    uint16_t usLen;
-    uint16_t usMax;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 
     uint32_t Length() const {
-        if (usLen == 0xffff) {
-            return static_cast<uint32_t>(strlen(pData));
+        if (sLen == 0xffff) {
+            return static_cast<uint32_t>(strlen(pString));
         }
-        return usLen;
+        return sLen;
     }
 
     LocalBSStringT& Append(const char* apStr);
@@ -1378,26 +1378,26 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
     if (apStr) {
         size_t addLen = strlen(apStr);
         size_t newLen = static_cast<size_t>(Length()) + addLen;
-        size_t maxLen = usMax;
+        size_t maxLen = sMaxLen;
         if (newLen >= maxLen) {
-            BSStringT_char_1_DynamicMemoryManagementPol_Set(this, pData, newLen);
-            maxLen = usMax;
+            BSStringT_char_1_DynamicMemoryManagementPol_Set(this, pString, newLen);
+            maxLen = sMaxLen;
             size_t cap = maxLen - 1;
             newLen = (newLen < cap) ? newLen : cap;
             addLen = newLen - Length();
         }
-        if (pData) {
+        if (pString) {
             uint32_t curLen = Length();
             size_t remain = maxLen - curLen;
-            char* dst = pData + curLen;
+            char* dst = pString + curLen;
             size_t dstSize = (remain < addLen) ? remain : addLen;
-            if (apStr + addLen > dst && pData + dstSize > apStr) {
+            if (apStr + addLen > dst && pString + dstSize > apStr) {
                 memmove_s(dst, dstSize, apStr, addLen);
             } else {
                 memcpy_s(dst, dstSize, apStr, addLen);
             }
-            pData[newLen] = 0;
-            usLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
+            pString[newLen] = 0;
+            sLen = static_cast<uint16_t>(newLen <= 0xffff ? newLen : 0xffff);
         } else {
             BSStringT_char_1_DynamicMemoryManagementPol_Set(this, apStr, 0);
         }
@@ -1408,16 +1408,16 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
 // @f4 0x14006e420  bscore/bsstring.h:514
 // A string with its length cached in 16 bits; 0xFFFF means it must be measured.
 struct CachedString {
-    const char* text;
-    uint16_t length;
+    const char* pString;
+    uint16_t sLen;
 };
 
 // The length of the string.
 size_t BSStringT_char_1_DynamicMemoryManagementPol_QLength(CachedString* string)
 {
-    if (string->length == 0xFFFF)
-        return (uint32_t)strlen(string->text);
-    return string->length;
+    if (string->sLen == 0xFFFF)
+        return (uint32_t)strlen(string->pString);
+    return string->sLen;
 }
 
 // @f4 0x14006e450  shared/magic/EffectSetting.h:459
@@ -1427,7 +1427,7 @@ struct EffectSetting;
 struct EffectSetting
 {
     uint8_t pad0[0x198];
-    unsigned char m8; // +0x8
+    void* strMagicItemDescription; // +0x8
     void QMagicItemDescription();
 };
 
@@ -1435,7 +1435,7 @@ void BGSLocalizedString_QString(void*);
 
 void EffectSetting::QMagicItemDescription()
 {
-    BGSLocalizedString_QString(&m8);
+    BGSLocalizedString_QString(&strMagicItemDescription);
 }
 }   // namespace ns_EffectSetting_QMagicItemDescription
 
@@ -1472,19 +1472,19 @@ float EffectItem::QRawCost() { return fRawCost; }
 // @f4 0x14006e480  shared/ai/ActorValue.h:423
 struct C {
     long long unk00;
-    long long unk08;
+    long long SourceFiles;
     long long unk10;
     long long unk18;
     long long unk20;
-    long long unk28;
+    long long strFullName;
     long long unk30;
     long long unk38;
     long long unk40;
     long long unk48;
     long long unk50;
     long long unk58;
-    long long unk60;
-    long long unk68;
+    long long pModifiedCallback__Impl;
+    long long cFormEditorID_pString;
     long long unk70;
     long long unk78;
     long long unk80;
@@ -1504,7 +1504,7 @@ struct C {
     long long unkf0;
     long long unkf8;
     long long unk100;
-    long long unk108;
+    long long pDerivationFunction__Impl;
     long long unk110;
     long long unk118;
     long long unk120;
@@ -1515,14 +1515,14 @@ struct C {
     long long unk148;
     long long unk150;
     long long unk158;
-    long long unk160;
+    long long strAbbreviation;
     long long unk168;
-    unsigned int unk170;
+    unsigned int eAVType;
 };
 
 unsigned int ActorValueInfo_QType(C* self)
 {
-    return self->unk170;
+    return self->eAVType;
 }
 
 // @f4 0x14006e490  bscore/bsstring.h:813

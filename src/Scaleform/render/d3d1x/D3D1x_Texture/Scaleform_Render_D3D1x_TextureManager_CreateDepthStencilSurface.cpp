@@ -163,7 +163,7 @@ namespace Scaleform
 
             void* unk18;
             void* unk20;
-            void* unk28;
+            void* ServiceCommandInstance_pManager;
             void* RenderThreadId;
             ThreadCommandQueue* pRTCommandQueue;
             TextureCache* pTextureCache;

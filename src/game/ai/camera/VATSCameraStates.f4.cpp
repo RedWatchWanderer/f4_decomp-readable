@@ -41,11 +41,11 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;
 struct __declspec(align(16)) NiPoint4 { float x, y, z, w; };
 struct __declspec(align(16)) NiMatrix3 {
-    NiPoint4 rows[3];
+    NiPoint4 m_pEntry[3];
     NiMatrix3(const NiMatrix3& rhs) {
-        _mm_store_ps(&rows[0].x, _mm_load_ps(&rhs.rows[0].x));
-        _mm_store_ps(&rows[1].x, _mm_load_ps(&rhs.rows[1].x));
-        _mm_store_ps(&rows[2].x, _mm_load_ps(&rhs.rows[2].x));
+        _mm_store_ps(&m_pEntry[0].x, _mm_load_ps(&rhs.m_pEntry[0].x));
+        _mm_store_ps(&m_pEntry[1].x, _mm_load_ps(&rhs.m_pEntry[1].x));
+        _mm_store_ps(&m_pEntry[2].x, _mm_load_ps(&rhs.m_pEntry[2].x));
     }
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
@@ -166,11 +166,11 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;
 struct __declspec(align(16)) NiPoint4 { float x, y, z, w; };
 struct __declspec(align(16)) NiMatrix3 {
-    NiPoint4 rows[3];
+    NiPoint4 m_pEntry[3];
     NiMatrix3(const NiMatrix3& rhs) {
-        _mm_store_ps(&rows[0].x, _mm_load_ps(&rhs.rows[0].x));
-        _mm_store_ps(&rows[1].x, _mm_load_ps(&rhs.rows[1].x));
-        _mm_store_ps(&rows[2].x, _mm_load_ps(&rhs.rows[2].x));
+        _mm_store_ps(&m_pEntry[0].x, _mm_load_ps(&rhs.m_pEntry[0].x));
+        _mm_store_ps(&m_pEntry[1].x, _mm_load_ps(&rhs.m_pEntry[1].x));
+        _mm_store_ps(&m_pEntry[2].x, _mm_load_ps(&rhs.m_pEntry[2].x));
     }
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;

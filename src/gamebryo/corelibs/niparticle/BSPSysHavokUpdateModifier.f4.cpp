@@ -133,20 +133,20 @@ template <class T>
 class NiSmartPointer
 {
 public:
-    NiSmartPointer() : m_pPointer(nullptr) {}
+    NiSmartPointer() : m_pObject(nullptr) {}
 
-    T* get() const { return m_pPointer; }
-    T* operator->() const { return m_pPointer; }
-    operator bool() const { return m_pPointer != nullptr; }
+    T* get() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+    operator bool() const { return m_pObject != nullptr; }
 
     NiSmartPointer& operator=(NiObject* p)
     {
-        if (m_pPointer != p)
+        if (m_pObject != p)
         {
-            NiObject* previous = m_pPointer;
+            NiObject* previous = m_pObject;
             if (p)
                 p->IncRefCount();
-            m_pPointer = static_cast<T*>(p);
+            m_pObject = static_cast<T*>(p);
             if (previous)
                 previous->DecRefCount();
         }
@@ -154,7 +154,7 @@ public:
     }
 
 private:
-    T* m_pPointer;
+    T* m_pObject;
 };
 
 class BSPSysHavokUpdateModifier : public NiPSysMeshUpdateModifier
@@ -306,20 +306,20 @@ template <class T>
 class NiSmartPointer
 {
 public:
-    NiSmartPointer() : m_pPointer(nullptr) {}
+    NiSmartPointer() : m_pObject(nullptr) {}
 
-    T* get() const { return m_pPointer; }
-    T* operator->() const { return m_pPointer; }
-    operator bool() const { return m_pPointer != nullptr; }
+    T* get() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+    operator bool() const { return m_pObject != nullptr; }
 
     NiSmartPointer& operator=(NiObject* p)
     {
-        if (m_pPointer != p)
+        if (m_pObject != p)
         {
-            NiObject* previous = m_pPointer;
+            NiObject* previous = m_pObject;
             if (p)
                 p->IncRefCount();
-            m_pPointer = p;
+            m_pObject = p;
             if (previous)
                 previous->DecRefCount();
         }
@@ -327,7 +327,7 @@ public:
     }
 
 private:
-    T* m_pPointer;
+    T* m_pObject;
 };
 
 class BSPSysHavokUpdateModifier : public NiPSysMeshUpdateModifier

@@ -55,12 +55,12 @@ public:
 
     void* vtable;
     uint8_t pad8[0x10];
-    void* pointer;
+    void* _Impl;
 };
 
 bool NiPointer::std_Func_class_Local_BSScriptLinkerProcessor()
 {
-    return pointer == this;
+    return _Impl == this;
 }
 
 // @f4 0x1427ac2a0  VC/functional:239
@@ -91,8 +91,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_asName;
+    void* _Callee__Object_aUnlinkedClass;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -108,8 +108,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_193429bc_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_193429bc;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_asName = impl->_Callee__Object_asName;
+        copy->_Callee__Object_aUnlinkedClass = impl->_Callee__Object_aUnlinkedClass;
     }
     return copy;
 }
@@ -143,8 +143,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* capture0;
-    void* capture1;
+    void* _Callee__Object_asVarName;
+    void* _Callee__Object_sfullName;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -160,8 +160,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_42508bb0_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_42508bb0;
-        copy->capture0 = impl->capture0;
-        copy->capture1 = impl->capture1;
+        copy->_Callee__Object_asVarName = impl->_Callee__Object_asVarName;
+        copy->_Callee__Object_sfullName = impl->_Callee__Object_sfullName;
     }
     return copy;
 }
@@ -263,18 +263,18 @@ struct OwnedBlock239D {
 
 struct OwnerBlock239D {
     char pad0000[0x18];
-    OwnedBlock239D* owned;    // 0x18
+    OwnedBlock239D* _Impl;    // 0x18
 };
 
 // Gives up the owned block: ask it to release itself (it keeps its own
 // memory when it is not the owner record), then detach it from this owner.
 void std_Func_class_Tidy_BSScriptLinkerProcessor(OwnerBlock239D* self)
 {
-    OwnedBlock239D* block = self->owned;
+    OwnedBlock239D* block = self->_Impl;
 
     if (block != NULL) {
         block->_Delete_this(block != static_cast<const void*>(self));
-        self->owned = NULL;
+        self->_Impl = NULL;
     }
 }
 

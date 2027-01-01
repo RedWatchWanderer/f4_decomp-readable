@@ -152,7 +152,7 @@ void NiPosKey_SaveBinary(unsigned __int64 stream, Arg1* pkKey)
 
 // @f4 0x141c2ebf0  gamebryo/corelibs/nianimation/NiPosKey.cpp:108
 namespace ns_NiPosKey_GenInterpDefault {
-struct Vec3_141c2ebf0
+struct NiPoint3
 {
     float x, y, z;
 };
@@ -167,9 +167,9 @@ extern float NiPosKey_ms_kDefault;
 extern float NiPosKey_ms_kDefault_y;
 extern float NiPosKey_ms_kDefault_z;
 
-Vec3_141c2ebf0* NiPosKey_GenInterp(Vec3_141c2ebf0* out, float t, const char* keys, uint32_t a, uint32_t count, uint32_t* index, uint8_t stride);
+NiPoint3* NiPosKey_GenInterp(NiPoint3* out, float t, const char* keys, uint32_t a, uint32_t count, uint32_t* index, uint8_t stride);
 
-Vec3_141c2ebf0* NiPosKey_GenInterpDefault(Vec3_141c2ebf0* out, float fTime, const char* pkKeys, uint32_t eType, uint32_t uiNumKeys, uint8_t ucSize)
+NiPoint3* NiPosKey_GenInterpDefault(NiPoint3* out, float fTime, const char* pkKeys, uint32_t eType, uint32_t uiNumKeys, uint8_t ucSize)
 {
     if (uiNumKeys != 0)
     {

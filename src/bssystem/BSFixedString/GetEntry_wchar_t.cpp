@@ -26,15 +26,15 @@ namespace BSStringPool
 
 struct Sleeper
 {
-    uint32_t uiSleepCount;
+    uint32_t uiCounter;
 
-    Sleeper() : uiSleepCount(0) {}
+    Sleeper() : uiCounter(0) {}
 
     void DoSleep()
     {
-        if (uiSleepCount < 10000)
+        if (uiCounter < 10000)
         {
-            ++uiSleepCount;
+            ++uiCounter;
             ::Sleep(0);
         }
         else
@@ -46,46 +46,46 @@ struct Sleeper
 
 struct AlignedLock
 {
-    volatile long uiLock;
+    volatile long uiVal;
     uint8_t pad[12];
 
     void AcquireRead(Sleeper& arSleeper)
     {
-        int32_t value = uiLock;
+        int32_t value = uiVal;
         for (;;)
         {
             int32_t expected = value & 0x7fffffff;
-            int32_t old = _InterlockedCompareExchange(&uiLock, expected + 1, expected);
+            int32_t old = _InterlockedCompareExchange(&uiVal, expected + 1, expected);
             if (old == expected)
                 return;
             value = old;
             if (value < 0)
             {
                 arSleeper.DoSleep();
-                value = uiLock;
+                value = uiVal;
             }
         }
     }
 
     void ReleaseRead()
     {
-        _InterlockedDecrement(&uiLock);
+        _InterlockedDecrement(&uiVal);
     }
 
     template <typename F>
     bool WithTryPromoteToWrite(Sleeper& arSleeper, const F& arFunctor)
     {
-        bool ok = _InterlockedCompareExchange(&uiLock, (long)0x80000000, 1) == 1;
+        bool ok = _InterlockedCompareExchange(&uiVal, (long)0x80000000, 1) == 1;
         if (ok)
         {
             _mm_mfence();
             arFunctor();
             _mm_mfence();
-            _InterlockedExchange(&uiLock, 0);
+            _InterlockedExchange(&uiVal, 0);
         }
         else
         {
-            _InterlockedDecrement(&uiLock);
+            _InterlockedDecrement(&uiVal);
             arSleeper.DoSleep();
         }
         return ok;
@@ -267,7 +267,7 @@ void GetEntry<wchar_t>(BSStringPool::Entry*& apResult, const wchar_t* apString, 
                 do
                 {
                     --i;
-                    p->uiLock = 0;
+                    p->uiVal = 0;
                     ++p;
                 } while (i >= 0);
                 instance_bInitialized = 1;

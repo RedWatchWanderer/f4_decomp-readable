@@ -18,12 +18,12 @@ struct BSPathingLocation {
 
     uint64_t unk00;
     uint64_t value;
-    BSNavmeshInfo* bindings;
+    BSNavmeshInfo* pNavMesh;
     uint64_t pNavMeshes;
     uint64_t spCell;
     uint16_t usTriangle;
 
-    hkbBehaviorGraph* GetGraph() const { return bindings->graph; }
+    hkbBehaviorGraph* GetGraph() const { return pNavMesh->graph; }
 };
 
 // True when the reference's variable can be bound.
@@ -31,14 +31,14 @@ bool BSPathingLocation::BSPathingLocation_ResolveNavMeshLocation_FindTriangleFor
     if (!BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter()) {
         return false;
     }
-    if (!bindings || !bindings->graph) {
+    if (!pNavMesh || !pNavMesh->graph) {
         return false;
     }
     if (usTriangle == 0xffff) {
         return false;
     }
     hkbVariableBindingSet* set;
-    BSNavmeshInfo_GetNavMesh(bindings, &set);
+    BSNavmeshInfo_GetNavMesh(pNavMesh, &set);
     if ((set && BSNavmesh_IsWaterTriangle(set, usTriangle)) || BSNavmesh_ComputeTriangleZForLocation(GetGraph(), usTriangle, this, &value)) {
         return true;
     }

@@ -10,7 +10,7 @@ public:
 
 struct JsonCZString
 {
-    const char* str;
+    const char* cstr_;
     uint32_t lengthFlags;
 };
 
@@ -27,7 +27,7 @@ bool operator==(const JsonPair& _Left, const JsonPair& _Right)
 {
     bool equal;
 
-    if (!_Left.first.str) {
+    if (!_Left.first.cstr_) {
         uint32_t rightFlags = _Right.first.lengthFlags;
         equal = _Left.first.lengthFlags == rightFlags;
     }
@@ -37,7 +37,7 @@ bool operator==(const JsonPair& _Left, const JsonPair& _Right)
         if (leftLength != rightLength)
             equal = false;
         else
-            equal = memcmp(_Left.first.str, _Right.first.str, leftLength) == 0;
+            equal = memcmp(_Left.first.cstr_, _Right.first.cstr_, leftLength) == 0;
     }
 
     if (equal && Json_Value_operator_eq(_Left.second, _Right.second))

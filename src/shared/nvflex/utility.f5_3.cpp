@@ -162,15 +162,15 @@ public:
 struct hknpShapeCollector {
     enum { IS_IDENTITY = 1, ROTATION_IDENTITY = 4, SCALE_IDENTITY = 8, TRIANGLES = 0x10 };
 
-    hknpShapeCollector(hknpTriangleShape* prototype) : m_triangleShapePrototype(prototype), m_numShapeTags(0) {}
+    hknpShapeCollector(hknpTriangleShape* prototype) : m_triangleShapePrototype(prototype), m_shapeTagPath_m_size(0) {}
 
     __forceinline void reset(const hkTransformf& transform, int numShapes) {
         m_shapeOut = 0;
         m_parentShape = 0;
-        m_shapeKeyPath.reset();
+        m_parentShapeKeyPath.reset();
         m_transformOut = transform;
         m_scaleOut = hkVector4f::getConstant<HK_QUADREAL_1>();
-        m_numShapeTags = 0;
+        m_shapeTagPath_m_size = 0;
         m_flags = SCALE_IDENTITY;
         if (transform.getRotation().isApproximatelyEqualSimd(hkRotationf::getIdentity(), hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
             m_flags |= ROTATION_IDENTITY;
@@ -209,9 +209,9 @@ struct hknpShapeCollector {
     hkUint16 m_shapeTagOut;
     hknpTriangleShape* m_triangleShapePrototype;
     const hknpShape* m_parentShape;
-    hknpShapeKeyPath m_shapeKeyPath;
+    hknpShapeKeyPath m_parentShapeKeyPath;
     char m_shapeTagPath[0x100];
-    int m_numShapeTags;
+    int m_shapeTagPath_m_size;
     hkVector4f m_vertices[40];
     hkUint16 m_shapeTags[10];
     hkUint16 m_trianglesFlags[10];
@@ -220,9 +220,9 @@ struct hknpShapeCollector {
 
 struct hknpShapeCollectorWithInplaceTriangle : hknpShapeCollector {
     hknpShapeCollectorWithInplaceTriangle()
-        : hknpShapeCollector(reinterpret_cast<hknpTriangleShape*>(&m_inplaceTriangle)), m_inplaceTriangle(0.01f) {}
+        : hknpShapeCollector(reinterpret_cast<hknpTriangleShape*>(&m_inplaceTriangleShape)), m_inplaceTriangleShape(0.01f) {}
     char m_leafData[0xc50 - 0x440];
-    hknpInplaceTriangleShape m_inplaceTriangle;
+    hknpInplaceTriangleShape m_inplaceTriangleShape;
 };
 
 template <class T>
@@ -314,7 +314,7 @@ public:
 class ExtraDismemberedLimbs {
 public:
     char m_base[0x30];
-    unsigned int uiLimbs;
+    unsigned int DismemberedLimbs_iSize;
 };
 
 class TESObjectREFR {
@@ -322,7 +322,7 @@ public:
     const char* GetBaseFullName() const;
     char m_form[0x14];
     unsigned int iFormID;
-    unsigned char cFormFlags[2];
+    unsigned char sInGameFormFlags[2];
     unsigned char cFormType;
     char m_ref[0xb8 - 0x1b];
     TESObjectCELL* pParentCell;
@@ -482,7 +482,7 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
                     printf("Actor, ");
                     ExtraDismemberedLimbs* limbs = ExtraDataList_GetDismembermentExtra(actor->spExtraList);
                     if (limbs) {
-                        printf("dislimbs %u, ", limbs->uiLimbs);
+                        printf("dislimbs %u, ", limbs->DismemberedLimbs_iSize);
                     }
                 }
             }

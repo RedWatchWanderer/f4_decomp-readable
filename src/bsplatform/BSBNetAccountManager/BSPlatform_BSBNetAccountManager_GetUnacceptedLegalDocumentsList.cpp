@@ -75,10 +75,10 @@ public:
 class BSBNetAccountManager {
     void GetLegalDocumentsListSyncCallback(BNetResult aeRes, uint64_t auiReqId, const BSTArray<BSLegalDocument, BSTArrayHeapAllocator>& arDocs, BNetResult* apOutRes, BSTArray<BSLegalDocument, BSTArrayHeapAllocator>* apOut);
 public:
-    BSBethesdaPlatform* pPlatform;
+    BSBethesdaPlatform* pParent;
     void* pPad08;
-    void* pSession;
-    void (*pfnSessionCleanup)(void*);
+    void* upUser_m_ptr;
+    void (*upUser_m_deleter)(void*);
 
     bool IsLoggedIn(bool abCheck) const;
     uint64_t GetUnacceptedLegalDocumentsListAsync(Fn_t aCb);
@@ -92,7 +92,7 @@ BNetResult BSBNetAccountManager::GetUnacceptedLegalDocumentsList(BSTArray<BSLega
     arOut.Clear();
     if (IsLoggedIn(false)) {
         uint64_t uirequestId = GetUnacceptedLegalDocumentsListAsync(std::bind(&BSBNetAccountManager::GetLegalDocumentsListSyncCallback, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, &eRes, &arOut));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
         return eRes;
     }
     return static_cast<BNetResult>(7);

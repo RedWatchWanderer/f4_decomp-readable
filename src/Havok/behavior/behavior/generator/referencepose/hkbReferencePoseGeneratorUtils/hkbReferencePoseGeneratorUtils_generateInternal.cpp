@@ -16,7 +16,7 @@ public:
         short m_capacity;
         short m_numData;
         short m_dataOffset;
-        short m_elementSize;
+        short m_elementSizeBytes;
         float m_onFraction;
         unsigned char m_flags;
         unsigned char m_type;

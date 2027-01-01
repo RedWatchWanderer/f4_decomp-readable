@@ -115,7 +115,7 @@ protected:
     static NiAnimationKey* CreateArray(unsigned int uiNumKeys);
 
 public:
-    float m_afQuat[4];
+    float m_quat[4];
     unsigned int m_uiNumKeys[3];
     unsigned int m_eType[3];
     unsigned char m_ucSizes[3];
@@ -140,7 +140,7 @@ void* NiEulerRotKey::operator new[](size_t size)
 NiEulerRotKey::NiEulerRotKey()
 {
     m_fTime = -1.0f;
-    NiQuaternion_ctor(m_afQuat, 0.0f, 0.0f, 0.0f, 0.0f);
+    NiQuaternion_ctor(m_quat, 0.0f, 0.0f, 0.0f, 0.0f);
     m_uiNumKeys[0] = 0;
     m_uiNumKeys[1] = 0;
     m_uiNumKeys[2] = 0;

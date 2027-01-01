@@ -73,9 +73,9 @@ public:
 class BGSAutoWeaponSoundDef : public BGSSoundDescriptor {
 public:
   struct RateOfFireData {
-    unsigned uiRateOfFire;
+    unsigned uiFireRate;
     BSResource::ID File;
-    RateOfFireData() : uiRateOfFire(0) {}
+    RateOfFireData() : uiFireRate(0) {}
   };
   BGSSoundDescriptorForm *pBaseDescriptor;
   RateArray<RateOfFireData> RateDataA;
@@ -111,7 +111,7 @@ void BGSAutoWeaponSoundDef::Load(TESFile *apFile) {
       while ((itemChunk = apFile->GetTESChunk()) != 'EMTI') {
         switch (itemChunk) {
         case 'VTNI':
-          apFile->GetChunkData(&newData.uiRateOfFire, 4);
+          apFile->GetChunkData(&newData.uiFireRate, 4);
           break;
         case 'MANF': {
           char messageA[260];
@@ -124,7 +124,7 @@ void BGSAutoWeaponSoundDef::Load(TESFile *apFile) {
         if (!apFile->NextChunk())
           break;
       }
-      if (newData.uiRateOfFire > 0 &&
+      if (newData.uiFireRate > 0 &&
           (newData.File.GetFileID() || newData.File.uiDir))
         RateDataA.Append(newData);
       break;

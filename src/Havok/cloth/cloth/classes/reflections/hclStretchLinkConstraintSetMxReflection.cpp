@@ -143,23 +143,23 @@ namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMx_Batch {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Arr {
-    void* data;
-    uint32_t size;
-    int32_t capAndFlags;
+struct hkArray_hclStretchLinkConstraintSetMx_Batch {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // src: reasoned name
     void Clear();
 };
 
-void Arr::Clear() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_hclStretchLinkConstraintSetMx_Batch::Clear() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (uint32_t)(cap & 0x3fffffff) * 0xc0);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0xc0);
     }
-    data = 0;
-    capAndFlags = (int32_t)0x80000000u;
+    m_data = 0;
+    m_capacityAndFlags = (int32_t)0x80000000u;
 }
 }   // namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMx_Batch
 
@@ -185,34 +185,34 @@ inline hkMemoryAllocator* GetAllocator()
 }
 
 // Array of 16-byte items; the top bit of capacityAndFlags marks storage the array does not own.
-struct ItemArray
+struct hkArray_hclStretchLinkConstraintSetMx_Single
 {
-    void* data;                 // 0x00
-    uint32_t size;              // 0x08
-    uint32_t capacityAndFlags;  // 0x0c
+    void* m_data;                 // 0x00
+    uint32_t m_size;              // 0x08
+    uint32_t m_capacityAndFlags;  // 0x0c
 
     static const uint32_t kNotOwned = 0x80000000;
     static const uint32_t kCapacityMask = 0x3fffffff;
 
-    int GetCapacity() const { return (int)(capacityAndFlags & kCapacityMask); }
+    int GetCapacity() const { return (int)(m_capacityAndFlags & kCapacityMask); }
 
     void hkArray_dtor_hclStretchLinkConstraintSetMx();
 };
 
 // Empties the array, freeing owned storage, and leaves it without storage.
-void ItemArray::hkArray_dtor_hclStretchLinkConstraintSetMx()
+void hkArray_hclStretchLinkConstraintSetMx_Single::hkArray_dtor_hclStretchLinkConstraintSetMx()
 {
-    size = 0;
-    if (!(capacityAndFlags & kNotOwned))
+    m_size = 0;
+    if (!(m_capacityAndFlags & kNotOwned))
     {
-        GetAllocator()->bufFree(data, GetCapacity() * 16);
-        data = 0;
-        capacityAndFlags = kNotOwned;
+        GetAllocator()->bufFree(m_data, GetCapacity() * 16);
+        m_data = 0;
+        m_capacityAndFlags = kNotOwned;
     }
     else
     {
-        data = 0;
-        capacityAndFlags = kNotOwned;
+        m_data = 0;
+        m_capacityAndFlags = kNotOwned;
     }
 }
 }   // namespace ns_hkArray_dtor_hclStretchLinkConstraintSetMx_Single
@@ -223,8 +223,8 @@ struct ArrayAllocator;
 struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,unsigned);};
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
-struct hclStretchLinkConstraintSetMx{void* field00;void* field08;void* field10;void* field18;ArrayStorage first;ArrayStorage second;void hclConstraintSet_dtor();void hclStretchLinkConstraintSetMx_dtor();};void hclStretchLinkConstraintSetMx::hclStretchLinkConstraintSetMx_dtor(){second.release(16);first.release(192);hclConstraintSet_dtor();}
+struct ArrayStorage {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
+struct hclStretchLinkConstraintSetMx{void* field00;void* field08;void* m_name;void* field18;ArrayStorage m_batches;ArrayStorage m_singles;void hclConstraintSet_dtor();void hclStretchLinkConstraintSetMx_dtor();};void hclStretchLinkConstraintSetMx::hclStretchLinkConstraintSetMx_dtor(){m_singles.release(16);m_batches.release(192);hclConstraintSet_dtor();}
 }   // namespace ns_hclStretchLinkConstraintSetMx_dtor
 
 // @f4 0x141e03590  Havok/cloth/cloth/constraint/stretchlink/hclStretchLinkConstraintSetMx.h:29
@@ -328,19 +328,19 @@ struct Allocator
 };
 struct Array
 {
-    Element* data;
-    int count;
-    int capacity;
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate(Allocator& allocator);
 };
 // src: New Vegas Havok array clear and deallocate reference.
 void Array::hkArrayBase_hclStretchLinkConstraintSetMx_Single_clearAndDeallocate(Allocator& allocator)
 {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        allocator.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        allocator.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 
 // @f4 0x141e03710  Havok/common/base/container/array/hkarray.h:343
@@ -363,7 +363,7 @@ struct Batch
 };
 
 // hkArray<Element192> (hkArrayBase layout: data, size, capacity with the "don't deallocate" flag in the top bit).
-struct Element192Array
+struct hkArray_hclStretchLinkConstraintSetMx_Batch
 {
     enum
     {
@@ -382,7 +382,7 @@ struct Element192Array
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 // Empties the array and returns its buffer to the container heap unless the buffer is not owned.
-void Element192Array::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Batch()
+void hkArray_hclStretchLinkConstraintSetMx_Batch::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Batch()
 {
     hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
     m_size = 0;
@@ -412,24 +412,24 @@ struct Single {
 };
 
 // hkArray<Item>: data, size, capacity (top bit = buffer not owned).
-struct HavokArray {
-    Single* data;  // 00
-    int32_t size;         // 08
-    int32_t capacity;     // 0C
+struct hkArray_hclStretchLinkConstraintSetMx_Single {
+    Single* m_data;  // 00
+    int32_t m_size;         // 08
+    int32_t m_capacityAndFlags;     // 0C
 
     void hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single();
 };
 
 // hkArray::clearAndDeallocate.
-void HavokArray::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single()
+void hkArray_hclStretchLinkConstraintSetMx_Single::hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single()
 {
-    size = 0;
-    if (capacity >= 0)
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
     {
-        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Single)));
+        reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(Single)));
     }
-    data = NULL;
-    capacity = static_cast<int32_t>(0x80000000);
+    m_data = NULL;
+    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hclStretchLinkConstraintSetMx_Single
 

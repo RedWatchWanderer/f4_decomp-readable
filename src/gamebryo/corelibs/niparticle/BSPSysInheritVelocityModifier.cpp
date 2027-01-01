@@ -220,17 +220,17 @@ struct Vector {
 struct InheritVelocityModifier {
     const void* dispatch;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_kName;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_pkTarget;
     uint64_t unk28;
-    uint64_t unk30;
-    Vector unk38;
-    Vector unk44;
-    float unk50;
-    float unk54;
-    float unk58;
-    float unk5c;
+    uint64_t pEmitter;
+    Vector PreviousPosition;
+    Vector CurrentVelocity;
+    float fPreviousUpdateTime;
+    float fChanceToInherit;
+    float fVelocityMultiplier;
+    float fVelocityVariation;
 };
 
 InheritVelocityModifier* BSPSysInheritVelocityModifier_ctor(InheritVelocityModifier* self)
@@ -243,26 +243,26 @@ InheritVelocityModifier* BSPSysInheritVelocityModifier_ctor(InheritVelocityModif
     }
     NiPSysModifier_ctor_BSFixedString(self, &BSFixedString_QEmptyString_empty, 1000);
     self->dispatch = &BSPSysInheritVelocityModifier_vftable;
-    self->unk30 = 0;
-    self->unk38.Vector::Vector();
-    self->unk44.Vector::Vector();
-    self->unk50 = 3.4028234663852886e38f;
-    self->unk54 = 1.0f;
-    self->unk58 = 1.0f;
-    self->unk5c = 0.0f;
+    self->pEmitter = 0;
+    self->PreviousPosition.Vector::Vector();
+    self->CurrentVelocity.Vector::Vector();
+    self->fPreviousUpdateTime = 3.4028234663852886e38f;
+    self->fChanceToInherit = 1.0f;
+    self->fVelocityMultiplier = 1.0f;
+    self->fVelocityVariation = 0.0f;
     return self;
 }
 
 // @f4 0x141c5cba0  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:33
 struct C {
-    long long unk00, unk08, unk10, unk18, unk20, unk28;
-    long long value;                 // 0x30
+    long long unk00, unk08, m_kName, unk18, m_pkTarget, unk28;
+    long long pEmitter;                 // 0x30
 };
 
 // src: reasoned - trivial 8-byte field setter at offset 0x30
 void BSPSysInheritVelocityModifier_SetEmitter(C* self, long long apEmitter)
 {
-    self->value = apEmitter;
+    self->pEmitter = apEmitter;
 }
 
 // @f4 0x141c5cc70  gamebryo/corelibs/niparticle/BSPSysInheritVelocityModifier.cpp:62
@@ -294,7 +294,7 @@ public:
 
 // src: modding community (NiParticleInfo: velocity first, 0x20 bytes each)
 struct NiParticleInfo {
-    NiPoint3 velocity;  // 00
+    NiPoint3 m_kVelocity;  // 00
     uint8_t unk0C[0x14];
 };
 
@@ -336,7 +336,7 @@ float BSRandom_Float(float low, float high);  // a random number in [low, high] 
 // the fraction at +0x5C, the low end clamped to [0, FLT_MAX]) to the new particle's velocity.
 void Initialize(BSPSysInheritVelocityModifier* modifier, NiPSysData* apData, unsigned short ausNewParticle)
 {
-    NiPoint3& rparticle = apData->m_pkParticleInfo[ausNewParticle].velocity;
+    NiPoint3& rparticle = apData->m_pkParticleInfo[ausNewParticle].m_kVelocity;
     if (!(BSRandom_Float(0.0f, 100.0f) >= modifier->value54)) {
         float fvar = modifier->value58 * modifier->value5C;
         float low = modifier->value58 - fvar;

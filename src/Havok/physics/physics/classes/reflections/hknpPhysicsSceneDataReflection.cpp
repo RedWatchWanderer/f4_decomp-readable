@@ -122,7 +122,7 @@ struct hknpRefWorldCinfo
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_info[0x100]; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -130,7 +130,7 @@ void hknpWorldCinfo_dtor(void*);
 
 void* hknpRefWorldCinfo_dtor(hknpRefWorldCinfo* apArg1)
 {
-    hknpWorldCinfo_dtor(&apArg1->m10);
+    hknpWorldCinfo_dtor(apArg1->m_info);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

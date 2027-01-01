@@ -79,7 +79,7 @@ public:
 		T* pHeapBuffer;
 		T kInternalBuffer[uiInlineCount];
 	};
-	uint32_t uiSize;
+	uint32_t iSize;
 };
 
 namespace VelocityObstacle
@@ -98,7 +98,7 @@ public:
 // src: PC_PDB_2019 0x142563af0
 void VelocityObstacle::Polygon::CreateDebugGeometry(BSGeometryConstructor& arConstructor, const NiColorA& arColor) const
 {
-	for (uint32_t uiIndex = 0; uiIndex < Vertices.uiSize - 1; ++uiIndex)
+	for (uint32_t uiIndex = 0; uiIndex < Vertices.iSize - 1; ++uiIndex)
 	{
 		arConstructor.AddLine(Vertices[uiIndex], Vertices[uiIndex + 1], arColor);
 	}

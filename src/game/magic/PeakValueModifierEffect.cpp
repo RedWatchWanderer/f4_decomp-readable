@@ -52,17 +52,17 @@ class ActiveEffect {
 public:
     virtual ~ActiveEffect();
 
-    volatile long refCount;   // 0x08
+    volatile long uiRefCount;   // 0x08
 };
 
 // A strong reference that releases the object when the last reference goes away.  src: reasoned name
-struct SmartRef {
-    ActiveEffect* object;
+struct BSTSmartPointer_ActiveEffect {
+    ActiveEffect* pPtr;
 
-    ~SmartRef()
+    ~BSTSmartPointer_ActiveEffect()
     {
-        ActiveEffect* obj = object;
-        if (obj && _InterlockedDecrement(&obj->refCount) == 0)
+        ActiveEffect* obj = pPtr;
+        if (obj && _InterlockedDecrement(&obj->uiRefCount) == 0)
             delete obj;
     }
 };
@@ -71,7 +71,7 @@ struct SmartRef {
 struct PeakValueModifierEffect {
     void* vtable;            // 0x00
     uint8_t unknown08[0xa0];
-    SmartRef peakValue;      // 0xa8
+    BSTSmartPointer_ActiveEffect spNext;      // 0xa8
 };
 
 void ActiveEffect_ClearTarget(void* self);
@@ -84,7 +84,7 @@ void destroyPeakValueModifierEffect(PeakValueModifierEffect* self)
 {
     self->vtable = PeakValueModifierEffect_vftable;
     ActiveEffect_ClearTarget(self);
-    self->peakValue.~SmartRef();
+    self->spNext.~BSTSmartPointer_ActiveEffect();
     ActiveEffect_dtor(self);
 }
 }   // namespace ns_PeakValueModifierEffect_dtor
@@ -166,7 +166,7 @@ class PeakValueModifierEffect : public ValueModifierEffect
 public:
     virtual void ClearTargetImpl();
 
-    BSTSmartPointer<ActiveEffect> spPeakOwner;   // +A8
+    BSTSmartPointer<ActiveEffect> spNext;   // +A8
 };
 
 // src: PC_PDB_2019 0x140c79890
@@ -184,11 +184,11 @@ void PeakValueModifierEffect::ClearTargetImpl()
                 auto Matches = [&]() -> bool
                 {
                     pother = dynamic_cast<PeakValueModifierEffect*>(*it);
-                    return pother && pother->spPeakOwner == this;
+                    return pother && pother->spNext == this;
                 };
                 if (Matches())
                 {
-                    pother->spPeakOwner = spPeakOwner;
+                    pother->spNext = spNext;
                     break;
                 }
             }
@@ -266,13 +266,13 @@ class BSTSmartPointer {
 public:
     BSTSmartPointer& operator=(const BSTSmartPointer& rhs)
     {
-        T* newPtr = rhs.ptr;
-        T* old = ptr;
+        T* newPtr = rhs.pPtr;
+        T* old = pPtr;
         if (newPtr != old) {
             if (newPtr) {
                 newPtr->IncRef();
             }
-            ptr = newPtr;
+            pPtr = newPtr;
             if (old) {
                 old->DecRef();
             }
@@ -282,18 +282,18 @@ public:
 
     void reset()
     {
-        T* old = ptr;
+        T* old = pPtr;
         if (old) {
-            ptr = nullptr;
+            pPtr = nullptr;
             old->DecRef();
         }
     }
 
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
-    operator bool() const { return ptr != nullptr; }
+    T* get() const { return pPtr; }
+    T* operator->() const { return pPtr; }
+    operator bool() const { return pPtr != nullptr; }
 
-    T* ptr;
+    T* pPtr;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -331,12 +331,12 @@ public:
 
     virtual ~ActiveEffect();
 
-    bool IsPeakHolder() const { return (flags >> 10) & 1; }
+    bool IsPeakHolder() const { return (uiFlags >> 10) & 1; }
 
-    void IncRef() { _InterlockedIncrement(&refCount); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
     void DecRef()
     {
-        if (_InterlockedDecrement(&refCount) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             delete this;
         }
     }
@@ -348,12 +348,12 @@ protected:
 
     friend class PeakValueModifierEffect;
 
-    volatile long refCount;
+    volatile long uiRefCount;
     uint32_t pad0C;
     uint8_t unk10[0x58 - 0x10];
-    MagicTarget* target;
+    MagicTarget* pTarget;
     uint8_t unk60[0x84 - 0x60];
-    uint32_t flags;
+    uint32_t uiFlags;
     uint8_t unk88[0xa8 - 0x88];
 };
 
@@ -365,7 +365,7 @@ class ValueModifierEffect : public ActiveEffect {
 struct FindPeakRelative {
     bool operator()(const ActiveEffectPtr& effect) const;
 
-    PeakValueModifierEffect* self;
+    PeakValueModifierEffect* __this;
     PeakValueModifierEffect** prelative;
 };
 
@@ -387,21 +387,21 @@ void PeakValueModifierEffect::OnRemove()
 {
     if (IsPeakHolder()) {
         // Hand the peak to the next effect in the chain and refresh it.
-        flags &= ~kFlag_PeakHolder;
+        uiFlags &= ~kFlag_PeakHolder;
         ActiveEffect* next = spNext.get();
         if (!next) {
             return;
         }
-        next->flags |= kFlag_PeakHolder;
+        next->uiFlags |= kFlag_PeakHolder;
         next->UpdateEffect(0.0f);
         spNext.reset();
     } else {
-        if (!target) {
+        if (!pTarget) {
             return;
         }
         PeakValueModifierEffect* prelative = nullptr;
         FindPeakRelative findRelative = { this, &prelative };
-        ActiveEffectList* list = target->GetActiveEffectList();
+        ActiveEffectList* list = pTarget->GetActiveEffectList();
         if (list) {
             ++list->iterating;
             BSTArray_ForEach_lambda_0ee65758(list, findRelative);
@@ -437,13 +437,13 @@ void PeakValueModifierEffect_FinishLoadGame(PeakValueModifierEffect* apArg1, BGS
 // @f4 0x140c79c10  game/magic/PeakValueModifierEffect.cpp:295
 namespace ns_PeakValueModifierEffect_Compare {
 // src: reasoned layout from this function: the effect's setting (its archetype at +0xD0; 0x22 is peak value)
-struct PeakValueEffectSetting {
+struct EffectSetting {
     uint8_t unk00[0xd0];
-    uint32_t archetype;   // D0
+    uint32_t data_eArchetype;   // D0
 };
 
 class ActiveEffect;
-PeakValueEffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* effect);              // the effect's setting
+EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* effect);              // the effect's setting
 float ActiveEffect_GetMagnitude(ActiveEffect* effect);                                // the effect's magnitude
 bool PeakValueModifierEffect_IsPeakValueMatch(ActiveEffect* effect, ActiveEffect* other);            // whether the two compare
 int32_t ActiveEffect_Compare(ActiveEffect* effect, ActiveEffect* other);         // the base comparison
@@ -452,7 +452,7 @@ int32_t ActiveEffect_Compare(ActiveEffect* effect, ActiveEffect* other);        
 // effects by magnitude (the other's minus this one's, truncated); other effects use the base comparison.
 int32_t PeakValueModifierEffect_Compare(ActiveEffect* effect, ActiveEffect* apCompare)
 {
-    if (ActiveEffect_QEffectSetting(apCompare)->archetype == 0x22 && PeakValueModifierEffect_IsPeakValueMatch(effect, apCompare)) {
+    if (ActiveEffect_QEffectSetting(apCompare)->data_eArchetype == 0x22 && PeakValueModifierEffect_IsPeakValueMatch(effect, apCompare)) {
         return static_cast<int32_t>(ActiveEffect_GetMagnitude(apCompare) - ActiveEffect_GetMagnitude(effect));
     }
     return ActiveEffect_Compare(effect, apCompare);
@@ -508,7 +508,7 @@ public:
     MagicTarget* pTarget;
     uint8_t uiTiming[0x24];
     uint32_t uiFlags;
-    int32_t iConditionCount;
+    int32_t eConditionStatus;
 };
 
 class ValueModifierEffect : public ActiveEffect
@@ -532,9 +532,9 @@ void PeakValueModifierEffect::EvaluateActiveStatus(float afTimeDelta, bool abFor
     EvaluateConditions(afTimeDelta, abForceUpdate);
     const bool bpeak = (uiFlags & (kFlag_Dispelled | kFlag_PeakSuppressed)) != 0;
     PeakValueModifierEffect* pnext = spNext;
-    if (bpeak && iConditionCount == 0 && pnext)
+    if (bpeak && eConditionStatus == 0 && pnext)
         pnext->uiFlags |= kFlag_PeakSuppressed;
-    if (bpeak && iConditionCount != 0)
+    if (bpeak && eConditionStatus != 0)
     {
         if (!IsActive())
         {
@@ -629,21 +629,21 @@ class NiPointer
 public:
     NiPointer& operator=(const NiPointer& arOther)
     {
-        T* pNew = arOther.m_pObject;
-        T* pOld = m_pObject;
+        T* pNew = arOther.pPtr;
+        T* pOld = pPtr;
         if (pNew != pOld)
         {
             if (pNew)
                 pNew->IncRefCount();
-            m_pObject = pNew;
+            pPtr = pNew;
             if (pOld)
                 pOld->DecRefCount();
         }
         return *this;
     }
-    bool operator==(const T* apObject) const { return m_pObject == apObject; }
+    bool operator==(const T* apObject) const { return pPtr == apObject; }
 
-    T* m_pObject;
+    T* pPtr;
 };
 
 class ActiveEffect
@@ -651,14 +651,14 @@ class ActiveEffect
 public:
     virtual ~ActiveEffect();
 
-    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
     void DecRefCount()
     {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
+        if (_InterlockedDecrement(&uiRefCount) == 0)
             delete this;
     }
 
-    volatile long m_uiRefCount;            // 0x08
+    volatile long uiRefCount;            // 0x08
     char unknown010[0xa8 - 0x10];
     NiPointer<ActiveEffect> spSourceEffect;  // 0xa8
 };
@@ -670,8 +670,8 @@ class PeakValueModifierEffect : public ActiveEffect
 // Lambda: finds the peak value modifier driven by this effect and hands it this effect's source.
 struct FindPeakValueModifierFromSource
 {
-    PeakValueModifierEffect*& rpFound;
-    ActiveEffect* pThis;
+    PeakValueModifierEffect*& pother;
+    ActiveEffect* __this;
 
     BSContainer::ForEachResult PeakValueModifierEffect_lambda_3101fc7c_operator_call(ActiveEffect* const& arpEffect) const;
 };
@@ -680,15 +680,15 @@ struct FindPeakValueModifierFromSource
 BSContainer::ForEachResult FindPeakValueModifierFromSource::PeakValueModifierEffect_lambda_3101fc7c_operator_call(ActiveEffect* const& arspEffect) const
 {
     ActiveEffect* pEffect = arspEffect;
-    rpFound = dynamic_cast<PeakValueModifierEffect*>(pEffect);
-    if (rpFound)
+    pother = dynamic_cast<PeakValueModifierEffect*>(pEffect);
+    if (pother)
     {
-        if (rpFound->spSourceEffect == pThis)
-            rpFound->spSourceEffect = pThis->spSourceEffect;
+        if (pother->spSourceEffect == __this)
+            pother->spSourceEffect = __this->spSourceEffect;
         else
-            rpFound = 0;
+            pother = 0;
     }
-    return static_cast<BSContainer::ForEachResult>(rpFound == 0);
+    return static_cast<BSContainer::ForEachResult>(pother == 0);
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_3101fc7c_operator_call
 
@@ -700,7 +700,7 @@ namespace ns_PeakValueModifierEffect_lambda_0ee65758_operator_call {
 // effect that either has the same owner field or matches the peak value.
 struct EffectSetting {
     char pad0[0xd0];
-    int archetype;
+    int data_eArchetype;
 };
 struct ActiveEffect {
     char pad0[0x84];
@@ -715,29 +715,29 @@ struct ActiveEffect {
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect*);
 extern "C" bool PeakValueModifierEffect_IsPeakValueMatch(void*, ActiveEffect*);
 struct PeakLambda {
-    void* self;
-    ActiveEffect** result;
+    void* __this;
+    ActiveEffect** prelative;
 };
 enum ForEachResult { kStop, kContinue };
-struct Ptr {
-    ActiveEffect* p;
+struct BSTSmartPointer_ActiveEffect {
+    ActiveEffect* pPtr;
     ActiveEffect* get() const // inlined accessor
     {
-        return p;
+        return pPtr;
     }
     operator bool() const // inlined accessor
     {
-        return p != 0;
+        return pPtr != 0;
     }
 };
-ForEachResult PeakValueModifierEffect_lambda_0ee65758_operator_call(PeakLambda* l, const Ptr& arspEffect) {
-    if (arspEffect && ActiveEffect_QEffectSetting(arspEffect.get())->archetype == 0x22) {
+ForEachResult PeakValueModifierEffect_lambda_0ee65758_operator_call(PeakLambda* l, const BSTSmartPointer_ActiveEffect& arspEffect) {
+    if (arspEffect && ActiveEffect_QEffectSetting(arspEffect.get())->data_eArchetype == 0x22) {
         ActiveEffect* e = arspEffect.get();
-        bool bfound = e->target == l->self;
-        bfound |= (e->CheckFlag(10) && PeakValueModifierEffect_IsPeakValueMatch(l->self, e));
-        if (bfound) *l->result = e;
+        bool bfound = e->target == l->__this;
+        bfound |= (e->CheckFlag(10) && PeakValueModifierEffect_IsPeakValueMatch(l->__this, e));
+        if (bfound) *l->prelative = e;
     }
-    return (ForEachResult)(*l->result == 0);
+    return (ForEachResult)(*l->prelative == 0);
 }
 }   // namespace ns_PeakValueModifierEffect_lambda_0ee65758_operator_call
 
@@ -854,7 +854,7 @@ namespace ns_PeakValueModifierEffect_lambda_e0310581_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -866,11 +866,11 @@ bool PeakValueModifierEffect_lambda_e0310581_operator_call(void* context, Entry*
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -946,27 +946,27 @@ public:
 // src: modding community for the form layout and reasoned names for the effect data.
 class EffectSetting : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSKeywordForm {
 public:
-    bool (*conditionFilter)(const EffectSetting*, void*);
-    void* conditionFilterData;
+    bool (*pFilterValidationFunction)(const EffectSetting*, void*);
+    void* pFilterValidationItem;
 
     struct EffectSettingData {
-        uint32_t flags;
-        float baseCost;
-        TESForm* associatedForm;
-        ActorValueInfo* magicSkill;
-        ActorValueInfo* resistance;
-        uint16_t counterEffectCount;
-        TESForm* light;
-        float taperWeight;
-        TESForm* hitShader;
-        TESForm* enchantShader;
-        uint32_t minimumSkill;
-        uint32_t spellmakingArea;
-        float spellmakingCastingTime;
-        float taperCurve;
-        float taperDuration;
-        float secondaryValueWeight;
-        EffectArchetypes::ArchetypeID archetype;
+        uint32_t iFlags;
+        float fBaseCost;
+        TESForm* pAssociatedForm;
+        ActorValueInfo* pAssociatedSkill;
+        ActorValueInfo* pResistVariable;
+        uint16_t iNumCounterEffects;
+        TESForm* pLight;
+        float fTaperWeight;
+        TESForm* pEffectShader;
+        TESForm* pEnchantEffect;
+        uint32_t iMinimumSkill;
+        uint32_t iSpellmakingArea;
+        float fSpellmakingChargeTime;
+        float fTaperCurve;
+        float fTaperDuration;
+        float fSecondaryAVWeight;
+        EffectArchetypes::ArchetypeID eArchetype;
     };
 
     EffectSettingData effectData;
@@ -1008,10 +1008,10 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefCountPolicy>
 class BSTSmartPointer {
 public:
-    T* get() const { return pointer; }
+    T* get() const { return pPtr; }
 
 private:
-    T* pointer;
+    T* pPtr;
 };
 
 // src: PC_PDB_2019 0x140c8a820 for the type, reasoned names for the actor-value state.
@@ -1025,7 +1025,7 @@ public:
 // src: PC_PDB_2019 0x140c79e10 for IsPeakValueMatch, reasoned name for the chain link.
 class PeakValueModifierEffect : public ValueModifierEffect {
 public:
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> nextPeak;
+    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spNext;
 
     bool IsPeakValueMatch(PeakValueModifierEffect* candidate);
 };
@@ -1039,9 +1039,9 @@ struct FindMatchingPeakEffect {
         const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& entry) const
     {
         ActiveEffect* effect = entry.get();
-        if (effect && effect->QEffectSetting()->effectData.archetype == EffectArchetypes::PeakValueModifier) {
+        if (effect && effect->QEffectSetting()->effectData.eArchetype == EffectArchetypes::PeakValueModifier) {
             PeakValueModifierEffect* peak = static_cast<PeakValueModifierEffect*>(entry.get());
-            const bool linksToSource = peak->nextPeak.get() == source;
+            const bool linksToSource = peak->spNext.get() == source;
             // Q14: Test the low byte after shifting the flag into place.
             const unsigned int peakMatchFlagBit = 10;
             const uint8_t shiftedFlags = static_cast<uint8_t>(peak->flags >> peakMatchFlagBit);
@@ -1235,9 +1235,9 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_6dce7675()
 // @f4 0x140c7a920  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_0ee65758 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -1250,19 +1250,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_0ee65758(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_0ee65758(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_0ee65758(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_0ee65758
@@ -1270,9 +1270,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c7a960  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_3101fc7c {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -1285,19 +1285,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_3101fc7c(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_3101fc7c(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_3101fc7c(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_3101fc7c
@@ -1305,9 +1305,9 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 // @f4 0x140c7a9a0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_6dce7675 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -1320,19 +1320,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_6dce7675(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_6dce7675(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_6dce7675(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_6dce7675

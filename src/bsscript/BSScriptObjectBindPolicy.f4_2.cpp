@@ -112,9 +112,9 @@ namespace BSStorageDefs
 
 	struct StreamBuffer
 	{
-		void* pStart;
-		void* pEnd;
-		char* pCurrent;
+		void* Capacity;
+		void* Buffer;
+		char* pHead;
 	};
 }
 
@@ -139,8 +139,8 @@ public:
 			if (error == BSStorageDefs::kSuccess)
 			{
 				BSStorageDefs::StreamBuffer* buffer = upStreamBuffer;
-				memcpy(buffer->pCurrent, &aValue, sizeof(T));
-				buffer->pCurrent += sizeof(T);
+				memcpy(buffer->pHead, &aValue, sizeof(T));
+				buffer->pHead += sizeof(T);
 			}
 		}
 		else
@@ -159,12 +159,12 @@ public:
 class BSScrapArrayAllocator
 {
 public:
-	BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
+	BSScrapArrayAllocator() : pScrapHeap(0), data(0), uiAllocSize(0) {}
 	void Deallocate();
 
 	ScrapHeap* pScrapHeap;
 	void* data;
-	uint32_t capacity;
+	uint32_t uiAllocSize;
 };
 
 struct BSTArrayBasePart : BSTArrayBase

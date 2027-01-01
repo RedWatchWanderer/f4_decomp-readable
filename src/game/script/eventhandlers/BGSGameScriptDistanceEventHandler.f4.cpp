@@ -46,8 +46,8 @@ namespace GameScript { namespace Internal { class DistanceEventData; } }
 namespace GameScript { class DistanceEventHandler; }
 
 struct UpdateDistanceEvent {
-    void* handles;
-    GameScript::DistanceEventHandler* const* handler;
+    void* rhandlePolicy;
+    GameScript::DistanceEventHandler* const* sendEvent;
 };
 
 template <class T, class Allocator>
@@ -56,10 +56,10 @@ public:
     template <class F>
     void ConditionalRemove(const F& a_functor, bool a_keepOrder);
 
-    void* data;
-    uint32_t capacity;
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 class IVirtualMachine {
@@ -125,9 +125,9 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    IVirtualMachine* source;     // +0x10
-    BSSpinLock lock;                    // +0x18
-    BSTArray<BSTSmartPointer<GameScript::Internal::DistanceEventData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> events;   // +0x20
+    IVirtualMachine* pVM;     // +0x10
+    BSSpinLock DistanceLock;                    // +0x18
+    BSTArray<BSTSmartPointer<GameScript::Internal::DistanceEventData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> DistanceEventA;   // +0x20
 };
 }
 
@@ -136,12 +136,12 @@ public:
 void GameScript::DistanceEventHandler::Update(unsigned int& aruiEventCount)
 {
     MemoryContextScope context(0x12);
-    BSAutoLock<BSSpinLock> guard(lock);
-    aruiEventCount = events.size;
+    BSAutoLock<BSSpinLock> guard(DistanceLock);
+    aruiEventCount = DistanceEventA.iSize;
     if (aruiEventCount) {
         DistanceEventHandler* sendEvent = this;
-        UpdateDistanceEvent update = { source->GetObjectHandlePolicy(), &sendEvent };
-        events.ConditionalRemove(update, true);
+        UpdateDistanceEvent update = { pVM->GetObjectHandlePolicy(), &sendEvent };
+        DistanceEventA.ConditionalRemove(update, true);
     }
 }
 }   // namespace ns_GameScript_DistanceEventHandler_Update
@@ -195,9 +195,9 @@ class IVirtualMachine;
 namespace BSStorageDefs {
 enum ErrorCode { kSuccess = 0 };
 struct StreamBuffer {
-    char* pBuffer;
-    unsigned __int64 uiSize;
-    char* pCurrent;
+    char* Capacity;
+    unsigned __int64 Buffer;
+    char* pHead;
 };
 }
 
@@ -214,12 +214,12 @@ public:
     template <class T>
     BSStorageDefs::ErrorCode SaveData(const T& aData) {
         BSStorageDefs::ErrorCode eResult;
-        if (UseStreamBuffer && pStreamBuffer) {
+        if (UseStreamBuffer && upStreamBuffer) {
             eResult = PrepareStreamBuffer(sizeof(T));
             if (eResult == BSStorageDefs::kSuccess) {
-                BSStorageDefs::StreamBuffer* pBuffer = pStreamBuffer;
-                *reinterpret_cast<T*>(pBuffer->pCurrent) = aData;
-                pBuffer->pCurrent += sizeof(T);
+                BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
+                *reinterpret_cast<T*>(pBuffer->pHead) = aData;
+                pBuffer->pHead += sizeof(T);
             }
         } else {
             eResult = Write(sizeof(T), reinterpret_cast<const char*>(&aData));
@@ -228,7 +228,7 @@ public:
     }
 
     volatile unsigned int uiRefCount;
-    BSStorageDefs::StreamBuffer* pStreamBuffer;
+    BSStorageDefs::StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
 protected:
     BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64 auiSize);
@@ -349,7 +349,7 @@ public:
     }
 
     unsigned int uiRefCount;
-    BSStorageDefs::StreamBuffer* pStreamBuffer;
+    BSStorageDefs::StreamBuffer* upStreamBuffer;
     bool UseStreamBuffer;
 };
 
@@ -389,7 +389,7 @@ public:
     // Q14: noalias on LoadAndCreate keeps spdata in a register through the array add (no reload, no null test), as in the verified sibling LOSEventHandler::LoadGame 0x141330490.
     __declspec(noalias) static bool LoadAndCreate(const BSStorage& aStorage, const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter& aHandleReaderWriter, BSScript::IVirtualMachine& arVM, BSTSmartPointer<DistanceEventData>& arspData);
     unsigned int uiRefCount;     // 0x00
-    BSTSmartPointer<BSScript::Object> spObject;   // 0x08
+    BSTSmartPointer<BSScript::Object> pObject;   // 0x08
 };
 }
 
@@ -643,26 +643,26 @@ struct PtrArray {
     BSTArrayIterator<T> begin()
     {
         T* first = 0;
-        if (size) {
-            first = data;
+        if (iSize) {
+            first = pBuffer;
         }
         return BSTArrayIterator<T>(first);
     }
     BSTArrayIterator<T> end()
     {
         T* last;
-        if (!size) {
+        if (!iSize) {
             last = 0;
         } else {
-            last = data + size;
+            last = pBuffer + iSize;
         }
         return BSTArrayIterator<T>(last);
     }
 
-    T* data;
-    uint32_t capacity;
+    T* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
+    uint32_t iSize;
 };
 
 struct Registration {
@@ -677,8 +677,8 @@ public:
     void HandleChanged(uint64_t aOldHandle, uint64_t aNewHandle);
 
     uint8_t unk00[0x18];
-    BSSpinLock lock;                                    // +0x18
-    PtrArray<Registration*> registrations;   // +0x20
+    BSSpinLock DistanceLock;                                    // +0x18
+    PtrArray<Registration*> DistanceEventA;   // +0x20
 };
 }
 
@@ -686,8 +686,8 @@ public:
 // Swaps every use of the old handle for the new one in the distance registrations, under the lock.
 void GameScript::DistanceEventHandler::HandleChanged(uint64_t aOldHandle, uint64_t aNewHandle)
 {
-    BSAutoLock<BSSpinLock> guard(lock);
-    for (Registration* registration : registrations) {
+    BSAutoLock<BSSpinLock> guard(DistanceLock);
+    for (Registration* registration : DistanceEventA) {
         if (registration) {
             if (registration->first == aOldHandle) {
                 registration->first = aNewHandle;
@@ -1056,7 +1056,7 @@ public:
     enum EventType {};
 
     DistanceEventData(const BSTSmartPointer<BSScript::Object>& apObject, uint64_t ahObj1, uint64_t ahObj2, EventType aeType, float afDistance)
-        : uiRefCount(0), spObject(apObject), hObj1(ahObj1), hObj2(ahObj2), fDistanceSquared(afDistance * afDistance), eType(aeType)
+        : uiRefCount(0), spObject(apObject), hObj1(ahObj1), hObj2(ahObj2), fDistanceSq(afDistance * afDistance), eEventType(aeType)
     {
     }
     static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
@@ -1069,8 +1069,8 @@ public:
     BSTSmartPointer<BSScript::Object> spObject;   // guess
     uint64_t hObj1;                               // guess
     uint64_t hObj2;                               // guess
-    float fDistanceSquared;                       // guess
-    EventType eType;                              // guess
+    float fDistanceSq;                       // guess
+    EventType eEventType;                              // guess
 };
 
 }
@@ -1108,8 +1108,8 @@ void DistanceEventHandler::RegisterForDistanceEventImpl(const BSTSmartPointer<BS
             Internal::DistanceEventData* pData = it->pPtr;
             if (pData && pData->spObject.pPtr == apObject.pPtr
                 && ((ahObj1 == pData->hObj1 && ahObj2 == pData->hObj2) || (ahObj1 == pData->hObj2 && ahObj2 == pData->hObj1))
-                && pData->eType == eType) {
-                pData->fDistanceSquared = afDistance * afDistance;
+                && pData->eEventType == eType) {
+                pData->fDistanceSq = afDistance * afDistance;
                 return;
             }
         }
@@ -1154,26 +1154,26 @@ struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-  T *ptr;
-  BSTSmartPointer(T *p) : ptr(p) {
+  T *pPtr;
+  BSTSmartPointer(T *p) : pPtr(p) {
     if (p)
       _InterlockedIncrement(&p->count);
   }
   ~BSTSmartPointer() {
-    if (ptr)
-      ptr->Release();
+    if (pPtr)
+      pPtr->Release();
   }
   void operator=(T *rhs) {
-    if (rhs != ptr) {
-      T *old = ptr;
+    if (rhs != pPtr) {
+      T *old = pPtr;
       if (rhs)
         _InterlockedIncrement(&rhs->count);
-      ptr = rhs;
+      pPtr = rhs;
       if (old)
         old->Release();
     }
   }
-  T *operator->() const { return ptr; }
+  T *operator->() const { return pPtr; }
 };
 namespace BSScript {
 struct IHandleReaderWriter {
@@ -1276,7 +1276,7 @@ bool DistanceEventData::LoadAndCreate(
   if (loaded) {
     if (aSaveLoadInterface.methods->resolve(&aSaveLoadInterface, uiobjectID,
                                             &data->pObject))
-      arNewData = data.ptr;
+      arNewData = data.pPtr;
     else {
       arNewData = 0;
       const unsigned __int64 *id = &uiobjectID;
@@ -1399,9 +1399,9 @@ public:
 
     TESQuest* GetOwningQuest() const { return pOwningQuest; }
 
-    void* aliasName;
+    void* AliasName;
     TESQuest* pOwningQuest;
-    uint32_t aliasID;
+    uint32_t uiAliasID;
 };
 
 class BGSRefAlias : public BGSBaseAlias {
@@ -1445,7 +1445,7 @@ bool DistanceEventData::GetObjectA(unsigned __int64 ahObj, const BSScript::IObje
         BGSRefAlias* palias = static_cast<BGSRefAlias*>(aHandlePolicy.GetObjectForHandle(0xa1, ahObj));
         TESQuest* pQuest = palias ? palias->GetOwningQuest() : 0;
         if (pQuest) {
-            NiPointer<TESObjectREFR> spRef = LookupRefByHandle(pQuest->GetAliasedRef(palias->aliasID));
+            NiPointer<TESObjectREFR> spRef = LookupRefByHandle(pQuest->GetAliasedRef(palias->uiAliasID));
             arpReference = spRef;
             return arpReference != 0;
         }
@@ -1699,7 +1699,7 @@ struct DistanceEventSender
     void BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call(const BSTSmartPointer<BSScript::Object>& arspObject, TESObjectREFR* apObj1, TESObjectREFR* apObj2,
         float afDistance, GameScript::Internal::DistanceEventData::EventType aeType) const;
 
-    GameScript::DistanceEventHandler* pHandler;
+    GameScript::DistanceEventHandler* __this;
 };
 
 void DistanceEventSender::BGSGameScriptDistanceEventHandler_lambda_80a2a17f_operator_call(const BSTSmartPointer<BSScript::Object>& apObject, TESObjectREFR* apObj1,
@@ -1707,7 +1707,7 @@ void DistanceEventSender::BGSGameScriptDistanceEventHandler_lambda_80a2a17f_oper
 {
     DistanceArgumentsFunctor functor = { &apObj1, this, &apObj2, &afDistance };
     BSTThreadScrapFunction<bool(BSScrapArray<BSScript::Variable>&)> argFunctor(functor);
-    pHandler->spVM->SendEvent(apObject,
+    __this->spVM->SendEvent(apObject,
         aeEventType == GameScript::Internal::DistanceEventData::kLessThan ? sOnDistanceLessThanEvent : sOnDistanceGreaterThanEvent, argFunctor,
         BSTSmartPointer<BSScript::IStackCallbackFunctor>());
 }
@@ -1736,7 +1736,7 @@ namespace GameScript {
 namespace Internal {
 class DistanceEventData {
 public:
-  long references;
+  long uiRefCount;
   BSScript::Object *pObject;
   unsigned __int64 hObj1, hObj2;
   float fDistanceSq;
@@ -1805,30 +1805,30 @@ struct Dispatch {
                     const LocalAllocator &alloc = LocalAllocator())
       : methods(&std_Func_impl_vftable_DistanceEventData), captured(fn.captured), allocator(alloc) {}
 };
-struct SendEvent {
-  void *storage[3];
-  Dispatch *current;
+struct BSTThreadScrapFunction {
+  void *Functor__Space[3];
+  Dispatch *Functor__Impl;
   void construct(const Callback &fn, Allocator alloc) {
-    Dispatch *impl = ::new (storage) Dispatch(fn);
-    current = impl;
+    Dispatch *impl = ::new (Functor__Space) Dispatch(fn);
+    Functor__Impl = impl;
   }
   void reset(const Callback &fn, Allocator alloc) { construct(fn, alloc); }
-  SendEvent(const Callback &fn) { reset(fn, Allocator()); }
-  ~SendEvent() {
-    if (current)
-      current->methods->dispose(current, current != (void *)storage);
+  BSTThreadScrapFunction(const Callback &fn) { reset(fn, Allocator()); }
+  ~BSTThreadScrapFunction() {
+    if (Functor__Impl)
+      Functor__Impl->methods->dispose(Functor__Impl, Functor__Impl != (void *)Functor__Space);
   }
 };
 struct ObjectHandlePolicy;
 bool GameScript_Internal_DistanceEventData_Update(DistanceEventData *, const ObjectHandlePolicy *,
-                   const SendEvent &);
+                   const BSTThreadScrapFunction &);
 struct UpdateDistanceEvent {
   const ObjectHandlePolicy *policy;
   void *const *receiver;
   VisitAction operator()(const DistancePointer &entry, bool &remove) const {
     remove = !entry.ptr;
     if (!remove)
-      remove = GameScript_Internal_DistanceEventData_Update(entry.ptr, policy, SendEvent(Callback(*receiver)));
+      remove = GameScript_Internal_DistanceEventData_Update(entry.ptr, policy, BSTThreadScrapFunction(Callback(*receiver)));
     return Continue;
   }
 };
@@ -1852,7 +1852,7 @@ void EventList::ConditionalRemove<UpdateDistanceEvent>(
           moved = remaining;
         DistanceEventData *event = entries[index].ptr;
         if (event) {
-          if (!_InterlockedDecrement(&event->references)) {
+          if (!_InterlockedDecrement(&event->uiRefCount)) {
             BSScript::Object *object = event->pObject;
             if (object && !object->DecRef()) {
               object->BSScript_Object_dtor();

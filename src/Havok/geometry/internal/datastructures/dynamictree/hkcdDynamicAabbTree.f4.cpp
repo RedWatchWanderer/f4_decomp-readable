@@ -667,22 +667,22 @@ public:
 		int iSize = (numBytes + 0x7F) & ~0x7F;
 		hkLifoAllocator* pAlloc = (hkLifoAllocator*)__imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
 		int iSize16 = (iSize + 0xF) & ~0xF;
-		if (iSize <= pAlloc->m_iBlockSize
-			&& (char*)p + iSize16 == pAlloc->m_pCur
-			&& pAlloc->m_pBlockStart != p)
+		if (iSize <= pAlloc->m_slabSize
+			&& (char*)p + iSize16 == pAlloc->m_cur
+			&& pAlloc->m_firstNonLifoEnd != p)
 		{
-			pAlloc->m_pCur = (char*)p;
+			pAlloc->m_cur = (char*)p;
 			return;
 		}
 		pAlloc->slowBlockFree(p, iSize16);
 	}
 
 	char m_pad0[0x10];
-	int m_iBlockSize;
+	int m_slabSize;
 	char m_pad1[4];
-	char* m_pCur;
+	char* m_cur;
 	char m_pad2[8];
-	void* m_pBlockStart;
+	void* m_firstNonLifoEnd;
 
 protected:
 	void slowBlockFree(void* p, int numBytes);
@@ -698,15 +698,15 @@ template <typename T>
 class hkLocalArray : public hkArray<T, hkContainerHeapAllocator>
 {
 public:
-	T* m_pLocal;
-	int m_iLocalSize;
+	T* m_localMemory;
+	int m_initialCapacity;
 
 	~hkLocalArray()
 	{
-		if (m_pLocal == this->m_data)
+		if (m_localMemory == this->m_data)
 			this->m_size = 0;
 
-		hkLifoAllocator::hkDeallocateStack(m_pLocal, m_iLocalSize * (int)sizeof(T));
+		hkLifoAllocator::hkDeallocateStack(m_localMemory, m_initialCapacity * (int)sizeof(T));
 	}
 };
 

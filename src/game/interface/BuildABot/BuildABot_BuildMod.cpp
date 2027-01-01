@@ -64,12 +64,12 @@ class ExtraDataList
 public:
     BSExtraData* GetByType(unsigned char aeType) const
     {
-        BSAutoReadLock kLock(&ExtraLock);
-        return Extras.GetExtraData(aeType);
+        BSAutoReadLock kLock(&ExtraRWLock);
+        return ExtraData.GetExtraData(aeType);
     }
     unsigned int uiRefCount;   // 0x0
-    BaseExtraList Extras;      // 0x8
-    mutable BSReadWriteLock ExtraLock;   // 0x20
+    BaseExtraList ExtraData;      // 0x8
+    mutable BSReadWriteLock ExtraRWLock;   // 0x20
 };
 
 class ModTreeNode;
@@ -110,10 +110,10 @@ public:
     iterator begin() { return iterator(this->size ? this->data : 0); }
     iterator end() { return iterator(this->size ? this->data + this->size : 0); }
 };
-struct ModLambda { NiPointer<TESObjectREFR>* psprobot; BGSObjectInstanceExtra** ppobjectInstanceExtra; };
+struct ModLambda { NiPointer<TESObjectREFR>* sprobot; BGSObjectInstanceExtra** pobjectInstanceExtra; };
 struct LooseInner { BGSObjectInstanceExtra** ppobjectInstanceExtra; };
 struct LooseOuter { bool* pbFound; LooseInner* pInner; };
-struct LooseWrap { LooseOuter* pOuter; };
+struct LooseWrap { LooseOuter* arFunctor; };
 
 int BuildABot_lambda_7de3b4a7_operator_call(ModLambda* apThis, ModAndIndex* apEntry);
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_878728b6(BGSObjectInstanceExtra* apThis, LooseWrap* apFunc);

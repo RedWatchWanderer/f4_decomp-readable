@@ -276,14 +276,14 @@ public:
 class TESHealthForm : public BaseFormComponent
 {
 public:
-    unsigned int iHealth;
+    unsigned int uiHealth;
 };
 
 
 class TESAttackDamageForm : public BaseFormComponent
 {
 public:
-    unsigned short sAttackDamage;
+    unsigned short usAttackDamage;
 };
 
 class TESForm : public BaseFormComponent
@@ -329,7 +329,7 @@ void TESForm::LoadData(TESFile* apFile, void* apData, unsigned short asSize)
         unsigned int uiHealth;
         memcpy(&uiHealth, pTemp + uiOffset, sizeof(unsigned int));
         uiOffset += sizeof(unsigned int);
-        pHealth->iHealth = uiHealth;
+        pHealth->uiHealth = uiHealth;
     }
     if (pWeight && uiOffset < uiChunkLen) {
         float fWeight;
@@ -342,7 +342,7 @@ void TESForm::LoadData(TESFile* apFile, void* apData, unsigned short asSize)
     if (pAttack && uiOffset < uiChunkLen) {
         unsigned short sDmg;
         memcpy(&sDmg, pTemp + uiOffset, sizeof(unsigned short));
-        pAttack->sAttackDamage = sDmg;
+        pAttack->usAttackDamage = sDmg;
     }
 }
 }   // namespace ns_TESForm_LoadData
@@ -354,8 +354,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock
@@ -487,14 +487,14 @@ struct BSAutoWriteLock {
 };
 
 struct FormMapEntry {
-  unsigned key;
-  TESForm *value;
-  FormMapEntry *next;
+  unsigned Key;
+  TESForm *Value;
+  FormMapEntry *pNext;
 };
 
 struct FormMapKernel;
 struct AlwaysMatchExtractValueFunctor {
-  TESForm **value;
+  TESForm **pValueStore;
 };
 extern bool BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(FormMapKernel *self, FormMapEntry *apTable, unsigned int auiHashValue, unsigned int const &arKey,
                           AlwaysMatchExtractValueFunctor &arFunctor);
@@ -682,11 +682,11 @@ template <class A, class B>
 struct BSTTuple
 {
     BSTTuple() {}
-    BSTTuple(const A& arFirst, const B& arSecond) : first(arFirst), second(arSecond) {}
-    BSTTuple(const BSTTuple& arOther) : first(arOther.first), second(arOther.second) {}
+    BSTTuple(const A& arFirst, const B& arSecond) : First(arFirst), Second(arSecond) {}
+    BSTTuple(const BSTTuple& arOther) : First(arOther.First), Second(arOther.Second) {}
 
-    A first;    // 0x0
-    B second;   // 0x8
+    A First;    // 0x0
+    B Second;   // 0x8
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -735,7 +735,7 @@ inline Pair* FindPair(PairArray* apPairs, const TESForm* apForm)
     {
         for (Pair* pPair = apPairs->begin(), *pEnd = apPairs->end(); pPair != pEnd; ++pPair)
         {
-            if (pPair->first == apForm)
+            if (pPair->First == apForm)
             {
                 pResult = pPair;
                 break;
@@ -751,7 +751,7 @@ void BGSTypedFormValuePair::SetFormValueFloat(PairArray*& arpPairs, const TESFor
 {
     Pair* pPair = FindPair(arpPairs, apForm);
     if (pPair)
-        pPair->second.fValue = afValue;
+        pPair->Second.fValue = afValue;
     else
     {
         if (!arpPairs)
@@ -759,8 +759,8 @@ void BGSTypedFormValuePair::SetFormValueFloat(PairArray*& arpPairs, const TESFor
         // Q14: the pair is filled member by member (the float goes into the union through memory and is copied as an
         // integer, as in the game; building it with the two-argument constructor from a SharedVal adds a second temporary)
         Pair pair;
-        pair.first = const_cast<TESForm*>(apForm);
-        pair.second.fValue = afValue;
+        pair.First = const_cast<TESForm*>(apForm);
+        pair.Second.fValue = afValue;
         arpPairs->Add(pair);
     }
 }

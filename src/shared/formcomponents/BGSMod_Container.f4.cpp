@@ -312,10 +312,10 @@ namespace BGSMod
     // One entry of an instance's object-index block.
     struct ObjectIndexData
     {
-        unsigned int uiFormID;
+        unsigned int uiObjectID;
         unsigned char ucIndex;
         unsigned char ucRank;
-        unsigned char ucDisabled;
+        unsigned char bDisabled;
     };
 
     struct Property
@@ -345,25 +345,25 @@ namespace BGSMod
             static unsigned char CalculateModRank(TESForm* apParentForm, Mod& arMod, const INSTANCE_FILTER& arFilter, bool abEpic);
 
             uint64_t unk20;
-            uint64_t unk28;
+            uint64_t strFullName;
             uint64_t unk30;
             uint64_t unk38;
             uint64_t unk40;
             uint64_t unk48;
-            uint64_t unk50;
-            uint64_t unk58;
-            uint64_t unk60;
-            uint64_t unk68;
+            uint64_t cModel;
+            uint64_t pTexturesA;
+            uint64_t pMaterialsA;
+            uint64_t pAddonsA;
             uint64_t unk70;
-            uint64_t unk78;
+            uint64_t pSwapForm;
             uint64_t unk80;
             Container kContainer;
             uint64_t unk98;
-            uint64_t unkA0;
+            uint64_t AttachParents_pArray;
             uint64_t unkA8;
-            uint64_t unkB0;
+            uint64_t FilterKeywords_pArray;
             uint64_t unkB8;
-            unsigned short usAttachPoint;
+            unsigned short pAttachPoint;
         };
     }
 }
@@ -428,7 +428,7 @@ BSTDataBuffer<1, BSDataBufferHeapAllocator>* BGSMod::Container::MakeInstance(
             for (unsigned int i = 0; i < attachmentA.size;)
             {
                 const Attachment::Instance& inst = attachmentA[i];
-                const BGSKeyword* pKeyword = BGSKeyword::GetTypedKeywordByIndex(BGSKeyword::KT_ATTACH_POINT, inst.pMod->usAttachPoint);
+                const BGSKeyword* pKeyword = BGSKeyword::GetTypedKeywordByIndex(BGSKeyword::KT_ATTACH_POINT, inst.pMod->pAttachPoint);
                 if (pKeyword)
                 {
                     if (Find(parentA, pKeyword) == 0xFFFFFFFF)
@@ -482,11 +482,11 @@ BSTDataBuffer<1, BSDataBufferHeapAllocator>* BGSMod::Container::MakeInstance(
     for (ModInstanceArena::Iterator it = pModsA->begin(); it != pModsA->end(); ++pIndexData, ++it)
     {
         Attachment::Instance inst = *it;
-        pIndexData->uiFormID = inst.pMod->GetFormID();
+        pIndexData->uiObjectID = inst.pMod->GetFormID();
         // Q14: the index as one conditional expression
         pIndexData->ucIndex = static_cast<unsigned char>(iExclusiveIndex >= 0 ? iExclusiveIndex : inst.ucIndex);
         pIndexData->ucRank = Attachment::Mod::CalculateModRank(apParentForm, *inst.pMod, arFilter, bEpic);
-        pIndexData->ucDisabled = 0;
+        pIndexData->bDisabled = 0;
         if (inst.bChildrenExclusive)
         {
             if (inst.pMod->GetFormFlag(7))
@@ -627,8 +627,8 @@ class Mod : public TESForm {
 typedef BSTTuple<const BGSKeyword *, unsigned> ParentData;
 typedef BGSMod::Attachment::Instance ModInstance;
 struct PickIndexFromArray {
-    const INSTANCE_FILTER &filter;
-    const ModInstance *const &mods;
+    const INSTANCE_FILTER &arFilter;
+    const ModInstance *const &pmoddata;
 };
 
 template <class T, class Allocator> unsigned AddUnique(BSTArray<T, Allocator> &, const T &);

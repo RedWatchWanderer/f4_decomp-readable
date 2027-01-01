@@ -80,9 +80,9 @@ public:
 
     Array m_nodes;       // 00
     char unk10[0xc];
-    unsigned int m_seedX;          // 1c (the pseudo-random generator)
-    unsigned int m_seedY;          // 20
-    unsigned int m_seedZ;          // 24
+    unsigned int m_prng_m_x;          // 1c (the pseudo-random generator)
+    unsigned int m_prng_m_y;          // 20
+    unsigned int m_prng_m_z;          // 24
     unsigned long long m_seedW;    // 28
 };
 
@@ -91,9 +91,9 @@ public:
 template <>
 hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkgpCgoInternal::EdgeInfo, int, 16>::hkSortedTree(int numNodes)
 {
-    m_seedX = 123456789;
-    m_seedY = 234567891;
-    m_seedZ = 345678912;
+    m_prng_m_x = 123456789;
+    m_prng_m_y = 234567891;
+    m_prng_m_z = 345678912;
     m_seedW = 456789123;
     clear(numNodes);
 }
@@ -130,13 +130,13 @@ struct HkArrayS
 
 struct TreeS
 {
-    void* f0;
-    uint32_t f8;
-    uint32_t fc;
+    void* m_nodes_m_data;
+    uint32_t m_nodes_m_size;
+    uint32_t m_nodes_m_capacityAndFlags;
     uint8_t pad10[0xc];
-    uint32_t f1c;
-    uint32_t f20;
-    uint32_t f24;
+    uint32_t m_prng_m_x;
+    uint32_t m_prng_m_y;
+    uint32_t m_prng_m_z;
     uint64_t f28;
 };
 
@@ -193,13 +193,13 @@ void* hkgpCgoInternal_ctor(void* p)
     o->edgesStorage.data = 0;
     o->edgesStorage.size = 0;
     o->edgesStorage.cap = 0x80000000;
-    t->f0 = 0;
-    (&t->f8)[0] = 0;
-    (&t->fc)[0] = 0x80000000;
+    t->m_nodes_m_data = 0;
+    (&t->m_nodes_m_size)[0] = 0;
+    (&t->m_nodes_m_capacityAndFlags)[0] = 0x80000000;
 
-    t->f1c = 0x75bcd15;
-    t->f20 = 0xdfb38d3;
-    t->f24 = 0x149aa440;
+    t->m_prng_m_x = 0x75bcd15;
+    t->m_prng_m_y = 0xdfb38d3;
+    t->m_prng_m_z = 0x149aa440;
 
     t->f28 = 0x1b3a0c83;
     hkSortedTree_clear_hkgpCgoInternal(t, clearArg);
@@ -229,25 +229,25 @@ public:
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkgpCgoInternal_EdgeInfo_ptr {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_dtor(PointerArray* array)
+void hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_dtor(hkArray_hkgpCgoInternal_EdgeInfo_ptr* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_dtor
 
@@ -318,25 +318,25 @@ public:
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkgpCgoInternal_HTriangle {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_dtor(PointerArray* array)
+void hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_dtor(hkArray_hkgpCgoInternal_HTriangle* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_HTriangle_hkContainerHeapAllocator_dtor
 
@@ -403,25 +403,25 @@ public:
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkgpCgoInternal_Set {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_dtor(PointerArray* array)
+void hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_dtor(hkArray_hkgpCgoInternal_Set* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_dtor
 
@@ -541,17 +541,17 @@ static hkMemoryAllocator& getAllocator() { return hkContainerHeapAllocator_s_all
 
 struct EdgeInfo { char bytes[24]; };
 
-struct hkSortedTree_EdgeInfo
+struct hkSortedTree
 {
     EdgeInfo* m_data;
     int m_size;
     int m_capacityAndFlags;
 
-    ~hkSortedTree_EdgeInfo();
+    ~hkSortedTree();
 };
 
 // src: PC_PDB_2019 0x14197e7a0
-hkSortedTree_EdgeInfo::~hkSortedTree_EdgeInfo()
+hkSortedTree::~hkSortedTree()
 {
     m_size = 0;
     if (m_capacityAndFlags >= 0)
@@ -575,18 +575,18 @@ extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 
 struct VertexInfo {
-    hkArray<int32_t> arr0;
-    hkArray<int64_t> arr1;
-    hkArray<int32_t> arr2;
+    hkArray<int32_t> m_planes;
+    hkArray<int64_t> m_ring;
+    hkArray<int32_t> m_cluster;
 
     void hkgpCgoInternal_VertexInfo_dtor();
 };
 
 void VertexInfo::hkgpCgoInternal_VertexInfo_dtor()
 {
-    arr2.~hkArray();
-    arr1.~hkArray();
-    arr0.~hkArray();
+    m_cluster.~hkArray();
+    m_ring.~hkArray();
+    m_planes.~hkArray();
 }
 }   // namespace ns_hkgpCgoInternal_VertexInfo_dtor
 
@@ -619,11 +619,11 @@ struct VertexInfo {
             hkMemoryRouter::getInstance().heap().blockFree(p, static_cast<int>(nbytes));
     }
     void* hkgpCgoInternal_VertexInfo_scalar_deleting_dtor(unsigned flags);
-    uint64_t unk00;
+    uint64_t m_planes_m_data;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_ring_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_cluster_m_data;
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
@@ -1025,7 +1025,7 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
+    int m_size;
     uint32_t count;
 };
 void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
@@ -1271,25 +1271,25 @@ public:
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkgpCgoInternal_HTriangle {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_clearAndDeallocate_hkgpCgoInternal(PointerArray* array)
+void hkArray_clearAndDeallocate_hkgpCgoInternal(hkArray_hkgpCgoInternal_HTriangle* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_clearAndDeallocate_HTriangle
 
@@ -1356,25 +1356,25 @@ public:
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 // An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct PointerArray {
-    void** data;
-    uint32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkgpCgoInternal_Set {
+    void** m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_clearAndDeallocate(PointerArray* array)
+void hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hkgpCgoInternal_Set* array)
 {
-    int32_t capacityAndFlags = array->capacityAndFlags;
-    array->size = 0;
+    int32_t capacityAndFlags = array->m_capacityAndFlags;
+    array->m_size = 0;
     if (capacityAndFlags >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->data, bytes);
+        allocator->bufFree(array->m_data, bytes);
     }
-    array->data = 0;
-    array->capacityAndFlags = static_cast<int32_t>(0x80000000u);
+    array->m_data = 0;
+    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_clearAndDeallocate
 

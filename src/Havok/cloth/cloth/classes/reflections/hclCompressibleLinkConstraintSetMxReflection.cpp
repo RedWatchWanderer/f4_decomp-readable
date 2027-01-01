@@ -102,13 +102,13 @@ hclCompressibleLinkConstraintSetMx::hclCompressibleLinkConstraintSetMx()
 namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetMx_Batch {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclCompressibleLinkConstraintSetMx_Batch {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclCompressibleLinkConstraintSetMx_Batch(hkArray48* self) {
+void hkArray_dtor_hclCompressibleLinkConstraintSetMx_Batch(hkArray_hclCompressibleLinkConstraintSetMx_Batch* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -123,13 +123,13 @@ void hkArray_dtor_hclCompressibleLinkConstraintSetMx_Batch(hkArray48* self) {
 namespace ns_hkArray_dtor_hclCompressibleLinkConstraintSetMx_Single {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclCompressibleLinkConstraintSetMx_Single {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_dtor_hclCompressibleLinkConstraintSetMx_Single(hkArray48* self) {
+void hkArray_dtor_hclCompressibleLinkConstraintSetMx_Single(hkArray_hclCompressibleLinkConstraintSetMx_Single* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -192,8 +192,8 @@ struct LargeRecord
 struct hclCompressibleLinkConstraintSetMx
 {
     uint8_t base[0x20];
-    hkArray<LargeRecord> largeRecords;  // 0x20
-    hkArray<SmallRecord> smallRecords;  // 0x30
+    hkArray<LargeRecord> m_batches;  // 0x20
+    hkArray<SmallRecord> m_singles;  // 0x30
 
     void hclCompressibleLinkConstraintSetMx_dtor();
 };
@@ -203,8 +203,8 @@ void hclConstraintSet_dtor(hclCompressibleLinkConstraintSetMx* holder);
 // Destructor body: frees both arrays in reverse order, then destroys the base part.
 void hclCompressibleLinkConstraintSetMx::hclCompressibleLinkConstraintSetMx_dtor()
 {
-    smallRecords.ClearAndDeallocate();
-    largeRecords.ClearAndDeallocate();
+    m_singles.ClearAndDeallocate();
+    m_batches.ClearAndDeallocate();
     hclConstraintSet_dtor(this);
 }
 }   // namespace ns_hclCompressibleLinkConstraintSetMx_dtor
@@ -324,36 +324,36 @@ struct BlockAllocator
 
 struct RecordArray
 {
-    void* data;
-    int32_t count;
-    int32_t capacityAndFlags;
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAndDeallocate(BlockAllocator* allocator);
 };
 
 void RecordArray::hkArrayBase_hclCompressibleLinkConstraintSetMx_Single_clearAndDeallocate(BlockAllocator* allocator)
 {
-    count = 0;
-    const int32_t storage = capacityAndFlags;
+    m_size = 0;
+    const int32_t storage = m_capacityAndFlags;
     if (storage >= 0)
     {
-        allocator->dispatch->freeBlock(allocator, data, (storage & 0x3fffffff) * 20u);
+        allocator->dispatch->freeBlock(allocator, m_data, (storage & 0x3fffffff) * 20u);
     }
-    data = 0;
-    capacityAndFlags = INT32_MIN;
+    m_data = 0;
+    m_capacityAndFlags = INT32_MIN;
 }
 
 // @f4 0x141dfabb0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Batch {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclCompressibleLinkConstraintSetMx_Batch {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Batch(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Batch(hkArray_hclCompressibleLinkConstraintSetMx_Batch* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -368,13 +368,13 @@ void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Batch(hkArray
 namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Single {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hclCompressibleLinkConstraintSetMx_Single {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Single(hkArray48* self) {
+void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSetMx_Single(hkArray_hclCompressibleLinkConstraintSetMx_Single* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;

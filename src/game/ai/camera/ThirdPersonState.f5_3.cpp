@@ -106,9 +106,9 @@ public:
     virtual ~NiAVObject();
 
     uint64_t uiUnk08;   // 0x8
-    uint64_t uiUnk10;   // 0x10
-    uint64_t uiUnk18;   // 0x18
-    uint64_t uiUnk20;   // 0x20
+    uint64_t m_kName;   // 0x10
+    uint64_t m_spControllers;   // 0x18
+    uint64_t pExtra;   // 0x20
     NiNode* m_pkParent;      // 0x28
     NiTransform m_kLocal;    // 0x30
     NiTransform m_kWorld;    // 0x70

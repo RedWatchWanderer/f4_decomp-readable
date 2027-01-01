@@ -16,7 +16,7 @@
 struct Element
 {
     uint64_t value;
-    uint64_t unk08;
+    uint64_t m_processCreationFunction;
     uint64_t unk10;
 };
 
@@ -25,16 +25,16 @@ struct Container
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    Element* elements;
+    Element* m_name2creationFunction_m_data;
     uint64_t unk20;
-    CRITICAL_SECTION* criticalSection;
+    CRITICAL_SECTION* m_criticalSection;
 };
 
 uint64_t hkProcessFactory_getProcessName(Container* container, int index)
 {
-    EnterCriticalSection(container->criticalSection);
-    uint64_t result = container->elements[index].value & ~1ULL;
-    LeaveCriticalSection(container->criticalSection);
+    EnterCriticalSection(container->m_criticalSection);
+    uint64_t result = container->m_name2creationFunction_m_data[index].value & ~1ULL;
+    LeaveCriticalSection(container->m_criticalSection);
     return result;
 }
 
@@ -47,8 +47,8 @@ int hkString_strCmp(const char* a, const char* b);
 
 struct ProcessIdPair
 {
-    uint64_t name;
-    uint64_t field08;
+    uint64_t m_name;
+    uint64_t m_processCreationFunction;
     uint64_t field10;
 };
 
@@ -62,8 +62,8 @@ public:
     hkReferencedObject base;
     int m_freeTag;
     int pad14;
-    ProcessIdPair* m_name2creationFunctionData;
-    int m_name2creationFunctionCount;
+    ProcessIdPair* m_name2creationFunction_m_data;
+    int m_name2creationFunction_m_size;
     int pad24;
     hkCriticalSection* m_criticalSection;
 };
@@ -73,12 +73,12 @@ int hkProcessFactory::getProcessId(char const* name)
 {
     EnterCriticalSection(m_criticalSection);
     int index = 0;
-    if (m_name2creationFunctionCount > 0)
+    if (m_name2creationFunction_m_size > 0)
     {
         uint64_t offset = 0;
         do
         {
-            uint64_t storedName = *(uint64_t*)((uint8_t*)m_name2creationFunctionData + offset) & 0xfffffffffffffffeULL;
+            uint64_t storedName = *(uint64_t*)((uint8_t*)m_name2creationFunction_m_data + offset) & 0xfffffffffffffffeULL;
             int result;
             if (storedName != 0)
             {
@@ -102,7 +102,7 @@ int hkProcessFactory::getProcessId(char const* name)
             }
             ++index;
             offset += 0x18;
-        } while (index < m_name2creationFunctionCount);
+        } while (index < m_name2creationFunction_m_size);
     }
     LeaveCriticalSection(m_criticalSection);
     return -1;
@@ -421,7 +421,7 @@ public:
     virtual ~hkProcessFactory();
     void* hkProcessFactory_scalar_deleting_dtor(unsigned flags);   // scalar deleting destructor
     uint64_t m_name2creationFunction[2];
-    uint64_t m_unk28;
+    uint64_t m_criticalSection;
 };
 
 // src: PC_PDB_2019 0x1419d14f0
@@ -502,15 +502,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkProcessFactory_ProcessIdPair_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -581,26 +581,26 @@ struct hkMemoryAllocator {
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
-struct Array {
-    ProcessIdPair* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_hkProcessFactory_ProcessIdPair {
+    ProcessIdPair* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
     void hkArray_clearAndDeallocate_hkProcessFactory();
 };
 
-void Array::hkArray_clearAndDeallocate_hkProcessFactory()
+void hkArray_hkProcessFactory_ProcessIdPair::hkArray_clearAndDeallocate_hkProcessFactory()
 {
-    ProcessIdPair* arr = data;
-    for (int i = size - 1; i >= 0; --i) {
+    ProcessIdPair* arr = m_data;
+    for (int i = m_size - 1; i >= 0; --i) {
         hkStringPtr_dtor(&arr[i]);
     }
-    size = 0;
-    if (capacityAndFlags >= 0) {
-        ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(ProcessIdPair));
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
+        ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(ProcessIdPair));
     }
-    data = 0;
-    capacityAndFlags = (int32_t)0x80000000;
+    m_data = 0;
+    m_capacityAndFlags = (int32_t)0x80000000;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkProcessFactory
 

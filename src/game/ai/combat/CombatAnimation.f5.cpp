@@ -8,7 +8,7 @@
 
 // @f4 0x140ffa890  game/ai/combat/CombatAnimation.cpp:466
 namespace ns_CombatMovementAnimation_ctor {
-template<class T> class NiPointer {public:T* ptr;};
+template<class T> class NiPointer {public:T* m_pObject;};
 class ActionInput {
 public:
     struct Data {union {float fData;int iData;unsigned int uiData;};Data():fData(0) {}};
@@ -56,7 +56,7 @@ CombatMovementAnimation::CombatMovementAnimation(Actor* apActor,ANIM aeAnim,cons
     float direction=0;
     if(vector->x!=0 || vector->y!=0)direction=vector->GetZAngleFromVector();
     fMovementDirection=direction;
-    float heading=static_cast<Actor*>(ActionData.spRef.ptr)->GetAimHeading();
+    float heading=static_cast<Actor*>(ActionData.spRef.m_pObject)->GetAimHeading();
     ActionData.ActionData.iData=CombatUtilities::GetCombatDirection(GetAngleDelta(heading,direction));
 }
 }   // namespace ns_CombatMovementAnimation_ctor

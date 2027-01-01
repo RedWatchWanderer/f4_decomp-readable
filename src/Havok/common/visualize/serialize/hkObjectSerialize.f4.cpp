@@ -1128,9 +1128,9 @@ struct GlobalFixup {
     hkUint64 m_pad1;
 };
 
-struct FixupData {
-    hkArray<LocalFixup> m_localFixups;
-    hkArray<GlobalFixup> m_globalFixups;
+struct hkRelocationInfo {
+    hkArray<LocalFixup> m_local;
+    hkArray<GlobalFixup> m_global;
 };
 
 int writePacket(
@@ -1139,7 +1139,7 @@ int writePacket(
     hkUint64 classID,
     const void* data,
     hkUint32 dataSize,
-    const FixupData* reloc,
+    const hkRelocationInfo* reloc,
     int endianSwap)
 {
     hkOArchive a(s, endianSwap != 0);
@@ -1151,24 +1151,24 @@ int writePacket(
     if (!s->isOk()) {
         return -1;
     }
-    hkUint32 numLocal = (hkUint32)reloc->m_localFixups.getSize();
+    hkUint32 numLocal = (hkUint32)reloc->m_local.getSize();
     hkOArchive_write32u(&a, numLocal);
     int written = 0x14;
     for (hkUint32 i = 0; i < numLocal; ++i) {
-        hkOArchive_write32(&a, reloc->m_localFixups[i].m_from);
-        hkOArchive_write32(&a, reloc->m_localFixups[i].m_to);
+        hkOArchive_write32(&a, reloc->m_local[i].m_from);
+        hkOArchive_write32(&a, reloc->m_local[i].m_to);
         if (!s->isOk()) {
             return -1;
         }
         written += 8;
     }
-    hkUint32 numGlobal = (hkUint32)reloc->m_globalFixups.getSize();
+    hkUint32 numGlobal = (hkUint32)reloc->m_global.getSize();
     hkOArchive_write32u(&a, numGlobal);
     written += 4;
     for (hkUint32 i = 0; i < numGlobal; ++i) {
-        hkOArchive_write32(&a, reloc->m_globalFixups[i].m_from);
-        hkOArchive_write64u(&a, reloc->m_globalFixups[i].m_to);
-        hkOArchive_write64u(&a, reloc->m_globalFixups[i].m_class);
+        hkOArchive_write32(&a, reloc->m_global[i].m_from);
+        hkOArchive_write64u(&a, reloc->m_global[i].m_to);
+        hkOArchive_write64u(&a, reloc->m_global[i].m_class);
         if (!s->isOk()) {
             return -1;
         }

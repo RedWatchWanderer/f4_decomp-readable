@@ -19,12 +19,12 @@ public:
 
 template <class T, int Stat, class Policy>
 class ArrayDH : public ArrayDataBase<T, AllocatorDH<T, Stat>, Policy> {
-    const void* Heap;
+    const void* Data_pHeap;
 
 public:
     void PushBack(const T& item)
     {
-        this->ResizeNoConstruct(Heap, this->Size + 1);
+        this->ResizeNoConstruct(Data_pHeap, this->Size + 1);
         ::new (this->Data + this->Size - 1) T(item);
     }
 };

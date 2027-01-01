@@ -66,7 +66,7 @@ namespace ns_AlarmPackage_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -78,11 +78,11 @@ bool AlarmPackage_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -109,8 +109,8 @@ public:
 };
 struct AITimeStamp
 {
-    float m_time;
-    AITimeStamp() : m_time(-FLT_MAX) {}
+    float fTimeStamp;
+    AITimeStamp() : fTimeStamp(-FLT_MAX) {}
 };
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 class TESBoundObject;
@@ -152,7 +152,7 @@ Crime::Crime() : Lock(BSReadWriteLock())
     pOwnership = 0;
     iCrimeNumber = 0;
     iCrimeStamp = 0;
-    fCrimeTimeStamp.m_time = -FLT_MAX;
+    fCrimeTimeStamp.fTimeStamp = -FLT_MAX;
     bguardrespond = false;
     iCrimeGoldAdded = 0;
     pCrimeFaction = 0;
@@ -260,15 +260,15 @@ public:
     BSReadWriteLock();
 
     uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
+    volatile uint32_t uiLock;
 };
 
 // src: PC_PDB_2019 (AITimeStamp, 4 bytes)
 class AITimeStamp {
 public:
-    AITimeStamp() : fTime(-FLT_MAX) {}
+    AITimeStamp() : fTimeStamp(-FLT_MAX) {}
 
-    float fTime;   // name is a guess
+    float fTimeStamp;   // name is a guess
 };
 
 namespace PackageNS {
@@ -330,7 +330,7 @@ Crime::Crime(PackageNS::CRIME_TYPE aeCrime, BSPointerHandle<TESObjectREFR> ahTar
     unsigned int uiYear = pCalendar->GetYear();
     char cDay = Calendar_GetDay(pCalendar);
     iCrimeStamp = ((uiYear << 4 | pCalendar->GetMonth()) << 9) | cDay;
-    fCrimeTimeStamp.fTime = AITimer_fTimer;
+    fCrimeTimeStamp.fTimeStamp = AITimer_fTimer;
     bCanNotRemove = false;
     iNumberComments = 0;
     if (pObjectStolen) {
@@ -394,26 +394,26 @@ extern PlayerCharacter *pPlayer_2;
 class TESObjectREFR {
 public:
     char pad00[0x1a];
-    unsigned char formType;
+    unsigned char cFormType;
     char pad1b[5];
     BSHandleRefObject refs;
     char pad30[0x100 - 0x30];
-    ExtraDataList *extraList;
+    ExtraDataList *spExtraList;
 };
 
 template <class T> struct NiHolder {
-    T *ptr;
+    T *m_pObject;
     ~NiHolder() throw() {
-        if (ptr)
-            ptr->refs.DecRefCount();
+        if (m_pObject)
+            m_pObject->refs.DecRefCount();
     }
 };
 
-struct ObjectRefHandle {
-    unsigned value;
+struct BSPointerHandle_TESObjectREFR {
+    unsigned iBits;
 };
-struct ActorHandle {
-    unsigned value;
+struct BSPointerHandle_Actor {
+    unsigned iBits;
 };
 
 template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -438,12 +438,12 @@ public:
 
     unsigned iRefCount;
     int ecrime;
-    ObjectRefHandle hCrimetarget;
-    ActorHandle hCriminal;
+    BSPointerHandle_TESObjectREFR hCrimetarget;
+    BSPointerHandle_Actor hCriminal;
     bool breported;
     TESBoundObject *pObjectStolen;
     unsigned iNumberstolen;
-    BSTArray<ActorHandle> pActorsknowofCrime;
+    BSTArray<BSPointerHandle_Actor> pActorsknowofCrime;
     TESForm *pOwnership;
     unsigned iCrimeNumber;
     bool bguardrespond;
@@ -467,14 +467,14 @@ Crime::~Crime() {
         TESObjectREFR *pTarget = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hCrimetarget, &pTarget);
         NiHolder<TESObjectREFR> spcrimetarget = { pTarget };
-        if (spcrimetarget.ptr) {
-            BSSimpleList<Crime *> *list = ExtraDataList_GetPlayerCrimeList(spcrimetarget.ptr->extraList);
+        if (spcrimetarget.m_pObject) {
+            BSSimpleList<Crime *> *list = ExtraDataList_GetPlayerCrimeList(spcrimetarget.m_pObject->spExtraList);
             if (list)
                 BSSimpleList_Crime_Remove(list, this, 0, 0);
-            Actor *actor = spcrimetarget.ptr->formType == 0x41 ? reinterpret_cast<Actor *>(spcrimetarget.ptr) : 0;
+            Actor *actor = spcrimetarget.m_pObject->cFormType == 0x41 ? reinterpret_cast<Actor *>(spcrimetarget.m_pObject) : 0;
             if (actor) {
                 Actor_SetAngryAtPlayer(actor, false);
-                list = ExtraDataList_GetPlayerCrimeList(reinterpret_cast<TESObjectREFR *>(actor)->extraList);
+                list = ExtraDataList_GetPlayerCrimeList(reinterpret_cast<TESObjectREFR *>(actor)->spExtraList);
                 if (list)
                     BSSimpleList_Crime_Remove(list, this, 0, 0);
             }
@@ -483,8 +483,8 @@ Crime::~Crime() {
             pPlayer_2->pResistArrestCrime = 0;
             pPlayer_2->flags &= ~4;
         }
-        hCrimetarget.value = 0;
-        hCriminal.value = 0;
+        hCrimetarget.iBits = 0;
+        hCriminal.iBits = 0;
     }
 }
 }   // namespace ns_Crime_dtor
@@ -504,22 +504,22 @@ class Crime {
 public:
     uint8_t unk00[0x28];
     struct HandleArray {
-        uint32_t* data;
+        uint32_t* pBuffer;
         uint64_t capacity;
-        uint32_t size;
+        uint32_t iSize;
         uint32_t Find(const uint32_t& h) const
         {
             uint32_t found = 0xFFFFFFFF;
-            for (uint32_t i = 0; i < size; ++i)
+            for (uint32_t i = 0; i < iSize; ++i)
             {
                 if (found != 0xFFFFFFFF) break;
-                if (data[i] == h) found = i;
+                if (pBuffer[i] == h) found = i;
             }
             return found;
         }
-    } actors;
+    } pActorsknowofCrime;
     uint8_t unk40[0x7c - 0x40];
-    BSReadWriteLock lock;
+    BSReadWriteLock Lock;
     bool DoesActorKnowaboutCrime(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;
 };
 
@@ -527,8 +527,8 @@ public:
 // src: PC_PDB_2019 0x140f50380
 bool Crime::DoesActorKnowaboutCrime(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const
 {
-    BSAutoReadLock guard(const_cast<BSReadWriteLock*>(&lock));
-    return actors.Find(ahActor.handle) != 0xFFFFFFFF;
+    BSAutoReadLock guard(const_cast<BSReadWriteLock*>(&Lock));
+    return pActorsknowofCrime.Find(ahActor.handle) != 0xFFFFFFFF;
 }
 }   // namespace ns_Crime_DoesActorKnowaboutCrime
 
@@ -558,25 +558,25 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->DecRefHandle();
+    if (m_pObject)
+      m_pObject->DecRefHandle();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = ptr;
+    T *pOld = m_pObject;
     if (pOld != apObject) {
       if (apObject)
         apObject->IncRefHandle();
-      ptr = apObject;
+      m_pObject = apObject;
       if (pOld)
         pOld->DecRefHandle();
     }
     return *this;
   }
-  T *operator->() const { return ptr; }
-  operator T *() const { return ptr; }
+  T *operator->() const { return m_pObject; }
+  operator T *() const { return m_pObject; }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
 public:
@@ -605,14 +605,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pPointer);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != iIndex) {
+        (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) != iIndex) {
       aHandle.value = 0;
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.ptr != 0;
+  return spSmartPointerOut.m_pObject != 0;
 }
 class BSAutoWriteLock {
   BSReadWriteLock *lock;
@@ -682,11 +682,11 @@ static __forceinline void RemoveCrime(CrimeList *head, Crime *ref) {
   }
 }
 
-struct ActorHandleArray {
-  ActorHandle *data;
-  unsigned capacity;
+struct BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 {
+  ActorHandle *pBuffer;
+  unsigned iAllocSize;
   char pad[4];
-  unsigned size;
+  unsigned iSize;
 };
 
 class TESBoundObject;
@@ -699,7 +699,7 @@ public:
   bool breported;
   TESBoundObject* pObjectStolen;
   unsigned iNumberstolen;
-  ActorHandleArray pActorsknowofCrime;
+  BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 pActorsknowofCrime;
   TESForm* pOwnership;
   unsigned iCrimeNumber;
   bool bguardrespond;
@@ -720,10 +720,10 @@ public:
 // src: PC_PDB_2019 0x140f505c0
 void Crime::ClearActorKnowList() {
   BSAutoWriteLock lock(&Lock);
-  for (unsigned i = 0; i < pActorsknowofCrime.size; ++i) {
+  for (unsigned i = 0; i < pActorsknowofCrime.iSize; ++i) {
     NiPointer<Actor> spact;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-        pActorsknowofCrime.data[i], spact);
+        pActorsknowofCrime.pBuffer[i], spact);
     if (spact) {
       if (spact->currentProcess &&
           spact->currentProcess->GetCrimeReaction() == this)
@@ -743,14 +743,14 @@ struct Crime_IsCrimeViolent_Object
 {
     uint32_t Crime_IsCrimeViolent() const;
 
-    uint32_t unk00;
-    int32_t  state; // 0x04
+    uint32_t iRefCount;
+    int32_t  ecrime; // 0x04
 };
 
 uint32_t Crime_IsCrimeViolent_Object::Crime_IsCrimeViolent() const
 {
     bool result = false;
-    int32_t s = state;
+    int32_t s = ecrime;
     if (s >= 3 && s <= 4)
         result = true;
     return result;
@@ -854,44 +854,44 @@ void Crime::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 // @f4 0x140f51020  game/ai/custompackages/AlarmPackage.cpp:124
 struct UnknownRecord
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
+    int iRefCount;
+    int ecrime;
+    int hCrimetarget;
+    int hCriminal;
     int unk10;
     int unk14;
     int unk18;
     int unk1c;
-    int unk20;
+    int iNumberstolen;
     int unk24;
     int unk28;
     int unk2c;
-    int unk30;
+    int pActorsknowofCrime_iAllocSize;
     int unk34;
-    int unk38;
+    int pActorsknowofCrime_iSize;
     int unk3c;
     int unk40;
     int unk44;
-    int unk48;
+    int iCrimeNumber;
     int unk4c;
-    int unk50;
-    int unk54;
-    int unk58;
+    int iCrimeStamp;
+    int fCrimeTimeStamp;
+    int iCrimeGoldAdded;
     int unk5c;
     int unk60;
     int unk64;
     int unk68;
-    int unk6c;
+    int iValue;
 };
 int Crime_CalculateValueofStolenItem(const UnknownRecord* record)
 {
-    return record->unk6c;
+    return record->iValue;
 }
 
 // @f4 0x140f51030  game/ai/custompackages/AlarmPackage.cpp:413
 namespace ns_AlarmPackage_ctor {
-struct BSSimpleList_Crime { Crime* m_item; BSSimpleList_Crime* m_pkNext; };   // the members used here
-struct AlarmPackage { char pad00[0xc8]; BSSimpleList_Crime Crimes; };   // the members used here
+struct BSSimpleList_Crime_ptr { Crime* m_item; BSSimpleList_Crime_ptr* m_pkNext; };   // the members used here
+struct AlarmPackage { char pad00[0xc8]; BSSimpleList_Crime_ptr Crimes; };   // the members used here
 
 extern const void* const AlarmPackage_vftable[];
 extern uint8_t* TESPackage_ctor(uint8_t*);
@@ -936,10 +936,10 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 struct AlarmEntry;
 
-struct AlarmList
+struct BSSimpleList_Crime_ptr
 {
-    AlarmEntry* value;
-    AlarmList* next;
+    AlarmEntry* m_item;
+    BSSimpleList_Crime_ptr* m_pkNext;
 
     void BSSimpleList_Crime_dtor();
 };
@@ -948,13 +948,13 @@ struct AlarmPackage
 {
     const void* const* dispatch;
     std::aligned_storage<0xc0, 8>::type packageState;
-    AlarmList alarms;
+    BSSimpleList_Crime_ptr Crimes;
 };
 
 extern const void* const AlarmPackage_vftable[];
 void TESPackage_dtor(AlarmPackage* package);
 
-inline void ReleaseListNode(AlarmList* node)
+inline void ReleaseListNode(BSSimpleList_Crime_ptr* node)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -966,20 +966,20 @@ inline void ReleaseListNode(AlarmList* node)
 void AlarmPackage_dtor(AlarmPackage* package)
 {
     package->dispatch = AlarmPackage_vftable;
-    AlarmList& alarms = package->alarms;
-    while (alarms.next)
+    BSSimpleList_Crime_ptr& alarms = package->Crimes;
+    while (alarms.m_pkNext)
     {
-        AlarmList* remaining = alarms.next->next;
-        alarms.next->next = 0;
-        AlarmList* detached = alarms.next;
+        BSSimpleList_Crime_ptr* remaining = alarms.m_pkNext->m_pkNext;
+        alarms.m_pkNext->m_pkNext = 0;
+        BSSimpleList_Crime_ptr* detached = alarms.m_pkNext;
         if (detached)
         {
             detached->BSSimpleList_Crime_dtor();
             ReleaseListNode(detached);
         }
-        alarms.next = remaining;
+        alarms.m_pkNext = remaining;
     }
-    alarms.value = 0;
+    alarms.m_item = 0;
     alarms.BSSimpleList_Crime_dtor();
     TESPackage_dtor(package);
 }
@@ -1127,22 +1127,22 @@ void AlarmPackage::AddCrime(unsigned __int64 apcrime)
 
 // @f4 0x140f513d0  game/ai/custompackages/AlarmPackage.cpp:466
 namespace ns_AlarmPackage_RemoveCrime {
-struct PendingPairStorage
+struct BSSimpleList_Crime_ptr
 {
-    void* first;
-    void* second;
+    void* m_item;
+    void* m_pkNext;
 };
 
-extern void BSSimpleList_Crime_Remove(PendingPairStorage* pair, void** value, void* context, void* flags);
+extern void BSSimpleList_Crime_Remove(BSSimpleList_Crime_ptr* pair, void** value, void* context, void* flags);
 extern void Actor_EndInterruptPackage(void* receiver, void* value);
 
 // src: reasoned name; processes a pending pair and clears the receiver once both entries are empty.
 void ProcessPendingPairAndClearReceiver(void* owner, void* apcrime, void* apActor)
 {
-    PendingPairStorage* pair = reinterpret_cast<PendingPairStorage*>(
+    BSSimpleList_Crime_ptr* pair = reinterpret_cast<BSSimpleList_Crime_ptr*>(
         static_cast<char*>(owner) + 0xc8);
     BSSimpleList_Crime_Remove(pair, &apcrime, 0, 0);
-    if (!pair->second && !pair->first)
+    if (!pair->m_pkNext && !pair->m_item)
         Actor_EndInterruptPackage(apActor, 0);
 }
 }   // namespace ns_AlarmPackage_RemoveCrime
@@ -1150,8 +1150,8 @@ void ProcessPendingPairAndClearReceiver(void* owner, void* apcrime, void* apActo
 // @f4 0x140f51430  game/ai/custompackages/AlarmPackage.cpp:455
 struct AlarmPackage_IsCrimeInList_Node
 {
-    void*               item; // 0x00
-    AlarmPackage_IsCrimeInList_Node* next; // 0x08
+    void*               m_item; // 0x00
+    AlarmPackage_IsCrimeInList_Node* m_pkNext; // 0x08
 };
 
 // Reasoned: whether the list at 0xc8 contains the item.
@@ -1160,14 +1160,14 @@ struct AlarmPackage_IsCrimeInList_Object
     bool AlarmPackage_IsCrimeInList(void* item) const;
 
     uint8_t            unk00[0xc8];
-    AlarmPackage_IsCrimeInList_Node list; // 0xc8
+    AlarmPackage_IsCrimeInList_Node Crimes; // 0xc8
 };
 
 bool AlarmPackage_IsCrimeInList_Object::AlarmPackage_IsCrimeInList(void* item) const
 {
-    const AlarmPackage_IsCrimeInList_Node* node = &list;
-    while (node && node->item != item)
-        node = node->next;
+    const AlarmPackage_IsCrimeInList_Node* node = &Crimes;
+    while (node && node->m_item != item)
+        node = node->m_pkNext;
     return node != NULL;
 }
 
@@ -1586,8 +1586,8 @@ __declspec(noalias) void BSPointerHandleManagerInterface_Actor_HandleManager_Get
 
 template <class T> struct BSSimpleList {
     struct Node {
-        T item;
-        Node* next;
+        T m_item;
+        Node* m_pkNext;
         __forceinline ~Node() { BSSimpleList_Crime_RemoveAll(this, 0, 0); }
         static void* operator new(size_t);
         __forceinline static void operator delete(void* p) {
@@ -1598,10 +1598,10 @@ template <class T> struct BSSimpleList {
     };
     Node head;
 
-    __forceinline bool IsEmpty() const { return !head.next && !head.item; }
+    __forceinline bool IsEmpty() const { return !head.m_pkNext && !head.m_item; }
     __forceinline Node* Find(const T& item) {
-        for (Node* n = &head; n; n = n->next)
-            if (n->item == item)
+        for (Node* n = &head; n; n = n->m_pkNext)
+            if (n->m_item == item)
                 return n;
         return 0;
     }
@@ -1610,21 +1610,21 @@ template <class T> struct BSSimpleList {
             return;
         Node* n = &head;
         Node* prev = &head;
-        for (; n; n = n->next) {
-            if (n->item == item) {
+        for (; n; n = n->m_pkNext) {
+            if (n->m_item == item) {
                 if (n == &head) {
-                    Node* next = head.next;
+                    Node* next = head.m_pkNext;
                     if (next) {
-                        head.next = next->next;
-                        head.item = next->item;
-                        next->next = 0;
+                        head.m_pkNext = next->m_pkNext;
+                        head.m_item = next->m_item;
+                        next->m_pkNext = 0;
                         delete next;
                     } else {
-                        head.item = 0;
+                        head.m_item = 0;
                     }
                 } else {
-                    prev->next = n->next;
-                    n->next = 0;
+                    prev->m_pkNext = n->m_pkNext;
+                    n->m_pkNext = 0;
                     delete n;
                 }
                 return;
@@ -1638,7 +1638,7 @@ struct Crime;
 
 struct TESPackage {
     char pad[0x24];
-    unsigned char type;
+    unsigned char PackData_cPackType;
     char pad2[0xc8 - 0x25];
     BSSimpleList<Crime*> crimes;
 };
@@ -1650,7 +1650,7 @@ struct StopActorsRespondingToCrimeVisitor {
     Crime* pCrime;
     __forceinline bool operator()(Actor* a) {
         TESPackage* pkg = Actor_GetCurrentPackage(a);
-        if (pkg && pkg->type == 0x15) {
+        if (pkg && pkg->PackData_cPackType == 0x15) {
             Crime* crime = pCrime;
             if (pkg->crimes.Find(crime)) {
                 pkg->crimes.Remove(crime);
@@ -1663,12 +1663,12 @@ struct StopActorsRespondingToCrimeVisitor {
 };
 
 template <class T> struct BSTArray {
-    T* data;
-    unsigned capacity;
+    T* pBuffer;
+    unsigned iAllocSize;
     unsigned pad;
-    unsigned count;
-    unsigned size() const { return count; }
-    T& operator[](unsigned i) { return data[i]; }
+    unsigned iSize;
+    unsigned size() const { return iSize; }
+    T& operator[](unsigned i) { return pBuffer[i]; }
 };
 
 struct ProcessLists {
@@ -1698,11 +1698,11 @@ extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPoin
 extern "C" TESPackage* Actor_GetCurrentPackage(void* self);
 extern "C" void AlarmPackage_RemoveCrime(void* a, void* b, void* c);
 
-struct Cls {
-    void* unk00;
+struct StopActorsRespondingToCrimeVisitor {
+    void* pCrime;
 };
 
-extern "C" bool StopActorsRespondingToCrimeVisitor_operator_call(Cls* self, void* hActor)
+extern "C" bool StopActorsRespondingToCrimeVisitor_operator_call(StopActorsRespondingToCrimeVisitor* self, void* hActor)
 {
     void* spactor = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(hActor, &spactor);
@@ -1710,7 +1710,7 @@ extern "C" bool StopActorsRespondingToCrimeVisitor_operator_call(Cls* self, void
     if (ptr != nullptr) {
         TESPackage* pbasepack = Actor_GetCurrentPackage(ptr);
         if (pbasepack != nullptr && static_cast<uint8_t>(pbasepack->PackData.cPackType) == 0x15) {
-            void* rdx = self->unk00;
+            void* rdx = self->pCrime;
             void** node = reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pbasepack) + 0xc8);
             if (node != nullptr) {
                 do {

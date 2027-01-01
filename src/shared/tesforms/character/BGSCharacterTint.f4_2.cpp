@@ -30,16 +30,16 @@ inline MemoryManager& GetMemoryManager()
 // The 0x28-byte entry this function creates.
 struct EntryBase {
     EntryBase() { BGSLocalizedString_ctor(this); }
-    void* header;
+    void* StringData;
 };
 
 struct Group : EntryBase {
     static void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
 
-    Group() : index(-1), count(0) {}
+    Group() : ID(-1), ChargenIndex(0) {}
 
-    int32_t index;
-    uint32_t count;
+    int32_t ID;
+    uint32_t ChargenIndex;
     struct Items {
         Items()
         {
@@ -48,7 +48,7 @@ struct Group : EntryBase {
         }
         BSTArrayHeapAllocator allocator;
         BSTArrayBase base;
-    } items;
+    } EntriesA;
 };
 
 // An array of entry pointers.

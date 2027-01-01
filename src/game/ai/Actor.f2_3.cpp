@@ -22,11 +22,11 @@ public:
     float GetActorHeight() const;
     void SetActorHeight(float);
     bhkNPCollisionObject* GetPoseBound() const;
-    PROCESS_TYPE GetProcessType() const { return static_cast<PROCESS_TYPE>(processLevel); }
+    PROCESS_TYPE GetProcessType() const { return static_cast<PROCESS_TYPE>(ucProcessLevel); }
 
 private:
     char beforeProcessLevel[0xdf];
-    uint8_t processLevel;
+    uint8_t ucProcessLevel;
 };
 
 class TESObjectREFR {
@@ -52,7 +52,7 @@ private:
     enum KNOCK_STATE { kRagdoll = 5, kRagdollPose = 8 };
     bool ShouldBeRagdolled() const
     {
-        if (static_cast<uint8_t>(actorFlags >> 18) & 1) {
+        if (static_cast<uint8_t>(m_uFlags >> 18) & 1) {
             const unsigned state = (actorState >> 21) & 0xf;
             if (state == kRagdollPose)
                 return true;
@@ -62,15 +62,15 @@ private:
     }
     PROCESS_TYPE GetCurrentProcessType() const
     {
-        return currentProcess ? currentProcess->GetProcessType() : kInvalidProcess;
+        return pCurrentProcess ? pCurrentProcess->GetProcessType() : kInvalidProcess;
     }
 
     char beforeActorState[0x130];
     uint32_t actorState;
     char beforeActorFlags[0x2d0 - 0x134];
-    uint32_t actorFlags;
+    uint32_t m_uFlags;
     char beforeCurrentProcess[0x300 - 0x2d4];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 // src: PC_PDB_2019 0x140d866a0
@@ -81,13 +81,13 @@ float Actor::GetHeight() const
         NiPoint3 lower;
     } referenceBounds;
     if (GetCurrentProcessType() == kHighProcess) {
-        float height = currentProcess->GetActorHeight();
+        float height = pCurrentProcess->GetActorHeight();
         if (height == 0.0f) {
             const float extent = GetBoundMax(referenceBounds.upper).z - GetBoundMin(referenceBounds.lower).z;
             height = GetScale() * extent;
-            currentProcess->SetActorHeight(height);
-        } else if (ShouldBeRagdolled() && currentProcess) {
-            const bhkNPCollisionObject* ppose = currentProcess->GetPoseBound();
+            pCurrentProcess->SetActorHeight(height);
+        } else if (ShouldBeRagdolled() && pCurrentProcess) {
+            const bhkNPCollisionObject* ppose = pCurrentProcess->GetPoseBound();
             hkAabb ragdollPoseAABB;
             if (ppose && ppose->GetAabb(ragdollPoseAABB)) {
                 hkVector4 extent;

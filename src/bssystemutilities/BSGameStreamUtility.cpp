@@ -34,21 +34,21 @@ struct Object;
 struct Object
 {
 	char pad00[0x8];
-	unsigned char u8;
-	unsigned char u9;
-	unsigned char ua;
+	unsigned char EmulationMode;
+	unsigned char SkipStreamInstall;
+	unsigned char HighPriorityInstallation;
 	char pad0b[0x1];
-	unsigned int uc;
-	unsigned int u10;
+	unsigned int FirstChunkId;
+	unsigned int LastChunkId;
 };
 
 void BSGameStreamUtility_doInitialize(Object* apThis, bool auiArg1, void*, void*, unsigned int auiArg4, unsigned int auiArg5, bool auiArg6, bool auiArg7)
 {
-	apThis->u9 = (unsigned char)auiArg1;
-	apThis->uc = (unsigned int)auiArg4;
-	apThis->u10 = (unsigned int)auiArg5;
-	apThis->ua = (unsigned char)((unsigned char)auiArg6);
-	apThis->u8 = (unsigned char)((unsigned char)auiArg7);
+	apThis->SkipStreamInstall = (unsigned char)auiArg1;
+	apThis->FirstChunkId = (unsigned int)auiArg4;
+	apThis->LastChunkId = (unsigned int)auiArg5;
+	apThis->HighPriorityInstallation = (unsigned char)((unsigned char)auiArg6);
+	apThis->EmulationMode = (unsigned char)((unsigned char)auiArg7);
 }
 
 // @f4 0x14292d790  bssystemutilities/BSGameStreamUtility.cpp:52
@@ -78,7 +78,7 @@ struct Interface
 
 struct BSGameStreamUtility : Interface
 {
-    uint8_t IsChunkInstalled[1];
+    uint8_t EmulationMode[1];
     uint8_t SkipStreamInstall;
 };
 

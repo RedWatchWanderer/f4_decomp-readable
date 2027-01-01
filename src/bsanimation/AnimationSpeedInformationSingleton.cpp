@@ -493,7 +493,7 @@ struct Member8
 
 struct SubgraphIdentifier
 {
-	char data[0x8];
+	char ulIdentifier[0x8];
 };
 
 struct AnimationSpeedInformationDBData
@@ -635,7 +635,7 @@ public:
     void LockForWrite() throw();
     void UnlockWrite() throw();
     unsigned int uiWriterThread; // inferred name
-    volatile unsigned int uiLockCount; // inferred name
+    volatile unsigned int uiLock; // inferred name
 };
 
 class AnimationSpeedInformationHelperSingleton;
@@ -890,11 +890,11 @@ IBSTCreator<BSAnimationDBData>* BSTDerivedCreator_AnimationSpeedInformationDBDat
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AnimationSpeedInformation {
 struct MemoryManager;
 
-struct LinkedObject
+struct BSTScatterTableEntry
 {
-    void* dispatch;
-    void* owner;
-    void* link;
+    void* Key;
+    void* Value;
+    void* pNext;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -903,9 +903,9 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-LinkedObject* BSTScatterTableEntry_scalar_deleting_dtor_AnimationSpeedInformation(LinkedObject* object, uint32_t flags)
+BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_AnimationSpeedInformation(BSTScatterTableEntry* object, uint32_t flags)
 {
-    object->link = 0;
+    object->pNext = 0;
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -1026,12 +1026,12 @@ struct Result1;
 
 struct Member8_Result1
 {
-	char data[0x30];
+	char SpeedCountours[0x30];
 };
 
 struct Member38_Result1
 {
-	char data[0x8];
+	char ulIdentifier[0x8];
 };
 
 struct Result1
@@ -1122,20 +1122,20 @@ void BSTSingletonSDMOpStaticBuffer_Destroy_AnimationSpeedInformationHelperSingle
 
 // @f4 0x14164c070  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton_2 {
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint8_t unknown000[4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t unknown008[8];
-    HashNode* sentinel;
+    HashNode* pTerminator;
 };
 
-HashNode* BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton_2(HashTable* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
+HashNode* BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
 {
     HashNode* found = NULL;
     if (apTable != NULL)
     {
-        uint32_t bucket = (table->capacity - 1) & aHashValue;
+        uint32_t bucket = (table->uiSize - 1) & aHashValue;
         HashNode* node = &apTable[bucket];
         if (node != NULL && node->next != NULL)
         {
@@ -1148,7 +1148,7 @@ HashNode* BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton_2(HashT
                     break;
                 }
                 node = node->next;
-            } while (node != NULL && node != table->sentinel);
+            } while (node != NULL && node != table->pTerminator);
         }
     }
     return found;
@@ -1160,49 +1160,49 @@ namespace ns_BSTScatterTableBase_GetAtImpl_AnimationSpeedInformation {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
-struct HashEntry {
-    const void *key;    // +0x00
-    uint64_t value;     // +0x08
-    HashEntry *next;    // +0x10
+struct BSTScatterTableEntry {
+    const void *Key;    // +0x00
+    uint64_t Value;     // +0x08
+    BSTScatterTableEntry *pNext;    // +0x10
 };
 
 // The map: a bucket array of chained entries plus the end marker it stops at.
-struct HashTable {
+struct BSTScatterTableBase {
     uint32_t unk000;      // +0x00
-    uint32_t mask;        // +0x04
-    uint32_t unk008;      // +0x08
-    uint32_t unk00c;      // +0x0c
-    HashEntry *end;       // +0x10
+    uint32_t uiSize;        // +0x04
+    uint32_t uiFree;      // +0x08
+    uint32_t uiLastFree;      // +0x0c
+    BSTScatterTableEntry *pTerminator;       // +0x10
     uint64_t unk018;      // +0x18
-    HashEntry *buckets;   // +0x20
+    BSTScatterTableEntry *pTable;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_AnimationSpeedInformation(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_AnimationSpeedInformation(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
-    HashEntry *found = 0;
-    HashEntry *buckets = table->buckets;
+    BSTScatterTableEntry *found = 0;
+    BSTScatterTableEntry *buckets = table->pTable;
     if (buckets) {
-        uint64_t index = (table->mask - 1) & (uint64_t)hash;
-        HashEntry *entry = &buckets[index];
-        if (entry && entry->next) {
+        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
+        BSTScatterTableEntry *entry = &buckets[index];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
                 if (!entry)
                     break;
-            } while (entry != table->end);
+            } while (entry != table->pTerminator);
         }
     }
 
     bool result = found != 0;
     if (result)
-        *aValue = found->value;
+        *aValue = found->Value;
 
     return result;
 }
@@ -1229,29 +1229,29 @@ namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation {
 // The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
 
 // BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
-struct BSFixedStringIBSTCreatorIProcedureEntryKernel {
+struct BSTScatterTableKernel {
     uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t freeCount;
-    uint32_t freeIndex;  // where the search for a free entry goes on
+    uint32_t uiSize;   // a power of two
+    uint32_t uiFree;
+    uint32_t uiLastFree;  // where the search for a free entry goes on
 
     // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
     BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation(BSFixedStringIBSTCreatorIProcedureEntry* entries);
 };
 
 // Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSFixedStringIBSTCreatorIProcedureEntryKernel::BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
+BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
-    if (freeCount) {
-        uint32_t mask = capacity - 1;
+    if (uiFree) {
+        uint32_t mask = uiSize - 1;
         do {
-            freeIndex = (freeIndex - 1) & mask;
-            if (!apTable[freeIndex].next) {
-                presult = &apTable[freeIndex];
+            uiLastFree = (uiLastFree - 1) & mask;
+            if (!apTable[uiLastFree].next) {
+                presult = &apTable[uiLastFree];
             }
         } while (!presult);
-        --freeCount;
+        --uiFree;
     }
     return presult;
 }
@@ -1270,11 +1270,11 @@ struct SubgraphIdentifier
 };
 
 // One chained map entry: key, value, next.  src: reasoned name
-struct MapNode
+struct BSTScatterTableEntry
 {
-    uint64_t m_uiKey;    // 0x00
-    uint64_t m_uiValue;  // 0x08
-    MapNode* m_pNext;    // 0x10
+    uint64_t Key;    // 0x00
+    uint64_t Value;  // 0x08
+    BSTScatterTableEntry* pNext;    // 0x10
 };
 
 // The locked map the lookup walks.  src: reasoned name
@@ -1283,10 +1283,10 @@ struct AnimationSpeedInformationHelperSingleton
     uint8_t m_auGap00[0x14];
     uint32_t SpeedInfoMap_uiSize;      // 0x14
     uint8_t m_auGap18[8];
-    MapNode* SpeedInfoMap_pTerminator;    // 0x20
+    BSTScatterTableEntry* SpeedInfoMap_pTerminator;    // 0x20
     uint8_t m_auGap28[8];
-    MapNode* SpeedInfoMap_pTable;       // 0x30
-    BSSpinLock m_kLock;      // 0x38
+    BSTScatterTableEntry* SpeedInfoMap_pTable;       // 0x30
+    BSSpinLock InternalsLock;      // 0x38
     uint64_t GetSpeedInformationForSubgraph(const SubgraphIdentifier* key);
 };
 
@@ -1311,34 +1311,34 @@ struct ScopedLock
 // src: reasoned name — looks the key up under the map's lock and returns its value.
 uint64_t AnimationSpeedInformationHelperSingleton::GetSpeedInformationForSubgraph(const SubgraphIdentifier* arIdentifierC)
 {
-    ScopedLock guard(&m_kLock);
+    ScopedLock guard(&InternalsLock);
 
     uint64_t result = 0;
 
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, arIdentifierC->ulIdentifier, 0);
 
-    MapNode* found = NULL;
-    MapNode* table = SpeedInfoMap_pTable;
+    BSTScatterTableEntry* found = NULL;
+    BSTScatterTableEntry* table = SpeedInfoMap_pTable;
     if (table != NULL)
     {
-        MapNode* entry = &table[hash & (SpeedInfoMap_uiSize - 1)];
-        if (entry != NULL && entry->m_pNext != NULL)
+        BSTScatterTableEntry* entry = &table[hash & (SpeedInfoMap_uiSize - 1)];
+        if (entry != NULL && entry->pNext != NULL)
         {
             do
             {
-                if (entry->m_uiKey == (uint64_t)arIdentifierC->ulIdentifier)
+                if (entry->Key == (uint64_t)arIdentifierC->ulIdentifier)
                 {
                     found = entry;
                     break;
                 }
-                entry = entry->m_pNext;
+                entry = entry->pNext;
             } while (entry != NULL && entry != SpeedInfoMap_pTerminator);
         }
     }
 
-    if (found > (MapNode*)0)
-        result = found->m_uiValue;
+    if (found > (BSTScatterTableEntry*)0)
+        result = found->Value;
 
     return result;
 }
@@ -1457,19 +1457,19 @@ void BSTHashMapBase_QContainsKey_AnimationSpeedInformation(Object* apArg1)
 // @f4 0x14164c520  bscore/BSTScatterTable.h:360
 namespace ns_BSTScatterTableKernel_QContainsKey_AnimationSpeedInformation {
 
-struct HashTableHeader
+struct BSTScatterTableKernel
 {
     unsigned int pad00;         // 00
-    unsigned int capacity;      // 04
+    unsigned int uiSize;      // 04
     unsigned long long pad08;   // 08
-    HashEntry* sentinel;        // 10
+    HashEntry* pTerminator;        // 10
 };
 
-bool BSTScatterTableKernel_QContainsKey_AnimationSpeedInformation(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const SubgraphIdentifier* aKey)
+bool BSTScatterTableKernel_QContainsKey_AnimationSpeedInformation(BSTScatterTableKernel* table, HashEntry* apTable, unsigned int auiHashValue, const SubgraphIdentifier* aKey)
 {
     HashEntry* found = 0;
     if (apTable) {
-        HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
+        HashEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
         if (entry && entry->next) {
             do {
                 if (entry->key == aKey->ulIdentifier) {
@@ -1480,7 +1480,7 @@ bool BSTScatterTableKernel_QContainsKey_AnimationSpeedInformation(HashTableHeade
                 if (!entry) {
                     break;
                 }
-            } while (entry != table->sentinel);
+            } while (entry != table->pTerminator);
         }
     }
     return found ? true : false;
@@ -1492,26 +1492,26 @@ namespace ns_BSTScatterTableBase_QContainsKeyImpl_AnimationSpeedInformation {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 
-struct ScatterTable {
+struct BSTScatterTableBase {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[8];
-    ScatterEntry* sentinel;
+    ScatterEntry* pTerminator;
     uint8_t pad18[8];
-    ScatterEntry* entries;
+    ScatterEntry* pTable;
 
     __forceinline ScatterEntry* find(const uint64_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, key, 0);
         ScatterEntry* result = 0;
-        if (entries) {
-            ScatterEntry* e = &entries[hash & (capacity - 1)];
+        if (pTable) {
+            ScatterEntry* e = &pTable[hash & (uiSize - 1)];
             if (e && e->next) {
                 do {
                     if (e->key == key) { result = e; break; }
                     e = e->next;
-                } while (e && e != sentinel);
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -1519,7 +1519,7 @@ struct ScatterTable {
 };
 
 // src: reasoned name (hash-table membership test)
-bool ScatterTableContains(ScatterTable* table, const uint64_t& aKey)
+bool ScatterTableContains(BSTScatterTableBase* table, const uint64_t& aKey)
 {
     return table->find(aKey) ? true : false;
 }
@@ -1527,22 +1527,22 @@ bool ScatterTableContains(ScatterTable* table, const uint64_t& aKey)
 
 // @f4 0x14164c6b0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_AnimationSpeedInformation {
-struct ScatterEntry
+struct BSTScatterTableEntry
 {
-	void* key;
-	void* value;
-	ScatterEntry* next;
+	void* Key;
+	void* Value;
+	BSTScatterTableEntry* pNext;
 };
 
-struct ScatterTable
+struct BSTScatterTableBase
 {
 	uint32_t unk00;
-	uint32_t capacity;
-	uint32_t freeCount;
-	uint32_t freeOffset;
-	ScatterEntry* sentinel;
+	uint32_t uiSize;
+	uint32_t uiFree;
+	uint32_t uiLastFree;
+	BSTScatterTableEntry* pTerminator;
 	void* unk18;
-	ScatterEntry* entries;
+	BSTScatterTableEntry* pTable;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1552,43 +1552,43 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
 
 // Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_AnimationSpeedInformation(ScatterTable* table)
+void BSTScatterTableBase_Rehash_AnimationSpeedInformation(BSTScatterTableBase* table)
 {
-	uint32_t oldCapacity = table->capacity;
-	ScatterEntry* poldTable = table->entries;
+	uint32_t oldCapacity = table->uiSize;
+	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
 	if (MemoryManager_Instance_uiinitFence != 2)
 		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ScatterEntry* entries = static_cast<ScatterEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
-	table->capacity = newCapacity;
-	table->freeCount = newCapacity;
-	table->entries = entries;
-	table->freeOffset = newCapacity;
+	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(BSTScatterTableEntry), 0, false));
+	table->uiSize = newCapacity;
+	table->uiFree = newCapacity;
+	table->pTable = entries;
+	table->uiLastFree = newCapacity;
 	if (entries)
 	{
-		ScatterEntry* slot = entries;
+		BSTScatterTableEntry* slot = entries;
 		for (uint32_t n = newCapacity; n != 0; --n)
 		{
-			slot->next = NULL;
+			slot->pNext = NULL;
 			++slot;
 		}
 	}
 	if (!poldTable)
 		return;
-	ScatterEntry* pentry = poldTable;
+	BSTScatterTableEntry* pentry = poldTable;
 	uint32_t uioldsize = oldCapacity;
 	while (uioldsize)
 	{
 		--uioldsize;
-		if (pentry->next)
+		if (pentry->pNext)
 		{
 			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation(table, table->entries, hash, pentry);
+			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
+			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation(table, table->pTable, hash, pentry);
 		}
 		++pentry;
 	}
@@ -1640,14 +1640,14 @@ namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphIdentif
 // +0x20 plus the free-entry list and the counters that track it.  The entries themselves
 // are 0x18 bytes: key at +0, value at +8, chain link at +0x10.
 // src: reasoned name (the neighbouring find, grow and remove routines use the same layout)
-struct HashContainer {
+struct BSTScatterTableBase {
     uint32_t unk00;
-    uint32_t bucketCount;
-    int32_t freeCount;
-    uint32_t nextFree;
-    void* chainEnd;
+    uint32_t uiSize;
+    int32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     uint64_t unk18;
-    void* buckets;
+    void* pTable;
 };
 
 // Hashes a key and stores the 32-bit result at the given address.
@@ -1655,21 +1655,21 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 // Puts a key/value pair into the bucket the hash selects.  The trailing flag is
 // unused on this insert path.
-bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(HashContainer* self, void* buckets, uint32_t hash, const uint64_t* key,
+bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(BSTScatterTableBase* self, void* buckets, uint32_t hash, const uint64_t* key,
                    const uint64_t* value, bool* inserted);
 
 // Grows the bucket array and rehashes the entries already stored.
-void BSTScatterTableBase_Rehash_AnimationSpeedInformation(HashContainer* self);
+void BSTScatterTableBase_Rehash_AnimationSpeedInformation(BSTScatterTableBase* self);
 
 // Adds one key/value pair, growing the table until the pair fits.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation(HashContainer* self, const uint64_t* aKey, const uint64_t* aValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation(BSTScatterTableBase* self, const uint64_t* aKey, const uint64_t* aValue)
 {
     uint32_t hash;
     bool inserted;
 
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     uint32_t bucketHash = hash;
-    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(self, self->buckets, bucketHash, aKey, aValue, &inserted))
+    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(self, self->pTable, bucketHash, aKey, aValue, &inserted))
         BSTScatterTableBase_Rehash_AnimationSpeedInformation(self);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation

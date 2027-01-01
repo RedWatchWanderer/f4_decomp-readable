@@ -32,10 +32,10 @@ struct MovementHandlerAgentGraphDrivenAnimationDriven
 	void** pVtable;
 	char pad08[0x10];
 	void** pVtable18;
-	unsigned int u20;
+	unsigned int State;
 	char pad24[0x4];
-	unsigned __int64 u28;
-	unsigned int u30;
+	unsigned __int64 pRegisterInterface;
+	unsigned int hRefr;
 };
 extern void* MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent[];
 void MovementHandlerAgent_ctor(MovementHandlerAgentGraphDrivenAnimationDriven* apThis);
@@ -46,9 +46,9 @@ MovementHandlerAgentGraphDrivenAnimationDriven* MovementHandlerAgentGraphDrivenA
 	MovementHandlerAgent_ctor(apThis);
 	apThis->pVtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent;
 	apThis->pVtable18 = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->State = 0;
+	apThis->pRegisterInterface = 0;
+	apThis->hRefr = 0;
 	return apThis;
 }
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_ctor
@@ -58,9 +58,9 @@ namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_Activate {
 template <uint32_t A, uint32_t B>
 class BSUntypedPointerHandle {
 public:
-    uint32_t handle;
+    uint32_t iBits;
     BSUntypedPointerHandle() {}
-    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : handle(o.handle) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& o) : iBits(o.iBits) {}
 };
 
 
@@ -113,27 +113,27 @@ extern "C" BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 
 struct MovementHandlerAgentGraphDrivenAnimationDriven {
     uint8_t pad00[0x10];
-    IMovementState* provider;
+    IMovementState* pMovementState;
     uint8_t pad18[8];
-    uint32_t state20;
+    uint32_t State;
     uint32_t pad24;
-    IMovementControllerRegisterInterface* container28;
-    BSUntypedPointerHandle<21, 5> handle30;
+    IMovementControllerRegisterInterface* pRegisterInterface;
+    BSUntypedPointerHandle<21, 5> hRefr;
 };
 
 void MovementHandlerAgentGraphDrivenAnimationDriven_Activate(MovementHandlerAgentGraphDrivenAnimationDriven* self) {
-    self->state20 = 0;
-    if (self->container28) {
-        IMovementMotionDrivenControl* pmotionControl = self->container28->GetInterface(IMovementMotionDrivenControl_TypeString);
+    self->State = 0;
+    if (self->pRegisterInterface) {
+        IMovementMotionDrivenControl* pmotionControl = self->pRegisterInterface->GetInterface(IMovementMotionDrivenControl_TypeString);
         if (pmotionControl) {
             pmotionControl->Reset(0);
-            self->state20 = 1;
+            self->State = 1;
         }
     }
-    uint32_t formId = self->provider->DoGetNumericID();
+    uint32_t formId = self->pMovementState->DoGetNumericID();
     TESForm* prefrForm = TESForm::GetFormByNumericID(formId);
     TESObjectREFR* prefr = nullptr;
-    self->handle30 = (prefrForm && (prefr = prefrForm->IsReference()) != nullptr)
+    self->hRefr = (prefrForm && (prefr = prefrForm->IsReference()) != nullptr)
                          ? static_cast<BSUntypedPointerHandle<21, 5>>(prefr->GetHandle())
                          : BSUntypedPointerHandle_21_5_hNull;
 }
@@ -167,20 +167,20 @@ public:
 
 struct MovementHandlerAgentGraphDrivenAnimationDriven {
     char base[0x20];
-    unsigned int mode;
-    IMovementControllerRegisterInterface* graph;
+    unsigned int State;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 void MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate(MovementHandlerAgentGraphDrivenAnimationDriven* handler)
 {
-    if (handler->mode == 1) {
-        if (handler->graph) {
-            IMovementMotionDrivenControl* pmotionControl = handler->graph->GetInterface(&IMovementMotionDrivenControl_TypeString);
+    if (handler->State == 1) {
+        if (handler->pRegisterInterface) {
+            IMovementMotionDrivenControl* pmotionControl = handler->pRegisterInterface->GetInterface(&IMovementMotionDrivenControl_TypeString);
             if (pmotionControl)
                 pmotionControl->SetActive(true);
         }
     }
-    handler->mode = 0;
+    handler->State = 0;
 }
 }   // namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate
 
@@ -188,23 +188,23 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate(MovementHandlerAg
 struct UnkObject {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
     uint64_t unk20;
-    void* unk28;
+    void* pRegisterInterface;
 };
 
 void MovementHandlerAgentGraphDrivenAnimationDriven_RegisterWithController(UnkObject* self, void* arRegisterInterface) {
-    self->unk28 = arRegisterInterface;
+    self->pRegisterInterface = arRegisterInterface;
 }
 
 // @f4 0x140282ca0  shared/pathfinding/movement/MovementHandlerAgentGraphDrivenAnimationDriven.cpp:83
 struct Obj {
     char m_pad_0x0[0x28];
-    void* m_value;
+    void* pRegisterInterface;
 };
 
-void MovementHandlerAgentGraphDrivenAnimationDriven_UnregisterWithController(Obj* self) { self->m_value = 0; }
+void MovementHandlerAgentGraphDrivenAnimationDriven_UnregisterWithController(Obj* self) { self->pRegisterInterface = 0; }
 
 // @f4 0x140282cb0  shared/pathfinding/movement/MovementHandlerAgentGraphDrivenAnimationDriven.cpp:90
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_GetAgentType {
@@ -280,9 +280,9 @@ struct SourceObject
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pMovementState;
     uint64_t unk18;
-    uint32_t unk20;
+    uint32_t State;
 };
 
 struct TargetObject
@@ -292,7 +292,7 @@ struct TargetObject
 
 void MovementHandlerAgentGraphDrivenAnimationDriven_SaveGame(SourceObject* source, TargetObject* arStream)
 {
-    ((void (*)(TargetObject*, uint32_t))arStream->vtable[4])(arStream, source->unk20);
+    ((void (*)(TargetObject*, uint32_t))arStream->vtable[4])(arStream, source->State);
 }
 
 // @f4 0x140282ed0  shared/pathfinding/movement/MovementHandlerAgentGraphDrivenAnimationDriven.cpp:160

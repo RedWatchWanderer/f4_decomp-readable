@@ -151,18 +151,18 @@ public:
     void ReleaseSystemInstance();
 
 private:
-    NiPointer<bhkPhysicsSystem> system;
+    NiPointer<bhkPhysicsSystem> spSystem;
 };
 
 // src: local symbol registry
 void bhkNPCollisionObject::ReleaseSystemInstance()
 {
-    if (system && system->HasInstance()) {
+    if (spSystem && spSystem->HasInstance()) {
         {
             const ClearBodyCollisionObject clear;
-            bhkPhysicsSystem_ForEachBody_lambda_d0384080(*system, clear);
+            bhkPhysicsSystem_ForEachBody_lambda_d0384080(*spSystem, clear);
         }
-        system->ReleaseInstance();
+        spSystem->ReleaseInstance();
     }
 }
 }   // namespace ns_bhkNPCollisionObject_ReleaseSystemInstance
@@ -364,14 +364,14 @@ public:
 // src: PC_PDB_2019 (bhkPhysicsSystem layout)
 
 // A 16-bit flag set.
-struct Flags16
+struct NiTFlags_unsigned_short_bhkNPCollisionObjectBase
 {
-    Flags16() : value(0) {}
+    NiTFlags_unsigned_short_bhkNPCollisionObjectBase() : Flags(0) {}
 
-    void Set(uint16_t flag) { value |= flag; }
-    void Clear(uint16_t flag) { value &= ~flag; }
+    void Set(uint16_t flag) { Flags |= flag; }
+    void Clear(uint16_t flag) { Flags &= ~flag; }
 
-    uint16_t value;
+    uint16_t Flags;
 };
 
 // src: RTTI (bhkNPCollisionObjectBase)
@@ -387,7 +387,7 @@ public:
     bhkNPCollisionObjectBase() {}
     virtual ~bhkNPCollisionObjectBase();
 
-    Flags16 usFlags;  // 18
+    NiTFlags_unsigned_short_bhkNPCollisionObjectBase usFlags;  // 18
 };
 
 // src: RTTI (bhkNPCollisionObject vtable)
@@ -435,7 +435,7 @@ extern void BSFixedString_ctor_char(BSFixedString*, const char*);
 extern void BSFixedString_dtor(BSFixedString*);
 class NiExtraData : public NiRefObject {
 public:
-    BSFixedString name;
+    BSFixedString m_kName;
     unsigned char extraState[8];
 };
 class NiObjectNET {
@@ -450,24 +450,24 @@ protected:
     NiAVObject* m_pkSceneObject;
 };
 class bhkNPCollisionObjectUnlinked;
-struct Entry {
-    bhkNPCollisionObjectUnlinked* object;
-    Entry* next;
-    Entry(bhkNPCollisionObjectUnlinked* value, Entry* successor);
+struct BSTScatterTableEntry {
+    bhkNPCollisionObjectUnlinked* Item;
+    BSTScatterTableEntry* pNext;
+    BSTScatterTableEntry(bhkNPCollisionObjectUnlinked* value, BSTScatterTableEntry* successor);
 };
 struct CollisionSet {
     unsigned flags, capacity, freeCount, freeOffset;
-    Entry* sentinel;
+    BSTScatterTableEntry* sentinel;
     unsigned long long allocatorState;
-    Entry* entries;
-    Entry* GetNewEntry(Entry* table, unsigned mask) {
+    BSTScatterTableEntry* entries;
+    BSTScatterTableEntry* GetNewEntry(BSTScatterTableEntry* table, unsigned mask) {
         unsigned count = freeCount;
         if (!count) return 0;
-        Entry* entry = 0;
+        BSTScatterTableEntry* entry = 0;
         do {
             freeOffset = (freeOffset - 1) & mask;
-            Entry* probe = &table[freeOffset];
-            if (!probe->next) entry = probe;
+            BSTScatterTableEntry* probe = &table[freeOffset];
+            if (!probe->pNext) entry = probe;
         } while (!entry);
         freeCount = count - 1;
         return entry;
@@ -482,13 +482,13 @@ public:
     };
     virtual void SetSceneGraphObject(NiAVObject* pkSceneObject);
 };
-inline Entry::Entry(bhkNPCollisionObjectUnlinked* value, Entry* successor) : object(value) {
-    if (object)
-        object->IncRefCount();
-    object = value;
-    next = successor;
+inline BSTScatterTableEntry::BSTScatterTableEntry(bhkNPCollisionObjectUnlinked* value, BSTScatterTableEntry* successor) : Item(value) {
+    if (Item)
+        Item->IncRefCount();
+    Item = value;
+    pNext = successor;
 }
-extern bool BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(CollisionSet*, Entry*, unsigned, bhkNPCollisionObjectUnlinked* const&, void*);
+extern bool BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObjectUnlinked(CollisionSet*, BSTScatterTableEntry*, unsigned, bhkNPCollisionObjectUnlinked* const&, void*);
 extern void BSTScatterTableBase_Rehash_bhkNPCollisionObjectUnlinked(CollisionSet*);
 namespace BSCRC32 { void GenerateCRC(unsigned&, unsigned __int64, unsigned); }
 
@@ -526,38 +526,38 @@ void bhkNPCollisionObjectUnlinked::SetSceneGraphObject(NiAVObject* pkSceneObject
         const unsigned hash = crc;
         CollisionSet& set = extra->links;
         for (;;) {
-            Entry* table = set.entries;
+            BSTScatterTableEntry* table = set.entries;
             if (table) {
                 const unsigned mask = set.capacity - 1;
-                Entry* slot = table + (hash & mask);
-                if (!slot->next) {
-                    Entry* next = set.sentinel;
-                    new (slot) Entry(this, next);
+                BSTScatterTableEntry* slot = table + (hash & mask);
+                if (!slot->pNext) {
+                    BSTScatterTableEntry* next = set.sentinel;
+                    new (slot) BSTScatterTableEntry(this, next);
                     --set.freeCount;
                     break;
                 }
-                Entry* current = slot;
+                BSTScatterTableEntry* current = slot;
                 do {
-                    if (current->object == this)
+                    if (current->Item == this)
                         goto inserted;
-                    current = current->next;
+                    current = current->pNext;
                 } while (current != set.sentinel);
-                Entry* freeEntry = set.GetNewEntry(table, set.capacity - 1);
+                BSTScatterTableEntry* freeEntry = set.GetNewEntry(table, set.capacity - 1);
                 if (freeEntry) {
                     unsigned occupiedHash;
-                    BSCRC32::GenerateCRC(occupiedHash, reinterpret_cast<unsigned __int64>(slot->object), 0);
-                    Entry* parent = table + (occupiedHash & (set.capacity - 1));
+                    BSCRC32::GenerateCRC(occupiedHash, reinterpret_cast<unsigned __int64>(slot->Item), 0);
+                    BSTScatterTableEntry* parent = table + (occupiedHash & (set.capacity - 1));
                     if (slot == parent) {
-                        Entry* next = slot->next;
-                        new (freeEntry) Entry(this, next);
-                        slot->next = freeEntry;
+                        BSTScatterTableEntry* next = slot->pNext;
+                        new (freeEntry) BSTScatterTableEntry(this, next);
+                        slot->pNext = freeEntry;
                     } else {
-                        while (parent->next != slot)
-                            parent = parent->next;
-                        memcpy_s(freeEntry, sizeof(Entry), slot, sizeof(Entry));
-                        parent->next = freeEntry;
-                        Entry* next = set.sentinel;
-                        new (slot) Entry(this, next);
+                        while (parent->pNext != slot)
+                            parent = parent->pNext;
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), slot, sizeof(BSTScatterTableEntry));
+                        parent->pNext = freeEntry;
+                        BSTScatterTableEntry* next = set.sentinel;
+                        new (slot) BSTScatterTableEntry(this, next);
                     }
                     break;
                 }
@@ -583,13 +583,13 @@ struct hkVector4 {
 };
 
 struct NiTransform {
-    hkVector4 rotate[3];
+    hkVector4 m_Rotate[3];
     hkVector4 translate;
 };
 
 struct bhkNPCollisionObject {
     const void* vftable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct bhkNPCollisionProxyObject {
@@ -611,7 +611,7 @@ bhkNPCollisionProxyObject* bhkNPCollisionProxyObject_ctor(bhkNPCollisionProxyObj
     std::atomic_signal_fence(std::memory_order_seq_cst);
     self->spCollisionObject = arColObject;
     if (arColObject != nullptr)
-        _InterlockedIncrement(&arColObject->refCount);
+        _InterlockedIncrement(&arColObject->m_uiRefCount);
 
     // Three rotation rows, the unit scale, then the translation (including its
     // trailing scale word, which the source copies from the offset transform).
@@ -675,8 +675,8 @@ public:
     struct Methods { void* baseMethods[44]; void (*lockMotion)(bhkNPCollisionObject*); };
     Methods* methods;
     char objectState[0x18];
-    bhkPhysicsSystem* system;
-    const hknpBSWorld* world() const { return system ? system->getWorld() : 0; }
+    bhkPhysicsSystem* spSystem;
+    const hknpBSWorld* world() const { return spSystem ? spSystem->getWorld() : 0; }
 };
 class bhkNPCollisionProxyObject {
     char proxyState[0x20-sizeof(void*)];

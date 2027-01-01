@@ -93,11 +93,11 @@ class PathingRequestFly
 public:
     uint64_t f00;
     uint64_t f08;
-    BSPathingLocation StartLocation;   // 10
+    BSPathingLocation Start_Location;   // 10
     uint64_t f40;
     uint64_t f48;
     uint64_t f50;
-    NiPoint3 GoalPoint;                // 58
+    NiPoint3 Goal_Location_Location;                // 58
     uint32_t f64;
     uint64_t Goal_Location_pNavMesh;
     uint64_t Goal_Location_pNavMeshes;
@@ -110,7 +110,7 @@ public:
     uint64_t fA8;
     uint64_t fB0;
     uint64_t fB8;
-    float fActorRadius;                // c0
+    float ActorAttributes_fRadius;                // c0
     uint32_t ActorAttributes_fHeight;
     uint64_t fC8;
     uint64_t ActorAttributes_spLockData_pPtr;
@@ -134,9 +134,9 @@ public:
     float fHeightOffsetMax;            // 158
     bool bUseHeightOffset;             // 15c
 
-    const BSPathingLocation& GetStartLocation() const { return StartLocation; }
-    const NiPoint3& GetGoalPoint() const { return GoalPoint; }
-    float GetActorRadius() const { return fActorRadius; }
+    const BSPathingLocation& GetStartLocation() const { return Start_Location; }
+    const NiPoint3& GetGoalPoint() const { return Goal_Location_Location; }
+    float GetActorRadius() const { return ActorAttributes_fRadius; }
     bool GetUseHeightOffset() const { return bUseHeightOffset; }
     float GetHeightOffsetMin() const { return fHeightOffsetMin; }
     float GetHeightOffsetMax() const { return fHeightOffsetMax; }

@@ -7,7 +7,7 @@ struct Owner;
 
 class BSFixedString {
 public:
-    const char* data;
+    const char* pData;
 };
 
 class ActorValueOwner {
@@ -52,7 +52,7 @@ private:
 void PipboyStatsData::UpdateEntry(const ActorValueInfo& arActorValue)
 {
     const BSFixedString& key = GetKeyByActorValue(arActorValue);
-    if (key.data != PipboyStatsData_DefaultConditionKeySC) {
+    if (key.pData != PipboyStatsData_DefaultConditionKeySC) {
         float fValue = pPlayer_2->avOwner.GetActorValue(arActorValue);
         PipboyValue* member = (PipboyValue*)ScatterTableFindValue(rPlayerStatsObject, *(const uint64_t*)&key);
         if (member->value != fValue) {

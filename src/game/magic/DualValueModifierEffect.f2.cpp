@@ -18,10 +18,10 @@ class EffectSetting {
 public:
     enum { kNoDualCastModificationsBit = 10 };
 
-    bool NoDualCastModifications() const { return ((uiFlags >> kNoDualCastModificationsBit) & 1) != 0; }
+    bool NoDualCastModifications() const { return ((data_iFlags >> kNoDualCastModificationsBit) & 1) != 0; }
 
     char pad000[0x70];
-    unsigned int uiFlags;  // 70
+    unsigned int data_iFlags;  // 70
 };
 
 // src: PC_PDB_2019 (class names).  Reasoned layouts: only the members this function reads.
@@ -109,7 +109,7 @@ struct Object
 struct Record
 {
     uint8_t unk00[0x70];
-    uint32_t flags;
+    uint32_t data_iFlags;
 };
 
 struct Block
@@ -152,10 +152,10 @@ struct Block
     virtual float GetSecondaryAVWeight() = 0;
 
     uint8_t pad08[0x90];
-    void* primaryActorValue;
+    void* pWhichActorValue;
     uint8_t pada0[8];
-    void* secondaryActorValue;
-    float secondaryAVWeight;
+    void* pSecondaryActorValue;
+    float fSecondaryAVWeight;
     uint8_t padb4[4];
 };
 
@@ -168,12 +168,12 @@ bool DualValueModifierEffect_IsCausingRadDamage(Block* effect)
 {
     if (ActiveEffect_GetMagnitude(effect) > 0.0f) {
         Object& av = BSTSingletonImplicit_ActorValue_QInstance();
-        if (effect->primaryActorValue == av.currentActorValue)
+        if (effect->pWhichActorValue == av.currentActorValue)
             goto checkBase;
     }
 
     Record* setting = ActiveEffect_QEffectSetting(effect);
-    if (((uint8_t)(setting->flags >> 10) & 1) == 0) {
+    if (((uint8_t)(setting->data_iFlags >> 10) & 1) == 0) {
         float weight = effect->GetSecondaryAVWeight() * ActiveEffect_GetMagnitude(effect);
         if (weight <= 0.0f)
             goto fail;

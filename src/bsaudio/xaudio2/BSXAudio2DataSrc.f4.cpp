@@ -335,9 +335,9 @@ public:
         AutoScrapBuffer(uint64_t auiSize, uint64_t auiAlignment);
         ~AutoScrapBuffer();
 
-        void* GetPtr() const { return pData; }
+        void* GetPtr() const { return pPtr; }
 
-        void* pData;
+        void* pPtr;
     };
 };
 
@@ -379,36 +379,36 @@ namespace BSResource {
         {
             long previous;
             do {
-                previous = iFlags;
-            } while (_InterlockedCompareExchange(&iFlags, previous | auiFlags, previous) != previous);
+                previous = uiFlags;
+            } while (_InterlockedCompareExchange(&uiFlags, previous | auiFlags, previous) != previous);
         }
 
         void ClearFlags(uint32_t auiFlags)
         {
             long previous;
             do {
-                previous = iFlags;
-            } while (_InterlockedCompareExchange(&iFlags, previous & ~auiFlags, previous) != previous);
+                previous = uiFlags;
+            } while (_InterlockedCompareExchange(&uiFlags, previous & ~auiFlags, previous) != previous);
         }
 
-        bool IsWritable() const { return (iFlags & 1) != 0; }
+        bool IsWritable() const { return (uiFlags & 1) != 0; }
 
         void DecRef()
         {
-            long current = iFlags;
+            long current = uiFlags;
             long previous;
             long replacement;
             do {
                 previous = current;
                 replacement = previous - 0x1000;
-                current = _InterlockedCompareExchange(&iFlags, replacement, previous);
+                current = _InterlockedCompareExchange(&uiFlags, replacement, previous);
             } while (current != previous);
             if ((replacement & 0xfffff000) == 0)
                 delete this;
         }
 
         uint32_t uiTotalSize;   // 08
-        long iFlags;            // 0c
+        long uiFlags;            // 0c
     };
 
     template <class T>
@@ -480,10 +480,10 @@ namespace RiffFile {
 
     struct RiffMetaData {
         uint8_t pad00[0x20];
-        uint32_t uiDataOffset;      // 20
+        uint32_t uiDataIndex;      // 20
         uint32_t uiDataSize;        // 24
-        uint32_t uiDPDSOffset;      // 28
-        uint32_t uiDPDSCount;       // 2c
+        uint32_t uiDPDSIndex;      // 28
+        uint32_t uiDPDSPackets;       // 2c
         uint8_t pad30[8];
         uint8_t ucFlags;            // 38
         uint8_t pad39[7];
@@ -520,12 +520,12 @@ public:
     class SyncStreamFinder {
     public:
         SyncStreamFinder(const BSResource::ID& arID, BSResource::BSTSmartPointer<BSResource::Stream>& arStream)
-            : eResult(BSResource::ErrorCode(1)), pID(&arID), pStream(&arStream) {}
+            : ErrCode(BSResource::ErrorCode(1)), rName(&arID), rspStream(&arStream) {}
 
-        BSResource::ErrorCode eResult;
-        const BSResource::ID* pID;
-        BSResource::BSTSmartPointer<BSResource::Stream>* pStream;
-        uint32_t uiExt;
+        BSResource::ErrorCode ErrCode;
+        const BSResource::ID* rName;
+        BSResource::BSTSmartPointer<BSResource::Stream>* rspStream;
+        uint32_t uiFoundExt;
     };
 
     bool GetStreaming() const { return (iFlags >> 25) & 1; }
@@ -544,7 +544,7 @@ class BSXAudio2DataSrc : public BSAudioDataSrc<BSXAudio2DataSrc> {
 public:
     struct XAud2SoundBuffer {
         uint32_t uiSize;
-        void* pData;
+        void* pbBuffer;
     };
 
     bool DoQueuedSyncOpen(const BSResource::ID& arFileID);
@@ -567,12 +567,12 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(const BSResource::ID& arFileID)
     BSResource::BSTSmartPointer<BSResource::Stream> spstream;
     SyncStreamFinder finder(arFileID, spstream);
     BSAudioDataSrc_BSXAudio2DataSrc_PlatformExtensionsA.ForEach(finder);
-    if (finder.eResult == BSResource::RC_OK && *finder.pStream) {
+    if (finder.ErrCode == BSResource::RC_OK && *finder.rspStream) {
         if (spstream->Open() == BSResource::RC_OK) {
             uint32_t uiSize = spstream->uiTotalSize;
             if (uiSize > BSAudioManager_QInstance()->uiStreamingThreshold) {
-                if (finder.uiExt == BSXAudio2DataSrc_MusExt_AudID_uiExt || finder.uiExt == BSXAudio2DataSrc_WavExt_AudID_uiExt) {
-                    uint32_t uiMax = finder.uiExt == BSXAudio2DataSrc_MusExt_AudID_uiExt ? uiSize / 2500 + 0x30080 : 0x30000;
+                if (finder.uiFoundExt == BSXAudio2DataSrc_MusExt_AudID_uiExt || finder.uiFoundExt == BSXAudio2DataSrc_WavExt_AudID_uiExt) {
+                    uint32_t uiMax = finder.uiFoundExt == BSXAudio2DataSrc_MusExt_AudID_uiExt ? uiSize / 2500 + 0x30080 : 0x30000;
                     if (uiMax < uiSize)
                         uiSize = uiMax;
                 }
@@ -615,23 +615,23 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(const BSResource::ID& arFileID)
                 spstream->Close();
                 if (RiffData.ucFlags & 1) {
                     if (0x161 == XA2Format.wFormatTag) {
-                        uint32_t uiCount = RiffData.uiDPDSCount;
+                        uint32_t uiCount = RiffData.uiDPDSPackets;
                         if (!uiCount || !XA2Format.nBlockAlign || RiffData.uiDataSize / XA2Format.nBlockAlign != uiCount) {
                             bResult = false;
                             goto done;
                         }
                         bResult = true;
                         pDPDSArray = new uint32_t[uiCount];
-                        memcpy_s(pDPDSArray, RiffData.uiDPDSCount * sizeof(uint32_t), pData + RiffData.uiDPDSOffset, RiffData.uiDPDSCount * sizeof(uint32_t));
+                        memcpy_s(pDPDSArray, RiffData.uiDPDSPackets * sizeof(uint32_t), pData + RiffData.uiDPDSIndex, RiffData.uiDPDSPackets * sizeof(uint32_t));
                     }
-                    uiSize -= RiffData.uiDataOffset;
+                    uiSize -= RiffData.uiDataIndex;
                     if (RiffData.uiDataSize < uiSize)
                         uiSize = RiffData.uiDataSize;
                     if (GetStreaming())
                         uiSize -= uiSize % (XA2Format.nBlockAlign * 3);
                     LeadBuff.uiSize = uiSize;
-                    LeadBuff.pData = new char[uiSize];
-                    memcpy_s(LeadBuff.pData, uiSize, pData + RiffData.uiDataOffset, uiSize);
+                    LeadBuff.pbBuffer = new char[uiSize];
+                    memcpy_s(LeadBuff.pbBuffer, uiSize, pData + RiffData.uiDataIndex, uiSize);
                 }
             } else {
                 spstream->Close();
@@ -707,13 +707,13 @@ public:
     class PacketAlignedBuffer
     {
     public:
-        PacketAlignedBuffer(void* apBuffer, uint32_t auiSize) : uiStart(0), uiBufferSize(auiSize), pBuffer(apBuffer), uiRead(0), pCurrent(apBuffer) {}
+        PacketAlignedBuffer(void* apBuffer, uint32_t auiSize) : uiResultOffset(0), uiBufferSize(auiSize), pPacketBuffer(apBuffer), uiRead(0), pDataStart(apBuffer) {}
 
-        uint64_t uiStart;        // 00
+        uint64_t uiResultOffset;        // 00
         uint32_t uiBufferSize;   // 08
-        void* pBuffer;           // 10
+        void* pPacketBuffer;           // 10
         uint64_t uiRead;         // 18
-        void* pCurrent;          // 20
+        void* pDataStart;          // 20
     };
 
     virtual ~AsyncStream();
@@ -836,7 +836,7 @@ bool BSXAudio2DataSrc::DoStartAsyncOpen(const BSResource::ID& arFileID)
             const uint32_t uiBufferSize = uireadSize + 2 * spAsyncStream->uiMinPacketSize - uireadSize % spAsyncStream->uiMinPacketSize;
             AsyncBuffer.uiBufferSize = uiBufferSize;
             const uint64_t uiAllocSize = uiBufferSize;   // Q14: a 64-bit copy of the size for Allocate's 64-bit parameter; passing the 32-bit value directly widens it late (other registers)
-            AsyncBuffer.pBuffer = MemoryManager::Instance().Allocate(uiAllocSize, 0, false);
+            AsyncBuffer.pPacketBuffer = MemoryManager::Instance().Allocate(uiAllocSize, 0, false);
 
             BSResource::AsyncStream* pReadStream = spAsyncStream.pPtr;
             int iError;
@@ -867,24 +867,24 @@ namespace BSResource {
 class AsyncStream {
   public:
     struct PacketAlignedBuffer {
-        unsigned __int64 resultOffset;
-        unsigned bufferSize;
-        void* packetBuffer;
-        unsigned dataRequestSize, dataSize;
-        void* dataStart;
+        unsigned __int64 uiResultOffset;
+        unsigned uiBufferSize;
+        void* pPacketBuffer;
+        unsigned uiDataRequestSize, uiDataSize;
+        void* pDataStart;
         // A failed allocation skips construction and yields a null buffer.
         static void* operator new(size_t size) throw() { return operator_new(size); }
         __forceinline explicit PacketAlignedBuffer(unsigned bytes) {
             void* buffer = ourMalloc(bytes);
-            resultOffset = 0;
-            bufferSize = bytes;
-            packetBuffer = buffer;
-            dataStart = buffer;
-            dataRequestSize = dataSize = 0;
+            uiResultOffset = 0;
+            uiBufferSize = bytes;
+            pPacketBuffer = buffer;
+            pDataStart = buffer;
+            uiDataRequestSize = uiDataSize = 0;
         }
     };
     int startRead(PacketAlignedBuffer* buffer, unsigned __int64 size, unsigned __int64 offset) {
-        return (flags & 1) ? 1 : methods->startRead(this, buffer, size, offset);
+        return (uiFlags & 1) ? 1 : methods->startRead(this, buffer, size, offset);
     }
     struct Methods {
         void* streamMethods[7];
@@ -892,7 +892,7 @@ class AsyncStream {
         void* writeMethods[3];
         int (*wait)(AsyncStream*, unsigned __int64&, bool);
     }* methods;
-    unsigned totalSize, flags, minPacketSize;
+    unsigned uiTotalSize, uiFlags, uiMinPacketSize;
 };
 }
 typedef BSResource::AsyncStream::PacketAlignedBuffer PacketBuffer;
@@ -1039,7 +1039,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSXAudio2DataSrc_BSResour
 
 class BSXAudio2DataSrc {
     void* audioMethods;
-    unsigned refCount, flags;
+    unsigned uiRefCount, uiFlags;
     BSResource::AsyncStream* spAsyncStream;
     void* pExtPayload;
     RiffFile::XAudio2CompatibleFormat XA2Format;
@@ -1052,8 +1052,8 @@ class BSXAudio2DataSrc {
   public:
     bool DoTestAsyncOpenReady();
 };
-struct FuzHeader {
-    unsigned type, version, lipSize;
+struct BSExternalAudioIO_LipVoiceHeader {
+    unsigned uiMagic, uiVersion, uiLipSize;
 };
 
 // src: PC_PDB_2019 0x141af6570
@@ -1062,25 +1062,25 @@ bool BSXAudio2DataSrc::DoTestAsyncOpenReady() {
     if (spAsyncStream && !spAsyncStream->methods->wait(spAsyncStream, uiread, false)) {
         switch (eAsyncState) {
         case ReadHead: {
-            if (AsyncBuffer.dataRequestSize < spAsyncStream->totalSize) {
-                flags &= ~(1u << 24);
-                flags |= 1u << 25;
+            if (AsyncBuffer.uiDataRequestSize < spAsyncStream->uiTotalSize) {
+                uiFlags &= ~(1u << 24);
+                uiFlags |= 1u << 25;
             } else {
-                flags &= ~(1u << 25);
-                flags |= 1u << 24;
+                uiFlags &= ~(1u << 25);
+                uiFlags |= 1u << 24;
             }
-            FuzHeader* plvhdr = static_cast<FuzHeader*>(AsyncBuffer.dataStart);
-            if (plvhdr->type == 0x455a5546 || plvhdr->type == 0x46555a45) {
-                unsigned skip = plvhdr->lipSize + sizeof(FuzHeader);
-                AsyncBuffer.dataStart = static_cast<char*>(AsyncBuffer.dataStart) + skip;
-                AsyncBuffer.dataRequestSize -= skip;
+            BSExternalAudioIO_LipVoiceHeader* plvhdr = static_cast<BSExternalAudioIO_LipVoiceHeader*>(AsyncBuffer.pDataStart);
+            if (plvhdr->uiMagic == 0x455a5546 || plvhdr->uiMagic == 0x46555a45) {
+                unsigned skip = plvhdr->uiLipSize + sizeof(BSExternalAudioIO_LipVoiceHeader);
+                AsyncBuffer.pDataStart = static_cast<char*>(AsyncBuffer.pDataStart) + skip;
+                AsyncBuffer.uiDataRequestSize -= skip;
             }
             eAsyncState = Ready;
             unsigned uibytesParsed = 0;
-            RiffFile_ScanRiff(AsyncBuffer.dataStart, AsyncBuffer.dataRequestSize, 0, RiffData, uibytesParsed);
-            unsigned tail = RiffData.valid() ? spAsyncStream->totalSize - uibytesParsed : 0;
+            RiffFile_ScanRiff(AsyncBuffer.pDataStart, AsyncBuffer.uiDataRequestSize, 0, RiffData, uibytesParsed);
+            unsigned tail = RiffData.valid() ? spAsyncStream->uiTotalSize - uibytesParsed : 0;
             if (tail > RiffFile_QRiffChunkHeaderSize()) {
-                unsigned packet = spAsyncStream->minPacketSize;
+                unsigned packet = spAsyncStream->uiMinPacketSize;
                 unsigned size = (2 * packet - tail % packet) + tail;
                 PacketBuffer* pbuf = new PacketBuffer(size);
                 if (!spAsyncStream->startRead(pbuf, tail, uibytesParsed)) {
@@ -1095,7 +1095,7 @@ bool BSXAudio2DataSrc::DoTestAsyncOpenReady() {
                         BSTScatterTableBase_Rehash_BSXAudio2DataSrc(&TailReadMap_at_8);
                     eAsyncState = ReadTail;
                 } else {
-                    ourFree_BGSProcedureRange(pbuf->packetBuffer);
+                    ourFree_BGSProcedureRange(pbuf->pPacketBuffer);
                     operator_delete_BGSAIWorldLocation(pbuf);
                     RiffData.invalidate();
                 }
@@ -1107,9 +1107,9 @@ bool BSXAudio2DataSrc::DoTestAsyncOpenReady() {
             PacketBuffer* pbuf;
             if (TailReadMap_at_8.get(this, pbuf)) {
                 unsigned uitailBytesParsed;
-                RiffFile_ScanRiff(pbuf->dataStart, pbuf->dataRequestSize,
-                              spAsyncStream->totalSize - pbuf->dataRequestSize, RiffData, uitailBytesParsed);
-                ourFree_BGSProcedureRange(pbuf->packetBuffer);
+                RiffFile_ScanRiff(pbuf->pDataStart, pbuf->uiDataRequestSize,
+                              spAsyncStream->uiTotalSize - pbuf->uiDataRequestSize, RiffData, uitailBytesParsed);
+                ourFree_BGSProcedureRange(pbuf->pPacketBuffer);
                 operator_delete_BGSAIWorldLocation(pbuf);
                 TailReadMap_at_8.remove(this);
             } else {

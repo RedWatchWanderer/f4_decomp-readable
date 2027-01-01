@@ -58,7 +58,7 @@ namespace ns_CombatAnimation_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -70,11 +70,11 @@ bool CombatAnimation_lambda_4b841932_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -413,8 +413,8 @@ void CombatAnimation::CanExecute()
 namespace ns_CombatAnimation_GetEventData {
 struct CombatAnimation
 {
-    uint8_t header[0x60];
-    uint8_t table[0x8];  // 0x60
+    uint8_t ActionData[0x60];
+    uint8_t ClipData_pScrapHeap[0x8];  // 0x60
 
     bool CombatAnimation_LoadClipData();
     bool CombatAnimation_GetEventData(void* key, void* value);
@@ -426,7 +426,7 @@ bool AnimationSystemUtils_GetEventTimeFromClipData(void* table, void* key, void*
 bool CombatAnimation::CombatAnimation_GetEventData(void* arEvent, void* arfTime)
 {
     if (CombatAnimation_LoadClipData())
-        return AnimationSystemUtils_GetEventTimeFromClipData(table, arEvent, arfTime, 0);
+        return AnimationSystemUtils_GetEventTimeFromClipData(ClipData_pScrapHeap, arEvent, arfTime, 0);
     return false;
 }
 }   // namespace ns_CombatAnimation_GetEventData
@@ -465,7 +465,7 @@ template <class T>
 class BSScrapArray
 {
 public:
-    T* pData;
+    T* pScrapHeap;
 };
 
 namespace AnimationSystemUtils
@@ -479,7 +479,7 @@ namespace AnimationSystemUtils
 struct TESActionData
 {
     void* vtable;                   // 00
-    TESObjectREFR* pSource;         // 08
+    TESObjectREFR* spRef;         // 08
     char unk10[0x60 - 0x10];
 };
 
@@ -503,7 +503,7 @@ bool CombatAnimation::GetEventData(const BSFixedString& arEvent, float& arfTime,
     if (LoadClipData()) {
         if (AnimationSystemUtils::GetEventTimeFromClipData(ClipData, arEvent, arfTime, false)) {
             AnimationSystemUtils::GetTranslationFromClipData(ClipData, arfTime, arTranslation);
-            arTranslation *= ActionData.pSource->GetScale();
+            arTranslation *= ActionData.spRef->GetScale();
             bResult = true;
         }
     }
@@ -576,7 +576,7 @@ public:
 
 private:
     uint8_t pad00[8];
-    TESObjectREFR* reference;
+    TESObjectREFR* ActionData_spRef;
     uint8_t pad10[0x50];
     AnimationSystemUtils::BSScrapArray clipData;
     uint8_t pad80[8];
@@ -598,7 +598,7 @@ bool CombatAnimation::GetTranslationForDistance(float afDistance, float& arfTime
         if (AnimationSystemUtils_GetAnimationTimeForDistance(clipData, afDistance, arfTime)) {
             AnimationSystemUtils_GetTranslationFromClipData(clipData, arfTime, arTranslation);
 
-            float scale = TESObjectREFR_GetScale(reference);
+            float scale = TESObjectREFR_GetScale(ActionData_spRef);
             arTranslation.x *= scale;
             arTranslation.y *= scale;
             arTranslation.z *= scale;
@@ -818,10 +818,10 @@ struct SearchState;
 
 struct SearchBounds
 {
-    const float* centerX;
-    const float* centerY;
-    const float* centerZ;
-    const float* radius;
+    const float* afMinDistance;
+    const float* afMaxDistance;
+    const float* afDirection;
+    const float* afDirectionThreshold;
 };
 
 bool CombatAnimation_FindAnimation_lambda_a537aee3(SearchState* search, const SearchBounds& bounds);
@@ -837,8 +837,8 @@ bool CombatAnimation_FindAnimation_float(SearchState* search, float afMinDistanc
 namespace ns_CombatAnimation_Execute_Actor_ANIM {
 
 struct ClipData {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pClipData;
+    uint64_t pAnimData;
     uint64_t unk10;
     uint64_t unk18;
 };
@@ -851,26 +851,26 @@ struct BSScrapArrayAllocator {
     uint32_t unk14;
 };
 
-struct Anim {
+struct CombatAnimation {
     void** vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    void* reference;
+    uint64_t ActionData_spRef;
+    uint64_t ActionData_spTargetRef;
+    void* ActionData_pAction;
     uint64_t unk20;
     BSFixedString name1;
-    BSFixedString name2;
-    uint32_t flags;
+    BSFixedString ActionData_TargetAnimEvent;
+    uint32_t ActionData_iResult;
     uint32_t unk3c;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint32_t unk50;
+    uint64_t ActionData_pSequence;
+    uint64_t ActionData_pAnimObjIdle;
+    uint32_t ActionData_uiSequenceIndex;
     uint32_t unk54;
-    uint32_t unk58;
+    uint32_t ActionData_uiFlags;
     uint32_t unk5c;
     BSScrapArrayAllocator allocator;
     BSTArrayBase arrayBase;
     uint32_t unk7c;
-    uint32_t unk80;
+    uint32_t eState;
 };
 
 struct Object2 {
@@ -882,7 +882,7 @@ extern void* BGSActionData_vftable[];
 extern void* TESActionData_vftable[];
 extern int32_t pCombatAnimationActionArray[];
 
-void ActionInput_ctor(Anim* self, uint32_t priority, void* actor, void* action, void* target, uint32_t data);
+void ActionInput_ctor(CombatAnimation* self, uint32_t priority, void* actor, void* action, void* target, uint32_t data);
 void BSFixedString_ctor(BSFixedString* self);
 void BSFixedString_dtor(BSFixedString* self);
 void* BSTArrayBase_ctor(BSTArrayBase*);
@@ -890,32 +890,32 @@ void BSTArrayBase_dtor(BSTArrayBase* self);
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 void AnimationSystemUtils_UtilsClipData_dtor(ClipData* self);
 Object2* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-void ActionInput_dtor(Anim* self);
+void ActionInput_dtor(CombatAnimation* self);
 
-typedef bool (*ExecuteFn)(Anim* self);
+typedef bool (*ExecuteFn)(CombatAnimation* self);
 
 // src: PC_PDB_2019 0x140ffa0d0
 bool CombatAnimation_Execute_Actor(Actor* apActor, int aeAnim, uint32_t aActionData)
 {
-    Anim anim;
+    CombatAnimation anim;
     ActionInput_ctor(&anim, ActionInput::AP_TRY, apActor, 0, 0, aActionData);
     BSFixedString_ctor(&anim.name1);
-    BSFixedString_ctor(&anim.name2);
+    BSFixedString_ctor(&anim.ActionData_TargetAnimEvent);
 
     __m128 zeroVector = _mm_setzero_ps();
-    anim.flags = 0;
-    _mm_store_si128((__m128i*)&anim.unk40, _mm_castps_si128(zeroVector));
+    anim.ActionData_iResult = 0;
+    _mm_store_si128((__m128i*)&anim.ActionData_pSequence, _mm_castps_si128(zeroVector));
     _mm_store_si128((__m128i*)&anim.allocator, _mm_castps_si128(zeroVector));
-    anim.unk50 = 0;
-    anim.unk58 = 0;
+    anim.ActionData_uiSequenceIndex = 0;
+    anim.ActionData_uiFlags = 0;
     anim.allocator.uiAllocSize = 0;
     anim.vtable = TESActionData_vftable;
     BSTArrayBase_ctor(&anim.arrayBase);
 
     int32_t index = pCombatAnimationActionArray[aeAnim];
-    anim.unk80 = 0;
+    anim.eState = 0;
     Object2* manager = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-    anim.reference = manager->objects[index];
+    anim.ActionData_pAction = manager->objects[index];
 
     bool executed = reinterpret_cast<TESActionData*>(&anim)->DoIt();
 
@@ -935,7 +935,7 @@ bool CombatAnimation_Execute_Actor(Actor* apActor, int aeAnim, uint32_t aActionD
 
     BSTArrayBase_dtor(&anim.arrayBase);
     anim.vtable = BGSActionData_vftable;
-    BSFixedString_dtor(&anim.name2);
+    BSFixedString_dtor(&anim.ActionData_TargetAnimEvent);
     BSFixedString_dtor(&anim.name1);
     ActionInput_dtor(&anim);
     return executed;
@@ -989,11 +989,11 @@ protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data aData);
 
 public:
-    TESObjectREFR* pSource;         // 08
-    TESObjectREFR* pTarget;         // 10
+    TESObjectREFR* spRef;         // 08
+    TESObjectREFR* spTargetRef;         // 10
     BGSAction* pAction;             // 18
     ACTIONPRIORITY ePriority;       // 20
-    Data kData;                     // 24
+    Data ActionData;                     // 24
 };
 
 // Reasoned: the animation events and sequence an action resolved to, as a second base without a vtable.
@@ -1001,13 +1001,13 @@ class TESIdleForm;
 class ActionOutput
 {
 public:
-    ActionOutput() : uiResult(0), pSequence(0), pAnimData(0), uiSequenceIndex(0) {}
+    ActionOutput() : iResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0) {}
 
-    BSFixedString strAnimEvent;         // 00
-    BSFixedString strTargetAnimEvent;   // 08
-    unsigned int uiResult;              // 10
+    BSFixedString AnimEvent;         // 00
+    BSFixedString TargetAnimEvent;   // 08
+    unsigned int iResult;              // 10
     TESIdleForm* pSequence;                    // 18
-    TESIdleForm* pAnimData;                    // 20
+    TESIdleForm* pAnimObjIdle;                    // 20
     unsigned int uiSequenceIndex;       // 28
 };
 
@@ -1065,12 +1065,12 @@ class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiBufferSize(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
     void Deallocate();
 
     ScrapHeap* pScrapHeap;           // 00
     void* pBuffer;              // 08
-    unsigned int uiBufferSize;  // 10
+    unsigned int uiAllocSize;  // 10
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray);   // BSTArrayBase::BSTArrayBase
@@ -1176,7 +1176,7 @@ private:
 class Actor {
 public:
     unsigned char referenceData[0xd0];
-    NiPoint3A position;
+    NiPoint3A data_Location;
 };
 
 class CombatAnimation;
@@ -1202,7 +1202,7 @@ protected:
     }
 
     unsigned char actionData[8];
-    Actor* actor;
+    Actor* ActionData_spRef;
     unsigned char animationData[0x78];
 };
 
@@ -1211,8 +1211,8 @@ public:
     bool FindAnimation(float minDistance, float maxDistance, float directionAngle, float maxAngleDelta);
 
 private:
-    NiPoint3 direction;
-    NiPoint3 destination;
+    NiPoint3 MovementVector;
+    NiPoint3 EndLocation;
 };
 
 extern "C" const NiPoint3 NiPoint3_ZERO;
@@ -1221,7 +1221,7 @@ extern "C" const NiPoint3 NiPoint3_ZERO;
 bool CombatMovementAnimation::FindAnimation(float afMinDistance, float afMaxDistance, float afDirection, float afDirectionThreshold)
 {
     const bool bresult = SelectAnimation(afMinDistance, afMaxDistance, afDirection, afDirectionThreshold);
-    destination = bresult ? actor->position + direction * GetDistance()
+    EndLocation = bresult ? ActionData_spRef->data_Location + MovementVector * GetDistance()
                         : NiPoint3(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
     return bresult;
 }
@@ -1276,18 +1276,18 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 afMinDistance;
+	unsigned __int64 afMaxDistance;
+	unsigned __int64 afDirection;
+	unsigned __int64 afDirectionThreshold;
 };
 
 Object* CombatAnimation_lambda_a537aee3_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	apThis->u0 = auiArg1;
-	apThis->u8 = auiArg2;
-	apThis->u18 = auiArg4;
-	apThis->u10 = auiArg3;
+	apThis->afMinDistance = auiArg1;
+	apThis->afMaxDistance = auiArg2;
+	apThis->afDirectionThreshold = auiArg4;
+	apThis->afDirection = auiArg3;
 	return apThis;
 }
 
@@ -1360,7 +1360,7 @@ namespace ns_CombatAnimation_lambda_316b6163_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1372,11 +1372,11 @@ bool CombatAnimation_lambda_316b6163_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1411,15 +1411,15 @@ struct Entry
     uint8_t unk00[0x20];
 };
 
-struct Owner
+struct BSTArray
 {
-    void* unk00;
-    Entry* entries;
+    void* pScrapHeap;
+    Entry* pBuffer;
 };
 
-void BSTArray_ConstructItems_AnimationSystemUtils(Owner* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
+void BSTArray_ConstructItems_AnimationSystemUtils(BSTArray* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
-    Entry* entry = &owner->entries[aiStartIndex];
+    Entry* entry = &owner->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (entry != 0)
@@ -1520,7 +1520,7 @@ class BGSActionData
 {
 public:
     uint8_t unk00[0x28];
-    BSFixedString idleName;
+    BSFixedString AnimEvent;
     uint8_t unk30[0x60 - 0x30];
 };
 
@@ -1537,10 +1537,10 @@ class CombatAnimation
 public:
     struct Finder
     {
-        float* a;
-        float* b;
-        float* c;
-        float* d;
+        float* afMinDistance;
+        float* afMaxDistance;
+        float* afDirection;
+        float* afDirectionThreshold;
     };
 
     bool CombatAnimation_FindAnimation_lambda_a537aee3(const Finder& arFunctor) throw();
@@ -1574,10 +1574,10 @@ bool CombatAnimation::CombatAnimation_FindAnimation_lambda_a537aee3(const Finder
         }
         for (uint32_t i = 0; i < idleArray.base.size && !bFound; i++)
         {
-            ActionData.idleName = idleArray[i]->name;
+            ActionData.AnimEvent = idleArray[i]->name;
             ClipData.clear();
             eState = 0;
-            bFound = CheckAnimation(*arFunctor.a, *arFunctor.b, *arFunctor.c, *arFunctor.d);
+            bFound = CheckAnimation(*arFunctor.afMinDistance, *arFunctor.afMaxDistance, *arFunctor.afDirection, *arFunctor.afDirectionThreshold);
         }
     }
     return bFound;
@@ -1604,7 +1604,7 @@ class BSTArray
 {
 public:
     Allocator _allocator;   // 00
-    uint32_t uiSize;        // 18
+    uint32_t iSize;        // 18
 };
 
 namespace BSRandom
@@ -1618,7 +1618,7 @@ namespace BSRandom
 template <class T, class Allocator>
 void Shuffle(BSTArray<T, Allocator>& arArray)
 {
-    uint32_t uiSize = arArray.uiSize;
+    uint32_t uiSize = arArray.iSize;
     if (uiSize > 1)
     {
         for (uint32_t i = uiSize - 1; i > 0; --i)
@@ -1655,17 +1655,17 @@ namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_CombatAnimation {
 // Zeroes the three plain fields and constructs the embedded array.
 // src: reasoned name (list constructor)
 
-struct PointerListB {
-    void* unk00;                      // 0x00
+struct BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;                      // 0x00
     BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
     BSTArrayBase base;                // 0x18 size
 };
 
 void* BSTArrayBase_ctor(BSTArrayBase* base);
 
-PointerListB* BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_CombatAnimation(PointerListB* self)
+BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator* BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_CombatAnimation(BSTArray_TESIdleForm_ptr_BSScrapArrayAllocator* self)
 {
-    self->unk00 = 0;
+    self->pScrapHeap = 0;
     self->allocator.data = 0;
     self->allocator.capacity = 0;
     BSTArrayBase_ctor(&self->base);
@@ -1685,22 +1685,22 @@ struct Functor {
     void* m_allocator;
 };
 
-struct Array {
-    uint64_t m_o00;
-    uint8_t* m_o08;
-    uint32_t m_o10;
+struct BSTArray {
+    uint64_t pScrapHeap;
+    uint8_t* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t m_o14;
     uint8_t m_o18[8];
 };
 
-uint32_t BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add(Array* a_this, const void* aValue) {
+uint32_t BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_Add(BSTArray* a_this, const void* aValue) {
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.m_allocator = a_this;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(a_this->m_o18, &functor, a_this->m_o10, 0x20);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(a_this->m_o18, &functor, a_this->uiAllocSize, 0x20);
     functor.vftable = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != 0xFFFFFFFF) {
-        uint8_t* elem = a_this->m_o08 + (static_cast<uint64_t>(iindex) << 5);
+        uint8_t* elem = a_this->pBuffer + (static_cast<uint64_t>(iindex) << 5);
         if (elem) {
             AnimationSystemUtils_UtilsClipData_ctor(elem, aValue);
         }

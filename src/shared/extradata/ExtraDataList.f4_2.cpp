@@ -194,14 +194,14 @@ public:
 };
 
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
-class ObjectRefHandle {
+class BSPointerHandle_TESObjectREFR {
 public:
-    ObjectRefHandle(const ObjectRefHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& arHandle) : iBits(arHandle.iBits) {}
 
-    bool operator==(unsigned int auiHandle) const { return uiHandle == auiHandle; }
-    operator bool() const { return uiHandle != 0; }
+    bool operator==(unsigned int auiHandle) const { return iBits == auiHandle; }
+    operator bool() const { return iBits != 0; }
 
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;  // the null reference handle value
@@ -210,7 +210,7 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;  // the null reference ha
 class BSExtraData {
 public:
     BSExtraData() : pNext(nullptr) {}
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -218,7 +218,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
@@ -228,7 +228,7 @@ public:
     virtual ~ExtraEnableStateParent();
 
     char pad18[0x1c - 0x18];
-    ObjectRefHandle hParent;  // 1C
+    BSPointerHandle_TESObjectREFR hParent;  // 1C
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
@@ -239,21 +239,21 @@ class ExtraDataList {
 public:
     BSExtraData* AddExtra(BSExtraData* apExtra);
     bool RemoveExtra(uint8_t aeType);
-    void SetEnableStateParent(ObjectRefHandle ahParent);
+    void SetEnableStateParent(BSPointerHandle_TESObjectREFR ahParent);
 };
 
 // src: PC_PDB_2019 0x14008bf90
-void ExtraDataList::SetEnableStateParent(ObjectRefHandle ahParent)
+void ExtraDataList::SetEnableStateParent(BSPointerHandle_TESObjectREFR ahParent)
 {
     ScopedMemoryContext context(94);
     if (ahParent) {
         ExtraEnableStateParent* pExtra =
             static_cast<ExtraEnableStateParent*>(ExtraDataList_GetExtraData(this, kExtraData_EnableStateParent));
         if (pExtra) {
-            pExtra->hParent.uiHandle = ahParent.uiHandle;
+            pExtra->hParent.iBits = ahParent.iBits;
         } else {
             pExtra = new ExtraEnableStateParent;
-            pExtra->hParent.uiHandle = ahParent.uiHandle;
+            pExtra->hParent.iBits = ahParent.iBits;
             AddExtra(pExtra);
         }
     } else {
@@ -342,7 +342,7 @@ void BSSimpleList_REF_ACTIVATE_DATA_dtor(BSSimpleList<REF_ACTIVATE_DATA*>* apNod
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -350,7 +350,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
@@ -387,7 +387,7 @@ public:
 
     BSExtraData* pHead;
     BSExtraData** ppTail;
-    uint8_t* pPresence;
+    uint8_t* pFlags;
 };
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout.
@@ -396,8 +396,8 @@ public:
     void RemoveActivateRefChild(TESObjectREFR* apRef);
 
     uint64_t uiRefCount;     // 00
-    BaseExtraList kExtraList;  // 08
-    BSReadWriteLock kLock;     // 20
+    BaseExtraList ExtraData;  // 08
+    BSReadWriteLock ExtraRWLock;     // 20
 };
 
 // src: PC_PDB_2019 0x14008f260
@@ -436,8 +436,8 @@ void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apRef)
         }
     }
     if (!pList->m_pkNext && !pList->m_item) {
-        BSAutoWriteLock kLocker(&kLock);
-        BSExtraData* pRemoved = kExtraList.UnlinkExtra(pExtra->ucType);
+        BSAutoWriteLock kLocker(&ExtraRWLock);
+        BSExtraData* pRemoved = ExtraData.UnlinkExtra(pExtra->cEtype);
         if (pRemoved) {
             delete pRemoved;
         }
@@ -528,7 +528,7 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;  // the null reference ha
 class BSExtraData {
 public:
     BSExtraData() : pNext(nullptr), usFlags(0) {}
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -536,14 +536,14 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class ExtraSceneData : public BSExtraData {
 public:
-    explicit ExtraSceneData(BGSScene* apScene) { ucType = kExtraData_SceneData; pScene = apScene; }
+    explicit ExtraSceneData(BGSScene* apScene) { cEtype = kExtraData_SceneData; pScene = apScene; }
     virtual ~ExtraSceneData();
 
     BGSScene* pScene;  // 18
@@ -616,7 +616,7 @@ enum EXTRA_DATA_TYPE {
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -624,7 +624,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)

@@ -52,8 +52,8 @@ struct PathingRequestFly
 
 struct PathingRequestFlyOrbit : PathingRequestFly
 {
-    float radius;
-    uint32_t orbitDirection;
+    float fRadius;
+    uint32_t eDirection;
 
     PathingRequestFlyOrbit* PathingRequestFlyOrbit_ctor_float(float orbitRadius, uint32_t direction);
 };
@@ -65,8 +65,8 @@ PathingRequestFlyOrbit* PathingRequestFlyOrbit::PathingRequestFlyOrbit_ctor_floa
 {
     PathingRequestFly_ctor(this);
     dispatch = PathingRequestFlyOrbit_vftable;
-    radius = afRadius;
-    orbitDirection = aeDirection;
+    fRadius = afRadius;
+    eDirection = aeDirection;
     return this;
 }
 }   // namespace ns_PathingRequestFlyOrbit_ctor_float
@@ -85,16 +85,16 @@ public:
     void PathingRequestFly_ctor_2(const PathingRequestFlyOrbit& a_other);
 
     unsigned char pad008[0x158];
-    unsigned int orbitA;
-    unsigned int orbitB;
+    unsigned int fRadius;
+    unsigned int eDirection;
 };
 
 PathingRequestFlyOrbit* PathingRequestFlyOrbit::PathingRequestFlyOrbit_ctor_2(const PathingRequestFlyOrbit& aRequest)
 {
     PathingRequestFly_ctor_2(aRequest);
     this->PathingRequestFlyOrbit::~PathingRequestFlyOrbit();
-    orbitA = aRequest.orbitA;
-    orbitB = aRequest.orbitB;
+    fRadius = aRequest.fRadius;
+    eDirection = aRequest.eDirection;
     return this;
 }
 }   // namespace ns_PathingRequestFlyOrbit_ctor_2
@@ -120,8 +120,8 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x160];
-	unsigned int u160;
-	unsigned int u164;
+	unsigned int fRadius;
+	unsigned int eDirection;
 };
 
 struct Arg1
@@ -135,8 +135,8 @@ void PathingRequestFly_CopyTo();
 
 void PathingRequestFlyOrbit_CopyTo(Object* apThis, Arg1* apArg1)
 {
-	apArg1->u160 = apThis->u160;
-	apArg1->u164 = apThis->u164;
+	apArg1->u160 = apThis->fRadius;
+	apArg1->u164 = apThis->eDirection;
 	PathingRequestFly_CopyTo();
 }
 
@@ -189,16 +189,16 @@ public:
     void SaveToStream(BSPathingStreamWrite* stream);
 
     uint8_t unknown000[0x160];
-    float orbitRadius;
-    uint32_t orbitDirection;
+    float fRadius;
+    uint32_t eDirection;
 };
 
 // src: RTTI (PathingRequestFlyOrbit, virtual function slot 3); reasoned name
 void PathingRequestFlyOrbit::SaveToStream(BSPathingStreamWrite* arStream)
 {
     PathingRequestFly_Write(this, arStream);
-    arStream->WriteFloat(orbitRadius);
-    arStream->WriteUInt32(orbitDirection);
+    arStream->WriteFloat(fRadius);
+    arStream->WriteUInt32(eDirection);
 }
 }   // namespace ns_PathingRequestFlyOrbit_Write
 
@@ -327,7 +327,7 @@ struct PathingFactory {
 
 struct PathingFactoryManager {
     uint8_t field_0[0x618];
-    void* registry;
+    void* pTable;
 };
 
 struct PathingFactoryInstance {
@@ -354,7 +354,7 @@ PathingFactory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyOrb
     PathingFactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     uint32_t bucket = hash;
-    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &aiIdentifier, &owner, &inserted)) {
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->pTable, bucket, &aiIdentifier, &owner, &inserted)) {
         BSTScatterTableBase_Rehash_BSPathingRequest_64(manager);
     }
     factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_PathingRequestFlyOrbit;

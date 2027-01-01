@@ -97,21 +97,21 @@ TESObjectCELL* BGSWorldLocation::BGSWorldLocation_GetCell() const
 // @f4 0x140390d00  shared/tesforms/world/BGSWorldLocation.cpp:67
 struct Node {
     uint8_t unk00[0x1a];
-    uint8_t type;
+    uint8_t cFormType;
 };
 
 struct Holder {
     uint8_t unk00[0x10];
-    Node* node;
+    Node* pSpace;
 };
 
 extern "C" bool BGSWorldLocation_GetCellOrWorld(Holder* self, Node** outA, Node** outB)
 {
-    Node* node = self->node;
+    Node* node = self->pSpace;
     if (node == nullptr) {
         return false;
     }
-    uint32_t type = node->type;
+    uint32_t type = node->cFormType;
     if (type == 0x4A) {
         *outB = node;
         *outA = nullptr;
@@ -166,7 +166,7 @@ struct SpacePosition
     float y;
     float z;
     uint32_t unk0C;
-    void* space;
+    void* pSpace;
 
     float BGSWorldLocation_GetDistanceSquared(const SpacePosition& arWorldLocation) const;
 };
@@ -174,7 +174,7 @@ struct SpacePosition
 // Squared distance to another position in the same space; FLT_MAX across spaces.
 float SpacePosition::BGSWorldLocation_GetDistanceSquared(const SpacePosition& arWorldLocation) const
 {
-    if (space != arWorldLocation.space)
+    if (pSpace != arWorldLocation.pSpace)
         return FLT_MAX;
     float dx = arWorldLocation.x - x;
     float dy = arWorldLocation.y - y;
@@ -192,13 +192,13 @@ struct Position
 {
     float x, y, z;
     float pad0c;
-    void* cell;             // 0x10
+    void* pSpace;             // 0x10
 };
 
 
 float BGSWorldLocation_GetModifiedDistanceSquared(const Position* a, const Position* arWorldLocation, const Vec3* arCoordMult)
 {
-    if (a->cell != arWorldLocation->cell)
+    if (a->pSpace != arWorldLocation->pSpace)
         return FLT_MAX;
     float dx = (arWorldLocation->x - a->x) * arCoordMult->x;
     float dy = (arWorldLocation->y - a->y) * arCoordMult->y;
@@ -210,8 +210,8 @@ float BGSWorldLocation_GetModifiedDistanceSquared(const Position* a, const Posit
 struct Buffer {
     uint8_t pad0[0x8];
     uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
 };
 
 struct Vec3Holder {
@@ -219,7 +219,7 @@ struct Vec3Holder {
     float y;
     float z;
     uint32_t unused;
-    void* next;
+    void* pSpace;
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(Buffer*, uint32_t);
@@ -230,16 +230,16 @@ void BGSWorldLocation_SaveGame(Vec3Holder* src, Buffer* buf)
     float x = src->x;
     float y = src->y;
     float z = src->z;
-    uint32_t newSize = buf->size + 12;
-    if (newSize > buf->capacity) {
+    uint32_t newSize = buf->iBufferPosition + 12;
+    if (newSize > buf->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(buf, newSize);
     }
-    float* dst = (float*)(buf->data + buf->size);
+    float* dst = (float*)(buf->data + buf->iBufferPosition);
     dst[0] = x;
     dst[1] = y;
     dst[2] = z;
-    buf->size = newSize;
-    BGSSaveGameBuffer_SaveFormID_TESForm(buf, src->next, 0);
+    buf->iBufferPosition = newSize;
+    BGSSaveGameBuffer_SaveFormID_TESForm(buf, src->pSpace, 0);
 }
 
 // @f4 0x140390fa0  shared/tesforms/world/BGSWorldLocation.cpp:208
@@ -250,7 +250,7 @@ void BGSWorldLocation_SaveGame(Vec3Holder* src, Buffer* buf)
 struct SavedForm
 {
     unsigned char pad00[0x1a];
-    unsigned char formType;
+    unsigned char cFormType;
     unsigned char pad1b[0x25];
     unsigned char flags;
 };
@@ -268,7 +268,7 @@ struct SavedFormRecord
     void BGSWorldLocation_LoadGame(SaveBuffer* a_buffer);
 
     unsigned char data[0x10];
-    SavedForm* form;
+    SavedForm* pSpace;
 };
 
 void SavedFormRecord::BGSWorldLocation_LoadGame(SaveBuffer* a_buffer)
@@ -277,9 +277,9 @@ void SavedFormRecord::BGSWorldLocation_LoadGame(SaveBuffer* a_buffer)
     unsigned int formID = 0;
     a_buffer->BGSLoadGameBuffer_LoadFormID(&formID);
     SavedForm* loaded = TESForm_GetFormByNumericID(formID);
-    form = loaded;
+    pSpace = loaded;
     if (loaded) {
-        unsigned int type = loaded->formType;
+        unsigned int type = loaded->cFormType;
         switch (type) {
         case 0x3f:
             if (loaded->flags & 1) {
@@ -289,7 +289,7 @@ void SavedFormRecord::BGSWorldLocation_LoadGame(SaveBuffer* a_buffer)
         case 0x4a:
             return;
         }
-        form = 0;
+        pSpace = 0;
     }
 }
 

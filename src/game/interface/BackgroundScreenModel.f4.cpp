@@ -39,7 +39,7 @@ class NiAVObject
 {
 public:
     void** vtable;           // 0x00
-    volatile long refCount;  // 0x08
+    volatile long m_uiRefCount;  // 0x08
     char m_kObjectNet[0x30]; // 0x10: name, controller list, extra data, parent
     NiTransform m_kLocal;    // 0x3C
 
@@ -104,10 +104,10 @@ public:
         if (pOld != apObject)
         {
             if (apObject)
-                _InterlockedIncrement(&apObject->refCount);
+                _InterlockedIncrement(&apObject->m_uiRefCount);
             m_pObject = apObject;
             if (pOld) {
-                const long lCount = _InterlockedDecrement(&pOld->refCount);
+                const long lCount = _InterlockedDecrement(&pOld->m_uiRefCount);
                 if (lCount == 0)
                     reinterpret_cast<DeleteThisFn2>(pOld->vtable[1])(pOld);
             }
@@ -119,20 +119,20 @@ public:
 };
 
 // src: PDB 1.10.155
-struct ModelEntryData
+struct NiPointer_NiNode
 {
     NiNode* m_pObject;  // 0x00
 };
 
-struct ModelEntry
+struct BSResource_Entry
 {
     char m_kUnk00[0x20];
-    ModelEntryData Data;  // 0x20
+    NiPointer_NiNode Data;  // 0x20
 };
 
-struct ModelHandle
+struct BSResource_RHandleType
 {
-    ModelEntry* pEntry;  // 0x00
+    BSResource_Entry* pEntry;  // 0x00
 };
 
 // src: PC_PDB_2019 0x1409e5c90
@@ -143,8 +143,8 @@ protected:
 
 private:
     char m_kSingleton[8];          // 0x00
-    ModelHandle hModel;            // 0x08
-    ModelHandle hModelTranslucent; // 0x10
+    BSResource_RHandleType hModel;            // 0x08
+    BSResource_RHandleType hModelTranslucent; // 0x10
     NiPointer spNode;              // 0x18
     bool bShowing;                 // 0x20
 };
@@ -156,7 +156,7 @@ typedef void (*DeleteThisFn)(void* apObject);
 // src: RTTI
 void BackgroundScreenModel::InitModels()
 {
-    ModelEntry* pEntry = hModel.pEntry;
+    BSResource_Entry* pEntry = hModel.pEntry;
     NiAVObject* pModel = pEntry->Data.m_pObject;
 
     NiPoint3 kTranslate;
@@ -184,7 +184,7 @@ void BackgroundScreenModel::InitModels()
     pRenderer->Offscreen_SetPostEffect(Interface3D::PE_HUD_GLASS);
     pRenderer->bUseFullPremultAlpha = true;
 
-    ModelEntry* pTranslucentEntry = hModelTranslucent.pEntry;
+    BSResource_Entry* pTranslucentEntry = hModelTranslucent.pEntry;
     NiAVObject* pTranslucent = pTranslucentEntry->Data.m_pObject;
 
     kTranslate.y = fUIBackgroundModel_TranslateY_uValue_str;

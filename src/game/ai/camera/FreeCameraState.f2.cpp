@@ -27,11 +27,11 @@ public:
   char pad08[0x24 - 0x08];
   mutable int eHandled;
   char pad28[0x30 - 0x28];
-  unsigned idCode;
+  unsigned iIDCode;
   char pad34[4];
-  float value;
-  float heldDownSecs;
-  bool QReleased() const { return value == 0.0f && heldDownSecs >= 0.0f; }
+  float fValue;
+  float fHeldDownSecs;
+  bool QReleased() const { return fValue == 0.0f && fHeldDownSecs >= 0.0f; }
 };
 
 struct InputManagerState {
@@ -61,20 +61,20 @@ public:
 // src: PC_PDB_2019 0x1412456d0
 void FreeCameraState::HandleEvent(const ButtonEvent *apEvent) {
   if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->bFreeCameraGamepad) {
-    switch (apEvent->idCode) {
+    switch (apEvent->iIDCode) {
     case 9:
-      UpDown.y = -apEvent->value;
+      UpDown.y = -apEvent->fValue;
       break;
     case 10:
-      UpDown.x = apEvent->value;
+      UpDown.x = apEvent->fValue;
       break;
     }
   } else {
     const BSFixedString &userEvent = apEvent->QUserEvent();
     if (userEvent == strCameraZDown)
-      UpDown.y = -apEvent->value;
+      UpDown.y = -apEvent->fValue;
     else if (userEvent == strCameraZUp)
-      UpDown.x = apEvent->value;
+      UpDown.x = apEvent->fValue;
     else if (userEvent == UserEvents::QRun())
       bRunInput = !apEvent->QReleased();
     else if (userEvent == strWorldZUp)
@@ -213,10 +213,10 @@ extern const CameraMatrix NiMatrix3_IDENTITY;
 
 struct FreeCameraState {
     unsigned char state[0x28];
-    NiPoint3 translation;
-    CameraVector2 rotation, upDown, leftThumbstick, rightThumbstick;
-    short worldZDirection;
-    bool runInput, lockToZPlane;
+    NiPoint3 Translation;
+    CameraVector2 Rotation, UpDown, LeftThumbstick, RightThumbstick;
+    short iWorldZDirection;
+    bool bRunInput, bLockToZPlane;
     void UpdateMovement();
 };
 static inline void wrapAngle(float &angle, float period) {
@@ -231,15 +231,15 @@ static inline void wrapAngle(float &angle, float period) {
 // src: FreeCameraState layout and call from its update method
 void FreeCameraState::UpdateMovement() {
     float fmul = fFreeCameraTranslationSpeed_G.value.number;
-    if (runInput)
+    if (bRunInput)
         fmul *= fFreeCameraRunSpeed_G.value.number;
     NiPoint3 movement;
-    movement.z = upDown.x + upDown.y;
+    movement.z = UpDown.x + UpDown.y;
     CameraVector2 rotationVec;
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->usingController) {
-        movement.x = leftThumbstick.x;
-        movement.y = leftThumbstick.y;
-        rotationVec = CameraVector2(rightThumbstick.x, rightThumbstick.y);
+        movement.x = LeftThumbstick.x;
+        movement.y = LeftThumbstick.y;
+        rotationVec = CameraVector2(RightThumbstick.x, RightThumbstick.y);
     } else {
         movement.x = BSTSingletonSDMBase_pinstanceS_PlayerControls->left.x;
         movement.y = BSTSingletonSDMBase_pinstanceS_PlayerControls->left.y;
@@ -248,26 +248,26 @@ void FreeCameraState::UpdateMovement() {
     float period = TWOPI_FreeCameraState;
     float sensitivity = appTimer_fRealTimeDelta * fFreeCameraRotationSpeed_G.value.number;
     rotationVec.scale(sensitivity);
-    rotation.y += rotationVec.x;
-    rotation.x -= rotationVec.y;
-    wrapAngle(rotation.x, period);
-    wrapAngle(rotation.y, period);
+    Rotation.y += rotationVec.x;
+    Rotation.x -= rotationVec.y;
+    wrapAngle(Rotation.x, period);
+    wrapAngle(Rotation.y, period);
 
     movement *= fmul;
     CameraMatrix yaw, pitch = NiMatrix3_IDENTITY;
     CameraMatrix headingRot = pitch;
-    yaw.set(RotationMatrix::aroundZ(-rotation.y));
-    if (!lockToZPlane) {
-        headingRot.set(RotationMatrix::aroundX(-rotation.x));
+    yaw.set(RotationMatrix::aroundZ(-Rotation.y));
+    if (!bLockToZPlane) {
+        headingRot.set(RotationMatrix::aroundX(-Rotation.x));
         pitch = headingRot;
     }
     CameraMatrix view = pitch * yaw;
     NiPoint3 delta = view * movement;
-    if (worldZDirection) {
-        delta.z = worldZDirection * fFreeCameraTranslationSpeed_G.value.number;
-        if (runInput)
+    if (iWorldZDirection) {
+        delta.z = iWorldZDirection * fFreeCameraTranslationSpeed_G.value.number;
+        if (bRunInput)
             delta.z *= fFreeCameraRunSpeed_G.value.number;
     }
-    translation += delta;
+    Translation += delta;
 }
 }   // namespace ns_FreeCameraState_UpdateMovement

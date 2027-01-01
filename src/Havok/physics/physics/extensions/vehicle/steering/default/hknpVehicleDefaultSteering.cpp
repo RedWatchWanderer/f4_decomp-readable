@@ -34,9 +34,9 @@ struct hknpVehicleSteering {
         float m_mainSteeringAngle;
         float m_mainSteeringAngleAssumingNoReduction;
         struct WheelAngles {
-            float* data;
-            unsigned int size;
-            unsigned int capacity;
+            float* m_data;
+            unsigned int m_size;
+            unsigned int m_capacityAndFlags;
         } m_wheelsSteeringAngle;
     };
     virtual void slot0() = 0;
@@ -59,9 +59,9 @@ struct hknpVehicleDefaultSteering : hknpVehicleSteering {
     float m_maxSpeedFullSteeringAngle;
     float m_padding[2];
     struct BoolArray {
-        char* data;
-        unsigned int size;
-        unsigned int capacity;
+        char* m_data;
+        unsigned int m_size;
+        unsigned int m_capacityAndFlags;
     } m_doesWheelSteer;
 
     virtual void calcSteering(
@@ -85,11 +85,11 @@ void hknpVehicleDefaultSteering::calcSteering(
     calcMainSteeringAngle(deltaTime, vehicle, filteredInfoOutput, steeringOutput);
     int i = 0;
     int n = 0;
-    for (; n < (int)m_doesWheelSteer.size; ++n) {
-        if (m_doesWheelSteer.data[n]) {
-            steeringOutput.m_wheelsSteeringAngle.data[n] = steeringOutput.m_mainSteeringAngle;
+    for (; n < (int)m_doesWheelSteer.m_size; ++n) {
+        if (m_doesWheelSteer.m_data[n]) {
+            steeringOutput.m_wheelsSteeringAngle.m_data[n] = steeringOutput.m_mainSteeringAngle;
         } else {
-            steeringOutput.m_wheelsSteeringAngle.data[n] = 0;
+            steeringOutput.m_wheelsSteeringAngle.m_data[n] = 0;
         }
         ++i;
     }

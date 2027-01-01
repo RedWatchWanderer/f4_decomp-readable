@@ -52,7 +52,7 @@ namespace ns_TESTrackedEvents_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -64,11 +64,11 @@ bool TESTrackedEvents_lambda_4b841932_operator_call(void* context, Entry** aHand
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -3962,19 +3962,19 @@ extern "C" char TESTrackedEvents_strCriticalStrikes;
 extern "C" char TESTrackedEvents_strSneakAttacks;
 extern "C" char TESTrackedEvents_strBackstabs;
 
-struct Cls {
-    void* unk00;
-    uint8_t* unk08;
-    uint8_t unk10;
+struct CriticalHitEvent_Event {
+    void* pAttacker;
+    uint8_t* pWeapon;
+    uint8_t bSneakAttack;
 };
 
-extern "C" int CriticalHitToMiscStatHandler_ProcessEvent(Cls* self, Cls* arEvt)
+extern "C" int CriticalHitToMiscStatHandler_ProcessEvent(CriticalHitEvent_Event* self, CriticalHitEvent_Event* arEvt)
 {
     MiscStatManager_Increment(&TESTrackedEvents_strCriticalStrikes, true);
-    if (arEvt->unk10 != 0) {
+    if (arEvt->bSneakAttack != 0) {
         MiscStatManager_Increment(&TESTrackedEvents_strSneakAttacks, true);
-        if (arEvt->unk00 != nullptr && arEvt->unk08 != nullptr) {
-            uint32_t eax = static_cast<uint32_t>(static_cast<signed char>(arEvt->unk08[0x2cf]));
+        if (arEvt->pAttacker != nullptr && arEvt->pWeapon != nullptr) {
+            uint32_t eax = static_cast<uint32_t>(static_cast<signed char>(arEvt->pWeapon[0x2cf]));
             if (eax <= 4 || eax == 8) {
                 ++eax;
                 if (eax <= 7) {
@@ -4099,7 +4099,7 @@ extern "C" int32_t HarvestToMiscStatHandler_ProcessEvent(void* self, uint8_t* ar
 namespace ns_HoursPassedToMiscStatHandler_ProcessEvent {
 struct MiscStat
 {
-    void* data;
+    void* pData;
 };
 
 extern MiscStat TESTrackedEvents_strHoursSlept;
@@ -4134,10 +4134,10 @@ struct EventSink;
 struct EventSource;
 struct EventHandler;
 
-struct SourceEvent
+struct InventoryKill_Event
 {
-    void* payload;
-    EventSource* source;
+    void* pTarget;
+    EventSource* pPlacer;
 };
 
 extern EventSource* pPlayer_2;
@@ -4145,9 +4145,9 @@ extern EventHandler TESTrackedEvents_strPantsExploded;
 
 void MiscStatManager_ModVal(EventHandler* handler, uint32_t event, bool active);
 
-uint32_t InventoryKillStatHandler_ProcessEvent(EventSink*, const SourceEvent& arEvent)
+uint32_t InventoryKillStatHandler_ProcessEvent(EventSink*, const InventoryKill_Event& arEvent)
 {
-    if (arEvent.source == pPlayer_2)
+    if (arEvent.pPlacer == pPlayer_2)
         MiscStatManager_ModVal(&TESTrackedEvents_strPantsExploded, 1, true);
     return Continue;
 }
@@ -4628,7 +4628,7 @@ public:
     ~BSFixedString();
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 // src: RTTI (QuestStatusToMiscStatHandler)
@@ -4771,22 +4771,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_InventoryInterface_CountChangedEvent
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(BSTEventSource_InventoryInterface_CountChangedEvent* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -4816,10 +4816,10 @@ void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(EventSinkL
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    source->lock.Unlock();
+        source->pPendingUnregistersA.RemoveAt(index);
+    source->mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink
 
@@ -4888,11 +4888,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -4903,25 +4903,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_CountChangedEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_CountChangedEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_InventoryInterface_CountChangedEvent_UnregisterSink
 

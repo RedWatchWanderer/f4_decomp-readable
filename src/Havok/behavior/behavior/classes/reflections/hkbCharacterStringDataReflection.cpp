@@ -181,14 +181,14 @@ struct FileNameMeshNamePair;
 struct FileNameMeshNamePair
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* m_meshName; // +0x8
 };
 
 void hkStringPtr_dtor(void*);
 
 void hkbCharacterStringData_FileNameMeshNamePair_dtor(FileNameMeshNamePair* apArg1)
 {
-    hkStringPtr_dtor(&apArg1->m8);
+    hkStringPtr_dtor(&apArg1->m_meshName);
     hkStringPtr_dtor(apArg1);
 }
 }   // namespace ns_hkbCharacterStringData_FileNameMeshNamePair_dtor

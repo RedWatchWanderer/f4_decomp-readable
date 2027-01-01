@@ -6,28 +6,28 @@
 // @f4 0x1402a2c70  shared/tesforms/character/BGSCharacterMorph.cpp:41
 struct FloatCompareStruct
 {
-    float field_00;
-    float field_04;
-    float field_08;
-    float field_0c;
-    float field_10;
-    float field_14;
-    float field_18;
-    float field_1c;
-    float field_20;
+    float kPosition_x;
+    float kPosition_y;
+    float kPosition_z;
+    float kRotation_x;
+    float kRotation_y;
+    float kRotation_z;
+    float kScale_x;
+    float kScale_y;
+    float kScale_z;
 };
 
 extern "C" bool BGSCharacterMorph_Transform_operator_eq(const FloatCompareStruct* self, const FloatCompareStruct* arComp)
 {
-    if (self->field_00 == arComp->field_00 &&
-        self->field_04 == arComp->field_04 &&
-        self->field_08 == arComp->field_08 &&
-        self->field_0c == arComp->field_0c &&
-        self->field_10 == arComp->field_10 &&
-        self->field_14 == arComp->field_14 &&
-        self->field_18 == arComp->field_18 &&
-        self->field_1c == arComp->field_1c &&
-        self->field_20 == arComp->field_20)
+    if (self->kPosition_x == arComp->kPosition_x &&
+        self->kPosition_y == arComp->kPosition_y &&
+        self->kPosition_z == arComp->kPosition_z &&
+        self->kRotation_x == arComp->kRotation_x &&
+        self->kRotation_y == arComp->kRotation_y &&
+        self->kRotation_z == arComp->kRotation_z &&
+        self->kScale_x == arComp->kScale_x &&
+        self->kScale_y == arComp->kScale_y &&
+        self->kScale_z == arComp->kScale_z)
     {
         return true;
     }
@@ -47,15 +47,15 @@ struct FaceMorphValues {
 };
 
 struct MorphReader {
-  const unsigned char *begin;
-  unsigned length;
-  const unsigned char *cursor;
+  const unsigned char *BufferA;
+  unsigned uiSize;
+  const unsigned char *pLoc;
 
   void read(float &value) {
     unsigned char *bytes = reinterpret_cast<unsigned char *>(&value);
     for (unsigned i = 0; i < sizeof(value); ++i) {
-      bytes[i] = *cursor;
-      ++cursor;
+      bytes[i] = *pLoc;
+      ++pLoc;
     }
   }
 };
@@ -99,29 +99,29 @@ struct Type2_0;
 
 struct Arg2
 {
-	float f0;
-	float f4;
-	float f8;
-	float fc;
-	float f10;
-	float f14;
-	float f18;
-	float f1c;
-	float f20;
-	float f24;
-	float f28;
-	float f2c;
-	float f30;
-	float f34;
-	float f38;
-	float f3c;
-	float f40;
-	float f44;
+	float Minima_kPosition_x;
+	float Minima_kPosition_y;
+	float Minima_kPosition_z;
+	float Minima_kRotation_x;
+	float Minima_kRotation_y;
+	float Minima_kRotation_z;
+	float Minima_kScale_x;
+	float Minima_kScale_y;
+	float Minima_kScale_z;
+	float Maxima_kPosition_x;
+	float Maxima_kPosition_y;
+	float Maxima_kPosition_z;
+	float Maxima_kRotation_x;
+	float Maxima_kRotation_y;
+	float Maxima_kRotation_z;
+	float Maxima_kScale_x;
+	float Maxima_kScale_y;
+	float Maxima_kScale_z;
 };
 
 struct Object
 {
-	Type2_0* p0;
+	Type2_0* uiaxes;
 };
 
 struct Type2_0
@@ -133,77 +133,77 @@ unsigned int BGSCharacterMorph_lambda_8bf1454f_operator_call(Object* apThis, voi
 {
 	if (apMinMax)
 	{
-	if (0.0f != apMinMax->f0)
+	if (0.0f != apMinMax->Minima_kPosition_x)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 1;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 1;
 	}
-	if (0.0f != apMinMax->f24)
+	if (0.0f != apMinMax->Maxima_kPosition_x)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 1;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 1;
 	}
-	if (0.0f != apMinMax->f4)
+	if (0.0f != apMinMax->Minima_kPosition_y)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 2;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 2;
 	}
-	if (0.0f != apMinMax->f28)
+	if (0.0f != apMinMax->Maxima_kPosition_y)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 2;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 2;
 	}
-	if (0.0f != apMinMax->f8)
+	if (0.0f != apMinMax->Minima_kPosition_z)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 4;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 4;
 	}
-	if (0.0f != apMinMax->f2c)
+	if (0.0f != apMinMax->Maxima_kPosition_z)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 4;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 4;
 	}
-	if (0.0f != apMinMax->fc)
+	if (0.0f != apMinMax->Minima_kRotation_x)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 8;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 8;
 	}
-	if (0.0f != apMinMax->f30)
+	if (0.0f != apMinMax->Maxima_kRotation_x)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 8;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 8;
 	}
-	if (0.0f != apMinMax->f10)
+	if (0.0f != apMinMax->Minima_kRotation_y)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 0x10;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x10;
 	}
-	if (0.0f != apMinMax->f34)
+	if (0.0f != apMinMax->Maxima_kRotation_y)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 0x10;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x10;
 	}
-	if (0.0f != apMinMax->f14)
+	if (0.0f != apMinMax->Minima_kRotation_z)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 0x20;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x20;
 	}
-	if (0.0f != apMinMax->f38)
+	if (0.0f != apMinMax->Maxima_kRotation_z)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 0x20;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x20;
 	}
-	if (0.0f != apMinMax->f18)
+	if (0.0f != apMinMax->Minima_kScale_x)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 0x40;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x40;
 	}
-	if (0.0f != apMinMax->f3c)
+	if (0.0f != apMinMax->Maxima_kScale_x)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 0x40;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x40;
 	}
-	if (0.0f != apMinMax->f1c)
+	if (0.0f != apMinMax->Minima_kScale_y)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 0x80;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x80;
 	}
-	if (0.0f != apMinMax->f40)
+	if (0.0f != apMinMax->Maxima_kScale_y)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 0x80;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x80;
 	}
-	if (0.0f != apMinMax->f20)
+	if (0.0f != apMinMax->Minima_kScale_z)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 0x100;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x100;
 	}
-	if (0.0f != apMinMax->f44)
+	if (0.0f != apMinMax->Maxima_kScale_z)
 	{
-	apThis->p0->u0 = apThis->p0->u0 | 0x100;
+	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x100;
 	}
 	}
 	return BSContainer::Continue;

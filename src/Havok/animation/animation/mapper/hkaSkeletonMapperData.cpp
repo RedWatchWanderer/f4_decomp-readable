@@ -20,19 +20,19 @@ public:
     struct PartitionMappingRange;
     struct SimpleMapping;
     struct ChainMapping;
-    hkRefPtr<const hkaSkeleton> skeletonA,skeletonB;
-    hkArray<short> partitionMap;
-    hkArray<PartitionMappingRange> simpleMappingPartitionRanges,chainMappingPartitionRanges;
-    hkArray<SimpleMapping> simpleMappings;
-    hkArray<ChainMapping> chainMappings;
-    hkArray<short> unmappedBones;
-    hkQsTransformf extractedMotionMapping;
-    bool keepUnmappedLocal;
-    int mappingType;
+    hkRefPtr<const hkaSkeleton> m_skeletonA,m_skeletonB;
+    hkArray<short> m_partitionMap;
+    hkArray<PartitionMappingRange> m_simpleMappingPartitionRanges,m_chainMappingPartitionRanges;
+    hkArray<SimpleMapping> m_simpleMappings;
+    hkArray<ChainMapping> m_chainMappings;
+    hkArray<short> m_unmappedBones;
+    hkQsTransformf m_extractedMotionMapping;
+    bool m_keepUnmappedLocal;
+    int m_mappingType;
     hkaSkeletonMapperData();
 };
-hkaSkeletonMapperData::hkaSkeletonMapperData() : keepUnmappedLocal(true) {
-    extractedMotionMapping.setIdentity();
+hkaSkeletonMapperData::hkaSkeletonMapperData() : m_keepUnmappedLocal(true) {
+    m_extractedMotionMapping.setIdentity();
 }
 }   // namespace ns_hkaSkeletonMapperData_ctor
 
@@ -63,25 +63,25 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Buffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+struct hkArray_hkaSkeletonMapperData_ChainMapping {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 
-void hkArray_hkaSkeletonMapperData_ChainMapping_hkContainerHeapAllocator_dtor(Buffer* buffer)
+void hkArray_hkaSkeletonMapperData_ChainMapping_hkContainerHeapAllocator_dtor(hkArray_hkaSkeletonMapperData_ChainMapping* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hkaSkeletonMapperData_ChainMapping_hkContainerHeapAllocator_dtor
 
@@ -327,25 +327,25 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct Buffer {
-    void* data;
-    uint32_t field08;
-    int32_t count;
+struct hkArray_hkaSkeletonMapperData_ChainMapping {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 
-void hkArray_clearAndDeallocate_hkaSkeletonMapperData(Buffer* buffer)
+void hkArray_clearAndDeallocate_hkaSkeletonMapperData(hkArray_hkaSkeletonMapperData_ChainMapping* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->field08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ChainMapping
 

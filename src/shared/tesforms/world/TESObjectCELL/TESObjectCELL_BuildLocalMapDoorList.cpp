@@ -146,14 +146,14 @@ public:
     uint64_t uiUnknown48;    // meaning unknown
     uint64_t uiUnknown50;    // meaning unknown
     uint64_t uiUnknown58;    // meaning unknown
-    uint64_t uiUnknown60;    // meaning unknown (event source base)
-    uint64_t uiUnknown68;    // meaning unknown
+    uint64_t mLock;    // meaning unknown (event source base)
+    uint64_t pSinksA_pBuffer;    // meaning unknown
     uint64_t uiUnknown70;    // meaning unknown
     uint64_t uiUnknown78;    // meaning unknown
-    uint64_t uiUnknown80;    // meaning unknown
+    uint64_t pPendingRegistersA_pBuffer;    // meaning unknown
     uint64_t uiUnknown88;    // meaning unknown
     uint64_t uiUnknown90;    // meaning unknown
-    uint64_t uiUnknown98;    // meaning unknown
+    uint64_t pPendingUnregistersA_pBuffer;    // meaning unknown
     uint64_t uiUnknownA0;    // meaning unknown
     uint64_t uiUnknownA8;    // meaning unknown
     uint64_t uiUnknownB0;    // meaning unknown
@@ -199,9 +199,9 @@ public:
     uint64_t uiUnknown90;       // WaterSet (BSTSet), not used here
     uint64_t uiUnknown98;
     uint64_t uiUnknownA0;
-    uint64_t uiUnknownA8;
+    uint64_t WaterSet_pTerminator;
     uint64_t uiUnknownB0;
-    uint64_t uiUnknownB8;
+    uint64_t WaterSet_pTable;
     BSSpinLock kSpinLock;
 };
 

@@ -91,14 +91,14 @@ extern "C" int Actor_GetProcessLevel(const Actor* actor);
 
 class Actor {
 public:
-    AIProcess* GetProcess() const { return currentProcess; }
+    AIProcess* GetProcess() const { return pCurrentProcess; }
     int GetProcessLevel() const { return Actor_GetProcessLevel(this); }
     bool GetMoving() const;
     void StopMoving(float speed);
 
 private:
     char actorFields[0x300];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 class TESQuest;
@@ -122,8 +122,8 @@ class BGSProcessContext {
 public:
     void SetNodeSucceeded();
 
-    const BGSProcessParams& params;
-    IProcedureTreeExecState* execState;
+    const BGSProcessParams& rParams;
+    IProcedureTreeExecState* rExecState;
 };
 
 class BGSPackageDataBool : public BGSNamedPackageData<IPackageData> {
@@ -168,18 +168,18 @@ private:
 // src: PC_PDB_2019 0x140714000
 void BGSProcedureWait::Process(BGSProcessContext& arContext) const
 {
-    Actor& ractor = arContext.params.actor;
+    Actor& ractor = arContext.rParams.actor;
     AIProcess* pproc = ractor.GetProcess();
     if (pproc) {
-        const float deltaTime = ractor.GetProcessLevel() == PROCESS_TYPE_HIGH ? arContext.params.deltaTime : pproc->GetTimeDelta();
-        BGSProcedureWaitExecState& state = static_cast<BGSProcedureWaitExecState&>(*arContext.execState);
+        const float deltaTime = ractor.GetProcessLevel() == PROCESS_TYPE_HIGH ? arContext.rParams.deltaTime : pproc->GetTimeDelta();
+        BGSProcedureWaitExecState& state = static_cast<BGSProcedureWaitExecState&>(*arContext.rExecState);
         if (state.remainingTime < 0.0f) {
             const BGSPackageDataFloat* duration =
-                GetParam<BGSPackageDataFloat>(arContext.params.packageData, kWaitDuration);
+                GetParam<BGSPackageDataFloat>(arContext.rParams.packageData, kWaitDuration);
             state.remainingTime = duration ? duration->GetValue() : 10.0f;
         }
 
-        const BGSPackageDataBool* stop = GetParam<BGSPackageDataBool>(arContext.params.packageData, kStopMoving);
+        const BGSPackageDataBool* stop = GetParam<BGSPackageDataBool>(arContext.rParams.packageData, kStopMoving);
         if (stop && stop->GetValue() && ractor.GetMoving())
             ractor.StopMoving(1.0f);
 
@@ -230,7 +230,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -281,7 +281,7 @@ void RegisterProcedureWaitFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -324,18 +324,18 @@ void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t size);
 struct SaveBuffer
 {
     void* header;
-    uint8_t* data;      // 0x08
-    uint32_t capacity;  // 0x10
-    uint32_t size;      // 0x14
+    uint8_t* Buffer;      // 0x08
+    uint32_t iBufferSize;  // 0x10
+    uint32_t iBufferPosition;      // 0x14
 
     template <class T>
     void Write(T value)
     {
-        uint32_t newSize = size + sizeof(T);
-        if (newSize > capacity)
+        uint32_t newSize = iBufferPosition + sizeof(T);
+        if (newSize > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, newSize);
-        *reinterpret_cast<T*>(data + size) = value;
-        size = newSize;
+        *reinterpret_cast<T*>(Buffer + iBufferPosition) = value;
+        iBufferPosition = newSize;
     }
 };
 
@@ -435,10 +435,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -446,45 +446,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureWaitParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -812,7 +812,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -836,7 +836,7 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureWaitParamTypes>::BGSProce
 // @f4 0x140714850  shared/ai/BGSProcedureWait.h:47
 namespace ns_BGSProcedureWait_ctor {
 struct SpinLock { uint32_t owner; uint32_t depth; };
-struct ConditionList { void* head; uint32_t count; };
+struct ConditionList { void* pBuffer; uint32_t iAllocSize; };
 ConditionList* BSTArrayHeapAllocator_ctor(ConditionList* conditions);
 SpinLock* BSTArrayBase_ctor(SpinLock* lock);
 struct ParameterArray

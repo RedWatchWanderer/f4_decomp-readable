@@ -301,7 +301,7 @@ public:
     template <class U>
     uint32_t Add(U item);
 
-    Allocator allocator;
+    Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
@@ -453,44 +453,44 @@ private:
     bool hasValue;
 };
 
-class QuickContainerEventState {
+class BSTValueEventSink_QuickContainerStateEvent {
 public:
     struct Snapshot {
-        BSTOptional<CopyObject> value;
-        bool eventReceived;
+        BSTOptional<CopyObject> OptionalValue;
+        bool EventReceived;
     };
 
     Snapshot Consume() {
-        BSAutoLock<BSSpinLock> guard(lock);
-        Snapshot result = data;
-        data.eventReceived = false;
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        Snapshot result = EventDataStruct;
+        EventDataStruct.EventReceived = false;
         return result;
     }
 
 private:
     virtual void ReceiveEvent();
-    Snapshot data;
-    BSSpinLock lock;
+    Snapshot EventDataStruct;
+    BSSpinLock DataLock;
 };
 
-class RolloverMappingsEventState {
+class BSTValueEventSink_ControlsRemappedEvent {
 public:
     struct Snapshot {
-        BSTOptional<bool> value;
-        bool eventReceived;
+        BSTOptional<bool> OptionalValue;
+        bool EventReceived;
     };
 
     Snapshot Consume() {
-        BSAutoLock<BSSpinLock> guard(lock);
-        Snapshot result = data;
-        data.eventReceived = false;
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        Snapshot result = EventDataStruct;
+        EventDataStruct.EventReceived = false;
         return result;
     }
 
 private:
     virtual void ReceiveEvent();
-    Snapshot data;
-    BSSpinLock lock;
+    Snapshot EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 class HUDComponentBase {
@@ -506,8 +506,8 @@ private:
     void PopulateItemList(const QuickContainerStateData&);
     void RefreshRolloverIconsFromMappings();
     unsigned char quickContainerState[0x448];
-    QuickContainerEventState containerEvents;
-    RolloverMappingsEventState rolloverEvents;
+    BSTValueEventSink_QuickContainerStateEvent QuickContainerState;
+    BSTValueEventSink_ControlsRemappedEvent ControllerRemappedEvent;
 };
 
 void HUDComponentBase_EnableWidgetDisplay(HUDComponentBase*); // Request the component be shown.
@@ -515,18 +515,18 @@ void HUDComponentBase_DisableWidgetDisplay(HUDComponentBase*); // Request the co
 
 // src: PC_PDB_2019 0x140a8a670
 void HUDQuickContainer::UpdateDisplayObject() {
-    const auto copyEvent = containerEvents.Consume();
-    if (copyEvent.eventReceived) {
-        if (copyEvent.value.HasValue()) {
-            const CopyObject currentState(copyEvent.value.Get());
+    const auto copyEvent = QuickContainerState.Consume();
+    if (copyEvent.EventReceived) {
+        if (copyEvent.OptionalValue.HasValue()) {
+            const CopyObject currentState(copyEvent.OptionalValue.Get());
             HUDComponentBase_EnableWidgetDisplay(this);
             PopulateItemList(currentState);
         } else {
             HUDComponentBase_DisableWidgetDisplay(this);
         }
     }
-    const auto mappings = rolloverEvents.Consume();
-    if (mappings.eventReceived) {
+    const auto mappings = ControllerRemappedEvent.Consume();
+    if (mappings.EventReceived) {
         RefreshRolloverIconsFromMappings();
     }
     HUDComponentBase::UpdateDisplayObject();
@@ -589,22 +589,22 @@ public:
 
     BSTOptional(const BSTOptional& other) : hasValue(false) {
         if (other.hasValue) {
-            new (&storage) T(other.Get());
+            new (&AlignedBuffer) T(other.Get());
             hasValue = true;
         }
     }
 
     ~BSTOptional() {
         if (hasValue) {
-            reinterpret_cast<T*>(&storage)->~T();
+            reinterpret_cast<T*>(&AlignedBuffer)->~T();
         }
     }
 
     bool HasValue() const { return hasValue; }
-    const T& Get() const { return *reinterpret_cast<const T*>(&storage); }
+    const T& Get() const { return *reinterpret_cast<const T*>(&AlignedBuffer); }
 
 private:
-    typename std::aligned_storage<sizeof(T), __alignof(T)>::type storage;
+    typename std::aligned_storage<sizeof(T), __alignof(T)>::type AlignedBuffer;
     bool hasValue;
 };
 
@@ -618,19 +618,19 @@ class BSTValueEventSink {
 public:
     class BSTEventValueData {
     public:
-        BSTOptional<typename Event::ValueType> value;
-        bool eventReceived;
+        BSTOptional<typename Event::ValueType> OptionalValue;
+        bool EventReceived;
     };
 
     BSTEventValueData CopyEventData() const {
-        BSAutoLock<BSSpinLock> guard(lock);
-        return eventData;
+        BSAutoLock<BSSpinLock> guard(DataLock);
+        return EventDataStruct;
     }
 
 private:
     void* vtable;
-    BSTEventValueData eventData;
-    mutable BSSpinLock lock;
+    BSTEventValueData EventDataStruct;
+    mutable BSSpinLock DataLock;
 };
 
 
@@ -658,8 +658,8 @@ class HUDQuickContainer {
 void HUDQuickContainer::SetColor() {
     bool stealing = false;
     const auto copyEvent = QuickContainerState.CopyEventData();
-    if (copyEvent.value.HasValue()) {
-        stealing = copyEvent.value.Get().IsStealingMode();
+    if (copyEvent.OptionalValue.HasValue()) {
+        stealing = copyEvent.OptionalValue.Get().IsStealingMode();
     }
 
     ListHeaderAndBracket_mc.SetToHUDColor(false);
@@ -761,31 +761,31 @@ struct Unknown_Functor {
 };
 
 // A BSTArray<BSGFxObject, BSTSmallArrayHeapAllocator<280> >.
-struct Unknown_Array {
+struct BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280 {
     BSGFxObject* Data()
     {
         BSGFxObject* items;
-        if (allocator.capacity & 0x80000000) {
-            items = reinterpret_cast<BSGFxObject*>(allocator.local);
+        if (ExtendedBuffer.capacity & 0x80000000) {
+            items = reinterpret_cast<BSGFxObject*>(ExtendedBuffer.local);
         } else {
-            items = static_cast<BSGFxObject*>(allocator.data);
+            items = static_cast<BSGFxObject*>(ExtendedBuffer.data);
         }
         return items;
     }
 
     uint32_t BSTArray_Add_BSGFxObject(Scaleform::GFx::Value aP0);
 
-    Unknown_Allocator allocator;
+    Unknown_Allocator ExtendedBuffer;
     BSTArrayBase base;
 };
 
 // Appends an object built on the value; returns its index, or -1 when there is no room.  src: PC_PDB_2019 0x140a8b020
-uint32_t Unknown_Array::BSTArray_Add_BSGFxObject(Scaleform::GFx::Value aP0)
+uint32_t BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280::BSTArray_Add_BSGFxObject(Scaleform::GFx::Value aP0)
 {
     Unknown_Functor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_280_vftable;
-    functor.allocator = &allocator;
-    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, sizeof(BSGFxObject));
+    functor.allocator = &ExtendedBuffer;
+    uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), ExtendedBuffer.capacity & 0x7fffffff, sizeof(BSGFxObject));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xffffffff) {
         Scaleform::GFx::Value value(aP0);
@@ -1177,7 +1177,7 @@ class BSTValueEventSink : public BSTEventSink<T>
 public:
 	virtual ~BSTValueEventSink();
 
-	T m_value;
+	T EventDataStruct_OptionalValue;
 };
 
 class BSFixedString
@@ -1197,7 +1197,7 @@ struct Unk90
 
 struct Unk8
 {
-	uint64_t unk00;
+	uint64_t pData;
 };
 
 struct Unk18
@@ -1350,28 +1350,28 @@ namespace ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_CopyEventD
 template <class T>
 class BSTOptional {
 public:
-    BSTOptional() : bHasValue(false) {}
-    BSTOptional(const BSTOptional& arOther) : bHasValue(false)
+    BSTOptional() : hasValue(false) {}
+    BSTOptional(const BSTOptional& arOther) : hasValue(false)
     {
-        if (arOther.bHasValue) {
-            new (acStorage) T(arOther.Get());
-            bHasValue = true;
+        if (arOther.hasValue) {
+            new (AlignedBuffer) T(arOther.Get());
+            hasValue = true;
         }
     }
     ~BSTOptional() { Reset(); }
 
-    const T& Get() const { return *reinterpret_cast<const T*>(acStorage); }
-    T& Get() { return *reinterpret_cast<T*>(acStorage); }
+    const T& Get() const { return *reinterpret_cast<const T*>(AlignedBuffer); }
+    T& Get() { return *reinterpret_cast<T*>(AlignedBuffer); }
     void Reset()
     {
-        if (bHasValue) {
+        if (hasValue) {
             Get().~T();
-            bHasValue = false;
+            hasValue = false;
         }
     }
 
-    typename std::aligned_storage<sizeof(T), std::alignment_of<T>::value>::type acStorage[1];
-    bool bHasValue;
+    typename std::aligned_storage<sizeof(T), std::alignment_of<T>::value>::type AlignedBuffer[1];
+    bool hasValue;
 };
 
 void BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(void* apArray);
@@ -1424,28 +1424,28 @@ class BSTValueEventSink : public BSTEventSink<Event> {
 public:
     class BSTEventValueData {
     public:
-        BSTEventValueData(const BSTOptional<Event>& arEvent, bool abChanged) : optEvent(arEvent), bChanged(abChanged) {}
+        BSTEventValueData(const BSTOptional<Event>& arEvent, bool abChanged) : OptionalValue(arEvent), EventReceived(abChanged) {}
 
-        BSTOptional<Event> optEvent;
-        bool bChanged;
+        BSTOptional<Event> OptionalValue;
+        bool EventReceived;
     };
 
     BSTEventValueData CopyEventData(CopyEventDataAction aeAction);
 
-    BSTEventValueData kEventData;
-    BSSpinLock kLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // src: shared symbols (mangled name)
 template <>
 BSTValueEventSink<QuickContainerStateEvent>::BSTEventValueData BSTValueEventSink<QuickContainerStateEvent>::CopyEventData(CopyEventDataAction eActionFlag)
 {
-    BSAutoLock<BSSpinLock> kAutoLock(kLock);
-    BSTEventValueData kData(kEventData);
+    BSAutoLock<BSSpinLock> kAutoLock(DataLock);
+    BSTEventValueData kData(EventDataStruct);
     if (0 != (eActionFlag & kCopyEventData_ClearChanged))
-        kEventData.bChanged = false;
+        EventDataStruct.EventReceived = false;
     if (0 != (eActionFlag & kCopyEventData_ClearEvent))
-        kEventData.optEvent.Reset();
+        EventDataStruct.OptionalValue.Reset();
     return kData;
 }
 }   // namespace ns_BSTValueEventSink_QuickContainerStateEvent_CopyEventData_CopyEventDataAction
@@ -1484,21 +1484,21 @@ struct BSAutoLock {
 struct PendingList;
 void BSTOptional_QuickContainerStateData_operator_assign(PendingList* list, void* item);
 
-struct PendingQueue {
+struct BSTValueEventSink_QuickContainerStateEvent {
     void BSTValueEventSink_QuickContainerStateEvent_OnEventReceived(void* item);
 
     uint64_t unk00;
-    uint8_t list[0xc0];
-    bool dirty;
+    uint8_t EventDataStruct_OptionalValue[0xc0];
+    bool EventDataStruct_EventReceived;
     uint8_t unkc9[7];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 // Queues the item under the lock.
-void PendingQueue::BSTValueEventSink_QuickContainerStateEvent_OnEventReceived(void* arRHS) {
-    BSAutoLock guard(&lock);
-    BSTOptional_QuickContainerStateData_operator_assign(reinterpret_cast<PendingList*>(list), arRHS);
-    dirty = true;
+void BSTValueEventSink_QuickContainerStateEvent::BSTValueEventSink_QuickContainerStateEvent_OnEventReceived(void* arRHS) {
+    BSAutoLock guard(&DataLock);
+    BSTOptional_QuickContainerStateData_operator_assign(reinterpret_cast<PendingList*>(EventDataStruct_OptionalValue), arRHS);
+    EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_QuickContainerStateEvent_OnEventReceived
 

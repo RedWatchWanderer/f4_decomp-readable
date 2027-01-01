@@ -171,16 +171,16 @@ void hkbHandle::getExtrapolatedWorldFromHandle(hkbPhysicsInterface *physicsInter
 // @f4 0x14198b240  Havok/behavior/behavior/utils/hkbHandle.cpp:151
 struct CompareRecord {
     uint8_t unk00[0x10];
-    uint64_t field10;
-    uint64_t field18;
-    uint64_t field20;
-    uint16_t field28;
+    uint64_t m_frame;
+    uint64_t m_rigidBody;
+    uint64_t m_character;
+    uint16_t m_animationBoneIndex;
 };
 
 bool hkbHandle_areHandlesSame(const CompareRecord* lhs, const CompareRecord* rhs)
 {
-    return lhs->field10 == rhs->field10
-        && lhs->field18 == rhs->field18
-        && lhs->field20 == rhs->field20
-        && lhs->field28 == rhs->field28;
+    return lhs->m_frame == rhs->m_frame
+        && lhs->m_rigidBody == rhs->m_rigidBody
+        && lhs->m_character == rhs->m_character
+        && lhs->m_animationBoneIndex == rhs->m_animationBoneIndex;
 }

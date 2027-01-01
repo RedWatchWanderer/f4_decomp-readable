@@ -47,20 +47,20 @@ public:
     BSWin32TaskletGroupData();
 
     virtual ~BSWin32TaskletGroupData();
-    bool enabled;
-    void* semaphore;
-    BSCriticalSection section;
-    bool running;
-    bool paused;
-    bool done;
+    bool bComplete;
+    void* CompletionSemaphore;
+    BSCriticalSection GroupDataLock;
+    bool bAttached;
+    bool bAllowTaskAttach;
+    bool bCancelled;
     uint8_t unknown43;
-    uint32_t count;
-    uint32_t started;
-    uint32_t finished;
+    uint32_t uiPriority;
+    uint32_t uiAttached;
+    uint32_t uiCompleted;
 };
 
 // src: modding community (Buffout 4 PDB)
-BSWin32TaskletGroupData::BSWin32TaskletGroupData() : enabled(true), semaphore(CreateSemaphoreA(0, 0, 1, 0)), running(false), paused(false), done(false), count(0), started(0), finished(0)
+BSWin32TaskletGroupData::BSWin32TaskletGroupData() : bComplete(true), CompletionSemaphore(CreateSemaphoreA(0, 0, 1, 0)), bAttached(false), bAllowTaskAttach(false), bCancelled(false), uiPriority(0), uiAttached(0), uiCompleted(0)
 {
 }
 }   // namespace ns_BSWin32TaskletGroupData_ctor
@@ -183,8 +183,8 @@ struct BSWin32TaskletGroupData
     uint8_t unk09;
     uint16_t unk0a;
     uint32_t unk0c;
-    HANDLE handle;
-    CRITICAL_SECTION criticalSection;
+    HANDLE CompletionSemaphore;
+    CRITICAL_SECTION GroupDataLock;
 };
 
 BSWin32TaskletGroupData* BSWin32TaskletGroupData_scalar_deleting_dtor(BSWin32TaskletGroupData* object, int flags)
@@ -195,8 +195,8 @@ BSWin32TaskletGroupData* BSWin32TaskletGroupData_scalar_deleting_dtor(BSWin32Tas
     if (!initialized)
         BSWin32TaskletGroupData_dtor_data(object, 0);
 
-    imp_DeleteCriticalSection(&object->criticalSection);
-    imp_CloseHandle(object->handle);
+    imp_DeleteCriticalSection(&object->GroupDataLock);
+    imp_CloseHandle(object->CompletionSemaphore);
     BSTaskletGroupData_dtor(object);
 
     if ((flags & 1) != 0)
@@ -218,7 +218,7 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* secti
 
 struct BSWin32TaskletGroupData {
     char unk00[0x18];
-    char section[0x28];  // 18
+    char GroupDataLock[0x28];  // 18
     char bAttached;          // 40
     bool bAllowTaskAttach;          // 41
     bool bCancelled;          // 42
@@ -227,9 +227,9 @@ struct BSWin32TaskletGroupData {
 // src: Windows import (Enter/LeaveCriticalSection); under the lock, clears the first flag and sets the second. Name unknown.
 void BSWin32TaskletGroupData_Cancel(BSWin32TaskletGroupData* tasklet)
 {
-    EnterCriticalSection(tasklet->section);
+    EnterCriticalSection(tasklet->GroupDataLock);
     tasklet->bAllowTaskAttach = false;
     tasklet->bCancelled = true;
-    LeaveCriticalSection(tasklet->section);
+    LeaveCriticalSection(tasklet->GroupDataLock);
 }
 }   // namespace ns_BSWin32TaskletGroupData_Cancel

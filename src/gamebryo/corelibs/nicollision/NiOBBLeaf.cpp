@@ -18,9 +18,9 @@
 namespace ns_NiOBBLeaf_TestCollision {
 struct Bounds
 {
-    int unk00;
-    int unk04;
-    int unk08;
+    int m_center_x;
+    int m_center_y;
+    int m_center_z;
     int unk0c;
     int unk10;
     int unk14;
@@ -33,9 +33,9 @@ struct Bounds
     int unk30;
     int unk34;
     int unk38;
-    int unk3c;
-    int unk40;
-    int unk44;
+    int m_wCenter_x;
+    int m_wCenter_y;
+    int m_wCenter_z;
     int unk48;
     int unk4c;
     int unk50;
@@ -132,9 +132,9 @@ struct NiAVObject {
     Transform* unused;
 };
 struct Bounds {
-    float field00;
-    float field04;
-    float field08;
+    float m_center_x;
+    float m_center_y;
+    float m_center_z;
     float field0c;
     float field10;
     float field14;
@@ -147,9 +147,9 @@ struct Bounds {
     float field30;
     float field34;
     float field38;
-    float field3c;
-    float field40;
-    float field44;
+    float m_wCenter_x;
+    float m_wCenter_y;
+    float m_wCenter_z;
     float field48;
     float field4c;
     float field50;
@@ -174,21 +174,21 @@ struct Node {
     virtual int NiOBBLeaf_FindCollisions(Node* other,NiAVObject* a1,NiAVObject* a2,NiAVObject* bodyA,NiAVObject* bodyB,int a5,int depth,unsigned int stampA,unsigned int stampB,void* a9);
     int NiOBBLeaf_FaceFaceCollision(Node*,void*,void*,NiAVObject*,NiAVObject*,void*);
     int NiOBBNode_BoxBoxCollision(Node*,void*,void*,NiAVObject*,NiAVObject*,void*);
-    Bounds bounds;
-    Node* childA;
-    Node* childB;
-    int stamp;
+    Bounds m_box;
+    Node* m_pLeft;
+    Node* m_pRight;
+    int m_uiChangeStamp;
 };
 int Node::NiOBBLeaf_FindCollisions(Node* pTestNode,NiAVObject* pkRoot0,NiAVObject* pkRoot1,NiAVObject* pkObj0,NiAVObject* pkObj1,int iMaxDepth,int iTestMaxDepth,unsigned int uiChangeStamp0,unsigned int uiChangeStamp1,void* bCollision)
 {
-    if(uiChangeStamp0!=stamp) {bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&pkObj0->unused));stamp=uiChangeStamp0;}
-    if(uiChangeStamp1!=pTestNode->stamp) {pTestNode->bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&pkObj1->unused));pTestNode->stamp=uiChangeStamp1;}
-    if(!bounds.NiOBBox_TestIntersection(pTestNode->bounds))return 0;
+    if(uiChangeStamp0!=m_uiChangeStamp) {m_box.NiOBBox_Transform(*reinterpret_cast<Transform*>(&pkObj0->unused));m_uiChangeStamp=uiChangeStamp0;}
+    if(uiChangeStamp1!=pTestNode->m_uiChangeStamp) {pTestNode->m_box.NiOBBox_Transform(*reinterpret_cast<Transform*>(&pkObj1->unused));pTestNode->m_uiChangeStamp=uiChangeStamp1;}
+    if(!m_box.NiOBBox_TestIntersection(pTestNode->m_box))return 0;
     if(!pTestNode->IsLeaf()) {
-        if(iTestMaxDepth && (pTestNode->childA || pTestNode->childB)) {
-            int ret=NiOBBLeaf_FindCollisions(pTestNode->childA,pkRoot0,pkRoot1,pkObj0,pkObj1,iMaxDepth,iTestMaxDepth-1,uiChangeStamp0,uiChangeStamp1,bCollision);
+        if(iTestMaxDepth && (pTestNode->m_pLeft || pTestNode->m_pRight)) {
+            int ret=NiOBBLeaf_FindCollisions(pTestNode->m_pLeft,pkRoot0,pkRoot1,pkObj0,pkObj1,iMaxDepth,iTestMaxDepth-1,uiChangeStamp0,uiChangeStamp1,bCollision);
             if(ret>=1)return ret;
-            ret=NiOBBLeaf_FindCollisions(pTestNode->childB,pkRoot0,pkRoot1,pkObj0,pkObj1,iMaxDepth,iTestMaxDepth-1,uiChangeStamp0,uiChangeStamp1,bCollision);
+            ret=NiOBBLeaf_FindCollisions(pTestNode->m_pRight,pkRoot0,pkRoot1,pkObj0,pkObj1,iMaxDepth,iTestMaxDepth-1,uiChangeStamp0,uiChangeStamp1,bCollision);
             if(ret>=1)return ret;
             return 0;
         }
@@ -531,18 +531,18 @@ bool NiOBBLeaf_IsLeaf(const NiOBBLeaf*)
 // @f4 0x141c07640  gamebryo/corelibs/nicollision/NiPick.inl:285
 struct Components
 {
-    float first;
-    float second;
-    float third;
+    float x;
+    float y;
+    float z;
 };
 
 struct ParameterBlock
 {
     unsigned char header[0x14];
-    Components components;
+    Components m_normal;
 };
 
 void NiPick_Record_SetNormal(ParameterBlock* block, const Components& normal)
 {
-    block->components = normal;
+    block->m_normal = normal;
 }

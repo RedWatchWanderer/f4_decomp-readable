@@ -29,10 +29,10 @@ namespace CombatMathUtilities {
 class Shape {
 public:
   Shape() {}
-  Shape(uint32_t aeType, uint8_t aucFlags) : usUnk00(0), ucType(static_cast<uint8_t>(aeType)), ucFlags(aucFlags) {}
-  uint16_t usUnk00;
+  Shape(uint32_t aeType, uint8_t aucFlags) : usID(0), ucType(static_cast<uint8_t>(aeType)), Flags(aucFlags) {}
+  uint16_t usID;
   uint8_t ucType;
-  uint8_t ucFlags;
+  uint8_t Flags;
 };
 
 class LineSegment {
@@ -350,10 +350,10 @@ public:
   // Q14: body written to the behaviour of the kept copy of this constructor (copy, Unitize, then the plane constant)
   Plane(const NiPoint3 &arPoint, const NiPoint3 &arNormal) : Normal(arNormal) {
     Normal.Unitize();
-    fConstant = arPoint.Dot(Normal);
+    fPosition = arPoint.Dot(Normal);
   }
   NiPoint3 Normal;
-  float fConstant;
+  float fPosition;
 };
 class Triangle {
 public:
@@ -368,12 +368,12 @@ public:
 class LineSegment {
 public:
   // Q14: stand-in constructor (no kept copy in the map): start, direction and squared length
-  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd) : Start(arStart), Direction(arEnd - arStart) {
-    fLengthSquared = Direction.Dot(Direction);
+  LineSegment(const NiPoint3 &arStart, const NiPoint3 &arEnd) : Start(arStart), Vector(arEnd - arStart) {
+    fSquaredLength = Vector.Dot(Vector);
   }
   NiPoint3 Start;
-  NiPoint3 Direction;
-  float fLengthSquared;
+  NiPoint3 Vector;
+  float fSquaredLength;
 };
 
 // Q14: sibling body from the same TU (CombatMathUtilities.cpp); gives MSVC the intra-TU mod/ref summary used when compiling UpdateClosestPoint
@@ -407,13 +407,13 @@ void CalculateClosestPoint(const Triangle &arTriangle, const NiPoint3 &arPoint, 
 // Q14: sibling body from the same TU (CombatMathUtilities.cpp); gives MSVC the intra-TU mod/ref summary used when compiling UpdateClosestPoint
 // @f4-second-body 0x1408c84e0
 void CalculateClosestPoint(const LineSegment &arSegment, const NiPoint3 &arPoint, NiPoint3 &arClosestPoint) {
-  float fT = arSegment.Direction.Dot(arPoint - arSegment.Start);
+  float fT = arSegment.Vector.Dot(arPoint - arSegment.Start);
   if (fT <= 0.0f) {
     arClosestPoint = arSegment.Start;
-  } else if (fT < arSegment.fLengthSquared) {
-    arClosestPoint = arSegment.Start + arSegment.Direction * (fT / arSegment.fLengthSquared);
+  } else if (fT < arSegment.fSquaredLength) {
+    arClosestPoint = arSegment.Start + arSegment.Vector * (fT / arSegment.fSquaredLength);
   } else {
-    arClosestPoint = arSegment.Start + arSegment.Direction;
+    arClosestPoint = arSegment.Start + arSegment.Vector;
   }
 }
 
@@ -442,7 +442,7 @@ bool UpdateClosestPoint(BSTSmallArray<NiPoint3, 4> &arSimplex, NiPoint3 &arClose
     static const float fMax = 3.402823466e+38f;
     float fBestDistance = fMax;
     for (unsigned int i = 0; i < 4; ++i) {
-      if (NiPoint3::ZERO.Dot(planeArray[i].Normal) >= planeArray[i].fConstant) {
+      if (NiPoint3::ZERO.Dot(planeArray[i].Normal) >= planeArray[i].fPosition) {
         CalculateClosestPoint(Triangle(arSimplex[uivertexArray[i][0]], arSimplex[uivertexArray[i][1]], arSimplex[uivertexArray[i][2]]), NiPoint3::ZERO, closestPoint);
         float fDistance = closestPoint.Dot(closestPoint); // Q14: squared distance of this face's closest point
         if (fDistance < fBestDistance) {

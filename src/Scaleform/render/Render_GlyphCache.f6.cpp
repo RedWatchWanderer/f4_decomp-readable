@@ -349,7 +349,7 @@ class Palette
 class ImageData
 {
 public:
-    ImageFormat Scaleform_Render_RasterGlyphVertex_Format;
+    ImageFormat Format;
     unsigned    Use;
     UByte       Flags;
     ImagePlane* pPlanes;

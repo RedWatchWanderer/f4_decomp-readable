@@ -140,10 +140,10 @@ namespace ns_BGSCombinedCellGeometryDB_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -153,10 +153,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSCombinedCellGeometryDB_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -165,9 +165,9 @@ bool BGSCombinedCellGeometryDB_lambda_4b841932_operator_call(void* unused, Recor
 // @f4 0x14035c010  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:2468
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor {
 // src: reasoned name; an entry with two cleared pointers and six default flags.
-struct Entry
+struct BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType
 {
-    Entry();
+    BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType();
 
     void* unk00;        // 0x00
     uint8_t flag0 : 1;  // 0x08
@@ -177,11 +177,11 @@ struct Entry
     uint8_t flag4 : 1;
     uint8_t flag5 : 1;
     uint8_t unk8e : 2;
-    void* unk10;        // 0x10
+    void* spOwner;        // 0x10
 };
 
 // Clears both pointers and sets the default flags.
-Entry::Entry()
+BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType::BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType()
 {
     unk00 = nullptr;
     flag0 = 1;
@@ -190,7 +190,7 @@ Entry::Entry()
     flag3 = 1;
     flag4 = 0;
     flag5 = 1;
-    void** tail = &unk10;
+    void** tail = &spOwner;
     *tail = nullptr;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor
@@ -202,12 +202,12 @@ namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor_NiPointer 
 struct LoadTask
 {
     unsigned char reserved[0x30];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
-struct OwnerPointer
+struct NiPointer_BGSCombinedCellGeometryDB_LoadTask
 {
-    LoadTask* ptr;
+    LoadTask* m_pObject;
 };
 
 struct BaseFlags
@@ -223,17 +223,17 @@ struct BaseFlags
 
 struct ArgsType
 {
-    unsigned int zeroLow;                // +0x00
-    unsigned int zeroHigh;               // +0x04
+    unsigned int eLODFadeMult;                // +0x00
+    unsigned int uiLoadLevel;               // +0x04
     BaseFlags flags;           // +0x08
     unsigned char reserved[7];
-    OwnerPointer spOwner;      // +0x10
+    NiPointer_BGSCombinedCellGeometryDB_LoadTask spOwner;      // +0x10
 };
 
-ArgsType* BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor_NiPointer(ArgsType* self, const OwnerPointer* arspOwner)
+ArgsType* BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor_NiPointer(ArgsType* self, const NiPointer_BGSCombinedCellGeometryDB_LoadTask* arspOwner)
 {
-    self->zeroLow = 0;
-    self->zeroHigh = 0;
+    self->eLODFadeMult = 0;
+    self->uiLoadLevel = 0;
     self->flags.f0 = 1;
     self->flags.f1 = 0;
     self->flags.f2 = 1;
@@ -241,13 +241,13 @@ ArgsType* BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor_NiPointer(Arg
     self->flags.f4 = 0;
     self->flags.f5 = 1;
 
-    self->spOwner.ptr = arspOwner->ptr;
+    self->spOwner.m_pObject = arspOwner->m_pObject;
 
-    LoadTask* owner = arspOwner->ptr;
+    LoadTask* owner = arspOwner->m_pObject;
     if (owner != nullptr)
-        _InterlockedIncrement(&owner->refCount);
+        _InterlockedIncrement(&owner->iRefCount);
 
-    self->spOwner.ptr = owner;
+    self->spOwner.m_pObject = owner;
     return self;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor_NiPointer
@@ -255,16 +255,16 @@ ArgsType* BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_ctor_NiPointer(Arg
 // @f4 0x14035c070  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:2476
 struct Counted {
     void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t refCount;
+    void* iKey;
+    void* pLeft;
+    void* pRight;
+    void* ppRoot;
+    void* uiParentAndBlack;
+    uint32_t iRefCount;
 };
 
 struct HandleInfo {
-    uint32_t id;
+    uint32_t eLODFadeMult;
     uint32_t extra;
     uint8_t bit0 : 1;
     uint8_t bit1 : 1;
@@ -272,14 +272,14 @@ struct HandleInfo {
     uint8_t bit3 : 1;
     uint8_t bit4 : 1;
     uint8_t bit5 : 1;
-    Counted* object;
+    Counted* spOwner;
 
     HandleInfo(const HandleInfo& other);
 };
 
 HandleInfo::HandleInfo(const HandleInfo& other)
 {
-    id = other.id;
+    eLODFadeMult = other.eLODFadeMult;
     extra = other.extra;
     bit0 = other.bit0;
     bit1 = other.bit1;
@@ -287,39 +287,39 @@ HandleInfo::HandleInfo(const HandleInfo& other)
     bit3 = other.bit3;
     bit4 = other.bit4;
     bit5 = other.bit5;
-    object = other.object;
-    Counted* held = other.object;
+    spOwner = other.spOwner;
+    Counted* held = other.spOwner;
     if (held) {
-        _InterlockedIncrement((long*)&held->refCount);
+        _InterlockedIncrement((long*)&held->iRefCount);
     }
-    object = held;
+    spOwner = held;
 }
 
 // @f4 0x14035c100  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:2484
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor {
-struct RefCounted {
+struct BGSCombinedCellGeometryDB_LoadTask {
     void** vtable;
     uint8_t unk08[0x28];
-    volatile long refCount;
+    volatile long iRefCount;
 };
 
-struct Container {
+struct BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType {
     uint8_t unk00[0x10];
-    RefCounted* ptr;
+    BGSCombinedCellGeometryDB_LoadTask* spOwner;
 };
 
 extern "C" {
-    typedef void (*BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor_Destructor)(RefCounted* self, int);
+    typedef void (*BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor_Destructor)(BGSCombinedCellGeometryDB_LoadTask* self, int);
 }
 
-extern "C" void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(Container* rcx)
+extern "C" void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType* rcx)
 {
-    Container* self = rcx;
-    RefCounted* obj = self->ptr;
+    BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType* self = rcx;
+    BGSCombinedCellGeometryDB_LoadTask* obj = self->spOwner;
 
     if (obj != nullptr)
     {
-        if (_InterlockedDecrement(&obj->refCount) == 0)
+        if (_InterlockedDecrement(&obj->iRefCount) == 0)
         {
             void** vtable = obj->vtable;
             BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor_Destructor dtor = (BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor_Destructor)vtable[0];
@@ -342,18 +342,18 @@ struct IOTask {
     long iRefCount;
 };
 
-struct RefPtr {
-    IOTask* ptr;
+struct NiPointer_BGSCombinedCellGeometryDB_LoadTask {
+    IOTask* m_pObject;
 
-    RefPtr& operator=(const RefPtr& rhs)
+    NiPointer_BGSCombinedCellGeometryDB_LoadTask& operator=(const NiPointer_BGSCombinedCellGeometryDB_LoadTask& rhs)
     {
-        IOTask* current = ptr;
-        if (current != rhs.ptr) {
-            IOTask* incoming = rhs.ptr;
+        IOTask* current = m_pObject;
+        if (current != rhs.m_pObject) {
+            IOTask* incoming = rhs.m_pObject;
             if (incoming != 0) {
                 _InterlockedIncrement(&incoming->iRefCount);
             }
-            ptr = incoming;
+            m_pObject = incoming;
             if (current != 0) {
                 if (_InterlockedDecrement(&current->iRefCount) == 0) {
                     delete current;
@@ -374,21 +374,21 @@ struct Flags {
     uint8_t unk06 : 2;
 };
 
-struct Record {
-    uint32_t field00;
-    uint32_t unk04;
+struct BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType {
+    uint32_t eLODFadeMult;
+    uint32_t uiLoadLevel;
     Flags flags;
     uint8_t unk09;
     uint8_t unk0a;
     uint8_t unk0b;
     uint32_t unk0c;
-    RefPtr object;
+    NiPointer_BGSCombinedCellGeometryDB_LoadTask spOwner;
 };
 
-Record* BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign(Record* dest, const Record* arRhs)
+BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType* BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign(BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType* dest, const BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType* arRhs)
 {
-    dest->field00 = arRhs->field00;
-    dest->unk04 = arRhs->unk04;
+    dest->eLODFadeMult = arRhs->eLODFadeMult;
+    dest->uiLoadLevel = arRhs->uiLoadLevel;
 
     dest->flags.bit0 = arRhs->flags.bit0;
     dest->flags.bit1 = arRhs->flags.bit1;
@@ -397,7 +397,7 @@ Record* BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign(Reco
     dest->flags.bit4 = arRhs->flags.bit4;
     dest->flags.bit5 = arRhs->flags.bit5;
 
-    dest->object = arRhs->object;
+    dest->spOwner = arRhs->spOwner;
     return dest;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_operator_assign
@@ -428,7 +428,7 @@ public:
 
 	long DecRefCount()
 	{
-		long count = _InterlockedDecrement(&m_refCount);
+		long count = _InterlockedDecrement(&iRefCount);
 		if (count == 0) {
 			DeletingDestructor(1);
 		}
@@ -440,15 +440,15 @@ public:
 	void* pRight;  // 18
 	void* ppRoot;  // 20
 	void* uiParentAndBlack;  // 28
-	volatile long m_refCount;  // 30
+	volatile long iRefCount;  // 30
 };
 
 // The part of an object that this teardown touches: a reference-counted pointer at +0 (deleted through its
 // second virtual) and one at +8 (count at +0x30, deleted through its first virtual, the deleting destructor).
 struct StorageType
 {
-	NiPointer<NiRefObject>        m_first;   // 0
-	NiPointer<IOTask> m_second;  // 8
+	NiPointer<NiRefObject>        spNode;   // 0
+	NiPointer<IOTask> spOwner;  // 8
 
 	void BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor();
 };
@@ -456,8 +456,8 @@ struct StorageType
 // The teardown written out: the pointers are released last to first (members in reverse order).
 void StorageType::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor()
 {
-	m_second.Release();
-	m_first.Release();
+	spOwner.Release();
+	spNode.Release();
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_dtor
 
@@ -476,7 +476,7 @@ class NiRefObject
 public:
     virtual void Unused0();
     virtual void DeleteThis();                 // +8
-    volatile long refCount;                 // 0x08
+    volatile long m_uiRefCount;                 // 0x08
 };
 
 class IOTask
@@ -484,37 +484,37 @@ class IOTask
 public:
     virtual ~IOTask();   // +0
     char pad08[0x28];
-    volatile long refCount;                 // 0x30
+    volatile long iRefCount;                 // 0x30
 };
 
-struct Handles
+struct BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType
 {
-    NiRefObject* first;
-    IOTask* second;
+    NiRefObject* spNode;
+    IOTask* spOwner;
 
-    Handles* BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operator_assign(Handles* other);
+    BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType* BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operator_assign(BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType* other);
 };
 
-Handles* Handles::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operator_assign(Handles* arRhs)
+BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType* BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operator_assign(BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType* arRhs)
 {
-    NiRefObject* oldFirst = first;
-    NiRefObject* newFirst = arRhs->first;
+    NiRefObject* oldFirst = spNode;
+    NiRefObject* newFirst = arRhs->spNode;
     if (oldFirst != newFirst)
     {
         if (newFirst)
-            _InterlockedIncrement(&newFirst->refCount);
-        first = newFirst;
-        if (oldFirst && AtomicDecrement(&oldFirst->refCount) == 0)
+            _InterlockedIncrement(&newFirst->m_uiRefCount);
+        spNode = newFirst;
+        if (oldFirst && AtomicDecrement(&oldFirst->m_uiRefCount) == 0)
             oldFirst->DeleteThis();
     }
-    IOTask* oldSecond = second;
-    IOTask* newSecond = arRhs->second;
+    IOTask* oldSecond = spOwner;
+    IOTask* newSecond = arRhs->spOwner;
     if (oldSecond != newSecond)
     {
         if (newSecond)
-            _InterlockedIncrement(&newSecond->refCount);
-        second = newSecond;
-        if (oldSecond && AtomicDecrement(&oldSecond->refCount) == 0)
+            _InterlockedIncrement(&newSecond->iRefCount);
+        spOwner = newSecond;
+        if (oldSecond && AtomicDecrement(&oldSecond->iRefCount) == 0)
             delete oldSecond;
     }
     return this;
@@ -523,37 +523,37 @@ Handles* Handles::BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_operato
 
 // @f4 0x14035c350  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:2513
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create {
-struct Object;
+struct BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType;
 struct ArgsType;
 struct LoadTask;
-struct Object4;
+struct BGSCombinedCellGeometryDB_LoadTask;
 
-struct Object
+struct BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType
 {
     uint8_t pad0[0x8];
-    Object4* m8; // +0x8
+    BGSCombinedCellGeometryDB_LoadTask* spOwner; // +0x8
 };
 
 struct ArgsType
 {
     uint8_t pad0[0x10];
-    LoadTask* m10; // +0x10
+    LoadTask* spOwner; // +0x10
 };
 
 struct LoadTask
 {
     uint8_t pad0[0x30];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
-struct Object4
+struct BGSCombinedCellGeometryDB_LoadTask
 {
     virtual void* vf0(int);
     uint8_t pad8[0x28];
     int iRefCount; // +0x30
     int eState; // +0x34
     uint8_t pad38[0xf4];
-    int m12c; // +0x12c
+    int QueuedTasks; // +0x12c
 };
 
 
@@ -561,23 +561,23 @@ extern void* BSTSingletonSDMBase_pinstanceS_Unpacker;
 void* BGSCombinedCellGeometryDB_Unpacker_AddTask(void*, void*);
 void* BSModelDB_DBTraits_Create(void*, void*, void*, void*, void*);
 
-void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(void* arspStream, void* apNameText, ArgsType* apArg3, Object* arStorage)
+void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(void* arspStream, void* apNameText, ArgsType* apArg3, BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType* arStorage)
 {
     int tmp;
     BSModelDB_DBTraits_Create(arspStream, apNameText, apArg3, arStorage, &tmp);
-    if (arStorage->m8 != (void*)apArg3->m10)
+    if (arStorage->spOwner != (void*)apArg3->spOwner)
     {
-        void* value4 = apArg3->m10;
-        Object4* value5 = arStorage->m8;
-        if (apArg3->m10 != 0)
+        void* value4 = apArg3->spOwner;
+        BGSCombinedCellGeometryDB_LoadTask* value5 = arStorage->spOwner;
+        if (apArg3->spOwner != 0)
         {
-            void* value2 = apArg3->m10;
-            void* value3 = arStorage->m8;
-            _InterlockedIncrement((long*)&apArg3->m10->m30);
+            void* value2 = apArg3->spOwner;
+            void* value3 = arStorage->spOwner;
+            _InterlockedIncrement((long*)&apArg3->spOwner->iRefCount);
             value4 = value2;
-            value5 = (Object4*)value3;
+            value5 = (BGSCombinedCellGeometryDB_LoadTask*)value3;
         }
-        arStorage->m8 = (Object4*)value4;
+        arStorage->spOwner = (BGSCombinedCellGeometryDB_LoadTask*)value4;
         if (value5 != 0)
         {
             if (_InterlockedDecrement((long*)&value5->iRefCount) == 0)
@@ -586,15 +586,15 @@ void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(void* arspStream, void* a
             }
         }
     }
-    if (arStorage->m8->eState != 6)
+    if (arStorage->spOwner->eState != 6)
     {
-        _InterlockedIncrement((long*)&arStorage->m8->m12c);
+        _InterlockedIncrement((long*)&arStorage->spOwner->QueuedTasks);
         BGSCombinedCellGeometryDB_Unpacker_AddTask(BSTSingletonSDMBase_pinstanceS_Unpacker, arStorage);
     }
-    if (arStorage->m8 != 0)
+    if (arStorage->spOwner != 0)
     {
-        Object4* value9 = arStorage->m8;
-        arStorage->m8 = 0;
+        BGSCombinedCellGeometryDB_LoadTask* value9 = arStorage->spOwner;
+        arStorage->spOwner = 0;
         if (_InterlockedDecrement((long*)&value9->iRefCount) == 0)
         {
             value9->vf0(1);
@@ -606,8 +606,8 @@ void BGSCombinedCellGeometryDB_ModelDB_DBTraits_Create(void* arspStream, void* a
 // @f4 0x14035c3f0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:2531
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Destroy {
 class LoadTask;
-struct NiPointer_LoadTask { LoadTask* m_pObject; };   // the members used here
-struct StorageType { layout::NiPointer_NiNode spNode; NiPointer_LoadTask spOwner; };   // the members used here
+struct NiPointer_BGSCombinedCellGeometryDB_LoadTask { LoadTask* m_pObject; };   // the members used here
+struct StorageType { layout::NiPointer_NiNode spNode; NiPointer_BGSCombinedCellGeometryDB_LoadTask spOwner; };   // the members used here
 
 struct InterlockedWord4At30 {
     uint8_t precedingFields[48];
@@ -672,7 +672,7 @@ struct QueuedHandles {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    int32_t BusyList;
 };
 
 // vtables of the collection base and of BGSCombinedCellGeometryDB::ModelDB::QueuedHandles (primary, PostFlushNotify) (src: RTTI)
@@ -693,7 +693,7 @@ QueuedHandles* ConstructBGSCombinedCellGeometryDB_ModelDB_QueuedHandles(QueuedHa
     handles->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BGSCombinedCellGeometryDB_ModelDB_IEntryDB;
     handles->queueState = 0x80000000;
     BSTArrayBase_ctor(&handles->queueSize);
-    handles->unkc8 = -1;
+    handles->BusyList = -1;
     handles->vtable = BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_vftable_QueuedFile;
     handles->postFlushNotifyVtable = BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_vftable_BSResource;
     return handles;
@@ -707,7 +707,7 @@ int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* form
 // The NIF combiner's task queue; the queued count sits at +0xc0.  src: STRING "Queued %u NIFs for combination."
 struct QueuedHandles {
     char unknown000[0xc0];
-    unsigned int queuedCount;
+    unsigned int HandlesA_iSize;
 
     bool BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_GetDescription(char* buffer, unsigned int bufferSize);
 };
@@ -715,7 +715,7 @@ struct QueuedHandles {
 // Writes the queue's status line.
 bool QueuedHandles::BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_GetDescription(char* apDescription, unsigned int aiSize)
 {
-    FormatTextBuffer(apDescription, aiSize, "Queued %u NIFs for combination.", queuedCount);
+    FormatTextBuffer(apDescription, aiSize, "Queued %u NIFs for combination.", HandlesA_iSize);
     return true;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_GetDescription
@@ -893,24 +893,24 @@ namespace ns_BGSCombinedCellGeometryDB_Data_dtor {
 extern "C" void BSTScatterTableBase_dtor_NiPointer_NiNode(void* self);
 extern "C" void BSTScatterTableBase_dtor_BSFadeNode(void* self);
 
-struct RefCounted {
+struct NiNode {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct Cls {
     uint8_t unk00[8];
     uint8_t unk08[0x58];
-    RefCounted* ptr60;
+    NiNode* ptr60;
     uint8_t unk68[0x30];
 };
 
 extern "C" void BGSCombinedCellGeometryDB_Data_dtor(Cls* self)
 {
-    RefCounted* p = self->ptr60;
+    NiNode* p = self->ptr60;
     if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
-            reinterpret_cast<void(*)(RefCounted*)>(p->vtable[1])(p);
+        if (_InterlockedDecrement(&p->m_uiRefCount) == 0) {
+            reinterpret_cast<void(*)(NiNode*)>(p->vtable[1])(p);
         }
     }
     BSTScatterTableBase_dtor_NiPointer_NiNode(reinterpret_cast<uint8_t*>(self) + 0x38);
@@ -1072,7 +1072,7 @@ struct CombinedCellGeometryIndex;
 
 struct GeometryEntryCursor
 {
-    uint64_t* index;
+    uint64_t* currentTESFileIndex;
 };
 
 extern CombinedCellGeometryIndex BSTSingletonSDMOpStaticBuffer_cBuffer_CDX;
@@ -1211,11 +1211,11 @@ struct Localm28;
 
 struct Localm28
 {
-	float f0;
+	float fTime;
 	char pad04[0x4];
 	unsigned __int64 u8;
 	unsigned __int64 u10;
-	unsigned int u18;
+	unsigned int FadeNodeDepth;
 	char pad1c[0x4];
 };
 
@@ -1229,8 +1229,8 @@ void BGSCombinedCellGeometryDB_PostBuildTriShape(BSTriShape* apThis, unsigned __
 	Localm28 kLocalm28;
 	kLocalm28.u8 = 0;
 	kLocalm28.u10 = 0;
-	kLocalm28.u18 = 0;
-	kLocalm28.f0 = 0.0f;
+	kLocalm28.FadeNodeDepth = 0;
+	kLocalm28.fTime = 0.0f;
 	NiAVObject_Update(auiArg2, &kLocalm28);
 	apThis->UpdateWorldData(0);
 	NiObjectNET_RemoveExtraData(auiArg1, BSPackedCombinedGeomDataExtra_TagS);
@@ -1349,10 +1349,10 @@ namespace BSBTreeFile
             unsigned int uiDepth;               // 0x3c
         };
 
-        void* pPager;                           // 0x0
+        void* pFPol;                           // 0x0
         typename Format::LeafNode* pRoot;       // 0x8
-        unsigned long long uiRootPageID;        // 0x10
-        unsigned int unk18;                     // 0x18
+        unsigned long long uiRootPageIndex;        // 0x10
+        unsigned int uiActive;                     // 0x18
         unsigned int uiDepth;                   // 0x1c
 
         bool CursorGoto(Cursor& aCursor, const typename Format::KeyType& aKey) const;
@@ -1462,22 +1462,22 @@ struct VTable {
 
 struct Obj {
     uint64_t unk_field_2[6];
-    uint32_t unk_field_3;
-    uint32_t state;
+    uint32_t iRefCount;
+    uint32_t eState;
 };
 
 extern "C" uint32_t BGSCombinedCellGeometryDB_lambda_1fdfd578_operator_call(Obj** self, void* apGeom)
 {
     Obj* target = *self;
     uint32_t result = 0;
-    if (target->state != 6) {
+    if (target->eState != 6) {
         VTable* vtbl = *reinterpret_cast<VTable**>(apGeom);
         void* value = vtbl->getValue(apGeom);
         if (value != nullptr) {
             BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(target, value);
         }
     }
-    if (target->state == 6) {
+    if (target->eState == 6) {
         result = 1;
     }
     return result;
@@ -1586,9 +1586,9 @@ public:
 // Captured state: queued file (by reference), visited set, queue flags.
 struct Captures
 {
-    QueuedFile** ppFile;
-    BoundObjectSet* pVisited;
-    uint32_t uiFlags;
+    QueuedFile** arspTask;
+    BoundObjectSet* queuedset;
+    uint32_t loadLevel;
 };
 
 // Queues the model of each newly seen base object for the given form id.
@@ -1601,10 +1601,10 @@ int BGSCombinedCellGeometryDB_lambda_c1dcb444_operator_call(const Captures* self
         TESObjectREFR* ref = form->IsReference();
         if (ref)
         {
-            if (self->pVisited->Insert(ref->data_pObjectReference))
+            if (self->queuedset->Insert(ref->data_pObjectReference))
             {
                 if (const TESModel* pmodel = ref->GetTESModel())
-                    pmodel->QueueChildData(*self->ppFile, self->uiFlags);
+                    pmodel->QueueChildData(*self->arspTask, self->loadLevel);
             }
         }
     }
@@ -1624,7 +1624,7 @@ void BGSCombinedCellGeometryDB_CDX_Register(Registry* registry, RegisteredItem* 
 // Hands out ids from a shared counter.
 struct IdAssigner
 {
-    uint64_t* nextId;
+    uint64_t* currentTESFileIndex;
 
     void BGSCombinedCellGeometryDB_lambda_f7517336_operator_call(RegisteredItem* item);
 };
@@ -1632,8 +1632,8 @@ struct IdAssigner
 // Registers the item under the next id, then advances the counter.
 void IdAssigner::BGSCombinedCellGeometryDB_lambda_f7517336_operator_call(RegisteredItem* apNameText)
 {
-    BGSCombinedCellGeometryDB_CDX_Register(BSTSingletonSDMBase_pinstanceS_CDX, apNameText, *nextId);
-    ++*nextId;
+    BGSCombinedCellGeometryDB_CDX_Register(BSTSingletonSDMBase_pinstanceS_CDX, apNameText, *currentTESFileIndex);
+    ++*currentTESFileIndex;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_lambda_f7517336_operator_call
 
@@ -1716,10 +1716,10 @@ namespace ns_BGSCombinedCellGeometryDB_lambda_b6433731_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
@@ -1729,10 +1729,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSin
 bool BGSCombinedCellGeometryDB_lambda_b6433731_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1762,10 +1762,10 @@ namespace ns_BGSCombinedCellGeometryDB_lambda_239a8b1b_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1775,10 +1775,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSCombinedCellGeometryDB_lambda_239a8b1b_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -2662,7 +2662,7 @@ class LoadTask1403602b0
 public:
     virtual ~LoadTask1403602b0();
     char unk08[0x30 - 0x08];
-    volatile long refCount;   // 30
+    volatile long iRefCount;   // 30
 };
 
 class KeyInfo1403602b0
@@ -2679,18 +2679,18 @@ public:
     TaskPtr1403602b0(LoadTask1403602b0* p) : m_pObject(p)
     {
         if (m_pObject)
-            _InterlockedIncrement(&m_pObject->refCount);
+            _InterlockedIncrement(&m_pObject->iRefCount);
     }
     TaskPtr1403602b0(const TaskPtr1403602b0& o) : m_pObject(o.m_pObject)
     {
         if (o.m_pObject)
-            _InterlockedIncrement(&o.m_pObject->refCount);
+            _InterlockedIncrement(&o.m_pObject->iRefCount);
         m_pObject = o.m_pObject;
     }
     ~TaskPtr1403602b0()
     {
         if (m_pObject) {
-            if (_InterlockedDecrement(&m_pObject->refCount) == 0)
+            if (_InterlockedDecrement(&m_pObject->iRefCount) == 0)
                 delete m_pObject;
         }
     }
@@ -2747,37 +2747,37 @@ uint32_t BSCRC32_CRC_BSGeometry_BSIntToType(uint64_t* aData, uint32_t aInitialVa
 // @f4 0x1403603e0  bscore/bstbtree.h:359
 namespace ns_BSTBTreePolicy_ClearEachImpl_TESBoundObject {
 // A node in the B-tree policy.  // src: PDB 1.10.155
-struct BTreePolicyNode
+struct BSTBTreePolicy_Node
 {
     void* Entries[6];
-    BTreePolicyNode* pNodes[7];
+    BSTBTreePolicy_Node* pNodes[7];
     unsigned int uiUsedEntries;
 };
 
 // BSTBTreePolicy<TESBoundObject*,TESBoundObject*,BSTScrapSet<TESBoundObject*>::Entry,BSTObjectArenaScrapAlloc,128,0>.  // src: PDB 1.10.155
-struct BTreePolicy
+struct BSTBTreePolicy
 {
     void* pScrapHeap;
     unsigned int uiActiveEntry;
     unsigned int uiAllocatedSize;
-    BTreePolicyNode* pRoot;
-    BTreePolicyNode* pAvailNodes;
+    BSTBTreePolicy_Node* pRoot;
+    BSTBTreePolicy_Node* pAvailNodes;
 };
 
 
-void BSTBTreePolicy_ClearNode_TESBoundObject(BTreePolicy*, BTreePolicyNode**, NoOpFunctor*, bool);
-void BSTObjectArenaScrapAlloc_Deallocate(BTreePolicy*, void*);
+void BSTBTreePolicy_ClearNode_TESBoundObject(BSTBTreePolicy*, BSTBTreePolicy_Node**, NoOpFunctor*, bool);
+void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy*, void*);
 
 // BSTBTreePolicy<...>::ClearEachImpl<NoOpFunctor>  // src: PDB 1.10.155
-void BSTBTreePolicy_ClearEachImpl_TESBoundObject(BTreePolicy* policy, NoOpFunctor* arFunctor, bool abFreeMemory)
+void BSTBTreePolicy_ClearEachImpl_TESBoundObject(BSTBTreePolicy* policy, NoOpFunctor* arFunctor, bool abFreeMemory)
 {
     BSTBTreePolicy_ClearNode_TESBoundObject(policy, &policy->pRoot, arFunctor, abFreeMemory);
     if (abFreeMemory)
     {
-        BTreePolicyNode* pavail = policy->pAvailNodes;
+        BSTBTreePolicy_Node* pavail = policy->pAvailNodes;
         while (pavail)
         {
-            BTreePolicyNode* pcurr = pavail;
+            BSTBTreePolicy_Node* pcurr = pavail;
             pavail = pavail->pNodes[0];
             BSTObjectArenaScrapAlloc_Deallocate(policy, pcurr);
         }
@@ -2788,31 +2788,31 @@ void BSTBTreePolicy_ClearEachImpl_TESBoundObject(BTreePolicy* policy, NoOpFuncto
 
 // @f4 0x140360440  bscore/bstbtree.h:1145
 namespace ns_BSTBTreePolicy_ClearNode_TESBoundObject {
-struct TreeNode;
+struct BSTBTreePolicy_Node;
 
-struct TreeOwner {
+struct BSTBTreePolicy {
     char field_00[0xc];
-    int total;
+    int uiAllocatedSize;
     char field_10[8];
-    TreeNode* free_list;
+    BSTBTreePolicy_Node* pAvailNodes;
 };
 
-struct TreeNode {
+struct BSTBTreePolicy_Node {
     char field_00[0x30];
-    TreeNode* children[7];
-    unsigned int count;
+    BSTBTreePolicy_Node* pNodes[7];
+    unsigned int uiUsedEntries;
 };
 
-extern void BSTObjectArenaScrapAlloc_Deallocate(TreeOwner* owner, TreeNode* node);
+extern void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* owner, BSTBTreePolicy_Node* node);
 
 // Recursively releases a node and its children, either freeing or recycling it.
-void BSTBTreePolicy_ClearNode_TESBoundObject(TreeOwner* owner, TreeNode** appNode, void* arFunctor, bool abFreeMemory)
+void BSTBTreePolicy_ClearNode_TESBoundObject(BSTBTreePolicy* owner, BSTBTreePolicy_Node** appNode, void* arFunctor, bool abFreeMemory)
 {
-    TreeNode* pnode = *appNode;
+    BSTBTreePolicy_Node* pnode = *appNode;
     if (pnode != 0) {
-        unsigned int uientry = pnode->count;
+        unsigned int uientry = pnode->uiUsedEntries;
         if (uientry != 0) {
-            TreeNode** ppcurr = pnode->children;
+            BSTBTreePolicy_Node** ppcurr = pnode->pNodes;
             do {
                 BSTBTreePolicy_ClearNode_TESBoundObject(owner, ppcurr, arFunctor, abFreeMemory);
                 ++ppcurr;
@@ -2822,11 +2822,11 @@ void BSTBTreePolicy_ClearNode_TESBoundObject(TreeOwner* owner, TreeNode** appNod
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(owner, pnode);
-            owner->total -= 6;
+            owner->uiAllocatedSize -= 6;
         } else {
-            pnode->children[0] = owner->free_list;
-            pnode->count = 0;
-            owner->free_list = pnode;
+            pnode->pNodes[0] = owner->pAvailNodes;
+            pnode->uiUsedEntries = 0;
+            owner->pAvailNodes = pnode;
         }
     }
     *appNode = 0;
@@ -3032,7 +3032,7 @@ extern "C" void BSResource_EntryDBBaseUtil_PostDemandEntryAction(void* self);
 
 struct Cls_1403606e0 {
     uint8_t unk00[0x20];
-    void* unk20;
+    void* Data;
 };
 
 extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_58464e6e(void* a, Cls_1403606e0** arHandle, void** arCreate)
@@ -3040,7 +3040,7 @@ extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_58464e6e(void* a, Cls
     void* p = *arHandle;
     if (p != nullptr && BSResource_EntryDBBaseUtil_DemandUserCreateAction(p) == BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
         void* r = BGSCombinedCellGeometryDB_LoadTask_CreateData(*arCreate);
-        (*arHandle)->unk20 = r;
+        (*arHandle)->Data = r;
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(*arHandle);
         return true;
     }
@@ -3056,7 +3056,7 @@ struct SourceObject;
 struct CachedTarget
 {
     uint8_t header[0x20];
-    void* resolved;  // 0x20
+    void* Data;  // 0x20
 };
 
 int BSResource_EntryDBBaseUtil_DemandUserCreateAction(CachedTarget* target);
@@ -3073,7 +3073,7 @@ bool TargetResolver::BSResource_EntryDB_DemandUserCreate_lambda_8624987c(CachedT
 {
     if (*arHandle && BSResource_EntryDBBaseUtil_DemandUserCreateAction(*arHandle) == BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD)
     {
-        (*arHandle)->resolved = BGSCombinedCellGeometryDB_LoadTask_CreateData(*arCreate);
+        (*arHandle)->Data = BGSCombinedCellGeometryDB_LoadTask_CreateData(*arCreate);
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(*arHandle);
         return true;
     }
@@ -3093,20 +3093,20 @@ struct Entry {
   operator Key() const { return key; }
 };
 struct TreeNode {
-  Entry keys[6];
-  TreeNode *children[7];
-  unsigned size;
+  Entry Entries[6];
+  TreeNode *pNodes[7];
+  unsigned uiUsedEntries;
   void BSTBTreePolicy_ShiftRight_TESBoundObject(unsigned, unsigned);
   void BSTBTreePolicy_MoveToNode_TESBoundObject(unsigned, TreeNode *, unsigned, unsigned);
 };
 struct Promotion {
   Entry key;
-  TreeNode *right;
+  TreeNode *pNode;
   void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESBoundObject(TreeNode *, unsigned);
 };
 struct ExistingValue {
-  void *visitor;
-  unsigned countAdded;
+  void *rHandler;
+  unsigned uiUniqueKey;
 };
 struct ScrapTree {
   TreeNode *BSTBTreePolicy_NewNode_TESBoundObject();
@@ -3116,26 +3116,26 @@ struct ScrapTree {
 bool ScrapTree::BSTBTreePolicy_InsertEntry_TESBoundObject_PreviousValueInvokedDetect(TreeNode *node, unsigned &split,
                               Promotion &result, const Entry &key, void *value,
                               ExistingValue &existing, bool unique) {
-  unsigned size = node->size;
+  unsigned size = node->uiUsedEntries;
   unsigned lo = 0, hi = size;
   while (lo < hi) {
     unsigned mid = (lo + hi) >> 1;
-    if (key.key <= node->keys[mid].key)
+    if (key.key <= node->Entries[mid].key)
       hi = mid;
     else
       lo = mid + 1;
   }
-  if (hi < size && node->keys[hi] == key) {
+  if (hi < size && node->Entries[hi] == key) {
     if (!unique) {
-      existing.countAdded = 0;
+      existing.uiUniqueKey = 0;
       return true;
     }
-    existing.countAdded = 0;
+    existing.uiUniqueKey = 0;
     return false;
   }
   Promotion incoming;
-  incoming.right = 0;
-  TreeNode *child = node->children[hi];
+  incoming.pNode = 0;
+  TreeNode *child = node->pNodes[hi];
   if (child) {
     bool ok =
         BSTBTreePolicy_InsertEntry_TESBoundObject_PreviousValueInvokedDetect(child, split, incoming, key, value, existing, unique);
@@ -3147,9 +3147,9 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_TESBoundObject_PreviousValueInvokedDe
   }
   if (size < 6) {
     node->BSTBTreePolicy_ShiftRight_TESBoundObject(hi, size);
-    new (node->keys + hi) Entry(incoming.key);
-    node->children[hi + 1] = incoming.right;
-    node->size = size + 1;
+    new (node->Entries + hi) Entry(incoming.key);
+    node->pNodes[hi + 1] = incoming.pNode;
+    node->uiUsedEntries = size + 1;
     split = 0;
     return true;
   }
@@ -3159,14 +3159,14 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_TESBoundObject_PreviousValueInvokedDe
     unsigned n = 2 - hi;
     if (n) {
       size_t bytes = n * sizeof(Key);
-      memmove_s(node->keys + hi + 1, bytes, node->keys + hi, bytes);
+      memmove_s(node->Entries + hi + 1, bytes, node->Entries + hi, bytes);
       bytes = n * sizeof(TreeNode *);
-      memmove_s(node->children + hi + 2, bytes, node->children + hi + 1, bytes);
+      memmove_s(node->pNodes + hi + 2, bytes, node->pNodes + hi + 1, bytes);
     }
-    new (node->keys + hi) Entry(incoming.key);
-    node->children[hi + 1] = incoming.right;
-    memcpy_s(right->keys, sizeof(Key) * 3, node->keys + 3, sizeof(Key) * 3);
-    memcpy_s(right->children + 1, sizeof(TreeNode *) * 3, node->children + 4,
+    new (node->Entries + hi) Entry(incoming.key);
+    node->pNodes[hi + 1] = incoming.pNode;
+    memcpy_s(right->Entries, sizeof(Key) * 3, node->Entries + 3, sizeof(Key) * 3);
+    memcpy_s(right->pNodes + 1, sizeof(TreeNode *) * 3, node->pNodes + 4,
              sizeof(TreeNode *) * 3);
   } else {
     unsigned dest = 0;
@@ -3175,20 +3175,20 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_TESBoundObject_PreviousValueInvokedDe
       result.BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESBoundObject(node, 3);
       unsigned prefix = shift - 1;
       right->BSTBTreePolicy_MoveToNode_TESBoundObject(0, node, 4, prefix);
-      new (right->keys + prefix) Entry(incoming.key);
-      right->children[prefix + 1] = incoming.right;
+      new (right->Entries + prefix) Entry(incoming.key);
+      right->pNodes[prefix + 1] = incoming.pNode;
       dest = shift;
     } else {
       result.key.key = incoming.key.key;
-      result.right = incoming.right;
+      result.pNode = incoming.pNode;
     }
     if (dest < 3)
       right->BSTBTreePolicy_MoveToNode_TESBoundObject(dest, node, 3 + dest, 3 - dest);
   }
-  node->size = 3;
-  right->size = 3;
-  right->children[0] = result.right;
-  result.right = right;
+  node->uiUsedEntries = 3;
+  right->uiUsedEntries = 3;
+  right->pNodes[0] = result.pNode;
+  result.pNode = right;
   return true;
 }
 
@@ -3197,61 +3197,61 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_TESBoundObject_PreviousValueInvokedDe
 // @f4 0x140360b80  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_TESBoundObject_BSTScrapSet {
 // Stand-ins (Q5 flagged until include/ has these).
-struct Node140360b80 {
+struct BSTBTreePolicy_Node {
     void* f00;            // +0x00
     char pad08[0x28];     // +0x08 .. +0x2f (Q4 debt)
-    Node140360b80* f30;    // +0x30
+    BSTBTreePolicy_Node* f30;    // +0x30
     void* f38;            // +0x38
     char pad40[0x28];     // +0x40 .. +0x67 (Q4 debt)
-    int f68;              // +0x68
+    int uiUsedEntries;              // +0x68
 };
 
-struct Cls140360b80 {
+struct BSTBTreePolicy {
     char pad00[0x08];     // Q4 debt
-    int f8;               // +0x08
-    int fc;               // +0x0c
+    int uiActiveEntry;               // +0x08
+    int uiAllocatedSize;               // +0x0c
     char pad10[0x08];     // Q4 debt
-    Node140360b80* f18;   // +0x18
+    BSTBTreePolicy_Node* pAvailNodes;   // +0x18
 };
 
-struct A140360b80 {
-    void* f0;
-    void* f8;
+struct BSTBTreePolicy_EntryAccum {
+    void* Entry;
+    void* pNode;
 };
 
-struct S140360b80 {
-    uint64_t f0;
-    int f8;
+struct BSTBTreePolicy_PreviousValueInvokedDetect {
+    uint64_t rHandler;
+    int uiUniqueKey;
 };
 
-extern bool BSTBTreePolicy_InsertEntry_TESBoundObject_PreviousValueInvokedDetect(Cls140360b80*, Node140360b80*, int*, A140360b80*, void*, void*, S140360b80*, bool);
-extern void* BSTObjectArenaScrapAlloc_Allocate(Cls140360b80*, int);
+extern bool BSTBTreePolicy_InsertEntry_TESBoundObject_PreviousValueInvokedDetect(BSTBTreePolicy*, BSTBTreePolicy_Node*, int*, BSTBTreePolicy_EntryAccum*, void*, void*, BSTBTreePolicy_PreviousValueInvokedDetect*, bool);
+extern void* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, int);
 
-bool BSTBTreePolicy_InsertEntry_TESBoundObject_BSTScrapSet(Cls140360b80* self, Node140360b80** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntry_TESBoundObject_BSTScrapSet(BSTBTreePolicy* self, BSTBTreePolicy_Node** arpNode, void* arKey, void* arValue, uint64_t arPreviousValue, bool abRequireUnique)
 {
-    Node140360b80* cur = *arpNode;
-    A140360b80 accum;
-    accum.f8 = 0;
+    BSTBTreePolicy_Node* cur = *arpNode;
+    BSTBTreePolicy_EntryAccum accum;
+    accum.pNode = 0;
     int status = 0;
-    S140360b80 pvhid;
-    pvhid.f0 = arPreviousValue;
-    pvhid.f8 = 1;
+    BSTBTreePolicy_PreviousValueInvokedDetect pvhid;
+    pvhid.rHandler = arPreviousValue;
+    pvhid.uiUniqueKey = 1;
     bool ok = BSTBTreePolicy_InsertEntry_TESBoundObject_PreviousValueInvokedDetect(self, cur, &status, &accum, arKey, arValue, &pvhid, abRequireUnique);
     if (status != 0) {
-        Node140360b80* n = self->f18;
+        BSTBTreePolicy_Node* n = self->pAvailNodes;
         if (n != 0) {
-            self->f18 = n->f30;
+            self->pAvailNodes = n->f30;
         } else {
-            n = (Node140360b80*)BSTObjectArenaScrapAlloc_Allocate(self, 0x80);
-            self->fc += 6;
+            n = (BSTBTreePolicy_Node*)BSTObjectArenaScrapAlloc_Allocate(self, 0x80);
+            self->uiAllocatedSize += 6;
         }
-        n->f68 = 1;
+        n->uiUsedEntries = 1;
         n->f30 = cur;
-        n->f00 = accum.f0;
-        n->f38 = accum.f8;
+        n->f00 = accum.Entry;
+        n->f38 = accum.pNode;
         *arpNode = n;
     }
-    self->f8 += pvhid.f8;
+    self->uiActiveEntry += pvhid.uiUniqueKey;
     return ok;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_TESBoundObject_BSTScrapSet
@@ -3262,35 +3262,35 @@ struct Node {
     char field_00[0x30];
     Node* next;
     char field_38[0x30];
-    uint32_t field_68;
+    uint32_t uiUsedEntries;
 };
 
-struct Pool {
+struct BSTBTreePolicy {
     char field_00[0xc];
-    uint32_t count;
-    Node* root;
-    Node* freeList;
+    uint32_t uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
 };
 
-Node* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, uint32_t size);
-bool BSTBTreePolicy_InsertEntry_TESBoundObject_BSTScrapSet(Pool* pool, Node** slot, void* first, void* second, void* third, bool flag);
+Node* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy* pool, uint32_t size);
+bool BSTBTreePolicy_InsertEntry_TESBoundObject_BSTScrapSet(BSTBTreePolicy* pool, Node** slot, void* first, void* second, void* third, bool flag);
 
 // Creates the root node from the free list (or a fresh allocation) when absent, then forwards the arguments.
-bool BSTBTreePolicy_InsertEntryAtRoot_TESBoundObject(Pool* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
+bool BSTBTreePolicy_InsertEntryAtRoot_TESBoundObject(BSTBTreePolicy* pool, void* arKey, void* arValue, void* arPreviousValue, bool abRequireUnique)
 {
-    if (!pool->root) {
-        Node* node = pool->freeList;
+    if (!pool->pRoot) {
+        Node* node = pool->pAvailNodes;
         if (node) {
-            pool->freeList = node->next;
+            pool->pAvailNodes = node->next;
         } else {
             node = BSTObjectArenaScrapAlloc_Allocate(pool, 0x80);
-            pool->count += 6;
+            pool->uiAllocatedSize += 6;
         }
-        node->field_68 = 0;
-        pool->root = node;
+        node->uiUsedEntries = 0;
+        pool->pRoot = node;
         node->next = 0;
     }
-    return BSTBTreePolicy_InsertEntry_TESBoundObject_BSTScrapSet(pool, &pool->root, arKey, arValue, arPreviousValue, abRequireUnique);
+    return BSTBTreePolicy_InsertEntry_TESBoundObject_BSTScrapSet(pool, &pool->pRoot, arKey, arValue, arPreviousValue, abRequireUnique);
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_TESBoundObject
 
@@ -3340,23 +3340,23 @@ inline MemoryManager& GetMemoryManager_140360d70()
 
 
 // A counted pointer that releases its object when destroyed.
-struct RefPointer_140360d70
+struct NiPointer_NiNode
 {
-	NiNode* m_object;
+	NiNode* m_pObject;
 
-	~RefPointer_140360d70()
+	~NiPointer_NiNode()
 	{
-		if (m_object)
-			m_object->DecRefCount();
+		if (m_pObject)
+			m_pObject->DecRefCount();
 	}
 };
 
 // One entry of the hash map: key, counted value, next entry in its chain (null when the slot is free).
-struct HashMapEntry_140360d70
+struct BSTScatterTableEntry_unsigned_int_NiPointer_NiNode
 {
 	void* m_key;                        // 00
-	RefPointer_140360d70 m_value;       // 08
-	HashMapEntry_140360d70* m_next;     // 10
+	NiPointer_NiNode Value;       // 08
+	BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* pNext;     // 10
 };
 
 // A hash map of counted values whose entries come from the memory manager.
@@ -3368,33 +3368,33 @@ struct HashMap_140360d70
 	uint32_t m_good;                    // 0C
 	const void* m_sentinel;             // 10
 	void* m_allocator;                  // 18
-	HashMapEntry_140360d70* m_entries;  // 20
+	BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* m_entries;  // 20
 
-	void BSTScatterTableBase_KillTable_NiPointer_NiNode(void (*a_visit)(HashMapEntry_140360d70*, RefPointer_140360d70*), bool a_freeEntries);
+	void BSTScatterTableBase_KillTable_NiPointer_NiNode(void (*a_visit)(BSTScatterTableEntry_unsigned_int_NiPointer_NiNode*, NiPointer_NiNode*), bool a_freeEntries);
 };
 
 // Empties the map: every used entry is handed to a_visit, unlinked and its value released; with a_freeEntries the
 // entry array goes back to the memory manager and the capacity becomes zero. The free and good counts are reset.
-void HashMap_140360d70::BSTScatterTableBase_KillTable_NiPointer_NiNode(void (*aFunctor)(HashMapEntry_140360d70*, RefPointer_140360d70*), bool abFreeMemory)
+void HashMap_140360d70::BSTScatterTableBase_KillTable_NiPointer_NiNode(void (*aFunctor)(BSTScatterTableEntry_unsigned_int_NiPointer_NiNode*, NiPointer_NiNode*), bool abFreeMemory)
 {
 	if (m_entries)
 	{
-		HashMapEntry_140360d70* pentry = m_entries;
+		BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* pentry = m_entries;
 		for (uint32_t uisize = m_capacity; uisize; ++pentry)
 		{
 			--uisize;
-			if (pentry->m_next)
+			if (pentry->pNext)
 			{
-				aFunctor(pentry, &pentry->m_value);
-				NiNode* object = pentry->m_value.m_object;
-				pentry->m_next = 0;
+				aFunctor(pentry, &pentry->Value);
+				NiNode* object = pentry->Value.m_pObject;
+				pentry->pNext = 0;
 				if (object)
 					object->DecRefCount();
 			}
 		}
 		if (abFreeMemory)
 		{
-			HashMapEntry_140360d70* entries = m_entries;
+			BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* entries = m_entries;
 			GetMemoryManager_140360d70().Deallocate(entries, false);
 			m_capacity = 0;
 			m_entries = 0;
@@ -3423,23 +3423,23 @@ inline MemoryManager& GetMemoryManager_140360e40()
 
 
 // A counted pointer that releases its object when destroyed.
-struct RefPointer_140360e40
+struct NiPointer_BSFadeNode
 {
-	BSFadeNode* m_object;
+	BSFadeNode* m_pObject;
 
-	~RefPointer_140360e40()
+	~NiPointer_BSFadeNode()
 	{
-		if (m_object)
-			m_object->DecRefCount();
+		if (m_pObject)
+			m_pObject->DecRefCount();
 	}
 };
 
 // One entry of the hash map: key, counted value, next entry in its chain (null when the slot is free).
-struct HashMapEntry_140360e40
+struct BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode
 {
-	void* m_key;                        // 00
-	RefPointer_140360e40 m_value;       // 08
-	HashMapEntry_140360e40* m_next;     // 10
+	void* Key;                        // 00
+	NiPointer_BSFadeNode Value;       // 08
+	BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* pNext;     // 10
 };
 
 // A hash map of counted values whose entries come from the memory manager.
@@ -3451,33 +3451,33 @@ struct HashMap_140360e40
 	uint32_t m_good;                    // 0C
 	const void* m_sentinel;             // 10
 	void* m_allocator;                  // 18
-	HashMapEntry_140360e40* m_entries;  // 20
+	BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* m_entries;  // 20
 
-	void BSTScatterTableBase_KillTable_BSFadeNode(void (*a_visit)(HashMapEntry_140360e40*, RefPointer_140360e40*), bool a_freeEntries);
+	void BSTScatterTableBase_KillTable_BSFadeNode(void (*a_visit)(BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode*, NiPointer_BSFadeNode*), bool a_freeEntries);
 };
 
 // Empties the map: every used entry is handed to a_visit, unlinked and its value released; with a_freeEntries the
 // entry array goes back to the memory manager and the capacity becomes zero. The free and good counts are reset.
-void HashMap_140360e40::BSTScatterTableBase_KillTable_BSFadeNode(void (*aFunctor)(HashMapEntry_140360e40*, RefPointer_140360e40*), bool abFreeMemory)
+void HashMap_140360e40::BSTScatterTableBase_KillTable_BSFadeNode(void (*aFunctor)(BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode*, NiPointer_BSFadeNode*), bool abFreeMemory)
 {
 	if (m_entries)
 	{
-		HashMapEntry_140360e40* pentry = m_entries;
+		BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* pentry = m_entries;
 		for (uint32_t uisize = m_capacity; uisize; ++pentry)
 		{
 			--uisize;
-			if (pentry->m_next)
+			if (pentry->pNext)
 			{
-				aFunctor(pentry, &pentry->m_value);
-				BSFadeNode* object = pentry->m_value.m_object;
-				pentry->m_next = 0;
+				aFunctor(pentry, &pentry->Value);
+				BSFadeNode* object = pentry->Value.m_pObject;
+				pentry->pNext = 0;
 				if (object)
 					object->DecRefCount();
 			}
 		}
 		if (abFreeMemory)
 		{
-			HashMapEntry_140360e40* entries = m_entries;
+			BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* entries = m_entries;
 			GetMemoryManager_140360e40().Deallocate(entries, false);
 			m_capacity = 0;
 			m_entries = 0;
@@ -3494,47 +3494,47 @@ void HashMap_140360e40::BSTScatterTableBase_KillTable_BSFadeNode(void (*aFunctor
 namespace ns_BSResource_EntryBucketQueue_Process_ModelDB {
 extern "C" __declspec(dllimport) void Sleep(unsigned long);
 
-struct Node_140360f10
+struct BSResource_Entry
 {
     char pad[0x18];
-    Node_140360f10* next;               // 0x18
+    BSResource_Entry* pNext;               // 0x18
 };
 
-struct Bucket_140360f10
+struct BSResource_EntryQueue
 {
-    volatile long lock;                 // 0x00
-    Node_140360f10* head;               // 0x08
-    Node_140360f10** tail;              // 0x10
+    volatile long Lock;                 // 0x00
+    BSResource_Entry* pHead;               // 0x08
+    BSResource_Entry** ppTail;              // 0x10
 };
 
-struct Queue_140360f10
+struct BSResource_EntryBucketQueue
 {
-    Bucket_140360f10 buckets[4];        // 0x00
-    volatile long cursor;               // 0x60
+    BSResource_EntryQueue Buckets[4];        // 0x00
+    volatile long uiStep;               // 0x60
 };
 
 struct Target_140360f10
 {
-    void* object;
+    void* __this;
 };
 
-void BSResource_EntryDBBase_ReleaseEntry_ModelDB(void* object, Node_140360f10* node, uint32_t index) throw();
+void BSResource_EntryDBBase_ReleaseEntry_ModelDB(void* object, BSResource_Entry* node, uint32_t index) throw();
 
-void BSResource_EntryBucketQueue_Process_ModelDB(Queue_140360f10* queue, Target_140360f10* aFunctor)
+void BSResource_EntryBucketQueue_Process_ModelDB(BSResource_EntryBucketQueue* queue, Target_140360f10* aFunctor)
 {
     uint32_t index;
     do
     {
-        index = (uint32_t)queue->cursor;
-    } while (_InterlockedCompareExchange(&queue->cursor, (index + 1) & 3, index) != index);
+        index = (uint32_t)queue->uiStep;
+    } while (_InterlockedCompareExchange(&queue->uiStep, (index + 1) & 3, index) != index);
 
-    Bucket_140360f10* bucket = &queue->buckets[index];
-    Node_140360f10* node = 0;
+    BSResource_EntryQueue* bucket = &queue->Buckets[index];
+    BSResource_Entry* node = 0;
     bool more;
     do
     {
         unsigned spins = 0;
-        while (_InterlockedCompareExchange(&bucket->lock, 1, 0) != 0)
+        while (_InterlockedCompareExchange(&bucket->Lock, 1, 0) != 0)
         {
             if (spins < 10000)
             {
@@ -3545,22 +3545,22 @@ void BSResource_EntryBucketQueue_Process_ModelDB(Queue_140360f10* queue, Target_
                 Sleep(1);
         }
         _mm_mfence();
-        Node_140360f10* first = bucket->head;
+        BSResource_Entry* first = bucket->pHead;
         if (first)
         {
             node = first;
-            bucket->head = first->next;
-            first->next = 0;
+            bucket->pHead = first->pNext;
+            first->pNext = 0;
             more = true;
-            if (bucket->head == 0)
-                bucket->tail = &bucket->head;
+            if (bucket->pHead == 0)
+                bucket->ppTail = &bucket->pHead;
         }
         else
             more = false;
         _mm_mfence();
-        _InterlockedExchange(&bucket->lock, 0);
+        _InterlockedExchange(&bucket->Lock, 0);
         if (more)
-            BSResource_EntryDBBase_ReleaseEntry_ModelDB(aFunctor->object, node, index);
+            BSResource_EntryDBBase_ReleaseEntry_ModelDB(aFunctor->__this, node, index);
     } while (more);
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_ModelDB
@@ -3569,45 +3569,45 @@ void BSResource_EntryBucketQueue_Process_ModelDB(Queue_140360f10* queue, Target_
 namespace ns_BSResource_EntryBucketQueue_Process_Data {
 // An intrusive work item queued on a per-bucket list.  src: reasoned name (the
 // list unlinks an item whose forward link lives at offset 0x18).
-struct TaskItem {
+struct BSResource_Entry {
     uint8_t reserved[0x18];
-    TaskItem* next;
+    BSResource_Entry* pNext;
 };
 
 // One of the 128 locked buckets in the dispatch table.
-struct TaskBucket {
-    volatile long lock;
+struct BSResource_EntryQueue {
+    volatile long Lock;
     uint32_t reserved;
-    TaskItem* head;
-    TaskItem** tail;
+    BSResource_Entry* pHead;
+    BSResource_Entry** ppTail;
 };
 
 // The dispatch table: buckets followed by the round-robin bucket selector.
-struct TaskQueue {
-    TaskBucket buckets[128];
-    volatile long selector;
+struct BSResource_EntryBucketQueue {
+    BSResource_EntryQueue Buckets[128];
+    volatile long uiStep;
 };
 
 // First field of the completion context is the object handed to the callback.
 struct TaskContext {
-    void* receiver;
+    void* __this;
 };
 
-extern "C" void BSResource_EntryDBBase_ReleaseEntry_Data(void* receiver, TaskItem* item, uint32_t index);
+extern "C" void BSResource_EntryDBBase_ReleaseEntry_Data(void* receiver, BSResource_Entry* item, uint32_t index);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-extern "C" void BSResource_EntryBucketQueue_Process_Data(TaskQueue* queue, TaskContext* aFunctor)
+extern "C" void BSResource_EntryBucketQueue_Process_Data(BSResource_EntryBucketQueue* queue, TaskContext* aFunctor)
 {
     uint32_t index;
     do {
-        index = (uint32_t)queue->selector;
-    } while (_InterlockedCompareExchange(&queue->selector, (long)((index + 1) & 0x7f), (long)index) != (long)index);
+        index = (uint32_t)queue->uiStep;
+    } while (_InterlockedCompareExchange(&queue->uiStep, (long)((index + 1) & 0x7f), (long)index) != (long)index);
 
-    TaskBucket* bucket = &queue->buckets[index];
-    TaskItem* item = nullptr;
+    BSResource_EntryQueue* bucket = &queue->Buckets[index];
+    BSResource_Entry* item = nullptr;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(&bucket->lock, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&bucket->Lock, 1, 0) != 0) {
             if (spins < 10000u) {
                 ++spins;
                 Sleep(0);
@@ -3617,39 +3617,39 @@ extern "C" void BSResource_EntryBucketQueue_Process_Data(TaskQueue* queue, TaskC
         }
 
         _mm_mfence();
-        TaskItem* current = bucket->head;
+        BSResource_Entry* current = bucket->pHead;
         uint8_t found = (uint8_t)(uintptr_t)current;
         if (current != nullptr) {
-            bucket->head = current->next;
-            current->next = nullptr;
+            bucket->pHead = current->pNext;
+            current->pNext = nullptr;
             item = current;
             found = 1;
-            if (bucket->head == nullptr) {
-                bucket->tail = &bucket->head;
+            if (bucket->pHead == nullptr) {
+                bucket->ppTail = &bucket->pHead;
             }
         }
         _mm_mfence();
-        _InterlockedExchange(&bucket->lock, 0);
+        _InterlockedExchange(&bucket->Lock, 0);
 
         if (found == 0) {
             break;
         }
-        BSResource_EntryDBBase_ReleaseEntry_Data(aFunctor->receiver, item, index);
+        BSResource_EntryDBBase_ReleaseEntry_Data(aFunctor->__this, item, index);
     }
 }
 }   // namespace ns_BSResource_EntryBucketQueue_Process_Data
 
 // @f4 0x140361190  bsmain/BSQueuedResourceCollection.h:192
 namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_b6433731 {
-struct RefTarget {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    volatile uint32_t flags;
+struct BSResource_Entry {
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 struct Slot {
-    RefTarget* target;
+    BSResource_Entry* target;
     uint32_t field_08;
     uint32_t field_0c;
     uint32_t next;
@@ -3677,7 +3677,7 @@ struct SlotTable {
 };
 
 extern char* BSTSingletonSDMBase_pinstanceS_ModelDB;
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* owner, RefTarget* target);
+void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* owner, BSResource_Entry* target);
 
 // Releases every used slot of the table in chain order and returns the remaining count.
 int BSQueuedResourceCollection_ProcessBusyHandles_lambda_b6433731(SlotTable* table)
@@ -3686,16 +3686,16 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_b6433731(SlotTable* tab
     uint32_t index = head;
     if (index != 0xffffffff) {
         do {
-            RefTarget* first = table->slots.at(index)->target;
+            BSResource_Entry* first = table->slots.at(index)->target;
             if (first) {
-                uint32_t firstKind = first->flags & 0x70000000;
+                uint32_t firstKind = first->Ctrl & 0x70000000;
                 if (firstKind == 0x10000000 || firstKind == 0x20000000) {
-                    RefTarget* target = table->slots.at(index)->target;
+                    BSResource_Entry* target = table->slots.at(index)->target;
                     char* owner = BSTSingletonSDMBase_pinstanceS_ModelDB;
-                    uint32_t kind = target->flags & 0x70000000;
+                    uint32_t kind = target->Ctrl & 0x70000000;
                     if (kind == 0x10000000 || kind == 0x20000000) {
                         BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(owner + 0x100, target);
-                        target->flags;
+                        target->Ctrl;
                     }
                 }
             }
@@ -4027,40 +4027,40 @@ bool BSTIntrusiveRBTree_ResolveInsertUpwards_BGSCombinedCellGeometryDB_Data_2_Ri
 
 // @f4 0x140361940  bscore/bstintrusiverbtree.h:436
 namespace ns_BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_LeftRight {
-struct TreeNode
+struct BSResource_StreamerTraits_StreamRequest
 {
-    uintptr_t key;
-    void* value;
-    TreeNode* left;
-    TreeNode* right;
-    void* payload;
-    uintptr_t parentAndColor;
+    uintptr_t KeyHigh;
+    void* KeyLow;
+    BSResource_StreamerTraits_StreamRequest* pLeft;
+    BSResource_StreamerTraits_StreamRequest* pRight;
+    void* ppRoot;
+    uintptr_t ParentAndBlack;
 
-    TreeNode* Parent() const
+    BSResource_StreamerTraits_StreamRequest* Parent() const
     {
-        return reinterpret_cast<TreeNode*>(parentAndColor & ~uintptr_t(1));
+        return reinterpret_cast<BSResource_StreamerTraits_StreamRequest*>(ParentAndBlack & ~uintptr_t(1));
     }
 
-    void SetParent(TreeNode* parent)
+    void SetParent(BSResource_StreamerTraits_StreamRequest* parent)
     {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uintptr_t>(parent);
+        ParentAndBlack &= 1;
+        ParentAndBlack |= reinterpret_cast<uintptr_t>(parent);
     }
 };
 
 struct RedBlackTree
 {
-    TreeNode* root;
+    BSResource_StreamerTraits_StreamRequest* root;
 };
 
-void BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_LeftRight(RedBlackTree* arpTreeRoot, TreeNode* apNode)
+void BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_LeftRight(RedBlackTree* arpTreeRoot, BSResource_StreamerTraits_StreamRequest* apNode)
 {
-    TreeNode* pivot = apNode->right;
-    TreeNode* parent = apNode->Parent();
-    TreeNode* innerChild = pivot->left;
-    pivot->left = apNode;
+    BSResource_StreamerTraits_StreamRequest* pivot = apNode->pRight;
+    BSResource_StreamerTraits_StreamRequest* parent = apNode->Parent();
+    BSResource_StreamerTraits_StreamRequest* innerChild = pivot->pLeft;
+    pivot->pLeft = apNode;
     apNode->SetParent(pivot);
-    apNode->right = innerChild;
+    apNode->pRight = innerChild;
     if (innerChild)
     {
         innerChild->SetParent(apNode);
@@ -4069,13 +4069,13 @@ void BSTIntrusiveRBTree_Rotate_BGSCombinedCellGeometryDB_Data_2_LeftRight(RedBla
     {
         arpTreeRoot->root = pivot;
     }
-    else if (parent->left == apNode)
+    else if (parent->pLeft == apNode)
     {
-        parent->left = pivot;
+        parent->pLeft = pivot;
     }
     else
     {
-        parent->right = pivot;
+        parent->pRight = pivot;
     }
     pivot->SetParent(parent);
 }
@@ -4122,17 +4122,17 @@ void RotateTreeRightWithParentTagAt28(uintptr_t* root, StreamRequest* node) {
 // @f4 0x140361a20  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_NoOpPreviousValueFunctor {
 
-struct NiPtr {
-    NiRefObj* ptr;
+struct NiPointer_NiNode {
+    NiRefObj* m_pObject;
 
-    __forceinline NiPtr& operator=(const NiPtr& other) {
-        NiRefObj* old = ptr;
-        NiRefObj* p = other.ptr;
+    __forceinline NiPointer_NiNode& operator=(const NiPointer_NiNode& other) {
+        NiRefObj* old = m_pObject;
+        NiRefObj* p = other.m_pObject;
         if (old != p) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
             }
-            ptr = p;
+            m_pObject = p;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
                 old->DeleteThis();
             }
@@ -4140,26 +4140,26 @@ struct NiPtr {
         return *this;
     }
 
-    NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiRefObj* p = other.ptr;
+    NiPointer_NiNode(const NiPointer_NiNode& other) : m_pObject(other.m_pObject) {
+        NiRefObj* p = other.m_pObject;
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
-        ptr = p;
+        m_pObject = p;
     }
 };
 
-struct ScatterEntry {
-    uint32_t key;
-    NiPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_unsigned_int_NiPointer_NiNode {
+    uint32_t Key;
+    NiPointer_NiNode Value;
+    BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* pNext;
 
-    ScatterEntry(const uint32_t& newKey, const NiPtr& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    BSTScatterTableEntry_unsigned_int_NiPointer_NiNode(const uint32_t& newKey, const NiPointer_NiNode& newValue, BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiPointer_NiNode(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* BSTScatterTableKernel_GetNewEntry_NiPointer_NiNode(ScatterTable* table, BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* entries);
 extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -4167,47 +4167,47 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint32_t* key, const NiPtr* value);
+    bool SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* entries, uint32_t hash, const uint32_t* key, const NiPointer_NiNode* value);
 };
 
 // src: PC_PDB_2019 0x140361a20
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const NiPtr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* entries, uint32_t auiHashValue, const uint32_t* aKey, const NiPointer_NiNode* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_unsigned_int_NiPointer_NiNode(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_NiPointer_NiNode(this, entries);
+                BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* freeEntry = BSTScatterTableKernel_GetNewEntry_NiPointer_NiNode(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_2(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_unsigned_int_NiPointer_NiNode(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiNode), entry, sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiNode));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_unsigned_int_NiPointer_NiNode(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -4221,17 +4221,17 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uin
 // @f4 0x140361bf0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor {
 
-struct NiPtr {
-    NiRefObj* ptr;
+struct NiPointer_BSFadeNode {
+    NiRefObj* m_pObject;
 
-    __forceinline NiPtr& operator=(const NiPtr& other) {
-        NiRefObj* old = ptr;
-        NiRefObj* p = other.ptr;
+    __forceinline NiPointer_BSFadeNode& operator=(const NiPointer_BSFadeNode& other) {
+        NiRefObj* old = m_pObject;
+        NiRefObj* p = other.m_pObject;
         if (old != p) {
             if (p) {
                 _InterlockedIncrement(&p->refCount);
             }
-            ptr = p;
+            m_pObject = p;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
                 old->DeleteThis();
             }
@@ -4239,26 +4239,26 @@ struct NiPtr {
         return *this;
     }
 
-    NiPtr(const NiPtr& other) : ptr(other.ptr) {
-        NiRefObj* p = other.ptr;
+    NiPointer_BSFadeNode(const NiPointer_BSFadeNode& other) : m_pObject(other.m_pObject) {
+        NiRefObj* p = other.m_pObject;
         if (p) {
             _InterlockedIncrement(&p->refCount);
         }
-        ptr = p;
+        m_pObject = p;
     }
 };
 
-struct ScatterEntry {
-    uint64_t key;
-    NiPtr value;
-    ScatterEntry* next;
+struct BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode {
+    uint64_t Key;
+    NiPointer_BSFadeNode Value;
+    BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* pNext;
 
-    ScatterEntry(const uint64_t& newKey, const NiPtr& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+    BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode(const uint64_t& newKey, const NiPointer_BSFadeNode& newValue, BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* nextEntry)
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFadeNode(ScatterTable* table, ScatterEntry* entries);
+extern BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* BSTScatterTableKernel_GetNewEntry_BSFadeNode(ScatterTable* table, BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 struct ScatterTable {
@@ -4266,47 +4266,47 @@ struct ScatterTable {
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
+    BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* sentinel;
 
-    bool SetAt(ScatterEntry* entries, uint32_t hash, const uint64_t* key, const NiPtr* value);
+    bool SetAt(BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* entries, uint32_t hash, const uint64_t* key, const NiPointer_BSFadeNode* value);
 };
 
 // src: PC_PDB_2019 0x140361bf0
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPtr* aValue) {
+bool ScatterTable::SetAt(BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* entries, uint32_t auiHashValue, const uint64_t* aKey, const NiPointer_BSFadeNode* aValue) {
     bool result = false;
     if (entries) {
-        ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+        BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* entry = &entries[auiHashValue & (capacity - 1)];
+        if (!entry->pNext) {
+            new (entry) BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
-            ScatterEntry* cur = entry;
+            BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* cur = entry;
             do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
+                if (cur->Key == *aKey) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
 
             if (!result) {
-                ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFadeNode(this, entries);
+                BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* freeEntry = BSTScatterTableKernel_GetNewEntry_BSFadeNode(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
-                    ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
+                    BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry(*aKey, *aValue, sentinel);
+                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode), entry, sizeof(BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode));
+                        home->pNext = freeEntry;
+                        new (entry) BSTScatterTableEntry_BSGeometry_ptr_NiPointer_BSFadeNode(*aKey, *aValue, sentinel);
                     }
                     result = true;
                 }
@@ -4333,22 +4333,22 @@ struct Key {
     uint32_t value;
 };
 
-struct Object {
+struct BSTScatterTableBase {
     char field_00[0x20];
-    void* field_20;
+    void* pTable;
 };
 
 void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_NoOpPreviousValueFunctor(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_NiPointer_NiNode(Object* object);
+bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_NiPointer_NiNode(BSTScatterTableBase* object);
 
 // Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiNode_BSTScatterTableKernel(Object* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiNode_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
 {
     Key key;
     BSCRC32_GenerateCRC_2(&key, *aKey, 0);
     uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_NiPointer_NiNode_NoOpPreviousValueFunctor(object, object->field_20, value, aKey, aValue, arPreviousValue))
+    while (!BSTScatterTableKernel_SetAt_NiPointer_NiNode_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
         BSTScatterTableBase_Rehash_NiPointer_NiNode(object);
 }
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiNode_BSTScatterTableKernel
@@ -4470,7 +4470,7 @@ class LoadTask
 public:
     void ProcessTriShape(BSTriShape* apTriShape);
     char pad00[0x34];
-    int iState; // +0x34
+    int eState; // +0x34
 };
 }
 
@@ -4508,14 +4508,14 @@ struct Lambda
     BSVisit::BSVisitControl operator()(BSGeometry* apGeometry) const
     {
         BGSCombinedCellGeometryDB::LoadTask* pTask = pTask_;
-        if (pTask->iState != 6)
+        if (pTask->eState != 6)
         {
             BSTriShape* pTriShape = apGeometry->IsTriShape();
             if (pTriShape)
                 pTask->ProcessTriShape(pTriShape);
         }
         BSVisit::BSVisitControl eResult = BSVisit::kContinue;
-        if (pTask->iState == 6)
+        if (pTask->eState == 6)
             eResult = BSVisit::kStop;
         return eResult;
     }
@@ -4545,26 +4545,26 @@ struct WalkState {
 };
 
 // Walks an owner's blocks.  src: reasoned name
-struct BlockWalker {
-    Owner* owner;
+struct BSBTreeFile_BPTree {
+    Owner* pFPol;
     WalkState state;
-    uint32_t index;
-    uint32_t count;
+    uint32_t uiActive;
+    uint32_t uiDepth;
 
-    BlockWalker(Owner* owner);
+    BSBTreeFile_BPTree(Owner* owner);
 };
 
-BlockWalker::BlockWalker(Owner* owner)
-    : owner(owner), index(0), count(0)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(Owner* owner)
+    : pFPol(owner), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
     Block* first = 0;
     uint32_t uifresh = 0;
-    bool found = BSBTreeFile_MemoryPager_AcquireRoot(this->owner, &first, &state.cursor, &uifresh);
+    bool found = BSBTreeFile_MemoryPager_AcquireRoot(this->pFPol, &first, &state.cursor, &uifresh);
     state.block = first;
     if (uifresh)
         first->flags = 0x80000000;
-    count += found;
+    uiDepth += found;
 }
 }   // namespace ns_BSBTreeFile_BPTree_ctor_BGSCombinedCellGeometryDB
 
@@ -4767,7 +4767,7 @@ extern "C" void BSTLocklessQueue_ObjQueueBase_ctor_PreloadTask(void* self);
 struct BSTCommonStaticMessageQueue {
     void* vtable;
     uint8_t unk08[0xe478];
-    void* fieldE480;
+    void* pLLQueue;
 };
 
 extern "C" BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue_ctor_PreloadTask(BSTCommonStaticMessageQueue* self)
@@ -4777,9 +4777,9 @@ extern "C" BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue_ctor_Preload
     self->vtable = &BSTCommonStaticMessageQueue_vftable_PreloadTask;
     if (sub != nullptr) {
         BSTLocklessQueue_ObjQueueBase_ctor_PreloadTask(sub);
-        self->fieldE480 = sub;
+        self->pLLQueue = sub;
     } else {
-        self->fieldE480 = nullptr;
+        self->pLLQueue = nullptr;
     }
     return self;
 }
@@ -4970,24 +4970,24 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* manager, void* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
-struct Entry {
+struct BSTScatterTableEntry_unsigned_int_NiPointer_NiNode {
     uint64_t field_00;
-    uint64_t field_08;
-    void* field_10;
+    uint64_t Value;
+    void* pNext;
 };
 
-struct Table {
+struct BSTScatterTableBase {
     uint32_t field_00;
-    uint32_t count;
-    uint32_t capacity;
-    uint32_t mask;
-    void* field_10;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    void* pTerminator;
     uint64_t field_18;
-    Entry* entries;
+    BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* pTable;
 };
 
 // Constructs a table with a power-of-two capacity and an entry array.
-Table* BSTScatterTableBase_ctor_NiPointer_NiNode(Table* table, uint32_t auiSize)
+BSTScatterTableBase* BSTScatterTableBase_ctor_NiPointer_NiNode(BSTScatterTableBase* table, uint32_t auiSize)
 {
     uint32_t capacity;
     if (auiSize != 0) {
@@ -5001,25 +5001,25 @@ Table* BSTScatterTableBase_ctor_NiPointer_NiNode(Table* table, uint32_t auiSize)
     } else {
         capacity = 0;
     }
-    table->count = capacity;
-    table->capacity = capacity;
-    table->mask = capacity;
-    table->field_10 = &BSTScatterTableKernel_deadbeef_NiPointer_NiNode;
-    Entry* entries;
+    table->uiSize = capacity;
+    table->uiFree = capacity;
+    table->uiLastFree = capacity;
+    table->pTerminator = &BSTScatterTableKernel_deadbeef_NiPointer_NiNode;
+    BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* entries;
     if (auiSize != 0) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(Entry), 0, false));
+        entries = static_cast<BSTScatterTableEntry_unsigned_int_NiPointer_NiNode*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(BSTScatterTableEntry_unsigned_int_NiPointer_NiNode), 0, false));
     } else {
         entries = 0;
     }
-    table->entries = entries;
+    table->pTable = entries;
     if (auiSize != 0 && entries != 0) {
-        uint32_t remaining = table->count;
+        uint32_t remaining = table->uiSize;
         if (remaining != 0) {
-            Entry* entry = entries;
+            BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* entry = entries;
             do {
-                entry->field_10 = 0;
+                entry->pNext = 0;
                 --remaining;
                 ++entry;
             } while (remaining != 0);
@@ -5181,10 +5181,10 @@ Derived::Derived() {
 namespace ns_BSResource_EntryDBBase_ctor_BGSCombinedCellGeometryDB {
 void* BSResource_DAP_Allocate(uint32_t size);
 
-struct Atomic32
+struct BSTAtomicValue_unsigned_int
 {
-    volatile uint32_t v;
-    Atomic32& operator=(const Atomic32& o) { v = o.v; return *this; }
+    volatile uint32_t Value;
+    BSTAtomicValue_unsigned_int& operator=(const BSTAtomicValue_unsigned_int& o) { Value = o.Value; return *this; }
 };
 
 struct Cell
@@ -5208,43 +5208,43 @@ struct CellArray
 };
 
 #pragma pack(push, 4)
-struct Pool
+struct BSResource_EntryDBBase
 {
-    Pool* BSResource_EntryDBBase_ctor_BGSCombinedCellGeometryDB();
+    BSResource_EntryDBBase* BSResource_EntryDBBase_ctor_BGSCombinedCellGeometryDB();
 
-    void* head;                     // 0x00
-    uint32_t v8;                    // 0x08
-    uint8_t flag;                   // 0x0c
+    void* pRootLocation;                     // 0x00
+    uint32_t ResourcePriorityBase;                    // 0x08
+    uint8_t bAllowDeadLoadSkipping;                   // 0x0c
     char pad0d[0x80 - 0xd];
-    Atomic32 lock;        // 0x80
+    BSTAtomicValue_unsigned_int ECache_Ctrl;        // 0x80
     char pad84[4];
-    void* buffer;                   // 0x88
+    void* ECache_ppTable;                   // 0x88
     uint64_t cap90;                 // 0x90
-    uint32_t v98;                   // 0x98
+    uint32_t ECache_Active;                   // 0x98
     uint64_t v9c;                   // 0x9c
     char padA4[0x100 - 0xa4];
-    Sub_BSResource_Streamer_ctor_BGSCombinedCellGeometryDB sub;        // 0x100
-    CellArray cells;      // 0x880
-    uint32_t tail;                  // 0x1480
+    Sub_BSResource_Streamer_ctor_BGSCombinedCellGeometryDB EStreamer;        // 0x100
+    CellArray ReleaseQueue_Buckets;      // 0x880
+    uint32_t ReleaseQueue_uiStep;                  // 0x1480
 };
 #pragma pack(pop)
 
-Pool* Pool::BSResource_EntryDBBase_ctor_BGSCombinedCellGeometryDB()
+BSResource_EntryDBBase* BSResource_EntryDBBase::BSResource_EntryDBBase_ctor_BGSCombinedCellGeometryDB()
 {
-    v8 = 8;
-    head = 0;
-    flag = 0;
-    Atomic32 zeroLock; zeroLock.v = 0;
-    lock = zeroLock;
+    ResourcePriorityBase = 8;
+    pRootLocation = 0;
+    bAllowDeadLoadSkipping = 0;
+    BSTAtomicValue_unsigned_int zeroLock; zeroLock.Value = 0;
+    ECache_Ctrl = zeroLock;
     void* mem = BSResource_DAP_Allocate(0x200);
     cap90 = 0x40;
-    v98 = 0;
-    buffer = mem;
+    ECache_Active = 0;
+    ECache_ppTable = mem;
     v9c = 0x10;
     memset(mem, 0, 0x200);
-    sub.Sub_BSResource_Streamer_ctor_BGSCombinedCellGeometryDB::Sub_BSResource_Streamer_ctor_BGSCombinedCellGeometryDB();
-    cells.CellArray::CellArray();
-    tail = 0;
+    EStreamer.Sub_BSResource_Streamer_ctor_BGSCombinedCellGeometryDB::Sub_BSResource_Streamer_ctor_BGSCombinedCellGeometryDB();
+    ReleaseQueue_Buckets.CellArray::CellArray();
+    ReleaseQueue_uiStep = 0;
     return this;
 }
 }   // namespace ns_BSResource_EntryDBBase_ctor_BGSCombinedCellGeometryDB
@@ -5417,15 +5417,15 @@ namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_PreloadTask {
 namespace BGSCombinedCellGeometryDB {
 class LoadTask;
 struct CDXInfoKey {
-    uint64_t uiKeyA;
-    uint64_t uiKeyB;
+    uint64_t HighBits;
+    uint64_t LowBits;
 };
 class PreloadTask {
 public:
     struct PreloadRequest {
         PreloadRequest() {
-            CellKey.uiKeyA = 0;
-            CellKey.uiKeyB = 0;
+            CellKey.HighBits = 0;
+            CellKey.LowBits = 0;
             spLoadTask = 0;
         }
         CDXInfoKey CellKey;
@@ -5579,64 +5579,64 @@ ObjQueueBase<
 // @f4 0x1403633d0  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_Data {
 struct StreamRequest {
-    uint64_t keyHigh, keyLow;
-    StreamRequest* left;
-    StreamRequest* right;
-    StreamRequest** root;
-    uintptr_t parentAndBlack;
-    StreamRequest** tableSlot;
-    void* entry;
+    uint64_t KeyHigh, KeyLow;
+    StreamRequest* pLeft;
+    StreamRequest* pRight;
+    StreamRequest** ppRoot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
+    void* pEntry;
 
-    StreamRequest() : keyHigh(~uint64_t(0)), keyLow(~uint64_t(0)), left(0), right(0),
-                      root(0), parentAndBlack(0), tableSlot(0), entry(0) {}
+    StreamRequest() : KeyHigh(~uint64_t(0)), KeyLow(~uint64_t(0)), pLeft(0), pRight(0),
+                      ppRoot(0), ParentAndBlack(0), ppTableSlot(0), pEntry(0) {}
 };
 
 // Each cursor occupies a separate 128-byte region.
-struct PointerQueue {
-    __declspec(align(64)) StreamRequest* slots[4];
+struct BSTLocklessQueue_PtrMultiProdCons {
+    __declspec(align(64)) StreamRequest* QueueA[4];
     char slotIsolation[96];
-    volatile unsigned start;
+    volatile unsigned uiQueueStart;
     char startIsolation[124];
-    volatile unsigned fetched;
+    volatile unsigned uiQueueFetched;
     char fetchedIsolation[124];
-    volatile unsigned end;
+    volatile unsigned uiQueueEnd;
     char endIsolation[124];
-    volatile unsigned allocated;
+    volatile unsigned uiQueueAlloced;
     char allocatedIsolation[124];
 
-    PointerQueue& reset() {
-        memset(slots, 0, sizeof(slots));
-        start = 0;
-        end = 0;
-        fetched = 0;
-        allocated = 0;
+    BSTLocklessQueue_PtrMultiProdCons& reset() {
+        memset(QueueA, 0, sizeof(QueueA));
+        uiQueueStart = 0;
+        uiQueueEnd = 0;
+        uiQueueFetched = 0;
+        uiQueueAlloced = 0;
         return *this;
     }
 };
-extern void BSTLocklessQueue_PtrMultiProdCons_Add_Data(PointerQueue*, StreamRequest*);
+extern void BSTLocklessQueue_PtrMultiProdCons_Add_Data(BSTLocklessQueue_PtrMultiProdCons*, StreamRequest*);
 
-struct StreamRequestPool {
-    StreamRequest items[2];
-    PointerQueue queued, free;
-    StreamRequestPool();
+struct BSTLocklessQueue_ObjQueueBase {
+    StreamRequest ObjectA[2];
+    BSTLocklessQueue_PtrMultiProdCons Queued, Free;
+    BSTLocklessQueue_ObjQueueBase();
 };
 
 // src: reasoned from the resource streamer and its free request queue.
-StreamRequestPool::StreamRequestPool() {
-    queued.reset();
-    free.reset();
+BSTLocklessQueue_ObjQueueBase::BSTLocklessQueue_ObjQueueBase() {
+    Queued.reset();
+    Free.reset();
     for (unsigned i = 0; i < 2; ++i)
-        BSTLocklessQueue_PtrMultiProdCons_Add_Data(&free, &items[i]);
+        BSTLocklessQueue_PtrMultiProdCons_Add_Data(&Free, &ObjectA[i]);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_Data
 
 // @f4 0x1403635f0  bscore/bstlocklessqueue.h:386
 namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096 {
-struct Entry {
-    int64_t f00;
-    int64_t f08;
+struct BSResource_StreamerTraits_StreamRequest {
+    int64_t KeyHigh;
+    int64_t KeyLow;
     uint64_t f10[6];
-    Entry() : f00(-1), f08(-1) {
+    BSResource_StreamerTraits_StreamRequest() : KeyHigh(-1), KeyLow(-1) {
         f10[0] = 0;
         f10[1] = 0;
         f10[2] = 0;
@@ -5646,41 +5646,41 @@ struct Entry {
     }
 };
 
-struct Ring {
-    void* buf[8192];
-    volatile long f10000;
+struct BSTLocklessQueue_PtrMultiProdCons {
+    void* QueueA[8192];
+    volatile long uiQueueStart;
     uint8_t pad0[0x7c];
-    volatile long f10080;
+    volatile long uiQueueFetched;
     uint8_t pad1[0x7c];
-    volatile long f10100;
+    volatile long uiQueueEnd;
     uint8_t pad2[0x7c];
-    volatile long f10180;
+    volatile long uiQueueAlloced;
     uint8_t pad3[0x7c];
 
-    Ring() {
-        memset(buf, 0, sizeof(buf));
-        f10000 = 0;
-        f10100 = 0;
-        f10080 = 0;
-        f10180 = 0;
+    BSTLocklessQueue_PtrMultiProdCons() {
+        memset(QueueA, 0, sizeof(QueueA));
+        uiQueueStart = 0;
+        uiQueueEnd = 0;
+        uiQueueFetched = 0;
+        uiQueueAlloced = 0;
     }
 };
 
-extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(Ring* r, Entry* e);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(BSTLocklessQueue_PtrMultiProdCons* r, BSResource_StreamerTraits_StreamRequest* e);
 
-struct LockFreeEntryMap {
-    Entry entries[4096];
-    Ring ring1;
-    Ring ring2;
+struct BSTLocklessQueue_ObjQueueBase {
+    BSResource_StreamerTraits_StreamRequest ObjectA[4096];
+    BSTLocklessQueue_PtrMultiProdCons Queued;
+    BSTLocklessQueue_PtrMultiProdCons Free;
 
-    LockFreeEntryMap();
+    BSTLocklessQueue_ObjQueueBase();
 };
 
 // Initializes the lock-free entry map and enqueues all 4096 free entries.
 // src: reasoned name
-LockFreeEntryMap::LockFreeEntryMap() {
+BSTLocklessQueue_ObjQueueBase::BSTLocklessQueue_ObjQueueBase() {
     for (int i = 0; i < 4096; ++i) {
-        BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(&ring2, &entries[i]);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096(&Free, &ObjectA[i]);
     }
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096
@@ -5699,27 +5699,27 @@ uint32_t* ClearRingStorage4000And4Indices(uint32_t* fields) {
 // @f4 0x140363820  bscore/bstlocklessqueue.h:193
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384 {
 // A fixed buffer followed by its counters.  src: reasoned name
-struct Buffers {
-    char data[0x20000];
-    uint32_t count20000;
+struct BSTLocklessQueue_PtrMultiProdCons {
+    char QueueA[0x20000];
+    uint32_t uiQueueStart;
     char unknown20004[0x7c];
-    uint32_t count20080;
+    uint32_t uiQueueFetched;
     char unknown20084[0x7c];
-    uint32_t count20100;
+    uint32_t uiQueueEnd;
     char unknown20104[0x7c];
-    uint32_t count20180;
+    uint32_t uiQueueAlloced;
 
-    Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384();
+    BSTLocklessQueue_PtrMultiProdCons* BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384();
 };
 
 // Starts with a cleared buffer and every counter at zero.
-Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384()
+BSTLocklessQueue_PtrMultiProdCons* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384()
 {
-    memset(data, 0, sizeof(data));
-    count20000 = 0;
-    count20100 = 0;
-    count20080 = 0;
-    count20180 = 0;
+    memset(QueueA, 0, sizeof(QueueA));
+    uiQueueStart = 0;
+    uiQueueEnd = 0;
+    uiQueueFetched = 0;
+    uiQueueAlloced = 0;
     return this;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_16384
@@ -5727,27 +5727,27 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometry
 // @f4 0x140363890  bscore/bstlocklessqueue.h:193
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096 {
 // A fixed buffer followed by its counters.  src: reasoned name
-struct Buffers {
-    char data[0x10000];
-    uint32_t count10000;
+struct BSTLocklessQueue_PtrMultiProdCons {
+    char QueueA[0x10000];
+    uint32_t uiQueueStart;
     char unknown10004[0x7c];
-    uint32_t count10080;
+    uint32_t uiQueueFetched;
     char unknown10084[0x7c];
-    uint32_t count10100;
+    uint32_t uiQueueEnd;
     char unknown10104[0x7c];
-    uint32_t count10180;
+    uint32_t uiQueueAlloced;
 
-    Buffers* BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096();
+    BSTLocklessQueue_PtrMultiProdCons* BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096();
 };
 
 // Starts with a cleared buffer and every counter at zero.
-Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096()
+BSTLocklessQueue_PtrMultiProdCons* BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096()
 {
-    memset(data, 0, sizeof(data));
-    count10000 = 0;
-    count10100 = 0;
-    count10080 = 0;
-    count10180 = 0;
+    memset(QueueA, 0, sizeof(QueueA));
+    uiQueueStart = 0;
+    uiQueueEnd = 0;
+    uiQueueFetched = 0;
+    uiQueueAlloced = 0;
     return this;
 }
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_ctor_BGSCombinedCellGeometryDB_ModelDB_StorageType_4096
@@ -5762,33 +5762,33 @@ struct CounterInit {
     CounterInit(uint32_t v) : value(v) {}
 };
 // A counter shared between threads.  src: reasoned name
-struct Counter {
-    volatile uint32_t value;
-    Counter(const CounterInit& init) : value(init.value) {}
+struct BSTAtomicValue_unsigned_int {
+    volatile uint32_t Value;
+    BSTAtomicValue_unsigned_int(const CounterInit& init) : Value(init.value) {}
 };
 // A table of 0x40 eight-byte slots.  src: reasoned name
-struct SlotTable {
-    Counter counter;
-    void** slots;
-    uint32_t capacity;
-    uint32_t unknown014;
-    uint32_t count;
-    uint32_t growBy;
-    uint32_t unknown020;
+struct BSResource_REntryCache {
+    BSTAtomicValue_unsigned_int Ctrl;
+    void** ppTable;
+    uint32_t TableSize;
+    uint32_t TombstoneCount;
+    uint32_t Active;
+    uint32_t MaxActive;
+    uint32_t Misses;
 
-    SlotTable();
+    BSResource_REntryCache();
 };
 
-SlotTable::SlotTable()
-    : counter(CounterInit(0))
+BSResource_REntryCache::BSResource_REntryCache()
+    : Ctrl(CounterInit(0))
 {
-    slots = (void**)BSResource_DAP_Allocate(0x200);
-    capacity = 0x40;
-    unknown014 = 0;
-    count = 0;
-    growBy = 0x10;
-    unknown020 = 0;
-    memset(slots, 0, 0x200);
+    ppTable = (void**)BSResource_DAP_Allocate(0x200);
+    TableSize = 0x40;
+    TombstoneCount = 0;
+    Active = 0;
+    MaxActive = 0x10;
+    Misses = 0;
+    memset(ppTable, 0, 0x200);
 }
 }   // namespace ns_BSResource_REntryCache_ctor_Data
 
@@ -5797,40 +5797,40 @@ namespace ns_BSResource_REntryCache_ctor_ModelDB {
 void* BSResource_DAP_Allocate(uint32_t size);
 
 // A 32-bit value shared between threads; assignment hands back the stored value.
-struct AtomicValue {
-    volatile uint32_t value;
+struct BSTAtomicValue_unsigned_int {
+    volatile uint32_t Value;
 
-    AtomicValue(uint32_t initial) : value(initial) {}
-    uint32_t operator=(const AtomicValue& other)
+    BSTAtomicValue_unsigned_int(uint32_t initial) : Value(initial) {}
+    uint32_t operator=(const BSTAtomicValue_unsigned_int& other)
     {
-        value = other.value;
-        return value;
+        Value = other.Value;
+        return Value;
     }
 };
 
-struct BucketTable {
-    AtomicValue lock;
-    void** buckets;
-    uint32_t bucketCount;
-    uint32_t count;
-    uint32_t unk18;
-    uint32_t unk1C;
-    uint32_t unk20;
+struct BSResource_REntryCache {
+    BSTAtomicValue_unsigned_int Ctrl;
+    void** ppTable;
+    uint32_t TableSize;
+    uint32_t TombstoneCount;
+    uint32_t Active;
+    uint32_t MaxActive;
+    uint32_t Misses;
 
-    BucketTable* BSResource_REntryCache_ctor_BGSCombinedCellGeometryDB();
+    BSResource_REntryCache* BSResource_REntryCache_ctor_BGSCombinedCellGeometryDB();
 };
 
 // Sets up an empty table of 64 cleared buckets.
-BucketTable* BucketTable::BSResource_REntryCache_ctor_BGSCombinedCellGeometryDB()
+BSResource_REntryCache* BSResource_REntryCache::BSResource_REntryCache_ctor_BGSCombinedCellGeometryDB()
 {
-    lock = AtomicValue(0);
-    buckets = static_cast<void**>(BSResource_DAP_Allocate(0x200));
-    bucketCount = 0x40;
-    count = 0;
-    unk18 = 0;
-    unk1C = 0x10;
-    unk20 = 0;
-    memset(buckets, 0, 0x200);
+    Ctrl = BSTAtomicValue_unsigned_int(0);
+    ppTable = static_cast<void**>(BSResource_DAP_Allocate(0x200));
+    TableSize = 0x40;
+    TombstoneCount = 0;
+    Active = 0;
+    MaxActive = 0x10;
+    Misses = 0;
+    memset(ppTable, 0, 0x200);
     return this;
 }
 }   // namespace ns_BSResource_REntryCache_ctor_ModelDB
@@ -5944,8 +5944,8 @@ uint64_t BSResource_EntryDBTraits_CArgs_ctor_BGSCombinedCellGeometryDB_ModelDB(u
 namespace ns_BGSCombinedCellGeometryDB_CDX_ctor {
 // Not a PairOfUInt32: the PDB (PC_PDB_2019) shows BGSCombinedCellGeometryDB::CDX here. A plain pair until the real type is written.
 struct PairOfUInt32 {
-    uint32_t first;
-    uint32_t second;
+    uint32_t uiActive;
+    uint32_t uiDepth;
 };
 
 // src: RTTI — the vftables stamped into the object identify the CDX view of
@@ -5959,19 +5959,19 @@ extern "C" uint8_t BSBTreeFile_MemoryPager_AcquireRoot(void* data, void** out, v
 
 typedef void* volatile observed_ptr;
 
-struct CombinedCellGeometryView {
+struct BGSCombinedCellGeometryDB_CDX {
     void* vtable;           // 0x00
     uint32_t unk08;         // 0x08
     uint32_t unk0c;         // 0x0c
-    uint32_t unk10;         // 0x10
+    uint32_t RWLock_uiLock;         // 0x10
     uint32_t unk14;         // 0x14
-    void* volatile field18; // 0x18
-    void* volatile field20; // 0x20
-    void* field28;          // 0x28
+    void* volatile Tr_pFPol; // 0x18
+    void* volatile Tr_pRoot; // 0x20
+    void* Tr_uiRootPageIndex;          // 0x28
     PairOfUInt32 lock30;      // 0x30
 };
 
-void* ConstructCombinedCellGeometryView(CombinedCellGeometryView* self)
+void* ConstructCombinedCellGeometryView(BGSCombinedCellGeometryDB_CDX* self)
 {
     self->vtable = &BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable;
 
@@ -5985,21 +5985,21 @@ void* ConstructCombinedCellGeometryView(CombinedCellGeometryView* self)
     (void)observed;
     BSBTreeFile_MemoryPager_ctor(store, 1, 0x1000);
 
-    self->field18 = store;
-    self->field20 = 0;
-    self->lock30.first = 0;
-    self->lock30.second = 0;
+    self->Tr_pFPol = store;
+    self->Tr_pRoot = 0;
+    self->lock30.uiActive = 0;
+    self->lock30.uiDepth = 0;
     void* out;
     uint32_t flag;
     out = 0;
-    self->field28 = 0;
+    self->Tr_uiRootPageIndex = 0;
     flag = 0;
-    uint8_t added = BSBTreeFile_MemoryPager_AcquireRoot(self->field18, &out, &self->field28, &flag);
+    uint8_t added = BSBTreeFile_MemoryPager_AcquireRoot(self->Tr_pFPol, &out, &self->Tr_uiRootPageIndex, &flag);
 
-    self->field20 = out;
+    self->Tr_pRoot = out;
     if (flag)
         ((uint32_t*)out)[0x3ff] = 0x80000000u;
-    self->lock30.second += added;
+    self->lock30.uiDepth += added;
     return self;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDX_ctor
@@ -6009,20 +6009,20 @@ namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_ctor_BSResource {
 extern int BGSCombinedCellGeometryDB_CDXInfoKey_ExtToType(uint32_t value);
 
 struct CDXInfoKey {
-    uint64_t lo;
-    uint64_t hi;
+    uint64_t HighBits;
+    uint64_t LowBits;
 };
 
 struct ID {
-    uint32_t lo;
-    uint32_t mid;
-    uint32_t hi;
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 };
 
 CDXInfoKey *BGSCombinedCellGeometryDB_CDXInfoKey_ctor_BSResource(CDXInfoKey *out, const uint64_t *aCellKey, const ID *aResourceID)
 {
-    out->lo = (uint64_t)(int64_t)BGSCombinedCellGeometryDB_CDXInfoKey_ExtToType(aResourceID->mid) | (*aCellKey & 0xffffffffffffff80ULL);
-    out->hi = (uint64_t)aResourceID->lo | ((uint64_t)aResourceID->hi << 32);
+    out->HighBits = (uint64_t)(int64_t)BGSCombinedCellGeometryDB_CDXInfoKey_ExtToType(aResourceID->uiExt) | (*aCellKey & 0xffffffffffffff80ULL);
+    out->LowBits = (uint64_t)aResourceID->uiFile | ((uint64_t)aResourceID->uiDir << 32);
     return out;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_ctor_BSResource
@@ -6033,8 +6033,8 @@ extern "C" uint32_t TESObjectCELL_GetDataX(void* self);
 extern "C" uint32_t TESObjectCELL_GetDataY(void* self);
 
 struct CDXInfoKey {
-    uint64_t value;
-    uint64_t unk08;
+    uint64_t HighBits;
+    uint64_t LowBits;
 };
 
 struct TESObjectCELL {
@@ -6048,11 +6048,11 @@ struct TESObjectCELL {
 
 extern "C" CDXInfoKey* BGSCombinedCellGeometryDB_CDXInfoKey_ctor_TESObjectCELL(CDXInfoKey* self, TESObjectCELL* aCell)
 {
-    self->unk08 = 0;
+    self->LowBits = 0;
     if (aCell->flags40 & 1) {
         uint64_t v = static_cast<uint64_t>(aCell->iFormID) << 32;
         v |= 0x80ULL;
-        self->value = v;
+        self->HighBits = v;
         return self;
     }
     void* p = aCell->pWorldSpace;
@@ -6063,32 +6063,32 @@ extern "C" CDXInfoKey* BGSCombinedCellGeometryDB_CDXInfoKey_ctor_TESObjectCELL(C
         rdi <<= 12;
         uint32_t b = TESObjectCELL_GetDataY(aCell);
         uint64_t r = (rdi) | (b & 0xfffU);
-        self->value = r << 8;
+        self->HighBits = r << 8;
         return self;
     }
-    self->value = 0;
+    self->HighBits = 0;
     return self;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_ctor_TESObjectCELL
 
 // @f4 0x140363fb0  bsmain/BSQueuedResourceCollection.h:109
 namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BGSCombinedCellGeometryDB_ModelDB {
-struct Object
+struct BSQueuedResourceCollection_HandleEntry
 {
-    uint64_t unknown000;
+    uint64_t Handle;
     uint8_t unknown008[0x8];
-    uint32_t unknown010;
+    uint32_t NextBusy;
 };
 
 void BSFixedString_ctor_3(uint8_t* destination, uint8_t* source);
 
-Object* BSQueuedResourceCollection_HandleEntry_ctor_BGSCombinedCellGeometryDB_ModelDB(Object* destination, Object* aRhs)
+BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry_ctor_BGSCombinedCellGeometryDB_ModelDB(BSQueuedResourceCollection_HandleEntry* destination, BSQueuedResourceCollection_HandleEntry* aRhs)
 {
-    destination->unknown000 = aRhs->unknown000;
-    aRhs->unknown000 = 0;
+    destination->Handle = aRhs->Handle;
+    aRhs->Handle = 0;
     BSFixedString_ctor_3(destination->unknown008, aRhs->unknown008);
-    destination->unknown010 = aRhs->unknown010;
-    aRhs->unknown010 = 0xffffffff;
+    destination->NextBusy = aRhs->NextBusy;
+    aRhs->NextBusy = 0xffffffff;
     return destination;
 }
 }   // namespace ns_BSQueuedResourceCollection_HandleEntry_ctor_BGSCombinedCellGeometryDB_ModelDB
@@ -6151,8 +6151,8 @@ int32_t BGSCombinedCellGeometryDB_CDXInfoKey_ExtToType(uint32_t a);
 bool BSResource_EnableSignalOnPrefetch(bool a);
 void BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(void* a, void* b, void* c);
 
-struct Pair {
-    uint64_t a;
+struct BGSCombinedCellGeometryDB_CDXInfoKey {
+    uint64_t HighBits;
     uint32_t lo;
     uint32_t hi;
 };
@@ -6163,35 +6163,35 @@ namespace CDX {
 class PsgBatchIter {
 public:
     virtual void Dummy();
-    PsgBatchIter(const Pair* src, void* p1, void* p2);
+    PsgBatchIter(const BGSCombinedCellGeometryDB_CDXInfoKey* src, void* p1, void* p2);
 
-    Pair first;
-    Pair second;
-    void* ptr1;
-    void* ptr2;
-    bool flag;
+    BGSCombinedCellGeometryDB_CDXInfoKey StartKey;
+    BGSCombinedCellGeometryDB_CDXInfoKey WorkingKey;
+    void* pTr;
+    void* pCursor;
+    bool bRestore;
 };
 
-static inline void InitPair(Pair* p, const Pair* src)
+static inline void InitPair(BGSCombinedCellGeometryDB_CDXInfoKey* p, const BGSCombinedCellGeometryDB_CDXInfoKey* src)
 {
-    p->a = (src->a & ~0x7fULL) | BGSCombinedCellGeometryDB_CDXInfoKey_ExtToType(BSStaticTriShapeDB_ExtC_uiExt);
+    p->HighBits = (src->HighBits & ~0x7fULL) | BGSCombinedCellGeometryDB_CDXInfoKey_ExtToType(BSStaticTriShapeDB_ExtC_uiExt);
     *(uint64_t*)((uint8_t*)p + 8) = ((uint64_t)BSStaticTriShapeDB_ExtC_uiDir << 32) | BSStaticTriShapeDB_ExtC;
 }
 
-static inline void CopyPair(Pair* dst, const Pair* src)
+static inline void CopyPair(BGSCombinedCellGeometryDB_CDXInfoKey* dst, const BGSCombinedCellGeometryDB_CDXInfoKey* src)
 {
-    dst->a = src->a;
+    dst->HighBits = src->HighBits;
     *(uint64_t*)((uint8_t*)dst + 8) = *(const uint64_t*)((const uint8_t*)src + 8);
 }
 
-PsgBatchIter::PsgBatchIter(const Pair* aCellKey, void* apTr, void* apCursor)
+PsgBatchIter::PsgBatchIter(const BGSCombinedCellGeometryDB_CDXInfoKey* aCellKey, void* apTr, void* apCursor)
 {
-    InitPair(&first, aCellKey);
-    CopyPair(&second, &first);
-    ptr1 = apTr;
-    ptr2 = apCursor;
-    flag = BSResource_EnableSignalOnPrefetch(true);
-    BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(ptr1, ptr2, &first);
+    InitPair(&StartKey, aCellKey);
+    CopyPair(&WorkingKey, &StartKey);
+    pTr = apTr;
+    pCursor = apCursor;
+    bRestore = BSResource_EnableSignalOnPrefetch(true);
+    BSBTreeFile_BPTree_CursorGoto_BGSCombinedCellGeometryDB(pTr, pCursor, &StartKey);
 }
 
 }
@@ -6277,7 +6277,7 @@ struct QueuedFileMember60
 {
 	void* m_unk00;
 	void* m_unk08;
-	void* m_unk10;
+	void* pNext;
 	void* m_unk18;
 	void* m_unk20;
 };
@@ -6308,12 +6308,12 @@ void BSResource_IEntryDB_PostFlushNotify_dtor(QueuedFileMember60* a_member);
 struct QueuedFileParts
 {
 	QueuedFileMember60 m_member60;   // 00
-	QueuedFileMember88 m_member88;   // 28
+	QueuedFileMember88 HandlesA_ExtendedBuffer;   // 28
 	QueuedFileMemberC0 m_memberC0;   // 60
 
 	void Teardown()
 	{
-		BSTArray_Clear_BGSCombinedCellGeometryDB(&m_member88, true);
+		BSTArray_Clear_BGSCombinedCellGeometryDB(&HandlesA_ExtendedBuffer, true);
 		BSTArrayBase_dtor(&m_memberC0);
 		BSResource_IEntryDB_PostFlushNotify_dtor(&m_member60);
 	}
@@ -6355,28 +6355,28 @@ struct Node {
         void* children[7];
         Node* next;
     };
-    uint32_t count;
+    uint32_t uiUsedEntries;
 };
 
-struct Tree;
-extern "C" void BSTBTreePolicy_ClearNode_TESBoundObject(Tree* self, void** child, void* scratch, bool flag);
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(Tree* self, void* node);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(Tree* self);
+struct BSTBTreePolicy;
+extern "C" void BSTBTreePolicy_ClearNode_TESBoundObject(BSTBTreePolicy* self, void** child, void* scratch, bool flag);
+extern "C" void BSTObjectArenaScrapAlloc_Deallocate(BSTBTreePolicy* self, void* node);
+extern "C" void BSTObjectArenaScrapAllocBase_dtor(BSTBTreePolicy* self);
 
-struct Tree {
-    uint64_t unk00;
-    uint32_t size;
-    int32_t cap;
-    Node* root;
-    Node* freeList;
+struct BSTBTreePolicy {
+    uint64_t pScrapHeap;
+    uint32_t uiActiveEntry;
+    int32_t uiAllocatedSize;
+    Node* pRoot;
+    Node* pAvailNodes;
 
     void BSTBTreePolicy_dtor_TESBoundObject();
 };
 
-void Tree::BSTBTreePolicy_dtor_TESBoundObject() {
-    Node* r = root;
+void BSTBTreePolicy::BSTBTreePolicy_dtor_TESBoundObject() {
+    Node* r = pRoot;
     if (r != nullptr) {
-        uint32_t n = r->count;
+        uint32_t n = r->uiUsedEntries;
         if (n != 0) {
             void** p = r->children;
             uint32_t scratch;
@@ -6387,91 +6387,91 @@ void Tree::BSTBTreePolicy_dtor_TESBoundObject() {
             BSTBTreePolicy_ClearNode_TESBoundObject(this, p, &scratch, true);
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, r);
-        cap -= 6;
+        uiAllocatedSize -= 6;
     }
-    root = nullptr;
+    pRoot = nullptr;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    for (Node* cur = freeList; cur != nullptr; ) {
+    for (Node* cur = pAvailNodes; cur != nullptr; ) {
         Node* p = cur;
         cur = cur->next;
         BSTObjectArenaScrapAlloc_Deallocate(this, p);
     }
-    size = 0;
+    uiActiveEntry = 0;
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
 }   // namespace ns_BSTBTreePolicy_dtor_TESBoundObject
 
 // @f4 0x140364a00  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_Data {
-struct QueueBlock {
-    void* items[128];
-    QueueBlock* next; // +0x400
+struct BSTObjectArena_Page {
+    void* cBuffer[128];
+    BSTObjectArena_Page* pNext; // +0x400
 };
 
-struct BlockQueue;
-void BSTObjectArenaScrapAlloc_Deallocate(BlockQueue* queue, QueueBlock* block);
-void BSTObjectArenaScrapAllocBase_dtor(BlockQueue* queue);
+struct BSTObjectArena;
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* block);
+void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* queue);
 
-struct BlockQueue {
-    void ReleaseBlock(QueueBlock* block)
+struct BSTObjectArena {
+    void ReleaseBlock(BSTObjectArena_Page* block)
     {
-        QueueBlock* next = block->next;
-        if (block == tail) {
-            readBlock = 0;
-            cursor = 0;
-            tailLink = &head;
-            tail = 0;
+        BSTObjectArena_Page* next = block->pNext;
+        if (block == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            cursor = (char*)next;
+            pCurrHeadPos = (char*)next;
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, block);
-        head = next;
+        pHead = next;
     }
 
     void ReleaseHead()
     {
-        QueueBlock* next = head->next;
-        if (head == tail) {
-            readBlock = 0;
-            cursor = 0;
-            tailLink = &head;
-            tail = 0;
+        BSTObjectArena_Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            cursor = (char*)next;
+            pCurrHeadPos = (char*)next;
         }
-        BSTObjectArenaScrapAlloc_Deallocate(this, head);
-        head = next;
+        BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
+        pHead = next;
     }
 
-    void* allocator;        // +0x00
-    QueueBlock* head;       // +0x08
-    QueueBlock** tailLink;  // +0x10
-    QueueBlock* tail;       // +0x18
-    QueueBlock* freeBlocks; // +0x20
-    void* readBlock;        // +0x28
-    char* cursor;           // +0x30
-    uint32_t count;         // +0x38
+    void* pScrapHeap;        // +0x00
+    BSTObjectArena_Page* pHead;       // +0x08
+    BSTObjectArena_Page** ppTail;  // +0x10
+    BSTObjectArena_Page* pCurr;       // +0x18
+    BSTObjectArena_Page* pAvail; // +0x20
+    void* pCurrAddPos;        // +0x28
+    char* pCurrHeadPos;           // +0x30
+    uint32_t Size;         // +0x38
 };
 
-void BSTObjectArena_dtor_Data(BlockQueue* queue)
+void BSTObjectArena_dtor_Data(BSTObjectArena* queue)
 {
-    while (queue->count) {
-        QueueBlock* block = queue->head;
-        queue->cursor += 8;
-        if (queue->cursor >= (char*)&block->next)
+    while (queue->Size) {
+        BSTObjectArena_Page* block = queue->pHead;
+        queue->pCurrHeadPos += 8;
+        if (queue->pCurrHeadPos >= (char*)&block->pNext)
             queue->ReleaseBlock(block);
-        --queue->count;
+        --queue->Size;
     }
-    while (queue->head)
+    while (queue->pHead)
         queue->ReleaseHead();
-    queue->tail = 0;
-    queue->readBlock = 0;
-    queue->cursor = 0;
-    queue->tailLink = &queue->head;
-    while (queue->freeBlocks) {
-        QueueBlock* next = queue->freeBlocks->next;
-        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->freeBlocks);
-        queue->freeBlocks = next;
+    queue->pCurr = 0;
+    queue->pCurrAddPos = 0;
+    queue->pCurrHeadPos = 0;
+    queue->ppTail = &queue->pHead;
+    while (queue->pAvail) {
+        BSTObjectArena_Page* next = queue->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->pAvail);
+        queue->pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(queue);
 }
@@ -6479,75 +6479,75 @@ void BSTObjectArena_dtor_Data(BlockQueue* queue)
 
 // @f4 0x140364b20  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_ModelDB {
-struct QueueBlock {
-    void* items[128];
-    QueueBlock* next; // +0x400
+struct BSTObjectArena_Page {
+    void* cBuffer[128];
+    BSTObjectArena_Page* pNext; // +0x400
 };
 
-struct BlockQueue;
-void BSTObjectArenaScrapAlloc_Deallocate(BlockQueue* queue, QueueBlock* block);
-void BSTObjectArenaScrapAllocBase_dtor(BlockQueue* queue);
+struct BSTObjectArena;
+void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* block);
+void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* queue);
 
-struct BlockQueue {
-    void ReleaseBlock(QueueBlock* block)
+struct BSTObjectArena {
+    void ReleaseBlock(BSTObjectArena_Page* block)
     {
-        QueueBlock* next = block->next;
-        if (block == tail) {
-            readBlock = 0;
-            cursor = 0;
-            tailLink = &head;
-            tail = 0;
+        BSTObjectArena_Page* next = block->pNext;
+        if (block == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            cursor = (char*)next;
+            pCurrHeadPos = (char*)next;
         }
         BSTObjectArenaScrapAlloc_Deallocate(this, block);
-        head = next;
+        pHead = next;
     }
 
     void ReleaseHead()
     {
-        QueueBlock* next = head->next;
-        if (head == tail) {
-            readBlock = 0;
-            cursor = 0;
-            tailLink = &head;
-            tail = 0;
+        BSTObjectArena_Page* next = pHead->pNext;
+        if (pHead == pCurr) {
+            pCurrAddPos = 0;
+            pCurrHeadPos = 0;
+            ppTail = &pHead;
+            pCurr = 0;
         } else {
-            cursor = (char*)next;
+            pCurrHeadPos = (char*)next;
         }
-        BSTObjectArenaScrapAlloc_Deallocate(this, head);
-        head = next;
+        BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
+        pHead = next;
     }
 
-    void* allocator;        // +0x00
-    QueueBlock* head;       // +0x08
-    QueueBlock** tailLink;  // +0x10
-    QueueBlock* tail;       // +0x18
-    QueueBlock* freeBlocks; // +0x20
-    void* readBlock;        // +0x28
-    char* cursor;           // +0x30
-    uint32_t count;         // +0x38
+    void* pScrapHeap;        // +0x00
+    BSTObjectArena_Page* pHead;       // +0x08
+    BSTObjectArena_Page** ppTail;  // +0x10
+    BSTObjectArena_Page* pCurr;       // +0x18
+    BSTObjectArena_Page* pAvail; // +0x20
+    void* pCurrAddPos;        // +0x28
+    char* pCurrHeadPos;           // +0x30
+    uint32_t Size;         // +0x38
 };
 
-void BSTObjectArena_dtor_ModelDB(BlockQueue* queue)
+void BSTObjectArena_dtor_ModelDB(BSTObjectArena* queue)
 {
-    while (queue->count) {
-        QueueBlock* block = queue->head;
-        queue->cursor += 8;
-        if (queue->cursor >= (char*)&block->next)
+    while (queue->Size) {
+        BSTObjectArena_Page* block = queue->pHead;
+        queue->pCurrHeadPos += 8;
+        if (queue->pCurrHeadPos >= (char*)&block->pNext)
             queue->ReleaseBlock(block);
-        --queue->count;
+        --queue->Size;
     }
-    while (queue->head)
+    while (queue->pHead)
         queue->ReleaseHead();
-    queue->tail = 0;
-    queue->readBlock = 0;
-    queue->cursor = 0;
-    queue->tailLink = &queue->head;
-    while (queue->freeBlocks) {
-        QueueBlock* next = queue->freeBlocks->next;
-        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->freeBlocks);
-        queue->freeBlocks = next;
+    queue->pCurr = 0;
+    queue->pCurrAddPos = 0;
+    queue->pCurrHeadPos = 0;
+    queue->ppTail = &queue->pHead;
+    while (queue->pAvail) {
+        BSTObjectArena_Page* next = queue->pAvail->pNext;
+        BSTObjectArenaScrapAlloc_Deallocate(queue, queue->pAvail);
+        queue->pAvail = next;
     }
     BSTObjectArenaScrapAllocBase_dtor(queue);
 }
@@ -6575,26 +6575,26 @@ struct Item {
     uint64_t pad00[2];
     SmartPtr obj;
 };
-struct Page { Item items[32]; Page* next; };
-struct ChunkQueue {
-    uint64_t unk00; Page* head; Page** tailNext; Page* tail;
-    Page* freeList; Item* headPtr; Item* curItem; uint32_t count;
+struct Page { Item cBuffer[32]; Page* pNext; };
+struct BSTObjectArena {
+    uint64_t pScrapHeap; Page* pHead; Page** ppTail; Page* pCurr;
+    Page* pAvail; Item* pCurrAddPos; Item* pCurrHeadPos; uint32_t Size;
     void PopFront() {
-        Page* next = head->next;
-        if (head == tail) { headPtr = NULL; curItem = NULL; tailNext = &head; tail = NULL; }
-        else { curItem = next->items; }
-        BSTObjectArenaScrapAlloc_Deallocate(this, head); head = next;
+        Page* next = pHead->pNext;
+        if (pHead == pCurr) { pCurrAddPos = NULL; pCurrHeadPos = NULL; ppTail = &pHead; pCurr = NULL; }
+        else { pCurrHeadPos = next->cBuffer; }
+        BSTObjectArenaScrapAlloc_Deallocate(this, pHead); pHead = next;
     }
-    ~ChunkQueue();
+    ~BSTObjectArena();
 };
 
 // Releases remaining queued smart-pointer items and frees active and free-list pages.
 // src: reasoned name
-ChunkQueue::~ChunkQueue() {
-    while (count != 0) { curItem->~Item(); ++curItem; if (curItem >= &head->items[32]) PopFront(); --count; }
-    while (head != NULL) { PopFront(); }
-    tail = NULL; headPtr = NULL; curItem = NULL; tailNext = &head;
-    while (freeList != NULL) { Page* next = freeList->next; BSTObjectArenaScrapAlloc_Deallocate(this, freeList); freeList = next; }
+BSTObjectArena::~BSTObjectArena() {
+    while (Size != 0) { pCurrHeadPos->~Item(); ++pCurrHeadPos; if (pCurrHeadPos >= &pHead->cBuffer[32]) PopFront(); --Size; }
+    while (pHead != NULL) { PopFront(); }
+    pCurr = NULL; pCurrAddPos = NULL; pCurrHeadPos = NULL; ppTail = &pHead;
+    while (pAvail != NULL) { Page* next = pAvail->pNext; BSTObjectArenaScrapAlloc_Deallocate(this, pAvail); pAvail = next; }
     BSTObjectArenaScrapAllocBase_dtor(this);
 }
 }   // namespace ns_BSTObjectArena_dtor_CDXInfoKey
@@ -6605,53 +6605,53 @@ namespace ns_BSTScatterTableBase_dtor_NiPointer_NiNode {
 // src: reasoned from PC_PDB_2019 0x140364e60 (BSTScatterTableBase destructor, BSGeometry to NiPointer of BSFadeNode)
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-class RefObj
+class NiNode
 {
 public:
-    virtual ~RefObj();
+    virtual ~NiNode();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-struct Entry
+struct BSTScatterTableEntry_unsigned_int_NiPointer_NiNode
 {
     void* key;
-    RefObj* value;
-    Entry* pNext;
+    NiNode* Value;
+    BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* pNext;
 };
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-struct Table
+struct BSTScatterTableBase
 {
     unsigned int m_unk00;
     unsigned int uiSize;
     unsigned int uiFree;
     unsigned int uiLastFree;
-    unsigned long long m_unk10;
+    unsigned long long pTerminator;
     unsigned long long m_unk18;
-    Entry* pTable;
+    BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* pTable;
 };
 
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_NiPointer_NiNode(Entry* apEntry, RefObj** apValue);
+void BSTScatterTableKernel_NoOpFunctor_NiPointer_NiNode(BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* apEntry, NiNode** apValue);
 void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
 void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-void BSTScatterTableBase_dtor_NiPointer_NiNode(Table* apThis)
+void BSTScatterTableBase_dtor_NiPointer_NiNode(BSTScatterTableBase* apThis)
 {
     if (apThis->pTable)
     {
-        Entry* pEntry = apThis->pTable;
+        BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* pEntry = apThis->pTable;
         for (unsigned int i = apThis->uiSize; i; )
         {
             --i;
             if (pEntry->pNext)
             {
-                BSTScatterTableKernel_NoOpFunctor_NiPointer_NiNode(pEntry, &pEntry->value);
-                RefObj* pObj = pEntry->value;
+                BSTScatterTableKernel_NoOpFunctor_NiPointer_NiNode(pEntry, &pEntry->Value);
+                NiNode* pObj = pEntry->Value;
                 pEntry->pNext = 0;
                 if (pObj)
                 {
@@ -6703,13 +6703,13 @@ struct Entry
 };
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-struct Table
+struct BSTScatterTableBase
 {
     unsigned int m_unk00;
     unsigned int uiSize;
     unsigned int uiFree;
     unsigned int uiLastFree;
-    unsigned long long m_unk10;
+    unsigned long long pTerminator;
     unsigned long long m_unk18;
     Entry* pTable;
 };
@@ -6721,7 +6721,7 @@ void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
 void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
 // src: reasoned from PC_PDB_2019 0x140364e60
-void BSTScatterTableBase_dtor_BSFadeNode(Table* apThis)
+void BSTScatterTableBase_dtor_BSFadeNode(BSTScatterTableBase* apThis)
 {
     if (apThis->pTable)
     {
@@ -6927,11 +6927,11 @@ struct Member80
 
 void BSResource_DAP_Deallocate(void* a_ptr);
 
-struct Object
+struct BSResource_EntryDBBase
 {
 	void BSResource_EntryDBBase_dtor_BGSCombinedCellGeometryDB();
 
-	uint64_t unk000;  // 000
+	uint64_t pRootLocation;  // 000
 	uint64_t unk008;  // 008
 	uint64_t unk010;  // 010
 	uint64_t unk018;  // 018
@@ -6948,7 +6948,7 @@ struct Object
 	uint64_t unk070;  // 070
 	uint64_t unk078;  // 078
 	Member80 unk80;     // 080
-	void* unk88;        // 088
+	void* ECache_ppTable;        // 088
 	uint64_t unk090;  // 090
 	uint64_t unk098;  // 098
 	uint64_t unk0A0;  // 0A0
@@ -7159,7 +7159,7 @@ struct Object
 	Entry16 unk708[2];  // 708
 };
 
-void Object::BSResource_EntryDBBase_dtor_BGSCombinedCellGeometryDB()
+void BSResource_EntryDBBase::BSResource_EntryDBBase_dtor_BGSCombinedCellGeometryDB()
 {
 	int32_t i = 1;
 	Entry16* entry = unk708 + 2;
@@ -7168,7 +7168,7 @@ void Object::BSResource_EntryDBBase_dtor_BGSCombinedCellGeometryDB()
 		entry->BSFixedString_dtor();
 	}
 	unk80.BSResource_REntryCache_Clear_Data();
-	BSResource_DAP_Deallocate(unk88);
+	BSResource_DAP_Deallocate(ECache_ppTable);
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_BGSCombinedCellGeometryDB
 
@@ -7212,19 +7212,19 @@ struct Slot
     char pad10[0x10];
 };
 
-class Cache
+class BSResource_EntryDBBase
 {
 public:
-    ~Cache() throw();
+    ~BSResource_EntryDBBase() throw();
 
     char pad00[0x80];
     char member80[8];               // 0x80
-    void* value88;                  // 0x88
+    void* ECache_ppTable;                  // 0x88
     char pad90[0x70510 - 0x90];
     char slotStorage[sizeof(Slot) * 0x1000];   // 0x70510
 };
 
-Cache::~Cache() throw()
+BSResource_EntryDBBase::~BSResource_EntryDBBase() throw()
 {
     int i = 0xfff;
     Slot* slot = (Slot*)slotStorage + 0x1000;
@@ -7234,7 +7234,7 @@ Cache::~Cache() throw()
         slot->~Slot();
     }
     BSResource_REntryCache_Clear_ModelDB(member80);
-    BSResource_DAP_Deallocate(value88);
+    BSResource_DAP_Deallocate(ECache_ppTable);
 }
 }   // namespace ns_BSResource_EntryDBBase_dtor_ModelDB
 
@@ -7338,19 +7338,19 @@ struct Entry
     CountedPtr<IOTask> data;   // 08
 };
 
-struct Table
+struct BSTLocklessQueue_ObjQueueBase
 {
     void BSTLocklessQueue_ObjQueueBase_dtor_ModelDB();
 
-    char entries[0x2000 * sizeof(Entry)];
+    char ObjectA[0x2000 * sizeof(Entry)];
 };
 
 // addr: 0x140365450
 // src: reasoned; Gamebryo-style reference-counted table, inferred from the access pattern
 // The entries live in raw storage and are destroyed explicitly, last first.
-void Table::BSTLocklessQueue_ObjQueueBase_dtor_ModelDB()
+void BSTLocklessQueue_ObjQueueBase::BSTLocklessQueue_ObjQueueBase_dtor_ModelDB()
 {
-    Entry* entry = (Entry*)entries + 0x2000;
+    Entry* entry = (Entry*)ObjectA + 0x2000;
     for (int i = 0x1fff; i >= 0; --i) {
         --entry;
         entry->~Entry();
@@ -7360,37 +7360,37 @@ void Table::BSTLocklessQueue_ObjQueueBase_dtor_ModelDB()
 
 // @f4 0x1403654d0  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_Data {
-class NiAVObject {
+class BSResource_REntryCache {
 public:
     uint8_t pad0[0x8];
-    void* unk8;
+    void* ppTable;
 };
 
-void BSResource_REntryCache_Clear_Data(NiAVObject* object);
+void BSResource_REntryCache_Clear_Data(BSResource_REntryCache* object);
 void BSResource_DAP_Deallocate(void* unk8);
 
-void BSResource_REntryCache_dtor_Data(NiAVObject* object)
+void BSResource_REntryCache_dtor_Data(BSResource_REntryCache* object)
 {
     BSResource_REntryCache_Clear_Data(object);
-    BSResource_DAP_Deallocate(object->unk8);
+    BSResource_DAP_Deallocate(object->ppTable);
 }
 }   // namespace ns_BSResource_REntryCache_dtor_Data
 
 // @f4 0x1403654f0  bsresource/bsresourceentrycache.h:346
 namespace ns_BSResource_REntryCache_dtor_ModelDB {
-class NiAVObject {
+class BSResource_REntryCache {
 public:
     uint8_t pad0[0x8];
-    void* unk8;
+    void* ppTable;
 };
 
-void BSResource_REntryCache_Clear_ModelDB(NiAVObject* object);
+void BSResource_REntryCache_Clear_ModelDB(BSResource_REntryCache* object);
 void BSResource_DAP_Deallocate(void* unk8);
 
-void BSResource_REntryCache_dtor_ModelDB(NiAVObject* object)
+void BSResource_REntryCache_dtor_ModelDB(BSResource_REntryCache* object)
 {
     BSResource_REntryCache_Clear_ModelDB(object);
-    BSResource_DAP_Deallocate(object->unk8);
+    BSResource_DAP_Deallocate(object->ppTable);
 }
 }   // namespace ns_BSResource_REntryCache_dtor_ModelDB
 
@@ -7405,14 +7405,14 @@ struct RingOwner {
     RingSlot slots[0x80];
     volatile uint32_t index;
 };
-struct ItemHolder { Item* item; };
+struct BSResource_RHandleType { Item* pEntry; };
 
 extern RingOwner* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Item* item);
 void BSResource_EntryQueue_Push_Data(RingSlot* slot, Item* item);
 
-void BSResource_RHandleType_dtor_Data(ItemHolder* holder) {
-    Item* item = holder->item;
+void BSResource_RHandleType_dtor_Data(BSResource_RHandleType* holder) {
+    Item* item = holder->pEntry;
     if (item) {
         RingOwner* owner = BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(item)) {
@@ -7456,13 +7456,13 @@ struct EntryDBMgr {
 
 extern "C" EntryDBMgr* BSTSingletonSDMBase_pinstanceS_BSVisDB;
 
-struct RHandle {
+struct BSResource_RHandleType {
     EntryNode* pEntry;
-    ~RHandle();
+    ~BSResource_RHandleType();
 };
 
 // src: PC_PDB_2019 0x140365570
-RHandle::~RHandle() {
+BSResource_RHandleType::~BSResource_RHandleType() {
     EntryNode* entry = pEntry;
     if (entry) {
         EntryDBMgr* db = BSTSingletonSDMBase_pinstanceS_BSVisDB;
@@ -7542,8 +7542,8 @@ struct RingOwner {
 };
 
 // An object holding an item, then a part at +0x8.  src: reasoned name
-struct ItemHolder {
-    Item* item;
+struct BSQueuedResourceCollection_HandleEntry {
+    Item* Handle;
     Part part;
 
     void BSQueuedResourceCollection_HandleEntry_dtor_BGSCombinedCellGeometryDB();
@@ -7555,10 +7555,10 @@ bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Item* item);
 void BSResource_EntryQueue_Push_ModelDB(RingSlot* slot, Item* item);
 
 // Tears the part down, then queues the item into the previous ring slot when requested.
-void ItemHolder::BSQueuedResourceCollection_HandleEntry_dtor_BGSCombinedCellGeometryDB()
+void BSQueuedResourceCollection_HandleEntry::BSQueuedResourceCollection_HandleEntry_dtor_BGSCombinedCellGeometryDB()
 {
     BSFixedString_dtor(&part);
-    Item* held = item;
+    Item* held = Handle;
     if (held) {
         RingOwner* owner = BSTSingletonSDMBase_pinstanceS_ModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(held)) {
@@ -7623,13 +7623,13 @@ public:
     void* Queue_pLLQueue;          // 0x60480
     uint8_t pad60488[0x78];
     void* events[4];        // 0x60500
-    CriticalSection lock;   // 0x60520
+    CriticalSection PauseProt;   // 0x60520
 };
 
 // Destructor: releases the lock and the four event handles, then tears down to the queue base.
 void ThreadData::BGSCombinedCellGeometryDB_Unpacker_ThreadData_dtor()
 {
-    DeleteCriticalSection(&lock);
+    DeleteCriticalSection(&PauseProt);
     CloseHandle(events[3]);
     CloseHandle(events[2]);
     CloseHandle(events[1]);
@@ -7651,7 +7651,7 @@ struct Thread
 {
     void* vtable;
     CriticalSection handleLock;
-    Handle threadHandle;
+    Handle m_ThreadHandle;
     uint32_t threadId;
     uint32_t affinityMask;
     const char* name;
@@ -7662,11 +7662,11 @@ struct ThreadData
 {
     void* vtable;
     unsigned char messageStorage[0x604f8];
-    Handle messageSemaphore;
-    Handle writeEvent;
-    Handle idleEvent;
-    Handle stopEvent;
-    CriticalSection queueLock;
+    Handle TaskSema;
+    Handle AvailSema;
+    Handle InternalWorkersPaused;
+    Handle InternalWorkersResumed;
+    CriticalSection PauseProt;
 };
 
 struct Unpacker
@@ -7675,11 +7675,11 @@ struct Unpacker
     Thread thread;
     uint8_t threadNameStorage[0x28];
     ThreadData queue;
-    volatile uint32_t running;
-    uint32_t pendingCount;
-    uint32_t wakeCount;
-    bool acceptingMessages;
-    volatile bool stopping;
+    volatile uint32_t Data_ActiveCount;
+    uint32_t Data_WorkingCount;
+    uint32_t Data_ExternalWorkersActive;
+    bool Data_bPauseSignal;
+    volatile bool Data_bExit;
 };
 
 extern Unpacker* BSTSingletonSDMBase_pinstanceS_Unpacker;
@@ -7689,10 +7689,10 @@ void BSThread_dtor(Thread* thread);
 
 void BGSCombinedCellGeometryDB_Unpacker_dtor(Unpacker* worker)
 {
-    worker->stopping = true;
-    ReleaseSemaphore(worker->queue.messageSemaphore, 1, 0);
+    worker->Data_bExit = true;
+    ReleaseSemaphore(worker->queue.TaskSema, 1, 0);
     uint32_t yieldCount = 0;
-    while (worker->running)
+    while (worker->Data_ActiveCount)
     {
         if (yieldCount < 10000)
         {
@@ -7991,10 +7991,10 @@ void* BSResource_EntryDBTraits_CArgs_operator_assign_BGSCombinedCellGeometryDB(v
 
 // @f4 0x140365dd0
 namespace ns_BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest_operator_assign {
-struct Cls {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+struct BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest {
+    void* CellKey_HighBits;
+    void* CellKey_LowBits;
+    void* spLoadTask;
 };
 
 struct RefCounted {
@@ -8003,17 +8003,17 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" Cls* BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest_operator_assign(Cls* self, Cls* src)
+extern "C" BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest* BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest_operator_assign(BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest* self, BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest* src)
 {
-    self->unk00 = src->unk00;
-    self->unk08 = src->unk08;
-    void* oldPtr = self->unk10;
-    void* newPtr = src->unk10;
+    self->CellKey_HighBits = src->CellKey_HighBits;
+    self->CellKey_LowBits = src->CellKey_LowBits;
+    void* oldPtr = self->spLoadTask;
+    void* newPtr = src->spLoadTask;
     if (oldPtr != newPtr) {
         if (newPtr != nullptr) {
             _InterlockedIncrement(&static_cast<RefCounted*>(newPtr)->refCount);
         }
-        self->unk10 = newPtr;
+        self->spLoadTask = newPtr;
         if (oldPtr != nullptr) {
             if (_InterlockedDecrement(&static_cast<RefCounted*>(oldPtr)->refCount) == 0) {
                 delete reinterpret_cast<IOTask*>(oldPtr);
@@ -8043,16 +8043,16 @@ void QueuedFile_dtor(void* object) throw();
 struct QueuedFile {
     ~QueuedFile() throw() { QueuedFile_dtor(this); }
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
+    uint64_t spParent;
+    uint64_t pChildren;
     uint64_t unk58;
 };
 
@@ -8067,8 +8067,8 @@ struct PostFlushNotify {
 };
 
 // src: PC_PDB_2019 HandlesA
-struct HandleArray {
-    ~HandleArray() throw() {
+struct BSTArray {
+    ~BSTArray() throw() {
         BSTArray_Clear_BGSCombinedCellGeometryDB(this, true);
         BSTArrayBase_dtor(&count);
     }
@@ -8085,8 +8085,8 @@ struct HandleArray {
 // // src: PC_PDB_2019 0x140366410
 struct QueuedCollection : QueuedFile, PostFlushNotify {
     __forceinline ~QueuedCollection() throw() {}
-    HandleArray handles;
-    uint32_t busyList;
+    BSTArray HandlesA;
+    uint32_t BusyList;
 };
 
 static inline void HeapFree(void* block) {
@@ -8239,18 +8239,18 @@ public:
 	long refCount;  // 08
 };
 
-struct Holder
+struct BSTScatterTableEntry_unsigned_int_NiPointer_NiNode
 {
-	Holder* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_NiNode_BSTScatterTableDefaultKVStorage(uint32_t a_flags);
+	BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_NiNode_BSTScatterTableDefaultKVStorage(uint32_t a_flags);
 
 	uint64_t unk00;                // 00
 	BSIntrusiveRefCounted* object; // 08
-	void* unk10;                   // 10
+	void* pNext;                   // 10
 };
 
-Holder* Holder::BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_NiNode_BSTScatterTableDefaultKVStorage(uint32_t a_flags)
+BSTScatterTableEntry_unsigned_int_NiPointer_NiNode* BSTScatterTableEntry_unsigned_int_NiPointer_NiNode::BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_NiNode_BSTScatterTableDefaultKVStorage(uint32_t a_flags)
 {
-	unk10 = 0;
+	pNext = 0;
 	BSIntrusiveRefCounted* held = object;
 	if (held && _InterlockedDecrement(&held->refCount) == 0)
 		held->DeleteThis();
@@ -8299,28 +8299,28 @@ extern "C" void MemoryManager_Deallocate(void* memoryManager, void* ptr, bool fl
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 
-struct RefCounted {
+struct BGSCombinedCellGeometryDB_LoadTask {
     void** vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    volatile long refCount;
+    uint64_t iKey;
+    uint64_t pLeft;
+    uint64_t pRight;
+    uint64_t ppRoot;
+    uint64_t uiParentAndBlack;
+    volatile long iRefCount;
 };
 
-struct Object {
-    uint64_t unk00;
-    uint64_t unk08;
-    RefCounted* ptr;
+struct BSTTuple {
+    uint64_t First_HighBits;
+    uint64_t First_LowBits;
+    BGSCombinedCellGeometryDB_LoadTask* Second;
 };
 
-extern "C" Object* BSTTuple_scalar_deleting_dtor_BGSCombinedCellGeometryDB(Object* self, uint32_t flags)
+extern "C" BSTTuple* BSTTuple_scalar_deleting_dtor_BGSCombinedCellGeometryDB(BSTTuple* self, uint32_t flags)
 {
-    RefCounted* obj = self->ptr;
+    BGSCombinedCellGeometryDB_LoadTask* obj = self->Second;
     if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
-            typedef void (*DtorFunc)(RefCounted*, int);
+        if (_InterlockedDecrement(&obj->iRefCount) == 0) {
+            typedef void (*DtorFunc)(BGSCombinedCellGeometryDB_LoadTask*, int);
             DtorFunc dtor = reinterpret_cast<DtorFunc>(obj->vtable[0]);
             dtor(obj, 1);
         }
@@ -8508,7 +8508,7 @@ public:
     virtual ~NiNode();
     virtual void DeleteThis();
 
-    volatile long refCount;  // 0x08
+    volatile long m_uiRefCount;  // 0x08
 };
 
 // Object with two owned containers and a counted reference.
@@ -8529,7 +8529,7 @@ void BSTScatterTableBase_dtor_BSFadeNode(void* list);
 Data* Data::BGSCombinedCellGeometryDB_Data_scalar_deleting_dtor(uint32_t flags)
 {
     NiNode* object = PhysicsNode;
-    if (object && _InterlockedDecrement(&object->refCount) == 0)
+    if (object && _InterlockedDecrement(&object->m_uiRefCount) == 0)
         object->DeleteThis();
     BSTScatterTableBase_dtor_NiPointer_NiNode(second);
     BSTScatterTableBase_dtor_BSFadeNode(first);
@@ -8564,8 +8564,8 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_TESBoundObject(void* apArg1, unsign
 namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BGSCombinedCellGeometryDB {
 struct Bucket {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t pHead;
+    uint64_t ppTail;
 };
 
 struct Registry {
@@ -8584,18 +8584,18 @@ extern "C" void BSResource_EntryQueue_Push_ModelDB(void* apBucket, void* apObjec
 extern "C" void MemoryManager_UpdateInitState(uint64_t* apBuffer, int* apFence);
 extern "C" void MemoryManager_Deallocate(uint64_t* apBuffer, void* apObject, bool abFlag);
 
-struct NativeClosure {
-    void* data;
-    uint64_t name;
+struct BSQueuedResourceCollection_HandleEntry {
+    void* Handle;
+    uint64_t Name;
 
     void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BGSCombinedCellGeometryDB(uint32_t flags);
 };
 
-void* NativeClosure::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BGSCombinedCellGeometryDB(uint32_t flags)
+void* BSQueuedResourceCollection_HandleEntry::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BGSCombinedCellGeometryDB(uint32_t flags)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(this) + 8);
 
-    void* object = data;
+    void* object = Handle;
     if (object != 0) {
         Registry* registry = BSTSingletonSDMBase_pinstanceS_ModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(object)) {
@@ -8651,14 +8651,14 @@ struct LoadTask
 {
     const SharedResourceVTable* vtable;
     uint64_t resourceState[5];
-    long referenceCount;
+    long iRefCount;
 };
 
 struct PreloadRequest
 {
-    void* vtable;
-    void* owner;
-    LoadTask* resource;
+    void* CellKey_HighBits;
+    void* CellKey_LowBits;
+    LoadTask* spLoadTask;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -8669,8 +8669,8 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 
 PreloadRequest* BGSCombinedCellGeometryDB_PreloadTask_PreloadRequest_scalar_deleting_dtor(PreloadRequest* owner, uint32_t flags)
 {
-    LoadTask* resource = owner->resource;
-    if (resource && _InterlockedDecrement(&resource->referenceCount) == 0)
+    LoadTask* resource = owner->spLoadTask;
+    if (resource && _InterlockedDecrement(&resource->iRefCount) == 0)
     {
         resource->vtable->Destroy(resource, 1);
     }
@@ -8731,14 +8731,14 @@ namespace BGSCombinedCellGeometryDB
 
         unsigned char pad08[0x78];
         BSTMessageQueue<PreloadRequest> requests;
-        void* pending;
+        void* Queue_pLLQueue;
     };
 }
 
 BGSCombinedCellGeometryDB::PreloadTask* BGSCombinedCellGeometryDB::PreloadTask::BGSCombinedCellGeometryDB_PreloadTask_scalar_deleting_dtor(unsigned int a_flags)
 {
     this->PreloadTask::~PreloadTask();
-    pending = 0;
+    Queue_pLLQueue = 0;
     requests.BSTMessageQueue<PreloadRequest>::~BSTMessageQueue();
     IOSystemTask_dtor(this);
     if (a_flags & 1) {
@@ -8801,7 +8801,7 @@ struct SmallAllocator {
 // A small array of handles.  src: reasoned name
 struct HandleArray {
     ~HandleArray() { BSTArray_Clear_BGSCombinedCellGeometryDB(this, true); }
-    SmallAllocator allocator;
+    SmallAllocator ExtendedBuffer;
     ArrayBase base;
 };
 
@@ -8812,7 +8812,7 @@ struct QueuedHandles : QueueBase, LockBase {
         QueueBase::vtable = BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_vftable_QueuedFile;
         LockBase::vtable = BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_vftable_BSResource;
     }
-    HandleArray handles;
+    HandleArray HandlesA;
 };
 
 // Destroys the queue and, when asked, frees its memory.
@@ -8830,14 +8830,14 @@ QueuedHandles* BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_scalar_deleting_d
 
 // @f4 0x140366c70
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_scalar_deleting_dtor {
-struct Object;
+struct BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType;
 struct IOTask;
 struct NiRefObject;
 
-struct Object
+struct BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType
 {
-    NiRefObject* m0; // +0x0
-    IOTask* m8; // +0x8
+    NiRefObject* spNode; // +0x0
+    IOTask* spOwner; // +0x8
 };
 
 struct IOTask
@@ -8860,21 +8860,21 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_scalar_deleting_dtor(Object* apArg1, int apArg2)
+void* BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType_scalar_deleting_dtor(BGSCombinedCellGeometryDB_ModelDB_DBTraits_StorageType* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spOwner != 0)
     {
-        IOTask* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->iRefCount);
+        IOTask* value = apArg1->spOwner;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spOwner->iRefCount);
         if (count0 == 0)
         {
             value->vf0(1);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spNode != 0)
     {
-        NiRefObject* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount) == 0)
+        NiRefObject* value2 = apArg1->spNode;
+        if (_InterlockedDecrement((long*)&apArg1->spNode->m_uiRefCount) == 0)
         {
             value2->DeleteThis();
         }
@@ -8966,20 +8966,20 @@ static __forceinline long Cas(volatile long* p, volatile long d, volatile long e
     return _InterlockedCompareExchange(p, d, e);
 }
 
-struct Lock;
+struct BSResource_REntryCache;
 
 extern "C" {
     __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-    void* __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BGSCombinedCellGeometryDB(Lock* self, void* arg);
+    void* __fastcall BSResource_REntryCache_AcquireIfAvailImpl_BGSCombinedCellGeometryDB(BSResource_REntryCache* self, void* arg);
 }
 
-struct Lock {
-    VolInt lock;
+struct BSResource_REntryCache {
+    VolInt Ctrl;
 
     __forceinline void LockRead() {
         uint32_t spins = 0;
-        int32_t cur = lock.v & 0x7FFFFFFF;
-        long prev = Cas(&lock.v, cur + 1, cur);
+        int32_t cur = Ctrl.v & 0x7FFFFFFF;
+        long prev = Cas(&Ctrl.v, cur + 1, cur);
         while (prev != cur) {
             if (prev < 0) {
                 if (spins < 10000) {
@@ -8988,11 +8988,11 @@ struct Lock {
                 } else {
                     Sleep(1);
                 }
-                cur = lock.v & 0x7FFFFFFF;
+                cur = Ctrl.v & 0x7FFFFFFF;
             } else {
                 cur = prev & 0x7FFFFFFF;
             }
-            prev = Cas(&lock.v, cur + 1, cur);
+            prev = Cas(&Ctrl.v, cur + 1, cur);
         }
     }
 
@@ -9006,17 +9006,17 @@ struct Lock {
 };
 
 #ifdef __clang__
-void* Lock::WithReadLock(void* arg) {
+void* BSResource_REntryCache::WithReadLock(void* arg) {
     LockRead();
     void* entry = BSResource_REntryCache_AcquireIfAvailImpl_BGSCombinedCellGeometryDB(this, arg);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
     return entry;
 }
 #else
-void Lock::WithReadLock(void* arg) {
+void BSResource_REntryCache::WithReadLock(void* arg) {
     LockRead();
     BSResource_REntryCache_AcquireIfAvailImpl_BGSCombinedCellGeometryDB(this, arg);
-    _InterlockedDecrement(&lock.v);
+    _InterlockedDecrement(&Ctrl.v);
 }
 #endif
 }   // namespace ns_BSResource_REntryCache_AcquireIfAvail_BGSCombinedCellGeometryDB

@@ -299,7 +299,7 @@ template <class T, class Alloc, uint32_t N>
 class BSTObjectArena : public Alloc {
 public:
     struct Page {
-        T items[N];
+        T cBuffer[N];
         Page* pNext;
     };
 
@@ -312,10 +312,10 @@ public:
         iterator& operator++()
         {
             ++pItem;
-            if (pItem >= pPage->items + N) {
+            if (pItem >= pPage->cBuffer + N) {
                 pPage = pPage->pNext;
                 if (pPage) {
-                    pItem = pPage->items;
+                    pItem = pPage->cBuffer;
                 }
             }
             return *this;
@@ -338,8 +338,8 @@ public:
     iterator end()
     {
         T* pos = pCurrAddPos;
-        if (pCurr && pos >= pCurr->items + N && pCurr->pNext) {
-            pos = pCurr->pNext->items;
+        if (pCurr && pos >= pCurr->cBuffer + N && pCurr->pNext) {
+            pos = pCurr->pNext->cBuffer;
         }
         return iterator(pos, nullptr);
     }
@@ -380,10 +380,10 @@ class AnimationClipDataSingleton {
 public:
     class AnimationClipData {
     public:
-        AnimationClipData() : pGeneratorData(nullptr), pBoundData(nullptr) {}
+        AnimationClipData() : pClipData(nullptr), pAnimData(nullptr) {}
 
-        const ClipGeneratorData* pGeneratorData;
-        const BoundAnimationData* pBoundData;
+        const ClipGeneratorData* pClipData;
+        const BoundAnimationData* pAnimData;
     };
 
     bool GetClipInformation(const SubgraphIdentifier& arSubgraph, const BSFixedString& arClipName,
@@ -404,9 +404,9 @@ bool GetClipInfo(const BSAnimationGraphManager& arGraphManagerToCheck, int aiGra
     if (arGraphManagerToCheck.QueryAnimations(0.0f, clipsA, aiGraphIndexToCheck)) {
         for (auto& clip : clipsA) {
             AnimationClipDataSingleton::AnimationClipData clipData;
-            if (BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton->GetClipInformation(clip.subgraph, clip.clipName, clipData) && clipData.pBoundData &&
-                clipData.pGeneratorData) {
-                arClipData.Add(clipData.pGeneratorData, clipData.pBoundData, clip.fWeight, clip.fLocalTime,
+            if (BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton->GetClipInformation(clip.subgraph, clip.clipName, clipData) && clipData.pAnimData &&
+                clipData.pClipData) {
+                arClipData.Add(clipData.pClipData, clipData.pAnimData, clip.fWeight, clip.fLocalTime,
                                clip.fDuration);
                 result = true;
             }
@@ -821,25 +821,25 @@ namespace ns_AnimationSystemUtils_IsActiveGraphInTransition {
 struct BSAnimationGraphManager
 {
     virtual ~BSAnimationGraphManager();
-    volatile long refCount;     // 0x08
+    volatile long uiRefCount;     // 0x08
 };
 
-struct Ref
+struct BSTSmartPointer_BSAnimationGraphManager
 {
-    Ref() throw() : ptr(0) {}
-    ~Ref() throw()
+    BSTSmartPointer_BSAnimationGraphManager() throw() : pPtr(0) {}
+    ~BSTSmartPointer_BSAnimationGraphManager() throw()
     {
-        BSAnimationGraphManager* p = ptr;
-        if (p && _InterlockedDecrement(&p->refCount) == 0)
+        BSAnimationGraphManager* p = pPtr;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
 
-    BSAnimationGraphManager* ptr;
+    BSAnimationGraphManager* pPtr;
 };
 
 struct Functor
 {
-    uint8_t* flag;
+    uint8_t* rFunctor;
 };
 
 void BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor(BSAnimationGraphManager* object, Functor* functor) throw();
@@ -866,13 +866,13 @@ public:
 uint8_t TESObjectREFR::AnimationSystemUtils_IsActiveGraphInTransition()
 {
     uint8_t result = 0;
-    Ref spmanager;
-    if (source.GetAnimationGraphManagerImpl(&spmanager.ptr))
+    BSTSmartPointer_BSAnimationGraphManager spmanager;
+    if (source.GetAnimationGraphManagerImpl(&spmanager.pPtr))
     {
         Functor myhkbVisitor;
         uint8_t flag = result;
-        myhkbVisitor.flag = &flag;
-        BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor(spmanager.ptr, &myhkbVisitor);
+        myhkbVisitor.rFunctor = &flag;
+        BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor(spmanager.pPtr, &myhkbVisitor);
         result = flag;
     }
     return result;
@@ -1285,63 +1285,63 @@ namespace ns_AnimationSystemUtils_lambda_9f7e6d3f_operator_call {
 void BSFixedString_ctor(BSFixedString* str);
 
 
-struct LookupResult
+struct AnimationClipDataSingleton_AnimationClipData
 {
-    void* first;
-    void* second;
+    void* pClipData;
+    void* pAnimData;
 };
 
-struct MatchedTarget
+struct AnimationSystemUtils_UtilsClipData
 {
-    void* first;
-    void* second;
-    float unk10;
-    float unk14;
-    uint32_t unk18;
+    void* pClipData;
+    void* pAnimData;
+    float fPlaybackSpeed;
+    float fMotionWeight;
+    uint32_t fCurrentTime;
 };
 
-struct TargetItem
+struct BGSBehaviorRootData
 {
-    void* unk00;
+    void* IdleManagerRootToUse;
     uint8_t keyData;
     uint8_t unk09;
     uint8_t unk0A;
     uint8_t unk0B;
     uint32_t unk0C;
-    uint8_t lookupData;
+    unsigned char Identifier[0x8];
 };
 
 bool AnimationEventLookupSingleton_GetClipGeneratorForEvent(uint8_t* key, void* context, BSFixedString* name);
-bool AnimationClipDataSingleton_GetClipInformation(void* manager, uint8_t* data, BSFixedString* name, LookupResult* result);
+bool AnimationClipDataSingleton_GetClipInformation(void* manager, uint8_t* data, BSFixedString* name, AnimationClipDataSingleton_AnimationClipData* result);
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
 // Visitor capture: found flag, lookup context and the target to fill.
 struct TargetVisitor
 {
-    bool* found;
-    void* context;
-    MatchedTarget* target;
+    bool* bfoundData;
+    void* arEventName;
+    AnimationSystemUtils_UtilsClipData* arClipData;
 
-    int AnimationSystemUtils_lambda_9f7e6d3f_operator_call(TargetItem* item);
+    int AnimationSystemUtils_lambda_9f7e6d3f_operator_call(BGSBehaviorRootData* item);
 };
 
 // Resolves the item's name and lookup data; on success fills the target and stops the visit.
-int TargetVisitor::AnimationSystemUtils_lambda_9f7e6d3f_operator_call(TargetItem* arRootData)
+int TargetVisitor::AnimationSystemUtils_lambda_9f7e6d3f_operator_call(BGSBehaviorRootData* arRootData)
 {
     BSFixedString clipGenerator;
-    LookupResult clipData;
-    clipData.first = 0;
-    clipData.second = 0;
-    *found = AnimationEventLookupSingleton_GetClipGeneratorForEvent(&arRootData->keyData, context, &clipGenerator) && AnimationClipDataSingleton_GetClipInformation(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, &arRootData->lookupData, &clipGenerator, &clipData);
-    if (*found)
+    AnimationClipDataSingleton_AnimationClipData clipData;
+    clipData.pClipData = 0;
+    clipData.pAnimData = 0;
+    *bfoundData = AnimationEventLookupSingleton_GetClipGeneratorForEvent(&arRootData->keyData, arEventName, &clipGenerator) && AnimationClipDataSingleton_GetClipInformation(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, arRootData->Identifier, &clipGenerator, &clipData);
+    if (*bfoundData)
     {
-        target->first = clipData.first;
-        target->second = clipData.second;
-        target->unk14 = 1.0f;
-        target->unk10 = 1.0f;
-        target->unk18 = 0;
+        arClipData->pClipData = clipData.pClipData;
+        arClipData->pAnimData = clipData.pAnimData;
+        arClipData->fMotionWeight = 1.0f;
+        arClipData->fPlaybackSpeed = 1.0f;
+        arClipData->fCurrentTime = 0;
     }
-    return *found ? 0 : 1;
+    return *bfoundData ? 0 : 1;
 }
 }   // namespace ns_AnimationSystemUtils_lambda_9f7e6d3f_operator_call
 
@@ -1383,7 +1383,7 @@ struct BSAnimationGraphManager {
     uint64_t unkB0;
     uint64_t VariableCache_rLock;
     uint64_t VariableCache_spGraphToCacheFor;
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
     uint64_t slDependentManagerLock;
     uint32_t uiActiveGraph;
     void VisitActiveGraph(void* target);
@@ -1417,7 +1417,7 @@ struct Locker {
 void BSAnimationGraphManager::VisitActiveGraph(void* arFunctorC)
 {
     ContextScope context(0x73);
-    Locker locker(&lock);
+    Locker locker(&slUpdateLock);
     uint32_t index = uiActiveGraph;
     if (index < spGraphA_iSize) {
         uint64_t* entries = (capacityAndFlags & 0x80000000) ? localEntries : spGraphA_ExtendedBuffer_Core_Buffer;
@@ -1464,7 +1464,7 @@ struct BSAnimationGraphManager {
     uint64_t unkB0;
     uint64_t VariableCache_rLock;
     uint64_t VariableCache_spGraphToCacheFor;
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
     uint64_t slDependentManagerLock;
     uint32_t uiActiveGraph;
 };
@@ -1497,7 +1497,7 @@ struct Locker {
 void BSAnimationGraphManager_VisitActiveGraph_GraphInTransitionFunctor(BSAnimationGraphManager* self, void* arFunctorC)
 {
     ContextScope context(0x73);
-    Locker locker(&self->lock);
+    Locker locker(&self->slUpdateLock);
     uint32_t index = self->uiActiveGraph;
     if (index < self->spGraphA_iSize) {
         uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;
@@ -1544,7 +1544,7 @@ struct BSAnimationGraphManager {
     uint64_t unkB0;
     uint64_t VariableCache_rLock;
     uint64_t VariableCache_spGraphToCacheFor;
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
     uint64_t slDependentManagerLock;
     uint32_t uiActiveGraph;
     void VisitActiveGraph(void* target);
@@ -1578,7 +1578,7 @@ struct Locker {
 void BSAnimationGraphManager::VisitActiveGraph(void* arFunctorC)
 {
     ContextScope context(0x73);
-    Locker locker(&lock);
+    Locker locker(&slUpdateLock);
     uint32_t index = uiActiveGraph;
     if (index < spGraphA_iSize) {
         uint64_t* entries = (capacityAndFlags & 0x80000000) ? localEntries : spGraphA_ExtendedBuffer_Core_Buffer;
@@ -1625,7 +1625,7 @@ struct BSAnimationGraphManager {
     uint64_t unkB0;
     uint64_t VariableCache_rLock;
     uint64_t VariableCache_spGraphToCacheFor;
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
     uint64_t slDependentManagerLock;
     uint32_t uiActiveGraph;
 };
@@ -1658,7 +1658,7 @@ struct Locker {
 void BSAnimationGraphManager_VisitActiveGraph_lambda_a3494641(BSAnimationGraphManager* self, void* arFunctorC)
 {
     ContextScope context(0x73);
-    Locker locker(&self->lock);
+    Locker locker(&self->slUpdateLock);
     uint32_t index = self->uiActiveGraph;
     if (index < self->spGraphA_iSize) {
         uint64_t* entries = (self->capacityAndFlags & 0x80000000) ? self->localEntries : self->spGraphA_ExtendedBuffer_Core_Buffer;

@@ -25,11 +25,11 @@
 
 class NiUpdateData {
 public:
-  float time;
-  NiCamera *camera;
-  unsigned flags, renderObjects, fadeNodeDepth;
+  float fTime;
+  NiCamera *pCamera;
+  unsigned Flags, RenderObjects, FadeNodeDepth;
   NiUpdateData()
-      : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
+      : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
 
 extern void NiCamera_SetViewFrustum(NiCamera *self, const NiFrustum &kFrustum);
@@ -145,7 +145,7 @@ public:
 
 namespace {
 struct QuickHullList {
-  unsigned int uiPoint;
+  unsigned int uiIndex;
   unsigned int uiNext;
 };
 
@@ -173,13 +173,13 @@ void QuickHull2D(ScrapHeap *apScrapHeap, unsigned auiInCount,
   }
   const QuickHullList &lastHull = apHull[auiPt1];
   const unsigned newHull = auiFreeHull++;
-  apHull[newHull].uiPoint = apuiSet[farthest];
+  apHull[newHull].uiIndex = apuiSet[farthest];
   apHull[newHull].uiNext = auiPt1;
   QuickHullList &firstHull = apHull[auiPt0];
   firstHull.uiNext = newHull;
   if (auiSetCount > 1) {
-    const unsigned lastIndex = lastHull.uiPoint;
-    const BSTPoint2<int> &first = apIn[firstHull.uiPoint];
+    const unsigned lastIndex = lastHull.uiIndex;
+    const BSTPoint2<int> &first = apIn[firstHull.uiIndex];
     const BSTPoint2<int> &point = apIn[apuiSet[farthest]];
     BSTPoint3<float> klineA, klineB;
 
@@ -252,20 +252,20 @@ void BSUtilities::GenerateConvexHull2D(ScrapHeap *apScrapHeap,
   }
   QuickHullList *phull = static_cast<QuickHullList *>(
       apScrapHeap->Allocate(auiInCount * sizeof(QuickHullList), 8));
-  phull[0].uiPoint = 0;
-  phull[1].uiPoint = 0;
+  phull[0].uiIndex = 0;
+  phull[1].uiIndex = 0;
   for (unsigned int uiindex = 1; uiindex < auiInCount; ++uiindex) {
-    if (apIn[uiindex].x < apIn[phull[0].uiPoint].x)
-      phull[0].uiPoint = uiindex;
-    if (apIn[uiindex].x > apIn[phull[1].uiPoint].x)
-      phull[1].uiPoint = uiindex;
+    if (apIn[uiindex].x < apIn[phull[0].uiIndex].x)
+      phull[0].uiIndex = uiindex;
+    if (apIn[uiindex].x > apIn[phull[1].uiIndex].x)
+      phull[1].uiIndex = uiindex;
     if (uiindex > 1)
-      phull[uiindex].uiPoint = 0xffff;
+      phull[uiindex].uiIndex = 0xffff;
   }
   phull[0].uiNext = 1;
   phull[1].uiNext = 0;
-  const BSTPoint2<int> &p0 = apIn[phull[0].uiPoint];
-  const BSTPoint2<int> &p1 = apIn[phull[1].uiPoint];
+  const BSTPoint2<int> &p0 = apIn[phull[0].uiIndex];
+  const BSTPoint2<int> &p1 = apIn[phull[1].uiIndex];
   BSTPoint3<float> kline;
   kline.x = float(p0.y) - float(p1.y);
   kline.y = float(p1.x) - float(p0.x);
@@ -277,7 +277,7 @@ void BSUtilities::GenerateConvexHull2D(ScrapHeap *apScrapHeap,
   unsigned int uisetCount0 = 0;
   unsigned int uisetCount1 = 0;
   for (unsigned int uiindex = 0; uiindex < auiInCount; ++uiindex) {
-    if (uiindex == phull[0].uiPoint || uiindex == phull[1].uiPoint)
+    if (uiindex == phull[0].uiIndex || uiindex == phull[1].uiIndex)
       continue;
     float fdist = float(apIn[uiindex].y) * kline.y + float(apIn[uiindex].x) * kline.x - kline.z;
     if (fdist > 0.0f)
@@ -292,10 +292,10 @@ void BSUtilities::GenerateConvexHull2D(ScrapHeap *apScrapHeap,
   if (uisetCount1)
     QuickHull2D(apScrapHeap, auiInCount, apIn, uifreehull, phull, 1, 0,
                 kline, uisetCount1, pset1);
-  apOut[auiOutCount] = phull[0].uiPoint;
+  apOut[auiOutCount] = phull[0].uiIndex;
   ++auiOutCount;
   for (unsigned int uiiter = phull[0].uiNext; uiiter; uiiter = phull[uiiter].uiNext) {
-    apOut[auiOutCount] = phull[uiiter].uiPoint;
+    apOut[auiOutCount] = phull[uiiter].uiIndex;
     ++auiOutCount;
   }
   apScrapHeap->Deallocate(pset0);

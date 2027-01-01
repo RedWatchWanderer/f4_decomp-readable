@@ -240,10 +240,10 @@ namespace BSModelDB {
     // src: PC_PDB_2019 (BSModelDB::NameContext; constructor 0x141c8d6b0, empty destructor 0x141c8d6f0); member names reasoned
     class NameContext {
     public:
-        NameContext(const char* apNameText) { pName = BSResource::PrepareName(acBuffer, sizeof(acBuffer), apNameText, "meshes\\"); }
+        NameContext(const char* apNameText) { pName = BSResource::PrepareName(cBuff, sizeof(cBuff), apNameText, "meshes\\"); }
         ~NameContext() {}
 
-        char acBuffer[260];      // 0x000
+        char cBuff[260];      // 0x000
         const char* pName;       // 0x108
     };
 
@@ -293,9 +293,9 @@ namespace BSResource {
     public:
         uint64_t unk0;
         uint64_t unk8;
-        uint64_t unk10;
-        uint64_t unk18;
-        T data;
+        uint64_t pStream;
+        uint64_t pNext;
+        T Data;
     };
 
     struct EntryDBBaseUtil {
@@ -355,7 +355,7 @@ bool BSModelDB::FindModel(const char* apNameText, NiPointer<NiNode>& arResult) {
     ModelHandle handle;
     bool bresult = GetCached(apNameText, handle);
     if (bresult)
-        arResult = handle.pEntry->data;
+        arResult = handle.pEntry->Data;
     return bresult;
 }
 }   // namespace ns_BSModelDB_FindModel
@@ -391,7 +391,7 @@ struct ID {
   }
 };
 struct EntryBase {
-  ID id;
+  ID NameID;
   BSTAtomicValue<volatile long> Ctrl;
 };
 struct Cursor;
@@ -410,12 +410,12 @@ using namespace BSResource;
 using BSModelDB::DBTraits;
 struct EntryQueue {
   unsigned long long lock;
-  EntryBase *head;
-  EntryBase **tail;
+  EntryBase *pHead;
+  EntryBase **ppTail;
 };
 extern void BSResource_EntryQueue_Push_NiNode(EntryQueue *, EntryBase *);
 extern EntryBase BSResource_REntryCache_deadbeef_NiNode;
-struct Cache {
+struct BSResource_REntryCache {
   BSTAtomicValue<volatile long> Ctrl;
   EntryBase **ppTable;
   unsigned TableSize;
@@ -447,7 +447,7 @@ struct Cache {
         if (!result)
           result = slot;
         i = (i * 5 + 1) & mask;
-      } else if ((*slot)->id == id) {
+      } else if ((*slot)->NameID == id) {
         result = slot;
         left = 1;
       } else
@@ -461,7 +461,7 @@ struct Cache {
     EntryBase *e = 0;
     EntryBase **slot = findSlot(id);
     EntryBase *old = slot ? *slot : 0;
-    if (old && old != &BSResource_REntryCache_deadbeef_NiNode && old->id == id) {
+    if (old && old != &BSResource_REntryCache_deadbeef_NiNode && old->NameID == id) {
       old->Ctrl.increment();
       e = old;
       // Publish the entry reference before dropping the cache read lock.
@@ -474,12 +474,12 @@ struct Cache {
 // The request sees the database base, with the cache following its utility.
 struct EntryDBBase {
   char entryDB[0x80];
-  Cache cache;
+  BSResource_REntryCache cache;
 };
 struct EntryDB {
   char database[0x100];
   EntryDBBase base;
-  char cacheStorage[0x88700 - 0x180 - sizeof(Cache)];
+  char cacheStorage[0x88700 - 0x180 - sizeof(BSResource_REntryCache)];
   struct {
     EntryQueue queues[512];
     volatile unsigned step;
@@ -560,20 +560,20 @@ struct HandleArray {
   }
 };
 extern void BSResource_SDirectory2_HandlePolicy_ReleaseReader(Cursor *);
-struct Reader {
-  Cursor *cursor;
-  ~Reader() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(cursor); }
+struct BSTSmartPointer {
+  Cursor *pPtr;
+  ~BSTSmartPointer() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pPtr); }
 };
 // The reader returns through a single cursor slot and releases it on scope
 // exit.
-extern Reader BSResource_SDirectory2_GetReader();
+extern BSTSmartPointer BSResource_SDirectory2_GetReader();
 extern bool BSResource_SDirectory2_Exists(Cursor &, const ID &);
 // The cache receives the address of a captured directory reader.
 struct CursorInitializer {
-  Reader &reader;
-  explicit CursorInitializer(Reader &r) : reader(r) {}
+  BSTSmartPointer &reader;
+  explicit CursorInitializer(BSTSmartPointer &r) : reader(r) {}
 };
-extern EntryBase *BSResource_REntryCache_Acquire_lambda_5a6cca69(Cache *, const ID &, const CursorInitializer &);
+extern EntryBase *BSResource_REntryCache_Acquire_lambda_5a6cca69(BSResource_REntryCache *, const ID &, const CursorInitializer &);
 // Both calls pass the embedded database first and the action occupies one word.
 extern ErrorCode BSResource_EntryDBBaseUtil_RequestEntryAction(const EntryDBBase *, EntryBase *,
                                RequestAction &, unsigned);
@@ -599,8 +599,8 @@ class QueuedHandles {
     ErrorCode result = NotFound;
     EntryBase *e = db->cache.find(aID);
     if (!e) {
-      Reader reader = BSResource_SDirectory2_GetReader();
-      if (BSResource_SDirectory2_Exists(*reader.cursor, aID))
+      BSTSmartPointer reader = BSResource_SDirectory2_GetReader();
+      if (BSResource_SDirectory2_Exists(*reader.pPtr, aID))
         e = BSResource_REntryCache_Acquire_lambda_5a6cca69(&db->cache, aID, CursorInitializer(reader));
     }
     if (e) {
@@ -1032,17 +1032,17 @@ namespace BSResource {
 
 struct Entry {
     uint32_t pad00[3];
-    uint32_t uiState;
+    uint32_t Ctrl;
 };
 
 struct StreamRequest {
-    uint64_t uiKey;
+    uint64_t KeyHigh;
     uint64_t pad08;
     StreamRequest* pLeft;
     StreamRequest* pRight;
     uint64_t pad20;
-    uintptr_t uParent;
-    StreamRequest** ppSlot;
+    uintptr_t ParentAndBlack;
+    StreamRequest** ppTableSlot;
     Entry* pEntry;
 };
 
@@ -1084,19 +1084,19 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint32_t f0;
-    uint32_t f4;
+    uint32_t UserArgs_eLODFadeMult;
+    uint32_t UserArgs_uiLoadLevel;
     uint8_t b0 : 1;
     uint8_t b1 : 1;
     uint8_t b2 : 1;
     uint8_t b3 : 1;
     uint8_t b4 : 1;
     uint8_t b5 : 1;
-    BSFixedString str;
+    BSFixedString NameText;
     CArgs& operator=(const CArgs& rhs) {
-        f0 = rhs.f0; f4 = rhs.f4;
+        UserArgs_eLODFadeMult = rhs.UserArgs_eLODFadeMult; UserArgs_uiLoadLevel = rhs.UserArgs_uiLoadLevel;
         b0 = rhs.b0; b1 = rhs.b1; b2 = rhs.b2; b3 = rhs.b3; b4 = rhs.b4; b5 = rhs.b5;
-        str = rhs.str;
+        NameText = rhs.NameText;
         return *this;
     }
 };
@@ -1120,12 +1120,12 @@ struct Streamer {
     uint8_t pad00[0x10000];
     StreamRequest aRequests[1];
     uint8_t padMid[0x603c0];
-    CArgs aArgs[4096];
-    LightLock kLock;
+    CArgs CArgsA[4096];
+    LightLock SchedProtect;
     uint8_t padLock[0x8c];
-    StreamRequest* pBestNode;
-    StreamRequest* volatile pSentinel;
-    uint32_t uiActiveCount;
+    StreamRequest* pLowest;
+    StreamRequest* volatile pTombstone;
+    uint32_t TableActive;
 
     Entry* PopBestRequest(CArgs* apArgs);
 };
@@ -1139,18 +1139,18 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
     BSResource_Streamer_ConsumeToSchedule_NiNode(this, &pdead);
     do {
         {
-            AutoLightLock guard(kLock);
+            AutoLightLock guard(SchedProtect);
             StreamRequest* pReq = BSResource_Streamer_PruneHeadProcessed_NiNode(this, &pdead);
             if (pReq) {
                 pResult = pReq->pEntry;
-                const CArgs& src = aArgs[(uint32_t)(pReq - aRequests)];
-                arArgsResult->f0 = src.f0;
-                arArgsResult->f4 = src.f4;
+                const CArgs& src = CArgsA[(uint32_t)(pReq - aRequests)];
+                arArgsResult->UserArgs_eLODFadeMult = src.UserArgs_eLODFadeMult;
+                arArgsResult->UserArgs_uiLoadLevel = src.UserArgs_uiLoadLevel;
                 arArgsResult->b0 = src.b0; arArgsResult->b1 = src.b1; arArgsResult->b2 = src.b2;
                 arArgsResult->b3 = src.b3; arArgsResult->b4 = src.b4; arArgsResult->b5 = src.b5;
-                arArgsResult->str = src.str;
+                arArgsResult->NameText = src.NameText;
                 pReq->pEntry = 0;
-                if (pReq == pBestNode) {
+                if (pReq == pLowest) {
                     StreamRequest* right = pReq->pRight;
                     StreamRequest* cur = pReq;
                     StreamRequest* next = 0;
@@ -1160,24 +1160,24 @@ Entry* Streamer::PopBestRequest(CArgs* arArgsResult) {
                             next = next->pLeft;
                         }
                     } else {
-                        StreamRequest* parent = (StreamRequest*)(cur->uParent & ~uintptr_t(1));
+                        StreamRequest* parent = (StreamRequest*)(cur->ParentAndBlack & ~uintptr_t(1));
                         while (parent && !next) {
                             if (parent->pLeft == cur) {
                                 next = parent;
                             } else {
                                 cur = parent;
-                                parent = (StreamRequest*)(parent->uParent & ~uintptr_t(1));
+                                parent = (StreamRequest*)(parent->ParentAndBlack & ~uintptr_t(1));
                             }
                         }
                     }
-                    pBestNode = next;
+                    pLowest = next;
                 }
                 BSTIntrusiveRBTree_Remove_NiNode(pReq);
-                StreamRequest** ppSlot = pReq->ppSlot;
-                *ppSlot = pSentinel;
+                StreamRequest** ppSlot = pReq->ppTableSlot;
+                *ppSlot = pTombstone;
                 StreamRequest* oldHead = pdead;
-                pReq->ppSlot = 0;
-                --uiActiveCount;
+                pReq->ppTableSlot = 0;
+                --TableActive;
                 pdead = pReq;
                 pReq->pRight = oldHead;
             }

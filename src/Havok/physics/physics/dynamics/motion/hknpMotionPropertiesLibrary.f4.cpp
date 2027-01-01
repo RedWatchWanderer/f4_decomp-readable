@@ -201,20 +201,20 @@ template <typename T, typename Id, int Growth, typename Operations>
 class hkFreeListArray
 {
 public:
-    int getCapacity() const { return m_entries.getSize(); }
-    bool isAllocated(Id id) const { return !Operations::isEmpty(m_entries[id.value()]); }
+    int getCapacity() const { return m_elements.getSize(); }
+    bool isAllocated(Id id) const { return !Operations::isEmpty(m_elements[id.value()]); }
 
     void release(Id id)
     {
         int nextFree = m_firstFree;
-        T* entry = &m_entries[id.value()];
+        T* entry = &m_elements[id.value()];
         ::new (entry) T(Id::DEFAULT);
         Operations::setEmpty(*entry, nextFree);
         m_firstFree = id.value();
     }
 
 private:
-    hkArray<T> m_entries;
+    hkArray<T> m_elements;
     int m_firstFree;
 };
 

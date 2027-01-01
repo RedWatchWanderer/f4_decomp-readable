@@ -47,7 +47,7 @@ namespace ns_LightEffect_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -59,11 +59,11 @@ bool LightEffect_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -500,7 +500,7 @@ template <class T>
 class NiPointer {
 public:
     NiPointer<T>& operator=(T* value);
-    T* ptr;
+    T* m_pObject;
 };
 
 class TESObjectLIGH {
@@ -513,7 +513,7 @@ public:
 class EffectSetting {
 public:
     char padding[0x78];
-    TESObjectLIGH* light;
+    TESObjectLIGH* data_pAssociatedForm;
 };
 
 // ActiveEffect's fields are modelled up to the light's target and pointer slots.
@@ -540,7 +540,7 @@ NiAVObject* FindAttachNode(LightEffect* effect, NiAVObject* node);
 void LightEffect::AttachLight() {
     MagicTarget* const target = this->target;
     Actor* const ptargetActor = target ? target->GetTargetAsActor() : 0;
-    if (this->spPointLight.ptr) {
+    if (this->spPointLight.m_pObject) {
         return;
     }
     if (!ptargetActor) {
@@ -553,7 +553,7 @@ void LightEffect::AttachLight() {
         return;
     }
     EffectSetting* const setting = this->QEffectSetting();
-    TESObjectLIGH* const light = setting->light;
+    TESObjectLIGH* const light = setting->data_pAssociatedForm;
     if (!light) {
         return;
     }
@@ -567,7 +567,7 @@ void LightEffect::AttachLight() {
     }
     NiLight* const newLight = light->GenDynamic(reinterpret_cast<TESObjectREFR*>(ptargetActor), pattachNode, true, true, false, 0, 0.0f, false);
     this->spPointLight = newLight;
-    AddWeightedReference(reinterpret_cast<Owner*>(ptargetActor), reinterpret_cast<RefObject*>(this->spPointLight.ptr));
+    AddWeightedReference(reinterpret_cast<Owner*>(ptargetActor), reinterpret_cast<RefObject*>(this->spPointLight.m_pObject));
     ++LightEffect_iLightCount;
 }
 }   // namespace ns_LightEffect_AttachLight
@@ -676,22 +676,22 @@ public:
 
     uint64_t soundHandle;
     uint64_t soundState;
-    ActiveEffect* hitEffect;
+    ActiveEffect* HitEffectController_pEffect;
     uint64_t casterHandle;
     void* spell;
     void* effect;
     MagicTarget* target;
-    NiNode* source;
-    MagicItem* conditionState;
-    EffectItem* referenceEffectController;
-    uint64_t controllerStateA;
-    uint64_t controllerStateB;
-    uint64_t controllerStateC;
-    uint64_t controllerStateD;
-    float elapsedSeconds;
-    float duration;
-    float magnitude;
-    uint32_t flags;
+    NiNode* spSourceNode;
+    MagicItem* pSpell;
+    EffectItem* pEffect;
+    uint64_t pTarget;
+    uint64_t pSource;
+    uint64_t pHitEffects;
+    uint64_t pDisplacementSpell;
+    float fElapsedSeconds;
+    float fDuration;
+    float fMagnitude;
+    uint32_t uiFlags;
 };
 
 
@@ -707,38 +707,38 @@ public:
     };
 
     const void* formVtable;
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint64_t formState;
     const void* nameVtable;
-    const char* fullName;
+    const char* strFullName;
     const void* menuDisplayVtable;
-    TESBoundObject* menuDisplayObject;
+    TESBoundObject* pMenuDispObject;
     const void* keywordVtable;
     const void* keywordInterfaceVtable;
-    void* keywords;
+    void* pKeywordsA;
     uint64_t keywordCount;
-    void* keywordData;
-    void* filterValidationFunction;
+    void* pFilterValidationFunction;
+    void* pFilterValidationItem;
     void* filterValidationItem;
     uint32_t effectFlags;
     float baseCost;
-    ActorValueInfo* associatedForm;
+    ActorValueInfo* data_pAssociatedSkill;
     uint32_t associatedSkill;
     uint32_t resistVariable;
     uint32_t numCounterEffects;
-    TESObjectLIGH* castingLight;
-    float taperWeight;
-    TESEffectShader* hitShader;
-    TESEffectShader* enchantShader;
-    uint32_t minimumSkill;
-    uint32_t spellmakingArea;
-    float spellmakingCastingTime;
-    float taperCurve;
-    float taperDuration;
-    float secondActorValueWeight;
-    Archetype archetype;
+    TESObjectLIGH* data_pLight;
+    float data_fTaperWeight;
+    TESEffectShader* data_pEffectShader;
+    TESEffectShader* data_pEnchantEffect;
+    uint32_t data_iMinimumSkill;
+    uint32_t data_iSpellmakingArea;
+    float data_fSpellmakingChargeTime;
+    float data_fTaperCurve;
+    float data_fTaperDuration;
+    float data_fSecondaryAVWeight;
+    Archetype data_eArchetype;
 };
 
 EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* effect);
@@ -761,8 +761,8 @@ void UpdateStrongestLightEffect(MagicTarget* apTarget)
     ActiveEffect** first = list->effects.begin();
     ActiveEffect** last = list->effects.end();
     for (ActiveEffect** current = first; current != last; ++current) {
-        if (*current && ActiveEffect_QEffectSetting(*current)->archetype == EffectSetting::kLight &&
-            !(static_cast<uint8_t>((*current)->flags >> 18) & 1)) {
+        if (*current && ActiveEffect_QEffectSetting(*current)->data_eArchetype == EffectSetting::kLight &&
+            !(static_cast<uint8_t>((*current)->uiFlags >> 18) & 1)) {
             LightEffect* light = dynamic_cast<LightEffect*>(*current);
             if (strongest) {
                 const float strongestMagnitude = ActiveEffect_GetMagnitude(strongest);
@@ -846,7 +846,7 @@ struct LocalNiPointer {
 };
 
 struct BSPointerHandle {
-    uint32_t handle;
+    uint32_t iBits;
 };
 
 struct MagicItem {
@@ -867,12 +867,12 @@ struct CheckTargetArgs {
     MagicItem* pSpell;
 };
 
-struct LocalPlayerCharacter {
+struct PlayerCharacter {
     char pad000[0xbb8];
-    BSPointerHandle lightTarget;
+    BSPointerHandle hLightTarget;
 };
 
-extern LocalPlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer_2;
 
 // MagicTarget::GetTargetAsActor
 LocalActor* MagicTarget_GetTargetAsActor(LocalMagicTarget* self) throw();
@@ -881,12 +881,12 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 // MagicTarget::Dispel
 void MagicTarget_Dispel_EffectArchetypes(LocalMagicTarget* self, int archetype, LocalActor* caster) throw();
 // PlayerCharacter::SetLightTarget
-void PlayerCharacter_SetLightTarget(LocalPlayerCharacter* self, LocalActor* actor) throw();
+void PlayerCharacter_SetLightTarget(PlayerCharacter* self, LocalActor* actor) throw();
 
 bool CheckLightTarget(CheckTargetArgs& arArgs) {
     LocalActor* ptarget = arArgs.pTarget ? MagicTarget_GetTargetAsActor(arArgs.pTarget) : 0;
     if (ptarget && (*(MagicItemVtbl**)arArgs.pSpell)->GetLightType(arArgs.pSpell)) {
-        BSPointerHandle handle = pPlayer_2->lightTarget;
+        BSPointerHandle handle = pPlayer_2->hLightTarget;
         LocalNiPointer<LocalActor> spcurrentLightTarget;
         {
             LocalActor* pRaw = 0;
@@ -911,22 +911,22 @@ extern "C" void ActiveEffect_ForEachHitEffect(void* self, void* visitor);
 
 struct AttachLightHitEffectVisitor {
     void* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
+    uint64_t pRoot;
+    uint64_t pNode;
+    uint8_t bAllAttached;
 };
 
 extern "C" void* FindAttachNode(void* arEffect, void* apRoot)
 {
     AttachLightHitEffectVisitor visitor;
     visitor.vtable = &AttachLightHitEffectVisitor_vftable;
-    visitor.unk08 = reinterpret_cast<uint64_t>(apRoot);
-    visitor.unk18 = 1;
-    visitor.unk10 = 0;
+    visitor.pRoot = reinterpret_cast<uint64_t>(apRoot);
+    visitor.bAllAttached = 1;
+    visitor.pNode = 0;
     ActiveEffect_ForEachHitEffect(arEffect, &visitor);
     void* result = 0;
-    if (visitor.unk18 != 0) {
-        result = reinterpret_cast<void*>(visitor.unk10);
+    if (visitor.bAllAttached != 0) {
+        result = reinterpret_cast<void*>(visitor.pNode);
     }
     return result;
 }
@@ -974,7 +974,7 @@ namespace ns_LightEffect_lambda_c4bf84cf_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -986,11 +986,11 @@ bool LightEffect_lambda_c4bf84cf_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1048,7 +1048,7 @@ namespace ns_LightEffect_lambda_f66c6115_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1060,11 +1060,11 @@ bool LightEffect_lambda_f66c6115_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1140,9 +1140,9 @@ void TESObjectREFR::ActiveEffectList_ForEach_LightEffect_AttachBestLightVisitor(
 // @f4 0x140c62500  game/magic/MagicTarget.h:258
 namespace ns_MagicTarget_ForEachActiveEffect_LightEffect_AttachBestLightVisitor {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -1155,19 +1155,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_LightEffect(Node* node, Arg* arg);
+void BSTArray_ForEach_LightEffect(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_LightEffect(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_LightEffect_AttachBestLightVisitor

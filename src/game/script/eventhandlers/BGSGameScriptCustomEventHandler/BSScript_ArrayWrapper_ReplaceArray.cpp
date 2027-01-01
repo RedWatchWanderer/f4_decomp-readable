@@ -39,13 +39,13 @@ class Array;
 
 class Variable {
 public:
-    Variable(const TypeInfo& aType) : varType(aType) { value = 0; }   // src: reasoned
-    Variable(const Variable& aRhs) : varType(TypeInfo::kNone) { value = 0; Assign(aRhs); }   // src: reasoned (empty, then Assign)
+    Variable(const TypeInfo& aType) : VarType(aType) { uiValue = 0; }   // src: reasoned
+    Variable(const Variable& aRhs) : VarType(TypeInfo::kNone) { uiValue = 0; Assign(aRhs); }   // src: reasoned (empty, then Assign)
     ~Variable() { Cleanup(); }
     Variable& operator=(Variable&& aRhs)   // src: reasoned (move by swap; the old value dies with the temporary)
     {
-        TypeInfo t = aRhs.varType; aRhs.varType = varType; varType = t;   // Q14: the source's fields are written first, as in the game's store order
-        uint64_t v = aRhs.value; aRhs.value = value; value = v;   // Q14: as above
+        TypeInfo t = aRhs.VarType; aRhs.VarType = VarType; VarType = t;   // Q14: the source's fields are written first, as in the game's store order
+        uint64_t v = aRhs.uiValue; aRhs.uiValue = uiValue; uiValue = v;   // Q14: as above
         return *this;
     }
     void FromArray(const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount>& arArray);   // shared symbol map
@@ -54,8 +54,8 @@ private:
     void Cleanup();                      // shared symbol map
     void Assign(const Variable& aRhs);   // shared symbol map
 
-    TypeInfo varType;   // src: reasoned (raw type at +0)
-    uint64_t value;     // src: reasoned (value at +8)
+    TypeInfo VarType;   // src: reasoned (raw type at +0)
+    uint64_t uiValue;     // src: reasoned (value at +8)
 };
 
 // src: reasoned (Papyrus array object: reference count, element type, lock, elements at +0x18)

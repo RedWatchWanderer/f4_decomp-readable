@@ -149,7 +149,7 @@ struct BSFixedString;
 extern "C" BSFixedString* BSFixedString_ctor(BSFixedString* str);
 
 struct BSFixedString {
-    const char* data;
+    const char* pData;
 
     BSFixedString() {
         BSFixedString_ctor(this);
@@ -189,27 +189,27 @@ class ThirdPersonState : public TESCameraState {
 public:
     ThirdPersonState(TESCamera* cameraPtr, uint32_t stateId);
 
-    NiQuaternion rotation;
-    NiQuaternion prevRotation;
-    NiPoint3 translation;
-    NiPoint3 targetPos;
-    NiPoint3 overShoulderOffset;
-    NiPoint3 posOffsetExpected;
-    NiPoint3 posOffsetActual;
-    NiPoint3 targetOffset;
-    NiPoint3 dampedPos;
-    NiPoint3 shoulderOffset;
-    NiPoint3 cameraVelocity;
-    NiPoint3 lookOffset;
-    NiPoint2 freeRotation;
-    BSFixedString animatedBoneName;
-    NiAVObject* thirdPersonNode;
-    NiNode* cameraNode;
-    NiAVObject* collisionNode;
+    NiQuaternion Rotation;
+    NiQuaternion AnimationRotation;
+    NiPoint3 Translation;
+    NiPoint3 PreCollisionTranslation;
+    NiPoint3 TargetShoulderOffset;
+    NiPoint3 CurrentShoulderOffset;
+    NiPoint3 AnimationTranslation;
+    NiPoint3 LastTranslation;
+    NiPoint3 RootOffset;
+    NiPoint3 SideOffsetCollisionBlend;
+    NiPoint3 NearestHit;
+    NiPoint3 NearestHitDir;
+    NiPoint2 FreeRotation;
+    BSFixedString AnimatedBoneName;
+    NiAVObject* p3rdPersonCameraObj;
+    NiNode* p3rdPersonFOVControl;
+    NiAVObject* spAnimatedBone;
     void* controllerPtr;
     void* boneNode;
     void* targetNode;
-    float savedZoom;
+    float fPitchZoomOffset;
     float fZoomChange;
     float _StartTogglePOVFreeRot_x;
     float _StartTogglePOVFreeRot_y;
@@ -219,39 +219,39 @@ public:
     float fAnimationBlendDirection;
     float fSearchDistanceBlend;
     float fSearchLastCameraYaw;
-    bool b128;
-    bool b129;
-    bool b12A;
-    bool b12B;
-    bool b12C;
-    bool b12D;
-    bool b12E;
-    bool b12F;
-    bool b130;
+    bool bFreeRotationEnabled;
+    bool bZoomingInto1st;
+    bool bShow3rdPersonModel;
+    bool bPreserveRotation;
+    bool bAnimatorMode;
+    bool bApplyOffsets;
+    bool bTogglePOVPressRegistered;
+    bool bWasUsingScreenSpaceLastFrame;
+    bool bIronSights;
 };
 
 ThirdPersonState::ThirdPersonState(TESCamera* arCamera, uint32_t auiID)
     : TESCameraState(arCamera, auiID),
-      rotation(NiQuaternion_IDENTITY),
-      prevRotation(NiQuaternion_IDENTITY),
-      translation(NiPoint3_ZERO),
-      targetPos(NiPoint3_ZERO),
-      posOffsetExpected(NiPoint3_ZERO),
-      posOffsetActual(NiPoint3_ZERO),
-      targetOffset(NiPoint3_ZERO),
-      dampedPos(NiPoint3_ZERO),
-      shoulderOffset(NiPoint3_ZERO),
-      cameraVelocity(NiPoint3_ZERO),
-      lookOffset(NiPoint3_ZERO),
-      freeRotation(NiPoint2_ZERO),
-      animatedBoneName(),
-      thirdPersonNode(nullptr),
-      cameraNode(nullptr),
-      collisionNode(nullptr),
+      Rotation(NiQuaternion_IDENTITY),
+      AnimationRotation(NiQuaternion_IDENTITY),
+      Translation(NiPoint3_ZERO),
+      PreCollisionTranslation(NiPoint3_ZERO),
+      CurrentShoulderOffset(NiPoint3_ZERO),
+      AnimationTranslation(NiPoint3_ZERO),
+      LastTranslation(NiPoint3_ZERO),
+      RootOffset(NiPoint3_ZERO),
+      SideOffsetCollisionBlend(NiPoint3_ZERO),
+      NearestHit(NiPoint3_ZERO),
+      NearestHitDir(NiPoint3_ZERO),
+      FreeRotation(NiPoint2_ZERO),
+      AnimatedBoneName(),
+      p3rdPersonCameraObj(nullptr),
+      p3rdPersonFOVControl(nullptr),
+      spAnimatedBone(nullptr),
       controllerPtr(nullptr),
       boneNode(nullptr),
       targetNode(nullptr),
-      savedZoom(0.0f),
+      fPitchZoomOffset(0.0f),
       fZoomChange(FLT_MAX),
       _StartTogglePOVFreeRot_x(FLT_MAX),
       _StartTogglePOVFreeRot_y(FLT_MAX),
@@ -261,16 +261,16 @@ ThirdPersonState::ThirdPersonState(TESCamera* arCamera, uint32_t auiID)
       fAnimationBlendDirection(1.0f),
       fSearchDistanceBlend(0.0f),
       fSearchLastCameraYaw(0.0f),
-      b128(true),
-      b129(false),
-      b12A(false),
-      b12B(false),
-      b12C(false),
-      b12D(true),
-      b12E(false),
-      b12F(false),
-      b130(false) {
-    overShoulderOffset.Set(fOverShoulderPosX_G_uValue_str, 0.0f, fOverShoulderPosZ_G_uValue_str);
+      bFreeRotationEnabled(true),
+      bZoomingInto1st(false),
+      bShow3rdPersonModel(false),
+      bPreserveRotation(false),
+      bAnimatorMode(false),
+      bApplyOffsets(true),
+      bTogglePOVPressRegistered(false),
+      bWasUsingScreenSpaceLastFrame(false),
+      bIronSights(false) {
+    TargetShoulderOffset.Set(fOverShoulderPosX_G_uValue_str, 0.0f, fOverShoulderPosZ_G_uValue_str);
 }
 }   // namespace ns_ThirdPersonState_ctor
 
@@ -370,17 +370,17 @@ void ThirdPersonState_InitTransition(ThirdPersonState* self, bool abDolly)
 
 // @f4 0x141251de0  game/ai/camera/ThirdPersonState.cpp:1226
 namespace ns_ThirdPersonState_ProcessWeaponDrawnChange {
-struct TBO_InstanceData { virtual ~TBO_InstanceData(); volatile long refCount; };
+struct TBO_InstanceData { virtual ~TBO_InstanceData(); volatile long uiRefCount; };
 class TESObjectWEAP { public: uint8_t pad00[0x2cf]; uint8_t animType; };
 
 template <class T>
 class BGSObjectInstanceT {
 public:
-    T* object;
-    TBO_InstanceData* instanceData;
+    T* pObject;
+    TBO_InstanceData* spInstanceData;
     ~BGSObjectInstanceT() {
-        TBO_InstanceData* p = instanceData;
-        if (p && _InterlockedDecrement(&p->refCount) == 0) delete p;
+        TBO_InstanceData* p = spInstanceData;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) delete p;
     }
 };
 
@@ -408,7 +408,7 @@ public:
 void ThirdPersonState::ProcessWeaponDrawnChange(bool abDrawn) {
     if (abDrawn) {
         BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-        TESObjectWEAP* weap = weapon.object;
+        TESObjectWEAP* weap = weapon.pObject;
         if (weap && weap->animType >= 7 && weap->animType <= 9) {
             TargetShoulderOffset = NiPoint3(fOverShoulderCombatPosX_G.uValue.f, fOverShoulderCombatAddY_G.uValue.f, fOverShoulderCombatPosZ_G.uValue.f);
         } else {
@@ -456,7 +456,7 @@ public:
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    NiPoint3 angularVelocity;
+    NiPoint3 Translation;
 };
 
 void ThirdPersonState::ThirdPersonState_UpdateTranslation()
@@ -465,9 +465,9 @@ void ThirdPersonState::ThirdPersonState_UpdateTranslation()
     GetRotation(rotation);
     NiMatrix3 rotMatrix;
     rotation.ToRotation(rotMatrix);
-    angularVelocity.x = NiPoint3_ZERO;
-    angularVelocity.y = NiPoint3_ZERO_y;
-    angularVelocity.z = NiPoint3_ZERO_z;
+    Translation.x = NiPoint3_ZERO;
+    Translation.y = NiPoint3_ZERO_y;
+    Translation.z = NiPoint3_ZERO_z;
     ThirdPersonState_UpdateTranslation_NiMatrix3(rotMatrix, false);
 }
 }   // namespace ns_ThirdPersonState_UpdateTranslation
@@ -482,15 +482,15 @@ namespace ns_ThirdPersonState_GetShoulderOffset {
 class NiMatrix3
 {
 public:
-    float entry[3][4];
+    float m_pEntry[3][4];
 };
 
 // v * M: the offset is transformed by the transposed rotation
 inline NiPoint3 operator*(const NiPoint3& rkPt, const NiMatrix3& rkMat)
 {
-    return NiPoint3(rkPt.x * rkMat.entry[0][0] + rkPt.y * rkMat.entry[1][0] + rkPt.z * rkMat.entry[2][0],
-                    rkPt.x * rkMat.entry[0][1] + rkPt.y * rkMat.entry[1][1] + rkPt.z * rkMat.entry[2][1],
-                    rkPt.x * rkMat.entry[0][2] + rkPt.y * rkMat.entry[1][2] + rkPt.z * rkMat.entry[2][2]);
+    return NiPoint3(rkPt.x * rkMat.m_pEntry[0][0] + rkPt.y * rkMat.m_pEntry[1][0] + rkPt.z * rkMat.m_pEntry[2][0],
+                    rkPt.x * rkMat.m_pEntry[0][1] + rkPt.y * rkMat.m_pEntry[1][1] + rkPt.z * rkMat.m_pEntry[2][1],
+                    rkPt.x * rkMat.m_pEntry[0][2] + rkPt.y * rkMat.m_pEntry[1][2] + rkPt.z * rkMat.m_pEntry[2][2]);
 }
 
 // src: modding community (NiQuaternion)
@@ -499,10 +499,10 @@ class NiQuaternion
 public:
     void ToRotation(NiMatrix3& rkRot) const;
 
-    float w;
-    float x;
-    float y;
-    float z;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 // src: PC_PDB_2019 (TESCameraState; slot 12 reads the camera rotation)
@@ -553,13 +553,13 @@ void ThirdPersonState::GetShoulderOffset(NiPoint3& arOffset, bool abIgnoreY)
 }   // namespace ns_ThirdPersonState_GetShoulderOffset
 
 // @f4 0x141252090  game/ai/camera/ThirdPersonState.cpp:912
-struct Record { unsigned char unknown[0x90]; unsigned values[3]; };
+struct Record { unsigned char unknown[0x90]; unsigned RootOffset[3]; };
 
 void ThirdPersonState_GetRootOffset(const Record* record, unsigned* arOffset)
 {
-    arOffset[0] = record->values[0];
-    arOffset[1] = record->values[1];
-    arOffset[2] = record->values[2];
+    arOffset[0] = record->RootOffset[0];
+    arOffset[1] = record->RootOffset[1];
+    arOffset[2] = record->RootOffset[2];
 }
 
 // @f4 0x1412520c0  game/ai/camera/ThirdPersonState.cpp:228
@@ -597,16 +597,16 @@ public:
     bool GetFreeRotationMode() const;   // ThirdPersonState's GetFreeRotationMode (src: CommonLibF4 TESCamera.h, slot 12)
 
     unsigned char unknown008[0x120];
-    bool freeRotationEnabled;   // 128
-    bool zoomingInto1st;        // 129
-    bool show3rdPersonModel;    // 12A
-    bool preserveRotation;      // 12B
-    bool animatorMode;          // 12C
+    bool bFreeRotationEnabled;   // 128
+    bool bZoomingInto1st;        // 129
+    bool bShow3rdPersonModel;    // 12A
+    bool bPreserveRotation;      // 12B
+    bool bAnimatorMode;          // 12C
 };
 
 bool ThirdPersonState::GetFreeRotationMode() const
 {
-    return animatorMode || freeRotationEnabled || BSTSingletonSDMBase_pinstanceS_PlayerControls->data.togglePOV;
+    return bAnimatorMode || bFreeRotationEnabled || BSTSingletonSDMBase_pinstanceS_PlayerControls->data.togglePOV;
 }
 }   // namespace ns_ThirdPersonState_GetFreeRotationMode
 
@@ -920,13 +920,13 @@ public:
 };
 
 
-struct TESCameraState { char pad[0x20]; unsigned int uiState; };
+struct TESCameraState { char pad[0x20]; unsigned int uiID; };
 
 class TESCamera {
 public:
     char pad[0x28];
-    TESCameraState* pSub;   // +0x28
-    __forceinline bool InVanity() const throw() { return pSub ? pSub->uiState >= 8 : false; }
+    TESCameraState* spCurrentState;   // +0x28
+    __forceinline bool InVanity() const throw() { return spCurrentState ? spCurrentState->uiID >= 8 : false; }
     bool PlayerCamera_GetCameraTarget(NiPointer<Actor>& rTarget) throw();   // PlayerCamera_GetCameraTarget
 };
 
@@ -1396,16 +1396,16 @@ void ThirdPersonState_Revert(__int64 a0)
 
 // @f4 0x141253590  game/ai/camera/ThirdPersonState.cpp:1073
 namespace ns_ThirdPersonState_HandleLookInput {
-struct HandleBase;
+struct BSHandleRefObject;
 struct HandleMethods {
   void *destructor;
-  void (*release)(HandleBase *);
+  void (*release)(BSHandleRefObject *);
 };
-struct HandleBase {
+struct BSHandleRefObject {
   HandleMethods *methods;
-  long references;
+  long m_uiRefCount;
   void release() {
-    if (((_InterlockedExchangeAdd(&references, -1) - 1) & 0x3ff) == 0)
+    if (((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1) & 0x3ff) == 0)
       methods->release(this);
   }
 };
@@ -1417,7 +1417,7 @@ struct ActorMethods {
 struct CameraActor {
   ActorMethods *methods;
   char formState[24];
-  HandleBase handle;
+  BSHandleRefObject handle;
 };
 struct Camera;
 extern CameraActor *TESObjectREFR_pPlayerRefr;
@@ -1444,55 +1444,55 @@ struct NiPoint2 {
 };
 struct ThirdPersonState {
   char stateHeader[0x18];
-  Camera *camera;
+  Camera *rCamera;
   char targetState[0xa0];
-  NiPoint2 freeRotation;
+  NiPoint2 FreeRotation;
   char distanceState[0x38];
-  float pitchZoomOffset;
+  float fPitchZoomOffset;
   char interpolation[0x24];
-  bool freeRotationEnabled;
+  bool bFreeRotationEnabled;
   void HandleLookInput(const NiPoint2 &input);
 };
 // src: ThirdPersonState RTTI slot 21 and public modding headers
 void ThirdPersonState::HandleLookInput(const NiPoint2 &arInput) {
   const float pi = 3.141592654f;
   CameraActor *spTarget = 0;
-  if (PlayerCamera_GetCameraTarget(camera, &spTarget)) {
-    if (freeRotationEnabled) {
+  if (PlayerCamera_GetCameraTarget(rCamera, &spTarget)) {
+    if (bFreeRotationEnabled) {
       if (spTarget->methods->shouldPivotToFaceCamera(spTarget))
-        freeRotation.x = 0;
+        FreeRotation.x = 0;
       if (spTarget == TESObjectREFR_pPlayerRefr) {
-        if (PlayerCamera_QCameraEquals(camera, 12)) {
-          freeRotation +=
+        if (PlayerCamera_QCameraEquals(rCamera, 12)) {
+          FreeRotation +=
               NiPoint2(arInput.x, -arInput.y) * fFreeRotationDialogueSpeed_G_uValue_str * appTimer_fRealTimeDelta;
         } else {
-          freeRotation += arInput * fFreeRotationSpeed_G_uValue_str * appTimer_fRealTimeDelta;
-          BSWrap_float(&freeRotation.x, -pi, pi);
+          FreeRotation += arInput * fFreeRotationSpeed_G_uValue_str * appTimer_fRealTimeDelta;
+          BSWrap_float(&FreeRotation.x, -pi, pi);
           float base = Actor_GetLooking(spTarget);
           float high = base + pi * 0.5f, low = base - pi * 0.5f;
-          if (freeRotation.y > high)
-            freeRotation.y = high;
-          else if (!(freeRotation.y >= low))
-            freeRotation.y = low;
-          Actor_ModLooking(spTarget, -freeRotation.y);
-          freeRotation.y = 0;
+          if (FreeRotation.y > high)
+            FreeRotation.y = high;
+          else if (!(FreeRotation.y >= low))
+            FreeRotation.y = low;
+          Actor_ModLooking(spTarget, -FreeRotation.y);
+          FreeRotation.y = 0;
         }
       } else {
-        freeRotation +=
+        FreeRotation +=
             NiPoint2(arInput.x, -arInput.y) * fFreeRotationSpeed_G_uValue_str * appTimer_fRealTimeDelta;
         float high = -(DEG_TO_RAD_ThirdPersonState * fPlayerMaxLookDown_uValue_str),
               low = -(DEG_TO_RAD_ThirdPersonState * fPlayerMaxLookUp_uValue_str);
-        if (freeRotation.y > high)
-          freeRotation.y = high;
-        else if (!(freeRotation.y >= low))
-          freeRotation.y = low;
+        if (FreeRotation.y > high)
+          FreeRotation.y = high;
+        else if (!(FreeRotation.y >= low))
+          FreeRotation.y = low;
       }
     }
     float pitch = -Actor_GetLooking(spTarget);
     if (spTarget != TESObjectREFR_pPlayerRefr)
-      pitch = freeRotation.y;
+      pitch = FreeRotation.y;
     if (!(pitch >= 0))
-      pitchZoomOffset = pitch * (-2.0f / pi) * fPitchZoomOutMaxDist_G_uValue_str;
+      fPitchZoomOffset = pitch * (-2.0f / pi) * fPitchZoomOutMaxDist_G_uValue_str;
   }
   if (spTarget)
     spTarget->handle.release();
@@ -1599,11 +1599,11 @@ struct ThirdPersonState {
 
 
 struct Cls_c {
-    float f00;
+    float fTime;
     uint32_t unk04;
-    void* unk08;
+    void* pCamera;
     void* unk10;
-    uint32_t unk18;
+    uint32_t FadeNodeDepth;
 };
 
 extern "C" bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAVObject* obj);
@@ -1618,10 +1618,10 @@ bool ThirdPersonState_CameraParentUpdate(ThirdPersonState* self, NiAVObject* apO
             ThirdPersonState_CameraParentUpdate(self, reinterpret_cast<NiAVObject*>(pparent));
         }
         Cls_c updateData;
-        updateData.f00 = 0.0f;
-        updateData.unk08 = nullptr;
+        updateData.fTime = 0.0f;
+        updateData.pCamera = nullptr;
         updateData.unk10 = nullptr;
-        updateData.unk18 = 0;
+        updateData.FadeNodeDepth = 0;
         apObj->UpdateWorldData(reinterpret_cast<NiUpdateData*>(&updateData));
     }
     return true;

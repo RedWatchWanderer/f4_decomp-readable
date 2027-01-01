@@ -117,10 +117,10 @@ public:
     virtual void v02();
     virtual bool v03();
 
-    uint32_t unk08;
-    int32_t userIndex;   // 0C
+    uint32_t eDeviceType;
+    int32_t _DeviceID;   // 0C
     uint8_t unk10[0x9c];
-    bool enabled;        // AC
+    bool bConnected;        // AC
 };
 
 // src: RTTI (.?AVBSPCGamepadDeviceHandler@@, a BSInputDevice); fields from this function; slot 14 resets it
@@ -142,12 +142,12 @@ public:
     virtual void v13();
     virtual void FindConnectedGamepadID();
 
-    uint32_t unk08;
-    int32_t userIndex;      // 0C
+    uint32_t eDeviceType;
+    int32_t _DeviceID;      // 0C
     uint8_t unk10[0x9c];
-    bool enabled;           // AC
+    bool bConnected;           // AC
     uint8_t unkAD[3];
-    GamepadDevice* device;  // B0
+    GamepadDevice* pCurrentPCGamePadDelegate;  // B0
 };
 
 extern bool bGamepadEnable_G_uValue_str;   // whether gamepad input is allowed
@@ -157,15 +157,15 @@ extern bool bGamepadEnable_G_uValue_str;   // whether gamepad input is allowed
 // and polls a connected device with the frame time.
 void BSPCGamepadDeviceHandler_Poll(BSPCGamepadDeviceHandlerView* handler, float time)
 {
-    if (handler->device) {
-        handler->device->enabled = handler->enabled;
-        handler->device->userIndex = handler->userIndex;
+    if (handler->pCurrentPCGamePadDelegate) {
+        handler->pCurrentPCGamePadDelegate->bConnected = handler->bConnected;
+        handler->pCurrentPCGamePadDelegate->_DeviceID = handler->_DeviceID;
     }
-    if (!handler->enabled || handler->userIndex == -1 || !bGamepadEnable_G_uValue_str) {
+    if (!handler->bConnected || handler->_DeviceID == -1 || !bGamepadEnable_G_uValue_str) {
         handler->FindConnectedGamepadID();
     }
-    if (handler->device && handler->device->v03() && bGamepadEnable_G_uValue_str) {
-        handler->device->v01(time);
+    if (handler->pCurrentPCGamePadDelegate && handler->pCurrentPCGamePadDelegate->v03() && bGamepadEnable_G_uValue_str) {
+        handler->pCurrentPCGamePadDelegate->v01(time);
     }
 }
 
@@ -213,14 +213,14 @@ public:
 class BSPCGamepadDeviceHandler {
 public:
     char unk00[0xb0];
-    BSPCGamepadDeviceDelegate* target;   // +0xb0
+    BSPCGamepadDeviceDelegate* pCurrentPCGamePadDelegate;   // +0xb0
 
     void ClearInputState();
 };
 
 void BSPCGamepadDeviceHandler::ClearInputState() {
-    if (target)
-        target->ClearInputState();
+    if (pCurrentPCGamePadDelegate)
+        pCurrentPCGamePadDelegate->ClearInputState();
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_ClearInputState
 
@@ -304,7 +304,7 @@ struct BSPCGamepadDeviceDelegate {
 // An object with an optional part at +0xb0.  src: reasoned name
 struct BSPCGamepadDeviceHandler {
     char unknown000[0xb0];
-    BSPCGamepadDeviceDelegate* part;
+    BSPCGamepadDeviceDelegate* pCurrentPCGamePadDelegate;
 
     void BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates(Arg* arg);
 };
@@ -312,8 +312,8 @@ struct BSPCGamepadDeviceHandler {
 // Forwards the argument to the part, if there is one.
 void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates(Arg* abLeft)
 {
-    if (part)
-        part->Handle(abLeft);
+    if (pCurrentPCGamePadDelegate)
+        pCurrentPCGamePadDelegate->Handle(abLeft);
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates
 
@@ -337,7 +337,7 @@ struct BSPCGamepadDeviceDelegate {
 // An object with an optional part at +0xb0.  src: reasoned name
 struct BSPCGamepadDeviceHandler {
     char unknown000[0xb0];
-    BSPCGamepadDeviceDelegate* part;
+    BSPCGamepadDeviceDelegate* pCurrentPCGamePadDelegate;
 
     void BSPCGamepadDeviceHandler_SetDeviceLight(Arg* arg);
 };
@@ -345,8 +345,8 @@ struct BSPCGamepadDeviceHandler {
 // Forwards the argument to the part, if there is one.
 void BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_SetDeviceLight(Arg* aiColorA)
 {
-    if (part)
-        part->Handle(aiColorA);
+    if (pCurrentPCGamePadDelegate)
+        pCurrentPCGamePadDelegate->Handle(aiColorA);
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_SetDeviceLight
 
@@ -511,8 +511,8 @@ class BSInputDevice {
 public:
     virtual ~BSInputDevice();
 
-    uint32_t deviceType;                    // 0x08
-    uint32_t deviceID;                      // 0x0C
+    uint32_t eDeviceType;                    // 0x08
+    uint32_t _DeviceID;                      // 0x0C
     uint64_t unk10;
     BSInputDeviceButtonMap buttonNameMap;   // 0x18
     BSInputDeviceCodeMap buttonCodeMap;     // 0x48
@@ -604,7 +604,7 @@ BSInputDevice::BSInputDevice(int arg)
 namespace ns_BSPCGamepadDeviceHandler_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* BSPCGamepadDeviceHandler_vftable[];extern void* BSInputDevice_vftable[];
 struct BSPCGamepadDeviceDelegate{virtual void Initialize();virtual void Poll();virtual void Shutdown();virtual void IsConnected();virtual void DeleteThis(unsigned);};
-struct Part18{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void BSTScatterTableBase_dtor_BSInputDevice();};struct Part48{void* field00;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void BSTScatterTableBase_dtor_BSFixedStringCS_uint();};struct BSPCGamepadDeviceHandler{void* vtable;void* field08;void* field10;Part18 a;Part48 b;BSPCGamepadDeviceDelegate* data;void BSInputDevice_ClearButtonMap();BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler_scalar_deleting_dtor(unsigned);};BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_scalar_deleting_dtor(unsigned flags){vtable=BSPCGamepadDeviceHandler_vftable;if(data)data->DeleteThis(1);vtable=BSInputDevice_vftable;BSInputDevice_ClearButtonMap();b.BSTScatterTableBase_dtor_BSFixedStringCS_uint();a.BSTScatterTableBase_dtor_BSInputDevice();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+struct Part18{void* field00;void* field08;void* DeviceButtons_pTerminator;void* field18;void* DeviceButtons_pTable;void* field28;void BSTScatterTableBase_dtor_BSInputDevice();};struct Part48{void* field00;void* field08;void* ButtonNameIDMap_pTerminator;void* field18;void* ButtonNameIDMap_pTable;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void BSTScatterTableBase_dtor_BSFixedStringCS_uint();};struct BSPCGamepadDeviceHandler{void* vtable;void* field08;void* field10;Part18 a;Part48 b;BSPCGamepadDeviceDelegate* pCurrentPCGamePadDelegate;void BSInputDevice_ClearButtonMap();BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler_scalar_deleting_dtor(unsigned);};BSPCGamepadDeviceHandler* BSPCGamepadDeviceHandler::BSPCGamepadDeviceHandler_scalar_deleting_dtor(unsigned flags){vtable=BSPCGamepadDeviceHandler_vftable;if(pCurrentPCGamePadDelegate)pCurrentPCGamePadDelegate->DeleteThis(1);vtable=BSInputDevice_vftable;BSInputDevice_ClearButtonMap();b.BSTScatterTableBase_dtor_BSFixedStringCS_uint();a.BSTScatterTableBase_dtor_BSInputDevice();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
 }   // namespace ns_BSPCGamepadDeviceHandler_scalar_deleting_dtor
 
 // @f4 0x141b32260

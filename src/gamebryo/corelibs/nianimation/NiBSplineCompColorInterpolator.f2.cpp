@@ -75,31 +75,31 @@ struct NiBSplineData {
 struct Interpolator {
     virtual void slot0();
     void* field08;
-    float lastTime;
+    float m_fLastTime;
     int field14;
-    float startTime,endTime;
-    NiBSplineData* spline;
-    void* controlData;
-    NiColorA cached;
-    unsigned int startIndex;
-    int field44;
+    float m_fStartTime,m_fEndTime;
+    NiBSplineData* m_spData;
+    void* m_spBasisData;
+    NiColorA m_kColorAValue;
+    unsigned int m_kColorACPHandle;
+    int m_kBasisHandle;
     float bias,multiplier;
     bool NiBSplineCompColorInterpolator_Update_NiColorA(float time,void* object,NiColorA* output);
 };
 bool Interpolator::NiBSplineCompColorInterpolator_Update_NiColorA(float fTime,void*,NiColorA* kValue)
 {
-    if(lastTime==fTime){*kValue=cached;return true;}
-    if(startIndex!=0xffff) {
+    if(m_fLastTime==fTime){*kValue=m_kColorAValue;return true;}
+    if(m_kColorACPHandle!=0xffff) {
         NiColorA afValues;
         NiColorA sampled;
-        spline->NiBSplineData_GetCompactedValueDegree3((fTime-startTime)/(endTime-startTime),&afValues,4,controlData,startIndex,bias,multiplier);
+        m_spData->NiBSplineData_GetCompactedValueDegree3((fTime-m_fStartTime)/(m_fEndTime-m_fStartTime),&afValues,4,m_spBasisData,m_kColorACPHandle,bias,multiplier);
         sampled.r=afValues.r;
         sampled.g=afValues.g;
         sampled.b=afValues.b;
         sampled.a=afValues.a;
-        cached=sampled;
+        m_kColorAValue=sampled;
     }
-    *kValue=cached;
-    lastTime=fTime;
+    *kValue=m_kColorAValue;
+    m_fLastTime=fTime;
     return true;
 }

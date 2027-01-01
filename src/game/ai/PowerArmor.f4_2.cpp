@@ -89,14 +89,14 @@ public:
 class NiNode : public NiAVObject {};
 class NiUpdateData {
 public:
-    float time;
-    void *parent, *camera;
-    unsigned flags;
-    NiUpdateData() : time(0), parent(0), camera(0), flags(0) {}
+    float fTime;
+    void *pCamera, *camera;
+    unsigned FadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), camera(0), FadeNodeDepth(0) {}
 };
 struct TESBoundObject {
     char formInfo[0x1a];
-    unsigned char formType;
+    unsigned char cFormType;
 };
 class BGSInventoryItem {
 public:
@@ -138,7 +138,7 @@ class TESObjectREFR {
 public:
     struct Methods { void* base[0x8c]; NiAVObject* (*Get3D)(TESObjectREFR*); } *methods;
     char referenceState[0xf0];
-    BGSInventoryList* inventoryList;
+    BGSInventoryList* pInventoryList;
     ExtraDataList* spExtraList;
     NiAVObject* Get3D() { return methods->Get3D(this); }
 };
@@ -198,7 +198,7 @@ struct Preview {
     BGSInventoryItem*& item;
     BGSInventoryItem::Stack*& stack;
     int operator()(BGSInventoryItem& entry) const {
-        if (entry.pObject && entry.pObject->formType == 0x1d) {
+        if (entry.pObject && entry.pObject->cFormType == 0x1d) {
             BGSInventoryItem*& found = item;
             BGSInventoryItem::Stack*& selected = stack;
             const auto checkStack = [&](BGSInventoryItem::Stack& s) -> bool {
@@ -230,7 +230,7 @@ inline void VisitContainer(TESContainer* container, const ContainerVisitor<Previ
 inline void VisitContainer(TESContainer* container, const ContainerVisitor<ApplyVisuals>& v) { TESContainer_ForEachContainerObject_lambda_79eb443c(container, v); }
 template<class F>
 __forceinline void ForEachItem(TESObjectREFR& ref, const F& visit) {
-    if (BGSInventoryList* list = ref.inventoryList) {
+    if (BGSInventoryList* list = ref.pInventoryList) {
         ReadGuard read(list->RWLock);
         for (BGSInventoryList::Items::Iterator it(list->DataA.begin()), end(list->DataA.end()); it != end; ++it) {
             if (visit(*it) != 1) break;
@@ -260,7 +260,7 @@ void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dU
         }
     }
     arFurniture.spExtraList->Remove(0x35);
-    if (arFurniture.inventoryList && arFurniture.inventoryList->DataA.size) {
+    if (arFurniture.pInventoryList && arFurniture.pInventoryList->DataA.size) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* mem = MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), sizeof(BGSObjectInstanceExtra), 0, false);
         BGSObjectInstanceExtra* pfurnitureInstanceExtra = mem ? new(mem) BGSObjectInstanceExtra : 0;
@@ -286,31 +286,31 @@ void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dU
 namespace ns_PowerArmor_lambda_14c69e20_operator_call {
 
 struct NiUpdateData {
-    float time;
-    NiCamera* parent;
+    float fTime;
+    NiCamera* pCamera;
     void* camera;
-    uint32_t flags;
+    uint32_t FadeNodeDepth;
 
-    NiUpdateData() : time(0.0f), parent(0), camera(0), flags(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(0), camera(0), FadeNodeDepth(0) {}
 };
 
 class BSScrapArrayAllocator {
 public:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
+    ScrapHeap* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 class TESFileArray;
 struct TESForm {
     const void* vfptr;
-    TESFileArray* sourceFiles;
-    uint32_t flags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 
-    bool TestFlag(uint32_t bit) const { return ((flags >> bit) & 1) != 0; }
+    bool TestFlag(uint32_t bit) const { return ((iFormFlags >> bit) & 1) != 0; }
     bool IsDeleted() const { return TestFlag(5); }
 };
 
@@ -327,11 +327,11 @@ public:
 }
 
 struct BSExtraData {
-    BSExtraData(uint8_t extraType) : next(0), flags(0), type(extraType) {}
+    BSExtraData(uint8_t extraType) : pNext(0), usFlags(0), cEtype(extraType) {}
     virtual void Unk_00();
-    BSExtraData* next;
-    uint16_t flags;
-    uint8_t type;
+    BSExtraData* pNext;
+    uint16_t usFlags;
+    uint8_t cEtype;
 };
 
 class BGSObjectInstanceExtra : public BSExtraData {
@@ -489,9 +489,9 @@ struct TESObjectREFR {
     virtual void Unk_8B();
     virtual NiNode* Get3D() const;
     char pad[0xE0 - 8];
-    LoadedRefData* loadedData;
+    LoadedRefData* data_pObjectReference;
     char pad2[0x100 - 0xE8];
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 };
 
 struct ItemEntry {
@@ -530,11 +530,11 @@ extern bool BGSMod_Attachment_Mod_TryAttach3DRecurse(BGSMod::Attachment::Mod* se
 extern bool PowerArmor_IsPowerArmorBattery(const TESBoundObject* apItemData);
 
 struct FurnitureClosure {
-    BGSMod::Attachment::Mod** mod;
-    bool* bFlag;
+    BGSMod::Attachment::Mod** pconstructedMod;
+    bool* battachesToArmor;
 };
 struct RootClosure {
-    NiNode** root;
+    NiNode** apNode;
 };
 struct ScrapMods;
 struct ModsClosure {
@@ -543,9 +543,9 @@ struct ModsClosure {
     ModsClosure(BGSConstructibleObject** f, ScrapMods* m) : form(f), mods(m) {}
 };
 struct FlagClosure {
-    bool* found;
+    bool* abIgnoreCollections;
     const ModsClosure* inner;
-    FlagClosure(bool* f, const ModsClosure& i) : found(f), inner(&i) {}
+    FlagClosure(bool* f, const ModsClosure& i) : abIgnoreCollections(f), inner(&i) {}
 };
 struct OuterClosure {
     const FlagClosure* inner;
@@ -554,18 +554,18 @@ struct OuterClosure {
 struct AddClosure {
     BGSMod::Attachment::Mod** mod;
     bool* bfound;
-    TESBoundObject* pconstructObject;
-    bool* bBattery;
-    TESObjectREFR* ref;
+    TESBoundObject* arItem;
+    bool* baddedFusionCore;
+    TESObjectREFR* arArmorFurniture;
     bool* bneedToAddMod;
     ScrapMods* mods;
     AddClosure(BGSMod::Attachment::Mod** m, bool* f, TESBoundObject* o, bool* b, TESObjectREFR* r, bool* n, ScrapMods* s)
-        : mod(m), bfound(f), pconstructObject(o), bBattery(b), ref(r), bneedToAddMod(n), mods(s) {}
+        : mod(m), bfound(f), arItem(o), baddedFusionCore(b), arArmorFurniture(r), bneedToAddMod(n), mods(s) {}
 };
 struct AddFlagClosure {
-    bool* bStop;
+    bool* abIgnoreCollections;
     const AddClosure* inner;
-    AddFlagClosure(bool* s, const AddClosure& i) : bStop(s), inner(&i) {}
+    AddFlagClosure(bool* s, const AddClosure& i) : abIgnoreCollections(s), inner(&i) {}
 };
 struct AddOuterClosure {
     const AddFlagClosure* inner;
@@ -581,13 +581,13 @@ struct ScrapMods {
     BSTArrayBase base;
 
     ScrapMods() {
-        allocator.allocator = 0;
-        allocator.data = 0;
-        allocator.capacity = 0;
+        allocator.pScrapHeap = 0;
+        allocator.pBuffer = 0;
+        allocator.uiAllocSize = 0;
         BSTArrayBase_ctor(&base);
     }
     ~ScrapMods() {
-        if (allocator.data) {
+        if (allocator.pBuffer) {
             BSScrapArrayAllocator_Deallocate(&allocator);
             base.size = 0;
         }
@@ -604,30 +604,30 @@ struct ModIterator {
 };
 
 struct Closure {
-    TESBoundObject* pconstructObject;
-    TESObjectREFR* ref;
-    bool* bFound;
-    bool* bRemove;
-    bool* bNeedCheck;
-    bool* bBattery;
+    TESBoundObject* arItem;
+    TESObjectREFR* arArmorFurniture;
+    bool* bfound;
+    bool* abFromContainer;
+    bool* battachesToArmor;
+    bool* baddedFusionCore;
 };
 
 // src: PC_PDB_2019 0x1409d3700
 int PowerArmor_lambda_14c69e20_operator_call(Closure* self, TESForm* apForm)
 {
-    if (apForm && apForm->formType == 0x8F && !apForm->IsDeleted()) {
+    if (apForm && apForm->cFormType == 0x8F && !apForm->IsDeleted()) {
         BGSConstructibleObject* pconstructObject = static_cast<BGSConstructibleObject*>(apForm);
         ItemArray* items = pconstructObject->requiredItems;
         if (items) {
             ItemEntry* it = items->begin();
             if (it != items->end()) {
                 TESForm* first = it->item;
-                if (first && first->formID == self->pconstructObject->formID) {
-                    if (pconstructObject->createdItem && pconstructObject->createdItem->formType == 0x90) {
-                        ExtraDataList* extraList = self->ref->extraList;
+                if (first && first->iFormID == self->arItem->iFormID) {
+                    if (pconstructObject->createdItem && pconstructObject->createdItem->cFormType == 0x90) {
+                        ExtraDataList* extraList = self->arArmorFurniture->spExtraList;
                         BGSObjectInstanceExtra* extra = static_cast<BGSObjectInstanceExtra*>(ExtraDataList_GetExtraData(extraList, EXTRA_OBJECTINSTANCE));
-                        *self->bFound = true;
-                        if (*self->bRemove) {
+                        *self->bfound = true;
+                        if (*self->abFromContainer) {
                             if (extra) {
                                 ScrapMods modsToRemoveA;
                                 {
@@ -639,13 +639,13 @@ int PowerArmor_lambda_14c69e20_operator_call(Closure* self, TESForm* apForm)
                                     BGSObjectInstanceExtra_ForEachModIndexData_lambda_60a61ec4(extra, OuterClosure(FlagClosure(&bfoundAttachMatch, ModsClosure(&pconstructObject, &modsToRemoveA))));
                                 }
                                 if (modsToRemoveA.base.size > 0) {
-                                    BGSMod::Attachment::Mod* modToRemoveA = *static_cast<BGSMod::Attachment::Mod**>(modsToRemoveA.allocator.data);
+                                    BGSMod::Attachment::Mod* modToRemoveA = *static_cast<BGSMod::Attachment::Mod**>(modsToRemoveA.allocator.pBuffer);
                                     BGSObjectInstanceExtra_RemoveMod(extra, modToRemoveA, 0xFF);
-                                    NiNode* p3D = self->ref->Get3D();
+                                    NiNode* p3D = self->arArmorFurniture->Get3D();
                                     if (p3D) {
                                         NiNode* root = p3D;
                                         RootClosure rc = { &root };
-                                        BGSMod::Attachment::Mod** mData = static_cast<BGSMod::Attachment::Mod**>(modsToRemoveA.allocator.data);
+                                        BGSMod::Attachment::Mod** mData = static_cast<BGSMod::Attachment::Mod**>(modsToRemoveA.allocator.pBuffer);
                                         uint32_t mCount = modsToRemoveA.base.size;
                                         BGSMod::Attachment::Mod** mBegin = mCount == 0 ? 0 : mData;
                                         BGSMod::Attachment::Mod** mEnd = mCount == 0 ? 0 : mData + mCount;
@@ -661,12 +661,12 @@ int PowerArmor_lambda_14c69e20_operator_call(Closure* self, TESForm* apForm)
                         } else {
                             BGSMod::Attachment::Mod* pconstructedMod = static_cast<BGSMod::Attachment::Mod*>(pconstructObject->createdItem);
                             if (pconstructedMod->targetType == 0x1D) {
-                                TESObjectREFR* ref = self->ref;
-                                if (ref->loadedData && TESObjectREFR_IsFurniture(ref)) {
-                                    FurnitureClosure fc = { &pconstructedMod, self->bNeedCheck };
-                                    BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(self->ref->loadedData->furnitureData, &fc);
+                                TESObjectREFR* ref = self->arArmorFurniture;
+                                if (ref->data_pObjectReference && TESObjectREFR_IsFurniture(ref)) {
+                                    FurnitureClosure fc = { &pconstructedMod, self->battachesToArmor };
+                                    BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(self->arArmorFurniture->data_pObjectReference->furnitureData, &fc);
                                 }
-                                if (*self->bNeedCheck) {
+                                if (*self->battachesToArmor) {
                                     bool bneedToAddMod = true;
                                     if (extra) {
                                         bool bfoundAttachMatch = false;
@@ -677,13 +677,13 @@ int PowerArmor_lambda_14c69e20_operator_call(Closure* self, TESForm* apForm)
                                         }
                                         {
                                             bool bStop = false;
-                                            BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(extra, AddOuterClosure(AddFlagClosure(&bStop, AddClosure(&pconstructedMod, &bfoundAttachMatch, self->pconstructObject, self->bBattery, self->ref, &bneedToAddMod, &modsToRemoveA))));
+                                            BGSObjectInstanceExtra_ForEachModIndexData_lambda_e8c66abf(extra, AddOuterClosure(AddFlagClosure(&bStop, AddClosure(&pconstructedMod, &bfoundAttachMatch, self->arItem, self->baddedFusionCore, self->arArmorFurniture, &bneedToAddMod, &modsToRemoveA))));
                                         }
                                         if (modsToRemoveA.base.size) {
-                                            NiNode* p3D = self->ref->Get3D();
+                                            NiNode* p3D = self->arArmorFurniture->Get3D();
                                             if (p3D) {
                                                 RootClosure rc = { &p3D };
-                                                BGSMod::Attachment::Mod** mData = static_cast<BGSMod::Attachment::Mod**>(modsToRemoveA.allocator.data);
+                                                BGSMod::Attachment::Mod** mData = static_cast<BGSMod::Attachment::Mod**>(modsToRemoveA.allocator.pBuffer);
                                                 uint32_t mCount = modsToRemoveA.base.size;
                                                 BGSMod::Attachment::Mod** mBegin = mCount == 0 ? 0 : mData;
                                                 BGSMod::Attachment::Mod** mEnd = mCount == 0 ? 0 : mData + mCount;
@@ -692,7 +692,7 @@ int PowerArmor_lambda_14c69e20_operator_call(Closure* self, TESForm* apForm)
                                                         break;
                                                 }
                                             }
-                                            BGSMod::Attachment::Mod** rData = static_cast<BGSMod::Attachment::Mod**>(modsToRemoveA.allocator.data);
+                                            BGSMod::Attachment::Mod** rData = static_cast<BGSMod::Attachment::Mod**>(modsToRemoveA.allocator.pBuffer);
                                             uint32_t rCount = modsToRemoveA.base.size;
                                             BGSMod::Attachment::Mod** rBegin = rCount == 0 ? 0 : rData;
                                             BGSMod::Attachment::Mod** rEnd = rCount == 0 ? 0 : rData + rCount;
@@ -702,15 +702,15 @@ int PowerArmor_lambda_14c69e20_operator_call(Closure* self, TESForm* apForm)
                                     } else {
                                         void* mem = operator_new(0x28);
                                         extra = mem ? new (mem) BGSObjectInstanceExtra() : 0;
-                                        ExtraDataList_AddExtra(self->ref->extraList, extra);
+                                        ExtraDataList_AddExtra(self->arArmorFurniture->spExtraList, extra);
                                     }
                                     if (bneedToAddMod) {
                                         BGSObjectInstanceExtra_AddMod(extra, pconstructedMod, 0, 1, true);
-                                        NiNode* p3D = self->ref->Get3D();
+                                        NiNode* p3D = self->arArmorFurniture->Get3D();
                                         if (p3D) {
                                             BGSMod_Attachment_Mod_TryAttach3DRecurse(pconstructedMod, p3D, 0, 0);
-                                            if (PowerArmor_IsPowerArmorBattery(self->pconstructObject))
-                                                *self->bBattery = true;
+                                            if (PowerArmor_IsPowerArmorBattery(self->arItem))
+                                                *self->baddedFusionCore = true;
                                             NiUpdateData updateData;
                                             NiAVObject_Update(p3D, updateData);
                                         }
@@ -723,6 +723,6 @@ int PowerArmor_lambda_14c69e20_operator_call(Closure* self, TESForm* apForm)
             }
         }
     }
-    return !*self->bFound;
+    return !*self->bfound;
 }
 }   // namespace ns_PowerArmor_lambda_14c69e20_operator_call

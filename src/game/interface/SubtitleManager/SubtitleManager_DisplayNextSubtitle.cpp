@@ -36,9 +36,9 @@ public:
 
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
-    uint32_t formID;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b[5];
 };
 
@@ -55,7 +55,7 @@ public:
 class TESActorBase;
 class TESNPC;
 class Actor;
-inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->formType == 0x41 ? (Actor*)apRef : 0; }
+inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == 0x41 ? (Actor*)apRef : 0; }
 
 class Actor : public TESObjectREFR
 {
@@ -108,7 +108,7 @@ public:
     BSFixedStringCS(const BSFixedStringCS& arRHS);
     ~BSFixedStringCS();
 
-    const char* data;
+    const char* pData;
 };
 
 
@@ -123,10 +123,10 @@ public:
 
 struct HUDSubtitleDisplayData
 {
-    HUDSubtitleDisplayData(const char* apSpeakerName, const BSFixedStringCS& arSubtitle) : strSpeakerName(apSpeakerName), strSubtitle(arSubtitle) {}
+    HUDSubtitleDisplayData(const char* apSpeakerName, const BSFixedStringCS& arSubtitle) : SpeakerName(apSpeakerName), SubtitleText(arSubtitle) {}
 
-    BSFixedStringCS strSpeakerName;
-    BSFixedStringCS strSubtitle;
+    BSFixedStringCS SpeakerName;
+    BSFixedStringCS SubtitleText;
 };
 
 class HUDSubtitleDisplayEvent;
@@ -143,10 +143,10 @@ public:
 struct SubtitleInfo
 {
     BSPointerHandle<TESObjectREFR> hSpeaker;
-    BSFixedStringCS strSubtitle;
+    BSFixedStringCS strSubtitleText;
     TESTopicInfo* pTopicInfo;
-    int iPriority;
-    float fDistanceSq;
+    int ePriority;
+    float fDistFromPlayer;
 };
 
 extern bool bGeneralSubtitles_G_uValue_str;
@@ -196,7 +196,7 @@ bool SubtitleManager::DisplayNextSubtitle()
             NiPointer<TESObjectREFR> spspeaker;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(info.hSpeaker, spspeaker);
             if (spspeaker) {
-                if (info.iPriority == 3 || info.fDistanceSq <= fMaxSubtitleDistance_G_uValue_str * fMaxSubtitleDistance_G_uValue_str) {
+                if (info.ePriority == 3 || info.fDistFromPlayer <= fMaxSubtitleDistance_G_uValue_str * fMaxSubtitleDistance_G_uValue_str) {
                     bFound = true;
                     if (SubtitlePriorityArray[i].hSpeaker != hCurrentSpeaker) {
                         if ((BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bDialogueOpen && bDialogueSubtitles_G_uValue_str) || (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bDialogueOpen && bGeneralSubtitles_G_uValue_str)) {
@@ -210,7 +210,7 @@ bool SubtitleManager::DisplayNextSubtitle()
                             } else {
                                 pName = spspeaker->GetDisplayFullName();
                             }
-                            HUDSubtitleDisplayData newSubtitleDisplayData(pName, info.strSubtitle);
+                            HUDSubtitleDisplayData newSubtitleDisplayData(pName, info.strSubtitleText);
                             SubtitleDisplayData.SetValueIfDifferent(newSubtitleDisplayData);
                         }
                         hCurrentSpeaker = info.hSpeaker;

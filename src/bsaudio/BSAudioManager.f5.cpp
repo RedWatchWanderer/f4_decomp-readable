@@ -115,16 +115,16 @@ public:
     // The sound a descriptor resolves to.  src: PC_PDB_2019 (BSISoundDescriptor::Resolution, 88 bytes)
     struct Resolution
     {
-        Resolution() : kID(QEmptyString().QString()), uiValue0C(0), uiValue10(0), uiFlags(0), pData18(0), pData20(0), pData28(0) {}
+        Resolution() : File(QEmptyString().QString()), uiSourceID(0), uiAlternateID(0), uiFlags(0), pPlayback(0), pOutput(0), pCategory(0) {}
 
-        BSResource::ID kID;                                                                   // 0x00
-        unsigned int uiValue0C;                                                               // 0x0c
-        unsigned int uiValue10;                                                               // 0x10
+        BSResource::ID File;                                                                   // 0x00
+        unsigned int uiSourceID;                                                               // 0x0c
+        unsigned int uiAlternateID;                                                               // 0x10
         unsigned int uiFlags;                                                                 // 0x14
-        void* pData18;                                                                        // 0x18
-        void* pData20;                                                                        // 0x20
-        void* pData28;                                                                        // 0x28
-        BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24> > kRequests;          // 0x30
+        void* pPlayback;                                                                        // 0x18
+        void* pOutput;                                                                        // 0x20
+        void* pCategory;                                                                        // 0x28
+        BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24> > MonitorsA;          // 0x30
     };
 
     virtual ~BSISoundDescriptor();
@@ -164,9 +164,9 @@ protected:
 
 public:
     char cData08[0x8c];
-    unsigned int uiFlags;          // 0x94
-    char cData98[0x4];
-    unsigned int uiDescriptorID;   // 0x9c
+    unsigned int uiSoundTypeFlags;          // 0x94
+    char uiStateFlags[0x4];
+    unsigned int uiSourceID;   // 0x9c
 };
 
 
@@ -200,7 +200,7 @@ public:
 // src: PC_PDB_2019 0x141ae0280
 BSContainer::ForEachResult SourceInvalidator::operator()(const unsigned int&, BSGameSound* apSound) const
 {
-    if (apSound && apSound->uiDescriptorID == uiDescriptorID)
+    if (apSound && apSound->uiSourceID == uiDescriptorID)
     {
         NiPoint3 kemitterPos;
         apSound->GetEmitterPosition(kemitterPos);
@@ -218,7 +218,7 @@ BSContainer::ForEachResult SourceInvalidator::operator()(const unsigned int&, BS
         }
         else
         {
-            apSound->uiFlags |= 0x10;
+            apSound->uiSoundTypeFlags |= 0x10;
             apSound->Stop(false);
         }
     }

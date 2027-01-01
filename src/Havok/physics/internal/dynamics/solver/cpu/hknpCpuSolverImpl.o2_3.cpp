@@ -24,7 +24,7 @@ class hknpBody
 {
 public:
 	hkUint8 m_pad00[0x7c];
-	hkHalf m_radiusOfComPositionChange;
+	hkHalf m_radiusOfComCenteredBoundingSphere;
 };
 
 namespace hknpInternalMotionUtilFunctions
@@ -33,7 +33,7 @@ namespace hknpInternalMotionUtilFunctions
 	// The radius is a packed hkVector4 (radius, 0, 0, 0); it multiplies angVel as a hkSimdReal operand.
 	void calcMxAngDeltaU8(const hknpSolverInfo& solverInfo, const hkMxVector<1>& deltaAngle, const hknpBody** bodies, hkIntVector* angDeltaU8Out, hkVector4f* deltaDistOut)
 	{
-		hkVector4f radius; radius.load<1>(&bodies[0]->m_radiusOfComPositionChange);
+		hkVector4f radius; radius.load<1>(&bodies[0]->m_radiusOfComCenteredBoundingSphere);
 		hkMxReal<1> angVelSqrd; angVelSqrd.setDot<3>(deltaAngle, deltaAngle);
 		hkVector4f angVelSqrdMx; angVelSqrdMx.setZero(); angVelSqrd.storePacked(angVelSqrdMx);
 		angVelSqrdMx.add(hkVector4f::getConstant<HK_QUADREAL_EPS_SQRD>());

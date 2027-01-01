@@ -10,13 +10,13 @@
 
 // @f4 0x1413fab70  game/script/bindings/BGSTESObjectDOORBindings.cpp:20
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 32 as "Door".  src: STRING "Door"
 void GameScript_BindTESObjectDOORTypeToScript(Holder* holder)
 {
-    holder->sink->Report(32, "Door");
+    holder->pPtr->Report(32, "Door");
 }
 
 // @f4 0x142adb910  bsscript/bsscriptconstants.h:46

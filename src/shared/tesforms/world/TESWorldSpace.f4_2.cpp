@@ -595,7 +595,7 @@ public:
 
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
-    uint32_t formID;
+    uint32_t iFormID;
     uint64_t unk18;
 };
 
@@ -686,24 +686,24 @@ public:
     uint64_t unk040;
     BSTHashMap<int, TESObjectCELL*> cellMap;                                                // 048
     TESObjectCELL* pPersistentCell;                                                         // 070
-    BGSTerrainManager* terrainManager;                                                      // 078
+    BGSTerrainManager* pTerrainManager;                                                      // 078
     uint64_t pClimate;
     uint64_t unk088;
     uint64_t unk090;
     uint64_t unk098;
     BSTHashMap<uint32_t, BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>*> unk0a0;  // 0a0
-    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> unk0c8;                       // 0c8
+    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> MobilePersistentRefs;                       // 0c8
     uint64_t unk0e0;
     BSTHashMap<uint32_t, BSSimpleList<TESObjectREFR*>*> unk0e8;                             // 0e8
     TESObjectCELL* pSkyCell;                                                         // 110
     uint64_t unk118;
     BSTHashMap<uint32_t, BGSLocation*> unk120;                                              // 120
-    BSTArray<uint32_t, BSTArrayHeapAllocator> unk148;                                       // 148
-    NiPointer<NiRefObject> unk160;                                                          // 160
+    BSTArray<uint32_t, BSTArrayHeapAllocator> TeleportDoorCache;                                       // 148
+    NiPointer<NiRefObject> spPortalGraph;                                                          // 160
     uint64_t pMultiboundRefMap;
     uint64_t pRefMultiboundMap;
-    NiPointer<NiRefObject> unk178;                                                          // 178
-    NiPointer<NiRefObject> unk180;                                                          // 180
+    NiPointer<NiRefObject> spMultiboundNode;                                                          // 178
+    NiPointer<NiRefObject> spPortalSharedNode;                                                          // 180
     uint64_t pParentWorld;
     uint64_t pLightingTemplate;
     uint64_t pWorldWater;
@@ -714,17 +714,17 @@ public:
     uint64_t unk1c0;
     uint64_t unk1c8;
     uint64_t pMusicType;
-    uint64_t unk1d8;
-    uint64_t unk1e0;
-    NiTMap<TESFile*, OFFSET_DATA*> offsetMap;                                              // 1e8
-    Unknown_Block unk208;                                                           // 208
+    uint64_t MinimumCoords;
+    uint64_t MaximumCoords;
+    NiTMap<TESFile*, OFFSET_DATA*> OffsetDataMap;                                              // 1e8
+    Unknown_Block cEditorID_pString;                                                           // 208
     uint64_t unk210;
     uint64_t unk218;
     uint64_t unk220;
     uint64_t pEncounterZone;
     uint64_t pLocation;
-    TESTexture unk238;                                                                      // 238
-    TESTexture unk248;                                                                      // 248
+    TESTexture CanopyShadowTexture;                                                                      // 238
+    TESTexture WaterEnvMap;                                                                      // 248
     BGSLargeRefData largeRefData;                                                           // 258
 };
 
@@ -739,9 +739,9 @@ TESWorldSpace::~TESWorldSpace()
     ClearMultiBoundRefs();
     delete pSkyCell;
     pSkyCell = 0;
-    if (terrainManager) {
-        delete terrainManager;
-        terrainManager = 0;
+    if (pTerrainManager) {
+        delete pTerrainManager;
+        pTerrainManager = 0;
     }
     TESWorldSpace::ClearData();
     ClearCellMap();

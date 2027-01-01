@@ -203,7 +203,7 @@ namespace ns_AnimationSpeedInformationDBData_LoadImpl {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
-    T* pointer;
+    T* pPtr;
 };
 
 namespace BSResource {
@@ -237,7 +237,7 @@ namespace FilePathUtilities {
 
 struct SubgraphIdentifier {
     explicit SubgraphIdentifier(uint64_t);
-    uint64_t id;
+    uint64_t ulIdentifier;
 };
 
 
@@ -254,7 +254,7 @@ private:
     virtual bool LoadImpl(const char* filePath, ResourceStreamPtr& stream);
 
     AnimationSpeedInformation speedInformation;
-    SubgraphIdentifier subgraph;
+    SubgraphIdentifier IdentifierForData;
 };
 
 // src: PC_PDB_2019 0x14164c3c0
@@ -266,8 +266,8 @@ bool AnimationSpeedInformationDBData::LoadImpl(const char* apAssetName, Resource
         BSStaticStringT<260> unusedPath, identifier, unusedExt;
         FilePathUtilities::SplitPath(apAssetName, unusedPath, identifier);
         FilePathUtilities::SplitExt(identifier.c_str(), identifier, unusedExt);
-        subgraph = SubgraphIdentifier(_strtoui64(identifier.c_str(), nullptr, 10));
-        breturnVal = BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton->AddSpeedInformationForSubgraph(subgraph, &speedInformation);
+        IdentifierForData = SubgraphIdentifier(_strtoui64(identifier.c_str(), nullptr, 10));
+        breturnVal = BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton->AddSpeedInformationForSubgraph(IdentifierForData, &speedInformation);
     }
     return breturnVal;
 }

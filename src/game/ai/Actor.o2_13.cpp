@@ -22,13 +22,13 @@ class NiCamera;
 class NiUpdateData
 {
 public:
-    NiUpdateData(float afTime, uint32_t auiFlags) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+    NiUpdateData(float afTime, uint32_t auiFlags) : fTime(afTime), pCamera(0), Flags(auiFlags), RenderObjects(0), FadeNodeDepth(0) {}
 
     float fTime;                // 00
     NiCamera* pCamera;          // 08
-    uint32_t uiFlags;           // 10
-    uint32_t uiRenderObjects;   // 14
-    uint32_t uiFadeNodeDepth;   // 18
+    uint32_t Flags;           // 10
+    uint32_t RenderObjects;   // 14
+    uint32_t FadeNodeDepth;   // 18
 };
 
 // src: PC_PDB_2019
@@ -45,7 +45,7 @@ NiCamera* Main_WorldRootCamera() throw();
 // AIProcess::ForEachMuzzleFlash<lambda>  src: PC_PDB_2019 (the lambda type can't be named here)
 struct UpdateMuzzleFlashFunctor
 {
-    class Actor* pActor;
+    class Actor* __this;
 };
 void AIProcess_ForEachMuzzleFlash_lambda_866ea7a0(AIProcess* apProcess, UpdateMuzzleFlashFunctor* apFunctor) throw();
 

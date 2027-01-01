@@ -44,9 +44,9 @@ size_t LastByteIndexOr5F(const unsigned char* const* fields) {
 // @f4 0x1425c2660  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:279
 // Three positions in an array of uint32_t.  src: reasoned name
 struct Span {
-    uint32_t* first;
-    uint32_t* second;
-    uint32_t* third;
+    uint32_t* _Myfirst;
+    uint32_t* _Mylast;
+    uint32_t* _Myend;
 
     int64_t bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_capacity() const;
 };
@@ -54,18 +54,18 @@ struct Span {
 // The count from first to third, or 16 when the span is empty.
 int64_t Span::bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_capacity() const
 {
-    return first != second ? third - first : 16;
+    return _Myfirst != _Mylast ? _Myend - _Myfirst : 16;
 }
 
 // @f4 0x1425c2680  VC/vector:966
 struct ObjectWithRange {
-  const uint32_t *begin;
-  void *unk08;
-  const uint32_t *end;
+  const uint32_t *_Myfirst;
+  void *_Mylast;
+  const uint32_t *_Myend;
 };
 
 int64_t std_vector_int_bnet_impl_StdAllocator_int_capacity(const ObjectWithRange *object) {
-  return object->end - object->begin;
+  return object->_Myend - object->_Myfirst;
 }
 
 // @f4 0x1425c2690  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:248
@@ -73,10 +73,10 @@ struct Entry;
 
 struct EntryBuffer
 {
-    Entry* begin;
-    Entry* end;
-    Entry* capacityEnd;
-    size_t inlineCount;
+    Entry* _Myfirst;
+    Entry* _Mylast;
+    Entry* _Myend;
+    size_t m_size;
     uint8_t inlineStorage[sizeof(void*)];
 
     Entry* bnet_impl_FixedVector_cbegin_LegalDocument();
@@ -84,8 +84,8 @@ struct EntryBuffer
 
 Entry* EntryBuffer::bnet_impl_FixedVector_cbegin_LegalDocument()
 {
-    Entry* first = begin;
-    if (first == end)
+    Entry* first = _Myfirst;
+    if (first == _Mylast)
         first = reinterpret_cast<Entry*>(inlineStorage);
     return first;
 }
@@ -111,42 +111,42 @@ uint64_t bnet_impl_FixedVector_cend_LegalDocument(uint64_t self)
 
 // @f4 0x1425c26d0  VC/vector:1032
 namespace ns_std_vector_cend {
-struct PointerStruct {
+struct std_vector {
     void* padding;
-    void* data;
+    void* _Mylast;
 };
 
-void* std_vector_cend(PointerStruct* src, void* dst)
+void* std_vector_cend(std_vector* src, void* dst)
 {
-    *(void**)dst = src->data;
+    *(void**)dst = src->_Mylast;
     return dst;
 }
 }   // namespace ns_std_vector_cend
 
 // @f4 0x1425c26e0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:287
 namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_clear {
-struct Vector;
-extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(Vector* container); // import: std::_Container_base0::_Orphan_all
+struct bnet__impl_FixedVector_int_16_1_bnet__impl_StdAllocator_int;
+extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(bnet__impl_FixedVector_int_16_1_bnet__impl_StdAllocator_int* container); // import: std::_Container_base0::_Orphan_all
 
 // A std::vector-shaped buffer with an extra field at 0x18.
-struct Vector
+struct bnet__impl_FixedVector_int_16_1_bnet__impl_StdAllocator_int
 {
     void bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_clear(); // clear
 
-    void* first; // 0x00
-    void* last;  // 0x08
-    void* end;   // 0x10
-    void* unk18; // 0x18
+    void* _Myfirst; // 0x00
+    void* _Mylast;  // 0x08
+    void* _Myend;   // 0x10
+    void* m_size; // 0x18
 };
 
-void Vector::bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_clear()
+void bnet__impl_FixedVector_int_16_1_bnet__impl_StdAllocator_int::bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_clear()
 {
-    if (first != last)
+    if (_Myfirst != _Mylast)
     {
         imp_Orphan_all_Container_base0_std_QEAAXXZ(this);
-        last = first;
+        _Mylast = _Myfirst;
     }
-    unk18 = NULL;
+    m_size = NULL;
 }
 }   // namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_clear
 
@@ -158,16 +158,16 @@ struct _Container_base0 {
 };
 }
 
-struct Vector : public std::_Container_base0 {
-    void* first;
-    void* last;
+struct std_vector_int_bnet__impl_StdAllocator_int : public std::_Container_base0 {
+    void* _Myfirst;
+    void* _Mylast;
 };
 
 // Clears the vector: orphans its iterators and sets its end to its start.
-void std_vector_int_bnet_impl_StdAllocator_int_clear(Vector* vector)
+void std_vector_int_bnet_impl_StdAllocator_int_clear(std_vector_int_bnet__impl_StdAllocator_int* vector)
 {
     vector->_Orphan_all();
-    vector->last = vector->first;
+    vector->_Mylast = vector->_Myfirst;
 }
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_clear
 
@@ -256,14 +256,14 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_end
 
 // @f4 0x1425c28f0  VC/vector:996
 namespace ns_std_vector_end_Entitlements {
-struct PointerStruct {
+struct std_vector {
     void* padding;
-    void* data;
+    void* _Mylast;
 };
 
-void* std_vector_end_Entitlements(PointerStruct* src, void* dst)
+void* std_vector_end_Entitlements(std_vector* src, void* dst)
 {
-    *(void**)dst = src->data;
+    *(void**)dst = src->_Mylast;
     return dst;
 }
 }   // namespace ns_std_vector_end_Entitlements
@@ -272,13 +272,13 @@ void* std_vector_end_Entitlements(PointerStruct* src, void* dst)
 namespace ns_bnet_UniquePtr_get_LegalDocument {
 struct Object
 {
-    uint64_t value; // 0x00
+    uint64_t m_ptr; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
 uint64_t bnet_UniquePtr_get_LegalDocument(const Object* object)
 {
-    return object->value;
+    return object->m_ptr;
 }
 }   // namespace ns_bnet_UniquePtr_get_LegalDocument
 
@@ -304,13 +304,13 @@ __int64 bnet_UniquePtr_bnet_AccountResult_get(const __int64* value)
 namespace ns_bnet_UniquePtr_bnet_ExternalAccountInfo_get {
 struct Object
 {
-    uint64_t value; // 0x00
+    uint64_t m_ptr; // 0x00
 };
 
 // Returns the 64-bit field at offset 0x0.
 uint64_t bnet_UniquePtr_bnet_ExternalAccountInfo_get(const Object* object)
 {
-    return object->value;
+    return object->m_ptr;
 }
 }   // namespace ns_bnet_UniquePtr_bnet_ExternalAccountInfo_get
 
@@ -323,45 +323,45 @@ __int64 bnet_UniquePtr_bnet_User_get(const __int64* value)
 // @f4 0x1425c2960  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:352
 // The block whose pointer field at offset 0x18 this accessor reads.
 struct OwnedBlockL {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_dynamicBuffer__Myfirst;
+    void* m_dynamicBuffer__Mylast;
+    void* m_dynamicBuffer__Myend;
+    void* m_length;
 };
 
 // Returns the pointer stored at offset 0x18 of the block.
 void* bnet_impl_detail_FixedString_length_32(OwnedBlockL* self)
 {
-    return self->unk18;
+    return self->m_length;
 }
 
 // @f4 0x1425c2970  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:352
 // The block whose pointer field at offset 0x18 this accessor reads.
 struct OwnedBlockM {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
+    void* m_dynamicBuffer__Myfirst;
+    void* m_dynamicBuffer__Mylast;
+    void* m_dynamicBuffer__Myend;
+    void* m_length;
 };
 
 // Returns the pointer stored at offset 0x18 of the block.
 void* bnet_impl_detail_FixedString_length_1024(OwnedBlockM* self)
 {
-    return self->unk18;
+    return self->m_length;
 }
 
 // @f4 0x1425c2980  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:352
 struct PointerView
 {
-    void *field00;
-    void *field08;
-    void *field10;
-    void *value;
+    void *m_dynamicBuffer__Myfirst;
+    void *m_dynamicBuffer__Mylast;
+    void *m_dynamicBuffer__Myend;
+    void *m_length;
 };
 
 void *bnet_impl_detail_FixedString_length_96(const PointerView *object)
 {
-    return object->value;
+    return object->m_length;
 }
 
 // @f4 0x1425c2990  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/StdAllocator.h:73
@@ -397,72 +397,72 @@ namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_back
 extern "C" void bnet_impl_FixedVector_CopyStaticToDynamic_int_16(void* self, uint64_t count);
 extern "C" void std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(void* self, void* value);
 
-struct Cls {
-    void* begin;
-    void* end;
+struct bnet__impl_FixedVector_int_16_1_bnet__impl_StdAllocator_int {
+    void* _Myfirst;
+    void* _Mylast;
     uint8_t unk10[8];
-    uint64_t count;
+    uint64_t m_size;
     uint8_t unk20[0x1c];
     uint32_t inlineData[1];
 };
 
-extern "C" void bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_back(Cls* self, uint32_t* val)
+extern "C" void bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_back(bnet__impl_FixedVector_int_16_1_bnet__impl_StdAllocator_int* self, uint32_t* val)
 {
-    void* end = self->end;
-    if (self->begin == end) {
-        uint64_t newSize = self->count + 1;
+    void* end = self->_Mylast;
+    if (self->_Myfirst == end) {
+        uint64_t newSize = self->m_size + 1;
         if (newSize > 0x10) {
             bnet_impl_FixedVector_CopyStaticToDynamic_int_16(self, newSize);
             std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, val);
-            self->count = (reinterpret_cast<uint8_t*>(self->end) - reinterpret_cast<uint8_t*>(self->begin)) >> 2;
+            self->m_size = (reinterpret_cast<uint8_t*>(self->_Mylast) - reinterpret_cast<uint8_t*>(self->_Myfirst)) >> 2;
             return;
         }
         uint32_t* slot = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x1c + newSize * 4);
         if (slot != nullptr) {
             *slot = *val;
         }
-        self->count += 1;
+        self->m_size += 1;
         return;
     }
     std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(self, val);
-    self->count = (reinterpret_cast<uint8_t*>(self->end) - reinterpret_cast<uint8_t*>(self->begin)) >> 2;
+    self->m_size = (reinterpret_cast<uint8_t*>(self->_Mylast) - reinterpret_cast<uint8_t*>(self->_Myfirst)) >> 2;
 }
 }   // namespace ns_bnet_impl_FixedVector_int_16_1_bnet_impl_StdAllocator_int_push_back
 
 // @f4 0x1425c2a50  VC/vector:836
 namespace ns_std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager {
 // A std::vector<uint32_t> (VC11 layout: first, last, end).
-struct UIntVector {
-    uint32_t* first;  // 00
-    uint32_t* last;   // 08
-    uint32_t* end;    // 10
+struct std_vector_int_bnet__impl_StdAllocator_int {
+    uint32_t* _Myfirst;  // 00
+    uint32_t* _Mylast;   // 08
+    uint32_t* _Myend;    // 10
 
     void std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager(const uint32_t& value);
 };
 // vector::_Reserve(count).
-void std_vector_int_bnet_impl_StdAllocator_int_Reserve(UIntVector* vector, size_t count);
+void std_vector_int_bnet_impl_StdAllocator_int_Reserve(std_vector_int_bnet__impl_StdAllocator_int* vector, size_t count);
 
 // src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
-void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager(const uint32_t& _Val)
+void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager(const uint32_t& _Val)
 {
-    if (&_Val < last && first <= &_Val)
+    if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - first;
-        if (last == end)
+        size_t index = &_Val - _Myfirst;
+        if (_Mylast == _Myend)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (last) uint32_t(first[index]);
-        ++last;
+        new (_Mylast) uint32_t(_Myfirst[index]);
+        ++_Mylast;
     }
     else
     {
-        if (last == end)
+        if (_Mylast == _Myend)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (last) uint32_t(_Val);
-        ++last;
+        new (_Mylast) uint32_t(_Val);
+        ++_Mylast;
     }
 }
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager
@@ -470,37 +470,37 @@ void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccou
 // @f4 0x1425c2ae0  VC/vector:1184
 namespace ns_std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2 {
 // A std::vector<uint32_t> (VC11 layout: first, last, end).
-struct UIntVector {
-    uint32_t* first;  // 00
-    uint32_t* last;   // 08
-    uint32_t* end;    // 10
+struct std_vector_int_bnet__impl_StdAllocator_int {
+    uint32_t* _Myfirst;  // 00
+    uint32_t* _Mylast;   // 08
+    uint32_t* _Myend;    // 10
 
     void std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(const uint32_t& value);
 };
 // vector::_Reserve(count).
-void std_vector_int_bnet_impl_StdAllocator_int_Reserve(UIntVector* vector, size_t count);
+void std_vector_int_bnet_impl_StdAllocator_int_Reserve(std_vector_int_bnet__impl_StdAllocator_int* vector, size_t count);
 
 // src: VC11 <vector> - std::vector<uint32_t>::push_back (handles a value that lives inside the vector).
-void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(const uint32_t& _Val)
+void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2(const uint32_t& _Val)
 {
-    if (&_Val < last && first <= &_Val)
+    if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - first;
-        if (last == end)
+        size_t index = &_Val - _Myfirst;
+        if (_Mylast == _Myend)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (last) uint32_t(first[index]);
-        ++last;
+        new (_Mylast) uint32_t(_Myfirst[index]);
+        ++_Mylast;
     }
     else
     {
-        if (last == end)
+        if (_Mylast == _Myend)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (last) uint32_t(_Val);
-        ++last;
+        new (_Mylast) uint32_t(_Val);
+        ++_Mylast;
     }
 }
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccountManager_2
@@ -508,17 +508,17 @@ void UIntVector::std_vector_int_bnet_impl_StdAllocator_int_push_back_BSBNetAccou
 // @f4 0x1425c2b70  VC/vector:956
 struct IndexVector
 {
-    uint32_t* begin;
-    uint32_t* end;
-    uint32_t* capacityEnd;
+    uint32_t* _Myfirst;
+    uint32_t* _Mylast;
+    uint32_t* _Myend;
 };
 
 void std_vector_int_bnet_impl_StdAllocator_int_Reallocate(IndexVector* vector, size_t capacity);
 
 void std_vector_int_bnet_impl_StdAllocator_int_reserve(IndexVector* vector, size_t capacity)
 {
-    if (static_cast<size_t>(vector->capacityEnd - vector->begin) < capacity) {
-        if (capacity > SIZE_MAX / sizeof(*vector->begin))
+    if (static_cast<size_t>(vector->_Myend - vector->_Myfirst) < capacity) {
+        if (capacity > SIZE_MAX / sizeof(*vector->_Myfirst))
             std::_Xlength_error("vector<T> too long");
         std_vector_int_bnet_impl_StdAllocator_int_Reallocate(vector, capacity);
     }
@@ -530,8 +530,8 @@ typedef void (*ReleaseFunction)(void* handle);
 // Handle paired with the function that releases it.
 struct ManagedHandle
 {
-    void* handle;
-    ReleaseFunction release;  // 0x08
+    void* m_ptr;
+    ReleaseFunction m_deleter;  // 0x08
 
     void bnet_UniquePtr_bnet_ExternalAuthInfo_reset();
 };
@@ -539,9 +539,9 @@ struct ManagedHandle
 // Releases the handle (when a release function is set) and clears it.
 void ManagedHandle::bnet_UniquePtr_bnet_ExternalAuthInfo_reset()
 {
-    if (release)
-        release(handle);
-    handle = 0;
+    if (m_deleter)
+        m_deleter(m_ptr);
+    m_ptr = 0;
 }
 
 // @f4 0x1425c2bf0  sdk/bethesdanet/bnet-sdk-cpp/include/UniquePtr.h:196

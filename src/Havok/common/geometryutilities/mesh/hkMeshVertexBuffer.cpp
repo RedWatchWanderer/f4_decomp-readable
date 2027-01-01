@@ -31,13 +31,13 @@ void hkVertexFormat_Element_getText(layout::hkVertexFormat_Element* self, uint64
 // @f4 0x141ac79f0  Havok/common/geometryutilities/mesh/hkMeshVertexBuffer.cpp:76
 struct Object {
     char unk000[0x100];
-    unsigned int count;  // 100
+    unsigned int m_numElements;  // 100
 };
 
 // src: reasoned; clears the +0x100 counter and returns the object. Name unknown.
 Object* hkVertexFormat_ctor_hkMeshVertexBuffer(Object* object)
 {
-    object->count = 0;
+    object->m_numElements = 0;
     return object;
 }
 
@@ -228,18 +228,18 @@ struct Entry
 // src: reasoned name — a fixed table of entries.
 struct Table
 {
-    Entry m_kEntries[32];  // 0x000
-    int32_t m_iCount;      // 0x100
+    Entry m_elements[32];  // 0x000
+    int32_t m_numElements;      // 0x100
 };
 
 // src: reasoned name — returns the largest value stored for the key, plus one.
 int hkVertexFormat_findNextSubUsage(Table* self, int key)
 {
     int result = 0;
-    int64_t count = self->m_iCount;
+    int64_t count = self->m_numElements;
     if (count > 0)
     {
-        Entry* entry = self->m_kEntries;
+        Entry* entry = self->m_elements;
         do
         {
             if (entry->m_uKey == (uint8_t)key)

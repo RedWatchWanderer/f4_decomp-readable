@@ -42,7 +42,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -233,8 +233,8 @@ public:
 class hkbSenseHandleModifier : public hkbModifier {
 public:
   struct Range {
-    int m_eventId;
-    hkRefPtr<hkReferencedObject> m_eventPayload;
+    int m_event_m_id;
+    hkRefPtr<hkReferencedObject> m_event_m_payload;
     float m_minDistance, m_maxDistance;
     hkBool m_ignoreHandle;
     Range(const Range &);
@@ -317,7 +317,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -679,14 +679,14 @@ struct Tracks {
   }
 };
 struct hkbGeneratorOutput {
-  Tracks *tracks;
+  Tracks *m_tracks;
 };
 class hkbCharacter : public hkReferencedObject {
 public:
   virtual void characterOperation();
   virtual void getNearbyCharacters(float range, hkArray<hkbCharacter *> &out);
   char characterState[32];
-  hkbGeneratorOutput *output;
+  hkbGeneratorOutput *m_generatorOutput;
 };
 struct hkbContext {
   hkbCharacter *m_character;
@@ -780,7 +780,7 @@ void hkbSenseHandleModifier_senseInSkeletons(hkbSenseHandleModifier *modifier, c
     for (int i = 0; i < characters.getSize(); ++i) {
       hkbCharacter *c = characters[i];
       float distance =
-          sensorPosWS.distanceTo(c->output->tracks->position()).getReal();
+          sensorPosWS.distanceTo(c->m_generatorOutput->m_tracks->position()).getReal();
       if (distance >= best)
         continue;
       best = distance;

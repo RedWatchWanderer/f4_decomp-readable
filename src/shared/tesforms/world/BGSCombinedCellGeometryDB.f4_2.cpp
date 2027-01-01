@@ -42,12 +42,12 @@ template <class T, class Args> class Entry;
 
 template <class T, class DB> class RHandleType {
 public:
-    RHandleType() : entry(nullptr) {}
-    RHandleType(RHandleType&& other) : entry(other.entry) { other.entry = nullptr; }
+    RHandleType() : pEntry(nullptr) {}
+    RHandleType(RHandleType&& other) : pEntry(other.pEntry) { other.pEntry = nullptr; }
     ~RHandleType();
 
 private:
-    T* entry;
+    T* pEntry;
 };
 }
 
@@ -119,7 +119,7 @@ typedef Unknown CombinedRefIDs;
 class ExtraCombinedRefs {
 public:
     unsigned char extraDataFields[0x48];
-    CombinedRefIDs combinedRefIDs;
+    CombinedRefIDs KeyA;
 };
 
 namespace BGSCombinedCellGeometryDB {
@@ -138,19 +138,19 @@ protected:
 
 private:
     ClonedGeometryMap clones;
-    CombinedRefIDs combinedRefIDs;
-    GeometryHandle geometry;
-    void* visibility;
+    CombinedRefIDs KeyA;
+    GeometryHandle hData;
+    void* hVis;
     void* loadContext;
-    unsigned int loadedCount;
-    unsigned int cellID;
-    int requestIndex;
+    unsigned int CompletedTasks;
+    unsigned int CellID;
+    int PhysicsHandleIndex;
 };
 
 // src: PC_PDB_2019 0x1403640e0
 LoadTask::LoadTask(GeometryHandle&& amHandle, unsigned int cellID, const ExtraCombinedRefs* apExtra, IO_TASK_PRIORITY aePriority)
-    : ModelCollection(aePriority), combinedRefIDs(apExtra->combinedRefIDs), geometry(static_cast<GeometryHandle&&>(amHandle)),
-      visibility(nullptr), loadContext(nullptr), loadedCount(0), cellID(cellID), requestIndex(-1) {}
+    : ModelCollection(aePriority), KeyA(apExtra->KeyA), hData(static_cast<GeometryHandle&&>(amHandle)),
+      hVis(nullptr), loadContext(nullptr), CompletedTasks(0), CellID(cellID), PhysicsHandleIndex(-1) {}
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_ctor_ExtraCombinedRefs
 
@@ -395,7 +395,7 @@ namespace BGSCombinedCellGeometryDB { class LoadTask; }
 // The functor the game's 0x140372270 and the worker thread pass to BSVisit::TraverseScenegraphGeometries.
 struct Lambda
 {
-    BGSCombinedCellGeometryDB::LoadTask* task;
+    BGSCombinedCellGeometryDB::LoadTask* __this;
 
     BSVisit::BSVisitControl operator()(NiAVObject* apObject);
 };
@@ -408,16 +408,16 @@ namespace BGSCombinedCellGeometryDB
     public:
         virtual ~LoadTask();
 
-        void DecRefCount() { if (_InterlockedDecrement(&refCount) == 0) delete this; }
+        void DecRefCount() { if (_InterlockedDecrement(&iRefCount) == 0) delete this; }
 
         unsigned char unk008[0x30 - 0x8];   // QueuedFile (vtable at 0), BSQueuedResourceCollectionBase
-        volatile long refCount;       // 0x30
-        long state;                   // 0x34
+        volatile long iRefCount;       // 0x30
+        long eState;                   // 0x34
         unsigned char unk038[0x12c - 0x38];
-        volatile long remaining;      // 0x12c
-        volatile long processed;      // 0x130
-        long priority;                // 0x134
-        long unk138;                  // 0x138
+        volatile long QueuedTasks;      // 0x12c
+        volatile long CompletedTasks;      // 0x130
+        long CellID;                // 0x134
+        long PhysicsHandleIndex;                  // 0x138
     };
 
     namespace ModelDB
@@ -465,16 +465,16 @@ namespace BGSCombinedCellGeometryDB
         {
         public:
             unsigned char unk008[0x60500 - 0x8];   // the queue (ObjQueueBase at +0x80), its storage and book-keeping
-            HANDLE workSemaphore;       // 0x60500: AddTask releases it, the worker thread and Update wait for it
-            HANDLE freeSlotSemaphore;   // 0x60508: released when a queue entry is free again, AddTask waits for it
-            HANDLE unk60510;
-            HANDLE unk60518;
-            CRITICAL_SECTION unk60520;
-            volatile long unk60548;
-            volatile long unk6054c;
-            volatile long unk60550;
-            bool unk60554;
-            bool unk60555;
+            HANDLE TaskSema;       // 0x60500: AddTask releases it, the worker thread and Update wait for it
+            HANDLE AvailSema;   // 0x60508: released when a queue entry is free again, AddTask waits for it
+            HANDLE InternalWorkersPaused;
+            HANDLE InternalWorkersResumed;
+            CRITICAL_SECTION PauseProt;
+            volatile long ActiveCount;
+            volatile long WorkingCount;
+            volatile long ExternalWorkersActive;
+            bool bPauseSignal;
+            bool bExit;
         };
         ThreadData Data;              // 0x80
     };
@@ -495,16 +495,16 @@ void BGSCombinedCellGeometryDB::Unpacker::Update(unsigned int aTimeoutMS)
             if (!Data.TryPop(data))
                 break;
 
-            WaitForSingleObject(Data.workSemaphore, 0);
-            ReleaseSemaphore(Data.freeSlotSemaphore, 1, NULL);
+            WaitForSingleObject(Data.TaskSema, 0);
+            ReleaseSemaphore(Data.AvailSema, 1, NULL);
 
             LoadTask* task = data.task;
             Lambda functor;
-            functor.task = task;
+            functor.__this = task;
             BSVisit::TraverseScenegraphGeometries(data.object._ptr, functor);
             _mm_mfence();
-            InterlockedIncrement(&task->processed);
-            InterlockedDecrement(&task->remaining);
+            InterlockedIncrement(&task->CompletedTasks);
+            InterlockedDecrement(&task->QueuedTasks);
         } while (GetTickCount64() - startTime <= timeout);
     }
 }

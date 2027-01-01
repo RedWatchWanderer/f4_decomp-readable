@@ -180,7 +180,7 @@ class BGSBodyPart
 {
 public:
     uint8_t unknown000[0x48];
-    BSFixedString sTargetBone;  // 48
+    BSFixedString GoreObjectName;  // 48
 };
 
 // src: PDB 1.10.155 (class BGSBodyPartData, GetBodyPart)
@@ -394,7 +394,7 @@ public:
     BGSDecalEmitter(BSTempEffectParticle* apParticle, BGSImpactData* apImpactData, int aiDecalCount);
 
     BSTempEffectParticle* pParticle;  // 00
-    BGSImpactData* pImpactData;  // 08
+    BGSImpactData* pDecalImpactData;  // 08
     int iDecalCount;  // 10
 };
 
@@ -552,7 +552,7 @@ void BGSDismembermentManager::SpawnGoreEffects(const DISMEMBERMENT_CREATION_DATA
     TESRace* pRace = pActor->unknown488();
     NiAVObject* pGoreNode = 0;
     if (pBodyPart)
-        pGoreNode = p3D->GetObjectByName(pBodyPart->sTargetBone);
+        pGoreNode = p3D->GetObjectByName(pBodyPart->GoreObjectName);
     if (!pGoreNode)
         pGoreNode = arInput.spDismemberBone;
 

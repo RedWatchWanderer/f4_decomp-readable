@@ -92,13 +92,13 @@ struct hknpShapeCollector {
     const hknpShape *m_parentShape;
     hknpShapeKeyPath m_parentShapeKeyPath;
     char m_shapeTagPath[256];
-    int m_numShapeTags;
+    int m_shapeTagPath_m_size;
     hkVector4f m_vertices[40];
     unsigned short m_shapeTags[10], m_trianglesFlags[10];
     float m_convexRadius;
     __declspec(align(16)) unsigned char m_shapeBuffer[2048];
     int m_debugNumShapesStored;
-    hknpShapeCollector(hknpTriangleShape *prototype) : m_numShapeTags(0) {
+    hknpShapeCollector(hknpTriangleShape *prototype) : m_shapeTagPath_m_size(0) {
         m_triangleShapePrototype = prototype;
     }
 };
@@ -332,7 +332,7 @@ struct hkMonitorStream
 struct VertexBuffer
 {
     hkcdVertex* m_data;
-    int m_capacity;
+    int m_size;
 };
 
 struct StackVertices
@@ -375,7 +375,7 @@ __declspec(align(16)) struct MotionWeldConfig
 struct hknpMaterial
 {
     char m_pad0[0x1a];
-    hkHalf m_maxLinearAccelerationDistancePerStep;
+    hkHalf m_weldingTolerance;
     char m_pad1c[0x34];
 };
 
@@ -430,12 +430,12 @@ struct Mat
 __declspec(align(16)) struct hknpManifold
 {
     int m_numPoints;
-    float m_distance;
+    float m_minimumDistance;
     hkVector4f m_normal;
-    hkVector4f m_gravity;
+    hkVector4f m_weldNormal;
     hkVector4f m_distances;
     Mat m_positions;
-    hkVector4f m_unk80;
+    hkVector4f m_gskPosition;
     unsigned char m_manifoldType;
     char m_pad91[0x17];
     CollisionCache* m_collisionCache;
@@ -446,7 +446,7 @@ class hknpSimulationThreadContext
 {
 public:
     char m_pad0[0x18];
-    const hknpMaterial* m_motions;
+    const hknpMaterial* m_materials;
     char m_pad20[0x218];
     void* m_dispatcher;
 };
@@ -483,10 +483,10 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
     hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     stream->add("TtMotionWelding");
 
-    hkSimdFloat32 accuracyA; accuracyA.setFromHalf(cdBodyA.m_quality->m_maxLinearAccelerationDistancePerStep);
-    hkSimdFloat32 accuracyB; accuracyB.setFromHalf(cdBodyB.m_quality->m_maxLinearAccelerationDistancePerStep);
+    hkSimdFloat32 accuracyA; accuracyA.setFromHalf(cdBodyA.m_quality->m_weldingTolerance);
+    hkSimdFloat32 accuracyB; accuracyB.setFromHalf(cdBodyB.m_quality->m_weldingTolerance);
     hkSimdFloat32 accuracyAB; accuracyAB.setMax(accuracyA, accuracyB);
-    hkSimdFloat32 motionAccuracy; motionAccuracy.setFromHalf(tl.m_motions[cdBodyB.m_body->m_materialId].m_maxLinearAccelerationDistancePerStep);
+    hkSimdFloat32 motionAccuracy; motionAccuracy.setFromHalf(tl.m_materials[cdBodyB.m_body->m_materialId].m_weldingTolerance);
     hkSimdFloat32 accuracy; accuracy.setMax(accuracyAB, motionAccuracy);
 
     {
@@ -500,7 +500,7 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
             for (int i = 0; i < numManifolds; i++)
             {
                 hknpManifold& manifold = manifolds[i];
-                hkSimdFloat32 distance; distance.setFromFloat(manifold.m_distance);
+                hkSimdFloat32 distance; distance.setFromFloat(manifold.m_minimumDistance);
 
                 if (hknpWeldingUtil_setupMotionWeldConfigBodyB(cdBodyA, cdBodyB, manifold, accuracy, &config, vertexBufferB.m_data, &leafShapeCollector) == hknpWeldingUtil::SUCCESS)
                 {
@@ -532,7 +532,7 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
                         }
 
                         const hkSimdFloat32 m = minDistance.horizontalMin<4>();
-                        _mm_store_ss(&manifold.m_distance, m.m_real);
+                        _mm_store_ss(&manifold.m_minimumDistance, m.m_real);
                         manifold.m_normal = weldedNormal;
                     }
                 }

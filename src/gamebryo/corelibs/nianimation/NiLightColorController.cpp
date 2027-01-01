@@ -27,7 +27,7 @@ struct NiLightColorController
 struct Arg1
 {
 	char pad00[0x50];
-	unsigned short u50;
+	unsigned short m_uFlags;
 };
 
 void NiPoint3InterpController_CopyMembers();
@@ -36,7 +36,7 @@ void NiLightColorController::CopyMembers(Arg1* pkDest)
 {
 	NiPoint3InterpController_CopyMembers();
 	unsigned short u502 = m_uFlags;
-	pkDest->u50 = (unsigned short)u502;
+	pkDest->m_uFlags = (unsigned short)u502;
 }
 }   // namespace ns_NiLightColorController_CopyMembers
 
@@ -376,18 +376,18 @@ public:
 
 private:
     char pad00[0x30];
-    NiLightColorData* data;
+    NiLightColorData* m_pkTarget;
     char pad40[0x10];
-    unsigned short flags;
+    unsigned short m_uFlags;
 };
 
 // src: PC_PDB_2019 0x141c3c680
 void NiLightColorController::GetTargetPoint3Value(NiPoint3& kValue)
 {
-    NiLightColorData* pLight = data;
+    NiLightColorData* pLight = m_pkTarget;
     if (pLight != 0)
     {
-        if ((flags & 1) != 0)
+        if ((m_uFlags & 1) != 0)
         {
             NiPoint3 value;
             value.x = pLight->target0[0];
@@ -500,17 +500,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x398.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x398];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkIstr;
 
     void NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController(void* buffer);
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController(void* value)
+void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiLightColorController
@@ -530,17 +530,17 @@ struct NiBinaryStream {
 };
 
 // The reader's stream sits at +0x3a0.  src: reasoned name
-struct Reader {
+struct NiStream {
     char unknown000[0x3a0];
-    NiBinaryStream* stream;
+    NiBinaryStream* m_pkOstr;
 
     void NiStreamSaveBinary_NiTFlags_unsigned_short_NiLightColorController(void* buffer);
 };
 
 // Reads 2 bytes and moves the stream on by what was read.
-void Reader::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLightColorController(void* value)
+void NiStream::NiStreamSaveBinary_NiTFlags_unsigned_short_NiLightColorController(void* value)
 {
-    NiBinaryStream* s = stream;
+    NiBinaryStream* s = m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(value, 2);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiLightColorController
@@ -657,7 +657,7 @@ const NiRTTI* NiLightColorController::GetRTTI() const
 // An object with 16-bit flags at +0x50.  src: reasoned name
 struct Flags {
     char unknown000[0x50];
-    uint16_t bits;
+    uint16_t m_uFlags;
 
     void NiLightColorController_SetAmbient(bool bIsAmbient);
 };
@@ -666,9 +666,9 @@ struct Flags {
 void Flags::NiLightColorController_SetAmbient(bool bIsAmbient)
 {
     if (bIsAmbient)
-        bits |= 0x1;
+        m_uFlags |= 0x1;
     else
-        bits &= ~0x1;
+        m_uFlags &= ~0x1;
 }
 
 // @f4 0x141c3c8e0  gamebryo/corelibs/nimain/niflags.h:43
@@ -685,16 +685,16 @@ void UpdateWordBitsAt0(uint16_t* fields, bool abTF, uint16_t aMask) {
 // An object carrying a word of option bits.  src: reasoned name
 struct FlaggedObject {
     unsigned char unknown00[0x50];
-    uint16_t flags;  // +0x50
+    uint16_t m_uFlags;  // +0x50
 };
 
 // Sets or clears the given bits.  src: reasoned name
 void FlaggedObject_SetBits(FlaggedObject* self, bool bVal, uint16_t uMask)
 {
     if (bVal)
-        self->flags |= uMask;
+        self->m_uFlags |= uMask;
     else
-        self->flags &= ~uMask;
+        self->m_uFlags &= ~uMask;
 }
 
 // @f4 0x142af1880  gamebryo/corelibs/nianimation/NiLightColorController.cpp:22

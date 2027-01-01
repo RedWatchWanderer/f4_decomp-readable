@@ -36,7 +36,7 @@ void NiPSysModifierBoolCtlr_LoadBinary(NiPSysModifierBoolCtlr* record, NiStream&
 namespace ns_NiPSysModifierBoolCtlr_LinkObject {
 // Reference: saved FNV nipsysmodifieractivectlr.cpp; sibling worker-1 task-0865 retained separately read-only as sibling-0865-reference.cpp. Target allocation/constructor independently checked.
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-struct NiRefObject{virtual void v0();virtual void DeleteThis();long count;NiRefObject* NiBoolTimelineInterpolator_ctor_NiBoolData(void*);};struct NiStream{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;unsigned version;void* NiStream_GetObjectFromLinkID();};struct NiPSysModifierBoolCtlr{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;NiRefObject* reference;void NiPSysModifierCtlr_LinkObject(NiStream*);void NiPSysModifierBoolCtlr_LinkObject(NiStream*);};void NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr_LinkObject(NiStream* kStream){NiPSysModifierCtlr_LinkObject(kStream);if(kStream->version>=0xa010068)return;void* source=kStream->NiStream_GetObjectFromLinkID();if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);NiRefObject* result=(NiRefObject*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x38,0,false);if(result)result=result->NiBoolTimelineInterpolator_ctor_NiBoolData(source);NiRefObject* old=reference;if(old!=result){if(result)_InterlockedIncrement(&result->count);reference=result;if(old && !_InterlockedDecrement(&old->count))old->DeleteThis();}}
+struct NiRefObject{virtual void v0();virtual void DeleteThis();long m_uiRefCount;NiRefObject* NiBoolTimelineInterpolator_ctor_NiBoolData(void*);};struct NiStream{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;unsigned m_uiNifFileVersion;void* NiStream_GetObjectFromLinkID();};struct NiPSysModifierBoolCtlr{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* m_pkTarget;void* m_spNext;NiRefObject* m_spInterpolator;void NiPSysModifierCtlr_LinkObject(NiStream*);void NiPSysModifierBoolCtlr_LinkObject(NiStream*);};void NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr_LinkObject(NiStream* kStream){NiPSysModifierCtlr_LinkObject(kStream);if(kStream->m_uiNifFileVersion>=0xa010068)return;void* source=kStream->NiStream_GetObjectFromLinkID();if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);NiRefObject* result=(NiRefObject*)MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x38,0,false);if(result)result=result->NiBoolTimelineInterpolator_ctor_NiBoolData(source);NiRefObject* old=m_spInterpolator;if(old!=result){if(result)_InterlockedIncrement(&result->m_uiRefCount);m_spInterpolator=result;if(old && !_InterlockedDecrement(&old->m_uiRefCount))old->DeleteThis();}}
 }   // namespace ns_NiPSysModifierBoolCtlr_LinkObject
 
 // @f4 0x141c80910  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:139
@@ -74,35 +74,35 @@ struct NiPSysModifierActiveCtlr {
     void* vtable;          // 0x00
     uint32_t m_uiRefCount;        // 0x08
     uint32_t unk0C;        // 0x0c
-    uint16_t flags;        // 0x10
+    uint16_t m_uFlags;        // 0x10
     uint8_t pad12[0x1e];   // 0x12..0x2f
-    float value30;         // 0x30
-    NiObjectNET* ptr38;           // 0x38
+    float m_fScaledTime;         // 0x30
+    NiObjectNET* m_pkTarget;           // 0x38
     uint8_t pad40[0x8];    // 0x40..0x47
-    NiInterpolator* ptr48;           // 0x48
+    NiInterpolator* m_spInterpolator;           // 0x48
 };
 
 bool NiTimeController_DontDoUpdate(void* self, float value);
 
 void NiPSysModifierBoolCtlr_Update(NiPSysModifierActiveCtlr* self, NiUpdateData* arg)
 {
-    unsigned char active = (self->flags >> 5) & 1;
+    unsigned char active = (self->m_uFlags >> 5) & 1;
     if (active) {
-        self->value30 = NiInterpController_INVALID_TIME;
+        self->m_fScaledTime = NiInterpController_INVALID_TIME;
     } else {
         if (NiTimeController_DontDoUpdate(self, arg->fTime)) {
-            void* obj = self->ptr48;
+            void* obj = self->m_spInterpolator;
             if (!obj) return;
             void** vt = *reinterpret_cast<void***>(obj);
             if (!reinterpret_cast<unsigned char(*)(void*)>(vt[0x1c8 / 8])(obj)) return;
         }
     }
 
-    void* obj = self->ptr48;
+    void* obj = self->m_spInterpolator;
     if (!obj) return;
     void** vt = *reinterpret_cast<void***>(obj);
     unsigned char local;
-    if (reinterpret_cast<unsigned char(*)(void*, float, void*, void*)>(vt[0x168 / 8])(obj, self->value30, self->ptr38, &local)) {
+    if (reinterpret_cast<unsigned char(*)(void*, float, void*, void*)>(vt[0x168 / 8])(obj, self->m_fScaledTime, self->m_pkTarget, &local)) {
         void** vt2 = *reinterpret_cast<void***>(self);
         reinterpret_cast<void(*)(void*, unsigned int)>(vt2[0x210 / 8])(self, local);
     }

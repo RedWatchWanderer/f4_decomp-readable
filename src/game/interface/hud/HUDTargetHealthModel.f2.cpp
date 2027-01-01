@@ -91,14 +91,14 @@ struct __declspec(align(16)) NiPoint3A {
     float w;
 };
 
-struct RefCountBase {
+struct BSHandleRefObject {
     void** vtable;                 // +0
-    volatile long refCount;        // +8
+    volatile long m_uiRefCount;        // +8
 };
 
 struct Actor {
     uint8_t padding0[0x20];
-    RefCountBase refBase;          // +0x20
+    BSHandleRefObject refBase;          // +0x20
     uint8_t padding30[0xd0 - 0x30];
     NiPoint3A position;            // +0xd0
 };
@@ -121,15 +121,15 @@ inline __m128 positionDifference(const NiPoint3A* a, const NiPoint3A* b)
 
 struct CachedTarget {
     Actor* actor;                  // +0
-    bool resolved;                 // +8
+    bool hasValue;                 // +8
     uint8_t padding9[7];
-    void* source;                  // +0x10
+    void* Functor;                  // +0x10
 };
 
 // The target-health model's cached-target evaluator.  src: PC_PDB_2019
 struct lambda_0369d9403e711b80996fe54eab096c63 {
-    void* model;                   // +0
-    CachedTarget* cached;          // +8
+    void* __this;                   // +0
+    CachedTarget* pactor;          // +8
 
     int operator()() const;
 };
@@ -145,17 +145,17 @@ float GetAngleDelta(float cameraYaw, float targetAngle);
 // src: PC_PDB_2019 0x140adb820
 int lambda_0369d9403e711b80996fe54eab096c63::operator()() const
 {
-    CachedTarget* cached = this->cached;
-    if (!cached->resolved)
+    CachedTarget* cached = this->pactor;
+    if (!cached->hasValue)
     {
-        cached->actor = GetAsActor_TESForm(*BSTCachedCalculation_lambda_bf069a7c_operator_call(cached->source));
-        if (!cached->resolved)
-            cached->resolved = true;
+        cached->actor = GetAsActor_TESForm(*BSTCachedCalculation_lambda_bf069a7c_operator_call(cached->Functor));
+        if (!cached->hasValue)
+            cached->hasValue = true;
     }
 
     Actor* actor = cached->actor;
     if (actor)
-        _InterlockedIncrement(&actor->refBase.refCount);
+        _InterlockedIncrement(&actor->refBase.m_uiRefCount);
 
     float angle = 0.0f;
     __m128 diff = positionDifference(&actor->position, &pPlayer_2->position);
@@ -180,11 +180,11 @@ int lambda_0369d9403e711b80996fe54eab096c63::operator()() const
 
     if (actor)
     {
-        RefCountBase* refBase = &actor->refBase;
-        const long count = _InterlockedDecrement(&refBase->refCount);
+        BSHandleRefObject* refBase = &actor->refBase;
+        const long count = _InterlockedDecrement(&refBase->m_uiRefCount);
         if ((count & 0x3ff) == 0)
         {
-            typedef void (__fastcall *DestroyFn)(RefCountBase*);
+            typedef void (__fastcall *DestroyFn)(BSHandleRefObject*);
             reinterpret_cast<DestroyFn>(refBase->vtable[1])(refBase);
         }
     }
@@ -221,7 +221,7 @@ struct CachedPercentFloat
 // src: PC_PDB_2019 0x140adc170 (<lambda_41816e3cf5b4b1ecf322eecf32d58851>::operator())
 struct ClampedPercentLambda
 {
-    CachedPercentFloat* cachedValue;
+    CachedPercentFloat* healthActorValuePercentage;
 
     float operator()() const;
 };
@@ -229,9 +229,9 @@ struct ClampedPercentLambda
 // src: PC_PDB_2019 0x140adc170
 float ClampedPercentLambda::operator()() const
 {
-    if (0.0f == cachedValue->Get())
+    if (0.0f == healthActorValuePercentage->Get())
         return 0.0f;
-    float result = cachedValue->Get() * 100.0f;
+    float result = healthActorValuePercentage->Get() * 100.0f;
     if (result > 100.0f)
         return 100.0f;
     return result >= 1.0f ? result : 1.0f;
@@ -252,9 +252,9 @@ float ClampedPercentLambda::operator()() const
 class BSFixedString {
 public:
     // Two handles compare by their interned pointer, not by the characters they spell.
-    bool operator==(const BSFixedString& arOther) const { return m_psz == arOther.m_psz; }
+    bool operator==(const BSFixedString& arOther) const { return pData == arOther.pData; }
 
-    const char* m_psz;
+    const char* pData;
 };
 
 // The payload the enemy health bar displays.  src: PC_PDB_2019 (struct HUDEnemyHealthDisplayData, 24 bytes)
@@ -289,7 +289,7 @@ public:
 
     bool SetValueIfDifferent(const T& arValue);
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -300,7 +300,7 @@ public:
 bool BSTOptional<HUDEnemyHealthDisplayData>::SetValueIfDifferent(const HUDEnemyHealthDisplayData& arValue)
 {
     // An absent value never matches, so the first report always publishes.
-    const int nSame = hasValue && (value == arValue);
+    const int nSame = hasValue && (AlignedBuffer == arValue);
     const unsigned char cSame = static_cast<unsigned char>(nSame);
     const bool bDifferent = (cSame == 0);
     if (bDifferent) {
@@ -340,8 +340,8 @@ struct LockGuard {
 
 struct Obj {
     uint8_t unk00[0x8];
-    Data_adff50 opt8;
-    BSSpinLock lock28;
+    Data_adff50 OptionalValue;
+    BSSpinLock DataLock;
 
     bool TargetFunc(const Data_adff50* rhs);
 };
@@ -350,10 +350,10 @@ extern "C" void BSTOptional_HUDEnemyHealthDisplayData_SetValue(Data_adff50*, con
 extern "C" void BSTValueEventSource_HUDEnemyHealthDisplayEvent_BroadcastEvent(void*);
 
 bool Obj::TargetFunc(const Data_adff50* rhs) {
-    LockGuard guard(&lock28);
-    bool diff = !opt8.Equals(rhs);
+    LockGuard guard(&DataLock);
+    bool diff = !OptionalValue.Equals(rhs);
     if (diff) {
-        BSTOptional_HUDEnemyHealthDisplayData_SetValue(&opt8, rhs);
+        BSTOptional_HUDEnemyHealthDisplayData_SetValue(&OptionalValue, rhs);
         BSTValueEventSource_HUDEnemyHealthDisplayEvent_BroadcastEvent(this);
     }
     return diff;

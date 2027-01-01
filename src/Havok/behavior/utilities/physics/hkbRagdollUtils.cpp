@@ -460,10 +460,10 @@ struct Source {
 struct Context {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_boneIndexToDataIndex;
+    uint64_t m_boneWeights;
+    uint64_t m_poseLocalSpace;
+    uint64_t m_worldFromModel;
 };
 
 void hkbRagdollUtils_driveControllerToPose(Source* source, void* setup, void* instanceSetup, Context* context,
@@ -475,9 +475,9 @@ void hkbRagdollUtils_driveControllerToPose(Source* source, void* setup, void* in
 
     if (*out != 0)
     {
-        context->unk18 = currentWeights;
-        context->unk20 = poseLocal;
-        context->unk28 = worldFromModel;
+        context->m_boneWeights = currentWeights;
+        context->m_poseLocalSpace = poseLocal;
+        context->m_worldFromModel = worldFromModel;
         (*out)->driveToPose(context, f);
     }
 }
@@ -553,10 +553,10 @@ typedef void* hkbRigidBodyHandle;
 
 
 // src: Havok (hkbPropertyValue): an 8-byte property value
-class hkbPropertyValue
+class hkSimplePropertyValue
 {
 public:
-    hkbPropertyValue() {}
+    hkSimplePropertyValue() {}
     float getReal() const
     {
         union
@@ -564,11 +564,11 @@ public:
             unsigned int m_bits;
             float m_real;
         } value;
-        value.m_bits = (unsigned int)m_value;
+        value.m_bits = (unsigned int)m_data;
         return value.m_real;
     }
 
-    unsigned __int64 m_value;
+    unsigned __int64 m_data;
 };
 
 // src: PC_PDB_2019 (hkbRagdollInterface)
@@ -618,7 +618,7 @@ public:
     virtual void getRigidBodyCollisionFilterInfoImpl();
     virtual void setRigidBodyCollisionFilterInfoImpl();
     virtual void disableRigidBodyCollisionImpl();
-    virtual hkbPropertyValue getRigidBodyProperty(hkbRigidBodyHandle body, unsigned int propertyId);     // d0
+    virtual hkSimplePropertyValue getRigidBodyProperty(hkbRigidBodyHandle body, unsigned int propertyId);     // d0
 };
 
 // src: PC_PDB_2019 (hkbRagdollUtils)
@@ -633,7 +633,7 @@ void hkbRagdollUtils::accumulateRagdollBoneCenterOfMassFromModelPose(int boneInd
     hkbRigidBodyHandle body = ragdollInterface.getRigidBodyOfBone(boneIndex);
     if (body)
     {
-        hkbPropertyValue thisMass = physicsInterface.getRigidBodyProperty(body, hkbPhysicsInterface::MASS_PROPERTY);
+        hkSimplePropertyValue thisMass = physicsInterface.getRigidBodyProperty(body, hkbPhysicsInterface::MASS_PROPERTY);
 
         hkVector4f localCom;
         physicsInterface.getRigidBodyCenterOfMassLocal(body, localCom);
@@ -986,10 +986,10 @@ class hkLifoAllocator {
 public:
     void* vtbl;
     void* m_impl;
-    int m_maxSize;
-    void* m_lastFreedBlock;
+    int m_slabSize;
+    void* m_cur;
     void* m_end;
-    void* m_lastAllocedBlock;
+    void* m_firstNonLifoEnd;
 };
 
 // hkLifoAllocator::slowBlockFree is protected, so this toolchain mangles it under a name the
@@ -1008,10 +1008,10 @@ extern "C" void hkLocalBuffer_hkBool_dtor(hkLocalBuffer<hkBool>* pBuffer) {
     hkLifoAllocator* pAllocator = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     const int iAligned = (iSize + 0x0F) & ~0x0F;
 
-    if (iSize <= pAllocator->m_maxSize &&
-        pData + iAligned == pAllocator->m_lastFreedBlock &&
-        pAllocator->m_lastAllocedBlock != pData) {
-        pAllocator->m_lastFreedBlock = pData;
+    if (iSize <= pAllocator->m_slabSize &&
+        pData + iAligned == pAllocator->m_cur &&
+        pAllocator->m_firstNonLifoEnd != pData) {
+        pAllocator->m_cur = pData;
     } else {
         hkLifoAllocator_slowBlockFree(pAllocator, pData, iAligned);
     }

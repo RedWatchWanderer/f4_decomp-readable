@@ -201,7 +201,7 @@ inline void setWriteMode(unsigned mode) {
 
 struct BSSkyShader {
     unsigned char shaderData[0x118];
-    unsigned technique;
+    unsigned uiCurrentTechnique;
     bool SetupTechnique(unsigned mode);
 };
 unsigned BSSkyShaderMacros_GetVertexShaderID(unsigned);
@@ -214,7 +214,7 @@ bool BSSkyShader::SetupTechnique(unsigned auiCurrentPass) {
     unsigned uipsid = BSSkyShaderMacros_GetPixelShaderID(auiCurrentPass);
     bool bok = BSShader_BeginTechnique(this, uivsid, 0, 0, uipsid);
     if (bok) {
-        technique = auiCurrentPass;
+        uiCurrentTechnique = auiCurrentPass;
         setDepthMode(1);
         switch (auiCurrentPass) {
         case 0:
@@ -313,37 +313,37 @@ struct SkyTransform {
     }
 };
 struct __declspec(align(16)) NiTransform {
-    __m128 rotation[3];
-    float x, y, z, scale;
-    NiTransform() : scale(1.0f) {}
+    __m128 m_Rotate[3];
+    float x, y, z, m_fScale;
+    NiTransform() : m_fScale(1.0f) {}
     NiTransform &operator=(const NiTransform &rhs) {
-        rotation[0] = rhs.rotation[0];
-        rotation[1] = rhs.rotation[1];
-        rotation[2] = rhs.rotation[2];
+        m_Rotate[0] = rhs.m_Rotate[0];
+        m_Rotate[1] = rhs.m_Rotate[1];
+        m_Rotate[2] = rhs.m_Rotate[2];
         _mm_store_ps(&x, _mm_load_ps(&rhs.x));
         return *this;
     }
     SkyTransform packed() const {
-        SkyTransform t = {{rotation[0], rotation[1], rotation[2]}, _mm_load_ps(&x)};
+        SkyTransform t = {{m_Rotate[0], m_Rotate[1], m_Rotate[2]}, _mm_load_ps(&x)};
         return t;
     }
 };
 struct BSGeometry {
     char sceneAndLocal[0x70];
     NiTransform m_kWorld;
-    float worldBound[4];
+    float m_kWorldBound[4];
     NiTransform m_kPreviousWorld;
     NiTransform getWorld() const { return m_kWorld; }
     NiTransform getPrevious() const { return m_kPreviousWorld; }
 };
-struct SkyTexture {
+struct NiTexture {
     char textureInfo[0x38];
-    void *rendererTexture;
+    void *pRendererTexture;
 };
 struct SkyProperty {
     char shaderProperty[0x70];
     SkyColor color;
-    SkyTexture *base, *blend;
+    NiTexture *base, *blend;
     char textureState[0x10];
     float blendFactor;
     unsigned short layer;
@@ -352,12 +352,12 @@ struct SkyProperty {
 };
 struct BSRenderPass {
     char linkAndShader[0x10];
-    SkyProperty *property;
-    BSGeometry *geometry;
+    SkyProperty *pShaderProperty;
+    BSGeometry *pGeometry;
 };
 struct BSSkyShader {
     char shaderData[0x118];
-    unsigned technique;
+    unsigned uiCurrentTechnique;
     void SetupGeometry(BSRenderPass *pass);
 };
 struct SkySamplerMask {
@@ -396,9 +396,9 @@ struct SkySettings {
 struct SkyLayout {
     unsigned char slots[0x80];
 };
-struct SkyGroup {
-    void *buffer;
-    float *data;
+struct BSGraphics_ConstantGroup {
+    void *pBuffer;
+    float *pData;
 };
 struct SkyMappedResource {
     void *data;
@@ -425,12 +425,12 @@ extern SkyRenderer *BSGraphics_pDefaultContext;
 extern __declspec(thread) SkyRenderer *BSGraphics_pCurContext;
 extern __declspec(thread) SkyDevice *BSGraphics_pContext;
 extern SkyLayout *BSShader_pCurrentVertexShader, *BSShader_pCurrentPixelShader;
-extern SkyTexture *BSGraphics_gState_pDefaultHeightMap_m_pObject, *BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
+extern NiTexture *BSGraphics_gState_pDefaultHeightMap_m_pObject, *BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
 extern SkySettings *ImageSpaceManager_pInstance;
 extern SkyColor NiColorA_BLACK, BSSkyShader_pSkyColor, BSSkyShader_pSkyColor_1_r, BSSkyShader_pSkyColor_2_r;
 extern void BSGraphics_CheckCurrentThread();
-extern SkyGroup *BSGraphics_Context_GetConstantBuffer_VertexShader(SkyRenderer *, SkyLayout *, unsigned);
-extern SkyGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(SkyRenderer *, SkyLayout *, unsigned);
+extern BSGraphics_ConstantGroup *BSGraphics_Context_GetConstantBuffer_VertexShader(SkyRenderer *, SkyLayout *, unsigned);
+extern BSGraphics_ConstantGroup *BSGraphics_Context_GetConstantBuffer_PixelShader(SkyRenderer *, SkyLayout *, unsigned);
 extern SkyMatrix &DirectX_XMMatrixMultiplyTranspose(SkyMatrix &, const SkyMatrix &, const SkyMatrix &);
 extern SkyCamera *BSShaderManager_GetCurrentAccumulator();
 extern void BSGraphics_Renderer_SetTexture_Interface3DRenderer(SkyShaderManager *, unsigned, void *);
@@ -439,15 +439,15 @@ extern void BSGraphics_Renderer_SetTextureMode(SkyShaderManager *, unsigned, uns
 static inline SkyState &currentState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
-static inline void mapGroup(SkyGroup *group) {
-    if (group->buffer) {
+static inline void mapGroup(BSGraphics_ConstantGroup *group) {
+    if (group->pBuffer) {
         SkyMappedResource mapped;
-        BSGraphics_pContext->methods->Map(BSGraphics_pContext, group->buffer, 0, 4, 0, &mapped);
-        group->data = static_cast<float *>(mapped.data);
+        BSGraphics_pContext->methods->Map(BSGraphics_pContext, group->pBuffer, 0, 4, 0, &mapped);
+        group->pData = static_cast<float *>(mapped.data);
     }
 }
-static inline void bindSkyTexture(unsigned slot, SkyTexture *texture) {
-    BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, slot, texture ? texture->rendererTexture : 0);
+static inline void bindSkyTexture(unsigned slot, NiTexture *texture) {
+    BSGraphics_Renderer_SetTexture_Interface3DRenderer(&BSGraphics_gRenderer, slot, texture ? texture->pRendererTexture : 0);
 }
 
 static inline void storeProjected(SkyMatrix *projected, SkyMatrix value, SkyState &viewState) {
@@ -472,28 +472,28 @@ static inline void finishSkyState(int type) {
 void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     SkyLayout *layout = BSShader_pCurrentVertexShader;
     BSGraphics_CheckCurrentThread();
-    SkyGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
+    BSGraphics_ConstantGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     mapGroup(vertex);
     layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
-    SkyGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
+    BSGraphics_ConstantGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     mapGroup(pixel);
-    unsigned uitechniqueID = technique;
+    unsigned uitechniqueID = uiCurrentTechnique;
     NiTransform worldSource, previousSource;
-    worldSource = apCurrentPass->geometry->getWorld();
-    previousSource = apCurrentPass->geometry->getPrevious();
+    worldSource = apCurrentPass->pGeometry->getWorld();
+    previousSource = apCurrentPass->pGeometry->getPrevious();
     SkyTransform world = worldSource.packed();
     SkyTransform previous = previousSource.packed();
-    SkyProperty *pprop = apCurrentPass->property;
+    SkyProperty *pprop = apCurrentPass->pShaderProperty;
     SkyMatrix *mat0 = 0;
     __m128 *rows = 0;
     __m128 *oldRows = 0;
     if (BSShader_pCurrentVertexShader->slots[0x68] != 255)
-        mat0 = reinterpret_cast<SkyMatrix *>(vertex->data + BSShader_pCurrentVertexShader->slots[0x68]);
+        mat0 = reinterpret_cast<SkyMatrix *>(vertex->pData + BSShader_pCurrentVertexShader->slots[0x68]);
     if (BSShader_pCurrentVertexShader->slots[0x69] != 255)
-        rows = reinterpret_cast<__m128 *>(vertex->data + BSShader_pCurrentVertexShader->slots[0x69]);
+        rows = reinterpret_cast<__m128 *>(vertex->pData + BSShader_pCurrentVertexShader->slots[0x69]);
     if (BSShader_pCurrentVertexShader->slots[0x6d] != 255)
-        oldRows = reinterpret_cast<__m128 *>(vertex->data + BSShader_pCurrentVertexShader->slots[0x6d]);
+        oldRows = reinterpret_cast<__m128 *>(vertex->pData + BSShader_pCurrentVertexShader->slots[0x6d]);
     SkyMatrix relative = world.relativeTo(currentState().origin);
     storeProjected(mat0, relative, currentState());
     if (rows)
@@ -502,7 +502,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         previous.relativeTo(currentState().previousOrigin).storeTransposed3(oldRows);
     unsigned char eyeSlot = BSShader_pCurrentVertexShader->slots[0x6b];
     if (eyeSlot != 255) {
-        float *eye = vertex->data + eyeSlot;
+        float *eye = vertex->pData + eyeSlot;
         const __m128 &origin = currentState().origin;
         __m128 diff = _mm_sub_ps(BSShaderManager_GetCurrentAccumulator()->position, origin);
         eye[0] = diff.m128_f32[0];
@@ -512,13 +512,13 @@ void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     int uitype = pprop->type;
     unsigned char paramsSlot = BSShader_pCurrentPixelShader->slots[0x58];
     if (paramsSlot != 255) {
-        float *params = pixel->data + paramsSlot;
+        float *params = pixel->pData + paramsSlot;
         if (pprop->type == 3) {
             params[0] = pprop->blendFactor;
             if (uitechniqueID == 7 && !pprop->useBlend)
                 params[0] = 1.0f - params[0];
             unsigned char slot = BSShader_pCurrentVertexShader->slots[0x6c];
-            SkyOffset &offset = slot != 255 ? *reinterpret_cast<SkyOffset *>(vertex->data + slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
+            SkyOffset &offset = slot != 255 ? *reinterpret_cast<SkyOffset *>(vertex->pData + slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
             offset = BSSkyShader_pCloudTexCoordOffset[pprop->layer];
         }
         if (uitype != 6 && uitype != 1)
@@ -528,7 +528,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     }
     unsigned char colorsSlot = BSShader_pCurrentVertexShader->slots[0x6a];
     if (colorsSlot != 255) {
-        SkyColor *colors = reinterpret_cast<SkyColor *>(vertex->data + colorsSlot);
+        SkyColor *colors = reinterpret_cast<SkyColor *>(vertex->pData + colorsSlot);
         switch (uitype) {
         case 0: case 1: case 3: case 5: case 6: case 7:
             colors[0] = pprop->color.linear();
@@ -555,19 +555,19 @@ void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         }
     }
     BSGraphics_CheckCurrentThread();
-    if (vertex->buffer)
-        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, vertex->buffer, 0);
-    if (pixel->buffer)
-        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pixel->buffer, 0);
+    if (vertex->pBuffer)
+        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, vertex->pBuffer, 0);
+    if (pixel->pBuffer)
+        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pixel->pBuffer, 0);
     BSGraphics_CheckCurrentThread();
     SkyState &bindings = currentState();
-    if (vertex->buffer != bindings.vertexConstants) {
-        BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &vertex->buffer);
-        bindings.vertexConstants = vertex->buffer;
+    if (vertex->pBuffer != bindings.vertexConstants) {
+        BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &vertex->pBuffer);
+        bindings.vertexConstants = vertex->pBuffer;
     }
-    if (pixel->buffer != bindings.pixelConstants) {
-        BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pixel->buffer);
-        bindings.pixelConstants = pixel->buffer;
+    if (pixel->pBuffer != bindings.pixelConstants) {
+        BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pixel->pBuffer);
+        bindings.pixelConstants = pixel->pBuffer;
     }
     bool applyPrimarySampler = false;
     switch (uitechniqueID) {
@@ -593,7 +593,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
             state.filterMode[0] = 1;
         }
         if (uitechniqueID == 6) {
-            SkyTexture *texture = pprop->blend ? pprop->blend : pprop->base;
+            NiTexture *texture = pprop->blend ? pprop->blend : pprop->base;
             if (texture) {
                 bindSkyTexture(1, texture);
                 BSGraphics_Renderer_SetTextureMode(&BSGraphics_gRenderer, 1, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
@@ -602,7 +602,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         break;
     }
     case 7: {
-        SkyTexture *texture = pprop->base;
+        NiTexture *texture = pprop->base;
         if (pprop->useBlend)
             texture = pprop->blend;
         if (texture)

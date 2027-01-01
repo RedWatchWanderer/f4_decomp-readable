@@ -211,7 +211,7 @@ public:
     unsigned int iRootLevel;
     unsigned int iSegmentedBlockLevel;
     uint8_t pad2c[0x7c];
-    bool bForceVisible;
+    bool bLockedLOD;
 };
 
 // src: PC_PDB_2019 (class and member names)
@@ -307,7 +307,7 @@ void BGSTerrainNode::Update(const NiPoint3& aViewPos, TESObjectCELL* apCurrentCe
         }
         uiChildUpdate = 0x80;
     } else {
-        if (pManager->bForceVisible) {
+        if (pManager->bLockedLOD) {
             bVisStrict = true;
             bVisLoose = true;
         }
@@ -761,13 +761,13 @@ bool BGSTerrainNode::UpdateBlocks(const NiPoint3& aViewPosition, bool abNodeVisi
 // @f4 0x1407c5790  shared/distantterrain/BGSTerrainNode.cpp:545
 namespace ns_BGSTerrainNode_UpdateTrees {
 class BGSTerrainNode;
-struct TreeEntry {
-  char links[12];
-  volatile unsigned control;
+struct BSResource_Entry {
+  char NameID[12];
+  volatile unsigned Ctrl;
   char resourceData[16];
-  BGSDistantTreeBlock *block;
+  BGSDistantTreeBlock *Data;
   bool ready() const {
-    unsigned state = control & 0x70000000;
+    unsigned state = Ctrl & 0x70000000;
     return state == 0x30000000 || state == 0x40000000;
   }
 };
@@ -803,7 +803,7 @@ class BGSTerrainNode {
 public:
   BGSTerrainManager *pManager;
   void *ChunkHandle, *BlockHandle;
-  TreeEntry *TreeHandle;
+  BSResource_Entry *TreeHandle;
   void *MapChunkHandle, *MapBlockHandle;
   BGSTerrainNode *pChildren, *pParent;
   unsigned uiNodeState, uiNodeNumber;
@@ -854,21 +854,21 @@ bool BGSTerrainNode::UpdateTrees(const NiPoint3 &aViewPosition,
           }
         }
       } else if (TreeHandle->ready()) {
-        if (!TreeHandle->block->bAttached) {
-          BGSDistantTreeBlock_Attach(TreeHandle->block);
+        if (!TreeHandle->Data->bAttached) {
+          BGSDistantTreeBlock_Attach(TreeHandle->Data);
           uiNodeState |= 0x2000;
         }
         if (state(13)) {
           if (state(14))
-            BGSDistantTreeBlock_UpdateTreeVisibility(TreeHandle->block);
+            BGSDistantTreeBlock_UpdateTreeVisibility(TreeHandle->Data);
           else
-            TreeHandle->block->bAllVisible = true;
-          BGSDistantTreeBlock_UpdateShaderProperties(TreeHandle->block);
+            TreeHandle->Data->bAllVisible = true;
+          BGSDistantTreeBlock_UpdateShaderProperties(TreeHandle->Data);
           uiNodeState &= ~0x2000;
         }
       }
     } else if (!inRange && TreeHandle && TreeHandle->ready() && !state(14)) {
-      BGSDistantTreeBlock_Detach(TreeHandle->block);
+      BGSDistantTreeBlock_Detach(TreeHandle->Data);
       BSResource_RHandleType_operator_assign_BGSDistantTreeBlock(&TreeHandle, 0);
       {
         TreeCache *cache = &BSTSingletonSDMBase_pinstanceS_BGSBttDB->cache;
@@ -930,12 +930,12 @@ struct ResourceData {
 struct ResourceEntry {
     bool IsLoaded() const
     {
-        uint32_t state = flags & 0x70000000;
+        uint32_t state = Ctrl & 0x70000000;
         return state == 0x30000000 || state == 0x40000000;
     }
 
     uint8_t unknown00[0xc];
-    volatile uint32_t flags;
+    volatile uint32_t Ctrl;
     uint8_t unknown10[0x10];
     ResourceData* data;
 };
@@ -959,11 +959,11 @@ struct BGSTerrainNode {
     void BGSTerrainNode_UnloadData(uint32_t which);
 
     uint64_t pManager;
-    ResourceHandle first;
-    ResourceHandle second;
-    ResourceHandle third;
-    ResourceHandle firstAlternate;
-    ResourceHandle secondAlternate;
+    ResourceHandle ChunkHandle;
+    ResourceHandle BlockHandle;
+    ResourceHandle TreeHandle;
+    ResourceHandle MapChunkHandle;
+    ResourceHandle MapBlockHandle;
     uint8_t unknown30[0x10];
     uint32_t unknownBit : 1;
     uint32_t firstState : 4;
@@ -978,35 +978,35 @@ void BGSTerrainNode::BGSTerrainNode_UnloadData(uint32_t aeDataToUnload)
 {
     MemoryContextScope context(0x51);
     if (aeDataToUnload & 1) {
-        if (priority <= 8 && first.entry && first->IsLoaded()) {
-            BGSTerrainChunk_Detach(first->data);
+        if (priority <= 8 && ChunkHandle.entry && ChunkHandle->IsLoaded()) {
+            BGSTerrainChunk_Detach(ChunkHandle->data);
         }
-        BSResource_RHandleType_operator_assign_BGSTerrainChunk(&first, 0);
+        BSResource_RHandleType_operator_assign_BGSTerrainChunk(&ChunkHandle, 0);
         firstState = 1;
     }
     if (aeDataToUnload & 2) {
-        if (second.entry && second->IsLoaded() && second->data) {
-            BGSDistantObjectBlock_Detach(second->data);
+        if (BlockHandle.entry && BlockHandle->IsLoaded() && BlockHandle->data) {
+            BGSDistantObjectBlock_Detach(BlockHandle->data);
         }
-        BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&second, 0);
+        BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&BlockHandle, 0);
         secondState = 1;
     }
     if (aeDataToUnload & 0x10) {
-        if (priority <= 8 && firstAlternate.entry && firstAlternate->IsLoaded() && firstAlternate->data->firstReady) {
-            BGSTerrainChunk_Detach(firstAlternate->data);
+        if (priority <= 8 && MapChunkHandle.entry && MapChunkHandle->IsLoaded() && MapChunkHandle->data->firstReady) {
+            BGSTerrainChunk_Detach(MapChunkHandle->data);
         }
-        BSResource_RHandleType_operator_assign_BGSTerrainChunk(&firstAlternate, 0);
-        if (secondAlternate.entry && secondAlternate->IsLoaded() && secondAlternate->data->secondReady) {
-            BGSDistantObjectBlock_Detach(secondAlternate->data);
+        BSResource_RHandleType_operator_assign_BGSTerrainChunk(&MapChunkHandle, 0);
+        if (MapBlockHandle.entry && MapBlockHandle->IsLoaded() && MapBlockHandle->data->secondReady) {
+            BGSDistantObjectBlock_Detach(MapBlockHandle->data);
         }
-        BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&secondAlternate, 0);
+        BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&MapBlockHandle, 0);
     }
     if (aeDataToUnload & 4) {
-        if (third.entry && third->IsLoaded()) {
-            BGSDistantTreeBlock_Detach(third->data);
+        if (TreeHandle.entry && TreeHandle->IsLoaded()) {
+            BGSDistantTreeBlock_Detach(TreeHandle->data);
         }
         thirdState = 1;
-        BSResource_RHandleType_operator_assign_BGSDistantTreeBlock(&third, 0);
+        BSResource_RHandleType_operator_assign_BGSDistantTreeBlock(&TreeHandle, 0);
     }
 }
 }   // namespace ns_BGSTerrainNode_UnloadData
@@ -1047,13 +1047,13 @@ public:
   }
   T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
 };
-struct BlockEntry {
-  char resource[12];
-  volatile unsigned flags;
+struct BSResource_Entry {
+  char NameID[12];
+  volatile unsigned Ctrl;
   char fileInfo[16];
-  BGSDistantObjectBlock *object;
+  BGSDistantObjectBlock *Data;
   bool Loaded() const {
-    unsigned state = flags & 0x70000000;
+    unsigned state = Ctrl & 0x70000000;
     return state == 0x30000000 || state == 0x40000000;
   }
 };
@@ -1067,7 +1067,7 @@ class BGSTerrainNode {
 public:
   BGSTerrainManager* pManager;
   void *ChunkHandle;
-  BlockEntry *BlockHandle;
+  BSResource_Entry *BlockHandle;
   void *TreeHandle;
   void *MapChunkHandle;
   void *MapBlockHandle;
@@ -1084,7 +1084,7 @@ private:
 void BGSTerrainNode::UpdateBlockVisibility() {
   if (!BlockHandle || !BlockHandle->Loaded())
     return;
-  BGSDistantObjectBlock *pblock = BlockHandle->object;
+  BGSDistantObjectBlock *pblock = BlockHandle->Data;
   if (!pblock)
     return;
   const bool &active = HasState(14);

@@ -19,23 +19,23 @@ class hkTypeInfoRegistry;
 struct Copier
 {
 	__forceinline Copier(const hkClassNameRegistry* classReg, hkBool32 destroyOnCopy)
-		: m_doneObjectIndex(-1), m_classReg(classReg), m_vtableReg(0), m_pass(1), m_destroyOnCopy(destroyOnCopy)
+		: m_pointerPatchesFromHandle_m_freeChainStart(-1), m_classReg(classReg), m_trackedData(0), m_allocatedOnHeap(1), m_destroyOnCopy(destroyOnCopy)
 	{
 	}
 	~Copier();
 
 	hkObjectResource* toObject(const hkDataObject& src, const hkTypeInfoRegistry* typeReg);
 
-	hkArray<void*> m_allocations;
-	hkArray<void*> m_pendingObjects;
-	hkPointerMap<const void*, void*> m_copyFromOriginal;
-	int m_doneObjectIndex;
-	hkPointerMap<const void*, int> m_classIndexFromName;
-	hkArray<void*> m_exports;
-	hkArray<void*> m_imports;
+	hkArray<void*> m_todos;
+	hkArray<void*> m_pointerPatchesFromHandle_m_valueChain;
+	hkPointerMap<const void*, void*> m_pointerPatchesFromHandle_m_indexMap;
+	int m_pointerPatchesFromHandle_m_freeChainStart;
+	hkPointerMap<const void*, int> m_liveInfoFromHandle;
+	hkArray<void*> m_copyStack;
+	hkArray<void*> m_postFinishObjects;
 	hkRefPtr<const hkClassNameRegistry> m_classReg;
-	hkPackfileData* m_vtableReg;
-	int m_pass;
+	hkPackfileData* m_trackedData;
+	int m_allocatedOnHeap;
 	hkBool32 m_destroyOnCopy;
 };
 
@@ -316,15 +316,15 @@ public:
     struct CopyInfoOut {
         struct Patch { hkDataObject_Handle handle; void* addr; hkBool isVariant, isOwning; };
         struct Allocation { void* m_object; int m_size; };
-        hkArray<Patch, hkContainerTempAllocator> m_patches;
-        hkArray<Allocation, hkContainerTempAllocator> m_allocations;
+        hkArray<Patch, hkContainerTempAllocator> pointersOut;
+        hkArray<Allocation, hkContainerTempAllocator> allocs;
     };
-    hkDataObjectToNative(void* classReg, int flags) : m_classReg(classReg), m_flags(flags) {}
+    hkDataObjectToNative(void* classReg, int flags) : m_classReg(classReg), m_allocatedOnHeap(flags) {}
     hkVariant allocateObject(const hkDataObject& obj, CopyInfoOut& info);
     hkResult fillNativeMembers(void* dst, const hkDataObject& src, CopyInfoOut& info);
 private:
     void* m_classReg;
-    int m_flags;
+    int m_allocatedOnHeap;
 };
 
 extern void hkSerializeMultiMap_clear_hkDataObject_Handle(void *self);
@@ -354,7 +354,7 @@ hkVariant Copier::deepCopyToNative(const hkDataObject& topObj) {
     const hkDataWorld* world = topObj.m_impl->getClass()->getWorld();
     hkDataObjectToNative::CopyInfoOut infoOut;
     hkDataObjectToNative copyToNative(m_classReg, m_allocatedOnHeap);
-    infoOut.m_patches.reserve(32);
+    infoOut.pointersOut.reserve(32);
     hkVariant contents = {0, 0};
     {
         PointerPatch patch = {&contents, true, true};
@@ -379,7 +379,7 @@ hkVariant Copier::deepCopyToNative(const hkDataObject& topObj) {
             return none;
         }
         int size = -1;
-        hkDataObjectToNative::CopyInfoOut::Allocation& last = infoOut.m_allocations[infoOut.m_allocations.getSize() - 1];
+        hkDataObjectToNative::CopyInfoOut::Allocation& last = infoOut.allocs[infoOut.allocs.getSize() - 1];
         if (last.m_object == native.m_object) size = last.m_size;
         markAsDone(curItem, native, size);
         copyToNative.fillNativeMembers(native.m_object, dataObj, infoOut);
@@ -390,8 +390,8 @@ hkVariant Copier::deepCopyToNative(const hkDataObject& topObj) {
             hkVariant none = {0, 0};
             return none;
         }
-        infoOut.m_allocations.clear();
-        infoOut.m_patches.clear();
+        infoOut.allocs.clear();
+        infoOut.pointersOut.clear();
         if (m_destroyOnCopy) dataObj.m_impl->destroy();
     }
     return contents;

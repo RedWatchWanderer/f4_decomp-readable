@@ -36,22 +36,22 @@ public:
 
 class __declspec(align(16)) NiTransform {
 public:
-    NiTransform() : scale(1.0f) {}
+    NiTransform() : m_fScale(1.0f) {}
 
-    float rotation[3][4];
-    NiPoint3 translation;
-    float scale;
+    float m_Rotate[3][4];
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 class NiCamera;
 class NiUpdateData {
 public:
-    NiUpdateData() : time(0.0f), updateTask(nullptr), traversalFlags(0), updatePass(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(nullptr), traversalFlags(0), FadeNodeDepth(0) {}
 
-    float time;
-    NiCamera* updateTask;
+    float fTime;
+    NiCamera* pCamera;
     uint64_t traversalFlags;
-    uint32_t updatePass;
+    uint32_t FadeNodeDepth;
 };
 
 // Scene-object virtual layout: src: modding community (CommonLibF4).
@@ -150,8 +150,8 @@ public:
     virtual void PostAttachUpdate();
     virtual void OnVisible(NiCullingProcess& culler);
 
-    NiNode* parent;
-    NiTransform local;
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
 
 private:
     unsigned char worldAndCullData[0xb0];
@@ -185,10 +185,10 @@ public:
 
     virtual void FixSkinInstances(NiNode* root, bool updateBounds);
 
-    float baseRotation[3][4];
-    BSFaceGenAnimationData* animationData;
-    float lastMorphUpdate;
-    uint16_t faceFlags;
+    float BaseRotation[3][4];
+    BSFaceGenAnimationData* spAnimationData;
+    float fLastTime;
+    uint16_t usFlags;
 };
 
 class BSScrapArrayAllocator {
@@ -257,7 +257,7 @@ public:
     void StoreHeadNodes(NiAVObject* root, BSFaceGenNiNode* head);
 
     unsigned char actorData[0x2f8];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 namespace BGSBodyPartDefs {
@@ -280,10 +280,10 @@ inline NiNode* GetHeadNode(const TESObject& base, NiAVObject* root)
 }
 
 struct HeadPartClothVisitor {
-    BSFaceGenNiNode*& head;
-    const NiTransform& transform;
-    NiAVObject*& model;
-    TESObjectREFR*& reference;
+    BSFaceGenNiNode*& apFaceNode;
+    const NiTransform& refrTransf;
+    NiAVObject*& pobjTemp;
+    TESObjectREFR*& apRef;
 };
 
 enum HeadPartVisitResult { kStop = 0, kContinue = 1 };
@@ -332,18 +332,18 @@ void AttachHeadHelper(const TESNPC* apNPC, BSFaceGenNiNode* apFaceNode, TESObjec
     VisitHeadParts(flattenedHeadPartsA, fn);
 
     if (headBone && pnodeBase) {
-        apFaceNode->faceFlags |= BSFaceGenNiNode::kUpdateMorphs;
-        apFaceNode->faceFlags |= BSFaceGenNiNode::kHeadAttached;
-        apFaceNode->local.translation = NiPoint3_ZERO;
+        apFaceNode->usFlags |= BSFaceGenNiNode::kUpdateMorphs;
+        apFaceNode->usFlags |= BSFaceGenNiNode::kHeadAttached;
+        apFaceNode->m_kLocal.m_Translate = NiPoint3_ZERO;
         pnodeBase->AttachChild(apFaceNode, true);
         apFaceNode->FixSkinInstances(pnodeBase, true);
-        if (BSFaceGenAnimationData* animation = apFaceNode->animationData) {
+        if (BSFaceGenAnimationData* animation = apFaceNode->spAnimationData) {
             animation->ResetCurrentMorphs(0.0f);
         }
         NiUpdateData UpdateData;
         ProcessForwardableRequest(pnodeBase, &UpdateData);
         if (apActor) {
-            if (AIProcess* process = apActor->currentProcess) {
+            if (AIProcess* process = apActor->pCurrentProcess) {
                 process->RefreshClothExtraDataCache(*apActor);
             }
             apActor->StoreHeadNodes(pobjTemp, apFaceNode);

@@ -32,7 +32,7 @@ public:
     };
 
     static hkMonitorStream* getInstancePtr() { return hkMonitorStream__m_instance.getData(); }
-    hkBool memoryAvailable() { return m_end < m_capacityMinusReserve; }
+    hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
     char* getEnd() { return m_end; }
     void setEnd(char* ptr) { m_end = ptr; }
 
@@ -50,7 +50,7 @@ public:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusReserve;
+    char* m_capacityMinus16;
     hkBool m_isBufferAllocatedOnTheHeap;
 };
 
@@ -86,9 +86,9 @@ public:
 struct hclTriangleBuffer
 {
     void* m_bufferStart;
-    hkUint32 m_numTriangles;
+    hkUint32 m_numElements;
     hkUint8 m_stride;
-    hkUint8 m_unk0d;
+    hkUint8 m_use16BitsIndices;
     hkUint16 m_unk0e;
 };
 
@@ -459,7 +459,7 @@ public:
     };
 
     static hkMonitorStream* getInstancePtr() { return hkMonitorStream__m_instance.getData(); }
-    hkBool memoryAvailable() { return m_end < m_capacityMinusReserve; }
+    hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
     char* getEnd() { return m_end; }
     void setEnd(char* ptr) { m_end = ptr; }
 
@@ -477,7 +477,7 @@ public:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusReserve;
+    char* m_capacityMinus16;
     hkBool m_isBufferAllocatedOnTheHeap;
 };
 
@@ -513,9 +513,9 @@ public:
 struct hclTriangleBuffer
 {
     void* m_bufferStart;
-    hkUint32 m_numTriangles;
+    hkUint32 m_numElements;
     hkUint8 m_stride;
-    hkUint8 m_unk0d;
+    hkUint8 m_use16BitsIndices;
     hkUint16 m_unk0e;
 };
 

@@ -224,12 +224,12 @@ namespace hknpExternMeshShapeInternals
         const hknpConvexShape* m_queryShape;                // 18
         const hknpShapeQueryInfo* m_queryShapeInfo;         // 20
         const hknpShapeQueryInfo* m_targetShapeInfo;        // 28
-        const hknpShapeTagCodec* m_shapeTagCodec;           // 30
+        const hknpShapeTagCodec* m_targetShapeTagCodec;           // 30
         const hknpQueryFilterData* m_targetShapeFilterData; // 38
         hkTransformf m_queryToTarget;                        // 40
         bool m_queryAndTargetSwapped;                       // 80
         hknpCollisionQueryCollector* m_collector;           // 88
-        bool m_queryIsPoint;                                // 90
+        bool m_isPoint;                                // 90
     };
 
     struct GetClosestPointsToConvexQueryScaled : public GetClosestPointsToConvexQueryUnscaled
@@ -277,14 +277,14 @@ void hknpExternMeshShapeUtil::getClosestPointsToConvex(hknpCollisionQueryContext
         emsQuery.m_query = &query;
         emsQuery.m_queryShape = convexQueryShape;
         emsQuery.m_queryShapeInfo = &queryShapeInfo;
-        emsQuery.m_shapeTagCodec = queryContext->m_shapeTagCodec;
+        emsQuery.m_targetShapeTagCodec = queryContext->m_shapeTagCodec;
         emsQuery.m_targetShapeFilterData = &targetShapeFilterData;
         emsQuery.m_queryToTarget = queryToTarget;
         emsQuery.m_queryAndTargetSwapped = queryAndTargetSwapped;
         emsQuery.m_collector = collector;
         emsQuery.m_targetShape = targetShape;
         emsQuery.m_targetShapeInfo = &targetShapeInfo;
-        emsQuery.m_queryIsPoint = localQueryAabb.m_min.equal(localQueryAabb.m_max).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()
+        emsQuery.m_isPoint = localQueryAabb.m_min.equal(localQueryAabb.m_max).allAreSet<hkVector4ComparisonMask::MASK_XYZ>()
             && targetShape->m_convexRadius == 0.0f && query.m_shape->m_convexRadius == 0.0f;
 
         if (bvData->hasSimdTree())
@@ -304,14 +304,14 @@ void hknpExternMeshShapeUtil::getClosestPointsToConvex(hknpCollisionQueryContext
         emsQuery.m_query = &query;
         emsQuery.m_queryShape = convexQueryShape;
         emsQuery.m_queryShapeInfo = &queryShapeInfo;
-        emsQuery.m_shapeTagCodec = queryContext->m_shapeTagCodec;
+        emsQuery.m_targetShapeTagCodec = queryContext->m_shapeTagCodec;
         emsQuery.m_targetShapeFilterData = &targetShapeFilterData;
         emsQuery.m_queryToTarget = queryToTarget;
         emsQuery.m_queryAndTargetSwapped = queryAndTargetSwapped;
         emsQuery.m_collector = collector;
         emsQuery.m_targetShape = targetShape;
         emsQuery.m_targetShapeInfo = &targetShapeInfo;
-        emsQuery.m_queryIsPoint = false;
+        emsQuery.m_isPoint = false;
 
         // Compute the query AABB in world space.
         hkTransformf queryToWorldWithScale;

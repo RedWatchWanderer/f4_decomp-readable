@@ -70,10 +70,10 @@ struct Object3;
 class TESQuest;
 struct DialogueItem
 {
-    void* data;
-    uint32_t capacity;
+    void* lResponses_pBuffer;
+    uint32_t lResponses_iAllocSize;
     uint8_t padc[0x4];
-    uint32_t size;
+    uint32_t lResponses_iSize;
     uint8_t pad14[0x4];
     void* pInfo;
     void* pTopic;
@@ -97,9 +97,9 @@ struct StackObj30
     void* m8;
 };
 
-struct StackObj70
+struct ResponseListWrapper
 {
-    void* m0;
+    void* pHead;
 };
 
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -117,10 +117,10 @@ void* DialogueResponse_ctor_TESTopic(void*, void*, void*, void*, void*, void*);
 
 void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo, TESObjectREFR* apSpeaker)
 {
-    StackObj70 lResponseList;
+    ResponseListWrapper lResponseList;
     StackObj30 functor;
     BSTArrayHeapAllocator_ctor(apThis);
-    BSTArrayBase_ctor(&apThis->size);
+    BSTArrayBase_ctor(&apThis->lResponses_iSize);
     apThis->CurrentResponse = 0xffffffff;
     apThis->pInfo = 0;
     apThis->pTopic = 0;
@@ -135,10 +135,10 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTop
         apThis->pTopic = apTopic;
         apThis->pSpeaker = apSpeaker;
         apThis->pQuest = apQuest;
-        lResponseList.m0 = 0;
+        lResponseList.pHead = 0;
         TESTopicInfo_CloneResponseList(apInfo, &lResponseList);
-        Object3* cur = (Object3*)lResponseList.m0;
-        if (lResponseList.m0 != 0)
+        Object3* cur = (Object3*)lResponseList.pHead;
+        if (lResponseList.pHead != 0)
         {
             do
             {
@@ -158,13 +158,13 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTop
                 }
                 functor.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 functor.m8 = apThis;
-                auto t1 = apThis->capacity;
-                int idx = BSTArrayBase_AddUninitialized(&apThis->size, &functor, t1, 8);
+                auto t1 = apThis->lResponses_iAllocSize;
+                int idx = BSTArrayBase_AddUninitialized(&apThis->lResponses_iSize, &functor, t1, 8);
                 functor.m0 = &BSTArrayBase_IAllocatorFunctor_vftable;
                 if (idx != -1)
                 {
                     unsigned int pos = (unsigned int)idx;
-                    void** slot = &((void**)apThis->data)[pos];
+                    void** slot = &((void**)apThis->lResponses_pBuffer)[pos];
                     if (slot != 0)
                     {
                         *slot = tESTopic;
@@ -173,7 +173,7 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTop
                 cur = (Object3*)cur->m8;
             } while (cur != 0);
         }
-        if (apThis->size != 0)
+        if (apThis->lResponses_iSize != 0)
         {
             apThis->CurrentResponse = 0;
         }
@@ -193,18 +193,18 @@ struct Array {
     BSTArrayBase base;
 };
 
-struct Obj {
-    Array arr;
-    uint64_t f18;
-    uint64_t f20;
-    uint64_t f28;
-    uint64_t f30;
-    volatile int32_t f38;
-    uint8_t f3c;
-    uint8_t f3d;
-    uint8_t f3e;
+struct DialogueItem {
+    Array lResponses;
+    uint64_t pInfo;
+    uint64_t pTopic;
+    uint64_t pQuest;
+    uint64_t pSpeaker;
+    volatile int32_t CurrentResponse;
+    uint8_t bEndResponse;
+    uint8_t bCanSkip;
+    uint8_t bSubtitle;
 
-    Obj& assign(Obj& other);
+    DialogueItem& assign(DialogueItem& other);
 };
 
 static inline void swap32(uint32_t& a, uint32_t& b)
@@ -221,30 +221,30 @@ static inline void swapPtr(void*& a, void*& b)
     b = t;
 }
 
-Obj& Obj::assign(Obj& aRhs)
+DialogueItem& DialogueItem::assign(DialogueItem& aRhs)
 {
-    BSTArrayHeapAllocator_ctor(&arr.alloc);
-    BSTArrayBase_ctor(&arr.base);
-    f18 = aRhs.f18;
-    f20 = aRhs.f20;
-    f28 = aRhs.f28;
-    f30 = aRhs.f30;
-    f38 = aRhs.f38;
-    f3c = aRhs.f3c;
-    f3d = aRhs.f3d;
-    f3e = aRhs.f3e;
+    BSTArrayHeapAllocator_ctor(&lResponses.alloc);
+    BSTArrayBase_ctor(&lResponses.base);
+    pInfo = aRhs.pInfo;
+    pTopic = aRhs.pTopic;
+    pQuest = aRhs.pQuest;
+    pSpeaker = aRhs.pSpeaker;
+    CurrentResponse = aRhs.CurrentResponse;
+    bEndResponse = aRhs.bEndResponse;
+    bCanSkip = aRhs.bCanSkip;
+    bSubtitle = aRhs.bSubtitle;
 
-    swap32(arr.base.size, aRhs.arr.base.size);
-    swap32(arr.alloc.capacity, aRhs.arr.alloc.capacity);
-    swapPtr(arr.alloc.data, aRhs.arr.alloc.data);
+    swap32(lResponses.base.size, aRhs.lResponses.base.size);
+    swap32(lResponses.alloc.capacity, aRhs.lResponses.alloc.capacity);
+    swapPtr(lResponses.alloc.data, aRhs.lResponses.alloc.data);
 
-    aRhs.f18 = 0;
-    aRhs.f20 = 0;
-    aRhs.f28 = 0;
-    aRhs.f3c = 0;
-    aRhs.f3d = 0;
-    aRhs.f3e = 0;
-    aRhs.f38 = -1;
+    aRhs.pInfo = 0;
+    aRhs.pTopic = 0;
+    aRhs.pQuest = 0;
+    aRhs.bEndResponse = 0;
+    aRhs.bCanSkip = 0;
+    aRhs.bSubtitle = 0;
+    aRhs.CurrentResponse = -1;
 
     return *this;
 }
@@ -278,19 +278,19 @@ extern "C" void DialogueItem_dtor(DialogueItem* self)
 
 // @f4 0x140ca0ae0  game/dialogue/DialogueItem.cpp:122
 struct Record {
-    uint64_t unk00;
-    uint32_t unk08;
+    uint64_t lResponses_pBuffer;
+    uint32_t lResponses_iAllocSize;
     uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t lResponses_iSize;
     uint32_t unk14;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint32_t unk38;
-    uint8_t unk3c;
-    uint8_t unk3d;
-    uint8_t unk3e;
+    uint64_t pInfo;
+    uint64_t pTopic;
+    uint64_t pQuest;
+    uint64_t pSpeaker;
+    uint32_t CurrentResponse;
+    uint8_t bEndResponse;
+    uint8_t bCanSkip;
+    uint8_t bSubtitle;
 };
 
 template <class T>
@@ -303,28 +303,28 @@ static inline void Swap(T& a, T& b)
 
 Record* DialogueItem_operator_assign(Record* self, Record* aRhs)
 {
-    Swap(aRhs->unk10, self->unk10);
-    Swap(aRhs->unk08, self->unk08);
-    Swap(aRhs->unk00, self->unk00);
-    Swap(aRhs->unk18, self->unk18);
-    Swap(aRhs->unk20, self->unk20);
-    Swap(aRhs->unk28, self->unk28);
-    Swap(aRhs->unk30, self->unk30);
-    Swap(aRhs->unk38, self->unk38);
-    Swap(aRhs->unk3c, self->unk3c);
-    Swap(aRhs->unk3d, self->unk3d);
-    Swap(aRhs->unk3e, self->unk3e);
+    Swap(aRhs->lResponses_iSize, self->lResponses_iSize);
+    Swap(aRhs->lResponses_iAllocSize, self->lResponses_iAllocSize);
+    Swap(aRhs->lResponses_pBuffer, self->lResponses_pBuffer);
+    Swap(aRhs->pInfo, self->pInfo);
+    Swap(aRhs->pTopic, self->pTopic);
+    Swap(aRhs->pQuest, self->pQuest);
+    Swap(aRhs->pSpeaker, self->pSpeaker);
+    Swap(aRhs->CurrentResponse, self->CurrentResponse);
+    Swap(aRhs->bEndResponse, self->bEndResponse);
+    Swap(aRhs->bCanSkip, self->bCanSkip);
+    Swap(aRhs->bSubtitle, self->bSubtitle);
     return self;
 }
 
 // @f4 0x140ca0ba0  game/dialogue/DialogueItem.cpp:140
 struct Iter {
-    void** data; char pad[8]; unsigned int count; char pad2[0x24]; unsigned int index;
+    void** lResponses_pBuffer; char pad[8]; unsigned int lResponses_iSize; char pad2[0x24]; unsigned int CurrentResponse;
     bool DialogueItem_FirstResponse();
 };
 bool Iter::DialogueItem_FirstResponse() {
-    index = 0;
-    return count != 0 && *data != 0;
+    CurrentResponse = 0;
+    return lResponses_iSize != 0 && *lResponses_pBuffer != 0;
 }
 
 // @f4 0x140ca0bd0  game/dialogue/DialogueItem.cpp:151
@@ -351,14 +351,14 @@ struct DialogueItem_HasNextResponse_List
     bool DialogueItem_HasNextResponse() const;
 
     uint8_t  unk00[0x10];
-    uint32_t size;   // 0x10
+    uint32_t lResponses_iSize;   // 0x10
     uint8_t  unk14[0x24];
-    uint32_t cursor; // 0x38
+    uint32_t CurrentResponse; // 0x38
 };
 
 bool DialogueItem_HasNextResponse_List::DialogueItem_HasNextResponse() const
 {
-    if (size && cursor < size - 1)
+    if (lResponses_iSize && CurrentResponse < lResponses_iSize - 1)
         return true;
     return false;
 }
@@ -369,18 +369,18 @@ struct DialogueItem_GetCurrentResponse_List
 {
     void* DialogueItem_GetCurrentResponse() const;
 
-    void**   data;   // 0x00
+    void**   lResponses_pBuffer;   // 0x00
     uint64_t unk08;
-    uint32_t size;   // 0x10
+    uint32_t lResponses_iSize;   // 0x10
     uint8_t  unk14[0x24];
-    uint32_t cursor; // 0x38
+    uint32_t CurrentResponse; // 0x38
 };
 
 // The item at the cursor, or NULL past the end.
 void* DialogueItem_GetCurrentResponse_List::DialogueItem_GetCurrentResponse() const
 {
-    if (cursor < size)
-        return data[cursor];
+    if (CurrentResponse < lResponses_iSize)
+        return lResponses_pBuffer[CurrentResponse];
     return NULL;
 }
 
@@ -433,7 +433,7 @@ namespace ns_DialogueItem_RunStartSceneOnEndResult {
 struct TESObjectREFR
 {
     uint8_t pad00[0x28];
-    uint32_t refCount;      // 0x28
+    uint32_t m_uiRefCount;      // 0x28
 };
 
 struct Target;
@@ -448,7 +448,7 @@ struct DialogueItem
     uint8_t pad00[0x18];
     Target* pInfo;   // 0x18
     uint8_t pad20[0x10];
-    TESObjectREFR* ref;         // 0x30
+    TESObjectREFR* pSpeaker;         // 0x30
 
     void DialogueItem_RunStartSceneOnEndResult();
 };
@@ -458,10 +458,10 @@ void DialogueItem::DialogueItem_RunStartSceneOnEndResult()
     if (pInfo)
     {
         uint32_t handle;
-        if (ref && (ref->refCount & 0x3ff) == 0)
+        if (pSpeaker && (pSpeaker->m_uiRefCount & 0x3ff) == 0)
             handle = BSUntypedPointerHandle_21_5_hNull;
         else
-            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&handle, ref);
+            BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&handle, pSpeaker);
         TESTopicInfo_StartSceneOnEnd(pInfo, &handle);
     }
 }
@@ -470,31 +470,31 @@ void DialogueItem::DialogueItem_RunStartSceneOnEndResult()
 // @f4 0x140ca0d30  game/dialogue/DialogueItem.cpp:188
 struct SearchArray
 {
-    void** entries;
+    void** lResponses_pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t lResponses_iSize;
     uint8_t unknown014[0x24];
-    uint32_t found;
+    uint32_t CurrentResponse;
 };
 
 void DialogueItem_SetCurrentResponse(SearchArray* array, void* target)
 {
     if (target != 0)
     {
-        uint32_t count = array->count;
+        uint32_t count = array->lResponses_iSize;
         int index = -1;
         uint32_t i = 0;
         for (; i < count && index == -1; ++i)
         {
-            if (array->entries[i] == target)
+            if (array->lResponses_pBuffer[i] == target)
                 index = i;
         }
         if (index != -1)
-            array->found = index;
+            array->CurrentResponse = index;
     }
     else
     {
-        array->found = 0xffffffff;
+        array->CurrentResponse = 0xffffffff;
     }
 }
 
@@ -521,18 +521,18 @@ int DialogueItem::GetDialogueResponseIndex(DialogueResponse* target) {
 struct TargetStruct
 {
     uint8_t unk00[0x10];
-    uint32_t unk10;
+    uint32_t lResponses_iSize;
     uint8_t unk14[0x20];
     uint32_t unk34;
-    uint32_t unk38;
+    uint32_t CurrentResponse;
 };
 
 extern "C" bool DialogueItem_QOnLastResponse(TargetStruct* self)
 {
-    uint32_t val = self->unk10;
+    uint32_t val = self->lResponses_iSize;
     if (val != 0)
     {
-        if (self->unk38 == (val - 1))
+        if (self->CurrentResponse == (val - 1))
         {
             return true;
         }
@@ -546,18 +546,18 @@ extern "C" bool DialogueItem_QOnLastResponse(TargetStruct* self)
 // idle/teleport step may run; the layout is its own (non-shared) state block.
 struct PredicateState
 {
-    void** m_ppOwner;          // 0x00
+    void** lResponses_pBuffer;          // 0x00
     uint8_t m_auGap08[8];      // 0x08
-    uint32_t m_uiFlags10;      // 0x10
+    uint32_t lResponses_iSize;      // 0x10
     uint8_t m_auGap14[0x24];   // 0x14
-    uint32_t m_uiFlags38;      // 0x38
+    uint32_t CurrentResponse;      // 0x38
 };
 
 bool DialogueItem_QSpeakingFirstResponse(PredicateState* self)
 {
-    return self->m_uiFlags10 != 0
-        && self->m_uiFlags38 == 0
-        && *self->m_ppOwner != 0;
+    return self->lResponses_iSize != 0
+        && self->CurrentResponse == 0
+        && *self->lResponses_pBuffer != 0;
 }
 
 // @f4 0x140ca0e50  game/dialogue/DialogueItem.cpp:241
@@ -601,20 +601,20 @@ public:
     template <class T>
     void WriteValue(T value)
     {
-        const uint32_t size = m_size + sizeof(T);
-        if (size > m_capacity)
+        const uint32_t size = iBufferPosition + sizeof(T);
+        if (size > iBufferSize)
             ExpandBuffer(size);
-        *(T*)(m_buffer + m_size) = value;
-        m_size = size;
+        *(T*)(Buffer + iBufferPosition) = value;
+        iBufferPosition = size;
     }
 
 protected:
     void ExpandBuffer(uint32_t size);
 
 public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 
 
@@ -848,28 +848,28 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 // Registers an object with a table.  src: reasoned name
 extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* table, void* object);
 
-struct FlagsObject {
-    unsigned int unk00;
-    unsigned int unk04;
-    unsigned int unk08;
-    volatile unsigned int flags;
+struct BSResource_Entry {
+    unsigned int NameID_uiFile;
+    unsigned int NameID_uiExt;
+    unsigned int NameID_uiDir;
+    volatile unsigned int Ctrl;
 };
 
-struct ObjectHolder {
-    FlagsObject* object;
+struct BSResource_RHandleType {
+    BSResource_Entry* pEntry;
 };
 
 // Registers the object with the global table when its category bits are one of
 // the two handled values, then reports the shared flags word was consulted.
-bool DialogueItem_lambda_792f130f_operator_call(void* self, ObjectHolder* aHandle)
+bool DialogueItem_lambda_792f130f_operator_call(void* self, BSResource_RHandleType* aHandle)
 {
-    FlagsObject* object = aHandle->object;
+    BSResource_Entry* object = aHandle->pEntry;
     void* table = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    unsigned int flags = object->flags;
+    unsigned int flags = object->Ctrl;
     unsigned int category = flags & 0x70000000u;
     if (category == 0x10000000u || category == 0x20000000u) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB((char*)table + 0x100, object);
-        return object->flags || true;
+        return object->Ctrl || true;
     }
     return true;
 }
@@ -997,17 +997,17 @@ int32_t Find_DialogueResponse(BSTPointerArray* array, void* const* key, uint32_t
 
 // @f4 0x140ca1580  bscore/bstarrayalg.h:220
 namespace ns_Find_DialogueResponse_BSTArrayHeapAllocator_DialogueResponse {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_DialogueResponse_ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_DialogueResponse_BSTArrayHeapAllocator_DialogueResponse(PointerArray* arArray, void* const& arValue)
+int32_t Find_DialogueResponse_BSTArrayHeapAllocator_DialogueResponse(BSTArray_DialogueResponse_ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }

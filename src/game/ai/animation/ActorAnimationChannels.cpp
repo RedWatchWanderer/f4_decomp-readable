@@ -95,15 +95,15 @@ int32_t ActorAnimationChannels_lambda_fc91e28d_operator_call(void** owner)
 namespace ns_ActorSpeedChannel_Actor_float_ctor {
 struct Object
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int LastSpeed;
+	unsigned int fScale;
 };
 
 
 Object* ActorSpeedChannel_Actor_float_ctor(Object* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u4 = 0x3f800000;
+	apThis->LastSpeed = 0;
+	apThis->fScale = 0x3f800000;
 	return apThis;
 }
 }   // namespace ns_ActorSpeedChannel_Actor_float_ctor
@@ -205,12 +205,12 @@ void ActorRollChannel_Actor_float_operator_call(void* a, void* b, void* c, Scale
 // @f4 0x140f62b30  game/ai/animation/ActorAnimationChannels.cpp:164
 namespace ns_ActorTurnDeltaChannel_Actor_float_ctor {
 struct Integer {
-    int value;
+    int LastTurnDelta;
 };
 
 Integer* ActorTurnDeltaChannel_Actor_float_ctor(Integer* integer)
 {
-    integer->value = 0;
+    integer->LastTurnDelta = 0;
     return integer;
 }
 }   // namespace ns_ActorTurnDeltaChannel_Actor_float_ctor
@@ -270,17 +270,17 @@ void ActorPitchDeltaChannel_Actor_float_operator_call(void* a, void* b, void* c,
 
 // @f4 0x140f62d00  game/ai/animation/ActorAnimationChannels.cpp:227
 namespace ns_ActorDirectionChannel_Actor_float_ctor {
-struct Object
+struct ActorDirectionChannel_Actor_float
 {
-	unsigned int u0;
-	unsigned char u4;
+	unsigned int LastDirection;
+	unsigned char bLastFrozen;
 };
 
 
-Object* ActorDirectionChannel_Actor_float_ctor(Object* apThis)
+ActorDirectionChannel_Actor_float* ActorDirectionChannel_Actor_float_ctor(ActorDirectionChannel_Actor_float* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u4 = 0;
+	apThis->LastDirection = 0;
+	apThis->bLastFrozen = 0;
 	return apThis;
 }
 }   // namespace ns_ActorDirectionChannel_Actor_float_ctor
@@ -446,17 +446,17 @@ void ActorDirectionChannel_Actor_float_Reset(uint32_t* target, Actor* arActorC)
 
 // @f4 0x140f62fa0  game/ai/animation/ActorAnimationChannels.cpp:283
 namespace ns_ActorDirectionDegreesChannel_Actor_float_ctor {
-struct Object
+struct ActorDirectionDegreesChannel_Actor_float
 {
-	unsigned int u0;
-	unsigned char u4;
+	unsigned int LastDirection;
+	unsigned char bLastFrozen;
 };
 
 
-Object* ActorDirectionDegreesChannel_Actor_float_ctor(Object* apThis)
+ActorDirectionDegreesChannel_Actor_float* ActorDirectionDegreesChannel_Actor_float_ctor(ActorDirectionDegreesChannel_Actor_float* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u4 = 0;
+	apThis->LastDirection = 0;
+	apThis->bLastFrozen = 0;
 	return apThis;
 }
 }   // namespace ns_ActorDirectionDegreesChannel_Actor_float_ctor
@@ -613,7 +613,7 @@ namespace ns_HandleWeaponSpeedChannel {
 struct BGSObjectInstanceT
 {
     uint8_t pad0[8];
-    void* object;
+    void* spInstanceData;
 };
 
 struct TBO_InstanceData
@@ -637,7 +637,7 @@ void HandleWeaponSpeedChannel(BGSEquipIndex aEquipIndex, Actor const& arActorC, 
     BGSObjectInstanceT weapon;
     Actor_GetCurrentWeapon(arActorC, &weapon, aEquipIndex);
     float value = CombatFormulas_CalcWeaponAnimationSpeed(arActorC, &weapon, aEquipIndex);
-    TBO_InstanceData* counted = (TBO_InstanceData *)(weapon.object);
+    TBO_InstanceData* counted = (TBO_InstanceData *)(weapon.spInstanceData);
     arfVal = value;
     if (counted != 0 && _InterlockedDecrement(&counted->uiRefCount) == 0)
         counted->Release(1);
@@ -650,29 +650,29 @@ namespace ns_ActorWeaponSpeedChannel_Actor_float_operator_call {
 struct TBO_InstanceData
 {
     virtual void* Delete(uint32_t flags);
-    volatile long refCount;                 // 0x08
+    volatile long uiRefCount;                 // 0x08
 };
 
-struct WeaponInstance
+struct BGSObjectInstanceT_TESObjectWEAP
 {
-    void* object;                           // 0x00
-    TBO_InstanceData* extra;               // 0x08
+    void* pObject;                           // 0x00
+    TBO_InstanceData* spInstanceData;               // 0x08
 
-    ~WeaponInstance() throw()
+    ~BGSObjectInstanceT_TESObjectWEAP() throw()
     {
-        TBO_InstanceData* counted = extra;
-        if (counted && _InterlockedDecrement(&counted->refCount) == 0)
+        TBO_InstanceData* counted = spInstanceData;
+        if (counted && _InterlockedDecrement(&counted->uiRefCount) == 0)
             counted->Delete(1);
     }
 };
 
 struct EquipIndex
 {
-    uint32_t index;
+    uint32_t uiIndex;
 };
 
-WeaponInstance* Actor_GetCurrentWeapon(const Actor* actor, WeaponInstance* result, EquipIndex slot) throw();
-float CombatFormulas_CalcWeaponAnimationSpeed(const Actor* actor, const WeaponInstance* weapon, EquipIndex slot) throw();
+BGSObjectInstanceT_TESObjectWEAP* Actor_GetCurrentWeapon(const Actor* actor, BGSObjectInstanceT_TESObjectWEAP* result, EquipIndex slot) throw();
+float CombatFormulas_CalcWeaponAnimationSpeed(const Actor* actor, const BGSObjectInstanceT_TESObjectWEAP* weapon, EquipIndex slot) throw();
 
 class Channel
 {
@@ -683,7 +683,7 @@ public:
 void Channel::ActorWeaponSpeedChannel_Actor_float_operator_call(const void* animationName, bool flag, const Actor& arActorC, float& arfVal)
 {
     EquipIndex slot = { 0 };
-    WeaponInstance weapon;
+    BGSObjectInstanceT_TESObjectWEAP weapon;
     Actor_GetCurrentWeapon(&arActorC, &weapon, slot);
     arfVal = CombatFormulas_CalcWeaponAnimationSpeed(&arActorC, &weapon, slot);
 }
@@ -871,7 +871,7 @@ void* Actor_GetCharController(void* object);
 struct Transform
 {
     uint8_t unk000[0x280];
-    __declspec(align(16)) float components[4];
+    __declspec(align(16)) float SurfaceInfo_m_surfaceNormal[4];
 };
 
 void ActorCCNormDotUpChannel_Actor_float_operator_call(void* unused1, void* unused2, void* unused3, void* arActorC, float* arfUpDotNorm)
@@ -879,7 +879,7 @@ void ActorCCNormDotUpChannel_Actor_float_operator_call(void* unused1, void* unus
     Transform* pcon = (Transform*)Actor_GetCharController(arActorC);
     if (pcon)
     {
-        __m128 scaled = _mm_mul_ps(*(__m128*)pcon->components, *(__m128*)bhkCharacterController_UpVecSC);
+        __m128 scaled = _mm_mul_ps(*(__m128*)pcon->SurfaceInfo_m_surfaceNormal, *(__m128*)bhkCharacterController_UpVecSC);
         __m128 sumYX = _mm_add_ps(_mm_shuffle_ps(scaled, scaled, 0x55), _mm_shuffle_ps(scaled, scaled, 0));
         __m128 total = _mm_add_ps(sumYX, _mm_shuffle_ps(scaled, scaled, 0xaa));
         _mm_store_ss(arfUpDotNorm, total);
@@ -896,11 +896,11 @@ namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_operator_call {
 
 float RotationSpeedQuadraticSmoother(float current, float target, float* p0, float* p1, float a, float b, float c) throw();
 
-struct Obj
+struct ActorMovementDeltaSmoothedChannel_Actor_float
 {
     virtual void v0();
     virtual float Compute(void* arg);
-    float value;        // 0x08
+    float LastMovementDelta;        // 0x08
     float ZeroOutMovementDeltaStart;
     float ZeroOutTime;
     float DampenMaxSpeedC;
@@ -910,15 +910,15 @@ struct Obj
     void ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* arg, float* out);
 };
 
-void Obj::ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* arActorC, float* arfVariableToSet)
+void ActorMovementDeltaSmoothedChannel_Actor_float::ActorMovementDeltaSmoothedChannel_Actor_float_operator_call(void* unused1, void* unused2, void* arActorC, float* arfVariableToSet)
 {
     float fmovementDelta = Compute(arActorC);
-    float result = RotationSpeedQuadraticSmoother(value, fmovementDelta, &ZeroOutMovementDeltaStart, &ZeroOutTime, DampenMaxSpeedC, DampenMaxAccelC, DampenBlendOutTimeC);
+    float result = RotationSpeedQuadraticSmoother(LastMovementDelta, fmovementDelta, &ZeroOutMovementDeltaStart, &ZeroOutTime, DampenMaxSpeedC, DampenMaxAccelC, DampenBlendOutTimeC);
     *arfVariableToSet = result;
     float a = result < 0.0f ? -result : result;
     if (!(a >= 1.0f))
         *arfVariableToSet = 0.0f;
-    value = *arfVariableToSet;
+    LastMovementDelta = *arfVariableToSet;
 }
 }   // namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_operator_call
 
@@ -986,11 +986,11 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 
 // @f4 0x140f63750  game/ai/animation/ActorAnimationChannels.cpp:522
 namespace ns_ActorSpeedSmoothedChannel_Actor_float_Reset {
-struct ActorSpeedSmoothedChannel_Actor { char pad00[0x20]; float fScale; };   // the members used here
+struct ActorSpeedSmoothedChannel_Actor_float { char pad00[0x20]; float fScale; };   // the members used here
 
 float TESObjectREFR_GetScale(uint64_t);
 
-float ActorSpeedSmoothedChannel_Actor_float_Reset(ActorSpeedSmoothedChannel_Actor* self, uint64_t arActorC)
+float ActorSpeedSmoothedChannel_Actor_float_Reset(ActorSpeedSmoothedChannel_Actor_float* self, uint64_t arActorC)
 {
     const float callResult121 = TESObjectREFR_GetScale(arActorC);
     const float value171 = 1.1920929e-07f;
@@ -1004,18 +1004,18 @@ float ActorSpeedSmoothedChannel_Actor_float_Reset(ActorSpeedSmoothedChannel_Acto
 
 // @f4 0x140f63790  game/ai/animation/ActorAnimationChannels.cpp:532
 namespace ns_ActorSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta {
-struct ScaledResultOwner {
+struct ActorSpeedSmoothedChannel_Actor_float {
     uint8_t unk00[0x20];
-    float scale;   // 20
+    float fScale;   // 20
 };
 
 class ScaledResultSource;
 float Actor_GetDesiredSpeed(ScaledResultSource* source);   // the value scaled
 
 // src: the function's name is not known. Returns Actor_GetDesiredSpeed(second argument) times the owner's +0x20 scale.
-float ActorSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta(ScaledResultOwner* owner, ScaledResultSource* arActorC)
+float ActorSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta(ActorSpeedSmoothedChannel_Actor_float* owner, ScaledResultSource* arActorC)
 {
-    return Actor_GetDesiredSpeed(arActorC) * owner->scale;
+    return Actor_GetDesiredSpeed(arActorC) * owner->fScale;
 }
 }   // namespace ns_ActorSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta
 
@@ -1034,20 +1034,20 @@ struct PlayerFirstSpeedSmoothedChannel
 {
     const void* const* vtable;  // 00
     uint64_t current;           // 08
-    float value;                // 10
-    float smoothRate;           // 14
-    float minDelta;             // 18
-    float maxDelta;             // 1C
-    float scale;                // 20
+    float ZeroOutTime;                // 10
+    float DampenMaxSpeedC;           // 14
+    float DampenMaxAccelC;             // 18
+    float DampenBlendOutTimeC;             // 1C
+    float fScale;                // 20
 
     void InitSmoothing(float rate, float minimum, float maximum)
     {
         current = 0;
-        value = 0.0f;
-        smoothRate = rate;
-        minDelta = minimum;
-        maxDelta = maximum;
-        scale = 1.0f;
+        ZeroOutTime = 0.0f;
+        DampenMaxSpeedC = rate;
+        DampenMaxAccelC = minimum;
+        DampenBlendOutTimeC = maximum;
+        fScale = 1.0f;
     }
 
     PlayerFirstSpeedSmoothedChannel* PlayerFirstSpeedSmoothedChannel_Actor_float_ctor();
@@ -1081,11 +1081,11 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 
 // @f4 0x140f63830  game/ai/animation/ActorAnimationChannels.cpp:547
 namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_Reset {
-struct PlayerFirstSpeedSmoothedChannel_Actor { char pad00[0x20]; float fScale; };   // the members used here
+struct PlayerFirstSpeedSmoothedChannel_Actor_float { char pad00[0x20]; float fScale; };   // the members used here
 
 float TESObjectREFR_GetScale(uint64_t);
 
-float PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(PlayerFirstSpeedSmoothedChannel_Actor* self, uint64_t arActorC)
+float PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(PlayerFirstSpeedSmoothedChannel_Actor_float* self, uint64_t arActorC)
 {
     const float callResult121 = TESObjectREFR_GetScale(arActorC);
     const float value171 = 1.1920929e-07f;
@@ -1099,18 +1099,18 @@ float PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(PlayerFirstSpeedSmoothed
 
 // @f4 0x140f63870  game/ai/animation/ActorAnimationChannels.cpp:557
 namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta {
-struct ScaledResultOwner {
+struct PlayerFirstSpeedSmoothedChannel_Actor_float {
     uint8_t unk00[0x20];
-    float scale;   // 20
+    float fScale;   // 20
 };
 
 class ScaledResultSource;
 float Actor_GetDesiredSpeed(ScaledResultSource* source);   // the value scaled
 
 // src: the function's name is not known. Returns Actor_GetDesiredSpeed(second argument) times the owner's +0x20 scale.
-float PlayerFirstSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta(ScaledResultOwner* owner, ScaledResultSource* arActorC)
+float PlayerFirstSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta(PlayerFirstSpeedSmoothedChannel_Actor_float* owner, ScaledResultSource* arActorC)
 {
-    return Actor_GetDesiredSpeed(arActorC) * owner->scale;
+    return Actor_GetDesiredSpeed(arActorC) * owner->fScale;
 }
 }   // namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_GetCurrentMovementDelta
 
@@ -1157,10 +1157,10 @@ void ConstructActorMovementDeltaSmoothedChannel_Actor_float(ActorMovementDeltaSm
 
 // @f4 0x140f63910  game/ai/animation/ActorAnimationChannels.cpp:575
 namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta {
-struct Result
+struct NiPoint3
 {
     uint8_t unknown000[0x8];
-    float value;
+    float z;
 };
 
 struct IMovementState
@@ -1173,7 +1173,7 @@ struct IMovementState
     virtual void DoGetMovementSpeed();
     virtual void DoGetAnimationSpeed();
     virtual void DoGetCurrentSpeed();
-    virtual void DoGetRotationSpeed(Result* result);
+    virtual void DoGetRotationSpeed(NiPoint3* result);
 };
 
 struct Actor
@@ -1186,10 +1186,10 @@ extern float RAD_TO_DEG_ActorAnimationChannels;
 
 float ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* context, Actor* arActorC)
 {
-    Result currentRotationSpeed;
-    Result* resultPointer = &currentRotationSpeed;
+    NiPoint3 currentRotationSpeed;
+    NiPoint3* resultPointer = &currentRotationSpeed;
     arActorC->subObject.DoGetRotationSpeed(resultPointer);
-    return -(RAD_TO_DEG_ActorAnimationChannels * currentRotationSpeed.value);
+    return -(RAD_TO_DEG_ActorAnimationChannels * currentRotationSpeed.z);
 }
 }   // namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta
 
@@ -1248,45 +1248,45 @@ float PlayerPitchDeltaSmoothedChannel_Actor_float_GetCurrentMovementDelta(void* 
 // @f4 0x140f639e0  game/ai/animation/ActorAnimationChannels.cpp:601
 namespace ns_PlayerDirectionSmoothedChannel_Actor_float_ctor {
 struct Integer {
-    int value;
+    int LastDirection;
 };
 
 Integer* PlayerDirectionSmoothedChannel_Actor_float_ctor(Integer* integer)
 {
-    integer->value = 0;
+    integer->LastDirection = 0;
     return integer;
 }
 }   // namespace ns_PlayerDirectionSmoothedChannel_Actor_float_ctor
 
 // @f4 0x140f63b70  game/ai/animation/ActorAnimationChannels.cpp:636
 namespace ns_PlayerDirectionSmoothedChannel_Actor_float_Reset {
-struct Object;
+struct PlayerDirectionSmoothedChannel_Actor_float;
 
-struct Object
+struct PlayerDirectionSmoothedChannel_Actor_float
 {
-	float f0;
+	float LastDirection;
 };
 
 unsigned __int64 Actor_GetDirection(unsigned __int64);
 
-void PlayerDirectionSmoothedChannel_Actor_float_Reset(Object* apThis, unsigned __int64 arActorC)
+void PlayerDirectionSmoothedChannel_Actor_float_Reset(PlayerDirectionSmoothedChannel_Actor_float* apThis, unsigned __int64 arActorC)
 {
 	unsigned __int64 direction = Actor_GetDirection(arActorC);
 	unsigned __int64 v0 = direction;
-	float v1 = apThis->f0 / 6.2831855f;
-	apThis->f0 = v1;
+	float v1 = apThis->LastDirection / 6.2831855f;
+	apThis->LastDirection = v1;
 }
 }   // namespace ns_PlayerDirectionSmoothedChannel_Actor_float_Reset
 
 // @f4 0x140f63ba0  game/ai/animation/ActorAnimationChannels.cpp:646
 namespace ns_PlayerControllerXSumChannel_Actor_float_ctor {
 struct Integer {
-    int value;
+    int XSum;
 };
 
 Integer* PlayerControllerXSumChannel_Actor_float_ctor(Integer* integer)
 {
-    integer->value = 0;
+    integer->XSum = 0;
     return integer;
 }
 }   // namespace ns_PlayerControllerXSumChannel_Actor_float_ctor
@@ -1303,12 +1303,12 @@ void PlayerControllerXSumChannel_Actor_float_Reset(Obj* self) { self->m_value = 
 // @f4 0x140f63c90  game/ai/animation/ActorAnimationChannels.cpp:681
 namespace ns_PlayerControllerYSumChannel_Actor_float_ctor {
 struct Integer {
-    int value;
+    int YSum;
 };
 
 Integer* PlayerControllerYSumChannel_Actor_float_ctor(Integer* integer)
 {
-    integer->value = 0;
+    integer->YSum = 0;
     return integer;
 }
 }   // namespace ns_PlayerControllerYSumChannel_Actor_float_ctor

@@ -41,19 +41,19 @@ static inline void PushTrace(TraceState* state, const void* name)
     state->current = entry + 1;
 }
 
-struct Item {
-    uint64_t unk00;
+struct hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16 {
+    uint64_t m_nodeManager_m_nodes_m_data;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nodeManager_m_freeList_m_data;
     uint64_t unk18;
-    uint32_t unk20;
-    uint32_t field24;
+    uint32_t m_rootNodeIdx;
+    uint32_t m_numLeaves;
 };
 
 struct hknpHybridBroadPhase {
     uint64_t unk00;
     uint64_t m_broadPhaseConfig;
-    Item* items[1];
+    hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16* items[1];
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -70,8 +70,8 @@ void hknpHybridBroadPhase::updateVolatileTree(hknpBody* bodies, int treeIndex)
 {
     PushTrace((TraceState*)TlsGetValue(hkMonitorStream_m_instance), "TtUpdateVolatileTree");
 
-    Item* item = items[treeIndex];
-    hknpHybridBroadPhaseUtils_update(0, item, bodies, 0, false, item->field24);
+    hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16* item = items[treeIndex];
+    hknpHybridBroadPhaseUtils_update(0, item, bodies, 0, false, item->m_numLeaves);
     state[treeIndex] = 0;
 
     PushTrace((TraceState*)TlsGetValue(hkMonitorStream_m_instance), "Et");
@@ -84,7 +84,7 @@ class hknpBody;
 class hknpHybridBroadPhase;
 struct Object;
 struct Object2;
-struct Object3;
+struct hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16;
 
 struct Object
 {
@@ -102,15 +102,15 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
-struct Object3
+struct hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16
 {
     uint8_t pad0[0x24];
-    int m24; // +0x24
+    int m_numLeaves; // +0x24
 };
 
 
 extern int hkMonitorStream_m_instance;
-void* hknpHybridBroadPhaseUtils_update(int, Object3*, void*, int, unsigned char, int);
+void* hknpHybridBroadPhaseUtils_update(int, hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16*, void*, int, unsigned char, int);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void hknpHybridBroadPhase_updateNonVolatileTree(hknpHybridBroadPhase* apArg1, hknpBody* bodies, int treeIndex, bool updateAll)
@@ -123,8 +123,8 @@ void hknpHybridBroadPhase_updateNonVolatileTree(hknpHybridBroadPhase* apArg1, hk
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    Object3* sub = (Object3*)(((void**)apArg1)[(__int64)treeIndex + 2]);
-    hknpHybridBroadPhaseUtils_update(0, sub, bodies, 0, (updateAll == 0), sub->m24);
+    hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16* sub = (hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16*)(((void**)apArg1)[(__int64)treeIndex + 2]);
+    hknpHybridBroadPhaseUtils_update(0, sub, bodies, 0, (updateAll == 0), sub->m_numLeaves);
     ((unsigned char*)apArg1)[(__int64)treeIndex + 88] = 0;
     Object* result3 = TlsGetValue(hkMonitorStream_m_instance);
     if (result3->m8 < result3->m18)
@@ -173,12 +173,12 @@ public:
 };
 
 struct hknpBodyId {
-    uint32_t m_serialAndIndex;
+    uint32_t m_value;
 
     static __forceinline hknpBodyId invalid()
     {
         hknpBodyId id;
-        id.m_serialAndIndex = 0x7fffffff;
+        id.m_value = 0x7fffffff;
         return id;
     }
 };
@@ -225,7 +225,7 @@ struct hknpCollisionResult {
 
         __forceinline BodyInfo()
         {
-            m_bodyId.m_serialAndIndex = 0x7fffffff;
+            m_bodyId.m_value = 0x7fffffff;
             m_shapeMaterialId = 0xffff;
             m_shapeKey = 0xffffffff;
             m_shapeCollisionFilterInfo = 0;

@@ -118,9 +118,9 @@ class bhkNPCollisionObject {
 public:
     void* pVftable;
     void* pPad08;
-    NiAVObject* pPad10;
+    NiAVObject* m_pkSceneObject;
     void* pPad18;
-    bhkPhysicsSystem* pSystem;
+    bhkPhysicsSystem* spSystem;
 };
 
 class hknpMotionManager;
@@ -166,12 +166,12 @@ void hknpBSWorld_unmarkForWrite(hknpBSWorld* apWorld);
 void hknpBSWorld_unmarkForRead(hknpBSWorld* apWorld);
 
 struct FindCollisionClosure {
-    bhkNPCollisionObject** ppResult;
+    bhkNPCollisionObject** pfirstColObj;
 };
 
 struct CollectBodiesClosure {
-    hkLocalArray<hknpBodyId>* pBodyIds;
-    bhkPhysicsSystem* pSystem;
+    hkLocalArray<hknpBodyId>* bodyIdA;
+    bhkPhysicsSystem* psystem;
 };
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(NiAVObject& ar3d, FindCollisionClosure& arClosure);
@@ -225,25 +225,25 @@ bool bhkUtilFunctions::RemovePhysicsSubSystemFromWorld(NiAVObject& ar3d)
 {
     bhkNPCollisionObject* pFound = 0;
     FindCollisionClosure kFindClosure;
-    kFindClosure.ppResult = &pFound;
+    kFindClosure.pfirstColObj = &pFound;
     BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(ar3d, kFindClosure);
 
     bool bResult = false;
     bhkNPCollisionObject* pCollisionObj = pFound;
     if (pCollisionObj) {
-        bhkPhysicsSystem* pSystem = pCollisionObj->pSystem;
+        bhkPhysicsSystem* pSystem = pCollisionObj->spSystem;
         if (pSystem) {
             hkLocalArray<hknpBodyId> bodyIdA(bhkPhysicsSystem_GetNumBodies(pSystem));
             CollectBodiesClosure kCollectClosure;
-            kCollectClosure.pBodyIds = &bodyIdA;
-            kCollectClosure.pSystem = pSystem;
+            kCollectClosure.bodyIdA = &bodyIdA;
+            kCollectClosure.psystem = pSystem;
             BSVisit_TraverseScenegraphNPCollision_lambda_f19d660e(ar3d, kCollectClosure);
 
             if (bodyIdA.getSize() != 0) {
                 bhkWorld* pWorld = bhkNPCollisionObject_GetWorld(pCollisionObj);
                 hknpWorld* pNpWorld = pWorld ? pWorld->pNpWorld : 0;
                 bhkWorldLockGuard kLock(pNpWorld, 1);
-                pCollisionObj->pSystem->RemoveSubSystemFromWorld(bodyIdA);
+                pCollisionObj->spSystem->RemoveSubSystemFromWorld(bodyIdA);
             }
 
             bResult = true;
@@ -359,9 +359,9 @@ struct GatherSystems {
   SystemArray &systems;
 };
 struct GatherBodies {
-  bhkPhysicsSystem *&system;
-  bhkNPCollisionObject *&first;
-  hkLocalArray<unsigned> &bodies;
+  bhkPhysicsSystem *&psystem;
+  bhkNPCollisionObject *&pfirstCO;
+  hkLocalArray<unsigned> &bodyIdA;
 };
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_4187f77e(NiAVObject &, const GatherSystems &);
 extern void BSVisit_TraverseScenegraphNPCollision_lambda_e0a6c0a9(NiAVObject &, const GatherBodies &);
@@ -403,38 +403,38 @@ public:
     NiMatrix3& operator=(const NiMatrix3& other)
     {
         for (int i = 0; i < 3; ++i) {
-            float w = other.entry[i][3];
-            float z = other.entry[i][2];
-            float y = other.entry[i][1];
-            float x = other.entry[i][0];
-            entry[i][0] = x;
-            entry[i][1] = y;
-            entry[i][2] = z;
-            entry[i][3] = w;
+            float w = other.m_pEntry[i][3];
+            float z = other.m_pEntry[i][2];
+            float y = other.m_pEntry[i][1];
+            float x = other.m_pEntry[i][0];
+            m_pEntry[i][0] = x;
+            m_pEntry[i][1] = y;
+            m_pEntry[i][2] = z;
+            m_pEntry[i][3] = w;
         }
         return *this;
     }
 
-    float entry[3][4];
+    float m_pEntry[3][4];
 };
 
 // Rotation, translation and scale.  src: modding community (NiTransform)
 class NiTransform {
 public:
-    NiTransform() : scale(1.0f) {}
+    NiTransform() : m_fScale(1.0f) {}
     NiTransform& operator=(const NiTransform& other)
     {
-        rotate = other.rotate;
-        translate.x = other.translate.x;
-        translate.y = other.translate.y;
-        translate.z = other.translate.z;
-        scale = other.scale;
+        m_Rotate = other.m_Rotate;
+        m_Translate.x = other.m_Translate.x;
+        m_Translate.y = other.m_Translate.y;
+        m_Translate.z = other.m_Translate.z;
+        m_fScale = other.m_fScale;
         return *this;
     }
 
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
 };
 
 void NiTransform_MakeIdentity(NiTransform* transform);
@@ -477,28 +477,28 @@ void hknpBSWorld_unmarkForWrite(Unknown_Data* data);
 // Owns a data block until it is released; the state picks how it is released (2: nothing held).
 class bhkAutoWorldMark {
 public:
-    bhkAutoWorldMark(bhkAutoWorldMark* other) : data(nullptr), state(2)
+    bhkAutoWorldMark(bhkAutoWorldMark* other) : pWorld(nullptr), eMark(2)
     {
-        if (other && other->data) {
-            data = other->data;
-            state = other->state;
-            other->data = nullptr;
-            other->state = 2;
+        if (other && other->pWorld) {
+            pWorld = other->pWorld;
+            eMark = other->eMark;
+            other->pWorld = nullptr;
+            other->eMark = 2;
         }
     }
     ~bhkAutoWorldMark()
     {
-        if (data) {
-            if (state == 0) {
-                hknpBSWorld_unmarkForRead(data);
+        if (pWorld) {
+            if (eMark == 0) {
+                hknpBSWorld_unmarkForRead(pWorld);
             } else {
-                hknpBSWorld_unmarkForWrite(data);
+                hknpBSWorld_unmarkForWrite(pWorld);
             }
         }
     }
 
-    Unknown_Data* data;
-    int state;
+    Unknown_Data* pWorld;
+    int eMark;
 };
 
 void TraverseScenegraphUpdateBodyVelocities(NiAVObject* object, NiTransform* transform, bhkAutoWorldMark* holder);
@@ -662,15 +662,15 @@ public:
 struct hknpShapeCollector {
     enum { IS_IDENTITY = 1, ROTATION_IDENTITY = 4, SCALE_IDENTITY = 8, TRIANGLES = 0x10 };
 
-    hknpShapeCollector(hknpTriangleShape* prototype) : m_triangleShapePrototype(prototype), m_numShapeTags(0) {}
+    hknpShapeCollector(hknpTriangleShape* prototype) : m_triangleShapePrototype(prototype), m_shapeTagPath_m_size(0) {}
 
     __forceinline void reset(const hkTransformf& transform, int numShapes) {
         m_shapeOut = 0;
         m_parentShape = 0;
-        m_shapeKeyPath.reset();
+        m_parentShapeKeyPath.reset();
         m_transformOut = transform;
         m_scaleOut = hkVector4f::getConstant<HK_QUADREAL_1>();
-        m_numShapeTags = 0;
+        m_shapeTagPath_m_size = 0;
         m_flags = SCALE_IDENTITY;
         if (transform.getRotation().isApproximatelyEqualSimd(hkRotationf::getIdentity(), hkSimdFloat32::getConstant<HK_QUADREAL_EPS>())) {
             m_flags |= ROTATION_IDENTITY;
@@ -714,9 +714,9 @@ struct hknpShapeCollector {
     hkUint16 m_shapeTagOut;
     hknpTriangleShape* m_triangleShapePrototype;
     const hknpShape* m_parentShape;
-    hknpShapeKeyPath m_shapeKeyPath;
+    hknpShapeKeyPath m_parentShapeKeyPath;
     char m_shapeTagPath[0x100];
-    int m_numShapeTags;
+    int m_shapeTagPath_m_size;
     hkVector4f m_vertices[40];
     hkUint16 m_shapeTags[10];
     hkUint16 m_trianglesFlags[10];
@@ -725,9 +725,9 @@ struct hknpShapeCollector {
 
 struct hknpShapeCollectorWithInplaceTriangle : hknpShapeCollector {
     hknpShapeCollectorWithInplaceTriangle()
-        : hknpShapeCollector(reinterpret_cast<hknpTriangleShape*>(&m_inplaceTriangle)), m_inplaceTriangle(0.01f) {}
+        : hknpShapeCollector(reinterpret_cast<hknpTriangleShape*>(&m_inplaceTriangleShape)), m_inplaceTriangleShape(0.01f) {}
     char m_leafData[0xc50 - 0x440];
-    hknpInplaceTriangleShape m_inplaceTriangle;
+    hknpInplaceTriangleShape m_inplaceTriangleShape;
 };
 
 template <class T>
@@ -827,8 +827,8 @@ template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
 public:
   struct Page {
-    T entries[N];
-    Page *next;
+    T cBuffer[N];
+    Page *pNext;
   };
   struct iterator {
     T *cur;
@@ -840,33 +840,33 @@ public:
     T &operator*() const { return *cur; }
     void operator++() {
       ++cur;
-      if (cur >= page->entries + N) {
-        page = page->next;
+      if (cur >= page->cBuffer + N) {
+        page = page->pNext;
         if (page)
-          cur = page->entries;
+          cur = page->cBuffer;
       }
     }
   };
-  Page *head, **tailLink, *tail, *freePages;
-  T *write, *read;
-  unsigned count;
+  Page *pHead, **ppTail, *pCurr, *pAvail;
+  T *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
   BSTObjectArena()
-      : head(0), tailLink(&head), tail(0), freePages(0), write(0), read(0),
-        count(0) {}
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
+        Size(0) {}
   ~BSTObjectArena();
   T *EndCursor() {
-    T *e = write;
-    if (tail && e >= tail->entries + N) {
-      Page *n = tail->next;
+    T *e = pCurrAddPos;
+    if (pCurr && e >= pCurr->cBuffer + N) {
+      Page *n = pCurr->pNext;
       if (n)
-        e = n->entries;
+        e = n->cBuffer;
     }
     return e;
   }
   iterator end() { return iterator(EndCursor(), 0); }
   iterator begin() {
-    return read == write ? iterator(EndCursor(), 0)
-                         : iterator(head ? read : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? iterator(EndCursor(), 0)
+                         : iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 };
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpConstraintIdDiscriminant>
@@ -906,7 +906,7 @@ class hknpBSWorld {
 public:
   struct Body {
     char properties[0x68];
-    unsigned motionId;
+    unsigned m_motionId;
     char dynamics[0x24];
   };
   hknpConstraintManager::Iterator getConstraintIterator() {
@@ -915,10 +915,10 @@ public:
   }
   const Body &getBody(hknpBodyId id) {
     hknpThreadSafetyCheck::Accessor<0> guard(m_threadSafetyCheck);
-    return bodies[(int)id.value()];
+    return m_bodyManager_m_bodies_m_data[(int)id.value()];
   }
   char worldHeader[0x20];
-  Body *bodies;
+  Body *m_bodyManager_m_bodies_m_data;
   char bodyAndMotionManagers[0xf8];
   hknpConstraintManager m_constraintManager;
   char worldSystems[0x690 - 0x121];
@@ -948,10 +948,10 @@ void AttachCollisionObjects(
     AttachCollisionObjectsMassMode::Enum aeAttachCollisionObjectsMassMode) {
   CollisionArena collisionObjectsA;
   BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(apObject, CollectObjects(&collisionObjectsA));
-  if (collisionObjectsA.count > 1) {
+  if (collisionObjectsA.Size > 1) {
     hknpBSWorld *pWorld = bhkNPCollisionObject_AccessWorld(*collisionObjectsA.begin());
     float totalMass = 0.0f;
-    hkLocalArray<hknpBodyId> bodiesToAttach(collisionObjectsA.count);
+    hkLocalArray<hknpBodyId> bodiesToAttach(collisionObjectsA.Size);
     for (auto object = collisionObjectsA.begin(), end = collisionObjectsA.end();
          object != end; ++object)
       if (bhkNPCollisionObject_IsAddedToWorld(*object)) {
@@ -969,7 +969,7 @@ void AttachCollisionObjects(
                     bodiesToAttach.getSize() - 1, hknpWorld::KEEP_MASS_PROPERTIES);
       if (aeAttachCollisionObjectsMassMode != AttachCollisionObjectsMassMode::KeepMass) {
         const hknpBSWorld::Body &body = pWorld->getBody(bodiesToAttach[0]);
-        hknpWorld_rebuildMotionMassProperties(pWorld, body.motionId, hknpWorld::REBUILD_NOW);
+        hknpWorld_rebuildMotionMassProperties(pWorld, body.m_motionId, hknpWorld::REBUILD_NOW);
         if (aeAttachCollisionObjectsMassMode == AttachCollisionObjectsMassMode::CombinedMass)
           hknpBSWorld_setBodyMass(pWorld, bodiesToAttach[0], totalMass);
       }
@@ -1005,8 +1005,8 @@ template <class T, class Alloc, unsigned N>
 class BSTObjectArena : public Alloc {
 public:
   struct Page {
-    T entries[N];
-    Page *next;
+    T cBuffer[N];
+    Page *pNext;
   };
   struct iterator {
     T *cur;
@@ -1018,33 +1018,33 @@ public:
     T &operator*() const { return *cur; }
     void operator++() {
       ++cur;
-      if (cur >= page->entries + N) {
-        page = page->next;
+      if (cur >= page->cBuffer + N) {
+        page = page->pNext;
         if (page)
-          cur = page->entries;
+          cur = page->cBuffer;
       }
     }
   };
-  Page *head, **tailLink, *tail, *freePages;
-  T *write, *read;
-  unsigned count;
+  Page *pHead, **ppTail, *pCurr, *pAvail;
+  T *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
   BSTObjectArena()
-      : head(0), tailLink(&head), tail(0), freePages(0), write(0), read(0),
-        count(0) {}
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
+        Size(0) {}
   ~BSTObjectArena();
   T *EndCursor() {
-    T *e = write;
-    if (tail && e >= tail->entries + N) {
-      Page *n = tail->next;
+    T *e = pCurrAddPos;
+    if (pCurr && e >= pCurr->cBuffer + N) {
+      Page *n = pCurr->pNext;
       if (n)
-        e = n->entries;
+        e = n->cBuffer;
     }
     return e;
   }
   iterator end() { return iterator(EndCursor(), 0); }
   iterator begin() {
-    return read == write ? iterator(EndCursor(), 0)
-                         : iterator(head ? read : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? iterator(EndCursor(), 0)
+                         : iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 };
 typedef hkHandle<unsigned, 0x7fffffff, struct hknpConstraintIdDiscriminant>
@@ -1112,9 +1112,9 @@ void DetachCollisionObjects(
     DetachCollisionObjectsMassMode::Enum aeDetachCollisionObjectsMassMode) {
   CollisionArena collisionObjectsA;
   BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(apObject, CollectObjects(&collisionObjectsA));
-  if (collisionObjectsA.count > 1) {
+  if (collisionObjectsA.Size > 1) {
     hknpBSWorld *pworld = bhkNPCollisionObject_AccessWorld(*collisionObjectsA.begin());
-    hkLocalArray<hknpBodyId> bodiesToDetach(collisionObjectsA.count);
+    hkLocalArray<hknpBodyId> bodiesToDetach(collisionObjectsA.Size);
     for (auto object = collisionObjectsA.begin(), end = collisionObjectsA.end();
          object != end; ++object)
       if (bhkNPCollisionObject_IsAddedToWorld(*object))
@@ -1571,11 +1571,11 @@ public:
     NiMatrix3() {}
     NiMatrix3(const NiMatrix3& arSrc)
     {
-        _mm_store_ps(entry[0], _mm_load_ps(arSrc.entry[0]));
-        _mm_store_ps(entry[1], _mm_load_ps(arSrc.entry[1]));
-        _mm_store_ps(entry[2], _mm_load_ps(arSrc.entry[2]));
+        _mm_store_ps(m_pEntry[0], _mm_load_ps(arSrc.m_pEntry[0]));
+        _mm_store_ps(m_pEntry[1], _mm_load_ps(arSrc.m_pEntry[1]));
+        _mm_store_ps(m_pEntry[2], _mm_load_ps(arSrc.m_pEntry[2]));
     }
-    float entry[3][4];
+    float m_pEntry[3][4];
 };
 
 class __declspec(align(16)) NiTransform
@@ -1730,9 +1730,9 @@ void TraverseScenegraphUpdateBodyVelocities(NiAVObject* apAVObject, const NiTran
         if (pCollision && pCollision->IsBodyKeyframed() && pCollision->IsBodyFirstAttachedToMotion())
         {
             hkTransformf worldTransf;
-            worldTransf.getColumn(0).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(xform.m_Rotate.entry[0]), DirectX::g_XMMask3.v);
-            worldTransf.getColumn(1).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(xform.m_Rotate.entry[1]), DirectX::g_XMMask3.v);
-            worldTransf.getColumn(2).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(xform.m_Rotate.entry[2]), DirectX::g_XMMask3.v);
+            worldTransf.getColumn(0).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(xform.m_Rotate.m_pEntry[0]), DirectX::g_XMMask3.v);
+            worldTransf.getColumn(1).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(xform.m_Rotate.m_pEntry[1]), DirectX::g_XMMask3.v);
+            worldTransf.getColumn(2).m_quad = DirectX::XMVectorAndInt(_mm_load_ps(xform.m_Rotate.m_pEntry[2]), DirectX::g_XMMask3.v);
             worldTransf.getTranslation().m_quad = DirectX::XMVectorOrInt(DirectX::XMVectorMultiply(_mm_load_ps(&xform.m_Translate.x), vBS2HkScaleSC_bhkUtilFunctions), DirectX::g_XMIdentityR3.v);
 
             aWriteMark = bhkAutoWorldMark(pCollision->AccessWorld(), bhkAutoWorldMark::kWrite);
@@ -1754,16 +1754,16 @@ void TraverseScenegraphUpdateBodyVelocities(NiAVObject* apAVObject, const NiTran
 // @f4 0x141d91270  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_MaterialData_ushort_bhkUtilFunctions {
 struct MaterialData {
-    uint32_t a;
-    uint32_t b;
+    uint32_t FilterInfo;
+    uint32_t MaterialCRC;
 };
 
 struct ScatterEntry {
-    MaterialData key;
-    uint16_t value;
-    ScatterEntry* next;
+    MaterialData Key;
+    uint16_t Value;
+    ScatterEntry* pNext;
     ScatterEntry(const MaterialData& newKey, const uint16_t& newValue, ScatterEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
+        : Key(newKey), Value(newValue), pNext(nextEntry) {}
 };
 
 struct ScatterTable;
@@ -1784,35 +1784,35 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, const Mat
     bool result = false;
     if (entries) {
         ScatterEntry* entry = &entries[auiHashValue & (capacity - 1)];
-        if (!entry->next) {
+        if (!entry->pNext) {
             new (entry) ScatterEntry(*aKey, *aValue, sentinel);
             --freeCount;
             result = true;
         } else {
             ScatterEntry* cur = entry;
             do {
-                if (cur->key.a == aKey->a && cur->key.b == aKey->b) {
-                    cur->value = *aValue;
+                if (cur->Key.FilterInfo == aKey->FilterInfo && cur->Key.MaterialCRC == aKey->MaterialCRC) {
+                    cur->Value = *aValue;
                     result = true;
                     break;
                 }
-                cur = cur->next;
+                cur = cur->pNext;
             } while (cur != sentinel);
             if (!result) {
                 ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_MaterialData(this, entries);
                 if (freeEntry) {
                     uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->key, 0);
+                    BSCRC32_GenerateCRC_uint64(&existingHash, entry->Key, 0);
                     ScatterEntry* home = &entries[existingHash & (capacity - 1)];
                     if (entry == home) {
-                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->next);
-                        entry->next = freeEntry;
+                        new (freeEntry) ScatterEntry(*aKey, *aValue, entry->pNext);
+                        entry->pNext = freeEntry;
                     } else {
-                        while (home->next != entry) {
-                            home = home->next;
+                        while (home->pNext != entry) {
+                            home = home->pNext;
                         }
                         memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
-                        home->next = freeEntry;
+                        home->pNext = freeEntry;
                         new (entry) ScatterEntry(*aKey, *aValue, sentinel);
                     }
                     result = true;

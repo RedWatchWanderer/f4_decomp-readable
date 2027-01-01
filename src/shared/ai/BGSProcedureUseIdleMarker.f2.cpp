@@ -32,13 +32,13 @@ public:
     void DecRefCount() { handleRefObject.DecRefCount(); }
 
     void* vtable;
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint32_t formState;
     BSHandleRefObject handleRefObject;
     char referenceData[0x88];
-    TESObjectCELL* cell;
+    TESObjectCELL* pParentCell;
     Point rotation;
     float rotationPadding;
     Point position;
@@ -47,7 +47,7 @@ public:
 class Actor : public TESObjectREFR {
 public:
     uint8_t actorData[0x300 - sizeof(TESObjectREFR)];
-    AIProcess* process;
+    AIProcess* pCurrentProcess;
 };
 
 template <class T>
@@ -120,7 +120,7 @@ public:
     }
 };
 
-class BGSProcessContext { public: Actor** actor; };
+class BGSProcessContext { public: Actor** rParams; };
 struct PathingRequest {
     virtual void Destroy(unsigned flags);
     long uiRefCount;
@@ -139,11 +139,11 @@ class TESIdleForm;
 class BGSProcedureUseIdleMarkerExecState {
     void* procedureTable;
     void* eventTable;
-    bool newPackage;
-    BSPointerHandle<TESObjectREFR> actorHandle, targetHandle;
-    TESIdleForm* currentIdle;
-    int idleNumber;
-    PathingRequest* request;
+    bool bNewPackage;
+    BSPointerHandle<TESObjectREFR> hActorRef, hTarget;
+    TESIdleForm* pCurrentIdle;
+    int iPackageIdleNumber;
+    PathingRequest* spPathRequest;
 protected:
     void ProcessLow(BGSProcessContext& context);
 };
@@ -167,49 +167,49 @@ struct AllocationContextScope {
 };
 
 void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) {
-    Actor* actor = *context.actor;
-    void* process = actor->process;
+    Actor* actor = *context.rParams;
+    void* process = actor->pCurrentProcess;
     NiPointer<TESObjectREFR> target;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(targetHandle, target);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, target);
     if (process && target.m_pObject) {
         PathingRequest* spactorCurrentRequest = 0;
         Actor_GetCurrentPathingRequest(actor, &spactorCurrentRequest);
-        if (request != spactorCurrentRequest && request) {
-            PathingRequest* old = request;
-            request = 0;
+        if (spPathRequest != spactorCurrentRequest && spPathRequest) {
+            PathingRequest* old = spPathRequest;
+            spPathRequest = 0;
             old->Release();
         }
-        if (!request) {
+        if (!spPathRequest) {
             AllocationContextScope scope;
             scope.Enter(74);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 0, false);
             PathingRequest* fresh = memory ? PathingRequest_ctor(memory) : 0;
-            PathingRequest* old = request;
+            PathingRequest* old = spPathRequest;
             if (fresh != old) {
                 if (fresh) _InterlockedIncrement(&fresh->uiRefCount);
-                request = fresh;
+                spPathRequest = fresh;
                 if (old) old->Release();
             }
-            PathingRequest* build = request;
+            PathingRequest* build = spPathRequest;
             if (build) _InterlockedIncrement(&build->uiRefCount);
             TESObjectREFR* marker = target.m_pObject;
-            void* cell = marker->cell;
+            void* cell = marker->pParentCell;
             void* world = TESObjectREFR_GetWorldSpace(marker);
             Actor_BuildRequest_TESObjectCELL(actor, &build, &marker->position, cell, world, 25.0f, 0, false);
             if (build) build->Release();
-            PathingRequest* goal = request;
+            PathingRequest* goal = spPathRequest;
             goal->Goal_Location_uiClientData &= ~2;
             goal->Goal_Location_uiClientData |= 1;
             float tolerance = DEG_TO_RAD_BGSProcedureUseIdleMarker * fIdleMarkerAngleTolerance_uValue_str;
             float heading = target->rotation.z;
-            goal = request;
+            goal = spPathRequest;
             goal->Goal_Location_uiClientData &= ~8;
             goal->Goal_Location_uiClientData |= 4;
             goal->Goal_TargetPoint_x = heading;
             if (tolerance != FLT_MIN) goal->Goal_fTargetAngleTolerance = tolerance;
-            PathingRequest* queued = request;
+            PathingRequest* queued = spPathRequest;
             if (queued) _InterlockedIncrement(&queued->uiRefCount);
             Actor_SetPathfindingGoal_BSTSmartPointer(actor, &queued);
             if (queued) queued->Release();
@@ -217,7 +217,7 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) 
         }
         if (spactorCurrentRequest) spactorCurrentRequest->Release();
     }
-    currentIdle = 0;
+    pCurrentIdle = 0;
     target.Release();
 }
 }   // namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessLow

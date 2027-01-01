@@ -183,7 +183,7 @@ class ActorKnowledge
 public:
 
     char cPad00[0x18];
-    unsigned int eFightReaction;   // 18
+    unsigned int eFactionFightReaction;   // 18
 
 protected:
     friend class Actor;
@@ -199,21 +199,21 @@ public:
     BSTArray<BSTTuple<void*, ActorKnowledge*> >* AIProcess_QKnowledgeArray();                   // QKnowledgeArray
     void SetFaceSkinnedNode(BSFaceGenNiNode* apNode);
     BSFaceGenNiNode* GetFaceSkinnedNode();
-    int QProcessLevel() const { return cProcessLevel; }
+    int QProcessLevel() const { return ucProcessLevel; }
 
     char cPad00[0x10];
     HighProcessData* pHigh;                // 10
     char cPad18[0xdf - 0x18];
-    unsigned char cProcessLevel;    // df
+    unsigned char ucProcessLevel;    // df
 };
 
 class TESRace
 {
 public:
-    bool QFlag1() const { return ((uiFlags >> 1) & 1) != 0; }
+    bool QFlag1() const { return ((Data_iFlags >> 1) & 1) != 0; }
 
     char cPad000[0x1a0];
-    unsigned int uiFlags;   // 1a0
+    unsigned int Data_iFlags;   // 1a0
 };
 
 class TESObjectREFR
@@ -230,7 +230,7 @@ public:
     float GetAimHeading() const;
     float GetAimLooking() const;
     float GetArmorRating() const;
-    int GetProcessLevel() const { return currentProcess ? currentProcess->cProcessLevel : -1; }
+    int GetProcessLevel() const { return pCurrentProcess ? pCurrentProcess->ucProcessLevel : -1; }
 
 protected:
     virtual void PrecacheData();
@@ -241,7 +241,7 @@ public:
     char cPad50[0x58 - 0x50];
     ActorValueOwner kActorValueOwner;           // 58
     char cPad60[0x300 - 0x60];
-    AIProcess* currentProcess;                  // 300
+    AIProcess* pCurrentProcess;                  // 300
     char cPad308[0x418 - 0x308];
     TESRace* pRace;                             // 418
 };
@@ -267,14 +267,14 @@ struct GetActorValueLambda140dc0050
 // src: PC_PDB_2019 0x140dc0050
 void Actor::PrecacheData()
 {
-    if (!currentProcess)
+    if (!pCurrentProcess)
         return;
 
     PrecalculateCachedValues();
     {
         Actor* pActor = this;
         AIProcess::EquippedItemLambda kEquipped = { pActor };
-        currentProcess->AIProcess_ForEachEquippedItem_lambda_0024e561(0x2b, kEquipped);
+        pCurrentProcess->AIProcess_ForEachEquippedItem_lambda_0024e561(0x2b, kEquipped);
     }
 
     if (GetProcessLevel() == PROCESS_TYPE_HIGH)
@@ -310,7 +310,7 @@ void Actor::PrecacheData()
             }
         }
 
-        AIProcess* pProcess = currentProcess;
+        AIProcess* pProcess = pCurrentProcess;
         if (pProcess->pHigh)
         {
             BSAutoReadLock kLock(pProcess->AIProcess_QKnowledgeLock());
@@ -318,7 +318,7 @@ void Actor::PrecacheData()
             for (BSTArray<BSTTuple<void*, ActorKnowledge*> >::const_iterator it = kKnowledge.begin(), itEnd = kKnowledge.end(); it != itEnd; ++it)
             {
                 ActorKnowledge* pKnowledge = it->second;
-                if (pKnowledge->eFightReaction == 4)
+                if (pKnowledge->eFactionFightReaction == 4)
                     pKnowledge->CalculateFightReaction();
             }
         }
@@ -326,12 +326,12 @@ void Actor::PrecacheData()
 
     GetArmorRating();
     NiAVObject* p3D = TESObjectREFR::Get3D();
-    if (pRace->QFlag1() && p3D && currentProcess && currentProcess->cProcessLevel <= 1)
+    if (pRace->QFlag1() && p3D && pCurrentProcess && pCurrentProcess->ucProcessLevel <= 1)
     {
         const bool bTrue = true;
         NiAVObject* pFaceNode = BSUtilities::GetObjectByName(p3D, FixedStrings_strRaceHeadSkinned, bTrue, bTrue);
-        currentProcess->SetFaceSkinnedNode(static_cast<BSFaceGenNiNode*>(NiObject::DynamicCast(&BSFaceGenNiNode_ms_RTTI, pFaceNode)));
-        currentProcess->GetFaceSkinnedNode();
+        pCurrentProcess->SetFaceSkinnedNode(static_cast<BSFaceGenNiNode*>(NiObject::DynamicCast(&BSFaceGenNiNode_ms_RTTI, pFaceNode)));
+        pCurrentProcess->GetFaceSkinnedNode();
     }
 }
 }   // namespace ns_Actor_PrecacheData

@@ -90,10 +90,10 @@ namespace ns_BGSEntryPoint_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -103,10 +103,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSEntryPoint_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -117,7 +117,7 @@ namespace ns_BGSEntryPoint_HandleEntryPoint {
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 class ExtraDataList {
 public:
@@ -133,20 +133,20 @@ public:
 };
 class BGSObjectInstance {
 public:
-  TESForm *object;
-  TBO_InstanceData *instanceData;
+  TESForm *pObject;
+  TBO_InstanceData *spInstanceData;
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() throw() {
-    TBO_InstanceData *p = instanceData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    TBO_InstanceData *p = spInstanceData;
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
 };
 class PerkEntryVisitor;
 template <class T> class BSTSmartPointer {
 public:
-  T *pointer;
-  T *operator->() const { return pointer; }
+  T *pPtr;
+  T *operator->() const { return pPtr; }
 };
 class Actor : public TESForm {
 public:
@@ -420,7 +420,7 @@ public:
   virtual void ForEachPerkEntry(unsigned char aucEntryPoint, PerkEntryVisitor &arVisitor) const;
   void VisitPerkEntries(unsigned char aucEntryPoint, PerkEntryVisitor &arVisitor) const throw() { ForEachPerkEntry(aucEntryPoint, arVisitor); }
   char pad18[0x100 - 0x18];
-  BSTSmartPointer<ExtraDataList> extraList;
+  BSTSmartPointer<ExtraDataList> spExtraList;
 };
 struct EntryPointData {
   unsigned char ucNumFilters;
@@ -440,10 +440,10 @@ struct HandleEntryPointVisitor {
   const void *const *vtable;
   Actor *pPerkOwner;
   unsigned int eFunctionType;
-  void **ppFilterForms;
-  void **ppFunctionArguments;
-  unsigned char ucNumFilters;
-  unsigned char ucNumArguments;
+  void **pFilterForms;
+  void **pFunctionArguments;
+  unsigned char cParameterNum;
+  unsigned char cArgumentNum;
 };
 
 class BGSEntryPoint {
@@ -461,7 +461,7 @@ bool BGSEntryPoint::HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor *apPerkOwne
     unsigned char ucNumFilters = BGSEntryPoint_EntryPoints_0_FilterParameters_cCount[aeEntryPoint].ucNumFilters;
     unsigned int eFunctionType = BGSEntryPoint_EntryPoints_0_FilterParameters_cCount[aeEntryPoint].eFunctionType;
     unsigned char ucNumArguments = BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount[eFunctionType].ucNumArguments;
-    BGSObjectInstance ownerInstance(apPerkOwner, apPerkOwner->extraList->GetInstanceData());
+    BGSObjectInstance ownerInstance(apPerkOwner, apPerkOwner->spExtraList->GetInstanceData());
     void *pfilterForms[10];
     void *pfunctionArguments[10];
     pfilterForms[0] = &ownerInstance;
@@ -481,10 +481,10 @@ bool BGSEntryPoint::HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor *apPerkOwne
       visitor.vtable = HandleEntryPointVisitor_vftable;
       visitor.pPerkOwner = apPerkOwner;
       visitor.eFunctionType = eFunctionType;
-      visitor.ppFilterForms = pfilterForms;
-      visitor.ppFunctionArguments = pfunctionArguments;
-      visitor.ucNumFilters = ucNumFilters;
-      visitor.ucNumArguments = ucNumArguments;
+      visitor.pFilterForms = pfilterForms;
+      visitor.pFunctionArguments = pfunctionArguments;
+      visitor.cParameterNum = ucNumFilters;
+      visitor.cArgumentNum = ucNumArguments;
       apPerkOwner->VisitPerkEntries(static_cast<unsigned char>(aeEntryPoint),
                                     *reinterpret_cast<PerkEntryVisitor *>(&visitor));
       handled = true;
@@ -593,10 +593,10 @@ namespace ns_BGSEntryPoint_lambda_64e18497_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -606,10 +606,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSEntryPoint_lambda_64e18497_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }

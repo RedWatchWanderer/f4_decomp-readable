@@ -178,8 +178,8 @@ public:
     void LoadSoundTagComponent(TESFile* apFile);
 
     uint64_t SourceFiles_pArray;
-    uint32_t formFlags;
-    uint32_t formID;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
@@ -393,7 +393,7 @@ public:
 struct lambda_37a9c43331a83d894e0fd8b2f3d41a58
 {
     BSTArray<BGSFootstep*, BSTArrayHeapAllocator>& initArray;
-    BGSFootstepSet* const pThis;
+    BGSFootstepSet* const __this;
 };
 
 template <class T, class Allocator>
@@ -405,9 +405,9 @@ BSContainer::ForEachResult BSTArray<T, Allocator>::ForEach(const lambda_37a9c433
     {
         BGSFootstep* entry = *it;
         uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(entry));
-        if (formID != 0 && aFunctor.pThis != 0)
+        if (formID != 0 && aFunctor.__this != 0)
         {
-            TESFile* file = TESForm_GetFile(aFunctor.pThis, -1);
+            TESFile* file = TESForm_GetFile(aFunctor.__this, -1);
             TESForm_AddCompileIndex(formID, file);
             TESForm* form = TESForm_GetFormByNumericID(formID);
             entry = dynamic_cast<BGSFootstep*>(form);

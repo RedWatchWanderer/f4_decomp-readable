@@ -172,7 +172,7 @@ class hkaAngularReferenceFrame : public hkaParameterizedReferenceFrame
 {
     void initialize(const hkaDefaultAnimatedReferenceFrame* frame);
 
-    float m_angle;
+    float m_topAngle;
     float m_radius;
 };
 
@@ -205,14 +205,14 @@ void hkaAngularReferenceFrame::initialize(const hkaDefaultAnimatedReferenceFrame
     side.m_quad = _mm_shuffle_ps(difference, difference, cycle);
     hkVector4f radiusDir;
     const hkBool wasCircleComputed = hkaParameterizeAnimationUtil::computeTurnParameters(
-        baseReferenceFrame, sampleInterval, side, forward, up, m_angle, m_radius, radiusDir);
-    if (wasCircleComputed && hkMath::fabs(m_angle) >= 0.08726647f)
+        baseReferenceFrame, sampleInterval, side, forward, up, m_topAngle, m_radius, radiusDir);
+    if (wasCircleComputed && hkMath::fabs(m_topAngle) >= 0.08726647f)
         return;
 
     hkVector4f movementDir;
     hkaParameterizeAnimationUtil::computeMovementDisplacement(baseReferenceFrame, up, movementDir);
     movementDir.length<3>().store<1>(&m_radius);
-    m_angle = 0.0f;
+    m_topAngle = 0.0f;
 }
 }   // namespace ns_hkaAngularReferenceFrame_initialize
 #pragma pop_macro("hkSse_floatHalf")

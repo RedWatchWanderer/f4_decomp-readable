@@ -172,14 +172,14 @@ public:
     unsigned int QHandleIndex() const { return uiRefCount >> 11; }
 };
 struct NiBound {
-    NiPoint3 center;
+    NiPoint3 m_kCenter;
     float fRadius;
-    NiPoint3 GetCenter() const { return NiPoint3(center.x, center.y, center.z); }
+    NiPoint3 GetCenter() const { return NiPoint3(m_kCenter.x, m_kCenter.y, m_kCenter.z); }
 };
 class NiAVObject {
 public:
     char objectData[0xb0];
-    NiBound worldBound;
+    NiBound m_kWorldBound;
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
@@ -467,10 +467,10 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 namespace AttractionObjectLOSUtils {
 class CacheEntry : public NiRefObject {
 public:
-    ActorHandle hActor;
+    ActorHandle hOwner;
     ObjectRefHandle hTarget;
-    float fTime;
-    bool bResult;
+    float fExpiration;
+    bool bVisible;
     bool bQueued;
 };
 inline unsigned __int64 GetKey(ActorHandle ahActor, ObjectRefHandle ahTarget) {
@@ -483,8 +483,8 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
 }
 struct CacheMapEntry {
-    unsigned __int64 key;
-    NiPointer<CacheEntry> value;
+    unsigned __int64 Key;
+    NiPointer<CacheEntry> Value;
     CacheMapEntry *pNext;
 };
 struct CacheMapKernel;
@@ -584,7 +584,7 @@ void AttractionObjectLOSManager::ProcessAttractionObjectLOSQueue() {
             pentry->bQueued = false;
             bhkPickData pickRes;
             NiPointer<Actor> spowner;
-            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pentry->hActor, spowner);
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pentry->hOwner, spowner);
             NiPointer<TESObjectREFR> sptarget;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pentry->hTarget, sptarget);
             NiAVObject *p3d = sptarget ? sptarget->Get3D() : 0;
@@ -596,20 +596,20 @@ void AttractionObjectLOSManager::ProcessAttractionObjectLOSQueue() {
                 pickRes.SetFilter(fltr);
                 pickRes.SetCollector(&collector);
                 NiPoint3 origin = spowner->CalculateLOSLocation(ACTOR_LOS_LOCATION_EYE);
-                NiPoint3 destination = p3d->worldBound.GetCenter();
+                NiPoint3 destination = p3d->m_kWorldBound.GetCenter();
                 hkVector4f hkorigin = ToHavok(origin);
                 hkVector4f hkdestination = ToHavok(destination);
                 pickRes.SetStartEnd(hkorigin, hkdestination);
                 NiAVObject *phit = tes_2->Pick(pickRes);
                 TESObjectREFR *pref = phit ? TESObjectREFR::FindReferenceFor3D(phit) : 0;
                 bool bresult = pref == sptarget || !phit;
-                pentry->bResult = bresult;
+                pentry->bVisible = bresult;
                 if (bresult)
-                    pentry->fTime = fAttractionObjectRememberVisible.uValue.f + AITimer_fTimer;
+                    pentry->fExpiration = fAttractionObjectRememberVisible.uValue.f + AITimer_fTimer;
                 else
-                    pentry->fTime = fAttractionObjectRememberOccluded.uValue.f + AITimer_fTimer;
+                    pentry->fExpiration = fAttractionObjectRememberOccluded.uValue.f + AITimer_fTimer;
             } else {
-                unsigned __int64 uikey = AttractionObjectLOSUtils::GetKey(pentry->hActor, pentry->hTarget);
+                unsigned __int64 uikey = AttractionObjectLOSUtils::GetKey(pentry->hOwner, pentry->hTarget);
                 LockSpinLock(AttractMapLock);
                 CachedAttractionObjectLOSMap.kernel.Remove(uikey);
                 AttractMapLock.Unlock();
@@ -635,16 +635,16 @@ struct hknpCollisionResult {
         {
             m_bodyId = hknpBodyId::invalid();
             m_shapeKey = ~hkUint32(0);
-            m_materialId = hknpMaterialId::invalid();
-            m_collisionFilterInfo = 0;
-            m_userData = 0;
+            m_shapeMaterialId = hknpMaterialId::invalid();
+            m_shapeCollisionFilterInfo = 0;
+            m_shapeUserData = 0;
         }
 
         hknpBodyId m_bodyId;
-        hknpMaterialId m_materialId;
+        hknpMaterialId m_shapeMaterialId;
         hkUint32 m_shapeKey;
-        hkUint32 m_collisionFilterInfo;
-        hkUlong m_userData;
+        hkUint32 m_shapeCollisionFilterInfo;
+        hkUlong m_shapeUserData;
     };
 
     __forceinline hknpCollisionResult() { reset(); }
@@ -653,7 +653,7 @@ struct hknpCollisionResult {
         m_position.setZero();
         m_normal.setZero();
         m_queryType = 0;
-        m_hitFlags = 0;
+        m_hitResult = 0;
         m_fraction = 3.402820018375656e38f;
         m_queryBodyInfo.reset();
         m_hitBodyInfo.reset();
@@ -665,7 +665,7 @@ struct hknpCollisionResult {
     BodyInfo m_queryBodyInfo;
     BodyInfo m_hitBodyInfo;
     hkPadSpu<hkUint32> m_queryType;
-    hkPadSpu<hkUint32> m_hitFlags;
+    hkPadSpu<hkUint32> m_hitResult;
 };
 
 class hknpCollisionQueryCollector : public hkBaseObject {

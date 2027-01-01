@@ -45,18 +45,18 @@ namespace ns_NonMorphFaceManagement_InstanceData_operator_assign {
 extern "C" void ReleaseInternalHandle_NMFM_InternalInstanceData(void* self);
 extern "C" uint8_t bInitialized_3;
 
-struct Cls {
-    void* ptr;
+struct NonMorphFaceManagement_InstanceData {
+    void* pInstanceData;
 };
 
-extern "C" Cls* NonMorphFaceManagement_InstanceData_operator_assign(Cls* self, Cls* arData)
+extern "C" NonMorphFaceManagement_InstanceData* NonMorphFaceManagement_InstanceData_operator_assign(NonMorphFaceManagement_InstanceData* self, NonMorphFaceManagement_InstanceData* arData)
 {
     if (bInitialized_3 != 0) {
-        ReleaseInternalHandle_NMFM_InternalInstanceData(self->ptr);
-        self->ptr = arData->ptr;
-        arData->ptr = nullptr;
+        ReleaseInternalHandle_NMFM_InternalInstanceData(self->pInstanceData);
+        self->pInstanceData = arData->pInstanceData;
+        arData->pInstanceData = nullptr;
     } else {
-        arData->ptr = nullptr;
+        arData->pInstanceData = nullptr;
     }
     return self;
 }
@@ -257,7 +257,7 @@ namespace BSResource
         RHandleType& operator=(const RHandleType& other);
 
     private:
-        EntryType* entry;
+        EntryType* pEntry;
     };
 }
 
@@ -289,14 +289,14 @@ namespace NonMorphFaceManagement
 
     struct InstanceData
     {
-        FaceInstance* instance;
+        FaceInstance* pInstanceData;
     };
 
     // src: PC_PDB_2019 0x1409c45e0
     void SpeakSound(InstanceData& arIntoInstance, const LipHandle& ahAnim, BSSoundHandle ahSound)
     {
         if (bInitialized_3) {
-            FaceInstance* instance = arIntoInstance.instance;
+            FaceInstance* instance = arIntoInstance.pInstanceData;
             if (instance) {
                 instance->animation = ahAnim;
                 instance->sound = ahSound;
@@ -324,30 +324,30 @@ class NameTable_NMFM_InternalInstanceData_ctor
 public:
     explicit NameTable_NMFM_InternalInstanceData_ctor(uint32_t count);
 
-    void* first;                                // 0x00
-    void* second;                               // 0x08
-    uint32_t* indices;                          // 0x10
-    BSFixedString_ctor_* names;         // 0x18
-    void* unknown20;                            // 0x20
+    void* pNext;                                // 0x00
+    void* spGraphManager;                               // 0x08
+    uint32_t* pChannelData;                          // 0x10
+    BSFixedString_ctor_* pChannelNames;         // 0x18
+    void* hAnim;                            // 0x20
     struct Selection
     {
         Selection() : index(0xFFFFFFFF), flags(0) {}
 
         uint32_t index;
         uint16_t flags;
-    } selection;                                // 0x28
-    uint32_t count;                             // 0x30
+    } hSound;                                // 0x28
+    uint32_t uiNumChannels;                             // 0x30
     // 0x38: indices[count], then names[count]
 };
 
 NameTable_NMFM_InternalInstanceData_ctor::NameTable_NMFM_InternalInstanceData_ctor(uint32_t count)
-    : first(0), second(0), unknown20(0), count(count)
+    : pNext(0), spGraphManager(0), hAnim(0), uiNumChannels(count)
 {
-    indices = (uint32_t*)((char*)this + 0x38);
-    memset(indices, 0, count * sizeof(uint32_t));
-    names = (BSFixedString_ctor_*)(indices + this->count);
-    for (uint32_t i = 0; i < this->count; ++i)
-        new (&names[i]) BSFixedString_ctor_;
+    pChannelData = (uint32_t*)((char*)this + 0x38);
+    memset(pChannelData, 0, count * sizeof(uint32_t));
+    pChannelNames = (BSFixedString_ctor_*)(pChannelData + this->uiNumChannels);
+    for (uint32_t i = 0; i < this->uiNumChannels; ++i)
+        new (&pChannelNames[i]) BSFixedString_ctor_;
 }
 }   // namespace ns_NMFM_InternalInstanceData_ctor
 
@@ -663,12 +663,12 @@ void BSAnimationGraphManager_ForEachAnimationGraph_float(VisitedItem* item, Visi
 struct ContextVisitor {
     uint32_t EachGraphMgrFunctor_operator_call(VisitedItem* arGraphManager);
 
-    VisitContext* context;  // 00
+    VisitContext* rFunctor;  // 00
 };
 
 uint32_t ContextVisitor::EachGraphMgrFunctor_operator_call(VisitedItem* arGraphManager)
 {
-    BSAnimationGraphManager_ForEachAnimationGraph_float(arGraphManager, context);
+    BSAnimationGraphManager_ForEachAnimationGraph_float(arGraphManager, rFunctor);
     return BSContainer::Continue;
 }
 
@@ -684,8 +684,8 @@ public:
 };
 
 // src: modding community (BSTSmartPointer with the intrusive reference count: one counted reference)
-struct IntrusiveCountedPointer {
-    BSAnimationGraphManager* object;
+struct BSTSmartPointer_BSAnimationGraphManager {
+    BSAnimationGraphManager* pPtr;
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -696,9 +696,9 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
-IntrusiveCountedPointer* BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphManager(IntrusiveCountedPointer* holder, uint32_t flags)
+BSTSmartPointer_BSAnimationGraphManager* BSTSmartPointer_scalar_deleting_dtor_BSAnimationGraphManager(BSTSmartPointer_BSAnimationGraphManager* holder, uint32_t flags)
 {
-    BSAnimationGraphManager* object = holder->object;
+    BSAnimationGraphManager* object = holder->pPtr;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
         delete object;
     }

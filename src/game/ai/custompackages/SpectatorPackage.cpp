@@ -372,7 +372,7 @@ public:
 class TBO_InstanceData {
 public:
     virtual ~TBO_InstanceData() throw(); // Q14: nonthrowing call during reference cleanup.
-    long refCount;
+    long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -382,7 +382,7 @@ public:
     BGSObjectInstance &operator=(const BGSObjectInstance &) throw(); // Q14: nonthrowing call during reference cleanup.
     ~BGSObjectInstance() {
         TBO_InstanceData *data = pInstanceData;
-        if (data && !_InterlockedDecrement(&data->refCount))
+        if (data && !_InterlockedDecrement(&data->uiRefCount))
             delete data;
     }
 };
@@ -625,7 +625,7 @@ struct Local8;
 
 struct Member4_Object
 {
-	char data[0x4];
+	char iBits[0x4];
 };
 
 struct Member18_Object
@@ -659,10 +659,10 @@ struct SpectatorThreatInfo
 	Member4_Object hTarget;
 	Member8_Object k8;
 	unsigned __int64 iLastPerceivedTime;
-	Member18_Object k18;
+	Member18_Object fRadius;
 	NiPoint3 LastKnownPosSource;
 	Member28_Object LastKnownPosTarget;
-	Member34_Object k34;
+	Member34_Object bHasSource;
 	Member35_Object k35;
     void LoadGame(unsigned __int64 auiArg1);
 };
@@ -684,10 +684,10 @@ void SpectatorThreatInfo::LoadGame(unsigned __int64 apLoadGameBuffer)
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &imodifiedPerceivedTime, 8, 8);
 	unsigned __int64 r2 = GetTickCount64();
 	iLastPerceivedTime = r2 - imodifiedPerceivedTime.u0;
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k18, 4, 4);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fRadius, 4, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &LastKnownPosSource, 0xc, 4);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &LastKnownPosTarget, 0xc, 4);
-	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k34, 1, 1);
+	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bHasSource, 1, 1);
 	BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &k35, 1, 1);
 	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, this);
 	BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);
@@ -1023,12 +1023,12 @@ template <class T, class Allocator>
 class BSTArray {
 public:
     bool SetSize(uint32_t auiSize);
-    T& operator[](uint32_t auiIndex) { return pData[auiIndex]; }
-    const T& operator[](uint32_t auiIndex) const { return pData[auiIndex]; }
-    T* pData;
-    uint32_t uiCapacity;
+    T& operator[](uint32_t auiIndex) { return pBuffer[auiIndex]; }
+    const T& operator[](uint32_t auiIndex) const { return pBuffer[auiIndex]; }
+    T* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0C;
-    uint32_t uiSize;
+    uint32_t iSize;
 };
 
 class SpectatorPackage : public TESPackage {
@@ -1058,7 +1058,7 @@ void SpectatorPackage::Copy(TESForm* apCopy)
         fEventRadius = pOther->fEventRadius;
         EventCenter = pOther->EventCenter;
         bFlagCompleted = pOther->bFlagCompleted;
-        int isize = pOther->ThreatInfoList.uiSize;
+        int isize = pOther->ThreatInfoList.iSize;
         ThreatInfoList.SetSize(isize);
         for (int i = 0; i < isize; ++i) {
             ThreatInfoList[i] = (*pOther).ThreatInfoList[i];
@@ -1071,16 +1071,16 @@ void SpectatorPackage::Copy(TESForm* apCopy)
 struct SpectatorPackage_IsComplete_Struct
 {
     uint8_t unk00[0xdc];
-    uint8_t flag;
+    uint8_t bFlagCompleted;
     uint8_t unkdd[0x23];
-    uint32_t unk100;
+    uint32_t ThreatInfoList_iSize;
 };
 
 extern "C" bool SpectatorPackage_IsComplete(SpectatorPackage_IsComplete_Struct* self)
 {
-    if (self->unk100 != 0)
+    if (self->ThreatInfoList_iSize != 0)
     {
-        if (self->flag == 0)
+        if (self->bFlagCompleted == 0)
         {
             return false;
         }
@@ -1120,7 +1120,7 @@ bool SpectatorPackage_IsActorWithinThreatArea(PositionedObject* object, TESObjec
 // @f4 0x140f59fe0  game/ai/custompackages/SpectatorPackage.cpp:756
 namespace ns_SpectatorPackage_AddThreatFromObject {
 struct SpectatorPackage;
-struct Object2;
+struct SpectatorThreatInfo;
 struct TESObjectREFR;
 
 struct SpectatorPackage
@@ -1132,22 +1132,22 @@ struct SpectatorPackage
     void AddThreatFromObject(TESObjectREFR& apArg2);
 };
 
-struct Object2
+struct SpectatorThreatInfo
 {
-    int m0; // +0x0
+    int hSource; // +0x0
     int m4; // +0x4
-    int m8; // +0x8
+    int eThreatLevel; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
-    float m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    uint8_t m34;
-    uint8_t m34_hi; // +0x34
+    void* iLastPerceivedTime; // +0x10
+    float fRadius; // +0x18
+    int LastKnownPosSource_x; // +0x1c
+    int LastKnownPosSource_y; // +0x20
+    int LastKnownPosSource_z; // +0x24
+    int LastKnownPosTarget_x; // +0x28
+    int LastKnownPosTarget_y; // +0x2c
+    int LastKnownPosTarget_z; // +0x30
+    uint8_t bHasSource;
+    uint8_t bHasTarget; // +0x34
 };
 
 struct TESObjectREFR
@@ -1168,19 +1168,19 @@ void SpectatorPackage::AddThreatFromObject(TESObjectREFR& obj)
 {
     int index = ThreatInfoList_iSize;
     BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(&ThreatInfoList_pBuffer, ThreatInfoList_iSize + 1);
-    Object2* info = (Object2*)((uint8_t*)ThreatInfoList_pBuffer + (((unsigned __int64)(unsigned int)index) << 6));
-    info->m0 = BSUntypedPointerHandle_21_5_hNull;
+    SpectatorThreatInfo* info = (SpectatorThreatInfo*)((uint8_t*)ThreatInfoList_pBuffer + (((unsigned __int64)(unsigned int)index) << 6));
+    info->hSource = BSUntypedPointerHandle_21_5_hNull;
     (&info->m4)[0] = BSUntypedPointerHandle_21_5_hNull;
-    info->m34 = 0x0; info->m34_hi = 0x1;
-    (&info->m10)[0] = GetTickCount64();
-    info->m28 = obj.data_Location_x;
-    info->m2c = obj.data_Location_y;
-    info->m30 = obj.data_Location_z;
-    info->m1c = obj.data_Location_x;
-    info->m20 = obj.data_Location_y;
-    info->m24 = obj.data_Location_z;
-    (&info->m8)[0] = 3;
-    info->m18 = fAISpectatorThreatDistExplosion_uValue_str;
+    info->bHasSource = 0x0; info->bHasTarget = 0x1;
+    (&info->iLastPerceivedTime)[0] = GetTickCount64();
+    info->LastKnownPosTarget_x = obj.data_Location_x;
+    info->LastKnownPosTarget_y = obj.data_Location_y;
+    info->LastKnownPosTarget_z = obj.data_Location_z;
+    info->LastKnownPosSource_x = obj.data_Location_x;
+    info->LastKnownPosSource_y = obj.data_Location_y;
+    info->LastKnownPosSource_z = obj.data_Location_z;
+    (&info->eThreatLevel)[0] = 3;
+    info->fRadius = fAISpectatorThreatDistExplosion_uValue_str;
     SpectatorPackage_ComputeCenterPoint(this);
 }
 }   // namespace ns_SpectatorPackage_AddThreatFromObject
@@ -1381,12 +1381,12 @@ public:
         virtual void DeleteThis();
 
         void DecRef() {
-            if (((_InterlockedDecrement(&refCount)) & 0x3FF) == 0) {
+            if (((_InterlockedDecrement(&m_uiRefCount)) & 0x3FF) == 0) {
                 DeleteThis();
             }
         }
 
-        volatile long refCount;
+        volatile long m_uiRefCount;
     };
 
     uint8_t pad00[0x20];
@@ -1443,7 +1443,7 @@ void SpectatorPackage::CreateThreatArray(BSScrapArray<Actor*>& aArray) {
     for (uint32_t i = 0; i < count; ++i) {
         NiPtr spsource = GetSmartPtr(static_cast<SpectatorThreatInfo*>(ThreatInfoList.data)[i].handle);
         if (spsource.m_pObject != 0) {
-            _InterlockedIncrement(&spsource.m_pObject->refBase.refCount);
+            _InterlockedIncrement(&spsource.m_pObject->refBase.m_uiRefCount);
             Actor* cur = spsource.m_pObject;
             Actor* arg = cur;
             BSTArray_Add_Actor_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_HandleManager(&aArray, &arg);
@@ -1464,14 +1464,14 @@ uint32_t* CopyDwordE0To0AndE4To4AndE8To8(const uint32_t* src, uint32_t* dest) {
 
 // @f4 0x140f5a5a0  game/ai/custompackages/SpectatorPackage.cpp:713
 struct Self {
-    void* f000; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0;
-    float value;
+    void* f000; void* SourceFiles; void* f010; void* f018; void* f020; void* f028; void* pPackData; void* pPackLoc; void* pPackTarg; void* pIdleCollection; void* f050; void* f058; void* packConditions; void* pCombatStyle; void* pOwnerQuest; void* OnBegin_pIdle; void* f080; void* f088; void* OnEnd_pIdle; void* f098; void* f0a0; void* OnChange_pIdle; void* f0b0; void* f0b8; void* f0c0; void* iLastPathRequestTime; void* f0d0;
+    float fEventRadius;
 };
 
 // src: reasoned - field accessor at offset 0xd8
 float SpectatorPackage_GetEventRadius(Self* self)
 {
-    return self->value;
+    return self->fEventRadius;
 }
 
 // @f4 0x140f5a5b0  game/ai/custompackages/SpectatorPackage.cpp:844
@@ -1770,7 +1770,7 @@ namespace ns_SpectatorPackage_lambda_a10e5c3e_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1782,11 +1782,11 @@ bool SpectatorPackage_lambda_a10e5c3e_operator_call(void* context, Entry** aHand
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1902,52 +1902,52 @@ void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_dtor(void* apArg1)
 struct SpectatorThreatInfo_operator_assign_RefObject {
     virtual void Unknown00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct SpectatorThreatInfo_operator_assign_Record {
-    uint32_t a;
-    uint32_t b;
-    uint32_t c;
+    uint32_t hSource;
+    uint32_t hTarget;
+    uint32_t eThreatLevel;
     uint32_t pad;
-    uint64_t d;
-    uint32_t e;
-    uint32_t f;
-    uint32_t g;
-    uint32_t h;
-    uint32_t i;
-    uint32_t j;
-    uint32_t k;
-    uint8_t l;
-    uint8_t m;
+    uint64_t iLastPerceivedTime;
+    uint32_t fRadius;
+    uint32_t LastKnownPosSource_x;
+    uint32_t LastKnownPosSource_y;
+    uint32_t LastKnownPosSource_z;
+    uint32_t LastKnownPosTarget_x;
+    uint32_t LastKnownPosTarget_y;
+    uint32_t LastKnownPosTarget_z;
+    uint8_t bHasSource;
+    uint8_t bHasTarget;
     uint8_t pad2[2];
-    SpectatorThreatInfo_operator_assign_RefObject* object;
+    SpectatorThreatInfo_operator_assign_RefObject* spDebugGeometry;
 };
 
 // Copy assignment: copies every field and replaces the held reference, releasing the previous object.
 SpectatorThreatInfo_operator_assign_Record* SpectatorThreatInfo_operator_assign(SpectatorThreatInfo_operator_assign_Record* record, const SpectatorThreatInfo_operator_assign_Record* other)
 {
-    record->a = other->a;
-    record->b = other->b;
-    record->c = other->c;
-    record->d = other->d;
-    record->e = other->e;
-    record->f = other->f;
-    record->g = other->g;
-    record->h = other->h;
-    record->i = other->i;
-    record->j = other->j;
-    record->k = other->k;
-    record->l = other->l;
-    record->m = other->m;
-    SpectatorThreatInfo_operator_assign_RefObject* previous = record->object;
-    SpectatorThreatInfo_operator_assign_RefObject* incoming = other->object;
+    record->hSource = other->hSource;
+    record->hTarget = other->hTarget;
+    record->eThreatLevel = other->eThreatLevel;
+    record->iLastPerceivedTime = other->iLastPerceivedTime;
+    record->fRadius = other->fRadius;
+    record->LastKnownPosSource_x = other->LastKnownPosSource_x;
+    record->LastKnownPosSource_y = other->LastKnownPosSource_y;
+    record->LastKnownPosSource_z = other->LastKnownPosSource_z;
+    record->LastKnownPosTarget_x = other->LastKnownPosTarget_x;
+    record->LastKnownPosTarget_y = other->LastKnownPosTarget_y;
+    record->LastKnownPosTarget_z = other->LastKnownPosTarget_z;
+    record->bHasSource = other->bHasSource;
+    record->bHasTarget = other->bHasTarget;
+    SpectatorThreatInfo_operator_assign_RefObject* previous = record->spDebugGeometry;
+    SpectatorThreatInfo_operator_assign_RefObject* incoming = other->spDebugGeometry;
     if (previous != incoming) {
         if (incoming) {
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->m_uiRefCount);
         }
-        record->object = incoming;
-        if (previous && _InterlockedDecrement(&previous->refCount) == 0) {
+        record->spDebugGeometry = incoming;
+        if (previous && _InterlockedDecrement(&previous->m_uiRefCount) == 0) {
             previous->DeleteThis();
         }
     }
@@ -2018,7 +2018,7 @@ struct NiNode { void** vft; };
 struct NiAVObject
 {
     void** vft;              // +0x00
-    volatile long ref;       // +0x08
+    volatile long m_uiRefCount;       // +0x08
     char pad0[0x1c];         // +0x0c .. +0x27
     NiNode* m_pkParent;       // +0x28
 };
@@ -2044,7 +2044,7 @@ public:
             if (p2)
             {
                 ptr = 0;
-                if (_InterlockedDecrement(&p2->ref) == 0)
+                if (_InterlockedDecrement(&p2->m_uiRefCount) == 0)
                 {
                     void** vft = p2->vft;
                     ((VFn0)vft[1])(p2);
@@ -2054,7 +2054,7 @@ public:
         NiAVObject* p3 = ptr;
         if (p3)
         {
-            long r = _InterlockedDecrement(&p3->ref);
+            long r = _InterlockedDecrement(&p3->m_uiRefCount);
             if (r == 0)
             {
                 void** vft = p3->vft;
@@ -2148,23 +2148,23 @@ namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup {
 extern "C" bool BSTArrayBase_InitialReserve(void* self, void* functor, uint32_t count, uint32_t itemSize);
 extern "C" void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(void* self, uint32_t index, uint32_t count);
 
-struct Array {
-    void* data;
-    uint32_t capacity;
+struct BSTArray_SpectatorThreatInfo {
+    void* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t size;
+    uint32_t iSize;
 };
 
-extern "C" bool BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup(Array* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
+extern "C" bool BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup(BSTArray_SpectatorThreatInfo* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     uint32_t maxCount = (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize;
-    self->size = 0;
+    self->iSize = 0;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(reinterpret_cast<BSTArrayHeapAllocator*>(self));
     functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(self);
-    bool ok = BSTArrayBase_InitialReserve(&self->size, &functor, maxCount, 0x40);
+    bool ok = BSTArrayBase_InitialReserve(&self->iSize, &functor, maxCount, 0x40);
     if (ok && aiInitialSize != 0) {
         BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(self, 0, aiInitialSize);
-        self->size = aiInitialSize;
+        self->iSize = aiInitialSize;
     }
     return ok;
 }
@@ -2234,7 +2234,7 @@ public:
     void Detach();      // vtable slot 61 (+0x1e8) - declared as virtual below
 };
 
-class Handle;
+class NiAVObject;
 
 class NiNode
 {
@@ -2300,69 +2300,69 @@ public:
     virtual void AttachChild();
     virtual void InsertChildAt();
     virtual void Unk3c();
-    virtual void Detach(Handle* handle);      // 0x1e8
+    virtual void Detach(NiAVObject* handle);      // 0x1e8
 };
 
-class Handle;
+class NiAVObject;
 
-class Handle
+class NiAVObject
 {
 public:
-    virtual ~Handle();
+    virtual ~NiAVObject();
     virtual void DeleteThis();      // 0x08
 
-    volatile long refCount;         // 0x08
+    volatile long m_uiRefCount;         // 0x08
     char pad0c[0x28 - 0xc];
-    NiNode* target;   // 0x28
+    NiNode* m_pkParent;   // 0x28
 };
 
-struct HandlePtr
+struct NiPointer_NiAVObject
 {
-    Handle* handle;
+    NiAVObject* m_pObject;
 
-    ~HandlePtr() throw()
+    ~NiPointer_NiAVObject() throw()
     {
-        Handle* p = handle;
-        if (p && Release(&p->refCount))
+        NiAVObject* p = m_pObject;
+        if (p && Release(&p->m_uiRefCount))
             p->DeleteThis();
     }
-    HandlePtr& operator=(Handle* rhs) throw()
+    NiPointer_NiAVObject& operator=(NiAVObject* rhs) throw()
     {
-        if (handle != rhs)
+        if (m_pObject != rhs)
         {
             if (rhs)
-                _InterlockedIncrement(&rhs->refCount);
-            Handle* old = handle;
-            handle = rhs;
-            if (old && Release(&old->refCount))
+                _InterlockedIncrement(&rhs->m_uiRefCount);
+            NiAVObject* old = m_pObject;
+            m_pObject = rhs;
+            if (old && Release(&old->m_uiRefCount))
                 old->DeleteThis();
         }
         return *this;
     }
     void Reset() throw()
     {
-        Handle* old = handle;
+        NiAVObject* old = m_pObject;
         if (old)
         {
-            handle = 0;
-            if (Release(&old->refCount))
+            m_pObject = 0;
+            if (Release(&old->m_uiRefCount))
                 old->DeleteThis();
         }
     }
 };
 
-struct Slot
+struct SpectatorThreatInfo
 {
     char pad00[0x38];
-    HandlePtr handle;     // 0x38
+    NiPointer_NiAVObject spDebugGeometry;     // 0x38
 
-    ~Slot() throw()
+    ~SpectatorThreatInfo() throw()
     {
-        if (handle.handle)
+        if (spDebugGeometry.m_pObject)
         {
-            if (handle.handle->target)
-                handle.handle->target->Detach(handle.handle);
-            handle = 0;
+            if (spDebugGeometry.m_pObject->m_pkParent)
+                spDebugGeometry.m_pObject->m_pkParent->Detach(spDebugGeometry.m_pObject);
+            spDebugGeometry = 0;
         }
     }
 };
@@ -2371,55 +2371,55 @@ bool BSTArrayHeapAllocator_Allocate(void* allocator, uint32_t count, uint32_t it
 bool BSTArrayHeapAllocator_Reallocate(void* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount,
                    uint32_t itemSize);
 
-class SlotArray
+class BSTArray_SpectatorThreatInfo
 {
 public:
     bool BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(uint32_t newSize);
     void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(uint32_t index, uint32_t count);     // ConstructItems
     void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems(uint32_t index, uint32_t count);     // DestructItems
 
-    Slot* data;           // 0x00
-    uint32_t capacity;              // 0x08
+    SpectatorThreatInfo* pBuffer;           // 0x00
+    uint32_t iAllocSize;              // 0x08
     uint32_t pad0c;
-    uint32_t size;                  // 0x10
+    uint32_t iSize;                  // 0x10
 };
 
-bool SlotArray::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
+bool BSTArray_SpectatorThreatInfo::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
 {
     bool ok = true;
     if (aiNewSize == 0)
     {
-        if (data)
+        if (pBuffer)
         {
-            Slot* item = data;
-            uint32_t count = size;
+            SpectatorThreatInfo* item = pBuffer;
+            uint32_t count = iSize;
             if (count)
             {
                 uint64_t i = count;
                 do
                 {
-                    item->~Slot();
+                    item->~SpectatorThreatInfo();
                     ++item;
                 } while (--i);
             }
-            size = 0;
+            iSize = 0;
         }
     }
     else
     {
-        uint32_t cur = size;
+        uint32_t cur = iSize;
         if (aiNewSize == cur)
         {
             ok = true;
         }
-        else if (aiNewSize > capacity)
+        else if (aiNewSize > iAllocSize)
         {
-            if (capacity == 0)
-                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(Slot));
+            if (iAllocSize == 0)
+                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(SpectatorThreatInfo));
             else
-                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, cur, 0, 0, sizeof(Slot));
+                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, cur, 0, 0, sizeof(SpectatorThreatInfo));
             if (ok)
-                BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(size, aiNewSize - size);
+                BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems(iSize, aiNewSize - iSize);
         }
         else if (aiNewSize < cur)
         {
@@ -2431,7 +2431,7 @@ bool SlotArray::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(uint3
         }
     }
     if (ok)
-        size = aiNewSize;
+        iSize = aiNewSize;
     return ok;
 }
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize

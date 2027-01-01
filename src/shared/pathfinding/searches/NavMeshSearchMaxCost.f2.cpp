@@ -43,22 +43,22 @@ class BSNavmesh {
 public:
   typedef NiPoint3 Vertex;
   struct Triangle {
-    unsigned short vertices[3];
+    unsigned short Vertices[3];
     char rest[18];
   };
   virtual ~BSNavmesh();
   virtual unsigned QNavmeshID() const;
   char pad08[8];
-  const Vertex *pVertices;
+  const Vertex *Vertices_pBuffer;
   char pad18[16];
-  const Triangle *pTriangles;
+  const Triangle *Triangles_pBuffer;
 };
 struct BSFastNavmeshTriHandle {
   BSNavmesh *mesh;
   unsigned short triangle;
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 position;
+  NiPoint3 Location;
   unsigned __int64 Key() const {
     return static_cast<unsigned __int64>(mesh->QNavmeshID() << 16) | triangle;
   }
@@ -75,7 +75,7 @@ extern void BSTArray_dtor_BSNavmesh_256(void *self);
 class BSPathingLockData {
 public:
   virtual ~BSPathingLockData();
-  long refCount;
+  long uiRefCount;
 };
 
 class BSTSmallArrayHeapAllocatorCore {
@@ -106,7 +106,7 @@ struct NavmeshSearchDoorFilter {
   bool IgnoreLocks;
   ~NavmeshSearchDoorFilter() {
     BSPathingLockData *p = spActorLockData;
-    if (p && !_InterlockedDecrement(&p->refCount))
+    if (p && !_InterlockedDecrement(&p->uiRefCount))
       delete p;
   }
 };
@@ -173,23 +173,23 @@ template <class T> struct PathArray : BSTArrayHeapAllocator, BSTArrayBase {
     BSTArrayHeapAllocator_dtor(this);
   }
 };
-struct PathNode {
+struct AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle {
   char links[0x18];
-  NiPoint3 position;
+  NiPoint3 NodeData_Location;
 };
 extern bool BSPathManagerUtils_QIsTaskletThread();
 extern void AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(void *);
 extern __int64 BSPrecisionTimer_GetTimer();
 extern bool AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(void *);
-extern void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(void *, const PathNode *,
+extern void AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(void *, const AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle *,
                           PathArray<BSFastNavmeshTriLocation> *,
                           PathArray<BSFastNavmeshEdgeHandle> *);
 class NavMeshSearchMaxCost {
   char searchQueue[0x110];
-  PathNode *pBestNodeSoFar, *pLastSearchedNode;
+  AStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle *pBestNodeSoFar, *pLastSearchedNode;
   void *pStartAStarNode;
-  __int64 startTime, timeLimit;
-  char connectedNodes[0x28];
+  __int64 SearchTimer_iStartTime, SearchTimer_iTargetTime;
+  char ConnectedNodes[0x28];
   bool bIsRunningInTasklet;
   BSFastNavmeshTriLocation StartNode, GoalNode;
   INavmeshSearchFilterSet *pFilters;
@@ -214,15 +214,15 @@ NiPoint3 NavMeshSearchMaxCost::FindClosestPoint(
     BSNavmesh *mesh = aStartNode.mesh;
     StartNode.mesh = mesh;
     StartNode.triangle = aStartNode.triangle;
-    const NiPoint3 *vertices = StartNode.mesh->pVertices;
+    const NiPoint3 *vertices = StartNode.mesh->Vertices_pBuffer;
     const BSNavmesh::Triangle &tri =
-        StartNode.mesh->pTriangles[StartNode.triangle];
-    NiPoint3 sum = vertices[tri.vertices[0]];
-    sum += vertices[tri.vertices[1]];
-    sum += vertices[tri.vertices[2]];
-    StartNode.position.Copy(sum * 0.333333f);
+        StartNode.mesh->Triangles_pBuffer[StartNode.triangle];
+    NiPoint3 sum = vertices[tri.Vertices[0]];
+    sum += vertices[tri.Vertices[1]];
+    sum += vertices[tri.Vertices[2]];
+    StartNode.Location.Copy(sum * 0.333333f);
   }
-  float cost = (StartNode.position - GoalNode.position).Length();
+  float cost = (StartNode.Location - GoalNode.Location).Length();
   void *first = AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_AddNode(this, StartNode.Key(), StartNode, 0, cost);
   if (!pStartAStarNode)
     pStartAStarNode = first;
@@ -231,12 +231,12 @@ NiPoint3 NavMeshSearchMaxCost::FindClosestPoint(
     BSNavmesh *mesh = aGoalNode.mesh;
     GoalNode.mesh = mesh;
     GoalNode.triangle = aGoalNode.triangle;
-    const NiPoint3 *vertices = mesh->pVertices;
-    const BSNavmesh::Triangle &tri = mesh->pTriangles[GoalNode.triangle];
-    NiPoint3 sum = vertices[tri.vertices[0]];
-    sum += vertices[tri.vertices[1]];
-    sum += vertices[tri.vertices[2]];
-    GoalNode.position = sum * 0.333333f;
+    const NiPoint3 *vertices = mesh->Vertices_pBuffer;
+    const BSNavmesh::Triangle &tri = mesh->Triangles_pBuffer[GoalNode.triangle];
+    NiPoint3 sum = vertices[tri.Vertices[0]];
+    sum += vertices[tri.Vertices[1]];
+    sum += vertices[tri.Vertices[2]];
+    GoalNode.Location = sum * 0.333333f;
   } else {
     bHasGoalNode = false;
   }
@@ -251,7 +251,7 @@ NiPoint3 NavMeshSearchMaxCost::FindClosestPoint(
   AStarSearch_BuildPathStart_BSFastNavmeshTriLocation(this);
   do {
     if (!pLastSearchedNode ||
-        (timeLimit && BSPrecisionTimer_GetTimer() - startTime > timeLimit))
+        (SearchTimer_iTargetTime && BSPrecisionTimer_GetTimer() - SearchTimer_iStartTime > SearchTimer_iTargetTime))
       goto noPath;
   } while (!AStarSearch_BuildPathStep_BSFastNavmeshTriLocation(this));
   if (pBestNodeSoFar) {
@@ -259,7 +259,7 @@ NiPoint3 NavMeshSearchMaxCost::FindClosestPoint(
       AStarSearch_GetPathToNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3(this, pBestNodeSoFar, &nodes, &links);
   } else {
   noPath:
-    result = pBestNodeSoFar->position;
+    result = pBestNodeSoFar->NodeData_Location;
   }
   pFilters = 0;
   return result;
@@ -274,7 +274,7 @@ struct Object;
 struct Arg1
 {
 	char pad00[0x50];
-	float f50;
+	float fCostUpToFromNode;
 };
 
 struct Arg2
@@ -285,7 +285,7 @@ struct Arg2
 struct Object
 {
 	char pad00[0x1c0];
-	float f1c0;
+	float MaxCostFilter;
 };
 
 unsigned char BSNavmeshSearchFilters_CanCrossEdge();
@@ -295,8 +295,8 @@ unsigned char BSNavmeshSearchMaxCostFilters_CanCrossEdge(Object* apThis, Arg1* a
 	unsigned char canCrossEdge = BSNavmeshSearchFilters_CanCrossEdge();
 	if ((unsigned char)canCrossEdge)
 	{
-	float v0 = apArg1->f50 + apArg2->f0;
-	if ((v0) < apThis->f1c0)
+	float v0 = apArg1->fCostUpToFromNode + apArg2->f0;
+	if ((v0) < apThis->MaxCostFilter)
 	{
 	return 1;
 	}

@@ -126,24 +126,24 @@ namespace hkMath
 struct hknpCompressedHeightFieldShape
 {
     char            m_pad00[0xa0];  // +0x00
-    int             m_numColumns;   // +0xa0
-    int             m_numRows;      // +0xa4
+    int             m_intSizeX;   // +0xa0
+    int             m_intSizeZ;      // +0xa4
     char            m_padA8[0x58];  // +0xa8
     unsigned short* m_shapeTags;    // +0x100
-    unsigned int    m_numShapeTags; // +0x108
+    unsigned int    m_shapeTags_m_size; // +0x108
 };
 
 // Shape tag of the cell at the given column and row, clamped to the grid.
 unsigned short hknpCompressedHeightFieldShape_getShapeTagAt(
     const hknpCompressedHeightFieldShape* self, int x, int z)
 {
-    if (self->m_numShapeTags == 0)
+    if (self->m_shapeTags_m_size == 0)
         return 0xffff;
 
-    const int ix = hkMath::clamp(x, 0, self->m_numColumns);
-    const int iy = hkMath::clamp(z, 0, self->m_numRows);
+    const int ix = hkMath::clamp(x, 0, self->m_intSizeX);
+    const int iy = hkMath::clamp(z, 0, self->m_intSizeZ);
 
-    return self->m_shapeTags[ix + (self->m_numColumns + 1) * iy];
+    return self->m_shapeTags[ix + (self->m_intSizeX + 1) * iy];
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_getShapeTagAt
 
@@ -201,7 +201,7 @@ hknpCompositeShape::hknpCompositeShape(hkFinishLoadedObjectFlag flag)
 namespace ns_hknpHeightFieldShape_ctor_hkFinishLoadedObjectFlag {
 // src: PC_PDB_2019 0x1414fec90
 
-class hkFinishLoadedObjectFlag { public: uint32_t value; };
+class hkFinishLoadedObjectFlag { public: uint32_t m_finishing; };
 class hknpShape {
 public:
     virtual void shapeVtableAnchor();
@@ -224,7 +224,7 @@ public:
 
 inline hknpCompositeShape::hknpCompositeShape(hkFinishLoadedObjectFlag flag)
     : hknpShape(flag) {
-    if (flag.value) flags |= 4;
+    if (flag.m_finishing) flags |= 4;
 }
 
 hknpHeightFieldShape::hknpHeightFieldShape(hkFinishLoadedObjectFlag f)
@@ -247,18 +247,18 @@ void hknpSparseCompactMap_unsigned_short_dtor(void*);
 void hknpMinMaxQuadTree_dtor(void*);
 void hknpShape_dtor(void*);
 
-struct Array {
-    void* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+struct hkArray_unsigned_short {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 
-    ~Array() throw() {
-        size = 0;
-        if (capacityAndFlags >= 0) {
-            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(data, (capacityAndFlags & 0x3fffffff) * 2);
+    ~hkArray_unsigned_short() throw() {
+        m_size = 0;
+        if (m_capacityAndFlags >= 0) {
+            ((hkMemoryAllocator*)&hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 2);
         }
-        data = 0;
-        capacityAndFlags = (int32_t)0x80000000;
+        m_data = 0;
+        m_capacityAndFlags = (int32_t)0x80000000;
     }
 };
 
@@ -268,14 +268,14 @@ struct hknpCompressedHeightFieldShape {
     uint8_t pad31[0x7f];
     unsigned char mb0;
     uint8_t padb1[0x3f];
-    Array m_storage;
-    Array m_shapeTags;
+    hkArray_unsigned_short m_storage;
+    hkArray_unsigned_short m_shapeTags;
 };
 
 void hknpCompressedHeightFieldShape_dtor(hknpCompressedHeightFieldShape* apArg1)
 {
-    apArg1->m_shapeTags.~Array();
-    apArg1->m_storage.~Array();
+    apArg1->m_shapeTags.~hkArray_unsigned_short();
+    apArg1->m_storage.~hkArray_unsigned_short();
     hknpMinMaxQuadTree_dtor(&apArg1->mb0);
     hknpSparseCompactMap_unsigned_short_dtor(&apArg1->m30);
     hknpShape_dtor(apArg1);
@@ -613,9 +613,9 @@ public:
 
     __forceinline int index(int x, int z) const
     {
-        int cx = hkMath::clamp(x, 0, m_numX);
-        int cz = hkMath::clamp(z, 0, m_numZ);
-        return cz * (m_numX + 1) + cx;
+        int cx = hkMath::clamp(x, 0, m_intSizeX);
+        int cz = hkMath::clamp(z, 0, m_intSizeZ);
+        return cz * (m_intSizeX + 1) + cx;
     }
 
     __forceinline float toFloat(hkUint16 h) const
@@ -624,10 +624,10 @@ public:
     }
 
     char m_pad0[0xa0];
-    int m_numX;
-    int m_numZ;
+    int m_intSizeX;
+    int m_intSizeZ;
     char m_pad1[0x48];
-    hkArray<hkUint16> m_heights;
+    hkArray<hkUint16> m_storage;
     hkArray<hkUint16> m_shapeTags;
     hkBool m_triangleFlip;
     float m_offset;
@@ -645,10 +645,10 @@ void hknpCompressedHeightFieldShape::getQuadInfoAt(int x, int z, hkVector4f* hei
     }
     const int x1 = x + 1;
     const int z1 = z + 1;
-    hkUint16 h11 = m_heights[index(x1, z1)];
-    hkUint16 h01 = m_heights[index(x, z + 1)];
-    hkUint16 h10 = m_heights[index(x + 1, z)];
-    hkUint16 h00 = m_heights[index(x, z)];
+    hkUint16 h11 = m_storage[index(x1, z1)];
+    hkUint16 h01 = m_storage[index(x, z + 1)];
+    hkUint16 h10 = m_storage[index(x + 1, z)];
+    hkUint16 h00 = m_storage[index(x, z)];
     heightOut->set(toFloat(h00), toFloat(h10), toFloat(h01), toFloat(h11));
 }
 }   // namespace ns_hknpCompressedHeightFieldShape_getQuadInfoAt
@@ -669,14 +669,14 @@ int hknpCompressedHeightFieldShape::hknpCompressedHeightFieldShape_getType()
 // @f4 0x1414ff2e0  Havok/common/base/container/array/hkarray.inl:59
 // src: reasoned layout: a count at +8
 struct Counted {
-    void* unk00;  // 00
-    int count;    // 08
+    void* m_data;  // 00
+    int m_size;    // 08
 };
 
 // src: reasoned; writes whether the count is zero to *result and returns result. Name unknown.
 bool* hkArrayBase_unsigned_short_isEmpty(const Counted* object, bool* result)
 {
-    *result = object->count == 0;
+    *result = object->m_size == 0;
     return result;
 }
 

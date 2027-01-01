@@ -61,11 +61,11 @@ class NiControllerManager : public NiRefObject
 public:
     static NiControllerManager* GetNiControllerManager(const NiObjectNET* apObject);
 
-    unsigned short m_usFlags;               // 0x10
+    unsigned short m_uFlags;               // 0x10
     char pad12[0x4E];
-    NiControllerSequence** m_ppSequences;   // 0x60
+    NiControllerSequence** m_kActiveSequences_m_pBase;   // 0x60
     char pad68[0x4];
-    unsigned int m_uiSequenceCount;         // 0x6C
+    unsigned int m_kActiveSequences_m_uiUsed;         // 0x6C
 };
 
 namespace BSVisit
@@ -268,9 +268,9 @@ void BShkbAnimationGraph::SetTargetImpl(NiAVObject& arRoot, bool abMapBonesC)
         NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(spSkeletonRoot);
         if (pmanager)
         {
-            pmanager->m_usFlags &= ~8;
-            for (unsigned int i = 0; i < pmanager->m_uiSequenceCount; ++i)
-                pmanager->m_ppSequences[i]->Deactivate(0.0f, false);
+            pmanager->m_uFlags &= ~8;
+            for (unsigned int i = 0; i < pmanager->m_kActiveSequences_m_uiUsed; ++i)
+                pmanager->m_kActiveSequences_m_pBase[i]->Deactivate(0.0f, false);
         }
     }
 

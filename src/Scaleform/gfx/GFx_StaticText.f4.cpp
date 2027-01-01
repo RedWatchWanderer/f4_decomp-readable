@@ -43,15 +43,15 @@ namespace TextLayout
     public:
         ~Builder();
     private:
-        char m_param[0x40];
-        char m_bounds[0x10];
-        char m_clipBox[0x10];
+        char Param[0x40];
+        char Bounds[0x10];
+        char ClipBox[0x10];
         ArrayStaticBuffPOD<unsigned char, 1024> Data;
         ArrayStaticBuffPOD<void*, 32> Fonts;
         ArrayStaticBuffPOD<void*, 32> Images;
         ArrayStaticBuffPOD<void*, 32> RefCntData;
-        void* m_pLastFont;
-        float m_fLastScale;
+        void* LastFont;
+        float LastScale;
     };
 }
 }
@@ -285,7 +285,7 @@ namespace Scaleform
             void Read(LoadProcess* p, TagType tagType);
 
             Render::Rect<float> TextRect;
-            Render::Matrix2x4<float> MatrixPrimary;
+            Render::Matrix2x4<float> MatrixPriv;
             ArrayLH<TextRecord> TextRecords;
             unsigned char Flags;
         };
@@ -300,11 +300,11 @@ namespace Scaleform
 
                 void* unk00;
                 void* unk08;
-                void* unk10;
-                void* unk18;
-                void* unk20;
-                void* unk28;
-                void* unk30;
+                void* TagMemAllocator_pCurrent;
+                void* TagMemAllocator_BytesLeft;
+                void* TagMemAllocator_pAllocations;
+                void* TagMemAllocator_pHeap;
+                void* pPathAllocator;
                 MemoryHeap* pHeap;
             };
         };
@@ -313,8 +313,8 @@ namespace Scaleform
         {
             Stream Stream;
             // stand-in for the rest of SWFProcessInfo (PDB: 784 bytes in all)
-            UPInt unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, unk2b8;
-            UPInt unk2c0, unk2c8, unk2d0, unk2d8, unk2e0, unk2e8, unk2f0, unk2f8, unk300, unk308;
+            UPInt unk270, unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0, Header_mExporterInfo_SI_pPrefix;
+            UPInt Header_mExporterInfo_SI_pSWFName, unk2c8, Header_mExporterInfo_Prefix, Header_mExporterInfo_SWFName, Header_mExporterInfo_CodeOffsets_Data_Data, Header_mExporterInfo_CodeOffsets_Data_Size, Header_mExporterInfo_CodeOffsets_Data_Policy, unk2f8, unk300, unk308;
         };
 
         class LoaderTask
@@ -1397,9 +1397,9 @@ public:
 
     bool IsSelected(UPInt start, UPInt end) const;
 
-    CharRef* StaticTextCharRefsData;   // 00 (ArrayLH<CharRef>)
-    UPInt StaticTextCharRefsSize;      // 08
-    UPInt StaticTextCharRefsPolicy;    // 10
+    CharRef* StaticTextCharRefs_Data_Data;   // 00 (ArrayLH<CharRef>)
+    UPInt StaticTextCharRefs_Data_Size;      // 08
+    UPInt StaticTextCharRefs_Data_Policy;    // 10
     String SnapshotString;             // 18
 };
 
@@ -1407,17 +1407,17 @@ bool StaticTextSnapshotData::IsSelected(UPInt start, UPInt end) const
 {
     String ret;
     UPInt index = 0;
-    for (UPInt i = 0; i < StaticTextCharRefsSize; i++)
+    for (UPInt i = 0; i < StaticTextCharRefs_Data_Size; i++)
     {
-        Render::Text::Highlighter* phighlighter = StaticTextCharRefsData[i].pChar->GetHighlighter();
+        Render::Text::Highlighter* phighlighter = StaticTextCharRefs_Data_Data[i].pChar->GetHighlighter();
         if (phighlighter)
         {
-            if ((start >= index && start < index + StaticTextCharRefsData[i].CharCount) || (index >= start && index < end))
+            if ((start >= index && start < index + StaticTextCharRefs_Data_Data[i].CharCount) || (index >= start && index < end))
             {
                 if (phighlighter->IsAnyCharSelected(start - index, end - index))
                     return true;
             }
-            index += StaticTextCharRefsData[i].CharCount;
+            index += StaticTextCharRefs_Data_Data[i].CharCount;
         }
     }
     return false;

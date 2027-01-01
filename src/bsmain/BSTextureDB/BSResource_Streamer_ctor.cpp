@@ -13,7 +13,7 @@ extern "C"
 
 class BSFixedString
 {
-    void *m_data;
+    void *pData;
 
 public:
     BSFixedString() throw()

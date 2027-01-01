@@ -226,7 +226,7 @@ struct LinkedComponent
 
 struct ComponentSlotSet
 {
-    LinkedComponent* components[46];
+    LinkedComponent* pFCArray[46];
     void CopyAndRelink(ComponentSlotSet* source);
 };
 
@@ -234,8 +234,8 @@ struct ComponentSlotSet
 void ComponentSlotSet::CopyAndRelink(ComponentSlotSet* apFCC)
 {
     if (apFCC) {
-        LinkedComponent** source = apFCC->components;
-        LinkedComponent** destination = components;
+        LinkedComponent** source = apFCC->pFCArray;
+        LinkedComponent** destination = pFCArray;
         LinkedComponent** root = destination;
         size_t remaining = 46;
         do {
@@ -261,14 +261,14 @@ struct RecordGroup {
 };
 
 struct RecordGroups {
-    RecordGroup* groups[46];
+    RecordGroup* pFCArray[46];
 };
 
 void FormComponentCollection_InitAllComponents(const RecordGroups* collection, RecordVisitor* apOwner)
 {
     if (apOwner) {
-        RecordGroup* const* slot = collection->groups;
-        size_t remaining = sizeof(collection->groups) / sizeof(*slot);
+        RecordGroup* const* slot = collection->pFCArray;
+        size_t remaining = sizeof(collection->pFCArray) / sizeof(*slot);
         do {
             RecordGroup* group = *slot;
             if (group)

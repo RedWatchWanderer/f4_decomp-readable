@@ -59,7 +59,7 @@ class BSGeometry {
 public:
     BSGeometryVtbl *vtbl;
     char objectData[0x68];
-    NiTransform world;
+    NiTransform m_kWorld;
     char boundData[0x80];
     NiAlphaProperty *alphaProperty;
     BSMultiIndexTriShape *AsMultiIndexTriShape() { return vtbl->AsMultiIndexTriShape(this); }
@@ -71,9 +71,9 @@ public:
 };
 struct BSFadeNode {
     char nodeData[0x13c];
-    float currentFade;
+    float fMeshLODFadeAmount;
     char fadeData[0x1a0 - 0x140];
-    float currentDecalFade;
+    float fCurrentFade;
 };
 struct BSLightingShaderMaterial {
     char materialData[0x88];
@@ -99,15 +99,15 @@ public:
 class BSRenderPass {
 public:
     char linkAndShader[0x10];
-    BSLightingShaderProperty *property;
-    BSGeometry *geometry;
+    BSLightingShaderProperty *pShaderProperty;
+    BSGeometry *pGeometry;
     char passData[0x4c - 0x20];
-    unsigned char accumulationHint;
-    unsigned char extraParam;
-    unsigned char lodMode;
-    bool IsSingleLevel() const { return (lodMode & 0x80u) > 0; }
-    unsigned char passPad;
-    unsigned char numLights;
+    unsigned char eAccumulationHint;
+    unsigned char ucExtraParam;
+    unsigned char ucLODMode;
+    bool IsSingleLevel() const { return (ucLODMode & 0x80u) > 0; }
+    unsigned char bFirstPerson;
+    unsigned char ucNumLights;
 };
 struct ShaderLayout {
     char shaderData[0x58];
@@ -119,8 +119,8 @@ class PixelShader : public ShaderLayout {};
 enum ConstantGroupLevel { PerGeometry = 2 };
 class ConstantGroup {
 public:
-    void *buffer;
-    float *data;
+    void *pBuffer;
+    float *pData;
 };
 void CheckCurrentThread();
 } // namespace BSGraphics
@@ -190,19 +190,19 @@ static inline RendererState &CurrentState() {
     return BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
 }
 static inline void MapGroup(ConstantGroup *group) {
-    if (group->buffer) {
+    if (group->pBuffer) {
         MappedResource mapped;
-        BSGraphics_pContext->methods->Map(BSGraphics_pContext, group->buffer, 0, 4, 0, &mapped);
-        group->data = static_cast<float *>(mapped.data);
+        BSGraphics_pContext->methods->Map(BSGraphics_pContext, group->pBuffer, 0, 4, 0, &mapped);
+        group->pData = static_cast<float *>(mapped.data);
     }
 }
 static __forceinline float *PixelParam(ConstantGroup *group, unsigned index) {
     unsigned char slot = BSShader_pCurrentPixelShader->slots[index];
-    return slot != 255 ? group->data + slot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+    return slot != 255 ? group->pData + slot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
 }
 static __forceinline Float4x3 &VertexMatrixParam(ConstantGroup *group, unsigned index) {
     unsigned char slot = BSShader_pCurrentVertexShader->slots[index];
-    return slot != 255 ? *reinterpret_cast<Float4x3 *>(group->data + slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
+    return slot != 255 ? *reinterpret_cast<Float4x3 *>(group->pData + slot) : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
 }
 
 class BSLightingShader : public BSShader {
@@ -233,9 +233,9 @@ public:
 
 // src: PC_PDB_2019 0x14289dd10
 void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
-    BSGeometry *pgeom = apCurrentPass->geometry;
-    BSLightingShaderProperty *pprop = apCurrentPass->property;
-    const NiTransform &kWorld = pgeom->world;
+    BSGeometry *pgeom = apCurrentPass->pGeometry;
+    BSLightingShaderProperty *pprop = apCurrentPass->pShaderProperty;
+    const NiTransform &kWorld = pgeom->m_kWorld;
     Space space = static_cast<Space>(!((uiCurrentTechniqueID >> 1) & 1));
     BSGraphics::VertexShader *vertexShader = BSShader_pCurrentVertexShader;
     BSGraphics::CheckCurrentThread();
@@ -251,13 +251,13 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     case 11:
     case 16:
         if (!(uiCurrentTechniqueID & 2))
-            GeometrySetupConstantWorld(pPerGeometryVS, pgeom->world);
+            GeometrySetupConstantWorld(pPerGeometryVS, pgeom->m_kWorld);
         *reinterpret_cast<unsigned int *>(PixelParam(pPerGeometryPS, 6)) = pprop->forcedDarkness;
         space = ModelSpace;
         break;
     case 8:
     case 19:
-        GeometrySetupConstantLandBlendParams(pPerGeometryVS, pgeom->world.m_Translate, pprop->material->landOffsetX,
+        GeometrySetupConstantLandBlendParams(pPerGeometryVS, pgeom->m_kWorld.m_Translate, pprop->material->landOffsetX,
                       pprop->material->landOffsetY);
         break;
     case 9:
@@ -283,11 +283,11 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     float *pAlpha = PixelParam(pPerGeometryPS, 6);
     pAlpha[2] = pprop->alpha;
     if (bSingleLevel)
-        pAlpha[2] *= pprop->fadeNode->currentFade;
+        pAlpha[2] *= pprop->fadeNode->fMeshLODFadeAmount;
     pAlpha = PixelParam(pPerGeometryPS, 6);
     float falpha = pprop->alpha;
     if (apCurrentPass->IsSingleLevel())
-        falpha *= pprop->fadeNode->currentFade;
+        falpha *= pprop->fadeNode->fMeshLODFadeAmount;
     pAlpha[2] = falpha;
 
     GeometrySetupConstantEmit(pPerGeometryPS, pprop);
@@ -308,7 +308,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         pSpecular[3] = 1.0f;
     }
 
-    int iNumLights = apCurrentPass->numLights - 1;
+    int iNumLights = apCurrentPass->ucNumLights - 1;
     if (iNumLights > 0) {
         float fWorldScale = kWorld.m_fScale;
         unsigned int uiTechnique = (uiCurrentTechniqueID >> 8) & 0x3f;
@@ -320,7 +320,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     }
 
     float *pAlphaTest = PixelParam(pPerGeometryPS, 8);
-    NiAlphaProperty *palphaProp = apCurrentPass->geometry->alphaProperty;
+    NiAlphaProperty *palphaProp = apCurrentPass->pGeometry->alphaProperty;
     if (palphaProp) {
         float falphatestref = palphaProp->alphaTestRef * 0.003921568859368563f + 0.0039215292781591415f;
         if (palphaProp->alphaTestRef == 4)
@@ -353,9 +353,9 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
 
     GeometrySetupConstantEyePosition(pPerGeometryVS, d3dInvWorld, space);
 
-    if (apCurrentPass->accumulationHint == 10) {
+    if (apCurrentPass->eAccumulationHint == 10) {
         BSFadeNode *pFadeNode = pprop->fadeNode;
-        float fFade = apCurrentPass->IsSingleLevel() ? pFadeNode->currentFade : pFadeNode->currentDecalFade;
+        float fFade = apCurrentPass->IsSingleLevel() ? pFadeNode->fMeshLODFadeAmount : pFadeNode->fCurrentFade;
         unsigned int uiref = static_cast<unsigned char>(static_cast<unsigned int>(fFade * 31.0f));
         RendererState &state = CurrentState();
         if (state.stencilMode != 11 || state.stencilRef != uiref) {
@@ -380,19 +380,19 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     }
 
     BSGraphics::CheckCurrentThread();
-    if (pPerGeometryVS->buffer)
-        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pPerGeometryVS->buffer, 0);
-    if (pPerGeometryPS->buffer)
-        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pPerGeometryPS->buffer, 0);
+    if (pPerGeometryVS->pBuffer)
+        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pPerGeometryVS->pBuffer, 0);
+    if (pPerGeometryPS->pBuffer)
+        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pPerGeometryPS->pBuffer, 0);
     BSGraphics::CheckCurrentThread();
     RendererState &bindings = CurrentState();
-    if (pPerGeometryVS->buffer != bindings.vertexConstants) {
-        BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pPerGeometryVS->buffer);
-        bindings.vertexConstants = pPerGeometryVS->buffer;
+    if (pPerGeometryVS->pBuffer != bindings.vertexConstants) {
+        BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pPerGeometryVS->pBuffer);
+        bindings.vertexConstants = pPerGeometryVS->pBuffer;
     }
-    if (pPerGeometryPS->buffer != bindings.pixelConstants) {
-        BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pPerGeometryPS->buffer);
-        bindings.pixelConstants = pPerGeometryPS->buffer;
+    if (pPerGeometryPS->pBuffer != bindings.pixelConstants) {
+        BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pPerGeometryPS->pBuffer);
+        bindings.pixelConstants = pPerGeometryPS->pBuffer;
     }
 }
 }   // namespace ns_BSLightingShader_SetupGeometry
@@ -592,10 +592,10 @@ public:
     float GetAdjustedAmplitude() const;
 
     uint64_t uiUnknown008;   // meaning unknown
-    uint64_t uiUnknown010;   // meaning unknown
-    uint64_t uiUnknown018;   // meaning unknown
-    uint64_t uiUnknown020;   // meaning unknown
-    uint64_t uiUnknown028;   // meaning unknown
+    uint64_t m_kName;   // meaning unknown
+    uint64_t m_spControllers;   // meaning unknown
+    uint64_t pExtra;   // meaning unknown
+    uint64_t m_pkParent;   // meaning unknown
     uint64_t uiUnknown030;   // meaning unknown
     uint64_t uiUnknown038;   // meaning unknown
     uint64_t uiUnknown040;   // meaning unknown
@@ -622,23 +622,23 @@ public:
     uint64_t uiUnknown0E8;   // meaning unknown
     uint64_t uiUnknown0F0;   // meaning unknown
     uint64_t uiUnknown0F8;   // meaning unknown
-    uint64_t uiUnknown100;   // meaning unknown
-    uint64_t uiUnknown108;   // meaning unknown
-    uint64_t uiUnknown110;   // meaning unknown
+    uint64_t m_spCollisionObject;   // meaning unknown
+    uint64_t m_uFlags;   // meaning unknown
+    uint64_t uiUserData;   // meaning unknown
     uint64_t uiUnknown118;   // meaning unknown
     uint64_t uiUnknown120;   // meaning unknown
-    uint64_t uiUnknown128;   // meaning unknown
+    uint64_t m_kChildren_m_pBase;   // meaning unknown
     uint64_t uiUnknown130;   // meaning unknown
     uint64_t uiUnknown138;   // meaning unknown
     uint64_t uiUnknown140;   // meaning unknown
     uint64_t uiUnknown148;   // meaning unknown
-    uint64_t uiUnknown150;   // meaning unknown
+    uint64_t kLightData_lLightList_pBuffer;   // meaning unknown
     uint64_t uiUnknown158;   // meaning unknown
     uint64_t uiUnknown160;   // meaning unknown
-    uint64_t uiUnknown168;   // meaning unknown
+    uint64_t kGeomArray_pBuffer;   // meaning unknown
     uint64_t uiUnknown170;   // meaning unknown
     uint64_t uiUnknown178;   // meaning unknown
-    uint64_t uiUnknown180;   // meaning unknown
+    uint64_t MergedGeomBounds_pBuffer;   // meaning unknown
     uint64_t uiUnknown188;   // meaning unknown
     uint64_t uiUnknown190;   // meaning unknown
     uint64_t uiUnknown198;   // meaning unknown
@@ -646,22 +646,22 @@ public:
     uint64_t uiUnknown1A8;   // meaning unknown
     uint64_t uiUnknown1B0;   // meaning unknown
     uint64_t uiUnknown1B8;   // meaning unknown
-    float fDistanceSquared;   // guess: squared distance to the camera
-    float fUnknown1C4;        // meaning unknown
-    float fFrequency;         // guess
+    float fSqrDistanceToCamera;   // guess: squared distance to the camera
+    float fLeafAmplitudeRefr;        // meaning unknown
+    float fLeafFrequency;         // guess
 };
 
 class BSLightingShaderProperty {
 public:
     uint64_t uiUnknown000;   // meaning unknown
     uint64_t uiUnknown008;   // meaning unknown
-    uint64_t uiUnknown010;   // meaning unknown
-    uint64_t uiUnknown018;   // meaning unknown
-    uint64_t uiUnknown020;   // meaning unknown
+    uint64_t m_kName;   // meaning unknown
+    uint64_t m_spControllers;   // meaning unknown
+    uint64_t pExtra;   // meaning unknown
     uint64_t uiUnknown028;   // meaning unknown
-    uint64_t uiUnknown030;   // meaning unknown
-    uint64_t uiUnknown038;   // meaning unknown
-    uint64_t uiUnknown040;   // meaning unknown
+    uint64_t ulFlags;   // meaning unknown
+    uint64_t kRenderPassList;   // meaning unknown
+    uint64_t kDebugRenderPassList;   // meaning unknown
     BSFadeNode* pFadeNode;   // guess
 };
 
@@ -796,7 +796,7 @@ void BSLightingShader::GeometrySetupConstantTreeParams(BSGraphics::ConstantGroup
     BSLeafAnimNode* pleafanimnode = apProperty->pFadeNode->IsLeafAnimNode();
     pParams[0] = BSShaderManager_St_fTimerValues_5;
     pParams[1] = BSShaderManager_St->fUnknown328;
-    float ftreedist = pleafanimnode ? FastInvSqrt(pleafanimnode->fDistanceSquared) * pleafanimnode->fDistanceSquared : 0.0f;
+    float ftreedist = pleafanimnode ? FastInvSqrt(pleafanimnode->fSqrDistanceToCamera) * pleafanimnode->fSqrDistanceToCamera : 0.0f;
     float fstart = BSShaderManager_St_fLeafAnimDampenDistStartSPU;
     float fend = BSShaderManager_St_fLeafAnimDampenDistEndSPU;
     float fAmplitude = pleafanimnode ? pleafanimnode->GetAdjustedAmplitude() : 1.0f;
@@ -805,5 +805,5 @@ void BSLightingShader::GeometrySetupConstantTreeParams(BSGraphics::ConstantGroup
     if (fScaled >= fClamped) fClamped = fScaled;
     if (fAmplitude >= fClamped) fAmplitude = fClamped;
     pParams[2] = fAmplitude;
-    pParams[3] = pleafanimnode ? pleafanimnode->fFrequency : 1.0f;
+    pParams[3] = pleafanimnode ? pleafanimnode->fLeafFrequency : 1.0f;
 }

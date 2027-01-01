@@ -392,7 +392,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -443,7 +443,7 @@ void RegisterProcedureUseMagicFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -552,9 +552,9 @@ public:
 class BGSProcessContext {
 public:
   struct Data {
-    Actor *pActor;
-  } *pData;
-  BGSProcedureUseMagicExecState *pExecState;
+    Actor *rProcessingActor;
+  } *rParams;
+  BGSProcedureUseMagicExecState *rExecState;
   void SetNodeFailed();
 };
 
@@ -576,10 +576,10 @@ protected:
 
 // src: PC_PDB_2019 0x14070cc60
 void BGSProcedureUseMagic::ProcessLow(BGSProcessContext &arContext) const {
-  Actor *pActor = arContext.pData->pActor;
+  Actor *pActor = arContext.rParams->rProcessingActor;
   if (!pActor->pCurrentProcess)
     return;
-  BGSProcedureUseMagicExecState *rexecState = arContext.pExecState;
+  BGSProcedureUseMagicExecState *rexecState = arContext.rExecState;
   IAIWorldLocation *plocation = rexecState->pLocation;
   if (!plocation || !plocation->IsValid()) {
     const_cast<BGSProcedureUseMagic *>(this)->InitExecState(arContext);
@@ -707,19 +707,19 @@ struct TESObjectREFR
 };
 
 // src: Gamebryo (NiPointer<T>), with the reference's handle count
-struct RefPtr
+struct BSPointerHandleSmartPointer
 {
-    RefPtr() : object(0) {}
-    ~RefPtr() throw()
+    BSPointerHandleSmartPointer() : m_pObject(0) {}
+    ~BSPointerHandleSmartPointer() throw()
     {
-        if (object)
-            object->handleRefObject.DecRefHandle();
+        if (m_pObject)
+            m_pObject->handleRefObject.DecRefHandle();
     }
 
-    TESObjectREFR* object;
+    TESObjectREFR* m_pObject;
 };
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, RefPtr& out) throw();   // look up a reference by handle
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, BSPointerHandleSmartPointer& out) throw();   // look up a reference by handle
 
 struct MagicItem
 {
@@ -752,10 +752,10 @@ public:
 
 int BGSProcedureUseMagicExecState::ProcessEvent(const TESSpellCastEvent& arEvt, void* source)
 {
-    RefPtr spcaster;
+    BSPointerHandleSmartPointer spcaster;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&targetHandle, spcaster);
-    if (spcaster.object) {
-        if (spell && spcaster.object == arEvt.hCaster && arEvt.uiSpellFormID == spell->id && state == 6) {
+    if (spcaster.m_pObject) {
+        if (spell && spcaster.m_pObject == arEvt.hCaster && arEvt.uiSpellFormID == spell->id && state == 6) {
             --castsLeft;
             state = 5;
         }
@@ -944,7 +944,7 @@ namespace ns_BGSProcedureUseMagicExecState_SaveGame {
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
 struct ObjectRefHandle
 {
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
@@ -1578,18 +1578,18 @@ void BGSProcedureUseMagicExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 // @f4 0x14070d740  shared/ai/BGSProcedureUseMagic.cpp:1151
 struct Cls {
     uint8_t unk00[0x20];
-    void* ptr20;
-    void* ptr28;
+    void* pLocation;
+    void* pTargetLocation;
 };
 
 extern "C" void BGSProcedureUseMagicExecState_InitLoadGame(Cls* self, void* apLoadGameBuffer)
 {
-    void* p = self->ptr20;
+    void* p = self->pLocation;
     if (p != nullptr) {
         void** vt = *reinterpret_cast<void***>(p);
         reinterpret_cast<void(*)(void*, void*)>(vt[0x1a])(p, apLoadGameBuffer);
     }
-    void* q = self->ptr28;
+    void* q = self->pTargetLocation;
     if (q != nullptr) {
         void** vt = *reinterpret_cast<void***>(q);
         reinterpret_cast<void(*)(void*, void*)>(vt[0x1a])(q, apLoadGameBuffer);
@@ -1683,10 +1683,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -1694,45 +1694,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureUseMagicParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -1951,8 +1951,8 @@ struct ProcedureContext;
 
 struct ProcedureVisitor
 {
-    Actor* actor;
-    ProcedureContext* context;
+    Actor* arCheckSlotFunctor;
+    ProcedureContext* arFunctor;
 };
 
 struct ProcedureList
@@ -1983,7 +1983,7 @@ uint32_t BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_b6486154(con
     Procedure** end = procedures->Iterator(count, count);
     for (; current != end; ++current)
     {
-        status = BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802(*current, functor->actor, functor->context);
+        status = BGSEquipSlot_ForEachBaseSlot_lambda_4f5e9e35_lambda_e66c4802(*current, functor->arCheckSlotFunctor, functor->arFunctor);
         if (status != 1)
         {
             break;
@@ -2050,7 +2050,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_GetObjectbyPackObjTypeFunctor(void* argument);
 };
@@ -2060,7 +2060,7 @@ void BSTArray_ForEach_GetObjectbyPackObjTypeFunctor(void* items, void* argument)
 // Run BSTArray_ForEach_GetObjectbyPackObjTypeFunctor on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_GetObjectbyPackObjTypeFunctor(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_ForEach_GetObjectbyPackObjTypeFunctor(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_GetObjectbyPackObjTypeFunctor
@@ -2134,8 +2134,8 @@ struct TESContainer {
 };
 
 struct Holder {
-    BGSInventoryItem* target;
-    void* owner;
+    BGSInventoryItem* ritem;
+    void* arFunctor;
 };
 
 uint32_t GetObjectbyPackObjTypeFunctor_operator_call(void* owner, BGSInventoryItem* target);
@@ -2145,12 +2145,12 @@ inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        BGSInventoryItem* target = holder->target;
+        BGSInventoryItem* target = holder->ritem;
         uint32_t count = record->i_count;
         target->pObject = record->pObj;
         if (target->spStackData)
             target->spStackData->uiCount = count < 1 ? 1 : count;
-        result = GetObjectbyPackObjTypeFunctor_operator_call(holder->owner, holder->target);
+        result = GetObjectbyPackObjTypeFunctor_operator_call(holder->arFunctor, holder->ritem);
     }
     return result;
 }
@@ -2369,7 +2369,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2788,11 +2788,11 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTyp
 // @f4 0x14070ec50  shared/ai/Package.h:608
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* pFoundObj;
 };
 
 void* GetObjectbyPackObjTypeFunctor_QFoundObj(UnkObject* self) {
-    return self->unk08;
+    return self->pFoundObj;
 }
 
 // @f4 0x14070ec60  game/magic/MagicCaster.h:186

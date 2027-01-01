@@ -226,22 +226,22 @@ namespace ns_NiBackToFrontAccumulator_RegisterObjectArray {
 
 // src: modding community (Gamebryo NiTListItem: next, previous, element)
 struct NiTListItem {
-    NiTListItem* next;      // 00
-    NiTListItem* previous;  // 08
-    NiAVObject* element;    // 10
+    NiTListItem* m_pkNext;      // 00
+    NiTListItem* m_pkPrev;  // 08
+    NiAVObject* m_element;    // 10
 };
 
 // src: modding community (Gamebryo NiTPointerAllocator: hands out list nodes and counts them)
-struct NiTPointerAllocator {
-    uint32_t count;  // 00
+struct NiTListBase_AntiBloatAllocator {
+    uint32_t m_uiCount;  // 00
 };
 
-NiTListItem* BSPointerAllocator_Allocate(NiTPointerAllocator* allocator);  // NiTPointerAllocator::Allocate
+NiTListItem* BSPointerAllocator_Allocate(NiTListBase_AntiBloatAllocator* allocator);  // NiTPointerAllocator::Allocate
 
 // src: modding community (Gamebryo NiVisibleArray: the objects and their count)
 struct NiVisibleArray {
-    NiAVObject** objects;  // 00
-    uint32_t count;        // 08
+    NiAVObject** m_ppkArray;  // 00
+    uint32_t m_uiCurrentSize;        // 08
 };
 
 // src: RTTI (.?AVNiBackToFrontAccumulator@@); fields from this function, names from the modding community (Gamebryo)
@@ -251,29 +251,29 @@ public:
 
     void* unk08;
     NiCamera* m_pkCamera;
-    NiTListItem* head;                // 18
-    NiTListItem* tail;                // 20
-    NiTPointerAllocator allocator;    // 28
+    NiTListItem* m_kItems_m_pkHead;                // 18
+    NiTListItem* m_kItems_m_pkTail;                // 20
+    NiTListBase_AntiBloatAllocator m_kItems_m_kAllocator;    // 28
 };
 
 // src: modding community (NiAccumulator::RegisterObjectArray, slot 42, overridden by NiBackToFrontAccumulator) and
 // RTTI. Appends every visible object to the accumulator's list, to be sorted back to front later.
 void RegisterObjectArray(NiBackToFrontAccumulator* accumulator, NiVisibleArray& kArray)
 {
-    uint32_t uiQuantity = kArray.count;
+    uint32_t uiQuantity = kArray.m_uiCurrentSize;
     for (uint32_t i = 0; i < uiQuantity; ++i) {
-        NiAVObject* pkObject = kArray.objects[i];
-        NiTListItem* item = BSPointerAllocator_Allocate(&accumulator->allocator);
-        item->element = pkObject;
-        item->next = 0;
-        item->previous = accumulator->tail;
-        if (accumulator->tail) {
-            accumulator->tail->next = item;
+        NiAVObject* pkObject = kArray.m_ppkArray[i];
+        NiTListItem* item = BSPointerAllocator_Allocate(&accumulator->m_kItems_m_kAllocator);
+        item->m_element = pkObject;
+        item->m_pkNext = 0;
+        item->m_pkPrev = accumulator->m_kItems_m_pkTail;
+        if (accumulator->m_kItems_m_pkTail) {
+            accumulator->m_kItems_m_pkTail->m_pkNext = item;
         } else {
-            accumulator->head = item;
+            accumulator->m_kItems_m_pkHead = item;
         }
-        ++accumulator->allocator.count;
-        accumulator->tail = item;
+        ++accumulator->m_kItems_m_kAllocator.m_uiCount;
+        accumulator->m_kItems_m_pkTail = item;
     }
 }
 }   // namespace ns_NiBackToFrontAccumulator_RegisterObjectArray
@@ -287,42 +287,42 @@ void NiBackToFrontAccumulator_FinishAccumulating(NiAlphaAccumulator*)
 
 // @f4 0x141bdad10
 namespace ns_NiTPointerList_BSGeometry_dtor {
-struct ListNode
+struct NiTListItem_BSGeometry_ptr
 {
-    ListNode* next;
-    ListNode* previous;
-    void* value;
+    NiTListItem_BSGeometry_ptr* m_pkNext;
+    NiTListItem_BSGeometry_ptr* m_pkPrev;
+    void* m_element;
 };
 
-struct ListAllocator
+struct NiTListBase_AntiBloatAllocator
 {
-    uint32_t count;
+    uint32_t m_uiCount;
 
-    void BSPointerAllocator_Deallocate(ListNode* node);
+    void BSPointerAllocator_Deallocate(NiTListItem_BSGeometry_ptr* node);
 };
 
-struct ObjectList
+struct NiTPointerList_BSGeometry_ptr
 {
-    ListNode* head;
-    ListNode* tail;
-    ListAllocator allocator;
+    NiTListItem_BSGeometry_ptr* m_pkHead;
+    NiTListItem_BSGeometry_ptr* m_pkTail;
+    NiTListBase_AntiBloatAllocator m_kAllocator;
 
     void NiTPointerList_BSGeometry_dtor();
 };
 
-void ObjectList::NiTPointerList_BSGeometry_dtor()
+void NiTPointerList_BSGeometry_ptr::NiTPointerList_BSGeometry_dtor()
 {
-    ListNode* cursor = head;
+    NiTListItem_BSGeometry_ptr* cursor = m_pkHead;
     while (cursor)
     {
-        ListNode* node = cursor;
-        cursor = cursor->next;
-        node->value = 0;
-        allocator.BSPointerAllocator_Deallocate(node);
+        NiTListItem_BSGeometry_ptr* node = cursor;
+        cursor = cursor->m_pkNext;
+        node->m_element = 0;
+        m_kAllocator.BSPointerAllocator_Deallocate(node);
     }
-    allocator.count = 0;
-    head = 0;
-    tail = 0;
+    m_kAllocator.m_uiCount = 0;
+    m_pkHead = 0;
+    m_pkTail = 0;
 }
 }   // namespace ns_NiTPointerList_BSGeometry_dtor
 
@@ -341,26 +341,26 @@ struct NodeAllocator;
 
 void BSPointerAllocator_Deallocate(NodeAllocator* allocator, ListNode* node);
 
-struct NodeList
+struct NiTPointerListBase
 {
-    ListNode* head;
-    ListNode* tail;
-    unsigned int count;
+    ListNode* m_pkHead;
+    ListNode* m_pkTail;
+    unsigned int m_kAllocator;
 };
 
-void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_dtor(NodeList* list)
+void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_dtor(NiTPointerListBase* list)
 {
-    ListNode* node = list->head;
+    ListNode* node = list->m_pkHead;
     while (node)
     {
         ListNode* cur = node;
         node = node->next;
         cur->link = 0;
-        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->count), cur);
+        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->m_kAllocator), cur);
     }
-    list->count = 0;
-    list->head = 0;
-    list->tail = 0;
+    list->m_kAllocator = 0;
+    list->m_pkHead = 0;
+    list->m_pkTail = 0;
 }
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_dtor
 
@@ -390,34 +390,34 @@ void* ScalarDeletingDestructor(NiBackToFrontAccumulator* object, unsigned int fl
 
 // @f4 0x141bdae60  gamebryo/corelibs/nimain/nitpointerlistbase.inl:220
 namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail {
-struct QueueNode {
-    QueueNode* next;
-    QueueNode* previous;
-    void* value;
+struct NiTListItem_BSGeometry_ptr {
+    NiTListItem_BSGeometry_ptr* m_pkNext;
+    NiTListItem_BSGeometry_ptr* m_pkPrev;
+    void* m_element;
 };
 
-extern "C" QueueNode* BSPointerAllocator_Allocate(uint32_t* count);
+extern "C" NiTListItem_BSGeometry_ptr* BSPointerAllocator_Allocate(uint32_t* count);
 
-struct NodeQueue {
-    QueueNode* head;
-    QueueNode* tail;
-    uint32_t count;
+struct NiTPointerListBase {
+    NiTListItem_BSGeometry_ptr* m_pkHead;
+    NiTListItem_BSGeometry_ptr* m_pkTail;
+    uint32_t m_kAllocator;
 
     void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail(void* const& value);
 };
 
-void NodeQueue::NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail(void* const& element)
+void NiTPointerListBase::NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail(void* const& element)
 {
-    QueueNode* pkNode = BSPointerAllocator_Allocate(&count);
-    pkNode->value = element;
-    pkNode->next = 0;
-    pkNode->previous = tail;
-    if (tail)
-        tail->next = pkNode;
+    NiTListItem_BSGeometry_ptr* pkNode = BSPointerAllocator_Allocate(&m_kAllocator);
+    pkNode->m_element = element;
+    pkNode->m_pkNext = 0;
+    pkNode->m_pkPrev = m_pkTail;
+    if (m_pkTail)
+        m_pkTail->m_pkNext = pkNode;
     else
-        head = pkNode;
-    ++count;
-    tail = pkNode;
+        m_pkHead = pkNode;
+    ++m_kAllocator;
+    m_pkTail = pkNode;
 }
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_AddTail
 
@@ -440,34 +440,34 @@ const NiRTTI* NiBackToFrontAccumulator::GetRTTI() const
 
 // @f4 0x141bdaf10  gamebryo/corelibs/nimain/nitlistbase.inl:36
 namespace ns_NiTListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_GetSize {
-struct Object
+struct NiTListBase_NiTPointerAllocator_unsigned___int64_BSGeometry_ptr
 {
     uint8_t unk00[0x10];
-    uint32_t value; // 0x10
+    uint32_t m_kAllocator; // 0x10
 };
 
 // Returns the 32-bit field at offset 0x10.
-uint32_t NiTListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_GetSize(const Object* object)
+uint32_t NiTListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_GetSize(const NiTListBase_NiTPointerAllocator_unsigned___int64_BSGeometry_ptr* object)
 {
-    return object->value;
+    return object->m_kAllocator;
 }
 }   // namespace ns_NiTListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_GetSize
 
 // @f4 0x141bdaf20  gamebryo/corelibs/nimain/nitpointerlistbase.inl:43
 namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_NewItem {
-struct Object;
+struct NiTPointerListBase;
 
-struct Object
+struct NiTPointerListBase
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_kAllocator[0x4]; // +0x10
 };
 
 void* BSPointerAllocator_Allocate(void*) throw();
 
-void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_NewItem(Object* apArg1)
+void NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_NewItem(NiTPointerListBase* apArg1)
 {
-    BSPointerAllocator_Allocate(&apArg1->m10);
+    BSPointerAllocator_Allocate(apArg1->m_kAllocator);
 }
 }   // namespace ns_NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSGeometry_NewItem
 
@@ -486,60 +486,60 @@ struct NodeAllocator;
 
 void BSPointerAllocator_Deallocate(NodeAllocator* allocator, ListNode* node);
 
-struct NodeList
+struct NiTPointerListBase
 {
-    ListNode* head;
-    ListNode* tail;
-    unsigned int count;
+    ListNode* m_pkHead;
+    ListNode* m_pkTail;
+    unsigned int m_kAllocator;
 };
 
-void NiTPointerListBase_RemoveAll_BSGeometry(NodeList* list)
+void NiTPointerListBase_RemoveAll_BSGeometry(NiTPointerListBase* list)
 {
-    ListNode* pkCurr = list->head;
+    ListNode* pkCurr = list->m_pkHead;
     while (pkCurr)
     {
         ListNode* pkDel = pkCurr;
         pkCurr = pkCurr->next;
         pkDel->link = 0;
-        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->count), pkDel);
+        BSPointerAllocator_Deallocate(reinterpret_cast<NodeAllocator*>(&list->m_kAllocator), pkDel);
     }
-    list->count = 0;
-    list->head = 0;
-    list->tail = 0;
+    list->m_kAllocator = 0;
+    list->m_pkHead = 0;
+    list->m_pkTail = 0;
 }
 }   // namespace ns_NiTPointerListBase_RemoveAll_BSGeometry
 
 // @f4 0x141bdaf90  gamebryo/corelibs/nimain/nitpointerlistbase.inl:100
 namespace ns_NiTPointerListBase_RemoveHead_BSGeometry {
-struct ListNode
+struct NiTListItem_BSGeometry_ptr
 {
-    ListNode* next;
-    uint64_t unknown008;
-    uint64_t unknown010;
+    NiTListItem_BSGeometry_ptr* m_pkNext;
+    uint64_t m_pkPrev;
+    uint64_t m_element;
 };
 
-struct Object
+struct NiTPointerListBase
 {
-    ListNode* first;
-    uint64_t unknown008;
-    uint32_t unknown010;
+    NiTListItem_BSGeometry_ptr* m_pkHead;
+    uint64_t m_pkTail;
+    uint32_t m_kAllocator;
 };
 
-void BSPointerAllocator_Deallocate(uint32_t* value, ListNode* node);
+void BSPointerAllocator_Deallocate(uint32_t* value, NiTListItem_BSGeometry_ptr* node);
 
-uint64_t NiTPointerListBase_RemoveHead_BSGeometry(Object* object)
+uint64_t NiTPointerListBase_RemoveHead_BSGeometry(NiTPointerListBase* object)
 {
-    ListNode* pkNode = object->first;
-    ListNode* nextNode = pkNode->next;
-    object->first = nextNode;
+    NiTListItem_BSGeometry_ptr* pkNode = object->m_pkHead;
+    NiTListItem_BSGeometry_ptr* nextNode = pkNode->m_pkNext;
+    object->m_pkHead = nextNode;
     if (nextNode != NULL)
-        nextNode->unknown008 = 0;
+        nextNode->m_pkPrev = 0;
     else
-        object->unknown008 = 0;
-    uint64_t element = pkNode->unknown010;
-    pkNode->unknown010 = 0;
-    BSPointerAllocator_Deallocate(&object->unknown010, pkNode);
-    --object->unknown010;
+        object->m_pkTail = 0;
+    uint64_t element = pkNode->m_element;
+    pkNode->m_element = 0;
+    BSPointerAllocator_Deallocate(&object->m_kAllocator, pkNode);
+    --object->m_kAllocator;
     return element;
 }
 }   // namespace ns_NiTPointerListBase_RemoveHead_BSGeometry

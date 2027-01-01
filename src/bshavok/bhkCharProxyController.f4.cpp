@@ -62,7 +62,7 @@ class bhkWorld {
 public:
   bool UnregisterCharacterForNextUpdate(bhkCharacterController &arCon);
   char pad00[0x60];
-  hknpWorld *pWorld;
+  hknpWorld *spWorldNP;
 };
 
 class bhkCharacterController {
@@ -80,7 +80,7 @@ class bhkCharacterProxy {
 public:
   virtual ~bhkCharacterProxy();
   char pad08[0x8];
-  hknpBSCharacterProxy *pProxy;
+  hknpBSCharacterProxy *spProxyNP;
   char pad18[0x440 - 0x18];
 };
 
@@ -136,13 +136,13 @@ bhkCharProxyController::~bhkCharProxyController() {
     if (index != -1)
       ProxyControllerA.RemoveFast(index);
   }
-  Proxy.pProxy->clearOverlappingTriggers();
+  Proxy.spProxyNP->clearOverlappingTriggers();
   bhkWorld *world = GetbhkWorld();
   if (world) {
-    if (Proxy.pProxy)
-      Proxy.pProxy->removeListener(this);
+    if (Proxy.spProxyNP)
+      Proxy.spProxyNP->removeListener(this);
     world->UnregisterCharacterForNextUpdate(*this);
-    hknpWorld *npWorld = world->pWorld;
+    hknpWorld *npWorld = world->spWorldNP;
     if (npWorld) {
       hknpBodyId bodyId = GetBodyId();
       npWorld->clearAllPropertiesFromBody(bodyId);
@@ -216,7 +216,7 @@ public:
     struct DeferredHkObjectInteractionsCmd {
         DeferredHkObjectInteractionsCmd() {}
         DeferredHkObjectInteractionsCmd(const DeferredHkObjectInteractionsCmd &);
-        hknpCharacterProxy *pProxy;
+        hknpCharacterProxy *pHkCharacterProxy;
         hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator> ObjectInteractions;
     };
     struct ThreadLocalCharRBDeferredCmds {
@@ -265,7 +265,7 @@ void bhkCharProxyController::BeforeWholePhysicsUpdate_UpdateTriggersSeen()
     hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator> *pInteractions = 0;
     if (pDeferredCommands) {
         bhkCharProxyManager::DeferredHkObjectInteractionsCmd cmd;
-        cmd.pProxy = Proxy.GetProxy();
+        cmd.pHkCharacterProxy = Proxy.GetProxy();
         unsigned index = pDeferredCommands->DeferredHkObjectInteractionsCmdA.Add(cmd);
         pInteractions = &pDeferredCommands->DeferredHkObjectInteractionsCmdA.data()[index].ObjectInteractions;
     }
@@ -497,8 +497,8 @@ class hknpCharacterProxy
     friend class bhkCharProxyController;
 public:
     char pad00[0x38];
-    hknpWorld* pPhantom;                 // 0x38
-    hkTransformf transform;         // 0x40
+    hknpWorld* m_world;                 // 0x38
+    hkTransformf m_transform;         // 0x40
 protected:
     static hknpCharacterProxyInternals* getInternals(hknpCharacterProxy* proxy);
 };
@@ -542,8 +542,8 @@ void bhkCharProxyController::SetTransformImpl(const hkTransformf& arTransformC)
 {
     WorldLock lock(GetWorld());
     hknpCharacterProxy* proxy = Proxy.pProxy;
-    proxy->transform.set(arTransformC);
-    if (proxy->pPhantom)
+    proxy->m_transform.set(arTransformC);
+    if (proxy->m_world)
         hknpCharacterProxy::getInternals(proxy)->updatePhantom();
 }
 }   // namespace ns_bhkCharProxyController_SetTransformImpl
@@ -1351,7 +1351,7 @@ struct hknpClosestPointsQuery : hknpCollisionQuery {
 
 struct hknpCollisionResult {
     char pad00[0x4c];
-    unsigned m_hitShapeCollisionFilterInfo;
+    unsigned m_hitBodyInfo_m_shapeCollisionFilterInfo;
     char pad50[0x60 - 0x50];
 };
 
@@ -1366,7 +1366,7 @@ public:
     virtual ~hknpUniqueBodyIdHitCollector();
     char pad08[0x18];
     hknpCollisionResult *m_hits;
-    int m_numHits;
+    int m_hits_m_size;
     char pad2c[0x400 - 0x2c];
 };
 
@@ -1491,8 +1491,8 @@ bool bhkCharProxyController::CheckPenetrationImpl() {
             hknpClosestPointsQuery query(body, 0.0f);
             query.m_filter = world->getCollisionQueryFilter();
             world->getClosestPoints(query, *(const hkTransformf *)body.m_transform, &collector);
-            for (int i = 0; i < collector.m_numHits && !result; ++i)
-                result = CheckLayerPenetration(COL_LAYER(collector.m_hits[i].m_hitShapeCollisionFilterInfo & 0x7f));
+            for (int i = 0; i < collector.m_hits_m_size && !result; ++i)
+                result = CheckLayerPenetration(COL_LAYER(collector.m_hits[i].m_hitBodyInfo_m_shapeCollisionFilterInfo & 0x7f));
         }
     }
     return result;
@@ -1536,14 +1536,14 @@ public:
     hkUint8 pad5c0[0x690 - 0x5c0];
     hknpThreadSafetyCheck m_threadSafetyCheck;  // 690
     hkUint8 pad6b8[0x6d0 - 0x6b8];
-    bhkWorld* pbhkWorld;                        // 6D0
+    bhkWorld* m_userData;                        // 6D0
 };
 
 class bhkWorld
 {
 public:
     hkUint8 pad00[0x60];
-    hknpBSWorld* pWorld;   // 60
+    hknpBSWorld* spWorldNP;   // 60
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -1565,7 +1565,7 @@ public:
         {
             if (apWorld)
             {
-                pWorld = apWorld->pWorld;
+                pWorld = apWorld->spWorldNP;
                 if (pWorld)
                 {
                     if (eType == kRead)
@@ -1647,7 +1647,7 @@ void bhkCharacterProxy::Integrate(hkStepInfo& arInfo, hkArray<hknpCharacterProxy
     if (pProxy)
     {
         hknpBSWorld* pBSWorld = GethknpBSWorld();
-        bhkWorld* pWorld = pBSWorld ? pBSWorld->pbhkWorld : 0;
+        bhkWorld* pWorld = pBSWorld ? pBSWorld->m_userData : 0;
         bhkWorldLock lock(pWorld, bhkWorldLock::kWrite);
 #ifdef __clang__
         // The constructor uses aligned stores at +0x10. Align only the

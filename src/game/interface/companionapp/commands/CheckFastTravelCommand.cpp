@@ -36,7 +36,7 @@ namespace ns_CheckFastTravelCommand_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -48,11 +48,11 @@ bool CheckFastTravelCommand_lambda_4b841932_operator_call(void* context, Entry**
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -82,12 +82,12 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
 
-struct ScopedBlock
+struct BSStringT_char_1
 {
-    ScopedBlock() throw() : data(0), size(0) {}
-    ~ScopedBlock() throw()
+    BSStringT_char_1() throw() : pString(0), size(0) {}
+    ~BSStringT_char_1() throw()
     {
-        void* p = data;
+        void* p = pString;
         if (p)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -96,7 +96,7 @@ struct ScopedBlock
         }
     }
 
-    void* data;
+    void* pString;
     uint32_t size;
 };
 
@@ -105,14 +105,14 @@ struct PipboyCommandResult
     char data[0x28];
 };
 
-bool PlayerCharacter_CanFastTravel(void* owner, int id, ScopedBlock* block) throw();
-PipboyCommandResult* FastTravelCommandResult_ctor(PipboyCommandResult* self, uint32_t id, bool a, bool b, ScopedBlock* block) throw();
+bool PlayerCharacter_CanFastTravel(void* owner, int id, BSStringT_char_1* block) throw();
+PipboyCommandResult* FastTravelCommandResult_ctor(PipboyCommandResult* self, uint32_t id, bool a, bool b, BSStringT_char_1* block) throw();
 extern void* pPlayer_2;
 
 struct CheckFastTravelCommand
 {
     char pad00[8];
-    uint32_t id;
+    uint32_t uiId;
 
     PipboyCommandResult* DoExecute();
 };
@@ -120,13 +120,13 @@ struct CheckFastTravelCommand
 PipboyCommandResult* CheckFastTravelCommand::DoExecute()
 {
     PipboyCommandResult* result = 0;
-    ScopedBlock fastTravelFailureMessage;
+    BSStringT_char_1 fastTravelFailureMessage;
     bool bcanFastTravel = PlayerCharacter_CanFastTravel(pPlayer_2, -1, &fastTravelFailureMessage);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* mem = MemoryManager_Instance_cbuffer.Allocate(sizeof(PipboyCommandResult), 0, false);
     if (mem)
-        result = FastTravelCommandResult_ctor((PipboyCommandResult*)mem, id, true, bcanFastTravel, &fastTravelFailureMessage);
+        result = FastTravelCommandResult_ctor((PipboyCommandResult*)mem, uiId, true, bcanFastTravel, &fastTravelFailureMessage);
     return result;
 }
 }   // namespace ns_CheckFastTravelCommand_DoExecute

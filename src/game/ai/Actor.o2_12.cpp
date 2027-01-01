@@ -18,7 +18,7 @@ public:
 
 class BSPathingLocation {
 public:
-  NiPoint3 pt;
+  NiPoint3 Location;
   char data[0x30 - 0xc];
   BSPathingLocation() throw();
   ~BSPathingLocation() throw();
@@ -43,15 +43,15 @@ public:
 
 template <class T> class BSTSmartPointer {
 public:
-  T *_ptr;
-  BSTSmartPointer() throw() : _ptr(0) {}
+  T *pPtr;
+  BSTSmartPointer() throw() : pPtr(0) {}
   ~BSTSmartPointer() throw() {
-    T *p = _ptr;
+    T *p = pPtr;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
       delete p;
   }
-  T *operator->() const throw() { return _ptr; }
-  operator bool() const throw() { return _ptr != 0; }
+  T *operator->() const throw() { return pPtr; }
+  operator bool() const throw() { return pPtr != 0; }
 };
 
 class IMovementQueryPathingState {
@@ -105,7 +105,7 @@ bool Actor::ShouldEscortPlayerToRef(TESObjectREFR &arMarker) {
         float fparamMarker;
         if (sppath->FindClosestPointOnVirtualPath(current, currentOnPath, fparamCurrent) &&
             sppath->FindClosestPointOnVirtualPath(marker, markerOnPath, fparamMarker))
-          bresult = fparamMarker > fparamCurrent && markerOnPath.pt.CloseEnoughXY(marker.pt, 5000.0f);
+          bresult = fparamMarker > fparamCurrent && markerOnPath.Location.CloseEnoughXY(marker.Location, 5000.0f);
       }
     }
   }

@@ -197,11 +197,11 @@ struct BSCriticalSection
 class BSFile {
 public:
     virtual ~BSFile();
-    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    uint64_t unk40, unk48, unk50, unk58, unk60;
+    uint64_t m_uiAbsoluteCurrentPos, m_uiBufferAllocSize, m_uiBufferReadSize, m_uiPos, m_uiCurrentFilePos, m_pBuffer, unk38;
+    uint64_t m_kSystemFile_hFile, unk48, unk50, m_pAuxBuffer, unk60;
     uint32_t iAuxBufferMaxIndex;
     char cFileName[260];
-    uint64_t unk170, unk178, unk180, unk188, unk190, unk198, unk1A0, unk1A8;
+    uint64_t uiResult, uiIOSize, uiTrueFilePos, uiFileSize, unk190, spPageCache, unk1A0, unk1A8;
 };
 
 
@@ -275,7 +275,7 @@ public:
   char streamState[0x1b0];
   NiRefObject ref;
   char archiveHeader[0x20];
-  unsigned short types;
+  unsigned short usArchiveType;
 };
 extern char const *ArchiveManager_TrimFileName(char const *apFileName);
 extern ARCHIVE_TYPE ArchiveManager_GetArchiveTypeFromFileExtension(char const *apExtension);
@@ -369,7 +369,7 @@ ArchiveFile *ArchiveManager::GetFile(const char *apFileName,
     _InterlockedIncrement(&cachedArchive->ref.m_uiRefCount);
   unsigned __int64 dirIndex;
   if (cachedArchive &&
-      (cachedArchive->types & static_cast<unsigned short>(aeArchiveType)) &&
+      (cachedArchive->usArchiveType & static_cast<unsigned short>(aeArchiveType)) &&
       Archive_FindDirectory(cachedArchive, directoryHash, uidirectoryIndex, apFileName) &&
       (dirIndex = uidirectoryIndex,
        Archive_FindFileInDirectory(cachedArchive, dirIndex, filenameHash, uifileIndex,
@@ -383,7 +383,7 @@ ArchiveFile *ArchiveManager::GetFile(const char *apFileName,
     for (; it != end; ++it) {
       ArchivePtr archive(*it);
       if (archive.ptr && archive.ptr != cachedArchive &&
-          (archive.ptr->types & static_cast<unsigned short>(aeArchiveType)) &&
+          (archive.ptr->usArchiveType & static_cast<unsigned short>(aeArchiveType)) &&
           Archive_FindDirectory(archive.ptr, directoryHash, uidirectoryIndex,
                         apFileName) &&
           Archive_FindFileInDirectory(archive.ptr, uidirectoryIndex, filenameHash,
@@ -420,7 +420,7 @@ public:
   char streamState[0x1b0];
   NiRefObject ref;
   char archiveHeader[0x20];
-  unsigned short types;
+  unsigned short usArchiveType;
 };
 extern char const *ArchiveManager_TrimFileName(char const *apFileName);
 extern ARCHIVE_TYPE ArchiveManager_GetArchiveTypeFromFileExtension(char const *apExtension);
@@ -511,7 +511,7 @@ Archive *ArchiveManager::GetArchiveForFile(const char *apFileName,
   if (cachedArchive)
     _InterlockedIncrement(&cachedArchive->ref.m_uiRefCount);
   if (cachedArchive &&
-      (cachedArchive->types & static_cast<unsigned short>(aeArchiveType)) &&
+      (cachedArchive->usArchiveType & static_cast<unsigned short>(aeArchiveType)) &&
       Archive_FindDirectory(cachedArchive, directoryHash, uidirectoryIndex, apFileName) &&
       Archive_FindFileInDirectory(cachedArchive, uidirectoryIndex, filenameHash, uifileIndex,
                      apFileName, false)) {
@@ -523,7 +523,7 @@ Archive *ArchiveManager::GetArchiveForFile(const char *apFileName,
     for (; it != end; ++it) {
       ArchivePtr archive(*it);
       if (archive.ptr && archive.ptr != cachedArchive &&
-          (archive.ptr->types & static_cast<unsigned short>(aeArchiveType)) &&
+          (archive.ptr->usArchiveType & static_cast<unsigned short>(aeArchiveType)) &&
           Archive_FindDirectory(archive.ptr, directoryHash, uidirectoryIndex,
                         apFileName) &&
           Archive_FindFileInDirectory(archive.ptr, uidirectoryIndex, filenameHash,
@@ -679,8 +679,8 @@ namespace ns_ArchiveManager_GetRandomFileNameForDirectory {
 class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
   _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
-  long lockCount, recursionCount;
-  void *owningThread, *CriticalSection_LockSemaphore;
+  long CriticalSection_LockCount, CriticalSection_RecursionCount;
+  void *CriticalSection_OwningThread, *CriticalSection_LockSemaphore;
   size_t CriticalSection_SpinCount;
 };
 extern "C" __declspec(dllimport) void __stdcall
@@ -897,7 +897,7 @@ public:
 class BSDirectoryEntry : public BSHash
 {
 public:
-    unsigned int iFiles;
+    unsigned int uiFiles;
     unsigned int unknown00c;
     BSFileEntry* pFiles;
 };
@@ -986,7 +986,7 @@ bool ArchiveManager::GetFileNameForSmallestFileInDirectory(const char* apDirecto
         }
     }
 
-    if (spArchive && pDirectory && pDirectory->iFiles)
+    if (spArchive && pDirectory && pDirectory->uiFiles)
     {
         bool bLocked = true;
         if (spArchive->cArchiveFlags & 0x20)
@@ -996,7 +996,7 @@ bool ArchiveManager::GetFileNameForSmallestFileInDirectory(const char* apDirecto
 
         unsigned int uiSmallestSize = 0xffffffff;
         unsigned int uiSmallestIndex = 0;
-        for (unsigned int i = 0; i < pDirectory->iFiles; ++i)
+        for (unsigned int i = 0; i < pDirectory->uiFiles; ++i)
         {
             unsigned int uiSize = pDirectory->pFiles[i].iSize & 0x3fffffff;
             if (uiSize < uiSmallestSize)
@@ -1072,16 +1072,16 @@ public:
   char streamState[0x1b0];
   NiRefObject ref;                            // +0x1b0
   char archiveHead[0xc];                     // +0x1c0..+0x1cc
-  unsigned int archiveFlags;                 // +0x1cc
+  unsigned int oFlags;                 // +0x1cc
   char folderIndex[0x10];                    // +0x1d0..+0x1e0
-  unsigned short usArchiveTypes;             // +0x1e0
+  unsigned short usArchiveType;             // +0x1e0
   BSDirectoryEntry *pDirectories;             // +0x1e8
   char lookupState[0x18];                    // +0x1f0..+0x208
-  ArchiveIndex lastFile;                     // +0x208
-  char directoryState[0x28];                 // +0x210..+0x238
-  unsigned char flags;                       // +0x238
+  ArchiveIndex uiLastFileIndex;                     // +0x208
+  char ArchiveCriticalSection[0x28];                 // +0x210..+0x238
+  unsigned char cArchiveFlags;                       // +0x238
 
-  bool hasNames() const { return ((archiveFlags >> 1) & 1) != 0; }
+  bool hasNames() const { return ((oFlags >> 1) & 1) != 0; }
   bool Archive_CheckInvalidateFile(const BSFileEntry *, const char *) const;
   const char *Archive_GetFileString(ArchiveIndex, ArchiveIndex) const;
 };
@@ -1094,14 +1094,14 @@ extern bool Archive_FindDirectory(Archive *self, BSHash &arDirectoryHash, unsign
 bool Archive_FindFileInDirectory(Archive *archive, ArchiveIndex folderIndex,
                    BSHash &name, ArchiveIndex &result,
                    const char *path, bool includeBoth) {
-  if (archive->flags & 1)
+  if (archive->cArchiveFlags & 1)
     return false;
   bool found = false;
   BSDirectoryEntry &folder = archive->pDirectories[folderIndex];
-  ArchiveIndex index = archive->lastFile;
+  ArchiveIndex index = archive->uiLastFileIndex;
   if (index < folder.uiFiles) {
     const BSFileEntry &file = folder.pFiles[index];
-    if (file.available(archive->flags, includeBoth) &&
+    if (file.available(archive->cArchiveFlags, includeBoth) &&
         name.compare(file.name) == 0) {
       if (!archive->Archive_CheckInvalidateFile(&file, path)) {
         result = index;
@@ -1131,11 +1131,11 @@ bool Archive_FindFileInDirectory(Archive *archive, ArchiveIndex folderIndex,
           break;
       } while (half);
       const BSFileEntry &file = *entry;
-      if (!order && file.available(archive->flags, includeBoth) &&
+      if (!order && file.available(archive->cArchiveFlags, includeBoth) &&
           !archive->Archive_CheckInvalidateFile(&file, path)) {
         result = index;
         found = true;
-        archive->lastFile = index;
+        archive->uiLastFileIndex = index;
         if (path && ArchiveManager_bCheckRuntimeCollisions && archive->hasNames()) {
           char baseName[_MAX_PATH];
           _splitpath_s(path, 0, 0, 0, 0, baseName, sizeof(baseName), 0, 0);
@@ -1204,7 +1204,7 @@ void ArchiveManager::InvalidateFileInArchives(BSHash &arDirectoryHash, BSHash &a
   Archive **end = list->end();
   for (; it != end; ++it) {
     ArchivePtr archive(*it);
-    if (archive.ptr->usArchiveTypes & static_cast<unsigned short>(aiArchiveTypes)) {
+    if (archive.ptr->usArchiveType & static_cast<unsigned short>(aiArchiveTypes)) {
       unsigned __int64 uiDirectoryIndex;
       unsigned __int64 uiFileIndex;
       if (Archive_FindDirectory(archive.ptr, arDirectoryHash, uiDirectoryIndex, 0)) {

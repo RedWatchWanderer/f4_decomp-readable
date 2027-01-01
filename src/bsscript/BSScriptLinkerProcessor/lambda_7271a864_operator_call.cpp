@@ -39,23 +39,23 @@ class IFunction : public BSIntrusiveRefCounted
 };
 struct FunctionPtr
 {
-    IFunction* ptr;
-    __forceinline FunctionPtr() : ptr(0) {}
+    IFunction* pPtr;
+    __forceinline FunctionPtr() : pPtr(0) {}
     __forceinline void Assign(IFunction* replacement)
     {
-        IFunction* previous = ptr;
+        IFunction* previous = pPtr;
         if (replacement != previous)
         {
             if (replacement)
                 _InterlockedIncrement(reinterpret_cast<long*>(&replacement->uiRefCount));
-            ptr = replacement;
+            pPtr = replacement;
             if (previous && !_InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)))
                 delete previous;
         }
     }
     __forceinline ~FunctionPtr()
     {
-        IFunction* function = ptr;
+        IFunction* function = pPtr;
         if (function && !_InterlockedDecrement(reinterpret_cast<long*>(&function->uiRefCount)))
             delete function;
     }
@@ -179,38 +179,38 @@ struct OutputTable
 struct ClassTables
 {
     char stateTables[0x48];
-    Lookup<TypeInfo> types;
+    Lookup<TypeInfo> VariablesTypes;
     char nameTables[0x60];
-    Lookup<unsigned> indices;
+    Lookup<unsigned> VariableOrder;
     char allocatorState[8];
     OutputTable properties;
 };
 struct PropertyVisitor
 {
-    LinkerProcessor* linker;
-    const UnlinkedTypes::Object* owner;
-    bool* success;
-    ClassTables* tables;
+    LinkerProcessor* __this;
+    const UnlinkedTypes::Object* aUnlinkedClass;
+    bool* bpropsValid;
+    ClassTables* arLinkerOutput;
     template <const void** Table>
     __forceinline void Report(const BSFixedString& name, UnlinkedTypes::Property** slot)
     {
-        PropertyErrorContext context = {&name, owner, slot};
-        ErrorLogger* logger = linker->rErrorHandler;
+        PropertyErrorContext context = {&name, aUnlinkedClass, slot};
+        ErrorLogger* logger = __this->rErrorHandler;
         {
             PropertyError<Table> error(&context);
             BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, error, ErrorLogger::ERR_ERROR);
         }
-        *success = false;
+        *bpropsValid = false;
     }
     template <const void** Table> __forceinline void Report(const BSFixedString& name)
     {
-        PropertyNameContext context = {&name, owner};
-        ErrorLogger* logger = linker->rErrorHandler;
+        PropertyNameContext context = {&name, aUnlinkedClass};
+        ErrorLogger* logger = __this->rErrorHandler;
         {
             PropertyError<Table> error(&context);
             BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, error, ErrorLogger::ERR_ERROR);
         }
-        *success = false;
+        *bpropsValid = false;
     }
 };
 class PropertyTypeInfo
@@ -229,9 +229,9 @@ class PropertyTypeInfo
           uiAutoVarIndex(index), uiUserFlags(flags), sDocString(doc)
     {
         if ((ePermissions == BSScript::PropertyTypeInfo_Permissions::READ_ONLY || ePermissions == BSScript::PropertyTypeInfo_Permissions::READ_WRITE) && uiAutoVarIndex == ~0u)
-            kGetFunction.Assign(getter.ptr);
+            kGetFunction.Assign(getter.pPtr);
         if ((ePermissions == BSScript::PropertyTypeInfo_Permissions::WRITE_ONLY || ePermissions == BSScript::PropertyTypeInfo_Permissions::READ_WRITE) && uiAutoVarIndex == ~0u)
-            kSetFunction.Assign(setter.ptr);
+            kSetFunction.Assign(setter.pPtr);
     }
 };
 }
@@ -248,7 +248,7 @@ extern void BSTScatterTableBase_Rehash_PropertyTypeInfo(OutputTable*);
 static __forceinline void Insert(PropertyVisitor* visitor, const BSFixedString& name,
                                  const PropertyTypeInfo& info)
 {
-    OutputTable& properties = visitor->tables->properties;
+    OutputTable& properties = visitor->arLinkerOutput->properties;
     unsigned hash = Lookup<unsigned>::Hash(name);
     NoOpPreviousValueFunctor ignore;
     void* entries = properties.entries;
@@ -273,7 +273,7 @@ int BSScriptLinkerProcessor_lambda_7271a864_operator_call(PropertyVisitor* visit
         converted.value.uData = 0;
         converted.raw = 0;
         TypeInfo& outType = converted.value;
-        if (!BSScript_LinkerProcessor_ConvertVariableType(visitor->linker, apProp->sType, outType))
+        if (!BSScript_LinkerProcessor_ConvertVariableType(visitor->__this, apProp->sType, outType))
             visitor->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_45e5f2e4_vftable>(asName);
 
         unsigned index = ~0u;
@@ -283,8 +283,8 @@ int BSScriptLinkerProcessor_lambda_7271a864_operator_call(PropertyVisitor* visit
         {
             TypeInfo varType;
 
-            if (visitor->tables->indices.GetAt(apProp->sAutoVar, index) &&
-                visitor->tables->types.GetAt(apProp->sAutoVar, varType))
+            if (visitor->arLinkerOutput->VariableOrder.GetAt(apProp->sAutoVar, index) &&
+                visitor->arLinkerOutput->VariablesTypes.GetAt(apProp->sAutoVar, varType))
             {
                 if (propType.uData != varType.uData)
                     visitor->Report<BSScript_Internal_CachedErrorMessageImpl_lambda_aff48f6c_vftable>(asName, &apProp);
@@ -296,15 +296,15 @@ int BSScriptLinkerProcessor_lambda_7271a864_operator_call(PropertyVisitor* visit
         }
         FunctionPtr pconvertedGetFunc, pconvertedSetFunc;
         if (apProp->pGetFunction)
-            *visitor->success = BSScript_LinkerProcessor_ConvertFunction(visitor->linker, *visitor->owner, *apProp->pGetFunction, asName,
-                                              sEmptyStateNameC_BSScriptLinkerProcessor, &visitor->tables->indices, pconvertedGetFunc) &&
-                                *visitor->success;
+            *visitor->bpropsValid = BSScript_LinkerProcessor_ConvertFunction(visitor->__this, *visitor->aUnlinkedClass, *apProp->pGetFunction, asName,
+                                              sEmptyStateNameC_BSScriptLinkerProcessor, &visitor->arLinkerOutput->VariableOrder, pconvertedGetFunc) &&
+                                *visitor->bpropsValid;
         if (apProp->pSetFunction)
-            *visitor->success = BSScript_LinkerProcessor_ConvertFunction(visitor->linker, *visitor->owner, *apProp->pSetFunction, asName,
-                                              sEmptyStateNameC_BSScriptLinkerProcessor, &visitor->tables->indices, pconvertedSetFunc) &&
-                                *visitor->success;
+            *visitor->bpropsValid = BSScript_LinkerProcessor_ConvertFunction(visitor->__this, *visitor->aUnlinkedClass, *apProp->pSetFunction, asName,
+                                              sEmptyStateNameC_BSScriptLinkerProcessor, &visitor->arLinkerOutput->VariableOrder, pconvertedSetFunc) &&
+                                *visitor->bpropsValid;
         Insert(visitor, asName,
-               PropertyTypeInfo(visitor->owner->sName, asName, propType, apProp->ePermissions, index,
+               PropertyTypeInfo(visitor->aUnlinkedClass->sName, asName, propType, apProp->ePermissions, index,
                                 apProp->uiUserFlags, apProp->sDocString, pconvertedGetFunc,
                                 pconvertedSetFunc));
     }

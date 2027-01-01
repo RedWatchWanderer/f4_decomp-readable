@@ -176,7 +176,7 @@ public:
 	void FindAndWriteStackDataForInventoryItem(BGSInventoryItem::StackDataCompareFunctor& arCompare, BGSInventoryItem::StackDataWriteFunctor& arWrite, bool abValue);
 
 	char pad08[0xf8];
-	ExtraDataList* pExtra;
+	ExtraDataList* spExtraList;
 };
 
 namespace Workshop
@@ -321,7 +321,7 @@ void GameScript_mem_ObjectReference_ResetKeyword(IVirtualMachine& apVM, unsigned
 	{
 		if (apSelf.pRef)
 		{
-			apSelf.pRef->pExtra->RemoveKeywordOverride(*arg1);
+			apSelf.pRef->spExtraList->RemoveKeywordOverride(*arg1);
 			if (apSelf.pRef)
 				apSelf.pRef->PostKeywordsModified();
 		}

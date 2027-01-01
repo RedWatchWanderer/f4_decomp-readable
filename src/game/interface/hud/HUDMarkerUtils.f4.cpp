@@ -295,18 +295,18 @@ template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator
 };
 typedef BSScrapArray<RefHandle> WorldLocations;
 
-struct HUDMarkerArena
+struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48
 {
     char pad[0x30];
-    unsigned uiCount;
+    unsigned Size;
     unsigned pad34;
 };
 
 class CompassLocationComparator
 {
   public:
-    WorldLocations* worldLocations;
-    NiPoint3 playerLocation;
+    WorldLocations* rMarkers;
+    NiPoint3 PlayerLocation;
 };
 
 extern PlayerCharacter* pPlayer_2;
@@ -368,7 +368,7 @@ struct LocationFilter
 class CalculateCompassMarkersFunctor
 {
   public:
-    HUDMarkerArena HUDMarkerDataA;
+    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48 HUDMarkerDataA;
     IndexArray<unsigned> CompassLocationIndices;
     unsigned uiLocationUpdateIndex;
 
@@ -443,7 +443,7 @@ void CalculateCompassMarkersFunctor::UpdateLocationMarkers()
         }
     }
 
-    for (unsigned i = 0; i < CompassLocationIndices.size && i < 15 && HUDMarkerDataA.uiCount < 48; ++i)
+    for (unsigned i = 0; i < CompassLocationIndices.size && i < 15 && HUDMarkerDataA.Size < 48; ++i)
     {
         const unsigned idx = CompassLocationIndices.entries()[i];
         NiPointer<TESObjectREFR> spmarker;
@@ -573,18 +573,18 @@ public:
 class PlayerCharacter : public Actor {
 public:
   template <class F> __forceinline void ForEachActorToDisplayOnTheHUD(F aFunctor) {
-    BSAutoLock<BSSpinLock> lock(actorToDisplayOnHUDLock);
-    for (ActorHandle hActor : actorsToDisplayOnTheHUD)
+    BSAutoLock<BSSpinLock> lock(ActorToDisplayOnHUDLock);
+    for (ActorHandle hActor : ActorsToDisplayOnTheHUDArray)
       aFunctor(hActor);
   }
   char playerData[0x628 - 0x30];
-  BSSpinLock actorToDisplayOnHUDLock;
+  BSSpinLock ActorToDisplayOnHUDLock;
   char playerData2[0xc68 - 0x630];
-  ObjectRefHandle homingTarget;
-  float homingTargetTimer;
-  NiAVObject* targeted3D;
-  CombatGroup* combatGroup;
-  BSTArray<ActorHandle> actorsToDisplayOnTheHUD;
+  ObjectRefHandle hHomingTarget;
+  float fHomingTargetTimer;
+  NiAVObject* spTargeted3D;
+  CombatGroup* pCombatGroup;
+  BSTArray<ActorHandle> ActorsToDisplayOnTheHUDArray;
 };
 
 extern PlayerCharacter *pPlayer_2;
@@ -622,7 +622,7 @@ void CalculateCompassMarkersFunctor::UpdateEnemyMarkers() {
                             bRecon, true);
     }
   });
-  ObjectRefHandle hHoming = pPlayer_2->homingTarget;
+  ObjectRefHandle hHoming = pPlayer_2->hHomingTarget;
   if (hHoming.iBits != BSUntypedPointerHandle_21_5_hNull.iBits)
     CalculateCompassAngle(hHoming, MARKER_ICON_HOMING, true, true);
 }
@@ -720,7 +720,7 @@ public:
     // src: RTTI (further base sub-objects, each one virtual table pointer)
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -732,7 +732,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
@@ -857,18 +857,18 @@ public:
         BSPointerHandle<TESObjectREFR> GetReference(bool abActive) const;   // src: PC_PDB_2019 0x1405faf50
         BSPointerHandle<TESObjectREFR> GetTrackingRef() const;              // src: PC_PDB_2019 0x1405fb040
 
-        uint64_t unk00;                     // 00
+        uint64_t _TeleportPath_Spaces_pBuffer;                     // 00
         uint64_t unk08;                     // 08
-        uint32_t uiTrackingCount;           // 10
+        uint32_t _TeleportPath_Spaces_iSize;           // 10
         uint32_t unk14;                     // 14
-        uint64_t unk18;                     // 18
+        uint64_t _TeleportPath_Doors_pBuffer;                     // 18
         uint64_t unk20;                     // 20
-        uint32_t uiReferenceCount;          // 28
+        uint32_t _TeleportPath_Doors_iSize;          // 28
         uint32_t unk2c;                     // 2c
         uint64_t unk30;                     // 30
         uint64_t unk38;                     // 38
         uint64_t unk40;                     // 40
-        bool bHidden;                       // 48
+        bool _TeleportPath_bWorldMapOnly;                       // 48
     };
 };
 
@@ -911,8 +911,8 @@ struct lambda_a1f1457ea9b2191ce6ebf992608a68a1
 {
     BSContainer::ForEachResult operator()(const TESQuestTarget::REF_DATA* apData) const;
 
-    bool& rbHostile;
-    CalculateCompassMarkersFunctor* pThis;
+    bool& hostile;
+    CalculateCompassMarkersFunctor* __this;
 };
 
 // src: PC_PDB_2019 0x140a3ca50
@@ -921,7 +921,7 @@ BSContainer::ForEachResult lambda_a1f1457ea9b2191ce6ebf992608a68a1::operator()(
     const TESQuestTarget::REF_DATA* apData) const
 {
     MarkerIconTypes eType = MARKER_ICON_QUEST;
-    if (apData->uiReferenceCount != 0) {
+    if (apData->_TeleportPath_Doors_iSize != 0) {
         // A target with references of its own is shown as a door marker.
         eType = MARKER_ICON_QUEST_DOOR;
     } else {
@@ -940,17 +940,17 @@ BSContainer::ForEachResult lambda_a1f1457ea9b2191ce6ebf992608a68a1::operator()(
             if (pKeywordForm->HasKeyword(pEnemyKeyword, 0))
                 eType = MARKER_ICON_QUEST_ENEMY;
             // Until a hostile target is found, a living, conscious actor in combat with the player is one.
-            if (!rbHostile) {
+            if (!hostile) {
                 Actor* pActor = GetAsActor_TESForm(sptargetRef);
                 if (pActor)
-                    rbHostile = !pActor->IsDead(false) && pActor->GetLifeState() != ACTOR_LIFE_STATE_UNCONSCIOUS
+                    hostile = !pActor->IsDead(false) && pActor->GetLifeState() != ACTOR_LIFE_STATE_UNCONSCIOUS
                         && pActor->IsInCombatWithActor(pPlayer_2);
             }
         }
     }
     // A visible target with something to point at gets its compass marker.
-    if (!apData->bHidden && (apData->uiReferenceCount != 0 || apData->uiTrackingCount != 0))
-        pThis->CalculateCompassAngle(apData->GetTrackingRef(), eType, true, rbHostile);
+    if (!apData->_TeleportPath_bWorldMapOnly && (apData->_TeleportPath_Doors_iSize != 0 || apData->_TeleportPath_Spaces_iSize != 0))
+        __this->CalculateCompassAngle(apData->GetTrackingRef(), eType, true, hostile);
     // Go on with the next target.
     return BSContainer::kContinue;
 }

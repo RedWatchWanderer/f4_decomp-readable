@@ -77,7 +77,7 @@ struct NiNPShortPoint3 {
 };
 struct TESBoundObject {
   char formState[0x20];
-  NiNPShortPoint3 low, high;
+  NiNPShortPoint3 BoundData_BoundMin, BoundData_BoundMax;
     void SetBoundMinMax(NiAVObject *node);
 };
 extern BSFixedString BSBound_TagS;
@@ -93,8 +93,8 @@ extern bool TESBoundObject_CalcBoundingBox(TESBoundObject *, NiAVObject *, NiPoi
 void TESBoundObject::SetBoundMinMax(NiAVObject *apData3D) {
   if (!apData3D)
     return;
-  if (low.x != -32768) {
-    if (!(low == high))
+  if (BoundData_BoundMin.x != -32768) {
+    if (!(BoundData_BoundMin == BoundData_BoundMax))
       return;
     if (!(NiNPShortPoint3_GetZERO_local_static_guard & 1)) {
       NiNPShortPoint3_GetZERO_local_static_guard |= 1;
@@ -102,7 +102,7 @@ void TESBoundObject::SetBoundMinMax(NiAVObject *apData3D) {
       NiNPShortPoint3_GetZERO_ZERO.y = 0;
       NiNPShortPoint3_GetZERO_ZERO.z = 0;
     }
-    if (!(low == NiNPShortPoint3_GetZERO_ZERO))
+    if (!(BoundData_BoundMin == NiNPShortPoint3_GetZERO_ZERO))
       return;
   }
   NiPoint3 boundMin, boundMax;
@@ -124,8 +124,8 @@ void TESBoundObject::SetBoundMinMax(NiAVObject *apData3D) {
     boundMax = NiPoint3_ZERO;
   }
   if (boundMin.fitsShort() && boundMax.fitsShort()) {
-    low.set(boundMin);
-    high.set(boundMax);
+    BoundData_BoundMin.set(boundMin);
+    BoundData_BoundMax.set(boundMax);
   }
 }
 }   // namespace ns_TESBoundObject_SetBoundMinMax
@@ -227,7 +227,7 @@ namespace BSGraphics {
 class TriShapeDataAccess {
 public:
   char accessState[0x28];
-  const unsigned char *vertices;
+  const unsigned char *pData;
 };
 class Renderer {
 public:
@@ -319,7 +319,7 @@ void TESBoundObject::CalcBoundingBoxRecursive(NiAVObject *apObject, NiPoint3 *ap
     if (shape->pRendererData) {
       TriShapeDataAccess *access = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, shape->pRendererData, true);
       unsigned stride = static_cast<unsigned>(shape->uiVertexDesc << 2) & 0x3c;
-      const unsigned char *pbuf = access->vertices;
+      const unsigned char *pbuf = access->pData;
       const unsigned char *pvertsend = pbuf + shape->VertexCount * stride;
       const Half4 *firstHalf = reinterpret_cast<const Half4 *>(pbuf);
       const PackedPoint &first = full ? PackedPoint::Full(pbuf) : PackedPoint::Half(firstHalf);

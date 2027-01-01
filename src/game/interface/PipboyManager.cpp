@@ -122,8 +122,8 @@ public:
 
 class BSSoundHandle {
 public:
-  BSSoundHandle() : uiID(0xffffffff), bAssumeSuccess(false), eState(0) {}
-  unsigned int uiID;
+  BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
+  unsigned int iSoundID;
   bool bAssumeSuccess;
   unsigned char eState;
 };
@@ -176,7 +176,7 @@ namespace InventoryInterface {
 class Handle {
 public:
   __forceinline Handle() throw() { InventoryInterface_Handle_ctor_uint(this, &InventoryInterface_Handle_INVALID_HANDLE); }
-  unsigned int id;
+  unsigned int uiID;
 };
 }
 
@@ -323,7 +323,7 @@ public:
     ~BSFixedString();
 
 private:
-    const char* data; // src: modding community
+    const char* pData; // src: modding community
 };
 
 namespace InterfaceStrings {
@@ -405,14 +405,14 @@ public:
     virtual ~BSTValueEventSource();
 
     // src: reasoned from value synchronization
-    BSSpinLock& GetValueLock() const { return lock; }
+    BSSpinLock& GetValueLock() const { return DataLock; }
 
     // The caller holds the value lock.
-    typename Event::ValueType GetLockedValue() const { return value; } // src: reasoned from the guarded read
+    typename Event::ValueType GetLockedValue() const { return OptionalValue_AlignedBuffer; } // src: reasoned from the guarded read
 
 private:
-    typename Event::ValueType value; // src: PC_PDB_2019 0x140c23040
-    mutable BSSpinLock lock;         // src: reasoned from the locked value read
+    typename Event::ValueType OptionalValue_AlignedBuffer; // src: PC_PDB_2019 0x140c23040
+    mutable BSSpinLock DataLock;         // src: reasoned from the locked value read
 };
 
 class PipboyManager
@@ -544,7 +544,7 @@ void* PipboyManager::PlayPipboyOpenTerminalAnim(BGSTerminal* apTerminalRef) {
 // @f4 0x140c1f0f0  game/interface/PipboyManager.cpp:256
 namespace ns_PipboyManager_PlayPipboyLoadHolotapeAnim {
 struct PipboyManager;
-struct Object2;
+struct BSFixedString;
 
 class BGSNote;
 struct PipboyManager
@@ -560,9 +560,9 @@ struct PipboyManager
     void PlayPipboyLoadHolotapeAnim(BGSNote* apArg2, bool apArg3);
 };
 
-struct Object2
+struct BSFixedString
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -574,7 +574,7 @@ extern void* BSFixedString_QEmptyString_empty;
 extern void* TaskQueueInterface_pInstance;
 void* BSstristr_BGSModelMaterialSwap(void*, const char*);
 void* BSFixedString_QEmptyString();
-Object2* BGSNote_GetNoteProgram(void*);
+BSFixedString* BGSNote_GetNoteProgram(void*);
 void* BGSNote_GetNoteTerminal(void*);
 void* PipboyManager_OnPipboyOpenAnim(void*);
 void* PipboyManager_StartAnimationGraphListening(void*);
@@ -582,7 +582,7 @@ void TaskQueueInterface_QueueShowPipboy(void*, int);
 void* PlayerCamera_StartPipboyMode(void*, int);
 void* BSFixedString_ctor_char(void*, void*);
 void* BSFixedString_operator_assign(void*, void*);
-void* BSFixedString_QString(Object2*);
+void* BSFixedString_QString(BSFixedString*);
 void* InterfaceStrings_QPipboyHolotapeMenu();
 void* InterfaceStrings_QSitWaitMenu();
 void* InterfaceStrings_QTerminalMenu();
@@ -598,8 +598,8 @@ void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAni
     void* result2;
     void* result3;
     void* result4;
-    Object2* result5;
-    Object2* result6;
+    BSFixedString* result5;
+    BSFixedString* result6;
     void* result7;
     void* result8;
     void* result9;
@@ -635,7 +635,7 @@ void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apHolotape, bool abNoAni
     }
     result5 = BGSNote_GetNoteProgram(apHolotape);
     void* value14;
-    if (result5->m0 != BSFixedString_QEmptyString_empty)
+    if (result5->pData != BSFixedString_QEmptyString_empty)
     {
         result6 = BGSNote_GetNoteProgram(apHolotape);
         result7 = BSFixedString_QString(result6);
@@ -699,7 +699,7 @@ struct PipboyManager
 
 struct Object2
 {
-    uint64_t unk00;
+    uint64_t pData;
 };
 
 struct Dispatch
@@ -769,7 +769,7 @@ void PipboyManager::PlayPipboyGenericOpenAnim(void* astrMenuToOpen, void* astrAn
 namespace ns_PipboyManager_OnPipboyOpenAnim {
 struct PipboyManager;
 struct Object2;
-struct Object3;
+struct BSFixedString;
 
 struct PipboyManager
 {
@@ -782,12 +782,12 @@ struct PipboyManager
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
-struct Object3
+struct BSFixedString
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -797,7 +797,7 @@ void* PipboyManager_OnPipboyOpened(void*);
 void* PipboyManager_InitPipboy(void*);
 void* BSFixedString_ctor_char(void*, void*);
 Object2* InterfaceStrings_QPipboyMenu();
-void* UIMessageQueue_AddMessage(void*, Object3*, int);
+void* UIMessageQueue_AddMessage(void*, BSFixedString*, int);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
@@ -815,12 +815,12 @@ void*PipboyManager::OnPipboyOpenAnim()
         PipboyManager_OnPipboyOpened(this);
     }
     Object2* result5 = InterfaceStrings_QPipboyMenu();
-    Object3* sub = (Object3*)&m190;
-    if (sub->m0 == result5->m0)
+    BSFixedString* sub = (BSFixedString*)&m190;
+    if (sub->pData == result5->pData)
     {
         return UIMessageQueue_AddMessage(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, sub, UIMT_SHOW);
     }
-    return result5->m0;
+    return result5->pData;
 }
 }   // namespace ns_PipboyManager_OnPipboyOpenAnim
 
@@ -835,7 +835,7 @@ public:
     static const BSFixedString& QEmptyString() throw();
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -858,9 +858,9 @@ class PipboyManager;
 
 // src: PC_PDB_2019 0x140c220c0
 struct PipboyListeningFunctor {
-    PipboyManager* manager;
-    bool startListening;
-    bool firstPerson;
+    PipboyManager* rPipboySink;
+    bool bListen;
+    bool bThird;
 };
 
 // src: PC_PDB_2019 0x141607c90
@@ -1018,11 +1018,11 @@ namespace ns_PipboyManager_OnPipboyOpened {
 class BSFixedString {
 public:
     static const BSFixedString& QEmptyString();
-    bool operator==(const BSFixedString& other) const { return entry == other.entry; }
-    bool operator!=(const BSFixedString& other) const { return entry != other.entry; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    bool operator!=(const BSFixedString& other) const { return pData != other.pData; }
 
 private:
-    const void* entry;
+    const void* pData;
 };
 
 namespace InterfaceStrings {
@@ -1111,33 +1111,33 @@ public:
 
 private:
     void* managerStorage[0x180 / sizeof(void*)];
-    BGSNote* pendingHolotape;
-    BGSTerminal* pendingTerminal;
-    BSFixedString pendingMenu;
-    BSFixedString pendingAnimationEvent;
+    BGSNote* pHolotapeToLoad;
+    BGSTerminal* pTerminalToLoad;
+    BSFixedString strMenuToOpen;
+    BSFixedString strOpenAnimEvent;
     unsigned char pendingActionStorage[0x26];
-    bool loadingHolotape;
+    bool bPipboyOpening;
 };
 
 // src: PC_PDB_2019 0x140c1f590
 void PipboyManager::OnPipboyOpened()
 {
-    loadingHolotape = false;
-    if (pendingMenu == InterfaceStrings::QVoiceHolotape()) {
+    bPipboyOpening = false;
+    if (strMenuToOpen == InterfaceStrings::QVoiceHolotape()) {
         UI* const ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (!ui->GetMenuOpen(InterfaceStrings::QPipboyMenu())) {
             PlayPipboyCloseAnim(false);
-        } else if (pendingAnimationEvent == BSFixedString::QEmptyString()) {
-            pPlayer_2->PlayHolotape(pendingHolotape);
+        } else if (strOpenAnimEvent == BSFixedString::QEmptyString()) {
+            pPlayer_2->PlayHolotape(pHolotapeToLoad);
         }
-    } else if (pendingMenu == InterfaceStrings::QPipboyHolotapeMenu()) {
-        HolotapeMenu_ShowHolotapeInPipboy(pendingHolotape->GetNoteProgram());
-    } else if (pendingMenu == InterfaceStrings::QTerminalMenu() && pendingTerminal) {
-        pendingTerminal->Show(nullptr);
-    } else if (pendingMenu != InterfaceStrings::QPipboyMenu()) {
-        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(pendingMenu, kShow);
+    } else if (strMenuToOpen == InterfaceStrings::QPipboyHolotapeMenu()) {
+        HolotapeMenu_ShowHolotapeInPipboy(pHolotapeToLoad->GetNoteProgram());
+    } else if (strMenuToOpen == InterfaceStrings::QTerminalMenu() && pTerminalToLoad) {
+        pTerminalToLoad->Show(nullptr);
+    } else if (strMenuToOpen != InterfaceStrings::QPipboyMenu()) {
+        BSTSingletonSDMBase_pinstanceS_UIMessageQueue->AddMessage(strMenuToOpen, kShow);
     } else {
-        BSUIMessageData::SendUIStringMessage(pendingMenu, kUpdate, InterfaceStrings::QOnPipboyOpening());
+        BSUIMessageData::SendUIStringMessage(strMenuToOpen, kUpdate, InterfaceStrings::QOnPipboyOpening());
     }
 
     if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_QGamepad() && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_QGamepad()->IsRemoteController() && !PipboyManager_bPipboyZoomedIn) {
@@ -1151,10 +1151,10 @@ void PipboyManager::OnPipboyOpened()
 struct Block
 {
     uint8_t pad[0x128];
-    unsigned char counter;
+    unsigned char _3DModelManager_DisableInputUserCount;
     uint8_t gap[0x9B];
-    unsigned char low;
-    unsigned char high;
+    unsigned char bPipboyExamineMode;
+    unsigned char bPipboyExamineDirtyFlag;
 };
 
 // PipboyManager_StartExamineMode  // src: unknown
@@ -1166,11 +1166,11 @@ struct Block
 // the pair nor the count is read back here, and the value is written before the count is raised.
 void PipboyManager_StartExamineMode(Block* block)
 {
-    unsigned char& low = block->low;
-    unsigned char& high = block->high;
+    unsigned char& low = block->bPipboyExamineMode;
+    unsigned char& high = block->bPipboyExamineDirtyFlag;
     low = 1;
     high = 0;
-    block->counter++;
+    block->_3DModelManager_DisableInputUserCount++;
 }
 
 // @f4 0x140c1f720  game/interface/PipboyManager.cpp:1027
@@ -1190,8 +1190,8 @@ void PlayerControls_DoAction(void* p, int a, int b);
 
 struct Inventory3DManager {
     char pad[0xe8];
-    unsigned char ucDisableCount;   // 0xe8
-    void Enable() { if (ucDisableCount) --ucDisableCount; }
+    unsigned char DisableInputUserCount;   // 0xe8
+    void Enable() { if (DisableInputUserCount) --DisableInputUserCount; }
 };
 
 struct PipboyManager {
@@ -1250,7 +1250,7 @@ public:
     virtual void SetViewportRect(const void* a_source);   // slot 18
 
     char pad08[0x40];
-    BSFixedString menuName;                         // 48
+    BSFixedString CustomRendererName;                         // 48
 };
 
 class PipboyMenuTargetHelper
@@ -1262,7 +1262,7 @@ public:
 // src: reasoned name; points the target at the Pip-Boy menu and hands it the source matching the player's state
 void PipboyMenuTargetHelper::Setup(IMenu* arMenu, const void* aStandardVP, const void* aPowerArmorVP)
 {
-    BSFixedString_operator_assign(&arMenu->menuName, InterfaceStrings_QPipboyMenu());
+    BSFixedString_operator_assign(&arMenu->CustomRendererName, InterfaceStrings_QPipboyMenu());
     const void* rviewportRect = PowerArmor_QActorInPowerArmor(pPlayer_2) ? aPowerArmorVP : aStandardVP;
     arMenu->SetViewportRect(rviewportRect);
 }
@@ -1507,26 +1507,26 @@ struct Global67220E8 {
     uint32_t m1b0;     // +0x1b0
 };
 
-struct Target0C1FB30 {
+struct PipboyManager {
     uint64_t pad00[0x40 / 8];
     uint64_t m40[(0x1a0 - 0x40) / 8]; // +0x40
-    uint64_t m1a0;      // +0x1a0
+    uint64_t strCloseAnimEvent;      // +0x1a0
     uint64_t pad1a8;
-    uint64_t m1b0;      // +0x1b0
-    uint32_t m1b8;      // +0x1b8
+    uint64_t pItemAnimOnClose;      // +0x1b0
+    uint32_t FastTravelLocation;      // +0x1b8
     uint32_t pad1bc;
     uint64_t pad1c0[2];
-    uint8_t m1d0;       // +0x1d0
+    uint8_t bPipboyActive_OptionalValue_AlignedBuffer;       // +0x1d0
     uint8_t pad1d1;
     uint16_t pad1d2;
-    BSSpinLock lock1d4; // +0x1d4
+    BSSpinLock bPipboyActive_DataLock; // +0x1d4
     uint32_t pad1dc;
     uint8_t pad1e0;
-    uint8_t m1e1;       // +0x1e1
-    uint8_t m1e2;       // +0x1e2
+    uint8_t bAutoSaveOnClose;       // +0x1e1
+    uint8_t _PipboyMenuCloseQueued;       // +0x1e2
     uint8_t pad1e3;
-    uint8_t m1e4;       // +0x1e4
-    uint8_t m1e5;       // +0x1e5
+    uint8_t _WasMotionBlurActive;       // +0x1e4
+    uint8_t _WasPipboyLightActive;       // +0x1e5
 };
 
 extern "C" {
@@ -1539,7 +1539,7 @@ extern "C" {
     void ImageSpaceModifierInstanceForm_Stop_BSFixedString(void* p);
     void BSGraphics_RenderTargetManager_SetEnableDynamicResolution(void* p, uint8_t b);
     uint32_t PlayerCharacter_GetDifficultyLevel(PlayerCharacter* g);
-    void PipboyManager_OnPipboyClosed(Target0C1FB30* self);
+    void PipboyManager_OnPipboyClosed(PipboyManager* self);
     extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     extern PlayerCharacter* pPlayer_2;
     extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
@@ -1560,20 +1560,20 @@ extern "C" {
     extern uint64_t strPowerArmorClose;
 }
 
-void match(Target0C1FB30* self) {
+void match(PipboyManager* self) {
     void* g = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (UI_GetMenuOpen_BSFixedString(g, InterfaceStrings_QPipboyMenu())) {
-        self->m1e2 = 1;
+        self->_PipboyMenuCloseQueued = 1;
     }
     uint8_t flag;
     {
-        LockGuard guard(&self->lock1d4);
-        flag = self->m1d0;
+        LockGuard guard(&self->bPipboyActive_DataLock);
+        flag = self->bPipboyActive_OptionalValue_AlignedBuffer;
     }
     if (flag) {
-        if (self->m1e5) {
+        if (self->_WasPipboyLightActive) {
             PlayerCharacter_ShowPipboyLight(pPlayer_2, 1, 0);
-            self->m1e5 = 0;
+            self->_WasPipboyLightActive = 0;
         }
         MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         Inventory3DManager_End3D(self->m40);
@@ -1585,24 +1585,24 @@ void match(Target0C1FB30* self) {
         ImageSpaceEffectTemporalAA_MaskS = 0;
         BSGraphics_RenderTargetManager_SetEnableDynamicResolution(BSGraphics_gRenderTargetManager, 1);
         ImageSpaceManager_pInstance->m1b0--;
-        ImageSpaceManager_pInstance->m18->m50->m08 = self->m1e4;
-        self->m1e4 = 0;
+        ImageSpaceManager_pInstance->m18->m50->m08 = self->_WasMotionBlurActive;
+        self->_WasMotionBlurActive = 0;
     }
     typedef bool (*VFn7F0)(PlayerCharacter*);
     if (!((VFn7F0)pPlayer_2->vtbl[0x7f0 / 8])(pPlayer_2) &&
         bSaveOnPause_uValue_str != 0 &&
-        self->m1b8 == BSUntypedPointerHandle_21_5_hNull) {
+        self->FastTravelLocation == BSUntypedPointerHandle_21_5_hNull) {
         uint64_t diff = appTimer_uiLastTime - uiAutoSaveTime;
         if ((float)diff * 0.000016666667f > fAutosaveEveryXMins_uValue_str && PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6) {
-            self->m1e1 = 1;
+            self->bAutoSaveOnClose = 1;
         }
     }
-    if (self->m1a0 == strForceClose) {
-        self->m1e1 = 0;
-        self->m1b0 = 0;
-        self->m1b8 = BSUntypedPointerHandle_21_5_hNull;
+    if (self->strCloseAnimEvent == strForceClose) {
+        self->bAutoSaveOnClose = 0;
+        self->pItemAnimOnClose = 0;
+        self->FastTravelLocation = BSUntypedPointerHandle_21_5_hNull;
         PipboyManager_OnPipboyClosed(self);
-    } else if (self->m1a0 == strPowerArmorClose) {
+    } else if (self->strCloseAnimEvent == strPowerArmorClose) {
         PipboyManager_OnPipboyClosed(self);
     }
 }
@@ -1684,12 +1684,12 @@ struct PipboyManager {
     uint8_t unk00[0x1d0];
     bool bPipboyActive_OptionalValue_AlignedBuffer;
     uint8_t unk1d1[3];
-    BSSpinLock lock;
+    BSSpinLock bPipboyActive_DataLock;
     bool QPipboyActive();
 };
 
 bool PipboyManager::QPipboyActive() {
-    LockGuard guard(&lock);
+    LockGuard guard(&bPipboyActive_DataLock);
     return bPipboyActive_OptionalValue_AlignedBuffer;
 }
 }   // namespace ns_PipboyManager_QPipboyActive
@@ -1831,11 +1831,11 @@ public:
     uint8_t pad10[0x130];
 };
 
-struct Point2 {
+struct BSTPoint2_float_BSTPointDefaultOps_float {
     float x;
     float y;
-    Point2(float afX, float afY) : x(afX), y(afY) {}
-    Point2& operator=(const Point2& aRhs)
+    BSTPoint2_float_BSTPointDefaultOps_float(float afX, float afY) : x(afX), y(afY) {}
+    BSTPoint2_float_BSTPointDefaultOps_float& operator=(const BSTPoint2_float_BSTPointDefaultOps_float& aRhs)
     {
         x = aRhs.x;
         y = aRhs.y;
@@ -1849,7 +1849,7 @@ public:
     virtual void HandleEvent(const ThumbstickEvent* apEvent);
 
     uint8_t pad18[0x14];
-    Point2 NewInput;
+    BSTPoint2_float_BSTPointDefaultOps_float NewInput;
     uint8_t pad34[0xc];
     Inventory3DManager _3DModelManager;
     uint8_t pad180[0x45];
@@ -1868,7 +1868,7 @@ void PipboyManager::HandleEvent(const ThumbstickEvent* apEvent)
         return;
     }
     if (apEvent->idCode == 12) {
-        NewInput = Point2(apEvent->fXValue, apEvent->fYValue);
+        NewInput = BSTPoint2_float_BSTPointDefaultOps_float(apEvent->fXValue, apEvent->fYValue);
         SmoothInput();
         SetInputGraphVariables();
         bPipboyExamineDirtyFlag = true;
@@ -1987,7 +1987,7 @@ public:
         {
             return *static_cast<LocalHandle*>(InventoryInterface_Handle_operator_assign(this, value));
         }
-        uint32_t value;
+        uint32_t uiID;
     };
 };
 
@@ -2007,10 +2007,10 @@ public:
     uint8_t pad1ac[4];
     uint64_t pItemAnimOnClose;
     uint32_t FastTravelLocation;
-    Handle::LocalHandle inspectHandle;
+    Handle::LocalHandle hInspectRequestItem;
     uint32_t InspectRequestStack;
     uint32_t field1c4;
-    LocalBSTValueEventSource<LocalIsPipboyActiveEvent> pipboyActive;
+    LocalBSTValueEventSource<LocalIsPipboyActiveEvent> bPipboyActive;
     uint16_t field1e0;
 };
 
@@ -2023,11 +2023,11 @@ void PipboyManager::PipboyManager_Revert(LocalBGSLoadGameBuffer* __formal)
     eLoweringReason = PipboyManager_LOWER_REASON::LR_NONE;
     field1c4 = 0;
     bool active = false;
-    pipboyActive.SetValueIfDifferent(active);
+    bPipboyActive.SetValueIfDifferent(active);
     field1e0 = 0;
     pItemAnimOnClose = 0;
     FastTravelLocation = BSUntypedPointerHandle_21_5_hNull;
-    inspectHandle = InventoryInterface_Handle_INVALID_HANDLE;
+    hInspectRequestItem = InventoryInterface_Handle_INVALID_HANDLE;
     InspectRequestStack = 0;
 }
 }   // namespace ns_PipboyManager_Revert
@@ -2261,7 +2261,7 @@ class Inventory3DManager {
     char inputUser[16];
     unsigned char flags;
     char inventoryState[0xe8 - 0x11];
-    signed char disableInputUserCount;
+    signed char DisableInputUserCount;
     char renderState[0x140 - 0xe9];
     void Begin3D();
     void SetModelScreenPosition(const NiPoint3 &, bool);
@@ -2287,7 +2287,7 @@ class ImageSpaceEffect {
 class ImageSpaceManager {
   public:
     char scissorAndArrayBase[24];
-    ImageSpaceEffect **effects;
+    ImageSpaceEffect **pEffectList_m_pBase;
     char imageSpaceState[0x1b0 - 0x20];
     unsigned ForceNoBokehDepthOfField;
 };
@@ -2316,7 +2316,7 @@ struct MemoryContext {
 template <class T> class BSTValueEventSource {
   public:
     void *base;
-    bool value, hasValue;
+    bool OptionalValue_AlignedBuffer, hasValue;
     BSSpinLock DataLock;
     bool SetValueIfDifferent(const bool &);
 };
@@ -2333,7 +2333,7 @@ class PipboyManager {
   protected:
     bool IsActive() {
         BSAutoLock<BSSpinLock> lock(bPipboyActive.DataLock);
-        return bPipboyActive.value;
+        return bPipboyActive.OptionalValue_AlignedBuffer;
     }
     void EnablePipboyShader();
     void InitPipboy() throw();
@@ -2362,13 +2362,13 @@ void PipboyManager::InitPipboy() throw() {
     _3DModelManager.SetModelScreenPosition(itemLoc, true);
     _3DModelManager.SetModelScale(powerArmor ? fPipboy3DItemPAScale.uValue.f : fPipboy3DItemScale.uValue.f);
     _3DModelManager.flags |= 0x20;
-    ++_3DModelManager.disableInputUserCount;
+    ++_3DModelManager.DisableInputUserCount;
     ImageSpaceEffectGetHit_bDisable = true;
     ImageSpaceEffectRadialBlur_bDisable = true;
     ImageSpaceEffectFullScreenBlur_bDisable = true;
-    ImageSpaceEffect *motionBlur = ImageSpaceManager_pInstance->effects[10];
+    ImageSpaceEffect *motionBlur = ImageSpaceManager_pInstance->pEffectList_m_pBase[10];
     _WasMotionBlurActive = motionBlur->methods->IsActive(motionBlur);
-    ImageSpaceManager_pInstance->effects[10]->bIsActive = false;
+    ImageSpaceManager_pInstance->pEffectList_m_pBase[10]->bIsActive = false;
     if (!(pPlayer_2->flags & 2))
         ImageSpaceModifierInstanceForm::Trigger(strPipboyIMod);
     ImageSpaceEffectPipboyScreen_bPowerArmorPipboy = PowerArmor::QActorInPowerArmor(*pPlayer_2);
@@ -2428,15 +2428,15 @@ namespace ns_PipboyManager_EnablePipboyShader {
 struct NiAVObject { // src: PDB 1.10.155
     void* vtable; // +0x00
     char pad08[0x100]; // +0x08 to +0x108
-    unsigned __int64 Flags; // +0x108
+    unsigned __int64 m_uFlags; // +0x108
 
     bool IsFadeCandidate() const {
-        unsigned __int64 flags = Flags;
+        unsigned __int64 flags = m_uFlags;
         return ((flags >> 14) & 1) != 0;
     }
 };
 
-struct NiPointerNode { // src: PDB 1.10.155
+struct NiPointer_NiNode { // src: PDB 1.10.155
     NiAVObject* m_pObject; // +0x00
 };
 
@@ -2459,8 +2459,8 @@ struct Renderer { // src: PDB 1.10.155
     char pad4F[5];
     bool bUseFullPremultAlpha; // +0x54
     char pad55[0x1A3];
-    float fMenuDiffuseIntensityPA; // +0x1F8
-    float fMenuEmitIntensityPA; // +0x1FC
+    float fMenuDiffuseIntensity; // +0x1F8
+    float fMenuEmitIntensity; // +0x1FC
     float fMenuDiffuseIntensityWA; // +0x200
     float fMenuEmitIntensityWA; // +0x204
 };
@@ -2501,7 +2501,7 @@ EffectControl* Interface3D_Renderer_Offscreen_QPipboyEffectControl(Renderer* ren
 void PipboyManager_RefreshPipboyRenderSurface(PipboyManager* self); // PipboyManager::RefreshPipboyRenderSurface
 void PowerArmorGeometry_ShowPipboyPAGeometry(PowerArmorGeometry* geometry); // PowerArmorGeometry::ShowPipboyPAGeometry
 void PowerArmorGeometry_HidePipboyPAGeometry(PowerArmorGeometry* geometry); // PowerArmorGeometry::HidePipboyPAGeometry
-NiPointerNode* PowerArmorGeometry_GetPipboyPAGeometry(PowerArmorGeometry* geometry); // PowerArmorGeometry::GetPipboyPAGeometry
+NiPointer_NiNode* PowerArmorGeometry_GetPipboyPAGeometry(PowerArmorGeometry* geometry); // PowerArmorGeometry::GetPipboyPAGeometry
 void BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString* source); // BSFixedString::operator=
 const BSFixedString* BSFixedString_QString(const BSFixedString* source); // BSFixedString::QString
 const BSFixedString* InterfaceStrings_QPipboyMenu(); // InterfaceStrings::QPipboyMenu
@@ -2525,7 +2525,7 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
             PowerArmorGeometry_ShowPipboyPAGeometry(geometry);
             geometry = BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
         }
-        NiPointerNode* geometryHandle = PowerArmorGeometry_GetPipboyPAGeometry(geometry);
+        NiPointer_NiNode* geometryHandle = PowerArmorGeometry_GetPipboyPAGeometry(geometry);
         if (geometryHandle->m_pObject != nullptr) {
             NiAVObject* node = PowerArmorGeometry_GetPipboyPAGeometry(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry)->m_pObject;
             NiAVObject* attached;
@@ -2556,8 +2556,8 @@ void PipboyManager::EnablePipboyShader() // src: PC_PDB_2019 0x140c21240
     Interface3D_Renderer_Enable(prenderer, false);
     if (bpowerArmor) {
         float emitIntensity = fPipboyScreenEmitIntensityPA_uValue_str;
-        prenderer->fMenuDiffuseIntensityPA = fPipboyScreenDiffuseIntensityPA_uValue_str;
-        prenderer->fMenuEmitIntensityPA = emitIntensity;
+        prenderer->fMenuDiffuseIntensity = fPipboyScreenDiffuseIntensityPA_uValue_str;
+        prenderer->fMenuEmitIntensity = emitIntensity;
         BSShaderManager_St_fPipboyScreenEmitIntensity = fPipboyScreenEmitIntensityPA_uValue_str;
     } else {
         float emitIntensity = fPipboyScreenEmitIntensity_uValue_str;
@@ -2733,9 +2733,9 @@ class PipboyManager;
 
 struct ListeningFunctor
 {
-    PipboyManager* pManager;
+    PipboyManager* rPipboySink;
     bool bListen;
-    bool bFlag;
+    bool bThird;
 };
 
 struct BSAnimationGraphManager
@@ -2743,7 +2743,7 @@ struct BSAnimationGraphManager
     virtual ~BSAnimationGraphManager();
     void BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor(ListeningFunctor& arFunctor);
 
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 class IAnimationGraphManagerHolder
@@ -2787,7 +2787,7 @@ void PipboyManager::PipboyManager_StartAnimationGraphListening()
     Listen(this, true, pPlayer_2, spmanager);
     if (BSAnimationGraphManager* p = spmanager)
     {
-        if (_InterlockedDecrement(&p->refCount) == 0)
+        if (_InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
 }
@@ -2802,9 +2802,9 @@ class PipboyManager;
 
 struct ListeningFunctor
 {
-    PipboyManager* pManager;
+    PipboyManager* rPipboySink;
     bool bListen;
-    bool bFlag;
+    bool bThird;
 };
 
 struct BSAnimationGraphManager
@@ -2812,7 +2812,7 @@ struct BSAnimationGraphManager
     virtual ~BSAnimationGraphManager();
     void BSAnimationGraphManager_ForEachAnimationGraph_PipboyListeningFunctor(ListeningFunctor& arFunctor);
 
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 class IAnimationGraphManagerHolder
@@ -2856,7 +2856,7 @@ void PipboyManager::PipboyManager_StopAnimationGraphListening()
     Listen(this, false, pPlayer_2, spmanager);
     if (BSAnimationGraphManager* p = spmanager)
     {
-        if (_InterlockedDecrement(&p->refCount) == 0)
+        if (_InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
 }
@@ -2880,14 +2880,14 @@ struct ByteValueOwner
 	uint64_t      unk020;   // 020
 	uint64_t      unk028;   // 028
 	uint64_t      unk030;   // 030
-	uint64_t      unk038;   // 038
+	uint64_t      spDebugModeGeom;   // 038
 	uint64_t      unk040;   // 040
 	uint64_t      unk048;   // 048
 	uint64_t      unk050;   // 050
 	uint64_t      unk058;   // 058
 	uint64_t      unk060;   // 060
 	uint64_t      unk068;   // 068
-	uint64_t      unk070;   // 070
+	uint64_t      _3DModelManager_LoadedModelsA_pBuffer;   // 070
 	uint64_t      unk078;   // 078
 	uint64_t      unk080;   // 080
 	uint64_t      unk088;   // 088
@@ -2901,33 +2901,33 @@ struct ByteValueOwner
 	uint64_t      unk0C8;   // 0C8
 	uint64_t      unk0D0;   // 0D0
 	uint64_t      unk0D8;   // 0D8
-	uint64_t      unk0E0;   // 0E0
-	uint64_t      unk0E8;   // 0E8
-	uint64_t      unk0F0;   // 0F0
-	uint64_t      unk0F8;   // 0F8
-	uint64_t      unk100;   // 100
-	uint64_t      unk108;   // 108
-	uint64_t      unk110;   // 110
+	uint64_t      _3DModelManager_PreviousInput;   // 0E0
+	uint64_t      _3DModelManager_spLoadTask;   // 0E8
+	uint64_t      _3DModelManager_pTempRef;   // 0F0
+	uint64_t      _3DModelManager_spOriginalExtra;   // 0F8
+	uint64_t      _3DModelManager_str3DRendererName;   // 100
+	uint64_t      _3DModelManager_QueuedDisplayItem_pObject;   // 108
+	uint64_t      _3DModelManager_QueuedDisplayItem_spStackData;   // 110
 	uint64_t      unk118;   // 118
-	uint64_t      unk120;   // 120
+	uint64_t      _3DModelManager_pItemBase;   // 120
 	uint64_t      unk128;   // 128
 	uint64_t      unk130;   // 130
 	uint64_t      unk138;   // 138
 	uint64_t      unk140;   // 140
-	uint64_t      unk148;   // 148
+	uint64_t      _3DModelManager_DisableRendererUsers_pTerminator;   // 148
 	uint64_t      unk150;   // 150
-	uint64_t      unk158;   // 158
+	uint64_t      _3DModelManager_DisableRendererUsers_pTable;   // 158
 	uint64_t      unk160;   // 160
 	uint64_t      unk168;   // 168
 	uint64_t      unk170;   // 170
 	uint64_t      unk178;   // 178
-	uint64_t      unk180;   // 180
-	uint64_t      unk188;   // 188
-	uint64_t      unk190;   // 190
-	uint64_t      unk198;   // 198
-	uint64_t      unk1A0;   // 1A0
+	uint64_t      pHolotapeToLoad;   // 180
+	uint64_t      pTerminalToLoad;   // 188
+	uint64_t      strMenuToOpen;   // 190
+	uint64_t      strOpenAnimEvent;   // 198
+	uint64_t      strCloseAnimEvent;   // 1A0
 	uint64_t      unk1A8;   // 1A8
-	uint64_t      unk1B0;   // 1B0
+	uint64_t      pItemAnimOnClose;   // 1B0
 	uint64_t      unk1B8;   // 1B8
 	uint64_t      unk1C0;   // 1C0
 	ByteValueList values;   // 1C8
@@ -3096,10 +3096,10 @@ struct GeometryVtable {
 struct Geometry {
     GeometryVtable* vtable;          
     void* Verts_Ptr;                               
-    BSFixedString name;                        
-    uint64_t pTriIndices;                            
-    uint64_t VertColors_Ptr;                            
-    uint64_t Normals_Ptr;                            
+    BSFixedString m_kName;                        
+    uint64_t m_spControllers;                            
+    uint64_t pExtra;                            
+    uint64_t m_pkParent;                            
     uint64_t unk30;                            
     uint64_t unk38;                            
     uint64_t unk40;                            
@@ -3126,9 +3126,9 @@ struct Geometry {
     uint64_t unke8;                            
     uint64_t unkf0;                            
     uint64_t unkf8;                            
-    uint64_t unk100;                           
-    uint64_t unk108;                           
-    uint64_t unk110;                           
+    uint64_t m_spCollisionObject;                           
+    uint64_t m_uFlags;                           
+    uint64_t uiUserData;                           
     uint64_t unk118;                           
     uint64_t unk120;                           
     uint64_t unk128;                           
@@ -3137,29 +3137,29 @@ struct Geometry {
 };
 
 struct Context {
-    const bool* source;                        
-    bool* output;                              
+    const bool* isInvisible;                        
+    bool* stealthSurfaceFound;                              
 };
 
 uint32_t PipboyManager_lambda_500049ae_operator_call(Context* context, Geometry* apGeometry)
 {
     {
-        const char* name = BSFixedString_QString(&apGeometry->name);
+        const char* name = BSFixedString_QString(&apGeometry->m_kName);
         const char* match = BSFixedString_QString(&standardScreenGeomName);
         if (strcmp(name, match) == 0)
-            apGeometry->vtable->unk168(apGeometry, *context->source);
+            apGeometry->vtable->unk168(apGeometry, *context->isInvisible);
     }
     {
-        const char* name = BSFixedString_QString(&apGeometry->name);
+        const char* name = BSFixedString_QString(&apGeometry->m_kName);
         const char* match = BSFixedString_QString(&stealthScreenGeomName);
         if (strcmp(name, match) == 0) {
-            apGeometry->vtable->unk168(apGeometry, *context->source == 0);
-            *context->output = true;
+            apGeometry->vtable->unk168(apGeometry, *context->isInvisible == 0);
+            *context->stealthSurfaceFound = true;
         }
     }
     {
         const char* match = BSFixedString_QString(&screenDustGeomName_PipboyManager);
-        const char* name = BSFixedString_QString(&apGeometry->name);
+        const char* name = BSFixedString_QString(&apGeometry->m_kName);
         if (strcmp(name, match) == 0)
             apGeometry->property->SetFlag(0x3f, true);
     }
@@ -3589,10 +3589,10 @@ public:
 // A value that may be unset.  src: reasoned name
 template <class T>
 struct OptionalValue {
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 
-    OptionalValue(const T& v) : hasValue(false) { value = v; hasValue = true; }
+    OptionalValue(const T& v) : hasValue(false) { AlignedBuffer = v; hasValue = true; }
 };
 
 // A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
@@ -3628,7 +3628,7 @@ public:
     virtual void Notify();
 
     OptionalValue<T> current;
-    SourceLock lock;
+    SourceLock DataLock;
 };
 
 void BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(BSTValueEventSource<IsPipboyActiveEvent>* source);
@@ -3688,26 +3688,26 @@ struct EventSink {
     }
 };
 
-struct EventSource : EventSink {
+struct BSTValueEventSource_IsPipboyActiveEvent : EventSink {
     uint8_t pad08[0x1];
-    FlagWrap flag28;
+    FlagWrap OptionalValue_hasValue;
     uint8_t padMid[0x2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 
-    ~EventSource();
+    ~BSTValueEventSource_IsPipboyActiveEvent();
 };
 
 // Unregisters and clears the VIsPipboyActiveEvent value event source under spin-lock.
 // src: reasoned name
-EventSource::~EventSource()
+BSTValueEventSource_IsPipboyActiveEvent::~BSTValueEventSource_IsPipboyActiveEvent()
 {
     vtbl = BSTValueEventSource_IsPipboyActiveEvent_vftable;
     if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent) {
         BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent + 0x10, this);
     }
     {
-        AutoSpinLock guard(&lock);
-        if (flag28.val) flag28.val = 0;
+        AutoSpinLock guard(&DataLock);
+        if (OptionalValue_hasValue.val) OptionalValue_hasValue.val = 0;
         BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(this);
     }
 }
@@ -3718,16 +3718,16 @@ void BSTEventSource_BSAnimationGraphEvent_RegisterSink(void* c, void* v);
 void BSTEventSource_BSAnimationGraphEvent_UnregisterSink(void* c, void* v);
 struct SubCollection { char entries[0x18]; };
 struct Registration { char prefix[0x68]; SubCollection list; };
-struct Update { Registration* registration; };
-struct Owner { void* store; bool add; bool pending; };
+struct Update { Registration* pPtr; };
+struct Owner { void* rPipboySink; bool bListen; bool bThird; };
 int PipboyListeningFunctor_operator_call(Owner* self, Update* arspAnimGraph)
 {
-    Registration* registration = arspAnimGraph->registration;
-    if (!registration) { self->pending = false; return BSContainer::Continue; }
-    if (self->pending) { self->pending = false; return BSContainer::Continue; }
-    if (self->add) { BSTEventSource_BSAnimationGraphEvent_RegisterSink(&registration->list, self->store); self->pending = false; return BSContainer::Continue; }
-    BSTEventSource_BSAnimationGraphEvent_UnregisterSink(&registration->list, self->store);
-    self->pending = false;
+    Registration* registration = arspAnimGraph->pPtr;
+    if (!registration) { self->bThird = false; return BSContainer::Continue; }
+    if (self->bThird) { self->bThird = false; return BSContainer::Continue; }
+    if (self->bListen) { BSTEventSource_BSAnimationGraphEvent_RegisterSink(&registration->list, self->rPipboySink); self->bThird = false; return BSContainer::Continue; }
+    BSTEventSource_BSAnimationGraphEvent_UnregisterSink(&registration->list, self->rPipboySink);
+    self->bThird = false;
     return BSContainer::Continue;
 }
 
@@ -3819,8 +3819,8 @@ void* PipboyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140c22840  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent {
-struct Request {
-    uint8_t value;
+struct IsPipboyActiveEvent {
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
 };
 
@@ -3833,12 +3833,12 @@ struct Manager {
     Registry registry;
 };
 
-struct LockedObject {
+struct BSTValueEventSource_IsPipboyActiveEvent {
     char field_00[8];
-    uint8_t value;
+    uint8_t OptionalValue_AlignedBuffer;
     uint8_t hasValue;
     char field_0a[2];
-    BSSpinLock lock;
+    BSSpinLock DataLock;
 };
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent;
@@ -3847,7 +3847,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStat
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spins);
 Manager* BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(void* table, char* name);
-void BSTEventSource_IsPipboyActiveEvent_Notify(Registry* registry, Request* request);
+void BSTEventSource_IsPipboyActiveEvent_Notify(Registry* registry, IsPipboyActiveEvent* request);
 
 inline void Release(BSSpinLock* lock)
 {
@@ -3864,19 +3864,19 @@ inline void Release(BSSpinLock* lock)
 }
 
 // Sends a request carrying the object's value, if it has one, to the shared manager while holding the lock.
-void BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(LockedObject* object)
+void BSTValueEventSource_IsPipboyActiveEvent_BroadcastEvent(BSTValueEventSource_IsPipboyActiveEvent* object)
 {
-    BSSpinLock* lock = &object->lock;
+    BSSpinLock* lock = &object->DataLock;
     BSSpinLock_Lock(lock, 0);
     if (object->hasValue) {
-        Request request;
-        request.value = object->value;
+        IsPipboyActiveEvent request;
+        request.OptionalValue_AlignedBuffer = object->OptionalValue_AlignedBuffer;
         request.hasValue = 1;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent = BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_IsPipboyActiveEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
         BSTEventSource_IsPipboyActiveEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent->registry, &request);
     } else {
-        Request request;
+        IsPipboyActiveEvent request;
         request.hasValue = 0;
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent = BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_IsPipboyActiveEvent, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -3972,59 +3972,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_IsPipboyActiveEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_IsPipboyActiveEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_IsPipboyActiveEvent {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_IsPipboyActiveEvent_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_IsPipboyActiveEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_IsPipboyActiveEvent::BSTEventSource_IsPipboyActiveEvent_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_IsPipboyActiveEvent_Notify
 
@@ -4094,11 +4094,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
     void BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_RegisterSink(BSTEventSink* sink);
@@ -4109,24 +4109,24 @@ void BSTEventSource::BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_Reg
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingRegisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingRegisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingRegistersA.Push(pSink);
         }
     } else {
-        if (sinks.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            sinks.Push(pSink);
+        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pSinksA.Push(pSink);
         }
     }
 
-    uint32_t unregIdx = pendingUnregisters.Find(pSink);
+    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
     if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingUnregisters.RemoveFast(unregIdx);
+        pPendingUnregistersA.RemoveFast(unregIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_RegisterSink
 
@@ -4195,11 +4195,11 @@ struct BSTEventSink;
 // BSTEventSource<T>  // src: modding community
 class BSTEventSource {
 public:
-    BSSpinLock              lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t                 notifying;
+    BSSpinLock              mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t                 cNotifying;
 
     // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
     void UnregisterSink(BSTEventSink* sink);
@@ -4210,25 +4210,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_IsPipboyActiveEvent(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTValueRequestEvent_IsPipboyActiveEvent(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_IsPipboyActiveEvent_UnregisterSink
 

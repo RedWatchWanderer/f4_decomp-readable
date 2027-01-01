@@ -59,9 +59,9 @@ public:
     NiPointer<NiTexture> spBaseTexture;   // +0x80
     uint64_t unk88;
     uint64_t unk90;
-    BSFixedString BaseTextureName;        // +0x98
+    BSFixedString TextureFilename;        // +0x98
     uint64_t unkA0;
-    uint32_t eSkyObjectType;              // +0xA8
+    uint32_t SkyObjectType;              // +0xA8
 };
 
 // src: PC_PDB_2019 0x14287c1b0
@@ -69,8 +69,8 @@ void BSSkyShaderProperty::PostLinkObject(NiStream& kStream)
 {
     AutoMemContext context(MC_UNK_5A, false, 0, 0);
     NiObjectNET::PostLinkObject(kStream);
-    if (BaseTextureName.QLength() != 0 && eSkyObjectType != 3) {
-        BSShaderManager::GetTexture(BaseTextureName.QString(), true, spBaseTexture, false, true, false);
+    if (TextureFilename.QLength() != 0 && SkyObjectType != 3) {
+        BSShaderManager::GetTexture(TextureFilename.QString(), true, spBaseTexture, false, true, false);
     }
 }
 }   // namespace ns_BSSkyShaderProperty_PostLinkObject

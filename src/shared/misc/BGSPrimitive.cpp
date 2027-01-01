@@ -26,7 +26,7 @@
 namespace ns_BGSPrimitive_Copy {
 struct BGSPrimitive;
 struct Localm18;
-struct Localm28;
+struct NiPoint3;
 
 struct BGSPrimitive
 {
@@ -45,11 +45,11 @@ struct Localm18
 	unsigned int uc;
 };
 
-struct Localm28
+struct NiPoint3
 {
-	float f0;
-	float f4;
-	float f8;
+	float x;
+	float y;
+	float z;
 };
 
 extern unsigned int NiColorA_BLACK;
@@ -60,19 +60,19 @@ void BGSPrimitive_CreateAbstract(unsigned int, void*, void*);
 
 void BGSPrimitive_Copy(const BGSPrimitive* apCopy)
 {
-	Localm28 rad;
+	NiPoint3 rad;
 	Localm18 color;
 	float v0 = apCopy->Radii_x;
 	float f102 = apCopy->Radii_y;
 	color.u0 = NiColorA_BLACK;
 	unsigned int v2 = NiColorA_BLACK_g;
-	rad.f0 = v0;
+	rad.x = v0;
 	float f142 = apCopy->Radii_z;
-	rad.f4 = f102;
+	rad.y = f102;
 	unsigned int v4 = apCopy->eType;
 	color.u4 = v2;
 	unsigned int v5 = NiColorA_BLACK_b;
-	rad.f8 = f142;
+	rad.z = f142;
 	color.u8 = v5;
 	color.uc = NiColorA_BLACK_a;
 	BGSPrimitive_CreateAbstract(v4, &rad, &color);
@@ -207,14 +207,14 @@ struct BGSPrimitive
 {
 	void** pVtable;
 	char pad08[0x10];
-	volatile unsigned __int64 u18;
+	volatile unsigned __int64 spNode;
 };
 extern void* BGSPrimitive_vftable[];
 
 BGSPrimitive* BGSPrimitive_ctor(BGSPrimitive* apThis)
 {
 	apThis->pVtable = BGSPrimitive_vftable;
-	apThis->u18 = 0;
+	apThis->spNode = 0;
 	return apThis;
 }
 }   // namespace ns_BGSPrimitive_ctor
@@ -275,8 +275,8 @@ struct BGSPrimitivePlane
 
 struct PlaneDimensions
 {
-    float width;
-    float height;
+    float x;
+    float y;
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -389,7 +389,7 @@ public:
 	virtual BSOcclusionBox* MakeOcclusionBox(const NiPoint3& akAngle) const;
 
 	uint32_t eType;    // 08
-	NiPoint3 extents;  // 0C
+	NiPoint3 Radii;  // 0C
 };
 
 // src: PC_PDB_2019 0x1401bc9d0
@@ -399,7 +399,7 @@ BSOcclusionBox* BGSPrimitiveBox::MakeOcclusionBox(const NiPoint3& akAngle) const
 	NiMatrix3 mat;
 	mat.FromEulerAnglesXYZ(akAngle.x, akAngle.y, akAngle.z);
 	void* mem = MemoryManager::GetSingleton().Allocate(0x220, 0x10, true);
-	BSOcclusionBox* box = mem ? new (mem) BSOcclusionBox(NiPoint3_ZERO, extents, mat) : 0;
+	BSOcclusionBox* box = mem ? new (mem) BSOcclusionBox(NiPoint3_ZERO, Radii, mat) : 0;
 	context.Restore();
 	return box;
 }
@@ -453,8 +453,8 @@ class BGSPrimitiveSphere
 public:
     virtual ~BGSPrimitiveSphere();
 
-    uint32_t type;   // 0x08
-    float radius;    // 0x0c
+    uint32_t eType;   // 0x08
+    float Radii_x;    // 0x0c
 
     bool IsInside(const NiPoint3& point) const;
 };
@@ -462,7 +462,7 @@ public:
 // True when the local point lies strictly inside the sphere.
 bool BGSPrimitiveSphere::IsInside(const NiPoint3& aPoint) const
 {
-    return radius * radius > aPoint.SquaredLength();
+    return Radii_x * Radii_x > aPoint.SquaredLength();
 }
 }   // namespace ns_BGSPrimitiveSphere_IsInside
 
@@ -551,14 +551,14 @@ public:
 		float f;
 	};
 
-	NiPoint3 kCenter;  // 18
+	NiPoint3 Center;  // 18
 	Radius fRadius;    // 24
 };
 
 // src: PC_PDB_2019 0x1401bcd30
 BSMultiBoundSphere::BSMultiBoundSphere(const NiPoint3& arCenter, float afRadius)
  :
-	kCenter(arCenter),
+	Center(arCenter),
 	fRadius(afRadius)
 {
 }
@@ -607,7 +607,7 @@ public:
 
     char unk08[0x50 - 0x08];
     uint32_t kCullResult;          // 50
-    bool enabled;            // 54
+    bool bDirtyVertices;            // 54
     char unk55[0x130 - 0x55];
 };
 
@@ -625,7 +625,7 @@ public:
 
 BSPortal::BSPortal()
 {
-    enabled = true;
+    bDirtyVertices = true;
     kCullResult = BSMultiBoundShape::BS_CULL_UNTESTED;
     unk138 = 0;
     unk130 = 0;
@@ -696,26 +696,26 @@ void BSOcclusionShape_operator_delete(void* ptr)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_BSPortalSharedNode_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -822,22 +822,22 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSFadeNode {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct BGSPrimitive {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    BSFadeNode* refObj;
+    BSFadeNode* spNode;
 };
 
 extern "C" BGSPrimitive* BGSPrimitiveEllipsoid_scalar_deleting_dtor(BGSPrimitive* self, int flags)
 {
     self->vtable = &BGSPrimitive_vftable;
-    BSFadeNode* refObj = self->refObj;
+    BSFadeNode* refObj = self->spNode;
     if (refObj != nullptr) {
-        if (_InterlockedDecrement(&refObj->refCount) == 0) {
+        if (_InterlockedDecrement(&refObj->m_uiRefCount) == 0) {
             typedef void (*Dtor)(void*);
             ((Dtor)refObj->vtable[1])(refObj);
         }
@@ -862,22 +862,22 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSFadeNode {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct BGSPrimitive {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    BSFadeNode* refObj;
+    BSFadeNode* spNode;
 };
 
 extern "C" BGSPrimitive* BGSPrimitiveLine_scalar_deleting_dtor(BGSPrimitive* self, int flags)
 {
     self->vtable = &BGSPrimitive_vftable;
-    BSFadeNode* refObj = self->refObj;
+    BSFadeNode* refObj = self->spNode;
     if (refObj != nullptr) {
-        if (_InterlockedDecrement(&refObj->refCount) == 0) {
+        if (_InterlockedDecrement(&refObj->m_uiRefCount) == 0) {
             typedef void (*Dtor)(void*);
             ((Dtor)refObj->vtable[1])(refObj);
         }
@@ -902,22 +902,22 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSFadeNode {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct BGSPrimitive {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    BSFadeNode* refObj;
+    BSFadeNode* spNode;
 };
 
 extern "C" BGSPrimitive* BGSPrimitivePlane_scalar_deleting_dtor(BGSPrimitive* self, int flags)
 {
     self->vtable = &BGSPrimitive_vftable;
-    BSFadeNode* refObj = self->refObj;
+    BSFadeNode* refObj = self->spNode;
     if (refObj != nullptr) {
-        if (_InterlockedDecrement(&refObj->refCount) == 0) {
+        if (_InterlockedDecrement(&refObj->m_uiRefCount) == 0) {
             typedef void (*Dtor)(void*);
             ((Dtor)refObj->vtable[1])(refObj);
         }
@@ -942,22 +942,22 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSFadeNode {
     void** vtable;
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct BGSPrimitive {
     void* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    BSFadeNode* refObj;
+    BSFadeNode* spNode;
 };
 
 extern "C" BGSPrimitive* BGSPrimitiveSphere_scalar_deleting_dtor(BGSPrimitive* self, int flags)
 {
     self->vtable = &BGSPrimitive_vftable;
-    BSFadeNode* refObj = self->refObj;
+    BSFadeNode* refObj = self->spNode;
     if (refObj != nullptr) {
-        if (_InterlockedDecrement(&refObj->refCount) == 0) {
+        if (_InterlockedDecrement(&refObj->m_uiRefCount) == 0) {
             typedef void (*Dtor)(void*);
             ((Dtor)refObj->vtable[1])(refObj);
         }
@@ -1048,7 +1048,7 @@ public:
     void* BSPortal_scalar_deleting_dtor(uint32_t flags);
 
     char pad10[0x140 - 0x10];
-    NiPointer shared;   // 0x140
+    NiPointer spSharedGeometry;   // 0x140
 };
 
 void* BSPortal::BSPortal_scalar_deleting_dtor(uint32_t flags)
@@ -1098,13 +1098,13 @@ class Unknown {
 public:
     int unk00;
     int unk04;
-    int unk08;
+    int m_uiRefCount;
     int unk0C;
-    int unk10;
+    int kCullResult;
     int unk14;
-    int unk18;
-    int unk1C;
-    int unk20;
+    int Center_x;
+    int Center_y;
+    int Center_z;
     float unk24;
 
     float BSMultiBoundSphere_QMultiBoundRadius() const;
@@ -1125,7 +1125,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -1136,7 +1136,7 @@ struct Object {
 
 void Object::NiPointer_BSPortalSharedNode_Release(BSPortalSharedNode* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }

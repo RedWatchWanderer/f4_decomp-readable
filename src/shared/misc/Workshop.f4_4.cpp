@@ -72,25 +72,25 @@ struct ConstShimFunctor {
     }
 };
 
-struct ScrapNode {
-    TESObjectREFR* keys[6];
-    ScrapNode* children[7];   // 0x30
-    uint32_t count;           // 0x68
+struct BSTBTreePolicy_Node {
+    TESObjectREFR* Entries[6];
+    BSTBTreePolicy_Node* pNodes[7];   // 0x30
+    uint32_t uiUsedEntries;           // 0x68
 };
 
 // Use a shared traversal result so each child and key can stop the walk.
 // src: PC_PDB_2019 0x140229980
 template<class Visitor>
-BSContainer::ForEachResult IterateNode(const ScrapNode* apNode, const Visitor& arFunctor)
+BSContainer::ForEachResult IterateNode(const BSTBTreePolicy_Node* apNode, const Visitor& arFunctor)
 {
     BSContainer::ForEachResult state = BSContainer::Continue;
-    uint32_t remaining = apNode->count;
+    uint32_t remaining = apNode->uiUsedEntries;
     switch (remaining) {
     case 0:
         return state;
     default: {
-        ScrapNode* const* child = apNode->children;
-        TESObjectREFR* const* keyCursor = apNode->keys;
+        BSTBTreePolicy_Node* const* child = apNode->pNodes;
+        TESObjectREFR* const* keyCursor = apNode->Entries;
         do {
             if (*child) {
                 state = IterateNode(*child, arFunctor);
@@ -110,7 +110,7 @@ BSContainer::ForEachResult IterateNode(const ScrapNode* apNode, const Visitor& a
     return state;
 }
 
-template BSContainer::ForEachResult IterateNode<ConstShimFunctor>(const ScrapNode*, const ConstShimFunctor&);
+template BSContainer::ForEachResult IterateNode<ConstShimFunctor>(const BSTBTreePolicy_Node*, const ConstShimFunctor&);
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_e509066e
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
@@ -189,26 +189,26 @@ struct TESForm
     uint64_t unk00;
     uint64_t SourceFiles_pArray;
     uint32_t iFormFlags;
-    uint32_t formID;
+    uint32_t iFormID;
 };
 
 struct FindNodeLambda
 {
     BSContainer::ForEachResult operator()(unsigned int aNode) const
     {
-        *pbFound = (aNode == (*ppTargetForm)->formID);
-        return (*pbFound == false) ? BSContainer::kContinue : BSContainer::kStop;
+        *bconnected = (aNode == (*pterminal)->iFormID);
+        return (*bconnected == false) ? BSContainer::kContinue : BSContainer::kStop;
     }
 
-    bool* pbFound;
-    TESForm** ppTargetForm;
+    bool* bconnected;
+    TESForm** pterminal;
 };
 
 namespace PowerUtils
 {
     struct GridConnection
     {
-        unsigned int uiNode;
+        unsigned int uiConnection;
         unsigned int uiConnector;
     };
 
@@ -254,10 +254,10 @@ BSContainer::ForEachResult PowerUtils::PowerGrid::TraverseConnectionsRecursive(
         for (; pIter != pEnd; ++pIter)
         {
             if (arOptions.CheckConnection(aRoot, *pIter)
-                && pIter->uiNode != 0
-                && arProcessedNodes.Find(pIter->uiNode) == ~0u)
+                && pIter->uiConnection != 0
+                && arProcessedNodes.Find(pIter->uiConnection) == ~0u)
             {
-                eResult = TraverseConnectionsRecursive(pIter->uiNode, arOptions, arProcessedNodes, arFunc);
+                eResult = TraverseConnectionsRecursive(pIter->uiConnection, arOptions, arProcessedNodes, arFunc);
             }
             if (eResult == BSContainer::kStop)
                 break;

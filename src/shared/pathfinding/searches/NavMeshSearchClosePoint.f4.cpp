@@ -155,12 +155,12 @@ private:
 struct LocalCopyConstructNodeHelper
 {
     LocalBSTObjectArena<NavNode, LocalBSTObjectArenaHeapAlloc, 512>& rHeap;  // +0x00
-    const LocalBSFastNavmeshTriLocation& rNode;                                              // +0x08
+    const LocalBSFastNavmeshTriLocation& rNodeData;                                              // +0x08
 };
 
 NavNode* CopyConstructNodeHelper_Create_BSFastNavmeshTriLocation(LocalCopyConstructNodeHelper* apThis)
 {
-    const LocalBSFastNavmeshTriLocation& rData = apThis->rNode;
+    const LocalBSFastNavmeshTriLocation& rData = apThis->rNodeData;
     return new (apThis->rHeap.Reserve()) NavNode(rData);
 }
 #pragma pop_macro("LocalAStarNode")

@@ -105,8 +105,8 @@ struct hkMemoryMeshVertexBuffer
 
 struct LockInput
 {
-    int m0; // +0x0
-    int m4; // +0x4
+    int m_startVertex; // +0x0
+    int m_numVertices; // +0x4
 };
 
 void hkMemoryMeshVertexBuffer_getLockedVertices(hkMemoryMeshVertexBuffer*, int, int, void*);
@@ -117,7 +117,7 @@ int hkMemoryMeshVertexBuffer_lock(hkMemoryMeshVertexBuffer* apArg1, LockInput* i
     {
         return hkMeshVertexBuffer::RESULT_FAILURE;
     }
-    hkMemoryMeshVertexBuffer_getLockedVertices(apArg1, input->m0, input->m4, lockedVerticesOut);
+    hkMemoryMeshVertexBuffer_getLockedVertices(apArg1, input->m_startVertex, input->m_numVertices, lockedVerticesOut);
     apArg1->m_locked = 1;
     return hkMeshVertexBuffer::RESULT_SUCCESS;
 }
@@ -411,7 +411,7 @@ struct hkMeshVertexBuffer
         struct Buffer
         {
             const char* m_start;
-            int m_strideInBytes;
+            int m_stride;
             Element m_element;
         };
         Buffer m_buffers[32];
@@ -449,7 +449,7 @@ void hkMemoryMeshVertexBuffer::hkMemoryMeshVertexBuffer_getLockedVertices(int st
     {
         hkMeshVertexBuffer::LockedVertices::Buffer& b = lockedVerticesOut.m_buffers[i];
         b.m_start = base + m_elementOffsets[i];
-        b.m_strideInBytes = m_vertexStride;
+        b.m_stride = m_vertexStride;
         b.m_element = m_format.m_elements[i];
     }
 }
@@ -1042,14 +1042,14 @@ struct Record
     unsigned __int64 unk180;
     unsigned __int64 unk188;
     unsigned __int64 unk190;
-    unsigned __int64 unk198;
+    unsigned __int64 m_memory_m_data;
     unsigned __int64 unk1a0;
     unsigned __int64 unk1a8;
-    int value;
+    int m_numVertices;
 };
 int hkMemoryMeshVertexBuffer_getNumVertices(const Record* record)
 {
-    return record->value;
+    return record->m_numVertices;
 }
 
 // @f4 0x141f5e620  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshVertexBuffer.h:33
@@ -1059,14 +1059,14 @@ struct hkMemoryMeshVertexBuffer;
 struct hkMemoryMeshVertexBuffer
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_format[0x104]; // +0x10
 };
 
 void hkVertexFormat_operator_assign(void*, void*);
 
 void hkMemoryMeshVertexBuffer_getVertexFormat(hkMemoryMeshVertexBuffer* apArg1, void* formatOut)
 {
-    hkVertexFormat_operator_assign(formatOut, &apArg1->m10);
+    hkVertexFormat_operator_assign(formatOut, apArg1->m_format);
 }
 }   // namespace ns_hkMemoryMeshVertexBuffer_getVertexFormat
 

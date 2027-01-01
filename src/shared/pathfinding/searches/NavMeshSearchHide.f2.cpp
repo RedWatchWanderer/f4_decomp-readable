@@ -27,27 +27,27 @@ public:
 class BSNavmesh {
 public:
   struct Triangle {
-    unsigned short vertices[3];
+    unsigned short Vertices[3];
     char edgeData[10];
-    unsigned flags;
+    unsigned TriangleFlags;
     unsigned otherData;
   };
   char navmeshState[16];
-  NiPoint3 *vertices;
+  NiPoint3 *Vertices_pBuffer;
   char vertexState[16];
-  Triangle *triangles;
+  Triangle *Triangles_pBuffer;
 };
 struct BSFastNavmeshTriHandle {
   BSNavmesh *mesh;
   unsigned short triangle;
 };
 struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-  NiPoint3 location;
+  NiPoint3 Location;
 };
 template <class Location, class Edge> class AStarNode {
 public:
   void *searchState;
-  Location location;
+  Location NodeData;
 };
 typedef AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> SearchNode;
 class BSPathingAvoidNodeArray;
@@ -74,20 +74,20 @@ extern float BSPathingAvoidNodeArray_GetCostForPoint(const BSPathingAvoidNodeArr
 
 // src: PC_PDB_2019 0x14078a3d0
 bool NavMeshSearchHide::IsGoalNode(const SearchNode *apNode) {
-  const BSNavmesh *mesh = apNode->location.mesh;
-  const BSNavmesh::Triangle &tri = mesh->triangles[apNode->location.triangle];
-  if (!((tri.flags & NAVMESH_COVER_HAS_COVER_MASK_NavMeshSearchHide) > 0))
+  const BSNavmesh *mesh = apNode->NodeData.mesh;
+  const BSNavmesh::Triangle &tri = mesh->Triangles_pBuffer[apNode->NodeData.triangle];
+  if (!((tri.TriangleFlags & NAVMESH_COVER_HAS_COVER_MASK_NavMeshSearchHide) > 0))
     return false;
-  NiPoint3 nodeCenter = apNode->location.location;
+  NiPoint3 nodeCenter = apNode->NodeData.Location;
   if ((ThreatLocation - nodeCenter).XYLength() <
       rCurrentHideRequest.minDistance)
     return false;
   NiPoint3 barycentricCoords;
   BSNavmeshMath_Get2DBaryCentricCoord(
-      mesh->vertices[tri.vertices[0]], mesh->vertices[tri.vertices[1]],
-      mesh->vertices[tri.vertices[2]], ThreatLocation, barycentricCoords);
-  if ((barycentricCoords.x < 0 && (tri.flags & 0x20000) > 0) ||
-      (barycentricCoords.z < 0 && (tri.flags & 0x10000) > 0)) {
+      mesh->Vertices_pBuffer[tri.Vertices[0]], mesh->Vertices_pBuffer[tri.Vertices[1]],
+      mesh->Vertices_pBuffer[tri.Vertices[2]], ThreatLocation, barycentricCoords);
+  if ((barycentricCoords.x < 0 && (tri.TriangleFlags & 0x20000) > 0) ||
+      (barycentricCoords.z < 0 && (tri.TriangleFlags & 0x10000) > 0)) {
     float cost = 0;
     if (rCurrentHideRequest.avoidNodes)
       cost = BSPathingAvoidNodeArray_GetCostForPoint(rCurrentHideRequest.avoidNodes, nodeCenter);

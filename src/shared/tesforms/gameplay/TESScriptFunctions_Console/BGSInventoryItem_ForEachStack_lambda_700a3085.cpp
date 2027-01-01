@@ -19,7 +19,7 @@ struct IVirtualMachine {
   long uiRefCount;
 };
 struct VMPtr {
-  IVirtualMachine *ptr;
+  IVirtualMachine *pPtr;
 };
 namespace BSContainer {
 enum ForEachResult { Stop, Continue };
@@ -30,7 +30,7 @@ public:
   class Stack {
   public:
     void *refCountVtable;
-    unsigned refCount;
+    unsigned uiRefCount;
     Stack *spNextStack;
     ExtraDataList *spExtra;
   };
@@ -55,7 +55,7 @@ struct PrintStackHeader {
   const BGSInventoryItem *item;
 };
 struct HeaderReference {
-  const PrintStackHeader *header;
+  const PrintStackHeader *printItemHeader;
 };
 extern void *std_Func_impl_vftable_lambda_8698aa50[];
 extern void *PrintPapyrusObjectsOnAliasToConsole_vftable[];
@@ -116,13 +116,13 @@ struct AliasPrinter : PrinterBase {
   const char *filter;
   AliasPrinter(const VMPtr &source, const char *name, const PrintStackHeader &header)
       : callback(std::allocator_arg, BSTThreadScrapSTLAllocator<void>(), header) {
-    vm.ptr = source.ptr;
-    if (source.ptr)
-      _InterlockedIncrement(&source.ptr->uiRefCount);
+    vm.pPtr = source.pPtr;
+    if (source.pPtr)
+      _InterlockedIncrement(&source.pPtr->uiRefCount);
     filter = name;
   }
   ~AliasPrinter() throw() {
-    IVirtualMachine *owner = vm.ptr;
+    IVirtualMachine *owner = vm.pPtr;
     if (owner && !_InterlockedDecrement(&owner->uiRefCount))
       delete owner;
   }

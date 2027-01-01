@@ -57,7 +57,7 @@ public:
     unsigned int uiShadowAccumFlags;    // 0x4
     unsigned int uiLightListChanged;    // 0x8
     uint8_t unknown00c[0x4];            // 0xc
-    uint8_t GetRTTI[0x18];           // 0x10
+    uint8_t lLightList[0x18];           // 0x10
 
     unsigned int GetNumberofLights() const;
     unsigned int GetNumberofShadowLights(BSShaderProperty* apProperty);
@@ -95,7 +95,7 @@ public:
     BSShaderProperty* pShaderProperty;  // 0x10
     BSGeometry* pGeometry;              // 0x18
     BSInstanceGroupPass* pInstanceGroupPass;           // 0x20
-    uint8_t IsSwitchNode[0x8];            // 0x28
+    uint8_t pDebrisInstanceGroupPass[0x8];            // 0x28
     BSLight** ppSceneLights;            // 0x30
     BSRenderPass* pNext;                // 0x38
     BSRenderPass* pPassGroupNext;       // 0x40

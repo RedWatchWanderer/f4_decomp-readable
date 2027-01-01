@@ -12,29 +12,29 @@
 struct Object
 {
 	void** pVtable;
-	unsigned int u8;
+	unsigned int m_memSizeAndRefCount;
 	char pad0c[0x4];
-	unsigned int u10;
+	unsigned int m_type;
 };
 extern void* hclPointContactPlanesShape_vftable[];
 
 Object* hclPointContactPlanesShape_ctor(Object* apThis)
 {
-	apThis->u8 = 0xffff0001;
-	apThis->u10 = 0xa;
+	apThis->m_memSizeAndRefCount = 0xffff0001;
+	apThis->m_type = 0xa;
 	apThis->pVtable = hclPointContactPlanesShape_vftable;
 	return apThis;
 }
 
 // @f4 0x141ec3870  Havok/common/base/types/hkBaseTypes.h:753
 struct Self {
-    int value;
+    int m_storage;
 };
 
 // src: reasoned - stores a dword and returns the object
 Self* hkEnum_hclShapeType_int_ctor_hclPointContactPlanesShape(Self* self, int value)
 {
-    self->value = value;
+    self->m_storage = value;
     return self;
 }
 
@@ -233,12 +233,12 @@ void hclPointContactPlanesShape_getClosestPoint4Virtual(
 struct Vector4Table
 {
     uint8_t unk00[0x18];
-    __m128* values;
+    __m128* m_contactPlanes;
 };
 
 void hclPointContactPlanesShape_getClosestPointVirtual(Vector4Table* table, const __m128* lhs, const __m128* addend, uint16_t index, __m128* outDelta, __m128* outTranslation, __m128* outBlend)
 {
-    __m128 selected = table->values[index];
+    __m128 selected = table->m_contactPlanes[index];
     *outTranslation = selected;
 
     __m128 product = _mm_mul_ps(*lhs, selected);

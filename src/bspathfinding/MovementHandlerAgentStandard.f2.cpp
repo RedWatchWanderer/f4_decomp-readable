@@ -75,7 +75,7 @@ class BSPathingRequest
 {
 public:
     uint8_t pad00[0x100];
-    IMovementParameters* pSpeedSource;
+    IMovementParameters* spDefaultParameters;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -211,7 +211,7 @@ void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgent
     if ((eState == kNone || eState == kAdjustingSpeed || eState == kStarting) && eState != kWaitingForController && bSpeedOverride && fabsf(aMaxSpeedOnPathC - fTargetSpeed) >= real_40a00000 )
     {
         BSPathingRequest* pRequest = aspRequestC.pPtr;
-        float fAcceleration = pRequest && pRequest->pSpeedSource ? pRequest->pSpeedSource->GetAcceleration() : 2.0f;
+        float fAcceleration = pRequest && pRequest->spDefaultParameters ? pRequest->spDefaultParameters->GetAcceleration() : 2.0f;
         float fDenormalized = pMovementState->DenormalizeAcceleration(fAcceleration);
         if (fDenormalized > 0.0f)
         {
@@ -365,15 +365,15 @@ class MovementHandlerAgentStandard : public MovementAgent, public IMovementHandl
 public:
     struct StateData
     {
-        uint64_t unk00;
-        uint64_t unk08;
+        uint64_t IdleEnums_FromState;
+        uint64_t IdleEnums_ToState;
         uint64_t unk10;
         uint64_t unk18;
         uint64_t unk20;
         uint64_t unk28;
         uint64_t unk30;
         uint64_t unk38;
-        uint32_t unk40;
+        uint32_t eState;
         bool bLastFrameNonAnimatedNoSpeedRotateTowardsDesired; // 0x44
         uint64_t unk48;
     };
@@ -619,13 +619,13 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
 
 // @f4 0x1425539c0  bspathfinding/MovementHandlerAgentStandard.cpp:209
 namespace ns_ShouldReduceSpeedForRemainingDistanceToGoal {
-struct MoveParams { char pad[0x10]; float speed; };
+struct MovementVector { char pad[0x10]; float fSpeed; };
 
 namespace MovementUtils {
 bool ComputeSpeedForDistanceAndTargetSpeed(float, float, float, float, float, float&, float&, bool);
 }
 
-bool ShouldReduceSpeedForRemainingDistanceToGoal(float aGoalSpeedC, float dist, float aTimeDeltaC, bool abSoftGoalRadius, MoveParams* arInOutVector, float aAccelAndDeceleration)
+bool ShouldReduceSpeedForRemainingDistanceToGoal(float aGoalSpeedC, float dist, float aTimeDeltaC, bool abSoftGoalRadius, MovementVector* arInOutVector, float aAccelAndDeceleration)
 {
     if (!(dist > 0.0f) && !(aGoalSpeedC >= 5.0f))
         return true;
@@ -633,12 +633,12 @@ bool ShouldReduceSpeedForRemainingDistanceToGoal(float aGoalSpeedC, float dist, 
     if (!abSoftGoalRadius && aGoalSpeedC < minSpeed)
         aGoalSpeedC = minSpeed;
     float ftimeToReachTarget = 0.0f;
-    float speed = arInOutVector->speed;
+    float speed = arInOutVector->fSpeed;
     float rem = dist - speed * aTimeDeltaC;
     if (!(rem > 0.0f))
         rem = 0.0f;
     MovementUtils::ComputeSpeedForDistanceAndTargetSpeed(aAccelAndDeceleration, aAccelAndDeceleration, speed, aGoalSpeedC, rem, ftimeToReachTarget, speed, true);
-    float now = arInOutVector->speed;
+    float now = arInOutVector->fSpeed;
     if (now > aGoalSpeedC) {
         if (now > speed)
             return true;

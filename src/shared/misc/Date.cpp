@@ -13,13 +13,13 @@
 namespace ns_Date_ctor {
 // Value-initializes a two-halfword struct and returns this.
 // src: reasoned
-struct CompactPairHeader {
-    uint16_t first;
-    uint16_t second;
-    CompactPairHeader();
+struct Date {
+    uint16_t sDate;
+    uint16_t sYear;
+    Date();
 };
 
-CompactPairHeader::CompactPairHeader() : first(0), second(0) {}
+Date::Date() : sDate(0), sYear(0) {}
 }   // namespace ns_Date_ctor
 
 // @f4 0x1401ce2f0  shared/misc/Date.cpp:57
@@ -28,12 +28,12 @@ struct WordPair
 {
     WordPair(uint16_t asDate, uint16_t asYear);
 
-    uint16_t first;  // 0x00
-    uint16_t second; // 0x02
+    uint16_t sDate;  // 0x00
+    uint16_t sYear; // 0x02
 };
 
 // Constructor.
-WordPair::WordPair(uint16_t asDate, uint16_t asYear) : first(asDate), second(asYear)
+WordPair::WordPair(uint16_t asDate, uint16_t asYear) : sDate(asDate), sYear(asYear)
 {
 }
 
@@ -47,8 +47,8 @@ class Date
 public:
     Date(uint16_t asDay, uint16_t asMonth, uint16_t asYear);
 
-    uint16_t usDayOfYear;
-    uint16_t usYear;
+    uint16_t sDate;
+    uint16_t sYear;
 };
 
 // src: PC_PDB_2019 0x1401ce310
@@ -60,8 +60,8 @@ Date::Date(uint16_t asDay, uint16_t asMonth, uint16_t asYear)
     else if (asMonth < 1)
         asMonth = 1;
     int iLast = Date_DaysInMonth[asMonth] - 1;
-    usDayOfYear = (uint16_t)((iDay < iLast ? iDay : iLast) + Date_DaysBeforeMonth[asMonth]);
-    usYear = asYear;
+    sDate = (uint16_t)((iDay < iLast ? iDay : iLast) + Date_DaysBeforeMonth[asMonth]);
+    sYear = asYear;
 }
 }   // namespace ns_Date_ctor_ushort_2
 
@@ -72,8 +72,8 @@ struct Date;
 
 struct Arg1
 {
-	unsigned short u0;
-	unsigned short u2;
+	unsigned short sDate;
+	unsigned short sYear;
 };
 
 struct Date
@@ -84,8 +84,8 @@ struct Date
 
 Date* Date_ctor_2(Date* apThis, Arg1* aDate)
 {
-	apThis->sDate = (unsigned short)aDate->u0;
-	apThis->sYear = (unsigned short)aDate->u2;
+	apThis->sDate = (unsigned short)aDate->sDate;
+	apThis->sYear = (unsigned short)aDate->sYear;
 	return apThis;
 }
 }   // namespace ns_Date_ctor_2
@@ -99,30 +99,30 @@ void Date_dtor()
 // @f4 0x1401ce3b0  shared/misc/Date.cpp:93
 // Stand-in for the pointed-to type until include/ defines it.
 struct Owner {
-    uint16_t value;
+    uint16_t sDate;
 };
 
 // Reads the value through argument 1.
-uint16_t Date_GetDate(Owner* p) { return p->value; }
+uint16_t Date_GetDate(Owner* p) { return p->sDate; }
 
 // @f4 0x1401ce3c0  shared/misc/Date.cpp:101
 struct UnkObject {
-    uint16_t unk00;
-    uint16_t unk02;
+    uint16_t sDate;
+    uint16_t sYear;
 };
 
 unsigned int Date_GetYear(UnkObject* self) {
-    return self->unk02;
+    return self->sYear;
 }
 
 // @f4 0x1401ce3d0  shared/misc/Date.cpp:111
 namespace ns_Date_GetFullDate {
-struct Object;
+struct Date;
 struct Arg1;
 
-struct Object
+struct Date
 {
-	unsigned short u0;
+	unsigned short sDate;
 };
 
 struct Arg1
@@ -132,9 +132,9 @@ struct Arg1
 
 unsigned __int64 Date_CalculateFullDate(unsigned int);
 
-Arg1* Date_GetFullDate(Object* apThis, Arg1* apArg1)
+Arg1* Date_GetFullDate(Date* apThis, Arg1* apArg1)
 {
-	unsigned __int64 r0 = Date_CalculateFullDate(apThis->u0);
+	unsigned __int64 r0 = Date_CalculateFullDate(apThis->sDate);
 	apArg1->u0 = r0;
 	return apArg1;
 }
@@ -144,18 +144,18 @@ Arg1* Date_GetFullDate(Object* apThis, Arg1* apArg1)
 namespace ns_Date_GetFullDateYear {
 extern "C" uint64_t Date_CalculateFullDate(uint16_t value);
 
-struct Out {
-    uint32_t unk00;
-    uint16_t unk04;
-    uint16_t unk06;
+struct FullDateYear {
+    uint32_t month;
+    uint16_t sDay;
+    uint16_t sYear;
 };
 
-extern "C" Out* Date_GetFullDateYear(layout::Date* self, Out* out)
+extern "C" FullDateYear* Date_GetFullDateYear(layout::Date* self, FullDateYear* out)
 {
     uint64_t result = Date_CalculateFullDate(self->sDate);
-    out->unk00 = static_cast<uint32_t>(result);
-    out->unk04 = static_cast<uint16_t>(result >> 32);
-    out->unk06 = self->sYear;
+    out->month = static_cast<uint32_t>(result);
+    out->sDay = static_cast<uint16_t>(result >> 32);
+    out->sYear = self->sYear;
     return out;
 }
 }   // namespace ns_Date_GetFullDateYear
@@ -181,8 +181,8 @@ unsigned __int64 Date::GetDay()
 namespace ns_Date_GetMonth {
 struct IndexLocation
 {
-    unsigned int index;
-    unsigned short offset;
+    unsigned int month;
+    unsigned short sDay;
 };
 
 extern IndexLocation Date_CalculateFullDate(unsigned short value);
@@ -198,12 +198,12 @@ IndexLocation Date_GetMonth(const layout::Date* value)
 struct Date_GetDayOfTheWeek_Date
 {
     uint16_t Date_GetDayOfTheWeek() const;
-    uint16_t days;
+    uint16_t sDate;
 };
 
 uint16_t Date_GetDayOfTheWeek_Date::Date_GetDayOfTheWeek() const
 {
-    return (uint16_t)(days % 7);
+    return (uint16_t)(sDate % 7);
 }
 
 // @f4 0x1401ce4a0  shared/misc/Date.cpp:159
@@ -239,24 +239,24 @@ HOLIDAY Date::IsHoliday() const
 // @f4 0x1401ce610  shared/misc/Date.cpp:222
 namespace ns_Date_operator_assign {
 struct Arg1;
-struct Object;
+struct Date;
 
 struct Arg1
 {
-	unsigned short u0;
-	unsigned short u2;
+	unsigned short sDate;
+	unsigned short sYear;
 };
 
-struct Object
+struct Date
 {
-	unsigned short u0;
-	unsigned short u2;
+	unsigned short sDate;
+	unsigned short sYear;
 };
 
-Object* Date_operator_assign(Object* apThis, Arg1* aDate)
+Date* Date_operator_assign(Date* apThis, Arg1* aDate)
 {
-	apThis->u0 = (unsigned short)aDate->u0;
-	apThis->u2 = (unsigned short)aDate->u2;
+	apThis->sDate = (unsigned short)aDate->sDate;
+	apThis->sYear = (unsigned short)aDate->sYear;
 	return apThis;
 }
 }   // namespace ns_Date_operator_assign
@@ -265,20 +265,20 @@ Object* Date_operator_assign(Object* apThis, Arg1* aDate)
 namespace ns_Date_operator_add_assign {
 extern uint16_t Date_sDaysInYear;
 
-struct TimeValue
+struct Date
 {
-    uint16_t fraction;
-    uint16_t whole;
+    uint16_t sDate;
+    uint16_t sYear;
 };
 
-TimeValue* Date_operator_add_assign(TimeValue* time, uint16_t asDays)
+Date* Date_operator_add_assign(Date* time, uint16_t asDays)
 {
-    time->fraction = (uint16_t)(time->fraction + asDays);
+    time->sDate = (uint16_t)(time->sDate + asDays);
     uint16_t limit = Date_sDaysInYear;
-    while (time->fraction > limit)
+    while (time->sDate > limit)
     {
-        time->fraction = (uint16_t)(time->fraction - limit);
-        time->whole = (uint16_t)(time->whole + 1);
+        time->sDate = (uint16_t)(time->sDate - limit);
+        time->sYear = (uint16_t)(time->sYear + 1);
         limit = Date_sDaysInYear;
     }
     return time;
@@ -316,17 +316,17 @@ extern "C" Date_operator_sub_assign_Struct* Date_operator_sub_assign(Date_operat
 
 // @f4 0x1401ce6c0  shared/misc/Date.cpp:269
 namespace ns_Date_operator_eq {
-struct TargetStruct
+struct Date
 {
-    uint16_t unk00;
-    uint16_t unk02;
+    uint16_t sDate;
+    uint16_t sYear;
 };
 
-extern "C" bool Date_operator_eq(TargetStruct* self, TargetStruct* aDate)
+extern "C" bool Date_operator_eq(Date* self, Date* aDate)
 {
-    if (self->unk00 == aDate->unk00)
+    if (self->sDate == aDate->sDate)
     {
-        if (self->unk02 == aDate->unk02)
+        if (self->sYear == aDate->sYear)
         {
             return true;
         }
@@ -353,17 +353,17 @@ struct Date_operator_lt_Version
 {
     bool Date_operator_lt(const Date_operator_lt_Version& aDate) const;
 
-    uint16_t minor; // 0x00
-    uint16_t major; // 0x02
+    uint16_t sDate; // 0x00
+    uint16_t sYear; // 0x02
 };
 
 bool Date_operator_lt_Version::Date_operator_lt(const Date_operator_lt_Version& aDate) const
 {
-    if (major < aDate.major)
+    if (sYear < aDate.sYear)
         return true;
-    if (major > aDate.major)
+    if (sYear > aDate.sYear)
         return false;
-    return minor < aDate.minor ? true : false;
+    return sDate < aDate.sDate ? true : false;
 }
 
 // @f4 0x1401ce730  shared/misc/Date.cpp:309
@@ -372,17 +372,17 @@ struct Date_operator_le_Version
 {
     bool Date_operator_le(const Date_operator_le_Version& aDate) const;
 
-    uint16_t minor; // 0x00
-    uint16_t major; // 0x02
+    uint16_t sDate; // 0x00
+    uint16_t sYear; // 0x02
 };
 
 bool Date_operator_le_Version::Date_operator_le(const Date_operator_le_Version& aDate) const
 {
-    if (major < aDate.major)
+    if (sYear < aDate.sYear)
         return true;
-    if (major > aDate.major)
+    if (sYear > aDate.sYear)
         return false;
-    return minor <= aDate.minor ? true : false;
+    return sDate <= aDate.sDate ? true : false;
 }
 
 // @f4 0x1401ce760  shared/misc/Date.cpp:325
@@ -391,40 +391,40 @@ struct Date_operator_gt_Version
 {
     bool Date_operator_gt(const Date_operator_gt_Version& aDate) const;
 
-    uint16_t minor; // 0x00
-    uint16_t major; // 0x02
+    uint16_t sDate; // 0x00
+    uint16_t sYear; // 0x02
 };
 
 bool Date_operator_gt_Version::Date_operator_gt(const Date_operator_gt_Version& aDate) const
 {
-    if (major < aDate.major)
+    if (sYear < aDate.sYear)
         return false;
-    if (major > aDate.major)
+    if (sYear > aDate.sYear)
         return true;
-    return minor > aDate.minor ? true : false;
+    return sDate > aDate.sDate ? true : false;
 }
 
 // @f4 0x1401ce790  shared/misc/Date.cpp:341
 namespace ns_Date_operator_ge {
-struct TargetStruct
+struct Date
 {
-    uint16_t unk00;
-    uint16_t unk02;
+    uint16_t sDate;
+    uint16_t sYear;
 };
 
-extern "C" bool Date_operator_ge(TargetStruct* self, TargetStruct* aDate)
+extern "C" bool Date_operator_ge(Date* self, Date* aDate)
 {
-    if (self->unk02 < aDate->unk02)
+    if (self->sYear < aDate->sYear)
     {
         return false;
     }
 
-    if (self->unk02 > aDate->unk02)
+    if (self->sYear > aDate->sYear)
     {
         return true;
     }
 
-    if (self->unk00 >= aDate->unk00)
+    if (self->sDate >= aDate->sDate)
     {
         return true;
     }
@@ -459,20 +459,20 @@ uint16_t Date_GetDaysBeforeMonth(int32_t aIndex)
 
 // @f4 0x1401ce820  shared/misc/Date.cpp:388
 namespace ns_Date_GetHolidayDate {
-struct SmallStatePacket {
-  uint32_t value;
-  uint16_t flags;
+struct FullDate {
+  uint32_t month;
+  uint16_t sDay;
 };
-extern const SmallStatePacket Date_Holidays[];
+extern const FullDate Date_Holidays[];
 
 // src: reasoned lookup of the compact state for one of fifteen indexed types.
-SmallStatePacket GetIndexedSmallState(int32_t aIndex) {
-  SmallStatePacket retVal;
-  retVal.value = 0;
-  retVal.flags = 0;
+FullDate GetIndexedSmallState(int32_t aIndex) {
+  FullDate retVal;
+  retVal.month = 0;
+  retVal.sDay = 0;
   if (aIndex < HOLIDAY_COUNT) {
-    retVal.value = Date_Holidays[aIndex].value;
-    retVal.flags = Date_Holidays[aIndex].flags;
+    retVal.month = Date_Holidays[aIndex].month;
+    retVal.sDay = Date_Holidays[aIndex].sDay;
   }
   return retVal;
 }
@@ -539,7 +539,7 @@ namespace ns_Date_CalculateFullDate {
 struct FullDate
 {
     uint32_t month;
-    uint16_t day;
+    uint16_t sDay;
 };
 
 extern uint16_t Date_DaysBeforeMonth[];
@@ -566,7 +566,7 @@ FullDate Date::CalculateFullDate(uint16_t aDate)
 
     FullDate fulldateReturn;
     fulldateReturn.month = adjustedMonth;
-    fulldateReturn.day = adjustedDate - Date_DaysBeforeMonth[adjustedMonth];
+    fulldateReturn.sDay = adjustedDate - Date_DaysBeforeMonth[adjustedMonth];
     return fulldateReturn;
 }
 }   // namespace ns_Date_CalculateFullDate

@@ -65,19 +65,19 @@ struct Bool {
 
 struct Buffer {
     char unused0[0x18];
-    uint32_t vertices;
+    uint32_t m_positions_m_numElements;
     char unused1c[0x14];
-    uint32_t bones;
+    uint32_t m_triangles_m_numElements;
 };
 
 struct Context {
     char unused0[0x30];
-    Buffer** buffers;
+    Buffer** m_buffers_m_data;
 };
 
 struct LocalHclMeshBoneDeformOperator {
     char unused0[0x20];
-    int bufferIndex;
+    int m_inputBufferIdx;
     Bool hclMeshBoneDeformOperator_spuSupported(const Context* context) const;
 };
 
@@ -85,11 +85,11 @@ struct LocalHclMeshBoneDeformOperator {
 // boolean by value) whether the operator's buffer has at most 0x400 vertices and 0x400 bones.
 Bool LocalHclMeshBoneDeformOperator::hclMeshBoneDeformOperator_spuSupported(const Context* context) const
 {
-    const Buffer* buffer = context->buffers[bufferIndex];
-    if (buffer->vertices > 0x400) {
+    const Buffer* buffer = context->m_buffers_m_data[m_inputBufferIdx];
+    if (buffer->m_positions_m_numElements > 0x400) {
         return Bool(false);
     }
-    return Bool(buffer->bones <= 0x400);
+    return Bool(buffer->m_triangles_m_numElements <= 0x400);
 }
 
 // @f4 0x141ebbd10  Havok/cloth/internal/cloth/operator/meshbonedeform/hclMeshBoneDeformOperatorCpu.cpp:176
@@ -196,8 +196,8 @@ struct hclVectorBuffer
 
 struct hclTriangleBuffer
 {
-    const unsigned short* m_indices;
-    unsigned int m_numTriangles;
+    const unsigned short* m_bufferStart;
+    unsigned int m_numElements;
     unsigned short m_format;
 };
 
@@ -240,9 +240,9 @@ void hclMeshBoneDeformOperator::_buildTriangleTransforms(
 
     const hclVectorBuffer& posBuf = inputMesh.m_positions;
     const hclTriangleBuffer& triBuf = inputMesh.m_triangles;
-    const unsigned int numTriangles = triBuf.m_numTriangles;
+    const unsigned int numTriangles = triBuf.m_numElements;
     const hkVector4f* positions = posBuf.m_bufferStart;
-    const unsigned short* indices = triBuf.m_indices;
+    const unsigned short* indices = triBuf.m_bufferStart;
     for (unsigned int i = 0; i < numTriangles; ++i)
     {
         const hkVector4f& v0 = positions[*indices++];

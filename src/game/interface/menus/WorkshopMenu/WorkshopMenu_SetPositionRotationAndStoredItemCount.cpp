@@ -125,16 +125,16 @@ AlignedPoint &NiTransform_operator_mul_NiPoint3(const NiTransform *self, Aligned
 class NiAVObject : public NiObjectNET {
 public:
   void Update(NiUpdateData &arData);
-  NiTransform local, world;
-  NiPoint3 worldBoundCenter;
+  NiTransform m_kLocal, m_kWorld;
+  NiPoint3 m_kWorldBound_m_kCenter;
 };
 
 class NiUpdateData {
 public:
-  float time;
-  void *parent, *camera;
-  unsigned flags;
-  NiUpdateData() : time(0), parent(0), camera(0), flags(0) {}
+  float fTime;
+  void *pCamera, *camera;
+  unsigned FadeNodeDepth;
+  NiUpdateData() : fTime(0), pCamera(0), camera(0), FadeNodeDepth(0) {}
 };
 
 class BGSTransform {
@@ -158,11 +158,11 @@ class GetCurrentPositionFunctor;
 template <class T, class Easing, class Clock> class BSTInterpolator {
 public:
   float time;
-  T start, end;
-  float elapsed, duration, position;
+  T Start, Finish;
+  float fDuration, fStartTime, position;
   __forceinline T Get() {
     float t = GetInterpolationValue();
-    return start + (end - start) * t;
+    return Start + (Finish - Start) * t;
   }
 
 protected:
@@ -231,10 +231,10 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
                                                          float afItemRotation) {
   if (uirow < 4 && uicolumn < Item3DPositions[uirow].size) {
 
-    if (!LeftRightGlassAnimationInterpolator[uirow].duration ||
-        (LeftRightGlassAnimationInterpolator[uirow].end == 0 && uicolumn >= 1 &&
+    if (!LeftRightGlassAnimationInterpolator[uirow].fStartTime ||
+        (LeftRightGlassAnimationInterpolator[uirow].Finish == 0 && uicolumn >= 1 &&
          uicolumn <= 9) ||
-        (LeftRightGlassAnimationInterpolator[uirow].end == 1 && uicolumn >= 2 &&
+        (LeftRightGlassAnimationInterpolator[uirow].Finish == 1 && uicolumn >= 2 &&
          uicolumn <= 10)) {
       BGSPreviewTransform *preview = pboundObj->methods->GetPreviewTransform(pboundObj);
       BGSTransform *transform = preview ? preview->transform : 0;
@@ -245,10 +245,10 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
         float width = float(BSGraphics_gState_uiBackBufferWidth), height = float(BSGraphics_gState_uiBackBufferHeight);
         NiPoint3 position = static_cast<NiPoint3 *>(Item3DPositions[uirow].data)[uicolumn];
         float dy = 0;
-        if (UpDownGlassAnimationInterpolator.duration)
+        if (UpDownGlassAnimationInterpolator.fStartTime)
           dy = UpDownGlassAnimationInterpolator.Get();
         float dx = 0;
-        if (LeftRightGlassAnimationInterpolator[uirow].duration)
+        if (LeftRightGlassAnimationInterpolator[uirow].fStartTime)
           dx = LeftRightGlassAnimationInterpolator[uirow].Get();
         dx *= -170.f;
         dy *= 170.f;
@@ -256,20 +256,20 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
         position.y += dy;
         NiPoint2 screenPoint = {(width / 1920.f) * position.x, (height / 1080.f) * position.y};
         NiPoint3 worldLoc;
-        NiPoint3 objLoc = pobj->local.m_Translate;
+        NiPoint3 objLoc = pobj->m_kLocal.m_Translate;
         Interface3D::Renderer *p3DRenderer = Interface3D::Renderer::GetByName(strWorkshopMenu3D);
         if (p3DRenderer)
           p3DRenderer->GetWorldPointFromScreenPoint(worldLoc, screenPoint,
                                                  objLoc.Length() * fWorkshopMenuItem3DScale_uValue_str, true);
-        pobj->local.m_Translate = worldLoc;
+        pobj->m_kLocal.m_Translate = worldLoc;
         pobj->Update(updateData);
         NiMatrix3 rot, addedRot;
-        CopyRotation(rot, pobj->local.m_Rotate);
+        CopyRotation(rot, pobj->m_kLocal.m_Rotate);
 
         MakeZRotation(addedRot, -afItemRotation);
-        pobj->local.m_Rotate = multiply(rot, addedRot);
+        pobj->m_kLocal.m_Rotate = multiply(rot, addedRot);
         pobj->Update(updateData);
-        NiPoint3 center = pobj->worldBoundCenter;
+        NiPoint3 center = pobj->m_kWorldBound_m_kCenter;
         const BSConnectPoint::Parents *pconPoints =
             reinterpret_cast<const BSConnectPoint::Parents *>(
                 pobj->GetExtraData(BSConnectPoint_Parents_TagS));
@@ -277,16 +277,16 @@ void WorkshopMenu::SetPositionRotationAndStoredItemCount(TESBoundObject *pboundO
           BSConnectPoint::ParentPtr ppoint = pconPoints->FindMatch(FixedStrings_strRotationPointString, 0);
           if (ppoint.pPtr) {
             AlignedPoint location;
-            center = NiTransform_operator_mul_NiPoint3(&pobj->world, location, ppoint.pPtr->kTranslation);
+            center = NiTransform_operator_mul_NiPoint3(&pobj->m_kWorld, location, ppoint.pPtr->kTranslation);
           }
         }
-        worldLoc += pobj->world.m_Translate - center;
-        pobj->local.m_Translate = worldLoc;
+        worldLoc += pobj->m_kWorld.m_Translate - center;
+        pobj->m_kLocal.m_Translate = worldLoc;
         return;
       }
-      pobj->local.m_Translate = NiPoint3(10000, 10000, 10000);
+      pobj->m_kLocal.m_Translate = NiPoint3(10000, 10000, 10000);
       return;
     }
   }
-  pobj->local.m_Translate = NiPoint3(10000, 10000, 10000);
+  pobj->m_kLocal.m_Translate = NiPoint3(10000, 10000, 10000);
 }

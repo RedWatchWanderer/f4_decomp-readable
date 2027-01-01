@@ -99,7 +99,7 @@ public:
         hkBool m_zeroNewBlocks;
         hkBool m_isLocked;
         hkBool m_spuWronglySentConsumedBlockStreamBack;
-        void* m_consumedBlocks;
+        void* m_blockStreamPpu;
         void* m_lastBlock;
         hkInplaceArrayAligned16<Block*, 24> m_blocks;
     };
@@ -224,8 +224,8 @@ public:
     __forceinline hknpCsContactJacRange()
     {
         m_next = 0;
-        m_isFirst = 0;
-        m_solveStateIndex = 0;
+        m_solverId = 0;
+        m_tempsRange_m_numElements = 0;
         m_solveStateInfo.clear();
     }
 
@@ -241,9 +241,9 @@ public:
         m_solveStateInfo = writer->m_solveStateInfo;
     }
 
-    __declspec(align(16)) hkUint8 m_isFirst;
+    __declspec(align(16)) hkUint8 m_solverId;
     hkUint8 m_rangeData[0x3c - 0x21];
-    int m_solveStateIndex;
+    int m_tempsRange_m_numElements;
     hknpCsContactJacWriter::SolveStateInfo m_solveStateInfo;
 };
 
@@ -335,11 +335,11 @@ public:
         return selected.m_bytes[0];
     }
 
-    hkUint8 m_bodyData0[0x40];
+    hkUint8 m_transform[0x40];
     hkUint32 m_flags;
     hkUint8 m_bodyData1[0x68 - 0x44];
     int m_motionId;
-    hkUint8 m_bodyData2[4];
+    hkUint8 m_broadPhaseId[4];
     hkUint16 m_materialId;
     hkUint8 m_bodyData3[0x90 - 0x72];
 };
@@ -361,7 +361,7 @@ public:
     hkUint8 m_bodyManagerData0[0x10];
     hknpBody* m_bodies;
     hkUint8 m_bodyManagerData1[0x78 - 0x18];
-    hkUint8* m_bodyCellIndices;
+    hkUint8* m_bodyIdToCellIndexMap_m_data;
     hkUint8 m_bodyManagerData2[0xc8 - 0x80];
 };
 
@@ -419,7 +419,7 @@ public:
 
     hkUint8 m_worldData0[0x10];
     hknpBodyManager m_bodyManager;
-    hkUint8 m_worldData1[0xe0 - 0xd8];
+    hkUint8 m_motionManager_m_bodyManager[0xe0 - 0xd8];
     hknpMotion* m_motions;
     hkUint8 m_worldData2[0x310 - 0xe8];
     int m_contactSolverType;
@@ -465,7 +465,7 @@ public:
 
     int getJacobianLocation(hkUint32 key, hknpMxContactJacobianBase<1>** mxJac0, hknpMxContactJacobianBase<1>** mxJac1);
 
-    hkUint8 m_sorterData[0x800];
+    hkUint8 m_mxJacElement[0x800];
     hkUint64 m_numOpen;
     hkUint64 m_sorterData1;
     hknpCsContactJacWriter* m_jacWriter;
@@ -508,7 +508,7 @@ public:
         hkBlockStream<hkUint8> m_activePairStream;
         hkBlockStream<hkUint8> m_jacMovingStream;
         hkBlockStream<hkUint8> m_jacFixedStream;
-        hkBlockStream<hkUint32> m_constraintSchemaStream;
+        hkBlockStream<hkUint32> m_jacConstraintsStream;
         hkBlockStream<hkUint8> m_solverTempsStream;
     };
 
@@ -542,8 +542,8 @@ void hknpSolverData::addImmediateContactConstraint(hknpBodyId bodyIdA, hknpBodyI
     ThreadData& threadData = m_threadData.getSize() == 1 ? m_threadData[0] : m_threadData[threadIndex];
     hknpWorld* world = tl->m_world;
 
-    const int cellA = world->m_bodyManager.m_bodyCellIndices[bodyIdA.value()];
-    const int cellB = world->m_bodyManager.m_bodyCellIndices[bodyIdB.value()];
+    const int cellA = world->m_bodyManager.m_bodyIdToCellIndexMap_m_data[bodyIdA.value()];
+    const int cellB = world->m_bodyManager.m_bodyIdToCellIndexMap_m_data[bodyIdB.value()];
     if (cellA == 0xff && cellB == 0xff)
     {
         return;
@@ -679,7 +679,7 @@ public:
         hkBool m_zeroNewBlocks;
         hkBool m_isLocked;
         hkBool m_spuWronglySentConsumedBlockStreamBack;
-        void* m_consumedBlocks;
+        void* m_blockStreamPpu;
         void* m_lastBlock;
         hkInplaceArrayAligned16<Block*, 24> m_blocks;
     };
@@ -812,8 +812,8 @@ public:
     __forceinline hknpCsContactJacRange()
     {
         m_next = 0;
-        m_isFirst = 0;
-        m_solveStateIndex = 0;
+        m_solverId = 0;
+        m_tempsRange_m_numElements = 0;
         m_solveStateInfo.clear();
     }
 
@@ -829,9 +829,9 @@ public:
         m_solveStateInfo = writer->m_solveStateInfo;
     }
 
-    __declspec(align(16)) hkUint8 m_isFirst;
+    __declspec(align(16)) hkUint8 m_solverId;
     hkUint8 m_rangeData[0x3c - 0x21];
-    int m_solveStateIndex;
+    int m_tempsRange_m_numElements;
     hknpCsContactJacWriter::SolveStateInfo m_solveStateInfo;
 };
 
@@ -928,7 +928,7 @@ public:
     hkUint8 m_bodyManagerData0[0x10];
     hknpBody* m_bodies;
     hkUint8 m_bodyManagerData1[0x78 - 0x18];
-    hkUint8* m_bodyCellIndices;
+    hkUint8* m_bodyIdToCellIndexMap_m_data;
     hkUint8 m_bodyManagerData2[0xc8 - 0x80];
 };
 
@@ -1017,16 +1017,16 @@ public:
         m_jacWriter = jacWriter;
         for (int i = 0; i < NUM_KEY_GROUPS; i++)
         {
-            m_numOpen[i] = 0;
-            m_numUsed[i] = 0;
+            m_searchOffset[i] = 0;
+            m_numOpenElements[i] = 0;
         }
     }
 
     int getJacobianLocation(hkUint32 key, hknpMxContactJacobianBase<1>** mxJac0, hknpMxContactJacobianBase<1>** mxJac1);
 
-    hkUint8 m_sorterData[0x800];
-    int m_numOpen[NUM_KEY_GROUPS];
-    int m_numUsed[NUM_KEY_GROUPS];
+    hkUint8 m_mxJacElement[0x800];
+    int m_searchOffset[NUM_KEY_GROUPS];
+    int m_numOpenElements[NUM_KEY_GROUPS];
     hkUint64 m_sorterData1;
     hknpCsContactJacWriter* m_jacWriter;
     hkUint64 m_sorterData2;
@@ -1139,7 +1139,7 @@ public:
         hkBlockStream<hkUint8> m_activePairStream;
         hkBlockStream<hkUint8> m_jacMovingStream;
         hkBlockStream<hkUint8> m_jacFixedStream;
-        hkBlockStream<hkUint32> m_constraintSchemaStream;
+        hkBlockStream<hkUint32> m_jacConstraintsStream;
         hkBlockStream<hkUint8> m_solverTempsStream;
     };
 
@@ -2007,7 +2007,7 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x1418f62c0  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData {
-struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+struct hkSignal2_hknpWorld_ptr_hknpConstraint_ptr { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
 
 struct ListNode;
 
@@ -2025,7 +2025,7 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(hkSignal2_hknpWorld* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(hkSignal2_hknpWorld_ptr_hknpConstraint_ptr* head, void* p0, void* p1)
 {
     uint64_t* link = reinterpret_cast<uint64_t*>(head);
     head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
@@ -2053,19 +2053,19 @@ void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(hkSignal2_hknpWorld*
 
 // @f4 0x1418f6390  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpSolverData_ThreadData_reserve {
-struct HashTable
+struct hkArrayBase_hknpSolverData_ThreadData
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hknpSolverData_ThreadData* table, int capacity, int mode);
 
-HashSlot* hkArrayBase_hknpSolverData_ThreadData_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hknpSolverData_ThreadData_reserve(hkArrayBase_hknpSolverData_ThreadData* table, HashSlot* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2120,23 +2120,23 @@ namespace ns_hkArrayBase_hknpCsContactJacRange_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hknpCsContactJacRange
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hknpCsContactJacRange_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hknpCsContactJacRange_reserve(hkArrayBase_hknpCsContactJacRange* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -2146,7 +2146,7 @@ LocalHashSlot* hkArrayBase_hknpCsContactJacRange_reserve(LocalHashTable* table, 
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -2328,8 +2328,8 @@ public:
     {
         m_headerHi = 0;
         m_headerLo = 0;
-        m_contactPtr = 0;
-        m_activeFlag = 0;
+        m_next = 0;
+        m_solverId = 0;
         m_tempsRange_m_numElements = 0;
         m_solveStateInfo_totalBytes = 0;
         m_solveStateInfo_maxNumPoints = 0;
@@ -2338,9 +2338,9 @@ public:
     uint8_t pad00[0x0c];
     uint16_t m_headerLo;
     uint16_t m_headerHi;
-    uint64_t m_contactPtr;
+    uint64_t m_next;
     uint8_t pad18[0x08];
-    uint8_t m_activeFlag;
+    uint8_t m_solverId;
     uint8_t pad21[0x1b];
     uint32_t m_tempsRange_m_numElements;
     uint32_t m_solveStateInfo_totalBytes;
@@ -2668,7 +2668,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418f6970  Havok/common/base/types/hkSignalSlots.hxx:120
 namespace ns_hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2 {
-struct hkSignal2_hknpWorld { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
+struct hkSignal2_hknpWorld_ptr_hknpConstraint_ptr { layout::hkPtrAndInt_hkSlot m_slots; };   // the members used here
 
 struct ListNode;
 
@@ -2686,7 +2686,7 @@ struct ListNode {
     };
 };
 
-void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2(hkSignal2_hknpWorld* head, void* p0, void* p1)
+void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2(hkSignal2_hknpWorld_ptr_hknpConstraint_ptr* head, void* p0, void* p1)
 {
     uint64_t* link = reinterpret_cast<uint64_t*>(head);
     head->m_slots.m_ptrAndInt &= ~(uint64_t)2;
@@ -2881,13 +2881,13 @@ inline void ConstructArray(T* apBase, int32_t aiCount) {
     }
 }
 
-struct RangeArray {
-    hknpCsAtomJacRange* pData;
-    int32_t iSize;
-    int32_t iCapacityAndFlags;
+struct hknpGrid_hknpCsAtomJacRange {
+    hknpCsAtomJacRange* m_entries_m_data;
+    int32_t m_entries_m_size;
+    int32_t m_entries_m_capacityAndFlags;
 
     void Reserve(int32_t aiMinCapacity) {
-        int32_t iCap = iCapacityAndFlags & 0x3fffffff;
+        int32_t iCap = m_entries_m_capacityAndFlags & 0x3fffffff;
         if (iCap < aiMinCapacity) {
             int32_t iDouble = iCap * 2;
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, this, aiMinCapacity < iDouble ? iDouble : aiMinCapacity, sizeof(hknpCsAtomJacRange));
@@ -2896,23 +2896,23 @@ struct RangeArray {
 
     void SetSize(int32_t aiNewSize) {
         Reserve(aiNewSize);
-        ConstructArray(pData + iSize, aiNewSize - iSize);
-        iSize = aiNewSize;
+        ConstructArray(m_entries_m_data + m_entries_m_size, aiNewSize - m_entries_m_size);
+        m_entries_m_size = aiNewSize;
     }
 };
 
 struct hknpGridRanges {
-    RangeArray kEntries;
+    hknpGrid_hknpCsAtomJacRange kEntries;
 
     void hknpGrid_hknpCsAtomJacRange_setSize(int32_t aiSize);
 };
 
 void hknpGridRanges::hknpGrid_hknpCsAtomJacRange_setSize(int32_t size) {
     kEntries.Reserve(size);
-    ConstructArray(kEntries.pData + kEntries.iSize, size - kEntries.iSize);
-    kEntries.iSize = size;
-    for (int32_t i = 0; i < kEntries.iSize; ++i) {
-        kEntries.pData[i].Clear();
+    ConstructArray(kEntries.m_entries_m_data + kEntries.m_entries_m_size, size - kEntries.m_entries_m_size);
+    kEntries.m_entries_m_size = size;
+    for (int32_t i = 0; i < kEntries.m_entries_m_size; ++i) {
+        kEntries.m_entries_m_data[i].Clear();
     }
 }
 }   // namespace ns_hknpGrid_hknpCsAtomJacRange_setSize

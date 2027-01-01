@@ -52,7 +52,7 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
 struct PathIdleData {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 struct PathFollowerStateFollowPathToParameter {
@@ -66,7 +66,7 @@ extern "C" void PathFollowerStateFollowPathToParameter_dtor(PathFollowerStateFol
     PathIdleData* rbx = self->spAnimationAtEndParameter;
     self->vtable = &PathFollowerStateFollowPathToParameter_vftable;
     if (rbx != nullptr) {
-        if (_InterlockedDecrement(&rbx->refCount) == 0) {
+        if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x170);
             MovementCorrection_dtor(reinterpret_cast<uint8_t*>(rbx) + 4);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -130,7 +130,7 @@ namespace ns_PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer {
 // store, release old via helper), two field stores, then a `&&`-gated init call
 // whose bool result and two more bytes land at +0x39/+0x3a/+0x38.
 struct PathIdleData {
-    volatile long refs;
+    volatile long uiRefCount;
 };
 
 class BSPathingSolution;
@@ -142,7 +142,7 @@ struct PathFollowerStateUpdateData {
 class ICheckEndReachedFunctor;
 struct PathFollowerStateFollowPathToParameter {
     unsigned char pad[0x10];
-    unsigned char out[0x10];
+    unsigned char GoalPosition[0x10];
     void* pEndReachedFunctor;
     PathIdleData* spAnimationAtEndParameter;
     float fNextNodeSpeed;
@@ -163,14 +163,14 @@ void PathFollowerStateFollowPathToParameter::Init(const PathFollowerStateUpdateD
     PathIdleData* o = spAnimationAtEndParameter;
     if (n != o) {
         if (n)
-            _InterlockedIncrement(&n->refs);
+            _InterlockedIncrement(&n->uiRefCount);
         spAnimationAtEndParameter = n;
         BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(o);
     }
     pEndReachedFunctor = arCheckEndReachedFunctorC;
     fNextNodeSpeed = afNextNodeSpeed;
     fNextNodeParameter = afNextNodeParameter;
-    int r = (abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(arDataC.spPath, afNextNodeParameter, out) != 0);
+    int r = (abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(arDataC.spPath, afNextNodeParameter, GoalPosition) != 0);
     bPassedParameterIsGoal = (unsigned char)r;
     bNextNodeSpeedNormalized = abNormalizedSpeed;
     bActorVectorToPathContributing = 0;
@@ -183,14 +183,14 @@ struct Self {
     void* f08;
     void* f10;
     void* f18;
-    void* f20;
-    void* f28;
+    void* pEndReachedFunctor;
+    void* spAnimationAtEndParameter;
     void* f30;
-    bool value38;
+    bool bActorVectorToPathContributing;
 };
 
 void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParameter(Self* self) {
-    self->value38 = false;
+    self->bActorVectorToPathContributing = false;
 }
 
 // @f4 0x142568850  bspathfinding/PathFollowerStateFollowToParameter.cpp:403
@@ -217,31 +217,31 @@ public:
 
 struct Settings {
     uint8_t unk00[0x10];
-    float value10;
-    float value14;
-    float value18;
+    float GoalPosition_x;
+    float GoalPosition_y;
+    float GoalPosition_z;
     uint8_t unk1c[0x4];
-    void* value20;
+    void* pEndReachedFunctor;
     uint8_t unk28[0x8];
-    float value30;
-    float value34;
-    uint8_t unk38;
-    uint8_t unk39;
-    uint8_t unk3a;
+    float fNextNodeSpeed;
+    float fNextNodeParameter;
+    uint8_t bActorVectorToPathContributing;
+    uint8_t bPassedParameterIsGoal;
+    uint8_t bNextNodeSpeedNormalized;
 };
 
 void PathFollowerStateFollowPathToParameter_SaveGame(Settings* self, Writer* arStream, Reader* arFunctorMapper)
 {
-    arStream->unk08(self->value30);
-    arStream->unk50(self->unk3a);
-    arStream->unk08(self->value34);
-    int uifunctorIndex = arFunctorMapper->unk08(self->value20);
+    arStream->unk08(self->fNextNodeSpeed);
+    arStream->unk50(self->bNextNodeSpeedNormalized);
+    arStream->unk08(self->fNextNodeParameter);
+    int uifunctorIndex = arFunctorMapper->unk08(self->pEndReachedFunctor);
     arStream->unk20(uifunctorIndex);
-    arStream->unk50(self->unk38);
-    arStream->unk50(self->unk39);
-    arStream->unk08(self->value10);
-    arStream->unk08(self->value14);
-    arStream->unk08(self->value18);
+    arStream->unk50(self->bActorVectorToPathContributing);
+    arStream->unk50(self->bPassedParameterIsGoal);
+    arStream->unk08(self->GoalPosition_x);
+    arStream->unk08(self->GoalPosition_y);
+    arStream->unk08(self->GoalPosition_z);
 }
 
 // @f4 0x142568910  bspathfinding/PathFollowerStateFollowToParameter.cpp:419
@@ -319,12 +319,12 @@ class BSTSmartPointer {
 public:
     BSTSmartPointer& operator=(T* apObject)
     {
-        T* old = pObject;
+        T* old = pPtr;
         if (old != apObject) {
             if (apObject) {
                 RefCount<T>::Acquire(apObject);
             }
-            pObject = apObject;
+            pPtr = apObject;
             if (old) {
                 RefCount<T>::Release(old);
             }
@@ -332,7 +332,7 @@ public:
         return *this;
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class PathIdleData;
@@ -377,7 +377,7 @@ void PathFollowerStateFollowPathToParameter::LoadGame(BSPathingStreamRead& arStr
 // @f4 0x142568a00  bspathfinding/PathFollowerStateFollowToParameter.cpp:438
 namespace ns_PathFollowerStateFollowPathToParameter_SetAnimationAtEndOnLoad {
 struct Counted {
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(Counted* object);  // drops one reference
@@ -389,7 +389,7 @@ void PathFollowerStateFollowPathToParameter_SetAnimationAtEndOnLoad(char* object
     Counted* old = *reinterpret_cast<Counted**>(object + 0x28);
     if (incoming != old) {
         if (incoming) {
-            _InterlockedIncrement(&incoming->refCount);
+            _InterlockedIncrement(&incoming->uiRefCount);
         }
         *reinterpret_cast<Counted**>(object + 0x28) = incoming;
         BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(old);
@@ -408,39 +408,39 @@ public:
 };
 
 
-struct PathFollowerActor
+struct BSPathingRequest
 {
     char pad0[0xc0];
-    float fSpeed;
+    float ActorAttributes_fRadius;
 };
 
-struct PathFollowerData
+struct PathFollowerStateUpdateData
 {
-    NiPoint3A kPosition;
+    NiPoint3A CurrentLocation;
     char pad10[0x10];
-    PathFollowerActor* pActor;
-    BSPathingSolution* pSolution;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spPath;
     char pad30[0x10];
-    NiPoint3A* pTarget;
-    float fDistance;
+    NiPoint3A* rCurrentPointOnPath;
+    float fCurrentParameter;
 };
 
 class PathFollowerStateFollowPathToParameter
 {
 public:
-    static bool ComputeCurrentPathDirection(const PathFollowerData& arDataC, NiPoint3A& arRetDirection);
+    static bool ComputeCurrentPathDirection(const PathFollowerStateUpdateData& arDataC, NiPoint3A& arRetDirection);
     static bool ComputeCurrentPathDirection(const BSPathingSolution& arSolution, const NiPoint3A& arOffset, float afSpeed, float afDistance, const NiPoint3A& arTarget, NiPoint3A& arRetDirection);
 };
 
 // src: PC_PDB_2019 0x142568a30
-bool PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(const PathFollowerData& arDataC, NiPoint3A& arRetDirection)
+bool PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(const PathFollowerStateUpdateData& arDataC, NiPoint3A& arRetDirection)
 {
-    if (arDataC.pSolution && arDataC.pActor)
+    if (arDataC.spPath && arDataC.spRequest)
     {
-        const NiPoint3A& kTarget = *arDataC.pTarget;
-        float fDistance = arDataC.fDistance;
-        float fSpeed = arDataC.pActor->fSpeed;
-        if (ComputeCurrentPathDirection(*arDataC.pSolution, kTarget - arDataC.kPosition, fSpeed, fDistance, kTarget, arRetDirection))
+        const NiPoint3A& kTarget = *arDataC.rCurrentPointOnPath;
+        float fDistance = arDataC.fCurrentParameter;
+        float fSpeed = arDataC.spRequest->ActorAttributes_fRadius;
+        if (ComputeCurrentPathDirection(*arDataC.spPath, kTarget - arDataC.CurrentLocation, fSpeed, fDistance, kTarget, arRetDirection))
             return true;
     }
     return false;
@@ -474,8 +474,8 @@ struct PathPoints : BSTArrayHeapAllocator, BSTArrayBase {
 };
 struct BSPathingSolution {
     unsigned char pathState[0x90];
-    PathPoints points;
-    const PathPoint *BSPathingSolution_GetLastNode() const { return points.lookup(points.length() - 1); }
+    PathPoints CurrentPathingNodes;
+    const PathPoint *BSPathingSolution_GetLastNode() const { return CurrentPathingNodes.lookup(CurrentPathingNodes.length() - 1); }
     bool BSPathingSolution_FindTangentOnPath(float parameter, NiPoint3A *direction);
     bool BSPathingSolution_FindPointOnPath(float parameter, float distance, bool forward, float *sampledParameter,
                        NiPoint3A *position, float scale);
@@ -572,12 +572,12 @@ struct BSPathingRequest
     char pad_0000[0xc0];
     float fActorRadius;
 };
-struct BSPathingRequestPointer
+struct BSTSmartPointer_BSPathingRequest
 {
     BSPathingRequest* pPtr;
     BSPathingRequest* operator->() const { return pPtr; }
 };
-struct BSPathingSolutionPointer
+struct BSTSmartPointer_BSPathingSolution
 {
     BSPathingSolution* pPtr;
     BSPathingSolution& operator*() const { return *pPtr; }
@@ -609,8 +609,8 @@ struct PathFollowerStateUpdateData
 {
     NiPoint3A CurrentLocation;
     NiPoint3A CurrentEuler;
-    BSPathingRequestPointer spRequest;
-    BSPathingSolutionPointer spPath;
+    BSTSmartPointer_BSPathingRequest spRequest;
+    BSTSmartPointer_BSPathingSolution spPath;
     const IMovementState& rMovementState;
     IMovementControllerRegisterInterface* pRegisterInterface;
     const NiPoint3A& rCurrentPointOnPath;

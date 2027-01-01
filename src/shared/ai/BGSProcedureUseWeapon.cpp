@@ -137,7 +137,7 @@ namespace ns_BGSProcedureUseWeapon_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -149,11 +149,11 @@ bool BGSProcedureUseWeapon_lambda_4b841932_operator_call(void* context, Entry** 
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -268,7 +268,7 @@ inline void BSFixedString::Assign( const char* text )
 struct ProcedureFactoryTable // src: reasoned
 {
     uint8_t headerBytes[0x1818];
-    void*   entries;
+    void*   pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -319,7 +319,7 @@ void RegisterProcedureUseWeaponFactory() // src: RTTI
         BSCRC32_GenerateCRC_uint64( &crc, BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes.data, 0 );
         uint32_t hash = crc;
         bool     existing;
-        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes, &self, &existing ) )
+        while ( !BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack( table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes, &self, &existing ) )
         {
             BSTScatterTableBase_Rehash_IProcedure( table );
         }
@@ -906,17 +906,17 @@ public:
     BGSProcedureUseWeaponExecState() throw();
     virtual ~BGSProcedureUseWeaponExecState() throw();
     virtual int ProcessEvent(const WeaponFiredEvent* event, void* source);
-    IAIWorldLocation* ptr10;
-    IAIWorldLocation* ptr18;
-    BGSProcedureTravelExecState* ptr20;
-    TESBoundObject* ptr28;
-    uint32_t value30;
-    uint32_t value34;
-    uint32_t value38;
+    IAIWorldLocation* pLocation;
+    IAIWorldLocation* pTargetLocation;
+    BGSProcedureTravelExecState* pTravelExecState;
+    TESBoundObject* pWeaponObject;
+    uint32_t uiWeaponType;
+    uint32_t hAttacker;
+    uint32_t hAttackTarget;
     float pair3c[2];
     float pair44[2];
 };
-BGSProcedureUseWeaponExecState::BGSProcedureUseWeaponExecState() throw() : ptr10(0), ptr18(0), ptr20(0), ptr28(0), value30(0), value34(BSUntypedPointerHandle_21_5_hNull), value38(BSUntypedPointerHandle_21_5_hNull)
+BGSProcedureUseWeaponExecState::BGSProcedureUseWeaponExecState() throw() : pLocation(0), pTargetLocation(0), pTravelExecState(0), pWeaponObject(0), uiWeaponType(0), hAttacker(BSUntypedPointerHandle_21_5_hNull), hAttackTarget(BSUntypedPointerHandle_21_5_hNull)
 {
     pair3c[0] = pair3c[1] = 0.0f;
     pair44[0] = pair44[1] = 0.0f;
@@ -976,12 +976,12 @@ struct BSPointerHandleSmartPointerBase
     BSPointerHandleSmartPointerBase(const BSPointerHandleSmartPointerBase&) {}
 };
 
-struct ActorSmartPointer : BSPointerHandleSmartPointerBase
+struct BSPointerHandleSmartPointer : BSPointerHandleSmartPointerBase
 {
     TESObjectREFR* m_pObject;
 };
 
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* apHandle, ActorSmartPointer* aspOut);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* apHandle, BSPointerHandleSmartPointer* aspOut);
 
 struct WeaponFiredEvent
 {
@@ -1003,7 +1003,7 @@ public:
 
 int BGSProcedureUseWeaponExecState::ProcessEvent(WeaponFiredEvent* arEvt)
 {
-    ActorSmartPointer spattacker;
+    BSPointerHandleSmartPointer spattacker;
     spattacker.m_pObject = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&handle, &spattacker);
     TESObjectREFR* refr = spattacker.m_pObject;
@@ -1111,19 +1111,19 @@ extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *, unsigned);
 class BGSSaveGameBuffer {
 public:
   virtual ~BGSSaveGameBuffer();
-  char *data;
-  unsigned capacity, position;
+  char *Buffer;
+  unsigned iBufferSize, iBufferPosition;
   void BGSSaveGameBuffer_SaveDataEndian(const void *source, unsigned bytes, unsigned elementSize,
                      unsigned flags);
   template <class T>
   void SaveData(const T *source, unsigned bytes, unsigned flags = 0) {
     if (bytes == sizeof(T)) {
       T value = *source;
-      unsigned end = position + sizeof(T);
-      if (end > capacity)
+      unsigned end = iBufferPosition + sizeof(T);
+      if (end > iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(this, end);
-      *reinterpret_cast<T *>(data + position) = value;
-      position = end;
+      *reinterpret_cast<T *>(Buffer + iBufferPosition) = value;
+      iBufferPosition = end;
     } else {
       BGSSaveGameBuffer_SaveDataEndian(source, bytes, sizeof(T), flags);
     }
@@ -1176,46 +1176,46 @@ public:
   void SaveGame(BGSSaveFormBuffer *out, CustomActorPackageData* context) const;
   void *procedureType;
   void *eventSink;
-  IAIWorldLocation *target, *location;
-  BGSProcedureTravelExecState *child;
-  TESForm *weapon;
-  unsigned stage;
-  ReferenceHandle targetHandle, sourceHandle;
-  unsigned counter;
-  float delay;
-  unsigned short shots, volleys, remaining;
-  unsigned char flags, mode;
+  IAIWorldLocation *pLocation, *pTargetLocation;
+  BGSProcedureTravelExecState *pTravelExecState;
+  TESForm *pWeaponObject;
+  unsigned uiWeaponType;
+  ReferenceHandle hAttacker, hAttackTarget;
+  unsigned eUseWeaponStatus;
+  float fUseItemTimer;
+  unsigned short sShotsToFire, sShotsFired, sVolleysFired;
+  unsigned char ucPowerAttacks, ucNormalAttacks;
 };
 // src: RTTI BGSProcedureUseWeaponExecState, virtual slot 6
 void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer,
                                               CustomActorPackageData* apCustomData) const {
   {
-    bool present = this->target != 0;
+    bool present = this->pLocation != 0;
     apSaveGameBuffer->SaveData(&present, sizeof(present));
     if (present) {
       BGSSaveGameBuffer_SaveString(
-          apSaveGameBuffer, BSFixedString_QString(this->target->methods->type(this->target)), false);
-      this->target->methods->save(this->target, apSaveGameBuffer);
+          apSaveGameBuffer, BSFixedString_QString(this->pLocation->methods->type(this->pLocation)), false);
+      this->pLocation->methods->save(this->pLocation, apSaveGameBuffer);
     }
   }
   {
-    bool present = this->location != 0;
+    bool present = this->pTargetLocation != 0;
     apSaveGameBuffer->SaveData(&present, sizeof(present));
     if (present) {
       BGSSaveGameBuffer_SaveString(
-          apSaveGameBuffer, BSFixedString_QString(this->location->methods->type(this->location)),
+          apSaveGameBuffer, BSFixedString_QString(this->pTargetLocation->methods->type(this->pTargetLocation)),
           false);
-      this->location->methods->save(this->location, apSaveGameBuffer);
+      this->pTargetLocation->methods->save(this->pTargetLocation, apSaveGameBuffer);
     }
   }
-  bool present = this->child != 0;
+  bool present = this->pTravelExecState != 0;
   apSaveGameBuffer->SaveData(&present, sizeof(present));
   if (present)
-    this->child->methods->save(this->child, apSaveGameBuffer, apCustomData);
-  BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->weapon, false);
-  apSaveGameBuffer->SaveData(&this->stage, sizeof(this->stage));
+    this->pTravelExecState->methods->save(this->pTravelExecState, apSaveGameBuffer, apCustomData);
+  BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pWeaponObject, false);
+  apSaveGameBuffer->SaveData(&this->uiWeaponType, sizeof(this->uiWeaponType));
   {
-    ReferenceHandle handle = this->targetHandle;
+    ReferenceHandle handle = this->hAttacker;
     ObjectReference *ref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref);
     ResolvedReference resolved(ref);
@@ -1223,19 +1223,19 @@ void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffe
     resolved.release();
   }
   {
-    ReferenceHandle handle = this->sourceHandle;
+    ReferenceHandle handle = this->hAttackTarget;
     ObjectReference *ref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref);
     ResolvedReference resolved(ref);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, resolved.value, false);
     resolved.release();
   }
-  apSaveGameBuffer->SaveData(&this->shots, sizeof(this->shots));
-  apSaveGameBuffer->SaveData(&this->volleys, sizeof(this->volleys));
-  apSaveGameBuffer->SaveData(&this->remaining, sizeof(this->remaining));
-  apSaveGameBuffer->SaveData(&this->delay, sizeof(this->delay));
-  apSaveGameBuffer->SaveData(&this->mode, sizeof(this->mode));
-  apSaveGameBuffer->SaveData(&this->flags, sizeof(this->flags));
+  apSaveGameBuffer->SaveData(&this->sShotsToFire, sizeof(this->sShotsToFire));
+  apSaveGameBuffer->SaveData(&this->sShotsFired, sizeof(this->sShotsFired));
+  apSaveGameBuffer->SaveData(&this->sVolleysFired, sizeof(this->sVolleysFired));
+  apSaveGameBuffer->SaveData(&this->fUseItemTimer, sizeof(this->fUseItemTimer));
+  apSaveGameBuffer->SaveData(&this->ucNormalAttacks, sizeof(this->ucNormalAttacks));
+  apSaveGameBuffer->SaveData(&this->ucPowerAttacks, sizeof(this->ucPowerAttacks));
 }
 }   // namespace ns_BGSProcedureUseWeaponExecState_SaveGame
 
@@ -1738,45 +1738,45 @@ int BGSProcedureUseWeapon_lambda_44e31d93_helper_func_cdecl(Closable221* apAlias
 // @f4 0x140712330  shared/ai/BGSProcedureUseWeapon.cpp:620
 namespace ns_BGSProcedureUseWeapon_lambda_c90f35d1_operator_call {
 struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct EquippedWeapon;
+struct BGSEquipIndex;
+struct BGSObjectInstance;
 struct Object5;
 struct TBO_InstanceData;
 struct Object7;
-struct Object8;
+struct BGSProcedureUseWeaponExecState;
 struct Object9;
 struct Object10;
-struct Object11;
+struct BGSObjectInstanceT_TESObjectWEAP;
 struct Object12;
 struct Object13;
 
 struct Object
 {
-    Object3* m0;
-    Object5* m8;
-    void* m10;
-    Object11* m18;
-    Object8* m20;
-    Object9* m28;
-    Object10* m30;
-    Object13* m38;
+    BGSEquipIndex* weaponEquipIndex;
+    Object5* pequipppedItem;
+    void* ractor;
+    BGSObjectInstanceT_TESObjectWEAP* currentWeapon;
+    BGSProcedureUseWeaponExecState* rexecState;
+    Object9* bequippedWeaponMatchesAndHasAmmo;
+    Object10* eweapPackObjType;
+    Object13* bequippedWeaponMatchesAndNeedsAmmo;
 };
 
-struct Object2
+struct EquippedWeapon
 {
     uint8_t pad0[0x18];
-    int m18;
+    int EquipIndex;
 };
 
-struct Object3
+struct BGSEquipIndex
 {
-    int m0;
+    int uiIndex;
 };
 
-struct Object4
+struct BGSObjectInstance
 {
-    void* m0;
+    void* pObject;
 };
 
 struct Object5
@@ -1793,13 +1793,13 @@ struct TBO_InstanceData
 struct Object7
 {
     virtual void* vf0(int);
-    int m8;
+    int uiRefCount;
 };
 
-struct Object8
+struct BGSProcedureUseWeaponExecState
 {
     uint8_t pad0[0x28];
-    void* m28;
+    void* pWeaponObject;
 };
 
 struct Object9
@@ -1812,9 +1812,9 @@ struct Object10
     int m0;
 };
 
-struct Object11
+struct BGSObjectInstanceT_TESObjectWEAP
 {
-    Object12* m0;
+    Object12* pObject;
 };
 
 struct Object12
@@ -1831,30 +1831,30 @@ struct Object13
 struct StackObj30
 {
     uint8_t pad0[0x8];
-    Object7* m8;
+    Object7* spInstanceData;
 };
 
 struct StackObj20
 {
     uint8_t pad0[0x8];
-    TBO_InstanceData* m8;
+    TBO_InstanceData* spInstanceData;
 };
 
 void BGSObjectInstance_operator_assign(void*, void*);
 unsigned char TESPackage_FormMatchesPackageObjectType(void*, int);
 void* Actor_GetCurrentAmmo(void*, int);
 void* Actor_EquipAmmo(void*, int);
-Object4* Actor_GetEquippedItem(void*, void*, int);
+BGSObjectInstance* Actor_GetEquippedItem(void*, void*, int);
 void* Actor_GetCurrentWeapon(void*, void*, int);
 
-bool BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Object* apArg1, Object2* arEquippedWeapon)
+bool BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Object* apArg1, EquippedWeapon* arEquippedWeapon)
 {
     StackObj20 tmp;
     StackObj30 tmp2;
-    apArg1->m0->m0 = arEquippedWeapon->m18;
-    Object4* result = (Object4*)(Actor_GetEquippedItem(apArg1->m10, &tmp, apArg1->m0->m0));
-    apArg1->m8->m0 = result->m0;
-    TBO_InstanceData* value = tmp.m8;
+    apArg1->weaponEquipIndex->uiIndex = arEquippedWeapon->EquipIndex;
+    BGSObjectInstance* result = (BGSObjectInstance*)(Actor_GetEquippedItem(apArg1->ractor, &tmp, apArg1->weaponEquipIndex->uiIndex));
+    apArg1->pequipppedItem->m0 = result->pObject;
+    TBO_InstanceData* value = tmp.spInstanceData;
     if (value != 0)
     {
         if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
@@ -1862,9 +1862,9 @@ bool BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Object* apArg1, Object2
             value->vf0(1);
         }
     }
-    void* result3 = Actor_GetCurrentWeapon(apArg1->m10, &tmp2, apArg1->m0->m0);
-    BGSObjectInstance_operator_assign((&apArg1->m18)[0], result3);
-    TBO_InstanceData* value4 = (TBO_InstanceData *)(tmp2.m8);
+    void* result3 = Actor_GetCurrentWeapon(apArg1->ractor, &tmp2, apArg1->weaponEquipIndex->uiIndex);
+    BGSObjectInstance_operator_assign((&apArg1->currentWeapon)[0], result3);
+    TBO_InstanceData* value4 = (TBO_InstanceData *)(tmp2.spInstanceData);
     if (0 != value4)
     {
         if (_InterlockedDecrement((long*)&value4->uiRefCount) == 0)
@@ -1872,31 +1872,31 @@ bool BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Object* apArg1, Object2
             value4->vf0(1);
         }
     }
-    if (apArg1->m20->m28 != 0)
+    if (apArg1->rexecState->pWeaponObject != 0)
     {
-        apArg1->m28->m0 = (apArg1->m8->m0 == apArg1->m20->m28);
+        apArg1->bequippedWeaponMatchesAndHasAmmo->m0 = (apArg1->pequipppedItem->m0 == apArg1->rexecState->pWeaponObject);
     }
     else
     {
-        unsigned char result6 = TESPackage_FormMatchesPackageObjectType(apArg1->m8->m0, apArg1->m30->m0);
-        apArg1->m28->m0 = result6;
+        unsigned char result6 = TESPackage_FormMatchesPackageObjectType(apArg1->pequipppedItem->m0, apArg1->eweapPackObjType->m0);
+        apArg1->bequippedWeaponMatchesAndHasAmmo->m0 = result6;
     }
-    unsigned char flags = apArg1->m18->m0->m2cf;
+    unsigned char flags = apArg1->currentWeapon->pObject->m2cf;
     if (!((unsigned char)(flags - 7) & 0xFD))
     {
-        void* result7 = Actor_GetCurrentAmmo(apArg1->m10, apArg1->m0->m0);
+        void* result7 = Actor_GetCurrentAmmo(apArg1->ractor, apArg1->weaponEquipIndex->uiIndex);
         if (result7 == 0)
         {
-            Actor_EquipAmmo(apArg1->m10, apArg1->m0->m0);
-            void* result9 = Actor_GetCurrentAmmo(apArg1->m10, apArg1->m0->m0);
+            Actor_EquipAmmo(apArg1->ractor, apArg1->weaponEquipIndex->uiIndex);
+            void* result9 = Actor_GetCurrentAmmo(apArg1->ractor, apArg1->weaponEquipIndex->uiIndex);
             if (result9 == 0)
             {
-                apArg1->m28->m0 = 0;
-                apArg1->m38->m0 = 1;
+                apArg1->bequippedWeaponMatchesAndHasAmmo->m0 = 0;
+                apArg1->bequippedWeaponMatchesAndNeedsAmmo->m0 = 1;
             }
         }
     }
-    return apArg1->m28->m0 == 0;
+    return apArg1->bequippedWeaponMatchesAndHasAmmo->m0 == 0;
 }
 }   // namespace ns_BGSProcedureUseWeapon_lambda_c90f35d1_operator_call
 
@@ -1922,10 +1922,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -1933,45 +1933,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const BSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const BSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -2039,7 +2039,7 @@ namespace ns_BGSProcedureUseWeapon_lambda_48558cb6_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -2051,11 +2051,11 @@ bool BGSProcedureUseWeapon_lambda_48558cb6_operator_call(void* context, Entry** 
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -2241,16 +2241,16 @@ namespace ns_Find_lambda_462fdddb {
 struct Item
 {
     uint8_t unknown000[0x18];
-    uint64_t key;
+    uint64_t EventName;
     uint8_t unknown020[0x8];
 };
 
-struct List
+struct BSTArray
 {
     uint8_t unknown000[0x8];
-    Item* items;
+    Item* pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct BSFixedString
@@ -2258,15 +2258,15 @@ struct BSFixedString
     uint64_t key;
 };
 
-int Find_lambda_462fdddb(List* arArray, BSFixedString* arValue, uint32_t aiStartIndex)
+int Find_lambda_462fdddb(BSTArray* arArray, BSFixedString* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int result = -1;
     for (uint32_t index = aiStartIndex; index < count; ++index)
     {
         if (result != -1)
             break;
-        if (arArray->items[index].key == arValue->key)
+        if (arArray->pBuffer[index].EventName == arValue->key)
             result = (int)index;
     }
     return result;
@@ -2279,27 +2279,27 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6895fb16
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TypedObject
+struct TESForm
 {
     uint8_t unknown000[0x1a];
-    uint8_t type;
+    uint8_t cFormType;
 };
 
-struct Item
+struct EquippedWeapon
 {
-    TypedObject* object;
+    TESForm* Item_pObject;
     uint8_t unknown008[0x20];
 };
 
 class Target;
 
-uint32_t BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Target* target, Item* item);
+uint32_t BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(Target* target, EquippedWeapon* item);
 
 struct TypeFilter
 {
-    uint32_t operator()(Item& item) const
+    uint32_t operator()(EquippedWeapon& item) const
     {
-        return item.object->type == *type ? BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(*target, &item) : 1;
+        return item.Item_pObject->cFormType == *type ? BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(*target, &item) : 1;
     }
 
     const uint8_t* type;
@@ -2309,8 +2309,8 @@ struct TypeFilter
 struct ItemArray
 {
     bool empty() const { return base.size == 0; }
-    Item* begin() { return empty() ? 0 : static_cast<Item*>(allocator.data); }
-    Item* end() { return empty() ? 0 : static_cast<Item*>(allocator.data) + base.size; }
+    EquippedWeapon* begin() { return empty() ? 0 : static_cast<EquippedWeapon*>(allocator.data); }
+    EquippedWeapon* end() { return empty() ? 0 : static_cast<EquippedWeapon*>(allocator.data) + base.size; }
 
     uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6895fb16(TypeFilter& filter);
 
@@ -2321,7 +2321,7 @@ struct ItemArray
 uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6895fb16(TypeFilter& functor)
 {
     uint32_t result = 1;
-    for (Item& item : *this)
+    for (EquippedWeapon& item : *this)
     {
         result = functor(item);
         if (result != 1)
@@ -2333,36 +2333,36 @@ uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6
 
 // @f4 0x140712e70  shared/formcomponents/TESContainer.h:183
 namespace ns_TESContainer_ForEachContainerObject_lambda_186ccedc {
-struct Inner {
+struct BGSInventoryItem_Stack {
     uint8_t field_00[0x20];
-    uint32_t limit;
+    uint32_t uiCount;
 };
 
-struct Target {
-    void* field_00;
-    Inner* inner;
+struct BGSInventoryItem {
+    void* pObject;
+    BGSInventoryItem_Stack* spStackData;
 };
 
 class TESBoundObject;
 
 
 struct Holder {
-    Target* target;
+    BGSInventoryItem* target;
     void* owner;
 };
 
-uint32_t GetObjectbyPackObjTypeFunctor_operator_call(void* owner, Target* target);
+uint32_t GetObjectbyPackObjTypeFunctor_operator_call(void* owner, BGSInventoryItem* target);
 
 // Applies one record to the holder's target; a missing record succeeds.
 inline uint32_t ApplyRecord(ContainerObject* record, Holder* holder)
 {
     uint32_t result = 1;
     if (record) {
-        Target* target = holder->target;
+        BGSInventoryItem* target = holder->target;
         uint32_t count = record->i_count;
-        target->field_00 = record->pObj;
-        if (target->inner)
-            target->inner->limit = count < 1 ? 1 : count;
+        target->pObject = record->pObj;
+        if (target->spStackData)
+            target->spStackData->uiCount = count < 1 ? 1 : count;
         result = GetObjectbyPackObjTypeFunctor_operator_call(holder->owner, holder->target);
     }
     return result;
@@ -2402,7 +2402,7 @@ struct TESForm {
 	__int64 pad8;
 	__int64 pad10;
 	unsigned __int16 pad18;
-	unsigned char ucFormType;
+	unsigned char cFormType;
 };
 
 struct EquippedItem {
@@ -2413,11 +2413,11 @@ struct EquippedItem {
 	__int64 pad20;
 };
 
-struct EquippedItemArray {
-	EquippedItem* pData;
-	unsigned int uiCapacity;
+struct BSTArray_EquippedItem {
+	EquippedItem* pBuffer;
+	unsigned int iAllocSize;
 	unsigned int pad0c;
-	unsigned int uiSize;
+	unsigned int iSize;
 };
 
 struct Lambda_1214fe9eccfa2beaaceb14232bf98925 {
@@ -2428,7 +2428,7 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 };
 
 BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-EquippedItemArray* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
@@ -2443,19 +2443,19 @@ BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_3d582
 	if (pLock) {
 		pLock->Lock();
 	}
-	EquippedItemArray* pItems = AIProcess_GetEquippedItemArray(thisPtr);
+	BSTArray_EquippedItem* pItems = AIProcess_GetEquippedItemArray(thisPtr);
 	BSContainer::ForEachResult result;
 	if (!pItems) {
 		result = BSContainer::Continue;
 	} else {
 		result = BSContainer::Continue;
 		EquippedItem* pIter = nullptr;
-		if (pItems->uiSize) {
-			pIter = pItems->pData;
+		if (pItems->iSize) {
+			pIter = pItems->pBuffer;
 		}
-		EquippedItem* pEnd = pItems->uiSize == 0 ? nullptr : pItems->pData + pItems->uiSize;
+		EquippedItem* pEnd = pItems->iSize == 0 ? nullptr : pItems->pBuffer + pItems->iSize;
 		for (; pIter != pEnd; ++pIter) {
-			if (pIter->pObject->ucFormType == aeFormType) {
+			if (pIter->pObject->cFormType == aeFormType) {
 				result = BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(arFunctor.arFunctor, pIter);
 			} else {
 				result = BSContainer::Continue;
@@ -2632,7 +2632,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };
@@ -2695,7 +2695,7 @@ class ArrayBase_BSTArrayBase_ctor
 public:
     ArrayBase_BSTArrayBase_ctor();
 
-    uint32_t size;
+    uint32_t iSize;
 };
 
 void BSTArrayBase_InitialReserve(ArrayBase_BSTArrayBase_ctor* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
@@ -2780,11 +2780,11 @@ namespace ns_EquippedItem_ctor_BGSProcedureUseWeapon {
 // EquippedWeapon layout: two counted-pointer words at +0/+8, a qword at +0x10,
 // an int at +0x18 and a qword at +0x20.
 struct EquippedWeapon {
-    TESForm* ptr00;
-    TBO_InstanceData* ptr08;
-    unsigned long long field10;
-    volatile int field18;
-    volatile unsigned long long field20;
+    TESForm* Item_pObject;
+    TBO_InstanceData* Item_spInstanceData;
+    unsigned long long pEquipSlot;
+    volatile int EquipIndex;
+    volatile unsigned long long spData;
 };
 
 extern void BGSObjectInstance_ctor_TESForm(EquippedWeapon* self, void* first, void* second);
@@ -2793,9 +2793,9 @@ extern void BGSObjectInstance_ctor_TESForm(EquippedWeapon* self, void* first, vo
 EquippedWeapon* EquippedItem_ctor_BGSProcedureUseWeapon(EquippedWeapon* self)
 {
     BGSObjectInstance_ctor_TESForm(self, 0, 0);
-    self->field10 = 0;
-    self->field18 = -1;
-    self->field20 = 0;
+    self->pEquipSlot = 0;
+    self->EquipIndex = -1;
+    self->spData = 0;
     return self;
 }
 }   // namespace ns_EquippedItem_ctor_BGSProcedureUseWeapon
@@ -3208,14 +3208,14 @@ struct BGSAttackData {
     uint32_t m_uiRefCount;
 };
 
-struct Holder {
-    BGSAttackData* object;
+struct BSTTuple_NiPointer_BGSAttackData_float {
+    BGSAttackData* First;
 };
 
 // Releases the held object, then frees the holder when the low flag bit is set.
-Holder* BSTTuple_NiPointer_BGSAttackData_float_scalar_deleting_dtor(Holder* holder, uint32_t flags)
+BSTTuple_NiPointer_BGSAttackData_float* BSTTuple_NiPointer_BGSAttackData_float_scalar_deleting_dtor(BSTTuple_NiPointer_BGSAttackData_float* holder, uint32_t flags)
 {
-    BGSAttackData* object = holder->object;
+    BGSAttackData* object = holder->First;
     if (object) {
         if (_InterlockedDecrement(reinterpret_cast<long*>(&object->m_uiRefCount)) == 0)
             object->DeleteThis();
@@ -3426,7 +3426,7 @@ public:
     };
 
     char pad00[0x1a];
-    unsigned char formType;    // 1a
+    unsigned char cFormType;    // 1a
 };
 
 // src: PC_PDB_2019 (TBO_InstanceData, intrusively ref-counted)
@@ -3435,7 +3435,7 @@ class TBO_InstanceData
 public:
     virtual ~TBO_InstanceData();
 
-    volatile long iRefCount;   // 08
+    volatile long uiRefCount;   // 08
 };
 
 // src: PC_PDB_2019 (BGSObjectInstance)
@@ -3447,7 +3447,7 @@ public:
     {
         TBO_InstanceData* pData = spInstanceData;
         if (pData) {
-            long count = _InterlockedDecrement(&pData->iRefCount);
+            long count = _InterlockedDecrement(&pData->uiRefCount);
             if (count == 0)
                 delete pData;
         }
@@ -3520,11 +3520,11 @@ public:
 class EquippedItem
 {
 public:
-    EquippedItem() : kItem(0, 0), pEquipSlot(0) {}
+    EquippedItem() : Item(0, 0), pEquipSlot(0) {}
 
-    BGSObjectInstance kItem;                    // 00
+    BGSObjectInstance Item;                    // 00
     const BGSEquipSlot* pEquipSlot;             // 10
-    BGSEquipIndex kEquipIndex;                  // 18
+    BGSEquipIndex EquipIndex;                  // 18
     BSTSmartPointer<EquippedItemData> spData;   // 20
 };
 
@@ -3543,7 +3543,7 @@ public:
 
 bool AIProcess::GetEquippedWeapon(BGSEquipIndex aEquipIndex, EquippedWeapon& arWeapon) const throw()
 {
-    bool bResult = GetEquippedItem(aEquipIndex, arWeapon) && arWeapon.kItem.pObject->formType == TESForm::kWEAP;
+    bool bResult = GetEquippedItem(aEquipIndex, arWeapon) && arWeapon.Item.pObject->cFormType == TESForm::kWEAP;
     if (!bResult)
         arWeapon = EquippedWeapon();
     return bResult;

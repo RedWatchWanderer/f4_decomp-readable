@@ -176,10 +176,10 @@ namespace BSScript
 
         struct DebugInfo
         {
-            int64_t ModificationTime;                       // +0x00
-            BSScrapArray<FunctionDebugInfo*> FunctionInfoA;    // +0x08
-            BSScrapArray<PropertyGroupInfo*> PropertyGroupsA;  // +0x28
-            BSScrapArray<StructOrderInfo*> StructOrdersA;      // +0x48
+            int64_t SourceModificationTime;                       // +0x00
+            BSScrapArray<FunctionDebugInfo*> FunctionDebugInfoA;    // +0x08
+            BSScrapArray<PropertyGroupInfo*> PropertyGroupInfoA;  // +0x28
+            BSScrapArray<StructOrderInfo*> StructOrderInfoA;      // +0x48
         };
 
         class Function
@@ -208,9 +208,9 @@ namespace BSScript
             uint64_t uiUserFlagInfo90;      // +0x90
             uint64_t uiUserFlagInfo98;      // +0x98
             uint64_t uiUserFlagInfoA0;      // +0xa0
-            uint64_t uiUserFlagInfoA8;      // +0xa8
-            uint64_t uiUserFlagInfoB0;      // +0xb0
-            uint64_t uiUserFlagInfoB8;      // +0xb8
+            uint64_t UserFlagInfo_pTerminator;      // +0xa8
+            uint64_t UserFlagInfo_pThreadScrapHeap;      // +0xb0
+            uint64_t UserFlagInfo_pTable;      // +0xb8
             BSFixedString sName;            // +0xc0
         };
     }
@@ -268,7 +268,7 @@ bool BSScript::LinkerProcessor::ConvertFunction(const UnlinkedTypes::Object& aUn
     BSScrapArray<uint32_t>* pLineNumbers = 0;
     if (aUnlinkedClass.bHasDebugInfo)
     {
-        for (UnlinkedTypes::FunctionDebugInfo* pInfo : aUnlinkedClass.ObjDebugInfo.FunctionInfoA)
+        for (UnlinkedTypes::FunctionDebugInfo* pInfo : aUnlinkedClass.ObjDebugInfo.FunctionDebugInfoA)
         {
             if (pInfo->sObjectName == aUnlinkedClass.sName && pInfo->sStateName == asStateName && pInfo->sFunctionName == asName && pInfo->eFunctionType == aFunction.eFunctionType)
             {

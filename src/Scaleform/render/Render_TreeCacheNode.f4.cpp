@@ -52,13 +52,13 @@ namespace Scaleform
             virtual void HandleRemoveNode();
 
             TreeCacheRoot* pRoot;
-            void* unk20;
-            void* unk28;
+            void* pNode;
+            void* pRenderer2D;
             TreeCacheContainer* pParent;
-            void* unk38;
-            void* unk40;
+            void* Effects;
+            void* pMask;
             void* unk48;
-            void* unk50;
+            void* pNextUpdate;
             void* unk58;
             void* unk60;
             void* unk68;
@@ -177,10 +177,10 @@ namespace Scaleform
         class SortKey
         {
         public:
-            ~SortKey() { pImpl->Release(pData); }
+            ~SortKey() { pImpl->Release(Data); }
 
             SortKeyInterface* pImpl;
-            void* pData;
+            void* Data;
         };
 
         class BundleEntry
@@ -201,7 +201,7 @@ namespace Scaleform
             SortKey Key;
             Ptr<Bundle> pBundle;
             void* unk30;
-            void* unk38;
+            void* pSourceNode;
         };
 
         class MatrixPoolImpl
@@ -241,13 +241,13 @@ namespace Scaleform
             virtual ~TreeCacheNode();
 
             TreeCacheRoot* pRoot;
-            void* unk20;
-            void* unk28;
-            void* unk30;
-            void* unk38;
-            void* unk40;
+            void* pNode;
+            void* pRenderer2D;
+            void* pParent;
+            void* Effects;
+            void* pMask;
             void* unk48;
-            void* unk50;
+            void* pNextUpdate;
             void* unk58;
             void* unk60;
             void* unk68;

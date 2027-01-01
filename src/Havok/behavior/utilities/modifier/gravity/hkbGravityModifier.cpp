@@ -23,13 +23,13 @@ struct hkbGravityModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    int m70; // +0x70
+    __m128 m_initialVelocityInMS; // +0x60
+    int m_gravityConstant; // +0x70
     uint8_t pad74[0xc];
-    __m128 m80; // +0x80
-    int m90; // +0x90
+    __m128 m_currentVelocityInMS; // +0x80
+    int m_secondsElapsed; // +0x90
 };
 
 
@@ -40,12 +40,12 @@ void hkbNode_ctor_hkbNodeType(void*, int);
 void* hkbGravityModifier_ctor(hkbGravityModifier* apArg1)
 {
     hkbNode_ctor_hkbNodeType(apArg1, HKB_NODE_TYPE_OTHER_MODIFIER);
-    apArg1->m50 = 1;
+    apArg1->m_enable = 1;
     apArg1->m0 = hkbGravityModifier_vftable;
-    apArg1->m60 = g_vectorfConstants_2_m128_f32_0;
-    (&apArg1->m70)[0] = 0x411ccccd;
-    apArg1->m80 = g_vectorfConstants_2_m128_f32_0;
-    (&apArg1->m90)[0] = 0;
+    apArg1->m_initialVelocityInMS = g_vectorfConstants_2_m128_f32_0;
+    (&apArg1->m_gravityConstant)[0] = 0x411ccccd;
+    apArg1->m_currentVelocityInMS = g_vectorfConstants_2_m128_f32_0;
+    (&apArg1->m_secondsElapsed)[0] = 0;
     return apArg1;
 }
 }   // namespace ns_hkbGravityModifier_ctor
@@ -61,17 +61,17 @@ public:
     virtual void activate(const hkbContext& context);
 
     uint8_t unknown008[0x58];
-    __m128 unknown060;
+    __m128 m_initialVelocityInMS;
     uint8_t unknown070[0x10];
-    __m128 unknown080;
+    __m128 m_currentVelocityInMS;
     uint32_t m_secondsElapsed;
 };
 
 void hkbGravityModifier_activate(hkbGravityModifier* object, const hkbContext& context)
 {
-    __m128 value = object->unknown060;
+    __m128 value = object->m_initialVelocityInMS;
     object->m_secondsElapsed = 0;
-    object->unknown080 = value;
+    object->m_currentVelocityInMS = value;
 }
 }   // namespace ns_hkbGravityModifier_activate
 

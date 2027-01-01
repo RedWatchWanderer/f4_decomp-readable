@@ -65,10 +65,10 @@ public:
 
 class BSModsManager {
     void UploadBinaryDataSyncCallback(BNetResult aeRes, uint64_t auiReqId, BNetResult* apOutRes);
-    bool IsReady() const { return pPlatform && pPlatform->bInitialized && pAccountMgr && pAccountMgr->IsLoggedIn(true); }
+    bool IsReady() const { return pParent && pParent->bInitialized && pAccountManager && pAccountManager->IsLoggedIn(true); }
 public:
-    BSBethesdaPlatform* pPlatform;
-    BSBNetAccountManager* pAccountMgr;
+    BSBethesdaPlatform* pParent;
+    BSBNetAccountManager* pAccountManager;
 
     uint64_t UploadBinaryDataAsync(const char* apId, std::unique_ptr<BSStorage> aStorage, Fn_t aCb);
     BNetResult UploadBinaryData(const char* apId, std::unique_ptr<BSStorage> aStorage);
@@ -80,7 +80,7 @@ BNetResult BSModsManager::UploadBinaryData(const char* apContentId, std::unique_
     BNetResult eresult = static_cast<BNetResult>(4);
     if (IsReady()) {
         uint64_t uirequestId = UploadBinaryDataAsync(apContentId, std::move(aupSource), std::bind(&BSModsManager::UploadBinaryDataSyncCallback, this, std::placeholders::_1, std::placeholders::_2, &eresult));
-        pPlatform->FlushRequest(uirequestId);
+        pParent->FlushRequest(uirequestId);
     } else {
         eresult = static_cast<BNetResult>(7);
     }

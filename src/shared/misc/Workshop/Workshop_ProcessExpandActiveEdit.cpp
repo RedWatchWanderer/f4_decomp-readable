@@ -35,11 +35,11 @@ extern BGSKeyword* Workshop_WorkshopKeyword_pForm;
 extern Workshop::PlacementItemData Workshop_CurrentPlacementItemData;
 
 struct ScrapSetNode {
-    TESObjectREFR* items[6];
-    ScrapSetNode* links[7];
-    uint32_t count;
+    TESObjectREFR* Entries[6];
+    ScrapSetNode* pNodes[7];
+    uint32_t uiUsedEntries;
 };
-static_assert(offsetof(ScrapSetNode, count) == 0x68, "scrap set node entry count");
+static_assert(offsetof(ScrapSetNode, uiUsedEntries) == 0x68, "scrap set node entry count");
 
 struct ScrapArena {
     void* vtable;
@@ -53,11 +53,11 @@ typedef BSTArray<TESObjectREFR*, BSScrapArrayAllocator> RefArray;
 static_assert(sizeof(RefArray) == 0x20, "scrap array layout");
 
 struct QueryContext {
-    void* mem;
-    int32_t count;
-    uint32_t flags;
-    void* memCopy;
-    uint32_t batch;
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
+    void* m_localMemory;
+    uint32_t m_initialCapacity;
 };
 
 struct QueryWrapper {
@@ -65,9 +65,9 @@ struct QueryWrapper {
 };
 
 struct Collector {
-    Collector(ScrapArena** apSet, int* apCount) : setPtr(apSet), countPtr(apCount) {}
-    ScrapArena** setPtr;
-    int* countPtr;
+    Collector(ScrapArena** apSet, int* apCount) : arFunc(apSet), aLevel(apCount) {}
+    ScrapArena** arFunc;
+    int* aLevel;
 };
 
 struct TransformObject {
@@ -101,27 +101,27 @@ class hknpCollisionFilter;
 struct hknpAabbQuery {
     explicit hknpAabbQuery(const hkAabb& queryBounds)
     {
-        collisionFilterInfo = 0;
-        userData = 0;
-        filter = nullptr;
-        modifier = 0;
-        material = 0xffff;
-        bounds = queryBounds;
+        m_filterData_m_collisionFilterInfo = 0;
+        m_filterData_m_userData = 0;
+        m_filter = nullptr;
+        m_levelOfDetail = 0;
+        m_filterData_m_materialId = 0xffff;
+        m_aabb = queryBounds;
     }
 
-    void* filter;
-    uint16_t material;
-    uint32_t collisionFilterInfo;
-    uint64_t userData;
-    uint8_t modifier;
+    void* m_filter;
+    uint16_t m_filterData_m_materialId;
+    uint32_t m_filterData_m_collisionFilterInfo;
+    uint64_t m_filterData_m_userData;
+    uint8_t m_levelOfDetail;
     uint8_t padding[7];
-    hkAabb bounds;
+    hkAabb m_aabb;
 };
 
 
 struct hknpCollisionResult {
     uint8_t unk00[0x40];
-    hknpBodyId bodyId;
+    hknpBodyId m_hitBodyInfo_m_bodyId;
     uint8_t unk44[0x1c];
 };
 
@@ -138,12 +138,12 @@ public:
 
     hknpCollisionResult* data;
     int32_t size;
-    uint32_t capacityAndFlags;
-    hknpCollisionResult inlineHits[10];
+    uint32_t m_hits_m_capacityAndFlags;
+    hknpCollisionResult m_hits_m_storage[10];
     void* spLatentWorld;
 };
 static_assert(sizeof(hknpCollisionResult) == 0x60, "collision result stride");
-static_assert(offsetof(hknpUniqueBodyIdHitCollector, inlineHits) == 0x30, "collector inline capacity");
+static_assert(offsetof(hknpUniqueBodyIdHitCollector, m_hits_m_storage) == 0x30, "collector inline capacity");
 static_assert(offsetof(hknpUniqueBodyIdHitCollector, spLatentWorld) == 0x3f0, "collector world member");
 static_assert(sizeof(hknpUniqueBodyIdHitCollector) == 0x400, "collector object extent");
 
@@ -263,12 +263,12 @@ bool TESObjectREFR_IsSpline(TESObjectREFR* refr);
 bool Actor_IsImmobile(const Actor* refr);
 void BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(ScrapArena* arena);
 struct PlacementVisit {
-    const NiPoint3* location;
-    const float* zAngle;
+    const NiPoint3* basisLoc;
+    const float* basisZAngle;
 };
 
 struct PlacementVisitShim {
-    PlacementVisit* functor;
+    PlacementVisit* rFunctor;
 };
 
 uint32_t BSTBTreePolicy_IterateNode_lambda_e48c2df3(ScrapSetNode* link, PlacementVisitShim* context);
@@ -283,8 +283,8 @@ struct ExpansionRefSet : ScrapArena {
         root = nullptr;
         reserved = nullptr;
         auto* node = static_cast<ScrapSetNode*>(BSTObjectArenaScrapAlloc_Allocate(this, 0x80));
-        node->count = 0;
-        node->links[0] = nullptr;
+        node->uiUsedEntries = 0;
+        node->pNodes[0] = nullptr;
         root = node;
     }
 
@@ -348,19 +348,19 @@ static inline void TransformBound(const NiTransform& transform, const NiPoint3& 
 static inline bool SetContains(ScrapSetNode* node, TESObjectREFR* ref)
 {
     while (node) {
-        uint32_t n = node->count;
+        uint32_t n = node->uiUsedEntries;
         uint32_t low = 0;
         uint32_t high = n;
         while (low < high) {
             uint32_t mid = (low + high) >> 1;
-            if ((uintptr_t)ref <= (uintptr_t)node->items[mid])
+            if ((uintptr_t)ref <= (uintptr_t)node->Entries[mid])
                 high = mid;
             else
                 low = mid + 1;
         }
-        if (high < n && node->items[high] == ref)
+        if (high < n && node->Entries[high] == ref)
             return true;
-        node = node->links[high];
+        node = node->pNodes[high];
     }
     return false;
 }
@@ -419,17 +419,17 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
     do {
         found = false;
         QueryContext sgAABBA;
-        sgAABBA.mem = 0;
-        sgAABBA.count = 0;
-        sgAABBA.flags = 0x80000000;
-        sgAABBA.batch = 10;
+        sgAABBA.m_data = 0;
+        sgAABBA.m_size = 0;
+        sgAABBA.m_capacityAndFlags = 0x80000000;
+        sgAABBA.m_initialCapacity = 10;
 
-        const int32_t byteCount = (sgAABBA.batch * static_cast<int32_t>(sizeof(hkAabb)) + 0x7f) & ~0x7f;
+        const int32_t byteCount = (sgAABBA.m_initialCapacity * static_cast<int32_t>(sizeof(hkAabb)) + 0x7f) & ~0x7f;
         void* mem = hkMemoryRouter::getInstance().stack().fastBlockAlloc(byteCount);
 
-        sgAABBA.mem = mem;
-        sgAABBA.memCopy = mem;
-        sgAABBA.flags = 0x8000000a;
+        sgAABBA.m_data = mem;
+        sgAABBA.m_localMemory = mem;
+        sgAABBA.m_capacityAndFlags = 0x8000000a;
         void* querySlot = &sgAABBA;
         QueryWrapper wrapper;
         wrapper.ptr = querySlot;
@@ -442,8 +442,8 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
         hknpBSWorld* world = wrapperWorld ? wrapperWorld->spWorldNP : nullptr;
         if (world) {
             const uint8_t actorReferenceForm = 0x41;
-            for (int32_t outerIndex = 0; outerIndex < sgAABBA.count; ++outerIndex) {
-                hknpAabbQuery aabbQuery(static_cast<const hkAabb*>(sgAABBA.mem)[outerIndex]);
+            for (int32_t outerIndex = 0; outerIndex < sgAABBA.m_size; ++outerIndex) {
+                hknpAabbQuery aabbQuery(static_cast<const hkAabb*>(sgAABBA.m_data)[outerIndex]);
                 struct ReadAccess {
                     hknpThreadSafetyCheck& check;
 
@@ -462,7 +462,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                     ReadAccess access(world->m_threadSafetyCheck);
                     filter = world->m_modifierManager->m_collisionFilter;
                 }
-                aabbQuery.filter = filter;
+                aabbQuery.m_filter = filter;
                 hknpUniqueBodyIdHitCollector collector;
                 world->queryAabb(aabbQuery, &collector);
 
@@ -474,7 +474,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
                         const hknpCollisionResult* hit = reinterpret_cast<const hknpCollisionResult*>(
                             reinterpret_cast<const char*>(collector.data) + byteOffset);
                         // Q14: Copy the body ID by value and keep the set key separate from the current reference.
-                        TESObjectREFR* prefr = TESHavokUtilities::FindBodyIdRef(*world, hknpBodyId(hit->bodyId));
+                        TESObjectREFR* prefr = TESHavokUtilities::FindBodyIdRef(*world, hknpBodyId(hit->m_hitBodyInfo_m_bodyId));
                         TESObjectREFR* curRef = prefr;
                         if (!curRef)
                             continue;
@@ -560,16 +560,16 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
             }
         }
 
-        void* memPtr = sgAABBA.memCopy;
-        uint32_t batchSize = sgAABBA.batch;
-        if (memPtr == sgAABBA.mem)
-            sgAABBA.count = 0;
+        void* memPtr = sgAABBA.m_localMemory;
+        uint32_t batchSize = sgAABBA.m_initialCapacity;
+        if (memPtr == sgAABBA.m_data)
+            sgAABBA.m_size = 0;
         const int32_t size = (batchSize * static_cast<int>(sizeof(hkAabb)) + 0x7f) & ~0x7f;
         hkMemoryRouter::getInstance().stack().fastBlockFree(memPtr, size);
-        sgAABBA.count = 0;
-        if (static_cast<int32_t>(sgAABBA.flags) >= 0) {
+        sgAABBA.m_size = 0;
+        if (static_cast<int32_t>(sgAABBA.m_capacityAndFlags) >= 0) {
             auto& allocator = hkContainerHeapAllocator().get(&sgAABBA);
-            allocator.bufFree(sgAABBA.mem, (sgAABBA.flags & 0x3fffffff) * sizeof(hkAabb));
+            allocator.bufFree(sgAABBA.m_data, (sgAABBA.m_capacityAndFlags & 0x3fffffff) * sizeof(hkAabb));
         }
     } while (found);
 
@@ -604,12 +604,12 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
         PlacementVisit context = {&basisLoc, &basisZAngle};
         PlacementVisitShim visitor = {&context};
         ScrapSetNode* node = foundExpansionRefrSet.root;
-        if (node && node->count) {
-            uint32_t remaining = node->count;
-            TESObjectREFR** item = node->items;
-            ScrapSetNode** link = node->links;
+        if (node && node->uiUsedEntries) {
+            uint32_t remaining = node->uiUsedEntries;
+            TESObjectREFR** item = node->Entries;
+            ScrapSetNode** link = node->pNodes;
             while ((!*link || BSTBTreePolicy_IterateNode_lambda_e48c2df3(*link, &visitor) == BSContainer::Continue) &&
-                   Workshop_lambda_e48c2df3_operator_call(visitor.functor, *item) == 1) {
+                   Workshop_lambda_e48c2df3_operator_call(visitor.rFunctor, *item) == 1) {
                 ++item;
                 ++link;
                 if (--remaining == 0) {

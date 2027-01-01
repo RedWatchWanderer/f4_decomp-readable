@@ -33,13 +33,13 @@ enum ExtraDataType : unsigned char
 class __declspec(novtable) BSExtraData
 {
 public:
-    explicit BSExtraData(ExtraDataType aeType) : pNext(0), usFlags(0), eType(aeType) {}
+    explicit BSExtraData(ExtraDataType aeType) : pNext(0), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
 private:
     BSExtraData* pNext;
     unsigned short usFlags;
-    ExtraDataType eType;
+    ExtraDataType cEtype;
 };
 
 class BaseExtraList
@@ -61,24 +61,24 @@ public:
     bool HasExtra(ExtraDataType aeType) const
     {
         BSAutoReadLock lock(ExtraRWLock);
-        return BaseList.HasExtra(aeType);
+        return ExtraData.HasExtra(aeType);
     }
 
     BSExtraData* GetExtraData(ExtraDataType aeType) const
     {
         BSAutoReadLock lock(ExtraRWLock);
-        return BaseList.GetExtraData(aeType);
+        return ExtraData.GetExtraData(aeType);
     }
 
     bool RemoveExtra(ExtraDataType aeType)
     {
         BSAutoWriteLock lock(ExtraRWLock);
-        return BaseList.RemoveExtra(aeType);
+        return ExtraData.RemoveExtra(aeType);
     }
 
 private:
     unsigned char pad00[8];
-    BaseExtraList BaseList;
+    BaseExtraList ExtraData;
     mutable BSReadWriteLock ExtraRWLock;
 };
 

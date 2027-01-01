@@ -199,8 +199,8 @@ public:
   }
 };
 struct BSScrapNavmeshInfoPath {
-  BSTArray<const BSNavmeshInfo *, BSScrapArrayAllocator> NavmeshInfoArray;
-  BSTArray<BSTSmartPointer<BSPathingDoor>, BSScrapArrayAllocator> DoorArray;
+  BSTArray<const BSNavmeshInfo *, BSScrapArrayAllocator> Infos;
+  BSTArray<BSTSmartPointer<BSPathingDoor>, BSScrapArrayAllocator> Doors;
   BSScrapNavmeshInfoPath();
 };
 
@@ -213,10 +213,10 @@ bool MergePaths(const BSScrapNavmeshInfoPath &arPathFromStart,
   BSScrapNavmeshInfoPath pathToGoal;
   bool success = ReversePath(arPathFromGoal, pathToGoal);
   if (success) {
-    unsigned startEnd = arPathFromStart.NavmeshInfoArray.size;
-    unsigned goalBegin = 0, goalEnd = pathToGoal.NavmeshInfoArray.size;
-    const auto &goalMeshes = pathToGoal.NavmeshInfoArray;
-    const auto &startMeshes = arPathFromStart.NavmeshInfoArray;
+    unsigned startEnd = arPathFromStart.Infos.size;
+    unsigned goalBegin = 0, goalEnd = pathToGoal.Infos.size;
+    const auto &goalMeshes = pathToGoal.Infos;
+    const auto &startMeshes = arPathFromStart.Infos;
     while (goalBegin < goalEnd && startEnd &&
            goalMeshes[goalBegin] == startMeshes[startEnd - 1]) {
       ++goalBegin;
@@ -224,14 +224,14 @@ bool MergePaths(const BSScrapNavmeshInfoPath &arPathFromStart,
     }
     --goalBegin;
     for (unsigned i = 0; i < startEnd; ++i) {
-      arOutPath.NavmeshInfoArray.Add(startMeshes[i]);
-      arOutPath.DoorArray.Add(arPathFromStart.DoorArray[i]);
+      arOutPath.Infos.Add(startMeshes[i]);
+      arOutPath.Doors.Add(arPathFromStart.Doors[i]);
     }
     for (unsigned i = goalBegin; i < goalEnd - 1; ++i) {
-      arOutPath.NavmeshInfoArray.Add(goalMeshes[i]);
-      arOutPath.DoorArray.Add(pathToGoal.DoorArray[i]);
+      arOutPath.Infos.Add(goalMeshes[i]);
+      arOutPath.Doors.Add(pathToGoal.Doors[i]);
     }
-    arOutPath.NavmeshInfoArray.Add(goalMeshes[goalEnd - 1]);
+    arOutPath.Infos.Add(goalMeshes[goalEnd - 1]);
   }
   return success;
 }

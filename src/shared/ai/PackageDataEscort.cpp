@@ -37,8 +37,8 @@ struct PACK_ESCORT_DATA;
 struct TESEscortPackageData
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned __int64 pSearchLocation;
+	unsigned int iFollowPackRadius;
 };
 
 struct PACK_ESCORT_DATA
@@ -50,9 +50,9 @@ extern void* TESEscortPackageData_vftable[];
 
 TESEscortPackageData* TESEscortPackageData_ctor_PACK_ESCORT_DATA(TESEscortPackageData* apThis, PACK_ESCORT_DATA& aEscData)
 {
-	apThis->u8 = 0;
+	apThis->pSearchLocation = 0;
 	apThis->pVtable = TESEscortPackageData_vftable;
-	apThis->u10 = aEscData.iFollowPackRadius;
+	apThis->iFollowPackRadius = aEscData.iFollowPackRadius;
 	return apThis;
 }
 }   // namespace ns_TESEscortPackageData_ctor_PACK_ESCORT_DATA
@@ -78,8 +78,8 @@ struct PackageLocation
 struct Object3
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    int m10; // +0x10
+    void* pSearchLocation; // +0x8
+    int iFollowPackRadius; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -104,7 +104,7 @@ void TESEscortPackageData_Copy(TESEscortPackageData* apArg1, void* apCopy)
             apArg1->m8 = 0;
         }
         void* value8 = 0;
-        if (pcopy->m8 != 0)
+        if (pcopy->pSearchLocation != 0)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
             {
@@ -118,10 +118,10 @@ void TESEscortPackageData_Copy(TESEscortPackageData* apArg1, void* apCopy)
                 value6 = result5;
             }
             apArg1->m8 = (PackageLocation*)value6;
-            PackageLocation_Copy(value6, pcopy->m8, 0);
+            PackageLocation_Copy(value6, pcopy->pSearchLocation, 0);
             value8 = value6;
         }
-        apArg1->m10 = pcopy->m10;
+        apArg1->m10 = pcopy->iFollowPackRadius;
         value9 = value8;
     }
 }
@@ -133,7 +133,7 @@ class TESEscortPackageData { public: virtual ~TESEscortPackageData(); };
 struct LocationDescriptor;
 struct EscortLocationComparison { bool PackageLocation_Compare(LocationDescriptor*); };
 struct EscortComparison {
- void* m_vtbl; LocationDescriptor* m_pPackageTarget; int m_iValue;
+ void* m_vtbl; LocationDescriptor* pSearchLocation; int iFollowPackRadius;
  bool TESEscortPackageData_Compare(TESPackageData* compare);
 };
 bool EscortComparison::TESEscortPackageData_Compare(TESPackageData* apCompare)
@@ -141,16 +141,16 @@ bool EscortComparison::TESEscortPackageData_Compare(TESPackageData* apCompare)
     EscortComparison* pcomp = reinterpret_cast<EscortComparison*>(dynamic_cast<TESEscortPackageData*>(apCompare));
     if (!pcomp)
         return true;
-    if (m_pPackageTarget)
+    if (pSearchLocation)
     {
-        if (reinterpret_cast<EscortLocationComparison*>(m_pPackageTarget)->PackageLocation_Compare(pcomp->m_pPackageTarget))
+        if (reinterpret_cast<EscortLocationComparison*>(pSearchLocation)->PackageLocation_Compare(pcomp->pSearchLocation))
             return true;
     }
-    else if (pcomp->m_pPackageTarget)
+    else if (pcomp->pSearchLocation)
     {
         return true;
     }
-    if (m_iValue != pcomp->m_iValue)
+    if (iFollowPackRadius != pcomp->iFollowPackRadius)
         return true;
     return false;
 }
@@ -273,7 +273,7 @@ extern void PackageLocation_LoadGame(void* object, BGSLoadGameBuffer* buffer);
 struct TESEscortPackageData
 {
     void* unk00;
-    void* extra;
+    void* pSearchLocation;
     uint32_t iFollowPackRadius;
     uint32_t unk14;
 };
@@ -293,7 +293,7 @@ void TESEscortPackageData_LoadGame(TESEscortPackageData* data, BGSLoadGameBuffer
         if (extra)
             extra = PackageLocation_ctor(extra);
 
-        data->extra = extra;
+        data->pSearchLocation = extra;
         PackageLocation_LoadGame(extra, apLoadGameBuffer);
     }
 }

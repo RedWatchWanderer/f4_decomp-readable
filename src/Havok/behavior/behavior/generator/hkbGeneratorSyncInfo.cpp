@@ -286,7 +286,7 @@ struct hkbGeneratorSyncInfo
     uint8_t pad0[0x8e];
     unsigned char m_isMirrored; // +0x8e
     uint8_t pad8f[0x1];
-    unsigned char m90; // +0x90
+    unsigned char m_activeInterval[0x14]; // +0x90
 };
 
 void hkString_memCpy(void*, void*, int);
@@ -294,7 +294,7 @@ void hkbGeneratorSyncInfo_ActiveInterval_ctor(void*, void*);
 
 void* hkbGeneratorSyncInfo_ctor_2(hkbGeneratorSyncInfo* apArg1, void* syncInfo)
 {
-    hkbGeneratorSyncInfo_ActiveInterval_ctor(&apArg1->m90, syncInfo);
+    hkbGeneratorSyncInfo_ActiveInterval_ctor(apArg1->m_activeInterval, syncInfo);
     hkString_memCpy(apArg1, syncInfo, 0xa8);
     apArg1->m_isMirrored = 0;
     return apArg1;

@@ -32,7 +32,7 @@ class CombatBehaviorTreeNode
 public:
     virtual ~CombatBehaviorTreeNode();
 
-    BSFixedString name;             // 0x08
+    BSFixedString Name;             // 0x08
 };
 
 // The behaviour tree a thread runs: its nodes by index.
@@ -130,7 +130,7 @@ inline const BSFixedString& BSShaderDataEmptyPath()
 void CombatBehaviorSequence::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 {
     const CombatBehaviorTreeNode* pchild = uiCurrentChild < 0xFFFFFFFFu ? CombatBehaviorController_pCurrentThread->pCurrentNode->GetNode(uiCurrentChild) : nullptr;
-    const BSFixedString* childID = pchild ? &pchild->name : &BSShaderDataEmptyPath();
+    const BSFixedString* childID = pchild ? &pchild->Name : &BSShaderDataEmptyPath();
     apSaveGameBuffer->SaveString(childID->QString(), 0);
 }
 }   // namespace ns_CombatBehaviorSequence_SaveGame

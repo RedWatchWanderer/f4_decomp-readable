@@ -169,17 +169,17 @@ public:
     NiQuaternion(float w, float x, float y, float z);
 
 private:
-    float m_w;
-    float m_x;
-    float m_y;
-    float m_z;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 class NiAnimationKey {
 public:
     enum KeyType { NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY };
 
-    NiAnimationKey() : m_time(-1.0f) {}
+    NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
 
     static void* operator new[](size_t bytes) {
@@ -194,7 +194,7 @@ public:
         unsigned int& index, unsigned char keySize);
 
 protected:
-    float m_time;
+    float m_fTime;
 };
 
 class NiRotKey : public NiAnimationKey {
@@ -235,7 +235,7 @@ bool NiTCBRotKey::Insert(float fTime, NiAnimationKey*& keys, unsigned int& uiNum
 
         NiQuaternion kQ = GenInterpDefault(fTime, oldKeys, TCBKEY, uiNumKeys, keySize);
         NiTCBRotKey& pkNewKey = newKeys[index];
-        pkNewKey.m_time = fTime;
+        pkNewKey.m_fTime = fTime;
         pkNewKey.m_rotation = kQ;
         pkNewKey.m_tension = 0.0f;
         pkNewKey.m_continuity = 0.0f;

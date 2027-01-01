@@ -416,7 +416,7 @@ struct RenderHeapScope {
 
 class NiBound {
 public:
-    NiPoint3 kCenter;
+    NiPoint3 m_kCenter;
     float fRadius;
 };
 
@@ -434,7 +434,7 @@ static __forceinline float Dot(const NiPoint3& a, const NiPoint3& b)
 class BSBatchRenderer {
 public:
     struct GeometryGroup {
-        void* pRenderer;
+        void* pBatchRenderer;
         void* pHead;
         void* pTail;
         float fDepth;
@@ -469,7 +469,7 @@ void BSBatchRenderer::StartGroupingAlphas(const NiBound& aBound, bool abZPrePass
         pGroup->ClearPasses(13);
         unsigned int uiZ = abZPrePass;
         NiPoint3 kDir = apCamera->kWorldDirection;
-        float fDepth = Dot(aBound.kCenter, kDir);
+        float fDepth = Dot(aBound.m_kCenter, kDir);
         pGroup->fDepth = abGetSortByClosestPoint ? fDepth - aBound.fRadius : fDepth;
         if (!uiZ)
             pGroup->ucFlags |= 1;

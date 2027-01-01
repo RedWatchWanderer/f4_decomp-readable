@@ -108,26 +108,26 @@ class NiAVObject {
 
     // On Windows Clang reserves the first 16 bytes before these fields.
     // The unused reference count already fits in that prefix.
-    unsigned uiRefCount;
-    BSFixedString name;
+    unsigned m_uiRefCount;
+    BSFixedString m_kName;
     void *pad18[3];
-    NiTransform local;
-    NiTransform world;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
 };
 class NiNode : public NiAVObject {
   public:
     char pad0b0[0x70];
     void *childrenVtbl;
-    NiAVObject **pChildren;
-    unsigned short usCapacity;
-    unsigned short usSize;
-    NiAVObject *GetAt(unsigned int i) const { return usSize > i ? pChildren[i] : 0; }
+    NiAVObject **m_kChildren_m_pBase;
+    unsigned short m_kChildren_m_usMaxSize;
+    unsigned short m_kChildren_m_usSize;
+    NiAVObject *GetAt(unsigned int i) const { return m_kChildren_m_usSize > i ? m_kChildren_m_pBase[i] : 0; }
 };
 
-static_assert(offsetof(NiAVObject, name) == 0x10, "node name");
-static_assert(offsetof(NiAVObject, world) == 0x70, "world transform");
-static_assert(offsetof(NiNode, pChildren) == 0x128, "children");
-static_assert(offsetof(NiNode, usSize) == 0x132, "child count");
+static_assert(offsetof(NiAVObject, m_kName) == 0x10, "node name");
+static_assert(offsetof(NiAVObject, m_kWorld) == 0x70, "world transform");
+static_assert(offsetof(NiNode, m_kChildren_m_pBase) == 0x128, "children");
+static_assert(offsetof(NiNode, m_kChildren_m_usSize) == 0x132, "child count");
 
 extern float fBS2HkScaleSC_Actor;
 
@@ -205,18 +205,18 @@ class ExtraDataList {
 };
 
 struct SetSubGraphFloatVariableFunctor {
-    BSFixedString name;
-    float value;
-    bool flag;
+    BSFixedString SetVariableFunctor_VariableName;
+    float SetVariableFunctor_Variable;
+    bool SetVariableFunctor_bSuccessful;
     SetSubGraphFloatVariableFunctor(const BSFixedString &arName, float afValue)
-        : name(arName), value(afValue), flag(true) {}
+        : SetVariableFunctor_VariableName(arName), SetVariableFunctor_Variable(afValue), SetVariableFunctor_bSuccessful(true) {}
 };
 // The call passes the graph manager and the address of the float functor.
 extern void BSAnimationGraphManager_ForEachSubGraphManager_Actor(BSAnimationGraphManager *self, SetSubGraphFloatVariableFunctor &arFunctor);
 
 struct PickNodeTransformFunctor {
-    const NiPoint3 *pPoint;
-    const NiMatrix3 *pRotation;
+    const NiPoint3 *hitPoint;
+    const NiMatrix3 *hitRot;
 };
 extern void NiNode_ForEachChild_lambda_16f6f5d8(NiNode *apNode, PickNodeTransformFunctor &arFunctor);
 
@@ -322,12 +322,12 @@ void UpdatePickNodes(Actor *actor) {
     float maxDistanceSq = fFXPickMaxDistance_uValue_str * fFXPickMaxDistance_uValue_str;
     unsigned index = 0;
     NiAVObject *camera = Main_spWorldRoot->GetAt(0);
-    NiPoint3 cameraPos = camera ? camera->world.m_Translate : Actor_GetLocationOnActor(pPlayer_2);
+    NiPoint3 cameraPos = camera ? camera->m_kWorld.m_Translate : Actor_GetLocationOnActor(pPlayer_2);
     if (pickNodes) {
         for (NiAVObject *node : pickNodes->nodes) {
-            NiPoint3 direction = NiPoint3(0.0f, 1.0f, 0.0f) * node->world.m_Rotate;
+            NiPoint3 direction = NiPoint3(0.0f, 1.0f, 0.0f) * node->m_kWorld.m_Rotate;
             float length = pickNodes->lengths[index];
-            NiPoint3 start(node->world.m_Translate);
+            NiPoint3 start(node->m_kWorld.m_Translate);
             direction.Unitize();
             bhkPickData pd;
             pd.SetStartDirection(start, direction, length);
@@ -348,7 +348,7 @@ void UpdatePickNodes(Actor *actor) {
             BSAnimationGraphManager *spanimGraphManager = 0;
             if (GetAnimationGraphManager(actor, spanimGraphManager)) {
                 char varName[32];
-                const char *nodeName = node->name.QString();
+                const char *nodeName = node->m_kName.QString();
                 int nodeIndex = strtol(nodeName + strlen(FXPickBoneBaseName.QString()), 0, 10);
                 float fraction = 1.0f - hitFraction;
 

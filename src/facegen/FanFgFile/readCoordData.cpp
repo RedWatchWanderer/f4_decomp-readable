@@ -14,10 +14,10 @@ inline void operator delete(void *p) throw() {
 }
 struct CoordMatrix {
   std::vector<float> data;
-  unsigned rows, cols;
+  unsigned nrows, ncols;
   void resize(int count) {
-    rows = count;
-    cols = 1;
+    nrows = count;
+    ncols = 1;
     data.resize(count);
   }
 };
@@ -54,7 +54,7 @@ bool readCoordData(FutBinaryFileC &bfile, unsigned &egmKey, unsigned &egtKey,
     if (!bfile.read(samples, 2, numGs))
       return false;
     for (unsigned i = 0; i < numGs; ++i) {
-      float &entry = coordGs.data[(size_t)i * coordGs.cols];
+      float &entry = coordGs.data[(size_t)i * coordGs.ncols];
       entry = static_cast<float>(samples[i] * 0.001);
     }
   }
@@ -64,7 +64,7 @@ bool readCoordData(FutBinaryFileC &bfile, unsigned &egmKey, unsigned &egtKey,
     if (!bfile.read(samples, 2, numGa))
       return false;
     for (unsigned i = 0; i < numGa; ++i) {
-      float &entry = coordGa.data[(size_t)i * coordGa.cols];
+      float &entry = coordGa.data[(size_t)i * coordGa.ncols];
       entry = static_cast<float>(samples[i] * 0.001);
     }
   }
@@ -74,7 +74,7 @@ bool readCoordData(FutBinaryFileC &bfile, unsigned &egmKey, unsigned &egtKey,
     if (!bfile.read(samples, 2, numTs))
       return false;
     for (unsigned i = 0; i < numTs; ++i) {
-      float &entry = coordTs.data[(size_t)i * coordTs.cols];
+      float &entry = coordTs.data[(size_t)i * coordTs.ncols];
       entry = static_cast<float>(samples[i] * 0.001);
     }
   }
@@ -84,7 +84,7 @@ bool readCoordData(FutBinaryFileC &bfile, unsigned &egmKey, unsigned &egtKey,
     if (!bfile.read(samples, 2, numTa))
       return false;
     for (unsigned i = 0; i < numTa; ++i) {
-      float &entry = coordTa.data[(size_t)i * coordTa.cols];
+      float &entry = coordTa.data[(size_t)i * coordTa.ncols];
       entry = static_cast<float>(samples[i] * 0.001);
     }
   }

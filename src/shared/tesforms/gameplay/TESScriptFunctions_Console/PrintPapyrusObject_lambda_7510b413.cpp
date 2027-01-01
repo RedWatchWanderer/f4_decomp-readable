@@ -110,9 +110,9 @@ class ObjectTypeInfo : public BSIntrusiveRefCounted {
 public:
     virtual ~ObjectTypeInfo();
     struct VariableInfo {
-        BSFixedString sName;
+        BSFixedString name;
         TypeInfo type;
-        bool bConst;
+        bool isConst;
     };
     const VariableInfo* QVariables() const {
         return reinterpret_cast<const VariableInfo*>(static_cast<const uint64_t*>(pData) + uiUserFlagCount);
@@ -218,7 +218,7 @@ struct GroupHeader {
     ScriptHeader& script;
     BSScript::GroupRef& group;
 };
-struct VariableHeader { bool& printed; };
+struct VariableHeader { bool& bprintedVarHeader; };
 // The array argument is the scrap allocation and count used for the sorted names.
 extern unsigned BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton(VariableNames*, const BSFixedString&);
 struct NameCollector {
@@ -229,14 +229,14 @@ struct NameCollector {
     }
 };
 struct PropertyGroupPrinter4 {
-    BSScript::GroupRef& defaultGroup;
-    bool& found;
-    BSScript::ObjectRef& object;
-    BSScript::TypeRef& type;
-    VariableNames& names;
-    const VMPtr& context;
-    const BSFixedString& filter;
-    ScriptHeader& header;
+    BSScript::GroupRef& pungroupedGroup;
+    bool& bprintedProperties;
+    BSScript::ObjectRef& spobj;
+    BSScript::TypeRef& ptype;
+    VariableNames& svarNamesA;
+    const VMPtr& apVM;
+    const BSFixedString& asVarMatchPattern;
+    ScriptHeader& printLocalHeader;
 };
 struct PropertyPrinter {
     bool& filtered;
@@ -317,7 +317,7 @@ bool PrintPapyrusObject(BSScript::Object* apObj, const VMPtr& apVM,
                     else
                         userFlags = flags.Read32();
                 }
-                result = collector(variable->sName, variable->type, userFlags, variable->bConst);
+                result = collector(variable->name, variable->type, userFlags, variable->isConst);
             }
         }
         if (svarNamesA.size > 1) {

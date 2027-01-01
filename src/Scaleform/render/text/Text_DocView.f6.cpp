@@ -250,7 +250,7 @@ public:
 class Paragraph
 {
 public:
-    void*   pVtbl;
+    void*   Text_pText;
     void*   Pad08;
     void*   Pad10;
     void*   Pad18;
@@ -1528,7 +1528,7 @@ private:
     char                Pad28[0x18];
     UInt32              ColorV;
     SInt16              LetterSpacing;
-    UInt16              FontSizeV;
+    UInt16              FontSize;
     UInt8               FormatFlags;
     UInt16              PresentMask;
 public:
@@ -1557,7 +1557,7 @@ public:
     bool IsSingleFontNameSet() const { return (PresentMask & PresentMask_SingleFontName) != 0; }
     bool IsImageDescSet() const { return (PresentMask & PresentMask_ImageDesc) != 0; }
     HTMLImageTagDesc* GetImageDesc() const;
-    float GetFontSize() const { return FontSizeV * 0.05f; }
+    float GetFontSize() const { return FontSize * 0.05f; }
     bool IsUrlSet() const { return (PresentMask & PresentMask_Url) != 0 && Url.GetLength() != 0; }
 };
 

@@ -60,9 +60,9 @@ using AttractionObjectLOSUtils::CacheEntry;
 
 
 struct Entry {
-  unsigned __int64 key;
-  NiPointer<CacheEntry> value;
-  Entry *next;
+  unsigned __int64 Key;
+  NiPointer<CacheEntry> Value;
+  Entry *pNext;
 };
 struct Kernel;
 // SetAt reads the retained pointer by address. The caller takes one reference on either
@@ -84,13 +84,13 @@ struct Kernel {
     Entry *match = 0;
     if (entries) {
       Entry *e = &entries[hash & (capacity - 1)];
-      if (e && e->next) {
+      if (e && e->pNext) {
         do {
-          if (e->key == key) {
+          if (e->Key == key) {
             match = e;
             break;
           }
-          e = e->next;
+          e = e->pNext;
         } while (e && e != sentinel);
       }
     }
@@ -152,7 +152,7 @@ bool AttractionObjectLOSManager::CalculateAttractionObjectLOS(Actor *apActor, TE
       Entry *found = CachedAttractionObjectLOSMap.table.Find(uikey);
       bool hit = found != 0;
       if (hit) {
-        if (CacheEntry *entry = found->value) {
+        if (CacheEntry *entry = found->Value) {
           entry->IncRefCount();
           spcachedAttractionObjectLOS = entry;
         }

@@ -62,7 +62,7 @@ struct CellBuffer : CellBufferBase {
     uint8_t unk18[8];
     CellEntryList entries;
     uint8_t unk21[0x27];
-    PendingArray pending;
+    PendingArray EventArray;
 };
 
 // Destroys the cell buffer in place.
@@ -208,7 +208,7 @@ struct BGSRegisteredStoryEvent {
 class BGSStoryEvent {
 public:
   unsigned pad00;
-  unsigned uiEventIndex;
+  unsigned uiIndex;
   ObjectRefHandle QRef(unsigned auiMemberIndex) const;
   BGSKeyword *QKeyword(unsigned auiMemberIndex) const;
   TESForm *QForm(unsigned auiMemberIndex) const;
@@ -239,7 +239,7 @@ void BGSStoryEventManager::BuildDisplayStringsForEvent(
   for (unsigned i = 0; i < 6; ++i)
     apBuffer[i][0] = 0;
   const BGSStoryEventMemberArray &members =
-      *QInstance().RegisteredEventArray[arEvent.uiEventIndex].pMembers;
+      *QInstance().RegisteredEventArray[arEvent.uiIndex].pMembers;
   for (unsigned i = 0; i < members.size(); ++i) {
     const BGSStoryEventMember &member = members[i];
     strcpy_s(apBuffer[i], member.QName());

@@ -23,7 +23,7 @@ public:
   };
   struct Tracks {
     int m_numBytes, m_numTracks;
-    char masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   bool m_deleteTracks;
@@ -93,7 +93,7 @@ struct hkbGeneratorOutput
 {
     struct TrackHeader
     {
-        short m00;
+        short m_capacity;
     };
 
     struct ConstTrack
@@ -119,7 +119,7 @@ public:
 void hkbGeneratorOutputUtils::overlayPaletteTrack(const hkbGeneratorOutput::ConstTrack& trackIn, hkbGeneratorOutput::Track& trackInOut)
 {
     hkbGeneratorOutput::TrackHeader* header = trackIn.m_header;
-    int capacity = header->m00;
+    int capacity = header->m_capacity;
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int rounded = (capacity * 4 + 0x7f) & 0xffffff80;
     char* block = allocator->m_cur;
@@ -210,7 +210,7 @@ public:
         short m_capacity;
         short m_numData;
         short m_dataOffset;
-        short m_elementSize;
+        short m_elementSizeBytes;
         float m_onFraction;
         unsigned char m_flags;
         unsigned char m_type;
@@ -237,7 +237,7 @@ public:
     }
 
     Tracks* m_tracks;
-    bool m_ownsTracks;
+    bool m_deleteTracks;
 };
 
 static_assert(sizeof(hkbGeneratorOutput) == 0x10, "Generator output size");
@@ -461,7 +461,7 @@ public:
     };
     struct TracksHeader
     {
-        int m_capacity;
+        int m_numBytes;
         int m_numTracks;
         char pad08[8];
     };
@@ -1060,14 +1060,14 @@ class hkbGeneratorPartitionInfo
 {
     uint32_t bits[9];
     char pad[2];
-    int16_t numPartitions;
+    int16_t m_numMaxPartitions;
 public:
     bool hkbGeneratorOutputUtils_hasBoneIndex(int32_t numPoseLocal, int16_t boneIdx) const;
 };
 
 bool hkbGeneratorPartitionInfo::hkbGeneratorOutputUtils_hasBoneIndex(int32_t numPoseLocal, int16_t boneIdx) const
 {
-    if (numPartitions > 0)
+    if (m_numMaxPartitions > 0)
     {
         const int64_t wide = boneIdx;
         const int shift = static_cast<int>(wide & 31);
@@ -1096,7 +1096,7 @@ public:
   };
   struct Tracks {
     int m_numBytes, m_numTracks;
-    char masterAlignment[8];
+    char m_masterHeader_m_unused[8];
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   bool m_deleteTracks;
@@ -1202,11 +1202,11 @@ class hkLifoAllocator
 {
 public:
     char pad[0x10];
-    int slabSize;               // 0x10
+    int m_slabSize;               // 0x10
     int pad14;
-    char* current;              // 0x18
-    char* end;                  // 0x20
-    char* firstNonLifoEnd;      // 0x28
+    char* m_cur;              // 0x18
+    char* m_end;                  // 0x20
+    char* m_firstNonLifoEnd;      // 0x28
 
     template <typename T> friend void hkDeallocateStack(T* ptr, int n);
 
@@ -1220,10 +1220,10 @@ template <typename T> void hkDeallocateStack(T* ptr, int n)
     int bytes = (n * (int)sizeof(T) + 127) & 0xffffff80;
     hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int aligned = (bytes + 15) & 0xfffffff0;
-    if (bytes > allocator->slabSize || (char*)ptr + aligned != allocator->current || allocator->firstNonLifoEnd == (char*)ptr)
+    if (bytes > allocator->m_slabSize || (char*)ptr + aligned != allocator->m_cur || allocator->m_firstNonLifoEnd == (char*)ptr)
         allocator->slowBlockFree(ptr, aligned);
     else
-        allocator->current = (char*)ptr;
+        allocator->m_cur = (char*)ptr;
 }
 
 template void hkDeallocateStack<signed char>(signed char* ptr, int n);
@@ -1295,10 +1295,10 @@ class hkLifoAllocator {
 public:
     void* vtbl;
     void* m_impl;
-    int m_maxSize;
-    void* m_lastFreedBlock;
+    int m_slabSize;
+    void* m_cur;
     void* m_end;
-    void* m_lastAllocedBlock;
+    void* m_firstNonLifoEnd;
 };
 
 // hkLifoAllocator::slowBlockFree is protected, so this toolchain mangles it under a name the
@@ -1317,10 +1317,10 @@ extern "C" void hkLocalBuffer_signed_char_dtor(hkLocalBuffer<signed char>* pBuff
     hkLifoAllocator* pAllocator = reinterpret_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     const int iAligned = (iSize + 0x0F) & ~0x0F;
 
-    if (iSize <= pAllocator->m_maxSize &&
-        pData + iAligned == pAllocator->m_lastFreedBlock &&
-        pAllocator->m_lastAllocedBlock != pData) {
-        pAllocator->m_lastFreedBlock = pData;
+    if (iSize <= pAllocator->m_slabSize &&
+        pData + iAligned == pAllocator->m_cur &&
+        pAllocator->m_firstNonLifoEnd != pData) {
+        pAllocator->m_cur = pData;
     } else {
         hkLifoAllocator_slowBlockFree(pAllocator, pData, iAligned);
     }

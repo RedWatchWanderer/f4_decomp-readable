@@ -98,9 +98,9 @@ public:
     void buildEffMassMatrixAt(const hkVector4f& position, hkMatrix3f& effectiveMass) const;
 
 private:
-    hkVector4f m_centerOfMassWorld;
+    hkVector4f m_centerOfMassAndMassFactor;
     hkQuaternionf m_orientation;
-    hkHalf m_inverseInertiaAndMass[4];
+    hkHalf m_inverseInertia[4];
 };
 
 // Subtracts the argument from the destination matrix in place.
@@ -110,14 +110,14 @@ extern "C" void hkMatrix3f_sub(hkMatrix3f* destination, const hkMatrix3f& subtra
 void hknpMotion::buildEffMassMatrixAt(const hkVector4f& position, hkMatrix3f& effectiveMass) const
 {
     hkVector4f inverseInertiaAndMass;
-    inverseInertiaAndMass.load<4>(m_inverseInertiaAndMass);
+    inverseInertiaAndMass.load<4>(m_inverseInertia);
     hkFloat32 inverseMass = inverseInertiaAndMass.getComponent<3>().getReal();
     if (inverseMass == 0.0f) {
         inverseMass = 1.0f;
     }
 
     hkVector4f offset;
-    offset.setSub(position, m_centerOfMassWorld);
+    offset.setSub(position, m_centerOfMassAndMassFactor);
     hkMatrix3f skew;
     skew.setCrossSkewSymmetric(offset);
     hkMatrix3f inverseInertiaWorld;

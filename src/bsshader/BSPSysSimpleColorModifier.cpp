@@ -103,13 +103,13 @@ struct NiBinaryStream
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
-    size_t absolutePos;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
     char pad000[0x398];
-    NiBinaryStream* istr;
+    NiBinaryStream* m_pkIstr;
 };
 
 
@@ -117,12 +117,12 @@ struct BSPSysSimpleColorModifier
 {
     char pad00[0x30];
     NiColorA colors[3];
-    float fadeInPercent;
-    float fadeOutPercent;
-    float color1EndPercent;
-    float color1StartPercent;
-    float color2EndPercent;
-    float color2StartPercent;
+    float fFadeInPct;
+    float fFadeOutPct;
+    float fColor1EndPct;
+    float fColor2StartPct;
+    float fColor2EndPct;
+    float fColor3StartPct;
 };
 
 void NiPSysModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStream* stream);
@@ -130,19 +130,19 @@ void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
 
 inline void StreamRead(NiStream* stream, float* value)
 {
-    NiBinaryStream* s = stream->istr;
-    s->absolutePos += s->DoRead(value, 4);
+    NiBinaryStream* s = stream->m_pkIstr;
+    s->m_uiAbsoluteCurrentPos += s->DoRead(value, 4);
 }
 
 void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStream& kStream)
 {
     NiPSysModifier_LoadBinary(self, &kStream);
-    StreamRead(&kStream, &self->fadeInPercent);
-    StreamRead(&kStream, &self->fadeOutPercent);
-    StreamRead(&kStream, &self->color1EndPercent);
-    StreamRead(&kStream, &self->color1StartPercent);
-    StreamRead(&kStream, &self->color2EndPercent);
-    StreamRead(&kStream, &self->color2StartPercent);
+    StreamRead(&kStream, &self->fFadeInPct);
+    StreamRead(&kStream, &self->fFadeOutPct);
+    StreamRead(&kStream, &self->fColor1EndPct);
+    StreamRead(&kStream, &self->fColor2StartPct);
+    StreamRead(&kStream, &self->fColor2EndPct);
+    StreamRead(&kStream, &self->fColor3StartPct);
     NiColorA_LoadBinary(&self->colors[0], &kStream);
     NiColorA_LoadBinary(&self->colors[1], &kStream);
     NiColorA_LoadBinary(&self->colors[2], &kStream);
@@ -172,8 +172,8 @@ void BSPSysSimpleColorModifier_RegisterStreamables(void)
 struct NiStream
 {
     char pad000[0x398];
-    NiBinaryStream* input;  // 398
-    NiBinaryStream* output; // 3A0
+    NiBinaryStream* m_pkIstr;  // 398
+    NiBinaryStream* m_pkOstr; // 3A0
 };
 
 
@@ -184,12 +184,12 @@ struct BSPSysSimpleColorModifier
 {
     char pad00[0x30];
     NiColorA colors[3];  // 30
-    float fadeInPercent;   // 60
-    float fadeOutPercent;  // 64
-    float color1EndPercent;   // 68
-    float color1StartPercent; // 6C
-    float color2EndPercent;   // 70
-    float color2StartPercent; // 74
+    float fFadeInPct;   // 60
+    float fFadeOutPct;  // 64
+    float fColor1EndPct;   // 68
+    float fColor2StartPct; // 6C
+    float fColor2EndPct;   // 70
+    float fColor3StartPct; // 74
 
     void SaveBinary(NiStream& kStream);
 };
@@ -198,12 +198,12 @@ struct BSPSysSimpleColorModifier
 void BSPSysSimpleColorModifier::SaveBinary(NiStream& kStream)
 {
     NiPSysModifier_SaveBinary(this, &kStream);
-    kStream.output->Write(&fadeInPercent, 4);
-    kStream.output->Write(&fadeOutPercent, 4);
-    kStream.output->Write(&color1EndPercent, 4);
-    kStream.output->Write(&color1StartPercent, 4);
-    kStream.output->Write(&color2EndPercent, 4);
-    kStream.output->Write(&color2StartPercent, 4);
+    kStream.m_pkOstr->Write(&fFadeInPct, 4);
+    kStream.m_pkOstr->Write(&fFadeOutPct, 4);
+    kStream.m_pkOstr->Write(&fColor1EndPct, 4);
+    kStream.m_pkOstr->Write(&fColor2StartPct, 4);
+    kStream.m_pkOstr->Write(&fColor2EndPct, 4);
+    kStream.m_pkOstr->Write(&fColor3StartPct, 4);
     NiColorA_SaveBinary(&colors[0], &kStream);
     NiColorA_SaveBinary(&colors[1], &kStream);
     NiColorA_SaveBinary(&colors[2], &kStream);
@@ -241,7 +241,7 @@ public:
     static NiObject* CreateObject();
 
     const void* const* vtable;
-    uint64_t unk08, unk10, unk18, unk20, unk28;
+    uint64_t unk08, m_kName, unk18, m_pkTarget, unk28;
     float kColor1[4];
     float kColor2[4];
     float kColor3[4];
@@ -325,16 +325,16 @@ public:
                               float fadeInEnd, float fadeOutStart, float color1End, float color2Start, float color2End,
                               float color3Start) throw();
 
-    NiColorA color1;
-    NiColorA color2;
-    NiColorA color3;
-    float fadeInEnd;
-    float fadeOutStart;
-    float color1End;
-    float color2Start;
-    float color2End;
-    float color3Start;
-    bool initialized;
+    NiColorA kColor1;
+    NiColorA kColor2;
+    NiColorA kColor3;
+    float fFadeInPct;
+    float fFadeOutPct;
+    float fColor1EndPct;
+    float fColor2StartPct;
+    float fColor2EndPct;
+    float fColor3StartPct;
+    bool bSetupSystem;
 };
 
 // src: RTTI (the vtable stored is BSPSysSimpleColorModifier's)
@@ -344,16 +344,16 @@ BSPSysSimpleColorModifier::BSPSysSimpleColorModifier(const char* pcName, const N
                                                      float afColor3StartPct) throw()
     : BSPSysModifier_NiPSysModifier_ctor_BSFixedString(BSFixedString(pcName), 3000)
 {
-    this->color1 = akColor1;
-    this->color2 = akColor2;
-    this->color3 = akColor3;
-    this->fadeInEnd = afFadeInPct;
-    this->fadeOutStart = afFadeOutPct;
-    this->color1End = afColor1EndPct;
-    this->color2Start = afColor2StartPct;
-    this->color2End = afColor2EndPct;
-    this->color3Start = afColor3StartPct;
-    initialized = false;
+    this->kColor1 = akColor1;
+    this->kColor2 = akColor2;
+    this->kColor3 = akColor3;
+    this->fFadeInPct = afFadeInPct;
+    this->fFadeOutPct = afFadeOutPct;
+    this->fColor1EndPct = afColor1EndPct;
+    this->fColor2StartPct = afColor2StartPct;
+    this->fColor2EndPct = afColor2EndPct;
+    this->fColor3StartPct = afColor3StartPct;
+    bSetupSystem = false;
 }
 }   // namespace ns_BSPSysSimpleColorModifier_ctor_char
 

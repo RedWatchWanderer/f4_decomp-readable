@@ -123,9 +123,9 @@ struct HUDModeEvent;
 
 class HUDModeType;
 struct HUDModes {
-    BSTArray<HUDModeType> modes;
-    uint32_t allowedModeFlags;
-    bool visible;
+    BSTArray<HUDModeType> ValidHUDModesA;
+    uint32_t ePowerArmorHUDVisibilityRule;
+    bool bCanBeVisible;
 };
 
 class ExplosiveIndicatorResultEvent;
@@ -144,7 +144,7 @@ public:
             if (hadValue) {
                 source.CopyTo(Value());
             } else {
-                BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(&valueStorage, source);
+                BSTArray_HUDExplosiveIndicatorData_BSTArrayHeapAllocator_ctor_HUDExplosivesDataModel(&AlignedBuffer, source);
                 hasValue = true;
             }
         }
@@ -157,9 +157,9 @@ private:
         return hadValue && CompareArrays(source, Value(), equal);
     }
 
-    T& Value() { return *reinterpret_cast<T*>(&valueStorage); }
+    T& Value() { return *reinterpret_cast<T*>(&AlignedBuffer); }
 
-    typename std::aligned_storage<sizeof(T), __alignof(T)>::type valueStorage;
+    typename std::aligned_storage<sizeof(T), __alignof(T)>::type AlignedBuffer;
     bool hasValue;
 };
 
@@ -170,9 +170,9 @@ public:
     void ClearValue();
 
     bool HasValue() {
-        BSSpinLock* lock = &valueLock;
+        BSSpinLock* lock = &DataLock;
         lock->Lock();
-        bool hasValue = currentValue.HasValue();
+        bool hasValue = OptionalValue.HasValue();
         if (lock) {
             lock->Unlock();
         }
@@ -180,9 +180,9 @@ public:
     }
 
     void SetValueIfDifferent(const IndicatorArray& value) {
-        BSSpinLock* lock = &valueLock;
+        BSSpinLock* lock = &DataLock;
         lock->Lock();
-        if (currentValue.SetValueIfDifferent(value)) {
+        if (OptionalValue.SetValueIfDifferent(value)) {
             BroadcastEvent();
         }
         if (lock) {
@@ -191,8 +191,8 @@ public:
     }
 
 private:
-    BSTOptional<IndicatorArray> currentValue;
-    BSSpinLock valueLock;
+    BSTOptional<IndicatorArray> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 class HUDExplosivesDataModel : public BSTEventSink<HUDModeEvent> {
@@ -247,7 +247,7 @@ extern PlayerReference* pPlayer_2;
 template <class Interface>
 class BSPointerHandleSmartPointer {
 public:
-    void* pointer;
+    void* m_pObject;
 };
 
 class Projectile {
@@ -340,7 +340,7 @@ extern void ArrayQuickSortRecursive_HUDExplosiveIndicatorData(IndicatorArray& da
 
 // src: PC_PDB_2019 0x140a30ba0
 void HUDExplosivesDataModel::UpdateHUDModel() {
-    if (ValidHUDModes.visible) {
+    if (ValidHUDModes.bCanBeVisible) {
         IndicatorArray data;
         BSTArrayHeapAllocator_ctor(&data);
         BSTArrayBase_ctor(&data);
@@ -436,7 +436,7 @@ struct NiPointer {
 };
 
 struct Closure {
-    void* pOwner;
+    void* arFunctor;
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& ahRef, LocalTESObjectREFR*& aspOut);
@@ -448,7 +448,7 @@ int HUDExplosivesDataModel_lambda_261214bc_operator_call(Closure* apThis, int, c
     NiPointer<LocalTESObjectREFR> spref;
     spref.m_pObject = raw;
     if (spref.m_pObject) {
-        return HUDExplosivesDataModel_lambda_28899d4a_operator_call(apThis->pOwner, spref.m_pObject);
+        return HUDExplosivesDataModel_lambda_28899d4a_operator_call(apThis->arFunctor, spref.m_pObject);
     }
     return BSContainer::Continue;
 }
@@ -842,8 +842,8 @@ public:
     // BSTValueEventSource<ExplosiveIndicatorResultEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // The global source of value requests for ExplosiveIndicatorResultEvent, when it exists.  src: reasoned
@@ -975,16 +975,16 @@ public:
     // BSTValueEventSource<ExplosiveIndicatorResultEvent>::BroadcastEvent  // src: modding community (Buffout 4 PDB)
     void BroadcastEvent();
 
-    BSTOptional<ValueType> optionalValue;
-    BSSpinLock dataLock;
+    BSTOptional<ValueType> OptionalValue;
+    BSSpinLock DataLock;
 };
 
 // Drops the held value and announces that there is none.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSource<ExplosiveIndicatorResultEvent>::ClearValue()
 {
-    BSAutoLock locker(dataLock);
-    optionalValue.Reset();
+    BSAutoLock locker(DataLock);
+    OptionalValue.Reset();
     BroadcastEvent();
 }
 }   // namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_ClearValue
@@ -1047,9 +1047,9 @@ public:
         }
     }
 
-    const T& GetValue() const { return *reinterpret_cast<const T*>(Storage); }
+    const T& GetValue() const { return *reinterpret_cast<const T*>(AlignedBuffer); }
 
-    __declspec(align(8)) unsigned char Storage[sizeof(T)];    // 0x00
+    __declspec(align(8)) unsigned char AlignedBuffer[sizeof(T)];    // 0x00
     bool hasValue;                                            // sizeof(T)
 };
 

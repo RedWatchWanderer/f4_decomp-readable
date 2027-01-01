@@ -32,7 +32,7 @@ class FixedString
 public:
     void* m_pBuffer;                // 0x00
     unsigned __int64 m_Length;      // 0x08
-    char m_Data[Size];              // 0x10
+    char m_buffer[Size];              // 0x10
 
     // bnet::_impl::FixedString<...>::Append  // src: PDB 1.10.155
     void Append(char const* src, unsigned __int64 len);
@@ -46,9 +46,9 @@ public:
             bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Source is bigger than available space on buffer");
         const unsigned __int64 avail = Size - 1 - m_Length;
         const unsigned __int64 copy = std::min(avail, len);
-        memcpy_2(&m_Data[m_Length], src, copy);
+        memcpy_2(&m_buffer[m_Length], src, copy);
         m_Length += copy;
-        m_Data[m_Length] = 0;
+        m_buffer[m_Length] = 0;
     }
 };
 

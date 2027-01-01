@@ -294,16 +294,16 @@ struct NiStream {
 
     const Methods* methods;
     uint8_t unknown08[0x398];
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkOstr;
 };
 
 struct NiCamera {
     uint8_t unknown00[0x160];
-    float left, right, top, bottom, nearPlane, farPlane;
-    bool orthographic;
+    float m_kViewFrustum_m_fLeft, m_kViewFrustum_m_fRight, m_kViewFrustum_m_fTop, m_kViewFrustum_m_fBottom, m_kViewFrustum_m_fNear, m_kViewFrustum_m_fFar;
+    bool m_kViewFrustum_m_bOrtho;
     uint8_t unknown179[11];
-    float viewportLeft, viewportRight, viewportTop, viewportBottom;
-    float lodAdjust;
+    float m_kPort_m_left, m_kPort_m_right, m_kPort_m_top, m_kPort_m_bottom;
+    float m_fLODAdjust;
 
     void SaveBinary(NiStream& kStream);
 };
@@ -314,24 +314,24 @@ void NiAVObject_SaveBinary(NiCamera* camera, NiStream& stream);
 void NiCamera::SaveBinary(NiStream& kStream) {
     NiAVObject_SaveBinary(this, kStream);
     uint16_t usObsolete = 0;
-    kStream.output->Write(usObsolete);
-    kStream.output->Write(left);
-    kStream.output->Write(right);
-    kStream.output->Write(top);
-    kStream.output->Write(bottom);
-    kStream.output->Write(nearPlane);
-    kStream.output->Write(farPlane);
-    uint8_t bOrtho = orthographic;
-    kStream.output->Write(bOrtho);
-    kStream.output->Write(viewportLeft);
-    kStream.output->Write(viewportRight);
-    kStream.output->Write(viewportTop);
-    kStream.output->Write(viewportBottom);
-    kStream.output->Write(lodAdjust);
+    kStream.m_pkOstr->Write(usObsolete);
+    kStream.m_pkOstr->Write(m_kViewFrustum_m_fLeft);
+    kStream.m_pkOstr->Write(m_kViewFrustum_m_fRight);
+    kStream.m_pkOstr->Write(m_kViewFrustum_m_fTop);
+    kStream.m_pkOstr->Write(m_kViewFrustum_m_fBottom);
+    kStream.m_pkOstr->Write(m_kViewFrustum_m_fNear);
+    kStream.m_pkOstr->Write(m_kViewFrustum_m_fFar);
+    uint8_t bOrtho = m_kViewFrustum_m_bOrtho;
+    kStream.m_pkOstr->Write(bOrtho);
+    kStream.m_pkOstr->Write(m_kPort_m_left);
+    kStream.m_pkOstr->Write(m_kPort_m_right);
+    kStream.m_pkOstr->Write(m_kPort_m_top);
+    kStream.m_pkOstr->Write(m_kPort_m_bottom);
+    kStream.m_pkOstr->Write(m_fLODAdjust);
     kStream.methods->saveLink(&kStream, 0);
     uint32_t uiSize = 0;
-    kStream.output->Write(uiSize);
-    kStream.output->Write(uiSize);
+    kStream.m_pkOstr->Write(uiSize);
+    kStream.m_pkOstr->Write(uiSize);
 }
 }   // namespace ns_NiCamera_SaveBinary
 
@@ -342,14 +342,14 @@ namespace ns_NiCamera_ctor {
 struct NiUpdateData
 {
     NiUpdateData()
-        : m_fTime(0.0f), m_pkObject(0), m_pkResetNode(0), m_uiFlags(0)
+        : fTime(0.0f), pCamera(0), m_pkResetNode(0), FadeNodeDepth(0)
     {
     }
 
-    float m_fTime;           // 0x00
-    NiCamera* m_pkObject;        // 0x08
+    float fTime;           // 0x00
+    NiCamera* pCamera;        // 0x08
     void* m_pkResetNode;     // 0x10
-    unsigned int m_uiFlags;  // 0x18
+    unsigned int FadeNodeDepth;  // 0x18
 };
 
 struct NiFrustum
@@ -368,14 +368,14 @@ struct NiFrustum
 struct NiRect
 {
     NiRect(float fLeft = 0.0f, float fRight = 0.0f, float fTop = 0.0f, float fBottom = 0.0f)
-        : m_fLeft(fLeft), m_fRight(fRight), m_fTop(fTop), m_fBottom(fBottom)
+        : m_left(fLeft), m_right(fRight), m_top(fTop), m_bottom(fBottom)
     {
     }
 
-    float m_fLeft;
-    float m_fRight;
-    float m_fTop;
-    float m_fBottom;
+    float m_left;
+    float m_right;
+    float m_top;
+    float m_bottom;
 };
 
 class NiAVObject
@@ -427,10 +427,10 @@ NiCamera::NiCamera()
     m_fMinNearPlaneDist = 0.1f;
     m_fMaxFarNearRatio = 10000.0f;
 
-    m_kPort.m_fLeft = 0.0f;
-    m_kPort.m_fTop = 1.0f;
-    m_kPort.m_fBottom = 0.0f;
-    m_kPort.m_fRight = 1.0f;
+    m_kPort.m_left = 0.0f;
+    m_kPort.m_top = 1.0f;
+    m_kPort.m_bottom = 0.0f;
+    m_kPort.m_right = 1.0f;
 
     m_fLODAdjust = 1.0f;
 
@@ -610,9 +610,9 @@ public:
     virtual void UpdateWorldData(NiUpdateData* pkData);
 
     void* pUnknown08;
-    void* pUnknown10;
-    NiTimeController* pUnknown18;
-    NiExtraDataContainer* pUnknown20;
+    void* m_kName;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
     NiAVObject* m_pkParent;              // +0x28
     NiTransform m_kLocal;                // +0x30
     NiTransform m_kWorld;                // +0x70
@@ -859,7 +859,7 @@ struct CameraRow {
 };
 
 struct CameraSphere {
-    CameraPoint center;
+    CameraPoint m_kCenter;
     float radius;
 };
 
@@ -877,7 +877,7 @@ void NiCamera_ScreenSpaceBoundBoundNoClip(const CameraProjection& camera, const 
                    CameraPoint& kMinBound, CameraPoint& kMaxBound, float tolerance)
 {
     const float fRadius = kSBound.radius;
-    const CameraPoint kCenter(kSBound.center.x, kSBound.center.y, kSBound.center.z);
+    const CameraPoint kCenter(kSBound.m_kCenter.x, kSBound.m_kCenter.y, kSBound.m_kCenter.z);
     const CameraPoint kCSmLoc = kCenter - camera.translation;
     const float nearDepth = camera.nearDepth;
     const float reciprocal = 1.0f / (camera.farDepth - nearDepth);
@@ -1314,14 +1314,14 @@ namespace ns_NiCamera_UpdateWorldBound {
 
 struct NiTransform
 {
-    NiMatrix3 rotate;     // 00
-    NiPoint3 translate;   // 30
-    float scale;          // 3C
+    NiMatrix3 m_Rotate;     // 00
+    NiPoint3 m_Translate;   // 30
+    float m_fScale;          // 3C
 };
 
 struct NiBound
 {
-    NiPoint3 center;   // 00
+    NiPoint3 m_kCenter;   // 00
     float radius;      // 0C
 };
 
@@ -1345,7 +1345,7 @@ public:
 
 void NiCamera::UpdateWorldBound()
 {
-    worldBound.center = world.translate;
+    worldBound.m_kCenter = world.m_Translate;
 }
 }   // namespace ns_NiCamera_UpdateWorldBound
 

@@ -45,8 +45,8 @@ public:
 class BGSPickupPutdownSounds;
 extern void BGSPickupPutdownSounds_dtor(BGSPickupPutdownSounds *self);
 class __declspec(novtable) BGSPickupPutdownSounds {
-  BGSSoundDescriptorForm* pickupSound;
-  BGSSoundDescriptorForm* putdownSound;
+  BGSSoundDescriptorForm* pPickupSound;
+  BGSSoundDescriptorForm* pPutdownSound;
 
 public:
   virtual ~BGSPickupPutdownSounds() { BGSPickupPutdownSounds_dtor(this); }

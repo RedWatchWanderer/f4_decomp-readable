@@ -265,9 +265,9 @@ public:
     void AddtoActorKnowList(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
 
     char pad00[0x10];
-    bool bReported;            // 0x10
+    bool breported;            // 0x10
     char pad11[0x3b];
-    bool bGuardsResponding;    // 0x4c
+    bool bguardrespond;    // 0x4c
     char pad4d[0x13];
     TESFaction* GetCrimeFaction() const { return pCrimeFaction; }   // src: reasoned (inline getter)
 
@@ -324,7 +324,7 @@ bool FindActorsToRespondCrimeAlarmVisitor::operator()(const BSPointerHandle<Acto
         {
             if (!bCrimeReported)
             {
-                rCrime.bReported = true;
+                rCrime.breported = true;
                 bCrimeReported = true;
             }
             if (!spactor->IsDead(false) && !spactor->IsDisabled() && !spactor->IsDeleted() && !spactor->IsDead(false))
@@ -374,7 +374,7 @@ bool FindActorsToRespondCrimeAlarmVisitor::operator()(const BSPointerHandle<Acto
                             pProcess->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, true);
                             bool bIsGuard = (spactor->uiFlags & 0x40000000) != 0;
                             if (bIsGuard)
-                                rCrime.bGuardsResponding = true;
+                                rCrime.bguardrespond = true;
                         }
                     }
                 }

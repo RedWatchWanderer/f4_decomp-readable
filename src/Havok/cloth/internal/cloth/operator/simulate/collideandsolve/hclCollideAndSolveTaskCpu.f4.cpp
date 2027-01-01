@@ -21,7 +21,7 @@ class hclShape : public hkReferencedObject
 public:
 	struct hclShapeBufferStorage
 	{
-		__declspec(align(16)) hkUint8 m_buffer[512];
+		__declspec(align(16)) hkUint8 m_storage[512];
 	};
 
 	int m_type;
@@ -188,7 +188,7 @@ class hclSimClothInstance : public hkReferencedObject
 public:
 	const hclSimClothData* m_simClothData;
 	hkArray<hkVector4f> m_particlePositions;
-	hkArray<hkVector4f> m_particlePrevPositions;
+	hkArray<hkVector4f> m_particlePositionsPrevious;
 };
 
 
@@ -206,7 +206,7 @@ static void _collideAndSolveSingleCollidable(const hclCollidable* pCollidable, c
 	const hclCapsuleShape* shape = static_cast<const SHAPE*>(pCollidable->m_shape)->createTransformedShape(pCollidable->m_transform, buffer);
 
 	hkVector4f* positions = simClothInstance->m_particlePositions.begin();
-	hkVector4f* prevPositions = simClothInstance->m_particlePrevPositions.begin();
+	hkVector4f* prevPositions = simClothInstance->m_particlePositionsPrevious.begin();
 	const hkUint16* particleIndices = particles.begin();
 
 	const int numQuads = (hkUint16)(particles.getSize() / 4);
@@ -271,7 +271,7 @@ static void _collideAndSolveSingleCollidable(const hclCollidable* pCollidable, c
           		const hkReal signedDistance = (dist - radius.getComponent<0>()).getReal();
           		if (!(signedDistance >= 0.0f))
           		{
-          			contactHandler.handle1Contact(index, signedDistance, pCollidable, closest, normal, radius.getComponent<0>(), particleData.m_friction, simClothInstance->m_particlePositions.begin(), simClothInstance->m_particlePrevPositions.begin(), timestep);
+          			contactHandler.handle1Contact(index, signedDistance, pCollidable, closest, normal, radius.getComponent<0>(), particleData.m_friction, simClothInstance->m_particlePositions.begin(), simClothInstance->m_particlePositionsPrevious.begin(), timestep);
           		}
           		++j;
     	        }

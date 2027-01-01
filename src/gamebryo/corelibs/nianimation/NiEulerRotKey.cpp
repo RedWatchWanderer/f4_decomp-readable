@@ -126,11 +126,11 @@ struct NiEulerRotKey {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t m_quat_m_fZ;
-    uint32_t count[3];
-    uint32_t type[3];
-    uint8_t kind[3];
+    uint32_t m_uiNumKeys[3];
+    uint32_t m_eType[3];
+    uint8_t m_ucSizes[3];
     uint8_t unk2f;
-    void* data[3];
+    void* m_apkKeys[3];
     void LoadBinary(NiStream& stream);
 };
 
@@ -143,14 +143,14 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 void NiEulerRotKey::LoadBinary(NiStream& stream)
 {
     for (int i = 0; i < 3; ++i) {
-        ReadBytes(&stream, &count[i], 4);
-        if (count[i] > 0) {
+        ReadBytes(&stream, &m_uiNumKeys[i], 4);
+        if (m_uiNumKeys[i] > 0) {
             int eType;
             ReadBytes(&stream, &eType, 4);
-            this->type[i] = eType;
-            kind[i] = lambda_1472f570_operator_call_helper[0x5c0b7e0 + eType];
+            this->m_eType[i] = eType;
+            m_ucSizes[i] = lambda_1472f570_operator_call_helper[0x5c0b7e0 + eType];
             MakeFunc cf = reinterpret_cast<MakeFunc*>(&lambda_1472f570_operator_call_helper[0x5c0aa60])[eType];
-            data[i] = cf(&stream, count[i]);
+            m_apkKeys[i] = cf(&stream, m_uiNumKeys[i]);
         }
     }
 }
@@ -222,7 +222,7 @@ namespace ns_NiEulerRotKey_SaveBinary {
 class NiStream {
 public:
     uint8_t unknown00[0x3a0];
-    NiBinaryStream* output;
+    NiBinaryStream* m_pkOstr;
 };
 
 
@@ -246,9 +246,9 @@ void NiEulerRotKey::SaveBinary(NiStream& stream, NiAnimationKey* pkKey)
 {
     NiEulerRotKey* pkEuler = (NiEulerRotKey*)pkKey;
     for (unsigned int i = 0; i < 3; i++) {
-        stream.output->Write(&pkEuler->m_uiNumKeys[i], 4);
+        stream.m_pkOstr->Write(&pkEuler->m_uiNumKeys[i], 4);
         if (pkEuler->m_uiNumKeys[i] > 0) {
-            stream.output->Write(&pkEuler->m_eType[i], 4);
+            stream.m_pkOstr->Write(&pkEuler->m_eType[i], 4);
             NiAnimationKey_ms_saves[pkEuler->m_eType[i]](stream, pkEuler->m_apkKeys[i], pkEuler->m_uiNumKeys[i]);
         }
     }
@@ -713,23 +713,23 @@ extern void (*NiAnimationKey_ms_deletes[])(void*);
 
 struct SlotTable
 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint32_t unk10;
+    uint32_t m_fTime;
+    uint32_t m_quat_m_fW;
+    uint32_t m_quat_m_fX;
+    uint32_t m_quat_m_fY;
+    uint32_t m_quat_m_fZ;
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;
-    uint32_t kinds[3];
+    uint32_t m_eType[3];
     uint32_t unk2c;
-    void* handles[3];
+    void* m_apkKeys[3];
 };
 
 void NiEulerRotKey_CleanUp(SlotTable* table)
 {
-    uint32_t* countSlot = table->kinds;
-    void** handleSlot = table->handles;
+    uint32_t* countSlot = table->m_eType;
+    void** handleSlot = table->m_apkKeys;
     uint64_t remaining = 3;
     while (remaining != 0)
     {
@@ -767,20 +767,20 @@ void __fastcall NiEulerRotKey::ReplaceKeys(
 // @f4 0x141c4e270  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:345
 struct BoundsSource {
     uint8_t unk00[0x14];
-    uint32_t counts[3];
+    uint32_t m_uiNumKeys[3];
     uint8_t unk20[0xc];
-    uint8_t strides[3];
+    uint8_t m_ucSizes[3];
     uint8_t unk2f;
-    uint8_t* arrays[3];
+    uint8_t* m_apkKeys[3];
 };
 
 void NiEulerRotKey_GetActiveTimeRange(BoundsSource* source, float* arBegin, float* arEnd)
 {
     *arBegin = 3.4028234663852886e+38f;
-    uint8_t* stridePtr = source->strides;
+    uint8_t* stridePtr = source->m_ucSizes;
     *arEnd = -3.4028234663852886e+38f;
-    uint8_t** arrayPtr = source->arrays;
-    uint32_t* countPtr = source->counts;
+    uint8_t** arrayPtr = source->m_apkKeys;
+    uint32_t* countPtr = source->m_uiNumKeys;
     uint64_t remaining = 3;
 
     do

@@ -86,7 +86,7 @@ struct OBJ_REFR {
 };
 class TESForm : public BaseFormComponent {
   public:
-    uint64_t unmodeledSourceFiles;
+    uint64_t SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -104,7 +104,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
     OBJ_REFR data;
     LOADED_REF_DATA* pLoadedData;
     BGSInventoryList* pInventoryList;
-    uint64_t unmodeledExtraList;
+    uint64_t spExtraList;
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;
@@ -572,7 +572,7 @@ class CombatController
 public:
     CombatHandlePtr<Actor> GetAttacker() const
     {
-        return CombatHandlePtr<Actor>(pAttacker, GetAttackerHandle());
+        return CombatHandlePtr<Actor>(spCachedAttacker, GetAttackerHandle());
     }
 
     BSPointerHandle<Actor> GetAttackerHandle() const { return hAttacker; }
@@ -583,7 +583,7 @@ public:
     uint64_t Map_pTerminator;
     uint64_t field20;
     uint64_t Map_pTable;
-    uint64_t field30;
+    uint64_t Lock;
     uint64_t field38;
     uint64_t pCombatGroup;
     uint64_t pCombatState;
@@ -595,7 +595,7 @@ public:
     uint64_t field70;
     uint64_t field78;
     uint64_t pCurrentCombatStyle;
-    uint64_t field88;
+    uint64_t UpdateTimer;
     uint64_t field90;
     uint64_t AimControllerArray_pBuffer;
     uint64_t fieldA0;
@@ -625,7 +625,7 @@ public:
     uint64_t field160;
     uint64_t BehaviorTreeMap_pTable;
     uint64_t field170;
-    Actor* pAttacker;
+    Actor* spCachedAttacker;
 };
 
 // src: PC_PDB_2019 (CombatBehaviorController)
@@ -795,8 +795,8 @@ public:
     uint64_t Object_pObject;
     uint64_t Object_spInstanceData_pPtr;
     uint32_t fRadius;
-    NiPoint3 kLocation;
-    float fDistance;
+    NiPoint3 Location;
+    float fAngle;
     uint32_t field2C;
 };
 
@@ -816,8 +816,8 @@ public:
 void CombatBehaviorAcquireFurniture::Enter()
 {
     CombatHandlePtrProxy<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
-    spPath = CombatPathUtilities::CreatePath(spattacker.GetPointer(), Furniture.kLocation, CombatPath_DEFAULT_RADIUS, CombatFlagsT<__int64>(5));
-    const float fDistance = Furniture.fDistance;
+    spPath = CombatPathUtilities::CreatePath(spattacker.GetPointer(), Furniture.Location, CombatPath_DEFAULT_RADIUS, CombatFlagsT<__int64>(5));
+    const float fDistance = Furniture.fAngle;
     const float fAngle = DEG_1_CombatBehaviorAcquire;
     spPath->GetPathingRequest()->SetGoal(fDistance, fAngle);
     spPath->Start();

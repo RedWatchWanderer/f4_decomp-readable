@@ -152,13 +152,13 @@ class TESObjectWEAP :
 {
 public:
     struct RangedData {
-        BGSProjectile* uiUnknown00; // meaning unknown
-        float uiUnknown08; // meaning unknown
-        float uiUnknown0C; // meaning unknown
-        float uiUnknown10; // meaning unknown
-        float uiUnknown14; // meaning unknown
-        float uiUnknown18; // meaning unknown
-        float uiUnknown1C; // meaning unknown
+        BGSProjectile* pOverrideProjectile; // meaning unknown
+        float fFireSeconds; // meaning unknown
+        float fFiringRumbleLeftMotorStrength; // meaning unknown
+        float fFiringRumbleRightMotorStrength; // meaning unknown
+        float fFiringRumbleDuration; // meaning unknown
+        float fReloadSeconds; // meaning unknown
+        float fBoltChargeSeconds; // meaning unknown
     };
 
     struct InstanceData : public TBO_InstanceData {
@@ -236,9 +236,9 @@ float TESObjectWEAP::GetBoltChargeTime(const InstanceData* apData) const
 {
     float fBoltCharge;
     if (apData && apData->pRangedData)
-        fBoltCharge = apData->pRangedData->uiUnknown1C;
+        fBoltCharge = apData->pRangedData->fBoltChargeSeconds;
     else if (WeaponData.pRangedData)
-        fBoltCharge = WeaponData.pRangedData->uiUnknown1C;
+        fBoltCharge = WeaponData.pRangedData->fBoltChargeSeconds;
     else
         fBoltCharge = 0.0f;
     return fBoltCharge / (apData ? apData->fSpeed : WeaponData.fSpeed);
@@ -251,7 +251,7 @@ float TESObjectWEAP::GetFireTime(const InstanceData* apData) const
     const RangedData* pRanged =
         apData && apData->pRangedData ? apData->pRangedData : WeaponData.pRangedData;
     if (pRanged)
-        fFireSeconds = pRanged->uiUnknown08;
+        fFireSeconds = pRanged->fFireSeconds;
     return fFireSeconds / (apData ? apData->fSpeed : WeaponData.fSpeed);
 }
 
@@ -307,7 +307,7 @@ float CombatFormulas::CalcWeaponAttacksPerSecond(
             const TESObjectWEAP::RangedData* pRanged =
                 pData && pData->pRangedData ? pData->pRangedData : pWeapon->WeaponData.pRangedData;
             if (pRanged)
-                fReloadSeconds = pRanged->uiUnknown18;
+                fReloadSeconds = pRanged->fReloadSeconds;
             fReload = fReloadSeconds / (pData ? pData->fReloadSpeed : pWeapon->WeaponData.fReloadSpeed);
         } else {
             fReload = 0.0f;
@@ -335,7 +335,7 @@ float CombatFormulas::CalcWeaponAttacksPerSecond(
 struct InstanceData
 {
     virtual void unk00(uint32_t flags) = 0;
-    long refCount;
+    long uiRefCount;
     uint8_t unk0c[0xfc];
     int32_t unk108;
 };
@@ -343,7 +343,7 @@ struct InstanceData
 struct Object
 {
     uint8_t unk00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b[0x285];
     int32_t unk2a0;
 };
@@ -359,17 +359,17 @@ struct BGSObjectInstance
     BGSObjectInstance(Object* form, InstanceData* data) { BGSObjectInstance_ctor_TESForm(this, form, data); }
     ~BGSObjectInstance()
     {
-        InstanceData* value = data;
+        InstanceData* value = spInstanceData;
         if (value)
         {
-            long remaining = _InterlockedDecrement((long*)&value->refCount);
+            long remaining = _InterlockedDecrement((long*)&value->uiRefCount);
             if (remaining == 0)
                 value->unk00(1);
         }
     }
 
     Object* form;
-    InstanceData* data;
+    InstanceData* spInstanceData;
 };
 
 struct AttackData
@@ -434,12 +434,12 @@ int32_t CombatFormulas::CalcAttackStagger(ActorValueOwner* victim, ActorValueOwn
     int32_t attackDamage = 0;
 
     BGSObjectInstance instance =
-        (form != 0 && form->formType == 0x2b)
+        (form != 0 && form->cFormType == 0x2b)
         ? BGSObjectInstance(weapon)
         : BGSObjectInstance(0, 0);
 
     int32_t weaponDamage = instance.form
-        ? (instance.data ? instance.data->unk108 : instance.form->unk2a0)
+        ? (instance.spInstanceData ? instance.spInstanceData->unk108 : instance.form->unk2a0)
         : 0;
 
     AttackDataRef attack =
@@ -459,7 +459,7 @@ namespace ns_CombatFormulas_CalcWeaponPower {
 struct TBO_InstanceData {
     virtual ~TBO_InstanceData();
 
-    int32_t refCount;
+    int32_t uiRefCount;
     uint8_t pad0C[0xEC];
     float chargeTime;
     uint8_t padFC[0x14];
@@ -476,23 +476,23 @@ struct TESObjectWEAP {
 };
 
 struct BGSObjectInstance {
-    TESObjectWEAP* object;
-    TBO_InstanceData* instanceData;
+    TESObjectWEAP* pObject;
+    TBO_InstanceData* spInstanceData;
 
     ~BGSObjectInstance() {
-        TBO_InstanceData* ptr = instanceData;
-        if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->refCount)) == 0) {
+        TBO_InstanceData* ptr = spInstanceData;
+        if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->uiRefCount)) == 0) {
             delete ptr;
         }
     }
 
     float GetChargeTime() const {
-        return instanceData ? instanceData->chargeTime : object->chargeTime;
+        return spInstanceData ? spInstanceData->chargeTime : pObject->chargeTime;
     }
 
     bool HasChargingAttack() const {
-        return (instanceData ? static_cast<uint8_t>((instanceData->flags >> 11) & 1)
-                             : static_cast<uint8_t>((object->flags >> 11) & 1)) != 0;
+        return (spInstanceData ? static_cast<uint8_t>((spInstanceData->flags >> 11) & 1)
+                             : static_cast<uint8_t>((pObject->flags >> 11) & 1)) != 0;
     }
 };
 
@@ -504,9 +504,9 @@ struct EquippedWeaponData {
 
 struct EquippedItem {
     uint8_t pad00[0x18];
-    uint32_t equipIndex;
+    uint32_t EquipIndex;
     uint8_t pad1C[0x04];
-    EquippedWeaponData* data;
+    EquippedWeaponData* spData;
 };
 
 
@@ -534,8 +534,8 @@ float GetEquippedWeaponChargeProgress(const EquippedItem* arEquippedWeapon, cons
     float fpower = 1.0f;
     BGSObjectInstance weapon = BGSObjectInstance_ctor(arEquippedWeapon);
 
-    if (weapon.object &&
-        (weapon.object->weaponType == 7 || weapon.GetChargeTime() > 0.0f) &&
+    if (weapon.pObject &&
+        (weapon.pObject->weaponType == 7 || weapon.GetChargeTime() > 0.0f) &&
         BSTSingletonSDMBase_pinstanceS_VATS->mode != 1) {
         float chargeTime = weapon.GetChargeTime();
         if (arFiringActor == TESObjectREFR_pPlayerRefr && weapon.HasChargingAttack()) {
@@ -543,16 +543,16 @@ float GetEquippedWeaponChargeProgress(const EquippedItem* arEquippedWeapon, cons
             if (Actor_GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT)) {
                 float fattackHeldSec = abPreviousPower ? PlayerControls_GetRightAttackLastHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls)
                                              : PlayerControls_GetRightAttackHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls);
-                if (weapon.object->weaponType == 7) {
+                if (weapon.pObject->weaponType == 7) {
                     float maxTime =
-                        CombatFormulas_CalcWeaponAnimationSpeed(pPlayer_2, &weapon, arEquippedWeapon->equipIndex);
+                        CombatFormulas_CalcWeaponAnimationSpeed(pPlayer_2, &weapon, arEquippedWeapon->EquipIndex);
                     fpower = CombatFormulas_CalcArrowPower(fattackHeldSec, maxTime);
                 } else if (chargeTime > 0.0f) {
                     fpower = fattackHeldSec / chargeTime;
                 }
             }
         } else {
-            AimModel* chargeState = arEquippedWeapon->data->chargeState;
+            AimModel* chargeState = arEquippedWeapon->spData->chargeState;
             if (chargeState && chargeTime > 0.0f) {
                 fpower = chargeState->fLastShotDeltaMs / (chargeTime * 1000.0f);
             }
@@ -582,13 +582,13 @@ struct Handle
     Handle(void* key, int flags) throw() { BGSObjectInstance_ctor_TESForm(this, key, flags); }
     ~Handle() throw()
     {
-        TBO_InstanceData* p = second;
+        TBO_InstanceData* p = spInstanceData;
         if (p && _InterlockedDecrement(&p->refCount) == 0)
             p->Delete(1);
     }
 
-    void* first;                    // 0x00
-    TBO_InstanceData* second;    // 0x08
+    void* pObject;                    // 0x00
+    TBO_InstanceData* spInstanceData;    // 0x08
 };
 
 struct Source;
@@ -599,7 +599,7 @@ Handle GetUnarmedWeapon(Source* apActorForm)
 {
     Handle unarmedWeapon;
     Actor_GetUnarmedWeapon(apActorForm, &unarmedWeapon);
-    return unarmedWeapon.first ? Handle(unarmedWeapon) : Handle(pDefaultUnarmedWeapon, 0);
+    return unarmedWeapon.pObject ? Handle(unarmedWeapon) : Handle(pDefaultUnarmedWeapon, 0);
 }
 }   // namespace ns_GetUnarmedWeapon
 

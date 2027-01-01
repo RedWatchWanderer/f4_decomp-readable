@@ -39,10 +39,10 @@ union StringStorage {
     char* ptr;
 };
 
-struct LocalString {
-    StringStorage storage;
-    size_t len;
-    size_t cap;
+struct std_basic_string_char {
+    StringStorage _Bx;
+    size_t _Mysize;
+    size_t _Myres;
 };
 
 struct FutBinaryFileC {
@@ -64,10 +64,10 @@ bool fanReadFgFile(std::string const& fname, unsigned int& egmKey, unsigned int&
                    FR2MatrixVTC<float>& coordGs, FR2MatrixVTC<float>& coordGa,
                    FR2MatrixVTC<float>& coordTs, FR2MatrixVTC<float>& coordTa)
 {
-    LocalString fileId;
-    fileId.cap = 15;
-    fileId.len = 0;
-    fileId.storage.buf[0] = 0;
+    std_basic_string_char fileId;
+    fileId._Myres = 15;
+    fileId._Mysize = 0;
+    fileId._Bx.buf[0] = 0;
 
     unsigned int dum1;
     unsigned int dum2;
@@ -76,15 +76,15 @@ bool fanReadFgFile(std::string const& fname, unsigned int& egmKey, unsigned int&
     __nop();
     FutBinaryFileC bfile(reinterpret_cast<const std::string&>(fileId));
 
-    if (fileId.cap >= 0x10) {
-        char* oldPtr = fileId.storage.ptr;
+    if (fileId._Myres >= 0x10) {
+        char* oldPtr = fileId._Bx.ptr;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldPtr, false);
     }
-    fileId.cap = 15;
-    fileId.len = 0;
-    fileId.storage.buf[0] = 0;
+    fileId._Myres = 15;
+    fileId._Mysize = 0;
+    fileId._Bx.buf[0] = 0;
 
     bool ok;
     if (!bfile.openForRead(fname))
@@ -98,14 +98,14 @@ bool fanReadFgFile(std::string const& fname, unsigned int& egmKey, unsigned int&
 
 // @f4 0x142931af0  facegen/FanFgFile.cpp:336
 namespace ns_readBuffer {
-struct String {
-    char buffer[16];
-    uint64_t size;
-    uint64_t capacity;
+struct std_basic_string_char {
+    char _Bx[16];
+    uint64_t _Mysize;
+    uint64_t _Myres;
 };
 
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(String* str, const char* text, uint32_t length);
-void futSetLastError(int code, String* str);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(std_basic_string_char* str, const char* text, uint32_t length);
+void futSetLastError(int code, std_basic_string_char* str);
 
 bool readBuffer(char* out, uint32_t unitSize, uint32_t numUnits, uint64_t* itr, uint32_t eof)
 {
@@ -114,10 +114,10 @@ bool readBuffer(char* out, uint32_t unitSize, uint32_t numUnits, uint64_t* itr, 
 
     if (remaining < needed)
     {
-        String message;
-        message.capacity = 0xf;
-        message.size = 0;
-        message.buffer[0] = 0;
+        std_basic_string_char message;
+        message._Myres = 0xf;
+        message._Mysize = 0;
+        message._Bx[0] = 0;
         std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(&message, "string buffer", 0xd);
         futSetLastError(FUTERR_FILE_CORRUPT, &message);
         return false;
@@ -139,24 +139,24 @@ bool readBuffer(char* out, uint32_t unitSize, uint32_t numUnits, uint64_t* itr, 
 
 // @f4 0x142931fc0  facegen/FanFgFile.cpp:732
 namespace ns_appendToBuffer {
-struct ByteVector;
-void std_vector_char_std_allocator_char_Reallocate_BSFaceGenBinaryFile(ByteVector* bytes, size_t newCapacity);
+struct std_vector_char;
+void std_vector_char_std_allocator_char_Reallocate_BSFaceGenBinaryFile(std_vector_char* bytes, size_t newCapacity);
 
-struct ByteVector
+struct std_vector_char
 {
-    unsigned char* first;
-    unsigned char* last;
-    unsigned char* limit;
+    unsigned char* _Myfirst;
+    unsigned char* _Mylast;
+    unsigned char* _Myend;
 
     __forceinline void ReserveForAppend()
     {
-        if (static_cast<size_t>(limit - last) < 1)
+        if (static_cast<size_t>(_Myend - _Mylast) < 1)
         {
             const size_t maxSize = static_cast<size_t>(-1);
-            if (maxSize - static_cast<size_t>(last - first) < 1)
+            if (maxSize - static_cast<size_t>(_Mylast - _Myfirst) < 1)
                 std::_Xlength_error("vector<T> too long");
-            const size_t required = static_cast<size_t>(last - first) + 1;
-            const size_t capacity = static_cast<size_t>(limit - first);
+            const size_t required = static_cast<size_t>(_Mylast - _Myfirst) + 1;
+            const size_t capacity = static_cast<size_t>(_Myend - _Myfirst);
             const size_t growth = capacity / 2;
             const size_t expanded = maxSize - growth < capacity ? 0 : capacity + growth;
             std_vector_char_std_allocator_char_Reallocate_BSFaceGenBinaryFile(this, expanded < required ? required : expanded);
@@ -165,25 +165,25 @@ struct ByteVector
 
     __forceinline void Append(const unsigned char& value)
     {
-        if (&value < last && first <= &value)
+        if (&value < _Mylast && _Myfirst <= &value)
         {
-            const size_t index = static_cast<size_t>(&value - first);
-            if (last == limit)
+            const size_t index = static_cast<size_t>(&value - _Myfirst);
+            if (_Mylast == _Myend)
                 ReserveForAppend();
-            new (last) unsigned char(first[index]);
-            ++last;
+            new (_Mylast) unsigned char(_Myfirst[index]);
+            ++_Mylast;
         }
         else
         {
-            if (last == limit)
+            if (_Mylast == _Myend)
                 ReserveForAppend();
-            new (last) unsigned char(value);
-            ++last;
+            new (_Mylast) unsigned char(value);
+            ++_Mylast;
         }
     }
 };
 
-void appendToBuffer(ByteVector* buf, const unsigned char* val,
+void appendToBuffer(std_vector_char* buf, const unsigned char* val,
                    uint32_t unitSize, uint32_t numUnits)
 {
     for (uint32_t yy = 0; yy < numUnits; ++yy)
@@ -727,7 +727,7 @@ struct Element {
 struct FanFgResidualS {
     uint32_t resOffset;
     uint32_t resScale;
-    Element items[4];
+    Element resMode[4];
 };
 
 void FR2MatrixVTC_float_ctor_BSFaceGenUtils(Element* element, const Element* other);   // element copy constructor
@@ -739,7 +739,7 @@ FanFgResidualS* FanFgResidualS_ctor_FanFgFile(FanFgResidualS* record, const FanF
 {
     record->resOffset = other.resOffset;
     record->resScale = other.resScale;
-    eh_vector_copy_constructor_iterator(record->items, other.items, sizeof(Element), 4, FR2MatrixVTC_float_ctor_BSFaceGenUtils, FR2MatrixVTC_float_dtor);
+    eh_vector_copy_constructor_iterator(record->resMode, other.resMode, sizeof(Element), 4, FR2MatrixVTC_float_ctor_BSFaceGenUtils, FR2MatrixVTC_float_dtor);
     return record;
 }
 }   // namespace ns_FanFgResidualS_ctor_FanFgFile
@@ -748,7 +748,7 @@ FanFgResidualS* FanFgResidualS_ctor_FanFgFile(FanFgResidualS* record, const FanF
 namespace ns_FanFgResidualS_ctor_FanFgFile_2 {
 struct FanFgResidualS {
     char pad00[8];
-    char items[4][0x20];  // 08
+    char resMode[4][0x20];  // 08
 };
 void FR2MatrixVTC_float_ctor_BSFaceGenDB(void* item);
 void FR2MatrixVTC_float_dtor(void* item);
@@ -757,7 +757,7 @@ void eh_vector_constructor_iterator(void* items, size_t size, int count, void (*
 // Constructs the four 0x20-byte items at +8.
 FanFgResidualS* FanFgResidualS_ctor_FanFgFile_2(FanFgResidualS* object)
 {
-    eh_vector_constructor_iterator(object->items, 0x20, 4, FR2MatrixVTC_float_ctor_BSFaceGenDB, FR2MatrixVTC_float_dtor);
+    eh_vector_constructor_iterator(object->resMode, 0x20, 4, FR2MatrixVTC_float_ctor_BSFaceGenDB, FR2MatrixVTC_float_dtor);
     return object;
 }
 }   // namespace ns_FanFgResidualS_ctor_FanFgFile_2
@@ -769,24 +769,24 @@ extern int MemoryManager_Instance_uiinitFence;            // its one-time initia
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // A heap buffer: the block pointer followed by two fields that are cleared when the block is released.
-struct HeapBuffer {
-    void* data;
-    uint64_t unk08;
-    uint64_t unk10;
+struct std_vector_short {
+    void* _Myfirst;
+    uint64_t _Mylast;
+    uint64_t _Myend;
 };
 
 // std_vector_short_std_allocator_short_dtor: releases the heap block of a buffer and clears the buffer.  src: reasoned name (placeholder kept)
-void std_vector_short_std_allocator_short_dtor(HeapBuffer* buffer)
+void std_vector_short_std_allocator_short_dtor(std_vector_short* buffer)
 {
-    void* block = buffer->data;
+    void* block = buffer->_Myfirst;
     if (block) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(block, false);
-        buffer->data = 0;
-        buffer->unk08 = 0;
-        buffer->unk10 = 0;
+        buffer->_Myfirst = 0;
+        buffer->_Mylast = 0;
+        buffer->_Myend = 0;
     }
 }
 }   // namespace ns_std_vector_short_std_allocator_short_dtor
@@ -804,12 +804,12 @@ template <class T, class A>
 class vector
 {
  public:
-    T* data;
-    uint64_t unk08;
-    int64_t unk10;
+    T* _Myfirst;
+    uint64_t _Mylast;
+    int64_t _Myend;
 
     void resize(uint64_t count);
-    T* data_ptr() const { return data; }
+    T* data_ptr() const { return _Myfirst; }
 };
 }
 
@@ -880,10 +880,10 @@ size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(const uint
 
 // @f4 0x142933320  VC/vector:1495
 struct Obj {
-    unsigned __int64 m_start;
-    unsigned __int64 m_end;
+    unsigned __int64 _Myfirst;
+    unsigned __int64 _Mylast;
 };
-bool std_vector_char_std_allocator_char_Inside(Obj* self, unsigned __int64 v) { bool a = v < self->m_end; bool b = self->m_start <= v; return a && b; }
+bool std_vector_char_std_allocator_char_Inside(Obj* self, unsigned __int64 v) { bool a = v < self->_Mylast; bool b = self->_Myfirst <= v; return a && b; }
 
 // @f4 0x142933340  VC/vector:1001
 namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_Make_iter {
@@ -1008,17 +1008,17 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const cha
 struct Element {
     char data[0x2];
 };
-struct Vector {
-    Element* first;
-    Element* last;
-    Element* end;
+struct std_vector_short {
+    Element* _Myfirst;
+    Element* _Mylast;
+    Element* _Myend;
 };
-void std_vector_short_std_allocator_short_Reallocate(Vector* vector, size_t capacity);
+void std_vector_short_std_allocator_short_Reallocate(std_vector_short* vector, size_t capacity);
 
 // The capacity to grow to for count elements (half again, at least count).
-inline size_t GrowTo(const Vector* vector, size_t count)
+inline size_t GrowTo(const std_vector_short* vector, size_t count)
 {
-    size_t capacity = vector->end - vector->first;
+    size_t capacity = vector->_Myend - vector->_Myfirst;
     capacity = 0x7FFFFFFFFFFFFFFF - capacity / 2 < capacity ? 0 : capacity + capacity / 2;
     if (capacity < count) {
         capacity = count;
@@ -1027,10 +1027,10 @@ inline size_t GrowTo(const Vector* vector, size_t count)
 }
 
 // Makes room for count more 0x2-byte elements (reallocation by std_vector_short_std_allocator_short_Reallocate).
-void std_vector_short_std_allocator_short_Reserve(Vector* vector, size_t _Count)
+void std_vector_short_std_allocator_short_Reserve(std_vector_short* vector, size_t _Count)
 {
-    if (static_cast<size_t>(vector->end - vector->last) < _Count) {
-        size_t size = vector->last - vector->first;
+    if (static_cast<size_t>(vector->_Myend - vector->_Mylast) < _Count) {
+        size_t size = vector->_Mylast - vector->_Myfirst;
         if (0x7FFFFFFFFFFFFFFF - size < _Count) {
             std::_Xlength_error("vector<T> too long");
         }
@@ -1044,19 +1044,19 @@ namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve {
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char* message);
 }
-struct Vector {
-    FanFgResidualS* first;
-    FanFgResidualS* last;
-    FanFgResidualS* end;
+struct std_vector_FanFgResidualS {
+    FanFgResidualS* _Myfirst;
+    FanFgResidualS* _Mylast;
+    FanFgResidualS* _Myend;
 };
-size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(Vector* vector, size_t count);
-void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reallocate(Vector* vector, size_t capacity);
+size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(std_vector_FanFgResidualS* vector, size_t count);
+void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reallocate(std_vector_FanFgResidualS* vector, size_t capacity);
 
 // Makes room for count more 0x88-byte elements (growth from std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to, reallocation by std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reallocate).
-void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve(Vector* vector, size_t _Count)
+void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Reserve(std_vector_FanFgResidualS* vector, size_t _Count)
 {
-    if (static_cast<size_t>(vector->end - vector->last) < _Count) {
-        size_t size = vector->last - vector->first;
+    if (static_cast<size_t>(vector->_Myend - vector->_Mylast) < _Count) {
+        size_t size = vector->_Mylast - vector->_Myfirst;
         if (0x1E1E1E1E1E1E1E1 - size < _Count) {
             std::_Xlength_error("vector<T> too long");
         }
@@ -1071,9 +1071,9 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
+	unsigned __int64 _Myfirst;
+	unsigned __int64 _Mylast;
+	unsigned __int64 _Myend;
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -1082,7 +1082,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void std_vector_short_std_allocator_short_Tidy(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->u0;
+	unsigned __int64 v0 = apThis->_Myfirst;
 	if (v0)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -1090,9 +1090,9 @@ void std_vector_short_std_allocator_short_Tidy(Object* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
+	apThis->_Myfirst = 0;
+	apThis->_Mylast = 0;
+	apThis->_Myend = 0;
 	}
 }
 }   // namespace ns_std_vector_short_std_allocator_short_Tidy
@@ -1366,33 +1366,33 @@ namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear {
 struct FanFgResidualS
 {
     uint64_t unk00;
-    uint8_t body[0x80];
+    uint8_t resMode[0x80];
 };
 
-struct EntryList
+struct std_vector_FanFgResidualS
 {
-    FanFgResidualS* begin;
-    FanFgResidualS* end;
+    FanFgResidualS* _Myfirst;
+    FanFgResidualS* _Mylast;
 };
 
 void eh_vector_destructor_iterator(void* item, uint32_t count, uint32_t stride, void* destructor);
 void FR2MatrixVTC_float_dtor();
 
-void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear(EntryList* list)
+void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear(std_vector_FanFgResidualS* list)
 {
-    FanFgResidualS* end = list->end;
-    FanFgResidualS* current = list->begin;
+    FanFgResidualS* end = list->_Mylast;
+    FanFgResidualS* current = list->_Myfirst;
 
     if (current != end)
     {
         do
         {
-            eh_vector_destructor_iterator(&current->body, 0x20, 0x20 - 0x1c, (void*)&FR2MatrixVTC_float_dtor);
+            eh_vector_destructor_iterator(&current->resMode, 0x20, 0x20 - 0x1c, (void*)&FR2MatrixVTC_float_dtor);
             current = (FanFgResidualS*)((char*)current + 0x88);
         } while (current != end);
-        list->begin = list->begin;
+        list->_Myfirst = list->_Myfirst;
     }
-    list->end = list->begin;
+    list->_Mylast = list->_Myfirst;
 }
 }   // namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear
 
@@ -1485,27 +1485,27 @@ struct Iterator : IteratorTag {
     Iterator(FanFgResidualS* start) : position(start) {}
 };
 
-struct EntryArray {
-    FanFgResidualS* first;
-    FanFgResidualS* last;
+struct std_vector_FanFgResidualS {
+    FanFgResidualS* _Myfirst;
+    FanFgResidualS* _Mylast;
     Iterator std_vector_FanFgResidualS_std_allocator_FanFgResidualS_erase(Iterator from, Iterator to);
 };
 
 FanFgResidualS* std_Move_FanFgResidualS_FanFgResidualS(FanFgResidualS* from, FanFgResidualS* to, FanFgResidualS* dest, IteratorTag tag);
-void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(EntryArray* array, FanFgResidualS* from, FanFgResidualS* to);
-void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear(EntryArray* array);
+void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(std_vector_FanFgResidualS* array, FanFgResidualS* from, FanFgResidualS* to);
+void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear(std_vector_FanFgResidualS* array);
 
 // Removes the entries in [from, to) and returns an iterator to the entry now at 'from'.
-Iterator EntryArray::std_vector_FanFgResidualS_std_allocator_FanFgResidualS_erase(Iterator _First_arg, Iterator _Last_arg)
+Iterator std_vector_FanFgResidualS::std_vector_FanFgResidualS_std_allocator_FanFgResidualS_erase(Iterator _First_arg, Iterator _Last_arg)
 {
-    if (_First_arg.position == first && _Last_arg.position == last) {
+    if (_First_arg.position == _Myfirst && _Last_arg.position == _Mylast) {
         std_vector_FanFgResidualS_std_allocator_FanFgResidualS_clear(this);
         return _First_arg;
     }
     if (_First_arg.position != _Last_arg.position) {
-        FanFgResidualS* newLast = std_Move_FanFgResidualS_FanFgResidualS(_Last_arg.position, last, _First_arg.position, _First_arg);
-        std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(this, newLast, last);
-        last = newLast;
+        FanFgResidualS* newLast = std_Move_FanFgResidualS_FanFgResidualS(_Last_arg.position, _Mylast, _First_arg.position, _First_arg);
+        std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(this, newLast, _Mylast);
+        _Mylast = newLast;
         return _First_arg;
     }
     return _First_arg;
@@ -1521,30 +1521,30 @@ struct CharVector
     void std_vector_char_std_allocator_char_push_back_FanFgFile(const char& a_value);
     void std_vector_char_std_allocator_char_Reserve_BSFaceGenBinaryFile(size_t a_count);
 
-    char* first;
-    char* last;
-    char* end;
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
 };
 
 void CharVector::std_vector_char_std_allocator_char_push_back_FanFgFile(const char& a_value)
 {
-    if (&a_value < last && first <= &a_value) {
-        size_t index = &a_value - first;
-        if (last == end) {
+    if (&a_value < _Mylast && _Myfirst <= &a_value) {
+        size_t index = &a_value - _Myfirst;
+        if (_Mylast == _Myend) {
             std_vector_char_std_allocator_char_Reserve_BSFaceGenBinaryFile(1);
         }
-        if (last) {
-            *last = first[index];
+        if (_Mylast) {
+            *_Mylast = _Myfirst[index];
         }
-        ++last;
+        ++_Mylast;
     } else {
-        if (last == end) {
+        if (_Mylast == _Myend) {
             std_vector_char_std_allocator_char_Reserve_BSFaceGenBinaryFile(1);
         }
-        if (last) {
-            *last = a_value;
+        if (_Mylast) {
+            *_Mylast = a_value;
         }
-        ++last;
+        ++_Mylast;
     }
 }
 
@@ -1553,14 +1553,14 @@ namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_resize {
 // src: PC_PDB_2019 0x1429341c0
 // Resizes a byte vector, shrinking or zero-filling new elements as needed.
 
-struct ByteVector;
-extern void std_vector_unsigned_char_std_allocator_unsigned_char_Reallocate(ByteVector* vec, size_t count);
+struct std_vector_unsigned_char;
+extern void std_vector_unsigned_char_std_allocator_unsigned_char_Reallocate(std_vector_unsigned_char* vec, size_t count);
 
-struct ByteVector
+struct std_vector_unsigned_char
 {
-    uint8_t* first;
-    uint8_t* last;
-    uint8_t* end;
+    uint8_t* _Myfirst;
+    uint8_t* _Mylast;
+    uint8_t* _Myend;
 
     struct Iter
     {
@@ -1571,17 +1571,17 @@ struct ByteVector
         bool operator!=(const Iter& other) const { return ptr != other.ptr; }
     };
 
-    Iter Begin() { return Iter(first); }
-    Iter End() { return Iter(last); }
+    Iter Begin() { return Iter(_Myfirst); }
+    Iter End() { return Iter(_Mylast); }
 
     size_t Size() const
     {
-        return static_cast<size_t>(last - first);
+        return static_cast<size_t>(_Mylast - _Myfirst);
     }
 
     size_t Capacity() const
     {
-        return static_cast<size_t>(end - first);
+        return static_cast<size_t>(_Myend - _Myfirst);
     }
 
     size_t GrowTo(size_t count) const
@@ -1595,7 +1595,7 @@ struct ByteVector
 
     void ReserveExtra(size_t count)
     {
-        if (static_cast<size_t>(end - last) < count)
+        if (static_cast<size_t>(_Myend - _Mylast) < count)
         {
             if (static_cast<size_t>(-1) - Size() < count)
                 std::_Xlength_error("vector<T> too long");
@@ -1606,7 +1606,7 @@ struct ByteVector
     void std_vector_unsigned_char_std_allocator_unsigned_char_resize(size_t newSize);
 };
 
-void ByteVector::std_vector_unsigned_char_std_allocator_unsigned_char_resize(size_t _Newsize)
+void std_vector_unsigned_char::std_vector_unsigned_char_std_allocator_unsigned_char_resize(size_t _Newsize)
 {
     if (_Newsize < Size())
     {
@@ -1614,18 +1614,18 @@ void ByteVector::std_vector_unsigned_char_std_allocator_unsigned_char_resize(siz
         Iter finish = End();
         if (pos == Begin() && finish == End())
         {
-            last = first;
+            _Mylast = _Myfirst;
         }
         else if (pos != finish)
         {
-            last = std::move(finish.ptr, last, pos.ptr);
+            _Mylast = std::move(finish.ptr, _Mylast, pos.ptr);
         }
     }
     else if (Size() < _Newsize)
     {
         ReserveExtra(_Newsize - Size());
-        memset(last, 0, _Newsize - Size());
-        last += _Newsize - Size();
+        memset(_Mylast, 0, _Newsize - Size());
+        _Mylast += _Newsize - Size();
     }
 }
 }   // namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_resize

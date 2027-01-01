@@ -16,7 +16,7 @@ struct BSHandleRefObject {
 // src: modding community
 struct TESObjectREFR {
     void* formVtable;
-    uint64_t formFlagsAndID;
+    uint64_t SourceFiles;
     void* formEditorData;
     void* formData;
     BSHandleRefObject handleRefObject;
@@ -25,19 +25,19 @@ struct TESObjectREFR {
 // src: modding community
 template <class T>
 struct NiPointer {
-    NiPointer() : pointer(nullptr) {}
+    NiPointer() : m_pObject(nullptr) {}
 
     void Release()
     {
-        if (pointer) {
-            BSHandleRefObject& handle = pointer->handleRefObject;
+        if (m_pObject) {
+            BSHandleRefObject& handle = m_pObject->handleRefObject;
             if ((_InterlockedDecrement(&handle.refCount) & 0x3FF) == 0) {
                 handle.DeleteThis();
             }
         }
     }
 
-    T* pointer;
+    T* m_pObject;
 };
 
 // src: reasoned names from the reference comparison
@@ -75,16 +75,16 @@ int CompareReferenceDistances(const ReferenceComparisonContext& context,
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(firstHandle, spref1);
 
     const float unavailable = FLT_MAX;
-    float firstDistance = spref1.pointer
-        ? TESObjectREFR_GetDistanceFromReference(spref1.pointer, context.origin, false, false)
+    float firstDistance = spref1.m_pObject
+        ? TESObjectREFR_GetDistanceFromReference(spref1.m_pObject, context.origin, false, false)
         : unavailable;
 
     ReferenceHandle secondHandle = second.referenceHandle;
     NiPointer<TESObjectREFR> spref2;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(secondHandle, spref2);
 
-    float secondDistance = spref2.pointer
-        ? TESObjectREFR_GetDistanceFromReference(spref2.pointer, context.origin, false, false)
+    float secondDistance = spref2.m_pObject
+        ? TESObjectREFR_GetDistanceFromReference(spref2.m_pObject, context.origin, false, false)
         : unavailable;
 
     int result = 0;

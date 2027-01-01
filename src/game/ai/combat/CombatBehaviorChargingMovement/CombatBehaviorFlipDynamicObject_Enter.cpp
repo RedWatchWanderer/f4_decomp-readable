@@ -548,10 +548,10 @@ public:
     virtual void Unk139();
     virtual NiAVObject* Get3D() const;
 
-    TESFileArray* pSourceFiles;                     // +0x08
-    unsigned int uiFormFlags;               // +0x10
-    unsigned int uiFormID;                  // +0x14
-    unsigned short usInGameFormFlags;       // +0x18
+    TESFileArray* SourceFiles;                     // +0x08
+    unsigned int iFormFlags;               // +0x10
+    unsigned int iFormID;                  // +0x14
+    unsigned short sInGameFormFlags;       // +0x18
     unsigned char cFormType;                // +0x1a
 };
 
@@ -568,7 +568,7 @@ public:
     __declspec(noalias) TESForm* GetSpace() const;                          // 0x14040f1d0
 
     unsigned long long RefrData[15];                    // +0x058
-    NiPoint3A Position;                                 // +0x0d0
+    NiPoint3A data_Location;                                 // +0x0d0
 };
 
 // src: PC_PDB_2019 Actor  (game/actors/actor.h)
@@ -630,8 +630,8 @@ struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilter
                                              float afMaxZ);         // 0x14248c5c0
     ~FindTriangleForLocationTraversableFilter() { }
 
-    float fMinZ;                                        // +0x08
-    float fMaxZ;                                        // +0x0c
+    float fMaxDistAbove;                                        // +0x08
+    float fMaxDistBelow;                                        // +0x0c
     unsigned char ucTraversalFlags;                     // +0x10
 };
 
@@ -646,7 +646,7 @@ public:
     NiPoint3 Location;                                  // +0x00
     const BSNavmeshInfo* pNavMesh;                      // +0x10
     const void* pNavMeshes;                             // +0x18
-    BSPathingCell* pCell;                               // +0x20
+    BSPathingCell* spCell;                               // +0x20
     unsigned short usTriangle;                          // +0x28
     unsigned char uiFlags;                              // +0x2a
     unsigned char uiClientData;                         // +0x2b
@@ -721,7 +721,7 @@ public:
     virtual void PathUnk_016();
     virtual BSPathingRequest* GetRequest();
 
-    unsigned int uiRequestID;                           // +0x010
+    unsigned int hActor;                           // +0x010
     unsigned int eState;                                // +0x014
 };
 
@@ -853,9 +853,9 @@ public:
     bool Check();                                                           // 0x140ff98b0
     bool GetEventData(const BSFixedString& arEventName, float& arfValue);    // 0x140ff9b40
 
-    BGSActionData kActionData;                                              // +0x00
-    BSScrapArray<AnimationSystemUtils::UtilsClipData> kClips;                // +0x60
-    unsigned int uiCombatAnimState;                                         // +0x80
+    BGSActionData ActionData;                                              // +0x00
+    BSScrapArray<AnimationSystemUtils::UtilsClipData> ClipData;                // +0x60
+    unsigned int eState;                                         // +0x80
 
 private:
     CombatAnimation(const CombatAnimation&);
@@ -872,8 +872,8 @@ public:
     ActorHandle hAttacker;                                  // +0x068
     ActorHandle hTarget;                                    // +0x06c
     unsigned long long ContextData070[33];                  // +0x070
-    Actor* pCachedAttacker;                                 // +0x178
-    Actor* pCachedTarget;                                   // +0x180
+    Actor* spCachedAttacker;                                 // +0x178
+    Actor* spCachedTarget;                                   // +0x180
 };
 
 class CombatBehaviorController
@@ -909,10 +909,10 @@ public:
     void Ascend();                                           // 0x1410c7be0
 
     unsigned long long ThreadData[37];                       // +0x000
-    CombatBehaviorContextStack* pContextStack;               // +0x128
+    CombatBehaviorContextStack* ContextPtr_pThread;               // +0x128
     unsigned long long uiContextIndex;                       // +0x130
     unsigned long long ThreadData138[4];                     // +0x138
-    CombatBehaviorController* pContextData;                 // +0x158
+    CombatBehaviorController* pController;                 // +0x158
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
@@ -952,7 +952,7 @@ class CombatBehaviorEventSink
 class AITimeStamp
 {
 public:
-    float fTime;
+    float fTimeStamp;
 };
 
 
@@ -971,7 +971,7 @@ class CombatProblematicTargets
 public:
     void Add(ObjectRefHandle ahTarget, float afWeight);             // 0x140845fc0
 
-    unsigned long long Targets000;
+    unsigned long long Targets_pBuffer;
     unsigned long long Targets008;
     unsigned long long Targets010;
 };
@@ -1032,22 +1032,22 @@ struct CombatActorPtr
 {
     CombatActorPtr(const CombatActorRef& arRef)
     {
-        Actor** ap = &pActor;
+        Actor** ap = &pObject;
         if (arRef.hActor.iBits)
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-                arRef.hActor, spActor);
-            *ap = spActor;
+                arRef.hActor, spObject);
+            *ap = spObject;
         }
         else
         {
             *ap = arRef.pActor;
         }
     }
-    operator Actor*() const { return pActor; }
-    Actor* operator->() const { return pActor; }
-    NiPointer<Actor> spActor;
-    Actor* pActor;
+    operator Actor*() const { return pObject; }
+    Actor* operator->() const { return pObject; }
+    NiPointer<Actor> spObject;
+    Actor* pObject;
 };
 
 class CombatBehaviorAccessors
@@ -1057,26 +1057,26 @@ public:
 
     static CombatController* GetActorContext()
     {
-        return CombatBehaviorController_pCurrentThread->pContextData->pCombatController;
+        return CombatBehaviorController_pCurrentThread->pController->pCombatController;
     }
 
     static CombatActorRef GetAttackerRef()
     {
         const ActorHandle hContext = GetActorContext()->hAttacker;
-        return CombatActorRef(GetActorContext()->pCachedAttacker, hContext);
+        return CombatActorRef(GetActorContext()->spCachedAttacker, hContext);
     }
 
     static CombatActorRef GetTargetRef()
     {
         const ActorHandle hContext = GetActorContext()->hTarget;
-        return CombatActorRef(GetActorContext()->pCachedTarget, hContext);
+        return CombatActorRef(GetActorContext()->spCachedTarget, hContext);
     }
 
     // The context of the behaviour node the thread is running, in the thread's context buffer.
     static CombatBehaviorContextChargingMovement* GetCurrentContext()
     {
         CombatBehaviorThread* const pThread = CombatBehaviorController_pCurrentThread;
-        CombatBehaviorContextStack* const pStack = pThread->pContextStack;
+        CombatBehaviorContextStack* const pStack = pThread->ContextPtr_pThread;
         const unsigned long long uiContext = pThread->uiContextIndex;
         const CombatBehaviorContextEntry* const pEntries =
             (pStack->uiCapacityAndLocal & 0x80000000) != 0
@@ -1226,7 +1226,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
     spPath = 0;
     hRefToFlip = CombatBehaviorAccessors::GetCurrentContext()->hDynamicObjectThatTargetIsNear;
     CombatBehaviorAccessors::GetCurrentContext()->bKeepTryingToFlipThrow = true;
-    AllowRecheckPath.fTime = AITimer_fTimer + fCombatChargingFlipThrowRecheckPathTime_uValue_str;
+    AllowRecheckPath.fTimeStamp = AITimer_fTimer + fCombatChargingFlipThrowRecheckPathTime_uValue_str;
     ePhase = FLIP_STATE_FLIP;
 
     CombatActorPtr spattacker(CombatBehaviorAccessors::GetAttackerRef());
@@ -1261,7 +1261,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
 
     GetContext()->bKeepTryingToFlipThrow = true;
 
-    const NiPoint3& rTargetLocation = ptarget->Position;
+    const NiPoint3& rTargetLocation = ptarget->data_Location;
     NiAVObject* const pav = pRefToFlip->Get3D();
     bhkNPCollisionObject* const pcol =
         pav != 0 ? bhkUtilFunctions::FindFirstCollisionObject(pav) : 0;

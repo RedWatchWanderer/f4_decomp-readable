@@ -21,9 +21,9 @@ struct hkaSkeletonMapper;
 struct hkaSkeletonMapper
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_mapping[0xb0]; // +0x10
 };
 
 extern unsigned char hkaSkeletonMapper_vftable[];
@@ -32,10 +32,10 @@ void hkaSkeletonMapperData_ctor(void*, void*);
 
 void* hkaSkeletonMapper_ctor(hkaSkeletonMapper* apArg1, void* mapping)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkaSkeletonMapper_vftable;
-    hkaSkeletonMapperData_ctor(&apArg1->m10, mapping);
-    hkaSkeletonMapperData_operator_assign(&apArg1->m10, mapping);
+    hkaSkeletonMapperData_ctor(apArg1->m_mapping, mapping);
+    hkaSkeletonMapperData_operator_assign(apArg1->m_mapping, mapping);
     return apArg1;
 }
 }   // namespace ns_hkaSkeletonMapper_ctor_hkaSkeletonMapperData
@@ -150,7 +150,7 @@ void hkaSkeletonMapper::mapPoseLocalSpace(
 namespace ns_hkaSkeletonMapper_mapPose_hkaPose {
 struct hkaSkeletonMapper;
 struct Object2;
-struct Object3;
+struct hkArray_hkQsTransformf;
 struct Object4;
 struct Object5;
 
@@ -166,24 +166,24 @@ struct Object2
     void* m0; // +0x0
 };
 
-struct Object3
+struct hkArray_hkQsTransformf
 {
-    void* m0; // +0x0
+    void* m_data; // +0x0
 };
 
 struct Object4
 {
-    void* m0; // +0x0
+    void* m_data; // +0x0
 };
 
 struct Object5
 {
-    void* m0; // +0x0
+    void* m_data; // +0x0
 };
 
 void hkaSkeletonMapper_mapPose_hkQsTransformf(hkaSkeletonMapper*, void*, void*, void*, int);
 void hkaSkeletonMapper_mapPoseLocalSpace(hkaSkeletonMapper*, void*, void*, int);
-Object3* hkaPose_getSyncedPoseLocalSpace(void*);
+hkArray_hkQsTransformf* hkaPose_getSyncedPoseLocalSpace(void*);
 Object2* hkaPose_getSyncedPoseModelSpace(void*, void*, void*, int);
 Object5* hkaPose_accessSyncedPoseLocalSpace(void*);
 Object4* hkaPose_accessSyncedPoseModelSpace(void*);
@@ -194,19 +194,19 @@ void hkaSkeletonMapper::mapPose(void* poseAIn, void* poseBInOut, int source)
     {
         Object2* result = (Object2*)(hkaPose_getSyncedPoseModelSpace(poseAIn, poseAIn, poseBInOut, source));
         void* value2 = result->m0;
-        Object3* result2 = hkaPose_getSyncedPoseLocalSpace(poseBInOut);
-        void* value4 = result2->m0;
+        hkArray_hkQsTransformf* result2 = hkaPose_getSyncedPoseLocalSpace(poseBInOut);
+        void* value4 = result2->m_data;
         Object4* result3 = hkaPose_accessSyncedPoseModelSpace(poseBInOut);
-        hkaSkeletonMapper_mapPose_hkQsTransformf(this, value2, value4, result3->m0, source);
+        hkaSkeletonMapper_mapPose_hkQsTransformf(this, value2, value4, result3->m_data, source);
     }
     else
     {
         if (m_mapping_m_mappingType == 1)
         {
-            Object3* result5 = hkaPose_getSyncedPoseLocalSpace(poseAIn);
-            void* value8 = result5->m0;
+            hkArray_hkQsTransformf* result5 = hkaPose_getSyncedPoseLocalSpace(poseAIn);
+            void* value8 = result5->m_data;
             Object5* result6 = hkaPose_accessSyncedPoseLocalSpace(poseBInOut);
-            hkaSkeletonMapper_mapPoseLocalSpace(this, value8, result6->m0, 0);
+            hkaSkeletonMapper_mapPoseLocalSpace(this, value8, result6->m_data, 0);
         }
     }
 }
@@ -221,7 +221,7 @@ struct hkaSkeletonMapper
     uint8_t pad0[0x80];
     unsigned char m80; // +0x80
     uint8_t pad81[0x33];
-    int mb4; // +0xb4
+    int m_mapping_m_mappingType; // +0xb4
     void mapExtractedMotion(void* apArg2, void* apArg3);
 };
 
@@ -229,7 +229,7 @@ void hkaSkeletonMapper_setMulWithScaling(int, void*, void*, void*);
 
 void hkaSkeletonMapper::mapExtractedMotion(void* deltaMotionIn, void* deltaMotionOut)
 {
-    hkaSkeletonMapper_setMulWithScaling(mb4, deltaMotionOut, &m80, deltaMotionIn);
+    hkaSkeletonMapper_setMulWithScaling(m_mapping_m_mappingType, deltaMotionOut, &m80, deltaMotionIn);
 }
 }   // namespace ns_hkaSkeletonMapper_mapExtractedMotion
 
@@ -784,9 +784,9 @@ class hkLifoAllocator
 {
 public:
     char pad00[0x10];
-    int slabSize;           // 0x10
-    char* cur;              // 0x18
-    char* end;              // 0x20
+    int m_slabSize;           // 0x10
+    char* m_cur;              // 0x18
+    char* m_end;              // 0x20
 
 protected:
     void* allocateFromNewSlab(int size);
@@ -821,13 +821,13 @@ hkLocalArray<hkaSkeleton::Partition>::hkLocalArray(int capacity)
     {
         hkLifoAllocator* allocator = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int bytes = (capacity * (int)sizeof(hkaSkeleton::Partition) + 127) & ~127;
-        char* p = allocator->cur;
+        char* p = allocator->m_cur;
         char* next = p + bytes;
-        if (bytes > allocator->slabSize || next > allocator->end)
+        if (bytes > allocator->m_slabSize || next > allocator->m_end)
             memory = allocator->allocateFromNewSlab(bytes);
         else
         {
-            allocator->cur = next;
+            allocator->m_cur = next;
             memory = p;
         }
     }
@@ -861,11 +861,11 @@ class hkLifoAllocator
 public:
     void* m_vtable;
     char m_pad08[8];
-    int m_blockSize;          // +0x10
+    int m_slabSize;          // +0x10
     char m_pad14[4];
-    void* m_top;              // +0x18
+    void* m_cur;              // +0x18
     char m_pad20[8];
-    void* m_block;            // +0x28
+    void* m_firstNonLifoEnd;            // +0x28
 
 protected:
     void slowBlockFree(void* p, int size);
@@ -893,11 +893,11 @@ void hkLocalArray_hkaSkeleton_Partition_dtor(LocalArray* self, int dummy)
     hkLifoAllocator* tls = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     const int allocSize = (blockSize + 15) & ~15;
 
-    if (blockSize <= tls->m_blockSize &&
-        (char*)local + allocSize == tls->m_top &&
-        tls->m_block != local)
+    if (blockSize <= tls->m_slabSize &&
+        (char*)local + allocSize == tls->m_cur &&
+        tls->m_firstNonLifoEnd != local)
     {
-        tls->m_top = local;
+        tls->m_cur = local;
     }
     else
     {
@@ -1296,22 +1296,22 @@ struct Partition
     uint32_t unk0c;
 };
 
-struct EntryArray
+struct hkArrayBase_hkaSkeleton_Partition
 {
-    Partition* data;
-    int32_t size;
-    uint32_t capacityBits;
+    Partition* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 void hkStringPtr_ctor_2(void*,void*);
 
-void hkArrayBase_hkaSkeleton_Partition_pushBack(EntryArray* array, void* alloc, const Partition* t)
+void hkArrayBase_hkaSkeleton_Partition_pushBack(hkArrayBase_hkaSkeleton_Partition* array, void* alloc, const Partition* t)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 0x10);
 
-    Partition* slot = &array->data[array->size];
+    Partition* slot = &array->m_data[array->m_size];
     if (slot != 0)
     {
         hkStringPtr_ctor_2(slot, (void*)t);
@@ -1319,7 +1319,7 @@ void hkArrayBase_hkaSkeleton_Partition_pushBack(EntryArray* array, void* alloc, 
         slot->m_numBones = t->m_numBones;
     }
 
-    array->size++;
+    array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkaSkeleton_Partition_pushBack
 
@@ -1721,11 +1721,11 @@ struct Partition
     uint32_t unk0c;
 };
 
-struct EntryArray
+struct hkArray_hkaSkeleton_Partition
 {
-    Partition* data;
-    int32_t size;
-    uint32_t capacityBits;
+    Partition* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
@@ -1733,12 +1733,12 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 void hkStringPtr_ctor_2(void*,void*);
 
-void hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack(EntryArray* array, const Partition* e)
+void hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack(hkArray_hkaSkeleton_Partition* array, const Partition* e)
 {
-    if (array->size == (int32_t)(array->capacityBits & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x10);
 
-    Partition* slot = &array->data[array->size];
+    Partition* slot = &array->m_data[array->m_size];
     if (slot != 0)
     {
         hkStringPtr_ctor_2(slot, (void*)e);
@@ -1746,7 +1746,7 @@ void hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack(EntryArray*
         slot->m_numBones = e->m_numBones;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_hkaSkeleton_Partition_hkContainerHeapAllocator_pushBack
 

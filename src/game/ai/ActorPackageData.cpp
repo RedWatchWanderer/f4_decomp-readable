@@ -84,29 +84,29 @@ Object* ActorPackageData_CreateActorPackageDataFromType(int type)
 // @f4 0x140e22b70  game/ai/ActorPackageData.cpp:93
 struct Link
 {
-    void* target;           // 0x00
-    void* next;             // 0x08
+    void* pBuffer;           // 0x00
+    void* pPackage;             // 0x08
 };
 
 Link* ActorPackageLoadFormBuffer_ctor_ActorPackageData(Link* self, void* apBuffer)
 {
-    self->target = apBuffer;
-    self->next = 0;
+    self->pBuffer = apBuffer;
+    self->pPackage = 0;
     return self;
 }
 
 // @f4 0x140e22b90  game/ai/ActorPackageData.cpp:98
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
-    void* first;
-    void* second;
+    void* pBuffer;
+    void* pPackage;
 };
 
 // Initializes the record from the two arguments and returns it.
 PairB220* ActorPackageLoadFormBuffer_ctor_TESPackage(PairB220* self, void* apBuffer, void* apPackage)
 {
-    self->first = apBuffer;
-    self->second = apPackage;
+    self->pBuffer = apBuffer;
+    self->pPackage = apPackage;
     return self;
 }
 
@@ -168,8 +168,8 @@ namespace ns_ActorPackageData_lambda_d90f4651_helper_func_cdecl {
 struct Asset
 {
     void* vtable;
-    uint32_t resourceMetadata;
-    volatile uint32_t referenceState;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 struct AssetRegistry;
@@ -184,11 +184,11 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(AssetRegistry** registry, 
 
 inline void NotifyChangedAsset(Asset* asset, AssetManager* manager)
 {
-    const uint32_t kind = asset->referenceState & 0x70000000u;
+    const uint32_t kind = asset->Ctrl & 0x70000000u;
     if (kind == 0x10000000u || kind == 0x20000000u)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&manager->registry, asset);
-        (void)asset->referenceState;
+        (void)asset->Ctrl;
     }
 }
 

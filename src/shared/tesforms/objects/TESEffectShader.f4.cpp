@@ -33,19 +33,19 @@ struct Scale3 {
 class BSEffectShaderData {
 public:
   long uiRefCount;
-  void *p08, *p10, *p18;
+  void *pNodeFilterFunction, *spBaseTexture, *spPaletteTexture;
   Slot slot;
   void *p30, *p38, *p40;
-  unsigned u48;
+  unsigned RimColor_a;
   Scale3 fillScale;
-  float f58, f5c;
+  float fUOffset, fVOffset;
   Scale3 rimScale;
   float fBoundDiameter;
-  unsigned u70, u74, u78, u7c, u80;
+  unsigned eSrcBlend, eDestBlend, eZTestFunc, u7c, u80;
 
   BSEffectShaderData()
-      : uiRefCount(0), p08(0), p10(0), p18(0), p30(0), p38(0), p40(0), u48(0),
-        f58(0.0f), f5c(0.0f), fBoundDiameter(0.0f), u70(6), u74(7), u78(1), u7c(0), u80(0) {}
+      : uiRefCount(0), pNodeFilterFunction(0), spBaseTexture(0), spPaletteTexture(0), p30(0), p38(0), p40(0), RimColor_a(0),
+        fUOffset(0.0f), fVOffset(0.0f), fBoundDiameter(0.0f), eSrcBlend(6), eDestBlend(7), eZTestFunc(1), u7c(0), u80(0) {}
   static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
   void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
 };
@@ -71,7 +71,7 @@ BSEffectShaderData *TESEffectShader::CreateEffectShaderData(NiAVObject *apObject
 struct ScrapBuffer
 {
     ScrapBuffer(uint32_t a_size) :
-        size(a_size)
+        uiSize(a_size)
     {
         BSStreamer_ScrapAllocator_Allocate();
     }
@@ -80,8 +80,8 @@ struct ScrapBuffer
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
-    uint32_t size;   // 08
+    void* BufferA;      // 00
+    uint32_t uiSize;   // 08
 };
 
 // Scrap buffer plus a write position and the format version it was filled with.
@@ -92,7 +92,7 @@ struct VersionedBuffer
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
@@ -102,9 +102,9 @@ void EffectShaderData_LoadFrom(void* a_target, VersionedBuffer* a_buffer);
 bool TESFile_GetChunkDataStructStream_EffectShaderData(SaveSource* a_source, void* a_target)
 {
     VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.uiSize);
     if (bres) {
         EffectShaderData_LoadFrom(a_target, &buffer);
     }

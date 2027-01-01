@@ -105,15 +105,15 @@ struct BSGeometrySegmentData
     virtual void vf25();
     virtual void vf26();
     virtual void LoadBinary(void*);
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* spSharedData; // +0x10
 };
 
 struct NiStream
 {
     uint8_t pad0[0x208];
-    unsigned char m208; // +0x208
+    unsigned char m_acFileName[0x104]; // +0x208
 };
 
 
@@ -152,7 +152,7 @@ void BSSubIndexTriShape_LoadBinary(BSSubIndexTriShape* apArg1, NiStream& kStream
         apArg1->spSegmentData = (BSGeometrySegmentData*)value5;
         if (value7 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value7->m8);
+            long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
             if (count0 == 0)
             {
                 value7->DeleteThis();
@@ -160,9 +160,9 @@ void BSSubIndexTriShape_LoadBinary(BSSubIndexTriShape* apArg1, NiStream& kStream
         }
     }
     apArg1->spSegmentData->LoadBinary(&kStream);
-    if (apArg1->spSegmentData->m10 != 0)
+    if (apArg1->spSegmentData->spSharedData != 0)
     {
-        BSGeometrySegmentSharedData_LoadSSF(apArg1->spSegmentData->m10, &apArg1->m10, &kStream.m208);
+        BSGeometrySegmentSharedData_LoadSSF(apArg1->spSegmentData->spSharedData, &apArg1->m10, kStream.m_acFileName);
     }
     BSGeometrySegmentData_EnableAllSegments(apArg1->spSegmentData);
 }
@@ -497,7 +497,7 @@ struct BSGeometrySegmentData
 {
     virtual void vf0();
     virtual void DeleteThis();
-    int m8;
+    int m_uiRefCount;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -548,7 +548,7 @@ void BSSubIndexTriShape::AdjustSegmentData(unsigned int auiSegmentIndex, unsigne
             spSegmentData = (BSGeometrySegmentData*)value7;
             if (value12 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value12->m8);
+                long count0 = _InterlockedDecrement((long*)&value12->m_uiRefCount);
                 if (count0 == 0)
                 {
                     value12->DeleteThis();
@@ -577,31 +577,31 @@ extern "C" void BSGraphics_Renderer_DecRef_IndexBuffer(void* allocator, void* bl
 extern "C" void* BSGraphics_Renderer_CreateIndexBuffer(void* allocator, uint32_t count, void* payload);
 
 struct BSSubIndexTriShape {
-    uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;
+    uint64_t unk000, unk008, m_kName, m_spControllers, pExtra, m_pkParent, unk030, unk038;
     uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;
     uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0, unk0b8;
     uint64_t unk0c0, unk0c8, unk0d0, unk0d8, unk0e0, unk0e8, unk0f0, unk0f8;
-    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
-    uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170;
+    uint64_t m_spCollisionObject, m_uFlags, uiUserData, unk118, unk120, unk128, unk130, unk138;
+    uint64_t spSkinInstance, pRendererData, uiVertexDesc, unk158, unk160, unk168, spSegmentData;
     void* pCustomIndexBuffer;
     uint32_t uiNumCustomIndices;
 };
 
-struct Source {
-    uint64_t unk00;
-    void* payload;
+struct BSScrapArray_unsigned_short {
+    uint64_t pScrapHeap;
+    void* pBuffer;
     uint64_t unk10;
-    uint32_t count;
+    uint32_t iSize;
 };
 
-void BSSubIndexTriShape_CreateCustomIndexBuffer(BSSubIndexTriShape* target, Source* arBuffer) {
+void BSSubIndexTriShape_CreateCustomIndexBuffer(BSSubIndexTriShape* target, BSScrapArray_unsigned_short* arBuffer) {
     if (target->pCustomIndexBuffer) {
         BSGraphics_Renderer_DecRef_IndexBuffer(&BSGraphics_gRenderer, target->pCustomIndexBuffer);
         target->pCustomIndexBuffer = 0;
         target->uiNumCustomIndices = 0;
     }
-    target->pCustomIndexBuffer = BSGraphics_Renderer_CreateIndexBuffer(&BSGraphics_gRenderer, arBuffer->count, arBuffer->payload);
-    target->uiNumCustomIndices = arBuffer->count;
+    target->pCustomIndexBuffer = BSGraphics_Renderer_CreateIndexBuffer(&BSGraphics_gRenderer, arBuffer->iSize, arBuffer->pBuffer);
+    target->uiNumCustomIndices = arBuffer->iSize;
 }
 }   // namespace ns_BSSubIndexTriShape_CreateCustomIndexBuffer
 
@@ -712,21 +712,21 @@ struct AutoTag {
     }
 };
 
-struct Handler {
+struct NiObjectNET {
     uint64_t unk00[4];
-    SubMap* subMap;
+    SubMap* pExtra;
 
     void Dispatch(void* a2, void* a3);
 };
 
 // Lazily initializes the sub-map under a TLS memory tag and dispatches to it.
 // src: reasoned name
-void Handler::Dispatch(void* arKey, void* arFunc) {
+void NiObjectNET::Dispatch(void* arKey, void* arFunc) {
     AutoTag tag(0x3c);
-    if (!subMap) {
+    if (!pExtra) {
         void* mem = MemoryManager_Allocate(GetMemMgr(), sizeof(SubMap), 0, false);
         SubMap* created = mem ? NiExtraDataContainer_ctor(mem, 1) : NULL;
-        if (_InterlockedCompareExchange64(reinterpret_cast<long long*>(&subMap), reinterpret_cast<long long>(created), 0) != 0 && created) {
+        if (_InterlockedCompareExchange64(reinterpret_cast<long long*>(&pExtra), reinterpret_cast<long long>(created), 0) != 0 && created) {
             {
                 AutoWriteLock guard(&created->lock);
             }
@@ -734,7 +734,7 @@ void Handler::Dispatch(void* arKey, void* arFunc) {
             MemoryManager_Deallocate(GetMemMgr(), created, false);
         }
     }
-    NiExtraDataContainer_GetOrCreate_lambda_015c1785(subMap, arKey, arFunc);
+    NiExtraDataContainer_GetOrCreate_lambda_015c1785(pExtra, arKey, arFunc);
 }
 }   // namespace ns_NiObjectNET_GetOrCreateExtraData_lambda_015c1785
 
@@ -765,11 +765,11 @@ public:
     BSSegmentDataStorage(NiRefObject* data);
     virtual ~BSSegmentDataStorage();
 
-    NiPointer<NiRefObject> segmentData;
+    NiPointer<NiRefObject> spSegmentData;
 };
 
 // Takes a reference on the segment data and stores it under the fixed name.
-BSSegmentDataStorage::BSSegmentDataStorage(NiRefObject* apData) : NiExtraData(BSSegmentDataStorage_TagS), segmentData(apData)
+BSSegmentDataStorage::BSSegmentDataStorage(NiRefObject* apData) : NiExtraData(BSSegmentDataStorage_TagS), spSegmentData(apData)
 {
 }
 }   // namespace ns_BSSegmentDataStorage_ctor
@@ -850,7 +850,7 @@ namespace ns_BSSubIndexTriShape_scalar_deleting_dtor {
 struct BSGeometrySegmentData {
     virtual void Unknown00();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 
 struct BSSubIndexTriShape {
@@ -881,7 +881,7 @@ BSSubIndexTriShape* BSSubIndexTriShape_scalar_deleting_dtor(BSSubIndexTriShape* 
         object->uiNumCustomIndices = 0;
     }
     BSGeometrySegmentData* shared = object->spSegmentData;
-    if (shared && _InterlockedDecrement(&shared->refCount) == 0) {
+    if (shared && _InterlockedDecrement(&shared->m_uiRefCount) == 0) {
         shared->DeleteThis();
     }
     BSTriShape_dtor(object);
@@ -913,7 +913,7 @@ public:
         unsigned int uiStartIndex;       // 00
         unsigned int uiNumPrimitives;    // 04
         unsigned int uiParentArrayIndex; // 08
-        unsigned int uiNumSubSegments;   // 0c
+        unsigned int uiChildCount;   // 0c
         unsigned int uiFirstSubSegment;  // 10
     };
 

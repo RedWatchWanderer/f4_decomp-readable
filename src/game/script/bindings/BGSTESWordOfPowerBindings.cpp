@@ -11,13 +11,13 @@
 
 // @f4 0x1414517c0  game/script/bindings/BGSTESWordOfPowerBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 122 as "WordOfPower".  src: STRING "WordOfPower"
 void GameScript_BindTESWordOfPowerTypeToScript(Holder* holder)
 {
-    holder->sink->Report(122, "WordOfPower");
+    holder->pPtr->Report(122, "WordOfPower");
 }
 
 // @f4 0x142add450  bsscript/bsscriptconstants.h:46

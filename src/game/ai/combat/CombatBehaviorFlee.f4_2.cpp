@@ -230,7 +230,7 @@ public:
   }
 };
 struct BSTSmartPointerIntrusiveRefCount {};
-template<class T,class P> class BSTSmartPointer { public: T* pObject; };
+template<class T,class P> class BSTSmartPointer { public: T* pPtr; };
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -294,7 +294,7 @@ static_assert(sizeof(CombatNavmeshSearch)==464,"search layout");
 template<>
 CombatNavmeshSearchT<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>::CombatNavmeshSearchT(CombatPathBuilder* builder,const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& request):CombatNavmeshSearch(builder,request)
 {
-  if(!spRequest.pObject->QuerySearchFlag(this)) eState=static_cast<STATE>(2);
+  if(!spRequest.pPtr->QuerySearchFlag(this)) eState=static_cast<STATE>(2);
   CombatPathingGoalPolicyFlee::Setup(this);
   CombatPathingSearchPolicyStandard::Setup(this);
 }

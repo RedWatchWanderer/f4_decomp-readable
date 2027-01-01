@@ -15,12 +15,12 @@ bool NiParticleInfo_IsEqual(NiParticleInfo* info, NiParticleInfo* other);
 struct NiPSysData
 {
 	char pad00[0x14];
-	uint16_t vertexCount;            // +0x14
+	uint16_t m_usActive;            // +0x14
 	char pad16[0x90 - 0x16];
-	NiParticleInfo* particleInfo;    // +0x90
-	float* rotationSpeeds;           // +0x98
-	uint16_t maxAdded;               // +0xA0
-	uint16_t numAdded;               // +0xA2
+	NiParticleInfo* m_pkParticleInfo;    // +0x90
+	float* m_pfRotationSpeeds;           // +0x98
+	uint16_t m_usNumAddedParticles;               // +0xA0
+	uint16_t m_usAddedParticlesBase;               // +0xA2
 };
 
 bool NiParticlesData_IsEqual(NiPSysData* self, NiPSysData* other);
@@ -29,15 +29,15 @@ bool NiPSysData_IsEqual(NiPSysData* self, NiPSysData* pkObject)
 {
 	if (!NiParticlesData_IsEqual(self, pkObject))
 		return false;
-	if (self->rotationSpeeds && !pkObject->rotationSpeeds || !self->rotationSpeeds && pkObject->rotationSpeeds)
+	if (self->m_pfRotationSpeeds && !pkObject->m_pfRotationSpeeds || !self->m_pfRotationSpeeds && pkObject->m_pfRotationSpeeds)
 		return false;
-	for (uint16_t us = 0; us < self->vertexCount; ++us) {
-		if (!NiParticleInfo_IsEqual(&self->particleInfo[us], &pkObject->particleInfo[us]))
+	for (uint16_t us = 0; us < self->m_usActive; ++us) {
+		if (!NiParticleInfo_IsEqual(&self->m_pkParticleInfo[us], &pkObject->m_pkParticleInfo[us]))
 			return false;
-		if (self->rotationSpeeds && self->rotationSpeeds[us] != pkObject->rotationSpeeds[us])
+		if (self->m_pfRotationSpeeds && self->m_pfRotationSpeeds[us] != pkObject->m_pfRotationSpeeds[us])
 			return false;
 	}
-	if (self->maxAdded != pkObject->maxAdded || self->numAdded != pkObject->numAdded)
+	if (self->m_usNumAddedParticles != pkObject->m_usNumAddedParticles || self->m_usAddedParticlesBase != pkObject->m_usAddedParticlesBase)
 		return false;
 	return true;
 }

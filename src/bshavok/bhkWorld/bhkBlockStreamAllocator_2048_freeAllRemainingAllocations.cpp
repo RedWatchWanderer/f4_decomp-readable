@@ -18,16 +18,16 @@ struct SpinWait {
 };
 
 struct BSNonReentrantSpinLock {
-  volatile long value;
+  volatile long uiLock;
   void Lock() {
     SpinWait spin;
-    while (_InterlockedCompareExchange(&value, 1, 0) != 0)
+    while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
       spin.wait();
     _mm_mfence();
   }
   void Unlock() {
     _mm_mfence();
-    _InterlockedExchange(&value, 0);
+    _InterlockedExchange(&uiLock, 0);
   }
 };
 

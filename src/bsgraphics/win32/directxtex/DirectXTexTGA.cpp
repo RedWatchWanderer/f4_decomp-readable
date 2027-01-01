@@ -525,13 +525,13 @@ HRESULT DirectX_DecodeTGAHeader(const void* pSource, size_t size, TexMetadata& m
 // Clears each element of a typed array in place, using the element-type
 // descriptor to choose the fill pattern.  src: reasoned name (in-place reset).
 struct TypedArrayStorage {
-    void* unk00;
-    uint64_t count;
-    uint32_t elementType;
+    void* width;
+    uint64_t height;
+    uint32_t format;
     uint32_t unk14;
-    uint64_t elementSize;
-    void* unk20;
-    void* elements;
+    uint64_t rowPitch;
+    void* slicePitch;
+    void* pixels;
 };
 
 extern "C" void DirectX_CopyScanline(void* dest, uint64_t byteCount, void* src,
@@ -540,14 +540,14 @@ extern "C" void DirectX_CopyScanline(void* dest, uint64_t byteCount, void* src,
 
 extern "C" int32_t ResetTypedArrayElements(TypedArrayStorage* image)
 {
-    void* pPixels = image->elements;
+    void* pPixels = image->pixels;
     if (!pPixels)
         return (int32_t)0x80004003;
 
-    for (uint64_t y = 0; y < image->count; ++y) {
-        DirectX_CopyScanline(pPixels, image->elementSize, pPixels,
-                      image->elementSize, image->elementType, 1);
-        pPixels = (uint8_t*)pPixels + image->elementSize;
+    for (uint64_t y = 0; y < image->height; ++y) {
+        DirectX_CopyScanline(pPixels, image->rowPitch, pPixels,
+                      image->rowPitch, image->format, 1);
+        pPixels = (uint8_t*)pPixels + image->rowPitch;
     }
     return 0;
 }

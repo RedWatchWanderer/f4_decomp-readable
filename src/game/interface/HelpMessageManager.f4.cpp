@@ -20,7 +20,7 @@
 namespace ns_HelpMessageManager_AddHelpMessage {
 class BSFixedString {
 public:
-  const char *data;
+  const char *pData;
   BSFixedString();
   BSFixedString(const BSFixedString &);
   ~BSFixedString();
@@ -28,8 +28,8 @@ public:
 class BGSMessage {
 public:
   char formData[0x78];
-  unsigned flags;
-  bool TestFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
+  unsigned Flags;
+  bool TestFlag(unsigned bit) const { return ((Flags >> bit) & 1) != 0; }
 };
 class BSInputEventReceiver {};
 class BSKeyboardDevice {
@@ -78,7 +78,7 @@ public:
     unsigned Find(const BSFixedString &value) const {
       unsigned found = ~0u;
       for (unsigned i = 0; i < size && found == ~0u; ++i)
-        if (static_cast<Data *>(data)[i].strEvent.data == value.data)
+        if (static_cast<Data *>(data)[i].strEvent.pData == value.pData)
           found = i;
       return found;
     }
@@ -152,12 +152,12 @@ struct Source {
 
 struct Task {
     char unk00[0x20];
-    ItemArray items;
+    ItemArray ActiveArray_pBuffer;
     char unk28[0x10];
-    uint32_t unk38;
-    uint32_t unk3c;
-    BSSpinLock lock;
-    uint8_t flag48;
+    uint32_t uiCurrentMessageIndex;
+    uint32_t iCurrentMessageGroup;
+    BSSpinLock HelpMessageArrayLock;
+    uint8_t QueueRefreshDescriptions;
 };
 
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(Source* source);
@@ -167,19 +167,19 @@ void BGSLoadGameBuffer_LoadDataEndian(Source* source, uint32_t* value, uint32_t 
 
 void HelpMessageManager_LoadGame(Task* self, Source* source)
 {
-    BSAutoLock<BSSpinLock> guard(self->lock);
+    BSAutoLock<BSSpinLock> guard(self->HelpMessageArrayLock);
 
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(source);
-    BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_SetSize(&self->items, count);
+    BSTArray_HelpMessageManager_Data_BSTArrayHeapAllocator_SetSize(&self->ActiveArray_pBuffer, count);
 
     for (uint32_t i = 0; i < count; ++i)
-        HelpMessageManager_Data_LoadGame(&self->items.data[i], source);
+        HelpMessageManager_Data_LoadGame(&self->ActiveArray_pBuffer.data[i], source);
 
-    BGSLoadGameBuffer_LoadDataEndian(source, &self->unk38, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(source, &self->uiCurrentMessageIndex, 4, 4);
     if (source->GetVersion() >= 5)
-        BGSLoadGameBuffer_LoadDataEndian(source, &self->unk3c, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(source, &self->iCurrentMessageGroup, 4, 4);
 
-    self->flag48 = 1;
+    self->QueueRefreshDescriptions = 1;
 }
 
 // @f4 0x141277050  game/interface/HelpMessageManager.cpp:364
@@ -220,12 +220,12 @@ public:
     uint32_t pad34;
     int32_t uiCurrentMessageIndex;                    // 0x38
     uint32_t iCurrentMessageGroup;                   // 0x3c
-    BSSpinLock lock;                    // 0x40
+    BSSpinLock HelpMessageArrayLock;                    // 0x40
 };
 
 void HelpMessageManager::HelpMessageManager_Revert()
 {
-    BSAutoLock guard(&lock);
+    BSAutoLock guard(&HelpMessageArrayLock);
     if (allocator.data)
     {
         Entry* e = (Entry*)allocator.data;
@@ -349,10 +349,10 @@ struct Data
     uint64_t strMsg;
     uint64_t strContext;
     uint64_t unk20;
-    uint32_t nextFree;
-    uint32_t refCount;
+    uint32_t fTimeElapsed;
+    uint32_t uiShowingsLeft;
     uint32_t uiMessageConversionFailures;
-    uint32_t generation;
+    uint32_t iGroup;
     uint32_t unk38;
     uint32_t unk3c;
 };
@@ -369,7 +369,7 @@ struct HelpMessageManager
     uint32_t unk34;
     uint32_t uiCurrentMessageIndex;
     uint32_t iCurrentMessageGroup;
-    BSSpinLock lock;
+    BSSpinLock HelpMessageArrayLock;
     void ShowHelpMessage(uint32_t index);
 };
 
@@ -377,7 +377,7 @@ bool HelpMessageManager_Data_IsInContext(Data* entry);
 
 void HelpMessageManager::ShowHelpMessage(uint32_t auiIndex)
 {
-    BSAutoLock<BSSpinLock> guard(lock);
+    BSAutoLock<BSSpinLock> guard(HelpMessageArrayLock);
 
     uint32_t count = ActiveArray_iSize;
     if (uiCurrentMessageIndex >= count && auiIndex < count)
@@ -386,10 +386,10 @@ void HelpMessageManager::ShowHelpMessage(uint32_t auiIndex)
         if (HelpMessageManager_Data_IsInContext(entry))
         {
             uint32_t iCurrentMessageGroup = this->iCurrentMessageGroup;
-            if (iCurrentMessageGroup == 0 || iCurrentMessageGroup == entry->generation)
+            if (iCurrentMessageGroup == 0 || iCurrentMessageGroup == entry->iGroup)
             {
-                --entry->refCount;
-                entry->nextFree = 0;
+                --entry->uiShowingsLeft;
+                entry->fTimeElapsed = 0;
                 uiCurrentMessageIndex = auiIndex;
             }
         }

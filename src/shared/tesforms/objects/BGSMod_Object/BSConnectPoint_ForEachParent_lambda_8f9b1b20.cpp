@@ -35,18 +35,18 @@ public:
 extern BSFixedString BSConnectPoint_Parents_TagS;
 
 struct TraverseLambda {
-    ConnectPointParent* const* ppParent;
-    bool* pbFound;
+    ConnectPointParent* const* aspParent;
+    bool* bfoundAttachPoint;
 };
 
 void BSVisit_TraverseScenegraphNodes_lambda_81b9bb63(NiAVObject* apRoot, const TraverseLambda& arFunc);
 
 struct ParentLambda {
-    NiAVObject* pRoot;
+    NiAVObject* arRoot;
     void operator()(ConnectPointParent* const& rpParent) const {
         bool bFound = false;
         TraverseLambda kFunc = { &rpParent, &bFound };
-        BSVisit_TraverseScenegraphNodes_lambda_81b9bb63(pRoot, kFunc);
+        BSVisit_TraverseScenegraphNodes_lambda_81b9bb63(arRoot, kFunc);
     }
 };
 

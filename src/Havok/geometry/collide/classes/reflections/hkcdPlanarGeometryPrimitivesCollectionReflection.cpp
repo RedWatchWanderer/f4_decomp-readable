@@ -83,26 +83,26 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
-struct IntBuffer {
+struct hkcdPlanarGeometryPrimitives_Collection_28 {
     const void* const* vtable;
     uint64_t unk08;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
+    void* m_storage_m_data;
+    uint32_t m_storage_m_size;
+    int32_t m_storage_m_capacityAndFlags;
 };
 
-void hkcdPlanarGeometryPrimitives_Collection_28_dtor(IntBuffer* buffer)
+void hkcdPlanarGeometryPrimitives_Collection_28_dtor(hkcdPlanarGeometryPrimitives_Collection_28* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk18 = 0;
+    int32_t count = buffer->m_storage_m_capacityAndFlags;
+    buffer->m_storage_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_storage_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_storage_m_data = 0;
+    buffer->m_storage_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     buffer->vtable = hkBaseObject_vftable;
 }
 }   // namespace ns_hkcdPlanarGeometryPrimitives_Collection_28_dtor
@@ -121,11 +121,11 @@ extern hkContainerHeapAllocatorStub hkContainerHeapAllocator_s_alloc;
 struct hkMemoryAllocator { virtual void v0(); virtual void blockAlloc(); virtual void blockFree(void *p, int numBytes); };
 struct hkRouterStub { char pad[0x58]; hkMemoryAllocator *heap; };
 class hkBaseObject { public: virtual ~hkBaseObject() {} };
-struct hkDerivedStub {
+struct hkcdPlanarGeometryPrimitives_Collection_28 {
     void *vtable; short pad8; unsigned short memSizeAndFlags;
     char *m_data; int m_size; int m_capacityAndFlags;
 };
-void *hkcdPlanarGeometryPrimitives_Collection_28_scalar_deleting_dtor(hkDerivedStub *self, unsigned int flags)
+void *hkcdPlanarGeometryPrimitives_Collection_28_scalar_deleting_dtor(hkcdPlanarGeometryPrimitives_Collection_28 *self, unsigned int flags)
 {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0)

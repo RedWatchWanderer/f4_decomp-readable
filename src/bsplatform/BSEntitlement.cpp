@@ -1095,9 +1095,9 @@ public:
 
     bool Set(const char* string, size_t length);
 
-    char* m_data;
-    uint16_t m_dataLen;
-    uint16_t m_bufLen;
+    char* pString;
+    uint16_t sLen;
+    uint16_t sMaxLen;
 };
 
 namespace bnet
@@ -1132,8 +1132,8 @@ public:
 template <typename T, int Size, typename Policy>
 BSStringT<T, Size, Policy>::BSStringT()
 {
-    m_data = 0;
-    *(uint32_t*)&m_dataLen = 0;
+    pString = 0;
+    *(uint32_t*)&sLen = 0;
     Set("", 0);
 }
 
@@ -1151,45 +1151,45 @@ BSPlatform::BSEntitlement::BSEntitlement(const bnet::Entitlements::Item& arItem)
 // @f4 0x142606730  bsplatform/BSEntitlement.cpp:57
 namespace ns_BSPlatform_BSEntitlement_SetEntitlement {
 struct Item {
-    uint32_t a;
+    uint32_t m_entitlementId;
     uint32_t pad04;
-    uint32_t b;
+    uint32_t m_mappingId;
     char pad0c[0x120 - 0x0c];
-    const char* name1;
+    const char* m_entitlementName_m_dynamicBuffer__Myfirst;
     char pad128[8];
-    const char* end1;
+    const char* m_entitlementName_m_dynamicBuffer__Myend;
     char pad138[8];
     char buf1[0x38];
-    const char* name2;
+    const char* m_description_m_dynamicBuffer__Myfirst;
     char pad180[8];
-    const char* end2;
+    const char* m_description_m_dynamicBuffer__Myend;
     char pad190[8];
     char buf2[0x138];
-    uint32_t mode;
+    uint32_t m_status;
 };
 
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* dst, const char* src, int flags);
 
 struct BSEntitlement {
-    uint32_t a;
-    uint32_t b;
+    uint32_t iEntitlementId;
+    uint32_t iMappingId;
     uint32_t eStatus;
     uint32_t pad;
-    char first[0x10];
-    char second[0x10];
+    char sName[0x10];
+    char sDescription[0x10];
     void SetEntitlement(const Item* src);
 };
 
 void BSEntitlement::SetEntitlement(const Item* arItem)
 {
-    *(uint64_t*)&a = 0;
+    *(uint64_t*)&iEntitlementId = 0;
     eStatus = 3;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(first, "", 0);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(second, "", 0);
-    a = arItem->a;
-    b = arItem->b;
-    switch (arItem->mode) {
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(sName, "", 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(sDescription, "", 0);
+    iEntitlementId = arItem->m_entitlementId;
+    iMappingId = arItem->m_mappingId;
+    switch (arItem->m_status) {
     case 0:
         eStatus = 0;
         break;
@@ -1203,14 +1203,14 @@ void BSEntitlement::SetEntitlement(const Item* arItem)
         eStatus = 3;
         break;
     }
-    const char* n1 = arItem->name1;
-    if (arItem->end1 == n1)
+    const char* n1 = arItem->m_entitlementName_m_dynamicBuffer__Myfirst;
+    if (arItem->m_entitlementName_m_dynamicBuffer__Myend == n1)
         n1 = arItem->buf1;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(first, n1, 0);
-    const char* n2 = arItem->name2;
-    if (arItem->end2 == n2)
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(sName, n1, 0);
+    const char* n2 = arItem->m_description_m_dynamicBuffer__Myfirst;
+    if (arItem->m_description_m_dynamicBuffer__Myend == n2)
         n2 = arItem->buf2;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(second, n2, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(sDescription, n2, 0);
 
 }
 }   // namespace ns_BSPlatform_BSEntitlement_SetEntitlement
@@ -1235,8 +1235,8 @@ struct BSEntitlement {
     uint32_t iMappingId;
     uint32_t eStatus;
     char padding[4];
-    BSStringT<char, -1, DynamicMemoryManagementPol> first;
-    BSStringT<char, -1, DynamicMemoryManagementPol> second;
+    BSStringT<char, -1, DynamicMemoryManagementPol> sName;
+    BSStringT<char, -1, DynamicMemoryManagementPol> sDescription;
     bool Clear();
 };
 
@@ -1246,8 +1246,8 @@ bool BSEntitlement::Clear()
     iEntitlementId = 0;
     iMappingId = 0;
     eStatus = 3;
-    first.Set("", 0);
-    return second.Set("", 0);
+    sName.Set("", 0);
+    return sDescription.Set("", 0);
 }
 }   // namespace ns_BSPlatform_BSEntitlement_Clear
 
@@ -6774,8 +6774,8 @@ void std_vector_Xlen_JsonSubString()
 // @f4 0x142630950
 namespace ns_std_vector_erase_FixedString_64 {
 struct Entry {
-    void* object;
-    void (*release)(void*);
+    void* m_dynamicBuffer__Myfirst;
+    void (*m_dynamicBuffer__Mylast)(void*);
 };
 
 struct IteratorTag {};
@@ -6786,27 +6786,27 @@ struct Iterator : IteratorTag {
     Iterator(Entry* start) : position(start) {}
 };
 
-struct EntryArray {
-    Entry* first;
-    Entry* last;
+struct std_vector {
+    Entry* _Myfirst;
+    Entry* _Mylast;
     Iterator std_vector_erase_FixedString_64(Iterator from, Iterator to);
 };
 
 Entry* std_Move_FixedString_64(Entry* from, Entry* to, Entry* dest, IteratorTag tag);
-void std_vector_Destroy_FixedString_64(EntryArray* array, Entry* from, Entry* to);
-void std_vector_clear_FixedString_64(EntryArray* array);
+void std_vector_Destroy_FixedString_64(std_vector* array, Entry* from, Entry* to);
+void std_vector_clear_FixedString_64(std_vector* array);
 
 // Removes the entries in [from, to) and returns an iterator to the entry now at 'from'.
-Iterator EntryArray::std_vector_erase_FixedString_64(Iterator from, Iterator to)
+Iterator std_vector::std_vector_erase_FixedString_64(Iterator from, Iterator to)
 {
-    if (from.position == first && to.position == last) {
+    if (from.position == _Myfirst && to.position == _Mylast) {
         std_vector_clear_FixedString_64(this);
         return from;
     }
     if (from.position != to.position) {
-        Entry* newLast = std_Move_FixedString_64(to.position, last, from.position, from);
-        std_vector_Destroy_FixedString_64(this, newLast, last);
-        last = newLast;
+        Entry* newLast = std_Move_FixedString_64(to.position, _Mylast, from.position, from);
+        std_vector_Destroy_FixedString_64(this, newLast, _Mylast);
+        _Mylast = newLast;
         return from;
     }
     return from;
@@ -7481,8 +7481,8 @@ void std_vector_Xlen_FixedString_32()
 // @f4 0x142632c60
 namespace ns_std_vector_erase_FixedString_32 {
 struct Entry {
-    void* object;
-    void (*release)(void*);
+    void* m_dynamicBuffer__Myfirst;
+    void (*m_dynamicBuffer__Mylast)(void*);
 };
 
 struct IteratorTag {};
@@ -7493,27 +7493,27 @@ struct Iterator : IteratorTag {
     Iterator(Entry* start) : position(start) {}
 };
 
-struct EntryArray {
-    Entry* first;
-    Entry* last;
+struct std_vector {
+    Entry* _Myfirst;
+    Entry* _Mylast;
     Iterator std_vector_erase_FixedString_32(Iterator from, Iterator to);
 };
 
 Entry* std_Move_FixedString_32(Entry* from, Entry* to, Entry* dest, IteratorTag tag);
-void std_vector_Destroy_FixedString_32(EntryArray* array, Entry* from, Entry* to);
-void std_vector_clear_FixedString_32(EntryArray* array);
+void std_vector_Destroy_FixedString_32(std_vector* array, Entry* from, Entry* to);
+void std_vector_clear_FixedString_32(std_vector* array);
 
 // Removes the entries in [from, to) and returns an iterator to the entry now at 'from'.
-Iterator EntryArray::std_vector_erase_FixedString_32(Iterator from, Iterator to)
+Iterator std_vector::std_vector_erase_FixedString_32(Iterator from, Iterator to)
 {
-    if (from.position == first && to.position == last) {
+    if (from.position == _Myfirst && to.position == _Mylast) {
         std_vector_clear_FixedString_32(this);
         return from;
     }
     if (from.position != to.position) {
-        Entry* newLast = std_Move_FixedString_32(to.position, last, from.position, from);
-        std_vector_Destroy_FixedString_32(this, newLast, last);
-        last = newLast;
+        Entry* newLast = std_Move_FixedString_32(to.position, _Mylast, from.position, from);
+        std_vector_Destroy_FixedString_32(this, newLast, _Mylast);
+        _Mylast = newLast;
         return from;
     }
     return from;
@@ -8382,8 +8382,8 @@ void std_vector_Xlen_FixedString_128()
 // @f4 0x1426369c0
 namespace ns_std_vector_erase_FixedString_128 {
 struct Entry {
-    void* object;
-    void (*release)(void*);
+    void* m_dynamicBuffer__Myfirst;
+    void (*m_dynamicBuffer__Mylast)(void*);
 };
 
 struct IteratorTag {};
@@ -8394,27 +8394,27 @@ struct Iterator : IteratorTag {
     Iterator(Entry* start) : position(start) {}
 };
 
-struct EntryArray {
-    Entry* first;
-    Entry* last;
+struct std_vector {
+    Entry* _Myfirst;
+    Entry* _Mylast;
     Iterator std_vector_erase_FixedString_128(Iterator from, Iterator to);
 };
 
 Entry* std_Move_FixedString_128(Entry* from, Entry* to, Entry* dest, IteratorTag tag);
-void std_vector_Destroy_FixedString_128(EntryArray* array, Entry* from, Entry* to);
-void std_vector_clear_FixedString_128(EntryArray* array);
+void std_vector_Destroy_FixedString_128(std_vector* array, Entry* from, Entry* to);
+void std_vector_clear_FixedString_128(std_vector* array);
 
 // Removes the entries in [from, to) and returns an iterator to the entry now at 'from'.
-Iterator EntryArray::std_vector_erase_FixedString_128(Iterator from, Iterator to)
+Iterator std_vector::std_vector_erase_FixedString_128(Iterator from, Iterator to)
 {
-    if (from.position == first && to.position == last) {
+    if (from.position == _Myfirst && to.position == _Mylast) {
         std_vector_clear_FixedString_128(this);
         return from;
     }
     if (from.position != to.position) {
-        Entry* newLast = std_Move_FixedString_128(to.position, last, from.position, from);
-        std_vector_Destroy_FixedString_128(this, newLast, last);
-        last = newLast;
+        Entry* newLast = std_Move_FixedString_128(to.position, _Mylast, from.position, from);
+        std_vector_Destroy_FixedString_128(this, newLast, _Mylast);
+        _Mylast = newLast;
         return from;
     }
     return from;
@@ -8510,20 +8510,20 @@ struct AllocWrap {
     char unused;
 };
 
-struct FixedVectorImpl {
-    char* first;
-    char* last;
-    char* allocatedEnd;
+struct std_vector {
+    char* _Myfirst;
+    char* _Mylast;
+    char* _Myend;
 
-    unsigned __int64 size() const { return (last - first) / 0xa0; }
+    unsigned __int64 size() const { return (_Mylast - _Myfirst) / 0xa0; }
 };
 
 extern "C" {
-void std_vector_Tidy_FixedString_128(FixedVectorImpl* self);
-void std_vector_clear_FixedString_128(FixedVectorImpl* self);
+void std_vector_Tidy_FixedString_128(std_vector* self);
+void std_vector_clear_FixedString_128(std_vector* self);
 char* std_Move_FixedString_128(char* first, char* last, char* dest, NonscalarPtrIteratorTag tag);
-void std_vector_Destroy_FixedString_128(FixedVectorImpl* self, char* first, char* last);
-void std_vector_Reserve_FixedString_128(FixedVectorImpl* self, unsigned __int64 extra);
+void std_vector_Destroy_FixedString_128(std_vector* self, char* first, char* last);
+void std_vector_Reserve_FixedString_128(std_vector* self, unsigned __int64 extra);
 void std_Uninit_def_fill_n_FixedString_128(char* dest, unsigned __int64 count, AllocWrap* alloc, char* value, NonscalarPtrIteratorTag tag);
 }
 
@@ -8534,30 +8534,30 @@ static inline void UninitDefFillN(char* first, unsigned __int64 count, char* val
 }
 
 // src: reasoned (std::vector resize with 0xa0-byte element stride and _Tidy std_vector_Tidy_FixedString_128 on unwind)
-void std_vector_resize_FixedString_128(FixedVectorImpl* self, unsigned __int64 newSize)
+void std_vector_resize_FixedString_128(std_vector* self, unsigned __int64 newSize)
 {
     unsigned __int64 curSize = self->size();
 
     if (newSize < curSize) {
-        char* newLast = self->first + 0xa0 * newSize;
-        if (newLast == self->first) {
+        char* newLast = self->_Myfirst + 0xa0 * newSize;
+        if (newLast == self->_Myfirst) {
             std_vector_clear_FixedString_128(self);
-        } else if (newLast != self->last) {
+        } else if (newLast != self->_Mylast) {
             NonscalarPtrIteratorTag tag;
-            char* result = std_Move_FixedString_128(self->last, self->last, newLast, tag);
-            std_vector_Destroy_FixedString_128(self, result, self->last);
-            self->last = result;
+            char* result = std_Move_FixedString_128(self->_Mylast, self->_Mylast, newLast, tag);
+            std_vector_Destroy_FixedString_128(self, result, self->_Mylast);
+            self->_Mylast = result;
         }
     } else if (curSize < newSize) {
         std_vector_Reserve_FixedString_128(self, newSize - curSize);
         AllocWrap alloc;
         try {
-            UninitDefFillN(self->last, newSize - self->size(), nullptr, alloc);
+            UninitDefFillN(self->_Mylast, newSize - self->size(), nullptr, alloc);
         } catch (...) {
             std_vector_Tidy_FixedString_128(self);
             throw;
         }
-        self->last = self->last + 0xa0 * (newSize - self->size());
+        self->_Mylast = self->_Mylast + 0xa0 * (newSize - self->size());
     }
 }
 }   // namespace ns_std_vector_resize_FixedString_128

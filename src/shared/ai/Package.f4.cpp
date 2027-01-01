@@ -212,7 +212,7 @@ class TESForm
 {
 public:
 	const void* const* vtable;
-	TESFileArray* pSourceFiles;
+	TESFileArray* SourceFiles;
 	uint32_t iFormFlags;
 	uint32_t iFormID;
 	uint16_t sInGameFormFlags;
@@ -310,9 +310,9 @@ public:
   bool GetChunkData(void *apData, unsigned int auiMaxSize);
   bool NextChunk();
   char pad0[0x2b0];
-  unsigned short usFormVersion;
+  unsigned short m_currentform_sFormVersion;
   char pad2b2[6];
-  unsigned uiChunkSize;
+  unsigned m_actualChunkSize;
 };
 namespace BGSMod {
 namespace Template {
@@ -427,13 +427,13 @@ struct PACK_LOC_FILE {
 };
 struct PACK_TARG_FILE {
   int eTargType;
-  unsigned int uiTargData;
+  unsigned int iFormID;
   int iValue;
-  float fRadius;
+  float fPadding;
 };
 struct PACK_TARG_FILE_ALT {
   int eTargType;
-  unsigned int uiTargData;
+  unsigned int iFormID;
   int iValue;
 };
 struct PACK_USE_WEAPON_DATA_PKW3 {
@@ -444,11 +444,11 @@ struct PACK_DIALOGUE_DATA {
 };
 #pragma pack(pop)
 struct PACK_SCHED_DATA {
-  char cMonth;
+  char eMonth;
   char rest[11];
 };
 struct PACK_ESCORT_DATA {
-  int data;
+  int iFollowPackRadius;
 };
 struct PACK_FOLLOW_DATA {
   int data;
@@ -463,16 +463,16 @@ struct PACKAGE_DATA {
   unsigned iPackFlags;
   char cPackType;
   unsigned char cInterruptOverrideType;
-  unsigned char cPreferredSpeed;
-  unsigned short iInterruptFlags;
-  unsigned short iPad;
+  unsigned char ucMaxSpeed;
+  unsigned short iFOBehaviorFlags;
+  unsigned short iPackageSpecificFlags;
 };
 struct PACKAGE_DATA_OLD {
   unsigned iPackFlags;
   char cPackType;
   unsigned char cInterruptOverrideType;
-  unsigned short iInterruptFlags;
-  unsigned short iPad;
+  unsigned short iFOBehaviorFlags;
+  unsigned short iPackageSpecificFlags;
 };
 
 class PackageLocation {
@@ -494,7 +494,7 @@ public:
   PackageSchedule(PACK_SCHED_DATA *apData);
   ~PackageSchedule();
   void Copy(PackageSchedule *apCopy);
-  char state[0xc];
+  char PSData[0xc];
 };
 class TESAmbushPackageData : public TESPackageData { // the stand-in for the type-15/16/28 data: target and two locations
 public:
@@ -569,9 +569,9 @@ bool TESPackage::Load(TESFile *apFile) {
     switch (static_cast<int>(apFile->GetTESChunk())) {
     case CHUNK_EDID: {
       MemoryContext context(0x62);
-      MemoryManager::AutoScrapBuffer buffer(apFile->uiChunkSize, 8);
+      MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize, 8);
       char *pBuffer = static_cast<char *>(buffer.pPtr);
-      apFile->GetChunkData(pBuffer, apFile->uiChunkSize);
+      apFile->GetChunkData(pBuffer, apFile->m_actualChunkSize);
       SetFormEditorID(pBuffer);
       break;
     }
@@ -596,14 +596,14 @@ bool TESPackage::Load(TESFile *apFile) {
       LoadVMData(apFile);
       break;
     case CHUNK_PKDT:
-      if (apFile->usFormVersion < 0x15) {
+      if (apFile->m_currentform_sFormVersion < 0x15) {
         PACKAGE_DATA_OLD oldData = {};
         apFile->GetChunkData(&oldData, sizeof(oldData));
         PackData.cInterruptOverrideType = oldData.cInterruptOverrideType;
         PackData.cPackType = oldData.cPackType;
-        PackData.cPreferredSpeed = 2;
-        PackData.iInterruptFlags = oldData.iInterruptFlags;
-        PackData.iPad = oldData.iPad;
+        PackData.ucMaxSpeed = 2;
+        PackData.iFOBehaviorFlags = oldData.iFOBehaviorFlags;
+        PackData.iPackageSpecificFlags = oldData.iPackageSpecificFlags;
         PackData.iPackFlags = oldData.iPackFlags;
       } else {
         memset(&PackData, 0, sizeof(PackData));
@@ -733,8 +733,8 @@ bool TESPackage::Load(TESFile *apFile) {
     case CHUNK_PSDT: {
       PACK_SCHED_DATA PSData = {};
       apFile->GetChunkData(&PSData, sizeof(PSData));
-      if (apFile->usFormVersion < 0x7a)
-        ++PSData.cMonth;
+      if (apFile->m_currentform_sFormVersion < 0x7a)
+        ++PSData.eMonth;
       PackageSchedule packSchedule(&PSData);
       packSched.Copy(&packSchedule);
       break;
@@ -838,7 +838,7 @@ class TESObjectCELL : public TESForm
 {
 public:
     // src: reasoned name (bit 0 of the cell flags marks an interior cell)
-    bool IsInterior() const { return (cellFlags & 1) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
 
     // src: reasoned name (the worldspace an exterior cell belongs to; an interior cell has none. The game also
     // has this getter out of line, as TESObjectCELL::GetWorldSpace at 0x140008880)
@@ -850,10 +850,10 @@ public:
     }
 
     void* fullNameComponent;    // 20  TESFullName (its virtual table pointer)
-    void* fullName;             // 28  TESFullName (its string)
-    uint64_t unk30;             // 30
-    uint64_t unk38;             // 38
-    uint16_t cellFlags;         // 40
+    void* strFullName;             // 28  TESFullName (its string)
+    uint64_t GrassCreateLock;             // 30
+    uint64_t GrassTaskLock;             // 38
+    uint16_t sCellFlags;         // 40
     uint16_t sCellGameFlags;             // 42
     uint32_t unk44;             // 44
     uint64_t spExtraList_pPtr;             // 48
@@ -871,7 +871,7 @@ public:
     uint64_t WaterSet_pTerminator;             // a8
     uint64_t unkb0;             // b0
     uint64_t WaterSet_pTable;             // b8
-    uint64_t unkc0;             // c0
+    uint64_t kSpinLock;             // c0
     TESWorldSpace* worldSpace;  // c8
 };
 
@@ -890,7 +890,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -902,7 +902,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     NiPoint3 angle;                         // c0
     float unkcc;                            // cc
     NiPoint3 location;                      // d0
@@ -1219,7 +1219,7 @@ class TESObjectCELL : public TESForm
 {
 public:
     // src: reasoned name (bit 0 of the cell flags marks an interior cell)
-    bool IsInterior() const { return (cellFlags & 1) != 0; }
+    bool IsInterior() const { return (sCellFlags & 1) != 0; }
 
     // src: reasoned name (the worldspace an exterior cell belongs to; an interior cell has none. The game also
     // has this getter out of line, as TESObjectCELL::GetWorldSpace at 0x140008880)
@@ -1231,10 +1231,10 @@ public:
     }
 
     void* fullNameComponent;    // 20  TESFullName (its virtual table pointer)
-    void* fullName;             // 28  TESFullName (its string)
-    uint64_t unk30;             // 30
-    uint64_t unk38;             // 38
-    uint16_t cellFlags;         // 40
+    void* strFullName;             // 28  TESFullName (its string)
+    uint64_t GrassCreateLock;             // 30
+    uint64_t GrassTaskLock;             // 38
+    uint16_t sCellFlags;         // 40
     uint16_t sCellGameFlags;             // 42
     uint32_t unk44;             // 44
     uint64_t spExtraList_pPtr;             // 48
@@ -1252,7 +1252,7 @@ public:
     uint64_t WaterSet_pTerminator;             // a8
     uint64_t unkb0;             // b0
     uint64_t WaterSet_pTable;             // b8
-    uint64_t unkc0;             // c0
+    uint64_t kSpinLock;             // c0
     TESWorldSpace* worldSpace;  // c8
 };
 
@@ -1271,7 +1271,7 @@ public:
     void* keywordFormBase;                  // 50  IKeywordFormBase
     void* actorValueOwner;                  // 58  ActorValueOwner
     // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
-    uint64_t unk60;                         // 60
+    uint64_t mLock;                         // 60
     uint64_t pSinksA_pBuffer;                         // 68
     uint64_t unk70;                         // 70
     uint64_t unk78;                         // 78
@@ -1283,7 +1283,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    TESObjectCELL* parentCell;              // b8
+    TESObjectCELL* pParentCell;              // b8
     NiPoint3 angle;                         // c0
     float unkcc;                            // cc
     NiPoint3 location;                      // d0
@@ -1486,8 +1486,8 @@ public:
 
     // src: PC_PDB_2019 (PACKAGE_DATA PackData, 20 to 30)
     // src: modding-community layout (the package flags at 20 and the package type at 24)
-    uint32_t packFlags;             // 20
-    uint8_t packType;               // 24
+    uint32_t PackData_iPackFlags;             // 20
+    uint8_t PackData_cPackType;               // 24
     uint8_t PackData_cInterruptOverrideType;                  // 25
     uint16_t unk26;                 // 26
     uint64_t unk28;                 // 28
@@ -1590,7 +1590,7 @@ TESWorldSpace* TESPackage::GetSecondLocationWorld(Actor* apActor)
                     pWorld = spgenericsecondloc->GetWorldSpace();
                 else
                     pWorld = apActor->GetWorldSpace();
-            } else if (apActor == pPlayer_2 && packType == 0x1c) {
+            } else if (apActor == pPlayer_2 && PackData_cPackType == 0x1c) {
                 // The player under a package of type 0x1c: the worldspace of the reference that package holds.
                 // Q14: the same two holders as above.
                 BSScopedHandleRef<TESObjectREFR> spref(
@@ -1616,7 +1616,7 @@ class Actor;
 class TESPackage;
 
 struct ObjectRefHandle {
-    uint32_t value;
+    uint32_t iBits;
 };
 
 class BSHandleRefObject {
@@ -1638,26 +1638,26 @@ public:
     TESObjectREFR* GetLinkedRef(BGSKeyword* keyword);
 
     uint8_t pad30[0x88];
-    TESObjectCELL* parentCell;
+    TESObjectCELL* pParentCell;
 };
 
 class Actor : public TESObjectREFR {
 public:
     uint8_t padC0[0x240];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : ptr(0) {}
+    NiPointer() : m_pObject(0) {}
     ~NiPointer() {
-        if (ptr) {
-            ptr->DecRefCount();
+        if (m_pObject) {
+            m_pObject->DecRefCount();
         }
     }
 
-    T* ptr;
+    T* m_pObject;
 };
 
 class TESPackage {
@@ -1665,7 +1665,7 @@ public:
     TESObjectCELL* GetLocationCell(Actor* actor);
 
     uint8_t pad00[0x24];
-    uint8_t packType;
+    uint8_t PackData_cPackType;
     uint8_t pad25[0xA7];
     ObjectRefHandle targetHandle;
 };
@@ -1700,7 +1700,7 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor) {
         break;
     case PLT_REFERENCE:
         if (PackageLocation_GetLocReference(pLoc)) {
-            result = PackageLocation_GetLocReference(pLoc)->parentCell;
+            result = PackageLocation_GetLocReference(pLoc)->pParentCell;
         }
         break;
     case PLT_EDITORLOC:
@@ -1711,26 +1711,26 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor) {
         break;
     case PLT_LINKEDREF:
         if (apActor && apActor->GetLinkedRef(0)) {
-            result = apActor->GetLinkedRef(0)->parentCell;
+            result = apActor->GetLinkedRef(0)->pParentCell;
         }
         break;
     case PLT_OBJECT:
     case PLT_TYPE:
-        if (apActor && apActor->currentProcess && AIProcess_GetPackageThatIsRunning_2(apActor->currentProcess) == this) {
+        if (apActor && apActor->pCurrentProcess && AIProcess_GetPackageThatIsRunning_2(apActor->pCurrentProcess) == this) {
             ObjectRefHandle handle;
-            ObjectRefHandle* handlePtr = AIProcess_GetGenericLocation(apActor->currentProcess, &handle);
+            ObjectRefHandle* handlePtr = AIProcess_GetGenericLocation(apActor->pCurrentProcess, &handle);
             NiPointer<TESObjectREFR> targetRef;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handlePtr, &targetRef);
-            if (targetRef.ptr) {
-                result = targetRef.ptr->parentCell;
+            if (targetRef.m_pObject) {
+                result = targetRef.m_pObject->pParentCell;
             } else {
-                result = apActor->parentCell;
+                result = apActor->pParentCell;
             }
-        } else if (apActor == pPlayer_2 && packType == 0x1C) {
+        } else if (apActor == pPlayer_2 && PackData_cPackType == 0x1C) {
             NiPointer<TESObjectREFR> targetRef;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&targetHandle, &targetRef);
-            if (targetRef.ptr) {
-                result = targetRef.ptr->parentCell;
+            if (targetRef.m_pObject) {
+                result = targetRef.m_pObject->pParentCell;
             }
         }
         break;

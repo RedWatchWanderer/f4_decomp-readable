@@ -21,7 +21,7 @@ extern const XMVECTORF32 DirectX_g_XMNegateZ;   // g_XMNegateZ
 
 class NiMatrix3 {
 public:
-    XMVECTOR row[3];
+    XMVECTOR m_pEntry[3];
     void FromEulerAnglesZXY(float fZAngle, float fXAngle, float fYAngle);
 };
 
@@ -83,7 +83,7 @@ void NiMatrix3::FromEulerAnglesZXY(float fZAngle, float fXAngle, float fYAngle)
     XMMATRIX Z = RotZ(-fZAngle);
     XMMATRIX kM = XMMatrixMultiply(kY, kX);
     kM = XMMatrixMultiply(kM, Z);
-    row[0] = kM.r[0];
-    row[1] = kM.r[1];
-    row[2] = kM.r[2];
+    m_pEntry[0] = kM.r[0];
+    m_pEntry[1] = kM.r[1];
+    m_pEntry[2] = kM.r[2];
 }

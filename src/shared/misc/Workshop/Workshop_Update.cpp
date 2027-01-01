@@ -978,9 +978,9 @@ public:
   void unmarkForRead() const;
 
   unsigned char pad00[0x20];
-  const unsigned char* pBodies; // 0x20 (stride 0x90, filterInfo at +0x44)
+  const unsigned char* m_bodyManager_m_bodies_m_data; // 0x20 (stride 0x90, filterInfo at +0x44)
   unsigned char pad28[0x128];
-  const unsigned char* pWorldFilterObj; // 0x150 (filter at +0x5e8)
+  const unsigned char* m_modifierManager; // 0x150 (filter at +0x5e8)
   unsigned char pad158[0x538];
   hknpThreadSafetyCheck m_safety; // 0x690
 };
@@ -989,7 +989,7 @@ class bhkWorld
 {
 public:
   unsigned char pad00[0x60];
-  hknpBSWorld* pWorld; // 0x60
+  hknpBSWorld* spWorldNP; // 0x60
 };
 
 class bhkNPCollisionObject
@@ -1002,7 +1002,7 @@ public:
   static bhkNPCollisionObject* Getbhk(const hknpBSWorld* apWorld, const hknpBodyId& arBodyId);
 
   unsigned char pad00[0x10];
-  NiAVObject* pSceneObj; // 0x10
+  NiAVObject* m_pkSceneObject; // 0x10
 };
 
 class bhkAutoWorldMark
@@ -1034,7 +1034,7 @@ inline void bhkAutoWorldMark::Mark(const bhkWorld* apWorld)
 {
   if (!bhkAutoWorldMark_UseEmptyMarks)
   {
-    pWorld = apWorld ? apWorld->pWorld : 0;
+    pWorld = apWorld ? apWorld->spWorldNP : 0;
     if (pWorld)
     {
       switch (eMark)
@@ -1353,7 +1353,7 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandleI
 
 struct Lambda
 {
-  bhkWorld** ppWorld;
+  bhkWorld** pw;
 };
 
 namespace BSVisit
@@ -1479,14 +1479,14 @@ namespace Workshop
 
   struct __declspec(align(16)) SnapPointEntry
   {
-    ObjectRefHandle hRef;
+    ObjectRefHandle hReference;
     unsigned int pad04;
-    BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> spParent;
-    BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> spPoint;
+    BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> spConnectPoint;
+    BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> spSnappedToPoint;
     unsigned char pad18[0x08];
-    NiTransform Transform;
-    float fBestDist;
-    float fBestAngle;
+    NiTransform ConnectPointTransf;
+    float fDistance;
+    float fZRotationDelta;
   };
 
   }
@@ -1509,43 +1509,43 @@ namespace Workshop
     unsigned int GetNumSnapPoints() const
     {
       unsigned int n = 0;
-      if (BestSnap.fBestDist != FLT_MAX)
-        n = SnapEntriesA.size + 1;
+      if (ClosestConnectPoint.fDistance != FLT_MAX)
+        n = CandidatesA.size + 1;
       return n;
     }
     const BSUntypedPointerHandle<21, 5>& GetClosestSnapPointRef(unsigned int auiIndex) const
     {
-      if (BestSnap.fBestDist != FLT_MAX) {
-        if (auiIndex == 0 || auiIndex > SnapEntriesA.size)
-          return BestSnap.hRef;
-        SnapPointEntry* entry = static_cast<SnapPointEntry**>(SnapEntriesA.data)[auiIndex - 1];
+      if (ClosestConnectPoint.fDistance != FLT_MAX) {
+        if (auiIndex == 0 || auiIndex > CandidatesA.size)
+          return ClosestConnectPoint.hReference;
+        SnapPointEntry* entry = static_cast<SnapPointEntry**>(CandidatesA.data)[auiIndex - 1];
         if (entry)
-          return entry->hRef;
+          return entry->hReference;
       }
       return ObjectRefHandle::hNull;
     }
     const SnapPointEntry* GetSnapEntry(unsigned int auiIndex) const
     {
-      if (BestSnap.fBestDist != FLT_MAX) {
-        if (auiIndex == 0 || auiIndex > SnapEntriesA.size)
-          return &BestSnap;
-        return static_cast<SnapPointEntry**>(SnapEntriesA.data)[auiIndex - 1];
+      if (ClosestConnectPoint.fDistance != FLT_MAX) {
+        if (auiIndex == 0 || auiIndex > CandidatesA.size)
+          return &ClosestConnectPoint;
+        return static_cast<SnapPointEntry**>(CandidatesA.data)[auiIndex - 1];
       }
       return nullptr;
     }
 
-    const NiTransform* pItemTransform;                             // 0x400
-    NiPoint3 parentPosWS;                                          // 0x408
+    const NiTransform* DetectTransfWS;                             // 0x400
+    NiPoint3 kParentConnectPointLocation;                                          // 0x408
     float pad414;                                                  // 0x414
-    const bhkWorld* pWorld;                                        // 0x418
-    BSTArray<SnapPointEntry*, BSTArrayHeapAllocator> SnapEntriesA; // 0x420
-    SnapPointEntry BestSnap;                                       // 0x440
-    SnapPointEntry SecondSnap;                                     // 0x4b0
-    NiTransform ItemTransformCopy;                                 // 0x520
-    BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> spParentPoint; // 0x560
-    const TESObjectREFR* pRef;                                     // 0x568
+    const bhkWorld* rWorld;                                        // 0x418
+    BSTArray<SnapPointEntry*, BSTArrayHeapAllocator> CandidatesA; // 0x420
+    SnapPointEntry ClosestConnectPoint;                                       // 0x440
+    SnapPointEntry SmallestZRotationConnectPoint;                                     // 0x4b0
+    NiTransform ClosestSnapPointTransf;                                 // 0x520
+    BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> spParentConnectPoint; // 0x560
+    const TESObjectREFR* pWorkshopItem;                                     // 0x568
     unsigned char pad570[0x08];                                    // 0x570
-    float fMaxRadiusSq;                                            // 0x578
+    float fRadiusSquared;                                            // 0x578
   };
 
 }
@@ -1570,16 +1570,16 @@ namespace Workshop
 
     hknpBodyId IgnoreBody;        // 0x400
     BSTObjectArenaScrapAlloc kScrap; // 0x408
-    unsigned int uiScrapCount;    // 0x410
-    unsigned int uiScrapCap;      // 0x414
-    CountRefScrapPage* pScrapData;// 0x418
-    void* pScrapExtra;            // 0x420
-    RefArena* pIgnoreRefs;        // 0x428
-    BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> spSnappedPoint; // 0x430
-    const TESObjectREFR* pRef;    // 0x438
-    const TESObjectREFR* pSnappedRef; // 0x440
-    const bhkWorld* pWorld;       // 0x448
-    int iCount;                   // 0x450
+    unsigned int InspectedRefrSet_Map_uiActiveEntry;    // 0x410
+    unsigned int InspectedRefrSet_Map_uiAllocatedSize;      // 0x414
+    CountRefScrapPage* InspectedRefrSet_Map_pRoot;// 0x418
+    void* InspectedRefrSet_Map_pAvailNodes;            // 0x420
+    RefArena* pSkippedRefsA;        // 0x428
+    BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> spSnappedToPoint; // 0x430
+    const TESObjectREFR* pWorkshopItem;    // 0x438
+    const TESObjectREFR* pExcludedReference; // 0x440
+    const bhkWorld* rWorld;       // 0x448
+    int uiCount;                   // 0x450
     unsigned char pad454[0x0c];   // 0x454..0x45f
   };
 
@@ -1860,12 +1860,12 @@ struct hknpShapeCastQuery : hknpCollisionQuery
 {
   const hknpShape* m_shape;
   hkcdRay m_ray;
-  float m_maxExtraPenetration;
+  float m_accuracy;
   hkFlags<unsigned int, unsigned int> m_flags;
   const void* m_shapeTagCodec;
-  hknpShapeCastQuery() : m_shape(nullptr), m_maxExtraPenetration(0.001f), m_flags(0), m_shapeTagCodec(nullptr) {}
+  hknpShapeCastQuery() : m_shape(nullptr), m_accuracy(0.001f), m_flags(0), m_shapeTagCodec(nullptr) {}
   hknpShapeCastQuery(const hknpShape& aShape, const hkVector4f& aFrom, const hkVector4f& aTo)
-    : m_shape(&aShape), m_maxExtraPenetration(0.001f), m_flags(0), m_shapeTagCodec(nullptr)
+    : m_shape(&aShape), m_accuracy(0.001f), m_flags(0), m_shapeTagCodec(nullptr)
   {
     hkVector4f dir;
     dir.setSub(aTo, aFrom);
@@ -1980,7 +1980,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
 {
   bool bResult = false;
   bhkWorld* pWorld = arContext.pParentCell ? arContext.pParentCell->GetHavokWorld() : nullptr;
-  if (!pWorld || !pWorld->pWorld)
+  if (!pWorld || !pWorld->spWorldNP)
     return false;
 
   if (arItemData.ForwardCast) {
@@ -2048,7 +2048,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
     itemTransf.m_Rotate.FromEulerAnglesZXY(arEuler.z, arEuler.x, arEuler.y);
     itemTransf.m_fScale = 1.0f;
 
-    TESObjectREFR* pBodyRef = TESObjectREFR::FindReferenceFor3D(pBody->pSceneObj);
+    TESObjectREFR* pBodyRef = TESObjectREFR::FindReferenceFor3D(pBody->m_pkSceneObject);
     if (pBodyRef) {
       ComputeBodyTransf(pBodyRef->Get3D(), itemTransf, *pBody, bodyTransf);
     }
@@ -2093,21 +2093,21 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
       query.m_filterData.m_collisionFilterInfo = hknpBSCustomCollisionFilter_QueryFilterValueSC;
       query.m_filter = &filter;
 
-      ForwardCastCollector collector(pWorld->pWorld);
-      pWorld->pWorld->castRay(query, &collector);
+      ForwardCastCollector collector(pWorld->spWorldNP);
+      pWorld->spWorldNP->castRay(query, &collector);
 
       if (collector.m_hasHit) {
-        TESObjectREFR* pHitRef = TESHavokUtilities::FindBodyIdRef(*pWorld->pWorld, collector.m_hit.m_hitBodyInfo.m_bodyId);
+        TESObjectREFR* pHitRef = TESHavokUtilities::FindBodyIdRef(*pWorld->spWorldNP, collector.m_hit.m_hitBodyInfo.m_bodyId);
         if (pHitRef) {
           const TESForm* pBase = reinterpret_cast<const TESForm*>(pHitRef->data.pObjectReference);
           if (pBase && pBase->cFormType == DOOR_ID) {
-            bhkNPCollisionObject* pHitCol = bhkNPCollisionObject::Getbhk(pWorld->pWorld, collector.m_hit.m_hitBodyInfo.m_bodyId);
-            NiAVObject* pHitObj = pHitCol ? pHitCol->pSceneObj : nullptr;
+            bhkNPCollisionObject* pHitCol = bhkNPCollisionObject::Getbhk(pWorld->spWorldNP, collector.m_hit.m_hitBodyInfo.m_bodyId);
+            NiAVObject* pHitObj = pHitCol ? pHitCol->m_pkSceneObject : nullptr;
             if (pHitObj) {
-              hknpBSWorld* pWView = pWorld->pWorld;
+              hknpBSWorld* pWView = pWorld->spWorldNP;
               pWView->m_safety.acquireReadAccess();
               unsigned int filterInfo = *reinterpret_cast<const unsigned int*>(
-                pWView->pBodies + static_cast<size_t>(collector.m_hit.m_hitBodyInfo.m_bodyId.m_value) * 0x90 + 0x44);
+                pWView->m_bodyManager_m_bodies_m_data + static_cast<size_t>(collector.m_hit.m_hitBodyInfo.m_bodyId.m_value) * 0x90 + 0x44);
               pWView->m_safety.releaseReadAccess();
               unsigned int count = 0;
               unsigned int* pCount = &count;
@@ -2226,7 +2226,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
     }
   }
 
-  hknpWorkshopCastCollector collector(*pWorld->pWorld, true, nullptr, true, false);
+  hknpWorkshopCastCollector collector(*pWorld->spWorldNP, true, nullptr, true, false);
   bhkNPCollisionObject* pBestBody = nullptr;
   if (arItemData.BodyA.size == 1) {
     pBestBody = static_cast<bhkNPCollisionObject**>(arItemData.BodyA.data)[0];
@@ -2271,15 +2271,15 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
     unsigned int colFilter = 0;
     query.m_filterData.m_collisionFilterInfo = *bhkNPCollisionObject_GetCollisionFilterInfo(pBestBody, &colFilter);
 
-    hknpBSWorld* pWView = pWorld->pWorld;
+    hknpBSWorld* pWView = pWorld->spWorldNP;
     pWView->m_safety.acquireReadAccess();
-    query.m_filter = *reinterpret_cast<const hknpBSCustomCollisionFilter* const*>(pWView->pWorldFilterObj + 0x5e8);
+    query.m_filter = *reinterpret_cast<const hknpBSCustomCollisionFilter* const*>(pWView->m_modifierManager + 0x5e8);
     pWView->m_safety.releaseReadAccess();
 
     hkRotationf rot = bodyTransf.getRotation();
     {
       bhkAutoWorldMark mark(pWorld, bhkAutoWorldMark::Read);
-      pWorld->pWorld->castShape(query, rot, &collector, nullptr);
+      pWorld->spWorldNP->castShape(query, rot, &collector, nullptr);
     }
 
     if (collector.m_hasHit) {
@@ -2294,7 +2294,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
       arLoc.y += offsetBS.y;
       arLoc.z += offsetBS.z;
       if (offsetBS.z > arGroundInfo.GroundHeight) {
-        TESObjectREFR* pHitRef = TESHavokUtilities::FindBodyIdRef(*pWorld->pWorld, collector.m_hit.m_hitBodyInfo.m_bodyId);
+        TESObjectREFR* pHitRef = TESHavokUtilities::FindBodyIdRef(*pWorld->spWorldNP, collector.m_hit.m_hitBodyInfo.m_bodyId);
         if (pHitRef)
           AddUniqueToArena(arIgnoreRefs, pHitRef);
         else if ((collector.m_hit.m_hitBodyInfo.m_shapeCollisionFilterInfo >> 16) == 7)
@@ -2316,21 +2316,21 @@ Workshop::hknpCountIntersectingRefsCollector::hknpCountIntersectingRefsCollector
   : hknpUniqueBodyIdHitCollector(),
    IgnoreBody(hknpBodyId::invalid()),
    kScrap(),
-   uiScrapCount(0),
-   uiScrapCap(6),
-   pScrapData(nullptr),
-   pScrapExtra(nullptr),
-   pIgnoreRefs(&arIgnoreRefs),
-   spSnappedPoint(arPoint),
-   pRef(apRef),
-   pSnappedRef(apSnappedRef),
-   pWorld(&arWorld),
-   iCount(0)
+   InspectedRefrSet_Map_uiActiveEntry(0),
+   InspectedRefrSet_Map_uiAllocatedSize(6),
+   InspectedRefrSet_Map_pRoot(nullptr),
+   InspectedRefrSet_Map_pAvailNodes(nullptr),
+   pSkippedRefsA(&arIgnoreRefs),
+   spSnappedToPoint(arPoint),
+   pWorkshopItem(apRef),
+   pExcludedReference(apSnappedRef),
+   rWorld(&arWorld),
+   uiCount(0)
 {
   CountRefScrapPage* p = static_cast<CountRefScrapPage*>(kScrap.Allocate(sizeof(CountRefScrapPage)));
   p->uiUsed = 0;
   p->pNext = nullptr;
-  pScrapData = p;
+  InspectedRefrSet_Map_pRoot = p;
 }
 
 bool Workshop::hknpClosestConnectPointCollector::getClosestSnapPointTransf(
@@ -2341,14 +2341,14 @@ bool Workshop::hknpClosestConnectPointCollector::getClosestSnapPointTransf(
   const SnapPointEntry* pEntry = GetSnapEntry(auiIndex);
   if (!pEntry)
     return false;
-  arOutTransform.m_Rotate.m_pEntry[0] = pEntry->Transform.m_Rotate.m_pEntry[0];
-  arOutTransform.m_Rotate.m_pEntry[1] = pEntry->Transform.m_Rotate.m_pEntry[1];
-  arOutTransform.m_Rotate.m_pEntry[2] = pEntry->Transform.m_Rotate.m_pEntry[2];
-  arOutTransform.m_Translate.x = pEntry->Transform.m_Translate.x;
-  arOutTransform.m_Translate.y = pEntry->Transform.m_Translate.y;
-  arOutTransform.m_Translate.z = pEntry->Transform.m_Translate.z;
-  arOutTransform.m_fScale = pEntry->Transform.m_fScale;
-  arOutPoint = pEntry->spParent;
+  arOutTransform.m_Rotate.m_pEntry[0] = pEntry->ConnectPointTransf.m_Rotate.m_pEntry[0];
+  arOutTransform.m_Rotate.m_pEntry[1] = pEntry->ConnectPointTransf.m_Rotate.m_pEntry[1];
+  arOutTransform.m_Rotate.m_pEntry[2] = pEntry->ConnectPointTransf.m_Rotate.m_pEntry[2];
+  arOutTransform.m_Translate.x = pEntry->ConnectPointTransf.m_Translate.x;
+  arOutTransform.m_Translate.y = pEntry->ConnectPointTransf.m_Translate.y;
+  arOutTransform.m_Translate.z = pEntry->ConnectPointTransf.m_Translate.z;
+  arOutTransform.m_fScale = pEntry->ConnectPointTransf.m_fScale;
+  arOutPoint = pEntry->spConnectPoint;
   return true;
 }
 
@@ -2584,7 +2584,7 @@ void Workshop::Update(const ContextData& arContext)
 
         bhkWorld* pw = arContext.pParentCell ? arContext.pParentCell->GetHavokWorld() : nullptr;
         if (pw) {
-          hknpBSWorld* pbsWorld = pw->pWorld;
+          hknpBSWorld* pbsWorld = pw->spWorldNP;
           float snapRadius = Workshop_CurrentPlacementItemData.SnapPointQueryRadius;
           __declspec(align(16)) unsigned char shapeBuffer[0x100];
           hknpSphereShape::createInPlace(hkVector4f::getZero(), NI2HK(snapRadius), shapeBuffer, sizeof(shapeBuffer));
@@ -2623,8 +2623,8 @@ void Workshop::Update(const ContextData& arContext)
           }
 
           unsigned int totalSnaps = 0;
-          if (collector.BestSnap.fBestDist != FLT_MAX)
-            totalSnaps = collector.SnapEntriesA.size + 1;
+          if (collector.ClosestConnectPoint.fDistance != FLT_MAX)
+            totalSnaps = collector.CandidatesA.size + 1;
           Workshop_SnapCandidateCount = totalSnaps;
           if (Workshop_CurrentSnapCandidate > totalSnaps)
             Workshop_CurrentSnapCandidate = 0;
@@ -2634,7 +2634,7 @@ void Workshop::Update(const ContextData& arContext)
 
           if (collector.getClosestSnapPointTransf(magPointTransf, closestItemPoint, Workshop_CurrentSnapCandidate)) {
             const SnapPointEntry* pSnapEntry = collector.GetSnapEntry(Workshop_CurrentSnapCandidate);
-            ObjectRefHandle snappedHandleCopy = pSnapEntry ? pSnapEntry->hRef : ObjectRefHandle::hNull;
+            ObjectRefHandle snappedHandleCopy = pSnapEntry ? pSnapEntry->hReference : ObjectRefHandle::hNull;
             NiPointer<TESObjectREFR> spsnappedRef;
             RefHandleInterface::GetSmartPointer(static_cast<const ObjectRefHandle&>(snappedHandleCopy), spsnappedRef);
             // Q14: the smart pointer is tested through a plain pointer
@@ -2668,7 +2668,7 @@ void Workshop::Update(const ContextData& arContext)
               SnapPtr spsnappedPoint;
               const SnapPointEntry* pEntry = collector.GetSnapEntry(Workshop_CurrentSnapCandidate);
               if (pEntry)
-                spsnappedPoint = pEntry->spPoint;
+                spsnappedPoint = pEntry->spSnappedToPoint;
 
               {
               GroundInfo tempGroundInfo;
@@ -2752,7 +2752,7 @@ void Workshop::Update(const ContextData& arContext)
                     pbsWorld->getClosestPoints(query, queryTransformHK, &otherRefscollector);
                   }
                 }
-                Workshop_bCurrentItemIntersecting = (otherRefscollector.iCount != 0);
+                Workshop_bCurrentItemIntersecting = (otherRefscollector.uiCount != 0);
               } else {
                 Workshop_bCurrentItemIntersecting = false;
               }
@@ -2933,9 +2933,9 @@ void Workshop::Update(const ContextData& arContext)
     bool bUpdateHighlight = false;
     if (Workshop_CurrentPlacementItemData.HasBodies() && !bIsSpline) {
       bhkWorld* pw = arContext.pParentCell ? arContext.pParentCell->GetHavokWorld() : nullptr;
-      if (pw && pw->pWorld) {
+      if (pw && pw->spWorldNP) {
         bUpdateHighlight = true;
-        hknpBSWorld* pbsWorld = pw->pWorld;
+        hknpBSWorld* pbsWorld = pw->spWorldNP;
         bool bIntersects;
         if (!bSnapped && !Workshop_CurrentPlacementItemData.ForwardCast && groundInfo.GetIntersects()) {
           bIntersects = true;

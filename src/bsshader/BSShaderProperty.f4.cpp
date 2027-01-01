@@ -27,7 +27,7 @@ class BSShaderProperty : public NiObjectNET {
 public:
     __forceinline BSShaderProperty() : ulFlags(0), kRenderPassList_pPassList(0), kDebugRenderPassList_pPassList(0), pEffectData(0), pMaterial(0), uiLastAccumTime(0) {
         BSShaderProperty_SetMaterial(this, BSShaderMaterial_pDefault, 0);
-        scale = 1.0f;
+        fAlpha = 1.0f;
         iLastRenderPassState = 0x7fffffff;
         pFadeNode = BSFadeNode_spNullFadeNode;
     }
@@ -35,7 +35,7 @@ public:
 
     BSShaderProperty* BSShaderProperty_ctor();
 
-    float scale;
+    float fAlpha;
     uint32_t iLastRenderPassState;
     uint64_t ulFlags;
     uint64_t kRenderPassList_pPassList;
@@ -89,7 +89,7 @@ public:
                           BSLight* light0, BSLight* light1, BSLight* light2, BSLight* light3);
 
     private:
-        BSRenderPass* first;
+        BSRenderPass* pPassList;
     };
 };
 
@@ -98,21 +98,21 @@ public:
     static void* operator new(size_t size);
     BSRenderPass(BSShader* shader, BSShaderProperty* property, BSGeometry* geometry,
                  unsigned int technique, unsigned char lightCount, BSLight** lights);
-    BSRenderPass* GetNext() const { return next; }
+    BSRenderPass* GetNext() const { return pNext; }
     void SetNext(BSRenderPass* pass);
 
 private:
-    unsigned char passState[8];
-    BSShader* shader;
-    BSShaderProperty* property;
-    BSGeometry* geometry;
+    unsigned char pCommandBuffer[8];
+    BSShader* pShader;
+    BSShaderProperty* pShaderProperty;
+    BSGeometry* pGeometry;
     unsigned char batchState[16];
-    BSLight** lights;
-    BSRenderPass* next;
-    unsigned char queueState[8];
-    unsigned int technique;
+    BSLight** ppSceneLights;
+    BSRenderPass* pNext;
+    unsigned char pPassGroupNext[8];
+    unsigned int uiPassEnum;
     unsigned int flags;
-    unsigned char lightCount;
+    unsigned char ucNumLights;
 };
 
 static_assert(sizeof(BSRenderPass) == 0x58, "Render pass size");
@@ -126,13 +126,13 @@ BSRenderPass* BSShaderProperty::RenderPassArray::Add(BSShader* apShader, BSShade
     AutoMemContext context(kRenderPassContext);
     BSLight* lights[] = {apSceneLight, apSceneLight1, apSceneLight2, apSceneLight3};
     BSRenderPass* prenderPass = new BSRenderPass(apShader, apShaderProperty, apGeometry, auiPassEnum, aucNumLights, lights);
-    if (first) {
-        BSRenderPass* ptail = first;
+    if (pPassList) {
+        BSRenderPass* ptail = pPassList;
         while (ptail->GetNext())
             ptail = ptail->GetNext();
         ptail->SetNext(prenderPass);
     } else {
-        first = prenderPass;
+        pPassList = prenderPass;
     }
     return prenderPass;
 }

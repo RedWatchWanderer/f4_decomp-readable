@@ -140,9 +140,9 @@ public:
 
     volatile long uiRefCount;
     unsigned int pad04;
-    TypeInfo kElementType;
+    TypeInfo ElementType;
     BSSpinLock ElementsLock;
-    BSTArray<Variable, BSTArrayHeapAllocator> kElements;
+    BSTArray<Variable, BSTArrayHeapAllocator> ElementsA;
 };
 
 class ICachedErrorMessage {
@@ -195,20 +195,20 @@ public:
     void Init()
     {
         kType = None;
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     void Destroy()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     static unsigned char ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -368,7 +368,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
 
         if (parray != 0) {
             parray->ElementsLock.Lock();
-            unsigned int uiCount = parray->kElements.size;
+            unsigned int uiCount = parray->ElementsA.size;
             f.top.uiinsertIndex = uiinsertIndex;
             f.top.uiarrayElementCount = uiCount;
             if (uiCount >= 0x80) {
@@ -387,9 +387,9 @@ void BSScript::Internal::CodeTasklet::HandleArrayInsertElement(BSBitReader& arAr
                 reinterpret_cast<ICachedErrorMessage*>(&f.kMsg4)->ICachedErrorMessage::~ICachedErrorMessage();
             } else {
                 bool bforceNone = false;
-                if (ValidateType(f.top.arrayArg, parray->kElementType, f.top.newItemVar.VarType, true, bforceNone)) {
+                if (ValidateType(f.top.arrayArg, parray->ElementType, f.top.newItemVar.VarType, true, bforceNone)) {
                     if (bforceNone)
-                        f.top.newItemVar.AssignTypeAndClear(parray->kElementType, f.kTemp);
+                        f.top.newItemVar.AssignTypeAndClear(parray->ElementType, f.kTemp);
                     if (f.top.uiinsertIndex == f.top.uiarrayElementCount)
                         parray->AddElement(static_cast<Variable&&>(f.top.newItemVar));
                     else

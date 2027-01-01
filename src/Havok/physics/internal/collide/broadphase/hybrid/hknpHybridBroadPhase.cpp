@@ -313,7 +313,7 @@ public:
   };
   struct NodeManager {
     hkArray<Node> m_nodes;
-    hkArray<Index> m_freeNodes;
+    hkArray<Index> m_freeList;
   } m_nodeManager;
   Index m_rootNodeIdx;
   int m_numLeaves, m_numObjects;
@@ -703,20 +703,20 @@ struct Object
     uint8_t unk00[512];
 };
 
-struct EntryArray
+struct hkArrayBase
 {
-    Object* data;
-    int32_t size;
-    uint32_t flags;
+    Object* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-Object* hkArrayBase_expandOne_LeafData(EntryArray* array, void* alloc)
+Object* hkArrayBase_expandOne_LeafData(hkArrayBase* array, void* alloc)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (RecordArray*)array, 0x200);
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_expandOne_LeafData
 
@@ -779,28 +779,28 @@ struct OptimizeStruct
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArrayBase_OptimizeStruct
 {
-    OptimizeStruct* data;
-    int32_t size;
-    uint32_t capacity;
+    OptimizeStruct* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-void hkArrayBase_OptimizeStruct_pushBack(EntryArray* array, void* alloc, const OptimizeStruct* t)
+void hkArrayBase_OptimizeStruct_pushBack(hkArrayBase_OptimizeStruct* array, void* alloc, const OptimizeStruct* t)
 {
-    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (RecordArray*)array, 0x20);
 
-    OptimizeStruct* slot = array->data + array->size;
+    OptimizeStruct* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = t->unk00;
         slot->unk10 = t->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_OptimizeStruct_pushBack
 
@@ -817,19 +817,19 @@ struct UpdateWorkStruct {
     uint32_t m_tHelperIdx;
 };
 
-struct EntryArray {
-    UpdateWorkStruct* items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArrayBase_UpdateWorkStruct {
+    UpdateWorkStruct* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-void hkArrayBase_UpdateWorkStruct_pushBack(EntryArray* array, void* alloc, const UpdateWorkStruct* t)
+void hkArrayBase_UpdateWorkStruct_pushBack(hkArrayBase_UpdateWorkStruct* array, void* alloc, const UpdateWorkStruct* t)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, (RecordArray*)array, 0x18);
 
-    UpdateWorkStruct* slot = &array->items[array->size];
+    UpdateWorkStruct* slot = &array->m_data[array->m_size];
     if (slot != 0)
     {
         slot->m_nodeIdx = t->m_nodeIdx;
@@ -839,7 +839,7 @@ void hkArrayBase_UpdateWorkStruct_pushBack(EntryArray* array, void* alloc, const
         slot->m_writeIdxBufferIdx = t->m_writeIdxBufferIdx;
         slot->m_tHelperIdx = t->m_tHelperIdx;
     }
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArrayBase_UpdateWorkStruct_pushBack
 
@@ -848,23 +848,23 @@ namespace ns_hkArrayBase_reserve_hknpHybridBroadPhase {
 struct HashSlotCopy;
 struct HashTableCopy;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlotCopy*,void*,HashTableCopy*,int,int);
 
-LocalHashSlot* hkArrayBase_reserve_hknpHybridBroadPhase(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_reserve_hknpHybridBroadPhase(hkArrayBase* table, hkResult* slot, void* alloc, int n)
 {
-    const int capacity = table->count & 0x3FFFFFFF;
+    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         const int cap2 = capacity * 2;
@@ -874,7 +874,7 @@ LocalHashSlot* hkArrayBase_reserve_hknpHybridBroadPhase(LocalHashTable* table, L
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -887,18 +887,18 @@ struct HashTableCopy;
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArrayBase_BuildWorkStruct
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlotCopy*,void*,HashTableCopy*,int,int);
 
-HashSlot* hkArrayBase_BuildWorkStruct_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_BuildWorkStruct_reserve(hkArrayBase_BuildWorkStruct* table, HashSlot* slot, void* alloc, int n)
 {
-    const int capacity = table->count & 0x3FFFFFFF;
+    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         const int cap2 = capacity * 2;
@@ -916,24 +916,24 @@ HashSlot* hkArrayBase_BuildWorkStruct_reserve(HashTable* table, HashSlot* slot, 
 
 // @f4 0x14179a7c0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_TraverseHelper {
-struct HashSlotCopy
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct HashTableCopy
+struct hkArrayBase
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserve(HashSlotCopy* slot, void* key, HashTableCopy* table, int capacity, int mode);
+void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase* table, int capacity, int mode);
 
-HashSlotCopy* hkArrayBase_reserve_TraverseHelper(HashTableCopy* table, HashSlotCopy* slot, void* alloc, int n)
+hkResult* hkArrayBase_reserve_TraverseHelper(hkArrayBase* table, hkResult* slot, void* alloc, int n)
 {
-    const int capacity = table->count & 0x3FFFFFFF;
+    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         const int cap2 = capacity * 2;
@@ -943,7 +943,7 @@ HashSlotCopy* hkArrayBase_reserve_TraverseHelper(HashTableCopy* table, HashSlotC
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -956,18 +956,18 @@ struct HashTableCopy;
 struct LocalHashSlot;
 struct LocalHashTable;
 
-struct HashTable
+struct hkArrayBase_hkRadixSort_SortData32
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlotCopy*,void*,HashTableCopy*,int,int);
 
-HashSlot* hkArrayBase_hkRadixSort_SortData32_reserve(HashTable* table, HashSlot* slot, void* alloc, int n)
+HashSlot* hkArrayBase_hkRadixSort_SortData32_reserve(hkArrayBase_hkRadixSort_SortData32* table, HashSlot* slot, void* alloc, int n)
 {
-    const int capacity = table->count & 0x3FFFFFFF;
+    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         const int cap2 = capacity * 2;
@@ -1146,22 +1146,22 @@ unsigned int hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::allocateLea
 
 // @f4 0x14179af80  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridBroadPhaseUtils.cxx:476
 namespace ns_buildLeafIncremental {
-struct Object;
+struct hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_LeafData;
 
-struct Object
+struct hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_LeafData
 {
-    int m0; // +0x0
+    int m_numAabbs; // +0x0
     uint8_t pad4[0xc];
-    unsigned char m10; // +0x10
+    unsigned char m_aabbs[0x1f0]; // +0x10
 };
 
 void hkAlgorithm_insertionSort_hkAabb16(void*, int);
 void hkAabb16_setExtents(void*, void*, int);
 
-void buildLeafIncremental(void* leaf, Object* leafData)
+void buildLeafIncremental(void* leaf, hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_LeafData* leafData)
 {
-    hkAabb16_setExtents(leaf, &leafData->m10, leafData->m0);
-    hkAlgorithm_insertionSort_hkAabb16(&leafData->m10, leafData->m0);
+    hkAabb16_setExtents(leaf, leafData->m_aabbs, leafData->m_numAabbs);
+    hkAlgorithm_insertionSort_hkAabb16(leafData->m_aabbs, leafData->m_numAabbs);
 }
 }   // namespace ns_buildLeafIncremental
 
@@ -1299,23 +1299,23 @@ struct TimerRecord
     const char *name;
     unsigned ticks;
 };
-struct Monitor
+struct hkMonitorStream
 {
-    void *start;
-    char *end;
-    void *capacity;
-    char *limit;
+    void *m_start;
+    char *m_end;
+    void *m_capacity;
+    char *m_capacityMinus16;
     void timer(const char *name)
     {
-        char *cursor = end;
-        char *cap = limit;
+        char *cursor = m_end;
+        char *cap = m_capacityMinus16;
         TimerRecord *command = reinterpret_cast<TimerRecord *>(cursor);
         if (cursor < cap)
         {
             command->name = name;
             const unsigned ticks = static_cast<unsigned>(__rdtsc());
             command->ticks = ticks;
-            end = reinterpret_cast<char *>(command + 1);
+            m_end = reinterpret_cast<char *>(command + 1);
         }
     }
 };
@@ -1384,7 +1384,7 @@ void hknpShapeQueryInterface::castShape(hknpCollisionQueryContext *queryContext,
                                         hknpCollisionQueryCollector *collector,
                                         hknpCollisionQueryCollector *startCollector)
 {
-    Monitor *_timerStreamPtr129 = static_cast<Monitor *>(TlsGetValue(hkMonitorStream_m_instance));
+    hkMonitorStream *_timerStreamPtr129 = static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
     _timerStreamPtr129->timer("TtCastShape");
     hkTransformf queryShapeToWorldFullTransform;
     queryShapeToWorldFullTransform = *queryShapeInfo.m_shapeToWorld;
@@ -1755,46 +1755,46 @@ void hkIntSpaceUtil::convert4IntToFloatAabbIntSpaceTransposed(const hkAabb16* aa
 namespace ns_hknpHybridAabbTree_deallocateLeafDataIdx {
 struct RecordArray;
 
-struct IntArray {
-    int32_t* data;
-    uint32_t unk08;
-    uint32_t unk0c;
+struct hkArray_unsigned_int {
+    int32_t* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-struct Owner {
+struct hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16 {
     uint32_t unk00;
     uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t m_nodeManager_m_nodes_m_size;
+    uint32_t m_nodeManager_m_nodes_m_capacityAndFlags;
     uint32_t unk10;
     uint32_t unk14;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
+    uint32_t m_nodeManager_m_freeList_m_size;
+    uint32_t m_nodeManager_m_freeList_m_capacityAndFlags;
+    uint32_t m_rootNodeIdx;
+    uint32_t m_numLeaves;
+    uint32_t m_numObjects;
     uint32_t unk2c;
     uint32_t unk30;
     uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
-    IntArray array;
-    uint32_t unk50;
+    uint32_t m_leafDatas_m_size;
+    uint32_t m_leafDatas_m_capacityAndFlags;
+    hkArray_unsigned_int array;
+    uint32_t m_numObjPerLeaf;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-void hknpHybridAabbTree_deallocateLeafDataIdx(Owner* owner, int32_t idx)
+void hknpHybridAabbTree_deallocateLeafDataIdx(hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16* owner, int32_t idx)
 {
-    IntArray* array = &owner->array;
+    hkArray_unsigned_int* array = &owner->array;
 
-    if (array->unk08 == (array->unk0c & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (RecordArray*)array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = idx;
-    array->unk08++;
-    owner->unk24--;
+    array->m_data[(int64_t)(int32_t)array->m_size] = idx;
+    array->m_size++;
+    owner->m_numLeaves--;
 }
 }   // namespace ns_hknpHybridAabbTree_deallocateLeafDataIdx
 
@@ -1934,23 +1934,23 @@ struct Record
     uint64_t unk1F8;
 };
 
-struct RecordArray
+struct hkArray
 {
-    Record* data;
-    int32_t size;
-    uint32_t flags;
+    Record* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
-void hkArrayUtil_reserveMore(void* lock, RecordArray* array, uint32_t count);
+void hkArrayUtil_reserveMore(void* lock, hkArray* array, uint32_t count);
 
-Record* hkArray_expandOne_hknpHybridAabbTree(RecordArray* array)
+Record* hkArray_expandOne_hknpHybridAabbTree(hkArray* array)
 {
-    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x200);
 
-    return array->data + array->size++;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArray_expandOne_LeafData
 
@@ -1987,7 +1987,7 @@ public:
     // One tree node: its box and the indices of its two children (the second is 0x7fffffff on a leaf).
     // src: PC_PDB_2019 (class name)
     struct Node {
-        AabbType m_aabb;        // src: reasoned name
+        AabbType m_volume;        // src: reasoned name
         int m_children[2];      // src: reasoned name
         uint64_t unk18;
     };
@@ -2005,16 +2005,16 @@ public:
     // One visited node: its first leaf, the leaf counts and level indices of its two subtrees.
     // src: PC_PDB_2019 (class name)
     struct LevelData {
-        int m_firstLeaf;     // src: reasoned name
-        int m_leftCount;     // src: reasoned name
-        int m_rightCount;    // src: reasoned name
-        int m_leftLevel;     // src: reasoned name
-        int m_rightLevel;    // src: reasoned name
+        int m_startIdx;     // src: reasoned name
+        int m_numLeft;     // src: reasoned name
+        int m_numRight;    // src: reasoned name
+        int m_lIdx;     // src: reasoned name
+        int m_rIdx;    // src: reasoned name
     };
 
     int fillAndReturn(Node* node, int& levelIndex, int leafIndex);
 
-    hkInplaceArray<LevelData, 32, hkContainerTempAllocator> m_levels;    // src: reasoned name
+    hkInplaceArray<LevelData, 32, hkContainerTempAllocator> m_treeStructure;    // src: reasoned name
     hkInplaceArray<const Node*, 128, hkContainerTempAllocator> m_leaves; // src: reasoned name
     Tree* m_tree;                                                          // src: reasoned name
 };
@@ -2024,23 +2024,23 @@ public:
 template <class KeyType, class ValueType, class AabbType>
 int TraverseHelper<KeyType, ValueType, AabbType>::fillAndReturn(Node* node, int& dataLocation, int leafLocation)
 {
-    LevelData& myData = m_levels.m_data[dataLocation];
+    LevelData& myData = m_treeStructure.m_data[dataLocation];
     if (node->m_children[1] == 0x7fffffff) {
-        myData.m_firstLeaf = leafLocation;
-        myData.m_leftCount = 0;
-        myData.m_rightCount = 0;
+        myData.m_startIdx = leafLocation;
+        myData.m_numLeft = 0;
+        myData.m_numRight = 0;
         ++dataLocation;
         m_leaves.m_data[leafLocation] = node;
         return leafLocation + 1;
     }
-    myData.m_firstLeaf = leafLocation;
+    myData.m_startIdx = leafLocation;
     ++dataLocation;
-    myData.m_leftLevel = dataLocation;
+    myData.m_lIdx = dataLocation;
     int rightLocation = fillAndReturn(&m_tree->m_nodes.m_data[node->m_children[0]], dataLocation, leafLocation);
-    myData.m_leftCount = rightLocation - leafLocation;
-    myData.m_rightLevel = dataLocation;
+    myData.m_numLeft = rightLocation - leafLocation;
+    myData.m_rIdx = dataLocation;
     int nextLeafLocation = fillAndReturn(&m_tree->m_nodes.m_data[node->m_children[1]], dataLocation, rightLocation);
-    myData.m_rightCount = nextLeafLocation - rightLocation;
+    myData.m_numRight = nextLeafLocation - rightLocation;
     return nextLeafLocation;
 }
 
@@ -2051,10 +2051,10 @@ template int TraverseHelper<unsigned int, unsigned int, hkAabb16>::fillAndReturn
 namespace ns_DirtyBodyDispatcher_256_flush {
 struct FunctionState
 {
-    void* unk00;
-    uint64_t unk08;
-    void* unk10;
-    uint32_t unk18;
+    void* m_bpi;
+    uint64_t m_bodies;
+    void* m_bodyIds_m_data;
+    uint32_t m_bodyIds_m_size;
     uint8_t unk1c[0x404];
     void* unk420;
 };
@@ -2063,13 +2063,13 @@ void hknpHybridBroadPhaseInternals_assignBodiesToTrees(void* arg1, void* arg2, v
 
 void DirtyBodyDispatcher_256_flush(FunctionState* function)
 {
-    uint64_t arg5 = function->unk08;
-    uint32_t arg4 = function->unk18;
-    void* arg2 = function->unk10;
+    uint64_t arg5 = function->m_bodies;
+    uint32_t arg4 = function->m_bodyIds_m_size;
+    void* arg2 = function->m_bodyIds_m_data;
     void* arg3 = &function->unk420;
-    void* arg1 = function->unk00;
+    void* arg1 = function->m_bpi;
     hknpHybridBroadPhaseInternals_assignBodiesToTrees(arg1, arg2, arg3, arg4, arg5);
-    function->unk18 = 0;
+    function->m_bodyIds_m_size = 0;
 }
 }   // namespace ns_DirtyBodyDispatcher_256_flush
 
@@ -2183,17 +2183,17 @@ struct Aabb16 {
     }
 };
 
-struct CenterElem {
-    uint32_t unk00;
-    uint32_t c[3];
+struct KeyCenter2 {
+    uint32_t m_key;
+    uint32_t m_center2[3];
 };
 
-void target(const CenterElem* idxStart, int numIdx, Aabb16* aabbInOut) {
+void target(const KeyCenter2* idxStart, int numIdx, Aabb16* aabbInOut) {
     for (int i = 0; i < numIdx; ++i) {
         uint32_t center[3];
-        center[0] = idxStart[i].c[0] >> 1;
-        center[1] = idxStart[i].c[1] >> 1;
-        center[2] = idxStart[i].c[2] >> 1;
+        center[0] = idxStart[i].m_center2[0] >> 1;
+        center[1] = idxStart[i].m_center2[1] >> 1;
+        center[2] = idxStart[i].m_center2[2] >> 1;
         aabbInOut->includePoint(center);
     }
 }
@@ -2206,12 +2206,12 @@ struct Object2;
 
 struct Object
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    int m18; // +0x18
+    void* m_bpi; // +0x0
+    void* m_bodies; // +0x8
+    void* m_bodyIds_m_data; // +0x10
+    int m_bodyIds_m_size; // +0x18
     uint8_t pad1c[0x404];
-    unsigned char m420; // +0x420
+    unsigned char m_layerIndices[0x100]; // +0x420
 };
 
 struct Object2
@@ -2223,18 +2223,18 @@ void* hknpHybridBroadPhaseInternals_assignBodiesToTrees(void*, void*, void*, int
 
 void DirtyBodyDispatcher_256_onBitSet(Object* apArg1, int bitIndex)
 {
-    if (((*(int*)((uint8_t*)apArg1->m8 + (((__int64)bitIndex * 9) + ((__int64)bitIndex * 9)) * 8 + 0x6c)) + 1) != 0)
+    if (((*(int*)((uint8_t*)apArg1->m_bodies + (((__int64)bitIndex * 9) + ((__int64)bitIndex * 9)) * 8 + 0x6c)) + 1) != 0)
     {
-        if (((uint8_t*)apArg1->m10 + (__int64)apArg1->m18 * 4) != 0)
+        if (((uint8_t*)apArg1->m_bodyIds_m_data + (__int64)apArg1->m_bodyIds_m_size * 4) != 0)
         {
-            Object2* sub = (Object2*)((uint8_t*)apArg1->m10 + (__int64)apArg1->m18 * 4);
+            Object2* sub = (Object2*)((uint8_t*)apArg1->m_bodyIds_m_data + (__int64)apArg1->m_bodyIds_m_size * 4);
             sub->m0 = bitIndex;
         }
-        ++apArg1->m18;
-        if (apArg1->m18 == 0x100)
+        ++apArg1->m_bodyIds_m_size;
+        if (apArg1->m_bodyIds_m_size == 0x100)
         {
-            hknpHybridBroadPhaseInternals_assignBodiesToTrees(apArg1->m0, apArg1->m10, &apArg1->m420, 0x100, apArg1->m8);
-            apArg1->m18 = 0;
+            hknpHybridBroadPhaseInternals_assignBodiesToTrees(apArg1->m_bpi, apArg1->m_bodyIds_m_data, apArg1->m_layerIndices, 0x100, apArg1->m_bodies);
+            apArg1->m_bodyIds_m_size = 0;
         }
     }
 }
@@ -2258,14 +2258,14 @@ namespace ns_hkArrayBase_popBack_hknpHybridAabbTree {
 // src: PC_PDB_2019 0x14179dbb0  void hkArrayBase<OptimizeStruct>::popBack(int numToRemove)
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     void popBack(int numToRemove);
 };
 
 void hkArrayBase::popBack(int numToRemove)
 {
-    size -= numToRemove;
+    m_size -= numToRemove;
 }
 }   // namespace ns_hkArrayBase_popBack_hknpHybridAabbTree
 
@@ -2274,14 +2274,14 @@ namespace ns_hkArrayBase_BuildWorkStruct_popBack {
 // src: PC_PDB_2019 0x14179dbc0  void hkArrayBase<BuildWorkStruct>::popBack(int numToRemove)
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     void popBack(int numToRemove);
 };
 
 void hkArrayBase::popBack(int numToRemove)
 {
-    size -= numToRemove;
+    m_size -= numToRemove;
 }
 }   // namespace ns_hkArrayBase_BuildWorkStruct_popBack
 
@@ -2290,14 +2290,14 @@ namespace ns_hkArrayBase_OptimizeStruct_popBack {
 // src: PC_PDB_2019 0x14179dbd0  void hkArrayBase<UpdateWorkStruct>::popBack(int numToRemove)
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     void popBack(int numToRemove);
 };
 
 void hkArrayBase::popBack(int numToRemove)
 {
-    size -= numToRemove;
+    m_size -= numToRemove;
 }
 }   // namespace ns_hkArrayBase_OptimizeStruct_popBack
 
@@ -2306,14 +2306,14 @@ namespace ns_hkArrayBase_UpdateWorkStruct_popBack {
 // src: PC_PDB_2019 0x14179dbe0  void hkArrayBase<UpdateWorkStruct>::popBack(int numToRemove)
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     void popBack(int numToRemove);
 };
 
 void hkArrayBase::popBack(int numToRemove)
 {
-    size -= numToRemove;
+    m_size -= numToRemove;
 }
 }   // namespace ns_hkArrayBase_UpdateWorkStruct_popBack
 
@@ -2470,29 +2470,29 @@ struct OptimizeStruct
     __m128 unk10;
 };
 
-struct EntryArray
+struct hkArray_OptimizeStruct_hkContainerTempAllocator
 {
-    OptimizeStruct* data;
-    int32_t size;
-    uint32_t capacity;
+    OptimizeStruct* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerTempAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, void*, int);
 
-void hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack(EntryArray* array, const OptimizeStruct* e)
+void hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack(hkArray_OptimizeStruct_hkContainerTempAllocator* array, const OptimizeStruct* e)
 {
-    if (array->size == (int32_t)(array->capacity & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, array, 0x20);
 
-    OptimizeStruct* slot = array->data + array->size;
+    OptimizeStruct* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
         slot->unk10 = e->unk10;
     }
 
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_OptimizeStruct_hkContainerTempAllocator_pushBack
 
@@ -2501,21 +2501,21 @@ namespace ns_hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack {
 struct RecordArray;
 
 
-struct EntryArray {
-    UpdateWorkStruct* items;
-    int32_t size;
-    uint32_t sizeAndFlags;
+struct hkArray_UpdateWorkStruct_hkContainerTempAllocator {
+    UpdateWorkStruct* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint32_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,RecordArray*,uint32_t);
 
-void hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack(EntryArray* array, const UpdateWorkStruct* e)
+void hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack(hkArray_UpdateWorkStruct_hkContainerTempAllocator* array, const UpdateWorkStruct* e)
 {
-    if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
+    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, (RecordArray*)array, 0x18);
 
-    UpdateWorkStruct* slot = &array->items[array->size];
+    UpdateWorkStruct* slot = &array->m_data[array->m_size];
     if (slot != 0)
     {
         slot->m_nodeIdx = e->m_nodeIdx;
@@ -2525,14 +2525,14 @@ void hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack(EntryArray* arra
         slot->m_writeIdxBufferIdx = e->m_writeIdxBufferIdx;
         slot->m_tHelperIdx = e->m_tHelperIdx;
     }
-    ++array->size;
+    ++array->m_size;
 }
 }   // namespace ns_hkArray_UpdateWorkStruct_hkContainerTempAllocator_pushBack
 
 // @f4 0x14179dd80  Havok/physics/internal/collide/broadphase/hybrid/hknpHybridAabbTree.inl:273
 
 struct Node16 {
-    hkAabb16 m_aabb;
+    hkAabb16 m_volume;
     unsigned int m_data;
     unsigned int m_next;
     unsigned int m_pad[2];
@@ -2555,10 +2555,10 @@ void hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_queryAabb(const Hybri
     int iIdx = rootNodeIdx;
     for (;;) {
         const Node16& node = tree->m_nodes[iIdx];
-        unsigned int d0 = (unsigned int)queryVolume.m_max[2] - node.m_aabb.m_min[2];
-        unsigned int d1 = (unsigned int)node.m_aabb.m_max[2] - queryVolume.m_min[2];
-        unsigned int d2 = *(const unsigned int*)&node.m_aabb.m_max[0] - *(const unsigned int*)&queryVolume.m_min[0];
-        unsigned int d3 = *(const unsigned int*)&queryVolume.m_max[0] - *(const unsigned int*)&node.m_aabb.m_min[0];
+        unsigned int d0 = (unsigned int)queryVolume.m_max[2] - node.m_volume.m_min[2];
+        unsigned int d1 = (unsigned int)node.m_volume.m_max[2] - queryVolume.m_min[2];
+        unsigned int d2 = *(const unsigned int*)&node.m_volume.m_max[0] - *(const unsigned int*)&queryVolume.m_min[0];
+        unsigned int d3 = *(const unsigned int*)&queryVolume.m_max[0] - *(const unsigned int*)&node.m_volume.m_min[0];
         if (((d0 | d1 | d2 | d3) & 0x80008000) == 0) {
             iIdx = node.m_next;
             if (iIdx != 0x7fffffff) {

@@ -275,7 +275,7 @@ struct Camera {
 // The controller that owns the camera.  src: RTTI (BSFrustumFOVController)
 struct BSFrustumFOVController {
     uint8_t m_pad00[0x38];
-    Camera* m_pField38;  // +0x38
+    Camera* m_pkTarget;  // +0x38
 };
 
 // The angle scale.  src: data in the executable
@@ -284,7 +284,7 @@ struct BSFrustumFOVController {
 // virtual function slot 64)
 void BSFrustumFOVController_GetTargetFloatValue(BSFrustumFOVController* self, float* fValue)
 {
-    Camera* pCamera = self->m_pField38;
+    Camera* pCamera = self->m_pkTarget;
     *fValue = atanf(pCamera->m_fField164) * 2.0f;
 }
 }   // namespace ns_BSFrustumFOVController_GetTargetFloatValue
@@ -338,11 +338,11 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: RTTI (.?AVBSFrustumFOVController@@); the reference it holds at +0x48
-struct BSFrustumFOVControllerDtorView {
+struct BSFrustumFOVController {
     void* vtable;
     void* unk08;
     void* unk10;
@@ -350,17 +350,17 @@ struct BSFrustumFOVControllerDtorView {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
-    void* unk40;
-    NiRefObject* member;  // 48
+    void* m_pkTarget;
+    void* m_spNext;
+    NiRefObject* m_spInterpolator;  // 48
 };
 
 // src: RTTI (slot 0 of BSFrustumFOVController's vtable: its scalar deleting destructor, written out). Releases the reference at
 // +0x48 (an NiPointer), runs NiInterpController's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSFrustumFOVControllerDtorView* object, unsigned int flags)
+void* ScalarDeletingDestructor(BSFrustumFOVController* object, unsigned int flags)
 {
-    NiRefObject* member = object->member;
-    if (member && _InterlockedDecrement(&member->refCount) == 0) {
+    NiRefObject* member = object->m_spInterpolator;
+    if (member && _InterlockedDecrement(&member->m_uiRefCount) == 0) {
         member->DeleteThis();
     }
     NiTimeController_dtor(reinterpret_cast<NiInterpController*>(object));

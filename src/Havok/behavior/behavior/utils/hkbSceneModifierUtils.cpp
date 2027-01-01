@@ -62,7 +62,7 @@ public:
     }
 
 private:
-    __int64 m_characterOutputsKey;    // 0x00
+    __int64 m_characterOutputs_m_map_m_elem;    // 0x00
     __int64 m_characterOutputsValue;  // 0x08
     hkArray<void *> m_characterInfos; // 0x10
 };
@@ -127,7 +127,7 @@ public:
     }
 
 private:
-    __int64 m_characterOutputsKey;    // 0x00
+    __int64 m_characterOutputs_m_map_m_elem;    // 0x00
     __int64 m_characterOutputsValue;  // 0x08
     hkArray<void *> m_characterInfos; // 0x10
 };
@@ -341,7 +341,7 @@ struct hkbSceneCharacters;
 struct Object5;
 struct Object6;
 struct Object8;
-struct Object9;
+struct hkbCharacter;
 
 struct Object
 {
@@ -379,21 +379,21 @@ struct Object5
 struct Object6
 {
     uint8_t pad0[0x50];
-    void* m50;
+    void* m_characterControllerDriver;
 };
 
 
 struct Object8
 {
-    Object9* m0;
+    hkbCharacter* m0;
     void* m8;
     void* m10;
 };
 
-struct Object9
+struct hkbCharacter
 {
     uint8_t pad0[0x50];
-    void* m50;
+    void* m_characterControllerDriver;
 };
 
 extern int hkMonitorStream_m_instance;
@@ -433,7 +433,7 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
             do
             {
                 driverData = (Object5*)((void**)sceneCharacters.m_characterInfos_m_data)[i];
-                void* hoist0 = driverData->m0->m50;
+                void* hoist0 = driverData->m0->m_characterControllerDriver;
                 if (hoist0 != 0)
                 {
                     hkbCharacterControllerDriver_drive(hoist0, timestep, driverData->m10, driverData->m8);
@@ -455,9 +455,9 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
             do
             {
                 postData = (Object8*)((void**)sceneCharacters.m_characterInfos_m_data)[j];
-                if (postData->m0->m50 != 0)
+                if (postData->m0->m_characterControllerDriver != 0)
                 {
-                    hkbCharacterControllerDriver_postPhysics(postData->m0->m50, timestep, postData->m10, postData->m8);
+                    hkbCharacterControllerDriver_postPhysics(postData->m0->m_characterControllerDriver, timestep, postData->m10, postData->m8);
                 }
                 j = j + 1;
             } while (j < count);
@@ -487,7 +487,7 @@ public:
 
     void addTimerCommand(const char* name)
     {
-        if (m_end < m_capacityMinusCommandSize) {
+        if (m_end < m_capacityMinus16) {
             TimerCommand* command = reinterpret_cast<TimerCommand*>(m_end);
             command->m_name = name;
             command->m_time = static_cast<hkUint32>(__rdtsc());
@@ -505,7 +505,7 @@ private:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusCommandSize;
+    char* m_capacityMinus16;
 };
 
 class hkbRagdollDriver;
@@ -524,7 +524,7 @@ public:
 class hkbWorld : public hkReferencedObject {
 public:
     hkUint8 m_worldState[0x118];
-    float m_footIkGainOverride;
+    float m_baseTimestep;
 };
 
 class hkbCharacter : public hkReferencedObject {
@@ -582,7 +582,7 @@ void hkbFootIkSceneModifier::modify(hkbSceneCharacters& sceneCharacters, float t
         hkbFootIkDriver* driver = info.m_character->getFootIkDriver();
         if (driver) {
             const hkbWorld* world = info.m_character->getWorld();
-            const float gainOverride = world ? world->m_footIkGainOverride : -1.0f;
+            const float gainOverride = world ? world->m_baseTimestep : -1.0f;
             driver->doFootIk(*info.m_context, timestep, gainOverride, *info.m_generatorOutput);
         }
     }
@@ -609,7 +609,7 @@ public:
 
     void addTimerCommand(const char* name)
     {
-        if (m_end < m_capacityMinusCommandSize) {
+        if (m_end < m_capacityMinus16) {
             TimerCommand* command = reinterpret_cast<TimerCommand*>(m_end);
             command->m_name = name;
             command->setTime();
@@ -621,7 +621,7 @@ private:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusCommandSize;
+    char* m_capacityMinus16;
 };
 
 class hkbCharacter;
@@ -663,8 +663,8 @@ struct hkbSceneCharacters {
         hkbContext* m_context;
     };
 
-    CharacterOutputMap m_characterToOutput;
-    hkArray<SceneCharacterInfo*> m_characters;
+    CharacterOutputMap m_characterOutputs;
+    hkArray<SceneCharacterInfo*> m_characterInfos;
 };
 
 class hkbHandIkSceneModifier {
@@ -678,11 +678,11 @@ void hkbHandIkSceneModifier::modify(hkbSceneCharacters& sceneCharacters, float t
     hkMonitorStream& stream = hkMonitorStream::getInstance();
     stream.addTimerCommand("TthkbHandIkSceneModifier::modify");
 
-    for (int i = 0; i < sceneCharacters.m_characters.getSize(); ++i) {
-        const hkbSceneCharacters::SceneCharacterInfo& info = *sceneCharacters.m_characters[i];
+    for (int i = 0; i < sceneCharacters.m_characterInfos.getSize(); ++i) {
+        const hkbSceneCharacters::SceneCharacterInfo& info = *sceneCharacters.m_characterInfos[i];
         hkbHandIkDriver* driver = info.m_character->getHandIkDriver();
         if (driver)
-            driver->doHandIk(*info.m_context, *info.m_generatorOutput, sceneCharacters.m_characterToOutput, timestep,
+            driver->doHandIk(*info.m_context, *info.m_generatorOutput, sceneCharacters.m_characterOutputs, timestep,
                              false);
     }
 
@@ -739,7 +739,7 @@ public:
 struct SceneCharacterInfo
 {
     hkbCharacter* m_character;
-    hkbGeneratorOutput* m_output;
+    hkbGeneratorOutput* m_generatorOutput;
     hkbContext* m_context;
 };
 
@@ -748,7 +748,7 @@ struct hkbSceneCharacters
     char m_characterOutputs[16];
     SceneCharacterInfo** m_data;
     int m_size;
-    int m_capacity;
+    int m_characterInfos_m_capacityAndFlags;
     bool m_isPhysicsUpdated;
 };
 
@@ -786,7 +786,7 @@ void hkbHandIkFixupSceneModifier::modify(hkbSceneCharacters& sceneCharacters, fl
         SceneCharacterInfo* info = sceneCharacters.m_data[i];
         hkbHandIkDriver* driver = info->m_character->m_handIkDriver;
         if (driver)
-            driver->doHandIk(*info->m_context, *info->m_output, *(const hkbCharacterOutputMap*)&sceneCharacters, timestep, true);
+            driver->doHandIk(*info->m_context, *info->m_generatorOutput, *(const hkbCharacterOutputMap*)&sceneCharacters, timestep, true);
     }
     stream->Record("Et");
 }
@@ -868,7 +868,7 @@ struct hkbSceneCharacters
     struct SceneCharacterInfo
     {
         hkbCharacter* m_character;           // 00
-        hkbGeneratorOutput* m_output;        // 08
+        hkbGeneratorOutput* m_generatorOutput;        // 08
         hkbContext* m_context;               // 10
     };
 
@@ -911,7 +911,7 @@ void hkbDockingSceneModifier::modify(hkbSceneCharacters& sceneCharacters, float 
         hkbSceneCharacters::SceneCharacterInfo* info = sceneCharacters.m_characterInfos[i];
         hkbDockingDriver* dockingDriver = info->m_character->getDockingDriver();
         if (dockingDriver)
-            dockingDriver->dock(*info->m_context, *info->m_output);
+            dockingDriver->dock(*info->m_context, *info->m_generatorOutput);
     }
 
     mStream.timerCommand("Et");

@@ -80,13 +80,13 @@ public:
 class TESNPC {
 public:
   char pad[0x1b8];
-  TESRace *pRace;
+  TESRace *pFormRace;
 };
 // The save number is read at +0x28 of the manager.
 class BGSSaveLoadManager {
 public:
   char pad[0x28];
-  int iSaveGameNumber;
+  int iCurrentSaveGameNumber;
 };
 // Height and width are read at +0x28 and +0x2a of the renderer texture hanging off the NiTexture at +0x38.
 class ScreenTexture {
@@ -133,18 +133,18 @@ public:
   BGSSaveGameBuffer();
   virtual ~BGSSaveGameBuffer();
   char *data;
-  unsigned capacity, position;
+  unsigned iBufferSize, iBufferPosition;
   void SaveString(const char *apString, unsigned aiUnusuedMetaDataArg);
   void Save(BGSSaveLoadFile *apFile);
   void SaveDataEndian(const void *source, unsigned bytes, unsigned elementSize, unsigned flags);
   template <class T> void SaveData(const T *source, unsigned bytes, unsigned flags = 0) {
     if (bytes == sizeof(T)) {
       T value = *source;
-      unsigned end = position + sizeof(T);
-      if (end > capacity)
+      unsigned end = iBufferPosition + sizeof(T);
+      if (end > iBufferSize)
         ExpandBuffer(end);
-      *reinterpret_cast<T *>(data + position) = value;
-      position = end;
+      *reinterpret_cast<T *>(data + iBufferPosition) = value;
+      iBufferPosition = end;
     } else {
       SaveDataEndian(source, bytes, sizeof(T), flags);
     }
@@ -183,7 +183,7 @@ void BGSSaveLoadHeader::SaveHeader(BGSSaveLoadFile *apFile, NiPointer<NiTexture>
   BGSSaveGameBuffer saveBuffer;
   int iversion = BGSSaveLoadManager_GetMajorVersion(pSaveLoadManager);
   saveBuffer.SaveData(&iversion, sizeof(iversion));
-  int isaveGameNumber = pSaveLoadManager->iSaveGameNumber;
+  int isaveGameNumber = pSaveLoadManager->iCurrentSaveGameNumber;
   saveBuffer.SaveData(&isaveGameNumber, sizeof(isaveGameNumber));
   saveBuffer.SaveString(TESObjectREFR_GetBaseFullName(pPlayer_2), 0);
   unsigned iplayerLevel = Actor_GetLevel(pPlayer_2);
@@ -195,7 +195,7 @@ void BGSSaveLoadHeader::SaveHeader(BGSSaveLoadFile *apFile, NiPointer<NiTexture>
   BGSSaveLoadManager_GetPlayTimeString(pSaveLoadManager, pplayTime, true);
   saveBuffer.SaveString(pplayTime, 0);
   TESNPC *pplayerRef = reinterpret_cast<TESNPC *>(pPlayer_2->data.pObjectReference);
-  saveBuffer.SaveString(pplayerRef->pRace->GetName(), 0);
+  saveBuffer.SaveString(pplayerRef->pFormRace->GetName(), 0);
   unsigned short isex = static_cast<unsigned short>(TESActorBase_GetSex(pplayerRef));
   saveBuffer.SaveData(&isex, sizeof(isex));
   float fprogress = PlayerCharacter_GetLevelProgress(pPlayer_2);

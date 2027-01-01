@@ -26,9 +26,9 @@ class ID {
 public:
     ID(const char* apName);
 
-    uint32_t file;
-    uint32_t ext;
-    uint32_t dir;
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 };
 
 class Location {
@@ -53,13 +53,13 @@ namespace BSResource {
 namespace SDirectory2 {
 
 struct ReaderPointer {
-    Cursor* pCursor;
-    ~ReaderPointer() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pCursor); }
+    Cursor* pPtr;
+    ~ReaderPointer() { BSResource_SDirectory2_HandlePolicy_ReleaseReader(pPtr); }
 };
 
 struct WriterPointer {
-    Cursor* pCursor;
-    ~WriterPointer() { BSResource_SDirectory2_HandlePolicy_ReleaseWriter(pCursor); }
+    Cursor* pPtr;
+    ~WriterPointer() { BSResource_SDirectory2_HandlePolicy_ReleaseWriter(pPtr); }
 };
 
 }
@@ -84,7 +84,7 @@ ErrorCode IEntryDB::GetOrCreateStream(const char* apNameText, Location& arLocati
 {
     ID id(apNameText);
     ErrorCode result = EC_NONE;
-    if (!BSResource_SDirectory2_Retrieve_ID_Stream(*BSResource_SDirectory2_GetReader().pCursor, id, arspStream)) {
+    if (!BSResource_SDirectory2_Retrieve_ID_Stream(*BSResource_SDirectory2_GetReader().pPtr, id, arspStream)) {
         Location* plocation = 0;
         if (apNameText) {
             result = arLocation.DoCreateStream(apNameText, arspStream, plocation, false, 0);

@@ -12,26 +12,26 @@ class Projectile;
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData() throw();
-  volatile long refCount;
+  volatile long uiRefCount;
 };
 class TESBoundObject : public TESForm {};
 class TESObjectWEAP : public TESBoundObject {
 public:
   struct InstanceData;
   char weaponComponents[0x200 - sizeof(TESBoundObject)];
-  TESAmmo *ammo;
+  TESAmmo *WeaponData_pAmmo;
   char instanceFields[0x2cf - 0x208];
-  unsigned char type;
+  unsigned char WeaponData_eType;
   BGSProjectile *GetProjectile(const TESAmmo *, const InstanceData *) const
       throw();
 };
 class ExtraDataList {
-  unsigned refCount;
+  unsigned uiRefCount;
   struct BaseExtraList {
     void *pHead, **ppTail;
     unsigned char *pFlags;
   } ExtraData;
-  unsigned int lockOwner, lockCount;
+  unsigned int ExtraRWLock_uiWriterThread, ExtraRWLock_uiLock;
 
 public:
   ExtraDataList() throw();
@@ -51,12 +51,12 @@ public:
 };
 class BGSObjectInstance {
 public:
-  TESForm *object;
+  TESForm *pObject;
   TBO_InstanceData *spInstanceData;
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && _InterlockedDecrement(&data->refCount) == 0)
+    if (data && _InterlockedDecrement(&data->uiRefCount) == 0)
       delete data;
   }
 };
@@ -196,8 +196,8 @@ bool ContainerMenu::PlantExplosiveWeapon(
       TESObjectWEAP *weapon =
           object->cFormType == 0x2b ? static_cast<TESObjectWEAP *>(object) : 0;
       BGSProjectile *pprojectile =
-          weapon && (unsigned char)(weapon->type - 10) <= 1
-              ? weapon->GetProjectile(weapon->ammo, 0)
+          weapon && (unsigned char)(weapon->WeaponData_eType - 10) <= 1
+              ? weapon->GetProjectile(weapon->WeaponData_pAmmo, 0)
               : 0;
       if (target && pprojectile &&
           Projectile::SpawnProjectileInInventory(pprojectile, pPlayer_2,

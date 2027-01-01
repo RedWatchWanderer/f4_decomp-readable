@@ -68,9 +68,9 @@ class CombatRangeData
 {
 public:
     std::aligned_storage<0x1B0, 8>::type precedingData;
-    float maxRange;
+    float fMaxRange;
     std::aligned_storage<0x28, 4>::type interveningData;
-    float activeMaxRange;
+    float fDetectionRange;
 };
 
 // src: reasoned layout from the actor's combat controller access
@@ -78,7 +78,7 @@ class CombatController
 {
 public:
     std::aligned_storage<0x50, 8>::type controllerState;
-    CombatRangeData* rangeData;
+    CombatRangeData* pCombatInventory;
 };
 
 // src: PC_PDB_2019 0x14123cb40
@@ -140,10 +140,10 @@ void CombatAIFormulas::CalcCoverRanges(Actor* apActor, const NiPoint3& arTargetL
     CombatRange optimalRange;
     CalcActiveOptimalRanges(apActor, arTargetLocation, optimalRange);
 
-    const CombatRangeData* rangeData = apActor->pCombatController->rangeData;
+    const CombatRangeData* rangeData = apActor->pCombatController->pCombatInventory;
     // Q14: Read the secondary limit before the primary limit.
-    const float activeMaxRange = rangeData->activeMaxRange;
-    float maxAllowed = rangeData->maxRange;
+    const float activeMaxRange = rangeData->fDetectionRange;
+    float maxAllowed = rangeData->fMaxRange;
     if (maxAllowed >= activeMaxRange)
         maxAllowed = activeMaxRange;
 
@@ -230,13 +230,13 @@ float MapRangeClamped(float value, float inLow, float inHigh, float outLow, floa
 struct Inner
 {
     char pad00[0x48];
-    void* field48;              // 0x48
+    void* pCombatState;              // 0x48
 };
 
 struct Obj
 {
     char pad00[0x328];
-    Inner* inner;     // 0x328
+    Inner* pCombatController;     // 0x328
 
     float CombatAIFormulas_CalcCoverAttackStopChance();
 };
@@ -247,9 +247,9 @@ float CombatAIFormulas_CalcDefensiveMult(Obj* self);
 
 float Obj::CombatAIFormulas_CalcCoverAttackStopChance()
 {
-    if (inner)
+    if (pCombatController)
     {
-        float fhealthPercentage = Actor_GetHealthPercentage_float(this, CombatState_GetContinuousDamageTaken(inner->field48));
+        float fhealthPercentage = Actor_GetHealthPercentage_float(this, CombatState_GetContinuousDamageTaken(pCombatController->pCombatState));
         float fthreshold = LerpByFactor(CombatAIFormulas_CalcDefensiveMult(this), fCombatCoverAttackStopHealthPercentageMax_uValue_str, fCombatCoverAttackStopHealthPercentageMin_uValue_str);
         if (fhealthPercentage > fthreshold)
             return MapRangeClamped(fhealthPercentage, fthreshold, fCombatCoverAttackStopHealthPercentageMax_uValue_str, fCombatCoverAttackStopChanceMin_uValue_str, fCombatCoverAttackStopChanceMax_uValue_str);
@@ -394,7 +394,7 @@ namespace ns_CombatAIFormulas_Cover_lambda_a3476d1b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -406,11 +406,11 @@ bool CombatAIFormulas_Cover_lambda_a3476d1b_operator_call(void* context, Entry**
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }

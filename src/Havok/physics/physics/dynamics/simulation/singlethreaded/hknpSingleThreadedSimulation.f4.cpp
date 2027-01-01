@@ -290,10 +290,10 @@ class hknpSimulationThreadContext
 public:
     __forceinline void addCacheRange(const hkBlockStreamBase::LinkedRange& range) const
     {
-        hkBlockStreamBase::Writer& writer = m_cacheRangeWriter->m_writer;
+        hkBlockStreamBase::Writer& writer = m_commandWriter->m_writer;
         if (!range.isEmpty())
         {
-            hkBlockStreamBase::LinkedRange& head = m_cacheRangeGrid->m_entries[0];
+            hkBlockStreamBase::LinkedRange& head = m_commandGrid->m_entries[0];
             if (head.isEmpty())
             {
                 head = range;
@@ -318,13 +318,13 @@ public:
 
     __forceinline void beginCacheRange()
     {
-        m_cacheRange.setStartPoint(&m_cacheRangeWriter->m_writer);
+        m_currentGridEntryRange.setStartPoint(&m_commandWriter->m_writer);
     }
 
     __forceinline void endCacheRange()
     {
-        m_cacheRange.setEndPoint(&m_cacheRangeWriter->m_writer);
-        addCacheRange(m_cacheRange);
+        m_currentGridEntryRange.setEndPoint(&m_commandWriter->m_writer);
+        addCacheRange(m_currentGridEntryRange);
     }
 
     hknpWorld* m_world;
@@ -333,9 +333,9 @@ public:
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     hkUint8 m_threadData2[0x3a0 - 0x288];
-    hkBlockStreamCommandWriter* m_cacheRangeWriter;
-    hknpGrid<hkBlockStreamBase::LinkedRange>* m_cacheRangeGrid;
-    hkBlockStreamBase::LinkedRange m_cacheRange;
+    hkBlockStreamCommandWriter* m_commandWriter;
+    hknpGrid<hkBlockStreamBase::LinkedRange>* m_commandGrid;
+    hkBlockStreamBase::LinkedRange m_currentGridEntryRange;
 };
 
 class hknpSimulationContext
@@ -567,7 +567,7 @@ public:
         hkBool m_zeroNewBlocks;
         hkBool m_isLocked;
         hkBool m_spuWronglySentConsumedBlockStreamBack;
-        void* m_consumedBlocks;
+        void* m_blockStreamPpu;
         void* m_lastBlock;
         hkInplaceArrayAligned16<Block*, 24> m_blocks;
     };
@@ -786,7 +786,7 @@ public:
         hknpCollisionCacheStream* inactiveChildCacheStream, bool force);
 
     hkUint8 m_deactivationData[0x38];
-    hkPointerMap<hkUint64, int> m_constraintLinks;
+    hkPointerMap<hkUint64, int> m_bodyLinks;
 };
 
 class hknpBodyManager
@@ -853,7 +853,7 @@ public:
     __forceinline int getNumConstraints()
     {
         hknpReadAccess access(m_threadSafetyCheck);
-        return m_numConstraints;
+        return m_constraintManager_m_numAllocatedConstraints;
     }
 
     __forceinline const hknpBodyQualityLibrary* getBodyQualityLibrary()
@@ -870,12 +870,12 @@ public:
 
     hkUint8 m_worldData0[0x10];
     hknpBodyManager m_bodyManager;
-    hkUint8 m_worldData1[0xe0 - 0xd8];
+    hkUint8 m_motionManager_m_bodyManager[0xe0 - 0xd8];
     hknpMotion* m_motions;
     hkUint8 m_worldData2[0x108 - 0xe8];
-    hkArray<hknpMotionId>* m_activeMotions;
+    hkArray<hknpMotionId>* m_motionManager_m_activeMotionGrid_m_data;
     hkUint8 m_worldData3[0x140 - 0x110];
-    int m_numConstraints;
+    int m_constraintManager_m_numAllocatedConstraints;
     hkUint8 m_worldData4[0x180 - 0x144];
     hkUint8 m_intSpaceUtil[0x1f0 - 0x180];
     hknpCollisionCacheManager* m_collisionCacheManager;
@@ -906,10 +906,10 @@ class hknpSimulationThreadContext
 public:
     __forceinline void addCacheRange(const hkBlockStreamBase::LinkedRange& range) const
     {
-        hkBlockStreamBase::Writer& writer = m_cacheRangeWriter->m_writer;
+        hkBlockStreamBase::Writer& writer = m_commandWriter->m_writer;
         if (!range.isEmpty())
         {
-            hkBlockStreamBase::LinkedRange& head = m_cacheRangeGrid->m_entries[0];
+            hkBlockStreamBase::LinkedRange& head = m_commandGrid->m_entries[0];
             if (head.isEmpty())
             {
                 head = range;
@@ -934,13 +934,13 @@ public:
 
     __forceinline void beginCacheRange()
     {
-        m_cacheRange.setStartPoint(&m_cacheRangeWriter->m_writer);
+        m_currentGridEntryRange.setStartPoint(&m_commandWriter->m_writer);
     }
 
     __forceinline void endCacheRange()
     {
-        m_cacheRange.setEndPoint(&m_cacheRangeWriter->m_writer);
-        addCacheRange(m_cacheRange);
+        m_currentGridEntryRange.setEndPoint(&m_commandWriter->m_writer);
+        addCacheRange(m_currentGridEntryRange);
     }
 
     hknpWorld* m_world;
@@ -951,9 +951,9 @@ public:
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     hkUint8 m_threadData2[0x3a0 - 0x288];
-    hkBlockStreamCommandWriter* m_cacheRangeWriter;
-    hknpGrid<hkBlockStreamBase::LinkedRange>* m_cacheRangeGrid;
-    hkBlockStreamBase::LinkedRange m_cacheRange;
+    hkBlockStreamCommandWriter* m_commandWriter;
+    hknpGrid<hkBlockStreamBase::LinkedRange>* m_commandGrid;
+    hkBlockStreamBase::LinkedRange m_currentGridEntryRange;
 };
 
 class hknpSimulationContext
@@ -1013,9 +1013,9 @@ void hknpSingleThreadedSimulation::solve(hknpSimulationContext& simulationContex
 
     if (world->isDeactivationEnabled())
     {
-        const int numMotions = world->m_activeMotions->getSize();
+        const int numMotions = world->m_motionManager_m_activeMotionGrid_m_data->getSize();
         deactivationStepInfo = new hknpDeactivationStepInfo(numMotions, 1);
-        deactivationStepInfo->addAllBodyLinksSt(*world, world->m_deactivationManager->m_constraintLinks);
+        deactivationStepInfo->addAllBodyLinksSt(*world, world->m_deactivationManager->m_bodyLinks);
         deactivationStepInfo->getThreadData(0).m_solverVelOkToDeactivate.setSizeAndFill(0, HK_NEXT_MULTIPLE_OF(4, numMotions) + 4, 0);
         tl->m_deactivationData = &deactivationStepInfo->getThreadData(0);
     }
@@ -1080,7 +1080,7 @@ void hknpSingleThreadedSimulation::solve(hknpSimulationContext& simulationContex
     tl->beginCacheRange();
 
     HK_TIMER_STREAM_LIST(timerStream, "LtPreSolve", "StPrepareMotions");
-    hknpMotionUtil::buildSolverVelocities(tl, world, *world->m_activeMotions,
+    hknpMotionUtil::buildSolverVelocities(tl, world, *world->m_motionManager_m_activeMotionGrid_m_data,
         reinterpret_cast<hkArray<hknpSolverVelocity>&>(world->m_solverVelocities),
         reinterpret_cast<hkArray<hknpSolverSumVelocity>&>(world->m_solverSumVelocities));
     HK_TIMER_STREAM_CMD(timerStream, "lt");
@@ -1198,7 +1198,7 @@ public:
         hkBool m_zeroNewBlocks;
         hkBool m_isLocked;
         hkBool m_spuWronglySentConsumedBlockStreamBack;
-        void* m_consumedBlocks;
+        void* m_blockStreamPpu;
         void* m_lastBlock;
         hkInplaceArrayAligned16<Block*, 24> m_blocks;
     };

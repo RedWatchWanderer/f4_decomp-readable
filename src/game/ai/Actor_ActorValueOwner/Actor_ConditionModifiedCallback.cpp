@@ -110,9 +110,9 @@ extern void Actor_NotifyOfActorValueChanged(Actor *, const ActorValueInfo &);
 class BGSBodyPart {
 public:
   char data[0x100];
-  ActorValueInfo *actorValue;
+  ActorValueInfo *Data_pActorValue;
   char geometry[0x18];
-  unsigned char hideIndex;
+  unsigned char Data_cGeometrySegmentIndex;
 };
 class IFormFactory {
 public:
@@ -194,8 +194,8 @@ void ConditionModifiedCallback(Actor *apActor, const ActorValueInfo &arInfo,
         if (pbodyPartData)
           for (int i = 0; i < 26; ++i) {
             BGSBodyPart *pbodyPart = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(pbodyPartData, i);
-            if (pbodyPart && pbodyPart->actorValue == &arInfo) {
-              unsigned index = pbodyPart->hideIndex;
+            if (pbodyPart && pbodyPart->Data_pActorValue == &arInfo) {
+              unsigned index = pbodyPart->Data_cGeometrySegmentIndex;
               BGSBodyPart_HideOnCrippleGeometry(index, ActorMethods(apActor).Get3D(apActor));
               BGSBodyPart_RemoveOnCrippleArtObject(pbodyPart, apActor);
             }

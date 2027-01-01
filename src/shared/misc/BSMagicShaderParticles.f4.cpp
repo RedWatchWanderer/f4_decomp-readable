@@ -193,11 +193,11 @@ public:
 };
 
 struct NiExtraDataContainer {
-    BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator> items;
-    BSReadWriteLock lock;
+    BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator> ExtraA;
+    BSReadWriteLock Lock;
 
     ~NiExtraDataContainer() {
-        BSAutoWriteLock guard(&lock);
+        BSAutoWriteLock guard(&Lock);
     }
 };
 

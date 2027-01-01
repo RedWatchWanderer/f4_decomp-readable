@@ -123,7 +123,7 @@ public:
 };
 class hclOperatorExecutionData {
 public:
-    float m_timestep;
+    float m_timeStep;
     hclWorld* m_world;
     hclClothInstance* m_clothInstance;
 };
@@ -137,7 +137,7 @@ void hclSimulateOperator::notifyPreExecution(const hclOperatorExecutionData& dat
     hclSimClothInstance* sim = data.m_clothInstance->m_simClothInstances[m_simClothIndex];
     const float slowMotion = sim->m_constraintStiffnessModelType == hclConstraintStiffnessModelUtil::NONE ? 1.0f : sim->m_slowMotionFactor;
     const unsigned overrideSteps = sim->getSimulationInfo().m_subSteps;
-    const float step = data.m_timestep / (slowMotion * (overrideSteps ? overrideSteps : m_subSteps));
+    const float step = data.m_timeStep / (slowMotion * (overrideSteps ? overrideSteps : m_subSteps));
     if (sim->m_lastTimeStepUsed == 0.0f && sim->getSimulationInfo().m_transferMotionEnabled) {
         hclSimClothData::TransferMotionData transferMotionData = sim->m_simClothData->m_transferMotionData;
         hkMatrix4f worldFromModelMat;
@@ -212,15 +212,15 @@ extern hkThreadLocalData<hkMonitorStream*> hkMonitorStream_m_instance;
 extern const float real_3f800000;    // 1.0f
 
 // The particle state of a cloth simulation (reduced).
-struct ClothSimulationState
+struct hclSimClothInstance
 {
     char m_pad00[0x18];
-    hkVector4f* m_positions;          // 18
-    int m_numParticles;           // 20
-    int m_positionsCapacity;      // 24
-    hkVector4f* m_previousPositions;  // 28
+    hkVector4f* m_particlePositions_m_data;          // 18
+    int m_particlePositions_m_size;           // 20
+    int m_particlePositions_m_capacityAndFlags;      // 24
+    hkVector4f* m_particlePositionsPrevious_m_data;  // 28
     char m_pad30[0x108 - 0x30];
-    float m_lastTimeStep;         // 108
+    float m_lastTimeStepUsed;         // 108
 };
 
 static inline void timerBegin(const char* name)
@@ -235,20 +235,20 @@ static inline void timerBegin(const char* name)
     }
 }
 
-void updateParticlesTimeStep(ClothSimulationState* simClothInstance, float newTimeStep)
+void updateParticlesTimeStep(hclSimClothInstance* simClothInstance, float newTimeStep)
 {
-    const float lastTimeStep = simClothInstance->m_lastTimeStep;
+    const float lastTimeStep = simClothInstance->m_lastTimeStepUsed;
     timerBegin("TtUpdate Particles Time Step");
 
     const hkSimdFloat32 factor(1.0f - newTimeStep / lastTimeStep);
-    const unsigned int numParticles = simClothInstance->m_numParticles;
+    const unsigned int numParticles = simClothInstance->m_particlePositions_m_size;
     for (unsigned int i = 0; i < numParticles; ++i)
     {
         hkVector4f velocity;
-        velocity.setSub(simClothInstance->m_positions[i], simClothInstance->m_previousPositions[i]);
-        simClothInstance->m_previousPositions[i].addMul(velocity, factor);
+        velocity.setSub(simClothInstance->m_particlePositions_m_data[i], simClothInstance->m_particlePositionsPrevious_m_data[i]);
+        simClothInstance->m_particlePositionsPrevious_m_data[i].addMul(velocity, factor);
     }
-    simClothInstance->m_lastTimeStep = newTimeStep;
+    simClothInstance->m_lastTimeStepUsed = newTimeStep;
 
     timerBegin("Et");
 }

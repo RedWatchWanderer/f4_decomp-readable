@@ -62,7 +62,7 @@ struct GridAdjacencyMapNode {
   ConnectionSet *node;
 };
 struct Slot : GridAdjacencyMapNode {
-  Slot *next;
+  Slot *pNext;
 };
 struct GridTable {
   unsigned flags, capacity, freeCount, freeIndex;
@@ -126,8 +126,8 @@ extern class TESForm *TESForm_GetFormByNumericID(unsigned int aiSearchID);
 extern bool BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(RefSet *self, class TESObjectREFR *const &arKey,
                           class TESObjectREFR *const &arValue);
 struct Node {
-  TESObjectREFR *keys[6];
-  Node *children[7];
+  TESObjectREFR *Entries[6];
+  Node *pNodes[7];
   unsigned size;
 };
 
@@ -143,7 +143,7 @@ struct RefSet : BSTObjectArenaScrapAlloc {
     freeNodes = 0;
     Node *node = static_cast<Node *>(BSTObjectArenaScrapAlloc_Allocate(this, 128));
     node->size = 0;
-    node->children[0] = 0;
+    node->pNodes[0] = 0;
     root = node;
   }
   ~RefSet() { BSTBTreePolicy_dtor_TESObjectREFR_BSTScrapSet(this); }
@@ -176,7 +176,7 @@ struct Callback {
   Callback *active;
 };
 static inline bool IsEmpty(PowerUtils::Slot *p, PowerUtils::Slot *end) {
-  return p < end && !p->next;
+  return p < end && !p->pNext;
 }
 static inline void Clear(FormArray &a) {
   if (a.data) {
@@ -192,13 +192,13 @@ static inline bool findNode(PowerUtils::PowerGrid *grid, unsigned id,
   Slot *found = 0;
   if (grid->AdjacencyMap.slots) {
     Slot *slot = grid->AdjacencyMap.slots + (hash & (grid->AdjacencyMap.capacity - 1));
-    if (slot && slot->next) {
+    if (slot && slot->pNext) {
       do {
         if (slot->formID == id) {
           found = slot;
           break;
         }
-        slot = slot->next;
+        slot = slot->pNext;
       } while (slot && slot != grid->AdjacencyMap.sentinel);
     }
   }
@@ -262,7 +262,7 @@ void Workshop::ExtraData::RemoveItem(TESObjectREFR &arRefr) {
         result = callback.active->table->invoke(callback.active, entry);
         do {
           ++first;
-        } while (first < limit && !first->next);
+        } while (first < limit && !first->pNext);
       }
       if (callback.active)
         callback.active->table->destroy(callback.active, callback.active != &callback);

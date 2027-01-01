@@ -11,8 +11,8 @@
 #define NIPOINT3A_SPECIAL_MEMBERS
 
 struct ConstantGroup {
-    void *buffer;
-    float *data;
+    void *pBuffer;
+    float *pData;
 };
 struct MappedResource {
     void *data;
@@ -75,7 +75,7 @@ struct Texture {
 class NiTexture {
 public:
     char textureInfo[0x38];
-    Texture *rendererTexture;
+    Texture *pRendererTexture;
 };
 struct Float4 {
     float x, y, z, w;
@@ -133,19 +133,19 @@ static __forceinline __m128 ApplyTransform(const NiTransform &world, __m128 poin
 }
 struct ParticleEmitter {
     char emitterData[0x18];
-    unsigned short type;
+    unsigned short uiEmitterType;
 };
 struct CubeEmitter : ParticleEmitter {
     char particles[0xf10 - 0x1a];
-    NiPoint3 cameraOffset;
-    char offsetPad[0xf28 - 0xf1c];
-    NiPoint3 direction;
-    NiPoint3 snowParams;
+    NiPoint3 kCameraOffsetVector;
+    char kOffsetVector[0xf28 - 0xf1c];
+    NiPoint3 kCompositeOffsetVector;
+    NiPoint3 kFrameVelocityVector;
     char cubePad[0xf58 - 0xf40];
-    float density;
-    float densityPad;
-    float lodCount;
-    float velocity;
+    float fRotation;
+    float fRotationVelocity;
+    float fDensity;
+    float fEnvCubeSize;
     NiPoint3 lodOffset[4];
 };
 struct ParticleProperty {
@@ -172,15 +172,15 @@ struct ParticleProperty {
 };
 struct BSGeometry {
     char sceneAndLocal[0x70];
-    NiTransform world;
+    NiTransform m_kWorld;
 };
 class BSRenderPass {
 public:
     char linkAndShader[0x10];
-    ParticleProperty *property;
-    BSGeometry *geometry;
+    ParticleProperty *pShaderProperty;
+    BSGeometry *pGeometry;
     char passData[0x4d - 0x20];
-    unsigned char lod;
+    unsigned char ucExtraParam;
 };
 struct ShaderManager;
 
@@ -215,22 +215,22 @@ static inline RendererState &CurrentState2() {
 static inline float Max(float a, float b) { return a < b ? b : a; }
 static inline float Min(float a, float b) { return a > b ? b : a; }
 static inline void MapGroup(ConstantGroup *group) {
-    if (group->buffer) {
+    if (group->pBuffer) {
         MappedResource mapped;
-        BSGraphics_pContext->methods->Map(BSGraphics_pContext, group->buffer, 0, 4, 0, &mapped);
-        group->data = static_cast<float *>(mapped.data);
+        BSGraphics_pContext->methods->Map(BSGraphics_pContext, group->pBuffer, 0, 4, 0, &mapped);
+        group->pData = static_cast<float *>(mapped.data);
     }
 }
 static inline float *VertexSlot(ConstantGroup *group, int index) {
     unsigned char slot = BSShader_pCurrentVertexShader->slots[index];
-    return slot != 255 ? group->data + slot : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
+    return slot != 255 ? group->pData + slot : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
 }
 static inline float *PixelSlot(ConstantGroup *group, int index) {
     unsigned char slot = BSShader_pCurrentPixelShader->slots[index];
-    return slot != 255 ? group->data + slot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
+    return slot != 255 ? group->pData + slot : BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
 }
 static inline CubeEmitter *AsEmitter(ParticleEmitter *emitter, int type) {
-    return emitter && emitter->type == type ? static_cast<CubeEmitter *>(emitter) : 0;
+    return emitter && emitter->uiEmitterType == type ? static_cast<CubeEmitter *>(emitter) : 0;
 }
 static inline void SetDepthMode(unsigned mode) {
     RendererState &state = CurrentState();
@@ -242,9 +242,9 @@ static inline void SetDepthMode(unsigned mode) {
 // src: PC_PDB_2019 0x1428bf180
 void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     unsigned uitechniqueID = uiCurrentTechniqueID;
-    ParticleProperty *pprop = apCurrentPass->property;
+    ParticleProperty *pprop = apCurrentPass->pShaderProperty;
     ShaderLayout *layout = BSShader_pCurrentVertexShader;
-    BSGeometry *pgeom = apCurrentPass->geometry;
+    BSGeometry *pgeom = apCurrentPass->pGeometry;
     BSGraphics_CheckCurrentThread();
     ConstantGroup *vertex = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     MapGroup(vertex);
@@ -252,13 +252,13 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     BSGraphics_CheckCurrentThread();
     ConstantGroup *pixel = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     MapGroup(pixel);
-    BSParticleShader_GeometrySetupConstantWorldViewProj(this, uitechniqueID, vertex, pgeom->world);
+    BSParticleShader_GeometrySetupConstantWorldViewProj(this, uitechniqueID, vertex, pgeom->m_kWorld);
     CubeEmitter *pcubemitter;
     NiPoint3 *pframevelocity;
     switch (uitechniqueID) {
     case 1: case 2: case 3:
         if (pprop->gradient) {
-            BSGraphics_Renderer_SetTexture_TextureAddressMode(&BSGraphics_gRenderer, 1, pprop->gradient->rendererTexture, 0);
+            BSGraphics_Renderer_SetTexture_TextureAddressMode(&BSGraphics_gRenderer, 1, pprop->gradient->pRendererTexture, 0);
             RendererData *data = BSGraphics_pCurContext;
             RendererState &state = data ? data->state : BSGraphics_pDefaultContext->state;
             if (state.filterMode[1] != 1) {
@@ -283,9 +283,9 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         color->w = pprop->colorScale.w;
         constants = VertexSlot(vertex, 0x6c);
         if (pprop->localSpace) {
-            constants[0] = pgeom->world.m_Translate.x;
-            constants[1] = pgeom->world.m_Translate.y;
-            constants[2] = pgeom->world.m_Translate.z;
+            constants[0] = pgeom->m_kWorld.m_Translate.x;
+            constants[1] = pgeom->m_kWorld.m_Translate.y;
+            constants[2] = pgeom->m_kWorld.m_Translate.z;
         } else {
             constants[0] = 0.0f;
             constants[1] = 0.0f;
@@ -307,7 +307,7 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         if (!pprop->localSpace) {
             NiTransform geometryWorldInvert;
             geometryWorldInvert.m_fScale = 1.0f;
-            InvertTransform(pgeom->world, geometryWorldInvert);
+            InvertTransform(pgeom->m_kWorld, geometryWorldInvert);
             windPoint = ApplyTransform(geometryWorldInvert, windPoint);
         }
         constants = VertexSlot(vertex, 0x74);
@@ -336,9 +336,9 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     case 5:
         pcubemitter = AsEmitter(pprop->emitter, 4);
         pframevelocity = reinterpret_cast<NiPoint3 *>(VertexSlot(vertex, 0x71));
-        pframevelocity->x = pcubemitter->snowParams.x;
-        pframevelocity->y = pcubemitter->snowParams.y;
-        pframevelocity->z = pcubemitter->snowParams.z;
+        pframevelocity->x = pcubemitter->kFrameVelocityVector.x;
+        pframevelocity->y = pcubemitter->kFrameVelocityVector.y;
+        pframevelocity->z = pcubemitter->kFrameVelocityVector.z;
         // the snow case joins the rain case after its own emitter cast (the game jumps past the rain cast)
         goto shared;
     case 4: {
@@ -346,14 +346,14 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     shared:
         float *offset = VertexSlot(vertex, 0x69);
         float *camera = VertexSlot(vertex, 0x6a);
-        offset[0] = pcubemitter->direction.x - pcubemitter->cameraOffset.x + pcubemitter->lodOffset[apCurrentPass->lod].x;
-        offset[1] = pcubemitter->direction.y - pcubemitter->cameraOffset.y + pcubemitter->lodOffset[apCurrentPass->lod].y;
-        offset[2] = pcubemitter->direction.z - pcubemitter->cameraOffset.z + pcubemitter->lodOffset[apCurrentPass->lod].z;
-        offset[3] = pcubemitter->density;
-        camera[0] = pcubemitter->cameraOffset.x;
-        camera[1] = pcubemitter->cameraOffset.y;
-        camera[2] = pcubemitter->cameraOffset.z;
-        float fade = pcubemitter->lodCount - (float)apCurrentPass->lod;
+        offset[0] = pcubemitter->kCompositeOffsetVector.x - pcubemitter->kCameraOffsetVector.x + pcubemitter->lodOffset[apCurrentPass->ucExtraParam].x;
+        offset[1] = pcubemitter->kCompositeOffsetVector.y - pcubemitter->kCameraOffsetVector.y + pcubemitter->lodOffset[apCurrentPass->ucExtraParam].y;
+        offset[2] = pcubemitter->kCompositeOffsetVector.z - pcubemitter->kCameraOffsetVector.z + pcubemitter->lodOffset[apCurrentPass->ucExtraParam].z;
+        offset[3] = pcubemitter->fRotation;
+        camera[0] = pcubemitter->kCameraOffsetVector.x;
+        camera[1] = pcubemitter->kCameraOffsetVector.y;
+        camera[2] = pcubemitter->kCameraOffsetVector.z;
+        float fade = pcubemitter->fDensity - (float)apCurrentPass->ucExtraParam;
         camera[3] = Min(Max(fade, 0.0f), 1.0f);
         RendererState &blend = CurrentState2();
         if (blend.blendMode != 2) {
@@ -365,14 +365,14 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
             cull.dirty |= 8;
             cull.cullMode = 0;
         }
-        VertexSlot(vertex, 0x6b)[0] = pcubemitter->velocity;
+        VertexSlot(vertex, 0x6b)[0] = pcubemitter->fEnvCubeSize;
         PixelSlot(pixel, 0x58)[0] = 1.0f;
         break;
     }
     }
     {
         NiTexture *texture = pprop->base;
-        Texture *rendererTexture = texture ? texture->rendererTexture : 0;
+        Texture *rendererTexture = texture ? texture->pRendererTexture : 0;
         void *view = rendererTexture ? rendererTexture->pSRView : 0;
         RendererState &state = CurrentState();
         if (state.texture[0] != view) {
@@ -401,19 +401,19 @@ void BSParticleShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         }
     }
     BSGraphics_CheckCurrentThread();
-    if (vertex->buffer)
-        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, vertex->buffer, 0);
-    if (pixel->buffer)
-        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pixel->buffer, 0);
+    if (vertex->pBuffer)
+        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, vertex->pBuffer, 0);
+    if (pixel->pBuffer)
+        BSGraphics_pContext->methods->Unmap(BSGraphics_pContext, pixel->pBuffer, 0);
     BSGraphics_CheckCurrentThread();
     RendererState &bindings = CurrentState();
-    if (vertex->buffer != bindings.vertexConstants) {
-        BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &vertex->buffer);
-        bindings.vertexConstants = vertex->buffer;
+    if (vertex->pBuffer != bindings.vertexConstants) {
+        BSGraphics_pContext->methods->VSSetConstantBuffers(BSGraphics_pContext, 2, 1, &vertex->pBuffer);
+        bindings.vertexConstants = vertex->pBuffer;
     }
-    if (pixel->buffer != bindings.pixelConstants) {
-        BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pixel->buffer);
-        bindings.pixelConstants = pixel->buffer;
+    if (pixel->pBuffer != bindings.pixelConstants) {
+        BSGraphics_pContext->methods->PSSetConstantBuffers(BSGraphics_pContext, 2, 1, &pixel->pBuffer);
+        bindings.pixelConstants = pixel->pBuffer;
     }
 }
 #pragma pop_macro("NIPOINT3A_SPECIAL_MEMBERS")

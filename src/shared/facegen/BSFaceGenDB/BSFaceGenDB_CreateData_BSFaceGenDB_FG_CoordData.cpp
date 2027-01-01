@@ -36,7 +36,7 @@ class FutBinaryFileC
 public:
 	virtual ~FutBinaryFileC();
 
-	std::string m_name;    // 08
+	std::string m_fname;    // 08
 	char m_pad28[0x38];    // 28
 };
 
@@ -75,14 +75,14 @@ namespace BSFaceGenDB
 	{
 		struct CoordData
 		{
-			__forceinline CoordData(FutBinaryFileC& arFile) : uiVersion(0), sName(arFile.m_name.c_str()) { fanReadFgFile(arFile, kData); }
+			__forceinline CoordData(FutBinaryFileC& arFile) : uiRefCount(0), Name(arFile.m_fname.c_str()) { fanReadFgFile(arFile, Data); }
 
 			static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
-			unsigned int uiVersion;   // 00
-			FixedName sName;          // 08
-			FanFgFileDataS kData;     // 10
+			unsigned int uiRefCount;   // 00
+			FixedName Name;          // 08
+			FanFgFileDataS Data;     // 10
 		};
 	}
 }

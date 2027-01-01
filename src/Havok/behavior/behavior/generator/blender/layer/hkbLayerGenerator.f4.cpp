@@ -145,7 +145,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 // The kinds of behavior nodes.  src: modding community (Havok headers)
@@ -340,7 +340,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 class hkbNode : public hkbBindable {
@@ -551,7 +551,7 @@ public:
     virtual ~hkbLayerGenerator();
     hkPodArray<hkbLayer*> m_layers;  // +0x88
     uint64_t unk98;                  // +0x98
-    hkPodArray<LayerUnk16> m_unkA0;  // +0xa0
+    hkPodArray<LayerUnk16> m_layerInternalStates;  // +0xa0
 };
 
 hkbLayerGenerator::~hkbLayerGenerator() {

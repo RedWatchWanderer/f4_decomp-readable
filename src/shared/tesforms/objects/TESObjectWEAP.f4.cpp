@@ -363,9 +363,9 @@ namespace BSRandom
 
 struct ShellCasingConnectPointVisitor
 {
-    bool* pbFound;
-    NiPoint3* pkPosition;
-    NiMatrix3* pkRotation;
+    bool* bfoundCasingConnect;
+    NiPoint3* shellTranslate;
+    NiMatrix3* shellRotate;
 };
 
 int BSVisit_TraverseScenegraphNodes_lambda_d3dcc050(NiAVObject* apObject, const ShellCasingConnectPointVisitor& arVisitor);
@@ -513,19 +513,19 @@ extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData, uns
 extern void TESObjectWEAP_InstanceData_Clear(void *self);
 class TESObjectWEAP {
 public:
-    char formHeader[8];
-    unsigned formFlags, formID;
+    char SourceFiles[8];
+    unsigned iFormFlags, iFormID;
     char components[0x180];
     struct InstanceData {
         void* virtuals;
-        long refCount;
+        long uiRefCount;
         char soundAndAmmo[124];
         void* pAimModel;
         void* pZoomData;
         char additionalData[160];
     } WeaponData;
     BGSModelMaterialSwap* p1stPersonModel;
-    bool IsInitialized() const { return ((formFlags >> 3) & 1) != 0; }
+    bool IsInitialized() const { return ((iFormFlags >> 3) & 1) != 0; }
     virtual void ClearData();
 };
 
@@ -538,11 +538,11 @@ void TESObjectWEAP::ClearData()
         WeaponData.pZoomData = 0;
     }
     TESObjectWEAP_InstanceData_Clear(&WeaponData);
-    if (WeaponData.refCount)
-        _InterlockedDecrement(&WeaponData.refCount);
+    if (WeaponData.uiRefCount)
+        _InterlockedDecrement(&WeaponData.uiRefCount);
     delete p1stPersonModel;
     p1stPersonModel = 0;
-    unsigned key = formID;
+    unsigned key = iFormID;
     unsigned hash;
     BSCRC32_GenerateCRC_2(hash, key, 0);
     if (MeleeAttackSpeedMap_pTable) {
@@ -1858,29 +1858,29 @@ struct InstanceData
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    RangedData* settings;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    float unkC0;
+    uint64_t pAttackSound;
+    uint64_t pAttackSound2D;
+    uint64_t pAttackLoop;
+    uint64_t pAttackFailSound;
+    uint64_t pIdleSound;
+    uint64_t pEquipSound;
+    uint64_t pUnEquipSound;
+    uint64_t pFastEquipSound;
+    uint64_t pBlockBashData;
+    uint64_t pImpactDataSet;
+    uint64_t pNPCAddAmmoList;
+    uint64_t pAmmo;
+    uint64_t pEquipSlot;
+    uint64_t pEffect;
+    uint64_t pKeywords;
+    uint64_t pAimModel;
+    uint64_t pZoomData;
+    RangedData* pRangedData;
+    uint64_t pEnchantments;
+    uint64_t pMaterialSwapA;
+    uint64_t pDamageTypesA;
+    uint64_t pActorValuesA;
+    float fAttackSeconds;
 };
 
 struct TESObjectWEAP
@@ -1955,7 +1955,7 @@ struct TESObjectWEAP
     uint64_t WeaponData_pKeywords;
     uint64_t WeaponData_pAimModel;
     uint64_t WeaponData_pZoomData;
-    RangedData* defaultSettings;
+    RangedData* WeaponData_pRangedData;
 
     bool WeaponUtils_GetAnimationTimes(InstanceData* entry, float* first, float* second, float* third, float* fourth);
     bool WeaponUtils_FillInstanceAnimationTimes(InstanceData* entry);
@@ -1974,20 +1974,20 @@ bool TESObjectWEAP::WeaponUtils_FillInstanceAnimationTimes(InstanceData* entry)
     float fboltChargeSeconds;
     bool result = WeaponUtils_GetAnimationTimes(entry, &first, &ffireSeconds, &freloadSeconds, &fboltChargeSeconds);
 
-    if (!entry->settings)
+    if (!entry->pRangedData)
     {
-        entry->settings = defaultSettings ? new (Allocate(sizeof(RangedData))) RangedData(*defaultSettings)
+        entry->pRangedData = WeaponData_pRangedData ? new (Allocate(sizeof(RangedData))) RangedData(*WeaponData_pRangedData)
                                           : new (Allocate(sizeof(RangedData))) RangedData();
     }
 
     if (first > 0.0f)
-        entry->unkC0 = first;
+        entry->fAttackSeconds = first;
     if (ffireSeconds >= 0.0f)
-        entry->settings->unk08 = ffireSeconds;
+        entry->pRangedData->unk08 = ffireSeconds;
     if (freloadSeconds > 0.0f)
-        entry->settings->unk18 = freloadSeconds;
+        entry->pRangedData->unk18 = freloadSeconds;
     if (fboltChargeSeconds > 0.0f)
-        entry->settings->unk1c = fboltChargeSeconds;
+        entry->pRangedData->unk1c = fboltChargeSeconds;
 
     scope.Leave();
     return result;
@@ -2055,7 +2055,7 @@ class TESRace : public TESForm
 {
 public:
     char cComponents[0x2c8];            // +0x020
-    TESModel BehaviorGraph[2];          // +0x2e8, one per sex
+    TESModel pBehaviorGraph[2];          // +0x2e8, one per sex
 };
 
 class TESNPC : public TESForm
@@ -2187,16 +2187,16 @@ enum ForEachResult { kStop = 0, kContinue = 1 };
 
 struct lambda_ea9bc667c51182e4de43315833dfad0c
 {
-    bool& rbChanged;
-    BSTScrapSet<SubgraphIdentifier>& rSubgraphSet;
+    bool& bfoundData;
+    BSTScrapSet<SubgraphIdentifier>& arImportantIdentifiersA;
 };
 void BSTArray_ForEach_lambda_ea9bc667(BSScrapArray<SubgraphIdentifier>& arArray, const lambda_ea9bc667c51182e4de43315833dfad0c& arFunc);
 
 struct lambda_8cecbd2a3fd2a78540b1ac5b6725bfef
 {
-    BSScrapArray<SubgraphIdentifier>& rSubgraphs;
-    bool& rbChanged;
-    BSTScrapSet<SubgraphIdentifier>& rSubgraphSet;
+    BSScrapArray<SubgraphIdentifier>& identifierA;
+    bool& bfoundData;
+    BSTScrapSet<SubgraphIdentifier>& arImportantIdentifiersA;
 
     BSContainer::ForEachResult operator()(TESForm* apWeaponForm) const;
 };
@@ -2226,16 +2226,16 @@ BSContainer::ForEachResult lambda_8cecbd2a3fd2a78540b1ac5b6725bfef::operator()(T
             SubgraphIdentifier_ctor_BSSubGraphDataTypes(&identifier);
             if (pnpc && pnpc->pFormRace && pKeywordSource) {
                 if (InteractionUtils::CollectQualifyingSubgraphsForRace(*pnpc->pFormRace,
-                        static_cast<BGSAnimationSubGraphDataSingleton::Role>(1), false, pKeywordSource, targetA, rSubgraphs)) {
-                    lambda_ea9bc667c51182e4de43315833dfad0c kFunc = { rbChanged, rSubgraphSet };
-                    BSTArray_ForEach_lambda_ea9bc667(rSubgraphs, kFunc);
+                        static_cast<BGSAnimationSubGraphDataSingleton::Role>(1), false, pKeywordSource, targetA, identifierA)) {
+                    lambda_ea9bc667c51182e4de43315833dfad0c kFunc = { bfoundData, arImportantIdentifiersA };
+                    BSTArray_ForEach_lambda_ea9bc667(identifierA, kFunc);
                 } else {
                     TESRace* pRace = pnpc->pFormRace;
-                    if (BSSubBehaviorUtils::CreateID(pRace->BehaviorGraph[pnpc->GetSex()].GetModel(), identifier))
-                        rbChanged = rSubgraphSet.kTree.SetAtIfNotPresentImpl(identifier, identifier) || rbChanged;
+                    if (BSSubBehaviorUtils::CreateID(pRace->pBehaviorGraph[pnpc->GetSex()].GetModel(), identifier))
+                        bfoundData = arImportantIdentifiersA.kTree.SetAtIfNotPresentImpl(identifier, identifier) || bfoundData;
                 }
             }
-            rSubgraphs.Clear();
+            identifierA.Clear();
         }
     }
     return BSContainer::kContinue;
@@ -2576,7 +2576,7 @@ struct ScrapBuffer
     void BSStreamer_ScrapAllocator_Allocate();
     void BSStreamer_ScrapAllocator_Free();
 
-    void* data;      // 00
+    void* BufferA;      // 00
     uint32_t size;   // 08
 };
 
@@ -2588,7 +2588,7 @@ struct VersionedBuffer
     {}
 
     ScrapBuffer buffer;   // 00
-    void* current;        // 10
+    void* pLoc;        // 10
     uint16_t version;     // 18
 };
 
@@ -2598,9 +2598,9 @@ void TESObjectWEAP_RangedData_LoadFrom(void* a_target, VersionedBuffer* a_buffer
 bool TESFile_GetChunkDataStructStream_TESObjectWEAP_RangedData(SaveSource* a_source, void* a_target)
 {
     VersionedBuffer buffer(a_source->dataSize);
-    buffer.current = buffer.buffer.data;
+    buffer.pLoc = buffer.buffer.BufferA;
     buffer.version = a_source->version;
-    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.data, buffer.buffer.size);
+    const bool bres = TESFile_GetChunkData_uint(a_source, buffer.buffer.BufferA, buffer.buffer.size);
     if (bres) {
         TESObjectWEAP_RangedData_LoadFrom(a_target, &buffer);
     }

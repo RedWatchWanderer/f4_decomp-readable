@@ -15,19 +15,19 @@
 struct Object {
     uint32_t unk00;
     uint32_t unk04;
-    int32_t size;
-    int32_t used;
-    int32_t peak;
+    int32_t m_align;
+    int32_t m_currentUsed;
+    int32_t m_peakUse;
 };
 
 void* hkMallocAllocator_blockAlloc(Object* allocator, int32_t size)
 {
-    int32_t previous = _InterlockedExchangeAdd((long*)&allocator->used, size);
+    int32_t previous = _InterlockedExchangeAdd((long*)&allocator->m_currentUsed, size);
     uint32_t total = (uint32_t)previous + (uint32_t)size;
-    if (total > (uint32_t)allocator->peak)
-        allocator->peak = allocator->used;
+    if (total > (uint32_t)allocator->m_peakUse)
+        allocator->m_peakUse = allocator->m_currentUsed;
 
-    return _aligned_malloc(size, allocator->size);
+    return _aligned_malloc(size, allocator->m_align);
 }
 
 // @f4 0x1417fb130  Havok/common/base/memory/allocator/malloc/hkMallocAllocator.cpp:181
@@ -89,13 +89,13 @@ struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
-    unsigned int unk08;
-    unsigned int unk0c;
-    unsigned int unk10;
+    unsigned int m_align;
+    unsigned int m_currentUsed;
+    unsigned int m_peakUse;
 };
 void hkMallocAllocator_resetPeakMemoryStatistics(Record* record)
 {
-    record->unk10 = record->unk0c;
+    record->m_peakUse = record->m_currentUsed;
 }
 
 // @f4 0x1417fb190  Havok/common/base/memory/allocator/malloc/hkMallocAllocator.h:26

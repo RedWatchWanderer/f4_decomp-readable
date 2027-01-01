@@ -90,9 +90,9 @@ public:
     bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -247,11 +247,11 @@ public:
     virtual BSIMusicTrack* Create();                              // slot 1
 };
 
-struct MusicTrackCreatorEntry
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr
 {
-    uint32_t key;
-    MusicTrackCreator* value;
-    MusicTrackCreatorEntry* next;
+    uint32_t Key;
+    MusicTrackCreator* Value;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pNext;
 };
 
 struct MusicTrackCreatorHash;
@@ -263,37 +263,37 @@ struct MusicTrackCreatorHash
     uint32_t m_value;
 };
 
-class MusicTrackFactory
+class BSTFactoryManager
 {
 public:
-    static MusicTrackFactory* BSTSingletonImplicit_QInstance_BSIMusicTrack();                    // singleton
+    static BSTFactoryManager* BSTSingletonImplicit_QInstance_BSIMusicTrack();                    // singleton
 
-    MusicTrackCreatorEntry* Find(const uint32_t& key)
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* Find(const uint32_t& key)
     {
         MusicTrackCreatorHash hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        if (!m_entries)
+        if (!Factories_pTable)
             return 0;
-        MusicTrackCreatorEntry* entry = &m_entries[hash.m_value & (m_capacity - 1)];
-        MusicTrackCreatorEntry* found = 0;
-        if (entry && entry->next) {
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* entry = &Factories_pTable[hash.m_value & (Factories_uiSize - 1)];
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* found = 0;
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key) {
+                if (entry->Key == key) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != m_eolist);
+                entry = entry->pNext;
+            } while (entry && entry != Factories_pTerminator);
         }
         return found;
     }
 
     uint8_t pad00[0x0c];
-    uint32_t m_capacity;                // 0c
+    uint32_t Factories_uiSize;                // 0c
     uint8_t pad10[0x18 - 0x10];
-    MusicTrackCreatorEntry* m_eolist;   // 18
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* Factories_pTerminator;   // 18
     uint8_t pad20[0xe0 - 0x20];
-    MusicTrackCreatorEntry* m_entries;  // e0
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* Factories_pTable;  // e0
 };
 
 class BGSMusicTrackFormWrapper : public TESForm
@@ -302,7 +302,7 @@ public:
     bool Load(TESFile* file);
 
     uint8_t pad20[0x30 - 0x20];
-    BSIMusicTrack* m_track;             // 30
+    BSIMusicTrack* pTrackImpl;             // 30
 };
 
 // src: RTTI (BGSMusicTrackFormWrapper vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
@@ -319,9 +319,9 @@ bool BGSMusicTrackFormWrapper::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -342,10 +342,10 @@ bool BGSMusicTrackFormWrapper::Load(TESFile* apFile)
             uint32_t uitempint = 0;
             apFile->GetChunkData(&uitempint, 4);
             BSIMusicTrack* track = 0;
-            MusicTrackCreatorEntry* entry = MusicTrackFactory::BSTSingletonImplicit_QInstance_BSIMusicTrack()->Find(uitempint);
-            if (entry && entry->value)
-                track = entry->value->Create();
-            m_track = track;
+            BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* entry = BSTFactoryManager::BSTSingletonImplicit_QInstance_BSIMusicTrack()->Find(uitempint);
+            if (entry && entry->Value)
+                track = entry->Value->Create();
+            pTrackImpl = track;
             if (track)
                 track->Load(apFile);
             else
@@ -418,14 +418,14 @@ class BGSMusicTrackFormWrapper : public TESForm, public BSIMusicTrack
 public:
     void InitItemImpl();
 
-    BGSMusicTrack* trackImpl;
+    BGSMusicTrack* pTrackImpl;
 };
 
 void BGSMusicTrackFormWrapper::InitItemImpl()
 {
-    if (!TestFlag(3) && trackImpl)
+    if (!TestFlag(3) && pTrackImpl)
     {
-        trackImpl->InitItem(this);
+        pTrackImpl->InitItem(this);
         SetInitialized(true);
     }
 }
@@ -513,7 +513,7 @@ ListenerManager* BSTSingletonImplicit_QInstance_BSIMusicTrack();
 struct BGSMusicTrackFormWrapper
 {
     uint8_t unk00[0x30];
-    BGSMusicTrack* subject;
+    BGSMusicTrack* pTrackImpl;
 
     void BGSMusicTrackFormWrapper_ClearData();
 };
@@ -521,14 +521,14 @@ struct BGSMusicTrackFormWrapper
 // Tells the listener registered for the held subject's id that it is released, then forgets the subject.
 void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_ClearData()
 {
-    if (subject) {
-        uint32_t id = subject->GetType();
-        BGSMusicTrack* released = subject;
+    if (pTrackImpl) {
+        uint32_t id = pTrackImpl->GetType();
+        BGSMusicTrack* released = pTrackImpl;
         ListenerManager* manager = BSTSingletonImplicit_QInstance_BSIMusicTrack();
         ListenerIterator it = manager->listeners.Find(id);
         if (it.entry && it.entry->value)
             it.entry->value->OnRelease(released);
-        subject = 0;
+        pTrackImpl = 0;
     }
 }
 }   // namespace ns_BGSMusicTrackFormWrapper_ClearData
@@ -821,17 +821,17 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoClearDucking()
 // @f4 0x1404bac10  bscore/BSTScatterTable.h:342
 struct TableEntry
 {
-	uint32_t key;
-	void* value;
-	TableEntry* next;
+	uint32_t Key;
+	void* Value;
+	TableEntry* pNext;
 };
 
 struct TableHeader
 {
 	uint32_t unk00;
-	uint32_t capacity;
+	uint32_t uiSize;
 	uint64_t unk08;
-	TableEntry* sentinel;
+	TableEntry* pTerminator;
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
@@ -840,23 +840,23 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack
 	TableEntry* found = NULL;
 	if (entries)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
-		if (entry && entry->next)
+		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->Key == *key)
 				{
 					found = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != table->sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != table->pTerminator);
 		}
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*value = found->Value;
 	return ok;
 }
 
@@ -1060,51 +1060,51 @@ extern "C" void BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy(voi
 // @f4 0x1404bb000  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2 {
 // A node stored in one of the table's hash buckets.
-struct HashNode
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr
 {
-    uint32_t key;      // +0x00
+    uint32_t Key;      // +0x00
     uint32_t field04;  // +0x04
-    uint64_t field08;  // +0x08
-    HashNode* next;    // +0x10
+    uint64_t Value;  // +0x08
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pNext;    // +0x10
 };
 
 // The header of the chained hash table.
-struct HashTable
+struct BSTScatterTableKernel
 {
     uint32_t field00;  // +0x00
-    uint32_t count;    // +0x04
+    uint32_t uiSize;    // +0x04
     uint64_t m_next;  // +0x08
-    HashNode* end;     // +0x10
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pTerminator;     // +0x10
 
-    HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2(HashNode* buckets, uint32_t hash, uint32_t* key);
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2(BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* buckets, uint32_t hash, uint32_t* key);
 };
 
 // Looks up a node by key in the bucket selected by the hash, stopping at the
 // table's end sentinel.  Returns the matching node, or null.
-HashNode* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2(HashNode* apTable, uint32_t aHashValue, uint32_t* aKey)
+BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_IBSTCreator_BSIMusicTrack_BGSMusicTrackFormWrapper_2(BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* apTable, uint32_t aHashValue, uint32_t* aKey)
 {
-    HashNode* found = nullptr;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* found = nullptr;
     if (!apTable)
         goto done;
 
-    HashNode* node = &apTable[(this->count - 1) & aHashValue];
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* node = &apTable[(this->uiSize - 1) & aHashValue];
     if (!node)
         goto done;
-    if (!node->next)
+    if (!node->pNext)
         goto done;
 
     uint32_t wanted = *aKey;
     do
     {
-        if (node->key == wanted)
+        if (node->Key == wanted)
         {
             found = node;
             break;
         }
-        node = node->next;
+        node = node->pNext;
         if (!node)
             goto done;
-    } while (node != this->end);
+    } while (node != this->pTerminator);
 
 done:
     return found;
@@ -1115,20 +1115,20 @@ done:
 namespace ns_BSTScatterTableBase_GetAtImpl_BSIMusicTrack {
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr
 {
-    uint32_t key;
-    void* value;
-    HashEntry* next;
+    uint32_t Key;
+    void* Value;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pNext;
 };
 
-struct HashTable
+struct BSTScatterTableBase
 {
     uint32_t unk00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    HashEntry* sentinel;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pTerminator;
     uint64_t unk18;
     uint64_t m_hashPart;
     uint64_t m_arrayPart;
@@ -1153,35 +1153,35 @@ struct HashTable
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
-    HashEntry* entries;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pTable;
 
     bool BSTScatterTableBase_GetAtImpl_BSIMusicTrack(const uint32_t& key, void*& value) const;
 };
 
-bool HashTable::BSTScatterTableBase_GetAtImpl_BSIMusicTrack(const uint32_t& aKey, void*& aValue) const
+bool BSTScatterTableBase::BSTScatterTableBase_GetAtImpl_BSIMusicTrack(const uint32_t& aKey, void*& aValue) const
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, aKey, 0);
-    HashEntry* found = 0;
-    if (entries)
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* found = 0;
+    if (pTable)
     {
-        HashEntry* entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next)
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* entry = &pTable[hash & (uiSize - 1)];
+        if (entry && entry->pNext)
         {
             do
             {
-                if (entry->key == aKey)
+                if (entry->Key == aKey)
                 {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != pTerminator);
         }
     }
     bool ok = found != 0;
     if (ok)
-        aValue = found->value;
+        aValue = found->Value;
     return ok;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSIMusicTrack
@@ -1190,28 +1190,28 @@ bool HashTable::BSTScatterTableBase_GetAtImpl_BSIMusicTrack(const uint32_t& aKey
 namespace ns_BSTFactoryManager_GetFactory_BSIMusicTrack {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct Entry { uint32_t key; void* value; Entry* next; };
+struct BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr { uint32_t Key; void* Value; BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pNext; };
 
-struct Table {
+struct BSTStaticHashMapBase_ScatterTableType {
     uint8_t pad0[0x4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pTerminator;
     uint8_t pad18[0xc0];
-    Entry* entries;
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* pTable;
 
-    __forceinline Entry* find(const uint32_t& key)
+    __forceinline BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* find(const uint32_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -1220,16 +1220,16 @@ struct Table {
 
 struct Owner {
     uint8_t pad0[0x8];
-    Table table;
+    BSTStaticHashMapBase_ScatterTableType table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(arName);
+    BSTScatterTableEntry_unsigned_int_IBSTCreator_BSIMusicTrack__ptr* e = table->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_BSIMusicTrack
@@ -1246,13 +1246,13 @@ ENUM_FORM_ID GetBGSMusicTrackFormWrapperFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404bb1b0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSMusicTrackFormWrapper_120 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName(ConcreteFormFactory_BGSMusicTrackFormWrapper_120* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName
 
@@ -1268,13 +1268,13 @@ OBJECT_CATEGORY_TYPE GetBGSMusicTrackFormWrapperFactoryObjectCategory(const IFor
 
 // @f4 0x1404bb1d0  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_120_77_8 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper(ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_120_77_8* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper
 

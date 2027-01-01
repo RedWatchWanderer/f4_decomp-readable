@@ -2136,11 +2136,11 @@ namespace GFx { namespace AS3 { namespace Abc {
 class NamespaceInfo
 {
 public:
-    NamespaceInfo(const NamespaceInfo& other) : Kind(other.Kind), pName(other.pName), pUri(other.pUri) {}
+    NamespaceInfo(const NamespaceInfo& other) : Kind(other.Kind), NameURI_pStr(other.NameURI_pStr), NameURI_Size(other.NameURI_Size) {}
 
     int Kind;
-    const char* pName;   // field names not known
-    const char* pUri;
+    const char* NameURI_pStr;   // field names not known
+    const char* NameURI_Size;
 };
 } } }
 
@@ -2640,7 +2640,7 @@ struct Object3;
 struct ValueDetail
 {
     uint8_t pad0[0x4];
-    int m4;
+    int ValueIndex;
 };
 
 struct Object2
@@ -2657,12 +2657,12 @@ int Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(void*, void*);
 
 bool Scaleform_GFx_AS3_Abc_Read_ValueDetail(Object2* apArg1, ValueDetail* obj)
 {
-    obj->m4 = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(apArg1, obj);
+    obj->ValueIndex = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(apArg1, obj);
     Object3* ptr = apArg1->m0;
     unsigned char value = ptr->m0;
     ptr++;
     apArg1->m0 = ptr;
-    bool result = obj->m4 >= 0;
+    bool result = obj->ValueIndex >= 0;
     obj->pad0[0] = value;
     return result;
 }
@@ -2768,7 +2768,7 @@ struct File;
 struct Reader
 {
     uint8_t pad0[0x8];
-    unsigned char m8;
+    void* CP;
     bool Read(File* apArg2);
 };
 
@@ -2805,8 +2805,8 @@ extern "C" unsigned char Scaleform_GFx_AS3_Abc_Reader_Read_MetadataTable(void*, 
 bool Reader::Read(File* obj)
 {
     Scaleform_GFx_AS3_Abc_File_Clear(obj, obj);
-    (&obj->MinorVersion)[0] = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&m8);
-    unsigned short minor = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&m8);
+    (&obj->MinorVersion)[0] = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&CP);
+    unsigned short minor = Scaleform_GFx_AS3_Abc_Read16_unsigned_char(&CP);
     (&obj->MajorVersion)[0] = minor;
     if (minor == 0x2e && obj->MinorVersion == 0x10)
     {
@@ -2920,8 +2920,8 @@ struct Reader {
 };
 
 struct Item {
-    uint32_t first;
-    uint32_t second;
+    uint32_t KeyInd;
+    uint32_t ValueInd;
 };
 
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(Reader* state);
@@ -2929,8 +2929,8 @@ uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(Reader* state);
 bool Scaleform_GFx_AS3_Abc_Reader_Read_Item(Reader* state, Item* obj)
 {
     Reader* generator = &state[1];
-    obj->first = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(generator);
-    obj->second = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(generator);
+    obj->KeyInd = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(generator);
+    obj->ValueInd = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(generator);
     return true;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_Item
@@ -3078,7 +3078,7 @@ struct State;
 struct HasCode
 {
     uint8_t unk00[0x18];
-    int32_t index;
+    int32_t method_info_ind;
 };
 uint32_t Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(State*);
 bool Scaleform_GFx_AS3_Abc_Reader_ReadTraits(void *self, void *key, HasCode *result);
@@ -3086,9 +3086,9 @@ bool Scaleform_GFx_AS3_Abc_Reader_ReadTraits(void *self, void *key, HasCode *res
 bool Scaleform_GFx_AS3_Abc_Reader_Read_HasCode(void *self, void *t, HasCode *obj)
 {
     int index = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char((State*)((char *)self + 8));
-    obj->index = index;
+    obj->method_info_ind = index;
     bool found = Scaleform_GFx_AS3_Abc_Reader_ReadTraits(self, t, obj);
-    int32_t resultIndex = obj->index;
+    int32_t resultIndex = obj->method_info_ind;
     return found && resultIndex >= 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Abc_Reader_Read_HasCode
@@ -3115,8 +3115,8 @@ namespace Scaleform
 
                 struct InstanceInterfaces
                 {
-                    uint64_t unk00;
-                    uint64_t unk08;
+                    uint64_t info_Data_Data;
+                    uint64_t info_Data_Size;
                 };
 
                 class Instance : public HasCode
@@ -3184,7 +3184,7 @@ struct MethodBodyInfo;
 struct Reader
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* CP; // +0x8
     unsigned char Read(void* apArg2, MethodBodyInfo* apArg3);
 };
 
@@ -3207,13 +3207,13 @@ unsigned char Scaleform_GFx_AS3_Abc_Reader_ReadTraits(void*, void*, void*);
 
 unsigned char Reader::Read(void* t, MethodBodyInfo* obj)
 {
-    obj->method_info_ind = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
-    obj->max_stack = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
-    obj->local_reg_count = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
-    obj->init_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
-    obj->max_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
-    obj->code_code = m8;
-    (*(__int64*)&m8) += (__int64)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&m8);
+    obj->method_info_ind = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&CP);
+    obj->max_stack = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&CP);
+    obj->local_reg_count = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&CP);
+    obj->init_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&CP);
+    obj->max_scope_depth = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&CP);
+    obj->code_code = CP;
+    (*(__int64*)&CP) += (__int64)Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(&CP);
     unsigned char value2;
     if (((Scaleform_GFx_AS3_Abc_Reader_Read_Exception(this, &obj->m40)) != 0 && (Scaleform_GFx_AS3_Abc_Reader_ReadTraits(this, t, obj)) != 0) && obj->method_info_ind >= 0)
     {
@@ -3242,7 +3242,7 @@ class ArrayLH_POD
 public:
     T* Data;
     uint64_t Size;
-    uint64_t Policy_;
+    uint64_t Data_Policy;
 };
 
 namespace GFx { namespace AS3 { namespace Abc {
@@ -3252,7 +3252,7 @@ template <class T> int ReadU30(const T*& pos);
 class TraitTable : public NewOverrideBase<338>
 {
 public:
-    char data[0x18];
+    char TraitInfos[0x18];
 };
 
 class HasCode
@@ -3264,7 +3264,7 @@ public:
 class ScriptInfo : public HasCode
 {
 public:
-    int MethodInfoInd;                                    // 0x18
+    int method_info_ind;                                    // 0x18
 };
 
 class Reader : public NewOverrideBase<338>
@@ -3280,8 +3280,8 @@ public:
 // src: PC_PDB_2019 0x1421b36e0
 bool Reader::Read(TraitTable& t, ScriptInfo& obj)
 {
-    obj.MethodInfoInd = ReadU30(CP);
-    if (ReadTraits(t, obj.Traits) && obj.MethodInfoInd >= 0)
+    obj.method_info_ind = ReadU30(CP);
+    if (ReadTraits(t, obj.Traits) && obj.method_info_ind >= 0)
         return true;
     return false;
 }
@@ -3443,26 +3443,26 @@ enum NameKind {
 };
 class Multiname {
 public:
-    int nameSpace, typeParameter, name;
-    NameKind kind;
+    int Ind, NextIndex, NameIndex;
+    NameKind Kind;
 };
 class ConstPool {
 public:
     char precedingPools[0x88];
-    Multiname *names;
+    Multiname *const_multiname_Data_Data;
 };
 class Reader {
 public:
-    const unsigned char *start, *cursor;
+    const unsigned char *Size, *CP;
     bool Read(const ConstPool &pool, Multiname &out);
-    bool readIndex(int &out) { out = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(cursor); return true; }
+    bool readIndex(int &out) { out = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char(CP); return true; }
 };
 
 bool Reader::Read(const ConstPool &cp, Multiname &obj) {
     bool ok = true;
     NameKind kind;
-    const unsigned char byte = *cursor;
-    ++cursor;
+    const unsigned char byte = *CP;
+    ++CP;
     switch (byte) {
     case 7: kind = QName; break;
     case 13: kind = QNameA; break;
@@ -3477,29 +3477,29 @@ bool Reader::Read(const ConstPool &cp, Multiname &obj) {
     case 29: kind = TypeName; break;
     default: kind = InvalidName; ok = false; break;
     }
-    obj.kind = kind;
+    obj.Kind = kind;
     switch (kind) {
     case QName: case QNameA:
-        ok = ok && readIndex(obj.nameSpace) && readIndex(obj.name);
+        ok = ok && readIndex(obj.Ind) && readIndex(obj.NameIndex);
         break;
     case RTQName: case RTQNameA:
-        ok = ok && readIndex(obj.name);
+        ok = ok && readIndex(obj.NameIndex);
         break;
     case MultinameKind: case MultinameA:
-        ok = ok && readIndex(obj.name) && readIndex(obj.nameSpace);
+        ok = ok && readIndex(obj.NameIndex) && readIndex(obj.Ind);
         break;
     case MultinameL: case MultinameLA:
-        ok = ok && readIndex(obj.nameSpace);
+        ok = ok && readIndex(obj.Ind);
         break;
     case TypeName: {
         int index, count;
         ok = ok && readIndex(index);
-        if (ok) obj = cp.names[index];
-        ok = ok && readIndex(count) && count == 1 && readIndex(obj.typeParameter);
+        if (ok) obj = cp.const_multiname_Data_Data[index];
+        ok = ok && readIndex(count) && count == 1 && readIndex(obj.NextIndex);
         break;
     }
     }
-    if (!ok) obj.kind = InvalidName;
+    if (!ok) obj.Kind = InvalidName;
     return ok;
 }
 
@@ -3559,16 +3559,16 @@ namespace Scaleform
                 public:
                     StringDataPtr ToStringDataPtr() const;
 
-                    const char* pStr;
+                    const char* Data;
                 };
 
                 class ConstPool
                 {
                 public:
-                    const StringView& GetString(UPInt ind) const { return Strings[ind]; }
+                    const StringView& GetString(UPInt ind) const { return ConstStr_Data_Data[ind]; }
 
                     char pad00[0x40];
-                    StringView* Strings;
+                    StringView* ConstStr_Data_Data;
                 };
 
                 class NamespaceInfo
@@ -3586,7 +3586,7 @@ namespace Scaleform
                     UInt8 ReadU8() { return *CP++; }
                     bool Read(const ConstPool& cp, NamespaceInfo& obj);
 
-                    const void* pFile;
+                    const void* Size;
                     const UInt8* CP;
                 };
 

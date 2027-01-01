@@ -32,11 +32,11 @@ struct NiPoint3 {
 };
 
 struct __declspec(align(16)) NiMatrix3 {
-    float entry[3][4];
+    float m_pEntry[3][4];
     NiPoint3 rotate(const NiPoint3 &p) const {
-        return NiPoint3(entry[1][0] * p.y + entry[0][0] * p.x + entry[2][0] * p.z,
-                        entry[1][1] * p.y + entry[0][1] * p.x + entry[2][1] * p.z,
-                        entry[1][2] * p.y + entry[0][2] * p.x + entry[2][2] * p.z);
+        return NiPoint3(m_pEntry[1][0] * p.y + m_pEntry[0][0] * p.x + m_pEntry[2][0] * p.z,
+                        m_pEntry[1][1] * p.y + m_pEntry[0][1] * p.x + m_pEntry[2][1] * p.z,
+                        m_pEntry[1][2] * p.y + m_pEntry[0][2] * p.x + m_pEntry[2][2] * p.z);
     }
 };
 
@@ -91,16 +91,16 @@ struct hkVector4f {
 };
 
 // The body's id, returned by value.
-struct Unknown_Id {
-    ~Unknown_Id() {}
+struct hknpBodyId {
+    ~hknpBodyId() {}
 
-    uint32_t value;
+    uint32_t m_value;
 };
 
 struct Unknown_World;
 class bhkNPCollisionObject {
 public:
-    Unknown_Id bhkNPCollisionObject_GetBodyId();
+    hknpBodyId bhkNPCollisionObject_GetBodyId();
 };
 struct Unknown_Entity;
 
@@ -134,7 +134,7 @@ void PhysicsWorldHandler::PhysicsWorldHandler_AddToWorld(Unknown_Entity* arObjec
     if (!pcolObj) {
         return;
     }
-    if (pcolObj->bhkNPCollisionObject_GetBodyId().value == 0x7fffffff) {
+    if (pcolObj->bhkNPCollisionObject_GetBodyId().m_value == 0x7fffffff) {
         return;
     }
     if (bhkNPCollisionObject_IsTrigger(pcolObj)) {

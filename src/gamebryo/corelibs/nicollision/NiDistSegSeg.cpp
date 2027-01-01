@@ -25,26 +25,26 @@ struct NiPoint3 {
 };
 
 struct Segment {
-    NiPoint3 origin, direction;
+    NiPoint3 m_kOrigin, m_kDirection;
 };
 
 float NiSqrDistance_Compute_NiSegment(const Segment &kSeg0, const Segment &kSeg1, float &fSeg0Param, float &fSeg1Param) {
-    NiPoint3 offset = kSeg0.origin;
-    offset.x -= kSeg1.origin.x;
-    offset.y -= kSeg1.origin.y;
-    offset.z -= kSeg1.origin.z;
+    NiPoint3 offset = kSeg0.m_kOrigin;
+    offset.x -= kSeg1.m_kOrigin.x;
+    offset.y -= kSeg1.m_kOrigin.y;
+    offset.z -= kSeg1.m_kOrigin.z;
 
     // Coefficients of the squared distance between points at parameters s and t.
-    const float fA = kSeg0.direction.squared();
-    const float a01 = -kSeg0.direction.dot(kSeg1.direction);
-    const float fC = kSeg1.direction.squared();
-    const float b0 = offset.dot(kSeg0.direction);
-    const float b1 = -offset.dot(kSeg1.direction);
+    const float fA = kSeg0.m_kDirection.squared();
+    const float a01 = -kSeg0.m_kDirection.dot(kSeg1.m_kDirection);
+    const float fC = kSeg1.m_kDirection.squared();
+    const float b0 = offset.dot(kSeg0.m_kDirection);
+    const float b1 = -offset.dot(kSeg1.m_kDirection);
     const float fF = offset.squared();
     const float fDet = fabsf(fA * fC - a01 * a01);
 
     // Nonparallel segments have a unique minimum before clamping to the endpoints.
-    if (kSeg0.direction.cross(kSeg1.direction).squared() > 1e-6f) {
+    if (kSeg0.m_kDirection.cross(kSeg1.m_kDirection).squared() > 1e-6f) {
         fSeg0Param = a01 * b1 - fC * b0;
         fSeg1Param = a01 * b0 - fA * b1;
         if (fSeg0Param >= 0.0f) {

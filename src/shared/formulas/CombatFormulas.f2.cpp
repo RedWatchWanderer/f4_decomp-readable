@@ -33,7 +33,7 @@ class Actor : public TESObjectREFR
 {
 };
 
-class TESObjectWEAPData
+class TESObjectWEAP_InstanceData
 {
   public:
     unsigned char pad00[0xc8];
@@ -42,7 +42,7 @@ class TESObjectWEAPData
     unsigned int uiFlagsPad : 22;
     unsigned int bFlag22 : 1; // 0x110 bit 22
     unsigned char pad114[0x23];
-    signed char cAnimType; // 0x137
+    signed char eType; // 0x137
 };
 
 class TESObjectWEAPBase
@@ -141,7 +141,7 @@ class TESObjectWEAP : public TESObjectWEAPBase
 {
   public:
     // slot 87 at +0x2b8
-    virtual TESObjectWEAPData *GetDefaultInstanceData() const;
+    virtual TESObjectWEAP_InstanceData *GetDefaultInstanceData() const;
     unsigned char pad08[0x258];
     float fSpeed; // 0x260
     unsigned char pad264[0x44];
@@ -153,7 +153,7 @@ class BGSObjectInstance
 {
   public:
     TESObjectWEAP *pObject;
-    TESObjectWEAPData *pInstanceData;
+    TESObjectWEAP_InstanceData *pInstanceData;
 };
 
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance
@@ -191,13 +191,13 @@ float CombatFormulas::CalcWeaponAnimationSpeed(const Actor *apActor,
         float fRawMult = apActor->avOwner.GetActorValue(*pAV);
         float fSpeedMult = (fRawMult > 0.0f && fabsf(fRawMult) > 0.001f) ? fRawMult : 1.0f;
 
-        TESObjectWEAPData *pdata = arWeapon.pInstanceData
+        TESObjectWEAP_InstanceData *pdata = arWeapon.pInstanceData
                                        ? arWeapon.pInstanceData
                                        : (arWeapon.pObject ? arWeapon.pObject->GetDefaultInstanceData() : 0);
 
         if (pdata)
         {
-            int iType = pdata->cAnimType;
+            int iType = pdata->eType;
             if (iType >= 5 && iType <= 7)
             {
                 // Q14: Retain the animation category check inside the ranged type test.
@@ -372,8 +372,8 @@ struct R09C0Package {
 
 // What the roll is for: the actor and, when set, its package.
 struct R09C0Context {
-    R09C0Actor* actor;        // 00
-    R09C0Package* package;    // 08
+    R09C0Actor* pObject;        // 00
+    R09C0Package* spInstanceData;    // 08
 };
 
 extern int32_t iCombatExplodePartChance_uValue_str;  // the bonus added to the first chance's skill
@@ -397,8 +397,8 @@ void CombatFormulas_CheckDismemberOrExplode(void* unused, R09C0Context* context,
     } else if (static_cast<float>(static_cast<int32_t>(idieRoll)) < static_cast<float>(iCombatDismemberPartChance_uValue_str + secondBase) * scale) {
         *second = true;
     }
-    if (context->actor && (*first || *second)) {
-        const int32_t mode = context->package ? context->package->mode : context->actor->mode;
+    if (context->pObject && (*first || *second)) {
+        const int32_t mode = context->spInstanceData ? context->spInstanceData->mode : context->pObject->mode;
         switch (mode) {
         case 1:
             *first = false;
@@ -574,7 +574,7 @@ struct PART_DATA
     unsigned __int64 pArtObject;             // 88
     unsigned int fExplosionSpecialDebrisScale;                 // 90
     unsigned short unk94;               // 94
-    unsigned char ucDamageMult;         // 96
+    unsigned char cHealthPercent;         // 96
 };
 
 // src: PC_PDB_2019 (BGSBodyPart; 0x150 bytes)
@@ -718,7 +718,7 @@ float CombatFormulas::CalcTargetedLimbDamage(Actor& arTarget, const BGSBodyPart&
 
     ActorValue& rActorValues = BSTSingletonImplicit<ActorValue>::QInstance();
     float fCondition = arTarget.GetPermanentActorValue(*rActorValues.pEnduranceCondition);
-    float fLimbHealth = static_cast<float>(arBodyPart.Data.ucDamageMult) * fCondition * 0.01f;
+    float fLimbHealth = static_cast<float>(arBodyPart.Data.cHealthPercent) * fCondition * 0.01f;
 
     float fResult = fDamage;
     if (fLimbHealth == 0.0f) {

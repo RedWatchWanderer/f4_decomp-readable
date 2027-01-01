@@ -49,7 +49,7 @@ namespace ns_hkbComputeDirectionModifier_getInternalState {
 struct hkbComputeDirectionModifier
 {
     uint8_t unknown000[0x70];
-    __m128 unknown070;
+    __m128 m_pointOut;
     uint32_t m_groundAngleOut;
     uint32_t m_upAngleOut;
     uint8_t unknown088[0x9];
@@ -67,7 +67,7 @@ struct Destination
 
 void hkbComputeDirectionModifier_getInternalState(const hkbComputeDirectionModifier* source, Destination* internalStateOut)
 {
-    internalStateOut->unknown010 = source->unknown070;
+    internalStateOut->unknown010 = source->m_pointOut;
     internalStateOut->unknown020 = source->m_groundAngleOut;
     internalStateOut->unknown024 = source->m_upAngleOut;
     internalStateOut->unknown028 = source->m_computedOutput;
@@ -111,14 +111,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
 };
 
 extern unsigned char hkbComputeDirectionModifierInternalState_vftable[];
 
 Object* hkbComputeDirectionModifierInternalState_ctor(Object* apArg1)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkbComputeDirectionModifierInternalState_vftable;
     return apArg1;
 }

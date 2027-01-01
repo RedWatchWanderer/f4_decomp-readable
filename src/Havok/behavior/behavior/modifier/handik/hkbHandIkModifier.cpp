@@ -367,13 +367,13 @@ public:
     uint8_t pad51[0x7];
 };
 
-struct hkArray_hkbHandIkModifier_Hand_hkContainerHeapAl_9fe8
+struct hkArray_hkbHandIkModifier_Hand
 {
-    hkArray_hkbHandIkModifier_Hand_hkContainerHeapAl_9fe8() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkbHandIkModifier_Hand() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkEnum_enum_hkbBlendCurveUtils_BlendCurve_signed_8c21
@@ -384,13 +384,13 @@ struct hkEnum_enum_hkbBlendCurveUtils_BlendCurve_signed_8c21
     uint8_t pad01[0x7];
 };
 
-struct hkArray_hkbHandIkModifier_InternalHandData_hkCon_de72
+struct hkArray_hkbHandIkModifier_InternalHandData
 {
-    hkArray_hkbHandIkModifier_InternalHandData_hkCon_de72() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkbHandIkModifier_InternalHandData() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 class hkbHandIkModifier : public hkbModifier
@@ -398,9 +398,9 @@ class hkbHandIkModifier : public hkbModifier
 public:
     hkbHandIkModifier();
 
-    hkArray_hkbHandIkModifier_Hand_hkContainerHeapAl_9fe8 m_hands;   // 58 hkArray<hkbHandIkModifier::Hand,hkContainerHeapAllocator>
+    hkArray_hkbHandIkModifier_Hand m_hands;   // 58 hkArray<hkbHandIkModifier::Hand,hkContainerHeapAllocator>
     hkEnum_enum_hkbBlendCurveUtils_BlendCurve_signed_8c21 m_fadeInOutCurve;   // 68 hkEnum<enum hkbBlendCurveUtils::BlendCurve,signed char>
-    hkArray_hkbHandIkModifier_InternalHandData_hkCon_de72 m_internalHandData;   // 70 hkArray<hkbHandIkModifier::InternalHandData,hkContainerHeapAllocator>
+    hkArray_hkbHandIkModifier_InternalHandData m_internalHandData;   // 70 hkArray<hkbHandIkModifier::InternalHandData,hkContainerHeapAllocator>
 };
 
 hkbHandIkModifier::hkbHandIkModifier()
@@ -1319,23 +1319,23 @@ namespace ns_hkArrayBase_hkbHandIkModifier_Hand_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbHandIkModifier_Hand
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
 
-LocalHashSlot* hkArrayBase_hkbHandIkModifier_Hand_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbHandIkModifier_Hand_reserve(hkArrayBase_hkbHandIkModifier_Hand* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1345,7 +1345,7 @@ LocalHashSlot* hkArrayBase_hkbHandIkModifier_Hand_reserve(LocalHashTable* table,
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1356,23 +1356,23 @@ namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_reserve {
 struct HashSlot;
 struct HashTable;
 
-struct LocalHashSlot
+struct hkResult
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
-struct LocalHashTable
+struct hkArrayBase_hkbHandIkModifier_InternalHandData
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
-LocalHashSlot* hkArrayBase_hkbHandIkModifier_InternalHandData_reserve(LocalHashTable* table, LocalHashSlot* slot, void* alloc, int n)
+hkResult* hkArrayBase_hkbHandIkModifier_InternalHandData_reserve(hkArrayBase_hkbHandIkModifier_InternalHandData* table, hkResult* slot, void* alloc, int n)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < n)
     {
         const int doubled = count * 2;
@@ -1382,7 +1382,7 @@ LocalHashSlot* hkArrayBase_hkbHandIkModifier_InternalHandData_reserve(LocalHashT
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
     return slot;
 }
@@ -1398,7 +1398,7 @@ namespace hkbHandIkDriverInfo
     struct Hand
     {
         uint8_t unknown000[0x58];
-        hkStringPtr unknown058;
+        hkStringPtr m_localFrameName;
     };
 }
 
@@ -1406,16 +1406,16 @@ template <class T>
 class hkArrayBase
 {
 public:
-    T* data;
-    int count;
+    T* m_data;
+    int m_size;
 };
 
 void hkArrayBase_hkbHandIkModifier_Hand_clear(hkArrayBase<hkbHandIkDriverInfo::Hand>* object)
 {
-    hkbHandIkDriverInfo::Hand* items = object->data;
-    for (int index = object->count - 1; index >= 0; --index)
-        items[index].unknown058.~hkStringPtr();
-    object->count = 0;
+    hkbHandIkDriverInfo::Hand* items = object->m_data;
+    for (int index = object->m_size - 1; index >= 0; --index)
+        items[index].m_localFrameName.~hkStringPtr();
+    object->m_size = 0;
 }
 }   // namespace ns_hkArrayBase_hkbHandIkModifier_Hand_clear
 

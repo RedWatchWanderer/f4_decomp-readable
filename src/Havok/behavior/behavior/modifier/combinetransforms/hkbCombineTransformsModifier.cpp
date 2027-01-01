@@ -94,12 +94,12 @@ struct hkbCombineTransformsModifier
     uint8_t pad8[0x48];
     unsigned char m_enable_m_bool; // +0x50
     uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
-    __m128 mb0; // +0xb0
+    __m128 m_translationOut; // +0x60
+    __m128 m_rotationOut; // +0x70
+    __m128 m_leftTranslation; // +0x80
+    __m128 m_leftRotation; // +0x90
+    __m128 m_rightTranslation; // +0xa0
+    __m128 m_rightRotation; // +0xb0
     unsigned char m_invertLeftTransform_m_bool; // +0xc0
     unsigned char m_invertRightTransform_m_bool; // +0xc1
     unsigned char m_invertResult_m_bool; // +0xc2
@@ -108,17 +108,17 @@ struct hkbCombineTransformsModifier
 struct Object2
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable; // +0x50
     uint8_t pad51[0xf];
-    __m128 m60; // +0x60
-    __m128 m70; // +0x70
-    __m128 m80; // +0x80
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
-    __m128 mb0; // +0xb0
-    unsigned char mc0; // +0xc0
-    unsigned char mc1; // +0xc1
-    unsigned char mc2; // +0xc2
+    __m128 m_translationOut; // +0x60
+    __m128 m_rotationOut; // +0x70
+    __m128 m_leftTranslation; // +0x80
+    __m128 m_leftRotation; // +0x90
+    __m128 m_rightTranslation; // +0xa0
+    __m128 m_rightRotation; // +0xb0
+    unsigned char m_invertLeftTransform; // +0xc0
+    unsigned char m_invertRightTransform; // +0xc1
+    unsigned char m_invertResult; // +0xc2
 };
 
 
@@ -130,17 +130,17 @@ void* hkbCombineTransformsModifier_ctor(hkbCombineTransformsModifier* apThis, Ob
 {
     hkbNode_ctor(apThis, mod);
     apThis->m0 = hkbModifier_vftable;
-    apThis->m_enable_m_bool = mod->m50;
+    apThis->m_enable_m_bool = mod->m_enable;
     apThis->m0 = hkbCombineTransformsModifier_vftable;
-    apThis->m60 = mod->m60;
-    apThis->m70 = mod->m70;
-    apThis->m80 = mod->m80;
-    apThis->m90 = mod->m90;
-    apThis->ma0 = mod->ma0;
-    apThis->mb0 = mod->mb0;
-    apThis->m_invertLeftTransform_m_bool = mod->mc0;
-    apThis->m_invertRightTransform_m_bool = mod->mc1;
-    apThis->m_invertResult_m_bool = mod->mc2;
+    apThis->m_translationOut = mod->m_translationOut;
+    apThis->m_rotationOut = mod->m_rotationOut;
+    apThis->m_leftTranslation = mod->m_leftTranslation;
+    apThis->m_leftRotation = mod->m_leftRotation;
+    apThis->m_rightTranslation = mod->m_rightTranslation;
+    apThis->m_rightRotation = mod->m_rightRotation;
+    apThis->m_invertLeftTransform_m_bool = mod->m_invertLeftTransform;
+    apThis->m_invertRightTransform_m_bool = mod->m_invertRightTransform;
+    apThis->m_invertResult_m_bool = mod->m_invertResult;
     return apThis;
 }
 }   // namespace ns_hkbCombineTransformsModifier_ctor_2
@@ -155,14 +155,14 @@ extern __m128 g_vectorfConstants_32_m128_f32_0;
 struct hkbCombineTransformsModifier
 {
     uint8_t unknown000[0x60];
-    __m128 unknown060;
-    __m128 unknown070;
+    __m128 m_translationOut;
+    __m128 m_rotationOut;
 };
 
 void hkbCombineTransformsModifier_activate(hkbCombineTransformsModifier* object, const hkbContext& context)
 {
-    object->unknown060 = _mm_setzero_ps();
-    object->unknown070 = g_vectorfConstants_32_m128_f32_0;
+    object->m_translationOut = _mm_setzero_ps();
+    object->m_rotationOut = g_vectorfConstants_32_m128_f32_0;
 }
 }   // namespace ns_hkbCombineTransformsModifier_activate
 

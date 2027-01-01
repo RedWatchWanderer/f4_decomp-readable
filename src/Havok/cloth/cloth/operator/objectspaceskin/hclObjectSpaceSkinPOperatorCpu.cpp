@@ -44,8 +44,8 @@ struct Mid : public Base {
 };
 
 struct LocalOp : public Mid {
-    Arr a1;
-    Arr a2;
+    Arr m_localPs;
+    Arr m_localUnpackedPs;
 
     // Constructs mesh operator with identifier, empty arrays, and operator name.
     // src: reasoned name
@@ -204,7 +204,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -255,7 +255,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_FloatComp
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -305,7 +305,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -356,7 +356,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockP_PackedBlockData_SIMDCompo
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -406,7 +406,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -457,7 +457,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)
@@ -507,7 +507,7 @@ struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
     hkMatrix4f* m_transforms_m_data;
-    int32_t count;
+    int32_t m_transforms_m_size;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -558,7 +558,7 @@ void hclObjectSpaceSkinOperator_executeCpu_LocalBlockUnpackedP_UnpackedBlockData
     int32_t count = worker->count;
     bool useWorker = count > 0;
     if (!useWorker)
-        count = transformSetIn->count;
+        count = transformSetIn->m_transforms_m_size;
 
     char* memory;
     if (count != 0)

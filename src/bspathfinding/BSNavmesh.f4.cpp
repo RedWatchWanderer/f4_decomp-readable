@@ -152,7 +152,7 @@ class BSNavmesh {
 public:
     void DoClearNavMesh();
     void *vtable;
-    long refCount;
+    long uiRefCount;
     NavArray<NavVertex> Vertices;
     NavArray<NavTriangle> Triangles;
     NavArray<NavEdge> ExtraEdgeInfo;
@@ -659,10 +659,10 @@ public:
     uint16_t AddVertex(const BSNavmeshVertex& vertex)
     {
         AutoMemContext context(kNavmesh);
-        return static_cast<uint16_t>(vertices.Add(vertex));
+        return static_cast<uint16_t>(Vertices.Add(vertex));
     }
 private:
-    BSNavmeshVertexArray vertices;
+    BSNavmeshVertexArray Vertices;
 };
 
 // src: PC_PDB_2019 0x1424ad680
@@ -671,10 +671,10 @@ uint16_t BSNavmesh::GetOrCreateVertexAt(const NiPoint3& arPosition, float afMaxE
     AutoMemContext context(kNavmesh);
     uint16_t index = 0xffff;
     if (afMaxError > 0.0f) {
-        const int count = static_cast<uint16_t>(vertices.size);
+        const int count = static_cast<uint16_t>(Vertices.size);
         const float squaredTolerance = afMaxError * afMaxError;
         for (uint16_t i = 0; i < count; ++i) {
-            const NiPoint3& vertex = vertices[i].position;
+            const NiPoint3& vertex = Vertices[i].position;
             const float x = vertex.x - arPosition.x;
             const float y = vertex.y - arPosition.y;
             const float z = vertex.z - arPosition.z;
@@ -932,11 +932,11 @@ template <class T, class TRefCountPolicy>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : m_pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
 
     ~BSTSmartPointer()
     {
-        T* pObject = m_pObject;
+        T* pObject = pPtr;
         if (pObject)
         {
             if (_InterlockedDecrement(&pObject->m_refCount) == 0)
@@ -944,9 +944,9 @@ public:
         }
     }
 
-    T* operator->() const { return m_pObject; }
+    T* operator->() const { return pPtr; }
 
-    T* m_pObject;
+    T* pPtr;
 };
 
 class BSNavmesh
@@ -973,7 +973,7 @@ public:
 
 struct BSNavmeshTriHandle
 {
-    BSNavmeshInfo* pNavmeshInfo;     // 0x00
+    BSNavmeshInfo* pNavMeshInfo;     // 0x00
     unsigned short usTriangle;       // 0x08
     char m_reserved[6];              // 0x0a
 };
@@ -988,7 +988,7 @@ bool BSNavmesh::GetMatchingEdge(const BSNavmeshEdgeHandle& aThisEdge,
 {
     bool bResult = false;
     BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spthisMesh;
-    if (aThisEdge.pNavmeshInfo->GetNavMesh(spthisMesh))
+    if (aThisEdge.pNavMeshInfo->GetNavMesh(spthisMesh))
     {
         BSNavmesh* potherMesh = 0;
         unsigned short usotherTriangle = 0xFFFF;
@@ -997,7 +997,7 @@ bool BSNavmesh::GetMatchingEdge(const BSNavmeshEdgeHandle& aThisEdge,
                 potherMesh, usotherTriangle, iotherEdge))
         {
             bResult = true;
-            aRetOtherEdge.pNavmeshInfo = potherMesh->pNavmeshInfo;
+            aRetOtherEdge.pNavMeshInfo = potherMesh->pNavmeshInfo;
             aRetOtherEdge.usTriangle = usotherTriangle;
             aRetOtherEdge.iEdgeIndex = iotherEdge;
         }
@@ -1056,24 +1056,24 @@ extern void BSNavmeshGrid_Read(BSNavmeshGrid *self, class BSPathingStreamRead & 
 
 extern char BSTScatterTableKernel_deadbeef_ushort_BSTScatterTableHeapAllocator;
 extern void BSTScatterTableBase_dtor_ushort_BSTScatterTableHeapAllocator(void*);
-struct CoverEntry { unsigned short key, value; CoverEntry* next; };
+struct BSTScatterTableEntry_unsigned_short_unsigned_short { unsigned short Key, Value; BSTScatterTableEntry_unsigned_short_unsigned_short* pNext; };
 struct CoverIterator {
-    CoverEntry *entry, *end;
-    bool Empty() const { return entry < end && !entry->next; }
+    BSTScatterTableEntry_unsigned_short_unsigned_short *entry, *end;
+    bool Empty() const { return entry < end && !entry->pNext; }
     CoverIterator() : entry(0), end(0) {}
-    CoverIterator(CoverEntry* first, unsigned size) : entry(0), end(0) {
+    CoverIterator(BSTScatterTableEntry_unsigned_short_unsigned_short* first, unsigned size) : entry(0), end(0) {
         if (first) {
             entry = first;
             end = first + size;
             while (Empty()) ++entry;
         }
     }
-    void Advance() { do { ++entry; } while (entry < end && !entry->next); }
+    void Advance() { do { ++entry; } while (entry < end && !entry->pNext); }
 };
 struct CoverTable {
     unsigned reserved, capacity, freeCount, freeIndex;
     void *sentinel, *allocator;
-    CoverEntry *entries;
+    BSTScatterTableEntry_unsigned_short_unsigned_short *entries;
     CoverTable() : capacity(0), freeCount(0), freeIndex(0), sentinel(&BSTScatterTableKernel_deadbeef_ushort_BSTScatterTableHeapAllocator), entries(0) {}
     ~CoverTable() { BSTScatterTableBase_dtor_ushort_BSTScatterTableHeapAllocator(this); }
     CoverIterator begin() const { return CoverIterator(entries,capacity); }
@@ -1112,7 +1112,7 @@ static inline void ReadPortals(BSPathingStreamRead& aStream, MeshArray<BSNavmesh
 }
 class BSNavmesh {
     virtual ~BSNavmesh();
-    unsigned refCount;
+    unsigned uiRefCount;
     BSTArray<struct BSNavmeshVertex, BSTArrayHeapAllocator> Vertices;
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
     BSTArray<struct BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator> ExtraEdgeInfo;
@@ -1153,9 +1153,9 @@ void BSNavmesh::Read(BSPathingStreamRead& aStream) {
             CoverTable& table = tempCoverMap.table;
             CoverIterator it = table.begin(), finish = table.end();
             while (it.entry != finish.entry) {
-                unsigned short value = it.entry->value;
+                unsigned short value = it.entry->Value;
                 // Older files reserve one low bit in the key. Leave room for a second.
-                const unsigned short oldKey = it.entry->key;
+                const unsigned short oldKey = it.entry->Key;
                 destination->table.SetAt(
                     static_cast<unsigned short>(((oldKey & 0xfffe) << 1) | (oldKey & 1)), value);
                 it.Advance();
@@ -1700,7 +1700,7 @@ public:
     virtual void v2();
     virtual void v3();
     char pad08[0x18 - 0x8];
-    BSNavmeshObstacleData* pObstacleData;   // 0x18
+    BSNavmeshObstacleData* spObstacle;   // 0x18
 };
 
 template <class T>
@@ -1718,18 +1718,18 @@ public:
     bool RemoveObstacle(uint32_t auiIndex, bool abUpdateState);
 
     char pad00[0x100];
-    BSNavmeshObstacleUndoData** obstacleData;   // 0x100
-    uint32_t obstacleCap;                       // 0x108
+    BSNavmeshObstacleUndoData** Obstacles_pBuffer;   // 0x100
+    uint32_t Obstacles_iAllocSize;                       // 0x108
     uint32_t pad10c;
-    uint32_t obstacleSize;                      // 0x110
+    uint32_t Obstacles_iSize;                      // 0x110
 };
 
 bool BSNavmesh::RemoveObstacle(const NiPointer<BSNavmeshObstacleData>& apObstacle, bool abUpdateState)
 {
     ScopedMemoryContext scope(0x48);
-    for (uint32_t i = 0; i < obstacleSize; i++)
+    for (uint32_t i = 0; i < Obstacles_iSize; i++)
     {
-        if (obstacleData[i]->pObstacleData == apObstacle.m_pObject)
+        if (Obstacles_pBuffer[i]->spObstacle == apObstacle.m_pObject)
         {
             if (i == 0xFFFFFFFF)
                 return false;
@@ -1771,39 +1771,39 @@ public:
   int eState;
   NiPointer<BSNavmeshObstacleData> spObstacle;
 };
-class ChunkQueue : private BSTObjectArenaScrapAlloc {
+class BSTObjectArena : private BSTObjectArenaScrapAlloc {
 public:
   typedef NiPointer<BSNavmeshObstacleData> Value;
   struct Page {
-    Value entries[128];
-    Page *next;
+    Value cBuffer[128];
+    Page *pNext;
   };
-  Page *head, **tailLink, *tail, *freePages;
-  Value *endPos, *beginPos;
-  unsigned size;
-  ChunkQueue()
-      : head(0), tailLink(&head), tail(0), freePages(0), endPos(0), beginPos(0),
-        size(0) {}
-  ~ChunkQueue();
+  Page *pHead, **ppTail, *pCurr, *pAvail;
+  Value *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
+  BSTObjectArena()
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
+        Size(0) {}
+  ~BSTObjectArena();
   Value *allocateSlot() {
-    if (!tail || endPos == tail->entries + 128) {
-      Page *page = freePages;
+    if (!pCurr || pCurrAddPos == pCurr->cBuffer + 128) {
+      Page *page = pAvail;
       if (page)
-        freePages = page->next;
+        pAvail = page->pNext;
       else
         page = (Page *)Allocate(sizeof(Page));
       if (page) {
-        page->next = 0;
-        *tailLink = page;
-        tailLink = &page->next;
-        tail = page;
+        page->pNext = 0;
+        *ppTail = page;
+        ppTail = &page->pNext;
+        pCurr = page;
       } else
-        tail = 0;
-      endPos = (Value *)tail;
-      beginPos = beginPos ? beginPos : endPos;
+        pCurr = 0;
+      pCurrAddPos = (Value *)pCurr;
+      pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : pCurrAddPos;
     }
-    ++size;
-    return endPos++;
+    ++Size;
+    return pCurrAddPos++;
   }
   void push(const Value &v) {
     Value *slot = allocateSlot();
@@ -1851,7 +1851,7 @@ bool BSNavmesh::RemoveObstacle(unsigned aiUndoDataIndex, bool abUpdateState) {
     }
     return true;
   }
-  ChunkQueue obstaclesToReAdd;
+  BSTObjectArena obstaclesToReAdd;
   BSNavmeshObstacleCutter cutter;
   unsigned i = Obstacles.size - 1;
   for (; i != aiUndoDataIndex - 1; --i) {
@@ -1873,14 +1873,14 @@ bool BSNavmesh::RemoveObstacle(unsigned aiUndoDataIndex, bool abUpdateState) {
     cutter.ResetNavmesh(*this, *Obstacles.data[i], abUpdateState);
     RemoveObstacleUndoData(i);
   }
-  ChunkQueue::Page *page = obstaclesToReAdd.head;
-  ChunkQueue::Value *p = obstaclesToReAdd.beginPos,
-                              *end = page->entries + 128;
-  unsigned remaining = obstaclesToReAdd.size;
+  BSTObjectArena::Page *page = obstaclesToReAdd.pHead;
+  BSTObjectArena::Value *p = obstaclesToReAdd.pCurrHeadPos,
+                              *end = page->cBuffer + 128;
+  unsigned remaining = obstaclesToReAdd.Size;
   while (remaining--) {
     cutter.CutNavmesh(*this, *p, true, true);
-    if (++p >= end && (page = page->next) != 0) {
-      p = page->entries;
+    if (++p >= end && (page = page->pNext) != 0) {
+      p = page->cBuffer;
       end = p + 128;
     }
   }
@@ -2006,7 +2006,7 @@ public:
     virtual void Unknown00() throw();
     virtual void DeleteThis() throw();   // 0x08
 
-    volatile long refCount;      // 0x08
+    volatile long m_uiRefCount;      // 0x08
 };
 
 class BSNavmesh
@@ -2027,7 +2027,7 @@ void BSNavmesh::BSNavmesh_RemoveObstacleUndoData(uint32_t aiUndoDataIndex)
     uint32_t remaining = base.size - aiUndoDataIndex - 1;
     uint32_t count = remaining < 1 ? remaining : 1;
     NiRefObject* object = Obstacles_pBuffer[aiUndoDataIndex];
-    if (object && AtomicDecrement(&object->refCount) == 0)
+    if (object && AtomicDecrement(&object->m_uiRefCount) == 0)
         object->DeleteThis();
     base.MoveItems(Obstacles_pBuffer, aiUndoDataIndex, base.size - count, count, sizeof(NiRefObject*));
     --base.size;
@@ -3190,32 +3190,32 @@ struct BSNavmeshTriangle {
   unsigned short Vertices[3];
   unsigned short Triangles[3];
   float fHeight;
-  unsigned int uiTriangleFlags;
+  unsigned int TriangleFlags;
   char cTraversalFlags[4];
 
   unsigned char GetPrecutCount() const {
-    return static_cast<unsigned char>((uiTriangleFlags & NAVMESH_TRIANGLE_PRECUT_MASK_BSNavmesh) >> 20);
+    return static_cast<unsigned char>((TriangleFlags & NAVMESH_TRIANGLE_PRECUT_MASK_BSNavmesh) >> 20);
   }
   void SetPrecutCount(unsigned char aucCount) {
-    uiTriangleFlags = (uiTriangleFlags & ~NAVMESH_TRIANGLE_PRECUT_MASK_BSNavmesh) |
+    TriangleFlags = (TriangleFlags & ~NAVMESH_TRIANGLE_PRECUT_MASK_BSNavmesh) |
                       ((static_cast<unsigned int>(aucCount) << 20) &
                        NAVMESH_TRIANGLE_PRECUT_MASK_BSNavmesh);
   }
   void SetDeleted(bool abDeleted) {
     if (abDeleted)
-      uiTriangleFlags |= 0x20;
+      TriangleFlags |= 0x20;
     else
-      uiTriangleFlags &= ~0x20;
+      TriangleFlags &= ~0x20;
   }
   bool GetEdgeHasExtraInfo(unsigned int auiEdge) const {
-    return (uiTriangleFlags & (1 << auiEdge)) != 0;
+    return (TriangleFlags & (1 << auiEdge)) != 0;
   }
   void ClearEdge(int aiEdge) {
-    uiTriangleFlags &= ~(1 << aiEdge);
+    TriangleFlags &= ~(1 << aiEdge);
     Triangles[aiEdge] = BSNAVMESH_INVALID_TRIANGLE;
   }
   void SetEdgeTriangle(unsigned int auiEdge, unsigned short ausTriangle) {
-    uiTriangleFlags &= ~(1 << auiEdge);
+    TriangleFlags &= ~(1 << auiEdge);
     Triangles[auiEdge] = ausTriangle;
   }
   void SetTriangle(unsigned int auiEdge, unsigned short ausTriangle) {

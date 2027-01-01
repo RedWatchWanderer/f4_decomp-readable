@@ -830,7 +830,7 @@ struct hknpManifoldCollisionCache
     char pad0[11];
     unsigned char m_numContactPoints;
     char pad1[12];
-    unsigned int m_contactPointData;
+    unsigned int m_propertyOffsets;
     char padRest[80 - 36];
 };
 
@@ -861,7 +861,7 @@ void hknpSoftContactModifier::postContactJacobianSetup(
     float const* factors = 0;
     if (*(unsigned char const*)((char const*)cache + 0x15) & 4)
     {
-        int idx = ((cache->m_contactPointData >> 8) & 0xf)
+        int idx = ((cache->m_propertyOffsets >> 8) & 0xf)
                 + cache->m_numContactPoints * 4;
         factors = (float const*)((char const*)cache + (idx << 2));
     }

@@ -79,7 +79,7 @@ public:
 };
 struct IOManagerThread {
   char threadState[0x40];
-  unsigned threadID;
+  unsigned m_ThreadID;
   char processState[0x100 - 0x44];
   IOManagerThread(IOManager *);
   static void *operator new(size_t size) throw() {
@@ -101,7 +101,7 @@ IOManager::IOManager()
   memset(const_cast<int *>(pBucketCounts), 0, uiNumTaskBuckets * sizeof(int));
   pThread = new IOManagerThread(this);
   BSThread_Initialize(pThread, 0x40000, "IOManager");
-  iIOManagerThreadID = pThread->threadID;
+  iIOManagerThreadID = pThread->m_ThreadID;
   BSResource_IEntryDB_SetPrimaryLoadingThreadID(iIOManagerThreadID);
   BSResource_IEntryDB_SetRequestQueuedCB(OnRequestQueuedCB);
 }

@@ -18,12 +18,12 @@ public:
         short z;
     };
 
-    BoundPoint boundMin;
-    BoundPoint boundMax;
+    BoundPoint BoundData_BoundMin;
+    BoundPoint BoundData_BoundMax;
     BaseFormComponent objectTemplate;
-    BSTArray<void*, BSTArrayHeapAllocator> objectTemplateItems;
+    BSTArray<void*, BSTArrayHeapAllocator> ObjectTemplate_ItemA;
     BaseFormComponent previewTransform;
-    TESForm* pPreviewTransform;
+    TESForm* PreviewTransform_pTransform;
     BGSSoundTagComponent* pSoundTagComponent;
 };
 
@@ -37,9 +37,9 @@ class TESNPC : public TESActorBase {};
 // src: reasoned name for the global's numeric value and editor identifier.
 class TESGlobal : public TESForm {
 public:
-    char* pEditorID;
-    unsigned short sEditorIDLength;
-    unsigned short sEditorIDCapacity;
+    char* cFormEditorID_pString;
+    unsigned short cFormEditorID_sLen;
+    unsigned short cFormEditorID_sMaxLen;
     char cValueType;
     float fValue;
 };

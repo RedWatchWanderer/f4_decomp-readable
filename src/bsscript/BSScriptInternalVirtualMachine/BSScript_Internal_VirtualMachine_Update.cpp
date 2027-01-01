@@ -6,8 +6,8 @@
 namespace BSScript {
 struct StatsEvent {
     StatsEvent(unsigned running, unsigned suspended, unsigned waiting, unsigned detached)
-        : runningStacks(running), suspendedStacks(suspended), waitingFunctionMessages(waiting), detachedObjects(detached) {}
-    unsigned runningStacks, suspendedStacks, waitingFunctionMessages, detachedObjects;
+        : uiRunningStacksCount(running), uiSuspendedStacksCount(suspended), uiFunctionMsgCount(waiting), uiDetachedObjectCount(detached) {}
+    unsigned uiRunningStacksCount, uiSuspendedStacksCount, uiFunctionMsgCount, uiDetachedObjectCount;
 };
 
 class IClientVM {
@@ -85,8 +85,8 @@ struct RunningStacks {
 };
 
 struct RemovalMatch {
-    VirtualMachine* machine;
-    unsigned index;
+    VirtualMachine* __this;
+    unsigned uitype;
 };
 
 struct ObjectTypeEntry;

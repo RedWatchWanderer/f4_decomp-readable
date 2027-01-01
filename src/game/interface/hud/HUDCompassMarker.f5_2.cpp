@@ -140,10 +140,10 @@ class PowerArmorGeometry;
 extern PowerArmorGeometry *BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern bool PowerArmorGeometry_GetPowerArmorShouldBeVisible(const PowerArmorGeometry *);
 struct DistanceText {
-    char buffer[32];
-    const char *text;
-    unsigned short length, capacity;
-    DistanceText() : text(0), length(0), capacity(0) {}
+    char pMemberString[32];
+    const char *pString;
+    unsigned short sLen, sMaxLen;
+    DistanceText() : pString(0), sLen(0), sMaxLen(0) {}
 };
 // The formatter uses a 32-byte fixed string with two adjacent 16-bit fields.
 extern int BSStringT_char_32_FixedLengthMemoryManagementPol_SPrintF(DistanceText *, const char *, ...);
@@ -203,7 +203,7 @@ void HUDCompassMarker::SetCompassMarkerData(const HUDMarkerData &arMarkerData) {
         if (meters <= 99 && !PowerArmorGeometry_GetPowerArmorShouldBeVisible(BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry)) {
             DistanceText distanceText;
             BSStringT_char_32_FixedLengthMemoryManagementPol_SPrintF(&distanceText, "%02u", meters);
-            BSGFxDisplayObject_SetText(&Distance_tf, distanceText.text ? distanceText.text : "");
+            BSGFxDisplayObject_SetText(&Distance_tf, distanceText.pString ? distanceText.pString : "");
         } else
             BSGFxDisplayObject_SetText(&Distance_tf, " ");
         float markerScale = CompassMarkerData.CalculateQuestMarkerDisplayScale();

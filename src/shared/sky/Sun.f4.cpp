@@ -40,30 +40,30 @@ public:
     Sun();
     virtual ~Sun();
 
-    NiNode* texture08;
-    NullRef unk10;
-    NullRef unk18;
-    NullRef unk20;
-    NullRef unk28;
-    NullRef unk30;
-    NullRef unk38;
-    NullRef unk40;
+    NiNode* spRoot;
+    NullRef spSunBaseNode;
+    NullRef spSunGlareNode;
+    NullRef spSunBase;
+    NullRef spSunQuery;
+    NullRef spSunGlare;
+    NullRef spLight;
+    NullRef spCloudLight;
     uint32_t fGlareScale;
     uint8_t bDoOcclusionTests;
-    NullRef unk50;
+    NullRef spSunAccumulator;
 };
 
 Sun::Sun()
 
 {
-    Release(texture08);
-    Release(unk10.p);
-    Release(unk18.p);
-    Release(unk20.p);
-    Release(unk28.p);
-    Release(unk30.p);
-    Release(unk38.p);
-    Release(unk40.p);
+    Release(spRoot);
+    Release(spSunBaseNode.p);
+    Release(spSunGlareNode.p);
+    Release(spSunBase.p);
+    Release(spSunQuery.p);
+    Release(spSunGlare.p);
+    Release(spLight.p);
+    Release(spCloudLight.p);
     fGlareScale = 0;
     bDoOcclusionTests = 0;
 }
@@ -146,21 +146,21 @@ public:
     virtual ~BSShaderAccumulator();
     virtual void DeleteThis() throw();
     void DoSunOcclusionQueury(BSGeometry* apGeometry, unsigned int aiTestNumber, NiCamera* apCamera);
-    volatile long refCount;           // 0x08
+    volatile long m_uiRefCount;           // 0x08
 };
 
 struct NiPointer_BSShaderAccumulator
 {
-    BSShaderAccumulator* ptr;
+    BSShaderAccumulator* m_pObject;
     NiPointer_BSShaderAccumulator& operator=(BSShaderAccumulator* p)
     {
-        BSShaderAccumulator* old = ptr;
+        BSShaderAccumulator* old = m_pObject;
         if (old != p)
         {
             if (p)
-                AtomicIncrement(&p->refCount);
-            ptr = p;
-            if (old && AtomicDecrement(&old->refCount) == 0)
+                AtomicIncrement(&p->m_uiRefCount);
+            m_pObject = p;
+            if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
                 old->DeleteThis();
         }
         return *this;

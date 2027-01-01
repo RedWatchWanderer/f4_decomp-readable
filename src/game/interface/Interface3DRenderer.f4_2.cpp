@@ -63,12 +63,12 @@ extern void BSShaderManager_SetShadowSceneNode(int aiIndex, ShadowSceneNode *apS
 class ShadowSceneNode : public NiAVObject {
 public:
     char sceneData[0x224-sizeof(NiAVObject)];
-    unsigned char index;
+    unsigned char cSceneGraphIndex;
     char renderFlags[3];
     bool interfaceNode;
     char remainder[0x330-0x229];
     ShadowSceneNode(unsigned, unsigned);
-    void SetIndex(unsigned char i) { index = i; BSShaderManager_SetShadowSceneNode(i, this); }
+    void SetIndex(unsigned char i) { cSceneGraphIndex = i; BSShaderManager_SetShadowSceneNode(i, this); }
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
@@ -89,8 +89,8 @@ struct FXArray {
     FXArray() { BSTArrayBase_ctor(&base); }
 };
 struct BSReadWriteLock {
-    unsigned writerThread;
-    volatile unsigned state;
+    unsigned uiWriterThread;
+    volatile unsigned uiLock;
     BSReadWriteLock();
 };
 struct OldScreenEffectControl {

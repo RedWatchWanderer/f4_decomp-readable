@@ -133,9 +133,9 @@ class NiUpdateData {
 public:
     float fTime;
     NiCamera* pCamera;
-    unsigned int uiFlags;
-    unsigned int uiRenderObjects;
-    unsigned int uiUpdateCount;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
 };
 
 class NiAVObject {

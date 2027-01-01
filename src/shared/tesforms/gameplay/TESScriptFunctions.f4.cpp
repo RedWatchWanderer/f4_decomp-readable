@@ -90,26 +90,26 @@ struct MESSAGEBOX_BUTTON {
   BGSLocalizedString text;
   TESCondition conditions;
 };
-class BSString {
+class BSStringT_char_1 {
 public:
   char *pString;
-  unsigned short usLength, usMaxLength;
-  BSString() : pString(0), usLength(0), usMaxLength(0) {}
-  ~BSString() {
+  unsigned short sLen, sMaxLen;
+  BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
+  ~BSStringT_char_1() {
     char *data = pString;
     if (data)
       MemoryManager::Instance().Deallocate(data, false);
   }
   const char *c_str() const { return pString ? pString : ""; }
   unsigned length() const {
-    return usLength == 0xffff ? static_cast<unsigned>(strlen(pString))
-                              : usLength;
+    return sLen == 0xffff ? static_cast<unsigned>(strlen(pString))
+                              : sLen;
   }
 };
 class TESDescription : public BaseFormComponent {
 public:
-  unsigned uiFileOffset, uiChunkOffset, descriptionID;
-  void Get(BSString *, TESForm *);
+  unsigned uiFileOffset, uiChunkOffset, DescriptionText;
+  void Get(BSStringT_char_1 *, TESForm *);
 };
 class TESQuest;
 class BGSMessage : public TESForm, public TESFullName, public TESDescription {
@@ -125,8 +125,8 @@ public:
 class IMessageBoxCallback {
 public:
   virtual ~IMessageBoxCallback();
-  unsigned refs;
-  IMessageBoxCallback() : refs(0) {}
+  unsigned uiRefCount;
+  IMessageBoxCallback() : uiRefCount(0) {}
 };
 extern void Script_HandleMessageMenu(unsigned);
 class DefaultMessageBoxCallback : public IMessageBoxCallback {
@@ -178,7 +178,7 @@ bool Script::MessageFunction(const SCRIPT_PARAMETER *apParameters,
     return false;
   if (!pmessage)
     return false;
-  BSString messtext;
+  BSStringT_char_1 messtext;
   pmessage->Get(&messtext, 0);
   BGSMessage::IsValidMessageText(messtext.c_str());
   unsigned length = messtext.length() * 3 / 2;
@@ -443,7 +443,7 @@ public:
 
     ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
 
-    TESFileArray* sourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -480,7 +480,7 @@ public:
 
 // Adds every form of a form list to an array of calced objects.  src: PC_PDB_2019 `anonymous namespace'::AddToContainerFunctor
 struct Unknown_AddToContainerFunctor {
-    BSScrapArray<CALCED_OBJECT>* pCalcedObjects;
+    BSScrapArray<CALCED_OBJECT>* rTempCont;
     int32_t iCount;
 };
 
@@ -579,7 +579,7 @@ bool Script::AddItemFunction(const SCRIPT_PARAMETER* apParameters, const char* a
         case FLST_ID:
             if (iCount) {
                 Unknown_AddToContainerFunctor func;
-                func.pCalcedObjects = &calcobjA;
+                func.rTempCont = &calcobjA;
                 func.iCount = iCount;
                 static_cast<BGSListForm*>(pform)->ForEachInList(func);
             }
@@ -732,10 +732,10 @@ public:
     virtual void UnknownVirtual240();
     virtual void UnknownVirtual248();
 
-    TESFileArray* pSourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t usInGameFormFlags;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
 };
 
@@ -965,7 +965,7 @@ public:
     virtual ObjectRefHandle RemoveItem(RemoveItemData& data);
 
     char pad08[0xe0 - 8];
-    TESBoundObject* objectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 class PlayerCharacter {
@@ -986,7 +986,7 @@ bool Script::DropMeFunction(SCRIPT_PARAMETER const* apParameters, char const* ap
     if (!apRefObject || !apContainer)
         return true;
 
-    RemoveItemData data(apRefObject->objectReference, 1, 3);
+    RemoveItemData data(apRefObject->data_pObjectReference, 1, 3);
     apContainer->RemoveItem(data);
     pPlayer_2->CheckForQuestTargetUpdate(apRefObject);
     return false;
@@ -1054,7 +1054,7 @@ template <class T> struct ScrapArray : ScrapStorage {
   }
 };
 struct ModifyMapMarkerFunctor {
-  ScrapArray<TESObjectREFR *> refs;
+  ScrapArray<TESObjectREFR *> MarkersA;
   int iShowAll;
   int iTurnOn;
   int iEnableTravel;
@@ -1468,22 +1468,22 @@ public:
     virtual void IsSwitchNode();
     virtual NiAVObject* AsFadeNode();   // slot 6 (0x30); name and return type are guesses
 
-    const char* pName;              // 0x10
-    NiTimeController* pControllers;             // 0x18
-    NiExtraDataContainer* ppExtra;                  // 0x20
-    NiAVObject* pParent;            // 0x28
-    NiTransform local;              // 0x30
-    NiTransform world;              // 0x70
+    const char* m_kName;              // 0x10
+    NiTimeController* m_spControllers;             // 0x18
+    NiExtraDataContainer* pExtra;                  // 0x20
+    NiAVObject* m_pkParent;            // 0x28
+    NiTransform m_kLocal;              // 0x30
+    NiTransform m_kWorld;              // 0x70
     NiTransform previousWorld;      // 0xB0
     NiBound worldBound;             // 0xF0
-    NiCollisionObject* pCollisionObject;         // 0x100
-    bool GetFlag14() const { return (uiFlags >> 14) & 1; }
+    NiCollisionObject* m_spCollisionObject;         // 0x100
+    bool GetFlag14() const { return (m_uFlags >> 14) & 1; }
 
-    unsigned long long uiFlags;     // 0x108
+    unsigned long long m_uFlags;     // 0x108
     float fFadeAmount;              // 0x110
     unsigned int uiUserData;        // 0x114
     unsigned int uiFadeFlags;       // 0x118
-    unsigned char cLODMult;         // 0x11C (ENUM_LOD_MULT; 9 = not set yet)
+    unsigned char eMultType;         // 0x11C (ENUM_LOD_MULT; 9 = not set yet)
 };
 
 class TESFileArray;
@@ -1510,10 +1510,10 @@ public:
     unsigned int GetFormID() const { return iFormID; }
     bool GetFormFlag11() const { return (iFormFlags >> 11) & 1; }
 
-    TESFileArray* pSourceFiles;             // 0x08
+    TESFileArray* SourceFiles;             // 0x08
     unsigned int iFormFlags;        // 0x10
     unsigned int iFormID;           // 0x14
-    unsigned short usInGameFormFlags;   // 0x18
+    unsigned short sInGameFormFlags;   // 0x18
     unsigned char cFormType;        // 0x1A
 };
 
@@ -1678,8 +1678,8 @@ bool Script::EnableFunction(const SCRIPT_PARAMETER* apParameters, const char* ap
         NiAVObject* pav = apRefObject->Get3D();
         if (pav && pav->GetFlag14()) {
             NiAVObject* pFadeNode = pav->AsFadeNode();
-            if (pFadeNode && pFadeNode->cLODMult == 9)
-                pFadeNode->cLODMult = (unsigned char)TES::GetLODMult(apRefObject->data.pObjectReference);
+            if (pFadeNode && pFadeNode->eMultType == 9)
+                pFadeNode->eMultType = (unsigned char)TES::GetLODMult(apRefObject->data.pObjectReference);
         }
     }
 
@@ -1695,7 +1695,7 @@ namespace ns_Script_DisableFunction {
 class ScriptLocals {
 public:
     char pad00[8];
-    unsigned char ucFlags;
+    unsigned char m_cFlags;
 };
 class TESObjectREFR;
 
@@ -1727,8 +1727,8 @@ public:
     virtual void IsSwitchNode();
     virtual BSFadeNode *IsFadeNode();
     char pad08[0x100];
-    unsigned __int64 flags;
-    bool GetAppCulled() const { return (flags >> 14) & 1; }
+    unsigned __int64 m_uFlags;
+    bool GetAppCulled() const { return (m_uFlags >> 14) & 1; }
 };
 
 class TESFileArray;
@@ -1973,7 +1973,7 @@ bool Script::DisableFunction(const SCRIPT_PARAMETER *apParameters, const char *a
         }
         AddPendingDisabledReference(apRefObject, iFade != 0);
     }
-    apScriptLocals->ucFlags |= 1;
+    apScriptLocals->m_cFlags |= 1;
     return true;
 }
 }   // namespace ns_Script_DisableFunction
@@ -2024,9 +2024,9 @@ public:
 
 class BSSoundHandle {
 public:
-    BSSoundHandle() : uiID((uint32_t)-1), bAssumeSuccess(false), eState(0) {}
+    BSSoundHandle() : iSoundID((uint32_t)-1), bAssumeSuccess(false), eState(0) {}
 
-    uint32_t uiID;
+    uint32_t iSoundID;
     bool bAssumeSuccess;
     uint8_t eState;
 };
@@ -2228,7 +2228,7 @@ public:
     virtual void VirtualSlot190();
     virtual void VirtualSlot191();
     virtual bool VirtualSlot192(bool abCheck);
-    uint32_t QRefCount() const { return uiRefCount & 0x3ff; }
+    uint32_t QRefCount() const { return m_uiRefCount & 0x3ff; }
     void TESObjectREFR_SetSayToTopic(TESTopic* apTopic);
     void SetSayToTopic(TESTopic* apTopic) { TESObjectREFR_SetSayToTopic(apTopic); }
     void TESObjectREFR_SetSayToTopicInfo(DialogueItem* apItem, TESTopicInfo* apInfo, TESTopic* apOther);
@@ -2238,7 +2238,7 @@ public:
     uint8_t unk008[0x1a - 0x8];
     uint8_t cFormType;
     uint8_t unk01b[0x28 - 0x1b];
-    long uiRefCount;
+    long m_uiRefCount;
     uint8_t unk02c[0x110 - 0x2c];
 };
 
@@ -2263,9 +2263,9 @@ public:
     uint8_t unk110[0x130 - 0x110];
     uint32_t uiBoolBits;
     uint8_t unk134[0x300 - 0x134];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
     uint8_t unk308[0x37c - 0x308];
-    BSPointerHandle<Actor> hDialogueTarget;
+    BSPointerHandle<Actor> hDialogueItemTarget;
 };
 
 class PlayerCharacter : public Actor {
@@ -2327,23 +2327,23 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
     if (ptopic) {
         if (pactor && ptarget) {
             pactor->VirtualSlot097(false);
-            if (pactor->currentProcess && !pactor->VirtualSlot192(true) && ptarget->currentProcess) {
-                pactor->currentProcess->ClearLipAnim(pactor);
-                pactor->currentProcess->ClearGreetingInfoData();
+            if (pactor->pCurrentProcess && !pactor->VirtualSlot192(true) && ptarget->pCurrentProcess) {
+                pactor->pCurrentProcess->ClearLipAnim(pactor);
+                pactor->pCurrentProcess->ClearGreetingInfoData();
                 if (pactor->GetCurrentProcessType() == PROCESS_TYPE_HIGH) {
                     if (!iDoNotForceTargetHeadTrack) {
-                        ptarget->currentProcess->ClearScriptHeadTrackTarget(ptarget);
-                        ptarget->currentProcess->SetActionHeadTrackTarget(ptarget, pactor);
+                        ptarget->pCurrentProcess->ClearScriptHeadTrackTarget(ptarget);
+                        ptarget->pCurrentProcess->SetActionHeadTrackTarget(ptarget, pactor);
                         BSPointerHandle<Actor> htarget = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(pactor);
-                        ptarget->hDialogueTarget = htarget;
+                        ptarget->hDialogueItemTarget = htarget;
                     }
-                    pactor->currentProcess->ClearScriptHeadTrackTarget(pactor);
-                    pactor->currentProcess->SetActionHeadTrackTarget(pactor, ptarget);
+                    pactor->pCurrentProcess->ClearScriptHeadTrackTarget(pactor);
+                    pactor->pCurrentProcess->SetActionHeadTrackTarget(pactor, ptarget);
                 }
                 if (!pPlayer_2->IsSleepingorResting() && pactor->GetProcessLevel() == PROCESS_TYPE_HIGH
                     && !(pactor->GetEssential(true) && (pactor->uiBoolBits & 0x1e0000) == 0xe0000)) {
-                    pactor->hDialogueTarget = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(ptarget);
-                    pactor->currentProcess->ProcessGreet(pactor, ptopic, 0, bSubtitle, false, true, true);
+                    pactor->hDialogueItemTarget = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(ptarget);
+                    pactor->pCurrentProcess->ProcessGreet(pactor, ptopic, 0, bSubtitle, false, true, true);
                 } else {
                     DialogueItem voice;
                     if (ptopic->InitDialogueItem(voice, pactor, ptarget, 0, 0, 0)) {
@@ -2666,7 +2666,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceData[0x100 - 0x30];
-  ExtraDataList *pExtraList;
+  ExtraDataList *spExtraList;
 };
 
 class AIProcess {
@@ -2697,7 +2697,7 @@ class TESPackage {
 public:
   virtual ~TESPackage();
   char form[0x18];
-  unsigned uiPackFlags;
+  unsigned PackData_iPackFlags;
   char cPackType;
   void SetWaiting(bool abVal) throw();
 };
@@ -2724,7 +2724,7 @@ bool Script::StopWaitingFunction(const SCRIPT_PARAMETER *apParameters, const cha
     return false;
   Actor *pActor = dynamic_cast<Actor *>(apRefObject);
   if (pActor && pPackage) {
-    if (pActor->GetPackageSetAsPcurrent() == pPackage || pActor->pExtraList->GetPackageExtra() == pPackage) {
+    if (pActor->GetPackageSetAsPcurrent() == pPackage || pActor->spExtraList->GetPackageExtra() == pPackage) {
       if (pPackage->cPackType == 2) {
         pPackage->SetWaiting(false);
         pActor->pCurrentProcess->SetProcedureIndexRunning(3);
@@ -2812,7 +2812,7 @@ public:
     virtual NiAVObject* Get3D(); // 460
 
     uint8_t pad08[0xb8 - 0x08];
-    TESObjectCELL* m_parentCell;        // b8
+    TESObjectCELL* pParentCell;        // b8
 };
 
 // plays an effect shader on a reference
@@ -2853,7 +2853,7 @@ bool Cmd_PlayMagicEffectVisuals_Execute(const SCRIPT_PARAMETER* apParameters, co
         return false;
     if (!apRefObject)
         apRefObject = pPlayer_2;
-    if (tes_2->IsCellLoaded(apRefObject->m_parentCell, false) && apRefObject->Get3D()) {
+    if (tes_2->IsCellLoaded(apRefObject->pParentCell, false) && apRefObject->Get3D()) {
         ScopedVisualFormType formType(0x5c);
         if (peffect) {
             TESEffectShader* shader = peffect->m_visuals ? peffect->m_visuals->tData_pArtObject : peffect->m_hitShader;
@@ -2956,7 +2956,7 @@ public:
     };
 
     char cTESForm[0x1a];
-    unsigned char eFormType;
+    unsigned char cFormType;
     char cTESObjectREFR[0xdd];
     BGSInventoryList* pInventoryList;
 };
@@ -2986,21 +2986,21 @@ class DisplayInventoryFunctor
 {
 public:
     DisplayInventoryFunctor(TESObjectREFR* apRef, unsigned int auiFlags)
-        : pActor(apRef->eFormType == TESObjectREFR::FORM_TYPE_ACHR ? reinterpret_cast<Actor*>(apRef) : 0), uiFlags(auiFlags)
+        : pActor(apRef->cFormType == TESObjectREFR::FORM_TYPE_ACHR ? reinterpret_cast<Actor*>(apRef) : 0), iFlags(auiFlags)
     {
     }
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem);
 
-    BSString kText;
+    BSString OutfitString;
     Actor* pActor;
-    unsigned int uiFlags;
+    unsigned int iFlags;
 };
 
 // The container lambda: visits the base container's objects through the scratch item.
 struct ContainerObjectVisitor
 {
-    BGSInventoryItem& rScratchItem;
-    DisplayInventoryFunctor& rFunctor;
+    BGSInventoryItem& ritem;
+    DisplayInventoryFunctor& arFunctor;
 };
 
 void TESContainer_ForEachContainerObject_lambda_f9c45120(TESContainer* apContainer, const ContainerObjectVisitor& arFunctor);   // TESContainer::ForEachContainerObject<lambda>
@@ -3102,14 +3102,14 @@ class BSTSmartPointer
 public:
     ~BSTSmartPointer()
     {
-        T* p = pObject;
+        T* p = pPtr;
         if (p && p->DecRef() == 0) {
             ExtraDataList_dtor(p);
             MemoryManager::Instance().Deallocate(p, false);
         }
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 
@@ -3129,7 +3129,7 @@ struct OBJ_REFR
     uint32_t pad0c;
     NiPoint3 location;
     uint32_t pad1c;
-    TESBoundObject* objectReference;
+    TESBoundObject* pObjectReference;
 };
 
 class TESObjectCELL
@@ -3378,40 +3378,40 @@ struct NEW_REFR_DATA
     NEW_REFR_DATA(const NiPoint3& arLocation, const NiPoint3& arDirection, TESBoundObject* apObject, TESObjectCELL* apInterior,
                   TESWorldSpace* apWorld, TESObjectREFR* apReference)
     {
-        location.x = arLocation.x;
-        location.y = arLocation.y;
-        location.z = arLocation.z;
-        direction.x = arDirection.x;
-        direction.y = arDirection.y;
-        direction.z = arDirection.z;
+        kLocation.x = arLocation.x;
+        kLocation.y = arLocation.y;
+        kLocation.z = arLocation.z;
+        kDirection.x = arDirection.x;
+        kDirection.y = arDirection.y;
+        kDirection.z = arDirection.z;
         pObject = apObject;
         pInterior = apInterior;
         pWorld = apWorld;
         pReference = apReference;
-        pPrimitive = 0;
-        pPersistentList = 0;
-        spExtra.pObject = 0;
-        pLinkedRef = 0;
-        uiFormID = 0;
+        pAddPrimitive = 0;
+        pAdditionalData = 0;
+        spExtra.pPtr = 0;
+        pInstanceFilter = 0;
+        pModExtra = 0;
         uiExtraFlags = 0x1000000;
-        bInitScript = true;
+        bInitializeScripts = true;
         bForcePersist = false;
     }
     virtual void PostCreate();
 
-    NiPoint3 location;
-    NiPoint3 direction;
+    NiPoint3 kLocation;
+    NiPoint3 kDirection;
     TESBoundObject* pObject;
     TESObjectCELL* pInterior;
     TESWorldSpace* pWorld;
     TESObjectREFR* pReference;
-    BGSPrimitive* pPrimitive;
-    void* pPersistentList;
+    BGSPrimitive* pAddPrimitive;
+    void* pAdditionalData;
     BSTSmartPointer<ExtraDataList> spExtra;
-    INSTANCE_FILTER* pLinkedRef;
-    uint64_t uiFormID;
+    INSTANCE_FILTER* pInstanceFilter;
+    uint64_t pModExtra;
     uint32_t uiExtraFlags;
-    bool bInitScript;
+    bool bInitializeScripts;
     bool bForcePersist;
 };
 
@@ -3490,7 +3490,7 @@ bool Script::PlaceLeveledActorAtMeFunction(const SCRIPT_PARAMETER* apParameters,
             if (pcell && !pcell->IsInterior())
                 pcell = 0;
 
-            NEW_REFR_DATA refData(spplaceatref->data.location, spplaceatref->data.angle, pActor->data.objectReference, pcell,
+            NEW_REFR_DATA refData(spplaceatref->data.location, spplaceatref->data.angle, pActor->data.pObjectReference, pcell,
                                   spplaceatref->GetWorldspace(), pActor);
             BSTSingletonSDMBase_pinstanceS_TESDataHandler->CreateReferenceAtLocation(refData);
             ScriptUtil_LastCreatedReferenceArray.Add(pActor->GetHandle());
@@ -3524,15 +3524,15 @@ class Script;
 class BSAnimationGraphManager {
 public:
     virtual ~BSAnimationGraphManager();
-    long refCount;
+    long uiRefCount;
 };
 
-struct ManagerPtr {
-    BSAnimationGraphManager* ptr;
-    ~ManagerPtr() {
-        BSAnimationGraphManager* object = ptr;
+struct BSTSmartPointer_BSAnimationGraphManager {
+    BSAnimationGraphManager* pPtr;
+    ~BSTSmartPointer_BSAnimationGraphManager() {
+        BSAnimationGraphManager* object = pPtr;
         if (object) {
-            if (_InterlockedDecrement(&object->refCount) == 0)
+            if (_InterlockedDecrement(&object->uiRefCount) == 0)
                 delete object;
         }
     }
@@ -3544,7 +3544,7 @@ public:
     virtual bool NotifyAnimationGraph(const BSFixedString& arEventName);
     virtual void* Other2();
     virtual void* Other3();
-    virtual bool GetAnimationGraphManager(ManagerPtr& arManager) const;
+    virtual bool GetAnimationGraphManager(BSTSmartPointer_BSAnimationGraphManager& arManager) const;
 };
 
 class TESForm {
@@ -3578,9 +3578,9 @@ struct TargetPtr {
 };
 
 struct RequestIdleFunctor {
-    BSFixedString first;
-    BSFixedString second;
-    TargetPtr target;
+    BSFixedString EventName;
+    BSFixedString AnimFilePath;
+    TargetPtr spManager;
     void* extra;
 };
 
@@ -3616,13 +3616,13 @@ bool Script::SendAnimEvent(const SCRIPT_PARAMETER* apParameters, const char* apC
             if (!apRefObject->SendEvent(BSFixedString(eventNameA)))
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("The event was not processed by the graph.");
         } else if (eventNameA[0]) {
-            ManagerPtr spmanager;
-            spmanager.ptr = 0;
+            BSTSmartPointer_BSAnimationGraphManager spmanager;
+            spmanager.pPtr = 0;
             TESObjectREFR* actor = apRefObject->formType == 0x41 ? apRefObject : 0;
             if (actor && actor->GetAnimationGraphManager(spmanager)) {
                 RequestIdleFunctor request;
-                RequestIdleFunctor_ctor(&request, BSFixedString(eventNameA), BSFixedString(animPathA), &spmanager.ptr);
-                BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(spmanager.ptr, request);
+                RequestIdleFunctor_ctor(&request, BSFixedString(eventNameA), BSFixedString(animPathA), &spmanager.pPtr);
+                BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor(spmanager.pPtr, request);
             }
         }
     }
@@ -3650,16 +3650,16 @@ class BSAnimationGraphManager {
 public:
     virtual ~BSAnimationGraphManager();
     bool IsChannelRegistered(const BSFixedString& arChannelName) const;
-    long refCount;
+    long uiRefCount;
 };
 
-struct ManagerPtr {
-    BSAnimationGraphManager* ptr;
-    BSAnimationGraphManager* operator->() const { return ptr; }
-    ~ManagerPtr() {
-        BSAnimationGraphManager* object = ptr;
+struct BSTSmartPointer_BSAnimationGraphManager {
+    BSAnimationGraphManager* pPtr;
+    BSAnimationGraphManager* operator->() const { return pPtr; }
+    ~BSTSmartPointer_BSAnimationGraphManager() {
+        BSAnimationGraphManager* object = pPtr;
         if (object) {
-            if (_InterlockedDecrement(&object->refCount) == 0)
+            if (_InterlockedDecrement(&object->uiRefCount) == 0)
                 delete object;
         }
     }
@@ -3669,7 +3669,7 @@ class GraphHolder {
 public:
     struct Methods {
         void* other[4];
-        bool (*get)(const GraphHolder*, ManagerPtr&);
+        bool (*get)(const GraphHolder*, BSTSmartPointer_BSAnimationGraphManager&);
     } * methods;
 };
 
@@ -3681,11 +3681,11 @@ public:
 
 namespace {
 struct SetAnimationGraphVarFunctor {
-    BSFixedString varName;
-    char* varVal;
-    char* varValOpt1;
-    char* varValOpt2;
-    bool success;
+    BSFixedString VarName;
+    char* pVarVal;
+    char* pVarValOpt1;
+    char* pVarValOpt2;
+    bool bSuccessful;
 };
 }
 
@@ -3726,8 +3726,8 @@ bool Script::SetAnimGraphVariable(const SCRIPT_PARAMETER* apParameters, const ch
     if (!apRefObject)
         apRefObject = pPlayer_2;
     if (ok && apRefObject) {
-        ManagerPtr spmgr;
-        spmgr.ptr = 0;
+        BSTSmartPointer_BSAnimationGraphManager spmgr;
+        spmgr.pPtr = 0;
         if (apRefObject->holder.methods->get(&apRefObject->holder, spmgr)) {
             if (spmgr->IsChannelRegistered(BSFixedString(varNameA))) {
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Data channel mapped to variable %s. Value not set.", varNameA);
@@ -3736,8 +3736,8 @@ bool Script::SetAnimGraphVariable(const SCRIPT_PARAMETER* apParameters, const ch
                                                               varValOpt2A, false};
                 AnimationSystemUtils::VisithkbGraphFunctor<SetAnimationGraphVarFunctor> visithkbGraphFunctor = {
                     setVarFunctor};
-                BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(spmgr.ptr, visithkbGraphFunctor);
-                if (!setVarFunctor.success)
+                BSAnimationGraphManager_ForEachAnimationGraph_SetAnimationGraphVarFunctor(spmgr.pPtr, visithkbGraphFunctor);
+                if (!setVarFunctor.bSuccessful)
                     BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Could not find variable or variable not using supported type (%s)",
                                              varNameA);
             }
@@ -3903,7 +3903,7 @@ public:
   virtual void v139();
   virtual NiAVObject *Get3D() const;
   char refData[0xb8 - 8];
-  TESObjectCELL *parentCell;
+  TESObjectCELL *pParentCell;
 };
 
 class TES {
@@ -3952,7 +3952,7 @@ bool Script::PlayReferenceEffect(const SCRIPT_PARAMETER *apParameters, const cha
     return false;
   if (!apRefObject)
     apRefObject = pPlayer_2;
-  if (tes_2->IsCellLoaded(apRefObject->parentCell, false) && apRefObject->Get3D() && peffect) {
+  if (tes_2->IsCellLoaded(apRefObject->pParentCell, false) && apRefObject->Get3D() && peffect) {
     MemoryContextScope context(0x5c);
     if (pfacingTarget && !(peffect->uiFlags & 1))
       pfacingTarget = 0;
@@ -4115,9 +4115,9 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID() const;
 
-    TESFileArray* sourceFiles;
-    unsigned int formFlags;
-    unsigned int formID;
+    TESFileArray* SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
 };
 
 
@@ -4128,7 +4128,7 @@ public:
     ~BSFixedString();
 
 private:
-    const char* data;
+    const char* pData;
 };
 
 class ConsoleLog
@@ -4179,7 +4179,7 @@ bool Script::GetGraphVariableFloatFunction(const SCRIPT_PARAMETER* apParameters,
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetGraphVariableFloat >> %0.2f", arReturnValue);
         else if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetGraphVariableFloat: Variable '%s' was not found for ref %s %08X", pstring, apRefObject ? apRefObject->GetFormEditorID() : "None",
-                                     apRefObject ? apRefObject->formID : 0);
+                                     apRefObject ? apRefObject->iFormID : 0);
     }
     else
     {
@@ -4206,19 +4206,19 @@ struct BSAutoReadLock {
 
 
 
-struct ExtraList {
+struct ExtraDataList {
     uint64_t unk00;
-    uint8_t data[0x18];
-    BSReadWriteLock lock;
+    uint8_t ExtraData[0x18];
+    BSReadWriteLock ExtraRWLock;
 };
 
 BSExtraData* BaseExtraList_GetExtraData(void* data, uint8_t type);
 
 struct TESForm {
     uint8_t unk00[0x1a];
-    uint8_t formType;
+    uint8_t cFormType;
     uint8_t unk1b[0xe5];
-    ExtraList* extra;
+    ExtraDataList* spExtraList;
 };
 
 struct Actor : TESForm {
@@ -4228,16 +4228,16 @@ struct Actor : TESForm {
 // Interrupts the form's casting: actors directly, other references through their caster extra data.
 bool Script_InterruptCastFunction(void* apParameters, void* apCompiledParams, TESForm* apRefObject) {
     if (apRefObject) {
-        Actor* actor = apRefObject->formType == 0x41 ? static_cast<Actor*>(apRefObject) : 0;
+        Actor* actor = apRefObject->cFormType == 0x41 ? static_cast<Actor*>(apRefObject) : 0;
         if (actor) {
             actor->InterruptCast(0);
             return true;
         }
-        ExtraList* list = apRefObject->extra;
+        ExtraDataList* list = apRefObject->spExtraList;
         BSExtraData* data;
         {
-            BSAutoReadLock guard(&list->lock);
-            data = BaseExtraList_GetExtraData(list->data, EXTRA_MAGICCASTER);
+            BSAutoReadLock guard(&list->ExtraRWLock);
+            data = BaseExtraList_GetExtraData(list->ExtraData, EXTRA_MAGICCASTER);
         }
         MagicCaster* pcaster = dynamic_cast<MagicCaster*>(data);
         if (pcaster) {
@@ -4266,17 +4266,17 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : pObject(0) {}
-    NiPointer(NiPointer&& rhs) : pObject(rhs.pObject) { rhs.pObject = 0; }
+    NiPointer() : m_pObject(0) {}
+    NiPointer(NiPointer&& rhs) : m_pObject(rhs.m_pObject) { rhs.m_pObject = 0; }
     ~NiPointer()
     {
-        if (pObject)
-            pObject->DecRefCount();
+        if (m_pObject)
+            m_pObject->DecRefCount();
     }
-    operator T*() const { return pObject; }
-    T* operator->() const { return pObject; }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
 
-    T* pObject;
+    T* m_pObject;
 };
 
 template <unsigned int A, unsigned int B>
@@ -4516,7 +4516,7 @@ public:
 
     BSExtraData* pNext;                    // 0x08
     void* unk10;                    // 0x10
-    unsigned int formID;            // 0x18
+    unsigned int iID;            // 0x18
 };
 
 class ExtraDataList
@@ -4537,7 +4537,7 @@ template <class T, class RefCountPolicy>
 class BSTSmartPointer
 {
 public:
-    T* pData;                       // 0x00
+    T* pPtr;                       // 0x00
 };
 
 // What ForEachExtraList applies to every stack of the item.
@@ -4568,8 +4568,8 @@ public:
     public:
         void* unk00;                // 0x00
         void* unk08;                // 0x08
-        Stack* pNext;               // 0x10
-        ExtraDataList* pExtraList;  // 0x18
+        Stack* spNextStack;               // 0x10
+        ExtraDataList* spExtra;  // 0x18
     };
 
     TESBoundObject* pObject;        // 0x00
@@ -4583,7 +4583,7 @@ public:
 template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<DisplayInventoryFunctor>(DisplayInventoryFunctor& arFunctor) const
 {
-    const Stack* pStack = spStackData.pData;
+    const Stack* pStack = spStackData.pPtr;
     // Q14: a loop-carried end flag keeps the loop head-tested, as in the game's code.
     bool bDone = false;
     while (!bDone)
@@ -4593,11 +4593,11 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<DisplayInventoryFu
             bDone = true;
             break;
         }
-        ExtraOutfitItem* pOutfit = pStack->pExtraList->GetOutfitItem();
+        ExtraOutfitItem* pOutfit = pStack->spExtra->GetOutfitItem();
         arFunctor.OutfitString.Set(BSFixedString::QEmptyString().QString(), 0);
         if (pOutfit)
         {
-            TESForm* pForm = TESForm_GetFormByNumericID(pOutfit->formID);
+            TESForm* pForm = TESForm_GetFormByNumericID(pOutfit->iID);
             if (pForm)
             {
                 unsigned int formID = pForm->iFormID;
@@ -4605,10 +4605,10 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<DisplayInventoryFu
             }
             else
             {
-                arFunctor.OutfitString.SPrintF(" - Outfit 'MISSING (%08X)'", pOutfit->formID);
+                arFunctor.OutfitString.SPrintF(" - Outfit 'MISSING (%08X)'", pOutfit->iID);
             }
         }
-        pStack = pStack->pNext;
+        pStack = pStack->spNextStack;
     }
     return BSContainer::kContinue;
 }
@@ -4626,8 +4626,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -4664,8 +4664,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_f9c45120(manager, &pair);
         }
     }
@@ -4684,8 +4684,8 @@ struct BGSInventoryList {
     BSReadWriteLock RWLock;
 };
 struct Pair {
-    void* first;
-    void* second;
+    void* ritem;
+    void* arFunctor;
 };
 struct TESObjectREFR {
     char pad_00[0xf8];
@@ -4722,8 +4722,8 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         Manager* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = arFunctor;
+            pair.ritem = BGSInventoryItem_GetScratchItem();
+            pair.arFunctor = arFunctor;
             TESContainer_ForEachContainerObject_lambda_79ff84d7(manager, &pair);
         }
     }
@@ -4743,12 +4743,12 @@ enum FormType { ArmorForm = 0x1d, WeaponForm = 0x2b };
 class TESFileArray;
 struct TESForm {
   FormMethods *methods;
-  TESFileArray* sourceFiles;
-  unsigned formFlags;
-  unsigned id;
-  unsigned short inGameFormFlags;
-  unsigned char type;
-  FormType getType() const { return static_cast<FormType>(type); }
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags;
+  unsigned iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
+  FormType getType() const { return static_cast<FormType>(cFormType); }
 };
 struct ArmorAddon {
   unsigned short index;
@@ -4765,7 +4765,7 @@ struct TESObjectARMO : TESForm {
 };
 struct TBO_InstanceData {
   virtual ~TBO_InstanceData();
-  long references;
+  long uiRefCount;
 };
 struct StackMethods;
 struct Stack {
@@ -4776,15 +4776,15 @@ struct Stack {
 };
 extern TBO_InstanceData *ExtraDataList_GetInstanceData(ExtraDataList *);
 struct BGSObjectInstance {
-  TESForm *base;
-  TBO_InstanceData *data;
+  TESForm *pObject;
+  TBO_InstanceData *spInstanceData;
   void BGSObjectInstance_ctor_TESForm(TESForm *, TBO_InstanceData *);
   BGSObjectInstance(TESForm *object, ExtraDataList *extra) {
     BGSObjectInstance_ctor_TESForm(object, ExtraDataList_GetInstanceData(extra));
   }
   ~BGSObjectInstance() {
-    TBO_InstanceData *held = data;
-    if (held && !_InterlockedDecrement(&held->references))
+    TBO_InstanceData *held = spInstanceData;
+    if (held && !_InterlockedDecrement(&held->uiRefCount))
       delete held;
   }
 };
@@ -4794,11 +4794,11 @@ struct WornLabels {
   BGSInventoryItem *entry;
   char *buffer;
 };
-struct InventoryReport {
-  const char *outfit;
-  unsigned short outfitLength, outfitCapacity;
-  Actor *actor;
-  int detail;
+struct DisplayInventoryFunctor {
+  const char *OutfitString_pString;
+  unsigned short OutfitString_sLen, OutfitString_sMaxLen;
+  Actor *pActor;
+  int iFlags;
 };
 struct Console {
   void ConsoleLog_PrintLine(const char *, ...);
@@ -4806,16 +4806,16 @@ struct Console {
 extern Console *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern const char *TESFullName_GetFullName_TESForm(TESForm *);
 struct BGSInventoryItem {
-  TESForm *object;
-  Stack *stack;
-  void ForEachExtraList(InventoryReport *);
+  TESForm *pObject;
+  Stack *spStackData;
+  void ForEachExtraList(DisplayInventoryFunctor *);
   void ForEachStack(WornLabels &);
   bool IsAnyStackFlagged(unsigned);
   unsigned SumStackCounts();
   const char *name() const throw() {
-    return object->methods->editorIDLength(object)
-               ? object->methods->editorID(object)
-               : TESFullName_GetFullName_TESForm(object);
+    return pObject->methods->editorIDLength(pObject)
+               ? pObject->methods->editorID(pObject)
+               : TESFullName_GetFullName_TESForm(pObject);
   }
 };
 
@@ -4826,13 +4826,13 @@ struct InventoryLine {
   const char *outfit;
   unsigned id;
   const char *lock;
-  InventoryLine(InventoryReport *report, BGSInventoryItem *entry,
+  InventoryLine(DisplayInventoryFunctor *report, BGSInventoryItem *entry,
                 const char *displayName, const char *equip) throw() {
     equipment = equip;
     name = displayName;
     console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-    outfit = report->outfit ? report->outfit : "";
-    id = entry->object->id;
+    outfit = report->OutfitString_pString ? report->OutfitString_pString : "";
+    id = entry->pObject->iFormID;
     lock = entry->IsAnyStackFlagged(3) ? " - LOCKED" : "";
   }
   void print(BGSInventoryItem *entry, const char *prefix, const char *label,
@@ -4847,28 +4847,28 @@ struct InventoryLine {
                            worn, equipment, outfit, lock);
   }
 };
-int DisplayInventoryFunctor_operator_call(InventoryReport *report, BGSInventoryItem *entry) {
-  if (entry->object) {
+int DisplayInventoryFunctor_operator_call(DisplayInventoryFunctor *report, BGSInventoryItem *entry) {
+  if (entry->pObject) {
     entry->ForEachExtraList(report);
     char pequipped[260] = {};
     char pplayable[16] = {};
     char prefix[8] = {};
     WornLabels labels = {entry, pequipped};
     entry->ForEachStack(labels);
-    TESForm *base = entry->object;
+    TESForm *base = entry->pObject;
     switch (base->getType()) {
     case ArmorForm: {
       InventoryLine(report, entry, entry->name(), 0)
           .print(entry, prefix, pplayable, pequipped);
-      TESObjectARMO *armor = static_cast<TESObjectARMO *>(entry->object);
-      if (armor && report->detail > 0) {
+      TESObjectARMO *armor = static_cast<TESObjectARMO *>(entry->pObject);
+      if (armor && report->iFlags > 0) {
         for (unsigned i = 0; i < armor->modelArray.size; ++i) {
           TESForm *part = armor->modelArray[i].addon;
           if (part) {
             const char *id = part->methods->editorIDLength(part)
                                  ? part->methods->editorID(part)
                                  : "BAD EDITOR ID";
-            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("  ---> %s (%08X)", id, part->id);
+            BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("  ---> %s (%08X)", id, part->iFormID);
           }
         }
       }
@@ -4878,9 +4878,9 @@ int DisplayInventoryFunctor_operator_call(InventoryReport *report, BGSInventoryI
       // Keep the instance data alive until the line has been printed.
       InventoryLine(
           report, entry, entry->name(),
-          report->actor &&
-                  !Actor_CanUseWeapon(report->actor,
-                                 BGSObjectInstance(base, entry->stack->spExtra),
+          report->pActor &&
+                  !Actor_CanUseWeapon(report->pActor,
+                                 BGSObjectInstance(base, entry->spStackData->spExtra),
                                  true)
               ? " [CANNOT EQUIP]"
               : "")
@@ -4987,20 +4987,20 @@ struct ModifyMapMarkerFunctor
 {
     BSContainer::ForEachResult ModifyMapMarkerFunctor_operator_call(TESForm* apForm);
 
-    BSScrapArray<ObjectRefHandle> kMarkers;
-    int iOnlyIfNotHidden;
-    int iVisible;
-    int iCanTravel;
+    BSScrapArray<ObjectRefHandle> MarkersA;
+    int iShowAll;
+    int iTurnOn;
+    int iEnableTravel;
 };
 
 BSContainer::ForEachResult ModifyMapMarkerFunctor::ModifyMapMarkerFunctor_operator_call(TESForm* apForm)
 {
     TESWorldSpace* pWorld = static_cast<TESWorldSpace*>(apForm);
-    kMarkers.Free();
-    pWorld->BuildMapMarkerList(kMarkers, false);
-    BSScrapArray<ObjectRefHandle>::iterator itBegin = kMarkers.begin();
+    MarkersA.Free();
+    pWorld->BuildMapMarkerList(MarkersA, false);
+    BSScrapArray<ObjectRefHandle>::iterator itBegin = MarkersA.begin();
     BSScrapArray<ObjectRefHandle>::iterator& rIt = itBegin;
-    for (BSScrapArray<ObjectRefHandle>::iterator itEnd = kMarkers.end(); rIt != itEnd; ++rIt)
+    for (BSScrapArray<ObjectRefHandle>::iterator itEnd = MarkersA.end(); rIt != itEnd; ++rIt)
     {
         ObjectRefHandle it = *rIt;
         NiPointer<TESObjectREFR> spref;
@@ -5008,9 +5008,9 @@ BSContainer::ForEachResult ModifyMapMarkerFunctor::ModifyMapMarkerFunctor_operat
         if (spref)
         {
             MapMarkerData* pdata = spref->GetMapMarkerData();
-            if (pdata && (!iOnlyIfNotHidden || !pdata->GetHidden()))
+            if (pdata && (!iShowAll || !pdata->GetHidden()))
             {
-                if (!iVisible)
+                if (!iTurnOn)
                 {
                     pdata->SetVisible(false);
                     pdata->SetTravelLoc(false);
@@ -5020,11 +5020,11 @@ BSContainer::ForEachResult ModifyMapMarkerFunctor::ModifyMapMarkerFunctor_operat
                     pdata->SetVisible(true);
                     if (!pdata->GetTravelLoc())
                     {
-                        pdata->SetTravelLoc(iCanTravel != 0);
+                        pdata->SetTravelLoc(iEnableTravel != 0);
                     }
                 }
                 spref->AddChange(0x80000000);
-                TravelMarkerStateChange::NotifyOfChange(it, pdata, 0, iVisible != 0);
+                TravelMarkerStateChange::NotifyOfChange(it, pdata, 0, iTurnOn != 0);
             }
         }
     }
@@ -5067,12 +5067,12 @@ namespace BSAnimGraphVisit
     class BShkbVisitor
     {
     public:
-        BShkbVisitor() : pCharacter(0), uiDepth(0) {}
+        BShkbVisitor() : pCharacter(0), ChildFlags(0) {}
         virtual ~BShkbVisitor();
         virtual BSVisitControl TraverseAnimationGraphNodes(hkbNode* apNode);
 
         hkbCharacter* pCharacter;
-        unsigned int uiDepth;
+        unsigned int ChildFlags;
     };
 }
 
@@ -5120,12 +5120,12 @@ namespace
 {
 struct GraphVarTypeQuery : public BSAnimGraphVisit::BShkbVisitor
 {
-    GraphVarTypeQuery(const char* apName) : eType(hkbVariableInfo::VARIABLE_TYPE_INVALID), pName(apName) {}
+    GraphVarTypeQuery(const char* apName) : TypeInfo(hkbVariableInfo::VARIABLE_TYPE_INVALID), pVarName(apName) {}
     virtual BSAnimGraphVisit::BSVisitControl TraverseAnimationGraphNodes(hkbNode* apNode);
 
 
-    hkbVariableInfo::VariableType eType;
-    const char* pName;
+    hkbVariableInfo::VariableType TypeInfo;
+    const char* pVarName;
 };
 }
 
@@ -5133,42 +5133,42 @@ struct SetAnimationGraphVarFunctor
 {
     BSContainer::ForEachResult SetAnimationGraphVarFunctor_operator_call(BShkbAnimationGraph& arhkbGraph);
 
-    BSFixedString sVariable;
+    BSFixedString VarName;
     const char* pValueA[3];
-    bool bSuccess;
+    bool bSuccessful;
 };
 
 BSContainer::ForEachResult SetAnimationGraphVarFunctor::SetAnimationGraphVarFunctor_operator_call(BShkbAnimationGraph& arhkbGraph)
 {
-    GraphVarTypeQuery varType(sVariable.QString());
+    GraphVarTypeQuery varType(VarName.QString());
     arhkbGraph.VisitGraph(varType);
 
     bool bResult;
-    switch (varType.eType)
+    switch (varType.TypeInfo)
     {
     case hkbVariableInfo::VARIABLE_TYPE_BOOL:
-        bResult = arhkbGraph.SetVariableBool(sVariable, atoi(pValueA[0]) != 0);
+        bResult = arhkbGraph.SetVariableBool(VarName, atoi(pValueA[0]) != 0);
         break;
     case hkbVariableInfo::VARIABLE_TYPE_INT8:
     case hkbVariableInfo::VARIABLE_TYPE_INT16:
     case hkbVariableInfo::VARIABLE_TYPE_INT32:
-        bResult = arhkbGraph.SetVariableInt(sVariable, atoi(pValueA[0]));
+        bResult = arhkbGraph.SetVariableInt(VarName, atoi(pValueA[0]));
         break;
     case hkbVariableInfo::VARIABLE_TYPE_REAL:
-        bResult = arhkbGraph.SetVariableFloat(sVariable, (float)atof(pValueA[0]));
+        bResult = arhkbGraph.SetVariableFloat(VarName, (float)atof(pValueA[0]));
         break;
     case hkbVariableInfo::VARIABLE_TYPE_VECTOR3:
     case hkbVariableInfo::VARIABLE_TYPE_VECTOR4:
     case hkbVariableInfo::VARIABLE_TYPE_QUATERNION:
         {
             NiPoint3 vector((float)atof(pValueA[0]), (float)atof(pValueA[1]), (float)atof(pValueA[2]));
-            bResult = arhkbGraph.SetVariableVector(sVariable, vector);
+            bResult = arhkbGraph.SetVariableVector(VarName, vector);
         }
         break;
     default:
         return BSContainer::kContinue;
     }
-    bSuccess = bResult || bSuccess;
+    bSuccessful = bResult || bSuccessful;
     return BSContainer::kContinue;
 }
 }   // namespace ns_SetAnimationGraphVarFunctor_operator_call

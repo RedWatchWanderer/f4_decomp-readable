@@ -70,8 +70,8 @@ struct hkbBlendingTransitionEffect
     char m_base[0xc0];
     __m128 m_vectors[6];
     hkQsTransformf* m_characterPoseAtBeginningOfTransition;
-    int m_poseSize;
-    int m_poseCapacityAndFlags;
+    int m_characterPoseAtBeginningOfTransition_m_size;
+    int m_characterPoseAtBeginningOfTransition_m_capacityAndFlags;
     float m_timeRemaining;
     float m_timeInTransition;
     char m_toGeneratorSelfTranstitionMode;
@@ -84,8 +84,8 @@ struct hkbBlendingTransitionEffectInternalState : hkReferencedObject
 {
     __m128 m_vectors[6];
     hkQsTransformf* m_characterPoseAtBeginningOfTransition;
-    int m_poseSize;
-    int m_poseCapacityAndFlags;
+    int m_characterPoseAtBeginningOfTransition_m_size;
+    int m_characterPoseAtBeginningOfTransition_m_capacityAndFlags;
     float m_timeRemaining;
     float m_timeInTransition;
     char m_toGeneratorSelfTranstitionMode;
@@ -104,22 +104,22 @@ void hkbBlendingTransitionEffect_getInternalState(const hkbBlendingTransitionEff
     for (int i = 0; i < 6; ++i)
         out.m_vectors[i] = thisPtr->m_vectors[i];
 
-    int capacityAndFlags = out.m_poseCapacityAndFlags;
+    int capacityAndFlags = out.m_characterPoseAtBeginningOfTransition_m_capacityAndFlags;
     int capacity = capacityAndFlags & 0x3fffffff;
-    if (capacity < thisPtr->m_poseSize)
+    if (capacity < thisPtr->m_characterPoseAtBeginningOfTransition_m_size)
     {
         if (capacityAndFlags >= 0)
             hkContainerHeapAllocator_s_alloc.m_vtable->bufFree(&hkContainerHeapAllocator_s_alloc,
                                              out.m_characterPoseAtBeginningOfTransition,
                                              capacity * 48);
-        int byteSize = thisPtr->m_poseSize * 48;
+        int byteSize = thisPtr->m_characterPoseAtBeginningOfTransition_m_size * 48;
         out.m_characterPoseAtBeginningOfTransition =
             (hkQsTransformf*)hkContainerHeapAllocator_s_alloc.m_vtable->bufAlloc(&hkContainerHeapAllocator_s_alloc, &byteSize);
-        out.m_poseCapacityAndFlags = byteSize / 48;
+        out.m_characterPoseAtBeginningOfTransition_m_capacityAndFlags = byteSize / 48;
     }
 
-    int count = thisPtr->m_poseSize;
-    out.m_poseSize = count;
+    int count = thisPtr->m_characterPoseAtBeginningOfTransition_m_size;
+    out.m_characterPoseAtBeginningOfTransition_m_size = count;
     hkQsTransformf* destination = out.m_characterPoseAtBeginningOfTransition;
     hkQsTransformf* source = thisPtr->m_characterPoseAtBeginningOfTransition;
     __int64 remaining = count;

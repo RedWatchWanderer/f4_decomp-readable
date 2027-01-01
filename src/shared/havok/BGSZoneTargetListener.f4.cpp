@@ -125,7 +125,7 @@ public:
     hkUint16 m_maxTimDistance;
     hkUint16 m_maxContactDistance;
     hkUint32 m_indexIntoActiveListOrDeactivatedIslandId;
-    hkUint64 uiUnknown80;
+    hkUint64 m_motionToBodyRotation;
     hkUint64 m_userData;
 };
 
@@ -135,7 +135,7 @@ public:
 class hknpMaterialLibrary
 {
 public:
-    hkUint64 uiUnknown00, uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20;
+    hkUint64 uiUnknown00, uiUnknown08, m_materialAddedSignal, m_materialModifiedSignal, m_materialRemovedSignal;
     hknpMaterial* m_entries;
 };
 
@@ -221,8 +221,8 @@ public:
     virtual ~bhkTTNode();
     hkUint64 uiUnknown08;
     bhkTTNode* pNext;
-    hknpBodyId bodyId;
-    T hObject;
+    hknpBodyId BodyId;
+    T hRef;
 };
 
 // src: PDB 1.10.155 (class and members)
@@ -247,7 +247,7 @@ public:
     ZoneEntry* GetZoneEntry(hknpBodyId aZoneBodyId)
     {
         ZoneEntry* pZone = this;
-        while (pZone && pZone->bodyId != aZoneBodyId)
+        while (pZone && pZone->BodyId != aZoneBodyId)
             pZone = pZone->QNextEntry();
         return pZone;
     }
@@ -315,7 +315,7 @@ ZoneEntry* BGSZoneTargetListener::AddZoneTargetPair(const hknpBSWorld& arWorld, 
 
     if (pt) {
         pt->PositionAtHit = arPoint.m_position;
-        const hknpBody& rZoneBody = arWorld.getBody(pZone->bodyId);
+        const hknpBody& rZoneBody = arWorld.getBody(pZone->BodyId);
         hkVector4f kVelocity;
         if (!arWorld.getMaterialLibrary()->m_entries[rZoneBody.m_materialId].m_triggerType) {
             kVelocity = arWorld.getMotion(rZoneBody.m_motionId).m_linearVelocity;

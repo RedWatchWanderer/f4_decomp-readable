@@ -46,7 +46,7 @@ inline void* AllocateAligned(size_t size, uint32_t alignment)
 }
 
 // NiTArray<ImageSpaceTexture*>: the element setter is inline.
-struct ImageSpaceTextureArray
+struct NiTPrimitiveArray_ImageSpaceTexture_ptr
 {
     void* vtable;
     ImageSpaceTexture** m_pBase;
@@ -72,12 +72,12 @@ struct ImageSpaceEffectHUDGlass
 {
     void** vtable;
     uint8_t effectData[0x38];
-    ImageSpaceTextureArray textures;
+    NiTPrimitiveArray_ImageSpaceTexture_ptr pTextures;
     uint8_t effectState[0x50];
     bool bIsActive;
     uint8_t unkA9[7];
     bool bClearMode;
-    uint32_t uiCurrentGeometry;
+    uint32_t uiCurrentGeoemtry;
     BSDynamicTriShape* pGeometry[5];
     BSDynamicTriShape* pClearGeometry[5];
     const void* pUIShaderFXInfoArray;
@@ -85,7 +85,7 @@ struct ImageSpaceEffectHUDGlass
 };
 
 void ImageSpaceEffect_ctor(ImageSpaceEffectHUDGlass* effect);
-void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(ImageSpaceTextureArray* textures, uint32_t size);
+void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(NiTPrimitiveArray_ImageSpaceTexture_ptr* textures, uint32_t size);
 void ImageSpaceTexture_SetTextureRenderTarget(ImageSpaceTexture* texture, uint32_t format);
 void ImageSpaceEffect_SetEffectCount(ImageSpaceEffectHUDGlass* effect, int32_t count);
 BSDynamicTriShape* BSDynamicTriShape_ctor_uint64(void* memory, uint64_t vertexDesc, uint32_t vertexCount, uint32_t triangleCount, uint32_t dataSize);
@@ -107,11 +107,11 @@ ImageSpaceEffectHUDGlass* ImageSpaceEffectHUDGlass_ctor(ImageSpaceEffectHUDGlass
     effect->pUIShaderFXInfoArray = 0;
     effect->UsedQuads = false;
 
-    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->textures, 4);
+    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&effect->pTextures, 4);
     ImageSpaceTexture_SetTextureRenderTarget(&Blur1Tex, 0x18);
     ImageSpaceTexture_SetTextureRenderTarget(&Blur2Tex, 0x19);
-    effect->textures.SetAt(2, &Blur1Tex);
-    effect->textures.SetAt(3, &Blur2Tex);
+    effect->pTextures.SetAt(2, &Blur1Tex);
+    effect->pTextures.SetAt(3, &Blur2Tex);
     ImageSpaceEffect_SetEffectCount(effect, 8);
 
     const uint64_t vertexDesc = 0x840000002000030ull;
@@ -124,7 +124,7 @@ ImageSpaceEffectHUDGlass* ImageSpaceEffectHUDGlass_ctor(ImageSpaceEffectHUDGlass
 
     effect->bIsActive = false;
     effect->bClearMode = false;
-    effect->uiCurrentGeometry = 0;
+    effect->uiCurrentGeoemtry = 0;
     return effect;
 }
 }   // namespace ns_ImageSpaceEffectHUDGlass_ctor
@@ -207,7 +207,7 @@ struct ImageSpaceEffect;
 struct ImageSpaceShaderParam;
 
 // NiTArray<ImageSpaceEffect *>  // src: PDB 1.10.155
-struct EffectArray {
+struct NiTPrimitiveArray_ImageSpaceEffect_ptr {
     void* vftable;              // 0x00
     ImageSpaceEffect** m_pBase; // 0x08
     unsigned short m_usMaxSize; // 0x10
@@ -230,7 +230,7 @@ struct ParamArray {
 struct ImageSpaceEffect {
     void* vftable;             // 0x00
     char pad[0x08];            // 0x08
-    EffectArray pEffectList;   // 0x10
+    NiTPrimitiveArray_ImageSpaceEffect_ptr pEffectList;   // 0x10
     ParamArray pEffectParamList; // 0x28
     ParamArray pTextures;      // 0x40
     char tail[0x58];           // 0x58
@@ -249,7 +249,7 @@ struct EffectConstants {
 // ImageSpaceManager  // src: PDB 1.10.155
 struct ImageSpaceManager {
     char pad0[0x10];          // 0x00
-    EffectArray pEffectList;  // 0x10
+    NiTPrimitiveArray_ImageSpaceEffect_ptr pEffectList;  // 0x10
     char tail[0x100];         // 0x28
 };
 
@@ -414,9 +414,9 @@ struct ImageSpaceEffect
     bool bParamsChanged;                                  // 0x09
     char pad_000A[6];                                     // 0x0A
     void* pEffectList_vtbl;                               // 0x10
-    ImageSpaceEffect** pEffectList_base;                  // 0x18
+    ImageSpaceEffect** pEffectList_m_pBase;                  // 0x18
     char pad_0020[0x10];                                  // 0x20
-    ImageSpaceEffectParam** pEffectParamList_base;        // 0x30
+    ImageSpaceEffectParam** pEffectParamList_m_pBase;        // 0x30
     char pad_0038[0x78];                                  // 0x38
 };
 
@@ -478,7 +478,7 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
             }
         }
 
-        ImageSpaceEffect* effect = this->pEffectList_base[7];
+        ImageSpaceEffect* effect = this->pEffectList_m_pBase[7];
         BSGraphics::RendererShadowState* shadowState;
         if (BSGraphics_pCurContext != nullptr)
             shadowState = &BSGraphics_pCurContext->ShadowState;
@@ -491,7 +491,7 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
             shadowState->eRasterStateCullMode = BSGraphics::RASTER_STATE_CULL_MODE_NONE;
         }
 
-        effect->Render(shape, this->pEffectParamList_base[7]);
+        effect->Render(shape, this->pEffectParamList_m_pBase[7]);
 
         if (BSGraphics_pCurContext != nullptr)
             shadowState = &BSGraphics_pCurContext->ShadowState;
@@ -514,7 +514,7 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
         {
             ImageSpaceEffect_ApplyEffectTextures(this, i);
 
-            ImageSpaceEffect* effect = this->pEffectList_base[i];
+            ImageSpaceEffect* effect = this->pEffectList_m_pBase[i];
 
             BSGraphics::RendererShadowState* shadowState;
             if (BSGraphics_pCurContext != nullptr)
@@ -538,7 +538,7 @@ void ImageSpaceEffectHUDGlass::Render(BSDynamicTriShape* apGeometry, ImageSpaceE
                 renderGeo = this->pClearGeometry[this->uiCurrentGeoemtry];
             }
 
-            effect->Render(renderGeo, this->pEffectParamList_base[i]);
+            effect->Render(renderGeo, this->pEffectParamList_m_pBase[i]);
 
             if (BSGraphics_pCurContext != nullptr)
                 shadowState = &BSGraphics_pCurContext->ShadowState;
@@ -615,11 +615,11 @@ bool ImageSpaceEffectHUDGlass::UpdateParams(ImageSpaceEffectParam* apParam)
 
 // @f4 0x1428d6ff0  bsshader/ImageSpaceEffectHUDGlass.cpp:158
 namespace ns_ImageSpaceEffectHUDGlass_UpdateGeometry {
-struct ScreenElement {
-  float bounds[4];
+struct UIShaderFXInfo {
+  float RenderQuad[4];
   float parameters[8];
-  float red, green, blue, alpha;
-  unsigned mode, flags;
+  float ShaderFX_ColorMultipliers_r, ShaderFX_ColorMultipliers_g, ShaderFX_ColorMultipliers_b, ShaderFX_ColorMultipliers_a;
+  unsigned ShaderFX_ColorBrightness, ShaderFX_EnabledStates;
   unsigned trailing[2];
   static unsigned channel(float value) {
     return static_cast<unsigned>(value * 255.0f);
@@ -631,17 +631,17 @@ struct ScreenElement {
     return (((ab << 8) | g) << 8) | r;
   }
   unsigned packedColor() const {
-    return hasAlpha() ? finishColor(((channel(alpha) << 8) | byteValue(blue)),
-                                    byteValue(green), byteValue(red))
-                      : finishColor((0xffffff00u | channel(blue)),
-                                    byteValue(green), byteValue(red));
+    return hasAlpha() ? finishColor(((channel(ShaderFX_ColorMultipliers_a) << 8) | byteValue(ShaderFX_ColorMultipliers_b)),
+                                    byteValue(ShaderFX_ColorMultipliers_g), byteValue(ShaderFX_ColorMultipliers_r))
+                      : finishColor((0xffffff00u | channel(ShaderFX_ColorMultipliers_b)),
+                                    byteValue(ShaderFX_ColorMultipliers_g), byteValue(ShaderFX_ColorMultipliers_r));
   }
 
-  bool hasAlpha() const { return ((flags >> 3) & 1) != 0; }
+  bool hasAlpha() const { return ((ShaderFX_EnabledStates >> 3) & 1) != 0; }
 };
 
 struct ScreenElements {
-  ScreenElement *data;
+  UIShaderFXInfo *data;
   unsigned capacity;
   unsigned allocatorState;
   unsigned size;
@@ -700,7 +700,7 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(ImageSpaceEffectHUDGlass *pass, BSD
       b49909_warnOnce = elements->size > 256 ? false : b49909_warnOnce;
     __m128 enlargedQuads[256];
     for (unsigned i = 0; i < count; ++i)
-      enlargedQuads[i] = _mm_add_ps(_mm_loadu_ps(elements->data[i].bounds), offset);
+      enlargedQuads[i] = _mm_add_ps(_mm_loadu_ps(elements->data[i].RenderQuad), offset);
 
     apGeom->TriangleCount = count * 2 < 2 ? 2 : count * 2;
     QuadVertex *vertices = BSDynamicTriShape_LockDynamicData(apGeom);
@@ -714,7 +714,7 @@ bool ImageSpaceEffectHUDGlass_UpdateGeometry(ImageSpaceEffectHUDGlass *pass, BSD
         unsigned short right = DirectX_PackedVector_XMConvertFloatToHalf(clip.m128_f32[1]);
         unsigned short top = DirectX_PackedVector_XMConvertFloatToHalf(clip.m128_f32[2]);
         unsigned short bottom = DirectX_PackedVector_XMConvertFloatToHalf(clip.m128_f32[3]);
-        const ScreenElement &element = pass->pUIShaderFXInfoArray->data[i];
+        const UIShaderFXInfo &element = pass->pUIShaderFXInfoArray->data[i];
         unsigned color = element.packedColor();
         vertices->set(left, bottom, static_cast<unsigned short>(one), color);
         ++vertices;
@@ -800,12 +800,12 @@ struct ShaderBufferLayout {
 };
 
 struct ShaderBufferSlot {
-    GpuBuffer* buffer;
-    float* constants;
+    GpuBuffer* pBuffer;
+    float* pData;
 
     float* GetParameter(uint8_t index, float* fallback)
     {
-        return index != UINT8_MAX ? constants + index : fallback;
+        return index != UINT8_MAX ? pData + index : fallback;
     }
 };
 
@@ -871,10 +871,10 @@ void BSImagespaceShaderHUDGlassCopy::SetupGeometry(uint32_t)
     ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
     ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
-    if (slot->buffer) {
+    if (slot->pBuffer) {
         MappedResource mapped;
-        BSGraphics_pContext->Map(slot->buffer, mapped);
-        slot->constants = static_cast<float*>(mapped.data);
+        BSGraphics_pContext->Map(slot->pBuffer, mapped);
+        slot->pData = static_cast<float*>(mapped.data);
     }
 
     float* fallback = &BSGraphics_Renderer_GetShaderConstantPointer_tmp_2.x;
@@ -892,15 +892,15 @@ void BSImagespaceShaderHUDGlassCopy::SetupGeometry(uint32_t)
     GetTextureStage().SetDepthStencilMode(0x1e, 0);
 
     BSGraphics_CheckCurrentThread();
-    if (slot->buffer)
-        BSGraphics_pContext->Unmap(slot->buffer);
+    if (slot->pBuffer)
+        BSGraphics_pContext->Unmap(slot->pBuffer);
 
     BSGraphics_CheckCurrentThread();
     const uint32_t constantBufferSlot = 2;
     GpuBuffer*& binding = GetTextureStage().GetPixelConstantBuffer(constantBufferSlot);
-    if (slot->buffer != binding) {
-        BSGraphics_pContext->BindPixelConstantBuffer(constantBufferSlot, &slot->buffer);
-        binding = slot->buffer;
+    if (slot->pBuffer != binding) {
+        BSGraphics_pContext->BindPixelConstantBuffer(constantBufferSlot, &slot->pBuffer);
+        binding = slot->pBuffer;
     }
     GetTextureStage().SetFilterMode(0, 1);
     BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(&BSGraphics_gRenderTargetManager, 0, BSShaderManager_St_uiPipboyScreenTarget, 0);

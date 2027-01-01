@@ -36,18 +36,18 @@ public:
 typedef unsigned __int64 BitWord;
 class BSBitReader {
 public:
-  const BitWord *words;
-  size_t bitOffset;
+  const BitWord *pPtr;
+  size_t uiBitOffset;
   BSBitReader(const void *start, size_t offset)
-      : words(static_cast<const BitWord *>(start) + (offset >> 6)),
-        bitOffset(offset & 63) {}
+      : pPtr(static_cast<const BitWord *>(start) + (offset >> 6)),
+        uiBitOffset(offset & 63) {}
   BitWord Read(unsigned width) {
-    const size_t end = bitOffset + width;
-    BitWord value = words[0] >> bitOffset;
+    const size_t end = uiBitOffset + width;
+    BitWord value = pPtr[0] >> uiBitOffset;
     if (end > 64)
-      value += words[1] << (64 - bitOffset);
-    bitOffset = end & 63;
-    words += end >> 6;
+      value += pPtr[1] << (64 - uiBitOffset);
+    uiBitOffset = end & 63;
+    pPtr += end >> 6;
     return value & ((BitWord(1) << width) - 1);
   }
 };
@@ -115,8 +115,8 @@ public:
 
 class Variable {
 public:
-  size_t type;
-  size_t value;
+  size_t VarType;
+  size_t uiValue;
   Variable &operator=(const Variable &other);
 };
 class IVirtualMachine {
@@ -135,9 +135,9 @@ public:
 class StackFrame {
 public:
   char pad0[0x10];
-  SmartPtr<Object> spSelf;
+  SmartPtr<Object> pOwningFunction;
   void *pad1;
-  unsigned uiInstructionPointer;
+  unsigned uiIP;
   Variable kSelf;
 };
 struct ScrapArray {
@@ -201,9 +201,9 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
                                       Variable &arkSelf,
                                       ScrapArray &arkArguments) const {
   bool bresult = false;
-  if (pTopFrame->uiInstructionPointer < uiInstructionDataBitCount) {
+  if (pTopFrame->uiIP < uiInstructionDataBitCount) {
     BSBitReader callInstruction(pInstructionDataStart,
-                                pTopFrame->uiInstructionPointer);
+                                pTopFrame->uiIP);
     unsigned opcode = static_cast<unsigned>(callInstruction.Read(6));
     unsigned numArgs = 0;
     ByteCode::Argument funcNameArg;
@@ -234,7 +234,7 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
           funcNameArg, callInstruction, ubLocalVarBitCount,
           ubMemberVarBitCount);
       arkSelf = pTopFrame->kSelf;
-      SmartPtr<Object> spSelf = pTopFrame->spSelf;
+      SmartPtr<Object> spSelf = pTopFrame->pOwningFunction;
       if (bresult &&
           rkVM.GetScriptObjectType(spSelf.ptr->GetTypeName(), arkObjectType) &&
           arkObjectType.ptr) {
@@ -336,24 +336,24 @@ public:
 
 class BSBitReader {
 public:
-    uint64_t* curWord;
-    uint64_t bitPos;
+    uint64_t* pPtr;
+    uint64_t uiBitOffset;
     uint64_t Read(uint64_t count);
 
     uint64_t ReadBits(uint64_t count) {
-        uint64_t pos = bitPos;
+        uint64_t pos = uiBitOffset;
         uint64_t nextBit = pos + count;
-        uint64_t* word = curWord;
+        uint64_t* word = pPtr;
         uint64_t val = (*word) >> pos;
         if (nextBit > 64) {
             val += word[1] << (64 - pos);
         }
-        bitPos = nextBit & 0x3f;
-        curWord = word + (nextBit >> 6);
+        uiBitOffset = nextBit & 0x3f;
+        pPtr = word + (nextBit >> 6);
         return val & ((1ULL << count) - 1);
     }
 
-    BSBitReader(uint64_t* base, uint64_t bitOffset) : curWord(base + (bitOffset >> 6)), bitPos(bitOffset & 0x3f) {}
+    BSBitReader(uint64_t* base, uint64_t bitOffset) : pPtr(base + (bitOffset >> 6)), uiBitOffset(bitOffset & 0x3f) {}
 };
 
 template <class Sig>
@@ -383,7 +383,7 @@ class Variable;
 class Stack {
 public:
     uint8_t unk00[0x70];
-    uint8_t returnValRaw[0x10];
+    uint8_t kReturnValue[0x10];
 };
 class IVirtualMachine;
 
@@ -445,23 +445,23 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const Variable& rhs) : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable(const Variable& rhs) : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
         Assign(rhs);
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -473,16 +473,16 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kInt) ? uiValue.i : 0;
     }
     void SetBool(bool v) {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.u = v ? 1 : 0;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.u = v ? 1 : 0;
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -491,18 +491,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -527,17 +527,17 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
-    IVirtualMachine* vm;
-    ErrorLogger* errorLogger;
+    Stack* pStack;
+    IVirtualMachine* rkVM;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x14];
-    uint8_t jumpBits;
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubJumpBitCount;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
     uint8_t unk3f[0x01];
-    uint32_t numInstructionBits;
+    uint32_t uiInstructionDataBitCount;
     uint8_t unk44[0x04];
-    uint64_t* instructionData;
+    uint64_t* pInstructionDataStart;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -562,11 +562,11 @@ static __forceinline Variable MakeBoolVar(bool v) {
 void CodeTasklet::CompleteFunctionCall(BSBitReader& arCallInstruction)
 {
     uint32_t bitOffset = static_cast<uint32_t>(
-        (reinterpret_cast<uint8_t*>(arCallInstruction.curWord) - reinterpret_cast<uint8_t*>(instructionData)) * 8 + arCallInstruction.bitPos);
-    if (bitOffset >= numInstructionBits) {
+        (reinterpret_cast<uint8_t*>(arCallInstruction.pPtr) - reinterpret_cast<uint8_t*>(pInstructionDataStart)) * 8 + arCallInstruction.uiBitOffset);
+    if (bitOffset >= uiInstructionDataBitCount) {
         char serrorText[1024];
-        FormatError(stack, "Instruction pointer went beyond the end of the function after returning from a function call.", ErrorLogger::kError, serrorText, sizeof(serrorText));
-        errorLogger->PostError(serrorText, ErrorLogger::kError);
+        FormatError(pStack, "Instruction pointer went beyond the end of the function after returning from a function call.", ErrorLogger::kError, serrorText, sizeof(serrorText));
+        rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         return;
     }
 
@@ -580,18 +580,18 @@ void CodeTasklet::CompleteFunctionCall(BSBitReader& arCallInstruction)
     case 0x18:
     case 0x19:
         skipArgs = arCallInstruction.Read(9);
-        ByteCode::Argument::SkipBitStream(arCallInstruction, majorVer, minorVer);
+        ByteCode::Argument::SkipBitStream(arCallInstruction, ubLocalVarBitCount, ubMemberVarBitCount);
         if (op == 0x17 || op == 0x19) {
-            ByteCode::Argument::SkipBitStream(arCallInstruction, majorVer, minorVer);
+            ByteCode::Argument::SkipBitStream(arCallInstruction, ubLocalVarBitCount, ubMemberVarBitCount);
         }
-        ByteCode::Argument::ReadBitStream(returnArg, arCallInstruction, majorVer, minorVer);
+        ByteCode::Argument::ReadBitStream(returnArg, arCallInstruction, ubLocalVarBitCount, ubMemberVarBitCount);
         break;
     case 0x1c:
     case 0x1d:
-        ByteCode::Argument::SkipBitStream(arCallInstruction, majorVer, minorVer);
-        ByteCode::Argument::SkipBitStream(arCallInstruction, majorVer, minorVer);
+        ByteCode::Argument::SkipBitStream(arCallInstruction, ubLocalVarBitCount, ubMemberVarBitCount);
+        ByteCode::Argument::SkipBitStream(arCallInstruction, ubLocalVarBitCount, ubMemberVarBitCount);
         if (op == 0x1c) {
-            ByteCode::Argument::ReadBitStream(returnArg, arCallInstruction, majorVer, minorVer);
+            ByteCode::Argument::ReadBitStream(returnArg, arCallInstruction, ubLocalVarBitCount, ubMemberVarBitCount);
         } else {
             hasRet = false;
             skipArgs = 1;
@@ -599,18 +599,18 @@ void CodeTasklet::CompleteFunctionCall(BSBitReader& arCallInstruction)
         break;
     default: {
         char serrorText[1024];
-        FormatError(stack, "Instruction pointer is invalid after returning from a function call.", ErrorLogger::kError, serrorText, sizeof(serrorText));
-        errorLogger->PostError(serrorText, ErrorLogger::kError);
+        FormatError(pStack, "Instruction pointer is invalid after returning from a function call.", ErrorLogger::kError, serrorText, sizeof(serrorText));
+        rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         break;
     }
     }
 
     if (hasRet) {
-        SetVariable(returnArg, Variable(*reinterpret_cast<const Variable*>(stack->returnValRaw)));
+        SetVariable(returnArg, Variable(*reinterpret_cast<const Variable*>(pStack->kReturnValue)));
     }
 
     for (uint32_t i = 0; i < skipArgs; ++i) {
-        ByteCode::Argument::SkipBitStream(arCallInstruction, majorVer, minorVer);
+        ByteCode::Argument::SkipBitStream(arCallInstruction, ubLocalVarBitCount, ubMemberVarBitCount);
     }
 }
 
@@ -714,19 +714,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -737,11 +737,11 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kInt) ? uiValue.i : 0;
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -750,18 +750,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -784,12 +784,12 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
+    Stack* pStack;
     uint8_t unk18[0x08];
-    ErrorLogger* errorLogger;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x15];
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -817,22 +817,22 @@ void CodeTasklet::HandleIAdd(BSBitReader& akArgStream)
     ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
 
     Variable ksource1;
     Variable ksource2;
 
     if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
-        if (TypeInfo(TypeInfo::kInt) == ksource1.varType && TypeInfo(TypeInfo::kInt) == ksource2.varType) {
+        if (TypeInfo(TypeInfo::kInt) == ksource1.VarType && TypeInfo(TypeInfo::kInt) == ksource2.VarType) {
             int32_t a = ksource1.GetInt();
             int32_t b = ksource2.GetInt();
             SetVariable(destArg, MakeIntVar(a + b));
         } else {
             char serrorText[1024];
-            FormatError(stack, "Cannot do integer addition on non-integers", ErrorLogger::kError, serrorText, sizeof(serrorText));
-            errorLogger->PostError(serrorText, ErrorLogger::kError);
+            FormatError(pStack, "Cannot do integer addition on non-integers", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -937,19 +937,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -960,19 +960,19 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kFloat) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.i : 0;
     }
     float GetFloat() const {
-        return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f;
+        return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.f : 0.0f;
     }
     void SetFloat(float v) {
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = *reinterpret_cast<uint32_t*>(&v);
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.u = *reinterpret_cast<uint32_t*>(&v);
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -981,18 +981,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -1015,12 +1015,12 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
+    Stack* pStack;
     uint8_t unk18[0x08];
-    ErrorLogger* errorLogger;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x15];
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -1048,22 +1048,22 @@ void CodeTasklet::HandleFAdd(BSBitReader& akArgStream)
     ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
 
     Variable ksource1;
     Variable ksource2;
 
     if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
-        if (TypeInfo(TypeInfo::kFloat) == ksource1.varType && TypeInfo(TypeInfo::kFloat) == ksource2.varType) {
+        if (TypeInfo(TypeInfo::kFloat) == ksource1.VarType && TypeInfo(TypeInfo::kFloat) == ksource2.VarType) {
             float a = ksource1.GetFloat();
             float b = ksource2.GetFloat();
             SetVariable(destArg, MakeFloatVar(a + b));
         } else {
             char serrorText[1024];
-            FormatError(stack, "Cannot do float addition on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
-            errorLogger->PostError(serrorText, ErrorLogger::kError);
+            FormatError(pStack, "Cannot do float addition on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -1084,7 +1084,7 @@ public:
     ~BSFixedString() throw();
 
 private:
-    const char* entry;
+    const char* pData;
 };
 
 void BSFixedString_ctor(BSFixedString* string) throw();
@@ -1304,23 +1304,23 @@ private:
     virtual void Run();
     void* stack;
     VirtualMachine* vm;
-    void* frame;
-    ErrorLogger* logger;
+    void* rkVM;
+    ErrorLogger* rkErrorLogger;
     void* currentFunction;
-    void* instructionData;
-    uint32_t instructionOffset;
-    uint8_t opcode;
-    uint8_t operandWidth;
-    uint8_t stringWidth;
+    void* pTopFrame;
+    uint32_t uiFrameMemoryPage;
+    uint8_t ubJumpBitCount;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 };
 
 // src: reasoned name from "Cannot do integer subtraction on non-integers"
 void CodeTasklet::HandleIntegerSubtract(ByteCode::PackedInstructionStream* akArgStream)
 {
     ByteCode::BinaryOperands srcArg1;
-    bool decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.destination, akArgStream, operandWidth, stringWidth) != 0;
-    decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.left, akArgStream, operandWidth, stringWidth) && decoded;
-    decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.right, akArgStream, operandWidth, stringWidth) && decoded;
+    bool decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.destination, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) != 0;
+    decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.left, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && decoded;
+    decoded = BSScript_ByteCode_Argument_ReadBitStream(&srcArg1.right, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && decoded;
 
     Variable ksource1;
     Variable ksource2;
@@ -1338,7 +1338,7 @@ void CodeTasklet::HandleIntegerSubtract(ByteCode::PackedInstructionStream* akArg
             char serrorText[1024];
             BSScript_FormatError_Stack(vm, "Cannot do integer subtraction on non-integers", ::BSScript::ErrorLogger::ERR_ERROR, serrorText,
                 sizeof(serrorText));
-            ErrorLogger* errorLogger = logger;
+            ErrorLogger* errorLogger = rkErrorLogger;
             CachedErrorMessageImpl<char*> error(serrorText);
             BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(errorLogger, &error, Error);
         }
@@ -1442,19 +1442,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -1465,19 +1465,19 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kFloat) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.i : 0;
     }
     float GetFloat() const {
-        return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f;
+        return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.f : 0.0f;
     }
     void SetFloat(float v) {
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = *reinterpret_cast<uint32_t*>(&v);
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.u = *reinterpret_cast<uint32_t*>(&v);
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -1486,18 +1486,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -1520,12 +1520,12 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
+    Stack* pStack;
     uint8_t unk18[0x08];
-    ErrorLogger* errorLogger;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x15];
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -1553,22 +1553,22 @@ void CodeTasklet::HandleFSubtract(BSBitReader& akArgStream)
     ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
 
     Variable ksource1;
     Variable ksource2;
 
     if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
-        if (TypeInfo(TypeInfo::kFloat) == ksource1.varType && TypeInfo(TypeInfo::kFloat) == ksource2.varType) {
+        if (TypeInfo(TypeInfo::kFloat) == ksource1.VarType && TypeInfo(TypeInfo::kFloat) == ksource2.VarType) {
             float a = ksource1.GetFloat();
             float b = ksource2.GetFloat();
             SetVariable(destArg, MakeFloatVar(a - b));
         } else {
             char serrorText[1024];
-            FormatError(stack, "Cannot do float subtraction on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
-            errorLogger->PostError(serrorText, ErrorLogger::kError);
+            FormatError(pStack, "Cannot do float subtraction on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -1673,19 +1673,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -1696,19 +1696,19 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kInt) ? uiValue.i : 0;
     }
     float GetFloat() const {
-        return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f;
+        return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.f : 0.0f;
     }
     void SetFloat(float v) {
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = *&v;
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.u = *&v;
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -1717,18 +1717,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -1751,12 +1751,12 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
+    Stack* pStack;
     uint8_t unk18[0x08];
-    ErrorLogger* errorLogger;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x15];
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -1784,22 +1784,22 @@ void CodeTasklet::HandleIMultiply(BSBitReader& akArgStream)
     ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
 
     Variable ksource1;
     Variable ksource2;
 
     if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
-        if (TypeInfo(TypeInfo::kInt) == ksource1.varType && TypeInfo(TypeInfo::kInt) == ksource2.varType) {
+        if (TypeInfo(TypeInfo::kInt) == ksource1.VarType && TypeInfo(TypeInfo::kInt) == ksource2.VarType) {
             int32_t a = ksource1.GetInt();
             int32_t b = ksource2.GetInt();
             SetVariable(destArg, MakeIntVar(a * b));
         } else {
             char serrorText[1024];
-            FormatError(stack, "Cannot do integer multiplication on non-integers", ErrorLogger::kError, serrorText, sizeof(serrorText));
-            errorLogger->PostError(serrorText, ErrorLogger::kError);
+            FormatError(pStack, "Cannot do integer multiplication on non-integers", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -1904,19 +1904,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -1927,19 +1927,19 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kFloat) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.i : 0;
     }
     float GetFloat() const {
-        return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f;
+        return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.f : 0.0f;
     }
     void SetFloat(float v) {
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = *reinterpret_cast<uint32_t*>(&v);
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.u = *reinterpret_cast<uint32_t*>(&v);
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -1948,18 +1948,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -1982,12 +1982,12 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
+    Stack* pStack;
     uint8_t unk18[0x08];
-    ErrorLogger* errorLogger;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x15];
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -2015,22 +2015,22 @@ void CodeTasklet::HandleFMultiply(BSBitReader& akArgStream)
     ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
 
     Variable ksource1;
     Variable ksource2;
 
     if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
-        if (TypeInfo(TypeInfo::kFloat) == ksource1.varType && TypeInfo(TypeInfo::kFloat) == ksource2.varType) {
+        if (TypeInfo(TypeInfo::kFloat) == ksource1.VarType && TypeInfo(TypeInfo::kFloat) == ksource2.VarType) {
             float a = ksource1.GetFloat();
             float b = ksource2.GetFloat();
             SetVariable(destArg, MakeFloatVar(a * b));
         } else {
             char serrorText[1024];
-            FormatError(stack, "Cannot do float multiplication on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
-            errorLogger->PostError(serrorText, ErrorLogger::kError);
+            FormatError(pStack, "Cannot do float multiplication on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -2327,19 +2327,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -2350,19 +2350,19 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kFloat) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.i : 0;
     }
     float GetFloat() const {
-        return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f;
+        return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.f : 0.0f;
     }
     void SetFloat(float v) {
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = *reinterpret_cast<uint32_t*>(&v);
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.u = *reinterpret_cast<uint32_t*>(&v);
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -2371,18 +2371,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -2405,12 +2405,12 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
+    Stack* pStack;
     uint8_t unk18[0x08];
-    ErrorLogger* errorLogger;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x15];
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -2442,28 +2442,28 @@ void CodeTasklet::HandleFDivide(BSBitReader& akArgStream)
     ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
 
     Variable ksource1;
     Variable ksource2;
 
     if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
-        if (TypeInfo(TypeInfo::kFloat) == ksource1.varType && TypeInfo(TypeInfo::kFloat) == ksource2.varType) {
+        if (TypeInfo(TypeInfo::kFloat) == ksource1.VarType && TypeInfo(TypeInfo::kFloat) == ksource2.VarType) {
             float a = ksource1.GetFloat();
             float b = ksource2.GetFloat();
             if (!(abs_f(b) >= 0.0001f)) {
                 char serrorText[1024];
-                FormatError(stack, "Cannot divide by zero", ErrorLogger::kError, serrorText, sizeof(serrorText));
-                errorLogger->PostError(serrorText, ErrorLogger::kError);
+                FormatError(pStack, "Cannot divide by zero", ErrorLogger::kError, serrorText, sizeof(serrorText));
+                rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
             } else {
                 SetVariable(destArg, MakeFloatVar(a / b));
             }
         } else {
             char serrorText[1024];
-            FormatError(stack, "Cannot do float division on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
-            errorLogger->PostError(serrorText, ErrorLogger::kError);
+            FormatError(pStack, "Cannot do float division on non-floats", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -2763,19 +2763,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -2786,16 +2786,16 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kInt) ? uiValue.i : 0;
     }
     void SetBool(bool v) {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.u = v ? 1 : 0;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.u = v ? 1 : 0;
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -2804,18 +2804,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -2839,12 +2839,12 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
-    IVirtualMachine* vm;
-    ErrorLogger* errorLogger;
+    Stack* pStack;
+    IVirtualMachine* rkVM;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x15];
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -2872,8 +2872,8 @@ void CodeTasklet::HandleNot(BSBitReader& akArgStream)
     ByteCode::Argument srcArg;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
 
     Variable ksource;
 
@@ -2985,19 +2985,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -3008,19 +3008,19 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kInt) ? uiValue.i : 0;
     }
     float GetFloat() const {
-        return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f;
+        return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.f : 0.0f;
     }
     void SetFloat(float v) {
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = *&v;
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.u = *&v;
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -3029,18 +3029,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -3063,12 +3063,12 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
+    Stack* pStack;
     uint8_t unk18[0x08];
-    ErrorLogger* errorLogger;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x15];
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -3095,16 +3095,16 @@ void CodeTasklet::HandleINegate(BSBitReader& akArgStream)
     ByteCode::Argument srcArg;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
 
     Variable ksource;
 
     if (ok && ConvertArgument(srcArg, ksource)) {
-        if (TypeInfo(TypeInfo::kInt) != ksource.varType) {
+        if (TypeInfo(TypeInfo::kInt) != ksource.VarType) {
             char serrorText[1024];
-            FormatError(stack, "Cannot do integer negation on a non-integer", ErrorLogger::kError, serrorText, sizeof(serrorText));
-            errorLogger->PostError(serrorText, ErrorLogger::kError);
+            FormatError(pStack, "Cannot do integer negation on a non-integer", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         } else {
             int32_t a = ksource.GetInt();
             SetVariable(destArg, MakeIntVar(-a));
@@ -3215,19 +3215,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -3238,19 +3238,19 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kInt) ? uiValue.i : 0;
     }
     float GetFloat() const {
-        return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f;
+        return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.f : 0.0f;
     }
     void SetFloat(float v) {
-        if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = *reinterpret_cast<uint32_t*>(&v);
+        if (VarType.GetRawType() == TypeInfo::kFloat) {
+            uiValue.u = *reinterpret_cast<uint32_t*>(&v);
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -3259,18 +3259,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -3293,12 +3293,12 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
+    Stack* pStack;
     uint8_t unk18[0x08];
-    ErrorLogger* errorLogger;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x15];
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -3325,16 +3325,16 @@ void CodeTasklet::HandleFNegate(BSBitReader& akArgStream)
     ByteCode::Argument srcArg;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
 
     Variable ksource;
 
     if (ok && ConvertArgument(srcArg, ksource)) {
-        if (TypeInfo(TypeInfo::kFloat) != ksource.varType) {
+        if (TypeInfo(TypeInfo::kFloat) != ksource.VarType) {
             char serrorText[1024];
-            FormatError(stack, "Cannot do float negation on a non-float", ErrorLogger::kError, serrorText, sizeof(serrorText));
-            errorLogger->PostError(serrorText, ErrorLogger::kError);
+            FormatError(pStack, "Cannot do float negation on a non-float", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         } else {
             float a = ksource.GetFloat();
             SetVariable(destArg, MakeFloatVar(-a));
@@ -3438,20 +3438,20 @@ public:
 
     Argument() : kType(kTypeEmpty)
     {
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     ~Argument()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     static unsigned char ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -3630,19 +3630,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -3653,16 +3653,16 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kInt) ? uiValue.i : 0;
     }
     void SetBool(bool v) {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.u = v ? 1 : 0;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.u = v ? 1 : 0;
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -3671,18 +3671,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -3706,12 +3706,12 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
-    IVirtualMachine* vm;
-    ErrorLogger* errorLogger;
+    Stack* pStack;
+    IVirtualMachine* rkVM;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x15];
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -3740,9 +3740,9 @@ void CodeTasklet::HandleIs(BSBitReader& akArgStream)
     ByteCode::Argument typeArg;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(typeArg, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(typeArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
 
     if (ok) {
         bool result = false;
@@ -3751,12 +3751,12 @@ void CodeTasklet::HandleIs(BSBitReader& akArgStream)
             BSFixedString stypeName;
             typeArg.GetTypeName(stypeName);
             TypeInfo kdestType;
-            if (StringAsType(stypeName, *vm, kdestType)) {
+            if (StringAsType(stypeName, *rkVM, kdestType)) {
                 result = VarIsType(kdestType, ksource);
             } else {
                 char serrorText[1024];
-                FormatError(stack, "Type %s unknown, cannot do an is-check, returning false", ErrorLogger::kError, serrorText, sizeof(serrorText));
-                errorLogger->PostError(serrorText, ErrorLogger::kError);
+                FormatError(pStack, "Type %s unknown, cannot do an is-check, returning false", ErrorLogger::kError, serrorText, sizeof(serrorText));
+                rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
             }
         }
         SetVariable(destArg, MakeBoolVar(result));
@@ -3911,20 +3911,20 @@ public:
     void Init()
     {
         kType = kTypeEmpty;
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     void Destroy()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     static unsigned char ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -3977,7 +3977,7 @@ class CodeTasklet : public IFuncCallQuery {
 public:
     Stack* pStack;
     unsigned char pad18[8];
-    ErrorLogger* pkErrorLogger;
+    ErrorLogger* rkErrorLogger;
     unsigned char pad28[0x15];
     unsigned char ubLocalVarBitCount;
     unsigned char ubMemberVarBitCount;
@@ -4060,7 +4060,7 @@ void BSScript::Internal::CodeTasklet::HandleCompareEQ(BSBitReader& akArgStream)
             } else {
                 char serrorText[0x400];
                 FormatError(pStack, "Cannot compare non-identical types", ErrorLogger::kSeverityError, serrorText, sizeof(serrorText));
-                ErrorLogger* pLogger = pkErrorLogger;
+                ErrorLogger* pLogger = rkErrorLogger;
                 CachedMessage kMsg;
                 ::new (&kMsg) ICachedErrorMessage();
                 kMsg.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
@@ -4217,20 +4217,20 @@ public:
 
     Argument() : kType(kTypeEmpty)
     {
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     ~Argument()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     static unsigned char ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -4464,20 +4464,20 @@ public:
 
     Argument() : kType(kTypeEmpty)
     {
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     ~Argument()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     static unsigned char ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -4711,20 +4711,20 @@ public:
 
     Argument() : kType(kTypeEmpty)
     {
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     ~Argument()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     static unsigned char ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -4958,20 +4958,20 @@ public:
 
     Argument() : kType(kTypeEmpty)
     {
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     ~Argument()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     static unsigned char ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -5092,23 +5092,23 @@ public:
 
 class BSBitReader {
 public:
-    uint64_t* curWord;
-    uint64_t bitPos;
+    uint64_t* pPtr;
+    uint64_t uiBitOffset;
 
     uint64_t ReadBits(uint64_t count) {
-        uint64_t pos = bitPos;
-        uint64_t* word = curWord;
+        uint64_t pos = uiBitOffset;
+        uint64_t* word = pPtr;
         uint64_t val = (*word) >> pos;
         uint64_t nextBit = pos + count;
         if (nextBit > 64) {
             val += word[1] << (64 - pos);
         }
-        bitPos = nextBit & 0x3f;
-        curWord = word + (nextBit >> 6);
+        uiBitOffset = nextBit & 0x3f;
+        pPtr = word + (nextBit >> 6);
         return val & ((1ULL << count) - 1);
     }
 
-    BSBitReader(uint64_t* base, uint64_t bitOffset) : curWord(base + (bitOffset >> 6)), bitPos(bitOffset & 0x3f) {}
+    BSBitReader(uint64_t* base, uint64_t bitOffset) : pPtr(base + (bitOffset >> 6)), uiBitOffset(bitOffset & 0x3f) {}
 };
 
 template <class Sig>
@@ -5195,19 +5195,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -5218,16 +5218,16 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kInt) ? uiValue.i : 0;
     }
     void SetBool(bool v) {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.u = v ? 1 : 0;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.u = v ? 1 : 0;
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -5236,18 +5236,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -5271,15 +5271,15 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
-    IVirtualMachine* vm;
-    ErrorLogger* errorLogger;
+    Stack* pStack;
+    IVirtualMachine* rkVM;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x14];
-    uint8_t jumpBits;
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubJumpBitCount;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
     uint8_t unk3f[0x09];
-    uint64_t* instructionData;
+    uint64_t* pInstructionDataStart;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -5304,11 +5304,11 @@ static __forceinline Variable MakeBoolVar(bool v) {
 void CodeTasklet::HandleJumpT(BSBitReader& akArgStream)
 {
     ByteCode::Argument srcArg;
-    bool ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer);
-    uint64_t target = akArgStream.ReadBits(jumpBits);
+    bool ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount);
+    uint64_t target = akArgStream.ReadBits(ubJumpBitCount);
     Variable ksource;
     if (ok && ConvertArgument(srcArg, ksource) && IsTrue(ksource)) {
-        akArgStream = BSBitReader(instructionData, target);
+        akArgStream = BSBitReader(pInstructionDataStart, target);
     }
 }
 
@@ -5332,23 +5332,23 @@ public:
 
 class BSBitReader {
 public:
-    uint64_t* curWord;
-    uint64_t bitPos;
+    uint64_t* pPtr;
+    uint64_t uiBitOffset;
 
     uint64_t ReadBits(uint64_t count) {
-        uint64_t pos = bitPos;
-        uint64_t* word = curWord;
+        uint64_t pos = uiBitOffset;
+        uint64_t* word = pPtr;
         uint64_t val = (*word) >> pos;
         uint64_t nextBit = pos + count;
         if (nextBit > 64) {
             val += word[1] << (64 - pos);
         }
-        bitPos = nextBit & 0x3f;
-        curWord = word + (nextBit >> 6);
+        uiBitOffset = nextBit & 0x3f;
+        pPtr = word + (nextBit >> 6);
         return val & ((1ULL << count) - 1);
     }
 
-    BSBitReader(uint64_t* base, uint64_t bitOffset) : curWord(base + (bitOffset >> 6)), bitPos(bitOffset & 0x3f) {}
+    BSBitReader(uint64_t* base, uint64_t bitOffset) : pPtr(base + (bitOffset >> 6)), uiBitOffset(bitOffset & 0x3f) {}
 };
 
 template <class Sig>
@@ -5435,19 +5435,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -5458,16 +5458,16 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kInt) ? uiValue.i : 0;
     }
     void SetBool(bool v) {
-        if (varType.GetRawType() == TypeInfo::kBool) {
-            value.u = v ? 1 : 0;
+        if (VarType.GetRawType() == TypeInfo::kBool) {
+            uiValue.u = v ? 1 : 0;
         }
     }
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -5476,18 +5476,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -5511,15 +5511,15 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
-    IVirtualMachine* vm;
-    ErrorLogger* errorLogger;
+    Stack* pStack;
+    IVirtualMachine* rkVM;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x14];
-    uint8_t jumpBits;
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubJumpBitCount;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
     uint8_t unk3f[0x09];
-    uint64_t* instructionData;
+    uint64_t* pInstructionDataStart;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -5544,11 +5544,11 @@ static __forceinline Variable MakeBoolVar(bool v) {
 void CodeTasklet::HandleJumpF(BSBitReader& akArgStream)
 {
     ByteCode::Argument srcArg;
-    bool ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, majorVer, minorVer);
-    uint64_t target = akArgStream.ReadBits(jumpBits);
+    bool ok = ByteCode::Argument::ReadBitStream(srcArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount);
+    uint64_t target = akArgStream.ReadBits(ubJumpBitCount);
     Variable ksource;
     if (ok && ConvertArgument(srcArg, ksource) && !IsTrue(ksource)) {
-        akArgStream = BSBitReader(instructionData, target);
+        akArgStream = BSBitReader(pInstructionDataStart, target);
     }
 }
 
@@ -5620,7 +5620,7 @@ namespace BSScript
     class StackFrame
     {
     public:
-        Stack* pParent;
+        Stack* rkParent;
         StackFrame* pPreviousFrame;
         void* pOwningFunction;
         void* pOwningObjectType;
@@ -5769,20 +5769,20 @@ public:
 
     Argument() : kType(kTypeEmpty)
     {
-        val.lo = 0;
-        memset(&val, 0, sizeof(val));
+        cValBuffer.lo = 0;
+        memset(&cValBuffer, 0, sizeof(cValBuffer));
     }
 
     ~Argument()
     {
         if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
-            reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
+            reinterpret_cast<BSFixedString*>(&cValBuffer)->~BSFixedString();
     }
 
     static unsigned char ReadBitStream(Argument& arArg, BSBitReader& arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
 
     Type kType;
-    ValUnion val;
+    ValUnion cValBuffer;
 };
 #pragma pack(pop)
 
@@ -5861,7 +5861,7 @@ public:
     public:
         AutoScrapBuffer(size_t size, size_t alignment);
         ~AutoScrapBuffer();
-        void* buf;
+        void* pPtr;
     };
 };
 
@@ -5947,19 +5947,19 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
-    Variable() : varType(TypeInfo::kNone) {
-        value.u = 0;
+    Variable() : VarType(TypeInfo::kNone) {
+        uiValue.u = 0;
     }
-    Variable(const TypeInfo& t) : varType(t) {
-        value.u = 0;
+    Variable(const TypeInfo& t) : VarType(t) {
+        uiValue.u = 0;
     }
     ~Variable() {
         Cleanup();
@@ -5970,13 +5970,13 @@ private:
 public:
 
     int32_t GetInt() const {
-        return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0;
+        return (VarType.GetRawType() == TypeInfo::kInt) ? uiValue.i : 0;
     }
     const BSFixedString& AsStringReference() const;
     void FromString(const BSFixedString& s);
     void SetInt(int32_t v) {
-        if (varType.GetRawType() == TypeInfo::kInt) {
-            value.u = static_cast<uint32_t>(v);
+        if (VarType.GetRawType() == TypeInfo::kInt) {
+            uiValue.u = static_cast<uint32_t>(v);
         }
     }
 };
@@ -5985,18 +5985,18 @@ namespace ByteCode {
 
 class __declspec(align(4)) Argument {
 public:
-    uint32_t type;
+    uint32_t kType;
     union {
         int32_t i;
         float f;
         bool b;
         uint32_t raw[2];
     };
-    Argument() : type(0), i(0) {
+    Argument() : kType(0), i(0) {
         memset(raw, 0, sizeof(raw));
     }
     ~Argument() {
-        if (type == 1 || type == 2 || type == 8) {
+        if (kType == 1 || kType == 2 || kType == 8) {
             reinterpret_cast<BSFixedString*>(raw)->~BSFixedString();
         }
     }
@@ -6019,12 +6019,12 @@ public:
 class CodeTasklet {
 public:
     uint8_t unk00[0x10];
-    Stack* stack;
+    Stack* pStack;
     uint8_t unk18[0x08];
-    ErrorLogger* errorLogger;
+    ErrorLogger* rkErrorLogger;
     uint8_t unk28[0x15];
-    uint8_t majorVer;
-    uint8_t minorVer;
+    uint8_t ubLocalVarBitCount;
+    uint8_t ubMemberVarBitCount;
 
 private:
     bool ConvertArgument(const ByteCode::Argument& arg, Variable& out) const;
@@ -6052,29 +6052,29 @@ void CodeTasklet::HandleStrCat(BSBitReader& akArgStream)
     ByteCode::Argument srcArg2;
 
     bool ok = true;
-    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, majorVer, minorVer) && ok;
-    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, majorVer, minorVer) && ok;
+    ok = ByteCode::Argument::ReadBitStream(destArg, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg1, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
+    ok = ByteCode::Argument::ReadBitStream(srcArg2, akArgStream, ubLocalVarBitCount, ubMemberVarBitCount) && ok;
 
     Variable ksource1;
     Variable ksource2;
 
     if (ok && ConvertArgument(srcArg1, ksource1) && ConvertArgument(srcArg2, ksource2)) {
-        if (TypeInfo(TypeInfo::kString) == ksource1.varType && TypeInfo(TypeInfo::kString) == ksource2.varType) {
+        if (TypeInfo(TypeInfo::kString) == ksource1.VarType && TypeInfo(TypeInfo::kString) == ksource2.VarType) {
             const BSFixedString& s1 = ksource1.AsStringReference();
             const BSFixedString& s2 = ksource2.AsStringReference();
             uint32_t len1 = s1.QLength();
             uint32_t len2 = s2.QLength();
             MemoryManager::AutoScrapBuffer tempString(len1 + len2 + 1, 8);
-            char* serrorText = static_cast<char*>(tempString.buf);
+            char* serrorText = static_cast<char*>(tempString.pPtr);
             strcpy_s(serrorText, len1 + 1, s1.QString());
             strcpy_s(serrorText + len1, len2 + 1, s2.QString());
             BSFixedString sresult(serrorText);
             SetVariable(destArg, MakeStringVar(sresult));
         } else {
             char serrorText[1024];
-            FormatError(stack, "Cannot concatenate non-strings", ErrorLogger::kError, serrorText, sizeof(serrorText));
-            errorLogger->PostError(serrorText, ErrorLogger::kError);
+            FormatError(pStack, "Cannot concatenate non-strings", ErrorLogger::kError, serrorText, sizeof(serrorText));
+            rkErrorLogger->PostError(serrorText, ErrorLogger::kError);
         }
     }
 }
@@ -6236,9 +6236,9 @@ class ErrorLogger;
 class Stack;
 class StackFrame {
 public:
-  Stack *pStack;
+  Stack *rkParent;
   char frameState[32];
-  Variable self;
+  Variable kSelf;
 };
 }
 extern void BSScript_Variable_Cleanup(BSScript::Variable *);
@@ -6292,15 +6292,15 @@ struct NamedLambda {
 struct FindLambda {
   unsigned *index;
   bool *searchForNone;
-  CodeTasklet *self;
+  CodeTasklet *__this;
   Variable *element;
   FindLambda(unsigned *i, bool *s, CodeTasklet *t, Variable *e)
-      : index(i), searchForNone(s), self(t), element(e) {}
+      : index(i), searchForNone(s), __this(t), element(e) {}
   const FindLambda *address() const { return this; }
 };
 struct FindFunc {
-  void *storage[3];
-  void *callable;
+  void *Functor__Space[3];
+  void *Functor__Impl;
   FindFunc() {}
   FindFunc *address() { return this; }
 };
@@ -6339,19 +6339,19 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
     unsigned uivarIndex = 0;
     BSScript_ByteCode_Argument_GetLocalVarIndex(&akArg, uivarIndex);
     arpVariable = static_cast<Variable *>(BSScript_Stack_GetStackFrameVariable(
-        pTopFrame->pStack, pTopFrame, uivarIndex, uiFrameMemoryPage));
+        pTopFrame->rkParent, pTopFrame, uivarIndex, uiFrameMemoryPage));
     success = true;
   } else if (akArg.kType == ByteCode::Argument::Member) {
     unsigned uivarIndex = 0;
     BSScript_ByteCode_Argument_GetMemberVarIndex(&akArg, uivarIndex);
     switch (uivarIndex) {
     case 0:
-      arpVariable = &pTopFrame->self;
+      arpVariable = &pTopFrame->kSelf;
       arbIsSelfVar = true;
       success = true;
       break;
     case 1:
-      if (*static_cast<Object **>(BSScript_Variable_AsObjectReference(&pTopFrame->self))) {
+      if (*static_cast<Object **>(BSScript_Variable_AsObjectReference(&pTopFrame->kSelf))) {
         arpVariable = 0;
         arbIsStateVar = true;
         success = true;
@@ -6365,7 +6365,7 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
       }
       break;
     default:
-      Variable &self = pTopFrame->self;
+      Variable &self = pTopFrame->kSelf;
       if (BSScript_TypeTraits_TypeMatches(&self, &rkVM) && !BSScript_Variable_IsNone(&self)) {
         Object *obj = *static_cast<Object **>(BSScript_Variable_AsObjectReference(&self));
         arpVariable = &obj->variables[uivarIndex - 2];
@@ -6523,7 +6523,7 @@ public:
 		kMemberVar = 7,
 	};
 
-	Type eType;             // +0x00
+	Type kType;             // +0x00
 	char cValBuffer[8];     // +0x04
 };
 }
@@ -6599,7 +6599,7 @@ public:
 	virtual void F17();
 	virtual bool GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString& arName) const;
 
-	long lRefCount;   // +0x08
+	long uiRefCount;   // +0x08
 };
 
 class StackFrame
@@ -6684,7 +6684,7 @@ public:
 		const TypeInfo& aSourceType, bool abAssignNoneOnMismatch, bool& arbForceNone);
 
 	void* __vftable;                  // +0x00
-	long lRefCount;                   // +0x08
+	long uiRefCount;                   // +0x08
 	Stack* pStack;                    // +0x10
 	VirtualMachine* rkVM;             // +0x18
 	ErrorLogger* rkErrorLogger;       // +0x20
@@ -6748,7 +6748,7 @@ bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDe
 		if (eSourceType != TypeInfo::NONE
 			|| (!aDestType.IsArray() && edestRawType != TypeInfo::OBJECT && edestRawType != TypeInfo::STRUCT))
 		{
-			if (aDestArgument.eType == ByteCode::Argument::kLocalVar)
+			if (aDestArgument.kType == ByteCode::Argument::kLocalVar)
 			{
 				IFunction* pFunc = 0;
 				unsigned int uivarIndex = 0;
@@ -6757,13 +6757,13 @@ bool BSScript::Internal::CodeTasklet::ValidateType(const ByteCode::Argument& aDe
 				if (pSrc)
 				{
 					pFunc = pSrc;
-					_InterlockedIncrement(&pSrc->lRefCount);
+					_InterlockedIncrement(&pSrc->uiRefCount);
 				}
 				pFunc->GetVarNameForStackIndex(uivarIndex, svarName);
-				if (_InterlockedDecrement(&pFunc->lRefCount) == 0)
+				if (_InterlockedDecrement(&pFunc->uiRefCount) == 0)
 					pFunc->DeleteThis(1);
 			}
-			else if (aDestArgument.eType == ByteCode::Argument::kMemberVar)
+			else if (aDestArgument.kType == ByteCode::Argument::kMemberVar)
 			{
 				unsigned int uivarIndex = 0;
 				BSScript_ByteCode_Argument_GetMemberVarIndex(&aDestArgument, uivarIndex);
@@ -6873,15 +6873,15 @@ namespace BSScript {
             kObject = 1,
             kString = 2
         };
-        uint64_t rawType;
+        uint64_t uData;
         RawType GetRawType() const;
     };
 
     class Variable {
         friend class Internal::CodeTasklet;
     public:
-        TypeInfo varType;
-        uint64_t value;
+        TypeInfo VarType;
+        uint64_t uiValue;
 
         const BSTSmartPointer<Object>& AsObjectReference() const;
         const BSFixedString& AsStringReference() const;
@@ -6940,7 +6940,7 @@ namespace BSScript {
         class CodeTasklet {
         public:
             uint8_t pad00[0x20];
-            ErrorLogger* pErrorLogger;
+            ErrorLogger* rkErrorLogger;
             uint8_t pad28[0x08];
             StackFrame* pTopFrame;
 
@@ -7003,15 +7003,15 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
     }
 
     if (isSelf) {
-        pErrorLogger->PostError(BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_vftable, TaskletClosure(this), ErrorLogger::kError);
+        rkErrorLogger->PostError(BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_vftable, TaskletClosure(this), ErrorLogger::kError);
         bSuccess = false;
     } else if (isState) {
         const BSTSmartPointer<Object>& rObj = pTopFrame->kSelf.AsObjectReference();
         if (rObj.pPointer) {
-            if (aNewValue.varType.GetRawType() == TypeInfo::kString) {
+            if (aNewValue.VarType.GetRawType() == TypeInfo::kString) {
                 rObj.pPointer->currentState = aNewValue.AsStringReference();
             } else {
-                pErrorLogger->PostError(BSScript_Internal_CachedErrorMessageImpl_lambda_82350808_vftable, TaskletClosure(this), ErrorLogger::kError);
+                rkErrorLogger->PostError(BSScript_Internal_CachedErrorMessageImpl_lambda_82350808_vftable, TaskletClosure(this), ErrorLogger::kError);
                 bSuccess = false;
             }
         }
@@ -7019,7 +7019,7 @@ bool BSScript::Internal::CodeTasklet::SetVariable(
 
     if (bSuccess && pVar) {
         bool bSetToNone = false;
-        bSuccess = ValidateType(aDestArgument, pVar->varType, aNewValue.varType, aAssignNoneOnMismatch, bSetToNone);
+        bSuccess = ValidateType(aDestArgument, pVar->VarType, aNewValue.VarType, aAssignNoneOnMismatch, bSetToNone);
         if (bSuccess) {
             if (bSetToNone || aNewValue.IsNone()) {
                 pVar->SetToNone();
@@ -7117,10 +7117,10 @@ private:
 
 class StackFrame {
 public:
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t rkParent;
+    uint64_t pPreviousFrame;
+    uint64_t pOwningFunction;
+    uint64_t pOwningObjectType;
     uint64_t unk20;
     Variable kSelf;
 };
@@ -7472,7 +7472,7 @@ bool CodeTasklet::VarIsType(const TypeInfo& aTargetType, const Variable& aSource
 namespace ns_BSScript_Internal_CodeTasklet_GetVarForArgument {
 class BSFixedString {
 public:
-  const char *entry;
+  const char *pData;
   BSFixedString();
   ~BSFixedString();
 };
@@ -7504,7 +7504,7 @@ public:
 namespace BSScript {
 class Variable {
 public:
-  size_t type, value;
+  size_t VarType, uiValue;
 };
 class Object {
 public:
@@ -7515,9 +7515,9 @@ class ErrorLogger;
 class Stack;
 class StackFrame {
 public:
-  Stack *pStack;
+  Stack *rkParent;
   char frameState[32];
-  Variable self;
+  Variable kSelf;
 };
 namespace ByteCode {
 class Argument {
@@ -7571,19 +7571,19 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
     unsigned uivarIndex = 0;
     BSScript_ByteCode_Argument_GetLocalVarIndex(&akArg, uivarIndex);
     arpVariable = static_cast<Variable *>(BSScript_Stack_GetStackFrameVariable(
-        pTopFrame->pStack, pTopFrame, uivarIndex, uiFrameMemoryPage));
+        pTopFrame->rkParent, pTopFrame, uivarIndex, uiFrameMemoryPage));
     success = true;
   } else if (akArg.kType == ByteCode::Argument::Member) {
     unsigned uivarIndex = 0;
     BSScript_ByteCode_Argument_GetMemberVarIndex(&akArg, uivarIndex);
     switch (uivarIndex) {
     case 0:
-      arpVariable = &pTopFrame->self;
+      arpVariable = &pTopFrame->kSelf;
       arbIsSelfVar = true;
       success = true;
       break;
     case 1:
-      if (*static_cast<Object **>(BSScript_Variable_AsObjectReference(&pTopFrame->self))) {
+      if (*static_cast<Object **>(BSScript_Variable_AsObjectReference(&pTopFrame->kSelf))) {
         arpVariable = 0;
         arbIsStateVar = true;
         success = true;
@@ -7597,7 +7597,7 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
       }
       break;
     default:
-      Variable &self = pTopFrame->self;
+      Variable &self = pTopFrame->kSelf;
       if (BSScript_TypeTraits_TypeMatches(&self, rkVM) && !BSScript_Variable_IsNone(&self)) {
         Object *obj = *static_cast<Object **>(BSScript_Variable_AsObjectReference(&self));
         arpVariable = &obj->variables[uivarIndex - 2];
@@ -7741,7 +7741,7 @@ public:
     RawType GetRawType() const;
     StructTypeInfo* GetStructTypeInfo() const;
 
-    unsigned __int64 uiData;
+    unsigned __int64 uData;
 };
 
 class Struct;
@@ -7952,13 +7952,13 @@ public:
 
 class Variable {
 public:
-    TypeInfo varType;
+    TypeInfo VarType;
     union {
         int32_t i;
         float f;
         bool b;
         uint64_t u;
-    } value;
+    } uiValue;
 
     ~Variable() { Cleanup(); }
 
@@ -7968,9 +7968,9 @@ public:
     const BSTSmartPointer<Array>& AsArrayReference() const;
     Variable AsVar() const;
 
-    __forceinline int32_t GetInt() const { return (varType.GetRawType() == TypeInfo::kInt) ? value.i : 0; }
-    __forceinline float GetFloat() const { return (varType.GetRawType() == TypeInfo::kFloat) ? value.f : 0.0f; }
-    __forceinline bool GetBool() const { return (varType.GetRawType() == TypeInfo::kBool) ? (value.u != 0) : false; }
+    __forceinline int32_t GetInt() const { return (VarType.GetRawType() == TypeInfo::kInt) ? uiValue.i : 0; }
+    __forceinline float GetFloat() const { return (VarType.GetRawType() == TypeInfo::kFloat) ? uiValue.f : 0.0f; }
+    __forceinline bool GetBool() const { return (VarType.GetRawType() == TypeInfo::kBool) ? (uiValue.u != 0) : false; }
 
 private:
     void Cleanup();
@@ -7990,7 +7990,7 @@ private:
 bool CodeTasklet::IsTrue(const Variable& aVariable) const
 {
     bool result = false;
-    if (aVariable.varType.IsArray()) {
+    if (aVariable.VarType.IsArray()) {
         BSTSmartPointer<Array> arr(aVariable.AsArrayReference());
         result = (arr.ptr != 0);
         if (result) {
@@ -7999,7 +7999,7 @@ bool CodeTasklet::IsTrue(const Variable& aVariable) const
             arr.ptr->elementsLock.Unlock();
         }
     } else {
-    switch (aVariable.varType.GetRawType()) {
+    switch (aVariable.VarType.GetRawType()) {
     case TypeInfo::kObject:
         result = (aVariable.AsObjectReference().ptr != 0);
         break;
@@ -8229,16 +8229,16 @@ public:
     unsigned int GetPageForFrame(const StackFrame* apFrame) const;
 
     uint8_t pad00[0x60];
-    StackFrame* pTopFrame;
+    StackFrame* pTop;
 };
 
 struct ByteCodeChunk {
-    uint32_t uiInstructionDataBitCount;
+    uint32_t uiNumInstructionBits;
     uint8_t ubJumpBitCount;
     uint8_t pad05;
-    uint8_t ubLocalVarBitCount;
-    uint8_t ubMemberVarBitCount;
-    const void* pInstructionDataStart;
+    uint8_t ubLocalVariableBitCount;
+    uint8_t ubMemberVariableBitCount;
+    const void* pkInstructions;
 };
 
 class IFunction {
@@ -8253,11 +8253,11 @@ public:
 class StackFrame {
 public:
     uint8_t pad00[0x10];
-    IFunction* pFunction;
+    IFunction* pOwningFunction;
     uint8_t pad18[8];
     uint32_t uiIP;
     uint8_t pad24[0x18];
-    uint8_t ucValid;
+    uint8_t bInstructionsValid;
 };
 
 namespace Internal {
@@ -8320,28 +8320,28 @@ void BSScript::Internal::CodeTasklet::SetupFromStack(BSBitReader& arOutInstructi
     uiInstructionDataBitCount = 0;
     uiFrameMemoryPage = 0;
 
-    StackFrame* pFrame = pStack->pTopFrame;
+    StackFrame* pFrame = pStack->pTop;
     if ((reinterpret_cast<uintptr_t>(this) & 1) != 0)
         pTopFrame = pFrame;
     else
         pTopFrame = pFrame;
 
-    if (pFrame == 0 || pFrame->ucValid == 0)
+    if (pFrame == 0 || pFrame->bInstructionsValid == 0)
         return;
 
-    pFunction = pFrame->pFunction;
+    pFunction = pFrame->pOwningFunction;
 
     IFunction* pCodeFunction = pFunction.m_ptr;
     if (pCodeFunction) {
         ByteCodeChunk* pinstructions = &pCodeFunction->kByteCode;
         if (pinstructions) {
-            const void* pData = pinstructions->pInstructionDataStart;
+            const void* pData = pinstructions->pkInstructions;
             pInstructionDataStart = pData;
             if (pData) {
                 ubJumpBitCount = pinstructions->ubJumpBitCount;
-                ubLocalVarBitCount = pinstructions->ubLocalVarBitCount;
-                ubMemberVarBitCount = pinstructions->ubMemberVarBitCount;
-                uiInstructionDataBitCount = pinstructions->uiInstructionDataBitCount;
+                ubLocalVarBitCount = pinstructions->ubLocalVariableBitCount;
+                ubMemberVarBitCount = pinstructions->ubMemberVariableBitCount;
+                uiInstructionDataBitCount = pinstructions->uiNumInstructionBits;
 
                 BSBitReader kReader;
                 kReader.pPtr = reinterpret_cast<const uint64_t*>(pData) + (pTopFrame->uiIP >> 6);
@@ -8364,7 +8364,7 @@ public:
 	BSFixedString(const char* a_string);
 	BSFixedString& operator=(const char* a_string);
 
-	const char* m_data;
+	const char* pData;
 };
 
 // A function-local static empty string, guarded by hand: the string, then its guard word.
@@ -8383,7 +8383,7 @@ struct CodeTasklet
 
 struct ScriptOwner
 {
-	CodeTasklet* m_context;
+	CodeTasklet* __this;
 };
 
 void BSScript_FormatError_Stack(void* a_source, const char* a_message, int a_kind, char* a_buffer, int a_bufferSize);
@@ -8394,8 +8394,8 @@ void BSFixedString_operator_assign(void* a_result, BSFixedString* a_value);
 struct BooleanComparisonError
 {
 	void* m_unk00;
-	ScriptOwner* m_owner;
-	BSFixedString m_name;
+	ScriptOwner* Functor;
+	BSFixedString sCachedValue;
 
 	void BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_GetErrorMsg(void* a_result);
 };
@@ -8409,13 +8409,13 @@ void BooleanComparisonError::BSScript_Internal_CachedErrorMessageImpl_lambda_a13
 		atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
 	}
 
-	if (m_name.m_data == BSFixedString_QEmptyString_empty.m_data)
+	if (sCachedValue.pData == BSFixedString_QEmptyString_empty.pData)
 	{
 		char buffer[1024];
-		BSScript_FormatError_Stack(m_owner->m_context->pStack, "Boolean values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
-		m_name = buffer;
+		BSScript_FormatError_Stack(Functor->__this->pStack, "Boolean values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
+		sCachedValue = buffer;
 	}
-	BSFixedString_operator_assign(arMessage, &m_name);
+	BSFixedString_operator_assign(arMessage, &sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_a13136b0_GetErrorMsg
 
@@ -8434,9 +8434,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -8466,14 +8466,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -8483,14 +8483,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Array start index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Array start index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg
 
@@ -8509,9 +8509,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -8541,14 +8541,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -8558,14 +8558,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Struct values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Struct values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg
 
@@ -8584,9 +8584,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -8616,14 +8616,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -8633,14 +8633,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Array add count must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Array add count must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg
 
@@ -8659,9 +8659,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -8691,14 +8691,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -8708,14 +8708,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot cleared", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Variable isn't an array and cannot cleared", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg
 
@@ -8734,9 +8734,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -8766,14 +8766,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -8783,14 +8783,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Object values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Object values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg
 
@@ -8809,9 +8809,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -8841,14 +8841,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -8858,14 +8858,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Cannot access a variable of a None struct", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Cannot access a variable of a None struct", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg
 
@@ -8884,9 +8884,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -8916,14 +8916,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -8933,14 +8933,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Object values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Object values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg
 
@@ -8959,9 +8959,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -8991,14 +8991,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -9008,14 +9008,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Array element index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Array element index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg
 
@@ -9034,9 +9034,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -9066,14 +9066,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -9083,14 +9083,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Struct values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Struct values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg
 
@@ -9109,9 +9109,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -9141,14 +9141,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -9158,14 +9158,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot be added to", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Variable isn't an array and cannot be added to", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg
 
@@ -9184,9 +9184,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -9216,14 +9216,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -9233,14 +9233,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot be indexed", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Variable isn't an array and cannot be indexed", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg
 
@@ -9259,9 +9259,9 @@ public:
     ~BSFixedString();
     BSFixedString& operator=(const char* text);
 
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
 
-    const void* data;
+    const void* pData;
 };
 
 
@@ -9291,14 +9291,14 @@ struct CodeTasklet
 
 struct MessageSource
 {
-    CodeTasklet* messages;
+    CodeTasklet* __this;
 };
 
 struct ErrorValue
 {
     uint8_t unknown000[0x8];
-    MessageSource* source;
-    BSFixedString text;
+    MessageSource* Functor;
+    BSFixedString sCachedValue;
 };
 
 class Destination;
@@ -9308,14 +9308,14 @@ void BSFixedString_operator_assign(Destination* destination, const BSFixedString
 
 void BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg(ErrorValue* value, Destination* arMessage)
 {
-    if (value->text == EmptyString())
+    if (value->sCachedValue == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, buffer,
+        BSScript_FormatError_Stack(value->Functor->__this->pStack, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
-        value->text = buffer;
+        value->sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &value->text);
+    BSFixedString_operator_assign(arMessage, &value->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg
 

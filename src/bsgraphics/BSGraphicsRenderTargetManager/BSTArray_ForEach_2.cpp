@@ -19,18 +19,18 @@ struct DepthStencilTargetProperties
     unsigned int uiWidth;          // 0x00
     unsigned int uiHeight;         // 0x04
     unsigned int uiArraySize;      // 0x08
-    unsigned int uiMipLevel;       // 0x0C
-    unsigned int uiDepthFormat;    // 0x10
-    bool bStencil;                 // 0x14
-    bool bUseTextureArray;         // 0x15
-    bool bReadOnly;                // 0x16
-    bool bCreateSRV;               // 0x17
+    unsigned int uiMultiSample;       // 0x0C
+    unsigned int iAlias;    // 0x10
+    bool bSampleable;                 // 0x14
+    bool bHTILE;         // 0x15
+    bool Stencil;                // 0x16
+    bool Use16BitsDepth;               // 0x17
 
     bool operator==(const DepthStencilTargetProperties& arOther) const
     {
         return uiWidth == arOther.uiWidth && uiHeight == arOther.uiHeight && uiArraySize == arOther.uiArraySize
-            && uiMipLevel == arOther.uiMipLevel && uiDepthFormat == arOther.uiDepthFormat && bStencil == arOther.bStencil
-            && bUseTextureArray == arOther.bUseTextureArray && bReadOnly == arOther.bReadOnly && bCreateSRV == arOther.bCreateSRV;
+            && uiMultiSample == arOther.uiMultiSample && iAlias == arOther.iAlias && bSampleable == arOther.bSampleable
+            && bHTILE == arOther.bHTILE && Stencil == arOther.Stencil && Use16BitsDepth == arOther.Use16BitsDepth;
     }
 };
 

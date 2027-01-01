@@ -165,15 +165,15 @@ public:
     bool NiFloatInterpolator_RegisterStreamables(NiStream& stream);
 
     unsigned char unknown010[0x10];
-    NiFloatData* data;
+    NiFloatData* m_spFloatData;
 };
 
 bool NiFloatInterpolator::NiFloatInterpolator_RegisterStreamables(NiStream& kStream)
 {
     if (!NiKeyBasedInterpolator::NiKeyBasedInterpolator_RegisterStreamables(kStream))
         return false;
-    if (data)
-        data->RegisterStreamables(kStream);
+    if (m_spFloatData)
+        m_spFloatData->RegisterStreamables(kStream);
     return true;
 }
 }   // namespace ns_NiFloatInterpolator_RegisterStreamables
@@ -213,9 +213,9 @@ struct NiStream {
 class NiFloatData;
 struct NiFloatInterpolator {
     char unknown0[0x18];
-    float value;
+    float m_fFloatValue;
     char unknown1[4];
-    const NiFloatData* keyframeData;
+    const NiFloatData* m_spFloatData;
 
     void NiFloatInterpolator_SaveBinary(NiStream& stream);
 };
@@ -226,8 +226,8 @@ void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream& kStream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, &kStream);
     NiBinaryStream* output = kStream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(value));
-    kStream.SaveLinkID(keyframeData);
+    output->m_uiAbsoluteCurrentPos += output->Write(&m_fFloatValue, sizeof(m_fFloatValue));
+    kStream.SaveLinkID(m_spFloatData);
 }
 }   // namespace ns_NiFloatInterpolator_SaveBinary
 
@@ -270,9 +270,9 @@ class NiFloatInterpolator : public NiInterpolator_NiKeyBasedInterpolator_ctor {
 public:
     static void* operator new(size_t size) { return HeapAllocate(size); }
     static void operator delete(void*) {}
-    NiFloatInterpolator() : value(NiInterpolator_INVALID_FLOAT) {}
+    NiFloatInterpolator() : m_fFloatValue(NiInterpolator_INVALID_FLOAT) {}
     virtual ~NiFloatInterpolator() {}
-    float value;   // +0x18
+    float m_fFloatValue;   // +0x18
     uint32_t pad1c;
     Tail tail;     // +0x20
 };
@@ -299,17 +299,17 @@ class NiFloatData
 public:
     virtual ~NiFloatData();
 
-    long refCount;  // 08
+    long m_uiRefCount;  // 08
 };
 
-struct NiFloatDataPtr
+struct NiPointer_NiFloatData
 {
-    NiFloatData* object;
+    NiFloatData* m_pObject;
     void Set(NiFloatData* p)
     {
-        object = p;
-        if (object)
-            _InterlockedIncrement(&object->refCount);
+        m_pObject = p;
+        if (m_pObject)
+            _InterlockedIncrement(&m_pObject->m_uiRefCount);
     }
 };
 
@@ -324,9 +324,9 @@ public:
     const void* const* vtable;  // 00
     uint64_t unk08;             // 08
     uint64_t unk10;             // 10
-    float value;                // 18
-    NiFloatDataPtr floatData;   // 20
-    uint32_t lastIndex;         // 28
+    float m_fFloatValue;                // 18
+    NiPointer_NiFloatData m_spFloatData;   // 20
+    uint32_t m_uiLastIdx;         // 28
 };
 
 // Constructs the interpolator over a float key set, holding a reference to it.
@@ -334,9 +334,9 @@ NiFloatInterpolator* NiFloatInterpolator::NiFloatInterpolator_ctor_NiFloatData(N
 {
     NiKeyBasedInterpolator_ctor();
     vtable = NiFloatInterpolator_vftable;
-    value = NiInterpolator_INVALID_FLOAT;
-    floatData.Set(pkFloatData);
-    lastIndex = 0;
+    m_fFloatValue = NiInterpolator_INVALID_FLOAT;
+    m_spFloatData.Set(pkFloatData);
+    m_uiLastIdx = 0;
     return this;
 }
 }   // namespace ns_NiFloatInterpolator_ctor_NiFloatData
@@ -383,7 +383,7 @@ public:
     virtual void unk00();
     virtual void DeleteThis();
 
-    int32_t refCount;
+    int32_t m_uiRefCount;
 };
 
 class FloatHolder_141c1e040
@@ -392,20 +392,20 @@ public:
     uint64_t field00;
     uint64_t field08;
     uint64_t unk10;
-    float value;
-    RefCountedObject* object;
+    float m_fFloatValue;
+    RefCountedObject* m_spFloatData;
 };
 
 void NiFloatInterpolator_SetPoseValue(FloatHolder_141c1e040* self, float fPoseValue)
 {
-    RefCountedObject* object = self->object;
+    RefCountedObject* object = self->m_spFloatData;
     if (object)
     {
-        self->object = 0;
-        if (_InterlockedDecrement((long*)&object->refCount) == 0)
+        self->m_spFloatData = 0;
+        if (_InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
             object->DeleteThis();
     }
-    self->value = fPoseValue;
+    self->m_fFloatValue = fPoseValue;
 }
 
 // @f4 0x141c1e090  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:39
@@ -427,11 +427,11 @@ namespace ns_NiFloatInterpolator_GetKeyCount {
 class NiFloatData : public NiObject
 {
 public:
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown014[0x4];
-    NiFloatKey* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    NiFloatKey* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiFloatInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -441,14 +441,14 @@ public:
     uint32_t NiFloatInterpolator_GetKeyCount(uint16_t channel) const;
 
     unsigned char unknown010[0x10];
-    NiFloatData* data;
+    NiFloatData* m_spFloatData;
 };
 
 uint32_t NiFloatInterpolator::NiFloatInterpolator_GetKeyCount(uint16_t usChannel) const
 {
-    if (data == NULL)
+    if (m_spFloatData == NULL)
         return 0;
-    return data->numKeys;
+    return m_spFloatData->m_uiNumKeys;
 }
 }   // namespace ns_NiFloatInterpolator_GetKeyCount
 
@@ -464,11 +464,11 @@ namespace ns_NiFloatInterpolator_GetKeyType {
 class NiFloatData : public NiObject
 {
 public:
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown014[0x4];
-    NiFloatKey* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    NiFloatKey* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiFloatInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -478,14 +478,14 @@ public:
     uint32_t NiFloatInterpolator_GetKeyType(uint16_t channel) const;
 
     unsigned char unknown010[0x10];
-    NiFloatData* data;
+    NiFloatData* m_spFloatData;
 };
 
 uint32_t NiFloatInterpolator::NiFloatInterpolator_GetKeyType(uint16_t usChannel) const
 {
-    if (data == NULL)
+    if (m_spFloatData == NULL)
         return NiAnimationKey::NOINTERP;
-    return data->interpolation;
+    return m_spFloatData->m_eType;
 }
 }   // namespace ns_NiFloatInterpolator_GetKeyType
 
@@ -508,11 +508,11 @@ namespace ns_NiFloatInterpolator_GetKeyArray {
 class NiFloatData : public NiObject
 {
 public:
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown014[0x4];
-    NiFloatKey* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    NiFloatKey* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiFloatInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -522,14 +522,14 @@ public:
     void* NiFloatInterpolator_GetKeyArray(uint16_t channel) const;
 
     unsigned char unknown010[0x10];
-    NiFloatData* data;
+    NiFloatData* m_spFloatData;
 };
 
 void* NiFloatInterpolator::NiFloatInterpolator_GetKeyArray(uint16_t usChannel) const
 {
-    if (data == NULL)
+    if (m_spFloatData == NULL)
         return NULL;
-    return data->keys;
+    return m_spFloatData->m_pkKeys;
 }
 }   // namespace ns_NiFloatInterpolator_GetKeyArray
 
@@ -545,11 +545,11 @@ namespace ns_NiFloatInterpolator_GetKeyStride {
 class NiFloatData : public NiObject
 {
 public:
-    uint32_t numKeys;
+    uint32_t m_uiNumKeys;
     unsigned char unknown014[0x4];
-    NiFloatKey* keys;
-    uint32_t interpolation;
-    uint8_t keySize;
+    NiFloatKey* m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // src: RTTI (NiFloatInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -559,14 +559,14 @@ public:
     uint8_t NiFloatInterpolator_GetKeyStride(uint16_t channel) const;
 
     unsigned char unknown010[0x10];
-    NiFloatData* data;
+    NiFloatData* m_spFloatData;
 };
 
 uint8_t NiFloatInterpolator::NiFloatInterpolator_GetKeyStride(uint16_t usChannel) const
 {
-    if (data == NULL)
+    if (m_spFloatData == NULL)
         return 0;
-    return data->keySize;
+    return m_spFloatData->m_ucKeySize;
 }
 }   // namespace ns_NiFloatInterpolator_GetKeyStride
 
@@ -590,13 +590,13 @@ public:
     void NiFloatInterpolator_GuaranteeTimeRange(float start, float end);
 
     unsigned char unknown010[0x10];
-    NiFloatData* data;
+    NiFloatData* m_spFloatData;
 };
 
 void NiFloatInterpolator::NiFloatInterpolator_GuaranteeTimeRange(float fStartTime, float fEndTime)
 {
-    if (data)
-        NiFloatData_GuaranteeKeysAtStartAndEnd(data, fStartTime, fEndTime);
+    if (m_spFloatData)
+        NiFloatData_GuaranteeKeysAtStartAndEnd(m_spFloatData, fStartTime, fEndTime);
 }
 }   // namespace ns_NiFloatInterpolator_GuaranteeTimeRange
 
@@ -703,26 +703,26 @@ void NiFloatInterpolator_dtor(NiFloatInterpolator* apThis)
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatInterpolator(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -748,24 +748,24 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: RTTI (.?AVNiFloatInterpolator@@); the reference it holds at +0x20
-struct NiFloatInterpolatorDtorView {
+struct NiFloatInterpolator {
     void* vtable;
     void* unk08;
     void* unk10;
     void* unk18;
-    NiRefObject* member;  // 20
+    NiRefObject* m_spFloatData;  // 20
 };
 
 // src: RTTI (slot 0 of NiFloatInterpolator's vtable: its scalar deleting destructor, written out). Releases the reference at
 // +0x20 (an NiPointer), runs NiKeyBasedInterpolator's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(NiFloatInterpolatorDtorView* object, unsigned int flags)
+void* ScalarDeletingDestructor(NiFloatInterpolator* object, unsigned int flags)
 {
-    NiRefObject* member = object->member;
-    if (member && _InterlockedDecrement(&member->refCount) == 0) {
+    NiRefObject* member = object->m_spFloatData;
+    if (member && _InterlockedDecrement(&member->m_uiRefCount) == 0) {
         member->DeleteThis();
     }
     NiKeyBasedInterpolator_dtor(reinterpret_cast<NiKeyBasedInterpolator*>(object));

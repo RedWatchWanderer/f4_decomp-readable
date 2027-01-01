@@ -18,15 +18,15 @@ namespace BSScript {
 class TypeInfo
 {
 public:
-    uint64_t uiRawType;
+    uint64_t uData;
 };
 
 namespace Internal {
 
 struct NameTypeEntry
 {
-    BSFixedString kName;   // 00
-    TypeInfo kType;        // 08
+    BSFixedString First;   // 00
+    TypeInfo Second;        // 08
 };
 
 extern NameTypeEntry BSScript_Internal_VDescTable_QEmpty_instance;   // the static empty entry of VDescTable's bounds-checked lookup
@@ -44,9 +44,9 @@ public:
         if (!(uiGuard & 1))
         {
             BSScript_Internal_VDescTable_QEmpty_local_static_guard = uiGuard | 1;
-            BSFixedString_ctor(&BSScript_Internal_VDescTable_QEmpty_instance.kName);
-            BSScript_Internal_VDescTable_QEmpty_instance.kType.uiRawType = 0;
-            *(uint32_t*)&BSScript_Internal_VDescTable_QEmpty_instance.kType = 0;
+            BSFixedString_ctor(&BSScript_Internal_VDescTable_QEmpty_instance.First);
+            BSScript_Internal_VDescTable_QEmpty_instance.Second.uData = 0;
+            *(uint32_t*)&BSScript_Internal_VDescTable_QEmpty_instance.Second = 0;
             atexit(atexit_BSScript_Internal_VDescTable_QEmpty_instance);
         }
         return BSScript_Internal_VDescTable_QEmpty_instance;
@@ -94,7 +94,7 @@ StackIndexMap::StackIndexMap(const VDescTable& arDesc) : pkSlots(0)
         for (uint32_t i = 0; i < arDesc.usTotalEntries; ++i)
         {
             uint32_t uiHash;
-            BSCRC32::GenerateCRC(uiHash, BSFixedString_QString(&arDesc.GetEntry(i).kName), BSCRC32::FORCE_CASE_UPPER, 0);
+            BSCRC32::GenerateCRC(uiHash, BSFixedString_QString(&arDesc.GetEntry(i).First), BSCRC32::FORCE_CASE_UPPER, 0);
             uiHash &= uiMask;
             uint32_t uiIndex = uiHash;
             Slot* pSlot = &pkSlots[uiIndex];

@@ -72,7 +72,7 @@ bool HolderStub::TeleportData_lambda_3763db3e_operator_call(layout::HandleListHe
 namespace ns_DoorTeleportData_ctor {
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-struct BoundPoint
+struct NiPoint3
 {
     float x;
     float y;
@@ -88,16 +88,16 @@ struct BoundPoint
 
 struct BoundingBox
 {
-    BoundPoint minimum;
-    BoundPoint maximum;
-    bool initialized;
+    NiPoint3 minimum;
+    NiPoint3 rotation;
+    bool cFlags;
 
     void Reset()
     {
         const float unsetCoordinate = 3.4028135e38f;
-        initialized = false;
+        cFlags = false;
         minimum.Reset(unsetCoordinate);
-        maximum.Reset(unsetCoordinate);
+        rotation.Reset(unsetCoordinate);
     }
 };
 
@@ -158,18 +158,18 @@ struct TESObjectREFR
     NiRefObject handle;
 };
 
-struct ReferencePtr
+struct NiPointer_TESObjectREFR
 {
-    TESObjectREFR* reference;
+    TESObjectREFR* m_pObject;
 
-    void CopyFrom(const ReferencePtr& other)
+    void CopyFrom(const NiPointer_TESObjectREFR& other)
     {
-        TESObjectREFR* previous = reference;
-        if (previous != other.reference)
+        TESObjectREFR* previous = m_pObject;
+        if (previous != other.m_pObject)
         {
-            if (other.reference)
-                other.reference->handle.Acquire();
-            reference = other.reference;
+            if (other.m_pObject)
+                other.m_pObject->handle.Acquire();
+            m_pObject = other.m_pObject;
             if (previous)
                 previous->handle.Release();
         }
@@ -177,8 +177,8 @@ struct ReferencePtr
 
     void Release()
     {
-        if (reference)
-            reference->handle.Release();
+        if (m_pObject)
+            m_pObject->handle.Release();
     }
 };
 
@@ -186,16 +186,16 @@ class TESObjectCELL;
 struct DoorTeleportData
 {
     TESObjectCELL* pTransitionCell;
-    ReferenceHandle handle;
-    void GetLinkedDoorPtr(ReferencePtr* result) const;
+    ReferenceHandle hLinkedDoor;
+    void GetLinkedDoorPtr(NiPointer_TESObjectREFR* result) const;
 };
 
-bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, ReferencePtr* reference);
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, NiPointer_TESObjectREFR* reference);
 
-void DoorTeleportData::GetLinkedDoorPtr(ReferencePtr* result) const
+void DoorTeleportData::GetLinkedDoorPtr(NiPointer_TESObjectREFR* result) const
 {
-    ReferenceHandle handle = this->handle;
-    ReferencePtr reference = { 0 };
+    ReferenceHandle handle = this->hLinkedDoor;
+    NiPointer_TESObjectREFR reference = { 0 };
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &reference);
     result->CopyFrom(reference);
     reference.Release();
@@ -207,12 +207,12 @@ namespace ns_DoorTeleportData_GetTeleportPosition {
 struct DoorTeleportData {
     uint64_t pTransitionCell;
     uint32_t hLinkedDoor;
-    uint8_t unk0C;
+    unsigned char position[0xc];
     void* GetTeleportPosition();
 };
 
 void* DoorTeleportData::GetTeleportPosition() {
-    return &unk0C;
+    return position;
 }
 }   // namespace ns_DoorTeleportData_GetTeleportPosition
 
@@ -222,12 +222,12 @@ struct DoorTeleportData {
     uint64_t pTransitionCell;
     uint64_t unk08;
     uint64_t unk10;
-    uint8_t unk18;
+    unsigned char rotation[0xc];
     void* GetTeleportRotation();
 };
 
 void* DoorTeleportData::GetTeleportRotation() {
-    return &unk18;
+    return rotation;
 }
 }   // namespace ns_DoorTeleportData_GetTeleportRotation
 
@@ -611,15 +611,15 @@ public:
     BSHandleRefObject handleRef;  // 20
 };
 
-struct SmartPtr
+struct BSPointerHandleSmartPointer
 {
-    SmartPtr() throw() : pObject(0) {}
+    BSPointerHandleSmartPointer() throw() : m_pObject(0) {}
 
-    TESObjectREFR* pObject;
+    TESObjectREFR* m_pObject;
 };
 
 // src: shared symbol map (BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer)
-bool ResolveHandle(const unsigned int* phHandle, SmartPtr& arspObject) throw();
+bool ResolveHandle(const unsigned int* phHandle, BSPointerHandleSmartPointer& arspObject) throw();
 
 // src: Gamebryo NiPointer<T> (for references released through the handle ref count)
 template <class T>
@@ -645,7 +645,7 @@ public:
 struct DoorTeleportData
 {
     char pad00[8];
-    ObjectRefHandle linkedDoor;  // 08
+    ObjectRefHandle hLinkedDoor;  // 08
 
     TESForm* GetTeleportSpace();
 };
@@ -653,10 +653,10 @@ struct DoorTeleportData
 // src: PC_PDB_2019 0x1400e01a0
 TESForm* DoorTeleportData::GetTeleportSpace()
 {
-    ObjectRefHandle hDoor(linkedDoor);
-    SmartPtr spdoor;
+    ObjectRefHandle hDoor(hLinkedDoor);
+    BSPointerHandleSmartPointer spdoor;
     ResolveHandle(hDoor.GetBits(), spdoor);
-    NiPointer<TESObjectREFR> spRef(spdoor.pObject, NiPointer<TESObjectREFR>::Adopt());
+    NiPointer<TESObjectREFR> spRef(spdoor.m_pObject, NiPointer<TESObjectREFR>::Adopt());
     if (spRef)
         return spRef->GetSpace();
     return 0;
@@ -668,14 +668,14 @@ namespace ns_DoorTeleportData_SetTeleportPosition {
 struct DoorTeleportData {
     uint64_t pTransitionCell;  // 00
     uint32_t hLinkedDoor;  // 08
-    Point3 point;  // 0C
+    Point3 position;  // 0C
 
     void DoorTeleportData_SetTeleportPosition(const Point3& a_point);
 };
 
 void DoorTeleportData::DoorTeleportData_SetTeleportPosition(const Point3& aTeleportPos)
 {
-    point = aTeleportPos;
+    position = aTeleportPos;
 }
 }   // namespace ns_DoorTeleportData_SetTeleportPosition
 
@@ -685,14 +685,14 @@ struct DoorTeleportData {
     uint64_t pTransitionCell;  // 00
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
-    Point3 point;  // 18
+    Point3 rotation;  // 18
 
     void DoorTeleportData_SetTeleportRotation(const Point3& a_point);
 };
 
 void DoorTeleportData::DoorTeleportData_SetTeleportRotation(const Point3& aTeleportRot)
 {
-    point = aTeleportRot;
+    rotation = aTeleportRot;
 }
 }   // namespace ns_DoorTeleportData_SetTeleportRotation
 
@@ -746,7 +746,7 @@ template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
 class BSUntypedPointerHandle
 {
 public:
-    unsigned int value;
+    unsigned int iBits;
 };
 
 template <class T, class Handle>
@@ -800,7 +800,7 @@ void DoorTeleportData::Load(TESFile* apFile)
         TeleportChunk data = {};
         apFile->GetChunkData(&data, sizeof(data));
 
-        hLinkedDoor.handle.value = data.linkedDoor;
+        hLinkedDoor.handle.iBits = data.linkedDoor;
         if (bAllowTransitionCells_uValue_str)
             pTransitionCell = reinterpret_cast<TESObjectCELL*>(static_cast<size_t>(data.transitionCell));
         position = data.position;
@@ -819,7 +819,7 @@ template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
 public:
-    unsigned int value;
+    unsigned int iBits;
 };
 
 template <class Object, class Storage>
@@ -853,23 +853,23 @@ public:
     ObjectRefHandle GetHandle();
 
     // The intervening reference state is unresolved.
-    uint64_t unmapped60;
-    uint64_t unmapped68;
+    uint64_t mLock;
+    uint64_t pSinksA_pBuffer;
     uint64_t unmapped70;
     uint64_t unmapped78;
-    uint64_t unmapped80;
+    uint64_t pPendingRegistersA_pBuffer;
     uint64_t unmapped88;
     uint64_t unmapped90;
-    uint64_t unmapped98;
+    uint64_t pPendingUnregistersA_pBuffer;
     uint64_t unmappedA0;
     uint64_t unmappedA8;
     uint64_t unmappedB0;
-    uint64_t unmappedB8;
+    uint64_t pParentCell;
     uint64_t unmappedC0;
     uint64_t unmappedC8;
     uint64_t unmappedD0;
     uint64_t unmappedD8;
-    TESForm* baseObject;
+    TESForm* data_pObjectReference;
 };
 
 
@@ -878,10 +878,10 @@ public:
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
-    uint64_t unmapped30;
-    uint64_t unmapped38;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint64_t unmapped40;
-    ExtraDataList* extraList;
+    ExtraDataList* spExtraList;
 };
 
 // src: reasoned names for the form types, flags, and extra-data type used here
@@ -918,15 +918,15 @@ public:
 // src: PC_PDB_2019 0x1400e03d0
 bool DoorTeleportData::InitItem(TESForm* apOwner)
 {
-    unsigned int tempID = hLinkedDoor.handle.value;
-    hLinkedDoor.handle.value = BSUntypedPointerHandle_21_5_hNull;
+    unsigned int tempID = hLinkedDoor.handle.iBits;
+    hLinkedDoor.handle.iBits = BSUntypedPointerHandle_21_5_hNull;
 
     TESForm_AddCompileIndex(tempID, TESForm_GetFile(apOwner, -1));
     TESObjectREFR* linkedDoor = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(tempID));
-    if (!linkedDoor || !linkedDoor->baseObject)
+    if (!linkedDoor || !linkedDoor->data_pObjectReference)
         return false;
 
-    switch (linkedDoor->baseObject->cFormType)
+    switch (linkedDoor->data_pObjectReference->cFormType)
     {
     case kDoorFormType:
     {
@@ -946,7 +946,7 @@ bool DoorTeleportData::InitItem(TESForm* apOwner)
         if (TESObjectCELL* transitionCell = pTransitionCell)
         {
             transitionCell->iFormFlags |= kPublicCellFlag;
-            pTransitionCell->extraList->RemoveExtra(kLockListExtra);
+            pTransitionCell->spExtraList->RemoveExtra(kLockListExtra);
         }
 
     validateTransform:
@@ -982,15 +982,15 @@ struct DoorTeleportData;
 
 struct Arg1
 {
-	unsigned __int64 u0;
-	unsigned int u8;
-	unsigned int uc;
-	unsigned int u10;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned char u24;
+	unsigned __int64 pTransitionCell;
+	unsigned int hLinkedDoor;
+	unsigned int position_x;
+	unsigned int position_y;
+	unsigned int position_z;
+	unsigned int rotation_x;
+	unsigned int rotation_y;
+	unsigned int rotation_z;
+	unsigned char cFlags;
 };
 
 struct DoorTeleportData
@@ -1009,15 +1009,15 @@ struct DoorTeleportData
 
 void DoorTeleportData::Copy(Arg1* apCopy)
 {
-	hLinkedDoor = apCopy->u8;
-	pTransitionCell = apCopy->u0;
-	position_x = apCopy->uc;
-	position_y = apCopy->u10;
-	position_z = apCopy->u14;
-	rotation_x = apCopy->u18;
-	rotation_y = apCopy->u1c;
-	rotation_z = apCopy->u20;
-	unsigned char u242 = apCopy->u24;
+	hLinkedDoor = apCopy->hLinkedDoor;
+	pTransitionCell = apCopy->pTransitionCell;
+	position_x = apCopy->position_x;
+	position_y = apCopy->position_y;
+	position_z = apCopy->position_z;
+	rotation_x = apCopy->rotation_x;
+	rotation_y = apCopy->rotation_y;
+	rotation_z = apCopy->rotation_z;
+	unsigned char u242 = apCopy->cFlags;
 	cFlags = (unsigned char)u242;
 }
 }   // namespace ns_DoorTeleportData_Copy
@@ -1124,20 +1124,20 @@ public:
     template <class T>
     void WriteValue(T aValue)
     {
-        const uint32_t uiSize = m_size + sizeof(T);
-        if (uiSize > m_capacity)
+        const uint32_t uiSize = iBufferPosition + sizeof(T);
+        if (uiSize > iBufferSize)
             ExpandBuffer(uiSize);
-        *(T*)(m_buffer + m_size) = aValue;
-        m_size = uiSize;
+        *(T*)(Buffer + iBufferPosition) = aValue;
+        iBufferPosition = uiSize;
     }
 
 protected:
     void ExpandBuffer(uint32_t auiSize);
 
 public:
-    char* m_buffer;         // 08
-    uint32_t m_capacity;    // 10
-    uint32_t m_size;        // 14
+    char* Buffer;         // 08
+    uint32_t iBufferSize;    // 10
+    uint32_t iBufferPosition;        // 14
 };
 
 // src: PC_PDB_2019

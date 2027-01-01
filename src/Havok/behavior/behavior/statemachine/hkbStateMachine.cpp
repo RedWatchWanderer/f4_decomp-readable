@@ -457,7 +457,7 @@ public:
 
     struct ChildrenInfo
     {
-        hkArray<hkbNodeChildInfo>* m_children;
+        hkArray<hkbNodeChildInfo>* m_childInfos;
     };
 
     virtual ~hkbNode();
@@ -568,17 +568,17 @@ static_assert(sizeof(hkbNodeChildInfo) == 0x18, "hkbNodeChildInfo layout");
 void hkbStateMachine::getChildren(int flags, ChildrenInfo& childrenInfo)
 {
     if (flags & ACTIVE_ONLY) {
-        childrenInfo.m_children->setSize(1);
+        childrenInfo.m_childInfos->setSize(1);
         const hkbGenerator* activeChild = getCurrentActiveChild();
-        (*childrenInfo.m_children)[0].m_node = activeChild;
-        (*childrenInfo.m_children)[0].m_isActive = true;
+        (*childrenInfo.m_childInfos)[0].m_node = activeChild;
+        (*childrenInfo.m_childInfos)[0].m_isActive = true;
         return;
     }
 
     int numChildren = 0;
     for (; numChildren < m_states.getSize(); ++numChildren) {
-        childrenInfo.m_children->setSize(numChildren + 1);
-        (*childrenInfo.m_children)[numChildren].m_node = m_states[numChildren]->m_generator;
+        childrenInfo.m_childInfos->setSize(numChildren + 1);
+        (*childrenInfo.m_childInfos)[numChildren].m_node = m_states[numChildren]->m_generator;
     }
 
     const int numStates = m_states.getSize();
@@ -590,8 +590,8 @@ void hkbStateMachine::getChildren(int flags, ChildrenInfo& childrenInfo)
                 hkLong transitionOffset = 0;
                 do {
                     if (hkAddByteOffsetConst(stateTransitions.begin(), transitionOffset)->m_transition) {
-                        childrenInfo.m_children->setSize(numChildren + 1);
-                        (*childrenInfo.m_children)[numChildren].m_node =
+                        childrenInfo.m_childInfos->setSize(numChildren + 1);
+                        (*childrenInfo.m_childInfos)[numChildren].m_node =
                             hkAddByteOffsetConst(stateTransitions.begin(), transitionOffset)->m_transition;
                         ++numChildren;
                     }
@@ -606,8 +606,8 @@ void hkbStateMachine::getChildren(int flags, ChildrenInfo& childrenInfo)
         const int numTransitions = wildcardTransitions->m_transitions.getSize();
         for (int transitionIndex = 0; transitionIndex < numTransitions; ++transitionIndex) {
             if (wildcardTransitions->m_transitions[transitionIndex].m_transition) {
-                childrenInfo.m_children->setSize(numChildren + 1);
-                (*childrenInfo.m_children)[numChildren].m_node =
+                childrenInfo.m_childInfos->setSize(numChildren + 1);
+                (*childrenInfo.m_childInfos)[numChildren].m_node =
                     wildcardTransitions->m_transitions[transitionIndex].m_transition;
                 ++numChildren;
             }
@@ -772,10 +772,10 @@ public:
     {
     public:
         hkArray<StateMachineInfo> m_stateMachineInfos;
-        char m_otherGlobalTransitionMembers[0x10];
-        hkPointerMap<const hkbNode*, int> m_stateMachineToIndex;
-        char m_transitionsByStateMachine[0x10];
-        hkPointerMap<hkUint16, hkbStateMachine*> m_idToStateMachine;
+        char m_eventlessGlobalTransitionStateMachineIndices[0x10];
+        hkPointerMap<const hkbNode*, int> m_stateMachineTemplateToIndexMap;
+        char m_eventToStateMachineInfoIndices[0x10];
+        hkPointerMap<hkUint16, hkbStateMachine*> m_idToStateMachineTemplateMap;
     };
 
     hkbNode* getNodeTemplate(const hkbNode* node) const;
@@ -806,7 +806,7 @@ inline hkbStateMachine::TransitionInfo* hkbStateMachine::getTransitionInfo(
         const hkbStateMachine* stateMachine =
             reference.m_stateMachineId == -1
                 ? this
-                : behavior.m_globalTransitionData->m_idToStateMachine.getWithDefault(
+                : behavior.m_globalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(
                       static_cast<hkUint16>(reference.m_stateMachineId), nullptr);
         return &stateMachine->m_wildcardTransitions->m_transitions[reference.m_transitionIndex];
     }
@@ -833,14 +833,14 @@ void hkbStateMachine::setInternalStateUser(
         if (transitionReference.m_stateMachineId != -1 && effect->m_variableBindingSet.val()) {
             const hkbNode* stateMachineTemplate = rootBehavior->getNodeTemplate(this);
             const int stateMachineIndex =
-                rootBehavior->m_globalTransitionData->m_stateMachineToIndex.getWithDefault(stateMachineTemplate, -1);
+                rootBehavior->m_globalTransitionData->m_stateMachineTemplateToIndexMap.getWithDefault(stateMachineTemplate, -1);
             const hkbBehaviorGraph::GlobalTransitionData& globalTransitions = *rootBehavior->m_globalTransitionData;
             const hkbBehaviorGraph* stateMachineBehavior =
                 globalTransitions.m_stateMachineInfos[stateMachineIndex].m_behavior;
-            const hkbStateMachine* transitionMachine = globalTransitions.m_idToStateMachine.getWithDefault(
+            const hkbStateMachine* transitionMachine = globalTransitions.m_idToStateMachineTemplateMap.getWithDefault(
                 static_cast<hkUint16>(transitionReference.m_stateMachineId), nullptr);
             const int transitionMachineIndex =
-                rootBehavior->m_globalTransitionData->m_stateMachineToIndex.getWithDefault(transitionMachine, -1);
+                rootBehavior->m_globalTransitionData->m_stateMachineTemplateToIndexMap.getWithDefault(transitionMachine, -1);
             const hkbBehaviorGraph* transitionBehavior =
                 rootBehavior->m_globalTransitionData->m_stateMachineInfos[transitionMachineIndex].m_behavior;
             if (transitionBehavior != stateMachineBehavior) {
@@ -923,14 +923,14 @@ public:
     {
         hkUint64 unk00;
         hkUint64 unk08;
-        hkUint64 unk10;
-        hkUint64 unk18;
+        hkUint64 m_variableBindingSet;
+        hkUint64 m_cachedBindables_m_data;
         hkUint64 unk20;
         hkUint64 unk28;
-        hkUint64 unk30;
+        hkUint64 m_listeners_m_data;
         hkUint64 unk38;
-        hkUint64 unk40;
-        hkUint64 unk48;
+        hkUint64 m_enterNotifyEvents;
+        hkUint64 m_exitNotifyEvents;
         TransitionInfoArray* m_transitions;
     };
 
@@ -942,25 +942,25 @@ private:
 
 public:
     hkUint64 unk008;
-    hkUint64 unk010;
-    hkUint64 unk018;
+    hkUint64 m_variableBindingSet;
+    hkUint64 m_cachedBindables_m_data;
     hkUint64 unk020;
     hkUint64 unk028;
-    hkUint64 unk030;
-    hkUint64 unk038;
+    hkUint64 m_userData;
+    hkUint64 m_name;
     hkUint64 unk040;
-    hkUint64 unk048;
+    hkUint64 m_nodeInfo;
     hkUint64 unk050;
     hkUint64 unk058;
     hkUint64 unk060;
     hkUint64 unk068;
     hkUint64 unk070;
-    hkUint64 unk078;
+    hkUint64 m_syncInfo;
     hkUint64 unk080;
     hkUint64 unk088;
-    hkUint64 unk090;
-    hkUint64 unk098;
-    hkUint64 unk0A0;
+    hkUint64 m_eventToSendWhenStateOrTransitionChanges_m_payload;
+    hkUint64 m_eventToSendWhenStateOrTransitionChanges_m_sender;
+    hkUint64 m_startStateIdSelector;
     int m_startStateId;
     int m_returnToPreviousStateEventId;
     int m_randomTransitionEventId;
@@ -971,25 +971,25 @@ public:
     hkUint64 unk0C8;
     hkArray<StateInfo*> m_states;
     TransitionInfoArray* m_wildcardTransitions;
-    hkUint64 unk0E8;
-    hkUint64 unk0F0;
+    hkUint64 m_stateIdToIndexMap;
+    hkUint64 m_activeTransitions_m_data;
     hkUint64 unk0F8;
-    hkUint64 unk100;
+    hkUint64 m_transitionFlags_m_data;
     hkUint64 unk108;
-    hkUint64 unk110;
+    hkUint64 m_wildcardTransitionFlags_m_data;
     hkUint64 unk118;
-    hkUint64 unk120;
+    hkUint64 m_delayedTransitions_m_data;
     hkUint64 unk128;
     hkUint64 unk130;
     hkUint64 unk138;
     unsigned int unk140;
-    hkUint16 m_currentStateIndexAndEntered;
+    hkUint16 m_sCurrentStateIndexAndEntered;
 };
 
 // src: PC_PDB_2019 0x14189a020
 void hkbStateMachine::getActiveEvents(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeEvents) const
 {
-    insertActiveEvents(m_states.m_data[m_currentStateIndexAndEntered >> 1]->m_transitions, activeEvents);
+    insertActiveEvents(m_states.m_data[m_sCurrentStateIndexAndEntered >> 1]->m_transitions, activeEvents);
     insertActiveEvents(m_wildcardTransitions, activeEvents);
 
     if (m_returnToPreviousStateEventId >= 0)
@@ -1064,13 +1064,13 @@ public:
                           hkbGeneratorOutput& output, float timeOffset) const;
 
     unsigned char m_unk000[0xc0];  // 0x008
-    bool m_hasStateToGenerate;     // 0x0c8
+    bool m_isActive;     // 0x0c8
 };
 
 void hkbStateMachine::generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput,
                                hkbGeneratorOutput& output, float timeOffset) const
 {
-    if (!m_hasStateToGenerate)
+    if (!m_isActive)
         return;
 
     const hkbGeneratorOutput* childrenOutput = *activeChildrenOutput;
@@ -1130,13 +1130,13 @@ struct hkbNodeInternalStateInfo {
 };
 
 struct ActiveTransitionInfo {
-    void* unk00;
-    hkbNodeInternalStateInfo* value;
+    void* m_transitionEffect;
+    hkbNodeInternalStateInfo* m_transitionEffectInternalStateInfo;
 };
 
 void hkbStateMachine_ActiveTransitionInfo_dtor(ActiveTransitionInfo* holder)
 {
-    hkbNodeInternalStateInfo* object = holder->value;
+    hkbNodeInternalStateInfo* object = holder->m_transitionEffectInternalStateInfo;
     if (!object || object->flags == 0) {
         return;
     }
@@ -1160,20 +1160,20 @@ namespace ns_hkbStateMachine_TransitionInfoArray_ctor {
 // field types, their members after offsets)
 
 
-struct hkArray_hkbStateMachine_TransitionInfo_hkContain_e898
+struct hkArray_hkbStateMachine_TransitionInfo
 {
-    hkArray_hkbStateMachine_TransitionInfo_hkContain_e898() : unk00(0), unk08(0), unk0C((uint32_t)0x80000000) {}
+    hkArray_hkbStateMachine_TransitionInfo() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
 
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
+    uint64_t m_data;   // 00
+    uint32_t m_size;   // 08
+    uint32_t m_capacityAndFlags;   // 0C
 };
 
 struct hkBool
 {
-    hkBool() : unk00((uint8_t)0x1) {}
+    hkBool() : m_bool((uint8_t)0x1) {}
 
-    uint8_t unk00;   // 00
+    uint8_t m_bool;   // 00
 };
 
 struct hkBool_21
@@ -1190,7 +1190,7 @@ class TransitionInfoArray : public hkReferencedObject
 public:
     TransitionInfoArray();
 
-    hkArray_hkbStateMachine_TransitionInfo_hkContain_e898 m_transitions;   // 10 hkArray<hkbStateMachine::TransitionInfo,hkContainerHeapAllocator>
+    hkArray_hkbStateMachine_TransitionInfo m_transitions;   // 10 hkArray<hkbStateMachine::TransitionInfo,hkContainerHeapAllocator>
     hkBool m_hasEventlessTransitions;   // 20 hkBool
     hkBool_21 m_hasTimeBoundedTransitions;   // 21 hkBool
 };
@@ -1211,12 +1211,12 @@ struct TransitionInfo
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    int32_t flag;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
+    uint64_t m_transition;
+    uint64_t m_condition;
+    int32_t m_eventId;
+    uint32_t m_toStateId;
+    uint32_t m_fromNestedStateId;
+    uint32_t m_toNestedStateId;
     uint32_t unk40;
     uint32_t unk44;
 };
@@ -1225,18 +1225,18 @@ struct TransitionInfoArray
 {
     uint64_t unk00;
     uint64_t unk08;
-    TransitionInfo* items;
-    int32_t count;
+    TransitionInfo* m_transitions_m_data;
+    int32_t m_transitions_m_size;
     bool hasEventlessTransitions();
 };
 
 bool TransitionInfoArray::hasEventlessTransitions()
 {
     bool result = false;
-    int32_t count = this->count;
+    int32_t count = this->m_transitions_m_size;
     for (int32_t i = 0; i < count; ++i)
     {
-        result |= (items[i].flag == -1);
+        result |= (m_transitions_m_data[i].m_eventId == -1);
     }
     return result;
 }
@@ -1320,7 +1320,7 @@ struct StateInfo;
 struct StateInfo
 {
     uint8_t pad0[0x58];
-    void* m58; // +0x58
+    void* m_generator; // +0x58
     void setGenerator(hkbGenerator* apArg2);
 };
 
@@ -1373,11 +1373,11 @@ void StateInfo::setGenerator(hkbGenerator* generator)
     {
         HkAddReference(generator);
     }
-    if (m58 != 0)
+    if (m_generator != 0)
     {
-        HkRemoveReference(m58);
+        HkRemoveReference(m_generator);
     }
-    m58 = generator;
+    m_generator = generator;
 }
 }   // namespace ns_hkbStateMachine_StateInfo_setGenerator
 
@@ -1388,24 +1388,24 @@ class hkMemoryAllocator;
 class hkContainerHeapAllocator_x;
 struct hkArrayUtil { static void _reserveMore(hkMemoryAllocator& a, void* arr, int elemSize); };
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkArrayL {
-    hkbStateListener** data;
-    int size;
-    int capAndFlags;
+struct hkArray_hkbStateListener_ptr {
+    hkbStateListener** m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 class StateInfo {
 public:
     void addListener(hkbStateListener* listener);
     char pad[0x30];
-    hkArrayL m_listeners;
+    hkArray_hkbStateListener_ptr m_listeners;
 };
 void hkbStateMachine_StateInfo_addListener(StateInfo* self, hkbStateListener* listener)
 {
     listener->addReference();
-    hkArrayL* a = &self->m_listeners;
-    if (a->size == (a->capAndFlags & 0x3fffffff))
+    hkArray_hkbStateListener_ptr* a = &self->m_listeners;
+    if (a->m_size == (a->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, a, 8);
-    a->data[a->size++] = listener;
+    a->m_data[a->m_size++] = listener;
 }
 }   // namespace ns_hkbStateMachine_StateInfo_addListener
 
@@ -1427,15 +1427,15 @@ struct StateInfo {
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    hkbStateListener** listeners;
-    int32_t listenerCount;
+    hkbStateListener** m_listeners_m_data;
+    int32_t m_listeners_m_size;
     void onUpdate(void* context, float value, void* sm);
 };
 
 void StateInfo::onUpdate(void* context, float timestep, void* sm)
 {
-    for (int32_t i = 0; i < listenerCount; ++i) {
-        hkbStateListener* listener = listeners[i];
+    for (int32_t i = 0; i < m_listeners_m_size; ++i) {
+        hkbStateListener* listener = m_listeners_m_data[i];
         listener->onUpdateImplementation(context, timestep, sm);
     }
 }
@@ -3096,9 +3096,9 @@ public:
         hkUint64 unk08;
         hkUint64 unk10;
         hkUint64 unk18;
-        hkUint64 unk20;
-        hkUint64 unk28;
-        int unk30;
+        hkUint64 m_transition;
+        hkUint64 m_condition;
+        int m_eventId;
         int m_toStateId;
         hkUint64 unk38;
         hkUint64 unk40;
@@ -3118,17 +3118,17 @@ public:
     {
         hkUint64 unk00;
         hkUint64 unk08;
-        hkUint64 unk10;
-        hkUint64 unk18;
+        hkUint64 m_variableBindingSet;
+        hkUint64 m_cachedBindables_m_data;
         hkUint64 unk20;
         hkUint64 unk28;
-        hkUint64 unk30;
+        hkUint64 m_listeners_m_data;
         hkUint64 unk38;
-        hkUint64 unk40;
-        hkUint64 unk48;
+        hkUint64 m_enterNotifyEvents;
+        hkUint64 m_exitNotifyEvents;
         TransitionInfoArray* m_transitions;
-        hkUint64 unk58;
-        hkUint64 unk60;
+        hkUint64 m_generator;
+        hkUint64 m_name;
         int m_stateId;
     };
 
@@ -3137,25 +3137,25 @@ public:
 
     hkUint64 unk000;
     hkUint64 unk008;
-    hkUint64 unk010;
-    hkUint64 unk018;
+    hkUint64 m_variableBindingSet;
+    hkUint64 m_cachedBindables_m_data;
     hkUint64 unk020;
     hkUint64 unk028;
-    hkUint64 unk030;
-    hkUint64 unk038;
+    hkUint64 m_userData;
+    hkUint64 m_name;
     hkUint64 unk040;
-    hkUint64 unk048;
+    hkUint64 m_nodeInfo;
     hkUint64 unk050;
     hkUint64 unk058;
     hkUint64 unk060;
     hkUint64 unk068;
     hkUint64 unk070;
-    hkUint64 unk078;
+    hkUint64 m_syncInfo;
     hkUint64 unk080;
     hkUint64 unk088;
-    hkUint64 unk090;
-    hkUint64 unk098;
-    hkUint64 unk0A0;
+    hkUint64 m_eventToSendWhenStateOrTransitionChanges_m_payload;
+    hkUint64 m_eventToSendWhenStateOrTransitionChanges_m_sender;
+    hkUint64 m_startStateIdSelector;
     hkUint64 unk0A8;
     hkUint64 unk0B0;
     hkUint64 unk0B8;
@@ -3310,15 +3310,15 @@ int hkbStateMachine::getStateIndex(int stateId) const
 // @f4 0x14189bbd0  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2510
 namespace ns_hkbStateMachine_beginGlobalTransition {
 struct hkbStateMachine;
-struct TransitionInfoReference { short state, index; short machine; };
-struct ProspectiveTransitionInfo { TransitionInfoReference transition, effect; int destination; };
-struct Info { char intervals[0x30]; int event; char condition[12]; short priority; char flags[6]; };
-struct TransitionInfoArray { char referencedObject[16]; Info* entries; };
-struct StateInfo { char properties[0x50]; TransitionInfoArray* transitions; };
-struct GraphData { char properties[0x50]; char nodeMap[16]; };
-struct Graph { char properties[0xe8]; GraphData* data; };
-struct hkbCharacter { char properties[0x80]; Graph* behavior; };
-struct hkbContext { hkbCharacter* character; Graph* root; };
+struct TransitionInfoReference { short m_fromStateIndex, m_transitionIndex; short m_stateMachineId; };
+struct ProspectiveTransitionInfo { TransitionInfoReference m_transitionInfoReference, m_transitionInfoReferenceForTE; int m_toStateId; };
+struct Info { char intervals[0x30]; int m_eventId; char condition[12]; short m_priority; char flags[6]; };
+struct TransitionInfoArray { char referencedObject[16]; Info* m_transitions_m_data; };
+struct StateInfo { char properties[0x50]; TransitionInfoArray* m_transitions; };
+struct GraphData { char properties[0x50]; char m_idToStateMachineTemplateMap[16]; };
+struct Graph { char properties[0xe8]; GraphData* m_globalTransitionData; };
+struct hkbCharacter { char properties[0x80]; Graph* m_behaviorGraph; };
+struct hkbContext { hkbCharacter* m_character; Graph* m_rootBehavior; };
 struct Allocator;
 struct AllocatorVTable {
     void* allocationMethods[4];
@@ -3328,9 +3328,9 @@ struct Allocator { AllocatorVTable* methods; };
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-struct StackAllocator { char base[16]; int slabSize; char* top; char* end; char* firstNonLifo; };
-extern char* hkLifoAllocator_allocateFromNewSlab(StackAllocator*, int);
-extern void hkLifoAllocator_slowBlockFree(StackAllocator*, void*, int);
+struct hkLifoAllocator { char base[16]; int m_slabSize; char* m_cur; char* m_end; char* m_firstNonLifoEnd; };
+extern char* hkLifoAllocator_allocateFromNewSlab(hkLifoAllocator*, int);
+extern void hkLifoAllocator_slowBlockFree(hkLifoAllocator*, void*, int);
 extern void hkArrayUtil_reserveMore(Allocator*, void*, int);
 extern hkbStateMachine* hkMapBase_getWithDefault_uint64(const void*, unsigned __int64, unsigned __int64);
 
@@ -3345,14 +3345,14 @@ template<class T> struct Array {
         capacity = 0x80000000;
     }
 };
-struct LocalArray : Array<ProspectiveTransitionInfo> { ProspectiveTransitionInfo* local; int count; };
+struct hkLocalArray_hkbStateMachine_ProspectiveTransitionInfo : Array<ProspectiveTransitionInfo> { ProspectiveTransitionInfo* m_localMemory; int m_initialCapacity; };
 extern void hkbStateMachine_findBestTransitions(hkbStateMachine*, const hkbStateMachine*, short, int, int, bool, bool, bool, const hkbContext&, Array<TransitionInfoReference>&);
 extern void hkbStateMachine_requestTransitions(hkbStateMachine*, const hkbContext&, Array<ProspectiveTransitionInfo>&, int, bool, bool, bool);
 
 struct hkbStateMachine {
     char generatorAndSettings[0xd0];
     StateInfo** m_states_m_data;
-    int stateCount, stateCapacity;
+    int m_states_m_size, m_states_m_capacityAndFlags;
     TransitionInfoArray* m_wildcardTransitions;
     char runtimeState[0x5c];
     unsigned short m_sCurrentStateIndexAndEntered;
@@ -3361,68 +3361,68 @@ struct hkbStateMachine {
 };
 void hkbStateMachine::beginGlobalTransition(const hkbContext& context, ProspectiveTransitionInfo& pti) {
     Array<TransitionInfoReference> gTif1s;
-    hkbStateMachine_findBestTransitions(this, 0, m_sCurrentStateIndexAndEntered >> 1, -1, pti.destination, true, false, false, context, gTif1s);
+    hkbStateMachine_findBestTransitions(this, 0, m_sCurrentStateIndexAndEntered >> 1, -1, pti.m_toStateId, true, false, false, context, gTif1s);
     Array<TransitionInfoReference> gTif2s;
-    hkbStateMachine_findBestTransitions(this, 0, -1, -1, pti.destination, true, false, true, context, gTif2s);
-    Graph* root = context.root ? context.root : context.character->behavior;
+    hkbStateMachine_findBestTransitions(this, 0, -1, -1, pti.m_toStateId, true, false, true, context, gTif2s);
+    Graph* root = context.m_rootBehavior ? context.m_rootBehavior : context.m_character->m_behaviorGraph;
     Info* localInfo;
     if (!gTif1s.size) localInfo = 0;
     else {
         const TransitionInfoReference& candidate = gTif1s.data[0];
-        if (candidate.state == -1) {
-            hkbStateMachine* owner = candidate.machine == -1 ? this : hkMapBase_getWithDefault_uint64(root->data->nodeMap, (unsigned short)candidate.machine, 0);
-            localInfo = &owner->m_wildcardTransitions->entries[candidate.index];
+        if (candidate.m_fromStateIndex == -1) {
+            hkbStateMachine* owner = candidate.m_stateMachineId == -1 ? this : hkMapBase_getWithDefault_uint64(root->m_globalTransitionData->m_idToStateMachineTemplateMap, (unsigned short)candidate.m_stateMachineId, 0);
+            localInfo = &owner->m_wildcardTransitions->m_transitions_m_data[candidate.m_transitionIndex];
         } else {
-            localInfo = &m_states_m_data[candidate.state]->transitions->entries[candidate.index];
+            localInfo = &m_states_m_data[candidate.m_fromStateIndex]->m_transitions->m_transitions_m_data[candidate.m_transitionIndex];
         }
     }
     Info* globalInfo;
     if (!gTif2s.size) globalInfo = 0;
     else {
         const TransitionInfoReference& candidate = gTif2s.data[0];
-        if (candidate.state == -1) {
-            hkbStateMachine* owner = candidate.machine == -1 ? this : hkMapBase_getWithDefault_uint64(root->data->nodeMap, (unsigned short)candidate.machine, 0);
-            globalInfo = &owner->m_wildcardTransitions->entries[candidate.index];
+        if (candidate.m_fromStateIndex == -1) {
+            hkbStateMachine* owner = candidate.m_stateMachineId == -1 ? this : hkMapBase_getWithDefault_uint64(root->m_globalTransitionData->m_idToStateMachineTemplateMap, (unsigned short)candidate.m_stateMachineId, 0);
+            globalInfo = &owner->m_wildcardTransitions->m_transitions_m_data[candidate.m_transitionIndex];
         } else {
-            globalInfo = &m_states_m_data[candidate.state]->transitions->entries[candidate.index];
+            globalInfo = &m_states_m_data[candidate.m_fromStateIndex]->m_transitions->m_transitions_m_data[candidate.m_transitionIndex];
         }
     }
     Info* active;
     {
-        const TransitionInfoReference& candidate = pti.transition;
-        if (candidate.state == -1) {
-            hkbStateMachine* owner = candidate.machine == -1 ? this : hkMapBase_getWithDefault_uint64(root->data->nodeMap, (unsigned short)candidate.machine, 0);
-            active = &owner->m_wildcardTransitions->entries[candidate.index];
+        const TransitionInfoReference& candidate = pti.m_transitionInfoReference;
+        if (candidate.m_fromStateIndex == -1) {
+            hkbStateMachine* owner = candidate.m_stateMachineId == -1 ? this : hkMapBase_getWithDefault_uint64(root->m_globalTransitionData->m_idToStateMachineTemplateMap, (unsigned short)candidate.m_stateMachineId, 0);
+            active = &owner->m_wildcardTransitions->m_transitions_m_data[candidate.m_transitionIndex];
         } else {
-            active = &m_states_m_data[candidate.state]->transitions->entries[candidate.index];
+            active = &m_states_m_data[candidate.m_fromStateIndex]->m_transitions->m_transitions_m_data[candidate.m_transitionIndex];
         }
     }
-    if (globalInfo && (!localInfo || globalInfo->priority > localInfo->priority)) {
-        if (globalInfo->priority > active->priority) pti.effect = gTif2s.data[0];
-    } else if (localInfo && localInfo->priority > active->priority) pti.effect = gTif1s.data[0];
+    if (globalInfo && (!localInfo || globalInfo->m_priority > localInfo->m_priority)) {
+        if (globalInfo->m_priority > active->m_priority) pti.m_transitionInfoReferenceForTE = gTif2s.data[0];
+    } else if (localInfo && localInfo->m_priority > active->m_priority) pti.m_transitionInfoReferenceForTE = gTif1s.data[0];
 
-    LocalArray ptis;
-    ptis.count = 1;
-    StackAllocator* stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    char* buffer = stack->top;
+    hkLocalArray_hkbStateMachine_ProspectiveTransitionInfo ptis;
+    ptis.m_initialCapacity = 1;
+    hkLifoAllocator* stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    char* buffer = stack->m_cur;
     char* next = buffer + 128;
-    if (128 <= stack->slabSize && next <= stack->end) stack->top = next;
+    if (128 <= stack->m_slabSize && next <= stack->m_end) stack->m_cur = next;
     else buffer = hkLifoAllocator_allocateFromNewSlab(stack, 128);
     ptis.data = reinterpret_cast<ProspectiveTransitionInfo*>(buffer);
     ptis.capacity = 0x80000001;
-    ptis.local = ptis.data;
+    ptis.m_localMemory = ptis.data;
     if (ptis.size == 1) hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &ptis, sizeof(ProspectiveTransitionInfo));
     ProspectiveTransitionInfo* slot = ptis.data + ptis.size;
     if (slot) *slot = pti;
     ++ptis.size;
-    hkbStateMachine_requestTransitions(this, context, ptis, active->event, false, false, true);
+    hkbStateMachine_requestTransitions(this, context, ptis, active->m_eventId, false, false, true);
 
-    char* start = reinterpret_cast<char*>(ptis.local);
+    char* start = reinterpret_cast<char*>(ptis.m_localMemory);
     if (start == reinterpret_cast<char*>(ptis.data)) ptis.size = 0;
-    int bytes = (ptis.count * sizeof(ProspectiveTransitionInfo) + 127) & ~127;
-    stack = static_cast<StackAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    int bytes = (ptis.m_initialCapacity * sizeof(ProspectiveTransitionInfo) + 127) & ~127;
+    stack = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int aligned = (bytes + 15) & ~15;
-    if (bytes <= stack->slabSize && start + aligned == stack->top && stack->firstNonLifo != start) stack->top = start;
+    if (bytes <= stack->m_slabSize && start + aligned == stack->m_cur && stack->m_firstNonLifoEnd != start) stack->m_cur = start;
     else hkLifoAllocator_slowBlockFree(stack, start, aligned);
     ptis.clear();
     gTif2s.clear();
@@ -3448,7 +3448,7 @@ public:
     bool m_wrapAroundStateId;
     char reserved2[0xb];
     StateInfo** m_states;
-    int m_numStates;
+    int m_states_m_size;
 
 private:
     bool isThereNextClosestStateId(int stateId, int eventId, int& nextClosestStateId);
@@ -3462,7 +3462,7 @@ bool hkbStateMachine::isThereNextClosestStateId(int stateId, int eventId, int& n
 
     const bool goToHigher = (m_transitionToNextLowerStateEventId != eventId);
 
-    for (int i = 0; i < m_numStates; ++i)
+    for (int i = 0; i < m_states_m_size; ++i)
     {
         const int candidateId = m_states[i]->m_stateId;
         if (candidateId < minStateId) minStateId = candidateId;
@@ -3526,16 +3526,16 @@ struct hkArray {
 class hkbStateMachine;
 
 struct GlobalTransitionData {
-    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, f30, f38, f40, f48;
-    hkPointerMap<uint16_t, hkbStateMachine*> m_stateMachineIdToTemplateMap;
+    uint64_t f00, f08, m_stateMachineInfos_m_data, m_cachedBindables_m_data, m_eventlessGlobalTransitionStateMachineIndices_m_data, f28, m_stateMachineTemplateToIndexMap_m_map_m_elem, f38, m_eventToStateMachineInfoIndices_m_map_m_elem, f48;
+    hkPointerMap<uint16_t, hkbStateMachine*> m_idToStateMachineTemplateMap;
 };
 
 class hkbBehaviorGraph {
 public:
-    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, f30, f38;
-    uint64_t f40, f48, f50, f58, f60, f68, f70, f78;
-    uint64_t f80, f88, f90, f98, fA0, fA8, fB0, fB8;
-    uint64_t fC0, fC8, fD0, fD8, fE0;
+    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, m_userData, m_name;
+    uint64_t f40, m_nodeInfo, f50, f58, f60, f68, f70, m_syncInfo;
+    uint64_t f80, f88, m_uniqueIdPool_m_data, f98, m_idToStateMachineTemplateMap, m_mirroredExternalIdMap_m_data, fB0, m_pseudoRandomGenerator;
+    uint64_t m_rootGenerator, m_data, m_template, m_rootGeneratorClone, m_activeNodes;
     GlobalTransitionData* m_globalTransitionData;
 };
 
@@ -3561,13 +3561,13 @@ public:
     };
 
     struct StateInfo {
-        uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, f30, f38, f40, f48;
+        uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, m_listeners_m_data, f38, m_enterNotifyEvents, m_exitNotifyEvents;
         TransitionInfoArray* m_transitions;
     };
 
     struct ActiveTransitionInfo {
-        uint64_t f00;
-        uint64_t f08;
+        uint64_t m_transitionEffect;
+        uint64_t m_transitionEffectInternalStateInfo;
         TransitionInfoReference m_transitionInfoReference;
         uint16_t m_pad16;
         uint64_t m_cachedBindables_m_data;
@@ -3581,9 +3581,9 @@ public:
         uint64_t m_variableBindingSet_m_pntr;
     };
 
-    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, f30, f38;
-    uint64_t f40, f48, f50, f58, f60, f68, f70, f78;
-    uint64_t f80, f88, f90, f98, fA0, fA8, fB0, fB8;
+    uint64_t f00, f08, m_variableBindingSet_m_pntr, m_cachedBindables_m_data, f20, f28, m_userData, m_name;
+    uint64_t f40, m_nodeInfo, f50, f58, f60, f68, f70, m_syncInfo;
+    uint64_t f80, f88, m_eventToSendWhenStateOrTransitionChanges_m_payload, m_eventToSendWhenStateOrTransitionChanges_m_sender, m_startStateIdSelector, fA8, fB0, fB8;
     uint64_t fC0, fC8;
     hkArray<StateInfo*> m_states;
     TransitionInfoArray* m_wildcardTransitions;
@@ -3605,7 +3605,7 @@ bool hkbStateMachine::canTransition(const hkbBehaviorGraph& rootBehavior) const 
         ((((active->m_transitionInfoReference.m_fromStateIndex == -1)
             ? &((active->m_transitionInfoReference.m_stateMachineId == -1)
                 ? this
-                : rootBehavior.m_globalTransitionData->m_stateMachineIdToTemplateMap.getWithDefault(
+                : rootBehavior.m_globalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(
                       static_cast<uint16_t>(active->m_transitionInfoReference.m_stateMachineId), 0))
                    ->m_wildcardTransitions->m_transitions[active->m_transitionInfoReference.m_transitionIndex]
             : &m_states[active->m_transitionInfoReference.m_fromStateIndex]
@@ -3617,7 +3617,7 @@ bool hkbStateMachine::canTransition(const hkbBehaviorGraph& rootBehavior) const 
         if (ref.m_fromStateIndex == -1) {
             const hkbStateMachine* sm = (ref.m_stateMachineId == -1)
                 ? this
-                : rootBehavior.m_globalTransitionData->m_stateMachineIdToTemplateMap.getWithDefault(
+                : rootBehavior.m_globalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(
                       static_cast<uint16_t>(ref.m_stateMachineId), 0);
             info = &sm->m_wildcardTransitions->m_transitions[ref.m_transitionIndex];
         } else {
@@ -3749,10 +3749,10 @@ public:
     {
     public:
         hkArray<StateMachineInfo> m_stateMachineInfos;
-        hkUint8 m_transitionTables[0x10];
-        hkPointerMap<const hkbNode*, int> m_stateMachineTemplateToIndex;
-        hkUint8 m_stateMachineLinks[0x10];
-        hkPointerMap<hkUint16, hkbStateMachine*> m_idToStateMachineTemplate;
+        hkUint8 m_eventlessGlobalTransitionStateMachineIndices[0x10];
+        hkPointerMap<const hkbNode*, int> m_stateMachineTemplateToIndexMap;
+        hkUint8 m_eventToStateMachineInfoIndices[0x10];
+        hkPointerMap<hkUint16, hkbStateMachine*> m_idToStateMachineTemplateMap;
     };
 
     hkbNode* getNodeClone(hkbNode* nodeTemplate) const;
@@ -3764,12 +3764,12 @@ public:
 
     hkbStateMachine* getStateMachineTemplate(hkUint16 id) const
     {
-        return m_globalTransitionData->m_idToStateMachineTemplate.getWithDefault(id, nullptr);
+        return m_globalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(id, nullptr);
     }
 
     int getStateMachineIndex(const hkbNode* stateMachineTemplate) const
     {
-        return m_globalTransitionData->m_stateMachineTemplateToIndex.getWithDefault(stateMachineTemplate, -1);
+        return m_globalTransitionData->m_stateMachineTemplateToIndexMap.getWithDefault(stateMachineTemplate, -1);
     }
 
     const StateMachineInfo& getStateMachineInfo(int index) const
@@ -3926,7 +3926,7 @@ public:
             const hkUint16 effectStateMachineId = static_cast<hkUint16>(reference.m_stateMachineId);
             hkbBehaviorGraph* ownBehavior = transitions.m_stateMachineInfos[ownIndex].m_behavior;
             const hkbStateMachine* effectTemplate =
-                transitions.m_idToStateMachineTemplate.getWithDefault(effectStateMachineId, nullptr);
+                transitions.m_idToStateMachineTemplateMap.getWithDefault(effectStateMachineId, nullptr);
             const int effectIndex = behavior.getStateMachineIndex(effectTemplate);
             hkbBehaviorGraph* effectBehavior = behavior.getStateMachineInfo(effectIndex).m_behavior;
             if (effectBehavior != ownBehavior) {
@@ -4108,7 +4108,7 @@ class hkbBehaviorGraph : public hkbGenerator
 public:
     hkbStateMachine* getStateMachineTemplate(hkUint16 id) const
     {
-        return m_globalTransitionData->m_idToStateMachineTemplate.getWithDefault(id, nullptr);
+        return m_globalTransitionData->m_idToStateMachineTemplateMap.getWithDefault(id, nullptr);
     }
 
     void requestUpdateActiveNodes(const hkbContext& context, hkbNode* node, bool stateOrTransitionChanged);
@@ -4118,7 +4118,7 @@ private:
     {
     public:
         hkUint8 m_stateMachineTables[0x40];
-        hkPointerMap<hkUint16, hkbStateMachine*> m_idToStateMachineTemplate;
+        hkPointerMap<hkUint16, hkbStateMachine*> m_idToStateMachineTemplateMap;
     };
 
     hkUint8 m_behaviorConfiguration[0x60];
@@ -4386,7 +4386,7 @@ public:
   hkArray<hkUint8> m_wildcardTransitionFlags;
   hkArray<DelayedTransitionInfo> m_delayedTransitions;
   char m_pad2[0x141 - 0x130];
-  hkBool m_pendingStartState;
+  hkBool m_echoNextUpdate;
 
   void setState(int stateId, const hkbContext &context, bool ignoreTransitions, bool forceTransition,
                 bool clearStateHistory) throw();
@@ -4407,12 +4407,12 @@ private:
 
 // src: PC_PDB_2019 0x14189ed50
 void hkbStateMachine::updateTransitions(const hkbContext &context, int eventId, bool startDelayedAbuttedTransition) {
-  if (m_pendingStartState && eventId == -1) {
+  if (m_echoNextUpdate && eventId == -1) {
     int startStateId = getStartStateId(context);
     if (startStateId != m_currentStateId && m_selfTransitionMode != hkbStateMachine_StateMachineSelfTransitionMode::SELF_TRANSITION_MODE_NO_TRANSITION) {
       setState(startStateId, context, false, m_selfTransitionMode == hkbStateMachine_StateMachineSelfTransitionMode::SELF_TRANSITION_MODE_FORCE_TRANSITION_TO_START_STATE, false);
     }
-    m_pendingStartState = false;
+    m_echoNextUpdate = false;
   }
   const int numDelayed = m_delayedTransitions.getSize();
   for (int i = 0; i < numDelayed; i++) {
@@ -4457,15 +4457,15 @@ namespace ns_hkbStateMachine_removeTransitionsToState {
 struct StateInfo {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_variableBindingSet;
+    uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
+    uint64_t m_listeners_m_data;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    void* target;
+    uint64_t m_enterNotifyEvents;
+    uint64_t m_exitNotifyEvents;
+    void* m_transitions;
 };
 
 struct hkbStateMachine {
@@ -4508,7 +4508,7 @@ void hkbStateMachine::removeTransitionsToState(int stateId)
 {
     for (int32_t i = 0; i < m_states_m_size; ++i) {
         StateInfo* entry = m_states_m_data[i];
-        hkbStateMachine_removeTransitionsToState_TransitionInfoArray(stateId, entry->target);
+        hkbStateMachine_removeTransitionsToState_TransitionInfoArray(stateId, entry->m_transitions);
     }
 
     if (m_wildcardTransitions != 0)
@@ -4599,7 +4599,7 @@ struct hkbStateMachine
 struct StateInfo
 {
     uint8_t pad0[0x50];
-    void* m50;
+    void* m_transitions;
 };
 
 int hkbStateMachine_getStateIndex(void*, int);
@@ -4611,7 +4611,7 @@ void hkbStateMachine_setCurrentStateID(void*, int);
 void hkbStateMachine::setStateInternal(int stateId, unsigned char isReturnToPreviousState, void* context)
 {
     int idx = hkbStateMachine_getStateIndex(this, stateId);
-    hkbStateMachine_initTransitionIntervals(this, m_states_m_data[idx]->m50, &m100);
+    hkbStateMachine_initTransitionIntervals(this, m_states_m_data[idx]->m_transitions, &m100);
     if (m_wildcardTransitions != 0)
     {
         hkbStateMachine_initTransitionIntervals(this, m_wildcardTransitions, &m110);
@@ -4636,14 +4636,14 @@ void hkbStateMachine::setStateInternal(int stateId, unsigned char isReturnToPrev
 
 // @f4 0x14189f280  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:738
 struct Rec72 {
-  int m_a0, m_a1;
-  int m_b0, m_b1;
-  int m_c0, m_c1;
-  int m_d0, m_d1;
-  hkReferencedObject *m_p;
-  hkReferencedObject *m_q;
-  int m_i;
-  int m_j;
+  int m_triggerInterval_m_enterEventId, m_triggerInterval_m_exitEventId;
+  int m_triggerInterval_m_enterTime, m_triggerInterval_m_exitTime;
+  int m_initiateInterval_m_enterEventId, m_initiateInterval_m_exitEventId;
+  int m_initiateInterval_m_enterTime, m_initiateInterval_m_exitTime;
+  hkReferencedObject *m_transition;
+  hkReferencedObject *m_condition;
+  int m_eventId;
+  int m_toStateId;
   long long m_e;
   int m_f;
 };
@@ -4651,16 +4651,16 @@ struct Rec72 {
 Rec72 *hkbStateMachine_addTransitionInternal(void *unused, int i, int j, hkReferencedObject *p, hkReferencedObject *q,
                      hkArray<Rec72> &arr) {
   Rec72 t;
-  t.m_p = p;
-  t.m_q = q;
-  t.m_i = i;
+  t.m_transition = p;
+  t.m_condition = q;
+  t.m_eventId = i;
   t.m_e = 0;
-  t.m_j = j;
+  t.m_toStateId = j;
   t.m_f = 0;
-  t.m_d0 = t.m_d1 = 0;
-  t.m_b0 = t.m_b1 = 0;
-  t.m_c0 = t.m_c1 = -1;
-  t.m_a0 = t.m_a1 = -1;
+  t.m_initiateInterval_m_enterTime = t.m_initiateInterval_m_exitTime = 0;
+  t.m_triggerInterval_m_enterTime = t.m_triggerInterval_m_exitTime = 0;
+  t.m_initiateInterval_m_enterEventId = t.m_initiateInterval_m_exitEventId = -1;
+  t.m_triggerInterval_m_enterEventId = t.m_triggerInterval_m_exitEventId = -1;
   arr.pushBack(t);
   Rec72 &r = arr[arr.getSize() - 1];
   if (p) p->addReference();
@@ -4754,8 +4754,8 @@ template<class T> struct StateArray {
 struct TransitionInfoArray {
     void* vtable;
     unsigned short memorySize, referenceCount;
-    StateArray<TransitionInfo> transitions;
-    bool hasEventlessTransitions, hasTimeBoundedTransitions;
+    StateArray<TransitionInfo> m_transitions;
+    bool m_hasEventlessTransitions, m_hasTimeBoundedTransitions;
 };
 
 class hkbStateMachine {
@@ -4768,9 +4768,9 @@ void hkbStateMachine::initTransitionIntervals(const TransitionInfoArray* transit
 {
     if (!transitions)
         return;
-    const int count = transitions->transitions.size;
+    const int count = transitions->m_transitions.size;
     for (int i = 0; i < count; ++i) {
-        const TransitionInfo& entry = transitions->transitions.data[i];
+        const TransitionInfo& entry = transitions->m_transitions.data[i];
         unsigned char active = 0;
         if (entry.flags & 2) {
             active &= ~2;
@@ -4796,7 +4796,7 @@ namespace ns_hkbStateMachine_updateTransitionIntervalsForTime {
 struct StateInfo
 {
     char pad00[0x50];
-    void* value50;
+    void* m_transitions;
 };
 
 struct hkbStateMachine
@@ -4806,8 +4806,8 @@ struct hkbStateMachine
     char padD8[0x8];
     void* m_wildcardTransitions;
     char padE8[0x18];
-    char first100[0x10];
-    char second110[0x10];
+    char m_transitionFlags[0x10];
+    char m_wildcardTransitionFlags[0x10];
     char pad120[0x24];
     uint16_t m_sCurrentStateIndexAndEntered;
     void updateTransitionIntervalsForTime(float value);
@@ -4819,21 +4819,21 @@ void hkbStateMachine::updateTransitionIntervalsForTime(float timestep)
 {
     uint16_t index = m_sCurrentStateIndexAndEntered >> 1;
     StateInfo* entry = m_states_m_data[index];
-    hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray(this, timestep, entry->value50, first100);
+    hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray(this, timestep, entry->m_transitions, m_transitionFlags);
 
     if (m_wildcardTransitions != 0)
-        hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray(this, timestep, m_wildcardTransitions, second110);
+        hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray(this, timestep, m_wildcardTransitions, m_wildcardTransitionFlags);
 }
 }   // namespace ns_hkbStateMachine_updateTransitionIntervalsForTime
 
 // @f4 0x14189f910  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:2261
 struct hkbStateMachineTransitionInfo
 {
-    int enterEventId0;
-    int exitEventId0;
+    int m_triggerInterval_m_enterEventId;
+    int m_triggerInterval_m_exitEventId;
     uint8_t pad08[8];
-    int enterEventId1;
-    int exitEventId1;
+    int m_initiateInterval_m_enterEventId;
+    int m_initiateInterval_m_exitEventId;
     uint8_t pad18[0x2a];
     uint8_t flags;
     uint8_t pad43[5];
@@ -4842,15 +4842,15 @@ struct hkbStateMachineTransitionInfo
 struct hkbStateMachineTransitionInfoArray
 {
     uint8_t pad00[0x10];
-    hkbStateMachineTransitionInfo* data;
-    int size;
+    hkbStateMachineTransitionInfo* m_transitions_m_data;
+    int m_transitions_m_size;
 };
 
 struct hkByteArray
 {
-    uint8_t* data;
-    int size;
-    int capacityAndFlags;
+    uint8_t* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 class hkbStateMachine_89f910
@@ -4865,27 +4865,27 @@ void hkbStateMachine_89f910::updateTransitionIntervalsForEvent(int eventId, hkbS
     if (!transitions)
         return;
 
-    int count = transitions->size;
+    int count = transitions->m_transitions_m_size;
     for (int index = 0; index < count; ++index)
     {
-        const hkbStateMachineTransitionInfo& transition = transitions->data[index];
-        uint8_t& flag = flags.data[index];
+        const hkbStateMachineTransitionInfo& transition = transitions->m_transitions_m_data[index];
+        uint8_t& flag = flags.m_data[index];
 
         if (transition.flags & 2)
         {
-            uint8_t mask = static_cast<uint8_t>(transition.enterEventId1 != eventId);
+            uint8_t mask = static_cast<uint8_t>(transition.m_initiateInterval_m_enterEventId != eventId);
             flag |= static_cast<uint8_t>(static_cast<uint8_t>(mask - 1) & 2);
 
-            mask = static_cast<uint8_t>(transition.exitEventId1 == eventId);
+            mask = static_cast<uint8_t>(transition.m_initiateInterval_m_exitEventId == eventId);
             flag &= static_cast<uint8_t>(static_cast<uint8_t>(mask - 1) | 0xfd);
         }
 
         if (transition.flags & 1)
         {
-            uint8_t mask = static_cast<uint8_t>(transition.enterEventId0 != eventId);
+            uint8_t mask = static_cast<uint8_t>(transition.m_triggerInterval_m_enterEventId != eventId);
             flag |= static_cast<uint8_t>(static_cast<uint8_t>(mask - 1) & 1);
 
-            mask = static_cast<uint8_t>(transition.exitEventId0 == eventId);
+            mask = static_cast<uint8_t>(transition.m_triggerInterval_m_exitEventId == eventId);
             flag &= static_cast<uint8_t>(static_cast<uint8_t>(mask - 1) | 0xfe);
         }
     }
@@ -4896,7 +4896,7 @@ namespace ns_hkbStateMachine_updateTransitionIntervalsForEvent {
 struct StateInfo
 {
     char pad00[0x50];
-    void* value50;
+    void* m_transitions;
 };
 
 struct hkbStateMachine
@@ -4906,8 +4906,8 @@ struct hkbStateMachine
     char pad0d8[0x8];
     void* m_wildcardTransitions;
     char pad0e8[0x18];
-    char payload100[0x10];
-    char payload110[0x10];
+    char m_transitionFlags[0x10];
+    char m_wildcardTransitionFlags[0x10];
     char pad120[0x24];
     uint16_t m_sCurrentStateIndexAndEntered;
     void updateTransitionIntervalsForEvent(int value);
@@ -4919,10 +4919,10 @@ void hkbStateMachine::updateTransitionIntervalsForEvent(int eventId)
 {
     uint32_t index = m_sCurrentStateIndexAndEntered >> 1;
     StateInfo* entry = m_states_m_data[index];
-    hkbStateMachine_updateTransitionIntervalsForEvent_TransitionInfoArray(this, eventId, entry->value50, &payload100);
+    hkbStateMachine_updateTransitionIntervalsForEvent_TransitionInfoArray(this, eventId, entry->m_transitions, &m_transitionFlags);
 
     if (m_wildcardTransitions != 0)
-        hkbStateMachine_updateTransitionIntervalsForEvent_TransitionInfoArray(this, eventId, m_wildcardTransitions, &payload110);
+        hkbStateMachine_updateTransitionIntervalsForEvent_TransitionInfoArray(this, eventId, m_wildcardTransitions, &m_wildcardTransitionFlags);
 }
 }   // namespace ns_hkbStateMachine_updateTransitionIntervalsForEvent
 
@@ -5083,7 +5083,7 @@ class hkbBehaviorGraph
 public:
     struct StateMachineInfo
     {
-        hkbStateMachine* m_stateMachine;    // 0x00
+        hkbStateMachine* m_stateMachineTemplate;    // 0x00
     };
 };
 
@@ -5098,7 +5098,7 @@ hkbStateMachine* hkbStateMachine::getNestedStateMachineTemplate(const hkbBehavio
 {
     const hkbBehaviorGraph::StateMachineInfo* info = getNestedStateMachineInfo(behaviorGraph, stateIndex);
     if (info)
-        return info->m_stateMachine;
+        return info->m_stateMachineTemplate;
     return 0;
 }
 }   // namespace ns_hkbStateMachine_getNestedStateMachineTemplate
@@ -5133,11 +5133,11 @@ class hkbBehaviorGraph
 public:
     struct StateMachineInfo
     {
-        hkUint64 unk00;
-        hkUint64 unk08;
-        hkUint64 unk10;
-        hkUint64 unk18;
-        hkArray<int>* unk20;
+        hkUint64 m_stateMachineTemplate;
+        hkUint64 m_behaviorTemplate;
+        hkUint64 m_eventlessGlobalTransitions;
+        hkUint64 m_eventToGlobalTransitionMap;
+        hkArray<int>* m_childStateMachineInfoIndices;
         hkUint64 unk28;
     };
 
@@ -5147,9 +5147,9 @@ public:
         hkUint64 unk00;
         hkUint64 unk08;
         hkArray<StateMachineInfo> m_stateMachineInfos;
-        hkUint64 unk20;
+        hkUint64 m_eventlessGlobalTransitionStateMachineIndices_m_data;
         hkUint64 unk28;
-        hkMapBase<hkUint64, hkUint64, hkMapOperations<hkUint64> > m_nodeToIndexMap;
+        hkMapBase<hkUint64, hkUint64, hkMapOperations<hkUint64> > m_stateMachineTemplateToIndexMap;
     };
 
     // src: PC_PDB_2019 0x14173df20
@@ -5170,10 +5170,10 @@ const hkbBehaviorGraph::StateMachineInfo* hkbStateMachine::getNestedStateMachine
     if (behaviorGraph.getGlobalTransitionData())
     {
         const hkbBehaviorGraph::GlobalTransitionData* data = behaviorGraph.getGlobalTransitionData();
-        int index = (int)data->m_nodeToIndexMap.getWithDefault((hkUlong)behaviorGraph.getNodeTemplate(this), (hkUint64)-1);
+        int index = (int)data->m_stateMachineTemplateToIndexMap.getWithDefault((hkUlong)behaviorGraph.getNodeTemplate(this), (hkUint64)-1);
         if (index >= 0)
         {
-            const hkArray<int>* stateIndices = data->m_stateMachineInfos.m_data[index].unk20;
+            const hkArray<int>* stateIndices = data->m_stateMachineInfos.m_data[index].m_childStateMachineInfoIndices;
             if (stateIndices)
             {
                 int nestedIndex = stateIndices->m_data[stateIndex];
@@ -5227,7 +5227,7 @@ public:
 class hkbBehaviorGraph {
 public:
   char m_pad[0xb8];
-  hkPseudoRandomGenerator *m_randomGenerator;
+  hkPseudoRandomGenerator *m_pseudoRandomGenerator;
 };
 
 class hkbStateMachine {
@@ -5252,7 +5252,7 @@ int hkbStateMachine::getRandomState(const int *const stateIndices, int numStates
     probs[i] = m_states[index]->m_probability;
     total += probs[i];
   }
-  float r = behaviorGraph.m_randomGenerator->getRandReal01();
+  float r = behaviorGraph.m_pseudoRandomGenerator->getRandReal01();
   const int last = numStates - 1;
   int chosen = 0;
   float cumulative = zero;
@@ -5313,18 +5313,18 @@ class hkbCustomIdSelector;
 class hkbStateMachine {
 public:
     struct StateInfo : public hkReferencedObject {
-        void* m_unk10;
-        void* m_unk18;
+        void* m_variableBindingSet;
+        void* m_cachedBindables_m_data;
         void* m_unk20;
         void* m_unk28;
-        void* m_unk30;
+        void* m_listeners_m_data;
         void* m_unk38;
-        void* m_unk40;
+        void* m_enterNotifyEvents;
         hkbNodeInfo* m_unk48;
-        void* m_unk50;
-        void* m_unk58;
-        void* m_unk60;
-        int m_id;
+        void* m_transitions;
+        void* m_generator;
+        void* m_name;
+        int m_stateId;
     };
 
     void* m_vptr;
@@ -5386,14 +5386,14 @@ void hkbStateMachine::finish() {
     m_stateIdToIndexMap = map;
     if (m_states.m_size != 0) {
         map->reserve(hkContainerHeapAllocator_s_alloc, m_states.m_size);
-        if (m_states.m_data[0]->m_id != 0) {
-            m_stateIdToIndexMap->insert(hkContainerHeapAllocator_s_alloc, m_states.m_data[0]->m_id, 0);
+        if (m_states.m_data[0]->m_stateId != 0) {
+            m_stateIdToIndexMap->insert(hkContainerHeapAllocator_s_alloc, m_states.m_data[0]->m_stateId, 0);
         }
         for (int i = 1; i < m_states.m_size; ++i) {
-            if (m_states.m_data[i]->m_id == 0) {
-                m_states.m_data[i]->m_id = i;
+            if (m_states.m_data[i]->m_stateId == 0) {
+                m_states.m_data[i]->m_stateId = i;
             }
-            m_stateIdToIndexMap->insert(hkContainerHeapAllocator_s_alloc, m_states.m_data[i]->m_id, i);
+            m_stateIdToIndexMap->insert(hkContainerHeapAllocator_s_alloc, m_states.m_data[i]->m_stateId, i);
         }
     }
     setCurrentStateID(m_startStateId);
@@ -5640,7 +5640,7 @@ public:
     static void operator delete(void*, size_t) {}
 
     char pad00[0x8e];
-    bool m_isSyncing;       // 0x8e
+    bool m_isMirrored;       // 0x8e
     char pad8f[0x19];
 };
 
@@ -5672,7 +5672,7 @@ void hkbBehaviorGraph::copySyncInfo<1, 1>(const hkbGenerator* from, const hkbGen
         dst->m_syncInfo = new hkbGeneratorSyncInfo();
     hkbGeneratorSyncInfo* dest = dst->m_syncInfo;
     hkString_memCpy(dest, source, 0xa8);
-    dest->m_isSyncing = false;
+    dest->m_isMirrored = false;
 }
 }   // namespace ns_hkbBehaviorGraph_copySyncInfo_1_1
 
@@ -5843,17 +5843,17 @@ class hkLocalPointerMap : public hkMapBase<unsigned __int64, unsigned __int64, h
 {
 public:
 	hkLocalPointerMap(int numKeys);
-	char* m_mem;     // 10
-	int m_memSize;   // 18
+	char* m_data;     // 10
+	int m_numData;   // 18
 };
 
 // src: PC_PDB_2019 0x1418a1220
 template <>
 hkLocalPointerMap<hkbStateMachine::TransitionInfo*, int, hkContainerHeapAllocator>::hkLocalPointerMap(int numKeys)
 {
-	m_memSize = getSizeInBytesFor(numKeys);
-	m_mem = hkAllocateStack<char>(m_memSize);
-	init(m_mem, m_memSize);
+	m_numData = getSizeInBytesFor(numKeys);
+	m_data = hkAllocateStack<char>(m_numData);
+	init(m_data, m_numData);
 }
 }   // namespace ns_hkLocalPointerMap_ctor_hkbStateMachine
 
@@ -6181,24 +6181,24 @@ extern "C" void hkMapBase_dtor_uint64(void* self);
 extern "C" void* (__stdcall *imp_TlsGetValue)(unsigned long idx);
 extern "C" unsigned int hkMemoryRouter_s_memoryRouter;
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
-struct TlsArena { char pad[0x10]; int limit; char pad2[0x4]; void* end; char pad3[0x8]; void* cur; };
+struct hkLifoAllocator { char pad[0x10]; int m_slabSize; char pad2[0x4]; void* m_cur; char pad3[0x8]; void* m_firstNonLifoEnd; };
 namespace hkbStateMachine { class TransitionInfo; }
 template<class T, class I, class A> struct hkLocalPointerMap {
     void* reserved0;
     void* reserved1;
-    void* data;
-    int size;
+    void* m_data;
+    int m_numData;
     ~hkLocalPointerMap();
 };
 typedef hkLocalPointerMap<hkbStateMachine::TransitionInfo*, int, hkContainerHeapAllocator> Map;
 Map::~hkLocalPointerMap() {
     hkMapBase_clearAndDeallocate_uint64(this, hkContainerHeapAllocator_s_alloc);
-    int n = ((int)size + 0x7f) & 0xffffff80;
-    void* p = data;
-    TlsArena* a = (TlsArena*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int n = ((int)m_numData + 0x7f) & 0xffffff80;
+    void* p = m_data;
+    hkLifoAllocator* a = (hkLifoAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int rounded = (n + 0xf) & 0xfffffff0;
-    if (n <= a->limit && (char*)p + rounded == a->end && a->cur != p) {
-        a->end = p;
+    if (n <= a->m_slabSize && (char*)p + rounded == a->m_cur && a->m_firstNonLifoEnd != p) {
+        a->m_cur = p;
     } else {
         hkLifoAllocator_slowBlockFree(a, p, rounded);
     }
@@ -7066,19 +7066,19 @@ struct hkMemoryAllocator {
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array {
-    Element* data;
-    int count;
-    int capacity;
+struct hkArrayBase_hkbStateMachine_StateInfo_ptr {
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hkbStateMachine_StateInfo_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkbStateMachine_StateInfo_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+void hkArrayBase_hkbStateMachine_StateInfo_ptr::hkArrayBase_hkbStateMachine_StateInfo_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hkbStateMachine_StateInfo_clearAndDeallocate
 
@@ -7092,19 +7092,19 @@ struct hkMemoryAllocator {
     virtual void bufAlloc();
     virtual void bufFree(void*, int);
 };
-struct Array {
-    Element* data;
-    int count;
-    int capacity;
+struct hkArrayBase_hkbBindable_ptr {
+    Element* m_data;
+    int m_size;
+    int m_capacityAndFlags;
     void hkArrayBase_hkbBindable_clearAndDeallocate(hkMemoryAllocator& allocator);
 };
 // src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void Array::hkArrayBase_hkbBindable_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    count = 0;
-    if ((capacity & 0x80000000) == 0)
-        alloc.bufFree(data, (capacity & 0x3fffffff) * sizeof(Element));
-    data = 0;
-    capacity = 0x80000000;
+void hkArrayBase_hkbBindable_ptr::hkArrayBase_hkbBindable_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    m_size = 0;
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hkbBindable_clearAndDeallocate
 
@@ -7123,23 +7123,23 @@ struct ActiveTransitionInfo { char data[0x28]; };
 
 void hkbStateMachine_ActiveTransitionInfo_dtor(ActiveTransitionInfo* e);
 
-struct hkArray {
-    ActiveTransitionInfo* data;
-    int size;
-    int capacityAndFlags;
+struct hkArrayBase_hkbStateMachine_ActiveTransitionInfo {
+    ActiveTransitionInfo* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 
     void hkArrayBase_hkbStateMachine_ActiveTransitionInfo_clearAndDeallocate(hkMemoryAllocator* allocator);
 };
 
-void hkArray::hkArrayBase_hkbStateMachine_ActiveTransitionInfo_clearAndDeallocate(hkMemoryAllocator* alloc) {
-    ActiveTransitionInfo* base = data;
-    for (int i = size - 1; i >= 0; --i)
+void hkArrayBase_hkbStateMachine_ActiveTransitionInfo::hkArrayBase_hkbStateMachine_ActiveTransitionInfo_clearAndDeallocate(hkMemoryAllocator* alloc) {
+    ActiveTransitionInfo* base = m_data;
+    for (int i = m_size - 1; i >= 0; --i)
         hkbStateMachine_ActiveTransitionInfo_dtor(&base[i]);
-    size = 0;
-    if (capacityAndFlags >= 0)
-        alloc->bufFree(data, (capacityAndFlags & 0x3fffffff) * (int)sizeof(ActiveTransitionInfo));
-    data = 0;
-    capacityAndFlags = 0x80000000;
+    m_size = 0;
+    if (m_capacityAndFlags >= 0)
+        alloc->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(ActiveTransitionInfo));
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_clearAndDeallocate
 
@@ -7308,28 +7308,28 @@ struct TransitionInfoReference
 
 struct ProspectiveTransitionInfo
 {
-    TransitionInfoReference minimum;
-    TransitionInfoReference maximum;
-    uint32_t key;
+    TransitionInfoReference m_transitionInfoReference;
+    TransitionInfoReference m_transitionInfoReferenceForTE;
+    uint32_t m_toStateId;
 };
 
-struct BoundsArray
+struct hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo
 {
-    ProspectiveTransitionInfo* entries;
-    int32_t size;
-    uint32_t capacityAndFlags;
+    ProspectiveTransitionInfo* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 struct HavokAllocator;
-void hkArrayUtil_reserveMore(HavokAllocator* allocator, BoundsArray* array, int32_t elementSize);
+void hkArrayUtil_reserveMore(HavokAllocator* allocator, hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo* array, int32_t elementSize);
 
-ProspectiveTransitionInfo* hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_expandOne(BoundsArray* array, HavokAllocator* alloc)
+ProspectiveTransitionInfo* hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_expandOne(hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo* array, HavokAllocator* alloc)
 {
-    if (array->size == (array->capacityAndFlags & 0x3fffffff))
+    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, sizeof(ProspectiveTransitionInfo));
 
-    new (array->entries + array->size) ProspectiveTransitionInfo;
-    return array->entries + array->size++;
+    new (array->m_data + array->m_size) ProspectiveTransitionInfo;
+    return array->m_data + array->m_size++;
 }
 }   // namespace ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_expandOne
 
@@ -7384,14 +7384,14 @@ template<class T> inline void ConstructWithCopy(T* destination, int count, const
 }
 struct Allocator;
 extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct Array {
- Element* data; int count; int capacity;
+struct hkArrayBase_hkbStateMachine_StateInfo_ptr {
+ Element* m_data; int m_size; int m_capacityAndFlags;
  void hkArrayBase_hkbStateMachine_StateInfo_pushBack(Allocator& allocator, const Element& value);
 };
-void Array::hkArrayBase_hkbStateMachine_StateInfo_pushBack(Allocator& alloc, const Element& t) {
- if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
- ConstructWithCopy(data+count,1,t);
- ++count;
+void hkArrayBase_hkbStateMachine_StateInfo_ptr::hkArrayBase_hkbStateMachine_StateInfo_pushBack(Allocator& alloc, const Element& t) {
+ if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(Element));
+ ConstructWithCopy(m_data+m_size,1,t);
+ ++m_size;
 }
 }   // namespace ns_hkArrayBase_hkbStateMachine_StateInfo_pushBack
 
@@ -7462,22 +7462,22 @@ unsigned __int64 field30;
 unsigned __int64 field38;
 unsigned __int64 field40;
 TransitionInfo(const TransitionInfo& other):field0(other.field0),field8(other.field8),field10(other.field10),field18(other.field18),field20(other.field20),field28(other.field28),field30(other.field30),field38(other.field38),field40(other.field40){}};
-struct Heap;struct Array;extern void hkArrayUtil_reserveMore(Heap*,Array*,int);
-struct Array {TransitionInfo* data;int count,capacity;void hkArrayBase_hkbStateMachine_TransitionInfo_pushBack(Heap&,const TransitionInfo&);};
-void Array::hkArrayBase_hkbStateMachine_TransitionInfo_pushBack(Heap& alloc,const TransitionInfo& t){if(count==(capacity&0x3fffffff))hkArrayUtil_reserveMore(&alloc,this,sizeof(TransitionInfo));::new(data+count)TransitionInfo(t);++count;}
+struct Heap;struct hkArrayBase_hkbStateMachine_TransitionInfo;extern void hkArrayUtil_reserveMore(Heap*,hkArrayBase_hkbStateMachine_TransitionInfo*,int);
+struct hkArrayBase_hkbStateMachine_TransitionInfo {TransitionInfo* m_data;int m_size,m_capacityAndFlags;void hkArrayBase_hkbStateMachine_TransitionInfo_pushBack(Heap&,const TransitionInfo&);};
+void hkArrayBase_hkbStateMachine_TransitionInfo::hkArrayBase_hkbStateMachine_TransitionInfo_pushBack(Heap& alloc,const TransitionInfo& t){if(m_size==(m_capacityAndFlags&0x3fffffff))hkArrayUtil_reserveMore(&alloc,this,sizeof(TransitionInfo));::new(m_data+m_size)TransitionInfo(t);++m_size;}
 }   // namespace ns_hkArrayBase_hkbStateMachine_TransitionInfo_pushBack
 
 // @f4 0x1418a2ae0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbEventProperty_pushBack {
-struct Object;
+struct hkArrayBase_hkbEventProperty;
 struct hkbEventProperty;
 struct Object3;
 
-struct Object
+struct hkArrayBase_hkbEventProperty
 {
-    void* m0;
-    int m8;
-    int mc;
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 class hkbEventPayload;
@@ -7495,7 +7495,7 @@ struct Object3
     void* m8;
 };
 
-extern "C" void hkArrayUtil_reserveMore(void*, Object*, int);
+extern "C" void hkArrayUtil_reserveMore(void*, hkArrayBase_hkbEventProperty*, int);
 
 static inline void HkAddReference(void* p)
 {
@@ -7531,13 +7531,13 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkArrayBase_hkbEventProperty_pushBack(Object* apArg1, void* alloc, hkbEventProperty* t)
+void hkArrayBase_hkbEventProperty_pushBack(hkArrayBase_hkbEventProperty* apArg1, void* alloc, hkbEventProperty* t)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 0x10);
     }
-    Object3* value7 = (Object3*)((uint8_t*)apArg1->m0 + ((__int64)apArg1->m8 << 4));
+    Object3* value7 = (Object3*)((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size << 4));
     if (value7 != 0)
     {
         int value3 = t->m_id;
@@ -7556,45 +7556,45 @@ void hkArrayBase_hkbEventProperty_pushBack(Object* apArg1, void* alloc, hkbEvent
         }
         value7->m8 = value5;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArrayBase_hkbEventProperty_pushBack
 
 // @f4 0x1418a2bb0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbStateListener_reserve {
 // src: modding community (Havok hkResult)
-struct LocalHkResult
+struct hkResult
 {
-    LocalHkResult(int32_t value) : result(value) {}
+    hkResult(int32_t value) : m_enum(value) {}
 
-    int32_t result; // 0 for success
+    int32_t m_enum; // 0 for success
 };
 
 struct Allocator;
 
 // A Havok-style array: capacityAndFlags is negative when the storage is not owned.
-struct Array
+struct hkArrayBase_hkbStateListener_ptr
 {
-    LocalHkResult hkArrayBase_hkbStateListener_reserve(Allocator* allocator, int32_t count);
+    hkResult hkArrayBase_hkbStateListener_reserve(Allocator* allocator, int32_t count);
 
-    void*   data;             // 0x00
-    int32_t size;             // 0x08
-    int32_t capacityAndFlags; // 0x0C
+    void*   m_data;             // 0x00
+    int32_t m_size;             // 0x08
+    int32_t m_capacityAndFlags; // 0x0C
 };
 
 // Reallocates the array's storage to the capacity, keeping its items.
-LocalHkResult hkArrayUtil_reserve(Allocator* allocator, Array* array, int32_t capacity, int32_t itemSize);
+hkResult hkArrayUtil_reserve(Allocator* allocator, hkArrayBase_hkbStateListener_ptr* array, int32_t capacity, int32_t itemSize);
 
 // Makes room for count 8-byte items, at least doubling the capacity when it grows.
-LocalHkResult Array::hkArrayBase_hkbStateListener_reserve(Allocator* alloc, int32_t n)
+hkResult hkArrayBase_hkbStateListener_ptr::hkArrayBase_hkbStateListener_reserve(Allocator* alloc, int32_t n)
 {
-    int32_t capacity = capacityAndFlags & 0x3FFFFFFF;
+    int32_t capacity = m_capacityAndFlags & 0x3FFFFFFF;
     if (capacity < n)
     {
         int32_t doubled = capacity * 2;
         return hkArrayUtil_reserve(alloc, this, n < doubled ? doubled : n, 8);
     }
-    return LocalHkResult(0);
+    return hkResult(0);
 }
 }   // namespace ns_hkArrayBase_hkbStateListener_reserve
 
@@ -7627,13 +7627,13 @@ extern "C" Cls* hkArrayBase_hkbStateMachine_ActiveTransitionInfo_reserve(Cls* se
 namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
-struct hkArray16 {
+struct hkArrayBase_hkbStateMachine_DelayedTransitionInfo {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkbStateMachine_DelayedTransitionInfo_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
+int32_t* hkArrayBase_hkbStateMachine_DelayedTransitionInfo_reserve(hkArrayBase_hkbStateMachine_DelayedTransitionInfo* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
@@ -7649,13 +7649,13 @@ int32_t* hkArrayBase_hkbStateMachine_DelayedTransitionInfo_reserve(hkArray16* se
 namespace ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
-struct hkArray16 {
+struct hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
+int32_t* hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_reserve(hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
@@ -7670,8 +7670,8 @@ int32_t* hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_reserve(hkArray16
 // @f4 0x1418a2cf0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_unsigned_char_reserveExactly {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArray8 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArrayBase_unsigned_char_reserveExactly(hkArray8* self, int32_t* res, void* alloc, int n) {
+struct hkArrayBase_unsigned_char { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArrayBase_unsigned_char_reserveExactly(hkArrayBase_unsigned_char* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         hkArrayUtil_reserve(res, alloc, self, n, 1);
@@ -7685,8 +7685,8 @@ int32_t* hkArrayBase_unsigned_char_reserveExactly(hkArray8* self, int32_t* res, 
 // @f4 0x1418a2d40  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkbStateMachine_StateInfo_reserveExactly {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArray8 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArrayBase_hkbStateMachine_StateInfo_reserveExactly(hkArray8* self, int32_t* res, void* alloc, int n) {
+struct hkArrayBase_hkbStateMachine_StateInfo_ptr { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArrayBase_hkbStateMachine_StateInfo_reserveExactly(hkArrayBase_hkbStateMachine_StateInfo_ptr* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         hkArrayUtil_reserve(res, alloc, self, n, 8);
@@ -7701,27 +7701,27 @@ int32_t* hkArrayBase_hkbStateMachine_StateInfo_reserveExactly(hkArray8* self, in
 namespace ns_hkArrayBase_hkbStateListener_setSize {
 
 
-struct HavokPointerArray {
-    void** data;
-    int size;
-    int capacityAndFlags;
+struct hkArrayBase_hkbStateListener_ptr {
+    void** m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
-hkResult* hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator* allocator, HavokPointerArray* array,
+hkResult* hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator* allocator, hkArrayBase_hkbStateListener_ptr* array,
                       int capacity, int elementSize);
 
 // src: reasoned name from growing the Havok array and setting its logical size.
-void ResizeHavokPointerArray(HavokPointerArray* array, hkMemoryAllocator* alloc, int size)
+void ResizeHavokPointerArray(hkArrayBase_hkbStateListener_ptr* array, hkMemoryAllocator* alloc, int size)
 {
     const int capacityMask = 0x3fffffff;
-    const int capacity = array->capacityAndFlags & capacityMask;
+    const int capacity = array->m_capacityAndFlags & capacityMask;
     if (capacity < size) {
         const int doubledCapacity = capacity * 2;
         const int newCapacity = size < doubledCapacity ? doubledCapacity : size;
         hkResult result;
-        hkArrayUtil_reserve(&result, alloc, array, newCapacity, sizeof(*array->data));
+        hkArrayUtil_reserve(&result, alloc, array, newCapacity, sizeof(*array->m_data));
     }
-    array->size = size;
+    array->m_size = size;
 }
 }   // namespace ns_hkArrayBase_hkbStateListener_setSize
 
@@ -7729,17 +7729,17 @@ void ResizeHavokPointerArray(HavokPointerArray* array, hkMemoryAllocator* alloc,
 namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_setSize {
 struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
 struct Triple {short a,b,c;Triple():a(-2),b(-1),c(-1){} };
-struct ActiveTransitionInfo {void* unknown;void* pointer;Triple first,second;char rest[12];ActiveTransitionInfo():pointer(0){}~ActiveTransitionInfo();};
-struct Array_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_setSize;void hkArrayUtil_reserve(int*,Allocator*,Array_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_setSize*,int,int);
-struct Array_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_setSize {ActiveTransitionInfo* data;int count,capacity;void hkArrayBase_hkbStateMachine_ActiveTransitionInfo_setSize(Allocator*,int);};
-void Array_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_setSize::hkArrayBase_hkbStateMachine_ActiveTransitionInfo_setSize(Allocator* alloc,int n){int cap=capacity&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,alloc,this,next,40);}int removed=count-n;ActiveTransitionInfo* end=data+n;while(--removed>=0)end[removed].~ActiveTransitionInfo();int added=n-count;ActiveTransitionInfo* first=data+count;for(int i=0;i<added;++i)new(first+i)ActiveTransitionInfo;count=n;}
+struct ActiveTransitionInfo {void* m_transitionEffect;void* m_transitionEffectInternalStateInfo;Triple m_transitionInfoReference,m_transitionInfoReferenceForTE;char rest[12];ActiveTransitionInfo():m_transitionEffectInternalStateInfo(0){}~ActiveTransitionInfo();};
+struct hkArrayBase_hkbStateMachine_ActiveTransitionInfo;void hkArrayUtil_reserve(int*,Allocator*,hkArrayBase_hkbStateMachine_ActiveTransitionInfo*,int,int);
+struct hkArrayBase_hkbStateMachine_ActiveTransitionInfo {ActiveTransitionInfo* m_data;int m_size,m_capacityAndFlags;void hkArrayBase_hkbStateMachine_ActiveTransitionInfo_setSize(Allocator*,int);};
+void hkArrayBase_hkbStateMachine_ActiveTransitionInfo::hkArrayBase_hkbStateMachine_ActiveTransitionInfo_setSize(Allocator* alloc,int n){int cap=m_capacityAndFlags&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,alloc,this,next,40);}int removed=m_size-n;ActiveTransitionInfo* end=m_data+n;while(--removed>=0)end[removed].~ActiveTransitionInfo();int added=n-m_size;ActiveTransitionInfo* first=m_data+m_size;for(int i=0;i<added;++i)new(first+i)ActiveTransitionInfo;m_size=n;}
 }   // namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_setSize
 
 // @f4 0x1418a2ee0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_setSize {
-struct GrowResult {
-    GrowResult() : failed(0) {}
-    int failed;
+struct hkResult {
+    hkResult() : m_enum(0) {}
+    int m_enum;
 };
 
 struct HeapAllocator;
@@ -7759,42 +7759,42 @@ struct DelayedTransitionInfo {
     int unk14;
 };
 
-struct EntryArray18;
+struct hkArrayBase_hkbStateMachine_DelayedTransitionInfo;
 
-GrowResult hkArrayUtil_reserve(HeapAllocator* heap, EntryArray18* array, int capacity, int itemSize);
+hkResult hkArrayUtil_reserve(HeapAllocator* heap, hkArrayBase_hkbStateMachine_DelayedTransitionInfo* array, int capacity, int itemSize);
 
 // Array of 0x18-byte entries: data, size, capacity (top two bits are flags).
-struct EntryArray18 {
+struct hkArrayBase_hkbStateMachine_DelayedTransitionInfo {
     void hkArrayBase_hkbStateMachine_DelayedTransitionInfo_setSize(HeapAllocator* heap, int newSize);
 
-    DelayedTransitionInfo* data;
-    int size;
-    int capacity;
+    DelayedTransitionInfo* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 };
 
 // Grows the array to newSize, default-constructing the new entries.
-void EntryArray18::hkArrayBase_hkbStateMachine_DelayedTransitionInfo_setSize(HeapAllocator* alloc, int newSize)
+void hkArrayBase_hkbStateMachine_DelayedTransitionInfo::hkArrayBase_hkbStateMachine_DelayedTransitionInfo_setSize(HeapAllocator* alloc, int newSize)
 {
-    if ((capacity & 0x3fffffff) < newSize) {
-        int grow = (capacity & 0x3fffffff) * 2;
+    if ((m_capacityAndFlags & 0x3fffffff) < newSize) {
+        int grow = (m_capacityAndFlags & 0x3fffffff) * 2;
         hkArrayUtil_reserve(alloc, this, newSize < grow ? grow : newSize, sizeof(DelayedTransitionInfo));
     }
-    int n = newSize - size;
-    DelayedTransitionInfo* p = data + size;
+    int n = newSize - m_size;
+    DelayedTransitionInfo* p = m_data + m_size;
     for (int i = 0; i < n; ++i) {
         new (&p[i]) DelayedTransitionInfo;
     }
-    size = newSize;
+    m_size = newSize;
 }
 }   // namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_setSize
 
 // @f4 0x1418a2f80  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_setSize {
 struct Allocator;
-struct Triple{short a,b,c;Triple(){a=-2;b=-1;c=-1;}};struct ProspectiveTransitionInfo{Triple first,second;unsigned field0c;ProspectiveTransitionInfo(){}};
-struct Array;void hkArrayUtil_reserve(int*,Allocator*,Array*,int,int);
-struct Array{ProspectiveTransitionInfo* data;int count,capacity;void hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_setSize(Allocator&,int);};
-void Array::hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_setSize(Allocator& alloc,int n){int cap=capacity&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,&alloc,this,next,16);}int added=n-count;ProspectiveTransitionInfo* first=data+count;for(int i=0;i<added;++i)new(first+i)ProspectiveTransitionInfo;count=n;}
+struct Triple{short a,b,c;Triple(){a=-2;b=-1;c=-1;}};struct ProspectiveTransitionInfo{Triple m_transitionInfoReference,m_transitionInfoReferenceForTE;unsigned m_toStateId;ProspectiveTransitionInfo(){}};
+struct hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo;void hkArrayUtil_reserve(int*,Allocator*,hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo*,int,int);
+struct hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo{ProspectiveTransitionInfo* m_data;int m_size,m_capacityAndFlags;void hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_setSize(Allocator&,int);};
+void hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo::hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_setSize(Allocator& alloc,int n){int cap=m_capacityAndFlags&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,&alloc,this,next,16);}int added=n-m_size;ProspectiveTransitionInfo* first=m_data+m_size;for(int i=0;i<added;++i)new(first+i)ProspectiveTransitionInfo;m_size=n;}
 }   // namespace ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_setSize
 
 // @f4 0x1418a3090  Havok/common/base/container/array/hkarray.inl:90
@@ -7889,31 +7889,31 @@ struct hkMemoryAllocator
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
 
-struct BufferStub
+struct hkArray_hkbStateMachine_StateInfo_ptr
 {
-    void *data;
-    unsigned int size;
-    unsigned int capacity;
+    void *m_data;
+    unsigned int m_size;
+    unsigned int m_capacityAndFlags;
 
     // src: reasoned name - frees the block through the shared allocator and marks the buffer unallocated.
     void hkArray_clearAndDeallocate_StateInfo();
 };
 
-void BufferStub::hkArray_clearAndDeallocate_StateInfo()
+void hkArray_hkbStateMachine_StateInfo_ptr::hkArray_clearAndDeallocate_StateInfo()
 {
-    unsigned int cap = this->capacity;
-    this->size = 0;
+    unsigned int cap = this->m_capacityAndFlags;
+    this->m_size = 0;
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
-        this->data = 0;
-        this->capacity = 0x80000000;
+        allocator->bufFree(this->m_data, (cap & 0x3fffffff) * 8);
+        this->m_data = 0;
+        this->m_capacityAndFlags = 0x80000000;
         return;
     }
 
-    this->data = 0;
-    this->capacity = 0x80000000;
+    this->m_data = 0;
+    this->m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_StateInfo
 
@@ -7930,31 +7930,31 @@ struct hkMemoryAllocator
 
 extern "C" char hkContainerHeapAllocator_s_alloc;
 
-struct BufferStub
+struct hkArray_hkbBindable_ptr
 {
-    void *data;
-    unsigned int size;
-    unsigned int capacity;
+    void *m_data;
+    unsigned int m_size;
+    unsigned int m_capacityAndFlags;
 
     // src: reasoned name - frees the block through the shared allocator and marks the buffer unallocated.
     void hkArray_hkbBindable_hkContainerHeapAllocator_clearAndDeallocate();
 };
 
-void BufferStub::hkArray_hkbBindable_hkContainerHeapAllocator_clearAndDeallocate()
+void hkArray_hkbBindable_ptr::hkArray_hkbBindable_hkContainerHeapAllocator_clearAndDeallocate()
 {
-    unsigned int cap = this->capacity;
-    this->size = 0;
+    unsigned int cap = this->m_capacityAndFlags;
+    this->m_size = 0;
 
     if ((int)cap >= 0) {
         hkMemoryAllocator *allocator = (hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(this->data, (cap & 0x3fffffff) * 8);
-        this->data = 0;
-        this->capacity = 0x80000000;
+        allocator->bufFree(this->m_data, (cap & 0x3fffffff) * 8);
+        this->m_data = 0;
+        this->m_capacityAndFlags = 0x80000000;
         return;
     }
 
-    this->data = 0;
-    this->capacity = 0x80000000;
+    this->m_data = 0;
+    this->m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArray_hkbBindable_hkContainerHeapAllocator_clearAndDeallocate
 
@@ -7970,37 +7970,37 @@ public:
 };
 
 struct ActiveTransitionInfo {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_transitionEffect;
+    uint64_t m_transitionEffectInternalStateInfo;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
 };
 
-struct ListArray {
-    ActiveTransitionInfo* data;
-    uint32_t size;
-    uint32_t capacity;
+struct hkArray_hkbStateMachine_ActiveTransitionInfo {
+    ActiveTransitionInfo* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 
 void hkbStateMachine_ActiveTransitionInfo_dtor(ActiveTransitionInfo* item);
 
-void hkArray_clearAndDeallocate_ActiveTransitionInfo(ListArray* array)
+void hkArray_clearAndDeallocate_ActiveTransitionInfo(hkArray_hkbStateMachine_ActiveTransitionInfo* array)
 {
-    ActiveTransitionInfo* items = array->data;
-    for (int index = (int)array->size - 1; index >= 0; --index)
+    ActiveTransitionInfo* items = array->m_data;
+    for (int index = (int)array->m_size - 1; index >= 0; --index)
         hkbStateMachine_ActiveTransitionInfo_dtor(&items[index]);
 
-    uint32_t capacity = array->capacity;
-    array->size = 0;
+    uint32_t capacity = array->m_capacityAndFlags;
+    array->m_size = 0;
     if ((int)capacity >= 0) {
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->data, (capacity & 0x3fffffff) * 40);
+        allocator->bufFree(array->m_data, (capacity & 0x3fffffff) * 40);
     }
-    array->data = 0;
-    array->capacity = 0x80000000;
+    array->m_data = 0;
+    array->m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ActiveTransitionInfo
 
@@ -8008,13 +8008,13 @@ void hkArray_clearAndDeallocate_ActiveTransitionInfo(ListArray* array)
 namespace ns_hkArray_clearAndDeallocate_DelayedTransitionInfo {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hkbStateMachine_DelayedTransitionInfo {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_DelayedTransitionInfo(hkArray48* self) {
+void hkArray_clearAndDeallocate_DelayedTransitionInfo(hkArray_hkbStateMachine_DelayedTransitionInfo* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -8029,13 +8029,13 @@ void hkArray_clearAndDeallocate_DelayedTransitionInfo(hkArray48* self) {
 namespace ns_hkArray_clearAndDeallocate_TransitionInfoReference {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 
-struct hkArray48 {
+struct hkArray_hkbStateMachine_TransitionInfoReference {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-void hkArray_clearAndDeallocate_TransitionInfoReference(hkArray48* self) {
+void hkArray_clearAndDeallocate_TransitionInfoReference(hkArray_hkbStateMachine_TransitionInfoReference* self) {
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
@@ -8051,23 +8051,23 @@ namespace ns_hkArray_clearAndDeallocate_TransitionInfo {
 
 extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
 
-struct Arr {
-    void* data;
-    uint32_t size;
-    int32_t capAndFlags;
+struct hkArray_hkbStateMachine_TransitionInfo {
+    void* m_data;
+    uint32_t m_size;
+    int32_t m_capacityAndFlags;
 
     // src: reasoned name
     void Clear();
 };
 
-void Arr::Clear() {
-    int32_t cap = capAndFlags;
-    size = 0;
+void hkArray_hkbStateMachine_TransitionInfo::Clear() {
+    int32_t cap = m_capacityAndFlags;
+    m_size = 0;
     if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(data, (uint32_t)(cap & 0x3fffffff) * 0x48);
+        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0x48);
     }
-    data = 0;
-    capAndFlags = (int32_t)0x80000000u;
+    m_data = 0;
+    m_capacityAndFlags = (int32_t)0x80000000u;
 }
 }   // namespace ns_hkArray_clearAndDeallocate_TransitionInfo
 
@@ -8089,7 +8089,7 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct hkbEventProperty {
     uint64_t name;
-    hkRefPtr<hkReferencedObject> ref;
+    hkRefPtr<hkReferencedObject> m_payload;
 };
 
 template<class T> __forceinline void destructElements(T* elements, int32_t count) {
@@ -8098,24 +8098,24 @@ template<class T> __forceinline void destructElements(T* elements, int32_t count
     }
 }
 
-struct NamedRefArray {
+struct hkArray_hkbEventProperty {
     void hkArray_hkbEventProperty_hkContainerHeapAllocator_clearAndDeallocate();
 
-    hkbEventProperty* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    hkbEventProperty* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 
 // src: Havok hkArray<T>::clearAndDeallocate
-void NamedRefArray::hkArray_hkbEventProperty_hkContainerHeapAllocator_clearAndDeallocate() {
-    destructElements(data, size);
-    size = 0;
-    if (capacityAndFlags >= 0) {
+void hkArray_hkbEventProperty::hkArray_hkbEventProperty_hkContainerHeapAllocator_clearAndDeallocate() {
+    destructElements(m_data, m_size);
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkbEventProperty)));
+        allocator->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(hkbEventProperty)));
     }
-    data = 0;
-    capacityAndFlags = 0x80000000;
+    m_data = 0;
+    m_capacityAndFlags = 0x80000000;
 }
 }   // namespace ns_hkArray_hkbEventProperty_hkContainerHeapAllocator_clearAndDeallocate
 
@@ -8280,9 +8280,9 @@ public:
     {
     public:
         hkArray<StateMachineInfo> m_stateMachineInfos;
-        char m_globalTransitionState[0x10];
+        char m_eventlessGlobalTransitionStateMachineIndices[0x10];
         hkPointerMap<const hkbNode*, int> m_nodeToStateMachineIndex;
-        char m_stateMachineIdState[0x10];
+        char m_eventToStateMachineInfoIndices[0x10];
         hkPointerMap<hkUlong, hkbStateMachine*> m_idToStateMachine;
     };
 
@@ -8334,9 +8334,9 @@ hkbTransitionEffect* hkbStateMachine::createTransitionEffect(const hkbContext& c
 extern "C" void hkQueue_hkbEvent_enqueue(void* self, void* value);
 
 struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Value {
-    uint32_t unk00;
+    uint32_t m_id;
     uint32_t unk04;
-    uint64_t unk08;
+    uint64_t m_payload;
 };
 
 struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_VTable {
@@ -8353,8 +8353,8 @@ struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj {
 
 extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Value* value, void* sender, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj* obj)
 {
-    uint32_t v0 = value->unk00;
-    uint64_t v8 = value->unk08;
+    uint32_t v0 = value->m_id;
+    uint64_t v8 = value->m_payload;
     uint8_t local[0x18];
     *reinterpret_cast<void**>(local + 0x10) = sender;
     *reinterpret_cast<uint32_t*>(local + 0x00) = v0;
@@ -8369,29 +8369,29 @@ extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self,
 namespace ns_hkArray_expandOne_ProspectiveTransitionInfo {
 struct ProspectiveTransitionInfo
 {
-    ProspectiveTransitionInfo() throw() : a(-2), b(-1), c(-1), d(-2), e(-1), f(-1) {}
-    int16_t a, b, c, d, e, f;
+    ProspectiveTransitionInfo() throw() : m_transitionInfoReference_m_fromStateIndex(-2), m_transitionInfoReference_m_transitionIndex(-1), m_transitionInfoReference_m_stateMachineId(-1), m_transitionInfoReferenceForTE_m_fromStateIndex(-2), m_transitionInfoReferenceForTE_m_transitionIndex(-1), m_transitionInfoReferenceForTE_m_stateMachineId(-1) {}
+    int16_t m_transitionInfoReference_m_fromStateIndex, m_transitionInfoReference_m_transitionIndex, m_transitionInfoReference_m_stateMachineId, m_transitionInfoReferenceForTE_m_fromStateIndex, m_transitionInfoReferenceForTE_m_transitionIndex, m_transitionInfoReferenceForTE_m_stateMachineId;
     char pad0c[4];
 };
 
-struct Array
+struct hkArray_hkbStateMachine_ProspectiveTransitionInfo
 {
-    ProspectiveTransitionInfo* data;        // 0x00
-    int size;                       // 0x08
-    uint32_t capacityAndFlags;      // 0x0c
+    ProspectiveTransitionInfo* m_data;        // 0x00
+    int m_size;                       // 0x08
+    uint32_t m_capacityAndFlags;      // 0x0c
 
     ProspectiveTransitionInfo* hkArray_expandOne_ProspectiveTransitionInfo();
 };
 
 extern char hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(const void* allocator, Array* array, uint32_t itemSize);
+void hkArrayUtil_reserveMore(const void* allocator, hkArray_hkbStateMachine_ProspectiveTransitionInfo* array, uint32_t itemSize);
 
-ProspectiveTransitionInfo* Array::hkArray_expandOne_ProspectiveTransitionInfo()
+ProspectiveTransitionInfo* hkArray_hkbStateMachine_ProspectiveTransitionInfo::hkArray_expandOne_ProspectiveTransitionInfo()
 {
-    if (size == (int)(capacityAndFlags & 0x3fffffff))
+    if (m_size == (int)(m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(ProspectiveTransitionInfo));
-    new (&data[size]) ProspectiveTransitionInfo();
-    return &data[size++];
+    new (&m_data[m_size]) ProspectiveTransitionInfo();
+    return &m_data[m_size++];
 }
 }   // namespace ns_hkArray_expandOne_ProspectiveTransitionInfo
 
@@ -8412,23 +8412,23 @@ struct TransitionInfoReference
 	int16_t m_stateMachineId;  // 04
 };
 
-struct hkArray6
+struct hkArray_hkbStateMachine_TransitionInfoReference
 {
 	TransitionInfoReference* hkArray_expandOne_TransitionInfoReference();
 
-	TransitionInfoReference* data;            // 00
-	int32_t size;              // 08
-	int32_t capacityAndFlags;  // 0C
+	TransitionInfoReference* m_data;            // 00
+	int32_t m_size;              // 08
+	int32_t m_capacityAndFlags;  // 0C
 };
 
-void hkArrayUtil_reserveMore(hkContainerHeapAllocator* a_allocator, hkArray6* a_array, int32_t a_elementSize);
+void hkArrayUtil_reserveMore(hkContainerHeapAllocator* a_allocator, hkArray_hkbStateMachine_TransitionInfoReference* a_array, int32_t a_elementSize);
 
-TransitionInfoReference* hkArray6::hkArray_expandOne_TransitionInfoReference()
+TransitionInfoReference* hkArray_hkbStateMachine_TransitionInfoReference::hkArray_expandOne_TransitionInfoReference()
 {
-	if (size == (capacityAndFlags & 0x3FFFFFFF))
+	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
 		hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, sizeof(TransitionInfoReference));
-	new (&data[size]) TransitionInfoReference();
-	return &data[size++];
+	new (&m_data[m_size]) TransitionInfoReference();
+	return &m_data[m_size++];
 }
 }   // namespace ns_hkArray_expandOne_TransitionInfoReference
 
@@ -8529,30 +8529,30 @@ struct ProspectiveTransitionInfo
     unsigned int m_toStateId;
 };
 
-struct RecordArray
+struct hkArray_hkbStateMachine_ProspectiveTransitionInfo
 {
     void hkArray_pushBack_hkbStateMachine(const ProspectiveTransitionInfo& a_value);
 
-    ProspectiveTransitionInfo* data;
-    int size;
-    unsigned int capacity;
+    ProspectiveTransitionInfo* m_data;
+    int m_size;
+    unsigned int m_capacityAndFlags;
 };
 
-void hkArrayUtil_reserveMore(ArrayAllocator* a_allocator, RecordArray* a_array, unsigned int a_elementSize);
+void hkArrayUtil_reserveMore(ArrayAllocator* a_allocator, hkArray_hkbStateMachine_ProspectiveTransitionInfo* a_array, unsigned int a_elementSize);
 
-void RecordArray::hkArray_pushBack_hkbStateMachine(const ProspectiveTransitionInfo& e)
+void hkArray_hkbStateMachine_ProspectiveTransitionInfo::hkArray_pushBack_hkbStateMachine(const ProspectiveTransitionInfo& e)
 {
-    if (size == static_cast<int>(capacity & 0x3fffffff)) {
+    if (m_size == static_cast<int>(m_capacityAndFlags & 0x3fffffff)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, 0x10);
     }
-    new (data + size) ProspectiveTransitionInfo(e);
-    ++size;
+    new (m_data + m_size) ProspectiveTransitionInfo(e);
+    ++m_size;
 }
 }   // namespace ns_hkArray_pushBack_hkbStateMachine
 
 // @f4 0x1418a3ce0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbStateMachine_TransitionInfo_hkContainerHeapAllocator_pushBack {
-struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;struct TransitionInfo{void* field0;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;TransitionInfo(const TransitionInfo& e){field0=e.field0;field08=e.field08;field10=e.field10;field18=e.field18;field20=e.field20;field28=e.field28;field30=e.field30;field38=e.field38;field40=e.field40;}};struct Array;void hkArrayUtil_reserveMore(Allocator*,Array*,int);struct Array{TransitionInfo* data;int count,capacity;void hkArray_hkbStateMachine_TransitionInfo_hkContainerHeapAllocator_pushBack(const TransitionInfo&);};void Array::hkArray_hkbStateMachine_TransitionInfo_hkContainerHeapAllocator_pushBack(const TransitionInfo& e){if(count==(capacity&0x3fffffff))hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc,this,72);new(data+count)TransitionInfo(e);++count;}
+struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;struct TransitionInfo{void* field0;void* field08;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;TransitionInfo(const TransitionInfo& e){field0=e.field0;field08=e.field08;field10=e.field10;field18=e.field18;field20=e.field20;field28=e.field28;field30=e.field30;field38=e.field38;field40=e.field40;}};struct hkArray_hkbStateMachine_TransitionInfo;void hkArrayUtil_reserveMore(Allocator*,hkArray_hkbStateMachine_TransitionInfo*,int);struct hkArray_hkbStateMachine_TransitionInfo{TransitionInfo* m_data;int m_size,m_capacityAndFlags;void hkArray_hkbStateMachine_TransitionInfo_hkContainerHeapAllocator_pushBack(const TransitionInfo&);};void hkArray_hkbStateMachine_TransitionInfo::hkArray_hkbStateMachine_TransitionInfo_hkContainerHeapAllocator_pushBack(const TransitionInfo& e){if(m_size==(m_capacityAndFlags&0x3fffffff))hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc,this,72);new(m_data+m_size)TransitionInfo(e);++m_size;}
 }   // namespace ns_hkArray_hkbStateMachine_TransitionInfo_hkContainerHeapAllocator_pushBack
 
 // @f4 0x1418a3d80  Havok/common/base/container/array/hkarray.h:345
@@ -8585,7 +8585,7 @@ struct hkbEventProperty : hkbEventBase
 {
 };
 
-struct hkArrayBase
+struct hkArray_hkbEventProperty
 {
     hkbEventProperty* m_data;
     int m_size;
@@ -8625,7 +8625,7 @@ static inline void HkRemoveReference(hkReferencedObject* p)
 }
 
 // src: PC_PDB_2019 0x1418a3d80
-void hkArray_hkbEventProperty_hkContainerHeapAllocator_pushBack(hkArrayBase* arr, const hkbEventProperty& e)
+void hkArray_hkbEventProperty_hkContainerHeapAllocator_pushBack(hkArray_hkbEventProperty* arr, const hkbEventProperty& e)
 {
     int capacity = arr->m_capacityAndFlags & 0x3fffffff;
     if (arr->m_size == capacity)
@@ -8710,36 +8710,36 @@ void hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::removeAtAndCopy(int ind
 // @f4 0x1418a4080  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_reserveExactly {
 // Havok success/failure code (hkResult); returned in memory because it has constructors.
-struct HavokResult
+struct hkResult
 {
-    HavokResult() {}
-    HavokResult(int value) : result(value) {}
+    hkResult() {}
+    hkResult(int value) : m_enum(value) {}
 
-    int result;  // 0 = success
+    int m_enum;  // 0 = success
 };
 
 struct HavokAllocator;
 
 // Havok dynamic array of bytes (hkArray layout): data, size, capacity with flags in the top two bits.
-struct HavokByteArray
+struct hkArray_unsigned_char
 {
-    uint8_t* data;
-    int size;
-    int capacityAndFlags;
+    uint8_t* m_data;
+    int m_size;
+    int m_capacityAndFlags;
 
-    HavokResult hkArray_unsigned_char_hkContainerHeapAllocator_reserveExactly(int count);
+    hkResult hkArray_unsigned_char_hkContainerHeapAllocator_reserveExactly(int count);
 };
 
 extern HavokAllocator hkContainerHeapAllocator_s_alloc;
 
-HavokResult hkArrayUtil_reserve(HavokAllocator* allocator, void* array, int count, int elementSize);
+hkResult hkArrayUtil_reserve(HavokAllocator* allocator, void* array, int count, int elementSize);
 
 // Makes room for count bytes, growing the storage only when the capacity is too small.
-HavokResult HavokByteArray::hkArray_unsigned_char_hkContainerHeapAllocator_reserveExactly(int size)
+hkResult hkArray_unsigned_char::hkArray_unsigned_char_hkContainerHeapAllocator_reserveExactly(int size)
 {
-    if ((capacityAndFlags & 0x3fffffff) < size)
+    if ((m_capacityAndFlags & 0x3fffffff) < size)
         return hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, this, size, 1);
-    return HavokResult(0);
+    return hkResult(0);
 }
 }   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_reserveExactly
 
@@ -8747,8 +8747,8 @@ HavokResult HavokByteArray::hkArray_unsigned_char_hkContainerHeapAllocator_reser
 namespace ns_hkArray_reserveExactly_hkbStateMachine {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray64 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_reserveExactly_hkbStateMachine(hkArray64* self, int32_t* res, int size) {
+struct hkArray_hkbStateMachine_StateInfo_ptr { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+int32_t* hkArray_reserveExactly_hkbStateMachine(hkArray_hkbStateMachine_StateInfo_ptr* self, int32_t* res, int size) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < size) {
         hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, size, 8);
@@ -8803,8 +8803,8 @@ void hkRefPtr_hkbStateMachine_EventPropertyArray_setAndDontIncrementRefCount(Ref
 namespace ns_hkArray_hkbStateListener_hkContainerHeapAllocator_setSize {
 extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
 extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_hkbStateListener_hkContainerHeapAllocator_setSize(hkArray16* self, int numElem) {
+struct hkArray_hkbStateListener_ptr { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+void hkArray_hkbStateListener_hkContainerHeapAllocator_setSize(hkArray_hkbStateListener_ptr* self, int numElem) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < numElem) {
         int32_t res;
@@ -8819,56 +8819,56 @@ void hkArray_hkbStateListener_hkContainerHeapAllocator_setSize(hkArray16* self, 
 namespace ns_hkArray_setSize_ActiveTransitionInfo {
 struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
 struct Triple {short a,b,c;Triple():a(-2),b(-1),c(-1){} };
-struct ActiveTransitionInfo {void* unknown;void* pointer;Triple first,second;char rest[12];ActiveTransitionInfo():pointer(0){}~ActiveTransitionInfo();};
-struct Array_hkArray_setSize_ActiveTransitionInfo;void hkArrayUtil_reserve(int*,Allocator*,Array_hkArray_setSize_ActiveTransitionInfo*,int,int);
-struct Array_hkArray_setSize_ActiveTransitionInfo {ActiveTransitionInfo* data;int count,capacity;void hkArray_setSize_ActiveTransitionInfo(int);};
-void Array_hkArray_setSize_ActiveTransitionInfo::hkArray_setSize_ActiveTransitionInfo(int n){int cap=capacity&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,&hkContainerHeapAllocator_s_alloc,this,next,40);}int removed=count-n;ActiveTransitionInfo* end=data+n;while(--removed>=0)end[removed].~ActiveTransitionInfo();int added=n-count;ActiveTransitionInfo* first=data+count;for(int i=0;i<added;++i)new(first+i)ActiveTransitionInfo;count=n;}
+struct ActiveTransitionInfo {void* m_transitionEffect;void* m_transitionEffectInternalStateInfo;Triple m_transitionInfoReference,m_transitionInfoReferenceForTE;char rest[12];ActiveTransitionInfo():m_transitionEffectInternalStateInfo(0){}~ActiveTransitionInfo();};
+struct hkArray_hkbStateMachine_ActiveTransitionInfo;void hkArrayUtil_reserve(int*,Allocator*,hkArray_hkbStateMachine_ActiveTransitionInfo*,int,int);
+struct hkArray_hkbStateMachine_ActiveTransitionInfo {ActiveTransitionInfo* m_data;int m_size,m_capacityAndFlags;void hkArray_setSize_ActiveTransitionInfo(int);};
+void hkArray_hkbStateMachine_ActiveTransitionInfo::hkArray_setSize_ActiveTransitionInfo(int n){int cap=m_capacityAndFlags&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,&hkContainerHeapAllocator_s_alloc,this,next,40);}int removed=m_size-n;ActiveTransitionInfo* end=m_data+n;while(--removed>=0)end[removed].~ActiveTransitionInfo();int added=n-m_size;ActiveTransitionInfo* first=m_data+m_size;for(int i=0;i<added;++i)new(first+i)ActiveTransitionInfo;m_size=n;}
 }   // namespace ns_hkArray_setSize_ActiveTransitionInfo
 
 // @f4 0x1418a42f0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_DelayedTransitionInfo {
 struct Allocator;extern Allocator hkContainerHeapAllocator_s_alloc;
-struct Triple{short a,b,c;Triple(){a=-2;b=-1;c=-1;}};struct DelayedTransitionInfo{Triple first,second;unsigned field0c,field10,field14;DelayedTransitionInfo(){}};
-struct Array;void hkArrayUtil_reserve(int*,Allocator*,Array*,int,int);
-struct Array{DelayedTransitionInfo* data;int count,capacity;void hkArray_setSize_DelayedTransitionInfo(int);};
-void Array::hkArray_setSize_DelayedTransitionInfo(int n){int cap=capacity&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,&hkContainerHeapAllocator_s_alloc,this,next,24);}int added=n-count;DelayedTransitionInfo* first=data+count;for(int i=0;i<added;++i)new(first+i)DelayedTransitionInfo;count=n;}
+struct Triple{short a,b,c;Triple(){a=-2;b=-1;c=-1;}};struct DelayedTransitionInfo{Triple m_delayedTransition_m_transitionInfoReference,m_delayedTransition_m_transitionInfoReferenceForTE;unsigned m_delayedTransition_m_toStateId,m_timeDelayed,field14;DelayedTransitionInfo(){}};
+struct hkArray_hkbStateMachine_DelayedTransitionInfo;void hkArrayUtil_reserve(int*,Allocator*,hkArray_hkbStateMachine_DelayedTransitionInfo*,int,int);
+struct hkArray_hkbStateMachine_DelayedTransitionInfo{DelayedTransitionInfo* m_data;int m_size,m_capacityAndFlags;void hkArray_setSize_DelayedTransitionInfo(int);};
+void hkArray_hkbStateMachine_DelayedTransitionInfo::hkArray_setSize_DelayedTransitionInfo(int n){int cap=m_capacityAndFlags&0x3fffffff;if(cap<n){int twice=cap*2;int next=n<twice?twice:n;int status;hkArrayUtil_reserve(&status,&hkContainerHeapAllocator_s_alloc,this,next,24);}int added=n-m_size;DelayedTransitionInfo* first=m_data+m_size;for(int i=0;i<added;++i)new(first+i)DelayedTransitionInfo;m_size=n;}
 }   // namespace ns_hkArray_setSize_DelayedTransitionInfo
 
 // @f4 0x1418a43a0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_ProspectiveTransitionInfo {
 struct TransitionInfoReference
 {
-    int16_t x, y, z;
+    int16_t m_fromStateIndex, m_transitionIndex, m_stateMachineId;
 
-    TransitionInfoReference(int16_t first, int16_t other) throw() : x(first), y(other), z(other) {}
+    TransitionInfoReference(int16_t first, int16_t other) throw() : m_fromStateIndex(first), m_transitionIndex(other), m_stateMachineId(other) {}
 };
 
 struct ProspectiveTransitionInfo
 {
-    TransitionInfoReference minimum;
-    TransitionInfoReference maximum;
+    TransitionInfoReference m_transitionInfoReference;
+    TransitionInfoReference m_transitionInfoReferenceForTE;
     uint32_t m_toStateId;
 
-    ProspectiveTransitionInfo() throw() : minimum(-2, -1), maximum(-2, -1) {}
+    ProspectiveTransitionInfo() throw() : m_transitionInfoReference(-2, -1), m_transitionInfoReferenceForTE(-2, -1) {}
 };
 
-struct BoundsArray
+struct hkArray_hkbStateMachine_ProspectiveTransitionInfo
 {
-    ProspectiveTransitionInfo* data;
-    int32_t size;
-    int32_t capacityAndFlags;
+    ProspectiveTransitionInfo* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
 };
 struct Allocator;
 struct Result
 {
-    int32_t status;
+    int32_t m_enum;
 };
 extern Allocator hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(Result* result, Allocator* allocator, BoundsArray* array, int32_t capacity, int32_t elementSize);
+void hkArrayUtil_reserve(Result* result, Allocator* allocator, hkArray_hkbStateMachine_ProspectiveTransitionInfo* array, int32_t capacity, int32_t elementSize);
 
-void hkArray_setSize_ProspectiveTransitionInfo(BoundsArray* bounds, int32_t size)
+void hkArray_setSize_ProspectiveTransitionInfo(hkArray_hkbStateMachine_ProspectiveTransitionInfo* bounds, int32_t size)
 {
-    int32_t capacity = bounds->capacityAndFlags & 0x3fffffff;
+    int32_t capacity = bounds->m_capacityAndFlags & 0x3fffffff;
     if (capacity < size)
     {
         int32_t doubledCapacity = capacity * 2;
@@ -8877,10 +8877,10 @@ void hkArray_setSize_ProspectiveTransitionInfo(BoundsArray* bounds, int32_t size
         hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, bounds, newCapacity, sizeof(ProspectiveTransitionInfo));
     }
 
-    int32_t count = size - bounds->size;
-    ProspectiveTransitionInfo* entry = bounds->data + bounds->size;
+    int32_t count = size - bounds->m_size;
+    ProspectiveTransitionInfo* entry = bounds->m_data + bounds->m_size;
     for (int32_t index = 0; index < count; ++index)
         new (&entry[index]) ProspectiveTransitionInfo();
-    bounds->size = size;
+    bounds->m_size = size;
 }
 }   // namespace ns_hkArray_setSize_ProspectiveTransitionInfo

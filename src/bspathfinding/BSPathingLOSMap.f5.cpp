@@ -32,28 +32,28 @@ class BSNavmesh {
 public:
   virtual ~BSNavmesh();
   virtual unsigned QNavmeshID() const = 0;
-  long references;
+  long uiRefCount;
   BSTArray<NiPoint3, BSTArrayHeapAllocator> Vertices;
 
   BSTArray<NavTriangle, BSTArrayHeapAllocator> Triangles;
 };
 struct MeshPtr {
-  BSNavmesh *ptr;
-  MeshPtr() : ptr(0) {}
+  BSNavmesh *pPtr;
+  MeshPtr() : pPtr(0) {}
   MeshPtr &operator=(BSNavmesh *p) {
-    if (ptr == p)
+    if (pPtr == p)
       return *this;
     if (p)
-      _InterlockedIncrement(&p->references);
-    BSNavmesh *old = ptr;
-    ptr = p;
-    if (old && !_InterlockedDecrement(&old->references))
+      _InterlockedIncrement(&p->uiRefCount);
+    BSNavmesh *old = pPtr;
+    pPtr = p;
+    if (old && !_InterlockedDecrement(&old->uiRefCount))
       delete old;
     return *this;
   }
   ~MeshPtr() {
-    BSNavmesh *mesh = ptr;
-    if (mesh && !_InterlockedDecrement(&mesh->references))
+    BSNavmesh *mesh = pPtr;
+    if (mesh && !_InterlockedDecrement(&mesh->uiRefCount))
       delete mesh;
   }
 };
@@ -113,7 +113,7 @@ public:
       unsigned offset = 0;
       unsigned j = 0;
       do {
-        BSNavmesh *mesh = static_cast<MeshPtr *>(NavMeshes.data)[j].ptr;
+        BSNavmesh *mesh = static_cast<MeshPtr *>(NavMeshes.data)[j].pPtr;
         unsigned value;
         if (!NavMeshToOffsetMap.Get(mesh->QNavmeshID(), value)) {
           valid = false;
@@ -125,7 +125,7 @@ public:
       } while (++j < NavMeshes.size);
       if (valid) {
         index = static_cast<unsigned short>(i - offset);
-        spmesh = static_cast<MeshPtr *>(NavMeshes.data)[j - 1].ptr;
+        spmesh = static_cast<MeshPtr *>(NavMeshes.data)[j - 1].pPtr;
       }
     } else
       valid = false;
@@ -171,11 +171,11 @@ void BSPathingLOSMap::CreateDebugGeometry(
       colora.b = 0.0f;
       colora.a = 0.5f;
       NavTriangle &triangle =
-          static_cast<NavTriangle *>(spmesh.ptr->Triangles.data)[index];
+          static_cast<NavTriangle *>(spmesh.pPtr->Triangles.data)[index];
       if (!triangle.IsDeleted()) {
         for (unsigned k = 0; k < 3; ++k) {
           const NiPoint3 &v = static_cast<NiPoint3 *>(
-              spmesh.ptr->Vertices.data)[triangle.vertex[k]];
+              spmesh.pPtr->Vertices.data)[triangle.vertex[k]];
           verts[k] = v;
           verts[k].z += 16.0f;
         }

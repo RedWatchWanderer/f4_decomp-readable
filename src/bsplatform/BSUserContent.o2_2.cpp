@@ -11,10 +11,10 @@
 
 // @f4 0x14256cda0  bsplatform/BSUserContent.cpp:54
 template<class T,int N,class P> class BSStringT {
-    T* data; unsigned short size,capacity;
+    T* pString; unsigned short sLen,sMaxLen;
 public:
     bool Set(const T*,size_t);
-    BSStringT(const T* initial=""):data(0),size(0),capacity(0){ Set(initial,0); }
+    BSStringT(const T* initial=""):pString(0),sLen(0),sMaxLen(0){ Set(initial,0); }
     ~BSStringT();
 };
 typedef BSStringT<char,-1,DynamicMemoryManagementPol> BSString;
@@ -30,7 +30,7 @@ struct ArrayCount : BSTArrayBase {
 };
 template<class T> class BSTArray : ArrayStorage, ArrayCount { public: ~BSTArray(); };
 namespace BSPlatform {
-struct BNetImage { BSString url; union { unsigned long long dims; struct { unsigned width, height; }; }; BNetImage():url(""), dims(0) {} };
+struct BNetImage { BSString sImageURL; union { unsigned long long dims; struct { unsigned width, height; }; }; BNetImage():sImageURL(""), dims(0) {} };
 enum BNetPlatform : int;
 class BSUserContent {
     bool bIsBrief;

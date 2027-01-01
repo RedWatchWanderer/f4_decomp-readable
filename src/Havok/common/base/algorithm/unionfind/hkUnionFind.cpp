@@ -46,28 +46,28 @@ hkUnionFind::hkUnionFind(hkFixedArray<int>& parents, int numnode)
 // @f4 0x1418e38a0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:63
 struct ItemList
 {
-    int* items;
+    int* m_data;
 };
 
 struct IndexSet
 {
-    ItemList* list;
-    int count;
-    int flag;
-    int lastValue;
+    ItemList* m_parents;
+    int m_numNodes;
+    int m_isCollapsed;
+    int m_numRoots;
 };
 
 void hkUnionFind_clear(IndexSet* set)
 {
     int index = 0;
-    if (set->count > 0) {
+    if (set->m_numNodes > 0) {
         do {
-            set->list->items[index] = -1;
+            set->m_parents->m_data[index] = -1;
             ++index;
-        } while (index < set->count);
+        } while (index < set->m_numNodes);
     }
-    set->flag = 1;
-    set->lastValue = -1;
+    set->m_isCollapsed = 1;
+    set->m_numRoots = -1;
 }
 
 // @f4 0x1418e38f0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:158
@@ -272,27 +272,27 @@ void hkUnionFind::hkUnionFind_unionRoots(int r1, int r2) {
 
 // @f4 0x1418e40a0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:135
 struct IntArrayHolder {
-    int* data;
+    int* m_data;
 };
 
 struct IntSource {
-    IntArrayHolder* holder;
+    IntArrayHolder* m_parents;
 };
 
 struct IntTarget {
     uint32_t unk00;
     uint32_t unk04;
-    int count;
-    int unk0c;
+    int m_numNodes;
+    int m_isCollapsed;
 };
 
 void hkUnionFind_addEdge(IntTarget* target, int index, int value);
 
 void hkUnionFind_merge(IntTarget* target, IntSource* source)
 {
-    target->unk0c = 0;
-    for (int i = 0; i < target->count; ++i) {
-        int value = source->holder->data[i];
+    target->m_isCollapsed = 0;
+    for (int i = 0; i < target->m_numNodes; ++i) {
+        int value = source->m_parents->m_data[i];
         if (value >= 0)
             hkUnionFind_addEdge(target, i, value);
     }
@@ -382,15 +382,15 @@ struct HashTable;
 
 struct LocalHashSlot
 {
-    uint32_t value;
+    uint32_t m_enum;
 };
 
 struct LocalHashTable
 {
     int unk00;
     int unk04;
-    uint32_t unk08;
-    uint32_t count;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
@@ -398,7 +398,7 @@ void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 
 LocalHashSlot* hkArray_int_hkContainerHeapAllocator_trySetSize(LocalHashTable* table, LocalHashSlot* slot, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         const int doubled = count * 2;
@@ -407,14 +407,14 @@ LocalHashSlot* hkArray_int_hkContainerHeapAllocator_trySetSize(LocalHashTable* t
         if (capacity < doubled)
             newCapacity = doubled;
         hkArrayUtil_reserve((HashSlot*)slot, key, (HashTable*)table, newCapacity, 4);
-        if (slot->value != 0)
+        if (slot->m_enum != 0)
             return slot;
     }
     else
     {
-        slot->value = 0;
+        slot->m_enum = 0;
     }
-    table->unk08 = capacity;
+    table->m_size = capacity;
     return slot;
 }
 

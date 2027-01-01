@@ -29,13 +29,13 @@ public:
 
     uint64_t unk8;
     uint64_t unk10;
-    int m_numTransformTracks;
-    int m_numFloatTracks;
+    int m_numberOfTransformTracks;
+    int m_numberOfFloatTracks;
 };
 
 void hkaReferencePoseAnimation::hkaReferencePoseAnimation_sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const
 {
-    sampleTracks(time, m_numTransformTracks, transformTracksOut, m_numFloatTracks, floatTracksOut);
+    sampleTracks(time, m_numberOfTransformTracks, transformTracksOut, m_numberOfFloatTracks, floatTracksOut);
 }
 }   // namespace ns_hkaReferencePoseAnimation_sampleTracks
 
@@ -65,8 +65,8 @@ struct MainObject_1419ae5c0 {
 };
 
 struct Context_1419ae5c0 {
-    MainObject_1419ae5c0* object;
-    uint32_t size;
+    MainObject_1419ae5c0* m_data;
+    uint32_t m_size;
 };
 
 void hkaReferencePoseAnimation_samplePartialWithDataChunks(uint32_t arg1, uint32_t arg2, void* arg3, void* arg4,
@@ -77,8 +77,8 @@ void hkaReferencePoseAnimation_samplePartialTracks(MainObject_1419ae5c0* object,
 {
     SubObject_1419ae5c0* __restrict sub = object->unk38;
     Context_1419ae5c0 context;
-    context.object = object;
-    context.size = 0x40;
+    context.m_data = object;
+    context.m_size = 0x40;
     hkaReferencePoseAnimation_samplePartialWithDataChunks(maxNumTransformTracks, maxNumFloatTracks, sub->unk38, sub->unk48, &context, 1, transformTracksOut, floatTracksOut);
 }
 
@@ -592,12 +592,12 @@ struct hkReferencedObject {
     };
 };
 
-struct hkRefPtr_1419aec10 {
+struct hkRefPtr_hkaAnimatedReferenceFrame {
     hkReferencedObject* m_pntr;
-    ~hkRefPtr_1419aec10();
+    ~hkRefPtr_hkaAnimatedReferenceFrame();
 };
 
-hkRefPtr_1419aec10::~hkRefPtr_1419aec10() {
+hkRefPtr_hkaAnimatedReferenceFrame::~hkRefPtr_hkaAnimatedReferenceFrame() {
     hkReferencedObject* ptr = m_pntr;
     if (ptr && ptr->m_memSizeAndFlags != 0) {
         long oldVal;
@@ -618,7 +618,7 @@ hkRefPtr_1419aec10::~hkRefPtr_1419aec10() {
 namespace ns_hkaAnnotationTrack_dtor {
 struct Annotation {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t m_text;
 };
 
 struct hkaAnnotationTrack {
@@ -650,7 +650,7 @@ void hkaAnnotationTrack_dtor(hkaAnnotationTrack* array)
 {
     Annotation* items = array->m_annotations_m_data;
     for (int index = (int)array->m_annotations_m_size - 1; index >= 0; --index)
-        hkStringPtr_dtor(&items[index].unk08);
+        hkStringPtr_dtor(&items[index].m_text);
 
     uint32_t capacity = array->m_annotations_m_capacityAndFlags;
     array->m_annotations_m_size = 0;
@@ -670,7 +670,7 @@ struct hkaReferencePoseAnimation;
 struct hkaReferencePoseAnimation
 {
     uint8_t pad0[0x38];
-    void* m38; // +0x38
+    void* m_skeleton; // +0x38
 };
 
 void hkaAnimation_dtor(void*);
@@ -696,11 +696,11 @@ static inline void HkRemoveReference(void* p)
 
 void hkaReferencePoseAnimation_dtor(hkaReferencePoseAnimation* apArg1)
 {
-    if (apArg1->m38 != 0)
+    if (apArg1->m_skeleton != 0)
     {
-        HkRemoveReference(apArg1->m38);
+        HkRemoveReference(apArg1->m_skeleton);
     }
-    apArg1->m38 = 0;
+    apArg1->m_skeleton = 0;
     hkaAnimation_dtor(apArg1);
 }
 }   // namespace ns_hkaReferencePoseAnimation_dtor
@@ -818,7 +818,7 @@ struct hkMemoryAllocator;
 struct Annotation
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    void* m_text; // +0x8
 };
 
 struct Object2
@@ -840,7 +840,7 @@ extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
 void* hkaAnnotationTrack_Annotation_scalar_deleting_dtor(Annotation* apArg1, int apArg2)
 {
-    hkStringPtr_dtor(&apArg1->m8, apArg2);
+    hkStringPtr_dtor(&apArg1->m_text, apArg2);
     if ((apArg2 & 1) != 0)
     {
         if (apArg1 != 0)
@@ -960,15 +960,15 @@ public:
     void* hkaReferencePoseAnimation_scalar_deleting_dtor(uint32_t flags);
 
     char pad10[0x38 - 0x10];
-    SharedObject* member;     // 38
+    SharedObject* m_skeleton;     // 38
 };
 
 // src: PC_PDB_2019 0x1419af110
 void* hkaReferencePoseAnimation::hkaReferencePoseAnimation_scalar_deleting_dtor(uint32_t flags)
 {
-    if (member)
-        member->Release();
-    member = 0;
+    if (m_skeleton)
+        m_skeleton->Release();
+    m_skeleton = 0;
     this->hkaAnimation::~hkaAnimation();
     if (flags & 1)
         operator delete(this, 0x40);
@@ -1527,8 +1527,8 @@ private:
     long long unk08;
     long long unk10;
     long long unk18;
-    long long unk20;
-    long long unk28;
+    long long m_extractedMotion;
+    long long m_annotationTracks_m_data;
     long long unk30;
     hkaSkeleton const* m_skeleton;
 };

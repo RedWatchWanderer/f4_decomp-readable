@@ -131,13 +131,13 @@ struct RequestKey {
 
 // Holds the value handed to the handler when it is present.
 struct RequestValue {
-    void* value;
+    void* pEntry;
 };
 
 // Dispatches a request to the registered handler table when a value is present.
 // Always reports that it did not handle the request itself.
 bool BSDirectAtModifierInterface_lambda_8db18616_operator_call(RequestKey* self, RequestValue* arg) {
-    void* value = arg->value;
+    void* value = arg->pEntry;
     if (value != nullptr) {
         BSResource_Streamer_RescheduleEntry_BSAnimationDBData((uint8_t*)BSTSingletonSDMBase_pinstanceS_BShkbHkxDB + 0x200, value, self->key);
     }

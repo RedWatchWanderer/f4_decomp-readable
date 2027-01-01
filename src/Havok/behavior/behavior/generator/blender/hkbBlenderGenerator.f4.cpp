@@ -151,7 +151,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 class hkbNode : public hkbBindable {
@@ -452,7 +452,7 @@ public:
     }
 
     void* vtable;
-    void* m_jobQueue;
+    void* m_impl;
     int m_slabSize;
     void* m_cur;
     void* m_end;
@@ -586,7 +586,7 @@ public:
     }
 
     void* vtable;
-    void* m_jobQueue;
+    void* m_impl;
     int m_slabSize;
     void* m_cur;
     void* m_end;
@@ -687,7 +687,7 @@ public:
     }
 
     void* vtable;
-    void* m_jobQueue;
+    void* m_impl;
     int m_slabSize;
     void* m_cur;
     void* m_end;
@@ -797,7 +797,7 @@ public:
     }
 
     void* vtable;
-    void* m_jobQueue;
+    void* m_impl;
     int m_slabSize;
     void* m_cur;
     void* m_end;

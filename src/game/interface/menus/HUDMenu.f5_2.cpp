@@ -843,11 +843,11 @@ class NiColor
 {
 public:
     NiColor(float a_red, float a_green, float a_blue)
-        : red(a_red), green(a_green), blue(a_blue) {}
+        : r(a_red), g(a_green), b(a_blue) {}
 
-    float red;
-    float green;
-    float blue;
+    float r;
+    float g;
+    float b;
 };
 
 
@@ -855,13 +855,13 @@ public:
 class NiUpdateData
 {
 public:
-    NiUpdateData() : fTime(0.0f), pCamera(nullptr), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+    NiUpdateData() : fTime(0.0f), pCamera(nullptr), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 
     float fTime;                // 00
     NiCamera* pCamera;          // 08
-    uint32_t uiFlags;           // 10
-    uint32_t uiRenderObjects;   // 14
-    uint32_t uiFadeNodeDepth;   // 18
+    uint32_t Flags;           // 10
+    uint32_t RenderObjects;   // 14
+    uint32_t FadeNodeDepth;   // 18
 };
 
 class NiAVObject
@@ -884,7 +884,7 @@ public:
     virtual void SetAppCulled(bool a_disable);                             // 0x168
     virtual NiAVObject* GetObjectByName(const BSFixedString& a_name);    // 0x170
 
-    void* unk08_; void* unk10_; void* unk18_; void* unk20_; void* unk28_;
+    void* unk08_; void* m_kName; void* m_spControllers; void* pExtra; void* m_pkParent;
     void* unk30_; void* unk38_; void* unk40_; void* unk48_; void* unk50_;
     void* unk58_;
 
@@ -948,15 +948,15 @@ namespace Interface3D
         void Offscreen_AddLight(NiPoint3 a_position, NiColor a_colorFrom, NiColor a_colorTo,
                                 float a_duration);
 
-        void* unk00; void* unk08; void* unk10; void* unk18; void* unk20;
+        void* ColorFXInfosA_pBuffer; void* unk08; void* unk10; void* BackgroundFXInfosA_pBuffer; void* unk20;
         void* unk28; void* unk30; void* unk38; void* unk40;
 
-        float unk48;
+        float OpacityAlpha;
         uint32_t unk4C;
-        uint8_t NextAmmoCount_EventDataStruct_OptionalValue_AlignedBuffer;
-        uint8_t unk51;
-        uint8_t unk52;
-        uint8_t unk53;
+        uint8_t bClearRenderTarget;
+        uint8_t bClearDepthStencilMainScreen;
+        uint8_t bClearDepthStencilOffscreen;
+        uint8_t bPostAA;
     };
 }
 
@@ -971,7 +971,7 @@ class PowerArmorGeometry
     void InitializePAHUDGeom();
 
     // Base objects, value event sinks and pipboy effect pointer.
-    void* unk00; void* unk08; void* unk10; void* unk18; void* unk20;
+    void* unk00; void* spAnimationGraphManager; void* spLoadingTask; void* unk18; void* unk20;
     void* unk28; void* unk30; void* unk38; void* unk40; void* unk48;
     void* NextAmmoCount_EventDataStruct_OptionalValue_AlignedBuffer; void* unk58; void* m_kLocal_m_Translate_x; void* m_kLocal_m_Translate_z; void* unk70;
     void* unk78; void* unk80; void* unk88; void* unk90; void* unk98;
@@ -986,9 +986,9 @@ class PowerArmorGeometry
     NiAVObject* pPADashLightAux;       // 0x108
 
     // Queued 3D queue, HUD mode set, radiation smoother, rain pointers, flags.
-    NiAVObject* pPADash; void* unk118; void* unk120; void* unk128; void* unk130;
-    void* unk138; void* unk140; void* unk148; void* unk150; void* unk158;
-    void* unk160; void* unk168; void* unk170;
+    NiAVObject* pPADash; void* pPlane; void* pCompass; void* Queued3D_pBuffer; void* unk130;
+    void* unk138; void* ValidHUDModes_ValidHUDModesA_pBuffer; void* unk148; void* unk150; void* unk158;
+    void* unk160; void* spdbHUDRain; void* unk170;
 };
 
 // ---------------------------------------------------------------------------
@@ -1099,9 +1099,9 @@ void PowerArmorGeometry::InitializePAHUDGeom()
     renderer->Offscreen_SetDisplayMode(Interface3D::kScreenModePowerArmor, nullptr, sFlatModelMaterial_uValue_str);
     renderer->MainScreen_EnableScreenAttached3DMasking(sFlatModelMesh_Shadow_uValue_str, sFlatModelMaterial_Shadow_uValue_str);
     renderer->Offscreen_SetPostEffect(Interface3D::PE_HUD_GLASS);
-    renderer->unk53 = true;
+    renderer->bPostAA = true;
     renderer->MainScreen_SetBackgroundMode(Interface3D::BG_LIVE);
-    renderer->unk48 = fHUDOpacity_uValue_str;
+    renderer->OpacityAlpha = fHUDOpacity_uValue_str;
     renderer->Offscreen_SetRenderTargetSize(Interface3D::OM_FULL_FRAME);
 
     NiAVObject* pmarker = spPADashDials->GetObjectByName(BSFixedString("LocMarker"));

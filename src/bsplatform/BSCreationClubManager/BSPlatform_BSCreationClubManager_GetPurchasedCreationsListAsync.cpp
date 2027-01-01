@@ -114,19 +114,19 @@ class Optional { // src: PC_PDB_2019 0x142596590
 public:
     void Set(T value)
     {
-        if (engaged) {
+        if (m_hasData) {
             GetRefData() = value;
         } else {
-            data = value;
-            engaged = true;
+            m_data = value;
+            m_hasData = true;
         }
     }
 
 private:
     T& GetRefData();
 
-    T data;
-    bool engaged;
+    T m_data;
+    bool m_hasData;
 };
 
 } // namespace detail
@@ -204,19 +204,19 @@ class UgcBrowseInfo : public _detail::UgcFilterInfo { // src: PC_PDB_2019 0x1425
 public:
     __forceinline UgcBrowseInfo(UgcType::Sort aSort, UgcType::Order aOrder, int aPage, int aCount)
     {
-        sort = aSort;
-        order = aOrder;
-        page = aPage;
-        count = aCount;
+        m_sort = aSort;
+        m_order = aOrder;
+        m_page = aPage;
+        m_resultCount = aCount;
     }
 
     BrowsePlatforms platforms;
     uint64_t offset;
     uint64_t limit;
-    UgcType::Sort sort;
-    UgcType::Order order;
-    int page;
-    int count;
+    UgcType::Sort m_sort;
+    UgcType::Order m_order;
+    int m_page;
+    int m_resultCount;
 };
 
 class AsyncOperationProxy : public _impl::Observer<_impl::Observable<_impl::AsyncOperation, BNetError>> {
@@ -224,7 +224,7 @@ public:
     AsyncOperationProxy(AsyncOperationProxy&& other);
     ~AsyncOperationProxy() { Release(); }
 
-    uint64_t requestId;
+    uint64_t m_operationId;
 };
 
 template <class T>
@@ -332,10 +332,10 @@ class BSBNetAccountManager { // src: PC_PDB_2019 0x1425b28d0
 public:
     bool IsLoggedIn(bool requireOnline) const;
 
-    BSBethesdaPlatform* platform;
+    BSBethesdaPlatform* pParent;
     void* account;
-    void* GetUgc() const { return ugc; }
-    void* ugc;
+    void* GetUgc() const { return upUser_m_ptr; }
+    void* upUser_m_ptr;
 };
 
 class BSBNetLogger { // src: PC_PDB_2019 0x1425c31e0
@@ -391,18 +391,18 @@ public:
     static void operator delete(void* memory);
 
     BSAsyncRequestBase(bnet::AsyncOperationProxy&& proxy)
-        : proxy(std::move(proxy)), startTime(0), state(0)
+        : proxy(std::move(proxy)), iCreateTime(0), uNameCrc32(0)
     {
-        startTime = _Xtime_get_ticks() / 10000;
+        iCreateTime = _Xtime_get_ticks() / 10000;
     }
 
     virtual ~BSAsyncRequestBase();
 
 private:
     bnet::AsyncOperationProxy proxy;
-    int64_t startTime;
-    BSFixedString name;
-    int state;
+    int64_t iCreateTime;
+    BSFixedString sName;
+    int uNameCrc32;
 };
 
 template <class Callback>
@@ -457,7 +457,7 @@ uint64_t BSCreationClubManager::GetPurchasedCreationsListAsync(const BSSearchPar
         bnet::AsyncOperationProxy asyncProxy =
             bnet_Ugc_ListSubscribed_UgcBrowseInfo(pAccountManager->GetUgc(), browseInfo,
                           Callback(this, &BSCreationClubManager::OnGetPurchasedCreationsList));
-        uirequestId = asyncProxy.requestId;
+        uirequestId = asyncProxy.m_operationId;
         if (uirequestId != uint64_t(-1)) {
             typedef BSAsyncRequest<PurchasedCreationsCallback> Request;
             if (MemoryManager_Instance_uiinitFence != 2) {

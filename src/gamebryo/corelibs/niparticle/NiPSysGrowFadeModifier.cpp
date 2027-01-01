@@ -58,21 +58,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -80,13 +80,13 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysGrowFadeModifier
 {
 	char pad00[0x30];
-	float growTime;           // +0x30
-	uint16_t growGeneration;  // +0x34
+	float m_fGrowTime;           // +0x30
+	uint16_t m_usGrowGeneration;  // +0x34
 	char pad36[2];
-	float fadeTime;           // +0x38
-	uint16_t fadeGeneration;  // +0x3C
+	float m_fFadeTime;           // +0x38
+	uint16_t m_usFadeGeneration;  // +0x3C
 	char pad3E[2];
-	float baseScale;          // +0x40
+	float m_fBaseScale;          // +0x40
 };
 
 void NiPSysModifier_LoadBinary(NiPSysGrowFadeModifier* self, NiStream* stream);
@@ -94,11 +94,11 @@ void NiPSysModifier_LoadBinary(NiPSysGrowFadeModifier* self, NiStream* stream);
 void NiPSysGrowFadeModifier_LoadBinary(NiPSysGrowFadeModifier* self, NiStream& kStream)
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
-	StreamRead(&kStream, &self->growTime, 4);
-	StreamRead(&kStream, &self->growGeneration, 2);
-	StreamRead(&kStream, &self->fadeTime, 4);
-	StreamRead(&kStream, &self->fadeGeneration, 2);
-	StreamRead(&kStream, &self->baseScale, 4);
+	StreamRead(&kStream, &self->m_fGrowTime, 4);
+	StreamRead(&kStream, &self->m_usGrowGeneration, 2);
+	StreamRead(&kStream, &self->m_fFadeTime, 4);
+	StreamRead(&kStream, &self->m_usFadeGeneration, 2);
+	StreamRead(&kStream, &self->m_fBaseScale, 4);
 }
 }   // namespace ns_NiPSysGrowFadeModifier_LoadBinary
 
@@ -166,25 +166,25 @@ struct SearchPath;
 struct NiStream
 {
     void* dispatch;
-    BSStreamHeader header;
-    StreamGroups groups;
-    uint32_t fileVersion;
-    uint32_t userVersion;
-    char fileName[260];
-    bool saveLittleEndian;
-    bool sourceLittleEndian;
-    SearchPath* searchPath;
-    StreamArray<StreamObject*> objects;
-    StreamArray<uint32_t> objectSizes;
-    StreamArray<StreamObject*> topLevelObjects;
-    StreamArray<const char*> fixedStrings;
-    NiBinaryStream* inputStream;
-    NiBinaryStream* outputStream;
+    BSStreamHeader m_BSStreamHeader;
+    StreamGroups m_kGroups;
+    uint32_t m_uiNifFileVersion;
+    uint32_t m_uiNifFileUserDefinedVersion;
+    char m_acFileName[260];
+    bool m_bSaveLittleEndian;
+    bool m_bSourceIsLittleEndian;
+    SearchPath* m_pkSearchPath;
+    StreamArray<StreamObject*> m_kObjects;
+    StreamArray<uint32_t> m_kObjectSizes;
+    StreamArray<StreamObject*> m_kTopObjects;
+    StreamArray<const char*> m_kFixedStrings;
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
 
     template<class Field>
     void Write(const Field& field)
     {
-        NiBinaryStream* output = outputStream;
+        NiBinaryStream* output = m_pkOstr;
         output->m_uiAbsoluteCurrentPos += output->Write(&field, sizeof(Field));
     }
 };
@@ -217,13 +217,13 @@ struct Object
 {
 	void** pVtable;
 	char pad08[0x28];
-	unsigned int u30;
-	unsigned short u34;
+	unsigned int m_fGrowTime;
+	unsigned short m_usGrowGeneration;
 	char pad36[0x2];
-	unsigned int u38;
-	unsigned short u3c;
+	unsigned int m_fFadeTime;
+	unsigned short m_usFadeGeneration;
 	char pad3e[0x2];
-	unsigned int u40;
+	unsigned int m_fBaseScale;
 };
 extern void* NiPSysGrowFadeModifier_vftable[];
 void NiPSysModifier_ctor(Object* apThis);
@@ -232,11 +232,11 @@ Object* NiPSysGrowFadeModifier_ctor(Object* apThis)
 {
 	NiPSysModifier_ctor(apThis);
 	apThis->pVtable = NiPSysGrowFadeModifier_vftable;
-	apThis->u30 = 0;
-	apThis->u34 = 0;
-	apThis->u38 = 0;
-	apThis->u3c = 0;
-	apThis->u40 = 0;
+	apThis->m_fGrowTime = 0;
+	apThis->m_usGrowGeneration = 0;
+	apThis->m_fFadeTime = 0;
+	apThis->m_usFadeGeneration = 0;
+	apThis->m_fBaseScale = 0;
 	return apThis;
 }
 

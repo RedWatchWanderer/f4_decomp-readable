@@ -150,27 +150,27 @@ struct FuncImplBase {
     virtual const void *TargetType();
     virtual void DeleteThis(bool abDeallocate);
 };
-struct ThrottleCompare {
-    void *Space[3];
-    FuncImplBase *pImpl;
+struct std_function_bool_float_float {
+    void *_Space[3];
+    FuncImplBase *_Impl;
 
-    ThrottleCompare() { pImpl = 0; }
+    std_function_bool_float_float() { _Impl = 0; }
     // copy as the VS2012 std::function does: an empty source gives an empty copy, a source held in its own small
     // buffer is copied into this buffer, any other source onto the heap
-    void CopyFrom(const ThrottleCompare &arOther) {
-        if (arOther.pImpl == 0)
-            pImpl = 0;
+    void CopyFrom(const std_function_bool_float_float &arOther) {
+        if (arOther._Impl == 0)
+            _Impl = 0;
         else if (arOther.Local())
-            pImpl = arOther.pImpl->Copy(&Space);
+            _Impl = arOther._Impl->Copy(&_Space);
         else
-            pImpl = arOther.pImpl->Copy(0);
+            _Impl = arOther._Impl->Copy(0);
     }
-    ~ThrottleCompare() { Tidy(); }
-    bool Local() const { return pImpl == (void *)&Space; }
+    ~std_function_bool_float_float() { Tidy(); }
+    bool Local() const { return _Impl == (void *)&_Space; }
     void Tidy() {
-        if (pImpl != 0) {
-            pImpl->DeleteThis(!Local());
-            pImpl = 0;
+        if (_Impl != 0) {
+            _Impl->DeleteThis(!Local());
+            _Impl = 0;
         }
     }
 };
@@ -178,9 +178,9 @@ struct ThrottleCompare {
 // immediate stores, the listing loads the pool constant into xmm0 at each constructor.
 const float fTHROTTLE_MILLISECONDS = 500.0f;
 template <class T> struct PipboyThrottleSettings {
-    explicit PipboyThrottleSettings(T aThreshold) : fThreshold(aThreshold) {}   // our constructor; the PDB has no record
-    T fThreshold;
-    ThrottleCompare Compare;
+    explicit PipboyThrottleSettings(T aThreshold) : DelayMs(aThreshold) {}   // our constructor; the PDB has no record
+    T DelayMs;
+    std_function_bool_float_float Predicate;
 };
 
 class PipboyValue {
@@ -190,8 +190,8 @@ public:
     static void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     unsigned int uiId;
-    bool bDirtyGame, bDirtyCompanion;
-    PipboyValue *pParent;
+    bool IsDirtyToGame, IsDirtyToCompanion;
+    PipboyValue *pParentValue;
 };
 template <class T> class PipboyPrimitiveValue : public PipboyValue {
 public:
@@ -209,21 +209,21 @@ extern float BSPrecisionTimer_fFrequencyMS;   // timer units per millisecond (a 
 // the listing issues it first.
 struct BSPrecisionTimer {
     void Clear() {
-        uiStart = 0;
-        uiInterval = 0;
+        iStartTime = 0;
+        iTargetTime = 0;
     }
     void Start(float afMilliseconds) {
-        uiStart = BSPrecisionTimer_GetTimer();
-        uiInterval = static_cast<__int64>(BSPrecisionTimer_fFrequencyMS * afMilliseconds);
+        iStartTime = BSPrecisionTimer_GetTimer();
+        iTargetTime = static_cast<__int64>(BSPrecisionTimer_fFrequencyMS * afMilliseconds);
     }
-    unsigned __int64 uiStart;
-    unsigned __int64 uiInterval;
+    unsigned __int64 iStartTime;
+    unsigned __int64 iTargetTime;
 };
-struct PipboyThrottledFloat {
+struct PipboyPrimitiveThrottledValue_float {
     void *pVtable;                              // 0x0, PipboyPrimitiveValue<float> part
     unsigned int uiId;
-    bool bDirtyGame, bDirtyCompanion;
-    PipboyValue *pParent;
+    bool IsDirtyToGame, IsDirtyToCompanion;
+    PipboyValue *pParentValue;
     float Value;                                // 0x18
     void *pThrottledVtable;                     // 0x20, the throttled-value base
     PipboyThrottleManager *rManager;            // 0x28
@@ -237,7 +237,7 @@ extern void *PipboyValue_ctor(void *self, PipboyValue *apParent);   // PipboyVal
 extern unsigned int PipboyValue_GetId(void *self);                     // PipboyValue id getter (name unproven)
 extern void PipboyThrottleManager_Register(PipboyThrottleManager *self, void *apValue, unsigned int auiId);   // manager registration (name unproven)
 // @f4-second-body 0x140c2c0d0
-PipboyThrottledFloat *PipboyPrimitiveThrottledValue_float_ctor(PipboyThrottledFloat *self, PipboyThrottleManager &arManager, float aValue,
+PipboyPrimitiveThrottledValue_float *PipboyPrimitiveThrottledValue_float_ctor(PipboyPrimitiveThrottledValue_float *self, PipboyThrottleManager &arManager, float aValue,
                                     PipboyValue *apParent, const PipboyThrottleSettings<float> &arSettings) {
     PipboyValue_ctor(self, apParent);
     self->Value = aValue;
@@ -246,10 +246,10 @@ PipboyThrottledFloat *PipboyPrimitiveThrottledValue_float_ctor(PipboyThrottledFl
     self->pVtable = PipboyPrimitiveThrottledValue_float_vftable_PipboyPrimitiveValue;
     self->pThrottledVtable = PipboyPrimitiveThrottledValue_float_vftable_IPipboyThrottledValue;
     self->LastUpdateTimer.Clear();
-    self->Settings.fThreshold = arSettings.fThreshold;
-    self->Settings.Compare.CopyFrom(arSettings.Compare);
+    self->Settings.DelayMs = arSettings.DelayMs;
+    self->Settings.Predicate.CopyFrom(arSettings.Predicate);
     PipboyThrottleManager_Register(self->rManager, &self->pThrottledVtable, PipboyValue_GetId(self));
-    float fThreshold = self->Settings.fThreshold;
+    float fThreshold = self->Settings.DelayMs;
     if (fThreshold != -1.0f)
         self->LastUpdateTimer.Start(fThreshold);
     return self;
@@ -270,8 +270,8 @@ public:
     template <class T>
     PipboyValue &CreateThrottledMember(const BSFixedString &arName, PipboyThrottleManager &arManager,
                                                             const T &aValue, const PipboyThrottleSettings<T> &arSettings) {
-        void *pMemory = PipboyValue::operator new(sizeof(PipboyThrottledFloat));
-        PipboyValue *pMember = pMemory ? reinterpret_cast<PipboyValue *>(PipboyPrimitiveThrottledValue_float_ctor(static_cast<PipboyThrottledFloat *>(pMemory), arManager, aValue, this, arSettings)) : 0;
+        void *pMemory = PipboyValue::operator new(sizeof(PipboyPrimitiveThrottledValue_float));
+        PipboyValue *pMember = pMemory ? reinterpret_cast<PipboyValue *>(PipboyPrimitiveThrottledValue_float_ctor(static_cast<PipboyPrimitiveThrottledValue_float *>(pMemory), arManager, aValue, this, arSettings)) : 0;
         AddMember(arName, pMember);
         return *pMember;
     }
@@ -852,7 +852,7 @@ class TBO_InstanceData
 {
 public:
     virtual ~TBO_InstanceData();
-    long lRefCount;     // 08
+    long uiRefCount;     // 08
 };
 
 template <class T>
@@ -861,13 +861,13 @@ class BGSObjectInstanceT
 public:
     ~BGSObjectInstanceT()
     {
-        TBO_InstanceData* p = pInstanceData;
-        if (p && !_InterlockedDecrement(&p->lRefCount))
+        TBO_InstanceData* p = spInstanceData;
+        if (p && !_InterlockedDecrement(&p->uiRefCount))
             delete p;
     }
 
     T* pObject;
-    TBO_InstanceData* pInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 
 class CombatFormulas
@@ -1053,7 +1053,7 @@ public:
     void FillWeaponData();
 
     char cPad008[0x100 - 0x08];
-    PipboyObject* pPlayerInfoObject;    // 100
+    PipboyObject* rPlayerInfoObject;    // 100
 };
 
 // Collects the damage types of each equipped weapon.
@@ -1087,7 +1087,7 @@ void PipboyPlayerInfoData::FillWeaponData()
     }
 
     LockDataGroup();
-    PipboyArray* pArray = pPlayerInfoObject->GetMember<PipboyArray>(PipboyPlayerInfoData_TotalDamageKeySC);
+    PipboyArray* pArray = rPlayerInfoObject->GetMember<PipboyArray>(PipboyPlayerInfoData_TotalDamageKeySC);
     pArray->Clear();
     for (BSScrapArray<BSTTuple<unsigned int, float> >::const_iterator it = DamageValuesPerType.begin(), itEnd = DamageValuesPerType.end(); it != itEnd; ++it)
     {
@@ -1412,22 +1412,22 @@ class ActorValueInfo
 {
 public:
     char cPad000[0x16c];
-    unsigned int uiFlags;       // 16c
-    unsigned int eType;         // 170
+    unsigned int uFlags;       // 16c
+    unsigned int eAVType;         // 170
 };
 
 // The actor values that are damage resistances.
 struct IsDamageResistance
 {
     IsDamageResistance() {}
-    bool operator()(const ActorValueInfo* apInfo) const { return apInfo->eType == 4; }
+    bool operator()(const ActorValueInfo* apInfo) const { return apInfo->eAVType == 4; }
 };
 
 // The actor values the interface hides.
 struct IsHiddenValue
 {
     IsHiddenValue() {}
-    bool operator()(const ActorValueInfo* apInfo) const { return ((apInfo->uiFlags >> 1) & 1) != 0; }
+    bool operator()(const ActorValueInfo* apInfo) const { return ((apInfo->uFlags >> 1) & 1) != 0; }
 };
 
 class TESDataHandler
@@ -1577,7 +1577,7 @@ private:
 
 public:
     char cPad008[0x100 - 0x08];
-    PipboyObject* pPlayerInfoObject;    // 100
+    PipboyObject* rPlayerInfoObject;    // 100
 };
 
 // Spreads each equipped armor's resistances over the body slots it covers.
@@ -1639,8 +1639,8 @@ void PipboyPlayerInfoData::FillArmorData()
     }
 
     LockDataGroup();
-    PipboyArray* pTotalArray = pPlayerInfoObject->GetMember<PipboyArray>(PipboyPlayerInfoData_TotalResistKeySC);
-    PipboyArray* pSlotArray = pPlayerInfoObject->GetMember<PipboyArray>(PipboyPlayerInfoData_SlotResistKeySC);
+    PipboyArray* pTotalArray = rPlayerInfoObject->GetMember<PipboyArray>(PipboyPlayerInfoData_TotalResistKeySC);
+    PipboyArray* pSlotArray = rPlayerInfoObject->GetMember<PipboyArray>(PipboyPlayerInfoData_SlotResistKeySC);
     pTotalArray->Clear();
     pSlotArray->Clear();
     for (ResistInfoArray::const_iterator it = ResistanceValuesPerType.begin(), itEnd = ResistanceValuesPerType.end(); it != itEnd; ++it)
@@ -1694,7 +1694,7 @@ struct ScopedLock
 
 struct ItemList
 {
-	void* unk00;
+	void* DataA_pBuffer;
 	void* unk08;
 	void* unk10;
 	void* unk18;
@@ -1714,7 +1714,7 @@ struct BGSInventoryList
 	void* unk48;
 	void* unk50;
 	ItemList DataA;
-	BSSpinLock lock;
+	BSSpinLock RWLock;
 };
 
 class TESFileArray;
@@ -1763,7 +1763,7 @@ void TESObjectREFR::TESObjectREFR_ForEachEquippedItem_lambda_5cbc311f(Item* arFu
 	if (held)
 	{
 		Item* item = arFunctor;
-		ScopedLock guard(&held->lock);
+		ScopedLock guard(&held->RWLock);
 		BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b416b61a(&held->DataA, &item);
 	}
 }

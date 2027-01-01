@@ -68,9 +68,9 @@ extern "C" __declspec(dllimport) void __stdcall GetSystemInfo(void* info);
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(long long* frequency);
 
 // src: reasoned; the SYSTEM_INFO block (processor count at +0x20)
-struct SystemInfo {
+struct _SYSTEM_INFO {
     char unk00[0x20];
-    unsigned int processors;  // 20
+    unsigned int dwNumberOfProcessors;  // 20
     char rest[0xc];
 };
 
@@ -82,9 +82,9 @@ struct NiSystemDesc {
 // src: Windows import (GetSystemInfo, QueryPerformanceFrequency); records the processor count and timer frequency. Name unknown.
 NiSystemDesc* NiSystemDesc_ctor(NiSystemDesc* platform)
 {
-    SystemInfo kInfo;
+    _SYSTEM_INFO kInfo;
     GetSystemInfo(&kInfo);
-    platform->m_uiNumLogicalProcessors = kInfo.processors;
+    platform->m_uiNumLogicalProcessors = kInfo.dwNumberOfProcessors;
     long long ticksPerSec;
     QueryPerformanceFrequency(&ticksPerSec);
     platform->m_fPCCyclesPerSecond = (float)ticksPerSec;

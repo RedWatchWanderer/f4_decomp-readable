@@ -124,18 +124,18 @@ class CombatAttackData {
 public:
   struct AttackTimer {
     void Start(float afLength) {
-      fStart = AITimer_fTimer;
-      fLength = afLength;
+      fStartTime = AITimer_fTimer;
+      fTargetTime = afLength;
     }
-    float fStart;
-    float fLength;
+    float fStartTime;
+    float fTargetTime;
   };
   NiPointer<BGSAttackData> pAttackData;
-  float attackVector[3];
-  float attackTranslation[3];
-  float fAttackLength;
+  float AttackVector[3];
+  float AttackTranslation[3];
+  float fAttackDistance;
   float fAttackTime;
-  AttackTimer Timer;
+  AttackTimer RecoveryTimer;
 };
 
 class CombatBlackboard {
@@ -146,13 +146,13 @@ extern const CombatBlackboardKey<AITimeStamp> CombatLastAnimationDrivenAttackTim
 
 struct CombatInventory {
   char data[0x1bc];
-  float fReach;
+  float fActorExtents;
 };
 struct CombatController {
   char data[0x50];
-  CombatInventory *pInventory;
-  CombatBlackboard *pBlackboard;
-  CombatBlackboard &Blackboard() const { return *pBlackboard; }
+  CombatInventory *pCombatInventory;
+  CombatBlackboard *pCombatBlackboard;
+  CombatBlackboard &Blackboard() const { return *pCombatBlackboard; }
 };
 struct CombatBehaviorController {
   char state[0x68];
@@ -220,15 +220,15 @@ public:
   static float CalculateEventTime(const Actor &arActor, const BSFixedString &arEvent) throw();
   void SetAnimEvent(const BSFixedString &arEvent) {
     ActionData.AnimEvent = arEvent;
-    if (Clips.data) {
-      Clips.Clear();
-      Clips.size = 0;
+    if (ClipData.data) {
+      ClipData.Clear();
+      ClipData.size = 0;
     }
-    uiClipIndex = 0;
+    eState = 0;
   }
   BGSActionData ActionData;
-  BSScrapArray<AnimationSystemUtils::UtilsClipData> Clips;
-  unsigned int uiClipIndex;
+  BSScrapArray<AnimationSystemUtils::UtilsClipData> ClipData;
+  unsigned int eState;
 };
 
 extern const BSFixedString FixedStrings_strHitFrame;
@@ -269,7 +269,7 @@ const CombatAttackData *CombatBehaviorContextMelee::StartAttack(Actor &arAttacke
   if (fMaxAttackDistance >= 0.0f) {
     if (AITimer_fTimer - CombatBehaviorController_pCurrentThread->pController->pCombatController->Blackboard().GetValue(CombatLastAnimationDrivenAttackTimeStampKey).fTimeStamp > fCombatAttackAnimationDrivenDelayTime_uValue_str ||
         !Actor_IsPathing(&arAttacker)) {
-      float fRange = fReach + fMaxAttackDistance + CombatBehaviorController_pCurrentThread->pController->pCombatController->pInventory->fReach + fCombatAttackCheckTargetRangeDistance_uValue_str;
+      float fRange = fReach + fMaxAttackDistance + CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatInventory->fActorExtents + fCombatAttackCheckTargetRangeDistance_uValue_str;
       if (CombatUtilities::CalculateDistanceSquared(&arAttacker, &arTarget) < fRange * fRange) {
         float fmaxAttackTime = 3.402823466e+38f;
         if (CombatUtilities::CalculateAnticipatedMeleeAttackResult(&arTarget, &arAttacker) &&
@@ -281,7 +281,7 @@ const CombatAttackData *CombatBehaviorContextMelee::StartAttack(Actor &arAttacke
         BSScrapArray<PotentialAttack> potentialAttackArray(AttackDataArray.size);
         for (unsigned int i = 0; i < AttackDataArray.size; ++i) {
           CombatAttackData &rAttackData = AttackDataArray[i];
-          if (rAttackData.fAttackTime > 0.0f && AITimer_fTimer - rAttackData.Timer.fStart >= rAttackData.Timer.fLength &&
+          if (rAttackData.fAttackTime > 0.0f && AITimer_fTimer - rAttackData.RecoveryTimer.fStartTime >= rAttackData.RecoveryTimer.fTargetTime &&
               rAttackData.fAttackTime < fmaxAttackTime) {
             if (!bHasActionPoints &&
                 CombatFormulas::CalcAttackActionPointsDrain(&arAttacker, rAttackData.pAttackData, arAttacker.GetCurrentWeapon(EquipIndex)) > 0.0f)
@@ -312,7 +312,7 @@ const CombatAttackData *CombatBehaviorContextMelee::StartAttack(Actor &arAttacke
               attackAnim.SetAnimEvent(pAttack->pAttackData->event);
               if (attackAnim.Execute()) {
                 pResult = pAttack;
-                pAttack->Timer.Start(pAttack->pAttackData->fRecoveryTime);
+                pAttack->RecoveryTimer.Start(pAttack->pAttackData->fRecoveryTime);
               }
             }
           }
@@ -357,18 +357,18 @@ extern const NiPoint3 NiPoint3_ZERO;
 
 __declspec(align(16)) class NiMatrix3 {
 public:
-  float entry[3][4];
+  float m_pEntry[3][4];
   NiPoint3 operator*(const NiPoint3 &p) const {
-    return NiPoint3(p.x * entry[0][0] + p.y * entry[1][0] + p.z * entry[2][0],
-                    p.x * entry[0][1] + p.y * entry[1][1] + p.z * entry[2][1],
-                    p.x * entry[0][2] + p.y * entry[1][2] + p.z * entry[2][2]);
+    return NiPoint3(p.x * m_pEntry[0][0] + p.y * m_pEntry[1][0] + p.z * m_pEntry[2][0],
+                    p.x * m_pEntry[0][1] + p.y * m_pEntry[1][1] + p.z * m_pEntry[2][1],
+                    p.x * m_pEntry[0][2] + p.y * m_pEntry[1][2] + p.z * m_pEntry[2][2]);
   }
 };
 
 class BGSWorldLocation {
 public:
-  BGSWorldLocation(const NiPoint3 &p, TESForm *s) : pos(p), pSpace(s) {}
-  NiPoint3 pos;
+  BGSWorldLocation(const NiPoint3 &p, TESForm *s) : Point(p), pSpace(s) {}
+  NiPoint3 Point;
   TESForm *pSpace;
 };
 
@@ -410,19 +410,19 @@ public:
 
 struct CombatAttackData {
   BGSAttackData *pAttackData;
-  NiPoint3 attackVector;
-  NiPoint3 attackTranslation;
-  float fAttackLength;
+  NiPoint3 AttackVector;
+  NiPoint3 AttackTranslation;
+  float fAttackDistance;
   float fAttackTime;
 };
 
 struct CombatInventory {
   char data[0x1bc];
-  float fReach;
+  float fActorExtents;
 };
 struct CombatController {
   char data[0x50];
-  CombatInventory *pInventory;
+  CombatInventory *pCombatInventory;
 };
 struct CombatBehaviorController {
   char state[0x68];
@@ -464,10 +464,10 @@ public:
 bool CombatBehaviorContextMelee::CheckAttack(Actor &arAttacker, Actor &arTarget, const CombatAttackData &arAttackData) {
   int result = 15;
   float attackTime = fSpeedMult * arAttackData.fAttackTime;
-  float attackLength = arAttackData.fAttackLength;
+  float attackLength = arAttackData.fAttackDistance;
   if (attackLength < 0.0f)
     attackLength = arAttacker.state.DoGetCurrentSpeed() * attackTime;
-  float weaponReach = CombatBehaviorController_pCurrentThread->pController->pCombatController->pInventory->fReach;
+  float weaponReach = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatInventory->fActorExtents;
   float targetMove = arTarget.state.DoGetCurrentSpeed() * attackTime;
   bool charge = ((arAttackData.pAttackData->flags >> 3) & 1) != 0;
   bool knocked = charge && arAttacker.state.GetKnockState() == 0x2000000;
@@ -482,18 +482,18 @@ bool CombatBehaviorContextMelee::CheckAttack(Actor &arAttacker, Actor &arTarget,
     const NiPoint3 &attackerLocation = arAttacker.location;
     if (!CombatController_CheckMovement_BGSWorldLocation(
             CombatBehaviorController_pCurrentThread->pController->pCombatController,
-            BGSWorldLocation(arAttacker.GetOrientation(attackerOrientation) * arAttackData.attackTranslation + attackerLocation,
+            BGSWorldLocation(arAttacker.GetOrientation(attackerOrientation) * arAttackData.AttackTranslation + attackerLocation,
                              arAttacker.GetSpace()),
             0.0f)) {
       result = 9;
     } else {
       anticipatedAttackerLocation = arAttacker.location;
-      if (arAttackData.fAttackLength < 0.0f) {
+      if (arAttackData.fAttackDistance < 0.0f) {
         anticipatedAttackerRotation.z = CombatUtilities_CalculateAnticipatedLocationAndHeading(&arAttacker, attackTime, anticipatedAttackerLocation);
       } else {
         anticipatedAttackerRotation.z = arAttacker.GetHeading();
         if (attackLength > fCombatAttackStationaryAttackDistance_uValue_str) {
-          const NiPoint3 &attackVector = arAttackData.attackVector;
+          const NiPoint3 &attackVector = arAttackData.AttackVector;
           anticipatedAttackerLocation += attackerOrientation * attackVector;
           if (attackLength > fCombatAttackMovingAttackDistance_uValue_str) {
             float time = attackLength / attackTime;

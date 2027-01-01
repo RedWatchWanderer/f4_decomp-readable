@@ -23,30 +23,30 @@ bool GroundPathRayValidator_ValidateCastResult(GroundPathRayValidator* object, c
 
 // @f4 0x142557f50  bspathfinding/BSPathingNodeGenerator.cpp:333
 namespace ns_PathSmootherAddNodeForWaterPath_operator_call {
-struct Position { float x, y, z; };
+struct NiPoint3 { float x, y, z; };
 
-struct Element
+struct BSFastNavmeshEdgeLocation
 {
-    Element(const Element& o)
-        : target(o.target), id(o.id), count(o.count)
+    BSFastNavmeshEdgeLocation(const BSFastNavmeshEdgeLocation& o)
+        : pNavMesh(o.pNavMesh), usTriangle(o.usTriangle), iEdgeIndex(o.iEdgeIndex)
     {
-        pos.x = o.pos.x;
-        pos.y = o.pos.y;
-        pos.z = o.pos.z;
+        Location.x = o.Location.x;
+        Location.y = o.Location.y;
+        Location.z = o.Location.z;
     }
 
-    void* target;               // 0x00
-    uint16_t id;                // 0x08
+    void* pNavMesh;               // 0x00
+    uint16_t usTriangle;                // 0x08
     uint16_t pad0a;
     uint32_t pad0c;
-    uint32_t count;             // 0x10
+    uint32_t iEdgeIndex;             // 0x10
     uint32_t pad14;
-    Position pos;     // 0x18
+    NiPoint3 Location;     // 0x18
 };
 
-bool BSNavmeshMath_SnapPointToPlane(const Position* pos, void* a, void* b, float* out);
-bool BSNavmesh_ComputeTriangleZForLocation(void* target, uint16_t id, const Position* pos, float* out);
-void BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(void* self, const Element* element);
+bool BSNavmeshMath_SnapPointToPlane(const NiPoint3* pos, void* a, void* b, float* out);
+bool BSNavmesh_ComputeTriangleZForLocation(void* target, uint16_t id, const NiPoint3* pos, float* out);
+void BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(void* self, const BSFastNavmeshEdgeLocation* element);
 
 class Owner
 {
@@ -54,16 +54,16 @@ public:
     char pad[0x40];
     void* first;    // 0x40
     void* second;   // 0x48
-    bool PathSmootherAddNodeForWaterPath_operator_call(const Element* arSource);
+    bool PathSmootherAddNodeForWaterPath_operator_call(const BSFastNavmeshEdgeLocation* arSource);
 };
 
-bool Owner::PathSmootherAddNodeForWaterPath_operator_call(const Element* arSource)
+bool Owner::PathSmootherAddNodeForWaterPath_operator_call(const BSFastNavmeshEdgeLocation* arSource)
 {
-    Element intersectionLoc(*arSource);
-    float fplaneZ = intersectionLoc.pos.z;
-    float fnavmeshZ = intersectionLoc.pos.z;
-    if (BSNavmeshMath_SnapPointToPlane(&intersectionLoc.pos, first, second, &fplaneZ)
-        && BSNavmesh_ComputeTriangleZForLocation(arSource->target, arSource->id, &arSource->pos, &fnavmeshZ)
+    BSFastNavmeshEdgeLocation intersectionLoc(*arSource);
+    float fplaneZ = intersectionLoc.Location.z;
+    float fnavmeshZ = intersectionLoc.Location.z;
+    if (BSNavmeshMath_SnapPointToPlane(&intersectionLoc.Location, first, second, &fplaneZ)
+        && BSNavmesh_ComputeTriangleZForLocation(arSource->pNavMesh, arSource->usTriangle, &arSource->Location, &fnavmeshZ)
         && fplaneZ < fnavmeshZ)
         BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(this, &intersectionLoc);
     return true;
@@ -80,28 +80,28 @@ namespace ns_BSNavmeshRaycast_Cast_PathSmootherAddNodeForWaterPath {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 struct BSNavmeshTriangle {
-    unsigned short vertices[3];
-    unsigned short triangles[3];
-    float height;
-    unsigned int triangleFlags;
-    char traversalFlags;
+    unsigned short Vertices[3];
+    unsigned short Triangles[3];
+    float fHeight;
+    unsigned int TriangleFlags;
+    char ucTraversalFlags;
 };
 
 class BSNavmesh {
 public:
     char pad0[0x10];
-    NiPoint3* vertices;
+    NiPoint3* Vertices_pBuffer;
     char pad1[0x10];
-    BSNavmeshTriangle* triangles;
+    BSNavmeshTriangle* Triangles_pBuffer;
 };
 
 struct BSFastNavmeshEdgeHandle {
-    BSNavmesh* navmesh;
-    unsigned short triangle;
-    __declspec(align(8)) int edge;
+    BSNavmesh* pNavMesh;
+    unsigned short usTriangle;
+    __declspec(align(8)) int iEdgeIndex;
     BSFastNavmeshEdgeHandle() {}
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& o) : navmesh(o.navmesh), triangle(o.triangle), edge(o.edge) {}
-    BSFastNavmeshEdgeHandle& operator=(const BSFastNavmeshEdgeHandle& o) { navmesh = o.navmesh; triangle = o.triangle; edge = o.edge; return *this; }
+    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& o) : pNavMesh(o.pNavMesh), usTriangle(o.usTriangle), iEdgeIndex(o.iEdgeIndex) {}
+    BSFastNavmeshEdgeHandle& operator=(const BSFastNavmeshEdgeHandle& o) { pNavMesh = o.pNavMesh; usTriangle = o.usTriangle; iEdgeIndex = o.iEdgeIndex; return *this; }
 };
 
 struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
@@ -142,7 +142,7 @@ extern float BSNavmeshRaycast_fEpsilonSC;
 template <class FindMatchingEdgeFunctor, class TraverseFunctor>
 bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, TraverseFunctor& arTraverseFunctor, BSFastNavmeshEdgeLocation& arOutLocation)
 {
-    bool bres = rStartLocation.navmesh != 0;
+    bool bres = rStartLocation.pNavMesh != 0;
     if (bres) {
         NiPoint3 rayStart = rStartLocation.location;
         NiPoint3 rayEnd = rGoalLocation;
@@ -154,8 +154,8 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, 
         float ftriZ;
         unsigned int count = 0;
         do {
-            hcurrentEdge.edge = BSNavmesh_FindExitEdge(hcurrentEdge.navmesh, hcurrentEdge.triangle, rayStart, rayEnd, hcurrentEdge.location);
-            if (hcurrentEdge.edge == -1)
+            hcurrentEdge.iEdgeIndex = BSNavmesh_FindExitEdge(hcurrentEdge.pNavMesh, hcurrentEdge.usTriangle, rayStart, rayEnd, hcurrentEdge.location);
+            if (hcurrentEdge.iEdgeIndex == -1)
                 break;
             bres = ++count < 1000;
             if (!bres)
@@ -169,12 +169,12 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, 
             float planeZ = hcurrentEdge.location.z;
             ftriZ = hcurrentEdge.location.z;
             if (BSNavmeshMath_SnapPointToPlane(loc.location, *arTraverseFunctor.pointOnPlane, *arTraverseFunctor.planeNormal, planeZ)
-                && BSNavmesh_ComputeTriangleZForLocation(hcurrentEdge.navmesh, hcurrentEdge.triangle, hcurrentEdge.location, ftriZ)
+                && BSNavmesh_ComputeTriangleZForLocation(hcurrentEdge.pNavMesh, hcurrentEdge.usTriangle, hcurrentEdge.location, ftriZ)
                 && planeZ < ftriZ)
                 BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(&arTraverseFunctor, loc);
             bres = true;
             if (type != -1) {
-                bres = BSNavmesh_GetEdgeVertices_NiPoint3(hmatchingEdge.navmesh, hmatchingEdge.triangle, hmatchingEdge.edge, &edgeVert0, &edgeVert1);
+                bres = BSNavmesh_GetEdgeVertices_NiPoint3(hmatchingEdge.pNavMesh, hmatchingEdge.usTriangle, hmatchingEdge.iEdgeIndex, &edgeVert0, &edgeVert1);
                 if (!bres)
                     break;
                 fsegmentParameter = 0.5f;
@@ -185,24 +185,24 @@ bool BSNavmeshRaycast::Cast(FindMatchingEdgeFunctor& arFindMatchingEdgeFunctor, 
                     fsegmentParameter = 0.0f;
                 NiPoint3 d = edgeVert1 - edgeVert0;
                 rayStart = edgeVert0 + d * fsegmentParameter;
-                const BSNavmeshTriangle& tri = hmatchingEdge.navmesh->triangles[hmatchingEdge.triangle];
-                const NiPoint3* verts = hmatchingEdge.navmesh->vertices;
-                NiPoint3 c = verts[tri.vertices[0]]; c += verts[tri.vertices[1]]; c += verts[tri.vertices[2]]; c *= 0.333333f;
+                const BSNavmeshTriangle& tri = hmatchingEdge.pNavMesh->Triangles_pBuffer[hmatchingEdge.usTriangle];
+                const NiPoint3* verts = hmatchingEdge.pNavMesh->Vertices_pBuffer;
+                NiPoint3 c = verts[tri.Vertices[0]]; c += verts[tri.Vertices[1]]; c += verts[tri.Vertices[2]]; c *= 0.333333f;
                 rayStart = (c - rayStart) * BSNavmeshRaycast_fEpsilonSC + rayStart;
                 NiPoint3 r = rayEnd - rayStart; float cross = r.y * d.x - r.x * d.y;
                 if (!(cross > 0.0f))
                     rayEnd = rayStart;
             }
-            hcurrentEdge.navmesh = hmatchingEdge.navmesh;
-            hcurrentEdge.triangle = hmatchingEdge.triangle;
-            hcurrentEdge.edge = hmatchingEdge.edge;
-        } while (hcurrentEdge.edge != -1);
+            hcurrentEdge.pNavMesh = hmatchingEdge.pNavMesh;
+            hcurrentEdge.usTriangle = hmatchingEdge.usTriangle;
+            hcurrentEdge.iEdgeIndex = hmatchingEdge.iEdgeIndex;
+        } while (hcurrentEdge.iEdgeIndex != -1);
         arOutLocation = hcurrentEdge;
 
         if (bres) {
-            arOutLocation.edge = -1;
+            arOutLocation.iEdgeIndex = -1;
             fsegmentParameter = rayEnd.z;
-            BSNavmesh_ComputeTriangleZForLocation(arOutLocation.navmesh, arOutLocation.triangle, rayEnd, fsegmentParameter);
+            BSNavmesh_ComputeTriangleZForLocation(arOutLocation.pNavMesh, arOutLocation.usTriangle, rayEnd, fsegmentParameter);
             arOutLocation.location.x = rayEnd.x;
             arOutLocation.location.y = rayEnd.y;
             arOutLocation.location.z = fsegmentParameter;

@@ -71,11 +71,11 @@ struct GFxValue
     void* pObjectInterface; // +0
     uint32_t Type;          // +8
     uint32_t pad;           // +0xc
-    void* value;            // +0x10
+    void* mValue;            // +0x10
 };
 
 // The singleton that holds the player's ActorValue table.  // src: PDB 1.10.155
-struct ActorValueSingleton
+struct ActorValue
 {
     char pad[0xd8];
     void* pHEALTH; // +0xd8
@@ -122,8 +122,8 @@ struct HUDPlayerHealthMeter
     char pad2[0x328 - 0x0a8];
     int eHUDMeterType;             // +0x328
     char pad3[0x408 - 0x32c];
-    BSGFxShaderFXTarget radsBar;          // +0x408
-    char showingWideSubtitle[0x18];  // +0x4b8
+    BSGFxShaderFXTarget RadsBar_mc;          // +0x408
+    char ShowingWideSubtitle[0x18];  // +0x4b8
     char radsPercentOfLethal[0x18];  // +0x4d0
 
     HUDPlayerHealthMeter(const GFxValue* arFlashObject, const char* apMemberName); // src: PDB 1.10.155
@@ -134,7 +134,7 @@ extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftabl
 extern const unsigned char HUDPlayerHealthMeter_vftable_BSGFxDisplayObject[]; // display object vftable
 extern const unsigned char HUDPlayerHealthMeter_vftable_BSTEventSink[]; // event sink vftable
 
-ActorValueSingleton* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 void BSTValueEventSink_ShowingWideSubtitleEvent_ctor(void*);
 void HUDActorValueMeterBase_ctor(HUDPlayerHealthMeter*, void*, const GFxValue*, const char*, const void*);
 void HUDMeterBase_SetLabel(HUDPlayerHealthMeter*, const char*, bool);
@@ -150,7 +150,7 @@ void BSGFxShaderFXTarget_ctor_Scaleform_Value(void*, GFxValue*);
 // src: PDB 1.10.155
 HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const char* apMemberName)
 {
-    ActorValueSingleton* singleton = BSTSingletonImplicit_ActorValue_QInstance();
+    ActorValue* singleton = BSTSingletonImplicit_ActorValue_QInstance();
     void* pHEALTH = singleton->pHEALTH;
     const void* initParams = nsHUDModes_QHealthMeterModesA();
     HUDActorValueMeterBase_ctor(this, pHEALTH, arFlashObject, apMemberName, initParams);
@@ -158,20 +158,20 @@ HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const 
     displayVftable = HUDPlayerHealthMeter_vftable_BSGFxDisplayObject;
     sinkVftable = HUDPlayerHealthMeter_vftable_BSTEventSink;
 
-    BSGFxShaderFXTarget* radsTarget = &radsBar;
+    BSGFxShaderFXTarget* radsTarget = &RadsBar_mc;
     ScratchValue scratch;
     GFxValue* radsMember = BSGFxObject_GetMember(&flashObject, &scratch.value, "RadsBar_mc");
     BSGFxShaderFXTarget_ctor_Scaleform_Value(radsTarget, radsMember);
     uint32_t valueType = scratch.value.Type;
     if ((unsigned char)(valueType >> 6) & 1)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(scratch.value.pObjectInterface, &scratch.value, scratch.value.value);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(scratch.value.pObjectInterface, &scratch.value, scratch.value.mValue);
 
-    BSTValueEventSink_ShowingWideSubtitleEvent_ctor(showingWideSubtitle);
+    BSTValueEventSink_ShowingWideSubtitleEvent_ctor(ShowingWideSubtitle);
     BSTValueEventSink_CurrentRadsPercentOfLethal_ctor(radsPercentOfLethal);
     HUDMeterBase_SetLabel(this, "$HP", false);
 
     eHUDMeterType = HEALTH;
-    BSGFxObject_SetMemberFloat(&this->radsBar.object, "Percent", 0.0);
+    BSGFxObject_SetMemberFloat(&this->RadsBar_mc.object, "Percent", 0.0);
 
     ShaderFXArray* array = &shaderFXObjects;
     uint32_t allocSize = array->allocator.capacity;
@@ -369,23 +369,23 @@ public:
     void SetColor();
 
     uint8_t pad000[0xf8];  // src: reasoned (the first clip starts at +0xf8)
-    BSGFxShaderFXTarget bar;
-    BSGFxShaderFXTarget radsBar;
-    BSGFxShaderFXTarget frame;
-    BSGFxShaderFXTarget* label;  // src: reasoned (+0x308)
+    BSGFxShaderFXTarget DisplayText;
+    BSGFxShaderFXTarget BarMC;
+    BSGFxShaderFXTarget BracketMC;
+    BSGFxShaderFXTarget* OptionalBarMC;  // src: reasoned (+0x308)
     uint8_t pad310[0xf8];  // src: reasoned (the last clip starts at +0x408)
-    BSGFxShaderFXTarget warning;
+    BSGFxShaderFXTarget RadsBar_mc;
 };
 
 // Sets the HUD color filters of the meter's clips.
 void HUDPlayerHealthMeter::SetColor()
 {
     float strength = 1.0f;
-    bar.CreateAndSetFiltersToHUD(HUDColorTypes_2, strength);
-    radsBar.CreateAndSetFiltersToHUD(HUDColorTypes_2, strength);
-    frame.CreateAndSetFiltersToHUD(HUDColorTypes_2, strength);
-    label->CreateAndSetFiltersToHUD(HUDColorTypes_2, strength);
-    warning.CreateAndSetFiltersToHUD(HUDColorTypes_5, strength);
+    DisplayText.CreateAndSetFiltersToHUD(HUDColorTypes_2, strength);
+    BarMC.CreateAndSetFiltersToHUD(HUDColorTypes_2, strength);
+    BracketMC.CreateAndSetFiltersToHUD(HUDColorTypes_2, strength);
+    OptionalBarMC->CreateAndSetFiltersToHUD(HUDColorTypes_2, strength);
+    RadsBar_mc.CreateAndSetFiltersToHUD(HUDColorTypes_5, strength);
 }
 }   // namespace ns_HUDPlayerHealthMeter_SetColor
 
@@ -401,10 +401,10 @@ public:
     bool HUDPlayerHealthMeter_CanBeVisible();
 
     char base[0x4c0];
-    bool showingWideSubtitles;
+    bool ShowingWideSubtitle_EventDataStruct_OptionalValue_AlignedBuffer;
     bool ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue;
     char pad[2];
-    BSSpinLock dataLock;
+    BSSpinLock ShowingWideSubtitle_DataLock;
 };
 
 bool HUDComponentBase_CanBeVisible(HUDPlayerHealthMeter* self);
@@ -412,11 +412,11 @@ bool HUDComponentBase_CanBeVisible(HUDPlayerHealthMeter* self);
 // Reads the subtitle state under the data lock; expanded in place in the caller.
 static inline bool IsHiddenByWideSubtitles(HUDPlayerHealthMeter* self)
 {
-    BSAutoLock<BSSpinLock> locker(self->dataLock);
+    BSAutoLock<BSSpinLock> locker(self->ShowingWideSubtitle_DataLock);
     bool hidden = false;
     if (self->ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue)
     {
-        hidden = self->showingWideSubtitles == true;
+        hidden = self->ShowingWideSubtitle_EventDataStruct_OptionalValue_AlignedBuffer == true;
     }
     return hidden;
 }
@@ -429,20 +429,20 @@ bool HUDPlayerHealthMeter::HUDPlayerHealthMeter_CanBeVisible()
 
 // @f4 0x140a81a10  game/interface/hud/HUDPlayerHealthMeter.cpp:102
 namespace ns_HUDPlayerHealthMeter_SetPercent {
-struct HealthMeterValues {
+struct ActorValue {
     char unknown[0xd8];
-    void* values;
+    void* pHEALTH;
 };
 
 struct HUDPlayerHealthMeter {
     char unknown[0x320];
-    float additionalHealthPercent;
+    float fOldPercent;
 
     void SetPercent(bool forceVisible);
 };
 
 float UIUtils_GetPlayerHPGain();
-HealthMeterValues* BSTSingletonImplicit_ActorValue_QInstance();
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 float HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(void* values);
 void HUDMeter_SetPercent(HUDPlayerHealthMeter* meter, bool visible);
 void HUDMeterBase_SetBackgroundPercent(HUDPlayerHealthMeter* meter, float percent);
@@ -458,7 +458,7 @@ void HUDPlayerHealthMeter::SetPercent(bool abForce)
     bool visible = abForce;
     if (!visible && !(percent > 0.0f))
     {
-        if (!(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance()->values) >= 100.0f))
+        if (!(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance()->pHEALTH) >= 100.0f))
             visible = true;
     }
     else
@@ -467,7 +467,7 @@ void HUDPlayerHealthMeter::SetPercent(bool abForce)
 
     if (visible)
     {
-        percent += additionalHealthPercent;
+        percent += fOldPercent;
         HUDMeterBase_SetBackgroundPercent(this, percent > 100.0f ? 100.0f : percent);
     }
 }
@@ -506,7 +506,7 @@ namespace ns_HUDPlayerHealthMeter_lambda_498d1d91_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -518,11 +518,11 @@ bool HUDPlayerHealthMeter_lambda_498d1d91_operator_call(void* context, Entry** a
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -536,7 +536,7 @@ namespace ns_HUDPlayerHealthMeter_lambda_498d1d91_helper_func_cdecl {
 struct StatefulObject
 {
     unsigned char pad00[0xc];
-    volatile unsigned int stateFlags;
+    volatile unsigned int Ctrl;
 };
 
 struct ObjectQueue
@@ -554,10 +554,10 @@ extern ObjectManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 inline void QueueIfPending(StatefulObject* a_object, ObjectManager* a_manager)
 {
-    unsigned int state = a_object->stateFlags & 0x70000000;
+    unsigned int state = a_object->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         a_manager->queue.BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(a_object);
-        state = a_object->stateFlags;
+        state = a_object->Ctrl;
     }
 }
 
@@ -613,17 +613,17 @@ int32_t Find_CurrentRadsPercentOfLethal_ArrayEqualFunctor(BSTPointerArray* arArr
 
 // @f4 0x140a81ea0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CurrentRadsPercentOfLethal {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_CurrentRadsPercentOfLethal__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_CurrentRadsPercentOfLethal(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_CurrentRadsPercentOfLethal(BSTArray_BSTEventSink_CurrentRadsPercentOfLethal__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -651,17 +651,17 @@ int32_t Find_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ArrayEqualFunctor(B
 
 // @f4 0x140a81f40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadsPercentOfLethal(BSTArray* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -757,23 +757,23 @@ bool IsInArray(BSTEventSinkCurrentRadsPercentOfLethalPtrArray& arArray, BSTEvent
 // @f4 0x140a820b0  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_CurrentRadsPercentOfLethal {
 // Private type for IsInArray_CurrentRadsPercentOfLethal (shared headers do not define it yet — Q5 debt).
-struct PointerArray {
-    void** items;              // 0x000
+struct BSTArray_BSTEventSink_CurrentRadsPercentOfLethal__ptr {
+    void** pBuffer;              // 0x000
     char pad0008[8];
-    unsigned int count;        // 0x010
+    unsigned int iSize;        // 0x010
 };
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_CurrentRadsPercentOfLethal(PointerArray* arArray, void* const* arValue)
+bool IsInArray_CurrentRadsPercentOfLethal(BSTArray_BSTEventSink_CurrentRadsPercentOfLethal__ptr* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < arArray->count; ++i) {
+    for (unsigned int i = 0; i < arArray->iSize; ++i) {
         if (found != -1) {
             break;
         }
-        if (arArray->items[i] == *arValue) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = i;
         }
     }
@@ -912,18 +912,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A82300 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_CurrentRadsPercentOfLethal {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A82300();
+    BSTEventSource_CurrentRadsPercentOfLethal();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A82300::LockedLists140A82300() : flag(false)
+BSTEventSource_CurrentRadsPercentOfLethal::BSTEventSource_CurrentRadsPercentOfLethal() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_ctor
@@ -955,18 +955,18 @@ struct Lock {
 };
 
 // Three lists behind one lock.  src: reasoned name
-struct LockedLists140A82370 {
-    Lock lock;
-    Array first;
-    Array second;
-    Array third;
-    bool flag;
+struct BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
+    Lock mLock;
+    Array pSinksA;
+    Array pPendingRegistersA;
+    Array pPendingUnregistersA;
+    bool cNotifying;
 
-    LockedLists140A82370();
+    BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal();
 };
 
 // Starts unlocked with empty lists.
-LockedLists140A82370::LockedLists140A82370() : flag(false)
+BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal::BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal() : cNotifying(false)
 {
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_ctor
@@ -982,7 +982,7 @@ struct CurrentRadsPercentOfLethal {
 template <class T>
 class BSTValueRequestEvent {
 public:
-    void* sink;
+    void* rValueEventSink;
 };
 
 // Event sink interface.  src: RTTI
@@ -1018,9 +1018,9 @@ public:
     BSTValueEventSink();
     virtual int ProcessEvent(const T& event, void* source);
 
-    BSTValueState<T> state;
-    bool requested;
-    ValueLock lock;
+    BSTValueState<T> EventDataStruct_OptionalValue;
+    bool EventDataStruct_EventReceived;
+    ValueLock DataLock;
 };
 
 extern GlobalEventSourceHolder* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
@@ -1035,7 +1035,7 @@ void BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink(void* source, BSTEve
 void BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify(void* source, BSTValueRequestEvent<CurrentRadsPercentOfLethal>* event);
 
 template <>
-BSTValueEventSink<CurrentRadsPercentOfLethal>::BSTValueEventSink() : requested(false)
+BSTValueEventSink<CurrentRadsPercentOfLethal>::BSTValueEventSink() : EventDataStruct_EventReceived(false)
 {
     GlobalEventSourceHolder* holder = BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
     if (!holder) {
@@ -1045,7 +1045,7 @@ BSTValueEventSink<CurrentRadsPercentOfLethal>::BSTValueEventSink() : requested(f
     BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink(holder->source, this);
 
     BSTValueRequestEvent<CurrentRadsPercentOfLethal> request;
-    request.sink = this;
+    request.rValueEventSink = this;
     GlobalEventSourceHolder* requestHolder = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;
     if (!requestHolder) {
         requestHolder = BSTGlobalEvent_EventSource_ctor_CurrentRadsPercentOfLethal(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CurrentRadsPercentOfLethal, BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10);
@@ -1112,20 +1112,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_CurrentRadsPercentOfLethal {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_CurrentRadsPercentOfLethal_dtor(Object* object) {
+void BSTEventSource_CurrentRadsPercentOfLethal_dtor(BSTEventSource_CurrentRadsPercentOfLethal* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1135,7 +1135,7 @@ void BSTEventSource_CurrentRadsPercentOfLethal_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1145,7 +1145,7 @@ void BSTEventSource_CurrentRadsPercentOfLethal_dtor(Object* object) {
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1163,20 +1163,20 @@ struct ArrayStorage {
     BSTArrayBase base;
 };
 
-struct Object {
+struct BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
     void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
+    ArrayStorage pSinksA;
+    ArrayStorage pPendingRegistersA;
+    ArrayStorage pPendingUnregistersA;
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Destroys the three arrays of the object, last member first.
-void BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_dtor(Object* object) {
+void BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_dtor(BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal* object) {
     {
-        ArrayStorage& array = object->third;
+        ArrayStorage& array = object->pPendingUnregistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1186,7 +1186,7 @@ void BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_dtor(Object*
     }
 
     {
-        ArrayStorage& array = object->second;
+        ArrayStorage& array = object->pPendingRegistersA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1196,7 +1196,7 @@ void BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_dtor(Object*
     }
 
     {
-        ArrayStorage& array = object->first;
+        ArrayStorage& array = object->pSinksA;
         if (array.allocator.data) {
             array.allocator.Deallocate();
             array.base.size = 0;
@@ -1212,7 +1212,7 @@ namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_dtor {
 // BSTValueEventSink<CurrentRadsPercentOfLethal>: an event sink that keeps the last value it was sent.  src: RTTI
 struct BSTValueEventSink_CurrentRadsPercentOfLethal {
     const void* const* vtable;
-    uint32_t value;
+    uint32_t EventDataStruct_OptionalValue_AlignedBuffer;
     bool hasValue;
 };
 
@@ -1893,59 +1893,59 @@ public:
 };
 
 class UnknownEvent;
-class Unknown;
+class BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
 // src: RTTI (BSTEventSource)
-class Unknown {
+class BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal {
 public:
-    BSSpinLock lock;
-    BSTArray<UnknownSink*> sinks;
-    BSTArray<UnknownSink*> pendingRegisters;
-    BSTArray<UnknownSink*> pendingUnregisters;
-    int8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<UnknownSink*> pSinksA;
+    BSTArray<UnknownSink*> pPendingRegistersA;
+    BSTArray<UnknownSink*> pPendingUnregistersA;
+    int8_t cNotifying;
 
     void BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void Unknown::BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal::BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* arEvent)
 {
-    BSSpinLock_Lock(&lock, nullptr);
-    if (!notifying && pendingRegisters.size) {
-        for (auto& sink : pendingRegisters) {
-            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
-                sinks.Add(sink);
+    BSSpinLock_Lock(&mLock, nullptr);
+    if (!cNotifying && pPendingRegistersA.size) {
+        for (auto& sink : pPendingRegistersA) {
+            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
+                pSinksA.Add(sink);
             }
         }
-        pendingRegisters.Clear();
+        pPendingRegistersA.Clear();
     }
-    ++notifying;
-    for (auto& sink : sinks) {
-        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+    ++cNotifying;
+    for (auto& sink : pSinksA) {
+        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
             if (sink->ProcessEvent(arEvent, this)) {
                 break;
             }
         }
     }
-    if (!--notifying && pendingUnregisters.size) {
-        for (auto& sink : pendingUnregisters) {
-            uint32_t index = sinks.GetItemIndex(sink);
+    if (!--cNotifying && pPendingUnregistersA.size) {
+        for (auto& sink : pPendingUnregistersA) {
+            uint32_t index = pSinksA.GetItemIndex(sink);
             if (index != (uint32_t)-1) {
-                sinks.RemoveFast(index);
+                pSinksA.RemoveFast(index);
             }
         }
-        pendingUnregisters.Clear();
+        pPendingUnregistersA.Clear();
     }
-    lock.Unlock();
+    mLock.Unlock();
 }
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_Notify
 
@@ -1980,10 +1980,10 @@ public:
 template <class Event>
 struct ValueEventSinkFields {
     void* vtable;                      // 00
-    OptionalEventValue<Event> value;   // 08
-    bool changed;                      // 0A
+    OptionalEventValue<Event> EventDataStruct_OptionalValue;   // 08
+    bool EventDataStruct_EventReceived;                      // 0A
     char pad0B;                        // 0B
-    BSSpinLock lock;                   // 0C
+    BSSpinLock DataLock;                   // 0C
 };
 
 // src: RTTI (CurrentRadsPercentOfLethal): the event; its value is four bytes.
@@ -1995,9 +1995,9 @@ struct CurrentRadsPercentOfLethal {
 // sent and marks it changed, under the sink's lock.
 void BSTValueEventSink_CurrentRadsPercentOfLethal_OnEventReceived(ValueEventSinkFields<CurrentRadsPercentOfLethal>* sink, const OptionalEventValue<CurrentRadsPercentOfLethal>* arRHS)
 {
-    BSAutoSpinLock locker(&sink->lock);
-    sink->value = *arRHS;
-    sink->changed = true;
+    BSAutoSpinLock locker(&sink->DataLock);
+    sink->EventDataStruct_OptionalValue = *arRHS;
+    sink->EventDataStruct_EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_OnEventReceived
 
@@ -2111,22 +2111,22 @@ struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct EventSinkLists
+struct BSTEventSource_CurrentRadsPercentOfLethal
 {
-    BSSpinLock lock;
+    BSSpinLock mLock;
     SinkArray sinks;
     SinkArray pendingRegisters;
-    SinkArray pendingUnregisters;
-    uint8_t notifying;
+    SinkArray pPendingUnregistersA;
+    uint8_t cNotifying;
 };
 
 // Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink(EventSinkLists* source, void* pSink)
+void BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink(BSTEventSource_CurrentRadsPercentOfLethal* source, void* pSink)
 {
     if (!pSink)
         return;
-    BSSpinLock_Lock(&source->lock, 0);
-    if (source->notifying > 0)
+    BSSpinLock_Lock(&source->mLock, 0);
+    if (source->cNotifying > 0)
     {
         SinkArray* list = &source->pendingRegisters;
         if (list->Find(pSink) == 0xFFFFFFFF)
@@ -2156,19 +2156,19 @@ void BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink(EventSinkLists* sour
             }
         }
     }
-    uint32_t index = source->pendingUnregisters.Find(pSink);
+    uint32_t index = source->pPendingUnregistersA.Find(pSink);
     if (index != 0xFFFFFFFF)
-        source->pendingUnregisters.RemoveAt(index);
-    uint32_t count = source->lock.lockCount;
+        source->pPendingUnregistersA.RemoveAt(index);
+    uint32_t count = source->mLock.lockCount;
     if (count - 1 == 0)
     {
-        source->lock.owningThread = 0;
+        source->mLock.owningThread = 0;
         _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->lock.lockCount, 0, count);
+        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
     }
     else
     {
-        _InterlockedDecrement((long*)&source->lock.lockCount);
+        _InterlockedDecrement((long*)&source->mLock.lockCount);
     }
 }
 }   // namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_RegisterSink
@@ -2277,11 +2277,11 @@ struct BSTEventSink;
 // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
 class BSTEventSource {
 public:
-    BSSpinLock lock;
-    BSTArray<BSTEventSink*> sinks;
-    BSTArray<BSTEventSink*> pendingRegisters;
-    BSTArray<BSTEventSink*> pendingUnregisters;
-    uint8_t notifying;
+    BSSpinLock mLock;
+    BSTArray<BSTEventSink*> pSinksA;
+    BSTArray<BSTEventSink*> pPendingRegistersA;
+    BSTArray<BSTEventSink*> pPendingUnregistersA;
+    uint8_t cNotifying;
 
     void UnregisterSink(BSTEventSink* sink);
 };
@@ -2291,25 +2291,25 @@ void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
         return;
     }
 
-    LockSpinLock(lock);
+    LockSpinLock(mLock);
 
-    if (notifying > 0) {
-        if (pendingUnregisters.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pendingUnregisters.Push(pSink);
+    if (cNotifying > 0) {
+        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
+            pPendingUnregistersA.Push(pSink);
         }
     } else {
-        uint32_t sinkIdx = sinks.Find(pSink);
+        uint32_t sinkIdx = pSinksA.Find(pSink);
         if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal(&sinks, sinkIdx, 1);
+            BSTArray_RemoveFast_BSTEventSink_CurrentRadsPercentOfLethal(&pSinksA, sinkIdx, 1);
         }
     }
 
-    uint32_t regIdx = pendingRegisters.Find(pSink);
+    uint32_t regIdx = pPendingRegistersA.Find(pSink);
     if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pendingRegisters.RemoveFast(regIdx);
+        pPendingRegistersA.RemoveFast(regIdx);
     }
 
-    UnlockSpinLock(lock);
+    UnlockSpinLock(mLock);
 }
 }   // namespace ns_BSTEventSource_CurrentRadsPercentOfLethal_UnregisterSink
 

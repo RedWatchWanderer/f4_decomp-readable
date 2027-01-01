@@ -48,21 +48,21 @@ protected:
     TriangleSweep* Sweep() { return reinterpret_cast<TriangleSweep*>(this); }
 
     unsigned char m_initialState[0x40];
-    NiPoint3 m_kPosition;           // 0x40
-    NiPoint3 m_kVelocity;           // 0x4c
-    NiPoint3 m_kCross;              // 0x58
-    float m_fCrossLengthSquared;    // 0x64
+    NiPoint3 m_kD;           // 0x40
+    NiPoint3 m_kW;           // 0x4c
+    NiPoint3 m_kNxM;              // 0x58
+    float m_fNxMdNxM;    // 0x64
     unsigned char m_firstState[0x90];
-    NiPoint3 m_kNormal;             // 0xf8
+    NiPoint3 m_kN;             // 0xf8
     unsigned char m_secondState[0x34];
-    float m_fPlaneDistance;         // 0x138
-    float m_fPlaneSpeed;            // 0x13c
+    float m_fNdD;         // 0x138
+    float m_fNdW;            // 0x13c
     unsigned char m_thirdState[0x54];
-    NiPoint3 m_kAxis;               // 0x194
+    NiPoint3 m_kM;               // 0x194
     unsigned char m_axisState[0xac];
     float m_fTime;                  // 0x24c
-    float m_fContactTime;           // 0x250
-    NiPoint3 m_kContactPoint;       // 0x254
+    float m_fIntrTime;           // 0x250
+    NiPoint3 m_kIntrPt;       // 0x254
 };
 
 // src: PC_PDB_2019 0x141bf45c0
@@ -70,22 +70,22 @@ bool NiTriIntersect::Find(float fTime, float& fIntrTime, NiPoint3& kIntrPt, bool
     NiPoint3* pkNormal0, NiPoint3* pkNormal1)
 {
     m_fTime = fTime;
-    m_fContactTime = 0.0f;
+    m_fIntrTime = 0.0f;
     if (!FindN())
         return false;
     if (!TestSecondTriangleFaceContact(Sweep()))
         return false;
 
     NiPoint3 kCross;
-    kCross.x = m_kNormal.y * m_kAxis.z - m_kNormal.z * m_kAxis.y;
-    kCross.y = m_kAxis.x * m_kNormal.z - m_kNormal.x * m_kAxis.z;
-    kCross.z = m_kNormal.x * m_kAxis.y - m_kAxis.x * m_kNormal.y;
-    m_kCross = kCross;
+    kCross.x = m_kN.y * m_kM.z - m_kN.z * m_kM.y;
+    kCross.y = m_kM.x * m_kN.z - m_kN.x * m_kM.z;
+    kCross.z = m_kN.x * m_kM.y - m_kM.x * m_kN.y;
+    m_kNxM = kCross;
     float fLengthSquared = kCross.x * kCross.x;
     fLengthSquared += kCross.y * kCross.y;
     fLengthSquared += kCross.z * kCross.z;
-    m_fCrossLengthSquared = fLengthSquared;
-    if (m_fCrossLengthSquared > NiTriIntersect_ms_fEpsilon) {
+    m_fNxMdNxM = fLengthSquared;
+    if (m_fNxMdNxM > NiTriIntersect_ms_fEpsilon) {
         if (!TestFirstEdgePairContact(Sweep()))
             return false;
         if (!TestFirstEdgeAgainstSecondEdgeContact(Sweep()))
@@ -106,12 +106,12 @@ bool NiTriIntersect::Find(float fTime, float& fIntrTime, NiPoint3& kIntrPt, bool
             return false;
     } else {
         // The triangles' planes are parallel: move to the time the planes meet, if they do.
-        if (fabsf(m_fPlaneSpeed) > NiTriIntersect_ms_fEpsilon) {
-            float t = -(m_fPlaneDistance / m_fPlaneSpeed);
-            m_kPosition += t * m_kVelocity;
-            m_kVelocity.x = NiPoint3_ZERO.x;
-            m_kVelocity.y = NiPoint3_ZERO.y;
-            m_kVelocity.z = NiPoint3_ZERO.z;
+        if (fabsf(m_fNdW) > NiTriIntersect_ms_fEpsilon) {
+            float t = -(m_fNdD / m_fNdW);
+            m_kD += t * m_kW;
+            m_kW.x = NiPoint3_ZERO.x;
+            m_kW.y = NiPoint3_ZERO.y;
+            m_kW.z = NiPoint3_ZERO.z;
         }
         if (!TestSecondTriangleNormalCrossEdge0(Sweep()))
             return false;
@@ -128,12 +128,12 @@ bool NiTriIntersect::Find(float fTime, float& fIntrTime, NiPoint3& kIntrPt, bool
     }
 
     LocateIntersection();
-    fIntrTime = m_fContactTime;
-    kIntrPt = m_kContactPoint;
+    fIntrTime = m_fIntrTime;
+    kIntrPt = m_kIntrPt;
     if (bCalcNormals) {
-        *pkNormal0 = m_kNormal;
+        *pkNormal0 = m_kN;
         pkNormal0->Unitize();
-        *pkNormal1 = m_kAxis;
+        *pkNormal1 = m_kM;
         pkNormal1->Unitize();
     }
     return true;

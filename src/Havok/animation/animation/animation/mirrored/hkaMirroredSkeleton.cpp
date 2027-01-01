@@ -214,17 +214,17 @@ struct Table
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t m_bonePairMap;
+    uint64_t m_partitionPairMap;
+    uint64_t m_skeleton;
+    uint64_t m_parentIndices;
     uint64_t unk30;
-    void* entries;
+    void* m_boneInvariants;
 };
 
 void* hkaMirroredSkeleton_getBoneInvariant(const Table* table, int index)
 {
-    return (uint8_t*)table->entries + (int64_t)(index + 1) * 16;
+    return (uint8_t*)table->m_boneInvariants + (int64_t)(index + 1) * 16;
 }
 
 // @f4 0x141987600  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:482
@@ -330,7 +330,7 @@ struct hkaMirroredSkeleton;
 struct hkaMirroredSkeleton
 {
     uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+    unsigned char m_annotationNameMap[0x18]; // +0x40
     void setAnnotationNamePair(void* apArg2, void* apArg3);
 };
 
@@ -338,8 +338,8 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*
 
 void hkaMirroredSkeleton::setAnnotationNamePair(void* namei, void* namej)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m40, namei, namej);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&m40, namej, namei);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(m_annotationNameMap, namei, namej);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(m_annotationNameMap, namej, namei);
 }
 }   // namespace ns_hkaMirroredSkeleton_setAnnotationNamePair
 
@@ -370,7 +370,7 @@ private:
     short* m_bonePairMap;
     short* m_partitionPairMap;
     const hkaSkeleton* m_skeleton;
-    const short* m_boneParents;
+    const short* m_parentIndices;
     int m_numBones;
     hkQuaternionf* m_boneInvariants;
     hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_annotationPairMap;
@@ -667,16 +667,16 @@ void hkaMirroredSkeleton_inplaceSwap(hkQsTransformf* qInOut, const short* bonePa
 // @f4 0x1419881d0  Havok/animation/animation/animation/mirrored/hkaMirroredSkeleton.cpp:543
 namespace ns_hkaMirroredSkeleton_numBones {
 // src: PC_PDB_2019 0x1419881d0
-struct hkaMirroredSkeleton_numBones
+struct hkaMirroredSkeleton
 {
     uint8_t pad0[0x30];   // 0x00
-    int value;                // 0x30
+    int m_numBones;                // 0x30
     int get() const;
 };
 
-int hkaMirroredSkeleton_numBones::get() const
+int hkaMirroredSkeleton::get() const
 {
-    return value;
+    return m_numBones;
 }
 }   // namespace ns_hkaMirroredSkeleton_numBones
 
@@ -949,15 +949,15 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // @f4 0x141988670  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_unsigned_int_reserveExactly {
 // src: placeholder name hkArrayBase_unsigned_int_reserveExactly (the real member is an hkArray method; shape and callee from local disassembly)
-struct hkResult { int res; hkResult(int r) : res(r) {} };
+struct hkResult { int m_enum; hkResult(int r) : m_enum(r) {} };
 struct hkArrayUtil { static hkResult _reserve(hkMemoryAllocator &allocator, void *array, int numElem, int sizeElem); };
-struct hkArrayStub {
-    void *data; int size; int capacityAndFlags;
+struct hkArrayBase_unsigned_int {
+    void *m_data; int m_size; int m_capacityAndFlags;
     hkResult hkArrayBase_unsigned_int_reserveExactly(hkMemoryAllocator &allocator, int numElem);
 };
-hkResult hkArrayStub::hkArrayBase_unsigned_int_reserveExactly(hkMemoryAllocator &alloc, int n)
+hkResult hkArrayBase_unsigned_int::hkArrayBase_unsigned_int_reserveExactly(hkMemoryAllocator &alloc, int n)
 {
-    if ((capacityAndFlags & 0x3fffffff) < n)
+    if ((m_capacityAndFlags & 0x3fffffff) < n)
         return hkArrayUtil::_reserve(alloc, this, n, 4);
     return hkResult(0);
 }
@@ -968,15 +968,15 @@ struct HashTable
 {
     int unk00;
     int unk04;
-    int unk08;
-    uint32_t count;
+    int m_size;
+    uint32_t m_capacityAndFlags;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
 
 HashSlot* hkArrayBase_hkQsTransformf_reserveExactly(HashTable* table, HashSlot* slot, void* key, int capacity)
 {
-    const int count = table->count & 0x3FFFFFFF;
+    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
     if (count < capacity)
     {
         hkArrayUtil_reserve(slot, key, table, capacity, 0x30);

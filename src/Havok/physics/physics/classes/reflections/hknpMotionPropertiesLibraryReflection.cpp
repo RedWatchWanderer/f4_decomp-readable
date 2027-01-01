@@ -43,10 +43,10 @@ struct LocalHkMemoryResourceContainer
 {
     void* vtable;
     long long m_field0;
-    long long m_field1;
-    long long m_field2;
-    long long m_field3;
-    long long m_field4;
+    long long m_entryAddedSignal;
+    long long m_entryModifiedSignal;
+    long long m_entryRemovedSignal;
+    long long m_entries_m_elements_m_data;
     long long m_field5;
 };
 

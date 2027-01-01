@@ -7,29 +7,29 @@ struct FreeBin;
 
 struct FreeBin
 {
-    void* m0; // +0x0
+    void* ListBin1_Mask; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x1ff];
-    void* m208; // +0x208
+    void* ListBin2_Mask; // +0x208
     unsigned char m210; // +0x210
     uint8_t pad211[0x1ff];
-    void* m410; // +0x410
+    void* TreeBin1_Mask; // +0x410
     unsigned char m418; // +0x418
     uint8_t pad419[0x1ff];
-    void* m618; // +0x618
+    void* FreeBlocks; // +0x618
 };
 
 void memset_2(void*, int, int);
 
 void* Scaleform_HeapPT_FreeBin_ctor(FreeBin* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->ListBin1_Mask = 0;
     memset_2(&apArg1->m8, 0, 0x200);
-    apArg1->m208 = 0;
+    apArg1->ListBin2_Mask = 0;
     memset_2(&apArg1->m210, 0, 0x200);
-    apArg1->m410 = 0;
+    apArg1->TreeBin1_Mask = 0;
     memset_2(&apArg1->m418, 0, 0x200);
-    apArg1->m618 = 0;
+    apArg1->FreeBlocks = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_HeapPT_FreeBin_ctor
@@ -40,16 +40,16 @@ struct ListBin;
 
 struct ListBin
 {
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
+    void* Mask; // +0x0
+    unsigned char Roots[0x200]; // +0x8
 };
 
 void memset_2(void*, int, int);
 
 void* Scaleform_HeapPT_ListBin_ctor(ListBin* apArg1)
 {
-    apArg1->m0 = 0;
-    memset_2(&apArg1->m8, 0, 0x200);
+    apArg1->Mask = 0;
+    memset_2(apArg1->Roots, 0, 0x200);
     return apArg1;
 }
 }   // namespace ns_Scaleform_HeapPT_ListBin_ctor
@@ -60,16 +60,16 @@ struct TreeBin;
 
 struct TreeBin
 {
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
+    void* Mask; // +0x0
+    unsigned char Roots[0x200]; // +0x8
 };
 
 void memset_2(void*, int, int);
 
 void* Scaleform_HeapPT_TreeBin_ctor(TreeBin* apArg1)
 {
-    apArg1->m0 = 0;
-    memset_2(&apArg1->m8, 0, 0x200);
+    apArg1->Mask = 0;
+    memset_2(apArg1->Roots, 0, 0x200);
     return apArg1;
 }
 }   // namespace ns_Scaleform_HeapPT_TreeBin_ctor
@@ -339,7 +339,7 @@ namespace HeapPT {
 struct BinLNode;
 
 struct BinTNode {
-    BinLNode* base;
+    BinLNode* pPrev;
     uint64_t pad18;
     uint64_t pad20;
     uint64_t pad28;
@@ -1306,13 +1306,13 @@ void Scaleform::HeapPT::FreeBin::Push(uint8_t* node) {
 namespace ns_Scaleform_HeapPT_ListBin_PushNode {
 struct BinLNode
 {
-    BinLNode* prev;
-    BinLNode* next;
+    BinLNode* pPrev;
+    BinLNode* pNext;
 };
 
 struct ListBin
 {
-    uint64_t bitmask;
+    uint64_t Mask;
     BinLNode* buckets[1];
     void PushNode(uint64_t index, BinLNode* node);
 };
@@ -1323,19 +1323,19 @@ void ListBin::PushNode(uint64_t idx, BinLNode* node)
 
     if (existing != 0)
     {
-        node->prev = existing;
-        node->next = existing->next;
-        existing->next->prev = node;
-        existing->next = node;
+        node->pPrev = existing;
+        node->pNext = existing->pNext;
+        existing->pNext->pPrev = node;
+        existing->pNext = node;
     }
     else
     {
-        node->next = node;
-        node->prev = node;
+        node->pNext = node;
+        node->pPrev = node;
     }
 
     buckets[idx] = node;
-    bitmask |= (uint64_t)1 << idx;
+    Mask |= (uint64_t)1 << idx;
 }
 }   // namespace ns_Scaleform_HeapPT_ListBin_PushNode
 
@@ -1461,16 +1461,16 @@ struct FreeBin;
 
 struct FreeBin
 {
-    void* m0; // +0x0
+    void* ListBin1_Mask; // +0x0
     unsigned char m8; // +0x8
     uint8_t pad9[0x1ff];
-    void* m208; // +0x208
+    void* ListBin2_Mask; // +0x208
     unsigned char m210; // +0x210
     uint8_t pad211[0x1ff];
-    void* m410; // +0x410
+    void* TreeBin1_Mask; // +0x410
     unsigned char m418; // +0x418
     uint8_t pad419[0x1ff];
-    void* m618; // +0x618
+    void* FreeBlocks; // +0x618
     void Reset();
 };
 
@@ -1478,13 +1478,13 @@ void memset_2(void*, int, int);
 
 void FreeBin::Reset()
 {
-    m0 = 0;
+    ListBin1_Mask = 0;
     memset_2(&m8, 0, 0x200);
-    m208 = 0;
+    ListBin2_Mask = 0;
     memset_2(&m210, 0, 0x200);
-    m410 = 0;
+    TreeBin1_Mask = 0;
     memset_2(&m418, 0, 0x200);
-    m618 = 0;
+    FreeBlocks = 0;
 }
 }   // namespace ns_Scaleform_HeapPT_FreeBin_Reset
 
@@ -1770,7 +1770,7 @@ struct BinLNode
     BinLNode* pPrev;
     BinLNode* pNext;
     BinSeg* pSegment;
-    unsigned int sizeSmall;
+    unsigned int ShortSize;
 };
 struct BinTNode : BinLNode
 {
@@ -1795,7 +1795,7 @@ void FreeBin::visitUnusedInTree(const BinTNode* root, Heap::SegVisitor* visitor,
         do
         {
             unsigned long long start = ((unsigned long long)n + 0xfff) & ~0xfffULL;
-            unsigned long long size = n->sizeSmall;
+            unsigned long long size = n->ShortSize;
             if (size >= 0x41)
                 size = ((const BinTNode*)n)->Size;
             unsigned long long end = ((size << shift) + (unsigned long long)n) & ~0xfffULL;

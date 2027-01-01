@@ -105,7 +105,7 @@ typedef BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>
     ProjectileHandle;
 class VATSCommand {
 public:
-  unsigned refCount;
+  unsigned uiRefCount;
   int eAction;
   RefHandle hTarget;
   char commandData[0x120 - 12];
@@ -117,9 +117,9 @@ public:
 };
 extern void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSCommand *) throw();
 struct CommandPtr {
-  VATSCommand *ptr;
-  CommandPtr() : ptr(0) {}
-  ~CommandPtr() { BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(ptr); }
+  VATSCommand *pPtr;
+  CommandPtr() : pPtr(0) {}
+  ~CommandPtr() { BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(pPtr); }
 };
 class VATS {
 public:
@@ -133,8 +133,8 @@ public:
 class BGSProjectile {
 public:
   char formData[0xc0];
-  unsigned flags;
-  unsigned GetType() const { return flags & 0x7f0000; }
+  unsigned Data_iFlags;
+  unsigned GetType() const { return Data_iFlags & 0x7f0000; }
 };
 class EffectSetting {
 public:
@@ -144,7 +144,7 @@ public:
 class BGSMaterialType {
 public:
   char materialData[0x68];
-  unsigned materialID;
+  unsigned uiMaterialID;
 };
 class TBO_InstanceData {
 public:
@@ -183,11 +183,11 @@ public:
   ProjectileLaunchData() throw();
 };
 struct hknpCollisionResult {
-  hkVector4f position, normal;
+  hkVector4f m_position, m_normal;
 };
 class bhkPickData {
 public:
-  char rayInput[0x60];
+  char npCastQuery[0x60];
   hknpCollisionResult npResult;
   char queryState[0xde - 0x80];
   bool bPickFailed;
@@ -266,7 +266,7 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
     if (VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &spcmd)) {
       NiPointer<TESObjectREFR> sptarget;
       BSPointerHandleManagerInterface<
-          TESObjectREFR, HandleManager>::GetSmartPointer(spcmd.ptr->hTarget,
+          TESObjectREFR, HandleManager>::GetSmartPointer(spcmd.pPtr->hTarget,
                                                          sptarget);
       if (sptarget.ptr && !static_cast<RefEx *>(sptarget.ptr)->IsDead(false))
         data.pHomingTarget = sptarget.ptr;
@@ -274,11 +274,11 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
   }
   if (apPickData) {
     data.ContactNormal.x =
-        apPickData->npResult.normal.getComponent(0).getReal();
+        apPickData->npResult.m_normal.getComponent(0).getReal();
     data.ContactNormal.y =
-        apPickData->npResult.normal.getComponent(1).getReal();
+        apPickData->npResult.m_normal.getComponent(1).getReal();
     data.ContactNormal.z =
-        apPickData->npResult.normal.getComponent(2).getReal();
+        apPickData->npResult.m_normal.getComponent(2).getReal();
   }
   if (IsDualCasting()) {
     EffectSetting *effect = MagicItem_GetAVEffect(data.pSpell);
@@ -297,12 +297,12 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
     Actor *attacker = BSTSingletonSDMBase_pinstanceS_VATS->spVATSAttacker;
     if (GetCasterActor() == attacker)
       VATS_GetCurrentAction(BSTSingletonSDMBase_pinstanceS_VATS, &spvatsCommand);
-    if (spvatsCommand.ptr && spvatsCommand.ptr->ucFireShots &&
-        ActionPoints_IsAttackAction(spvatsCommand.ptr->eAction) &&
+    if (spvatsCommand.pPtr && spvatsCommand.pPtr->ucFireShots &&
+        ActionPoints_IsAttackAction(spvatsCommand.pPtr->eAction) &&
         !BSTSingletonSDMBase_pinstanceS_VATS->spFirstProjectile) {
       VATS_SetFirstProjectile(BSTSingletonSDMBase_pinstanceS_VATS, &spprojectile);
-      spvatsCommand.ptr->ShotFired();
-      if (!spvatsCommand.ptr->ucFireShots)
+      spvatsCommand.pPtr->ShotFired();
+      if (!spvatsCommand.pPtr->ucFireShots)
         VATS_SetLastProjectile(BSTSingletonSDMBase_pinstanceS_VATS, &spprojectile);
     }
   }
@@ -310,8 +310,8 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
       !apPickData->bPickFailed) {
     BGSMaterialType *pmat = Projectile_GetMaterialAtImpact_hknpCollisionResult(spprojectile.ptr, 0, arOrigin,
                                               apPickData->npResult, 0, BGSBodyPartDefs::LIMB_NONE);
-    unsigned id = pmat ? pmat->materialID : 0;
-    const hkVector4f &normal = apPickData->npResult.normal;
+    unsigned id = pmat ? pmat->uiMaterialID : 0;
+    const hkVector4f &normal = apPickData->npResult.m_normal;
     float nx = normal.getComponent(0).getReal();
     NiPoint3 ptnormal;
     ptnormal.x = nx * fHk2BSScaleSC_MagicCaster;

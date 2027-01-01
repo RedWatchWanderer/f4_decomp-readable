@@ -34,12 +34,12 @@ inline hkMultiMap<hkUint64, hkUint64>::Iterator hkMultiMap<hkUint64, hkUint64>::
 class hkReplayStreamReader : public hkStreamReader
 {
 public:
-    hkReplayStreamReader(hkStreamReader* s) : m_stream(s), m_rpos(0) { m_stream->addReference(); }
+    hkReplayStreamReader(hkStreamReader* s) : m_stream(s), m_current(0) { m_stream->addReference(); }
     virtual ~hkReplayStreamReader() {}
-    void rewind() { m_rpos = 0; }
+    void rewind() { m_current = 0; }
     hkStreamReader* m_stream;
-    int m_rpos;
-    hkArray<char, hkContainerHeapAllocator> m_buffer;
+    int m_current;
+    hkArray<char, hkContainerHeapAllocator> m_buf;
 };
 
 class hkIArchive : public hkReferencedObject

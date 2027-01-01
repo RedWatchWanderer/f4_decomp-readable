@@ -80,15 +80,15 @@ struct Num;
 struct BGSSaveGameBuffer
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    unsigned int m10; // +0x10
-    int m14; // +0x14
+    void* Buffer; // +0x8
+    unsigned int iBufferSize; // +0x10
+    int iBufferPosition; // +0x14
 };
 
 struct Visitor
 {
     void* m0; // +0x0
-    void* visited; // +0x8
+    void* rBuffer; // +0x8
 };
 
 struct Num
@@ -107,15 +107,15 @@ void MiscStatManager_SaveGame(BGSSaveGameBuffer& arSaveGameBuffer)
     Num uiNum;
     unsigned int result = MiscStatManager_GetNumberOfStats(&arSaveGameBuffer);
     uiNum.value = result;
-    int value2 = arSaveGameBuffer.m14 + 4;
-    if ((unsigned int)value2 > arSaveGameBuffer.m10)
+    int value2 = arSaveGameBuffer.iBufferPosition + 4;
+    if ((unsigned int)value2 > arSaveGameBuffer.iBufferSize)
     {
         BGSSaveGameBuffer_ExpandBuffer(&arSaveGameBuffer, value2);
     }
-    auto t1 = arSaveGameBuffer.m14;
-    (*(int*)((uint8_t*)arSaveGameBuffer.m8 + ((unsigned int)t1))) = result;
-    arSaveGameBuffer.m14 = value2;
-    visit.visited = &arSaveGameBuffer;
+    auto t1 = arSaveGameBuffer.iBufferPosition;
+    (*(int*)((uint8_t*)arSaveGameBuffer.Buffer + ((unsigned int)t1))) = result;
+    arSaveGameBuffer.iBufferPosition = value2;
+    visit.rBuffer = &arSaveGameBuffer;
     visit.m0 = MiscStatManager_SaveStatVisitor_vftable;
     MiscStatManager_VisitStats(&visit);
 }

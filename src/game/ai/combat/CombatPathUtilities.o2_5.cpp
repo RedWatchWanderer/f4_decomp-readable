@@ -75,8 +75,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -87,9 +87,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub1;
 };
@@ -112,7 +112,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestFlyingAttack_LoadGame(&sub1, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -135,7 +135,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -189,8 +189,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -201,9 +201,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub1;
 };
@@ -226,7 +226,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestHover_LoadGame(&sub1, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -249,7 +249,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -303,8 +303,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -315,9 +315,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub1_00;
     uint64_t sub1_08;
@@ -345,7 +345,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestLanding_LoadGame(&sub1_00, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -368,7 +368,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -422,8 +422,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -434,9 +434,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub1_00;
     uint64_t sub2;
@@ -462,7 +462,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(&sub1_00, apLoadGameBuffer);
     CombatPathDestinationLocations_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -485,7 +485,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -539,8 +539,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -551,9 +551,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub2;
     uint64_t unka0;
@@ -588,7 +588,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationRefs_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -611,7 +611,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -665,8 +665,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -677,9 +677,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub1_00;
     uint64_t sub1_08;
@@ -706,7 +706,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestOrbit_LoadGame(&sub1_00, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -729,7 +729,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -783,8 +783,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -795,9 +795,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub1_00;
     uint64_t sub2;
@@ -823,7 +823,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1_00, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -846,7 +846,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -900,8 +900,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -912,9 +912,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub2;
     uint64_t unka0;
@@ -947,7 +947,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationActor_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -970,7 +970,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -1024,8 +1024,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -1036,9 +1036,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub1_00;
     uint64_t sub2;
@@ -1064,7 +1064,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1_00, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -1087,7 +1087,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -1141,8 +1141,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -1153,9 +1153,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub2;
     uint64_t unka0;
@@ -1187,7 +1187,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationRef_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -1210,7 +1210,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -1264,8 +1264,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -1276,9 +1276,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub1_00;
     uint64_t sub2;
@@ -1304,7 +1304,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1_00, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -1327,7 +1327,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -1381,8 +1381,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -1393,12 +1393,12 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub1_00;
-    uint64_t sub1_08;
+    uint64_t CostArray_pBuffer;
     uint64_t sub1_10;
     uint64_t sub1_18;
     uint64_t sub2;
@@ -1424,7 +1424,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestWeightedMultiGoal_LoadGame(&sub1_00, apLoadGameBuffer);
     CombatPathDestinationLocations_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -1447,7 +1447,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -1501,8 +1501,8 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t spPath_pPtr;
@@ -1513,9 +1513,9 @@ struct CombatPathT {
     uint64_t PartnerArray_pBuffer;
     uint64_t unk70;
     uint64_t unk78;
-    int mode;
+    int eInternalState;
     uint32_t InternalFlags_Flags;
-    uint64_t unk88;
+    uint64_t UpdateTimer;
     uint64_t unk90;
     uint64_t sub2;
     uint64_t unka0;
@@ -1550,7 +1550,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatSharedPathT_CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestWeightedMultiGoal_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationRefs_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -1573,7 +1573,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -1856,18 +1856,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub2;
     uint64_t unk80;
     uint64_t unk88;
@@ -1899,7 +1899,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationActor_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -1922,7 +1922,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -1976,18 +1976,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub1;
     uint64_t sub2;
 };
@@ -2012,7 +2012,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -2035,7 +2035,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -2089,18 +2089,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub2;
     uint64_t unk80;
     uint64_t unk88;
@@ -2131,7 +2131,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationRef_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -2154,7 +2154,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -2208,18 +2208,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub1;
 };
 
@@ -2241,7 +2241,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestFlyingAttack_LoadGame(&sub1, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -2264,7 +2264,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -2318,18 +2318,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub1;
 };
 
@@ -2351,7 +2351,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestHover_LoadGame(&sub1, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -2374,7 +2374,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -2428,18 +2428,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub1;
     uint64_t unk80;
     uint64_t unk88;
@@ -2466,7 +2466,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestLanding_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -2489,7 +2489,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -2543,18 +2543,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub1;
     uint64_t sub2;
 };
@@ -2579,7 +2579,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocations_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -2602,7 +2602,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -2656,18 +2656,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub2;
     uint64_t unk80;
     uint64_t unk88;
@@ -2701,7 +2701,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationRefs_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -2724,7 +2724,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -2778,18 +2778,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub1;
     uint64_t unk80;
     uint64_t sub2;
@@ -2815,7 +2815,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestOrbit_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -2838,7 +2838,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -2892,18 +2892,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub1;
     uint64_t sub2;
 };
@@ -2928,7 +2928,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -2951,7 +2951,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -3005,18 +3005,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub2;
     uint64_t unk80;
     uint64_t unk88;
@@ -3048,7 +3048,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationActor_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -3071,7 +3071,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -3125,18 +3125,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub1;
     uint64_t sub2;
 };
@@ -3161,7 +3161,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -3184,7 +3184,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -3238,18 +3238,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub2;
     uint64_t unk80;
     uint64_t unk88;
@@ -3280,7 +3280,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationRef_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -3303,7 +3303,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -3357,18 +3357,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub1;
     uint64_t sub2;
 };
@@ -3393,7 +3393,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -3416,7 +3416,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -3470,18 +3470,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub1;
     uint64_t CostArray_pBuffer;
     uint64_t unk88;
@@ -3509,7 +3509,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestWeightedMultiGoal_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocations_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -3532,7 +3532,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -3586,18 +3586,18 @@ struct CombatPathT {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
-    int mode;
+    int eInternalState;
     uint32_t unk44;
     uint64_t spCoveredPath_m_pObject;
     uint64_t spCoverLocation_m_pObject;
     uint64_t spCoverSearchResult_m_pObject;
     uint64_t spAimController_m_pObject;
     uint64_t spSuppressiveFireBehavior_m_pObject;
-    uint64_t unk70;
+    uint64_t CoverTimer;
     uint64_t sub2;
     uint64_t unk80;
     uint64_t unk88;
@@ -3631,7 +3631,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatCoveredPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestWeightedMultiGoal_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationRefs_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eInternalState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -3654,7 +3654,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eInternalState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -4029,10 +4029,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub1;
@@ -4059,7 +4059,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -4082,7 +4082,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -4135,10 +4135,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub2;
@@ -4171,7 +4171,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestAdapter_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationRef_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -4194,7 +4194,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -4247,10 +4247,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub1;
@@ -4274,7 +4274,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestFlyingAttack_LoadGame(&sub1, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -4297,7 +4297,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -4350,10 +4350,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub1;
@@ -4377,7 +4377,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestHover_LoadGame(&sub1, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -4400,7 +4400,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -4453,10 +4453,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub1;
@@ -4485,7 +4485,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestLanding_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -4508,7 +4508,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -4561,10 +4561,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub1;
@@ -4591,7 +4591,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocations_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -4614,7 +4614,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -4667,10 +4667,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub2;
@@ -4706,7 +4706,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationRefs_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -4729,7 +4729,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -4782,10 +4782,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub1;
@@ -4813,7 +4813,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestOrbit_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -4836,7 +4836,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -4889,10 +4889,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub1;
@@ -4919,7 +4919,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -4942,7 +4942,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -4995,10 +4995,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub2;
@@ -5032,7 +5032,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationActor_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -5055,7 +5055,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -5108,10 +5108,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub1;
@@ -5138,7 +5138,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -5161,7 +5161,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -5214,10 +5214,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub2;
@@ -5250,7 +5250,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationRef_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -5273,7 +5273,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -5326,10 +5326,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub1;
@@ -5356,7 +5356,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocation_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -5379,7 +5379,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -5432,10 +5432,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub1;
@@ -5465,7 +5465,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestWeightedMultiGoal_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationLocations_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -5488,7 +5488,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -5541,10 +5541,10 @@ struct CombatPathT {
 
     uint64_t unk08;
     uint32_t hActor_iBits;
-    int mode;
+    int eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
     uint64_t spPathController_m_pObject;
     uint64_t unk38;
     uint64_t sub2;
@@ -5580,7 +5580,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
     CombatPath_LoadGame(this, apLoadGameBuffer);
     CombatPathRequestWeightedMultiGoal_LoadGame(&sub1, apLoadGameBuffer);
     CombatPathDestinationRefs_LoadGame(&sub2, apLoadGameBuffer);
-    if (mode == 8) {
+    if (eState == 8) {
         TempObj stream;
         PathingStreamLoadGame_ctor(&stream, apLoadGameBuffer);
         long* sppath = 0;
@@ -5603,7 +5603,7 @@ void CombatPathT::LoadGame(void* apLoadGameBuffer) {
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
         }
         PathingStreamLoadGame_dtor(&stream);
-    } else if (mode == 7) {
+    } else if (eState == 7) {
         BSPathingRequest* sp = GetPathingRequest();
         if (sp) {
             _InterlockedIncrement(&sp->uiRefCount);
@@ -5634,16 +5634,16 @@ void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyFollow(char* se
 namespace ns_CombatPathRequest_Queue_CombatPathingGoalPolicyFollow {
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 struct SmartPtr {
     BSPathingRequest* ptr;
     SmartPtr(BSPathingRequest* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~SmartPtr() {
         BSPathingRequest* r = ptr;
-        if (r && _InterlockedDecrement(&r->refCount) == 0) {
+        if (r && _InterlockedDecrement(&r->uiRefCount) == 0) {
             delete r;
         }
     }
@@ -5659,16 +5659,16 @@ bool CombatPathRequest_Queue_CombatPathingGoalPolicyFollow(BSPathingRequest** se
 namespace ns_CombatPathRequest_CombatPathingRequestMultiGoal_Queue {
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 struct SmartPtr {
     BSPathingRequest* ptr;
     SmartPtr(BSPathingRequest* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~SmartPtr() {
         BSPathingRequest* r = ptr;
-        if (r && _InterlockedDecrement(&r->refCount) == 0) {
+        if (r && _InterlockedDecrement(&r->uiRefCount) == 0) {
             delete r;
         }
     }
@@ -5684,16 +5684,16 @@ bool CombatPathRequest_CombatPathingRequestMultiGoal_Queue(BSPathingRequest** se
 namespace ns_CombatPathRequest_CombatPathingRequestStandard_Queue {
 struct BSPathingRequest {
     virtual ~BSPathingRequest();
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 struct SmartPtr {
     BSPathingRequest* ptr;
     SmartPtr(BSPathingRequest* p) : ptr(p) {
-        if (ptr) _InterlockedIncrement(&ptr->refCount);
+        if (ptr) _InterlockedIncrement(&ptr->uiRefCount);
     }
     ~SmartPtr() {
         BSPathingRequest* r = ptr;
-        if (r && _InterlockedDecrement(&r->refCount) == 0) {
+        if (r && _InterlockedDecrement(&r->uiRefCount) == 0) {
             delete r;
         }
     }
@@ -5712,36 +5712,36 @@ extern "C" bool CombatPathManager_QueuePath(void* self, void* a, void* b);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 struct Cls {
-    void* vtable;
+    void* spRequest;
 };
 
-struct Ref {
+struct BSPathingRequest {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 extern "C" bool CombatPathRequestAdapter_PathingRequestFly_Queue(Cls* self, void* apPath)
 {
-    Ref* rbx = *reinterpret_cast<Ref**>(
+    BSPathingRequest* rbx = *reinterpret_cast<BSPathingRequest**>(
         reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(self)) + 0x168);
     if (rbx != nullptr) {
-        _InterlockedIncrement(&rbx->refCount);
+        _InterlockedIncrement(&rbx->uiRefCount);
     }
     BSPathingRequest_CopyTo(*reinterpret_cast<void**>(self), rbx);
-    Ref* local = rbx;
+    BSPathingRequest* local = rbx;
     if (rbx != nullptr) {
-        _InterlockedIncrement(&rbx->refCount);
+        _InterlockedIncrement(&rbx->uiRefCount);
     }
     bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, &local);
-    Ref* rcx = local;
+    BSPathingRequest* rcx = local;
     if (rcx != nullptr) {
-        if (_InterlockedDecrement(&rcx->refCount) == 0) {
+        if (_InterlockedDecrement(&rcx->uiRefCount) == 0) {
             void** vt = *reinterpret_cast<void***>(rcx);
             reinterpret_cast<void(*)(void*, int)>(vt[0])(rcx, 1);
         }
     }
     if (rbx != nullptr) {
-        if (_InterlockedDecrement(&rbx->refCount) == 0) {
+        if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
             void** vt = *reinterpret_cast<void***>(rbx);
             reinterpret_cast<void(*)(void*, int)>(vt[0])(rbx, 1);
         }
@@ -5757,36 +5757,36 @@ extern "C" bool CombatPathManager_QueuePath(void* self, void* a, void* b);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 struct Cls {
-    void* vtable;
+    void* spRequest;
 };
 
-struct Ref {
+struct BSPathingRequest {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 extern "C" bool CombatPathRequestAdapter_PathingRequestFlyAction_Queue(Cls* self, void* apPath)
 {
-    Ref* rbx = *reinterpret_cast<Ref**>(
+    BSPathingRequest* rbx = *reinterpret_cast<BSPathingRequest**>(
         reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(self)) + 0x168);
     if (rbx != nullptr) {
-        _InterlockedIncrement(&rbx->refCount);
+        _InterlockedIncrement(&rbx->uiRefCount);
     }
     BSPathingRequest_CopyTo(*reinterpret_cast<void**>(self), rbx);
-    Ref* local = rbx;
+    BSPathingRequest* local = rbx;
     if (rbx != nullptr) {
-        _InterlockedIncrement(&rbx->refCount);
+        _InterlockedIncrement(&rbx->uiRefCount);
     }
     bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, &local);
-    Ref* rcx = local;
+    BSPathingRequest* rcx = local;
     if (rcx != nullptr) {
-        if (_InterlockedDecrement(&rcx->refCount) == 0) {
+        if (_InterlockedDecrement(&rcx->uiRefCount) == 0) {
             void** vt = *reinterpret_cast<void***>(rcx);
             reinterpret_cast<void(*)(void*, int)>(vt[0])(rcx, 1);
         }
     }
     if (rbx != nullptr) {
-        if (_InterlockedDecrement(&rbx->refCount) == 0) {
+        if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
             void** vt = *reinterpret_cast<void***>(rbx);
             reinterpret_cast<void(*)(void*, int)>(vt[0])(rbx, 1);
         }
@@ -5802,36 +5802,36 @@ extern "C" bool CombatPathManager_QueuePath(void* self, void* a, void* b);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 struct Cls {
-    void* vtable;
+    void* spRequest;
 };
 
-struct Ref {
+struct BSPathingRequest {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 extern "C" bool CombatPathRequestAdapter_PathingRequestFlyHover_Queue(Cls* self, void* apPath)
 {
-    Ref* rbx = *reinterpret_cast<Ref**>(
+    BSPathingRequest* rbx = *reinterpret_cast<BSPathingRequest**>(
         reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(self)) + 0x168);
     if (rbx != nullptr) {
-        _InterlockedIncrement(&rbx->refCount);
+        _InterlockedIncrement(&rbx->uiRefCount);
     }
     BSPathingRequest_CopyTo(*reinterpret_cast<void**>(self), rbx);
-    Ref* local = rbx;
+    BSPathingRequest* local = rbx;
     if (rbx != nullptr) {
-        _InterlockedIncrement(&rbx->refCount);
+        _InterlockedIncrement(&rbx->uiRefCount);
     }
     bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, &local);
-    Ref* rcx = local;
+    BSPathingRequest* rcx = local;
     if (rcx != nullptr) {
-        if (_InterlockedDecrement(&rcx->refCount) == 0) {
+        if (_InterlockedDecrement(&rcx->uiRefCount) == 0) {
             void** vt = *reinterpret_cast<void***>(rcx);
             reinterpret_cast<void(*)(void*, int)>(vt[0])(rcx, 1);
         }
     }
     if (rbx != nullptr) {
-        if (_InterlockedDecrement(&rbx->refCount) == 0) {
+        if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
             void** vt = *reinterpret_cast<void***>(rbx);
             reinterpret_cast<void(*)(void*, int)>(vt[0])(rbx, 1);
         }
@@ -5847,36 +5847,36 @@ extern "C" bool CombatPathManager_QueuePath(void* self, void* a, void* b);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 struct Cls {
-    void* vtable;
+    void* spRequest;
 };
 
-struct Ref {
+struct BSPathingRequest {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 extern "C" bool CombatPathRequestAdapter_PathingRequestFlyLand_Queue(Cls* self, void* apPath)
 {
-    Ref* rbx = *reinterpret_cast<Ref**>(
+    BSPathingRequest* rbx = *reinterpret_cast<BSPathingRequest**>(
         reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(self)) + 0x168);
     if (rbx != nullptr) {
-        _InterlockedIncrement(&rbx->refCount);
+        _InterlockedIncrement(&rbx->uiRefCount);
     }
     BSPathingRequest_CopyTo(*reinterpret_cast<void**>(self), rbx);
-    Ref* local = rbx;
+    BSPathingRequest* local = rbx;
     if (rbx != nullptr) {
-        _InterlockedIncrement(&rbx->refCount);
+        _InterlockedIncrement(&rbx->uiRefCount);
     }
     bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, &local);
-    Ref* rcx = local;
+    BSPathingRequest* rcx = local;
     if (rcx != nullptr) {
-        if (_InterlockedDecrement(&rcx->refCount) == 0) {
+        if (_InterlockedDecrement(&rcx->uiRefCount) == 0) {
             void** vt = *reinterpret_cast<void***>(rcx);
             reinterpret_cast<void(*)(void*, int)>(vt[0])(rcx, 1);
         }
     }
     if (rbx != nullptr) {
-        if (_InterlockedDecrement(&rbx->refCount) == 0) {
+        if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
             void** vt = *reinterpret_cast<void***>(rbx);
             reinterpret_cast<void(*)(void*, int)>(vt[0])(rbx, 1);
         }
@@ -5892,36 +5892,36 @@ extern "C" bool CombatPathManager_QueuePath(void* self, void* a, void* b);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 struct Cls {
-    void* vtable;
+    void* spRequest;
 };
 
-struct Ref {
+struct BSPathingRequest {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 extern "C" bool CombatPathRequestAdapter_PathingRequestFlyOrbit_Queue(Cls* self, void* apPath)
 {
-    Ref* rbx = *reinterpret_cast<Ref**>(
+    BSPathingRequest* rbx = *reinterpret_cast<BSPathingRequest**>(
         reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(self)) + 0x168);
     if (rbx != nullptr) {
-        _InterlockedIncrement(&rbx->refCount);
+        _InterlockedIncrement(&rbx->uiRefCount);
     }
     BSPathingRequest_CopyTo(*reinterpret_cast<void**>(self), rbx);
-    Ref* local = rbx;
+    BSPathingRequest* local = rbx;
     if (rbx != nullptr) {
-        _InterlockedIncrement(&rbx->refCount);
+        _InterlockedIncrement(&rbx->uiRefCount);
     }
     bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, &local);
-    Ref* rcx = local;
+    BSPathingRequest* rcx = local;
     if (rcx != nullptr) {
-        if (_InterlockedDecrement(&rcx->refCount) == 0) {
+        if (_InterlockedDecrement(&rcx->uiRefCount) == 0) {
             void** vt = *reinterpret_cast<void***>(rcx);
             reinterpret_cast<void(*)(void*, int)>(vt[0])(rcx, 1);
         }
     }
     if (rbx != nullptr) {
-        if (_InterlockedDecrement(&rbx->refCount) == 0) {
+        if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
             void** vt = *reinterpret_cast<void***>(rbx);
             reinterpret_cast<void(*)(void*, int)>(vt[0])(rbx, 1);
         }
@@ -6055,17 +6055,17 @@ struct CombatPathingRequest {
     uint32_t uiRefCount;
 };
 
-struct CombatPathState {
+struct CombatPathT {
     char pad[0x120];
-    CombatPathingRequest* target;
+    CombatPathingRequest* spRequest;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 bool CombatPathManager_QueuePath(void* queue, void* owner, CombatPathingRequest** target);
 
 // Submits a path request while keeping the destination object alive across the call.
-bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPathRequestMultiGoal_CombatPathDestinationRefs(CombatPathState* self) {
-    CombatPathingRequest* target = self->target;
+bool CombatPathT_QueueRequest_CombatSharedPathT_CombatPathRequestMultiGoal_CombatPathDestinationRefs(CombatPathT* self) {
+    CombatPathingRequest* target = self->spRequest;
     if (target)
         _InterlockedIncrement((long*)&target->uiRefCount);
     bool ok = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, self, &target);
@@ -6696,18 +6696,18 @@ struct BSPathingRequest {
 };
 
 struct DestinationReference {
-    BSPathingRequest* destination;
+    BSPathingRequest* pPtr;
 
     DestinationReference(const DestinationReference& source)
-        : destination(source.destination)
+        : pPtr(source.pPtr)
     {
-        if (destination)
-            _InterlockedIncrement(&destination->uiRefCount);
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->uiRefCount);
     }
 
     void Release()
     {
-        BSPathingRequest* value = destination;
+        BSPathingRequest* value = pPtr;
         if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
             delete value;
     }
@@ -6715,7 +6715,7 @@ struct DestinationReference {
 
 struct CombatCoveredPath {
     unsigned char pathState[0xb0];
-    DestinationReference target;
+    DestinationReference spRequest;
 
     bool CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef();
 };
@@ -6726,7 +6726,7 @@ bool CombatPathManager_QueuePath(PathRegistry* registry, CombatCoveredPath* path
 
 bool CombatCoveredPath::CombatPathT_QueueRequest_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef()
 {
-    DestinationReference destination(target);
+    DestinationReference destination(spRequest);
     const bool result = CombatPathManager_QueuePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &destination);
     destination.Release();
     return result;
@@ -7082,16 +7082,16 @@ struct CombatPathT
     void* pUnk18;                // +0x18
     void* pUnk20;                // +0x20
     void* pUnk28;                // +0x28
-    void* pUnk30;                // +0x30
+    void* spPathController;                // +0x30
     void* pUnk38;                // +0x38
     void* pUnk40;                // +0x40
     void* pUnk48;                // +0x48
     void* pUnk50;                // +0x50
-    void* pUnk58;                // +0x58
+    void* Destination_pSpace;                // +0x58
     void* pUnk60;                // +0x60
     void* pUnk68;                // +0x68
     void* pUnk70;                // +0x70
-    void* pUnk78;                // +0x78
+    void* ReferenceArray_pBuffer;                // +0x78
     void* pUnk80;                // +0x80
     void* pUnk88;                // +0x88
     BSTSmartPointer<BSPathingRequest> spRequest;  // +0x90
@@ -7256,27 +7256,27 @@ public:
     Writer_PathingStreamSaveGame_ctor(Stream* stream) throw();
 };
 
-struct CombatPathingGoalPolicyFollow { char data[8]; void CombatPathingGoalPolicyFollow_SaveGame(Stream* stream) throw(); };
-struct CombatPathingSearchPolicyStandard { char data[8]; void CombatPathingSearchPolicyStandard_SaveGame(Stream* stream) throw(); };
+struct CombatPathingGoalPolicyFollow { char pSearch[8]; void CombatPathingGoalPolicyFollow_SaveGame(Stream* stream) throw(); };
+struct CombatPathingSearchPolicyStandard { char pSearch[8]; void CombatPathingSearchPolicyStandard_SaveGame(Stream* stream) throw(); };
 
 void PathingStreamSaveGame_dtor(WriterBase* writer) throw();
 
-struct Object
+struct CombatPathRequestGeneric
 {
     void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFollow(Stream* stream);
 
-    CombatPathingRequest* shared;   // 0x00
+    CombatPathingRequest* spRequest;   // 0x00
     CombatPathingGoalPolicyFollow part08;    // 0x08
     char pad10[0x70 - 0x10];
     CombatPathingSearchPolicyStandard part70;    // 0x70
 };
 
-void Object::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFollow(Stream* apSaveGameBuffer)
+void CombatPathRequestGeneric::CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFollow(Stream* apSaveGameBuffer)
 {
     {
         Writer_PathingStreamSaveGame_ctor writer(apSaveGameBuffer);
         SharedRef ref;
-        ref.ptr = shared;
+        ref.ptr = spRequest;
         if (ref.ptr) {
             _InterlockedIncrement(&ref.ptr->uiRefCount);
         }
@@ -7654,7 +7654,7 @@ namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequest
 struct SaveBuffer;
 struct PathRegistry;
 struct MemoryManager;
-struct ActorPath;
+struct CombatPathT;
 struct PathRoot;
 struct PathEntry;
 
@@ -7665,29 +7665,29 @@ struct CombatPathRequestHover {
     uint32_t DestinationArray_iSize;
 };
 
-struct SavedPath {
-    volatile long referenceCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SavedPathPtr {
-    SavedPath* path;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 };
 
 struct PathSaveStream {
-    typedef void (*WritePath)(PathSaveStream*, SavedPathPtr*);
+    typedef void (*WritePath)(PathSaveStream*, BSTSmartPointer_BSPathingSolution*);
     const WritePath* dispatch;
     SaveBuffer* buffer;
 
-    void Write(SavedPathPtr& path)
+    void Write(BSTSmartPointer_BSPathingSolution& path)
     {
         const size_t savedPathSlot = 13;
         dispatch[savedPathSlot](this, &path);
     }
 };
 
-struct ActorPath {
+struct CombatPathT {
     unsigned char basePathState[0x80];
-    uint32_t status;
+    uint32_t eInternalState;
     unsigned char requestState[0x14];
     CombatPathRequestHover snapshot;
 };
@@ -7696,31 +7696,31 @@ extern "C" {
     extern PathRegistry* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
     extern MemoryManager MemoryManager_Instance_cbuffer;
     extern int32_t MemoryManager_Instance_uiinitFence;
-    void CombatSharedPathT_CombatPath_SaveGame(ActorPath*, SaveBuffer*);
+    void CombatSharedPathT_CombatPath_SaveGame(CombatPathT*, SaveBuffer*);
     void CombatPathRequestHover_SaveGame(const CombatPathRequestHover* snapshot, SaveBuffer* buffer);
 
     void PathingStreamSaveGame_ctor(PathSaveStream*, SaveBuffer*);
     void PathingStreamSaveGame_dtor(PathSaveStream*);
-    void CombatPathManager_GetPath(PathRegistry*, ActorPath*, SavedPathPtr*);
-    void BSPathingSolution_dtor(SavedPath*);
+    void CombatPathManager_GetPath(PathRegistry*, CombatPathT*, BSTSmartPointer_BSPathingSolution*);
+    void BSPathingSolution_dtor(BSPathingSolution*);
     void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
     void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 }
 
-void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestHover(ActorPath* path, SaveBuffer* apSaveGameBuffer)
+void CombatPathT_SaveGame_CombatSharedPathT_CombatPathRequestHover(CombatPathT* path, SaveBuffer* apSaveGameBuffer)
 {
     CombatSharedPathT_CombatPath_SaveGame(path, apSaveGameBuffer);
     CombatPathRequestHover_SaveGame(&path->snapshot, apSaveGameBuffer);
 
-    if (path->status == 8) {
+    if (path->eInternalState == 8) {
         PathSaveStream stream;
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
-        SavedPathPtr saved = { 0 };
+        BSTSmartPointer_BSPathingSolution saved = { 0 };
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, path, &saved);
         stream.Write(saved);
 
-        SavedPath* retained = saved.path;
-        if (retained && _InterlockedDecrement(&retained->referenceCount) == 0) {
+        BSPathingSolution* retained = saved.pPtr;
+        if (retained && _InterlockedDecrement(&retained->uiRefCount) == 0) {
             BSPathingSolution_dtor(retained);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7786,15 +7786,15 @@ public:
 
 typedef CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestOrbit, CombatPathDestinationLocation> SharedOrbitPath;
 
-struct SerializedPath {
-    volatile long referenceCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
 struct PathingStreamSaveGame {
-    typedef void (*WritePath)(PathingStreamSaveGame*, SerializedPath**);
+    typedef void (*WritePath)(PathingStreamSaveGame*, BSPathingSolution**);
 
     const WritePath* dispatch;
-    BGSSaveFormBuffer* buffer;
+    BGSSaveFormBuffer* apSaveGameBuffer;
 };
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -7806,8 +7806,8 @@ void CombatPathRequestOrbit_SaveGame(CombatPathRequestOrbit* request, BGSSaveFor
 void CombatPathDestinationLocation_SaveGame(CombatPathDestinationLocation* destination, BGSSaveFormBuffer* buffer);
 void PathingStreamSaveGame_ctor(PathingStreamSaveGame* stream, BGSSaveFormBuffer* buffer);
 void PathingStreamSaveGame_dtor(PathingStreamSaveGame* stream);
-void CombatPathManager_GetPath(CombatPathManager* manager, SharedOrbitPath* path, SerializedPath** result);
-void BSPathingSolution_dtor(SerializedPath* path);
+void CombatPathManager_GetPath(CombatPathManager* manager, SharedOrbitPath* path, BSPathingSolution** result);
+void BSPathingSolution_dtor(BSPathingSolution* path);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
@@ -7825,12 +7825,12 @@ void SharedOrbitPath::Save(BGSSaveFormBuffer* apSaveGameBuffer)
         PathingStreamSaveGame stream;
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
 
-        SerializedPath* sppath = nullptr;
+        BSPathingSolution* sppath = nullptr;
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, &sppath);
         stream.dispatch[13](&stream, &sppath);
 
-        SerializedPath* retained = sppath;
-        if (retained && _InterlockedDecrement(&retained->referenceCount) == 0) {
+        BSPathingSolution* retained = sppath;
+        if (retained && _InterlockedDecrement(&retained->uiRefCount) == 0) {
             BSPathingSolution_dtor(retained);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7848,13 +7848,13 @@ namespace ns_CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequest
 struct SaveBuffer;
 struct PathRegistry;
 struct MemoryManager;
-struct ActorPath;
+struct CombatPathT;
 struct PathNode;
 struct PathEntry;
 
 struct PathGoal {
-    PathNode* node;
-    unsigned char destinationState[0x18];
+    PathNode* spRequest;
+    unsigned char CostArray[0x18];
 };
 
 struct PathSettings {
@@ -7864,29 +7864,29 @@ struct PathSettings {
     uint32_t count;
 };
 
-struct SavedPath {
-    volatile long referenceCount;
+struct BSPathingSolution {
+    volatile long uiRefCount;
 };
 
-struct SavedPathPtr {
-    SavedPath* path;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
 };
 
 struct PathSaveStream {
-    typedef void (*WritePath)(PathSaveStream*, SavedPathPtr*);
+    typedef void (*WritePath)(PathSaveStream*, BSTSmartPointer_BSPathingSolution*);
     const WritePath* dispatch;
     SaveBuffer* buffer;
 
-    void Write(SavedPathPtr& path)
+    void Write(BSTSmartPointer_BSPathingSolution& path)
     {
         const size_t savedPathSlot = 13;
         dispatch[savedPathSlot](this, &path);
     }
 };
 
-struct ActorPath {
+struct CombatPathT {
     unsigned char basePathState[0x80];
-    uint32_t status;
+    uint32_t eInternalState;
     unsigned char requestState[0x14];
     PathGoal goal;
     PathSettings settings;
@@ -7896,31 +7896,31 @@ extern "C" {
     extern PathRegistry* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
     extern MemoryManager MemoryManager_Instance_cbuffer;
     extern int32_t MemoryManager_Instance_uiinitFence;
-    void CombatSharedPathT_CombatPath_SaveGame(ActorPath*, SaveBuffer*);
+    void CombatSharedPathT_CombatPath_SaveGame(CombatPathT*, SaveBuffer*);
     void CombatPathRequestWeightedMultiGoal_SaveGame(PathGoal*, SaveBuffer*);
     void CombatPathDestinationLocations_SaveGame(PathSettings*, SaveBuffer*);
     void PathingStreamSaveGame_ctor(PathSaveStream*, SaveBuffer*);
     void PathingStreamSaveGame_dtor(PathSaveStream*);
-    void CombatPathManager_GetPath(PathRegistry*, ActorPath*, SavedPathPtr*);
-    void BSPathingSolution_dtor(SavedPath*);
+    void CombatPathManager_GetPath(PathRegistry*, CombatPathT*, BSTSmartPointer_BSPathingSolution*);
+    void BSPathingSolution_dtor(BSPathingSolution*);
     void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
     void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 }
 
-void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal(ActorPath* path, SaveBuffer* apSaveGameBuffer)
+void CombatPathT_SaveGame_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal(CombatPathT* path, SaveBuffer* apSaveGameBuffer)
 {
     CombatSharedPathT_CombatPath_SaveGame(path, apSaveGameBuffer);
     CombatPathRequestWeightedMultiGoal_SaveGame(&path->goal, apSaveGameBuffer);
     CombatPathDestinationLocations_SaveGame(&path->settings, apSaveGameBuffer);
-    if (path->status == 8) {
+    if (path->eInternalState == 8) {
         PathSaveStream stream;
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
-        SavedPathPtr saved = { 0 };
+        BSTSmartPointer_BSPathingSolution saved = { 0 };
         CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, path, &saved);
         stream.Write(saved);
 
-        SavedPath* retained = saved.path;
-        if (retained && _InterlockedDecrement(&retained->referenceCount) == 0) {
+        BSPathingSolution* retained = saved.pPtr;
+        if (retained && _InterlockedDecrement(&retained->uiRefCount) == 0) {
             BSPathingSolution_dtor(retained);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8301,12 +8301,12 @@ public:
     long uiRefCount;
 };
 
-struct RequestPointer {
-    BSPathingRequest* object;
+struct BSTSmartPointer_CombatPathingRequest {
+    BSPathingRequest* pPtr;
 
     void Release()
     {
-        BSPathingRequest* current = object;
+        BSPathingRequest* current = pPtr;
         if (current && _InterlockedDecrement(&current->uiRefCount) == 0)
             delete current;
     }
@@ -8314,17 +8314,17 @@ struct RequestPointer {
 
 class PathingSolution {
 public:
-    long refCount;
+    long uiRefCount;
     void BSPathingSolution_dtor();
 };
 
-struct SolutionPointer {
-    PathingSolution* object;
+struct BSTSmartPointer_BSPathingSolution {
+    PathingSolution* pPtr;
 
     void Release()
     {
-        PathingSolution* current = object;
-        if (current && _InterlockedDecrement(&current->refCount) == 0) {
+        PathingSolution* current = pPtr;
+        if (current && _InterlockedDecrement(&current->uiRefCount) == 0) {
             current->BSPathingSolution_dtor();
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -8353,8 +8353,8 @@ public:
     virtual void Unk09();
     virtual void Unk0A();
     virtual void DoWriteNumericID();
-    virtual void WriteRequest(RequestPointer& request);
-    virtual bool DoWritePathingSolution(SolutionPointer& solution);
+    virtual void WriteRequest(BSTSmartPointer_CombatPathingRequest& request);
+    virtual bool DoWritePathingSolution(BSTSmartPointer_BSPathingSolution& solution);
 };
 
 PathingStreamSaveGame* PathingStreamSaveGame_ctor(PathingStreamSaveGameData* saver, BSPathingStreamWrite* stream);
@@ -8364,7 +8364,7 @@ class CombatPath;
 
 class PathingManager {
 public:
-    void CombatPathManager_GetPath(CombatPath* path, SolutionPointer& solution);
+    void CombatPathManager_GetPath(CombatPath* path, BSTSmartPointer_BSPathingSolution& solution);
 };
 
 extern PathingManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -8398,12 +8398,12 @@ public:
     CombatPathDestination destination;
     uint64_t unk48;
     uint64_t unk50;
-    uint64_t unk58;
+    uint64_t Destination_pSpace;
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
-    RequestPointer request;
+    BSTSmartPointer_CombatPathingRequest spRequest;
 };
 
 template <>
@@ -8414,10 +8414,10 @@ void CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationActor
         PathingStreamSaveGameData stream;
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         PathingStreamSaveGame* saver = reinterpret_cast<PathingStreamSaveGame*>(&stream);
-        RequestPointer copy;
-        copy.object = request.object;
-        if (copy.object)
-            _InterlockedIncrement(&copy.object->uiRefCount);
+        BSTSmartPointer_CombatPathingRequest copy;
+        copy.pPtr = spRequest.pPtr;
+        if (copy.pPtr)
+            _InterlockedIncrement(&copy.pPtr->uiRefCount);
         saver->WriteRequest(copy);
         copy.Release();
         PathingStreamSaveGame_dtor(&stream);
@@ -8427,8 +8427,8 @@ void CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationActor
         PathingStreamSaveGameData stream;
         PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
         PathingStreamSaveGame* saver = reinterpret_cast<PathingStreamSaveGame*>(&stream);
-        SolutionPointer sppath;
-        sppath.object = 0;
+        BSTSmartPointer_BSPathingSolution sppath;
+        sppath.pPtr = 0;
         BSTSingletonSDMBase_pinstanceS_CombatPathManager->CombatPathManager_GetPath(this, sppath);
         saver->DoWritePathingSolution(sppath);
         sppath.Release();
@@ -8713,13 +8713,13 @@ struct FollowGoalEntry {
 };
 
 struct BSFastNavmeshTriLocation {
-    BSNavmesh* pNavmesh;        // +0x00
+    BSNavmesh* pNavMesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavmesh;
+        h.pNavmesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -8803,7 +8803,7 @@ public:
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
     uint8_t unkbb[5];
-    float fActorRadius;                         // +0xc0
+    float ActorAttributes_fRadius;                         // +0xc0
     uint8_t unkc4[0x94];
     CombatPathingSearchArea* spSearchArea;      // +0x158
 
@@ -8811,7 +8811,7 @@ public:
     __forceinline bool CheckSearchArea(const NiPoint3& loc) const
     {
         if (spSearchArea) {
-            SphereQuery q(loc, fActorRadius);
+            SphereQuery q(loc, ActorAttributes_fRadius);
             SphereLambda fn;
             fn.pSphere = &q;
             if (BSTArray_ForEach_lambda_32c8a2a2(spSearchArea->Shapes, fn) != BSContainer::Continue) {
@@ -8964,13 +8964,13 @@ struct FollowGoalEntry {
 };
 
 struct BSFastNavmeshTriLocation {
-    BSNavmesh* pNavmesh;        // +0x00
+    BSNavmesh* pNavMesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavmesh;
+        h.pNavmesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -9054,7 +9054,7 @@ public:
     uint8_t unk08[0xb2];
     uint8_t ucSearchFlags;                      // +0xba
     uint8_t unkbb[5];
-    float fActorRadius;                         // +0xc0
+    float ActorAttributes_fRadius;                         // +0xc0
     uint8_t unkc4[0x94];
     CombatPathingSearchArea* spSearchArea;      // +0x158
 
@@ -9062,7 +9062,7 @@ public:
     __forceinline bool CheckSearchArea(const NiPoint3& loc) const
     {
         if (spSearchArea) {
-            SphereQuery q(loc, fActorRadius);
+            SphereQuery q(loc, ActorAttributes_fRadius);
             SphereLambda fn;
             fn.pSphere = &q;
             if (BSTArray_ForEach_lambda_32c8a2a2(spSearchArea->Shapes, fn) != BSContainer::Continue) {
@@ -9621,17 +9621,17 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestFlight_Com
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
 
 // An object with a member at +0x80.  src: reasoned name
-struct Owner {
+struct CombatPathT {
     char unknown000[0x80];
     BGSWorldLocation member;
 
     void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation();
 };
 
-void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, Owner* owner);
+void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, CombatPathT* owner);
 
 // Lets the member act on its owner.
-void Owner::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation()
+void CombatPathT::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation()
 {
     CombatPathDestinationLocation_SetupRequest(&member, this);
 }
@@ -9730,17 +9730,17 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestOrbit_Comb
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestRotatePath {
 
 // An object with a member at +0x80.  src: reasoned name
-struct Owner {
+struct CombatPathT {
     char unknown000[0x80];
     BGSWorldLocation member;
 
     void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestRotatePath();
 };
 
-void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, Owner* owner);
+void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, CombatPathT* owner);
 
 // Lets the member act on its owner.
-void Owner::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestRotatePath()
+void CombatPathT::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestRotatePath()
 {
     CombatPathDestinationLocation_SetupRequest(&member, this);
 }
@@ -9762,17 +9762,17 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard_C
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard {
 
 // An object with a member at +0x80.  src: reasoned name
-struct Owner {
+struct CombatPathT {
     char unknown000[0x80];
     BGSWorldLocation member;
 
     void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard();
 };
 
-void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, Owner* owner);
+void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, CombatPathT* owner);
 
 // Lets the member act on its owner.
-void Owner::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard()
+void CombatPathT::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard()
 {
     CombatPathDestinationLocation_SetupRequest(&member, this);
 }
@@ -9794,17 +9794,17 @@ void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStandard_C
 namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStraightPath {
 
 // An object with a member at +0x80.  src: reasoned name
-struct Owner {
+struct CombatPathT {
     char unknown000[0x80];
     BGSWorldLocation member;
 
     void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStraightPath();
 };
 
-void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, Owner* owner);
+void CombatPathDestinationLocation_SetupRequest(BGSWorldLocation* member, CombatPathT* owner);
 
 // Lets the member act on its owner.
-void Owner::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStraightPath()
+void CombatPathT::CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestStraightPath()
 {
     CombatPathDestinationLocation_SetupRequest(&member, this);
 }
@@ -9919,11 +9919,11 @@ struct Object {
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
+    uint64_t RetryTimer;  // 20
+    uint64_t WaitTimer;  // 28
+    uint64_t spPathController;  // 30
     uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
+    uint64_t spRequest;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
     BGSWorldLocation part;  // 58
@@ -11751,15 +11751,15 @@ struct CombatPathingRequest {
     virtual void U8();
     virtual bool StartSearch(void* parent);
 };
-struct Obj {
+struct CombatNavmeshSearchT {
     uint64_t pad0[0x118 / 8];
-    void* unk118;
+    void* pLastSearchedNode;
     uint64_t pad1[(0x170 - 0x120) / 8];
-    CombatPathingRequest* unk170;
+    CombatPathingRequest* spRequest;
 };
-bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(Obj* self) {
-    bool bresult = (self->unk118 != 0);
-    if (!bresult && self->unk170->StartSearch(self)) {
+bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(CombatNavmeshSearchT* self) {
+    bool bresult = (self->pLastSearchedNode != 0);
+    if (!bresult && self->spRequest->StartSearch(self)) {
         bresult = true;
     }
     return bresult;
@@ -11774,15 +11774,15 @@ struct CombatPathingRequest {
     virtual void U8();
     virtual bool StartSearch(void* parent);
 };
-struct Obj {
+struct CombatNavmeshSearchT {
     uint64_t pad0[0x118 / 8];
-    void* unk118;
+    void* pLastSearchedNode;
     uint64_t pad1[(0x170 - 0x120) / 8];
-    CombatPathingRequest* unk170;
+    CombatPathingRequest* spRequest;
 };
-bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(Obj* self) {
-    bool bresult = (self->unk118 != 0);
-    if (!bresult && self->unk170->StartSearch(self)) {
+bool CombatNavmeshSearchT_StartSearch_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard(CombatNavmeshSearchT* self) {
+    bool bresult = (self->pLastSearchedNode != 0);
+    if (!bresult && self->spRequest->StartSearch(self)) {
         bresult = true;
     }
     return bresult;
@@ -11845,29 +11845,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestFlight_Com
 
 // @f4 0x14123a500  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -11909,29 +11909,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestFlight_Com
 
 // @f4 0x14123a580  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -11946,29 +11946,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
 
 // @f4 0x14123a5b0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestHover_CombatPathDestinationNone(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestHover_CombatPathDestinationNone(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -11983,29 +11983,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestHover_Comb
 
 // @f4 0x14123a5e0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12020,29 +12020,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
 
 // @f4 0x14123a610  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathUtilities {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12084,29 +12084,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestMultiGoal_
 
 // @f4 0x14123a690  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestOrbit_CombatPathDestinationLocation(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestOrbit_CombatPathDestinationLocation(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12121,29 +12121,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestOrbit_Comb
 
 // @f4 0x14123a6c0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12185,29 +12185,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestStandard_C
 
 // @f4 0x14123a740  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathUtilities {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12249,29 +12249,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestStandard_C
 
 // @f4 0x14123a7c0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12286,29 +12286,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
 
 // @f4 0x14123a7f0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatPathUtilities {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatPathUtilities(Obj* obj)
+void CombatPathT_UpdateDestination_CombatPathUtilities(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12371,20 +12371,20 @@ struct Object {
     uint64_t       unk08;  // 08
     uint64_t       unk10;  // 10
     uint64_t       unk18;  // 18
-    uint64_t       unk20;  // 20
-    uint64_t       unk28;  // 28
-    uint64_t       unk30;  // 30
+    uint64_t       RetryTimer;  // 20
+    uint64_t       WaitTimer;  // 28
+    uint64_t       spPathController;  // 30
     uint64_t       unk38;  // 38
-    uint64_t       unk40;  // 40
-    uint64_t       unk48;  // 48
-    uint64_t       unk50;  // 50
-    uint64_t       unk58;  // 58
-    uint64_t       unk60;  // 60
-    uint64_t       unk68;  // 68
+    uint64_t       spPath;  // 40
+    uint64_t       spMeetPartnerPath;  // 48
+    uint64_t       spPartnerPath;  // 50
+    uint64_t       spPartnerFollowPath;  // 58
+    uint64_t       spMovementRequest;  // 60
+    uint64_t       PartnerArray_pBuffer;  // 68
     uint64_t       unk70;  // 70
     uint64_t       unk78;  // 78
     uint64_t       unk80;  // 80
-    uint64_t       unk88;  // 88
+    uint64_t       UpdateTimer;  // 88
     uint64_t       unk90;  // 90
     Part part;   // 98
 };
@@ -12425,20 +12425,20 @@ struct Object {
     uint64_t       unk08;  // 08
     uint64_t       unk10;  // 10
     uint64_t       unk18;  // 18
-    uint64_t       unk20;  // 20
-    uint64_t       unk28;  // 28
-    uint64_t       unk30;  // 30
+    uint64_t       RetryTimer;  // 20
+    uint64_t       WaitTimer;  // 28
+    uint64_t       spPathController;  // 30
     uint64_t       unk38;  // 38
-    uint64_t       unk40;  // 40
-    uint64_t       unk48;  // 48
-    uint64_t       unk50;  // 50
-    uint64_t       unk58;  // 58
-    uint64_t       unk60;  // 60
-    uint64_t       unk68;  // 68
+    uint64_t       spPath;  // 40
+    uint64_t       spMeetPartnerPath;  // 48
+    uint64_t       spPartnerPath;  // 50
+    uint64_t       spPartnerFollowPath;  // 58
+    uint64_t       spMovementRequest;  // 60
+    uint64_t       PartnerArray_pBuffer;  // 68
     uint64_t       unk70;  // 70
     uint64_t       unk78;  // 78
     uint64_t       unk80;  // 80
-    uint64_t       unk88;  // 88
+    uint64_t       UpdateTimer;  // 88
     uint64_t       unk90;  // 90
     Part part;   // 98
 };
@@ -12458,29 +12458,29 @@ void Object::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPa
 
 // @f4 0x14123a910  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12516,20 +12516,20 @@ struct Object {
     uint64_t       unk08;  // 08
     uint64_t       unk10;  // 10
     uint64_t       unk18;  // 18
-    uint64_t       unk20;  // 20
-    uint64_t       unk28;  // 28
-    uint64_t       unk30;  // 30
+    uint64_t       RetryTimer;  // 20
+    uint64_t       WaitTimer;  // 28
+    uint64_t       spPathController;  // 30
     uint64_t       unk38;  // 38
-    uint64_t       unk40;  // 40
-    uint64_t       unk48;  // 48
-    uint64_t       unk50;  // 50
-    uint64_t       unk58;  // 58
-    uint64_t       unk60;  // 60
-    uint64_t       unk68;  // 68
+    uint64_t       spPath;  // 40
+    uint64_t       spMeetPartnerPath;  // 48
+    uint64_t       spPartnerPath;  // 50
+    uint64_t       spPartnerFollowPath;  // 58
+    uint64_t       spMovementRequest;  // 60
+    uint64_t       PartnerArray_pBuffer;  // 68
     uint64_t       unk70;  // 70
     uint64_t       unk78;  // 78
     uint64_t       unk80;  // 80
-    uint64_t       unk88;  // 88
+    uint64_t       UpdateTimer;  // 88
     uint64_t       unk90;  // 90
     Part part;   // 98
 };
@@ -12549,29 +12549,29 @@ void Object::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPa
 
 // @f4 0x14123a990  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12586,29 +12586,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 
 // @f4 0x14123a9c0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestHover {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestHover(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestHover(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12623,29 +12623,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 
 // @f4 0x14123a9f0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestLanding {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestLanding(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestLanding(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12660,29 +12660,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 
 // @f4 0x14123aa20  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12718,20 +12718,20 @@ struct Object {
     uint64_t       unk08;  // 08
     uint64_t       unk10;  // 10
     uint64_t       unk18;  // 18
-    uint64_t       unk20;  // 20
-    uint64_t       unk28;  // 28
-    uint64_t       unk30;  // 30
+    uint64_t       RetryTimer;  // 20
+    uint64_t       WaitTimer;  // 28
+    uint64_t       spPathController;  // 30
     uint64_t       unk38;  // 38
-    uint64_t       unk40;  // 40
-    uint64_t       unk48;  // 48
-    uint64_t       unk50;  // 50
-    uint64_t       unk58;  // 58
-    uint64_t       unk60;  // 60
-    uint64_t       unk68;  // 68
+    uint64_t       spPath;  // 40
+    uint64_t       spMeetPartnerPath;  // 48
+    uint64_t       spPartnerPath;  // 50
+    uint64_t       spPartnerFollowPath;  // 58
+    uint64_t       spMovementRequest;  // 60
+    uint64_t       PartnerArray_pBuffer;  // 68
     uint64_t       unk70;  // 70
     uint64_t       unk78;  // 78
     uint64_t       unk80;  // 80
-    uint64_t       unk88;  // 88
+    uint64_t       UpdateTimer;  // 88
     uint64_t       unk90;  // 90
     Part part;   // 98
 };
@@ -12751,29 +12751,29 @@ void Object::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPa
 
 // @f4 0x14123aaa0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestOrbit {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestOrbit(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestOrbit(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12788,29 +12788,29 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 
 // @f4 0x14123aad0  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:
@@ -12845,29 +12845,29 @@ void StateMachineOwner_UpdateState(StateMachineOwner* owner)
 
 // @f4 0x14123ab50  game/ai/combat/CombatPath.inl:21
 namespace ns_CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation {
-struct Obj {
+struct CombatPathT {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
-    uint32_t state;
+    uint32_t hActor;
+    uint32_t eState;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
+    uint64_t RetryTimer;
+    uint64_t WaitTimer;
+    uint64_t spPathController;
     uint8_t flags;
 };
 
-void CombatPath_Restart(Obj* obj);
-void CombatPath_SetState(Obj* obj, int arg);
+void CombatPath_Restart(CombatPathT* obj);
+void CombatPath_SetState(CombatPathT* obj, int arg);
 
-static int GetMode(Obj* obj)
+static int GetMode(CombatPathT* obj)
 {
-    if (obj->state == 2 && (obj->flags & 1))
+    if (obj->eState == 2 && (obj->flags & 1))
         return 2;
     return 0;
 }
 
-void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestStandard(Obj* obj)
+void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestStandard(CombatPathT* obj)
 {
     switch (GetMode(obj)) {
     case 1:

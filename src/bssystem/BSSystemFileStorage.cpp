@@ -26,7 +26,7 @@ public:
         BSSystemFile_ctor_char(this, path, accessMode, openMode, truncate, bufferSize, unknown);
     }
 
-    uint32_t flags;   // 00: error code in the low 30 bits
+    uint32_t uiFlags;   // 00: error code in the low 30 bits
     char unk04[0x10 - 0x04];
 };
 
@@ -64,18 +64,18 @@ public:
     BSSystemFileStorage(const char* path, uint32_t accessMode, uint32_t openMode);
     virtual ~BSSystemFileStorage();
 
-    BSSystemFile file;        // 20
-    bool canRead;             // 30
-    bool canWrite;            // 31
-    bool opened;              // 32
+    BSSystemFile TheFile;        // 20
+    bool ReadSupported;             // 30
+    bool WriteSupported;            // 31
+    bool FileIsGood;              // 32
 };
 
 BSSystemFileStorage::BSSystemFileStorage(const char* apFilename, uint32_t aAccessMode, uint32_t aOpenMode)
-    : file(apFilename, aAccessMode, aOpenMode, false, 0, false)
+    : TheFile(apFilename, aAccessMode, aOpenMode, false, 0, false)
 {
-    canRead = aAccessMode <= ::BSSystemFile::AM_RDWR;
-    canWrite = aAccessMode - 1 <= 1;
-    opened = (file.flags & 0x3fffffff) == 0;
+    ReadSupported = aAccessMode <= ::BSSystemFile::AM_RDWR;
+    WriteSupported = aAccessMode - 1 <= 1;
+    FileIsGood = (TheFile.uiFlags & 0x3fffffff) == 0;
 }
 }   // namespace ns_BSSystemFileStorage_ctor
 
@@ -249,11 +249,11 @@ BSStorageDefs::ErrorCode BSSystemFileStorage::Seek(__int64 aOffset, BSStorageDef
 // @f4 0x141b62c80  bssystem/BSSystemFileStorage.cpp:101
 struct FileStorage {
     char pad0[0x18];
-    uint32_t flags;
+    uint32_t TheFile_uiFlags;
     char pad24[0xc];
-    uint8_t enabled;
+    uint8_t ReadSupported;
     uint8_t pad31;
-    uint8_t ok;
+    uint8_t FileIsGood;
 
     virtual void v0();
     virtual void v1();
@@ -266,20 +266,20 @@ uint32_t BSSystemFile_DoRead(uint32_t* flags, const void* buf, uint64_t size, ui
 
 uint32_t FileStorage::Write(uint64_t size, const void* buf)
 {
-    if (enabled) {
+    if (ReadSupported) {
         uint8_t hitEOF = 0;
         uint64_t done = 0;
         while (size != 0) {
-            if (!ok || hitEOF)
+            if (!FileIsGood || hitEOF)
                 break;
-            uint32_t r = BSSystemFile_DoRead(&flags, (const char*)buf + done, size, &done);
-            flags = (flags & 0x80000000) | r;
-            ok = r == 0;
+            uint32_t r = BSSystemFile_DoRead(&TheFile_uiFlags, (const char*)buf + done, size, &done);
+            TheFile_uiFlags = (TheFile_uiFlags & 0x80000000) | r;
+            FileIsGood = r == 0;
             if (done == 0)
                 hitEOF = 1;
             size -= done;
         }
-        if (!ok || hitEOF)
+        if (!FileIsGood || hitEOF)
             return BSStorageDefs::FAILED;
         return BSStorageDefs::NONE;
     }

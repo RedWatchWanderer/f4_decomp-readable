@@ -195,23 +195,23 @@ public:
     {
         if (arProxy.hHandle.uiHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
 
     CombatHandlePtr(BSPointerHandle<T> ahHandle)
     {
-        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spPointer);
-        pPointer = spPointer;
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spObject);
+        pObject = spObject;
     }
 
-    NiPointer<T> spPointer;  // +00
-    T* pPointer;             // +08
+    NiPointer<T> spObject;  // +00
+    T* pObject;             // +08
 };
 
 class CombatArea;
@@ -267,14 +267,14 @@ class AITimer
 {
 public:
     float fStartTime;  // name inferred
-    float fDuration;   // name inferred
+    float fTargetTime;   // name inferred
 
     void Start(float afDuration)
     {
         fStartTime = AITimer_fTimer;
-        fDuration = afDuration;
+        fTargetTime = afDuration;
     }
-    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fDuration; }
+    bool IsExpired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
 };
 
 class CombatEventSource
@@ -346,7 +346,7 @@ public:
 
     CombatController* pCombatController;   // +0x10 (name is a guess)
     BSPointerHandle<Actor> hTarget;        // +0x18 the selected target (name is a guess)
-    uint32_t uiUnknown1C;                  // +0x1C meaning unknown (saved by SaveGame)
+    uint32_t ePriority;                  // +0x1C meaning unknown (saved by SaveGame)
     uint64_t uiUnknown20;                  // +0x20 meaning unknown (saved by SaveGame)
 };
 
@@ -367,7 +367,7 @@ BSPointerHandle<Actor> CombatTargetSelectorStandard::SelectTarget()
 {
     CombatHandlePtr<Actor> spattacker(GetAttacker());
     CombatHandlePtr<Actor> sptarget(hTarget);
-    if (!IsValidTarget(spattacker.pPointer, sptarget.pPointer))
+    if (!IsValidTarget(spattacker.pObject, sptarget.pObject))
         hTarget = BSUntypedPointerHandle_21_5_hNull;
 
     if (!hTarget.uiHandle || UpdateTimer.IsExpired())
@@ -771,7 +771,7 @@ public:
     CombatController* pCombatController;  // +10
     BSPointerHandle<Actor> hTarget;       // +18 the selected target (name is a guess)
     PRIORITY ePriority;                   // +1C
-    uint32_t uiUnknown20;                 // meaning unknown
+    uint32_t Flags;                 // meaning unknown
 };
 
 class CombatTargetSelectorStandard : public CombatTargetSelector
@@ -856,12 +856,12 @@ public:
     unsigned int uiHandle;
 };
 
-class SelectorFlags
+class CombatFlagsT_int
 {
 public:
-    SelectorFlags(unsigned int auiFlags) : uiFlags(auiFlags) {}
+    CombatFlagsT_int(unsigned int auiFlags) : Flags(auiFlags) {}
 
-    unsigned int uiFlags;
+    unsigned int Flags;
 };
 
 class CombatTargetSelector : public CombatObject
@@ -882,7 +882,7 @@ public:
     CombatController* pCombatController;   // 10
     ActorHandle hTarget;                   // 18
     PRIORITY ePriority;                    // 1c
-    SelectorFlags Flags;                   // 20
+    CombatFlagsT_int Flags;                   // 20
 };
 
 class AITimer
@@ -951,23 +951,23 @@ public:
 class Actor : public TESObjectREFR {};
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
-  NiPointer(const NiPointer &other) : ptr(other.ptr) {
-    if (ptr)
-      _InterlockedIncrement(&ptr->refCount);
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
+  NiPointer(const NiPointer &other) : m_pObject(other.m_pObject) {
+    if (m_pObject)
+      _InterlockedIncrement(&m_pObject->refCount);
   }
-  operator T *() const { return ptr; }
+  operator T *() const { return m_pObject; }
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -1000,12 +1000,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
   static bool GetSmartPointer(
       BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
@@ -1016,13 +1016,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -1033,15 +1033,15 @@ struct ActorSource {
   ActorSource(Actor *ptr, ActorHandle h)
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
-  explicit ActorRef(const ActorSource &source) {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  explicit CombatHandlePtr_Actor(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.m_pObject;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -1052,16 +1052,16 @@ public:
 };
 template <class T> class BSTArray {
 public:
-  T *data;
-  unsigned capacity;
+  T *pBuffer;
+  unsigned iAllocSize;
   unsigned pad;
-  unsigned size;
-  T &operator[](unsigned i) { return data[i]; }
+  unsigned iSize;
+  T &operator[](unsigned i) { return pBuffer[i]; }
 };
 class CombatGroup {
 public:
   void *vptr;
-  BSTArray<CombatTarget> targets;
+  BSTArray<CombatTarget> TargetArray;
 };
 class CombatController {
 public:
@@ -1078,7 +1078,7 @@ public:
   T *pObject;
   CombatHandlePtr(ActorHandle ahHandle) {
     BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spReference);
-    pObject = spReference.ptr;
+    pObject = spReference.m_pObject;
   }
   operator T *() const { return pObject; }
 };
@@ -1105,15 +1105,15 @@ private:
 };
 // src: PC_PDB_2019 0x1410a4490
 ActorHandle CombatTargetSelectorRandom::PickRandomTarget() const {
-  ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker,
+  CombatHandlePtr_Actor spattacker(ActorSource(pCombatController->spCachedAttacker,
                                   pCombatController->hAttacker));
   ActorHandle target(hTarget);
   CombatGroup *pgroup = pCombatController->pCombatGroup;
-  unsigned count = pgroup->targets.size;
+  unsigned count = pgroup->TargetArray.iSize;
   unsigned tries = count > 4 ? 4 : count;
   for (unsigned i = 0; i < tries; ++i) {
-    CombatTarget *ptarget = &pgroup->targets[BSRandom::Int(0, count)];
-    if (IsValidTarget(spattacker.actor, CombatHandlePtr<Actor>(ptarget->hTarget))) {
+    CombatTarget *ptarget = &pgroup->TargetArray[BSRandom::Int(0, count)];
+    if (IsValidTarget(spattacker.pObject, CombatHandlePtr<Actor>(ptarget->hTarget))) {
       target = ptarget->hTarget;
       break;
     }
@@ -1151,20 +1151,20 @@ class BGSWorldLocation
 public:
     BGSWorldLocation()
     {
-        kLocation.x = NiPoint3_ZERO.x;
-        kLocation.y = NiPoint3_ZERO.y;
-        kLocation.z = NiPoint3_ZERO.z;
-        pWorldSpace = 0;
+        Point.x = NiPoint3_ZERO.x;
+        Point.y = NiPoint3_ZERO.y;
+        Point.z = NiPoint3_ZERO.z;
+        pSpace = 0;
     }
     BGSWorldLocation& operator=(const BGSWorldLocation& arLocation)
     {
-        Assign(kLocation, arLocation.kLocation);
-        pWorldSpace = arLocation.pWorldSpace;
+        Assign(Point, arLocation.Point);
+        pSpace = arLocation.pSpace;
         return *this;
     }
 
-    NiPoint3 kLocation;          // 0x00
-    TESWorldSpace* pWorldSpace;  // 0x10
+    NiPoint3 Point;          // 0x00
+    TESWorldSpace* pSpace;  // 0x10
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public TESObjectREFR_Sink30, public TESObjectREFR_Sink38,
@@ -1226,19 +1226,19 @@ public:
     {
         if (arProxy.hHandle)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPtr);
-            pPtr = spPtr;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject;
         }
         else
         {
-            pPtr = arProxy.pPtr;
+            pObject = arProxy.pPtr;
         }
     }
-    operator T*() const { return pPtr; }
-    T* operator->() const { return pPtr; }
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
 
-    NiPointer<T> spPtr;
-    T* pPtr;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 
@@ -1253,10 +1253,10 @@ class CombatInventory
 {
 public:
     unsigned char pad_0000[0x1b4];
-    float fOptimalRange;                  // 0x1b4
+    float fOptimalMinRange;                  // 0x1b4
     unsigned char pad_01b8[0x14];
     float fMaximumOffensiveRange;         // 0x1cc
-    float fOptimalOffensiveRange;         // 0x1d0
+    float fMaximumOptimalOffensiveRange;         // 0x1d0
 };
 
 class CombatController
@@ -1327,9 +1327,9 @@ __forceinline bool OutdamagesHealth(Actor* apTarget, Actor* apAttacker)
 CombatTargetSelectorData::CombatTargetSelectorData(Actor* apAttacker, CombatController* apCombatController)
 {
     AttackerWorldLocation = apAttacker->GetWorldLocation();
-    fAttackerOptimalOffensiveRange = apCombatController->pCombatInventory->fOptimalOffensiveRange;
+    fAttackerOptimalOffensiveRange = apCombatController->pCombatInventory->fMaximumOptimalOffensiveRange;
     fAttackerMaximumOffensiveRange = apCombatController->pCombatInventory->fMaximumOffensiveRange;
-    fOptimalRange = fCombatTargetSelectorOptimalRangeMult.uValue.f * apCombatController->pCombatInventory->fOptimalRange
+    fOptimalRange = fCombatTargetSelectorOptimalRangeMult.uValue.f * apCombatController->pCombatInventory->fOptimalMinRange
         + fCombatTargetSelectorOptimalRangeOffset.uValue.f;
     bAttackerUsingMelee = CombatUtilities::IsActorUsingMelee(apAttacker);
     bAttackerCanMove = apAttacker->CanMove();

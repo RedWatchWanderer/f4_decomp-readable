@@ -16,10 +16,10 @@ struct BSEffectShaderProperty
     void BSEffectShaderProperty_SetMaterialAlpha(float value);
 
     uint8_t             unk00[0x58];
-    BSEffectShaderProperty_SetMaterialAlpha_Data* data; // 0x58
+    BSEffectShaderProperty_SetMaterialAlpha_Data* pMaterial; // 0x58
 };
 
 void BSEffectShaderProperty::BSEffectShaderProperty_SetMaterialAlpha(float afAlpha)
 {
-    data->value = afAlpha < 0.0f ? 0.0f : afAlpha;
+    pMaterial->value = afAlpha < 0.0f ? 0.0f : afAlpha;
 }

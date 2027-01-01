@@ -44,20 +44,20 @@ public:
 // The current context: the stack that holds it and its entry index (names are guesses).
 struct ObjectPtr
 {
-    CombatBehaviorContextStack* pStack;  // +00
-    uint32_t uiIndex;                    // +08
+    CombatBehaviorContextStack* pThread;  // +00
+    uint32_t uiStackIndex;                    // +08
 
     template <class T>
     T* Get() const
     {
-        return pStack->GetAt<T>(uiIndex);
+        return pThread->GetAt<T>(uiStackIndex);
     }
 };
 
 class CombatBehaviorThread
 {
 public:
-    uint64_t uiUnknown0;  // meaning unknown
+    uint64_t Stack_pBuffer;  // meaning unknown
     uint64_t uiUnknown8;  // meaning unknown
     uint64_t uiUnknown10;  // meaning unknown
     uint64_t uiUnknown18;  // meaning unknown
@@ -94,14 +94,14 @@ public:
     uint64_t uiUnknown110;  // meaning unknown
     uint64_t uiUnknown118;  // meaning unknown
     uint64_t uiUnknown120;  // meaning unknown
-    ObjectPtr kContext;              // +128
+    ObjectPtr ContextPtr;              // +128
 
     void Ascend();
 
     template <class T>
     T* GetCurrentContext() const
     {
-        ObjectPtr kRef = kContext;
+        ObjectPtr kRef = ContextPtr;
         return kRef.Get<T>();
     }
 };
@@ -126,28 +126,28 @@ class AITimer
 {
 public:
     float fStartTime;  // +00
-    float fDuration;   // +04
+    float fTargetTime;   // +04
 
     void Start(float afDuration)
     {
         fStartTime = AITimer_fTimer;
-        fDuration = afDuration;
+        fTargetTime = afDuration;
     }
 
     void Stop()
     {
         fStartTime = -FLT_MAX;
-        fDuration = -FLT_MAX;
+        fTargetTime = -FLT_MAX;
     }
 
     bool IsStarted() const
     {
-        return fDuration > -FLT_MAX;
+        return fTargetTime > -FLT_MAX;
     }
 
     bool IsExpired() const
     {
-        return AITimer_fTimer - fStartTime >= fDuration;
+        return AITimer_fTimer - fStartTime >= fTargetTime;
     }
 };
 

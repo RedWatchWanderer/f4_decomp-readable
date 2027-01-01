@@ -64,10 +64,10 @@ namespace ns_BGSProcedureAcquire_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -77,10 +77,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSProcedureAcquire_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -200,7 +200,7 @@ inline void BSFixedString::Assign(const char* text) {
 
 struct ProcedureFactoryTable {
     uint8_t headerBytes[0x1818];
-    void* entries;
+    void* pTable;
 };
 
 template <class Key, class Base, unsigned int Capacity>
@@ -247,7 +247,7 @@ void RegisterProcedureAcquireFactory() {
         BSCRC32_GenerateCRC_uint64(&crc, BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes.data, 0);
         uint32_t hash = crc;
         bool existing;
-        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes, &self, &existing)) {
+        while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack(table, table->pTable, hash, &BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes, &self, &existing)) {
             BSTScatterTableBase_Rehash_IProcedure(table);
         }
         new (&autoRegBGSProcedureAcquire) AutoRegisterCreator<BGSProcedureAcquire, ProcedureFactoryManager>();
@@ -664,7 +664,7 @@ struct Type1_0;
 
 struct Arg1
 {
-	Type1_0* p0;
+	Type1_0* rActor;
 };
 
 struct Type1_0
@@ -675,8 +675,8 @@ struct Type1_0
 
 void BGSProcedureAcquireExecState_CleanUp(void*, Arg1* apArg1)
 {
-	Type1_0* v0 = apArg1->p0;
-	apArg1->p0->u130 = apArg1->p0->u130 & 0xbfffffff;
+	Type1_0* v0 = apArg1->rActor;
+	apArg1->rActor->u130 = apArg1->rActor->u130 & 0xbfffffff;
 }
 
 // @f4 0x1406c25c0  shared/ai/BGSProcedureAcquire.cpp:645
@@ -736,7 +736,7 @@ namespace ns_BGSProcedureAcquireExecState_SaveGame {
 // src: symbol map (BSPointerHandle<TESObjectREFR>)
 struct ObjectRefHandle
 {
-    uint32_t m_handle;
+    uint32_t iBits;
 };
 
 // src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
@@ -941,20 +941,20 @@ public:
 };
 
 // One registry entry (24 bytes): its key, factory and chain link.
-struct L2B90Entry {
-    const void* key;            // 00
-    L2B90Factory* factory;      // 08
-    L2B90Entry* next;           // 10
+struct BSTScatterTableEntry {
+    const void* Key;            // 00
+    L2B90Factory* Value;      // 08
+    BSTScatterTableEntry* pNext;           // 10
 };
 
 // The procedure handler registry.
-struct L2B90Registry {
+struct BSTFactoryManager {
     char unk0000[0x0C];          // 0000
-    uint32_t capacity;           // 000C
+    uint32_t Factories_uiSize;           // 000C
     char unk0010[0x08];          // 0010
-    L2B90Entry* sentinel;        // 0018
+    BSTScatterTableEntry* Factories_pTerminator;        // 0018
     char unk0020[0x1800];        // 0020
-    L2B90Entry* entries;         // 1820
+    BSTScatterTableEntry* Factories_pTable;         // 1820
 };
 
 // The data loaded here.
@@ -979,38 +979,38 @@ void BGSLoadGameBuffer_LoadDataEndian(L2B90Loader* loader, void* value, uint32_t
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(L2B90Loader* loader, uint32_t* handle);                           // reads a reference handle
 void BGSLoadGameBuffer_LoadFormID(L2B90Loader* loader, uint32_t* formID);                           // reads a form id
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                                             // looks a form up
-L2B90Registry* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();                                                      // the handler registry
+BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();                                                      // the handler registry
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);               // hashes a key
 
 // The registry entry filed under a key, or NULL.
-__forceinline L2B90Entry* L2B90Find(L2B90Registry* registry, const L2B90Name& key)
+__forceinline BSTScatterTableEntry* L2B90Find(BSTFactoryManager* registry, const L2B90Name& key)
 {
-    L2B90Entry* found = NULL;
+    BSTScatterTableEntry* found = NULL;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, key.data, 0);
-    L2B90Entry* entries = registry->entries;
+    BSTScatterTableEntry* entries = registry->Factories_pTable;
     if (entries) {
-        L2B90Entry* entry = &entries[hash & (registry->capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry* entry = &entries[hash & (registry->Factories_uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key.data) {
+                if (entry->Key == key.data) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != registry->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != registry->Factories_pTerminator);
         }
     }
     return found;
 }
 
 // Makes an object through the factory registered under a name, or returns NULL.
-__forceinline BGSProcedureActivateExecState* L2B90Make(L2B90Registry* registry, const L2B90Name& name)
+__forceinline BGSProcedureActivateExecState* L2B90Make(BSTFactoryManager* registry, const L2B90Name& name)
 {
     BGSProcedureActivateExecState* object = NULL;
-    L2B90Entry* entry = L2B90Find(registry, name);
-    if (entry && entry->factory) {
-        object = entry->factory->Create();
+    BSTScatterTableEntry* entry = L2B90Find(registry, name);
+    if (entry && entry->Value) {
+        object = entry->Value->Create();
     }
     return object;
 }
@@ -1090,10 +1090,10 @@ struct Val {
     }
 };
 
-struct Entry {
-    const char* key;
-    Val* val;
-    Entry* next;
+struct BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr {
+    const char* Key;
+    Val* Value;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pNext;
 };
 
 extern "C" {
@@ -1101,45 +1101,45 @@ extern "C" {
     void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, const char* key, uint32_t seed);
 }
 
-struct Table {
+struct BSTFactoryManager {
     uint8_t unk00[0x0c];
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t sentinelIdx;
-    Entry* sentinel;
+    uint32_t Factories_uiSize;
+    uint32_t Factories_uiFree;
+    uint32_t Factories_uiLastFree;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTerminator;
     uint8_t unk20[0x1820 - 0x20];
-    Entry* entries;
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Factories_pTable;
 
-    Entry* Find(uint32_t h, const LocalBSFixedString& key) {
-        Entry* res = 0;
-        if (entries) {
-            Entry* cur = &entries[h & (capacity - 1)];
-            if (cur && cur->next) {
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* Find(uint32_t h, const LocalBSFixedString& key) {
+        BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* res = 0;
+        if (Factories_pTable) {
+            BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* cur = &Factories_pTable[h & (Factories_uiSize - 1)];
+            if (cur && cur->pNext) {
                 do {
-                    if (cur->key == key.data) {
+                    if (cur->Key == key.data) {
                         res = cur;
                         break;
                     }
-                    cur = cur->next;
-                } while (cur && cur != sentinel);
+                    cur = cur->pNext;
+                } while (cur && cur != Factories_pTerminator);
             }
         }
         return res;
     }
 };
 
-extern "C" Table* BSTSingletonImplicit_QInstance_IProcedure();
+extern "C" BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
 // Looks up a named entry in the scatter table and destroys its bound object.
 // src: reasoned name
 void DestroyNamedEntry() {
-    Table* tbl = BSTSingletonImplicit_QInstance_IProcedure();
+    BSTFactoryManager* tbl = BSTSingletonImplicit_QInstance_IProcedure();
     const LocalBSFixedString& k = BGSProcedureTyped_ProcedureTypeName_kProcedureAcquireParamTypes;
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, k.data, 0);
-    Entry* found = tbl->Find(h, k);
-    if (found && found->val) {
-        Obj* obj = found->val->GetObj();
+    BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* found = tbl->Find(h, k);
+    if (found && found->Value) {
+        Obj* obj = found->Value->GetObj();
         if (obj) {
             obj->Destroy();
         }
@@ -1208,10 +1208,10 @@ namespace ns_BGSProcedureAcquire_lambda_d34d70f1_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1221,10 +1221,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSProcedureAcquire_lambda_d34d70f1_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1306,10 +1306,10 @@ void* PackageDataArray_GetAt(void* array, uint32_t index, void* package);
 struct BGSProcessContext {
     struct Data {
         uint8_t pad00[0x10];
-        void* package;  // src: reasoned
+        void* PackageData;  // src: reasoned
     };
 
-    Data* data;
+    Data* rParams;
 };
 
 // A package procedure.  src: modding community (Buffout 4 PDB)
@@ -1319,7 +1319,7 @@ public:
     T* GetParam(BGSProcessContext& context, uint32_t index);
 
     void* vtable;  // src: reasoned
-    uint8_t parameters[8];  // src: reasoned
+    uint8_t Parameters_ParametersA_pBuffer[8];  // src: reasoned
 };
 
 // One parameter as a target (the target interface sits 8 bytes into the parameter object).  src: modding community
@@ -1327,8 +1327,8 @@ public:
 template <>
 IAITarget* BGSProcedureBase::GetParam<IAITarget>(BGSProcessContext& context, uint32_t index)
 {
-    void* package = context.data->package;
-    void* parameter = PackageDataArray_GetAt(parameters, index, package);
+    void* package = context.rParams->PackageData;
+    void* parameter = PackageDataArray_GetAt(Parameters_ParametersA_pBuffer, index, package);
     if (parameter) {
         return reinterpret_cast<IAITarget*>(static_cast<uint8_t*>(parameter) - 8);
     }
@@ -1452,7 +1452,7 @@ public:
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
     virtual ~BGSProcedureBase();
 
-    ParameterArray  params;  // 08
+    ParameterArray  Parameters;  // 08
     uint32_t             uiFlags;   // 28
     uint64_t             pFlagOverrides;   // 30
 };

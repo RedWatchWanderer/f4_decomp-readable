@@ -25,13 +25,13 @@ static inline bool IsDeleted(const TESObjectCELL &cell) {
 }
 
 struct RangeInfo {
-  NiPoint3 transLoc, recLoc;
-  void *pendingTask;
-  unsigned transParent, rcvrParent;
-  float distance, strength, recheckTime, effectiveDistance, effectiveStrength;
-  bool effectiveInRange;
-  unsigned char flags;
-  bool inRange;
+  NiPoint3 LastTransLoc, LastRcvrLoc;
+  void *spPathMessageQueue;
+  unsigned LastTransParent, LastRcvrParent;
+  float LastRange, fSignalLevel, fNextCheckCountdown, BestRange, BestSignalLevel;
+  bool BestInOuterRadius;
+  unsigned char IsSynced;
+  bool bInOuterRadius;
 };
 
 template <class T> class NiPointer {
@@ -161,9 +161,9 @@ extern TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *);
 bool RangeInfo_LocationChanged(const RangeInfo *range, const NiPoint3 &arTransLoc,
                    const NiPoint3 &arRecLoc, unsigned auiTransParent,
                    unsigned auiRecParent) {
-  return auiTransParent != range->transParent ||
-         auiRecParent != range->rcvrParent || arTransLoc != range->transLoc ||
-         arRecLoc != range->recLoc;
+  return auiTransParent != range->LastTransParent ||
+         auiRecParent != range->LastRcvrParent || arTransLoc != range->LastTransLoc ||
+         arRecLoc != range->LastRcvrLoc;
 }
 extern bool TESObjectREFR_Util_ExistInSameSpace(const TESObjectREFR *, const TESObjectREFR *, bool);
 extern float TESObjectREFR_GetDistanceFromReference(const TESObjectREFR *, const TESObjectREFR *, bool,
@@ -175,8 +175,8 @@ extern unsigned uiPathSearchesThisFrame;
 extern const unsigned uMaxRadioPathSearchesPerFrame_uValue_str;
 
 struct RangeChange {
-  RangeInfo *&range;
-  const NiPoint3 &transLoc, &recLoc;
+  RangeInfo *&apCurrRange;
+  const NiPoint3 &rtransLoc, &rrcvrLoc;
   unsigned &transParent, &rcvrParent;
   bool &dataChanged;
 };
@@ -184,7 +184,7 @@ extern void RadioManager_lambda_e937ea77_operator_call(const RangeChange *, floa
 struct ReceiverData {
   RangeMap ranges;
   void *receiverState;
-  ObjectRefHandle hReceiver;
+  ObjectRefHandle hRcvrRef;
   // Both incoming handle arguments point to writable handle words in the
   // caller.
   const RangeInfo &UpdateRangeInfo(ObjectRefHandle &, const RADIO_DATA &,
@@ -255,32 +255,32 @@ const RangeInfo &ReceiverData::UpdateRangeInfo(
   }
 
   bool dataChanged = false;
-  if (!(apCurrRange->recheckTime > 0) && !apCurrRange->pendingTask) {
+  if (!(apCurrRange->fNextCheckCountdown > 0) && !apCurrRange->spPathMessageQueue) {
     NiPointer<TESObjectREFR> sptransRef;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahTransRef, sptransRef);
     NiPointer<TESObjectREFR> sprcvrRef;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hReceiver, sprcvrRef);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hRcvrRef, sprcvrRef);
     NiPointer<TESObjectREFR> sprepeaterSourceRef;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(aRepeaterSourceRef, sprepeaterSourceRef);
     if (!sptransRef || !sprcvrRef || IsDisabled(*sptransRef) ||
         IsDisabled(*sprcvrRef) ||
         (sprepeaterSourceRef && IsDisabled(*sprepeaterSourceRef))) {
-      apCurrRange->transParent = 0;
-      apCurrRange->rcvrParent = 0;
-      apCurrRange->distance = FLT_MAX;
-      apCurrRange->strength = 0;
-      apCurrRange->recheckTime = 0;
-      apCurrRange->inRange = false;
+      apCurrRange->LastTransParent = 0;
+      apCurrRange->LastRcvrParent = 0;
+      apCurrRange->LastRange = FLT_MAX;
+      apCurrRange->fSignalLevel = 0;
+      apCurrRange->fNextCheckCountdown = 0;
+      apCurrRange->bInOuterRadius = false;
       dataChanged = true;
     } else if ((sptransRef->pParentCell &&
                 IsDeleted(*sptransRef->pParentCell)) ||
                (sprcvrRef->pParentCell && IsDeleted(*sprcvrRef->pParentCell))) {
-      apCurrRange->recheckTime = fRadioStaleLocInterval_uValue_str;
+      apCurrRange->fNextCheckCountdown = fRadioStaleLocInterval_uValue_str;
     } else if (arRadioData.bIgnoreDistanceCheck) {
-      apCurrRange->distance = 0;
-      apCurrRange->strength = 1;
-      apCurrRange->recheckTime = std::numeric_limits<float>::infinity();
-      apCurrRange->inRange = true;
+      apCurrRange->LastRange = 0;
+      apCurrRange->fSignalLevel = 1;
+      apCurrRange->fNextCheckCountdown = std::numeric_limits<float>::infinity();
+      apCurrRange->bInOuterRadius = true;
       dataChanged = true;
     } else {
       const TESWorldSpace *transWorld = TESObjectREFR_GetWorldSpace(sptransRef),
@@ -305,18 +305,18 @@ const RangeInfo &ReceiverData::UpdateRangeInfo(
         } else if (uiPathSearchesThisFrame < uMaxRadioPathSearchesPerFrame_uValue_str) {
           ++uiPathSearchesThisFrame;
           RequestDeferredTeleportDoorDistance(*sptransRef, *sprcvrRef, apCurrRange);
-          apCurrRange->transLoc = transLoc;
-          apCurrRange->recLoc = recLoc;
-          apCurrRange->transParent = transParent;
-          apCurrRange->rcvrParent = rcvrParent;
-          apCurrRange->recheckTime = FLT_MAX;
+          apCurrRange->LastTransLoc = transLoc;
+          apCurrRange->LastRcvrLoc = recLoc;
+          apCurrRange->LastTransParent = transParent;
+          apCurrRange->LastRcvrParent = rcvrParent;
+          apCurrRange->fNextCheckCountdown = FLT_MAX;
           dataChanged = false;
         }
       } else {
-        apCurrRange->recheckTime = fRadioStaleLocInterval_uValue_str;
+        apCurrRange->fNextCheckCountdown = fRadioStaleLocInterval_uValue_str;
       }
     }
-  } else if (apCurrRange->pendingTask &&
+  } else if (apCurrRange->spPathMessageQueue &&
              CheckForDeferredTeleportDoorDistanceResults(this, arRadioData, apCurrRange)) {
     dataChanged = true;
   }
@@ -326,9 +326,9 @@ const RangeInfo &ReceiverData::UpdateRangeInfo(
     ObjectRefHandle key =
         aRepeaterSourceRef.iBits ? aRepeaterSourceRef : ahTransRef;
     if (ranges.GetAt(key, psourceRange)) {
-      psourceRange->effectiveDistance = psourceRange->distance;
-      psourceRange->effectiveStrength = psourceRange->strength;
-      psourceRange->effectiveInRange = psourceRange->inRange;
+      psourceRange->BestRange = psourceRange->LastRange;
+      psourceRange->BestSignalLevel = psourceRange->fSignalLevel;
+      psourceRange->BestInOuterRadius = psourceRange->bInOuterRadius;
       RepeaterData *repeater;
       if (RepeaterMap_2.GetAt(key, repeater)) {
         RangeMap::Storage &table = repeater->ranges;
@@ -337,9 +337,9 @@ const RangeInfo &ReceiverData::UpdateRangeInfo(
         VisitRanges visitor = {collect};
         BSTScatterTableBase_ForEachImpl_lambda_689284be(&table, visitor);
         for (RangeInfo *range : RangesToUpdate) {
-          range->effectiveDistance = psourceRange->effectiveDistance;
-          range->effectiveStrength = psourceRange->effectiveStrength;
-          range->effectiveInRange = psourceRange->effectiveInRange;
+          range->BestRange = psourceRange->BestRange;
+          range->BestSignalLevel = psourceRange->BestSignalLevel;
+          range->BestInOuterRadius = psourceRange->BestInOuterRadius;
         }
       }
     }

@@ -97,7 +97,7 @@ public:
         DataA.ForEach(arFunctor);
     }
 
-    unsigned __int64 unk00;
+    unsigned __int64 mLock;
     unsigned __int64 pSinksA_pBuffer;
     unsigned __int64 unk10;
     unsigned __int64 unk18;
@@ -143,12 +143,12 @@ public:
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) {
         TESBoundObject* pObj = arItem.pObject;
-        if (listObjects.GetIndex(pObj) < listObjects.size)
+        if (DataA.GetIndex(pObj) < DataA.size)
             uiCount += arItem.SumStackCounts();
         return BSContainer::Continue;
     }
 
-    BoundObjectScrapArray listObjects;
+    BoundObjectScrapArray DataA;
     unsigned int uiCount;
 };
 

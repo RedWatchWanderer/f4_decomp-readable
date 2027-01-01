@@ -97,21 +97,21 @@ public:
 template <class T>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pointer(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     BSTSmartPointer& operator=(T* object)
     {
-        T* old = pointer;
+        T* old = pPtr;
         if (object != old) {
             if (object)
                 _InterlockedIncrement(&object->refCount);
-            pointer = object;
+            pPtr = object;
             if (old && _InterlockedDecrement(&old->refCount) == 0)
                 delete old;
         }
         return *this;
     }
-    T* operator->() const { return pointer; }
-    T* pointer;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -760,15 +760,15 @@ public:
     void SetWaterVisible(bool bVisible)
     {
         bWaterVisible = bVisible;
-        for (unsigned int i = 0; i < uiWaterObjectCount; ++i)
-            ppWaterObjects[i]->spWaterObject->SetAppCulled(!bVisible);
+        for (unsigned int i = 0; i < WaterObjects_iSize; ++i)
+            WaterObjects_pBuffer[i]->spWaterObject->SetAppCulled(!bVisible);
     }
 
     char pad_000[0x18];
-    TESWaterObject** ppWaterObjects;   // 0x18 (BSTArray<NiPointer<TESWaterObject>> WaterObjects)
-    unsigned int uiWaterObjectCapacity;   // 0x20
+    TESWaterObject** WaterObjects_pBuffer;   // 0x18 (BSTArray<NiPointer<TESWaterObject>> WaterObjects)
+    unsigned int WaterObjects_iAllocSize;   // 0x20
     unsigned int pad_024;
-    unsigned int uiWaterObjectCount;   // 0x28
+    unsigned int WaterObjects_iSize;   // 0x28
     char pad_02c[0xa0 - 0x2c];
     TESWorldSpace* pCustomWorldSpace;   // 0xa0
     char pad_0a8[10];
@@ -833,7 +833,7 @@ class TESWaterReflections : public NiRefObject
 public:
     struct CubeMapSide
     {
-        unsigned int uiFace;
+        unsigned int uiSide;
         float fRenderTime;
     };
 
@@ -932,7 +932,7 @@ bool TESWaterReflections::Update()
                         bSecondPass = true;
                         pside = &SortedCubeMapSideA[5 - uiCurrentCubeMapFace];
                     }
-                    unsigned int uiMask = 1u << pside->uiFace;
+                    unsigned int uiMask = 1u << pside->uiSide;
                     __int64 iStart = BSPrecisionTimer::GetTimer();
                     bool bSkyOnly = !(QFlag(12) || TESWaterSystem_bReflectSky_uValue_str);
                     spCubeMapCamera->RenderFaces(uiMask, QFlag(4), bSecondPass, bSkyOnly);
@@ -990,23 +990,23 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : object(0) {}
+    NiPointer() : m_pObject(0) {}
 
     NiPointer& operator=(T* rhs)
     {
-        T* old = object;
+        T* old = m_pObject;
         if (old != rhs)
         {
             if (rhs)
                 _InterlockedIncrement(&rhs->refCount);
-            object = rhs;
+            m_pObject = rhs;
             if (old && _InterlockedDecrement(&old->refCount) == 0)
                 old->DeleteThis();
         }
         return *this;
     }
 
-    T* object;
+    T* m_pObject;
 };
 
 class BSWaterShaderMaterial
@@ -1021,23 +1021,23 @@ template <class T>
 class SourcePointer
 {
 public:
-    SourcePointer() : object(0) {}
+    SourcePointer() : pPtr(0) {}
 
     SourcePointer& operator=(T* rhs)
     {
-        T* old = object;
+        T* old = pPtr;
         if (rhs != old)
         {
             if (rhs)
                 _InterlockedIncrement(&rhs->uiRefCount);
-            object = rhs;
+            pPtr = rhs;
             if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
                 delete old;
         }
         return *this;
     }
 
-    T* object;
+    T* pPtr;
 };
 
 struct NiPoint2
@@ -1101,27 +1101,27 @@ public:
     TESWaterDisplacement(float magnitude, void* owner, BSWaterShaderMaterial* source);
     virtual ~TESWaterDisplacement();
 
-    SourcePointer<BSWaterShaderMaterial> source;  // 10
-    void* owner;                               // 18
-    float magnitude;                           // 20
+    SourcePointer<BSWaterShaderMaterial> spWaterMaterial;  // 10
+    void* pWaterType;                               // 18
+    float fHeight;                           // 20
     uint32_t uiStencilBit;                            // 24
-    bool active;                               // 28
-    NiPointer<NiRefObject> object;             // 30
+    bool ucFlags;                               // 28
+    NiPointer<NiRefObject> spDisplacementGeometry;             // 30
 };
 
 TESWaterDisplacement::TESWaterDisplacement(float magnitude, void* owner, BSWaterShaderMaterial* source)
-    : owner(owner), magnitude(magnitude), active(false)
+    : pWaterType(owner), fHeight(magnitude), ucFlags(false)
 {
-    this->source = source;
+    this->spWaterMaterial = source;
     NiPoint3 pos(0.0f, 0.0f, 0.0f);
     if (pPlayer_2)
     {
         NiPoint2 cameraPosition = pPlayer_2->position;
         pos.x = cameraPosition.x;
         pos.y = cameraPosition.y;
-        pos.z = this->magnitude;
+        pos.z = this->fHeight;
     }
-    object = TESWaterSystem_CreateDisplacementGeometry(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, &pos);
+    spDisplacementGeometry = TESWaterSystem_CreateDisplacementGeometry(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, &pos);
 }
 }   // namespace ns_TESWaterDisplacement_ctor
 
@@ -1155,21 +1155,21 @@ public:
 template <class T>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer() : pointer(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     BSTSmartPointer& operator=(T* object)
     {
-        T* old = pointer;
+        T* old = pPtr;
         if (object != old) {
             if (object)
                 _InterlockedIncrement(&object->refCount);
-            pointer = object;
+            pPtr = object;
             if (old && _InterlockedDecrement(&old->refCount) == 0)
                 delete old;
         }
         return *this;
     }
-    T* operator->() const { return pointer; }
-    T* pointer;
+    T* operator->() const { return pPtr; }
+    T* pPtr;
 };
 
 // src: PC_PDB_2019 (class name)
@@ -1862,8 +1862,8 @@ public:
  bool bForceWaterUpdate,bDisplayWaterSoundPlacement,bForceWaterSettings,bWaterRipplesEnabled,bClearDisplacementSimulation;
  int iMaxActorDisplacement,iActiveWaterGroups;
  float fTimeSinceLastRipplePlaced;
- unsigned __int64 unk0d0,unk0d8,unk0e0,unk0e8;
- unsigned __int64 unk0f0,unk0f8,unk100;
+ unsigned __int64 unk0d0,unk0d8,WadingWaterMap_m_ppkHashTable,unk0e8;
+ unsigned __int64 ActorsInWaterList_m_pkHead,ActorsInWaterList_m_pkTail,unk100;
  bool bSkipNextUpdate;
  TESObjectCELL* pLastWaterCell;
  BSSpinLock WaterLock;

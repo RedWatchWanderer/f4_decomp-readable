@@ -22,37 +22,37 @@ extern "C" const __m128 g_vectorfConstants_31_m128_f32_0;
 struct DisplayWireframe
 {
     void* vtbl;
-    int32_t f08;
-    void* f10;
+    int32_t m_memSizeAndRefCount;
+    void* m_geometry;
     char pad18[8];
-    __m128 f20;
-    __m128 f30;
-    __m128 f40;
-    __m128 f50;
-    int32_t f60;
+    __m128 m_transform_m_rotation_m_col0;
+    __m128 m_transform_m_rotation_m_col1;
+    __m128 m_transform_m_rotation_m_col2;
+    __m128 m_transform_m_translation;
+    int32_t m_type;
     char pad64[12];
-    void* f70;
-    int32_t f78;
-    int32_t f7c;
+    void* m_lines_m_data;
+    int32_t m_lines_m_size;
+    int32_t m_lines_m_capacityAndFlags;
 };
 
 DisplayWireframe* hkDisplayWireframe_ctor(DisplayWireframe* self)
 {
-    self->f08 = 0xffff0001;
-    self->f60 = 12;
-    self->f10 = 0;
+    self->m_memSizeAndRefCount = 0xffff0001;
+    self->m_type = 12;
+    self->m_geometry = 0;
     self->vtbl = hkDisplayGeometry_vftable;
-    __m128* p = &self->f20;
+    __m128* p = &self->m_transform_m_rotation_m_col0;
     p[0] = g_vectorfConstants_29_m128_f32_0;
     p[1] = g_vectorfConstants_30_m128_f32_0;
     p[2] = g_vectorfConstants_31_m128_f32_0;
     p[3] = _mm_setzero_ps();
     self->vtbl = hkDisplayWireframe_vftable;
-    int32_t* a = &self->f78;
-    self->f70 = 0;
+    int32_t* a = &self->m_lines_m_size;
+    self->m_lines_m_data = 0;
     a[0] = 0;
     a[1] = 0x80000000;
-    self->f10 = 0;
+    self->m_geometry = 0;
     return self;
 }
 
@@ -63,15 +63,15 @@ struct hkDisplayWireframe;
 struct hkDisplayWireframe
 {
     uint8_t pad0[0x70];
-    void* m70; // +0x70
-    int m78; // +0x78
+    void* m_lines_m_data; // +0x70
+    int m_lines_m_size; // +0x78
 };
 
 void hkArrayBase_hkVector4f_append(void*, void*, void*, int);
 
 void hkDisplayWireframe_getWireframeGeometry(hkDisplayWireframe* apArg1, void* lines, void* a)
 {
-    hkArrayBase_hkVector4f_append(lines, a, apArg1->m70, apArg1->m78);
+    hkArrayBase_hkVector4f_append(lines, a, apArg1->m_lines_m_data, apArg1->m_lines_m_size);
 }
 }   // namespace ns_hkDisplayWireframe_getWireframeGeometry
 
@@ -93,7 +93,7 @@ void hkDisplayGeometry_dtor(void* object);
 struct hkDisplayWireframe {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_geometry;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -105,23 +105,23 @@ struct hkDisplayWireframe {
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    void* data;
-    uint32_t unk74;
-    int32_t count;
+    void* m_lines_m_data;
+    uint32_t m_lines_m_size;
+    int32_t m_lines_m_capacityAndFlags;
 };
 
 void hkDisplayWireframe_dtor(hkDisplayWireframe* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk74 = 0;
+    int32_t count = buffer->m_lines_m_capacityAndFlags;
+    buffer->m_lines_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 16;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_lines_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_lines_m_data = 0;
+    buffer->m_lines_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
     hkDisplayGeometry_dtor(buffer);
 }
 }   // namespace ns_hkDisplayWireframe_dtor
@@ -153,9 +153,9 @@ struct hkDisplayWireframe
     uint8_t pad0[0xa];
     unsigned short ma; // +0xa
     uint8_t padc[0x64];
-    void* m70; // +0x70
-    int m78; // +0x78
-    int m7c; // +0x7c
+    void* m_lines_m_data; // +0x70
+    int m_lines_m_size; // +0x78
+    int m_lines_m_capacityAndFlags; // +0x7c
 };
 
 struct hkMemoryAllocator
@@ -187,14 +187,14 @@ extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 
 hkDisplayWireframe* hkDisplayWireframe_scalar_deleting_dtor(hkDisplayWireframe* apArg1, int apArg2)
 {
-    int value = apArg1->m7c;
-    apArg1->m78 = 0;
+    int value = apArg1->m_lines_m_capacityAndFlags;
+    apArg1->m_lines_m_size = 0;
     if (value >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m70, (value & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_lines_m_data, (value & 0x3fffffff) * 0x10);
     }
-    apArg1->m70 = 0;
-    apArg1->m7c = 0x80000000;
+    apArg1->m_lines_m_data = 0;
+    apArg1->m_lines_m_capacityAndFlags = 0x80000000;
     hkDisplayGeometry_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

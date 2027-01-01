@@ -2,7 +2,7 @@
 #include "ActorValueOwner.h"
 #include "MemoryManager.h"
 struct FixedString {
-  const char *entry;
+  const char *pData;
   void BSFixedString_ctor_char(const char *) throw();
   void BSFixedString_dtor();
   const char *BSFixedString_QString() const;
@@ -10,9 +10,9 @@ struct FixedString {
   ~FixedString() { BSFixedString_dtor(); }
 };
 struct BSString {
-  BSString() : text(0), length(0), capacity(0) {}
-  char *text;
-  unsigned short length, capacity;
+  BSString() : pString(0), sLen(0), sMaxLen(0) {}
+  char *pString;
+  unsigned short sLen, sMaxLen;
   void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char *, unsigned);
   void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(const char *);
 };
@@ -44,8 +44,8 @@ struct BGSPerk {
   unsigned char form[0x30];
   Description description;
   unsigned char perkData[0x28];
-  signed char requiredLevel;
-  TESConditionItem *conditions;
+  signed char Data_cLevel;
+  TESConditionItem *PerkConditions;
   void BuildDescriptionString(BSString &) const;
 };
 enum { GetBaseAV = 277, GetPermanentAV = 494 };
@@ -54,18 +54,18 @@ enum { GetBaseAV = 277, GetPermanentAV = 494 };
 void BGSPerk::BuildDescriptionString(BSString &arOutText) const {
   static const FixedString gray("<font color='#888888'>");
   static const FixedString close("</font>");
-  TESConditionItem *pcurrCondition = conditions;
+  TESConditionItem *pcurrCondition = PerkConditions;
   char strLevelTemp[64] = "";
   char strReqsTemp[64] = "";
   arOutText.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
-  signed char needed = requiredLevel;
+  signed char needed = Data_cLevel;
   if (needed > 0) {
     if (needed <= pPlayer_2->Actor_GetLevel())
       BSsprintf_char_uint64(strLevelTemp, sizeof(strLevelTemp), "%s %d", sLevelAbbrev_uValue_str,
-                    requiredLevel);
+                    Data_cLevel);
     else {
       const char *suffix = close.BSFixedString_QString();
-      signed char displayLevel = requiredLevel;
+      signed char displayLevel = Data_cLevel;
       BSsprintf_char_uint64(strLevelTemp, sizeof(strLevelTemp), "%s%s %d%s", gray.BSFixedString_QString(),
                     sLevelAbbrev_uValue_str, displayLevel, suffix);
     }
@@ -109,8 +109,8 @@ void BGSPerk::BuildDescriptionString(BSString &arOutText) const {
   }
   BSString tempDesc;
   description.TESDescription_GetDescription(tempDesc, 0);
-  arOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(tempDesc.text ? tempDesc.text : "");
-  char *allocation = tempDesc.text;
+  arOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(tempDesc.pString ? tempDesc.pString : "");
+  char *allocation = tempDesc.pString;
   if (allocation) {
     MemoryManager::Instance().Deallocate(allocation, false);
   }

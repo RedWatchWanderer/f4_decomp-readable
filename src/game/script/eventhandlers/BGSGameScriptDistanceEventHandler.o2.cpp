@@ -16,8 +16,8 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     BSFixedString& operator=(const char* string);
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-    const char* data;
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+    const char* pData;
 };
 
 int FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
@@ -32,8 +32,8 @@ class CachedErrorMessage {
 public:
     void GetMessage(BSFixedString* out);
     void* vtable;
-    const uint64_t** capture;
-    BSFixedString message;
+    const uint64_t** Functor;
+    BSFixedString sCachedValue;
 };
 
 // src: RTTI (virtual slot 1 of CachedErrorMessageImpl<lambda_7bc3597f...>; format "Object with save ID 0x%016I64X is missing, ...")
@@ -44,10 +44,10 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
         BSFixedString_QEmptyString_empty.BSFixedString::BSFixedString("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (message == BSFixedString_QEmptyString_empty) {
+    if (sCachedValue == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        FormatTextBuffer(buffer, 0x400, "Object with save ID 0x%016I64X is missing, discarding distance event registration", **capture);
-        message = buffer;
+        FormatTextBuffer(buffer, 0x400, "Object with save ID 0x%016I64X is missing, discarding distance event registration", **Functor);
+        sCachedValue = buffer;
     }
-    BSFixedString_operator_assign(arMessage, &message);
+    BSFixedString_operator_assign(arMessage, &sCachedValue);
 }

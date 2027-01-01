@@ -30,29 +30,29 @@ public:
 struct MovementParameters {
   virtual ~MovementParameters();
   virtual float speed() const;
-  long refCount;
+  long uiRefCount;
 };
 struct ParameterRef {
-  MovementParameters *value;
-  ParameterRef(const ParameterRef &rhs) : value(rhs.value) {
-    if (value)
-      _InterlockedIncrement(&value->refCount);
+  MovementParameters *pPtr;
+  ParameterRef(const ParameterRef &rhs) : pPtr(rhs.pPtr) {
+    if (pPtr)
+      _InterlockedIncrement(&pPtr->uiRefCount);
   }
   void reset() {
-    if (value) {
-      MovementParameters *old = value;
-      value = 0;
-      if (!_InterlockedDecrement(&old->refCount))
+    if (pPtr) {
+      MovementParameters *old = pPtr;
+      pPtr = 0;
+      if (!_InterlockedDecrement(&old->uiRefCount))
         delete old;
     }
   }
   ParameterRef &operator=(const ParameterRef &p) {
-    MovementParameters *old = value;
-    if (p.value != old) {
-      if (p.value)
-        _InterlockedIncrement(&p.value->refCount);
-      value = p.value;
-      if (old && !_InterlockedDecrement(&old->refCount))
+    MovementParameters *old = pPtr;
+    if (p.pPtr != old) {
+      if (p.pPtr)
+        _InterlockedIncrement(&p.pPtr->uiRefCount);
+      pPtr = p.pPtr;
+      if (old && !_InterlockedDecrement(&old->uiRefCount))
         delete old;
     }
     return *this;
@@ -103,7 +103,7 @@ struct IMovementControllerRegisterInterface {
 
 struct PathPoints {
   char allocator[0x10];
-  unsigned size;
+  unsigned iSize;
 };
 struct BSPathingSolution {
   char pathState[0x90];
@@ -111,16 +111,16 @@ struct BSPathingSolution {
 };
 
 struct PathFollowerStateUpdateData {
-  PathVector position;
-  PathVector rotation;
-  BSPathingRequest *request;
-  BSPathingSolution *path;
-  IMovementState *pState;
-  IMovementControllerRegisterInterface *pContext;
-  PathVector *pActorPosition;
-  char pathProgress[4];
-  float fDistance;
-  float fDeltaTime;
+  PathVector CurrentLocation;
+  PathVector CurrentEuler;
+  BSPathingRequest *spRequest;
+  BSPathingSolution *spPath;
+  IMovementState *rMovementState;
+  IMovementControllerRegisterInterface *pRegisterInterface;
+  PathVector *rCurrentPointOnPath;
+  char fCurrentParameter[4];
+  float fDistanceToGoal;
+  float fTimeDelta;
 };
 
 struct MovementVector {
@@ -128,27 +128,27 @@ struct MovementVector {
   float speed;
 };
 struct WeightedMotion {
-  float weight;
-  MovementVector motion;
+  float fWeight;
+  MovementVector Value;
 };
 struct WeightedParameters {
-  float weight;
-  ParameterRef parameters;
-  WeightedParameters(const ParameterRef &p, float w) : weight(w), parameters(p) {}
+  float fWeight;
+  ParameterRef Value;
+  WeightedParameters(const ParameterRef &p, float w) : fWeight(w), Value(p) {}
 };
 class MovementPlannerAgentReturnDataSmallDelta {
 public:
-  WeightedMotion movement;
-  float targetWeight;
-  NiPoint3 target;
-  WeightedParameters motionParameters;
+  WeightedMotion Translation;
+  float Angle_fWeight;
+  NiPoint3 Angle_Value;
+  WeightedParameters spParameters;
   char timing[0x10];
-  float distance, stopDistance, distanceToParameter, nextNodeSpeed;
-  bool steer, specialMode;
-  unsigned char parameterTarget;
+  float fPredictedGoalPathingDistance, fPredictedGoalSpeedAtGoal, fDistanceUntilAction, fRequestedSpeedAtAction;
+  bool bValidGoalData, bPredictedGoalSoftGoalRadius;
+  unsigned char bValidActionData;
 };
 struct MovementTweenerAgentOutputData {
-  NiPoint3 offset;
+  NiPoint3 DeltaVector;
 };
 
 class ICheckEndReachedFunctor {
@@ -213,10 +213,10 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
   PATH_FOLLOWER_STATE_RESULT status;
   if (pEndReachedFunctor && pEndReachedFunctor->IsEndReached())
     status = PFSR_FINISHED;
-  else if (arData.path->CurrentPathingNodes.size > 0) {
+  else if (arData.spPath->CurrentPathingNodes.iSize > 0) {
     PathVector movementDirection;
     if (ComputeCurrentMovementDirection(arData, bActorVectorToPathContributing, movementDirection)) {
-      float fsyncSpeedSpeedC = arData.request->spDefaultParameters.value->speed();
+      float fsyncSpeedSpeedC = arData.spRequest->spDefaultParameters.pPtr->speed();
       MovementVector desired;
       desired.speed = fsyncSpeedSpeedC;
       desired.EulerAngles.x = -atan2f(movementDirection.z, sqrtf(movementDirection.x * movementDirection.x +
@@ -224,43 +224,43 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
       desired.EulerAngles.y = 0;
       desired.EulerAngles.z = atan2f(movementDirection.x, movementDirection.y);
       WeightedMotion command;
-      command.weight = 1.0f;
-      command.motion = desired;
-      arReturnPlannerData.movement = command;
-      WeightedParameters weighted(arData.request->spDefaultParameters, 1.f);
-      arReturnPlannerData.motionParameters.weight = weighted.weight;
-      arReturnPlannerData.motionParameters.parameters = weighted.parameters;
-      weighted.parameters.reset();
-      if (IMovementState_IsCharacterStateGroundBased(arData.pState)) {
+      command.fWeight = 1.0f;
+      command.Value = desired;
+      arReturnPlannerData.Translation = command;
+      WeightedParameters weighted(arData.spRequest->spDefaultParameters, 1.f);
+      arReturnPlannerData.spParameters.fWeight = weighted.fWeight;
+      arReturnPlannerData.spParameters.Value = weighted.Value;
+      weighted.Value.reset();
+      if (IMovementState_IsCharacterStateGroundBased(arData.rMovementState)) {
         NiPoint3 target = NiPoint3_INFINITY_POINT3;
-        arReturnPlannerData.targetWeight = .5f;
-        arReturnPlannerData.target = target;
+        arReturnPlannerData.Angle_fWeight = .5f;
+        arReturnPlannerData.Angle_Value = target;
       } else {
-        arReturnPlannerData.targetWeight = .5f;
-        arReturnPlannerData.target = NiPoint3(0.f, 0.f, arReturnPlannerData.movement.motion.EulerAngles.z);
+        arReturnPlannerData.Angle_fWeight = .5f;
+        arReturnPlannerData.Angle_Value = NiPoint3(0.f, 0.f, arReturnPlannerData.Translation.Value.EulerAngles.z);
       }
-      arReturnPlannerData.steer = true;
+      arReturnPlannerData.bValidGoalData = true;
       PathVector vectorToGoal;
-      _mm_store_ps(&vectorToGoal.x, GoalPosition - *arData.pActorPosition);
-      if (!IMovementState_CanMoveVertical(arData.pState))
+      _mm_store_ps(&vectorToGoal.x, GoalPosition - *arData.rCurrentPointOnPath);
+      if (!IMovementState_CanMoveVertical(arData.rMovementState))
         vectorToGoal.z = 0;
       float distance;
       if (bPassedParameterIsGoal)
         distance = _mm_cvtss_f32(length3(vectorToGoal));
       else
-        distance = arData.fDistance;
-      arReturnPlannerData.distance = distance;
-      arReturnPlannerData.stopDistance = IMovementState_DenormalizeSpeed(arData.pState, arData.request->Goal_fNormalizedSpeedAtGoal);
-      arReturnPlannerData.specialMode = (arData.request->Goal_Location_uiClientData & 3) == 1;
+        distance = arData.fDistanceToGoal;
+      arReturnPlannerData.fPredictedGoalPathingDistance = distance;
+      arReturnPlannerData.fPredictedGoalSpeedAtGoal = IMovementState_DenormalizeSpeed(arData.rMovementState, arData.spRequest->Goal_fNormalizedSpeedAtGoal);
+      arReturnPlannerData.bPredictedGoalSoftGoalRadius = (arData.spRequest->Goal_Location_uiClientData & 3) == 1;
       int parameterTarget = !bPassedParameterIsGoal || spAnimationAtEndParameter;
-      arReturnPlannerData.parameterTarget = static_cast<unsigned char>(parameterTarget);
-      if (arReturnPlannerData.parameterTarget) {
-        arReturnPlannerData.distanceToParameter =
+      arReturnPlannerData.bValidActionData = static_cast<unsigned char>(parameterTarget);
+      if (arReturnPlannerData.bValidActionData) {
+        arReturnPlannerData.fDistanceUntilAction =
             IPathFollowerStateUtils::GetDistanceToParameter(arData, fNextNodeParameter);
-        arReturnPlannerData.nextNodeSpeed =
-            bNextNodeSpeedNormalized ? IMovementState_DenormalizeSpeed(arData.pState, fNextNodeSpeed) : fNextNodeSpeed;
+        arReturnPlannerData.fRequestedSpeedAtAction =
+            bNextNodeSpeedNormalized ? IMovementState_DenormalizeSpeed(arData.rMovementState, fNextNodeSpeed) : fNextNodeSpeed;
       }
-      float heading = IMovementState_GetMovementHeading(arData.pState);
+      float heading = IMovementState_GetMovementHeading(arData.rMovementState);
       float fdeltaRequestToLastFrameYaw;
       if (movementDirection.x == 0 && movementDirection.y == 0)
         fdeltaRequestToLastFrameYaw = 3.1415927f;
@@ -273,7 +273,7 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
       }
       if (!bActorVectorToPathContributing && fabsf(fdeltaRequestToLastFrameYaw) < MaxAngleDifferenceBetweenMomentumAndPathTangentToTweenOutSC && bPathFollowerTweenBackToPathCenter_uValue_str) {
         PathVector actorToPathVector;
-        _mm_store_ps(&actorToPathVector.x, *arData.pActorPosition - arData.position);
+        _mm_store_ps(&actorToPathVector.x, *arData.rCurrentPointOnPath - arData.CurrentLocation);
         actorToPathVector.z = 0;
         __m128 v = actorToPathVector;
         __m128 sq = _mm_mul_ps(v, v);
@@ -285,47 +285,47 @@ PathFollowerStateFollowPathToParameter::Update(const PathFollowerStateUpdateData
         v = _mm_div_ps(v, length);
         __m128 nonzero = _mm_cmpneq_ps(length, _mm_setzero_ps());
 
-        float threshold = 0.033333335f / arData.fDeltaTime * 0.1f;
+        float threshold = 0.033333335f / arData.fTimeDelta * 0.1f;
         v = _mm_and_ps(v, nonzero);
         v = _mm_and_ps(v, _mm_cmpneq_ps(length, DirectX_g_XMInfinity));
         length = _mm_and_ps(length, _mm_cmpneq_ps(length, DirectX_g_XMInfinity));
         float magnitude = _mm_cvtss_f32(length);
         if (magnitude > threshold) {
-          float fmaxDelta = (*reinterpret_cast<const MovementStateMethods *const *>(arData.pState))
-                            ->GetMaxSpeed(arData.pState) *
-                        0.033f * arData.fDeltaTime;
+          float fmaxDelta = (*reinterpret_cast<const MovementStateMethods *const *>(arData.rMovementState))
+                            ->GetMaxSpeed(arData.rMovementState) *
+                        0.033f * arData.fTimeDelta;
           if (!(magnitude < fmaxDelta))
             magnitude = fmaxDelta;
           v = _mm_mul_ps(v, _mm_set1_ps(magnitude));
           float vY = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55));
           float vX = _mm_cvtss_f32(v);
           v = _mm_shuffle_ps(v, v, 0xaa);
-          arReturnTweenerData.offset.x = vX;
-          arReturnTweenerData.offset.z = _mm_cvtss_f32(v);
-          arReturnTweenerData.offset.y = vY;
+          arReturnTweenerData.DeltaVector.x = vX;
+          arReturnTweenerData.DeltaVector.z = _mm_cvtss_f32(v);
+          arReturnTweenerData.DeltaVector.y = vY;
         }
       }
       status = PFSR_CONTINUE;
-      if (spAnimationAtEndParameter && arData.pContext) {
-        IMovementSelectIdle *query = arData.pContext->GetInterface(IMovementSelectIdle_TypeString);
+      if (spAnimationAtEndParameter && arData.pRegisterInterface) {
+        IMovementSelectIdle *query = arData.pRegisterInterface->GetInterface(IMovementSelectIdle_TypeString);
         if (query) {
-          float speed = IMovementState_DenormalizeSpeed(arData.pState, fsyncSpeedSpeedC);
+          float speed = IMovementState_DenormalizeSpeed(arData.rMovementState, fsyncSpeedSpeedC);
           union {
             float result;
             unsigned bits;
           } projection;
           // Start with the largest finite float in case the query leaves the result untouched.
           projection.bits = 0x7f7fffff;
-          query->ProjectToEnd(speed, arReturnPlannerData.distanceToParameter,
+          query->ProjectToEnd(speed, arReturnPlannerData.fDistanceUntilAction,
                               &spAnimationAtEndParameter->fEndParameter, projection.result);
           if (projection.result < FLT_MAX) {
             __m128 delta =
-                _mm_mul_ps(_mm_set1_ps((projection.result - speed) * arData.fDeltaTime), movementDirection);
+                _mm_mul_ps(_mm_set1_ps((projection.result - speed) * arData.fTimeDelta), movementDirection);
             float deltaY = _mm_cvtss_f32(_mm_shuffle_ps(delta, delta, 0x55));
-            arReturnTweenerData.offset.x += _mm_cvtss_f32(delta);
+            arReturnTweenerData.DeltaVector.x += _mm_cvtss_f32(delta);
             delta = _mm_shuffle_ps(delta, delta, 0xaa);
-            arReturnTweenerData.offset.z += _mm_cvtss_f32(delta);
-            arReturnTweenerData.offset.y += deltaY;
+            arReturnTweenerData.DeltaVector.z += _mm_cvtss_f32(delta);
+            arReturnTweenerData.DeltaVector.y += deltaY;
           }
         }
       }

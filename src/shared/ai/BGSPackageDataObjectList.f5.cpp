@@ -181,12 +181,12 @@ class TESBoundObject;
 template <class T>
 class NiPointer {
 public:
-    NiPointer() : pointer(0) {}
-    ~NiPointer() { if (pointer) pointer->DecRefCount(); }
-    bool operator==(const NiPointer& other) const { return pointer == other.pointer; }
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
+    bool operator==(const NiPointer& other) const { return m_pObject == other.m_pObject; }
 
 private:
-    T* pointer;
+    T* m_pObject;
 };
 
 template <unsigned int IndexBits, unsigned int AgeBits>

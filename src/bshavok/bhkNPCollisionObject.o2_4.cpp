@@ -95,25 +95,25 @@ struct ChunkWriterVtable
 struct ChunkWriter
 {
     ChunkWriterVtable* m_pVtable;  // +0x00
-    unsigned long long m_uiOffset; // +0x08
+    unsigned long long m_uiAbsoluteCurrentPos; // +0x08
 };
 
 // The record that carries the writer.  src: reasoned name
 struct ChunkRecord
 {
     char pad0[8];
-    unsigned int m_uiField08;   // +0x08
+    unsigned int m_BSStreamHeader_uiVersion;   // +0x08
     char pad0C[0x38C];
-    ChunkWriter* m_pWriter;     // +0x398
+    ChunkWriter* m_pkIstr;     // +0x398
 };
 
 // The chunk data being written.  src: reasoned name
 struct Chunk
 {
     char pad0[0x18];
-    unsigned short m_usFlags18;  // +0x18
+    unsigned short m_uFlags;  // +0x18
     char pad1A[0x0E];
-    unsigned int m_uiField28;    // +0x28
+    unsigned int uiSystemBodyIdx;    // +0x28
 };
 
 void NiCollisionObject_LoadBinary(void* aChunk, ChunkRecord* aRecord);
@@ -125,45 +125,45 @@ void bhkNPCollisionObject_LoadBinary(Chunk* aChunk, ChunkRecord* arStream)
 {
     NiCollisionObject_LoadBinary(aChunk, arStream);
 
-    ChunkWriter* writer = arStream->m_pWriter;
-    writer->m_uiOffset += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + 0x18, 2);
+    ChunkWriter* writer = arStream->m_pkIstr;
+    writer->m_uiAbsoluteCurrentPos += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + 0x18, 2);
 
-    if (arStream->m_uiField08 < 0x78)
+    if (arStream->m_BSStreamHeader_uiVersion < 0x78)
         NiStream_ReadLinkID(arStream);
-    aChunk->m_usFlags18 |= 0x80;
+    aChunk->m_uFlags |= 0x80;
     NiStream_ReadLinkID(arStream);
 
-    writer = arStream->m_pWriter;
-    writer->m_uiOffset += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + 0x28, 4);
+    writer = arStream->m_pkIstr;
+    writer->m_uiAbsoluteCurrentPos += writer->m_pVtable->m_pWrite(writer, (char*)aChunk + 0x28, 4);
 }
 
 // @f4 0x141d7e9d0  bshavok/bhkNPCollisionObject.cpp:191
 // An object whose flags live at offset 0x108.
 struct FlagValue {
     uint64_t reserved[33];   // 0x00 .. 0x107
-    volatile uint64_t flags; // 0x108
+    volatile uint64_t m_uFlags; // 0x108
 };
 
 // Reference-counted object: vtable at 0, count at 8.
 struct RefObject {
     virtual void First();
     virtual void DeleteThis();
-    volatile long refCount;  // 0x08
+    volatile long m_uiRefCount;  // 0x08
 };
 
 // First argument: owns a flags object at 0x10 and a reference at 0x20.
 struct FlagOwner {
     uint64_t reserved0;      // 0x00
     uint64_t reserved1;      // 0x08
-    FlagValue* flagValue;    // 0x10
+    FlagValue* m_pkSceneObject;    // 0x10
     uint64_t reserved2;      // 0x18
-    RefObject* refPtr;       // 0x20
+    RefObject* spSystem;       // 0x20
 };
 
 // Second argument: has a 32-bit count at offset 8.
 struct Counted {
     uint64_t reserved0;      // 0x00
-    uint32_t count;          // 0x08
+    uint32_t m_BSStreamHeader_uiVersion;          // 0x08
 };
 
 void NiCollisionObject_LinkObject(void* obj);
@@ -174,25 +174,25 @@ RefObject* NiStream_GetObjectFromLinkID(void* obj);
 void bhkNPCollisionObject_LinkObject(FlagOwner* owner, Counted* counted) {
     NiCollisionObject_LinkObject(owner);
 
-    FlagValue* apObject = owner->flagValue;
+    FlagValue* apObject = owner->m_pkSceneObject;
     if (apObject) {
-        uint64_t flags = apObject->flags;
-        apObject->flags = (flags & ~0x10ull) | 6ull;
+        uint64_t flags = apObject->m_uFlags;
+        apObject->m_uFlags = (flags & ~0x10ull) | 6ull;
     }
 
-    if (counted->count < 0x78u) {
+    if (counted->m_BSStreamHeader_uiVersion < 0x78u) {
         NiStream_GetObjectFromLinkID(counted);
     }
     RefObject* newValue = NiStream_GetObjectFromLinkID(counted);
 
-    RefObject* oldValue = owner->refPtr;
+    RefObject* oldValue = owner->spSystem;
     if (oldValue != newValue) {
         if (newValue) {
-            _InterlockedIncrement(&newValue->refCount);
+            _InterlockedIncrement(&newValue->m_uiRefCount);
         }
-        owner->refPtr = newValue;
+        owner->spSystem = newValue;
         if (oldValue) {
-            long remaining = _InterlockedDecrement(&oldValue->refCount);
+            long remaining = _InterlockedDecrement(&oldValue->m_uiRefCount);
             if (remaining == 0) {
                 oldValue->DeleteThis();
             }
@@ -216,9 +216,9 @@ struct EventTarget {
 struct EventForwarder {
     const void* dispatch;
     void* context;
-    EventTarget* primaryTarget;
+    EventTarget* m_pkSceneObject;
     void* handlerState;
-    EventTarget* secondaryTarget;
+    EventTarget* spSystem;
 
     bool NiCollisionObject_RegisterStreamables(const Event*);
     void bhkNPCollisionObject_RegisterStreamables(const Event*);
@@ -227,7 +227,7 @@ struct EventForwarder {
 void EventForwarder::bhkNPCollisionObject_RegisterStreamables(const Event* arStream)
 {
     if (NiCollisionObject_RegisterStreamables(arStream)) {
-        EventTarget* target = secondaryTarget;
+        EventTarget* target = spSystem;
         if (target) {
             target->dispatch->onEvent(target, arStream);
         }
@@ -351,10 +351,10 @@ bhkNPCollisionObject* bhkNPCollisionObject_CreateObject()
 namespace ns_bhkNPCollisionObject_ForceNoSync {
 struct ForceNoSyncArgs
 {
-    float unk00;
-    void* unk08;
+    float fTime;
+    void* pCamera;
     void* unk10;
-    unsigned int unk18;
+    unsigned int FadeNodeDepth;
 };
 
 class bhkNPCollisionObject
@@ -406,19 +406,19 @@ public:
     void ForceNoSync();
 
     unsigned long long unk08;
-    unsigned long long unk10;
-    unsigned short flags;
+    unsigned long long m_pkSceneObject;
+    unsigned short m_uFlags;
 };
 
 // src: PC_PDB_2019 0x141d7ef70
 void bhkNPCollisionObject::ForceNoSync()
 {
-    flags |= 0xc0;
+    m_uFlags |= 0xc0;
     ForceNoSyncArgs ud = { 0.0f, 0, 0, 0 };
     UpdateWorldData(&ud);
-    flags &= 0xffbf;
-    bool synced = (flags >> 11) & 1;
-    unsigned short* p = &flags;
+    m_uFlags &= 0xffbf;
+    bool synced = (m_uFlags >> 11) & 1;
+    unsigned short* p = &m_uFlags;
     if (synced)
         *p |= 0x80;
     else

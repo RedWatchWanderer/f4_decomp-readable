@@ -63,9 +63,9 @@ struct RACE_DATA {
 
 class ActorValueInfo : public TESForm {
 public:
-  char nameAndDescription[40], modifiedCallback[32], formEditorID[16];
+  char nameAndDescription[40], pModifiedCallback[32], cFormEditorID[16];
   const ActorValueInfo *pDependentActorValues[15];
-  char derivationFunction[32];
+  char pDerivationFunction[32];
   const char *sEnumNames[10];
   BSFixedString strAbbreviation;
   int iOldActorValue;

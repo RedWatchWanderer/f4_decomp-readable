@@ -20,11 +20,11 @@ namespace ns_BGSSynchronizedAnimationInstance_GetAnimTransformForCharacter {
 
 class NiMatrix3 {
 public:
-  float entry[3][4];
+  float m_pEntry[3][4];
 };
 class NiQuaternion {
 public:
-  float w, x, y, z;
+  float m_fW, m_fX, m_fY, m_fZ;
   void ToRotation(NiMatrix3 &rot) const throw();
 };
 class NiTransform {
@@ -59,16 +59,16 @@ public:
 };
 template <class T> class BSTSmartPointer {
 public:
-  BSTSmartPointer() throw() : ptr(0) {}
+  BSTSmartPointer() throw() : pPtr(0) {}
   ~BSTSmartPointer() throw() {
-    T *object = ptr;
+    T *object = pPtr;
     if (object) {
       if (_InterlockedDecrement(&object->refCount) == 0)
         delete object;
     }
   }
-  operator T *() const throw() { return ptr; }
-  T *ptr;
+  operator T *() const throw() { return pPtr; }
+  T *pPtr;
 };
 
 class IAnimationGraphManagerHolder {
@@ -195,8 +195,8 @@ bool SumAnimationDataToTime(const BSScrapArray<UtilsClipData> &arClipData, float
 
 namespace {
 struct GetAnimTimeFunctor {
-  const BSFixedString &animName;
-  BSScrapArray<AnimationSystemUtils::UtilsClipData> &clipData;
+  const BSFixedString &AnimationName;
+  BSScrapArray<AnimationSystemUtils::UtilsClipData> &ClipData;
 };
 } // namespace
 
@@ -205,9 +205,9 @@ extern void BSAnimationGraphManager_VisitActiveGraph_GetAnimTimeFunctor(const BS
 
 struct CharacterData {
   char pad[0x108];
-  BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+  BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRefr;
   char pad10c[0x128 - 0x10c];
-  BSFixedString strAnimName;
+  BSFixedString AnimationName;
 };
 
 class BGSSynchronizedAnimationInstance {
@@ -221,7 +221,7 @@ bool BGSSynchronizedAnimationInstance::GetAnimTransformForCharacter(CharacterDat
                                                                      float &afAnimTime) const {
   bool bresult = false;
   NiPointer<TESObjectREFR> spref;
-  BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(apCharData->hRef, spref);
+  BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(apCharData->hRefr, spref);
   if (spref) {
     Actor *pactor = spref->cFormType == ACHR_ID ? static_cast<Actor *>(spref.m_pObject) : 0;
     if (pactor) {
@@ -229,10 +229,10 @@ bool BGSSynchronizedAnimationInstance::GetAnimTransformForCharacter(CharacterDat
       BSTSmartPointer<BSAnimationGraphManager> spgraphManager;
       pactor->GetAnimationGraphManagerImpl(spgraphManager);
       if (spgraphManager) {
-        GetAnimTimeFunctor getTimeFunc = {apCharData->strAnimName, allClipData};
+        GetAnimTimeFunctor getTimeFunc = {apCharData->AnimationName, allClipData};
         AnimationSystemUtils::VisithkbGraphFunctor<GetAnimTimeFunctor> myhkbVisitor = {getTimeFunc};
         BSAnimationGraphManager_VisitActiveGraph_GetAnimTimeFunctor(spgraphManager, myhkbVisitor);
-        if (allClipData.size == 1 && apCharData->strAnimName.QLength()) {
+        if (allClipData.size == 1 && apCharData->AnimationName.QLength()) {
           NiQuaternion animTotalRotationQ;
           AnimationSystemUtils::SumAnimationDataToTime(allClipData, allClipData[0].fLocalTime,
                                                        arAnimTransform.m_Translate, animTotalRotationQ);

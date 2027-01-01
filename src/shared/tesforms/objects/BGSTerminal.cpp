@@ -121,16 +121,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int BGSTerminal_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -149,13 +149,13 @@ struct AllocatorCallback {
 
 // Owner keeps a validity flag and the callback object.  src: reasoned name
 struct Owner {
-    bool* flag;
-    AllocatorCallback* callback;
+    bool* bres;
+    AllocatorCallback* __this;
 };
 
 int BGSTerminal_lambda_8070c6ed_operator_call(Owner* self, void* unused, void* arg) {
     if (arg) {
-        *self->flag &= self->callback->test(arg);
+        *self->bres &= self->__this->test(arg);
     }
     return 1;
 }
@@ -163,8 +163,8 @@ int BGSTerminal_lambda_8070c6ed_operator_call(Owner* self, void* unused, void* a
 // @f4 0x140306ec0  shared/tesforms/objects/BGSTerminal.cpp:617
 namespace ns_BGSTerminal_BodyTextItem_ctor {
 struct BodyTextItem {
-    void* p0;
-    void* p8;
+    void* ItemText;
+    void* Conditions;
 };
 
 void BSFixedStringCS_ctor_2(BodyTextItem* a);
@@ -175,8 +175,8 @@ void TESCondition_Copy(void* dst, void* src, int flag);
 BodyTextItem* BGSTerminal_BodyTextItem_ctor(BodyTextItem* a, BodyTextItem* arSourceItem)
 {
     BSFixedStringCS_ctor_2(a);
-    TESCondition_ctor(&a->p8);
-    TESCondition_Copy(&a->p8, &arSourceItem->p8, 0);
+    TESCondition_ctor(&a->Conditions);
+    TESCondition_Copy(&a->Conditions, &arSourceItem->Conditions, 0);
     return a;
 }
 }   // namespace ns_BGSTerminal_BodyTextItem_ctor
@@ -187,22 +187,22 @@ extern "C" void BGSLocalizedString_ctor(void* self);
 extern "C" void TESCondition_ctor(void* self);
 
 struct MenuItem {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t ItemText;
+    uint64_t ResponseText;
+    uint64_t unSelectionResult;
     uint8_t unk18[8];
-    uint16_t unk20;
-    uint8_t unk22;
+    uint16_t usID;
+    uint8_t ucFlags;
 };
 
 extern "C" MenuItem* BGSTerminal_MenuItem_ctor(MenuItem* self)
 {
     BGSLocalizedString_ctor(self);
-    BGSLocalizedString_ctor(&self->unk08);
+    BGSLocalizedString_ctor(&self->ResponseText);
     TESCondition_ctor(&self->unk18);
-    self->unk22 = 4;
-    self->unk20 = 0xFFFF;
-    self->unk10 = 0;
+    self->ucFlags = 4;
+    self->usID = 0xFFFF;
+    self->unSelectionResult = 0;
     return self;
 }
 }   // namespace ns_BGSTerminal_MenuItem_ctor
@@ -219,7 +219,7 @@ struct MenuItem
 {
 	char pad00[0x8];
 	BGSLocalizedString k8;
-	TESCondition k18;
+	TESCondition Conditions;
 };
 void BGSTerminal_MenuItem_ClearExistingResult(MenuItem* apThis);
 void TESCondition_dtor(void* apThis);
@@ -228,7 +228,7 @@ void BSFixedStringCS_dtor(void* apThis);
 void BGSTerminal_MenuItem_dtor(MenuItem* apThis)
 {
 	BGSTerminal_MenuItem_ClearExistingResult(apThis);
-	TESCondition_dtor(&apThis->k18);
+	TESCondition_dtor(&apThis->Conditions);
 	BSFixedStringCS_dtor(&apThis->k8);
 	BSFixedStringCS_dtor(apThis);
 }
@@ -265,7 +265,7 @@ struct TESTexture
 
 struct TextPayload
 {
-    uintptr_t text;
+    uintptr_t pData;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -283,20 +283,20 @@ struct MenuItem
         TextPayload* text;
         TESTexture* object;
         void* pointer;
-    } data;
-    uintptr_t auxiliary;
-    uint16_t type;
-    uint8_t ownership;
+    } unSelectionResult;
+    uintptr_t Conditions;
+    uint16_t usID;
+    uint8_t ucFlags;
 
     void BGSTerminal_MenuItem_ClearExistingResult();
 };
 
 void MenuItem::BGSTerminal_MenuItem_ClearExistingResult()
 {
-    const uint8_t flags = ownership;
+    const uint8_t flags = ucFlags;
     if (flags & 8)
     {
-        TextPayload* text = data.text;
+        TextPayload* text = unSelectionResult.text;
         if (text)
         {
             BSFixedStringCS_dtor(text);
@@ -304,18 +304,18 @@ void MenuItem::BGSTerminal_MenuItem_ClearExistingResult()
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, text, false);
         }
-        data.text = 0;
+        unSelectionResult.text = 0;
         return;
     }
     if (flags & 0x10)
     {
-        TESTexture* object = data.object;
+        TESTexture* object = unSelectionResult.object;
         if (object)
             delete object;
-        data.object = 0;
+        unSelectionResult.object = 0;
         return;
     }
-    data.pointer = 0;
+    unSelectionResult.pointer = 0;
 }
 }   // namespace ns_BGSTerminal_MenuItem_ClearExistingResult
 
@@ -379,7 +379,7 @@ struct MenuItem
     void BGSTerminal_MenuItem_LoadDisplayResultString(void* source);
 
     char unk00[0x10];
-    BGSTerminal* helper;   // 10
+    BGSTerminal* unSelectionResult;   // 10
     char unk18[0x22 - 0x18];
     uint8_t flag0 : 1;         // 22
     uint8_t flag1 : 1;
@@ -391,8 +391,8 @@ struct MenuItem
 void MenuItem::BGSTerminal_MenuItem_LoadDisplayResultString(void* arFile)
 {
     void* block = BGSTerminal::operator new(sizeof(BGSTerminal));
-    helper = block ? BGSLocalizedString_ctor((BGSTerminal*)block) : 0;
-    helper->BGSLocalizedString_LoadChunk(arFile);
+    unSelectionResult = block ? BGSLocalizedString_ctor((BGSTerminal*)block) : 0;
+    unSelectionResult->BGSLocalizedString_LoadChunk(arFile);
     flag2 = 0;
     hasHelper = 1;
     mode = 0;
@@ -469,10 +469,10 @@ struct BGSTerminal : LocalTESFurniture
 {
     BGSTerminal* BGSTerminal_ctor();
 
-    TerminalArray bodyText;          // 1A0
-    TerminalArray menuItems;         // 1B8
-    BGSLocalizedString headerText;   // 1D0
-    BGSLocalizedString welcomeText;  // 1D8
+    TerminalArray BodyTextItemA;          // 1A0
+    TerminalArray MenuItemA;         // 1B8
+    BGSLocalizedString HeaderTextOverride;   // 1D0
+    BGSLocalizedString WelcomeText;  // 1D8
 };
 
 BGSTerminal* BGSTerminal::BGSTerminal_ctor()
@@ -488,10 +488,10 @@ BGSTerminal* BGSTerminal::BGSTerminal_ctor()
     propertySheetVftable = BGSTerminal_vftable_BGSPropertySheet;
     forcedLocVftable = BGSTerminal_vftable_BGSForcedLocRefType;
     nativeTermVftable = BGSTerminal_vftable_BGSNativeTerminalForm;
-    bodyText.Construct();
-    menuItems.Construct();
-    headerText.Construct();
-    welcomeText.Construct();
+    BodyTextItemA.Construct();
+    MenuItemA.Construct();
+    HeaderTextOverride.Construct();
+    WelcomeText.Construct();
     formType = 0x37;
     TESFurniture_InitializeData(this);
     return this;
@@ -573,8 +573,8 @@ public:
 
     virtual void ClearData();
 
-    BSTArray<BodyText> kBodyTexts;      // 0x1a0
-    BSTArray<MenuItem> kMenuItems;      // 0x1b8
+    BSTArray<BodyText> BodyTextItemA;      // 0x1a0
+    BSTArray<MenuItem> MenuItemA;      // 0x1b8
 };
 
 // Clears the furniture data, then destroys the body texts and the menu items and frees both arrays.
@@ -582,7 +582,7 @@ public:
 void BGSTerminal::ClearData()
 {
     TESFurniture::ClearData();
-    BSTArray<BodyText>& rTexts = kBodyTexts;
+    BSTArray<BodyText>& rTexts = BodyTextItemA;
     if (rTexts.data)
     {
         BodyText* pText = static_cast<BodyText*>(rTexts.data);
@@ -595,7 +595,7 @@ void BGSTerminal::ClearData()
         rTexts.Deallocate();
         rTexts.size = 0;
     }
-    BSTArray<MenuItem>& rItems = kMenuItems;
+    BSTArray<MenuItem>& rItems = MenuItemA;
     if (rItems.data)
     {
         MenuItem* pItem = static_cast<MenuItem*>(rItems.data);
@@ -623,9 +623,9 @@ struct Entry
 
 struct Functor
 {
-    BGSTerminal* self;
-    void* a;
-    int* b;
+    BGSTerminal* __this;
+    void* itempint;
+    int* iindex;
 };
 
 void TESFurniture_InitItemImpl(BGSTerminal* self) throw();
@@ -646,7 +646,7 @@ struct BGSTerminal
     uint32_t pad1ac;
     uint32_t BodyTextItemA_iSize;                 // 0x1b0
     char pad1b4[4];
-    char table[8];                  // 0x1b8
+    char MenuItemA_pBuffer[8];                  // 0x1b8
 
     bool IsDeleted() const { return (iFormFlags >> 3) & 1; }
     Entry* begin() { return BodyTextItemA_iSize == 0 ? 0 : BodyTextItemA_pBuffer; }
@@ -666,7 +666,7 @@ void BGSTerminal::BGSTerminal_InitItemImpl()
     char itempint[8];
     int iindex = 0;
     Functor functor = { this, itempint, &iindex };
-    BSTArray_ForEach_lambda_9ea1470d(table, &functor);
+    BSTArray_ForEach_lambda_9ea1470d(MenuItemA_pBuffer, &functor);
     SetDwordBitAt17CMask40000000((uint32_t*)this, true);
     SetDwordBitAt10Mask8((uint32_t*)this, true);
 }
@@ -784,23 +784,23 @@ class TESBoundObject;
 // src: BGSTerminal virtual slot 64 (Activate).
 
 
-class FixedStringBuffer260
+class BSStaticStringT_260
 {
 public:
     char buffer[0x108];
-    const char* text;
+    const char* pString;
     uint32_t length;
 
-    FixedStringBuffer260() : text(0), length(0) {}
-    const char* c_str() const { return text ? text : ""; }
+    BSStaticStringT_260() : pString(0), length(0) {}
+    const char* c_str() const { return pString ? pString : ""; }
 };
 
-int FormatFixedString260(FixedStringBuffer260* out, const char* format, ...);
+int FormatFixedString260(BSStaticStringT_260* out, const char* format, ...);
 
 class ObjectRefHandle
 {
 public:
-    uint32_t handle;
+    uint32_t iBits;
     ObjectRefHandle() {}
 };
 
@@ -883,7 +883,7 @@ class PlayerData_BGSTerminal_Activate
 {
 public:
     uint8_t pad00[0x300];
-    ProcessLists_AIProcess_GetOccupiedFurniture* lists;
+    ProcessLists_AIProcess_GetOccupiedFurniture* pCurrentProcess;
     uint8_t pad308[0xbc0 - 0x308];
     uint32_t state;
 
@@ -917,7 +917,7 @@ void* TESObjectREFR_GetHandle(TESObjectREFR* ref, uint32_t* out);
 bool Actor_HasObjects(Actor_BGSTerminal_Activate* actor, TESKey* form, void* a, int b, int c, uint32_t* out);
 void REFR_LOCK_SetLocked(void* menu, void* a);
 void TESObjectREFR_AddLockChange(TESObjectREFR* ref);
-void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(FixedStringBuffer260* out, const char* text, void* a);
+void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(BSStaticStringT_260* out, const char* text, void* a);
 bool GamePlayFormulas_CanHackGateCheck(int state);
 bool TESObjectREFR_GetHasOwner(TESObjectREFR* ref);
 int ProcessLists_RequestHighestDetectionLevelAgainstActor(void* a, PlayerData_BGSTerminal_Activate* b, uint32_t* out);
@@ -948,7 +948,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
         {
             pPlayer_2->state = 0;
             SitWaitMenu_OnExitFurniture();
-            ProcessLists_AIProcess_GetOccupiedFurniture* lists = pPlayer_2->lists;
+            ProcessLists_AIProcess_GetOccupiedFurniture* lists = pPlayer_2->pCurrentProcess;
             ObjectRefHandle handle(lists ? ObjectRefHandle(lists->GetHandle_AIProcess_GetOccupiedFurniture()) : ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull));
             TESObjectREFR* spoccupiedFurniture = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, spoccupiedFurniture);
@@ -998,7 +998,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
                 {
                     if (state != 5)
                     {
-                        FixedStringBuffer260 message;
+                        BSStaticStringT_260 message;
                         if (known)
                             BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&message, sTerminalLockout_uValue_str, 0);
                         else if (plock->pKey)
@@ -1116,19 +1116,19 @@ int BGSTerminal_lambda_a0639c8d_operator_call(Target** slot)
 namespace ns_GetComponentsTERM {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
-struct Object;
+struct TESForm;
 
-struct Object
+struct TESForm
 {
     uint8_t pad0[0x1a];
-    unsigned char m1a; // +0x1a
+    unsigned char cFormType; // +0x1a
 };
 
-int TESForm_GetFormComponentFromForm(Object*, int, int);
+int TESForm_GetFormComponentFromForm(TESForm*, int, int);
 
-int GetComponentsTERM(Object* apForm, int auiType)
+int GetComponentsTERM(TESForm* apForm, int auiType)
 {
-    if ((apForm != 0 && apForm->m1a == 0x37) && auiType != 0x43534443)
+    if ((apForm != 0 && apForm->cFormType == 0x37) && auiType != 0x43534443)
     {
         return TESForm_GetFormComponentFromForm(apForm, 0x2a, auiType);
     }
@@ -1146,7 +1146,7 @@ struct Member {
 };
 
 // An object with a member at +0x08.  src: reasoned name
-struct Holder {
+struct BGSTerminal_BodyTextItem {
     char unknown000[8];
     Member member;
 };
@@ -1154,7 +1154,7 @@ struct Holder {
 void TESCondition_InitItem(Member* member, Item* item);
 
 // Hands the captured item to the holder's member; always continues.
-int BGSTerminal_lambda_e5e91d2c_operator_call(Item* const* item, Holder* arItem)
+int BGSTerminal_lambda_e5e91d2c_operator_call(Item* const* item, BGSTerminal_BodyTextItem* arItem)
 {
     TESCondition_InitItem(&arItem->member, *item);
     return BSContainer::Continue;
@@ -1422,9 +1422,9 @@ public:
 // The values every menu item is resolved against.  src: reasoned name
 struct MenuItemInitContext
 {
-    TESForm* owner;
-    unsigned int* formID;
-    unsigned int* count;
+    TESForm* __this;
+    unsigned int* itempint;
+    unsigned int* iindex;
 };
 
 // The menu items of a terminal.  src: PC_PDB_2019 0x140309500 (AddUninitialized)
@@ -1445,13 +1445,13 @@ uint32_t BSTArray_ForEach_lambda_9ea1470d(BGSTerminal_MenuItemArray& aItems, Men
     BGSTerminal::MenuItem* item = aItems.begin();
     BGSTerminal::MenuItem* last = aItems.end();
     for (; item != last; ++item) {
-        if (!(item->flags & 4) || TESForm::InitItemT(item->submenu, *functor.formID, functor.owner)) {
+        if (!(item->flags & 4) || TESForm::InitItemT(item->submenu, *functor.itempint, functor.__this)) {
             if (item->flags & 0x20) {
-                TESForm::InitItemT(item->note, *functor.formID, functor.owner);
+                TESForm::InitItemT(item->note, *functor.itempint, functor.__this);
             }
         }
-        item->conditions.InitItem(functor.owner);
-        ++*functor.count;
+        item->conditions.InitItem(functor.__this);
+        ++*functor.iindex;
     }
     return BSContainer::Continue;
 }
@@ -1465,23 +1465,23 @@ struct Element
     uint8_t unknown008[0x8];
 };
 
-struct ElementArray
+struct BSTArray_BGSTerminal_BodyTextItem
 {
-    Element* begin;
+    Element* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 void TESCondition_InitItem(void* field, void* value);
 
-uint32_t BSTArray_ForEach_lambda_e5e91d2c(ElementArray* array, void* const* functor)
+uint32_t BSTArray_ForEach_lambda_e5e91d2c(BSTArray_BGSTerminal_BodyTextItem* array, void* const* functor)
 {
-    uint32_t count = array->count;
+    uint32_t count = array->iSize;
     Element* last = 0;
     Element* first = 0;
     if (count != 0)
     {
-        first = array->begin;
+        first = array->pBuffer;
         last = first + count;
     }
     for (Element* element = first; element != last; ++element)
@@ -1594,8 +1594,8 @@ struct TESCondition {
 };
 
 struct BodyTextItem {
-    uint64_t unk00;  // 00
-    TESCondition part;  // 08
+    uint64_t ItemText;  // 00
+    TESCondition Conditions;  // 08
 
     void BGSLocalizedString_ctor();
     BodyTextItem* BGSTerminal_BodyTextItem_ctor_2();
@@ -1604,14 +1604,14 @@ struct BodyTextItem {
 BodyTextItem* BodyTextItem::BGSTerminal_BodyTextItem_ctor_2()
 {
     BGSLocalizedString_ctor();
-    part.TESCondition_ctor();
+    Conditions.TESCondition_ctor();
     return this;
 }
 }   // namespace ns_BGSTerminal_BodyTextItem_ctor_2
 
 // @f4 0x140308e60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor {
-struct BSTArray_BodyTextItem { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_BGSTerminal_BodyTextItem { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
 
 void TESCondition_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
@@ -1619,7 +1619,7 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArrayBase_dtor(uint64_t);
 void BSTArrayHeapAllocator_dtor(uint64_t);
 
-void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(BSTArray_BodyTextItem* self)
+void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(BSTArray_BGSTerminal_BodyTextItem* self)
 
 {
   int64_t value1;
@@ -1662,18 +1662,18 @@ void BGSTerminal_MenuItem_ClearExistingResult(void* element) throw();
 void TESCondition_dtor(void* member) throw();
 void BSFixedStringCS_dtor(void* member) throw();
 
-struct Element
+struct BGSTerminal_MenuItem
 {
-    ~Element() throw()
+    ~BGSTerminal_MenuItem() throw()
     {
         BGSTerminal_MenuItem_ClearExistingResult(this);
         TESCondition_dtor(&member18);
-        BSFixedStringCS_dtor(&member08);
-        BSFixedStringCS_dtor(&member00);
+        BSFixedStringCS_dtor(&ResponseText);
+        BSFixedStringCS_dtor(&ItemText);
     }
 
-    void* member00;         // 0x00
-    void* member08;         // 0x08
+    void* ItemText;         // 0x00
+    void* ResponseText;         // 0x08
     char pad10[8];
     char member18[0x10];    // 0x18
 };
@@ -1686,7 +1686,7 @@ public:
 
 Outer_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_dtor::~Outer_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_dtor() throw()
 {
-    Element* items = (Element*)data;
+    BGSTerminal_MenuItem* items = (BGSTerminal_MenuItem*)data;
     if (items)
     {
         uint32_t count = size;
@@ -1695,7 +1695,7 @@ Outer_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_dtor::~Outer_BSTArray_
             uint64_t n = count;
             do
             {
-                items->~Element();
+                items->~BGSTerminal_MenuItem();
                 ++items;
                 --n;
             } while (n != 0);
@@ -1758,8 +1758,8 @@ void TESCondition_dtor(void* member);
 
 // A named entry: the name, then its data.
 struct BodyTextItem {
-    FixedString name;  // 00
-    char data[8];               // 08
+    FixedString ItemText;  // 00
+    char Conditions[8];               // 08
 
     void BGSTerminal_BodyTextItem_dtor();
 };
@@ -1767,8 +1767,8 @@ struct BodyTextItem {
 // Destructor: destroy the data, then the name.
 void BodyTextItem::BGSTerminal_BodyTextItem_dtor()
 {
-    TESCondition_dtor(data);
-    BSFixedStringCS_dtor(&name);
+    TESCondition_dtor(Conditions);
+    BSFixedStringCS_dtor(&ItemText);
 }
 }   // namespace ns_BGSTerminal_BodyTextItem_dtor
 
@@ -1986,9 +1986,9 @@ struct Elem {
     uint8_t m_o8[8];
 };
 
-struct LocalS1 {
-    Elem* m_o0;
-    uint32_t m_o8;
+struct BSTArray_BGSTerminal_BodyTextItem {
+    Elem* pBuffer;
+    uint32_t iAllocSize;
     uint8_t m_oc[4];
     uint8_t m_o10;
 };
@@ -2004,14 +2004,14 @@ extern uint32_t BSTArrayBase_AddUninitialized(void*, void*, uint32_t, uint32_t);
 extern void BGSLocalizedString_ctor(void*);
 extern void TESCondition_ctor(void*);
 
-uint32_t BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Add(LocalS1* self) {
+uint32_t BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Add(BSTArray_BGSTerminal_BodyTextItem* self) {
     BSTArrayAllocatorFunctor functor;
     functor.m_o0 = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.m_o8 = self;
-    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->m_o10, &functor, self->m_o8, 0x10);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(&self->m_o10, &functor, self->iAllocSize, 0x10);
     functor.m_o0 = &BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != (uint32_t)-1) {
-        Elem* e = &self->m_o0[iindex];
+        Elem* e = &self->pBuffer[iindex];
         if (e) {
             BGSLocalizedString_ctor(e);
             TESCondition_ctor(e->m_o8);
@@ -2121,13 +2121,13 @@ uint32_t BGSTerminal_MenuItemArray::AddUninitialized()
 
 // @f4 0x140309540  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear {
-struct BSTArray_BodyTextItem { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_BGSTerminal_BodyTextItem { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
 
 void TESCondition_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(BSTArray_BodyTextItem* self,char abFreeMemory)
+void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTerminal_BodyTextItem* self,char abFreeMemory)
 
 {
   int64_t value1;
@@ -2155,14 +2155,14 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(BSTArray_Body
 
 // @f4 0x1403095c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear {
-struct BSTArray_MenuItem { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
+struct BSTArray_BGSTerminal_MenuItem { void* pBuffer; char pad08[0x8]; unsigned int iSize; };   // the members used here
 
 void BGSTerminal_MenuItem_ClearExistingResult(uint64_t);
 void TESCondition_dtor(uint64_t);
 void BSFixedStringCS_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
-void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_MenuItem* self,char abFreeMemory)
+void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTerminal_MenuItem* self,char abFreeMemory)
 
 {
   int64_t value1;
@@ -2193,7 +2193,7 @@ void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_MenuItem
 // @f4 0x140309660  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BodyTextItem {
 class BGSLocalizedString {
-    const char* data;
+    const char* StringData;
 };
 extern void BGSLocalizedString_ctor(BGSLocalizedString* text) throw();
 extern void TESCondition_ctor(TESCondition* conditions) throw();
@@ -2231,45 +2231,45 @@ void BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>::ConstructDefaul
 // @f4 0x1403096b0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_MenuItem {
 struct KeyA {
-    uint64_t unk00;
+    uint64_t StringData;
 };
 
 struct KeyB {
-    uint64_t unk00;
+    uint64_t StringData;
 };
 
 struct Name {
-    uint64_t unk00;
+    uint64_t pHead;
 };
 
-struct Slot {
-    KeyA first;
-    KeyB second;
-    void* handle;
-    Name name;
-    uint16_t id;
-    uint8_t kind;
+struct BGSTerminal_MenuItem {
+    KeyA ItemText;
+    KeyB ResponseText;
+    void* unSelectionResult;
+    Name Conditions;
+    uint16_t usID;
+    uint8_t ucFlags;
 };
 
-struct SlotTable {
-    Slot* slots;
+struct BSTArray_BGSTerminal_MenuItem {
+    BGSTerminal_MenuItem* pBuffer;
 };
 
 void BGSLocalizedString_ctor(void* part) throw();
 void TESCondition_ctor(Name* name) throw();
 
-static inline void InitSlot(Slot* e)
+static inline void InitSlot(BGSTerminal_MenuItem* e)
 {
-    BGSLocalizedString_ctor(&e->first);
-    BGSLocalizedString_ctor(&e->second);
-    TESCondition_ctor(&e->name);
-    e->id = 0xffff;
-    e->kind = 4;
-    e->handle = 0;
+    BGSLocalizedString_ctor(&e->ItemText);
+    BGSLocalizedString_ctor(&e->ResponseText);
+    TESCondition_ctor(&e->Conditions);
+    e->usID = 0xffff;
+    e->ucFlags = 4;
+    e->unSelectionResult = 0;
 }
-void BSTArray_ConstructDefaultItems_BGSTerminal(SlotTable* self, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_ConstructDefaultItems_BGSTerminal(BSTArray_BGSTerminal_MenuItem* self, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Slot* e = self->slots + aiStartIndex;
+    BGSTerminal_MenuItem* e = self->pBuffer + aiStartIndex;
     if (aiCount) {
         size_t n = aiCount;
         do {
@@ -2323,10 +2323,10 @@ BGSTerminal* ConcreteFormFactory<BGSTerminal, static_cast<ENUM_FORM_ID>(55)>::Do
 
 // @f4 0x140309780  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_DestructItems {
-struct KeyValuePair { void* key; void* value; };
+struct BGSTerminal_BodyTextItem { void* ItemText; void* Conditions; };
 void TESCondition_dtor(void* value); void BSFixedStringCS_dtor(void* key);
-struct KeyValuePairArray { KeyValuePair* data; void DestroyRange(uint32_t index, uint32_t count); };
-void KeyValuePairArray::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { KeyValuePair* p = data + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { TESCondition_dtor(&p[i].value); BSFixedStringCS_dtor(&p[i].key); } }
+struct BSTArray_BGSTerminal_BodyTextItem { BGSTerminal_BodyTextItem* pBuffer; void DestroyRange(uint32_t index, uint32_t count); };
+void BSTArray_BGSTerminal_BodyTextItem::DestroyRange(uint32_t aiStartIndex, uint32_t aiCount) { BGSTerminal_BodyTextItem* p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { TESCondition_dtor(&p[i].Conditions); BSFixedStringCS_dtor(&p[i].ItemText); } }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1403097d0  bscore/BSTArray.inl:1452
@@ -2344,14 +2344,14 @@ struct Element40
     uint64_t unk20;
 };
 
-struct ElementTable
+struct BSTArray_BGSTerminal_MenuItem
 {
-    Element40* items;
+    Element40* pBuffer;
 };
 
-void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_DestructItems(ElementTable* table, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_DestructItems(BSTArray_BGSTerminal_MenuItem* table, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    Element40* item = &table->items[aiStartIndex];
+    Element40* item = &table->pBuffer[aiStartIndex];
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         BGSTerminal_MenuItem_ClearExistingResult(item);
@@ -2406,15 +2406,15 @@ struct BGSTerminal_MenuItem_GetHolotape_Object
     void* BGSTerminal_MenuItem_GetHolotape() const;
 
     uint8_t unk00[0x10];
-    void*   object; // 0x10
+    void*   unSelectionResult; // 0x10
     uint8_t unk18[0xa];
-    uint8_t flags;  // 0x22
+    uint8_t ucFlags;  // 0x22
 };
 
 void* BGSTerminal_MenuItem_GetHolotape_Object::BGSTerminal_MenuItem_GetHolotape() const
 {
-    if (flags & 0x20)
-        return object;
+    if (ucFlags & 0x20)
+        return unSelectionResult;
     return NULL;
 }
 
@@ -2429,14 +2429,14 @@ struct BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast_Array
 {
     BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast();
 
-    BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast_Entry* data;     // 0x00
+    BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast_Entry* pBuffer;     // 0x00
     uint64_t      capacity; // 0x08
-    uint32_t      size;     // 0x10
+    uint32_t      iSize;     // 0x10
 };
 
 BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast_Array::BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_GetLast()
 {
-    return &data[size - 1];
+    return &pBuffer[iSize - 1];
 }
 
 // @f4 0x140309880  bscore/BSTArray.inl:546
@@ -2450,14 +2450,14 @@ struct BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast_Array
 {
     BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast();
 
-    BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast_Entry* data;     // 0x00
+    BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast_Entry* pBuffer;     // 0x00
     uint64_t             capacity; // 0x08
-    uint32_t             size;     // 0x10
+    uint32_t             iSize;     // 0x10
 };
 
 BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast_Entry* BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast_Array::BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_GetLast()
 {
-    return &data[size - 1];
+    return &pBuffer[iSize - 1];
 }
 
 // @f4 0x1403098a0  shared/formcomponents/TESForm.h:235
@@ -2475,11 +2475,11 @@ OBJECT_CATEGORY_TYPE GetBGSTerminalFactoryObjectCategory(const IFormFactory*)
 // @f4 0x1403098b0  shared/formcomponents/TESForm.h:233
 struct UnkObject {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
 void* ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectName(UnkObject* self) {
-    return self->unk08;
+    return self->pName;
 }
 
 // @f4 0x1403098c0  shared/formcomponents/TESForm.h:234
@@ -2508,15 +2508,15 @@ struct BGSTerminal_MenuItem_GetSubMenu_Object
     void* BGSTerminal_MenuItem_GetSubMenu() const;
 
     uint8_t unk00[0x10];
-    void*   object; // 0x10
+    void*   unSelectionResult; // 0x10
     uint8_t unk18[0xa];
-    uint8_t flags;  // 0x22
+    uint8_t ucFlags;  // 0x22
 };
 
 void* BGSTerminal_MenuItem_GetSubMenu_Object::BGSTerminal_MenuItem_GetSubMenu() const
 {
-    if (flags & 4)
-        return object;
+    if (ucFlags & 4)
+        return unSelectionResult;
     return NULL;
 }
 
@@ -2527,25 +2527,25 @@ struct BGSTerminal_MenuItem_IsFlagSet_Object
     bool BGSTerminal_MenuItem_IsFlagSet(uint32_t aeFlag) const;
 
     uint8_t unk00[0x22];
-    uint8_t flags; // 0x22
+    uint8_t ucFlags; // 0x22
 };
 
 bool BGSTerminal_MenuItem_IsFlagSet_Object::BGSTerminal_MenuItem_IsFlagSet(uint32_t aeFlag) const
 {
-    return (flags & (1 << aeFlag)) ? true : false;
+    return (ucFlags & (1 << aeFlag)) ? true : false;
 }
 
 // @f4 0x140309900  shared/extradata/ExtraDataObjects.h:362
 // Object this getter reads; only the flags byte at 0x10 is known.
 struct UnkObj309900 {
     uint64_t unk00;
-    uint64_t unk08;
-    char unk10;
+    uint64_t pKey;
+    char cFlags;
 };
 
 // Returns bit 0 of the flags byte.
 int REFR_LOCK_IsLocked(UnkObj309900* obj) {
-    return obj->unk10 & 1;
+    return obj->cFlags & 1;
 }
 
 // @f4 0x140309910  game/ai/ActorState.h:145
@@ -2570,12 +2570,12 @@ struct REFR_LOCK_QLeveled_Object
     int32_t REFR_LOCK_QLeveled() const;
 
     uint8_t unk00[0x10];
-    char    flags; // 0x10
+    char    cFlags; // 0x10
 };
 
 int32_t REFR_LOCK_QLeveled_Object::REFR_LOCK_QLeveled() const
 {
-    return ((uint32_t)flags & 4) >> 2;
+    return ((uint32_t)cFlags & 4) >> 2;
 }
 
 // @f4 0x140309930  shared/tesforms/objects/BGSTerminal.h:134

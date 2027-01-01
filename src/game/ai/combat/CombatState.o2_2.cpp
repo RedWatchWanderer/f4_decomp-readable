@@ -90,14 +90,14 @@ struct ActorSource {
       : direct(ptr), handle(ptr ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
 struct ActorRef {
-  NiPointer<Actor> held;
-  Actor *actor;
+  NiPointer<Actor> spObject;
+  Actor *pObject;
   explicit ActorRef(const ActorSource &source) {
     if (source.handle.value) {
-      ActorManager::GetSmartPointer(source.handle, held);
-      actor = held.ptr;
+      ActorManager::GetSmartPointer(source.handle, spObject);
+      pObject = spObject.ptr;
     } else {
-      actor = source.direct;
+      pObject = source.direct;
     }
   }
 };
@@ -148,12 +148,12 @@ public:
 };
 class Capsule : public Shape {
 public:
-  NiPoint3 start, direction;
-  float lengthSquared, radius;
+  NiPoint3 Segment_Start, Segment_Vector;
+  float Segment_fSquaredLength, fRadius;
   Capsule()
-      : start(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z),
-        direction(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z),
-        lengthSquared(0), radius(0) {}
+      : Segment_Start(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z),
+        Segment_Vector(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z),
+        Segment_fSquaredLength(0), fRadius(0) {}
 };
 void CreateCapsule(Actor *, Capsule &,
                    float) throw(); // Q14: nonthrowing during threat processing
@@ -176,7 +176,7 @@ extern CombatThreatMap *BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern float fCombatThreatMissedThreatRadius_uValue_str, fCombatThreatMissedThreatAnticipateTime_uValue_str;
 class CombatState {
 public:
-  char state[0x18];
+  char UnreachableTargetArray[0x18];
   CombatController *pCombatController;
   void UpdateMissedThreats();
 };
@@ -190,9 +190,9 @@ void CombatState::UpdateMissedThreats() {
                                   pCombatController->hAttacker));
   BSScrapArray<NiPointer<CombatThreat>> threatArray;
   CombatMathUtilities::Capsule attackerCapsule;
-  CombatMathUtilities::CreateCapsule(spattacker.actor, attackerCapsule,
+  CombatMathUtilities::CreateCapsule(spattacker.pObject, attackerCapsule,
                                      fCombatThreatMissedThreatRadius_uValue_str);
-  if (BSTSingletonSDMBase_pinstanceS_CombatThreatMap->FindThreats(spattacker.actor, attackerCapsule, 0,
+  if (BSTSingletonSDMBase_pinstanceS_CombatThreatMap->FindThreats(spattacker.pObject, attackerCapsule, 0,
                                  fCombatThreatMissedThreatAnticipateTime_uValue_str, threatArray, 0) > 0) {
     typedef BSTArrayIterator<NiPointer<CombatThreat>> Iter;
     for (Iter it(threatArray.begin()), last(threatArray.end()); it != last;

@@ -14,19 +14,19 @@ class Value {
 public:
     enum ValueType { kUndefined = 0, kArray = 9, kDisplayObject = 10 };
 
-    Value() : objectInterface(nullptr), type(kUndefined) {}
+    Value() : pObjectInterface(nullptr), Type(kUndefined) {}
     ~Value() {
         if (IsManaged()) {
-            objectInterface->ObjectRelease(this, data);
-            objectInterface = nullptr;
+            pObjectInterface->ObjectRelease(this, mValue);
+            pObjectInterface = nullptr;
         }
-        type = kUndefined;
+        Type = kUndefined;
     }
 
-    ValueType GetType() const { return static_cast<ValueType>(type & 0x8f); }
+    ValueType GetType() const { return static_cast<ValueType>(Type & 0x8f); }
 
     bool GetMember(const char* name, Value* result) const {
-        return objectInterface->GetMember(data, name, result, GetType() == kDisplayObject);
+        return pObjectInterface->GetMember(mValue, name, result, GetType() == kDisplayObject);
     }
 
 private:
@@ -37,7 +37,7 @@ private:
             unsigned remainingFlags : 25;
         };
         TypeBits bits;
-        std::memcpy(&bits, &type, sizeof(bits));
+        std::memcpy(&bits, &Type, sizeof(bits));
         return bits.managed != 0;
     }
 
@@ -47,10 +47,10 @@ private:
         void ObjectRelease(Value*, void*);
     };
 
-    ObjectInterface* objectInterface;
-    uint32_t type;
-    void* data;
-    uintptr_t auxiliaryData;
+    ObjectInterface* pObjectInterface;
+    uint32_t Type;
+    void* mValue;
+    uintptr_t DataAux;
 };
 }
 }
@@ -96,9 +96,9 @@ public:
 };
 
 struct UpdateSpecialEntry {
-    Value& list;
-    unsigned& index;
-    Value& item;
+    Value& SpecialArrayObj;
+    unsigned& uiindex;
+    Value& SpecialObj;
     void PipboySpecialMenu_lambda_6d65ffce_operator_call(const PipboyObject* entry) const;  // Copy one SPECIAL entry to the movie.
 };
 
@@ -153,34 +153,34 @@ struct PrimitiveValue : MemberValue
     T GetValue() const { return value; }
 };
 
-struct MemberEntry
+struct BSTScatterTableEntry_BSFixedString_PipboyValue_ptr
 {
-    const char*  key;
-    MemberValue* value;
-    MemberEntry* next;
+    const char*  Key;
+    MemberValue* Value;
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* pNext;
 };
 
 struct PipboyObject
 {
     uint8_t      pad00[0x24];
-    uint32_t     capacity;       // 24
+    uint32_t     MemberMap_uiSize;       // 24
     uint64_t     unk28;
-    MemberEntry* sentinel;       // 30
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTerminator;       // 30
     uint64_t     unk38;
-    MemberEntry* entries;        // 40
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* MemberMap_pTable;        // 40
 
-    MemberEntry* FindEntry(const char* key, uint32_t hash)
+    BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* FindEntry(const char* key, uint32_t hash)
     {
-        MemberEntry* result = 0;
-        MemberEntry* entry = &entries[hash & (capacity - 1)];
-        if (entry && entry->next) {
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* result = 0;
+        BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = &MemberMap_pTable[hash & (MemberMap_uiSize - 1)];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == key) {
+                if (entry->Key == key) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != MemberMap_pTerminator);
         }
         return result;
     }
@@ -190,10 +190,10 @@ struct PipboyObject
         MemberValue* result = 0;
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, name.data, 0);
-        if (entries) {
-            MemberEntry* entry = FindEntry(name.data, hash);
+        if (MemberMap_pTable) {
+            BSTScatterTableEntry_BSFixedString_PipboyValue_ptr* entry = FindEntry(name.data, hash);
             if (entry)
-                result = entry->value;
+                result = entry->Value;
         }
         return result;
     }
@@ -214,9 +214,9 @@ extern FixedText PipboySpecialData_SpecialDescriptionKeySC;
 extern char MemoryManager_Instance_cbuffer[];
 extern int MemoryManager_Instance_uiinitFence;
 
-struct TextBuffer;
+struct BSStringT_char_1;
 void MemoryManager_UpdateInitState(void* heap, int* state);
-bool BSStringT_char_1_DynamicMemoryManagementPol_Set(TextBuffer* buffer, const char* text, uint32_t length);
+bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1* buffer, const char* text, uint32_t length);
 bool Scaleform_GFx_Value_ObjectInterface_GetElement(void* objInterface, void* data, uint32_t index, Value* out);
 
 static inline void HeapFree(void* memory)
@@ -226,28 +226,28 @@ static inline void HeapFree(void* memory)
     ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
 }
 
-struct TextBuffer
+struct BSStringT_char_1
 {
-    char*    data;               // 00
-    uint16_t length;             // 08
-    uint16_t capacity;           // 0A
+    char*    pString;               // 00
+    uint16_t sLen;             // 08
+    uint16_t sMaxLen;           // 0A
 
-    const char* c_str() const { return data ? data : ""; }
+    const char* c_str() const { return pString ? pString : ""; }
 };
 
 struct OwnedText
 {
     char* data;
 
-    OwnedText(const TextBuffer& source)
+    OwnedText(const BSStringT_char_1& source)
     {
         const char* text = source.c_str();
-        TextBuffer buffer;
-        buffer.data = 0;
-        buffer.length = 0;
-        buffer.capacity = 0;
+        BSStringT_char_1 buffer;
+        buffer.pString = 0;
+        buffer.sLen = 0;
+        buffer.sMaxLen = 0;
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&buffer, text, 0);
-        data = buffer.data;
+        data = buffer.pString;
     }
 
     ~OwnedText()
@@ -285,7 +285,7 @@ uint32_t ReadValue28(const ObjectWithValue28* object);
 struct Value
 {
     void*    pObjectInterface;
-    uint32_t type;
+    uint32_t Type;
     union {
         bool        bValue;
         int32_t     iValue;
@@ -293,36 +293,36 @@ struct Value
         double      nValue;
         const char* pString;
         void*       pData;
-    } value;
+    } mValue;
     uint64_t DataAux;            // 18
 
-    Value() : pObjectInterface(0), type(0) {}
-    Value(bool b) : pObjectInterface(0), type(2) { value.bValue = b; }
-    Value(int32_t v) : pObjectInterface(0), type(3) { value.iValue = v; }
-    Value(uint32_t v) : pObjectInterface(0), type(4) { value.uValue = v; }
-    Value(double v) : pObjectInterface(0), type(5) { value.nValue = v; }
-    Value(const char* s) : pObjectInterface(0), type(6) { value.pString = s; }
+    Value() : pObjectInterface(0), Type(0) {}
+    Value(bool b) : pObjectInterface(0), Type(2) { mValue.bValue = b; }
+    Value(int32_t v) : pObjectInterface(0), Type(3) { mValue.iValue = v; }
+    Value(uint32_t v) : pObjectInterface(0), Type(4) { mValue.uValue = v; }
+    Value(double v) : pObjectInterface(0), Type(5) { mValue.nValue = v; }
+    Value(const char* s) : pObjectInterface(0), Type(6) { mValue.pString = s; }
 
     ~Value()
     {
         if (IsManagedValue()) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, value.pData);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.pData);
             pObjectInterface = 0;
         }
-        type = 0;
+        Type = 0;
     }
 
-    bool IsManagedValue() const { return (type & 0x40) != 0; }
-    bool IsDisplayObject() const { return (type & 0x8f) == 0x0a; }
+    bool IsManagedValue() const { return (Type & 0x40) != 0; }
+    bool IsDisplayObject() const { return (Type & 0x8f) == 0x0a; }
 
     bool SetMember(const char* name, const Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, value.pData, name, &val, IsDisplayObject());
+        return Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.pData, name, &val, IsDisplayObject());
     }
 
     bool PushBack(const Value& val)
     {
-        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, value.pData, &val);
+        return Scaleform_GFx_Value_ObjectInterface_PushBack(pObjectInterface, mValue.pData, &val);
     }
 };
 
@@ -334,19 +334,19 @@ inline PrimitiveValue<T>* FindMember(PipboyObject* object, const FixedText& name
 
 struct ElementContext
 {
-    Value* list;              // 00
-    uint32_t* index;             // 08
-    Value* element;           // 10
+    Value* SpecialArrayObj;              // 00
+    uint32_t* uiindex;             // 08
+    Value* SpecialObj;           // 10
 };
 
 int PipboySpecialMenu_lambda_6d65ffce_operator_call(ElementContext* ctx, PipboyObject* arSpecial)
 {
-    Scaleform_GFx_Value_ObjectInterface_GetElement(ctx->list->pObjectInterface, ctx->list->value.pData, *ctx->index, ctx->element);
-    ctx->element->SetMember("text", TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(arSpecial, PipboySpecialData_SpecialNameKeySC)->GetValue()).c_str());
-    ctx->element->SetMember("value", FindMember<int32_t>(arSpecial, PipboySpecialData_SpecialValueKeySC)->value);
-    ctx->element->SetMember("modifier", FindMember<int32_t>(arSpecial, PipboySpecialData_SpecialModifierKeySC)->value);
-    ctx->element->SetMember("description", OwnedText(FindMember<TextBuffer>(arSpecial, PipboySpecialData_SpecialDescriptionKeySC)->value).c_str());
-    ++*ctx->index;
+    Scaleform_GFx_Value_ObjectInterface_GetElement(ctx->SpecialArrayObj->pObjectInterface, ctx->SpecialArrayObj->mValue.pData, *ctx->uiindex, ctx->SpecialObj);
+    ctx->SpecialObj->SetMember("text", TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(arSpecial, PipboySpecialData_SpecialNameKeySC)->GetValue()).c_str());
+    ctx->SpecialObj->SetMember("value", FindMember<int32_t>(arSpecial, PipboySpecialData_SpecialValueKeySC)->value);
+    ctx->SpecialObj->SetMember("modifier", FindMember<int32_t>(arSpecial, PipboySpecialData_SpecialModifierKeySC)->value);
+    ctx->SpecialObj->SetMember("description", OwnedText(FindMember<BSStringT_char_1>(arSpecial, PipboySpecialData_SpecialDescriptionKeySC)->value).c_str());
+    ++*ctx->uiindex;
     return BSContainer::Continue;
 }
 }   // namespace ns_PipboySpecialMenu_lambda_6d65ffce_operator_call

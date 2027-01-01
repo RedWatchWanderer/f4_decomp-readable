@@ -151,24 +151,24 @@ __declspec(align(16)) struct NiPoint3A
 	float x, y, z, w;
 };
 
-struct MovementFrame
+struct MovementErrorFrame
 {
 	uint8_t pad0[0x0c];
-	float locX;	// 0x0c
-	float locY;	// 0x10
-	float locZ;	// 0x14
+	float ActualLocation_x;	// 0x0c
+	float ActualLocation_y;	// 0x10
+	float ActualLocation_z;	// 0x14
 	uint8_t pad1[0x34 - 0x18];
 };
 
 class MovementErrorTracker
 {
 public:
-	const MovementFrame* movementFrames;	// 0x00
+	const MovementErrorFrame* Frames_pBuffer;	// 0x00
 	uint8_t pad8[0x2c - 0x08];
-	float actorDimensionsRadius;	// 0x2c
-	unsigned short frameCount;	// 0x30
-	unsigned short headIndex;	// 0x32
-	bool hasWrapped;	// 0x34
+	float fTotalActualDisplacement;	// 0x2c
+	unsigned short ErrorBufferSize;	// 0x30
+	unsigned short ErrorFrameCurrentIndex;	// 0x32
+	bool Buffering;	// 0x34
 
 	bool IsActorStuck() const;
 };
@@ -176,20 +176,20 @@ public:
 
 bool MovementErrorTracker::IsActorStuck() const
 {
-	if (hasWrapped)													// 106
+	if (Buffering)													// 106
 	{
-		unsigned short nextIndex = headIndex + 1;						// 108
-		if (nextIndex >= frameCount)									// 109
+		unsigned short nextIndex = ErrorFrameCurrentIndex + 1;						// 108
+		if (nextIndex >= ErrorBufferSize)									// 109
 			nextIndex = 0;											// 110
 
 		NiPoint3A tailFrameLoc;
 		NiPoint3A headFrameLoc;
-		headFrameLoc.x = movementFrames[headIndex].locX;				// 112
-		headFrameLoc.y = movementFrames[headIndex].locY;
-		headFrameLoc.z = movementFrames[headIndex].locZ;
-		tailFrameLoc.x = movementFrames[nextIndex].locX;				// 113
-		tailFrameLoc.y = movementFrames[nextIndex].locY;
-		tailFrameLoc.z = movementFrames[nextIndex].locZ;
+		headFrameLoc.x = Frames_pBuffer[ErrorFrameCurrentIndex].ActualLocation_x;				// 112
+		headFrameLoc.y = Frames_pBuffer[ErrorFrameCurrentIndex].ActualLocation_y;
+		headFrameLoc.z = Frames_pBuffer[ErrorFrameCurrentIndex].ActualLocation_z;
+		tailFrameLoc.x = Frames_pBuffer[nextIndex].ActualLocation_x;				// 113
+		tailFrameLoc.y = Frames_pBuffer[nextIndex].ActualLocation_y;
+		tailFrameLoc.z = Frames_pBuffer[nextIndex].ActualLocation_z;
 
 		__m128 sum = _mm_load_ps(&tailFrameLoc.x);				// 114
 		sum = _mm_sub_ps(sum, _mm_load_ps(&headFrameLoc.x));
@@ -200,7 +200,7 @@ bool MovementErrorTracker::IsActorStuck() const
 		sum = _mm_add_ss(sum, shuf);
 		const float sqDist = _mm_cvtss_f32(sum);
 
-		const float radius = actorDimensionsRadius;					// 117
+		const float radius = fTotalActualDisplacement;					// 117
 		const bool bStuck = radius * radius * 0.25f > sqDist;	// 117
 		return bStuck;									// 121
 	}
@@ -224,18 +224,18 @@ public:
     void MovementErrorTracker_Write(BSPathingStreamWrite& stream);
 
     char pad[0x18];
-    float f18, f1c, f20, f24, f28, f2c;
+    float fTimeWindow, fTotalTime, fTotalError, fTotalErrorXY, fTotalPredictedDisplacement, fTotalActualDisplacement;
 };
 
 void MovementErrorTracker::MovementErrorTracker_Write(BSPathingStreamWrite& arStream)
 {
-    arStream.DoWrite(f18);
+    arStream.DoWrite(fTimeWindow);
     MovementErrorTracker_WriteFrameBuffer(&arStream);
-    arStream.DoWrite(f1c);
-    arStream.DoWrite(f20);
-    arStream.DoWrite(f24);
-    arStream.DoWrite(f28);
-    arStream.DoWrite(f2c);
+    arStream.DoWrite(fTotalTime);
+    arStream.DoWrite(fTotalError);
+    arStream.DoWrite(fTotalErrorXY);
+    arStream.DoWrite(fTotalPredictedDisplacement);
+    arStream.DoWrite(fTotalActualDisplacement);
 }
 }   // namespace ns_MovementErrorTracker_Write
 
@@ -416,9 +416,9 @@ struct Vector3 {
 };
 
 struct MovementSample {
-    Vector3 start, end;
-    Vector3 linearMotion, angularMotion;
-    float duration;
+    Vector3 PredictedLocation, ActualLocation;
+    Vector3 PredictedDisplacement, ActualDisplacement;
+    float fFrameDelta;
 };
 
 // src: reasoned from the movement history buffer that appends a sample
@@ -436,12 +436,12 @@ extern "C" void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(void* 
 extern "C" void MovementErrorFrame_Read(void* item, void* arg);
 
 
-struct Arr {
-    void* data;
-    uint32_t size;
+struct BSTArray_MovementErrorFrame {
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-extern "C" bool BSPathingStreamRead_Read_MovementErrorFrame(BSPathingStreamRead* self, Arr* arRetVal)
+extern "C" bool BSPathingStreamRead_Read_MovementErrorFrame(BSPathingStreamRead* self, BSTArray_MovementErrorFrame* arRetVal)
 {
     uint32_t count;
     void** vtbl = *reinterpret_cast<void***>(self);
@@ -452,7 +452,7 @@ extern "C" bool BSPathingStreamRead_Read_MovementErrorFrame(BSPathingStreamRead*
     uint32_t i = 0;
     if (count > 0) {
         do {
-            uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->data) + static_cast<uint64_t>(i) * 0x34;
+            uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->pBuffer) + static_cast<uint64_t>(i) * 0x34;
             MovementErrorFrame_Read(item, self);
             ++i;
         } while (i < count);
@@ -535,19 +535,19 @@ void MovementErrorFrameArray::BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_
 // @f4 0x14256b6b0  bscore/BSTArray.inl:602
 // A 52-byte array element; its fields are copied as 13 dwords.  src: reasoned (layout from the copy)
 struct Item34 {
-    uint32_t field00;
-    uint32_t field04;
-    uint32_t field08;
-    uint32_t field0C;
-    uint32_t field10;
-    uint32_t field14;
-    uint32_t field18;
-    uint32_t field1C;
-    uint32_t field20;
-    uint32_t field24;
-    uint32_t field28;
-    uint32_t field2C;
-    uint32_t field30;
+    uint32_t PredictedLocation_x;
+    uint32_t PredictedLocation_y;
+    uint32_t PredictedLocation_z;
+    uint32_t ActualLocation_x;
+    uint32_t ActualLocation_y;
+    uint32_t ActualLocation_z;
+    uint32_t PredictedDisplacement_x;
+    uint32_t PredictedDisplacement_y;
+    uint32_t PredictedDisplacement_z;
+    uint32_t ActualDisplacement_x;
+    uint32_t ActualDisplacement_y;
+    uint32_t ActualDisplacement_z;
+    uint32_t fFrameDelta;
 };
 
 // A BSTArray of Item34 with the heap allocator: the block, then the element count.  src: reasoned (BSTArray layout)
@@ -667,18 +667,18 @@ struct Vec3 {
 };
 
 struct Src {
-    Vec3 pos;
-    Vec3 offset;
+    Vec3 PredictedLocation;
+    Vec3 ActualLocation;
 };
 
 extern "C" void MovementErrorFrame_GetErrorDelta(Src* self, Vec3* arRetDelta)
 {
-    arRetDelta->x = self->pos.x;
-    arRetDelta->y = self->pos.y;
-    arRetDelta->z = self->pos.z;
-    arRetDelta->x -= self->offset.x;
-    arRetDelta->y -= self->offset.y;
-    arRetDelta->z -= self->offset.z;
+    arRetDelta->x = self->PredictedLocation.x;
+    arRetDelta->y = self->PredictedLocation.y;
+    arRetDelta->z = self->PredictedLocation.z;
+    arRetDelta->x -= self->ActualLocation.x;
+    arRetDelta->y -= self->ActualLocation.y;
+    arRetDelta->z -= self->ActualLocation.z;
 }
 
 // @f4 0x14256b9e0  bspathfinding/bspathingstream.h:69
@@ -701,12 +701,12 @@ struct BSPathingStreamRead {
     void* vtable;
 };
 
-struct Arr {
-    void* data;
-    uint32_t size;
+struct BSTArray_MovementErrorFrame {
+    void* pBuffer;
+    uint32_t iAllocSize;
 };
 
-extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(BSPathingStreamRead* self, Arr* arRetVal)
+extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(BSPathingStreamRead* self, BSTArray_MovementErrorFrame* arRetVal)
 {
     uint32_t isize;
     void** vtbl = *reinterpret_cast<void***>(self);
@@ -717,7 +717,7 @@ extern "C" bool BSPathingStream_Trait_Read_MovementErrorFrame(BSPathingStreamRea
     uint32_t i = 0;
     if (isize > 0) {
         do {
-            uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->data) + static_cast<uint64_t>(i) * 0x34;
+            uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->pBuffer) + static_cast<uint64_t>(i) * 0x34;
             MovementErrorFrame_Read(item, self);
             ++i;
         } while (i < isize);
@@ -809,11 +809,11 @@ struct ChannelRecord {
 };
 
 // A list of records, with the data buffer and the number of valid entries.
-struct RecordList {
-    ChannelRecord* data; // 0x00
-    uint32_t unk08;      // 0x08
+struct BSTArray_MovementErrorFrame {
+    ChannelRecord* pBuffer; // 0x00
+    uint32_t iAllocSize;      // 0x08
     uint32_t unk0c;      // 0x0c
-    uint32_t count;      // 0x10
+    uint32_t iSize;      // 0x10
 };
 
 // A destination that receives the channel values through a virtual interface.
@@ -828,14 +828,14 @@ struct BSPathingStreamWrite {
 void MovementErrorFrame_Write(ChannelRecord* record, BSPathingStreamWrite* sink);
 
 // Copies every record of the list into the sink.
-bool BSPathingStream_Trait_Write_MovementErrorFrame(BSPathingStreamWrite* arStream, RecordList* arVal) {
-    uint32_t isize = arVal->count;
+bool BSPathingStream_Trait_Write_MovementErrorFrame(BSPathingStreamWrite* arStream, BSTArray_MovementErrorFrame* arVal) {
+    uint32_t isize = arVal->iSize;
     arStream->DoWrite(isize);
     if (isize == 0) {
         return true;
     }
     for (uint32_t i = 0; i < isize; ++i) {
-        MovementErrorFrame_Write(&arVal->data[i], arStream);
+        MovementErrorFrame_Write(&arVal->pBuffer[i], arStream);
     }
     return true;
 }

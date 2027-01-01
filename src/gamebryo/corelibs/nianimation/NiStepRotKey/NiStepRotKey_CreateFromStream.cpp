@@ -24,22 +24,22 @@ void NiQuaternion_ctor(NiQuaternion* quaternion, float w, float x, float y, floa
 struct NiQuaternion {
     NiQuaternion(float w, float x, float y, float z) { NiQuaternion_ctor(this, w, x, y, z); }
 
-    float w;
-    float x;
-    float y;
-    float z;
+    float m_fW;
+    float m_fX;
+    float m_fY;
+    float m_fZ;
 };
 
 struct BoneOwner;
 
 struct BoneWeight {
-    BoneWeight() : weight(-1.0f), rotation(0.0f, 0.0f, 0.0f, 0.0f) {}
+    BoneWeight() : m_fTime(-1.0f), m_quat(0.0f, 0.0f, 0.0f, 0.0f) {}
     ~BoneWeight();
 
     void NiRotKey_LoadBinary(BoneOwner* owner);
 
-    float weight;
-    NiQuaternion rotation;
+    float m_fTime;
+    NiQuaternion m_quat;
 };
 
 // Allocates count bone weights and binds each to owner.

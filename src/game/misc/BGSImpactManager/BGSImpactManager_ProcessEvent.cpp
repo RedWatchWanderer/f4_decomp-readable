@@ -15,7 +15,7 @@
 class TESObjectCELL;
 class BipedAnim {
 public:
-  long refCount;
+  long uiRefCount;
   ~BipedAnim();
   static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
@@ -127,10 +127,10 @@ public:
   struct ImpactSoundData {
     const BGSImpactData &rImpactData;
     const NiPoint3 &rLocation;
-    NiAVObject *object;
-    void *sound1, *sound2;
-    bool playSound1, playSound2, useNode;
-    void *output;
+    NiAVObject *pObjectToFollow;
+    void *pSoundHandle1, *pSoundHandle2;
+    bool bPlaySound1, bPlaySound2, bLowPriority;
+    void *pPool;
   };
   struct ImpactSoundDebugData {};
   virtual BSEventNotifyControl ProcessEvent(const BGSFootstepEvent &,
@@ -140,7 +140,7 @@ extern bool TES_IsCellLoaded(TES *, TESObjectCELL *, bool);
 extern void GetFootstepLocationDetails(const Actor &, unsigned &, NiPoint3 &);
 extern BGSMaterialType *BGSMaterialType_GetMaterialFromID(unsigned);
 struct GatherFootsteps {
-  FootstepArray *sets;
+  FootstepArray *footstepSetA;
 };
 extern void BipedAnim_ForEachBipedObject_lambda_63bfefe3(BipedAnim *, const GatherFootsteps &);
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -163,7 +163,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSFootstepEvent &aEvt
   if (TES_IsCellLoaded(tes_2, spstepper.m_pObject->pParentCell, true)) {
     BipedAnim *biped = (*reinterpret_cast<ActorMethods **>(spstepper.m_pObject))->GetBiped(spstepper.m_pObject, false);
     if (biped)
-      _InterlockedIncrement(&biped->refCount);
+      _InterlockedIncrement(&biped->uiRefCount);
     __declspec(align(16)) NiPoint3A loc;
     loc = spstepper.m_pObject->data.Location;
     unsigned supportMatID = 0;
@@ -217,7 +217,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSFootstepEvent &aEvt
       }
       BSTArrayBase_dtor(&footstepSetA);
     }
-    if (biped && !_InterlockedDecrement(&biped->refCount)) {
+    if (biped && !_InterlockedDecrement(&biped->uiRefCount)) {
       delete biped;
     }
   }

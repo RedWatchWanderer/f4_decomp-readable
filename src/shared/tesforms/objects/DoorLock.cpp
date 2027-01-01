@@ -110,32 +110,32 @@ bool DoorLock_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 // @f4 0x14030a330  shared/tesforms/objects/DoorLock.cpp:40
 struct Object
 {
-	volatile unsigned char u0;
+	volatile unsigned char LockData_cBaseLevel;
 	char pad01[0x7];
-	volatile unsigned __int64 u8;
-	volatile unsigned char u10;
+	volatile unsigned __int64 LockData_pKey;
+	volatile unsigned char LockData_cFlags;
 	char pad11[0x3];
-	volatile unsigned int u14;
-	volatile unsigned __int64 u18;
-	volatile unsigned __int64 u20;
-	volatile unsigned __int64 u28;
-	volatile unsigned int u30;
+	volatile unsigned int LockData_uiNumTries;
+	volatile unsigned __int64 pDoorCell;
+	volatile unsigned __int64 pTeleportDoorCell;
+	volatile unsigned __int64 pOwnershipForm;
+	volatile unsigned int iOwnershipRank;
 	char pad34[0x4];
-	volatile unsigned __int64 u38;
+	volatile unsigned __int64 pOwnershipGlobal;
 };
 
 
 Object* DoorLock_ctor(Object* apThis)
 {
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u14 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u38 = 0;
-	apThis->u30 = 0xffffffff;
+	apThis->LockData_cBaseLevel = 0;
+	apThis->LockData_pKey = 0;
+	apThis->LockData_cFlags = 0;
+	apThis->LockData_uiNumTries = 0;
+	apThis->pDoorCell = 0;
+	apThis->pTeleportDoorCell = 0;
+	apThis->pOwnershipForm = 0;
+	apThis->pOwnershipGlobal = 0;
+	apThis->iOwnershipRank = 0xffffffff;
 	return apThis;
 }
 
@@ -220,14 +220,14 @@ DoorLock::DoorLock(TESObjectREFR* apDoorRef)
 struct Info_14030a420
 {
     union { uint8_t b; uint64_t w; } kind;      // 0x00
-    uint64_t value;                             // 0x08
+    uint64_t pKey;                             // 0x08
     union { uint8_t b; uint64_t w; } flag;      // 0x10
 };
 
 struct Source_14030a420
 {
     char pad00[0xb8];
-    uint64_t field_b8;
+    uint64_t pParentCell;
 };
 
 void* TESObjectREFR_GetTeleport(Source_14030a420* src);
@@ -240,35 +240,35 @@ uint64_t TESObjectREFR_GetOwnershipGlobal(Source_14030a420* src);
 struct Target_14030a420
 {
     Info_14030a420 info;        // 0x00
-    uint64_t f18;               // 0x18
-    uint64_t f20;               // 0x20
-    uint64_t f28;               // 0x28
-    uint32_t f30;               // 0x30
+    uint64_t pDoorCell;               // 0x18
+    uint64_t pTeleportDoorCell;               // 0x20
+    uint64_t pOwnershipForm;               // 0x28
+    uint32_t iOwnershipRank;               // 0x30
     uint32_t pad34;
-    uint64_t f38;               // 0x38
+    uint64_t pOwnershipGlobal;               // 0x38
 
     void DoorLock_SetFromDoorRef(Source_14030a420* src);
 };
 
 void Target_14030a420::DoorLock_SetFromDoorRef(Source_14030a420* src)
 {
-    f18 = src->field_b8;
+    pDoorCell = src->pParentCell;
     void* ptel = TESObjectREFR_GetTeleport(src);
     if (ptel)
-        f20 = DoorTeleportData_GetTeleportCell(ptel);
+        pTeleportDoorCell = DoorTeleportData_GetTeleportCell(ptel);
     else
-        f20 = 0;
+        pTeleportDoorCell = 0;
     Info_14030a420* pDoorLock = TESObjectREFR_GetLock(src);
     if (pDoorLock) {
-        info.value = pDoorLock->value;
+        info.pKey = pDoorLock->pKey;
         info.kind.b = pDoorLock->kind.b;
         info.flag.b = pDoorLock->flag.b;
     } else {
         memset(&info, 0, sizeof(info));
     }
-    f28 = TESObjectREFR_GetOwnerRawForm(src);
-    f30 = TESObjectREFR_GetOwnershipRank(src);
-    f38 = TESObjectREFR_GetOwnershipGlobal(src);
+    pOwnershipForm = TESObjectREFR_GetOwnerRawForm(src);
+    iOwnershipRank = TESObjectREFR_GetOwnershipRank(src);
+    pOwnershipGlobal = TESObjectREFR_GetOwnershipGlobal(src);
 }
 
 // @f4 0x14030a4c0  shared/tesforms/objects/DoorLock.cpp:144
@@ -276,21 +276,21 @@ struct Actor;
 
 struct ActorGroup {
     uint8_t unk00[0x40];
-    uint16_t flags40;
+    uint16_t sCellFlags;
 
-    bool IsFlag5Set() const { return (flags40 >> 5) & 1; }
-    bool IsFlag0Set() const { return flags40 & 1; }
+    bool IsFlag5Set() const { return (sCellFlags >> 5) & 1; }
+    bool IsFlag0Set() const { return sCellFlags & 1; }
     void* TESObjectCELL_GetOwner();
     bool TESObjectCELL_IsActorCellOwner(Actor* actor);
 };
 
 struct Actor {
     uint8_t unk000[0xb8];
-    ActorGroup* group;
+    ActorGroup* pParentCell;
     uint8_t unk0c0[0x210];
-    uint32_t flags2d0;
+    uint32_t m_uFlags;
 
-    bool IsFlag30Set() const { return (flags2d0 >> 30) & 1; }
+    bool IsFlag30Set() const { return (m_uFlags >> 30) & 1; }
 };
 
 struct PlayerCharacter : Actor {
@@ -301,12 +301,12 @@ struct PlayerCharacter : Actor {
 };
 
 struct Requirement {
-    uint8_t level;
+    uint8_t LockData_cBaseLevel;
     uint8_t unk01[0xf];
-    uint8_t flags10;
+    uint8_t LockData_cFlags;
     uint8_t unk11[0xf];
-    ActorGroup* owner;
-    void* unk28;
+    ActorGroup* pTeleportDoorCell;
+    void* pOwnershipForm;
 
     bool DoorLock_IsAnOwner(Actor* actor, bool checkAll);
     bool DoorLock_CanActorIgnoreDoorLock_Actor(Actor* actor, void* unused, bool allowUnflagged);
@@ -321,24 +321,24 @@ bool Requirement::DoorLock_CanActorIgnoreDoorLock_Actor(Actor* actor, void* unus
 {
     bool bretval = false;
     if (actor) {
-        if ((flags10 & 1) == 0 && allowUnflagged)
+        if ((LockData_cFlags & 1) == 0 && allowUnflagged)
             bretval = true;
         else if (actor != pPlayer_2 && DoorLock_IsAnOwner(actor, true))
             bretval = true;
-        else if (actor->IsFlag30Set() && Actor_IsAlarmed(actor) && level < iLockLevelMaxImpossible_uValue_str)
+        else if (actor->IsFlag30Set() && Actor_IsAlarmed(actor) && LockData_cBaseLevel < iLockLevelMaxImpossible_uValue_str)
             bretval = true;
         else {
             if (actor != pPlayer_2) {
-                if ((owner == 0 && DoorLock_IsAnOwner(actor, true)) ||
-                    ((unk28 == 0 || owner != 0) && actor->group && actor->group->TESObjectCELL_GetOwner() &&
-                     actor->group->TESObjectCELL_IsActorCellOwner(actor))) {
-                    if (!owner || !owner->TESObjectCELL_GetOwner() || owner->TESObjectCELL_IsActorCellOwner(actor))
+                if ((pTeleportDoorCell == 0 && DoorLock_IsAnOwner(actor, true)) ||
+                    ((pOwnershipForm == 0 || pTeleportDoorCell != 0) && actor->pParentCell && actor->pParentCell->TESObjectCELL_GetOwner() &&
+                     actor->pParentCell->TESObjectCELL_IsActorCellOwner(actor))) {
+                    if (!pTeleportDoorCell || !pTeleportDoorCell->TESObjectCELL_GetOwner() || pTeleportDoorCell->TESObjectCELL_IsActorCellOwner(actor))
                         bretval = true;
                     return bretval;
                 }
             }
             if (actor == pPlayer_2 && pPlayer_2->IsFlag12Set()) {
-                if (owner && level != 100 && (!owner->IsFlag0Set() || owner->IsFlag5Set()))
+                if (pTeleportDoorCell && LockData_cBaseLevel != 100 && (!pTeleportDoorCell->IsFlag0Set() || pTeleportDoorCell->IsFlag5Set()))
                     bretval = true;
             }
         }
@@ -492,8 +492,8 @@ public:
     uint64_t pActorBase;
     uint64_t pKey1;
     uint64_t pKey2;
-    ActorLockEntry* entries;
-    uint8_t entryCount;
+    ActorLockEntry* pOtherKeysA;
+    uint8_t cOtherKeyCount;
     uint8_t bHasLockPick;
     uint8_t bIsAlarmed;
     uint8_t bIsGuard;
@@ -506,16 +506,16 @@ ActorLockData& ActorLockData::operator=(const ActorLockData& aData)
     pActorBase = aData.pActorBase;
     pKey1 = aData.pKey1;
     pKey2 = aData.pKey2;
-    if (entryCount != aData.entryCount) {
-        delete[] entries;
-        if (entryCount) {
-            entries = new ActorLockEntry[entryCount];
+    if (cOtherKeyCount != aData.cOtherKeyCount) {
+        delete[] pOtherKeysA;
+        if (cOtherKeyCount) {
+            pOtherKeysA = new ActorLockEntry[cOtherKeyCount];
         } else {
-            entries = 0;
+            pOtherKeysA = 0;
         }
     }
-    if (entryCount) {
-        memcpy_s(entries, entryCount * 4, aData.entries, entryCount * 4);
+    if (cOtherKeyCount) {
+        memcpy_s(pOtherKeysA, cOtherKeyCount * 4, aData.pOtherKeysA, cOtherKeyCount * 4);
     }
     bHasLockPick = aData.bHasLockPick;
     bIsAlarmed = aData.bIsAlarmed;
@@ -644,9 +644,9 @@ enum Unknown_Result {
 
 // The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
 struct Unknown_Allocator {
-    void* heap;
-    void* data;
-    uint32_t capacity;
+    void* AllKeysA_pScrapHeap;
+    void* AllKeysA_pBuffer;
+    uint32_t AllKeysA_uiAllocSize;
 };
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
@@ -667,9 +667,9 @@ struct GatherKeysFunctor {
                 Unknown_Functor functor;
                 functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 functor.allocator = &allocator;
-                uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(TESBoundObject*));
+                uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.AllKeysA_uiAllocSize, sizeof(TESBoundObject*));
                 functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-                TESBoundObject** slot = static_cast<TESBoundObject**>(allocator.data) + index;
+                TESBoundObject** slot = static_cast<TESBoundObject**>(allocator.AllKeysA_pBuffer) + index;
                 if (slot) {
                     *slot = object;
                 }
@@ -774,13 +774,13 @@ struct Owner
     uint8_t                   unk00[0x58];
     Table           table; // 0x58
     uint8_t                   unk59[0x1F];
-    BSReadWriteLock lock;  // 0x78
+    BSReadWriteLock RWLock;  // 0x78
 };
 
 // Runs the table operation under the read lock.
 void Owner::BGSInventoryList_ForEach_GatherKeysFunctor(void* argument)
 {
-    ReadLocker locker(&lock);
+    ReadLocker locker(&RWLock);
     table.BSTArray_ForEach_GatherKeysFunctor(argument);
 }
 
@@ -838,9 +838,9 @@ public:
 
 // The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
 struct Unknown_Allocator {
-    void* heap;
-    void* data;
-    uint32_t capacity;
+    void* AllKeysA_pScrapHeap;
+    void* AllKeysA_pBuffer;
+    uint32_t AllKeysA_uiAllocSize;
 };
 
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
@@ -856,9 +856,9 @@ struct GatherKeysFunctor {
         Unknown_Functor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.allocator = &allocator;
-        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, sizeof(TESBoundObject*));
+        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.AllKeysA_uiAllocSize, sizeof(TESBoundObject*));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        new (static_cast<TESBoundObject**>(allocator.data) + index) TESBoundObject*(key);
+        new (static_cast<TESBoundObject**>(allocator.AllKeysA_pBuffer) + index) TESBoundObject*(key);
     }
 
     Unknown_Allocator allocator;
@@ -1047,23 +1047,23 @@ void TESKeyPtrArrayScrap::BSScrapArray_TESKey_dtor()
 
 // @f4 0x14030b8d0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_dtor {
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
+struct BSTArray_TESKey_ptr_BSScrapArrayAllocator {
+    void* pScrapHeap;
+    void* pBuffer;
+    uint32_t uiAllocSize;
     uint32_t unknown014;
     ArrayCount count;
 
     void BSTArray_TESKey_BSScrapArrayAllocator_dtor();
 };
 
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSScrapArrayAllocator_Deallocate(BSTArray_TESKey_ptr_BSScrapArrayAllocator* array);
 void BSTArrayBase_dtor(ArrayCount* count);
 
 // Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSTArray_TESKey_BSScrapArrayAllocator_dtor()
+void BSTArray_TESKey_ptr_BSScrapArrayAllocator::BSTArray_TESKey_BSScrapArrayAllocator_dtor()
 {
-    if (data) {
+    if (pBuffer) {
         BSScrapArrayAllocator_Deallocate(this);
         count.size = 0;
     }
@@ -1104,7 +1104,7 @@ extern uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
 struct Form {
     uint8_t pad0[0x1a];
-    uint8_t type;
+    uint8_t cFormType;
 };
 
 struct Functor {
@@ -1112,34 +1112,34 @@ struct Functor {
     void* alloc;
 };
 
-struct Obj {
+struct GatherKeysFunctor {
     uint8_t pad0[0x8];
-    void* data;
-    uint32_t cap;
+    void* AllKeysA_pBuffer;
+    uint32_t AllKeysA_uiAllocSize;
     uint8_t pad14[0x4];
     uint8_t arr[8];
-    Form* target;
-    uint8_t flag;
+    Form* pLockpick;
+    uint8_t bHasLockpick;
 };
 
 uint32_t BSTArrayBase_AddUninitialized(void* arr, Functor* f, uint32_t cap, uint32_t itemSize);
 
-uint32_t GatherKeysFunctor_operator_call(Obj* self, Form** arItem)
+uint32_t GatherKeysFunctor_operator_call(GatherKeysFunctor* self, Form** arItem)
 {
     Form* pobj = *arItem;
     if (pobj != nullptr)
     {
-        if (pobj == self->target)
+        if (pobj == self->pLockpick)
         {
-            self->flag = 1;
+            self->bHasLockpick = 1;
         }
-        else if (pobj->type == 0x2f)
+        else if (pobj->cFormType == 0x2f)
         {
             Functor functor;
             ((void**)&functor)[0] = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             functor.alloc = self;
-            uint32_t idx = BSTArrayBase_AddUninitialized((uint8_t*)self + 0x18, &functor, self->cap, 8);
-            Form** slot = (Form**)((uint8_t*)self->data + (uint64_t)idx * 8);
+            uint32_t idx = BSTArrayBase_AddUninitialized((uint8_t*)self + 0x18, &functor, self->AllKeysA_uiAllocSize, 8);
+            Form** slot = (Form**)((uint8_t*)self->AllKeysA_pBuffer + (uint64_t)idx * 8);
             if (slot != nullptr)
                 *slot = pobj;
         }

@@ -77,7 +77,7 @@ bool Hazard_lambda_4b841932_operator_call(void* context, ManagedObject* const& a
 class MagicItem;
 struct Info {
     uint8_t unk00[0x14];
-    uint32_t flags;
+    uint32_t uiFlags;
 };
 
 class BGSHazard;
@@ -97,11 +97,11 @@ void SpawnData::InheritAndScale(MagicItem* arg, EffectSetting* mod, bool flag, f
     {
         void* entry = pHazard;
         Info* info = BGSHazard_GetData(entry);
-        if (((uint8_t)(info->flags >> 1) & 1) != 0)
+        if (((uint8_t)(info->uiFlags >> 1) & 1) != 0)
             fDuration = (float)MagicItem_GetLongestDuration(arg);
 
         info = BGSHazard_GetData(pHazard);
-        if (((uint8_t)(info->flags >> 3) & 1) != 0)
+        if (((uint8_t)(info->uiFlags >> 3) & 1) != 0)
             fRadius = (float)MagicItem_GetLargestArea(arg);
 
         if (flag && mod != 0)
@@ -129,12 +129,12 @@ extern const unsigned int BSUntypedPointerHandle_21_5_hNull;
 
 // A handle to one hazard: only the number the handle manager gave it.
 // src: PC_PDB_2019 (BSPointerHandle<Hazard>)
-class HazardHandle
+class BSPointerHandle_Hazard
 {
 public:
-    HazardHandle();
+    BSPointerHandle_Hazard();
 
-    unsigned int handle;
+    unsigned int iBits;
 };
 
 // The engine's dynamic array of hazard handles over the heap allocator:
@@ -142,28 +142,28 @@ public:
 class HazardHandleArray
 {
 public:
-    unsigned int Find(const HazardHandle& arItem) const
+    unsigned int Find(const BSPointerHandle_Hazard& arItem) const
     {
         unsigned int uiIndex = static_cast<unsigned int>(-1);
         for (unsigned int i = 0; i < base.size && uiIndex == static_cast<unsigned int>(-1); ++i)
         {
-            if (static_cast<HazardHandle*>(allocator.data)[i].handle == arItem.handle)
+            if (static_cast<BSPointerHandle_Hazard*>(allocator.data)[i].iBits == arItem.iBits)
                 uiIndex = i;
         }
         return uiIndex;
     }
 
-    void Push(const HazardHandle& arItem)
+    void Push(const BSPointerHandle_Hazard& arItem)
     {
         unsigned int uiAdded = base.AddUninitialized(
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&allocator), allocator.capacity,
-            sizeof(HazardHandle));
+            sizeof(BSPointerHandle_Hazard));
         if (uiAdded != static_cast<unsigned int>(-1))
         {
-            HazardHandle* pItem =
-                &static_cast<HazardHandle*>(allocator.data)[uiAdded];
+            BSPointerHandle_Hazard* pItem =
+                &static_cast<BSPointerHandle_Hazard*>(allocator.data)[uiAdded];
             if (pItem)
-                pItem->handle = arItem.handle;
+                pItem->iBits = arItem.iBits;
         }
     }
 
@@ -185,7 +185,7 @@ public:
 
 // Creates a handle for a hazard through its handle manager.
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Hazard>::CreateHandle)
-HazardHandle BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(Hazard* apHazard);
+BSPointerHandle_Hazard BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(Hazard* apHazard);
 
 // Sets the thread's memory context until it is put back.
 // src: reasoned name
@@ -207,9 +207,9 @@ void Manager::Hazard_Manager_Add(Hazard* apHazard)
     ThreadMemoryContextScope contextScope(0x5B);
     if (apHazard && (apHazard->m_uiRefCount & 0x3FF) != 0)
     {
-        HazardHandle hHandle = BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(apHazard);
-        const HazardHandle hCopy = hHandle;
-        if (hCopy.handle != BSUntypedPointerHandle_21_5_hNull &&
+        BSPointerHandle_Hazard hHandle = BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(apHazard);
+        const BSPointerHandle_Hazard hCopy = hHandle;
+        if (hCopy.iBits != BSUntypedPointerHandle_21_5_hNull &&
             listData.Find(hCopy) == static_cast<unsigned int>(-1))
             listData.Push(hCopy);
     }
@@ -491,7 +491,7 @@ struct Hazard
 {
     void* m_pVtable;              // 0x00 primary vftable
     uint8_t m_auPad08[0x12];      // 0x08
-    uint8_t m_uFormSubtype;       // 0x1a
+    uint8_t cFormType;       // 0x1a
     uint8_t m_auPad1b[0x05];      // 0x1b
     void* m_pVtableHandleRef;     // 0x20 BSHandleRefObject
     uint8_t m_auPad28[0x08];      // 0x28
@@ -502,17 +502,17 @@ struct Hazard
     void* m_pVtableKeywordForm;   // 0x50 IKeywordFormBase
     void* m_pVtableActorValue;    // 0x58 ActorValueOwner
     uint8_t m_auPad60[0x110 - 0x60];
-    void* m_p110;                 // 0x110
+    void* hHazardDBHandle;                 // 0x110
     void* m_p118;                 // 0x118
     void* m_p120;                 // 0x120
     void* m_p128;                 // 0x128
-    BGSHazard* m_p130;                 // 0x130
-    NiLight* m_p138;                 // 0x138
-    int32_t m_i140;               // 0x140
-    uint8_t m_u144;               // 0x144
-    uint8_t m_u145;               // 0x145
+    BGSHazard* pHazard;                 // 0x130
+    NiLight* spLight;                 // 0x138
+    int32_t hSound_iSoundID;               // 0x140
+    uint8_t hSound_bAssumeSuccess;               // 0x144
+    uint8_t hSound_eState;               // 0x145
     uint8_t m_auPad146[2];        // 0x146
-    int32_t m_i148;               // 0x148
+    int32_t uiFlags;               // 0x148
     uint8_t m_auTail[4];          // 0x14c
 
     Hazard();
@@ -531,20 +531,20 @@ Hazard::Hazard()
     m_pVtableKeywordForm = Hazard_vftable_IKeywordFormBase;
     m_pVtableActorValue = Hazard_vftable_ActorValueOwner;
 
-    m_p110 = 0;
+    hHazardDBHandle = 0;
     m_p118 = 0;
     m_p120 = 0;
     m_p128 = 0;
-    m_p130 = 0;
-    m_p138 = 0;
-    m_u144 = 0;
-    m_u145 = 0;
+    pHazard = 0;
+    spLight = 0;
+    hSound_bAssumeSuccess = 0;
+    hSound_eState = 0;
     {
-        int32_t& none = m_i140;
+        int32_t& none = hSound_iSoundID;
         none = -1;
     }
-    m_i148 = 0;
-    m_uFormSubtype = 0x49;
+    uiFlags = 0;
+    cFormType = 0x49;
 }
 }   // namespace ns_Hazard_ctor
 
@@ -592,11 +592,11 @@ struct LocalEntryDB
 extern LocalEntryDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 // BSResource::RHandleType
-struct RHandle
+struct BSResource_RHandleType
 {
     LocalEntryBase* pEntry;
 
-    ~RHandle()
+    ~BSResource_RHandleType()
     {
         LocalEntryBase* pOld = pEntry;
         if (pOld)
@@ -621,11 +621,11 @@ struct NiLight
 };
 
 // NiPointer
-struct LocalNiPointer
+struct NiPointer_NiLight
 {
     NiLight* m_pObject;
 
-    ~LocalNiPointer()
+    ~NiPointer_NiLight()
     {
         NiLight* pObject = m_pObject;
         if (pObject != 0)
@@ -660,7 +660,7 @@ struct LocalTESObjectREFR
 class BGSHazard;
 struct Hazard : LocalTESObjectREFR
 {
-    RHandle hHazardDBHandle;            // 0x110
+    BSResource_RHandleType hHazardDBHandle;            // 0x110
     uint32_t hOwnerActor;                    // 0x118
     float fAge;                         // 0x11c
     float fLifetime;                    // 0x120
@@ -668,7 +668,7 @@ struct Hazard : LocalTESObjectREFR
     float fRadius;                      // 0x128
     float fMagnitude;                   // 0x12c
     BGSHazard* pHazard;                      // 0x130
-    LocalNiPointer spLight;        // 0x138
+    NiPointer_NiLight spLight;        // 0x138
 
     void Hazard_dtor();
 };
@@ -683,8 +683,8 @@ void Hazard::Hazard_dtor()
     vftable48 = Hazard_vftable_IAnimationGraphManagerHolder;
     vftable50 = Hazard_vftable_IKeywordFormBase;
     vftable58 = Hazard_vftable_ActorValueOwner;
-    spLight.~LocalNiPointer();
-    hHazardDBHandle.~RHandle();
+    spLight.~NiPointer_NiLight();
+    hHazardDBHandle.~BSResource_RHandleType();
     TESObjectREFR_dtor();
 }
 }   // namespace ns_Hazard_dtor
@@ -867,7 +867,7 @@ public:
     uint8_t unk008[0xb0];
     TESObjectCELL* pParentCell;          // B8 (its cell data)
     uint8_t unk0C0[0x80];
-    uint8_t sound[8];     // 140 (a BSSoundHandle)
+    uint8_t hSound[8];     // 140 (a BSSoundHandle)
 };
 
 extern ProcessLists* TaskQueueInterface_pInstance;                          // the process lists (modding-community name)
@@ -892,7 +892,7 @@ void Hazard_Release3DRelatedData(Hazard* hazard)
             TESObjectREFR_RemoveMasterParticleAddonNodes(pNode);
         }
         TaskQueueInterface_QueueDetachHazardLight(TaskQueueInterface_pInstance, hazard);
-        BSSoundHandle_Stop(hazard->sound);
+        BSSoundHandle_Stop(hazard->hSound);
         if (hazard->pParentCell) {
             HazardCell* pgraph = TESObjectCELL_GetPortalGraph(hazard->pParentCell);
             if (pgraph) {
@@ -924,7 +924,7 @@ class TESObjectCELL;
 class BGSHazard;
 struct Hazard {
     char pad0[0x10];
-    uint32_t flags10;
+    uint32_t iFormFlags;
     char pad1[0xa4];
     TESObjectCELL* pParentCell;
     char pad2[0x5c];
@@ -934,10 +934,10 @@ struct Hazard {
     char pad3[8];
     BGSHazard* pHazard;
     char pad4[0x10];
-    HazardFlags flags;
+    HazardFlags uiFlags;
 
-    inline bool IsBit1() const { return (flags.raw >> 1) & 1; }
-    inline bool IsFlag20() const { return (flags10 >> 5) & 1; }
+    inline bool IsBit1() const { return (uiFlags.raw >> 1) & 1; }
+    inline bool IsFlag20() const { return (iFormFlags >> 5) & 1; }
     void Update(float afDelta);
 };
 
@@ -962,10 +962,10 @@ void Hazard::Update(float afDelta)
 
     TaskQueueInterface_QueueUpdateHazardLight(TaskQueueInterface_pInstance, this, afDelta);
 
-    if ((bool)(flags.raw & 1)) {
+    if ((bool)(uiFlags.raw & 1)) {
         fAge += afDelta;
         if (fAge > fLifetime)
-            flags.bits.bit1 = 1;
+            uiFlags.bits.bit1 = 1;
         return;
     }
 
@@ -1060,12 +1060,12 @@ public:
 struct Actor : TESForm {};
 
 struct BSPointerHandleValue {
-    uint32_t value;
+    uint32_t iBits;
 };
 
-struct NiPointerActor {
-    Actor* ptr;
-    NiPointerActor() : ptr(0) {}
+struct NiPointer_Actor {
+    Actor* m_pObject;
+    NiPointer_Actor() : m_pObject(0) {}
 };
 
 struct BGSSaveGameBuffer {
@@ -1137,9 +1137,9 @@ void Hazard::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) // src: PC_PDB_2019 0
     buffer->SaveFormID(pHazard, 0);
 
     BSPointerHandleValue handle = hOwnerActor;
-    NiPointerActor pointer;
+    NiPointer_Actor pointer;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &pointer);
-    Actor* owner = pointer.ptr;
+    Actor* owner = pointer.m_pObject;
     buffer->SaveFormID(owner, 0);
     if (owner) {
         owner->refObj.DecRefCount();
@@ -1176,11 +1176,11 @@ void TESObjectREFR_LoadGame(Hazard* a_record, LoadSource* a_source);
 // The base part (loaded by TESObjectREFR_LoadGame) to +0x118, then a part loaded last, six values and the hazard form.
 struct Hazard
 {
-	uint64_t   unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;  // 000-03F
-	uint64_t   unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;  // 040-07F
-	uint64_t   unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;  // 080-0BF
-	uint64_t   unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;  // 0C0-0FF
-	uint64_t   unk100, unk108, unk110;                                          // 100-117
+	uint64_t   unk000, SourceFiles, unk010, unk018, unk020, unk028, unk030, unk038;  // 000-03F
+	uint64_t   unk040, unk048, unk050, unk058, mLock, pSinksA_pBuffer, unk070, unk078;  // 040-07F
+	uint64_t   pPendingRegistersA_pBuffer, unk088, unk090, pPendingUnregistersA_pBuffer, unk0A0, unk0A8, unk0B0, pParentCell;  // 080-0BF
+	uint64_t   unk0C0, unk0C8, unk0D0, unk0D8, data_pObjectReference, unk0E8, pLoadedData, pInventoryList;  // 0C0-0FF
+	uint64_t   spExtraList, unk108, hHazardDBHandle;                                          // 100-117
 	uint32_t   hOwnerActor;   // 118
 	uint32_t   fAge;  // 11C
 	uint32_t   fLifetime;  // 120
@@ -1390,22 +1390,22 @@ public:
     virtual ~NiLight();
     virtual void DeleteThis();
 
-    volatile long refCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (Gamebryo NiPointer: assignment releases the old object)
-struct HazardRefPointer {
-    NiLight* object;
+struct NiPointer_NiLight {
+    NiLight* m_pObject;
 
-    HazardRefPointer& operator=(NiLight* other)
+    NiPointer_NiLight& operator=(NiLight* other)
     {
-        if (object != other) {
+        if (m_pObject != other) {
             if (other) {
-                _InterlockedIncrement(&other->refCount);
+                _InterlockedIncrement(&other->m_uiRefCount);
             }
-            NiLight* old = object;
-            object = other;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            NiLight* old = m_pObject;
+            m_pObject = other;
+            if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
                 old->DeleteThis();
             }
         }
@@ -1420,7 +1420,7 @@ struct Hazard {
     uint32_t unk11C[4];          // 11C
     uint32_t fMagnitude;             // 12C
     uint8_t unk130[8];
-    HazardRefPointer spLight;     // 138 (a reference-counted pointer)
+    NiPointer_NiLight spLight;     // 138 (a reference-counted pointer)
     uint8_t unk140[8];           // 140
     uint32_t uiFlags;             // 148
 };
@@ -1484,7 +1484,7 @@ namespace ns_Hazard_SetActorCause {
 class BSUntypedPointerHandle
 {
 public:
-    uint32_t _handle;
+    uint32_t iBits;
 };
 
 template <class T>
@@ -1508,7 +1508,7 @@ extern ActorHandle BSUntypedPointerHandle_21_5_hNull;   // the null handle
 class ActorCause
 {
 public:
-    ActorHandle actor;   // 000
+    ActorHandle hActor;   // 000
 };
 
 // src: RTTI (TESObjectREFR)
@@ -1526,15 +1526,15 @@ public:
     void SetActorCause(ActorCause* cause);
 
     unsigned char unknown008[0x110];
-    ActorHandle ownerActor;   // 118
+    ActorHandle hOwnerActor;   // 118
 };
 
 void Hazard::SetActorCause(ActorCause* apActorCause)
 {
     if (apActorCause)
-        ownerActor = apActorCause->actor;
+        hOwnerActor = apActorCause->hActor;
     else
-        ownerActor = BSUntypedPointerHandle_21_5_hNull;
+        hOwnerActor = BSUntypedPointerHandle_21_5_hNull;
     TESObjectREFR::SetActorCause(apActorCause);
 }
 }   // namespace ns_Hazard_SetActorCause
@@ -1547,7 +1547,7 @@ class NiAVObject {
 public:
     virtual void Unk0();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
     uint8_t pad[8];
 };
 extern "C" NiAVObject* TESObjectLIGH_GenDynamic(void* self, void* refr, void* parent, bool a, bool b, bool c, void* light, float f, bool d);
@@ -1711,7 +1711,7 @@ void Hazard::AttachLight()
     NiAVObject* result = TESObjectLIGH_GenDynamic(lightdata, this, p3d, true, true, false, nullptr, 0.0f, false);
     NiAVObject* old = spLight_m_pObject;
     if (old != result) {
-        if (result) _InterlockedIncrement(&result->refCount);
+        if (result) _InterlockedIncrement(&result->m_uiRefCount);
         spLight_m_pObject = result;
         if (old) {
             ((NiRefObject *)old)->DecRefCount();
@@ -1778,7 +1778,7 @@ extern "C" void ShadowSceneNode_RemoveLight_NiLight(void* a, void* b);
 
 struct Cls {
     uint8_t unk00[0x138];
-    void* ptr138;
+    void* spLight;
 };
 
 struct Vtable {
@@ -1793,12 +1793,12 @@ struct RefCounted {
 
 extern "C" void Hazard_DetachLight(Cls* self)
 {
-    void* p = self->ptr138;
+    void* p = self->spLight;
     if (p != nullptr) {
         ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, p);
-        RefCounted* q = static_cast<RefCounted*>(self->ptr138);
+        RefCounted* q = static_cast<RefCounted*>(self->spLight);
         if (q != nullptr) {
-            self->ptr138 = nullptr;
+            self->spLight = nullptr;
             if (_InterlockedDecrement(&q->refCount) == 0) {
                 q->vtable->dtor(q);
             }
@@ -1834,7 +1834,7 @@ namespace ns_Hazard_HandleInitializeHazard3D {
 
 struct Hazard;
 struct BGSHazard;
-struct Object3;
+struct NiAVObject;
 struct Object5;
 
 struct Hazard
@@ -1859,12 +1859,12 @@ struct BGSHazard
     unsigned int iFormID; // +0x14
 };
 
-struct Object3
+struct NiAVObject
 {
     uint8_t pad0[0x60];
-    float m60; // +0x60
-    float m64; // +0x64
-    float m68; // +0x68
+    float m_kLocal_m_Translate_x; // +0x60
+    float m_kLocal_m_Translate_y; // +0x64
+    float m_kLocal_m_Translate_z; // +0x68
 };
 
 struct Object5
@@ -1873,7 +1873,7 @@ struct Object5
     unsigned int m360; // +0x360
 };
 
-struct Point
+struct NiPoint3
 {
     float x; // +0x0
     float y; // +0x4
@@ -1882,18 +1882,18 @@ struct Point
 
 struct UpdateData
 {
-    float m0; // +0x0
+    float fTime; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* pCamera; // +0x8
     void* m10; // +0x10
-    int m18; // +0x18
+    int FadeNodeDepth; // +0x18
 };
 
 struct PickData
 {
     uint8_t pad0[0xc0];
-    hkReferencedObject* mc0; // +0xc0
-    uint64_t mc8; // +0xc8
+    hkReferencedObject* spCastWorld; // +0xc0
+    uint64_t CustomCollideLayers; // +0xc8
     uint8_t pad[0x10];
 };
 
@@ -1947,7 +1947,7 @@ void Hazard::HandleInitializeHazard3D()
 {
     uiFlags |= ::Hazard::INITIALIZED;
     Hazard* cell = pParentCell;
-    Object3* p3D = (Object3 *)((::Hazard *)this)->Get3D();
+    NiAVObject* p3D = (NiAVObject *)((::Hazard *)this)->Get3D();
     if (cell == 0 || p3D == 0)
     {
         return;
@@ -1955,21 +1955,21 @@ void Hazard::HandleInitializeHazard3D()
     BGSHazard* pData = BGSHazard_GetData(pHazard);
     if (((uint8_t)(pData->iFormID >> 4) & 1) != 0)
     {
-        Point location;
+        NiPoint3 location;
         location.x = data_Location_x;
         location.y = data_Location_y;
         location.z = data_Location_z;
-        Point from;
+        NiPoint3 from;
         from.x = location.x;
         from.y = location.y;
         from.z = location.z + 32.0f;
-        Point to;
+        NiPoint3 to;
         to.x = location.x;
         to.y = location.y;
         to.z = location.z - fHazardDropMaxDistance_uValue_str;
         PickData pd;
         bhkPickData_ctor_NiPoint3(&pd, 0x60000, &from, &to);
-        pd.mc8 = 0x22802;
+        pd.CustomCollideLayers = 0x22802;
         TES_Pick(tes_2, &pd);
         if (bhkPickData_HasHit(&pd))
         {
@@ -1978,19 +1978,19 @@ void Hazard::HandleInitializeHazard3D()
             location.y = Reduce(hit, hkVector4fComparison_maskToComparison_8_Hazard) * fHk2BSScaleSC_Hazard;
             location.z = Reduce(hit, hkVector4fComparison_maskToComparison_16_Hazard) * fHk2BSScaleSC_Hazard;
             TESObjectREFR_SetLocationOnReference(this, &location);
-            p3D->m60 = location.x;
-            p3D->m64 = location.y;
-            (&p3D->m68)[0] = location.z;
+            p3D->m_kLocal_m_Translate_x = location.x;
+            p3D->m_kLocal_m_Translate_y = location.y;
+            (&p3D->m_kLocal_m_Translate_z)[0] = location.z;
             UpdateData update;
-            update.m0 = 0.0f;
-            update.m8 = 0;
+            update.fTime = 0.0f;
+            update.pCamera = 0;
             update.m10 = 0;
-            update.m18 = 0;
+            update.FadeNodeDepth = 0;
             NiAVObject_Update(p3D, &update);
         }
-        if (pd.mc0 != 0)
+        if (pd.spCastWorld != 0)
         {
-            ReleaseRef(pd.mc0);
+            ReleaseRef(pd.spCastWorld);
         }
     }
     TES_AttachModel(tes_2, this, cell, 0, false, 0);
@@ -2136,34 +2136,34 @@ struct ResolvedReference
     }
 };
 
-struct SearchQuery
+struct FindTargetsHighProcessVisitor
 {
-    Reference* reference;
-    Hazard* origin;
+    Reference* pSourceActor;
+    Hazard* pHazard;
     float radius;
-    float radiusSquared;
+    float fRadiusSquared;
 
-    explicit SearchQuery(Hazard* source) : reference(0), origin(source), radiusSquared(0.0f)
+    explicit FindTargetsHighProcessVisitor(Hazard* source) : pSourceActor(0), pHazard(source), fRadiusSquared(0.0f)
     {
         if (source)
         {
             radius = fBSUnitsPerFoot_uValue_str * source->fRadius;
-            radiusSquared = radius * radius;
+            fRadiusSquared = radius * radius;
 
             uint32_t handle = source->hOwnerActor;
             ResolvedReference resolved;
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(handle, &resolved.pointer);
-            reference = resolved.pointer;
+            pSourceActor = resolved.pointer;
         }
     }
 };
 
-void ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(QueryManager* manager, SearchQuery& query);
-void FindTargetsHighProcessVisitor_operator_call(SearchQuery& query, QuerySink* sink);
+void ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(QueryManager* manager, FindTargetsHighProcessVisitor& query);
+void FindTargetsHighProcessVisitor_operator_call(FindTargetsHighProcessVisitor& query, QuerySink* sink);
 
 void Hazard::FindTargets()
 {
-    SearchQuery visitor(this);
+    FindTargetsHighProcessVisitor visitor(this);
     if ((BGSHazard_GetData(pHazard)->flags & 1) == 0)
         ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, visitor);
     FindTargetsHighProcessVisitor_operator_call(visitor, &hPlayer_2);
@@ -2175,9 +2175,9 @@ namespace ns_Hazard_GetHazardArtReady {
 // addr: 0x140fbc610
 // src: public PC_PDB_2019 0x140fbc610
 
-struct HazardArtEntry {
+struct BSResource_Entry {
     char pad00[0xc];
-    uint32_t uiFlags;
+    uint32_t Ctrl;
 };
 
 struct Hazard {
@@ -2221,13 +2221,13 @@ struct Hazard {
     virtual void* Get3D();
 
     char pad008[0x110 - 0x8];
-    HazardArtEntry* spArt;
+    BSResource_Entry* hHazardDBHandle;
 
     bool IsArtLoaded()
     {
-        HazardArtEntry* pEntry = spArt;
+        BSResource_Entry* pEntry = hHazardDBHandle;
         if (pEntry) {
-            uint32_t state = pEntry->uiFlags & 0x70000000u;
+            uint32_t state = pEntry->Ctrl & 0x70000000u;
             return state == 0x30000000u || state == 0x40000000u;
         }
         return false;
@@ -2238,7 +2238,7 @@ struct Hazard {
 
 bool Hazard::GetHazardArtReady()
 {
-    if (spArt && !Get3D()) {
+    if (hHazardDBHandle && !Get3D()) {
         if (!IsArtLoaded()) {
             return false;
         }
@@ -2323,11 +2323,11 @@ namespace BSModelDB
     struct Entry
     {
         unsigned char pad[0xc];
-        unsigned int uiCtrl;
+        unsigned int Ctrl;
 
         bool IsLoaded() const
         {
-            unsigned int uiState = uiCtrl & 0x70000000;
+            unsigned int uiState = Ctrl & 0x70000000;
             return uiState == 0x30000000 || uiState == 0x40000000;
         }
     };
@@ -2705,7 +2705,7 @@ namespace ns_Hazard_lambda_cf73f06b_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -2717,11 +2717,11 @@ bool Hazard_lambda_cf73f06b_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -2881,21 +2881,21 @@ public:
     uint32_t CheckHazardLimitVisitor_operator_call(uint32_t* value);
 };
 
-class ValueArray
+class BSTArray_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5
 {
 public:
     uint32_t BSTArray_ForEach_CheckHazardLimitVisitor(CheckHazardLimitVisitor* visitor);
 
-    uint32_t* data;
+    uint32_t* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_CheckHazardLimitVisitor(CheckHazardLimitVisitor* functor)
+uint32_t BSTArray_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5::BSTArray_ForEach_CheckHazardLimitVisitor(CheckHazardLimitVisitor* functor)
 {
     uint32_t result = 1;
-    uint32_t* begin = count == 0 ? 0 : data;
-    uint32_t* end = count == 0 ? 0 : data + count;
+    uint32_t* begin = iSize == 0 ? 0 : pBuffer;
+    uint32_t* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
@@ -2915,21 +2915,21 @@ public:
     uint32_t RadiusCheckVisitor_operator_call(uint32_t* value);
 };
 
-class ValueArray
+class BSTArray_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5
 {
 public:
     uint32_t BSTArray_ForEach_RadiusCheckVisitor(RadiusCheckVisitor* visitor);
 
-    uint32_t* data;
+    uint32_t* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ValueArray::BSTArray_ForEach_RadiusCheckVisitor(RadiusCheckVisitor* functor)
+uint32_t BSTArray_BSPointerHandle_Hazard_BSUntypedPointerHandle_21_5::BSTArray_ForEach_RadiusCheckVisitor(RadiusCheckVisitor* functor)
 {
     uint32_t result = 1;
-    uint32_t* begin = count == 0 ? 0 : data;
-    uint32_t* end = count == 0 ? 0 : data + count;
+    uint32_t* begin = iSize == 0 ? 0 : pBuffer;
+    uint32_t* end = iSize == 0 ? 0 : pBuffer + iSize;
     for (uint32_t* element = begin; element != end; ++element)
     {
         uint32_t value = *element;
@@ -3004,9 +3004,9 @@ bool BGSLoadGameBuffer_LoadFormID_BGSHazard(Reader* reader, BGSHazard** arpForm)
 namespace ns_ArrayEqualFunctor_operator_call_Hazard {
 // The part of a handle-bearing object this comparison inspects.  src: reasoned
 // name (BSHandleRefObject and its handle word)
-struct HandleRefObject {
+struct Hazard {
     unsigned char pad00[0x28];
-    uint32_t handleBits;             // 0x28
+    uint32_t m_uiRefCount;             // 0x28
 };
 
 // The handle value that means "no object".  src: modded community
@@ -3014,20 +3014,20 @@ extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 // Gets the object's handle, creating one when it does not have it yet.
 // src: reasoned name (handle get-or-create)
-extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(uint32_t* apHandle, HandleRefObject* apObject);
+extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(uint32_t* apHandle, Hazard* apObject);
 
 // Compares a stored handle with the handle of the given object.  src: reasoned
 // name (handle equality test)
-bool ArrayEqualFunctor_operator_call_Hazard(void* unused, const uint32_t* value, HandleRefObject** arTwo)
+bool ArrayEqualFunctor_operator_call_Hazard(void* unused, const uint32_t* value, Hazard** arTwo)
 {
     (void)unused;
 
     uint32_t stored = *value;
-    HandleRefObject* object = *arTwo;
+    Hazard* object = *arTwo;
 
     if (object) {
         uint32_t handle;
-        if ((object->handleBits & 0x3ff) == 0)
+        if ((object->m_uiRefCount & 0x3ff) == 0)
             handle = BSUntypedPointerHandle_21_5_hNull;
         else
             BSPointerHandleManagerInterface_Hazard_HandleManager_CreateHandle(&handle, object);
@@ -3100,21 +3100,21 @@ public:
                                 NiPointer<T>& aOut) throw();
 };
 
-struct HolderTarget {
-    int m_0;                     // +0x00
+struct ActorCause {
+    int hActor;                     // +0x00
 };
 
-struct Holder {
-    void* m_0;                   // +0x00
+struct SpawnData {
+    void* pHazard;                   // +0x00
     uint8_t pad0[0x38 - 0x08];
-    HolderTarget* m_38;          // +0x38
+    ActorCause* pActorCause;          // +0x38
 };
 
 class CheckHazardLimitVisitor {
 public:
-    Holder* m_holder;            // +0x00
-    Hazard* m_bestHazard;        // +0x08
-    int m_count;                 // +0x10
+    SpawnData* pSpawnData;            // +0x00
+    Hazard* pOldestHazard;        // +0x08
+    int uiCount;                 // +0x10
 };
 
 int CheckHazardLimitVisitor_operator_call(CheckHazardLimitVisitor* self,
@@ -3125,17 +3125,17 @@ int CheckHazardLimitVisitor_operator_call(CheckHazardLimitVisitor* self,
 
     Hazard* hazard = sphazard.m_pObject;
     if (hazard) {
-        Holder* holder = self->m_holder;
-        HolderTarget* target = holder->m_38;
+        SpawnData* holder = self->pSpawnData;
+        ActorCause* target = holder->pActorCause;
         if (target &&
-            target->m_0 == hazard->hOwnerActor_iBits &&
-            hazard->pHazard == holder->m_0) {
+            target->hActor == hazard->hOwnerActor_iBits &&
+            hazard->pHazard == holder->pHazard) {
             bool bit = ((hazard->uiFlags >> 3) & 1) != 0;
             if (!bit) {
-                Hazard* best = self->m_bestHazard;
-                ++self->m_count;
+                Hazard* best = self->pOldestHazard;
+                ++self->uiCount;
                 if (!best || hazard->fAge > best->fAge)
-                    self->m_bestHazard = hazard;
+                    self->pOldestHazard = hazard;
             }
         }
         releaseHazard(hazard);
@@ -3160,7 +3160,7 @@ struct BSPointerHandle_Hazard
     unsigned int iBits;
 };
 
-struct BSPointerHandleSmartPointer_Hazard
+struct BSPointerHandleSmartPointer
 {
     Hazard* m_pObject;
 };
@@ -3210,11 +3210,11 @@ extern float fBSUnitsPerFoot_uValue_str;
 extern float fHazardSpacingMult_uValue_str;
 
 // BSPointerHandleManagerInterface<Hazard,HandleManager>::GetSmartPointer  // src: PDB 1.10.155
-extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(const BSPointerHandle_Hazard* handle, BSPointerHandleSmartPointer_Hazard* spRef);
+extern "C" void BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(const BSPointerHandle_Hazard* handle, BSPointerHandleSmartPointer* spRef);
 
 int RadiusCheckVisitor_operator_call(RadiusCheckVisitor* visitor, const BSPointerHandle_Hazard* ahHazard)
 {
-    BSPointerHandleSmartPointer_Hazard sphazard;
+    BSPointerHandleSmartPointer sphazard;
     int result = 1;
 
     sphazard.m_pObject = nullptr;
@@ -3325,8 +3325,8 @@ struct PoolEntry {
     NiRefObject* obj;
 };
 
-struct Handle {
-    uint32_t value;
+struct BSPointerHandle_Hazard {
+    uint32_t iBits;
     void Release();
 };
 
@@ -3337,10 +3337,10 @@ extern "C" PoolEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEn
 
 // Releases a pooled handle and pushes its slot onto the free list under the pool write lock.
 // src: reasoned name
-void Handle::Release() {
-    if (value != 0) {
+void BSPointerHandle_Hazard::Release() {
+    if (iBits != 0) {
         BSReadWriteLock_LockForWrite(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
-        uint32_t h = value;
+        uint32_t h = iBits;
         uint32_t idx = h & 0x1fffff;
         PoolEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
         if (entry->valid && ((entry->gen ^ (h >> 21)) & 0x1f) == 0) {
@@ -3361,7 +3361,7 @@ void Handle::Release() {
             entry->next = idx;
             BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListTail = idx;
         }
-        value = 0;
+        iBits = 0;
         BSReadWriteLock_UnlockWrite(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
     }
 }
@@ -3371,7 +3371,7 @@ void Handle::Release() {
 struct BGSHazard_IsFlagSet_Data
 {
     uint8_t  unk00[0x14];
-    uint32_t flags; // 0x14
+    uint32_t uiFlags; // 0x14
 };
 
 // Reasoned: whether any of the mask's flags are set in this object's data.
@@ -3383,7 +3383,7 @@ struct BGSHazard_IsFlagSet_Object
 
 bool BGSHazard_IsFlagSet_Object::BGSHazard_IsFlagSet(uint32_t aeFlag)
 {
-    return (BGSHazard_GetData()->flags & aeFlag) != 0;
+    return (BGSHazard_GetData()->uiFlags & aeFlag) != 0;
 }
 
 // @f4 0x140fbda90  bscore/BSTArray.inl:1478

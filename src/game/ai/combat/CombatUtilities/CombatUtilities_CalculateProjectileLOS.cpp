@@ -224,7 +224,7 @@ class bhkPickData {
   public:
     struct RayCastQuery : hknpCollisionQuery {
         hkcdRay m_ray;
-        unsigned flags;
+        unsigned m_flags;
     } npCastQuery;
     char resultState[0xc8 - sizeof(RayCastQuery)];
     hkUlong CustomCollideLayers;

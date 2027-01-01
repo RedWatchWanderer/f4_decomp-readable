@@ -158,18 +158,18 @@ public:
     CombatHandlePtrProxy(const CombatHandlePtr<T>& source)
     {
         if (source.handle) {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(source.handle, smartPointer);
-            pointer = smartPointer.get();
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(source.handle, spObject);
+            pObject = spObject.get();
         } else {
-            pointer = source.pointer;
+            pObject = source.pointer;
         }
     }
 
-    operator T*() const { return pointer; }
+    operator T*() const { return pObject; }
 
 private:
-    NiPointer<T> smartPointer;
-    T* pointer;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 // src: reasoned names for the combat event delegate table
@@ -309,12 +309,12 @@ struct CombatDialogueTopicData
 {
     const char* pName;                                 // 0x00
     const CombatBlackboardKey<AITimer>* pTimerKey;     // 0x08
-    Setting* pMinElapsedTime;                          // 0x10
-    Setting* pMaxElapsedTime;                          // 0x18
-    Setting* pGlobalMaxElapsedTime;                    // 0x20
-    Setting* pDistanceMult;                            // 0x28
-    int eSpeakerTimerMode;                             // 0x30
-    int eListenerTimerMode;                            // 0x34
+    Setting* pTimeMinSetting;                          // 0x10
+    Setting* pTimeMaxSetting;                          // 0x18
+    Setting* pGlobalTimeSetting;                    // 0x20
+    Setting* pDistanceMultSetting;                            // 0x28
+    int eTimer;                             // 0x30
+    int eFailureTimer;                            // 0x34
 };
 
 
@@ -477,11 +477,11 @@ TESTopicInfo* CombatDialogueManager::FindDialogue(
         if (CheckDialogueTimer(speaker->pCombatController, topicData, afOverrideTimer))
         {
             AITimer timerBuffer;
-            if (!topicData || !topicData->pGlobalMaxElapsedTime ||
+            if (!topicData || !topicData->pGlobalTimeSetting ||
                 IsDialogueTimerFinished(CombatBlackboard_GetValue_AITimer(
                     &BSTSingletonSDMBase_pinstanceS_CombatManager->GetBlackboard(), timerBuffer, *topicData->pTimerKey)))
             {
-                const float distanceMult = topicData && topicData->pDistanceMult ? topicData->pDistanceMult->uValue.f : 1.0f;
+                const float distanceMult = topicData && topicData->pDistanceMultSetting ? topicData->pDistanceMultSetting->uValue.f : 1.0f;
                 const BGSSoundOutput* poutputModel = static_cast<BGSSoundOutput*>(
                     BGSDefaultObjectManager::QInstance().defaultObjects[BGSDefaultObjectManager::kDialogueSoundOutput]);
                 const float baseDistance = poutputModel && poutputModel->pAttenuation
@@ -579,8 +579,8 @@ extern "C" float AITimer_fTimer;
 
 class AITimer {
 public:
-    float initial;
-    float duration;
+    float fStartTime;
+    float fTargetTime;
 };
 
 class CombatBlackboard {
@@ -588,7 +588,7 @@ public:
     uint64_t pad00;
     void* key;
     void* p10;
-    void* p18;
+    void* Map_pTerminator;
     template <class T> void Set(const CombatBlackboardKey<T>& key, const T& value);
 };
 
@@ -636,8 +636,8 @@ void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* apCombatBlackboar
     if (!(ftime >= 0.0f))
         ftime = BSRandom::Float(*(float*)((char*)entry->p10 + 8), *(float*)((char*)entry->p18 + 8));
     AITimer timer;
-    timer.duration = ftime;
-    timer.initial = AITimer_fTimer;
+    timer.fTargetTime = ftime;
+    timer.fStartTime = AITimer_fTimer;
     apCombatBlackboard->Set(*(CombatBlackboardKey<AITimer>*)entry->key, timer);
 }
 }   // namespace ns_CombatDialogueManager_SetDialogueTimer_CombatBlackboard
@@ -778,35 +778,35 @@ public:
 class CombatGroup
 {
 public:
-    CombatBlackboard* GetBlackboard() const { return blackboard; }
+    CombatBlackboard* GetBlackboard() const { return pCombatBlackboard; }
 
 private:
     char groupData[0x78];
-    CombatBlackboard* blackboard;
+    CombatBlackboard* pCombatBlackboard;
 };
 
 class CombatController
 {
 public:
-    CombatGroup* GetCombatGroup() const { return group; }
-    CombatBlackboard* GetBlackboard() const { return blackboard; }
+    CombatGroup* GetCombatGroup() const { return pCombatGroup; }
+    CombatBlackboard* GetBlackboard() const { return pCombatBlackboard; }
 
 private:
     char controllerData[0x40];
-    CombatGroup* group;
-    CombatState* state;
+    CombatGroup* pCombatGroup;
+    CombatState* pCombatState;
     CombatPathController* pathController;
-    CombatBlackboard* blackboard;
+    CombatBlackboard* pCombatBlackboard;
 };
 
 struct CombatDialogueTopicData
 {
     enum TIMER_SCOPE { kNoTimer, kControllerTimer, kGroupTimer, kControllerAndGroupTimers };
 
-    char topicData[8];
-    const CombatBlackboardKey<AITimer>* timerKey;
+    char pName[8];
+    const CombatBlackboardKey<AITimer>* pTimerKey;
     char additionalTopicData[0x20];
-    TIMER_SCOPE timerScope;
+    TIMER_SCOPE eTimer;
 };
 
 class CombatDialogueManager
@@ -820,18 +820,18 @@ bool CombatDialogueManager::CheckDialogueTimer(CombatController* apCombatControl
                                                 float afOverrideTimer) const
 {
     bool bresult = true;
-    if (apCombatController && apTopicData && apTopicData->timerKey && apTopicData->timerScope != CombatDialogueTopicData::kNoTimer) {
-        if (apTopicData->timerScope == CombatDialogueTopicData::kControllerTimer ||
-            apTopicData->timerScope == CombatDialogueTopicData::kControllerAndGroupTimers) {
+    if (apCombatController && apTopicData && apTopicData->pTimerKey && apTopicData->eTimer != CombatDialogueTopicData::kNoTimer) {
+        if (apTopicData->eTimer == CombatDialogueTopicData::kControllerTimer ||
+            apTopicData->eTimer == CombatDialogueTopicData::kControllerAndGroupTimers) {
             const CombatBlackboard* board = apCombatController->GetBlackboard();
-            bresult = !(afOverrideTimer >= 0.0f) ? board->GetValue(*apTopicData->timerKey).IsExpired()
-                                          : board->GetValue(*apTopicData->timerKey).IsExpired(afOverrideTimer);
+            bresult = !(afOverrideTimer >= 0.0f) ? board->GetValue(*apTopicData->pTimerKey).IsExpired()
+                                          : board->GetValue(*apTopicData->pTimerKey).IsExpired(afOverrideTimer);
         }
-        if (bresult && (apTopicData->timerScope == CombatDialogueTopicData::kGroupTimer ||
-                        apTopicData->timerScope == CombatDialogueTopicData::kControllerAndGroupTimers)) {
+        if (bresult && (apTopicData->eTimer == CombatDialogueTopicData::kGroupTimer ||
+                        apTopicData->eTimer == CombatDialogueTopicData::kControllerAndGroupTimers)) {
             const CombatBlackboard* board = apCombatController->GetCombatGroup()->GetBlackboard();
-            bresult = !(afOverrideTimer >= 0.0f) ? board->GetValue(*apTopicData->timerKey).IsExpired()
-                                          : board->GetValue(*apTopicData->timerKey).IsExpired(afOverrideTimer);
+            bresult = !(afOverrideTimer >= 0.0f) ? board->GetValue(*apTopicData->pTimerKey).IsExpired()
+                                          : board->GetValue(*apTopicData->pTimerKey).IsExpired(afOverrideTimer);
         }
     }
     return bresult;
@@ -1058,7 +1058,7 @@ namespace ns_CombatDialogueManager_lambda_b2c10b9d_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1070,11 +1070,11 @@ bool CombatDialogueManager_lambda_b2c10b9d_operator_call(void* context, Entry** 
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1158,11 +1158,11 @@ extern "C" {
 }
 
 struct TargetObject {
-    void* unk_field_0;
+    void* pLock;
 };
 
 TargetObject* AutoCombatDialogueWriteLock_ctor(TargetObject* self, void* apLock) {
-    self->unk_field_0 = apLock;
+    self->pLock = apLock;
     if (apLock != nullptr) {
         BSReadWriteLock_LockForWrite(apLock);
     }

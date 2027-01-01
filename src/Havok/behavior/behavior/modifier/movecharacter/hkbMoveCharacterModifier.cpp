@@ -127,7 +127,7 @@ public:
     hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;  // +10
     uint8_t m_cachedBindables[0x10];                       // +18
     bool m_areBindablesCached;                             // +28
-    bool m_hasEnableChanges;                               // +29
+    bool m_hasEnableChanged;                               // +29
 };
 // A node of a behavior graph.  src: modding community (Buffout 4 PDB)
 class hkbNode : public hkbBindable {
@@ -199,14 +199,14 @@ struct Record
 {
     unsigned int unk00;
     unsigned int unk04;
-    unsigned int unk08;
+    unsigned int m_memSizeAndRefCount;
     unsigned int unk0c;
     unsigned int unk10;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
-    unsigned int unk20;
-    unsigned int unk24;
+    unsigned int m_cachedBindables_m_size;
+    unsigned int m_cachedBindables_m_capacityAndFlags;
     unsigned int unk28;
     unsigned int unk2c;
     unsigned int unk30;
@@ -225,11 +225,11 @@ struct Record
     unsigned int unk64;
     unsigned int unk68;
     unsigned int unk6c;
-    float value;
+    float m_timeSinceLastModify;
 };
 void hkbMoveCharacterModifier_update(Record* record, unsigned int context, float value)
 {
-    record->value = value;
+    record->m_timeSinceLastModify = value;
 }
 
 // @f4 0x141ef1770  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.cpp:42
@@ -315,8 +315,8 @@ extern unsigned char hkbMoveCharacterModifier_vftable[8];
 
 struct hkbMoveCharacterModifier {
     void* vtablePtr;
-    long long unk08, unk10, unk18, unk20, unk28, unk30, unk38;
-    struct FlagBytes { unsigned char b0, b1, b2, b3, b4, b5, b6, b7; } m_flags40;
+    long long unk08, m_variableBindingSet, m_cachedBindables_m_data, unk20, unk28, m_userData, m_name;
+    struct FlagBytes { unsigned char b0, b1, m_cloneState, m_type, b4, b5, b6, b7; } m_flags40;
     hkbMoveCharacterModifier(hkFinishLoadedObjectFlag flag);
 };
 
@@ -324,7 +324,7 @@ hkbMoveCharacterModifier::hkbMoveCharacterModifier(hkFinishLoadedObjectFlag flag
     hkbNode_ctor_hkFinishLoadedObjectFlag(this, flag);
     this->vtablePtr = hkbMoveCharacterModifier_vftable;
     if (flag.m_finishing != 0)
-        m_flags40.b3 = 0x54;
+        m_flags40.m_type = 0x54;
 }
 
 // @f4 0x141ef1840  Havok/behavior/behavior/modifier/movecharacter/hkbMoveCharacterModifier.h:21

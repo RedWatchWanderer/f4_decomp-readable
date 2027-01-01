@@ -69,14 +69,14 @@ struct BGSPackageDataList
     uint8_t data[0x18];
 };
 
-struct CustomActorPackageData_Source
+struct TESCustomPackageData
 {
     uint64_t                    unk00;
-    BGSPackageDataList data; // 0x08
+    BGSPackageDataList Data; // 0x08
 };
 
 struct CustomActorPackageData_Package;
-CustomActorPackageData_Source* TESPackage_GetCustomPackageData(CustomActorPackageData_Package* package); // the package's data
+TESCustomPackageData* TESPackage_GetCustomPackageData(CustomActorPackageData_Package* package); // the package's data
 
 // src: RTTI
 class IProcedureTreeExecState;
@@ -86,7 +86,7 @@ public:
     CustomActorPackageData* CustomActorPackageData_ctor(CustomActorPackageData_Package* package);
 
     void**                      vtable; // 0x00
-    BGSPackageDataList data;   // 0x08
+    BGSPackageDataList PackageData;   // 0x08
     IProcedureTreeExecState*                       pProcedureExecState;  // 0x20
 };
 
@@ -94,13 +94,13 @@ public:
 CustomActorPackageData* CustomActorPackageData::CustomActorPackageData_ctor(CustomActorPackageData_Package* apPackage)
 {
     vtable = CustomActorPackageData_vftable;
-    data.BGSPackageDataList_ctor();
+    PackageData.BGSPackageDataList_ctor();
     pProcedureExecState = NULL;
     if (apPackage)
     {
-        CustomActorPackageData_Source* source = TESPackage_GetCustomPackageData(apPackage);
+        TESCustomPackageData* source = TESPackage_GetCustomPackageData(apPackage);
         if (source)
-            data.BGSPackageDataList_Copy(&source->data);
+            PackageData.BGSPackageDataList_Copy(&source->Data);
     }
     return this;
 }
@@ -277,7 +277,7 @@ class CustomActorPackageData
 public:
     VTable* vtable;                      // 0x00
     uint8_t pad_08[0x18];                // 0x08
-    IProcedureTreeExecState* execState;  // 0x20
+    IProcedureTreeExecState* pProcedureExecState;  // 0x20
 };
 
 struct ActorPackageLoadFormBuffer
@@ -306,20 +306,20 @@ void CustomActorPackageData_InitLoadGame(CustomActorPackageData* self, ActorPack
     else if (ppack->type == 0x21)
         pcustomData->BuildWaitForDialogueProcedureTree();
 
-    if (self->execState)
+    if (self->pProcedureExecState)
     {
-        ((SetFormFn)self->execState->vtable->fn[8])(self->execState, apCustomLoadGameBuffer->pBuffer);
+        ((SetFormFn)self->pProcedureExecState->vtable->fn[8])(self->pProcedureExecState, apCustomLoadGameBuffer->pBuffer);
 
         if (!ppack->IsCreated() && pcustomData && LinkedNode_GetFinalValue(pcustomData))
         {
             LinkedNodeValue* value = (LinkedNodeValue*)LinkedNode_GetFinalValue(pcustomData);
-            if (!((AcceptStateFn)value->vtable->fn[17])(value, self->execState))
+            if (!((AcceptStateFn)value->vtable->fn[17])(value, self->pProcedureExecState))
             {
                 uint32_t formID = ppack->formID;
                 SaveGameWarning("Resetting out-of-date exec state data from savegame for package '%s' (%08X).",
                                 ((GetFormNameFn)ppack->vtable->fn[58])(ppack), formID);
-                BGSProcedureTreeExecStateFactory::DestroySafe(self->execState);
-                self->execState = 0;
+                BGSProcedureTreeExecStateFactory::DestroySafe(self->pProcedureExecState);
+                self->pProcedureExecState = 0;
                 ((SetFormFn)self->vtable->fn[8])(self, ppack);
             }
         }

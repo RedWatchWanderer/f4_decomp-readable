@@ -11,7 +11,7 @@ extern __declspec(thread) unsigned int etMemContextS;
 class BSFixedString {
 public:
     BSFixedString(const char*);
-    const char* data;
+    const char* pData;
 };
 class CombatBlackboardFlag;
 class CombatBlackboardManager { public: void AddFlag(const CombatBlackboardFlag*); };
@@ -59,33 +59,33 @@ public:
     virtual void DestroyValue(void* apValue) const; // +0x20
 };
 
-struct ScatterEntry
+struct BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int
 {
-    const CombatBlackboardMemberBase* key; // +0x00
-    uint32_t value;                        // +0x08
-    ScatterEntry* next;                    // +0x10
+    const CombatBlackboardMemberBase* Key; // +0x00
+    uint32_t Value;                        // +0x08
+    BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* pNext;                    // +0x10
 };
 
-struct ScatterTable
+struct BSTDefaultScatterTable
 {
     uint32_t unk00;        // +0x00 (at +0x08 of CombatBlackboard)
-    uint32_t capacity;     // +0x04 (at +0x0c)
+    uint32_t uiSize;     // +0x04 (at +0x0c)
     uint8_t pad08[0x18];   // +0x08..+0x1f
-    ScatterEntry* entries; // +0x20 (at +0x28)
+    BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* pTable; // +0x20 (at +0x28)
 
     void BSTScatterTableBase_dtor_CombatBlackboardMemberBase_uint();
 
-    ~ScatterTable()
+    ~BSTDefaultScatterTable()
     {
         BSTScatterTableBase_dtor_CombatBlackboardMemberBase_uint();
     }
 
     struct iterator
     {
-        ScatterEntry* cur;
-        ScatterEntry* end;
+        BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* cur;
+        BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* end;
 
-        iterator(ScatterEntry* apCur, ScatterEntry* apEnd) : cur(apCur), end(apEnd) {}
+        iterator(BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* apCur, BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* apEnd) : cur(apCur), end(apEnd) {}
 
         bool operator!=(const iterator& arOther) const { return cur != arOther.cur; }
 
@@ -94,23 +94,23 @@ struct ScatterTable
             do
             {
                 ++cur;
-            } while (cur < end && !cur->next);
+            } while (cur < end && !cur->pNext);
             return *this;
         }
     };
 
     iterator begin()
     {
-        ScatterEntry* cur = 0;
-        ScatterEntry* end = 0;
-        if (entries)
+        BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* cur = 0;
+        BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* end = 0;
+        if (pTable)
         {
-            cur = entries;
-            end = entries + capacity;
+            cur = pTable;
+            end = pTable + uiSize;
             bool occupied = false;
             while (!occupied)
             {
-                if (cur >= end || cur->next)
+                if (cur >= end || cur->pNext)
                     occupied = true;
                 else
                     ++cur;
@@ -121,7 +121,7 @@ struct ScatterTable
 
     iterator end()
     {
-        ScatterEntry* endPtr = entries ? entries + capacity : 0;
+        BSTScatterTableEntry_CombatBlackboardMemberBase_ptr_unsigned_int* endPtr = pTable ? pTable + uiSize : 0;
         return iterator(endPtr, endPtr);
     }
 };
@@ -148,8 +148,8 @@ class CombatBlackboard
 {
 public:
     uint64_t unk00;          // +0x00
-    ScatterTable members;    // +0x08
-    CombatBehaviorStack buffer; // +0x30
+    BSTDefaultScatterTable members;    // +0x08
+    CombatBehaviorStack Stack; // +0x30
 
     ~CombatBlackboard();
 };
@@ -157,21 +157,21 @@ public:
 // src: PC_PDB_2019 0x141001480
 CombatBlackboard::~CombatBlackboard()
 {
-    for (ScatterTable::iterator it = members.begin(); it != members.end(); ++it)
+    for (BSTDefaultScatterTable::iterator it = members.begin(); it != members.end(); ++it)
     {
         const CombatBlackboardMemberBase* member = 0;
         uint32_t offset = 0;
         if (it.cur)
         {
-            member = it.cur->key;
-            offset = it.cur->value;
+            member = it.cur->Key;
+            offset = it.cur->Value;
         }
         if ((offset & 0xf0000000u) == 0)
         {
-            member->DestroyValue(buffer.pBuffer + offset);
+            member->DestroyValue(Stack.pBuffer + offset);
         }
     }
-    buffer.Clear();
+    Stack.Clear();
 }
 }   // namespace ns_CombatBlackboard_dtor
 

@@ -19,7 +19,7 @@ class BSFixedString {
 public:
     ~BSFixedString() { BSFixedString_dtor(this); }
 private:
-    const char* data;
+    const char* pData;
 };
 
 template <class First, class Second>
@@ -295,10 +295,10 @@ class BSAnimationGraphManager {
     void UnregisterChannels(const BSTArray<ChannelPtr, Allocator>& channels, BSScrapArray<ChannelPtr>& removedChannels);
 
     unsigned char beforeDependentManagers[0x58];
-    BSTArray<DependentManagerSmartPtr, BSTArrayHeapAllocator> dependentManagers;
+    BSTArray<DependentManagerSmartPtr, BSTArrayHeapAllocator> spSubManagersA;
     unsigned char beforeChannelLock[0x58];
     BSSpinLock channelLock;
-    BSSpinLock dependentManagersLock;
+    BSSpinLock slDependentManagerLock;
 
 public:
     // src: PC_PDB_2019 0x14160b4e0
@@ -314,11 +314,11 @@ public:
 template <>
 bool BSAnimationGraphManager::RemoveDependentManagerHelper<BSScrapArrayAllocator>(
     const ManagerPtr& manager, const BSTArray<ChannelPtr, BSScrapArrayAllocator>& channels) {
-    BSAutoLock<BSSpinLock> guard(dependentManagersLock);
+    BSAutoLock<BSSpinLock> guard(slDependentManagerLock);
 
     const uint32_t notFound = uint32_t(-1);
     typedef BSTArray<DependentManagerSmartPtr, BSTArrayHeapAllocator> ManagerArray;
-    ManagerArray& managers = dependentManagers;
+    ManagerArray& managers = spSubManagersA;
     uint32_t index = notFound;
     const uint32_t count = managers.GetSize();
     for (uint32_t i = 0; i < count && index == notFound; ++i) {
@@ -378,13 +378,13 @@ public:
 class BSScrapArrayAllocator
 {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiCapacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
 
     void Deallocate();
 
     ScrapHeap* pScrapHeap;
-    void* pData;
-    uint32_t uiCapacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* apArray) throw();                     // BSTArrayBase::BSTArrayBase
@@ -406,7 +406,7 @@ public:
 
     ~BSScrapArray()
     {
-        T* pItems = static_cast<T*>(pData);
+        T* pItems = static_cast<T*>(pBuffer);
         if (pItems) {
             const uint32_t uiCount = size;
             for (uint32_t i = 0; i < uiCount; ++i) {
@@ -430,8 +430,8 @@ public:
         T* pEntry;
     };
 
-    iterator begin() const { return iterator(!size ? 0 : static_cast<T*>(pData)); }
-    iterator end() const { return iterator(!size ? 0 : static_cast<T*>(pData) + size); }
+    iterator begin() const { return iterator(!size ? 0 : static_cast<T*>(pBuffer)); }
+    iterator end() const { return iterator(!size ? 0 : static_cast<T*>(pBuffer) + size); }
 };
 
 class BSAnimationGraphManager;

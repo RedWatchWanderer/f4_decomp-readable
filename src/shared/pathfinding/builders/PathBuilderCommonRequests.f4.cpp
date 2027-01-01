@@ -148,7 +148,7 @@ class BSPathingRequest
 public:
     virtual ~BSPathingRequest();
     virtual unsigned int GetType() const;        // slot 1
-    volatile long iRefCount;                     // 0x8
+    volatile long uiRefCount;                     // 0x8
 };
 
 
@@ -188,27 +188,27 @@ public:
 };
 
 // A request pointer handed to a builder by const&; its holder counts the reference by hand (Q14: shaped for the bytes).
-struct BSTPathingRequestRef
+struct BSTSmartPointer_BSPathingRequest
 {
     BSPathingRequest* pPtr;                      // 0x0
 };
 
 unsigned int PathingRequestStopMoving_GetClassType();                    // PathingRequestStopMoving::GetClassType
-bool BuildZeroLengthPath(const BSTPathingRequestRef& arRequest, BSTSmartPointer<BSPathingSolution>& arSolution);   // BuildZeroLengthPath
+bool BuildZeroLengthPath(const BSTSmartPointer_BSPathingRequest& arRequest, BSTSmartPointer<BSPathingSolution>& arSolution);   // BuildZeroLengthPath
 
 // The builder of the zero-length path (its BuildPath is inlined into the factory below)
 class PathBuilderStopMovingPath
 {
 public:
-    bool BuildPath(const BSTPathingRequestRef& arRequest, BSTSmartPointer<BSPathingSolution>& arSolution) const
+    bool BuildPath(const BSTSmartPointer_BSPathingRequest& arRequest, BSTSmartPointer<BSPathingSolution>& arSolution) const
     {
         BSPathingRequest* pRequest = arRequest.pPtr;
-        BSTPathingRequestRef spRequest = { pRequest };
+        BSTSmartPointer_BSPathingRequest spRequest = { pRequest };
         if (pRequest)
-            _InterlockedIncrement(&pRequest->iRefCount);
+            _InterlockedIncrement(&pRequest->uiRefCount);
         bool bResult = BuildZeroLengthPath(spRequest, arSolution);
         // Q14: the reference is released through the pointer, not reloaded from spRequest
-        if (pRequest && _InterlockedDecrement(&pRequest->iRefCount) == 0)
+        if (pRequest && _InterlockedDecrement(&pRequest->uiRefCount) == 0)
             delete pRequest;
         return bResult;
     }
@@ -221,13 +221,13 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestStopMoving(const voi
     if (aspRequest.pPtr && aspRequest.pPtr->GetType() == PathingRequestStopMoving_GetClassType())
     {
         BSPathingRequest* pRequest = aspRequest.pPtr;
-        BSTPathingRequestRef spRequest = { pRequest };
+        BSTSmartPointer_BSPathingRequest spRequest = { pRequest };
         if (pRequest)
-            _InterlockedIncrement(&pRequest->iRefCount);
+            _InterlockedIncrement(&pRequest->uiRefCount);
         PathBuilderStopMovingPath builder;
         bResult = builder.BuildPath(spRequest, aspRetSolution);
         // Q14: the reference is released through the pointer, not reloaded from spRequest
-        if (pRequest && _InterlockedDecrement(&pRequest->iRefCount) == 0)
+        if (pRequest && _InterlockedDecrement(&pRequest->uiRefCount) == 0)
             delete pRequest;
     }
     else

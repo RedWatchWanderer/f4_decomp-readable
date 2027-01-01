@@ -608,7 +608,7 @@ class Actor;
 class CombatGroup {
 public:
   char pad[0x18];
-  unsigned uiTargetCount;
+  unsigned TargetArray_iSize;
   void RemoveMember(Actor *apActor);
 };
 template <int INDEX_BITS, int AGE_BITS> class BSUntypedPointerHandle {
@@ -630,17 +630,17 @@ public:
 };
 class PlayerEvaluateCombatFunctor {
 public:
-  PlayerEvaluateCombatFunctor() : uiCount(0), uiCombatCount(0) {}
-  unsigned uiCount;
-  unsigned uiCombatCount;
+  PlayerEvaluateCombatFunctor() : uiActiveCombatantCount(0), uiTotalCombatantCount(0) {}
+  unsigned uiActiveCombatantCount;
+  unsigned uiTotalCombatantCount;
 };
 class CombatManager {
 public:
   template <class T> void ForEachCombatGroupMember(T &arFunctor) const;
 };
 struct PickRefStateChangedEvent {
-  bool bA;
-  bool bB;
+  bool OptionalValue_AlignedBuffer;
+  bool OptionalValue_hasValue;
 };
 template <class T> class BSTEventSource {
 public:
@@ -683,7 +683,7 @@ public:
   char pad3[0xcb4 - 0xc80];
   float fCombatTimer;
   char pad4[0xcc4 - 0xcb8];
-  unsigned uiNumberOfCombatTargets;
+  unsigned uiActiveCombatantCount;
   char pad5[0xdff - 0xcc8];
   unsigned char bInCombat : 1;
   unsigned char bPositionReserved : 1;
@@ -691,13 +691,13 @@ public:
   bool EvaluateCombat() {
     PlayerEvaluateCombatFunctor functor;
     BSTSingletonSDMBase_pinstanceS_CombatManager->ForEachCombatGroupMember(functor);
-    uiNumberOfCombatTargets = functor.uiCount;
-    return functor.uiCombatCount != 0;
+    uiActiveCombatantCount = functor.uiActiveCombatantCount;
+    return functor.uiTotalCombatantCount != 0;
   }
 };
 // src: PC_PDB_2019 0x140efbcc0
 void PlayerCharacter::UpdatePlayerCombat(float afDelta) {
-  if (pCombatGroup && !pCombatGroup->uiTargetCount) {
+  if (pCombatGroup && !pCombatGroup->TargetArray_iSize) {
     pCombatGroup->RemoveMember(this);
     pCombatGroup = 0;
     NotifyCombatStateChanged(ACTOR_COMBAT_STATE_NONE);
@@ -706,7 +706,7 @@ void PlayerCharacter::UpdatePlayerCombat(float afDelta) {
     fCombatTimer += afDelta;
   else
     fCombatTimer = 0;
-  if (EvaluateCombat() || (pCombatGroup && pCombatGroup->uiTargetCount)) {
+  if (EvaluateCombat() || (pCombatGroup && pCombatGroup->TargetArray_iSize)) {
     if (!bPositionReserved) {
       PickRefStateChangedEvent functor = {true, true};
       GetPickRefEventSource()->kSource.Notify(functor);
@@ -780,13 +780,13 @@ struct TESObjectWEAP
 struct TBO_InstanceData  // src: PDB 1.10.155
 {
     virtual ~TBO_InstanceData();
-    volatile long refCount;  // BSIntrusiveRefCounted
+    volatile long uiRefCount;  // BSIntrusiveRefCounted
 };
 
 struct BGSObjectInstanceT_TESObjectWEAP
 {
     TESObjectWEAP* pObject;           // 0x00
-    TBO_InstanceData* pInstanceData;  // 0x08
+    TBO_InstanceData* spInstanceData;  // 0x08
 };
 
 extern unsigned BGSEquipIndex_DEFAULT;
@@ -804,8 +804,8 @@ extern "C" bool PlayerCharacter_CanUseCover(PlayerCharacter* player)
         && (weapon.pObject->eType == 7 || weapon.pObject->eType == 9)
         && (((int)(player->weaponStateBits >> 1)) & 7) >= 3;
 
-    TBO_InstanceData* instanceData = weapon.pInstanceData;
-    if (instanceData != nullptr && _InterlockedDecrement(&instanceData->refCount) == 0)
+    TBO_InstanceData* instanceData = weapon.spInstanceData;
+    if (instanceData != nullptr && _InterlockedDecrement(&instanceData->uiRefCount) == 0)
         delete instanceData;
 
     return canUse;
@@ -940,14 +940,14 @@ struct ActorData
     BGSKeywordForm keywords;
 };
 
-struct LookupResult
+struct BGSObjectInstanceT_TESObjectWEAP
 {
-    ActorData* actor;
-    TBO_InstanceData* instance;
+    ActorData* pObject;
+    TBO_InstanceData* spInstanceData;
 
     void Release()
     {
-        TBO_InstanceData* current = instance;
+        TBO_InstanceData* current = spInstanceData;
         if (current && _InterlockedDecrement(&current->uiRefCount) == 0)
             current->Destroy(1);
     }
@@ -955,7 +955,7 @@ struct LookupResult
 
 struct ActorManager
 {
-    LookupResult Actor_GetCurrentWeapon(uint32_t handle);
+    BGSObjectInstanceT_TESObjectWEAP Actor_GetCurrentWeapon(uint32_t handle);
 };
 
 struct SoundGroup
@@ -999,10 +999,10 @@ void PlayerCharacter::PlayerCharacter_EnterIronSights()
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SNEAK, ActionInput::AP_TRY);
     else
         CoverData_fPeekTimer = 0;
-    LookupResult result = pPlayer_2->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-    if (result.actor)
+    BGSObjectInstanceT_TESObjectWEAP result = pPlayer_2->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+    if (result.pObject)
     {
-        SoundGroup* group = !result.actor->keywords.HasKeyword(PlayerCoverSoundWeaponAKeyword_pForm, result.instance) ? &PlayerCoverSoundWeaponDefaultIn : &PlayerCoverSoundWeaponAIn;
+        SoundGroup* group = !result.pObject->keywords.HasKeyword(PlayerCoverSoundWeaponAKeyword_pForm, result.spInstanceData) ? &PlayerCoverSoundWeaponDefaultIn : &PlayerCoverSoundWeaponAIn;
         UIUtils_PlayMenuSound_BGSSoundDescriptorForm(group->sound, true);
     }
     result.Release();
@@ -1027,13 +1027,13 @@ enum ACTOR_STANCE_MODIFIER { kUnmodifiedStance = 0 };
 class ActorStance {
 public:
     ActorStance(ACTOR_STANCE stance, ACTOR_STANCE_MODIFIER modifier, bool graphStance)
-        : stance(static_cast<uint8_t>(stance)), modifier(static_cast<uint8_t>(modifier)), graphStance(graphStance)
+        : ucStance(static_cast<uint8_t>(stance)), ucStanceModifier(static_cast<uint8_t>(modifier)), bMirrored(graphStance)
     {}
 
 private:
-    uint8_t stance;
-    uint8_t modifier;
-    bool graphStance;
+    uint8_t ucStance;
+    uint8_t ucStanceModifier;
+    bool bMirrored;
 };
 
 enum DEFAULT_OBJECT { kActionSneak = 0x30 };
@@ -1076,33 +1076,33 @@ public:
 private:
     enum CoverState { kNoCover, kCoverCrouch };
     unsigned char beforePlayerFields[0x6a4 - 0x140];
-    NiPoint3 coverPosition;
-    float coverOffset;
+    NiPoint3 CoverData_PeekLocation;
+    float CoverData_fPeekTimer;
     unsigned char beforeCoverState[8];
-    CoverState coverState;
+    CoverState CoverData_ePeekState;
 };
 
 // src: PC_PDB_2019 0x140efcd10
 void PlayerCharacter::ExitIronSights()
 {
-    if (!CanUseCover() || coverState == kNoCover)
+    if (!CanUseCover() || CoverData_ePeekState == kNoCover)
         return;
     {
-        const float coverX = coverPosition.x;
-        const float coverY = coverPosition.y;
+        const float coverX = CoverData_PeekLocation.x;
+        const float coverY = CoverData_PeekLocation.y;
         const __m128 playerPosition = _mm_load_ps(&position.x);
-        NiPoint3A vector(coverX, coverY, coverPosition.z);
+        NiPoint3A vector(coverX, coverY, CoverData_PeekLocation.z);
         const __m128 delta = _mm_sub_ps(playerPosition, _mm_load_ps(&vector.x));
         const float radiusSquared = fPlayerCoverPeekMaxMovementDistance_uValue_str * fPlayerCoverPeekMaxMovementDistance_uValue_str;
         const float deltaX = _mm_cvtss_f32(delta);
         const float deltaY = _mm_cvtss_f32(_mm_shuffle_ps(delta, delta, _MM_SHUFFLE(1, 1, 1, 1)));
         const float distanceSquared = deltaY * deltaY + deltaX * deltaX;
         if (!(distanceSquared >= radiusSquared)) {
-            if (coverState != kCoverCrouch)
-                coverOffset = 0.0f;
+            if (CoverData_ePeekState != kCoverCrouch)
+                CoverData_fPeekTimer = 0.0f;
             else if (!IsSneaking())
                 BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kActionSneak, ActionInput::kTry);
-        } else if (coverState == kCoverCrouch && !IsSneaking()) {
+        } else if (CoverData_ePeekState == kCoverCrouch && !IsSneaking()) {
             NiPoint3 location;
             GetLineOfFireData(fPlayerCoverGunBlockedDistance_uValue_str, location, vector);
             const ActorStance crouch(kCrouchedStance, kUnmodifiedStance, false);
@@ -1112,7 +1112,7 @@ void PlayerCharacter::ExitIronSights()
                 BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kActionSneak, ActionInput::kTry);
         }
     }
-    coverState = kNoCover;
+    CoverData_ePeekState = kNoCover;
     return UpdateGunBlocked(0.0f);
 }
 }   // namespace ns_PlayerCharacter_ExitIronSights
@@ -1233,7 +1233,7 @@ class BSTValueEventSource {
 public:
     virtual ~BSTValueEventSource();
 
-    Event value; // src: current event payload
+    Event OptionalValue_AlignedBuffer; // src: current event payload
 
 private:
     BSSpinLock valueLock; // src: modding community
@@ -1401,7 +1401,7 @@ void PlayerCharacter::GetAutoAimActor(NiPointer<Actor>& arAutoAimActor) const
 
     NiPointer<Actor> spautoAim;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
-        hAutoAimActor.value.actor, spautoAim);
+        hAutoAimActor.OptionalValue_AlignedBuffer.actor, spautoAim);
     Actor* autoAimActor = spautoAim;
     if (autoAimActor && autoAimActor->Get3D()) {
         Actor* previous = arAutoAimActor.m_pObject;
@@ -1660,7 +1660,7 @@ public:
     virtual void* GetBiped(uint8_t which);
 };
 
-struct Opt { int v; };
+struct Opt { int uiIndex; };
 
 void Actor_AttachArrow(LocalPC* self, void* p, Opt o);
 
@@ -1686,7 +1686,7 @@ struct PlayerCharacterVTable;
 
 struct PlayerCharacter
 {
-    PlayerCharacterVTable* vtable;
+    PlayerCharacterVTable* SourceFiles;
     virtual void DetachArrow(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> const& __formal, BGSEquipIndex aEquipIndex);
 };
 
@@ -1814,13 +1814,13 @@ extern "C" {
 struct PlayerCharacter_AddLastOneHandItem_Target
 {
     uint8_t unk00[0x30];
-    uint32_t type;
+    uint32_t ParentSlotA_iSize;
 };
 
 extern "C" void PlayerCharacter_AddLastOneHandItem(void* rcx, void* rdx)
 {
     PlayerCharacter_AddLastOneHandItem_Target* rax = *(PlayerCharacter_AddLastOneHandItem_Target**)((uint8_t*)rdx + 0x10);
-    if (rax->type < 2)
+    if (rax->ParentSlotA_iSize < 2)
     {
         void* next_rcx = (reinterpret_cast<uint8_t*>(rcx) + 0xC98);
         BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(next_rcx);
@@ -1864,14 +1864,14 @@ int PlayerCharacter_Combat_lambda_f9dcde78_operator_call(Target** slot)
 
 // @f4 0x140effca0  game/ai/PlayerCharacter_Combat.cpp:387
 namespace ns_PlayerCharacter_Combat_lambda_33a1f69a_operator_call {
-struct Object {
-    uint32_t id;
+struct BSPointerHandle_Actor {
+    uint32_t iBits;
 };
 
 struct Object2 {
-    void* handle;
-    struct Inner* inner;
-    void* owner;
+    void* PlayerPos;
+    struct Inner* fcompassDistSquare;
+    void* __this;
 };
 
 struct Inner {
@@ -1890,16 +1890,16 @@ struct Functor {
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern unsigned char ShouldDisplayHUDMarker(void* a, void* b, float c);
 
-unsigned int PlayerCharacter_Combat_lambda_33a1f69a_operator_call(Object2* a, Object* ahActor)
+unsigned int PlayerCharacter_Combat_lambda_33a1f69a_operator_call(Object2* a, BSPointerHandle_Actor* ahActor)
 {
-    uint32_t tmp = ahActor->id;
-    if (ShouldDisplayHUDMarker(&tmp, a->handle, a->inner->value)) {
-        Arr* arr = (Arr*)((uint8_t*)a->owner + 0xc80);
+    uint32_t tmp = ahActor->iBits;
+    if (ShouldDisplayHUDMarker(&tmp, a->PlayerPos, a->fcompassDistSquare->value)) {
+        Arr* arr = (Arr*)((uint8_t*)a->__this + 0xc80);
         uint32_t index = arr->AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&Functor(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, arr), arr->capacity, 4);
         if (index != (uint32_t)-1) {
             uint32_t* slot = (uint32_t*)arr->data + index;
             if (slot) {
-                *slot = ahActor->id;
+                *slot = ahActor->iBits;
             }
         }
     }
@@ -2015,7 +2015,7 @@ class TESObjectWEAP : public TESForm {
 public:
     struct InstanceData : public TBO_InstanceData {
         std::aligned_storage<0x58, 8>::type weaponAttributes;
-        TESAmmo* ammo;
+        TESAmmo* pAmmo;
     };
 
     std::aligned_storage<0x178, 8>::type weaponFormComponents;
@@ -2025,7 +2025,7 @@ public:
 
     __declspec(nothrow) BGSProjectile* GetProjectile(const InstanceData* instanceData) const
     {
-        return GetProjectile(instanceData ? instanceData->ammo : weaponData.ammo, instanceData);
+        return GetProjectile(instanceData ? instanceData->pAmmo : weaponData.pAmmo, instanceData);
     }
 };
 
@@ -3069,7 +3069,7 @@ namespace ns_PlayerMagnetismUtil_ActorTargetFinder_dtor {
 struct NiRefObject {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long refCount;
+    volatile long m_uiRefCount;
 };
 struct Actor {
     uint64_t unk00;
@@ -3085,7 +3085,7 @@ struct ActorTargetFinder {
 static inline void DecRef(Actor* s) {
     if (s) {
         NiRefObject* r = &s->r;
-        if (((_InterlockedExchangeAdd(&r->refCount, -1) - 1) & 0x3ff) == 0) {
+        if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3ff) == 0) {
             r->DeleteThis();
         }
     }
@@ -3103,26 +3103,26 @@ void PlayerMagnetismUtil_ActorTargetFinder_dtor(ActorTargetFinder* p) {
 struct RefCounted42a {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
-    long count;                       // 0x08
+    long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* held;              // 0x00
+    RefCounted42a* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
 RefCell42a* NiPointer_ImageSpaceModifierInstanceDOF_operator_assign(RefCell42a* self, RefCounted42a* apObject)
 {
-    RefCounted42a* ptmp = self->held;
+    RefCounted42a* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->count);
+            _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->count) == 0) {
+            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
             }
         }
@@ -3133,34 +3133,34 @@ RefCell42a* NiPointer_ImageSpaceModifierInstanceDOF_operator_assign(RefCell42a* 
 
 // @f4 0x140f013a0  game/ai/PlayerCharacter_Combat.cpp:234
 namespace ns_PlayerEvaluateCombatFunctor_operator_call_CombatGroup {
-struct Arg1;
-struct Object;
+struct CombatGroup;
+struct PlayerEvaluateCombatFunctor;
 
-struct Arg1
+struct CombatGroup
 {
 	char pad00[0x30];
-	unsigned int u30;
+	unsigned int MemberArray_iSize;
 	char pad34[0x64];
-	unsigned int u98;
+	unsigned int uiSearchCount;
 };
 
-struct Object
+struct PlayerEvaluateCombatFunctor
 {
 	char pad00[0x4];
-	unsigned int u4;
+	unsigned int uiTotalCombatantCount;
 };
 
 extern unsigned __int64 pPlayer_2;
-unsigned char CombatGroup_IsTarget(Arg1*, unsigned __int64);
+unsigned char CombatGroup_IsTarget(CombatGroup*, unsigned __int64);
 
-unsigned char PlayerEvaluateCombatFunctor_operator_call_CombatGroup(Object* apThis, Arg1* apCombatGroup)
+unsigned char PlayerEvaluateCombatFunctor_operator_call_CombatGroup(PlayerEvaluateCombatFunctor* apThis, CombatGroup* apCombatGroup)
 {
 	unsigned char target = CombatGroup_IsTarget(apCombatGroup, pPlayer_2);
 	if ((unsigned char)target)
 	{
-	unsigned int u302 = apCombatGroup->u30;
-	apThis->u4 = apThis->u4 + u302;
-	return apCombatGroup->u98 <= 0;
+	unsigned int u302 = apCombatGroup->MemberArray_iSize;
+	apThis->uiTotalCombatantCount = apThis->uiTotalCombatantCount + u302;
+	return apCombatGroup->uiSearchCount <= 0;
 	}
 	return 0;
 }
@@ -3195,21 +3195,21 @@ struct EquippedItem {
     EquippedItemData* spData;
 };
 
-struct Obj {
-    EquippedItem* m_o0;
-    uint32_t m_o8;
+struct BSTArray_EquippedItem {
+    EquippedItem* pBuffer;
+    uint32_t iAllocSize;
 
     uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const EquippedItem* src);
 };
 
-uint32_t Obj::BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const EquippedItem* aValue) {
+uint32_t BSTArray_EquippedItem::BSTArray_EquippedItem_BSTArrayHeapAllocator_Add(const EquippedItem* aValue) {
     uint32_t iindex;
     {
         Functor f(this);
-        iindex = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(this) + 0x10, &f, m_o8, 0x28);
+        iindex = BSTArrayBase_AddUninitialized(reinterpret_cast<char*>(this) + 0x10, &f, iAllocSize, 0x28);
     }
     if (iindex != 0xFFFFFFFF) {
-        EquippedItem* dst = reinterpret_cast<EquippedItem*>(reinterpret_cast<char*>(m_o0) + static_cast<uint64_t>(iindex) * 0x28);
+        EquippedItem* dst = reinterpret_cast<EquippedItem*>(reinterpret_cast<char*>(pBuffer) + static_cast<uint64_t>(iindex) * 0x28);
         if (dst) {
             BGSObjectInstance_ctor(dst, aValue);
             dst->pEquipSlot = aValue->pEquipSlot;

@@ -89,12 +89,12 @@ class bhkWorld;
 class hknpBSWorld {
 public:
     char worldState[0x6d0];
-    bhkWorld* pOwner;
+    bhkWorld* m_userData;
 };
 class bhkWorld {
 public:
     char worldState[0x60];
-    hknpBSWorld* world;
+    hknpBSWorld* spWorldNP;
 };
 
 extern void hknpBSWorld_markForWrite(hknpBSWorld const* self);
@@ -108,7 +108,7 @@ struct WorldLock {
     WorldLock(bhkWorld* owner) : mode(Write)
     {
         if (!bhkAutoWorldMark_UseEmptyMarks) {
-            world = owner ? owner->world : 0;
+            world = owner ? owner->spWorldNP : 0;
             if (world)
                 hknpBSWorld_markForWrite(world);
         } else {
@@ -231,7 +231,7 @@ extern const hknpConvexShape* spUnitBoxShapeS;
 class LoadedAreaBound {
 public:
     void* vtable;
-    unsigned refCount;
+    unsigned m_uiRefCount;
     hkAabb LoadedBounds;
     TESObjectCELL* pCurrentCell;
     hknpBSWorld* pWorld;
@@ -266,10 +266,10 @@ void LoadedAreaBound::Create(TESObjectCELL& arCell, const hkAabb& arboundAABB)
 
     bhkWorld* pbhkWorld = arCell.GetHavokWorld();
     if (!pWorld)
-        pWorld = pbhkWorld ? pbhkWorld->world : 0;
+        pWorld = pbhkWorld ? pbhkWorld->spWorldNP : 0;
 
     if (pWorld) {
-        WorldLock lock(pWorld->pOwner);
+        WorldLock lock(pWorld->m_userData);
 
         for (unsigned int i = 0; i < 6; ++i) {
             ClearBound(i);
@@ -448,7 +448,7 @@ public:
 
   char handleAndEvents[0x98];
   TESObjectCELL *pParentCell;
-  NiPoint3A angle, location;
+  NiPoint3A data_Angle, data_Location;
 };
 class bhkCharacterController {
 public:
@@ -485,7 +485,7 @@ bool LoadedAreaBound::WarpPhysicsBody(
         hkAabb bodyAabb;
         arWorld.getBodyAabb(aBodyId, bodyAabb);
         NiPoint3 warpLocation;
-        FindWarpLocation(actor, actor->location, warpLocation, bodyAabb);
+        FindWarpLocation(actor, actor->data_Location, warpLocation, bodyAabb);
         actor->SetPosition(warpLocation, true);
         if (actor->GetCharController())
           actor->GetCharController()->iFlags &= ~32u;
@@ -857,7 +857,7 @@ enum ForEachResult { kStop, kContinue };
 class GridCellArray {
   public:
     char gridOrigin[0x10];
-    unsigned int size;
+    unsigned int iDimension;
     char gridAndAttachQueue[0x2c];
     class QueuedDetach {
       public:
@@ -874,7 +874,7 @@ struct hknpBody {
     char bodyData[0x4c];
 };
 struct hknpBodyId {
-    unsigned value;
+    unsigned m_value;
 };
 class hknpThreadSafetyCheck {
   public:
@@ -1003,7 +1003,7 @@ bool LoadedAreaBound::GetBoundFromCell(TESObjectCELL *apCell, GridCellArray *apC
 
             CellBoundUpdate cellBoundUpdate(worldAabb);
             CellBoundUpdate queuedUpdate = cellBoundUpdate;
-            unsigned size = apCellGrid->size;
+            unsigned size = apCellGrid->iDimension;
             for (unsigned x = 0; x < size; ++x) {
                 for (unsigned y = 0; y < size; ++y) {
                     const GridCell &gridCell = *apCellGrid->Get(x, y);

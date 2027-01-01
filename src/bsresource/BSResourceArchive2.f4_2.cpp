@@ -162,18 +162,18 @@ struct ArchiveRegisteredEvent {
     ArchiveRegisteredEvent(const char* apName, const StreamPtr& arspStream);  // 0x141b7ce90
     ~ArchiveRegisteredEvent();                                                 // 0x141b7cee0
 
-    const char* pName;
-    StreamPtr spStream;
+    const char* spSource;
+    StreamPtr pNameText;
 };
 
 namespace Archive2 {
 
 struct Header {
-    unsigned uiMagic;                       // 0x00
-    unsigned uiVersion;                     // 0x04
-    unsigned uiType;                        // 0x08
-    unsigned uiFileCount;                   // 0x0c
-    unsigned __int64 uiStringTableOffset;   // 0x10
+    unsigned Magic;                       // 0x00
+    unsigned Version;                     // 0x04
+    unsigned ContentsFormat;                        // 0x08
+    unsigned FileCount;                   // 0x0c
+    unsigned __int64 StringTableOffset;   // 0x10
 };
 
 class DataReader {
@@ -258,19 +258,19 @@ public:
     };
 
     DataReader(const StreamPtr& arspStream, DataLoader* apDataLoader, StringLoader* apStringLoader, unsigned auiTotalFiles)
-        : spStream(arspStream), pDataLoader(apDataLoader), pStringLoader(apStringLoader), uiTotalFiles(auiTotalFiles)
+        : spStream(arspStream), pDataLoader(apDataLoader), pStringLoader(apStringLoader), TotalFiles(auiTotalFiles)
     {
     }
     DataReader(DataReader&& arOther)
         : spStream(static_cast<StreamPtr&&>(arOther.spStream)), pDataLoader(arOther.pDataLoader),
-          pStringLoader(arOther.pStringLoader), uiTotalFiles(arOther.uiTotalFiles)
+          pStringLoader(arOther.pStringLoader), TotalFiles(arOther.TotalFiles)
     {
     }
 
     StreamPtr spStream;            // 0x00
     DataLoader* pDataLoader;       // 0x08
     StringLoader* pStringLoader;   // 0x10
-    unsigned uiTotalFiles;         // 0x18
+    unsigned TotalFiles;         // 0x18
 
     // DataLoader::GetData, out of line (callees.h spelling)
     friend ErrorCode BSResource_Archive2_DataReader_DataLoader_GetData(DataLoader* self, const StreamPtr& arspStream, void* apData, unsigned __int64 aSize);
@@ -280,15 +280,15 @@ ErrorCode BSResource_Archive2_DataReader_DataLoader_GetData(DataReader::DataLoad
 class RegisteredEvent : public DataReader {
 public:
     RegisteredEvent(const char* apName, unsigned auiType, unsigned auiFileCount, DataReader&& arReader)
-        : DataReader(static_cast<DataReader&&>(arReader)), NameID(apName), pName(apName), uiType(auiType),
-          uiFileCount(auiFileCount)
+        : DataReader(static_cast<DataReader&&>(arReader)), NameID(apName), pNameText(apName), ContentsFormat(auiType),
+          FileCount(auiFileCount)
     {
     }
 
     ID NameID;              // 0x20
-    const char* pName;      // 0x30
-    unsigned uiType;        // 0x38
-    unsigned uiFileCount;   // 0x3c
+    const char* pNameText;      // 0x30
+    unsigned ContentsFormat;        // 0x38
+    unsigned FileCount;   // 0x3c
 };
 
 class Manager {
@@ -338,12 +338,12 @@ void Register(const char* apNameText, Location* apStart, ArchiveFoundStreamCB* a
                     DataReader::DataLoader dloader;
                     if (dloader.FillBuffer(spstream) == EC_NONE) {
                         Header hdr;
-                        if (dloader.GetDataInline(spstream, &hdr, sizeof(hdr)) == EC_NONE && hdr.uiVersion <= 1) {
+                        if (dloader.GetDataInline(spstream, &hdr, sizeof(hdr)) == EC_NONE && hdr.Version <= 1) {
                             dloader.InitialPosition = dloader.Position;
-                            if (hdr.uiStringTableOffset && hdr.uiStringTableOffset < spstream->uiTotalSize) {
-                                DataReader::StringLoader sloader(spstream, hdr.uiStringTableOffset, hdr.uiFileCount);
-                                RegisteredEvent ev(apNameText, hdr.uiType, hdr.uiFileCount,
-                                    DataReader(spstream, &dloader, &sloader, hdr.uiFileCount));
+                            if (hdr.StringTableOffset && hdr.StringTableOffset < spstream->uiTotalSize) {
+                                DataReader::StringLoader sloader(spstream, hdr.StringTableOffset, hdr.FileCount);
+                                RegisteredEvent ev(apNameText, hdr.ContentsFormat, hdr.FileCount,
+                                    DataReader(spstream, &dloader, &sloader, hdr.FileCount));
                                 BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify(pmanager->RegisteredEventSource, ev);
                                 if (apCB) {
                                     BSStaticStringT<260> dir;
@@ -356,8 +356,8 @@ void Register(const char* apNameText, Location* apStart, ArchiveFoundStreamCB* a
                                     }
                                 }
                             } else {
-                                RegisteredEvent ev(apNameText, hdr.uiType, hdr.uiFileCount,
-                                    DataReader(spstream, &dloader, 0, hdr.uiFileCount));
+                                RegisteredEvent ev(apNameText, hdr.ContentsFormat, hdr.FileCount,
+                                    DataReader(spstream, &dloader, 0, hdr.FileCount));
                                 BSTEventSource_BSResource_Archive2_RegisteredEvent_Notify(pmanager->RegisteredEventSource, ev);
                             }
                         }
@@ -381,26 +381,26 @@ namespace ns_BSResource_Archive2_ReaderStream_DoCreateAsync {
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
 public:
-    T* ptr;
-    BSTSmartPointer() : ptr(0) {}
-    BSTSmartPointer(const BSTSmartPointer& rhs) : ptr(rhs.ptr) {
-        if (rhs.ptr) rhs.ptr->IncRef();
+    T* pPtr;
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer& rhs) : pPtr(rhs.pPtr) {
+        if (rhs.pPtr) rhs.pPtr->IncRef();
     }
     BSTSmartPointer& operator=(const BSTSmartPointer& rhs) {
-        if (ptr != rhs.ptr) {
-            T* old = ptr;
-            ptr = rhs.ptr;
-            if (ptr) ptr->IncRef();
+        if (pPtr != rhs.pPtr) {
+            T* old = pPtr;
+            pPtr = rhs.pPtr;
+            if (pPtr) pPtr->IncRef();
             if (old) old->DecRef();
         }
         return *this;
     }
-    ~BSTSmartPointer() { if (ptr) ptr->DecRef(); }
+    ~BSTSmartPointer() { if (pPtr) pPtr->DecRef(); }
     __forceinline void reset() {
-        if (ptr) {
+        if (pPtr) {
             BSTSmartPointer old;
-            old.ptr = ptr;
-            ptr = 0;
+            old.pPtr = pPtr;
+            pPtr = 0;
         }
     }
     const BSTSmartPointer& operator=(T*);
@@ -446,26 +446,26 @@ public:
 namespace SDirectory2 {
 struct ArchiveTable {
     char directory[0x830];
-    AsyncPtr asyncDataFiles[256];
-    char otherStreams[0x1c30 - 0x1030];
-    unsigned dataFileCount;
+    AsyncPtr AsyncDataFileA[256];
+    char DataFileNameIDA[0x1c30 - 0x1030];
+    unsigned DataFileCount;
     char directoryState[0x24];
-    BSReadWriteLock lock;
+    BSReadWriteLock Lock;
 };
 struct Cursor {
     struct PagePtr { void* pager; void* page; };
-    PagePtr Pages[16];
-    unsigned Positions[16];
+    PagePtr PageA[16];
+    unsigned uiPosA[16];
     unsigned uiDepth;
     char searchState[0x2c];
-    ArchiveTable* pPager;
+    ArchiveTable* pIndex;
     void Clear() {
         unsigned depth = uiDepth;
         if (depth) {
             --depth;
             do {
-                Pages[depth].page = 0;
-                Positions[depth] = 0;
+                PageA[depth].page = 0;
+                uiPosA[depth] = 0;
             } while (depth--);
             uiDepth = 0;
         }
@@ -482,13 +482,13 @@ public:
     struct PacketAlignedBuffer;
     unsigned long long StartOffset;
     PacketAlignedBuffer* pCurrentBuffer;
-    BSFixedString Name;
+    BSFixedString NameText;
     static void* operator new(size_t bytes) throw() {
         return MemoryManager::Instance().Allocate(bytes, 0, false);
     }
     AsyncReaderStream(const AsyncPtr& root, unsigned long long offset, unsigned size, const BSFixedString& name)
-        : AsyncStream(size, root.ptr->uiMinPacketSize), spSource(root), StartOffset(offset), pCurrentBuffer(0) {
-        BSFixedString_ctor_2(&Name, name);
+        : AsyncStream(size, root.pPtr->uiMinPacketSize), spSource(root), StartOffset(offset), pCurrentBuffer(0) {
+        BSFixedString_ctor_2(&NameText, name);
     }
 };
 class ReaderStream : public StreamBase {
@@ -506,14 +506,14 @@ ErrorCode ReaderStream::DoCreateAsync(AsyncPtr& arspResult) const
         AsyncPtr spasyncRoot;
         AsyncPtr source;
         SDirectory2::Cursor* cursor = BSTSingletonSDMBase_pinstanceS_SDirectory2->GetCursor();
-        cursor->pPager->lock.LockForRead();
+        cursor->pIndex->Lock.LockForRead();
         unsigned index = static_cast<unsigned char>(Flags);
-        if (index < cursor->pPager->dataFileCount)
-            source = cursor->pPager->asyncDataFiles[index];
+        if (index < cursor->pIndex->DataFileCount)
+            source = cursor->pIndex->AsyncDataFileA[index];
         cursor->Clear();
-        cursor->pPager->lock.UnlockRead();
-        source.ptr->DoClone(spasyncRoot);
-        if (spasyncRoot.ptr)
+        cursor->pIndex->Lock.UnlockRead();
+        source.pPtr->DoClone(spasyncRoot);
+        if (spasyncRoot.pPtr)
             arspResult = new AsyncReaderStream(spasyncRoot, StartOffset, UncompressedSize, Name);
         else
             arspResult.reset();

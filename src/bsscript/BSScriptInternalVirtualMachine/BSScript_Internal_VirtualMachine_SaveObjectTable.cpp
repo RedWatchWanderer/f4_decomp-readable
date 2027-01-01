@@ -239,11 +239,11 @@ struct WriteObjectTableEntryFunctor {
 
 struct WriteDetachedObjectTableFunctor {
     WriteDetachedObjectTableFunctor(BSStorage& arStorage, const IVMSaveLoadInterface& arSL, const VirtualMachine& arVM)
-        : rStorage(arStorage), rSL(arSL), rVM(arVM), bSuccess(true) {}
+        : rkStorage(arStorage), kSaveLoadInterface(arSL), kVM(arVM), bSuccess(true) {}
     BSContainer::ForEachResult BSScript_Internal_WriteDetachedObjectTableFunctor_operator_call(const BSTSmartPointer<Object>& arObject);
-    BSStorage& rStorage;
-    const IVMSaveLoadInterface& rSL;
-    const VirtualMachine& rVM;
+    BSStorage& rkStorage;
+    const IVMSaveLoadInterface& kSaveLoadInterface;
+    const VirtualMachine& kVM;
     bool bSuccess;
 };
 

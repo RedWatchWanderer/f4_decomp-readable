@@ -38,7 +38,7 @@ public:
         AutoScrapBuffer(size_t size, size_t alignment);
         ~AutoScrapBuffer();
 
-        void* buffer;
+        void* pPtr;
     };
 
     static MemoryManager* GetSingleton();
@@ -68,26 +68,26 @@ public:
 template <class Char, int InlineCapacity, class MemoryPolicy>
 class BSStringT {
 public:
-    BSStringT() : data(nullptr), length(0), capacity(0) {}
+    BSStringT() : pString(nullptr), sLen(0), sMaxLen(0) {}
 
     ~BSStringT() {
-        if (data) {
-            MemoryPolicy::Deallocate(data);
-            data = nullptr;
+        if (pString) {
+            MemoryPolicy::Deallocate(pString);
+            pString = nullptr;
         }
     }
 
     unsigned int GetLength() const {
-        return length == 0xffff ? static_cast<unsigned int>(strlen(data)) : length;
+        return sLen == 0xffff ? static_cast<unsigned int>(strlen(pString)) : sLen;
     }
 
     const Char* c_str() const {
-        return data ? data : "";
+        return pString ? pString : "";
     }
 
-    Char* data;
-    unsigned short length;
-    unsigned short capacity;
+    Char* pString;
+    unsigned short sLen;
+    unsigned short sMaxLen;
 };
 
 typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
@@ -108,13 +108,13 @@ private:
 
 // src: reasoned name for the quest text instance passed to ParseString
 class TESQuest : public TESForm, public TESFullName {
-    uintptr_t unk30;
-    uintptr_t unk38;
+    uintptr_t strFullName;
+    uintptr_t InstanceDataA_pBuffer;
     uintptr_t unk40;
     uintptr_t unk48;
 
 public:
-    unsigned int currentInstanceID;
+    unsigned int uiCurrentInstanceID;
 };
 
 // src: PC_PDB_2019 0x140575430
@@ -150,17 +150,17 @@ unsigned int BGSMessage::GetConvertedDescription(BSFixedString& arTextOUT) const
     BSString messageText;
     GetDescription(messageText, nullptr);
     if (pOwnerQuest)
-        BGSQuestInstanceText::ParseString(messageText, pOwnerQuest, pOwnerQuest->currentInstanceID);
+        BGSQuestInstanceText::ParseString(messageText, pOwnerQuest, pOwnerQuest->uiCurrentInstanceID);
 
     unsigned int doubleText = (messageText.GetLength() + 1) * 2;
     unsigned int bufferSize = 4096;
     if (doubleText > bufferSize)
         bufferSize = doubleText;
     MemoryManager::AutoScrapBuffer buf(bufferSize, 8);
-    memset(buf.buffer, 0, bufferSize);
+    memset(buf.pPtr, 0, bufferSize);
 
-    char* text = messageText.data;
-    char* const buffer = static_cast<char*>(buf.buffer);
+    char* text = messageText.pString;
+    char* const buffer = static_cast<char*>(buf.pPtr);
     char* output = buffer;
     if (text) {
         char* strcode = text;

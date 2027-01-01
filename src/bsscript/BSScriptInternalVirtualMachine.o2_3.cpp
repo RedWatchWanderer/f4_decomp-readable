@@ -112,8 +112,8 @@ struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class P = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
-    T* ptr;
-    T* get() const { return ptr; }
+    T* pPtr;
+    T* get() const { return pPtr; }
 };
 
 namespace BSScript { namespace Internal {
@@ -400,7 +400,7 @@ public:
 class Variable {
 public:
     const BSTSmartPointer<Object>& AsObjectReference() const throw();
-    void* type; void* value;
+    void* VarType; void* uiValue;
 };
 struct StackFrame { char pad[0x28]; Variable kSelf; };  // src: reasoned
 namespace Internal { class CodeTasklet { public: char pad[0x28]; int eResumeReason; }; }  // src: reasoned
@@ -411,7 +411,7 @@ public:
     int eState;                 // 0x68
     int eFreezeState;           // 0x6c
     char pad2[0x18];
-    Internal::CodeTasklet* spOwningTasklet; // 0x88
+    Internal::CodeTasklet* pOwningTasklet; // 0x88
 };
 class ICachedErrorMessage;
 namespace Internal { class VirtualMachine; }
@@ -453,7 +453,7 @@ bool VirtualMachine::AttemptStackThaw(Stack* apStack)
         const BSTSmartPointer<Object>& spObj = apStack->pTop->kSelf.AsObjectReference();
         MemoryContextScope scope(0x13);
         if (!spObj.pPtr || spObj.pPtr->TryLock(apStack)) {
-            CodeTasklet* pTask = apStack->spOwningTasklet;
+            CodeTasklet* pTask = apStack->pOwningTasklet;
             if (pTask) {
                 pTask->eResumeReason = ::BSScript::Internal::CodeTasklet_ResumeReason::RETRY_INSTRUCTION;
                 PushTask(pTask);

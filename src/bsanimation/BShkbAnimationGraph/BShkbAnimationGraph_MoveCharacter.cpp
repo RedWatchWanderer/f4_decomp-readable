@@ -60,9 +60,9 @@ static inline void HkToNi(const hkQuaternionf& arIn, NiMatrix3& arOut)
 class BSTransformDeltaEvent
 {
 public:
-    NiTransform kDelta;         // 0x00
-    hkQsTransformf kPrevious;   // 0x40
-    hkQsTransformf kCurrent;    // 0x70
+    NiTransform nimTransformC;         // 0x00
+    hkQsTransformf StartTransformC;   // 0x40
+    hkQsTransformf EndTransformC;    // 0x70
 };
 
 template <class T>
@@ -180,11 +180,11 @@ void BShkbAnimationGraph::MoveCharacter(const hkQsTransformf& arWorldFromModel)
     NiTransform deltaNiTransform;
     HkToNi(deltaTransf.m_rotation, deltaNiTransform.m_Rotate);
     BSTransformDeltaEvent aEvent;
-    aEvent.kDelta.m_Rotate = deltaNiTransform.m_Rotate;
+    aEvent.nimTransformC.m_Rotate = deltaNiTransform.m_Rotate;
     DirectX::XMVECTOR vTranslate = DirectX::XMVectorAndInt(deltaTransf.m_translation.m_quad, DirectX::g_XMMask3);
     DirectX::XMVECTOR vScale = DirectX::XMVectorAndInt(DirectX::XMVectorSplatX(deltaTransf.m_scale.m_quad), DirectX::g_XMMaskW);
-    _mm_store_ps(&aEvent.kDelta.m_Translate.x, DirectX::XMVectorOrInt(vTranslate, vScale));
-    aEvent.kPrevious = prevHkTransf;
-    aEvent.kCurrent = arWorldFromModel;
+    _mm_store_ps(&aEvent.nimTransformC.m_Translate.x, DirectX::XMVectorOrInt(vTranslate, vScale));
+    aEvent.StartTransformC = prevHkTransf;
+    aEvent.EndTransformC = arWorldFromModel;
     TransformDeltaEventSource.Notify(aEvent);
 }

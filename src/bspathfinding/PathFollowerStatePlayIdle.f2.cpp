@@ -11,7 +11,7 @@
 // @f4 0x142567c00  bspathfinding/PathFollowerStatePlayIdle.cpp:80
 class NiMatrix3 {
 public:
-  __declspec(align(16)) float entry[3][4];
+  __declspec(align(16)) float m_pEntry[3][4];
 };
 
 
@@ -33,10 +33,10 @@ public:
   unsigned int uiRefCount;
   MovementCorrection correction;
   char pad[0x98];
-  __declspec(align(16)) float animEndPoint[4];
+  __declspec(align(16)) float IdleData_MovementData_Translation[4];
   char pad2[0xc0];
-  char idleInfo[8];
-  unsigned int uiIdleID;
+  char IdleData_DynamicAnimationFilename[8];
+  unsigned int IdleData_IdleFormID;
 };
 
 
@@ -97,10 +97,10 @@ struct BSPathingRequest {
 
 struct PathFollowerStateUpdateData {
   char pad[0x20];
-  BSPathingRequest *pRequest;
-  BSPathingSolution* pPath;
-  IMovementState *pState;
-  IMovementControllerRegisterInterface *pContext;
+  BSPathingRequest *spRequest;
+  BSPathingSolution* spPath;
+  IMovementState *rMovementState;
+  IMovementControllerRegisterInterface *pRegisterInterface;
 };
 
 class PathFollowerStatePlayIdle : public IPathFollowerState {
@@ -119,17 +119,17 @@ void PathFollowerStatePlayIdle::Init(const PathFollowerStateUpdateData &arData,
                                      const NiPoint3 &arGoalLocation, float afGoalRadius,
                                      const BSTSmartPointer<IMovementPlayIdleResult> &aspIdleResult) {
   spIdleData = aspIdleData;
-  IMovementSelectIdle *pPlayIdle = arData.pContext ? arData.pContext->GetInterface(IMovementSelectIdle_TypeString) : 0;
+  IMovementSelectIdle *pPlayIdle = arData.pRegisterInterface ? arData.pRegisterInterface->GetInterface(IMovementSelectIdle_TypeString) : 0;
   if (pPlayIdle && spIdleData.pPtr) {
-    if ((arData.pRequest->Goal_Location_uiClientData & 3) == 1 && afGoalRadius > 0.0f) {
+    if ((arData.spRequest->Goal_Location_uiClientData & 3) == 1 && afGoalRadius > 0.0f) {
       NiTransform actorXForm;
-      arData.pState->GetCCTransform(actorXForm);
-      __m128 point = _mm_load_ps(spIdleData.pPtr->animEndPoint);
+      arData.rMovementState->GetCCTransform(actorXForm);
+      __m128 point = _mm_load_ps(spIdleData.pPtr->IdleData_MovementData_Translation);
       __m128 translate = _mm_load_ps(&actorXForm.m_Translate.x);
       __m128 rotated = _mm_add_ps(
-          _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(point, point, 0x55), _mm_load_ps(actorXForm.m_Rotate.entry[1])),
-                     _mm_mul_ps(_mm_shuffle_ps(point, point, 0), _mm_load_ps(actorXForm.m_Rotate.entry[0]))),
-          _mm_mul_ps(_mm_shuffle_ps(point, point, 0xaa), _mm_load_ps(actorXForm.m_Rotate.entry[2])));
+          _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(point, point, 0x55), _mm_load_ps(actorXForm.m_Rotate.m_pEntry[1])),
+                     _mm_mul_ps(_mm_shuffle_ps(point, point, 0), _mm_load_ps(actorXForm.m_Rotate.m_pEntry[0]))),
+          _mm_mul_ps(_mm_shuffle_ps(point, point, 0xaa), _mm_load_ps(actorXForm.m_Rotate.m_pEntry[2])));
       __m128 world = _mm_add_ps(_mm_mul_ps(rotated, _mm_shuffle_ps(translate, translate, 0xff)), translate);
       NiPoint3 untweenedAnimEndPoint;
       untweenedAnimEndPoint.x = _mm_cvtss_f32(world);
@@ -143,7 +143,7 @@ void PathFollowerStatePlayIdle::Init(const PathFollowerStateUpdateData &arData,
     eState = STATE_PLAYING_THIS_FRAME;
     pPlayIdle->StartIdle();
     PathIdleData *pIdle = spIdleData.pPtr;
-    pPlayIdle->PlayIdle(pIdle->uiIdleID, pIdle->idleInfo, &pIdle->correction, aspIdleResult);
+    pPlayIdle->PlayIdle(pIdle->IdleData_IdleFormID, pIdle->IdleData_DynamicAnimationFilename, &pIdle->correction, aspIdleResult);
     if (eState == STATE_PLAYING_THIS_FRAME)
       eState = STATE_PLAYING;
   } else {

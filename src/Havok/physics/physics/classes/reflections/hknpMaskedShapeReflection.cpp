@@ -51,7 +51,7 @@ public:
     {
     public:
         void* m_vtable;              // 0x00, set by the constructor
-        unsigned char m_data[0x8];   // 0x08
+        unsigned char m_maskedShape[0x8];   // 0x08
     };
 };
 

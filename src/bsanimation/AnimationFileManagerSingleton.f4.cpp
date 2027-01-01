@@ -294,8 +294,8 @@ public:
 };
 
 struct IdleRequestVisitor {
-    const LoadingIdleAnimData& idle;
-    bool& accepted;
+    const LoadingIdleAnimData& arSendEventA;
+    bool& bsent;
 };
 
 extern BSTArray<LoadedIdleAnimData> LoadedHandleAndBindingA;
@@ -432,8 +432,8 @@ namespace BSResource {
     }
 }
 
-struct IdleHandle {
-    IdleHandle(IdleHandle& arOther) { void* p = arOther.pEntry; arOther.pEntry = 0; pEntry = p; }
+struct BSResource_RHandleType {
+    BSResource_RHandleType(BSResource_RHandleType& arOther) { void* p = arOther.pEntry; arOther.pEntry = 0; pEntry = p; }
 
     void* pEntry;
 };
@@ -445,13 +445,13 @@ struct DataHandle {
 };
 
 struct LoadedIdle {
-    LoadedIdle(const BSFixedString& arName, IdleHandle& arHandle, uint64_t auiAnimGraph)
+    LoadedIdle(const BSFixedString& arName, BSResource_RHandleType& arHandle, uint64_t auiAnimGraph)
         : kName(arName), kHandle(arHandle), uiIndex(0xffffffff), uiAnimGraph(auiAnimGraph)
     {
     }
 
     BSFixedString kName;
-    IdleHandle kHandle;
+    BSResource_RHandleType kHandle;
     DataHandle kData;
     uint64_t uiIndex;
     uint64_t uiAnimGraph;
@@ -467,7 +467,7 @@ extern BSTArray<LoadedIdle> LoadedHandleAndBindingA;
 extern BSReadWriteLock LoadedIdleLock;
 
 // src: PC_PDB_2019 0x1416a7a30
-unsigned int AddLoadedIdle(const BSFixedString& arAnimationName, const IdleHandle& arIdleHandle, unsigned __int64 auiAnimGraph)
+unsigned int AddLoadedIdle(const BSFixedString& arAnimationName, const BSResource_RHandleType& arIdleHandle, unsigned __int64 auiAnimGraph)
 {
     MemoryContextScope kContext(0x73);
     BSAutoWriteLock kLock(LoadedIdleLock);
@@ -489,7 +489,7 @@ unsigned int AddLoadedIdle(const BSFixedString& arAnimationName, const IdleHandl
     if (uiIndex != 0xffffffff) {
         LoadedIdle* pNew = &LoadedHandleAndBindingA.GetData()[uiIndex];
         if (pNew)
-            new (pNew) LoadedIdle(arAnimationName, const_cast<IdleHandle&>(arIdleHandle), auiAnimGraph);
+            new (pNew) LoadedIdle(arAnimationName, const_cast<BSResource_RHandleType&>(arIdleHandle), auiAnimGraph);
     }
 
     if (uiFound != 0xffffffff) {
@@ -806,14 +806,14 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& aRHS);
 
-    const char* data;
+    const char* pData;
 };
 
 // A handle to a loaded animation resource; copying it hands the entry over and empties the source.
 // src: PC_PDB_2019 (BSResource::RHandleType<BSResource::Entry<BSAnimationDBData*,...>,BSResource::EntryDB<BShkbHkxDB::DBTraits> >)
-class Unknown_Handle {
+class BSResource_RHandleType {
 public:
-    Unknown_Handle(const Unknown_Handle& aRHS)
+    BSResource_RHandleType(const BSResource_RHandleType& aRHS)
     {
         Unknown_Entry* pOther = aRHS.pEntry;
         aRHS.pEntry = nullptr;
@@ -834,13 +834,13 @@ public:
 // An idle animation loaded for a graph.  src: PC_PDB_2019 LoadedIdleAnimData
 class LoadedIdleAnimData {
 public:
-    LoadedIdleAnimData(const BSFixedString& aFilename, const Unknown_Handle& aHandle, uint64_t auiAnimationGraph)
+    LoadedIdleAnimData(const BSFixedString& aFilename, const BSResource_RHandleType& aHandle, uint64_t auiAnimationGraph)
         : AnimationFilename(aFilename), IdleHandle(aHandle), uiTemplate(0xffffffff), uiAnimationGraph(auiAnimationGraph)
     {
     }
 
     BSFixedString AnimationFilename;
-    Unknown_Handle IdleHandle;
+    BSResource_RHandleType IdleHandle;
     Unknown_BindingPtr spBindingWithTriggers;
     uint64_t uiTemplate;
     const uint64_t uiAnimationGraph;
@@ -869,8 +869,8 @@ public:
     }
 };
 
-template uint32_t Unknown_Array<LoadedIdleAnimData>::BSTArray_Add_LoadedIdleAnimData<const BSFixedString&, const Unknown_Handle&, uint64_t>(
-    const BSFixedString& aP0, const Unknown_Handle& aP1, uint64_t aP2);
+template uint32_t Unknown_Array<LoadedIdleAnimData>::BSTArray_Add_LoadedIdleAnimData<const BSFixedString&, const BSResource_RHandleType&, uint64_t>(
+    const BSFixedString& aP0, const BSResource_RHandleType& aP1, uint64_t aP2);
 }   // namespace ns_BSTArray_Add_LoadedIdleAnimData
 
 // @f4 0x1416a8b20  bscore/BSTArray.h:614
@@ -1389,43 +1389,43 @@ template void BSTArray<LoadedIdleAnimData>::ConditionalRemove<lambda_c6e46cb0d47
 
 // @f4 0x1416a9390  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_LoadingIdleAnimData {
-class BSFixedString { public: const char* text; BSFixedString(); BSFixedString& operator=(const BSFixedString&); };
+class BSFixedString { public: const char* pData; BSFixedString(); BSFixedString& operator=(const BSFixedString&); };
 
 
 struct Entry;
 struct Queue;
 extern void BSResource_EntryQueue_Push_BSAnimationDBData(Queue*,Entry*);
-struct Queue { Entry* head; Entry* tail; uint64_t state; void Push(Entry* entry) { BSResource_EntryQueue_Push_BSAnimationDBData(this,entry); } };
+struct Queue { Entry* head; Entry* pHead; uint64_t ppTail; void Push(Entry* entry) { BSResource_EntryQueue_Push_BSAnimationDBData(this,entry); } };
 struct Database { void Push(Entry* entry) { uint32_t s = writeBucket + 31U; Buckets[static_cast<size_t>(s) & 31U].Push(entry); }
  char streamer[0x22700]; Queue Buckets[32]; volatile unsigned writeBucket; };
 extern Database* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry*);
 extern void BSResource_EntryQueue_Push_BSAnimationDBData(Queue*,Entry*);
-struct BSAnimationGraphManager { virtual ~BSAnimationGraphManager(); volatile long references; };
+struct BSAnimationGraphManager { virtual ~BSAnimationGraphManager(); volatile long uiRefCount; };
 struct SmartPtr {
     SmartPtr() : pointer(0) {}
     BSAnimationGraphManager* pointer;
     void Assign(BSAnimationGraphManager* next) {
         BSAnimationGraphManager* old = pointer;
         if (next != old) {
-            if (next) _InterlockedIncrement(&next->references);
+            if (next) _InterlockedIncrement(&next->uiRefCount);
             pointer = next;
-            if (old && !_InterlockedDecrement(&old->references)) delete old;
+            if (old && !_InterlockedDecrement(&old->uiRefCount)) delete old;
         }
     }
 };
 struct LoadingIdleAnimData {
-    BSFixedString eventName, filename;
-    mutable Entry* idle;
-    SmartPtr graph, manager;
-    LoadingIdleAnimData(const LoadingIdleAnimData& other) : idle(0) {
-        eventName = other.eventName;
-        filename = other.filename;
-        Entry* incoming = other.idle;
-        Entry* old = idle;
+    BSFixedString EventName, AnimationFilename;
+    mutable Entry* IdleHandle;
+    SmartPtr spAnimGraph, spManager;
+    LoadingIdleAnimData(const LoadingIdleAnimData& other) : IdleHandle(0) {
+        EventName = other.EventName;
+        AnimationFilename = other.AnimationFilename;
+        Entry* incoming = other.IdleHandle;
+        Entry* old = IdleHandle;
         if (incoming != old) {
-            other.idle = 0;
-            idle = incoming;
+            other.IdleHandle = 0;
+            IdleHandle = incoming;
             if (old) {
                 Database* db = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
                 if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(old)) {
@@ -1433,17 +1433,17 @@ struct LoadingIdleAnimData {
                 }
             }
         }
-        graph.Assign(other.graph.pointer);
-        manager.Assign(other.manager.pointer);
+        spAnimGraph.Assign(other.spAnimGraph.pointer);
+        spManager.Assign(other.spManager.pointer);
     }
 };
-struct IdleArray {
-    LoadingIdleAnimData* data;
+struct BSTArray_LoadingIdleAnimData {
+    LoadingIdleAnimData* pBuffer;
     void BSTArray_ConstructItems_LoadingIdleAnimData(unsigned start, unsigned count, const LoadingIdleAnimData& source);
 };
 // src: PC_PDB_2019 0x1416a9390
-void IdleArray::BSTArray_ConstructItems_LoadingIdleAnimData(unsigned aiStartIndex, unsigned aiCount, const LoadingIdleAnimData& aP0) {
-    LoadingIdleAnimData* current = data + aiStartIndex;
+void BSTArray_LoadingIdleAnimData::BSTArray_ConstructItems_LoadingIdleAnimData(unsigned aiStartIndex, unsigned aiCount, const LoadingIdleAnimData& aP0) {
+    LoadingIdleAnimData* current = pBuffer + aiStartIndex;
     for(unsigned i = 0; i < aiCount; ++i, ++current)
         new(current) LoadingIdleAnimData(aP0);
 }
@@ -1591,7 +1591,7 @@ class BSFixedString  // src: RTTI
 public:
 	BSFixedString(const BSFixedString& a_rhs);
 
-	const char* data;  // 00
+	const char* pData;  // 00
 };
 
 
@@ -1599,39 +1599,39 @@ struct OwnedPointer
 {
 	OwnedPointer(OwnedPointer&& a_rhs)
 	{
-		OwnedObject* moved = a_rhs.ptr;
-		a_rhs.ptr = 0;
-		ptr = moved;
+		OwnedObject* moved = a_rhs.pEntry;
+		a_rhs.pEntry = 0;
+		pEntry = moved;
 	}
 
-	OwnedObject* ptr;
+	OwnedObject* pEntry;
 };
 
-struct NamedEntry
+struct LoadedIdleAnimData
 {
-	NamedEntry(const BSFixedString& a_name, OwnedPointer&& a_object, uint64_t a_value) :
-		name(a_name), object(static_cast<OwnedPointer&&>(a_object)), unk10(0), index(0xFFFFFFFF), value(a_value)
+	LoadedIdleAnimData(const BSFixedString& a_name, OwnedPointer&& a_object, uint64_t a_value) :
+		AnimationFilename(a_name), IdleHandle(static_cast<OwnedPointer&&>(a_object)), spBindingWithTriggers(0), uiTemplate(0xFFFFFFFF), uiAnimationGraph(a_value)
 	{}
 
-	BSFixedString name;    // 00
-	OwnedPointer  object;  // 08
-	uint64_t      unk10;   // 10
-	uint64_t      index;   // 18
-	uint64_t      value;   // 20
+	BSFixedString AnimationFilename;    // 00
+	OwnedPointer  IdleHandle;  // 08
+	uint64_t      spBindingWithTriggers;   // 10
+	uint64_t      uiTemplate;   // 18
+	uint64_t      uiAnimationGraph;   // 20
 };
 
-struct NamedEntryArray
+struct BSTArray_LoadedIdleAnimData
 {
 	void BSTArray_ConstructItems_LoadedIdleAnimData(uint32_t a_start, uint32_t a_count, const BSFixedString& a_name, OwnedPointer&& a_object, uint64_t a_value);
 
-	NamedEntry* data;  // 00
+	LoadedIdleAnimData* pBuffer;  // 00
 };
 
-void NamedEntryArray::BSTArray_ConstructItems_LoadedIdleAnimData(uint32_t aiStartIndex, uint32_t aiCount, const BSFixedString& aP0, OwnedPointer&& aP1, uint64_t aP2)
+void BSTArray_LoadedIdleAnimData::BSTArray_ConstructItems_LoadedIdleAnimData(uint32_t aiStartIndex, uint32_t aiCount, const BSFixedString& aP0, OwnedPointer&& aP1, uint64_t aP2)
 {
-	NamedEntry* ploc = data + aiStartIndex;
+	LoadedIdleAnimData* ploc = pBuffer + aiStartIndex;
 	for (uint32_t i = 0; i < aiCount; ++i, ++ploc)
-		new (ploc) NamedEntry(aP0, static_cast<OwnedPointer&&>(aP1), aP2);
+		new (ploc) LoadedIdleAnimData(aP0, static_cast<OwnedPointer&&>(aP1), aP2);
 }
 }   // namespace ns_BSTArray_ConstructItems_LoadedIdleAnimData
 
@@ -1907,7 +1907,7 @@ struct BSAnimationGraphManager {
     uint64_t unkB0;
     uint64_t VariableCache_rLock;
     uint64_t VariableCache_spGraphToCacheFor;
-    BSSpinLock lock;
+    BSSpinLock slUpdateLock;
     uint64_t slDependentManagerLock;
     uint32_t uiActiveGraph;
     void VisitActiveGraph(void* target);
@@ -1941,7 +1941,7 @@ struct Locker {
 void BSAnimationGraphManager::VisitActiveGraph(void* arFunctorC)
 {
     ContextScope context(0x73);
-    Locker locker(&lock);
+    Locker locker(&slUpdateLock);
     uint32_t index = uiActiveGraph;
     if (index < spGraphA_iSize) {
         uint64_t* entries = (capacityAndFlags & 0x80000000) ? localEntries : spGraphA_ExtendedBuffer_Core_Buffer;

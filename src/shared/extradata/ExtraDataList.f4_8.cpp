@@ -44,7 +44,7 @@ enum EXTRA_DATA_TYPE {
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -52,7 +52,7 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
@@ -146,13 +146,13 @@ public:
 };
 
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
-class ObjectRefHandle {
+class BSPointerHandle_TESObjectREFR {
 public:
-    ObjectRefHandle(const ObjectRefHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& arHandle) : iBits(arHandle.iBits) {}
 
-    bool operator==(unsigned int auiHandle) const { return uiHandle == auiHandle; }
+    bool operator==(unsigned int auiHandle) const { return iBits == auiHandle; }
 
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;  // the null reference handle value
@@ -161,7 +161,7 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;  // the null reference ha
 class BSExtraData {
 public:
     BSExtraData() : pNext(nullptr) {}
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -169,18 +169,18 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class ExtraHorse : public BSExtraData {
 public:
-    explicit ExtraHorse(ObjectRefHandle ahRef) : BSExtraData(kExtraData_Horse), hHorse(ahRef) {}
+    explicit ExtraHorse(BSPointerHandle_TESObjectREFR ahRef) : BSExtraData(kExtraData_Horse), hHorse(ahRef) {}
     virtual ~ExtraHorse();
 
-    void SetHorseRef(ObjectRefHandle ahRef) { hHorse.uiHandle = ahRef.uiHandle; }
+    void SetHorseRef(BSPointerHandle_TESObjectREFR ahRef) { hHorse.iBits = ahRef.iBits; }
 
-    ObjectRefHandle hHorse;
+    BSPointerHandle_TESObjectREFR hHorse;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
@@ -191,11 +191,11 @@ class ExtraDataList {
 public:
     BSExtraData* AddExtra(BSExtraData* apExtra);
     bool RemoveExtra(uint8_t aeType);
-    void SetHorse(ObjectRefHandle ahRef);
+    void SetHorse(BSPointerHandle_TESObjectREFR ahRef);
 };
 
 // src: PC_PDB_2019 0x140097d80
-void ExtraDataList::SetHorse(ObjectRefHandle ahRef)
+void ExtraDataList::SetHorse(BSPointerHandle_TESObjectREFR ahRef)
 {
     ScopedMemoryContext context(94);
     if (ahRef == BSUntypedPointerHandle_21_5_hNull) {
@@ -265,13 +265,13 @@ public:
 };
 
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
-class ObjectRefHandle {
+class BSPointerHandle_TESObjectREFR {
 public:
-    ObjectRefHandle(const ObjectRefHandle& arHandle) : uiHandle(arHandle.uiHandle) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& arHandle) : iBits(arHandle.iBits) {}
 
-    bool operator==(unsigned int auiHandle) const { return uiHandle == auiHandle; }
+    bool operator==(unsigned int auiHandle) const { return iBits == auiHandle; }
 
-    uint32_t uiHandle;
+    uint32_t iBits;
 };
 
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;  // the null reference handle value
@@ -280,7 +280,7 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;  // the null reference ha
 class BSExtraData {
 public:
     BSExtraData() : pNext(nullptr) {}
-    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), ucType(aeType) {}
+    explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
     static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
@@ -288,18 +288,18 @@ public:
 
     BSExtraData* pNext;
     uint16_t usFlags;
-    uint8_t ucType;
+    uint8_t cEtype;
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class ExtraForcedLandingMarker : public BSExtraData {
 public:
-    explicit ExtraForcedLandingMarker(ObjectRefHandle ahRef) : BSExtraData(kExtraData_ForcedLandingMarker), hMarker(ahRef) {}
+    explicit ExtraForcedLandingMarker(BSPointerHandle_TESObjectREFR ahRef) : BSExtraData(kExtraData_ForcedLandingMarker), hMarker(ahRef) {}
     virtual ~ExtraForcedLandingMarker();
 
-    void SetMarker(ObjectRefHandle ahRef) { hMarker.uiHandle = ahRef.uiHandle; }
+    void SetMarker(BSPointerHandle_TESObjectREFR ahRef) { hMarker.iBits = ahRef.iBits; }
 
-    ObjectRefHandle hMarker;
+    BSPointerHandle_TESObjectREFR hMarker;
 };
 
 // ExtraDataList::GetByType (bound in the shared symbol map)
@@ -310,11 +310,11 @@ class ExtraDataList {
 public:
     BSExtraData* AddExtra(BSExtraData* apExtra);
     bool RemoveExtra(uint8_t aeType);
-    void SetForcedLandingMarker(ObjectRefHandle ahRef);
+    void SetForcedLandingMarker(BSPointerHandle_TESObjectREFR ahRef);
 };
 
 // src: PC_PDB_2019 0x140097ec0
-void ExtraDataList::SetForcedLandingMarker(ObjectRefHandle ahRef)
+void ExtraDataList::SetForcedLandingMarker(BSPointerHandle_TESObjectREFR ahRef)
 {
     ScopedMemoryContext context(94);
     if (ahRef == BSUntypedPointerHandle_21_5_hNull) {

@@ -27,10 +27,10 @@ struct NiPSysDragModifier
 {
 	void* vtbl;
 	char pad08[0x30];
-	NiPoint3 dragAxis;  // +0x38
-	float percentage;               // +0x44
-	float range;                    // +0x48
-	float rangeFalloff;             // +0x4C
+	NiPoint3 m_kDragAxis;  // +0x38
+	float m_fPercentage;               // +0x44
+	float m_fRange;                    // +0x48
+	float m_fFalloff;             // +0x4C
 };
 
 void MemoryManager_UpdateInitState(void* heap, void* initState);
@@ -60,10 +60,10 @@ NiObject* NiPSysDragModifier_CreateClone(NiPSysDragModifier* self, NiCloningProc
 	else
 		pkObject = 0;
 	NiPSysModifier_CopyMembers(self, pkObject, &kCloning);
-	pkObject->dragAxis = self->dragAxis;
-	pkObject->percentage = self->percentage;
-	pkObject->range = self->range;
-	pkObject->rangeFalloff = self->rangeFalloff;
+	pkObject->m_kDragAxis = self->m_kDragAxis;
+	pkObject->m_fPercentage = self->m_fPercentage;
+	pkObject->m_fRange = self->m_fRange;
+	pkObject->m_fFalloff = self->m_fFalloff;
 	save.Restore();
 	return (NiObject*)pkObject;
 }
@@ -125,21 +125,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -147,10 +147,10 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysDragModifier
 {
 	char pad00[0x38];
-	NiPoint3 dragAxis;  // +0x38
-	float percentage;   // +0x44
-	float range;        // +0x48
-	float rangeFalloff; // +0x4C
+	NiPoint3 m_kDragAxis;  // +0x38
+	float m_fPercentage;   // +0x44
+	float m_fRange;        // +0x48
+	float m_fFalloff; // +0x4C
 };
 
 void NiPSysModifier_LoadBinary(NiPSysDragModifier* self, NiStream* stream);
@@ -159,10 +159,10 @@ void NiPSysDragModifier_LoadBinary(NiPSysDragModifier* self, NiStream& kStream)
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
 	NiStream_ReadLinkID(&kStream);
-	NiPoint3_LoadBinary(&self->dragAxis, &kStream);
-	StreamRead(&kStream, &self->percentage, 4);
-	StreamRead(&kStream, &self->range, 4);
-	StreamRead(&kStream, &self->rangeFalloff, 4);
+	NiPoint3_LoadBinary(&self->m_kDragAxis, &kStream);
+	StreamRead(&kStream, &self->m_fPercentage, 4);
+	StreamRead(&kStream, &self->m_fRange, 4);
+	StreamRead(&kStream, &self->m_fFalloff, 4);
 }
 }   // namespace ns_NiPSysDragModifier_LoadBinary
 
@@ -269,7 +269,7 @@ uint64_t NiPSysDragModifier_SaveBinary(NiPSysDragModifier* self, NiStream* kStre
 namespace ns_NiPSysDragModifier_ctor_char {
 extern char NiPSysDragModifier_vftable[];
 
-struct Vec3 {
+struct NiPoint3 {
     float x;
     float y;
     float z;
@@ -278,30 +278,30 @@ struct Vec3 {
 struct NiPSysDragModifier {
     void* vtbl;
     uint8_t pad8[0x28];
-    void* parent;
-    float axis[3];
-    float percentage;
-    float range;
-    float rangeFalloff;
+    void* m_pkDragObj;
+    float m_kDragAxis[3];
+    float m_fPercentage;
+    float m_fRange;
+    float m_fFalloff;
 };
 
 void* BSFixedString_ctor_char(void* buf, const char* s);
 void BSFixedString_dtor(void* buf);
 void* NiPSysModifier_ctor_BSFixedString(void* self, void* name, uint32_t order);
 
-NiPSysDragModifier* NiPSysDragModifier_ctor_char(NiPSysDragModifier* self, const char* pcName, NiAVObject* pkDragObj, const Vec3* kDragAxis, float fPercentage, float fRange, float fFalloff)
+NiPSysDragModifier* NiPSysDragModifier_ctor_char(NiPSysDragModifier* self, const char* pcName, NiAVObject* pkDragObj, const NiPoint3* kDragAxis, float fPercentage, float fRange, float fFalloff)
 {
     void* s;
     NiPSysModifier_ctor_BSFixedString(self, BSFixedString_ctor_char(&s, pcName), 0xfa0);
     BSFixedString_dtor(&s);
-    self->parent = pkDragObj;
+    self->m_pkDragObj = pkDragObj;
     ((void**)self)[0] = NiPSysDragModifier_vftable;
-    self->axis[0] = kDragAxis->x;
-    self->axis[1] = kDragAxis->y;
-    self->axis[2] = kDragAxis->z;
-    self->percentage = fPercentage;
-    self->range = fRange;
-    self->rangeFalloff = fFalloff;
+    self->m_kDragAxis[0] = kDragAxis->x;
+    self->m_kDragAxis[1] = kDragAxis->y;
+    self->m_kDragAxis[2] = kDragAxis->z;
+    self->m_fPercentage = fPercentage;
+    self->m_fRange = fRange;
+    self->m_fFalloff = fFalloff;
     return self;
 }
 }   // namespace ns_NiPSysDragModifier_ctor_char
@@ -315,11 +315,11 @@ namespace ns_NiPSysDragModifier_ProcessClone {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
-struct CloneMap {
+struct NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -327,41 +327,41 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
     void* pad00;
-    CloneMap cloneMap;  // +0x08
+    NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr cloneMap;  // +0x08
 };
 
 struct NiPSysDragModifier {
     char pad00[0x30];
-    NiObject* fieldObj; // +0x30
+    NiObject* m_pkDragObj; // +0x30
 };
 
 void NiPSysDragModifier_ProcessClone(NiPSysDragModifier* self, NiCloningProcess& kCloning)
@@ -370,10 +370,10 @@ void NiPSysDragModifier_ProcessClone(NiPSysDragModifier* self, NiCloningProcess&
     NiObject* clone = 0;
     kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysDragModifier* dest = (NiPSysDragModifier*)clone;
-    if (self->fieldObj) {
+    if (self->m_pkDragObj) {
         NiObject* fieldClone;
-        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
-        dest->fieldObj = cloned ? fieldClone : self->fieldObj;
+        bool cloned = kCloning.cloneMap.Lookup(self->m_pkDragObj, fieldClone);
+        dest->m_pkDragObj = cloned ? fieldClone : self->m_pkDragObj;
     }
 }
 }   // namespace ns_NiPSysDragModifier_ProcessClone
@@ -412,15 +412,15 @@ public:
 class NiPSysDragModifier : public NiPSysModifierBase
 {
 public:
-    NiPSysDragModifier() : dragAxis(NiPoint3_UNIT_X), percentage(0.05f), range(3.402823466e+38f), rangeFalloff(3.402823466e+38f) {}
+    NiPSysDragModifier() : m_kDragAxis(NiPoint3_UNIT_X), m_fPercentage(0.05f), m_fRange(3.402823466e+38f), m_fFalloff(3.402823466e+38f) {}
     virtual ~NiPSysDragModifier() {}
 
     NiPSysDragModifier* NiPSysDragModifier_ctor();
 
-    NiPoint3 dragAxis;     // 0x38
-    float    percentage;   // 0x44
-    float    range;        // 0x48
-    float    rangeFalloff; // 0x4C
+    NiPoint3 m_kDragAxis;     // 0x38
+    float    m_fPercentage;   // 0x44
+    float    m_fRange;        // 0x48
+    float    m_fFalloff; // 0x4C
 };
 
 // Constructor: the base, then the default drag settings.

@@ -1946,7 +1946,7 @@ public:
     LoadStateType LoadState;
     char     pad3[4];
     TimelineIODef* pTimelineDef;
-    ArrayLH<void*, 32, ArrayDefaultPolicy> FrameTagsA[2];
+    ArrayLH<void*, 32, ArrayDefaultPolicy> FrameTags[2];
     ArrayLH<void*, 32, ArrayDefaultPolicy> InitActionTags;
     char     pad4[0x418 - 0x410];
     Stream*  pAltStream;
@@ -1965,7 +1965,7 @@ public:
     }
     bool FrameTagsAvailable() const
     {
-        return (FrameTagsA[LoadState].GetSize() > 0) ||
+        return (FrameTags[LoadState].GetSize() > 0) ||
                ((LoadState == LS_LoadingRoot) && (InitActionTags.GetSize() > 0));
     }
     void CommitFrameTags();

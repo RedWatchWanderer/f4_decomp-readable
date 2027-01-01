@@ -33,9 +33,9 @@ class NiPick {
 public:
   struct Record {
     NiAVObject *m_spObject;
-    NiPoint3 intersect, normal;
+    NiPoint3 m_intersect, m_normal;
     float m_fDistance;
-    NiPoint2 texCoord;
+    NiPoint2 m_texture;
   };
   NiPick(unsigned, unsigned);
   ~NiPick();
@@ -44,12 +44,12 @@ public:
   bool m_bFrontOnly, m_bObserveAppCullFlag;
   NiAVObject *m_spRoot;
   void *arrayVtable;
-  Record **records;
+  Record **m_pickResults_m_pBase;
   unsigned short sizes[4];
-  unsigned valid;
+  unsigned m_pickResults_m_uiValidResults;
   unsigned capacity;
-  void *intersectionPolicy;
-  bool texture, normals, colors, smooth;
+  void *m_pLastAddedRecord;
+  bool m_bReturnTexture, m_bReturnNormal, m_bReturnSmoothNormal, m_bReturnColor;
   void SetRoot(NiAVObject *p) {
     NiAVObject *old = m_spRoot;
     if (old != p) {
@@ -64,13 +64,13 @@ public:
 class PlayerCamera {
 public:
   char cameraState[0x168];
-  float worldFOV;
+  float fWorldFOV;
   float GetAdjusted1stPersonFOV() const;
 };
 class BSSceneGraph {
 public:
   char sceneInfo[0x15c];
-  float fov;
+  float fCurrentFOV;
 };
 class BSShaderUtil {
 public:
@@ -116,11 +116,11 @@ bool PickScreen(NiCamera *pCamera, bool pickFirstPersonSceneGraph,
   UIUtils_fRefractionOffsetY = 0;
   if (!pscreenTarget || !(BSTSingletonSDMBase_pinstanceS_MenuCursor->count > 0))
     return false;
-  float fov = Main_spWorldRoot->fov;
+  float fov = Main_spWorldRoot->fCurrentFOV;
   BSShaderUtil::SetCameraFOV(Main_spWorldRoot,
                              pickFirstPersonSceneGraph
                                  ? BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetAdjusted1stPersonFOV()
-                                 : BSTSingletonSDMBase_pinstanceS_PlayerCamera->worldFOV,
+                                 : BSTSingletonSDMBase_pinstanceS_PlayerCamera->fWorldFOV,
                              false, 0, true);
   NiPoint3 cursorDir, cameraPoint;
   pCamera->WindowPointToRay(BSTSingletonSDMBase_pinstanceS_MenuCursor->x, BSTSingletonSDMBase_pinstanceS_MenuCursor->y, cameraPoint,
@@ -134,22 +134,22 @@ bool PickScreen(NiCamera *pCamera, bool pickFirstPersonSceneGraph,
     ktemppick.m_eIntersectType = 1;
     ktemppick.m_eCoordinateType = 0;
     ktemppick.m_eSortType = 0;
-    ktemppick.texture = ktemppick.normals = true;
-    ktemppick.colors = ktemppick.smooth = false;
+    ktemppick.m_bReturnTexture = ktemppick.m_bReturnNormal = true;
+    ktemppick.m_bReturnSmoothNormal = ktemppick.m_bReturnColor = false;
     ktemppick.SetRoot(pscreenTarget);
     ktemppick.PickObjects(cameraPoint, cursorDir, false);
-    if (ktemppick.valid > 0) {
+    if (ktemppick.m_pickResults_m_uiValidResults > 0) {
       UIUtils_bMouseOverScreen = true;
-      NiPoint2 UV = ktemppick.records[0]->texCoord;
+      NiPoint2 UV = ktemppick.m_pickResults_m_pBase[0]->m_texture;
       UIUtils_fMouseScreenX.x = UV.x;
       UIUtils_fMouseScreenX.y = UV.y;
       UIUtils_hitPos.x = UV.x;
       UIUtils_hitPos.y = UV.y;
       if (aScreenThickness != 0 && aRefractStrength != 0) {
-        const NiPoint3 &hitPoint = ktemppick.records[0]->intersect;
+        const NiPoint3 &hitPoint = ktemppick.m_pickResults_m_pBase[0]->m_intersect;
         NiPoint4::NiPoint4Struct point = {hitPoint.x, hitPoint.y, hitPoint.z, 1.0f};
         __m128 xmvect4 = _mm_loadu_ps(&point.x);
-        const NiPoint3 &hitNormal = ktemppick.records[0]->normal;
+        const NiPoint3 &hitNormal = ktemppick.m_pickResults_m_pBase[0]->m_normal;
         NiPoint4::NiPoint4Struct normal = {hitNormal.x, hitNormal.y, hitNormal.z, 0.0f};
         __m128 xmNormal = _mm_loadu_ps(&normal.x);
         NiPoint3 eyevect, vs_normal;

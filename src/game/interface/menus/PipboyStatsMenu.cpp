@@ -34,7 +34,7 @@ namespace ns_PipboyStatsMenu_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -46,11 +46,11 @@ bool PipboyStatsMenu_lambda_4b841932_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -94,18 +94,18 @@ struct Value;
 void Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface*, void*, const char*, const Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface*, Value*, void*);
 struct Value {
-    MovieInterface* objectInterface;
+    MovieInterface* pObjectInterface;
     enum Type { UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
-    union { uint32_t integer; double floating; void* object; } data;
+    union { uint32_t integer; double floating; void* object; } mValue;
     void* DataAux;
-    explicit Value(uint32_t value) : objectInterface(0), type(UInt) { data.integer = value; }
-    explicit Value(float value) : objectInterface(0), type(Number) { data.floating = value; }
+    explicit Value(uint32_t value) : pObjectInterface(0), type(UInt) { mValue.integer = value; }
+    explicit Value(float value) : pObjectInterface(0), type(Number) { mValue.floating = value; }
     void Release() {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0)
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
     }
     void Set(const char* name, Value& value) {
-        Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, (type & Mask) == Display);
+        Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.object, name, &value, (type & Mask) == Display);
     }
 };
 
@@ -168,9 +168,9 @@ extern FixedString PipboyStatsData_HeadFlagKeySC;
 extern FixedString PipboyStatsData_BodyFlagKeySC;
 struct PipboyStatsMenu {
     void* methods;
-    Value* display;
+    Value* rDataObj;
     void Set(const char* name, Value& value) {
-        display->Set(name, value);
+        rDataObj->Set(name, value);
         value.Release();
     }
 };
@@ -224,33 +224,33 @@ void PipboyStatsMenu_UpdateData(PipboyStatsMenu* menu) {
 // @f4 0x140b9ee10  game/interface/menus/PipboyStatsMenu.cpp:68
 namespace ns_PipboyStatsMenu_UpdateActiveEffects {
 struct FixedString { const char* text; };
-struct MovieInterface {void* methods; void* movie;};
-struct MovieValue;
-void Scaleform_GFx_Value_ObjectInterface_SetMember(MovieInterface*, void*, const char*, const MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(MovieInterface*, MovieValue*, void*);
-struct MovieValue {
-    MovieInterface* objectInterface;
+struct Scaleform_GFx_Value_ObjectInterface {void* methods; void* pMovieRoot;};
+struct Scaleform_GFx_Value;
+void Scaleform_GFx_Value_ObjectInterface_SetMember(Scaleform_GFx_Value_ObjectInterface*, void*, const char*, const Scaleform_GFx_Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Scaleform_GFx_Value_ObjectInterface*, Scaleform_GFx_Value*, void*);
+struct Scaleform_GFx_Value {
+    Scaleform_GFx_Value_ObjectInterface* pObjectInterface;
     enum Type { Undefined, Boolean = 2, String = 6, Array = 9, UInt = 4, Number = 5, Display = 10, Mask = 0x8f } type;
-    union { uint32_t integer; double floating; void* object; bool boolean; const char* text; } data;
-    void* movieState;
-    MovieValue() : objectInterface(0), type(Undefined) {}
-    explicit MovieValue(bool v) : objectInterface(0), type(Boolean) { data.boolean = v; }
-    explicit MovieValue(const char* v) : objectInterface(0), type(String) { data.text = v; }
-    explicit MovieValue(uint32_t value) : objectInterface(0), type(UInt) { data.integer = value; }
-    explicit MovieValue(float value) : objectInterface(0), type(Number) { data.floating = value; }
+    union { uint32_t integer; double floating; void* object; bool boolean; const char* text; } mValue;
+    void* DataAux;
+    Scaleform_GFx_Value() : pObjectInterface(0), type(Undefined) {}
+    explicit Scaleform_GFx_Value(bool v) : pObjectInterface(0), type(Boolean) { mValue.boolean = v; }
+    explicit Scaleform_GFx_Value(const char* v) : pObjectInterface(0), type(String) { mValue.text = v; }
+    explicit Scaleform_GFx_Value(uint32_t value) : pObjectInterface(0), type(UInt) { mValue.integer = value; }
+    explicit Scaleform_GFx_Value(float value) : pObjectInterface(0), type(Number) { mValue.floating = value; }
     void Release() {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0)
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
     }
     void Clear() {
         if ((static_cast<uint8_t>(static_cast<uint32_t>(type) >> 6) & 1) != 0) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(objectInterface, this, data.object);
-            objectInterface = 0;
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, mValue.object);
+            pObjectInterface = 0;
         }
         type = Undefined;
     }
-    void Set(const char* name, MovieValue& value) {
-        Scaleform_GFx_Value_ObjectInterface_SetMember(objectInterface, data.object, name, &value, (type & Mask) == Display);
+    void Set(const char* name, Scaleform_GFx_Value& value) {
+        Scaleform_GFx_Value_ObjectInterface_SetMember(pObjectInterface, mValue.object, name, &value, (type & Mask) == Display);
     }
 };
 
@@ -260,7 +260,7 @@ struct PipValue {
     void* owner;
     union { float floating; uint32_t integer; bool boolean; int32_t signedInteger; FixedString string; } data;
 };
-struct PipCollection;
+struct PipboyArray;
 struct PipObject;
 struct HashEntry { FixedString key; PipValue* value; HashEntry* next; };
 void BSCRC32_GenerateCRC_uint64(uint32_t*, const char*, unsigned);
@@ -300,39 +300,39 @@ struct PipObject {
 };
 
 
-struct PipCollection { void* methods; uint64_t id, owner; PipObject** objects; };
-struct PipDataManager { unsigned char otherGroups[0x170]; PipCollection* activeEffects; };
+struct PipboyArray { void* methods; uint64_t id, pParentValue; PipObject** Elements_pBuffer; };
+struct PipDataManager { unsigned char otherGroups[0x170]; PipboyArray* activeEffects; };
 extern PipDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-    struct PipboyStatsMenu { void* methods; MovieValue* display;
+    struct PipboyStatsMenu { void* methods; Scaleform_GFx_Value* rDataObj;
     void UpdateActiveEffects();
 };
-struct BSString {
-    char* text;
-    uint16_t length, capacity;
-    BSString() : text(0), length(0), capacity(0) {}
+struct BSStringT_char_1 {
+    char* pString;
+    uint16_t sLen, sMaxLen;
+    BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
 };
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager*,uint32_t*);
 void MemoryManager_Deallocate(MemoryManager*,void*,bool);
-void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSString*,const char*,uint32_t);
-bool Scaleform_GFx_Value_ObjectInterface_GetMember(MovieInterface*, void*, const char*, MovieValue*, bool);
-void Scaleform_GFx_Value_ObjectInterface_RemoveElements(MovieInterface*, void*, uint32_t, int32_t);
-void Scaleform_GFx_Movie_CreateObject(void*, MovieValue*, const char*, MovieValue*, uint32_t);
-void Scaleform_GFx_Movie_CreateArray(void*, MovieValue*);
-void Scaleform_GFx_Value_ObjectInterface_PushBack(MovieInterface*, void*, MovieValue*);
-uint32_t PipboyArray_GetSize(PipCollection*);
+void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1*,const char*,uint32_t);
+bool Scaleform_GFx_Value_ObjectInterface_GetMember(Scaleform_GFx_Value_ObjectInterface*, void*, const char*, Scaleform_GFx_Value*, bool);
+void Scaleform_GFx_Value_ObjectInterface_RemoveElements(Scaleform_GFx_Value_ObjectInterface*, void*, uint32_t, int32_t);
+void Scaleform_GFx_Movie_CreateObject(void*, Scaleform_GFx_Value*, const char*, Scaleform_GFx_Value*, uint32_t);
+void Scaleform_GFx_Movie_CreateArray(void*, Scaleform_GFx_Value*);
+void Scaleform_GFx_Value_ObjectInterface_PushBack(Scaleform_GFx_Value_ObjectInterface*, void*, Scaleform_GFx_Value*);
+uint32_t PipboyArray_GetSize(PipboyArray*);
 extern __declspec(thread) int32_t etMemContextS;
 extern FixedString PipboyStatsData_ActiveEffectSourceNameKeySC, PipboyStatsData_ActiveEffectTypeKeySC, PipboyStatsData_ActiveEffectsArrayKeySC, PipboyStatsData_ActiveEffectEntryNameKeySC, PipboyStatsData_ActiveEffectEntryValueKeySC, PipboyStatsData_ActiveEffectEntryDurationKeySC, PipboyStatsData_ActiveEffectEntryActiveKeySC, PipboyStatsData_ActiveEffectEntryCustomDescKeySC, PipboyStatsData_ActiveEffectEntryShowPercentKeySC;
-template<class T> inline void SetProperty(MovieValue& object, const char* name, T input) {
-    MovieValue value(input);
+template<class T> inline void SetProperty(Scaleform_GFx_Value& object, const char* name, T input) {
+    Scaleform_GFx_Value value(input);
     object.Set(name, value);
     value.Release();
 }
-inline char* TakeText(BSString& text) {
-    char* data = text.text;
-    text.text = 0;
-    text.length = text.capacity = 0;
+inline char* TakeText(BSStringT_char_1& text) {
+    char* data = text.pString;
+    text.pString = 0;
+    text.sLen = text.sMaxLen = 0;
     return data;
 }
 inline void FreeText(char* data) {
@@ -349,65 +349,65 @@ struct AllocationContext {
 void PipboyStatsMenu::UpdateActiveEffects() {
     AllocationContext allocation;
     allocation.Enter(0x44);
-    MovieValue sfEffectsArrayObj;
-    MovieValue* display = this->display;
-    Scaleform_GFx_Value_ObjectInterface_GetMember(display->objectInterface, display->data.object, "ActiveEffects", &sfEffectsArrayObj, (display->type & MovieValue::Mask) == MovieValue::Display);
-    if ((sfEffectsArrayObj.type & MovieValue::Mask) == MovieValue::Array) {
-        Scaleform_GFx_Value_ObjectInterface_RemoveElements(sfEffectsArrayObj.objectInterface, sfEffectsArrayObj.data.object, 0, -1);
-        void* movie = sfEffectsArrayObj.objectInterface->movie;
-        PipCollection* groups = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->activeEffects;
-        MovieValue sfActiveEffectObj;
+    Scaleform_GFx_Value sfEffectsArrayObj;
+    Scaleform_GFx_Value* display = this->rDataObj;
+    Scaleform_GFx_Value_ObjectInterface_GetMember(display->pObjectInterface, display->mValue.object, "ActiveEffects", &sfEffectsArrayObj, (display->type & Scaleform_GFx_Value::Mask) == Scaleform_GFx_Value::Display);
+    if ((sfEffectsArrayObj.type & Scaleform_GFx_Value::Mask) == Scaleform_GFx_Value::Array) {
+        Scaleform_GFx_Value_ObjectInterface_RemoveElements(sfEffectsArrayObj.pObjectInterface, sfEffectsArrayObj.mValue.object, 0, -1);
+        void* movie = sfEffectsArrayObj.pObjectInterface->pMovieRoot;
+        PipboyArray* groups = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->activeEffects;
+        Scaleform_GFx_Value sfActiveEffectObj;
         for (uint32_t i=0; i<PipboyArray_GetSize(groups); ++i) {
-            PipObject* record = groups->objects[i];
+            PipObject* record = groups->Elements_pBuffer[i];
             uint32_t type = record->Get(PipboyStatsData_ActiveEffectTypeKeySC)->data.integer;
             if (type == 59) continue;
-            PipCollection* children = reinterpret_cast<PipCollection*>(record->Get(PipboyStatsData_ActiveEffectsArrayKeySC));
-            MovieValue sfEffectEntriesArray, sfEffectEntryObj;
+            PipboyArray* children = reinterpret_cast<PipboyArray*>(record->Get(PipboyStatsData_ActiveEffectsArrayKeySC));
+            Scaleform_GFx_Value sfEffectEntriesArray, sfEffectEntryObj;
             for (uint32_t j=0; j<PipboyArray_GetSize(children); ++j) {
-                PipObject* child = children->objects[j];
+                PipObject* child = children->Elements_pBuffer[j];
                 if (!child->Get(PipboyStatsData_ActiveEffectEntryActiveKeySC)->data.boolean) continue;
                 Scaleform_GFx_Movie_CreateObject(movie,&sfEffectEntryObj,0,0,0);
                 {
                     const char* label = child->Get(PipboyStatsData_ActiveEffectEntryNameKeySC)->data.string.text;
-                    BSString text;
+                    BSStringT_char_1 text;
                     BSStringT_char_1_DynamicMemoryManagementPol_Set(&text, label ? label : "", 0);
                     char* data = TakeText(text);
-                    MovieValue name(data ? data : "");
+                    Scaleform_GFx_Value name(data ? data : "");
                     sfEffectEntryObj.Set("text", name);
                     name.Clear();
                     FreeText(data);
                 }
                 {
-                    MovieValue value(child->Get(PipboyStatsData_ActiveEffectEntryValueKeySC)->data.floating);
+                    Scaleform_GFx_Value value(child->Get(PipboyStatsData_ActiveEffectEntryValueKeySC)->data.floating);
                     sfEffectEntryObj.Set("value", value);
                     value.Release();
                 }
                 if (child->Get(PipboyStatsData_ActiveEffectEntryDurationKeySC)) {
-                    MovieValue duration(child->Get(PipboyStatsData_ActiveEffectEntryDurationKeySC)->data.floating);
+                    Scaleform_GFx_Value duration(child->Get(PipboyStatsData_ActiveEffectEntryDurationKeySC)->data.floating);
                     sfEffectEntryObj.Set("duration", duration);
                     duration.Release();
                 }
                 SetProperty(sfEffectEntryObj,"showAsPercent",child->Get(PipboyStatsData_ActiveEffectEntryShowPercentKeySC)->data.boolean);
                 if (PipValue* custom = child->Get(PipboyStatsData_ActiveEffectEntryCustomDescKeySC))
                     SetProperty(sfEffectEntryObj,"usesCustomDesc",custom->data.boolean);
-                if (!(sfEffectEntriesArray.type & MovieValue::Mask)) Scaleform_GFx_Movie_CreateArray(movie,&sfEffectEntriesArray);
-                Scaleform_GFx_Value_ObjectInterface_PushBack(sfEffectEntriesArray.objectInterface,sfEffectEntriesArray.data.object,&sfEffectEntryObj);
+                if (!(sfEffectEntriesArray.type & Scaleform_GFx_Value::Mask)) Scaleform_GFx_Movie_CreateArray(movie,&sfEffectEntriesArray);
+                Scaleform_GFx_Value_ObjectInterface_PushBack(sfEffectEntriesArray.pObjectInterface,sfEffectEntriesArray.mValue.object,&sfEffectEntryObj);
             }
-            if (sfEffectEntriesArray.type & MovieValue::Mask) {
+            if (sfEffectEntriesArray.type & Scaleform_GFx_Value::Mask) {
                 Scaleform_GFx_Movie_CreateObject(movie,&sfActiveEffectObj,0,0,0);
                 {
                     const char* label = record->Get(PipboyStatsData_ActiveEffectSourceNameKeySC)->data.string.text;
-                    BSString text;
+                    BSStringT_char_1 text;
                     BSStringT_char_1_DynamicMemoryManagementPol_Set(&text, label ? label : "", 0);
                     char* data = TakeText(text);
-                    MovieValue name(data ? data : "");
+                    Scaleform_GFx_Value name(data ? data : "");
                     sfActiveEffectObj.Set("text", name);
                     name.Clear();
                     FreeText(data);
                 }
                 SetProperty(sfActiveEffectObj,"type",type);
                 sfActiveEffectObj.Set("effects",sfEffectEntriesArray);
-                Scaleform_GFx_Value_ObjectInterface_PushBack(sfEffectsArrayObj.objectInterface,sfEffectsArrayObj.data.object,&sfActiveEffectObj);
+                Scaleform_GFx_Value_ObjectInterface_PushBack(sfEffectsArrayObj.pObjectInterface,sfEffectsArrayObj.mValue.object,&sfActiveEffectObj);
             }
             sfEffectEntryObj.Clear();
             sfEffectEntriesArray.Clear();
@@ -439,7 +439,7 @@ class TBO_InstanceData
 {
 public:
     virtual ~TBO_InstanceData();
-    volatile long m_uiRefCount;
+    volatile long uiRefCount;
 };
 
 
@@ -447,8 +447,8 @@ class BGSObjectInstance
 {
 public:
     BGSObjectInstance(TESForm* form, TBO_InstanceData* instance);
-    TESForm* pForm;
-    TBO_InstanceData* pInstanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 class ActorEquipManager
@@ -480,8 +480,8 @@ void PipboyStatsMenu::UseStimpak()
     {
         BGSObjectInstance object(StimpakObject_pForm, 0);
         BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(pPlayer_2, object, 0, 1, 0, false, false, true, false, false);
-        TBO_InstanceData* instanceData = object.pInstanceData;
-        if (instanceData && _InterlockedDecrement(&instanceData->m_uiRefCount) == 0)
+        TBO_InstanceData* instanceData = object.spInstanceData;
+        if (instanceData && _InterlockedDecrement(&instanceData->uiRefCount) == 0)
             delete instanceData;
     }
     else
@@ -534,11 +534,11 @@ class TESFileArray;
 class TESForm {
 public:
     const void* const* vtable;
-    TESFileArray* sourceFiles;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
+    TESFileArray* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 class BGSSoundDescriptorForm : public TESForm {
@@ -576,7 +576,7 @@ void PipboyStatsMenu::PipboyStatsMenu_PlayPerkSound(uint32_t aPerkID)
 {
     BGSSoundDescriptor* descriptor = 0;
     TESForm* pform = TESForm_GetFormByNumericID(aPerkID);
-    if (pform && pform->formType == 0x5f) {
+    if (pform && pform->cFormType == 0x5f) {
         descriptor = static_cast<BGSSoundDescriptorForm*>(pform)->GetDescriptor();
     }
     sound.BSSoundHandle_Stop();
@@ -594,7 +594,7 @@ struct PipboyStatsMenu;
 struct PipboyStatsMenu
 {
     uint8_t pad0[0x18];
-    unsigned char m18; // +0x18
+    unsigned char hPerkSound[0x8]; // +0x18
     void StopPerkSound();
 };
 
@@ -602,7 +602,7 @@ void BSSoundHandle_Stop(void*);
 
 void PipboyStatsMenu::StopPerkSound()
 {
-    BSSoundHandle_Stop(&m18);
+    BSSoundHandle_Stop(hPerkSound);
 }
 }   // namespace ns_PipboyStatsMenu_StopPerkSound
 

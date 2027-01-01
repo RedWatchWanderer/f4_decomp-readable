@@ -11,14 +11,14 @@ struct NiTexture;
 
 struct BSRenderPass {
   char passData[0x4c];
-  unsigned char group;
+  unsigned char eAccumulationHint;
 };
 
 extern BSSkyShader *BSSkyShader_pInstance;
 extern NiTexture *BSGraphics_gState_pDefaultTexEffectMap_m_pObject;
 
 struct RenderPassArray {
-  BSRenderPass *head;
+  BSRenderPass *pPassList;
   void Clear();
   BSRenderPass *Add(BSSkyShader *, BSSkyShaderProperty *,
                               BSGeometry *, unsigned technique,
@@ -57,7 +57,7 @@ RenderPassArray *BSSkyShaderProperty::GetRenderPasses(BSGeometry *apGeom,
     switch (skyObject) {
     case 1:
       pass = renderPasses.Add(BSSkyShader_pInstance, this, apGeom, 8);
-      pass->group = 23;
+      pass->eAccumulationHint = 23;
       break;
     case 3:
       if (blend > 0.0f) {
@@ -69,7 +69,7 @@ RenderPassArray *BSSkyShaderProperty::GetRenderPasses(BSGeometry *apGeom,
       } else {
         pass = renderPasses.Add(BSSkyShader_pInstance, this, apGeom, 5);
       }
-      pass->group = 19;
+      pass->eAccumulationHint = 19;
       break;
     case 5:
       renderPasses.Add(BSSkyShader_pInstance, this, apGeom, 3);

@@ -512,18 +512,18 @@ namespace
     struct GunStateData
     {
         unsigned char unknown000[0x8];
-        float unknown008;
-        float unknown00c;
-        AITimeStamp unknown010;
+        float UpdateTimer_fStartTime;
+        float UpdateTimer_fTargetTime;
+        AITimeStamp fGunStateChangedTimeStamp;
         unsigned char unknown014[0x4];
     };
 
     // src: PDB 1.10.155 (struct, the size, 0x10; the members this function sets are at their offsets)
     struct ReanimateData
     {
-        unsigned int unknown000;
+        unsigned int hCaster;
         unsigned char unknown004[0x4];
-        void* unknown008;
+        void* pReanimateSpell;
     };
 
     struct AvoidAreaStruct;
@@ -1191,7 +1191,7 @@ void AIProcess::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
                 pHigh->fDyingTimer = 0.0f;
                 pHigh->bActivateDoor = false;
                 pHigh->uiRandomEventID = 0xffffffff;
-                { ReanimateData& rData = pHigh->MyReanimateData; rData.unknown000 = BSUntypedPointerHandle_21_5_hNull; rData.unknown008 = 0; } // Q14: one pointer for both stores, kept for the bytes (the PDB lists no such local)
+                { ReanimateData& rData = pHigh->MyReanimateData; rData.hCaster = BSUntypedPointerHandle_21_5_hNull; rData.pReanimateSpell = 0; } // Q14: one pointer for both stores, kept for the bytes (the PDB lists no such local)
                 pHigh->bStartedDialogue = false;
                 ClearCachedPathingLocation();
                 pHigh->pSandBoxLocation = 0;
@@ -1203,8 +1203,8 @@ void AIProcess::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
                 pHigh->fLightLevelTimeStamp = -FLT_MAX;
                 pHigh->bStartingAggroRadius = false;
                 pHigh->bProcedureDoesEquip = false;
-                { GunStateData& rGun = pHigh->GunState; rGun.unknown008 = -FLT_MAX; rGun.unknown00c = -FLT_MAX; } // Q14: one pointer for both stores, kept for the bytes (the PDB lists no such local)
-                pHigh->GunState.unknown010 = -FLT_MAX;
+                { GunStateData& rGun = pHigh->GunState; rGun.UpdateTimer_fStartTime = -FLT_MAX; rGun.UpdateTimer_fTargetTime = -FLT_MAX; } // Q14: one pointer for both stores, kept for the bytes (the PDB lists no such local)
+                pHigh->GunState.fGunStateChangedTimeStamp = -FLT_MAX;
                 pHigh->ucTracerCounter = 0;
                 pHigh->pLastCrippleValue = 0;
                 pHigh->pOutputModel = 0;

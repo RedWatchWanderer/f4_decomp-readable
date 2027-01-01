@@ -80,22 +80,22 @@ extern "C" void TESForm_SetInitialized(void* self, uint8_t flag);
 
 struct BGSSoundDescriptorForm_InitItemImpl_Struct {
     uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-    uint32_t unk14;
+    uint64_t SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
     uint64_t unk18;
     uint64_t unk20;
-    void* unk28;
+    void* pImpl;
 };
 
 extern "C" void BGSSoundDescriptorForm_InitItemImpl(BGSSoundDescriptorForm_InitItemImpl_Struct* self)
 {
-    uint32_t flags = self->unk10;
+    uint32_t flags = self->iFormFlags;
     uint8_t bit = static_cast<uint8_t>(flags >> 3) & 1;
     if (bit != 0) {
         return;
     }
-    void* obj = self->unk28;
+    void* obj = self->pImpl;
     if (obj != nullptr) {
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*VFunc)(void*, void*);
@@ -217,10 +217,10 @@ namespace ns_BGSSoundDescriptorForm_Load {
 struct TESFile
 {
     uint64_t unk000[86];
-    uint16_t version;            // +0x2b0
+    uint16_t m_currentform_sFormVersion;            // +0x2b0
     uint16_t m_currentform_sVCVersion;
     uint32_t m_currentchunkID;
-    uint32_t chunkSize;          // +0x2b8
+    uint32_t m_actualChunkSize;          // +0x2b8
 };
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -234,7 +234,7 @@ struct ContextSave
 
 struct ScrapBuffer
 {
-    char* data;
+    char* pPtr;
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
@@ -264,28 +264,28 @@ public:
 
 struct CreatorEntry
 {
-    uint32_t key;
+    uint32_t Key;
     uint32_t pad04;
-    DescriptorCreator* creator;  // +0x08
-    CreatorEntry* next;          // +0x10
+    DescriptorCreator* Value;  // +0x08
+    CreatorEntry* pNext;          // +0x10
 };
 
-struct DescriptorFactory
+struct BSTFactoryManager
 {
     CreatorEntry* Find(const uint32_t& key)
     {
         uint32_t hash = HashKey(key);
         CreatorEntry* result = 0;
-        if (entries) {
-            CreatorEntry* entry = &entries[size_t(hash) & (capacity - 1)];
-            if (entry && entry->next) {
+        if (Factories_pTable) {
+            CreatorEntry* entry = &Factories_pTable[size_t(hash) & (Factories_uiSize - 1)];
+            if (entry && entry->pNext) {
                 do {
-                    if (entry->key == key) {
+                    if (entry->Key == key) {
                         result = entry;
                         break;
                     }
-                    entry = entry->next;
-                } while (entry && entry != sentinel);
+                    entry = entry->pNext;
+                } while (entry && entry != Factories_pTerminator);
             }
         }
         return result;
@@ -293,50 +293,50 @@ struct DescriptorFactory
 
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t capacity;           // +0x0c
-    uint32_t freeCount;          // +0x10
-    uint32_t freeIndex;          // +0x14
-    CreatorEntry* sentinel;      // +0x18
-    uint64_t unk20[24];
-    CreatorEntry* entries;       // +0xe0
+    uint32_t Factories_uiSize;           // +0x0c
+    uint32_t Factories_uiFree;          // +0x10
+    uint32_t Factories_uiLastFree;          // +0x14
+    CreatorEntry* Factories_pTerminator;      // +0x18
+    uint64_t Factories_Buffer[24];
+    CreatorEntry* Factories_pTable;       // +0xe0
 };
 
 struct CategoryEntry
 {
-    uint32_t key;
+    uint32_t Item;
     uint32_t pad04;
-    CategoryEntry* next;         // +0x08
+    CategoryEntry* pNext;         // +0x08
 };
 
-struct CategorySet
+struct BSTScatterTableBase
 {
     void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy();
 
     CategoryEntry* GetFreeEntry()
     {
         CategoryEntry* result = 0;
-        if (freeCount) {
+        if (uiFree) {
             do {
-                freeIndex = (freeIndex - 1) & (capacity - 1);
-                CategoryEntry* entry = &entries[freeIndex];
-                if (!entry->next)
+                uiLastFree = (uiLastFree - 1) & (uiSize - 1);
+                CategoryEntry* entry = &pTable[uiLastFree];
+                if (!entry->pNext)
                     result = entry;
             } while (!result);
-            --freeCount;
+            --uiFree;
         }
         return result;
     }
 
     uint32_t unk00;
-    uint32_t capacity;           // +0x04
-    uint32_t freeCount;          // +0x08
-    uint32_t freeIndex;          // +0x0c
-    CategoryEntry* sentinel;     // +0x10
+    uint32_t uiSize;           // +0x04
+    uint32_t uiFree;          // +0x08
+    uint32_t uiLastFree;          // +0x0c
+    CategoryEntry* pTerminator;     // +0x10
     uint64_t unk18;
-    CategoryEntry* entries;      // +0x20
+    CategoryEntry* pTable;      // +0x20
 };
 
-extern CategorySet AlternatesA_at_8;
+extern BSTScatterTableBase AlternatesA_at_8;
 
 class SoundFormPart
 {
@@ -368,7 +368,7 @@ class BGSSoundDescriptorForm : public SoundFormPart
 public:
     bool Load(TESFile* file);
 
-    BGSSoundDescriptor* descriptor;   // +0x28
+    BGSSoundDescriptor* pImpl;   // +0x28
 };
 
 int32_t TESFile_GetTESChunk(TESFile* file);
@@ -377,7 +377,7 @@ bool    TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 void    MemoryManager_AutoScrapBuffer_ctor_uint64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
 void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
 void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
-DescriptorFactory* BSTSingletonImplicit_QInstance_BGSSoundDescriptor();
+BSTFactoryManager* BSTSingletonImplicit_QInstance_BGSSoundDescriptor();
 
 bool BGSSoundDescriptorForm::Load(TESFile* apFile)
 {
@@ -393,9 +393,9 @@ bool BGSSoundDescriptorForm::Load(TESFile* apFile)
             {
                 ContextSave context(0x62);
                 ScrapBuffer buffer;
-                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->chunkSize, 8);
-                char* text = buffer.data;
-                TESFile_GetChunkData_uint(apFile, text, apFile->chunkSize);
+                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, apFile->m_actualChunkSize, 8);
+                char* text = buffer.pPtr;
+                TESFile_GetChunkData_uint(apFile, text, apFile->m_actualChunkSize);
                 SetFormEditorID(text);
                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                 context.Restore();
@@ -426,51 +426,51 @@ bool BGSSoundDescriptorForm::Load(TESFile* apFile)
                 BGSSoundDescriptor* created = 0;
                 CreatorEntry* found = BSTSingletonImplicit_QInstance_BGSSoundDescriptor()->Find(uitempint);
                 if (found) {
-                    DescriptorCreator* creator = found->creator;
+                    DescriptorCreator* creator = found->Value;
                     if (creator)
                         created = creator->Create();
                 }
-                descriptor = created;
+                pImpl = created;
                 if (created) {
                 if (TESFile_NextChunk(apFile))
-                    descriptor->Load(apFile);
-                uint32_t key = descriptor->uiAlternateID;
+                    pImpl->Load(apFile);
+                uint32_t key = pImpl->uiAlternateID;
                 if (!key)
                     break;
-                CategorySet* set = &AlternatesA_at_8;
+                BSTScatterTableBase* set = &AlternatesA_at_8;
                 uint32_t hash = HashKey(key);
                 for (;;) {
-                    CategoryEntry* table = set->entries;
+                    CategoryEntry* table = set->pTable;
                     if (table) {
-                        CategoryEntry* bucket = &table[size_t(hash) & (set->capacity - 1)];
-                        if (!bucket->next) {
-                            CategoryEntry* end = set->sentinel;
-                            bucket->key = key;
-                            bucket->next = end;
-                            --set->freeCount;
+                        CategoryEntry* bucket = &table[size_t(hash) & (set->uiSize - 1)];
+                        if (!bucket->pNext) {
+                            CategoryEntry* end = set->pTerminator;
+                            bucket->Item = key;
+                            bucket->pNext = end;
+                            --set->uiFree;
                             goto inserted;
                         }
                         CategoryEntry* entry = bucket;
                         do {
-                            if (entry->key == key)
+                            if (entry->Item == key)
                                 goto inserted;
-                            entry = entry->next;
-                        } while (entry != set->sentinel);
+                            entry = entry->pNext;
+                        } while (entry != set->pTerminator);
                         CategoryEntry* freeEntry = set->GetFreeEntry();
                         if (freeEntry) {
-                            CategoryEntry* home = &table[size_t(HashKey(bucket->key)) & (set->capacity - 1)];
+                            CategoryEntry* home = &table[size_t(HashKey(bucket->Item)) & (set->uiSize - 1)];
                             if (bucket == home) {
-                                CategoryEntry* next = bucket->next;
-                                freeEntry->key = key;
-                                freeEntry->next = next;
-                                bucket->next = freeEntry;
+                                CategoryEntry* next = bucket->pNext;
+                                freeEntry->Item = key;
+                                freeEntry->pNext = next;
+                                bucket->pNext = freeEntry;
                             } else {
-                                while (home->next != bucket)
-                                    home = home->next;
+                                while (home->pNext != bucket)
+                                    home = home->pNext;
                                 memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
-                                home->next = freeEntry;
-                                bucket->next = set->sentinel;
-                                bucket->key = key;
+                                home->pNext = freeEntry;
+                                bucket->pNext = set->pTerminator;
+                                bucket->Item = key;
                             }
                             goto inserted;
                         }
@@ -529,13 +529,13 @@ struct BGSSoundDescriptorForm_GetMaxAudibleDistance_Owner
     float BGSSoundDescriptorForm_GetMaxAudibleDistance() const;
 
     uint8_t               unk00[0x28];
-    BGSSoundDescriptorForm_GetMaxAudibleDistance_Source* source; // 0x28
+    BGSSoundDescriptorForm_GetMaxAudibleDistance_Source* pImpl; // 0x28
 };
 
 float BGSSoundDescriptorForm_GetMaxAudibleDistance_Owner::BGSSoundDescriptorForm_GetMaxAudibleDistance() const
 {
-    if (source)
-        return source->DoGetMaxAudibleDistance();
+    if (pImpl)
+        return pImpl->DoGetMaxAudibleDistance();
     return 0.0f;
 }
 
@@ -558,7 +558,7 @@ struct BGSSoundDescriptor {
 // An object with an optional part at +0x28.  src: reasoned name
 struct BGSSoundDescriptorForm {
     char unknown000[0x28];
-    BGSSoundDescriptor* part;
+    BGSSoundDescriptor* pImpl;
 
     bool BGSSoundDescriptorForm_GetIsLoop() const;
 };
@@ -566,7 +566,7 @@ struct BGSSoundDescriptorForm {
 // True when there is a part and it says yes.
 bool BGSSoundDescriptorForm::BGSSoundDescriptorForm_GetIsLoop() const
 {
-    return part && part->DoGetIsLoop();
+    return pImpl && pImpl->DoGetIsLoop();
 }
 }   // namespace ns_BGSSoundDescriptorForm_GetIsLoop
 
@@ -740,11 +740,11 @@ struct CommandContext;
 struct Form
 {
     void* vtable;
-    void* sourceFiles;
-    uint32_t flags;
-    uint32_t formId;
-    uint16_t loadState;
-    uint8_t type;
+    void* SourceFiles;
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    uint16_t sInGameFormFlags;
+    uint8_t cFormType;
 };
 
 struct PlaybackForm : Form
@@ -761,7 +761,7 @@ void BSAudioManager_PrecacheDescriptor(PlaybackManager* manager, PlayableForm* p
 uint32_t BGSSoundDescriptorForm_lambda_68d59e00_operator_call(CommandContext*, uint32_t auiFormID)
 {
     Form* form = TESForm_GetFormByNumericID(auiFormID);
-    if (form && form->type == 0x84)
+    if (form && form->cFormType == 0x84)
     {
         PlayableForm* playable = static_cast<PlaybackForm*>(form)->Playable();
         BSAudioManager_PrecacheDescriptor(BSAudioManager_QInstance(), playable, 0.0f, 0x200, 0);
@@ -810,13 +810,13 @@ void BSTSetBase_ForEach_lambda_68d59e00(void* self, void* value)
 class TESForm {
 public:
     char formState[0x1a];
-    unsigned char type;
+    unsigned char cFormType;
     char remaining[5];
     static TESForm* GetFormByNumericID(unsigned id);
 };
 class SoundDescriptorForm : public TESForm { public: BSISoundDescriptor descriptor; };
 BSAudioManager* BSAudioManager_QInstance();
-struct FormEntry { unsigned id; FormEntry* next; };
+struct FormEntry { unsigned Item; FormEntry* pNext; };
 struct Iterator {
     FormEntry* current;
     FormEntry* end;
@@ -826,11 +826,11 @@ struct Iterator {
         end = last;
         bool found = false;
         while (!found && current < end) {
-            if (current->next) found = true;
+            if (current->pNext) found = true;
             else ++current;
         }
     }
-    void Advance() { do { ++current; } while (current < end && !current->next); }
+    void Advance() { do { ++current; } while (current < end && !current->pNext); }
 };
 struct FormSet {
     unsigned freeCount;
@@ -844,8 +844,8 @@ void FormSet::BSTScatterTableBase_ForEachImpl_lambda_68d59e00(const void*) const
     if (entries) it.Start(entries, entries + capacity);
     FormEntry* stop = entries ? entries + capacity : 0;
     while (it.current != stop) {
-        TESForm* form = TESForm::GetFormByNumericID(it.current->id);
-        if (form && form->type == 0x84)
+        TESForm* form = TESForm::GetFormByNumericID(it.current->Item);
+        if (form && form->cFormType == 0x84)
             BSAudioManager_QInstance()->PrecacheDescriptor(static_cast<SoundDescriptorForm*>(form)->descriptor, 0.0f, 0x200, 0);
         it.Advance();
     }
@@ -854,17 +854,17 @@ void FormSet::BSTScatterTableBase_ForEachImpl_lambda_68d59e00(const void*) const
 // @f4 0x1404bf380  bscore/BSTScatterTable.h:342
 struct TableEntry
 {
-	uint32_t key;
-	void* value;
-	TableEntry* next;
+	uint32_t Key;
+	void* Value;
+	TableEntry* pNext;
 };
 
 struct TableHeader
 {
 	uint32_t unk00;
-	uint32_t capacity;
+	uint32_t uiSize;
 	uint64_t unk08;
-	TableEntry* sentinel;
+	TableEntry* pTerminator;
 };
 
 // Finds the entry for key in the bucket chain and copies its value out.
@@ -873,23 +873,23 @@ bool BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm(TableHeader* table, Tabl
 	TableEntry* found = NULL;
 	if (entries)
 	{
-		TableEntry* entry = &entries[hash & (table->capacity - 1)];
-		if (entry && entry->next)
+		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
+		if (entry && entry->pNext)
 		{
 			do
 			{
-				if (entry->key == *key)
+				if (entry->Key == *key)
 				{
 					found = entry;
 					break;
 				}
-				entry = entry->next;
-			} while (entry && entry != table->sentinel);
+				entry = entry->pNext;
+			} while (entry && entry != table->pTerminator);
 		}
 	}
 	bool ok = found != NULL;
 	if (ok)
-		*value = found->value;
+		*value = found->Value;
 	return ok;
 }
 
@@ -946,9 +946,9 @@ ConcreteFormFactory<BGSSoundDescriptorForm, 132>::~ConcreteFormFactory()
 // @f4 0x1404bf4f0  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_68d59e00_operator_call {
 // The object looked up from the id.  src: reasoned name
-struct LookedUpObject {
+struct TESForm {
     char pad00[0x1a];
-    uint8_t type;        // +0x1a
+    uint8_t cFormType;        // +0x1a
     char pad1b[5];
     char field20;        // +0x20
 };
@@ -958,7 +958,7 @@ struct IdKey {
     uint32_t value;      // +0x00
 };
 
-extern "C" LookedUpObject* TESForm_GetFormByNumericID(uint32_t id);
+extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void* BSAudioManager_QInstance();
 extern "C" void BSAudioManager_PrecacheDescriptor(void* manager, void* target, float delta, uint32_t flags, uint64_t extra);
 
@@ -966,8 +966,8 @@ extern "C" void BSAudioManager_PrecacheDescriptor(void* manager, void* target, f
 // src: reasoned name
 int32_t BSTSetBase_SetForEachConstShimFunctor_lambda_68d59e00_operator_call(void* unused, const IdKey* akKey)
 {
-    LookedUpObject* object = TESForm_GetFormByNumericID(akKey->value);
-    if (object != NULL && object->type == 0x84)
+    TESForm* object = TESForm_GetFormByNumericID(akKey->value);
+    if (object != NULL && object->cFormType == 0x84)
         BSAudioManager_PrecacheDescriptor(BSAudioManager_QInstance(), &object->field20, 0.0f, 0x200, 0);
 
     return BSContainer::Continue;
@@ -1233,40 +1233,40 @@ void BSTCreateFactoryManager<uint32_t, BGSSoundDescriptor, 8>::Destroy(uint32_t&
 // @f4 0x1404bf810  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2 {
 // One entry of the hash map: key, value, chain link.
-struct Entry {
-    uint32_t key;            // 00
-    void* value;             // 08
-    Entry* next;    // 10 (null when the slot is empty)
+struct BSTScatterTableEntry {
+    uint32_t Key;            // 00
+    void* Value;             // 08
+    BSTScatterTableEntry* pNext;    // 10 (null when the slot is empty)
 };
 
 // A BSTScatterTable keyed by uint32_t.
-struct ScatterTable {
+struct BSTScatterTableKernel {
     char pad00[4];
-    uint32_t capacity;          // 04
+    uint32_t uiSize;          // 04
     char pad08[8];
-    Entry* sentinel;   // 10 (end of chain)
+    BSTScatterTableEntry* pTerminator;   // 10 (end of chain)
 
-    Entry* BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2(Entry* entries, uint32_t hash, const uint32_t& key);
+    BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t& key);
 };
 
 // BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-Entry* ScatterTable::BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2(Entry* apTable, uint32_t aHashValue, const uint32_t& aKey)
+BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSSoundDescriptorForm_2(BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t& aKey)
 {
-    Entry* result = NULL;
+    BSTScatterTableEntry* result = NULL;
     if (apTable != NULL)
     {
-        Entry* entry = &apTable[aHashValue & (capacity - 1)];
-        if (entry != NULL && entry->next != NULL)
+        BSTScatterTableEntry* entry = &apTable[aHashValue & (uiSize - 1)];
+        if (entry != NULL && entry->pNext != NULL)
         {
             do
             {
-                if (entry->key == aKey)
+                if (entry->Key == aKey)
                 {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry != NULL && entry != sentinel);
+                entry = entry->pNext;
+            } while (entry != NULL && entry != pTerminator);
         }
     }
     return result;
@@ -1310,28 +1310,28 @@ bool BSTScatterTableBase_GetAtImpl_BGSSoundDescriptor(const layout::BSTScatterTa
 namespace ns_BSTFactoryManager_GetFactory_BGSSoundDescriptor {
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 
-struct Entry { uint32_t key; void* value; Entry* next; };
+struct BSTScatterTableEntry { uint32_t Key; void* Value; BSTScatterTableEntry* pNext; };
 
-struct Table {
+struct BSTStaticHashMapBase_ScatterTableType {
     uint8_t pad0[0x4];
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad8[0x8];
-    Entry* sentinel;
+    BSTScatterTableEntry* pTerminator;
     uint8_t pad18[0xc0];
-    Entry* entries;
+    BSTScatterTableEntry* pTable;
 
-    __forceinline Entry* find(const uint32_t& key)
+    __forceinline BSTScatterTableEntry* find(const uint32_t& key)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        BSTScatterTableEntry* result = 0;
+        if (pTable) {
+            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    if (e->Key == key) { result = e; break; }
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         return result;
@@ -1340,16 +1340,16 @@ struct Table {
 
 struct Owner {
     uint8_t pad0[0x8];
-    Table table;
+    BSTStaticHashMapBase_ScatterTableType table;
 };
 
 // src: reasoned name (hash-table find returning the mapped value, or 0)
 void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 {
     void* value = 0;
-    Entry* e = table->table.find(arName);
+    BSTScatterTableEntry* e = table->table.find(arName);
     if (e)
-        value = e->value;
+        value = e->Value;
     return value;
 }
 }   // namespace ns_BSTFactoryManager_GetFactory_BGSSoundDescriptor
@@ -1368,13 +1368,13 @@ ENUM_FORM_ID GetBGSSoundDescriptorFormFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404bf9b0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSSoundDescriptorForm_132 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSSoundDescriptorForm_132_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSSoundDescriptorForm_132_GetFormName(ConcreteFormFactory_BGSSoundDescriptorForm_132* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_GetFormName
 
@@ -1456,13 +1456,13 @@ OBJECT_CATEGORY_TYPE GetBGSSoundDescriptorFormFactoryObjectCategory(const IFormF
 
 // @f4 0x1404bfa00  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_GetObjectName(ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundDescriptorForm_132_94_8_GetObjectName
 

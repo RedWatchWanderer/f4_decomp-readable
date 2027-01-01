@@ -85,7 +85,7 @@ public:
   virtual BSScript::Variable MakeResult(TESObjectREFR *apRef);
   unsigned uiRefCount;
   unsigned uiStackID;
-  BSScript::IVirtualMachine *pVM;
+  BSScript::IVirtualMachine *spVM;
   unsigned uiObjectID;
   unsigned short usUniqueID;
   bool bDone;
@@ -114,12 +114,12 @@ BSScript::Variable MoveToBaseFunctor::operator()() {
       }
     } else {
       LogFormError(pformOrContainer, usUniqueID,
-                   "failed to drop the object, it will not be moved", pVM,
+                   "failed to drop the object, it will not be moved", spVM,
                    uiStackID, BSScript::ErrorLogger::ERR_ERROR);
       bDone = true;
     }
   } else {
-    BSScript::PostError(pVM, "Cannot move a None object", uiStackID);
+    BSScript::PostError(spVM, "Cannot move a None object", uiStackID);
     bDone = true;
   }
   return kResult;

@@ -24,11 +24,11 @@ struct TrianglePoint
 
 struct Triangle
 {
-    int unk00;
-    int unk04;
-    int unk08;
-    TrianglePoint m_kEdgeA;
-    TrianglePoint m_kEdgeB;
+    int m_kOrigin_x;
+    int m_kOrigin_y;
+    int m_kOrigin_z;
+    TrianglePoint m_kEdge0;
+    TrianglePoint m_kEdge1;
 
     TrianglePoint GetNormal() const;
 };
@@ -37,7 +37,7 @@ struct Triangle
 // src: New Vegas NiTrigon normal calculation twin.
 TrianglePoint Triangle::GetNormal() const
 {
-    TrianglePoint kNormal = m_kEdgeA.Cross(m_kEdgeB);
+    TrianglePoint kNormal = m_kEdge0.Cross(m_kEdge1);
     kNormal.NiPoint3_Unitize();
     return kNormal;
 }

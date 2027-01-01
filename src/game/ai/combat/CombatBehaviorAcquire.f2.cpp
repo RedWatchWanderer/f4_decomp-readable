@@ -257,7 +257,7 @@ public:
     uint64_t AVStorage_ModifiersA_pBuffer;
     uint64_t unk358;
     uint64_t unk360;
-    uint64_t unk368;
+    uint64_t AVStorage_AVLock;
     uint64_t pExclusiveBranch;
     uint64_t unk378;
     uint64_t unk380;
@@ -397,7 +397,7 @@ public:
     uint64_t Map_pTerminator;
     uint64_t unk020;
     uint64_t Map_pTable;
-    uint64_t unk030;
+    uint64_t Lock;
     uint64_t unk038;
     CombatGroup* pCombatGroup;                      // +0x040
     CombatState* pCombatState;                      // +0x048
@@ -411,7 +411,7 @@ public:
     unsigned int eDesiredStance;                    // +0x078
     unsigned int unk07c;
     uint64_t pCurrentCombatStyle;
-    uint64_t unk088;
+    uint64_t UpdateTimer;
     uint64_t unk090;
     uint64_t AimControllerArray_pBuffer;
     uint64_t unk0a0;
@@ -525,11 +525,11 @@ struct CombatActorRef
 
 // An actor held for the length of a behaviour step: the smart pointer that keeps a resolved actor
 // alive, and the pointer to use (the resolved one, or the controller's cached one).
-struct CombatActorPtr
+struct CombatHandlePtr_Actor
 {
     NiPointer<Actor> spActor;
     // Written for the behaviour's own bookkeeping and never read back here.
-    Actor* volatile pActor;
+    Actor* volatile pObject;
 };
 
 class CombatBehaviorAccessors
@@ -552,7 +552,7 @@ public:
         return CombatBehaviorController_pCurrentThread->pController->pCombatController->spCachedTarget.m_pObject;
     }
 
-    static Actor* GetAttacker(CombatActorPtr& arAttacker, Actor*& arpResolved)
+    static Actor* GetAttacker(CombatHandlePtr_Actor& arAttacker, Actor*& arpResolved)
     {
         const ActorHandle hContext = GetAttackerHandle();
         CombatActorRef kRef;
@@ -575,7 +575,7 @@ public:
 
     // The actor to use comes back through a reference as well: the behaviour has the pointer
     // before the holder is filled in.
-    static void GetTarget(CombatActorPtr& arTarget, Actor*& arpResolved, Actor*& arpTarget)
+    static void GetTarget(CombatHandlePtr_Actor& arTarget, Actor*& arpResolved, Actor*& arpTarget)
     {
         arTarget.spActor.m_pObject = 0;
         const ActorHandle hContext = GetTargetHandle();
@@ -588,11 +588,11 @@ public:
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, arTarget.spActor);
             arpResolved = arTarget.spActor.m_pObject;
             arpTarget = arpResolved;
-            arTarget.pActor = arpResolved;
+            arTarget.pObject = arpResolved;
             return;
         }
         arpTarget = kRef.pActor;
-        arTarget.pActor = kRef.pActor;
+        arTarget.pObject = kRef.pActor;
     }
 };
 
@@ -614,9 +614,9 @@ public:
     uint64_t Object;                                                        // +0x08
     uint64_t Object_spInstanceData_pPtr;
     float fRadius;                                                          // +0x18
-    float fLocationX;                                                       // +0x1c
-    float fLocationY;                                                       // +0x20
-    float fLocationZ;                                                       // +0x24
+    float Location_x;                                                       // +0x1c
+    float Location_y;                                                       // +0x20
+    float Location_z;                                                       // +0x24
     float fAngle;                                                           // +0x28
     unsigned int unk02c;
 };
@@ -636,12 +636,12 @@ public:
 // src: PC_PDB_2019 0x1410cc7f0
 void CombatBehaviorContextAcquireObject::Enter()
 {
-    CombatActorPtr spattacker;
+    CombatHandlePtr_Actor spattacker;
     Actor* pResolvedAttacker;
     Actor* const pAttacker = CombatBehaviorAccessors::GetAttacker(spattacker, pResolvedAttacker);
 
     CombatBehaviorController* const pController = CombatBehaviorController_pCurrentThread->pController;
-    spattacker.pActor = pAttacker;
+    spattacker.pObject = pAttacker;
     CombatController* const pCombatController = pController->pCombatController;
 
     if (pCombatController->pCombatBlackboard->GetValue<AITimer>(AcquireObjectTimerKey).QDone() &&
@@ -658,7 +658,7 @@ void CombatBehaviorContextAcquireObject::Enter()
             }
             else if (!pAttacker->HasActivePath() && !pAttacker->IsFleeing())
             {
-                CombatActorPtr sptarget;
+                CombatHandlePtr_Actor sptarget;
                 Actor* pResolvedTarget;
                 Actor* pTarget;
                 CombatBehaviorAccessors::GetTarget(sptarget, pResolvedTarget, pTarget);
@@ -774,12 +774,12 @@ class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  TESFileArray* sourceFiles;
-  unsigned formFlags, formID;
-  unsigned short inGameFormFlags;
-  unsigned char formType;
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags, iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
   char pad1b[5];
-  int GetFormType() const { return formType; }
+  int GetFormType() const { return cFormType; }
 };
 class AIProcess {
 public:
@@ -801,18 +801,18 @@ struct ActorSource {
       : pDirect(apActor),
         hActor(apActor ? *reinterpret_cast<const ActorHandle *>(&BSUntypedPointerHandle_21_5_hNull) : ahActor) {}
 };
-struct ActorRef {
-  NiPointer<Actor> spHeld;
-  Actor *pActor;
-  ActorRef(const ActorSource &arSource) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &arSource) throw() {
     if (arSource.hActor.iBits) {
-      ActorManager::GetSmartPointer(arSource.hActor, spHeld);
-      pActor = spHeld;
+      ActorManager::GetSmartPointer(arSource.hActor, spObject);
+      pObject = spObject;
     } else
-      pActor = arSource.pDirect;
+      pObject = arSource.pDirect;
   }
-  operator Actor *() const { return pActor; }
-  Actor *operator->() const { return pActor; }
+  operator Actor *() const { return pObject; }
+  Actor *operator->() const { return pObject; }
 };
 
 extern float AITimer_fTimer;
@@ -827,12 +827,12 @@ public:
 class AITimer {
 public:
   AITimer() throw() {}
-  bool Expired() const { return AITimer_fTimer - fStartTime >= fTimer; }
+  bool Expired() const { return AITimer_fTimer - fStartTime >= fTargetTime; }
   void Start(float afTimer) {
     fStartTime = AITimer_fTimer;
-    fTimer = afTimer;
+    fTargetTime = afTimer;
   }
-  float fStartTime, fTimer;
+  float fStartTime, fTargetTime;
 };
 class CombatBlackboard {
 public:
@@ -845,8 +845,8 @@ extern CombatBlackboardKey<AITimeStamp> CombatDisarmedTimeStampKey;
 class CombatController {
 public:
   char behaviorState[0x58];
-  CombatBlackboard *pBlackboard;
-  char blackboardState[8];
+  CombatBlackboard *pCombatBlackboard;
+  char pBehaviorController[8];
   ActorHandle hAttacker, hTarget;
   char actorState[0x108];
   Actor *spCachedAttacker, *spCachedTarget;
@@ -857,7 +857,7 @@ struct CombatBehaviorController {
 };
 struct CombatBehaviorThread {
   char stackState[0x148];
-  int iState;
+  int eStatus;
   char executionState[0xc];
   CombatBehaviorController *pController;
 };
@@ -867,7 +867,7 @@ static inline CombatController *GetCombatController() {
 }
 
 struct CombatAcquireObject {
-  ObjectRefHandle hObject;
+  ObjectRefHandle hRef;
   char pad04[4];
   TESForm *pObject;
   char objectData[0x20];
@@ -884,22 +884,22 @@ public:
 // src: PC_PDB_2019 0x1410ccb20
 void CombatBehaviorContextAcquireObject::Exit() {
   CombatController *pController = GetCombatController();
-  if (pController->pBlackboard->GetValue(AcquireObjectTimerKey).Expired()) {
+  if (pController->pCombatBlackboard->GetValue(AcquireObjectTimerKey).Expired()) {
     float ftimer;
-    if (CombatBehaviorController_pCurrentThread->iState == 1)
-      ftimer = pController->pBlackboard->GetValue(CombatDisarmedTimeStampKey).GetElapsed() < fCombatAcquireObjectDisarmedTime_uValue_str ? fCombatAcquireObjectSearchDisarmedFailedDelay_uValue_str : fCombatAcquireObjectSearchFailedDelay_uValue_str;
+    if (CombatBehaviorController_pCurrentThread->eStatus == 1)
+      ftimer = pController->pCombatBlackboard->GetValue(CombatDisarmedTimeStampKey).GetElapsed() < fCombatAcquireObjectDisarmedTime_uValue_str ? fCombatAcquireObjectSearchDisarmedFailedDelay_uValue_str : fCombatAcquireObjectSearchFailedDelay_uValue_str;
     else
       ftimer = fCombatAcquireObjectSearchSuccessDelay_uValue_str;
     AITimer timer;
     timer.Start(ftimer);
-    pController->pBlackboard->Set(AcquireObjectTimerKey, timer);
+    pController->pCombatBlackboard->Set(AcquireObjectTimerKey, timer);
   }
   if (Object.pObject) {
     switch (Object.pObject->GetFormType()) {
     case FURN_ID:
     case TERM_ID: {
     CombatController *pCombatController = GetCombatController();
-    ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker, ActorHandle(pCombatController->hAttacker)));
+    CombatHandlePtr_Actor spattacker(ActorSource(pCombatController->spCachedAttacker, ActorHandle(pCombatController->hAttacker)));
     if (spattacker && spattacker->pCurrentProcess && spattacker->pCurrentProcess->GetCurrentFurniture().iBits &&
         !spattacker->pCurrentProcess->GetOccupiedFurniture().iBits)
       spattacker->ClearFurniture();
@@ -951,27 +951,27 @@ class TESForm {
 public:
   virtual ~TESForm();
   char pad08[8];
-  unsigned flags;
-  bool IsFlagSet(unsigned bit) const { return ((flags >> bit) & 1u) != 0; }
+  unsigned iFormFlags;
+  bool IsFlagSet(unsigned bit) const { return ((iFormFlags >> bit) & 1u) != 0; }
   char pad14[6];
-  unsigned char formType;
+  unsigned char cFormType;
   char pad1b[5];
 };
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() : m_pObject(0) {}
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -1012,12 +1012,12 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
@@ -1031,14 +1031,14 @@ public:
   virtual ~TBO_InstanceData();
 };
 template <class T> struct BSTSmartPointer {
-  T *ptr;
-  BSTSmartPointer() : ptr(0) {}
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
   static void Destroy(T *p) throw() { delete p; }
   static void Release(T *p) throw() {
     if (p && !_InterlockedDecrement(&p->refCount))
       Destroy(p);
   }
-  ~BSTSmartPointer() throw() { Release(ptr); }
+  ~BSTSmartPointer() throw() { Release(pPtr); }
 };
 
 class BGSObjectInstance {
@@ -1104,11 +1104,11 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char pad30[0xc0 - 0x30];
-  NiPoint3A Rotation;
+  NiPoint3A data_Angle;
   NiPoint3A Location;
   TESForm *pObjectReference;
   char extraState[0x100 - 0xe8];
-  class ExtraDataList *extraList;
+  class ExtraDataList *spExtraList;
 
   BGSWorldLocation GetWorldLocation() const throw();
   ObjectHandle GetHandle() throw();
@@ -1154,9 +1154,9 @@ class CombatState;
 class CombatController {
 public:
   char pad00[0x48];
-  CombatState* pTarget;
-  CombatInventory *pInventory;
-  CombatInventory *GetInventory() const { return pInventory; }
+  CombatState* pCombatState;
+  CombatInventory *pCombatInventory;
+  CombatInventory *GetInventory() const { return pCombatInventory; }
 };
 extern void BGSLoadedReferenceCollection_GatherObjects(BGSLoadedReferenceCollection *self,
                           FindObjectIterator &arIterator,
@@ -1236,9 +1236,9 @@ void CombatBehaviorFindObject::EvaluateWeapon(
     return;
   TESAmmo *pammo =
       arWeapon.get()->GetAmmo(static_cast<const TESObjectWEAP::InstanceData *>(
-          arWeapon.spInstanceData.ptr));
+          arWeapon.spInstanceData.pPtr));
   int result = 13;
-  if (pammo && !ExtraDataList_GetAmmoCount(apWeaponRef->extraList) &&
+  if (pammo && !ExtraDataList_GetAmmoCount(apWeaponRef->spExtraList) &&
       !arSearchData.pCombatController->GetInventory()->HasItem(
           BGSObjectInstanceT<TESAmmo>(pammo))) {
     FindObjectIterator ammoIterator(pammo,
@@ -1251,12 +1251,12 @@ void CombatBehaviorFindObject::EvaluateWeapon(
       NiPointer<TESObjectREFR> spammoRef;
       ObjectManager::GetSmartPointer(ammoIterator.ObjectArray[i].hRef,
                                      spammoRef);
-      if (spammoRef.ptr) {
+      if (spammoRef.m_pObject) {
         if (arSearchData.CheckLocation(
-                spammoRef.ptr->GetWorldLocation(),
+                spammoRef.m_pObject->GetWorldLocation(),
                 ammoIterator.ObjectArray[i].fDistanceSquared) != ACQUIRE_RESULT_DESTROYED) {
-          ammoItem = CombatAcquireObject(spammoRef.ptr->GetHandle(),
-                                         spammoRef.ptr->GetModelBoundXYSize(),
+          ammoItem = CombatAcquireObject(spammoRef.m_pObject->GetHandle(),
+                                         spammoRef.m_pObject->GetModelBoundXYSize(),
                                          BGSObjectInstanceT<TESAmmo>(pammo));
         }
       }

@@ -111,31 +111,31 @@ public:
 };
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer(T *target) : ptr(target) {
-    if (ptr)
-      ptr->IncRefCount();
+  T *m_pObject;
+  NiPointer(T *target) : m_pObject(target) {
+    if (m_pObject)
+      m_pObject->IncRefCount();
   }
-  NiPointer(const NiPointer &rhs) : ptr(rhs.ptr) { Attach(rhs.ptr); }
+  NiPointer(const NiPointer &rhs) : m_pObject(rhs.m_pObject) { Attach(rhs.m_pObject); }
   void Attach(T *object) {
     if (object)
       object->IncRefCount();
-    ptr = object;
+    m_pObject = object;
   }
   ~NiPointer() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
 };
 class hknpBSWorld;
 struct hknpBodyId {
-  unsigned value;
+  unsigned m_value;
 };
 class bhkNPCollisionObject {
 public:
   char collisionData[16];
-  NiAVObject *target;
-  NiAVObject *GetTarget() const { return target; }
+  NiAVObject *m_pkSceneObject;
+  NiAVObject *GetTarget() const { return m_pkSceneObject; }
   static bhkNPCollisionObject *Getbhk(const hknpBSWorld *,
                                       const hknpBodyId &) throw();
 };

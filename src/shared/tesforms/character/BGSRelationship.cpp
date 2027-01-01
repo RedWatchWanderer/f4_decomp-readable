@@ -53,10 +53,10 @@ namespace ns_BGSRelationship_lambda_4b841932_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -66,10 +66,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(DispatchSink* sink, Record*
 bool BGSRelationship_lambda_4b841932_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BSModelDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -112,12 +112,12 @@ struct BGSRelationship
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned __int64 u30;
-	unsigned int u38;
+	unsigned __int64 pNPC1;
+	unsigned __int64 pNPC2;
+	unsigned __int64 pAssocType;
+	unsigned int uiPackedData;
 };
 
 extern void* BGSRelationship_vftable[];
@@ -126,12 +126,12 @@ void TESForm_ctor();
 BGSRelationship* BGSRelationship_ctor_TESNPC(BGSRelationship* apThis, unsigned __int64 apParentNPC)
 {
 	TESForm_ctor();
-	apThis->u20 = apParentNPC;
+	apThis->pNPC1 = apParentNPC;
 	apThis->pVtable = BGSRelationship_vftable;
-	apThis->u1a = 0x7d;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u38 = 3;
+	apThis->cFormType = 0x7d;
+	apThis->pNPC2 = 0;
+	apThis->pAssocType = 0;
+	apThis->uiPackedData = 3;
 	return apThis;
 }
 }   // namespace ns_BGSRelationship_ctor_TESNPC
@@ -141,9 +141,9 @@ namespace ns_BGSRelationship_dtor {
 class BGSRelationship;
 
 // A form as the relationship reads it: its id at +0x14.
-struct R8250Form {
+struct TESNPC {
     char unk00[0x14];   // 00
-    uint32_t formID;    // 14
+    uint32_t iFormID;    // 14
 };
 
 // One entry of the relationship table (24 bytes): the pair key, the relationship and the chain link.
@@ -176,16 +176,16 @@ public:
     virtual ~BGSRelationship();
 
     char unk08[0x18];          // 08
-    R8250Form* parent;         // 20
-    R8250Form* child;          // 28
+    TESNPC* pNPC1;         // 20
+    TESNPC* pNPC2;          // 28
 };
 
 // Unfiles the relationship from the pair table (keyed by the two form ids, larger one high), then destroys the form.
 __forceinline BGSRelationship::~BGSRelationship()
 {
-    if (TESForm_IsCreated(this) && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->shuttingDown && parent && child) {
-        uint32_t low = child->formID;
-        uint32_t high = parent->formID;
+    if (TESForm_IsCreated(this) && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->shuttingDown && pNPC1 && pNPC2) {
+        uint32_t low = pNPC2->iFormID;
+        uint32_t high = pNPC1->iFormID;
         if (high < low) {
             const uint32_t swap = low;
             low = high;
@@ -250,18 +250,18 @@ public:
     void InitializeData();
 
     unsigned char unknown000[0x20];
-    TESNPC* npc1;
-    TESNPC* npc2;
-    BGSAssociationType* assocType;
-    uint32_t packedData;
+    TESNPC* pNPC1;
+    TESNPC* pNPC2;
+    BGSAssociationType* pAssocType;
+    uint32_t uiPackedData;
 };
 
 void BGSRelationship::InitializeData()
 {
-    npc1 = 0;
-    npc2 = 0;
-    assocType = 0;
-    packedData = 3;
+    pNPC1 = 0;
+    pNPC2 = 0;
+    pAssocType = 0;
+    uiPackedData = 3;
 }
 
 // @f4 0x1405883a0  shared/tesforms/character/BGSRelationship.cpp:193
@@ -299,9 +299,9 @@ public:
     template <class T> bool GetChunkDataStructStream(T& data);
 
     uint8_t pad000[0x2b0];
-    uint16_t m_formVersion; // 2b0
+    uint16_t m_currentform_sFormVersion; // 2b0
     uint8_t pad2b2[0x2b8 - 0x2b2];
-    uint32_t m_chunkSize;   // 2b8
+    uint32_t m_actualChunkSize;   // 2b8
 };
 
 class BGSObjectTemplate
@@ -451,9 +451,9 @@ bool BGSRelationship::Load(TESFile* apFile)
         case CHUNK_EDID: {
             FormTypeScope scope(0x62);
             ScrapBuffer buffer;
-            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_chunkSize, 8);
+            buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
             char* editorID = buffer.m_data;
-            apFile->GetChunkData(editorID, apFile->m_chunkSize);
+            apFile->GetChunkData(editorID, apFile->m_actualChunkSize);
             SetFormEditorID(editorID);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             scope.Restore();
@@ -520,13 +520,13 @@ public:
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
 
-    bool IsInitialized() const { return (m_flags >> 3) & 1; }
+    bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
 
     uint8_t pad08[0x10 - 0x08];
-    uint32_t m_flags;       // 10
-    uint32_t m_formID;      // 14
+    uint32_t iFormFlags;       // 10
+    uint32_t iFormID;      // 14
     uint8_t pad18[0x1a - 0x18];
-    uint8_t m_formType;     // 1a
+    uint8_t cFormType;     // 1a
     uint8_t pad1b[0x20 - 0x1b];
 };
 
@@ -544,9 +544,9 @@ class BGSRelationship : public TESForm
 public:
     void InitItemImpl();
 
-    TESNPC* m_npc1;                     // 20
-    TESNPC* m_npc2;                     // 28
-    BGSAssociationType* m_association;  // 30
+    TESNPC* pNPC1;                     // 20
+    TESNPC* pNPC2;                     // 28
+    BGSAssociationType* pAssocType;  // 30
 };
 
 inline uint32_t CalcHash(uint64_t key)
@@ -589,40 +589,40 @@ void BGSRelationship::InitItemImpl()
 {
     FormTypeScope scope(0x62);
     if (!IsInitialized()) {
-        if (m_npc1) {
-            uint32_t uitempint = (uint32_t)(uintptr_t)m_npc1;
+        if (pNPC1) {
+            uint32_t uitempint = (uint32_t)(uintptr_t)pNPC1;
             AddCompileIndex(uitempint, GetFile(-1));
             TESForm* form = TESForm_GetFormByNumericID(uitempint);
-            if (form && form->m_formType == 0x2d)
-                m_npc1 = (TESNPC*)form;
+            if (form && form->cFormType == 0x2d)
+                pNPC1 = (TESNPC*)form;
             else
-                m_npc1 = 0;
+                pNPC1 = 0;
         }
-        if (m_npc2) {
-            uint32_t uitempint = (uint32_t)(uintptr_t)m_npc2;
+        if (pNPC2) {
+            uint32_t uitempint = (uint32_t)(uintptr_t)pNPC2;
             AddCompileIndex(uitempint, GetFile(-1));
             TESForm* form = TESForm_GetFormByNumericID(uitempint);
-            if (form && form->m_formType == 0x2d)
-                m_npc2 = (TESNPC*)form;
+            if (form && form->cFormType == 0x2d)
+                pNPC2 = (TESNPC*)form;
             else
-                m_npc2 = 0;
+                pNPC2 = 0;
         }
-        if (m_association) {
-            uint32_t uitempint = (uint32_t)(uintptr_t)m_association;
+        if (pAssocType) {
+            uint32_t uitempint = (uint32_t)(uintptr_t)pAssocType;
             AddCompileIndex(uitempint, GetFile(-1));
             TESForm* form = TESForm_GetFormByNumericID(uitempint);
-            if (form && form->m_formType == 0x7f)
-                m_association = (BGSAssociationType*)form;
+            if (form && form->cFormType == 0x7f)
+                pAssocType = (BGSAssociationType*)form;
             else
-                m_association = 0;
+                pAssocType = 0;
         }
-        if (m_npc1 && m_npc2) {
-            uint32_t low = m_npc2->m_formID;
-            uint32_t high = m_npc1->m_formID;
+        if (pNPC1 && pNPC2) {
+            uint32_t low = pNPC2->iFormID;
+            uint32_t high = pNPC1->iFormID;
             if (high < low) { const uint32_t t = low; low = high; high = t; }
             BGSRelationship_RelationshipMap_at_8.Insert(((uint64_t)high << 32) | low, this);
-            m_npc1->AddRelationship(this);
-            if (m_npc1 != m_npc2) m_npc2->AddRelationship(this);
+            pNPC1->AddRelationship(this);
+            if (pNPC1 != pNPC2) pNPC2->AddRelationship(this);
         }
         SetInitialized(true);
     }
@@ -802,13 +802,13 @@ struct BGSRelationship
     bool BGSRelationship_GetFamilyRelationship() const;
 
     uint8_t             unk00[0x30];
-    BGSAssociationType* data; // 0x30
+    BGSAssociationType* pAssocType; // 0x30
 };
 
 bool BGSRelationship::BGSRelationship_GetFamilyRelationship() const
 {
-    if (data)
-        return data->flag ? true : false;
+    if (pAssocType)
+        return pAssocType->flag ? true : false;
     return false;
 }
 }   // namespace ns_BGSRelationship_GetFamilyRelationship
@@ -858,10 +858,10 @@ public:
     virtual ~BGSRelationship();
 
     unsigned char unknown008[0x18];
-    TESNPC* npc1;               // 20
-    TESNPC* npc2;               // 28
-    BGSAssociationType* assocType;            // 30 (BGSAssociationType)
-    uint32_t packedData;        // 38
+    TESNPC* pNPC1;               // 20
+    TESNPC* pNPC2;               // 28
+    BGSAssociationType* pAssocType;            // 30 (BGSAssociationType)
+    uint32_t uiPackedData;        // 38
 };
 
 BGSRelationship* BGSRelationship_GetRelationship(TESNPC* first, TESNPC* second);
@@ -870,7 +870,7 @@ int32_t BGSRelationship_GetRelationshipLevel_TESNPC(TESNPC* apNPC1, TESNPC* apNP
 {
     BGSRelationship* relationship = BGSRelationship_GetRelationship(apNPC1, apNPC2);
     if (relationship)
-        return relationship->packedData & 0x7FFFFFFF;
+        return relationship->uiPackedData & 0x7FFFFFFF;
     return 4;
 }
 }   // namespace ns_BGSRelationship_GetRelationshipLevel_TESNPC
@@ -984,7 +984,7 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferSize;
     uint32_t iBufferPosition;
     uint8_t unk18[3];
-    uint8_t flagBytes[4];
+    uint8_t Header_iChangeFlags[4];
 };
 
 void TESForm_SaveGame(BGSRelationship* source, BGSSaveFormBuffer* array);
@@ -1003,7 +1003,7 @@ void BGSRelationship_SaveGame(BGSRelationship* source, BGSSaveFormBuffer* apSave
         BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, source->pAssocType, 0);
     }
 
-    uint32_t flags = *(uint32_t*)apSaveGameBuffer->flagBytes;
+    uint32_t flags = *(uint32_t*)apSaveGameBuffer->Header_iChangeFlags;
     if (((uint8_t)(flags >> 1) & 1) != 0)
     {
         uint32_t value = source->uiPackedData;
@@ -1249,10 +1249,10 @@ namespace ns_BGSRelationship_lambda_bc5d60b4_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -1262,10 +1262,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool BGSRelationship_lambda_bc5d60b4_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -1682,7 +1682,7 @@ struct Result1
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
 	unsigned __int64 u20;
 	unsigned __int64 u28;
@@ -1706,7 +1706,7 @@ Result1* ConcreteFormFactory_BGSRelationship_125_Create()
 	if (r1)
 	{
 	TESForm_ctor(r1);
-	r1->u1a = 0x7d;
+	r1->cFormType = 0x7d;
 	r1->pVtable = BGSRelationship_vftable;
 	r1->u38 = 3;
 	r1->u20 = 0;
@@ -1721,41 +1721,41 @@ Result1* ConcreteFormFactory_BGSRelationship_125_Create()
 // @f4 0x140589de0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2 {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t key;          // 00
-    uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+struct BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr {
+    uint64_t Key;          // 00
+    uint64_t Value;        // 08
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
 };
 
 // Header of the table (only the members these functions touch).
-struct ScatterTable24 {
+struct BSTScatterTableKernel {
     uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+    uint32_t uiSize;         // 04  power of two
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pTerminator;  // 10  end-of-chain marker
 };
 
 // The slot a hash maps to.
-inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entries, uint32_t hash)
+inline BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* SlotFor(const BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* entries, uint32_t hash)
 {
-    return &entries[hash & (table->capacity - 1)];
+    return &entries[hash & (table->uiSize - 1)];
 }
 
 // src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(ScatterTable24* table, ScatterEntry24* apTable, uint32_t aHashValue, const uint64_t* aKey)
+BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* apTable, uint32_t aHashValue, const uint64_t* aKey)
 {
-    ScatterEntry24* result = NULL;
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* result = NULL;
     if (apTable) {
-        ScatterEntry24* entry = SlotFor(table, apTable, aHashValue);
-        if (entry && entry->next) {
+        BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* entry = SlotFor(table, apTable, aHashValue);
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     result = entry;
                     break;
                 }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
+                entry = entry->pNext;
+            } while (entry && entry != table->pTerminator);
         }
     }
     return result;
@@ -1767,49 +1767,49 @@ namespace ns_BSTScatterTableBase_GetAtImpl_BGSRelationship {
 void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
 
 // One chained entry of the map: the key, the value and the next entry.
-struct HashEntry {
-    const void *key;    // +0x00
-    uint64_t value;     // +0x08
-    HashEntry *next;    // +0x10
+struct BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr {
+    const void *Key;    // +0x00
+    uint64_t Value;     // +0x08
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *pNext;    // +0x10
 };
 
 // The map: a bucket array of chained entries plus the end marker it stops at.
-struct HashTable {
+struct BSTScatterTableBase {
     uint32_t unk000;      // +0x00
-    uint32_t mask;        // +0x04
-    uint32_t unk008;      // +0x08
-    uint32_t unk00c;      // +0x0c
-    HashEntry *end;       // +0x10
+    uint32_t uiSize;        // +0x04
+    uint32_t uiFree;      // +0x08
+    uint32_t uiLastFree;      // +0x0c
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *pTerminator;       // +0x10
     uint64_t unk018;      // +0x18
-    HashEntry *buckets;   // +0x20
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *pTable;   // +0x20
 };
 
-bool BSTScatterTableBase_GetAtImpl_BGSRelationship(HashTable *table, const void **aKey, uint64_t *aValue)
+bool BSTScatterTableBase_GetAtImpl_BGSRelationship(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
 
-    HashEntry *found = 0;
-    HashEntry *buckets = table->buckets;
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *found = 0;
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *buckets = table->pTable;
     if (buckets) {
-        uint64_t index = (table->mask - 1) & (uint64_t)hash;
-        HashEntry *entry = &buckets[index];
-        if (entry && entry->next) {
+        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
+        BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *entry = &buckets[index];
+        if (entry && entry->pNext) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
                 if (!entry)
                     break;
-            } while (entry != table->end);
+            } while (entry != table->pTerminator);
         }
     }
 
     bool result = found != 0;
     if (result)
-        *aValue = found->value;
+        *aValue = found->Value;
 
     return result;
 }
@@ -1833,49 +1833,49 @@ ENUM_FORM_ID GetFormID(const ConcreteFormFactory<BGSRelationship, kRELA>*)
 
 // @f4 0x140589ef0  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSRelationship_125_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSRelationship_125 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSRelationship_125_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSRelationship_125_GetFormName(ConcreteFormFactory_BGSRelationship_125* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSRelationship_125_GetFormName
 
 // @f4 0x140589f00  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSRelationship {
 // One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t key;          // 00
-    uint64_t value;        // 08
-    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+struct BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr {
+    uint64_t Key;          // 00
+    uint64_t Value;        // 08
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
 };
 
 // Header of the table (only the members these functions touch).
-struct ScatterTable24 {
+struct BSTScatterTableKernel {
     uint32_t pad00;            // 00
-    uint32_t capacity;         // 04  power of two
-    uint32_t freeCount;        // 08
-    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+    uint32_t uiSize;         // 04  power of two
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pTerminator;  // 10  end-of-chain marker
 };
 
 // src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSRelationship(ScatterTable24* table, ScatterEntry24* apTable)
+BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* BSTScatterTableKernel_GetNewEntry_BGSRelationship(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* apTable)
 {
-    ScatterEntry24* presult = NULL;
-    const uint32_t freeCount = table->freeCount;
+    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* presult = NULL;
+    const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t mask = table->uiSize - 1;
         do {
-            table->freeIndex = (table->freeIndex - 1) & mask;
-            ScatterEntry24* pentry = &apTable[table->freeIndex];
-            if (!pentry->next) {
+            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pentry = &apTable[table->uiLastFree];
+            if (!pentry->pNext) {
                 presult = pentry;
             }
         } while (!presult);
-        table->freeCount = freeCount - 1;
+        table->uiFree = freeCount - 1;
     }
     return presult;
 }
@@ -1904,13 +1904,13 @@ OBJECT_CATEGORY_TYPE GetObjectCategory(const BGSRelationshipObjectFactory*)
 
 // @f4 0x140589f70  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSRelationship_125_80_5_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSRelationship_125_80_5 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSRelationship_125_80_5_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSRelationship_125_80_5_GetObjectName(ConcreteObjectFormFactory_BGSRelationship_125_80_5* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSRelationship_125_80_5_GetObjectName
 
@@ -1987,18 +1987,18 @@ unsigned int BSTScatterTableKernel_HashToIndex_BGSRelationship(layout::BSTScatte
 struct ArrayObject
 {
     int32_t unk0;
-    int32_t count;
+    int32_t uiSize;
 };
 
 void BSTScatterTableKernel_InitializeTable_BGSRelationship(ArrayObject* obj, void** apTable)
 {
     if (!apTable)
         return;
-    if (obj->count == 0)
+    if (obj->uiSize == 0)
         return;
 
     void** p = (void**)((uint8_t*)apTable + 0x10);
-    int uisize = obj->count;
+    int uisize = obj->uiSize;
     while (uisize--)
     {
         *p = nullptr;
@@ -2084,7 +2084,7 @@ struct BSTScatterTable {
     struct Entry {
         Key key;
         Value value;
-        Entry* next;
+        Entry* pNext;
     };
 
     uint32_t tableFlags;
@@ -2130,7 +2130,7 @@ void BSTScatterTable<uint64_t, uint64_t, RegionLocationHandleMapTag>::Grow() {
     if (newEntries) {
         Entry* cur = newEntries;
         for (uint32_t count = newCapacity; count != 0; --count) {
-            cur->next = nullptr;
+            cur->pNext = nullptr;
             ++cur;
         }
     }
@@ -2140,7 +2140,7 @@ void BSTScatterTable<uint64_t, uint64_t, RegionLocationHandleMapTag>::Grow() {
         uint32_t uioldsize = oldCapacity;
         while (uioldsize != 0) {
             --uioldsize;
-            if (pentry->next != nullptr) {
+            if (pentry->pNext != nullptr) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
                 BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
@@ -2195,22 +2195,22 @@ uintptr_t BSTScatterTableKernel_Remove_BGSRelationship(void* self, void* apTable
 
 // @f4 0x14058a1c0  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSRelationship {
-struct HashedNameTable
+struct BSTScatterTableBase
 {
     void* header[4];
-    void* buckets;
+    void* pTable;
 };
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
-extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(HashedNameTable* table, void* buckets, unsigned hash, const char** name, bool* inserted);
+extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
-void InsertHashedName(HashedNameTable* table, const char** aKey)
+void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
 {
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(table, table->buckets, hash, aKey, &inserted);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(table, table->pTable, hash, aKey, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSRelationship
 

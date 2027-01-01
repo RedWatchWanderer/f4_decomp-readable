@@ -197,14 +197,14 @@ unsigned int MountInteraction_QExpectedSitSleepState(const MountInteraction*)
 struct Self {
     void* f00;
     void* f08;
-    int f10;
-    int value;
+    int hActor;
+    int hTargetRefr;
 };
 
 // src: reasoned — copies the field at 0x14 through an out pointer
 int* MountInteraction_GetTargetActorHandle(Self* self, int* out)
 {
-    *out = self->value;
+    *out = self->hTargetRefr;
     return out;
 }
 
@@ -217,7 +217,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    volatile long handleRefCount;  // 08
+    volatile long m_uiRefCount;  // 08
 };
 
 // src: modding community (Actor, a TESObjectREFR: its BSHandleRefObject base at +0x20, flags at +0x43C; slot 192 used here)
@@ -429,14 +429,14 @@ public:
 };
 
 // src: modding community (an NiPointer to the actor: releasing it drops the handle reference count)
-struct MountActorPointer {
-    Actor* object;
+struct NiPointer_Actor {
+    Actor* m_pObject;
 
     void Release()
     {
-        if (object) {
-            NiRefObject* ref = &object->handleRef;
-            if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
+        if (m_pObject) {
+            NiRefObject* ref = &m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3FF) == 0) {
                 ref->DeleteThis();
             }
         }
@@ -444,15 +444,15 @@ struct MountActorPointer {
 };
 
 class MountInteraction;
-bool RefrInteraction_GetTargetAsActor(MountInteraction* interaction, MountActorPointer& actor) throw();  // the interaction's actor
+bool RefrInteraction_GetTargetAsActor(MountInteraction* interaction, NiPointer_Actor& actor) throw();  // the interaction's actor
 
 // src: RTTI (slot 8 of MountInteraction's vtable); the function's name is not known. True when the interaction has an
 // actor whose flag bit 1 (+0x43C) is set and whose slot 192 (with 0) answers false.
 bool MountInteraction_CanBeginInteractionImpl(MountInteraction* interaction, Actor* unused)
 {
-    MountActorPointer sptarget;
-    sptarget.object = 0;
-    bool result = RefrInteraction_GetTargetAsActor(interaction, sptarget) && sptarget.object->IsFlag2() && !sptarget.object->IsDead(0);
+    NiPointer_Actor sptarget;
+    sptarget.m_pObject = 0;
+    bool result = RefrInteraction_GetTargetAsActor(interaction, sptarget) && sptarget.m_pObject->IsFlag2() && !sptarget.m_pObject->IsDead(0);
     sptarget.Release();
     return result;
 }
@@ -494,23 +494,23 @@ struct Actor
 
 struct ScenePointer
 {
-    Actor* object;
+    Actor* m_pObject;
 
-    ScenePointer() : object(0) {}
-    bool IsPresent() const { return object ? true : false; }
+    ScenePointer() : m_pObject(0) {}
+    bool IsPresent() const { return m_pObject ? true : false; }
 
     void Release()
     {
-        if (object)
-            object->reference.Release();
+        if (m_pObject)
+            m_pObject->reference.Release();
     }
 };
 
 struct MountInteraction;
-struct RequestPointer
+struct BSTSmartPointer_SyncQueueObj
 {
-    MountInteraction* request;
-    explicit RequestPointer(MountInteraction* value);
+    MountInteraction* pPtr;
+    explicit BSTSmartPointer_SyncQueueObj(MountInteraction* value);
     void Release(unsigned flags);
 };
 
@@ -524,15 +524,15 @@ struct MountInteraction
     unsigned MountInteraction_SyncImpl();
 };
 
-RequestPointer::RequestPointer(MountInteraction* value) : request(value)
+BSTSmartPointer_SyncQueueObj::BSTSmartPointer_SyncQueueObj(MountInteraction* value) : pPtr(value)
 {
-    if (request)
-        _InterlockedIncrement(&request->uiRefCount);
+    if (pPtr)
+        _InterlockedIncrement(&pPtr->uiRefCount);
 }
 
-void RequestPointer::Release(unsigned flags)
+void BSTSmartPointer_SyncQueueObj::Release(unsigned flags)
 {
-    MountInteraction* value = request;
+    MountInteraction* value = pPtr;
     if (value && _InterlockedDecrement(&value->uiRefCount) == 0)
         value->Destroy(flags);
 }
@@ -543,7 +543,7 @@ extern RequestQueue* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void** subject, ScenePointer* output);
 bool RefrInteraction_GetTargetAsActor(MountInteraction* request, ScenePointer* output);
 bool RefrInteraction_GetTargetHas3D(MountInteraction* request);
-void ProcessLists_AddToSyncQueue(RequestQueue* queue, RequestPointer* request);
+void ProcessLists_AddToSyncQueue(RequestQueue* queue, BSTSmartPointer_SyncQueueObj* request);
 unsigned MountInteraction_SyncWithMount(MountInteraction* request, const ScenePointer* subject, const ScenePointer* target);
 
 // src: PC_PDB_2019 0x140e93ea0
@@ -559,7 +559,7 @@ unsigned MountInteraction::MountInteraction_SyncImpl()
         {
             if (!RefrInteraction_GetTargetHas3D(this))
             {
-                RequestPointer queued(this);
+                BSTSmartPointer_SyncQueueObj queued(this);
                 ProcessLists_AddToSyncQueue(BSTSingletonSDMBase_pinstanceS_ProcessLists, &queued);
                 result = 1;
                 queued.Release(result);
@@ -570,7 +570,7 @@ unsigned MountInteraction::MountInteraction_SyncImpl()
             }
         }
         spmount.Release();
-        spactor.object->reference.Release();
+        spactor.m_pObject->reference.Release();
     }
     return result;
 }
@@ -697,7 +697,7 @@ public:
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData() throw();
-  volatile long refCount;
+  volatile long uiRefCount;
 };
 class BGSObjectInstance {
 public:
@@ -706,7 +706,7 @@ public:
   BGSObjectInstance(TESForm *, TBO_InstanceData *) throw();
   ~BGSObjectInstance() throw() {
     TBO_InstanceData *data = spInstanceData;
-    if (data && !_InterlockedDecrement(&data->refCount))
+    if (data && !_InterlockedDecrement(&data->uiRefCount))
       delete data;
   }
 };
@@ -906,7 +906,7 @@ namespace ns_Interactions_lambda_01417fc1_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -918,11 +918,11 @@ bool Interactions_lambda_01417fc1_operator_call(void* context, Entry** aHandle)
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -1007,19 +1007,19 @@ uint32_t Interactions_lambda_6a542c0e_operator_call(Functor* self, Form** arEqui
 
 // @f4 0x140e94f40  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_int_ActorCopyGraphVariableChannel {
-struct RefCounted {
+struct BSTAnimationGraphDataChannel {
     void* field_00;
-    unsigned int refCount;
+    unsigned int uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(BSTAnimationGraphDataChannel* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
-    RefCounted* object;
+    BSTAnimationGraphDataChannel* object;
 };
 
 struct RefArray {
@@ -1028,7 +1028,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_int_ActorCopyGraphVariableChannel(RefArray* array, RefCounted* aP0)
+unsigned int BSTArray_Add_int_ActorCopyGraphVariableChannel(RefArray* array, BSTAnimationGraphDataChannel* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -1041,19 +1041,19 @@ unsigned int BSTArray_Add_int_ActorCopyGraphVariableChannel(RefArray* array, Ref
 
 // @f4 0x140e94fb0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BSTAnimationGraphDataChannel_ActorCopyGraphVariableChannel {
-struct RefCounted {
+struct BSTAnimationGraphDataChannel {
     void* field_00;
-    unsigned int refCount;
+    unsigned int uiRefCount;
 };
 
 struct RefPointer {
-    RefPointer(RefCounted* source) : object(source)
+    RefPointer(BSTAnimationGraphDataChannel* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->uiRefCount));
         }
     }
-    RefCounted* object;
+    BSTAnimationGraphDataChannel* object;
 };
 
 struct RefArray {
@@ -1062,7 +1062,7 @@ struct RefArray {
 };
 
 // Appends a reference-counted pointer to an array, taking a reference, and returns its index.
-unsigned int BSTArray_Add_BSTAnimationGraphDataChannel_ActorCopyGraphVariableChannel(RefArray* array, RefCounted* aP0)
+unsigned int BSTArray_Add_BSTAnimationGraphDataChannel_ActorCopyGraphVariableChannel(RefArray* array, BSTAnimationGraphDataChannel* aP0)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
     unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
@@ -1145,7 +1145,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 class Actor;
@@ -1173,14 +1173,14 @@ class BSTAnimationGraphDataChannel : public BSAnimationGraphChannel {
 public:
     // Zeroes the value before copying the initial one.
     BSTAnimationGraphDataChannel(const BSFixedString& name, Ref* ref, const T& initial)
-        : BSAnimationGraphChannel(name), value(0), ref(ref)
+        : BSAnimationGraphChannel(name), iValue(0), rotObject(ref)
     {
-        value = initial;
+        iValue = initial;
     }
     virtual ~BSTAnimationGraphDataChannel();
 
-    T value;
-    Ref* ref;
+    T iValue;
+    Ref* rotObject;
 };
 
 // src: RTTI (constructor of the BSTAnimationGraphDataChannel whose vtable it stores)
@@ -1195,7 +1195,7 @@ class BSFixedString {
 public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
-    const char* data;
+    const char* pData;
 };
 
 class Actor;
@@ -1223,14 +1223,14 @@ class BSTAnimationGraphDataChannel : public BSAnimationGraphChannel {
 public:
     // Zeroes the value before copying the initial one.
     BSTAnimationGraphDataChannel(const BSFixedString& name, Ref* ref, const T& initial)
-        : BSAnimationGraphChannel(name), value(0), ref(ref)
+        : BSAnimationGraphChannel(name), iValue(0), rotObject(ref)
     {
-        value = initial;
+        iValue = initial;
     }
     virtual ~BSTAnimationGraphDataChannel();
 
-    T value;
-    Ref* ref;
+    T iValue;
+    Ref* rotObject;
 };
 
 // src: RTTI (constructor of the BSTAnimationGraphDataChannel whose vtable it stores)
@@ -1317,7 +1317,7 @@ struct MountInteraction {
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    Inner part;  // 20
+    Inner CopyOnMountChannelA_pBuffer;  // 20
 
     void RefrInteraction_dtor();
     void MountInteraction_dtor();
@@ -1325,7 +1325,7 @@ struct MountInteraction {
 
 void MountInteraction::MountInteraction_dtor()
 {
-    part.BSTArray_dtor_Interactions();
+    CopyOnMountChannelA_pBuffer.BSTArray_dtor_Interactions();
     RefrInteraction_dtor();
 }
 }   // namespace ns_MountInteraction_dtor
@@ -1667,14 +1667,14 @@ public:
     }
 };
 
-struct RefObjectPtrArray
+struct BSTArray
 {
-    NiRefObject** data;  // 00
+    NiRefObject** pBuffer;  // 00
 };
 
-void BSTArray_DestructItems_Interactions(RefObjectPtrArray* a_array, uint32_t aiStartIndex, uint32_t aiCount)
+void BSTArray_DestructItems_Interactions(BSTArray* a_array, uint32_t aiStartIndex, uint32_t aiCount)
 {
-    NiRefObject** iter = a_array->data + aiStartIndex;
+    NiRefObject** iter = a_array->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
         NiRefObject* object = iter[i];
         if (object) {
@@ -1724,19 +1724,19 @@ struct BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChanne
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint32_t unk18;
+    uint64_t ChannelName;
+    uint32_t iValue;
     uint32_t unk1c;
-    uint64_t unk20;
+    uint64_t rotObject;
 };
 
 extern "C" void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_float_ActorCopyGraphVariableChannel(BSTAnimationGraphDataChannel_PollChannelUpdateImpl_ActorCCNormDotUpChannel_Struct* self, uint8_t abAllowEventQueuesC)
 {
-    uint64_t unk20 = self->unk20;
+    uint64_t unk20 = self->rotObject;
     float val;
-    ActorCopyGraphVariableChannel_Actor_float_operator_call(&self->unk20, &self->unk10, abAllowEventQueuesC, (void*)unk20, &val);
+    ActorCopyGraphVariableChannel_Actor_float_operator_call(&self->rotObject, &self->ChannelName, abAllowEventQueuesC, (void*)unk20, &val);
     float copy = val;
-    self->unk18 = *reinterpret_cast<uint32_t*>(&copy);
+    self->iValue = *reinterpret_cast<uint32_t*>(&copy);
 }
 
 // @f4 0x140e95880  bsanimation/BSAnimationGraphChannel.h:126
@@ -1926,7 +1926,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_Interactions()
 // @f4 0x142aa9a20  game/ai/Interactions.cpp:39
 struct BSTScatterTable {
     uint8_t pad[0xd8];
-    void* entries;
+    void* pTable;
 };
 
 struct LocalBSTFactoryManager {
@@ -1951,10 +1951,10 @@ static inline void InsertEntry(BSTScatterTable* table, const uint32_t& key, void
     BSCRC32_GenerateCRC_2(hash, key, 0);
     uint32_t hh = hash;
     NoOpPreviousValueFunctor functor;
-    if (!BSTScatterTableKernel_SetAt_PassengerInteraction(table, table->entries, hh, key, value, functor)) {
+    if (!BSTScatterTableKernel_SetAt_PassengerInteraction(table, table->pTable, hh, key, value, functor)) {
         do {
             BSTScatterTableBase_Rehash_RefrInteraction(table);
-        } while (!BSTScatterTableKernel_SetAt_PassengerInteraction(table, table->entries, hh, key, value, functor));
+        } while (!BSTScatterTableKernel_SetAt_PassengerInteraction(table, table->pTable, hh, key, value, functor));
     }
 }
 

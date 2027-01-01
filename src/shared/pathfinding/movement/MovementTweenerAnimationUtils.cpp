@@ -129,14 +129,14 @@ struct Arg4;
 
 struct Memberd0_Arg4
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct Arg4
 {
 	char pad00[0xd0];
-	Memberd0_Arg4 kd0;
-	unsigned int ud8;
+	Memberd0_Arg4 DynamicAnimationFilename;
+	unsigned int IdleFormID;
 };
 
 void BSFixedString_operator_assign(void*, unsigned __int64);
@@ -144,8 +144,8 @@ void MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(uns
 
 void MovementTweenerAnimationUtils_GetAnimationMovementData_uint(unsigned __int64 arObjectToCheckC, unsigned int aIdleFormIDC, unsigned __int64 arDynamicAnimationFilenameC, unsigned __int64 arClipDataC, Arg4* arOutMovementData, unsigned char abRequireTweenability)
 {
-	arOutMovementData->ud8 = (unsigned int)aIdleFormIDC;
-	BSFixedString_operator_assign(&arOutMovementData->kd0, arDynamicAnimationFilenameC);
+	arOutMovementData->IdleFormID = (unsigned int)aIdleFormIDC;
+	BSFixedString_operator_assign(&arOutMovementData->DynamicAnimationFilename, arDynamicAnimationFilenameC);
 	MovementTweenerAnimationUtils_GetAnimationMovementData_IdleMovementData(arObjectToCheckC, arClipDataC, arOutMovementData, (unsigned char)abRequireTweenability);
 }
 
@@ -155,10 +155,10 @@ struct UnkValueReader;
 struct UnkScaledValue;
 
 // The object whose embedded key names the scale value.
-struct UnkScaleSource
+struct BSAnimationGraphEvent
 {
-    uint64_t unk00;                    // 00
-    BSFixedString key;         // 08
+    uint64_t uiHolderIDC;                    // 00
+    BSFixedString TagC;         // 08
 };
 
 extern BSFixedString FixedStrings_strTweenStartEvent;
@@ -172,7 +172,7 @@ extern BSFixedString FixedStrings_strSecondSyncFootRightEvent;
 extern const float fTweenerAnimDurationOffsetS_uValue_str;
 
 bool AnimationSystemUtils_GetEventTimeFromClipData(UnkValueReader* reader, BSFixedString* key, void* value, int32_t flags);
-UnkScaleSource* AnimationSystemUtils_QAllowRotationEvent();
+BSAnimationGraphEvent* AnimationSystemUtils_QAllowRotationEvent();
 void AnimationSystemUtils_GetTranslationFromClipData(UnkValueReader* reader, float scale, UnkScaledValue* value);
 void AnimationSystemUtils_GetVelocityFromClipData(UnkValueReader* reader, float scale, UnkScaledValue* value);
 void AnimationSystemUtils_GetRotSpeedFromClipData(UnkValueReader* reader, float scale, UnkScaledValue* value);
@@ -200,7 +200,7 @@ void GetSplitAnimationTweenerData(UnkValueReader* arClipDataC, float afDurationC
     }
 
     float scale = 0.0f;
-    bool found = AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &AnimationSystemUtils_QAllowRotationEvent()->key, &scale, 0);
+    bool found = AnimationSystemUtils_GetEventTimeFromClipData(arClipDataC, &AnimationSystemUtils_QAllowRotationEvent()->TagC, &scale, 0);
     *arbUsesAllowRotation = found;
     if (found)
     {

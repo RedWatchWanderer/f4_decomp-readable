@@ -23,8 +23,8 @@ struct hknpCdBody : hknpCdBodyBase {
 
 // src: reasoned partial manifold cache layout and contact impulse fields
 struct hknpManifoldCollisionCache {
-    hkUint32 m_bodyIdA;
-    hkUint32 m_bodyIdB;
+    hkUint32 m_bodyA;
+    hkUint32 m_bodyB;
     hkUint32 m_shapeKeyA;
     hkUint32 m_shapeKeyB;
     hknpContactJacobian* m_jacobian;

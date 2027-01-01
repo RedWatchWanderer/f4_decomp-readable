@@ -129,7 +129,7 @@ public:
 
 	class hkgpConvexHullImpl* m_data;
 	void* m_userData;
-	hkUint64 m_unk20;
+	hkUint64 m_userObject;
 };
 
 template <typename T>

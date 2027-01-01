@@ -42,7 +42,7 @@ struct MemoryHeap
 
 struct Context
 {
-    MemoryHeap* allocator;
+    MemoryHeap* pHeap;
 };
 
 struct Entry
@@ -78,32 +78,32 @@ struct AllocatedObject
 struct DrawingContext
 {
     const void* vtable;
-    uint32_t count;
+    uint32_t RefCount;
     uint32_t unk0c;
     void* unk10;
     void* unk18;
-    Entry* previous;
-    Context* source;
-    void* third;
-    void* unk38;
+    Entry* pTreeContainer;
+    Context* RenContext;
+    void* ImgCreator;
+    void* Shapes;
     void* unk40;
-    void* unk48;
+    void* mFillStyle_pFill;
     void* unk50;
     void* unk58;
     void* unk60;
-    void* unk68;
-    void* unk70;
-    uint32_t unk78;
-    uint32_t unk7c;
-    uint32_t unk80;
+    void* mLineStyle_pFill;
+    void* mLineStyle_pDashes;
+    uint32_t StrokeStyle;
+    uint32_t FillStyle0;
+    uint32_t FillStyle1;
     uint32_t unk84[12];
-    float scale;
-    uint8_t flagB8;
-    uint32_t unkbc;
-    uint32_t unkc0;
-    uint32_t unkc4;
-    uint32_t unkc8;
-    uint8_t flagCC;
+    float PosInfo_Sfactor;
+    uint8_t PosInfo_Initialized;
+    uint32_t Ex;
+    uint32_t Ey;
+    uint32_t StX;
+    uint32_t StY;
+    uint8_t States;
 };
 
 void Scaleform_RefCountImpl_AddRef(void* obj);
@@ -116,18 +116,18 @@ DrawingContext* Scaleform_GFx_DrawingContext_ctor(DrawingContext* target,
                                       Context* renCtxt, void* imgCreator)
 {
     target->vtable = Scaleform_GFx_DrawingContext_vftable;
-    target->count = 1;
-    (&target->previous)[0] = nullptr;
-    target->source = renCtxt;
+    target->RefCount = 1;
+    (&target->pTreeContainer)[0] = nullptr;
+    target->RenContext = renCtxt;
 
     if (imgCreator)
         Scaleform_RefCountImpl_AddRef(imgCreator);
 
-    target->third = imgCreator;
-    target->unk38 = nullptr;
-    target->unk48 = nullptr;
-    target->unk68 = nullptr;
-    target->unk70 = nullptr;
+    target->ImgCreator = imgCreator;
+    target->Shapes = nullptr;
+    target->mFillStyle_pFill = nullptr;
+    target->mLineStyle_pFill = nullptr;
+    target->mLineStyle_pDashes = nullptr;
     uint64_t* qwords = (uint64_t*)target->unk84;
     qwords[0] = 0;
     qwords[1] = 0;
@@ -135,14 +135,14 @@ DrawingContext* Scaleform_GFx_DrawingContext_ctor(DrawingContext* target,
     qwords[3] = 0;
     qwords[4] = 0;
     qwords[5] = 0;
-    target->scale = 1.0f;
-    (&target->flagB8)[0] = 0;
-    Context* wrapper = target->source;
-    target->flagCC = 1;
+    target->PosInfo_Sfactor = 1.0f;
+    (&target->PosInfo_Initialized)[0] = 0;
+    Context* wrapper = target->RenContext;
+    target->States = 1;
     target->unk10 = nullptr;
     target->unk18 = nullptr;
 
-    AllocatedObject* allocated = (AllocatedObject *)(wrapper->allocator->allocate(0xa0, 0));
+    AllocatedObject* allocated = (AllocatedObject *)(wrapper->pHeap->allocate(0xa0, 0));
     if (allocated) {
         Scaleform_Render_TreeNode_NodeData_ctor_EntryData(allocated, Scaleform::Render::ContextImpl::EntryData::ET_Container);
         allocated->vtable = Scaleform_Render_TreeContainer_NodeData_vftable;
@@ -151,12 +151,12 @@ DrawingContext* Scaleform_GFx_DrawingContext_ctor(DrawingContext* target,
     }
 
     Entry* newRef = Scaleform_Render_ContextImpl_Context_createEntryHelper(wrapper, allocated);
-    Entry* oldRef = target->previous;
+    Entry* oldRef = target->pTreeContainer;
     if (oldRef) {
         if (--oldRef->refCount == 0)
             Scaleform_Render_ContextImpl_Entry_destroyHelper(oldRef);
     }
-    target->previous = newRef;
+    target->pTreeContainer = newRef;
     Scaleform_GFx_DrawingContext_Clear(target);
     return target;
 }
@@ -199,15 +199,15 @@ struct DrawingContext
     uint8_t pad8[0x8];
     Object2* m10; // +0x10
     Object3* m18; // +0x18
-    TreeContainer* m20; // +0x20
+    TreeContainer* pTreeContainer; // +0x20
     uint8_t pad28[0x8];
-    void* m30; // +0x30
+    void* ImgCreator; // +0x30
     void* Shapes; // +0x38
     uint8_t pad40[0x8];
-    void* m48; // +0x48
+    void* mFillStyle_pFill; // +0x48
     uint8_t pad50[0x18];
-    void* m68; // +0x68
-    void* m70; // +0x70
+    void* mLineStyle_pFill; // +0x68
+    void* mLineStyle_pDashes; // +0x70
 };
 
 struct Object2
@@ -243,30 +243,30 @@ void Scaleform_GFx_DrawingContext_dtor(DrawingContext* apArg1)
         (*(__int64*)&apArg1->m10) = -1;
         (*(__int64*)&apArg1->m18) = -1;
     }
-    if (apArg1->m70 != 0)
+    if (apArg1->mLineStyle_pDashes != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m70);
+        Scaleform_RefCountImpl_Release(apArg1->mLineStyle_pDashes);
     }
-    if (apArg1->m68 != 0)
+    if (apArg1->mLineStyle_pFill != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m68);
+        Scaleform_RefCountImpl_Release(apArg1->mLineStyle_pFill);
     }
-    if (apArg1->m48 != 0)
+    if (apArg1->mFillStyle_pFill != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m48);
+        Scaleform_RefCountImpl_Release(apArg1->mFillStyle_pFill);
     }
     if (apArg1->Shapes != 0)
     {
         Scaleform_RefCountImpl_Release(apArg1->Shapes);
     }
-    if (apArg1->m30 != 0)
+    if (apArg1->ImgCreator != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m30);
+        Scaleform_RefCountImpl_Release(apArg1->ImgCreator);
     }
-    if (apArg1->m20 != 0)
+    if (apArg1->pTreeContainer != 0)
     {
-        void* value8 = apArg1->m20;
-        if (--apArg1->m20->m8 == 0)
+        void* value8 = apArg1->pTreeContainer;
+        if (--apArg1->pTreeContainer->m8 == 0)
         {
             Scaleform_Render_ContextImpl_Entry_destroyHelper(value8);
         }
@@ -323,27 +323,27 @@ void Scaleform_GFx_DrawingContext_PackedShape_dtor(PackedShape* apArg1)
 
 // @f4 0x142265680  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign_GFx_DrawingContext {
-struct Object;
+struct Scaleform_Ptr_Scaleform_Render_ComplexFill;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_Render_ComplexFill
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign_GFx_DrawingContext(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign_GFx_DrawingContext(Scaleform_Ptr_Scaleform_Render_ComplexFill* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexFill_operator_assign_GFx_DrawingContext
@@ -597,17 +597,17 @@ struct PackedShape
     virtual bool unk00();
     virtual bool IsEmpty();
     uint64_t field08;
-    uint64_t unk10;
+    uint64_t pContainer;
     uint8_t unk18[0x14];
-    float unk2c;
+    float Multiplier;
 };
 
 struct DrawingContext
 {
     uint8_t unk00[0x38];
-    PackedShape* child;
+    PackedShape* Shapes;
     uint8_t unk40[0x8c];
-    uint8_t flags;
+    uint8_t States;
     bool AcquirePath(bool flag);
 };
 
@@ -621,27 +621,27 @@ void Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(Temp* temp);
 
 bool DrawingContext::AcquirePath(bool newShapeFlag)
 {
-    PackedShape* child = this->child;
+    PackedShape* child = this->Shapes;
     if (child == 0 || child->IsEmpty())
         return false;
 
-    flags |= 0x80;
+    States |= 0x80;
 
-    if (newShapeFlag && (flags & 0x10) != 0)
+    if (newShapeFlag && (States & 0x10) != 0)
         Scaleform_GFx_DrawingContext_FinishPath(reinterpret_cast<Object*>(this));
 
-    if ((flags & 8) != 0)
+    if ((States & 8) != 0)
     {
-        PackedShape* __restrict current = this->child;
-        Temp temp = { current->unk10, current->unk2c };
+        PackedShape* __restrict current = this->Shapes;
+        Temp temp = { current->pContainer, current->Multiplier };
         Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(&temp);
-        flags &= 0xf7;
+        States &= 0xf7;
     }
 
     if (newShapeFlag)
-        flags |= 1;
+        States |= 1;
     else
-        flags &= 0xfe;
+        States &= 0xfe;
 
     return true;
 }
@@ -649,8 +649,8 @@ bool DrawingContext::AcquirePath(bool newShapeFlag)
 
 // @f4 0x1422659d0  Scaleform/render/render_shapedatapacked.h:377
 namespace ns_Scaleform_Render_ShapeDataPacked_AddStrokeStyle {
-struct ArrayLH_StrokeStyleType { layout::ArrayData_StrokeStyleType Data; };   // the members used here
-struct ShapeDataPacked { char pad00[0x48]; ArrayLH_StrokeStyleType StrokeStyles; };   // the members used here
+struct Scaleform_ArrayLH_Scaleform_Render_StrokeStyleType_2 { layout::ArrayData_StrokeStyleType Data; };   // the members used here
+struct ShapeDataPacked { char pad00[0x48]; Scaleform_ArrayLH_Scaleform_Render_StrokeStyleType_2 StrokeStyles; };   // the members used here
 
 extern void Scaleform_Render_StrokeStyleType_ctor(uint64_t, uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Render_StrokeStyleType(uint64_t, uint64_t, uint64_t);
@@ -673,7 +673,7 @@ namespace ns_Scaleform_GFx_DrawingContext_BeginFill {
 struct DrawingContext
 {
     char unk00[0xcc];
-    uint8_t flags;
+    uint8_t States;
     void BeginFill();
 };
 
@@ -681,9 +681,9 @@ void Scaleform_GFx_DrawingContext_EndFill(DrawingContext* actor);
 
 void DrawingContext::BeginFill()
 {
-    if ((flags & 0x10) != 0)
+    if ((States & 0x10) != 0)
         Scaleform_GFx_DrawingContext_EndFill(this);
-    flags |= 0x14;
+    States |= 0x14;
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_BeginFill
 
@@ -718,7 +718,7 @@ struct ArrayDataBase
 
     T* Data;
     size_t Size;
-    Policy policy;
+    Policy Data_Policy;
 };
 
 template <class C>
@@ -809,11 +809,11 @@ struct PackedShape;
 struct DrawingContext
 {
     uint8_t pad0[0x38];
-    PackedShape* m38;
+    PackedShape* Shapes;
     uint8_t pad40[0x38];
-    int32_t m78;
+    int32_t StrokeStyle;
     uint8_t pad7c[0x50];
-    unsigned char mcc;
+    unsigned char States;
     void ChangeLineStyle(float apArg2, unsigned int apArg3, bool apArg4, unsigned int apArg5, unsigned int apArg6, unsigned int apArg7, float apArg8);
 };
 
@@ -824,9 +824,9 @@ struct PackedShape
     virtual void vf2();
     virtual int GetStrokeStyleCount();
     uint8_t pad8[0x8];
-    void* m10;
+    void* pContainer;
     char pad18[0x14];
-    float m2c;
+    float Multiplier;
 };
 
 struct StackObj40
@@ -855,46 +855,46 @@ void DrawingContext::ChangeLineStyle(float apArg2, unsigned int apArg3, bool hin
         }
         if (!Scaleform_GFx_DrawingContext_SameLineStyle(0.0f, lineWidth, rgba, hinting8, scaling, caps, joins, miterLimit))
         {
-            if (m38 != 0)
+            if (Shapes != 0)
             {
-                if (!m38->IsEmpty())
+                if (!Shapes->IsEmpty())
                 {
-                    mcc |= -0x80;
-                    if ((mcc & 8) != 0)
+                    States |= -0x80;
+                    if ((States & 8) != 0)
                     {
-                        PackedShape* __restrict shapes = m38;
-                        tmp.m0 = shapes->m10;
-                        (&tmp.m8)[0] = shapes->m2c;
+                        PackedShape* __restrict shapes = Shapes;
+                        tmp.m0 = shapes->pContainer;
+                        (&tmp.m8)[0] = shapes->Multiplier;
                         Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(&tmp);
-                        (&mcc)[0] &= -9;
+                        (&States)[0] &= -9;
                     }
-                    mcc &= -2;
+                    States &= -2;
                 }
             }
             Scaleform_GFx_DrawingContext_SetLineStyle(this, lineWidth, rgba, hinting8, scaling, caps, joins, miterLimit);
         }
         return;
     }
-    if (m38->GetStrokeStyleCount() != 0 && m78)
+    if (Shapes->GetStrokeStyleCount() != 0 && StrokeStyle)
     {
-        if (0 != (&m38)[0])
+        if (0 != (&Shapes)[0])
         {
-            if (!m38->IsEmpty())
+            if (!Shapes->IsEmpty())
             {
-                (&mcc)[0] |= -0x80;
-                if ((mcc & 8) != 0)
+                (&States)[0] |= -0x80;
+                if ((States & 8) != 0)
                 {
-                    PackedShape* __restrict shapes = (&m38)[0];
-                    tmp.m0 = shapes->m10;
-                    tmp.m8 = shapes->m2c;
+                    PackedShape* __restrict shapes = (&Shapes)[0];
+                    tmp.m0 = shapes->pContainer;
+                    tmp.m8 = shapes->Multiplier;
                     Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(&tmp);
-                    (&mcc)[0] &= -9;
+                    (&States)[0] &= -9;
                 }
-                (&mcc)[0] &= -2;
+                (&States)[0] &= -2;
             }
         }
-        mcc &= -3;
-        m78 = 0;
+        States &= -3;
+        StrokeStyle = 0;
     }
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_ChangeLineStyle
@@ -1609,14 +1609,14 @@ struct DrawingContext;
 struct DrawingContext
 {
     uint8_t pad0[0x38];
-    void* m38; // +0x38
+    void* Shapes; // +0x38
     uint8_t pad40[0x44];
     unsigned char m84; // +0x84
     uint8_t pad85[0x37];
-    float mbc; // +0xbc
-    float mc0; // +0xc0
+    float Ex; // +0xbc
+    float Ey; // +0xc0
     uint8_t padc4[0x8];
-    unsigned char mcc; // +0xcc
+    unsigned char States; // +0xcc
     void CurveTo(float apArg2, float apArg3, float apArg4, float apArg5);
 };
 
@@ -1625,15 +1625,15 @@ void Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH(void*, void*, float, float,
 
 void DrawingContext::CurveTo(float cx, float cy, float ax, float ay)
 {
-    if ((mcc & 8) == 0)
+    if ((States & 8) == 0)
     {
-        Scaleform_GFx_DrawingContext_NewPath(this, mbc, mc0);
+        Scaleform_GFx_DrawingContext_NewPath(this, Ex, Ey);
     }
-    Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH(m38, &m84, cx, cy, ax, ay);
-    mcc &= -3;
-    mbc = ax;
-    mc0 = ay;
-    mcc |= -0x80;
+    Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH(Shapes, &m84, cx, cy, ax, ay);
+    States &= -3;
+    Ex = ax;
+    Ey = ay;
+    States |= -0x80;
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_CurveTo
 
@@ -1656,16 +1656,16 @@ namespace GFx {
 
 class DrawingContext {
     unsigned char base_[32];                       // RefCountBaseNTS + ListNode bases
-    Scaleform::Render::TreeContainer* pTreeContainer_;   // +0x20
-    Scaleform::Render::ContextImpl::Context& RenContext_; // +0x28
-    Scaleform::Render::ImageCreator* ImgCreator_;   // +0x30
-    void* Shapes_;                                 // +0x38
-    Scaleform::Render::FillStyleType mFillStyle_;   // +0x40
-    Scaleform::Render::StrokeStyleType mLineStyle_; // +0x50
-    unsigned int StrokeStyle_;                     // +0x78
+    Scaleform::Render::TreeContainer* pTreeContainer;   // +0x20
+    Scaleform::Render::ContextImpl::Context& RenContext; // +0x28
+    Scaleform::Render::ImageCreator* ImgCreator;   // +0x30
+    void* Shapes;                                 // +0x38
+    Scaleform::Render::FillStyleType mFillStyle;   // +0x40
+    Scaleform::Render::StrokeStyleType mLineStyle; // +0x50
+    unsigned int StrokeStyle;                     // +0x78
     unsigned int FillStyle0_;                      // +0x7c
     unsigned int FillStyle1_;                      // +0x80
-    Scaleform::Render::ShapePosInfo PosInfo_;      // +0x84
+    Scaleform::Render::ShapePosInfo PosInfo;      // +0x84
 
 public:
     float Ex;                                      // +0xbc
@@ -1717,7 +1717,7 @@ struct ShapeDataInterface {
 
 template <class C>
 struct PathDataEncoder {
-    C* pContainer;
+    C* Encoder;
     float Multiplier;
 
     unsigned int WriteEndPath();
@@ -1739,7 +1739,7 @@ template <class C>
 void ShapeDataPacked<C>::EndPath()
 {
     PathDataEncoder<C> encoder;
-    encoder.pContainer = this->pContainer;
+    encoder.Encoder = this->pContainer;
     encoder.Multiplier = this->Multiplier;
     encoder.WriteEndPath();
 }
@@ -1888,11 +1888,11 @@ template class Scaleform::Render::ShapeDataPackedEncoder<Scaleform::ArrayDH<unsi
 namespace ns_Scaleform_GFx_DrawingContext_FinishPath {
 struct DrawingContext {
     uint8_t unk00[0xbc];
-    float x0;
-    float y0;
-    float x1;
-    float y1;
-    uint8_t unkcc;
+    float Ex;
+    float Ey;
+    float StX;
+    float StY;
+    uint8_t States;
     void FinishPath();
 };
 
@@ -1900,14 +1900,14 @@ void Scaleform_GFx_DrawingContext_LineTo(DrawingContext* object, float x1, float
 
 void DrawingContext::FinishPath()
 {
-    if ((unkcc & 0x10) != 0)
+    if ((States & 0x10) != 0)
     {
-        float x0 = this->x0;
-        float x1 = this->x1;
-        unkcc &= 0xef;
-        if (x0 != x1 || y0 != y1)
+        float x0 = this->Ex;
+        float x1 = this->StX;
+        States &= 0xef;
+        if (x0 != x1 || Ey != StY)
         {
-            Scaleform_GFx_DrawingContext_LineTo(this, this->x1, y1);
+            Scaleform_GFx_DrawingContext_LineTo(this, this->StX, StY);
         }
     }
 }
@@ -1926,9 +1926,9 @@ extern "C" void Scaleform_RefCountImpl_AddRef(void* p);
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 
 struct FillStyleType {
-    unsigned int type;
+    unsigned int Color;
     unsigned char pad[4];
-    void* ptr;
+    void* pFill;
 };
 
 struct ShapeDataPacked {
@@ -1940,14 +1940,14 @@ struct ShapeDataPacked {
 void ShapeDataPacked::GetFillStyle(unsigned int idx, FillStyleType* p) const
 {
     FillStyleType* src = fillStyles + (idx - 1);
-    p->type = src->type;
-    if (src->ptr != nullptr) {
-        Scaleform_RefCountImpl_AddRef(src->ptr);
+    p->Color = src->Color;
+    if (src->pFill != nullptr) {
+        Scaleform_RefCountImpl_AddRef(src->pFill);
     }
-    if (p->ptr != nullptr) {
-        Scaleform_RefCountImpl_Release(p->ptr);
+    if (p->pFill != nullptr) {
+        Scaleform_RefCountImpl_Release(p->pFill);
     }
-    p->ptr = src->ptr;
+    p->pFill = src->pFill;
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_GetFillStyle_ArrayDH
 
@@ -1978,7 +1978,7 @@ struct Context;
 struct DrawingContext
 {
     uint8_t pad0[0x28];
-    Context* m28; // +0x28
+    Context* RenContext; // +0x28
     void* GetHeap();
 };
 
@@ -1990,7 +1990,7 @@ struct Context
 
 void* DrawingContext::GetHeap()
 {
-    return m28->pHeap;
+    return RenContext->pHeap;
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_GetHeap
 
@@ -2093,28 +2093,28 @@ public:
     virtual ~ConcreteFormFactory();
     virtual void *Scaleform_ArrayBase_GetSize_uchar_AllocatorDH();
 
-    void *form;
+    void *Data_Size;
 };
 
 void *ConcreteFormFactory<EnchantmentItem, 24>::Scaleform_ArrayBase_GetSize_uchar_AllocatorDH()
 {
-    return form;
+    return Data_Size;
 }
 
 // @f4 0x142266c60  Scaleform/render/render_shapedatapacked.h:457
 namespace ns_Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayDH {
-struct Record
+struct Scaleform_Render_ShapeDataPacked
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
+    unsigned __int64 pContainer;
+    unsigned __int64 Decoder_Decoder;
     unsigned __int64 unk20;
-    int value;
+    int StartingPos;
 };
-int Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayDH(const Record* record)
+int Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayDH(const Scaleform_Render_ShapeDataPacked* record)
 {
-    return record->value;
+    return record->StartingPos;
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_GetStartingPos_ArrayDH
 
@@ -2254,16 +2254,16 @@ namespace Scaleform
 
 			uint64_t unk08;          // 08
 			Container* pContainer;   // 10
-			uint64_t unk18;          // 18
+			uint64_t Decoder_Decoder;          // 18
 			uint64_t unk20;          // 20
-			unsigned StartPos;       // 28
+			unsigned StartingPos;       // 28
 		};
 
 		// src: PC_PDB_2019 0x142266ca0
 		template <>
 		bool ShapeDataPacked<ArrayDH<unsigned char, 2, ArrayDefaultPolicy> >::IsEmpty() const
 		{
-			return pContainer == 0 || pContainer->GetSize() <= StartPos;
+			return pContainer == 0 || pContainer->GetSize() <= StartingPos;
 		}
 	}
 }
@@ -2280,13 +2280,13 @@ struct PackedShape
 struct DrawingContext
 {
     uint8_t unknown000[0x38];
-    PackedShape* unknown038;
+    PackedShape* Shapes;
     bool IsEmpty() const;
 };
 
 bool DrawingContext::IsEmpty() const
 {
-    PackedShape* iface = unknown038;
+    PackedShape* iface = Shapes;
     if (iface != NULL)
     {
         if (!iface->IsEmpty())
@@ -2305,43 +2305,43 @@ extern "C" unsigned int Scaleform_Render_PathDataEncoder_WriteHLine_ArrayDH(void
 extern "C" unsigned int Scaleform_Render_PathDataEncoder_WriteVLine_ArrayDH(void* encoder, unsigned int dy);
 extern "C" unsigned int Scaleform_Render_PathDataEncoder_WriteLine_ArrayDH(void* encoder, unsigned int dx, unsigned int dy);
 
-struct Encoder
+struct Scaleform_Render_ShapeDataPackedEncoder
 {
     void* container;
-    float multiplier;
+    float Multiplier;
 };
 
 struct ShapePosInfo
 {
     char before[0xc];
-    int x;
-    int y;
+    int LastX;
+    int LastY;
 };
 
-struct Shape
+struct Scaleform_Render_ShapeDataPacked
 {
     char before[0x10];
-    void* container;
+    void* pContainer;
     char between[0x14];
-    float multiplier;
+    float Multiplier;
 };
 
-void Scaleform_Render_ShapeDataPacked_LineTo(Shape* self, ShapePosInfo* pos, float x, float y)
+void Scaleform_Render_ShapeDataPacked_LineTo(Scaleform_Render_ShapeDataPacked* self, ShapePosInfo* pos, float x, float y)
 {
-    Shape* shape = self;
-    Encoder encoder;
-    encoder.container = shape->container;
-    encoder.multiplier = shape->multiplier;
-    int dx = (int)(encoder.multiplier * x) - pos->x;
-    int dy = (int)(encoder.multiplier * y) - pos->y;
+    Scaleform_Render_ShapeDataPacked* shape = self;
+    Scaleform_Render_ShapeDataPackedEncoder encoder;
+    encoder.container = shape->pContainer;
+    encoder.Multiplier = shape->Multiplier;
+    int dx = (int)(encoder.Multiplier * x) - pos->LastX;
+    int dy = (int)(encoder.Multiplier * y) - pos->LastY;
     if (dy == 0)
         Scaleform_Render_PathDataEncoder_WriteHLine_ArrayDH(&encoder, (unsigned int)dx);
     else if (dx == 0)
         Scaleform_Render_PathDataEncoder_WriteVLine_ArrayDH(&encoder, (unsigned int)dy);
     else
         Scaleform_Render_PathDataEncoder_WriteLine_ArrayDH(&encoder, (unsigned int)dx, (unsigned int)dy);
-    pos->x += dx;
-    pos->y += dy;
+    pos->LastX += dx;
+    pos->LastY += dy;
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_LineTo_ArrayDH
 
@@ -2432,14 +2432,14 @@ struct DrawingContext;
 struct DrawingContext
 {
     uint8_t pad0[0x38];
-    void* m38; // +0x38
+    void* Shapes; // +0x38
     uint8_t pad40[0x44];
     unsigned char m84; // +0x84
     uint8_t pad85[0x37];
-    float mbc; // +0xbc
-    float mc0; // +0xc0
+    float Ex; // +0xbc
+    float Ey; // +0xc0
     uint8_t padc4[0x8];
-    unsigned char mcc; // +0xcc
+    unsigned char States; // +0xcc
     void LineTo(float apArg2, float apArg3);
 };
 
@@ -2448,15 +2448,15 @@ void Scaleform_GFx_DrawingContext_NewPath(DrawingContext*, float, float);
 
 void DrawingContext::LineTo(float x, float y)
 {
-    if ((mcc & 8) == 0)
+    if ((States & 8) == 0)
     {
-        Scaleform_GFx_DrawingContext_NewPath(this, mbc, mc0);
+        Scaleform_GFx_DrawingContext_NewPath(this, Ex, Ey);
     }
-    Scaleform_Render_ShapeDataPacked_LineTo(m38, &m84, x, y);
-    mcc &= -3;
-    mbc = x;
-    mc0 = y;
-    mcc |= -0x80;
+    Scaleform_Render_ShapeDataPacked_LineTo(Shapes, &m84, x, y);
+    States &= -3;
+    Ex = x;
+    Ey = y;
+    States |= -0x80;
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_LineTo
 
@@ -2618,23 +2618,23 @@ struct Outer
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    Inner* inner;
+    uint64_t pTreeContainer;
+    uint64_t RenContext;
+    uint64_t ImgCreator;
+    Inner* Shapes;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t mFillStyle_pFill;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    int unk78;
+    uint64_t mLineStyle_pFill;
+    uint64_t mLineStyle_pDashes;
+    int StrokeStyle;
 };
 
 bool Scaleform_GFx_DrawingContext_NoLine(Outer* outer)
 {
-    if (outer->inner->GetStrokeStyleCount() && outer->unk78 != 0)
+    if (outer->Shapes->GetStrokeStyleCount() && outer->StrokeStyle != 0)
         return false;
     return true;
 }
@@ -2754,43 +2754,43 @@ namespace Scaleform
 
 // @f4 0x1422671f0  Scaleform/render/render_shapedatapacked.h:404
 namespace ns_Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH {
-struct Source {
+struct Scaleform_Render_ShapeDataPacked {
     uint8_t unk00[0x10];
-    uint64_t unk10;
+    uint64_t pContainer;
     uint8_t unk18[0x14];
-    float scale;
+    float Multiplier;
 };
 
 struct ShapePosInfo {
     uint8_t unk00[0x0c];
-    int32_t x;
-    int32_t y;
+    int32_t LastX;
+    int32_t LastY;
 };
 
-struct Local {
-    uint64_t unk00;
-    float scale;
+struct Scaleform_Render_ShapeDataPackedEncoder {
+    uint64_t Encoder;
+    float Multiplier;
 };
 
-void Scaleform_Render_PathDataEncoder_WriteQuad_ArrayDH(Local* arg, int left, int top, int right, int bottom);
+void Scaleform_Render_PathDataEncoder_WriteQuad_ArrayDH(Scaleform_Render_ShapeDataPackedEncoder* arg, int left, int top, int right, int bottom);
 
-void Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH(Source* source, ShapePosInfo* pos,
+void Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH(Scaleform_Render_ShapeDataPacked* source, ShapePosInfo* pos,
                    float cx, float cy, float ax, float ay)
 {
-    float scale = source->scale;
-    Local encoder;
-    encoder.scale = scale;
-    encoder.unk00 = source->unk10;
+    float scale = source->Multiplier;
+    Scaleform_Render_ShapeDataPackedEncoder encoder;
+    encoder.Multiplier = scale;
+    encoder.Encoder = source->pContainer;
 
-    int rightDelta = (int)(scale * ax) - pos->x;
-    int bottomDelta = (int)(scale * ay) - pos->y;
-    int leftDelta = (int)(scale * cx) - pos->x;
-    int topDelta = (int)(scale * cy) - pos->y;
+    int rightDelta = (int)(scale * ax) - pos->LastX;
+    int bottomDelta = (int)(scale * ay) - pos->LastY;
+    int leftDelta = (int)(scale * cx) - pos->LastX;
+    int topDelta = (int)(scale * cy) - pos->LastY;
 
     Scaleform_Render_PathDataEncoder_WriteQuad_ArrayDH(&encoder, leftDelta, topDelta, rightDelta, bottomDelta);
 
-    pos->x += rightDelta;
-    pos->y += bottomDelta;
+    pos->LastX += rightDelta;
+    pos->LastY += bottomDelta;
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_QuadTo_ArrayDH
 
@@ -2834,7 +2834,7 @@ class PathDataEncoder
 {
 public:
     unsigned int WriteQuad(int dcx, int dcy, int dax, int day);
-    ContainerType* pData;
+    ContainerType* Data;
 };
 
 template <class ContainerType>
@@ -2925,7 +2925,7 @@ private:
     enum PackedEdgeType { Edge_HLine, Edge_VLine, Edge_Line, Edge_Quad };
 
     PathDataDecoder<Container> Decoder;
-    float Scale;
+    float OneOverMultiplier;
 };
 
 // src: PC_PDB_2019 0x142267940
@@ -2950,10 +2950,10 @@ PathEdgeType ShapeDataPackedDecoder<ArrayDH<unsigned char, 2, ArrayDefaultPolicy
         tmp[3] += pos->LastX;
         tmp[2] += pos->LastY;
         tmp[4] += pos->LastY;
-        coord[0] = float(tmp[1]) * Scale;
-        coord[1] = float(tmp[2]) * Scale;
-        coord[2] = float(tmp[3]) * Scale;
-        coord[3] = float(tmp[4]) * Scale;
+        coord[0] = float(tmp[1]) * OneOverMultiplier;
+        coord[1] = float(tmp[2]) * OneOverMultiplier;
+        coord[2] = float(tmp[3]) * OneOverMultiplier;
+        coord[3] = float(tmp[4]) * OneOverMultiplier;
         pos->LastX = tmp[3];
         pos->LastY = tmp[4];
         return Edge_QuadTo;
@@ -2961,8 +2961,8 @@ PathEdgeType ShapeDataPackedDecoder<ArrayDH<unsigned char, 2, ArrayDefaultPolicy
     default:
         return Edge_EndPath;
     }
-    coord[0] = float(pos->LastX) * Scale;
-    coord[1] = float(pos->LastY) * Scale;
+    coord[0] = float(pos->LastX) * OneOverMultiplier;
+    coord[1] = float(pos->LastY) * OneOverMultiplier;
     return Edge_LineTo;
 }
 }
@@ -3062,39 +3062,39 @@ template<class ContainerType>
 class PathDataDecoder : public PathDataPackerTypes
 {
 public:
-    PathDataDecoder(const ContainerType& data) : pData(&data) {}
+    PathDataDecoder(const ContainerType& data) : Data(&data) {}
 
     char ReadChar(unsigned pos) const
     {
-        return (char)pData->ValueAt(pos);
+        return (char)Data->ValueAt(pos);
     }
 
     float ReadFloat(unsigned pos) const
     {
         float v = 0;
         UInt8* p = (UInt8*)&v;
-        p[0] = pData->ValueAt(pos+0);
-        p[1] = pData->ValueAt(pos+1);
-        p[2] = pData->ValueAt(pos+2);
-        p[3] = pData->ValueAt(pos+3);
+        p[0] = Data->ValueAt(pos+0);
+        p[1] = Data->ValueAt(pos+1);
+        p[2] = Data->ValueAt(pos+2);
+        p[3] = Data->ValueAt(pos+3);
         return v;
     }
 
     unsigned ReadUInt15(unsigned pos, unsigned* v) const
     {
-        unsigned t = UInt8(pData->ValueAt(pos));
+        unsigned t = UInt8(Data->ValueAt(pos));
         if (!(t & 1))
         {
             *v = t >> 1;
             return 1;
         }
-        *v = (t >> 1) | (pData->ValueAt(pos+1) << 7);
+        *v = (t >> 1) | (Data->ValueAt(pos+1) << 7);
         return 2;
     }
 
     unsigned ReadUInt30(unsigned pos, unsigned* v) const
     {
-        unsigned t = UInt8(pData->ValueAt(pos));
+        unsigned t = UInt8(Data->ValueAt(pos));
         switch(t & 3)
         {
         case 0:
@@ -3103,26 +3103,26 @@ public:
 
         case 1:
             t  = t >> 2;
-            *v = t | (pData->ValueAt(pos+1) << 6);
+            *v = t | (Data->ValueAt(pos+1) << 6);
             return 2;
 
         case 2:
             t  = t >> 2;
-            t  = t | (pData->ValueAt(pos+1) << 6);
-            *v = t | (pData->ValueAt(pos+2) << 14);
+            t  = t | (Data->ValueAt(pos+1) << 6);
+            *v = t | (Data->ValueAt(pos+2) << 14);
             return 3;
         }
         t  = t >> 2;
-        t  = t | (pData->ValueAt(pos+1) << 6);
-        t  = t | (pData->ValueAt(pos+2) << 14);
-        *v = t | (pData->ValueAt(pos+3) << 22);
+        t  = t | (Data->ValueAt(pos+1) << 6);
+        t  = t | (Data->ValueAt(pos+2) << 14);
+        *v = t | (Data->ValueAt(pos+3) << 22);
         return 4;
     }
 
     unsigned ReadSInt30(unsigned pos, int* v) const;
 
 private:
-    const ContainerType* pData;
+    const ContainerType* Data;
 };
 
 // Packed shape data: a byte container plus the multiplier that turns the
@@ -3561,7 +3561,7 @@ struct ArrayDataBase
 
     T* Data;
     size_t Size;
-    Policy policy;
+    Policy Data_Policy;
 };
 
 template <class C>
@@ -3641,51 +3641,51 @@ unsigned int DrawingContext::SetNewFill()
 
 // @f4 0x142268320  Scaleform/render/render_shapedatapacked.h:392
 namespace ns_Scaleform_Render_ShapeDataPacked_StartPath_ArrayDH {
-struct Object
+struct Scaleform_Render_ShapeDataPacked
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* pContainer;
     uint8_t pad18[0x14];
-    float m2c;
+    float Multiplier;
 };
 
 struct ShapePosInfo
 {
     uint8_t pad0[0x4];
-    int m4;
-    int m8;
-    int mc;
-    int m10;
+    int StartX;
+    int StartY;
+    int LastX;
+    int LastY;
 };
 
-struct StackObj20
+struct Scaleform_Render_ShapeDataPackedEncoder
 {
-    void* m0;
-    float m8;
+    void* Encoder;
+    float Multiplier;
 };
 
 void Scaleform_Render_PathDataEncoder_WriteUInt15_ArrayDH(void*, int, int, int);
 void Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH(void*, int);
 void Scaleform_Render_PathDataEncoder_WriteSInt30_ArrayDH(void*, int);
 
-void Scaleform_Render_ShapeDataPacked_StartPath_ArrayDH(Object* apArg1, ShapePosInfo* pos, int type, int leftStyle, int rightStyle, int strokeStyle, float startX, float startY)
+void Scaleform_Render_ShapeDataPacked_StartPath_ArrayDH(Scaleform_Render_ShapeDataPacked* apArg1, ShapePosInfo* pos, int type, int leftStyle, int rightStyle, int strokeStyle, float startX, float startY)
 {
-    StackObj20 encoder;
-    void* value = apArg1->m10;
-    encoder.m8 = apArg1->m2c;
-    float value2 = apArg1->m2c;
-    encoder.m0 = value;
+    Scaleform_Render_ShapeDataPackedEncoder encoder;
+    void* value = apArg1->pContainer;
+    encoder.Multiplier = apArg1->Multiplier;
+    float value2 = apArg1->Multiplier;
+    encoder.Encoder = value;
     Scaleform_Render_PathDataEncoder_WriteUInt15_ArrayDH(&encoder, type, type, leftStyle);
     Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH(&encoder, leftStyle);
     Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH(&encoder, rightStyle);
     Scaleform_Render_PathDataEncoder_WriteUInt30_ArrayDH(&encoder, strokeStyle);
     int x = (int)(value2 * startX);
-    pos->mc = x;
-    pos->m4 = x;
+    pos->LastX = x;
+    pos->StartX = x;
     Scaleform_Render_PathDataEncoder_WriteSInt30_ArrayDH(&encoder, x);
     int y = (int)(value2 * startY);
-    pos->m10 = y;
-    pos->m8 = y;
+    pos->LastY = y;
+    pos->StartY = y;
     Scaleform_Render_PathDataEncoder_WriteSInt30_ArrayDH(&encoder, y);
 }
 }   // namespace ns_Scaleform_Render_ShapeDataPacked_StartPath_ArrayDH
@@ -3773,25 +3773,25 @@ struct FillStyleType
     void* pFill;
 };
 
-struct Container
+struct Scaleform_Render_ShapeDataPacked
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pContainer;
+    uint64_t Decoder_Decoder;
     uint64_t unk20;
     uint64_t unk28;
-    FillStyleType* elements;
+    FillStyleType* FillStyles_Data_Data;
 };
 
 void Scaleform_RefCountImpl_AddRef(void* object);
 void Scaleform_RefCountImpl_Release(void* object);
 
-void Scaleform_Render_ShapeDataPacked_UpdateFillStyle(Container* container, uint32_t index, FillStyleType* fill)
+void Scaleform_Render_ShapeDataPacked_UpdateFillStyle(Scaleform_Render_ShapeDataPacked* container, uint32_t index, FillStyleType* fill)
 {
     uint32_t value = fill->Color;
     size_t slot = (size_t)(index - 1) * 16;
-    FillStyleType* dest = (FillStyleType*)((char*)container->elements + slot);
+    FillStyleType* dest = (FillStyleType*)((char*)container->FillStyles_Data_Data + slot);
     dest->Color = value;
 
     void* old = fill->pFill;
@@ -3816,19 +3816,19 @@ struct Object
     uint64_t unk18;
 };
 
-struct Holder
+struct Scaleform_Render_PathDataEncoder
 {
-    Object* buffer;
+    Object* Data;
 };
 
 void Scaleform_ArrayDataBase_Reserve_uchar_AllocatorDH(Object* buffer, uint64_t tag, uint64_t newCapacity);
 
-int Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(Holder* holder)
+int Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(Scaleform_Render_PathDataEncoder* holder)
 {
-    uint64_t newCount = holder->buffer->count;
+    uint64_t newCount = holder->Data->count;
     ++newCount;
-    uint64_t tag = holder->buffer->unk18;
-    Object* buffer = holder->buffer;
+    uint64_t tag = holder->Data->unk18;
+    Object* buffer = holder->Data;
 
     if (newCount < buffer->count)
     {

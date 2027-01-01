@@ -275,7 +275,7 @@ class BSActorPathingMessage
 public:
     BSActorPathingMessage();
 
-    int eResult;
+    int msgType;
     uint32_t unknown004;
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spSolution;
@@ -318,7 +318,7 @@ public:
     bool TryPop(BSActorPathingMessage& arMessage);
 
     unsigned int uiRefCount;
-    BSActorPathingMessageArray kMessages;
+    BSActorPathingMessageArray MessagesA;
 };
 
 
@@ -609,7 +609,7 @@ public:
     uint64_t unknown048;
     uint64_t unknown050;
     uint64_t unknown058;
-    uint64_t unknown060;
+    uint64_t mLock;
     uint64_t pSinksA_pBuffer;
     uint64_t unknown070;
     uint64_t unknown078;
@@ -927,17 +927,17 @@ class SubgraphIdentifier
 {
 public:
     SubgraphIdentifier* SubgraphIdentifier_ctor_BSSubGraphDataTypes();   // Q14: the default constructor, called through its address name (the map has no constructor name)
-    uint64_t uiIdentifier;
+    uint64_t ulIdentifier;
 };
 
 namespace InteractionUtils
 {
     struct EntryPoint
     {
-        NiPoint3 kLocation;
-        const void* pFurnitureMarker;
-        SubgraphIdentifier kSubgraph;
-        float fHeading;
+        NiPoint3 Position;
+        const void* pIdle;
+        SubgraphIdentifier SubGraphID;
+        float fRotation;
         float fOffsetY;
         float fOffsetZ;
     };
@@ -957,7 +957,7 @@ struct SandBoxTarget
     BGSSandbox::PROCEDURE eProcedure;
     unsigned int uiFailed;
     unsigned int uiFurnitureIndex;
-    int iScore;
+    int iCachedScore;
 };
 
 struct SandboxFurnitureInfo
@@ -1514,12 +1514,12 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                             {
                                 RefSmartPointer sptargetFurn(PotentialTargets[PotentialFurnitures[uiIndex].uiTargetIndex].hTarget);
                                 bool bUsePath = false;
-                                if (sptargetFurn && pathMessage.eResult == 0)
+                                if (sptargetFurn && pathMessage.msgType == 0)
                                 {
                                     InteractionUtils::EntryPoint targetEntry;
-                                    targetEntry.kSubgraph.SubgraphIdentifier_ctor_BSSubGraphDataTypes();
+                                    targetEntry.SubGraphID.SubgraphIdentifier_ctor_BSSubGraphDataTypes();
                                     targetEntry = PotentialFurnitures[uiIndex].kEntry;
-                                    bUsePath = PathIsSmooth(pActor, pathMessage.spRequest, pathMessage.spSolution, targetEntry.fHeading);
+                                    bUsePath = PathIsSmooth(pActor, pathMessage.spRequest, pathMessage.spSolution, targetEntry.fRotation);
                                 }
                                 if (bUsePath)
                                 {

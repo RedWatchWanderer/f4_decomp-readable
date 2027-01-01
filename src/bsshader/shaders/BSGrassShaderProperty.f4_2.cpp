@@ -51,15 +51,15 @@ public:
 
 // src: PC_PDB_2019 (BSShaderPropertyLightData)
 struct BSShaderPropertyLightData {
-    BSShaderPropertyLightData() : iLightListFence(-1), uiShadowAccumFlags(0), uiLightListChangedFrame(0)
+    BSShaderPropertyLightData() : uiLightListFence(-1), uiShadowAccumFlags(0), uiLightListChanged(0)
     {
         BSTArrayHeapAllocator_ctor(&kLightAllocator);
         BSTArrayBase_ctor(&kLightList);
     }
 
-    int32_t iLightListFence;
+    int32_t uiLightListFence;
     uint32_t uiShadowAccumFlags;
-    uint32_t uiLightListChangedFrame;
+    uint32_t uiLightListChanged;
     BSTArrayHeapAllocator kLightAllocator;
     BSTArrayBase kLightList;
 };

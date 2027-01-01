@@ -589,7 +589,7 @@ class WaitCondition
 {
 public:
     bool Wait(Mutex* pmutex, unsigned delay);
-    char data[8];
+    char pImpl[8];
 };
 
 class Semaphore
@@ -1015,14 +1015,14 @@ class WaitCondition {
 public:
     void NotifyAll();
 private:
-    unsigned __int64 impl[0x01];
+    unsigned __int64 pImpl[0x01];
 };
 
 // Base of an object other threads wait on.  // src: PDB 1.10.155
 class Waitable {
 public:
     struct HandlerStruct {
-        void* pHandler;
+        void* Handler;
         void* pUserData;
     };
 
@@ -1030,7 +1030,7 @@ public:
     // src: PDB 1.10.155 Scaleform::Waitable::HandlerArray
     struct HandlerArray {
         volatile long RefCount;      // 0x00
-        HandlerStruct* pHandlerList; // 0x08
+        HandlerStruct* Handlers_Data_Data; // 0x08
         unsigned __int64 Size;       // 0x10
         unsigned __int64 Capacity;   // 0x18
         Lock HandlersLock;           // 0x20
@@ -1044,8 +1044,8 @@ public:
             if (_InterlockedDecrement(&RefCount) == 0)
             {
                 this->~HandlerArray();
-                if (pHandlerList != 0)
-                    ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(pHandlerList);
+                if (Handlers_Data_Data != 0)
+                    ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(Handlers_Data_Data);
                 ((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->Free(this);
             }
         }
@@ -2493,9 +2493,9 @@ namespace Scaleform
 
         void* unk00;
         void* unk08;
-        void* unk10;
+        void* pHandlers;
         void* unk18;
-        void* unk20;
+        void* pImpl;
     };
 
     class WaitCondition
@@ -2504,7 +2504,7 @@ namespace Scaleform
         void Notify();
         void NotifyAll();
 
-        void* unk00;
+        void* pImpl;
     };
 
     // Q14: Ptr's members are __forceinline, as Scaleform's SF_INLINE is in its MSVC release builds; operator= must
@@ -2654,12 +2654,12 @@ extern "C" void*    memmove(void* dest, const void* src, size_t count);
 // used by the Scaleform lock are declared by hand.
 struct CRITICAL_SECTION
 {
-    void*   DebugBody;
+    void*   cs_DebugInfo;
     long    LockCount;
     long    RecursionCount;
     void*   OwningThread;
-    void*   LockingThread;
-    void*   LockEvent;
+    void*   cs_LockSemaphore;
+    void*   cs_SpinCount;
 };
 
 extern "C"

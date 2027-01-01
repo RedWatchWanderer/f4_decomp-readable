@@ -28,13 +28,13 @@ class ExtraDataList
 public:
     BSExtraData* GetByType(unsigned char aeType) const
     {
-        BSAutoReadLock kLocker(kExtraRWLock);
-        return kExtraData.GetExtraData(aeType);
+        BSAutoReadLock kLocker(ExtraRWLock);
+        return ExtraData.GetExtraData(aeType);
     }
 
     unsigned int uiRefCount;
-    BaseExtraList kExtraData;
-    mutable BSReadWriteLock kExtraRWLock;
+    BaseExtraList ExtraData;
+    mutable BSReadWriteLock ExtraRWLock;
 };
 
 template <class T>

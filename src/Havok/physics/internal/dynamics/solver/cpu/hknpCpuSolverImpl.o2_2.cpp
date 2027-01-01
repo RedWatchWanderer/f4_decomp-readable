@@ -48,7 +48,7 @@ class hkArray {
 public:
     T* m_data;
     int m_size;
-    int m_capacity;
+    int m_capacityAndFlags;
 };
 
 class hknpSolverData {

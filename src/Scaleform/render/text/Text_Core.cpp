@@ -630,21 +630,21 @@ struct Table {
     Bucket buckets[1];
 };
 
-struct Hash {
-    Table* tab;
+struct Scaleform_HashSetBase {
+    Table* pTable;
 };
 
-void LocalFn(Hash* self, void* pmemAddr, unsigned long long* val, unsigned long long hashValue) {
-    Table* t = self->tab;
+void LocalFn(Scaleform_HashSetBase* self, void* pmemAddr, unsigned long long* val, unsigned long long hashValue) {
+    Table* t = self->pTable;
     if (!t) {
         Scaleform_HashSetBase_setRawCapacity_ParagraphFormat(self, pmemAddr, 8);
     } else if (t->count * 5 > t->mask * 4 + 4) {
         Scaleform_HashSetBase_setRawCapacity_ParagraphFormat(self, pmemAddr, t->mask * 2 + 2);
     }
-    t = self->tab;
+    t = self->pTable;
     hashValue &= t->mask;
-    self->tab->count++;
-    t = self->tab;
+    self->pTable->count++;
+    t = self->pTable;
     Bucket* b = &t->buckets[hashValue];
     unsigned long long next = b->next;
     unsigned long long v;
@@ -706,21 +706,21 @@ struct Table {
     Bucket buckets[1];
 };
 
-struct Hash {
-    Table* tab;
+struct Scaleform_HashSetBase {
+    Table* pTable;
 };
 
-void LocalFn(Hash* self, void* pmemAddr, unsigned long long* val, unsigned long long hashValue) {
-    Table* t = self->tab;
+void LocalFn(Scaleform_HashSetBase* self, void* pmemAddr, unsigned long long* val, unsigned long long hashValue) {
+    Table* t = self->pTable;
     if (!t) {
         Scaleform_HashSetBase_setRawCapacity_TextFormat_74(self, pmemAddr, 8);
     } else if (t->count * 5 > t->mask * 4 + 4) {
         Scaleform_HashSetBase_setRawCapacity_TextFormat_74(self, pmemAddr, t->mask * 2 + 2);
     }
-    t = self->tab;
+    t = self->pTable;
     hashValue &= t->mask;
-    self->tab->count++;
-    t = self->tab;
+    self->pTable->count++;
+    t = self->pTable;
     Bucket* b = &t->buckets[hashValue];
     unsigned long long next = b->next;
     unsigned long long v;
@@ -931,48 +931,48 @@ __int64 HashSetBase<FormatPtr, FormatHash, FormatHash, AllocatorLH<FormatPtr, 74
 // @f4 0x14226e780  Scaleform/render/text/Text_Core.h:422
 namespace ns_Scaleform_Render_Text_ParagraphFormat_ctor {
 struct ParagraphFormat;
-struct Object2;
+struct Scaleform_Render_Text_ParagraphFormat;
 
 struct ParagraphFormat
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* pAllocator; // +0x0
+    int RefCount; // +0x8
     uint8_t padc[0x4];
     void* pTabStops; // +0x10
-    unsigned short m18; // +0x18
-    unsigned short m1a; // +0x1a
-    unsigned short m1c; // +0x1c
-    unsigned short m1e; // +0x1e
-    unsigned short m20; // +0x20
-    unsigned short m22; // +0x22
+    unsigned short BlockIndent; // +0x18
+    unsigned short Indent; // +0x1a
+    unsigned short Leading; // +0x1c
+    unsigned short LeftMargin; // +0x1e
+    unsigned short RightMargin; // +0x20
+    unsigned short PresentMask; // +0x22
 };
 
-struct Object2
+struct Scaleform_Render_Text_ParagraphFormat
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    unsigned short m18; // +0x18
-    unsigned short m1a; // +0x1a
-    unsigned short m1c; // +0x1c
-    unsigned short m1e; // +0x1e
-    unsigned short m20; // +0x20
-    unsigned short m22; // +0x22
+    void* pTabStops; // +0x10
+    unsigned short BlockIndent; // +0x18
+    unsigned short Indent; // +0x1a
+    unsigned short Leading; // +0x1c
+    unsigned short LeftMargin; // +0x1e
+    unsigned short RightMargin; // +0x20
+    unsigned short PresentMask; // +0x22
 };
 
 void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(ParagraphFormat*, void*, void*);
 
-ParagraphFormat* Scaleform_Render_Text_ParagraphFormat_ctor(ParagraphFormat* apArg1, Object2* src, void* allocator)
+ParagraphFormat* Scaleform_Render_Text_ParagraphFormat_ctor(ParagraphFormat* apArg1, Scaleform_Render_Text_ParagraphFormat* src, void* allocator)
 {
-    apArg1->m0 = allocator;
-    apArg1->m8 = 1;
+    apArg1->pAllocator = allocator;
+    apArg1->RefCount = 1;
     apArg1->pTabStops = 0;
-    apArg1->m18 = src->m18;
-    apArg1->m1a = src->m1a;
-    apArg1->m1c = src->m1c;
-    apArg1->m1e = src->m1e;
-    apArg1->m20 = src->m20;
-    apArg1->m22 = src->m22;
-    Scaleform_Render_Text_ParagraphFormat_CopyTabStops(apArg1, src->m10, allocator);
+    apArg1->BlockIndent = src->BlockIndent;
+    apArg1->Indent = src->Indent;
+    apArg1->Leading = src->Leading;
+    apArg1->LeftMargin = src->LeftMargin;
+    apArg1->RightMargin = src->RightMargin;
+    apArg1->PresentMask = src->PresentMask;
+    Scaleform_Render_Text_ParagraphFormat_CopyTabStops(apArg1, src->pTabStops, allocator);
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_ctor
@@ -980,44 +980,44 @@ ParagraphFormat* Scaleform_Render_Text_ParagraphFormat_ctor(ParagraphFormat* apA
 // @f4 0x14226e800  Scaleform/render/text/Text_Core.cpp:59
 namespace ns_Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core {
 struct TextFormat;
-struct Object2;
+struct Scaleform_Render_Text_TextFormat;
 struct HTMLImageTagDesc;
 
 struct TextFormat
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* pAllocator; // +0x0
+    int RefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
     unsigned char m20; // +0x20
     uint8_t pad21[0xf];
-    void* m30; // +0x30
-    void* m38; // +0x38
-    int m40; // +0x40
-    unsigned short m44; // +0x44
-    unsigned short m46; // +0x46
-    unsigned char m48; // +0x48
+    void* pImageDesc; // +0x30
+    void* pFontHandle; // +0x38
+    int ColorV; // +0x40
+    unsigned short LetterSpacing; // +0x44
+    unsigned short FontSize; // +0x46
+    unsigned char FormatFlags; // +0x48
     uint8_t pad49[0x1];
-    unsigned short m4a; // +0x4a
+    unsigned short PresentMask; // +0x4a
 };
 
-struct Object2
+struct Scaleform_Render_Text_TextFormat
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0x7];
-    void* m18; // +0x18
+    void* FontList_pHeap; // +0x18
     unsigned char m20; // +0x20
     uint8_t pad21[0xf];
-    HTMLImageTagDesc* m30; // +0x30
-    void* m38; // +0x38
-    int m40; // +0x40
-    unsigned short m44; // +0x44
-    unsigned short m46; // +0x46
-    unsigned char m48; // +0x48
+    HTMLImageTagDesc* pImageDesc; // +0x30
+    void* pFontHandle; // +0x38
+    int ColorV; // +0x40
+    unsigned short LetterSpacing; // +0x44
+    unsigned short FontSize; // +0x46
+    unsigned char FormatFlags; // +0x48
     uint8_t pad49[0x1];
-    unsigned short m4a; // +0x4a
+    unsigned short PresentMask; // +0x4a
 };
 
 struct HTMLImageTagDesc
@@ -1029,27 +1029,27 @@ struct HTMLImageTagDesc
 void Scaleform_RefCountImpl_AddRef(void*);
 void Scaleform_StringDH_CopyConstructHelper(void*, void*, void*);
 
-TextFormat* Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core(TextFormat* apArg1, Object2* srcfmt, void* allocator)
+TextFormat* Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core(TextFormat* apArg1, Scaleform_Render_Text_TextFormat* srcfmt, void* allocator)
 {
-    apArg1->m0 = allocator;
-    apArg1->m8 = 1;
-    Scaleform_StringDH_CopyConstructHelper(&apArg1->m10, &srcfmt->m10, srcfmt->m18);
-    Scaleform_StringDH_CopyConstructHelper(&apArg1->m20, &srcfmt->m20, srcfmt->m18);
-    if (srcfmt->m30 != 0)
+    apArg1->pAllocator = allocator;
+    apArg1->RefCount = 1;
+    Scaleform_StringDH_CopyConstructHelper(&apArg1->m10, &srcfmt->m10, srcfmt->FontList_pHeap);
+    Scaleform_StringDH_CopyConstructHelper(&apArg1->m20, &srcfmt->m20, srcfmt->FontList_pHeap);
+    if (srcfmt->pImageDesc != 0)
     {
-        ++srcfmt->m30->RefCount;
+        ++srcfmt->pImageDesc->RefCount;
     }
-    apArg1->m30 = srcfmt->m30;
-    if (srcfmt->m38 != 0)
+    apArg1->pImageDesc = srcfmt->pImageDesc;
+    if (srcfmt->pFontHandle != 0)
     {
-        Scaleform_RefCountImpl_AddRef(srcfmt->m38);
+        Scaleform_RefCountImpl_AddRef(srcfmt->pFontHandle);
     }
-    apArg1->m38 = srcfmt->m38;
-    apArg1->m40 = srcfmt->m40;
-    apArg1->m44 = srcfmt->m44;
-    apArg1->m46 = srcfmt->m46;
-    apArg1->m48 = srcfmt->m48;
-    apArg1->m4a = srcfmt->m4a;
+    apArg1->pFontHandle = srcfmt->pFontHandle;
+    apArg1->ColorV = srcfmt->ColorV;
+    apArg1->LetterSpacing = srcfmt->LetterSpacing;
+    apArg1->FontSize = srcfmt->FontSize;
+    apArg1->FormatFlags = srcfmt->FormatFlags;
+    apArg1->PresentMask = srcfmt->PresentMask;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core
@@ -1060,15 +1060,15 @@ namespace ns_Scaleform_Render_Text_TextFormat_ctor_Allocator_Text_Core_2 {
 struct StringDH
 {
     void* data;
-    uint64_t length;
+    uint64_t pHeap;
 };
 
 struct Allocator
 {
     void* a;
     void* b;
-    void* c;
-    void* d;
+    void* TextFormatStorage;
+    void* ParagraphFormatStorage;
     void* e;
     void* f;
     MemoryHeap* pHeap;
@@ -1138,20 +1138,20 @@ struct TextFormat;
 
 struct TextFormat
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* pAllocator; // +0x0
+    int RefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
     unsigned char m20; // +0x20
     uint8_t pad21[0xf];
-    void* m30; // +0x30
-    void* m38; // +0x38
-    unsigned int m40; // +0x40
+    void* pImageDesc; // +0x30
+    void* pFontHandle; // +0x38
+    unsigned int ColorV; // +0x40
     int m44; // +0x44
-    unsigned char m48; // +0x48
+    unsigned char FormatFlags; // +0x48
     uint8_t pad49[0x1];
-    unsigned short m4a; // +0x4a
+    unsigned short PresentMask; // +0x4a
 };
 
 extern void* Scaleform_Memory_pGlobalHeap;
@@ -1159,16 +1159,16 @@ void Scaleform_StringDH_ctor_MemoryHeap_SF_String(void*, void*);
 
 TextFormat* Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(TextFormat* apArg1, void* pheap)
 {
-    apArg1->m8 = 1;
-    apArg1->m0 = 0;
+    apArg1->RefCount = 1;
+    apArg1->pAllocator = 0;
     Scaleform_StringDH_ctor_MemoryHeap_SF_String(&apArg1->m10, (pheap != 0 ? pheap : Scaleform_Memory_pGlobalHeap));
     Scaleform_StringDH_ctor_MemoryHeap_SF_String(&apArg1->m20, (pheap != 0 ? pheap : Scaleform_Memory_pGlobalHeap));
-    apArg1->m30 = 0;
-    apArg1->m38 = 0;
+    apArg1->pImageDesc = 0;
+    apArg1->pFontHandle = 0;
     apArg1->m44 = 0;
-    apArg1->m48 = 0;
-    apArg1->m4a = 0;
-    apArg1->m40 = 0xff000000;
+    apArg1->FormatFlags = 0;
+    apArg1->PresentMask = 0;
+    apArg1->ColorV = 0xff000000;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_ctor_MemoryHeap
@@ -1181,9 +1181,9 @@ struct MemoryHeap;
 
 struct ParagraphFormat
 {
-    Allocator* m0; // +0x0
+    Allocator* pAllocator; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* pTabStops; // +0x10
 };
 
 struct Allocator
@@ -1215,107 +1215,107 @@ void Scaleform_HashSetBase_RemoveAlt_ParagraphFormat(void*, void*);
 void Scaleform_Render_Text_ParagraphFormat_dtor(ParagraphFormat* apArg1)
 {
     void* tmp;
-    if (apArg1->m0 != 0)
+    if (apArg1->pAllocator != 0)
     {
-        void* value = &apArg1->m0->m18;
+        void* value = &apArg1->pAllocator->m18;
         tmp = apArg1;
         Scaleform_HashSetBase_RemoveAlt_ParagraphFormat(value, &tmp);
     }
-    Scaleform_Memory_pGlobalHeap->Free(apArg1->m10);
-    apArg1->m10 = 0;
+    Scaleform_Memory_pGlobalHeap->Free(apArg1->pTabStops);
+    apArg1->pTabStops = 0;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_dtor
 
 // @f4 0x14226eab0  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc_operator_assign_Text_Core {
 
-struct Holder
+struct Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc
 {
-    RefCounted* object;
+    RefCounted* pObject;
 };
 
 void Scaleform_RefCountNTSImpl_Release(RefCounted* object);
 
-Holder* Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc_operator_assign_Text_Core(Holder* holder, RefCounted* psrc)
+Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc* Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc_operator_assign_Text_Core(Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc* holder, RefCounted* psrc)
 {
     if (psrc != NULL)
         ++psrc->refCount;
 
-    RefCounted* previous = holder->object;
+    RefCounted* previous = holder->pObject;
     if (previous != NULL)
         Scaleform_RefCountNTSImpl_Release(previous);
 
-    holder->object = psrc;
+    holder->pObject = psrc;
     return holder;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_HTMLImageTagDesc_operator_assign_Text_Core
 
 // @f4 0x14226eb00  Scaleform/kernel/SF_RefCount.h:455
 namespace ns_Scaleform_Ptr_Scaleform_Render_Text_FontHandle_operator_assign_Text_Core {
-struct Object;
+struct Scaleform_Ptr_Scaleform_Render_Text_FontHandle;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_Render_Text_FontHandle
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_RefCountImpl_AddRef(void*, void*);
 void Scaleform_RefCountImpl_Release(void*);
 
-void* Scaleform_Ptr_Scaleform_Render_Text_FontHandle_operator_assign_Text_Core(Object* apArg1, void* psrc)
+void* Scaleform_Ptr_Scaleform_Render_Text_FontHandle_operator_assign_Text_Core(Scaleform_Ptr_Scaleform_Render_Text_FontHandle* apArg1, void* psrc)
 {
     if (psrc != 0)
     {
         Scaleform_RefCountImpl_AddRef(psrc, psrc);
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->pObject != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m0);
+        Scaleform_RefCountImpl_Release(apArg1->pObject);
     }
-    apArg1->m0 = psrc;
+    apArg1->pObject = psrc;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Ptr_Scaleform_Render_Text_FontHandle_operator_assign_Text_Core
 
 // @f4 0x14226eb40  Scaleform/render/text/Text_Core.cpp:587
 namespace ns_Scaleform_Render_Text_ParagraphFormat_operator_assign {
-struct Object;
+struct Scaleform_Render_Text_ParagraphFormat;
 struct Object2;
 
-struct Object
+struct Scaleform_Render_Text_ParagraphFormat
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    unsigned short m18; // +0x18
-    unsigned short m1a; // +0x1a
-    unsigned short m1c; // +0x1c
-    unsigned short m1e; // +0x1e
-    unsigned short m20; // +0x20
-    unsigned short m22; // +0x22
+    void* pTabStops; // +0x10
+    unsigned short BlockIndent; // +0x18
+    unsigned short Indent; // +0x1a
+    unsigned short Leading; // +0x1c
+    unsigned short LeftMargin; // +0x1e
+    unsigned short RightMargin; // +0x20
+    unsigned short PresentMask; // +0x22
 };
 
 struct Object2
 {
     uint8_t pad0[0x18];
-    unsigned short m18; // +0x18
-    unsigned short m1a; // +0x1a
-    unsigned short m1c; // +0x1c
-    unsigned short m1e; // +0x1e
-    unsigned short m20; // +0x20
-    unsigned short m22; // +0x22
+    unsigned short BlockIndent; // +0x18
+    unsigned short Indent; // +0x1a
+    unsigned short Leading; // +0x1c
+    unsigned short LeftMargin; // +0x1e
+    unsigned short RightMargin; // +0x20
+    unsigned short PresentMask; // +0x22
 };
 
 void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(Object2*, void*);
 
-void* Scaleform_Render_Text_ParagraphFormat_operator_assign(Object2* apArg1, Object* src)
+void* Scaleform_Render_Text_ParagraphFormat_operator_assign(Object2* apArg1, Scaleform_Render_Text_ParagraphFormat* src)
 {
-    apArg1->m18 = src->m18;
-    apArg1->m1a = src->m1a;
-    apArg1->m1c = src->m1c;
-    apArg1->m1e = src->m1e;
-    apArg1->m20 = src->m20;
-    apArg1->m22 = src->m22;
-    Scaleform_Render_Text_ParagraphFormat_CopyTabStops(apArg1, src->m10);
+    apArg1->BlockIndent = src->BlockIndent;
+    apArg1->Indent = src->Indent;
+    apArg1->Leading = src->Leading;
+    apArg1->LeftMargin = src->LeftMargin;
+    apArg1->RightMargin = src->RightMargin;
+    apArg1->PresentMask = src->PresentMask;
+    Scaleform_Render_Text_ParagraphFormat_CopyTabStops(apArg1, src->pTabStops);
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_operator_assign
@@ -1339,9 +1339,9 @@ struct MemoryHeap {
 };
 
 struct ParagraphFormat {
-    uint64_t unk00;
+    uint64_t pAllocator;
     uint64_t unk08;
-    uint32_t* data;
+    uint32_t* pTabStops;
     void AllocTabStops(uint32_t value);
 };
 
@@ -1349,11 +1349,11 @@ extern void* Scaleform_Memory_pGlobalHeap;
 
 void ParagraphFormat::AllocTabStops(uint32_t num)
 {
-    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(this->data);
-    this->data = 0;
+    (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(this->pTabStops);
+    this->pTabStops = 0;
 
     uint32_t* data = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk50((size_t)(num + 1) * 4, 0);
-    this->data = data;
+    this->pTabStops = data;
     *data = num;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_AllocTabStops
@@ -1692,9 +1692,9 @@ namespace ns_Scaleform_Render_Text_TextFormat_ClearFontHandle {
 struct TextFormat
 {
     char unk00[0x38];
-    void* unk38;
+    void* pFontHandle;
     char unk40[0x0a];
-    uint16_t flags;
+    uint16_t PresentMask;
     void ClearFontHandle();
 };
 
@@ -1702,10 +1702,10 @@ void Scaleform_RefCountImpl_Release(void* ptr);
 
 void TextFormat::ClearFontHandle()
 {
-    if (unk38 != 0)
-        Scaleform_RefCountImpl_Release(unk38);
-    unk38 = 0;
-    flags &= 0xf7ff;
+    if (pFontHandle != 0)
+        Scaleform_RefCountImpl_Release(pFontHandle);
+    pFontHandle = 0;
+    PresentMask &= 0xf7ff;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_ClearFontHandle
 
@@ -1732,10 +1732,10 @@ struct MemoryHeap {
 struct ParagraphFormat {
     uint64_t pAllocator;
     uint64_t unk08;
-    void* pointer;
+    void* pTabStops;
     uint16_t BlockIndent;
     uint16_t Indent;
-    uint16_t unk1c;
+    uint16_t Leading;
     uint16_t LeftMargin;
     uint16_t RightMargin;
     uint16_t PresentMask;
@@ -1745,8 +1745,8 @@ struct ParagraphFormat {
 void ParagraphFormat::ClearTabStops()
 {
     MemoryHeap* manager = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
-    manager->Free(pointer);
-    pointer = 0;
+    manager->Free(pTabStops);
+    pTabStops = 0;
     PresentMask &= 0xffbf;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_ClearTabStops
@@ -1777,7 +1777,7 @@ protected:
         pTabStops = 0;
     }
 public:
-    uint64_t unk00, unk08;
+    uint64_t pAllocator, unk08;
     unsigned* pTabStops;   // 10
 };
 }}}
@@ -1808,9 +1808,9 @@ struct ParagraphStorage
     uint64_t unk10;
 };
 
-struct StorageView
+struct Scaleform_HashSetBase_TableType
 {
-    uint64_t count;
+    uint64_t EntryCount;
 };
 
 struct AllocatorView
@@ -1818,27 +1818,27 @@ struct AllocatorView
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    StorageView* paragraphStorage;
+    Scaleform_HashSetBase_TableType* paragraphStorage;
 };
 
 struct Allocator
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
-    ParagraphStorage* paragraphStorage;
-    uint32_t unk20;
-    uint32_t paragraphStorageCap;
+    uint64_t TextFormatStorage;
+    ParagraphStorage* ParagraphFormatStorage;
+    uint32_t TextFormatStorageCap;
+    uint32_t ParagraphFormatStorageCap;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pHeap;
+    uint64_t EntryTextFormat_pAllocator;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t EntryTextFormat_FontList_pHeap;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t EntryTextFormat_Url_pHeap;
+    uint64_t EntryTextFormat_pImageDesc;
+    uint64_t EntryTextFormat_pFontHandle;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
@@ -1850,7 +1850,7 @@ void Scaleform_HashSetBase_setRawCapacity_ParagraphFormat(ParagraphStorage** sto
 // src: PC_PDB_2019 0x14226f730
 bool Allocator::FlushParagraphFormatCache(bool noAllocationsAllowed)
 {
-    ParagraphStorage* storage = paragraphStorage;
+    ParagraphStorage* storage = ParagraphFormatStorage;
     uint64_t oldCount = 0;
     if (storage)
         oldCount = storage->count;
@@ -1861,30 +1861,30 @@ bool Allocator::FlushParagraphFormatCache(bool noAllocationsAllowed)
         if (storage)
             n = storage->count;
         uint64_t threshold = n * 5 / 4;
-        StorageView* secondPtr = (StorageView*)storage;
-        uint64_t second = !secondPtr ? 0 : secondPtr->count;
+        Scaleform_HashSetBase_TableType* secondPtr = (Scaleform_HashSetBase_TableType*)storage;
+        uint64_t second = !secondPtr ? 0 : secondPtr->EntryCount;
         if (threshold > second)
-            Scaleform_HashSetBase_setRawCapacity_ParagraphFormat(&paragraphStorage, &paragraphStorage, threshold);
+            Scaleform_HashSetBase_setRawCapacity_ParagraphFormat(&ParagraphFormatStorage, &ParagraphFormatStorage, threshold);
     }
 
-    ParagraphStorage* currentStorage = (&paragraphStorage)[0];
+    ParagraphStorage* currentStorage = (&ParagraphFormatStorage)[0];
     uint64_t current = 0;
     if (currentStorage)
         current = currentStorage->count;
-    if (current >= paragraphStorageCap)
+    if (current >= ParagraphFormatStorageCap)
     {
         uint64_t adjusted = 0;
         if (currentStorage)
             adjusted = currentStorage->count;
-        (&paragraphStorageCap)[0] = (uint32_t)adjusted + 10;
+        (&ParagraphFormatStorageCap)[0] = (uint32_t)adjusted + 10;
     }
     else if ((currentStorage ? currentStorage->count : 0) <= 100)
     {
-        (&paragraphStorageCap)[0] = 100;
+        (&ParagraphFormatStorageCap)[0] = 100;
     }
 
-    StorageView* finalStorage = ((AllocatorView*)this)->paragraphStorage;
-    uint64_t newCount = !finalStorage ? 0 : finalStorage->count;
+    Scaleform_HashSetBase_TableType* finalStorage = ((AllocatorView*)this)->paragraphStorage;
+    uint64_t newCount = !finalStorage ? 0 : finalStorage->EntryCount;
     return oldCount != newCount;
 }
 }   // namespace ns_Scaleform_Render_Text_Allocator_FlushParagraphFormatCache
@@ -1923,13 +1923,13 @@ struct TextAllocator
     char pad00[0x10];
     TextFormatSet TextFormatStorage;   // +0x10
     char pad18[8];
-    unsigned int MaxNumTextFormats;              // +0x20
+    unsigned int TextFormatStorageCap;              // +0x20
 };
 
 bool Scaleform_Render_Text_Allocator_FlushTextFormatCache(TextAllocator* pThis, bool noAllocationsAllowed) // Allocator::FlushTextFormatCache
 {
     TextFormatSet& TextFormatStorage = pThis->TextFormatStorage;
-    unsigned int& MaxNumTextFormats = pThis->MaxNumTextFormats;
+    unsigned int& MaxNumTextFormats = pThis->TextFormatStorageCap;
     unsigned __int64 oldSize = TextFormatStorage.GetSize();
     if (!noAllocationsAllowed)
         TextFormatStorage.SetCapacity(&TextFormatStorage, TextFormatStorage.GetSize());
@@ -1968,7 +1968,7 @@ struct MemoryHeap
 struct ParagraphFormat
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* pTabStops; // +0x10
     void FreeTabStops();
 };
 
@@ -1976,8 +1976,8 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void ParagraphFormat::FreeTabStops()
 {
-    Scaleform_Memory_pGlobalHeap->Free(m10);
-    m10 = 0;
+    Scaleform_Memory_pGlobalHeap->Free(pTabStops);
+    pTabStops = 0;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_FreeTabStops
 
@@ -2557,13 +2557,13 @@ struct TextFormat
 {
     uint8_t unk00[0x20];
     uint8_t sub[0x2a];
-    uint16_t flags;
+    uint16_t PresentMask;
     bool IsUrlCleared();
 };
 
 bool TextFormat::IsUrlCleared()
 {
-    if ((flags & 0x100) != 0)
+    if ((PresentMask & 0x100) != 0)
     {
         if (Scaleform_String_GetLength(&sub) == 0)
             return true;
@@ -2597,11 +2597,11 @@ namespace ns_Scaleform_Render_Text_TextFormat_SetBold {
 struct TextFormat
 {
     uint8_t unk00[0x38];
-    void* unk38;
+    void* pFontHandle;
     uint8_t unk40[0x08];
-    uint8_t flags48;
+    uint8_t FormatFlags;
     uint8_t unk49;
-    uint16_t flags4a;
+    uint16_t PresentMask;
     void SetBold(bool enable);
 };
 
@@ -2609,21 +2609,21 @@ void Scaleform_RefCountImpl_Release(void* object);
 
 void TextFormat::SetBold(bool bold)
 {
-    uint16_t flags = flags4a;
-    if (((uint8_t)(flags >> 11) & 1) != 0 && (flags48 & 1) != bold)
+    uint16_t flags = PresentMask;
+    if (((uint8_t)(flags >> 11) & 1) != 0 && (FormatFlags & 1) != bold)
     {
-        void* object = unk38;
+        void* object = pFontHandle;
         if (object != 0)
             Scaleform_RefCountImpl_Release(object);
-        unk38 = 0;
-        flags4a &= 0xF7FF;
+        pFontHandle = 0;
+        PresentMask &= 0xF7FF;
     }
 
     if (bold != 0)
-        flags48 |= 1;
+        FormatFlags |= 1;
     else
-        flags48 &= 0xFE;
-    flags4a |= 0x10;
+        FormatFlags &= 0xFE;
+    PresentMask |= 0x10;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetBold
 
@@ -2634,9 +2634,9 @@ struct TextFormat;
 struct TextFormat
 {
     uint8_t pad0[0x38];
-    void* m38;
+    void* pFontHandle;
     uint8_t pad40[0xa];
-    unsigned short m4a;
+    unsigned short PresentMask;
     void SetFontHandle(void* apArg2);
 };
 
@@ -2649,12 +2649,12 @@ void TextFormat::SetFontHandle(void* pfontHandle)
     {
         Scaleform_RefCountImpl_AddRef(pfontHandle);
     }
-    if (m38 != 0)
+    if (pFontHandle != 0)
     {
-        Scaleform_RefCountImpl_Release(m38);
+        Scaleform_RefCountImpl_Release(pFontHandle);
     }
-    (&m38)[0] = pfontHandle;
-    m4a |= 0x800;
+    (&pFontHandle)[0] = pfontHandle;
+    PresentMask |= 0x800;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontHandle
 
@@ -2668,7 +2668,7 @@ struct TextFormat {
     uint8_t unk00[0x10];
     String string;
     uint8_t unk18[0x20];
-    void* cleanup;
+    void* pFontHandle;
     uint8_t unk40[0x0a];
     uint16_t PresentMask;
     void SetFontList(String* other);
@@ -2690,9 +2690,9 @@ void TextFormat::SetFontList(String* fontList)
         void* first = Scaleform_String_GetLength((void*)&string);
         void* second = Scaleform_String_GetLength(fontList);
         if (first != second || Scaleform_String_CompareNoCase_SF_String((const char*)(stringData(string.data)), (const char*)(stringData(fontList->data)))) {
-            if (cleanup)
-                Scaleform_RefCountImpl_Release(cleanup);
-            cleanup = 0;
+            if (pFontHandle)
+                Scaleform_RefCountImpl_Release(pFontHandle);
+            pFontHandle = 0;
             PresentMask &= 0xf7ff;
         }
     }
@@ -2728,10 +2728,10 @@ struct TextFormat {
     char formatHeader[16];
     String fontList;
     char textAttributes[32];
-    FontHandle* font;
+    FontHandle* pFontHandle;
     char fontAttributes[10];
-    unsigned short presentMask;
-    bool hasFontHandle() const { return (presentMask & 0x800) != 0; }
+    unsigned short PresentMask;
+    bool hasFontHandle() const { return (PresentMask & 0x800) != 0; }
     void SetFontList(const char*, size_t);
 };
 
@@ -2741,18 +2741,18 @@ void TextFormat::SetFontList(const char* pfontList, size_t fontListSz) {
         fontListSz = strlen(pfontList);
     if (hasFontHandle() &&
         (fontList.Scaleform_String_GetLength() != fontListSz || String::CompareNoCase(fontList.text(), pfontList, fontListSz))) {
-        if (font)
-            font->Scaleform_RefCountImpl_Release();
-        font = 0;
-        presentMask &= ~0x800;
+        if (pFontHandle)
+            pFontHandle->Scaleform_RefCountImpl_Release();
+        pFontHandle = 0;
+        PresentMask &= ~0x800;
     }
     fontList.Scaleform_String_Clear();
     fontList.Scaleform_String_AppendString_char(pfontList, fontListSz);
-    presentMask |= 4;
+    PresentMask |= 4;
     if (!strchr_2(fontList.text(), ','))
-        presentMask |= 0x1000;
+        PresentMask |= 0x1000;
     else
-        presentMask &= ~0x1000;
+        PresentMask &= ~0x1000;
 }
 }}
 }
@@ -2809,9 +2809,9 @@ extern float real_41a00000;
 struct TextFormat
 {
     uint8_t unk00[0x46];
-    uint16_t field46;
+    uint16_t FontSize;
     uint8_t unk48[0x4a - 0x48];
-    uint16_t flags4a;
+    uint16_t PresentMask;
     void SetFontSize(float amount);
 };
 
@@ -2820,13 +2820,13 @@ void TextFormat::SetFontSize(float fontSize)
     if (3276.8f > fontSize)
     {
         fontSize = fontSize * real_41a00000;
-        flags4a |= 8;
-        field46 = (uint16_t)(int64_t)fontSize;
+        PresentMask |= 8;
+        FontSize = (uint16_t)(int64_t)fontSize;
     }
     else
     {
-        flags4a |= 8;
-        field46 = 0xffff;
+        PresentMask |= 8;
+        FontSize = 0xffff;
     }
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontSize
@@ -2848,9 +2848,9 @@ void Scaleform_RefCountNTSImpl_Release(void* ptr);
 struct TextFormat
 {
     uint8_t unk00[0x30];
-    RefCounted* ref;
+    RefCounted* pImageDesc;
     uint8_t unk38[0x12];
-    uint16_t flags;
+    uint16_t PresentMask;
     void SetImageDesc(RefCounted* ref);
 };
 
@@ -2859,11 +2859,11 @@ void TextFormat::SetImageDesc(RefCounted* pimage)
     if (pimage != nullptr)
         ++pimage->refCount;
 
-    if (this->ref != nullptr)
-        Scaleform_RefCountNTSImpl_Release(this->ref);
+    if (this->pImageDesc != nullptr)
+        Scaleform_RefCountNTSImpl_Release(this->pImageDesc);
 
-    uint16_t* flags = &this->flags;
-    this->ref = pimage;
+    uint16_t* flags = &this->PresentMask;
+    this->pImageDesc = pimage;
     *flags |= 0x200;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetImageDesc
@@ -2959,20 +2959,20 @@ namespace ns_Scaleform_Render_Text_TextFormat_SetKerning {
 struct TextFormat
 {
     uint8_t unk00[0x48];
-    uint8_t flags48;
+    uint8_t FormatFlags;
     uint8_t unk49;
-    uint16_t flags4a;
+    uint16_t PresentMask;
     void SetKerning(bool enabled);
 };
 
 void TextFormat::SetKerning(bool kerning)
 {
     if (kerning)
-        flags48 |= 8;
+        FormatFlags |= 8;
     else
-        flags48 &= 0xf7;
+        FormatFlags &= 0xf7;
 
-    flags4a |= 0x80;
+    PresentMask |= 0x80;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetKerning
 
@@ -2982,11 +2982,11 @@ struct ParagraphFormat
 {
     uint64_t pAllocator;
     uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint16_t unk1a;
+    uint64_t pTabStops;
+    uint16_t BlockIndent;
+    uint16_t Indent;
     uint16_t RightMargin;
-    uint16_t unk1e;
+    uint16_t LeftMargin;
     uint16_t unk20;
     uint16_t PresentMask;
     void SetLeading(uint16_t value);
@@ -3017,18 +3017,18 @@ public:
 
 private:
     unsigned __int64 m_unknown0[2];
-    void* m_tabStops;
+    void* pTabStops;
     unsigned int m_unknown18;
-    unsigned short m_value1;
-    unsigned short m_value2;
-    unsigned short m_value3;
-    unsigned short m_flags;
+    unsigned short Leading;
+    unsigned short LeftMargin;
+    unsigned short RightMargin;
+    unsigned short PresentMask;
 };
 
 void ParagraphFormat::SetLeftMargin(unsigned short value)
 {
-    m_flags |= 0x10;
-    m_value2 = value;
+    PresentMask |= 0x10;
+    LeftMargin = value;
 }
 }
 }
@@ -3040,16 +3040,16 @@ namespace ns_Scaleform_Render_Text_TextFormat_SetLetterSpacingInFixp {
 struct TextFormat
 {
     uint8_t unk00[0x44];
-    uint16_t value;
+    uint16_t LetterSpacing;
     uint8_t unk46[0x04];
-    uint16_t flags;
+    uint16_t PresentMask;
     void SetLetterSpacingInFixp(uint16_t value);
 };
 
 void TextFormat::SetLetterSpacingInFixp(uint16_t letterSpacing)
 {
-    flags |= 2;
-    this->value = letterSpacing;
+    PresentMask |= 2;
+    this->LetterSpacing = letterSpacing;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetLetterSpacingInFixp
 
@@ -3058,15 +3058,15 @@ namespace ns_Scaleform_Render_Text_ParagraphFormat_SetRightMargin {
 struct ParagraphFormat
 {
     uint8_t unk00[0x20];
-    uint16_t value;
-    uint16_t flags;
+    uint16_t RightMargin;
+    uint16_t PresentMask;
     void SetRightMargin(uint16_t value);
 };
 
 void ParagraphFormat::SetRightMargin(uint16_t value)
 {
-    flags |= 0x20;
-    this->value = value;
+    PresentMask |= 0x20;
+    this->RightMargin = value;
 }
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormat_SetRightMargin
 
@@ -3245,8 +3245,8 @@ namespace ns_Scaleform_Render_Text_TextFormat_SetUnderline {
 struct TextFormat
 {
     uint8_t unknown000[0x48];
-    uint8_t flags;
-    uint16_t unknown04a;
+    uint8_t FormatFlags;
+    uint16_t PresentMask;
     void SetUnderline(bool underline);
 };
 
@@ -3254,13 +3254,13 @@ void TextFormat::SetUnderline(bool underline)
 {
     if (underline)
     {
-        flags |= 4;
-        unknown04a |= 0x40;
+        FormatFlags |= 4;
+        PresentMask |= 0x40;
     }
     else
     {
-        flags &= 0xfb;
-        unknown04a |= 0x40;
+        FormatFlags &= 0xfb;
+        PresentMask |= 0x40;
     }
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetUnderline

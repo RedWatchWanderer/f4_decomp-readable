@@ -9,13 +9,13 @@
 
 // @f4 0x1413e8f80  game/script/bindings/BGSTESCombatStyleBindings.cpp:18
 struct Holder {
-    Sink* sink;
+    Sink* pPtr;
 };
 
 // Reports entry 83 as "CombatStyle".  src: STRING "CombatStyle"
 void GameScript_BindTESCombatStyleTypeToScript(Holder* holder)
 {
-    holder->sink->Report(83, "CombatStyle");
+    holder->pPtr->Report(83, "CombatStyle");
 }
 
 // @f4 0x142ada180  bsscript/bsscriptconstants.h:46

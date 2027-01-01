@@ -84,14 +84,14 @@ struct NiBSplineData
 struct SplineEvaluationState
 {
     unsigned char prefix[0x10];
-    float lastTime;
+    float m_fLastTime;
     float reserved;
-    float startTime;
-    float endTime;
-    NiBSplineData* spline;
-    void* componentOffset;
-    NiPoint3 lastValue;
-    unsigned int controlPointIndex;
+    float m_fStartTime;
+    float m_fEndTime;
+    NiBSplineData* m_spData;
+    void* m_spBasisData;
+    NiPoint3 m_kPoint3Value;
+    unsigned int m_kPoint3CPHandle;
     float scale;
     float bias;
 
@@ -101,35 +101,35 @@ bool SplineEvaluationState::NiBSplineCompPoint3Interpolator_Update_NiPoint3(floa
 
 {
 
-    if (lastTime == fTime)
+    if (m_fLastTime == fTime)
 
     {
 
-        *kValue = lastValue;
+        *kValue = m_kPoint3Value;
 
         return true;
 
     }
 
-    if (controlPointIndex != 0xffff)
+    if (m_kPoint3CPHandle != 0xffff)
 
     {
 
         float afValues[4];
 
-        float normalized = (fTime - startTime) / (endTime - startTime);
+        float normalized = (fTime - m_fStartTime) / (m_fEndTime - m_fStartTime);
 
-        spline->NiBSplineData_GetCompactedValueDegree3(normalized, afValues, 3, componentOffset, controlPointIndex, scale, bias);
+        m_spData->NiBSplineData_GetCompactedValueDegree3(normalized, afValues, 3, m_spBasisData, m_kPoint3CPHandle, scale, bias);
 
         NiPoint3 updatedValue(afValues[0], afValues[1], afValues[2]);
 
-        lastValue.x=updatedValue.x; lastValue.y=updatedValue.y;lastValue.z=updatedValue.z;
+        m_kPoint3Value.x=updatedValue.x; m_kPoint3Value.y=updatedValue.y;m_kPoint3Value.z=updatedValue.z;
 
     }
 
-    *kValue = lastValue;
+    *kValue = m_kPoint3Value;
 
-    lastTime = fTime;
+    m_fLastTime = fTime;
 
     return true;
 

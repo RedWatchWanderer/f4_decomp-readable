@@ -14,7 +14,7 @@ public:
   unsigned iFlags;
   char effectData[84];
   float fTaperDuration;
-  unsigned deliveryData, eArchetype;
+  unsigned data_fSecondaryAVWeight, eArchetype;
   ActorValueInfo* pPrimaryAV;
   bool Flag(unsigned n) const { return ((iFlags >> n) & 1) != 0; }
 };
@@ -26,16 +26,16 @@ public:
 class TBO_InstanceData {
 public:
   virtual ~TBO_InstanceData();
-  long refCount;
+  long uiRefCount;
 };
 class BGSObjectInstance {
 public:
-  TESForm *object;
-  TBO_InstanceData *instanceData;
+  TESForm *pObject;
+  TBO_InstanceData *spInstanceData;
   BGSObjectInstance(TESForm *, TBO_InstanceData *);
   ~BGSObjectInstance() {
-    TBO_InstanceData *held = instanceData;
-    if (held && !_InterlockedDecrement(&held->refCount))
+    TBO_InstanceData *held = spInstanceData;
+    if (held && !_InterlockedDecrement(&held->uiRefCount))
       delete held;
   }
 };

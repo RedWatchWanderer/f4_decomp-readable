@@ -132,12 +132,12 @@ namespace Scaleform
         struct FocusGroupDescr
         {
             void* pHeap;
-            InteractiveObject** TabableData;
-            size_t TabableSize;
-            size_t TabableCapacity;
-            void* pModalClip;
+            InteractiveObject** TabableArray_Data_Data;
+            size_t TabableArray_Data_Size;
+            size_t TabableArray_Data_Policy;
+            void* TabableArray_Data_pHeap;
             WeakPtr<InteractiveObject> LastFocused;
-            unsigned long LastFocusedKeyCode;
+            unsigned long LastFocusKeyCode;
             __declspec(align(16)) Render::Rect<float> LastFocusedRect;
             bool FocusRectShown;
             unsigned char TabableArrayStatus;
@@ -250,10 +250,10 @@ namespace Scaleform
                 return;
 
             const int idx = pfocusInfo->CurFocusIdx;
-            if (idx < 0 || idx >= static_cast<int>(focusGroup.TabableSize))
+            if (idx < 0 || idx >= static_cast<int>(focusGroup.TabableArray_Data_Size))
                 return;
 
-            InteractiveObject* pnewFocus = focusGroup.TabableData[idx];
+            InteractiveObject* pnewFocus = focusGroup.TabableArray_Data_Data[idx];
 
             // Q14: Copy the resolved weak reference into a scoped owner.
             Ptr<InteractiveObject> resolved = focusGroup.LastFocused.operator Ptr<InteractiveObject>();
@@ -261,7 +261,7 @@ namespace Scaleform
 
             if (plastFocused != pnewFocus)
             {
-                focusGroup.LastFocusedKeyCode = pfocusInfo->PrevKeyCode;
+                focusGroup.LastFocusKeyCode = pfocusInfo->PrevKeyCode;
                 focusGroup.LastFocusedRect = pfocusInfo->Prev_aRect;
                 QueueSetFocusTo(pnewFocus, 0, pfocusInfo->KeyboardIndex, GFx_FocusMovedByKeyboard, pfocusInfo);
             }

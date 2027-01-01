@@ -167,13 +167,13 @@ template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
   T *release() {
-    if (!ptr)
+    if (!pPtr)
       return 0;
-    T *old = ptr;
-    ptr = 0;
+    T *old = pPtr;
+    pPtr = 0;
     return old;
   }
-  T *ptr;
+  T *pPtr;
 };
 extern ExtraSayToTopicInfo *ExtraDataList_GetSayToExtra(const ExtraDataList *) throw();
 extern bool DialogueItem_NextResponse(DialogueItem *) throw();

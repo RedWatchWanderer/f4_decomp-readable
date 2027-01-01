@@ -45,7 +45,7 @@ namespace ns_ArrowProjectile_lambda_4b841932_operator_call {
 // An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
 struct Entry {
     char pad00[0xc];
-    volatile uint32_t flags;  // 0C
+    volatile uint32_t Ctrl;  // 0C
 };
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -57,11 +57,11 @@ bool ArrowProjectile_lambda_4b841932_operator_call(void* context, Entry** aHandl
 {
     EntryManager* manager = BSTSingletonSDMBase_pinstanceS_BSModelDB;
     Entry* entry = *aHandle;
-    uint32_t state = entry->flags & 0x70000000;
+    uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
         BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(manager->pending, entry);
-        entry->flags;
+        entry->Ctrl;
     }
     return true;
 }
@@ -73,7 +73,7 @@ struct ArrowProjectile
 {
 	void** pVtable;
 	char pad08[0x12];
-	unsigned char u1a;
+	unsigned char cFormType;
 	char pad1b[0x5];
 	void** pVtable20;
 	char pad28[0x8];
@@ -84,7 +84,7 @@ struct ArrowProjectile
 	void** pVtable50;
 	void** pVtable58;
 	char pad60[0x260];
-	unsigned __int64 u2c0;
+	unsigned __int64 pPoison;
 };
 extern void* ArrowProjectile_vftable_TESForm[];
 void MissileProjectile_ctor(ArrowProjectile* apThis);
@@ -100,9 +100,9 @@ ArrowProjectile* ArrowProjectile_ctor(ArrowProjectile* apThis)
 {
 	MissileProjectile_ctor(apThis);
 	apThis->pVtable = ArrowProjectile_vftable_TESForm;
-	apThis->u2c0 = 0;
+	apThis->pPoison = 0;
 	apThis->pVtable20 = ArrowProjectile_vftable_BSHandleRefObject;
-	apThis->u1a = 0x43;
+	apThis->cFormType = 0x43;
 	apThis->pVtable30 = ArrowProjectile_vftable_BSActiveGraphIfInactiveEvent;
 	apThis->pVtable38 = ArrowProjectile_vftable_BSAnimationGraphEvent;
 	apThis->pVtable40 = ArrowProjectile_vftable_BGSInventoryListEvent;
@@ -119,7 +119,7 @@ class TESAmmo;
 class TESBoundObject {
 public:
     char pad0[0x1a];        // 0x00
-    unsigned char formType; // 0x1a
+    unsigned char cFormType; // 0x1a
 };
 
 class AlchemyItem;
@@ -160,7 +160,7 @@ public:
 private:
     void* vtable0;          // 0x000
     char pad0[0x12];        // 0x008
-    unsigned char formType; // 0x01a
+    unsigned char cFormType; // 0x01a
     char pad1[0x5];         // 0x01b
     void* vtable1;          // 0x020
     char pad2[0x8];         // 0x028
@@ -178,7 +178,7 @@ ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
     : MissileProjectile(arLaunchData)
 {
     vtable0 = ArrowProjectile_vftable_TESForm;
-    formType = 0x43;
+    cFormType = 0x43;
     vtable1 = ArrowProjectile_vftable_BSHandleRefObject;
     vtable2 = ArrowProjectile_vftable_BSActiveGraphIfInactiveEvent;
     vtable3 = ArrowProjectile_vftable_BSAnimationGraphEvent;
@@ -192,7 +192,7 @@ ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
         void* ammo = arLaunchData.pFromAmmo;
         if (ammo && ammo == AmmoSyringer_DO_pForm) {
             TESBoundObject* premovedObj = Projectile_HandleAmmoRefLaunch(this, arLaunchData);
-            pPoison = (premovedObj && premovedObj->formType == 0x30) ? (AlchemyItem*)premovedObj : nullptr;
+            pPoison = (premovedObj && premovedObj->cFormType == 0x30) ? (AlchemyItem*)premovedObj : nullptr;
         } else {
             pPoison = arLaunchData.pPoison;
         }
@@ -264,13 +264,13 @@ uint64_t ArrowProjectile_dtor(uint64_t self)
 // src: RTTI (.?AVArrowProjectile@@, a Projectile); fields from this function
 struct ArrowProjectileImpactView {
     uint8_t unk000[0x120];
-    uint32_t unk120;     // 120
+    uint32_t ImpactsA_iSize;     // 120
     uint8_t unk124[0x13c];
-    uint64_t flags;      // 260 (bit 22 skips the impact work, bit 25 skips the notification)
+    uint64_t uiFlags;      // 260 (bit 22 skips the impact work, bit 25 skips the notification)
     uint8_t unk268[0x50];
-    uint32_t unk2B8;     // 2B8 (4 notifies)
+    uint32_t eImpactResult;     // 2B8 (4 notifies)
 
-    bool TestFlag(uint32_t bit) const throw() { return (flags >> bit) & 1; }
+    bool TestFlag(uint32_t bit) const throw() { return (uiFlags >> bit) & 1; }
 };
 
 class ProjectileManager;
@@ -286,9 +286,9 @@ void MissileProjectile_ProcessImpacts(ArrowProjectileImpactView* arrow);        
 // +0x120 is clear, runs the impact step and the notifications, then the base step.
 void ArrowProjectile_ProcessImpacts(ArrowProjectileImpactView* arrow)
 {
-    if (!arrow->TestFlag(22) && arrow->unk120) {
+    if (!arrow->TestFlag(22) && arrow->ImpactsA_iSize) {
         Projectile_TurnOffParticles(arrow, true);
-        if (arrow->unk2B8 == 4 && !arrow->TestFlag(25)) {
+        if (arrow->eImpactResult == 4 && !arrow->TestFlag(25)) {
             Projectile_Manager_AddWobbleControl(BSTSingletonSDMBase_pinstanceS_Projectile, arrow);
         }
         CombatThreatMap_RemoveThreat(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, arrow);
@@ -365,15 +365,15 @@ public:
     float ArrowProjectile_GetWeaponSpeedMult();
 
     char pad[0x238];
-    Weapon_140fa2360* weapon;   // 0x238
-    Source_140fa2360* source;   // 0x240
+    Weapon_140fa2360* WeaponSource_pObject;   // 0x238
+    Source_140fa2360* WeaponSource_spInstanceData;   // 0x240
 };
 
 float ArrowProjectile::ArrowProjectile_GetWeaponSpeedMult()
 {
-    Weapon_140fa2360* w = weapon;
+    Weapon_140fa2360* w = WeaponSource_pObject;
     if (w) {
-        float value = source ? source->ratio : w->value;
+        float value = WeaponSource_spInstanceData ? WeaponSource_spInstanceData->ratio : w->value;
         return CombatFormulas_GetArrowWeaponSpeedMult(value, w);
     }
     return 1.0f;
@@ -555,7 +555,7 @@ struct AlchemyRecord;
 
 struct AlchemyReference
 {
-    AlchemyItem* item;
+    AlchemyItem* pPoison;
 };
 
 void MissileProjectile_LoadGame(AlchemyRecord* record, RecordReader* reader);
@@ -572,9 +572,9 @@ void ArrowProjectile_LoadGame(AlchemyRecord* record, RecordReader* apLoadGameBuf
     AlchemyReference& reference = *reinterpret_cast<AlchemyReference*>(
         reinterpret_cast<unsigned char*>(record) + 0x2c0);
     AlchemyItem* resolved = dynamic_cast<AlchemyItem*>(TESForm_GetFormByNumericID(formId));
-    reference.item = resolved;
+    reference.pPoison = resolved;
     if (resolved && TESForm_IsCreated(resolved))
-        reference.item = 0;
+        reference.pPoison = 0;
 }
 }   // namespace ns_ArrowProjectile_LoadGame
 

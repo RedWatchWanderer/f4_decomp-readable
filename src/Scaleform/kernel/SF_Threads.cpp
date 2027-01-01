@@ -9,90 +9,90 @@
 
 // @f4 0x14203af50  Scaleform/kernel/sf_array.h:806
 namespace ns_Scaleform_Array_ctor_Waitable {
-struct Object;
+struct Scaleform_Array;
 struct Object2;
 
-struct Object
+struct Scaleform_Array
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 struct Object2
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
 };
 
-void Scaleform_ArrayData_Append_Waitable(Object*, void*, void*);
+void Scaleform_ArrayData_Append_Waitable(Scaleform_Array*, void*, void*);
 
-void* Scaleform_Array_ctor_Waitable(Object* apArg1, Object2* a)
+void* Scaleform_Array_ctor_Waitable(Scaleform_Array* apArg1, Object2* a)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    Scaleform_ArrayData_Append_Waitable(apArg1, a->m0, a->m8);
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
+    Scaleform_ArrayData_Append_Waitable(apArg1, a->Data_Data, a->Data_Size);
     return apArg1;
 }
 }   // namespace ns_Scaleform_Array_ctor_Waitable
 
 // @f4 0x14203afa0  Scaleform/kernel/sf_array.h:434
 namespace ns_Scaleform_ArrayBase_ctor_Waitable {
-struct Object;
+struct Scaleform_ArrayBase;
 struct Object2;
 
-struct Object
+struct Scaleform_ArrayBase
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
+    void* Data_Policy; // +0x10
 };
 
 struct Object2
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* Data_Data; // +0x0
+    void* Data_Size; // +0x8
 };
 
-void Scaleform_ArrayData_Append_Waitable(Object*, void*, void*);
+void Scaleform_ArrayData_Append_Waitable(Scaleform_ArrayBase*, void*, void*);
 
-void* Scaleform_ArrayBase_ctor_Waitable(Object* apArg1, Object2* a)
+void* Scaleform_ArrayBase_ctor_Waitable(Scaleform_ArrayBase* apArg1, Object2* a)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    Scaleform_ArrayData_Append_Waitable(apArg1, a->m0, a->m8);
+    apArg1->Data_Data = 0;
+    apArg1->Data_Size = 0;
+    apArg1->Data_Policy = 0;
+    Scaleform_ArrayData_Append_Waitable(apArg1, a->Data_Data, a->Data_Size);
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayBase_ctor_Waitable
 
 // @f4 0x14203b010  Scaleform/kernel/sf_array.h:225
 namespace ns_Scaleform_ArrayData_ctor_Waitable {
-struct Object;
+struct Scaleform_ArrayData;
 struct Object2;
 
-struct Object
+struct Scaleform_ArrayData
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* Data; // +0x0
+    void* Size; // +0x8
+    void* Policy; // +0x10
 };
 
 struct Object2
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* Data; // +0x0
+    void* Size; // +0x8
 };
 
-void Scaleform_ArrayData_Append_Waitable(Object*, void*, void*);
+void Scaleform_ArrayData_Append_Waitable(Scaleform_ArrayData*, void*, void*);
 
-void* Scaleform_ArrayData_ctor_Waitable(Object* apArg1, Object2* a)
+void* Scaleform_ArrayData_ctor_Waitable(Scaleform_ArrayData* apArg1, Object2* a)
 {
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    Scaleform_ArrayData_Append_Waitable(apArg1, a->m0, a->m8);
+    apArg1->Data = 0;
+    apArg1->Size = 0;
+    apArg1->Policy = 0;
+    Scaleform_ArrayData_Append_Waitable(apArg1, a->Data, a->Size);
     return apArg1;
 }
 }   // namespace ns_Scaleform_ArrayData_ctor_Waitable
@@ -166,12 +166,12 @@ struct Event
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
-    unsigned char m20; // +0x20
-    unsigned char m21; // +0x21
+    unsigned char State; // +0x20
+    unsigned char Temporary; // +0x21
     uint8_t pad22[0x6];
     unsigned char m28; // +0x28
     uint8_t pad29[0x27];
-    unsigned char m50; // +0x50
+    void* StateWaitCondition; // +0x50
 };
 
 extern unsigned char Scaleform_Event_vftable_Waitable[];
@@ -186,9 +186,9 @@ void* Scaleform_Event_ctor(Event* apArg1, bool setInitially, bool multiWait)
     apArg1->m0 = Scaleform_Event_vftable_Waitable;
     apArg1->m18 = Scaleform_Event_vftable_AcquireInterface;
     Scaleform_Mutex_ctor(&apArg1->m28, 1, 0);
-    Scaleform_WaitCondition_ctor(&apArg1->m50);
-    apArg1->m20 = setInitially;
-    apArg1->m21 = 0;
+    Scaleform_WaitCondition_ctor(&apArg1->StateWaitCondition);
+    apArg1->State = setInitially;
+    apArg1->Temporary = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Event_ctor
@@ -199,24 +199,24 @@ namespace ns_Scaleform_Waitable_HandlerArray_ctor {
 // src: reasoned lock initialization
 
 struct HandlerArray {
-    volatile unsigned int state;
+    volatile unsigned int RefCount;
     unsigned int unk04;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
+    unsigned __int64 Handlers_Data_Data;
+    unsigned __int64 Handlers_Data_Size;
+    unsigned __int64 Handlers_Data_Policy;
+    unsigned char HandlersLock[0x28];
 };
 
 extern "C" void Scaleform_Lock_ctor(void *data, unsigned int value);
 
 HandlerArray* Scaleform_Waitable_HandlerArray_ctor(HandlerArray *object) {
-    object->state;
-    object->state;
-    object->unk08 = 0;
-    object->unk10 = 0;
-    (object ? object : object)->unk18 = 0;
-    Scaleform_Lock_ctor(&object->unk20, 0);
-    object->state = 1;
+    object->RefCount;
+    object->RefCount;
+    object->Handlers_Data_Data = 0;
+    object->Handlers_Data_Size = 0;
+    (object ? object : object)->Handlers_Data_Policy = 0;
+    Scaleform_Lock_ctor(object->HandlersLock, 0);
+    object->RefCount = 1;
     return object;
 }
 }   // namespace ns_Scaleform_Waitable_HandlerArray_ctor
@@ -227,14 +227,14 @@ struct Locker;
 
 struct Locker
 {
-    void* m0; // +0x0
+    void* pMutex; // +0x0
 };
 
 void Scaleform_Mutex_DoLock(void*, void*);
 
 void* Scaleform_Mutex_Locker_ctor(Locker* apArg1, void* pmutex)
 {
-    apArg1->m0 = pmutex;
+    apArg1->pMutex = pmutex;
     Scaleform_Mutex_DoLock(pmutex, pmutex);
     return apArg1;
 }
@@ -249,11 +249,11 @@ struct Semaphore
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
+    int MaxValue; // +0x20
+    int Value; // +0x24
     unsigned char m28; // +0x28
     uint8_t pad29[0x27];
-    unsigned char m50; // +0x50
+    void* ValueWaitCondition; // +0x50
 };
 
 extern unsigned char Scaleform_Semaphore_vftable_Waitable[];
@@ -268,9 +268,9 @@ void* Scaleform_Semaphore_ctor(Semaphore* apArg1, int maxValue, bool multiWait)
     apArg1->m0 = Scaleform_Semaphore_vftable_Waitable;
     apArg1->m18 = Scaleform_Semaphore_vftable_AcquireInterface;
     Scaleform_Mutex_ctor(&apArg1->m28, 1, 0);
-    Scaleform_WaitCondition_ctor(&apArg1->m50);
-    apArg1->m20 = maxValue;
-    apArg1->m24 = 0;
+    Scaleform_WaitCondition_ctor(&apArg1->ValueWaitCondition);
+    apArg1->MaxValue = maxValue;
+    apArg1->Value = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Semaphore_ctor
@@ -279,11 +279,11 @@ void* Scaleform_Semaphore_ctor(Semaphore* apArg1, int maxValue, bool multiWait)
 namespace ns_Scaleform_SemaphoreWaitableIncrement_ctor {
 struct Semaphore;
 
-struct WaitBlock {
-    volatile int refCount;
-    void* p8;
-    void* p10;
-    void* p18;
+struct Scaleform_Waitable_HandlerArray {
+    volatile int RefCount;
+    void* Handlers_Data_Data;
+    void* Handlers_Data_Size;
+    void* Handlers_Data_Policy;
     unsigned char lockbody[0x20];
 };
 
@@ -303,8 +303,8 @@ struct MemoryHeap {
 
 struct SemaphoreWaitableIncrement {
     volatile void* vfptr;
-    volatile int refCount;
-    WaitBlock* pLock;
+    volatile int RefCount;
+    Scaleform_Waitable_HandlerArray* pHandlers;
     void* acquireVtbl;
     Semaphore* pSemaphore;
     int Count;
@@ -323,26 +323,26 @@ void Scaleform_Lock_ctor(void*, int);
 SemaphoreWaitableIncrement* Scaleform_SemaphoreWaitableIncrement_ctor(SemaphoreWaitableIncrement* self, Semaphore* psemaphore, int count)
 {
     self->vfptr = Scaleform_RefCountImplCore_vftable;
-    self->refCount = 1;
+    self->RefCount = 1;
     self->vfptr = Scaleform_Waitable_vftable;
 
     MemoryHeap* heap = Scaleform_Memory_pGlobalHeap;
     void* raw = heap->alloc(0x48, 0);
-    WaitBlock* lk = (WaitBlock*)raw;
+    Scaleform_Waitable_HandlerArray* lk = (Scaleform_Waitable_HandlerArray*)raw;
     if (raw != 0) {
-        (void)lk->refCount;
-        (void)lk->refCount;
-        lk->p8 = 0;
-        (&lk->p10)[0] = 0;
-        lk->p18 = 0;
+        (void)lk->RefCount;
+        (void)lk->RefCount;
+        lk->Handlers_Data_Data = 0;
+        (&lk->Handlers_Data_Size)[0] = 0;
+        lk->Handlers_Data_Policy = 0;
         Scaleform_Lock_ctor(lk->lockbody, 0);
-        lk->refCount = 1;
+        lk->RefCount = 1;
     } else {
-        lk = (WaitBlock*)raw;
+        lk = (Scaleform_Waitable_HandlerArray*)raw;
     }
 
     self->vfptr = Scaleform_SemaphoreWaitableIncrement_vftable_Waitable;
-    self->pLock = lk;
+    self->pHandlers = lk;
     self->pSemaphore = psemaphore;
     self->Count = count;
     self->acquireVtbl = Scaleform_SemaphoreWaitableIncrement_vftable_AcquireInterface;
@@ -374,18 +374,18 @@ struct MemoryHeap
 
 struct HandlerArray
 {
-    volatile uint32_t m0;
+    volatile uint32_t RefCount;
     uint8_t pad4[0x4];
-    uint64_t m8;
-    uint64_t m10;
-    uint64_t m18;
-    unsigned char m20;
+    uint64_t Handlers_Data_Data;
+    uint64_t Handlers_Data_Size;
+    uint64_t Handlers_Data_Policy;
+    unsigned char HandlersLock[0x28];
 };
 
 struct Waitable
 {
     void* volatile vtable;
-    uint32_t volatile refCount;
+    uint32_t volatile RefCount;
     uint8_t padc[0x4];
     HandlerArray* pHandlers;
 };
@@ -400,20 +400,20 @@ extern "C" Waitable* Scaleform_Waitable_ctor(Waitable* p, bool enable);
 Waitable* Scaleform_Waitable_ctor(Waitable* p, bool enable)
 {
     p->vtable = Scaleform_RefCountImplCore_vftable;
-    p->refCount = 1;
+    p->RefCount = 1;
     p->vtable = Scaleform_Waitable_vftable;
     if (enable)
     {
         HandlerArray* handlers = Scaleform_Memory_pGlobalHeap->vf10(0x48, 0);
         if (handlers)
         {
-            handlers->m0;
-            handlers->m0;
-            handlers->m8 = 0;
-            handlers->m10 = 0;
-            handlers->m18 = 0;
-            Scaleform_Lock_ctor(&handlers->m20, 0);
-            handlers->m0 = 1;
+            handlers->RefCount;
+            handlers->RefCount;
+            handlers->Handlers_Data_Data = 0;
+            handlers->Handlers_Data_Size = 0;
+            handlers->Handlers_Data_Policy = 0;
+            Scaleform_Lock_ctor(handlers->HandlersLock, 0);
+            handlers->RefCount = 1;
             p->pHandlers = handlers;
             return p;
         }
@@ -427,22 +427,22 @@ Waitable* Scaleform_Waitable_ctor(Waitable* p, bool enable)
 
 // @f4 0x14203b560  Scaleform/kernel/SF_RefCount.h:422
 namespace ns_Scaleform_Ptr_Scaleform_Waitable_HandlerArray_dtor {
-struct Object;
+struct Scaleform_Ptr_Scaleform_Waitable_HandlerArray;
 struct HandlerArray;
 struct MemoryHeap;
 
-struct Object
+struct Scaleform_Ptr_Scaleform_Waitable_HandlerArray
 {
-    HandlerArray* m0; // +0x0
+    HandlerArray* pObject; // +0x0
 };
 
 struct HandlerArray
 {
-    int m0; // +0x0
+    int RefCount; // +0x0
     uint8_t pad4[0x4];
     void* Handlers_Data_Data; // +0x8
     uint8_t pad10[0x10];
-    unsigned char m20; // +0x20
+    unsigned char HandlersLock[0x28]; // +0x20
 };
 
 struct MemoryHeap
@@ -466,15 +466,15 @@ struct MemoryHeap
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_Lock_dtor(void*);
 
-void Scaleform_Ptr_Scaleform_Waitable_HandlerArray_dtor(Object* apArg1)
+void Scaleform_Ptr_Scaleform_Waitable_HandlerArray_dtor(Scaleform_Ptr_Scaleform_Waitable_HandlerArray* apArg1)
 {
-    void* value4 = apArg1->m0;
-    if (apArg1->m0 != 0)
+    void* value4 = apArg1->pObject;
+    if (apArg1->pObject != 0)
     {
-        HandlerArray* value = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m0) == 0 && value != 0)
+        HandlerArray* value = apArg1->pObject;
+        if (_InterlockedDecrement((long*)&apArg1->pObject->RefCount) == 0 && value != 0)
         {
-            Scaleform_Lock_dtor(&value->m20);
+            Scaleform_Lock_dtor(value->HandlersLock);
             if (value->Handlers_Data_Data != 0)
             {
                 Scaleform_Memory_pGlobalHeap->Free(value->Handlers_Data_Data);
@@ -495,16 +495,16 @@ struct MemoryHeap;
 
 struct CallableHandlers
 {
-    HandlerArray* m0; // +0x0
+    HandlerArray* pArray; // +0x0
 };
 
 struct HandlerArray
 {
-    int m0; // +0x0
+    int RefCount; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* Handlers_Data_Data; // +0x8
     uint8_t pad10[0x10];
-    unsigned char m20; // +0x20
+    unsigned char HandlersLock[0x28]; // +0x20
 };
 
 struct MemoryHeap
@@ -530,16 +530,16 @@ void Scaleform_Lock_dtor(void*);
 
 void Scaleform_Waitable_CallableHandlers_dtor(CallableHandlers* apArg1)
 {
-    void* value4 = apArg1->m0;
-    if (apArg1->m0 != 0)
+    void* value4 = apArg1->pArray;
+    if (apArg1->pArray != 0)
     {
-        HandlerArray* value = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m0) == 0 && value != 0)
+        HandlerArray* value = apArg1->pArray;
+        if (_InterlockedDecrement((long*)&apArg1->pArray->RefCount) == 0 && value != 0)
         {
-            Scaleform_Lock_dtor(&value->m20);
-            if (value->m8 != 0)
+            Scaleform_Lock_dtor(value->HandlersLock);
+            if (value->Handlers_Data_Data != 0)
             {
-                Scaleform_Memory_pGlobalHeap->Free(value->m8);
+                Scaleform_Memory_pGlobalHeap->Free(value->Handlers_Data_Data);
             }
             Scaleform_Memory_pGlobalHeap->Free(value);
             return;
@@ -584,10 +584,10 @@ namespace ns_Scaleform_Waitable_HandlerArray_dtor {
 struct HandlerArray
 {
     uint64_t unk00;
-    void* unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    void* Handlers_Data_Data;
+    uint64_t Handlers_Data_Size;
+    uint64_t Handlers_Data_Policy;
+    uint64_t HandlersLock_cs_DebugInfo;
 };
 
 struct MemoryHeap
@@ -615,7 +615,7 @@ void Scaleform_Waitable_HandlerArray_dtor(HandlerArray* object)
 {
     Scaleform_Lock_dtor((char*)object + 0x20);
 
-    void* ptr = object->unk08;
+    void* ptr = object->Handlers_Data_Data;
     if (ptr != 0)
         Scaleform_Memory_pGlobalHeap->Free(ptr);
 }
@@ -660,7 +660,7 @@ struct SemaphoreWaitableIncrement
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
-    void* m20; // +0x20
+    void* pSemaphore; // +0x20
 };
 
 extern unsigned char Scaleform_AcquireInterface_vftable[];
@@ -674,7 +674,7 @@ void Scaleform_SemaphoreWaitableIncrement_dtor(SemaphoreWaitableIncrement* apArg
 {
     apArg1->m0 = Scaleform_SemaphoreWaitableIncrement_vftable_Waitable;
     apArg1->m18 = Scaleform_SemaphoreWaitableIncrement_vftable_AcquireInterface;
-    Scaleform_Waitable_RemoveWaitHandler(apArg1->m20, Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler, apArg1);
+    Scaleform_Waitable_RemoveWaitHandler(apArg1->pSemaphore, Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler, apArg1);
     apArg1->m18 = Scaleform_AcquireInterface_vftable;
     Scaleform_Waitable_dtor(apArg1);
 }
@@ -689,9 +689,9 @@ extern "C" void Scaleform_RefCountImplCore_dtor(void* obj);
 
 struct HandlerArray
 {
-    long refCount;
+    long RefCount;
     unsigned int pad04;
-    void* handlers;
+    void* Handlers_Data_Data;
     unsigned __int64 pad10;
     unsigned __int64 pad18;
     unsigned char lock[0x20];
@@ -711,24 +711,24 @@ namespace Scaleform
 
     private:
         unsigned __int64 refCountBase; // src: PDB 1.10.155 (RefCountBase<Waitable,2>)
-        HandlerArray* handlers; // src: PDB 1.10.155
+        HandlerArray* pHandlers; // src: PDB 1.10.155
     };
 }
 
 // src: PC_PDB_2019 0x14203b790
 Scaleform::Waitable::~Waitable()
 {
-    HandlerArray* handlersToRelease = handlers;
+    HandlerArray* handlersToRelease = pHandlers;
     *(const void**)this = Scaleform_Waitable_vftable;
-    if (handlersToRelease && _InterlockedDecrement(&handlersToRelease->refCount) == 0)
+    if (handlersToRelease && _InterlockedDecrement(&handlersToRelease->RefCount) == 0)
     {
         if ((unsigned __int64)handlersToRelease > 0)
         {
             Scaleform_Lock_dtor(&handlersToRelease->lock);
-            if (handlersToRelease->handlers)
+            if (handlersToRelease->Handlers_Data_Data)
             {
                 MemoryHeap* heap = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
-                ((void (__fastcall*)(MemoryHeap*, void*))heap->vtable[0x60 / 8])(heap, handlersToRelease->handlers);
+                ((void (__fastcall*)(MemoryHeap*, void*))heap->vtable[0x60 / 8])(heap, handlersToRelease->Handlers_Data_Data);
             }
             MemoryHeap* heap = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
             ((void (__fastcall*)(MemoryHeap*, void*))heap->vtable[0x60 / 8])(heap, handlersToRelease);
@@ -832,7 +832,7 @@ struct Event
     uint8_t pad20[0x8];
     unsigned char m28; // +0x28
     uint8_t pad29[0x27];
-    unsigned char m50; // +0x50
+    void* StateWaitCondition; // +0x50
 };
 
 struct MemoryHeap
@@ -864,7 +864,7 @@ void* Scaleform_Event_scalar_deleting_dtor(Event* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Event_vftable_Waitable;
     apArg1->m18 = Scaleform_Event_vftable_AcquireInterface;
-    Scaleform_WaitCondition_dtor(&apArg1->m50, apArg2);
+    Scaleform_WaitCondition_dtor(&apArg1->StateWaitCondition, apArg2);
     Scaleform_Mutex_dtor(&apArg1->m28);
     apArg1->m18 = Scaleform_AcquireInterface_vftable;
     Scaleform_Waitable_dtor(apArg1);
@@ -884,9 +884,9 @@ struct MemoryHeap;
 struct HandlerArray
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* Handlers_Data_Data; // +0x8
     uint8_t pad10[0x10];
-    unsigned char m20; // +0x20
+    unsigned char HandlersLock[0x28]; // +0x20
 };
 
 struct MemoryHeap
@@ -911,10 +911,10 @@ void Scaleform_Lock_dtor(void*, int);
 
 void* Scaleform_Waitable_HandlerArray_scalar_deleting_dtor(HandlerArray* apArg1, int apArg2)
 {
-    Scaleform_Lock_dtor(&apArg1->m20, apArg2);
-    if (apArg1->m8 != 0)
+    Scaleform_Lock_dtor(apArg1->HandlersLock, apArg2);
+    if (apArg1->Handlers_Data_Data != 0)
     {
-        Scaleform_Memory_pGlobalHeap->Free(apArg1->m8);
+        Scaleform_Memory_pGlobalHeap->Free(apArg1->Handlers_Data_Data);
     }
     if ((apArg2 & 1) != 0)
     {
@@ -951,7 +951,7 @@ struct Semaphore
     uint8_t pad20[0x8];
     unsigned char m28; // +0x28
     uint8_t pad29[0x27];
-    unsigned char m50; // +0x50
+    void* ValueWaitCondition; // +0x50
 };
 
 struct MemoryHeap
@@ -983,7 +983,7 @@ void* Scaleform_Semaphore_scalar_deleting_dtor(Semaphore* apArg1, int apArg2)
 {
     apArg1->m0 = Scaleform_Semaphore_vftable_Waitable;
     apArg1->m18 = Scaleform_Semaphore_vftable_AcquireInterface;
-    Scaleform_WaitCondition_dtor(&apArg1->m50, apArg2);
+    Scaleform_WaitCondition_dtor(&apArg1->ValueWaitCondition, apArg2);
     Scaleform_Mutex_dtor(&apArg1->m28);
     apArg1->m18 = Scaleform_AcquireInterface_vftable;
     Scaleform_Waitable_dtor(apArg1);
@@ -1005,7 +1005,7 @@ struct SemaphoreWaitableIncrement
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
-    void* m20; // +0x20
+    void* pSemaphore; // +0x20
 };
 
 struct MemoryHeap
@@ -1037,7 +1037,7 @@ void* Scaleform_SemaphoreWaitableIncrement_scalar_deleting_dtor(SemaphoreWaitabl
 {
     apArg1->m0 = Scaleform_SemaphoreWaitableIncrement_vftable_Waitable;
     apArg1->m18 = Scaleform_SemaphoreWaitableIncrement_vftable_AcquireInterface;
-    Scaleform_Waitable_RemoveWaitHandler(apArg1->m20, Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler, apArg1);
+    Scaleform_Waitable_RemoveWaitHandler(apArg1->pSemaphore, Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler, apArg1);
     apArg1->m18 = Scaleform_AcquireInterface_vftable;
     Scaleform_Waitable_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -1465,7 +1465,7 @@ void ArrayData<Waitable::HandlerStruct, AllocatorGH<Waitable::HandlerStruct, 2>,
 namespace ns_Scaleform_Waitable_CallWaitHandlers {
 struct Waitable {
     char pad00[0x10];
-    void* pTarget;
+    void* pHandlers;
     void CallWaitHandlers();
 };
 
@@ -1473,7 +1473,7 @@ void Scaleform_Waitable_HandlerArray_CallWaitHandlers(void* target);
 
 void Waitable::CallWaitHandlers()
 {
-    void* target = pTarget;
+    void* target = pHandlers;
     if (target != 0)
         Scaleform_Waitable_HandlerArray_CallWaitHandlers(target);
 }
@@ -1769,33 +1769,33 @@ namespace ns_Scaleform_Waitable_GetCallableHandlers {
 struct Waitable;
 struct HandlerArray;
 struct CallableHandlers;
-struct Object4;
+struct Scaleform_Waitable_HandlerArray;
 struct MemoryHeap;
 
 struct Waitable
 {
     uint8_t pad0[0x10];
-    HandlerArray* m10; // +0x10
+    HandlerArray* pHandlers; // +0x10
     void GetCallableHandlers(CallableHandlers* apArg2);
 };
 
 struct HandlerArray
 {
-    int m0; // +0x0
+    int RefCount; // +0x0
 };
 
 struct CallableHandlers
 {
-    Object4* m0; // +0x0
+    Scaleform_Waitable_HandlerArray* pArray; // +0x0
 };
 
-struct Object4
+struct Scaleform_Waitable_HandlerArray
 {
-    int m0; // +0x0
+    int RefCount; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* Handlers_Data_Data; // +0x8
     uint8_t pad10[0x10];
-    unsigned char m20; // +0x20
+    unsigned char HandlersLock[0x28]; // +0x20
 };
 
 struct MemoryHeap
@@ -1821,27 +1821,27 @@ void Scaleform_Lock_dtor(void*, CallableHandlers*);
 
 void Waitable::GetCallableHandlers(CallableHandlers* ph)
 {
-    void* value8 = m10;
-    if (m10 != 0)
+    void* value8 = pHandlers;
+    if (pHandlers != 0)
     {
-        void* value = m10;
-        _InterlockedExchangeAdd((long*)&m10->m0, 1);
-        void* value7 = ph->m0;
-        if (ph->m0 != 0)
+        void* value = pHandlers;
+        _InterlockedExchangeAdd((long*)&pHandlers->RefCount, 1);
+        void* value7 = ph->pArray;
+        if (ph->pArray != 0)
         {
-            Object4* value3 = ph->m0;
-            if (_InterlockedDecrement((long*)&ph->m0->m0) == 0 && value3 != 0)
+            Scaleform_Waitable_HandlerArray* value3 = ph->pArray;
+            if (_InterlockedDecrement((long*)&ph->pArray->RefCount) == 0 && value3 != 0)
             {
-                Scaleform_Lock_dtor(&value3->m20, ph);
-                if (value3->m8 != 0)
+                Scaleform_Lock_dtor(value3->HandlersLock, ph);
+                if (value3->Handlers_Data_Data != 0)
                 {
-                    Scaleform_Memory_pGlobalHeap->Free(value3->m8);
+                    Scaleform_Memory_pGlobalHeap->Free(value3->Handlers_Data_Data);
                 }
                 Scaleform_Memory_pGlobalHeap->Free(value3);
             }
             value7 = value3;
         }
-        ph->m0 = (Object4*)value;
+        ph->pArray = (Scaleform_Waitable_HandlerArray*)value;
         value8 = value;
     }
 }
@@ -1895,14 +1895,14 @@ private:
     // The queue header is not described by the shared headers; the counters the
     // state is derived from sit behind it. They are read by other threads.
     unsigned char m_queueHeader[0x18];
-    volatile int m_count;
-    volatile int m_limit;
+    volatile int MaxValue;
+    volatile int Value;
 };
 }
 
 bool Scaleform::Semaphore::IsSignaled() const
 {
-    return m_count - m_limit > 0;
+    return MaxValue - Value > 0;
 }
 }   // namespace ns_Scaleform_Semaphore_IsSignaled
 
@@ -2178,19 +2178,19 @@ struct MemoryHeap
 
 struct HandlerArray
 {
-    long refCount;
-    void* next;
+    long RefCount;
+    void* Handlers_Data_Data;
     void Release();
 };
 
 void HandlerArray::Release()
 {
-    if (_InterlockedDecrement(&refCount) != 0 || this == 0)
+    if (_InterlockedDecrement(&RefCount) != 0 || this == 0)
         return;
 
     Scaleform_Lock_dtor((uint8_t*)this + 0x20);
 
-    void* next = this->next;
+    void* next = this->Handlers_Data_Data;
     if (next != 0)
     {
         MemoryHeap* recycler = (MemoryHeap*)Scaleform_Memory_pGlobalHeap;
@@ -2275,12 +2275,12 @@ namespace Scaleform
 class Lock
 {
 public:
-    void* pDebugInfo;
-    int32_t iLockCount;
-    int32_t iRecursionCount;
-    void* hOwningThread;
-    void* hLockSemaphore;
-    uint64_t uiSpinCount;
+    void* cs_DebugInfo;
+    int32_t cs_LockCount;
+    int32_t cs_RecursionCount;
+    void* cs_OwningThread;
+    void* cs_LockSemaphore;
+    uint64_t cs_SpinCount;
 
     void DoLock() { EnterCriticalSection(this); }
     void Unlock() { LeaveCriticalSection(this); }
@@ -2337,7 +2337,7 @@ public:
     };
 
     void* pVtable;
-    int32_t iRefCount;
+    int32_t RefCount;
     HandlerArray* pHandlers;
 
     bool RemoveWaitHandler(WaitHandler handler, void* pdata);
@@ -2519,34 +2519,34 @@ struct HandlerStruct {
     uint64_t pUserData;
 };
 
-struct Object {
-    HandlerStruct* data;
-    uint64_t size;
-    uint64_t capacity;
+struct Scaleform_ArrayData {
+    HandlerStruct* Data;
+    uint64_t Size;
+    uint64_t Policy;
 };
 
-void Scaleform_ArrayDataBase_Reserve_Waitable(Object* array, Object* context, uint64_t capacity);
+void Scaleform_ArrayDataBase_Reserve_Waitable(Scaleform_ArrayData* array, Scaleform_ArrayData* context, uint64_t capacity);
 
-void Scaleform_ArrayData_Resize_Waitable(Object* array, uint64_t newSize)
+void Scaleform_ArrayData_Resize_Waitable(Scaleform_ArrayData* array, uint64_t newSize)
 {
-    uint64_t oldSize = array->size;
+    uint64_t oldSize = array->Size;
 
     if (newSize < oldSize)
     {
-        if (newSize < array->capacity / 2)
+        if (newSize < array->Policy / 2)
             Scaleform_ArrayDataBase_Reserve_Waitable(array, array, newSize);
     }
     else
     {
-        if (newSize > array->capacity)
+        if (newSize > array->Policy)
             Scaleform_ArrayDataBase_Reserve_Waitable(array, array, newSize + newSize / 4);
     }
 
-    array->size = newSize;
+    array->Size = newSize;
 
     if (newSize > oldSize)
     {
-        HandlerStruct* element = array->data + oldSize;
+        HandlerStruct* element = array->Data + oldSize;
         uint64_t count = newSize - oldSize;
         for (; count != 0; --count)
         {

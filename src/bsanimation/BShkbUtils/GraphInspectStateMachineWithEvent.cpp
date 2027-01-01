@@ -207,13 +207,13 @@ namespace BShkbUtils
     // destination state's generator and the destination state id.
     struct StateMachineActivated
     {
-        StateMachineActivated() : m_stateMachine(nullptr), m_behavior(nullptr), m_generator(nullptr), m_toStateId(-1), m_toNestedStateId(-1) {}
+        StateMachineActivated() : pStateMachine(nullptr), m_behavior(nullptr), pGeneratorActivated(nullptr), iStateIDActivated(-1), iNestedStateIDActivated(-1) {}
 
-        hkbStateMachine* m_stateMachine;
+        hkbStateMachine* pStateMachine;
         hkbBehaviorGraph* m_behavior;
-        hkbGenerator* m_generator;
-        int m_toStateId;
-        int m_toNestedStateId;
+        hkbGenerator* pGeneratorActivated;
+        int iStateIDActivated;
+        int iNestedStateIDActivated;
     };
 
     void CopyVariablesToMembersToNode(hkbNode& node, const hkbContext& context);

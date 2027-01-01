@@ -22,8 +22,8 @@ namespace BSScript {
 
 struct VDescEntry_
 {
-    BSFixedString kName;
-    uint64_t kType;
+    BSFixedString First;
+    uint64_t Second;
 };
 
 }
@@ -58,21 +58,21 @@ public:
     {
         const VDescEntry_& GetEntry(unsigned int idx) const;
         VDescEntry_* pEntries;
-        uint16_t uiParamCount;
-        uint16_t uiTotalEntries;
+        uint16_t usParamCount;
+        uint16_t usTotalEntries;
     } kDescTable;
 };
 
 inline const VDescEntry_& NativeFunctionBase::VDescTable_::GetEntry(unsigned int idx) const
 {
-    if (idx < uiTotalEntries)
+    if (idx < usTotalEntries)
         return pEntries[idx];
     if (!(BSScript_Internal_VDescTable_QEmpty_local_static_guard & 1))
     {
         BSScript_Internal_VDescTable_QEmpty_local_static_guard |= 1;
-        new (&BSScript_Internal_VDescTable_QEmpty_instance.kName) BSFixedString();
-        BSScript_Internal_VDescTable_QEmpty_instance.kType = 0;
-        *reinterpret_cast<uint32_t*>(&BSScript_Internal_VDescTable_QEmpty_instance.kType) = 0;
+        new (&BSScript_Internal_VDescTable_QEmpty_instance.First) BSFixedString();
+        BSScript_Internal_VDescTable_QEmpty_instance.Second = 0;
+        *reinterpret_cast<uint32_t*>(&BSScript_Internal_VDescTable_QEmpty_instance.Second) = 0;
         atexit(atexit_BSScript_Internal_VDescTable_QEmpty_instance);
     }
     return BSScript_Internal_VDescTable_QEmpty_instance;
@@ -81,10 +81,10 @@ inline const VDescEntry_& NativeFunctionBase::VDescTable_::GetEntry(unsigned int
 // src: PC_PDB_2019 0x14270d440
 bool NativeFunctionBase::GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString& arsVariableName) const
 {
-    const bool bValid = auiIndex < kDescTable.uiTotalEntries;
+    const bool bValid = auiIndex < kDescTable.usTotalEntries;
     if (bValid)
     {
-        arsVariableName = kDescTable.GetEntry(auiIndex).kName;
+        arsVariableName = kDescTable.GetEntry(auiIndex).First;
     }
     else
     {

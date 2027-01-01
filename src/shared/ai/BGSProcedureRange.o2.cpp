@@ -220,9 +220,9 @@ struct hknpClosestHitCollector;
 struct hknpClosestHitCollector
 {
     uint8_t pad0[0x10];
-    __m128 m10; // +0x10
-    __m128 m20; // +0x20
-    __m128 m30; // +0x30
+    __m128 m_earlyOutThreshold; // +0x10
+    __m128 m_hit_m_position; // +0x20
+    __m128 m_hit_m_normal; // +0x30
     int m_hit_m_fraction; // +0x40
     uint8_t pad44[0x4];
     int m_hit_m_queryBodyInfo_m_bodyId; // +0x48
@@ -246,11 +246,11 @@ extern __m128 g_vectorfConstants_34_m128_f32_0;
 
 int hknpClosestHitCollector_reset(hknpClosestHitCollector* apArg1)
 {
-    apArg1->m10 = g_vectorfConstants_34_m128_f32_0;
+    apArg1->m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
     apArg1->m78 = 0;
     apArg1->m_hit_m_fraction = 0x7f7fffee;
-    apArg1->m20 = _mm_setzero_ps();
-    apArg1->m30 = _mm_setzero_ps();
+    apArg1->m_hit_m_position = _mm_setzero_ps();
+    apArg1->m_hit_m_normal = _mm_setzero_ps();
     (&apArg1->m_hit_m_queryBodyInfo_m_bodyId)[0] = 0x7fffffff;
     apArg1->m_hit_m_queryBodyInfo_m_shapeKey = 0xffffffff;
     apArg1->m_hit_m_queryBodyInfo_m_shapeMaterialId = 0xffff;
@@ -2337,8 +2337,8 @@ namespace ns_atexit_fRangingRetainCurrentWaypointTimeoutSC {
 struct GameSetting
 {
     const void* dispatch;
-    uint64_t value;
-    const char* name;
+    uint64_t uValue;
+    const char* pKey;
 };
 
 struct GameSettingCollection;

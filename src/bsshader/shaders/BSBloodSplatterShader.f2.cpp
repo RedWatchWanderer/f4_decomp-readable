@@ -28,14 +28,14 @@ struct NiCamera {
     char node[0x70];
     Point m_kWorld;
     char transform[0x24];
-    Point position;
+    Point m_kWorld_m_Translate;
 };
 struct LightState {
     char settings[0x218];
     Point position;
 };
 struct ScreenPoint { float x, y, z, radius; };
-struct Query { char state[16]; int index; };
+struct Query { char state[16]; int iRenderTarget; };
 
 extern LightState* BSShaderManager_St;
 extern Point NiPoint3_ZERO;
@@ -59,7 +59,7 @@ void BSBloodSplatterShader::ComputeScreenSpaceLightLoc(NiCamera* apCamera) {
         worlddir.x = apCamera->m_kWorld.x;
         worlddir.y = apCamera->m_kWorld.y;
         worlddir.z = apCamera->m_kWorld.z;
-        Point lightvect = { loc.x - apCamera->position.x, loc.y - apCamera->position.y, loc.z - apCamera->position.z };
+        Point lightvect = { loc.x - apCamera->m_kWorld_m_Translate.x, loc.y - apCamera->m_kWorld_m_Translate.y, loc.z - apCamera->m_kWorld_m_Translate.z };
         worlddir.normalize();
         lightvect.normalize();
         BSBloodSplatterShader_fAlpha = lightvect.x * worlddir.x + lightvect.y * worlddir.y + lightvect.z * worlddir.z;
@@ -80,5 +80,5 @@ void BSBloodSplatterShader::ComputeScreenSpaceLightLoc(NiCamera* apCamera) {
             BSBloodSplatterShader_LightLoc.radius = 0.1f;
         }
     }
-    BSBloodSplatterShader_iAdaptedLightRenderTarget = ImageSpaceEffectHDR_spAdaptedLight.index >= 0 ? ImageSpaceTexture_GetRenderTarget(&ImageSpaceEffectHDR_spAdaptedLight) : 0;
+    BSBloodSplatterShader_iAdaptedLightRenderTarget = ImageSpaceEffectHDR_spAdaptedLight.iRenderTarget >= 0 ? ImageSpaceTexture_GetRenderTarget(&ImageSpaceEffectHDR_spAdaptedLight) : 0;
 }

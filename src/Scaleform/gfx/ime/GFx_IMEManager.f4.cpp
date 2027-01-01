@@ -738,7 +738,7 @@ namespace Scaleform
             __int64 CursorPosition;
             String CandidateSwfPath;
             bool IMEDisabled;
-            Hash<Movie*, Ptr<ASIMEManager> > ASIMEManagerMap;
+            Hash<Movie*, Ptr<ASIMEManager> > MovieASIMEManagerHash;
         };
 
         // src: PC_PDB_2019 0x1422e26e0

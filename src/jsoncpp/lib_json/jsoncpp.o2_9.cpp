@@ -6,13 +6,13 @@
 namespace ns_std_deque_pop_front_OurReader {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct std_deque_pop_front_OurReader_Struct
+struct std_deque_Json_OurReader_ErrorInfo
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t _Myproxy;
+    uint64_t _Map;
+    uint64_t _Mapsize;
+    uint64_t _Myoff;
+    uint64_t _Mysize;
 };
 
 struct std_deque_pop_front_OurReader_Entry
@@ -26,14 +26,14 @@ struct std_deque_pop_front_OurReader_Entry
     uint64_t unk30;
 };
 
-extern "C" void std_deque_pop_front_OurReader(std_deque_pop_front_OurReader_Struct* self)
+extern "C" void std_deque_pop_front_OurReader(std_deque_Json_OurReader_ErrorInfo* self)
 {
-    if (self->unk20 == 0)
+    if (self->_Mysize == 0)
         return;
 
-    uint64_t index = (self->unk10 - 1) & self->unk18;
+    uint64_t index = (self->_Mapsize - 1) & self->_Myoff;
     std_deque_pop_front_OurReader_Entry* entry = reinterpret_cast<std_deque_pop_front_OurReader_Entry*>(
-        reinterpret_cast<uint64_t*>(self->unk08)[index]);
+        reinterpret_cast<uint64_t*>(self->_Map)[index]);
 
     if (entry->unk30 >= 0x10)
         operator_delete_BGSAIWorldLocation(reinterpret_cast<void*>(entry->unk18));
@@ -42,12 +42,12 @@ extern "C" void std_deque_pop_front_OurReader(std_deque_pop_front_OurReader_Stru
     entry->unk28 = 0;
     *reinterpret_cast<uint8_t*>(&entry->unk18) = 0;
 
-    if (--self->unk20 == 0)
+    if (--self->_Mysize == 0)
     {
-        self->unk18 = 0;
+        self->_Myoff = 0;
         return;
     }
-    ++self->unk18;
+    ++self->_Myoff;
 }
 }   // namespace ns_std_deque_pop_front_OurReader
 
@@ -55,13 +55,13 @@ extern "C" void std_deque_pop_front_OurReader(std_deque_pop_front_OurReader_Stru
 namespace ns_std_deque_pop_front_Reader {
 extern "C" void operator_delete_BGSAIWorldLocation(void* ptr);
 
-struct std_deque_pop_front_OurReader_Struct
+struct std_deque_Json_Reader_ErrorInfo
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
+    uint64_t _Myproxy;
+    uint64_t _Map;
+    uint64_t _Mapsize;
+    uint64_t _Myoff;
+    uint64_t _Mysize;
 };
 
 struct std_deque_pop_front_OurReader_Entry
@@ -75,14 +75,14 @@ struct std_deque_pop_front_OurReader_Entry
     uint64_t unk30;
 };
 
-extern "C" void std_deque_pop_front_Reader(std_deque_pop_front_OurReader_Struct* self)
+extern "C" void std_deque_pop_front_Reader(std_deque_Json_Reader_ErrorInfo* self)
 {
-    if (self->unk20 == 0)
+    if (self->_Mysize == 0)
         return;
 
-    uint64_t index = (self->unk10 - 1) & self->unk18;
+    uint64_t index = (self->_Mapsize - 1) & self->_Myoff;
     std_deque_pop_front_OurReader_Entry* entry = reinterpret_cast<std_deque_pop_front_OurReader_Entry*>(
-        reinterpret_cast<uint64_t*>(self->unk08)[index]);
+        reinterpret_cast<uint64_t*>(self->_Map)[index]);
 
     if (entry->unk30 >= 0x10)
         operator_delete_BGSAIWorldLocation(reinterpret_cast<void*>(entry->unk18));
@@ -91,12 +91,12 @@ extern "C" void std_deque_pop_front_Reader(std_deque_pop_front_OurReader_Struct*
     entry->unk28 = 0;
     *reinterpret_cast<uint8_t*>(&entry->unk18) = 0;
 
-    if (--self->unk20 == 0)
+    if (--self->_Mysize == 0)
     {
-        self->unk18 = 0;
+        self->_Myoff = 0;
         return;
     }
-    ++self->unk18;
+    ++self->_Myoff;
 }
 }   // namespace ns_std_deque_pop_front_Reader
 
@@ -186,9 +186,9 @@ void ErrorInfoDeque::push_back(const ErrorInfo& _Val)
 
 // @f4 0x14149aa80  VC/vector:836
 struct PointerVector {
-    void** first;
-    void** last;
-    void** end;
+    void** _Myfirst;
+    void** _Mylast;
+    void** _Myend;
 };
 
 void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve(PointerVector* vector, size_t count);
@@ -196,19 +196,19 @@ void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve(Pointe
 // Appends a copy of an element, handling a source that lies inside the vector.
 void std_vector_Json_PathArgument_std_allocator_Json_PathArgument_push_back(PointerVector* vector, void** value)
 {
-    if (value < vector->last && vector->first <= value) {
-        size_t index = value - vector->first;
-        if (vector->last == vector->end)
+    if (value < vector->_Mylast && vector->_Myfirst <= value) {
+        size_t index = value - vector->_Myfirst;
+        if (vector->_Mylast == vector->_Myend)
             std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve(vector, 1);
-        void** slot = vector->last;
+        void** slot = vector->_Mylast;
         if (slot)
-            *slot = vector->first[index];
+            *slot = vector->_Myfirst[index];
     } else {
-        if (vector->last == vector->end)
+        if (vector->_Mylast == vector->_Myend)
             std_vector_Json_PathArgument_std_allocator_Json_PathArgument_Reserve(vector, 1);
-        void** slot = vector->last;
+        void** slot = vector->_Mylast;
         if (slot)
             *slot = *value;
     }
-    ++vector->last;
+    ++vector->_Mylast;
 }

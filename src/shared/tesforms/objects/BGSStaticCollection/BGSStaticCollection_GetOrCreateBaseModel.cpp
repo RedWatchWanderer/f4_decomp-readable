@@ -17,11 +17,11 @@ namespace BSResource
     {
         FileID() : uiFile(0)
         {
-            memset(cExt, 0, sizeof(cExt));
+            memset(uiExt, 0, sizeof(uiExt));
         }
 
         unsigned int uiFile;
-        char cExt[4];
+        char uiExt[4];
     };
 
     // src: PC_PDB_2019 (BSResource::ID, 12 bytes)
@@ -109,9 +109,9 @@ namespace BSResource
 
 struct ModelCreateParams
 {
-    const BGSStaticCollection* pCollection;
-    bool bMergeShapes;
-    bool bLOD;
+    const BGSStaticCollection* __this;
+    bool abMergeShapes;
+    bool abLOD;
 };
 
 extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;

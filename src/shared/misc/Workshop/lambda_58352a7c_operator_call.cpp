@@ -22,7 +22,7 @@ public:
 struct lambda_58352a7c0672e3ce445d6e4d5e18229a
 {
     bool operator()(const TESObjectREFR& arItem) const;
-    PowerUtils::PowerGrid* pGrid;
+    PowerUtils::PowerGrid* __this;
 };
 
 namespace BSCRC32
@@ -287,7 +287,7 @@ bool lambda_58352a7c0672e3ce445d6e4d5e18229a::operator()(const TESObjectREFR& ar
             {
                 const unsigned int formID = arItem.GetFormID();
                 ConnectionSet* adjacentSet = NULL;
-                if (GetAt(pGrid->AdjacencyMap, formID, adjacentSet) && adjacentSet)
+                if (GetAt(__this->AdjacencyMap, formID, adjacentSet) && adjacentSet)
                     bResult = HasNoConnector(*adjacentSet);
             }
         }

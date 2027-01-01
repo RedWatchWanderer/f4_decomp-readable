@@ -353,10 +353,10 @@ class NiTimeController;
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
 class TESForm : public BaseFormComponent {
 public:
-    TESFile** pSourceFiles;
+    TESFile** SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
-    uint16_t iInGameFormFlags;
+    uint16_t sInGameFormFlags;
     uint8_t cFormType;
     bool IsFlag14() const { return ((iFormFlags >> 14) & 1) != 0; }
 };
@@ -507,7 +507,7 @@ public:
 };
 // src: PC_PDB_2019 NiFixedString stand-in for a sequence name key
 struct SequenceName {
-    const char* pName;
+    const char* pData;
 };
 extern const SequenceName FixedStrings_strOpenString;
 extern const SequenceName FixedStrings_strCloseString;

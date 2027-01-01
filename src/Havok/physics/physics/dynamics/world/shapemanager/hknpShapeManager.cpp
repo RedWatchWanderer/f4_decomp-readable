@@ -38,7 +38,7 @@ public:
     struct ShapeInfo;
     hknpShapeManager();
     hkArray<MutableShapeInfo*> m_mutableShapeInfos;   // 00
-    hkArray<ShapeInfo*> m_freeShapeInfos;             // 10
+    hkArray<ShapeInfo*> m_freeMutableShapeInfos;             // 10
     bool m_isAnyShapeMutated;                         // 20
 };
 
@@ -62,7 +62,7 @@ private:
     hkUint32 m_flags;
     hkUint32 m_collisionFilterInfo;
     const hknpShape* m_shape;
-    hkUint8 m_shapeState[0x10];
+    hkUint8 m_aabb[0x10];
     hknpBodyId m_id;
 };
 
@@ -88,7 +88,7 @@ private:
         }
         void deinit();
 
-        hknpShapeManager* m_manager;
+        hknpShapeManager* m_shapeManager;
         const hknpShape* m_shape;
         hkArray<hknpBodyId> m_bodyIds;
     };
@@ -96,8 +96,8 @@ private:
     int findMutableShape(const hknpBody& body) const
     {
         int shapeIndex = -1;
-        for (int index = 0; index < m_mutableShapes.getSize(); ++index) {
-            if (m_mutableShapes[index]->m_shape == body.getShape()) {
+        for (int index = 0; index < m_mutableShapeInfos.getSize(); ++index) {
+            if (m_mutableShapeInfos[index]->m_shape == body.getShape()) {
                 shapeIndex = index;
                 break;
             }
@@ -105,21 +105,21 @@ private:
         return shapeIndex;
     }
 
-    hkArray<MutableShapeInfo*> m_mutableShapes;
-    hkArray<MutableShapeInfo*> m_freeMutableShapes;
+    hkArray<MutableShapeInfo*> m_mutableShapeInfos;
+    hkArray<MutableShapeInfo*> m_freeMutableShapeInfos;
 };
 
 // src: PC_PDB_2019 0x14174fe10
 void hknpShapeManager::deregisterBodyWithMutableShape(hknpBody& body)
 {
     const int shapeIndex = findMutableShape(body);
-    MutableShapeInfo* shapeInfo = m_mutableShapes[shapeIndex];
+    MutableShapeInfo* shapeInfo = m_mutableShapeInfos[shapeIndex];
     const int bodyIndex = shapeInfo->findBody(body);
     shapeInfo->m_bodyIds.removeAt(bodyIndex);
     if (shapeInfo->m_bodyIds.isEmpty()) {
         shapeInfo->deinit();
-        m_mutableShapes.removeAt(shapeIndex);
-        m_freeMutableShapes._pushBack(hkContainerHeapAllocator_s_alloc, shapeInfo);
+        m_mutableShapeInfos.removeAt(shapeIndex);
+        m_freeMutableShapeInfos._pushBack(hkContainerHeapAllocator_s_alloc, shapeInfo);
     }
 }
 }   // namespace ns_hknpShapeManager_deregisterBodyWithMutableShape
@@ -1481,9 +1481,9 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 struct MutableShapeInfo {
     void* m_shapeManager;
     void* m_shape;
-    void* data;
-    uint32_t unk18;
-    int32_t count;
+    void* m_bodyIds_m_data;
+    uint32_t m_bodyIds_m_size;
+    int32_t m_bodyIds_m_capacityAndFlags;
 };
 void hknpShapeManager_MutableShapeInfo_deinit(Owner*);
 
@@ -1492,16 +1492,16 @@ void hknpShapeManager_MutableShapeInfo_dtor(MutableShapeInfo* buffer)
     if (buffer->m_shape != 0)
         hknpShapeManager_MutableShapeInfo_deinit(reinterpret_cast<Owner*>(buffer));
 
-    int32_t count = buffer->count;
-    buffer->unk18 = 0;
+    int32_t count = buffer->m_bodyIds_m_capacityAndFlags;
+    buffer->m_bodyIds_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_bodyIds_m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_bodyIds_m_data = 0;
+    buffer->m_bodyIds_m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_dtor
 
@@ -1514,9 +1514,9 @@ struct Object3;
 struct MutableShapeInfo
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* m_shape; // +0x8
     uint8_t pad10[0x10];
-    unsigned char m20; // +0x20
+    unsigned char m_mutations; // +0x20
     void init(hknpShape* apArg2);
 };
 
@@ -1545,8 +1545,8 @@ void hkSignal0_subscribe(void*, MutableShapeInfo*, void (*)(), const char*);
 
 void MutableShapeInfo::init(hknpShape* shape)
 {
-    m8 = shape;
-    m20 = 0;
+    m_shape = shape;
+    m_mutations = 0;
     Object3* result = shape->getMutationSignals(shape);
     hkSignal1_subscribe_uchar(result, this, hknpShapeManager_MutableShapeInfo_onShapeMutated, "hknpShapeManager");
     hkSignal0_subscribe(&result->m8, this, hknpShapeManager_MutableShapeInfo_onShapeDestroyed, "hknpShapeManager");
@@ -1557,8 +1557,8 @@ void MutableShapeInfo::init(hknpShape* shape)
 namespace ns_hknpShapeManager_MutableShapeInfo_deinit {
 struct MutableShapeInfo
 {
-    uint64_t unk00;
-    void* unk08;
+    uint64_t m_shapeManager;
+    void* m_shape;
     void deinit();
 };
 
@@ -1582,12 +1582,12 @@ void hkSignal0_unsubscribe(void* target, void* out, void* owner, void* callback)
 
 void MutableShapeInfo::deinit()
 {
-    hknpShape* target = (hknpShape*)unk08;
+    hknpShape* target = (hknpShape*)m_shape;
     void* result = target->getMutationSignals();
     uint8_t local[8];
     hkSignal1_unsubscribe_uchar(result, local, this, &hknpShapeManager_MutableShapeInfo_onShapeMutated_address);
     hkSignal0_unsubscribe((uint8_t*)result + 8, local, this, &hknpShapeManager_MutableShapeInfo_onShapeDestroyed);
-    unk08 = 0;
+    m_shape = 0;
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_deinit
 
@@ -1601,20 +1601,20 @@ public:
     {
         void hknpShapeManager_MutableShapeInfo_onShapeMutated(unsigned char changedFlags);
 
-        hknpShapeManager* m_manager;        // 0x00
-        uint64_t unk08, unk10, unk18;
-        hkFlags<ChangeFlags, hkUint8> m_changedFlags;       // 0x20
+        hknpShapeManager* m_shapeManager;        // 0x00
+        uint64_t m_shape, m_bodyIds_m_data, unk18;
+        hkFlags<ChangeFlags, hkUint8> m_mutations;       // 0x20
     };
 
-    uint64_t unk00, unk08, unk10, unk18;
-    bool m_shapesChanged;                 // 0x20
+    uint64_t m_mutableShapeInfos_m_data, unk08, m_freeMutableShapeInfos_m_data, unk18;
+    bool m_isAnyShapeMutated;                 // 0x20
 };
 
 // Subscribed to the change signal of the shape by init: collects the changes and tells the manager.
 void hknpShapeManager::MutableShapeInfo::hknpShapeManager_MutableShapeInfo_onShapeMutated(unsigned char mutationFlags)
 {
-    m_changedFlags.orWith(mutationFlags);
-    m_manager->m_shapesChanged = true;
+    m_mutations.orWith(mutationFlags);
+    m_shapeManager->m_isAnyShapeMutated = true;
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_onShapeMutated
 
@@ -1625,7 +1625,7 @@ struct hknpShapeManager;
 
 struct MutableShapeInfo
 {
-    hknpShapeManager* m0; // +0x0
+    hknpShapeManager* m_shapeManager; // +0x0
     void* onShapeDestroyed();
 };
 
@@ -1640,8 +1640,8 @@ void hknpShapeManager_MutableShapeInfo_deinit(void*);
 void*MutableShapeInfo::onShapeDestroyed()
 {
     hknpShapeManager_MutableShapeInfo_deinit(this);
-    void* value = m0;
-    m0->m_isAnyShapeMutated = 1;
+    void* value = m_shapeManager;
+    m_shapeManager->m_isAnyShapeMutated = 1;
     return value;
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_onShapeDestroyed
@@ -2204,18 +2204,18 @@ template class hkSignal0::MemberSlot<hknpShapeManager::MutableShapeInfo,
 
 // @f4 0x141750b20  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_clear {
-struct Object;
+struct hkArrayBase_hknpShapeManager_MutableShapeInfo_ptr;
 
-struct Object
+struct hkArrayBase_hknpShapeManager_MutableShapeInfo_ptr
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_size; // +0x8
 };
 
 
-void hkArrayBase_hknpShapeManager_MutableShapeInfo_clear(Object* apArg1)
+void hkArrayBase_hknpShapeManager_MutableShapeInfo_clear(hkArrayBase_hknpShapeManager_MutableShapeInfo_ptr* apArg1)
 {
-    apArg1->m8 = 0;
+    apArg1->m_size = 0;
 }
 }   // namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_clear
 
@@ -2224,13 +2224,13 @@ namespace ns_hkFlags_hknpShapeSignals_MutationFlagsEnum_unsigned_char_clear {
 // src: PC_PDB_2019 0x141750b30  hkFlags<hknpShapeSignals::MutationFlagsEnum,unsigned char>::clear
 struct hkFlags
 {
-    uint8_t flags;            // 0x00
+    uint8_t m_storage;            // 0x00
     void clear();
 };
 
 void hkFlags::clear()
 {
-    flags = 0;
+    m_storage = 0;
 }
 }   // namespace ns_hkFlags_hknpShapeSignals_MutationFlagsEnum_unsigned_char_clear
 
@@ -2267,13 +2267,13 @@ template struct hkArray<Elem>;
 
 // @f4 0x141750bd0  Havok/common/base/types/hkSignalSlots.hxx:61
 namespace ns_hkSignal1_MemberSlot_matchMethod_uchar {
-struct Object;
+struct hkSignal1_MemberSlot;
 struct Object2;
 
-struct Object
+struct hkSignal1_MemberSlot
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_method; // +0x18
 };
 
 struct Object2
@@ -2282,11 +2282,11 @@ struct Object2
 };
 
 
-int hkSignal1_MemberSlot_matchMethod_uchar(Object* apArg1, Object2* methodData, int methodLength)
+int hkSignal1_MemberSlot_matchMethod_uchar(hkSignal1_MemberSlot* apArg1, Object2* methodData, int methodLength)
 {
     if (methodLength == 8)
     {
-        if (methodData->m0 == apArg1->m18)
+        if (methodData->m0 == apArg1->m_method)
         {
             return 1;
         }
@@ -2297,13 +2297,13 @@ int hkSignal1_MemberSlot_matchMethod_uchar(Object* apArg1, Object2* methodData, 
 
 // @f4 0x141750bf0  Havok/common/base/types/hkSignalSlots.hxx:61
 namespace ns_hkSignal0_MemberSlot_matchMethod {
-struct Object;
+struct hkSignal0_MemberSlot;
 struct Object2;
 
-struct Object
+struct hkSignal0_MemberSlot
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_method; // +0x18
 };
 
 struct Object2
@@ -2312,11 +2312,11 @@ struct Object2
 };
 
 
-int hkSignal0_MemberSlot_matchMethod(Object* apArg1, Object2* methodData, int methodLength)
+int hkSignal0_MemberSlot_matchMethod(hkSignal0_MemberSlot* apArg1, Object2* methodData, int methodLength)
 {
     if (methodLength == 8)
     {
-        if (methodData->m0 == apArg1->m18)
+        if (methodData->m0 == apArg1->m_method)
         {
             return 1;
         }
@@ -2330,14 +2330,14 @@ namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_popBack {
 // src: PC_PDB_2019 0x141750c10  void hkArrayBase<hknpShapeManager::MutableShapeInfo*>::popBack(int numToRemove)
 struct hkArrayBase
 {
-    void** vtbl;              // 0x00
-    int size;                 // 0x08
+    void** m_data;              // 0x00
+    int m_size;                 // 0x08
     void popBack(int numToRemove);
 };
 
 void hkArrayBase::popBack(int numToRemove)
 {
-    size -= numToRemove;
+    m_size -= numToRemove;
 }
 }   // namespace ns_hkArrayBase_hknpShapeManager_MutableShapeInfo_popBack
 

@@ -103,7 +103,7 @@ public:
 // A named node of the tree of display objects reported to the profiler.
 class __declspec(novtable) AmpMovieObjectDesc : public AmpMovieObjectDescTable {
 public:
-    StringLH Name;
+    StringLH Description;
     ArrayLH<Ptr<AmpMovieObjectDesc> > Children;
 };
 
@@ -175,7 +175,7 @@ AmpMovieObjectDesc* MovieRoot::GetDisplayObjectsTree(MemoryHeap* heap) const
     DisplayObjContainer* root = pMovieImpl->pMainMovie;
     if (root) {
         rootDesc = new (heap) AmpMovieObjectDesc();
-        rootDesc->Name = root->GetName().ToCStr();
+        rootDesc->Description = root->GetName().ToCStr();
         root->GetChildDescTree(rootDesc, heap);
     }
     return rootDesc;

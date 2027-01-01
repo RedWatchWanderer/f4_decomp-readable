@@ -44,19 +44,19 @@ public:
 
 template <class T> class NiPointer {
 public:
-  T *ptr;
-  NiPointer() throw() : ptr(0) {}
+  T *m_pObject;
+  NiPointer() throw() : m_pObject(0) {}
 
   ~NiPointer() throw() {
-    if (ptr)
-      ptr->Release();
+    if (m_pObject)
+      m_pObject->Release();
   }
   void Set(T *const &value) throw() {
-    T *old = ptr;
+    T *old = m_pObject;
     if (old != value) {
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      m_pObject = value;
       if (old)
         old->Release();
     }
@@ -96,13 +96,13 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
         handle.value = 0;
         out.Set(0);
       }
     } else
       out.Set(0);
-    return out.ptr != 0;
+    return out.m_pObject != 0;
   }
 
 };
@@ -162,7 +162,7 @@ void BGSScene::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
         NiPointer<TESObjectREFR> target;
         ObjectHandle handle(hTargetRef);
         BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>::GetSmartPointer(handle, target);
-        apSaveGameBuffer->SaveFormID(target.ptr, 0);
+        apSaveGameBuffer->SaveFormID(target.m_pObject, 0);
     }
     apSaveGameBuffer->SaveData(&bShouldNotRotateToTrack, sizeof(bShouldNotRotateToTrack));
 }

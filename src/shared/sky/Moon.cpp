@@ -20,12 +20,12 @@ extern "C" uint32_t Moon_eCurrentPhase;
 
 struct Cls {
     uint8_t unk00[0x40];
-    uint8_t* ptr40;
+    uint8_t* pCurrentClimate;
 };
 
 extern "C" bool Moon_UpdatePhase(Cls* self)
 {
-    uint8_t* rax = self->ptr40;
+    uint8_t* rax = self->pCurrentClimate;
     if (rax != nullptr) {
         uint8_t cl = rax[0x85];
         if ((cl & 0x3f) != 0) {
@@ -64,11 +64,11 @@ struct MoonSurface {
 };
 enum MoonPhase { Full, ThreeWaning, HalfWaning, OneWaning, NewMoon, OneWaxing, HalfWaxing, ThreeWaxing };
 
-struct PhasePath {
+struct BSStringT_char_1 {
     void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(const char*, ...) throw();
-    PhasePath() : text(0), length(0), capacity(0) {}
-    char* text;
-    unsigned short length, capacity;
+    BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
+    char* pString;
+    unsigned short sLen, sMaxLen;
 };
 extern const char Moon_vftable;
 struct SkyObject;
@@ -80,18 +80,18 @@ struct SkyObject {
         SkyObject_ctor(this);
         dispatch = derivedDispatch;
     }
-    NiNode* skyNode;
+    NiNode* spRoot;
 };
 // src: RTTI Moon
 struct Moon : SkyObject {
     Moon(const char* name,
     float angleFadeStart, float angleFadeEnd, float shadowEarlyFade, float speed, float zOffset, unsigned size) throw();
 
-    MoonSurface moonNode;
+    MoonSurface spMoonBaseNode;
     MoonSurface surfaces[4];
-    PhasePath phases[8];
-    float angleFadeStart, angleFadeEnd, shadowEarlyFade, speed, zOffset;
-    unsigned size, currentPhase;
+    BSStringT_char_1 strTextures[8];
+    float fAngleFadeStart, fAngleFadeEnd, fAngleShadowEarlyFade, fSpeed, fZOffset;
+    unsigned iSize, eUpdateMoonTexture;
 };
 extern __declspec(thread) unsigned etMemContextS;
 struct MoonMemoryScope {
@@ -105,25 +105,25 @@ Moon::Moon(const char* apMoonName,
     : SkyObject(&Moon_vftable)
 {
     MoonMemoryScope scope;
-    phases[NewMoon].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "new");
-    phases[OneWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "one_wan");
-    phases[OneWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "one_wax");
-    phases[HalfWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "half_wan");
-    phases[HalfWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "half_wax");
-    phases[ThreeWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "three_wan");
-    phases[ThreeWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "three_wax");
-    phases[Full].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "full");
-    this->angleFadeStart = afAngleFadeStart;
-    this->angleFadeEnd = afAngleFadeEnd;
-    this->shadowEarlyFade = afAngleShadowEarlyFade;
-    this->speed = afSpeed;
-    this->zOffset = afZOffset;
-    this->size = aiSize;
+    strTextures[NewMoon].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "new");
+    strTextures[OneWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "one_wan");
+    strTextures[OneWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "one_wax");
+    strTextures[HalfWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "half_wan");
+    strTextures[HalfWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "half_wax");
+    strTextures[ThreeWaning].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "three_wan");
+    strTextures[ThreeWaxing].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "three_wax");
+    strTextures[Full].BSStringT_char_1_DynamicMemoryManagementPol_SPrintF("Data/Textures/Sky/%s_%s.dds", apMoonName, "full");
+    this->fAngleFadeStart = afAngleFadeStart;
+    this->fAngleFadeEnd = afAngleFadeEnd;
+    this->fAngleShadowEarlyFade = afAngleShadowEarlyFade;
+    this->fSpeed = afSpeed;
+    this->fZOffset = afZOffset;
+    this->iSize = aiSize;
     surfaces[0].reset();
     surfaces[1].reset();
     surfaces[2].reset();
     surfaces[3].reset();
-    currentPhase = 0;
+    eUpdateMoonTexture = 0;
 }
 }   // namespace ns_Moon_ctor
 
@@ -185,7 +185,7 @@ struct Object6
     virtual void* DeleteThis();
     int m_uiRefCount;
     uint8_t padc[0x1c];
-    Object7* m28;
+    Object7* m_pkParent;
 };
 
 struct Object7
@@ -258,7 +258,7 @@ struct NiBillboardNode
 {
     virtual void vf0();
     virtual void DeleteThis();
-    int m8;
+    int m_uiRefCount;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -308,9 +308,9 @@ void Moon_dtor(Moon* apThis)
             value7->DeleteThis();
         }
     }
-    if (apThis->spRoot_m_pObject->m28 != 0)
+    if (apThis->spRoot_m_pObject->m_pkParent != 0)
     {
-        apThis->spRoot_m_pObject->m28->DetachChild(apThis->spRoot_m_pObject);
+        apThis->spRoot_m_pObject->m_pkParent->DetachChild(apThis->spRoot_m_pObject);
     }
     if (apThis->spRoot_m_pObject != 0)
     {
@@ -374,7 +374,7 @@ void Moon_dtor(Moon* apThis)
     if (apThis->spMoonBaseNode_m_pObject != 0)
     {
         NiBillboardNode* value29 = apThis->spMoonBaseNode_m_pObject;
-        if (_InterlockedDecrement((long*)&apThis->spMoonBaseNode_m_pObject->m8) == 0)
+        if (_InterlockedDecrement((long*)&apThis->spMoonBaseNode_m_pObject->m_uiRefCount) == 0)
         {
             value29->DeleteThis();
         }
@@ -515,10 +515,10 @@ namespace ns_Moon_lambda_1e0d3821_operator_call {
 // dispatcher's sink, then reports success.
 
 struct Record {
-    uint32_t field_00;
-    uint32_t field_04;
-    uint32_t field_08;
-    volatile uint32_t flags;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
+    volatile uint32_t Ctrl;
 };
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
@@ -528,10 +528,10 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(DispatchSink* sink, Record
 bool Moon_lambda_1e0d3821_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
-    uint32_t kind = record->flags & 0x70000000;
+    uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
         BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(&dispatcher->sink, record);
-        record->flags;
+        record->Ctrl;
     }
     return true;
 }
@@ -589,7 +589,7 @@ struct NiBillboardNode
 {
 	void** pVtable;
 	char pad08[0x138];
-	unsigned short u140;
+	unsigned short m_uFlags;
 };
 
 extern void* NiBillboardNode_vftable[];
@@ -599,7 +599,7 @@ NiBillboardNode* NiBillboardNode_ctor(NiBillboardNode* apThis)
 {
 	NiNode_ctor(apThis, 0);
 	apThis->pVtable = NiBillboardNode_vftable;
-	apThis->u140 = 1;
+	apThis->m_uFlags = 1;
 	return apThis;
 }
 }   // namespace ns_NiBillboardNode_ctor
@@ -615,21 +615,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_NiAlphaProperty {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAlphaProperty_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_NiAlphaProperty* NiPointer_NiAlphaProperty_operator_assign(NiPointer_NiAlphaProperty* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -652,21 +652,21 @@ struct NiRefObject {
     long m_uiRefCount;                       // 0x08
 };
 
-struct RefCell42a {
-    NiRefObject* held;              // 0x00
+struct NiPointer_NiBillboardNode {
+    NiRefObject* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiBillboardNode_operator_assign(RefCell42a* self, NiRefObject* apObject)
+NiPointer_NiBillboardNode* NiPointer_NiBillboardNode_operator_assign(NiPointer_NiBillboardNode* self, NiRefObject* apObject)
 {
-    NiRefObject* ptmp = self->held;
+    NiRefObject* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
             _InterlockedIncrement(&apObject->m_uiRefCount);
         }
-        self->held = apObject;
+        self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
                 ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
@@ -740,25 +740,25 @@ const NiRTTI* NiBillboardNode::GetRTTI() const
 // @f4 0x140648a40  shared/sky/Sky.h:449
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
+    uint64_t spRoot;
+    uint64_t spMoonsRoot;
+    uint64_t spAuroraRoot;
+    uint64_t hAurora3d;
+    uint64_t pExtLightingOverride;
     uint64_t unk30;
     uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    void* unk78;
+    uint64_t pCurrentClimate;
+    uint64_t pCurrentWeather;
+    uint64_t pLastWeather;
+    uint64_t pDefaultWeather;
+    uint64_t pOverrideWeather;
+    uint64_t pCurrentRegion;
+    uint64_t pAtmosphere;
+    void* pStars;
 };
 
 void* Sky_GetStars(UnkObject* self) {
-    return self->unk78;
+    return self->pStars;
 }
 
 // @f4 0x140648a50  shared/sky/Sky.h:706
@@ -800,9 +800,9 @@ extern float Sky_GetSunriseEnd_fcache;  // cached level
 struct LevelOwner
 {
     uint8_t header[0x40];
-    LevelSource* source;  // 0x40
+    LevelSource* pCurrentClimate;  // 0x40
     uint8_t pad48[0x34c];
-    uint32_t flags;       // 0x394
+    uint32_t uiFlags;       // 0x394
 
     float Sky_GetSunriseEnd();
 };
@@ -810,10 +810,10 @@ struct LevelOwner
 // Returns the cached level, refreshing it from the source when it is stale.
 float LevelOwner::Sky_GetSunriseEnd()
 {
-    if ((flags & 0x400) && source)
+    if ((uiFlags & 0x400) && pCurrentClimate)
     {
-        Sky_GetSunriseEnd_fcache = source->level * 0.16666667f;
-        flags &= ~0x400u;
+        Sky_GetSunriseEnd_fcache = pCurrentClimate->level * 0.16666667f;
+        uiFlags &= ~0x400u;
     }
     return Sky_GetSunriseEnd_fcache;
 }
@@ -830,9 +830,9 @@ struct LevelSettings
 struct SettingsOwner
 {
     uint8_t headerData[0x40];
-    LevelSettings* settings;  // 0x40
+    LevelSettings* pCurrentClimate;  // 0x40
     uint8_t pad48[0x34c];
-    uint32_t flags;           // 0x394
+    uint32_t uiFlags;           // 0x394
 };
 
 extern float Sky_GetSunsetBegin_fcache;
@@ -840,10 +840,10 @@ extern float Sky_GetSunsetBegin_fcache;
 // Returns the cached level scale, recomputing it (level / 6) when marked dirty.
 float Sky_GetSunsetBegin(SettingsOwner* owner)
 {
-    if ((owner->flags & 0x800) && owner->settings)
+    if ((owner->uiFlags & 0x800) && owner->pCurrentClimate)
     {
-        Sky_GetSunsetBegin_fcache = owner->settings->level * (1.0f / 6.0f);
-        owner->flags &= ~0x800u;
+        Sky_GetSunsetBegin_fcache = owner->pCurrentClimate->level * (1.0f / 6.0f);
+        owner->uiFlags &= ~0x800u;
     }
     return Sky_GetSunsetBegin_fcache;
 }
@@ -853,21 +853,21 @@ namespace ns_Sky_GetSunsetEnd {
 extern float Sky_GetSunsetEnd_fcache;
 
 // src: RTTI
-struct ActorState
+struct Sky
 {
     uint8_t unk00[0x40];
-    uint8_t* unk40;
+    uint8_t* pCurrentClimate;
     uint8_t unk48[0x394 - 0x48];
-    uint32_t flags;
+    uint32_t uiFlags;
 };
 
-float Sky_GetSunsetEnd(ActorState* state)
+float Sky_GetSunsetEnd(Sky* state)
 {
-    if ((state->flags & 0x1000) != 0 && state->unk40 != 0)
+    if ((state->uiFlags & 0x1000) != 0 && state->pCurrentClimate != 0)
     {
-        uint8_t value = state->unk40[0x83];
+        uint8_t value = state->pCurrentClimate[0x83];
         Sky_GetSunsetEnd_fcache = (float)(int)value * 0.16666667f;
-        state->flags &= 0xffffefff;
+        state->uiFlags &= 0xffffefff;
     }
     return Sky_GetSunsetEnd_fcache;
 }
@@ -896,14 +896,14 @@ uint8_t TESClimate_GetTransTime_Object::TESClimate_GetTransTime(int32_t index) c
 struct UnkFloatSource
 {
     void* vtable;      // 00
-    uint64_t unk08;    // 08
-    uint64_t unk10;    // 10
-    float unk18;       // 18
+    uint64_t spRoot;    // 08
+    uint64_t spStars;    // 10
+    float fAlpha;       // 18
 };
 
 float Stars_GetVisibility(UnkFloatSource* self)
 {
-    return self->unk18;
+    return self->fAlpha;
 }
 
 // @f4 0x140648bc0  shared/sky/Sun.h:113
@@ -940,7 +940,7 @@ public:
     virtual void Unk00();
     virtual void DeleteThis();  // 08
 
-        volatile long refCount;  // 08
+        volatile long m_uiRefCount;  // 08
 };
 
 struct Object {
@@ -951,7 +951,7 @@ struct Object {
 
 void Object::NiPointer_NiBillboardNode_Release(NiBillboardNode* apObject)
 {
-    if (apObject && _InterlockedDecrement(&apObject->refCount) == 0) {
+    if (apObject && _InterlockedDecrement(&apObject->m_uiRefCount) == 0) {
         apObject->DeleteThis();
     }
 }
@@ -978,12 +978,12 @@ class BitFieldMerge
 public:
     BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
-    unsigned short m_field;   // +0x00
+    unsigned short Flags;   // +0x00
 };
 
 BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
-    m_field = (unsigned short)((m_field & ~aMask) | (aVal << aPos));
+    Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
     return this;
 }
 
@@ -1039,10 +1039,10 @@ void NiAlphaProperty::NiAlphaProperty_SetNoSorter(bool bNoSort)
 // @f4 0x140648cc0  bsshader/shaders/BSSkyShaderProperty.h:79
 struct Obj {
     char m_pad[0xa8];
-    int m_value;
+    int SkyObjectType;
 };
 
-void BSSkyShaderProperty_SetSkyObjectType(Obj* self, int type) { self->m_value = type; }
+void BSSkyShaderProperty_SetSkyObjectType(Obj* self, int type) { self->SkyObjectType = type; }
 
 // @f4 0x1429da370  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Moon[];

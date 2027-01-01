@@ -419,7 +419,7 @@ public:
         Listener() : Priority(0) {}
 
         int Priority;
-        Value mValue;
+        Value mFunction;
     };
 };
 } }

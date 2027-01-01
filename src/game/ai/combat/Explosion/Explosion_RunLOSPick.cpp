@@ -92,17 +92,17 @@ public:
     bool PickObject(bhkPickData& arPickData);
     uint64_t uiUnknown00;
     uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-    uint64_t uiUnknown18;
+    uint64_t spTaskQueue;
+    uint64_t StepListenerA_pBuffer;
     uint64_t uiUnknown20;
     uint64_t uiUnknown28;
-    uint64_t uiUnknown30;
-    uint64_t uiUnknown38;
-    uint64_t uiUnknown40;
-    uint64_t uiUnknown48;
+    uint64_t spBehaviorInterface;
+    uint64_t CharProxyManagerLock;
+    uint64_t CharRigidBodyManagerLock;
+    uint64_t StepListenerALock;
     uint64_t uiUnknown50;
     uint64_t uiUnknown58;
-    hknpBSWorld* pWorld;   // 0x60
+    hknpBSWorld* spWorldNP;   // 0x60
 };
 
 struct hknpRayCastQueryResult
@@ -129,7 +129,7 @@ public:
 class hknpClosestHitCollector : public hknpCollisionQueryCollector
 {
 public:
-    hknpRayCastQueryResult m_closestHit;   // 0x20
+    hknpRayCastQueryResult m_hit;   // 0x20
     bool m_hasHit;                         // 0x80
 };
 
@@ -146,25 +146,25 @@ class bhkPickData
 {
 public:
     bhkPickData(CFilter aFilter, const NiPoint3A& arStart, const NiPoint3A& arEnd);
-    ~bhkPickData() { if (spResult) spResult->removeReference(); }
+    ~bhkPickData() { if (spCastWorld) spCastWorld->removeReference(); }
     float GetHitFraction(const hknpRayCastQueryResult& arResult) const;
     NiAVObject* GetNiAVObject(const hknpRayCastQueryResult& arResult) const;
 
     hkVector4f vStart;                            // 0x00
     hkVector4f vEnd;                              // 0x10
-    hkVector4f vUnknown20;                        // 0x20
-    hkVector4f vUnknown30;                        // 0x30
-    hkVector4f vUnknown40;                        // 0x40
+    hkVector4f npCastQuery_m_ray_m_origin;                        // 0x20
+    hkVector4f npCastQuery_m_ray_m_direction;                        // 0x30
+    hkVector4f npCastQuery_m_ray_m_invDirection;                        // 0x40
     hkVector4f vUnknown50;                        // 0x50
-    hkVector4f vUnknown60;                        // 0x60
-    hkVector4f vUnknown70;                        // 0x70
+    hkVector4f npResult_m_position;                        // 0x60
+    hkVector4f npResult_m_normal;                        // 0x70
     hkVector4f vUnknown80;                        // 0x80
     hkVector4f vUnknown90;                        // 0x90
     hkVector4f vUnknownA0;                        // 0xa0
     hkVector4f vUnknownB0;                        // 0xb0
-    hkReferencedObject* spResult;                 // 0xc0
-    uint64_t uiPickFlags;                         // 0xc8
-    hknpCollisionQueryCollector* pCollector;      // 0xd0
+    hkReferencedObject* spCastWorld;                 // 0xc0
+    uint64_t CustomCollideLayers;                         // 0xc8
+    hknpCollisionQueryCollector* pnpCollector;      // 0xd0
     int eCollectorType;                           // 0xd8
 };
 
@@ -248,17 +248,17 @@ bool Explosion::RunLOSPick(const Explosion* apExplosion, const NiPoint3A& aLocat
             __declspec(align(16)) NiPoint3A length;
             SetQuad(length, _mm_sub_ps(vToTarget, vStart));
             bhkPickData pd(filter, start, location);
-            ExplosionClosestHitCollector collector(apExplosion, *pWorld->pWorld);
+            ExplosionClosestHitCollector collector(apExplosion, *pWorld->spWorldNP);
             hknpCollisionQueryCollector* pCollector = &collector;
-            pd.pCollector = pCollector;
+            pd.pnpCollector = pCollector;
             pd.eCollectorType = bhkPickData_COLLECTOR_TYPE::CLOSEST_HIT;
-            pd.uiPickFlags = 0x20026216;
+            pd.CustomCollideLayers = 0x20026216;
             pWorld->PickObject(pd);
 
             bool bClear = true;
             for (int i = 0; bClear && i < (pCollector->hasHit() == true ? 1 : 0); ++i)
             {
-                const hknpRayCastQueryResult& hit = (&collector.m_closestHit)[i];
+                const hknpRayCastQueryResult& hit = (&collector.m_hit)[i];
                 __declspec(align(16)) NiPoint3A hitOffset;
                 SetQuad(hitOffset, _mm_mul_ps(_mm_set1_ps(pd.GetHitFraction(hit)), Quad(length)));
                 if (arImpactNormal.z >= -0.98

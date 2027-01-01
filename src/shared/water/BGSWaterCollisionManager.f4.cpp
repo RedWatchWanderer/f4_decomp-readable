@@ -96,11 +96,11 @@ public:
     const void* const* keywordFormBaseVtable;
     const void* const* actorValueOwnerVtable;
     // BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-    BSSpinLock actorValueSourceLock;
-    Unknown_Array<void*> actorValueSinks;
-    Unknown_Array<void*> actorValuePendingRegisters;
-    Unknown_Array<void*> actorValuePendingUnregisters;
-    int8_t actorValueNotifying;
+    BSSpinLock mLock;
+    Unknown_Array<void*> pSinksA;
+    Unknown_Array<void*> pPendingRegistersA;
+    Unknown_Array<void*> pPendingUnregistersA;
+    int8_t cNotifying;
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
     LOADED_REF_DATA* pLoadedData;
@@ -479,7 +479,7 @@ public:
         RefInWater(ObjectRefHandle& arRef, hknpBodyId aBodyId, bool abCamera);
         bool AddIfNew(hknpBodyId aBodyId, bool abCamera);
 
-        BSTArray<hknpBodyId, BSTArrayHeapAllocator> BodyA;   // 0x00: the reference's bodies in the water
+        BSTArray<hknpBodyId, BSTArrayHeapAllocator> BodyIdA;   // 0x00: the reference's bodies in the water
         ObjectRefHandle                             hRef;    // 0x18
     };
 
@@ -677,12 +677,12 @@ class bhkWorld;
 class hknpBSWorld {
 public:
     char worldState[0x6d0];
-    bhkWorld* pOwner;
+    bhkWorld* m_userData;
 };
 class bhkWorld {
 public:
     char worldState[0x60];
-    hknpBSWorld* world;
+    hknpBSWorld* spWorldNP;
 };
 
 extern void hknpBSWorld_markForWrite(hknpBSWorld const* self);
@@ -696,7 +696,7 @@ struct WorldLock {
     WorldLock(bhkWorld* owner) : mode(Write)
     {
         if (!bhkAutoWorldMark_UseEmptyMarks) {
-            world = owner ? owner->world : 0;
+            world = owner ? owner->spWorldNP : 0;
             if (world)
                 hknpBSWorld_markForWrite(world);
         } else {
@@ -799,7 +799,7 @@ public:
     hknpBodyId GetBodyId() const;
 
     VTable* vtable;
-    long refCount;
+    long m_uiRefCount;
     char objectState[0x24];
 };
 
@@ -850,16 +850,16 @@ BGSWaterCollisionManager::AutoWater::AutoWater(const hkAabb& arAabb, bhkWorld& a
     bhkNPCollisionObject* object = new bhkNPCollisionObject(0,*psystem);
     bhkNPCollisionObject* previous = spColObj;
     if (previous != object) {
-        if (object) _InterlockedIncrement(&object->refCount);
+        if (object) _InterlockedIncrement(&object->m_uiRefCount);
         spColObj = object;
         if (previous) {
-            unsigned count = _InterlockedDecrement(&previous->refCount);
+            unsigned count = _InterlockedDecrement(&previous->m_uiRefCount);
             if (!count) previous->vtable->DeleteThis(previous);
         }
     }
     spColObj->vtable->SetWorld(spColObj, &arPhysicsWorld);
     WorldLock lock(&arPhysicsWorld);
-    hknpBSWorld* world = arPhysicsWorld.world;
+    hknpBSWorld* world = arPhysicsWorld.spWorldNP;
     hkSignal2_subscribe_AutoWater(&hknpWorld_getEventSignal_hknpBodyId(world,hknpEventType::TRIGGER,spColObj->GetBodyId()),this,&BGSWaterUpdateI::onTriggerEvent,"AutoWater");
 }
 }   // namespace ns_BGSWaterCollisionManager_AutoWater_ctor
@@ -980,7 +980,7 @@ class bhkWorld
 {
 public:
     hkUint8 pad00[0x60];
-    hknpBSWorld* pWorld;   // 60
+    hknpBSWorld* spWorldNP;   // 60
 };
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
@@ -1043,9 +1043,9 @@ public:
 class TESBoundObject;
 struct OBJ_REFR
 {
-    NiPoint3A angle;                   // 00
-    NiPoint3A location;                // 10
-    TESBoundObject* objectReference;             // 20
+    NiPoint3A Angle;                   // 00
+    NiPoint3A Location;                // 10
+    TESBoundObject* pObjectReference;             // 20
 };
 
 class TESObjectREFR : public TESForm
@@ -1078,9 +1078,9 @@ namespace BSCurrent
     public:
         Point(const __m128& arPosition, const __m128& arLinVel, const __m128& arAngVel);
 
-        __m128 kPosition;              // 00
-        hkVector4f kLinVel;            // 10
-        hkVector4f kAngVel;            // 20
+        __m128 Position;              // 00
+        hkVector4f FinalLinear;            // 10
+        hkVector4f FinalAngular;            // 20
     };
 
     class ActionArray
@@ -1118,7 +1118,7 @@ namespace BGSWaterCollisionManager
 // src: PC_PDB_2019 0x1407d9070
 void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* apRef, hknpBodyId aBodyId, const BSCurrent::ActionArray& arCurrents)
 {
-    hknpBSWorld* pphysicsWorld = apRef->pParentCell->GetHavokWorld()->pWorld;
+    hknpBSWorld* pphysicsWorld = apRef->pParentCell->GetHavokWorld()->spWorldNP;
     const hknpBody& body = pphysicsWorld->getBody(aBodyId);
     const hknpMaterialLibrary* pMaterials = pphysicsWorld->getMaterialLibrary();
     const bool bchar = (body.m_collisionFilterInfo & 0x7f) == 30;
@@ -1142,7 +1142,7 @@ void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* ap
     else
     {
         linVel = hkVector4f::getZero();
-        hkpos.m_quad = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&apRef->data.location.x), vBS2HkScaleSC_BGSWaterCollisionManager), DirectX::g_XMMask3.v);
+        hkpos.m_quad = _mm_and_ps(_mm_mul_ps(_mm_load_ps(&apRef->data.Location.x), vBS2HkScaleSC_BGSWaterCollisionManager), DirectX::g_XMMask3.v);
         hkangVel = linVel;
         mass = hkSimdFloat32(1.0f);
     }
@@ -1153,15 +1153,15 @@ void BGSWaterCollisionManager::ApplyCurrent(float afDeltaTime, TESObjectREFR* ap
     BSCurrent::Point myPoint(hkpos.m_quad, hklinPoint.m_quad, angVel.m_quad);
     if (arCurrents.Do(myPoint))
     {
-        const hkVector4f linVel2 = myPoint.kLinVel;
-        const hkVector4f hkangPoint = myPoint.kAngVel;
+        const hkVector4f linVel2 = myPoint.FinalLinear;
+        const hkVector4f hkangPoint = myPoint.FinalAngular;
         if (bchar)
         {
             apRef->ApplyCurrent(afDeltaTime, linVel2, hkangPoint);
         }
         else
         {
-            hknpBSWorld* pImpulseWorld = apRef->pParentCell->GetHavokWorld()->pWorld;
+            hknpBSWorld* pImpulseWorld = apRef->pParentCell->GetHavokWorld()->spWorldNP;
             bhkWorldLock lock(pImpulseWorld, bhkWorldLock::kWrite);
             hkSimdFloat32 dt;
             dt.setFromFloat(afDeltaTime);
@@ -1195,8 +1195,8 @@ public:
     char prefix[0x20];
     NiRefObject handleRef;
 };
-struct SmartPtr { TESObjectREFR* pointer; SmartPtr() : pointer(nullptr) {} };
-bool ResolveHandle(const unsigned int*, SmartPtr&);
+struct NiPointer_TESObjectREFR { TESObjectREFR* m_pObject; NiPointer_TESObjectREFR() : m_pObject(nullptr) {} };
+bool ResolveHandle(const unsigned int*, NiPointer_TESObjectREFR&);
 
 class BSTSmallArrayHeapAllocatorCore {
 public:
@@ -1210,13 +1210,13 @@ public:
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 struct RefInWater {
-    BSTSmallArrayHeapAllocatorCore storage;
+    BSTSmallArrayHeapAllocatorCore BodyIdA_ExtendedBuffer;
     BSTArrayBase entries;
     unsigned int padding;
     unsigned int handle;
-    int waterState;
+    int CameraBodyId;
     ~RefInWater() {
-        if (storage.Data()) { storage.Deallocate(); entries.size = 0; }
+        if (BodyIdA_ExtendedBuffer.Data()) { BodyIdA_ExtendedBuffer.Deallocate(); entries.size = 0; }
         BSTArrayBase_dtor(&entries);
     }
     static void operator delete(void* data);
@@ -1240,11 +1240,11 @@ inline void RefInWater::operator delete(void* data) {
     MemoryManager::Get()->Deallocate(data, false);
 }
 
-struct AdoptedRef {
-    TESObjectREFR* pointer;
-    explicit AdoptedRef(TESObjectREFR* p) : pointer(p) {}
-    ~AdoptedRef() { if (pointer) pointer->handleRef.Release(); }
-    TESObjectREFR* operator->() const { return pointer; }
+struct BSPointerHandleSmartPointer {
+    TESObjectREFR* m_pObject;
+    explicit BSPointerHandleSmartPointer(TESObjectREFR* p) : m_pObject(p) {}
+    ~BSPointerHandleSmartPointer() { if (m_pObject) m_pObject->handleRef.Release(); }
+    TESObjectREFR* operator->() const { return m_pObject; }
 };
 class WaterCollisionCleanup {
 public:
@@ -1254,12 +1254,12 @@ public:
 // src: PC_PDB_2019 0x1407d9390
 unsigned int WaterCollisionCleanup::operator()(RefInWater* apRefInWater) const
 {
-    if (apRefInWater->waterState != 0x7fffffff)
+    if (apRefInWater->CameraBodyId != 0x7fffffff)
         BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetUnderwaterVariables(false, FLT_MAX);
-    SmartPtr resolved;
+    NiPointer_TESObjectREFR resolved;
     ResolveHandle(&apRefInWater->handle, resolved);
-    AdoptedRef spref(resolved.pointer);
-    if (spref.pointer)
+    BSPointerHandleSmartPointer spref(resolved.m_pObject);
+    if (spref.m_pObject)
         spref->SetUnderwater(false);
     delete apRefInWater;
     return 1;

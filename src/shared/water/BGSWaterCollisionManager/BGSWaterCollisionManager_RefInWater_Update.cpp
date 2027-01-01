@@ -71,7 +71,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceData[0x88];
   TESObjectCELL *pParentCell;
-  char transformData[0x30];
+  char data[0x30];
   LOADED_REF_DATA *pLoadedData;
   float GetRelevantWaterHeight() const;
   bool QUnderwater();
@@ -152,7 +152,7 @@ class ActionArray;
 class bhkWorld {
 public:
   char state[0x60];
-  hknpBSWorld *world;
+  hknpBSWorld *spWorldNP;
 };
 class TESObjectCELL {
 public:
@@ -187,7 +187,7 @@ public:
     T *heap;
     unsigned char local[sizeof(T) * N];
   };
-  unsigned size;
+  unsigned iSize;
   const T &operator[](unsigned i) const {
     return (capacity & 0x80000000 ? reinterpret_cast<const T *>(local)
                                   : heap)[i];
@@ -232,8 +232,8 @@ bool RefInWater::Update(float afDeltaTime, float afWaterHeight,
     }
     bhkWorld *physics =
         ref->pParentCell ? ref->pParentCell->GetHavokWorld() : 0;
-    hknpBSWorld *world = physics ? physics->world : 0;
-    for (unsigned i = 0; i < BodyIdA.size; ++i) {
+    hknpBSWorld *world = physics ? physics->spWorldNP : 0;
+    for (unsigned i = 0; i < BodyIdA.iSize; ++i) {
       if (world && !world->isBodyValid(BodyIdA[i])) {
         const hknpBodyId &id = BodyIdA[i];
         BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(arBodyToRemoveSet.kernel, id, id);

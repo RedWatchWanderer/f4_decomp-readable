@@ -159,30 +159,30 @@ namespace BSTextureStreamer
         NativeDesc<BSGraphics::TextureHeader> Desc;   // field names below are guesses from the parameters they receive
         uint64_t uiUnknown80;           // meaning unknown
         uint64_t uiUnknown88;           // meaning unknown
-        uint64_t uiUnknown90;           // meaning unknown
-        uint64_t uiUnknown98;           // meaning unknown
-        uint64_t uiUnknownA0;           // meaning unknown
-        uint64_t uiUnknownA8;           // meaning unknown
-        uint64_t uiUnknownB0;           // meaning unknown
-        uint64_t uiUnknownB8;           // meaning unknown
-        TextureHandle hTexture;
-        uint64_t uiUnknownC8;           // meaning unknown
+        uint64_t uiParentAndBlack;           // meaning unknown
+        uint64_t pLeft;           // meaning unknown
+        uint64_t pRight;           // meaning unknown
+        uint64_t ppRoot;           // meaning unknown
+        uint64_t pNext;           // meaning unknown
+        uint64_t pAuxBatchLink;           // meaning unknown
+        TextureHandle Handle;
+        uint64_t spTexture;           // meaning unknown
         BSFixedString Name;
-        uint64_t uiUnknownD8;           // meaning unknown
-        uint64_t uiUnknownE0;           // meaning unknown
-        unsigned int uiMinLOD;
+        uint64_t puiUserTag;           // meaning unknown
+        uint64_t pInputBuffer;           // meaning unknown
+        unsigned int uiMinLODOrSlice;
         unsigned int uiPriority;
-        unsigned int uiID;
-        unsigned int uiUnknownF4;       // meaning unknown
+        unsigned int uiReqID;
+        unsigned int uiTotalLoadSize;       // meaning unknown
         uint64_t uiUnknownF8;           // meaning unknown
         unsigned int uiUnknown100;      // meaning unknown
-        unsigned int uiUnknown104;      // meaning unknown
+        unsigned int eType;      // meaning unknown
         bool bForceSRGB;
         bool bAllowDegrade;
-        bool bUnknown10A;               // meaning unknown
-        bool bUnknown10B;   // meaning unknown
-        bool bUnknown10C;   // meaning unknown
-        bool bUnknown10D;   // meaning unknown
+        bool bEscalated;               // meaning unknown
+        bool bQueueAllocated;   // meaning unknown
+        bool bNeedTagSignal;   // meaning unknown
+        bool bDegradeInProgress;   // meaning unknown
     };
 
     struct TextureEscalateRequest
@@ -236,19 +236,19 @@ bool BSTextureStreamer::Manager::Request(const TextureHandle& arHandle, const ch
     }
 
     prequest->Desc = arDesc;
-    prequest->uiUnknownB0 = 0;
-    BSResource::Replicate(prequest->hTexture, arHandle);
+    prequest->pNext = 0;
+    BSResource::Replicate(prequest->Handle, arHandle);
     prequest->Name = arDesc.StreamName;
     prequest->uiPriority = auiPriority;
-    prequest->uiID = _InterlockedIncrement(&BSTextureStreamer_GlobalReqID) - 1;
-    prequest->uiMinLOD = auiMinLOD;
+    prequest->uiReqID = _InterlockedIncrement(&BSTextureStreamer_GlobalReqID) - 1;
+    prequest->uiMinLODOrSlice = auiMinLOD;
     prequest->bForceSRGB = abForceSRGB;
     prequest->bAllowDegrade = aAllowDegrade;
-    prequest->uiUnknownD8 = 0;
-    prequest->uiUnknown104 = 2;
-    prequest->bUnknown10A = false;
-    prequest->bUnknown10C = true;
-    prequest->bUnknown10D = false;
+    prequest->puiUserTag = 0;
+    prequest->eType = 2;
+    prequest->bEscalated = false;
+    prequest->bNeedTagSignal = true;
+    prequest->bDegradeInProgress = false;
     RequestQueue.kUsed.Add(prequest);
     HasWork.Set();
     return true;

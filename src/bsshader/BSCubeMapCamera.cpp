@@ -28,12 +28,12 @@ class NiPointer
 public:
 	void Release()
 	{
-		if (m_object) {
-			m_object->DecRefCount();
+		if (m_pObject) {
+			m_pObject->DecRefCount();
 		}
 	}
 
-	T* m_object;
+	T* m_pObject;
 };
 
 // src: RTTI (??_7BSCubeMapCamera@@6B@ at BSCubeMapCamera_vftable, the vtable this teardown installs).
@@ -52,18 +52,18 @@ struct CubeMapCameraMember
 struct BSCubeMapCamera
 {
 	const void* m_vtable;  // 000
-	uint64_t unk008, unk010, unk018, unk020, unk028, unk030, unk038, unk040;  // 008-047
+	uint64_t unk008, m_kName, m_spControllers, pExtra, m_pkParent, unk030, unk038, unk040;  // 008-047
 	uint64_t unk048, unk050, unk058, unk060, unk068, unk070, unk078, unk080;  // 048-087
 	uint64_t unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8, unk0C0;  // 088-0C7
-	uint64_t unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, unk100;  // 0C8-107
-	uint64_t unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140;  // 108-147
+	uint64_t unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8, m_spCollisionObject;  // 0C8-107
+	uint64_t m_uFlags, uiUserData, unk118, unk120, unk128, unk130, unk138, unk140;  // 108-147
 	uint64_t unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180;  // 148-187
 	uint64_t unk188, unk190, unk198;                                          // 188-19F
-	CubeMapCameraMember    m_member;      // 1A0
+	CubeMapCameraMember    spCubeMapSceneA_pBuffer;      // 1A0
 	uint64_t               unk1A8, unk1B0;  // 1A8-1B7
-	NiPointer<NiRefObject> m_object1B8;   // 1B8
-	NiPointer<NiRefObject> m_object1C0;   // 1C0
-	NiPointer<NiRefObject> m_object1C8;   // 1C8
+	NiPointer<NiRefObject> spAccumulator;   // 1B8
+	NiPointer<NiRefObject> spAccumulatorBackground;   // 1C0
+	NiPointer<NiRefObject> spCameraBackground;   // 1C8
 
 	void BSCubeMapCamera_dtor();
 	void NiCamera_dtor();
@@ -74,10 +74,10 @@ struct BSCubeMapCamera
 void BSCubeMapCamera::BSCubeMapCamera_dtor()
 {
 	m_vtable = &BSCubeMapCamera_vftable;
-	m_object1C8.Release();
-	m_object1C0.Release();
-	m_object1B8.Release();
-	m_member.BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor();
+	spCameraBackground.Release();
+	spAccumulatorBackground.Release();
+	spAccumulator.Release();
+	spCubeMapSceneA_pBuffer.BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor();
 	NiCamera_dtor();
 }
 }   // namespace ns_BSCubeMapCamera_dtor
@@ -379,24 +379,24 @@ void BSCubeMapCamera::SetupTransformation(etFace aeFace)
 
 // @f4 0x14288b7c0  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_BSCullingGroup_ctor {
-struct Object
+struct BSScrapArray_BSCullingGroup
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint32_t unknown010;
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint8_t unknown014[4];
     uint8_t unknown018;
 };
 
 void BSTArrayBase_ctor(void* field);
-void BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(Object* object, uint32_t count, uint32_t flags);
+void BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(BSScrapArray_BSCullingGroup* object, uint32_t count, uint32_t flags);
 
-Object* BSScrapArray_BSCullingGroup_ctor(Object* object, uint32_t auiReserveSize, uint32_t auiInitialSize)
+BSScrapArray_BSCullingGroup* BSScrapArray_BSCullingGroup_ctor(BSScrapArray_BSCullingGroup* object, uint32_t auiReserveSize, uint32_t auiInitialSize)
 {
     void* field = &object->unknown018;
-    object->unknown000 = 0;
-    object->unknown008 = 0;
-    object->unknown010 = 0;
+    object->pScrapHeap = 0;
+    object->pBuffer = 0;
+    object->uiAllocSize = 0;
     BSTArrayBase_ctor(field);
     BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(object, auiReserveSize, auiInitialSize);
     return object;
@@ -405,24 +405,24 @@ Object* BSScrapArray_BSCullingGroup_ctor(Object* object, uint32_t auiReserveSize
 
 // @f4 0x14288b810  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_ctor {
-struct Object
+struct BSTArray_BSCullingGroup_BSScrapArrayAllocator
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
-    uint32_t unknown010;
+    uint64_t pScrapHeap;
+    uint64_t pBuffer;
+    uint32_t uiAllocSize;
     uint8_t unknown014[4];
     uint8_t unknown018;
 };
 
 void BSTArrayBase_ctor(void* field);
-void BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(Object* object, uint32_t count, uint32_t flags);
+void BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(BSTArray_BSCullingGroup_BSScrapArrayAllocator* object, uint32_t count, uint32_t flags);
 
-Object* BSTArray_BSCullingGroup_BSScrapArrayAllocator_ctor(Object* object, uint32_t aiReserveSize, uint32_t aiInitialSize)
+BSTArray_BSCullingGroup_BSScrapArrayAllocator* BSTArray_BSCullingGroup_BSScrapArrayAllocator_ctor(BSTArray_BSCullingGroup_BSScrapArrayAllocator* object, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     void* field = &object->unknown018;
-    object->unknown000 = 0;
-    object->unknown008 = 0;
-    object->unknown010 = 0;
+    object->pScrapHeap = 0;
+    object->pBuffer = 0;
+    object->uiAllocSize = 0;
     BSTArrayBase_ctor(field);
     BSTArray_BSCullingGroup_BSScrapArrayAllocator_InitialSetup(object, aiReserveSize, aiInitialSize);
     return object;
@@ -493,18 +493,18 @@ struct BSScrapArrayAllocator {
     ScrapHeap* heap;
 };
 
-struct CullingArray : BSScrapArrayAllocator {
-    BSCullingGroup* data;
-    unsigned int capacity;
+struct BSTArray_BSCullingGroup_BSScrapArrayAllocator : BSScrapArrayAllocator {
+    BSCullingGroup* pBuffer;
+    unsigned int uiAllocSize;
     unsigned int reserved;
-    unsigned int size;
+    unsigned int iSize;
 };
 
-void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(CullingArray* self, bool abFreeMemory)
+void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(BSTArray_BSCullingGroup_BSScrapArrayAllocator* self, bool abFreeMemory)
 {
-    if (self->data) {
-        BSCullingGroup* elem = self->data;
-        unsigned int n = self->size;
+    if (self->pBuffer) {
+        BSCullingGroup* elem = self->pBuffer;
+        unsigned int n = self->iSize;
         if (n) {
             unsigned __int64 count = n;
             do {
@@ -518,7 +518,7 @@ void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(CullingArray* self, boo
         }
         if (abFreeMemory)
             self->Deallocate();
-        self->size = 0;
+        self->iSize = 0;
     }
 }
 }   // namespace ns_BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear
@@ -538,34 +538,34 @@ struct Sub {
     Sub() : f00(0), f08(&f00), f10(0), f18(0), f20(0), f28(0), f30(0) {}
 };
 
-struct Elem {
-    uint64_t unk00[12];
-    Sub s0;
-    Sub s1;
-    uint64_t fd0;
-    Sub s2;
-    uint64_t f110;
-    Sub s3;
-    uint64_t f150;
-    uint64_t f158;
-    uint64_t f160;
+struct BSCullingGroup {
+    uint64_t pCullingPlanes[12];
+    Sub kP1SubGroupA;
+    Sub kNodeCuller;
+    uint64_t pCurN;
+    Sub kP1GeomCuller;
+    uint64_t pCurP1;
+    Sub kP2GeomCuller;
+    uint64_t pCurP2;
+    uint64_t pCompoundFrustum;
+    uint64_t pCamera;
     uint16_t f168;
-    uint8_t f16a;
+    uint8_t bIgnorePrecull;
     uint8_t unk16b[5];
 
-    Elem() : fd0(0), f110(0), f150(0), f158(0), f160(0), f168(0), f16a(0) {}
+    BSCullingGroup() : pCurN(0), pCurP1(0), pCurP2(0), pCompoundFrustum(0), pCamera(0), f168(0), bIgnorePrecull(0) {}
 };
 
-struct Arr {
-    uint64_t unk0;
-    Elem* data;
+struct BSTArray_BSCullingGroup_BSScrapArrayAllocator {
+    uint64_t pScrapHeap;
+    BSCullingGroup* pBuffer;
 };
 
-void BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems(Arr* arr, uint32_t aiStartIndex, uint32_t aiCount) {
-    Elem* ploc = arr->data + aiStartIndex;
+void BSTArray_BSCullingGroup_BSScrapArrayAllocator_ConstructDefaultItems(BSTArray_BSCullingGroup_BSScrapArrayAllocator* arr, uint32_t aiStartIndex, uint32_t aiCount) {
+    BSCullingGroup* ploc = arr->pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i, ++ploc) {
         if (ploc) {
-            new (ploc) Elem();
+            new (ploc) BSCullingGroup();
         }
     }
 }

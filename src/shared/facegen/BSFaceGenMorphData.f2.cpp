@@ -15,7 +15,7 @@ namespace BSVisit { enum BSVisitControl { BS_VISIT_CONTINUE = 0, BS_VISIT_STOP =
 
 struct TriShapeDataAccess {
     char pad0[0x28];
-    unsigned char *pVertexData;
+    unsigned char *pData;
 };
 
 class BSGeometry {
@@ -30,9 +30,9 @@ class BSTriShape : public BSGeometry {
 public:
     char pad8[0x140];
     void *pRendererData;        // 0x148
-    unsigned __int64 vertexDesc; // 0x150
+    unsigned __int64 uiVertexDesc; // 0x150
     char pad158[0x0c];
-    unsigned short usVertices;  // 0x164
+    unsigned short VertexCount;  // 0x164
 };
 
 class ExtractWrinkleDataFunctor {
@@ -50,13 +50,13 @@ BSVisit::BSVisitControl ExtractWrinkleDataFunctor::operator()(BSGeometry *apGeom
 {
     BSTriShape *ptri = apGeometry->IsTriShape();
     if (ptri && (BSGeometry_GetVertexDesc(ptri) & 0x802000000000000ull)) {
-        unsigned int uinumVerts = ptri->usVertices;
+        unsigned int uinumVerts = ptri->VertexCount;
         if (ptri->pRendererData && uiCurrWeights + uinumVerts <= uiMaxWeights) {
             uiCurrWeights += uinumVerts;
             TriShapeDataAccess *pdataaccess = (TriShapeDataAccess *)BSGraphics_Utility_GetTriShapeDataAccess(ptri, true);
-            unsigned __int64 desc = ptri->vertexDesc;
+            unsigned __int64 desc = ptri->uiVertexDesc;
             BSGraphics_Utility_ConvertUByteToFloatStream(pfWeights, 1,
-                pdataaccess->pVertexData + ((desc >> 22) & 0x3c) + 3,
+                pdataaccess->pData + ((desc >> 22) & 0x3c) + 3,
                 (unsigned int)(desc << 2) & 0x3c, uinumVerts, 0.0f, 1.0f, 0);
             BSGraphics_Renderer_ReleaseTriShapeDataAccess(BSGraphics_gRenderer, pdataaccess);
             bool bfoundNonZero = false;

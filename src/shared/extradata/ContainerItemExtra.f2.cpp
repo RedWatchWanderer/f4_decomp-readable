@@ -7,26 +7,26 @@
 #include "types/ContainerItemExtra.h"
 
 // @f4 0x14007ea90  shared/extradata/ContainerItemExtra.cpp:155
-struct SEA90 { void* a; void* b; float c; };
+struct SEA90 { void* pOwnerForm; void* b; float fHealthMult; };
 
 bool ContainerItemExtra_Compare(SEA90* x, SEA90* apCompare)
 {
     if (!apCompare) return true;
-    if (x->a != apCompare->a) return true;
+    if (x->pOwnerForm != apCompare->pOwnerForm) return true;
     if (x->b != apCompare->b) return true;
-    if (x->c != apCompare->c) return true;
+    if (x->fHealthMult != apCompare->fHealthMult) return true;
     return false;
 }
 
 // @f4 0x14007eaf0  shared/extradata/ContainerItemExtra.cpp:192
 namespace ns_ContainerItemExtra_IsDefault {
-    struct ContainerItemExtra { void* p; char pad[8]; float f;
+    struct ContainerItemExtra { void* pOwnerForm; char pad[8]; float fHealthMult;
     bool IsDefault();
 };
 
 bool ContainerItemExtra::IsDefault()
 {
-    return p == 0 && f == 1.0f;
+    return pOwnerForm == 0 && fHealthMult == 1.0f;
 }
 }   // namespace ns_ContainerItemExtra_IsDefault
 
@@ -60,7 +60,7 @@ class TESForm
 {
 public:
     char pad00[0x1a];
-    uint8_t formType;       // 0x1a
+    uint8_t cFormType;       // 0x1a
 };
 
 class TESGlobal;
@@ -135,7 +135,7 @@ void ContainerItemExtra::AddToExtraDataList(BSTSmartPointer<ExtraDataList, BSTSm
         if (pOwnerForm)
         {
             aspExtra->SetOwnership(pOwnerForm, false);
-            unsigned int uiOwnerType = pOwnerForm->formType;
+            unsigned int uiOwnerType = pOwnerForm->cFormType;
             switch (uiOwnerType)
             {
             case 0x0e:

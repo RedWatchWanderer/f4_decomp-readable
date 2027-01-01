@@ -3321,11 +3321,11 @@ namespace Scaleform
             ~ResourceKey()
             {
                 if (pKeyInterface)
-                    pKeyInterface->Release(hKey);
+                    pKeyInterface->Release(hKeyData);
             }
 
             KeyInterface* pKeyInterface;
-            const void* hKey;
+            const void* hKeyData;
         };
 
         class Resource

@@ -85,7 +85,7 @@ public:
 
     void hclAntiPinchConstraintSet_dtor();
 
-    hkOwnedArray<uint32_t> pairs;
+    hkOwnedArray<uint32_t> m_perParticleData;
 };
 
 // Destroys the constraint set's members, then the base.

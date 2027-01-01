@@ -19,7 +19,7 @@ struct EffectSlot {
 };
 struct EffectSetting {
   char formAndData[0xd0];
-  unsigned archetype;
+  unsigned data_eArchetype;
 };
 extern EffectSetting *ActiveEffect_QEffectSetting(const ActiveEffect *);
 extern BGSKeyword *EffectSetting_GetAssociatedKeyword(const EffectSetting *);
@@ -81,13 +81,13 @@ public:
   float fLastAVDelta;
 };
 template <class T> struct EffectPointer {
-  T *ptr;
+  T *pPtr;
   template <class U> void assign(U *const &value) {
-    if (value != ptr) {
-      T *old = ptr;
+    if (value != pPtr) {
+      T *old = pPtr;
       if (value)
         _InterlockedIncrement(&value->refCount);
-      ptr = value;
+      pPtr = value;
       if (old && !_InterlockedDecrement(&old->refCount))
         delete old;
     }
@@ -119,7 +119,7 @@ struct PositionVisitor {
   void operator()(const EffectSlot &entry) const {
     if (!entry)
       return;
-    PeakValueModifierEffect *effect = ActiveEffect_QEffectSetting(entry)->archetype == 34
+    PeakValueModifierEffect *effect = ActiveEffect_QEffectSetting(entry)->data_eArchetype == 34
                                           ? static_cast<PeakValueModifierEffect *>(entry.get())
                                           : 0;
     if (!effect)
@@ -149,7 +149,7 @@ void PeakValueModifierEffect::FindListPosition() {
     --depth;
   }
   if (pinsertAfter) {
-    ActiveEffect *next = pinsertAfter->spNext.ptr;
+    ActiveEffect *next = pinsertAfter->spNext.pPtr;
     pinsertAfter->spNext.assign(this);
     spNext.assign(next);
   } else {

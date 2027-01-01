@@ -28,7 +28,7 @@ public:
     unsigned char pad_0000[0x18];
     unsigned int m_uiNumKeys;
     unsigned char pad_001c[4];
-    NiTextKey* m_pkKeys;
+    NiTextKey* m_pKeys;
 };
 
 class NiTimeController
@@ -121,7 +121,7 @@ public:
     virtual NiAVObject* GetObjectByName(const BSFixedString& kName);
 
     unsigned char pad_0008[0x98];
-    NiPoint3 kWorldPosition;
+    NiPoint3 m_kWorld_m_Translate;
     unsigned char pad_00ac[0x5c];
     unsigned long long m_uFlags;
 };
@@ -297,14 +297,14 @@ class BGSSoundDescriptorForm : public TESFormBase, public BSISoundDescriptor
 class BSSoundHandle
 {
 public:
-    BSSoundHandle() : soundID(0xffffffff), assumeSuccess(false), state(0) {}
+    BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
 
     void SetObjectToFollow(NiAVObject* object);
     bool Play();
 
-    unsigned int soundID;
-    bool assumeSuccess;
-    signed char state;
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    signed char eState;
 };
 
 class BSAudioManager
@@ -353,7 +353,7 @@ bool PlaySequenceSounds(NiControllerSequence* apSeq, TESObjectREFR* apRef)
             if (pkTextKeys != nullptr)
             {
                 uiNumKeys = pkTextKeys->m_uiNumKeys;
-                pkKeys = pkTextKeys->m_pkKeys;
+                pkKeys = pkTextKeys->m_pKeys;
             }
             else
             {
@@ -402,14 +402,14 @@ bool PlaySequenceSounds(NiControllerSequence* apSeq, TESObjectREFR* apRef)
                     if (pkFoundObject == nullptr)
                         pkFoundObject = pkObject;
 
-                    if (TESAudio::SoundDistanceTest(*pkDescriptor, *apRef, &pkFoundObject->kWorldPosition))
+                    if (TESAudio::SoundDistanceTest(*pkDescriptor, *apRef, &pkFoundObject->m_kWorld_m_Translate))
                     {
                         pkFoundObject->m_uFlags |= 0x2000000000000ULL;
                         if (pkFoundObject != pkObject)
                             pkObject->m_uFlags |= 0x2000000000000ULL;
 
                         BSSoundHandle soundHand;
-                        float fDistance = BSAudioManager_QInstance()->GetListenerDistance(pkFoundObject->kWorldPosition);
+                        float fDistance = BSAudioManager_QInstance()->GetListenerDistance(pkFoundObject->m_kWorld_m_Translate);
                         BSAudioManager_QInstance()->GetSoundHandle(soundHand, *pkDescriptor, fDistance, 0x10, nullptr);
                         soundHand.SetObjectToFollow(pkFoundObject);
                         soundHand.Play();

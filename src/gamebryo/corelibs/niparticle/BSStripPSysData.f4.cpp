@@ -182,40 +182,40 @@ private:
     };
 
     struct Strip {
-        StripPoint* points;
-        int firstPoint;
-        int pointCount;
-        int capacity;
-        int lastPoint;
-        int previousPointCount;
-        float lastPointTime;
-        float updateTime;
+        StripPoint* pPointList;
+        int usPointCount;
+        int usHighestPointCount;
+        int usMaxPointCount;
+        int iFirstIndex;
+        int iLastIndex;
+        float fLastTime;
+        float fTimeOfLastNewSegment;
     };
 
-    Strip* strips;
-    float pointLifetime;
-    float pointInterval;
-    float elapsedTime;
-    unsigned short pointsPerStrip;
-    bool connectParticles;
+    Strip* pStripList;
+    float fStartCapSize;
+    float fEndCapSize;
+    float fPointAge;
+    unsigned short usMaxPointCount;
+    bool bDoZPrePass;
 };
 
 // src: PC_PDB_2019 0x141c7d600
 BSStripPSysData::BSStripPSysData(unsigned short maxParticles, bool hasColors, unsigned short maxSegments,
                                float pointLifetime, float pointInterval, bool connectParticles)
-    : NiPSysData(maxParticles, hasColors, false), pointLifetime(pointLifetime), pointInterval(pointInterval),
-      elapsedTime(0.0f), pointsPerStrip(maxSegments + 1), connectParticles(connectParticles)
+    : NiPSysData(maxParticles, hasColors, false), fStartCapSize(pointLifetime), fEndCapSize(pointInterval),
+      fPointAge(0.0f), usMaxPointCount(maxSegments + 1), bDoZPrePass(connectParticles)
 {
-    strips = static_cast<Strip*>(NiMalloc(maxParticles * sizeof(Strip)));
+    pStripList = static_cast<Strip*>(NiMalloc(maxParticles * sizeof(Strip)));
     for (unsigned short index = 0; index < maxParticles; ++index) {
-        strips[index].points = static_cast<StripPoint*>(NiMalloc(pointsPerStrip * sizeof(StripPoint)));
-        strips[index].firstPoint = 0;
-        strips[index].pointCount = 0;
-        strips[index].capacity = pointsPerStrip;
-        strips[index].lastPointTime = -FLT_MAX;
-        strips[index].lastPoint = -1;
-        strips[index].previousPointCount = 0;
-        strips[index].updateTime = 0.0f;
+        pStripList[index].pPointList = static_cast<StripPoint*>(NiMalloc(usMaxPointCount * sizeof(StripPoint)));
+        pStripList[index].usPointCount = 0;
+        pStripList[index].usHighestPointCount = 0;
+        pStripList[index].usMaxPointCount = usMaxPointCount;
+        pStripList[index].fLastTime = -FLT_MAX;
+        pStripList[index].iFirstIndex = -1;
+        pStripList[index].iLastIndex = 0;
+        pStripList[index].fTimeOfLastNewSegment = 0.0f;
     }
 }
 }   // namespace ns_BSStripPSysData_ctor_ushort

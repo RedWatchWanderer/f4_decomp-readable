@@ -87,32 +87,32 @@ public:
 };
 
 template <class K, class V> struct BSTHashMapEntry {
-  K key;
-  V value;
-  BSTHashMapEntry *next;
+  K Key;
+  V Value;
+  BSTHashMapEntry *pNext;
 };
 template <class K, class V> class BSTHashMap {
 public:
   typedef BSTHashMapEntry<K, V> Entry;
   unsigned __int64 pad00;
-  unsigned pad08, capacity, freeCount, goodCount;
-  Entry *sentinel;
+  unsigned pad08, uiSize, uiFree, uiLastFree;
+  Entry *pTerminator;
   unsigned __int64 pad20;
-  Entry *entries;
+  Entry *pTable;
   __forceinline Entry *find(K key) const {
     unsigned hash;
     BSCRC32_GenerateCRC_2(hash, key, 0);
     Entry *match = 0;
-    if (entries) {
-      Entry *iter = entries + ((capacity - 1) & hash);
-      if (iter && iter->next) {
+    if (pTable) {
+      Entry *iter = pTable + ((uiSize - 1) & hash);
+      if (iter && iter->pNext) {
         do {
-          if (iter->key == key) {
+          if (iter->Key == key) {
             match = iter;
             break;
           }
-          iter = iter->next;
-        } while (iter && iter != sentinel);
+          iter = iter->pNext;
+        } while (iter && iter != pTerminator);
       }
     }
     return match;
@@ -121,7 +121,7 @@ public:
     Entry *entry = find(key);
     bool found = entry != 0;
     if (found)
-      out = entry->value;
+      out = entry->Value;
     return found;
   }
 };

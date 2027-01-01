@@ -23,12 +23,12 @@ class ImageSpaceTexture {
     bool bForceAniso;
     NiTexture* pTexture;
     int iRenderTarget, iDepthBuffer, iStencilBuffer, iFilterMode, iClampMode;
-    bool bAcquiredTarget;
+    bool AcquiredTarget;
 
   public:
     ImageSpaceTexture()
         : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1),
-          iFilterMode(0), iClampMode(0), bAcquiredTarget(false) {}
+          iFilterMode(0), iClampMode(0), AcquiredTarget(false) {}
     ~ImageSpaceTexture();
 };
 template <class T> struct EffectArray {

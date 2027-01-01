@@ -26,7 +26,7 @@ struct NiPSysAirFieldModifier
 {
 	void* vtbl;
 	char pad08[0x58];
-	NiPoint3 direction;  // +0x60
+	NiPoint3 m_kDirection;  // +0x60
 	char pad6C[0x1C];
 };
 
@@ -58,7 +58,7 @@ NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiClo
 	else
 		clone = 0;
 	NiPSysFieldModifier_CopyMembers(self, clone, &kCloning);
-	NiPSysAirFieldModifier_SetDirection(clone, &self->direction);
+	NiPSysAirFieldModifier_SetDirection(clone, &self->m_kDirection);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -98,21 +98,21 @@ struct NiBinaryStream
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t absolutePos;
+	size_t m_uiAbsoluteCurrentPos;
 };
 
 struct NiStream
 {
 	char pad000[0x200];
-	uint32_t fileVersion;  // +0x200
+	uint32_t m_uiNifFileVersion;  // +0x200
 	char pad204[0x398 - 0x204];
-	NiBinaryStream* istr;  // +0x398
+	NiBinaryStream* m_pkIstr;  // +0x398
 };
 
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
-	NiBinaryStream* s = stream->istr;
-	s->absolutePos += s->DoRead(value, bytes);
+	NiBinaryStream* s = stream->m_pkIstr;
+	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -120,15 +120,15 @@ void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 struct NiPSysAirFieldModifier
 {
 	char pad00[0x60];
-	NiPoint3 direction;          // +0x60
+	NiPoint3 m_kDirection;          // +0x60
 	char pad6C[0x78 - 0x6C];
-	float airFriction;           // +0x78
-	float inheritVelocity;       // +0x7C
-	bool inheritRotation;        // +0x80
-	bool componentOnly;          // +0x81
-	bool enableSpread;           // +0x82
+	float m_fAirFriction;           // +0x78
+	float m_fInheritVelocity;       // +0x7C
+	bool m_bInheritRotation;        // +0x80
+	bool m_bComponentOnly;          // +0x81
+	bool m_bEnableSpread;           // +0x82
 	char pad83;
-	float spread;                // +0x84
+	float m_fSpread;                // +0x84
 };
 
 void NiPSysFieldModifier_LoadBinary(NiPSysAirFieldModifier* self, NiStream* stream);
@@ -137,18 +137,18 @@ void NiPSysAirFieldModifier_SetDirection(NiPSysAirFieldModifier* self, const NiP
 void NiPSysAirFieldModifier_LoadBinary(NiPSysAirFieldModifier* self, NiStream& kStream)
 {
 	NiPSysFieldModifier_LoadBinary(self, &kStream);
-	NiPoint3_LoadBinary(&self->direction, &kStream);
-	NiPSysAirFieldModifier_SetDirection(self, &self->direction);
-	StreamRead(&kStream, &self->airFriction, 4);
-	StreamRead(&kStream, &self->inheritVelocity, 4);
+	NiPoint3_LoadBinary(&self->m_kDirection, &kStream);
+	NiPSysAirFieldModifier_SetDirection(self, &self->m_kDirection);
+	StreamRead(&kStream, &self->m_fAirFriction, 4);
+	StreamRead(&kStream, &self->m_fInheritVelocity, 4);
 	char value;
 	StreamRead(&kStream, &value, 1);
-	self->inheritRotation = value != 0;
+	self->m_bInheritRotation = value != 0;
 	StreamRead(&kStream, &value, 1);
-	self->componentOnly = value != 0;
+	self->m_bComponentOnly = value != 0;
 	StreamRead(&kStream, &value, 1);
-	self->enableSpread = value != 0;
-	StreamRead(&kStream, &self->spread, 4);
+	self->m_bEnableSpread = value != 0;
+	StreamRead(&kStream, &self->m_fSpread, 4);
 }
 }   // namespace ns_NiPSysAirFieldModifier_LoadBinary
 
@@ -290,11 +290,11 @@ namespace ns_NiPSysAirFieldModifier_ProcessClone {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed);
 void NiPSysModifier_ProcessClone(NiObject* self, void* cloning);
 
-struct CloneMap {
+struct NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr {
     struct Entry {
-        NiObject* key;
-        NiObject* value;
-        Entry* next;
+        NiObject* Key;
+        NiObject* Value;
+        Entry* pNext;
     };
 
     bool Lookup(NiObject* k, NiObject*& v) const
@@ -302,41 +302,41 @@ struct CloneMap {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)k, 0);
         Entry* result = 0;
-        if (entries) {
-            Entry* e = &entries[hash & (capacity - 1)];
-            if (e && e->next) {
+        if (pTable) {
+            Entry* e = &pTable[hash & (uiSize - 1)];
+            if (e && e->pNext) {
                 do {
-                    if (e->key == k) {
+                    if (e->Key == k) {
                         result = e;
                         break;
                     }
-                    e = e->next;
-                } while (e && e != sentinel);
+                    e = e->pNext;
+                } while (e && e != pTerminator);
             }
         }
         Entry* e = result;
         bool ok = e != 0;
         if (ok)
-            v = e->value;
+            v = e->Value;
         return ok;
     }
 
     uint32_t pad00;
-    uint32_t capacity;  // +0x04
+    uint32_t uiSize;  // +0x04
     uint64_t pad08;
-    Entry* sentinel;    // +0x10
+    Entry* pTerminator;    // +0x10
     uint64_t pad18;
-    Entry* entries;     // +0x20
+    Entry* pTable;     // +0x20
 };
 
 struct NiCloningProcess {
     void* pad00;
-    CloneMap cloneMap;  // +0x08
+    NiCloningProcess_TableType_NiObject_ptr_NiObject_ptr cloneMap;  // +0x08
 };
 
 struct NiPSysAirFieldModifier {
     char pad00[0x30];
-    NiObject* fieldObj; // +0x30
+    NiObject* m_pkFieldObj; // +0x30
 };
 
 void NiPSysAirFieldModifier_ProcessClone(NiPSysAirFieldModifier* self, NiCloningProcess& kCloning)
@@ -345,10 +345,10 @@ void NiPSysAirFieldModifier_ProcessClone(NiPSysAirFieldModifier* self, NiCloning
     NiObject* clone = 0;
     kCloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysAirFieldModifier* dest = (NiPSysAirFieldModifier*)clone;
-    if (self->fieldObj) {
+    if (self->m_pkFieldObj) {
         NiObject* fieldClone;
-        bool cloned = kCloning.cloneMap.Lookup(self->fieldObj, fieldClone);
-        dest->fieldObj = cloned ? fieldClone : self->fieldObj;
+        bool cloned = kCloning.cloneMap.Lookup(self->m_pkFieldObj, fieldClone);
+        dest->m_pkFieldObj = cloned ? fieldClone : self->m_pkFieldObj;
     }
 }
 }   // namespace ns_NiPSysAirFieldModifier_ProcessClone

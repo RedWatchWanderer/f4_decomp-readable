@@ -56,7 +56,7 @@ class BSGeometryListCullingProcess : public BSCullingProcess
 {
 public:
     char unk08[0x150 - 0x08];
-    BSPortalGraphEntry* pGeometryList;   // 150
+    BSPortalGraphEntry* pPortalGraphEntry;   // 150
 };
 
 // src: PC_PDB_2019 (BSShadowLight shadow map entry, reduced)
@@ -75,7 +75,7 @@ public:
 
     char unk08[0x190 - 0x08];
     unsigned int uiShadowMapCount;   // 190
-    ShadowMapData* pShadowMaps;      // 198
+    ShadowMapData* lShadowMapData_pBuffer;      // 198
     char unk1a0[0x200 - 0x1a0];
 };
 
@@ -92,13 +92,13 @@ public:
 
 BSShadowDirectionalLight::~BSShadowDirectionalLight() throw()
 {
-    pFullFrustumCullProc->pGeometryList = 0;
+    pFullFrustumCullProc->pPortalGraphEntry = 0;
     delete pFullFrustumCullProc;
     spFullFrustumCamera = 0;
     for (unsigned int i = 0; i < uiShadowMapCount; ++i)
     {
-        delete pShadowMaps[i].pCullingProcess;
-        pShadowMaps[i].pCullingProcess = 0;
+        delete lShadowMapData_pBuffer[i].pCullingProcess;
+        lShadowMapData_pBuffer[i].pCullingProcess = 0;
     }
 }
 }   // namespace ns_BSShadowDirectionalLight_dtor
@@ -143,36 +143,36 @@ struct BSShadowDirectionalLightView {
     void* unk0A0;
     void* unk0A8;
     void* unk0B0;
-    void* unk0B8;
-    void* unk0C0;
-    void* unk0C8;
+    void* spLight;
+    void* lFadeNodeList_m_pkHead;
+    void* lFadeNodeList_m_pkTail;
     void* unk0D0;
-    void* unk0D8;
+    void* lFadeNodeList_pFence;
     void* unk0E0;
-    void* unk0E8;
-    void* unk0F0;
+    void* kGeomListFence;
+    void* kMultiboundRooms_pBuffer;
     void* unk0F8;
     void* unk100;
-    void* unk108;
+    void* kPortals_pBuffer;
     void* unk110;
     void* unk118;
-    void* unk120;
+    void* kProcessedNodes_pBuffer;
     void* unk128;
     void* unk130;
-    void* unk138;
-    void* unk140;
-    void* unk148;
-    void* unk150;
-    void* unk158;
+    void* pPortalGraph;
+    void* pCullingProcess;
+    void* spGeometry;
+    void* spCamera;
+    void* spGoboTexture;
     void* unk160;
     void* unk168;
     void* unk170;
     void* unk178;
     void* unk180;
-    void* unk188;
-    uint32_t cascadeCount;     // 190
+    void* pLensFlare;
+    uint32_t uiShadowMapCount;     // 190
     uint32_t unk194;
-    ShadowCascade* cascades;   // 198
+    ShadowCascade* lShadowMapData_pBuffer;   // 198
 };
 
 bool CullingJob_QBatchEnabled();  // whether the shared shadow state needs a reset
@@ -186,9 +186,9 @@ void BSShadowDirectionalLight_Render(BSShadowDirectionalLightView* light, uint32
     if (CullingJob_QBatchEnabled()) {
         CullingJob_WaitBatch();
     }
-    for (uint32_t isplit = 0; isplit < light->cascadeCount; ++isplit) {
+    for (uint32_t isplit = 0; isplit < light->uiShadowMapCount; ++isplit) {
         if (mask & (1 << isplit)) {
-            BSShadowLight_RenderShadowMap(light, &light->cascades[isplit]);
+            BSShadowLight_RenderShadowMap(light, &light->lShadowMapData_pBuffer[isplit]);
         }
     }
 }
@@ -203,21 +203,21 @@ int BSShadowDirectionalLight_GetPassExtraParam(int handle, int auiAccumFlag)
 // @f4 0x1428ca790  bsshader/BSShadowDirectionalLight.cpp:1018
 struct Entry {
     char pad00[0xc8];
-    float value;  // C8
+    float fUnitsPerTexel;  // C8
     char padcc[0x24];
 };
 struct Object {
     char pad00[0x190];
-    uint32_t count;            // 190
+    uint32_t uiShadowMapCount;            // 190
     char pad194[4];
-    Entry* entries;  // 198
+    Entry* lShadowMapData_pBuffer;  // 198
 };
 
 // Resets the value of every entry to 0.01.
 void BSShadowDirectionalLight_ResetShadowMapScale(Object* object)
 {
-    for (uint32_t i = 0; i < object->count; ++i) {
-        object->entries[i].value = 0.01f;
+    for (uint32_t i = 0; i < object->uiShadowMapCount; ++i) {
+        object->lShadowMapData_pBuffer[i].fUnitsPerTexel = 0.01f;
     }
 }
 

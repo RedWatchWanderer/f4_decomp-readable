@@ -35,14 +35,14 @@ class Value {
     enum ValueType : unsigned { VT_Undefined = 0, VT_String = 6 };
     ObjectInterface* pObjectInterface;
     ValueType Type;
-    union { void* Object; const char* String; } Data;
+    union { void* Object; const char* String; } mValue;
     uint64_t DataAux;
     bool IsManagedValue() const { return (static_cast<unsigned char>(Type >> 6) & 1) != 0; }
 public:
-    Value(const char* text) : pObjectInterface(nullptr), Type(VT_String) { Data.String = text; }
+    Value(const char* text) : pObjectInterface(nullptr), Type(VT_String) { mValue.String = text; }
     ~Value() {
         if (IsManagedValue()) {
-            pObjectInterface->ObjectRelease(this, Data.Object);
+            pObjectInterface->ObjectRelease(this, mValue.Object);
             pObjectInterface = nullptr;
         }
         Type = VT_Undefined;
@@ -50,7 +50,7 @@ public:
 };
 }}
 class BSFixedStringCS {
-    const char* data;
+    const char* pData;
 public:
     BSFixedStringCS& operator=(const BSFixedStringCS& rhs);
     const char* QString() const;
@@ -61,10 +61,10 @@ public:
     bool Invoke(const char* method, Scaleform::GFx::Value* result, const Scaleform::GFx::Value* args, unsigned argc);
 };
 class ButtonHintData : public BSGFxObject {
-    BSFixedStringCS pcKey;
-    BSFixedStringCS buttonText;
-    BSFixedStringCS xenonButton;
-    BSFixedStringCS psnButton;
+    BSFixedStringCS PCKey;
+    BSFixedStringCS ButtonText;
+    BSFixedStringCS XenonButton;
+    BSFixedStringCS PSNButton;
 public:
     void SetButtonIcons(const BSFixedStringCS& pc, const BSFixedStringCS& psn, const BSFixedStringCS& xenon);
 };
@@ -72,9 +72,9 @@ public:
 // src: reasoned from the registered method and the SetButtons movie call
 void ButtonHintData::SetButtonIcons(const BSFixedStringCS& arPCKey, const BSFixedStringCS& arPSNButton, const BSFixedStringCS& arXenonButton)
 {
-    pcKey = arPCKey;
-    psnButton = arPSNButton;
-    xenonButton = arXenonButton;
+    PCKey = arPCKey;
+    PSNButton = arPSNButton;
+    XenonButton = arXenonButton;
     Scaleform::GFx::Value params[] = {arPCKey.QString(), arPSNButton.QString(), arXenonButton.QString()};
     Invoke("SetButtons", nullptr, params, 3);
 }
@@ -161,22 +161,22 @@ public:
     ~ButtonHintData();
 
 private:
-    BSFixedStringCS pcKey;
-    BSFixedStringCS buttonText;
-    BSFixedStringCS xenonButton;
-    BSFixedStringCS psnButton;
-    BSFixedStringCS secondaryPCKey;
-    BSFixedStringCS secondaryXenonButton;
-    BSFixedStringCS secondaryPSNButton;
-    unsigned int justification;
-    BSFixedStringCS buttonDisplayText;
-    BSFixedStringCS secondaryButtonDisplayText;
-    BSFixedStringCS dynamicMovieClipName;
-    bool hasSecondaryButton;
-    bool buttonDisabled;
-    bool secondaryButtonDisabled;
-    bool buttonVisible;
-    bool buttonFlashing;
+    BSFixedStringCS PCKey;
+    BSFixedStringCS ButtonText;
+    BSFixedStringCS XenonButton;
+    BSFixedStringCS PSNButton;
+    BSFixedStringCS SecondaryPCKey;
+    BSFixedStringCS SecondaryXenonButton;
+    BSFixedStringCS SecondaryPSNButton;
+    unsigned int Justification;
+    BSFixedStringCS CallbackFunction;
+    BSFixedStringCS SecondaryCallbackFunction;
+    BSFixedStringCS DynamicMovieClipName;
+    bool HasSecondaryButton;
+    bool bButtonDisabled;
+    bool bSecondaryButtonDisabled;
+    bool bButtonVisible;
+    bool bButtonFlashing;
 };
 
 class ButtonHintDataWithClone : public ButtonHintData {
@@ -188,14 +188,14 @@ private:
     void onAnnounceDataChange(const Scaleform::GFx::FunctionHandler::Params& params);
     void ButtonHintDataWithClone_onTextClick(const Scaleform::GFx::FunctionHandler::Params& params);
 
-    ButtonHintData clone;
+    ButtonHintData ClonedButton;
 };
 
 // src: PC_PDB_2019 0x140b05270
 ButtonHintDataWithClone::ButtonHintDataWithClone(const Scaleform::GFx::Value& arValue, Scaleform::GFx::Movie& arParentMovie)
-    : ButtonHintData(arValue), clone(CreateClone(arParentMovie)) {
+    : ButtonHintData(arValue), ClonedButton(CreateClone(arParentMovie)) {
     AddFunction(*this, &ButtonHintDataWithClone::onAnnounceDataChange, BSFixedStringCS("onAnnounceDataChange"));
-    AddFunction(*this, &ButtonHintDataWithClone::ButtonHintDataWithClone_onTextClick, BSFixedStringCS("onTextClick"), clone);
+    AddFunction(*this, &ButtonHintDataWithClone::ButtonHintDataWithClone_onTextClick, BSFixedStringCS("onTextClick"), ClonedButton);
 }
 }   // namespace ns_ButtonHintDataWithClone_ctor
 
@@ -468,10 +468,10 @@ public:
     virtual ~ButtonBarMenu();
 
 private:
-    std::unique_ptr<ButtonHintDataVector> hints;
-    std::unique_ptr<BSGFxShaderFXTarget> messageHolder;
-    std::unique_ptr<BSGFxDisplayObject> messageText;
-    BSTValueEventSink<SaveLoadMessageStringEvent> messageSink;
+    std::unique_ptr<ButtonHintDataVector> spButtonHintDataVector;
+    std::unique_ptr<BSGFxShaderFXTarget> spMessageHolder_mc;
+    std::unique_ptr<BSGFxDisplayObject> spMessage_tf;
+    BSTValueEventSink<SaveLoadMessageStringEvent> SaveLoadMessage;
 };
 
 // src: PC_PDB_2019 0x140b05c90
@@ -555,7 +555,7 @@ public:
     BSFixedString(const BSFixedString& other);
     ~BSFixedString();
     const char* QString() const;
-    const char* data;
+    const char* pData;
 };
 
 // The engine's shared string that keeps case.  src: PC_PDB_2019 (class name)
@@ -638,20 +638,20 @@ public:
 template <class T>
 class BSTOptional {
 public:
-    BSTOptional(const BSTOptional& other) : bHasValue(false)
+    BSTOptional(const BSTOptional& other) : hasValue(false)
     {
-        if (other.bHasValue) {
+        if (other.hasValue) {
             new (storage) T(other.Value());
-            bHasValue = true;
+            hasValue = true;
         }
     }
     ~BSTOptional()
     {
-        if (bHasValue) {
+        if (hasValue) {
             Value().~T();
         }
     }
-    bool HasValue() const { return bHasValue; }
+    bool HasValue() const { return hasValue; }
     T& Value() { return *reinterpret_cast<T*>(storage); }
     const T& Value() const { return *reinterpret_cast<const T*>(storage); }
 
@@ -659,7 +659,7 @@ public:
         uint64_t align;
         char storage[sizeof(T)];
     };
-    bool bHasValue;
+    bool hasValue;
 };
 
 // The save and load message and the sound it plays.  src: PC_PDB_2019 (struct name); layout src: reasoned (a
@@ -675,25 +675,25 @@ class BSTValueEventSink {
 public:
     // The last value and whether it changed since it was read.  src: reasoned
     struct Snapshot {
-        explicit Snapshot(const BSTOptional<T>& value) : value(value) {}
-        BSTOptional<T> value;
-        bool changed;
+        explicit Snapshot(const BSTOptional<T>& value) : OptionalValue(value) {}
+        BSTOptional<T> OptionalValue;
+        bool EventReceived;
     };
 
     virtual ~BSTValueEventSink();
     __forceinline Snapshot TakeValue()
     {
-        BSAutoLock<BSSpinLock> locker(lock);
-        Snapshot result(optionalValue);
-        result.changed = changed;
-        changed = false;
+        BSAutoLock<BSSpinLock> locker(DataLock);
+        Snapshot result(EventDataStruct_OptionalValue);
+        result.EventReceived = EventDataStruct_EventReceived;
+        EventDataStruct_EventReceived = false;
         return result;
     }
 
-    BSTOptional<T> optionalValue;   // +08
-    bool changed;                   // +20
+    BSTOptional<T> EventDataStruct_OptionalValue;   // +08
+    bool EventDataStruct_EventReceived;                   // +20
     uint32_t pad24;
-    BSSpinLock lock;                // +28
+    BSSpinLock DataLock;                // +28
 };
 
 // A menu.  src: PC_PDB_2019 (class name); layout src: reasoned (the movie at +40)
@@ -739,14 +739,14 @@ void ButtonBarMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 {
     BSGFxShaderFXTarget* holder = spMessageHolder_mc.get();
     BSTValueEventSink<SaveLoadMessageStringEvent>::Snapshot copySaveLoadMessage = SaveLoadMessage.TakeValue();
-    if (copySaveLoadMessage.changed) {
-        if (copySaveLoadMessage.value.HasValue()) {
+    if (copySaveLoadMessage.EventReceived) {
+        if (copySaveLoadMessage.OptionalValue.HasValue()) {
             holder->Invoke("SetIsDirty", 0);
-            const char* message = copySaveLoadMessage.value.Value().message.QString();
+            const char* message = copySaveLoadMessage.OptionalValue.Value().message.QString();
             spMessage_tf->SetText(message);
-            const char* sound = copySaveLoadMessage.value.Value().sound.QString();
+            const char* sound = copySaveLoadMessage.OptionalValue.Value().sound.QString();
             if (sound && *sound) {
-                UIUtils::PlayMenuSound(copySaveLoadMessage.value.Value().sound.QString());
+                UIUtils::PlayMenuSound(copySaveLoadMessage.OptionalValue.Value().sound.QString());
             }
         } else {
             BSGFxDisplayObjectScopedUpdate(*holder).SetVisible(false);
@@ -754,7 +754,7 @@ void ButtonBarMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
             spMessage_tf->SetText(0);
         }
     }
-    if (copySaveLoadMessage.value.HasValue()) {
+    if (copySaveLoadMessage.OptionalValue.HasValue()) {
         bool visible = !GetUI()->IsMenuVisible(InterfaceStrings::QWorkshopMenu())
             && !GetMessageQueue()->HasMessage(InterfaceStrings::QWorkshopMenu(), kMessage_Show);
         BSGFxDisplayObjectScopedUpdate(*holder).SetVisible(visible);
@@ -995,7 +995,7 @@ public:
     void CreateAndSetFiltersToHUD(HUDColorTypes type, float alpha);
 
     uint8_t pad58[0x38];
-    PointerArray<BSGFxShaderFXTarget*> shaderFXObjects;  // +90
+    PointerArray<BSGFxShaderFXTarget*> ShaderFXObjectsA;  // +90
     uint8_t padA8[0x8];
 };
 
@@ -1629,8 +1629,8 @@ public:
 
     ~BSTValueEventSink();
 
-    BSTEventValueData eventData;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // Stops listening to the global source; the held value goes with the object.  src: modding community (Buffout 4 PDB)
@@ -1998,7 +1998,7 @@ struct BSTOptional {
     // BSTOptional<SaveLoadMessageStringData>::operator=  // src: modding community (Buffout 4 PDB)
     BSTOptional& BSTOptional_SaveLoadMessageStringData_operator_assign(BSTOptional& other);
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -2020,24 +2020,24 @@ class BSTValueEventSink {
 public:
     // The latest value and whether an event came in since it was last read.  src: modding community (Buffout 4 PDB)
     struct BSTEventValueData {
-        BSTOptional<typename BSTValueEventValue<Event>::Type> optionalValue;
-        bool eventReceived;
+        BSTOptional<typename BSTValueEventValue<Event>::Type> OptionalValue;
+        bool EventReceived;
     };
 
     virtual ~BSTValueEventSink();
 
     void OnEventReceived(BSTOptional<typename BSTValueEventValue<Event>::Type>& value);
 
-    BSTEventValueData eventData;
-    BSSpinLock dataLock;
+    BSTEventValueData EventDataStruct;
+    BSSpinLock DataLock;
 };
 
 // Keeps the value that came with an event and notes that one came.  src: modding community (Buffout 4 PDB)
 template <>
 void BSTValueEventSink<SaveLoadMessageStringEvent>::OnEventReceived(BSTOptional<SaveLoadMessageStringData>& arRHS)
 {
-    BSAutoLock locker(dataLock);
-    eventData.optionalValue = arRHS;
-    eventData.eventReceived = true;
+    BSAutoLock locker(DataLock);
+    EventDataStruct.OptionalValue = arRHS;
+    EventDataStruct.EventReceived = true;
 }
 }   // namespace ns_BSTValueEventSink_SaveLoadMessageStringEvent_OnEventReceived

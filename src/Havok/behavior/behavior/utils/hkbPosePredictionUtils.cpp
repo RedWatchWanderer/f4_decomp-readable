@@ -70,8 +70,8 @@ public:
 
 struct hkbGeneratorOutput
 {
-    void* m_buffer;             // 0x00
-    bool m_allocated;           // 0x08
+    void* m_tracks;             // 0x00
+    bool m_deleteTracks;           // 0x08
 };
 
 // Header of the buffer a generator output points at: the transform of the
@@ -105,11 +105,11 @@ void hkbPosePredictionUtils::predictWorldFromModel(const hkbCharacter& character
 
     hkbBehaviorGraph_generate_bool(character.m_behaviorGraph, tmpContext, output, false, timeOffset, false);
 
-    const hkbGeneratorOutputBuffer* buffer = static_cast<const hkbGeneratorOutputBuffer*>(output.m_buffer);
+    const hkbGeneratorOutputBuffer* buffer = static_cast<const hkbGeneratorOutputBuffer*>(output.m_tracks);
     const unsigned char* base = reinterpret_cast<const unsigned char*>(buffer);
     predictedWorldFromModel = *reinterpret_cast<const hkQsTransformf*>(base + buffer->m_transformOffset);
 
-    if (output.m_allocated)
+    if (output.m_deleteTracks)
         hkMemoryRouter_easyFree(hkMemoryRouter::GetInstance()->m_heap, const_cast<hkbGeneratorOutputBuffer*>(buffer));
 
     hkbContext_dtor(&tmpContext);

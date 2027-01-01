@@ -16,15 +16,15 @@ void hclConstraintSet_ctor_hclConstraintSetType(void* object, int flags);
 extern const char hclBendStiffnessConstraintSet_vftable;
 
 struct ConstraintSetTail {
-    uint8_t enabled;
+    uint8_t m_bool;
 };
 
 struct ConstraintSetObject {
     const void* vtable;
     uint8_t unk08[0x18];
-    uint64_t* slot20;
+    uint64_t* m_links_m_data;
     uint32_t words[2];
-    ConstraintSetTail tail;
+    ConstraintSetTail m_useRestPoseConfig;
 };
 
 static inline void ClearWord(uint32_t* word, uint32_t value)
@@ -38,9 +38,9 @@ ConstraintSetObject* hclBendStiffnessConstraintSet_ctor(ConstraintSetObject* obj
     const void** vtableSlot = &object->vtable;
     *vtableSlot = (const void*)&hclBendStiffnessConstraintSet_vftable;
     ClearWord(&object->words[1], 0x80000000u);
-    object->slot20 = 0;
+    object->m_links_m_data = 0;
     ClearWord(&object->words[0], 0);
-    object->tail.enabled = 0;
+    object->m_useRestPoseConfig.m_bool = 0;
     return object;
 }
 
@@ -77,7 +77,7 @@ public:
 struct SimClothDataView
 {
 	char pad00[0x38];
-	const hclSimClothData::ParticleData* particleDatas;
+	const hclSimClothData::ParticleData* m_particleDatas_m_data;
 };
 
 // src: RTTI
@@ -121,8 +121,8 @@ public:
 
 	char pad08[0x18];
 	const void* m_links;
-	int m_numLinks;
-	int m_linksCapacity;
+	int m_links_m_size;
+	int m_links_m_capacityAndFlags;
 	bool m_useRestPoseConfig;
 };
 
@@ -132,7 +132,7 @@ void hclBendStiffnessConstraintSet::apply(hclSimClothInstance* simClothInstance,
 	if (constraintStiffness > 0.0f)
 	{
 		hkVector4f* positions = simClothInstance->m_particlePositions;
-		const hclSimClothData::ParticleData* particles = simClothInstance->m_simClothData->particleDatas;
+		const hclSimClothData::ParticleData* particles = simClothInstance->m_simClothData->m_particleDatas_m_data;
 
 		ProfilerContext* context = static_cast<ProfilerContext*>(TlsGetValue(hkMonitorStream_m_instance));
 		if (context->current < context->end)
@@ -147,11 +147,11 @@ void hclBendStiffnessConstraintSet::apply(hclSimClothInstance* simClothInstance,
 
 		if (!m_useRestPoseConfig)
 		{
-			solveBendStiffnessBatch(m_numLinks, positions, particles, m_links, reinterpret_cast<const hkSimdFloat32&>(stiffness));
+			solveBendStiffnessBatch(m_links_m_size, positions, particles, m_links, reinterpret_cast<const hkSimdFloat32&>(stiffness));
 		}
 		else
 		{
-			solveBendStiffnessRestPoseConfigBatch(m_numLinks, positions, particles, m_links, reinterpret_cast<const hkSimdFloat32&>(stiffness));
+			solveBendStiffnessRestPoseConfigBatch(m_links_m_size, positions, particles, m_links, reinterpret_cast<const hkSimdFloat32&>(stiffness));
 		}
 
 		if (context->current < context->end)
@@ -194,7 +194,7 @@ public:
         float m_weightB;
         float m_weightC;
         float m_weightD;
-        float m_stiffness;
+        float m_bendStiffness;
         float m_restCurvature;
         hkUint16 m_particleA;
         hkUint16 m_particleB;
@@ -236,7 +236,7 @@ void solveBendStiffnessBatch(int batchSize, hkVector4f* positions,
         bend.addMul(*positionD, weightD);
 
         hkSimdFloat32 stiffness;
-        stiffness.m_real = _mm_set1_ps(link.m_stiffness);
+        stiffness.m_real = _mm_set1_ps(link.m_bendStiffness);
         stiffness.mul(constraintStiffness);
 
         const hkSimdFloat32 scaleA = weightA * stiffness;

@@ -11,11 +11,11 @@ class TESFileArray;
 class TESForm {
 public:
   virtual void InitItemImpl();
-  TESFileArray* sourceFiles;
-  unsigned formFlags, formID;
-  unsigned short changeFlags;
-  unsigned char formType;
-  bool initialized() const { return ((formFlags >> 3) & 1) != 0; }
+  TESFileArray* SourceFiles;
+  unsigned iFormFlags, iFormID;
+  unsigned short sInGameFormFlags;
+  unsigned char cFormType;
+  bool initialized() const { return ((iFormFlags >> 3) & 1) != 0; }
 };
 class TESFile;
 class TESGrass : public TESForm {};
@@ -77,7 +77,7 @@ void TESLandTexture::InitItemImpl() {
         static_cast<unsigned>(reinterpret_cast<uintptr_t>(node->m_item));
     TESForm_AddCompileIndex(uitempint, TESForm_GetFile(this, -1));
     TESForm *grass = TESForm_GetFormByNumericID(uitempint);
-    if (grass && grass->formType == 0x27) {
+    if (grass && grass->cFormType == 0x27) {
       node->m_item = static_cast<TESGrass *>(grass);
       previous = node;
       node = node->m_pkNext;
@@ -128,7 +128,7 @@ void TESLandTexture::InitItemImpl() {
     uitempint = static_cast<unsigned>(reinterpret_cast<uintptr_t>(pTextureSet));
     TESForm_AddCompileIndex(uitempint, TESForm_GetFile(this, -1));
     TESForm *form = TESForm_GetFormByNumericID(uitempint);
-    if (form && form->formType == 9)
+    if (form && form->cFormType == 9)
       pTextureSet = static_cast<BGSTextureSet *>(form);
     else
       pTextureSet = 0;
@@ -143,7 +143,7 @@ void TESLandTexture::InitItemImpl() {
         static_cast<unsigned>(reinterpret_cast<uintptr_t>(pMaterialType));
     TESForm_AddCompileIndex(uitempint, TESForm_GetFile(this, -1));
     TESForm *form = TESForm_GetFormByNumericID(uitempint);
-    if (form && form->formType == 0x66)
+    if (form && form->cFormType == 0x66)
       pMaterialType = static_cast<BGSMaterialType *>(form);
     else
       pMaterialType = 0;

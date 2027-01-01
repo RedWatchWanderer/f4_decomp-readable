@@ -164,18 +164,18 @@ struct ActorSource {
   ActorSource(Actor *apActor, const ActorHandle &ahActor) throw()
       : pDirect(apActor), hActor(apActor ? *reinterpret_cast<const ActorHandle *>(&BSUntypedPointerHandle_21_5_hNull) : ahActor) {}
 };
-struct ActorRef {
-  NiPointer<Actor> spHeld;
-  Actor *pActor;
-  ActorRef(const ActorSource &arSource) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &arSource) throw() {
     if (arSource.hActor.iBits) {
-      ActorManager::GetSmartPointer(arSource.hActor, spHeld);
-      pActor = spHeld;
+      ActorManager::GetSmartPointer(arSource.hActor, spObject);
+      pObject = spObject;
     } else
-      pActor = arSource.pDirect;
+      pObject = arSource.pDirect;
   }
-  operator Actor *() const { return pActor; }
-  Actor *operator->() const { return pActor; }
+  operator Actor *() const { return pObject; }
+  Actor *operator->() const { return pObject; }
 };
 
 class CombatController {
@@ -267,7 +267,7 @@ public:
 bool CombatBehaviorContextAvoidThreat::CheckShouldEvade() const {
   bool bresult = false;
   CombatController *pController = GetCombatController();
-  ActorRef spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
+  CombatHandlePtr_Actor spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
   float fEvadeChance = CombatAIFormulas::CalcEvadeChance(spattacker);
   if (!(BSRandom::Float0To1() > fEvadeChance)) {
     unsigned uiType = spThreat->GetClassTypeNT();
@@ -379,18 +379,18 @@ struct ActorSource {
   ActorSource(Actor *apActor, const ActorHandle &ahActor) throw()
       : pDirect(apActor), hActor(apActor ? *reinterpret_cast<const ActorHandle *>(&BSUntypedPointerHandle_21_5_hNull) : ahActor) {}
 };
-struct ActorRef {
-  NiPointer<Actor> spHeld;
-  Actor *pActor;
-  ActorRef(const ActorSource &arSource) throw() {
+struct CombatHandlePtr_Actor {
+  NiPointer<Actor> spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &arSource) throw() {
     if (arSource.hActor.iBits) {
-      ActorManager::GetSmartPointer(arSource.hActor, spHeld);
-      pActor = spHeld;
+      ActorManager::GetSmartPointer(arSource.hActor, spObject);
+      pObject = spObject;
     } else
-      pActor = arSource.pDirect;
+      pObject = arSource.pDirect;
   }
-  operator Actor *() const { return pActor; }
-  Actor *operator->() const { return pActor; }
+  operator Actor *() const { return pObject; }
+  Actor *operator->() const { return pObject; }
 };
 
 class CombatController {
@@ -455,7 +455,7 @@ public:
 bool CombatBehaviorContextAvoidThreat::CheckShouldAvoid() const {
   bool bresult = false;
   CombatController *pController = GetCombatController();
-  ActorRef spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
+  CombatHandlePtr_Actor spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
   CombatThreat *pThreat = spThreat;
   unsigned uiExplosion = CombatThreatExplosion::GetClassTypeStatic();
   if (pThreat->GetClassTypeNT() == uiExplosion) {
@@ -764,15 +764,15 @@ struct ActorSource {
   ActorSource(Actor *a, const ActorHandle &h)
       : direct(a), handle(a ? BSUntypedPointerHandle_21_5_hNull : h) {}
 };
-struct ActorRef {
-  Actor *held;
-  Actor *actor;
-  ActorRef(const ActorSource &source) : held(0) {
+struct CombatHandlePtr_Actor {
+  Actor *spObject;
+  Actor *pObject;
+  CombatHandlePtr_Actor(const ActorSource &source) : spObject(0) {
     if (source.handle) {
-      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, held);
-      actor = held;
+      BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(source.handle.value, spObject);
+      pObject = spObject;
     } else
-      actor = source.direct;
+      pObject = source.direct;
   }
 };
 
@@ -831,9 +831,9 @@ public:
 // src: PC_PDB_2019 0x1410e15f0
 void CombatBehaviorEvadeThreat::Update() {
   CombatController *pController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-  ActorRef spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
-  Actor *retained = spattacker.held;
-  Actor *pAttacker = spattacker.actor;
+  CombatHandlePtr_Actor spattacker(ActorSource(pController->spCachedAttacker, ActorHandle(pController->hAttacker)));
+  Actor *retained = spattacker.spObject;
+  Actor *pAttacker = spattacker.pObject;
   if (CombatUtilities::IsTargetIncapacitated(pAttacker)) {
     CombatBehaviorThread *pThread = CombatBehaviorController_pCurrentThread;
     pThread->SetFailed(true);
@@ -902,28 +902,28 @@ public:
     template<class T>
     void Write(T value)
     {
-        uint32_t end = size + sizeof(T);
-        if (end > capacity)
+        uint32_t end = iBufferPosition + sizeof(T);
+        if (end > iBufferSize)
             ExpandBuffer(end);
-        *reinterpret_cast<T*>(data + size) = value;
-        size = end;
+        *reinterpret_cast<T*>(Buffer + iBufferPosition) = value;
+        iBufferPosition = end;
     }
 
 protected:
     void ExpandBuffer(uint32_t auiSize);
 
     void* unknown00;
-    uint8_t* data;         // 0x08
-    uint32_t capacity;     // 0x10
-    uint32_t size;         // 0x14
+    uint8_t* Buffer;         // 0x08
+    uint32_t iBufferSize;     // 0x10
+    uint32_t iBufferPosition;         // 0x14
 };
 
 class AITimer
 {
 public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const throw();
-    float fStart;
-    float fEnd;
+    float fStartTime;
+    float fTargetTime;
 };
 
 template <class T> class CombatFlagsT
@@ -955,7 +955,7 @@ class BSTSmartPointerIntrusiveRefCount;
 template <class T, class R> class BSTSmartPointer
 {
 public:
-    T* pObject;
+    T* pPtr;
 };
 
 class BSPathingStreamWrite
@@ -1480,25 +1480,25 @@ class CombatHandlePtr
 public:
     CombatHandlePtr(const CombatHandlePtrProxy<T>& arProxy)
     {
-        spPointer.m_pObject = 0;
+        spObject.m_pObject = 0;
         if (arProxy.hHandle.iBits)
         {
-            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spPointer);
-            pPointer = spPointer.m_pObject;
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
+            pObject = spObject.m_pObject;
         }
         else
         {
-            pPointer = arProxy.pPointer;
+            pObject = arProxy.pPointer;
         }
     }
     ~CombatHandlePtr()
     {
-        if (spPointer.m_pObject)
-            spPointer.m_pObject->DecRefCount();
+        if (spObject.m_pObject)
+            spObject.m_pObject->DecRefCount();
     }
 
-    NiPointer<T> spPointer;
-    T* pPointer;
+    NiPointer<T> spObject;
+    T* pObject;
 };
 
 static __forceinline CombatHandlePtrProxy<Actor> GetAttackerProxy()
@@ -1510,7 +1510,7 @@ static __forceinline CombatHandlePtrProxy<Actor> GetAttackerProxy()
 void CombatBehaviorAvoidThreatCover::Enter()
 {
     CombatHandlePtr<Actor> spattacker(GetAttackerProxy());
-    Actor* pattacker = spattacker.pPointer;
+    Actor* pattacker = spattacker.pObject;
 
     CombatCoverLocation* pCoverLocation = CombatCoverActorUtilities::GetCoverLocation(*pattacker);
     CombatBehaviorContextAvoidThreat& rContext = GetContext();
@@ -1586,9 +1586,9 @@ public:
     float fHeight;
     float fAngle;
     float fGravity;
-    AITimeStamp kStartTimeStamp;
+    AITimeStamp fStartTimeStamp;
 
-    AITimeStamp GetStartTime() const { return kStartTimeStamp; }
+    AITimeStamp GetStartTime() const { return fStartTimeStamp; }
 };
 
 class CombatThreatExplosion : public CombatThreat
@@ -1615,8 +1615,8 @@ static inline float ToFloat(const AITimeStamp& arTimeStamp)
 
 struct lambda_627558ed2f36f2814ba651d21ffb7052
 {
-    NiPointer<CombatThreat>& rspTarget;
-    const AITimeStamp& rkTimeStamp;
+    NiPointer<CombatThreat>& __this;
+    const AITimeStamp& fpathStartedTimeStamp;
 
     BSContainer::ForEachResult operator()(const NiPointer<CombatThreat>& arspThreat) const;
 };
@@ -1624,11 +1624,11 @@ struct lambda_627558ed2f36f2814ba651d21ffb7052
 // src: PC_PDB_2019 0x1410e4c40
 BSContainer::ForEachResult lambda_627558ed2f36f2814ba651d21ffb7052::operator()(const NiPointer<CombatThreat>& arspThreat) const
 {
-    rspTarget = (arspThreat->GetClassType() == CombatThreatExplosion::GetClassTypeStatic() &&
-                 !(ToFloat(arspThreat->GetStartTime()) > rkTimeStamp.fTimeStamp))
+    __this = (arspThreat->GetClassType() == CombatThreatExplosion::GetClassTypeStatic() &&
+                 !(ToFloat(arspThreat->GetStartTime()) > fpathStartedTimeStamp.fTimeStamp))
                     ? NiPointer<CombatThreat>()
                     : arspThreat;
-    return rspTarget ? BSContainer::kAbort : BSContainer::kContinue;
+    return __this ? BSContainer::kAbort : BSContainer::kContinue;
 }
 }   // namespace ns_CombatBehaviorAvoidThreat_lambda_627558ed_operator_call
 
@@ -1642,7 +1642,7 @@ struct BSFixedString {
 
 struct CombatBehaviorTreeNode {
     char header[8];
-    char name[8];
+    char Name[8];
 };
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
@@ -1657,7 +1657,7 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextAvoidTh
     CombatBehaviorTreeNode* pnode = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextAvoidThreat(arCondition, true);
     char pname[260];
     FormatTextBuffer(pname, 260, "ConditionalNode - %s", apName);
-    BSFixedString_operator_assign_2(pnode->name, BSFixedString(pname));
+    BSFixedString_operator_assign_2(pnode->Name, BSFixedString(pname));
     CombatBehaviorTreeNode_AddChild(pnode, apNode);
     CombatBehaviorTree_AddNode(result, apName, apNode);
     return result;
@@ -1784,11 +1784,11 @@ template<class GoalPolicy, class SearchPolicy>
 class CombatPathRequestGeneric {
 public:
     CombatPathRequestGeneric(const GoalPolicy& arGoalPolicy, const SearchPolicy& arSearchPolicy)
-        : GoalPolicyCopy(arGoalPolicy), SearchPolicyCopy(arSearchPolicy) {}
+        : GoalData(arGoalPolicy), SearchData(arSearchPolicy) {}
 
     BSTSmartPointer<CombatPathingRequest> spRequest;   // meaning unknown
-    GoalPolicy GoalPolicyCopy;
-    SearchPolicy SearchPolicyCopy;
+    GoalPolicy GoalData;
+    SearchPolicy SearchData;
 };
 
 class CombatPathUtilities {
@@ -1851,7 +1851,7 @@ public:
     char searchState[0x168];
     BSTSmartPointer<CombatPathingRequest> spRequest;
     char searchNodes[0x50];
-    int eSearchState;
+    int eState;
 };
 
 class CombatPathingGoalPolicyAvoidThreat
@@ -1862,7 +1862,7 @@ public:
     void Setup(CombatNavmeshSearch* apSearch) { pSearch = apSearch; }
 
     CombatNavmeshSearch* pSearch;
-    float fBestScore;
+    float fCurrentThreatScore;
 };
 
 class CombatPathingSearchPolicyStandard
@@ -1888,7 +1888,7 @@ public:
         : CombatNavmeshSearch(apBuilder, arspRequest)
     {
         if (!spRequest->SetupSearch(this))
-            eSearchState = 2;
+            eState = 2;
         GoalPolicy::Setup(this);
         SearchPolicy::Setup(this);
     }
@@ -1951,15 +1951,15 @@ BSPathingSolution* BSPathingSolution_ctor(void* memory);         // constructs t
 void BSPathingSolution_dtor(BSPathingSolution* request);         // destroys the request
 
 // Owning reference to a request; the last one destroys and frees it.
-struct RequestRef {
-    RequestRef(BSPathingSolution* target) : request(target)
+struct BSTSmartPointer_BSPathingSolution {
+    BSTSmartPointer_BSPathingSolution(BSPathingSolution* target) : pPtr(target)
     {
-        if (request)
-            _InterlockedIncrement(reinterpret_cast<long*>(&request->uiRefCount));
+        if (pPtr)
+            _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount));
     }
-    ~RequestRef()
+    ~BSTSmartPointer_BSPathingSolution()
     {
-        BSPathingSolution* held = request;
+        BSPathingSolution* held = pPtr;
         if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->uiRefCount)) == 0) {
             BSPathingSolution_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1968,12 +1968,12 @@ struct RequestRef {
         }
     }
 
-    BSPathingSolution* request;
+    BSPathingSolution* pPtr;
 };
 
 // The object whose first field the request is made for.
-struct Source {
-    BSPathingRequest* target;       // 0x00
+struct CombatPathRequest {
+    BSPathingRequest* spRequest;       // 0x00
 };
 
 struct Queue;
@@ -1981,20 +1981,20 @@ struct Queue;
 extern Queue* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 extern Handler* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
-bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const RequestRef& request);
+bool BSPathing_BuildPath(Queue* queue, const SharedRef& target, const BSTSmartPointer_BSPathingSolution& request);
 bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef& target,
-                   const RequestRef& request);
+                   const BSTSmartPointer_BSPathingSolution& request);
 
 // Builds a new request and passes it, with the source's target, to the queue and then to the handler; true when
 // both accept it.
-bool CombatPathRequest_Build_CombatPathingGoalPolicyAvoidThreat(Source* source, void* apPath)
+bool CombatPathRequest_Build_CombatPathingGoalPolicyAvoidThreat(CombatPathRequest* source, void* apPath)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
-    RequestRef request(memory ? BSPathingSolution_ctor(memory) : 0);
-    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->target, request);
-    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->target, request) : false;
+    BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
+    bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
+    return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
 }
 }   // namespace ns_CombatPathRequest_Build_CombatPathingGoalPolicyAvoidThreat
 
@@ -2027,11 +2027,11 @@ inline void BSPathingSolution::Destroy()
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
 }
 
-struct SharedPointer {
-    BSPathingSolution* object;
+struct BSTSmartPointer_BSPathingSolution {
+    BSPathingSolution* pPtr;
     void Release() {
-        if (object) {
-            object->Release();
+        if (pPtr) {
+            pPtr->Release();
         }
     }
 };
@@ -2069,9 +2069,9 @@ struct Owner {
 };
 
 int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyAvoidThreat();
-bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, SharedPointer& shared);
+bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, BSTSmartPointer_BSPathingSolution& shared);
 
-bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyAvoidThreat(Owner* owner, const CountedPointer& aspRequest, SharedPointer& aspRetSolution)
+bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyAvoidThreat(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
     bool result;
     if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyAvoidThreat()) {
@@ -2142,9 +2142,9 @@ class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
-        : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
+        : pSearch(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    CombatNavmeshSearch* pState;
+    CombatNavmeshSearch* pSearch;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -2219,9 +2219,9 @@ class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
-        : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
+        : pSearch(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    CombatNavmeshSearch* pState;
+    CombatNavmeshSearch* pSearch;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -2258,10 +2258,10 @@ public:
     public:
         // The object, or none when the pointer has no stack.  src: reasoned
         template <class T>
-        T* Get() const { return stack ? reinterpret_cast<T*>(stack->buffer + offset) : 0; }
+        T* Get() const { return pThread ? reinterpret_cast<T*>(pThread->buffer + uiStackIndex) : 0; }
 
-        CombatBehaviorStack* stack;
-        uint32_t offset;
+        CombatBehaviorStack* pThread;
+        uint32_t uiStackIndex;
     };
 
     // CombatBehaviorStack::CheckBuffer(uint)  // src: modding community (Buffout 4 PDB)
@@ -2289,14 +2289,14 @@ public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
     void CombatBehaviorThread_Descend_uint(uint32_t child);
 
-    CombatBehaviorStack stack;
+    CombatBehaviorStack Stack;
     uint8_t pad010[0x108];
-    uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
+    uint32_t StackFrameArray_iSize;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
-    CombatBehaviorStack::ObjectPtr context;
-    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorStack::ObjectPtr ContextPtr;
+    CombatBehaviorTreeNode* pCurrentNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
-    uint32_t state;  // src: reasoned (1: do not descend)
+    uint32_t eStatus;  // src: reasoned (1: do not descend)
 };
 
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
@@ -2353,15 +2353,15 @@ public:
     // (Buffout 4 PDB)
     void EnterContext(CombatBehaviorThread* thread, CombatBehaviorStack::ObjectPtr object)
     {
-        thread->stack.Push(thread->context);
-        CombatBehaviorStack::ObjectPtr newContext = { &thread->stack, thread->lastObjectOffset - 1 };
-        thread->context = newContext;
-        void* node = thread->activeNode;
+        thread->Stack.Push(thread->ContextPtr);
+        CombatBehaviorStack::ObjectPtr newContext = { &thread->Stack, thread->StackFrameArray_iSize - 1 };
+        thread->ContextPtr = newContext;
+        void* node = thread->pCurrentNode;
         Context* context = object.Get<Context>();
         context->Enter();
-        if (node == thread->activeNode) {
+        if (node == thread->pCurrentNode) {
             context->Update();
-            if (thread->state != 1) {
+            if (thread->eStatus != 1) {
                 thread->CombatBehaviorThread_Descend_uint(0);
             }
         }
@@ -2374,11 +2374,11 @@ template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAvoidThreat>::Enter(CombatBehaviorThread* thread)
 {
     uint32_t dataSize = (BSTSingletonImplicit<CombatStaticBlackboardMemberArray<ContextBlackboard> >::QInstance()->dataSize + 3) & ~3u;
-    uint32_t newSize = thread->stack.size + ((dataSize + sizeof(CombatBehaviorContextAvoidThreat) + 3) & ~3u);
-    thread->stack.CombatBehaviorStack_CheckBuffer(newSize);
-    CombatBehaviorStack::ObjectPtr object = { &thread->stack, thread->stack.size };
-    thread->stack.size = newSize;
-    new (thread->stack.buffer + object.offset) CombatBehaviorContextAvoidThreat();
+    uint32_t newSize = thread->Stack.size + ((dataSize + sizeof(CombatBehaviorContextAvoidThreat) + 3) & ~3u);
+    thread->Stack.CombatBehaviorStack_CheckBuffer(newSize);
+    CombatBehaviorStack::ObjectPtr object = { &thread->Stack, thread->Stack.size };
+    thread->Stack.size = newSize;
+    new (thread->Stack.buffer + object.uiStackIndex) CombatBehaviorContextAvoidThreat();
     EnterContext(thread, object);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_Enter_CombatBehaviorContextAvoidThreat
@@ -2442,8 +2442,8 @@ public:
     }
 };
 
-struct SingletonArray { uint64_t aBase[3]; uint32_t uiDataSize; };
-SingletonArray* GetSingletonArray();
+struct CombatStaticBlackboardMemberArray { uint64_t MemberArray[3]; uint32_t uiMemberSize; };
+CombatStaticBlackboardMemberArray* GetSingletonArray();
 class CombatBehaviorContextAvoidThreat : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAvoidThreat, CombatBehaviorContextBase> > {
 public:
     CombatSmartPtr<CombatThreat> spThreat;
@@ -2471,8 +2471,8 @@ public:
     };
 
     CombatBehaviorStack Stack;
-    uint64_t aStackFrameStorage[33];
-    uint32_t uiStackFrameCount;
+    uint64_t StackFrameArray_ExtendedBuffer[33];
+    uint32_t StackFrameArray_iSize;
     uint32_t uiStackFramePad;
     uint64_t uiStackPosition;
     ObjectPtr ContextPtr;
@@ -2489,7 +2489,7 @@ template <>
 void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAvoidThreat>::LoadGame(
     CombatBehaviorThread* apThread, BGSLoadFormBuffer* apBuffer) const
 {
-    uint32_t uiBBSize = (GetSingletonArray()->uiDataSize + 3) & ~3U;
+    uint32_t uiBBSize = (GetSingletonArray()->uiMemberSize + 3) & ~3U;
     uint32_t uiOldOff = apThread->Stack.uiSize;
     uint32_t uiNewSize = uiOldOff + ((uiBBSize + static_cast<uint32_t>(5) + 3) & ~3U);
     apThread->Stack.CheckBuffer(uiNewSize);
@@ -2503,7 +2503,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextAvoidThreat>::Load
     (&apThread->Stack.uiSize)[0] = uiFrameNew;
     CombatBehaviorThread::ObjectPtr* pSaved = reinterpret_cast<CombatBehaviorThread::ObjectPtr*>((&apThread->Stack.pBuffer)[0] + uiFrameOff);
     pSaved->CopyFrom((&apThread->ContextPtr)[0]);
-    apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->uiStackFrameCount - 1);
+    apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->StackFrameArray_iSize - 1);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_LoadGame_CombatBehaviorContextAvoidThreat
 
@@ -2738,17 +2738,17 @@ struct Source
 extern void PathingStreamLoadGame_ctor(Source* source);
 extern void PathingStreamLoadGame_dtor(Source* source);
 
-struct SourceScope
+struct PathingStreamLoadGame
 {
     Source source;
-    SourceScope() { PathingStreamLoadGame_ctor(&source); }
-    ~SourceScope() { PathingStreamLoadGame_dtor(&source); }
+    PathingStreamLoadGame() { PathingStreamLoadGame_ctor(&source); }
+    ~PathingStreamLoadGame() { PathingStreamLoadGame_dtor(&source); }
 };
 
 // Fetches a reference-counted object from a temporary source and stores it in a smart pointer.
 void CombatPathRequest_LoadGame_CombatPathingGoalPolicyAvoidThreat(RefPtr* destination)
 {
-    SourceScope stream;
+    PathingStreamLoadGame stream;
     RefPtr fetched;
     stream.source.vtable->fetch(&stream.source, &fetched);
     *destination = fetched;

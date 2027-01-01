@@ -44,24 +44,24 @@ struct hkbnpRagdollInterface
 struct hkbnpRagdollPoweredConstraintController
 {
     void* vtable;
-    uint32_t unk08;
+    uint32_t m_memSizeAndRefCount;
     uint32_t unk0c;
-    void* unk10;
+    void* m_controller;
 };
 
 hkbnpRagdollPoweredConstraintController* hkbnpRagdollPoweredConstraintController_ctor(hkbnpRagdollPoweredConstraintController* result, hkbnpRagdollInterface* ragdollInterface)
 {
     result->vtable = &hkbnpRagdollPoweredConstraintController_vftable;
-    result->unk08 = 0xffff0001;
+    result->m_memSizeAndRefCount = 0xffff0001;
 
     TlsBlock* tls = (TlsBlock*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* allocator = (hkMemoryAllocator*)tls->allocator;
     void* memory = allocator->blockAlloc(0x48);
 
     if (memory != 0)
-        result->unk10 = hknpRagdollMotorController_ctor(memory, ragdollInterface->m_ragdoll, 0);
+        result->m_controller = hknpRagdollMotorController_ctor(memory, ragdollInterface->m_ragdoll, 0);
     else
-        result->unk10 = 0;
+        result->m_controller = 0;
 
     return result;
 }
@@ -76,7 +76,7 @@ struct hkbnpRagdollPoweredConstraintController
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    hknpRagdollMotorController* m10; // +0x10
+    hknpRagdollMotorController* m_controller; // +0x10
 };
 
 struct hknpRagdollMotorController
@@ -90,9 +90,9 @@ extern unsigned char hkbnpRagdollPoweredConstraintController_vftable[];
 void* hkbnpRagdollPoweredConstraintController_dtor(hkbnpRagdollPoweredConstraintController* apArg1)
 {
     apArg1->m0 = hkbnpRagdollPoweredConstraintController_vftable;
-    if (apArg1->m10 != 0)
+    if (apArg1->m_controller != 0)
     {
-        delete apArg1->m10;
+        delete apArg1->m_controller;
     }
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
@@ -127,7 +127,7 @@ struct hkaSkeleton {
     uint64_t m_parentIndices_m_data;
     uint64_t unk20;
     uint64_t m_bones_m_data;
-    int m_numBones;
+    int m_bones_m_size;
 };
 
 struct hknpRagdoll {
@@ -171,10 +171,10 @@ public:
 
     uint64_t unk08;
     const hknpRagdoll* m_ragdoll;
-    float m_gain;
+    float m_strength;
     uint32_t unk1C;
-    hkArrayRef<hkQsTransformf> m_poseLocalSpace;
-    hkArrayRef<float> m_boneWeights;
+    hkArrayRef<hkQsTransformf> m_desiredPose;
+    hkArrayRef<float> m_boneStrengths;
 };
 
 
@@ -196,24 +196,24 @@ void hkbnpRagdollPoweredConstraintController::driveToPose(const hkbRagdollContro
     (void)deltaTime;
     updateJointMotors(data.m_poweredControlData, data.m_boneIndexToDataIndex, data.m_boneWeights);
     if (data.m_numControlDatas <= 0) {
-        m_controller->m_gain = hkMath_clamp(0.0f, 0.0f, 1.0f);
+        m_controller->m_strength = hkMath_clamp(0.0f, 0.0f, 1.0f);
     }
 
-    int numBones = m_controller->m_ragdoll->m_skeleton->m_numBones;
-    m_controller->m_poseLocalSpace.setUserData(data.m_poseLocalSpace, numBones);
-    m_controller->m_boneWeights.setUserData(data.m_boneWeights, numBones);
+    int numBones = m_controller->m_ragdoll->m_skeleton->m_bones_m_size;
+    m_controller->m_desiredPose.setUserData(data.m_poseLocalSpace, numBones);
+    m_controller->m_boneStrengths.setUserData(data.m_boneWeights, numBones);
 
     m_controller->driveToPose();
 
-    m_controller->m_poseLocalSpace.clearUserData();
-    m_controller->m_boneWeights.clearUserData();
+    m_controller->m_desiredPose.clearUserData();
+    m_controller->m_boneStrengths.clearUserData();
 }
 
 // @f4 0x1419c0e80  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.cpp:119
 struct Target
 {
     uint8_t unk00[0x10];
-    uint8_t flag;
+    uint8_t m_type;
     uint8_t unk11[0x1c - 0x11];
     float x;
     float y;
@@ -224,22 +224,22 @@ struct Target
 
 struct Source
 {
-    float x;
-    float y;
-    float z;
-    float w;
-    float v;
+    float m_maxForce;
+    float m_tau;
+    float m_damping;
+    float m_proportionalRecoveryVelocity;
+    float m_constantRecoveryVelocity;
 };
 
 void hkbnpRagdollPoweredConstraintController_setMotor(void* unused, Target* target, const Source* source, float scale)
 {
-    if (target != 0 && target->flag == 1)
+    if (target != 0 && target->m_type == 1)
     {
-        target->x = source->x * scale;
-        target->y = source->y;
-        target->z = source->z;
-        target->w = source->w;
-        target->v = source->v;
+        target->x = source->m_maxForce * scale;
+        target->y = source->m_tau;
+        target->z = source->m_damping;
+        target->w = source->m_proportionalRecoveryVelocity;
+        target->v = source->m_constantRecoveryVelocity;
     }
 }
 
@@ -414,7 +414,7 @@ typedef hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> hknpCon
 class hknpConstraint
 {
 public:
-    unsigned int m_constraintId;                // 0x00
+    unsigned int m_bodyIdA;                // 0x00
     char pad04[0x38 - 4];
 };
 
@@ -422,8 +422,8 @@ class hknpConstraintManager
 {
 public:
     char pad00[8];
-    hknpConstraint* m_constraints;              // 0x08
-    int m_constraintsSize;                      // 0x10
+    hknpConstraint* m_constraintBuffer;              // 0x08
+    int m_capacity;                      // 0x10
     char pad14[0x30 - 0x14];
 };
 
@@ -443,7 +443,7 @@ bool hknpWorld::isConstraintValid(hknpConstraintId constraintId) const
 {
     ReadAccessGuard guard(m_threadSafetyCheck);
     bool valid;
-    if (constraintId.m_value != 0x7fffffff && constraintId.m_value < (unsigned)m_constraintManager.m_constraintsSize && m_constraintManager.m_constraints[constraintId.m_value].m_constraintId != 0x7fffffff)
+    if (constraintId.m_value != 0x7fffffff && constraintId.m_value < (unsigned)m_constraintManager.m_capacity && m_constraintManager.m_constraintBuffer[constraintId.m_value].m_bodyIdA != 0x7fffffff)
         valid = true;
     else
         valid = false;

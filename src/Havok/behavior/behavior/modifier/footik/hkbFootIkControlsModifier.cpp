@@ -20,34 +20,34 @@ struct Source
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_nearbyCharacters_m_data;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t m_userData;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    void* unk58;
+    uint64_t m_generatorOutput;
+    uint64_t m_name;
+    uint64_t m_ragdollDriver;
+    uint64_t m_ragdollInterface;
+    uint64_t m_characterControllerDriver;
+    void* m_footIkDriver;
 };
 
-struct Result
+struct hkArray_hkbFootIkDriver_InternalLegData
 {
-    void* data;
-    uint32_t count;
+    void* m_data;
+    uint32_t m_size;
 };
 
-Result* hkbFootIkDriver_getInternalLegData(void* object);
+hkArray_hkbFootIkDriver_InternalLegData* hkbFootIkDriver_getInternalLegData(void* object);
 void hkbFootIkControlsModifierUtils_setLegOutputProperties(void* dest, void* data, uint32_t count);
 
 void hkbFootIkControlsModifier_activate(hkbFootIkControlsModifier* dest, Source** context)
 {
-    void* object = (*context)->unk58;
+    void* object = (*context)->m_footIkDriver;
     if (object)
     {
-        Result* result = hkbFootIkDriver_getInternalLegData(object);
-        hkbFootIkControlsModifierUtils_setLegOutputProperties(dest, result->data, result->count);
+        hkArray_hkbFootIkDriver_InternalLegData* result = hkbFootIkDriver_getInternalLegData(object);
+        hkbFootIkControlsModifierUtils_setLegOutputProperties(dest, result->m_data, result->m_size);
     }
 }
 }   // namespace ns_hkbFootIkControlsModifier_activate
@@ -185,7 +185,7 @@ public:
 
     void addTimerCommand(const char* name)
     {
-        if (m_end < m_capacityMinusCommandSize) {
+        if (m_end < m_capacityMinus16) {
             TimerCommand* command = reinterpret_cast<TimerCommand*>(m_end);
             command->m_name = name;
             command->setTime();
@@ -197,7 +197,7 @@ private:
     char* m_start;
     char* m_end;
     char* m_capacity;
-    char* m_capacityMinusCommandSize;
+    char* m_capacityMinus16;
 };
 
 class hkbRagdollDriver;
@@ -746,7 +746,7 @@ public:
         {
             m_hitSomething.m_bool = false;
             m_isPlantedMS.m_bool = false;
-            unk26.m_bool = true;
+            m_enabled.m_bool = true;
         }
 
         hkVector4f       m_groundPosition;
@@ -754,7 +754,7 @@ public:
         float            m_verticalError;
         hkBool           m_hitSomething;
         hkBool           m_isPlantedMS;
-        hkBool           unk26;
+        hkBool           m_enabled;
     };
 };
 

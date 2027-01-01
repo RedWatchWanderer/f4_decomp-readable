@@ -20,7 +20,7 @@ namespace CompactingStore {
             void* data;
             StoreBlock* next;
         };
-        uint32_t state;
+        uint32_t uiAccessFlags;
     };
 
     class HandleType {
@@ -39,7 +39,7 @@ namespace CompactingStore {
     };
 
     struct FreeBlock : BlockHeader {
-        FreeBlock* next;
+        FreeBlock* pRight; // here a list link: next
     };
 
     static_assert(sizeof(BlockHeader) == 16, "block header");
@@ -116,7 +116,7 @@ namespace CompactingStore {
                         bestBlockEnd = limit;
                         bestEnd = finish;
                     }
-                    current = current->next;
+                    current = current->pRight;
                 } while (current != list);
                 originalSize = bestSize;
                 prefix = bestPrefix;
@@ -234,14 +234,14 @@ namespace CompactingStore {
                         uint32_t index = BinIndex(suffix);
                         FreeBlock*& list = index < NumBins ? pSmallFreeA[index] : pCurrentFree;
                         if (list) {
-                            remainder->next = list;
+                            remainder->pRight = list;
                             remainder->previous = list->previous;
-                            list->previous->next = remainder;
+                            list->previous->pRight = remainder;
                             list->previous = remainder;
                             list = remainder;
                         } else {
                             remainder->previous = remainder;
-                            remainder->next = remainder;
+                            remainder->pRight = remainder;
                             list = remainder;
                         }
                         ++uiNumFreeBlocks;
@@ -265,7 +265,7 @@ namespace CompactingStore {
                         pLastBlock = block;
                     owner->data = block + 1;
                     // The upper nine bits hold the alignment mask.
-                    owner->state = padding << 23;
+                    owner->uiAccessFlags = padding << 23;
                     arResult.pStoreBlock = owner;
                     if (remainder) {
                         MergeFrom(remainder);
@@ -273,7 +273,7 @@ namespace CompactingStore {
                     }
                     success = true;
                 } else {
-                    owner->state = UINT32_MAX;
+                    owner->uiAccessFlags = UINT32_MAX;
                     owner->next = pFreeStoreBlockList;
                     pFreeStoreBlockList = owner;
                 }
@@ -310,17 +310,17 @@ struct SpinWait {
 
 class BSNonReentrantSpinLock {
 public:
-  long value;
+  long uiLock;
   void Lock() {
     SpinWait spin;
-    while (_InterlockedCompareExchange(&value, 1, 0) != 0) {
+    while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0) {
       spin.wait();
     }
     _mm_mfence();
   }
   void Unlock() {
     _mm_mfence();
-    _InterlockedExchange(&value, 0);
+    _InterlockedExchange(&uiLock, 0);
   }
 };
 
@@ -340,14 +340,14 @@ public:
     T entries[N];
     Page *next;
   };
-  void *alloc;
-  Page *head;
+  void *pScrapHeap;
+  Page *pHead;
   Page **next;
   Page *tail;
-  Page *freePages;
-  T *endPos;
-  T *beginPos;
-  unsigned size;
+  Page *pAvail;
+  T *pCurrAddPos;
+  T *pCurrHeadPos;
+  unsigned Size;
   struct Iterator {
     T *value;
     Page *page;
@@ -364,13 +364,13 @@ public:
     }
   };
   Iterator end() const {
-    T *current = endPos;
+    T *current = pCurrAddPos;
     if (tail && current >= tail->entries + N && tail->next)
       current = tail->next->entries;
     return Iterator(current, 0);
   }
   Iterator begin() const {
-    return beginPos == endPos ? end() : Iterator(head ? beginPos : 0, head);
+    return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
   }
 };
 
@@ -383,7 +383,7 @@ struct StoreBlock;
 
 class BatchDeallocateOperation {
 public:
-  BSTObjectArena<StoreBlock *, 32> BlocksA;
+  BSTObjectArena<StoreBlock *, 32> HandleArena;
   char pad40[8];
   IMemoryTracker *pTrack;
   bool bTrack;
@@ -421,11 +421,11 @@ class Store : public IMemoryStoreBase {
 
 // src: PC_PDB_2019 0x141b18490
 void Store::ProcessBatchDeallocate(BatchDeallocateOperation &arBatch) {
-  if (arBatch.BlocksA.size) {
+  if (arBatch.HandleArena.Size) {
     _InterlockedIncrement(&CompactingStore_uiWantFree);
     LockGuard lock(Lock);
-    BSTObjectArena<StoreBlock *, 32>::Iterator it = arBatch.BlocksA.begin();
-    BSTObjectArena<StoreBlock *, 32>::Iterator end = arBatch.BlocksA.end();
+    BSTObjectArena<StoreBlock *, 32>::Iterator it = arBatch.HandleArena.begin();
+    BSTObjectArena<StoreBlock *, 32>::Iterator end = arBatch.HandleArena.end();
     IMemoryTracker *pTrack = arBatch.pTrack;
     bool bTrack = arBatch.bTrack;
     CurrentThread = GetCurrentThreadId();

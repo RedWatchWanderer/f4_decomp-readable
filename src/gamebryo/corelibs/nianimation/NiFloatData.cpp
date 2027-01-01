@@ -40,9 +40,9 @@ extern FillFunc_141c1d250 NiAnimationKey_ms_fillderived[];
 void NiObject_LoadBinary(void* self, NiStream* stream);
 
 struct NiFloatData {
-    uint64_t unk00, unk08, unk10, unk18;
-    uint32_t unk20;
-    uint8_t unk24;
+    uint64_t unk00, unk08, unk10, m_pkKeys;
+    uint32_t m_eType;
+    uint8_t m_ucKeySize;
 };
 
 // Takes over the data block.
@@ -63,10 +63,10 @@ void NiFloatData_LoadBinary(NiFloatData* self, NiStream& stream)
     ReadBytes_141c1d250(&stream, &uiNumKeys, 4);
     if (uiNumKeys > 0) {
         ReadBytes_141c1d250(&stream, &eType, 4);
-        self->unk24 = NiAnimationKey_ms_keysizes[eType];
+        self->m_ucKeySize = NiAnimationKey_ms_keysizes[eType];
         MakeFunc_141c1d250 cf = NiAnimationKey_ms_loaders[eType];
         void* pkKeys = cf(&stream, uiNumKeys);
-        NiAnimationKey_ms_fillderived[eType](pkKeys, uiNumKeys, self->unk24);
+        NiAnimationKey_ms_fillderived[eType](pkKeys, uiNumKeys, self->m_ucKeySize);
         NiFloatData_ReplaceAnim(self, pkKeys, uiNumKeys, eType);
     }
 }
@@ -102,29 +102,29 @@ public:
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
-    uint64_t bytesDone;  // 08
+    uint64_t m_uiAbsoluteCurrentPos;  // 08
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
 struct PairStream {
     uint8_t unk000[0x398];
-    PairBinaryStream* input;   // 398
-    PairBinaryStream* output;  // 3A0
+    PairBinaryStream* m_pkIstr;   // 398
+    PairBinaryStream* m_pkOstr;  // 3A0
 };
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
-    PairBinaryStream* input = stream.input;
-    input->bytesDone += input->Read(&value, sizeof(T));
+    PairBinaryStream* input = stream.m_pkIstr;
+    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
-    PairBinaryStream* output = stream.output;
-    output->bytesDone += output->DoWrite(&value, sizeof(T));
+    PairBinaryStream* output = stream.m_pkOstr;
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 // src: modding community (Gamebryo NiAnimationKey: keys of one type saved through a per-type function)
@@ -137,10 +137,10 @@ extern NiFloatDataKeySave NiAnimationKey_ms_saves[];  // the save function for e
 struct NiFloatDataSaveView {
     void* vtable;
     void* unk08;
-    uint32_t numKeys;         // 10
+    uint32_t m_uiNumKeys;         // 10
     uint32_t unk14;
-    NiFloatDataSaveKey* keys;     // 18
-    int keyType;              // 20
+    NiFloatDataSaveKey* m_pkKeys;     // 18
+    int m_eType;              // 20
 };
 
 void NiObject_SaveBinary(NiFloatDataSaveView* data, PairStream& stream);  // NiObject::SaveBinary
@@ -150,10 +150,10 @@ void NiObject_SaveBinary(NiFloatDataSaveView* data, PairStream& stream);  // NiO
 void SaveBinary(NiFloatDataSaveView* data, PairStream& stream)
 {
     NiObject_SaveBinary(data, stream);
-    PairSaveBinary(stream, data->numKeys);
-    if (data->numKeys > 0) {
-        PairSaveBinary(stream, data->keyType);
-        NiAnimationKey_ms_saves[data->keyType](stream, data->keys, data->numKeys);
+    PairSaveBinary(stream, data->m_uiNumKeys);
+    if (data->m_uiNumKeys > 0) {
+        PairSaveBinary(stream, data->m_eType);
+        NiAnimationKey_ms_saves[data->m_eType](stream, data->m_pkKeys, data->m_uiNumKeys);
     }
 }
 
@@ -168,11 +168,11 @@ extern NiFloatDataKeyEqual NiAnimationKey_ms_equals[];  // NiFloatKey's equality
 struct NiFloatDataView {
     void* vtable;
     void* unk08;
-    uint32_t numKeys;    // 10
+    uint32_t m_uiNumKeys;    // 10
     uint32_t unk14;
-    char* keys;          // 18 numKeys keys of keySize bytes
-    int keyType;         // 20
-    uint8_t keySize;     // 24
+    char* m_pkKeys;          // 18 numKeys keys of keySize bytes
+    int m_eType;         // 20
+    uint8_t m_ucKeySize;     // 24
 };
 
 bool NiObject_IsEqual(NiFloatDataView* data, NiFloatDataView* other);  // NiObject::IsEqual
@@ -190,12 +190,12 @@ bool IsEqual(NiFloatDataView* data, NiFloatDataView* other)
     if (!NiObject_IsEqual(data, other)) {
         return false;
     }
-    if (data->numKeys != other->numKeys || data->keyType != other->keyType || data->keySize != other->keySize) {
+    if (data->m_uiNumKeys != other->m_uiNumKeys || data->m_eType != other->m_eType || data->m_ucKeySize != other->m_ucKeySize) {
         return false;
     }
-    NiFloatDataKeyEqual equal = NiAnimationKey_ms_equals[data->keyType];
-    for (unsigned int i = 0; i < data->numKeys; ++i) {
-        if (!equal(*GetKeyAt(data->keys, i, data->keySize), *GetKeyAt(other->keys, i, data->keySize))) {
+    NiFloatDataKeyEqual equal = NiAnimationKey_ms_equals[data->m_eType];
+    for (unsigned int i = 0; i < data->m_uiNumKeys; ++i) {
+        if (!equal(*GetKeyAt(data->m_pkKeys, i, data->m_ucKeySize), *GetKeyAt(other->m_pkKeys, i, data->m_ucKeySize))) {
             return false;
         }
     }
@@ -285,12 +285,12 @@ struct ReleaseQueue
 {
     uint32_t unk00;   // 0x00
     uint32_t unk04;   // 0x04
-    uint32_t unk08;   // 0x08
+    uint32_t m_uiRefCount;   // 0x08
     uint32_t unk0c;   // 0x0c
-    uint32_t count;   // 0x10
+    uint32_t m_uiNumKeys;   // 0x10
     uint32_t unk14;   // 0x14
-    uint64_t slot;    // 0x18
-    uint32_t flags;   // 0x20
+    uint64_t m_pkKeys;    // 0x18
+    uint32_t m_eType;   // 0x20
 };
 
 // Rebuilds the queue payload; the two floats are passed on the stack.
@@ -299,11 +299,11 @@ void NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t a1, uint32_t a2, uint64_t
 // Rewrites the queue slot when the queue still holds entries.
 void NiFloatData_GuaranteeKeysAtStartAndEnd(ReleaseQueue* queue, float fStartTime, float fEndTime)
 {
-    if (queue->count > 0)
+    if (queue->m_uiNumKeys > 0)
     {
-        uint64_t slot = queue->slot;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, queue->flags, &slot, &queue->count, fStartTime, fEndTime);
-        queue->slot = slot;
+        uint64_t slot = queue->m_pkKeys;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, queue->m_eType, &slot, &queue->m_uiNumKeys, fStartTime, fEndTime);
+        queue->m_pkKeys = slot;
     }
 }
 
@@ -311,7 +311,7 @@ void NiFloatData_GuaranteeKeysAtStartAndEnd(ReleaseQueue* queue, float fStartTim
 namespace ns_NiFloatData_GetSequenceData {
 struct NiRefObject;
 struct NiFloatData;
-struct Object3;
+struct NiPointer_NiFloatData;
 struct Object4;
 struct Object5;
 
@@ -330,12 +330,12 @@ struct NiFloatData
     uint8_t pad14[0x4];
     NiFloatKey* m_pkKeys;
     int m_eType;
-    void GetSequenceData(float apArg2, float apArg3, Object3* apArg4);
+    void GetSequenceData(float apArg2, float apArg3, NiPointer_NiFloatData* apArg4);
 };
 
-struct Object3
+struct NiPointer_NiFloatData
 {
-    Object5* m0;
+    Object5* m_pObject;
 };
 
 struct Object4
@@ -356,7 +356,7 @@ void* NiObject_CreateDeepCopy(void*, void*, float, void*);
 void* NiFloatData_ReplaceAnim(void*, void*, int, int);
 void* NiAnimationKey_CopySequence(int, int, void*, int, float, float, void*, void*);
 
-void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, Object3* apArg4)
+void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiFloatData* apArg4)
 {
     NiRefObject* spDeepCopy;
     int uiNewNumKeys;
@@ -378,16 +378,16 @@ void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, Object3* apA
         NiAnimationKey_CopySequence(0, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiFloatData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
-    if (apArg4->m0 != (void*)value8)
+    if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m0;
+        Object5* value10 = apArg4->m_pObject;
         if (value8 != 0)
         {
-            void* value9 = apArg4->m0;
+            void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
             value10 = (Object5*)value9;
         }
-        apArg4->m0 = (Object5*)value8;
+        apArg4->m_pObject = (Object5*)value8;
         if (value10 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
@@ -450,14 +450,14 @@ struct PositionTrackingStream141c1d840 {
     typedef size_t (*Transfer)(PositionTrackingStream141c1d840*, void*, size_t);
 
     const Transfer* dispatch;
-    size_t position;
+    size_t m_uiAbsoluteCurrentPos;
 };
 
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
 void TransferStreamWord_141c1d840(PositionTrackingStream141c1d840* os, void* value)
 {
     const size_t transferred = os->dispatch[6](os, value, 4);
-    os->position += transferred;
+    os->m_uiAbsoluteCurrentPos += transferred;
 }
 
 // @f4 0x141c1d860  gamebryo/corelibs/nimain/NiStream.inl:42

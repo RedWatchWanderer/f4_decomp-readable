@@ -4,15 +4,15 @@
 
 // @f4 0x1418e3ae0  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:312
 namespace ns_hkUnionFind_sortByGroupId {
-struct BucketSorter {
+struct hkUnionFind {
     const hkArray<int>* m_keys;
-    int m_numKeys;
+    int m_numNodes;
 
     hkResult sort(const hkArray<int>& counts, hkArray<int>& out);
 };
 
-hkResult BucketSorter::sort(const hkArray<int>& elementsPerGroup, hkArray<int>& out) {
-    hkResult groupsRes = out.trySetSize(m_numKeys);
+hkResult hkUnionFind::sort(const hkArray<int>& elementsPerGroup, hkArray<int>& out) {
+    hkResult groupsRes = out.trySetSize(m_numNodes);
     if (groupsRes != HK_SUCCESS) {
         return HK_FAILURE;
     }
@@ -33,7 +33,7 @@ hkResult BucketSorter::sort(const hkArray<int>& elementsPerGroup, hkArray<int>& 
     }
     const int* keys = m_keys->begin();
     int* dst = out.begin();
-    for (int i = 0; i < m_numKeys; ++i) {
+    for (int i = 0; i < m_numNodes; ++i) {
         int idx = offsetsPtr[keys[i]]++;
         dst[idx] = i;
     }
@@ -43,15 +43,15 @@ hkResult BucketSorter::sort(const hkArray<int>& elementsPerGroup, hkArray<int>& 
 
 // @f4 0x1418e3c60  Havok/common/base/algorithm/unionfind/hkUnionFind.cpp:286
 namespace ns_hkUnionFind_reindex {
-struct BucketSorter {
+struct hkUnionFind {
     hkArray<int>* m_keys;
-    int m_numKeys;
+    int m_numNodes;
 
     void remapBuckets(const hkArray<int>& remap, int newNumBuckets, hkArray<int>& counts);
 };
 
-void BucketSorter::remapBuckets(const hkArray<int>& rindex, int numNewGroups, hkArray<int>& elementsPerGroup) {
-    for (int i = 0; i < m_numKeys; ++i) {
+void hkUnionFind::remapBuckets(const hkArray<int>& rindex, int numNewGroups, hkArray<int>& elementsPerGroup) {
+    for (int i = 0; i < m_numNodes; ++i) {
         (*m_keys)[i] = rindex[(*m_keys)[i]];
     }
     hkArray<int, hkContainerTempAllocator> newCounts(numNewGroups, 0);

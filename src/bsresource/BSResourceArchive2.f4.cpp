@@ -104,13 +104,13 @@ namespace ns_BSResource_Archive2_IterateArchivePathStrings {
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy> class BSTSmartPointer {
 public:
-  T *ptr;
-  BSTSmartPointer() : ptr(0) {}
+  T *pPtr;
+  BSTSmartPointer() : pPtr(0) {}
   ~BSTSmartPointer() {
-    if (ptr)
-      ptr->release();
+    if (pPtr)
+      pPtr->release();
   }
-  T *operator->() const { return ptr; }
+  T *operator->() const { return pPtr; }
 };
 namespace BSResource {
 class Stream {
@@ -154,22 +154,22 @@ struct ScrapBuffer {
   ~ScrapBuffer() { MemoryManager_AutoScrapBuffer_dtor(); }
 };
 struct Header {
-  unsigned magic, version, format, numFiles;
-  size_t stringTableOffset;
+  unsigned Magic, Version, ContentsFormat, FileCount;
+  size_t StringTableOffset;
 };
 struct FolderRecord {
   size_t hash;
-  unsigned fileCount, offset;
+  unsigned iFiles, pFiles;
 };
 struct ArchiveDirectory {
-  unsigned signature, version, offset, flags, folderCount, fileCount,
-      folderNameSize, fileNameSize;
-  unsigned short archiveType, reserved;
-  void *owner;
-  ScrapBuffer folders, names;
-  FolderRecord *folderList;
-  const char *folderNames, *fileNames, *fileRecords;
-  unsigned result;
+  unsigned uiTag, uiVersion, uiHeaderSize, oFlags, uiDirectories, uiFiles,
+      uiDirectoryNamesLength, uiFileNamesLength;
+  unsigned short usArchiveType, reserved;
+  void *pDirectories;
+  ScrapBuffer EntryBuffer, DataBuffer;
+  FolderRecord *pDirA;
+  const char *pDirStrings, *pFileStrings, *pFileEntryA;
+  unsigned eLastError;
   void BSResource_Archive2_BSALoader_ctor(const StreamPtr &, bool);
 };
 namespace DataReader {
@@ -197,12 +197,12 @@ void IterateArchivePathStrings(const StreamPtr &arspStream,
     return;
   if (magic == 0x58445442) {
     Header hdr;
-    if (arspStream->ReadAt(&hdr, sizeof(hdr), 0, nread) || hdr.version > 1 ||
-        !hdr.stringTableOffset ||
-        hdr.stringTableOffset >= arspStream->totalSize)
+    if (arspStream->ReadAt(&hdr, sizeof(hdr), 0, nread) || hdr.Version > 1 ||
+        !hdr.StringTableOffset ||
+        hdr.StringTableOffset >= arspStream->totalSize)
       return;
-    const size_t offset = hdr.stringTableOffset;
-    const unsigned count = hdr.numFiles;
+    const size_t offset = hdr.StringTableOffset;
+    const unsigned count = hdr.FileCount;
     DataReader::StringLoader sloader(offset, count);
     if (sloader.NextStringIndex < sloader.TotalStrings) {
       if (sloader.BSResource_Archive2_DataReader_DataLoader_GetData(arspStream, &sloader.CurrentStringLength,
@@ -221,10 +221,10 @@ void IterateArchivePathStrings(const StreamPtr &arspStream,
   } else if (magic == 0x415342) {
     ArchiveDirectory bsa;
     bsa.BSResource_Archive2_BSALoader_ctor(arspStream, true);
-    if (!bsa.result) {
-      const char *folder = bsa.folderNames, *file = bsa.fileNames;
-      for (unsigned i = 0; i < bsa.folderCount; ++i) {
-        for (unsigned j = 0; j < bsa.folderList[i].fileCount; ++j) {
+    if (!bsa.eLastError) {
+      const char *folder = bsa.pDirStrings, *file = bsa.pFileStrings;
+      for (unsigned i = 0; i < bsa.uiDirectories; ++i) {
+        for (unsigned j = 0; j < bsa.pDirA[i].iFiles; ++j) {
           char fullPath[259];
           strcpy_s(fullPath, sizeof(fullPath), folder);
           strcat_s(fullPath, sizeof(fullPath), "//");
@@ -563,11 +563,11 @@ namespace BSResource
             public:
                 Entry entry;
             };
-            BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<ID*, NameIDAccess> > nameTable;
-            BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> streams[256];
-            BSTSmartPointer<AsyncStream, BSTSmartPointerIntrusiveRefCount> asyncStreams[256];
-            ID dataFileIDs[256];
-            uint32_t dataFileCount;
+            BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<ID*, NameIDAccess> > NameTable;
+            BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> DataFileA[256];
+            BSTSmartPointer<AsyncStream, BSTSmartPointerIntrusiveRefCount> AsyncDataFileA[256];
+            ID DataFileNameIDA[256];
+            uint32_t DataFileCount;
             Tree tree;
         };
     }
@@ -604,21 +604,21 @@ namespace ns_BSResource_SDirectory2_ReplicateTo {
 template <class T, class Policy>
 class BSTSmartPointer {
 public:
-    T* get() const { return ptr; }
+    T* get() const { return pPtr; }
 
 private:
-    T* ptr;
+    T* pPtr;
 };
 
 namespace BSResource {
 class Location;
 
 struct ID {
-    uint32_t file;
-    uint32_t extension;
-    uint32_t directory;
+    uint32_t uiFile;
+    uint32_t uiExt;
+    uint32_t uiDir;
 
-    uint64_t fileKey() const { return (static_cast<uint64_t>(extension) << 32) | file; }
+    uint64_t fileKey() const { return (static_cast<uint64_t>(uiExt) << 32) | uiFile; }
 };
 
 namespace Archive2 {
@@ -638,43 +638,43 @@ struct ArchivedFile {
 class Entry {
 public:
     Entry(const Entry& other)
-        : id(other.id), attributes(other.attributes), flags(other.flags), archiveIndex(other.archiveIndex),
-          name(other.name)
+        : NameID(other.NameID), DataFileIndex(other.DataFileIndex), ChunkCount(other.ChunkCount), ChunkOffsetOrType(other.ChunkOffsetOrType),
+          StringName(other.StringName)
     {
-        if (other.archiveIndex != 0) {
-            new (&source) ArchivedFile(other.archivedFile());
+        if (other.ChunkOffsetOrType != 0) {
+            new (&Buffer) ArchivedFile(other.archivedFile());
         } else {
-            new (&source) LooseFile(other.looseFile());
+            new (&Buffer) LooseFile(other.looseFile());
         }
     }
 
     ~Entry()
     {
-        if (archiveIndex == 0) {
-            reinterpret_cast<LooseFile*>(&source)->~LooseFile();
+        if (ChunkOffsetOrType == 0) {
+            reinterpret_cast<LooseFile*>(&Buffer)->~LooseFile();
         }
     }
 
     const Entry& operator=(const Entry& other);
     void SetID(const ID& replacement)
     {
-        id.directory = replacement.directory;
+        NameID.uiDir = replacement.uiDir;
         const uint64_t fileKey = replacement.fileKey();
-        id.file = static_cast<uint32_t>(fileKey);
-        id.extension = static_cast<uint32_t>(fileKey >> 32);
+        NameID.uiFile = static_cast<uint32_t>(fileKey);
+        NameID.uiExt = static_cast<uint32_t>(fileKey >> 32);
     }
 
-    ID id;
+    ID NameID;
 
 private:
-    const LooseFile& looseFile() const { return *reinterpret_cast<const LooseFile*>(&source); }
-    const ArchivedFile& archivedFile() const { return *reinterpret_cast<const ArchivedFile*>(&source); }
+    const LooseFile& looseFile() const { return *reinterpret_cast<const LooseFile*>(&Buffer); }
+    const ArchivedFile& archivedFile() const { return *reinterpret_cast<const ArchivedFile*>(&Buffer); }
 
-    uint8_t attributes;
-    uint8_t flags;
-    uint16_t archiveIndex;
-    std::aligned_storage<sizeof(LooseFile), __alignof(LooseFile)>::type source;
-    BSFixedString name;
+    uint8_t DataFileIndex;
+    uint8_t ChunkCount;
+    uint16_t ChunkOffsetOrType;
+    std::aligned_storage<sizeof(LooseFile), __alignof(LooseFile)>::type Buffer;
+    BSFixedString StringName;
 };
 }
 }
@@ -725,7 +725,7 @@ void ReplicateTo(const BSTSmartPointer<Cursor, WriterHandlePolicy>& arWriter, co
     e.SetID(arNameID);
     Cursor* const cursor = arWriter.get();
     DirectoryIndex* const directory = cursor->directory;
-    const bool found = directory->tree.CursorGoto(*cursor, e.id);
+    const bool found = directory->tree.CursorGoto(*cursor, e.NameID);
     directory->tree.CursorInsertAt(*cursor, e, cursor->entry, found);
     arWriter.get()->entry = e;
 }
@@ -2930,27 +2930,27 @@ namespace BSResource {
         };
 
         template<class T> struct ArchivePointer {
-            __forceinline ArchivePointer(const ArchivePointer& other) : object(other.object) {
-                if (other.object) {
-                    other.object->IncRef();
+            __forceinline ArchivePointer(const ArchivePointer& other) : pPtr(other.pPtr) {
+                if (other.pPtr) {
+                    other.pPtr->IncRef();
                 }
             }
 
-            T* object;
+            T* pPtr;
         };
 
         class AsyncReaderStream : public Stream {
         public:
             __forceinline AsyncReaderStream(const ArchivePointer<ArchiveFile>& file, void* reader, uint32_t flags, const BSFixedString& name)
-                : Stream(file.object->size, flags), file(file), reader(reader), pending(0), name(name) {}
+                : Stream(file.pPtr->size, flags), spSource(file), StartOffset(reader), pCurrentBuffer(0), NameText(name) {}
             virtual ~AsyncReaderStream();
 
             AsyncReaderStream* BSResource_Archive2_AsyncReaderStream_ctor_BSTSmartPointer(const ArchivePointer<ArchiveFile>& file, void* reader, uint32_t flags, const BSFixedString& name);
 
-            ArchivePointer<ArchiveFile> file;
-            void* reader;
-            uint64_t pending;
-            BSFixedString name;
+            ArchivePointer<ArchiveFile> spSource;
+            void* StartOffset;
+            uint64_t pCurrentBuffer;
+            BSFixedString NameText;
         };
 
         // Constructs the stream in place.
@@ -3604,16 +3604,16 @@ struct SpinWait {
 };
 
 struct BSNonReentrantSpinLock {
-  long value;
+  long uiLock;
   void Lock() {
     SpinWait spin;
-    while (_InterlockedCompareExchange(&value, 1, 0) != 0)
+    while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
       spin.wait();
     _mm_mfence();
   }
   void Unlock() {
     _mm_mfence();
-    _InterlockedExchange(&value, 0);
+    _InterlockedExchange(&uiLock, 0);
   }
 };
 
@@ -3685,14 +3685,14 @@ extern Directory2Root *BSTSingletonSDMBase_pinstanceS_Archive2;
 
 struct Cursor : BSBTreeFile::IndexTree::Cursor {
   unsigned __int64 uiOffset;
-  unsigned uiFlags;
+  unsigned E_NameID_uiDir;
   unsigned uiLimit;
-  char data[0x10];
-  BSFixedString name;
-  void *pPager;
+  char E_Buffer[0x10];
+  BSFixedString E_StringName;
+  void *pIndex;
 
   __forceinline Cursor(Directory2Root *apRoot)
-      : uiOffset(0), uiFlags(0), uiLimit(0x100000), pPager(&apRoot->pager) {}
+      : uiOffset(0), E_NameID_uiDir(0), uiLimit(0x100000), pIndex(&apRoot->pager) {}
 
   static void *operator new(size_t bytes) throw() {
     return MemoryManager::Instance().Allocate(bytes, 0, false);
@@ -3895,21 +3895,21 @@ namespace BSBTreeFile {
         };
 
         struct Cursor {
-            PageSlot slots[Depth];
-            uint32_t indices[Depth];
-            uint32_t depth;
+            PageSlot PageA[Depth];
+            uint32_t uiPosA[Depth];
+            uint32_t uiDepth;
 
             Cursor() {
-                std::memset(indices, 0, 32);
-                std::memset(indices + 8, 0, 32);
-                depth = 0;
+                std::memset(uiPosA, 0, 32);
+                std::memset(uiPosA + 8, 0, 32);
+                uiDepth = 0;
             }
             ~Cursor() {
-                if (depth != 0) {
-                    uint32_t i = depth - 1;
+                if (uiDepth != 0) {
+                    uint32_t i = uiDepth - 1;
                     do {
-                        slots[i].page = 0;
-                        indices[i] = 0;
+                        PageA[i].page = 0;
+                        uiPosA[i] = 0;
                     } while (i-- != 0);
                 }
             }
@@ -4339,20 +4339,20 @@ namespace BSResource
   class BSALoader
   {
   public:
-   struct Header {unsigned int uiFileID,uiVersion,uiOffset,uiFlags,uiDirectoryCount,uiFileCount,uiDirectoryNameLength,uiFileNameLength,uiTypeFlags;};
-   struct DirectoryEntry {unsigned __int64 uiHash;unsigned int uiCount,uiOffset;};
-   struct FileEntry {unsigned __int64 uiHash;unsigned int uiSize,uiOffset;};
+   struct Header {unsigned int uiTag,uiVersion,uiHeaderSize,oFlags,uiDirectories,uiFiles,uiDirectoryNamesLength,uiFileNamesLength,uiTypeFlags;};
+   struct DirectoryEntry {unsigned __int64 uiHash;unsigned int iFiles,pFiles;};
+   struct FileEntry {unsigned __int64 uiHash;unsigned int iSize,iOffset;};
    BSALoader(const BSTSmartPointer<Stream>&,bool);
-   bool QFlag(unsigned int aBit)const{return ((Data.uiFlags>>aBit)&1)!=0;}
+   bool QFlag(unsigned int aBit)const{return ((Data.oFlags>>aBit)&1)!=0;}
    Header Data;
    const BSTSmartPointer<Stream>* pStream;
-   MemoryManager::AutoScrapBuffer DirectoryBuffer;
-   MemoryManager::AutoScrapBuffer NameBuffer;
-   const DirectoryEntry* pDirectoryA;
-   const char* pDirectoryNames;
-   const char* pFileNames;
-   const FileEntry* pFileA;
-   ErrorCode eError;
+   MemoryManager::AutoScrapBuffer EntryBuffer;
+   MemoryManager::AutoScrapBuffer DataBuffer;
+   const DirectoryEntry* pDirA;
+   const char* pDirStrings;
+   const char* pFileStrings;
+   const FileEntry* pFileEntryA;
+   ErrorCode eLastError;
   };
   class Manager
   {
@@ -4367,35 +4367,35 @@ namespace BSResource
 BSResource::ErrorCode BSResource::Archive2::Manager::RegisterBSA(const BSTSmartPointer<Stream>& arspStream,const ID& aNameID,ArchiveFoundStreamCB* apCB)
 {
  BSALoader bsa(arspStream,false);
- ErrorCode e=bsa.eError;
+ ErrorCode e=bsa.eLastError;
  if(e==kNone)
  {
   Index::CursorWithEntry cursor;
   Index::Entry entry;
-  const char* directoryName=bsa.pDirectoryNames;
-  const char* fileName=bsa.pFileNames;
+  const char* directoryName=bsa.pDirStrings;
+  const char* fileName=bsa.pFileStrings;
   Registry.Lock.LockForWrite();
   Index& registry=Registry; // Q14: reference bound after the lock call
   unsigned int dataFileIndex=registry.GetDataFileIndex(aNameID);
   entry.ChunkCount=1;
-  for(unsigned int i=0,fileIndex=0;i<bsa.Data.uiDirectoryCount;++i)
+  for(unsigned int i=0,fileIndex=0;i<bsa.Data.uiDirectories;++i)
   {
-   for(unsigned int j=0;j<bsa.pDirectoryA[i].uiCount;++j,++fileIndex) // Q14: file counter advanced in the loop header
+   for(unsigned int j=0;j<bsa.pDirA[i].iFiles;++j,++fileIndex) // Q14: file counter advanced in the loop header
    {
     entry.NameID=ID(directoryName,fileName);
     entry.DataFileIndex=static_cast<unsigned char>(dataFileIndex);
-    const BSALoader::FileEntry& file=bsa.pFileA[fileIndex];
+    const BSALoader::FileEntry& file=bsa.pFileEntryA[fileIndex];
     Index::Chunk& chunk=*reinterpret_cast<Index::Chunk*>(entry.Buffer);
-    chunk.uiDataFileOffset=file.uiOffset&0x7fffffff;
+    chunk.uiDataFileOffset=file.iOffset&0x7fffffff;
     if(bsa.QFlag(2))
     {
-     chunk.uiCompressedSize=file.uiSize&0x3fffffff;
+     chunk.uiCompressedSize=file.iSize&0x3fffffff;
      chunk.uiUncompressedSize=0;
     }
     else
     {
      chunk.uiCompressedSize=0;
-     chunk.uiUncompressedSize=file.uiSize&0x3fffffff;
+     chunk.uiUncompressedSize=file.iSize&0x3fffffff;
     }
     if(bsa.QFlag(8))
      entry.ChunkOffsetOrType|=0x8000;

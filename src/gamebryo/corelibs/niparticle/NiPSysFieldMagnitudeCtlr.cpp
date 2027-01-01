@@ -164,7 +164,7 @@ struct Arg2 {
 
 struct Host {
     uint64_t unk00[10];
-    uint64_t unk50;
+    uint64_t m_kModifierName;
 };
 
 extern "C" bool NiPSysModifierCtlr_InterpTargetIsCorrectType(Host* self, Arg2* arg2);
@@ -177,7 +177,7 @@ bool NiPSysFieldMagnitudeCtlr_InterpTargetIsCorrectType(Host* self, Arg2* pkTarg
         Item** pItem = &n->item;
         n = n->next;
         Item* item = *pItem;
-        if (item && item->unk10 == self->unk50) {
+        if (item && item->unk10 == self->m_kModifierName) {
             for (RTTI* r = item->GetRTTI(); r; r = r->base) {
                 if (r == (RTTI*)NiPSysFieldModifier_ms_RTTI) {
                     return true;
@@ -202,13 +202,13 @@ struct NiPSysFieldMagnitudeCtlr
     void NiPSysFieldMagnitudeCtlr_GetTargetFloatValue(uint32_t* value) const;
 
     uint8_t unk00[0x58];
-    Inner* inner; // 0x58
+    Inner* m_pkModifier; // 0x58
 };
 
 // Copies the inner object's value out.
 void NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr_GetTargetFloatValue(uint32_t* fValue) const
 {
-    *fValue = inner->value;
+    *fValue = m_pkModifier->value;
 }
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_GetTargetFloatValue
 
@@ -219,9 +219,9 @@ namespace ns_NiPSysFieldMagnitudeCtlr_SetTargetFloatValue {
 struct Inner {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
+    uint64_t m_kName;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
+    uint64_t m_pkTarget;  // 20
     uint64_t unk28;  // 28
     uint64_t unk30;  // 30
     float    value;  // 38
@@ -239,14 +239,14 @@ struct NiPSysFieldMagnitudeCtlr {
     uint64_t m_spNext;  // 40
     uint64_t m_spInterpolator;  // 48
     uint64_t m_kModifierName;  // 50
-    Inner* inner;  // 58
+    Inner* m_pkModifier;  // 58
 
     void NiPSysFieldMagnitudeCtlr_SetTargetFloatValue(float a_value);
 };
 
 void NiPSysFieldMagnitudeCtlr::NiPSysFieldMagnitudeCtlr_SetTargetFloatValue(float fValue)
 {
-    inner->value = fValue;
+    m_pkModifier->value = fValue;
 }
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_SetTargetFloatValue
 
@@ -309,16 +309,16 @@ const NiRTTI* NiPSysFieldMagnitudeCtlr::GetRTTI() const
 struct ObjectWithFloat38 {
   void *unk00;
   void *unk08;
-  void *unk10;
+  void *m_kName;
   void *unk18;
-  void *unk20;
+  void *m_pkTarget;
   void *unk28;
-  void *unk30;
-  float value38;
+  void *m_pkFieldObj;
+  float m_fMagnitude;
 };
 
 void NiPSysFieldModifier_SetMagnitude(ObjectWithFloat38 *object, float fMagnitude) {
-  object->value38 = fMagnitude;
+  object->m_fMagnitude = fMagnitude;
 }
 
 // @f4 0x142af3630  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:20

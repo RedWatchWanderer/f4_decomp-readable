@@ -552,7 +552,7 @@ class hkaDefaultAnimationControlMapperData
 {
 public:
     void* m_vtable;
-    int m_flags;
+    int m_memSizeAndRefCount;
     hkaSkeletonMapper* m_mapper;
     hkArray m_first;
     hkArray m_second;
@@ -568,7 +568,7 @@ hkaDefaultAnimationControlMapperData::hkaDefaultAnimationControlMapperData(
     hkArray* third = &m_third;
     hkArray* second = &m_second;
     hkArray* first = &m_first;
-    m_flags = 0xffff0001;
+    m_memSizeAndRefCount = 0xffff0001;
     m_vtable = &hkaDefaultAnimationControlMapperData_vftable;
     first->m_capacity = 0x80000000;
     first->m_data = 0;

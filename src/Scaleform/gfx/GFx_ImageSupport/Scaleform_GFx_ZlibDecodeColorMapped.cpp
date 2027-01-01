@@ -64,10 +64,10 @@ namespace GFx {
 
 struct ZlibDecodeParams {
     Render::ImageFormat Format;
-    unsigned Flags;
+    unsigned SrcFormat;
     unsigned Width;
     unsigned Height;
-    File* pFile;
+    File* ZlibFile;
     unsigned ColorTableSize;
 };
 
@@ -82,14 +82,14 @@ bool ZlibDecodeColorMapped(const ZlibDecodeParams& params, Render::ImageData* pd
 
     const int colorMapBytes = params.ColorTableSize * 3;
     const int scanlineBytes = (params.Width + 3) & ~3u;
-    if (params.pFile->Read(colorMap.readBuffer, colorMapBytes) != colorMapBytes)
+    if (params.ZlibFile->Read(colorMap.readBuffer, colorMapBytes) != colorMapBytes)
         return false;
 
     unsigned char* source = sourceScanline.readBuffer;
     unsigned char* dest = finalScanline.readBuffer;
     const unsigned char* colors = colorMap.readBuffer;
     for (unsigned y = 0; y < params.Height; ++y) {
-        if (params.pFile->Read(source, scanlineBytes) != scanlineBytes)
+        if (params.ZlibFile->Read(source, scanlineBytes) != scanlineBytes)
             return false;
 
         for (unsigned x = 0; x < params.Width; x++) {

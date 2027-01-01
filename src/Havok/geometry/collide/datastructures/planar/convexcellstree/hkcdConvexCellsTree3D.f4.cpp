@@ -45,8 +45,8 @@ public:
 
 private:
     hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;
-    hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polygons;
-    hkUlong m_polygonData;
+    hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polys;
+    hkUlong m_vertices;
 };
 
 class hkPseudoRandomGenerator
@@ -100,8 +100,8 @@ public:
                                         hkArray<hkcdPlanarGeometryPolygonCollection::PolygonId>& polygons);
 
 private:
-    hkUint8 m_connectivityData[24];
-    bool m_hasConnectivity;
+    hkUint8 m_boundingPolys[24];
+    bool m_buildCellConnectivity;
 };
 
 // src: PC_PDB_2019 0x141fd8e80
@@ -110,7 +110,7 @@ hkcdPlanarSolid* hkcdConvexCellsTree3D::buildSolidFromSubsetOfCells(
 {
     hkArray<hkcdPlanarGeometryPolygonCollection::PolygonId> boundaryPolygonIds;
     hkRefPtr<hkcdPlanarGeometry> geometry;
-    if (m_hasConnectivity) {
+    if (m_buildCellConnectivity) {
         geometry.setAndDontIncrementRefCount(
             new hkcdPlanarGeometry(m_geometry->getPlanesCollection(), 0, m_geometry->getDebugger()));
         extractBoundaryPolygonsFromCellIds(cellIdsIn, *geometry, boundaryPolygonIds);
@@ -381,7 +381,7 @@ public:
 
 private:
     hkRefPtr<Cells> m_cells;
-    hkRefPtr<hkcdPlanarGeometry> m_geometry;
+    hkRefPtr<hkcdPlanarGeometry> m_mesh;
 };
 
 // src: PC_PDB_2019 0x141fdb350
@@ -390,7 +390,7 @@ hkcdConvexCellsTree<hkcdConvexCellsCollection::Cell, hkcdConvexCellsCollection::
                     hkcdConvexCellsCollection>::hkcdConvexCellsTree(const hkcdConvexCellsTree& other)
     : hkcdPlanarEntity(other)
 {
-    m_geometry.setAndDontIncrementRefCount(new hkcdPlanarGeometry(*other.m_geometry));
+    m_mesh.setAndDontIncrementRefCount(new hkcdPlanarGeometry(*other.m_mesh));
     m_cells.setAndDontIncrementRefCount(new hkcdConvexCellsCollection);
     m_cells->copy(*other.m_cells);
 }

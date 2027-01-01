@@ -151,9 +151,9 @@ void hkMapBase_operator_delete_hkMapOperations(void* p, uint64_t __formal)
 // @f4 0x1416dc6e0  Havok/common/base/container/pointermap/hkMap.cxx:56
 namespace ns_hkMapBase_clear_uint64 {
 struct Pair;
-struct hkMapBase_unsigned_int64 { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
+struct hkMapBase { Pair* m_elem; int m_numElems; int m_hashMod; };   // the members used here
 
-void hkMapBase_clear_uint64(hkMapBase_unsigned_int64* self)
+void hkMapBase_clear_uint64(hkMapBase* self)
 {
   int value1;
   int64_t index;
@@ -228,9 +228,9 @@ template void hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsi
 // @f4 0x1416dc770  Havok/common/base/container/pointermap/hkMap.cxx:149
 namespace ns_hkMapBase_findKey_uint64 {
 struct Pair;
-struct hkMapBase_unsigned_int64 { Pair* m_elem; char pad08[0x4]; int m_hashMod; };   // the members used here
+struct hkMapBase { Pair* m_elem; char pad08[0x4]; int m_hashMod; };   // the members used here
 
-uint64_t hkMapBase_findKey_uint64(hkMapBase_unsigned_int64* self,uint64_t key)
+uint64_t hkMapBase_findKey_uint64(hkMapBase* self,uint64_t key)
 {
   uint32_t value1;
   uint64_t value2;
@@ -274,7 +274,7 @@ public:
     struct Pair
     {
         K key;
-        V value;
+        V val;
     };
 
     Dummy* findOrInsertKey(hkMemoryAllocator& alloc, K key, V val);
@@ -300,7 +300,7 @@ Dummy* hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __
         if (m_elem[i].key == (unsigned __int64)-1)
         {
             m_elem[i].key = key;
-            m_elem[i].value = val;
+            m_elem[i].val = val;
             m_numElems++;
             return (Dummy*)(size_t)i;
         }
@@ -420,26 +420,26 @@ namespace ns_hkMapBase_getMemStart {
 // src: PC_PDB_2019 0x1416dc950  hkMapBase::operator new
 struct hkMapBase
 {
-    void* ptr;                // 0x00
+    void* m_elem;                // 0x00
     void* getPtr() const;
 };
 
 void* hkMapBase::getPtr() const
 {
-    return ptr;
+    return m_elem;
 }
 }   // namespace ns_hkMapBase_getMemStart
 
 // @f4 0x1416dc960  Havok/common/base/container/pointermap/hkMap.h:140
 // Object whose flags word lives at offset 8.
 struct Unk {
-    void* unk00;
-    uint32_t unk08;
+    void* m_elem;
+    uint32_t m_numElems;
 };
 
 // Returns the flags word with the top bit cleared.
 uint32_t hkMapBase_getSize(Unk* obj) {
-    return obj->unk08 & ~(1u << 31);
+    return obj->m_numElems & ~(1u << 31);
 }
 
 // @f4 0x1416dc970  Havok/common/base/container/pointermap/hkMap.cxx:410
@@ -504,27 +504,27 @@ uint32_t hkMapOperations_unsigned_int64_hash(uint64_t value, uint32_t mask)
 
 // @f4 0x1416dca00  Havok/common/base/container/pointermap/hkMap.cxx:39
 namespace ns_hkMapBase_init_uint64 {
-struct FreeEntry
+struct hkMapBase_Pair
 {
-    uint64_t unk00;
-    uint64_t unk08;
+    uint64_t key;
+    uint64_t val;
 };
 
-struct IndexPool
+struct hkMapBase
 {
-    FreeEntry* entries;
-    uint32_t unk08;
-    uint32_t unk0c;
+    hkMapBase_Pair* m_elem;
+    uint32_t m_numElems;
+    uint32_t m_hashMod;
 };
 
-void hkMapBase_init_uint64(IndexPool* pool, FreeEntry* ptr, uint32_t sizeInBytes)
+void hkMapBase_init_uint64(hkMapBase* pool, hkMapBase_Pair* ptr, uint32_t sizeInBytes)
 {
-    pool->entries = ptr;
+    pool->m_elem = ptr;
     int count = (int)(sizeInBytes >> 4);
-    pool->unk08 = 0x80000000;
-    pool->unk0c = count - 1;
+    pool->m_numElems = 0x80000000;
+    pool->m_hashMod = count - 1;
     for (int i = 0; i < count; ++i)
-        pool->entries[i].unk00 = 0xffffffffffffffff;
+        pool->m_elem[i].key = 0xffffffffffffffff;
 }
 }   // namespace ns_hkMapBase_init_uint64
 
@@ -697,18 +697,18 @@ template hkBool hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<un
 
 // @f4 0x1416dcbc0  Havok/common/base/container/pointermap/hkMap.cxx:304
 namespace ns_hkMapBase_remove_uint64_hkMapOperations {
-struct LookupTable {
+struct hkMapBase {
     uint8_t unk00[0xc];
-    int count;
+    int m_hashMod;
 };
 
-int64_t hkMapBase_findKey_uint64(LookupTable* table, const void* key);
-void hkMapBase_remove_uint64_Dummy(LookupTable* table, int64_t index);
+int64_t hkMapBase_findKey_uint64(hkMapBase* table, const void* key);
+void hkMapBase_remove_uint64_Dummy(hkMapBase* table, int64_t index);
 
-int* hkMapBase_remove_uint64_hkMapOperations(LookupTable* table, int* result, const void* key)
+int* hkMapBase_remove_uint64_hkMapOperations(hkMapBase* table, int* result, const void* key)
 {
     int64_t index = hkMapBase_findKey_uint64(table, key);
-    if ((int)index <= table->count)
+    if ((int)index <= table->m_hashMod)
     {
         hkMapBase_remove_uint64_Dummy(table, index);
         *result = 0;
@@ -892,19 +892,19 @@ void hkMap_tryInsert_uint64(uint64_t self,uint64_t key,uint64_t val,uint64_t res
 
 // @f4 0x1416dceb0  Havok/common/base/container/pointermap/hkMap.cxx:124
 namespace ns_hkMapBase_tryInsert_uint64 {
-struct Map {
-    uint64_t unk00;
-    int32_t bucketCount;
-    int32_t itemCount;
+struct hkMapBase {
+    uint64_t m_elem;
+    int32_t m_numElems;
+    int32_t m_hashMod;
 };
 
-extern int* hkMapBase_resizeTable_uint64(Map* map, int* local, void* key, int32_t newSize);
-extern int hkMapBase_insert_uint64(Map* map, void* key, void* arg3, void* arg4);
+extern int* hkMapBase_resizeTable_uint64(hkMapBase* map, int* local, void* key, int32_t newSize);
+extern int hkMapBase_insert_uint64(hkMapBase* map, void* key, void* arg3, void* arg4);
 
-int hkMapBase_tryInsert_uint64(Map* map, void* alloc, void* key, void* val, layout::hkResult* res)
+int hkMapBase_tryInsert_uint64(hkMapBase* map, void* alloc, void* key, void* val, layout::hkResult* res)
 {
-    int32_t capacity = (map->bucketCount & 0x7fffffff) * 2;
-    int32_t count = map->itemCount;
+    int32_t capacity = (map->m_numElems & 0x7fffffff) * 2;
+    int32_t count = map->m_hashMod;
     if (capacity > count)
     {
         int local;

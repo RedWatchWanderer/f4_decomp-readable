@@ -54,30 +54,30 @@ struct RequestArray {
 extern bool BSTArray_CopyTo_BSAudioMonitor(const RequestArray* self, RequestArray* arDestArray) throw();
 
 struct Pair8 {
-    uint32_t a;
-    uint32_t b;
+    uint32_t File_uiFile;
+    uint32_t File_uiExt;
 };
 
 struct BSISoundDescriptor::Resolution {
     Pair8 unk00;
-    uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-    void* unk18;
-    BSISoundOutputModel* pOutputModel;
-    void* unk28;
+    uint32_t File_uiDir;
+    uint32_t uiSourceID;
+    uint32_t uiAlternateID;
+    uint32_t uiFlags;
+    void* pPlayback;
+    BSISoundOutputModel* pOutput;
+    void* pCategory;
     RequestArray requests;
 
     Resolution& operator=(const Resolution& other) {
-        unk08 = other.unk08;
-        uint64_t v = (uint64_t)other.unk00.b << 32 | other.unk00.a; unk00.a = (uint32_t)v; unk00.b = (uint32_t)(v >> 32);
-        unk0C = other.unk0C;
-        unk10 = other.unk10;
-        unk14 = other.unk14;
-        unk18 = other.unk18;
-        pOutputModel = other.pOutputModel;
-        unk28 = other.unk28;
+        File_uiDir = other.File_uiDir;
+        uint64_t v = (uint64_t)other.unk00.File_uiExt << 32 | other.unk00.File_uiFile; unk00.File_uiFile = (uint32_t)v; unk00.File_uiExt = (uint32_t)(v >> 32);
+        uiSourceID = other.uiSourceID;
+        uiAlternateID = other.uiAlternateID;
+        uiFlags = other.uiFlags;
+        pPlayback = other.pPlayback;
+        pOutput = other.pOutput;
+        pCategory = other.pCategory;
         BSTArray_CopyTo_BSAudioMonitor(&other.requests, &requests);
         return *this;
     }
@@ -194,8 +194,8 @@ bool BSTArray<T, Allocator>::InitialSetup(uint32_t aiReserve, uint32_t aiInitial
 static __forceinline float ComputeAttenuation(const BSISoundDescriptor::Resolution& arRes, float afDist) throw()
 {
     float atten = 0.0f;
-    if (arRes.pOutputModel) {
-        BSIAttenuationCharacteristics* pAtten = arRes.pOutputModel->GetAttenuation();
+    if (arRes.pOutput) {
+        BSIAttenuationCharacteristics* pAtten = arRes.pOutput->GetAttenuation();
         if (pAtten)
             atten = pAtten->GetAttenuation(afDist);
         else

@@ -53,15 +53,15 @@ void MovementActorAvoidanceParameters::MovementActorAvoidanceParameters_dtor()
 
 // @f4 0x142562580  bspathfinding/MovementActorAvoidanceParameters.cpp:41
 namespace ns_MovementActorAvoidanceParameters_ShouldAvoidActor {
-struct ActorPriority
+struct MovementAvoidancePriority
 {
-    uint32_t uiPriority;
-    uint32_t uiSubPriority;
+    uint32_t iPriority;
+    uint32_t iTieBreaker;
 
-    bool operator>(const ActorPriority& aOther) const
+    bool operator>(const MovementAvoidancePriority& aOther) const
     {
-        return uiPriority > aOther.uiPriority ||
-               (uiPriority == aOther.uiPriority && uiSubPriority > aOther.uiSubPriority);
+        return iPriority > aOther.iPriority ||
+               (iPriority == aOther.iPriority && iTieBreaker > aOther.iTieBreaker);
     }
 };
 
@@ -89,7 +89,7 @@ public:
     virtual void VFunc00() = 0;
     virtual void GetNClosestActorsWithinRangeOfPoint() = 0;
     virtual void VFunc10() = 0;
-    virtual void GetActorPriority(uint32_t aiActorID, ActorPriority& arOut) = 0;
+    virtual void GetActorPriority(uint32_t aiActorID, MovementAvoidancePriority& arOut) = 0;
     virtual bool CanAvoidActor(uint32_t aiThisActorID, uint32_t aiOtherActorID) = 0;
 };
 
@@ -115,14 +115,14 @@ public:
 // src: PC_PDB_2019 0x142562580
 bool MovementActorAvoidanceParameters::ShouldAvoidActor(unsigned int aiThisActorID, unsigned int aiOtherActorID) const
 {
-    ActorPriority otherPriority;
-    ActorPriority thisPriority;
-    thisPriority.uiPriority = 0xffffffffu;
-    thisPriority.uiSubPriority = 0;
+    MovementAvoidancePriority otherPriority;
+    MovementAvoidancePriority thisPriority;
+    thisPriority.iPriority = 0xffffffffu;
+    thisPriority.iTieBreaker = 0;
     BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->GetActorPriority(aiThisActorID, thisPriority);
 
-    otherPriority.uiPriority = 0xffffffffu;
-    otherPriority.uiSubPriority = 0;
+    otherPriority.iPriority = 0xffffffffu;
+    otherPriority.iTieBreaker = 0;
     BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->GetActorPriority(aiOtherActorID, otherPriority);
 
     bool bAvoid = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS->CanAvoidActor(aiThisActorID, aiOtherActorID);
@@ -200,12 +200,12 @@ public:
         return (uiAllocSize & 0x80000000) ? kBuffer.aLocal : kBuffer.pHeap;
     }
 
-    unsigned int GetSize() const { return uiSize; }
+    unsigned int GetSize() const { return iSize; }
 
     __forceinline unsigned int Find(const T& arValue) const
     {
         unsigned int uiIndex = (unsigned int)-1;
-        for (unsigned int i = 0; i < uiSize && uiIndex == (unsigned int)-1; ++i)
+        for (unsigned int i = 0; i < iSize && uiIndex == (unsigned int)-1; ++i)
         {
             if (QBuffer()[i] == arValue)
                 uiIndex = i;
@@ -219,7 +219,7 @@ public:
         T* pHeap;
         T aLocal[N];
     } kBuffer;
-    unsigned int uiSize;
+    unsigned int iSize;
 };
 
 class MovementActorAvoidanceParameters
@@ -335,13 +335,13 @@ class MovementActorAvoidanceParameters {
 public:
     void AddActor(unsigned int aiActorID);
 
-    BSTSmallArray<unsigned int, 1> actors;
+    BSTSmallArray<unsigned int, 1> Actors;
 };
 
 // src: PC_PDB_2019 0x142562830
 void MovementActorAvoidanceParameters::AddActor(unsigned int aiActorID) {
-    if (actors.Find(aiActorID) == 0xFFFFFFFFu) {
-        actors.Add(aiActorID);
+    if (Actors.Find(aiActorID) == 0xFFFFFFFFu) {
+        Actors.Add(aiActorID);
     }
 }
 }   // namespace ns_MovementActorAvoidanceParameters_AddActor
@@ -482,12 +482,12 @@ struct SearchArray
         uint32_t* heapEntries;
         uint32_t localEntries[2];
     };
-    uint32_t count;
+    uint32_t iSize;
 };
 
 int Find_unsigned_int_BSTSmallArrayHeapAllocator_4_unsigned_int(SearchArray* object, const uint32_t& target)
 {
-    uint32_t count = object->count;
+    uint32_t count = object->iSize;
     int found = -1;
     for (uint32_t i = 0; i < count && found == -1; ++i)
     {
@@ -570,7 +570,7 @@ struct BSPathingStreamWrite
     virtual void DoWriteNumericID(uint32_t value) = 0;
 };
 
-struct ValueArray
+struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4
 {
     uint32_t flags;
     uint32_t unk04;
@@ -579,12 +579,12 @@ struct ValueArray
         uint32_t* values;
         uint32_t inlineValues[2];
     };
-    uint32_t count;
+    uint32_t iSize;
 };
 
-bool BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* writer, ValueArray* arArray)
+bool BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* writer, BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4* arArray)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     writer->DoWrite(count);
     for (uint32_t i = 0; i < count; ++i)
     {
@@ -743,18 +743,18 @@ struct SmallArrayAllocator {
     };
 };
 
-struct SmallArray {
+struct BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4 {
     void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory);
 
-    SmallArrayAllocator allocator;  // 00
+    SmallArrayAllocator ExtendedBuffer;  // 00
     BSTArrayBase              base;       // 10
 };
 
-void SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Clear(bool abFreeMemory)
+void BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_4_Clear(bool abFreeMemory)
 {
-    if (allocator.Data()) {
+    if (ExtendedBuffer.Data()) {
         if (abFreeMemory) {
-            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+            ExtendedBuffer.BSTSmallArrayHeapAllocatorCore_Deallocate();
         }
         base.size = 0;
     }

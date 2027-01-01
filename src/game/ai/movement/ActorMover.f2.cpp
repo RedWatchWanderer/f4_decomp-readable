@@ -14,7 +14,7 @@ struct Object4;
 
 struct Object2
 {
-    Object3* ptr;
+    Object3* pPtr;
 };
 
 struct Object3
@@ -23,7 +23,7 @@ struct Object3
     virtual void unk1();
     virtual void unk2();
     virtual Object4* GetInterface(void* request);
-    int32_t refCount;
+    int32_t uiRefCount;
 };
 
 struct Object4
@@ -35,13 +35,13 @@ struct Object4
 struct BSPathingRequest
 {
     virtual ~BSPathingRequest();
-    int32_t refCount;
+    int32_t uiRefCount;
     uint8_t padc[0x3c];
     float Goal_TargetPoint_x;
     uint8_t pad4c[0x8];
     float Goal_fTargetAngleTolerance;
     uint8_t pad58[0x2b];
-    uint8_t flags83;
+    uint8_t Goal_Location_uiClientData;
 };
 
 
@@ -74,7 +74,7 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
     BSPathingRequest* sprequest = pRequest;
     if (pRequest != 0)
     {
-        _InterlockedIncrement((long*)&pRequest->refCount);
+        _InterlockedIncrement((long*)&pRequest->uiRefCount);
     }
     void* actor = mover->pActor;
     BSPathingLocation location;
@@ -85,8 +85,8 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
     BSPathingRequest* req = sprequest;
     float tol = afTargetAngleTolerance;
     float angle = afAngleToFace;
-    req->flags83 = req->flags83 & 0xf7;
-    req->flags83 = req->flags83 | 4;
+    req->Goal_Location_uiClientData = req->Goal_Location_uiClientData & 0xf7;
+    req->Goal_Location_uiClientData = req->Goal_Location_uiClientData | 4;
     req->Goal_TargetPoint_x = angle;
     if (tol != 1.1754944e-38f)
     {
@@ -95,11 +95,11 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
 
     uint8_t result = 0;
     Object2* controller = Actor_QMovementControllerNPC(mover->pActor);
-    Object3* movement = controller->ptr;
-    if (controller->ptr != 0)
+    Object3* movement = controller->pPtr;
+    if (controller->pPtr != 0)
     {
-        Object3* movement2 = controller->ptr;
-        _InterlockedIncrement((long*)&controller->ptr->refCount);
+        Object3* movement2 = controller->pPtr;
+        _InterlockedIncrement((long*)&controller->pPtr->uiRefCount);
         if (movement2 != 0)
         {
             Object4* pathObj = movement->GetInterface(&IMovementSetGoal_TypeString);
@@ -107,7 +107,7 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
             {
                 result = pathObj->SetGoal(&sprequest);
             }
-            if (_InterlockedDecrement((long*)&movement->refCount) == 0)
+            if (_InterlockedDecrement((long*)&movement->uiRefCount) == 0)
             {
                 delete movement;
             }
@@ -116,7 +116,7 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
     BSPathingRequest* release = sprequest;
     if (release != 0)
     {
-        if (_InterlockedDecrement((long*)&release->refCount) == 0)
+        if (_InterlockedDecrement((long*)&release->uiRefCount) == 0)
         {
             delete release;
         }

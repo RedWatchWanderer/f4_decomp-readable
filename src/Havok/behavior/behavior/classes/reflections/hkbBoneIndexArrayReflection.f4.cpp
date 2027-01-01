@@ -109,7 +109,7 @@ public:
 
     void* hkbBoneIndexArray_scalar_deleting_dtor(unsigned int auiFlags);
 
-    hkArray<Element_30, hkContainerHeapAllocator> m_array30;
+    hkArray<Element_30, hkContainerHeapAllocator> m_boneIndices;
 };
 
 // The compiler-generated scalar deleting destructor, written out under the placeholder name.

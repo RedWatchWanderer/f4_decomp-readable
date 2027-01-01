@@ -15,14 +15,14 @@ struct BoundsCorner {
 struct EmptyBoundsBox {
     EmptyBoundsBox();
 
-    BoundsCorner max;
-    BoundsCorner min;
-    void* first;
-    void* last;
+    BoundsCorner BoundingBoxMin;
+    BoundsCorner BoundingBoxMax;
+    void* pTriangles;
+    void* pVertices;
     uint32_t count;
 };
 
 // src: reasoned name (starts the box inverted at -FLT_MAX/+FLT_MAX and clears the rest)
-EmptyBoundsBox::EmptyBoundsBox() : max(-3.402823466e+38f), min(3.402823466e+38f), first(0), last(0), count(0)
+EmptyBoundsBox::EmptyBoundsBox() : BoundingBoxMin(-3.402823466e+38f), BoundingBoxMax(3.402823466e+38f), pTriangles(0), pVertices(0), count(0)
 {
 }

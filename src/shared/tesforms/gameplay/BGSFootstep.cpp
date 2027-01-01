@@ -20,16 +20,16 @@ struct MaskResponder14b5 {
 };
 
 struct FlagHolder14b5 {
-    unsigned char* flags;            // 0x00
-    MaskResponder14b5* consulted;    // 0x08
+    unsigned char* bres;            // 0x00
+    MaskResponder14b5* __this;    // 0x08
 };
 
 int BGSFootstep_lambda_b4f61d57_operator_call(FlagHolder14b5* self, void* unused, void* arg)
 {
     if (arg != NULL) {
         void* a = arg;
-        MaskResponder14b5* responder = self->consulted;
-        unsigned char* flags = self->flags;
+        MaskResponder14b5* responder = self->__this;
+        unsigned char* flags = self->bres;
         unsigned char answer = responder->consult(a);
         *flags &= answer;
     }
@@ -53,8 +53,8 @@ public:
 };
 
 struct Callback {
-    bool*              result;   // 00
-    Checker* checker;  // 08
+    bool*              bres;   // 00
+    Checker* __this;  // 08
 
     uint32_t BGSFootstep_lambda_8070c6ed_operator_call(void* a_key, Item* a_item);
 };
@@ -62,7 +62,7 @@ struct Callback {
 uint32_t Callback::BGSFootstep_lambda_8070c6ed_operator_call(void* a_key, Item* a_item)
 {
     if (a_item) {
-        *result &= checker->Unk04(a_item);
+        *bres &= __this->Unk04(a_item);
     }
     return 1;
 }
@@ -71,7 +71,7 @@ uint32_t Callback::BGSFootstep_lambda_8070c6ed_operator_call(void* a_key, Item* 
 namespace ns_BGSFootstep_ctor {
 struct BSFixedString
 {
-	char data[0x8];
+	char pData[0x8];
 };
 
 struct BGSFootstep
@@ -149,14 +149,14 @@ class TESForm
 public:
     virtual ~TESForm();
 
-    bool TestFlag(uint32_t bit) const { return ((formFlags >> bit) & 1) != 0; }
+    bool TestFlag(uint32_t bit) const { return ((iFormFlags >> bit) & 1) != 0; }
     TESFile* GetFile(int index);                                    // name from the shared symbol map
     static void AddCompileIndex(unsigned int& formID, TESFile* file);   // name from the shared symbol map
     static TESForm* TESForm_GetFormByNumericID(uint32_t formID);
     void SetInitialized(bool value);
 
     unsigned char unknown008[0x8];
-    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+    uint32_t iFormFlags;                  // src: CommonLibF4 TESForms.h
     unsigned char unknown014[0xC];
 };
 
@@ -167,19 +167,19 @@ class BGSFootstep : public TESForm
 public:
     void InitItemImpl();
 
-    BSFixedString tagString;
-    BGSImpactDataSet* impactSet;
+    BSFixedString TagString;
+    BGSImpactDataSet* pImpactSet;
 };
 
 void BGSFootstep::InitItemImpl()
 {
     if (!TestFlag(3))
     {
-        uint32_t itempInt = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(impactSet));
+        uint32_t itempInt = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pImpactSet));
         if (itempInt)
         {
             TESForm::AddCompileIndex(itempInt, GetFile(-1));
-            impactSet = dynamic_cast<BGSImpactDataSet*>(TESForm::TESForm_GetFormByNumericID(itempInt));
+            pImpactSet = dynamic_cast<BGSImpactDataSet*>(TESForm::TESForm_GetFormByNumericID(itempInt));
         }
         SetInitialized(true);
     }
@@ -197,14 +197,14 @@ template <class Form, uint32_t Type> class ConcreteFormFactory {
 public:
   ConcreteFormFactory(const char *name);
   virtual ~ConcreteFormFactory();
-  const char *name;
+  const char *pName;
 };
 
 // src: RTTI for ConcreteFormFactory<BGSFootstep, 114>; registers the named form
 // factory.
 template <>
 ConcreteFormFactory<BGSFootstep, 114>::ConcreteFormFactory(const char *name)
-    : name(name) {
+    : pName(name) {
   IFormFactory_RegisterFormFactory(114, this);
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstep_114_ctor
@@ -432,13 +432,13 @@ ENUM_FORM_ID GetBGSFootstepFactoryFormID(const IFormFactory*)
 
 // @f4 0x1404aa670  shared/formcomponents/TESForm.h:215
 namespace ns_ConcreteFormFactory_BGSFootstep_114_GetFormName {
-struct UnkObject {
+struct ConcreteFormFactory_BGSFootstep_114 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteFormFactory_BGSFootstep_114_GetFormName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteFormFactory_BGSFootstep_114_GetFormName(ConcreteFormFactory_BGSFootstep_114* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstep_114_GetFormName
 
@@ -456,13 +456,13 @@ OBJECT_CATEGORY_TYPE GetBGSFootstepFactoryObjectCategory(const IFormFactory*)
 
 // @f4 0x1404aa690  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectName {
-struct UnkObject {
+struct ConcreteObjectFormFactory_BGSFootstep_114_73_6 {
     uint64_t unk00;
-    void* unk08;
+    void* pName;
 };
 
-void* ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectName(UnkObject* self) {
-    return self->unk08;
+void* ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectName(ConcreteObjectFormFactory_BGSFootstep_114_73_6* self) {
+    return self->pName;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectName
 

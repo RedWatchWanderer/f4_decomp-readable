@@ -127,9 +127,9 @@ struct Object3;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct Copy
@@ -150,18 +150,18 @@ void hkArrayUtil_reserveMore(void*, Object*, int);
 
 void hkArrayBase_Copy_pushBack(Object* apArg1, void* alloc, Copy* t)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(alloc, apArg1, 0x18);
     }
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24);
         sub->m0 = t->m0;
         sub->m8 = t->original;
         sub->m10 = t->klass;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArrayBase_Copy_pushBack
 
@@ -204,9 +204,9 @@ struct Object3;
 
 struct Object
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
+    void* m_data; // +0x0
+    int m_size; // +0x8
+    int m_capacityAndFlags; // +0xc
 };
 
 struct Copy
@@ -228,17 +228,17 @@ void hkArrayUtil_reserveMore(void*, Object*, int);
 
 void hkArray_Copy_hkContainerHeapAllocator_pushBack(Object* apArg1, Copy* e)
 {
-    if (apArg1->m8 == (apArg1->mc & 0x3fffffff))
+    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg1, 0x18);
     }
-    if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
+    if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24) != 0)
     {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
+        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24);
         sub->m0 = e->m0;
         sub->m8 = e->original;
         sub->m10 = e->klass;
     }
-    ++apArg1->m8;
+    ++apArg1->m_size;
 }
 }   // namespace ns_hkArray_Copy_hkContainerHeapAllocator_pushBack

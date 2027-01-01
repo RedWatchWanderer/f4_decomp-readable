@@ -117,22 +117,22 @@ class BShkbAnimationGraph {
 public:
     virtual ~BShkbAnimationGraph();  // slot 0 (1 frees the memory)
 
-    volatile long refCount;  // 08
+    volatile long uiRefCount;  // 08
 };
 
 // src: modding community (NiPointer: holds one reference)
-struct PlayerCreatedPointer {
-    BShkbAnimationGraph* object;
+struct BSTSmartPointer_BShkbAnimationGraph {
+    BShkbAnimationGraph* pPtr;
 
-    PlayerCreatedPointer& operator=(BShkbAnimationGraph* other) throw()
+    BSTSmartPointer_BShkbAnimationGraph& operator=(BShkbAnimationGraph* other) throw()
     {
-        BShkbAnimationGraph* old = object;
+        BShkbAnimationGraph* old = pPtr;
         if (other != old) {
             if (other) {
-                _InterlockedIncrement(&other->refCount);
+                _InterlockedIncrement(&other->uiRefCount);
             }
-            object = other;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
+            pPtr = other;
+            if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 delete old;
             }
         }
@@ -146,7 +146,7 @@ BShkbAnimationGraph* BShkbAnimationGraph_ctor(void* memory, PlayerCharacterCreat
 // src: RTTI (slot 7 of PlayerCharacter's vtable for its base at +0x48); the function's name is not known. Makes a new
 // 0x3D0-byte object for the player on the engine heap (16-byte aligned), stores it in the pointer and says whether it
 // is set.
-bool PlayerCharacter_ConstructAnimationGraph(PlayerCharacter* base, PlayerCreatedPointer* aspAnimGraph)
+bool PlayerCharacter_ConstructAnimationGraph(PlayerCharacter* base, BSTSmartPointer_BShkbAnimationGraph* aspAnimGraph)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -154,7 +154,7 @@ bool PlayerCharacter_ConstructAnimationGraph(PlayerCharacter* base, PlayerCreate
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x3d0, 0x10, true);
     BShkbAnimationGraph* object = memory ? BShkbAnimationGraph_ctor(memory, reinterpret_cast<PlayerCharacterCreateView*>(reinterpret_cast<char*>(base) - 0x48), 0) : 0;
     *aspAnimGraph = object;
-    return aspAnimGraph->object != 0;
+    return aspAnimGraph->pPtr != 0;
 }
 }   // namespace ns_PlayerCharacter_ConstructAnimationGraph
 
@@ -184,7 +184,7 @@ private:
 
 namespace {
 struct DisableFootIKFunctor {
-    bool disabled;
+    bool bFirstPersonActive;
 };
 }
 
@@ -289,7 +289,7 @@ void PlayerCharacter::PostCreateAnimationGraphManager(ManagerPtr& manager)
         }
 
         {
-            setVarFunctor.disabled = manager->uiActiveGraph == 1;
+            setVarFunctor.bFirstPersonActive = manager->uiActiveGraph == 1;
             AnimationSystemUtils::VisithkbGraphFunctor<DisableFootIKFunctor> visitor = { setVarFunctor };
             manager->ForEachAnimationGraph(visitor);
         }
@@ -305,27 +305,27 @@ struct PlayerCharacter {
     RefCounted* PlayerCurrentCommandType_DataLock;
 };
 
-struct ScrapArray {
+struct BSScrapArray_NiAVObject_ptr {
     uint8_t unk00[0x10];
-    uint32_t count;
+    uint32_t uiAllocSize;
     uint32_t unk14;
     void* unk18;
 };
 
 struct Functor {
     void* unk00;
-    ScrapArray* allocator;
+    BSScrapArray_NiAVObject_ptr* allocator;
 };
 
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
 void BSTArrayBase_SetAllocSize(void* array, Functor* functor, uint32_t count, uint32_t mode, uint32_t itemSize);
-bool TESObjectREFR_PopulateGraphNodesToTarget(PlayerCharacter* owner, ScrapArray* array);
-void BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiNode(ScrapArray* array, RefCounted** target);
+bool TESObjectREFR_PopulateGraphNodesToTarget(PlayerCharacter* owner, BSScrapArray_NiAVObject_ptr* array);
+void BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiNode(BSScrapArray_NiAVObject_ptr* array, RefCounted** target);
 
-bool PlayerCharacter_PopulateGraphNodesToTarget(PlayerCharacter* owner, ScrapArray* arNodeToAnimateA)
+bool PlayerCharacter_PopulateGraphNodesToTarget(PlayerCharacter* owner, BSScrapArray_NiAVObject_ptr* arNodeToAnimateA)
 {
-    uint32_t count = arNodeToAnimateA->count;
+    uint32_t count = arNodeToAnimateA->uiAllocSize;
     Functor functor = { &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, arNodeToAnimateA };
     BSTArrayBase_SetAllocSize(&arNodeToAnimateA->unk18, &functor, count, 2, 8);
     bool ok = TESObjectREFR_PopulateGraphNodesToTarget(owner, arNodeToAnimateA);
@@ -540,7 +540,7 @@ struct Arg1;
 struct Arg1
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 pOptionalEyePosition;
 };
 
 unsigned __int64 Actor_ModifyAnimationUpdateData();
@@ -549,7 +549,7 @@ void PlayerCharacter_ModifyAnimationUpdateData(void*, Arg1* arUpdateData)
 {
 	unsigned __int64 modifyAnimationUpdateData = Actor_ModifyAnimationUpdateData();
 	unsigned __int64 v0 = modifyAnimationUpdateData;
-	arUpdateData->u8 = 0;
+	arUpdateData->pOptionalEyePosition = 0;
 }
 
 // @f4 0x140ec0530  game/ai/PlayerCharacter.cpp:5833
@@ -1203,9 +1203,9 @@ struct ActiveEffect {
     uint32_t hCaster;
 };
 
-struct Holder {
-    void* ptr;
-    uint32_t flag;
+struct PlayerActiveEffectChanged_Event {
+    void* spEffect;
+    uint32_t eStatus;
 };
 
 extern "C" void PlayerCharacter_EffectAdded(PlayerCharacter* self, ActiveEffect* apEffect)
@@ -1234,16 +1234,16 @@ extern "C" void PlayerCharacter_EffectAdded(PlayerCharacter* self, ActiveEffect*
 
     Actor_EffectAdded(self, apEffect);
 
-    Holder holder;
-    holder.ptr = apEffect;
+    PlayerActiveEffectChanged_Event holder;
+    holder.spEffect = apEffect;
     if (apEffect != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(apEffect)->refCount);
     }
-    holder.flag = 0;
+    holder.eStatus = 0;
     void* q = PlayerActiveEffectChanged_QEventSource();
     BSTEventSource_PlayerActiveEffectChanged_Event_Notify(q, &holder);
 
-    void* rc = holder.ptr;
+    void* rc = holder.spEffect;
     if (rc != nullptr) {
         if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rc)->refCount) == 0) {
             void** vtbl = *reinterpret_cast<void***>(rc);
@@ -1262,7 +1262,7 @@ extern "C" void BSTEventSource_PlayerActiveEffectChanged_Event_Notify(void* self
 
 struct ActiveEffect {
     void* vtable;
-    volatile long refCount;
+    volatile long uiRefCount;
 };
 
 extern "C" void PlayerCharacter_EffectRemoved(PlayerCharacter* self, ActiveEffect* apEffect)
@@ -1274,14 +1274,14 @@ extern "C" void PlayerCharacter_EffectRemoved(PlayerCharacter* self, ActiveEffec
     } local;
     local.ptr = apEffect;
     if (apEffect != nullptr) {
-        _InterlockedIncrement(&apEffect->refCount);
+        _InterlockedIncrement(&apEffect->uiRefCount);
     }
     local.flag = 1;
     void* obj = PlayerActiveEffectChanged_QEventSource();
     BSTEventSource_PlayerActiveEffectChanged_Event_Notify(obj, &local);
     ActiveEffect* p = local.ptr;
     if (p != nullptr) {
-        if (_InterlockedDecrement(&p->refCount) == 0) {
+        if (_InterlockedDecrement(&p->uiRefCount) == 0) {
             void** vt = *reinterpret_cast<void***>(p);
             typedef void (*Fn)(ActiveEffect*, int);
             reinterpret_cast<Fn>(vt[0])(p, 1);
@@ -1359,13 +1359,13 @@ public:
 template <class T> class BGSObjectInstanceT {
 public:
   T *pObject;
-  TESObjectWEAP::InstanceData *pInstanceData;
+  TESObjectWEAP::InstanceData *spInstanceData;
   bool TestFlag(unsigned bit) const {
-    return pInstanceData ? pInstanceData->IsFlagSet(bit)
+    return spInstanceData ? spInstanceData->IsFlagSet(bit)
                          : pObject->WeaponData.IsFlagSet(bit);
   }
   ~BGSObjectInstanceT() {
-    TBO_InstanceData *p = pInstanceData;
+    TBO_InstanceData *p = spInstanceData;
     if (p && !_InterlockedDecrement(&p->refCount))
       delete p;
   }
@@ -1503,7 +1503,7 @@ class TBO_InstanceData {
 public:
     virtual void DeletingDestructor(uint32_t flags);  // slot 0: the scalar deleting destructor (1 frees the memory)
 
-    volatile long refCount;  // 08
+    volatile long uiRefCount;  // 08
 };
 
 // src: reasoned layout from this function: the item the query finds (a type byte at +0x2CF; 9 is the type this needs)
@@ -1513,14 +1513,14 @@ struct PlayerQueryItem {
 };
 
 // src: reasoned layout from this function: the query result, the item and a reference held on its owner
-struct PlayerQueryResult {
-    PlayerQueryItem* item;            // 00
-    TBO_InstanceData* owner;     // 08 (holds a reference)
+struct BGSObjectInstanceT_TESObjectWEAP {
+    PlayerQueryItem* pObject;            // 00
+    TBO_InstanceData* spInstanceData;     // 08 (holds a reference)
 
-    ~PlayerQueryResult() throw()
+    ~BGSObjectInstanceT_TESObjectWEAP() throw()
     {
-        TBO_InstanceData* released = owner;
-        if (released && _InterlockedDecrement(&released->refCount) == 0) {
+        TBO_InstanceData* released = spInstanceData;
+        if (released && _InterlockedDecrement(&released->uiRefCount) == 0) {
             released->DeletingDestructor(1);
         }
     }
@@ -1530,10 +1530,10 @@ class PlayerCharacterQueryView;
 class PlayerTutorialManager;
 extern uint32_t BGSEquipIndex_DEFAULT;                     // the key the query uses
 extern PlayerTutorialManager* BSTSingletonSDMBase_pinstanceS_PlayerControls;       // the manager notified
-void Actor_GetCurrentWeapon(PlayerCharacterQueryView* player, PlayerQueryResult* result, uint32_t key) throw();  // runs the query
+void Actor_GetCurrentWeapon(PlayerCharacterQueryView* player, BGSObjectInstanceT_TESObjectWEAP* result, uint32_t key) throw();  // runs the query
 bool PlayerControls_GetLeftAttackHeld(PlayerTutorialManager* manager) throw();                                         // first state test
 bool PlayerControls_GetRightAttackHeld(PlayerTutorialManager* manager) throw();                                         // second state test
-uint32_t ActorUtils_GetAttackAction_BGSObjectInstanceT(PlayerQueryResult* result) throw();                                          // the result's message
+uint32_t ActorUtils_GetAttackAction_BGSObjectInstanceT(BGSObjectInstanceT_TESObjectWEAP* result) throw();                                          // the result's message
 void PlayerControls_DoAction(PlayerTutorialManager* manager, uint32_t message, uint32_t kind) throw();        // posts a message
 
 // src: RTTI (slot 38 of PlayerCharacter's vtable for its base at +0x128); the function's name is not known. Unless
@@ -1541,9 +1541,9 @@ void PlayerControls_DoAction(PlayerTutorialManager* manager, uint32_t message, u
 // (second state) to BSTSingletonSDMBase_pinstanceS_PlayerControls.
 void PlayerCharacter_SetReloadingImpl(PlayerCharacter* base, bool abReloading)
 {
-    PlayerQueryResult result;
+    BGSObjectInstanceT_TESObjectWEAP result;
     Actor_GetCurrentWeapon(reinterpret_cast<PlayerCharacterQueryView*>(reinterpret_cast<char*>(base) - 0x128), &result, BGSEquipIndex_DEFAULT);
-    if (!abReloading && result.item && result.item->type == 9) {
+    if (!abReloading && result.pObject && result.pObject->type == 9) {
         if (PlayerControls_GetLeftAttackHeld(BSTSingletonSDMBase_pinstanceS_PlayerControls)) {
             PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SIGHTED, ActionInput::AP_TRY);
         } else if (PlayerControls_GetRightAttackHeld(BSTSingletonSDMBase_pinstanceS_PlayerControls)) {
@@ -1622,8 +1622,8 @@ public:
 };
 
 struct NodeVisibility {
-  const bool &recurse;
-  const bool &show;
+  const bool &abRecurse;
+  const bool &abShow;
 };
 extern void NiNode_ForEachChild_lambda_81515686(NiNode *, const NodeVisibility &);
 extern int TESObjectREFR_GetPipboyObject(TESObjectREFR *);
@@ -1680,7 +1680,7 @@ namespace hknpCharacterState {
 class bhkCharacterController {
 public:
     uint8_t m_pad000[0x2a0];
-    hknpCharacterContext m_context;
+    hknpCharacterContext Context;
 };
 
 // The actor.  src: PC_PDB_2019 0x140ec1a70
@@ -1739,7 +1739,7 @@ bool PlayerCharacter::ShouldPlayLargeDeltas() const
 {
     const Actor* pActor = (const Actor*)((const char*)this - 0x4c0);
     if (pActor->Is3rdPersonVisible() && pActor->GetCharController() &&
-        pActor->GetCharController()->m_context.getState() == ::hknpCharacterState::HK_CHARACTER_ON_GROUND)
+        pActor->GetCharController()->Context.getState() == ::hknpCharacterState::HK_CHARACTER_ON_GROUND)
         return true;
     return false;
 }
@@ -2106,16 +2106,16 @@ struct TESObjectREFR {
     BSHandleRefObject handleRef;
 };
 
-struct ObjectRefHandle;
-extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle* handle, TESObjectREFR*& outRef);
+struct BSPointerHandle_TESObjectREFR;
+extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const BSPointerHandle_TESObjectREFR* handle, TESObjectREFR*& outRef);
 extern bool TESFurniture_ShouldPlayerPathTo(TESObjectREFR* furniture);
 extern float BSPathingSolution_ComputeDetailedPathLength(const BSPathingSolution* solution);
 extern void Actor_ClearPath(void* actor);
 
-struct ObjectRefHandle {
-    uint32_t value;
-    ObjectRefHandle() : value(BSUntypedPointerHandle_21_5_hNull) {}
-    ObjectRefHandle(const ObjectRefHandle& rhs) : value(rhs.value) {}
+struct BSPointerHandle_TESObjectREFR {
+    uint32_t iBits;
+    BSPointerHandle_TESObjectREFR() : iBits(BSUntypedPointerHandle_21_5_hNull) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& rhs) : iBits(rhs.iBits) {}
 
     TESObjectREFR* Get() const {
         TESObjectREFR* ref = 0;
@@ -2125,24 +2125,24 @@ struct ObjectRefHandle {
 };
 
 struct AIProcess {
-    ObjectRefHandle GetCurrentFurniture();
+    BSPointerHandle_TESObjectREFR GetCurrentFurniture();
 };
 
 struct MovementMessageNewPath {
     uint8_t header[0x18];
-    BSPathingSolution* pathingSolution;
+    BSPathingSolution* spPath;
 };
 
 class PlayerCharacter {
 public:
     uint8_t actorData[0x2F8];
-    AIProcess* currentProcess;
+    AIProcess* pCurrentProcess;
 
-    ObjectRefHandle GetOccupiedFurniture() const {
-        if (currentProcess) {
-            return currentProcess->GetCurrentFurniture();
+    BSPointerHandle_TESObjectREFR GetOccupiedFurniture() const {
+        if (pCurrentProcess) {
+            return pCurrentProcess->GetCurrentFurniture();
         }
-        return ObjectRefHandle();
+        return BSPointerHandle_TESObjectREFR();
     }
 
     virtual void ValidateNewPath(const MovementMessageNewPath& arNewPathMessage);
@@ -2151,11 +2151,11 @@ public:
 // src: PC_PDB_2019 0x140ec1e70
 void PlayerCharacter::ValidateNewPath(const MovementMessageNewPath& arNewPathMessage)
 {
-    ObjectRefHandle handle = currentProcess ? ObjectRefHandle(currentProcess->GetCurrentFurniture()) : ObjectRefHandle();
+    BSPointerHandle_TESObjectREFR handle = pCurrentProcess ? BSPointerHandle_TESObjectREFR(pCurrentProcess->GetCurrentFurniture()) : BSPointerHandle_TESObjectREFR();
     TESObjectREFR* furniture = handle.Get();
     if (furniture) {
         if (TESFurniture_ShouldPlayerPathTo(furniture)) {
-            BSPathingSolution* solution = arNewPathMessage.pathingSolution;
+            BSPathingSolution* solution = arNewPathMessage.spPath;
             if (solution) {
                 float maxDist = fMaxDistanceToPathToFurnitureS_uValue_str;
                 if (BSPathingSolution_ComputeDetailedPathLength(solution) > maxDist) {
@@ -2188,23 +2188,23 @@ extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance() throw();
 
 struct XPChangeData {
     XPChangeData(unsigned int auiLevel, float afOriginal, float afDelta, bool abSyncing) throw();
-    unsigned int uiLevel;
-    float fOriginal;
-    float fDelta;
+    unsigned int PlayerLevel;
+    float InitialExperiencePoints;
+    float ExperiencePointsAdded;
     unsigned int uiExtra;
 };
 
 template <class T>
 struct BSTOptional {
-    T value;
-    bool bEngaged;
-    BSTOptional(const T &arValue) : value(arValue), bEngaged(true) {}
+    T AlignedBuffer;
+    bool hasValue;
+    BSTOptional(const T &arValue) : AlignedBuffer(arValue), hasValue(true) {}
     BSTOptional &operator=(const T &arValue) {
-        if (bEngaged) {
-            value = arValue;
+        if (hasValue) {
+            AlignedBuffer = arValue;
         } else {
-            new (&value) T(arValue);
-            bEngaged = true;
+            new (&AlignedBuffer) T(arValue);
+            hasValue = true;
         }
         return *this;
     }
@@ -2255,9 +2255,9 @@ public:
 class PlayerCharacter : public Actor {
 public:
     char pad060[0xcf1 - 0x60];
-    unsigned char ucPerkCount;
+    unsigned char _PerkCount;
     char padCF2[0xde0 - 0xcf2];
-    BSTOptional<XPChangeData> LastXPChange;
+    BSTOptional<XPChangeData> SyncedXPChange;
     char padDF4[0xdfc - 0xdf4];
     unsigned char ucFlagsDFC;
 
@@ -2282,12 +2282,12 @@ void PlayerCharacter::OnExperienceModified(float aOriginalValue, float aDelta) {
     unsigned int uiOldLevel = GetLevel();
     XPChangeData xpChange(uiOldLevel, aOriginalValue, aDelta, ((ucFlagsDFC >> 1) & 1) != 0);
     if (ucFlagsDFC & 2)
-        LastXPChange = xpChange;
+        SyncedXPChange = xpChange;
     GetEventSource<HUDExperienceUpdateEvent>(BSTSingletonSDMBase_pinstanceS_HUDExperienceUpdateEvent, BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExperienceUpdateEvent)->Notify(HUDExperienceUpdateEvent(xpChange));
     if (UpdateLevel()) {
-        unsigned char ucPerks = ucPerkCount;
+        unsigned char ucPerks = _PerkCount;
         unsigned char ucNewCount = static_cast<unsigned char>(ucPerks - uiOldLevel + GetLevel());
-        ucPerkCount = ucNewCount;
+        _PerkCount = ucNewCount;
         PerkPointIncreaseEvent event = { ucNewCount };
         GetEventSource<PerkPointIncreaseEvent>(BSTSingletonSDMBase_pinstanceS_PerkPointIncreaseEvent, BSTSingletonSDMOpStaticBuffer_cBuffer_PerkPointIncreaseEvent)->Notify(event);
     }
@@ -2437,16 +2437,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_CriticalHitEvent_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S23_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter;
+extern BSTEventSource_CriticalHitEvent_Event evtSource_PlayerCharacter;
 void atexit_CriticalHitEvent_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2458,18 +2458,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* CriticalHitEvent_QEventSource()
+BSTEventSource_CriticalHitEvent_Event* CriticalHitEvent_QEventSource()
 {
 	if (!(S23_PlayerCharacter & 1))
 	{
 		S23_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter.kLock.owningThread = 0;
-		evtSource_PlayerCharacter.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter.kLock;
+		evtSource_PlayerCharacter.mLock.owningThread = 0;
+		evtSource_PlayerCharacter.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter.mLock;
 		InitArray(&evtSource_PlayerCharacter.kSinks);
 		InitArray(&evtSource_PlayerCharacter.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter.kPendingUnregister);
-		evtSource_PlayerCharacter.ucNotifying = 0;
+		evtSource_PlayerCharacter.cNotifying = 0;
 		atexit_atonexit(atexit_CriticalHitEvent_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter;
@@ -2506,16 +2506,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_BobbleheadCollected_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S24_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_2;
+extern BSTEventSource_BobbleheadCollected_Event evtSource_PlayerCharacter_2;
 void atexit_BobbleheadCollected_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2527,18 +2527,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* BobbleheadCollected_QEventSource()
+BSTEventSource_BobbleheadCollected_Event* BobbleheadCollected_QEventSource()
 {
 	if (!(S24_PlayerCharacter & 1))
 	{
 		S24_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_2.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_2.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_2.kLock;
+		evtSource_PlayerCharacter_2.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_2.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_2.mLock;
 		InitArray(&evtSource_PlayerCharacter_2.kSinks);
 		InitArray(&evtSource_PlayerCharacter_2.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_2.kPendingUnregister);
-		evtSource_PlayerCharacter_2.ucNotifying = 0;
+		evtSource_PlayerCharacter_2.cNotifying = 0;
 		atexit_atonexit(atexit_BobbleheadCollected_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_2;
@@ -2552,16 +2552,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_Bounty_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S25_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_3;
+extern BSTEventSource_Bounty_Event evtSource_PlayerCharacter_3;
 void atexit_Bounty_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2573,18 +2573,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* Bounty_QEventSource()
+BSTEventSource_Bounty_Event* Bounty_QEventSource()
 {
 	if (!(S25_PlayerCharacter & 1))
 	{
 		S25_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_3.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_3.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_3.kLock;
+		evtSource_PlayerCharacter_3.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_3.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_3.mLock;
 		InitArray(&evtSource_PlayerCharacter_3.kSinks);
 		InitArray(&evtSource_PlayerCharacter_3.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_3.kPendingUnregister);
-		evtSource_PlayerCharacter_3.ucNotifying = 0;
+		evtSource_PlayerCharacter_3.cNotifying = 0;
 		atexit_atonexit(atexit_Bounty_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_3;
@@ -2598,16 +2598,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_ChestLooted_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S26_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_4;
+extern BSTEventSource_ChestLooted_Event evtSource_PlayerCharacter_4;
 void atexit_ChestLooted_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2619,18 +2619,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* ChestLooted_QEventSource()
+BSTEventSource_ChestLooted_Event* ChestLooted_QEventSource()
 {
 	if (!(S26_PlayerCharacter & 1))
 	{
 		S26_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_4.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_4.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_4.kLock;
+		evtSource_PlayerCharacter_4.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_4.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_4.mLock;
 		InitArray(&evtSource_PlayerCharacter_4.kSinks);
 		InitArray(&evtSource_PlayerCharacter_4.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_4.kPendingUnregister);
-		evtSource_PlayerCharacter_4.ucNotifying = 0;
+		evtSource_PlayerCharacter_4.cNotifying = 0;
 		atexit_atonexit(atexit_ChestLooted_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_4;
@@ -2644,16 +2644,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_CorpseEaten_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S27_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_5;
+extern BSTEventSource_CorpseEaten_Event evtSource_PlayerCharacter_5;
 void atexit_CorpseEaten_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2665,18 +2665,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* CorpseEaten_QEventSource()
+BSTEventSource_CorpseEaten_Event* CorpseEaten_QEventSource()
 {
 	if (!(S27_PlayerCharacter & 1))
 	{
 		S27_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_5.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_5.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_5.kLock;
+		evtSource_PlayerCharacter_5.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_5.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_5.mLock;
 		InitArray(&evtSource_PlayerCharacter_5.kSinks);
 		InitArray(&evtSource_PlayerCharacter_5.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_5.kPendingUnregister);
-		evtSource_PlayerCharacter_5.ucNotifying = 0;
+		evtSource_PlayerCharacter_5.cNotifying = 0;
 		atexit_atonexit(atexit_CorpseEaten_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_5;
@@ -2690,16 +2690,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_CustomMarkerUpdate_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S28_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_6;
+extern BSTEventSource_CustomMarkerUpdate_Event evtSource_PlayerCharacter_6;
 void atexit_CustomMarkerUpdate_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2711,18 +2711,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* CustomMarkerUpdate_QEventSource()
+BSTEventSource_CustomMarkerUpdate_Event* CustomMarkerUpdate_QEventSource()
 {
 	if (!(S28_PlayerCharacter & 1))
 	{
 		S28_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_6.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_6.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_6.kLock;
+		evtSource_PlayerCharacter_6.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_6.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_6.mLock;
 		InitArray(&evtSource_PlayerCharacter_6.kSinks);
 		InitArray(&evtSource_PlayerCharacter_6.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_6.kPendingUnregister);
-		evtSource_PlayerCharacter_6.ucNotifying = 0;
+		evtSource_PlayerCharacter_6.cNotifying = 0;
 		atexit_atonexit(atexit_CustomMarkerUpdate_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_6;
@@ -2736,16 +2736,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_DaysJailed_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S29_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_7;
+extern BSTEventSource_DaysJailed_Event evtSource_PlayerCharacter_7;
 void atexit_DaysJailed_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2757,18 +2757,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* DaysJailed_QEventSource()
+BSTEventSource_DaysJailed_Event* DaysJailed_QEventSource()
 {
 	if (!(S29_PlayerCharacter & 1))
 	{
 		S29_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_7.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_7.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_7.kLock;
+		evtSource_PlayerCharacter_7.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_7.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_7.mLock;
 		InitArray(&evtSource_PlayerCharacter_7.kSinks);
 		InitArray(&evtSource_PlayerCharacter_7.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_7.kPendingUnregister);
-		evtSource_PlayerCharacter_7.ucNotifying = 0;
+		evtSource_PlayerCharacter_7.cNotifying = 0;
 		atexit_atonexit(atexit_DaysJailed_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_7;
@@ -2782,16 +2782,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_FatmanDeaths_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S30_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_8;
+extern BSTEventSource_FatmanDeaths_Event evtSource_PlayerCharacter_8;
 void atexit_FatmanDeaths_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2803,18 +2803,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* FatmanDeaths_QEventSource()
+BSTEventSource_FatmanDeaths_Event* FatmanDeaths_QEventSource()
 {
 	if (!(S30_PlayerCharacter & 1))
 	{
 		S30_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_8.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_8.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_8.kLock;
+		evtSource_PlayerCharacter_8.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_8.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_8.mLock;
 		InitArray(&evtSource_PlayerCharacter_8.kSinks);
 		InitArray(&evtSource_PlayerCharacter_8.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_8.kPendingUnregister);
-		evtSource_PlayerCharacter_8.ucNotifying = 0;
+		evtSource_PlayerCharacter_8.cNotifying = 0;
 		atexit_atonexit(atexit_FatmanDeaths_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_8;
@@ -2828,16 +2828,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_FinePaid_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S31_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_9;
+extern BSTEventSource_FinePaid_Event evtSource_PlayerCharacter_9;
 void atexit_FinePaid_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2849,18 +2849,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* FinePaid_QEventSource()
+BSTEventSource_FinePaid_Event* FinePaid_QEventSource()
 {
 	if (!(S31_PlayerCharacter & 1))
 	{
 		S31_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_9.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_9.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_9.kLock;
+		evtSource_PlayerCharacter_9.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_9.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_9.mLock;
 		InitArray(&evtSource_PlayerCharacter_9.kSinks);
 		InitArray(&evtSource_PlayerCharacter_9.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_9.kPendingUnregister);
-		evtSource_PlayerCharacter_9.ucNotifying = 0;
+		evtSource_PlayerCharacter_9.cNotifying = 0;
 		atexit_atonexit(atexit_FinePaid_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_9;
@@ -2874,16 +2874,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_FusionCoreConsumed_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S32_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_10;
+extern BSTEventSource_FusionCoreConsumed_Event evtSource_PlayerCharacter_10;
 void atexit_FusionCoreConsumed_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2895,18 +2895,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* FusionCoreConsumed_QEventSource()
+BSTEventSource_FusionCoreConsumed_Event* FusionCoreConsumed_QEventSource()
 {
 	if (!(S32_PlayerCharacter & 1))
 	{
 		S32_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_10.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_10.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_10.kLock;
+		evtSource_PlayerCharacter_10.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_10.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_10.mLock;
 		InitArray(&evtSource_PlayerCharacter_10.kSinks);
 		InitArray(&evtSource_PlayerCharacter_10.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_10.kPendingUnregister);
-		evtSource_PlayerCharacter_10.ucNotifying = 0;
+		evtSource_PlayerCharacter_10.cNotifying = 0;
 		atexit_atonexit(atexit_FusionCoreConsumed_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_10;
@@ -2920,16 +2920,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_FusionCoreEjected_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S33_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_11;
+extern BSTEventSource_FusionCoreEjected_Event evtSource_PlayerCharacter_11;
 void atexit_FusionCoreEjected_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2941,18 +2941,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* FusionCoreEjected_QEventSource()
+BSTEventSource_FusionCoreEjected_Event* FusionCoreEjected_QEventSource()
 {
 	if (!(S33_PlayerCharacter & 1))
 	{
 		S33_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_11.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_11.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_11.kLock;
+		evtSource_PlayerCharacter_11.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_11.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_11.mLock;
 		InitArray(&evtSource_PlayerCharacter_11.kSinks);
 		InitArray(&evtSource_PlayerCharacter_11.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_11.kPendingUnregister);
-		evtSource_PlayerCharacter_11.ucNotifying = 0;
+		evtSource_PlayerCharacter_11.cNotifying = 0;
 		atexit_atonexit(atexit_FusionCoreEjected_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_11;
@@ -2966,16 +2966,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_HolotapeStateChanged_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S34_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_12;
+extern BSTEventSource_HolotapeStateChanged_Event evtSource_PlayerCharacter_12;
 void atexit_HolotapeStateChanged_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -2987,18 +2987,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* HolotapeStateChanged_QEventSource()
+BSTEventSource_HolotapeStateChanged_Event* HolotapeStateChanged_QEventSource()
 {
 	if (!(S34_PlayerCharacter & 1))
 	{
 		S34_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_12.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_12.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_12.kLock;
+		evtSource_PlayerCharacter_12.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_12.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_12.mLock;
 		InitArray(&evtSource_PlayerCharacter_12.kSinks);
 		InitArray(&evtSource_PlayerCharacter_12.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_12.kPendingUnregister);
-		evtSource_PlayerCharacter_12.ucNotifying = 0;
+		evtSource_PlayerCharacter_12.cNotifying = 0;
 		atexit_atonexit(atexit_HolotapeStateChanged_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_12;
@@ -3012,16 +3012,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_InvestmentMade_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S35_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_13;
+extern BSTEventSource_InvestmentMade_Event evtSource_PlayerCharacter_13;
 void atexit_InvestmentMade_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3033,18 +3033,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* InvestmentMade_QEventSource()
+BSTEventSource_InvestmentMade_Event* InvestmentMade_QEventSource()
 {
 	if (!(S35_PlayerCharacter & 1))
 	{
 		S35_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_13.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_13.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_13.kLock;
+		evtSource_PlayerCharacter_13.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_13.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_13.mLock;
 		InitArray(&evtSource_PlayerCharacter_13.kSinks);
 		InitArray(&evtSource_PlayerCharacter_13.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_13.kPendingUnregister);
-		evtSource_PlayerCharacter_13.ucNotifying = 0;
+		evtSource_PlayerCharacter_13.cNotifying = 0;
 		atexit_atonexit(atexit_InvestmentMade_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_13;
@@ -3058,16 +3058,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_ItemCrafted_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S36_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_14;
+extern BSTEventSource_ItemCrafted_Event evtSource_PlayerCharacter_14;
 void atexit_ItemCrafted_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3079,18 +3079,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* ItemCrafted_QEventSource()
+BSTEventSource_ItemCrafted_Event* ItemCrafted_QEventSource()
 {
 	if (!(S36_PlayerCharacter & 1))
 	{
 		S36_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_14.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_14.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_14.kLock;
+		evtSource_PlayerCharacter_14.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_14.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_14.mLock;
 		InitArray(&evtSource_PlayerCharacter_14.kSinks);
 		InitArray(&evtSource_PlayerCharacter_14.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_14.kPendingUnregister);
-		evtSource_PlayerCharacter_14.ucNotifying = 0;
+		evtSource_PlayerCharacter_14.cNotifying = 0;
 		atexit_atonexit(atexit_ItemCrafted_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_14;
@@ -3104,16 +3104,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_ItemPickpocketed_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S37_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_15;
+extern BSTEventSource_ItemPickpocketed_Event evtSource_PlayerCharacter_15;
 void atexit_ItemPickpocketed_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3125,18 +3125,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* ItemPickpocketed_QEventSource()
+BSTEventSource_ItemPickpocketed_Event* ItemPickpocketed_QEventSource()
 {
 	if (!(S37_PlayerCharacter & 1))
 	{
 		S37_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_15.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_15.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_15.kLock;
+		evtSource_PlayerCharacter_15.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_15.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_15.mLock;
 		InitArray(&evtSource_PlayerCharacter_15.kSinks);
 		InitArray(&evtSource_PlayerCharacter_15.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_15.kPendingUnregister);
-		evtSource_PlayerCharacter_15.ucNotifying = 0;
+		evtSource_PlayerCharacter_15.cNotifying = 0;
 		atexit_atonexit(atexit_ItemPickpocketed_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_15;
@@ -3150,16 +3150,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_ItemSteal_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S38_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_16;
+extern BSTEventSource_ItemSteal_Event evtSource_PlayerCharacter_16;
 void atexit_ItemSteal_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3171,18 +3171,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* ItemSteal_QEventSource()
+BSTEventSource_ItemSteal_Event* ItemSteal_QEventSource()
 {
 	if (!(S38_PlayerCharacter & 1))
 	{
 		S38_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_16.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_16.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_16.kLock;
+		evtSource_PlayerCharacter_16.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_16.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_16.mLock;
 		InitArray(&evtSource_PlayerCharacter_16.kSinks);
 		InitArray(&evtSource_PlayerCharacter_16.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_16.kPendingUnregister);
-		evtSource_PlayerCharacter_16.ucNotifying = 0;
+		evtSource_PlayerCharacter_16.cNotifying = 0;
 		atexit_atonexit(atexit_ItemSteal_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_16;
@@ -3196,16 +3196,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_JailEscape_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S39_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_17;
+extern BSTEventSource_JailEscape_Event evtSource_PlayerCharacter_17;
 void atexit_JailEscape_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3217,18 +3217,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* JailEscape_QEventSource()
+BSTEventSource_JailEscape_Event* JailEscape_QEventSource()
 {
 	if (!(S39_PlayerCharacter & 1))
 	{
 		S39_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_17.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_17.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_17.kLock;
+		evtSource_PlayerCharacter_17.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_17.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_17.mLock;
 		InitArray(&evtSource_PlayerCharacter_17.kSinks);
 		InitArray(&evtSource_PlayerCharacter_17.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_17.kPendingUnregister);
-		evtSource_PlayerCharacter_17.ucNotifying = 0;
+		evtSource_PlayerCharacter_17.cNotifying = 0;
 		atexit_atonexit(atexit_JailEscape_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_17;
@@ -3242,16 +3242,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_Jailing_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S40_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_18;
+extern BSTEventSource_Jailing_Event evtSource_PlayerCharacter_18;
 void atexit_Jailing_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3263,18 +3263,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* Jailing_QEventSource()
+BSTEventSource_Jailing_Event* Jailing_QEventSource()
 {
 	if (!(S40_PlayerCharacter & 1))
 	{
 		S40_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_18.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_18.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_18.kLock;
+		evtSource_PlayerCharacter_18.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_18.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_18.mLock;
 		InitArray(&evtSource_PlayerCharacter_18.kSinks);
 		InitArray(&evtSource_PlayerCharacter_18.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_18.kPendingUnregister);
-		evtSource_PlayerCharacter_18.ucNotifying = 0;
+		evtSource_PlayerCharacter_18.cNotifying = 0;
 		atexit_atonexit(atexit_Jailing_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_18;
@@ -3288,16 +3288,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_JunkItemFound_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S41_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_19;
+extern BSTEventSource_JunkItemFound_Event evtSource_PlayerCharacter_19;
 void atexit_JunkItemFound_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3309,18 +3309,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* JunkItemFound_QEventSource()
+BSTEventSource_JunkItemFound_Event* JunkItemFound_QEventSource()
 {
 	if (!(S41_PlayerCharacter & 1))
 	{
 		S41_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_19.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_19.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_19.kLock;
+		evtSource_PlayerCharacter_19.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_19.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_19.mLock;
 		InitArray(&evtSource_PlayerCharacter_19.kSinks);
 		InitArray(&evtSource_PlayerCharacter_19.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_19.kPendingUnregister);
-		evtSource_PlayerCharacter_19.ucNotifying = 0;
+		evtSource_PlayerCharacter_19.cNotifying = 0;
 		atexit_atonexit(atexit_JunkItemFound_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_19;
@@ -3334,16 +3334,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_LevelIncrease_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S42_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_20;
+extern BSTEventSource_LevelIncrease_Event evtSource_PlayerCharacter_20;
 void atexit_LevelIncrease_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3355,18 +3355,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* LevelIncrease_QEventSource()
+BSTEventSource_LevelIncrease_Event* LevelIncrease_QEventSource()
 {
 	if (!(S42_PlayerCharacter & 1))
 	{
 		S42_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_20.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_20.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_20.kLock;
+		evtSource_PlayerCharacter_20.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_20.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_20.mLock;
 		InitArray(&evtSource_PlayerCharacter_20.kSinks);
 		InitArray(&evtSource_PlayerCharacter_20.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_20.kPendingUnregister);
-		evtSource_PlayerCharacter_20.ucNotifying = 0;
+		evtSource_PlayerCharacter_20.cNotifying = 0;
 		atexit_atonexit(atexit_LevelIncrease_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_20;
@@ -3380,16 +3380,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_LocationMarkerArrayUpdate_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S43_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_21;
+extern BSTEventSource_LocationMarkerArrayUpdate_Event evtSource_PlayerCharacter_21;
 void atexit_LocationMarkerArrayUpdate_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3401,18 +3401,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* LocationMarkerArrayUpdate_QEventSource()
+BSTEventSource_LocationMarkerArrayUpdate_Event* LocationMarkerArrayUpdate_QEventSource()
 {
 	if (!(S43_PlayerCharacter & 1))
 	{
 		S43_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_21.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_21.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_21.kLock;
+		evtSource_PlayerCharacter_21.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_21.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_21.mLock;
 		InitArray(&evtSource_PlayerCharacter_21.kSinks);
 		InitArray(&evtSource_PlayerCharacter_21.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_21.kPendingUnregister);
-		evtSource_PlayerCharacter_21.ucNotifying = 0;
+		evtSource_PlayerCharacter_21.cNotifying = 0;
 		atexit_atonexit(atexit_LocationMarkerArrayUpdate_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_21;
@@ -3426,16 +3426,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_MineDisarmed_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S44_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_22;
+extern BSTEventSource_MineDisarmed_Event evtSource_PlayerCharacter_22;
 void atexit_MineDisarmed_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3447,18 +3447,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* MineDisarmed_QEventSource()
+BSTEventSource_MineDisarmed_Event* MineDisarmed_QEventSource()
 {
 	if (!(S44_PlayerCharacter & 1))
 	{
 		S44_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_22.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_22.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_22.kLock;
+		evtSource_PlayerCharacter_22.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_22.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_22.mLock;
 		InitArray(&evtSource_PlayerCharacter_22.kSinks);
 		InitArray(&evtSource_PlayerCharacter_22.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_22.kPendingUnregister);
-		evtSource_PlayerCharacter_22.ucNotifying = 0;
+		evtSource_PlayerCharacter_22.cNotifying = 0;
 		atexit_atonexit(atexit_MineDisarmed_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_22;
@@ -3472,16 +3472,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_MysteriousStrangerVisits_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S45_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_23;
+extern BSTEventSource_MysteriousStrangerVisits_Event evtSource_PlayerCharacter_23;
 void atexit_MysteriousStrangerVisits_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3493,18 +3493,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* MysteriousStrangerVisits_QEventSource()
+BSTEventSource_MysteriousStrangerVisits_Event* MysteriousStrangerVisits_QEventSource()
 {
 	if (!(S45_PlayerCharacter & 1))
 	{
 		S45_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_23.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_23.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_23.kLock;
+		evtSource_PlayerCharacter_23.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_23.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_23.mLock;
 		InitArray(&evtSource_PlayerCharacter_23.kSinks);
 		InitArray(&evtSource_PlayerCharacter_23.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_23.kPendingUnregister);
-		evtSource_PlayerCharacter_23.ucNotifying = 0;
+		evtSource_PlayerCharacter_23.cNotifying = 0;
 		atexit_atonexit(atexit_MysteriousStrangerVisits_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_23;
@@ -3518,16 +3518,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_PlayerAddicted_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S46_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_24;
+extern BSTEventSource_PlayerAddicted_Event evtSource_PlayerCharacter_24;
 void atexit_PlayerAddicted_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3539,18 +3539,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* PlayerAddicted_QEventSource()
+BSTEventSource_PlayerAddicted_Event* PlayerAddicted_QEventSource()
 {
 	if (!(S46_PlayerCharacter & 1))
 	{
 		S46_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_24.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_24.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_24.kLock;
+		evtSource_PlayerCharacter_24.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_24.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_24.mLock;
 		InitArray(&evtSource_PlayerCharacter_24.kSinks);
 		InitArray(&evtSource_PlayerCharacter_24.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_24.kPendingUnregister);
-		evtSource_PlayerCharacter_24.ucNotifying = 0;
+		evtSource_PlayerCharacter_24.cNotifying = 0;
 		atexit_atonexit(atexit_PlayerAddicted_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_24;
@@ -3564,16 +3564,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_PlayerDifficultySettingChanged_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S47_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_25;
+extern BSTEventSource_PlayerDifficultySettingChanged_Event evtSource_PlayerCharacter_25;
 void atexit_PlayerDifficultySettingChanged_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3585,18 +3585,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* PlayerDifficultySettingChanged_QEventSource()
+BSTEventSource_PlayerDifficultySettingChanged_Event* PlayerDifficultySettingChanged_QEventSource()
 {
 	if (!(S47_PlayerCharacter & 1))
 	{
 		S47_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_25.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_25.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_25.kLock;
+		evtSource_PlayerCharacter_25.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_25.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_25.mLock;
 		InitArray(&evtSource_PlayerCharacter_25.kSinks);
 		InitArray(&evtSource_PlayerCharacter_25.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_25.kPendingUnregister);
-		evtSource_PlayerCharacter_25.ucNotifying = 0;
+		evtSource_PlayerCharacter_25.cNotifying = 0;
 		atexit_atonexit(atexit_PlayerDifficultySettingChanged_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_25;
@@ -3610,16 +3610,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_PlayerInDialogueChanged_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S48_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_26;
+extern BSTEventSource_PlayerInDialogueChanged_Event evtSource_PlayerCharacter_26;
 void atexit_PlayerInDialogueChanged_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3631,18 +3631,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* PlayerInDialogueChanged_QEventSource()
+BSTEventSource_PlayerInDialogueChanged_Event* PlayerInDialogueChanged_QEventSource()
 {
 	if (!(S48_PlayerCharacter & 1))
 	{
 		S48_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_26.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_26.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_26.kLock;
+		evtSource_PlayerCharacter_26.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_26.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_26.mLock;
 		InitArray(&evtSource_PlayerCharacter_26.kSinks);
 		InitArray(&evtSource_PlayerCharacter_26.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_26.kPendingUnregister);
-		evtSource_PlayerCharacter_26.ucNotifying = 0;
+		evtSource_PlayerCharacter_26.cNotifying = 0;
 		atexit_atonexit(atexit_PlayerInDialogueChanged_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_26;
@@ -3656,16 +3656,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_PlayerLifeStateChanged_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S49_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_27;
+extern BSTEventSource_PlayerLifeStateChanged_Event evtSource_PlayerCharacter_27;
 void atexit_PlayerLifeStateChanged_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3677,18 +3677,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* PlayerLifeStateChanged_QEventSource()
+BSTEventSource_PlayerLifeStateChanged_Event* PlayerLifeStateChanged_QEventSource()
 {
 	if (!(S49_PlayerCharacter & 1))
 	{
 		S49_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_27.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_27.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_27.kLock;
+		evtSource_PlayerCharacter_27.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_27.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_27.mLock;
 		InitArray(&evtSource_PlayerCharacter_27.kSinks);
 		InitArray(&evtSource_PlayerCharacter_27.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_27.kPendingUnregister);
-		evtSource_PlayerCharacter_27.ucNotifying = 0;
+		evtSource_PlayerCharacter_27.cNotifying = 0;
 		atexit_atonexit(atexit_PlayerLifeStateChanged_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_27;
@@ -3702,16 +3702,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_PoisonedWeapon_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S50_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_28;
+extern BSTEventSource_PoisonedWeapon_Event evtSource_PlayerCharacter_28;
 void atexit_PoisonedWeapon_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3723,18 +3723,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* PoisonedWeapon_QEventSource()
+BSTEventSource_PoisonedWeapon_Event* PoisonedWeapon_QEventSource()
 {
 	if (!(S50_PlayerCharacter & 1))
 	{
 		S50_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_28.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_28.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_28.kLock;
+		evtSource_PlayerCharacter_28.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_28.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_28.mLock;
 		InitArray(&evtSource_PlayerCharacter_28.kSinks);
 		InitArray(&evtSource_PlayerCharacter_28.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_28.kPendingUnregister);
-		evtSource_PlayerCharacter_28.ucNotifying = 0;
+		evtSource_PlayerCharacter_28.cNotifying = 0;
 		atexit_atonexit(atexit_PoisonedWeapon_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_28;
@@ -3748,16 +3748,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_RelationshipChange_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S51_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_29;
+extern BSTEventSource_RelationshipChange_Event evtSource_PlayerCharacter_29;
 void atexit_RelationshipChange_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3769,18 +3769,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* RelationshipChange_QEventSource()
+BSTEventSource_RelationshipChange_Event* RelationshipChange_QEventSource()
 {
 	if (!(S51_PlayerCharacter & 1))
 	{
 		S51_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_29.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_29.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_29.kLock;
+		evtSource_PlayerCharacter_29.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_29.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_29.mLock;
 		InitArray(&evtSource_PlayerCharacter_29.kSinks);
 		InitArray(&evtSource_PlayerCharacter_29.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_29.kPendingUnregister);
-		evtSource_PlayerCharacter_29.ucNotifying = 0;
+		evtSource_PlayerCharacter_29.cNotifying = 0;
 		atexit_atonexit(atexit_RelationshipChange_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_29;
@@ -3794,16 +3794,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_RicochetHit_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S52_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_30;
+extern BSTEventSource_RicochetHit_Event evtSource_PlayerCharacter_30;
 void atexit_RicochetHit_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3815,18 +3815,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* RicochetHit_QEventSource()
+BSTEventSource_RicochetHit_Event* RicochetHit_QEventSource()
 {
 	if (!(S52_PlayerCharacter & 1))
 	{
 		S52_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_30.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_30.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_30.kLock;
+		evtSource_PlayerCharacter_30.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_30.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_30.mLock;
 		InitArray(&evtSource_PlayerCharacter_30.kSinks);
 		InitArray(&evtSource_PlayerCharacter_30.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_30.kPendingUnregister);
-		evtSource_PlayerCharacter_30.ucNotifying = 0;
+		evtSource_PlayerCharacter_30.cNotifying = 0;
 		atexit_atonexit(atexit_RicochetHit_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_30;
@@ -3840,16 +3840,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_SandmanKill_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S53_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_31;
+extern BSTEventSource_SandmanKill_Event evtSource_PlayerCharacter_31;
 void atexit_SandmanKill_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3861,18 +3861,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* SandmanKill_QEventSource()
+BSTEventSource_SandmanKill_Event* SandmanKill_QEventSource()
 {
 	if (!(S53_PlayerCharacter & 1))
 	{
 		S53_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_31.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_31.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_31.kLock;
+		evtSource_PlayerCharacter_31.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_31.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_31.mLock;
 		InitArray(&evtSource_PlayerCharacter_31.kSinks);
 		InitArray(&evtSource_PlayerCharacter_31.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_31.kPendingUnregister);
-		evtSource_PlayerCharacter_31.ucNotifying = 0;
+		evtSource_PlayerCharacter_31.cNotifying = 0;
 		atexit_atonexit(atexit_SandmanKill_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_31;
@@ -3886,16 +3886,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_SpeechChallengeSucceeded_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S54_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_32;
+extern BSTEventSource_SpeechChallengeSucceeded_Event evtSource_PlayerCharacter_32;
 void atexit_SpeechChallengeSucceeded_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -3907,18 +3907,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* SpeechChallengeSucceeded_QEventSource()
+BSTEventSource_SpeechChallengeSucceeded_Event* SpeechChallengeSucceeded_QEventSource()
 {
 	if (!(S54_PlayerCharacter & 1))
 	{
 		S54_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_32.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_32.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_32.kLock;
+		evtSource_PlayerCharacter_32.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_32.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_32.mLock;
 		InitArray(&evtSource_PlayerCharacter_32.kSinks);
 		InitArray(&evtSource_PlayerCharacter_32.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_32.kPendingUnregister);
-		evtSource_PlayerCharacter_32.ucNotifying = 0;
+		evtSource_PlayerCharacter_32.cNotifying = 0;
 		atexit_atonexit(atexit_SpeechChallengeSucceeded_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_32;
@@ -3953,44 +3953,44 @@ struct ArrayStorage
     uint32_t allocatorState;
 };
 
-struct QueueArray
+struct BSTArray_BSTEventSink_TerminalHacked_Event__ptr
 {
     ArrayStorage storage;
     uint32_t count;
 };
 
-struct GuardedQueues
+struct BSTEventSource_TerminalHacked_Event
 {
-    QueueLock lock;
-    QueueArray pending;
-    QueueArray active;
-    QueueArray completed;
-    bool updating;
+    QueueLock mLock;
+    BSTArray_BSTEventSink_TerminalHacked_Event__ptr pSinksA;
+    BSTArray_BSTEventSink_TerminalHacked_Event__ptr pPendingRegistersA;
+    BSTArray_BSTEventSink_TerminalHacked_Event__ptr pPendingUnregistersA;
+    bool cNotifying;
 };
 
-extern GuardedQueues evtSource_PlayerCharacter_33;
+extern BSTEventSource_TerminalHacked_Event evtSource_PlayerCharacter_33;
 extern uint32_t S55_PlayerCharacter;
 void BSTArrayHeapAllocator_ctor(ArrayStorage* storage);
 void BSTArrayBase_ctor(uint32_t* count);
 void atexit_TerminalHacked_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*cleanup)());
 
-inline void InitializeArray(QueueArray& array)
+inline void InitializeArray(BSTArray_BSTEventSink_TerminalHacked_Event__ptr& array)
 {
     BSTArrayHeapAllocator_ctor(&array.storage);
     BSTArrayBase_ctor(&array.count);
 }
 
-GuardedQueues* TerminalHacked_QEventSource()
+BSTEventSource_TerminalHacked_Event* TerminalHacked_QEventSource()
 {
     uint32_t flags = S55_PlayerCharacter;
     if (!(static_cast<uint8_t>(flags) & 1)) {
         S55_PlayerCharacter = flags | 1;
-        evtSource_PlayerCharacter_33.lock.Initialize();
-        InitializeArray(evtSource_PlayerCharacter_33.pending);
-        InitializeArray(evtSource_PlayerCharacter_33.active);
-        InitializeArray(evtSource_PlayerCharacter_33.completed);
-        evtSource_PlayerCharacter_33.updating = false;
+        evtSource_PlayerCharacter_33.mLock.Initialize();
+        InitializeArray(evtSource_PlayerCharacter_33.pSinksA);
+        InitializeArray(evtSource_PlayerCharacter_33.pPendingRegistersA);
+        InitializeArray(evtSource_PlayerCharacter_33.pPendingUnregistersA);
+        evtSource_PlayerCharacter_33.cNotifying = false;
         atexit_atonexit(atexit_TerminalHacked_anonymous_namespace_QEventSource_evtSource);
     }
     return &evtSource_PlayerCharacter_33;
@@ -4004,16 +4004,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_WeaponAttack_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S56_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_34;
+extern BSTEventSource_WeaponAttack_Event evtSource_PlayerCharacter_34;
 void atexit_WeaponAttack_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -4025,18 +4025,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* WeaponAttack_QEventSource()
+BSTEventSource_WeaponAttack_Event* WeaponAttack_QEventSource()
 {
 	if (!(S56_PlayerCharacter & 1))
 	{
 		S56_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_34.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_34.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_34.kLock;
+		evtSource_PlayerCharacter_34.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_34.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_34.mLock;
 		InitArray(&evtSource_PlayerCharacter_34.kSinks);
 		InitArray(&evtSource_PlayerCharacter_34.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_34.kPendingUnregister);
-		evtSource_PlayerCharacter_34.ucNotifying = 0;
+		evtSource_PlayerCharacter_34.cNotifying = 0;
 		atexit_atonexit(atexit_WeaponAttack_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_34;
@@ -4050,16 +4050,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_TravelMarkerStateChange_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S57_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_35;
+extern BSTEventSource_TravelMarkerStateChange_Event evtSource_PlayerCharacter_35;
 void atexit_TravelMarkerStateChange_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -4071,18 +4071,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* TravelMarkerStateChange_QEventSource()
+BSTEventSource_TravelMarkerStateChange_Event* TravelMarkerStateChange_QEventSource()
 {
 	if (!(S57_PlayerCharacter & 1))
 	{
 		S57_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_35.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_35.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_35.kLock;
+		evtSource_PlayerCharacter_35.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_35.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_35.mLock;
 		InitArray(&evtSource_PlayerCharacter_35.kSinks);
 		InitArray(&evtSource_PlayerCharacter_35.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_35.kPendingUnregister);
-		evtSource_PlayerCharacter_35.ucNotifying = 0;
+		evtSource_PlayerCharacter_35.cNotifying = 0;
 		atexit_atonexit(atexit_TravelMarkerStateChange_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_35;
@@ -4096,16 +4096,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_FirstThirdPersonSwitch_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S59_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_37;
+extern BSTEventSource_FirstThirdPersonSwitch_Event evtSource_PlayerCharacter_37;
 void atexit_FirstThirdPersonSwitch_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -4117,18 +4117,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* FirstThirdPersonSwitch_QEventSource()
+BSTEventSource_FirstThirdPersonSwitch_Event* FirstThirdPersonSwitch_QEventSource()
 {
 	if (!(S59_PlayerCharacter & 1))
 	{
 		S59_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_37.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_37.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_37.kLock;
+		evtSource_PlayerCharacter_37.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_37.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_37.mLock;
 		InitArray(&evtSource_PlayerCharacter_37.kSinks);
 		InitArray(&evtSource_PlayerCharacter_37.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_37.kPendingUnregister);
-		evtSource_PlayerCharacter_37.ucNotifying = 0;
+		evtSource_PlayerCharacter_37.cNotifying = 0;
 		atexit_atonexit(atexit_FirstThirdPersonSwitch_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_37;
@@ -4137,12 +4137,12 @@ EventSource* FirstThirdPersonSwitch_QEventSource()
 
 // @f4 0x140ec3be0  game/ai/PlayerCharacter.cpp:782
 namespace ns_FirstThirdPersonSwitch_NotifyPerspectiveChange {
-struct Local18;
+struct FirstThirdPersonSwitch_Event;
 
-struct Local18
+struct FirstThirdPersonSwitch_Event
 {
-	unsigned int u0;
-	unsigned int u4;
+	unsigned int eWas;
+	unsigned int eIs;
 };
 
 unsigned __int64 FirstThirdPersonSwitch_QEventSource();
@@ -4150,11 +4150,11 @@ void BSTEventSource_FirstThirdPersonSwitch_Event_Notify(unsigned __int64, void*)
 
 void FirstThirdPersonSwitch_NotifyPerspectiveChange(unsigned int eFrom, unsigned int eTo)
 {
-	Local18 e;
+	FirstThirdPersonSwitch_Event e;
 	if ((unsigned int)eFrom != (unsigned int)eTo)
 	{
-	e.u0 = (unsigned int)eFrom;
-	e.u4 = (unsigned int)eTo;
+	e.eWas = (unsigned int)eFrom;
+	e.eIs = (unsigned int)eTo;
 	unsigned __int64 eventSource = FirstThirdPersonSwitch_QEventSource();
 	BSTEventSource_FirstThirdPersonSwitch_Event_Notify(eventSource, &e);
 	}
@@ -4168,16 +4168,16 @@ struct Array
 	BSTArrayHeapAllocator kAlloc;
 	BSTArrayBase kBase;
 };
-struct EventSource
+struct BSTEventSource_PlayerActiveEffectChanged_Event
 {
-	volatile BSSpinLock kLock;
+	volatile BSSpinLock mLock;
 	Array kSinks;
 	Array kPendingRegister;
 	Array kPendingUnregister;
-	uint8_t ucNotifying;
+	uint8_t cNotifying;
 };
 extern unsigned int S60_PlayerCharacter;
-extern EventSource evtSource_PlayerCharacter_38;
+extern BSTEventSource_PlayerActiveEffectChanged_Event evtSource_PlayerCharacter_38;
 void atexit_PlayerActiveEffectChanged_anonymous_namespace_QEventSource_evtSource();
 int atexit_atonexit(void (*apFunc)());
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
@@ -4189,18 +4189,18 @@ inline void InitArray(Array* apArray)
 	BSTArrayBase_ctor(&apArray->kBase);
 }
 
-EventSource* PlayerActiveEffectChanged_QEventSource()
+BSTEventSource_PlayerActiveEffectChanged_Event* PlayerActiveEffectChanged_QEventSource()
 {
 	if (!(S60_PlayerCharacter & 1))
 	{
 		S60_PlayerCharacter |= 1;
-		evtSource_PlayerCharacter_38.kLock.owningThread = 0;
-		evtSource_PlayerCharacter_38.kLock.lockCount = 0;
-		(void)evtSource_PlayerCharacter_38.kLock;
+		evtSource_PlayerCharacter_38.mLock.owningThread = 0;
+		evtSource_PlayerCharacter_38.mLock.lockCount = 0;
+		(void)evtSource_PlayerCharacter_38.mLock;
 		InitArray(&evtSource_PlayerCharacter_38.kSinks);
 		InitArray(&evtSource_PlayerCharacter_38.kPendingRegister);
 		InitArray(&evtSource_PlayerCharacter_38.kPendingUnregister);
-		evtSource_PlayerCharacter_38.ucNotifying = 0;
+		evtSource_PlayerCharacter_38.cNotifying = 0;
 		atexit_atonexit(atexit_PlayerActiveEffectChanged_anonymous_namespace_QEventSource_evtSource);
 	}
 	return &evtSource_PlayerCharacter_38;
@@ -4248,7 +4248,7 @@ struct UpdateData
 {
     float fTime;
     void* pCamera;
-    unsigned int uiFlags;
+    unsigned int Flags;
     unsigned int pad14;
     unsigned int pad18;
 };
@@ -4260,7 +4260,7 @@ void UpdatePlayerScenegraph(float afTime, void* ar3dRoot, void* apCamera, bool a
     int old = etMemContextS;
     unsigned int v = 1;
     if (!abWarpCollision) v = 0x101;
-    updateData.uiFlags = v;
+    updateData.Flags = v;
     etMemContextS = 0x66;
     updateData.pad14 = 0;
     updateData.pad18 = 0;
@@ -4366,7 +4366,7 @@ struct Object5;
 struct Object
 {
     uint8_t pad0[0xb8];
-    void* mb8; // +0xb8
+    void* pParentCell; // +0xb8
 };
 
 struct TESObjectREFR
@@ -4550,10 +4550,10 @@ void PerkUtilities_RemoveGrenadeTrajectory()
     if (spgrenadeTrajectory != 0)
     {
         TESObjectREFR* value4 = (TESObjectREFR*)spgrenadeTrajectory;
-        if (spgrenadeTrajectory->mb8 != 0)
+        if (spgrenadeTrajectory->pParentCell != 0)
         {
             void* value2 = spgrenadeTrajectory;
-            TESObjectCELL_RemoveReference(spgrenadeTrajectory->mb8, spgrenadeTrajectory);
+            TESObjectCELL_RemoveReference(spgrenadeTrajectory->pParentCell, spgrenadeTrajectory);
             value4 = (TESObjectREFR*)value2;
         }
         value4->Set3D(0, 1);
@@ -4600,13 +4600,13 @@ void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiCapacity(0) {}
+    BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiAllocSize(0) {}
     void* GetBuffer() const { return pData; }
     void Deallocate() throw();
 
     ScrapHeap* pScrapHeap;           // 00
     void* pData;                // 08
-    unsigned int uiCapacity;    // 10
+    unsigned int uiAllocSize;    // 10
 };
 
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
@@ -4903,15 +4903,15 @@ struct A {
 };
 
 // Return value of the 0x3d0 slot.  src: reasoned name
-struct B {
+struct ActorValueInfo {
     char pad000[0x170];
-    int32_t field170;   // +0x170
+    int32_t eAVType;   // +0x170
 };
 
 // Virtual table of the object (slots 0x3d0 and 0x400).  src: reasoned name
 struct Vtbl {
     char pad000[0x3d0];
-    B* (*slot3d0)(SpellItem* self);       // +0x3d0
+    ActorValueInfo* (*slot3d0)(SpellItem* self);       // +0x3d0
     char pad3d8[0x28];
     A* (*slot400)(SpellItem* self);       // +0x400
 };
@@ -4923,7 +4923,7 @@ struct SpellItem {
 // Interface method used to read the scalar value.  src: reasoned name
 struct SubVtbl {
     char pad000[8];
-    float (*get)(void* sub, B* b);  // +8
+    float (*get)(void* sub, ActorValueInfo* b);  // +8
 };
 
 struct Sub {
@@ -4947,8 +4947,8 @@ int SetStartSpellFunctor(SpellItem* apForm)
     if ((a->flags & 0x20000) == 0)
         return BSContainer::Continue;
 
-    B* pinfo = apForm->vtbl->slot3d0(apForm);
-    if (pinfo->field170 == 2) {
+    ActorValueInfo* pinfo = apForm->vtbl->slot3d0(apForm);
+    if (pinfo->eAVType == 2) {
         Iface* iface = pPlayer_2;
         Sub* sub = (Sub*)((char*)iface + 0x58);
         float value = sub->vtbl->get(sub, pinfo);
@@ -5212,7 +5212,7 @@ class BGSAddonNode
 {
 public:
     char pad[0xb8];
-    TESObjectLIGH* pTarget; // +0xb8
+    TESObjectLIGH* pLight; // +0xb8
 };
 
 class TESDataHandler
@@ -5224,8 +5224,8 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler; // TESData
 
 struct Lambda
 {
-    TESObjectLIGH*& rpTarget;
-    NiPointer<NiNode>& rspNode;
+    TESObjectLIGH*& plightObj;
+    NiPointer<NiNode>& spfoundLightAddon;
     BSVisit::BSVisitControl operator()(NiAVObject* apObject) const;
 };
 
@@ -5240,15 +5240,15 @@ BSVisit::BSVisitControl Lambda::operator()(NiAVObject* apObject) const
                 BGSAddonNode* paddonNode = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetAddonNode(apObject->uiValue);
                 if (paddonNode)
                 {
-                    rpTarget = paddonNode->pTarget;
-                    if (rpTarget && rpTarget->IsFlag5())
-                        rspNode = (NiNode*)apObject;
+                    plightObj = paddonNode->pLight;
+                    if (plightObj && plightObj->IsFlag5())
+                        spfoundLightAddon = (NiNode*)apObject;
                 }
                 break;
             }
         }
     }
-    return rpTarget ? BSVisit::kStop : BSVisit::kContinue;
+    return plightObj ? BSVisit::kStop : BSVisit::kContinue;
 }
 }   // namespace ns_PlayerCharacter_lambda_72a26a41_operator_call
 
@@ -5260,21 +5260,21 @@ struct Vtbl {
 };
 
 struct Obj {
-    void* vtable;
+    void* __this;
 };
 
-struct Arg {
+struct BGSBehaviorRootData {
     uint8_t unk00[0x18];
-    uint8_t flag18;
+    uint8_t bFirstPerson;
 };
 
-extern "C" uint32_t PlayerCharacter_lambda_f2efa159_operator_call(Obj* self, Arg* rdata, uint8_t* arbRemove)
+extern "C" uint32_t PlayerCharacter_lambda_f2efa159_operator_call(Obj* self, BGSBehaviorRootData* rdata, uint8_t* arbRemove)
 {
     void* inner = *reinterpret_cast<void**>(self);
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(inner);
     bool r = vtbl->fn470(inner);
     uint32_t expected = r ? 0U : 1U;
-    *arbRemove = (rdata->flag18 != expected) ? 1 : 0;
+    *arbRemove = (rdata->bFirstPerson != expected) ? 1 : 0;
     return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_f2efa159_operator_call
@@ -5288,10 +5288,10 @@ struct Type3_8;
 
 struct Object
 {
-	unsigned __int64 u0;
-	Type3_8* p8;
-	Type2_10* p10;
-	Type1_18* p18;
+	unsigned __int64 __this;
+	Type3_8* ap1stBoneTree;
+	Type2_10* ap3rdBoneTree;
+	Type1_18* apNeckAV;
 };
 
 struct Type1_18
@@ -5313,7 +5313,7 @@ void PlayerCharacter_Generate1stTo3rdBoneMap(unsigned __int64, unsigned __int64,
 
 unsigned int PlayerCharacter_lambda_3ab28a41_operator_call(Object* apThis, unsigned __int64 ap3rdChildAV)
 {
-	PlayerCharacter_Generate1stTo3rdBoneMap(apThis->u0, ap3rdChildAV, apThis->p8->u0, apThis->p10->u0, apThis->p18->u0);
+	PlayerCharacter_Generate1stTo3rdBoneMap(apThis->__this, ap3rdChildAV, apThis->ap1stBoneTree->u0, apThis->ap3rdBoneTree->u0, apThis->apNeckAV->u0);
 	return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_3ab28a41_operator_call
@@ -5327,21 +5327,21 @@ struct PlayerCharacter_lambda_6dd04e6c_operator_call_Inner {
 };
 
 struct PlayerCharacter_lambda_6dd04e6c_operator_call_Arg1 {
-    PlayerCharacter_lambda_6dd04e6c_operator_call_Inner* unk00;
-    uint32_t* unk08;
+    PlayerCharacter_lambda_6dd04e6c_operator_call_Inner* evalidFormType;
+    uint32_t* uiammoCount;
 };
 
-struct PlayerCharacter_lambda_6dd04e6c_operator_call_Arg2 {
-    uint8_t* unk00;
+struct BGSInventoryItem {
+    uint8_t* pObject;
 };
 
-extern "C" int PlayerCharacter_lambda_6dd04e6c_operator_call(PlayerCharacter_lambda_6dd04e6c_operator_call_Arg1* self, PlayerCharacter_lambda_6dd04e6c_operator_call_Arg2* arItem)
+extern "C" int PlayerCharacter_lambda_6dd04e6c_operator_call(PlayerCharacter_lambda_6dd04e6c_operator_call_Arg1* self, BGSInventoryItem* arItem)
 {
-    uint8_t* p = arItem->unk00;
+    uint8_t* p = arItem->pObject;
     if (p != nullptr) {
         uint32_t value = p[0x1A];
-        if (value == self->unk00->unk00) {
-            uint32_t* counter = self->unk08;
+        if (value == self->evalidFormType->unk00) {
+            uint32_t* counter = self->uiammoCount;
             uint32_t result = BGSInventoryItem_SumStackCounts(arItem);
             *counter += result;
         }
@@ -5387,8 +5387,8 @@ extern "C" void NiNode_ForEachChild_lambda_81515686(void* self, void* pContext);
 
 // The context holding the two argument addresses.  src: reasoned name
 struct ByteContext {
-    uint8_t* m_pArg3;   // +0x00
-    uint8_t* m_pArg2;   // +0x08
+    uint8_t* abRecurse;   // +0x00
+    uint8_t* abShow;   // +0x08
 };
 
 // Forwards the two byte arguments to the processor.  src: reasoned name
@@ -5398,8 +5398,8 @@ void EnableLightEffects(void* apRoot, uint8_t abShow, uint8_t abRecurse)
         return;
 
     ByteContext context;
-    context.m_pArg3 = &abRecurse;
-    context.m_pArg2 = &abShow;
+    context.abRecurse = &abRecurse;
+    context.abShow = &abShow;
 
     NiNode_ForEachChild_lambda_81515686(apRoot, &context);
 }
@@ -5509,7 +5509,7 @@ struct GatherFunctor
 
 struct GatherFunctorRef
 {
-    GatherFunctor* pFunctor;
+    GatherFunctor* arFunctor;
 };
 
 struct HighlightMapA
@@ -5608,21 +5608,21 @@ void LocalPerkUtilities::PerkUtilities_GatherHighlightObjects(HighlightArena& ar
 namespace ns_PlayerCharacter_lambda_e51f56fd_operator_call {
 // The object whose value is looked up.  src: reasoned name
 struct LookupSource {
-    float* value;  // +0x00
-    void* table;   // +0x08
+    float* fcomponentRadarDistance;  // +0x00
+    void* arHighlightObjectArena;   // +0x08
 };
 
 // The object the slot receives.  src: reasoned name
-struct TargetObject {
+struct TESObjectREFR {
     char pad00[0xE0];
-    void* fieldE0;  // +0xE0
+    void* data_pObjectReference;  // +0xE0
 };
 
 // The global registration context.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 // Whether the reference passes the value test.  src: reasoned name
-extern "C" bool PerkUtilities_CheckComponentRadarDistance(TargetObject* target, float value);
+extern "C" bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR* target, float value);
 
 // Whether the object is registered in the context.  src: reasoned name
 extern "C" bool FavoritesManager_DoesItemProvideComponentForFavoritedItem(void* context, void* object);
@@ -5631,15 +5631,15 @@ extern "C" bool FavoritesManager_DoesItemProvideComponentForFavoritedItem(void* 
 extern "C" void** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(void* table);
 
 // Stores the reference in the slot its value selects.  src: reasoned name
-int32_t PlayerCharacter_lambda_e51f56fd_operator_call(LookupSource* self, TargetObject* arRef)
+int32_t PlayerCharacter_lambda_e51f56fd_operator_call(LookupSource* self, TESObjectREFR* arRef)
 {
-    float value = *self->value;
+    float value = *self->fcomponentRadarDistance;
 
     if (PerkUtilities_CheckComponentRadarDistance(arRef, value))
     {
-        if (FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, arRef->fieldE0))
+        if (FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, arRef->data_pObjectReference))
         {
-            void** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(self->table);
+            void** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(self->arHighlightObjectArena);
             if (slot != NULL)
                 *slot = arRef;
         }
@@ -5653,24 +5653,24 @@ int32_t PlayerCharacter_lambda_e51f56fd_operator_call(LookupSource* self, Target
 namespace ns_PlayerCharacter_lambda_b9221fcd_operator_call {
 struct Source
 {
-    float* values;
-    void* unk08;
+    float* fcomponentRadarDistance;
+    void* arHighlightObjectArena;
 };
 
-struct Node
+struct TESObjectREFR
 {
     uint8_t unk00[0x58];
     void* unk58;
     uint8_t unk60[0x18];
     void* unk78;
     uint8_t unk80[0x78];
-    void* unkF8;
+    void* pInventoryList;
 };
 
 struct Object
 {
-    void* first;
-    void* second;
+    void* arHighlightObjectArena;
+    void* arRef;
 };
 
 extern "C" bool PerkUtilities_CheckComponentRadarDistance(void* object, float value);
@@ -5681,15 +5681,15 @@ extern "C" void* TESObjectREFR_HasContainer(void* object);
 extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_1027b657(void* object, void** args);
 
-int PlayerCharacter_lambda_b9221fcd_operator_call(Source* source, Node* arRef)
+int PlayerCharacter_lambda_b9221fcd_operator_call(Source* source, TESObjectREFR* arRef)
 {
-    if (PerkUtilities_CheckComponentRadarDistance(arRef, source->values[0]))
+    if (PerkUtilities_CheckComponentRadarDistance(arRef, source->fcomponentRadarDistance[0]))
     {
         Object pair;
-        pair.first = source->unk08;
-        pair.second = arRef;
+        pair.arHighlightObjectArena = source->arHighlightObjectArena;
+        pair.arRef = arRef;
 
-        void* existing = arRef->unkF8;
+        void* existing = arRef->pInventoryList;
         if (existing != 0)
         {
             void* array = (char*)existing + 0x78;
@@ -5724,14 +5724,14 @@ void* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 struct Holder {
-    void* field0;
-    void* field8;
+    void* arHighlightObjectArena;
+    void* arRef;
 };
 
 int PlayerCharacter_lambda_f1ce30c4_operator_call(Holder* self, BGSInventoryItem* arItem) {
     if (FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, arItem->pObject)) {
-        void* value = self->field8;
-        void* p = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(self->field0);
+        void* value = self->arRef;
+        void* p = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(self->arHighlightObjectArena);
         if (p)
             *(void**)p = value;
         return BSContainer::Stop;
@@ -5836,10 +5836,10 @@ namespace ns_PlayerCharacter_lambda_2dc2248e_helper_func_cdecl {
 // src: PC_PDB_2019 0x140ec7b50
 
 // src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR>, reduced)
-class ObjectRefHandle
+class BSPointerHandle_TESObjectREFR
 {
 public:
-    unsigned int uiHandle;
+    unsigned int iBits;
 };
 
 // src: PC_PDB_2019 (BSCRC32)
@@ -5878,13 +5878,13 @@ struct VatsTargetMap
     };
 
     // src: PC_PDB_2019 (BSTScatterTableKernel<...>::ConditionalRemoveAt<AlwaysMatchFunctor>)
-    bool BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget_(void* apEntries, unsigned int auiHash, const ObjectRefHandle& akKey,
+    bool BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget_(void* apEntries, unsigned int auiHash, const BSPointerHandle_TESObjectREFR& akKey,
                                            const AlwaysMatchFunctor& akFunctor);
 
-    bool erase(ObjectRefHandle akKey)
+    bool erase(BSPointerHandle_TESObjectREFR akKey)
     {
         unsigned int hash;
-        BSCRC32::GenerateCRC(hash, akKey.uiHandle, 0);
+        BSCRC32::GenerateCRC(hash, akKey.iBits, 0);
         AlwaysMatchFunctor functor;
         return BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget_(pEntries, hash, akKey, functor);
     }
@@ -5906,7 +5906,7 @@ namespace BSContainer
 }
 
 // a lambda of PlayerCharacter.cpp (<helper_func_cdecl>), written as a free function
-BSContainer::ForEachResult PlayerCharacter_lambda_2dc2248e_helper_func_cdecl(const ObjectRefHandle& ahRef, const BSTSmartPointer<VatsEffectTarget>& arspTarget)
+BSContainer::ForEachResult PlayerCharacter_lambda_2dc2248e_helper_func_cdecl(const BSPointerHandle_TESObjectREFR& ahRef, const BSTSmartPointer<VatsEffectTarget>& arspTarget)
 {
     PerkUtilities_HighlightedObjectMap_at_8.erase(ahRef);
     VatsEffectControl::RemoveTarget(arspTarget);
@@ -6507,8 +6507,8 @@ struct Target;
 
 // A callback's captured state: the wanted type and where the result goes.  src: reasoned name
 struct TypeMatcher {
-    const uint8_t* type;
-    Target** target;
+    const uint8_t* aeFormType;
+    Target** arFunctor;
 };
 
 void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
@@ -6516,8 +6516,8 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot
 // Passes the form to the target when it has the wanted type; always continues.
 int PlayerCharacter_lambda_af2fce2c_operator_call(TypeMatcher* matcher, Form** arEquippedItem)
 {
-    if ((*arEquippedItem)->formType == *matcher->type)
-        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, arEquippedItem);
+    if ((*arEquippedItem)->formType == *matcher->aeFormType)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->arFunctor, arEquippedItem);
     return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_af2fce2c_operator_call
@@ -6538,13 +6538,13 @@ int PlayerCharacter_lambda_1a2c2fe9_operator_call(void* apArg1)
 namespace ns_PlayerCharacter_lambda_12f48140_operator_call {
 // src: reasoned layout from this function: the functor's arguments (a float by address, then a pointer)
 struct FloatTargetArguments {
-    const float* value;   // 00
-    void* other;          // 08
+    const float* afDelta;   // 00
+    void* __this;          // 08
 };
 
 // src: reasoned layout from this function: the functor (its arguments first)
 struct FloatTargetFunctor {
-    FloatTargetArguments* arguments;   // 00
+    FloatTargetArguments* arFunctor;   // 00
 };
 
 // src: reasoned layout from this function: the holder (the target at +0x28)
@@ -6554,21 +6554,21 @@ struct FloatTargetHolder {
 };
 
 // src: reasoned layout from this function: the second argument (the holder at +0x20)
-struct FloatTargetEvent {
+struct EquippedWeapon {
     uint8_t unk00[0x20];
-    FloatTargetHolder* holder;   // 20
+    FloatTargetHolder* spData;   // 20
 };
 
 void MuzzleFlash_Update(void* target, float value, void* other);   // the handling
 
 // src: the function's name is not known. Passes the functor's float and pointer to MuzzleFlash_Update for the event's target
 // when there is one; returns 1.
-uint32_t PlayerCharacter_lambda_12f48140_operator_call(FloatTargetFunctor* functor, FloatTargetEvent* arEquippedWeapon)
+uint32_t PlayerCharacter_lambda_12f48140_operator_call(FloatTargetFunctor* functor, EquippedWeapon* arEquippedWeapon)
 {
-    void* target = arEquippedWeapon->holder->target;
+    void* target = arEquippedWeapon->spData->target;
     if (target) {
-        FloatTargetArguments* arguments = functor->arguments;
-        MuzzleFlash_Update(target, *arguments->value, arguments->other);
+        FloatTargetArguments* arguments = functor->arFunctor;
+        MuzzleFlash_Update(target, *arguments->afDelta, arguments->__this);
     }
     return BSContainer::Continue;
 }
@@ -6578,13 +6578,13 @@ uint32_t PlayerCharacter_lambda_12f48140_operator_call(FloatTargetFunctor* funct
 namespace ns_PlayerCharacter_lambda_2e48f3f6_operator_call {
 // src: reasoned layout from this function: the functor's arguments (a float by address, then a pointer)
 struct FloatTargetArguments {
-    const float* value;   // 00
-    void* other;          // 08
+    const float* afDelta;   // 00
+    void* __this;          // 08
 };
 
 // src: reasoned layout from this function: the functor (its arguments first)
 struct FloatTargetFunctor {
-    FloatTargetArguments* arguments;   // 00
+    FloatTargetArguments* arFunctor;   // 00
 };
 
 // src: reasoned layout from this function: the holder (the target at +0x28)
@@ -6594,21 +6594,21 @@ struct FloatTargetHolder {
 };
 
 // src: reasoned layout from this function: the second argument (the holder at +0x20)
-struct FloatTargetEvent {
+struct EquippedWeapon {
     uint8_t unk00[0x20];
-    FloatTargetHolder* holder;   // 20
+    FloatTargetHolder* spData;   // 20
 };
 
 void MuzzleFlash_Update(void* target, float value, void* other);   // the handling
 
 // src: the function's name is not known. Passes the functor's float and pointer to MuzzleFlash_Update for the event's target
 // when there is one; returns 1.
-uint32_t PlayerCharacter_lambda_2e48f3f6_operator_call(FloatTargetFunctor* functor, FloatTargetEvent* arEquippedWeapon)
+uint32_t PlayerCharacter_lambda_2e48f3f6_operator_call(FloatTargetFunctor* functor, EquippedWeapon* arEquippedWeapon)
 {
-    void* target = arEquippedWeapon->holder->target;
+    void* target = arEquippedWeapon->spData->target;
     if (target) {
-        FloatTargetArguments* arguments = functor->arguments;
-        MuzzleFlash_Update(target, *arguments->value, arguments->other);
+        FloatTargetArguments* arguments = functor->arFunctor;
+        MuzzleFlash_Update(target, *arguments->afDelta, arguments->__this);
     }
     return BSContainer::Continue;
 }
@@ -6653,12 +6653,12 @@ uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(lambda_1a84d0e7* self, la
 // @f4 0x140ec9310  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_PlayerCharacter_lambda_e15454ee_operator_call {
 
-struct Reference
+struct TESObjectREFR
 {
     char pad000[0x20];
     HandleRefObject handleRef;   // 0x20
     char pad030[0xe0 - 0x30];
-    void* field_e0;
+    void* data_pObjectReference;
 };
 
 struct Target
@@ -6669,34 +6669,34 @@ struct Target
 
 struct Ctx
 {
-    float* value;
-    void* sink;
+    float* fcomponentRadarDistance;
+    void* arHighlightObjectArena;
 };
 
 struct Visitor
 {
-    Ctx* ctx;
+    Ctx* arFunctor;
 
     int PlayerCharacter_lambda_e15454ee_operator_call(void* unused, const uint32_t* handle);
 };
 
-void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, Reference** reference);
-bool PerkUtilities_CheckComponentRadarDistance(Reference* ref, float value);
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, TESObjectREFR** reference);
+bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR* ref, float value);
 bool FavoritesManager_DoesItemProvideComponentForFavoritedItem(void* a, void* b);
-Reference** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(void* sink);
+TESObjectREFR** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(void* sink);
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 int Visitor::PlayerCharacter_lambda_e15454ee_operator_call(void* unused, const uint32_t* ahRef)
 {
-    Reference* spref = 0;
+    TESObjectREFR* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
-    Reference* reference = spref;
+    TESObjectREFR* reference = spref;
     if (reference)
     {
-        Ctx* c = ctx;
-        if (PerkUtilities_CheckComponentRadarDistance(reference, *c->value) && FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, reference->field_e0))
+        Ctx* c = arFunctor;
+        if (PerkUtilities_CheckComponentRadarDistance(reference, *c->fcomponentRadarDistance) && FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, reference->data_pObjectReference))
         {
-            Reference** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(c->sink);
+            TESObjectREFR** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(c->arHighlightObjectArena);
             if (slot)
                 *slot = reference;
         }
@@ -6711,41 +6711,41 @@ int Visitor::PlayerCharacter_lambda_e15454ee_operator_call(void* unused, const u
 // @f4 0x140ec9460  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_PlayerCharacter_lambda_1027b657_operator_call {
 struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
+struct ContainerObject;
+struct BGSInventoryItem;
+struct BGSInventoryItem_Stack;
 struct Object5;
 struct Object6;
 
 struct Object
 {
-    Object3* m0;
-    Object5* m8;
+    BGSInventoryItem* ritem;
+    Object5* arFunctor;
 };
 
-struct Object2
+struct ContainerObject
 {
-    int m0;
+    int i_count;
     uint8_t pad4[0x4];
-    void* m8;
+    void* pObj;
 };
 
-struct Object3
+struct BGSInventoryItem
 {
-    void* m0;
-    Object4* m8;
+    void* pObject;
+    BGSInventoryItem_Stack* spStackData;
 };
 
-struct Object4
+struct BGSInventoryItem_Stack
 {
     uint8_t pad0[0x20];
-    int m20;
+    int uiCount;
 };
 
 struct Object5
 {
-    void* m0;
-    void* m8;
+    void* arHighlightObjectArena;
+    void* arRef;
 };
 
 struct Object6
@@ -6757,27 +6757,27 @@ extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 Object6* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(void*);
 extern "C" unsigned char FavoritesManager_DoesItemProvideComponentForFavoritedItem(void*, void*, void*);
 
-int PlayerCharacter_lambda_1027b657_operator_call(Object* apArg1, Object2* apContObj)
+int PlayerCharacter_lambda_1027b657_operator_call(Object* apArg1, ContainerObject* apContObj)
 {
     int value9 = 1;
     if (apContObj != 0)
     {
-        Object3* value = apArg1->m0;
-        int value2 = apContObj->m0;
-        apArg1->m0->m0 = apContObj->m8;
-        if (value->m8 != 0)
+        BGSInventoryItem* value = apArg1->ritem;
+        int value2 = apContObj->i_count;
+        apArg1->ritem->pObject = apContObj->pObj;
+        if (value->spStackData != 0)
         {
-            value->m8->m20 = ((unsigned int)value2 < 1 ? 1 : value2);
+            value->spStackData->uiCount = ((unsigned int)value2 < 1 ? 1 : value2);
         }
-        Object5* value4 = apArg1->m8;
-        Object3* value5 = apArg1->m0;
-        void* arg2 = value5->m0;
+        Object5* value4 = apArg1->arFunctor;
+        BGSInventoryItem* value5 = apArg1->ritem;
+        void* arg2 = value5->pObject;
         unsigned char result = FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, arg2, value);
         int value8 = 1;
         if (result != 0)
         {
-            void* value6 = value4->m8;
-            Object6* result2 = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(value4->m0);
+            void* value6 = value4->arRef;
+            Object6* result2 = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(value4->arHighlightObjectArena);
             if (result2 != 0)
             {
                 result2->m0 = value6;
@@ -6818,18 +6818,18 @@ uint32_t PlayerCharacter_lambda_3f8bb3c3_operator_call(Functor* self, Form** arE
 namespace ns_PlayerCharacter_lambda_65b6c220_operator_call {
 // src: reasoned layout from this function: the functor's arguments (a float by address, then a pointer)
 struct FloatTargetArguments {
-    const float* value;   // 00
-    void* other;          // 08
+    const float* afDelta;   // 00
+    void* __this;          // 08
 };
 
 // src: reasoned layout from this function: the functor's capture (the arguments first)
 struct FloatTargetCapture {
-    FloatTargetArguments* arguments;   // 00
+    FloatTargetArguments* arFunctor;   // 00
 };
 
 // src: reasoned layout from this function: the functor (its capture first)
 struct FloatTargetFunctor2 {
-    FloatTargetCapture* capture;   // 00
+    FloatTargetCapture* arFunctor;   // 00
 };
 
 // src: reasoned layout from this function: the holder (the target at +0x28)
@@ -6839,21 +6839,21 @@ struct FloatTargetHolder {
 };
 
 // src: reasoned layout from this function: the second argument (the holder at +0x20)
-struct FloatTargetEvent {
+struct EquippedItem {
     uint8_t unk00[0x20];
-    FloatTargetHolder* holder;   // 20
+    FloatTargetHolder* spData;   // 20
 };
 
 void MuzzleFlash_Update(void* target, float value, void* other);   // the handling
 
 // src: the function's name is not known. Passes the captured float and pointer to MuzzleFlash_Update for the event's target
 // when there is one; returns 1.
-uint32_t PlayerCharacter_lambda_65b6c220_operator_call(FloatTargetFunctor2* functor, FloatTargetEvent* arEquippedItem)
+uint32_t PlayerCharacter_lambda_65b6c220_operator_call(FloatTargetFunctor2* functor, EquippedItem* arEquippedItem)
 {
-    void* target = arEquippedItem->holder->target;
+    void* target = arEquippedItem->spData->target;
     if (target) {
-        FloatTargetArguments* arguments = functor->capture->arguments;
-        MuzzleFlash_Update(target, *arguments->value, arguments->other);
+        FloatTargetArguments* arguments = functor->arFunctor->arFunctor;
+        MuzzleFlash_Update(target, *arguments->afDelta, arguments->__this);
     }
     return BSContainer::Continue;
 }
@@ -6863,18 +6863,18 @@ uint32_t PlayerCharacter_lambda_65b6c220_operator_call(FloatTargetFunctor2* func
 namespace ns_PlayerCharacter_lambda_bb364c99_operator_call {
 // src: reasoned layout from this function: the functor's arguments (a float by address, then a pointer)
 struct FloatTargetArguments {
-    const float* value;   // 00
-    void* other;          // 08
+    const float* afDelta;   // 00
+    void* __this;          // 08
 };
 
 // src: reasoned layout from this function: the functor's capture (the arguments first)
 struct FloatTargetCapture {
-    FloatTargetArguments* arguments;   // 00
+    FloatTargetArguments* arFunctor;   // 00
 };
 
 // src: reasoned layout from this function: the functor (its capture first)
 struct FloatTargetFunctor2 {
-    FloatTargetCapture* capture;   // 00
+    FloatTargetCapture* arFunctor;   // 00
 };
 
 // src: reasoned layout from this function: the holder (the target at +0x28)
@@ -6884,21 +6884,21 @@ struct FloatTargetHolder {
 };
 
 // src: reasoned layout from this function: the second argument (the holder at +0x20)
-struct FloatTargetEvent {
+struct EquippedItem {
     uint8_t unk00[0x20];
-    FloatTargetHolder* holder;   // 20
+    FloatTargetHolder* spData;   // 20
 };
 
 void MuzzleFlash_Update(void* target, float value, void* other);   // the handling
 
 // src: the function's name is not known. Passes the captured float and pointer to MuzzleFlash_Update for the event's target
 // when there is one; returns 1.
-uint32_t PlayerCharacter_lambda_bb364c99_operator_call(FloatTargetFunctor2* functor, FloatTargetEvent* arEquippedItem)
+uint32_t PlayerCharacter_lambda_bb364c99_operator_call(FloatTargetFunctor2* functor, EquippedItem* arEquippedItem)
 {
-    void* target = arEquippedItem->holder->target;
+    void* target = arEquippedItem->spData->target;
     if (target) {
-        FloatTargetArguments* arguments = functor->capture->arguments;
-        MuzzleFlash_Update(target, *arguments->value, arguments->other);
+        FloatTargetArguments* arguments = functor->arFunctor->arFunctor;
+        MuzzleFlash_Update(target, *arguments->afDelta, arguments->__this);
     }
     return BSContainer::Continue;
 }
@@ -6911,10 +6911,10 @@ struct CodeValue
     uint8_t value;
 };
 
-struct SourceCode
+struct TESForm
 {
     uint8_t unknown000[0x1a];
-    uint8_t value;
+    uint8_t cFormType;
 };
 
 struct TargetHolder
@@ -6930,45 +6930,45 @@ struct FloatValue
 
 struct ValueNode
 {
-    FloatValue* floatValue;
-    void* unknown008;
+    FloatValue* afDelta;
+    void* __this;
 };
 
 struct ChainHead
 {
-    ValueNode* unknown000;
+    ValueNode* arFunctor;
 };
 
 struct NodeLink
 {
-    ChainHead* unknown000;
+    ChainHead* arFunctor;
 };
 
 struct ObjectData
 {
-    CodeValue* code;
-    NodeLink* unknown008;
+    CodeValue* aeFormType;
+    NodeLink* arFunctor;
 };
 
-struct SourceData
+struct EquippedItem
 {
-    SourceCode* code;
+    TESForm* Item_pObject;
     uint8_t unknown008[0x18];
-    TargetHolder* unknown020;
+    TargetHolder* spData;
 };
 
 extern "C" void MuzzleFlash_Update(void* first, float value, void* third);
 
-int PlayerCharacter_lambda_649e3229_operator_call(ObjectData* object, SourceData* arEquippedItem)
+int PlayerCharacter_lambda_649e3229_operator_call(ObjectData* object, EquippedItem* arEquippedItem)
 {
-    if (arEquippedItem->code->value == object->code->value)
+    if (arEquippedItem->Item_pObject->cFormType == object->aeFormType->value)
     {
-        void* target = arEquippedItem->unknown020->target;
+        void* target = arEquippedItem->spData->target;
         if (target != NULL)
         {
-            ValueNode* node = object->unknown008->unknown000->unknown000;
-            FloatValue* floatValue = node->floatValue;
-            MuzzleFlash_Update(target, floatValue->value, node->unknown008);
+            ValueNode* node = object->arFunctor->arFunctor->arFunctor;
+            FloatValue* floatValue = node->afDelta;
+            MuzzleFlash_Update(target, floatValue->value, node->__this);
         }
     }
     return BSContainer::Continue;
@@ -6982,10 +6982,10 @@ struct CodeValue
     uint8_t value;
 };
 
-struct SourceCode
+struct TESForm
 {
     uint8_t unknown000[0x1a];
-    uint8_t value;
+    uint8_t cFormType;
 };
 
 struct TargetHolder
@@ -7001,45 +7001,45 @@ struct FloatValue
 
 struct ValueNode
 {
-    FloatValue* floatValue;
-    void* unknown008;
+    FloatValue* afDelta;
+    void* __this;
 };
 
 struct ChainHead
 {
-    ValueNode* unknown000;
+    ValueNode* arFunctor;
 };
 
 struct NodeLink
 {
-    ChainHead* unknown000;
+    ChainHead* arFunctor;
 };
 
 struct ObjectData
 {
-    CodeValue* code;
-    NodeLink* unknown008;
+    CodeValue* aeFormType;
+    NodeLink* arFunctor;
 };
 
-struct SourceData
+struct EquippedItem
 {
-    SourceCode* code;
+    TESForm* Item_pObject;
     uint8_t unknown008[0x18];
-    TargetHolder* unknown020;
+    TargetHolder* spData;
 };
 
 extern "C" void MuzzleFlash_Update(void* first, float value, void* third);
 
-int PlayerCharacter_lambda_8f0ff677_operator_call(ObjectData* object, SourceData* arEquippedItem)
+int PlayerCharacter_lambda_8f0ff677_operator_call(ObjectData* object, EquippedItem* arEquippedItem)
 {
-    if (arEquippedItem->code->value == object->code->value)
+    if (arEquippedItem->Item_pObject->cFormType == object->aeFormType->value)
     {
-        void* target = arEquippedItem->unknown020->target;
+        void* target = arEquippedItem->spData->target;
         if (target != NULL)
         {
-            ValueNode* node = object->unknown008->unknown000->unknown000;
-            FloatValue* floatValue = node->floatValue;
-            MuzzleFlash_Update(target, floatValue->value, node->unknown008);
+            ValueNode* node = object->arFunctor->arFunctor->arFunctor;
+            FloatValue* floatValue = node->afDelta;
+            MuzzleFlash_Update(target, floatValue->value, node->__this);
         }
     }
     return BSContainer::Continue;
@@ -7419,20 +7419,20 @@ public:
 
 
 // The array object's fields at their observed offsets.
-struct EventSourceArray {
+struct BSTArray {
     BSScrapArrayAllocator allocator;                                // +0x00
-    BSTEventSource<BSTransformDeltaEvent>** data;                   // +0x08
-    uint32_t capacity;                                              // +0x10
+    BSTEventSource<BSTransformDeltaEvent>** pBuffer;                   // +0x08
+    uint32_t uiAllocSize;                                              // +0x10
     uint32_t pad14;                                                 // +0x14
     BSTArrayBase base;                                              // +0x18
 };
 
-unsigned int BSTArray_Add_BSTransformDeltaEvent(EventSourceArray* pthis, BShkbAnimationGraph* aP0) {
+unsigned int BSTArray_Add_BSTransformDeltaEvent(BSTArray* pthis, BShkbAnimationGraph* aP0) {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&pthis->allocator);
-    uint32_t index = pthis->base.AddUninitialized(functor, pthis->capacity, 8);
+    uint32_t index = pthis->base.AddUninitialized(functor, pthis->uiAllocSize, 8);
 
     if (index != (uint32_t)-1) {
-        BSTEventSource<BSTransformDeltaEvent>** slot = pthis->data + index;
+        BSTEventSource<BSTransformDeltaEvent>** slot = pthis->pBuffer + index;
         if (slot) {
             BSTEventSource<BSTransformDeltaEvent>* value = aP0
                 ? reinterpret_cast<BSTEventSource<BSTransformDeltaEvent>*>(reinterpret_cast<char*>(aP0) + 0x170)
@@ -7490,26 +7490,26 @@ uint32_t RefObjectArray::BSTArray_Add_hknpBSMouseSpringAction(hknpBSMouseSpringA
 // @f4 0x140ec9fb0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_PlayerCharacter {
 // BSTArray_Add_PlayerCharacter: appends a pair of a 32-bit value and a float to a BSTArray.
-struct PointerHandle {
-    PointerHandle() : value(0) {}
-    PointerHandle(const PointerHandle& rhs) : value(rhs.value) {}
-    PointerHandle& operator=(const PointerHandle& rhs)
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR() : iBits(0) {}
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& rhs) : iBits(rhs.iBits) {}
+    BSPointerHandle_TESObjectREFR& operator=(const BSPointerHandle_TESObjectREFR& rhs)
     {
-        value = rhs.value;
+        iBits = rhs.iBits;
         return *this;
     }
 
-    uint32_t value;
+    uint32_t iBits;
 };
 
 struct ArrayElement {
-    ArrayElement(const PointerHandle& a_first, float a_second)
+    ArrayElement(const BSPointerHandle_TESObjectREFR& a_first, float a_second)
         : first(a_first)
         , second(a_second)
     {
     }
 
-    PointerHandle first;
+    BSPointerHandle_TESObjectREFR first;
     float second;
 };
 
@@ -7519,7 +7519,7 @@ public:
     BSTArrayBase base;
 };
 
-static inline void ConstructElement(ArrayElement* element, PointerHandle a_first, float a_second)
+static inline void ConstructElement(ArrayElement* element, BSPointerHandle_TESObjectREFR a_first, float a_second)
 {
     if (element) {
         element->first = a_first;
@@ -7527,7 +7527,7 @@ static inline void ConstructElement(ArrayElement* element, PointerHandle a_first
     }
 }
 
-uint32_t BSTArray_Add_PlayerCharacter(ElementArray* array, const PointerHandle& aP0, float aP1)
+uint32_t BSTArray_Add_PlayerCharacter(ElementArray* array, const BSPointerHandle_TESObjectREFR& aP0, float aP1)
 {
     uint32_t capacity = array->allocator.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
@@ -7548,22 +7548,22 @@ class NiRefObject
 public:
     virtual void Slot0();
     virtual void DeleteThis();
-    volatile long refCount;         // 0x08
+    volatile long m_uiRefCount;         // 0x08
 };
 
-struct Ref
+struct NiPointer_NiNode
 {
-    Ref(const Ref& other) throw() : ptr(other.ptr)
+    NiPointer_NiNode(const NiPointer_NiNode& other) throw() : m_pObject(other.m_pObject)
     {
-        if (ptr)
-            _InterlockedIncrement(&ptr->refCount);
+        if (m_pObject)
+            _InterlockedIncrement(&m_pObject->m_uiRefCount);
     }
-    ~Ref() throw()
+    ~NiPointer_NiNode() throw()
     {
-        if (ptr && _InterlockedDecrement(&ptr->refCount) == 0)
-            ptr->DeleteThis();
+        if (m_pObject && _InterlockedDecrement(&m_pObject->m_uiRefCount) == 0)
+            m_pObject->DeleteThis();
     }
-    NiRefObject* ptr;
+    NiRefObject* m_pObject;
 };
 
 class ScrapHeap;
@@ -7579,27 +7579,27 @@ class ScrapArray : public BSScrapArrayAllocator
 {
 public:
     BSTArrayBase base;          // 0x18
-    uint32_t BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiNode(Ref* item);
+    uint32_t BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiNode(NiPointer_NiNode* item);
 };
 
-uint32_t ScrapArray::BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiNode(Ref* aP0)
+uint32_t ScrapArray::BSTArray_NiAVObject_BSScrapArrayAllocator_Add_NiPointer_NiNode(NiPointer_NiNode* aP0)
 {
     uint32_t cap = capacity;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
     uint32_t index = base.AddUninitialized(functor, cap, sizeof(void*));
     if (index != 0xffffffff)
     {
-        NiRefObject* c = aP0->ptr;
+        NiRefObject* c = aP0->m_pObject;
         if (c)
-            _InterlockedIncrement(&c->refCount);
+            _InterlockedIncrement(&c->m_uiRefCount);
         NiRefObject** slot = &data[index];
         if (slot)
             *slot = c;
-        if (c && AtomicDecrement(&c->refCount) == 0)
+        if (c && AtomicDecrement(&c->m_uiRefCount) == 0)
             c->DeleteThis();
     }
-    NiRefObject* p = aP0->ptr;
-    if (p && AtomicDecrement(&p->refCount) == 0)
+    NiRefObject* p = aP0->m_pObject;
+    if (p && AtomicDecrement(&p->m_uiRefCount) == 0)
         p->DeleteThis();
     return index;
 }
@@ -7624,19 +7624,19 @@ public:
     };
 };
 
-class LocalBSTArray : public BSTSmallArrayHeapAllocator
+class BSTArray_MagicItem_ptr_BSTSmallArrayHeapAllocator_32 : public BSTSmallArrayHeapAllocator
 {
 public:
     // BSTArray::Add
     uint32_t BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add(MagicItem* const& arValue);
 
-    uint32_t uiSize; // 0x28
+    uint32_t iSize; // 0x28
 };
 
-uint32_t AddUnique_MagicItem_BSTSmallArrayHeapAllocator_32(LocalBSTArray& arArray, MagicItem* const& arValue)
+uint32_t AddUnique_MagicItem_BSTSmallArrayHeapAllocator_32(BSTArray_MagicItem_ptr_BSTSmallArrayHeapAllocator_32& arArray, MagicItem* const& arValue)
 {
     uint32_t uiFound = (uint32_t)-1;
-    for (uint32_t i = 0; i < arArray.uiSize && uiFound == (uint32_t)-1; ++i)
+    for (uint32_t i = 0; i < arArray.iSize && uiFound == (uint32_t)-1; ++i)
     {
         MagicItem* const* pBuffer = (arArray.uiCapacity & 0x80000000) ? arArray.LocalBuffer : arArray.pHeapBuffer;
         if (pBuffer[i] == arValue)
@@ -7705,29 +7705,29 @@ uint32_t AddUnique_TESQuest_BSScrapArrayAllocator(FunctorArray* arArray, ScriptF
 
 // @f4 0x140eca280  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator {
-struct Entry {
-    uint64_t key;
-    uint8_t tag;
+struct BSTTuple_NiPointer_NiLight_bool {
+    uint64_t First;
+    uint8_t Second;
 };
 
-struct EntryArray {
-    Entry* data;
-    uint32_t capacity;
+struct BSTArray_BSTTuple_NiPointer_NiLight_bool {
+    BSTTuple_NiPointer_NiLight_bool* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad;
-    uint32_t size;
-    uint32_t AddUnique_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator(const Entry* wanted);
+    uint32_t iSize;
+    uint32_t AddUnique_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator(const BSTTuple_NiPointer_NiLight_bool* wanted);
 };
 
-uint32_t BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(EntryArray* self, const Entry* wanted);
+uint32_t BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(BSTArray_BSTTuple_NiPointer_NiLight_bool* self, const BSTTuple_NiPointer_NiLight_bool* wanted);
 
 // Returns the index of the entry equal to *wanted, adding it when it is not present.
-uint32_t EntryArray::AddUnique_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator(const Entry* arValue)
+uint32_t BSTArray_BSTTuple_NiPointer_NiLight_bool::AddUnique_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator(const BSTTuple_NiPointer_NiLight_bool* arValue)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t i = 0;
-    for (; i < size; ++i) {
+    for (; i < iSize; ++i) {
         if (found != 0xFFFFFFFF) break;
-        if (data[i].key == arValue->key && data[i].tag == arValue->tag) found = i;
+        if (pBuffer[i].First == arValue->First && pBuffer[i].Second == arValue->Second) found = i;
     }
     uint32_t result = found;
     if (found == 0xFFFFFFFF) result = BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(this, arValue);
@@ -7766,15 +7766,15 @@ extern "C" {
     float CombatUtilities_CalculateBoundDistanceSquared(void* param1, void* param2);
 }
 
-struct TargetObject {
-    float unk_field_0;
-    uint32_t unk_field_1;
+struct CombatUtilities_CheckDistanceProxy {
+    float fDistanceSquared;
+    uint32_t fOffsetDistance;
 };
 
-TargetObject* CombatUtilities_CheckBoundDistance_PlayerCharacter_TESObjectREFR(TargetObject* self, void* arArg1, void* arArg2) {
+CombatUtilities_CheckDistanceProxy* CombatUtilities_CheckBoundDistance_PlayerCharacter_TESObjectREFR(CombatUtilities_CheckDistanceProxy* self, void* arArg1, void* arArg2) {
     float result_xmm0 = CombatUtilities_CalculateBoundDistanceSquared(arArg1, arArg2);
-    self->unk_field_1 = 0;
-    self->unk_field_0 = result_xmm0;
+    self->fOffsetDistance = 0;
+    self->fDistanceSquared = result_xmm0;
     return self;
 }
 }   // namespace ns_CombatUtilities_CheckBoundDistance_PlayerCharacter_TESObjectREFR
@@ -7785,16 +7785,16 @@ extern "C" {
     float CombatUtilities_CalculateDistanceSquared_NiPoint3(void* param1, void* param2);
 }
 
-struct TargetObject {
-    float unk_field_0;
-    uint32_t unk_field_4;
+struct CombatUtilities_CheckDistanceProxy {
+    float fDistanceSquared;
+    uint32_t fOffsetDistance;
 };
 
-void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3A(TargetObject* self, void* arArg1, void* arArg2) {
+void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3A(CombatUtilities_CheckDistanceProxy* self, void* arArg1, void* arArg2) {
     void* param_rax = *(void**)arArg1;
     float result_xmm0 = CombatUtilities_CalculateDistanceSquared_NiPoint3(param_rax, arArg2);
-    self->unk_field_4 = 0;
-    self->unk_field_0 = result_xmm0;
+    self->fOffsetDistance = 0;
+    self->fDistanceSquared = result_xmm0;
     return self;
 }
 }   // namespace ns_CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3A
@@ -8108,12 +8108,12 @@ bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, 
 
 // @f4 0x140ecae00  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget {
-struct HandleMapEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
+    uint32_t Key;
     uint32_t pad04;
-    void* value;
-    HandleMapEntry* next;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct HandleMap
@@ -8122,36 +8122,36 @@ struct HandleMap
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t pad0C;
-    HandleMapEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 };
 
-void BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(HandleMapEntry* entry, int flags);
+void BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(BSTScatterTableEntry* entry, int flags);
 
 // src: reasoned name (removes the entry with the given key from a chained hash map)
-bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
+bool RemoveHandleMapEntryByKey(HandleMap* map, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
 {
     bool removed = false;
     if (apTable) {
-        HandleMapEntry* entry = &apTable[auiHashValue & (map->capacity - 1)];
-        if (entry->next) {
-            HandleMapEntry* previous = 0;
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (map->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Key == *arKey) {
                     removed = true;
-                    HandleMapEntry* next = entry->next;
+                    BSTScatterTableEntry* next = entry->pNext;
                     if (next == map->sentinel) {
                         if (previous)
-                            previous->next = map->sentinel;
+                            previous->pNext = map->sentinel;
                         BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(entry, 0);
                     } else {
                         BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(entry, 0);
-                        memcpy_s(entry, sizeof(HandleMapEntry), next, sizeof(HandleMapEntry));
-                        next->next = 0;
+                        memcpy_s(entry, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
+                        next->pNext = 0;
                     }
                     ++map->freeCount;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!removed && entry != map->sentinel);
         }
@@ -8162,12 +8162,12 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* apTable, uint32_t
 
 // @f4 0x140ecaef0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_VatsEffectTarget_BSTScatterTableScrapAllocator {
-struct HandleMapEntry
+struct BSTScatterTableEntry
 {
-    uint32_t key;
+    uint32_t Key;
     uint32_t pad04;
-    void* value;
-    HandleMapEntry* next;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct HandleMap
@@ -8176,36 +8176,36 @@ struct HandleMap
     uint32_t capacity;
     uint32_t freeCount;
     uint32_t pad0C;
-    HandleMapEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 };
 
-void BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(HandleMapEntry* entry, int flags);
+void BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(BSTScatterTableEntry* entry, int flags);
 
 // src: reasoned name (removes the entry with the given key from a chained hash map)
-bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
+bool RemoveHandleMapEntryByKey(HandleMap* map, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
 {
     bool removed = false;
     if (apTable) {
-        HandleMapEntry* entry = &apTable[auiHashValue & (map->capacity - 1)];
-        if (entry->next) {
-            HandleMapEntry* previous = 0;
+        BSTScatterTableEntry* entry = &apTable[auiHashValue & (map->capacity - 1)];
+        if (entry->pNext) {
+            BSTScatterTableEntry* previous = 0;
             do {
-                if (entry->key == *arKey) {
+                if (entry->Key == *arKey) {
                     removed = true;
-                    HandleMapEntry* next = entry->next;
+                    BSTScatterTableEntry* next = entry->pNext;
                     if (next == map->sentinel) {
                         if (previous)
-                            previous->next = map->sentinel;
+                            previous->pNext = map->sentinel;
                         BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(entry, 0);
                     } else {
                         BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectTarget(entry, 0);
-                        memcpy_s(entry, sizeof(HandleMapEntry), next, sizeof(HandleMapEntry));
-                        next->next = 0;
+                        memcpy_s(entry, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
+                        next->pNext = 0;
                     }
                     ++map->freeCount;
                 } else {
                     previous = entry;
-                    entry = entry->next;
+                    entry = entry->pNext;
                 }
             } while (!removed && entry != map->sentinel);
         }
@@ -8216,28 +8216,28 @@ bool RemoveHandleMapEntryByKey(HandleMap* map, HandleMapEntry* apTable, uint32_t
 
 // @f4 0x140ecba40  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_PlayerCharacter {
-struct Val {
-    Val(const Val& o) : v(o.v) {}
-    uint32_t v;
+struct BSPointerHandle_TESObjectREFR {
+    BSPointerHandle_TESObjectREFR(const BSPointerHandle_TESObjectREFR& o) : iBits(o.iBits) {}
+    uint32_t iBits;
 };
 
-struct Entry {
-    Entry(const Val& _a, float _b) : a(_a), b(_b) {}
-    Val a;
-    float b;
+struct BSTTuple {
+    BSTTuple(const BSPointerHandle_TESObjectREFR& _a, float _b) : First(_a), Second(_b) {}
+    BSPointerHandle_TESObjectREFR First;
+    float Second;
 };
 
-class Array {
+class BSTArray {
 public:
-    Entry* data;
-    void BSTArray_ConstructItems_BSPointerHandle_TESObjectREFR(uint32_t start, uint32_t count, const Val& val, float fval);
+    BSTTuple* pBuffer;
+    void BSTArray_ConstructItems_BSPointerHandle_TESObjectREFR(uint32_t start, uint32_t count, const BSPointerHandle_TESObjectREFR& val, float fval);
 };
 
-void Array::BSTArray_ConstructItems_BSPointerHandle_TESObjectREFR(uint32_t aiStartIndex, uint32_t aiCount, const Val& aP0, float aP1)
+void BSTArray::BSTArray_ConstructItems_BSPointerHandle_TESObjectREFR(uint32_t aiStartIndex, uint32_t aiCount, const BSPointerHandle_TESObjectREFR& aP0, float aP1)
 {
-    Entry* ploc = data + aiStartIndex;
+    BSTTuple* ploc = pBuffer + aiStartIndex;
     for (uint32_t i = 0; i < aiCount; ++i) {
-        new (ploc) Entry(aP0, aP1);
+        new (ploc) BSTTuple(aP0, aP1);
         ++ploc;
     }
 }
@@ -8388,14 +8388,14 @@ bool Unknown_Array::BSTArray_CopyTo_BSPointerHandle_TESObjectREFR_BSUntypedPoint
 
 // @f4 0x140ecbe90  bscore/bstarrayalg.h:197
 namespace ns_Find_BobbleheadCollected_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_BobbleheadCollected_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_BobbleheadCollected_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_BobbleheadCollected_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_BobbleheadCollected_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8404,17 +8404,17 @@ int Find_BobbleheadCollected_Event_ArrayEqualFunctor(Arr* arArray, void* arValue
 
 // @f4 0x140ecbee0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_BobbleheadCollected_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_BobbleheadCollected_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_BobbleheadCollected_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_BobbleheadCollected_Event(BSTArray_BSTEventSink_BobbleheadCollected_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8424,14 +8424,14 @@ int32_t Find_BSTEventSink_BobbleheadCollected_Event(PointerArray* arArray, void*
 
 // @f4 0x140ecbf30  bscore/bstarrayalg.h:197
 namespace ns_Find_Bounty_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_Bounty_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_Bounty_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_Bounty_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_Bounty_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8440,17 +8440,17 @@ int Find_Bounty_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t ai
 
 // @f4 0x140ecbf80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_Bounty_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_Bounty_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_Bounty_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_Bounty_Event(BSTArray_BSTEventSink_Bounty_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8460,14 +8460,14 @@ int32_t Find_BSTEventSink_Bounty_Event(PointerArray* arArray, void* const& arVal
 
 // @f4 0x140ecbfd0  bscore/bstarrayalg.h:197
 namespace ns_Find_ChestLooted_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_ChestLooted_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ChestLooted_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_ChestLooted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ChestLooted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8476,17 +8476,17 @@ int Find_ChestLooted_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32
 
 // @f4 0x140ecc020  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ChestLooted_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_ChestLooted_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_ChestLooted_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_ChestLooted_Event(BSTArray_BSTEventSink_ChestLooted_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8496,14 +8496,14 @@ int32_t Find_BSTEventSink_ChestLooted_Event(PointerArray* arArray, void* const& 
 
 // @f4 0x140ecc070  bscore/bstarrayalg.h:197
 namespace ns_Find_CorpseEaten_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_CorpseEaten_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_CorpseEaten_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_CorpseEaten_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CorpseEaten_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8512,17 +8512,17 @@ int Find_CorpseEaten_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32
 
 // @f4 0x140ecc0c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CorpseEaten_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_CorpseEaten_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_CorpseEaten_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_CorpseEaten_Event(BSTArray_BSTEventSink_CorpseEaten_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8532,14 +8532,14 @@ int32_t Find_BSTEventSink_CorpseEaten_Event(PointerArray* arArray, void* const& 
 
 // @f4 0x140ecc110  bscore/bstarrayalg.h:197
 namespace ns_Find_CriticalHitEvent_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_CriticalHitEvent_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_CriticalHitEvent_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_CriticalHitEvent_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CriticalHitEvent_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8548,17 +8548,17 @@ int Find_CriticalHitEvent_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, u
 
 // @f4 0x140ecc160  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CriticalHitEvent_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_CriticalHitEvent_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_CriticalHitEvent_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_CriticalHitEvent_Event(BSTArray_BSTEventSink_CriticalHitEvent_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8568,14 +8568,14 @@ int32_t Find_BSTEventSink_CriticalHitEvent_Event(PointerArray* arArray, void* co
 
 // @f4 0x140ecc1b0  bscore/bstarrayalg.h:197
 namespace ns_Find_CustomMarkerUpdate_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_CustomMarkerUpdate_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_CustomMarkerUpdate_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_CustomMarkerUpdate_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_CustomMarkerUpdate_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8584,17 +8584,17 @@ int Find_CustomMarkerUpdate_Event_ArrayEqualFunctor(Arr* arArray, void* arValue,
 
 // @f4 0x140ecc200  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_CustomMarkerUpdate_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_CustomMarkerUpdate_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_CustomMarkerUpdate_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_CustomMarkerUpdate_Event(BSTArray_BSTEventSink_CustomMarkerUpdate_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8604,14 +8604,14 @@ int32_t Find_BSTEventSink_CustomMarkerUpdate_Event(PointerArray* arArray, void* 
 
 // @f4 0x140ecc250  bscore/bstarrayalg.h:197
 namespace ns_Find_DaysJailed_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_DaysJailed_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_DaysJailed_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_DaysJailed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_DaysJailed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8620,17 +8620,17 @@ int Find_DaysJailed_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_
 
 // @f4 0x140ecc2a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_DaysJailed_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_DaysJailed_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_DaysJailed_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_DaysJailed_Event(BSTArray_BSTEventSink_DaysJailed_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8640,14 +8640,14 @@ int32_t Find_BSTEventSink_DaysJailed_Event(PointerArray* arArray, void* const& a
 
 // @f4 0x140ecc2f0  bscore/bstarrayalg.h:197
 namespace ns_Find_FatmanDeaths_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_FatmanDeaths_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_FatmanDeaths_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_FatmanDeaths_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FatmanDeaths_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8656,17 +8656,17 @@ int Find_FatmanDeaths_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint3
 
 // @f4 0x140ecc340  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_FatmanDeaths_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_FatmanDeaths_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_FatmanDeaths_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_FatmanDeaths_Event(BSTArray_BSTEventSink_FatmanDeaths_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8676,14 +8676,14 @@ int32_t Find_BSTEventSink_FatmanDeaths_Event(PointerArray* arArray, void* const&
 
 // @f4 0x140ecc390  bscore/bstarrayalg.h:197
 namespace ns_Find_FinePaid_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_FinePaid_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_FinePaid_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_FinePaid_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FinePaid_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8692,17 +8692,17 @@ int Find_FinePaid_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t 
 
 // @f4 0x140ecc3e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_FinePaid_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_FinePaid_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_FinePaid_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_FinePaid_Event(BSTArray_BSTEventSink_FinePaid_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8712,14 +8712,14 @@ int32_t Find_BSTEventSink_FinePaid_Event(PointerArray* arArray, void* const& arV
 
 // @f4 0x140ecc430  bscore/bstarrayalg.h:197
 namespace ns_Find_FirstThirdPersonSwitch_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_FirstThirdPersonSwitch_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_FirstThirdPersonSwitch_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8728,17 +8728,17 @@ int Find_FirstThirdPersonSwitch_Event_ArrayEqualFunctor(Arr* arArray, void* arVa
 
 // @f4 0x140ecc480  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_FirstThirdPersonSwitch_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_FirstThirdPersonSwitch_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_FirstThirdPersonSwitch_Event(BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8748,14 +8748,14 @@ int32_t Find_BSTEventSink_FirstThirdPersonSwitch_Event(PointerArray* arArray, vo
 
 // @f4 0x140ecc4d0  bscore/bstarrayalg.h:197
 namespace ns_Find_FusionCoreConsumed_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_FusionCoreConsumed_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_FusionCoreConsumed_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_FusionCoreConsumed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FusionCoreConsumed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8764,17 +8764,17 @@ int Find_FusionCoreConsumed_Event_ArrayEqualFunctor(Arr* arArray, void* arValue,
 
 // @f4 0x140ecc520  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_FusionCoreConsumed_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_FusionCoreConsumed_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_FusionCoreConsumed_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_FusionCoreConsumed_Event(BSTArray_BSTEventSink_FusionCoreConsumed_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8784,14 +8784,14 @@ int32_t Find_BSTEventSink_FusionCoreConsumed_Event(PointerArray* arArray, void* 
 
 // @f4 0x140ecc570  bscore/bstarrayalg.h:197
 namespace ns_Find_FusionCoreEjected_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_FusionCoreEjected_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_FusionCoreEjected_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_FusionCoreEjected_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_FusionCoreEjected_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8800,17 +8800,17 @@ int Find_FusionCoreEjected_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, 
 
 // @f4 0x140ecc5c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_FusionCoreEjected_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_FusionCoreEjected_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_FusionCoreEjected_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_FusionCoreEjected_Event(BSTArray_BSTEventSink_FusionCoreEjected_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8820,14 +8820,14 @@ int32_t Find_BSTEventSink_FusionCoreEjected_Event(PointerArray* arArray, void* c
 
 // @f4 0x140ecc610  bscore/bstarrayalg.h:197
 namespace ns_Find_HolotapeStateChanged_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_HolotapeStateChanged_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_HolotapeStateChanged_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_HolotapeStateChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_HolotapeStateChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8836,17 +8836,17 @@ int Find_HolotapeStateChanged_Event_ArrayEqualFunctor(Arr* arArray, void* arValu
 
 // @f4 0x140ecc660  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_HolotapeStateChanged_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_HolotapeStateChanged_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_HolotapeStateChanged_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_HolotapeStateChanged_Event(BSTArray_BSTEventSink_HolotapeStateChanged_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8856,14 +8856,14 @@ int32_t Find_BSTEventSink_HolotapeStateChanged_Event(PointerArray* arArray, void
 
 // @f4 0x140ecc6b0  bscore/bstarrayalg.h:197
 namespace ns_Find_InvestmentMade_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_InvestmentMade_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_InvestmentMade_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_InvestmentMade_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_InvestmentMade_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8872,17 +8872,17 @@ int Find_InvestmentMade_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uin
 
 // @f4 0x140ecc700  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_InvestmentMade_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_InvestmentMade_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_InvestmentMade_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_InvestmentMade_Event(BSTArray_BSTEventSink_InvestmentMade_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8893,14 +8893,14 @@ int32_t Find_BSTEventSink_InvestmentMade_Event(PointerArray* arArray, void* cons
 
 // @f4 0x140ecc750  bscore/bstarrayalg.h:197
 namespace ns_Find_ItemCrafted_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_ItemCrafted_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ItemCrafted_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_ItemCrafted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemCrafted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8909,17 +8909,17 @@ int Find_ItemCrafted_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32
 
 // @f4 0x140ecc7a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ItemCrafted_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_ItemCrafted_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_ItemCrafted_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_ItemCrafted_Event(BSTArray_BSTEventSink_ItemCrafted_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -8930,14 +8930,14 @@ int32_t Find_BSTEventSink_ItemCrafted_Event(PointerArray* arArray, void* const& 
 
 // @f4 0x140ecc7f0  bscore/bstarrayalg.h:197
 namespace ns_Find_ItemPickpocketed_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_ItemPickpocketed_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ItemPickpocketed_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_ItemPickpocketed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemPickpocketed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -8986,14 +8986,14 @@ int32_t Find_BSTEventSink_ItemPickpocketed_Event(const FormArray* arArray, Form*
 
 // @f4 0x140ecc890  bscore/bstarrayalg.h:197
 namespace ns_Find_ItemSteal_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_ItemSteal_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_ItemSteal_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_ItemSteal_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_ItemSteal_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9002,17 +9002,17 @@ int Find_ItemSteal_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t
 
 // @f4 0x140ecc8e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_ItemSteal_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_ItemSteal_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_ItemSteal_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_ItemSteal_Event(BSTArray_BSTEventSink_ItemSteal_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9023,14 +9023,14 @@ int32_t Find_BSTEventSink_ItemSteal_Event(PointerArray* arArray, void* const& ar
 
 // @f4 0x140ecc930  bscore/bstarrayalg.h:197
 namespace ns_Find_JailEscape_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_JailEscape_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_JailEscape_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_JailEscape_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_JailEscape_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9039,17 +9039,17 @@ int Find_JailEscape_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_
 
 // @f4 0x140ecc980  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_JailEscape_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_JailEscape_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_JailEscape_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_JailEscape_Event(BSTArray_BSTEventSink_JailEscape_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9060,14 +9060,14 @@ int32_t Find_BSTEventSink_JailEscape_Event(PointerArray* arArray, void* const& a
 
 // @f4 0x140ecc9d0  bscore/bstarrayalg.h:197
 namespace ns_Find_Jailing_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_Jailing_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_Jailing_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_Jailing_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_Jailing_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9076,17 +9076,17 @@ int Find_Jailing_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t a
 
 // @f4 0x140ecca20  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_Jailing_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_Jailing_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_Jailing_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_Jailing_Event(BSTArray_BSTEventSink_Jailing_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9097,14 +9097,14 @@ int32_t Find_BSTEventSink_Jailing_Event(PointerArray* arArray, void* const& arVa
 
 // @f4 0x140ecca70  bscore/bstarrayalg.h:197
 namespace ns_Find_JunkItemFound_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_JunkItemFound_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_JunkItemFound_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_JunkItemFound_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_JunkItemFound_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9113,17 +9113,17 @@ int Find_JunkItemFound_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint
 
 // @f4 0x140eccac0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_JunkItemFound_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_JunkItemFound_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_JunkItemFound_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_JunkItemFound_Event(BSTArray_BSTEventSink_JunkItemFound_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9134,14 +9134,14 @@ int32_t Find_BSTEventSink_JunkItemFound_Event(PointerArray* arArray, void* const
 
 // @f4 0x140eccb10  bscore/bstarrayalg.h:197
 namespace ns_Find_LevelIncrease_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_LevelIncrease_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_LevelIncrease_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_LevelIncrease_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_LevelIncrease_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9150,17 +9150,17 @@ int Find_LevelIncrease_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint
 
 // @f4 0x140eccb60  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_LevelIncrease_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_LevelIncrease_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_LevelIncrease_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_LevelIncrease_Event(BSTArray_BSTEventSink_LevelIncrease_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9171,14 +9171,14 @@ int32_t Find_BSTEventSink_LevelIncrease_Event(PointerArray* arArray, void* const
 
 // @f4 0x140eccbb0  bscore/bstarrayalg.h:197
 namespace ns_Find_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_LocationMarkerArrayUpdate_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_LocationMarkerArrayUpdate_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9187,17 +9187,17 @@ int Find_LocationMarkerArrayUpdate_Event_ArrayEqualFunctor(Arr* arArray, void* a
 
 // @f4 0x140eccc00  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_LocationMarkerArrayUpdate_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_LocationMarkerArrayUpdate_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_LocationMarkerArrayUpdate_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_LocationMarkerArrayUpdate_Event(BSTArray_BSTEventSink_LocationMarkerArrayUpdate_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9208,14 +9208,14 @@ int32_t Find_BSTEventSink_LocationMarkerArrayUpdate_Event(PointerArray* arArray,
 
 // @f4 0x140eccc50  bscore/bstarrayalg.h:197
 namespace ns_Find_MineDisarmed_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_MineDisarmed_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_MineDisarmed_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_MineDisarmed_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_MineDisarmed_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9224,17 +9224,17 @@ int Find_MineDisarmed_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint3
 
 // @f4 0x140eccca0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_MineDisarmed_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_MineDisarmed_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_MineDisarmed_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_MineDisarmed_Event(BSTArray_BSTEventSink_MineDisarmed_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9245,14 +9245,14 @@ int32_t Find_BSTEventSink_MineDisarmed_Event(PointerArray* arArray, void* const&
 
 // @f4 0x140ecccf0  bscore/bstarrayalg.h:197
 namespace ns_Find_MysteriousStrangerVisits_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_MysteriousStrangerVisits_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_MysteriousStrangerVisits_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_MysteriousStrangerVisits_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_MysteriousStrangerVisits_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9261,17 +9261,17 @@ int Find_MysteriousStrangerVisits_Event_ArrayEqualFunctor(Arr* arArray, void* ar
 
 // @f4 0x140eccd40  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_MysteriousStrangerVisits_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_MysteriousStrangerVisits_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_MysteriousStrangerVisits_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_MysteriousStrangerVisits_Event(BSTArray_BSTEventSink_MysteriousStrangerVisits_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9282,14 +9282,14 @@ int32_t Find_BSTEventSink_MysteriousStrangerVisits_Event(PointerArray* arArray, 
 
 // @f4 0x140eccd90  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerActiveEffectChanged_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_PlayerActiveEffectChanged_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerActiveEffectChanged_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerActiveEffectChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerActiveEffectChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9298,17 +9298,17 @@ int Find_PlayerActiveEffectChanged_Event_ArrayEqualFunctor(Arr* arArray, void* a
 
 // @f4 0x140eccde0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerActiveEffectChanged_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_PlayerActiveEffectChanged_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_PlayerActiveEffectChanged_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_PlayerActiveEffectChanged_Event(BSTArray_BSTEventSink_PlayerActiveEffectChanged_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9319,14 +9319,14 @@ int32_t Find_BSTEventSink_PlayerActiveEffectChanged_Event(PointerArray* arArray,
 
 // @f4 0x140ecce30  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerAddicted_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_PlayerAddicted_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerAddicted_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerAddicted_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerAddicted_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9335,17 +9335,17 @@ int Find_PlayerAddicted_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uin
 
 // @f4 0x140ecce80  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerAddicted_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_PlayerAddicted_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_PlayerAddicted_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_PlayerAddicted_Event(BSTArray_BSTEventSink_PlayerAddicted_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9356,14 +9356,14 @@ int32_t Find_BSTEventSink_PlayerAddicted_Event(PointerArray* arArray, void* cons
 
 // @f4 0x140ecced0  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_PlayerCharacterQuestEvent_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerCharacterQuestEvent_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9372,17 +9372,17 @@ int Find_PlayerCharacterQuestEvent_Event_ArrayEqualFunctor(Arr* arArray, void* a
 
 // @f4 0x140eccf20  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerCharacterQuestEvent_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_PlayerCharacterQuestEvent_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_PlayerCharacterQuestEvent_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_PlayerCharacterQuestEvent_Event(BSTArray_BSTEventSink_PlayerCharacterQuestEvent_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9393,14 +9393,14 @@ int32_t Find_BSTEventSink_PlayerCharacterQuestEvent_Event(PointerArray* arArray,
 
 // @f4 0x140eccf70  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerDifficultySettingChanged_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_PlayerDifficultySettingChanged_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerDifficultySettingChanged_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerDifficultySettingChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerDifficultySettingChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9409,17 +9409,17 @@ int Find_PlayerDifficultySettingChanged_Event_ArrayEqualFunctor(Arr* arArray, vo
 
 // @f4 0x140eccfc0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerDifficultySettingChanged_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_PlayerDifficultySettingChanged_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_PlayerDifficultySettingChanged_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_PlayerDifficultySettingChanged_Event(BSTArray_BSTEventSink_PlayerDifficultySettingChanged_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9430,14 +9430,14 @@ int32_t Find_BSTEventSink_PlayerDifficultySettingChanged_Event(PointerArray* arA
 
 // @f4 0x140ecd010  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerInDialogueChanged_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_PlayerInDialogueChanged_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerInDialogueChanged_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerInDialogueChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerInDialogueChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9446,17 +9446,17 @@ int Find_PlayerInDialogueChanged_Event_ArrayEqualFunctor(Arr* arArray, void* arV
 
 // @f4 0x140ecd060  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerInDialogueChanged_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_PlayerInDialogueChanged_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_PlayerInDialogueChanged_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_PlayerInDialogueChanged_Event(BSTArray_BSTEventSink_PlayerInDialogueChanged_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9466,14 +9466,14 @@ int32_t Find_BSTEventSink_PlayerInDialogueChanged_Event(PointerArray* arArray, v
 
 // @f4 0x140ecd0b0  bscore/bstarrayalg.h:197
 namespace ns_Find_PlayerLifeStateChanged_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_PlayerLifeStateChanged_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PlayerLifeStateChanged_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PlayerLifeStateChanged_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PlayerLifeStateChanged_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9482,17 +9482,17 @@ int Find_PlayerLifeStateChanged_Event_ArrayEqualFunctor(Arr* arArray, void* arVa
 
 // @f4 0x140ecd100  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PlayerLifeStateChanged_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_PlayerLifeStateChanged_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_PlayerLifeStateChanged_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_PlayerLifeStateChanged_Event(BSTArray_BSTEventSink_PlayerLifeStateChanged_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9502,14 +9502,14 @@ int32_t Find_BSTEventSink_PlayerLifeStateChanged_Event(PointerArray* arArray, vo
 
 // @f4 0x140ecd150  bscore/bstarrayalg.h:197
 namespace ns_Find_PoisonedWeapon_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_PoisonedWeapon_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_PoisonedWeapon_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_PoisonedWeapon_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_PoisonedWeapon_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9518,17 +9518,17 @@ int Find_PoisonedWeapon_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uin
 
 // @f4 0x140ecd1a0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_PoisonedWeapon_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_PoisonedWeapon_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_PoisonedWeapon_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_PoisonedWeapon_Event(BSTArray_BSTEventSink_PoisonedWeapon_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9538,14 +9538,14 @@ int32_t Find_BSTEventSink_PoisonedWeapon_Event(PointerArray* arArray, void* cons
 
 // @f4 0x140ecd1f0  bscore/bstarrayalg.h:197
 namespace ns_Find_RelationshipChange_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_RelationshipChange_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_RelationshipChange_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_RelationshipChange_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_RelationshipChange_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9554,17 +9554,17 @@ int Find_RelationshipChange_Event_ArrayEqualFunctor(Arr* arArray, void* arValue,
 
 // @f4 0x140ecd240  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_RelationshipChange_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_RelationshipChange_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_RelationshipChange_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_RelationshipChange_Event(BSTArray_BSTEventSink_RelationshipChange_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9574,14 +9574,14 @@ int32_t Find_BSTEventSink_RelationshipChange_Event(PointerArray* arArray, void* 
 
 // @f4 0x140ecd290  bscore/bstarrayalg.h:197
 namespace ns_Find_RicochetHit_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_RicochetHit_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_RicochetHit_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_RicochetHit_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_RicochetHit_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9590,17 +9590,17 @@ int Find_RicochetHit_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32
 
 // @f4 0x140ecd2e0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_RicochetHit_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_RicochetHit_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_RicochetHit_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_RicochetHit_Event(BSTArray_BSTEventSink_RicochetHit_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9610,14 +9610,14 @@ int32_t Find_BSTEventSink_RicochetHit_Event(PointerArray* arArray, void* const& 
 
 // @f4 0x140ecd330  bscore/bstarrayalg.h:197
 namespace ns_Find_SandmanKill_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_SandmanKill_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_SandmanKill_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_SandmanKill_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_SandmanKill_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9626,17 +9626,17 @@ int Find_SandmanKill_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32
 
 // @f4 0x140ecd380  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_SandmanKill_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_SandmanKill_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_SandmanKill_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_SandmanKill_Event(BSTArray_BSTEventSink_SandmanKill_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9646,14 +9646,14 @@ int32_t Find_BSTEventSink_SandmanKill_Event(PointerArray* arArray, void* const& 
 
 // @f4 0x140ecd3d0  bscore/bstarrayalg.h:197
 namespace ns_Find_SpeechChallengeSucceeded_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_SpeechChallengeSucceeded_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_SpeechChallengeSucceeded_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9662,17 +9662,17 @@ int Find_SpeechChallengeSucceeded_Event_ArrayEqualFunctor(Arr* arArray, void* ar
 
 // @f4 0x140ecd420  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_SpeechChallengeSucceeded_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_SpeechChallengeSucceeded_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_SpeechChallengeSucceeded_Event(BSTArray_BSTEventSink_SpeechChallengeSucceeded_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9682,14 +9682,14 @@ int32_t Find_BSTEventSink_SpeechChallengeSucceeded_Event(PointerArray* arArray, 
 
 // @f4 0x140ecd470  bscore/bstarrayalg.h:197
 namespace ns_Find_TerminalHacked_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_TerminalHacked_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_TerminalHacked_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_TerminalHacked_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_TerminalHacked_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9698,17 +9698,17 @@ int Find_TerminalHacked_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uin
 
 // @f4 0x140ecd4c0  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TerminalHacked_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_TerminalHacked_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_TerminalHacked_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_TerminalHacked_Event(BSTArray_BSTEventSink_TerminalHacked_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9718,14 +9718,14 @@ int32_t Find_BSTEventSink_TerminalHacked_Event(PointerArray* arArray, void* cons
 
 // @f4 0x140ecd510  bscore/bstarrayalg.h:197
 namespace ns_Find_TravelMarkerStateChange_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_TravelMarkerStateChange_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_TravelMarkerStateChange_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_TravelMarkerStateChange_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_TravelMarkerStateChange_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9734,17 +9734,17 @@ int Find_TravelMarkerStateChange_Event_ArrayEqualFunctor(Arr* arArray, void* arV
 
 // @f4 0x140ecd560  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_TravelMarkerStateChange_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_TravelMarkerStateChange_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_TravelMarkerStateChange_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_TravelMarkerStateChange_Event(BSTArray_BSTEventSink_TravelMarkerStateChange_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9754,14 +9754,14 @@ int32_t Find_BSTEventSink_TravelMarkerStateChange_Event(PointerArray* arArray, v
 
 // @f4 0x140ecd5b0  bscore/bstarrayalg.h:197
 namespace ns_Find_WeaponAttack_Event_ArrayEqualFunctor {
-struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
+struct BSTArray_BSTEventSink_WeaponAttack_Event__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_WeaponAttack_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_WeaponAttack_Event_ArrayEqualFunctor(BSTArray_BSTEventSink_WeaponAttack_Event__ptr* arArray, void* arValue, uint32_t aiStartIndex)
 {
     int result = -1;
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = aiStartIndex; i < count && result == -1; ++i) {
-        if (((void**)arArray->data)[i] == *(void**)arValue)
+        if (((void**)arArray->pBuffer)[i] == *(void**)arValue)
             result = i;
     }
     return result;
@@ -9770,17 +9770,17 @@ int Find_WeaponAttack_Event_ArrayEqualFunctor(Arr* arArray, void* arValue, uint3
 
 // @f4 0x140ecd600  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTEventSink_WeaponAttack_Event {
-struct PointerArray {
-    void** elements;
-    uint32_t capacity;
+struct BSTArray_BSTEventSink_WeaponAttack_Event__ptr {
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint32_t field_c;
-    uint32_t size;
+    uint32_t iSize;
 };
-int32_t Find_BSTEventSink_WeaponAttack_Event(PointerArray* arArray, void* const& arValue)
+int32_t Find_BSTEventSink_WeaponAttack_Event(BSTArray_BSTEventSink_WeaponAttack_Event__ptr* arArray, void* const& arValue)
 {
     int32_t index = -1;
-    for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {
-        if (arArray->elements[i] == arValue) {
+    for (uint32_t i = 0; i < arArray->iSize && index == -1; ++i) {
+        if (arArray->pBuffer[i] == arValue) {
             index = i;
         }
     }
@@ -9814,11 +9814,11 @@ struct SmallArr {
         Elem* heapPtr;
     };
     uint8_t pad10[0x18];
-    uint32_t size;
+    uint32_t iSize;
 
     int32_t Find(const uint64_t* key) {
         int32_t idx = -1;
-        for (uint32_t i = 0; i < size && idx == -1; ++i) {
+        for (uint32_t i = 0; i < iSize && idx == -1; ++i) {
             Elem* data = (capFlags & 0x80000000) ? inlineBuf : heapPtr;
             if (data[i] == *key) {
                 idx = i;
@@ -9895,37 +9895,37 @@ uint32_t FindDwordKeyAt0Stride8FromIndex(const BSTArrayHeapAllocator* entries, c
 
 // @f4 0x140ecd800  bscore/bstarrayalg.h:197
 namespace ns_Find_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor {
-struct Entry
+struct BSTTuple_NiPointer_NiLight_bool
 {
-    void* value;
-    uint8_t unknown008;
+    void* First;
+    uint8_t Second;
     uint8_t unknown009[0x7];
 };
 
-struct Container
+struct BSTArray_BSTTuple_NiPointer_NiLight_bool
 {
-    Entry* entries;
+    BSTTuple_NiPointer_NiLight_bool* pBuffer;
     uint8_t unknown008[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct SearchValue
 {
-    void* value;
-    uint8_t unknown008;
+    void* First;
+    uint8_t Second;
 };
 
-int Find_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor(Container* arArray, SearchValue* arValue, unsigned int aiStartIndex)
+int Find_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor(BSTArray_BSTTuple_NiPointer_NiLight_bool* arArray, SearchValue* arValue, unsigned int aiStartIndex)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int result = -1;
     unsigned int index = aiStartIndex;
     for (; index < count; ++index)
     {
         if (result != -1)
             break;
-        if (arArray->entries[index].value == arValue->value &&
-            arArray->entries[index].unknown008 == arValue->unknown008)
+        if (arArray->pBuffer[index].First == arValue->First &&
+            arArray->pBuffer[index].Second == arValue->Second)
             result = (int)index;
     }
     return result;
@@ -9934,30 +9934,30 @@ int Find_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor(Container* arArray, S
 
 // @f4 0x140ecd860  bscore/bstarrayalg.h:220
 namespace ns_Find_BSTTuple_NiPointer_NiLight_bool_BSTArray {
-struct Pair
+struct BSTTuple_NiPointer_NiLight_bool
 {
-    void* object;               // 0x00
-    uint8_t kind;               // 0x08
+    void* First;               // 0x00
+    uint8_t Second;               // 0x08
 };
 
-struct PairArray
+struct BSTArray_BSTTuple_NiPointer_NiLight_bool
 {
-    Pair* data;       // 0x00
-    uint32_t capacity;          // 0x08
+    BSTTuple_NiPointer_NiLight_bool* pBuffer;       // 0x00
+    uint32_t iAllocSize;          // 0x08
     uint32_t pad0C;
-    uint32_t size;              // 0x10
+    uint32_t iSize;              // 0x10
 };
 
 // Returns the index of the entry equal to the key, or -1.
-int Find_BSTTuple_NiPointer_NiLight_bool_BSTArray(PairArray* arArray, const Pair* arValue)
+int Find_BSTTuple_NiPointer_NiLight_bool_BSTArray(BSTArray_BSTTuple_NiPointer_NiLight_bool* arArray, const BSTTuple_NiPointer_NiLight_bool* arValue)
 {
     int index = -1;
-    uint32_t count = arArray->size;
+    uint32_t count = arArray->iSize;
     for (uint32_t i = 0; i < count; ++i)
     {
         if (index != -1)
             break;
-        if (arArray->data[i].object == arValue->object && arArray->data[i].kind == arValue->kind)
+        if (arArray->pBuffer[i].First == arValue->First && arArray->pBuffer[i].Second == arValue->Second)
             index = i;
     }
     return index;
@@ -9966,19 +9966,19 @@ int Find_BSTTuple_NiPointer_NiLight_bool_BSTArray(PairArray* arArray, const Pair
 
 // @f4 0x140ecd8c0  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool {
-struct SearchEntry
+struct BGSBehaviorRootData
 {
     uint8_t unknown000[0x18];
-    uint8_t key;
+    uint8_t bFirstPerson;
     uint8_t unknown019[0x7];
 };
 
-struct SearchObject
+struct BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator
 {
     uint8_t unknown000[0x8];
-    SearchEntry* entries;
+    BGSBehaviorRootData* pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct SearchValue
@@ -9986,15 +9986,15 @@ struct SearchValue
     uint8_t key;
 };
 
-int Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool(SearchObject* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_BGSBehaviorRootData_lambda_066cde1d_BSScrapArrayAllocator_bool(BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator* arArray, SearchValue* arValue, uint32_t aiStartIndex)
 {
-    uint32_t count = arArray->count;
+    uint32_t count = arArray->iSize;
     int result = -1;
     for (; aiStartIndex < count; ++aiStartIndex)
     {
         if (result != -1)
             break;
-        if (arArray->entries[aiStartIndex].key == arValue->key)
+        if (arArray->pBuffer[aiStartIndex].bFirstPerson == arValue->key)
             result = (int)aiStartIndex;
     }
     return result;
@@ -10262,8 +10262,8 @@ int BSTArray_ForEach_lambda_4d534566(ElementList* list, void* functor)
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_649e3229 {
 struct TypedFormEntry { void* form; void* owner; void* extra; void* metadata; void* state; };
 struct TypedFormArray { BSTArrayHeapAllocator allocator; BSTArrayBase base; };
-struct FormVisitorValue { const float* amount; void* context; };
-struct TypedFormVisitor { const unsigned char* type; FormVisitorValue*** value; };
+struct FormVisitorValue { const float* afDelta; void* __this; };
+struct TypedFormVisitor { const unsigned char* aeFormType; FormVisitorValue*** arFunctor; };
 extern void MuzzleFlash_Update(void* target, float amount, void* context);
 // src: reasoned name; applies a supplied value to targets on matching form-type entries.
 int ApplyValueToMatchingForms(TypedFormArray* array, TypedFormVisitor* functor)
@@ -10271,11 +10271,11 @@ int ApplyValueToMatchingForms(TypedFormArray* array, TypedFormVisitor* functor)
     TypedFormEntry* entry = !array->base.size ? 0 : static_cast<TypedFormEntry*>(array->allocator.data);
     TypedFormEntry* end = !array->base.size ? 0 : static_cast<TypedFormEntry*>(array->allocator.data) + array->base.size;
     for (; entry != end; ++entry) {
-        if (*(static_cast<unsigned char*>(entry->form) + 0x1a) == *functor->type) {
+        if (*(static_cast<unsigned char*>(entry->form) + 0x1a) == *functor->aeFormType) {
             void* target = *reinterpret_cast<void**>(static_cast<char*>(entry->state) + 0x28);
             if (target) {
-                FormVisitorValue* value = **functor->value;
-                MuzzleFlash_Update(target, *value->amount, value->context);
+                FormVisitorValue* value = **functor->arFunctor;
+                MuzzleFlash_Update(target, *value->afDelta, value->__this);
             }
         }
     }
@@ -10285,48 +10285,48 @@ int ApplyValueToMatchingForms(TypedFormArray* array, TypedFormVisitor* functor)
 
 // @f4 0x140ecdf80  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c {
-struct Item
+struct TESBoundObject
 {
     char pad00[0x1a];
-    uint8_t kind;               // 0x1a
+    uint8_t cFormType;               // 0x1a
 };
 
-struct Element
+struct BGSInventoryItem
 {
-    Item* item;       // 0x00
-    void* extra;                // 0x08
+    TESBoundObject* pObject;       // 0x00
+    void* spStackData;                // 0x08
 };
 
 struct Context
 {
-    const uint32_t* kind;       // 0x00
-    int* total;                 // 0x08
+    const uint32_t* evalidFormType;       // 0x00
+    int* uiammoCount;                 // 0x08
 };
 
-int BGSInventoryItem_SumStackCounts(Element* e);
+int BGSInventoryItem_SumStackCounts(BGSInventoryItem* e);
 
 class Array
 {
 public:
-    Element* data;    // 0x00
+    BGSInventoryItem* data;    // 0x00
     uint32_t capacity;          // 0x08
     uint32_t pad0c;
     uint32_t size;              // 0x10
 
-    Element* begin() { return size == 0 ? 0 : data; }
-    Element* end() { return size == 0 ? 0 : data + size; }
+    BGSInventoryItem* begin() { return size == 0 ? 0 : data; }
+    BGSInventoryItem* end() { return size == 0 ? 0 : data + size; }
 
     int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c(Context* ctx);
 };
 
 int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c(Context* functor)
 {
-    Element* it = begin();
-    Element* last = end();
+    BGSInventoryItem* it = begin();
+    BGSInventoryItem* last = end();
     for (; it != last; ++it)
     {
-        if (it->item && it->item->kind == *functor->kind)
-            *functor->total += BGSInventoryItem_SumStackCounts(it);
+        if (it->pObject && it->pObject->cFormType == *functor->evalidFormType)
+            *functor->uiammoCount += BGSInventoryItem_SumStackCounts(it);
     }
     return BSContainer::Continue;
 }
@@ -10347,7 +10347,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_lambda_6dd04e6c(void* argument);
 };
@@ -10357,7 +10357,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c(voi
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_6dd04e6c(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_6dd04e6c(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_6dd04e6c
@@ -10376,9 +10376,9 @@ namespace BSContainer
 class BSScrapArrayAllocator
 {
 public:
-    ScrapHeap* pHeap;
+    ScrapHeap* pScrapHeap;
     uint8_t* pBuffer;
-    uint32_t uiCapacity;
+    uint32_t uiAllocSize;
 };
 
 
@@ -10478,8 +10478,8 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_8f0ff677
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 struct TypedFormEntry { void* form; void* owner; void* extra; void* metadata; void* state; };
 struct TypedFormArray { BSTArrayHeapAllocator allocator; BSTArrayBase base; };
-struct FormVisitorValue { const float* amount; void* context; };
-struct TypedFormVisitor { const unsigned char* type; FormVisitorValue*** value; };
+struct FormVisitorValue { const float* afDelta; void* __this; };
+struct TypedFormVisitor { const unsigned char* aeFormType; FormVisitorValue*** arFunctor; };
 extern void MuzzleFlash_Update(void* target, float amount, void* context);
 // src: reasoned name; applies a supplied value to targets on matching form-type entries.
 int ApplyValueToMatchingForms(TypedFormArray* array, TypedFormVisitor* functor)
@@ -10487,11 +10487,11 @@ int ApplyValueToMatchingForms(TypedFormArray* array, TypedFormVisitor* functor)
     TypedFormEntry* entry = !array->base.size ? 0 : static_cast<TypedFormEntry*>(array->allocator.data);
     TypedFormEntry* end = !array->base.size ? 0 : static_cast<TypedFormEntry*>(array->allocator.data) + array->base.size;
     for (; entry != end; ++entry) {
-        if (*(static_cast<unsigned char*>(entry->form) + 0x1a) == *functor->type) {
+        if (*(static_cast<unsigned char*>(entry->form) + 0x1a) == *functor->aeFormType) {
             void* target = *reinterpret_cast<void**>(static_cast<char*>(entry->state) + 0x28);
             if (target) {
-                FormVisitorValue* value = **functor->value;
-                MuzzleFlash_Update(target, *value->amount, value->context);
+                FormVisitorValue* value = **functor->arFunctor;
+                MuzzleFlash_Update(target, *value->afDelta, value->__this);
             }
         }
     }
@@ -10550,7 +10550,7 @@ struct Entry {
 
 // The owner: an array of entries after an 8-byte header.
 struct Owner {
-    void* header;
+    void* pScrapHeap;
     BSTArrayHeapAllocator entries;
     BSTArrayBase entryCount;
 };
@@ -10579,42 +10579,42 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_a9a889ce(Owner* o
 
 // @f4 0x140ece3f0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_af2fce2c {
-struct Record
+struct TESForm
 {
     uint8_t unknown000[0x1a];
-    uint8_t unknown01a;
+    uint8_t cFormType;
 };
 
-struct Element
+struct EquippedItem
 {
-    Record* record;
+    TESForm* Item_pObject;
     uint8_t unknown008[0x20];
 };
 
-struct ElementArray
+struct BSTArray_EquippedItem
 {
-    Element* begin() const { return count == 0 ? 0 : data; }
-    Element* end() const { return count == 0 ? 0 : data + count; }
+    EquippedItem* begin() const { return iSize == 0 ? 0 : pBuffer; }
+    EquippedItem* end() const { return iSize == 0 ? 0 : pBuffer + iSize; }
 
-    Element* data;
+    EquippedItem* pBuffer;
     uint8_t unknown008[8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
 struct Context
 {
-    const uint8_t* key;
-    void** receiver;
+    const uint8_t* aeFormType;
+    void** arFunctor;
 };
 
-void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, Element& element);
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* receiver, EquippedItem& element);
 
-int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_af2fce2c(ElementArray* array, Context* functor)
+int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_af2fce2c(BSTArray_EquippedItem* array, Context* functor)
 {
-    for (Element& element : *array)
+    for (EquippedItem& element : *array)
     {
-        if (element.record->unknown01a == *functor->key)
-            BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*functor->receiver, element);
+        if (element.Item_pObject->cFormType == *functor->aeFormType)
+            BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*functor->arFunctor, element);
     }
     return BSContainer::Continue;
 }
@@ -10630,22 +10630,22 @@ public:
     uint32_t PlayerCharacter_lambda_c4e693f9_operator_call(Item* item);
 };
 
-class ItemArray
+class BSTArray_TESObjectREFR_ptr_BSScrapArrayAllocator
 {
 public:
-    bool empty() const { return count == 0; }
-    Item** begin() const { return empty() ? 0 : data; }
-    Item** end() const { return empty() ? 0 : data + count; }
+    bool empty() const { return iSize == 0; }
+    Item** begin() const { return empty() ? 0 : pBuffer; }
+    Item** end() const { return empty() ? 0 : pBuffer + iSize; }
 
     uint32_t BSTArray_TESObjectREFR_BSScrapArrayAllocator_ForEach_lambda_c4e693f9(ItemVisitor* visitor);
 
     uint8_t unknown000[0x8];
-    Item** data;
+    Item** pBuffer;
     uint8_t unknown010[0x8];
-    uint32_t count;
+    uint32_t iSize;
 };
 
-uint32_t ItemArray::BSTArray_TESObjectREFR_BSScrapArrayAllocator_ForEach_lambda_c4e693f9(ItemVisitor* functor)
+uint32_t BSTArray_TESObjectREFR_ptr_BSScrapArrayAllocator::BSTArray_TESObjectREFR_BSScrapArrayAllocator_ForEach_lambda_c4e693f9(ItemVisitor* functor)
 {
     uint32_t result = 1;
     for (Item* item : *this)
@@ -10700,7 +10700,7 @@ class BSTObjectArena : public Allocator
 public:
     struct Page
     {
-        T Buffer[Count];
+        T cBuffer[Count];
         Page* pNext;
     };
 
@@ -10752,7 +10752,7 @@ BSContainer::ForEachResult QuestObjectiveArena::BSTObjectArena_ForEach_BGSQuestO
 {
     BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
     Page* pPage = pHead;
-    BGSQuestObjective** ppEnd = pPage->Buffer + 32;
+    BGSQuestObjective** ppEnd = pPage->cBuffer + 32;
     BGSQuestObjective** ppIter = pCurrHeadPos;
     unsigned int uinumObj = uiSize;
     while (uinumObj)
@@ -10767,8 +10767,8 @@ BSContainer::ForEachResult QuestObjectiveArena::BSTObjectArena_ForEach_BGSQuestO
             pPage = pPage->pNext;
             if (pPage)
             {
-                ppIter = pPage->Buffer;
-                ppEnd = pPage->Buffer + 32;
+                ppIter = pPage->cBuffer;
+                ppEnd = pPage->cBuffer + 32;
             }
         }
     }
@@ -10778,36 +10778,36 @@ BSContainer::ForEachResult QuestObjectiveArena::BSTObjectArena_ForEach_BGSQuestO
 
 // @f4 0x140ece640  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4 {
-struct Entry {
-    void* key;
-    void* value;
+struct BGSInventoryItem {
+    void* pObject;
+    void* spStackData;
 };
 
-struct EntryList {
-    Entry* data;      // 0x00
+struct BSTArray_BGSInventoryItem {
+    BGSInventoryItem* pBuffer;      // 0x00
     uint32_t pad08[2];
-    uint32_t size;              // 0x10
+    uint32_t iSize;              // 0x10
 
-    Entry* begin() { return size == 0 ? 0 : data; }
-    Entry* end() { return size == 0 ? 0 : data + size; }
+    BGSInventoryItem* begin() { return iSize == 0 ? 0 : pBuffer; }
+    BGSInventoryItem* end() { return iSize == 0 ? 0 : pBuffer + iSize; }
 };
 
 struct Sink {
-    void* a;
-    void* b;
+    void* arHighlightObjectArena;
+    void* arRef;
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 bool FavoritesManager_DoesItemProvideComponentForFavoritedItem(void* a, void* b);
 void** BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(void* sink);
 
-static int Visit(Entry* e, Sink* sink)
+static int Visit(BGSInventoryItem* e, Sink* sink)
 {
     int result = 1;
-    if (FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, e->key))
+    if (FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, e->pObject))
     {
-        void* v = sink->b;
-        void** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(sink->a);
+        void* v = sink->arRef;
+        void** slot = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(sink->arHighlightObjectArena);
         if (slot)
             *slot = v;
         result = 0;
@@ -10815,10 +10815,10 @@ static int Visit(Entry* e, Sink* sink)
     return result;
 }
 
-int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(EntryList* list, Sink* functor)
+int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(BSTArray_BGSInventoryItem* list, Sink* functor)
 {
-    Entry* it = list->begin();
-    Entry* last = list->end();
+    BGSInventoryItem* it = list->begin();
+    BGSInventoryItem* last = list->end();
     int result = 1;
     for (; it != last; ++it)
     {
@@ -10845,7 +10845,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_lambda_f1ce30c4(void* argument);
 };
@@ -10855,7 +10855,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(voi
 // Run BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4 on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_lambda_f1ce30c4(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_f1ce30c4(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_lambda_f1ce30c4
@@ -10893,8 +10893,8 @@ public:
         };
 
         uint8_t unk00[0x10];
-        Stack* pNextStack;
-        ExtraDataList* pExtra;
+        Stack* spNextStack;
+        ExtraDataList* spExtra;
         unsigned int uiCount;
         uint8_t cFlags;
     };
@@ -10902,7 +10902,7 @@ public:
     unsigned int SumStackCounts() const;
 
     TESBoundObject* pObject;
-    Stack* pStackData;
+    Stack* spStackData;
 };
 
 // src: PC_PDB_2019 (class names)
@@ -10948,14 +10948,14 @@ namespace InventoryInterface {
     // src: PC_PDB_2019 (class name).  Reasoned fields.
     struct CountChangedEvent {
         CountChangedEvent(unsigned int auiOwnerFormID, unsigned int auiItemID, unsigned int auiNewCount, unsigned int auiOldCount) :
-            uiOwnerFormID(auiOwnerFormID), uiItemID(auiItemID), uiNewCount(auiNewCount), uiOldCount(auiOldCount)
+            uiInventoryOwnerID(auiOwnerFormID), uiItemID(auiItemID), iNewCount(auiNewCount), iOldCount(auiOldCount)
         {
         }
 
-        unsigned int uiOwnerFormID;
+        unsigned int uiInventoryOwnerID;
         unsigned int uiItemID;
-        unsigned int uiNewCount;
-        unsigned int uiOldCount;
+        unsigned int iNewCount;
+        unsigned int iOldCount;
     };
 }
 
@@ -11028,7 +11028,7 @@ struct ReadLockGuard {
 struct BGSInventoryList {
     char pad00[0x58];
     char items[0x20];             // 58
-    ReadWriteLock lock;  // 78
+    ReadWriteLock RWLock;  // 78
 
     void BGSInventoryList_ForEach_StatInventoryVisitor(void* argument);
 };
@@ -11038,7 +11038,7 @@ void BSTArray_ForEach_StatInventoryVisitor(void* items, void* argument) throw();
 // Run BSTArray_ForEach_StatInventoryVisitor on the items under the read lock.
 void BGSInventoryList::BGSInventoryList_ForEach_StatInventoryVisitor(void* arFunctor)
 {
-    ReadLockGuard guard(&lock);
+    ReadLockGuard guard(&RWLock);
     BSTArray_ForEach_StatInventoryVisitor(items, arFunctor);
 }
 }   // namespace ns_BGSInventoryList_ForEach_StatInventoryVisitor
@@ -11046,9 +11046,9 @@ void BGSInventoryList::BGSInventoryList_ForEach_StatInventoryVisitor(void* arFun
 // @f4 0x140ecea10  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_247a5d98 {
 // A node with a nesting counter at +0x18.  src: reasoned name
-struct Node {
+struct ActiveEffectList {
     char unknown000[0x18];
-    uint8_t busy;
+    uint8_t ucIterating;
 };
 
 struct Arg;
@@ -11061,19 +11061,19 @@ struct MagicTarget {
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual Node* Get() = 0;  // vtable +0x38
+    virtual ActiveEffectList* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
 
-void BSTArray_ForEach_lambda_247a5d98(Node* node, Arg* arg);
+void BSTArray_ForEach_lambda_247a5d98(ActiveEffectList* node, Arg* arg);
 
 // Visits the current node with its busy counter raised.
 void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 {
-    if (Node* plist = Get()) {
-        ++plist->busy;
+    if (ActiveEffectList* plist = Get()) {
+        ++plist->ucIterating;
         BSTArray_ForEach_lambda_247a5d98(plist, arFunc);
-        --plist->busy;
+        --plist->ucIterating;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_247a5d98
@@ -11219,10 +11219,10 @@ struct NiNode
 
 struct Args
 {
-    void* a;
-    void** b;
-    void** c;
-    void** d;
+    void* __this;
+    void** ap1stBoneTree;
+    void** ap3rdBoneTree;
+    void** apNeckAV;
 };
 
 void PlayerCharacter_Generate1stTo3rdBoneMap(void* a, void* child, void* b, void* c, void* d);
@@ -11239,7 +11239,7 @@ int NiNode_ForEachChild_lambda_3ab28a41(NiNode* node, Args* aFunctor)
         {
             void* pchild = node->m_kChildren_m_pBase[uicurChild];
             if (pchild)
-                PlayerCharacter_Generate1stTo3rdBoneMap(aFunctor->a, pchild, *aFunctor->b, *aFunctor->c, *aFunctor->d);
+                PlayerCharacter_Generate1stTo3rdBoneMap(aFunctor->__this, pchild, *aFunctor->ap1stBoneTree, *aFunctor->ap3rdBoneTree, *aFunctor->apNeckAV);
             ++uicurChild;
         }
     }
@@ -11256,26 +11256,26 @@ struct Target;
 bool CombatGroup_IsTarget(Item* item, Arg* arg);
 int CombatingAGuardFunctor_operator_call(Target* target, Item* item);
 
-class Holder {
+class CombatManager {
 public:
     int Visit(Target* target, Arg* arg);
 
     uint8_t pad0[0x10];
-    Item** items;
+    Item** CombatGroups_m_pBase;
     uint16_t pad2;
-    uint16_t count;
+    uint16_t CombatGroups_m_usSize;
 };
 
-int Holder::Visit(Target* arFunctor, Arg* apTarget)
+int CombatManager::Visit(Target* arFunctor, Arg* apTarget)
 {
     int result = 1;
-    for (uint32_t i = 0; i < count; i++)
+    for (uint32_t i = 0; i < CombatGroups_m_usSize; i++)
     {
         if (result != 1)
         {
             break;
         }
-        Item* pgroup = items[i];
+        Item* pgroup = CombatGroups_m_pBase[i];
         if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
             result = CombatingAGuardFunctor_operator_call(arFunctor, pgroup);
@@ -11336,8 +11336,8 @@ uint32_t CombatManager::CombatManager_ForEachCombatGroupTargetingActor_lambda_22
 namespace ns_TESContainer_ForEachContainerObject_lambda_1027b657 {
 struct Rec24 { uint32_t count; uint32_t flagsB; void* value; };
 struct BGSInventoryItem { void* first; Sink* sink; };
-struct Pair { BGSInventoryItem* dest; BGSInventoryItem* extra; };
-struct TESContainer { void* vtbl; Rec24** data; uint32_t size; };
+struct Pair { BGSInventoryItem* ritem; BGSInventoryItem* extra; };
+struct TESContainer { void* vtbl; Rec24** pContainerObjectsA; uint32_t uiNumContainerObjects; };
 
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 bool FavoritesManager_DoesItemProvideComponentForFavoritedItem(void* a, void* b);
@@ -11348,13 +11348,13 @@ static uint32_t StepRec(Rec24* e, Pair* pr)
     uint32_t r = 1;
     if (e) {
         uint32_t n = e->count;
-        BGSInventoryItem* d = pr->dest;
+        BGSInventoryItem* d = pr->ritem;
         *(void**)d = e->value;
         if (d->sink) {
             if (n < 1) n = 1;
             *(uint32_t*)((char*)d->sink + 0x20) = n;
         }
-        void* key = *(void**)pr->dest;
+        void* key = *(void**)pr->ritem;
         BGSInventoryItem* x = pr->extra;
         if (FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, key)) {
             void* t = *(void**)x;
@@ -11370,9 +11370,9 @@ static uint32_t StepRec(Rec24* e, Pair* pr)
 uint32_t TESContainer_ForEachContainerObject_lambda_1027b657(TESContainer* arr, Pair* arFunc)
 {
     uint32_t result = 1;
-    for (uint32_t i = 0; i < arr->size; ++i) {
-        result = StepRec(arr->data[i], arFunc);
-        if (result != 1) i = arr->size;
+    for (uint32_t i = 0; i < arr->uiNumContainerObjects; ++i) {
+        result = StepRec(arr->pContainerObjectsA[i], arFunc);
+        if (result != 1) i = arr->uiNumContainerObjects;
     }
     return result;
 }
@@ -11388,7 +11388,7 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_1a84d0e7 {
 
 class TESBoundObject;
 struct ContainerObject {
-    uint32_t iCount;
+    uint32_t i_count;
     TESBoundObject* pObj;
 };
 
@@ -11399,7 +11399,7 @@ struct StackData {
 
 struct Form {
     uint8_t pad[0x1A];
-    uint8_t eType;
+    uint8_t cFormType;
 };
 
 struct InventoryItemData {
@@ -11412,13 +11412,13 @@ struct BGSInventoryItem : InventoryItemData {
 };
 
 struct TypeRef {
-    uint32_t* pType;
-    uint32_t* pTotal;
+    uint32_t* evalidFormType;
+    uint32_t* uiammoCount;
 };
 
 struct ContainerFunc {
-    BGSInventoryItem* pItem;
-    TypeRef* pRef;
+    BGSInventoryItem* ritem;
+    TypeRef* arFunctor;
 };
 
 struct TESContainer {
@@ -11432,14 +11432,14 @@ uint32_t TESContainer::ForEachContainerObject(ContainerFunc& arFunc) {
     for (uint32_t i = 0; i < uiNumContainerObjects; ++i) {
         ContainerObject* pObject = pContainerObjectsA[i];
         if (pObject) {
-            uint32_t uiCount = pObject->iCount;
-            BGSInventoryItem* pItem = arFunc.pItem;
+            uint32_t uiCount = pObject->i_count;
+            BGSInventoryItem* pItem = arFunc.ritem;
             pItem->pObject = (Form*)pObject->pObj;
             if (pItem->pStack) pItem->pStack->uiCount = uiCount < 1u ? 1u : uiCount;
-            BGSInventoryItem* p2 = arFunc.pItem;
-            TypeRef* pRef = arFunc.pRef;
-            if (p2->pObject && p2->pObject->eType == *pRef->pType)
-                *pRef->pTotal += p2->SumStackCounts();
+            BGSInventoryItem* p2 = arFunc.ritem;
+            TypeRef* pRef = arFunc.arFunctor;
+            if (p2->pObject && p2->pObject->cFormType == *pRef->evalidFormType)
+                *pRef->uiammoCount += p2->SumStackCounts();
         }
     }
     return BSContainer::Continue;
@@ -11613,7 +11613,7 @@ class TESForm
 {
 public:
     char unk00[0x1a];
-    unsigned char formType;         // 1a
+    unsigned char cFormType;         // 1a
 };
 
 
@@ -11628,22 +11628,22 @@ public:
 // src: PC_PDB_2019 (EquippedItem, reduced)
 struct EquippedItem
 {
-    TESForm* pItem;                 // 00
+    TESForm* Item_pObject;                 // 00
     char unk08[0x20 - 0x08];
-    EquippedItemData* pData;        // 20
+    EquippedItemData* spData;        // 20
 };
 
 // src: PC_PDB_2019 (BSTArray<EquippedItem>, reduced)
-struct EquippedItemArray
+struct BSTArray_EquippedItem
 {
     struct Allocator
     {
-        EquippedItem* data;         // 00
-        unsigned int capacity;      // 08
+        EquippedItem* pBuffer;         // 00
+        unsigned int iAllocSize;      // 08
     };
 
     Allocator allocator;            // 00
-    unsigned int size;              // 10
+    unsigned int iSize;              // 10
 };
 
 // The captures of the player's muzzle flash update: the frame time and the player.
@@ -11663,7 +11663,7 @@ struct MuzzleFlashUpdateFunctor
 {
     void operator()(const EquippedItem& arItem) const
     {
-        MuzzleFlash* pMuzzleFlash = arItem.pData->pMuzzleFlash;
+        MuzzleFlash* pMuzzleFlash = arItem.spData->pMuzzleFlash;
         if (pMuzzleFlash)
             pMuzzleFlash->Update(rOuter.rArgs.fDelta, rOuter.rArgs.pRef);
     }
@@ -11674,21 +11674,21 @@ struct MuzzleFlashUpdateFunctor
 
 // AIProcess::GetEquippedItemArray (the lock overload and the array overload; bound under the same name, so called by address).
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
-const EquippedItemArray* AIProcess_GetEquippedItemArray(const AIProcess* apProcess);
+const BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const AIProcess* apProcess);
 
 BSContainer::ForEachResult AIProcess_ForEachEquippedItem_lambda_65b6c220(const AIProcess* apProcess, unsigned char aeFormType, const MuzzleFlashUpdateFunctor& arFunctor)
 {
     BSSpinLock* pLock = AIProcess_GetEquippedItemArrayLock(apProcess);
     if (pLock)
         pLock->Lock();
-    const EquippedItemArray* pArray = AIProcess_GetEquippedItemArray(apProcess);
+    const BSTArray_EquippedItem* pArray = AIProcess_GetEquippedItemArray(apProcess);
     if (pArray)
     {
-        EquippedItem* pIter = !pArray->size ? 0 : pArray->allocator.data;
-        EquippedItem* pEnd = !pArray->size ? 0 : pArray->allocator.data + pArray->size;
+        EquippedItem* pIter = !pArray->iSize ? 0 : pArray->allocator.pBuffer;
+        EquippedItem* pEnd = !pArray->iSize ? 0 : pArray->allocator.pBuffer + pArray->iSize;
         for (; pIter != pEnd; ++pIter)
         {
-            if (pIter->pItem->formType == aeFormType)
+            if (pIter->Item_pObject->cFormType == aeFormType)
                 arFunctor(*pIter);
         }
     }
@@ -11836,13 +11836,13 @@ BSContainer::ForEachResult AIProcess_ForEachEquippedItem_lambda_bb364c99(const A
 
 // @f4 0x140ecfa80  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_d835c3fd {
-struct EntryTarget {
+struct TESForm {
     char field_00[0x1a];
-    uint8_t kind;
+    uint8_t cFormType;
 };
 
-struct ListEntry {
-    EntryTarget* target;
+struct EquippedItem {
+    TESForm* Item_pObject;
     char field_08[0x20];
 };
 
@@ -11851,18 +11851,18 @@ struct EntryArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 
-    ListEntry* begin() const {
-        return base.size == 0 ? 0 : static_cast<ListEntry*>(allocator.data);
+    EquippedItem* begin() const {
+        return base.size == 0 ? 0 : static_cast<EquippedItem*>(allocator.data);
     }
-    ListEntry* end() const {
-        return base.size == 0 ? 0 : static_cast<ListEntry*>(allocator.data) + base.size;
+    EquippedItem* end() const {
+        return base.size == 0 ? 0 : static_cast<EquippedItem*>(allocator.data) + base.size;
     }
 };
 
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* container);
 EntryArray* AIProcess_GetEquippedItemArray(void* container);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target, ListEntry* entry);
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target, EquippedItem* entry);
 
 int AIProcess_ForEachEquippedItem_lambda_d835c3fd(void* container, uint8_t aeFormType, void* const* arFunctor)
 {
@@ -11872,8 +11872,8 @@ int AIProcess_ForEachEquippedItem_lambda_d835c3fd(void* container, uint8_t aeFor
     }
     EntryArray* entries = AIProcess_GetEquippedItemArray(container);
     if (entries) {
-        for (ListEntry& entry : *entries) {
-            if (entry.target->kind == aeFormType) {
+        for (EquippedItem& entry : *entries) {
+            if (entry.Item_pObject->cFormType == aeFormType) {
                 BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*arFunctor, &entry);
             }
         }
@@ -11903,15 +11903,15 @@ namespace ns_AIProcess_ForEachEquippedItem_lambda_f601dcb3 {
 
 
 struct EquippedItem {
-    TESForm* pInfo;
+    TESForm* Item_pObject;
     uint8_t unknown08[0x20];
 };
 
-struct EquippedItemArray {
-    EquippedItem* pData;
-    uint32_t uiCapacity;
+struct BSTArray_EquippedItem {
+    EquippedItem* pBuffer;
+    uint32_t iAllocSize;
     uint32_t pad0c;
-    uint32_t uiSize;
+    uint32_t iSize;
 };
 
 struct Functor;
@@ -11919,25 +11919,25 @@ struct LocalAIProcess;
 
 uint32_t PlayerCharacter_lambda_f601dcb3_operator_call(const Functor& arFunctor, EquippedItem* apItem);
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(const LocalAIProcess* apProcess);
-EquippedItemArray* AIProcess_GetEquippedItemArray(const LocalAIProcess* apProcess);
+BSTArray_EquippedItem* AIProcess_GetEquippedItemArray(const LocalAIProcess* apProcess);
 
 uint32_t AIProcess_ForEachEquippedItem_lambda_f601dcb3(const LocalAIProcess* apProcess, uint8_t aeFormType, const Functor& arFunctor)
 {
     BSSpinLock* pLock = AIProcess_GetEquippedItemArrayLock(apProcess);
     if (pLock)
         pLock->Lock();
-    EquippedItemArray* pArray = AIProcess_GetEquippedItemArray(apProcess);
+    BSTArray_EquippedItem* pArray = AIProcess_GetEquippedItemArray(apProcess);
     uint32_t eResult;
     if (!pArray) {
         eResult = 1;
     } else {
         eResult = 1;
         EquippedItem* pIter = 0;
-        if (pArray->uiSize)
-            pIter = pArray->pData;
-        EquippedItem* pEnd = !pArray->uiSize ? 0 : pArray->pData + pArray->uiSize;
+        if (pArray->iSize)
+            pIter = pArray->pBuffer;
+        EquippedItem* pEnd = !pArray->iSize ? 0 : pArray->pBuffer + pArray->iSize;
         for (; pIter != pEnd; ++pIter) {
-            if (pIter->pInfo->cFormType == aeFormType) {
+            if (pIter->Item_pObject->cFormType == aeFormType) {
                 eResult = PlayerCharacter_lambda_f601dcb3_operator_call(arFunctor, pIter);
                 if (eResult != 1)
                     break;
@@ -12077,20 +12077,20 @@ void ProcessLists::ProcessLists_ForEachHighActor_lambda_e5433ec1(Arg* arFunctor)
 // @f4 0x140ecfe50  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_VatsEffectTarget_BSTDefaultScrapScatterTable {
 // src: PDB 1.10.155 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
-struct VatsTargetHandle {
+struct BSPointerHandle_TESObjectREFR {
 	unsigned int iBits;  // 00
 };
 
 // src: PDB 1.10.155 (BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>)
 struct VatsEffectTargetPtr {
-	void* pTarget;  // 00
+	void* pPtr;  // 00
 };
 
 // src: PDB 1.10.155 (BSTScatterTableEntry<...>)
-struct VatsTargetEntry {
-	VatsTargetHandle Key;        // 00
+struct BSTScatterTableEntry {
+	BSPointerHandle_TESObjectREFR Key;        // 00
 	VatsEffectTargetPtr Value;   // 08
-	VatsTargetEntry* pNext;      // 10
+	BSTScatterTableEntry* pNext;      // 10
 };
 
 // src: PDB 1.10.155 (BSTScatterTableBase<...>)
@@ -12098,7 +12098,7 @@ struct VatsTargetScatterTable {
 	unsigned char gap00[4];      // 00
 	unsigned int uiSize;         // 04
 	unsigned char gap08[0x18];   // 08
-	VatsTargetEntry* pTable;     // 20
+	BSTScatterTableEntry* pTable;     // 20
 };
 
 // src: PDB 1.10.155 (BSTHashMapBase<...>)
@@ -12108,20 +12108,20 @@ struct VatsTargetScatterMap {
 };
 
 // src: PDB 1.10.155 (BSTHashMapBase<...>::CopyKV<...>)
-struct VatsTargetCopyFunctor {
+struct BSTHashMapBase_CopyKV {
 	VatsTargetScatterMap* pTarget;  // 00
 };
 
 
 void BSCRC32_GenerateCRC_2(unsigned int* pResult, unsigned int uiData, unsigned int uiSeed);  // BSCRC32::GenerateCRC
-bool BSTScatterTableKernel_SetAt_PlayerCharacter_2(VatsTargetScatterTable* table, VatsTargetEntry* pEntries, unsigned int uiHash,
-                   const VatsTargetHandle* aKey, VatsEffectTargetPtr* aValue,
+bool BSTScatterTableKernel_SetAt_PlayerCharacter_2(VatsTargetScatterTable* table, BSTScatterTableEntry* pEntries, unsigned int uiHash,
+                   const BSPointerHandle_TESObjectREFR* aKey, VatsEffectTargetPtr* aValue,
                    NoOpPreviousValueFunctor* previousValue);  // SetAt
 void BSTScatterTableBase_Rehash_PlayerCharacter_2(VatsTargetScatterTable* table);            // Rehash
 
 struct ScatterIterator {
-	VatsTargetEntry* entry;  // 00
-	VatsTargetEntry* stop;   // 08
+	BSTScatterTableEntry* entry;  // 00
+	BSTScatterTableEntry* stop;   // 08
 
 	ScatterIterator() : entry(nullptr), stop(nullptr) {}
 
@@ -12132,7 +12132,7 @@ struct ScatterIterator {
 	}
 
 private:
-	static bool keepSeeking(VatsTargetEntry* current, VatsTargetEntry* stop)
+	static bool keepSeeking(BSTScatterTableEntry* current, BSTScatterTableEntry* stop)
 	{
 		return current < stop && current->pNext == nullptr;
 	}
@@ -12140,7 +12140,7 @@ private:
 
 static ScatterIterator tableBegin(VatsTargetScatterTable* table)
 {
-	VatsTargetEntry* entries = table->pTable;
+	BSTScatterTableEntry* entries = table->pTable;
 	ScatterIterator it;
 	if (entries != nullptr) {
 		it.entry = entries;
@@ -12152,7 +12152,7 @@ static ScatterIterator tableBegin(VatsTargetScatterTable* table)
 
 static ScatterIterator tableEnd(VatsTargetScatterTable* table)
 {
-	VatsTargetEntry* entries = table->pTable;
+	BSTScatterTableEntry* entries = table->pTable;
 	ScatterIterator it;
 	if (entries != nullptr) {
 		it.entry = entries + table->uiSize;
@@ -12162,11 +12162,11 @@ static ScatterIterator tableEnd(VatsTargetScatterTable* table)
 }
 
 // Copies every occupied entry of the source table into the target map.
-void BSTScatterTableBase_ForEachImpl_VatsEffectTarget_BSTDefaultScrapScatterTable(VatsTargetScatterTable* table, const VatsTargetCopyFunctor* aFunctor)
+void BSTScatterTableBase_ForEachImpl_VatsEffectTarget_BSTDefaultScrapScatterTable(VatsTargetScatterTable* table, const BSTHashMapBase_CopyKV* aFunctor)
 {
 	ScatterIterator current = tableBegin(table);
 	ScatterIterator last = tableEnd(table);
-	VatsTargetHandle aKey;
+	BSPointerHandle_TESObjectREFR aKey;
 	unsigned int aiCRC;
 	unsigned int uiHash;
 	NoOpPreviousValueFunctor previous;
@@ -12232,12 +12232,12 @@ struct ArrayElementDeleter {
 
 // A hash table: topic ids to their last times.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
 // entries at +0x20; an empty entry has no next)
-class SayOnceTable {
+class BSTScatterTableBase {
 public:
     struct Entry {
-        uint32_t key;
-        SayOnceTimeStampStruct value;
-        Entry* next;
+        uint32_t Key;
+        SayOnceTimeStampStruct Value;
+        Entry* pNext;
     };
 
     // BSTScatterTableBase<...>::ForEachImpl<_lambda_093ec977db1ba9adb2da2755132eb589_>  // src: modding community (Buffout 4 PDB)
@@ -12245,9 +12245,9 @@ public:
     void BSTScatterTableBase_ForEachImpl_lambda_093ec977(F& functor);
 
     uint32_t pad00;
-    uint32_t capacity;
+    uint32_t uiSize;
     uint8_t pad08[0x18];
-    Entry* entries;
+    Entry* pTable;
 };
 
 // _lambda_093ec977db1ba9adb2da2755132eb589_: the work done on each entry (its type has no name in C++).
@@ -12260,29 +12260,29 @@ struct Work093ec977 {
 
 // Calls the functor on each used entry until it says to stop.
 template <>
-void SayOnceTable::BSTScatterTableBase_ForEachImpl_lambda_093ec977<Work093ec977>(Work093ec977& functor)
+void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_093ec977<Work093ec977>(Work093ec977& functor)
 {
     Entry* entry = 0;
     Entry* last = 0;
-    if (entries) {
-        last = entries + capacity;
-        entry = entries;
+    if (pTable) {
+        last = pTable + uiSize;
+        entry = pTable;
         bool found = false;
         while (!found && entry < last) {
-            if (entry->next) {
+            if (entry->pNext) {
                 found = true;
             } else {
                 ++entry;
             }
         }
     }
-    Entry* stop = entries ? entries + capacity : 0;
+    Entry* stop = pTable ? pTable + uiSize : 0;
     BSContainer::ForEachResult result = BSContainer::kContinue;
     while (entry != stop && result == BSContainer::kContinue) {
-        result = functor(entry->key, entry->value);
+        result = functor(entry->Key, entry->Value);
         do {
             ++entry;
-        } while (entry < last && !entry->next);
+        } while (entry < last && !entry->pNext);
     }
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_093ec977
@@ -12316,12 +12316,12 @@ bool BSTScatterTableKernel_GetAt_PlayerCharacter(HashMapCtl* map, BucketNode** t
 
 // @f4 0x140ed1100  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct
 {
-    unsigned int key;
+    unsigned int Key;
     unsigned int pad04;
     void* value;
-    HashEntry* next;
+    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* pNext;
 };
 
 struct HashTable
@@ -12330,22 +12330,22 @@ struct HashTable
     unsigned int capacity;
     unsigned int free;
     unsigned int pad0C;
-    HashEntry* sentinel;
+    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* sentinel;
 };
 
-bool BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned int* aKey)
+bool BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor(HashTable* table, BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* apTable, unsigned int auiHashValue, const unsigned int* aKey)
 {
-    HashEntry* found = 0;
-    HashEntry* entry;
+    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* found = 0;
+    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* entry;
     if (apTable) {
         entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry && entry->next != 0) {
+        if (entry && entry->pNext != 0) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry && entry != table->sentinel);
         }
     }
@@ -12355,12 +12355,12 @@ bool BSTScatterTableKernel_GetAt_SayOnceTimeStampStruct_NoOpPreviousValueFunctor
 
 // @f4 0x140ed1160  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_VatsEffectTarget_NoOpPreviousValueFunctor {
-struct HashEntry
+struct BSTScatterTableEntry
 {
-    unsigned int key;
+    unsigned int Key;
     unsigned int pad04;
-    void* value;
-    HashEntry* next;
+    void* Value;
+    BSTScatterTableEntry* pNext;
 };
 
 struct HashTable
@@ -12369,22 +12369,22 @@ struct HashTable
     unsigned int capacity;
     unsigned int free;
     unsigned int pad0C;
-    HashEntry* sentinel;
+    BSTScatterTableEntry* sentinel;
 };
 
-bool BSTScatterTableKernel_GetAt_VatsEffectTarget_NoOpPreviousValueFunctor(HashTable* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned int* aKey)
+bool BSTScatterTableKernel_GetAt_VatsEffectTarget_NoOpPreviousValueFunctor(HashTable* table, BSTScatterTableEntry* apTable, unsigned int auiHashValue, const unsigned int* aKey)
 {
-    HashEntry* found = 0;
-    HashEntry* entry;
+    BSTScatterTableEntry* found = 0;
+    BSTScatterTableEntry* entry;
     if (apTable) {
         entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry && entry->next != 0) {
+        if (entry && entry->pNext != 0) {
             do {
-                if (entry->key == *aKey) {
+                if (entry->Key == *aKey) {
                     found = entry;
                     break;
                 }
-                entry = entry->next;
+                entry = entry->pNext;
             } while (entry && entry != table->sentinel);
         }
     }
@@ -12425,25 +12425,25 @@ struct Inventory;
 struct Form;
 struct ScrapHeap;
 
-struct ScrapAllocator
+struct BSScrapArray_BSTEventSource_BSAnimationGraphEvent__ptr
 {
-    ScrapHeap* heap;
-    Form** entries;
-    uint32_t capacity;
+    ScrapHeap* pScrapHeap;
+    Form** pBuffer;
+    uint32_t uiAllocSize;
 
-    ScrapAllocator() : heap(0), entries(0), capacity(0) {}
+    BSScrapArray_BSTEventSource_BSAnimationGraphEvent__ptr() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
 };
 
 struct ReserveFunctor
 {
     const void* dispatch;
-    ScrapAllocator* allocator;
+    BSScrapArray_BSTEventSource_BSAnimationGraphEvent__ptr* allocator;
 };
 
 struct InventoryVisitor
 {
-    ScrapAllocator* allocator;
-    bool includeEquipped;
+    BSScrapArray_BSTEventSource_BSAnimationGraphEvent__ptr* rEventSourceA;
+    bool bSuccessful;
 };
 
 extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -12451,26 +12451,26 @@ extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 void BSTArrayBase_ctor(uint32_t* count);
 bool BSTArrayBase_InitialReserve(uint32_t* count, ReserveFunctor* reserve, uint32_t capacity, uint32_t entrySize);
 void BSAnimationGraphManager_ForEachAnimationGraph_BSAnimationGraphEvent(Inventory* inventory, InventoryVisitor* visitor);
-void BSScrapArrayAllocator_Deallocate(ScrapAllocator* allocator);
+void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSTEventSource_BSAnimationGraphEvent__ptr* allocator);
 void BSTArrayBase_dtor(uint32_t* count);
 
 struct FormArray
 {
-    ScrapAllocator allocator;
-    uint32_t count;
+    BSScrapArray_BSTEventSource_BSAnimationGraphEvent__ptr allocator;
+    uint32_t iSize;
 
     FormArray() : allocator()
     {
-        BSTArrayBase_ctor(&count);
+        BSTArrayBase_ctor(&iSize);
         ReserveFunctor reserve = {&BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, &allocator};
-        BSTArrayBase_InitialReserve(&count, &reserve, 2, sizeof(Form*));
+        BSTArrayBase_InitialReserve(&iSize, &reserve, 2, sizeof(Form*));
     }
 
     bool GetAt(uint32_t index, Form*& result) const
     {
-        if (index >= count)
+        if (index >= iSize)
             return false;
-        result = allocator.entries[index];
+        result = allocator.pBuffer[index];
         return true;
     }
 
@@ -12479,9 +12479,9 @@ struct FormArray
         if (entries)
         {
             BSScrapArrayAllocator_Deallocate(&allocator);
-            count = 0;
+            iSize = 0;
         }
-        BSTArrayBase_dtor(&count);
+        BSTArrayBase_dtor(&iSize);
     }
 };
 
@@ -12496,7 +12496,7 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_B
     }
     if (tempArray.GetAt(auiGraph, *arpEventSource))
         found = true;
-    tempArray.Release(tempArray.allocator.entries);
+    tempArray.Release(tempArray.allocator.pBuffer);
     return found;
 }
 }   // namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSAnimationGraphEvent_BSTSmartPointer
@@ -12511,22 +12511,22 @@ struct ScrapPointerArray {
 };
 
 // Collects items into an array; the flag is passed to the walk.
-struct ItemCollector {
-    ScrapPointerArray* array;
-    bool flag;
+struct AnimationSystemUtils_GetEventSourcePointersFunctor {
+    ScrapPointerArray* rEventSourceA;
+    bool bSuccessful;
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* base);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent(void* source, ItemCollector& collector);
+void BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent(void* source, AnimationSystemUtils_GetEventSourcePointersFunctor& collector);
 
-struct ItemOwner {
-    void* source;
+struct BSTSmartPointer_BSAnimationGraphManager {
+    void* pPtr;
 };
 
-bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_BSTSmartPointer(ItemOwner* aspGraphManager, uint32_t auiGraph, void** arpEventSource)
+bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEvent_BSTSmartPointer(BSTSmartPointer_BSAnimationGraphManager* aspGraphManager, uint32_t auiGraph, void** arpEventSource)
 {
     bool found = false;
     ScrapPointerArray tempArray;
@@ -12538,11 +12538,11 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSMovementDataChangedEv
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&tempArray.allocator);
         BSTArrayBase_InitialReserve(&tempArray.base, functor, 2, 8);
     }
-    if (aspGraphManager->source) {
-        ItemCollector collector;
-        collector.array = &tempArray;
-        collector.flag = false;
-        BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent(aspGraphManager->source, collector);
+    if (aspGraphManager->pPtr) {
+        AnimationSystemUtils_GetEventSourcePointersFunctor collector;
+        collector.rEventSourceA = &tempArray;
+        collector.bSuccessful = false;
+        BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent(aspGraphManager->pPtr, collector);
     }
     if (auiGraph < tempArray.base.size) {
         *arpEventSource = static_cast<void**>(tempArray.allocator.data)[auiGraph];
@@ -12568,22 +12568,22 @@ struct ScrapPointerArray {
 };
 
 // Collects items into an array; the flag is passed to the walk.
-struct ItemCollector {
-    ScrapPointerArray* array;
-    bool flag;
+struct AnimationSystemUtils_GetEventSourcePointersFunctor {
+    ScrapPointerArray* rEventSourceA;
+    bool bSuccessful;
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* base);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
 void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(void* source, ItemCollector& collector);
+void BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(void* source, AnimationSystemUtils_GetEventSourcePointersFunctor& collector);
 
-struct ItemOwner {
-    void* source;
+struct BSTSmartPointer_BSAnimationGraphManager {
+    void* pPtr;
 };
 
-bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_BSTSmartPointer(ItemOwner* aspGraphManager, uint32_t auiGraph, void** arpEventSource)
+bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_BSTSmartPointer(BSTSmartPointer_BSAnimationGraphManager* aspGraphManager, uint32_t auiGraph, void** arpEventSource)
 {
     bool found = false;
     ScrapPointerArray tempArray;
@@ -12595,11 +12595,11 @@ bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_B
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&tempArray.allocator);
         BSTArrayBase_InitialReserve(&tempArray.base, functor, 2, 8);
     }
-    if (aspGraphManager->source) {
-        ItemCollector collector;
-        collector.array = &tempArray;
-        collector.flag = false;
-        BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(aspGraphManager->source, collector);
+    if (aspGraphManager->pPtr) {
+        AnimationSystemUtils_GetEventSourcePointersFunctor collector;
+        collector.rEventSourceA = &tempArray;
+        collector.bSuccessful = false;
+        BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(aspGraphManager->pPtr, collector);
     }
     if (auiGraph < tempArray.base.size) {
         *arpEventSource = static_cast<void**>(tempArray.allocator.data)[auiGraph];
@@ -12620,14 +12620,14 @@ namespace ns_AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDelt
 struct BSAnimationGraphManager
 {
     virtual ~BSAnimationGraphManager();
-    volatile long refCount;     // 0x08
+    volatile long uiRefCount;     // 0x08
     char pad0c[0xd8 - 0x0c];
     uint32_t uiActiveGraph;                // 0xd8
 };
 
-struct TargetPtr
+struct BSTSmartPointer_BSAnimationGraphManager
 {
-    BSAnimationGraphManager* target;
+    BSAnimationGraphManager* pPtr;
 };
 
 class IAnimationGraphManagerHolder
@@ -12637,7 +12637,7 @@ public:
     virtual void NotifyAnimationGraphImpl();
     virtual void EventSuccessfullyProcessed();
     virtual void ModifyInitialAnimationStateImpl();
-    virtual bool GetAnimationGraphManagerImpl(TargetPtr* out);   // 0x20
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer_BSAnimationGraphManager* out);   // 0x20
 };
 
 struct TESObjectREFR
@@ -12648,23 +12648,23 @@ struct TESObjectREFR
     bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_TESObjectREFR(void* arg, int id);
 };
 
-bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_BSTSmartPointer(TargetPtr* target, uint32_t id, void* arg) throw();
+bool AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_BSTSmartPointer(BSTSmartPointer_BSAnimationGraphManager* target, uint32_t id, void* arg) throw();
 
 bool TESObjectREFR::AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_TESObjectREFR(void* arpEventSource, int auiGraph)
 {
-    TargetPtr ptr;
+    BSTSmartPointer_BSAnimationGraphManager ptr;
     uint32_t targetId = 0;
-    ptr.target = 0;
+    ptr.pPtr = 0;
     provider.GetAnimationGraphManagerImpl(&ptr);
     if (auiGraph == -1)
     {
-        if (ptr.target)
-            targetId = ptr.target->uiActiveGraph;
+        if (ptr.pPtr)
+            targetId = ptr.pPtr->uiActiveGraph;
         auiGraph = targetId;
     }
     bool result = AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransformDeltaEvent_BSTSmartPointer(&ptr, auiGraph, arpEventSource);
-    BSAnimationGraphManager* t = ptr.target;
-    if (t && _InterlockedDecrement(&t->refCount) == 0)
+    BSAnimationGraphManager* t = ptr.pPtr;
+    if (t && _InterlockedDecrement(&t->uiRefCount) == 0)
         delete t;
     return result;
 }
@@ -12672,25 +12672,25 @@ bool TESObjectREFR::AnimationSystemUtils_GetEventSourcePointerFromGraph_BSTransf
 
 // @f4 0x140ed1680  shared/animation/animationsystemmanagerutils.h:92
 namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_BSMovementDataChangedEvent {
-struct Result
+struct AnimationSystemUtils_GetEventSourcePointersFunctor
 {
-    void* unknown000;
-    bool unknown008;
+    void* rEventSourceA;
+    bool bSuccessful;
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent(void* object, Result* result);
+void BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent(void* object, AnimationSystemUtils_GetEventSourcePointersFunctor* result);
 
 bool AnimationSystemUtils_GetEventSourcePointersFromGraph_BSMovementDataChangedEvent(void* const& aspGraphManager, void* arpEventSourceA)
 {
     void* object = aspGraphManager;
     if (object != NULL)
     {
-        Result getSourcePointersFunctor;
-        getSourcePointersFunctor.unknown000 = arpEventSourceA;
-        Result* resultPtr = &getSourcePointersFunctor;
-        getSourcePointersFunctor.unknown008 = false;
+        AnimationSystemUtils_GetEventSourcePointersFunctor getSourcePointersFunctor;
+        getSourcePointersFunctor.rEventSourceA = arpEventSourceA;
+        AnimationSystemUtils_GetEventSourcePointersFunctor* resultPtr = &getSourcePointersFunctor;
+        getSourcePointersFunctor.bSuccessful = false;
         BSAnimationGraphManager_ForEachAnimationGraph_BSMovementDataChangedEvent(object, resultPtr);
-        return getSourcePointersFunctor.unknown008;
+        return getSourcePointersFunctor.bSuccessful;
     }
     return false;
 }
@@ -12700,30 +12700,30 @@ bool AnimationSystemUtils_GetEventSourcePointersFromGraph_BSMovementDataChangedE
 namespace ns_AnimationSystemUtils_GetEventSourcePointersFromGraph_BSTransformDeltaEvent {
 struct Inner;
 
-struct Query
+struct AnimationSystemUtils_GetEventSourcePointersFunctor
 {
-    void* argument;     // 0x00
-    bool result;        // 0x08
+    void* rEventSourceA;     // 0x00
+    bool bSuccessful;        // 0x08
 };
 
-struct Outer
+struct BSTSmartPointer_BSAnimationGraphManager
 {
     bool AnimationSystemUtils_GetEventSourcePointersFromGraph_BSTransformDeltaEvent(void* argument);
 
-    Inner* inner;     // 0x00
+    Inner* pPtr;     // 0x00
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(Inner* inner, Query* query);
+void BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(Inner* inner, AnimationSystemUtils_GetEventSourcePointersFunctor* query);
 
-bool Outer::AnimationSystemUtils_GetEventSourcePointersFromGraph_BSTransformDeltaEvent(void* arpEventSourceA)
+bool BSTSmartPointer_BSAnimationGraphManager::AnimationSystemUtils_GetEventSourcePointersFromGraph_BSTransformDeltaEvent(void* arpEventSourceA)
 {
-    if (inner)
+    if (pPtr)
     {
-        Query getSourcePointersFunctor;
-        getSourcePointersFunctor.argument = arpEventSourceA;
-        getSourcePointersFunctor.result = false;
-        BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(inner, &getSourcePointersFunctor);
-        return getSourcePointersFunctor.result;
+        AnimationSystemUtils_GetEventSourcePointersFunctor getSourcePointersFunctor;
+        getSourcePointersFunctor.rEventSourceA = arpEventSourceA;
+        getSourcePointersFunctor.bSuccessful = false;
+        BSAnimationGraphManager_ForEachAnimationGraph_BSTransformDeltaEvent(pPtr, &getSourcePointersFunctor);
+        return getSourcePointersFunctor.bSuccessful;
     }
     return false;
 }
@@ -13194,23 +13194,23 @@ bool IsInArray(BSTEventSinkFirstThirdPersonSwitch_EventPtrArray& arArray, BSTEve
 // @f4 0x140ed1e40  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_FirstThirdPersonSwitch_Event {
 // Private type for IsInArray_FirstThirdPersonSwitch (shared headers do not define it yet — Q5 debt).
-struct PointerArray {
-    void** items;              // 0x000
+struct BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr {
+    void** pBuffer;              // 0x000
     char pad0008[8];
-    unsigned int count;        // 0x010
+    unsigned int iSize;        // 0x010
 };
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_FirstThirdPersonSwitch(PointerArray* arArray, void* const* arValue)
+bool IsInArray_FirstThirdPersonSwitch(BSTArray_BSTEventSink_FirstThirdPersonSwitch_Event__ptr* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < arArray->count; ++i) {
+    for (unsigned int i = 0; i < arArray->iSize; ++i) {
         if (found != -1) {
             break;
         }
-        if (arArray->items[i] == *arValue) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = i;
         }
     }
@@ -13544,23 +13544,23 @@ bool PointerArray::IsInArray_ItemSteal_Event_ArrayEqualFunctor(void* const& arVa
 // @f4 0x140ed2380  bscore/bstarrayalg.h:310
 namespace ns_IsInArray_BSTEventSink_ItemSteal_Event {
 // Private type for IsInArray_BSTEventSink_ItemSteal_Event (shared headers do not define it yet — Q5 debt).
-struct PointerArray {
-    void** items;              // 0x000
+struct BSTArray_BSTEventSink_ItemSteal_Event__ptr {
+    void** pBuffer;              // 0x000
     char pad0008[8];
-    unsigned int count;        // 0x010
+    unsigned int iSize;        // 0x010
 };
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_BSTEventSink_ItemSteal_Event(PointerArray* arArray, void* const* arValue)
+bool IsInArray_BSTEventSink_ItemSteal_Event(BSTArray_BSTEventSink_ItemSteal_Event__ptr* arArray, void* const* arValue)
 {
     int found = -1;
 
-    for (unsigned int i = 0; i < arArray->count; ++i) {
+    for (unsigned int i = 0; i < arArray->iSize; ++i) {
         if (found != -1) {
             break;
         }
-        if (arArray->items[i] == *arValue) {
+        if (arArray->pBuffer[i] == *arValue) {
             found = i;
         }
     }

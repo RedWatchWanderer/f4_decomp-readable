@@ -88,22 +88,22 @@ public:
 
     hkbNode(hkFinishLoadedObjectFlag flag);
 
-    int    m_unk08;
+    int    m_memSizeAndRefCount;
     int    m_unk0C;
-    hkbVariableBindingSet*  m_unk10;
-    void*  m_unk18;
-    int    m_unk20;
-    int    m_unk24;
+    hkbVariableBindingSet*  m_variableBindingSet;
+    void*  m_cachedBindables_m_data;
+    int    m_cachedBindables_m_size;
+    int    m_cachedBindables_m_capacityAndFlags;
     short  m_unk28;
     short  m_unk2A;
     int    m_unk2C;
-    void*  m_unk30;
+    void*  m_userData;
     void*  m_name;       // 0x38
-    short  m_unk40;
-    char   m_unk42;
-    char   m_nodeType;   // 0x43
+    short  m_id;
+    char   m_cloneState;
+    char   m_type;   // 0x43
     int    m_unk44;
-    hkbNodeInfo*  m_unk48;
+    hkbNodeInfo*  m_nodeInfo;
 };
 
 // A behavior modifier (hkbNode plus the enable flag).
@@ -132,7 +132,7 @@ hkbComputeWorldFromModelModifier::hkbComputeWorldFromModelModifier(hkFinishLoade
     : hkbModifier(flag)
 {
     if (flag.m_finishing)
-        m_nodeType = 0x67;
+        m_type = 0x67;
 }
 
 // @f4 0x141f49860  Havok/behavior/utilities/modifier/computeworldfrommodel/hkbComputeWorldFromModelModifier.h:21

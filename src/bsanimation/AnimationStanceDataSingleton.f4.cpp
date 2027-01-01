@@ -177,8 +177,8 @@ struct BSReadWriteLock
     void BSReadWriteLock_LockForRead() throw();     // LockForWrite
     void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
 
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
+    uint32_t uiWriterThread;
+    volatile uint32_t uiLock;
 };
 
 struct BSAutoWriteLock
@@ -443,9 +443,9 @@ public:
     // Hands the removed value to the caller.
     struct AlwaysMatchExtractValueFunctor
     {
-        explicit AlwaysMatchExtractValueFunctor(value_type* apValue) : pValue(apValue) {}
+        explicit AlwaysMatchExtractValueFunctor(value_type* apValue) : pValueStore(apValue) {}
 
-        value_type* pValue;
+        value_type* pValueStore;
     };
 
     template <class F>
@@ -581,15 +581,15 @@ template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer
 {
 public:
-    BSTSmartPointer() : pObject(0) {}
+    BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer()
     {
-        T* pOld = pObject;
+        T* pOld = pPtr;
         if (pOld && _InterlockedDecrement(&pOld->lRefCount) == 0)
             delete pOld;
     }
 
-    T* pObject;
+    T* pPtr;
 };
 
 class AnimationStanceDataHelperSingleton

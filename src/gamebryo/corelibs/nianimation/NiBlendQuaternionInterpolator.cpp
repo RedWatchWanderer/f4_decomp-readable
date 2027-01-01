@@ -8,7 +8,7 @@
 // @f4 0x141c32b60  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.cpp:170
 namespace ns_NiBlendQuaternionInterpolator_CreateClone {
 struct NiQuaternion {
-    float r, g, b, a;
+    float m_fW, m_fX, m_fY, m_fZ;
 };
 
 extern "C" {
@@ -178,11 +178,11 @@ struct NiQuaternion;
 struct NiBlendQuaternionInterpolatorUpdateView {
     void* vtable;
     void* unk08;
-    float lastTime;          // 10
+    float m_fLastTime;          // 10
     uint16_t unk14;
     uint16_t unk16;
     uint16_t unk18;
-    uint8_t interpCount;     // 1A
+    uint8_t m_ucInterpCount;     // 1A
 };
 
 bool NiBlendQuaternionInterpolator_StoreSingleValue(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuaternion& value);  // StoreSingleValue
@@ -194,13 +194,13 @@ bool NiBlendQuaternionInterpolator_BlendValues(NiBlendQuaternionInterpolatorUpda
 bool Update(NiBlendQuaternionInterpolatorUpdateView* interpolator, float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
     bool bReturnValue = false;
-    if (interpolator->interpCount == 1) {
+    if (interpolator->m_ucInterpCount == 1) {
         bReturnValue = NiBlendQuaternionInterpolator_StoreSingleValue(interpolator, fTime, pkInterpTarget, kValue);
-    } else if (interpolator->interpCount > 0) {
+    } else if (interpolator->m_ucInterpCount > 0) {
         NiBlendInterpolator_ComputeNormalizedWeights(interpolator);
         bReturnValue = NiBlendQuaternionInterpolator_BlendValues(interpolator, fTime, pkInterpTarget, kValue);
     }
-    interpolator->lastTime = fTime;
+    interpolator->m_fLastTime = fTime;
     return bReturnValue;
 }
 

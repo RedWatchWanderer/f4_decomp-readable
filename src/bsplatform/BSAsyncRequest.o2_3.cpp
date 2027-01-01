@@ -170,7 +170,7 @@ public:
     ~BSFixedString();
 
 private:
-    const void* data;
+    const void* pData;
 };
 
 namespace bnet
@@ -235,17 +235,17 @@ typedef std::function<void(BNetResult, unsigned __int64, const char*)> DownloadC
 // Two owned blocks: the download buffer and where the caller wants it.
 struct DownloadBuffer
 {
-    void* pData;
+    void* _Myptr;
 
-    DownloadBuffer() : pData(0) {}
+    DownloadBuffer() : _Myptr(0) {}
     ~DownloadBuffer();
 };
 
 struct StorageTarget
 {
-    void* pData;
+    void* _Myptr;
 
-    StorageTarget() : pData(0) {}
+    StorageTarget() : _Myptr(0) {}
     ~StorageTarget();
 };
 
@@ -318,19 +318,19 @@ struct BSStorage {
 };
 
 // A slot holding a counted pointer that can take the reference from another slot.
-struct CountedSlot {
-    BSStorage* ptr;
+struct std_unique_ptr_BSStorage {
+    BSStorage* _Myptr;
 
-    void takeFrom(CountedSlot& src) {
+    void takeFrom(std_unique_ptr_BSStorage& src) {
         if (this == &src)
             return;
-        BSStorage* incoming = src.ptr;
-        src.ptr = nullptr;
-        BSStorage* held = ptr;
+        BSStorage* incoming = src._Myptr;
+        src._Myptr = nullptr;
+        BSStorage* held = _Myptr;
         if (incoming != held) {
             if (held)
                 delete held;
-            ptr = incoming;
+            _Myptr = incoming;
         }
     }
 };
@@ -348,45 +348,45 @@ struct Header {
     uint64_t unk40, unk48, unk50, unk58;
 };
 
-class SwapTarget;
+class BSPlatform_BSDownloadRequest;
 
-void BSPlatform_BSAsyncRequest_operator_assign_char(SwapTarget* a, SwapTarget* b);
+void BSPlatform_BSAsyncRequest_operator_assign_char(BSPlatform_BSDownloadRequest* a, BSPlatform_BSDownloadRequest* b);
 void std_unique_ptr_operator_assign_uchar(BSSpinLock* a, BSSpinLock* b);
 
 // The managed object: a lock plus a handful of pointer and flag fields.
-class SwapTarget {
+class BSPlatform_BSDownloadRequest {
 public:
     // src: reasoned name - transfers one object's managed state into another.
-    SwapTarget* relocate(SwapTarget* other);
+    BSPlatform_BSDownloadRequest* relocate(BSPlatform_BSDownloadRequest* other);
 
     Header header;
     BSSpinLock lock;
-    void* first;
-    void* second;
-    CountedSlot counted;
-    void* link;
-    uint16_t flags;
-    uint16_t flags2;
+    void* uiBufferSize;
+    void* uiDownloadSize;
+    std_unique_ptr_BSStorage upStorageOut;
+    void* sFileName_pString;
+    uint16_t sFileName_sLen;
+    uint16_t sFileName_sMaxLen;
 };
 
-SwapTarget* SwapTarget::relocate(SwapTarget* rhs) {
+BSPlatform_BSDownloadRequest* BSPlatform_BSDownloadRequest::relocate(BSPlatform_BSDownloadRequest* rhs) {
     if (this != rhs) {
         BSPlatform_BSAsyncRequest_operator_assign_char(this, rhs);
         std_unique_ptr_operator_assign_uchar(&this->lock, &rhs->lock);
 
-        this->first = rhs->first;
-        rhs->first = nullptr;
-        this->second = rhs->second;
-        rhs->second = nullptr;
+        this->uiBufferSize = rhs->uiBufferSize;
+        rhs->uiBufferSize = nullptr;
+        this->uiDownloadSize = rhs->uiDownloadSize;
+        rhs->uiDownloadSize = nullptr;
 
-        this->counted.takeFrom(rhs->counted);
+        this->upStorageOut.takeFrom(rhs->upStorageOut);
 
-        void* savedLink = rhs->link;
-        rhs->link = this->link;
-        this->link = savedLink;
+        void* savedLink = rhs->sFileName_pString;
+        rhs->sFileName_pString = this->sFileName_pString;
+        this->sFileName_pString = savedLink;
 
-        exchangeFlags(this->flags, rhs->flags);
-        exchangeFlags(this->flags2, rhs->flags2);
+        exchangeFlags(this->sFileName_sLen, rhs->sFileName_sLen);
+        exchangeFlags(this->sFileName_sMaxLen, rhs->sFileName_sMaxLen);
     }
     return this;
 }
@@ -480,15 +480,15 @@ template class BSAsyncRequest<std::function<void(BNetResult, unsigned __int64, c
 namespace ns_BSPlatform_BSAsyncRequestBase_ctor {
 // BSPlatform::BSAsyncRequestBase's move constructor: moves the bnet operation proxy and the name, copies the rest.
 // src: the class and constructor names are from the shared map; member names are reasoned.
-class BSFixedString { public: BSFixedString(); BSFixedString(BSFixedString&& other); ~BSFixedString(); const char* data; };
+class BSFixedString { public: BSFixedString(); BSFixedString(BSFixedString&& other); ~BSFixedString(); const char* pData; };
 template <class T> inline T&& LocalMove(T& v) { return static_cast<T&&>(v); }
 namespace bnet {
 class bnet_AsyncOperationProxy_ctor_ {
 public:
     bnet_AsyncOperationProxy_ctor_(bnet_AsyncOperationProxy_ctor_&& other);
     ~bnet_AsyncOperationProxy_ctor_();
-    void* observer[3];
-    void* operation;
+    void* m_observer[3];
+    void* m_operationId;
 };
 typedef bnet_AsyncOperationProxy_ctor_ AsyncOperationProxy;
 }
@@ -498,14 +498,14 @@ public:
     BSAsyncRequestBase(BSAsyncRequestBase&& other);
     virtual ~BSAsyncRequestBase();
 protected:
-    bnet::AsyncOperationProxy operation;
-    __int64 startTime;
-    BSFixedString name;
-    int state;
+    bnet::AsyncOperationProxy asyncProxy;
+    __int64 iCreateTime;
+    BSFixedString sName;
+    int uNameCrc32;
 };
 BSAsyncRequestBase::BSAsyncRequestBase(BSAsyncRequestBase&& rhs)
-    : operation(LocalMove(rhs.operation)), startTime(rhs.startTime), name(LocalMove(rhs.name)),
-      state(rhs.state)
+    : asyncProxy(LocalMove(rhs.asyncProxy)), iCreateTime(rhs.iCreateTime), sName(LocalMove(rhs.sName)),
+      uNameCrc32(rhs.uNameCrc32)
 {
 }
 }
@@ -556,8 +556,8 @@ void BSPlatform_BSUploadRequest_dtor(BSUploadRequest* apThis)
 // @f4 0x1425e6740  bsplatform/BSAsyncRequest.h:182
 namespace ns_BSPlatform_BSAsyncRequest_operator_assign {
 struct Object;
-struct Object2;
-struct Object3;
+struct BSPlatform_BSAsyncRequest;
+struct std__Func_class;
 struct Object4;
 
 struct Object
@@ -565,31 +565,31 @@ struct Object
     unsigned int pad0[0x2];
     unsigned char m8;
     uint8_t pad9[0x1f];
-    void* m28;
+    void* iCreateTime;
     unsigned char m30;
     uint8_t pad31[0x7];
-    int m38;
+    int uNameCrc32;
     uint8_t pad3c[0x4];
     unsigned char m40;
 };
 
-struct Object2
+struct BSPlatform_BSAsyncRequest
 {
     uint8_t pad0[0x8];
     uint8_t m8;
     uint8_t pad9[0x1f];
-    void* m28;
+    void* iCreateTime;
     unsigned char m30;
     uint8_t pad31[0x7];
-    int m38;
+    int uNameCrc32;
     uint8_t pad3c[0x4];
     unsigned char m40;
 };
 
-struct Object3
+struct std__Func_class
 {
     uint8_t pad0[0x18];
-    Object4* m18;
+    Object4* _Impl;
 };
 
 struct Object4
@@ -602,26 +602,26 @@ struct Object4
 };
 
 void BSFixedString_operator_assign_2(void*, void*);
-void std_Func_class_Resetm_BSPlatform_BNetResult(Object3*, void*);
+void std_Func_class_Resetm_BSPlatform_BNetResult(std__Func_class*, void*);
 void bnet_AsyncOperationProxy_operator_assign(void*, void*);
 
-Object2* BSPlatform_BSAsyncRequest_operator_assign(Object2* apArg1, Object* rhs)
+BSPlatform_BSAsyncRequest* BSPlatform_BSAsyncRequest_operator_assign(BSPlatform_BSAsyncRequest* apArg1, Object* rhs)
 {
     if (apArg1 != (void*)rhs)
     {
         bnet_AsyncOperationProxy_operator_assign(&apArg1->m8, &rhs->m8);
-        apArg1->m28 = rhs->m28;
+        apArg1->iCreateTime = rhs->iCreateTime;
         BSFixedString_operator_assign_2(&apArg1->m30, &rhs->m30);
-        apArg1->m38 = rhs->m38;
-        Object3* rhsCallback = (Object3*)&rhs->m40;
-        Object3* lhsCallback = (Object3*)&apArg1->m40;
+        apArg1->uNameCrc32 = rhs->uNameCrc32;
+        std__Func_class* rhsCallback = (std__Func_class*)&rhs->m40;
+        std__Func_class* lhsCallback = (std__Func_class*)&apArg1->m40;
         if (lhsCallback != rhsCallback)
         {
-            if (lhsCallback->m18 != 0)
+            if (lhsCallback->_Impl != 0)
             {
-                Object4* owner = lhsCallback->m18;
+                Object4* owner = lhsCallback->_Impl;
                 owner->_Delete_this(owner != (Object4*)lhsCallback);
-                lhsCallback->m18 = 0;
+                lhsCallback->_Impl = 0;
             }
             std_Func_class_Resetm_BSPlatform_BNetResult(lhsCallback, rhsCallback);
         }
@@ -648,28 +648,28 @@ void bnet_AsyncOperationProxy_operator_assign(void* dst, const void* src);
 void BSFixedString_operator_assign_2(void* dst, const void* src);
 void std_Func_class_Resetm_BSPlatform_char(void* dst, const void* src);
 
-struct Object
+struct BSPlatform_BSAsyncRequest
 {
     char pad00[8];
-    char first[0x20];               // 0x08
-    uint64_t field28;               // 0x28
-    char name[8];                   // 0x30
-    uint32_t field38;               // 0x38
+    char asyncProxy[0x20];               // 0x08
+    uint64_t iCreateTime;               // 0x28
+    char sName[8];                   // 0x30
+    uint32_t uNameCrc32;               // 0x38
     char pad3c[4];
-    Function callable;    // 0x40
+    Function callback;    // 0x40
 
-    Object* BSPlatform_BSAsyncRequest_operator_assign_char(const Object& other);
+    BSPlatform_BSAsyncRequest* BSPlatform_BSAsyncRequest_operator_assign_char(const BSPlatform_BSAsyncRequest& other);
 };
 
-Object* Object::BSPlatform_BSAsyncRequest_operator_assign_char(const Object& rhs)
+BSPlatform_BSAsyncRequest* BSPlatform_BSAsyncRequest::BSPlatform_BSAsyncRequest_operator_assign_char(const BSPlatform_BSAsyncRequest& rhs)
 {
     if (this != &rhs) {
-        bnet_AsyncOperationProxy_operator_assign(first, rhs.first);
-        field28 = rhs.field28;
-        BSFixedString_operator_assign_2(name, rhs.name);
-        field38 = rhs.field38;
-        const Function* src = &rhs.callable;
-        Function* dst = &callable;
+        bnet_AsyncOperationProxy_operator_assign(asyncProxy, rhs.asyncProxy);
+        iCreateTime = rhs.iCreateTime;
+        BSFixedString_operator_assign_2(sName, rhs.sName);
+        uNameCrc32 = rhs.uNameCrc32;
+        const Function* src = &rhs.callback;
+        Function* dst = &callback;
         if (dst != src) {
             if (dst->impl) {
                 dst->impl->Release(dst->impl != (void*)dst);
@@ -688,18 +688,18 @@ extern "C" void std_Func_class_Resetm_BSPlatform_BNetResult(void* self, void* ot
 
 struct Cls {
     uint8_t unk00[0x18];
-    void* ptr18;
+    void* _Impl;
 };
 
 extern "C" Cls* std_function_operator_assign_BSPlatform_BNetResult(Cls* self, Cls* _Right)
 {
     if (self != _Right) {
-        void* p = self->ptr18;
+        void* p = self->_Impl;
         if (p != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(p);
             bool flag = (p != self);
             reinterpret_cast<void(*)(void*, bool)>(vtbl[4])(p, flag);
-            self->ptr18 = nullptr;
+            self->_Impl = nullptr;
         }
         std_Func_class_Resetm_BSPlatform_BNetResult(self, _Right);
     }
@@ -713,18 +713,18 @@ extern "C" void std_Func_class_Resetm_BSPlatform_char(void* self, void* other);
 
 struct Cls {
     uint8_t unk00[0x18];
-    void* ptr18;
+    void* _Impl;
 };
 
 extern "C" Cls* std_function_operator_assign_char(Cls* self, Cls* _Right)
 {
     if (self != _Right) {
-        void* p = self->ptr18;
+        void* p = self->_Impl;
         if (p != nullptr) {
             void** vtbl = *reinterpret_cast<void***>(p);
             bool flag = (p != self);
             reinterpret_cast<void(*)(void*, bool)>(vtbl[4])(p, flag);
-            self->ptr18 = nullptr;
+            self->_Impl = nullptr;
         }
         std_Func_class_Resetm_BSPlatform_char(self, _Right);
     }
@@ -737,20 +737,20 @@ namespace ns_BSPlatform_BSAsyncRequestBase_operator_assign {
 extern "C" void bnet_AsyncOperationProxy_operator_assign(void* a, void* b);
 extern "C" void BSFixedString_operator_assign_2(void* a, void* b);
 
-struct Cls {
+struct BSPlatform_BSAsyncRequestBase {
     uint8_t unk00[0x28];
-    uint64_t f28;
+    uint64_t iCreateTime;
     uint8_t unk30[8];
-    uint32_t f38;
+    uint32_t uNameCrc32;
 };
 
-extern "C" Cls* BSPlatform_BSAsyncRequestBase_operator_assign(Cls* self, Cls* rhs)
+extern "C" BSPlatform_BSAsyncRequestBase* BSPlatform_BSAsyncRequestBase_operator_assign(BSPlatform_BSAsyncRequestBase* self, BSPlatform_BSAsyncRequestBase* rhs)
 {
     if (self != rhs) {
         bnet_AsyncOperationProxy_operator_assign(reinterpret_cast<uint8_t*>(self) + 8, reinterpret_cast<uint8_t*>(rhs) + 8);
-        self->f28 = rhs->f28;
+        self->iCreateTime = rhs->iCreateTime;
         BSFixedString_operator_assign_2(&self->unk30, &rhs->unk30);
-        self->f38 = rhs->f38;
+        self->uNameCrc32 = rhs->uNameCrc32;
     }
     return self;
 }

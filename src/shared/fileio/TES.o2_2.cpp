@@ -31,20 +31,20 @@ void BSFixedString_operator_assign(uint64_t* destination, const uint64_t* source
 // Per-node record kept in a parallel table: a kind byte and a value.
 struct PoolRecord
 {
-    uint8_t kind;
-    uint64_t value;
+    uint8_t UserArgs;
+    uint64_t NameText;
 
     void Assign(const PoolRecord& other)
     {
-        kind = other.kind;
-        BSFixedString_operator_assign(&value, &other.value);
+        UserArgs = other.UserArgs;
+        BSFixedString_operator_assign(&NameText, &other.NameText);
     }
 };
 
 struct NodePool
 {
-    uint8_t header[0x20000];
-    PoolNode nodes[0x3010];
+    uint8_t pTableA[0x20000];
+    PoolNode Queue[0x3010];
     PoolRecord records[1];
 
     PoolNode* BSResource_Streamer_AcquireEntry_BSShaderData(PoolNode* node, PoolRecord* out);
@@ -54,7 +54,7 @@ struct NodePool
 PoolNode* NodePool::BSResource_Streamer_AcquireEntry_BSShaderData(PoolNode* node, PoolRecord* out)
 {
     PoolNode* following = node->next;
-    out->Assign(records[(uint32_t)(node - nodes)]);
+    out->Assign(records[(uint32_t)(node - Queue)]);
     node->next = 0;
     return following;
 }
@@ -186,8 +186,8 @@ template class BSTArray<NiPointer<TESObjectREFR>, BSScrapArrayAllocator>;
 
 // @f4 0x140109260  bscore/bstlocklessqueue.h:218
 struct LockFreeQueue {
-    void* items[0x4000];
-    volatile long readHead;
+    void* QueueA[0x4000];
+    volatile long uiQueueStart;
     uint32_t pad00;
     uint64_t gap1_00;
     uint64_t gap1_01;
@@ -204,7 +204,7 @@ struct LockFreeQueue {
     uint64_t gap1_12;
     uint64_t gap1_13;
     uint64_t gap1_14;
-    volatile long readTail;
+    volatile long uiQueueFetched;
     uint32_t pad01;
     uint64_t gap2_00;
     uint64_t gap2_01;
@@ -221,7 +221,7 @@ struct LockFreeQueue {
     uint64_t gap2_12;
     uint64_t gap2_13;
     uint64_t gap2_14;
-    volatile long writeTail;
+    volatile long uiQueueEnd;
     uint32_t pad02;
     uint64_t gap3_00;
     uint64_t gap3_01;
@@ -238,7 +238,7 @@ struct LockFreeQueue {
     uint64_t gap3_12;
     uint64_t gap3_13;
     uint64_t gap3_14;
-    volatile long writeHead;
+    volatile long uiQueueAlloced;
 
     void BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* item);
 };
@@ -247,25 +247,25 @@ struct LockFreeQueue {
 // src: reasoned name
 void LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_Add_BSShaderData(void* item) {
     long i;
-    for (i = writeHead; ; i = writeHead) {
-        if (((readTail ^ (i + 1)) & 0x3fff) == 0) {
+    for (i = uiQueueAlloced; ; i = uiQueueAlloced) {
+        if (((uiQueueFetched ^ (i + 1)) & 0x3fff) == 0) {
             Sleep(0);
-        } else if (_InterlockedCompareExchange(&writeHead, i + 1, i) == i) {
+        } else if (_InterlockedCompareExchange(&uiQueueAlloced, i + 1, i) == i) {
             break;
         }
     }
-    items[i & 0x3fff] = item;
-    long j = writeTail;
-    if (items[j & 0x3fff]) {
+    QueueA[i & 0x3fff] = item;
+    long j = uiQueueEnd;
+    if (QueueA[j & 0x3fff]) {
         do {
-            if (writeTail == writeHead) {
+            if (uiQueueEnd == uiQueueAlloced) {
                 break;
             }
-            if (_InterlockedCompareExchange(&writeTail, j + 1, j) != j) {
+            if (_InterlockedCompareExchange(&uiQueueEnd, j + 1, j) != j) {
                 break;
             }
-            j = writeTail;
-        } while (items[j & 0x3fff]);
+            j = uiQueueEnd;
+        } while (QueueA[j & 0x3fff]);
     }
 }
 
@@ -385,9 +385,9 @@ struct Record094d0
 {
 	void* unk00;     // 00
 	void* unk08;     // 08
-	void* unk10;     // 10
-	void* unk18;     // 18
-	void* m_member;  // 20
+	void* pStream;     // 10
+	void* pNext;     // 18
+	void* Data;  // 20
 };
 
 // The first argument: a handle passed by value, with a destructor; this callback does not use it.
@@ -403,7 +403,7 @@ void BSMaterialDB_DBTraits_Create(void* a_first, void* a_second, void* a_third, 
 // A callback: drops its first argument, hands the next three on with the address of the record's member at +0x20.
 void BSResource_EntryDBBase_CallFactoryCreate_BSMaterialDB(Context094d0 a_context, void* arspCurr, void* apNameText, void* arUserArgs, Record094d0* apEntry)
 {
-	BSMaterialDB_DBTraits_Create(arspCurr, apNameText, arUserArgs, &apEntry->m_member);
+	BSMaterialDB_DBTraits_Create(arspCurr, apNameText, arUserArgs, &apEntry->Data);
 }
 
 // @f4 0x140109540  bscore/BSTArray.inl:1188
@@ -597,8 +597,8 @@ public:
     void BSScrapArrayAllocator_Deallocate();   // gives the buffer back to the scrap heap
 
     uint8_t unknown000[0x8];
-    void* _data;
-    uint32_t _capacity;
+    void* pBuffer;
+    uint32_t uiAllocSize;
 };
 
 struct ReferenceArray
@@ -611,9 +611,9 @@ struct ReferenceArray
 
 void ReferenceArray::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (allocator._data)
+    if (allocator.pBuffer)
     {
-        ReferencePointer* elements = static_cast<ReferencePointer*>(allocator._data);
+        ReferencePointer* elements = static_cast<ReferencePointer*>(allocator.pBuffer);
         uint32_t size = base.size;
         for (uint32_t i = 0; i < size; ++i)
             elements[i].~ReferencePointer();
@@ -745,13 +745,13 @@ struct Elem {
     NiRef ref;
 };
 struct Container {
-    uint64_t unk00;
-    Elem** items;
+    uint64_t pScrapHeap;
+    Elem** pBuffer;
     void BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_DestructItems(uint32_t startIdx, uint32_t count);
 };
 
 void Container::BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_DestructItems(uint32_t startIdx, uint32_t count) {
-    Elem** p = items + startIdx;
+    Elem** p = pBuffer + startIdx;
     for (uint32_t i = 0; i < count; ++i) {
         Elem* obj = p[i];
         if (obj) {
@@ -785,14 +785,14 @@ int32_t FloatToIntTruncate(float afFloat)
 
 // @f4 0x140109b50  bsresource/BSResourceEntryDB.h:1569
 namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Force {
-struct BSFixedString { void* p; ~BSFixedString() throw(); };
+struct BSFixedString { void* pData; ~BSFixedString() throw(); };
 void BSFixedString_ctor(BSFixedString*) throw();
-struct Info { bool flag; BSFixedString name; Info() throw() : flag(false) { BSFixedString_ctor(&name); } };
-struct Clip { char pad[0xc]; unsigned int flags; };
-struct Graph { void* BSResource_Streamer_PopMatchingEntry_BSShaderData(Clip*, Info*) throw(); };
+struct BSResource_EntryDBTraits_CArgs { bool UserArgs; BSFixedString NameText; BSResource_EntryDBTraits_CArgs() throw() : UserArgs(false) { BSFixedString_ctor(&NameText); } };
+struct Clip { char pad[0xc]; unsigned int Ctrl; };
+struct Graph { void* BSResource_Streamer_PopMatchingEntry_BSShaderData(Clip*, BSResource_EntryDBTraits_CArgs*) throw(); };
 struct Mgr {
     char pad[0x100]; Graph graph;
-    void BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB(Clip*, Info*, void*) throw();
+    void BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB(Clip*, BSResource_EntryDBTraits_CArgs*, void*) throw();
 };
 struct Caps {
     char pad[0x100]; Mgr mgr;
@@ -801,14 +801,14 @@ struct Caps {
 int Caps::BSResource_EntryDB_BSMaterialDB_DBTraits_Force(Clip* const& arHandle) {
     Clip* pentry = arHandle;
     int result = 0;
-    unsigned int state = pentry->flags & 0x70000000;
+    unsigned int state = pentry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
         Mgr* m = &mgr;
         {
-            Info info;
+            BSResource_EntryDBTraits_CArgs info;
             if (m->graph.BSResource_Streamer_PopMatchingEntry_BSShaderData(pentry, &info)) m->BSResource_EntryDBBase_LoadEntryFromQueue_BSMaterialDB(pentry, &info, 0);
         }
-        state = pentry->flags & 0x70000000;
+        state = pentry->Ctrl & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000) result = 1;
     }
     return result;
@@ -884,23 +884,23 @@ unsigned char TESObjectCELL_GetShowSky(FlagWordOwner* owner)
 // @f4 0x140109f60  gamebryo/corelibs/nimain/NiTArray.inl:53
 struct WordField {
     void* unk00;      // 0x00
-    void* unk08;      // 0x08
-    uint16_t unk10;   // 0x10
-    uint16_t word12;  // 0x12
+    void* m_pBase;      // 0x08
+    uint16_t m_usMaxSize;   // 0x10
+    uint16_t m_usSize;  // 0x12
 };
 
 uint16_t NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_GetSize(WordField* self)
 {
-    return self->word12;
+    return self->m_usSize;
 }
 
 // @f4 0x140109f70  shared/fileio/TES.h:487
 struct Obj {
     char m_pad_0x0[0x98];
-    void* m_value;
+    void* pSky;
 };
 
-void* TES_GetSky(Obj* self) { return self->m_value; }
+void* TES_GetSky(Obj* self) { return self->pSky; }
 
 // @f4 0x140109f80  bscore/bstintrusiverbtree.h:381
 extern "C" void* BSTIntrusiveRBTree_Iterate_BSShaderData(void* self);
@@ -910,28 +910,28 @@ void* BSTIntrusiveRBTree_GetSuccessor_BSShaderData(void* apNode) { return BSTInt
 // @f4 0x140109f90  shared/sky/Sky.h:450
 struct Object {
     uint8_t pad0[0x80];
-    void* field;
+    void* pSun;
 };
 
 void* Sky_GetSun(Object* obj)
 {
-    return obj->field;
+    return obj->pSun;
 }
 
 // @f4 0x140109fa0  shared/sky/Sun.h:101
 struct UnkObject {
     uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint8_t unk38;
+    uint64_t spRoot;
+    uint64_t spSunBaseNode;
+    uint64_t spSunGlareNode;
+    uint64_t spSunBase;
+    uint64_t spSunQuery;
+    uint64_t spSunGlare;
+    void* spLight;
 };
 
 void* Sun_GetSunLight(UnkObject* self) {
-    return &self->unk38;
+    return &self->spLight;
 }
 
 // @f4 0x140109fb0  game/savegame/BGSSaveLoadGame.h:180
@@ -960,11 +960,11 @@ float BSShaderManager_GetTimer(int32_t iDelta)
 struct Record
 {
     unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned int flags;
+    unsigned __int64 SourceFiles;
+    unsigned int iFormFlags;
 };
 unsigned char TESObjectCELL_GetTransitionCell(const Record* record)
 {
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 4);
+    unsigned char bits = static_cast<unsigned char>(record->iFormFlags >> 4);
     return static_cast<unsigned char>(bits & 0x1ULL);
 }

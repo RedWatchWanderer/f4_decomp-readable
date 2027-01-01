@@ -387,7 +387,7 @@ const hknpMaterial* bhkPhysicsSystem_GetMaterialCinfo(bhkPhysicsSystem* apSystem
 class CFilter
 {
 public:
-    unsigned int filter;   // the low 7 bits hold the collision layer
+    unsigned int uiFilter;   // the low 7 bits hold the collision layer
 };
 
 
@@ -499,7 +499,7 @@ public:
 
     void* m_kName;                                   // 0x10
     NiTimeController* m_spControllers;                           // 0x18
-    NiExtraDataContainer* m_pExtra;                                  // 0x20
+    NiExtraDataContainer* pExtra;                                  // 0x20
     NiAVObject* m_pkParent;                          // 0x28
     NiTransform m_kLocal;                            // 0x30
     NiTransform m_kWorld;                            // 0x70
@@ -507,8 +507,8 @@ public:
     NiTransform m_kPreviousWorld;                    // 0xC0
     NiPointer<NiCollisionObject> m_spCollisionObject;   // 0x100
     hkUint64 m_uFlags;                               // 0x108
-    hkUint64 m_uiUserData;                           // 0x110
-    float m_fFadeAmount;                             // 0x118
+    hkUint64 uiUserData;                           // 0x110
+    float fFadeAmount;                             // 0x118
 };
 
 class NiNode : public NiAVObject
@@ -572,10 +572,10 @@ class lambda_0b16fda26ca05d3ba1c840cc36a7c1e8
 public:
     BSVisit::BSVisitControl operator()(bhkNPCollisionObject* apColObj) const;
 
-    bool& bMergeStatics;
-    BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>& NodeA;
-    BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>& StaticColObjA;
-    BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>& LayerA;
+    bool& abMergeShapes;
+    BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>& havoklist;
+    BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>& staticObjMergeListA;
+    BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>& collisionLayersA;
 };
 
 // src: PC_PDB_2019 0x1402ff8e0
@@ -586,23 +586,23 @@ BSVisit::BSVisitControl lambda_0b16fda26ca05d3ba1c840cc36a7c1e8::operator()(bhkN
         const hknpBodyCinfo* pBodyInfo = bhkPhysicsSystem_GetBodyCinfo(apColObj->spSystem, apColObj->uiSystemBodyIdx);
         hknpMaterial defaultPhysicsStaticMaterial;
         defaultPhysicsStaticMaterial.m_restitution.setReal<true>(0.4f);
-        if (bMergeSCOLHavokShapes_uValue_str && bMergeStatics && apColObj->IsBodyStatic() && !apColObj->IsTrigger() &&
+        if (bMergeSCOLHavokShapes_uValue_str && abMergeShapes && apColObj->IsBodyStatic() && !apColObj->IsTrigger() &&
             !apColObj->spSystem->GetNumMotionCinfo() &&
             defaultPhysicsStaticMaterial == *bhkPhysicsSystem_GetMaterialCinfo(apColObj->spSystem, pBodyInfo->m_materialId))
         {
-            StaticColObjA.Add(apColObj);
+            staticObjMergeListA.Add(apColObj);
             CFilter colInfo = apColObj->GetCollisionFilterInfo();
             bool bFound = false;
-            BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::Page* pPage = LayerA.pHead;
-            COL_LAYER* pPos = LayerA.pBegin;
+            BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::Page* pPage = collisionLayersA.pHead;
+            COL_LAYER* pPos = collisionLayersA.pBegin;
             COL_LAYER* pPageEnd = pPage->Items + 32;
             BSContainer::ForEachResult eResult = BSContainer::FOR_EACH_CONTINUE;
-            for (unsigned int uiCount = LayerA.uiSize; uiCount; )
+            for (unsigned int uiCount = collisionLayersA.uiSize; uiCount; )
             {
                 --uiCount;
                 if (eResult != BSContainer::FOR_EACH_CONTINUE)
                     break;
-                if (*pPos == static_cast<COL_LAYER>(colInfo.filter & 0x7F))
+                if (*pPos == static_cast<COL_LAYER>(colInfo.uiFilter & 0x7F))
                 {
                     bFound = true;
                     eResult = BSContainer::FOR_EACH_STOP;
@@ -622,7 +622,7 @@ BSVisit::BSVisitControl lambda_0b16fda26ca05d3ba1c840cc36a7c1e8::operator()(bhkN
                 }
             }
             if (!bFound)
-                LayerA.Add(static_cast<COL_LAYER>(colInfo.filter & 0x7F));
+                collisionLayersA.Add(static_cast<COL_LAYER>(colInfo.uiFilter & 0x7F));
         }
         else
         {
@@ -634,7 +634,7 @@ BSVisit::BSVisitControl lambda_0b16fda26ca05d3ba1c840cc36a7c1e8::operator()(bhkN
             spNode->m_kLocal.m_Translate = pSceneObject->m_kWorld.m_Translate;
             spNode->m_kLocal.m_Rotate = pSceneObject->m_kWorld.m_Rotate;
             spNode->m_kLocal.m_fScale = fabsf(pSceneObject->m_kWorld.m_fScale);
-            NodeA.Add(spNode);
+            havoklist.Add(spNode);
         }
     }
     return BSVisit::BS_VISIT_CONTINUE;
@@ -696,7 +696,7 @@ class bhkNPCollisionObject : public NiCollisionObject {
 public:
     const hknpShape* GetShape() const;
 
-    unsigned short usFlags;              // 18
+    unsigned short m_uFlags;              // 18
     bhkPhysicsSystem* spSystem;         // 20
     unsigned int uiSystemBodyIdx;       // 28
 };
@@ -715,7 +715,7 @@ struct NiPoint4 {
 };
 
 struct NiMatrix3 {
-    NiPoint4 entry[3];
+    NiPoint4 m_pEntry[3];
 };
 
 struct NiTransform {
@@ -780,9 +780,9 @@ int CombineLambda::BGSStaticCollection_lambda_2e21cd35_operator_call(bhkNPCollis
         kCinfo = *apColObj->spSystem->bhkPhysicsSystem_GetBodyCinfo(apColObj->uiSystemBodyIdx);
         const NiTransform& kWorld = apColObj->m_pSceneObject->m_kWorld;
         hkTransformf bodyTransfWS;
-        bodyTransfWS.getRotation().getColumn<0>().m_quad = _mm_and_ps(*reinterpret_cast<const __m128*>(&kWorld.m_Rotate.entry[0]), DirectX::g_XMMask3);
-        bodyTransfWS.getRotation().getColumn<1>().m_quad = _mm_and_ps(*reinterpret_cast<const __m128*>(&kWorld.m_Rotate.entry[1]), DirectX::g_XMMask3);
-        bodyTransfWS.getRotation().getColumn<2>().m_quad = _mm_and_ps(*reinterpret_cast<const __m128*>(&kWorld.m_Rotate.entry[2]), DirectX::g_XMMask3);
+        bodyTransfWS.getRotation().getColumn<0>().m_quad = _mm_and_ps(*reinterpret_cast<const __m128*>(&kWorld.m_Rotate.m_pEntry[0]), DirectX::g_XMMask3);
+        bodyTransfWS.getRotation().getColumn<1>().m_quad = _mm_and_ps(*reinterpret_cast<const __m128*>(&kWorld.m_Rotate.m_pEntry[1]), DirectX::g_XMMask3);
+        bodyTransfWS.getRotation().getColumn<2>().m_quad = _mm_and_ps(*reinterpret_cast<const __m128*>(&kWorld.m_Rotate.m_pEntry[2]), DirectX::g_XMMask3);
         bodyTransfWS.getTranslation().m_quad = DirectX::XMVectorOrInt(_mm_mul_ps(*reinterpret_cast<const __m128*>(&kWorld.m_Translate), vBS2HkScaleSC_BGSStaticCollection), DirectX::g_XMIdentityR3);
         kCinfo.m_position = bodyTransfWS.getTranslation();
         kCinfo.m_orientation.set(bodyTransfWS.getRotation());

@@ -79,8 +79,8 @@ public:
 struct hkbSyncVariableSetup;
 extern void BindingInfo_prepare(void *self, const hkbSyncVariableSetup &currentVariableSetup);
 struct BindingInfo : public hkReferencedObject {
-  hkbSyncVariableSetup m_variableSetup;
-  hkbVariableBindingSet m_bindingSet;
+  hkbSyncVariableSetup m_patchedVariableSetup;
+  hkbVariableBindingSet m_patchedBindingSet;
 };
 
 class hkbTransitionEffect : public hkbBindable {
@@ -99,8 +99,8 @@ hkBool32 hkbTransitionEffect::copyVariablesToMembers(
   BindingInfo *info = m_patchedBindingInfo;
   if (info) {
     BindingInfo_prepare(info, syncVariableSetup);
-    return copyVariablesToMembersInternal(this, info->m_variableSetup,
-                                          info->m_bindingSet, rootBehavior,
+    return copyVariablesToMembersInternal(this, info->m_patchedVariableSetup,
+                                          info->m_patchedBindingSet, rootBehavior,
                                           reverse);
   }
   if (m_variableBindingSet) {
@@ -129,21 +129,21 @@ public:
 
     __forceinline void initMemberOffsets(hkbBindable* bindable)
     {
-        if (!m_memberOffsetsInitialized)
+        if (!m_initializedOffsets)
         {
             const int n = m_bindings.getSize();
             for (int i = 0; i < n; ++i)
             {
                 initMemberOffsetsInternal(m_bindings[i], bindable);
             }
-            m_memberOffsetsInitialized = true;
+            m_initializedOffsets = true;
         }
     }
 
     hkArray<Binding> m_bindings;
     int m_indexOfBindingToEnable;
     hkBool m_hasOutputBinding;
-    hkBool m_memberOffsetsInitialized;
+    hkBool m_initializedOffsets;
 
 private:
     void initMemberOffsetsInternal(Binding& binding, hkbBindable* bindable);
@@ -172,7 +172,7 @@ class hkbTransitionEffect : public hkbBindable
 public:
     virtual void copyVariableToEnable(hkbSyncVariableSetup& syncVariableSetup, hkbBehaviorGraph& rootBehavior);
     char m_pad[0x90 - 0x18];
-    BindingInfo* m_bindingInfo;
+    BindingInfo* m_patchedBindingInfo;
 };
 
 static __forceinline void copyVariableToEnableInternal(hkbBindable* bindable, hkbSyncVariableSetup& syncVariableSetup, hkbVariableBindingSet& variableBindingSet, hkbBehaviorGraph& rootBehavior)
@@ -187,7 +187,7 @@ static __forceinline void copyVariableToEnableInternal(hkbBindable* bindable, hk
 // src: PC_PDB_2019 0x1419bdd70
 void hkbTransitionEffect::copyVariableToEnable(hkbSyncVariableSetup& syncVariableSetup, hkbBehaviorGraph& rootBehavior)
 {
-    BindingInfo* info = m_bindingInfo;
+    BindingInfo* info = m_patchedBindingInfo;
     if (info)
     {
         info->prepare(syncVariableSetup);
@@ -230,7 +230,7 @@ public:
 class hkbCharacter {
 public:
     uint8_t m_unk00[0x80];
-    hkbBehaviorGraph* m_rootBehavior;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 class hkbContext {
@@ -268,10 +268,10 @@ hkbTransitionEffect::SelfTransitionMode hkbTransitionEffect::computeSelfTransiti
         }
     }
     if (context.isActive(toGenerator)) {
-        hkbBehaviorGraph* rootBeh = context.m_behavior ? context.m_behavior : context.m_character->m_rootBehavior;
+        hkbBehaviorGraph* rootBeh = context.m_behavior ? context.m_behavior : context.m_character->m_behaviorGraph;
         if (rootBeh->getNodeClone(toGenerator)->m_syncInfo) {
             if (m_selfTransitionMode == hkbTransitionEffect::SELF_TRANSITION_MODE_CONTINUE_IF_CYCLIC_BLEND_IF_ACYCLIC) {
-                hkbBehaviorGraph* beh = context.m_behavior ? context.m_behavior : context.m_character->m_rootBehavior;
+                hkbBehaviorGraph* beh = context.m_behavior ? context.m_behavior : context.m_character->m_behaviorGraph;
                 hkbGeneratorSyncInfo* sync = (toGenerator->m_type >= 0x30 && toGenerator->m_type <= 0x3f)
                     ? toGenerator->m_syncInfo
                     : beh->getNodeClone(toGenerator)->m_syncInfo;
@@ -535,45 +535,45 @@ struct Owner
     void SetDescription(const Description& description);
 
     char unk00[0x10];
-    Description description;   // 10
+    Description m_patchedVariableSetup;   // 10
     char unk60[0x88 - 0x60];
-    void* first;            // 88
+    void* m_variableIdMap_m_data;            // 88
     char unk90[0x98 - 0x90];
-    void* second;           // 98
+    void* m_characterPropertyIdMap_m_data;           // 98
     char unka0[0xa8 - 0xa0];
-    void* third;            // a8
-    uint32_t firstCount;    // b0
-    void* fourth;           // b8
-    uint32_t secondCount;   // c0
+    void* m_variableInfos_m_data;            // a8
+    uint32_t m_variableInfos_m_size;    // b0
+    void* m_characterPropertyInfos_m_data;           // b8
+    uint32_t m_characterPropertyInfos_m_size;   // c0
 };
 
 void Owner::SetDescription(const Description& newDescription)
 {
-    description = newDescription;
-    description.first = first;
-    description.second = second;
-    description.third = third;
-    description.firstCount = firstCount;
-    description.fourth = fourth;
-    description.secondCount = secondCount;
+    m_patchedVariableSetup = newDescription;
+    m_patchedVariableSetup.first = m_variableIdMap_m_data;
+    m_patchedVariableSetup.second = m_characterPropertyIdMap_m_data;
+    m_patchedVariableSetup.third = m_variableInfos_m_data;
+    m_patchedVariableSetup.firstCount = m_variableInfos_m_size;
+    m_patchedVariableSetup.fourth = m_characterPropertyInfos_m_data;
+    m_patchedVariableSetup.secondCount = m_characterPropertyInfos_m_size;
 }
 
 // @f4 0x1419be530  Havok/common/base/container/array/hkarray.h:308
 namespace ns_hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkbTransitionEffect {
-struct TargetStruct
+struct hkArray_hkbVariableBindingSet_Binding
 {
     uint32_t unk00;
     uint32_t unk04;
-    int32_t unk08;
-    uint32_t unk0c;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-extern "C" TargetStruct* hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkbTransitionEffect(TargetStruct* self)
+extern "C" hkArray_hkbVariableBindingSet_Binding* hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAllocator_ctor_hkbTransitionEffect(hkArray_hkbVariableBindingSet_Binding* self)
 {
     self->unk00 = 0;
     self->unk04 = 0;
-    self->unk08 = 0;
-    self->unk0c = static_cast<int32_t>(0x80000000);
+    self->m_size = 0;
+    self->m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 
     return self;
 }
@@ -581,20 +581,20 @@ extern "C" TargetStruct* hkArray_hkbVariableBindingSet_Binding_hkContainerHeapAl
 
 // @f4 0x1419be550  Havok/common/base/container/array/hkarray.inl:114
 namespace ns_hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkbTransitionEffect {
-struct TargetStruct
+struct hkArrayBase_hkbVariableBindingSet_Binding
 {
     uint32_t unk00;
     uint32_t unk04;
-    int32_t unk08;
-    uint32_t unk0c;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-extern "C" TargetStruct* hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkbTransitionEffect(TargetStruct* self)
+extern "C" hkArrayBase_hkbVariableBindingSet_Binding* hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkbTransitionEffect(hkArrayBase_hkbVariableBindingSet_Binding* self)
 {
     self->unk00 = 0;
     self->unk04 = 0;
-    self->unk08 = 0;
-    self->unk0c = static_cast<int32_t>(0x80000000);
+    self->m_size = 0;
+    self->m_capacityAndFlags = static_cast<int32_t>(0x80000000);
 
     return self;
 }
@@ -602,7 +602,7 @@ extern "C" TargetStruct* hkArrayBase_hkbVariableBindingSet_Binding_ctor_hkbTrans
 
 // @f4 0x1419be570
 namespace ns_BindingInfo_ctor {
-extern void* BindingInfo_vftable[];extern void* hkbVariableBindingSet_vftable[];struct Array{void* data;unsigned count,capacity;void Init(){data=0;count=0;capacity=0x80000000u;}};struct BasePart{void* vtable;unsigned flags,field0c;void Init(){flags=0xffff0001;vtable=hkbVariableBindingSet_vftable;}};struct BindingInfo{void* vtable;unsigned flags08,field0c;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;BasePart part;Array first;int field80;unsigned short field84,field86;Array second,third,fourth,fifth;BindingInfo* BindingInfo_ctor();};BindingInfo* BindingInfo::BindingInfo_ctor(){flags08=0xffff0001;vtable=BindingInfo_vftable;part.Init();first.Init();field80=-1;field84=0;second.Init();third.Init();fourth.Init();fifth.Init();return this;}
+extern void* BindingInfo_vftable[];extern void* hkbVariableBindingSet_vftable[];struct Array{void* m_data;unsigned m_size,m_capacityAndFlags;void Init(){m_data=0;m_size=0;m_capacityAndFlags=0x80000000u;}};struct hkbVariableBindingSet{void* vtable;unsigned m_memSizeAndRefCount,field0c;void Init(){m_memSizeAndRefCount=0xffff0001;vtable=hkbVariableBindingSet_vftable;}};struct BindingInfo{void* vtable;unsigned m_memSizeAndRefCount,field0c;void* m_patchedVariableSetup_m_variableValues;void* m_patchedVariableSetup_m_characterPropertyValues;void* m_patchedVariableSetup_m_variableIdMap;void* m_patchedVariableSetup_m_characterPropertyIdMap;void* m_patchedVariableSetup_m_variableInfos;void* m_patchedVariableSetup_m_characterPropertyInfos;void* m_patchedVariableSetup_m_variableBounds;void* field48;void* field50;void* field58;hkbVariableBindingSet part;Array m_patchedBindingSet_m_bindings;int m_patchedBindingSet_m_indexOfBindingToEnable;unsigned short field84,field86;Array m_variableIdMap,m_characterPropertyIdMap,m_variableInfos,m_characterPropertyInfos;BindingInfo* BindingInfo_ctor();};BindingInfo* BindingInfo::BindingInfo_ctor(){m_memSizeAndRefCount=0xffff0001;vtable=BindingInfo_vftable;part.Init();m_patchedBindingSet_m_bindings.Init();m_patchedBindingSet_m_indexOfBindingToEnable=-1;field84=0;m_variableIdMap.Init();m_characterPropertyIdMap.Init();m_variableInfos.Init();m_characterPropertyInfos.Init();return this;}
 }   // namespace ns_BindingInfo_ctor
 
 // @f4 0x1419be610  Havok/behavior/behavior/variables/hkbVariableBindingSet.inl:13
@@ -643,10 +643,10 @@ struct AllocatorVtable {void* slots[4];void (*FreeArray)(ArrayAllocator*,void*,u
 struct ArrayAllocator {AllocatorVtable* vtable;void FreeArray(void* data,unsigned size){vtable->FreeArray(this,data,size);}};
 extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
 extern void* hkBaseObject_vftable[];
-struct ArrayStorage {void* data;int count;unsigned capacity;void release(unsigned elementSize){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(data,(cap&0x3fffffffu)*elementSize);data=0;capacity=0x80000000u;}};
+struct ArrayStorage {void* m_data;int m_size;unsigned m_capacityAndFlags;void release(unsigned elementSize){unsigned cap=m_capacityAndFlags;m_size=0;if((cap&0x80000000u)==0)hkContainerHeapAllocator_s_alloc.FreeArray(m_data,(cap&0x3fffffffu)*elementSize);m_data=0;m_capacityAndFlags=0x80000000u;}};
 struct BaseStorage {unsigned char storage[0x28];void hkbVariableBindingSet_dtor();};
-struct BindingInfo {void** vtable;unsigned char prefix[0x58];BaseStorage base;ArrayStorage d,c,b,a;void BindingInfo_dtor();};
-void BindingInfo::BindingInfo_dtor(){a.release(6);b.release(6);c.release(4);d.release(4);base.hkbVariableBindingSet_dtor();vtable=hkBaseObject_vftable;}
+struct BindingInfo {void** vtable;unsigned char prefix[0x58];BaseStorage m_patchedBindingSet;ArrayStorage m_variableIdMap,m_characterPropertyIdMap,m_variableInfos,m_characterPropertyInfos;void BindingInfo_dtor();};
+void BindingInfo::BindingInfo_dtor(){m_characterPropertyInfos.release(6);m_variableInfos.release(6);m_characterPropertyIdMap.release(4);m_variableIdMap.release(4);m_patchedBindingSet.hkbVariableBindingSet_dtor();vtable=hkBaseObject_vftable;}
 }   // namespace ns_BindingInfo_dtor
 
 // @f4 0x1419be790  Havok/behavior/behavior/transitioneffect/hkbTransitionEffect.cpp:28

@@ -6,19 +6,19 @@
 namespace ns_BSTValueEventSource_CurrentRadsDisplayMagnitude_SetValueIfDifferent {
 template <class T>
 struct BSTValueOptional {
-    bool operator==(const T& a_value) const { return hasValue && value == a_value; }
+    bool operator==(const T& a_value) const { return hasValue && AlignedBuffer == a_value; }
     BSTValueOptional& operator=(const T& a_value)
     {
         if (hasValue) {
-            value = a_value;
+            AlignedBuffer = a_value;
         } else {
-            value = a_value;
+            AlignedBuffer = a_value;
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -31,8 +31,8 @@ public:
     bool SetValueIfDifferent(const float& arValue);
 
     uint64_t unk00;
-    BSTValueOptional<float> value;   // +0x08
-    BSSpinLock lock;                 // +0x10
+    BSTValueOptional<float> OptionalValue;   // +0x08
+    BSSpinLock DataLock;                 // +0x10
 };
 
 // src: PC_PDB_2019 0x140ab0bb0
@@ -40,10 +40,10 @@ public:
 template <>
 bool BSTValueEventSource<CurrentRadsDisplayMagnitude>::SetValueIfDifferent(const float& arValue)
 {
-    BSAutoLock<BSSpinLock> guard(lock);
-    const bool changed = !(value == arValue);
+    BSAutoLock<BSSpinLock> guard(DataLock);
+    const bool changed = !(OptionalValue == arValue);
     if (changed & changed) {
-        value = arValue;
+        OptionalValue = arValue;
         BroadcastEvent();
     }
     return changed;
@@ -54,19 +54,19 @@ bool BSTValueEventSource<CurrentRadsDisplayMagnitude>::SetValueIfDifferent(const
 namespace ns_BSTValueEventSource_CurrentRadsPercentOfLethal_SetValueIfDifferent {
 template <class T>
 struct BSTValueOptional {
-    bool operator==(const T& a_value) const { return hasValue && value == a_value; }
+    bool operator==(const T& a_value) const { return hasValue && AlignedBuffer == a_value; }
     BSTValueOptional& operator=(const T& a_value)
     {
         if (hasValue) {
-            value = a_value;
+            AlignedBuffer = a_value;
         } else {
-            value = a_value;
+            AlignedBuffer = a_value;
             hasValue = true;
         }
         return *this;
     }
 
-    T value;
+    T AlignedBuffer;
     bool hasValue;
 };
 
@@ -79,8 +79,8 @@ public:
     bool SetValueIfDifferent(const float& arValue);
 
     uint64_t unk00;
-    BSTValueOptional<float> value;   // +0x08
-    BSSpinLock lock;                 // +0x10
+    BSTValueOptional<float> OptionalValue;   // +0x08
+    BSSpinLock DataLock;                 // +0x10
 };
 
 // src: PC_PDB_2019 0x140ab0c60
@@ -88,10 +88,10 @@ public:
 template <>
 bool BSTValueEventSource<CurrentRadsPercentOfLethal>::SetValueIfDifferent(const float& arValue)
 {
-    BSAutoLock<BSSpinLock> guard(lock);
-    const bool changed = !(value == arValue);
+    BSAutoLock<BSSpinLock> guard(DataLock);
+    const bool changed = !(OptionalValue == arValue);
     if (changed & changed) {
-        value = arValue;
+        OptionalValue = arValue;
         BroadcastEvent();
     }
     return changed;

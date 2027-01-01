@@ -40,7 +40,7 @@ class Instance
 public:
     void SetScales(const NiPoint3A* apScaleA, unsigned int auiSize);
     char pad00[0x38];
-    unsigned int uiBoneTransCount;   // +0x38 (BoneTransA size)
+    unsigned int BoneTransA_iSize;   // +0x38 (BoneTransA size)
     char pad3c[0x14];
     NiPoint3A* pScaleA;              // +0x50
 };
@@ -49,11 +49,11 @@ void Instance::SetScales(const NiPoint3A* apScaleA, unsigned int auiSize)
 {
     if (apScaleA)
     {
-        if (auiSize == uiBoneTransCount)
+        if (auiSize == BoneTransA_iSize)
         {
             if (!pScaleA)
-                pScaleA = new NiPoint3A[uiBoneTransCount];
-            for (unsigned int i = 0; i < uiBoneTransCount; ++i)
+                pScaleA = new NiPoint3A[BoneTransA_iSize];
+            for (unsigned int i = 0; i < BoneTransA_iSize; ++i)
                 pScaleA[i] = apScaleA[i];
         }
     }

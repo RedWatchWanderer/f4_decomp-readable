@@ -45,14 +45,14 @@ public:
     virtual void HasIDCode();
     virtual const BSFixedString* QUserEvent() const;
 
-    unsigned int device;            // 0x08
+    unsigned int eDevice;            // 0x08
     unsigned int _DeviceID;             // 0x0C
     void* unk10;                    // 0x10
     InputEvent* pNext;                    // 0x18
     unsigned int uiTimeCode;             // 0x20
     unsigned int eHandled;             // 0x24
     void* strUserEvent_pData;                    // 0x28
-    unsigned int id;                // 0x30
+    unsigned int iIDCode;                // 0x30
     unsigned int unk34;             // 0x34
 };
 

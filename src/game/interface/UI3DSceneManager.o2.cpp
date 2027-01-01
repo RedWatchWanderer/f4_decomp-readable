@@ -59,13 +59,13 @@ public:
     UI3DSceneManager();
     uint64_t sp3dInterfaceAccum_m_pObject;
     uint64_t spUICamera_m_pObject;
-    SpinLockInit lock20;
+    SpinLockInit ScenegraphLock;
     uint64_t pad28;
-    uint64_t arr30[8];
-    ArrWrap arr70;
+    uint64_t pSchemeParentNodesA[8];
+    ArrWrap LightingSchemes;
     uint64_t pad88;
-    ArrWrap arr90;
-    ArrWrap arrA8;
+    ArrWrap LightSchemeStackA;
+    ArrWrap ImageSpaceMods;
     uint8_t padC0[0x40];
     Sub100 sub100;
 
@@ -77,13 +77,13 @@ UI3DSceneManager::UI3DSceneManager()
     : SingletonBase()
     , sp3dInterfaceAccum_m_pObject(0)
     , spUICamera_m_pObject(0)
-    , lock20()
-    , arr70()
-    , arr90()
-    , arrA8()
+    , ScenegraphLock()
+    , LightingSchemes()
+    , LightSchemeStackA()
+    , ImageSpaceMods()
     , sub100()
 {
-    std::memset(arr30, 0, sizeof(arr30));
+    std::memset(pSchemeParentNodesA, 0, sizeof(pSchemeParentNodesA));
     InitLightingSchemes();
 }
 

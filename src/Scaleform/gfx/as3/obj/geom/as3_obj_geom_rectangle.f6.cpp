@@ -3540,11 +3540,11 @@ void Matrix3D::pointAt(const Value& result, Vector3D* pos, Vector3D* at, Vector3
 namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_positionGet_SPtr {
 namespace Scaleform {
 class StringDataPtr {
-    const char* pData;
+    const char* pStr;
     size_t Size;
 
 public:
-    template <size_t N> StringDataPtr(const char (&string)[N]) : pData(string), Size(N - 1) {}
+    template <size_t N> StringDataPtr(const char (&string)[N]) : pStr(string), Size(N - 1) {}
 };
 
 namespace GFx {
@@ -3605,11 +3605,11 @@ public:
 };
 class VM : public ASVM {
     char unidentifiedVMState[0x1a0];
-    VMAppDomain* pCurrentAppDomain;
+    VMAppDomain* CurrentDomain;
 
 public:
     Class* GetClass(const StringDataPtr& name, VMAppDomain& domain);
-    VMAppDomain& GetCurrentAppDomain() const { return *pCurrentAppDomain; }
+    VMAppDomain& GetCurrentAppDomain() const { return *CurrentDomain; }
 };
 
 namespace InstanceTraits {

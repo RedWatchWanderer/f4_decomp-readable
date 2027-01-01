@@ -8,7 +8,7 @@
 // @f4 0x1416a5250  Havok/common/base/types/hkSignalSlots.cpp:81
 struct TaggedLink
 {
-    uintptr_t full;
+    uintptr_t m_slots;
 };
 
 struct Node
@@ -26,24 +26,24 @@ struct Container
 void hkSignal_unsubscribeAll(Container* obj, uintptr_t key)
 {
     TaggedLink* incoming = &obj->head;
-    Node* node = (Node*)(obj->head.full & ~(uintptr_t)3);
+    Node* node = (Node*)(obj->head.m_slots & ~(uintptr_t)3);
     if (node == 0)
         return;
 
     while (node != 0)
     {
-        uintptr_t link = node->link.full;
+        uintptr_t link = node->link.m_slots;
         Node* next = (Node*)(link & ~(uintptr_t)3);
         if (node->key == key)
         {
-            if ((obj->head.full & 3) != 0)
+            if ((obj->head.m_slots & 3) != 0)
             {
-                node->link.full = (link & ~(uintptr_t)2) | 1;
+                node->link.m_slots = (link & ~(uintptr_t)2) | 1;
                 incoming = &node->link;
             }
             else
             {
-                incoming->full = (uintptr_t)next | ((uint32_t)incoming->full & 3);
+                incoming->m_slots = (uintptr_t)next | ((uint32_t)incoming->m_slots & 3);
                 node->unk00(1);
             }
         }
@@ -130,24 +130,24 @@ struct NodeVTable {
 
 struct TaggedNode {
     NodeVTable* vtable;
-    uintptr_t next;
-    void* key;
+    uintptr_t m_next;
+    void* m_object;
 };
 
 struct TaggedList {
-    uintptr_t head;
+    uintptr_t m_slots;
 };
 
 TaggedNode* hkSignal_find(TaggedList* list, void* key, void* context, uint32_t flags)
 {
-    TaggedNode* node = (TaggedNode*)(list->head & ~(uintptr_t)3);
+    TaggedNode* node = (TaggedNode*)(list->m_slots & ~(uintptr_t)3);
     while (node != nullptr) {
-        if (node->key == key && (node->next & 3) == 0) {
+        if (node->m_object == key && (node->m_next & 3) == 0) {
             if (node->vtable->unk08(node, context, flags) != 0) {
                 return node;
             }
         }
-        node = (TaggedNode*)(node->next & ~(uintptr_t)3);
+        node = (TaggedNode*)(node->m_next & ~(uintptr_t)3);
     }
     return nullptr;
 }

@@ -58,14 +58,14 @@ public:
     virtual ~BSLimbCycleModifier();
 
     hkbBoneIndexArray* m_limbBoneIndexA_m_pntr;                             // 58
-    hkbEventProperty startEvent;    // 60
-    hkbEventProperty middleEvent;   // 70
-    hkbEventProperty endEvent;      // 80
-    hkArray<float> cycles;         // 90
-    uint16_t flags;                // a0
+    hkbEventProperty m_EventCycleLeft;    // 60
+    hkbEventProperty m_EventCycleRight;   // 70
+    hkbEventProperty m_EventCycleReset;      // 80
+    hkArray<float> m_boneChainIndexA;         // 90
+    uint16_t m_iFrontIndex;                // a0
 };
 
-BSLimbCycleModifier::BSLimbCycleModifier() : hkbModifier(0x7f), m_limbBoneIndexA_m_pntr(0), flags(0)
+BSLimbCycleModifier::BSLimbCycleModifier() : hkbModifier(0x7f), m_limbBoneIndexA_m_pntr(0), m_iFrontIndex(0)
 {
 }
 }   // namespace ns_BSLimbCycleModifier_ctor
@@ -130,15 +130,15 @@ public:
     virtual ~BSLimbCycleModifier();
 
     hkbBoneIndexArray* m_limbBoneIndexA_m_pntr;                             // 58
-    hkbEventProperty startEvent;    // 60
-    hkbEventProperty middleEvent;   // 70
-    hkbEventProperty endEvent;      // 80
-    LocalHkArray<float> cycles;          // 90
-    uint16_t flags;                          // a0
+    hkbEventProperty m_EventCycleLeft;    // 60
+    hkbEventProperty m_EventCycleRight;   // 70
+    hkbEventProperty m_EventCycleReset;      // 80
+    LocalHkArray<float> m_boneChainIndexA;          // 90
+    uint16_t m_iFrontIndex;                          // a0
 };
 
 BSLimbCycleModifier::BSLimbCycleModifier(hkFinishLoadedObjectFlag flag)
-    : hkbModifier(flag), startEvent(flag), middleEvent(flag), endEvent(flag), flags(0)
+    : hkbModifier(flag), m_EventCycleLeft(flag), m_EventCycleRight(flag), m_EventCycleReset(flag), m_iFrontIndex(0)
 {
     if (flag.m_finishing)
         m_type = 0x7f;
@@ -149,14 +149,14 @@ BSLimbCycleModifier::BSLimbCycleModifier(hkFinishLoadedObjectFlag flag)
 namespace ns_BSLimbCycleModifier_handleEvent {
 // src: modding community (hkbEvent: the event id first)
 struct hkbEvent {
-    int32_t id;
+    int32_t m_id;
 };
 
 // src: modding community (hkbEventProperty: an event id and its payload, 16 bytes)
 struct hkbEventProperty {
-    int32_t id;
+    int32_t m_id;
     int32_t unk04;
-    hkbEventPayload* payload;
+    hkbEventPayload* m_payload;
 };
 
 // src: reasoned layout. The behavior context field the handlers flag.
@@ -172,7 +172,7 @@ struct hkbContext {
     hkbSharedEventQueue* m_sharedEventQueue;
     hkbGeneratorOutputListener* m_generatorOutputListener;
     hkbSyncVariableSetup* m_syncVariableSetup;
-    uint8_t flags;  // 40
+    uint8_t m_eventTriggeredTransition;  // 40
 };
 
 // src: reasoned layout. The limb list the modifier cycles through.
@@ -205,39 +205,39 @@ public:
     void* unk40;
     hkbNodeInfo* m_nodeInfo;
     void* unk50;
-    hkbBoneIndexArray* limbs;                    // 58
-    hkbEventProperty previousEvent;     // 60
-    hkbEventProperty nextEvent;         // 70
-    hkbEventProperty resetEvent;        // 80
+    hkbBoneIndexArray* m_limbBoneIndexA;                    // 58
+    hkbEventProperty m_EventCycleLeft;     // 60
+    hkbEventProperty m_EventCycleRight;         // 70
+    hkbEventProperty m_EventCycleReset;        // 80
     void* m_boneChainIndexA_m_data;
     void* unk98;
-    int16_t currentLimb;                // A0
+    int16_t m_iFrontIndex;                // A0
 };
 
 // src: modding community (hkbNode::handleEvent, slot 9) and RTTI. With more than one limb, the previous, next and
 // reset events step the current limb back, forward (both wrapping round) or to the first one.
 void handleEvent(BSLimbCycleModifier* modifier, hkbContext& arContext, const hkbEvent& aEvent)
 {
-    if (modifier->limbs && modifier->limbs->m_boneIndices_m_size > 1) {
-        int32_t id = aEvent.id;
-        if (id == modifier->previousEvent.id) {
-            arContext.flags |= hkbContextConstants_cEventChangedNodeStateFlagC;
-            int32_t limb = modifier->currentLimb - 1;
+    if (modifier->m_limbBoneIndexA && modifier->m_limbBoneIndexA->m_boneIndices_m_size > 1) {
+        int32_t id = aEvent.m_id;
+        if (id == modifier->m_EventCycleLeft.m_id) {
+            arContext.m_eventTriggeredTransition |= hkbContextConstants_cEventChangedNodeStateFlagC;
+            int32_t limb = modifier->m_iFrontIndex - 1;
             if (limb < 0) {
-                limb = (int16_t)modifier->limbs->m_boneIndices_m_size - 1;
+                limb = (int16_t)modifier->m_limbBoneIndexA->m_boneIndices_m_size - 1;
             }
-            modifier->currentLimb = (int16_t)limb;
-        } else if (id == modifier->nextEvent.id) {
-            arContext.flags |= hkbContextConstants_cEventChangedNodeStateFlagC;
-            int32_t limb = modifier->currentLimb + 1;
+            modifier->m_iFrontIndex = (int16_t)limb;
+        } else if (id == modifier->m_EventCycleRight.m_id) {
+            arContext.m_eventTriggeredTransition |= hkbContextConstants_cEventChangedNodeStateFlagC;
+            int32_t limb = modifier->m_iFrontIndex + 1;
             int32_t next = 0;
-            if (limb < modifier->limbs->m_boneIndices_m_size) {
+            if (limb < modifier->m_limbBoneIndexA->m_boneIndices_m_size) {
                 next = limb;
             }
-            modifier->currentLimb = (int16_t)next;
-        } else if (id == modifier->resetEvent.id) {
-            arContext.flags |= hkbContextConstants_cEventChangedNodeStateFlagC;
-            modifier->currentLimb = 0;
+            modifier->m_iFrontIndex = (int16_t)next;
+        } else if (id == modifier->m_EventCycleReset.m_id) {
+            arContext.m_eventTriggeredTransition |= hkbContextConstants_cEventChangedNodeStateFlagC;
+            modifier->m_iFrontIndex = 0;
         }
     }
 }
@@ -398,7 +398,7 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkShortArray
+struct hkArray_short
 {
     enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
@@ -419,27 +419,27 @@ struct hkShortArray
     int m_capacityAndFlags;             // 0x0c
 };
 
-struct ArrayHolder
+struct hkArray_hkArray_short_hkContainerHeapAllocator
 {
     enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
     void hkArray_dtor_short();
 
-    hkShortArray* m_data;     // 0x00
+    hkArray_short* m_data;     // 0x00
     int m_size;                         // 0x08
     int m_capacityAndFlags;             // 0x0c
 };
 
-void ArrayHolder::hkArray_dtor_short()
+void hkArray_hkArray_short_hkContainerHeapAllocator::hkArray_dtor_short()
 {
-    hkShortArray* data = m_data;
+    hkArray_short* data = m_data;
     for (int i = m_size - 1; i >= 0; --i)
         data[i]._clearAndDeallocate();
     m_size = 0;
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
     {
         hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
-        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hkShortArray));
+        allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hkArray_short));
     }
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
@@ -479,24 +479,24 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, char* memory, int32_t bytes);
 
-struct SolverBuffer
+struct hkLocalArray_hkQsTransformf
 {
-    hkQsTransformf* blocks;
-    int32_t count;
-    int32_t capacityAndFlags;
-    hkQsTransformf* scratchBlocks;
-    int32_t scratchCount;
+    hkQsTransformf* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+    hkQsTransformf* m_localMemory;
+    int32_t m_initialCapacity;
 
     void hkLocalArray_hkQsTransformf_dtor();
 };
 
-void SolverBuffer::hkLocalArray_hkQsTransformf_dtor()
+void hkLocalArray_hkQsTransformf::hkLocalArray_hkQsTransformf_dtor()
 {
-    hkQsTransformf* scratch = scratchBlocks;
-    if (scratch == blocks)
-        count = 0;
+    hkQsTransformf* scratch = m_localMemory;
+    if (scratch == m_data)
+        m_size = 0;
 
-    const int32_t bytes = (scratchCount * static_cast<int32_t>(sizeof(hkQsTransformf)) + 127) & ~127;
+    const int32_t bytes = (m_initialCapacity * static_cast<int32_t>(sizeof(hkQsTransformf)) + 127) & ~127;
     hkLifoAllocator* allocator = static_cast<hkLifoAllocator*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     const int32_t alignedBytes = (bytes + 15) & ~15;
     char* memory = reinterpret_cast<char*>(scratch);
@@ -505,15 +505,15 @@ void SolverBuffer::hkLocalArray_hkQsTransformf_dtor()
     else
         hkLifoAllocator_slowBlockFree(allocator, memory, alignedBytes);
 
-    const int32_t capacity = capacityAndFlags;
-    count = 0;
+    const int32_t capacity = m_capacityAndFlags;
+    m_size = 0;
     if (capacity >= 0)
     {
         hkMemoryAllocator* heap = &hkContainerHeapAllocator_s_alloc;
-        heap->bufFree(blocks, (capacity & 0x3fffffff) * sizeof(hkQsTransformf));
+        heap->bufFree(m_data, (capacity & 0x3fffffff) * sizeof(hkQsTransformf));
     }
-    blocks = 0;
-    capacityAndFlags = INT32_MIN;
+    m_data = 0;
+    m_capacityAndFlags = INT32_MIN;
 }
 }   // namespace ns_hkLocalArray_hkQsTransformf_dtor
 
@@ -524,8 +524,8 @@ struct hkMemoryAllocator{virtual void slot0();virtual void blockAlloc();virtual 
 struct hkReferencedObject{virtual void slot0();virtual void slot1();virtual void getClassType();virtual void DeleteThis();union Count{long bits;struct{unsigned short references,size;}words;struct{unsigned references:16;unsigned size:16;}fields;}count;void RemoveReference(){if(count.words.size){long before,after;do{before=count.bits;Count next;next.bits=before;--next.fields.references;after=next.bits;}while(_InterlockedCompareExchange(&count.bits,after,before)!=before);if((unsigned short)after==0)DeleteThis();}}};
 struct RefPtr{hkReferencedObject* value;void Reset(){if(value)value->RemoveReference();value=0;}~RefPtr(){Reset();}};
 template<class T>struct Array{T* data;int count;unsigned capacity;void Clear(hkMemoryAllocator& allocator){unsigned cap=capacity;count=0;if((cap&0x80000000u)==0)allocator.bufFree(data,(cap&0x3fffffffu)*sizeof(T));data=0;capacity=0x80000000u;}};
-struct BSLimbCycleModifier{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;RefPtr reference58;void* field60;RefPtr reference68;void* field70;RefPtr reference78;void* field80;RefPtr reference88;Array<Array<unsigned short> > arrays;void hkbNode_dtor();void BSLimbCycleModifier_dtor();};
-void BSLimbCycleModifier::BSLimbCycleModifier_dtor(){Array<unsigned short>* data=arrays.data;for(int i=arrays.count-1;i>=0;--i)data[i].Clear(hkContainerHeapAllocator_s_alloc);arrays.Clear(hkContainerHeapAllocator_s_alloc);reference88.Reset();reference78.Reset();reference68.Reset();reference58.Reset();hkbNode_dtor();}
+struct BSLimbCycleModifier{void* field0;void* field8;void* m_variableBindingSet;void* m_cachedBindables_m_data;void* field20;void* field28;void* m_userData;void* m_name;void* field40;void* m_nodeInfo;void* field50;RefPtr m_limbBoneIndexA;void* field60;RefPtr m_EventCycleLeft_m_payload;void* field70;RefPtr m_EventCycleRight_m_payload;void* field80;RefPtr m_EventCycleReset_m_payload;Array<Array<unsigned short> > m_boneChainIndexA;void hkbNode_dtor();void BSLimbCycleModifier_dtor();};
+void BSLimbCycleModifier::BSLimbCycleModifier_dtor(){Array<unsigned short>* data=m_boneChainIndexA.data;for(int i=m_boneChainIndexA.count-1;i>=0;--i)data[i].Clear(hkContainerHeapAllocator_s_alloc);m_boneChainIndexA.Clear(hkContainerHeapAllocator_s_alloc);m_EventCycleReset_m_payload.Reset();m_EventCycleRight_m_payload.Reset();m_EventCycleLeft_m_payload.Reset();m_limbBoneIndexA.Reset();hkbNode_dtor();}
 }   // namespace ns_BSLimbCycleModifier_dtor
 
 // @f4 0x141f6a1e0  Havok/behavior/custom/modifier/bslimbcycle/BSLimbCycle.h:31
@@ -621,25 +621,25 @@ extern "C" void* imp_TlsGetValue;
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
-struct Cls {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
+struct hkArray_short {
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
 };
 
-extern "C" Cls* hkArray_short_hkContainerHeapAllocator_scalar_deleting_dtor(Cls* self, uint32_t flags)
+extern "C" hkArray_short* hkArray_short_hkContainerHeapAllocator_scalar_deleting_dtor(hkArray_short* self, uint32_t flags)
 {
-    uint32_t r8d = self->unk0c;
-    self->unk08 = 0;
+    uint32_t r8d = self->m_capacityAndFlags;
+    self->m_size = 0;
     if (static_cast<int32_t>(r8d) >= 0) {
-        void* rdx = self->unk00;
+        void* rdx = self->m_data;
         void** vtbl = *reinterpret_cast<void***>(&hkContainerHeapAllocator_s_alloc);
         r8d &= 0x3fffffffU;
         r8d += r8d;
         reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(rdx, r8d);
     }
-    self->unk00 = nullptr;
-    self->unk0c = 0x80000000U;
+    self->m_data = nullptr;
+    self->m_capacityAndFlags = 0x80000000U;
     if (flags & 1) {
         void* tls = reinterpret_cast<void*(*)(uint32_t)>(imp_TlsGetValue)(hkMemoryRouter_s_memoryRouter);
         void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
@@ -695,13 +695,13 @@ enum
 };
 
 // hkArray<hkInt16>: frees its buffer to the container heap when destroyed.
-struct Int16Array
+struct hkArray_short
 {
     int16_t* m_data;
     int m_size;              // 0x08
     int m_capacityAndFlags;  // 0x0c
 
-    ~Int16Array()
+    ~hkArray_short()
     {
         hkMemoryAllocator& allocator = hkContainerHeapAllocator_s_alloc;
         m_size = 0;
@@ -713,9 +713,9 @@ struct Int16Array
 };
 
 // hkArray<hkArray<hkInt16>> with an explicitly supplied allocator.
-struct Int16ArrayArray
+struct hkArrayBase_hkArray_short_hkContainerHeapAllocator
 {
-    Int16Array* m_data;
+    hkArray_short* m_data;
     int m_size;              // 0x08
     int m_capacityAndFlags;  // 0x0c
 
@@ -723,14 +723,14 @@ struct Int16ArrayArray
 };
 
 // Destroys every element (last first), then returns the buffer to allocator unless it is not owned.
-void Int16ArrayArray::hkArrayBase_hkArray_short_hkContainerHeapAllocator_clearAndDeallocate(hkMemoryAllocator& alloc)
+void hkArrayBase_hkArray_short_hkContainerHeapAllocator::hkArrayBase_hkArray_short_hkContainerHeapAllocator_clearAndDeallocate(hkMemoryAllocator& alloc)
 {
-    Int16Array* items = m_data;
+    hkArray_short* items = m_data;
     for (int i = m_size - 1; i >= 0; --i)
-        items[i].~Int16Array();
+        items[i].~hkArray_short();
     m_size = 0;
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(Int16Array));
+        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hkArray_short));
     m_data = 0;
     m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
 }
@@ -740,13 +740,13 @@ void Int16ArrayArray::hkArrayBase_hkArray_short_hkContainerHeapAllocator_clearAn
 namespace ns_hkArrayBase_hkArray_short_hkContainerHeapAllocator_reserve {
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
 
-struct hkArray16 {
+struct hkArrayBase_hkArray_short_hkContainerHeapAllocator {
     void* m_data;
     int32_t m_size;
     int32_t m_capacityAndFlags;
 };
 
-int32_t* hkArrayBase_hkArray_short_hkContainerHeapAllocator_reserve(hkArray16* self, int32_t* res, void* alloc, int n) {
+int32_t* hkArrayBase_hkArray_short_hkContainerHeapAllocator_reserve(hkArrayBase_hkArray_short_hkContainerHeapAllocator* self, int32_t* res, void* alloc, int n) {
     int cap = self->m_capacityAndFlags & 0x3fffffff;
     if (cap < n) {
         int cap2 = cap + cap;
@@ -903,7 +903,7 @@ public:
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
-struct hkShortArray
+struct hkArray_short
 {
     enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
 
@@ -924,17 +924,17 @@ struct hkShortArray
     int m_capacityAndFlags;             // 0x0c
 };
 
-struct ArrayHolder
+struct hkArrayBase_hkArray_short_hkContainerHeapAllocator
 {
-    hkShortArray* m_data;     // 0x00
+    hkArray_short* m_data;     // 0x00
     int m_size;                         // 0x08
 
     void hkArrayBase_hkArray_short_hkContainerHeapAllocator_clear();
 };
 
-void ArrayHolder::hkArrayBase_hkArray_short_hkContainerHeapAllocator_clear()
+void hkArrayBase_hkArray_short_hkContainerHeapAllocator::hkArrayBase_hkArray_short_hkContainerHeapAllocator_clear()
 {
-    hkShortArray* data = m_data;
+    hkArray_short* data = m_data;
     for (int i = m_size - 1; i >= 0; --i)
         data[i]._clearAndDeallocate();
     m_size = 0;

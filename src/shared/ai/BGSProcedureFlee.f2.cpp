@@ -50,7 +50,7 @@ public:
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceState[0xb8 - 0x30];
-  TESObjectCELL *parentCell;
+  TESObjectCELL *pParentCell;
   OBJ_REFR data;
   ObjectRefHandle GetHandle();
   TESWorldSpace *GetWorldSpace() const
@@ -202,7 +202,7 @@ NiPoint3 BGSProcedureFleeExecState::CalculateFleePointInterior(
       hTeleportDoor.iBits = 0;
       if (abusedoor && TESObjectREFR_GetRefPersists(apActor))
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->EnumReferencesCloseToPoint(
-            apActor->parentCell, apActor->data.Location, 4000.f,
+            apActor->pParentCell, apActor->data.Location, 4000.f,
             apActor->data.Location, 4000.f, EvaluateReferenceforTeleportDoor,
             reinterpret_cast<__int64>(apActor));
       pcombatActor = 0;
@@ -231,7 +231,7 @@ NiPoint3 BGSProcedureFleeExecState::CalculateFleePointInterior(
         }
         fleepoint = origin + distance * direction;
         NiPoint3 probe = fleepoint;
-        TESObjectCELL *pCell = apActor->parentCell;
+        TESObjectCELL *pCell = apActor->pParentCell;
         Pathing *pathing = BSTSingletonSDMBase_pinstanceS_Pathing;
         TESWorldSpace *world = apActor->GetWorldSpace();
         pathing->FindPointOnNavMesh(world, pCell, probe, 200.f, &fleepoint);
@@ -305,8 +305,8 @@ struct Reference {
   char form[0x20];
   RefObject handle;
   char referenceData[0xb8 - 0x30];
-  void *cell;
-  char transform[0x10];
+  void *pParentCell;
+  char data_Angle[0x10];
   NiPoint3 position;
   bool TESObjectREFR_GetRefPersists();
   const NiPoint3 &TESObjectREFR_GetLinkedDoorTeleportPosition();
@@ -330,7 +330,7 @@ struct IAIWorldLocation {
 };
 struct BGSProcedureFleeExecState {
   void *methods;
-  IAIWorldLocation *source;
+  IAIWorldLocation *pLocation;
   char queryState[0x10];
   NiPoint3 pFleePoint;
   char handleState[0x58 - 0x2c];
@@ -344,7 +344,7 @@ NiPoint3 &BGSProcedureFleeExecState::BGSProcedureFleeExecState_CalculateFleePoin
   if (bUseDynamicGoalLocation) {
     pcombatActor_BGSProcedureFlee = aptarget;
     if (abusedoor && apActor->TESObjectREFR_GetRefPersists())
-      TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apActor->cell, apActor->position, 4000.0f,
+      TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apActor->pParentCell, apActor->position, 4000.0f,
                     apActor->position, 4000.0f, BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor, apActor);
     pcombatActor_BGSProcedureFlee = 0;
     if (spstaticTeleportDoor_BGSProcedureFlee) {
@@ -366,7 +366,7 @@ NiPoint3 &BGSProcedureFleeExecState::BGSProcedureFleeExecState_CalculateFleePoin
       direction.unitize();
       result = direction * weight + apActor->position;
       NiPoint3 fleepoint = result;
-      void *cell = apActor->cell;
+      void *cell = apActor->pParentCell;
       void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
       void *world = apActor->TESObjectREFR_GetWorldSpace();
       Pathing_FindPointOnNavMesh(manager, world, cell, fleepoint, 200.0f, result);
@@ -374,7 +374,7 @@ NiPoint3 &BGSProcedureFleeExecState::BGSProcedureFleeExecState_CalculateFleePoin
         float weight = fFleeDistanceExterior_uValue_str;
         NiPoint3 reverse = aptarget->position - apActor->position;
         reverse.unitize();
-        void *cell = apActor->cell;
+        void *cell = apActor->pParentCell;
         result = reverse * weight + apActor->position;
         void *manager = BSTSingletonSDMBase_pinstanceS_Pathing;
         fleepoint = result;
@@ -383,7 +383,7 @@ NiPoint3 &BGSProcedureFleeExecState::BGSProcedureFleeExecState_CalculateFleePoin
       }
     }
   } else {
-    result = source->methods->getPosition(source);
+    result = pLocation->methods->getPosition(pLocation);
   }
   pFleePoint = result;
   return result;
@@ -493,8 +493,8 @@ extern void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCo
 class BSPathingAvoidNodeArray {
 public:
     char nodes[24];
-    long uiRefCount;
-    void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
+    long m_uiRefCount;
+    void IncRefCount() throw() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() throw() { BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(this); }
 };
 
@@ -512,9 +512,9 @@ public:
 };
 struct BSPathingStart {
     BSPathingLocation Location;
-    float fHeading;
+    float Tangent;
     void SetLocation(const BSPathingLocation& loc) throw() { unsigned char data = Location.uiClientData; Location = loc; Location.uiClientData = data; }
-    void SetHeading(float angle) throw() { fHeading = angle; Location.ClearAlternateTangent(); Location.MarkStartTangent(); }
+    void SetHeading(float angle) throw() { Tangent = angle; Location.ClearAlternateTangent(); Location.MarkStartTangent(); }
 };
 class BSPathingGoal {
 public:
@@ -542,7 +542,7 @@ public:
     BSPathingStart Start;                                  // 0x10
     BSPathingGoal Goal;                                    // 0x48
     NiPointer<BSPathingAvoidNodeArray> spAvoidNodeArray;   // 0x98 (Restrictions)
-    char areaRestrictions[0xb0 - 0xa0];
+    char Restrictions_AreaRestrictions[0xb0 - 0xa0];
     float fPreferredCostFactor, fTangentSmoothingFactor;   // 0xb0 (SearchParameters)
     unsigned short uiRetryCount, uiSearchFlags;            // 0xb8, 0xba
     char pad_bc[4];
@@ -572,8 +572,8 @@ public:
 class TESObjectCELL : public TESForm {
 public:
     char cellData[0x40 - 0x20];
-    unsigned short cellFlags;
-    bool IsInterior() const throw() { return (cellFlags & 1) != 0; }
+    unsigned short sCellFlags;
+    bool IsInterior() const throw() { return (sCellFlags & 1) != 0; }
 };
 class TESWorldSpace;
 class DoorTeleportData;
@@ -682,8 +682,8 @@ protected:
 class TESRace : public TESForm {
 public:
     char raceData[0x1a0 - 0x20];
-    unsigned dataFlags;
-    bool HasFlag(unsigned bit) const throw() { return (dataFlags >> bit) & 1; }
+    unsigned Data_iFlags;
+    bool HasFlag(unsigned bit) const throw() { return (Data_iFlags >> bit) & 1; }
 };
 // The two Actor virtuals the listing calls (+0x578 with a bool, +0x638 returning the heading) through a typed view of
 // the vtable, instead of declaring 200 virtual slots.
@@ -723,12 +723,12 @@ public:
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern bool CombatUtilities_CheckStraightPathNavmesh(TESObjectREFR*, const NiPoint3&, NiPoint3&, float) throw();
 
-struct BGSProcessContextData {
-    Actor* pActor;
+struct BGSProcessParams {
+    Actor* rProcessingActor;
 };
 class BGSProcessContext {
 public:
-    BGSProcessContextData* pData;
+    BGSProcessParams* rParams;
 };
 extern bool BGSProcedureBase_MountOrDismountHorse(BGSProcessContext&, bool) throw();
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
@@ -763,7 +763,7 @@ void BGSProcedureFleeExecState::BuildPath(BGSProcessContext& arContext, bool abR
         return;
     if (!BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckAndLogPermissionForPathing())
         return;
-    Actor* pActor = arContext.pData->pActor;
+    Actor* pActor = arContext.rParams->rProcessingActor;
     AIProcess* pproc = pActor->pCurrentProcess;
     TESObjectCELL* pCell = pActor->pParentCell;
     NiPointer<TESObjectREFR> spfleeToRef;

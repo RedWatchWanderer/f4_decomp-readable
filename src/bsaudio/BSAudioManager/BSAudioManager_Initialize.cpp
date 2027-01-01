@@ -129,26 +129,26 @@ public:
 };
 
 struct BSAudioInit {
-  BSAudioCallbacks Callbacks;
+  BSAudioCallbacks AudioCallbacks;
   BSFixedString SystemName;
-  BSFixedString ConfigName;
-  void *pUserData;
-  unsigned uiAudioCacheSize;
+  BSFixedString MissingAssetSoundFile;
+  void *pExtIOInterface;
+  unsigned uiInitialCacheSize;
   unsigned uiMaxAudioCacheSize;
   unsigned uiMaxSizeForCachedSound;
   unsigned uiAudioHWThread;
-  unsigned uiReserved;
-  float fMasterVolume;
-  bool bUseNullImpl;
-  bool bCacheSounds;
-  bool bReserved;
+  unsigned uiStreamingThreshold;
+  float fDefaultMasterVolume;
+  bool bRunDisabled;
+  bool bEnableAudioCache;
+  bool bEnableAsyncLoads;
 };
 
 struct BSSemaphore {
-  void *handle;
-  BSSemaphore() : handle(CreateSemaphoreA(0, 0, 1, 0)) {}
-  ~BSSemaphore() { CloseHandle(handle); }
-  void Wait() { WaitForSingleObject(handle, 0xffffffff); }
+  void *hSemaphore;
+  BSSemaphore() : hSemaphore(CreateSemaphoreA(0, 0, 1, 0)) {}
+  ~BSSemaphore() { CloseHandle(hSemaphore); }
+  void Wait() { WaitForSingleObject(hSemaphore, 0xffffffff); }
 };
 
 struct BSThread {
@@ -240,11 +240,11 @@ void BSAudioManager::Initialize(BSAudioInit &arAudioInitializer) {
   AutoMemContext context(MC_AUDIO_INIT);
   bool bNullImpl = true;
   BSAudio *pAudio = 0;
-  AudioCallbacks = arAudioInitializer.Callbacks;
-  uiAudioCacheSize = arAudioInitializer.uiAudioCacheSize;
+  AudioCallbacks = arAudioInitializer.AudioCallbacks;
+  uiAudioCacheSize = arAudioInitializer.uiInitialCacheSize;
   uiMaxAudioCacheSize = arAudioInitializer.uiMaxAudioCacheSize;
   uiMaxSizeForCachedSound = arAudioInitializer.uiMaxSizeForCachedSound;
-  if (!arAudioInitializer.bUseNullImpl &&
+  if (!arAudioInitializer.bRunDisabled &&
       arAudioInitializer.SystemName.pData != BSNullImplAudio_GetNullImplSystemName().pData) {
     const IBSTCreator<BSAudio> *creator =
         AudioFactories::QInstance().GetFactory(arAudioInitializer.SystemName);
@@ -266,7 +266,7 @@ void BSAudioManager::Initialize(BSAudioInit &arAudioInitializer) {
   pFreeMessages->bBottomless = true;
   pGarbageMessages->bBottomless = false;
   pUpdateThread = new BSAudioManagerThread;
-  fMasterVolume = arAudioInitializer.fMasterVolume;
+  fMasterVolume = arAudioInitializer.fDefaultMasterVolume;
   uiAudioHWThread = arAudioInitializer.uiAudioHWThread;
   InitSettings = arAudioInitializer;
   StartAudioThread();
@@ -289,7 +289,7 @@ void BSAudioManager::Initialize(BSAudioInit &arAudioInitializer) {
     bSetFlag = false;
   if (bSetFlag)
     uiStateFlags |= 0x20;
-  if (arAudioInitializer.bCacheSounds) {
+  if (arAudioInitializer.bEnableAudioCache) {
     uiStateFlags |= 8;
   } else {
     uiStateFlags &= ~8u;

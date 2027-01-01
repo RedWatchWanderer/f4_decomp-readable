@@ -23,16 +23,16 @@ struct Geometry
 {
     int m0;
     uint8_t pad4[0x4];
-    void* m8;
-    void* m10;
-    void* m18;
-    void* m20;
-    void* m28;
-    float m30;
-    float m34;
-    float m38;
+    void* Verts;
+    void* TexCoords;
+    void* pTriIndices;
+    void* VertColors;
+    void* Normals;
+    float Bound_m_kCenter_x;
+    float Bound_m_kCenter_y;
+    float Bound_m_kCenter_z;
     int m3c;
-    unsigned char m40;
+    unsigned char bFreeResources;
     int Clear();
 };
 
@@ -50,32 +50,32 @@ void NiGeometryData_DeallocateTextures(void*);
 
 int Geometry::Clear()
 {
-    if (m40 != 0)
+    if (bFreeResources != 0)
     {
-        NiGeometryData_DeallocateVertices(&m8);
-        NiGeometryData_DeallocateTextures(&m10);
-        void* value5 = m18;
+        NiGeometryData_DeallocateVertices(&Verts);
+        NiGeometryData_DeallocateTextures(&TexCoords);
+        void* value5 = pTriIndices;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value3 = m18;
+            void* value3 = pTriIndices;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value5 = value3;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
-        NiGeometryData_DeallocateColors(&m20);
-        NiGeometryData_DeallocateNormals(&m28);
+        NiGeometryData_DeallocateColors(&VertColors);
+        NiGeometryData_DeallocateNormals(&Normals);
     }
-    m8 = 0;
-    m10 = 0;
-    m18 = 0;
-    m20 = 0;
-    m28 = 0;
+    Verts = 0;
+    TexCoords = 0;
+    pTriIndices = 0;
+    VertColors = 0;
+    Normals = 0;
     m0 = 0;
-    m30 = NiPoint3_ZERO;
-    m34 = NiPoint3_ZERO_y;
-    (&m38)[0] = NiPoint3_ZERO_z;
+    Bound_m_kCenter_x = NiPoint3_ZERO;
+    Bound_m_kCenter_y = NiPoint3_ZERO_y;
+    (&Bound_m_kCenter_z)[0] = NiPoint3_ZERO_z;
     m3c = 0;
-    m40 = 1;
+    bFreeResources = 1;
     return 0;
 }
 }   // namespace ns_BSProceduralGeometry_Geometry_Clear
@@ -237,26 +237,26 @@ struct Object;
 
 struct Arg1
 {
-	unsigned short u0;
-	unsigned short u2;
-	unsigned short u4;
+	unsigned short usSubdivisions;
+	unsigned short usNumBranches;
+	unsigned short usNumBranchesVar;
 };
 
 struct Object
 {
-	unsigned short u0;
-	unsigned short u2;
-	unsigned short u4;
+	unsigned short usSubdivisions;
+	unsigned short usNumBranches;
+	unsigned short usNumBranchesVar;
 };
 
 unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* apThis, Arg1* arParam2)
 {
-	if (apThis->u0 == (unsigned short)arParam2->u0)
+	if (apThis->usSubdivisions == (unsigned short)arParam2->usSubdivisions)
 	{
-	if (apThis->u2 == (unsigned short)arParam2->u2)
+	if (apThis->usNumBranches == (unsigned short)arParam2->usNumBranches)
 	{
-	unsigned short v0 = arParam2->u4;
-	if (apThis->u4 == (unsigned short)v0)
+	unsigned short v0 = arParam2->usNumBranchesVar;
+	if (apThis->usNumBranchesVar == (unsigned short)v0)
 	{
 	return 1;
 	}
@@ -803,17 +803,17 @@ uint32_t BSProceduralGeometry_Lightning_GetBranchSubdivisions(uint16_t ausParent
 namespace ns_BSProceduralGeometry_Lightning_CreateBranches {
 extern uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 
-struct Entry {
-    uint32_t first;
-    uint16_t unk04;
-    uint16_t third;
-    uint16_t fourth;
-    uint16_t fifth;
+struct BSProceduralGeometry_Lightning_Instance_BranchInfo {
+    uint32_t iParentIndex;
+    uint16_t uiVertOffset;
+    uint16_t usSubdivisions;
+    uint16_t usNumBranches;
+    uint16_t usDepth;
 };
 
-struct Array {
-    Entry* data;
-    uint32_t capacity;
+struct BSTArray_BSProceduralGeometry_Lightning_Instance_BranchInfo {
+    BSProceduralGeometry_Lightning_Instance_BranchInfo* pBuffer;
+    uint32_t iAllocSize;
     uint32_t unk0c;
     BSTArrayBase base;
 };
@@ -826,34 +826,34 @@ struct Functor {
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* array, void* functor, uint32_t capacity, uint32_t elementSize);
 extern "C" uint32_t BSRandom_UnsignedInt_uint_2(uint32_t difference, uint32_t total);
 extern "C" uint16_t BSProceduralGeometry_Lightning_GetBranchSubdivisions(uint16_t value);
-extern "C" void BSProceduralGeometry_Lightning_CreateBranches(Array* array, int index, uint16_t arg3, uint16_t arg4,
+extern "C" void BSProceduralGeometry_Lightning_CreateBranches(BSTArray_BSProceduralGeometry_Lightning_Instance_BranchInfo* array, int index, uint16_t arg3, uint16_t arg4,
                               uint16_t arg5, uint16_t arg6);
 
-void BSProceduralGeometry_Lightning_CreateBranches(Array* arBranches, int aiParentIndex, uint16_t ausBranchAvg, uint16_t ausBranchVar,
+void BSProceduralGeometry_Lightning_CreateBranches(BSTArray_BSProceduralGeometry_Lightning_Instance_BranchInfo* arBranches, int aiParentIndex, uint16_t ausBranchAvg, uint16_t ausBranchVar,
                    uint16_t ausSubdivisions, uint16_t ausDepth)
 {
     Functor functor;
     functor.allocator = reinterpret_cast<BSTArrayHeapAllocator*>(arBranches);
     functor.vptr = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t newIndex = BSTArrayBase_AddUninitialized(&arBranches->base, &functor, arBranches->capacity, 12);
+    uint32_t newIndex = BSTArrayBase_AddUninitialized(&arBranches->base, &functor, arBranches->iAllocSize, 12);
 
     if (newIndex != (uint32_t)-1) {
-        Entry* fresh = arBranches->data + newIndex;
+        BSProceduralGeometry_Lightning_Instance_BranchInfo* fresh = arBranches->pBuffer + newIndex;
         if (fresh) {
-            fresh->first = (uint32_t)-1;
-            *(uint64_t*)&fresh->unk04 = 0;
+            fresh->iParentIndex = (uint32_t)-1;
+            *(uint64_t*)&fresh->uiVertOffset = 0;
         }
     }
 
-    Entry* rbranch = arBranches->data + newIndex;
+    BSProceduralGeometry_Lightning_Instance_BranchInfo* rbranch = arBranches->pBuffer + newIndex;
     uint32_t difference = ausBranchAvg > ausBranchVar ? (uint32_t)(ausBranchAvg - ausBranchVar) : 0;
     uint32_t high = (uint32_t)ausBranchVar + 1;
     uint32_t total = (uint32_t)ausBranchAvg + high;
     uint16_t n = (uint16_t)BSRandom_UnsignedInt_uint_2(difference, total);
-    rbranch->fourth = n;
-    rbranch->third = ausSubdivisions;
-    rbranch->fifth = ausDepth;
-    rbranch->first = aiParentIndex;
+    rbranch->usNumBranches = n;
+    rbranch->usSubdivisions = ausSubdivisions;
+    rbranch->usDepth = ausDepth;
+    rbranch->iParentIndex = aiParentIndex;
     int count = n;
 
     if (count > 0) {
@@ -1105,11 +1105,11 @@ struct UnknownRecord
 {
     int unk00;
     int unk04;
-    int unk08;
+    int iAllocSize;
 };
 int BSTArray_QAllocSize_BSProceduralGeometry(const UnknownRecord* record)
 {
-    return record->unk08;
+    return record->iAllocSize;
 }
 
 // @f4 0x141cdd0d0  bsmain/BSProceduralGeometry.h:53
@@ -1164,12 +1164,12 @@ Value Geometry::BSProceduralGeometry_Geometry_QNormals() const
 struct C {
     unsigned char pad00;
     unsigned char pad01;
-    unsigned short unk02;
+    unsigned short usNumTris;
 };
 
 unsigned short BSProceduralGeometry_Geometry_QNumTris(C* self)
 {
-    return self->unk02;
+    return self->usNumTris;
 }
 
 // @f4 0x141cdd120  bsmain/BSProceduralGeometry.h:46
@@ -1182,11 +1182,11 @@ unsigned short BSProceduralGeometry_Geometry_QNumVerts(const unsigned short* val
 namespace ns_BSProceduralGeometry_Geometry_QTangentSpace {
 struct Geometry {
     long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
+    long long Verts;
+    long long TexCoords;
+    long long pTriIndices;
+    long long VertColors;
+    long long Normals;
     long long unk30;
     long long unk38;
     unsigned char bFreeResources;

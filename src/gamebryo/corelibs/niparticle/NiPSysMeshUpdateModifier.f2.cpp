@@ -128,10 +128,10 @@ public:
 // src: PC_PDB_2019 (class and member names)
 class NiPSysData {
 public:
-    unsigned short GetNumParticles() const { return m_usActiveVertices; }
+    unsigned short GetNumParticles() const { return m_usActive; }
 
     uint8_t unk00[0x14];
-    unsigned short m_usActiveVertices;
+    unsigned short m_usActive;
     uint8_t unk16[0x48 - 0x16];
     float* m_pfRadii;
     float* m_pfSizes;
